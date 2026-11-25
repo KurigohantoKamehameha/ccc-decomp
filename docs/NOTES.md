@@ -315,3 +315,7 @@
   (getters, setters, forwarders, flags, globals, constants, empty bodies); tools/lm.py +
   the runner check them and tools/autosave.py keeps only exact matches. First pass: 503 of
   520 drafts matched byte for byte. Their descriptions are generic; names come later.
+- Session 22: tools/translate.py (branch-free leaf functions, 150 matched) and tools/translate2.py
+  (forward branches and up to 3 calls, every path rendered as nested ifs with its own return;
+  269 matched, plus 31 with inverted if/else order). Remaining failures: loops, stack locals,
+  pointer arithmetic, register reads the translator cannot place, and ordering near-misses.

@@ -355,7 +355,7 @@ def run(name, ls, nargs_choice):
     return ctx, tree
 
 
-def render(name, ctx, tree, rettype):
+def render(name, ctx, tree, rettype, inv=0):
     nodes = []
 
     def walkn(n):
@@ -449,9 +449,17 @@ def render(name, ctx, tree, rettype):
         c = ctx['calls'][i]
         return ('%s*' % c['ret'].tname()) if c['ret'] else c.get('rt', 'int')
 
+    ifc = [0]
+
     def emit(t):
         o = []
-        for it in t:
+        for j, it in enumerate(t):
+            if not isinstance(it, str) and it[0] == 'IF':
+                k = ifc[0]
+                ifc[0] += 1
+                if inv >> k & 1:
+                    o.append('if (!%s) { %s } %s' % (it[1], emit(t[j + 1:]), emit(it[2])))
+                    break
             if isinstance(it, str):
                 o.append(it)
             elif it[0] == 'CALL':
@@ -482,6 +490,9 @@ def drafts(name, ls):
     outs = []
     seen = set()
     choices = list(itertools.product(*[[None, 1, 2, 3, 4]] * ncalls)) if ncalls else [()]
+    nifs = sum(1 for l in ls if l.split(' ')[0] in BR and l.split(' ')[0] != 'b')
+    masks = [0, (1 << nifs) - 1] + [1 << k for k in range(min(nifs, 3))] if nifs else [0]
+    masks = list(dict.fromkeys(masks))
     for ch in choices[:40]:
         try:
             ctx, tree = run(name, ls, ch)
@@ -489,15 +500,19 @@ def drafts(name, ls):
             if str(e) == 'nargs':
                 continue
             raise
-        for rt in ('int', 'void', 'unsigned char', 'float', 'void*'):
-            try:
-                src = render(name, ctx, tree, rt)
-            except Fail:
-                continue
-            if src not in seen:
-                seen.add(src)
-                outs.append(src)
-    return outs[:6]
+        for inv in masks:
+            for rt in ('int', 'void', 'unsigned char', 'float', 'void*'):
+                try:
+                    src = render(name, ctx, tree, rt, inv)
+                except Fail:
+                    continue
+                if src not in seen:
+                    seen.add(src)
+                    outs.append((inv, src))
+    if os.environ.get('INV_ONLY'):
+        outs = [o for o in outs if o[0]]
+    outs.sort(key=lambda x: bin(x[0]).count('1') and 1)
+    return [s for _, s in outs][:10]
 
 
 def main():
