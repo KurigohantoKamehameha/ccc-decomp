@@ -52,6 +52,13 @@
   window.ccNorm = (line, isTarget) => {
     line = line.replace(/\/\*.*?\*\//g, '').trim()
       .replace(/\((0x[0-9A-Fa-f]+)\s*&\s*0xFFFF\)/g, (_, v) => '0x' + (parseInt(v, 16) & 0xffff).toString(16));
+    // splat names some plain constants as symbols (D_1340058 + 0x1 = 0x1340059): compare the numbers
+    line = line.replace(/%(hi|lo)\(D_([0-9A-Fa-f]+)(?:\s*\+\s*(0x[0-9A-Fa-f]+))?\)/g, (m, k, a, off) => {
+      const v = parseInt(a, 16) + (off ? parseInt(off, 16) : 0);
+      if (v >= 0x08000000) return m;
+      if (k === 'hi') return '0x' + ((v + 0x8000) >>> 16).toString(16);
+      const lo = v & 0xffff; return lo >= 0x8000 ? '-0x' + (0x10000 - lo).toString(16) : '0x' + lo.toString(16);
+    });
     let [mn, ...rest] = line.split(/\s+/);
     let ops = rest.join('').split(',').filter(x => x.length);
     ops = ops.map(o => o.replace(/\$/g, '').replace(/^\(?(0x[0-9a-fA-F]+)\s*>>\s*16\)?$/, (_, v) => hx(parseInt(v, 16) >>> 16)));
