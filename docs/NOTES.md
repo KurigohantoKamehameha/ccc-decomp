@@ -239,3 +239,8 @@
   computing a base pointer in its own statement changes the schedule (func_088E1704).
   Open: func_088E12E4 (returns 1 for state 1..3; the original tests >0, then <0, then ==0
   separately: switch-like, not reproduced yet).
+- Session 8b: memory helpers matched: operator new/new[] (func_088E1994/19DC: heap 3,
+  16-byte aligned, file/line tags), operator delete/delete[] (func_088E1B34/1B68),
+  aligned alloc (func_088E1B9C), plus display-buffer setup and counters. func_0890E784 =
+  heap alloc(heap, size, ?, align, file, line), func_0890E7CC = heap free.
+  Open: func_088E2C74 (register allocation off by one: maybe an unused parameter).
