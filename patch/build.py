@@ -50,7 +50,11 @@ def build(out_dir, hor_minus):
     for line in subprocess.run(['mips-linux-gnu-nm', elf], capture_output=True, text=True, check=True).stdout.splitlines():
         a, _, n = line.split()
         syms[n] = int(a, 16)
-    end = max(syms.values()) + 0x40  # conservative: covers last object (mtx_copy is 64 bytes)
+    end = 0
+    for line in subprocess.run(['mips-linux-gnu-size', '-A', '-x', elf], capture_output=True, text=True, check=True).stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 3 and parts[0] in ('.text', '.rodata', '.data', '.bss'):
+            end = max(end, int(parts[2], 16) + int(parts[1], 16))
     return open(binf, 'rb').read(), syms, end
 
 
