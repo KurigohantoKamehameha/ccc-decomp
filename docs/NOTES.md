@@ -183,7 +183,7 @@
   become .word. SJIS strings must not be guessed as text (re-encoding changes their length).
   Result: assembling asm/ and undoing the relocations gives bin/jp_dump.bin byte for byte.
 
-## Compiler fingerprint (open)
+## Compiler fingerprint (resolved in session 6: SNC)
 - Game code 0x08804000-~0x0896E000 (IePSPlib + game): many branch-likely instructions, and none of
   the Allegrex-only instructions (ext/ins, min/max, seb/seh, movz/movn, clz) that the libraries use.
   EABI calls (5th+ args in $t0-$t3), prologues scheduled into the body, `move` encoded as `or`,
@@ -202,3 +202,18 @@
   helpers that emit the same commands as their public wrapper keep their existing names.
 - splat parses `key:value` pairs inside symbol_addrs.txt comments: keep notes out of them.
 - 0x08995C68 calls many state setters once (sceGuInit/sceGuStart-like); to confirm.
+
+## Session 6: compiler = SN Systems SNC 1.2.7503.0 -O2
+- decomp.me offers three PSP compilers: MWCC (CodeWarrior) 3.0.1 builds, psp-gcc 3.3.3
+  (allegrex-2.2.1-psp-1.3.1) and "SN 1.2.7503.0" (SNC). Compiled the same C with each:
+  - func_08804018 (two calls, an unsigned char arg): SNC -O2 reproduces all 16 instructions,
+    including the schedule (sw s0 / andi s0 / li a0 / sw ra before the jal). GCC orders the
+    prologue and the andi differently; MWCC uses a different frame layout (ra at 0xC) and nops.
+  - func_088046EC (loop with a branch-likely): exact match with SNC -O2 once the counter is
+    `unsigned` (that decides the beql operand order) and the table is read through the global
+    each time (register allocation).
+- Also consistent with the C++ runtime strings ("a pure virtual function was called"), which
+  are not GCC's.
+- Matched C is in src/ (not linked yet). SNC is not freely available: decompiling is done on
+  decomp.me for now. Next: a way to compile C into the build (decomp.me export, or keep the
+  matched C as reference while the build links the asm).

@@ -14,8 +14,8 @@ builds 1-23) is in this repository's git log and in `docs/NOTES.md`.
 - **Matching build:** the whole module is split into assembly with
   [splat](https://github.com/ethteck/splat) (6.8k functions, 16.5k data labels) and reassembles into a
   byte-identical EBOOT (`tools/build.py` prints `OK`).
-- **Compiler:** not identified yet (see `docs/NOTES.md`). Until it is, decompiled C can only be
-  functionally equivalent, not byte-matching.
+- **Compiler:** SN Systems SNC 1.2.7503.0 with `-O2` (confirmed by exact matches on decomp.me).
+  Matched functions are in `src/`.
 
 ## Setup
 
