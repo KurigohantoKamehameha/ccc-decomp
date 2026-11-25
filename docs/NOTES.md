@@ -72,3 +72,6 @@
   covered 23-25/30; dialogue boxes cover 30/30 in rows 11-16. Build 10 requires >= 29.
 - NOTE: PPSSPP savestates contain RAM, i.e. the patch code at load time. Loading an older state
   runs the old build. Always boot fresh when testing a new EBOOT.
+- Dump 15 (Kiara): six untextured 160x136 quads tile the whole screen (a colour tint) and made the
+  dialogue look like full-screen UI. Build 11 ignores any single draw >= 1/8 of the screen for
+  coverage. tools/classify_dumps.py replays the detection; all 15 dumps classify correctly.
