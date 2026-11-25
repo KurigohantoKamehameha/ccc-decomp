@@ -256,3 +256,7 @@ sceGuGetMemory = 0x0899669C; // type:func
 sceGuDrawBufferList = 0x089968A0; // type:func
 sceGuDrawBuffer = 0x089962CC; // type:func
 sceGuClear_internal = 0x08997CEC; // type:func
+Camera_GetProjection = 0x088F2B70; // type:func
+Camera_GetView = 0x088F2CE4; // type:func
+Camera_BuildProjection = 0x088F2BC0; // type:func
+Camera_BuildView = 0x088F2D34; // type:func
