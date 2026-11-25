@@ -103,3 +103,6 @@
   last = dialogue). The flicker is the box/portrait swap between speakers making a few frames not
   look like dialogue. Build 16: leaving dialogue needs 20 frames unless the screen is clearly
   full-screen UI (top coverage >= 70%), then 2. Debug NOP channel removed again (space).
+- Dead End screen (build 16): a black full-screen backdrop drawn behind the dialogue box was shrunk
+  with the box, leaving a band of the previous scene at the top. Build 17: single draws >= 1/8 of
+  the screen are never shrunk (and never counted).
