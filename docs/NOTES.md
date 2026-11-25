@@ -99,3 +99,7 @@
   0x0896B3xx), not through libgu. Build 15 reads FBP (0x9C) commands from the current display
   list since the last hook call instead (skipping sceGuGetMemory BASE+JUMP blocks); the
   DrawBufferList/list-start/DrawBuffer call-site hooks and ie2d texture tracking were removed.
+- Dumps 25-27 (speaker change): captured frames are correct (DBG A00012: on display, dialogue mode,
+  last = dialogue). The flicker is the box/portrait swap between speakers making a few frames not
+  look like dialogue. Build 16: leaving dialogue needs 20 frames unless the screen is clearly
+  full-screen UI (top coverage >= 70%), then 2. Debug NOP channel removed again (space).

@@ -70,7 +70,7 @@ static u32 popcount(u32 v)
  * 30 cells; the battle command list only reaches ~25) while the top of the screen stays mostly free (the 3D view,
  * at most a portrait on one side). Menus, narration, load screens, battle and
  * dungeon HUDs fail one of the two tests and are left exactly as the game draws them. */
-static u32 dbg_last, dbg_emitted;
+static u32 last_top;
 
 static u32 classify_dialogue(void)
 {
@@ -84,9 +84,9 @@ static u32 classify_dialogue(void)
         cov_rows[r] = 0;
     r = box_tiles;
     box_tiles = 0;
+    last_top = top;
     /* the dialogue box itself is built from many 32x32 tiles (~90 per frame) */
-    dbg_last = bottom_ok && top < 300 * 7 / 10 && r >= 40;
-    return dbg_last;
+    return bottom_ok && top < 300 * 7 / 10 && r >= 40;
 }
 
 
@@ -157,25 +157,6 @@ static u32 align_up(u32 v, u32 a)
 
 static const u8 comp_size[4] = {0, 1, 2, 4};
 
-/* Debug channel: GE NOP commands (cmd 0x00) carrying patch state, visible in PPSSPP frame dumps.
- * libgu context pointer lives at 0x08AF2CCC; list->current is at offset 8. */
-static void dbg_nop(u32 payload)
-{
-    u32 *list = *(u32 **)0x08AF2CCC;
-    u32 *cur = (u32 *)list[2];
-    *cur++ = payload & 0x00FFFFFF;
-    list[2] = (u32)cur;
-}
-
-static void dbg_frame_state(void)
-{
-    if (dbg_emitted)
-        return;
-    dbg_emitted = 1;
-    dbg_nop(0xA00000 | (((ccc43_cur_fbp >> 12) & 0xFF) << 8) | (ccc43_full_ui & 1) | (on_display() << 1) |
-            ((ccc43_switch & 3) << 2) | ((dbg_last & 1) << 4));
-}
-
 /* Called from the sceGuDrawArray trampoline. Returns the vertex pointer to use. */
 void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void *verts)
 {
@@ -189,7 +170,6 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     if (!ccc43_enabled || !(vtype & 0x800000) || !verts || count <= 0)
         return (void *)verts;
     scan_list();
-    dbg_frame_state();
     if (!on_display())
         return (void *)verts;
 
@@ -337,14 +317,17 @@ typedef int (*DisplaySetFrameBufFn)(void *topaddr, int bufferwidth, int pixelfor
 int ccc43_frame_end(void *topaddr, int bufferwidth, int pixelformat, int sync)
 {
     u32 full = !classify_dialogue();
+    /* Enter dialogue after 2 agreeing frames. Leave it after 2 frames only when the
+     * screen is clearly full-screen UI (menu, narration); otherwise, e.g. while the
+     * box and portrait are swapped between speakers, wait 20 frames. */
+    u32 need = (full && last_top < 300 * 7 / 10) ? 20 : 2;
     if (full == ccc43_full_ui)
         ccc43_switch = 0;
-    else if (++ccc43_switch >= 2) {
+    else if (++ccc43_switch >= need) {
         ccc43_full_ui = full;
         ccc43_switch = 0;
     }
     ccc43_cur_fbp = 0;
     scan_p = 0;
-    dbg_emitted = 0;
     return sceDisplaySetFrameBuf(topaddr, bufferwidth, pixelformat, sync);
 }
