@@ -1,5 +1,5 @@
 /* 0x089141D0 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Runs the OSK result handler when the dialog has finished with a result. */
+ * Runs the result handler when the dialog has finished with a result. */
 struct M { unsigned char b0, b1; char p[2]; };
 struct W { char pad[0x44]; void* vt; M m48; char p2[0x314 - 0x4C]; unsigned char b314; };
 static inline unsigned char Ready(M* m){ return m->b0 && m->b1; }
