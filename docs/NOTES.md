@@ -32,3 +32,14 @@
 - Find libgu (sceGuDrawArray / sceGuScissor) statically linked; trace 2D through-mode draws from ie2d
 - Find projection setup (sceGumPerspective-like / proj matrix upload) for 3D aspect
 - Compiler fingerprint
+
+## Session 2 (2026-11-25)
+- Imports parsed (202 functions, all named via PPSSPP NID table: tools/data/nids.json).
+- libgu is statically linked at ~0x08996000; sceGuDrawArray 0x08996ABC, sceGuScissor 0x08997548,
+  sceGuSetMatrix 0x08996A90. Only 54 DrawArray call sites; through-mode ones are in ie2d.
+- Camera: hfov->vfov uses 480/272 at 0x088F2740; viewport 480x272 stored in camera object.
+- EN patch does NOT modify libgu or camera code -> same hook addresses work for JP and EN.
+  EN does patch ~31 words in ie2d text drawing (expected).
+- Note: PRX relocations use segment-relative values (hi/lo pairs into BSS are relative to 0x229600);
+  data addresses need the relocation table to resolve properly (TODO in tools/prx.py).
+- Design: docs/4x3-design.md. Symbols: symbols/jp.txt.
