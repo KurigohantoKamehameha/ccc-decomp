@@ -24,3 +24,12 @@ ccc43_draw_tramp:
     .word 0x7CEA1E00          /* ext $t2, $a3, 24, 4 */
     j     0x08996AC4
     nop
+
+/* ie2d texture bind hook (0x088F0EB4): remember the texture address being bound ($a3). */
+    .globl ccc43_tex_tramp
+ccc43_tex_tramp:
+    lui   $at, %hi(ccc43_last_tex)
+    sw    $a3, %lo(ccc43_last_tex)($at)
+    and   $a0, $a3, $a0
+    j     0x088F0EBC
+    lui   $a3, 0xA000
