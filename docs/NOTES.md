@@ -148,3 +148,6 @@
 - Code space: functions marked TEXT2 go over 1520 bytes of CRI FS error strings at 0x08A21B18
   (identical in JP and EN, no relocations inside). tools/ge3d.py lists transformed draws with
   their screen-space bbox (written while looking for the HUD: it is through-mode 2D).
+
+## Build 21
+- HUD after a menu closes: switch full -> HUD after 2 frames (was 6); the user saw a short stretched flash.
