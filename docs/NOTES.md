@@ -131,3 +131,20 @@
   from the classifier.
 - Space: removed ccc43_enabled and turned ccc43_full_ui into the zero-initialised ccc43_dialogue
   (no .data section any more); dropped the tile-count NOP (tiles_ok is a bit in NOP 0xB).
+
+## Build 20: narration transitions, dungeon HUD correction
+- Build 19 dumps 35-38: the mode counter went 33 -> 35 between two dialogue frames and the
+  history at the last switch was ...0000000011, i.e. the scene left dialogue for >= 10 frames.
+  Dumps 30/37 show why: narration lines (full-screen panel of 17 full-height strips, text typing
+  out) sit between the characters' lines. The "flicker" is the box and portrait drawn stretched
+  while the panel fades in/out over them.
+- Dialogue test is now: bottom rows covered, 40 <= box tiles < 150, and (top < 210 or >= 8
+  full-height strips). So a panel fading over a box keeps dialogue mode, and full-height strips
+  are never shrunk. Entering dialogue takes 1 frame, leaving it 12 (1 when a panel/menu covers
+  the screen).
+- New MODE_HUD: perspective frame, top < 210, <= 2 draws crossing y=136 and no overlap of grid rows
+  8 and 9 (nothing spans the middle). Each draw is shrunk towards the edge its centre is nearest
+  to (pivot 0 or 272). Dungeon (dumps 11/13) -> HUD; battle (4, 12, 14) stays untouched.
+- Code space: functions marked TEXT2 go over 1520 bytes of CRI FS error strings at 0x08A21B18
+  (identical in JP and EN, no relocations inside). tools/ge3d.py lists transformed draws with
+  their screen-space bbox (written while looking for the HUD: it is through-mode 2D).

@@ -35,12 +35,21 @@ typedef void (*GuScissorInternalFn)(void *ctx, int x, int y, int w, int h);
 #define guScissorInternal     ((GuScissorInternalFn)0x089983E4)
 
 
-volatile u32 ccc43_cur_fbp = 0;   /* current draw buffer (set by sceGuDrawBufferList hook) */
-volatile u32 ccc43_switch = 0;    /* frames the coverage test has disagreed with the mode */
-volatile u32 ccc43_dialogue;      /* 1 = dialogue scene: shrink the 2D layer; 0 = leave it untouched */
-#define ccc43_full_ui (!ccc43_dialogue)
-static u32 cov_rows[17];
-static u32 box_tiles;             /* 32x32 UI tiles in the lower part of the screen this frame */          /* 30x17 grid of 16px cells covered by 2D draws this frame */
+#define TEXT2 __attribute__((section(".text2"), noinline))   /* second code area, see link.ld */
+
+/* Display modes */
+#define MODE_FULL 0   /* leave the 2D layer exactly as the game draws it (menus, narration) */
+#define MODE_DLG  1   /* dialogue scene: shrink the 2D layer towards the bottom edge */
+#define MODE_HUD  2   /* 3D gameplay: shrink each HUD element towards its nearest edge */
+
+volatile u32 ccc43_cur_fbp;       /* current draw buffer, read from the display list */
+volatile u32 ccc43_switch;        /* frames the classifier has disagreed with the mode */
+volatile u32 ccc43_mode;          /* MODE_* (zero-initialised: MODE_FULL) */
+static u32 cov_rows[17];          /* 30x17 grid of 16px cells covered by 2D draws this frame */
+static u32 box_tiles;             /* 32x32 UI tiles in the lower part of the screen this frame */
+static u32 tall_draws;            /* full-height strips (narration panel) this frame */
+static u32 straddle;              /* 2D draws crossing the screen's middle line this frame */
+static u32 persp_frame;           /* a perspective projection was set on the display this frame */
 
 static void cover(int x0, int y0, int x1, int y1)
 {
@@ -59,56 +68,59 @@ static void cover(int x0, int y0, int x1, int y1)
         cov_rows[r] |= mask;
 }
 
-static u32 popcount(u32 v)
+TEXT2 static u32 popcount(u32 v)
 {
     u32 n = 0;
     while (v) { v &= v - 1; n++; }
     return n;
 }
 
-/* A dialogue frame has a wide box across the bottom (rows 12-15 covered across (nearly) all
- * 30 cells; the battle command list only reaches ~25) while the top of the screen stays mostly free (the 3D view,
- * at most a portrait on one side). Menus, narration, load screens, battle and
- * dungeon HUDs fail one of the two tests and are left exactly as the game draws them. */
-static u32 last_top;
 static u32 dbg_hist, dbg_state, dbg_done, dbg_snap;
 
-/* Debug: GE NOP commands carry the classifier history into PPSSPP frame dumps
- * (NOP payload 0xA_____ = last 20 frames' dialogue test, bit 0 newest; 0xB_____ = full_ui |
- * switch<<1 | bottom_ok<<7 | top cells<<8 | tiles_ok<<16 of the last frame;
- * 0xD_____ = mode switches so far (bits 12-19) | the test history when the last switch happened). */
-static void dbg_emit(void)
+/* Debug: GE NOP commands carry the classifier state into PPSSPP frame dumps.
+ * NOP payload 0xA_____ = last 20 frames' dialogue test (bit 0 newest);
+ * 0xB_____ = mode | switch<<2 | bottom_ok<<8 | top cells<<9 (8 bits) | tiles_ok<<17 | hud_ok<<18;
+ * 0xD_____ = mode switches so far (bits 12-19) | dialogue-test history when the last switch happened. */
+TEXT2 static void dbg_emit(void)
 {
     u32 *list = *(u32 **)0x08AF2CCC;
     u32 *cur = (u32 *)list[2];
     *cur++ = 0x00A00000 | (dbg_hist & 0xFFFFF);
+    *cur++ = 0x00B00000 | dbg_state | ccc43_mode | ccc43_switch << 2;
     *cur++ = 0x00D00000 | dbg_snap;
-    *cur++ = 0x00B00000 | dbg_state | ccc43_full_ui | ccc43_switch << 1;
     list[2] = (u32)cur;
     dbg_done = 1;
 }
 
-static u32 classify_dialogue(void)
+/* Classify the frame that was just finished.
+ * Dialogue: a wide box across the bottom (rows 12-15 covered across >= 29 of 30 cells) built
+ *   from 40-149 32x32 tiles (~90). Menus drawn over it add many more tiles (dump 7: 213). The top
+ *   of the screen must stay mostly free (3D view, a portrait) unless a narration panel is fading
+ *   in or out over the box (full-height strips), so speaker/narration changes stay in dialogue.
+ * HUD: a 3D frame whose 2D layer leaves most of the top free and has nothing spanning the
+ *   middle line (each element is then shrunk towards the edge it sits at: dungeon HUD).
+ *   Battle screens and anything else with UI across the middle stay untouched. */
+TEXT2 static u32 classify(void)
 {
-    u32 r, top = 0, bottom_ok = 1;
+    u32 r, top = 0, bottom_ok = 1, tiles = box_tiles, dlg, hud;
     for (r = 12; r <= 15; r++)
         if (popcount(cov_rows[r]) < 29)
             bottom_ok = 0;
     for (r = 0; r <= 9; r++)
         top += popcount(cov_rows[r]);
+    dlg = bottom_ok && tiles >= 40 && tiles < 150 && (top < 210 || tall_draws >= 8);
+    hud = persp_frame && top < 210 && straddle <= 2 && !(cov_rows[8] & cov_rows[9]);
+    dbg_state = bottom_ok << 8 | (top < 255 ? top : 255) << 9 | (tiles >= 40 && tiles < 150) << 17 | hud << 18;
+    dbg_hist = dbg_hist << 1 | dlg;
     for (r = 0; r < 17; r++)
         cov_rows[r] = 0;
-    r = box_tiles;
-    box_tiles = 0;
-    last_top = top;
-    /* diagnostics: per-frame history of each test, written into frame dumps */
-    dbg_state = bottom_ok << 7 | (top < 255 ? top : 255) << 8 | (r >= 40) << 16;
-    /* the dialogue box itself is built from many 32x32 tiles (~90 per frame) */
-    bottom_ok = bottom_ok && top < 300 * 7 / 10 && r >= 40;
-    dbg_hist = dbg_hist << 1 | bottom_ok;
-    return bottom_ok;
+    box_tiles = tall_draws = straddle = persp_frame = 0;
+    if (dlg)
+        return MODE_DLG;
+    if (ccc43_mode == MODE_DLG && top >= 210)
+        return MODE_FULL | 0x100;   /* narration / menu right after dialogue: switch at once */
+    return hud ? MODE_HUD : MODE_FULL;
 }
-
 
 /* The two display buffers live at VRAM 0x00000 and 0x44000 (480x272, 512 stride, 16bpp);
  * everything from 0x88000 up is an off-screen render target. */
@@ -149,17 +161,9 @@ static void scan_list(void)
     scan_p = p;
 }
 
-/* Pivot of the vertical shrink: screen centre for 2D-only frames (letterboxed),
- * bottom edge for frames with a 3D view, so dialogue boxes stay at the bottom. */
-
-static int pivot(void)
+/* Vertical shrink by S around pivot p (rounded to the nearest pixel). */
+static int shrink_y_int(int y, int p)
 {
-    return SCREEN_H;
-}
-
-static int shrink_y_int(int y)
-{
-    int p = pivot();
     int d = (y - p) * S_NUM;
     return p + (d >= 0 ? (d + S_DEN / 2) / S_DEN : -((-d + S_DEN / 2) / S_DEN));
 }
@@ -183,6 +187,7 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     u32 tc, col, nrm, pos, wt, idx, wcount, morph;
     u32 off = 0, biggest = 1, sz, posoff, vsize, n, i;
     int minx = 0x7fffffff, maxx = -0x7fffffff, miny = 0x7fffffff, maxy = -0x7fffffff;
+    int pv;
     u8 *dst;
     const u8 *src = (const u8 *)verts;
 
@@ -261,8 +266,14 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     cover(minx, miny, maxx, maxy);
     if ((vtype & 0xFFFFFF) == 0x800182 && maxx - minx == 32 && maxy - miny == 32 && miny >= 150)
         box_tiles++;
-    if (ccc43_full_ui)
+    if (maxy - miny >= 200)
+        tall_draws++;
+    if (miny < CY && maxy > CY)
+        straddle++;
+    /* full-height strips (the narration panel fading over a dialogue box) are never shrunk */
+    if (ccc43_mode == MODE_FULL || maxy - miny >= 200)
         return (void *)verts;
+    pv = (ccc43_mode == MODE_DLG || miny + maxy >= SCREEN_H) ? SCREEN_H : 0;
 
     dst = (u8 *)sceGuGetMemory((int)(n * vsize));
     if (!dst)
@@ -273,23 +284,22 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
         u8 *p = dst + i * vsize + posoff;
         if (pos == 2) {
             s16 *py = (s16 *)(p + 2);
-            *py = (s16)shrink_y_int(*py);
+            *py = (s16)shrink_y_int(*py, pv);
         } else {
             float *py = (float *)(p + 4);
-            float pv = (float)pivot();
-            *py = pv + (*py - pv) * S_F;
+            *py = (float)pv + (*py - (float)pv) * S_F;
         }
     }
     return dst;
 }
 
 /* Replaces the jal to the internal scissor function inside sceGuScissor. */
-void ccc43_scissor(void *ctx, int x, int y, int w, int h)
+TEXT2 void ccc43_scissor(void *ctx, int x, int y, int w, int h)
 {
     scan_list();
-    if (on_display() && ccc43_dialogue && !(x <= 0 && y <= 0 && x + w >= SCREEN_W && y + h >= SCREEN_H)) {
-        int top = shrink_y_int(y);
-        int bot = shrink_y_int(y + h);
+    if (on_display() && ccc43_mode == MODE_DLG && !(x <= 0 && y <= 0 && x + w >= SCREEN_W && y + h >= SCREEN_H)) {
+        int top = shrink_y_int(y, SCREEN_H);
+        int bot = shrink_y_int(y + h, SCREEN_H);
         y = top;
         h = bot - top;
         if (h < 1) h = 1;
@@ -299,7 +309,7 @@ void ccc43_scissor(void *ctx, int x, int y, int w, int h)
 
 
 /* Replaces the jal to the internal matrix upload inside sceGuSetMatrix. */
-void ccc43_set_matrix(void *ctx, int type, const float *m)
+TEXT2 void ccc43_set_matrix(void *ctx, int type, const float *m)
 {
     float mtx_copy[16];   /* the matrix is copied into the display list immediately */
     scan_list();
@@ -307,6 +317,7 @@ void ccc43_set_matrix(void *ctx, int type, const float *m)
         copy_bytes((u8 *)mtx_copy, (const u8 *)m, sizeof(mtx_copy));
         if (mtx_copy[15] == 0.0f && mtx_copy[11] != 0.0f) {
             /* perspective */
+            persp_frame = 1;
 #ifdef CCC43_HOR_MINUS
             mtx_copy[0] *= (1.0f / S_F);
             mtx_copy[4] *= (1.0f / S_F);
@@ -330,26 +341,40 @@ void ccc43_set_matrix(void *ctx, int type, const float *m)
 
 
 
+/* Mode switching. Entering dialogue takes one frame; leaving it waits 12 frames (box and
+ * portrait are swapped between speakers) unless a narration panel or menu covers the screen.
+ * HUD <-> full-screen UI switches after 2 / 6 agreeing frames (menus opening / closing). */
+TEXT2 static void frame_end_classify(void)
+{
+    u32 c = classify(), target = c & 0xFF, need;
+    if (target == ccc43_mode) {
+        ccc43_switch = 0;
+        return;
+    }
+    if (target == MODE_DLG || (c & 0x100))
+        need = 1;
+    else if (ccc43_mode == MODE_DLG)
+        need = 12;
+    else if (target == MODE_FULL)
+        need = 2;
+    else
+        need = 6;
+    if (++ccc43_switch >= need) {
+        ccc43_mode = target;
+        ccc43_switch = 0;
+        dbg_snap = (dbg_snap + 0x1000) & 0xFF000 | (dbg_hist & 0xFFF);
+    }
+}
+
 typedef int (*DisplaySetFrameBufFn)(void *topaddr, int bufferwidth, int pixelformat, int sync);
 #define sceDisplaySetFrameBuf ((DisplaySetFrameBufFn)0x089A68F4)   /* import stub */
 
 /* Replaces the jal to sceDisplaySetFrameBuf inside libgu's swap/display functions:
  * called exactly once per displayed frame, so the frame that was just finished is
  * classified here, and drawing restarts on a display buffer. */
-int ccc43_frame_end(void *topaddr, int bufferwidth, int pixelformat, int sync)
+TEXT2 int ccc43_frame_end(void *topaddr, int bufferwidth, int pixelformat, int sync)
 {
-    u32 full = !classify_dialogue();
-    /* Enter dialogue after 2 agreeing frames. Leave it after 2 frames only when the
-     * screen is clearly full-screen UI (menu, narration); otherwise, e.g. while the
-     * box and portrait are swapped between speakers, wait 45 frames. */
-    u32 need = (full && last_top < 300 * 7 / 10) ? 45 : 2;
-    if (full == ccc43_full_ui)
-        ccc43_switch = 0;
-    else if (++ccc43_switch >= need) {
-        ccc43_dialogue = !full;
-        dbg_snap = (dbg_snap + 0x1000) & 0xFF000 | (dbg_hist & 0xFFF);
-        ccc43_switch = 0;
-    }
+    frame_end_classify();
     ccc43_cur_fbp = 0;
     scan_p = 0;
     dbg_done = 0;
