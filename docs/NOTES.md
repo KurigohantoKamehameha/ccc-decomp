@@ -254,3 +254,8 @@
   the first members (EDG layout; func_088E10FC has it at +0x44). Open: func_088E1A24
   (new with a flag: the original spills size/file to the stack instead of saved registers,
   probably an inlined helper).
+- Session 11: graphics helpers (light setup, a 32-entry matrix stack at D_08AAE900 with its
+  pointer at D_08A29724, frame pacing on the vblank counter D_08A2974C). Loops over table
+  entries match when the count is read into a local first. Open, register allocation only:
+  func_088E3C04 (a2/a3 swapped), func_088E4048 (pool create, s4/s5), func_088E4118 (pool take),
+  func_088E4210 (strip extension: addu operand order).
