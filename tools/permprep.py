@@ -32,6 +32,10 @@ open(os.path.join(d, 'target.s'), 'w').write(
 src = open(srcfile).read()
 src = re.sub(r'/\*.*?\*/', '', src, flags=re.S)
 src = src.replace('extern "C" ', 'extern ')
+# plain C needs `struct X` spelled out: forward-typedef every struct so `X*` still works
+names = re.findall(r'\bstruct (\w+) \{', src)
+src = ''.join('typedef struct %s %s;\n' % (n, n) for n in dict.fromkeys(names)) + src
+src = src.replace('bool ', 'int ').replace('true', '1').replace('false', '0')
 open(os.path.join(d, 'base.c'), 'w').write(src)
 open(os.path.join(d, 'settings.toml'), 'w').write(
     'func_name = "%s"\ncompiler_type = "base"\n' % func)
