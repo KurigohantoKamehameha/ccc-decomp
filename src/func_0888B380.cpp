@@ -1,0 +1,4 @@
+/* 0x0888B380 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
+ * One-line accessor or forwarder, drafted from its instruction pattern (tools/autogen.py). */
+struct S { int v; };
+extern "C" void func_0888B380(S* s){ s->v = 0; }
