@@ -343,7 +343,7 @@ TEXT2 void ccc43_set_matrix(void *ctx, int type, const float *m)
 
 /* Mode switching. Entering dialogue takes one frame; leaving it waits 12 frames (box and
  * portrait are swapped between speakers) unless a narration panel or menu covers the screen.
- * HUD <-> full-screen UI switches after 2 / 6 agreeing frames (menus opening / closing). */
+ * HUD <-> full-screen UI switches after 2 agreeing frames (menus opening / closing). */
 TEXT2 static void frame_end_classify(void)
 {
     u32 c = classify(), target = c & 0xFF, need;
@@ -358,7 +358,7 @@ TEXT2 static void frame_end_classify(void)
     else if (target == MODE_FULL)
         need = 2;
     else
-        need = 6;
+        need = 2;
     if (++ccc43_switch >= need) {
         ccc43_mode = target;
         ccc43_switch = 0;
