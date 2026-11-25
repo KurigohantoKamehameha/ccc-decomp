@@ -67,15 +67,15 @@ static u32 popcount(u32 v)
     return n;
 }
 
-/* A dialogue frame has a wide box across the bottom (rows 12-15 covered across
- * >= 24 of 30 cells) while the top of the screen stays mostly free (the 3D view,
+/* A dialogue frame has a wide box across the bottom (rows 12-15 covered across (nearly) all
+ * 30 cells; the battle command list only reaches ~25) while the top of the screen stays mostly free (the 3D view,
  * at most a portrait on one side). Menus, narration, load screens, battle and
  * dungeon HUDs fail one of the two tests and are left exactly as the game draws them. */
 static u32 classify_dialogue(void)
 {
     u32 r, top = 0, bottom_ok = 1;
     for (r = 12; r <= 15; r++)
-        if (popcount(cov_rows[r]) < 24)
+        if (popcount(cov_rows[r]) < 29)
             bottom_ok = 0;
     for (r = 0; r <= 9; r++)
         top += popcount(cov_rows[r]);

@@ -68,3 +68,7 @@
   2D is left untouched by default; only frames classified as dialogue (rows 12-15 covered across
   >=24/30 cells AND rows 0-9 <70% covered) are shrunk, bottom-anchored. Simulated on dumps 1-9:
   only the two dialogue dumps (6, 9) classify as dialogue.
+- Dumps 10-14 (Jinako dialogue, dungeon x3, battle). Battle has ~100 32x32 tiles and rows 12-15
+  covered 23-25/30; dialogue boxes cover 30/30 in rows 11-16. Build 10 requires >= 29.
+- NOTE: PPSSPP savestates contain RAM, i.e. the patch code at load time. Loading an older state
+  runs the old build. Always boot fresh when testing a new EBOOT.
