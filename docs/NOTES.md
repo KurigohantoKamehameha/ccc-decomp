@@ -54,3 +54,9 @@
 - Build 4 rules: only touch draws on the display; never shrink VRAM-texture copies; untextured
   full-screen = fade (skip); 3D frames anchor the UI to the bottom unless the previous frame was a
   full-screen 2D menu (>=90% RAM-textured coverage) -> centre.
+- Build 5 (user chose "option B"): screens whose 2D layer covers >=80% of a 30x17 grid of
+  16px cells (previous frame) are left untouched (menus, narration, load, name entry);
+  partial UI over 3D (dialogue) is shrunk towards the bottom. Load screen draws partly bypass
+  libgu (direct GE writes), another reason to leave full-screen UI alone.
+- ie2d texture tracking (0x088F0EB4) misses some binds: narration strips use VRAM 0x040Exxxx
+  but last_tex was stale. Not critical under option B.

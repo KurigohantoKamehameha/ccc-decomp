@@ -38,8 +38,37 @@ volatile u32 ccc43_enabled = 1;   /* patchable flag: 0 disables all hooks */
 volatile u32 ccc43_last_tex = 0;  /* last texture address bound by ie2d (set by ccc43_tex_tramp) */
 
 volatile u32 ccc43_cur_fbp = 0;   /* current draw buffer (set by sceGuDrawBufferList hook) */
-volatile u32 ccc43_menu_mode = 0; /* previous frame was a full-screen 2D menu */
-volatile u32 ccc43_cov = 0;       /* RAM-textured 2D area drawn this frame (pixels) */
+volatile u32 ccc43_full_ui = 0;   /* previous frame had full-screen UI: leave 2D untouched */
+static u32 cov_rows[17];          /* 30x17 grid of 16px cells covered by 2D draws this frame */
+
+static void cover(int x0, int y0, int x1, int y1)
+{
+    int r, c0, c1;
+    u32 mask;
+    if (x0 < 0) x0 = 0;
+    if (y0 < 0) y0 = 0;
+    if (x1 > SCREEN_W) x1 = SCREEN_W;
+    if (y1 > SCREEN_H) y1 = SCREEN_H;
+    if (x1 <= x0 || y1 <= y0)
+        return;
+    c0 = x0 >> 4;
+    c1 = (x1 - 1) >> 4;
+    mask = ((c1 >= 31 ? 0xFFFFFFFFu : ((1u << (c1 + 1)) - 1))) & ~((1u << c0) - 1);
+    for (r = y0 >> 4; r <= (y1 - 1) >> 4 && r < 17; r++)
+        cov_rows[r] |= mask;
+}
+
+static u32 coverage_cells(void)
+{
+    u32 n = 0;
+    int r;
+    for (r = 0; r < 17; r++) {
+        u32 v = cov_rows[r];
+        while (v) { v &= v - 1; n++; }
+        cov_rows[r] = 0;
+    }
+    return n;
+}
 
 static int tex_in_vram(void)
 {
@@ -59,7 +88,7 @@ volatile u32 ccc43_frame_3d = 0;
 
 static int pivot(void)
 {
-    return (ccc43_frame_3d && !ccc43_menu_mode) ? SCREEN_H : CY;
+    return ccc43_frame_3d ? SCREEN_H : CY;
 }
 
 static int shrink_y_int(int y)
@@ -145,13 +174,12 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
         if (y < miny) miny = y;
         if (y > maxy) maxy = y;
     }
-    /* Textured art from main RAM: count its area to detect full-screen 2D menus. */
-    if (tc && !tex_in_vram()) {
-        int x0 = minx < 0 ? 0 : minx, x1 = maxx > SCREEN_W ? SCREEN_W : maxx;
-        int y0 = miny < 0 ? 0 : miny, y1 = maxy > SCREEN_H ? SCREEN_H : maxy;
-        if (x1 > x0 && y1 > y0)
-            ccc43_cov += (u32)((x1 - x0) * (y1 - y0));
-    }
+    /* Track which parts of the screen the 2D layer covers. If the previous frame's
+     * 2D covered (almost) the whole screen it is a menu / narration / load screen:
+     * those are left exactly as the game draws them (full screen). */
+    cover(minx, miny, maxx, maxy);
+    if (ccc43_full_ui)
+        return (void *)verts;
     /* Copies of render targets in VRAM (screen captures, dimmed backdrops, effects)
      * must stay aligned with the 3D view; untextured full-screen draws are fades. */
     if (tc && tex_in_vram())
@@ -181,7 +209,7 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
 /* Replaces the jal to the internal scissor function inside sceGuScissor. */
 void ccc43_scissor(void *ctx, int x, int y, int w, int h)
 {
-    if (ccc43_enabled && on_display() && !(x <= 0 && y <= 0 && x + w >= SCREEN_W && y + h >= SCREEN_H)) {
+    if (ccc43_enabled && on_display() && !ccc43_full_ui && !(x <= 0 && y <= 0 && x + w >= SCREEN_W && y + h >= SCREEN_H)) {
         int top = shrink_y_int(y);
         int bot = shrink_y_int(y + h);
         y = top;
@@ -212,7 +240,7 @@ void ccc43_set_matrix(void *ctx, int type, const float *m)
             mtx_copy[9] *= S_F;
             mtx_copy[13] *= S_F;
 #endif
-        } else if (mtx_copy[15] == 1.0f && mtx_copy[11] == 0.0f && mtx_copy[3] == 0.0f && mtx_copy[7] == 0.0f) {
+        } else if (!ccc43_full_ui && mtx_copy[15] == 1.0f && mtx_copy[11] == 0.0f && mtx_copy[3] == 0.0f && mtx_copy[7] == 0.0f) {
             /* orthographic: shrink Y in clip space around the pivot
              * (clip y = +1 is the top, -1 the bottom of the screen) */
             float pc = ccc43_frame_3d ? -1.0f : 0.0f;
@@ -233,8 +261,7 @@ typedef void (*GuClearInternalFn)(void *ctx, int flags);
 void ccc43_clear(void *ctx, int flags)
 {
     if ((flags & 1) && on_display()) {   /* colour clear of the screen = new frame */
-        ccc43_menu_mode = ccc43_cov >= (u32)(SCREEN_W * SCREEN_H) * 9 / 10;
-        ccc43_cov = 0;
+        ccc43_full_ui = coverage_cells() >= 30 * 17 * 8 / 10;
         ccc43_frame_3d = 0;
     }
     guClearInternal(ctx, flags);
