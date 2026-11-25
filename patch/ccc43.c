@@ -35,7 +35,6 @@ typedef void (*GuScissorInternalFn)(void *ctx, int x, int y, int w, int h);
 #define guScissorInternal     ((GuScissorInternalFn)0x089983E4)
 
 volatile u32 ccc43_enabled = 1;   /* patchable flag: 0 disables all hooks */
-volatile u32 ccc43_last_tex = 0;  /* last texture address bound by ie2d (set by ccc43_tex_tramp) */
 
 volatile u32 ccc43_cur_fbp = 0;   /* current draw buffer (set by sceGuDrawBufferList hook) */
 volatile u32 ccc43_switch = 0;    /* frames the coverage test has disagreed with the mode */
@@ -71,42 +70,63 @@ static u32 popcount(u32 v)
  * 30 cells; the battle command list only reaches ~25) while the top of the screen stays mostly free (the 3D view,
  * at most a portrait on one side). Menus, narration, load screens, battle and
  * dungeon HUDs fail one of the two tests and are left exactly as the game draws them. */
-static u32 dbg_bottom_min, dbg_top, dbg_tiles, dbg_last, dbg_emitted;
+static u32 dbg_last, dbg_emitted;
 
 static u32 classify_dialogue(void)
 {
     u32 r, top = 0, bottom_ok = 1;
-    dbg_bottom_min = 31;
-    for (r = 12; r <= 15; r++) {
-        u32 n = popcount(cov_rows[r]);
-        if (n < dbg_bottom_min)
-            dbg_bottom_min = n;
-        if (n < 29)
+    for (r = 12; r <= 15; r++)
+        if (popcount(cov_rows[r]) < 29)
             bottom_ok = 0;
-    }
     for (r = 0; r <= 9; r++)
         top += popcount(cov_rows[r]);
     for (r = 0; r < 17; r++)
         cov_rows[r] = 0;
     r = box_tiles;
     box_tiles = 0;
-    dbg_top = top;
-    dbg_tiles = r;
     /* the dialogue box itself is built from many 32x32 tiles (~90 per frame) */
     dbg_last = bottom_ok && top < 300 * 7 / 10 && r >= 40;
     return dbg_last;
 }
 
-static int tex_in_vram(void)
-{
-    return (ccc43_last_tex & 0x0F000000) == 0x04000000;
-}
 
 /* The two display buffers live at VRAM 0x00000 and 0x44000 (480x272, 512 stride, 16bpp);
  * everything from 0x88000 up is an off-screen render target. */
 static int on_display(void)
 {
     return (ccc43_cur_fbp & 0x1FFFFF) < 0x88000;
+}
+
+/* The game switches render targets through several code paths (libgu, its own GE
+ * command builders), so instead of hooking them all, read the FBP commands it has
+ * written into the current display list since the last look. Memory blocks embedded
+ * in the list (sceGuGetMemory: BASE + JUMP over the data) are skipped. */
+static u32 *scan_p;
+
+static void scan_list(void)
+{
+    u32 *list = *(u32 **)0x08AF2CCC;
+    u32 *cur = (u32 *)list[2];
+    u32 *p = scan_p;
+    u32 base = 0;
+    if (!p || p > cur || cur - p > 0x10000)
+        p = cur;
+    while (p < cur) {
+        u32 w = *p, c = w >> 24;
+        if (c == 0x10) {
+            base = (w & 0x0F0000) << 8;
+        } else if (c == 0x08) {
+            u32 *t = (u32 *)(((u32)p & 0xF0000000) | base | (w & 0xFFFFFF));
+            if (t > p && t <= cur) {
+                p = t;
+                continue;
+            }
+        } else if (c == 0x9C) {
+            ccc43_cur_fbp = w & 0xFFFFFF;
+        }
+        p++;
+    }
+    scan_p = p;
 }
 
 /* Pivot of the vertical shrink: screen centre for 2D-only frames (letterboxed),
@@ -154,8 +174,6 @@ static void dbg_frame_state(void)
     dbg_emitted = 1;
     dbg_nop(0xA00000 | (((ccc43_cur_fbp >> 12) & 0xFF) << 8) | (ccc43_full_ui & 1) | (on_display() << 1) |
             ((ccc43_switch & 3) << 2) | ((dbg_last & 1) << 4));
-    dbg_nop(0xB00000 | ((dbg_bottom_min & 0xFF) << 8) | (dbg_tiles & 0xFF));
-    dbg_nop(0xC00000 | (dbg_top & 0xFFFF));
 }
 
 /* Called from the sceGuDrawArray trampoline. Returns the vertex pointer to use. */
@@ -170,6 +188,7 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     (void)prim;
     if (!ccc43_enabled || !(vtype & 0x800000) || !verts || count <= 0)
         return (void *)verts;
+    scan_list();
     dbg_frame_state();
     if (!on_display())
         return (void *)verts;
@@ -240,10 +259,6 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
         box_tiles++;
     if (ccc43_full_ui)
         return (void *)verts;
-    /* Copies of render targets in VRAM (screen captures, dimmed backdrops, effects)
-     * must stay aligned with the 3D view; untextured full-screen draws are fades. */
-    if (tc && tex_in_vram())
-        return (void *)verts;
     if (tc == 0 && minx <= 0 && maxx >= SCREEN_W && miny <= 0 && maxy >= SCREEN_H)
         return (void *)verts;
 
@@ -269,6 +284,7 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
 /* Replaces the jal to the internal scissor function inside sceGuScissor. */
 void ccc43_scissor(void *ctx, int x, int y, int w, int h)
 {
+    scan_list();
     if (ccc43_enabled && on_display() && !ccc43_full_ui && !(x <= 0 && y <= 0 && x + w >= SCREEN_W && y + h >= SCREEN_H)) {
         int top = shrink_y_int(y);
         int bot = shrink_y_int(y + h);
@@ -284,6 +300,7 @@ void ccc43_scissor(void *ctx, int x, int y, int w, int h)
 void ccc43_set_matrix(void *ctx, int type, const float *m)
 {
     float mtx_copy[16];   /* the matrix is copied into the display list immediately */
+    scan_list();
     if (ccc43_enabled && type == 0 && m && on_display()) {
         copy_bytes((u8 *)mtx_copy, (const u8 *)m, sizeof(mtx_copy));
         if (mtx_copy[15] == 0.0f && mtx_copy[11] != 0.0f) {
@@ -309,15 +326,7 @@ void ccc43_set_matrix(void *ctx, int type, const float *m)
 
 
 
-typedef void (*GuDrawBufferListFn)(int psm, void *fbp, int fbw);
-#define sceGuDrawBufferList ((GuDrawBufferListFn)0x089968A0)
 
-/* Replaces every jal to sceGuDrawBufferList: remember the current render target. */
-void ccc43_draw_buffer_list(int psm, void *fbp, int fbw)
-{
-    ccc43_cur_fbp = (u32)fbp;
-    sceGuDrawBufferList(psm, fbp, fbw);
-}
 
 typedef int (*DisplaySetFrameBufFn)(void *topaddr, int bufferwidth, int pixelformat, int sync);
 #define sceDisplaySetFrameBuf ((DisplaySetFrameBufFn)0x089A68F4)   /* import stub */
@@ -335,6 +344,7 @@ int ccc43_frame_end(void *topaddr, int bufferwidth, int pixelformat, int sync)
         ccc43_switch = 0;
     }
     ccc43_cur_fbp = 0;
+    scan_p = 0;
     dbg_emitted = 0;
     return sceDisplaySetFrameBuf(topaddr, bufferwidth, pixelformat, sync);
 }

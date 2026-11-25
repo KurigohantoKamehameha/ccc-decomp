@@ -25,15 +25,6 @@ ccc43_draw_tramp:
     j     0x08996AC4
     nop
 
-/* ie2d texture bind hook (0x088F0EB4): remember the texture address being bound ($a3). */
-    .globl ccc43_tex_tramp
-ccc43_tex_tramp:
-    lui   $at, %hi(ccc43_last_tex)
-    sw    $a3, %lo(ccc43_last_tex)($at)
-    and   $a0, $a3, $a0
-    j     0x088F0EBC
-    lui   $a3, 0xA000
-
 /* sceGuDrawArrayN entry hook (0x08996B8C): prim a0, vtype a1, count a2, n a3, indices t0, verts t1.
  * Entry word replaced with "j ccc43_drawn_tramp"; the delay slot (relocated lui $v1) runs first. */
     .globl ccc43_drawn_tramp
@@ -66,17 +57,3 @@ ccc43_drawn_tramp:
     j     0x08996B94
     nop
 
-/* Calls to the libgu list start (0x08995C68): it re-emits the context's draw buffer,
- * i.e. drawing goes back to the display. Tail-jump keeps all arguments and $ra. */
-    .globl ccc43_start_tramp
-ccc43_start_tramp:
-    lui   $at, %hi(ccc43_cur_fbp)
-    j     0x08995C68
-    sw    $zero, %lo(ccc43_cur_fbp)($at)
-
-/* Calls to sceGuDrawBuffer (0x089962CC, psm a0, fbp a1, fbw a2). */
-    .globl ccc43_drawbuffer_tramp
-ccc43_drawbuffer_tramp:
-    lui   $at, %hi(ccc43_cur_fbp)
-    j     0x089962CC
-    sw    $a1, %lo(ccc43_cur_fbp)($at)
