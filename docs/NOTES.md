@@ -1,0 +1,34 @@
+# Fate/Extra CCC (NPJH50505) — RE notes
+
+## Binaries (bin/, never commit)
+- jp_dump.bin  — PPSSPP-decrypted JP EBOOT, sha1 ea74f1ccea0b42c416930a92781ad42ae6603a99
+- en_eboot.bin — English v1.0 EBOOT (plain ELF), sha1 64773d23a233cc7c86a222714b8516be91f5871a
+- en_boot.bin  — BOOT.BIN from EN ISO (zero-filled dummy)
+
+## Layout
+- PRX (type 0xFFA0), module name FATE_MAIN, load base in PPSSPP 0x08804000
+- .text 0x08804000–0x089A67AC (0x1A27AC bytes), ~6.2k jal targets (+ indirect/virtual)
+- 721 VFPU instructions only; section names/symbols stripped
+- Engine: Imageepoch "IePSPlib" (C++), CRI middleware (CRI FS 2.56, built "GCC3003 SCE06060010")
+- Game compiler: TBD (CRI libs are GCC-based; game code not yet fingerprinted)
+
+## JP vs EN
+- Only 231 diff runs / 4751 bytes in loaded segment -> EN = small boot hooks;
+  main EN code injected at runtime after PRELOAD.pak (~0x08D5F0F0+, see ccc-tl/translation-tools)
+
+## Known functions (JP addresses, confirmed as jal targets)
+- 0x088E7C28 text renderer (GameDrawText)
+- 0x088EBBD4 formatted text draw
+- 0x088BA4D8 text width measure
+- 0x0898CF24 memcpy, 0x0898CE90 memcmp, 0x0898D4A0 strcmp, 0x0898D518 strlen, 0x0898D4D4 strcpy
+
+## 2D library region (ie2d) ~0x088E0000–0x088F3000
+- 0x088EDDCC refs ie2d_prim_filter_psp.cpp
+- 0x088F19F4 refs ie2d_texbnk_psp.cpp
+- 3D: IePSPModel.cpp 0x088FB440, ie3d_shadow.cpp 0x088F9A0C
+- main.cpp ref 0x0896C4C4
+
+## Next
+- Find libgu (sceGuDrawArray / sceGuScissor) statically linked; trace 2D through-mode draws from ie2d
+- Find projection setup (sceGumPerspective-like / proj matrix upload) for 3D aspect
+- Compiler fingerprint
