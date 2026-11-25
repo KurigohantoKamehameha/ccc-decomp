@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the 4:3 hook code and apply it to a decrypted FATE_MAIN EBOOT.
 
-usage: build.py IN_EBOOT OUT_EBOOT [--hor-minus]
+usage: build.py IN_EBOOT OUT_EBOOT [--hor-minus] [--debug]
+  --debug  write the classifier state into the display list (see tools/gedump.py)
 
 How the code is injected:
   The PRX has two LOAD segments: text/data (vaddr 0) and BSS (vaddr 0x229600, NOBITS).
@@ -34,9 +35,9 @@ def run(cmd):
     subprocess.run(cmd, check=True)
 
 
-def build(out_dir, hor_minus):
+def build(out_dir, hor_minus, debug=False):
     os.makedirs(out_dir, exist_ok=True)
-    defs = ['-DCCC43_HOR_MINUS'] if hor_minus else []
+    defs = (['-DCCC43_HOR_MINUS'] if hor_minus else []) + (['-DCCC43_DEBUG'] if debug else [])
     o1, o2 = os.path.join(out_dir, 'tramp.o'), os.path.join(out_dir, 'ccc43.o')
     elf, binf = os.path.join(out_dir, 'ccc43.elf'), os.path.join(out_dir, 'ccc43.bin')
     run(['mips-linux-gnu-gcc', *CFLAGS, '-c', os.path.join(HERE, 'tramp.S'), '-o', o1])
@@ -72,8 +73,8 @@ def jal_rel(target):
     return 0x0C000000 | (((target - BASE) >> 2) & 0x03FFFFFF)
 
 
-def patch(in_path, out_path, hor_minus=False):
-    code, syms, end, code2 = build(os.path.join(HERE, '..', 'build', 'hor' if hor_minus else 'vert'), hor_minus)
+def patch(in_path, out_path, hor_minus=False, debug=False):
+    code, syms, end, code2 = build(os.path.join(HERE, '..', 'build', ('hor' if hor_minus else 'vert') + ('-dbg' if debug else '')), hor_minus, debug)
     if end > LIMIT:
         sys.exit('hook code too large: ends at 0x%08X (limit 0x%08X)' % (end, LIMIT))
     d = bytearray(open(in_path, 'rb').read())
@@ -135,4 +136,4 @@ def patch(in_path, out_path, hor_minus=False):
 
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    patch(args[0], args[1], '--hor-minus' in sys.argv)
+    patch(args[0], args[1], '--hor-minus' in sys.argv, '--debug' in sys.argv)
