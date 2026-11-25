@@ -174,6 +174,11 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
         if (y < miny) miny = y;
         if (y > maxy) maxy = y;
     }
+    /* Colourless textured s16 sprites (vtype 0x800102) are copies of off-screen
+     * render targets (the composited 3D view, blur/dim buffers): not UI. */
+    if ((vtype & 0xFFFFFF) == 0x800102)
+        return (void *)verts;
+
     /* Track which parts of the screen the 2D layer covers. If the previous frame's
      * 2D covered (almost) the whole screen it is a menu / narration / load screen:
      * those are left exactly as the game draws them (full screen). */
@@ -240,15 +245,9 @@ void ccc43_set_matrix(void *ctx, int type, const float *m)
             mtx_copy[9] *= S_F;
             mtx_copy[13] *= S_F;
 #endif
-        } else if (!ccc43_full_ui && mtx_copy[15] == 1.0f && mtx_copy[11] == 0.0f && mtx_copy[3] == 0.0f && mtx_copy[7] == 0.0f) {
-            /* orthographic: shrink Y in clip space around the pivot
-             * (clip y = +1 is the top, -1 the bottom of the screen) */
-            float pc = ccc43_frame_3d ? -1.0f : 0.0f;
-            mtx_copy[1] *= S_F;
-            mtx_copy[5] *= S_F;
-            mtx_copy[9] *= S_F;
-            mtx_copy[13] = pc + (mtx_copy[13] - pc) * S_F;
         }
+        /* Orthographic projections are full-screen effects (flashes, overlays):
+         * they are left alone so they keep covering the whole screen. */
         m = mtx_copy;
     }
     guSetMatrixInternal(ctx, type, m);
