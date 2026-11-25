@@ -76,8 +76,8 @@ class Ctx(dict):
     pass
 
 
-def run(name, ls, nargs_choice):
-    ctx = Ctx(gptr={}, nid=0, params={}, fparams={}, gnodes={}, globals={}, calls={}, temps=[], callidx=0, rettypes=set())
+def run(name, ls, nargs_choice, structured=False, swap=False):
+    ctx = Ctx(swap=swap, structured=structured, gptr={}, nid=0, params={}, fparams={}, gnodes={}, globals={}, calls={}, temps=[], callidx=0, rettypes=set())
 
     def new_state():
         return {'regs': {}, 'set': set(), 'cmp': None}
@@ -255,6 +255,8 @@ def run(name, ls, nargs_choice):
             e = {'addu': '(%s + %s)', 'subu': '(%s - %s)', 'and': '(%s & %s)', 'or': '(%s | %s)', 'xor': '(%s ^ %s)',
                  'nor': '~(%s | %s)', 'slt': '(%s < %s)', 'sltu': '((unsigned int)%s < (unsigned int)%s)',
                  'sllv': '(%s << %s)', 'srlv': '((unsigned int)%s >> %s)', 'srav': '(%s >> %s)'}[op] % (x.expr, y.expr)
+            if op == 'addu' and ctx['swap']:
+                e = '(%s + %s)' % (y.expr, x.expr)
             if op == 'subu' and a[1] == 'zero':
                 e = '(-%s)' % y.expr
             if op == 'sltu' and a[1] == 'zero':
@@ -328,22 +330,46 @@ def run(name, ls, nargs_choice):
         fv.callres = i
         st['regs']['f0'] = fv
 
-    def walk(pc, st, depth):
-        if depth > 12:
+    def cp(st):
+        return {'regs': dict(st['regs']), 'set': set(st['set']), 'cmp': st['cmp'], 'clobbered': set(st.get('clobbered', set()))}
+
+    def merge(a, b):
+        m = cp(a)
+        m['regs'] = {r: v for r, v in a['regs'].items() if r in b['regs'] and b['regs'][r].expr == v.expr}
+        m['clobbered'] = a.get('clobbered', set()) | b.get('clobbered', set())
+        return m
+
+    def cond_of(st, op, a, base):
+        if base in ('bc1t', 'bc1f'):
+            if not st['cmp']:
+                raise Fail('fcmp')
+            return st['cmp'] if base == 'bc1t' else '!%s' % st['cmp']
+        x = get(st, a[0])
+        if base in ('beq', 'bne'):
+            y = get(st, a[1])
+            return '(%s %s %s)' % (x.expr, '==' if base == 'beq' else '!=', y.expr)
+        return {'beqz': '(%s == 0)', 'bnez': '(%s != 0)', 'bltz': '(%s < 0)', 'bgez': '(%s >= 0)',
+                'blez': '(%s <= 0)', 'bgtz': '(%s > 0)'}[base] % x.expr
+
+    def walk(pc, st, depth, end=None):
+        """Returns (items, state at end) when end is reached, else (items, None) ending in RET."""
+        if depth > 14:
             raise Fail('deep')
         out = []
         while True:
-            if pc >= len(ls):
+            if end is not None and pc == end:
+                return out, st
+            if pc >= len(ls) or (end is not None and pc > end):
                 raise Fail('fell off')
             l = ls[pc]
             op, _, rest = l.partition(' ')
             a = [x.strip() for x in rest.split(',')] if rest else []
             if op == 'jr' and a == ['ra']:
+                if end is not None:
+                    raise Fail('ret in region')
                 exec1(st, ls[pc + 1], out)
-                rv = st['regs'].get('v0')
-                rf = st['regs'].get('f0')
-                out.append(('RET', rv, rf))
-                return out
+                out.append(('RET', st['regs'].get('v0'), st['regs'].get('f0')))
+                return out, None
             if op == 'jal':
                 exec1(st, ls[pc + 1], out)
                 call(st, a[0], out)
@@ -353,44 +379,77 @@ def run(name, ls, nargs_choice):
                 tgt = int(a[-1], 16) // 4
                 if tgt <= pc:
                     raise Fail('loop')
-                likely = op.endswith('l') and op not in ('bnel', 'beql') or op in ('bnel', 'beql')
+                likely = op in ('bnel', 'beql') or (op.endswith('l') and op != 'b')
                 base = op[:-1] if likely else op
                 if op == 'b':
+                    if end is not None and tgt > end:
+                        raise Fail('b out of region')
                     exec1(st, ls[pc + 1], out)
                     pc = tgt
                     continue
-                if base in ('bc1t', 'bc1f'):
-                    if not st['cmp']:
-                        raise Fail('fcmp')
-                    cond = st['cmp'] if base == 'bc1t' else '!%s' % st['cmp']
-                else:
-                    x = get(st, a[0])
-                    if base in ('beq', 'bne'):
-                        y = get(st, a[1])
-                        cond = '(%s %s %s)' % (x.expr, '==' if base == 'beq' else '!=', y.expr)
-                    else:
-                        cond = {'beqz': '(%s == 0)', 'bnez': '(%s != 0)', 'bltz': '(%s < 0)', 'bgez': '(%s >= 0)',
-                                'blez': '(%s <= 0)', 'bgtz': '(%s > 0)'}[base] % x.expr
+                cond = cond_of(st, op, a, base)
+                if ctx['structured'] and (end is None or tgt <= end):
+                    try:
+                        st_t = cp(st)
+                        pre = []
+                        if likely:
+                            exec1(st_t, ls[pc + 1], pre)
+                            st_f = cp(st)
+                        else:
+                            exec1(st, ls[pc + 1], out)
+                            st_t = cp(st)
+                            st_f = cp(st)
+                        # then-region: fall-through up to tgt; may end with `b J` (if/else)
+                        k = tgt - 2
+                        if k > pc + 1 and ls[k].split(' ')[0] == 'b' and int(ls[k].split(',')[-1].split()[-1], 16) // 4 > tgt:
+                            J = int(ls[k].split(',')[-1].split()[-1], 16) // 4
+                            if end is not None and J > end:
+                                raise Fail('else out')
+                            o_f, s_f = walk(pc + 2, st_f, depth + 1, k)
+                            exec1(s_f, ls[k + 1], o_f)
+                            o_t, s_t = walk(tgt, st_t, depth + 1, J)
+                            if pre:
+                                raise Fail('likely else')
+                            out.append(('IFE', cond, o_t, o_f))
+                            st = merge(s_t, s_f)
+                            pc = J
+                            continue
+                        o_f, s_f = walk(pc + 2, st_f, depth + 1, tgt)
+                        if pre:
+                            out.append(('IFE', cond, pre, o_f))
+                            st = merge(st_t, s_f)
+                        else:
+                            out.append(('IFN', cond, o_f))
+                            st = merge(st_t, s_f)
+                        pc = tgt
+                        continue
+                    except Fail:
+                        if end is not None:
+                            raise
+                        ctx['structured'] = False
+                        raise Fail('restructure')
+                if end is not None:
+                    raise Fail('branch out')
                 if likely:
-                    st2 = copy.deepcopy(st)
+                    st2 = cp(st)
                     o2 = []
                     exec1(st2, ls[pc + 1], o2)
-                    taken = o2 + walk(tgt, st2, depth + 1)
-                    rest_ = walk(pc + 2, st, depth + 1)
+                    taken = o2 + walk(tgt, st2, depth + 1)[0]
+                    rest_ = walk(pc + 2, st, depth + 1)[0]
                 else:
                     exec1(st, ls[pc + 1], out)
-                    st2 = copy.deepcopy(st)
-                    taken = walk(tgt, st2, depth + 1)
-                    rest_ = walk(pc + 2, st, depth + 1)
+                    st2 = cp(st)
+                    taken = walk(tgt, st2, depth + 1)[0]
+                    rest_ = walk(pc + 2, st, depth + 1)[0]
                 out.append(('IF', cond, taken))
                 out.extend(rest_)
-                return out
+                return out, None
             if op in ('j', 'jalr'):
                 raise Fail('jump')
             exec1(st, l, out)
             pc += 1
 
-    tree = walk(0, new_state(), 0)
+    tree = walk(0, new_state(), 0)[0]
     return ctx, tree
 
 
@@ -488,6 +547,11 @@ def render(name, ctx, tree, rettype, inv=0):
                 for m in re.findall(r'\br(\d+)\b', it[1]):
                     used.add(int(m))
                 scan(it[2])
+            elif it[0] in ('IFN', 'IFE'):
+                for m in re.findall(r'\br(\d+)\b', it[1]):
+                    used.add(int(m))
+                for sub in it[2:]:
+                    scan(sub)
             elif isinstance(it, str):
                 for m in re.findall(r'\br(\d+)\b', it):
                     used.add(int(m))
@@ -520,6 +584,10 @@ def render(name, ctx, tree, rettype, inv=0):
                     o.append('%s;' % it[2])
             elif it[0] == 'IF':
                 o.append('if %s { %s }' % (it[1], emit(it[2])))
+            elif it[0] == 'IFN':
+                o.append('if (!%s) { %s }' % (it[1], emit(it[2])))
+            elif it[0] == 'IFE':
+                o.append('if %s { %s } else { %s }' % (it[1], emit(it[2]), emit(it[3])))
             elif it[0] == 'RET':
                 if rettype == 'void':
                     o.append('return;')
@@ -544,13 +612,18 @@ def drafts(name, ls):
     nifs = sum(1 for l in ls if l.split(' ')[0] in BR and l.split(' ')[0] != 'b')
     masks = [0, (1 << nifs) - 1] + [1 << k for k in range(min(nifs, 3))] if nifs else [0]
     masks = list(dict.fromkeys(masks))
+    runs = []
     for ch in choices[:40]:
-        try:
-            ctx, tree = run(name, ls, ch)
-        except Fail as e:
-            if str(e) == 'nargs':
+        for structured, swap in ((True, False), (False, False), (True, True), (False, True)):
+            if swap and not any(l.startswith('addu ') for l in ls):
                 continue
-            raise
+            try:
+                runs.append((ch, run(name, ls, ch, structured, swap)))
+            except Fail as e:
+                if str(e) in ('nargs', 'restructure') or structured:
+                    continue
+                raise
+    for ch, (ctx, tree) in runs:
         for inv in masks:
             for rt in ('int', 'void', 'unsigned char', 'float', 'void*'):
                 try:
