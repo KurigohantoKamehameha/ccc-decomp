@@ -75,3 +75,7 @@
 - Dump 15 (Kiara): six untextured 160x136 quads tile the whole screen (a colour tint) and made the
   dialogue look like full-screen UI. Build 11 ignores any single draw >= 1/8 of the screen for
   coverage. tools/classify_dumps.py replays the detection; all 15 dumps classify correctly.
+- Dump 16 (Sakura, flickering) classifies as dialogue, so the flicker came from *when* frames were
+  classified: colour clears also happen in off-screen targets the fbp tracking can miss, which
+  classified half-drawn frames. Build 12 classifies once per displayed frame by hooking libgu's
+  three jal sceDisplaySetFrameBuf (0x089961E4, 0x089962AC, 0x089967E8) and resets fbp there.

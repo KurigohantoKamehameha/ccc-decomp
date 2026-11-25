@@ -93,6 +93,8 @@ def patch(in_path, out_path, hor_minus=False):
     w(0x088F0EB8, 0x00000000, 0x3C07A000)                         # lui a3,0xA000
     w(0x08996B8C, j(syms['ccc43_drawn_tramp']), 0x27BDFFF0)       # addiu sp,sp,-16 (DrawArrayN)
     w(0x08996E1C, jal_rel(syms['ccc43_clear']), 0x0C064F3B)       # jal guClearInternal
+    for site in (0x089961E4, 0x089962AC, 0x089967E8):             # jal sceDisplaySetFrameBuf
+        w(site, jal_rel(syms['ccc43_frame_end']), jal_rel(0x089A68F4))
     for site in DRAWBUFFERLIST_CALLS:                              # jal sceGuDrawBufferList
         w(site, jal_rel(syms['ccc43_draw_buffer_list']), jal_rel(0x089968A0))
 
