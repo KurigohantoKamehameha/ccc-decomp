@@ -106,3 +106,15 @@
 - Dead End screen (build 16): a black full-screen backdrop drawn behind the dialogue box was shrunk
   with the box, leaving a band of the previous scene at the top. Build 17: single draws >= 1/8 of
   the screen are never shrunk (and never counted).
+
+## Build 18 (diagnostic)
+- Report on build 17: flicker when the speaking character changes. Dump 28 was a full-screen
+  narration panel (15 full-height strips + text, top=300): correctly left untouched; no flicker
+  frame captured. The large draws in dialogue dumps are only the 6x 160x136 untextured tints, so
+  build 17's "never shrink large draws" rule does not touch portraits.
+- Leaving dialogue mode without clear full-screen UI now waits 45 frames (was 20).
+- Debug NOPs are back (real GE NOPs, command 0x00): payload 0xA = last 20 frames of the dialogue
+  test, 0xB = full_ui/switch/bottom_ok/top, 0xC = box tiles. `tools/gedump.py` decodes them, so a
+  dump taken during a flicker shows which test failed and for how long.
+- Lesson: debug words must use command 0x00; 0x0A/0x0B/0x0C are CALL/RET/END.
+- Freed space: removed the untextured full-screen check in ccc43_draw (covered by the 1/8 rule).

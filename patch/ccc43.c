@@ -71,6 +71,21 @@ static u32 popcount(u32 v)
  * at most a portrait on one side). Menus, narration, load screens, battle and
  * dungeon HUDs fail one of the two tests and are left exactly as the game draws them. */
 static u32 last_top;
+static u32 dbg_hist, dbg_state, dbg_tiles, dbg_done;
+
+/* Debug: GE NOP commands carry the classifier history into PPSSPP frame dumps
+ * (NOP payload 0xA_____ = last 20 frames' dialogue test, bit 0 newest; 0xB_____ = full_ui |
+ * switch<<1 | bottom_ok<<7 | top cells<<8; 0xC_____ = box tiles of the last frame). */
+static void dbg_emit(void)
+{
+    u32 *list = *(u32 **)0x08AF2CCC;
+    u32 *cur = (u32 *)list[2];
+    *cur++ = 0x00A00000 | (dbg_hist & 0xFFFFF);
+    *cur++ = 0x00C00000 | (dbg_tiles & 0xFFFFF);
+    *cur++ = 0x00B00000 | dbg_state | ccc43_full_ui | ccc43_switch << 1;
+    list[2] = (u32)cur;
+    dbg_done = 1;
+}
 
 static u32 classify_dialogue(void)
 {
@@ -85,8 +100,13 @@ static u32 classify_dialogue(void)
     r = box_tiles;
     box_tiles = 0;
     last_top = top;
+    /* diagnostics: per-frame history of each test, written into frame dumps */
+    dbg_state = bottom_ok << 7 | (top < 255 ? top : 255) << 8;
+    dbg_tiles = r;
     /* the dialogue box itself is built from many 32x32 tiles (~90 per frame) */
-    return bottom_ok && top < 300 * 7 / 10 && r >= 40;
+    bottom_ok = bottom_ok && top < 300 * 7 / 10 && r >= 40;
+    dbg_hist = dbg_hist << 1 | bottom_ok;
+    return bottom_ok;
 }
 
 
@@ -172,6 +192,8 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     scan_list();
     if (!on_display())
         return (void *)verts;
+    if (!dbg_done)
+        dbg_emit();
 
     tc = vtype & 3;
     col = (vtype >> 2) & 7;
@@ -240,8 +262,6 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     if ((vtype & 0xFFFFFF) == 0x800182 && maxx - minx == 32 && maxy - miny == 32 && miny >= 150)
         box_tiles++;
     if (ccc43_full_ui)
-        return (void *)verts;
-    if (tc == 0 && minx <= 0 && maxx >= SCREEN_W && miny <= 0 && maxy >= SCREEN_H)
         return (void *)verts;
 
     dst = (u8 *)sceGuGetMemory((int)(n * vsize));
@@ -321,8 +341,8 @@ int ccc43_frame_end(void *topaddr, int bufferwidth, int pixelformat, int sync)
     u32 full = !classify_dialogue();
     /* Enter dialogue after 2 agreeing frames. Leave it after 2 frames only when the
      * screen is clearly full-screen UI (menu, narration); otherwise, e.g. while the
-     * box and portrait are swapped between speakers, wait 20 frames. */
-    u32 need = (full && last_top < 300 * 7 / 10) ? 20 : 2;
+     * box and portrait are swapped between speakers, wait 45 frames. */
+    u32 need = (full && last_top < 300 * 7 / 10) ? 45 : 2;
     if (full == ccc43_full_ui)
         ccc43_switch = 0;
     else if (++ccc43_switch >= need) {
@@ -331,5 +351,6 @@ int ccc43_frame_end(void *topaddr, int bufferwidth, int pixelformat, int sync)
     }
     ccc43_cur_fbp = 0;
     scan_p = 0;
+    dbg_done = 0;
     return sceDisplaySetFrameBuf(topaddr, bufferwidth, pixelformat, sync);
 }
