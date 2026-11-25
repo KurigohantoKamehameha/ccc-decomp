@@ -1,0 +1,40 @@
+# FATE_MAIN (JP, NPJH50505) — symbol map, absolute PPSSPP addresses (base 0x08804000)
+# format: ADDRESS NAME  # notes / confidence
+
+# --- libgu (statically linked, ~0x08996000-0x08998700) ---
+0x08996944 sceGuEnable?          # called with GU state ids (9=TEXTURE_2D, 4=BLEND); 62 callers
+0x089969F8 sceGuDisable?         # 81 callers
+0x08996A90 sceGuSetMatrix        # (type, ScePspFMatrix4*) -> 0x089978E8(ctx,type,mtx); 51 callers
+0x08996ABC sceGuDrawArray        # (prim, vtype, count, indices, vertices); 54 callers, emits VTYPE/BASE/IADDR/VADDR/PRIM
+0x08996B8C sceGuDrawArrayN       # 9 callers
+0x08996E08 sceGuDisable_or_state?  # called with a0=6 from camera
+0x08996E30 sceGuViewport?        # called from camera viewport setup
+0x08997548 sceGuScissor          # (x, y, w, h) -> 0x089983E4(ctx,...); 26 callers
+0x089978E8 guSetMatrix_internal  # dispatches on type 0..3, emits PROJ(0x3E/0x3F)/VIEW/WORLD/TGEN
+0x089983E4 guScissor_internal    # emits SCISSOR1/2 (0xD4/0xD5), REGION (0x15/0x16)
+0x08998650 guCheckStall?         # called at end of sceGuDrawArray
+
+# --- libm ---
+0x08988A60 atanf
+0x08989088 tanf
+0x0898A7CC atan2f
+
+# --- libc (from ccc-tl/translation-tools) ---
+0x0898CE90 memcmp
+0x0898CF24 memcpy
+0x0898D4A0 strcmp
+0x0898D4D4 strcpy
+0x0898D518 strlen
+
+# --- IePSPlib 2D (ie2d), ~0x088E0000-0x088F3000 ---
+0x088BA4D8 Text_Measure          # text width (translation-tools)
+0x088E7C28 Text_Draw             # GameDrawText (translation-tools)
+0x088EBBD4 Text_DrawFormatted    # (translation-tools)
+# through-mode sceGuDrawArray call sites (vtype & 0x800000): 0x088E26A0 0x088EC850 0x088EDB28
+#   0x088EE7F4 0x088EE9FC 0x088EEB48 0x088EEBF4 0x088EECA0 0x088EF098 0x088EF93C 0x088EFB30
+#   0x088EFD38 0x088EFF04 0x08917C14 0x08950250 (+ unresolved vtype at 0x088E1E20 0x088E210C 0x088E2394 ...)
+
+# --- IePSPlib 3D camera, ~0x088F2000-0x088F3400 ---
+0x088F2B24 Camera_SetFov?        # default 0.7854 (pi/4); camera obj +0xC=width(480) +0x10=height(272)
+0x088F2740 (code) hfov->vfov conversion using aspect 480/272 (0x3FE1E1E2)
+0x088F3200 Camera_ApplyViewport? # uses width/height, calls 0x08996E30
