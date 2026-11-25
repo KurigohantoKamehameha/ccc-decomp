@@ -53,8 +53,10 @@ def build(out_dir, hor_minus):
     end = 0
     for line in subprocess.run(['mips-linux-gnu-size', '-A', '-x', elf], capture_output=True, text=True, check=True).stdout.splitlines():
         parts = line.split()
-        if len(parts) == 3 and parts[0] in ('.text', '.rodata', '.data', '.bss'):
+        if len(parts) == 3 and parts[0] in ('.text', '.rodata', '.data'):
             end = max(end, int(parts[2], 16) + int(parts[1], 16))
+        if len(parts) == 3 and parts[0] == '.bss':
+            syms['__bss_start'], syms['__bss_size'] = int(parts[2], 16), int(parts[1], 16)
     return open(binf, 'rb').read(), syms, end
 
 
@@ -92,7 +94,6 @@ def patch(in_path, out_path, hor_minus=False):
     w(0x088F0EB4, j(syms['ccc43_tex_tramp']), 0x00E42024)         # and a0,a3,a0
     w(0x088F0EB8, 0x00000000, 0x3C07A000)                         # lui a3,0xA000
     w(0x08996B8C, j(syms['ccc43_drawn_tramp']), 0x27BDFFF0)       # addiu sp,sp,-16 (DrawArrayN)
-    w(0x08996E1C, jal_rel(syms['ccc43_clear']), 0x0C064F3B)       # jal guClearInternal
     for site in (0x089961E4, 0x089962AC, 0x089967E8):             # jal sceDisplaySetFrameBuf
         w(site, jal_rel(syms['ccc43_frame_end']), jal_rel(0x089A68F4))
     for site in (0x088E2D30, 0x088E3164, 0x08917988, 0x08917B48):  # jal libgu list start
@@ -100,6 +101,12 @@ def patch(in_path, out_path, hor_minus=False):
     w(0x088E2D40, jal_rel(syms['ccc43_drawbuffer_tramp']), jal_rel(0x089962CC))
     for site in DRAWBUFFERLIST_CALLS:                              # jal sceGuDrawBufferList
         w(site, jal_rel(syms['ccc43_draw_buffer_list']), jal_rel(0x089968A0))
+
+    # --- zero-initialised hook variables live in unused assert strings (see link.ld) ---
+    bss, bss_size = syms.get('__bss_start', 0), syms.get('__bss_size', 0)
+    if bss_size:
+        assert d[off(0x089BE420):off(0x089BE420) + 2] == b'p:', 'assert strings not where expected'
+        d[off(bss):off(bss) + bss_size] = bytes(bss_size)
 
     # --- segment 1: BSS -> file-backed, extended with the hook code ---
     phoff = struct.unpack_from('<I', d, 0x1C)[0]
@@ -116,7 +123,7 @@ def patch(in_path, out_path, hor_minus=False):
     open(out_path, 'wb').write(d)
     print('%s: hooks at 0x%08X-0x%08X (%d bytes), mode %s' % (
         out_path, CODE_ADDR, end, len(code), 'Hor-' if hor_minus else 'Vert+'))
-    for n in ('ccc43_draw_tramp', 'ccc43_draw', 'ccc43_scissor', 'ccc43_set_matrix', 'ccc43_enabled'):
+    for n in ('ccc43_draw_tramp', 'ccc43_draw', 'ccc43_scissor', 'ccc43_set_matrix', 'ccc43_enabled', '__bss_start', '__bss_size'):
         print('  %-18s 0x%08X' % (n, syms[n]))
 
 

@@ -85,6 +85,9 @@ def draws(path):
             for i in range(sz // 4):
                 w = struct.unpack_from('<I', buf, ptr + 4 * i)[0]
                 c, a = w >> 24, w & 0xFFFFFF
+                if c == 0x00 and (a >> 20) in (0xA, 0xB, 0xC):
+                    yield dict(nop=a)
+                    continue
                 if c == 0x12:
                     st['vtype'] = a
                 elif c == 0xA0:
@@ -115,6 +118,9 @@ def draws(path):
 if __name__ == '__main__':
     only_through = '--through' in sys.argv
     for dr in draws(sys.argv[1]):
+        if 'nop' in dr:
+            print('  DBG %06X' % dr['nop'])
+            continue
         if only_through and not dr['through']:
             continue
         bb = dr['bbox']

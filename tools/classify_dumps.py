@@ -16,6 +16,8 @@ S = 34 / 45
 def classify(path, pivot):
     rows, tiles = [0] * 17, 0
     for d in draws(path):
+        if 'nop' in d:
+            continue
         if not d['through'] or (d['fb'] & 0x1FFFFF) >= 0x88000 or not d['bbox'] or d['i'] == 0:
             continue
         if d['vtype'] & 0xFFFFFF == 0x800102:          # render-target copy sprite
