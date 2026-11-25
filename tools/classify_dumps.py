@@ -48,8 +48,10 @@ def classify(path, pivot):
     bottom = [bin(rows[r]).count('1') for r in range(12, 16)]
     top = sum(bin(rows[r]).count('1') for r in range(10))
     dlg = all(b >= 29 for b in bottom) and 40 <= tiles < 150 and (top < 210 or tall >= 8)
-    hud = persp and top < 210 and straddle <= 2 and not (rows[8] & rows[9])
-    mode = 'DIALOGUE' if dlg else 'HUD' if hud else 'full'
+    total = sum(bin(r).count('1') for r in rows)
+    hud = persp and total < 510 * 7 // 10 and tall < 8
+    sep = straddle <= 2 and not (rows[8] & rows[9])
+    mode = 'DIALOGUE' if dlg else ('HUD' if sep else 'HUD-C') if hud else 'full'
     return mode, bottom, top, tiles, tall, straddle, dbg
 
 

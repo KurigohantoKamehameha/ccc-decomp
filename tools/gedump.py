@@ -124,7 +124,7 @@ if __name__ == '__main__':
                 print('  DBG history (newest right): ' + format(a & 0xFFFFF, '020b'))
             elif a >> 20 == 0xB:
                 print('  DBG mode=%s switch=%d bottom_ok=%d top=%d tiles_ok=%d hud_ok=%d' % (
-                    ('full', 'dialogue', 'hud', '?')[a & 3], (a >> 2) & 63, (a >> 8) & 1, (a >> 9) & 255,
+                    ('full', 'dialogue', 'hud', 'hud-centre')[a & 3], (a >> 2) & 63, (a >> 8) & 1, (a >> 9) & 255,
                     (a >> 17) & 1, (a >> 18) & 1))
             elif a >> 20 == 0xD:
                 print('  DBG switches=%d history at last switch: %s' % ((a >> 12) & 255, format(a & 0xFFF, '012b')))
