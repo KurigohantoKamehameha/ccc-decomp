@@ -54,6 +54,8 @@ def build(batch, only=None, flags='-O2 -Xc=cp'):
             continue
         ws, vram, names = func_words(f)
         srcs = [pre + v for v in vs]
+        # every candidate is also tried with -Xsched=1 (code from 0x08900000 on is built that way)
+        srcs += ['//FLAGS:-O2 -Xc=cp -Xsched=1\n' + v for v in srcs if not v.startswith('//FLAGS:')]
         # symbols named in the target or the sources
         for s in srcs:
             names.update(re.findall(r'\b(?:func|D)_[0-9A-F]{8}\b|\b[A-Za-z_]\w*\b', s))
