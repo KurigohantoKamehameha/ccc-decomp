@@ -119,7 +119,15 @@ if __name__ == '__main__':
     only_through = '--through' in sys.argv
     for dr in draws(sys.argv[1]):
         if 'nop' in dr:
-            print('  DBG %06X' % dr['nop'])
+            a = dr['nop']
+            if a >> 20 == 0xA:
+                print('  DBG history (newest right): ' + format(a & 0xFFFFF, '020b'))
+            elif a >> 20 == 0xB:
+                print('  DBG full_ui=%d switch=%d bottom_ok=%d top=%d' % (a & 1, (a >> 1) & 63, (a >> 7) & 1, (a >> 8) & 255))
+            elif a >> 20 == 0xC:
+                print('  DBG box_tiles=%d' % (a & 0xFFFFF))
+            else:
+                print('  DBG %06X' % a)
             continue
         if only_through and not dr['through']:
             continue
