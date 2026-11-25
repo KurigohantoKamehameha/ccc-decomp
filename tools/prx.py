@@ -65,3 +65,15 @@ if __name__ == '__main__':
     prx = Prx(sys.argv[1] if len(sys.argv) > 1 else 'bin/jp_dump.bin')
     for lib, nid, name, stub in prx.imports():
         print('%08X  %-22s %s  %s' % (stub, lib, nid, name))
+
+
+def relocs(prx, sec_off=0x22A2F8, sec_size=0x62B10):
+    """Parse the text relocation section (PSP type 0x700000A0).
+    Returns {absolute_address: (type, ofsbase, addrbase)} for relocated words."""
+    out = {}
+    seg_vaddr = [0x0, 0x229600]
+    for o in range(sec_off, sec_off + sec_size, 8):
+        r_off, info = struct.unpack_from('<II', prx.data, o)
+        typ, ofsbase, addrbase = info & 0xFF, (info >> 8) & 0xFF, (info >> 16) & 0xFF
+        out[BASE + seg_vaddr[ofsbase] + r_off] = (typ, ofsbase, addrbase)
+    return out
