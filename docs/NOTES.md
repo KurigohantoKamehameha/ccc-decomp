@@ -60,3 +60,7 @@
   libgu (direct GE writes), another reason to leave full-screen UI alone.
 - ie2d texture tracking (0x088F0EB4) misses some binds: narration strips use VRAM 0x040Exxxx
   but last_tex was stale. Not critical under option B.
+- Dumps 6-9: every scene has one colourless s16 sprite (vtype 0x800102, tex 0x040Cxxxx) = copy of
+  an off-screen render target over the whole screen; counting it made dialogue scenes look
+  "full-screen UI" (Issei unshrunk). Build 6 ignores it. The boot "yellow flash" is drawn with an
+  orthographic projection -> ortho matrices are no longer shrunk.
