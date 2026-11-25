@@ -40,7 +40,8 @@ typedef void (*GuScissorInternalFn)(void *ctx, int x, int y, int w, int h);
 /* Display modes */
 #define MODE_FULL 0   /* leave the 2D layer exactly as the game draws it (menus, narration) */
 #define MODE_DLG  1   /* dialogue scene: shrink the 2D layer towards the bottom edge */
-#define MODE_HUD  2   /* 3D gameplay: shrink each HUD element towards its nearest edge */
+#define MODE_HUD  2   /* 3D gameplay, HUD elements clear of the middle: shrink each towards its nearest edge */
+#define MODE_HUDC 3   /* 3D gameplay with UI across the middle (battle): shrink all of it around the centre */
 
 volatile u32 ccc43_cur_fbp;       /* current draw buffer, read from the display list */
 volatile u32 ccc43_switch;        /* frames the classifier has disagreed with the mode */
@@ -48,8 +49,8 @@ volatile u32 ccc43_mode;          /* MODE_* (zero-initialised: MODE_FULL) */
 static u32 cov_rows[17];          /* 30x17 grid of 16px cells covered by 2D draws this frame */
 static u32 box_tiles;             /* 32x32 UI tiles in the lower part of the screen this frame */
 static u32 tall_draws;            /* full-height strips (narration panel) this frame */
-static u32 straddle;              /* 2D draws crossing the screen's middle line this frame */
 static u32 persp_frame;           /* a perspective projection was set on the display this frame */
+static u32 straddle;              /* 2D draws crossing the screen's middle line this frame */
 
 static void cover(int x0, int y0, int x1, int y1)
 {
@@ -97,29 +98,37 @@ TEXT2 static void dbg_emit(void)
  *   from 40-149 32x32 tiles (~90). Menus drawn over it add many more tiles (dump 7: 213). The top
  *   of the screen must stay mostly free (3D view, a portrait) unless a narration panel is fading
  *   in or out over the box (full-height strips), so speaker/narration changes stay in dialogue.
- * HUD: a 3D frame whose 2D layer leaves most of the top free and has nothing spanning the
- *   middle line (each element is then shrunk towards the edge it sits at: dungeon HUD).
- *   Battle screens and anything else with UI across the middle stay untouched. */
+ * HUD: a 3D frame (dungeon, battle) whose 2D layer covers less than 70% of the screen and has
+ *   no narration panel. If nothing spans the middle line (dungeon) each draw is shrunk towards
+ *   the edge its centre is nearest to; otherwise (battle: panels and banners across the middle,
+ *   touching each other) the whole layer is shrunk around the centre so it stays in one piece.
+ *   Title, menus, narration and the battle result grid cover more and stay untouched. */
 TEXT2 static u32 classify(void)
 {
-    u32 r, top = 0, bottom_ok = 1, tiles = box_tiles, dlg, hud;
+    u32 r, top = 0, total = 0, bottom_ok = 1, tiles = box_tiles, dlg, hud, sep;
     for (r = 12; r <= 15; r++)
         if (popcount(cov_rows[r]) < 29)
             bottom_ok = 0;
-    for (r = 0; r <= 9; r++)
-        top += popcount(cov_rows[r]);
+    for (r = 0; r < 17; r++) {
+        u32 n = popcount(cov_rows[r]);
+        if (r <= 9)
+            top += n;
+        total += n;
+    }
     dlg = bottom_ok && tiles >= 40 && tiles < 150 && (top < 210 || tall_draws >= 8);
-    hud = persp_frame && top < 210 && straddle <= 2 && !(cov_rows[8] & cov_rows[9]);
+    hud = persp_frame && total < 510 * 7 / 10 && tall_draws < 8;
+    sep = straddle <= 2 && !(cov_rows[8] & cov_rows[9]);
     dbg_state = bottom_ok << 8 | (top < 255 ? top : 255) << 9 | (tiles >= 40 && tiles < 150) << 17 | hud << 18;
     dbg_hist = dbg_hist << 1 | dlg;
-    for (r = 0; r < 17; r++)
+    for (r = 0; r < 17; r++) {
         cov_rows[r] = 0;
+    }
     box_tiles = tall_draws = straddle = persp_frame = 0;
     if (dlg)
         return MODE_DLG;
     if (ccc43_mode == MODE_DLG && top >= 210)
         return MODE_FULL | 0x100;   /* narration / menu right after dialogue: switch at once */
-    return hud ? MODE_HUD : MODE_FULL;
+    return hud ? (sep ? MODE_HUD : MODE_HUDC) : MODE_FULL;
 }
 
 /* The two display buffers live at VRAM 0x00000 and 0x44000 (480x272, 512 stride, 16bpp);
@@ -273,7 +282,12 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     /* full-height strips (the narration panel fading over a dialogue box) are never shrunk */
     if (ccc43_mode == MODE_FULL || maxy - miny >= 200)
         return (void *)verts;
-    pv = (ccc43_mode == MODE_DLG || miny + maxy >= SCREEN_H) ? SCREEN_H : 0;
+    if (ccc43_mode == MODE_DLG)
+        pv = SCREEN_H;
+    else if (ccc43_mode == MODE_HUDC)
+        pv = CY;
+    else
+        pv = (miny + maxy >= SCREEN_H) ? SCREEN_H : 0;
 
     dst = (u8 *)sceGuGetMemory((int)(n * vsize));
     if (!dst)
@@ -297,9 +311,10 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
 TEXT2 void ccc43_scissor(void *ctx, int x, int y, int w, int h)
 {
     scan_list();
-    if (on_display() && ccc43_mode == MODE_DLG && !(x <= 0 && y <= 0 && x + w >= SCREEN_W && y + h >= SCREEN_H)) {
-        int top = shrink_y_int(y, SCREEN_H);
-        int bot = shrink_y_int(y + h, SCREEN_H);
+    if (on_display() && (ccc43_mode & 1) && !(x <= 0 && y <= 0 && x + w >= SCREEN_W && y + h >= SCREEN_H)) {
+        int pv = (ccc43_mode == MODE_DLG) ? SCREEN_H : CY;   /* dialogue or battle layer */
+        int top = shrink_y_int(y, pv);
+        int bot = shrink_y_int(y + h, pv);
         y = top;
         h = bot - top;
         if (h < 1) h = 1;

@@ -52,6 +52,8 @@ def build(out_dir, hor_minus):
         parts = line.split()
         if len(parts) == 3 and parts[0] == '.text2':
             syms['__text2_size'] = int(parts[1], 16)
+        if len(parts) == 3 and parts[0] == '.cri_vars':
+            syms['__cri_vars'], syms['__cri_vars_size'] = int(parts[2], 16), int(parts[1], 16)
         if len(parts) == 3 and parts[0] in ('.text', '.rodata', '.data'):
             end = max(end, int(parts[2], 16) + int(parts[1], 16))
         if len(parts) == 3 and parts[0] == '.bss':
@@ -107,6 +109,10 @@ def patch(in_path, out_path, hor_minus=False):
         assert d[off(TEXT2_ADDR):off(TEXT2_ADDR) + 11] == b'E2009091401', 'CRI strings not where expected'
         assert len(code2) <= TEXT2_SIZE
         d[off(TEXT2_ADDR):off(TEXT2_ADDR) + len(code2)] = code2
+    if syms.get('__cri_vars_size'):
+        a, n = syms['__cri_vars'], syms['__cri_vars_size']
+        assert TEXT2_ADDR <= a and a + n <= TEXT2_ADDR + TEXT2_SIZE
+        d[off(a):off(a) + n] = bytes(n)
 
     # --- segment 1: BSS -> file-backed, extended with the hook code ---
     phoff = struct.unpack_from('<I', d, 0x1C)[0]

@@ -151,3 +151,14 @@
 
 ## Build 21
 - HUD after a menu closes: switch full -> HUD after 2 frames (was 6); the user saw a short stretched flash.
+
+## Build 22: battle HUD
+- Battle dumps 40-43 (build 21: mode full): HP bars across the top, a large command/card grid
+  (y 60-260) on the right, a cluster bottom-left, banners across the middle (43). Result grid (44)
+  covers 86%.
+- HUD frames are now any perspective frame with < 70% 2D coverage and no narration panel.
+  Separable layouts (nothing across y=136: dungeon) keep per-draw edge anchoring (MODE_HUD);
+  otherwise MODE_HUDC shrinks the whole layer around y=136 (scissors too).
+- Tried and rejected (simulated on the dumps): grouping draws by the connected run / connected
+  component of the previous frame's 16px grid. Battle elements touch each other in the grid, so
+  components merge (top band + command grid) or one panel gets two pivots and tears apart.
