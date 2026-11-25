@@ -281,17 +281,6 @@ typedef void (*GuClearInternalFn)(void *ctx, int flags);
 /* Replaces the jal to the internal clear inside sceGuClear: a clear starts a new frame/pass. */
 void ccc43_clear(void *ctx, int flags)
 {
-    if ((flags & 1) && on_display()) {   /* colour clear of the screen = new frame */
-        /* Only dialogue scenes are corrected; require two agreeing frames to switch. */
-        u32 full = !classify_dialogue();
-        if (full == ccc43_full_ui)
-            ccc43_switch = 0;
-        else if (++ccc43_switch >= 2) {
-            ccc43_full_ui = full;
-            ccc43_switch = 0;
-        }
-        ccc43_frame_3d = 0;
-    }
     guClearInternal(ctx, flags);
 }
 
@@ -303,4 +292,24 @@ void ccc43_draw_buffer_list(int psm, void *fbp, int fbw)
 {
     ccc43_cur_fbp = (u32)fbp;
     sceGuDrawBufferList(psm, fbp, fbw);
+}
+
+typedef int (*DisplaySetFrameBufFn)(void *topaddr, int bufferwidth, int pixelformat, int sync);
+#define sceDisplaySetFrameBuf ((DisplaySetFrameBufFn)0x089A68F4)   /* import stub */
+
+/* Replaces the jal to sceDisplaySetFrameBuf inside libgu's swap/display functions:
+ * called exactly once per displayed frame, so the frame that was just finished is
+ * classified here, and drawing restarts on a display buffer. */
+int ccc43_frame_end(void *topaddr, int bufferwidth, int pixelformat, int sync)
+{
+    u32 full = !classify_dialogue();
+    if (full == ccc43_full_ui)
+        ccc43_switch = 0;
+    else if (++ccc43_switch >= 2) {
+        ccc43_full_ui = full;
+        ccc43_switch = 0;
+    }
+    ccc43_frame_3d = 0;
+    ccc43_cur_fbp = 0;
+    return sceDisplaySetFrameBuf(topaddr, bufferwidth, pixelformat, sync);
 }
