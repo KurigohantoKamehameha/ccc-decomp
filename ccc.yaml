@@ -1,0 +1,47 @@
+name: Fate/Extra CCC (JP, NPJH50505) FATE_MAIN
+sha1: ccfc172032236f6d95a4c4581c90aff29de71a22
+options:
+  basename: fate_main
+  target_path: bin/jp_image.bin   # relocated image, made by tools/relocate.py
+  elf_path: build/fate_main.elf
+  base_path: .
+  platform: psp
+  compiler: GCC
+  asm_path: asm
+  src_path: src
+  build_path: build
+  ld_script_path: fate_main.ld
+  symbol_addrs_path:
+    - symbols/symbol_addrs.txt
+  undefined_funcs_auto_path: build/undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/undefined_syms_auto.txt
+  find_file_boundaries: True
+  use_legacy_include_asm: False
+  create_c_files: False
+  gp_value: 0
+  add_set_gp_64: False
+  section_order: [".text", ".rodata", ".data", ".bss"]
+  ld_bss_is_noload: True
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  asm_emit_size_directive: False
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+  subalign: 4
+segments:
+  - name: fate_main
+    type: code
+    start: 0x0
+    vram: 0x08804000
+    bss_size: 0x141F04
+    subsegments:
+      - [0x000000, asm]                 # .text: game (0x08804000-~0x0896E000), CRI, libm/libc, libgu
+      - [0x1A27AC, textbin, sceStub_text]   # import stubs (22 libraries)
+      - [0x1A2DFC, rodatabin, misc_data]    # ctors/dtors, lib.ent, lib.stub, sceNid, sceModuleInfo, ...
+      - [0x1A36A0, rodata]              # .rodata (pointers relocated: vtables, tables, strings)
+      - [0x223430, data]                # .data
+      - [0x229460, databin, small_data]
+      - { start: 0x2295E8, type: bss, vram: 0x08A2D600 }
+  - [0x2295E8]

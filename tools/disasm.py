@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Disassemble FATE_MAIN code (Allegrex) with import names resolved.
 
-usage: dis.py ADDR [COUNT]        disassemble COUNT instructions from ADDR
-       dis.py -f ADDR             disassemble one function (until jr ra + delay slot, max 2000)
+usage: disasm.py ADDR [COUNT]        disassemble COUNT instructions from ADDR
+       disasm.py -f ADDR             disassemble one function (until jr ra + delay slot, max 2000)
 """
 import struct
 import sys
