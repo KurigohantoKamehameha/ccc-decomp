@@ -265,3 +265,8 @@
   local. Loops over the element group (480-byte elements at +0x88, count at +0x84) match with
   a local element pointer. `for (i = 0, e = table; ...)` fixes the register order of table scans.
   func_088E4210 (open last session) now matches with the same address idiom.
+- Session 13: second id table D_08B68AD8 (resources, 16-byte slots: owner, id, ?, data).
+  A getter that bounces -1 through the stack returns a 4-byte struct by value (func_088E523C;
+  the matching setter spills its struct argument). Open: func_088E56F0 (resource release: the
+  original reloads the pointer for the free call after a plain beq, as if it were `delete p`
+  with an operator delete at func_0890C958), func_088E5A30 (load order of flags vs table).
