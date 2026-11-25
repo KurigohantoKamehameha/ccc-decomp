@@ -234,3 +234,8 @@
   3. `python3 tools/verify_js.py` emits a snippet that re-checks every src/*.cpp.
 - Matched so far: func_08804018, func_088046EC, func_088E7408 (scratch-buffer fit check),
   Text_Measure (0x088BA4D8).
+- Session 8: 13 more small ie2d functions matched (0x088E0DB0-0x088E1704). Lessons: access
+  fields through structs, not `p + offset` casts (SNC folds casts into an extra addiu);
+  computing a base pointer in its own statement changes the schedule (func_088E1704).
+  Open: func_088E12E4 (returns 1 for state 1..3; the original tests >0, then <0, then ==0
+  separately: switch-like, not reproduced yet).
