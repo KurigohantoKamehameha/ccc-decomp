@@ -128,7 +128,7 @@ TEXT2 static u32 classify(void)
         return MODE_DLG;
     if (ccc43_mode == MODE_DLG && top >= 210)
         return MODE_FULL | 0x100;   /* narration / menu right after dialogue: switch at once */
-    return hud ? (sep ? MODE_HUD : MODE_HUDC) : MODE_FULL;
+    return (hud && sep) ? MODE_HUD : MODE_FULL;   /* battle: left as drawn (user's choice) */
 }
 
 /* The two display buffers live at VRAM 0x00000 and 0x44000 (480x272, 512 stride, 16bpp);

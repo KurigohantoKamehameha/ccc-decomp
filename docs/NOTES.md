@@ -162,3 +162,7 @@
 - Tried and rejected (simulated on the dumps): grouping draws by the connected run / connected
   component of the previous frame's 16px grid. Battle elements touch each other in the grid, so
   components merge (top band + command grid) or one panel gets two pivots and tears apart.
+
+## Build 23
+- User preferred the battle HUD stretched (as drawn): non-separable HUD frames go to MODE_FULL again.
+  MODE_HUDC code stays (unused) in case it is wanted later.
