@@ -50,7 +50,8 @@
   const hx = v => (v < 0 ? '-0x' + (-v).toString(16) : '0x' + v.toString(16));
   const BR = new Set(['beq','bne','beql','bnel','blez','bgtz','bltz','bgez','blezl','bgtzl','bltzl','bgezl','bltzal','bgezal','bc1t','bc1f','bc1tl','bc1fl','b','beqz','bnez','beqzl','bnezl','bal']);
   window.ccNorm = (line, isTarget) => {
-    line = line.replace(/\/\*.*?\*\//g, '').trim();
+    line = line.replace(/\/\*.*?\*\//g, '').trim()
+      .replace(/\((0x[0-9A-Fa-f]+)\s*&\s*0xFFFF\)/g, (_, v) => '0x' + (parseInt(v, 16) & 0xffff).toString(16));
     let [mn, ...rest] = line.split(/\s+/);
     let ops = rest.join('').split(',').filter(x => x.length);
     ops = ops.map(o => o.replace(/\$/g, '').replace(/^\(?(0x[0-9a-fA-F]+)\s*>>\s*16\)?$/, (_, v) => hx(parseInt(v, 16) >>> 16)));
