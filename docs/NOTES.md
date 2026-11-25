@@ -270,3 +270,9 @@
   the matching setter spills its struct argument). Open: func_088E56F0 (resource release: the
   original reloads the pointer for the free call after a plain beq, as if it were `delete p`
   with an operator delete at func_0890C958), func_088E5A30 (load order of flags vs table).
+- Session 14: 2D command queue (bump allocator func_088E73C4 over D_08A29770, commands
+  {type, next, arg} appended per layer/priority by func_088E7448). Findings: a min written as a
+  small inline helper (`if (a < b) return a; return b;`) gives the original's odd beqz/nop/b
+  shape; a plain `if` gives bnel. Compare operand order flips with `unsigned` parameters
+  (func_088E766C). An allocator that rereads its globals matched where the local-variable
+  version did not (scheduling of the align mask).
