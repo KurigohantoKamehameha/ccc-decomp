@@ -64,3 +64,7 @@
   an off-screen render target over the whole screen; counting it made dialogue scenes look
   "full-screen UI" (Issei unshrunk). Build 6 ignores it. The boot "yellow flash" is drawn with an
   orthographic projection -> ortho matrices are no longer shrunk.
+- Build 8: battle HUD was shrunk towards the bottom (top HP bars ended mid-screen). Logic inverted:
+  2D is left untouched by default; only frames classified as dialogue (rows 12-15 covered across
+  >=24/30 cells AND rows 0-9 <70% covered) are shrunk, bottom-anchored. Simulated on dumps 1-9:
+  only the two dialogue dumps (6, 9) classify as dialogue.
