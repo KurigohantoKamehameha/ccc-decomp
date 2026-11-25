@@ -12,16 +12,29 @@ import re
 import sys
 
 
+_TXT = None
+_BODIES = None
+
+
+def _load():
+    global _TXT, _BODIES
+    if _TXT is None:
+        _TXT = open('asm/0.s').read()
+        _BODIES = {}
+        for m in re.finditer(r'^glabel (\w+)\n(.*?)^endlabel \1', _TXT, re.M | re.S):
+            _BODIES[m.group(1)] = m.group(2)
+    return _TXT
+
+
 def lines_of(name):
-    txt = open('asm/0.s').read()
+    txt = _load()
     if re.fullmatch(r'(0x)?[0-9A-Fa-f]{8}', name):
         addr = '%08X' % int(name, 16)
         g = re.search(r'^glabel (\w+)\n\s*/\* [0-9A-F]+ %s ' % addr, txt, re.M)
         name = g.group(1) if g else 'func_' + addr
-    m = re.search(r'^glabel %s\n(.*?)^endlabel %s' % (re.escape(name), re.escape(name)), txt, re.M | re.S)
-    if not m:
+    if name not in _BODIES:
         sys.exit('no function ' + name)
-    body = m.group(1).split('\n')
+    body = _BODIES[name].split('\n')
     start = None
     labels = {}
     ins = []
