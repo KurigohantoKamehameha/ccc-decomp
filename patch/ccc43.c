@@ -39,7 +39,7 @@ volatile u32 ccc43_last_tex = 0;  /* last texture address bound by ie2d (set by 
 
 volatile u32 ccc43_cur_fbp = 0;   /* current draw buffer (set by sceGuDrawBufferList hook) */
 volatile u32 ccc43_switch = 0;    /* frames the coverage test has disagreed with the mode */
-volatile u32 ccc43_full_ui = 0;   /* previous frame had full-screen UI: leave 2D untouched */
+volatile u32 ccc43_full_ui = 1;   /* 1 = leave 2D untouched (everything except dialogue scenes) */
 static u32 cov_rows[17];          /* 30x17 grid of 16px cells covered by 2D draws this frame */
 
 static void cover(int x0, int y0, int x1, int y1)
@@ -59,16 +59,28 @@ static void cover(int x0, int y0, int x1, int y1)
         cov_rows[r] |= mask;
 }
 
-static u32 coverage_cells(void)
+static u32 popcount(u32 v)
 {
     u32 n = 0;
-    int r;
-    for (r = 0; r < 17; r++) {
-        u32 v = cov_rows[r];
-        while (v) { v &= v - 1; n++; }
-        cov_rows[r] = 0;
-    }
+    while (v) { v &= v - 1; n++; }
     return n;
+}
+
+/* A dialogue frame has a wide box across the bottom (rows 12-15 covered across
+ * >= 24 of 30 cells) while the top of the screen stays mostly free (the 3D view,
+ * at most a portrait on one side). Menus, narration, load screens, battle and
+ * dungeon HUDs fail one of the two tests and are left exactly as the game draws them. */
+static u32 classify_dialogue(void)
+{
+    u32 r, top = 0, bottom_ok = 1;
+    for (r = 12; r <= 15; r++)
+        if (popcount(cov_rows[r]) < 24)
+            bottom_ok = 0;
+    for (r = 0; r <= 9; r++)
+        top += popcount(cov_rows[r]);
+    for (r = 0; r < 17; r++)
+        cov_rows[r] = 0;
+    return bottom_ok && top < 300 * 7 / 10;
 }
 
 static int tex_in_vram(void)
@@ -89,7 +101,7 @@ volatile u32 ccc43_frame_3d = 0;
 
 static int pivot(void)
 {
-    return ccc43_frame_3d ? SCREEN_H : CY;
+    return SCREEN_H;
 }
 
 static int shrink_y_int(int y)
@@ -183,7 +195,8 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     /* Track which parts of the screen the 2D layer covers. If the previous frame's
      * 2D covered (almost) the whole screen it is a menu / narration / load screen:
      * those are left exactly as the game draws them (full screen). */
-    cover(minx, miny, maxx, maxy);
+    if ((maxx - minx) * (maxy - miny) < SCREEN_W * SCREEN_H / 2)
+        cover(minx, miny, maxx, maxy);
     if (ccc43_full_ui)
         return (void *)verts;
     /* Copies of render targets in VRAM (screen captures, dimmed backdrops, effects)
@@ -261,10 +274,8 @@ typedef void (*GuClearInternalFn)(void *ctx, int flags);
 void ccc43_clear(void *ctx, int flags)
 {
     if ((flags & 1) && on_display()) {   /* colour clear of the screen = new frame */
-        /* Menus, narration and load screens cover every cell; dialogue scenes with
-         * even a large portrait leave a good part of the 3D view uncovered. Require
-         * 96% coverage, and two frames in a row to switch, to avoid flicker. */
-        u32 full = coverage_cells() >= 30 * 17 * 96 / 100;
+        /* Only dialogue scenes are corrected; require two agreeing frames to switch. */
+        u32 full = !classify_dialogue();
         if (full == ccc43_full_ui)
             ccc43_switch = 0;
         else if (++ccc43_switch >= 2) {
