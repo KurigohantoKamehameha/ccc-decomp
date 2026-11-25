@@ -35,6 +35,12 @@ typedef void (*GuScissorInternalFn)(void *ctx, int x, int y, int w, int h);
 #define guScissorInternal     ((GuScissorInternalFn)0x089983E4)
 
 volatile u32 ccc43_enabled = 1;   /* patchable flag: 0 disables all hooks */
+volatile u32 ccc43_last_tex = 0;  /* last texture address bound by ie2d (set by ccc43_tex_tramp) */
+
+static int tex_in_vram(void)
+{
+    return (ccc43_last_tex & 0x0F000000) == 0x04000000;
+}
 
 static int shrink_y_int(int y)
 {
@@ -118,8 +124,14 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
         if (y < miny) miny = y;
         if (y > maxy) maxy = y;
     }
-    if (minx <= 0 && maxx >= SCREEN_W && miny <= 0 && maxy >= SCREEN_H)
-        return (void *)verts;
+    /* Full-screen draws: untextured ones (fades, dims, flashes) and copies of
+     * render targets in VRAM (3D view, screen effects) keep covering the whole
+     * screen. Full-screen textured art from main RAM (backgrounds, movies) is
+     * shrunk like the rest of the 2D layer so the scene stays consistent. */
+    if (minx <= 0 && maxx >= SCREEN_W && miny <= 0 && maxy >= SCREEN_H) {
+        if (tc == 0 || tex_in_vram())
+            return (void *)verts;
+    }
 
     dst = (u8 *)sceGuGetMemory((int)(n * vsize));
     if (!dst)
