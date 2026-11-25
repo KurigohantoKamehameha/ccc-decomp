@@ -536,11 +536,11 @@ def render(name, ctx, tree, rettype, inv=0):
 
 def drafts(name, ls):
     ncalls = sum(1 for l in ls if l.startswith('jal '))
-    if ncalls > 3:
+    if ncalls > 8:
         raise Fail('many calls')
     outs = []
     seen = set()
-    choices = list(itertools.product(*[[None, 1, 2, 3, 4]] * ncalls)) if ncalls else [()]
+    choices = (list(itertools.product(*[[None, 1, 2, 3, 4]] * ncalls)) if ncalls <= 3 else [tuple([None] * ncalls)]) if ncalls else [()]
     nifs = sum(1 for l in ls if l.split(' ')[0] in BR and l.split(' ')[0] != 'b')
     masks = [0, (1 << nifs) - 1] + [1 << k for k in range(min(nifs, 3))] if nifs else [0]
     masks = list(dict.fromkeys(masks))
