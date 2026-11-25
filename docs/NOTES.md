@@ -244,3 +244,7 @@
   aligned alloc (func_088E1B9C), plus display-buffer setup and counters. func_0890E784 =
   heap alloc(heap, size, ?, align, file, line), func_0890E7CC = heap free.
   Open: func_088E2C74 (register allocation off by one: maybe an unused parameter).
+- Session 9: Camera class around 0x088F2700: +0 dirty flags (1 = projection, 2 = view), +0x14 fov,
+  +0x18/+0x1C near/far, +0x20/+0x30/+0x40 eye/at/up (Vec4). func_088F2B70 = projection matrix,
+  func_088F2CE4 = view matrix. Open: the Vec4 setters (func_088F2C24/2C64/2CA4): the original
+  computes &member before loading the source floats; plain struct assignment schedules it later.
