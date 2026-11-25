@@ -34,11 +34,11 @@ typedef void (*GuScissorInternalFn)(void *ctx, int x, int y, int w, int h);
 #define guSetMatrixInternal   ((GuSetMatrixInternalFn)0x089978E8)
 #define guScissorInternal     ((GuScissorInternalFn)0x089983E4)
 
-volatile u32 ccc43_enabled = 1;   /* patchable flag: 0 disables all hooks */
 
 volatile u32 ccc43_cur_fbp = 0;   /* current draw buffer (set by sceGuDrawBufferList hook) */
 volatile u32 ccc43_switch = 0;    /* frames the coverage test has disagreed with the mode */
-volatile u32 ccc43_full_ui = 1;   /* 1 = leave 2D untouched (everything except dialogue scenes) */
+volatile u32 ccc43_dialogue;      /* 1 = dialogue scene: shrink the 2D layer; 0 = leave it untouched */
+#define ccc43_full_ui (!ccc43_dialogue)
 static u32 cov_rows[17];
 static u32 box_tiles;             /* 32x32 UI tiles in the lower part of the screen this frame */          /* 30x17 grid of 16px cells covered by 2D draws this frame */
 
@@ -71,17 +71,18 @@ static u32 popcount(u32 v)
  * at most a portrait on one side). Menus, narration, load screens, battle and
  * dungeon HUDs fail one of the two tests and are left exactly as the game draws them. */
 static u32 last_top;
-static u32 dbg_hist, dbg_state, dbg_tiles, dbg_done;
+static u32 dbg_hist, dbg_state, dbg_done, dbg_snap;
 
 /* Debug: GE NOP commands carry the classifier history into PPSSPP frame dumps
  * (NOP payload 0xA_____ = last 20 frames' dialogue test, bit 0 newest; 0xB_____ = full_ui |
- * switch<<1 | bottom_ok<<7 | top cells<<8; 0xC_____ = box tiles of the last frame). */
+ * switch<<1 | bottom_ok<<7 | top cells<<8 | tiles_ok<<16 of the last frame;
+ * 0xD_____ = mode switches so far (bits 12-19) | the test history when the last switch happened). */
 static void dbg_emit(void)
 {
     u32 *list = *(u32 **)0x08AF2CCC;
     u32 *cur = (u32 *)list[2];
     *cur++ = 0x00A00000 | (dbg_hist & 0xFFFFF);
-    *cur++ = 0x00C00000 | (dbg_tiles & 0xFFFFF);
+    *cur++ = 0x00D00000 | dbg_snap;
     *cur++ = 0x00B00000 | dbg_state | ccc43_full_ui | ccc43_switch << 1;
     list[2] = (u32)cur;
     dbg_done = 1;
@@ -101,8 +102,7 @@ static u32 classify_dialogue(void)
     box_tiles = 0;
     last_top = top;
     /* diagnostics: per-frame history of each test, written into frame dumps */
-    dbg_state = bottom_ok << 7 | (top < 255 ? top : 255) << 8;
-    dbg_tiles = r;
+    dbg_state = bottom_ok << 7 | (top < 255 ? top : 255) << 8 | (r >= 40) << 16;
     /* the dialogue box itself is built from many 32x32 tiles (~90 per frame) */
     bottom_ok = bottom_ok && top < 300 * 7 / 10 && r >= 40;
     dbg_hist = dbg_hist << 1 | bottom_ok;
@@ -187,7 +187,7 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     const u8 *src = (const u8 *)verts;
 
     (void)prim;
-    if (!ccc43_enabled || !(vtype & 0x800000) || !verts || count <= 0)
+    if (!(vtype & 0x800000) || !verts || count <= 0)
         return (void *)verts;
     scan_list();
     if (!on_display())
@@ -287,7 +287,7 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
 void ccc43_scissor(void *ctx, int x, int y, int w, int h)
 {
     scan_list();
-    if (ccc43_enabled && on_display() && !ccc43_full_ui && !(x <= 0 && y <= 0 && x + w >= SCREEN_W && y + h >= SCREEN_H)) {
+    if (on_display() && ccc43_dialogue && !(x <= 0 && y <= 0 && x + w >= SCREEN_W && y + h >= SCREEN_H)) {
         int top = shrink_y_int(y);
         int bot = shrink_y_int(y + h);
         y = top;
@@ -303,7 +303,7 @@ void ccc43_set_matrix(void *ctx, int type, const float *m)
 {
     float mtx_copy[16];   /* the matrix is copied into the display list immediately */
     scan_list();
-    if (ccc43_enabled && type == 0 && m && on_display()) {
+    if (type == 0 && m && on_display()) {
         copy_bytes((u8 *)mtx_copy, (const u8 *)m, sizeof(mtx_copy));
         if (mtx_copy[15] == 0.0f && mtx_copy[11] != 0.0f) {
             /* perspective */
@@ -346,7 +346,8 @@ int ccc43_frame_end(void *topaddr, int bufferwidth, int pixelformat, int sync)
     if (full == ccc43_full_ui)
         ccc43_switch = 0;
     else if (++ccc43_switch >= need) {
-        ccc43_full_ui = full;
+        ccc43_dialogue = !full;
+        dbg_snap = (dbg_snap + 0x1000) & 0xFF000 | (dbg_hist & 0xFFF);
         ccc43_switch = 0;
     }
     ccc43_cur_fbp = 0;
