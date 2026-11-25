@@ -166,3 +166,31 @@
 ## Build 23
 - User preferred the battle HUD stretched (as drawn): non-separable HUD frames go to MODE_FULL again.
   MODE_HUDC code stays (unused) in case it is wanted later.
+
+# Decompilation
+
+## Session 4: matching build (2026-11-25)
+- Relocations: the PRX has 10 relocation sections (one per relocated section), not just the
+  text one: 31145 J26, 8648 HI16, 10737 LO16 and 23079 32-bit words (vtables, pointer tables;
+  all land inside the module). `tools/relocate.py` applies them PPSSPP-style (HI16 completed by
+  the next LO16) and undoes them; round trip is exact.
+- Sections (names stripped, flags only): .text 0x000000-0x1A27AC; 22 import stub sections
+  0x1A27AC-0x1A2DFC; small data (ctors/dtors, lib.ent/stub, NIDs, sceModuleInfo at 0x1A3170)
+  to 0x1A36A0; .rodata 0x1A36A0 (0x7FD90); .data 0x223430 (0x6030); small data 0x229460-0x2295E8;
+  .bss 0x229600 (0x141F04, starts on a 0x40 boundary).
+- splat (psp platform) on the relocated image: 6844 functions, 16530 data labels, 3769 jump-table
+  / handler labels. GNU as lacks VFPU (1771 instructions) and re-encodes NaN constants, so those
+  become .word. SJIS strings must not be guessed as text (re-encoding changes their length).
+  Result: assembling asm/ and undoing the relocations gives bin/jp_dump.bin byte for byte.
+
+## Compiler fingerprint (open)
+- Game code 0x08804000-~0x0896E000 (IePSPlib + game): many branch-likely instructions, and none of
+  the Allegrex-only instructions (ext/ins, min/max, seb/seh, movz/movn, clz) that the libraries use.
+  EABI calls (5th+ args in $t0-$t3), prologues scheduled into the body, `move` encoded as `or`,
+  small constants via `ori`.
+- CRI middleware 0x0896E000-0x08988000 ("Append: GCC3003 SCE06060010"), libm/libc and libgu
+  0x08988000-0x089A67AC: ext/ins/min/max/seb/movz all present (an Allegrex-aware GCC).
+- So the game was built with a different compiler or flags than the SDK libraries. Candidates:
+  SN Systems SNC (ProDG for PSP), or SCE's GCC without Allegrex tuning. Next: compare idioms
+  (switch tables, float compares, multiply-by-constant, C++ EH tables / ehlabel usage) with known
+  SNC and psp-gcc output.
