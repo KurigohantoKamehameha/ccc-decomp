@@ -62,6 +62,9 @@ class Val:
         self.node = None
         self.field = None
         self.callres = None
+        self.scaled = None
+        self.idx = None
+        self.gload = None
 
 
 def parse_lines(name):
@@ -74,7 +77,7 @@ class Ctx(dict):
 
 
 def run(name, ls, nargs_choice):
-    ctx = Ctx(nid=0, params={}, fparams={}, gnodes={}, globals={}, calls={}, temps=[], callidx=0, rettypes=set())
+    ctx = Ctx(gptr={}, nid=0, params={}, fparams={}, gnodes={}, globals={}, calls={}, temps=[], callidx=0, rettypes=set())
 
     def new_state():
         return {'regs': {}, 'set': set(), 'cmp': None}
@@ -113,6 +116,10 @@ def run(name, ls, nargs_choice):
                     n = parent.fields[poff]
                 parent.fields[poff] = n
                 v.node = n
+            elif v.gload:
+                if v.gload not in ctx['gptr']:
+                    ctx['gptr'][v.gload] = Node(ctx, v.gload, 'gptr')
+                v.node = ctx['gptr'][v.gload]
             elif v.callres is not None:
                 n = Node(ctx, v.expr, 'ret')
                 ctx['calls'][v.callres]['ret'] = n
@@ -146,6 +153,23 @@ def run(name, ls, nargs_choice):
             base = get(st, m.group(3))
             ty = LT.get(op) or ST.get(op)
             fnode = foff = None
+            if base.idx is not None and not m.group(2):
+                b, ie, scale = base.idx
+                off = num(m.group(1))
+                esz = {'int': 4, 'float': 4, 'short': 2, 'unsigned short': 2, 'signed char': 1, 'unsigned char': 1}[ty]
+                if esz != scale or off < 0:
+                    raise Fail('ptr scale')
+                node = as_node(b)
+                old = node.fields.get(off)
+                if old is not None and old != ('arr', ty):
+                    raise Fail('clash')
+                node.fields[off] = ('arr', ty)
+                fe = '%s[%s]' % (fexpr(node, off), ie)
+                if op in LT:
+                    regs[a[0]] = Val(fe, LT[op])
+                else:
+                    out.append('%s = %s;' % (fe, get(st, a[0]).expr))
+                return
             if m.group(2):
                 sym = m.group(2)
                 if base.hi != sym:
@@ -168,6 +192,8 @@ def run(name, ls, nargs_choice):
             if op in LT:
                 v = Val(fe, LT[op])
                 v.field = (fnode, foff) if fnode else None
+                if m.group(2) and op == 'lw':
+                    v.gload = m.group(2)
                 regs[a[0]] = v
             else:
                 src = get(st, a[0])
@@ -219,6 +245,13 @@ def run(name, ls, nargs_choice):
                 regs[a[0]] = get(st, a[2])
                 return
             x, y = get(st, a[1]), get(st, a[2])
+            if op == 'addu':
+                for b, i_ in ((x, y), (y, x)):
+                    if i_.scaled and (re.fullmatch(r'p\d', b.expr) or b.field or b.gload or b.callres is not None or b.node is not None):
+                        v = Val('IDX')
+                        v.idx = (b, i_.scaled[0].expr, i_.scaled[1])
+                        regs[a[0]] = v
+                        return
             e = {'addu': '(%s + %s)', 'subu': '(%s - %s)', 'and': '(%s & %s)', 'or': '(%s | %s)', 'xor': '(%s ^ %s)',
                  'nor': '~(%s | %s)', 'slt': '(%s < %s)', 'sltu': '((unsigned int)%s < (unsigned int)%s)',
                  'sllv': '(%s << %s)', 'srlv': '((unsigned int)%s >> %s)', 'srav': '(%s >> %s)'}[op] % (x.expr, y.expr)
@@ -231,7 +264,10 @@ def run(name, ls, nargs_choice):
         if op in ('sll', 'srl', 'sra'):
             s = get(st, a[1])
             k = num(a[2])
-            regs[a[0]] = Val({'sll': '(%s << %d)', 'srl': '((unsigned int)%s >> %d)', 'sra': '(%s >> %d)'}[op] % (s.expr, k))
+            v = Val({'sll': '(%s << %d)', 'srl': '((unsigned int)%s >> %d)', 'sra': '(%s >> %d)'}[op] % (s.expr, k))
+            if op == 'sll':
+                v.scaled = (s, 1 << k)
+            regs[a[0]] = v
             return
         if op in ('negu', 'not'):
             s = get(st, a[1])
@@ -267,7 +303,10 @@ def run(name, ls, nargs_choice):
             n = lo
         if n < lo:
             raise Fail('nargs')
-        args = [get(st, ARGR[k]) for k in range(n)]
+        try:
+            args = [get(st, ARGR[k]) for k in range(n)]
+        except Fail:
+            raise Fail('nargs')
         fargs = []
         for fr in ('f12', 'f14'):
             if fr in st['regs']:
@@ -362,13 +401,15 @@ def render(name, ctx, tree, rettype, inv=0):
         if n in nodes:
             return
         nodes.append(n)
-        for v in n.fields.values():
+        for v in list(n.fields.values()):
             if isinstance(v, Node):
                 walkn(v)
     for v in ctx['params'].values():
         if v.node:
             walkn(v.node)
     for g in ctx['gnodes'].values():
+        walkn(g)
+    for g in ctx['gptr'].values():
         walkn(g)
     for c in ctx['calls'].values():
         if c['ret']:
@@ -378,6 +419,8 @@ def render(name, ctx, tree, rettype, inv=0):
                 walkn(x.node)
 
     def sz(t):
+        if isinstance(t, tuple):
+            return {'int': 4, 'float': 4, 'short': 2, 'unsigned short': 2, 'signed char': 1, 'unsigned char': 1}[t[1]]
         return 4 if isinstance(t, Node) else {'int': 4, 'float': 4, 'short': 2, 'unsigned short': 2, 'signed char': 1, 'unsigned char': 1}[t]
 
     def sdef(n):
@@ -388,12 +431,20 @@ def render(name, ctx, tree, rettype, inv=0):
                 raise Fail('overlap')
             if off > pos:
                 o.append('char pad%X[0x%X];' % (pos, off - pos))
+            if isinstance(t, tuple):
+                nxt = [k for k in sorted(n.fields) if k > off]
+                cnt = max(1, (nxt[0] - off) // sz(t)) if nxt else 1
+                o.append('%s f%X[%d];' % (t[1], off, cnt))
+                pos = off + cnt * sz(t)
+                continue
             o.append('%s f%X;' % (('%s*' % t.tname()) if isinstance(t, Node) else t, off))
             pos = off + sz(t)
         return 'struct %s { %s };' % (n.tname(), ' '.join(o))
     decl = ''.join('struct %s;\n' % n.tname() for n in nodes) + ''.join(sdef(n) + '\n' for n in nodes)
     for g, ty in ctx['globals'].items():
-        if g in ctx['gnodes']:
+        if g in ctx['gptr']:
+            decl += X + '%s* %s;\n' % (ctx['gptr'][g].tname(), g)
+        elif g in ctx['gnodes']:
             decl += X + '%s %s;\n' % (ctx['gnodes'][g].tname(), g)
         else:
             decl += X + '%s %s;\n' % (ty or 'char', g + ('[]' if ty is None else ''))
