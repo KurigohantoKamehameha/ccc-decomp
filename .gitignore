@@ -10,3 +10,4 @@ bin/
 asm/
 build/
 __pycache__/
+out/
