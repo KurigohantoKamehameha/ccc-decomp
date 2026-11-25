@@ -1,10 +1,10 @@
 #!/bin/bash
 # Run the permuter on every function folder in D:\CCC\perm (or the ones named), one after another.
-# usage: bash /mnt/d/CCC/tools/wsl_perm.sh [MINUTES_PER_FUNCTION] [func_XXXXXXXX ...]
+# usage: [THREADS=N] bash /mnt/d/CCC/tools/wsl_perm.sh [MINUTES_PER_FUNCTION] [func_XXXXXXXX ...]
 # Results: D:\CCC\perm\<func>\output-<score>-<n>\ (score 0 = exact match), log in D:\CCC\perm\perm.log
 MIN=${1:-60}; shift || true
 P=/mnt/d/CCC/perm
-J=$(nproc)
+J=${THREADS:-$(nproc)}
 cd $P
 FUNCS="$@"; [ -n "$FUNCS" ] || FUNCS=$(ls -d func_* 2>/dev/null)
 for f in $FUNCS; do
