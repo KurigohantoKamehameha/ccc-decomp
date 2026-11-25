@@ -117,7 +117,10 @@ def run(job):
         best = None
         res = None
         for ci, src in enumerate(j['srcs']):
-            obj, log = compile_src(src, j.get('flags', flags), 'c%d' % ci)
+            fl = j.get('flags', flags)
+            if src.startswith('//FLAGS:'):
+                fl = src.split('\n', 1)[0][8:]
+            obj, log = compile_src(src, fl, 'c%d' % ci)
             if not obj:
                 cand = (10 ** 6, 'ERR ' + log.strip().replace('\n', ' | ')[:300])
             else:
