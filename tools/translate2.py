@@ -65,6 +65,7 @@ class Val:
         self.scaled = None
         self.idx = None
         self.gload = None
+        self.addrof = None
 
 
 def parse_lines(name):
@@ -226,7 +227,13 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
             elif s.sym:
                 raise Fail('global+off')
             else:
-                regs[a[0]] = Val('(%s + %d)' % (s.expr, k) if k >= 0 else '(%s - %d)' % (s.expr, -k))
+                ptrish = bool(re.fullmatch(r'p\d', s.expr) or s.field or s.gload or s.callres is not None or s.node is not None)
+                if ptrish and k >= 0:
+                    v = Val('((char*)%s + %d)' % (s.expr, k), 'ptr')
+                    v.addrof = (s, k)
+                    regs[a[0]] = v
+                else:
+                    regs[a[0]] = Val('(%s + %d)' % (s.expr, k) if k >= 0 else '(%s - %d)' % (s.expr, -k))
             return
         if op in ('ori', 'andi', 'xori', 'slti', 'sltiu'):
             s = get(st, a[1])
@@ -507,18 +514,26 @@ def render(name, ctx, tree, rettype, inv=0):
             decl += X + '%s %s;\n' % (ctx['gnodes'][g].tname(), g)
         else:
             decl += X + '%s %s;\n' % (ty or 'char', g + ('[]' if ty is None else ''))
-    used_names = set()
     proto = {}
-    for i, c in ctx['calls'].items():
-        at = []
-        for x in c['args']:
-            at.append(('%s*' % x.node.tname()) if x.node else ('float' if x.ty == 'float' else ('void*' if x.ty == 'ptr' else 'int')))
-        at += ['float' for _ in c['fargs']]
+    ptypes = {}
+    callexpr = {}
+
+    def atype(x):
+        return ('%s*' % x.node.tname()) if x.node else ('float' if x.ty == 'float' else ('void*' if x.ty == 'ptr' else 'int'))
+    for i in sorted(ctx['calls']):
+        c = ctx['calls'][i]
+        at = [atype(x) for x in c['args']] + ['float' for _ in c['fargs']]
         rt = ('%s*' % c['ret'].tname()) if c['ret'] else c.get('rt', 'int')
-        p = '%s %s(%s);' % (rt, c['name'], ', '.join(at))
-        if c['name'] in proto and proto[c['name']] != p:
+        if c['name'] not in proto:
+            proto[c['name']] = '%s %s(%s);' % (rt, c['name'], ', '.join(at))
+            ptypes[c['name']] = at
+        elif len(ptypes[c['name']]) != len(at):
             raise Fail('proto clash')
-        proto[c['name']] = p
+        want = ptypes[c['name']]
+        es = []
+        for x, t, w in zip(list(c['args']) + list(c['fargs']), at, want):
+            es.append(x.expr if t == w else '(%s)%s' % (w, x.expr))
+        callexpr[i] = '%s(%s)' % (c['name'], ', '.join(es))
     decl += ''.join(X + p + '\n' for p in proto.values())
 
     def ptype(i):
@@ -579,9 +594,9 @@ def render(name, ctx, tree, rettype, inv=0):
                 o.append(it)
             elif it[0] == 'CALL':
                 if it[1] in used:
-                    o.append('%s r%d = %s;' % (ctype_of_call(it[1]), it[1], it[2]))
+                    o.append('%s r%d = %s;' % (ctype_of_call(it[1]), it[1], callexpr[it[1]]))
                 else:
-                    o.append('%s;' % it[2])
+                    o.append('%s;' % callexpr[it[1]])
             elif it[0] == 'IF':
                 o.append('if %s { %s }' % (it[1], emit(it[2])))
             elif it[0] == 'IFN':
