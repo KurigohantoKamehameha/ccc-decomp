@@ -194,3 +194,11 @@
   SN Systems SNC (ProDG for PSP), or SCE's GCC without Allegrex tuning. Next: compare idioms
   (switch tables, float compares, multiply-by-constant, C++ EH tables / ehlabel usage) with known
   SNC and psp-gcc output.
+
+## Session 5: naming libgu
+- `tools/match_libgu.py` names libgu functions by the GE commands they emit, against pspsdk's
+  open-source libgu (BSD, used only as a reference: clone pspdev/pspsdk, pass src/gu). 28 new
+  names (sceGuTexFunc, sceGuBlendFunc, sceGuOffset, sceGuFog, ...). Unique matches only; internal
+  helpers that emit the same commands as their public wrapper keep their existing names.
+- splat parses `key:value` pairs inside symbol_addrs.txt comments: keep notes out of them.
+- 0x08995C68 calls many state setters once (sceGuInit/sceGuStart-like); to confirm.
