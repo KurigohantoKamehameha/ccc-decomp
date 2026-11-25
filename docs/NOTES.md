@@ -286,3 +286,5 @@
   func_088E3C04 with the copy size held in an unsigned short; func_088E4118 with the null test
   and the empty test as separate early returns; func_088E5A30 with `flags & 2` taken into an int
   first. Still open: func_088E12E4, func_088E2C74, func_088E1A24, func_088E4048, func_088E56F0.
+- Permuter: decomp-permuter runs with SNC (tools/permuter/, tools/permprep.py); score 0 = match.
+  func_088E2C74 was a misread: the lag store is unconditional (0 when on time), now matched.
