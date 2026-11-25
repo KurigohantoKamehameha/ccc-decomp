@@ -259,3 +259,9 @@
   entries match when the count is read into a local first. Open, register allocation only:
   func_088E3C04 (a2/a3 swapped), func_088E4048 (pool create, s4/s5), func_088E4118 (pool take),
   func_088E4210 (strip extension: addu operand order).
+- Session 12: string-index loads in the path helpers only match as integer address arithmetic,
+  `*(const char*)((int)p + i)` (gives `addu t, p, i`; `p[i]` gives `addu t, i, p`). Probably a
+  macro in the original. Index math that stays unfolded (`(k*3+2)*4`) needs the index in its own
+  local. Loops over the element group (480-byte elements at +0x88, count at +0x84) match with
+  a local element pointer. `for (i = 0, e = table; ...)` fixes the register order of table scans.
+  func_088E4210 (open last session) now matches with the same address idiom.
