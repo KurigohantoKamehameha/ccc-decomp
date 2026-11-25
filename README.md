@@ -1,7 +1,10 @@
 # ccc-decomp
 
-Work-in-progress reverse engineering / decompilation of **Fate/Extra CCC** (PSP, NPJH50505),
-with a 4:3 display patch (3D + UI) as the first goal.
+Work-in-progress reverse engineering / decompilation of **Fate/Extra CCC** (PSP, NPJH50505).
+
+The 4:3 display patch that started here now lives in its own repository:
+[ccc-4x3](https://github.com/KurigohantoKamehameha/ccc-4x3). Its development history (test
+builds 1-23) is in this repository's git log and in `docs/NOTES.md`.
 
 - Base target: original Japanese EBOOT (decrypted). The English fan translation is treated as a separate layer.
 - No game code, binaries or assets are stored in this repository. You must supply your own dump in `bin/`.
