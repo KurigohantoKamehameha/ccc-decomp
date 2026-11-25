@@ -297,3 +297,8 @@
   in the original (func_088FB4B8, func_088E1A24) where our builds use a saved register; other
   -O levels do not reproduce it. Queued for the permuter with func_088FB4EC, func_088FC820.
   lmrun accepts a first line `//FLAGS:...` to compile one candidate with other flags.
+- Session 18: compiler flags differ by region. Non-leaf code from about 0x08900000 matches only
+  with `-O2 -Xc=cp -Xsched=1` (an undocumented SNC switch that changes instruction scheduling;
+  earlier code fails with it). Sources built that way start with a `//FLAGS:` line, which the
+  runner honours; tools/lm.py now tries every candidate with both settings. Open in that region:
+  func_0890776C, func_089078BC (one store/load swapped), func_089017EC.
