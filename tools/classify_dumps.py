@@ -51,7 +51,7 @@ def classify(path, pivot):
     total = sum(bin(r).count('1') for r in rows)
     hud = persp and total < 510 * 7 // 10 and tall < 8
     sep = straddle <= 2 and not (rows[8] & rows[9])
-    mode = 'DIALOGUE' if dlg else ('HUD' if sep else 'HUD-C') if hud else 'full'
+    mode = 'DIALOGUE' if dlg else 'HUD' if hud and sep else 'full'
     return mode, bottom, top, tiles, tall, straddle, dbg
 
 
