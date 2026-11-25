@@ -248,3 +248,9 @@
   +0x18/+0x1C near/far, +0x20/+0x30/+0x40 eye/at/up (Vec4). func_088F2B70 = projection matrix,
   func_088F2CE4 = view matrix. Open: the Vec4 setters (func_088F2C24/2C64/2CA4): the original
   computes &member before loading the source floats; plain struct assignment schedules it later.
+- Session 10: medium functions. Struct copies compile to word-pair copy loops (func_088E14D0:
+  128-byte entry copied as 16 x 8 bytes, counting down). Taking a pointer to an array member in
+  its own statement changes the address arithmetic order. Classes keep the vtable pointer after
+  the first members (EDG layout; func_088E10FC has it at +0x44). Open: func_088E1A24
+  (new with a flag: the original spills size/file to the stack instead of saved registers,
+  probably an inlined helper).
