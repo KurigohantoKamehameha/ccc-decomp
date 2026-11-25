@@ -10,11 +10,11 @@ options:
   asm_path: asm
   src_path: src
   build_path: build
-  ld_script_path: fate_main.ld
+  ld_script_path: linker/fate_main.ld
   symbol_addrs_path:
     - symbols/symbol_addrs.txt
-  undefined_funcs_auto_path: build/undefined_funcs_auto.txt
-  undefined_syms_auto_path: build/undefined_syms_auto.txt
+  undefined_funcs_auto_path: linker/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/undefined_syms_auto.txt
   find_file_boundaries: True
   use_legacy_include_asm: False
   create_c_files: False

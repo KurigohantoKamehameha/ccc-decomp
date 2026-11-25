@@ -41,8 +41,8 @@ def main():
             jobs.append(AS + [s, '-o', o])
     with ThreadPoolExecutor() as ex:
         list(ex.map(run, jobs))
-    undef = [a for a in ('build/undefined_syms_auto.txt', 'build/undefined_funcs_auto.txt') if os.path.exists(a)]
-    ld = [LD, '-EL', '-T', 'fate_main.ld', '-Map', 'build/fate_main.map', '--no-check-sections', '-o', 'build/fate_main.elf']
+    undef = [a for a in ('linker/undefined_syms_auto.txt', 'linker/undefined_funcs_auto.txt') if os.path.exists(a)]
+    ld = [LD, '-EL', '-T', 'linker/fate_main.ld', '-Map', 'build/fate_main.map', '--no-check-sections', '-o', 'build/fate_main.elf']
     for u in undef:
         ld += ['-T', u]
     run(ld)
