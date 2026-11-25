@@ -319,3 +319,8 @@
   (forward branches and up to 3 calls, every path rendered as nested ifs with its own return;
   269 matched, plus 31 with inverted if/else order). Remaining failures: loops, stack locals,
   pointer arithmetic, register reads the translator cannot place, and ordering near-misses.
+- Session 23: translator modes: structured if / if-else (no duplicated tails), swapped addu
+  operands, typed call arguments with casts, member addresses as (char*)p + k, and a
+  result-variable form (`int ret; ... return ret;`). Yields per extra mode are small (35-50).
+  Remaining tiny functions: ~600 drafted near-misses, ~170 pointer arithmetic, ~100 loops,
+  ~80 stack locals.

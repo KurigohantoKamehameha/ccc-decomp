@@ -460,7 +460,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
     return ctx, tree
 
 
-def render(name, ctx, tree, rettype, inv=0):
+def render(name, ctx, tree, rettype, inv=0, rv=0):
     nodes = []
 
     def walkn(n):
@@ -613,6 +613,59 @@ def render(name, ctx, tree, rettype, inv=0):
                         e = '(%s)%s' % (rettype, e) if e != '0' else '0'
                     o.append('return %s;' % e)
         return ' '.join(o)
+    def retval(it):
+        v = it[2] if rettype == 'float' else it[1]
+        if v is None:
+            raise Fail('no retval')
+        return v.expr
+
+    def emit_rv(t, skip):
+        # tree with every return turned into an assignment to `ret`
+        o = []
+        for j, it in enumerate(t):
+            if isinstance(it, str):
+                o.append(it)
+            elif it[0] == 'CALL':
+                o.append(('%s r%d = %s;' % (ctype_of_call(it[1]), it[1], callexpr[it[1]])) if it[1] in used else '%s;' % callexpr[it[1]])
+            elif it[0] == 'IF':
+                a_ = emit_rv(it[2], skip)
+                b_ = emit_rv(t[j + 1:], skip)
+                if a_ and b_:
+                    o.append('if %s { %s } else { %s }' % (it[1], a_, b_))
+                elif a_:
+                    o.append('if %s { %s }' % (it[1], a_))
+                elif b_:
+                    o.append('if (!%s) { %s }' % (it[1], b_))
+                return ' '.join(o)
+            elif it[0] in ('IFN', 'IFE'):
+                raise Fail('rv structured')
+            elif it[0] == 'RET':
+                e = retval(it)
+                if e != skip:
+                    o.append('ret = %s;' % e)
+        return ' '.join(o)
+
+    def first_const(t):
+        for it in t:
+            if not isinstance(it, str) and it[0] == 'RET':
+                e = retval(it)
+                return e if re.fullmatch(r'-?(0x[0-9A-F]+|\d+)', e) else None
+            if not isinstance(it, str) and it[0] == 'IF':
+                r_ = first_const(it[2])
+                if r_ is not None:
+                    return r_
+        return None
+    if rv:
+        if rettype == 'void':
+            raise Fail('rv void')
+        if rv == 1:
+            body = '%s ret; %s return ret;' % (rettype, emit_rv(tree, None))
+        else:
+            k = first_const(tree)
+            if k is None:
+                raise Fail('rv const')
+            body = '%s ret = %s; %s return ret;' % (rettype, k, emit_rv(tree, k))
+        return decl + X + '%s %s(%s){ %s }' % (rettype, name, ', '.join(plist) or 'void', body)
     body = emit(tree)
     return decl + X + '%s %s(%s){ %s }' % (rettype, name, ', '.join(plist) or 'void', body)
 
@@ -639,10 +692,10 @@ def drafts(name, ls):
                     continue
                 raise
     for ch, (ctx, tree) in runs:
-        for inv in masks:
+        for inv in masks + ['rv1', 'rv2']:
             for rt in ('int', 'void', 'unsigned char', 'float', 'void*'):
                 try:
-                    src = render(name, ctx, tree, rt, inv)
+                    src = render(name, ctx, tree, rt, inv) if not isinstance(inv, str) else render(name, ctx, tree, rt, 0, int(inv[2]))
                 except Fail:
                     continue
                 if src not in seen:
@@ -650,7 +703,9 @@ def drafts(name, ls):
                     outs.append((inv, src))
     if os.environ.get('INV_ONLY'):
         outs = [o for o in outs if o[0]]
-    outs.sort(key=lambda x: bin(x[0]).count('1') and 1)
+    if os.environ.get('RV_ONLY'):
+        outs = [o for o in outs if isinstance(o[0], str)]
+    outs.sort(key=lambda x: 2 if isinstance(x[0], str) else (bin(x[0]).count('1') and 1))
     return [s for _, s in outs][:10]
 
 
