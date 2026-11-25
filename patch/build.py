@@ -22,6 +22,8 @@ SEG1_VADDR = 0x229600
 SEG1_MEMSZ = 0x141F04
 CODE_ADDR = 0x08B6F510
 LIMIT = 0x08B70000
+TEXT2_ADDR = 0x08A21B18
+TEXT2_SIZE = 1520
 
 CFLAGS = ('-EL -march=mips2 -Wa,-march=allegrex -mabi=eabi -mgp32 -mfp32 -msingle-float '
           '-mhard-float -fno-pic -mno-abicalls -G0 -Os -ffreestanding -fno-builtin -nostdlib '
@@ -48,11 +50,15 @@ def build(out_dir, hor_minus):
     end = 0
     for line in subprocess.run(['mips-linux-gnu-size', '-A', '-x', elf], capture_output=True, text=True, check=True).stdout.splitlines():
         parts = line.split()
+        if len(parts) == 3 and parts[0] == '.text2':
+            syms['__text2_size'] = int(parts[1], 16)
         if len(parts) == 3 and parts[0] in ('.text', '.rodata', '.data'):
             end = max(end, int(parts[2], 16) + int(parts[1], 16))
         if len(parts) == 3 and parts[0] == '.bss':
             syms['__bss_start'], syms['__bss_size'] = int(parts[2], 16), int(parts[1], 16)
-    return open(binf, 'rb').read(), syms, end
+    bin2 = os.path.join(out_dir, 'ccc43_text2.bin')
+    run(['mips-linux-gnu-objcopy', '-O', 'binary', '-j', '.text2', elf, bin2])
+    return open(binf, 'rb').read(), syms, end, open(bin2, 'rb').read()
 
 
 def j(target):
@@ -65,7 +71,7 @@ def jal_rel(target):
 
 
 def patch(in_path, out_path, hor_minus=False):
-    code, syms, end = build(os.path.join(HERE, '..', 'build', 'hor' if hor_minus else 'vert'), hor_minus)
+    code, syms, end, code2 = build(os.path.join(HERE, '..', 'build', 'hor' if hor_minus else 'vert'), hor_minus)
     if end > LIMIT:
         sys.exit('hook code too large: ends at 0x%08X (limit 0x%08X)' % (end, LIMIT))
     d = bytearray(open(in_path, 'rb').read())
@@ -96,6 +102,12 @@ def patch(in_path, out_path, hor_minus=False):
         assert d[off(0x089BE420):off(0x089BE420) + 2] == b'p:', 'assert strings not where expected'
         d[off(bss):off(bss) + bss_size] = bytes(bss_size)
 
+    # --- overflow code over unused CRI error strings (see link.ld) ---
+    if code2:
+        assert d[off(TEXT2_ADDR):off(TEXT2_ADDR) + 11] == b'E2009091401', 'CRI strings not where expected'
+        assert len(code2) <= TEXT2_SIZE
+        d[off(TEXT2_ADDR):off(TEXT2_ADDR) + len(code2)] = code2
+
     # --- segment 1: BSS -> file-backed, extended with the hook code ---
     phoff = struct.unpack_from('<I', d, 0x1C)[0]
     ph1 = phoff + 32
@@ -109,8 +121,8 @@ def patch(in_path, out_path, hor_minus=False):
     d += bytes(new_off - len(d)) + blob
     struct.pack_into('<8I', d, ph1, p_type, new_off, p_vaddr, p_paddr, filesz, memsz, 7, p_align)
     open(out_path, 'wb').write(d)
-    print('%s: hooks at 0x%08X-0x%08X (%d bytes), mode %s' % (
-        out_path, CODE_ADDR, end, len(code), 'Hor-' if hor_minus else 'Vert+'))
+    print('%s: hooks at 0x%08X-0x%08X (%d bytes) + %d bytes at 0x%08X, mode %s' % (
+        out_path, CODE_ADDR, end, len(code), len(code2), TEXT2_ADDR, 'Hor-' if hor_minus else 'Vert+'))
     for n in ('ccc43_draw_tramp', 'ccc43_draw', 'ccc43_scissor', 'ccc43_set_matrix', '__bss_start', '__bss_size'):
         print('  %-18s 0x%08X' % (n, syms[n]))
 
