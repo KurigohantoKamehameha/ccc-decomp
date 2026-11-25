@@ -84,3 +84,11 @@
   new GE list (libgu start 0x08995C68, re-emits the context draw buffer), not via
   sceGuDrawBufferList. Build 13 hooks the 4 calls to it (reset fbp to display) and the single
   sceGuDrawBuffer call (0x089962CC at 0x088E2D40).
+- Dumps 18-19 (build 13, still flickering): both frames classify as dialogue offline but were left
+  untouched in-game -> the in-game state differs from the offline model. Build 14 adds a debug
+  channel: at the first 2D draw of each frame the patch writes 3 GE NOPs (0xA..., 0xB..., 0xC...)
+  with fbp/on_display/mode/switch/last result, bottom-row min, tile count and top coverage;
+  tools/gedump.py prints them as "DBG".
+- Space: hook code hit the 0x08B70000 limit. Zero-initialised variables now live in 184 bytes of
+  engine assert path strings at 0x089BE420 (no relocations there, zeroed by build.py); the clear
+  hook and frame_3d flag were removed (unused since build 8).

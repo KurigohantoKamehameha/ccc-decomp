@@ -71,20 +71,30 @@ static u32 popcount(u32 v)
  * 30 cells; the battle command list only reaches ~25) while the top of the screen stays mostly free (the 3D view,
  * at most a portrait on one side). Menus, narration, load screens, battle and
  * dungeon HUDs fail one of the two tests and are left exactly as the game draws them. */
+static u32 dbg_bottom_min, dbg_top, dbg_tiles, dbg_last, dbg_emitted;
+
 static u32 classify_dialogue(void)
 {
     u32 r, top = 0, bottom_ok = 1;
-    for (r = 12; r <= 15; r++)
-        if (popcount(cov_rows[r]) < 29)
+    dbg_bottom_min = 31;
+    for (r = 12; r <= 15; r++) {
+        u32 n = popcount(cov_rows[r]);
+        if (n < dbg_bottom_min)
+            dbg_bottom_min = n;
+        if (n < 29)
             bottom_ok = 0;
+    }
     for (r = 0; r <= 9; r++)
         top += popcount(cov_rows[r]);
     for (r = 0; r < 17; r++)
         cov_rows[r] = 0;
     r = box_tiles;
     box_tiles = 0;
+    dbg_top = top;
+    dbg_tiles = r;
     /* the dialogue box itself is built from many 32x32 tiles (~90 per frame) */
-    return bottom_ok && top < 300 * 7 / 10 && r >= 40;
+    dbg_last = bottom_ok && top < 300 * 7 / 10 && r >= 40;
+    return dbg_last;
 }
 
 static int tex_in_vram(void)
@@ -101,7 +111,6 @@ static int on_display(void)
 
 /* Pivot of the vertical shrink: screen centre for 2D-only frames (letterboxed),
  * bottom edge for frames with a 3D view, so dialogue boxes stay at the bottom. */
-volatile u32 ccc43_frame_3d = 0;
 
 static int pivot(void)
 {
@@ -128,6 +137,27 @@ static u32 align_up(u32 v, u32 a)
 
 static const u8 comp_size[4] = {0, 1, 2, 4};
 
+/* Debug channel: GE NOP commands (cmd 0x00) carrying patch state, visible in PPSSPP frame dumps.
+ * libgu context pointer lives at 0x08AF2CCC; list->current is at offset 8. */
+static void dbg_nop(u32 payload)
+{
+    u32 *list = *(u32 **)0x08AF2CCC;
+    u32 *cur = (u32 *)list[2];
+    *cur++ = payload & 0x00FFFFFF;
+    list[2] = (u32)cur;
+}
+
+static void dbg_frame_state(void)
+{
+    if (dbg_emitted)
+        return;
+    dbg_emitted = 1;
+    dbg_nop(0xA00000 | (((ccc43_cur_fbp >> 12) & 0xFF) << 8) | (ccc43_full_ui & 1) | (on_display() << 1) |
+            ((ccc43_switch & 3) << 2) | ((dbg_last & 1) << 4));
+    dbg_nop(0xB00000 | ((dbg_bottom_min & 0xFF) << 8) | (dbg_tiles & 0xFF));
+    dbg_nop(0xC00000 | (dbg_top & 0xFFFF));
+}
+
 /* Called from the sceGuDrawArray trampoline. Returns the vertex pointer to use. */
 void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void *verts)
 {
@@ -138,7 +168,10 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     const u8 *src = (const u8 *)verts;
 
     (void)prim;
-    if (!ccc43_enabled || !(vtype & 0x800000) || !verts || count <= 0 || !on_display())
+    if (!ccc43_enabled || !(vtype & 0x800000) || !verts || count <= 0)
+        return (void *)verts;
+    dbg_frame_state();
+    if (!on_display())
         return (void *)verts;
 
     tc = vtype & 3;
@@ -246,16 +279,15 @@ void ccc43_scissor(void *ctx, int x, int y, int w, int h)
     guScissorInternal(ctx, x, y, w, h);
 }
 
-static float mtx_copy[16];
 
 /* Replaces the jal to the internal matrix upload inside sceGuSetMatrix. */
 void ccc43_set_matrix(void *ctx, int type, const float *m)
 {
+    float mtx_copy[16];   /* the matrix is copied into the display list immediately */
     if (ccc43_enabled && type == 0 && m && on_display()) {
         copy_bytes((u8 *)mtx_copy, (const u8 *)m, sizeof(mtx_copy));
         if (mtx_copy[15] == 0.0f && mtx_copy[11] != 0.0f) {
             /* perspective */
-            ccc43_frame_3d = 1;
 #ifdef CCC43_HOR_MINUS
             mtx_copy[0] *= (1.0f / S_F);
             mtx_copy[4] *= (1.0f / S_F);
@@ -275,14 +307,7 @@ void ccc43_set_matrix(void *ctx, int type, const float *m)
     guSetMatrixInternal(ctx, type, m);
 }
 
-typedef void (*GuClearInternalFn)(void *ctx, int flags);
-#define guClearInternal ((GuClearInternalFn)0x08997CEC)
 
-/* Replaces the jal to the internal clear inside sceGuClear: a clear starts a new frame/pass. */
-void ccc43_clear(void *ctx, int flags)
-{
-    guClearInternal(ctx, flags);
-}
 
 typedef void (*GuDrawBufferListFn)(int psm, void *fbp, int fbw);
 #define sceGuDrawBufferList ((GuDrawBufferListFn)0x089968A0)
@@ -309,7 +334,7 @@ int ccc43_frame_end(void *topaddr, int bufferwidth, int pixelformat, int sync)
         ccc43_full_ui = full;
         ccc43_switch = 0;
     }
-    ccc43_frame_3d = 0;
     ccc43_cur_fbp = 0;
+    dbg_emitted = 0;
     return sceDisplaySetFrameBuf(topaddr, bufferwidth, pixelformat, sync);
 }
