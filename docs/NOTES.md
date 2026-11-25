@@ -79,3 +79,8 @@
   classified: colour clears also happen in off-screen targets the fbp tracking can miss, which
   classified half-drawn frames. Build 12 classifies once per displayed frame by hooking libgu's
   three jal sceDisplaySetFrameBuf (0x089961E4, 0x089962AC, 0x089967E8) and resets fbp there.
+- Dump 17 (flicker, build 12): frame classifies as dialogue but nothing was adjusted -> the
+  patch thought it was still drawing off-screen. The game returns to the display by starting a
+  new GE list (libgu start 0x08995C68, re-emits the context draw buffer), not via
+  sceGuDrawBufferList. Build 13 hooks the 4 calls to it (reset fbp to display) and the single
+  sceGuDrawBuffer call (0x089962CC at 0x088E2D40).
