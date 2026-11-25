@@ -281,3 +281,8 @@
   builds a job (original words + symbol addresses), `tools/lmrun.py` compiles each candidate,
   resolves its relocations and compares exact words (about 0.1 s per compile). All matched
   functions in src/ re-verify byte-exact this way.
+- Session 15 (local compiler): 6 of the 11 open functions fixed with many variants per run:
+  the camera Vec4 setters match when Vec4 is {float x, y, z; int w} (the w copy is an lw);
+  func_088E3C04 with the copy size held in an unsigned short; func_088E4118 with the null test
+  and the empty test as separate early returns; func_088E5A30 with `flags & 2` taken into an int
+  first. Still open: func_088E12E4, func_088E2C74, func_088E1A24, func_088E4048, func_088E56F0.
