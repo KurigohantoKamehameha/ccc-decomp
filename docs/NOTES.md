@@ -293,3 +293,7 @@
   `return &m->e18[i]` without an element pointer local. A sign-extended low half compared to an
   id needs `(short)(unsigned int)(x & 0xFFFF)` to keep the andi. func_088F31CC (0x34 bytes) ends
   in a jal without a return: probably a split error, skipped.
+- Session 17: open pattern: a value live across a call inside an `if` is spilled to the stack
+  in the original (func_088FB4B8, func_088E1A24) where our builds use a saved register; other
+  -O levels do not reproduce it. Queued for the permuter with func_088FB4EC, func_088FC820.
+  lmrun accepts a first line `//FLAGS:...` to compile one candidate with other flags.
