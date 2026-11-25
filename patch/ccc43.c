@@ -40,7 +40,8 @@ volatile u32 ccc43_last_tex = 0;  /* last texture address bound by ie2d (set by 
 volatile u32 ccc43_cur_fbp = 0;   /* current draw buffer (set by sceGuDrawBufferList hook) */
 volatile u32 ccc43_switch = 0;    /* frames the coverage test has disagreed with the mode */
 volatile u32 ccc43_full_ui = 1;   /* 1 = leave 2D untouched (everything except dialogue scenes) */
-static u32 cov_rows[17];          /* 30x17 grid of 16px cells covered by 2D draws this frame */
+static u32 cov_rows[17];
+static u32 box_tiles;             /* 32x32 UI tiles in the lower part of the screen this frame */          /* 30x17 grid of 16px cells covered by 2D draws this frame */
 
 static void cover(int x0, int y0, int x1, int y1)
 {
@@ -80,7 +81,10 @@ static u32 classify_dialogue(void)
         top += popcount(cov_rows[r]);
     for (r = 0; r < 17; r++)
         cov_rows[r] = 0;
-    return bottom_ok && top < 300 * 7 / 10;
+    r = box_tiles;
+    box_tiles = 0;
+    /* the dialogue box itself is built from many 32x32 tiles (~90 per frame) */
+    return bottom_ok && top < 300 * 7 / 10 && r >= 40;
 }
 
 static int tex_in_vram(void)
@@ -197,6 +201,8 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
      * those are left exactly as the game draws them (full screen). */
     if ((maxx - minx) * (maxy - miny) < SCREEN_W * SCREEN_H / 2)
         cover(minx, miny, maxx, maxy);
+    if ((vtype & 0xFFFFFF) == 0x800182 && maxx - minx == 32 && maxy - miny == 32 && miny >= 150)
+        box_tiles++;
     if (ccc43_full_ui)
         return (void *)verts;
     /* Copies of render targets in VRAM (screen captures, dimmed backdrops, effects)
