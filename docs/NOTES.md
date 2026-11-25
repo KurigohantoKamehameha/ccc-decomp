@@ -324,3 +324,6 @@
   result-variable form (`int ret; ... return ret;`). Yields per extra mode are small (35-50).
   Remaining tiny functions: ~600 drafted near-misses, ~170 pointer arithmetic, ~100 loops,
   ~80 stack locals.
+- Permuter results are collected with tools/permcollect.py and re-verified by the exact runner
+  before saving (11/11 verified in the first pass). Lesson from func_089142A8: `ori rX, zero, 0`
+  instead of `move rX, zero` comes from a constant held in an int local and passed as an argument.
