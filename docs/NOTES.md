@@ -302,3 +302,6 @@
   earlier code fails with it). Sources built that way start with a `//FLAGS:` line, which the
   runner honours; tools/lm.py now tries every candidate with both settings. Open in that region:
   func_0890776C, func_089078BC (one store/load swapped), func_089017EC.
+- Session 19: system block at D_08A299D0 (func_0890B188) for UMD and utility dialogs. Functions
+  that load v0 with a default and then `bnel` to the other value come from a local result
+  variable (`int r = 0; ... if (x) r = 1; return r;`), not from `return x ? 1 : 0`.
