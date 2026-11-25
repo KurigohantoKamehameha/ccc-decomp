@@ -38,6 +38,7 @@ volatile u32 ccc43_enabled = 1;   /* patchable flag: 0 disables all hooks */
 volatile u32 ccc43_last_tex = 0;  /* last texture address bound by ie2d (set by ccc43_tex_tramp) */
 
 volatile u32 ccc43_cur_fbp = 0;   /* current draw buffer (set by sceGuDrawBufferList hook) */
+volatile u32 ccc43_switch = 0;    /* frames the coverage test has disagreed with the mode */
 volatile u32 ccc43_full_ui = 0;   /* previous frame had full-screen UI: leave 2D untouched */
 static u32 cov_rows[17];          /* 30x17 grid of 16px cells covered by 2D draws this frame */
 
@@ -260,7 +261,16 @@ typedef void (*GuClearInternalFn)(void *ctx, int flags);
 void ccc43_clear(void *ctx, int flags)
 {
     if ((flags & 1) && on_display()) {   /* colour clear of the screen = new frame */
-        ccc43_full_ui = coverage_cells() >= 30 * 17 * 8 / 10;
+        /* Menus, narration and load screens cover every cell; dialogue scenes with
+         * even a large portrait leave a good part of the 3D view uncovered. Require
+         * 96% coverage, and two frames in a row to switch, to avoid flicker. */
+        u32 full = coverage_cells() >= 30 * 17 * 96 / 100;
+        if (full == ccc43_full_ui)
+            ccc43_switch = 0;
+        else if (++ccc43_switch >= 2) {
+            ccc43_full_ui = full;
+            ccc43_switch = 0;
+        }
         ccc43_frame_3d = 0;
     }
     guClearInternal(ctx, flags);
