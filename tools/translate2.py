@@ -1,0 +1,526 @@
+#!/usr/bin/env python3
+"""Tree translator: C drafts for small functions with forward branches and calls.
+
+usage: translate2.py OUT_BATCH.py [MAX_INSNS]
+Every path through the function is followed (forward branches only, no loops); a branch
+becomes `if (cond) { taken path } fall-through path`, so each path ends in its own return,
+as SNC often lays them out. Calls become C calls; their argument count is unknown, so
+variants with 1-4 arguments are produced where it is ambiguous. Memory through pointers turns
+into structs with offset-named fields (as in translate.py). Only exact matches are kept.
+"""
+import copy
+import glob
+import itertools
+import os
+import re
+import struct as pystruct
+import sys
+
+sys.path.insert(0, 'tools')
+from target import lines_of  # noqa: E402
+
+X = 'extern "C" '
+TXT = open('asm/0.s').read()
+FUNCS = [(n, int(sz, 16), int(a, 16)) for n, sz, a in re.findall(
+    r'^nonmatching (\w+), (0x[0-9A-F]+)\n\nglabel \w+\n\s*/\* [0-9A-F]+ ([0-9A-F]{8})', TXT, re.M)]
+DONE = {os.path.basename(f)[:-4] for f in glob.glob('src/*.cpp')}
+LT = {'lw': 'int', 'lh': 'short', 'lhu': 'unsigned short', 'lb': 'signed char', 'lbu': 'unsigned char', 'lwc1': 'float'}
+ST = {'sw': 'int', 'sh': 'short', 'sb': 'unsigned char', 'swc1': 'float'}
+ARGR = ['a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3']
+SAVED = {'s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 'fp', 'f20', 'f21', 'f22', 'f23', 'f24', 'f25', 'f26', 'f27', 'f28', 'f29', 'f30', 'f31'}
+BR = {'beqz', 'bnez', 'bltz', 'bgez', 'blez', 'bgtz', 'beq', 'bne', 'beqzl', 'bnezl', 'beql', 'bnel', 'bltzl', 'bgezl', 'blezl', 'bgtzl', 'bc1t', 'bc1f', 'bc1tl', 'bc1fl', 'b'}
+
+
+class Fail(Exception):
+    pass
+
+
+def num(s):
+    s = s.strip()
+    neg = s.startswith('-')
+    t = s.lstrip('-')
+    v = int(t, 16) if t.startswith('0x') else int(t)
+    return -v if neg else v
+
+
+class Node:
+    def __init__(self, ctx, expr, kind):
+        ctx['nid'] += 1
+        self.id = ctx['nid']
+        self.expr = expr
+        self.kind = kind
+        self.fields = {}
+        self.sym = None
+
+    def tname(self):
+        return 'S%d' % self.id
+
+
+class Val:
+    def __init__(self, expr, ty='int', const=None, hi=None, sym=None):
+        self.expr, self.ty, self.const, self.hi, self.sym = expr, ty, const, hi, sym
+        self.node = None
+        self.field = None
+        self.callres = None
+
+
+def parse_lines(name):
+    ls = [re.sub(r'\s+', ' ', l.split(' /*')[0]).strip().replace('$', '') for l in lines_of(name)]
+    return ls
+
+
+class Ctx(dict):
+    pass
+
+
+def run(name, ls, nargs_choice):
+    ctx = Ctx(nid=0, params={}, fparams={}, gnodes={}, globals={}, calls={}, temps=[], callidx=0, rettypes=set())
+
+    def new_state():
+        return {'regs': {}, 'set': set(), 'cmp': None}
+
+    def get(st, r):
+        if r == 'zero':
+            return Val('0', const=0)
+        if r in st['regs']:
+            return st['regs'][r]
+        if r in ARGR and r not in st.get('clobbered', set()):
+            idx = ARGR.index(r)
+            if idx not in ctx['params']:
+                ctx['params'][idx] = Val('p%d' % idx)
+            return ctx['params'][idx]
+        if r in ('f12', 'f13', 'f14', 'f15') and r not in st.get('clobbered', set()):
+            idx = int(r[1:]) - 12
+            if idx not in ctx['fparams']:
+                ctx['fparams'][idx] = Val('x%d' % idx, 'float')
+            return ctx['fparams'][idx]
+        raise Fail('read ' + r)
+
+    def as_node(v):
+        if v.node is None:
+            if re.fullmatch(r'p\d', v.expr):
+                v.node = Node(ctx, v.expr, 'param')
+            elif v.sym:
+                if v.sym not in ctx['gnodes']:
+                    n = Node(ctx, '(&%s)' % v.sym, 'global')
+                    n.sym = v.sym
+                    ctx['gnodes'][v.sym] = n
+                v.node = ctx['gnodes'][v.sym]
+            elif v.field:
+                parent, poff = v.field
+                n = Node(ctx, v.expr, 'field')
+                if isinstance(parent.fields.get(poff), Node):
+                    n = parent.fields[poff]
+                parent.fields[poff] = n
+                v.node = n
+            elif v.callres is not None:
+                n = Node(ctx, v.expr, 'ret')
+                ctx['calls'][v.callres]['ret'] = n
+                v.node = n
+            else:
+                raise Fail('ptr arith')
+        return v.node
+
+    def fexpr(node, off):
+        if node.kind == 'global':
+            return '%s.f%X' % (node.sym, off)
+        return '%s->f%X' % (node.expr, off)
+
+    def exec1(st, l, out):
+        op, _, rest = l.partition(' ')
+        a = [x.strip() for x in rest.split(',')] if rest else []
+        regs = st['regs']
+        if op == 'nop':
+            return
+        if op == 'addiu' and a[0] == 'sp':
+            return
+        if op in ('sw', 'swc1', 'lw', 'lwc1') and a[1].endswith('(sp)'):
+            r = a[0]
+            if r == 'ra' or r in SAVED:
+                return
+            raise Fail('stack local')
+        m = re.fullmatch(r'(-?0x[0-9A-F]+|\d+|%lo\((\w+)\))\((\w+)\)', a[1]) if len(a) == 2 else None
+        if op in LT or op in ST:
+            if not m:
+                raise Fail('addr')
+            base = get(st, m.group(3))
+            ty = LT.get(op) or ST.get(op)
+            fnode = foff = None
+            if m.group(2):
+                sym = m.group(2)
+                if base.hi != sym:
+                    raise Fail('lo')
+                ctx['globals'].setdefault(sym, ty)
+                fe = sym
+            else:
+                off = num(m.group(1))
+                if off < 0:
+                    raise Fail('negative')
+                node = as_node(base)
+                old = node.fields.get(off)
+                if old is not None and not isinstance(old, Node) and old != ty:
+                    if {old, ty} not in ({'short', 'unsigned short'}, {'unsigned char', 'signed char'}, {'int', 'unsigned int'}):
+                        raise Fail('clash')
+                if old is None:
+                    node.fields[off] = ty
+                fe = fexpr(node, off)
+                fnode, foff = node, off
+            if op in LT:
+                v = Val(fe, LT[op])
+                v.field = (fnode, foff) if fnode else None
+                regs[a[0]] = v
+            else:
+                src = get(st, a[0])
+                if src.node is not None and fnode is not None:
+                    fnode.fields[foff] = src.node
+                out.append('%s = %s;' % (fe, src.expr))
+            return
+        if op == 'lui':
+            mm = re.fullmatch(r'%hi\((\w+)\)', a[1])
+            if mm:
+                regs[a[0]] = Val('0', hi=mm.group(1))
+            else:
+                mm = re.fullmatch(r'\((0x[0-9A-F]+) >> 16\)', a[1])
+                c = (num(mm.group(1)) & 0xFFFF0000) if mm else ((num(a[1]) << 16) & 0xFFFFFFFF)
+                regs[a[0]] = Val('0x%X' % c, const=c)
+            return
+        if op == 'addiu':
+            s = get(st, a[1])
+            mm = re.fullmatch(r'%lo\((\w+)\)', a[2])
+            if mm:
+                if s.hi != mm.group(1):
+                    raise Fail('lo')
+                ctx['globals'].setdefault(mm.group(1), None)
+                regs[a[0]] = Val('(&%s)' % mm.group(1), 'ptr', sym=mm.group(1))
+                return
+            k = num(a[2])
+            if s.const is not None:
+                c = (s.const + k) & 0xFFFFFFFF
+                regs[a[0]] = Val('%d' % (c - (1 << 32) if c & 0x80000000 else c), const=c)
+            elif s.sym:
+                raise Fail('global+off')
+            else:
+                regs[a[0]] = Val('(%s + %d)' % (s.expr, k) if k >= 0 else '(%s - %d)' % (s.expr, -k))
+            return
+        if op in ('ori', 'andi', 'xori', 'slti', 'sltiu'):
+            s = get(st, a[1])
+            k = num(a[2]) if not a[2].startswith('(') else num(re.search(r'0x[0-9A-F]+', a[2]).group(0)) & 0xFFFF
+            if op == 'ori' and s.const is not None:
+                regs[a[0]] = Val('0x%X' % (s.const | k), const=s.const | k)
+                return
+            e = {'ori': '(%s | 0x%X)', 'andi': '(%s & 0x%X)', 'xori': '(%s ^ 0x%X)', 'slti': '(%s < %d)', 'sltiu': '((unsigned int)%s < %d)'}[op] % (s.expr, k)
+            regs[a[0]] = Val(e)
+            return
+        if op in ('addu', 'subu', 'and', 'or', 'xor', 'nor', 'slt', 'sltu', 'sllv', 'srlv', 'srav'):
+            if op == 'or' and a[2] == 'zero':
+                regs[a[0]] = get(st, a[1])
+                return
+            if op == 'or' and a[1] == 'zero':
+                regs[a[0]] = get(st, a[2])
+                return
+            x, y = get(st, a[1]), get(st, a[2])
+            e = {'addu': '(%s + %s)', 'subu': '(%s - %s)', 'and': '(%s & %s)', 'or': '(%s | %s)', 'xor': '(%s ^ %s)',
+                 'nor': '~(%s | %s)', 'slt': '(%s < %s)', 'sltu': '((unsigned int)%s < (unsigned int)%s)',
+                 'sllv': '(%s << %s)', 'srlv': '((unsigned int)%s >> %s)', 'srav': '(%s >> %s)'}[op] % (x.expr, y.expr)
+            if op == 'subu' and a[1] == 'zero':
+                e = '(-%s)' % y.expr
+            if op == 'sltu' and a[1] == 'zero':
+                e = '(%s != 0)' % y.expr
+            regs[a[0]] = Val(e)
+            return
+        if op in ('sll', 'srl', 'sra'):
+            s = get(st, a[1])
+            k = num(a[2])
+            regs[a[0]] = Val({'sll': '(%s << %d)', 'srl': '((unsigned int)%s >> %d)', 'sra': '(%s >> %d)'}[op] % (s.expr, k))
+            return
+        if op in ('negu', 'not'):
+            s = get(st, a[1])
+            regs[a[0]] = Val(('(-%s)' if op == 'negu' else '(~%s)') % s.expr)
+            return
+        if op == 'mtc1':
+            s = get(st, a[0])
+            if s.const is not None:
+                regs[a[1]] = Val(repr(pystruct.unpack('<f', pystruct.pack('<I', s.const))[0]) + 'f', 'float')
+                return
+            raise Fail('mtc1')
+        if op in ('add.s', 'sub.s', 'mul.s', 'div.s'):
+            x, y = get(st, a[1]), get(st, a[2])
+            regs[a[0]] = Val('(%s %s %s)' % (x.expr, {'add.s': '+', 'sub.s': '-', 'mul.s': '*', 'div.s': '/'}[op], y.expr), 'float')
+            return
+        if op in ('neg.s', 'mov.s'):
+            x = get(st, a[1])
+            regs[a[0]] = Val(('(-%s)' if op == 'neg.s' else '%s') % x.expr, 'float')
+            return
+        if op in ('c.lt.s', 'c.le.s', 'c.eq.s'):
+            x, y = get(st, a[0]), get(st, a[1])
+            st['cmp'] = '(%s %s %s)' % (x.expr, {'c.lt.s': '<', 'c.le.s': '<=', 'c.eq.s': '=='}[op], y.expr)
+            return
+        raise Fail('op ' + op)
+
+    def call(st, target, out):
+        i = ctx['callidx']
+        ctx['callidx'] += 1
+        n = nargs_choice[i] if i < len(nargs_choice) else None
+        assigned = [k for k, r in enumerate(ARGR) if r in st['regs']]
+        lo = (max(assigned) + 1) if assigned else 0
+        if n is None:
+            n = lo
+        if n < lo:
+            raise Fail('nargs')
+        args = [get(st, ARGR[k]) for k in range(n)]
+        fargs = []
+        for fr in ('f12', 'f14'):
+            if fr in st['regs']:
+                fargs.append(st['regs'][fr])
+        ctx['calls'][i] = {'name': target, 'args': args, 'fargs': fargs, 'ret': None, 'used': False}
+        expr = '%s(%s)' % (target, ', '.join([x.expr for x in args] + [x.expr for x in fargs]))
+        tmp = 'r%d' % i
+        ctx['temps'].append((tmp, i))
+        out.append(('CALL', i, expr))
+        # clobber
+        for r in list(st['regs']):
+            if r not in SAVED:
+                del st['regs'][r]
+        st['clobbered'] = set(ARGR) | {'f12', 'f13', 'f14', 'f15'}
+        v = Val(tmp)
+        v.callres = i
+        st['regs']['v0'] = v
+        fv = Val(tmp, 'float')
+        fv.callres = i
+        st['regs']['f0'] = fv
+
+    def walk(pc, st, depth):
+        if depth > 12:
+            raise Fail('deep')
+        out = []
+        while True:
+            if pc >= len(ls):
+                raise Fail('fell off')
+            l = ls[pc]
+            op, _, rest = l.partition(' ')
+            a = [x.strip() for x in rest.split(',')] if rest else []
+            if op == 'jr' and a == ['ra']:
+                exec1(st, ls[pc + 1], out)
+                rv = st['regs'].get('v0')
+                rf = st['regs'].get('f0')
+                out.append(('RET', rv, rf))
+                return out
+            if op == 'jal':
+                exec1(st, ls[pc + 1], out)
+                call(st, a[0], out)
+                pc += 2
+                continue
+            if op in BR:
+                tgt = int(a[-1], 16) // 4
+                if tgt <= pc:
+                    raise Fail('loop')
+                likely = op.endswith('l') and op not in ('bnel', 'beql') or op in ('bnel', 'beql')
+                base = op[:-1] if likely else op
+                if op == 'b':
+                    exec1(st, ls[pc + 1], out)
+                    pc = tgt
+                    continue
+                if base in ('bc1t', 'bc1f'):
+                    if not st['cmp']:
+                        raise Fail('fcmp')
+                    cond = st['cmp'] if base == 'bc1t' else '!%s' % st['cmp']
+                else:
+                    x = get(st, a[0])
+                    if base in ('beq', 'bne'):
+                        y = get(st, a[1])
+                        cond = '(%s %s %s)' % (x.expr, '==' if base == 'beq' else '!=', y.expr)
+                    else:
+                        cond = {'beqz': '(%s == 0)', 'bnez': '(%s != 0)', 'bltz': '(%s < 0)', 'bgez': '(%s >= 0)',
+                                'blez': '(%s <= 0)', 'bgtz': '(%s > 0)'}[base] % x.expr
+                if likely:
+                    st2 = copy.deepcopy(st)
+                    o2 = []
+                    exec1(st2, ls[pc + 1], o2)
+                    taken = o2 + walk(tgt, st2, depth + 1)
+                    rest_ = walk(pc + 2, st, depth + 1)
+                else:
+                    exec1(st, ls[pc + 1], out)
+                    st2 = copy.deepcopy(st)
+                    taken = walk(tgt, st2, depth + 1)
+                    rest_ = walk(pc + 2, st, depth + 1)
+                out.append(('IF', cond, taken))
+                out.extend(rest_)
+                return out
+            if op in ('j', 'jalr'):
+                raise Fail('jump')
+            exec1(st, l, out)
+            pc += 1
+
+    tree = walk(0, new_state(), 0)
+    return ctx, tree
+
+
+def render(name, ctx, tree, rettype):
+    nodes = []
+
+    def walkn(n):
+        if n in nodes:
+            return
+        nodes.append(n)
+        for v in n.fields.values():
+            if isinstance(v, Node):
+                walkn(v)
+    for v in ctx['params'].values():
+        if v.node:
+            walkn(v.node)
+    for g in ctx['gnodes'].values():
+        walkn(g)
+    for c in ctx['calls'].values():
+        if c['ret']:
+            walkn(c['ret'])
+        for x in c['args']:
+            if x.node:
+                walkn(x.node)
+
+    def sz(t):
+        return 4 if isinstance(t, Node) else {'int': 4, 'float': 4, 'short': 2, 'unsigned short': 2, 'signed char': 1, 'unsigned char': 1}[t]
+
+    def sdef(n):
+        o, pos = [], 0
+        for off in sorted(n.fields):
+            t = n.fields[off]
+            if off < pos:
+                raise Fail('overlap')
+            if off > pos:
+                o.append('char pad%X[0x%X];' % (pos, off - pos))
+            o.append('%s f%X;' % (('%s*' % t.tname()) if isinstance(t, Node) else t, off))
+            pos = off + sz(t)
+        return 'struct %s { %s };' % (n.tname(), ' '.join(o))
+    decl = ''.join('struct %s;\n' % n.tname() for n in nodes) + ''.join(sdef(n) + '\n' for n in nodes)
+    for g, ty in ctx['globals'].items():
+        if g in ctx['gnodes']:
+            decl += X + '%s %s;\n' % (ctx['gnodes'][g].tname(), g)
+        else:
+            decl += X + '%s %s;\n' % (ty or 'char', g + ('[]' if ty is None else ''))
+    used_names = set()
+    proto = {}
+    for i, c in ctx['calls'].items():
+        at = []
+        for x in c['args']:
+            at.append(('%s*' % x.node.tname()) if x.node else ('float' if x.ty == 'float' else ('void*' if x.ty == 'ptr' else 'int')))
+        at += ['float' for _ in c['fargs']]
+        rt = ('%s*' % c['ret'].tname()) if c['ret'] else c.get('rt', 'int')
+        p = '%s %s(%s);' % (rt, c['name'], ', '.join(at))
+        if c['name'] in proto and proto[c['name']] != p:
+            raise Fail('proto clash')
+        proto[c['name']] = p
+    decl += ''.join(X + p + '\n' for p in proto.values())
+
+    def ptype(i):
+        v = ctx['params'][i] if i in ctx['params'] else None
+        if v is not None and v.node:
+            return '%s* p%d' % (v.node.tname(), i)
+        return 'int p%d' % i
+    np = max(ctx['params']) + 1 if ctx['params'] else 0
+    plist = [ptype(i) for i in range(np)]
+    if ctx['fparams']:
+        if any(i % 2 for i in ctx['fparams']):
+            raise Fail('fparam')
+        plist += ['float x%d' % i for i in range(0, max(ctx['fparams']) + 1, 2)]
+    used = set()
+
+    def scan(t):
+        for it in t:
+            if it[0] == 'RET':
+                if rettype != 'void':
+                    v = it[2] if rettype == 'float' else it[1]
+                    if v is None:
+                        raise Fail('no retval')
+                    for m in re.findall(r'\br(\d+)\b', v.expr):
+                        used.add(int(m))
+            elif it[0] == 'IF':
+                for m in re.findall(r'\br(\d+)\b', it[1]):
+                    used.add(int(m))
+                scan(it[2])
+            elif isinstance(it, str):
+                for m in re.findall(r'\br(\d+)\b', it):
+                    used.add(int(m))
+            elif it[0] == 'CALL':
+                for m in re.findall(r'\br(\d+)\b', it[2]):
+                    used.add(int(m))
+    scan(tree)
+
+    def ctype_of_call(i):
+        c = ctx['calls'][i]
+        return ('%s*' % c['ret'].tname()) if c['ret'] else c.get('rt', 'int')
+
+    def emit(t):
+        o = []
+        for it in t:
+            if isinstance(it, str):
+                o.append(it)
+            elif it[0] == 'CALL':
+                if it[1] in used:
+                    o.append('%s r%d = %s;' % (ctype_of_call(it[1]), it[1], it[2]))
+                else:
+                    o.append('%s;' % it[2])
+            elif it[0] == 'IF':
+                o.append('if %s { %s }' % (it[1], emit(it[2])))
+            elif it[0] == 'RET':
+                if rettype == 'void':
+                    o.append('return;')
+                else:
+                    v = it[2] if rettype == 'float' else it[1]
+                    e = v.expr
+                    if rettype.endswith('*') and v.node is None and not e.startswith('(&') and not re.fullmatch(r'r\d+', e):
+                        e = '(%s)%s' % (rettype, e) if e != '0' else '0'
+                    o.append('return %s;' % e)
+        return ' '.join(o)
+    body = emit(tree)
+    return decl + X + '%s %s(%s){ %s }' % (rettype, name, ', '.join(plist) or 'void', body)
+
+
+def drafts(name, ls):
+    ncalls = sum(1 for l in ls if l.startswith('jal '))
+    if ncalls > 3:
+        raise Fail('many calls')
+    outs = []
+    seen = set()
+    choices = list(itertools.product(*[[None, 1, 2, 3, 4]] * ncalls)) if ncalls else [()]
+    for ch in choices[:40]:
+        try:
+            ctx, tree = run(name, ls, ch)
+        except Fail as e:
+            if str(e) == 'nargs':
+                continue
+            raise
+        for rt in ('int', 'void', 'unsigned char', 'float', 'void*'):
+            try:
+                src = render(name, ctx, tree, rt)
+            except Fail:
+                continue
+            if src not in seen:
+                seen.add(src)
+                outs.append(src)
+    return outs[:6]
+
+
+def main():
+    out, fails = {}, {}
+    maxi = int(sys.argv[2]) if len(sys.argv) > 2 else 32
+    for n, sz, a in FUNCS:
+        if a >= 0x0896E000 or n in DONE or sz // 4 > maxi:
+            continue
+        ls = parse_lines(n)
+        try:
+            v = drafts(n, ls)
+            if v:
+                out[n] = v
+        except Fail as e:
+            k = str(e).split(' ')[0]
+            fails[k] = fails.get(k, 0) + 1
+        except Exception as e:  # noqa: BLE001
+            k = 'crash:' + type(e).__name__
+            fails[k] = fails.get(k, 0) + 1
+    with open(sys.argv[1], 'w') as fh:
+        fh.write('CANDS = %r\n' % out)
+    print(len(out), 'drafted;', sum(len(v) for v in out.values()), 'variants;', sorted(fails.items(), key=lambda x: -x[1])[:14])
+
+
+if __name__ == '__main__':
+    main()
