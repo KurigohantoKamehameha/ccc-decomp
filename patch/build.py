@@ -22,11 +22,6 @@ SEG1_VADDR = 0x229600
 SEG1_MEMSZ = 0x141F04
 CODE_ADDR = 0x08B6F510
 LIMIT = 0x08B70000
-DRAWBUFFERLIST_CALLS = [
-    0x088E1D00, 0x088E1ED4, 0x088E21E0, 0x088E2468, 0x088E264C, 0x088E26E0, 0x088EDEA8,
-    0x088EE058, 0x088EE270, 0x088F9B38, 0x088F9BD8, 0x088FA38C, 0x088FA574, 0x08950008,
-    0x08950284, 0x0895038C, 0x08950604, 0x0895C4D8, 0x0895C690,
-]
 
 CFLAGS = ('-EL -march=mips2 -Wa,-march=allegrex -mabi=eabi -mgp32 -mfp32 -msingle-float '
           '-mhard-float -fno-pic -mno-abicalls -G0 -Os -ffreestanding -fno-builtin -nostdlib '
@@ -91,16 +86,9 @@ def patch(in_path, out_path, hor_minus=False):
     w(0x08996AC0, 0x00000000, 0x7CEA1E00)                         # ext t2,a3,24,4
     w(0x08996AA8, jal_rel(syms['ccc43_set_matrix']), 0x0C064E3A)  # jal guSetMatrixInternal
     w(0x08997570, jal_rel(syms['ccc43_scissor']), 0x0C0650F9)     # jal guScissorInternal
-    w(0x088F0EB4, j(syms['ccc43_tex_tramp']), 0x00E42024)         # and a0,a3,a0
-    w(0x088F0EB8, 0x00000000, 0x3C07A000)                         # lui a3,0xA000
     w(0x08996B8C, j(syms['ccc43_drawn_tramp']), 0x27BDFFF0)       # addiu sp,sp,-16 (DrawArrayN)
     for site in (0x089961E4, 0x089962AC, 0x089967E8):             # jal sceDisplaySetFrameBuf
         w(site, jal_rel(syms['ccc43_frame_end']), jal_rel(0x089A68F4))
-    for site in (0x088E2D30, 0x088E3164, 0x08917988, 0x08917B48):  # jal libgu list start
-        w(site, jal_rel(syms['ccc43_start_tramp']), jal_rel(0x08995C68))
-    w(0x088E2D40, jal_rel(syms['ccc43_drawbuffer_tramp']), jal_rel(0x089962CC))
-    for site in DRAWBUFFERLIST_CALLS:                              # jal sceGuDrawBufferList
-        w(site, jal_rel(syms['ccc43_draw_buffer_list']), jal_rel(0x089968A0))
 
     # --- zero-initialised hook variables live in unused assert strings (see link.ld) ---
     bss, bss_size = syms.get('__bss_start', 0), syms.get('__bss_size', 0)

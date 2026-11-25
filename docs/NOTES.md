@@ -92,3 +92,10 @@
 - Space: hook code hit the 0x08B70000 limit. Zero-initialised variables now live in 184 bytes of
   engine assert path strings at 0x089BE420 (no relocations there, zeroed by build.py); the clear
   hook and frame_3d flag were removed (unused since build 8).
+- Dumps 20-24 (build 14 debug NOPs): mode = dialogue, classification stable (switch 0), but the
+  patch believed it was still on an off-screen target (fbp 0xD6000) when the UI was drawn.
+  The return to the display (GE seq: 3E/3F proj, 3C/3D view, 42-46 viewport, D2/9D/9C, D4/D5,
+  15/16, 9E/9F, 4C/4D) is written directly by game code (its own GE command helpers around
+  0x0896B3xx), not through libgu. Build 15 reads FBP (0x9C) commands from the current display
+  list since the last hook call instead (skipping sceGuGetMemory BASE+JUMP blocks); the
+  DrawBufferList/list-start/DrawBuffer call-site hooks and ie2d texture tracking were removed.
