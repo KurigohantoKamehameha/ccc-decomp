@@ -276,3 +276,8 @@
   shape; a plain `if` gives bnel. Compare operand order flips with `unsigned` parameters
   (func_088E766C). An allocator that rereads its globals matched where the local-variable
   version did not (scheduling of the align mask).
+- Local compiler: SNC 1.2.7503.0 (the build decomp.me uses, from github.com/decompme/compilers)
+  runs under wibo on the user's machine (D:\CCC\tools, not in this repo). `tools/lm.py BATCH.py`
+  builds a job (original words + symbol addresses), `tools/lmrun.py` compiles each candidate,
+  resolves its relocations and compares exact words (about 0.1 s per compile). All matched
+  functions in src/ re-verify byte-exact this way.
