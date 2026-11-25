@@ -1,0 +1,5 @@
+/* 0x0896BF74 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
+ * Small wrapper or check, drafted from its instruction pattern (tools/autogen.py). */
+extern "C" void* D_08A2B650;
+extern "C" int func_0896C164(void*);
+extern "C" int func_0896BF74(void){ if (D_08A2B650) return func_0896C164(D_08A2B650); return 0; }
