@@ -76,9 +76,10 @@ TEXT2 static u32 popcount(u32 v)
     return n;
 }
 
+#ifdef CCC43_DEBUG
 static u32 dbg_hist, dbg_state, dbg_done, dbg_snap;
 
-/* Debug: GE NOP commands carry the classifier state into PPSSPP frame dumps.
+/* Debug builds (build.py --debug): GE NOP commands carry the classifier state into PPSSPP frame dumps.
  * NOP payload 0xA_____ = last 20 frames' dialogue test (bit 0 newest);
  * 0xB_____ = mode | switch<<2 | bottom_ok<<8 | top cells<<9 (8 bits) | tiles_ok<<17 | hud_ok<<18;
  * 0xD_____ = mode switches so far (bits 12-19) | dialogue-test history when the last switch happened. */
@@ -92,6 +93,10 @@ TEXT2 static void dbg_emit(void)
     list[2] = (u32)cur;
     dbg_done = 1;
 }
+#define DBG(x) x
+#else
+#define DBG(x)
+#endif
 
 /* Classify the frame that was just finished.
  * Dialogue: a wide box across the bottom (rows 12-15 covered across >= 29 of 30 cells) built
@@ -118,8 +123,8 @@ TEXT2 static u32 classify(void)
     dlg = bottom_ok && tiles >= 40 && tiles < 150 && (top < 210 || tall_draws >= 8);
     hud = persp_frame && total < 510 * 7 / 10 && tall_draws < 8;
     sep = straddle <= 2 && !(cov_rows[8] & cov_rows[9]);
-    dbg_state = bottom_ok << 8 | (top < 255 ? top : 255) << 9 | (tiles >= 40 && tiles < 150) << 17 | hud << 18;
-    dbg_hist = dbg_hist << 1 | dlg;
+    DBG(dbg_state = bottom_ok << 8 | (top < 255 ? top : 255) << 9 | (tiles >= 40 && tiles < 150) << 17 | hud << 18);
+    DBG(dbg_hist = dbg_hist << 1 | dlg);
     for (r = 0; r < 17; r++) {
         cov_rows[r] = 0;
     }
@@ -206,8 +211,7 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     scan_list();
     if (!on_display())
         return (void *)verts;
-    if (!dbg_done)
-        dbg_emit();
+    DBG(if (!dbg_done) dbg_emit());
 
     tc = vtype & 3;
     col = (vtype >> 2) & 7;
@@ -377,7 +381,7 @@ TEXT2 static void frame_end_classify(void)
     if (++ccc43_switch >= need) {
         ccc43_mode = target;
         ccc43_switch = 0;
-        dbg_snap = (dbg_snap + 0x1000) & 0xFF000 | (dbg_hist & 0xFFF);
+        DBG(dbg_snap = (dbg_snap + 0x1000) & 0xFF000 | (dbg_hist & 0xFFF));
     }
 }
 
@@ -392,6 +396,6 @@ TEXT2 int ccc43_frame_end(void *topaddr, int bufferwidth, int pixelformat, int s
     frame_end_classify();
     ccc43_cur_fbp = 0;
     scan_p = 0;
-    dbg_done = 0;
+    DBG(dbg_done = 0);
     return sceDisplaySetFrameBuf(topaddr, bufferwidth, pixelformat, sync);
 }
