@@ -85,7 +85,7 @@ def draws(path):
             for i in range(sz // 4):
                 w = struct.unpack_from('<I', buf, ptr + 4 * i)[0]
                 c, a = w >> 24, w & 0xFFFFFF
-                if c == 0x00 and (a >> 20) in (0xA, 0xB, 0xC):
+                if c == 0x00 and (a >> 20) in (0xA, 0xB, 0xD):
                     yield dict(nop=a)
                     continue
                 if c == 0x12:
@@ -123,9 +123,9 @@ if __name__ == '__main__':
             if a >> 20 == 0xA:
                 print('  DBG history (newest right): ' + format(a & 0xFFFFF, '020b'))
             elif a >> 20 == 0xB:
-                print('  DBG full_ui=%d switch=%d bottom_ok=%d top=%d' % (a & 1, (a >> 1) & 63, (a >> 7) & 1, (a >> 8) & 255))
-            elif a >> 20 == 0xC:
-                print('  DBG box_tiles=%d' % (a & 0xFFFFF))
+                print('  DBG full_ui=%d switch=%d bottom_ok=%d top=%d tiles_ok=%d' % (a & 1, (a >> 1) & 63, (a >> 7) & 1, (a >> 8) & 255, (a >> 16) & 1))
+            elif a >> 20 == 0xD:
+                print('  DBG switches=%d history at last switch: %s' % ((a >> 12) & 255, format(a & 0xFFF, '012b')))
             else:
                 print('  DBG %06X' % a)
             continue

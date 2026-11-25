@@ -118,3 +118,16 @@
   dump taken during a flicker shows which test failed and for how long.
 - Lesson: debug words must use command 0x00; 0x0A/0x0B/0x0C are CALL/RET/END.
 - Freed space: removed the untextured full-screen check in ccc43_draw (covered by the 1/8 rule).
+
+## Build 19 (diagnostic)
+- Dumps 29-34 (build 17, dungeon dialogue with Gilgamesh) are all stable dialogue frames
+  (bottom 30x4, top 76-87, tiles 89-91 after un-shrinking): the flicker frame itself is not captured.
+- Measured from the user's screenshots: dialogue text is 0.76x the height of the stretched
+  dungeon "NEXT" bar text, as designed; the dungeon HUD (stats, floor, minimap) is not shrunk in
+  dialogue mode either, so dialogue box and HUD now differ in proportions in the same frame.
+- Every frame now also carries NOP 0xD: number of mode switches so far plus the test history at the
+  last switch. A dump taken any time after a flicker shows whether the mode actually switched; if
+  the count did not change, the stretched frame came from render-target tracking (on_display), not
+  from the classifier.
+- Space: removed ccc43_enabled and turned ccc43_full_ui into the zero-initialised ccc43_dialogue
+  (no .data section any more); dropped the tile-count NOP (tiles_ok is a bit in NOP 0xB).

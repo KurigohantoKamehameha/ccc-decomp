@@ -111,7 +111,7 @@ def patch(in_path, out_path, hor_minus=False):
     open(out_path, 'wb').write(d)
     print('%s: hooks at 0x%08X-0x%08X (%d bytes), mode %s' % (
         out_path, CODE_ADDR, end, len(code), 'Hor-' if hor_minus else 'Vert+'))
-    for n in ('ccc43_draw_tramp', 'ccc43_draw', 'ccc43_scissor', 'ccc43_set_matrix', 'ccc43_enabled', '__bss_start', '__bss_size'):
+    for n in ('ccc43_draw_tramp', 'ccc43_draw', 'ccc43_scissor', 'ccc43_set_matrix', '__bss_start', '__bss_size'):
         print('  %-18s 0x%08X' % (n, syms[n]))
 
 
