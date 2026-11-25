@@ -43,3 +43,14 @@
 - Note: PRX relocations use segment-relative values (hi/lo pairs into BSS are relative to 0x229600);
   data addresses need the relocation table to resolve properly (TODO in tools/prx.py).
 - Design: docs/4x3-design.md. Symbols: symbols/jp.txt.
+
+## Session 3: frame dump findings (tools/gedump.py)
+- Servant select: the moving blue backdrop is 3D (84 perspective draws into the display fb);
+  the green menu is a 15x9 grid of 32x32 RAM-texture tiles covering the full screen.
+- Narration window: background is a VRAM texture (0x040Exxxx) = copy of the rendered screen,
+  drawn in strips; shrinking it misaligned it (the "black bar"). UI is also composed in
+  off-screen targets (fb 0xCC000/0xCD000/0xD4000/0xD6000/0xAA000/0x88000).
+- Display buffers: VRAM 0x00000 and 0x44000 (512 stride). sceGuDrawBufferList = 0x089968A0 (19 callers).
+- Build 4 rules: only touch draws on the display; never shrink VRAM-texture copies; untextured
+  full-screen = fade (skip); 3D frames anchor the UI to the bottom unless the previous frame was a
+  full-screen 2D menu (>=90% RAM-textured coverage) -> centre.
