@@ -22,6 +22,11 @@ SEG1_VADDR = 0x229600
 SEG1_MEMSZ = 0x141F04
 CODE_ADDR = 0x08B6F510
 LIMIT = 0x08B70000
+DRAWBUFFERLIST_CALLS = [
+    0x088E1D00, 0x088E1ED4, 0x088E21E0, 0x088E2468, 0x088E264C, 0x088E26E0, 0x088EDEA8,
+    0x088EE058, 0x088EE270, 0x088F9B38, 0x088F9BD8, 0x088FA38C, 0x088FA574, 0x08950008,
+    0x08950284, 0x0895038C, 0x08950604, 0x0895C4D8, 0x0895C690,
+]
 
 CFLAGS = ('-EL -march=mips2 -Wa,-march=allegrex -mabi=eabi -mgp32 -mfp32 -msingle-float '
           '-mhard-float -fno-pic -mno-abicalls -G0 -Os -ffreestanding -fno-builtin -nostdlib '
@@ -84,6 +89,8 @@ def patch(in_path, out_path, hor_minus=False):
     w(0x088F0EB8, 0x00000000, 0x3C07A000)                         # lui a3,0xA000
     w(0x08996B8C, j(syms['ccc43_drawn_tramp']), 0x27BDFFF0)       # addiu sp,sp,-16 (DrawArrayN)
     w(0x08996E1C, jal_rel(syms['ccc43_clear']), 0x0C064F3B)       # jal guClearInternal
+    for site in DRAWBUFFERLIST_CALLS:                              # jal sceGuDrawBufferList
+        w(site, jal_rel(syms['ccc43_draw_buffer_list']), jal_rel(0x089968A0))
 
     # --- segment 1: BSS -> file-backed, extended with the hook code ---
     phoff = struct.unpack_from('<I', d, 0x1C)[0]

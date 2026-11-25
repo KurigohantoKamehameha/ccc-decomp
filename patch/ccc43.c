@@ -37,9 +37,20 @@ typedef void (*GuScissorInternalFn)(void *ctx, int x, int y, int w, int h);
 volatile u32 ccc43_enabled = 1;   /* patchable flag: 0 disables all hooks */
 volatile u32 ccc43_last_tex = 0;  /* last texture address bound by ie2d (set by ccc43_tex_tramp) */
 
+volatile u32 ccc43_cur_fbp = 0;   /* current draw buffer (set by sceGuDrawBufferList hook) */
+volatile u32 ccc43_menu_mode = 0; /* previous frame was a full-screen 2D menu */
+volatile u32 ccc43_cov = 0;       /* RAM-textured 2D area drawn this frame (pixels) */
+
 static int tex_in_vram(void)
 {
     return (ccc43_last_tex & 0x0F000000) == 0x04000000;
+}
+
+/* The two display buffers live at VRAM 0x00000 and 0x44000 (480x272, 512 stride, 16bpp);
+ * everything from 0x88000 up is an off-screen render target. */
+static int on_display(void)
+{
+    return (ccc43_cur_fbp & 0x1FFFFF) < 0x88000;
 }
 
 /* Pivot of the vertical shrink: screen centre for 2D-only frames (letterboxed),
@@ -48,7 +59,7 @@ volatile u32 ccc43_frame_3d = 0;
 
 static int pivot(void)
 {
-    return ccc43_frame_3d ? SCREEN_H : CY;
+    return (ccc43_frame_3d && !ccc43_menu_mode) ? SCREEN_H : CY;
 }
 
 static int shrink_y_int(int y)
@@ -81,7 +92,7 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     const u8 *src = (const u8 *)verts;
 
     (void)prim;
-    if (!ccc43_enabled || !(vtype & 0x800000) || !verts || count <= 0)
+    if (!ccc43_enabled || !(vtype & 0x800000) || !verts || count <= 0 || !on_display())
         return (void *)verts;
 
     tc = vtype & 3;
@@ -134,14 +145,19 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
         if (y < miny) miny = y;
         if (y > maxy) maxy = y;
     }
-    /* Full-screen draws: untextured ones (fades, dims, flashes) and copies of
-     * render targets in VRAM (3D view, screen effects) keep covering the whole
-     * screen. Full-screen textured art from main RAM (backgrounds, movies) is
-     * shrunk like the rest of the 2D layer so the scene stays consistent. */
-    if (minx <= 0 && maxx >= SCREEN_W && miny <= 0 && maxy >= SCREEN_H) {
-        if (tc == 0 || tex_in_vram())
-            return (void *)verts;
+    /* Textured art from main RAM: count its area to detect full-screen 2D menus. */
+    if (tc && !tex_in_vram()) {
+        int x0 = minx < 0 ? 0 : minx, x1 = maxx > SCREEN_W ? SCREEN_W : maxx;
+        int y0 = miny < 0 ? 0 : miny, y1 = maxy > SCREEN_H ? SCREEN_H : maxy;
+        if (x1 > x0 && y1 > y0)
+            ccc43_cov += (u32)((x1 - x0) * (y1 - y0));
     }
+    /* Copies of render targets in VRAM (screen captures, dimmed backdrops, effects)
+     * must stay aligned with the 3D view; untextured full-screen draws are fades. */
+    if (tc && tex_in_vram())
+        return (void *)verts;
+    if (tc == 0 && minx <= 0 && maxx >= SCREEN_W && miny <= 0 && maxy >= SCREEN_H)
+        return (void *)verts;
 
     dst = (u8 *)sceGuGetMemory((int)(n * vsize));
     if (!dst)
@@ -165,7 +181,7 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
 /* Replaces the jal to the internal scissor function inside sceGuScissor. */
 void ccc43_scissor(void *ctx, int x, int y, int w, int h)
 {
-    if (ccc43_enabled && !(x <= 0 && y <= 0 && x + w >= SCREEN_W && y + h >= SCREEN_H)) {
+    if (ccc43_enabled && on_display() && !(x <= 0 && y <= 0 && x + w >= SCREEN_W && y + h >= SCREEN_H)) {
         int top = shrink_y_int(y);
         int bot = shrink_y_int(y + h);
         y = top;
@@ -180,7 +196,7 @@ static float mtx_copy[16];
 /* Replaces the jal to the internal matrix upload inside sceGuSetMatrix. */
 void ccc43_set_matrix(void *ctx, int type, const float *m)
 {
-    if (ccc43_enabled && type == 0 && m) {
+    if (ccc43_enabled && type == 0 && m && on_display()) {
         copy_bytes((u8 *)mtx_copy, (const u8 *)m, sizeof(mtx_copy));
         if (mtx_copy[15] == 0.0f && mtx_copy[11] != 0.0f) {
             /* perspective */
@@ -216,7 +232,20 @@ typedef void (*GuClearInternalFn)(void *ctx, int flags);
 /* Replaces the jal to the internal clear inside sceGuClear: a clear starts a new frame/pass. */
 void ccc43_clear(void *ctx, int flags)
 {
-    if (flags & 1)          /* colour clear = start of a new frame */
+    if ((flags & 1) && on_display()) {   /* colour clear of the screen = new frame */
+        ccc43_menu_mode = ccc43_cov >= (u32)(SCREEN_W * SCREEN_H) * 9 / 10;
+        ccc43_cov = 0;
         ccc43_frame_3d = 0;
+    }
     guClearInternal(ctx, flags);
+}
+
+typedef void (*GuDrawBufferListFn)(int psm, void *fbp, int fbw);
+#define sceGuDrawBufferList ((GuDrawBufferListFn)0x089968A0)
+
+/* Replaces every jal to sceGuDrawBufferList: remember the current render target. */
+void ccc43_draw_buffer_list(int psm, void *fbp, int fbw)
+{
+    ccc43_cur_fbp = (u32)fbp;
+    sceGuDrawBufferList(psm, fbp, fbw);
 }

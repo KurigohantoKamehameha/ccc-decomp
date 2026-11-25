@@ -11,3 +11,4 @@ asm/
 build/
 __pycache__/
 out/
+*.ppdmp
