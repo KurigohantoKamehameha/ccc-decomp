@@ -95,6 +95,9 @@ def patch(in_path, out_path, hor_minus=False):
     w(0x08996E1C, jal_rel(syms['ccc43_clear']), 0x0C064F3B)       # jal guClearInternal
     for site in (0x089961E4, 0x089962AC, 0x089967E8):             # jal sceDisplaySetFrameBuf
         w(site, jal_rel(syms['ccc43_frame_end']), jal_rel(0x089A68F4))
+    for site in (0x088E2D30, 0x088E3164, 0x08917988, 0x08917B48):  # jal libgu list start
+        w(site, jal_rel(syms['ccc43_start_tramp']), jal_rel(0x08995C68))
+    w(0x088E2D40, jal_rel(syms['ccc43_drawbuffer_tramp']), jal_rel(0x089962CC))
     for site in DRAWBUFFERLIST_CALLS:                              # jal sceGuDrawBufferList
         w(site, jal_rel(syms['ccc43_draw_buffer_list']), jal_rel(0x089968A0))
 

@@ -65,3 +65,18 @@ ccc43_drawn_tramp:
     addiu $sp, $sp, -16
     j     0x08996B94
     nop
+
+/* Calls to the libgu list start (0x08995C68): it re-emits the context's draw buffer,
+ * i.e. drawing goes back to the display. Tail-jump keeps all arguments and $ra. */
+    .globl ccc43_start_tramp
+ccc43_start_tramp:
+    lui   $at, %hi(ccc43_cur_fbp)
+    j     0x08995C68
+    sw    $zero, %lo(ccc43_cur_fbp)($at)
+
+/* Calls to sceGuDrawBuffer (0x089962CC, psm a0, fbp a1, fbw a2). */
+    .globl ccc43_drawbuffer_tramp
+ccc43_drawbuffer_tramp:
+    lui   $at, %hi(ccc43_cur_fbp)
+    j     0x089962CC
+    sw    $a1, %lo(ccc43_cur_fbp)($at)
