@@ -231,10 +231,12 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
     /* Track which parts of the screen the 2D layer covers. If the previous frame's
      * 2D covered (almost) the whole screen it is a menu / narration / load screen:
      * those are left exactly as the game draws them (full screen). */
-    /* Large single draws (>= 1/8 of the screen) are tints, fades and backdrops,
-     * not UI widgets: UI is built from small tiles, glyphs and strips. */
-    if ((maxx - minx) * (maxy - miny) < SCREEN_W * SCREEN_H / 8)
-        cover(minx, miny, maxx, maxy);
+    /* Large single draws (>= 1/8 of the screen) are tints, fades and backdrops, not UI
+     * widgets (UI is built from small tiles, glyphs and strips): they are neither counted
+     * nor shrunk, so they keep covering the whole screen behind a corrected dialogue box. */
+    if ((maxx - minx) * (maxy - miny) >= SCREEN_W * SCREEN_H / 8)
+        return (void *)verts;   /* backdrops, tints, fades: keep covering the screen */
+    cover(minx, miny, maxx, maxy);
     if ((vtype & 0xFFFFFF) == 0x800182 && maxx - minx == 32 && maxy - miny == 32 && miny >= 150)
         box_tiles++;
     if (ccc43_full_ui)
