@@ -288,3 +288,8 @@
   first. Still open: func_088E12E4, func_088E2C74, func_088E1A24, func_088E4048, func_088E56F0.
 - Permuter: decomp-permuter runs with SNC (tools/permuter/, tools/permprep.py); score 0 = match.
   func_088E2C74 was a misread: the lag store is unconditional (0 when on time), now matched.
+- Session 16 (local runner): model resource accessors around 0x088F5A40 (counts at +4/+8/+0xC,
+  arrays of 32/48/96-byte entries at +0x10/+0x14/+0x18). Node searches match only as
+  `return &m->e18[i]` without an element pointer local. A sign-extended low half compared to an
+  id needs `(short)(unsigned int)(x & 0xFFFF)` to keep the andi. func_088F31CC (0x34 bytes) ends
+  in a jal without a return: probably a split error, skipped.
