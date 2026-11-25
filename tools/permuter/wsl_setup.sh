@@ -3,8 +3,8 @@
 set -e
 T=/mnt/d/CCC/tools
 sudo apt-get update -q
-sudo apt-get install -y -q git python3-pip binutils-mips-linux-gnu
-pip3 install -q --user pycparser toml Levenshtein
+sudo apt-get install -y -q git binutils-mips-linux-gnu python3-pycparser python3-toml
+sudo apt-get install -y -q python3-levenshtein || true
 mkdir -p ~/ccc && cd ~/ccc
 [ -d permuter ] || git clone -q --depth 1 https://github.com/simonlindholm/decomp-permuter permuter
 # compiler and loader copied to the Linux side (much faster than running them from D:)
