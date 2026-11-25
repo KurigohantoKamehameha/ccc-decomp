@@ -42,10 +42,20 @@ static int tex_in_vram(void)
     return (ccc43_last_tex & 0x0F000000) == 0x04000000;
 }
 
+/* Pivot of the vertical shrink: screen centre for 2D-only frames (letterboxed),
+ * bottom edge for frames with a 3D view, so dialogue boxes stay at the bottom. */
+volatile u32 ccc43_frame_3d = 0;
+
+static int pivot(void)
+{
+    return ccc43_frame_3d ? SCREEN_H : CY;
+}
+
 static int shrink_y_int(int y)
 {
-    int d = (y - CY) * S_NUM;
-    return CY + (d >= 0 ? (d + S_DEN / 2) / S_DEN : -((-d + S_DEN / 2) / S_DEN));
+    int p = pivot();
+    int d = (y - p) * S_NUM;
+    return p + (d >= 0 ? (d + S_DEN / 2) / S_DEN : -((-d + S_DEN / 2) / S_DEN));
 }
 
 static void copy_bytes(u8 *dst, const u8 *src, u32 n)
@@ -145,7 +155,8 @@ void *ccc43_draw(int prim, u32 vtype, int count, const void *indices, const void
             *py = (s16)shrink_y_int(*py);
         } else {
             float *py = (float *)(p + 4);
-            *py = CY + (*py - CY) * S_F;
+            float pv = (float)pivot();
+            *py = pv + (*py - pv) * S_F;
         }
     }
     return dst;
@@ -173,6 +184,7 @@ void ccc43_set_matrix(void *ctx, int type, const float *m)
         copy_bytes((u8 *)mtx_copy, (const u8 *)m, sizeof(mtx_copy));
         if (mtx_copy[15] == 0.0f && mtx_copy[11] != 0.0f) {
             /* perspective */
+            ccc43_frame_3d = 1;
 #ifdef CCC43_HOR_MINUS
             mtx_copy[0] *= (1.0f / S_F);
             mtx_copy[4] *= (1.0f / S_F);
@@ -185,13 +197,26 @@ void ccc43_set_matrix(void *ctx, int type, const float *m)
             mtx_copy[13] *= S_F;
 #endif
         } else if (mtx_copy[15] == 1.0f && mtx_copy[11] == 0.0f && mtx_copy[3] == 0.0f && mtx_copy[7] == 0.0f) {
-            /* orthographic: shrink Y in clip space (centre = screen centre) */
+            /* orthographic: shrink Y in clip space around the pivot
+             * (clip y = +1 is the top, -1 the bottom of the screen) */
+            float pc = ccc43_frame_3d ? -1.0f : 0.0f;
             mtx_copy[1] *= S_F;
             mtx_copy[5] *= S_F;
             mtx_copy[9] *= S_F;
-            mtx_copy[13] *= S_F;
+            mtx_copy[13] = pc + (mtx_copy[13] - pc) * S_F;
         }
         m = mtx_copy;
     }
     guSetMatrixInternal(ctx, type, m);
+}
+
+typedef void (*GuClearInternalFn)(void *ctx, int flags);
+#define guClearInternal ((GuClearInternalFn)0x08997CEC)
+
+/* Replaces the jal to the internal clear inside sceGuClear: a clear starts a new frame/pass. */
+void ccc43_clear(void *ctx, int flags)
+{
+    if (flags & 1)          /* colour clear = start of a new frame */
+        ccc43_frame_3d = 0;
+    guClearInternal(ctx, flags);
 }

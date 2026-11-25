@@ -82,6 +82,8 @@ def patch(in_path, out_path, hor_minus=False):
     w(0x08997570, jal_rel(syms['ccc43_scissor']), 0x0C0650F9)     # jal guScissorInternal
     w(0x088F0EB4, j(syms['ccc43_tex_tramp']), 0x00E42024)         # and a0,a3,a0
     w(0x088F0EB8, 0x00000000, 0x3C07A000)                         # lui a3,0xA000
+    w(0x08996B8C, j(syms['ccc43_drawn_tramp']), 0x27BDFFF0)       # addiu sp,sp,-16 (DrawArrayN)
+    w(0x08996E1C, jal_rel(syms['ccc43_clear']), 0x0C064F3B)       # jal guClearInternal
 
     # --- segment 1: BSS -> file-backed, extended with the hook code ---
     phoff = struct.unpack_from('<I', d, 0x1C)[0]
