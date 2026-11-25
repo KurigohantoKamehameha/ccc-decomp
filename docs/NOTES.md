@@ -217,3 +217,20 @@
 - Matched C is in src/ (not linked yet). SNC is not freely available: decompiling is done on
   decomp.me for now. Next: a way to compile C into the build (decomp.me export, or keep the
   matched C as reference while the build links the asm).
+
+## Session 7: C++ mode, matching workflow
+- The game is compiled as C++: SNC needs `-Xc=cp` (decomp.me's SNC has no language selector;
+  `-Xc=cp` is SNC's own switch). func_088E7408 only matches in C++ mode (branch delay slot
+  filled differently in C). Matched code declares everything `extern "C"` so names are not
+  mangled and match splat's names.
+- Workflow (decomp.me sits behind Cloudflare's bot check, so no scripted API access from the
+  workspace; the built-in browser pane on the user's PC works):
+  1. `python3 tools/target.py FUNC` -> the function's instructions (labels as offsets).
+  2. In a decomp.me page in the browser pane, inject tools/match_harness.js, then
+     `await ccMatch(target, [src1, src2, ...])` compiles each variant with SNC and compares
+     after normalising both syntaxes (pseudo-ops, register names, number formats, branch
+     offsets; symbol names must match). Target assembly stays in the page; decomp.me only
+     stores one scratch holding a dummy function.
+  3. `python3 tools/verify_js.py` emits a snippet that re-checks every src/*.cpp.
+- Matched so far: func_08804018, func_088046EC, func_088E7408 (scratch-buffer fit check),
+  Text_Measure (0x088BA4D8).
