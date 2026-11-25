@@ -33,3 +33,35 @@ ccc43_tex_tramp:
     and   $a0, $a3, $a0
     j     0x088F0EBC
     lui   $a3, 0xA000
+
+/* sceGuDrawArrayN entry hook (0x08996B8C): prim a0, vtype a1, count a2, n a3, indices t0, verts t1.
+ * Entry word replaced with "j ccc43_drawn_tramp"; the delay slot (relocated lui $v1) runs first. */
+    .globl ccc43_drawn_tramp
+ccc43_drawn_tramp:
+    addiu $sp, $sp, -48
+    sw    $ra, 0($sp)
+    sw    $a0, 4($sp)
+    sw    $a1, 8($sp)
+    sw    $a2, 12($sp)
+    sw    $a3, 16($sp)
+    sw    $t0, 20($sp)
+    sw    $t1, 24($sp)
+    sw    $v1, 28($sp)
+    mult  $a2, $a3
+    mflo  $a2                 /* total vertices = count * n */
+    move  $a3, $t0            /* indices */
+    jal   ccc43_draw
+    move  $t0, $t1            /* vertices (5th arg) */
+    lw    $ra, 0($sp)
+    lw    $a0, 4($sp)
+    lw    $a1, 8($sp)
+    lw    $a2, 12($sp)
+    lw    $a3, 16($sp)
+    lw    $t0, 20($sp)
+    lw    $v1, 28($sp)
+    move  $t1, $v0
+    addiu $sp, $sp, 48
+    /* displaced original instruction */
+    addiu $sp, $sp, -16
+    j     0x08996B94
+    nop
