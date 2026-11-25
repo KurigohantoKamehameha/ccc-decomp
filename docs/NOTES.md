@@ -305,3 +305,9 @@
 - Session 19: system block at D_08A299D0 (func_0890B188) for UMD and utility dialogs. Functions
   that load v0 with a default and then `bnel` to the other value come from a local result
   variable (`int r = 0; ... if (x) r = 1; return r;`), not from `return x ? 1 : 0`.
+- Session 20: SNC compiler intrinsics (from strings in pspcfe.exe): __builtin_allegrex_abs_s,
+  _sqrt_s, _min, _max, _clz, _seb, _seh, _ext, _ins, _wsbh ... They must be declared before use
+  (`extern "C" float __builtin_allegrex_abs_s(float);`). `sqrtf` is recognised directly; `bool`
+  is not available with -Xc=cp (use unsigned char). Open: func_0890FAD4 (angle difference, last
+  compare inverted), func_0890F454 (iterator kept in a stack slot), func_0890F158 (bare infinite loop
+  without a frame).
