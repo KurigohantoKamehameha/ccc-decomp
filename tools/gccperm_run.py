@@ -21,10 +21,11 @@ maxd, secs = int(sys.argv[2]), int(sys.argv[3])
 perm = sys.argv[4] if len(sys.argv) > 4 else '/tmp/decomp-permuter'
 G = '/tmp/pspgcc'
 work = '/tmp/gperm/w'
+OUT = os.environ.get('PERM_OUT', 'src/cri')
 os.makedirs(work, exist_ok=True)
 TRIED = os.environ.get('PERM_TRIED', '/tmp/gperm/tried.txt')
 tried = set(open(TRIED).read().split()) if os.path.exists(TRIED) else set()
-todo = sorted((v[0], f) for f, v in best.items() if v[0] <= maxd and f not in tried and not glob.glob('src/cri/%s.*' % f))
+todo = sorted((v[0], f) for f, v in best.items() if v[0] <= maxd and f not in tried and not glob.glob(OUT + '/%s.*' % f))
 print(len(todo), 'functions')
 for d, f in todo:
     src = best[f][1]
@@ -67,4 +68,4 @@ for d, f in todo:
         # plain C: gccmatch compiles sources without extern "C" with cc1
         bf = '/tmp/gperm/b_%s.py' % f
         open(bf, 'w').write('CANDS = %r\n' % {f: [s]})
-        subprocess.run([sys.executable, 'tools/gccmatch.py', 'src/cri', bf], env=dict(os.environ, LM_REGION='cri', GCC_FLAGSETS=os.environ.get('GCC_FLAGSETS', 'gcc171 -O2 -G0')))
+        subprocess.run([sys.executable, 'tools/gccmatch.py', OUT, bf], env=dict(os.environ, LM_REGION='cri', GCC_FLAGSETS=os.environ.get('GCC_FLAGSETS', 'gcc171 -O2 -G0')))
