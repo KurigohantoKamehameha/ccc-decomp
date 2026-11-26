@@ -841,18 +841,50 @@ index 2274bda..6b84c2e 100644
  			rtx label = gen_label_rtx ();
  			rtx t1;
 diff --git a/gcc/flags.h b/gcc/flags.h
-index 0a8979d..144e35c 100644
+index 0a8979d..99adf1a 100644
 --- a/gcc/flags.h
 +++ b/gcc/flags.h
-@@ -216,6 +216,8 @@ extern int flag_reorder_functions;
+@@ -216,6 +216,9 @@ extern int flag_reorder_functions;
  /* Nonzero if registers should be renamed.  */
  
  extern int flag_rename_registers;
 +extern int flag_rename_registers_keep;
 +extern int flag_psp_agi;
++extern int flag_psp_reassoc;
  
  /* Nonzero for -pedantic switch: warn about anything
     that standard C forbids.  */
+diff --git a/gcc/fold-const.c b/gcc/fold-const.c
+index bf3c1fa..f424872 100644
+--- a/gcc/fold-const.c
++++ b/gcc/fold-const.c
+@@ -4687,6 +4687,26 @@ fold (expr)
+ 	}
+     }
+ 
++  /* PSP SDK gcc: bitwise chains associate to the left in source order:
++     a | (b | c) -> (a | b) | c.  */
++  if (flag_psp_reassoc
++      && (code == BIT_IOR_EXPR || code == BIT_XOR_EXPR || code == BIT_AND_EXPR)
++      && arg0 && arg1)
++    {
++      tree a1 = arg1;
++      while ((TREE_CODE (a1) == NOP_EXPR || TREE_CODE (a1) == CONVERT_EXPR)
++	     && INTEGRAL_TYPE_P (TREE_TYPE (TREE_OPERAND (a1, 0)))
++	     && TYPE_PRECISION (TREE_TYPE (TREE_OPERAND (a1, 0))) == TYPE_PRECISION (type))
++	a1 = TREE_OPERAND (a1, 0);
++      if (TREE_CODE (a1) == code
++	  && ! (TREE_CODE (arg0) == INTEGER_CST
++		&& TREE_CODE (TREE_OPERAND (a1, 0)) == INTEGER_CST))
++	return build (code, type,
++		      fold (build (code, type, arg0,
++				   convert (type, TREE_OPERAND (a1, 0)))),
++		      convert (type, TREE_OPERAND (a1, 1)));
++    }
++
+   /* If this is a commutative operation, and ARG0 is a constant, move it
+      to ARG1 to reduce the number of tests below.  */
+   if ((code == PLUS_EXPR || code == MULT_EXPR || code == MIN_EXPR
 diff --git a/gcc/regrename.c b/gcc/regrename.c
 index 9b7dfd6..5497477 100644
 --- a/gcc/regrename.c
@@ -886,10 +918,10 @@ index 9b7dfd6..5497477 100644
  	  tick[best_new_reg] = this_tick++;
  
 diff --git a/gcc/toplev.c b/gcc/toplev.c
-index 128eee0..34c0ad8 100644
+index 128eee0..98f81a0 100644
 --- a/gcc/toplev.c
 +++ b/gcc/toplev.c
-@@ -396,6 +396,12 @@ int flag_reorder_functions = 0;
+@@ -396,6 +396,15 @@ int flag_reorder_functions = 0;
  /* Nonzero if registers should be renamed.  */
  
  int flag_rename_registers = 0;
@@ -899,13 +931,18 @@ index 128eee0..34c0ad8 100644
 +
 +/* PSP: model an address-generation interlock in the scheduler.  */
 +int flag_psp_agi = 0;
++
++/* PSP: left-associate nested bitwise operations.  */
++int flag_psp_reassoc = 0;
  int flag_cprop_registers = 0;
  
  /* Nonzero for -pedantic switch: warn about anything
-@@ -1102,6 +1108,10 @@ static const lang_independent_options f_options[] =
+@@ -1102,6 +1111,12 @@ static const lang_independent_options f_options[] =
     N_("Reorder basic blocks to improve code placement") },
    {"reorder-functions", &flag_reorder_functions, 1,
     N_("Reorder functions to improve code placement") },
++  {"psp-reassoc", &flag_psp_reassoc, 1,
++   N_("Left-associate a | (b | c) (PSP SDK gcc)") },
 +  {"psp-agi", &flag_psp_agi, 1,
 +   N_("Scheduler: address operands want one cycle (PSP SDK gcc)") },
 +  {"rename-registers-keep", &flag_rename_registers_keep, 1,
