@@ -423,3 +423,7 @@
 - Known stubborn patterns: lock wrappers with a null check (criXxx + func_08984348), error calls
   whose a0/a2 set-up order differs, `addu` operand order of base+index (compute the address
   before the call to fix it).
+- Big one: CRI's argument checks compile as if the condition went through a flag variable
+  (`int bad = (p == 0); if (bad) { err(...); return -2; }`), probably a CRI check macro.
+  Written that way, the a0/a2 set-up order, the copy of p to a saved register and the
+  `beqz s0` all match. /tmp/cal/flagify.py rewrites drafts into that form.
