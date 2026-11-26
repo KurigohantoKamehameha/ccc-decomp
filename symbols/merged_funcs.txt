@@ -1,4 +1,9 @@
-# Functions that splat split at jump-table targets: the compiled function covers the parts too.
+# Functions that splat split at jump-table targets (jlabel): the compiled function covers the parts too.
 # main_function: part part ...
+func_0897ABA4: func_0897AC48 func_0897AC50 func_0897AC58 func_0897AC78 func_0897AC88 func_0897AC90
+func_089864D0: func_089865B4
+func_089865BC: func_089866C0 func_089866C8
+func_08986900: func_08986A50 func_08986A80 func_08986B44 func_08986B84 func_08986BE8
 func_08995ED0: func_08995FF0 func_08996044
+func_08996750: func_08996798 func_089967B0
 func_0899829C: func_0899835C
