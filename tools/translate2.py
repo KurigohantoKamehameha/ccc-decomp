@@ -19,6 +19,18 @@ import sys
 sys.path.insert(0, 'tools')
 from target import lines_of  # noqa: E402
 
+# LM_REGION=cri drafts the CRI library (built with Sony psp-gcc) instead of the SNC game code.
+REGIONS = {'game': [(0x08804000, 0x0896E000), (0x0899EFF8, 0x089A67AC)], 'cri': [(0x0896E000, 0x08988000)]}
+
+
+# GCC code hoists argument set-up of cold calls (error reports) into branch delay slots, so a
+# call may take fewer arguments than the registers assigned before it.
+GCC = os.environ.get('LM_REGION') == 'cri'
+
+
+def in_region(a):
+    return any(lo <= a < hi for lo, hi in REGIONS[os.environ.get('LM_REGION', 'game')])
+
 X = 'extern "C" '
 TXT = open('asm/0.s').read()
 FUNCS = [(n, int(sz, 16), int(a, 16)) for n, sz, a in re.findall(
@@ -70,6 +82,15 @@ class Val:
 
 def parse_lines(name):
     ls = [re.sub(r'\s+', ' ', l.split(' /*')[0]).strip().replace('$', '') for l in lines_of(name)]
+    # GCC (CRI) jumps inside a function with `j` to an alabel: turn those into `b offset`
+    start = next((a for n, _, a in FUNCS if n == name), None)
+    if start is not None:
+        end = start + 4 * len(ls)
+        for i, l in enumerate(ls):
+            m = re.match(r'(b\w*|j) (.*?)func_([0-9A-F]{8})$', l)
+            if m and start <= int(m.group(3), 16) < end:
+                op = 'b' if m.group(1) == 'j' else m.group(1)
+                ls[i] = '%s %s%x' % (op, m.group(2), int(m.group(3), 16) - start)
     return ls
 
 
@@ -310,7 +331,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
         lo = (max(assigned) + 1) if assigned else 0
         if n is None:
             n = lo
-        if n < lo:
+        if n < lo and not GCC:
             raise Fail('nargs')
         try:
             args = [get(st, ARGR[k]) for k in range(n)]
@@ -384,6 +405,14 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
                 continue
             if op in BR:
                 tgt = int(a[-1], 16) // 4
+                if tgt <= pc and op == 'b' and end is None and not ctx['structured']:
+                    # GCC jumps back to a shared tail (epilogue / join): follow it, bounded
+                    ctx['back'] = ctx.get('back', 0) + 1
+                    if ctx['back'] > 64:
+                        raise Fail('loop')
+                    exec1(st, ls[pc + 1], out)
+                    pc = tgt
+                    continue
                 if tgt <= pc:
                     raise Fail('loop')
                 likely = op in ('bnel', 'beql') or (op.endswith('l') and op != 'b')
@@ -676,12 +705,12 @@ def drafts(name, ls):
         raise Fail('many calls')
     outs = []
     seen = set()
-    choices = (list(itertools.product(*[[None, 1, 2, 3, 4]] * ncalls)) if ncalls <= 3 else [tuple([None] * ncalls)]) if ncalls else [()]
+    choices = (list(itertools.product(*[([0] if GCC else []) + [None, 1, 2, 3, 4]] * ncalls)) if ncalls <= 3 else [tuple([None] * ncalls)]) if ncalls else [()]
     nifs = sum(1 for l in ls if l.split(' ')[0] in BR and l.split(' ')[0] != 'b')
     masks = [0, (1 << nifs) - 1] + [1 << k for k in range(min(nifs, 3))] if nifs else [0]
     masks = list(dict.fromkeys(masks))
     runs = []
-    for ch in choices[:40]:
+    for ch in choices[:(150 if GCC else 40)]:
         for structured, swap in ((True, False), (False, False), (True, True), (False, True)):
             if swap and not any(l.startswith('addu ') for l in ls):
                 continue
@@ -706,14 +735,14 @@ def drafts(name, ls):
     if os.environ.get('RV_ONLY'):
         outs = [o for o in outs if isinstance(o[0], str)]
     outs.sort(key=lambda x: 2 if isinstance(x[0], str) else (bin(x[0]).count('1') and 1))
-    return [s for _, s in outs][:10]
+    return [s for _, s in outs][:(int(os.environ.get('CAP', 40)) if GCC else 10)]
 
 
 def main():
     out, fails = {}, {}
     maxi = int(sys.argv[2]) if len(sys.argv) > 2 else 32
     for n, sz, a in FUNCS:
-        if (0x0896E000 <= a < 0x0899EFF8 or a >= 0x089A67AC) or n in DONE or sz // 4 > maxi:
+        if not in_region(a) or n in DONE or sz // 4 > maxi:
             continue
         ls = parse_lines(n)
         try:

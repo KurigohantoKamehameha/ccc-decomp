@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Match library functions built with Sony psp-gcc (CRI) in the workspace, no Windows tools needed.
+
+usage: LM_REGION=cri gccmatch.py OUTDIR BATCH.py [BATCH.py ...]
+Every candidate (C++ `extern "C"` drafts are turned into C) is compiled with each flag set in
+FLAGSETS (tools/lmrun.py compile_gcc: cc1 + psp-as from GCC_DIR) and compared word for word.
+The first exact match is written to OUTDIR/<func>.c with a header naming the compiler and flags.
+"""
+import base64
+import json
+import os
+import re
+import runpy
+import subprocess
+import sys
+import zlib
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+import lm  # noqa: E402
+
+FLAGSETS = os.environ.get('GCC_FLAGSETS', 'gcc171 -O2 -G0|gcc131 -O2 -G0').split('|')
+NAMES = {'gcc131': 'psp-gcc 1.3.1 (GCC 3.3.3)', 'gcc171': 'psp-gcc 1.7.1 (GCC 3.3.3)'}
+
+
+def to_c(src):
+    """Drafts are C++ (compiled with cc1plus, extern "C" keeps the names unmangled)."""
+    src = re.sub(r'\b(D_[0-9A-F]{8})\[\]', r'\1[1]', src)  # C: no arithmetic on &incomplete[]
+    return src
+
+
+def run_chunk(jobs, k):
+    job = base64.b64encode(zlib.compress(json.dumps({'flags': FLAGSETS[0], 'jobs': jobs}).encode())).decode()
+    env = dict(os.environ, WORK='/tmp/gccw%d' % k, GCC_DIR=os.environ.get('GCC_DIR', '/tmp/pspgcc'))
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'lmrun.py')],
+                       input=job, capture_output=True, text=True, env=env)
+    return r.stdout.splitlines()
+
+
+def main():
+    outdir = sys.argv[1]
+    os.makedirs(outdir, exist_ok=True)
+    cands = {}
+    for b in sys.argv[2:]:
+        for f, vs in runpy.run_path(b)['CANDS'].items():
+            cands.setdefault(f, [])
+            for v in vs:
+                v = to_c(v)
+                if v not in cands[f]:
+                    cands[f].append(v)
+    done = {os.path.splitext(p)[0] for p in os.listdir(outdir)}
+    addrs = lm.sym_addrs()
+    jobs, labels = [], {}
+    for f, vs in cands.items():
+        if f in done:
+            continue
+        ws, vram, names = lm.func_words(f)
+        srcs, lab = [], []
+        for fl in FLAGSETS:
+            for v in vs:
+                srcs.append('//FLAGS:%s\n%s' % (fl, v))
+                lab.append((fl, v))
+        for s in srcs:
+            names.update(re.findall(r'\b[A-Za-z_]\w*\b', s))
+        labels[f] = lab
+        jobs.append({'f': f, 'words': ws, 'vram': vram, 'srcs': srcs,
+                     'addrs': {n: addrs[n] for n in names if n in addrs}})
+    n = max(1, os.cpu_count() or 1)
+    chunks = [jobs[i::n] for i in range(n)]
+    lines = []
+    with ThreadPoolExecutor(n) as ex:
+        for out in ex.map(run_chunk, chunks, range(n)):
+            lines += out
+    got = 0
+    miss = []
+    best = {}
+    for line in lines:
+        f, res = line.split(': ', 1)
+        m = re.match(r'M(\d+)$', res)
+        if not m:
+            miss.append(line)
+            mv = re.match(r'v(\d+) (\d+):', res)
+            if mv:
+                best[f] = (int(mv.group(2)), labels[f][int(mv.group(1))][1])
+            continue
+        fl, src = labels[f][int(m.group(1))]
+        a = lm.func_words(f)[1]
+        ver, opts = fl.split(None, 1)
+        ext = '.cpp' if 'extern "C"' in src else '.c'
+        open(os.path.join(outdir, f + ext), 'w').write(
+            '/* 0x%08X — matches Sony %s %s. */\n%s\n' % (a, NAMES[ver], opts, src))
+        got += 1
+    json.dump(best, open('/tmp/gccbest.json', 'w'))
+    open('/tmp/gccmiss.txt', 'w').write('\n'.join(sorted(miss)) + '\n')
+    print('%d / %d matched' % (got, len(jobs)))
+
+
+if __name__ == '__main__':
+    main()

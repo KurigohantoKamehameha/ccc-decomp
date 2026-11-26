@@ -7,6 +7,7 @@ the resulting words with the original words of the function. Prints one line per
 `func: M<i>` for the first exact match, otherwise the best candidate's mismatch count and the
 first differing instructions.
 
+Flags starting with gcc131/gcc171 use Sony psp-gcc cc1 + psp-as from GCC_DIR instead.
 Environment: SNC_DIR (folder with pspsnc.exe), WIBO (path of wibo), WORK (scratch folder).
 """
 import base64
@@ -31,7 +32,39 @@ def s16(v):
     return v - 0x10000 if v & 0x8000 else v
 
 
+GCC_DIR = os.environ.get('GCC_DIR', '/tmp/pspgcc')
+GCCS = {'gcc131': '1.3.1/lib/gcc-lib/psp/3.3.3+allegrex-2.2.1-psp-1.3.1/cc1',
+        'gcc171': '1.7.1/lib/gcc-lib/psp/3.3.3+allegrex-2.2.2-psp-1.7.1/cc1'}
+
+
+def compile_gcc(src, flags, tag):
+    """flags = 'gcc131 -O2 -G0 ...': Sony psp-gcc cc1 -> psp-as (from the 1.3.1 package)."""
+    ver, rest = (flags.split(None, 1) + [''])[:2]
+    cxx = 'extern "C"' in src          # C++ drafts go through cc1plus
+    c = os.path.join(WORK, tag + ('.cpp' if cxx else '.c'))
+    s = os.path.join(WORK, tag + '.s')
+    o = os.path.join(WORK, tag + '.o')
+    open(c, 'w').write(src)
+    for f in (s, o):
+        if os.path.exists(f):
+            os.remove(f)
+    cc1 = os.path.join(GCC_DIR, GCCS[ver])
+    if cxx:
+        cc1 += 'plus'
+    p = subprocess.run([cc1, '-quiet'] + rest.split() + [c, '-o', s],
+                       capture_output=True, text=True, timeout=60)
+    if p.returncode != 0 or not os.path.exists(s):
+        return None, (p.stdout + p.stderr)[-600:]
+    q = subprocess.run([os.path.join(GCC_DIR, '1.3.1/bin/psp-as'), s, '-o', o],
+                       capture_output=True, text=True, timeout=60)
+    if not os.path.exists(o):
+        return None, (q.stdout + q.stderr)[-600:]
+    return o, p.stdout + p.stderr
+
+
 def compile_src(src, flags, tag):
+    if flags.startswith('gcc'):
+        return compile_gcc(src, flags, tag)
     c = os.path.join(WORK, tag + '.c')
     o = os.path.join(WORK, tag + '.o')
     open(c, 'w').write(src)
