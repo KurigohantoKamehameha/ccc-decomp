@@ -26,6 +26,13 @@ for f in glob.glob('src/*.cpp') + glob.glob('src/*/*.c') + glob.glob('src/*/*.cp
     m = re.search(r'0x([0-9A-F]{8})', open(f).read())
     if m:
         done.add(int(m.group(1), 16))
+addr_of = {n: int(a, 16) for n, a in re.findall(r'^glabel (\w+)\n\s*/\* [0-9A-F]+ ([0-9A-F]{8})', txt, re.M)}
+for l in open('symbols/merged_funcs.txt'):
+    l = l.split('#')[0].strip()
+    if ':' in l:
+        k, v = l.split(':', 1)
+        if addr_of.get(k.strip()) in done:
+            done.update(addr_of[p] for p in v.split())
 game = {a: s for a, s in funcs.items() if is_game(a)}
 lib = {a: s for a, s in funcs.items() if not is_game(a)}
 

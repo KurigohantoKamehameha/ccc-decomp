@@ -427,3 +427,22 @@
   (`int bad = (p == 0); if (bad) { err(...); return -2; }`), probably a CRI check macro.
   Written that way, the a0/a2 set-up order, the copy of p to a saved register and the
   `beqz s0` all match. /tmp/cal/flagify.py rewrites drafts into that form.
+
+## Session 27 — libgu
+
+- libgu (0x08995B2C–0x089986A8) is Sony's own libgu, not pspsdk's: global state `GuState` at D_08AF2C84
+  (ctx pointer at +0x48 = D_08AF2CCC, five 0xFC-byte contexts at +0x4C), hooks at D_08AF31BC, signal
+  state at D_08AF2C54. Draft header: /tmp/gu/hdr2.py (field names in src/gu files).
+- Built with the same newer Sony gcc as CRI: matches with gcc33 -frename-registers (gcc171 -frename-registers
+  also matches the simple ones). `ins x,$0,0,n` for `& ~3` and `__builtin_allegrex_clz/min` need gcc33.
+- Patterns: keep the context in a local (`GuCtx* c = gu;`) and send with an inline `sc(c, cmd, arg)`;
+  store order follows source; `(cmd << 24) | arg`; `(((addr >> 24) & 0xf) << 16)` gives `ext`.
+- Matrix uploads (guSetMatrix_internal, func_08997638) are inline asm with `lui/lwr` and must be wrapped in
+  `.set push/.set noreorder ... .set pop` (the target has `j; nop` after the block). lmrun encodes
+  lwl/lwr/swl/swr as words because psp-as 1.3.1 refuses them for allegrex.
+- splat split jump-table targets into separate functions; symbols/merged_funcs.txt lists them and
+  lm.func_words/progress.py merge them.
+- gcc33 additions: Allegrex builtins (clz, clo, min, max, seb, seh); -frename-registers-keep (GCC 3.4 tie
+  break) and -fpsp-agi (address interlock cost) were tried and do not help libgu.
+- Open: ~19 libgu functions differ by register choice or `or` association order (target does
+  `(hi | CMD) | width`, GCC 3.3 folds to `(hi | width) | CMD`). Best drafts: /tmp/gu/best_all.json.
