@@ -22,7 +22,9 @@ perm = sys.argv[4] if len(sys.argv) > 4 else '/tmp/decomp-permuter'
 G = '/tmp/pspgcc'
 work = '/tmp/gperm/w'
 os.makedirs(work, exist_ok=True)
-todo = sorted((d, f) for f, (d, s) in best.items() if d <= maxd and not glob.glob('src/cri/%s.*' % f))
+TRIED = '/tmp/gperm/tried.txt'
+tried = set(open(TRIED).read().split()) if os.path.exists(TRIED) else set()
+todo = sorted((d, f) for f, (d, s) in best.items() if d <= maxd and f not in tried and not glob.glob('src/cri/%s.*' % f))
 print(len(todo), 'functions')
 for d, f in todo:
     src = best[f][1]
@@ -54,6 +56,7 @@ for d, f in todo:
         proc.wait()
     zero = sorted(glob.glob(os.path.join(fd, 'output-0-*/source.c')))
     print(f, 'start diff', d, '->', 'ZERO' if zero else 'no', flush=True)
+    open(TRIED, 'a').write(f + '\n')
     if zero:
         s = open(zero[0]).read()
         # plain C: gccmatch compiles sources without extern "C" with cc1
