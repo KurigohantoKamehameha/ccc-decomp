@@ -713,7 +713,7 @@ def main():
     out, fails = {}, {}
     maxi = int(sys.argv[2]) if len(sys.argv) > 2 else 32
     for n, sz, a in FUNCS:
-        if a >= 0x0896E000 or n in DONE or sz // 4 > maxi:
+        if (0x0896E000 <= a < 0x0899EFF8 or a >= 0x089A67AC) or n in DONE or sz // 4 > maxi:
             continue
         ls = parse_lines(n)
         try:

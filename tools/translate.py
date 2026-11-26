@@ -354,7 +354,7 @@ def main():
     fails = {}
     maxi = int(sys.argv[2]) if len(sys.argv) > 2 else 32
     for n, sz, a in FUNCS:
-        if a >= 0x0896E000 or n in DONE or sz // 4 > maxi:
+        if (0x0896E000 <= a < 0x0899EFF8 or a >= 0x089A67AC) or n in DONE or sz // 4 > maxi:
             continue
         ls = [re.sub(r'\s+', ' ', l.split(' /*')[0]).strip().replace('$', '') for l in lines_of(n)]
         if any(re.match(r'(b|beq|bne|beqz|bnez|bgez|bgtz|blez|bltz|bc1t|bc1f|beql|bnel|beqzl|bnezl|jal|jalr|j)\b', l) for l in ls):

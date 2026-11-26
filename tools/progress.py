@@ -2,13 +2,21 @@
 """Decomp progress: matched functions (src/*.cpp) against all functions in the game code.
 
 usage: progress.py [--readme]   (--readme also rewrites the progress block in README.md)
-Game code = 0x08804000-0x0896E000 (IePSPlib + game; libraries after it are counted apart).
+Game code = 0x08804000-0x0896E000 plus 0x0899EFF8-0x089A67AC (SNC template/inline instances placed
+after the libraries); everything else is library code (CRI, libc/libm, libgu, libsndp, libsas), counted apart.
 """
 import glob
 import re
 import sys
 
 GAME_END = 0x0896E000
+GAME2 = (0x0899EFF8, 0x089A67AC)
+
+
+def is_game(a):
+    return a < GAME_END or GAME2[0] <= a < GAME2[1]
+
+
 txt = open('asm/0.s').read()
 funcs = {}
 for size, addr in re.findall(r'^nonmatching \w+, (0x[0-9A-F]+)\n\nglabel \w+\n\s*/\* [0-9A-F]+ ([0-9A-F]{8})', txt, re.M):
@@ -18,8 +26,8 @@ for f in glob.glob('src/*.cpp'):
     m = re.search(r'0x([0-9A-F]{8})', open(f).read())
     if m:
         done.add(int(m.group(1), 16))
-game = {a: s for a, s in funcs.items() if a < GAME_END}
-lib = {a: s for a, s in funcs.items() if a >= GAME_END}
+game = {a: s for a, s in funcs.items() if is_game(a)}
+lib = {a: s for a, s in funcs.items() if not is_game(a)}
 
 
 def line(label, total, d):

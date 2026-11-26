@@ -230,7 +230,7 @@ def gen(name, ls):
 
 out = {}
 for n, sz, a in funcs:
-    if a >= 0x0896E000 or n in done or sz // 4 > MAXI:
+    if (0x0896E000 <= a < 0x0899EFF8 or a >= 0x089A67AC) or n in done or sz // 4 > MAXI:
         continue
     ls = [re.sub(r'\s+', ' ', l.split(' /*')[0]).strip().replace('$', '') for l in lines_of(n)]
     c = gen(n, ls)
