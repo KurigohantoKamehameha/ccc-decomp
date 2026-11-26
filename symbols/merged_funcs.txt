@@ -1,0 +1,4 @@
+# Functions that splat split at jump-table targets: the compiled function covers the parts too.
+# main_function: part part ...
+func_08995ED0: func_08995FF0 func_08996044
+func_0899829C: func_0899835C

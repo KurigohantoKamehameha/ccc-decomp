@@ -30,8 +30,31 @@ def sym_addrs():
     return m
 
 
+def merged():
+    m = {}
+    try:
+        for l in open('symbols/merged_funcs.txt'):
+            l = l.split('#')[0].strip()
+            if ':' in l:
+                k, v = l.split(':', 1)
+                m[k.strip()] = v.split()
+    except FileNotFoundError:
+        pass
+    return m
+
+
 def func_words(name):
-    m = re.search(r'^glabel %s\n(.*?)^endlabel %s' % (re.escape(name), re.escape(name)), TXT, re.M | re.S)
+    ws, vram, names = func_words1(name)
+    for part in merged().get(name, []):
+        w2, v2, n2 = func_words1(part)
+        assert v2 == vram + 4 * len(ws), (name, part)
+        ws += w2
+        names |= n2
+    return ws, vram, names
+
+
+def func_words1(name):
+    m = re.search(r'^[gj]label %s\n(.*?)^endlabel %s' % (re.escape(name), re.escape(name)), TXT, re.M | re.S)
     if not m:
         sys.exit('no function ' + name)
     ws, vram, names = [], None, set()
