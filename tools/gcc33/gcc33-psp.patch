@@ -278,7 +278,7 @@ index 0de8bbf..5b0cb0f 100644
  /* If defined, modifies the length assigned to instruction INSN as a
     function of the context in which it is used.  LENGTH is an lvalue
 diff --git a/gcc/config/mips/mips.md b/gcc/config/mips/mips.md
-index f90722e..3d07f2a 100644
+index f90722e..48ec5bb 100644
 --- a/gcc/config/mips/mips.md
 +++ b/gcc/config/mips/mips.md
 @@ -47,7 +47,9 @@
@@ -638,7 +638,35 @@ index f90722e..3d07f2a 100644
  ;; Include scheduling descriptions.
  
  (include "5400.md")
-@@ -4374,6 +4058,93 @@ move\\t%0,%z4\\n\\
+@@ -3577,6 +3261,27 @@ move\\t%0,%z4\\n\\
+   "TARGET_64BIT || !TARGET_DEBUG_G_MODE"
+   "
+ {
++  /* PSP SDK gcc: a 32-bit AND of a DImode value with a constant keeps each
++     word's mask in a register, but an all-ones word is just a copy.  */
++  if (flag_psp_simplify && !TARGET_64BIT
++      && (GET_CODE (operands[2]) == CONST_INT || GET_CODE (operands[2]) == CONST_DOUBLE))
++    {
++      int w;
++      rtx op1 = force_reg (DImode, operands[1]);
++      for (w = 0; w < 2; w++)
++	{
++	  rtx d = operand_subword (operands[0], w, 1, DImode);
++	  rtx a = operand_subword (op1, w, 1, DImode);
++	  rtx c = operand_subword (operands[2], w, 1, DImode);
++	  if (INTVAL (c) == -1)
++	    emit_move_insn (d, a);
++	  else if (INTVAL (c) == 0)
++	    emit_move_insn (d, const0_rtx);
++	  else
++	    emit_insn (gen_andsi3 (d, a, force_reg (SImode, c)));
++	}
++      DONE;
++    }
+   if (TARGET_MIPS16)
+     {
+       operands[1] = force_reg (DImode, operands[1]);
+@@ -4374,6 +4079,93 @@ move\\t%0,%z4\\n\\
     (set_attr "mode"	"DI")
     (set_attr "length"	"4,8")])
  
@@ -732,7 +760,7 @@ index f90722e..3d07f2a 100644
  (define_expand "extendhisi2"
    [(set (match_operand:SI 0 "register_operand" "")
  	(sign_extend:SI (match_operand:HI 1 "nonimmediate_operand" "")))]
-@@ -4385,6 +4156,9 @@ move\\t%0,%z4\\n\\
+@@ -4385,6 +4177,9 @@ move\\t%0,%z4\\n\\
  
    if (GET_CODE (operands[1]) != MEM)
      {
@@ -742,7 +770,7 @@ index f90722e..3d07f2a 100644
        rtx op1   = gen_lowpart (SImode, operands[1]);
        rtx temp  = gen_reg_rtx (SImode);
        rtx shift = GEN_INT (16);
-@@ -4436,6 +4210,14 @@ move\\t%0,%z4\\n\\
+@@ -4436,6 +4231,14 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"4,8")])
  
  
@@ -757,7 +785,7 @@ index f90722e..3d07f2a 100644
  (define_expand "extendqisi2"
    [(set (match_operand:SI 0 "register_operand" "")
  	(sign_extend:SI (match_operand:QI 1 "nonimmediate_operand" "")))]
-@@ -4447,6 +4229,9 @@ move\\t%0,%z4\\n\\
+@@ -4447,6 +4250,9 @@ move\\t%0,%z4\\n\\
  
    if (GET_CODE (operands[1]) != MEM)
      {
@@ -767,7 +795,7 @@ index f90722e..3d07f2a 100644
        rtx op1   = gen_lowpart (SImode, operands[1]);
        rtx temp  = gen_reg_rtx (SImode);
        rtx shift = GEN_INT (24);
-@@ -4895,13 +4680,26 @@ move\\t%0,%z4\\n\\
+@@ -4895,13 +4701,26 @@ move\\t%0,%z4\\n\\
  
  ;; Only specify the mode operand 1, the rest are assumed to be word_mode.
  (define_expand "extzv"
@@ -796,7 +824,7 @@ index f90722e..3d07f2a 100644
    /* If the field does not start on a byte boundary, then fail.  */
    if (INTVAL (operands[3]) % 8 != 0)
      FAIL;
-@@ -4944,13 +4742,28 @@ move\\t%0,%z4\\n\\
+@@ -4944,13 +4763,28 @@ move\\t%0,%z4\\n\\
  
  ;; Only specify the mode operands 0, the rest are assumed to be word_mode.
  (define_expand "insv"
@@ -841,10 +869,10 @@ index 2274bda..6b84c2e 100644
  			rtx label = gen_label_rtx ();
  			rtx t1;
 diff --git a/gcc/flags.h b/gcc/flags.h
-index 0a8979d..e3d2f67 100644
+index 0a8979d..afb9e0d 100644
 --- a/gcc/flags.h
 +++ b/gcc/flags.h
-@@ -216,6 +216,11 @@ extern int flag_reorder_functions;
+@@ -216,6 +216,13 @@ extern int flag_reorder_functions;
  /* Nonzero if registers should be renamed.  */
  
  extern int flag_rename_registers;
@@ -853,6 +881,8 @@ index 0a8979d..e3d2f67 100644
 +extern int flag_psp_reassoc;
 +extern int flag_rename_registers_tick;
 +extern int flag_psp_store_order;
++extern int flag_psp_stack_align16;
++extern int flag_psp_simplify;
  
  /* Nonzero for -pedantic switch: warn about anything
     that standard C forbids.  */
@@ -887,6 +917,62 @@ index bf3c1fa..f424872 100644
    /* If this is a commutative operation, and ARG0 is a constant, move it
       to ARG1 to reduce the number of tests below.  */
    if ((code == PLUS_EXPR || code == MULT_EXPR || code == MIN_EXPR
+diff --git a/gcc/function.c b/gcc/function.c
+index eedd909..8a967ac 100644
+--- a/gcc/function.c
++++ b/gcc/function.c
+@@ -559,6 +559,13 @@ assign_stack_local_1 (mode, size, align, function)
+   if (alignment * BITS_PER_UNIT > PREFERRED_STACK_BOUNDARY)
+     alignment = PREFERRED_STACK_BOUNDARY / BITS_PER_UNIT;
+ 
++  /* PSP SDK gcc: 8-byte aligned locals get 16-byte slots.  */
++  if (flag_psp_stack_align16 && alignment >= 8)
++    {
++      alignment = 16;
++      size = CEIL_ROUND (size, 16);
++    }
++
+   if (function->stack_alignment_needed < alignment * BITS_PER_UNIT)
+     function->stack_alignment_needed = alignment * BITS_PER_UNIT;
+ 
+diff --git a/gcc/optabs.c b/gcc/optabs.c
+index d4eb640..36d679c 100644
+--- a/gcc/optabs.c
++++ b/gcc/optabs.c
+@@ -703,6 +703,33 @@ expand_binop (mode, binoptab, op0, op1, target, unsignedp, methods)
+   if (target)
+     target = protect_from_queue (target, 1);
+ 
++  /* PSP SDK gcc: x & -1, x | 0, x ^ 0 (from word-split DImode ops) are x.  */
++  if (flag_psp_simplify && class == MODE_INT && GET_CODE (op1) == CONST_INT
++      && ((binoptab->code == AND && (INTVAL (op1) & GET_MODE_MASK (mode)) == GET_MODE_MASK (mode))
++	  || ((binoptab->code == IOR || binoptab->code == XOR) && INTVAL (op1) == 0)))
++    return op0;
++
++  if (flag_psp_simplify && binoptab->code == AND && mode == DImode && BITS_PER_WORD == 32
++      && (GET_CODE (op1) == CONST_INT || GET_CODE (op1) == CONST_DOUBLE))
++    {
++      int w;
++      rtx t = (target && REG_P (target) && GET_MODE (target) == DImode) ? target : gen_reg_rtx (DImode);
++      rtx x = force_reg (DImode, op0);
++      for (w = 0; w < 2; w++)
++	{
++	  rtx d = operand_subword (t, w, 1, DImode);
++	  rtx a = operand_subword (x, w, 1, DImode);
++	  rtx c = operand_subword (op1, w, 1, DImode);
++	  if (INTVAL (c) == -1)
++	    emit_move_insn (d, a);
++	  else if (INTVAL (c) == 0)
++	    emit_move_insn (d, const0_rtx);
++	  else
++	    emit_insn (gen_rtx_SET (VOIDmode, d, gen_rtx_AND (SImode, a, force_reg (SImode, c))));
++	}
++      return t;
++    }
++
+   if (flag_force_mem)
+     {
+       op0 = force_not_mem (op0);
 diff --git a/gcc/regrename.c b/gcc/regrename.c
 index 9b7dfd6..cb56fdc 100644
 --- a/gcc/regrename.c
@@ -939,10 +1025,10 @@ index e261608..b388a0e 100644
  
  	      pending = XEXP (pending, 1);
 diff --git a/gcc/toplev.c b/gcc/toplev.c
-index 128eee0..310a5a3 100644
+index 128eee0..a383bcd 100644
 --- a/gcc/toplev.c
 +++ b/gcc/toplev.c
-@@ -396,6 +396,21 @@ int flag_reorder_functions = 0;
+@@ -396,6 +396,27 @@ int flag_reorder_functions = 0;
  /* Nonzero if registers should be renamed.  */
  
  int flag_rename_registers = 0;
@@ -961,13 +1047,23 @@ index 128eee0..310a5a3 100644
 +
 +/* PSP: the scheduler keeps stores in source order.  */
 +int flag_psp_store_order = 0;
++
++/* PSP: 16-byte stack slots for 8-byte aligned locals.  */
++int flag_psp_stack_align16 = 0;
++
++/* PSP: drop identity AND/IOR/XOR when expanding.  */
++int flag_psp_simplify = 0;
  int flag_cprop_registers = 0;
  
  /* Nonzero for -pedantic switch: warn about anything
-@@ -1102,6 +1117,16 @@ static const lang_independent_options f_options[] =
+@@ -1102,6 +1123,20 @@ static const lang_independent_options f_options[] =
     N_("Reorder basic blocks to improve code placement") },
    {"reorder-functions", &flag_reorder_functions, 1,
     N_("Reorder functions to improve code placement") },
++  {"psp-simplify", &flag_psp_simplify, 1,
++   N_("Drop identity AND/IOR/XOR at expand time (PSP SDK gcc)") },
++  {"psp-stack-align16", &flag_psp_stack_align16, 1,
++   N_("16-byte stack slots for 8-byte aligned locals (PSP SDK gcc)") },
 +  {"psp-store-order", &flag_psp_store_order, 1,
 +   N_("Scheduler keeps stores in order (PSP SDK gcc)") },
 +  {"rename-registers-tick", &flag_rename_registers_tick, 1,
