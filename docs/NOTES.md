@@ -390,3 +390,8 @@
   min/max, seb/seh, ext/ins, mult/div, arrays of power-of-two-sized structs (base[i].fNN).
 - decomp-permuter runs in the workspace with psp-gcc (tools/gccperm_run.py; compile script cc1
   -O2 -G0 + psp-as; this psp-as needs numeric register names in target.s).
+- Session 25 status: 384 / 692 CRI functions matched. Hand drafts match ~70% for small functions,
+  much less beyond ~40 instructions; the permuter (now run in the foreground in ~10 minute chunks: background jobs
+  only advance while a command is running) converts some near misses. A few 1-2 instruction near
+  misses (delay-slot filling, argument set-up before null checks) resist both and may need a newer
+  psp-gcc release than 1.7.1.
