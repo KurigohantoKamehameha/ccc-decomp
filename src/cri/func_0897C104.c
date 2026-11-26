@@ -1,0 +1,3 @@
+/* 0x0897C104 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
+struct S { char p[0xE8]; int fE8; char q[0x14]; int f100; int f104; long long f108; char r[8]; int f118; char t[0x14]; int f130; int f134; long long f138; }; int func_0897C198(int, int); void func_08970EB4(int, int);
+void func_0897C104(struct S* s, int a, int b){ if (s->f130 == 0 || b == -2) return; func_08970EB4(s->fE8, func_0897C198(a, b)); s->f100 = s->f130; s->f118 = s->f134; s->f108 = s->f138; s->f130 = 0; s->f134 = 0; s->f138 = -1; }
