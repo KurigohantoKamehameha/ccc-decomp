@@ -1,0 +1,3 @@
+/* 0x0898589C — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
+struct G { char p[0x44]; int f44; int f48; char q[0x58]; float fA4; int fA8; int fAC; }; extern int D_08AF28B8; extern struct G D_08AF28BC; extern float D_08A27410; void func_089854E4(int); void func_08984448(int); void func_08985D60(void);
+void func_0898589C(void){ struct G* g = &D_08AF28BC; if (D_08AF28B8 == 1) { if (g->f44) { func_089854E4(g->f44); g->f44 = 0; } if (g->f48 && !g->fAC) { func_08984448(g->f48); g->f48 = 0; } func_08985D60(); g->fA8 = 0; g->fA4 = D_08A27410; } D_08AF28B8--; }
