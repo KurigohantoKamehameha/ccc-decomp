@@ -458,3 +458,6 @@
 - CRI: check callee prototypes in already-matched files (func_08980AC0 needed a 2-arg callee); 64-bit
   args skip odd registers; drafting straight from the asm works well for 150–300 byte functions.
 - Near-miss drafts for CRI: /tmp/cri_best3.json (lost if /tmp is wiped; re-draft from the notes).
+- func_089976DC matched with Sony gcc171 -frename-registers (not gcc33): try gcc171 on register-only near misses.
+- Tried and rejected as general Sony behaviour: -fpsp-store-order (keep stores in source order; fixes
+  08998544's store order but breaks 20 CRI and 23 libgu matches), -frename-registers-tick, -keep.

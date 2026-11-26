@@ -841,16 +841,18 @@ index 2274bda..6b84c2e 100644
  			rtx label = gen_label_rtx ();
  			rtx t1;
 diff --git a/gcc/flags.h b/gcc/flags.h
-index 0a8979d..99adf1a 100644
+index 0a8979d..e3d2f67 100644
 --- a/gcc/flags.h
 +++ b/gcc/flags.h
-@@ -216,6 +216,9 @@ extern int flag_reorder_functions;
+@@ -216,6 +216,11 @@ extern int flag_reorder_functions;
  /* Nonzero if registers should be renamed.  */
  
  extern int flag_rename_registers;
 +extern int flag_rename_registers_keep;
 +extern int flag_psp_agi;
 +extern int flag_psp_reassoc;
++extern int flag_rename_registers_tick;
++extern int flag_psp_store_order;
  
  /* Nonzero for -pedantic switch: warn about anything
     that standard C forbids.  */
@@ -886,7 +888,7 @@ index bf3c1fa..f424872 100644
       to ARG1 to reduce the number of tests below.  */
    if ((code == PLUS_EXPR || code == MULT_EXPR || code == MIN_EXPR
 diff --git a/gcc/regrename.c b/gcc/regrename.c
-index 9b7dfd6..5497477 100644
+index 9b7dfd6..cb56fdc 100644
 --- a/gcc/regrename.c
 +++ b/gcc/regrename.c
 @@ -287,6 +287,9 @@ regrename_optimize ()
@@ -899,7 +901,7 @@ index 9b7dfd6..5497477 100644
  	  /* Now potential_regs is a reasonable approximation, let's
  	     have a closer look at each register still in there.  */
  	  for (new_reg = 0; new_reg < FIRST_PSEUDO_REGISTER; new_reg++)
-@@ -347,6 +350,17 @@ regrename_optimize ()
+@@ -347,8 +350,22 @@ regrename_optimize ()
  	      continue;
  	    }
  
@@ -915,13 +917,32 @@ index 9b7dfd6..5497477 100644
 +	      continue;
 +	    }
  	  do_replace (this, best_new_reg);
- 	  tick[best_new_reg] = this_tick++;
+-	  tick[best_new_reg] = this_tick++;
++	  if (flag_rename_registers_tick)
++	    tick[best_new_reg] = ++this_tick;
++	  else
++	    tick[best_new_reg] = this_tick++;
  
+ 	  if (rtl_dump_file)
+ 	    fprintf (rtl_dump_file, ", renamed as %s\n", reg_names[best_new_reg]);
+diff --git a/gcc/sched-deps.c b/gcc/sched-deps.c
+index e261608..b388a0e 100644
+--- a/gcc/sched-deps.c
++++ b/gcc/sched-deps.c
+@@ -679,7 +679,7 @@ sched_analyze_1 (deps, x, insn)
+ 	  pending_mem = deps->pending_write_mems;
+ 	  while (pending)
+ 	    {
+-	      if (output_dependence (XEXP (pending_mem, 0), t))
++	      if ((flag_psp_store_order && ! reg_mentioned_p (stack_pointer_rtx, XEXP (t, 0)) && ! reg_mentioned_p (stack_pointer_rtx, XEXP (XEXP (pending_mem, 0), 0))) || output_dependence (XEXP (pending_mem, 0), t))
+ 		add_dependence (insn, XEXP (pending, 0), REG_DEP_OUTPUT);
+ 
+ 	      pending = XEXP (pending, 1);
 diff --git a/gcc/toplev.c b/gcc/toplev.c
-index 128eee0..98f81a0 100644
+index 128eee0..310a5a3 100644
 --- a/gcc/toplev.c
 +++ b/gcc/toplev.c
-@@ -396,6 +396,15 @@ int flag_reorder_functions = 0;
+@@ -396,6 +396,21 @@ int flag_reorder_functions = 0;
  /* Nonzero if registers should be renamed.  */
  
  int flag_rename_registers = 0;
@@ -934,13 +955,23 @@ index 128eee0..98f81a0 100644
 +
 +/* PSP: left-associate nested bitwise operations.  */
 +int flag_psp_reassoc = 0;
++
++/* PSP: register renaming marks the chosen register as used (tick pre-increment).  */
++int flag_rename_registers_tick = 0;
++
++/* PSP: the scheduler keeps stores in source order.  */
++int flag_psp_store_order = 0;
  int flag_cprop_registers = 0;
  
  /* Nonzero for -pedantic switch: warn about anything
-@@ -1102,6 +1111,12 @@ static const lang_independent_options f_options[] =
+@@ -1102,6 +1117,16 @@ static const lang_independent_options f_options[] =
     N_("Reorder basic blocks to improve code placement") },
    {"reorder-functions", &flag_reorder_functions, 1,
     N_("Reorder functions to improve code placement") },
++  {"psp-store-order", &flag_psp_store_order, 1,
++   N_("Scheduler keeps stores in order (PSP SDK gcc)") },
++  {"rename-registers-tick", &flag_rename_registers_tick, 1,
++   N_("Register renaming: pre-increment the use tick (PSP SDK gcc)") },
 +  {"psp-reassoc", &flag_psp_reassoc, 1,
 +   N_("Left-associate a | (b | c) (PSP SDK gcc)") },
 +  {"psp-agi", &flag_psp_agi, 1,
