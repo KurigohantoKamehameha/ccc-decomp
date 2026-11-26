@@ -56,10 +56,43 @@ index f7ec818..767c1a6 100644
 +extern int mips_allegrex_clear_field_p PARAMS ((rtx));
  #endif /* ! GCC_MIPS_PROTOS_H */
 diff --git a/gcc/config/mips/mips.c b/gcc/config/mips/mips.c
-index 44024f2..a19890b 100644
+index 44024f2..8dadc7f 100644
 --- a/gcc/config/mips/mips.c
 +++ b/gcc/config/mips/mips.c
-@@ -10855,3 +10855,22 @@ iris6_asm_file_end (stream)
+@@ -3709,6 +3709,32 @@ block_move_loop (dest_reg, src_reg, bytes, align, orig_dest, orig_src)
+   emit_label (label);
+ 
+   bytes_rtx = GEN_INT (MAX_MOVE_BYTES);
++  if (Pmode == SImode && align >= UNITS_PER_WORD)
++    {
++      /* PSP (Sony psp-gcc): word-aligned loop as separate loads and stores,
++	 with the pointer increments after the first store.  */
++      rtx regs[MAX_MOVE_REGS];
++      int i;
++      for (i = 0; i < MAX_MOVE_REGS; i++)
++	{
++	  regs[i] = gen_reg_rtx (SImode);
++	  emit_move_insn (regs[i], gen_rtx_MEM (SImode, plus_constant (src_reg, i * UNITS_PER_WORD)));
++	}
++      emit_move_insn (gen_rtx_MEM (SImode, dest_reg), regs[0]);
++      emit_insn (gen_addsi3 (src_reg, src_reg, bytes_rtx));
++      emit_insn (gen_addsi3 (dest_reg, dest_reg, bytes_rtx));
++      for (i = 1; i < MAX_MOVE_REGS; i++)
++	emit_move_insn (gen_rtx_MEM (SImode,
++				     plus_constant (dest_reg,
++						    i * UNITS_PER_WORD - MAX_MOVE_BYTES)),
++			regs[i]);
++      emit_insn (gen_cmpsi (src_reg, final_src));
++      emit_jump_insn (gen_bne (label));
++      if (leftover)
++	emit_insn (gen_movstrsi_internal (dest_mem, src_mem, GEN_INT (leftover),
++					  align_rtx));
++      return;
++    }
+   emit_insn (gen_movstrsi_internal (dest_mem, src_mem, bytes_rtx, align_rtx));
+ 
+   if (Pmode == DImode)
+@@ -10855,3 +10881,22 @@ iris6_asm_file_end (stream)
  #endif /* TARGET_IRIX6 */
  
  #include "gt-mips.h"
