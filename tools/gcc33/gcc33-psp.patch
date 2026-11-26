@@ -56,10 +56,81 @@ index f7ec818..767c1a6 100644
 +extern int mips_allegrex_clear_field_p PARAMS ((rtx));
  #endif /* ! GCC_MIPS_PROTOS_H */
 diff --git a/gcc/config/mips/mips.c b/gcc/config/mips/mips.c
-index 44024f2..8dadc7f 100644
+index 44024f2..e747a8f 100644
 --- a/gcc/config/mips/mips.c
 +++ b/gcc/config/mips/mips.c
-@@ -3709,6 +3709,32 @@ block_move_loop (dest_reg, src_reg, bytes, align, orig_dest, orig_src)
+@@ -149,6 +149,8 @@ static void mips_select_section PARAMS ((tree, int, unsigned HOST_WIDE_INT))
+ 	ATTRIBUTE_UNUSED;
+ static void mips_unique_section			PARAMS ((tree, int))
+ 	ATTRIBUTE_UNUSED;
++static void mips_init_builtins PARAMS ((void));
++static rtx mips_expand_builtin PARAMS ((tree, rtx, rtx, enum machine_mode, int));
+ static void mips_select_rtx_section PARAMS ((enum machine_mode, rtx,
+ 					     unsigned HOST_WIDE_INT));
+ static int mips_use_dfa_pipeline_interface      PARAMS ((void));
+@@ -667,7 +669,61 @@ const struct mips_cpu_info mips_cpu_info_table[] = {
+ #undef TARGET_ENCODE_SECTION_INFO
+ #define TARGET_ENCODE_SECTION_INFO mips_encode_section_info
+ 
++#undef TARGET_INIT_BUILTINS
++#define TARGET_INIT_BUILTINS mips_init_builtins
++#undef TARGET_EXPAND_BUILTIN
++#define TARGET_EXPAND_BUILTIN mips_expand_builtin
++
+ struct gcc_target targetm = TARGET_INITIALIZER;
++
++/* PSP Allegrex builtins, as in Sony's psp-gcc.  */
++enum allegrex_builtin { AB_CLZ, AB_CLO, AB_MIN, AB_MAX, AB_SEB, AB_SEH };
++
++static void
++mips_init_builtins ()
++{
++  tree i1 = build_function_type (integer_type_node,
++    tree_cons (NULL_TREE, integer_type_node, void_list_node));
++  tree i2 = build_function_type (integer_type_node,
++    tree_cons (NULL_TREE, integer_type_node,
++      tree_cons (NULL_TREE, integer_type_node, void_list_node)));
++  builtin_function ("__builtin_allegrex_clz", i1, AB_CLZ, BUILT_IN_MD, NULL, NULL_TREE);
++  builtin_function ("__builtin_allegrex_clo", i1, AB_CLO, BUILT_IN_MD, NULL, NULL_TREE);
++  builtin_function ("__builtin_allegrex_min", i2, AB_MIN, BUILT_IN_MD, NULL, NULL_TREE);
++  builtin_function ("__builtin_allegrex_max", i2, AB_MAX, BUILT_IN_MD, NULL, NULL_TREE);
++  builtin_function ("__builtin_allegrex_seb", i1, AB_SEB, BUILT_IN_MD, NULL, NULL_TREE);
++  builtin_function ("__builtin_allegrex_seh", i1, AB_SEH, BUILT_IN_MD, NULL, NULL_TREE);
++}
++
++static rtx
++mips_expand_builtin (exp, target, subtarget, mode, ignore)
++     tree exp;
++     rtx target;
++     rtx subtarget ATTRIBUTE_UNUSED;
++     enum machine_mode mode ATTRIBUTE_UNUSED;
++     int ignore ATTRIBUTE_UNUSED;
++{
++  tree fndecl = TREE_OPERAND (TREE_OPERAND (exp, 0), 0);
++  tree args = TREE_OPERAND (exp, 1);
++  int fcode = DECL_FUNCTION_CODE (fndecl);
++  rtx op0 = force_reg (SImode, expand_expr (TREE_VALUE (args), NULL_RTX, SImode, 0));
++  rtx op1 = NULL_RTX;
++  if (fcode == AB_MIN || fcode == AB_MAX)
++    op1 = force_reg (SImode, expand_expr (TREE_VALUE (TREE_CHAIN (args)), NULL_RTX, SImode, 0));
++  if (target == 0 || GET_MODE (target) != SImode || ! register_operand (target, SImode))
++    target = gen_reg_rtx (SImode);
++  switch (fcode)
++    {
++    case AB_CLZ: emit_insn (gen_clzsi2_allegrex (target, op0)); break;
++    case AB_CLO: emit_insn (gen_closi2_allegrex (target, op0)); break;
++    case AB_MIN: emit_insn (gen_sminsi3 (target, op0, op1)); break;
++    case AB_MAX: emit_insn (gen_smaxsi3 (target, op0, op1)); break;
++    case AB_SEB: emit_insn (gen_extendqisi2 (target, gen_lowpart (QImode, op0))); break;
++    case AB_SEH: emit_insn (gen_extendhisi2 (target, gen_lowpart (HImode, op0))); break;
++    default: abort ();
++    }
++  return target;
++}
+ 
+ /* Return truth value of whether OP can be used as an operands
+    where a register or 16 bit unsigned integer is needed.  */
+@@ -3709,6 +3765,32 @@ block_move_loop (dest_reg, src_reg, bytes, align, orig_dest, orig_src)
    emit_label (label);
  
    bytes_rtx = GEN_INT (MAX_MOVE_BYTES);
@@ -92,7 +163,28 @@ index 44024f2..8dadc7f 100644
    emit_insn (gen_movstrsi_internal (dest_mem, src_mem, bytes_rtx, align_rtx));
  
    if (Pmode == DImode)
-@@ -10855,3 +10881,22 @@ iris6_asm_file_end (stream)
+@@ -10521,6 +10603,20 @@ mips_adjust_cost (insn, link, dep, cost)
+ {
+   if (REG_NOTE_KIND (link) != 0)
+     return 0;	/* Anti or output dependence.  */
++  if (flag_psp_agi && recog_memoized (insn) >= 0 && recog_memoized (dep) >= 0)
++    {
++      rtx set = single_set (dep);
++      rtx mem = 0, pat = single_set (insn);
++      if (set && pat && REG_P (SET_DEST (set)))
++	{
++	  if (GET_CODE (SET_SRC (pat)) == MEM)
++	    mem = SET_SRC (pat);
++	  else if (GET_CODE (SET_DEST (pat)) == MEM)
++	    mem = SET_DEST (pat);
++	  if (mem && reg_overlap_mentioned_p (SET_DEST (set), XEXP (mem, 0)))
++	    return cost + 1;
++	}
++    }
+   return cost;
+ }
+ 
+@@ -10855,3 +10951,22 @@ iris6_asm_file_end (stream)
  #endif /* TARGET_IRIX6 */
  
  #include "gt-mips.h"
@@ -186,10 +278,21 @@ index 0de8bbf..5b0cb0f 100644
  /* If defined, modifies the length assigned to instruction INSN as a
     function of the context in which it is used.  LENGTH is an lvalue
 diff --git a/gcc/config/mips/mips.md b/gcc/config/mips/mips.md
-index f90722e..ab132ff 100644
+index f90722e..3d07f2a 100644
 --- a/gcc/config/mips/mips.md
 +++ b/gcc/config/mips/mips.md
-@@ -208,335 +208,17 @@
+@@ -47,7 +47,9 @@
+    (UNSPEC_CONSTTABLE_DF	17)
+    (UNSPEC_ALIGN_2		18)
+    (UNSPEC_ALIGN_4		19)
+-   (UNSPEC_ALIGN_8		20)])
++   (UNSPEC_ALIGN_8		20)
++   (UNSPEC_CLZ			21)
++   (UNSPEC_CLO			22)])
+ 
+ 
+ ;; ....................
+@@ -208,335 +210,17 @@
  
  ;; Make the default case (PROCESSOR_DEFAULT) handle the worst case
  
@@ -535,7 +638,7 @@ index f90722e..ab132ff 100644
  ;; Include scheduling descriptions.
  
  (include "5400.md")
-@@ -4374,6 +4056,76 @@ move\\t%0,%z4\\n\\
+@@ -4374,6 +4058,93 @@ move\\t%0,%z4\\n\\
     (set_attr "mode"	"DI")
     (set_attr "length"	"4,8")])
  
@@ -582,6 +685,23 @@ index f90722e..ab132ff 100644
 +  [(set_attr "type"	"arith")
 +   (set_attr "mode"	"SI")])
 +
++;; PSP Allegrex clz/clo (__builtin_allegrex_clz/clo)
++(define_insn "clzsi2_allegrex"
++  [(set (match_operand:SI 0 "register_operand" "=d")
++	(unspec:SI [(match_operand:SI 1 "register_operand" "d")] UNSPEC_CLZ))]
++  ""
++  "clz\t%0,%1"
++  [(set_attr "type"	"arith")
++   (set_attr "mode"	"SI")])
++
++(define_insn "closi2_allegrex"
++  [(set (match_operand:SI 0 "register_operand" "=d")
++	(unspec:SI [(match_operand:SI 1 "register_operand" "d")] UNSPEC_CLO))]
++  ""
++  "clo\t%0,%1"
++  [(set_attr "type"	"arith")
++   (set_attr "mode"	"SI")])
++
 +;; PSP Allegrex min/max
 +(define_insn "sminsi3"
 +  [(set (match_operand:SI 0 "register_operand" "=d")
@@ -612,7 +732,7 @@ index f90722e..ab132ff 100644
  (define_expand "extendhisi2"
    [(set (match_operand:SI 0 "register_operand" "")
  	(sign_extend:SI (match_operand:HI 1 "nonimmediate_operand" "")))]
-@@ -4385,6 +4137,9 @@ move\\t%0,%z4\\n\\
+@@ -4385,6 +4156,9 @@ move\\t%0,%z4\\n\\
  
    if (GET_CODE (operands[1]) != MEM)
      {
@@ -622,7 +742,7 @@ index f90722e..ab132ff 100644
        rtx op1   = gen_lowpart (SImode, operands[1]);
        rtx temp  = gen_reg_rtx (SImode);
        rtx shift = GEN_INT (16);
-@@ -4436,6 +4191,14 @@ move\\t%0,%z4\\n\\
+@@ -4436,6 +4210,14 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"4,8")])
  
  
@@ -637,7 +757,7 @@ index f90722e..ab132ff 100644
  (define_expand "extendqisi2"
    [(set (match_operand:SI 0 "register_operand" "")
  	(sign_extend:SI (match_operand:QI 1 "nonimmediate_operand" "")))]
-@@ -4447,6 +4210,9 @@ move\\t%0,%z4\\n\\
+@@ -4447,6 +4229,9 @@ move\\t%0,%z4\\n\\
  
    if (GET_CODE (operands[1]) != MEM)
      {
@@ -647,7 +767,7 @@ index f90722e..ab132ff 100644
        rtx op1   = gen_lowpart (SImode, operands[1]);
        rtx temp  = gen_reg_rtx (SImode);
        rtx shift = GEN_INT (24);
-@@ -4895,13 +4661,26 @@ move\\t%0,%z4\\n\\
+@@ -4895,13 +4680,26 @@ move\\t%0,%z4\\n\\
  
  ;; Only specify the mode operand 1, the rest are assumed to be word_mode.
  (define_expand "extzv"
@@ -676,7 +796,7 @@ index f90722e..ab132ff 100644
    /* If the field does not start on a byte boundary, then fail.  */
    if (INTVAL (operands[3]) % 8 != 0)
      FAIL;
-@@ -4944,13 +4723,28 @@ move\\t%0,%z4\\n\\
+@@ -4944,13 +4742,28 @@ move\\t%0,%z4\\n\\
  
  ;; Only specify the mode operands 0, the rest are assumed to be word_mode.
  (define_expand "insv"
@@ -720,42 +840,76 @@ index 2274bda..6b84c2e 100644
  		      {
  			rtx label = gen_label_rtx ();
  			rtx t1;
-diff --git a/include/obstack.h b/include/obstack.h
-index d86d9f2..db90fa0 100644
---- a/include/obstack.h
-+++ b/include/obstack.h
-@@ -423,7 +423,7 @@ __extension__								\
- ({ struct obstack *__o = (OBSTACK);					\
-    if (__o->next_free + sizeof (void *) > __o->chunk_limit)		\
-      _obstack_newchunk (__o, sizeof (void *));				\
--   *((void **)__o->next_free)++ = ((void *)datum);			\
-+   { void **__p = (void **)__o->next_free; *__p = ((void *)datum); __o->next_free += sizeof (void *); }			\
-    (void) 0; })
+diff --git a/gcc/flags.h b/gcc/flags.h
+index 0a8979d..144e35c 100644
+--- a/gcc/flags.h
++++ b/gcc/flags.h
+@@ -216,6 +216,8 @@ extern int flag_reorder_functions;
+ /* Nonzero if registers should be renamed.  */
  
- # define obstack_int_grow(OBSTACK,datum)				\
-@@ -431,11 +431,11 @@ __extension__								\
- ({ struct obstack *__o = (OBSTACK);					\
-    if (__o->next_free + sizeof (int) > __o->chunk_limit)		\
-      _obstack_newchunk (__o, sizeof (int));				\
--   *((int *)__o->next_free)++ = ((int)datum);				\
-+   { int *__p = (int *)__o->next_free; *__p = ((int)datum); __o->next_free += sizeof (int); }				\
-    (void) 0; })
+ extern int flag_rename_registers;
++extern int flag_rename_registers_keep;
++extern int flag_psp_agi;
  
--# define obstack_ptr_grow_fast(h,aptr) (*((void **) (h)->next_free)++ = (void *)aptr)
--# define obstack_int_grow_fast(h,aint) (*((int *) (h)->next_free)++ = (int) aint)
-+# define obstack_ptr_grow_fast(h,aptr) (*((void **) (h)->next_free) = (void *)aptr, (h)->next_free += sizeof (void *))
-+# define obstack_int_grow_fast(h,aint) (*((int *) (h)->next_free) = (int) aint, (h)->next_free += sizeof (int))
+ /* Nonzero for -pedantic switch: warn about anything
+    that standard C forbids.  */
+diff --git a/gcc/regrename.c b/gcc/regrename.c
+index 9b7dfd6..5497477 100644
+--- a/gcc/regrename.c
++++ b/gcc/regrename.c
+@@ -287,6 +287,9 @@ regrename_optimize ()
  
- # define obstack_blank(OBSTACK,length)					\
- __extension__								\
-@@ -542,8 +542,8 @@ __extension__								\
-    ? (_obstack_newchunk ((h), sizeof (int)), 0) : 0),			\
-   (*((int *) (((h)->next_free+=sizeof(int))-sizeof(int))) = ((int) datum)))
+ 	  merge_overlapping_regs (bb, &this_unavailable, this);
  
--# define obstack_ptr_grow_fast(h,aptr) (*((char **) (h)->next_free)++ = (char *) aptr)
--# define obstack_int_grow_fast(h,aint) (*((int *) (h)->next_free)++ = (int) aint)
-+# define obstack_ptr_grow_fast(h,aptr) (*((char **) (h)->next_free) = (char *) aptr, (h)->next_free += sizeof (char *))
-+# define obstack_int_grow_fast(h,aint) (*((int *) (h)->next_free) = (int) aint, (h)->next_free += sizeof (int))
++	  if (flag_rename_registers_keep)
++	    best_new_reg = reg;
++
+ 	  /* Now potential_regs is a reasonable approximation, let's
+ 	     have a closer look at each register still in there.  */
+ 	  for (new_reg = 0; new_reg < FIRST_PSEUDO_REGISTER; new_reg++)
+@@ -347,6 +350,17 @@ regrename_optimize ()
+ 	      continue;
+ 	    }
  
- # define obstack_blank(h,length)					\
- ( (h)->temp = (length),							\
++	  if (flag_rename_registers_keep)
++	    {
++	      if (best_new_reg == reg)
++		{
++		  tick[reg] = ++this_tick;
++		  continue;
++		}
++	      do_replace (this, best_new_reg);
++	      tick[best_new_reg] = ++this_tick;
++	      continue;
++	    }
+ 	  do_replace (this, best_new_reg);
+ 	  tick[best_new_reg] = this_tick++;
+ 
+diff --git a/gcc/toplev.c b/gcc/toplev.c
+index 128eee0..34c0ad8 100644
+--- a/gcc/toplev.c
++++ b/gcc/toplev.c
+@@ -396,6 +396,12 @@ int flag_reorder_functions = 0;
+ /* Nonzero if registers should be renamed.  */
+ 
+ int flag_rename_registers = 0;
++
++/* PSP: GCC 3.4-style register renaming tie-break (keep the original reg on ties).  */
++int flag_rename_registers_keep = 0;
++
++/* PSP: model an address-generation interlock in the scheduler.  */
++int flag_psp_agi = 0;
+ int flag_cprop_registers = 0;
+ 
+ /* Nonzero for -pedantic switch: warn about anything
+@@ -1102,6 +1108,10 @@ static const lang_independent_options f_options[] =
+    N_("Reorder basic blocks to improve code placement") },
+   {"reorder-functions", &flag_reorder_functions, 1,
+    N_("Reorder functions to improve code placement") },
++  {"psp-agi", &flag_psp_agi, 1,
++   N_("Scheduler: address operands want one cycle (PSP SDK gcc)") },
++  {"rename-registers-keep", &flag_rename_registers_keep, 1,
++   N_("Register renaming prefers the original register on ties (PSP SDK gcc)") },
+   {"rename-registers", &flag_rename_registers, 1,
+    N_("Do the register renaming optimization pass") },
+   {"cprop-registers", &flag_cprop_registers, 1,
