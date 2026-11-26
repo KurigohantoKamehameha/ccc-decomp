@@ -29,6 +29,19 @@ def to_c(src):
     return src
 
 
+def void_callees(src):
+    """GCC schedules differently around a call whose callee returns void (v0 is not set): declare
+    every callee whose result is unused as void."""
+    out = src
+    for m in re.finditer(r'extern "C" (?:int|unsigned char|void\*|float) (func_[0-9A-F]{8}|\w+)\(([^)]*)\);', src):
+        f = m.group(1)
+        body = src[m.end():]
+        if re.search(r'(=|return|\(|,)\s*%s\(' % re.escape(f), body):
+            continue
+        out = out.replace(m.group(0), 'extern "C" void %s(%s);' % (f, m.group(2)))
+    return out
+
+
 def run_chunk(jobs, k):
     job = base64.b64encode(zlib.compress(json.dumps({'flags': FLAGSETS[0], 'jobs': jobs}).encode())).decode()
     env = dict(os.environ, WORK='/tmp/gccw%d' % k, GCC_DIR=os.environ.get('GCC_DIR', '/tmp/pspgcc'))
@@ -45,9 +58,9 @@ def main():
         for f, vs in runpy.run_path(b)['CANDS'].items():
             cands.setdefault(f, [])
             for v in vs:
-                v = to_c(v)
-                if v not in cands[f]:
-                    cands[f].append(v)
+                for w in (to_c(v), void_callees(to_c(v))):
+                    if w not in cands[f]:
+                        cands[f].append(w)
     done = {os.path.splitext(p)[0] for p in os.listdir(outdir)}
     addrs = lm.sym_addrs()
     jobs, labels = [], {}

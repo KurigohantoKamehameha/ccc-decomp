@@ -147,7 +147,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
                 ctx['calls'][v.callres]['ret'] = n
                 v.node = n
             else:
-                raise Fail('ptr arith')
+                raise Fail('ptr arith ' + v.expr[:60])
         return v.node
 
     def fexpr(node, off):
@@ -266,10 +266,10 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
             regs[a[0]] = Val(e)
             return
         if op in ('addu', 'subu', 'and', 'or', 'xor', 'nor', 'slt', 'sltu', 'sllv', 'srlv', 'srav'):
-            if op == 'or' and a[2] == 'zero':
+            if op in ('or', 'addu') and a[2] == 'zero':   # move (SNC: or, GCC: addu)
                 regs[a[0]] = get(st, a[1])
                 return
-            if op == 'or' and a[1] == 'zero':
+            if op in ('or', 'addu') and a[1] == 'zero':
                 regs[a[0]] = get(st, a[2])
                 return
             x, y = get(st, a[1]), get(st, a[2])
