@@ -53,7 +53,7 @@ for d, f in todo:
     os.system('cp %s %s/compile.sh' % (os.environ.get('PERM_COMPILE', '/tmp/gperm/compile.sh'), fd))
     open(os.path.join(fd, 'settings.toml'), 'w').write('func_name = "%s"\ncompiler_type = "gcc"\n' % f)
     # own process group, so the permuter's worker processes die with it at the time limit
-    proc = subprocess.Popen([sys.executable, os.path.join(perm, 'permuter.py'), fd, '--stop-on-zero', '-j', '2'],
+    proc = subprocess.Popen([sys.executable, os.path.join(perm, 'permuter.py'), fd, '--stop-on-zero', '-j', os.environ.get('PERM_J', '2')],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     try:
         proc.wait(timeout=secs)

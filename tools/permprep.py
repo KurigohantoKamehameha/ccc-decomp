@@ -33,7 +33,7 @@ src = open(srcfile).read()
 src = re.sub(r'/\*.*?\*/', '', src, flags=re.S)
 src = src.replace('extern "C" ', 'extern ')
 # plain C needs `struct X` spelled out: forward-typedef every struct so `X*` still works
-names = re.findall(r'\bstruct (\w+) \{', src)
+names = [n for n in re.findall(r'\bstruct (\w+) \{', src) if not re.search(r'typedef struct %s \{' % n, src)]
 src = ''.join('typedef struct %s %s;\n' % (n, n) for n in dict.fromkeys(names)) + src
 src = src.replace('bool ', 'int ').replace('true', '1').replace('false', '0')
 open(os.path.join(d, 'base.c'), 'w').write(src)
