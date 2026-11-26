@@ -368,3 +368,19 @@
   SNC's GCC-compatibility version, not the library compiler. The CRI tag (3.3) fits both. Test plan: small
   CRI functions (built 2012, SDK 6.6.0: probably 1.7.1 or newer) and libc/libgu functions on both
   compilers with -O2 / -Os / -G0 variants.
+
+## Session 25: CRI matches with Sony psp-gcc, in the workspace
+- The user supplied decomp.me's psp-gcc 1.3.1 and 1.7.1 packages (Linux i386 binaries; kept in
+  /tmp/pspgcc, never committed). 1.7.1 has only cc1/cc1plus, so tools/lmrun.py's gcc mode runs
+  cc1(plus) and assembles with 1.3.1's psp-as. Flags `gcc171 -O2 -G0` match CRI; every match so far
+  also matches with 1.3.1 (tools/gccverify.py), so the exact release is still open.
+- libc is NOT GCC: strlen/strcmp/rand use `or` moves, `ori` constants and a2/a3 temporaries, i.e. SNC
+  (SN's own libc). It can be matched with the local SNC setup like the game code.
+- tools/gccmatch.py (LM_REGION=cri): drafts from autogen/translate/translate2 compiled with cc1plus
+  (drafts are C++), exact word compare, matches saved to src/cri/*.cpp. tools/gccperm.py: statement
+  permutations / field types for near misses.
+- Generator changes for GCC (only with LM_REGION=cri): `j`/branches to alabels become local offsets,
+  backward `b` to a shared tail is followed, and a call may take fewer arguments than the registers
+  set before it (GCC hoists the arguments of cold error calls into delay slots); 64-bit getters and
+  copies (lw v0/v1 pairs) by pattern.
+- Result: 213 CRI functions matched in this session.

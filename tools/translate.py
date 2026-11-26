@@ -17,6 +17,13 @@ import sys
 sys.path.insert(0, 'tools')
 from target import lines_of  # noqa: E402
 
+# LM_REGION=cri drafts the CRI library (built with Sony psp-gcc) instead of the SNC game code.
+REGIONS = {'game': [(0x08804000, 0x0896E000), (0x0899EFF8, 0x089A67AC)], 'cri': [(0x0896E000, 0x08988000)]}
+
+
+def in_region(a):
+    return any(lo <= a < hi for lo, hi in REGIONS[os.environ.get('LM_REGION', 'game')])
+
 X = 'extern "C" '
 TXT = open('asm/0.s').read()
 FUNCS = [(n, int(sz, 16), int(a, 16)) for n, sz, a in re.findall(
@@ -354,7 +361,7 @@ def main():
     fails = {}
     maxi = int(sys.argv[2]) if len(sys.argv) > 2 else 32
     for n, sz, a in FUNCS:
-        if (0x0896E000 <= a < 0x0899EFF8 or a >= 0x089A67AC) or n in DONE or sz // 4 > maxi:
+        if not in_region(a) or n in DONE or sz // 4 > maxi:
             continue
         ls = [re.sub(r'\s+', ' ', l.split(' /*')[0]).strip().replace('$', '') for l in lines_of(n)]
         if any(re.match(r'(b|beq|bne|beqz|bnez|bgez|bgtz|blez|bltz|bc1t|bc1f|beql|bnel|beqzl|bnezl|jal|jalr|j)\b', l) for l in ls):
