@@ -1,0 +1,3 @@
+/* 0x0898005C — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
+struct S { char p[8]; int st; char q[77]; signed char fl; }; int func_089801F4(struct S*); int func_08980318(struct S*); int func_08980548(struct S*); int func_0898059C(struct S*); int func_089805F0(struct S*); void func_08980160(struct S*);
+void func_0898005C(struct S* s){ if (s->fl) func_08980160(s); if (s->st == 1 && func_089801F4(s) == 0) goto done; if (s->st == 2 && func_08980318(s) == 0) goto done; if (s->st == 3 && func_08980548(s) == 0) goto done; if (s->st == 4 && func_0898059C(s) == 0) goto done; if (s->st == 5) func_089805F0(s); done: if (s->fl) func_08980160(s); }
