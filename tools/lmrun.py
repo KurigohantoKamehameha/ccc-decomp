@@ -40,6 +40,26 @@ GCCS = {'gcc131': '1.3.1/lib/gcc-lib/psp/3.3.3+allegrex-2.2.1-psp-1.3.1/cc1',
         'gcc33': os.environ.get('GCC33_CC1', '/tmp/g33/build/gcc/cc1')}
 
 
+REGN = ['zero', 'at', 'v0', 'v1', 'a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3', 't4', 't5', 't6', 't7',
+        's0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 't8', 't9', 'k0', 'k1', 'gp', 'sp', 'fp', 'ra']
+
+
+def fix_lwlr(s):
+    """psp-as 1.3.1 refuses lwl/lwr/swl/swr for allegrex, though the CPU has them (Sony's libgu
+    uses them in inline asm): encode those lines as .word."""
+    ops = {'lwl': 0x22, 'lwr': 0x26, 'swl': 0x2A, 'swr': 0x2E}
+    def reg(r):
+        r = r.strip().lstrip('$')
+        return int(r) if r.isdigit() else REGN.index(r)
+    def enc(m):
+        off = int(m.group(3), 0)
+        return '\t.word\t0x%08X' % ((ops[m.group(1)] << 26) | (reg(m.group(4)) << 21) | (reg(m.group(2)) << 16) | (off & 0xffff))
+    t = open(s).read()
+    t2 = re.sub(r'^\s*(lwl|lwr|swl|swr)\s+(\$\w+)\s*,\s*(-?\w+)\s*\((\$\w+)\)', enc, t, flags=re.M)
+    if t2 != t:
+        open(s, 'w').write(t2)
+
+
 def compile_gcc(src, flags, tag):
     """flags = 'gcc131 -O2 -G0 ...': Sony psp-gcc cc1 -> psp-as (from the 1.3.1 package)."""
     ver, rest = (flags.split(None, 1) + [''])[:2]
@@ -67,6 +87,7 @@ def compile_gcc(src, flags, tag):
                        capture_output=True, text=True, timeout=60)
     if p.returncode != 0 or not os.path.exists(s):
         return None, (p.stdout + p.stderr)[-600:]
+    fix_lwlr(s)
     q = subprocess.run([os.path.join(GCC_DIR, '1.3.1/bin/psp-as'), s, '-o', o],
                        capture_output=True, text=True, timeout=60)
     if not os.path.exists(o):
