@@ -22,7 +22,7 @@ for cc in os.environ.get('VERIFY_CCS', 'gcc171 gcc131 gcc33').split():
     jobs = []
     for p in files:
         head = open(p).readline()
-        if ('tools/gcc33' in head) != (cc == 'gcc33'):
+        if not os.environ.get('ALL') and ('tools/gcc33' in head) != (cc == 'gcc33'):
             continue
         f = os.path.splitext(os.path.basename(p))[0]
         src = open(p).read().split('*/\n', 1)[1]

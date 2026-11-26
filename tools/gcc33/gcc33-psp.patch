@@ -83,7 +83,7 @@ index 44024f2..a19890b 100644
 +  return (m & (m + 1)) == 0;
 +}
 diff --git a/gcc/config/mips/mips.h b/gcc/config/mips/mips.h
-index 0de8bbf..2afcd69 100644
+index 0de8bbf..5b0cb0f 100644
 --- a/gcc/config/mips/mips.h
 +++ b/gcc/config/mips/mips.h
 @@ -811,7 +811,10 @@ extern void		sbss_section PARAMS ((void));
@@ -137,6 +137,21 @@ index 0de8bbf..2afcd69 100644
      }									\
  									\
    case DIV:								\
+@@ -3759,10 +3764,13 @@ typedef struct mips_args {
+    1 is the default; other values are interpreted relative to that.  */
+ 
+ /* ??? Fix this to be right for the R8000.  */
++#ifndef PSP_BRANCH_COST
++#define PSP_BRANCH_COST 2
++#endif
+ #define BRANCH_COST							\
+   ((! TARGET_MIPS16							\
+     && (TUNE_MIPS4000 || TUNE_MIPS6000))	\
+-   ? 2 : 1)
++   ? PSP_BRANCH_COST : 1)
+ 
+ /* If defined, modifies the length assigned to instruction INSN as a
+    function of the context in which it is used.  LENGTH is an lvalue
 diff --git a/gcc/config/mips/mips.md b/gcc/config/mips/mips.md
 index f90722e..ab132ff 100644
 --- a/gcc/config/mips/mips.md
@@ -659,6 +674,19 @@ index f90722e..ab132ff 100644
    /* If the field does not start on a byte boundary, then fail.  */
    if (INTVAL (operands[2]) % 8 != 0)
      FAIL;
+diff --git a/gcc/expmed.c b/gcc/expmed.c
+index 2274bda..6b84c2e 100644
+--- a/gcc/expmed.c
++++ b/gcc/expmed.c
+@@ -3298,7 +3298,7 @@ expand_divmod (rem_flag, code, mode, op0, op1, target, unsignedp)
+ 		else if (EXACT_POWER_OF_2_OR_ZERO_P (abs_d))
+ 		  {
+ 		    lgup = floor_log2 (abs_d);
+-		    if (BRANCH_COST < 1 || (abs_d != 2 && BRANCH_COST < 3))
++		    if (0 && (BRANCH_COST < 1 || (abs_d != 2 && BRANCH_COST < 3)))
+ 		      {
+ 			rtx label = gen_label_rtx ();
+ 			rtx t1;
 diff --git a/include/obstack.h b/include/obstack.h
 index d86d9f2..db90fa0 100644
 --- a/include/obstack.h
