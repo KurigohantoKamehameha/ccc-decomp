@@ -16,7 +16,7 @@ builds 1-23) is in this repository's git log and in `docs/NOTES.md`.
 
 ```
 Game code  █░░░░░░░░░░░░░░░░░░░   6.06%   1988 / 5781 functions   91,708 / 1,513,252 bytes
-Libraries  ████░░░░░░░░░░░░░░░░  18.07%   497 / 1063 functions   36,016 / 199,260 bytes
+Libraries  ████░░░░░░░░░░░░░░░░  21.45%   567 / 1063 functions   42,744 / 199,260 bytes
 ```
 <!-- progress:end -->
 
