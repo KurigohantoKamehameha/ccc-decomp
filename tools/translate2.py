@@ -502,10 +502,32 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                 written.add(dst)
         if calls:
             written |= {'v0', 'v1', 'a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9'}
+        # registers written in the loop and read after it (before being rewritten) are loop outputs
+        live_after = set()
+        killed = set()
+        for l in ls[e + 2:]:
+            op_, _, rest_ = l.partition(' ')
+            args_ = [x.strip() for x in rest_.split(',')] if rest_ else []
+            dst_ = args_[0] if args_ and op_ not in ST and op_ not in BR and op_ not in ('jal', 'jalr', 'jr', 'nop', 'j') else None
+            srcs_ = ', '.join(args_[1:]) if dst_ else rest_
+            for r in set(re.findall(r'\b(?:[vatsk][0-9]|fp)\b', srcs_)) - killed:
+                live_after.add(r)
+            if dst_:
+                killed.add(dst_)
+            if l == 'jr ra':
+                break
+        outs_ = (written & live_after) - read_first - ({'v0', 'v1', 'a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9'} if calls else set())
         out = []
         st = cp(st)
         lvs = []
-        for r in sorted(written & read_first):
+        for r in sorted(written & read_first) + sorted(outs_):
+            if r not in read_first and r not in st['regs']:
+                name = 'lv%d' % ctx.get('nlv', 0)
+                ctx['nlv'] = ctx.get('nlv', 0) + 1
+                v = Val(name, 'int')
+                out.append(('LVDECL0', name, v))
+                lvs.append((r, name, v))
+                continue
             init = get(st, r)
             name = 'lv%d' % ctx['nlv'] if 'nlv' in ctx else 'lv0'
             ctx['nlv'] = ctx.get('nlv', 0) + 1
@@ -520,6 +542,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
             body, st_end = walk(h, st, depth + 1, end=e)
         finally:
             ctx['loopstack'].pop()
+            ctx['inloop'].discard(h)   # other paths reaching this loop must see it again
         op, _, rest = ls[e].partition(' ')
         a = [x.strip() for x in rest.split(',')]
         likely = op in ('beql', 'bnel', 'beqzl', 'bnezl', 'bltzl', 'bgezl', 'blezl', 'bgtzl', 'bc1fl', 'bc1tl')
@@ -873,6 +896,8 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
                 o.append('%s %s = %s;' % (lvtype(it[2]), it[1], cast_to(it[2], it[3])))
             elif it[0] == 'LVSET':
                 o.append('%s = %s;' % (it[1], cast_to(it[2], it[3])))
+            elif it[0] == 'LVDECL0':
+                o.append('%s %s;' % (lvtype(it[2]), it[1]))
             elif it[0] == 'LOOP':
                 o.append('do { %s } while %s;' % (emit(it[2]), it[1]))
             elif it[0] == 'WLOOP':
@@ -915,7 +940,7 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
                 elif b_:
                     o.append('if (!%s) { %s }' % (it[1], b_))
                 return ' '.join(o)
-            elif it[0] in ('IFN', 'IFE', 'LOOP', 'WLOOP', 'LVDECL', 'LVSET'):
+            elif it[0] in ('IFN', 'IFE', 'LOOP', 'WLOOP', 'LVDECL', 'LVSET', 'LVDECL0'):
                 raise Fail('rv structured')
             elif it[0] == 'RET':
                 e = retval(it)

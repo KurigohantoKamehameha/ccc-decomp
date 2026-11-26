@@ -345,3 +345,5 @@ sceSasRevVON = 0x0899ED90; // type:func
 sceSasRevEVOL = 0x0899EE24; // type:func
 sceSasRevType = 0x0899EEB8; // type:func
 sceSasRevParam = 0x0899EF3C; // type:func
+__divdi3 = 0x08993400; // type:func
+__udivdi3 = 0x089939D4; // type:func
