@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Run decomp-permuter on CRI near misses with Sony psp-gcc, in the workspace.
+
+usage: gccperm_run.py BEST.json MAXDIFF SECONDS [PERMUTER_DIR]
+For every function in BEST.json (from gccmatch.py) whose best draft is within MAXDIFF
+instructions: tools/permprep.py prepares base.c/target.s, target.s is assembled with psp-as,
+and the permuter runs for SECONDS. A score-0 output is re-checked with gccmatch.py and saved
+to src/cri. Needs /tmp/gperm/compile.sh (cc1 -O2 -G0 + psp-as).
+"""
+import glob
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+best = json.load(open(sys.argv[1]))
+maxd, secs = int(sys.argv[2]), int(sys.argv[3])
+perm = sys.argv[4] if len(sys.argv) > 4 else '/tmp/decomp-permuter'
+G = '/tmp/pspgcc'
+work = '/tmp/gperm/w'
+os.makedirs(work, exist_ok=True)
+todo = sorted((d, f) for f, (d, s) in best.items() if d <= maxd and not glob.glob('src/cri/%s.*' % f))
+print(len(todo), 'functions')
+for d, f in todo:
+    src = best[f][1]
+    tmp = tempfile.NamedTemporaryFile('w', suffix='.cpp', delete=False)
+    tmp.write(src)
+    tmp.close()
+    out = subprocess.run([sys.executable, 'tools/permprep.py', f, tmp.name, work], capture_output=True, text=True)
+    fd = os.path.join(work, f)
+    if not os.path.isdir(fd):
+        print(f, 'prep failed', out.stderr[-200:])
+        continue
+    subprocess.run([G + '/1.3.1/bin/psp-as', os.path.join(fd, 'target.s'), '-o', os.path.join(fd, 'target.o')])
+    os.system('cp /tmp/gperm/compile.sh %s/compile.sh' % fd)
+    open(os.path.join(fd, 'settings.toml'), 'w').write('func_name = "%s"\ncompiler_type = "gcc"\n' % f)
+    try:
+        r = subprocess.run([sys.executable, os.path.join(perm, 'permuter.py'), fd, '--stop-on-zero', '-j', '2'],
+                           capture_output=True, text=True, timeout=secs)
+        log = r.stdout
+    except subprocess.TimeoutExpired as e:
+        log = (e.stdout or b'').decode() if isinstance(e.stdout, bytes) else (e.stdout or '')
+    zero = sorted(glob.glob(os.path.join(fd, 'output-0-*/source.c')))
+    print(f, 'start diff', d, '->', 'ZERO' if zero else 'no', flush=True)
+    if zero:
+        s = open(zero[0]).read()
+        # plain C: gccmatch compiles sources without extern "C" with cc1
+        bf = '/tmp/gperm/b_%s.py' % f
+        open(bf, 'w').write('CANDS = %r\n' % {f: [s]})
+        subprocess.run([sys.executable, 'tools/gccmatch.py', 'src/cri', bf], env=dict(os.environ, LM_REGION='cri', GCC_FLAGSETS='gcc171 -O2 -G0'))
