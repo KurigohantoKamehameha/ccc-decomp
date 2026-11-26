@@ -1,0 +1,21 @@
+X = 'extern "C" '
+CANDS = {
+ 'func_088E7018': [X+'char D_08B68AD8[];\n'+X+'void func_089A4F5C(void);\n'+X+'void func_08988594(void*, int, int, void (*)(void));\n'+X+'void func_088E7018(void){ func_08988594(D_08B68AD8, 0x100, 0x10, func_089A4F5C); }'],
+ 'func_088E764C': [X+'int D_08A2978C;\n'+X+'void func_088E764C(void){ D_08A2978C = 2; }'],
+ 'func_088E765C': [X+'int D_08A2978C;\n'+X+'void func_088E765C(void){ D_08A2978C = 3; }'],
+ 'func_088E7BC4': [X+'void func_088E7BC4(char* d, const char* s, int n){ int i; for (i = 0; i < n; i++) *d++ = *s++; }'],
+ 'func_088E7BF8': [X+'int D_08B69AE0[];\n'+X+'void func_088E7BF8(int i, int v){ D_08B69AE0[i] = v; }'],
+ 'func_088E7C10': [X+'int D_08B69AE0[];\n'+X+'int func_088E7C10(int i){ return D_08B69AE0[i]; }'],
+ 'func_088E8AD8': ['struct CB { int a, b; void (*fn)(void); };\n'+X+'int func_088E8AD8(CB* c){ c->fn(); return 1; }'],
+ 'func_088E8B8C': ['struct CB { int a, b; int v; };\n'+X+'int D_08B69B20;\n'+X+'int func_088E8B8C(CB* c){ D_08B69B20 = c->v; return 1; }'],
+ 'func_088EDDBC': [X+'void* D_08A29808;\n'+X+'void* func_088EDDBC(void){ return D_08A29808; }'],
+ 'func_088EDDC8': [X+'void* D_08A29808;\n'+X+'const char D_089BE420[];\n'+X+'void* func_088E3518(unsigned int, const char*, int);\n'+X+'void func_088EDDC8(void){ D_08A29808 = func_088E3518(0x10000, D_089BE420, 0x29); }'],
+ 'func_088EDDF8': [X+'unsigned int D_08A2980C;\n'+X+'void func_088EDDF8(unsigned int m){ D_08A2980C |= m; }'],
+ 'func_088EDE0C': [X+'unsigned int D_08A2980C;\n'+X+'void func_088EDE0C(unsigned int m){ D_08A2980C &= ~m; }'],
+ 'func_088EE3DC': [X+'void func_088EE3DC(void){}'],
+ 'func_088EE3E4': [X+'void sceGuTexFilter(int, int);\n'+X+'void func_088EE3E4(void){ sceGuTexFilter(1, 1); }'],
+ 'func_088EE404': [X+'void sceGuTexFilter(int, int);\n'+X+'void func_088EE404(void){ sceGuTexFilter(0, 0); }'],
+ 'func_088EE424': [X+'int D_08A2978C;\n'+X+'void func_088EE424(void){ D_08A2978C = 1; }'],
+ 'func_088EE434': [X+'int D_08A2978C;\n'+X+'void func_088EE434(void){ D_08A2978C = -1; }'],
+ 'func_088EE86C': ['struct R { int a, b; int x0, y0, x1, y1; };\n'+X+'void sceGuScissor(int, int, int, int);\n'+X+'int func_088EE86C(R* r){ sceGuScissor(r->x0, r->y0, r->x1 - r->x0, r->y1 - r->y0); return 1; }'],
+}
