@@ -22,7 +22,7 @@ perm = sys.argv[4] if len(sys.argv) > 4 else '/tmp/decomp-permuter'
 G = '/tmp/pspgcc'
 work = '/tmp/gperm/w'
 os.makedirs(work, exist_ok=True)
-TRIED = '/tmp/gperm/tried.txt'
+TRIED = os.environ.get('PERM_TRIED', '/tmp/gperm/tried.txt')
 tried = set(open(TRIED).read().split()) if os.path.exists(TRIED) else set()
 todo = sorted((d, f) for f, (d, s) in best.items() if d <= maxd and f not in tried and not glob.glob('src/cri/%s.*' % f))
 print(len(todo), 'functions')
@@ -44,7 +44,7 @@ for d, f in todo:
         ts = re.sub(r'\$%s\b' % n, '$%d' % i, ts)
     open(os.path.join(fd, 'target.s'), 'w').write(ts)
     subprocess.run([G + '/1.3.1/bin/psp-as', os.path.join(fd, 'target.s'), '-o', os.path.join(fd, 'target.o')])
-    os.system('cp /tmp/gperm/compile.sh %s/compile.sh' % fd)
+    os.system('cp %s %s/compile.sh' % (os.environ.get('PERM_COMPILE', '/tmp/gperm/compile.sh'), fd))
     open(os.path.join(fd, 'settings.toml'), 'w').write('func_name = "%s"\ncompiler_type = "gcc"\n' % f)
     # own process group, so the permuter's worker processes die with it at the time limit
     proc = subprocess.Popen([sys.executable, os.path.join(perm, 'permuter.py'), fd, '--stop-on-zero', '-j', '2'],
@@ -62,4 +62,4 @@ for d, f in todo:
         # plain C: gccmatch compiles sources without extern "C" with cc1
         bf = '/tmp/gperm/b_%s.py' % f
         open(bf, 'w').write('CANDS = %r\n' % {f: [s]})
-        subprocess.run([sys.executable, 'tools/gccmatch.py', 'src/cri', bf], env=dict(os.environ, LM_REGION='cri', GCC_FLAGSETS='gcc171 -O2 -G0'))
+        subprocess.run([sys.executable, 'tools/gccmatch.py', 'src/cri', bf], env=dict(os.environ, LM_REGION='cri', GCC_FLAGSETS=os.environ.get('GCC_FLAGSETS', 'gcc171 -O2 -G0')))
