@@ -404,3 +404,10 @@
   expanders are the unaligned-access ones), and __builtin_allegrex_ins generates wrong code
   (ins on the wrong register, no copy). CRI's `addu v0,a0; ins v0,zero,0,5` is the correct form:
   evidence for a later Sony release with that fixed, and that CRI's source uses the builtins.
+- GCC 3.3.3 calibration (tools/gcc33): Sony's cc1 prints its scheduler decisions with
+  -dR -fsched-verbose=4, which gave the Allegrex timing model directly: units memory / imuldiv /
+  faddmul; load 3, store 3 (busy 3), mtc1/mfc1 3, mult 5, div 36, float add/mul/convert 4,
+  float div/sqrt 30 (busy 28). Plus: 16-byte stack alignment, multiply cost 5 (same multiply vs
+  shift-add choices for all constants 2..399), integer movz/movn, seb/seh, min/max, and a
+  single-float EABI va_list. Result: identical to Sony 1.7.1 on 383/384 matched CRI functions (the
+  last is a C++-to-C conversion artefact of the test) and on 1,457/1,460 random drafts.
