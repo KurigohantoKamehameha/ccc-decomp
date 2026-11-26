@@ -9,6 +9,7 @@ to src/cri. Needs /tmp/gperm/compile.sh (cc1 -O2 -G0 + psp-as).
 """
 import glob
 import json
+import re
 import os
 import subprocess
 import sys
@@ -32,6 +33,13 @@ for d, f in todo:
     if not os.path.isdir(fd):
         print(f, 'prep failed', out.stderr[-200:])
         continue
+    # this psp-as only knows numeric register names
+    names = ['zero', 'at', 'v0', 'v1', 'a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3', 't4', 't5', 't6', 't7',
+             's0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 't8', 't9', 'k0', 'k1', 'gp', 'sp', 'fp', 'ra']
+    ts = open(os.path.join(fd, 'target.s')).read()
+    for i, n in enumerate(names):
+        ts = re.sub(r'\$%s\b' % n, '$%d' % i, ts)
+    open(os.path.join(fd, 'target.s'), 'w').write(ts)
     subprocess.run([G + '/1.3.1/bin/psp-as', os.path.join(fd, 'target.s'), '-o', os.path.join(fd, 'target.o')])
     os.system('cp /tmp/gperm/compile.sh %s/compile.sh' % fd)
     open(os.path.join(fd, 'settings.toml'), 'w').write('func_name = "%s"\ncompiler_type = "gcc"\n' % f)
