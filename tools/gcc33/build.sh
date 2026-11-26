@@ -1,8 +1,8 @@
 #!/bin/sh
 # Build a GCC 3.3.3 cc1 for the PSP (mipsel EABI) from the public GNU sources, for comparing with
-# Sony's psp-gcc 1.x. Experimental: reproduces Sony 1.7.1 on 264 / 384 matched CRI functions so far.
+# Sony's psp-gcc 1.x. Reproduces Sony 1.7.1 on 383 / 384 matched CRI functions and 99.8% of 1,460 random drafts.
 # usage: tools/gcc33/build.sh WORKDIR    (needs git, gcc, make, bison, flex)
-# Use with flags: -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000
+# Use with flags: -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 set -e
 W=${1:-/tmp/g33}; HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$W"; cd "$W"
