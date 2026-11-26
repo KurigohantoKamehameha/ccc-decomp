@@ -30,7 +30,7 @@ for cc in os.environ.get('VERIFY_CCS', 'gcc171 gcc131 gcc33').split():
         ws, vram, names = lm.func_words(f)
         names.update(re.findall(r'\b[A-Za-z_]\w*\b', src))
         jobs.append({'f': f, 'words': ws, 'vram': vram, 'srcs': ['//FLAGS:%s %s %s\n%s' % (cc, opts, os.environ.get('EXTRA_' + cc, ''), src)],
-                     'addrs': {n: addrs[n] for n in names if n in addrs}})
+                     'addrs': {n: addrs.get(n, int(n[2:], 16) if re.match(r'D_[0-9A-F]{8}$', n) else None) for n in names if n in addrs or re.match(r'D_[0-9A-F]{8}$', n)}})
     job = base64.b64encode(zlib.compress(json.dumps({'flags': cc, 'jobs': jobs}).encode())).decode()
     env = dict(os.environ, WORK='/tmp/gccv', GCC_DIR=os.environ.get('GCC_DIR', '/tmp/pspgcc'))
     out = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'lmrun.py')], input=job,
