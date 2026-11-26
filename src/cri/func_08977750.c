@@ -1,0 +1,3 @@
+/* 0x08977750 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fno-strict-aliasing. */
+struct G { int f0, f4, f8, fC; }; extern struct G* D_08AF1440; struct P { int f0; short h4, h6; int f8; int fC; }; struct P* func_08984DC8(int, int); int func_0897AA30(int*); void func_08984F9C(int, struct P*);
+struct P* func_08977750(void){ int id = 0; struct P* p = func_08984DC8(D_08AF1440->fC, 0); if (p == 0) return 0; if (func_0897AA30(&id) != 0) { func_08984F9C(D_08AF1440->fC, p); return 0; } p->f0 = 0; p->h4 = 0; p->h6 = 0; p->f8 = 0; p->fC = id; return p; }
