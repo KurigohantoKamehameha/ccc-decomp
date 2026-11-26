@@ -108,7 +108,7 @@ def main():
             miss.append(line)
             mv = re.match(r'v(\d+) (\d+):', res)
             if mv:
-                best[f] = (int(mv.group(2)), labels[f][int(mv.group(1))][1])
+                best[f] = (int(mv.group(2)), labels[f][int(mv.group(1))][1], labels[f][int(mv.group(1))][0])
             continue
         fl, src = labels[f][int(m.group(1))]
         a = lm.func_words(f)[1]

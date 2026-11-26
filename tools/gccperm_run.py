@@ -28,6 +28,11 @@ todo = sorted((d, f) for f, (d, s) in best.items() if d <= maxd and f not in tri
 print(len(todo), 'functions')
 for d, f in todo:
     src = best[f][1]
+    # flags of the best draft (gccmatch.py records them): extra options beyond the base set
+    if len(best[f]) > 2 and best[f][2].startswith('gcc33'):
+        base = os.environ.get('PERM_BASE', '').split()
+        os.environ['PERM_EXTRA'] = ' '.join(o for o in best[f][2].split()[1:] if o not in base)
+        os.environ['GCC_FLAGSETS'] = best[f][2]
     tmp = tempfile.NamedTemporaryFile('w', suffix='.cpp', delete=False)
     tmp.write(src)
     tmp.close()
