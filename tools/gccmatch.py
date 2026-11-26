@@ -42,6 +42,19 @@ def void_callees(src):
     return out
 
 
+def sorted_stores(src):
+    """GCC moves stores around; the source usually writes fields in declaration (offset) order.
+    Sort each run of `x->fNN = ...;` statements on the same base by offset."""
+    def fix(m):
+        stmts = re.findall(r'\s*\w+->f([0-9A-F]+) = [^;{}]*;', m.group(0))
+        parts = re.findall(r'\s*\w+->f[0-9A-F]+ = [^;{}]*;', m.group(0))
+        if len(parts) < 2 or len({re.match(r'\s*(\w+)->', s).group(1) for s in parts}) != 1:
+            return m.group(0)
+        order = sorted(range(len(parts)), key=lambda i: int(stmts[i], 16))
+        return ''.join(' ' + parts[i].strip() for i in order)
+    return re.sub(r'(?:\s*\w+->f[0-9A-F]+ = [^;{}]*;){2,}', fix, src)
+
+
 def run_chunk(jobs, k):
     job = base64.b64encode(zlib.compress(json.dumps({'flags': FLAGSETS[0], 'jobs': jobs}).encode())).decode()
     env = dict(os.environ, WORK='/tmp/gccw%d' % k, GCC_DIR=os.environ.get('GCC_DIR', '/tmp/pspgcc'))
@@ -58,7 +71,7 @@ def main():
         for f, vs in runpy.run_path(b)['CANDS'].items():
             cands.setdefault(f, [])
             for v in vs:
-                for w in (to_c(v), void_callees(to_c(v))):
+                for w in (to_c(v), void_callees(to_c(v)), sorted_stores(to_c(v)), sorted_stores(void_callees(to_c(v)))):
                     if w not in cands[f]:
                         cands[f].append(w)
     done = {os.path.splitext(p)[0] for p in os.listdir(outdir)}
