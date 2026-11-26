@@ -341,3 +341,18 @@
 - ccc-tl/translation-tools is a useful reference: native/extra/*.cpp (EN patch code), hook.h
   (Text_Draw / Text_DrawFormatted prototypes), CccAsmPatcher.kt (commented patch points in the
   text engine), file-format readers (pak, cmp, txb, gim, gmo, mob2d) and the .dat script decoder.
+- Library naming pass 2: 35 libc names (newlib-style: _impure_ptr at D_08A2BCA4, reent-based
+  _malloc_r/_realloc_r/_free_r, vfprintf dispatching to _vfprintf_r or _vfiprintf_r, rand with
+  the 1103515245/12345 LCG, strcasecmp via _ctype_ at D_08A265E0, plus non-standard itoa/strrev),
+  26 CRI names inferred from their error messages (criFsBinder_*, criFsIo_*, criFsLoader_*,
+  criFsStdio_*, criFsWriter_*, criCheap_*, criCs_*, criThread_*) and 16 libsas wrappers named after
+  the __sceSas* imports they call.
+  Deferred until they can be re-verified with SNC: abs (0x0898C678), sprintf (0x0898C56C),
+  memset (0x0898D2BC), strstr (0x0898D68C). Matched sources call them, and SNC may treat the
+  standard names as builtins.
+- 0x0899EFF8-0x089A67AC is game code, not library: no Allegrex-only instructions, branch-likely
+  everywhere, IePSPMemory.h asserts. These are SNC's template / inline instances (list clears,
+  etc.) placed after the libraries. 374 functions, 30,644 bytes; progress.py and the generators
+  now count them as game code.
+- Sony's own psp-gcc (the one in the official SDK) is not publicly released; it is only in leaked
+  SDK dumps, which this project does not use. The libraries stay as asm in the matching build.
