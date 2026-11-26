@@ -1,0 +1,3 @@
+/* 0x089711C8 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
+struct T { char p[0x1C]; int f1C; }; struct S { char p[0x14]; int f14; char q[8]; int f20; char r[0x1E0-0x24]; int f1E0; char t[0xC]; struct T* f1F0; }; int func_08975F3C(int*); void func_08978794(int, int*, int*); int func_089789F0(int, int, long long*);
+int func_089711C8(struct S* s){ struct T* t = s->f1F0; int v = s->f14; if (v == 0) { int ab[2]; long long c; int x; ab[1] = 0; x = func_08975F3C(&s->f20); func_08978794(s->f1E0, &ab[0], &ab[1]); if (ab[1] == 0 || x == 0) return 0; func_089789F0(ab[1], x, &c); v = (int)c; } return v == t->f1C; }
