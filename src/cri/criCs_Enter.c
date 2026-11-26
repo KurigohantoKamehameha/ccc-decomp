@@ -1,0 +1,3 @@
+/* 0x08984778 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
+extern char D_08A24E6C[1], D_08A24E98[1], D_08A24EC4[1]; struct CS { int owner; int count; int mtx[8]; }; int sceKernelGetThreadId(void); int sceKernelLockLwMutexCB(void*, int, void*); int sceKernelUnlockLwMutex(void*, int); void func_089848EC(int, const char*);
+void criCs_Enter(struct CS* cs){ int tid = sceKernelGetThreadId(); if (tid != cs->owner) { if (sceKernelLockLwMutexCB(cs->mtx, 1, 0) != 0) { func_089848EC(0, D_08A24E6C); return; } cs->owner = tid; } cs->count++; }
