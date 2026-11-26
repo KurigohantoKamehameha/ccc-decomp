@@ -98,8 +98,8 @@ class Ctx(dict):
     pass
 
 
-def run(name, ls, nargs_choice, structured=False, swap=False):
-    ctx = Ctx(swap=swap, structured=structured, gptr={}, nid=0, params={}, fparams={}, gnodes={}, globals={}, calls={}, temps=[], callidx=0, rettypes=set())
+def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
+    ctx = Ctx(wl=wl, locals={}, swap=swap, structured=structured, gptr={}, nid=0, params={}, fparams={}, gnodes={}, globals={}, calls={}, temps=[], callidx=0, rettypes=set())
 
     def new_state():
         return {'regs': {}, 'set': set(), 'cmp': None}
@@ -142,6 +142,8 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
                 if v.gload not in ctx['gptr']:
                     ctx['gptr'][v.gload] = Node(ctx, v.gload, 'gptr')
                 v.node = ctx['gptr'][v.gload]
+            elif getattr(v, 'lvinit', None) is not None:
+                v.node = as_node(v.lvinit)
             elif v.callres is not None:
                 n = Node(ctx, v.expr, 'ret')
                 ctx['calls'][v.callres]['ret'] = n
@@ -150,7 +152,9 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
                 raise Fail('ptr arith ' + v.expr[:60])
         return v.node
 
-    def fexpr(node, off):
+    def fexpr(node, off, base=None):
+        if base is not None and getattr(base, 'lvinit', None) is not None:
+            return '%s->f%X' % (base.expr, off)
         if node.kind == 'global':
             return '%s.f%X' % (node.sym, off)
         return '%s->f%X' % (node.expr, off)
@@ -163,11 +167,26 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
             return
         if op == 'addiu' and a[0] == 'sp':
             return
-        if op in ('sw', 'swc1', 'lw', 'lwc1') and a[1].endswith('(sp)'):
+        if op in ('sw', 'swc1', 'lw', 'lwc1', 'sh', 'sb', 'lh', 'lhu', 'lb', 'lbu') and a[1].endswith('(sp)'):
             r = a[0]
             if r == 'ra' or r in SAVED:
                 return
-            raise Fail('stack local')
+            # a stack local: lNN at sp+NN
+            k = num(a[1][:-4])
+            ty = LT.get(op) or ST.get(op)
+            if ctx['locals'].get(k, ty) != ty and {ctx['locals'][k], ty} not in ({'unsigned char', 'signed char'}, {'short', 'unsigned short'}):
+                raise Fail('stack clash')
+            ctx['locals'].setdefault(k, ty)
+            if op in LT:
+                regs[r] = Val('l%X' % k, LT[op])
+            else:
+                out.append('l%X = %s;' % (k, get(st, r).expr))
+            return
+        if (op == 'addiu' and a[1] == 'sp' and a[0] != 'sp') or (op in ('addu', 'or') and sorted(a[1:]) == ['sp', 'zero']):
+            k = num(a[2]) if op == 'addiu' else 0
+            ctx['locals'].setdefault(k, 'int')
+            regs[a[0]] = Val('(&l%X)' % k, 'ptr')
+            return
         m = re.fullmatch(r'(-?0x[0-9A-F]+|\d+|%lo\((\w+)\))\((\w+)\)', a[1]) if len(a) == 2 else None
         if op in LT or op in ST:
             if not m:
@@ -186,7 +205,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
                 if old is not None and old != ('arr', ty):
                     raise Fail('clash')
                 node.fields[off] = ('arr', ty)
-                fe = '%s[%s]' % (fexpr(node, off), ie)
+                fe = '%s[%s]' % (fexpr(node, off, b), ie)
                 if op in LT:
                     regs[a[0]] = Val(fe, LT[op])
                 else:
@@ -209,7 +228,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
                         raise Fail('clash')
                 if old is None:
                     node.fields[off] = ty
-                fe = fexpr(node, off)
+                fe = fexpr(node, off, base)
                 fnode, foff = node, off
             if op in LT:
                 v = Val(fe, LT[op])
@@ -365,6 +384,8 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
         m = cp(a)
         m['regs'] = {r: v for r, v in a['regs'].items() if r in b['regs'] and b['regs'][r].expr == v.expr}
         m['clobbered'] = a.get('clobbered', set()) | b.get('clobbered', set())
+        # a register that differs between the two paths has no single value: never read it as a param
+        m['clobbered'] |= {r for r in set(a['regs']) | set(b['regs']) if r not in m['regs']}
         return m
 
     def cond_of(st, op, a, base):
@@ -379,6 +400,76 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
         return {'beqz': '(%s == 0)', 'bnez': '(%s != 0)', 'bltz': '(%s < 0)', 'bgez': '(%s >= 0)',
                 'blez': '(%s <= 0)', 'bgtz': '(%s > 0)'}[base] % x.expr
 
+    def loop_end(h):
+        """Index of the last conditional branch back to h (a do-while loop), or None."""
+        e = None
+        for i in range(h + 1, len(ls) - 1):
+            op, _, rest = ls[i].partition(' ')
+            if op in BR and op != 'b' and rest and re.fullmatch(r'-?[0-9a-f]+', rest.split(',')[-1].strip()):
+                if int(rest.split(',')[-1].strip(), 16) // 4 == h:
+                    e = i
+        return e
+
+    def do_loop(h, e, st, depth, top=False):
+        """do { body } while (cond): registers carried around the loop become variables lvN."""
+        body_ls = ls[h:e + 2]
+        written, read_first = set(), set()
+        calls = False
+        for l in body_ls:
+            op, _, rest = l.partition(' ')
+            args = [x.strip() for x in rest.split(',')] if rest else []
+            if op in ('jal', 'jalr'):
+                calls = True
+            dst = None
+            if args and op not in ST and op not in BR and op not in ('jal', 'jalr', 'jr', 'nop', 'j', 'sw', 'sh', 'sb', 'swc1', 'mtc1'):
+                dst = args[0]
+            if op == 'mtc1':
+                dst = args[1]
+            srcs = ', '.join(args[1:]) if dst is not None and dst == (args[0] if args else None) else ', '.join(a_ for a_ in args if a_ != dst)
+            regs_in = set(re.findall(r'\b(?:[vatsk][0-9]|fp|f\d+)\b', srcs))
+            for r in regs_in:
+                if r not in written:
+                    read_first.add(r)
+            if dst:
+                written.add(dst)
+        if calls:
+            written |= {'v0', 'v1', 'a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9'}
+        out = []
+        st = cp(st)
+        lvs = []
+        for r in sorted(written & read_first):
+            init = get(st, r)
+            name = 'lv%d' % ctx['nlv'] if 'nlv' in ctx else 'lv0'
+            ctx['nlv'] = ctx.get('nlv', 0) + 1
+            v = Val(name, init.ty)
+            v.lvinit = init
+            out.append(('LVDECL', name, v, init))
+            st['regs'][r] = v
+            lvs.append((r, name, v))
+        ctx['inloop'].add(h)
+        body, st_end = walk(h, st, depth + 1, end=e)
+        op, _, rest = ls[e].partition(' ')
+        a = [x.strip() for x in rest.split(',')]
+        if op.endswith('l') and op not in ('bc1fl', 'bc1tl') or op in ('bc1fl', 'bc1tl'):
+            raise Fail('likely loop')
+        cond = cond_of(st_end, op, a, op)
+        exec1(st_end, ls[e + 1], body)
+        for r, name, v in lvs:
+            nv = st_end['regs'].get(r)
+            if nv is None:
+                raise Fail('loop var lost')
+            if nv.expr != name:
+                body.append(('LVSET', name, v, nv))
+                cond = cond.replace(nv.expr, name)
+        out.append(('WLOOP' if top else 'LOOP', cond, body))
+        after = cp(st_end)
+        for r in list(after['regs']):
+            if r in written:
+                del after['regs'][r]
+        for r, name, v in lvs:
+            after['regs'][r] = v
+        return out, after
+
     def walk(pc, st, depth, end=None):
         """Returns (items, state at end) when end is reached, else (items, None) ending in RET."""
         if depth > 14:
@@ -389,6 +480,12 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
                 return out, st
             if pc >= len(ls) or (end is not None and pc > end):
                 raise Fail('fell off')
+            e = loop_end(pc)
+            if e is not None and pc not in ctx.setdefault('inloop', set()):
+                items, st = do_loop(pc, e, st, depth)
+                out.extend(items)
+                pc = e + 2
+                continue
             l = ls[pc]
             op, _, rest = l.partition(' ')
             a = [x.strip() for x in rest.split(',')] if rest else []
@@ -403,8 +500,22 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
                 call(st, a[0], out)
                 pc += 2
                 continue
+            if op == 'jalr':                     # call through a function pointer
+                fv = get(st, a[-1])
+                exec1(st, ls[pc + 1], out)
+                call(st, '@' + fv.expr, out)
+                pc += 2
+                continue
             if op in BR:
                 tgt = int(a[-1], 16) // 4
+                if ctx['wl'] and op != 'b' and tgt > pc and not op.endswith('l') and (pc + 2) not in ctx.setdefault('inloop', set()):
+                    e2 = loop_end(pc + 2)
+                    if e2 is not None and tgt == e2 + 2:
+                        exec1(st, ls[pc + 1], out)
+                        items, st = do_loop(pc + 2, e2, st, depth, top=True)
+                        out.extend(items)
+                        pc = e2 + 2
+                        continue
                 if tgt <= pc and op == 'b' and end is None and not ctx['structured']:
                     # GCC jumps back to a shared tail (epilogue / join): follow it, bounded
                     ctx['back'] = ctx.get('back', 0) + 1
@@ -480,7 +591,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False):
                 out.append(('IF', cond, taken))
                 out.extend(rest_)
                 return out, None
-            if op in ('j', 'jalr'):
+            if op == 'j':
                 raise Fail('jump')
             exec1(st, l, out)
             pc += 1
@@ -553,6 +664,10 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
         c = ctx['calls'][i]
         at = [atype(x) for x in c['args']] + ['float' for _ in c['fargs']]
         rt = ('%s*' % c['ret'].tname()) if c['ret'] else c.get('rt', 'int')
+        if c['name'].startswith('@'):
+            callexpr[i] = '((%s (*)(%s))(%s))(%s)' % (rt, ', '.join(at) or 'void', c['name'][1:],
+                                                     ', '.join(x.expr for x in list(c['args']) + list(c['fargs'])))
+            continue
         if c['name'] not in proto:
             proto[c['name']] = '%s %s(%s);' % (rt, c['name'], ', '.join(at))
             ptypes[c['name']] = at
@@ -602,6 +717,13 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
             elif it[0] == 'CALL':
                 for m in re.findall(r'\br(\d+)\b', it[2]):
                     used.add(int(m))
+            elif it[0] in ('LVDECL', 'LVSET'):
+                for m in re.findall(r'\br(\d+)\b', it[3].expr):
+                    used.add(int(m))
+            elif it[0] in ('LOOP', 'WLOOP'):
+                for m in re.findall(r'\br(\d+)\b', it[1]):
+                    used.add(int(m))
+                scan(it[2])
     scan(tree)
 
     def ctype_of_call(i):
@@ -609,6 +731,17 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
         return ('%s*' % c['ret'].tname()) if c['ret'] else c.get('rt', 'int')
 
     ifc = [0]
+
+    def lvtype(v):
+        if v.node is not None:
+            return '%s*' % v.node.tname()
+        return {'float': 'float', 'ptr': 'char*'}.get(v.ty, 'int')
+
+    def cast_to(v, x):
+        t_ = lvtype(v)
+        if t_.endswith('*') and not (x.node is not None and x.node is v.node and not x.expr.startswith('((char*)')):
+            return '(%s)%s' % (t_, x.expr)
+        return x.expr
 
     def emit(t):
         o = []
@@ -628,6 +761,14 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
                     o.append('%s;' % callexpr[it[1]])
             elif it[0] == 'IF':
                 o.append('if %s { %s }' % (it[1], emit(it[2])))
+            elif it[0] == 'LVDECL':
+                o.append('%s %s = %s;' % (lvtype(it[2]), it[1], cast_to(it[2], it[3])))
+            elif it[0] == 'LVSET':
+                o.append('%s = %s;' % (it[1], cast_to(it[2], it[3])))
+            elif it[0] == 'LOOP':
+                o.append('do { %s } while %s;' % (emit(it[2]), it[1]))
+            elif it[0] == 'WLOOP':
+                o.append('while %s { %s }' % (it[1], emit(it[2])))
             elif it[0] == 'IFN':
                 o.append('if (!%s) { %s }' % (it[1], emit(it[2])))
             elif it[0] == 'IFE':
@@ -666,7 +807,7 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
                 elif b_:
                     o.append('if (!%s) { %s }' % (it[1], b_))
                 return ' '.join(o)
-            elif it[0] in ('IFN', 'IFE'):
+            elif it[0] in ('IFN', 'IFE', 'LOOP', 'WLOOP', 'LVDECL', 'LVSET'):
                 raise Fail('rv structured')
             elif it[0] == 'RET':
                 e = retval(it)
@@ -693,14 +834,14 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
             k = first_const(tree)
             if k is None:
                 raise Fail('rv const')
-            body = '%s ret = %s; %s return ret;' % (rettype, k, emit_rv(tree, k))
+            body = ''.join('%s l%X; ' % (ty, k2) for k2, ty in sorted(ctx['locals'].items())) + '%s ret = %s; %s return ret;' % (rettype, k, emit_rv(tree, k))
         return decl + X + '%s %s(%s){ %s }' % (rettype, name, ', '.join(plist) or 'void', body)
-    body = emit(tree)
+    body = ''.join('%s l%X; ' % (ty, k) for k, ty in sorted(ctx['locals'].items())) + emit(tree)
     return decl + X + '%s %s(%s){ %s }' % (rettype, name, ', '.join(plist) or 'void', body)
 
 
 def drafts(name, ls):
-    ncalls = sum(1 for l in ls if l.startswith('jal '))
+    ncalls = sum(1 for l in ls if l.startswith('jal ') or l.startswith('jalr '))
     if ncalls > 8:
         raise Fail('many calls')
     outs = []
@@ -711,11 +852,16 @@ def drafts(name, ls):
     masks = list(dict.fromkeys(masks))
     runs = []
     for ch in choices[:(150 if GCC else 40)]:
-        for structured, swap in ((True, False), (False, False), (True, True), (False, True)):
+        for structured, swap, wl in ((True, False, False), (False, False, False), (True, True, False), (False, True, False),
+                                     (True, False, True), (False, False, True)):
+            if wl and not any(l.split(' ')[0] in BR and l.split(',')[-1].strip().lstrip('-').isalnum() and
+                              re.fullmatch(r'-?[0-9a-f]+', l.split(',')[-1].strip()) and
+                              int(l.split(',')[-1].strip(), 16) // 4 <= i for i, l in enumerate(ls)):
+                continue
             if swap and not any(l.startswith('addu ') for l in ls):
                 continue
             try:
-                runs.append((ch, run(name, ls, ch, structured, swap)))
+                runs.append((ch, run(name, ls, ch, structured, swap, wl)))
             except Fail as e:
                 if str(e) in ('nargs', 'restructure') or structured:
                     continue
