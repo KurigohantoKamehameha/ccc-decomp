@@ -356,3 +356,10 @@
   now count them as game code.
 - Sony's own psp-gcc (the one in the official SDK) is not publicly released; it is only in leaked
   SDK dumps, which this project does not use. The libraries stay as asm in the matching build.
+- Library compiler version: crt0 (0x0896D71C) calls sceKernelSetCompilerVersion(0x00030306), i.e.
+  GCC 3.3.6 from the compiler's __GNUC__ macros, and the CRI tag "GCC3003" reads as 3.3
+  (major*1000+minor). CRI was built 2012-09-03 against SDK 6.6.0 ("SCE06060010";
+  the game also calls sceKernelSetCompiledSdkVersion606). So: Sony psp-gcc 1.x on GCC 3.3.6. Caveat:
+  crt0 sits in the SNC part, so the value could be SNC's GCC-compatibility macros; the CRI tag
+  agrees independently. Sony's prebuilt libc/libgu may come from an older psp-gcc. Next test:
+  decomp.me's psp-gcc 3.3.3 (same major, different patch level) on small CRI/libc functions.
