@@ -1,0 +1,3 @@
+/* 0x08986008 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
+extern char D_08A25848[1], D_08A25858[1]; void func_08984A78(int, const char*, int); void func_089848EC(int, const char*); int sceKernelChangeThreadPriority(int, int); struct T { int f0; char p[0x10]; int f14; };
+void criThread_SetPriority(struct T* t, int pri){ if (t == 0 || pri < 16 || pri >= 0x70) { func_08984A78(0, D_08A25848, -2); return; } if (t->f14 == pri) return; if (sceKernelChangeThreadPriority(t->f0, pri) != 0) { func_089848EC(0, D_08A25858); return; } t->f14 = pri; }
