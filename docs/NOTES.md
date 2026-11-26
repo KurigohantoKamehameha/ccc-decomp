@@ -363,3 +363,8 @@
   crt0 sits in the SNC part, so the value could be SNC's GCC-compatibility macros; the CRI tag
   agrees independently. Sony's prebuilt libc/libgu may come from an older psp-gcc. Next test:
   decomp.me's psp-gcc 3.3.3 (same major, different patch level) on small CRI/libc functions.
+- Correction: decomp.me offers Sony's psp-gcc 1.3.1 ("3.3.3+allegrex-2.2.1-psp-1.3.1") and 1.7.1
+  ("3.3.3+allegrex-2.2.2-psp-1.7.1"); both are GCC 3.3.3. So the 0x030306 passed by crt0 is most likely
+  SNC's GCC-compatibility version, not the library compiler. The CRI tag (3.3) fits both. Test plan: small
+  CRI functions (built 2012, SDK 6.6.0: probably 1.7.1 or newer) and libc/libgu functions on both
+  compilers with -O2 / -Os / -G0 variants.
