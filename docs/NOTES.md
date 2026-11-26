@@ -327,3 +327,17 @@
 - Permuter results are collected with tools/permcollect.py and re-verified by the exact runner
   before saving (11/11 verified in the first pass). Lesson from func_089142A8: `ori rX, zero, 0`
   instead of `move rX, zero` comes from a constant held in an int local and passed as an argument.
+
+## Session 24: libraries plan, names from ccc-tl
+- The libraries (CRI 692 functions, libc/libm 133, libgu 125, rest 487; 1,437 total, 229,904 bytes)
+  were built with SCE's Allegrex GCC ("GCC3003 SCE06060010"), not SNC. Matching them would need
+  that GCC; the local SNC setup does not help, and decomp.me's psp-gcc 3.3.3 is a different build.
+- Plan: identify and name them, keep them as asm in the matching build; the native port replaces
+  them (libgu -> renderer, libc -> host libc, CRI -> own file system / audio).
+- Names: memcpy_fast (64-byte aligned copy, the "GameMemcpy" of ccc-tl's hook.cpp, GPL-3.0, used
+  only as a reference), Sound_PlayAt3 (ccc-tl: GamePlayAt3Audio), and 6 CRI FS functions named from
+  the error strings they emit (criFs_FinalizeLibrary, criFs_BeginGroup, criFs_EndGroup,
+  crifsdecomplayla_Create, criFsLoader_Create, criFsWriter_Create).
+- ccc-tl/translation-tools is a useful reference: native/extra/*.cpp (EN patch code), hook.h
+  (Text_Draw / Text_DrawFormatted prototypes), CccAsmPatcher.kt (commented patch points in the
+  text engine), file-format readers (pak, cmp, txb, gim, gmo, mob2d) and the .dat script decoder.
