@@ -1,0 +1,3 @@
+/* 0x0896F450 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
+extern int D_08AF0D54, D_08AF0D58, D_08AF0D5C, D_08AF0D60; void func_08984744(int);
+void func_0896F450(void){ if (D_08AF0D54) { func_08984744(D_08AF0D54); D_08AF0D54 = 0; } if (D_08AF0D58) { func_08984744(D_08AF0D58); D_08AF0D58 = 0; } if (D_08AF0D5C) { func_08984744(D_08AF0D5C); D_08AF0D5C = 0; } if (D_08AF0D60) { func_08984744(D_08AF0D60); D_08AF0D60 = 0; } }
