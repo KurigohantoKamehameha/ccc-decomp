@@ -411,3 +411,15 @@
   shift-add choices for all constants 2..399), integer movz/movn, seb/seh, min/max, and a
   single-float EABI va_list. Result: identical to Sony 1.7.1 on 383/384 matched CRI functions (the
   last is a C++-to-C conversion artefact of the test) and on 1,457/1,460 random drafts.
+
+## Session 26 — CRI with the calibrated GCC 3.3.3 (tools/gcc33)
+
+- expmed.c patched so signed division by 2^n always uses the sra/srl/addu sequence (as Sony does).
+- CRI modules were built with differing flags. Seen so far (recorded per file in the header):
+  `-fno-strict-aliasing`, `-fno-cse-follow-jumps`, `-fno-if-conversion`, `-funroll-loops`.
+  `-fno-cprop-registers` brings some null-check wrappers closer but has not produced a match yet.
+- Working method: hand-draft from the asm, sweep statement orders (stores, argument set-up),
+  then run tools/gccperm_run.py (it now takes the flags of the best draft from gccmatch.py).
+- Known stubborn patterns: lock wrappers with a null check (criXxx + func_08984348), error calls
+  whose a0/a2 set-up order differs, `addu` operand order of base+index (compute the address
+  before the call to fix it).
