@@ -45,6 +45,43 @@ index 59e399b..064230a 100644
  	  enumlist maybecomma_warn '}' maybe_attribute
  		{ $$ = finish_enum ($<ttype>3, nreverse ($4),
  				    chainon ($1, $7)); }
+diff --git a/gcc/config/mips/mips-protos.h b/gcc/config/mips/mips-protos.h
+index f7ec818..767c1a6 100644
+--- a/gcc/config/mips/mips-protos.h
++++ b/gcc/config/mips/mips-protos.h
+@@ -166,4 +166,5 @@ extern rtx		gen_int_relational PARAMS ((enum rtx_code, rtx, rtx,
+ extern void		gen_conditional_branch PARAMS ((rtx *, enum rtx_code));
+ #endif
+ 
++extern int mips_allegrex_clear_field_p PARAMS ((rtx));
+ #endif /* ! GCC_MIPS_PROTOS_H */
+diff --git a/gcc/config/mips/mips.c b/gcc/config/mips/mips.c
+index 44024f2..a19890b 100644
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -10855,3 +10855,22 @@ iris6_asm_file_end (stream)
+ #endif /* TARGET_IRIX6 */
+ 
+ #include "gt-mips.h"
++
++/* PSP Allegrex: true if X (a CONST_INT) is an SImode mask whose complement is a single run of
++   ones, and which andi cannot handle (it has bits set above bit 15).  */
++int
++mips_allegrex_clear_field_p (x)
++     rtx x;
++{
++  unsigned HOST_WIDE_INT v, m;
++  if (GET_CODE (x) != CONST_INT)
++    return 0;
++  v = INTVAL (x) & 0xffffffff;
++  if (v <= 0xffff)
++    return 0;
++  m = ~v & 0xffffffff;
++  if (m == 0)
++    return 0;
++  m >>= exact_log2 (m & -m);
++  return (m & (m + 1)) == 0;
++}
 diff --git a/gcc/config/mips/mips.h b/gcc/config/mips/mips.h
 index 0de8bbf..2afcd69 100644
 --- a/gcc/config/mips/mips.h
@@ -101,7 +138,7 @@ index 0de8bbf..2afcd69 100644
  									\
    case DIV:								\
 diff --git a/gcc/config/mips/mips.md b/gcc/config/mips/mips.md
-index f90722e..4783623 100644
+index f90722e..ab132ff 100644
 --- a/gcc/config/mips/mips.md
 +++ b/gcc/config/mips/mips.md
 @@ -208,335 +208,17 @@
@@ -450,15 +487,57 @@ index f90722e..4783623 100644
  ;; Include scheduling descriptions.
  
  (include "5400.md")
-@@ -4374,6 +4056,34 @@ move\\t%0,%z4\\n\\
+@@ -4374,6 +4056,76 @@ move\\t%0,%z4\\n\\
     (set_attr "mode"	"DI")
     (set_attr "length"	"4,8")])
  
 +
++
++
++;; PSP Allegrex: x & mask, where ~mask is one run of ones that andi cannot do, is a copy plus
++;; "ins x,$0,pos,len" (clears the field).
++(define_insn "*andsi3_allegrex_ins"
++  [(set (match_operand:SI 0 "register_operand" "=d")
++	(and:SI (match_operand:SI 1 "register_operand" "0")
++		(match_operand:SI 2 "const_int_operand" "")))]
++  "mips_allegrex_clear_field_p (operands[2])"
++  "*
++{
++  unsigned HOST_WIDE_INT m = ~(unsigned HOST_WIDE_INT) INTVAL (operands[2]) & 0xffffffff;
++  int pos = exact_log2 (m & -m);
++  int len = exact_log2 ((m >> pos) + 1);
++  operands[3] = GEN_INT (pos);
++  operands[4] = GEN_INT (len);
++  return \"ins\\t%0,$0,%3,%4\";
++}"
++  [(set_attr "type"	"arith")
++   (set_attr "mode"	"SI")])
++
++;; PSP Allegrex bit-field instructions (ext/ins) on registers
++(define_insn "*extzv_allegrex"
++  [(set (match_operand:SI 0 "register_operand" "=d")
++	(zero_extract:SI (match_operand:SI 1 "register_operand" "d")
++			 (match_operand:SI 2 "const_int_operand" "")
++			 (match_operand:SI 3 "const_int_operand" "")))]
++  "INTVAL (operands[2]) > 0 && INTVAL (operands[2]) + INTVAL (operands[3]) <= 32"
++  "ext\t%0,%1,%3,%2"
++  [(set_attr "type"	"arith")
++   (set_attr "mode"	"SI")])
++
++(define_insn "*insv_allegrex"
++  [(set (zero_extract:SI (match_operand:SI 0 "register_operand" "+d")
++			 (match_operand:SI 1 "const_int_operand" "")
++			 (match_operand:SI 2 "const_int_operand" ""))
++	(match_operand:SI 3 "reg_or_0_operand" "dJ"))]
++  "INTVAL (operands[1]) > 0 && INTVAL (operands[1]) + INTVAL (operands[2]) <= 32"
++  "ins\t%0,%z3,%2,%1"
++  [(set_attr "type"	"arith")
++   (set_attr "mode"	"SI")])
++
 +;; PSP Allegrex min/max
 +(define_insn "sminsi3"
 +  [(set (match_operand:SI 0 "register_operand" "=d")
-+	(smin:SI (match_operand:SI 1 "register_operand" "d")
++	(smin:SI (match_operand:SI 1 "register_operand" "%d")
 +		 (match_operand:SI 2 "register_operand" "d")))]
 +  ""
 +  "min\t%0,%1,%2"
@@ -467,7 +546,7 @@ index f90722e..4783623 100644
 +
 +(define_insn "smaxsi3"
 +  [(set (match_operand:SI 0 "register_operand" "=d")
-+	(smax:SI (match_operand:SI 1 "register_operand" "d")
++	(smax:SI (match_operand:SI 1 "register_operand" "%d")
 +		 (match_operand:SI 2 "register_operand" "d")))]
 +  ""
 +  "max\t%0,%1,%2"
@@ -485,7 +564,7 @@ index f90722e..4783623 100644
  (define_expand "extendhisi2"
    [(set (match_operand:SI 0 "register_operand" "")
  	(sign_extend:SI (match_operand:HI 1 "nonimmediate_operand" "")))]
-@@ -4385,6 +4095,9 @@ move\\t%0,%z4\\n\\
+@@ -4385,6 +4137,9 @@ move\\t%0,%z4\\n\\
  
    if (GET_CODE (operands[1]) != MEM)
      {
@@ -495,7 +574,7 @@ index f90722e..4783623 100644
        rtx op1   = gen_lowpart (SImode, operands[1]);
        rtx temp  = gen_reg_rtx (SImode);
        rtx shift = GEN_INT (16);
-@@ -4436,6 +4149,14 @@ move\\t%0,%z4\\n\\
+@@ -4436,6 +4191,14 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"4,8")])
  
  
@@ -510,7 +589,7 @@ index f90722e..4783623 100644
  (define_expand "extendqisi2"
    [(set (match_operand:SI 0 "register_operand" "")
  	(sign_extend:SI (match_operand:QI 1 "nonimmediate_operand" "")))]
-@@ -4447,6 +4168,9 @@ move\\t%0,%z4\\n\\
+@@ -4447,6 +4210,9 @@ move\\t%0,%z4\\n\\
  
    if (GET_CODE (operands[1]) != MEM)
      {
@@ -520,6 +599,66 @@ index f90722e..4783623 100644
        rtx op1   = gen_lowpart (SImode, operands[1]);
        rtx temp  = gen_reg_rtx (SImode);
        rtx shift = GEN_INT (24);
+@@ -4895,13 +4661,26 @@ move\\t%0,%z4\\n\\
+ 
+ ;; Only specify the mode operand 1, the rest are assumed to be word_mode.
+ (define_expand "extzv"
+-  [(set (match_operand 0 "register_operand" "")
+-	(zero_extract (match_operand:QI 1 "memory_operand" "")
++  [(set (match_operand:SI 0 "register_operand" "")
++	(zero_extract:SI (match_operand:SI 1 "nonimmediate_operand" "")
+ 		      (match_operand 2 "immediate_operand" "")
+ 		      (match_operand 3 "immediate_operand" "")))]
+   "!TARGET_MIPS16"
+   "
+ {
++  /* PSP Allegrex: ext on registers.  */
++  if (GET_CODE (operands[1]) == REG || GET_CODE (operands[1]) == SUBREG)
++    {
++      if (INTVAL (operands[2]) <= 0
++	  || INTVAL (operands[2]) + INTVAL (operands[3]) > 32
++	  || GET_MODE (operands[0]) != SImode)
++	FAIL;
++      emit_insn (gen_rtx_SET (VOIDmode, operands[0],
++			      gen_rtx_ZERO_EXTRACT (SImode, operands[1],
++						    operands[2], operands[3])));
++      DONE;
++    }
++
+   /* If the field does not start on a byte boundary, then fail.  */
+   if (INTVAL (operands[3]) % 8 != 0)
+     FAIL;
+@@ -4944,13 +4723,28 @@ move\\t%0,%z4\\n\\
+ 
+ ;; Only specify the mode operands 0, the rest are assumed to be word_mode.
+ (define_expand "insv"
+-  [(set (zero_extract (match_operand:QI 0 "memory_operand" "")
++  [(set (zero_extract:SI (match_operand:SI 0 "register_operand" "")
+ 		      (match_operand 1 "immediate_operand" "")
+ 		      (match_operand 2 "immediate_operand" ""))
+-	(match_operand 3 "register_operand" ""))]
++	(match_operand:SI 3 "reg_or_0_operand" ""))]
+   "!TARGET_MIPS16"
+   "
+ {
++  /* PSP Allegrex: ins on registers.  */
++  if (GET_CODE (operands[0]) == REG || GET_CODE (operands[0]) == SUBREG)
++    {
++      if (INTVAL (operands[1]) <= 0
++	  || INTVAL (operands[1]) + INTVAL (operands[2]) > 32)
++	FAIL;
++      emit_insn (gen_rtx_SET (VOIDmode,
++			      gen_rtx_ZERO_EXTRACT (SImode, operands[0],
++						    operands[1], operands[2]),
++			      operands[3]));
++      DONE;
++    }
++  if (GET_CODE (operands[3]) != REG)
++    FAIL;
++
+   /* If the field does not start on a byte boundary, then fail.  */
+   if (INTVAL (operands[2]) % 8 != 0)
+     FAIL;
 diff --git a/include/obstack.h b/include/obstack.h
 index d86d9f2..db90fa0 100644
 --- a/include/obstack.h
