@@ -99,7 +99,7 @@ class Ctx(dict):
 
 
 def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
-    ctx = Ctx(wl=wl, locals={}, swap=swap, structured=structured, gptr={}, nid=0, params={}, fparams={}, gnodes={}, globals={}, calls={}, temps=[], callidx=0, rettypes=set())
+    ctx = Ctx(lines=ls, wl=wl, locals={}, swap=swap, structured=structured, gptr={}, nid=0, params={}, fparams={}, gnodes={}, globals={}, calls={}, temps=[], callidx=0, rettypes=set())
 
     def new_state():
         return {'regs': {}, 'set': set(), 'cmp': None}
@@ -287,7 +287,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                 raise Fail('global+off')
             else:
                 ptrish = bool(re.fullmatch(r'p\d', s.expr) or s.field or s.gload or s.callres is not None or s.node is not None)
-                if ptrish and k >= 0:
+                if ptrish and k >= 0 and not (GCC and ctx['swap']):   # (GCC swap runs: plain int arithmetic)
                     v = Val('((char*)%s + %d)' % (s.expr, k), 'ptr')
                     v.addrof = (s, k)
                     regs[a[0]] = v
@@ -778,13 +778,22 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
                 o.append('char pad%X[0x%X];' % (pos, stride - pos))
         return 'struct %s { %s };' % (n.tname(), ' '.join(o))
     decl = ''.join('struct %s;\n' % n.tname() for n in nodes) + ''.join(sdef(n) + '\n' for n in nodes)
+    # a global read back right after being stored is volatile (the compiler would reuse the value)
+    vol, stored = set(), set()
+    for l_ in ctx.get('lines', []):
+        mm = re.match(r'(sw|sh|sb|lw|lh|lhu|lb|lbu) \w+, %lo\((\w+)\)', l_)
+        if mm:
+            if mm.group(1).startswith('s'):
+                stored.add(mm.group(2))
+            elif mm.group(2) in stored:
+                vol.add(mm.group(2))
     for g, ty in ctx['globals'].items():
         if g in ctx['gptr']:
             decl += X + '%s* %s;\n' % (ctx['gptr'][g].tname(), g)
         elif g in ctx['gnodes']:
             decl += X + '%s %s%s;\n' % (ctx['gnodes'][g].tname(), g, '[]' if getattr(ctx['gnodes'][g], 'stride', None) else '')
         else:
-            decl += X + '%s %s;\n' % (ty or 'char', g + ('[]' if ty is None else ''))
+            decl += X + '%s%s %s;\n' % ('volatile ' if g in vol else '', ty or 'char', g + ('[]' if ty is None else ''))
     proto = {}
     ptypes = {}
     callexpr = {}
@@ -991,7 +1000,7 @@ def drafts(name, ls):
                               re.fullmatch(r'-?[0-9a-f]+', l.split(',')[-1].strip()) and
                               int(l.split(',')[-1].strip(), 16) // 4 <= i for i, l in enumerate(ls)):
                 continue
-            if swap and not any(l.startswith('addu ') for l in ls):
+            if swap and not GCC and not any(l.startswith('addu ') for l in ls):
                 continue
             try:
                 runs.append((ch, run(name, ls, ch, structured, swap, wl)))
