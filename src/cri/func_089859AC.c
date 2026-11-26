@@ -1,0 +1,3 @@
+/* 0x089859AC — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
+extern char D_08A25738[1]; void func_089848EC(int, const char*); extern int D_08AF2970; struct G { char p[0x20]; int f20; int arr[8]; }; extern struct G D_08AF28BC; int func_08985944(void); void criCs_Enter(int); void criCs_Leave(int); void func_08985960(void); void func_08985F94(int);
+void func_089859AC(int v, int i){ struct G* g; if (func_08985944() == 0) { func_089848EC(0, D_08A25738); return; } criCs_Enter(D_08AF2970); g = &D_08AF28BC; { int* p = g->arr; p[i] = v; } g->f20 = 1; criCs_Leave(D_08AF2970); if (v != 0) return; for (;;) { func_08985960(); if (g->f20 == 0) break; func_08985F94(10); } }
