@@ -198,8 +198,27 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                 b, ie, scale = base.idx
                 off = num(m.group(1))
                 esz = {'int': 4, 'float': 4, 'short': 2, 'unsigned short': 2, 'signed char': 1, 'unsigned char': 1}[ty]
-                if esz != scale or off < 0:
+                if off < 0:
                     raise Fail('ptr scale')
+                if esz != scale:
+                    # array of structs with a power-of-two size: base[i].fOFF
+                    if off + esz > scale:
+                        raise Fail('ptr scale')
+                    node = as_node(b)
+                    if getattr(node, 'stride', scale) != scale:
+                        raise Fail('stride clash')
+                    node.stride = scale
+                    old = node.fields.get(off)
+                    if old is not None and old != ty and not isinstance(old, Node):
+                        raise Fail('clash')
+                    node.fields.setdefault(off, ty)
+                    be = b.sym if b.sym else b.expr
+                    fe = '%s[%s].f%X' % (be, ie, off)
+                    if op in LT:
+                        regs[a[0]] = Val(fe, LT[op])
+                    else:
+                        out.append('%s = %s;' % (fe, get(st, a[0]).expr))
+                    return
                 node = as_node(b)
                 old = node.fields.get(off)
                 if old is not None and old != ('arr', ty):
@@ -294,7 +313,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
             x, y = get(st, a[1]), get(st, a[2])
             if op == 'addu':
                 for b, i_ in ((x, y), (y, x)):
-                    if i_.scaled and (re.fullmatch(r'p\d', b.expr) or b.field or b.gload or b.callres is not None or b.node is not None):
+                    if i_.scaled and (re.fullmatch(r'p\d', b.expr) or b.field or b.gload or b.callres is not None or b.node is not None or b.sym):
                         v = Val('IDX')
                         v.idx = (b, i_.scaled[0].expr, i_.scaled[1])
                         regs[a[0]] = v
@@ -496,20 +515,40 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
             st['regs'][r] = v
             lvs.append((r, name, v))
         ctx['inloop'].add(h)
-        body, st_end = walk(h, st, depth + 1, end=e)
+        ctx.setdefault('loopstack', []).append({'exit': e + 2, 'lvs': lvs})
+        try:
+            body, st_end = walk(h, st, depth + 1, end=e)
+        finally:
+            ctx['loopstack'].pop()
         op, _, rest = ls[e].partition(' ')
         a = [x.strip() for x in rest.split(',')]
-        if op.endswith('l') and op not in ('bc1fl', 'bc1tl') or op in ('bc1fl', 'bc1tl'):
-            raise Fail('likely loop')
-        cond = cond_of(st_end, op, a, op)
-        exec1(st_end, ls[e + 1], body)
+        likely = op in ('beql', 'bnel', 'beqzl', 'bnezl', 'bltzl', 'bgezl', 'blezl', 'bgtzl', 'bc1fl', 'bc1tl')
+        base = op[:-1] if likely else op
+        cond = cond_of(st_end, op, a, base)
+        if likely:
+            # the delay slot only runs when the loop continues: it belongs to the next iteration
+            st_cont = cp(st_end)
+            extra = []
+            exec1(st_cont, ls[e + 1], extra)
+            if extra:
+                raise Fail('likely loop store')
+        else:
+            exec1(st_end, ls[e + 1], body)
+            st_cont = st_end
+        done_ = []
         for r, name, v in lvs:
-            nv = st_end['regs'].get(r)
+            nv = st_cont['regs'].get(r)
             if nv is None:
                 raise Fail('loop var lost')
-            if nv.expr != name:
-                body.append(('LVSET', name, v, nv))
+            ex = nv.expr
+            for pe, pn in done_:          # sequential assignment: reuse variables already updated
+                ex = ex.replace(pe, pn)
+            if ex != name:
+                nv2 = Val(ex, nv.ty)
+                nv2.node = nv.node
+                body.append(('LVSET', name, v, nv2))
                 cond = cond.replace(nv.expr, name)
+                done_.append((nv.expr, name))
         out.append(('WLOOP' if top else 'LOOP', cond, body))
         after = cp(st_end)
         for r in list(after['regs']):
@@ -585,6 +624,19 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                     pc = tgt
                     continue
                 cond = cond_of(st, op, a, base)
+                lp = ctx.get('loopstack')
+                if lp and end is not None and tgt == lp[-1]['exit'] and not likely:
+                    # leaving the loop from inside: break (loop variables updated first)
+                    exec1(st, ls[pc + 1], out)
+                    brk = []
+                    for r, name, v in lp[-1]['lvs']:
+                        nv = st['regs'].get(r)
+                        if nv is not None and nv.expr != name:
+                            brk.append(('LVSET', name, v, nv))
+                    brk.append('break;')
+                    out.append(('IF', cond, brk))
+                    pc += 2
+                    continue
                 if ctx['structured'] and (end is None or tgt <= end):
                     try:
                         st_t = cp(st)
@@ -695,13 +747,19 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
                 continue
             o.append('%s f%X;' % (('%s*' % t.tname()) if isinstance(t, Node) else t, off))
             pos = off + sz(t)
+        stride = getattr(n, 'stride', None)
+        if stride:
+            if pos > stride:
+                raise Fail('stride overflow')
+            if pos < stride:
+                o.append('char pad%X[0x%X];' % (pos, stride - pos))
         return 'struct %s { %s };' % (n.tname(), ' '.join(o))
     decl = ''.join('struct %s;\n' % n.tname() for n in nodes) + ''.join(sdef(n) + '\n' for n in nodes)
     for g, ty in ctx['globals'].items():
         if g in ctx['gptr']:
             decl += X + '%s* %s;\n' % (ctx['gptr'][g].tname(), g)
         elif g in ctx['gnodes']:
-            decl += X + '%s %s;\n' % (ctx['gnodes'][g].tname(), g)
+            decl += X + '%s %s%s;\n' % (ctx['gnodes'][g].tname(), g, '[]' if getattr(ctx['gnodes'][g], 'stride', None) else '')
         else:
             decl += X + '%s %s;\n' % (ty or 'char', g + ('[]' if ty is None else ''))
     proto = {}

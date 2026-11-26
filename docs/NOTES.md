@@ -384,3 +384,9 @@
   set before it (GCC hoists the arguments of cold error calls into delay slots); 64-bit getters and
   copies (lw v0/v1 pairs) by pattern.
 - Result: 213 CRI functions matched in this session.
+- Drafter (translate2) additions, all regions: stack locals (lNN, &lNN), calls through function
+  pointers (jalr), do/while and while loops (registers carried around the loop become lvN
+  variables; guard + do-while -> while; likely back-branches; break to the loop exit), movz/movn,
+  min/max, seb/seh, ext/ins, mult/div, arrays of power-of-two-sized structs (base[i].fNN).
+- decomp-permuter runs in the workspace with psp-gcc (tools/gccperm_run.py; compile script cc1
+  -O2 -G0 + psp-as; this psp-as needs numeric register names in target.s).
