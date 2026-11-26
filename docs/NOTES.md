@@ -446,3 +446,15 @@
   break) and -fpsp-agi (address interlock cost) were tried and do not help libgu.
 - Open: ~19 libgu functions differ by register choice or `or` association order (target does
   `(hi | CMD) | width`, GCC 3.3 folds to `(hi | width) | CMD`). Best drafts: /tmp/gu/best_all.json.
+
+## Session 27b — libgu/CRI patterns
+
+- libgu: use macros, not inline functions, for `sendCommandi`/`sc` (gcc33 -fpsp-reassoc only sees the
+  whole `(cmd << 24) | (x | y)` expression through a macro); load values into locals before a loop or before
+  sending (`int w = G.f3C, h = G.f40;`), compute derived values (getExp) before the sends.
+- Still open in libgu (11): float functions (Viewport, Fog, 08998040: FP register choice differs),
+  0899829C/089976DC (register choice), CopyImage, 08995ED0, 08995C68, 08997B50, 08998544, 08997638
+  (permuter can't assemble lwr targets).
+- CRI: check callee prototypes in already-matched files (func_08980AC0 needed a 2-arg callee); 64-bit
+  args skip odd registers; drafting straight from the asm works well for 150–300 byte functions.
+- Near-miss drafts for CRI: /tmp/cri_best3.json (lost if /tmp is wiped; re-draft from the notes).
