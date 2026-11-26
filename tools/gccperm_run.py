@@ -10,6 +10,7 @@ to src/cri. Needs /tmp/gperm/compile.sh (cc1 -O2 -G0 + psp-as).
 import glob
 import json
 import re
+import signal
 import os
 import subprocess
 import sys
@@ -43,12 +44,14 @@ for d, f in todo:
     subprocess.run([G + '/1.3.1/bin/psp-as', os.path.join(fd, 'target.s'), '-o', os.path.join(fd, 'target.o')])
     os.system('cp /tmp/gperm/compile.sh %s/compile.sh' % fd)
     open(os.path.join(fd, 'settings.toml'), 'w').write('func_name = "%s"\ncompiler_type = "gcc"\n' % f)
+    # own process group, so the permuter's worker processes die with it at the time limit
+    proc = subprocess.Popen([sys.executable, os.path.join(perm, 'permuter.py'), fd, '--stop-on-zero', '-j', '2'],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     try:
-        r = subprocess.run([sys.executable, os.path.join(perm, 'permuter.py'), fd, '--stop-on-zero', '-j', '2'],
-                           capture_output=True, text=True, timeout=secs)
-        log = r.stdout
-    except subprocess.TimeoutExpired as e:
-        log = (e.stdout or b'').decode() if isinstance(e.stdout, bytes) else (e.stdout or '')
+        proc.wait(timeout=secs)
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        proc.wait()
     zero = sorted(glob.glob(os.path.join(fd, 'output-0-*/source.c')))
     print(f, 'start diff', d, '->', 'ZERO' if zero else 'no', flush=True)
     if zero:
