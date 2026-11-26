@@ -13,6 +13,7 @@ Environment: SNC_DIR (folder with pspsnc.exe), WIBO (path of wibo), WORK (scratc
 import base64
 import json
 import os
+import re
 import struct
 import subprocess
 import sys
@@ -34,13 +35,24 @@ def s16(v):
 
 GCC_DIR = os.environ.get('GCC_DIR', '/tmp/pspgcc')
 GCCS = {'gcc131': '1.3.1/lib/gcc-lib/psp/3.3.3+allegrex-2.2.1-psp-1.3.1/cc1',
-        'gcc171': '1.7.1/lib/gcc-lib/psp/3.3.3+allegrex-2.2.2-psp-1.7.1/cc1'}
+        'gcc171': '1.7.1/lib/gcc-lib/psp/3.3.3+allegrex-2.2.2-psp-1.7.1/cc1',
+        # our own GCC 3.3.3 build (tools/gcc33/): absolute path via GCC33_CC1
+        'gcc33': os.environ.get('GCC33_CC1', '/tmp/g33/build/gcc/cc1')}
 
 
 def compile_gcc(src, flags, tag):
     """flags = 'gcc131 -O2 -G0 ...': Sony psp-gcc cc1 -> psp-as (from the 1.3.1 package)."""
     ver, rest = (flags.split(None, 1) + [''])[:2]
     cxx = 'extern "C"' in src          # C++ drafts go through cc1plus
+    if cxx and ver == 'gcc33':           # our GCC 3.3 build has no cc1plus: turn the draft into C
+        src = re.sub(r'extern "C"\s*\{', '', src) if re.search(r'extern "C"\s*\{', src) else src
+        if 'extern "C" {' not in src and src.rstrip().endswith('}') and src.count('{') < src.count('}'):
+            src = src.rstrip()[:-1]
+        src = src.replace('extern "C" ', 'extern ')
+        names = re.findall(r'\bstruct (\w+) \{', src)
+        src = ''.join('typedef struct %s %s;\n' % (n, n) for n in dict.fromkeys(names)) + src
+        src = re.sub(r'\bbool\b', 'int', src)
+        cxx = False
     c = os.path.join(WORK, tag + ('.cpp' if cxx else '.c'))
     s = os.path.join(WORK, tag + '.s')
     o = os.path.join(WORK, tag + '.o')

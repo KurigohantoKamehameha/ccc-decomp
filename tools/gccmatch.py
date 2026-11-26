@@ -20,7 +20,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 import lm  # noqa: E402
 
 FLAGSETS = os.environ.get('GCC_FLAGSETS', 'gcc171 -O2 -G0|gcc131 -O2 -G0').split('|')
-NAMES = {'gcc131': 'psp-gcc 1.3.1 (GCC 3.3.3)', 'gcc171': 'psp-gcc 1.7.1 (GCC 3.3.3)'}
+NAMES = {'gcc131': 'Sony psp-gcc 1.3.1 (GCC 3.3.3)', 'gcc171': 'Sony psp-gcc 1.7.1 (GCC 3.3.3)',
+         'gcc33': 'GCC 3.3.3 PSP build (tools/gcc33)'}
 
 
 def to_c(src):
@@ -114,7 +115,7 @@ def main():
         ver, opts = fl.split(None, 1)
         ext = '.cpp' if 'extern "C"' in src else '.c'
         open(os.path.join(outdir, f + ext), 'w').write(
-            '/* 0x%08X — matches Sony %s %s. */\n%s\n' % (a, NAMES[ver], opts, src))
+            '/* 0x%08X — matches %s %s. */\n%s\n' % (a, NAMES[ver], opts, src))
         got += 1
     json.dump(best, open('/tmp/gccbest.json', 'w'))
     open('/tmp/gccmiss.txt', 'w').write('\n'.join(sorted(miss)) + '\n')
