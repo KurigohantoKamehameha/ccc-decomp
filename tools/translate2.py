@@ -318,6 +318,54 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                 v.scaled = (s, 1 << k)
             regs[a[0]] = v
             return
+        if op in ('movz', 'movn'):                # rd = (rt ==/!= 0) ? rs : rd
+            s, c_ = get(st, a[1]), get(st, a[2])
+            try:
+                old_ = get(st, a[0]).expr
+            except Fail:
+                raise Fail('movz old')
+            regs[a[0]] = Val('((%s %s 0) ? %s : %s)' % (c_.expr, '==' if op == 'movz' else '!=', s.expr, old_))
+            return
+        if op in ('max', 'min'):
+            x, y = get(st, a[1]), get(st, a[2])
+            regs[a[0]] = Val('((%s %s %s) ? %s : %s)' % (x.expr, '>' if op == 'max' else '<', y.expr, x.expr, y.expr))
+            return
+        if op in ('seb', 'seh'):
+            x = get(st, a[1])
+            regs[a[0]] = Val('(%s)%s' % ('signed char' if op == 'seb' else 'short', x.expr))
+            return
+        if op == 'ext':
+            x = get(st, a[1])
+            pos, size = num(a[2]), num(a[3])
+            regs[a[0]] = Val('(((unsigned int)%s >> %d) & 0x%X)' % (x.expr, pos, (1 << size) - 1))
+            return
+        if op == 'ins':
+            x = get(st, a[1])
+            try:
+                old_ = get(st, a[0]).expr
+            except Fail:
+                raise Fail('ins old')
+            pos, size = num(a[2]), num(a[3])
+            m_ = ((1 << size) - 1) << pos
+            regs[a[0]] = Val('((%s & 0x%X) | ((%s & 0x%X) << %d))' % (old_, (~m_) & 0xFFFFFFFF, x.expr, (1 << size) - 1, pos))
+            return
+        if op in ('mult', 'multu', 'div', 'divu'):
+            x, y = get(st, a[-2]), get(st, a[-1])
+            u = '(unsigned int)' if op.endswith('u') else ''
+            if op.startswith('mult'):
+                st['lo'] = Val('(%s%s * %s%s)' % (u, x.expr, u, y.expr))
+            else:
+                st['lo'] = Val('(%s%s / %s%s)' % (u, x.expr, u, y.expr))
+                st['hi'] = Val('(%s%s %% %s%s)' % (u, x.expr, u, y.expr))
+            return
+        if op in ('mflo', 'mfhi'):
+            v = st.get('lo' if op == 'mflo' else 'hi')
+            if v is None:
+                raise Fail('mf')
+            regs[a[0]] = v
+            return
+        if op == 'break':
+            return
         if op in ('negu', 'not'):
             s = get(st, a[1])
             regs[a[0]] = Val(('(-%s)' if op == 'negu' else '(~%s)') % s.expr)
@@ -378,7 +426,8 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
         st['regs']['f0'] = fv
 
     def cp(st):
-        return {'regs': dict(st['regs']), 'set': set(st['set']), 'cmp': st['cmp'], 'clobbered': set(st.get('clobbered', set()))}
+        return {'regs': dict(st['regs']), 'set': set(st['set']), 'cmp': st['cmp'], 'clobbered': set(st.get('clobbered', set())),
+                'lo': st.get('lo'), 'hi': st.get('hi')}
 
     def merge(a, b):
         m = cp(a)
@@ -406,7 +455,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
         for i in range(h + 1, len(ls) - 1):
             op, _, rest = ls[i].partition(' ')
             if op in BR and op != 'b' and rest and re.fullmatch(r'-?[0-9a-f]+', rest.split(',')[-1].strip()):
-                if int(rest.split(',')[-1].strip(), 16) // 4 == h:
+                if int(rest.split(',')[-1].strip(), 16) // 4 == h and not any(x == 'jr ra' for x in ls[h:i]):
                     e = i
         return e
 
@@ -524,8 +573,9 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                     exec1(st, ls[pc + 1], out)
                     pc = tgt
                     continue
-                if tgt <= pc:
+                if tgt <= pc and (ctx['structured'] or end is not None or loop_end(tgt) is not None):
                     raise Fail('loop')
+                # (unstructured: a conditional branch back to a shared tail is just another path)
                 likely = op in ('bnel', 'beql') or (op.endswith('l') and op != 'b')
                 base = op[:-1] if likely else op
                 if op == 'b':
@@ -842,7 +892,7 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
 
 def drafts(name, ls):
     ncalls = sum(1 for l in ls if l.startswith('jal ') or l.startswith('jalr '))
-    if ncalls > 8:
+    if ncalls > (16 if GCC else 8):
         raise Fail('many calls')
     outs = []
     seen = set()
