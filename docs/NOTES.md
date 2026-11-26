@@ -395,3 +395,12 @@
   only advance while a command is running) converts some near misses. A few 1-2 instruction near
   misses (delay-slot filling, argument set-up before null checks) resist both and may need a newer
   psp-gcc release than 1.7.1.
+- Own GCC 3.3.3 build (tools/gcc33/: public GNU source + small PSP patch: 16-byte stack alignment
+  for EABI, plus build fixes for modern hosts). With -mabi=eabi -mips2 -mgas -msplit-addresses
+  -mtune=r4000 it reproduces Sony 1.7.1 exactly on 264 / 384 matched CRI functions; the rest differ
+  in instruction scheduling (Sony has its own Allegrex pipeline model, not yet reproduced).
+- Sony 1.7.1 does have Allegrex patterns and builtins (__builtin_allegrex_ins/ext/min/max/...; insn
+  names insv_allegrex, extzv_allegrex), but plain C never reaches them (the standard insv/extzv
+  expanders are the unaligned-access ones), and __builtin_allegrex_ins generates wrong code
+  (ins on the wrong register, no copy). CRI's `addu v0,a0; ins v0,zero,0,5` is the correct form:
+  evidence for a later Sony release with that fixed, and that CRI's source uses the builtins.
