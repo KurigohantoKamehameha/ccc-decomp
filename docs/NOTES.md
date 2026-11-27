@@ -481,3 +481,16 @@
   without it. Check the SDK include folder on the PC.
 - Not yet: __ieee754_asinf (different source revision), _free_r / _realloc_r / malloc_extend_top
   (SN changes), the tail-call stubs at 0x089933C4..D8, the two abort-loops with a dead epilogue.
+
+## Session 29 — speeding up game code
+
+- `tools/twins/`: copy a matched function's source to opcode-identical unmatched ones, renaming
+  symbols position by position (twins_shift.py also shifts struct offsets). 105 functions.
+- `tools/m2c/`: m2c (`--valid-syntax`) drafts compile as-is. Two fixes matter for SNC:
+  pointer arithmetic (m2c writes byte offsets `p + 0xC` on typed pointers, SNC scales them;
+  m2cfix.py rewrites them as char-pointer adds) and a prototype context (mkctx.py: matched
+  sources + m2c's own signatures) so calls get their real argument counts (constructors pass
+  `this` on to the base call). Raw yield: ~20% at 8-20 instructions, ~6% at 21-150.
+- Permuter on SNC here: `PERM_WORK=/opt/gperm/w PERM_COMPILE=tools/perm_compile_snc.sh
+  PERM_CPP=1 PERM_WRAP=1 LM_REGION=game GCC_FLAGSETS="-O2 -Xc=cp" tools/gccperm_run.py
+  best.json 3 85` — 49 of 82 drafts within 3 instructions solved at 85 s each.
