@@ -18,7 +18,7 @@ sys.path.insert(0, 'tools')
 from target import lines_of  # noqa: E402
 
 # LM_REGION=cri drafts the CRI library (built with Sony psp-gcc) instead of the SNC game code.
-REGIONS = {'game': [(0x08804000, 0x0896E000), (0x0899EFF8, 0x089A67AC)], 'cri': [(0x0896E000, 0x08988000)]}
+REGIONS = {'game': [(0x08804000, 0x0896E000), (0x0899EFF8, 0x089A67AC)], 'cri': [(0x0896E000, 0x08987F38)], 'libc': [(0x08987F38, 0x089933E4)]}
 
 
 def in_region(a):
