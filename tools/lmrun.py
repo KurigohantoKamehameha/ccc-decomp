@@ -98,7 +98,11 @@ def compile_gcc(src, flags, tag):
 def compile_src(src, flags, tag):
     if flags.startswith('gcc'):
         return compile_gcc(src, flags, tag)
-    c = os.path.join(WORK, tag + '.c')
+    # 'CPP' in the flag set: compile as a .cpp file (full C++: bool etc.); -Xc=cp on a .c file
+    # is SNC's older C++ dialect without bool
+    cpp = 'CPP' in flags.split()
+    flags = ' '.join(x for x in flags.split() if x != 'CPP')
+    c = os.path.join(WORK, tag + ('.cpp' if cpp else '.c'))
     o = os.path.join(WORK, tag + '.o')
     open(c, 'w').write(src)
     if os.path.exists(o):
