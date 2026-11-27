@@ -1,0 +1,45 @@
+"""Run m2c over unmatched game functions -> CANDS (C/C++-compilable drafts).
+   m2c: git clone https://github.com/matt-kempster/m2c /opt/m2c
+usage: m2cdraft.py OUT.py MIN_INSNS MAX_INSNS [JOBS]"""
+import re, sys, os, glob, subprocess, multiprocessing as mp
+sys.path.insert(0, '/home/claude/ccc-decomp/tools'); os.chdir('/home/claude/ccc-decomp')
+import lm
+HDR = '''typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
+typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
+typedef long long s64; typedef unsigned long long u64;
+''' + open('/opt/m2c/m2c_macros.h').read().split('#ifndef M2C_MACROS_H')[1].rsplit('#endif', 1)[0].replace('#define M2C_MACROS_H', '')
+def unmatched(lo, hi):
+    done = set()
+    for f in glob.glob('src/*.cpp') + glob.glob('src/*/*.c') + glob.glob('src/*/*.cpp'):
+        m = re.search(r'0x([0-9A-F]{8})', open(f).read())
+        if m: done.add(int(m.group(1), 16))
+    out = []
+    for n, s, a in re.findall(r'^nonmatching (\w+), (0x[0-9A-F]+)\n\nglabel \w+\n\s*/\* [0-9A-F]+ ([0-9A-F]{8})', lm.TXT, re.M):
+        a = int(a, 16); s = int(s, 16) // 4
+        if (a < 0x0896E000 or 0x0899EFF8 <= a < 0x089A67AC) and a not in done and lo <= s <= hi:
+            out.append(n)
+    return out
+def run(n):
+    m = re.search(r'^(glabel %s\n.*?^endlabel %s\n)' % (n, n), lm.TXT, re.M | re.S)
+    path = '/opt/game/m2c_in/%s.s' % n
+    open(path, 'w').write('.set noat\n.set noreorder\n.section .text\n' + m.group(1))
+    try:
+        r = subprocess.run(['python3', '/opt/m2c/m2c.py', '--target', 'mipsel-gcc-c', '--valid-syntax', '--globals', 'used', path],
+                           capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        return n, None
+    out = r.stdout
+    if r.returncode or not out.strip() or 'M2C_ERROR' in out or 'goto' in out:
+        return n, None
+    return n, out
+if __name__ == '__main__':
+    os.makedirs('/opt/game/m2c_in', exist_ok=True)
+    names = unmatched(int(sys.argv[2]), int(sys.argv[3]))
+    with mp.Pool(int(sys.argv[4]) if len(sys.argv) > 4 else 4) as p:
+        res = p.map(run, names, chunksize=4)
+    C = {}
+    for n, out in res:
+        if out:
+            C[n] = [HDR + '#ifdef __cplusplus\nextern "C" {\n#endif\n' + out + '\n#ifdef __cplusplus\n}\n#endif\n']
+    open(sys.argv[1], 'w').write('CANDS = %r\n' % C)
+    print(len(names), 'functions;', len(C), 'clean m2c drafts')
