@@ -58,7 +58,7 @@ def sorted_stores(src):
 
 def run_chunk(jobs, k):
     job = base64.b64encode(zlib.compress(json.dumps({'flags': FLAGSETS[0], 'jobs': jobs}).encode())).decode()
-    env = dict(os.environ, WORK='/tmp/gccw%d' % k, GCC_DIR=os.environ.get('GCC_DIR', '/tmp/pspgcc'))
+    env = dict(os.environ, WORK=os.environ.get('GCC_WORK', '/tmp') + '/gccw%d' % k, GCC_DIR=os.environ.get('GCC_DIR', '/tmp/pspgcc'))
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'lmrun.py')],
                        input=job, capture_output=True, text=True, env=env)
     return r.stdout.splitlines()
@@ -112,10 +112,14 @@ def main():
             continue
         fl, src = labels[f][int(m.group(1))]
         a = lm.func_words(f)[1]
-        ver, opts = fl.split(None, 1)
+        if fl.split()[0] in NAMES:
+            ver, opts = fl.split(None, 1)
+            comp = NAMES[ver]
+        else:
+            comp, opts = 'SNC 1.2.7503.0', fl
         ext = '.cpp' if 'extern "C"' in src else '.c'
         open(os.path.join(outdir, f + ext), 'w').write(
-            '/* 0x%08X — matches %s %s. */\n%s\n' % (a, NAMES[ver], opts, src))
+            '/* 0x%08X — matches %s %s. */\n%s\n' % (a, comp, opts, src))
         got += 1
     json.dump(best, open('/tmp/gccbest.json', 'w'))
     open('/tmp/gccmiss.txt', 'w').write('\n'.join(sorted(miss)) + '\n')
