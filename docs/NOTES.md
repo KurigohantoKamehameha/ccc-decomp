@@ -461,3 +461,23 @@
 - func_089976DC matched with Sony gcc171 -frename-registers (not gcc33): try gcc171 on register-only near misses.
 - Tried and rejected as general Sony behaviour: -fpsp-store-order (keep stores in source order; fixes
   08998544's store order but breaks 20 CRI and 23 libgu matches), -frename-registers-tick, -keep.
+
+## Session 28 — libc/libm with SNC in the workspace
+
+- SNC runs here through wibo (built from decompals/wibo source, 32-bit static build). Keep
+  pspsnc.exe, its TMPDIR and the scratch dirs outside a crowded /tmp: wibo's case-insensitive
+  lookups rescan the directory, which made compiles ~20 s; outside /tmp they take ~30 ms.
+  `tools/gccmatch.py` accepts SNC flag sets (anything not starting with gcc), GCC_WORK sets the
+  scratch base.
+- The libc/libm is **newlib 1.9.0** compiled with SNC (`-O2`; sinf/cosf/tanf and
+  `__ieee754_sqrt` need `-O5`). malloc was built with `-DMALLOC_ALIGNMENT=16`.
+  `tools/newlib/`: build.sh (host cpp + stub headers + SNC), fingerprint.py (opcode-sequence
+  pairing against unmatched functions), rename_match.py (renames callees/data from the target's
+  relocations, then gccmatch checks the exact words).
+- 0x0898C338 is `__errno` (was named `__getreent`; same code). SNC treats a call to a function
+  named `__getreent` specially (different frame), so the old name broke every errno user.
+- Varargs (printf, fprintf, vsnprintf, vfprintf) need SN's own stdarg.h: the frame offset comes
+  from an intrinsic (`lui %hi(0x10)/addiu/andi 0xFFFF`), none of the builtin names in pspcfe work
+  without it. Check the SDK include folder on the PC.
+- Not yet: __ieee754_asinf (different source revision), _free_r / _realloc_r / malloc_extend_top
+  (SN changes), the tail-call stubs at 0x089933C4..D8, the two abort-loops with a dead epilogue.
