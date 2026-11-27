@@ -1,5 +1,5 @@
 """Run m2c over unmatched game functions -> CANDS (C/C++-compilable drafts).
-   m2c: git clone https://github.com/matt-kempster/m2c /opt/m2c
+   m2c: git clone https://github.com/matt-kempster/m2c /opt/m2c ; context: M2C_CTX=<tools/m2c/mkctx.py output>
 usage: m2cdraft.py OUT.py MIN_INSNS MAX_INSNS [JOBS]"""
 import re, sys, os, glob, subprocess, multiprocessing as mp
 sys.path.insert(0, '/home/claude/ccc-decomp/tools'); os.chdir('/home/claude/ccc-decomp')
@@ -24,13 +24,19 @@ def run(n):
     path = '/opt/game/m2c_in/%s.s' % n
     open(path, 'w').write('.set noat\n.set noreorder\n.section .text\n' + m.group(1))
     try:
-        r = subprocess.run(['python3', '/opt/m2c/m2c.py', '--target', 'mipsel-gcc-c', '--valid-syntax', '--globals', 'used', path],
+        r = subprocess.run(['python3', '/opt/m2c/m2c.py', '--target', 'mipsel-gcc-c', '--valid-syntax', '--globals', 'used'] + (['--context', os.environ['M2C_CTX']] if os.environ.get('M2C_CTX') else []) + [path],
                            capture_output=True, text=True, timeout=60)
     except subprocess.TimeoutExpired:
         return n, None
     out = r.stdout
     if r.returncode or not out.strip() or 'M2C_ERROR' in out or 'goto' in out:
         return n, None
+    if os.environ.get('M2C_CTX'):
+        # m2c leaves out declarations it took from the context: add the ones this draft uses
+        ctx = dict((m.group(1), l) for l in open(os.environ['M2C_CTX']) for m in [re.search(r'\b(func_[0-9A-F]{8})\(', l)] if m)
+        used = set(re.findall(r'\bfunc_[0-9A-F]{8}\b', out)) - {n}
+        declared = set(re.findall(r'^[A-Za-z_][\w ]*[\s\*](func_[0-9A-F]{8})\(', out, re.M))
+        out = ''.join(ctx[u] for u in sorted(used - declared) if u in ctx) + out
     return n, out
 if __name__ == '__main__':
     os.makedirs('/opt/game/m2c_in', exist_ok=True)
@@ -42,6 +48,9 @@ if __name__ == '__main__':
         if out:
             s = HDR + '#ifdef __cplusplus\nextern "C" {\n#endif\n' + out + '\n#ifdef __cplusplus\n}\n#endif\n'
             # SNC scales void* arithmetic by 4, so m2c's `void *p; p + 0xC` needs char pointers
-            C[n] = [s, re.sub(r'\bvoid \*', 's8 *', s)]
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            from m2cfix import ptrfix
+            v = ptrfix(s)
+            C[n] = list(dict.fromkeys([s, v, re.sub(r'\bvoid \*', 's8 *', v)]))
     open(sys.argv[1], 'w').write('CANDS = %r\n' % C)
     print(len(names), 'functions;', len(C), 'clean m2c drafts')
