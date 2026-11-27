@@ -494,3 +494,8 @@
 - Permuter on SNC here: `PERM_WORK=/opt/gperm/w PERM_COMPILE=tools/perm_compile_snc.sh
   PERM_CPP=1 PERM_WRAP=1 LM_REGION=game GCC_FLAGSETS="-O2 -Xc=cp" tools/gccperm_run.py
   best.json 3 85` — 49 of 82 drafts within 3 instructions solved at 85 s each.
+- Permuter yield by starting diff: 1-3 → 49/82, 4-5 → 8/16, 6-8 → 0/11 (180 s each).
+- 150-500 instructions: m2c gives clean drafts for 150/430 (no context; the prototype context
+  clashes on these), but the few that compile are 80+ instructions off. Big functions need hand
+  work; m2c output is only a starting point. Only 249 jalr in all game code: virtual calls are
+  rare, so struct layouts matter more than class/vtable headers (168 vtables, 430 functions).

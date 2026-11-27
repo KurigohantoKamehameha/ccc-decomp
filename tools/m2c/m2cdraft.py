@@ -4,7 +4,8 @@ usage: m2cdraft.py OUT.py MIN_INSNS MAX_INSNS [JOBS]"""
 import re, sys, os, glob, subprocess, multiprocessing as mp
 sys.path.insert(0, '/home/claude/ccc-decomp/tools'); os.chdir('/home/claude/ccc-decomp')
 import lm
-HDR = '''typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
+HDR = '''#define NULL 0
+typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
 ''' + open('/opt/m2c/m2c_macros.h').read().split('#ifndef M2C_MACROS_H')[1].rsplit('#endif', 1)[0].replace('#define M2C_MACROS_H', '')
