@@ -40,6 +40,8 @@ if __name__ == '__main__':
     C = {}
     for n, out in res:
         if out:
-            C[n] = [HDR + '#ifdef __cplusplus\nextern "C" {\n#endif\n' + out + '\n#ifdef __cplusplus\n}\n#endif\n']
+            s = HDR + '#ifdef __cplusplus\nextern "C" {\n#endif\n' + out + '\n#ifdef __cplusplus\n}\n#endif\n'
+            # SNC scales void* arithmetic by 4, so m2c's `void *p; p + 0xC` needs char pointers
+            C[n] = [s, re.sub(r'\bvoid \*', 's8 *', s)]
     open(sys.argv[1], 'w').write('CANDS = %r\n' % C)
     print(len(names), 'functions;', len(C), 'clean m2c drafts')

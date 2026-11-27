@@ -20,7 +20,7 @@ best = json.load(open(sys.argv[1]))
 maxd, secs = int(sys.argv[2]), int(sys.argv[3])
 perm = sys.argv[4] if len(sys.argv) > 4 else '/tmp/decomp-permuter'
 G = '/tmp/pspgcc'
-work = '/tmp/gperm/w'
+work = os.environ.get('PERM_WORK', '/tmp/gperm/w')
 OUT = os.environ.get('PERM_OUT', 'src/cri')
 os.makedirs(work, exist_ok=True)
 TRIED = os.environ.get('PERM_TRIED', '/tmp/gperm/tried.txt')
@@ -35,6 +35,9 @@ for d, f in todo:
         os.environ['PERM_EXTRA'] = ' '.join(o for o in best[f][2].split()[1:] if o not in base)
         os.environ['GCC_FLAGSETS'] = best[f][2]
     tmp = tempfile.NamedTemporaryFile('w', suffix='.cpp', delete=False)
+    if os.environ.get('PERM_CPP'):
+        # expand macros/typedef headers (m2c drafts) so the permuter's C parser accepts them
+        src = subprocess.run(['gcc', '-E', '-P', '-x', 'c', '-'], input=src, capture_output=True, text=True).stdout
     tmp.write(src)
     tmp.close()
     out = subprocess.run([sys.executable, 'tools/permprep.py', f, tmp.name, work], capture_output=True, text=True)
@@ -66,6 +69,8 @@ for d, f in todo:
     if zero:
         s = open(zero[0]).read()
         # plain C: gccmatch compiles sources without extern "C" with cc1
-        bf = '/tmp/gperm/b_%s.py' % f
+        bf = os.path.join(work, 'b_%s.py' % f)
+        if os.environ.get('PERM_WRAP'):
+            s = 'extern "C" {\n' + s + '\n}\n'
         open(bf, 'w').write('CANDS = %r\n' % {f: [s]})
-        subprocess.run([sys.executable, 'tools/gccmatch.py', OUT, bf], env=dict(os.environ, LM_REGION='cri', GCC_FLAGSETS=os.environ.get('GCC_FLAGSETS', 'gcc171 -O2 -G0')))
+        subprocess.run([sys.executable, 'tools/gccmatch.py', OUT, bf], env=dict(os.environ, LM_REGION=os.environ.get('LM_REGION', 'cri'), GCC_FLAGSETS=os.environ.get('GCC_FLAGSETS', 'gcc171 -O2 -G0')))
