@@ -24,7 +24,7 @@ extern int D_08A2C7F8;
 undefined4 * func_08805588(undefined4 *param_1);
 int func_08873CE8(int param_1,undefined4 param_2,undefined4 param_3);
 undefined4 func_0888CD5C(undefined4 param_1);
-void func_0888DC38(int param_1);
+void ModeSelect_LoadAssets(int param_1);
 undefined4 * func_0890EF1C(undefined4 *param_1,undefined4 param_2);
 void func_0890F250(int param_1,int param_2);
 
@@ -39,7 +39,7 @@ int func_0888DB1C(int param_1)
   *(undefined4 *)(param_1 + 0x48) = 0;
   *(undefined4 *)(param_1 + 500) = 1;
   func_0890F250(D_08A29A48,param_1);
-  func_0888DC38(param_1);
+  ModeSelect_LoadAssets(param_1);
   D_08A28C10 = param_1;
   return param_1;
 }

@@ -62,14 +62,14 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_0887555C(void);
+void Equip_RequestPack(void);
 int func_0888CFB8(void);
 int func_088A2A78(void);
 void func_08889F3C(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x49C) == 0) {
         func_0888CFB8();
         func_088A2A78();
-        func_0887555C();
+        Equip_RequestPack();
         M2C_FIELD(arg0, u8 *, 0x49C) = 1U;
     }
 }
