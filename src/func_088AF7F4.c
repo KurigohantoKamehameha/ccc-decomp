@@ -21,7 +21,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 extern int D_089BAB08;
 extern int D_08A29A48;
 extern int D_08A2CB18;
-undefined4 * func_088B670C(undefined4 *param_1);
+undefined4 * Layout_Init(undefined4 *param_1);
 undefined4 * func_0890EF1C(undefined4 *param_1,undefined4 param_2);
 void func_0890F160(int param_1,int param_2);
 void func_0890F250(int param_1,int param_2);
@@ -36,8 +36,8 @@ int func_088AF7F4(int param_1)
 
   func_0890EF1C(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2CB18;
-  func_088B670C(param_1 + 0x50);
-  func_088B670C(param_1 + 0xb0);
+  Layout_Init(param_1 + 0x50);
+  Layout_Init(param_1 + 0xb0);
   func_089A3D5C(param_1 + 0x110);
   *(undefined4 *)(param_1 + 0x128) = 0;
   *(undefined4 *)(param_1 + 300) = 0;

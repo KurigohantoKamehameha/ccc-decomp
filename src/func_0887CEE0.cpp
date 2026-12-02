@@ -18,7 +18,7 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 extern char D_089B697C[1];
-int func_088B6EEC(...);
+int Layout_ShowPartNamed(...);
 int func_088B6F70(...);
 
 void func_0887CEE0(int param_1,int param_2)
@@ -28,10 +28,10 @@ void func_0887CEE0(int param_1,int param_2)
 
   p0 = (void *)(param_1 + 0x50);
   if (param_2 < 0) {
-    func_088B6EEC(p0,(int)D_089B697C,'\0');
+    Layout_ShowPartNamed(p0,(int)D_089B697C,'\0');
   }
   else {
-    func_088B6EEC(p0,(int)D_089B697C,'\x01');
+    Layout_ShowPartNamed(p0,(int)D_089B697C,'\x01');
     func_088B6F70(p0,(int)D_089B697C,param_2);
   }
   return;

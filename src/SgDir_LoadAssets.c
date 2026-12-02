@@ -23,7 +23,7 @@ extern int D_089B9F38;
 extern char D_089B9F48[1];
 extern char D_089B9F68[1];
 extern char D_089B9F88[1];
-extern int D_08A29AA0;
+extern int g_Sound;
 
 int func_088E45B0();
 int func_088E5674();
@@ -47,7 +47,7 @@ void SgDir_LoadAssets(int param_1)
       func_089A3694(param_1 + 0x1f0,&D_089B9F38,0);
     }
     else {
-      func_08911D38(D_08A29AA0,0xd);
+      func_08911D38(g_Sound,0xd);
       func_089A3694(param_1 + 0x1f0,&D_089B9F18,0);
     }
   }

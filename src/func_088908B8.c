@@ -19,7 +19,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 void func_08890874(int param_1);
-undefined4 func_088BBB48(int param_1);
+undefined4 Se_Play(int param_1);
 
 void func_088908B8(int param_1)
 
@@ -33,7 +33,7 @@ void func_088908B8(int param_1)
     *(undefined1 *)(param_1 + 0x340) = 0;
     return;
   }
-  func_088BBB48(10);
+  Se_Play(10);
   iVar1 = *(int *)(param_1 + 0x32c) + -1;
   *(int *)(param_1 + 0x32c) = iVar1;
   if (iVar1 < 0) {

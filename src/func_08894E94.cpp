@@ -64,7 +64,7 @@ extern "C" {
 #endif
 M2C_UNK func_0880555C(M2C_UNK *);
 M2C_UNK func_0888CE4C(s32);
-M2C_UNK func_088B69F4(s32);
+M2C_UNK Layout_Release(s32);
 M2C_UNK func_088E46E4(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
 M2C_UNK func_088F06EC(M2C_UNK);
@@ -74,8 +74,8 @@ extern M2C_UNK D_08B654F8;
 
 void func_08894E94(s32 arg0) {
     func_0888CE4C(arg0 + 0x7F0);
-    func_088B69F4(arg0 + 0xB0);
-    func_088B69F4(arg0 + 0x50);
+    Layout_Release(arg0 + 0xB0);
+    Layout_Release(arg0 + 0x50);
     func_0880555C(&D_08B654F8);
     func_088F06EC(0x13B);
     func_088E5754(0x416);

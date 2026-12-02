@@ -68,7 +68,7 @@ M2C_UNK func_0888CE4C(s32);
 M2C_UNK func_088B11C8(s32);
 M2C_UNK func_088B1600(s32);
 M2C_UNK func_088B18E8(s32);
-M2C_UNK func_088B69F4(s32);
+M2C_UNK Layout_Release(s32);
 M2C_UNK func_088E46E4(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
 M2C_UNK func_088F06EC(M2C_UNK);
@@ -82,7 +82,7 @@ void func_088B0B0C(s32 arg0) {
     func_088B1600(arg0 + 0x360);
     func_088B18E8(arg0 + 0xB10);
     func_0888CE4C(arg0 + 0xF20);
-    func_088B69F4(arg0 + 0x50);
+    Layout_Release(arg0 + 0x50);
     func_0880555C(&D_08B655B8);
     func_088F06EC(0x136);
     func_088E5754(0x407);

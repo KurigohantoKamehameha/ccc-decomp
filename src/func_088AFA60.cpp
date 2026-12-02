@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088B69F4(s32);
+M2C_UNK Layout_Release(s32);
 M2C_UNK func_088E46E4(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
 M2C_UNK func_088F06EC(M2C_UNK);
@@ -80,8 +80,8 @@ void func_088AFA60(void *arg0) {
     u32 var_s3;
     void *var_s2;
 
-    func_088B69F4(((void *)((s8 *)arg0 + 0xB0)));
-    func_088B69F4(((void *)((s8 *)arg0 + 0x50)));
+    Layout_Release(((void *)((s8 *)arg0 + 0xB0)));
+    Layout_Release(((void *)((s8 *)arg0 + 0x50)));
     if (func_089564A4() != 0) {
         func_089564D0();
     }

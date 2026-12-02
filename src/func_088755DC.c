@@ -28,7 +28,7 @@ int func_0887402C();
 int func_088740C8();
 int func_0888CD5C();
 int func_0889C9AC();
-int func_088B670C();
+int Layout_Init();
 int func_088B9400();
 int func_088BB8C4();
 int func_0890EF1C();
@@ -45,7 +45,7 @@ int func_088755DC(int param_1,undefined4 param_2,undefined4 param_3)
 
   func_0890EF1C(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2C618;
-  func_088B670C(param_1 + 0x50);
+  Layout_Init(param_1 + 0x50);
   func_08988594(param_1 + 0xb0,5,0x50,func_088B9400);
   func_08988594(param_1 + 0x240,2,0x50,func_088B9400);
   func_08988594(param_1 + 0x2e0,2,0x50,func_088B9400);
