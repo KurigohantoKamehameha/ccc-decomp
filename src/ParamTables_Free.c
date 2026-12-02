@@ -29,21 +29,21 @@ extern int g_SkillDataTbl;
 extern int g_ChaDataText;
 extern int D_08A28384;
 extern int D_08A28388;
-undefined4 func_0890C958(int param_1);
+undefined4 File_Free(int param_1);
 
-void func_08823BC0(void)
+void ParamTables_Free(void)
 
 {
   D_08A28388 = 0;
-  func_0890C958(D_08A28384);
-  func_0890C958(g_ServantParamTbl);
-  func_0890C958(g_MasterParamTbl);
-  func_0890C958(g_EnemyParamTbl);
-  func_0890C958(g_AtkDataTbl);
-  func_0890C958(g_EnemyAtkTbl);
-  func_0890C958(g_MySvtSkillTbl);
-  func_0890C958(g_ServantAtkTbl);
-  func_0890C958(g_SkillDataTbl);
-  func_0890C958(g_ChaDataText);
+  File_Free(D_08A28384);
+  File_Free(g_ServantParamTbl);
+  File_Free(g_MasterParamTbl);
+  File_Free(g_EnemyParamTbl);
+  File_Free(g_AtkDataTbl);
+  File_Free(g_EnemyAtkTbl);
+  File_Free(g_MySvtSkillTbl);
+  File_Free(g_ServantAtkTbl);
+  File_Free(g_SkillDataTbl);
+  File_Free(g_ChaDataText);
   return;
 }

@@ -67,7 +67,7 @@ s32 func_088D4E70(void *);
 M2C_UNK func_088E46E4(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
 M2C_UNK func_088F06EC(s32);
-M2C_UNK func_0890C958(s32);
+M2C_UNK File_Free(s32);
 M2C_UNK func_08911DD8(s32, M2C_UNK);
 M2C_UNK func_089564D0(u8);
 M2C_UNK func_0895668C(s32);
@@ -94,7 +94,7 @@ void func_088D4A54(void *arg0) {
     var_s0 = ((void *)((s8 *)arg0 + 4));
     do {
         func_0895668C(M2C_FIELD(var_s0, s32 *, 0x148));
-        func_0890C958(M2C_FIELD(var_s0, s32 *, 0x148));
+        File_Free(M2C_FIELD(var_s0, s32 *, 0x148));
         M2C_FIELD(var_s0, s32 *, 0x148) = 0;
         var_s1 -= 1;
         var_s0 = (void *)((s8 *)var_s0 - 4);

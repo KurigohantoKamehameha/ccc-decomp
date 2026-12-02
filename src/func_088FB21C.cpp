@@ -6,5 +6,5 @@ extern "C" int func_088FB4B8(S1*, int);
 extern "C" int func_08988760(int, int, int, void*, int, int);
 extern "C" int func_0890CC84(int);
 extern "C" int func_088FDFA0(S1*);
-extern "C" int func_0890C958(int);
-extern "C" void func_088FB21C(S1* p0){ func_089028BC(); if (!(p0->f130 == 0)) { func_088FB4B8(p0, p0->f130); p0->f130 = 0; } if (!(p0->f134 == 0)) { func_088FB4B8(p0, p0->f134); p0->f134 = 0; } if (!(p0->f140 == 0)) { func_08988760(p0->f140, -1, 0x18, (&func_088F0638), 0x1, 0); p0->f140 = 0; } if (!(p0->f8 != 0)) { if (!(p0->f4 == 0)) { func_0890CC84(p0->f4); func_088FDFA0(p0); func_0890C958(p0->f4); p0->f4 = 0; } } return; }
+extern "C" int File_Free(int);
+extern "C" void func_088FB21C(S1* p0){ func_089028BC(); if (!(p0->f130 == 0)) { func_088FB4B8(p0, p0->f130); p0->f130 = 0; } if (!(p0->f134 == 0)) { func_088FB4B8(p0, p0->f134); p0->f134 = 0; } if (!(p0->f140 == 0)) { func_08988760(p0->f140, -1, 0x18, (&func_088F0638), 0x1, 0); p0->f140 = 0; } if (!(p0->f8 != 0)) { if (!(p0->f4 == 0)) { func_0890CC84(p0->f4); func_088FDFA0(p0); File_Free(p0->f4); p0->f4 = 0; } } return; }

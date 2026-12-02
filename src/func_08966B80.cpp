@@ -15,7 +15,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-int func_088249FC(int);
+int SkillData_Get12(int);
 s32 func_08820C68(M2C_UNK);
 s32 func_088286D4(s32, s32, M2C_UNK);
 extern s32 D_08A2B618;
@@ -57,7 +57,7 @@ s32 func_08966B80(void)
     {
       do
       {
-        temp_v0 = func_088249FC(func_088286D4(temp_s0, var_s2, 2));
+        temp_v0 = SkillData_Get12(func_088286D4(temp_s0, var_s2, 2));
         switch (temp_v0)
         {
           if (1)

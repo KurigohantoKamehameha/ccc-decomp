@@ -21,7 +21,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern char D_089AFD54[1];
 extern int D_08A28350;
 int File_Load();
-int func_0890C958();
+int File_Free();
 int func_0898D2BC();
 int strcpy();
 
@@ -44,7 +44,7 @@ void func_08820B3C(void)
       D_08A28350 = D_08A28350 + 1;
       iVar2 = *piVar3;
     }
-    func_0890C958(piVar1);
+    File_Free(piVar1);
   }
   return;
 }
