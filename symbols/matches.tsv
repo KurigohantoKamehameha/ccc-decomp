@@ -1,5 +1,6 @@
 src/Actor_FindByKind.cpp	08820C04	SNC 1.2.7503.0	-O2 CPP
 src/Actor_FindByName.cpp	08820E00	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Actor_GetPos.cpp	08809AD4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Actor_UpdateScript.cpp	0881AF84	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_ReleasePack.cpp	088BD868	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_RequestPack.cpp	088BD728	SNC 1.2.7503.0	-O2 CPP
@@ -7,6 +8,7 @@ src/Atrac_AddData.cpp	089109A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Backlog_Clear.cpp	0895854C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/BattleHud_Init.c	088568B0	SNC 1.2.7503.0	-O2
 src/Battle_Exit.cpp	0884E774	SNC 1.2.7503.0	-O2 CPP
+src/Battle_Get.cpp	0884C7F8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Beginning_ReleasePack.cpp	088C814C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Beginning_RequestPack.cpp	088C7F24	SNC 1.2.7503.0	-O2 CPP
 src/BgField_Get.cpp	0895DFB8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -807,7 +809,6 @@ src/func_08809508.cpp	08809508	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08809A18.cpp	08809A18	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08809A38.cpp	08809A38	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08809AB4.cpp	08809AB4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08809AD4.cpp	08809AD4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880A0E8.cpp	0880A0E8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880A710.cpp	0880A710	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880A730.cpp	0880A730	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1242,7 +1243,6 @@ src/func_0884C70C.cpp	0884C70C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0884C734.cpp	0884C734	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0884C75C.cpp	0884C75C	SNC 1.2.7503.0	-O2 CPP
 src/func_0884C7D8.cpp	0884C7D8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0884C7F8.cpp	0884C7F8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0884C85C.cpp	0884C85C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0884C938.cpp	0884C938	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0884CA70.cpp	0884CA70	SNC 1.2.7503.0	-O2 -Xc=cp

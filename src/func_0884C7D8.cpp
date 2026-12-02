@@ -63,10 +63,10 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 void func_0883FAF4(void);
-extern s32 D_08A285E4;
+extern s32 g_Battle;
 
 void func_0884C7D8(void) {
-    D_08A285E4 = 0;
+    g_Battle = 0;
     func_0883FAF4();
 }
 

@@ -15,12 +15,12 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-int func_0884C7F8(void);
+int Battle_Get(void);
 s32 func_0884C6D0(void)
 {
   s32 *new_var;
   s32 temp_v0;
-  temp_v0 = func_0884C7F8();
+  temp_v0 = Battle_Get();
   if (temp_v0 != 0)
   {
     new_var = (s32 *) (((s8 *) temp_v0) + 0xF4);
