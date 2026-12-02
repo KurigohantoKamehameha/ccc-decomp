@@ -51,6 +51,7 @@ src/MoveSelect_LoadAssets.c	088CC63C	SNC 1.2.7503.0	-O2
 src/NameEntry_LoadAssets.cpp	0888EFA8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/OptionMenu_ReleasePack.cpp	08894F14	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Osioki_ReleasePack.c	088980A4	SNC 1.2.7503.0	-O2
+src/Pad_Init.cpp	0890E80C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Pak_PendingCount.cpp	0890DA38	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ParamTables_Free.c	08823BC0	SNC 1.2.7503.0	-O2
 src/ReizyuLeo_LoadAssets.c	0889A9B0	SNC 1.2.7503.0	-O2
@@ -2699,7 +2700,6 @@ src/func_0890E758.cpp	0890E758	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E7A8.cpp	0890E7A8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E7E8.cpp	0890E7E8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E804.cpp	0890E804	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0890E80C.cpp	0890E80C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E870.cpp	0890E870	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E89C.cpp	0890E89C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E8CC.cpp	0890E8CC	SNC 1.2.7503.0	-O2 -Xc=cp

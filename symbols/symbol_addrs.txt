@@ -593,3 +593,5 @@ Proc_Render3D = 0x08819174; // type:func
 Model_SetHands = 0x0880ADEC; // type:func
 Actor_FindByKind = 0x08820C04; // type:func
 Actor_FindByName = 0x08820E00; // type:func
+Pad_Update = 0x0890EA08; // type:func
+Pad_Init = 0x0890E80C; // type:func
