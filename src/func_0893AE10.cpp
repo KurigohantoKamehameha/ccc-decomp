@@ -63,14 +63,14 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 void * func_0890EF1C(void *, int);
-void * func_0893A6CC(void *);
+void * Script_Init(void *);
 void * func_0893ADE4(void *);
 extern M2C_UNK D_08A2D178;
 
 void *func_0893AE10(void *arg0) {
     func_0890EF1C(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2D178;
-    func_0893A6CC(((void *)((s8 *)arg0 + 0x50)));
+    Script_Init(((void *)((s8 *)arg0 + 0x50)));
     func_0893ADE4(((void *)((s8 *)arg0 + 0x130)));
     M2C_FIELD(arg0, s32 *, 0x48) = 0x100;
     return arg0;

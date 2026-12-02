@@ -16,13 +16,13 @@ typedef int code();
 typedef unsigned short word;
 typedef unsigned int dword;
 undefined4 func_0893A7B8(int param_1, int *param_2);
-undefined4 func_0893A7F0(int param_1, undefined4 param_2);
+undefined4 Script_LoadFile(int param_1, undefined4 param_2);
 undefined4 func_0881E900(int param_1, uint *param_2, undefined4 param_3)
 {
   unsigned char new_var;
   if (param_1 == 0)
   {
-    func_0893A7F0(param_2, param_3);
+    Script_LoadFile(param_2, param_3);
     return 1;
   }
   new_var = (!param_3) && (!param_3);

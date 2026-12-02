@@ -19,7 +19,7 @@ typedef unsigned int dword;
 int memset();
 int Vfpu_Mat4Identity();
 int memcpy();
-undefined4 *func_0893A6CC(undefined4 *param_1)
+undefined4 *Script_Init(undefined4 *param_1)
 {
   undefined4 auStack_50[16];
   undefined4 *new_var;

@@ -31,7 +31,7 @@ int func_088B9400();
 int func_088BA844();
 int __vec_new();
 
-int func_088568B0(int param_1)
+int BattleHud_Init(int param_1)
 
 {
   Layout_Init();
