@@ -29,7 +29,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern int D_08A27468;
 void func_0882E114(void * p0, float p1);
 void func_0882E168(void * p0, int p1, float p2);
-int func_0884C7F8();
+int Battle_Get();
 int func_08866618();
 
 int func_088681C0(float param_1,int param_2,int param_3,int param_4)
@@ -37,7 +37,7 @@ int func_088681C0(float param_1,int param_2,int param_3,int param_4)
 {
   int iVar1;
 
-  if ((param_3 < 0) || (iVar1 = func_0884C7F8(), iVar1 == 0)) {
+  if ((param_3 < 0) || (iVar1 = Battle_Get(), iVar1 == 0)) {
     return 0;
   }
   iVar1 = func_08866618(param_2,param_4);

@@ -62,13 +62,13 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_0884C7F8(void);
+int Battle_Get(void);
 void Layout_PlayMotion(void *, int, int, int);
 void func_08857C08(void *arg0, s32 arg1) {
     s32 temp_a0;
     s32 temp_v0;
 
-    temp_v0 = func_0884C7F8();
+    temp_v0 = Battle_Get();
     if ((temp_v0 != 0) && ((temp_a0 = M2C_FIELD(temp_v0, s32 *, 0x400), (temp_a0 == 0)) || (temp_a0 == 4) || (temp_a0 == 5) || (temp_a0 == 7) || (temp_a0 == 8) || (temp_a0 == 0xA))) {
         M2C_FIELD(arg0, s32 *, 0x90C) = arg1;
         if (arg1 != -1) {

@@ -15,13 +15,13 @@ typedef unsigned char bool;
 typedef int code();
 typedef unsigned short word;
 typedef unsigned int dword;
-undefined4 func_0884C7F8(void);
+undefined4 Battle_Get(void);
 void func_088410B0(int param_1, int param_2)
 {
   int iVar1;
   undefined4 uVar2;
   unsigned char new_var;
-  iVar1 = func_0884C7F8();
+  iVar1 = Battle_Get();
   if (iVar1 != 0)
   {
     if ((param_2 < 0) || (param_2 > 3))

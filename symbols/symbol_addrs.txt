@@ -732,3 +732,7 @@ g_LayoutRes = 0x08B672D8;
 List_Init = 0x0890EF1C; // type:func
 List_Release = 0x0890F004; // type:func
 List_PushBack = 0x0890F250; // type:func
+Chunk_Find = 0x08805684; // type:func
+Actor_GetPos = 0x08809AD4; // type:func
+Battle_Get = 0x0884C7F8; // type:func
+g_Battle = 0x08A285E4;
