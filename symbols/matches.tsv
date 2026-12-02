@@ -57,6 +57,8 @@ src/ParamTables_Free.c	08823BC0	SNC 1.2.7503.0	-O2
 src/ReizyuLeo_LoadAssets.c	0889A9B0	SNC 1.2.7503.0	-O2
 src/Reizyu_LoadAssets.c	0889A714	SNC 1.2.7503.0	-O2
 src/RenderTask_Clear.cpp	0891BD20	SNC 1.2.7503.0	-O2 -Xc=cp
+src/SaveData_InitParams.cpp	08915400	SNC 1.2.7503.0	-O2 -Xc=cp
+src/SaveData_LoadIconFile.c	08915714	SNC 1.2.7503.0	-O2
 src/SaveMenu_ReleasePack.cpp	0889B480	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScriptOp_12.cpp	0892104C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScriptOp_31.cpp	08925434	SNC 1.2.7503.0	-O2 CPP
@@ -2798,10 +2800,8 @@ src/func_08914DA0.cpp	08914DA0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08914DBC.cpp	08914DBC	SNC 1.2.7503.0	-O2 CPP
 src/func_08914F28.cpp	08914F28	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089153B0.cpp	089153B0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08915400.cpp	08915400	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089156FC.cpp	089156FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08915708.cpp	08915708	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08915714.c	08915714	SNC 1.2.7503.0	-O2
 src/func_08915750.cpp	08915750	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089157E8.c	089157E8	SNC 1.2.7503.0	-O2
 src/func_089158C4.cpp	089158C4	SNC 1.2.7503.0	-O2 -Xc=cp
