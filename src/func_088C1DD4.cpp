@@ -63,12 +63,12 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 int func_08805724(void);
-M2C_UNK func_08874714(void *);
+M2C_UNK PopupDialog_Draw(void *);
 extern M2C_UNK D_08B5D228;
 
 void func_088C1DD4(void *arg0) {
     if ((M2C_FIELD(&D_08B5D228, s32 *, 4) & 0x10) && (M2C_FIELD(arg0, s32 *, 0x26A4) != 0) && (func_08805724() == 0)) {
-        func_08874714(((void *)((s8 *)arg0 + 0x14C0)));
+        PopupDialog_Draw(((void *)((s8 *)arg0 + 0x14C0)));
     }
 }
 
