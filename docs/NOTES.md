@@ -499,3 +499,21 @@
   clashes on these), but the few that compile are 80+ instructions off. Big functions need hand
   work; m2c output is only a starting point. Only 249 jalr in all game code: virtual calls are
   rare, so struct layouts matter more than class/vtable headers (168 vtables, 430 functions).
+
+## Session 30 — the 272 smallest game functions (≤16 instructions)
+
+- 241 of 271 matched (one, 0x088F31CC, was not small: `Camera_ApplyViewport` sat at 0x088F3200,
+  mid-function; it now starts at 0x088F31CC. 0x08957828 was a 2-instruction loop plus the next
+  function; 0x08957830 is now its own symbol).
+- SNC dialects: `-Xc=cp` on a `.c` file is an older C++ without `bool`; a `.cpp` file (lmrun flag
+  token `CPP`) is full C++ and reproduces every matched source tried. Use both.
+- Pointer-to-member wrappers (50 at 0x089A....): PMF is `{short d; short i; void *f;}` passed by
+  value; the wrapper copies it into two locals (`struct PMF x, y; x = v; y = v;` in the right
+  order) and passes one. Generator: the s_pmf4 pattern (all decl/copy/pass orders).
+- One function (0x0890776C) needs `-g`; debug info changes SNC's scheduling. Re-running 1,439 m2c
+  drafts with -g matched none, so it is per-file, not global.
+- 0x0896DAEC/0x0896DD98 are GCC-compiled runtime stubs (`.c`, psp-gcc flag sets).
+- Left (30): register-allocation or delay-slot quirks the permuter could not fix in 150-220 s
+  (e.g. 0x0883FE08's `ori v0,0` hoisted into the last bne, 0x08898674 loading into $a0,
+  0x0887D160 comparing `7 < i` with 7 in a register, 0x088057F4 folding %lo into the store).
+  tools/sdiff_snc.sh FUNC FILE [flags] shows target vs SNC output side by side.
