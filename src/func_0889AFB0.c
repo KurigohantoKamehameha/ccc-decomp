@@ -27,7 +27,7 @@ void func_088B9808(int param_1,uint param_2);
 void func_088B9860(char *param_1);
 void func_088BA88C(int param_1,uint param_2);
 void Mem_Free(undefined4 param_1);
-void func_0890F004(undefined4 *param_1,uint param_2);
+void List_Release(undefined4 *param_1,uint param_2);
 void func_089A2CBC(int param_1,uint param_2);
 
 void func_0889AFB0(int param_1,uint param_2)
@@ -47,7 +47,7 @@ void func_0889AFB0(int param_1,uint param_2)
     func_088BA88C(param_1 + 0x110,2);
     func_0888CD84(param_1 + 0xb0,2);
     Layout_Delete(param_1 + 0x50,2);
-    func_0890F004(param_1,0);
+    List_Release(param_1,0);
     if ((param_2 & 1) != 0) {
       Mem_Free(param_1);
     }

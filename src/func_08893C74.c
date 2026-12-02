@@ -31,10 +31,10 @@ int Layout_Init();
 int func_088B67B0();
 int func_088B6F70();
 int Layout_SetFlags();
-int func_088E45B0();
-int func_0890EF1C();
+int LayoutRes_Load();
+int List_Init();
 int func_0890F160();
-int func_0890F250();
+int List_PushBack();
 
 int func_08893C74(int param_1)
 
@@ -44,7 +44,7 @@ int func_08893C74(int param_1)
   uint uVar3;
   int iVar4;
 
-  func_0890EF1C(param_1,0);
+  List_Init(param_1,0);
   iVar4 = param_1 + 0x50;
   *(undefined **)(param_1 + 0x44) = &D_08A2C898;
   Layout_Init(iVar4);
@@ -52,7 +52,7 @@ int func_08893C74(int param_1)
   *(undefined4 *)(param_1 + 0xb4) = 0;
   func_08805588(param_1 + 0xb8);
   *(undefined1 *)(param_1 + 0xc4) = 0;
-  iVar1 = func_088E45B0(D_089B8540,0x4e,1);
+  iVar1 = LayoutRes_Load(D_089B8540,0x4e,1);
   if ((iVar1 == 0) ||
      (iVar1 = func_088054F8(D_089B8564,param_1 + 0xb0,param_1 + 0xb4),
      iVar1 == 0)) {
@@ -68,7 +68,7 @@ int func_08893C74(int param_1)
     ppuVar2 = ppuVar2 + 2;
   } while (uVar3 < 2);
   Layout_SetFlags(iVar4,D_08A29338);
-  func_0890F250(D_08A29A48,param_1);
+  List_PushBack(D_08A29A48,param_1);
   func_0890F160(param_1,7);
   return param_1;
 }

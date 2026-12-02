@@ -76,6 +76,8 @@ src/ItemMenu_ReleasePack.cpp	08887B14	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Item_Count.cpp	08804E38	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Item_Find.cpp	08804624	SNC 1.2.7503.0	-O2 CPP
 src/Item_GetByIndex.cpp	088046EC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutRes_Load.cpp	088E45B0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutRes_Unload.cpp	088E46E4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_ClearFlags.cpp	088B87F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_Delete.cpp	088B6764	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_FindPart.cpp	088B894C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2426,8 +2428,6 @@ src/func_088E4210.cpp	088E4210	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E4284.cpp	088E4284	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E430C.cpp	088E430C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E4398.cpp	088E4398	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088E45B0.cpp	088E45B0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088E46E4.cpp	088E46E4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E4740.cpp	088E4740	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E4AC0.cpp	088E4AC0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E4AE0.cpp	088E4AE0	SNC 1.2.7503.0	-O2 -Xc=cp

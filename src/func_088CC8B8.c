@@ -20,13 +20,13 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 extern int D_08A2CE90;
 undefined4 func_0888CD5C(undefined4 param_1);
-undefined4 * func_0890EF1C(undefined4 *param_1,undefined4 param_2);
+undefined4 * List_Init(undefined4 *param_1,undefined4 param_2);
 undefined4 * memset(undefined4 *param_1,undefined1 param_2,uint param_3);
 
 int func_088CC8B8(int param_1)
 
 {
-  func_0890EF1C(param_1,0);
+  List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2CE90;
   func_0888CD5C(param_1 + 0x50);
   *(undefined4 *)(param_1 + 0xb0) = 0;

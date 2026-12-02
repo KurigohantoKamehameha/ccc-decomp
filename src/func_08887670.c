@@ -26,9 +26,9 @@ int func_0888CD5C();
 int func_0889C9AC();
 int Layout_Init();
 int func_088BB8C4();
-int func_0890EF1C();
+int List_Init();
 int func_0890F160();
-int func_0890F250();
+int List_PushBack();
 int __vec_new();
 int func_089A12C0();
 int func_089A12F0();
@@ -38,7 +38,7 @@ int func_089A156C();
 int func_08887670(int param_1)
 
 {
-  func_0890EF1C(param_1,0);
+  List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2C768;
   Layout_Init(param_1 + 0x50);
   __vec_new(param_1 + 0xb0,6,0x140,func_089A12F0);
@@ -52,7 +52,7 @@ int func_08887670(int param_1)
   *(undefined4 *)(param_1 + 0xabc) = 0;
   *(undefined4 *)(param_1 + 0xac0) = 0;
   *(undefined1 *)(param_1 + 0xac4) = 0;
-  func_0890F250(D_08A29A48,param_1);
+  List_PushBack(D_08A29A48,param_1);
   func_0890F160(param_1,7);
   func_089A156C(param_1 + 0xa8c,&D_089B73B0,0);
   return param_1;

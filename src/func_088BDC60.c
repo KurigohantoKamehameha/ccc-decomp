@@ -21,12 +21,12 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 extern int D_08A2CC20;
 undefined4 func_0888CD5C(undefined4 param_1);
 int func_0889C9AC(int param_1);
-undefined4 * func_0890EF1C(undefined4 *param_1,undefined4 param_2);
+undefined4 * List_Init(undefined4 *param_1,undefined4 param_2);
 
 int func_088BDC60(int param_1)
 
 {
-  func_0890EF1C(param_1,0);
+  List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2CC20;
   func_0888CD5C(param_1 + 0x50);
   func_0889C9AC(param_1 + 0x100);

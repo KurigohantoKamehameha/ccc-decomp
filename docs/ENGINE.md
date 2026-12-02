@@ -48,6 +48,10 @@ screen: `X_RequestPack` -> wait for the pak -> `X_LoadAssets` (texture banks, la
 
 ## 2D layouts
 
+Layout files (`.dat`) are registered by id in `g_LayoutRes` (256 entries): `LayoutRes_Load(path, id,
+flag)` loads one unless that id is present, `LayoutRes_Get(id, ...)` returns it, `LayoutRes_Unload(id)`
+frees it. Screens use fixed ids (the equipment menu 0x413, day end 0x43D).
+
 Screens are drawn from layouts: a `.dat` layout with named parts (`cursor`, `shar_32x32_00`,
 `hp_gage_pc`...) animated by `.mob` motions. A layout object (0x54 bytes: `Layout_Init`,
 `Layout_Release`, `Layout_Delete`) wraps a motion instance; `Layout_FindPart(layout, name)` turns a

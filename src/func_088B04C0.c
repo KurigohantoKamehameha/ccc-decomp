@@ -25,7 +25,7 @@ int func_0888CD84();
 int Layout_Delete();
 int func_088B94F8();
 int Mem_Free();
-int func_0890F004();
+int List_Release();
 int __vec_delete();
 int func_089A3F9C();
 
@@ -62,7 +62,7 @@ void func_088B04C0(int param_1,uint param_2)
       __vec_delete(param_1 + 0xb0,2,0x50,func_088B94F8,0,0);
     }
     Layout_Delete(param_1 + 0x50,2);
-    func_0890F004(param_1,0);
+    List_Release(param_1,0);
     if ((param_2 & 1) != 0) {
       Mem_Free(param_1);
     }

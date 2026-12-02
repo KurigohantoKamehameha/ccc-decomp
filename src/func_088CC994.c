@@ -19,11 +19,11 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 extern int D_08A29A48;
-int func_088E4790(int param_1,int param_2);
+int LayoutRes_Get(int param_1,int param_2);
 uint * func_088E5858(uint param_1,uint param_2,int param_3,uint param_4,int param_5);
 void func_0890F160(int param_1,int param_2);
 void func_0890F1EC(int param_1,undefined1 param_2);
-void func_0890F250(int param_1,int param_2);
+void List_PushBack(int param_1,int param_2);
 
 void func_088CC994(int param_1)
 
@@ -31,11 +31,11 @@ void func_088CC994(int param_1)
   undefined4 uVar1;
   int iVar2;
 
-  uVar1 = func_088E4790(0x41,1);
+  uVar1 = LayoutRes_Get(0x41,1);
   iVar2 = func_088E5858(1,uVar1,0xffffffff,0,0);
   *(int *)(param_1 + 0x48) = iVar2;
   **(undefined4 **)(iVar2 + 0x1c) = 0x18;
-  func_0890F250(D_08A29A48,param_1);
+  List_PushBack(D_08A29A48,param_1);
   func_0890F160(param_1,4);
   func_0890F1EC(param_1,0);
   return;
