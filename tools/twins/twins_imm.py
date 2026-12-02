@@ -8,7 +8,7 @@ IMM = re.compile(r'(-?0x[0-9A-Fa-f]+|-?\b\d+\b)(?![\w(])')
 def imms(n):
     out = []
     for l in lines_of(n):
-        l = re.sub(r'%(hi|lo)\([^)]*\)|\. \+ 4 \+ \([^)]*\)|\$\w+', '', l.split(None, 1)[1] if ' ' in l.strip() else '')
+        l = re.sub(r'%(hi|lo)\([^)]*\)|\. \+ 4 \+ \([^)]*\)|\(\$\w+\)|\$\w+', '', l.split(None, 1)[1] if ' ' in l.strip() else '')
         out.append([int(x, 0) for x in IMM.findall(l)])
     return out
 def forms(v):
