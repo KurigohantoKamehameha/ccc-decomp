@@ -4,10 +4,10 @@ struct S { char pad[0x1AC]; B *f1AC; };
 extern "C" void func_08817A90(void); extern "C" void func_08817970(void);
 extern "C" void Layout_Release(void *); extern "C" void func_0880555C(void *);
 extern "C" P2 D_08B65658; extern "C" void *g_Sound; extern "C" void Sound_FreeBank(void *, int);
-extern "C" void func_088CDAA8(S *); extern "C" void TexBank_Free(int); extern "C" void func_088E5754(int); extern "C" void func_088E46E4(int);
+extern "C" void func_088CDAA8(S *); extern "C" void TexBank_Free(int); extern "C" void func_088E5754(int); extern "C" void LayoutRes_Unload(int);
 extern "C" char D_089BCDC0[1]; extern "C" void func_089A48C0(void *, void *, int);
 extern "C" void func_088CDDE0(S *s){ if (s->f1AC) s->f1AC->f34 = 1; if (s->f1AC) { delete s->f1AC; s->f1AC = 0; } func_08817A90(); func_08817970(); Layout_Release((char *)s + 0xB0); Layout_Release((char *)s + 0x50);
  func_0880555C(&D_08B65658); D_08B65658.a = 0; D_08B65658.b = 0; func_0880555C(&D_08B65658);
  Sound_FreeBank(g_Sound, 4); Sound_FreeBank(g_Sound, 0x58); func_088CDAA8(s);
- TexBank_Free(0x299); func_088E5754(0x442); func_088E46E4(0x445); func_088E46E4(0x442);
+ TexBank_Free(0x299); func_088E5754(0x442); LayoutRes_Unload(0x445); LayoutRes_Unload(0x442);
  func_089A48C0((char *)s + 0x110, D_089BCDC0, 0); }

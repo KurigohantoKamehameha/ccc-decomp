@@ -1,6 +1,6 @@
 struct T { char pad[0x44]; void *vt; char p[8]; char a[4]; };
 extern "C" char D_08A2CE90[1];
 extern "C" void func_0888CD84(void *, int);
-extern "C" void func_0890F004(struct T *, int);
+extern "C" void List_Release(struct T *, int);
 extern "C" void Mem_Free(void *);
-extern "C" void func_088CC92C(struct T *t, int f){ if (t) { t->vt = D_08A2CE90; func_0888CD84(t->a, 2); func_0890F004(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void func_088CC92C(struct T *t, int f){ if (t) { t->vt = D_08A2CE90; func_0888CD84(t->a, 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }

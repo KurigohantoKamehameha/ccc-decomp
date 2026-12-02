@@ -24,7 +24,7 @@ int Layout_Init();
 int func_088BA844();
 int Poem_LoadAssets();
 int func_088D9D40();
-int func_0890EF1C();
+int List_Init();
 
 int func_088D4638(int param_1,undefined4 param_2)
 
@@ -32,7 +32,7 @@ int func_088D4638(int param_1,undefined4 param_2)
   int iVar1;
   uint uVar2;
 
-  func_0890EF1C(param_1,0);
+  List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2CF20;
   *(undefined **)(param_1 + 0x48) = &D_08A2CF58;
   Layout_Init(param_1 + 0x50);

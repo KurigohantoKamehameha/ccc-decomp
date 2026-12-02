@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088E46E4(M2C_UNK);
+M2C_UNK LayoutRes_Unload(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
 M2C_UNK func_088E59CC(s32);
 M2C_UNK TexBank_Free(M2C_UNK);
@@ -74,7 +74,7 @@ void func_088C4A54(void *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_088E46E4(0x4C);
+    LayoutRes_Unload(0x4C);
     TexBank_Free(0x101);
     func_088E5754(0x23);
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x48);

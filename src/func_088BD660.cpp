@@ -63,17 +63,17 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 void AreaRoute_RequestPack(void *);
-void * func_0890EF1C(void *, int);
-M2C_UNK func_0890F250(s32, void *);
+void * List_Init(void *, int);
+M2C_UNK List_PushBack(s32, void *);
 extern void *D_08A293E0;
 extern s32 D_08A29A48;
 extern M2C_UNK D_08A2CBF0;
 
 void *func_088BD660(void *arg0) {
-    func_0890EF1C(arg0, 0);
+    List_Init(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2CBF0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    func_0890F250(D_08A29A48, arg0);
+    List_PushBack(D_08A29A48, arg0);
     AreaRoute_RequestPack(arg0);
     D_08A293E0 = arg0;
     return arg0;

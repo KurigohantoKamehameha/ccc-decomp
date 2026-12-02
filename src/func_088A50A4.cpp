@@ -64,7 +64,7 @@ extern "C" {
 #endif
 M2C_UNK func_0880555C(M2C_UNK *);
 M2C_UNK Layout_Release(s32);
-M2C_UNK func_088E46E4(M2C_UNK);
+M2C_UNK LayoutRes_Unload(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
 M2C_UNK TexBank_Free(M2C_UNK);
 M2C_UNK func_089A38A8(s32, M2C_UNK *, M2C_UNK);
@@ -75,7 +75,7 @@ void func_088A50A4(s32 arg0) {
     Layout_Release(arg0 + 0x50);
     TexBank_Free(0x296);
     func_088E5754(0x400);
-    func_088E46E4(0x402);
+    LayoutRes_Unload(0x402);
     func_0880555C(&D_08B65590);
     M2C_FIELD(&D_08B65590, s32 *, 0) = 0;
     M2C_FIELD(&D_08B65590, s32 *, 4) = 0;

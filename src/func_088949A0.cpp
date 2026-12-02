@@ -3,9 +3,9 @@ extern "C" char D_08A2C8F8[1];
 extern "C" void func_0880559C(void *, int);
 extern "C" void func_0888CD84(void *, int);
 extern "C" void Layout_Delete(void *, int);
-extern "C" void func_0890F004(void *, int);
+extern "C" void List_Release(void *, int);
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 extern "C" void func_089A2538(void *, int);
 extern "C" void func_088B94F8(void);
 extern "C" void Mem_Free(void *);
-extern "C" void func_088949A0(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2C8F8; func_089A2538(((char *)t + 0x85C), 2); func_0880559C(((char *)t + 0x850), 2); func_0888CD84(((char *)t + 0x7F0), 2); __vec_delete(((char *)t + 0x750), 2, 0x50, func_088B94F8, 0, 0); __vec_delete(((char *)t + 0x430), 0xA, 0x50, func_088B94F8, 0, 0); __vec_delete(((char *)t + 0x110), 0xA, 0x50, func_088B94F8, 0, 0); Layout_Delete(((char *)t + 0xB0), 2); Layout_Delete(((char *)t + 0x50), 2); func_0890F004(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void func_088949A0(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2C8F8; func_089A2538(((char *)t + 0x85C), 2); func_0880559C(((char *)t + 0x850), 2); func_0888CD84(((char *)t + 0x7F0), 2); __vec_delete(((char *)t + 0x750), 2, 0x50, func_088B94F8, 0, 0); __vec_delete(((char *)t + 0x430), 0xA, 0x50, func_088B94F8, 0, 0); __vec_delete(((char *)t + 0x110), 0xA, 0x50, func_088B94F8, 0, 0); Layout_Delete(((char *)t + 0xB0), 2); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }

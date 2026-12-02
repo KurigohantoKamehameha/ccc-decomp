@@ -64,11 +64,11 @@ extern "C" {
 #endif
 void * func_08805588(void *);
 void * func_08873CE8(void *, int, int);
-void * func_0890EF1C(void *, int);
+void * List_Init(void *, int);
 extern M2C_UNK D_08A2C6A8;
 
 void *func_0887AD88(void *arg0) {
-    func_0890EF1C(arg0, 0);
+    List_Init(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2C6A8;
     func_08873CE8(((void *)((s8 *)arg0 + 0x70)), 3, 1);
     func_08805588(((void *)((s8 *)arg0 + 0x1A0)));

@@ -65,8 +65,8 @@ extern "C" {
 M2C_UNK func_088C0558(s32);
 M2C_UNK func_088C0590(s32);
 s32 Mem_New(M2C_UNK);
-M2C_UNK func_088E45B0(M2C_UNK *, M2C_UNK, M2C_UNK);
-s32 func_088E4790(M2C_UNK, M2C_UNK);
+M2C_UNK LayoutRes_Load(M2C_UNK *, M2C_UNK, M2C_UNK);
+s32 LayoutRes_Get(M2C_UNK, M2C_UNK);
 M2C_UNK func_088E4AE0(s32, M2C_UNK);
 M2C_UNK func_088E4ED8(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 extern M2C_UNK D_089BBC60;
@@ -76,8 +76,8 @@ void func_088C02F8(void) {
     s32 temp_v0;
     s32 var_s1;
 
-    func_088E45B0(&D_089BBC60, 0x3F, 5);
-    func_088E4AE0(func_088E4790(0x3F, 1), 0x19);
+    LayoutRes_Load(&D_089BBC60, 0x3F, 5);
+    func_088E4AE0(LayoutRes_Get(0x3F, 1), 0x19);
     var_s1 = 0;
     temp_v0 = Mem_New(0x140);
     if (temp_v0 != 0) {
@@ -86,10 +86,10 @@ void func_088C02F8(void) {
     }
     D_08A29400 = var_s1;
     func_088C0590(var_s1);
-    func_088E4ED8(func_088E4790(0x3F, 1), 0, 0, -1);
-    func_088E4ED8(func_088E4790(0x3F, 1), 1, 0, -1);
-    func_088E4ED8(func_088E4790(0x3F, 1), 2, 0, -1);
-    func_088E4ED8(func_088E4790(0x3F, 1), 3, 0, -1);
+    func_088E4ED8(LayoutRes_Get(0x3F, 1), 0, 0, -1);
+    func_088E4ED8(LayoutRes_Get(0x3F, 1), 1, 0, -1);
+    func_088E4ED8(LayoutRes_Get(0x3F, 1), 2, 0, -1);
+    func_088E4ED8(LayoutRes_Get(0x3F, 1), 3, 0, -1);
 }
 
 #ifdef __cplusplus

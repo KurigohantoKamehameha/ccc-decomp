@@ -25,7 +25,7 @@ extern char D_089BBC0C[1];
 extern char D_089BBC2C[1];
 extern int g_Sound;
 
-int func_088E45B0();
+int LayoutRes_Load();
 int func_088E5674();
 int TexBank_Load();
 int Sound_LoadBank();
@@ -40,7 +40,7 @@ void DayEnd_LoadAssets(int param_1)
   if (*(int *)(param_1 + 0xc0) == 0) {
     D_08B655C8[0] = 0;
     D_08B655C8[1] = 0;
-    iVar1 = func_088E45B0(D_089BBBF0,0x43d,1);
+    iVar1 = LayoutRes_Load(D_089BBBF0,0x43d,1);
     if (((iVar1 == 0) ||
         (iVar1 = func_088E5674(D_089BBC0C,0x43d), iVar1 == 0)) ||
        (iVar1 = TexBank_Load(D_089BBC2C,0x271,0), iVar1 == 0)) {

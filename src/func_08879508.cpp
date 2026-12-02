@@ -4,7 +4,7 @@ extern "C" void func_0880559C(void *, int);
 extern "C" void func_0888CD84(void *, int);
 extern "C" void Layout_Delete(void *, int);
 extern "C" void func_088B94F8(void *, int);
-extern "C" void func_0890F004(void *, int);
+extern "C" void List_Release(void *, int);
 extern "C" void func_089A0B84(void *, int);
 extern "C" void Mem_Free(void *);
-extern "C" void func_08879508(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2C678; func_0880559C(((char *)t + 0x1C4), 2); func_0888CD84(((char *)t + 0x140), 2); func_089A0B84(((char *)t + 0x100), 2); func_088B94F8(((char *)t + 0xB0), 2); Layout_Delete(((char *)t + 0x50), 2); func_0890F004(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void func_08879508(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2C678; func_0880559C(((char *)t + 0x1C4), 2); func_0888CD84(((char *)t + 0x140), 2); func_089A0B84(((char *)t + 0x100), 2); func_088B94F8(((char *)t + 0xB0), 2); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }

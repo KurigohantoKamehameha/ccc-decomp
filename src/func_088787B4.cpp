@@ -63,15 +63,15 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 void * Layout_Init(void *);
-void * func_0890EF1C(void *, int);
+void * List_Init(void *, int);
 void func_0890F160(void *, int);
 void * func_089A08A8(void *);
-M2C_UNK func_0890F250(s32, void *);
+M2C_UNK List_PushBack(s32, void *);
 extern s32 D_08A29A48;
 extern M2C_UNK D_08A2C648;
 
 void *func_088787B4(void *arg0) {
-    func_0890EF1C(arg0, 0);
+    List_Init(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2C648;
     Layout_Init(((void *)((s8 *)arg0 + 0x50)));
     func_089A08A8(((void *)((s8 *)arg0 + 0xB0)));
@@ -79,7 +79,7 @@ void *func_088787B4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xCC) = 0;
     M2C_FIELD(arg0, s32 *, 0xD0) = 0;
     M2C_FIELD(arg0, s8 *, 0xD4) = 0;
-    func_0890F250(D_08A29A48, arg0);
+    List_PushBack(D_08A29A48, arg0);
     func_0890F160(arg0, 7);
     return arg0;
 }

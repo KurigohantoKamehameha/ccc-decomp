@@ -23,16 +23,16 @@ extern int D_08A29A48;
 extern int D_08A2CF70;
 extern int D_08A2CFA8;
 undefined4 * Layout_Init(undefined4 *param_1);
-undefined4 * func_0890EF1C(undefined4 *param_1,undefined4 param_2);
+undefined4 * List_Init(undefined4 *param_1,undefined4 param_2);
 void func_0890F160(int param_1,int param_2);
-void func_0890F250(int param_1,int param_2);
+void List_PushBack(int param_1,int param_2);
 undefined4 * func_089A4AAC(undefined4 *param_1);
 void func_089A4BF8(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
 int func_088D5388(int param_1)
 
 {
-  func_0890EF1C(param_1,0);
+  List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2CF70;
   *(undefined **)(param_1 + 0x48) = &D_08A2CFA8;
   Layout_Init(param_1 + 0x50);
@@ -41,7 +41,7 @@ int func_088D5388(int param_1)
   *(undefined1 *)(param_1 + 0xcc) = 0;
   *(undefined1 *)(param_1 + 0xcd) = 0;
   *(undefined4 *)(param_1 + 0xd0) = 0;
-  func_0890F250(D_08A29A48,param_1);
+  List_PushBack(D_08A29A48,param_1);
   func_0890F160(param_1,7);
   func_089A4BF8(param_1 + 0xb0,&D_089BD5D0,0);
   return param_1;

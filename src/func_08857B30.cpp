@@ -3,6 +3,6 @@ struct S1 { char pad0[0x90C]; int f90C; };
 extern "C" int Layout_Release(void*);
 extern "C" int TexBank_Free(int);
 extern "C" int func_088E5754(int);
-extern "C" int func_088E46E4(int);
+extern "C" int LayoutRes_Unload(int);
 extern "C" int func_0883CB0C();
-extern "C" int func_08857B30(S1* p0){ Layout_Release(((char*)p0 + 864)); TexBank_Free(0x1F8); func_088E5754(0x7D2); func_088E46E4(0x7DA); int r4 = func_0883CB0C(); p0->f90C = -1; return r4; }
+extern "C" int func_08857B30(S1* p0){ Layout_Release(((char*)p0 + 864)); TexBank_Free(0x1F8); func_088E5754(0x7D2); LayoutRes_Unload(0x7DA); int r4 = func_0883CB0C(); p0->f90C = -1; return r4; }

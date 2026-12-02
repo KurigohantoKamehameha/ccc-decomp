@@ -22,7 +22,7 @@ extern int D_08A2D178;
 int Mem_Free();
 int func_0890E5BC();
 int func_0890E5E8();
-int func_0890F004();
+int List_Release();
 int func_0893A76C();
 
 void func_0893AFB8(int param_1,uint param_2)
@@ -40,7 +40,7 @@ void func_0893AFB8(int param_1,uint param_2)
       func_0890E5BC(iVar1,0);
     }
     func_0893A76C(param_1 + 0x50,2);
-    func_0890F004(param_1,0);
+    List_Release(param_1,0);
     if ((param_2 & 1) != 0) {
       Mem_Free(param_1);
     }

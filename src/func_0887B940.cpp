@@ -63,19 +63,19 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 void func_0887BA38(void *, int);
-void * func_0890EF1C(void *, int);
-M2C_UNK func_0890F250(s32, void *);
+void * List_Init(void *, int);
+M2C_UNK List_PushBack(s32, void *);
 extern void *D_08A289C4;
 extern s32 D_08A29A48;
 extern M2C_UNK D_08A2C6D8;
 
 void *func_0887B940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0890EF1C(arg0, 0);
+    List_Init(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2C6D8;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x54) = arg2;
     M2C_FIELD(arg0, s32 *, 0x58) = arg3;
-    func_0890F250(D_08A29A48, arg0);
+    List_PushBack(D_08A29A48, arg0);
     func_0887BA38(arg0, arg1);
     D_08A289C4 = arg0;
     return arg0;
