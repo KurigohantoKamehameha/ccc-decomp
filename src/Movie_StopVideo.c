@@ -23,7 +23,7 @@ int func_089174D0();
 int func_08917538();
 int func_089175AC();
 int sceMpegAvcDecodeStopYCbCr();
-int func_08917198(undefined4 param_1, undefined4 *param_2)
+int Movie_StopVideo(undefined4 param_1, undefined4 *param_2)
 {
   int iVar1;
   undefined4 local_20;

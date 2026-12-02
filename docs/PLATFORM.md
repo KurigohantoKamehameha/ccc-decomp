@@ -23,9 +23,10 @@ imports and the static libraries linked into it. Counts are call sites.
 | Rtc | 1 | game 1; game wrappers named so far: `Game_InitSystem` |
 
 - **Kernel:** threads, semaphores, callbacks, timers, module loading. The game side is the start-up
-  code and the threads of the engine (`displayThread`, `readThread`, sound threads).
+  code, the sound threads and the movie player's `readThread`/`displayThread`.
 - **Utility:** the save-data dialog (`SaveData_*`), message dialogs and the game-data install.
-- **Mpeg/Atrac/Audio:** movies (`movie/demo%02d.pmf`), ATRAC3 voice and music (`Sound_PlayAt3`); the
+- **Mpeg/Atrac/Audio:** movies (`movie/demo%02d.pmf`, `Movie_*`: a read thread fills the ring buffer,
+  a display thread decodes and converts frames), ATRAC3 voice and music (`Sound_PlayAt3`); the
   low-level audio output sits in libsas.
 - **Ge/Display:** the display list is built by libgu; the game also writes some GE commands directly
   (the load screen, see docs/NOTES.md session 3).

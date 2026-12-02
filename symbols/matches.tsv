@@ -62,6 +62,9 @@ src/Mem_Free.cpp	088E1B34	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_New.cpp	088E1994	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_NewArray.cpp	088E19DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MoveSelect_LoadAssets.c	088CC63C	SNC 1.2.7503.0	-O2
+src/Movie_DecodeAudio.c	08916FCC	SNC 1.2.7503.0	-O2
+src/Movie_RingFree.cpp	089180B0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Movie_StopVideo.c	08917198	SNC 1.2.7503.0	-O2
 src/NameEntry_IsActive.cpp	0888EC74	SNC 1.2.7503.0	-O2 -Xc=cp
 src/NameEntry_LoadAssets.cpp	0888EFA8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/NameEntry_Open.cpp	0888EBBC	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2827,8 +2830,6 @@ src/func_08916F04.cpp	08916F04	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08916F48.cpp	08916F48	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08916F8C.cpp	08916F8C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08916FB4.cpp	08916FB4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08916FCC.c	08916FCC	SNC 1.2.7503.0	-O2
-src/func_08917198.c	08917198	SNC 1.2.7503.0	-O2
 src/func_08917238.cpp	08917238	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0891725C.cpp	0891725C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089173B4.c	089173B4	SNC 1.2.7503.0	-O2
@@ -2850,7 +2851,6 @@ src/func_08918014.cpp	08918014	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0891801C.cpp	0891801C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08918028.cpp	08918028	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08918054.cpp	08918054	SNC 1.2.7503.0	-O2 CPP
-src/func_089180B0.cpp	089180B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089180CC.cpp	089180CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089180F0.cpp	089180F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08918114.cpp	08918114	SNC 1.2.7503.0	-O2 -Xc=cp
