@@ -656,3 +656,19 @@
   field gimmicks (0x088DB-0x088DF), the IePSPlib engine (0x088E0-0x08918: memory, 2D, text,
   textures, files, sound, save), the script VM (0x0891A-0x0893F), field/dungeon runtime
   (0x08959-0x0896A), main.cpp (0x0896C), then the libraries.
+
+## Session 35b — how the names were found
+
+- **Script opcodes as a Rosetta stone.** ccc-tl's `.dat` decoder names many opcodes
+  (`pak.loadPakFileAsync`, `save.flagSection.readField`, `proc.updateAnimations`,
+  `choice.prepare`...). Each group handler is one switch; reading which functions each case calls
+  (/opt/game/exp/opmap.py) and joining that with the decoder's names gave Flag_Get/Set, Var_Get/Set,
+  Pak_PendingCount, TexBank_Free, the per-frame Proc_* steps, the dialog yes/no result, and the
+  open/is-active pair of every screen a script can open.
+- **Translation patch points.** ccc-tl's EBOOT patches give file offsets with comments (dialog box
+  width, backlog, choice spacing, ruby, name entry); the functions containing them got their names.
+- **Data paths.** Strings each function references named the screens' asset loaders and pak
+  functions and the parameter tables, and produced the module map (docs/MODULES.md).
+- **Standard names are safe** when the source declares the function: sprintf, memset, abs, strstr,
+  __vec_new/__vec_delete all kept every caller matching. Only names containing "alloc" change code.
+- 264 game functions named so far; docs/ENGINE.md collects what they show about the game's structure.
