@@ -4,4 +4,4 @@ extern "C" int sceCtrlSetSamplingMode(int);
 extern "C" int sceCtrlSetSamplingCycle(int);
 extern "C" void func_0890E89C(Pad*);
 extern "C" void func_0890E8CC(Pad*, unsigned char, unsigned char);
-extern "C" Pad* func_0890E80C(Pad* p){ unsigned char on = 1; sceCtrlSetSamplingMode(1); sceCtrlSetSamplingCycle(0); p->b0 = on; p->f4 = 0; p->f8 = 0; func_0890E89C(p); func_0890E8CC(p, 1, 0); return p; }
+extern "C" Pad* Pad_Init(Pad* p){ unsigned char on = 1; sceCtrlSetSamplingMode(1); sceCtrlSetSamplingCycle(0); p->b0 = on; p->f4 = 0; p->f8 = 0; func_0890E89C(p); func_0890E8CC(p, 1, 0); return p; }
