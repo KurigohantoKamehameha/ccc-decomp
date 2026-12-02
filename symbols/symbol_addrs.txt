@@ -724,3 +724,4 @@ InfoMatrix_Dispose = 0x0887C98C; // type:func
 Sg_DrawProfile = 0x0889F9C0; // type:func
 Dns_SetKey = 0x0890B144; // type:func
 Binder_Init = 0x0890B194; // type:func
+ChaData_Text0 = 0x08824E4C; // type:func

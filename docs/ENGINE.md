@@ -66,7 +66,8 @@ built on these (the English patch changes their widths and spacing).
 The markup uses `#` codes (as the translation tools document them): `#C` + eight digits sets a
 colour and `#CDEF` restores the default, `#RUBS`...`#RUBE` wraps ruby text and `#ROFS` offsets it,
 `#FAMILY`, `#GIVEN` and `#NICK` insert the player's names, `#SVT` the servant's (optionally with
-`[a][b][c]` variants), `#[a][b]#` picks a gendered variant, `#VALnnn` and `#TVALnn` insert values,
+`[a][b][c]` variants), `#[a][b]#` picks one of two variants by a story flag (`Text_Parse` reads a
+flag number and calls `Flag_Get`; in the script this is the player's gender *(probable)*), `#VALnnn` and `#TVALnn` insert values,
 `#TITMnnnn` an item name, `#SPnn` special glyphs and `#Tn` a text speed or pause *(probable)*.
 
 ## Sound
