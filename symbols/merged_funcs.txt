@@ -8,3 +8,23 @@ func_08995ED0: func_08995FF0 func_08996044
 func_08996750: func_08996798 func_089967B0
 func_0899829C: func_0899835C
 func_088975E0: func_08897610 func_08897618 func_08897620 func_08897628 func_08897630 func_08897638 func_08897640
+# Unreachable 'b .; nop' tails that splat split into their own 8-byte function.
+func_0883D008: func_0883D0FC
+func_08840294: func_088408DC
+func_08849080: func_0884954C
+func_0887B7A4: func_0887B7F0
+func_088CDDE0: func_088CDEE4
+func_088DA618: func_088DAA60
+func_088DAA68: func_088DAF94
+func_0890F004: func_0890F158
+func_08911C9C: func_08911D30
+func_0894ADC0: func_0894BEA4
+func_08957560: func_08957828
+func_08957C08: func_08957C54
+func_08958074: func_089580C0
+func_08959A24: func_08959A70
+func_0896B9A4: func_0896B9F0
+func_0896BCBC: func_0896BD08
+func_0896BEF4: func_0896BF40
+func_0880F730: func_0880F784
+func_088942AC: func_088942E4
