@@ -19,14 +19,14 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 extern int D_08B5D228;
-int func_08820C04(int param_1);
+int Actor_FindByKind(int param_1);
 
 undefined4 func_0896A3F8(void)
 
 {
   int iVar1;
 
-  iVar1 = func_08820C04(0);
+  iVar1 = Actor_FindByKind(0);
   if (((iVar1 == 0) || (D_08B5D228 != 0)) ||
      ((*(int *)(iVar1 + 0x2c) != 1 && (*(int *)(iVar1 + 0x2c) != 2)))) {
     return 0;

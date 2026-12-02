@@ -65,7 +65,7 @@ extern "C" {
 s32 func_08959A78();
 s32 func_08959DE4(s32);
 
-s32 func_0895A178(void) {
+s32 Dialog_GetYesNoResult(void) {
     s32 temp_v0;
     s32 var_v0;
 

@@ -62,54 +62,19 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_0895BCAC(void);
-s32 func_08820C04(M2C_UNK);
-s32 func_08820CC8(s32);
-s32 func_08820D2C(s32);
-s32 func_08820FAC(s32);
-s32 strcmp(M2C_UNK *, s32);
-extern M2C_UNK D_089AFD64;
-extern M2C_UNK D_089AFD6C;
-extern M2C_UNK D_089AFD74;
-extern M2C_UNK D_089AFD7C;
-extern M2C_UNK D_089AFD84;
-extern M2C_UNK D_089AFD8C;
-extern M2C_UNK D_089AFD98;
+s32 func_088740EC(s32);
+s32 func_08959A78();
 
-s32 func_08820E00(s32 arg0) {
+s32 Dialog_StopScript(void) {
     s32 temp_v0;
-    s32 temp_v0_2;
+    s32 var_v0;
 
-    if (strcmp(&D_089AFD64, arg0) != 0) {
-        if (strcmp(&D_089AFD6C, arg0) != 0) {
-            if (strcmp(&D_089AFD74, arg0) != 0) {
-                if (strcmp(&D_089AFD7C, arg0) != 0) {
-                    if (strcmp(&D_089AFD84, arg0) != 0) {
-                        if (strcmp(&D_089AFD8C, arg0) != 0) {
-                            if (strcmp(&D_089AFD98, arg0) != 0) {
-                                temp_v0 = func_08820FAC(arg0);
-                                if (temp_v0 == 0) {
-                                    temp_v0_2 = func_08820D2C(arg0);
-                                    if (temp_v0_2 != -1) {
-                                        return func_08820CC8(temp_v0_2);
-                                    }
-                                    return 0;
-                                }
-                                return temp_v0;
-                            }
-                            return func_0895BCAC();
-                        }
-                        return func_08820C04(3);
-                    }
-                    return func_08820C04(2);
-                }
-                return func_08820C04(2);
-            }
-            return func_08820C04(1);
-        }
-        return func_08820C04(0);
+    temp_v0 = func_08959A78();
+    var_v0 = 0;
+    if (temp_v0 != 0) {
+        var_v0 = func_088740EC(temp_v0 + 0x50);
     }
-    return func_08820C04(0);
+    return var_v0;
 }
 
 #ifdef __cplusplus

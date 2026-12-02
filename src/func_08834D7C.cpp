@@ -18,11 +18,11 @@ struct S
   char pad[0xE0];
   struct B *b;
 };
-extern void func_0893A894(struct B *, int);
+extern void Script_PrepareSub(struct B *, int);
 extern void func_08834D7C(struct S *s, int i)
 {
   int *new_var;
-  func_0893A894(s->b, (new_var = s->b->c->a)[i]);
+  Script_PrepareSub(s->b, (new_var = s->b->c->a)[i]);
 }
 
 }

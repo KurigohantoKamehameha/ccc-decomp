@@ -1,0 +1,4 @@
+struct S1;
+struct S1 { char pad0[0x8]; int f8; char padC[0xC]; int f18; char pad1C[0x28]; int f44; };
+extern "C" int memset(void*, int, int);
+extern "C" int Script_PrepareSub(S1* p0, int p1){ p0->f8 = (p0->f44 + p1); int r0 = memset(((char*)p0 + 80), 0, 0x28); p0->f18 = 0; return r0; }
