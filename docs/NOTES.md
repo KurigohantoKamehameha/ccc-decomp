@@ -570,3 +570,6 @@
   made unsigned. m2c drafts often drop unused leading parameters (it numbers them by register,
   so a list starting at arg1 means arg0 exists) and step typed pointers by bytes
   (`s32 *p; p += 4`); /opt-side fixer m2cfix2 applies both.
+  Speed: SNC leaves temp files in TMPDIR (SNC*_0.s/.B) and wibo rescans that folder on every
+  file lookup. After a day of runs /opt/snct held 328k files and each compile took 2.5 s
+  instead of 0.04 s. Clean it regularly (the rerun loop now does: find -mmin +2 -delete).
