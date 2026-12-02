@@ -62,12 +62,12 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_088FD8D0(void *, int, int);
+void Model_ShowShape(void *, int, int);
 extern M2C_UNK D_089A826C;
 
 void func_0880B428(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u8 *, 0xA18) == 0) {
-        func_088FD8D0(((void *)((s8 *)arg0 + 0x3F0)), (s32) &D_089A826C, (arg1 == 1) & 0xFF);
+        Model_ShowShape(((void *)((s8 *)arg0 + 0x3F0)), (s32) &D_089A826C, (arg1 == 1) & 0xFF);
     }
 }
 

@@ -23,8 +23,8 @@ extern char D_089A8158[1];
 extern char D_089A8168[1];
 extern char D_089A8178[1];
 extern char D_089A8188[1];
-int func_088FD8D0();
-void func_0880AF04(int param_1, uint param_2, int param_3)
+int Model_ShowShape();
+void Actor_ShowWeapon(int param_1, uint param_2, int param_3)
 {
   char *local_20[7];
   local_20[0] = D_089A8128;
@@ -36,7 +36,7 @@ void func_0880AF04(int param_1, uint param_2, int param_3)
   local_20[6] = D_089A8188;
   if (param_2 < 7)
   {
-    func_088FD8D0(param_1 + 0x3f0, local_20[param_2], (unsigned char) (param_3 != 0));
+    Model_ShowShape(param_1 + 0x3f0, local_20[param_2], (unsigned char) (param_3 != 0));
   }
   return;
 }
