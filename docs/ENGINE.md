@@ -132,7 +132,9 @@ Characters on the field and in events are actors kept by `g_ActorMgr` in four li
 `Proc_UpdatePositions`, `Proc_UpdateCollisions`, `Proc_Render3D`. An actor carries its own script
 context at +0x100 (its action script, `chrAct.dat` in battle), run by `Actor_UpdateScript`; flag 0x4000
 at +0x40 skips an actor. `Actor_FindByName` maps the script names `player`, `master`, `servant` and the
-`t`-prefixed variants to actors.
+`t`-prefixed variants to actors. An actor's model sits at +0x3F0; its parts are named shapes shown or
+hidden with `Model_ShowShape` (`weapon_0NShape`, `cheekShape`, `glassShape`, `hair_aShape`,
+the hand shapes), which is how expressions, glasses, weapons and hand poses change.
 
 ## Dungeon objects
 

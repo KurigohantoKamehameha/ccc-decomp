@@ -15,7 +15,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-M2C_UNK func_0880AF04(s32, s32, s32);
+M2C_UNK Actor_ShowWeapon(s32, s32, s32);
 s32 func_08866618(s32 *, M2C_UNK);
 s32 func_08868EC8(s32 *arg0, s32 arg1, s32 arg2, M2C_UNK arg3)
 {
@@ -23,7 +23,7 @@ s32 func_08868EC8(s32 *arg0, s32 arg1, s32 arg2, M2C_UNK arg3)
   new_var = arg1;
   if (((arg2 | new_var) >= 0) && (func_08866618(arg0, arg3) != 0))
   {
-    func_0880AF04(*arg0, arg1, arg2);
+    Actor_ShowWeapon(*arg0, arg1, arg2);
   }
   return 0;
 }

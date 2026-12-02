@@ -1,6 +1,11 @@
 src/Actor_FindByKind.cpp	08820C04	SNC 1.2.7503.0	-O2 CPP
 src/Actor_FindByName.cpp	08820E00	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Actor_GetPos.cpp	08809AD4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Actor_SetHair.c	0880B2CC	SNC 1.2.7503.0	-O2
+src/Actor_ShowCheek.cpp	0880B0BC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Actor_ShowGlasses.cpp	0880B250	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Actor_ShowWeapon.c	0880AF04	SNC 1.2.7503.0	-O2
+src/Actor_UpdateMouth.c	0880B348	SNC 1.2.7503.0	-O2
 src/Actor_UpdateScript.cpp	0881AF84	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Advice_IsDone.cpp	08871A24	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Advice_Open.cpp	0887199C	SNC 1.2.7503.0	-O2 CPP
@@ -832,16 +837,11 @@ src/func_0880A854.cpp	0880A854	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880A86C.cpp	0880A86C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880AA50.c	0880AA50	SNC 1.2.7503.0	-O2
 src/func_0880AAF8.c	0880AAF8	SNC 1.2.7503.0	-O2
-src/func_0880AF04.c	0880AF04	SNC 1.2.7503.0	-O2
-src/func_0880B0BC.cpp	0880B0BC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880B0E8.cpp	0880B0E8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0880B250.cpp	0880B250	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880B27C.cpp	0880B27C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880B2B0.cpp	0880B2B0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0880B2CC.c	0880B2CC	SNC 1.2.7503.0	-O2
 src/func_0880B338.cpp	0880B338	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880B340.cpp	0880B340	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0880B348.c	0880B348	SNC 1.2.7503.0	-O2
 src/func_0880B428.cpp	0880B428	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880B470.cpp	0880B470	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880B4AC.cpp	0880B4AC	SNC 1.2.7503.0	-O2 -Xc=cp

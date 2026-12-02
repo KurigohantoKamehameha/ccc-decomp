@@ -18,7 +18,7 @@ void func_088FDB20(void *, int, void *);
 void func_088FDC44(void *, int);
 extern M2C_UNK D_089A8260;
 extern M2C_UNK D_089A8264;
-void func_0880B348(void *arg0)
+void Actor_UpdateMouth(void *arg0)
 {
   s32 temp_a0;
   s32 temp_s3;
