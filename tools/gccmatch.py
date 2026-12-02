@@ -121,8 +121,8 @@ def main():
         open(os.path.join(outdir, f + ext), 'w').write(
             '/* 0x%08X — matches %s %s. */\n%s\n' % (a, comp, opts, src))
         got += 1
-    json.dump(best, open('/tmp/gccbest.json', 'w'))
-    open('/tmp/gccmiss.txt', 'w').write('\n'.join(sorted(miss)) + '\n')
+    json.dump(best, open(os.environ.get('GCC_BEST', '/tmp/gccbest.json'), 'w'))
+    open(os.environ.get('GCC_MISS', '/tmp/gccmiss.txt'), 'w').write('\n'.join(sorted(miss)) + '\n')
     print('%d / %d matched' % (got, len(jobs)))
 
 
