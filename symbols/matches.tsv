@@ -29,6 +29,7 @@ src/ChaData_Text1.cpp	08824EB0	SNC 1.2.7503.0	-O2 CPP
 src/ChaData_Text2.cpp	08824F18	SNC 1.2.7503.0	-O2 CPP
 src/ChaData_Text3.cpp	08824F80	SNC 1.2.7503.0	-O2 CPP
 src/ChaData_Text4.cpp	08824FE8	SNC 1.2.7503.0	-O2 CPP
+src/Chara_InitCommon.cpp	08816C88	SNC 1.2.7503.0	-O2 CPP
 src/Choice_ClearBg.cpp	088CC81C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Choice_Commit.cpp	088CC83C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Choice_IsDone.cpp	088CC86C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -941,7 +942,6 @@ src/func_08815EAC.cpp	08815EAC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088160E0.cpp	088160E0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088160FC.cpp	088160FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08816C6C.cpp	08816C6C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08816C88.cpp	08816C88	SNC 1.2.7503.0	-O2 CPP
 src/func_08816D48.cpp	08816D48	SNC 1.2.7503.0	-O2 CPP
 src/func_08816DDC.cpp	08816DDC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08817208.cpp	08817208	SNC 1.2.7503.0	-O2 -Xc=cp
