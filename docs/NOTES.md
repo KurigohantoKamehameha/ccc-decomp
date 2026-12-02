@@ -565,3 +565,8 @@
   func_088981A8 (the 8-byte copy at +0x310 is scheduled differently).
   A null-checked pointer to a member (`X *x = get(); if (x) { Sub *s = &x->s; if (s) ... }`)
   keeps both checks (func_0896B468/func_0896B4F8).
+  Equality compares (beq/bne) put their operands in an order that depends on signedness:
+  func_0889E9D4 and func_089497F8 were one swapped `beq` away until the compared values were
+  made unsigned. m2c drafts often drop unused leading parameters (it numbers them by register,
+  so a list starting at arg1 means arg0 exists) and step typed pointers by bytes
+  (`s32 *p; p += 4`); /opt-side fixer m2cfix2 applies both.
