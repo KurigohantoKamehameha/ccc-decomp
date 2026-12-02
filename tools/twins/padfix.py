@@ -53,9 +53,10 @@ for n, diff in miss.items():
         if not m: continue
         want, got = int(m.group(1), 0), int(m.group(2), 0)
         for f in {str(got), hex(got), hex(got).upper().replace('0X', '0x')}:
-            if re.search(r'(?<![\w.])%s(?![\w.])' % re.escape(f), body):
-                V.append(head + re.sub(r'(?<![\w.])%s(?![\w.])' % re.escape(f), str(want), body, count=1))
-                V.append(head + re.sub(r'(?<![\w.])%s(?![\w.])' % re.escape(f), str(want), body))
+            pat = r'(?<![\w.])%s(?![\w.])' % re.escape(f)
+            for mm in re.finditer(pat, body):   # each occurrence on its own, then all
+                V.append(head + body[:mm.start()] + str(want) + body[mm.end():])
+            if re.search(pat, body): V.append(head + re.sub(pat, str(want), body))
     if V: C[n] = list(dict.fromkeys(V))[:60]
 CANDS = C
 import sys; print(len(C), 'functions', sum(len(v) for v in C.values()), 'variants', file=sys.stderr)
