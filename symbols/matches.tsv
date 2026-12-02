@@ -49,6 +49,10 @@ src/FieldObj_ToggleShieldLv1.c	088DC19C	SNC 1.2.7503.0	-O2
 src/FieldObj_ToggleShieldLv2.c	088DC2AC	SNC 1.2.7503.0	-O2
 src/FieldObj_ToggleShieldLv3.c	088DC3BC	SNC 1.2.7503.0	-O2
 src/Field_Get.cpp	08967710	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Field_LoadLists.cpp	0895CB74	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Field_LoadParamList.cpp	08966020	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Field_ReleaseResidentPak.c	08966278	SNC 1.2.7503.0	-O2
+src/Field_RequestMapPak.cpp	0895DFC4	SNC 1.2.7503.0	-O2 CPP
 src/Flag_SetFloorObject.cpp	08806140	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Flag_SetObject.cpp	08805F28	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Flag_Split.cpp	0883FE80	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3346,12 +3350,10 @@ src/func_0895C2A8.cpp	0895C2A8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895CADC.cpp	0895CADC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895CAFC.cpp	0895CAFC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895CB48.cpp	0895CB48	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0895CB74.cpp	0895CB74	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895CBDC.cpp	0895CBDC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895DD50.cpp	0895DD50	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895DF14.cpp	0895DF14	SNC 1.2.7503.0	-O2 CPP
 src/func_0895DF7C.cpp	0895DF7C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0895DFC4.cpp	0895DFC4	SNC 1.2.7503.0	-O2 CPP
 src/func_0895E004.cpp	0895E004	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895E2B0.cpp	0895E2B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895F220.cpp	0895F220	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3470,10 +3472,8 @@ src/func_08965ED8.cpp	08965ED8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08965F58.cpp	08965F58	SNC 1.2.7503.0	-O2 CPP
 src/func_08965FD8.cpp	08965FD8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08966004.cpp	08966004	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08966020.cpp	08966020	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08966060.cpp	08966060	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08966240.cpp	08966240	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08966278.c	08966278	SNC 1.2.7503.0	-O2
 src/func_089662E4.cpp	089662E4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08966590.cpp	08966590	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896694C.cpp	0896694C	SNC 1.2.7503.0	-O2 -Xc=cp
