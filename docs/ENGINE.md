@@ -139,3 +139,13 @@ context of the battle object (+0xE0) and runs it once, then creates the battle H
 `BattleHud_Init`). `Battle_Exit` tears it down. The battle itself is therefore script-driven: each
 character's `chrAct.dat` runs in its actor's script context, and the HUD functions around
 0x08858000 show and hide the parts named `damage_pc`, `log_pc_bg`, `cmd_pc_00`, `hp_gage_pc`...
+
+## Still unknown
+
+- Battle rules: how commands are chosen and resolved, damage formulas, AI. The tables are named
+  (`g_SkillDataTbl` and the other `paramData` tables) but not their fields.
+- The 3D side: model, animation and effect formats (`.Im`, `.mob`, `.IMM`/`.ANM`/`.IMTA`, `.efp`/`.efc`)
+  and the field renderer.
+- Most opcode groups of the script VM (0x05, 0x0C-0x10, 0x12-0x16, 0x19-0x1E, 0x21-0x25, 0x31-0x33);
+  ccc-tl's decoder knows their operand layouts but not their meaning.
+- The per-screen state functions beyond loading and opening: what each state of a menu does.
