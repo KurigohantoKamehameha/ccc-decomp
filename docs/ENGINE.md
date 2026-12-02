@@ -94,7 +94,8 @@ entries (the first two words of the file). Groups known from
 ccc-tl's decoder: 00 control/timing, 01 flow (if/goto/call/return), 02 memory, 03 compare, 04
 variables, 11 sound and voice, 17 save flags, 18 update/render steps, 1F pak loading, 20 render
 tasks, 24 render animation, 26 motions, 28 external data, 29 motion controllers, 30 game (choices,
-progress, secrets), 35 field, 36 money, 37 events.
+progress, secrets), 35 field, 36 money, 37 events. Groups ccc-tl leaves unnamed are classified by
+what their cases call: 13 characters, 15 parameter tables, 16 field scene, 1A field objects, 32 battle.
 
 ## Story state
 
