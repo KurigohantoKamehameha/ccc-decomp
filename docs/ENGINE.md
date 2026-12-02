@@ -45,6 +45,8 @@ switches the state function, `Task_SetPhase` sets the step inside a state; each 
 constants sit together in the data (for example the equipment menu's at 0x089B4F38). A typical
 screen: `X_RequestPack` -> wait for the pak -> `X_LoadAssets` (texture banks, layout `.dat`, motion
 `.mob`, message `msg.bin`) -> run -> `X_ReleasePack`.
+Scripts open a screen with `X_Open(...)` and then poll `X_IsDone()` each frame until it has closed
+(script group 0x30: choices, name entry, command seals, servant select, secrets, progress, poems...).
 
 ## 2D layouts
 

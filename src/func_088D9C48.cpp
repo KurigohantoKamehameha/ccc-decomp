@@ -62,21 +62,21 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_08871A24(void);
-int NameEntry_IsActive(void);
-int Progress_IsActive(void);
+int Advice_IsDone(void);
+int NameEntry_IsDone(void);
+int Progress_IsDone(void);
 int func_08897A8C(void);
-int Reizyu_IsActive(void);
-int Sg_IsActive(void);
-int func_088A3710(void);
-int SvtSelect_IsActive(void);
-int func_088AF730(void);
-int func_088BFEB8(void);
+int Reizyu_IsDone(void);
+int Sg_IsDone(void);
+int SgDir_IsDone(void);
+int SvtSelect_IsDone(void);
+int StaffRoll_IsDone(void);
+int DayEnd_IsDone(void);
 int func_088C89B0(void);
 int func_088CC890(void);
 int func_088D4628(void);
 s32 func_088D9C48(void) {
-    if ((func_088D4628() == 0) && (NameEntry_IsActive() == 0) && (SvtSelect_IsActive() != 0) && (func_088C89B0() == 0) && (Sg_IsActive() != 0) && (func_088A3710() != 0) && (func_088BFEB8() != 0) && (func_08871A24() != 0) && (Progress_IsActive() != 0) && (Reizyu_IsActive() == 0) && (func_088AF730() != 0) && (func_088CC890() == 0) && (func_08897A8C() == 0)) {
+    if ((func_088D4628() == 0) && (NameEntry_IsDone() == 0) && (SvtSelect_IsDone() != 0) && (func_088C89B0() == 0) && (Sg_IsDone() != 0) && (SgDir_IsDone() != 0) && (DayEnd_IsDone() != 0) && (Advice_IsDone() != 0) && (Progress_IsDone() != 0) && (Reizyu_IsDone() == 0) && (StaffRoll_IsDone() != 0) && (func_088CC890() == 0) && (func_08897A8C() == 0)) {
         return 1;
     }
     return 0;
