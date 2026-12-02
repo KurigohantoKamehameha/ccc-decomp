@@ -63,7 +63,7 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 void func_088DEEB0(void *);
-extern s32 D_08B64958;
+extern s32 g_FieldObjLists;
 
 void func_088DB9D0(s32 arg0) {
     s32 *var_s2;
@@ -73,7 +73,7 @@ void func_088DB9D0(s32 arg0) {
     void *var_s1;
 
     var_s3 = 0;
-    var_s2 = &D_08B64958;
+    var_s2 = &g_FieldObjLists;
     do {
         temp_a0 = *var_s2 + 0x230;
         var_s1 = M2C_FIELD(temp_a0, void **, 4);

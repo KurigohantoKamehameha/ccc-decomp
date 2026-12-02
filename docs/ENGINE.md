@@ -118,3 +118,12 @@ Characters on the field and in events are actors kept by `g_ActorMgr` in four li
 context at +0x100 (its action script, `chrAct.dat` in battle), run by `Actor_UpdateScript`; flag 0x4000
 at +0x40 skips an actor. `Actor_FindByName` maps the script names `player`, `master`, `servant` and the
 `t`-prefixed variants to actors.
+
+## Dungeon objects
+
+Objects placed on a field are kept in four lists (`g_FieldObjLists`, one list per area slot, heads at
++0x230 of each). An object's type is its name at +0x120: `FieldObj_IsTreasure`, `_IsRareTreasure`,
+`_IsStairs`, `_IsCheckpoint`, `_IsRecovery`, `_IsSwitch`, `_IsWall`, `_IsBarrier`, `_IsEnemyFlag` compare
+it. The `FieldObj_Toggle*` functions walk all lists and switch flag 0x20 on every object with a given
+name and id (chocolate walls, the three shield levels, Rani's and Jinako's doors), then tell the
+collision map about it.

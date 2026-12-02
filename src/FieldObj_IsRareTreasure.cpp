@@ -66,7 +66,7 @@ s32 strcmp(s32, M2C_UNK *);
 extern M2C_UNK D_089BDB28;
 extern M2C_UNK D_089BDB38;
 
-s32 func_088DE984(s32 arg0) {
+s32 FieldObj_IsRareTreasure(s32 arg0) {
     s32 temp_s0;
 
     if ((arg0 != 0) && ((temp_s0 = arg0 + 0x120, (strcmp(temp_s0, &D_089BDB28) == 0)) || (strcmp(temp_s0, &D_089BDB38) == 0))) {

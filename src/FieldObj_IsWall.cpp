@@ -71,7 +71,7 @@ extern s32 D_08A2965C;
 extern s32 D_08A29660;
 extern s32 D_08A29664;
 
-s32 func_088DECA4(s32 arg0) {
+s32 FieldObj_IsWall(s32 arg0) {
     s32 temp_s0;
     s32 temp_s1;
     s32 temp_s1_2;

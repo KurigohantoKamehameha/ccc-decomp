@@ -62,15 +62,16 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
+s32 atoi(s32);
+s32 func_088DEC34();
 s32 strlen(M2C_UNK *);
-s32 strncmp(s32, M2C_UNK *, s32);
-extern M2C_UNK D_089BDA90;
+extern M2C_UNK D_089BDB7C;
 
-s32 func_088DEBC4(s32 arg0) {
-    if ((arg0 != 0) && (strncmp(arg0 + 0x120, &D_089BDA90, strlen(&D_089BDA90)) == 0)) {
-        return 1;
+s32 FieldObj_IsEnemyFlag(s32 arg0) {
+    if (func_088DEC34() == 0) {
+        return -1;
     }
-    return 0;
+    return atoi(arg0 + strlen(&D_089BDB7C) + 0x140);
 }
 
 #ifdef __cplusplus

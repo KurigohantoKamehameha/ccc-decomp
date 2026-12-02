@@ -62,19 +62,19 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088DE918();
-s32 func_088DE984(s32);
+s32 FieldObj_IsTreasure();
+s32 FieldObj_IsRareTreasure(s32);
 s32 func_088DE9F0(s32);
-s32 func_088DEA60(s32);
-s32 func_088DEAA4(s32);
+s32 FieldObj_IsStairs(s32);
+s32 FieldObj_IsCheckpoint(s32);
 s32 func_088DEAE8(s32);
-s32 func_088DEB80(s32);
-s32 func_088DEBC4(s32);
+s32 FieldObj_IsRecovery(s32);
+s32 FieldObj_IsSwitch(s32);
 s32 func_088DEC34(s32);
-s32 func_088DECA4(s32);
+s32 FieldObj_IsWall(s32);
 
 s32 func_088DED88(s32 arg0) {
-    if ((func_088DE918() != 0) || (func_088DE984(arg0) != 0) || (func_088DE9F0(arg0) != 0) || (func_088DEA60(arg0) != 0) || (func_088DEAA4(arg0) != 0) || (func_088DEAE8(arg0) != 0) || (func_088DEB80(arg0) != 0) || (func_088DEBC4(arg0) != 0) || (func_088DEC34(arg0) != 0) || (func_088DECA4(arg0) != 0)) {
+    if ((FieldObj_IsTreasure() != 0) || (FieldObj_IsRareTreasure(arg0) != 0) || (func_088DE9F0(arg0) != 0) || (FieldObj_IsStairs(arg0) != 0) || (FieldObj_IsCheckpoint(arg0) != 0) || (func_088DEAE8(arg0) != 0) || (FieldObj_IsRecovery(arg0) != 0) || (FieldObj_IsSwitch(arg0) != 0) || (func_088DEC34(arg0) != 0) || (FieldObj_IsWall(arg0) != 0)) {
         return 1;
     }
     return 0;
