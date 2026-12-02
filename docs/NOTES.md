@@ -664,7 +664,7 @@
   `choice.prepare`...). Each group handler is one switch; reading which functions each case calls
   (/opt/game/exp/opmap.py) and joining that with the decoder's names gave Flag_Get/Set, Var_Get/Set,
   Pak_PendingCount, TexBank_Free, the per-frame Proc_* steps, the dialog yes/no result, and the
-  open/is-active pair of every screen a script can open.
+  open/is-done pair of every screen a script can open (the script polls `X_IsDone` until the screen has closed).
 - **Translation patch points.** ccc-tl's EBOOT patches give file offsets with comments (dialog box
   width, backlog, choice spacing, ruby, name entry); the functions containing them got their names.
 - **Data paths.** Strings each function references named the screens' asset loaders and pak
