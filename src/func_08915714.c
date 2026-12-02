@@ -19,11 +19,11 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 extern char D_08A29B18[1];
-int func_0890C820();
+int File_Load();
 
 void func_08915714(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
-  func_0890C820(D_08A29B18 + param_2 * 0xff,0,param_3,0xffffffff,0,0);
+  File_Load(D_08A29B18 + param_2 * 0xff,0,param_3,0xffffffff,0,0);
   return;
 }

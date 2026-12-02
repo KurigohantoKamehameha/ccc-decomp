@@ -5,5 +5,5 @@ extern "C" int func_088E46E4(int);
 extern "C" int func_088F06EC(int);
 extern "C" int func_088E5754(int);
 extern "C" int func_088E59CC(int);
-extern "C" int func_0890D4E0(void*);
-extern "C" int func_088C5404(S1* p0){ func_088E46E4(0x47); func_088F06EC(0x108); func_088E5754(0x1F); if (!(p0->f48 == 0)) { func_088E59CC(p0->f48); } int r4 = func_0890D4E0((&D_089BC238)); return r4; }
+extern "C" int Pak_Release(void*);
+extern "C" int func_088C5404(S1* p0){ func_088E46E4(0x47); func_088F06EC(0x108); func_088E5754(0x1F); if (!(p0->f48 == 0)) { func_088E59CC(p0->f48); } int r4 = Pak_Release((&D_089BC238)); return r4; }

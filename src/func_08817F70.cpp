@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088E1B34(void *);
+M2C_UNK Mem_Free(void *);
 M2C_UNK func_088E41D0(void *);
 extern M2C_UNK D_08B64968;
 
@@ -77,7 +77,7 @@ void func_08817F70(void) {
             temp_s1 = *var_a0;
             temp_s2 = M2C_FIELD(temp_s1, void ***, 0x10);
             func_088E41D0(((void *)((s8 *)temp_s1 + 0xC)));
-            func_088E1B34(temp_s1);
+            Mem_Free(temp_s1);
             var_a0 = temp_s2;
         } while (var_a0 != &D_08B64968);
     }

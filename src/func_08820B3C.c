@@ -20,7 +20,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 extern char D_089AFD54[1];
 extern int D_08A28350;
-int func_0890C820();
+int File_Load();
 int func_0890C958();
 int func_0898D2BC();
 int strcpy();
@@ -34,7 +34,7 @@ void func_08820B3C(void)
 
   D_08A28350 = 0;
   func_0898D2BC(0x8b64458,0,0x500);
-  piVar1 = (int *)func_0890C820(D_089AFD54,0,0,0xffffffff,0,0);
+  piVar1 = (int *)File_Load(D_089AFD54,0,0,0xffffffff,0,0);
   if (piVar1 != (int *)0x0) {
     piVar3 = piVar1;
     iVar2 = *piVar1;

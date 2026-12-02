@@ -64,13 +64,13 @@ extern "C" {
 #endif
 M2C_UNK func_088E416C(s32, void *);
 M2C_UNK func_088E41D0(void *);
-M2C_UNK func_0893A944(void *);
+M2C_UNK Script_Run(void *);
 extern M2C_UNK D_08B5D290;
 extern s32 D_08B65668;
 
 void func_088DEEB0(void *arg0) {
     M2C_FIELD(&D_08B5D290, void **, 0x18) = arg0;
-    func_0893A944(arg0);
+    Script_Run(arg0);
     if (!(M2C_FIELD(arg0, s32 *, 0xEC) & 2)) {
         func_088E41D0(((void *)((s8 *)arg0 + 0x230)));
     }

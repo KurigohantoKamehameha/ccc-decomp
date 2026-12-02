@@ -20,7 +20,7 @@ int func_088F0388();
 int func_088F03DC();
 int func_088F0454();
 int func_088F1120();
-undefined4 func_088F072C(char *param_1, int param_2, uint param_3)
+undefined4 TexBank_Load(char *param_1, int param_2, uint param_3)
 {
   int new_var;
   short new_var2;

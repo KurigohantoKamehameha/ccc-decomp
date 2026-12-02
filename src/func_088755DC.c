@@ -36,7 +36,7 @@ int func_0890F160();
 int func_0890F250();
 int func_08988594();
 int func_089A05AC();
-int func_089A071C();
+int Task_SetState();
 
 int func_088755DC(int param_1,undefined4 param_2,undefined4 param_3)
 
@@ -71,6 +71,6 @@ int func_088755DC(int param_1,undefined4 param_2,undefined4 param_3)
   func_08874024(iVar1,1);
   func_0887402C(iVar1,1);
   func_088740C8(iVar1,1);
-  func_089A071C(param_1 + 0x8ec,&D_089B4F38,0);
+  Task_SetState(param_1 + 0x8ec,&D_089B4F38,0);
   return param_1;
 }

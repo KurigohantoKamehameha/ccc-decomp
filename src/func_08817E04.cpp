@@ -15,7 +15,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-void *func_088E1994(int);
+void *Mem_New(int);
 void func_088E418C(void *);
 unsigned int func_088E41B8(void *, void *);
 extern M2C_UNK D_08B64968;
@@ -28,7 +28,7 @@ void func_08817E04(s32 arg0, s32 arg1, s32 arg2)
 {
   void *temp_s1;
   void *temp_v0;
-  temp_v0 = func_088E1994(0x18);
+  temp_v0 = Mem_New(0x18);
   *((s32 *) (((s8 *) temp_v0) + 0)) = arg0;
   *((s32 *) (((s8 *) temp_v0) + 4)) = arg1;
   temp_s1 = (void *) (inline_fn(temp_v0) + 0xC);

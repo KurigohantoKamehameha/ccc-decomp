@@ -28,7 +28,7 @@ int func_088B67B0();
 int func_088B6B50();
 int func_088E45B0();
 int func_088E5674();
-int func_088F072C();
+int TexBank_Load();
 int func_0890EF1C();
 int func_0890F160();
 int func_0890F250();
@@ -46,7 +46,7 @@ int func_0889A9B0(int param_1)
   iVar1 = func_088E45B0(D_089B8E40,0x447,1);
   if (((iVar1 != 0) &&
       (iVar1 = func_088E5674(D_089B8E60,0x446), iVar1 != 0)) &&
-     (iVar1 = func_088F072C(D_089B8E84,0x146,0), iVar1 != 0)) {
+     (iVar1 = TexBank_Load(D_089B8E84,0x146,0), iVar1 != 0)) {
     func_088B67B0(iVar2,0x447,0x446,0x146,1,1);
     func_088B6B50(iVar2,0,1,0);
     func_0890F250(D_08A29A48,param_1);

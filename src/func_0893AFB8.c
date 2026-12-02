@@ -19,7 +19,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 extern int D_08A2D178;
-int func_088E1B34();
+int Mem_Free();
 int func_0890E5BC();
 int func_0890E5E8();
 int func_0890F004();
@@ -42,7 +42,7 @@ void func_0893AFB8(int param_1,uint param_2)
     func_0893A76C(param_1 + 0x50,2);
     func_0890F004(param_1,0);
     if ((param_2 & 1) != 0) {
-      func_088E1B34(param_1);
+      Mem_Free(param_1);
     }
   }
   return;

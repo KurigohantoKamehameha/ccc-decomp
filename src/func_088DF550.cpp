@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_0893AC58(void *, s32);
+M2C_UNK Script_RunAt(void *, s32);
 extern M2C_UNK D_08B5D290;
 
 void func_088DF550(void *arg0) {
@@ -75,7 +75,7 @@ void func_088DF550(void *arg0) {
     M2C_FIELD(&D_08B5D290, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0x1B8);
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x10);
     if (temp_a0 != 0) {
-        func_0893AC58(arg0, temp_a0);
+        Script_RunAt(arg0, temp_a0);
     }
     var_s2 = 0;
     var_s1 = 0;
@@ -83,7 +83,7 @@ void func_088DF550(void *arg0) {
         do {
             temp_a0_2 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x7C) + var_s1), s32 *, 0x10);
             if (temp_a0_2 != 0) {
-                func_0893AC58(arg0, temp_a0_2);
+                Script_RunAt(arg0, temp_a0_2);
             }
             var_s2 += 1;
             var_s1 += 0xE0;

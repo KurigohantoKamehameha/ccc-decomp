@@ -63,13 +63,13 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 M2C_UNK func_088B94F8(s32, M2C_UNK);
-M2C_UNK func_088E1B34(s32);
+M2C_UNK Mem_Free(s32);
 
 void func_089A4DF0(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         func_088B94F8(arg0 + 0x10, 2);
         if (arg1 & 1) {
-            func_088E1B34(arg0);
+            Mem_Free(arg0);
         }
     }
 }

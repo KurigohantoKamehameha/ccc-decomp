@@ -6,5 +6,5 @@ extern "C" void func_0888CD84(void *, int);
 extern "C" void func_0888DE80(void *);
 extern "C" void func_0890F004(void *, int);
 extern "C" int D_08A28C10;
-extern "C" void func_088E1B34(void *);
-extern "C" void func_0888DBA8(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2C7F8; func_0888DE80(t); D_08A28C10 = 0; func_08873DCC(((char *)t + 0xC0), 2); func_0880559C(((char *)t + 0xB0), 2); func_0888CD84(((char *)t + 0x50), 2); func_0890F004(t, 0); if (f & 1) func_088E1B34(t); } }
+extern "C" void Mem_Free(void *);
+extern "C" void func_0888DBA8(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2C7F8; func_0888DE80(t); D_08A28C10 = 0; func_08873DCC(((char *)t + 0xC0), 2); func_0880559C(((char *)t + 0xB0), 2); func_0888CD84(((char *)t + 0x50), 2); func_0890F004(t, 0); if (f & 1) Mem_Free(t); } }

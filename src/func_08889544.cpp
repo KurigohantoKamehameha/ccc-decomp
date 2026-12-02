@@ -63,8 +63,8 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 M2C_UNK func_08889624(s32);
-s32 func_088E1994(M2C_UNK);
-M2C_UNK func_088F072C(M2C_UNK *, M2C_UNK, M2C_UNK);
+s32 Mem_New(M2C_UNK);
+M2C_UNK TexBank_Load(M2C_UNK *, M2C_UNK, M2C_UNK);
 extern M2C_UNK D_089B763C;
 extern s32 D_08A28B80;
 
@@ -73,9 +73,9 @@ void func_08889544(void) {
     s32 var_s1;
 
     if (D_08A28B80 == 0) {
-        func_088F072C(&D_089B763C, 0x195, 0);
+        TexBank_Load(&D_089B763C, 0x195, 0);
         var_s1 = 0;
-        temp_v0 = func_088E1994(0xC0);
+        temp_v0 = Mem_New(0xC0);
         if (temp_v0 != 0) {
             func_08889624(temp_v0);
             var_s1 = temp_v0;

@@ -19,7 +19,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 char * func_088E4210(char *param_1,char *param_2);
-undefined4 func_0890DC54(char *param_1,uint param_2,undefined4 param_3,int param_4,int param_5);
+undefined4 Pak_Request(char *param_1,uint param_2,undefined4 param_3,int param_4,int param_5);
 undefined4 * func_0898D2BC(undefined4 *param_1,undefined1 param_2,uint param_3);
 
 void func_088D5CFC(int param_1)
@@ -29,6 +29,6 @@ void func_088D5CFC(int param_1)
 
   func_0898D2BC(auStack_110,0,0xff);
   func_088E4210(param_1 + 0x6c,auStack_110);
-  func_0890DC54(auStack_110,0,0xffffffff,0,0);
+  Pak_Request(auStack_110,0,0xffffffff,0,0);
   return;
 }

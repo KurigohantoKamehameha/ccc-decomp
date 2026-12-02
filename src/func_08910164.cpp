@@ -62,8 +62,8 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088E1918(M2C_UNK);
-M2C_UNK func_0890E7CC(s32, s32);
+s32 Heap_Get(M2C_UNK);
+M2C_UNK Heap_Free(s32, s32);
 M2C_UNK sceKernelWaitThreadEnd(s32, M2C_UNK);
 extern s32 D_08A29A70;
 extern s32 D_08A29A78;
@@ -86,11 +86,11 @@ s32 func_08910164(void) {
             sceKernelWaitThreadEnd(temp_a0, 0);
         }
         if (*var_s1 != 0) {
-            func_0890E7CC(func_088E1918(0), *var_s1);
+            Heap_Free(Heap_Get(0), *var_s1);
             *var_s1 = 0;
         }
         if (*var_s0 != 0) {
-            func_0890E7CC(func_088E1918(0), *var_s0);
+            Heap_Free(Heap_Get(0), *var_s0);
             *var_s0 = 0;
         }
         var_s3 += 1;

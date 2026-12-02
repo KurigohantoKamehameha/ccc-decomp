@@ -622,3 +622,37 @@
   `symbols/matches.tsv` (path, address, compiler, flags); `tools/matches.py` reads it, `tools/save.py`
   adds new matches, `tools/gccmatch.py` strips comments from what it writes, `tools/verify_src.py`
   re-checks every source. All sources were re-verified after the comments were removed.
+
+## Session 35 — naming pass 1: memory, text, pak, tasks, script VM
+
+- **SNC treats any function whose name contains "alloc" (any case) as an allocator** and changes the
+  caller's code (register allocation around the returned pointer). Renaming the game's allocator
+  `Mem_Alloc` broke 74 matched callers; `Mem_New` (or any name without "alloc") keeps them. Since
+  every caller matches with a neutral name, the original allocator's name did not contain "alloc".
+  Never put "alloc" in a name unless a match needs it.
+- **Script VM.** The `.dat` scripts (format decoded by ccc-tl's DatParser) run on a bytecode VM:
+  every instruction starts with a word whose low byte is the opcode group and second byte the opcode.
+  `g_ScriptOpGroups` (0x08A2A254) holds one handler per group (64 slots, the same groups ccc-tl
+  parses: 00-05, 0C-1C, 1E-26, 28, 29, 30-33, 35-37); each handler is a switch over the opcode and
+  returns 0 to stop. Context: +0x08 current pc, +0x0C entry, +0x14 pending call, +0x78/+0x7C
+  sub-script count/array (0xE0 bytes each). `Script_Run`/`Script_RunAt`/`Script_Update`/
+  `Script_UpdateSub` are the loops; `Script_Arg` resolves an argument (values above 0x7FFFFF00 are
+  variable-block references). Group names follow what ccc-tl's parser decodes for them (Flow =
+  if/goto/call/return, Vars, Sound = bgm/voice, Save = flags, Proc = update/render steps, Pak,
+  RenderTask, Motion, Game = choices/progress, Field, Money, Event); the others keep their number.
+- **Memory:** `Heap_Get(i)` returns one of seven heaps; `Mem_New(size)` allocates from heap 3 with the
+  source file and line (debug allocator), `Mem_Free` frees there.
+- **Text:** `Font_Init` loads font.txb/ruby.txb into texture slots 0x20/0x21 and kanzi.bin/ruby.bin
+  glyph maps into three font objects (two 16x16, ruby 9x9); `Text_Parse` is the markup parser that
+  the draw and measure functions share (name placeholders, item text).
+- **Pak streaming:** `Pak_Request(name, ...)` queues `pack/<name>.pak` (or `.cmp`), `Pak_Release`
+  drops it. Every menu screen has the same pair (`pack/equip`, `pack/shop`...).
+- **Screens are C++ objects driven by member-function-pointer states:** `Task_SetState(task, pmf, flag)`
+  switches the state function, `Task_SetPhase` sets the step counter inside a state.
+- **Module order.** The executable is laid out by source module, and the data paths each function
+  references show what the module is: characters/models (0x08805-0x08820), parameter tables
+  (0x08823), battle (0x08833-0x08860), menu screens in roughly alphabetical order
+  (0x08871 advice ... 0x088B6 tutorial), dungeon UI (0x088BD-0x088D5), events (0x088D7-0x088DB),
+  field gimmicks (0x088DB-0x088DF), the IePSPlib engine (0x088E0-0x08918: memory, 2D, text,
+  textures, files, sound, save), the script VM (0x0891A-0x0893F), field/dungeon runtime
+  (0x08959-0x0896A), main.cpp (0x0896C), then the libraries.

@@ -64,7 +64,7 @@ extern "C" {
 #endif
 M2C_UNK func_088C0558(s32);
 M2C_UNK func_088C0590(s32);
-s32 func_088E1994(M2C_UNK);
+s32 Mem_New(M2C_UNK);
 M2C_UNK func_088E45B0(M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 func_088E4790(M2C_UNK, M2C_UNK);
 M2C_UNK func_088E4AE0(s32, M2C_UNK);
@@ -79,7 +79,7 @@ void func_088C02F8(void) {
     func_088E45B0(&D_089BBC60, 0x3F, 5);
     func_088E4AE0(func_088E4790(0x3F, 1), 0x19);
     var_s1 = 0;
-    temp_v0 = func_088E1994(0x140);
+    temp_v0 = Mem_New(0x140);
     if (temp_v0 != 0) {
         func_088C0558(temp_v0);
         var_s1 = temp_v0;

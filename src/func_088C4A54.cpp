@@ -66,7 +66,7 @@ M2C_UNK func_088E46E4(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
 M2C_UNK func_088E59CC(s32);
 M2C_UNK func_088F06EC(M2C_UNK);
-M2C_UNK func_0890D4E0(M2C_UNK *);
+M2C_UNK Pak_Release(M2C_UNK *);
 extern M2C_UNK D_089BC058;
 extern M2C_UNK D_089BC070;
 
@@ -84,10 +84,10 @@ void func_088C4A54(void *arg0) {
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x50);
     if (temp_s0 < 2) {
         if (temp_s0 >= 0) {
-            func_0890D4E0(&D_089BC058);
+            Pak_Release(&D_089BC058);
         }
     } else if (temp_s0 < 4) {
-        func_0890D4E0(&D_089BC070);
+        Pak_Release(&D_089BC070);
     }
 }
 

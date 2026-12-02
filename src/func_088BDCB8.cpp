@@ -3,5 +3,5 @@ extern "C" char D_08A2CC20[1];
 extern "C" void func_0889C9E0(void *, int);
 extern "C" void func_0888CD84(void *, int);
 extern "C" void func_0890F004(struct T *, int);
-extern "C" void func_088E1B34(void *);
-extern "C" void func_088BDCB8(struct T *t, int f){ if (t) { t->vt = D_08A2CC20; func_0889C9E0(t->b, 2); func_0888CD84(t->a, 2); func_0890F004(t, 0); if (f & 1) func_088E1B34(t); } }
+extern "C" void Mem_Free(void *);
+extern "C" void func_088BDCB8(struct T *t, int f){ if (t) { t->vt = D_08A2CC20; func_0889C9E0(t->b, 2); func_0888CD84(t->a, 2); func_0890F004(t, 0); if (f & 1) Mem_Free(t); } }

@@ -63,7 +63,7 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 M2C_UNK func_088A8BE0(s32);
-s32 func_088E1994(M2C_UNK);
+s32 Mem_New(M2C_UNK);
 M2C_UNK func_089686DC(M2C_UNK, s32, M2C_UNK);
 extern s32 D_08A28F48;
 extern M2C_UNK D_08B5D228;
@@ -78,7 +78,7 @@ s32 func_088A58FC(void) {
         M2C_FIELD(&D_08B5D228, s32 *, 4) = temp_a1;
         func_089686DC(2, temp_a1, 0x100000);
         var_s1 = 0;
-        temp_v0 = func_088E1994(0xDE0);
+        temp_v0 = Mem_New(0xDE0);
         if (temp_v0 != 0) {
             func_088A8BE0(temp_v0);
             var_s1 = temp_v0;
