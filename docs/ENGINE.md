@@ -1,0 +1,77 @@
+# How the game is put together
+
+What the code shows so far about Fate/Extra CCC's program structure. Function and data names refer to
+`symbols/symbol_addrs.txt`; `docs/MODULES.md` gives the address range of each part. Statements marked
+*(probable)* rest on one piece of evidence and still need checking.
+
+## Startup and the frame loop
+
+- `Crt_Start` is the module entry: it records the SDK and compiler versions, seeds a value from the
+  system timer and thread id, and starts the `user_main` thread at `Crt_UserMain`, which runs
+  `Game_Main`.
+- `Game_Main` calls `Game_InitSystem` (exit callback, system language, file system, sound, graphics,
+  the subsystems' singletons, `srand` from the real-time clock), queues `pack/PRELOAD`
+  and waits for it, loads the fonts (`Font_Init`), the initial data (`Game_LoadInitData`,
+  `cmn/init.dat`) and the loading screen, then loops: `Game_Frame` (update and draw),
+  `Sound_Update(g_Sound)`, `FileTask_Update` (asynchronous file and pak loads), and the kernel
+  callbacks.
+
+## Memory
+
+Seven named heaps are created by `Heap_InitAll` and returned by `Heap_Get(i)`: 0 `SOUND`,
+1 `NewWork`, 2 `SYSTEM`, 3 `GDATA`, 4 `MASTER`, 5 `SERVANT`, 6 `CRI`. `Mem_New(size)` allocates from
+`GDATA` through `Heap_New`, which also records the source file and line (a debug allocator kept in the
+release build); `Mem_Free` returns memory there. Objects are created with `Mem_New` and destroyed by
+deleting destructors (`X_Delete(obj, flags)`: run the destructor, free if `flags & 1`).
+
+## Files and paks
+
+Game data sits in `.pak` archives (sometimes `.cmp`, compressed) loaded in the background. A screen
+calls `Pak_Request("pack/<name>")` when it opens and `Pak_Release` when it closes; `FileTask_Update`
+advances the queue every frame. `File_Load` loads a single file from the mounted archives
+(`ielib_objf.cpp`), `TexBank_Load(path, slot, flags)` puts a `.txb` texture set into a numbered
+texture slot if it is not there yet.
+
+## Screens and tasks
+
+Each menu screen is a C++ object driven by a state machine whose states are member-function pointers
+(`struct { short delta; short index; void *fn; }`, the cfront layout SNC uses). `Task_SetState`
+switches the state function, `Task_SetPhase` sets the step inside a state; each screen's state
+constants sit together in the data (for example the equipment menu's at 0x089B4F38). A typical
+screen: `X_RequestPack` -> wait for the pak -> `X_LoadAssets` (texture banks, layout `.dat`, motion
+`.mob`, message `msg.bin`) -> run -> `X_ReleasePack`.
+
+## 2D layouts
+
+Screens are drawn from layouts: a `.dat` layout with named parts (`cursor`, `shar_32x32_00`,
+`hp_gage_pc`...) animated by `.mob` motions. A layout object (0x54 bytes: `Layout_Init`,
+`Layout_Release`, `Layout_Delete`) wraps a motion instance; `Layout_FindPart(layout, name)` turns a
+part name into an index, and most UI code calls the by-name helpers (`Layout_ShowPartNamed`,
+position and value setters) hundreds of times. `Layout_PlayMotion` starts one of the layout's motions.
+
+## Text
+
+`Font_Init` loads two glyph textures (`font.txb` in slot 0x20, `ruby.txb` in 0x21) and three glyph
+maps: two 16x16 fonts from `kanzi.bin` and a 9x9 ruby (furigana) font from `ruby.bin`. All text goes
+through `Text_Parse`, the markup parser shared by `Text_Draw`, `Text_DrawFormatted` and
+`Text_Measure`; it expands the player's name placeholders and item references. Dialogue boxes,
+the backlog and choices are built on these (the English patch changes their widths and spacing).
+
+## Sound
+
+`g_Sound` is the sound manager. `Sound_PlaySe(snd, bank, ...)` plays a sound effect from one of up
+to 0xF1 banks, `Sound_PlayVoice(snd, id, ...)` one of about 13,000 voice clips (the `.at3` names in
+the data), `Se_Play(i)` plays UI sound *i* from a table of (bank, id, ...) triples (2 is the cursor
+sound used by the menus).
+
+## Scripts
+
+Story, events and battles are driven by `.dat` bytecode (format decoded by ccc-tl's DatParser). Each
+instruction starts with a word whose low byte selects one of 64 opcode groups in `g_ScriptOpGroups`
+and whose second byte selects the opcode inside the group's switch. A handler returns 0 to suspend
+the script until a later frame. Arguments above 0x7FFFFF00 are references into the script's variable
+block (`Script_Arg`). `Script_Update` runs a script and its sub-scripts each frame. Groups known from
+ccc-tl's decoder: 00 control/timing, 01 flow (if/goto/call/return), 02 memory, 03 compare, 04
+variables, 11 sound and voice, 17 save flags, 18 update/render steps, 1F pak loading, 20 render
+tasks, 24 render animation, 26 motions, 28 external data, 29 motion controllers, 30 game (choices,
+progress, secrets), 35 field, 36 money, 37 events.
