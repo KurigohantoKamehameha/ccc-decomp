@@ -20,8 +20,8 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 extern int D_08A2D238;
 extern int D_08A2D4E0;
-int func_088E1918();
-int func_0890E7CC();
+int Heap_Get();
+int Heap_Free();
 int func_0896BCBC();
 int func_0896BD3C();
 
@@ -36,8 +36,8 @@ void func_0895737C(undefined4 *param_1,uint param_2)
     func_0896BCBC();
     *param_1 = &D_08A2D4E0;
     if ((param_2 & 1) != 0) {
-      uVar1 = func_088E1918(3);
-      func_0890E7CC(uVar1,param_1);
+      uVar1 = Heap_Get(3);
+      Heap_Free(uVar1,param_1);
     }
   }
   return;

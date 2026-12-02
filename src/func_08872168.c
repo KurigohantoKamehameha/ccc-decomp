@@ -18,7 +18,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define ZEXT48(x) ((unsigned long long)(unsigned)(x))
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
-int func_088EAA18();
+int Text_Parse();
 int func_0890F1EC();
 
 void func_08872168(int param_1,undefined4 param_2,undefined4 param_3)
@@ -31,7 +31,7 @@ void func_08872168(int param_1,undefined4 param_2,undefined4 param_3)
   *(undefined4 *)(param_1 + 0x50) = 0;
   *(undefined4 *)(param_1 + 0x54) = 0;
   *(undefined4 *)(param_1 + 0x58) = param_3;
-  uVar1 = func_088EAA18(param_2,0xffffffff,0xffffffff,0xffffffff,0xffffffff,0,0,0,0,0,10);
+  uVar1 = Text_Parse(param_2,0xffffffff,0xffffffff,0xffffffff,0xffffffff,0,0,0,0,0,10);
   *(undefined4 *)(param_1 + 0x4c) = uVar1;
   func_0890F1EC(param_1,1);
   return;

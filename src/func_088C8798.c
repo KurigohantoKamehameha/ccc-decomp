@@ -36,14 +36,14 @@ int func_088A2A78();
 int func_088BA304();
 int func_088C89D4();
 int func_088C939C();
-int func_088E1994();
+int Mem_New();
 int func_088E45B0();
 int func_088E4790();
 int func_088E4AE0();
 int func_088E4C00();
 void func_088E4E24(int param_1, float * param_2);
 int func_088E5674();
-int func_088F072C();
+int TexBank_Load();
 int func_0890F1EC();
 
 void func_088C8798(void)
@@ -57,7 +57,7 @@ void func_088C8798(void)
   local_20[0] = 240.0;
   local_20[1] = 136.0;
   local_20[2] = 0.0;
-  func_088F072C(D_089BC508,0x11b,0);
+  TexBank_Load(D_089BC508,0x11b,0);
   func_088E45B0(D_089BC530,0x36,(void *)0x1);
   func_088E5674(D_089BC554,0x17);
   iVar1 = func_088E4790(0x36,1);
@@ -69,7 +69,7 @@ void func_088C8798(void)
   pvVar2 = (void *)func_088E4790(0x36,1);
   func_088BA304(pvVar2,1);
   pvVar2 = (void *)0x0;
-  p0 = func_088E1994(0xd0);
+  p0 = Mem_New(0xd0);
   if (p0 != (void *)0x0) {
     func_088C89D4(p0);
     pvVar2 = p0;

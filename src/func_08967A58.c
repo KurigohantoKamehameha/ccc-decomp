@@ -15,7 +15,7 @@ typedef unsigned char bool;
 typedef int code();
 typedef unsigned short word;
 typedef unsigned int dword;
-uint *func_0893AC58(int param_1, uint *param_2);
+uint *Script_RunAt(int param_1, uint *param_2);
 undefined4 func_08967A58(int param_1, int param_2)
 {
   int new_var;
@@ -25,7 +25,7 @@ undefined4 func_08967A58(int param_1, int param_2)
   {
     new_var = param_1 + 0x80;
     new_var3 = (new_var2 = (*((int *) (param_1 + 0x5c))) + ((2 * param_2) * 2));
-    func_0893AC58(new_var, (*((int *) (param_1 + 0xc4))) + (*((int *) new_var3)));
+    Script_RunAt(new_var, (*((int *) (param_1 + 0xc4))) + (*((int *) new_var3)));
   }
   return 1;
 }

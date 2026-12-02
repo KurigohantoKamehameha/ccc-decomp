@@ -35,7 +35,7 @@ int func_088E4AE0();
 int func_088E4C00();
 void func_088E4E24(int param_1, float * param_2);
 int func_088E5674();
-int func_088F072C();
+int TexBank_Load();
 
 void func_088CC63C(void)
 
@@ -48,7 +48,7 @@ void func_088CC63C(void)
   local_20[1] = 136.0;
   local_20[2] = 0.0;
   func_088E45B0(D_089BCCB8,0x41,(void *)0x1);
-  func_088F072C(D_089BCCD8,0x112,0);
+  TexBank_Load(D_089BCCD8,0x112,0);
   func_088E5674(D_089BCCF8,0x18);
   iVar1 = func_088E4790(0x41,1);
   func_088E4E24(iVar1,local_20);

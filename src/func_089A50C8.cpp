@@ -62,15 +62,15 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088E1918(M2C_UNK);
+s32 Heap_Get(M2C_UNK);
 M2C_UNK func_0890E5BC(s32, M2C_UNK);
-M2C_UNK func_0890E7CC(s32, s32);
+M2C_UNK Heap_Free(s32, s32);
 
 void func_089A50C8(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         func_0890E5BC(arg0, 0);
         if (arg1 & 1) {
-            func_0890E7CC(func_088E1918(3), arg0);
+            Heap_Free(Heap_Get(3), arg0);
         }
     }
 }

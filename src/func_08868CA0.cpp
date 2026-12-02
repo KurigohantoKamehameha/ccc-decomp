@@ -1,5 +1,5 @@
-extern "C" void *func_088E1994(unsigned);
-inline void *operator new(unsigned n){ return func_088E1994(n); }
+extern "C" void *Mem_New(unsigned);
+inline void *operator new(unsigned n){ return Mem_New(n); }
 inline void *operator new(unsigned, void *p){ return p; }
 struct NB { NB *next; NB *prev; };
 template<class T> struct Node : NB { T v; };

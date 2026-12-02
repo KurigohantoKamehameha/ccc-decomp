@@ -20,7 +20,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 extern char D_08A20250[1];
 extern char D_08A2026C[1];
-int func_0890D4E0();
+int Pak_Release();
 int func_0890E15C();
 int func_0895DFB8();
 int func_0898C56C();
@@ -40,7 +40,7 @@ void func_08966278(void)
       func_0898C56C(auStack_110,D_08A2026C);
     }
     func_0890E15C(auStack_110);
-    func_0890D4E0(auStack_110);
+    Pak_Release(auStack_110);
   }
   return;
 }

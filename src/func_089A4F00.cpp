@@ -1,2 +1,2 @@
-extern "C" void* func_088E1918(int); extern "C" void func_0890E7CC(void*, void*);
-extern "C" void func_089A4F00(void* p){ func_0890E7CC(func_088E1918(3), p); }
+extern "C" void* Heap_Get(int); extern "C" void Heap_Free(void*, void*);
+extern "C" void func_089A4F00(void* p){ Heap_Free(Heap_Get(3), p); }

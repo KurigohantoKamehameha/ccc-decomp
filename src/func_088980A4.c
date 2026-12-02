@@ -22,7 +22,7 @@ extern int D_089B8AD0;
 extern char D_089B8B00[1];
 int func_08898A0C();
 int func_0890D3C4();
-int func_0890D4E0();
+int Pak_Release();
 int func_089A2B48();
 
 void func_088980A4(int param_1)
@@ -31,11 +31,11 @@ void func_088980A4(int param_1)
   undefined4 uVar1;
   int iVar2;
 
-  func_0890D4E0(D_089B8B00);
+  Pak_Release(D_089B8B00);
   uVar1 = func_08898A0C(param_1,*(undefined4 *)(param_1 + 0x324),1);
   iVar2 = func_0890D3C4(uVar1);
   if (iVar2 != 0) {
-    func_0890D4E0(uVar1);
+    Pak_Release(uVar1);
   }
   func_089A2B48(param_1 + 0x2fc,&D_089B8AD0,0);
   return;

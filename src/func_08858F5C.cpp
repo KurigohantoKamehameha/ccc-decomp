@@ -62,14 +62,14 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_088E1B34(void *);
+void Mem_Free(void *);
 extern s32 D_08A286B8;
 
 void func_08858F5C(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         D_08A286B8 = 0;
         if (arg1 & 1) {
-            func_088E1B34((void *) arg0);
+            Mem_Free((void *) arg0);
         }
     }
 }

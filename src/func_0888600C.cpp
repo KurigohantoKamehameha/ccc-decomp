@@ -1,5 +1,5 @@
 struct T;
 extern "C" T *D_08A28B10;
-extern "C" void *func_088E1994(unsigned);
+extern "C" void *Mem_New(unsigned);
 extern "C" void func_088864D8(T *, int, int, int);
-extern "C" void func_0888600C(int a, int b){ if (!D_08A28B10 && b > 0) { T *r = 0; T *p = (T *)func_088E1994(0x230); if (p) { func_088864D8(p, a, b, 0); r = p; } D_08A28B10 = r; } }
+extern "C" void func_0888600C(int a, int b){ if (!D_08A28B10 && b > 0) { T *r = 0; T *p = (T *)Mem_New(0x230); if (p) { func_088864D8(p, a, b, 0); r = p; } D_08A28B10 = r; } }
