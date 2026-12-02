@@ -25,7 +25,7 @@ int func_0890E15C();
 int BgField_Get();
 int sprintf();
 
-void func_08966278(void)
+void Field_ReleaseResidentPak(void)
 
 {
   int iVar1;

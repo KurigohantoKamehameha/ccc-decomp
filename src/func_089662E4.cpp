@@ -63,7 +63,7 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 int BgField_Get(void);
-void func_08966278(void);
+void Field_ReleaseResidentPak(void);
 void func_08966394(void);
 int Field_Get(void);
 s32 func_0896B124(s32);
@@ -78,11 +78,11 @@ void func_089662E4(void) {
     if ((func_0896B124(temp_s1) != 0) || (func_0896B24C(temp_s1) != 0)) {
         if ((temp_s0 != 0) && (M2C_FIELD(temp_s0, s32 *, 0x1AC) != 1)) {
             func_08966394();
-            func_08966278();
+            Field_ReleaseResidentPak();
         }
     } else if ((temp_s0 != 0) && (M2C_FIELD(temp_s0, s32 *, 0x1AC) == 1)) {
         func_08966394();
-        func_08966278();
+        Field_ReleaseResidentPak();
     }
 }
 
