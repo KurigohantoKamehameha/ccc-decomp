@@ -551,3 +551,9 @@
   Permuter on a Linux PC: tools/permuter/permbundle.py builds jobs from the saved best drafts
   (325 SNC jobs at 30 or fewer differing instructions); tools/permuter/linux/ has setup,
   compile (per-job mode from flags.txt), run_all and collect scripts.
+  Dead-loop tails: 19 functions end in an unreachable `b .; nop` that splat split off as its own
+  8-byte function. It comes from EDG's `delete p` inside `if (p) { ... }` (the duplicate null
+  check is folded away and leaves the loop). Those tails are now merged into their parents
+  (symbols/merged_funcs.txt). The singleton teardowns match with a real `delete D`; two earlier
+  "matches" (func_0880F730, func_088942AC) never produced the tail and were taken back out of
+  src/ (2 instructions off). func_08911C9C still needs the construct.
