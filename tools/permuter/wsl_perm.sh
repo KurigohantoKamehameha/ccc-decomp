@@ -1,8 +1,4 @@
 #!/bin/bash
-# Run the permuter on the function folders in D:\CCC\perm, in the order of perm/order.txt when present.
-# usage: [THREADS=N] bash /mnt/d/CCC/tools/wsl_perm.sh [MINUTES_PER_FUNCTION] [func_XXXXXXXX ...]
-# Each folder may hold flags.txt (compiler flags for that function).
-# Results: D:\CCC\perm\<func>\output-<score>-<n>\ (score 0 = exact match), log in D:\CCC\perm\perm.log
 MIN=${1:-10}; shift || true
 P=/mnt/d/CCC/perm
 J=${THREADS:-$(nproc)}

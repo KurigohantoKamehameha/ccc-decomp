@@ -1,5 +1,3 @@
-/* 0x088F5B60 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Model: first node with flag 0x40 whose id (+0x28) matches. */
 struct E32 { int w[7]; short h1C; short h1E; };
 struct E48 { int w[12]; };
 struct E96 { int pad[10]; int f28; int f2C; int pad30[8]; int f50; int pad54[3]; };

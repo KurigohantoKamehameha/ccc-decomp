@@ -1,4 +1,3 @@
-/* 0x088B7ECC — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" {
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
@@ -26,7 +25,7 @@ void func_088B7ECC(int param_1,int param_2,int param_3)
 {
   int iVar1;
   uint uVar2;
-  
+
   iVar1 = func_088B8A24(param_1,param_2);
   if (iVar1 != 0) {
     uVar2 = func_0898C678(param_3);
@@ -39,6 +38,4 @@ void func_088B7ECC(int param_1,int param_2,int param_3)
   return;
 }
 
-
 }
-

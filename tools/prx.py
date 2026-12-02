@@ -1,25 +1,22 @@
 #!/usr/bin/env python3
-"""Minimal loader for the FATE_MAIN PRX: address translation and import table parsing."""
 import json
 import os
 import struct
 import sys
 
-BASE = 0x08804000          # PPSSPP load address of FATE_MAIN
-SEG_OFF = 0xA0             # file offset of the loadable segment (vaddr 0)
+BASE = 0x08804000
+SEG_OFF = 0xA0
 SEG_SIZE = 0x2295E8
 TEXT_SIZE = 0x1A27AC
-MODINFO = 0x1A3170         # .rodata.sceModuleInfo (relative vaddr)
+MODINFO = 0x1A3170
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-
 
 class Prx:
     def __init__(self, path):
         self.data = open(path, 'rb').read()
         self.nids = json.load(open(os.path.join(HERE, 'data', 'nids.json')))
 
-    # relative vaddr (0-based) <-> absolute PSP address
     @staticmethod
     def abs(rel):
         return rel + BASE if rel < BASE else rel
@@ -46,7 +43,6 @@ class Prx:
         return struct.unpack_from('<%dI' % (size // 4), self.data, o)
 
     def imports(self):
-        """Yield (library, nid, name, stub_address)."""
         stub_top, stub_end = self.u32(MODINFO + 0x2C), self.u32(MODINFO + 0x30)
         p = stub_top
         while p < stub_end:
@@ -60,16 +56,12 @@ class Prx:
                 yield lib, nid, self.nids.get(nid, 'nid_' + nid), self.abs(func_ptr + 8 * i)
             p += entsize * 4
 
-
 if __name__ == '__main__':
     prx = Prx(sys.argv[1] if len(sys.argv) > 1 else 'bin/jp_dump.bin')
     for lib, nid, name, stub in prx.imports():
         print('%08X  %-22s %s  %s' % (stub, lib, nid, name))
 
-
 def relocs(prx, sec_off=0x22A2F8, sec_size=0x62B10):
-    """Parse the text relocation section (PSP type 0x700000A0).
-    Returns {absolute_address: (type, ofsbase, addrbase)} for relocated words."""
     out = {}
     seg_vaddr = [0x0, 0x229600]
     for o in range(sec_off, sec_off + sec_size, 8):

@@ -1,4 +1,3 @@
-/* 0x08986900 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
 typedef unsigned long long u64;
 #define BE32(p) (((p)[0] << 24) | ((p)[1] << 16) | ((p)[2] << 8) | (p)[3])
 #define BE64(p) (((u64)(p)[0] << 56) | ((u64)(p)[1] << 48) | ((u64)(p)[2] << 40) | ((u64)(p)[3] << 32) | ((u64)(p)[4] << 24) | ((u64)(p)[5] << 16) | ((u64)(p)[6] << 8) | (u64)(p)[7])

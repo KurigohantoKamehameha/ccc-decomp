@@ -1,4 +1,3 @@
-/* 0x0884AE3C — matches SNC 1.2.7503.0 -O2 CPP. */
 struct X { unsigned flags; char pad[0x1E0 - 4]; int f1E0; };
 struct E { unsigned flags; char p4[0xC]; X x; char pad[0x6C0 - 0x10 - sizeof(X)]; };
 struct S { E *e; int n; };

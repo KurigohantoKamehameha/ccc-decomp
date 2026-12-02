@@ -1,5 +1,3 @@
-/* 0x088DB3F4 — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -38,4 +36,3 @@ void func_088DB3F4(undefined4 param_1, int param_2)
   }
   return;
 }
-

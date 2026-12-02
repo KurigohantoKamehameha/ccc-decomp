@@ -1,4 +1,3 @@
-/* 0x088B87AC — matches SNC 1.2.7503.0 -O2 -Xc=cp. m2c draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef int s32;
@@ -28,4 +27,3 @@ void func_088B87AC(void *arg0, unsigned long arg1)
 }
 
 }
-

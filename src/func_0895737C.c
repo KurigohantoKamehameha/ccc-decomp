@@ -1,4 +1,3 @@
-/* 0x0895737C — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -30,7 +29,7 @@ void func_0895737C(undefined4 *param_1,uint param_2)
 
 {
   undefined4 uVar1;
-  
+
   if (param_1 != (undefined4 *)0x0) {
     *param_1 = &D_08A2D238;
     func_0896BD3C();
@@ -43,5 +42,3 @@ void func_0895737C(undefined4 *param_1,uint param_2)
   }
   return;
 }
-
-

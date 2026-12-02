@@ -1,4 +1,3 @@
-/* 0x0896E6F4 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 struct S1;
 struct S1 { int f0; };
 extern "C" char D_08AF0D0C[1];

@@ -1,4 +1,3 @@
-/* 0x088D5CFC — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -27,11 +26,9 @@ void func_088D5CFC(int param_1)
 
 {
   undefined1 auStack_110 [256];
-  
+
   func_0898D2BC(auStack_110,0,0xff);
   func_088E4210(param_1 + 0x6c,auStack_110);
   func_0890DC54(auStack_110,0,0xffffffff,0,0);
   return;
 }
-
-

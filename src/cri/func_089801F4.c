@@ -1,4 +1,3 @@
-/* 0x089801F4 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
 void func_089788F4(int, int, int*); int func_08978928(int, int); int func_08978984(int, int, int, int, int*); void func_08985F94(int);
 struct S { int f0; int f4; int f8; int fC; int f10; char p[0x55 - 0x14]; signed char f55, f56; char q[0x5C - 0x57]; int f5C; };
 int func_089801F4(struct S* s){

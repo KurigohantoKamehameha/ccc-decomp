@@ -1,4 +1,3 @@
-/* 0x08984A78 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 char D_08AF27B0[1];
 char D_08A25458[1];
 int func_08984B14(int);

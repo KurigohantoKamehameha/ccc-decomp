@@ -1,4 +1,3 @@
-/* 0x089A4594 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct PMF { short d; short i; void *f; };
 struct O;
 extern "C" void func_089A4514(struct O *, const struct PMF *, bool);

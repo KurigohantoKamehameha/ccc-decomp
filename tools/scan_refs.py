@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Find code locations referencing the engine's embedded source-file path strings (lui/addiu pairs)."""
 import re, struct, sys
 
-BASE = 0x08804000      # PPSSPP load address of FATE_MAIN
-TEXT_OFF = 0xA0        # file offset of the loadable segment
+BASE = 0x08804000
+TEXT_OFF = 0xA0
 TEXT_SIZE = 0x1A27AC
 
 def main(path):
@@ -14,14 +13,14 @@ def main(path):
     words = struct.unpack_from('<%dI' % (TEXT_SIZE // 4), t)
     refs = {}
     for i, w in enumerate(words):
-        if w >> 26 != 0x0F:          # lui
+        if w >> 26 != 0x0F:
             continue
         rt, hi = (w >> 16) & 31, w & 0xFFFF
         for k in range(1, 12):
             if i + k >= len(words):
                 break
             w2 = words[i + k]
-            if w2 >> 26 == 0x09 and ((w2 >> 21) & 31) == rt:   # addiu from same reg
+            if w2 >> 26 == 0x09 and ((w2 >> 21) & 31) == rt:
                 lo = struct.unpack('<h', struct.pack('<H', w2 & 0xFFFF))[0]
                 a = (hi << 16) + lo
                 if a in strs:

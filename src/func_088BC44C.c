@@ -1,5 +1,3 @@
-/* 0x088BC44C — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -31,4 +29,3 @@ unsigned char func_088BC44C(int *param_1, int *param_2)
   }
   return uVar1;
 }
-

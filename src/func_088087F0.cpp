@@ -1,4 +1,3 @@
-/* 0x088087F0 — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" {
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
@@ -29,6 +28,4 @@ void func_088087F0(void *param_1,void *param_2,void *param_3,void *param_4)
   return;
 }
 
-
 }
-

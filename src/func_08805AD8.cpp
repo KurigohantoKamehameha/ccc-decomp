@@ -1,4 +1,3 @@
-/* 0x08805AD8 — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" {
 
 typedef int s32;
@@ -37,4 +36,3 @@ s32 func_08805AD8(s32 arg0)
 }
 
 }
-

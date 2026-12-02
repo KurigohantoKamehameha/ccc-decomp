@@ -1,4 +1,3 @@
-/* 0x0886300C — matches SNC 1.2.7503.0 -O2 CPP. */
 struct S1;
 struct S1 { int f0; char pad4[0x4]; int f8; int fC; char pad10[0x10]; int f20; char pad24[0x10]; int f34; char pad38[0x10]; int f48; char pad4C[0x10]; int f5C; char pad60[0x10]; int f70; char pad74[0x10]; int f84; };
 extern "C" int func_088637A4(int, void*, void*, int, int);

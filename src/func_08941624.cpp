@@ -1,4 +1,3 @@
-/* 0x08941624 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct S1;
 struct S1 { char pad0[0x4]; int f4; int f8; int fC; int f10; int f14; int f18; int f1C; int f20; int f24; int f28; int f2C; int f30; int f34; char pad38[0x8C]; float fC4; float fC8; float fCC; float fD0; short fD4; short fD6; short fD8; short fDA; char padDC[0x1]; unsigned char fDD; char padDE[0xE]; int fEC; };
 extern "C" int func_08947A50(int, float);

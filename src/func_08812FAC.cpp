@@ -1,4 +1,3 @@
-/* 0x08812FAC — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" float D_089A8530;
 extern "C" float D_089A8534;
 extern "C" float D_08A282D0;

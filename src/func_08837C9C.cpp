@@ -1,4 +1,3 @@
-/* 0x08837C9C — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" {
 
 typedef int s32;
@@ -30,4 +29,3 @@ s32 func_08837C9C(s32 arg0, s32 arg1)
 }
 
 }
-

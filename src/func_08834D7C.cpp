@@ -1,4 +1,3 @@
-/* 0x08834D7C — matches SNC 1.2.7503.0 -O2 CPP. Hand draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef struct C C;
@@ -27,4 +26,3 @@ extern void func_08834D7C(struct S *s, int i)
 }
 
 }
-

@@ -1,4 +1,3 @@
-/* 0x0896B4B8 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct X { char pad[0x160]; };
 struct B { int a; unsigned int flags; };
 struct D : X, B {};

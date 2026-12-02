@@ -1,4 +1,3 @@
-/* 0x08971DA0 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 int D_08AF0D58;
 int D_08AF0D54;
 int criCs_Enter(int);

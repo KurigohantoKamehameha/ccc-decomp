@@ -1,29 +1,21 @@
-/* 0x0887BCB8 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
 
-
-
-/* Unknown types */
 typedef s32 M2C_UNK;
 typedef s8  M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 
-/* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-/* Bitwise (reinterpret) cast */
 #define M2C_BITWISE(type, expr) ((type)(expr))
 
-/* Unaligned reads */
 #define M2C_LWL(expr) (expr)
 #define M2C_FIRST3BYTES(expr) (expr)
 #define M2C_UNALIGNED32(expr) (expr)
 
-/* Unhandled instructions */
 #define M2C_ERROR(desc) (0)
 #define M2C_TRAP_IF(cond) (0)
 #define M2C_BREAK() (0)
@@ -50,16 +42,13 @@ typedef s64 M2C_UNK64;
 #define BSWAP16(x) (0)
 #define BSWAP16X2(x) (0)
 
-/* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 
-/* Memcpy patterns */
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 
-/* Sh2 control register loads/stores */
 #define M2C_LOAD_SR() (0)
 #define M2C_LOAD_GBR() (0)
 #define M2C_LOAD_VBR() (0)
@@ -73,17 +62,17 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_0887BAA4(void *);                      /* extern */
-M2C_UNK func_0887BCB0(void *);                      /* extern */
-M2C_UNK func_088E48E4(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_088E6D64(void *);                      /* extern */
-s32 func_0890DA38(s32);                    /* extern */
+M2C_UNK func_0887BAA4(void *);
+M2C_UNK func_0887BCB0(void *);
+M2C_UNK func_088E48E4(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK func_088E6D64(void *);
+s32 func_0890DA38(s32);
 
 void func_0887BCB8(void *arg0) {
     s32 temp_a0;
 
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x50);
-    switch (temp_a0) {                              /* irregular */
+    switch (temp_a0) {
     case 0:
         if (func_0890DA38(temp_a0) == 0) {
             func_0887BAA4(arg0);
@@ -100,4 +89,3 @@ void func_0887BCB8(void *arg0) {
 #ifdef __cplusplus
 }
 #endif
-

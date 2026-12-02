@@ -1,3 +1,2 @@
-/* 0x0897C8E0 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
 struct S { char p[12]; int st; char q[87]; signed char fl; }; int func_0897CA44(struct S*); int func_0897CBD0(struct S*); int func_0897CEE0(struct S*); int func_0897CFF8(struct S*); int func_0897D230(struct S*); void func_0897C9E4(struct S*);
 void func_0897C8E0(struct S* s){ if (s->fl) func_0897C9E4(s); if (s->st == 1 && func_0897CA44(s) == 0) goto done; if (s->st == 2 && func_0897CBD0(s) == 0) goto done; if (s->st == 3 && func_0897CEE0(s) == 0) goto done; if (s->st == 4 && func_0897CFF8(s) == 0) goto done; if (s->st == 5) func_0897D230(s); done: if (s->fl) func_0897C9E4(s); }

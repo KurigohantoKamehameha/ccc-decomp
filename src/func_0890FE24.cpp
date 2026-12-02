@@ -1,4 +1,3 @@
-/* 0x0890FE24 — matches SNC 1.2.7503.0 -O2 CPP. Hand draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef struct V V;
@@ -22,4 +21,3 @@ extern void func_0890FE24(void)
 }
 
 }
-

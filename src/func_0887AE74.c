@@ -1,4 +1,3 @@
-/* 0x0887AE74 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -48,7 +47,7 @@ void func_0887AE74(int param_1)
   uint uVar1;
   uint *puVar2;
   int iVar3;
-  
+
   func_088055E8((void *)(param_1 + 0x1a0),(int)D_089B6334);
   uVar1 = func_088E4790(0x3d,1);
   puVar2 = func_088E5858(1,uVar1,-1,0,0);
@@ -73,5 +72,3 @@ void func_0887AE74(int param_1)
   func_0890F160(param_1,7);
   return;
 }
-
-

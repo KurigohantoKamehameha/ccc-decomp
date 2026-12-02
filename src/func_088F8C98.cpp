@@ -1,5 +1,3 @@
-/* 0x088F8C98 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Finds the 0x24-byte entry with id in a table, stores a float on the target and binds the entry (func_088FB5A0). */
 struct E { int w[8]; int f20; };
 struct T { int a; E* f4; int n8; };
 struct Xo { char pad[0x14C]; float f14C; };

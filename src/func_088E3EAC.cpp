@@ -1,5 +1,3 @@
-/* 0x088E3EAC — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Index of the 6-byte entry with a given 16-bit id in a table, or -1. */
 struct E { short id; short a, b; };
 struct T { int n; E e[1]; };
 extern "C" T* func_088E3EA4(void*);

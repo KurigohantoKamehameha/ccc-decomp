@@ -1,4 +1,3 @@
-/* 0x08982978 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 struct S2;
 struct S1;
 struct S2 { int f0; int f4; int f8; };

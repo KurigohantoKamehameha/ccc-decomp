@@ -1,4 +1,3 @@
-/* 0x0899FD74 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct S1;
 struct S1 { int f0; int f4; };
 extern "C" int func_08988760(int, int, int, int, int, int);

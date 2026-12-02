@@ -1,4 +1,3 @@
-/* 0x0887D160 — matches SNC 1.2.7503.0 -O2 CPP. Hand draft tuned by decomp-permuter. */
 extern "C" {
 
 extern void func_0887D160(void *t, int i, int *out)
@@ -14,4 +13,3 @@ extern void func_0887D160(void *t, int i, int *out)
 }
 
 }
-

@@ -1,4 +1,3 @@
-/* 0x089A0158 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct O;
 typedef void (O::*Fn)();
 struct H { Fn cur; Fn prev; int x; };

@@ -1,4 +1,3 @@
-/* 0x08989F98 — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -417,4 +416,3 @@ qS4 = 7.7038154006e-02;
      return (float)2.0*(df+w);
  }
 }
-

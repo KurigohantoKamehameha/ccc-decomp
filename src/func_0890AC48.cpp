@@ -1,5 +1,3 @@
-/* 0x0890AC48 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Deleting destructor: restores the vtable (+0x18), releases the animation, base destructor, heap 3. */
 struct K { float f0; float f4; };
 struct C { char pad[0x18]; void* vt; K* f1C; };
 extern "C" char D_08A2D050[];

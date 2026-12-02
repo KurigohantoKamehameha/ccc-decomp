@@ -1,4 +1,3 @@
-/* 0x08988F74 — matches SNC 1.2.7503.0 -O5. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -379,4 +378,3 @@ typedef union
      }
  }
 }
-

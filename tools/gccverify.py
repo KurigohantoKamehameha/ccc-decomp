@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""Re-check every matched library source (src/cri) with each Sony psp-gcc.
-
-usage: gccverify.py [DIR]   -> per compiler: how many sources still match exactly.
-"""
 import base64
 import glob
 import json
@@ -13,20 +9,21 @@ import sys
 import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import lm  # noqa: E402
+import lm
 
 d = sys.argv[1] if len(sys.argv) > 1 else 'src/cri'
 addrs = lm.sym_addrs()
+import matches
+M = matches.load()
 files = sorted(glob.glob(d + '/*.c*'))
 for cc in os.environ.get('VERIFY_CCS', 'gcc171 gcc131 gcc33').split():
     jobs = []
     for p in files:
-        head = open(p).readline()
-        if not os.environ.get('ALL') and ('tools/gcc33' in head) != (cc == 'gcc33'):
+        _, comp, opts = M[os.path.relpath(p, matches.ROOT)]
+        if not os.environ.get('ALL') and ('tools/gcc33' in comp) != (cc == 'gcc33'):
             continue
         f = os.path.splitext(os.path.basename(p))[0]
-        src = open(p).read().split('*/\n', 1)[1]
-        opts = re.search(r'\) (-[^.]*)\. \*/', open(p).read()).group(1)
+        src = open(p).read()
         ws, vram, names = lm.func_words(f)
         names.update(re.findall(r'\b[A-Za-z_]\w*\b', src))
         jobs.append({'f': f, 'words': ws, 'vram': vram, 'srcs': ['//FLAGS:%s %s %s\n%s' % (cc, opts, os.environ.get('EXTRA_' + cc, ''), src)],

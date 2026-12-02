@@ -1,4 +1,3 @@
-/* 0x08943A2C — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" {
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
@@ -24,7 +23,7 @@ int func_08943A2C(short param_1)
 
 {
   int iVar1;
-  
+
   iVar1 = func_089439E8((int)param_1);
   if (iVar1 == 0) {
     return 0;
@@ -33,6 +32,4 @@ int func_08943A2C(short param_1)
   return iVar1;
 }
 
-
 }
-

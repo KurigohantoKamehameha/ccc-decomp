@@ -1,5 +1,3 @@
-/* 0x08983CEC — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
-
 typedef struct N N;
 extern char D_08A24B70[1];
 extern char D_08A24B94[1];
@@ -43,4 +41,3 @@ struct N *criCheap_Create(void *mem, int size, int mode)
   h->f4 = 0;
   return h;
 }
-

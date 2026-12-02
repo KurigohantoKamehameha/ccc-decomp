@@ -1,3 +1,2 @@
-/* 0x089806F8 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
 extern char D_08A24874[1], D_08A24880[1]; extern int D_08AF2544; void func_08984A78(int, const char*, int); void func_089848EC(int, const char*); void func_08984338(void); int func_089807C8(int, int, void*, int); void criFsWriter_Finalize(void);
 int criFsWriter_Initialize(int a, int b, void* work, int size){ int r; if (a < 0 || b < 0 || work == 0) { func_08984A78(0, D_08A24874, -2); return -2; } if (D_08AF2544 != 0) { func_089848EC(0, D_08A24880); return -1; } D_08AF2544 = 1; func_08984338(); r = func_089807C8(a, b, work, size); if (r != 0) { criFsWriter_Finalize(); return r; } return 0; }

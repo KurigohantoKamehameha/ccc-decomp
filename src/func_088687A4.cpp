@@ -1,4 +1,3 @@
-/* 0x088687A4 — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" void *func_088E1994(unsigned);
 inline void *operator new(unsigned n){ return func_088E1994(n); }
 inline void *operator new(unsigned, void *p){ return p; }
@@ -9,4 +8,3 @@ template<class T> struct List { NB *head; It end(){ return It(head); } It insert
 struct Item { int a; float f; int c; };
 struct S { char pad[0x1200]; List<Item> l; };
 extern "C" void func_088687A4(struct S *s, int a, float f, int c){ if (a < 0 || f < 0.0f) return; Item it; it.a = a; it.f = f; it.c = c; s->l.push_back(it); }
-

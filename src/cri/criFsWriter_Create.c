@@ -1,5 +1,3 @@
-/* 0x0897F2EC — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fno-strict-aliasing. */
-
 typedef struct W W;
 extern int D_08AF2544;
 extern void *D_08AF2548;
@@ -62,4 +60,3 @@ int criFsWriter_Create(struct W **out)
   *out = s;
   return 0;
 }
-

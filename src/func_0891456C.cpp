@@ -1,5 +1,3 @@
-/* 0x0891456C — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Matched by decomp-permuter from a translator draft (tools/permcollect.py). */
 extern "C" {
 
 typedef struct S1 S1;

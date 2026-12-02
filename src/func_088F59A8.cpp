@@ -1,5 +1,3 @@
-/* 0x088F59A8 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Loads a model file and fixes up its three entry-array pointers (after the 0x20-byte header). */
 struct E32 { int w[8]; };
 struct E48 { int w[12]; };
 struct E96 { int w[24]; };

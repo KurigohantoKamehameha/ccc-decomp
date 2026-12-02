@@ -1,4 +1,3 @@
-/* 0x0899FB48 — matches SNC 1.2.7503.0 -O2 CPP. Hand draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef struct V3 V3;
@@ -31,4 +30,3 @@ extern void func_0899FB48(int a, struct V3 *o)
 }
 
 }
-

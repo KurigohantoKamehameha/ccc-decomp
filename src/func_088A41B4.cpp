@@ -1,4 +1,3 @@
-/* 0x088A41B4 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct Q { int a; int b; };
 extern "C" int func_088A438C(int); extern "C" char D_08A2E120[1]; extern "C" char D_089BA090[1];
 extern "C" void func_0898D2BC(void *, int, int); extern "C" int func_0898C56C(char *, const char *, ...);

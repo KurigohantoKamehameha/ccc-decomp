@@ -1,4 +1,3 @@
-/* 0x08875904 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct PMF { short d; short i; void *f; };
 struct S { char pad[0x8EC]; char m[0x10]; int st; };
 extern "C" char D_089B502C[1];

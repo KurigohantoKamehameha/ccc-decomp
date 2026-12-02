@@ -1,4 +1,3 @@
-/* 0x08810474 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct S1;
 struct S1 { char pad0[0x184]; unsigned char f184; };
 extern "C" int memcpy(void*, int, int);

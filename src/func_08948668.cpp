@@ -1,4 +1,3 @@
-/* 0x08948668 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct PP { char pad[0x1C0]; unsigned char a, b, c, d; };
 struct PS { int x; struct PP *p; };
 static inline void sa(struct PS *s, unsigned char v){ s->p->a = v; }

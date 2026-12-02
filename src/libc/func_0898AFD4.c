@@ -1,4 +1,3 @@
-/* 0x0898AFD4 — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -414,4 +413,3 @@ static const float one = 1.0, tiny=1.0e-30;
  do { ieee_float_shape_type sf_u; sf_u.word = (ix); (z) = sf_u.value; } while (0);
  return z;
 }
-

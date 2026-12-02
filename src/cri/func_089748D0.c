@@ -1,5 +1,3 @@
-/* 0x089748D0 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
-
 typedef struct E E;
 typedef struct S S;
 struct E
@@ -20,4 +18,3 @@ void func_089748D0(struct S *s, int i)
   func_089747E0(s, (*new_var).x);
   s->e[(unsigned long long) i].x = (s->e[i].y = 0);
 }
-

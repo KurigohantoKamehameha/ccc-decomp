@@ -1,4 +1,3 @@
-/* 0x0898C750 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct _atexit { struct _atexit *_next; int _ind; void (*_fns[32])(void); };
 struct _reent { char pad[0x3C]; void (*__cleanup)(struct _reent *); char pad2[0x148 - 0x40]; struct _atexit *_atexit; struct _atexit _atexit0; };
 extern "C" struct _reent *D_08A2BCA4;

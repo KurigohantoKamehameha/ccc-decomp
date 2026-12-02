@@ -1,4 +1,3 @@
-/* 0x0897C614 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 struct S1;
 struct S1 { char pad0[0x38]; int f38; char pad3C[0x10]; int f4C; };
 extern "C" int D_08A2B7E8;

@@ -1,9 +1,6 @@
-/* 0x088BA4D8 Text_Measure — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Width of a string in pixels: converts it with the text layout routine
- * (func_088EAA18, used both to size the converted buffer and to measure). */
 extern "C" int func_088EAA18(const char *, int, int, int, int, int *, int, int, int, int *, int);
-extern "C" char *func_088E7408(int);                       /* allocate */
-extern "C" char *func_088E9CA8(const char *, char *, int); /* convert/copy */
+extern "C" char *func_088E7408(int);
+extern "C" char *func_088E9CA8(const char *, char *, int);
 
 extern "C" int Text_Measure(const char *str, int a, int b)
 {

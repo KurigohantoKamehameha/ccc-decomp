@@ -1,4 +1,3 @@
-/* 0x0896E7BC — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 char D_08AF0D10[1];
 int func_08984348(int, int);
 int func_08976A64();

@@ -1,4 +1,3 @@
-/* 0x0899FC80 — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" {
 
 typedef struct V3 V3;
@@ -31,5 +30,3 @@ extern void func_0899FC80(int a, struct V3 *o)
 }
 
 }
-
-

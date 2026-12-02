@@ -1,4 +1,3 @@
-/* 0x089A2050 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct S2;
 struct S1;
 struct S2 { int f0; };

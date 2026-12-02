@@ -1,4 +1,3 @@
-/* 0x088068B4 — matches SNC 1.2.7503.0 -O2 -Xc=cp. m2c draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef int s32;
@@ -36,4 +35,3 @@ void func_088068B4(void)
 }
 
 }
-

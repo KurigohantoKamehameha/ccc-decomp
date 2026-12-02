@@ -1,4 +1,3 @@
-/* 0x08973C84 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 int D_08AF0D60;
 int criCs_Enter(int);
 int func_08985340(int, int);

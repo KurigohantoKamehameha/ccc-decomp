@@ -1,5 +1,3 @@
-/* 0x089730A8 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fpsp-store-order. */
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -58,4 +56,3 @@ s32 func_089730A8(void *arg0, void *arg1)
   }
   return var_v0;
 }
-

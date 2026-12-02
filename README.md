@@ -35,7 +35,7 @@ Libraries  ████████░░░░░░░░░░░░  41.30% 
 
 | Code | Compiler | Flags |
 |---|---|---|
-| Game code | SN Systems SNC 1.2.7503.0 (`pspsnc.exe`, run with [wibo](https://github.com/decompals/wibo)) | `-O2` as C++ (`.cpp`), `-O2 -Xc=cp` (older C++ dialect on a `.c` file) or plain C `-O2`; each source says which in its first line |
+| Game code | SN Systems SNC 1.2.7503.0 (`pspsnc.exe`, run with [wibo](https://github.com/decompals/wibo)) | `-O2` as C++ (`.cpp`), `-O2 -Xc=cp` (older C++ dialect on a `.c` file) or plain C `-O2`; `symbols/matches.tsv` records which for every source |
 | CRI middleware | Sony psp-gcc 1.3.1 / 1.7.1 (GCC 3.3.3), or the calibrated open GCC 3.3.3 build in `tools/gcc33` | `-O2 -G0` |
 | libc/libm, libgu, other SDK libraries | SNC or GCC, per library (see `docs/NOTES.md`) | |
 
@@ -68,8 +68,9 @@ The work is a loop of draft -> compile -> compare -> fix, run in bulk:
    - Pattern generators and hand-written sources for idioms m2c and Ghidra get wrong (destructors,
      virtual calls, singletons, multiple-inheritance pointer adjustments...).
 2. **Compile and compare.** `tools/gccmatch.py` compiles every candidate in each flag set and compares it
-   word for word with the original. Exact matches are written to `src/` with a header naming the compiler
-   and flags; the best near-miss of each function is kept with its first differences.
+   word for word with the original. `tools/save.py OUTDIR` copies new matches into `src/` and records
+   their address, compiler and flags in `symbols/matches.tsv`; the best near-miss of each function is kept
+   with its first differences. `tools/verify_src.py` re-checks every source in `src/` the same way.
 3. **Near-miss repair.**
    - `tools/pipeline/mutperm.py`: C++-aware mutation search (comparison and cast flips, zero-in-a-local,
      statement order, loop-guard forms) scored by the exact matcher.
@@ -127,7 +128,8 @@ candidates for gccmatch.
 
 - `src/` — matched sources: game code at the top level, libraries in `src/cri`, `src/libc`, `src/gu`,
   `src/vfpu`, `src/libgcc`, `src/libs`
-- `ccc.yaml` — splat configuration of the FATE_MAIN module; `symbols/` — names and merged function tails
+- `ccc.yaml` — splat configuration of the FATE_MAIN module; `symbols/` — names, merged function tails and
+  `matches.tsv` (address, compiler and flags of every matched source)
 - `tools/build.py`, `tools/split.sh`, `tools/relocate.py`, `tools/fix_asm.py` — split and rebuild
 - `tools/gccmatch.py`, `tools/target.py`, `tools/show.py`, `tools/progress.py` — matching and reporting
 - `tools/pipeline/` — draft conversion, rewrite rules, mutation search, verification (research scripts:
@@ -135,6 +137,12 @@ candidates for gccmatch.
 - `tools/m2c/`, `tools/ghidra/`, `tools/permuter/`, `tools/twins/` — see above
 - `tools/gcc33/`, `tools/newlib/` — library compilers and fingerprinting
 - `docs/NOTES.md` — findings, session by session
+
+## Style
+
+Sources and tools carry no comments: what a function does is said by its names and types, and what built it
+is in `symbols/matches.tsv`. `tools/gccmatch.py` strips comments from every match it writes, and
+`tools/strip_comments.py` does the same for any file passed to it.
 
 ## Credits
 

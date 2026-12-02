@@ -1,4 +1,3 @@
-/* 0x089762C8 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 char D_08AF111C[];
 char D_08AF1120[];
 int func_08976230(void*, void*, int, int, int);

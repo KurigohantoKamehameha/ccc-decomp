@@ -1,5 +1,3 @@
-"""Rank unmatched opcode-identical families by total bytes: one exact exemplar unlocks the family
-through twins.py. Idea from lbp-psp-decomp's lbpfamilies.py (CC0)."""
 import runpy, sys, io, contextlib
 with contextlib.redirect_stderr(io.StringIO()):
     d = runpy.run_path('/home/claude/ccc-decomp/tools/twins/twins.py')

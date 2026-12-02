@@ -1,4 +1,3 @@
-/* 0x088BA188 — matches SNC 1.2.7503.0 -O2 -Xc=cp. Copied from an opcode-identical matched twin (tools/twins.py). */
 struct E60 { int w[11]; int f2C; int w2[3]; };
 struct Sk { int a[5]; E60* f14; };
 struct E24 { int a, b, c; void* fC; int d, e; };
@@ -6,4 +5,3 @@ struct O { int f0; Sk* f4; char p8[0x140 - 8]; E24* f140; char p144[0x154 - 0x14
 extern "C" int func_088B9E00(O*, int);
 extern "C" void func_088BA1C8(O*, int, unsigned char);
 extern "C" void func_088BA188(O* o, int id, unsigned char v){ func_088BA1C8(o, func_088B9E00(o, id), v); }
-

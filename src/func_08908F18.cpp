@@ -1,5 +1,3 @@
-/* 0x08908F18 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Copies a type-1 table into dst (arguments swapped), 0 on type mismatch. */
 struct H { unsigned short h0, h2; int a, b; void* fC; };
 extern "C" int func_08908C34(H*);
 extern "C" void* memcpy(void*, const void*, unsigned int);

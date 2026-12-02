@@ -1,4 +1,3 @@
-/* 0x088F9C4C — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -34,8 +33,6 @@ void sceGuTexMapMode(uint param_1,uint param_2,int param_3);
 void sceGuTexProjMapMode(uint param_1);
 void sceGuTexWrap(uint param_1,int param_2);
 
-
-
 void func_088F9C4C(void)
 
 {
@@ -58,5 +55,3 @@ void func_088F9C4C(void)
   sceGuAmbient(0xff9b9b9b);
   return;
 }
-
-

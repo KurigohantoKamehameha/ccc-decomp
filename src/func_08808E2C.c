@@ -1,4 +1,3 @@
-/* 0x08808E2C — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -26,12 +25,10 @@ void func_08808E2C(int param_1,undefined4 param_2)
 
 {
   void *p0;
-  
+
   p0 = (void *)(param_1 + 0x630);
   *(void **)(param_1 + 0x5dc) = p0;
   func_08810700(10.0,p0,param_1 + 0x3f0,param_1,param_2);
   func_08810A0C(p0);
   return;
 }
-
-

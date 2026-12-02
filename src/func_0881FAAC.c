@@ -1,5 +1,3 @@
-/* 0x0881FAAC — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -32,4 +30,3 @@ void func_0881FAAC(unsigned int param_1, undefined4 param_2, undefined4 param_3)
   func_08810C50(new_var, param_3, auStack_20, uVar1);
   return;
 }
-

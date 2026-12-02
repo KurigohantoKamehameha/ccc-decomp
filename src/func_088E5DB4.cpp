@@ -1,5 +1,3 @@
-/* 0x088E5DB4 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Sets a timer field (<<8 fixed point), clamped to the end of the current clip; -1 means jump to the end. */
 struct B { int a, b, f8; };
 struct A { int a; B* f4; };
 struct O { char pad[0xC]; A* fC; char p2[0x10]; int f20; char p3[0xC]; int f30; };

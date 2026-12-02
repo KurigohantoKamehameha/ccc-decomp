@@ -1,4 +1,3 @@
-/* 0x0887A35C — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -25,7 +24,7 @@ undefined4 func_0887A35C(void)
 
 {
   int iVar1;
-  
+
   iVar1 = func_0887A15C();
   if (((iVar1 == 0) || (*(int *)(iVar1 + 8) == 0)) ||
      (*(int *)(*(int *)(iVar1 + 8) + 4) != 0x2ee002b)) {
@@ -33,5 +32,3 @@ undefined4 func_0887A35C(void)
   }
   return 1;
 }
-
-

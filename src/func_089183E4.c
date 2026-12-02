@@ -1,5 +1,3 @@
-/* 0x089183E4 — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -35,4 +33,3 @@ void func_089183E4(void *param_1, undefined4 *param_2)
  goto dummy_label_379181; dummy_label_379181: ;
   return;
 }
-

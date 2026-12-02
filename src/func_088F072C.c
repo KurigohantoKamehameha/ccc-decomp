@@ -1,5 +1,3 @@
-/* 0x088F072C — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -46,4 +44,3 @@ undefined4 func_088F072C(char *param_1, int param_2, uint param_3)
   *piVar2 = param_2;
   return 1;
 }
-

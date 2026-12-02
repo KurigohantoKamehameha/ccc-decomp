@@ -1,4 +1,3 @@
-/* 0x0887C3AC — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct S1;
 struct S1 { char pad0[0x8]; int f8[1]; };
 extern "C" S1 D_08B64FA8;

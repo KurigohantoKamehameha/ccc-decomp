@@ -1,5 +1,3 @@
-/* 0x088F2970 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Destroys a loaded-resource wrapper: frees its array, its resource and itself. */
 struct In { void* r; };
 struct O { In* f0; void* f4; };
 extern "C" void func_088E1B68(void*);

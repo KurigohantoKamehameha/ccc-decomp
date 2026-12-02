@@ -1,4 +1,3 @@
-/* 0x0883D85C — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -20,12 +19,11 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 
-
 void func_0883D85C(int param_1,undefined4 *param_2,uint param_3)
 
 {
   int iVar1;
-  
+
   if (param_2 != (undefined4 *)0x0) {
     if (2 < param_3) {
       param_3 = 2;
@@ -42,5 +40,3 @@ void func_0883D85C(int param_1,undefined4 *param_2,uint param_3)
   }
   return;
 }
-
-

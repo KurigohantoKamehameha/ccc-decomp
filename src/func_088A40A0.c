@@ -1,4 +1,3 @@
-/* 0x088A40A0 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -25,7 +24,7 @@ bool func_088A40A0(undefined4 param_1)
 
 {
   int iVar1;
-  
+
   switch(param_1) {
   case 0:
     iVar1 = func_088057A0(0x4e);
@@ -58,5 +57,3 @@ bool func_088A40A0(undefined4 param_1)
     return false;
   }
 }
-
-

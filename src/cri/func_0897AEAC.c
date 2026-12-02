@@ -1,3 +1,2 @@
-/* 0x0897AEAC — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
 extern char D_08A239C8[1], D_08A239D4[1]; void func_08984A78(int, const char*, int); int func_08984348(void*, int); struct S { char p[0xC4]; int lk; char q[0xC]; int fD4; int fD8; };
 int func_0897AEAC(struct S* s, int a, int b){ int bad = s == 0; if (bad) { func_08984A78(0, D_08A239C8, -2); return -2; } if (func_08984348(&s->lk, 1) == 1) { func_08984A78(0, D_08A239D4, -4); return -4; } s->fD4 = a; s->fD8 = b; func_08984348(&s->lk, 0); return 0; }

@@ -1,4 +1,3 @@
-/* 0x08811674 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -25,7 +24,7 @@ int func_08811674(int param_1)
 
 {
   int iVar1;
-  
+
   if ((*(int *)(param_1 + 4) == 0) || ((*(uint *)(param_1 + 0x238) & 0x20) != 0)) {
     return 0;
   }
@@ -43,5 +42,3 @@ int func_08811674(int param_1)
   }
   return iVar1;
 }
-
-

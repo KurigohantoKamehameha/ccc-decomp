@@ -1,5 +1,3 @@
-/* 0x08995B2C — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers -fpsp-reassoc. */
-
 typedef struct GuCtx
 {
   unsigned int *start;
@@ -61,7 +59,7 @@ typedef struct GuState
 extern GuState D_08AF2C84;
 inline static void sendCommandf(int cmd, float argument)
 {
-  union 
+  union
   {
     float f;
     unsigned int i;
@@ -70,7 +68,7 @@ inline static void sendCommandf(int cmd, float argument)
   *(D_08AF2C84.ctx->current++) = (cmd << 24) | (t.i >> 8);
 }
 
-typedef struct 
+typedef struct
 {
   void (*cb)(int, void *);
   int f4;
@@ -79,7 +77,7 @@ typedef struct
   int ev;
 } S;
 extern S D_08AF2C54;
-typedef struct 
+typedef struct
 {
   void (*signal_func)(int, void *);
   void *signal_arg;
@@ -141,4 +139,3 @@ int func_08995B2C(void)
   D_08AF2C84.inited = 1;
   return 0;
 }
-

@@ -1,4 +1,3 @@
-/* 0x08998EF4 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
 float func_08998EF4(void* a0){ float r;
  __asm__ volatile(
   "lv.q       C000, 0x0($4)\n"

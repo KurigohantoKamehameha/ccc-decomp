@@ -1,4 +1,3 @@
-/* 0x08989CB4 — matches SNC 1.2.7503.0 -O5. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -444,4 +443,3 @@ static const double one = 1.0, tiny=1.0e-300;
  do { ieee_double_shape_type iw_u; iw_u.parts.msw = (ix0); iw_u.parts.lsw = (ix1); (z) = iw_u.value; } while (0);
  return z;
 }
-

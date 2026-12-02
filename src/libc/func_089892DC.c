@@ -1,4 +1,3 @@
-/* 0x089892DC — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -389,4 +388,3 @@ extern int _sys_nerr;
  } else
      return z;
 }
-

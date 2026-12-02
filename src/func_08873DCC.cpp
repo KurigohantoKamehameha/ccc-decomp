@@ -1,5 +1,3 @@
-/* 0x08873DCC — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Function with calls or branches, drafted by tools/translate2.py (fields named by offset). */
 extern "C" int func_0888CD84(int, int);
 extern "C" int func_088B6764(int, int);
 extern "C" int func_0880559C(int, int);

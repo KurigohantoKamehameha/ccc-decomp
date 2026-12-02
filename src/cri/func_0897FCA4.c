@@ -1,5 +1,3 @@
-/* 0x0897FCA4 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
-
 typedef struct S S;
 extern char D_08A24710[1];
 extern char D_08A2471C[1];
@@ -30,4 +28,3 @@ int func_0897FCA4(struct S *s)
   func_08984348(&s->lk, 0);
   return r;
 }
-

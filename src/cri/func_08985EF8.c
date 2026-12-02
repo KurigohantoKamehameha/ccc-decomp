@@ -1,3 +1,2 @@
-/* 0x08985EF8 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
 extern char D_08A2583C[1]; void func_08984A78(int, const char*, int); void func_08985F94(int); int sceKernelDeleteThread(int); struct T { int f0, f4, f8, fC, f10, f14, f18, f1C; };
 void func_08985EF8(struct T* t){ if (t == 0) { func_08984A78(0, D_08A2583C, -2); return; } if (t->f0 > 0) { while (t->f1C == 0) func_08985F94(1); sceKernelDeleteThread(t->f0); t->f0 = 0; } t->f0 = 0; t->f4 = 0; t->f8 = 0; t->fC = 0; t->f10 = 0; t->f14 = 0; t->f18 = 0; t->f1C = 0; }

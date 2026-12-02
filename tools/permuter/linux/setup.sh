@@ -1,8 +1,4 @@
 #!/bin/bash
-# One-time setup on a Linux PC (tested shape: Arch/CachyOS, also Debian/Ubuntu).
-# Needs: git, python3, curl, ar (binutils), tar with zstd. Uses $CCC_PERM (default ~/ccc-perm).
-# You provide: SNC (folder with pspsnc.exe, from decompme/compilers psp/snc) in $CCC_SNC,
-#              and a 32-bit-capable wibo binary in $CCC_WIBO (github.com/decompals/wibo releases).
 set -e
 P=${CCC_PERM:-$HOME/ccc-perm}; mkdir -p "$P"/bin "$P"/t && cd "$P"
 [ -d permuter ] || git clone -q --depth 1 https://github.com/simonlindholm/decomp-permuter permuter
@@ -12,7 +8,6 @@ if command -v mips-linux-gnu-objdump >/dev/null && command -v mips-linux-gnu-as 
   ln -sf "$(command -v mips-linux-gnu-objdump)" bin/mips-linux-gnu-objdump
   ln -sf "$(command -v mips-linux-gnu-as)" bin/mips-linux-gnu-as
 elif [ ! -x bu/usr/bin/mips-linux-gnu-objdump ]; then
-  # no system MIPS binutils: unpack Ubuntu's cross build (works on other distros too)
   mkdir -p bu && cd bu
   curl -sSLO http://archive.ubuntu.com/ubuntu/pool/universe/b/binutils-mipsen/binutils-mips-linux-gnu_2.38-1ubuntu1cross2_amd64.deb
   ar x binutils-mips-linux-gnu_*.deb && tar xf data.tar.* && cd ..

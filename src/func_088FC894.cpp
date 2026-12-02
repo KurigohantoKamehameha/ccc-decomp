@@ -1,5 +1,3 @@
-/* 0x088FC894 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Model instance: 64-byte entry i of the array at +0x134 (null for negative i). */
 struct Bone { char pad[0xE0]; short id; char pad2[0xE]; };
 struct Skel { int n; Bone* b; int n8; int pad[1]; int f10; };
 struct E16 { int a, b, c; unsigned char bC; char pad[3]; };

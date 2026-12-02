@@ -1,4 +1,3 @@
-/* 0x08889714 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct T { char pad[0x44]; void *vt; char p[8]; char a[4]; };
 extern "C" char D_08A2C798[1];
 extern "C" void func_088B94F8(void *, int);

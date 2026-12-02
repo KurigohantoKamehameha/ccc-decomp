@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""Save exact matches from a runner output into src/.
-
-usage: autosave.py BATCH.py RESULTS.out [DESCRIPTION]
-RESULTS lines look like `func_X: M<i>`; i indexes the candidate list that tools/lm.py built
-(the batch's variants first, then the same variants with -Xsched=1).
-"""
 import re
 import runpy
 import sys
@@ -12,6 +6,8 @@ import sys
 cands = runpy.run_path(sys.argv[1])['CANDS']
 desc = sys.argv[3] if len(sys.argv) > 3 else 'One-line accessor or forwarder, drafted from its instruction pattern (tools/autogen.py).'
 SCHED = '-O2 -Xc=cp -Xsched=1'
+import matches
+rows = matches.load()
 n = 0
 for line in open(sys.argv[2]):
     m = re.match(r'(\w+): M(\d+)$', line.strip())
@@ -23,8 +19,9 @@ for line in open(sys.argv[2]):
         src, fl = vs[i], None
     else:
         src, fl = vs[i - len(vs)], SCHED
-    head = ('//FLAGS:%s\n' % fl) if fl else ''
     with open('src/%s.cpp' % f, 'w') as fh:
-        fh.write(head + '/* 0x%s — matches SNC 1.2.7503.0 %s.\n * %s */\n%s\n' % (f[5:], fl or '-O2 -Xc=cp', desc, src))
+        fh.write(src.strip('\n') + '\n')
+    rows['src/%s.cpp' % f] = (int(f[5:], 16), 'SNC 1.2.7503.0', fl or '-O2 -Xc=cp')
     n += 1
+matches.save(rows)
 print(n, 'saved')

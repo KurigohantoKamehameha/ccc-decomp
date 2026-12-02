@@ -1,5 +1,3 @@
-/* 0x0895A108 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Small function with calls or branches, drafted by tools/translate2.py (fields named by offset). */
 extern "C" int func_08959A78();
 extern "C" int func_08959ABC(int, int, int, int);
 extern "C" int func_08959E00(int, int, int);

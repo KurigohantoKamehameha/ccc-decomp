@@ -1,4 +1,3 @@
-/* 0x089852B0 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 struct S1;
 struct S1 { int f0; int f4; char pad8[0x8]; int f10; };
 extern "C" char D_08A2554C[1];

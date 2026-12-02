@@ -1,16 +1,8 @@
 #!/usr/bin/env python3
-"""Second pass for near misses: statement-order permutations and type tweaks of the best draft.
-
-usage: gccperm.py BEST.json OUT_BATCH.py [MAXDIFF]
-BEST.json comes from gccmatch.py (/tmp/gccbest.json: func -> [diffs, best source]). For every
-function within MAXDIFF instructions: all orders of the body's top-level statements (bodies up
-to 6 statements), int fields as signed/unsigned char/short, and a 64-bit return.
-"""
 import itertools
 import json
 import re
 import sys
-
 
 def split_body(src):
     i = src.rfind('{', 0, src.find('){') + 2) if '){' in src else -1
@@ -35,7 +27,6 @@ def split_body(src):
         parts.append(cur.strip())
     return src[:i + 1], parts, src[j:]
 
-
 def variants(src):
     out = []
     sp = split_body(src)
@@ -59,7 +50,6 @@ def variants(src):
             seen.add(v)
             res.append(v)
     return res[:800]
-
 
 best = json.load(open(sys.argv[1]))
 maxd = int(sys.argv[3]) if len(sys.argv) > 3 else 8

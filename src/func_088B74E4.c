@@ -1,5 +1,3 @@
-/* 0x088B74E4 — matches SNC 1.2.7503.0 -O2. */
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -40,4 +38,3 @@ void func_088B74E4(s32 arg0, s32 arg1, unsigned long arg2)
     }
   }
 }
-

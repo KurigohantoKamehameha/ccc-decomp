@@ -1,4 +1,3 @@
-/* 0x088CA8D0 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -29,7 +28,7 @@ int func_088CA8D0(int param_1)
   int iVar2;
   int iVar3;
   int iVar4;
-  
+
   iVar4 = -1;
   iVar1 = func_088CA724(param_1);
   iVar3 = 0;
@@ -46,5 +45,3 @@ int func_088CA8D0(int param_1)
   }
   return iVar4;
 }
-
-

@@ -1,4 +1,3 @@
-/* 0x0889A714 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -40,7 +39,7 @@ undefined4 * func_0889A714(undefined4 *param_1,int param_2)
   void *pvVar1;
   int iVar2;
   int *p0;
-  
+
   func_0890EF1C(param_1,0);
   p0 = param_1 + 0x14;
   param_1[0x11] = &D_08A2C988;
@@ -60,5 +59,3 @@ undefined4 * func_0889A714(undefined4 *param_1,int param_2)
   func_0890F160((int)param_1,7);
   return param_1;
 }
-
-

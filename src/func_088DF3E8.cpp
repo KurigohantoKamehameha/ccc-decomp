@@ -1,4 +1,3 @@
-/* 0x088DF3E8 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct FU { unsigned f; char pad[0x1DC]; int v; };
 struct FT { struct FU *u; };
 struct FS { char pad[0x4C]; struct FT *t; };

@@ -1,5 +1,3 @@
-/* 0x08965804 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Small function with calls or branches, drafted by tools/translate2.py (result-variable form). */
 struct S1;
 struct S1 { int f0[1]; };
 extern "C" int D_08A2B600;

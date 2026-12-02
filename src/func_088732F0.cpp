@@ -1,4 +1,3 @@
-/* 0x088732F0 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct M { char pad[0x34]; unsigned char b; };
 struct G2 { int a; unsigned f; };
 extern "C" struct M *D_08B64F78;

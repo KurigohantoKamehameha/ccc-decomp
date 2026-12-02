@@ -1,4 +1,3 @@
-/* 0x089028BC — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct S1;
 struct S1 { int f0; char pad4[0x1F0]; int f1F4; char pad1F8[0x4]; int f1FC; char pad200[0x4]; int f204; int f208; char pad20C[0x4]; int f210; int f214; };
 extern "C" int func_088E1B68(int);

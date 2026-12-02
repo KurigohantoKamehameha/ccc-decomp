@@ -1,5 +1,3 @@
-/* 0x0890E530 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Creates the power callback and registers it with scePowerRegisterCallback. */
 extern "C" char D_089BE758[];
 extern "C" int func_0890E4F0(int, int, void*);
 extern "C" int sceKernelCreateCallback(const char*, int (*)(int, int, void*), void*);

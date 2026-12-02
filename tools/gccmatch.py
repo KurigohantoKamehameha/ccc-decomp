@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Match library functions built with Sony psp-gcc (CRI) in the workspace, no Windows tools needed.
-
-usage: LM_REGION=cri gccmatch.py OUTDIR BATCH.py [BATCH.py ...]
-Every candidate (C++ `extern "C"` drafts are turned into C) is compiled with each flag set in
-FLAGSETS (tools/lmrun.py compile_gcc: cc1 + psp-as from GCC_DIR) and compared word for word.
-The first exact match is written to OUTDIR/<func>.c with a header naming the compiler and flags.
-"""
 import base64
 import json
 import os
@@ -17,22 +10,18 @@ import zlib
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
-import lm  # noqa: E402
+import lm
+from strip_comments import strip_c
 
 FLAGSETS = os.environ.get('GCC_FLAGSETS', 'gcc171 -O2 -G0|gcc131 -O2 -G0').split('|')
 NAMES = {'gcc131': 'Sony psp-gcc 1.3.1 (GCC 3.3.3)', 'gcc171': 'Sony psp-gcc 1.7.1 (GCC 3.3.3)',
          'gcc33': 'GCC 3.3.3 PSP build (tools/gcc33)'}
 
-
 def to_c(src):
-    """Drafts are C++ (compiled with cc1plus, extern "C" keeps the names unmangled)."""
-    src = re.sub(r'\b(D_[0-9A-F]{8})\[\]', r'\1[1]', src)  # C: no arithmetic on &incomplete[]
+    src = re.sub(r'\b(D_[0-9A-F]{8})\[\]', r'\1[1]', src)
     return src
 
-
 def void_callees(src):
-    """GCC schedules differently around a call whose callee returns void (v0 is not set): declare
-    every callee whose result is unused as void."""
     out = src
     for m in re.finditer(r'extern "C" (?:int|unsigned char|void\*|float) (func_[0-9A-F]{8}|\w+)\(([^)]*)\);', src):
         f = m.group(1)
@@ -42,10 +31,7 @@ def void_callees(src):
         out = out.replace(m.group(0), 'extern "C" void %s(%s);' % (f, m.group(2)))
     return out
 
-
 def sorted_stores(src):
-    """GCC moves stores around; the source usually writes fields in declaration (offset) order.
-    Sort each run of `x->fNN = ...;` statements on the same base by offset."""
     def fix(m):
         stmts = re.findall(r'\s*\w+->f([0-9A-F]+) = [^;{}]*;', m.group(0))
         parts = re.findall(r'\s*\w+->f[0-9A-F]+ = [^;{}]*;', m.group(0))
@@ -55,14 +41,12 @@ def sorted_stores(src):
         return ''.join(' ' + parts[i].strip() for i in order)
     return re.sub(r'(?:\s*\w+->f[0-9A-F]+ = [^;{}]*;){2,}', fix, src)
 
-
 def run_chunk(jobs, k):
     job = base64.b64encode(zlib.compress(json.dumps({'flags': FLAGSETS[0], 'jobs': jobs}).encode())).decode()
     env = dict(os.environ, WORK=os.environ.get('GCC_WORK', '/tmp') + '/gccw%d' % k, GCC_DIR=os.environ.get('GCC_DIR', '/tmp/pspgcc'))
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'lmrun.py')],
                        input=job, capture_output=True, text=True, env=env)
     return r.stdout.splitlines()
-
 
 def main():
     outdir = sys.argv[1]
@@ -118,13 +102,13 @@ def main():
         else:
             comp, opts = 'SNC 1.2.7503.0', fl
         ext = '.cpp' if 'extern "C"' in src else '.c'
-        open(os.path.join(outdir, f + ext), 'w').write(
-            '/* 0x%08X — matches %s %s. */\n%s\n' % (a, comp, opts, src))
+        open(os.path.join(outdir, f + ext), 'w').write(strip_c(src))
+        with open(os.path.join(outdir, 'matches.tsv'), 'a') as fh:
+            fh.write('%s%s\t%08X\t%s\t%s\n' % (f, ext, a, comp, opts))
         got += 1
     json.dump(best, open(os.environ.get('GCC_BEST', '/tmp/gccbest.json'), 'w'))
     open(os.environ.get('GCC_MISS', '/tmp/gccmiss.txt'), 'w').write('\n'.join(sorted(miss)) + '\n')
     print('%d / %d matched' % (got, len(jobs)))
-
 
 if __name__ == '__main__':
     main()

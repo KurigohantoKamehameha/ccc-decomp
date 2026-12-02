@@ -1,4 +1,3 @@
-/* 0x08816D48 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct B { char pad[0x44]; virtual ~B(); };
 struct C : B { int f48; int f4C; struct E { int f50; int r[11]; } e[5]; };
 extern "C" char D_08B64BB0[1], D_08B64980[1];

@@ -1,4 +1,3 @@
-/* 0x088D7A9C — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" char D_11F4004[];
 extern "C" char D_11F4005[];
 struct T;

@@ -1,4 +1,3 @@
-/* 0x0897F188 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 extern "C" int D_08AF2538;
 extern "C" char D_08A243F0[1];
 extern "C" int func_089848EC();

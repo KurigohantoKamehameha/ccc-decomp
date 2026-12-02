@@ -1,3 +1,2 @@
-/* 0x0896E4F4 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 extern int D_08AF0CF8, D_08AF0D14, D_08AF0CFC; extern char D_08A21488[1], D_08A214EC[1]; void func_089848EC(int, const char*); void func_0896E5AC(void); void func_0896E5B4(void); int func_0896E620(void); void func_0896EA68(int, int); void func_0896EAB8(int, int); void func_0896EAE4(int);
 int criFs_FinalizeLibrary(void){ if (D_08AF0CF8 == 0) { func_089848EC(0, D_08A21488); return -1; } if (D_08AF0D14 != 0) { func_089848EC(0, D_08A214EC); return -1; } func_0896E5AC(); func_0896E5B4(); func_0896E620(); if (D_08AF0CFC != 0) { func_0896EAE4(D_08AF0CFC); D_08AF0CFC = 0; } func_0896EA68(0, 0); func_0896EAB8(0, 0); D_08AF0CF8 = 0; return 0; }

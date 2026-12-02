@@ -1,4 +1,3 @@
-/* 0x0889AB20 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct P2 { int a, b; };
 struct T;
 extern "C" T *D_08A28D70; extern "C" P2 D_08B65530;

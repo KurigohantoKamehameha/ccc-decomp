@@ -1,5 +1,3 @@
-/* 0x08901268 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Size of a node's optional data block plus a fixed header (1, or 8 + the block size). */
 struct E60 { int w[11]; int f2C; int w2[3]; };
 struct Sk { int a[5]; E60* f14; };
 struct E24 { int a, b, c; void* fC; int d, e; };

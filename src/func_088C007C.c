@@ -1,4 +1,3 @@
-/* 0x088C007C — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -26,21 +25,18 @@ extern char D_089BBC0C[1];
 extern char D_089BBC2C[1];
 extern int D_08A29AA0;
 
-
 int func_088E45B0();
 int func_088E5674();
 int func_088F072C();
 int func_08911D38();
 int func_089A437C();
 
-
-
 extern int D_08B655C8[2];
 void func_088C007C(int param_1)
 
 {
   int iVar1;
-  
+
   if (*(int *)(param_1 + 0xc0) == 0) {
     D_08B655C8[0] = 0;
     D_08B655C8[1] = 0;
@@ -57,6 +53,3 @@ void func_088C007C(int param_1)
   }
   return;
 }
-
-
-

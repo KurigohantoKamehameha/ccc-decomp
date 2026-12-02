@@ -1,4 +1,3 @@
-/* 0x0897F4C4 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 struct S1;
 struct S1 { char pad0[0x90]; int f90; };
 extern "C" void func_0897FCA4(S1*);

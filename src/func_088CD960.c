@@ -1,5 +1,3 @@
-/* 0x088CD960 — matches SNC 1.2.7503.0 -O2. */
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -29,4 +27,3 @@ void func_088CD960(s32 arg0)
   }
   func_088B6C88(temp_s1);
 }
-

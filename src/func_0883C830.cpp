@@ -1,4 +1,3 @@
-/* 0x0883C830 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct N { char a[4][0x80]; };
 struct S { char pad[0x100]; N nm; };
 extern "C" unsigned strlen(const char *);

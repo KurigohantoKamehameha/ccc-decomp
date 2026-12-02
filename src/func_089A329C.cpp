@@ -1,4 +1,3 @@
-/* 0x089A329C — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct S1;
 struct S1 { int f0; int f4; };
 extern "C" int func_088E19DC(int, int);

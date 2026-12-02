@@ -1,4 +1,3 @@
-/* 0x088D4568 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct P { int a, b; };
 struct F { float x, y; };
 extern "C" struct P D_08B65658;

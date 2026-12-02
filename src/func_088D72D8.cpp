@@ -1,4 +1,3 @@
-/* 0x088D72D8 — matches SNC 1.2.7503.0 -O2 CPP. Hand draft tuned by decomp-permuter. */
 extern "C" {
 
 extern int func_088D72D8(void *t, int x)
@@ -14,4 +13,3 @@ extern int func_088D72D8(void *t, int x)
 }
 
 }
-

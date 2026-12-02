@@ -1,4 +1,3 @@
-/* 0x089A3334 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct S1;
 struct S3;
 struct S2;

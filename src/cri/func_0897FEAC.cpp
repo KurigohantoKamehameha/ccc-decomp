@@ -1,4 +1,3 @@
-/* 0x0897FEAC — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 struct S1;
 struct S1 { char pad0[0x8]; int f8; };
 extern "C" char D_08A247A0[1];

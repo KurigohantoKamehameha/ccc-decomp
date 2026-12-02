@@ -1,4 +1,3 @@
-// Creates functions (and disassembles them) from funcs.txt lines: "name ADDRHEX".
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.symbol.SourceType;

@@ -1,4 +1,3 @@
-/* 0x089A4A4C — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct T { void *vt; };
 extern "C" char D_08A2D498[1];
 extern "C" void func_088E1B34(void *);

@@ -1,4 +1,3 @@
-/* 0x08823BC0 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -48,5 +47,3 @@ void func_08823BC0(void)
   func_0890C958(D_08A28380);
   return;
 }
-
-

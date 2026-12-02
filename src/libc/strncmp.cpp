@@ -1,2 +1,1 @@
-/* 0x0898D628 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" int strncmp(const char *s1, const char *s2, unsigned n){ if (n == 0) return 0; while (n-- != 0 && *s1 == *s2) { if (n == 0 || *s1 == 0) break; s1++; s2++; } return (*(unsigned char *) s1) - (*(unsigned char *) s2); }

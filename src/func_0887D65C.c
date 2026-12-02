@@ -1,5 +1,3 @@
-/* 0x0887D65C — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -59,4 +57,3 @@ undefined4 func_0887D65C(int param_1, int param_2)
   }
   return uVar3;
 }
-

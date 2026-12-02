@@ -1,5 +1,3 @@
-/* 0x0890D8AC — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Starts an async operation and waits for it, servicing audio and sleeping 10 ms. */
 extern "C" void func_0897C1E8(int);
 extern "C" void func_0897C300(int, int*);
 extern "C" void func_0896E640(void);

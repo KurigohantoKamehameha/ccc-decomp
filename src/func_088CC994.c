@@ -1,4 +1,3 @@
-/* 0x088CC994 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -31,7 +30,7 @@ void func_088CC994(int param_1)
 {
   undefined4 uVar1;
   int iVar2;
-  
+
   uVar1 = func_088E4790(0x41,1);
   iVar2 = func_088E5858(1,uVar1,0xffffffff,0,0);
   *(int *)(param_1 + 0x48) = iVar2;
@@ -41,5 +40,3 @@ void func_088CC994(int param_1)
   func_0890F1EC(param_1,0);
   return;
 }
-
-

@@ -1,23 +1,13 @@
 #!/usr/bin/env python3
-"""Draft C for the simplest unmatched functions from their instruction shape.
-
-usage: autogen.py OUT_BATCH.py [MAX_INSNS]
-Recognises common one-liners (getters, setters, forwarding calls, flag set/clear, globals,
-constants, empty functions) and writes a batch file (CANDS = {func: [variants]}) for
-tools/lm.py. Nothing is trusted: only variants that compile to the exact original words are
-kept (tools/autosave.py).
-"""
 import glob
 import os
 import re
 import sys
 
 sys.path.insert(0, 'tools')
-from target import lines_of  # noqa: E402
+from target import lines_of
 
-# LM_REGION=cri drafts the CRI library (built with Sony psp-gcc) instead of the SNC game code.
 REGIONS = {'game': [(0x08804000, 0x0896E000), (0x0899EFF8, 0x089A67AC)], 'cri': [(0x0896E000, 0x08987F38)], 'libc': [(0x08987F38, 0x089933E4)]}
-
 
 def in_region(a):
     return any(lo <= a < hi for lo, hi in REGIONS[os.environ.get('LM_REGION', 'game')])
@@ -31,20 +21,15 @@ MAXI = int(sys.argv[2]) if len(sys.argv) > 2 else 8
 
 FWD = ['addiu sp, sp, -0x10', 'sw ra, 0x0(sp)', 'jal F', 'MID', 'lw ra, 0x0(sp)', 'jr ra', 'addiu sp, sp, 0x10']
 
-
 def num(s):
     return int(s, 16) if '0x' in s else int(s)
 
-
 def st(off, decl):
-    """struct S with one member at offset off."""
     if off == 0:
         return 'struct S { %s; };\n' % decl
     return 'struct S { char pad[0x%X]; %s; };\n' % (off, decl)
 
-
 def gen(name, ls):
-    """Return a list of candidate sources for name, or []."""
     s = ' | '.join(ls)
     f = name
     m = re.fullmatch(r'jr ra \| nop', s)
@@ -127,7 +112,6 @@ def gen(name, ls):
         off, k = num(m.group(1)), num(m.group(2))
         return [st(off, 'unsigned int v') + X + 'void %s(S* s){ s->v &= ~0x%X; }' % (f, ~k & 0xFFFFFFFF),
                 st(off, 'int v') + X + 'void %s(S* s){ s->v &= %d; }' % (f, k)]
-    # forwarding calls
     if len(ls) == 7 and ls[0] == FWD[0] and ls[1] == FWD[1] and ls[4:] == FWD[4:] and ls[2].startswith('jal '):
         callee = ls[2][4:]
         mid = ls[3]
@@ -160,7 +144,6 @@ def gen(name, ls):
         return [X + 'char %s[];\n' % d + X + 'int %s(void*);\n' % callee + X + 'int %s(void){ return %s(%s); }' % (f, callee, d),
                 X + 'char %s[];\n' % d + X + 'void %s(void*);\n' % callee + X + 'void %s(void){ %s(%s); }' % (f, callee, d)]
 
-    # --- call patterns (prologue addiu sp,-0x10 / sw ra) ---
     P = r'addiu sp, sp, -0x10'
     E = r'lw ra, 0x0\(sp\) \| jr ra \| addiu sp, sp, 0x10'
     m = re.fullmatch(P + r' \| lui a0, %hi\((D_\w+)\) \| lw a0, %lo\(\1\)\(a0\) \| sw ra, 0x0\(sp\) \| beqz a0, \w+ \| nop \| jal (\w+) \| nop \| ' + E, s)
@@ -233,7 +216,6 @@ def gen(name, ls):
         k = -num(m.group(3))
         return [X + '%s %s(char* p){ return *(%s*)(p - %d); }' % (t, f, t, k)]
     return []
-
 
 out = {}
 for n, sz, a in funcs:

@@ -1,4 +1,3 @@
-/* 0x0896E5B4 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 extern "C" int func_089859AC(int, int);
 extern "C" int func_0898589C();
 extern "C" int criFsWriter_Finalize();

@@ -1,4 +1,3 @@
-/* 0x088AFB78 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct V { unsigned char v; bool f; };
 struct S { char pad[272]; char m[20]; unsigned char b; };
 extern "C" void func_089A3EFC(void *, struct V *);

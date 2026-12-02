@@ -1,4 +1,3 @@
-/* 0x08989088 — matches SNC 1.2.7503.0 -O5. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -373,4 +372,3 @@ typedef union
      return func_0898BB80(y[0],y[1],1-((n&1)<<1));
  }
 }
-

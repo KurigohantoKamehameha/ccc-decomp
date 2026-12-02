@@ -1,4 +1,3 @@
-/* 0x0887C98C — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -65,5 +64,3 @@ void func_0887C98C(int param_1,uint param_2)
   }
   return;
 }
-
-

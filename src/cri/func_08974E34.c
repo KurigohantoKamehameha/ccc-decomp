@@ -1,30 +1,22 @@
-/* 0x08974E34 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
 #define NULL 0
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
 
-
-
-/* Unknown types */
 typedef s32 M2C_UNK;
 typedef s8  M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 
-/* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-/* Bitwise (reinterpret) cast */
 #define M2C_BITWISE(type, expr) ((type)(expr))
 
-/* Unaligned reads */
 #define M2C_LWL(expr) (expr)
 #define M2C_FIRST3BYTES(expr) (expr)
 #define M2C_UNALIGNED32(expr) (expr)
 
-/* Unhandled instructions */
 #define M2C_ERROR(desc) (0)
 #define M2C_TRAP_IF(cond) (0)
 #define M2C_BREAK() (0)
@@ -51,16 +43,13 @@ typedef s64 M2C_UNK64;
 #define BSWAP16(x) (0)
 #define BSWAP16X2(x) (0)
 
-/* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 
-/* Memcpy patterns */
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 
-/* Sh2 control register loads/stores */
 #define M2C_LOAD_SR() (0)
 #define M2C_LOAD_GBR() (0)
 #define M2C_LOAD_VBR() (0)
@@ -77,8 +66,8 @@ extern "C" {
 int func_08974488(int);
 int func_089834F4(void);
 int func_0898352C(void);
-s32 func_08974D40(s32);                             /* extern */
-s32 func_08974D98(M2C_UNK, s32, s32);               /* extern */
+s32 func_08974D40(s32);
+s32 func_08974D98(M2C_UNK, s32, s32);
 
 s32 func_08974E34(void *arg0, void *arg1, s32 arg2) {
     s32 temp_s3;
@@ -107,4 +96,3 @@ s32 func_08974E34(void *arg0, void *arg1, s32 arg2) {
 #ifdef __cplusplus
 }
 #endif
-

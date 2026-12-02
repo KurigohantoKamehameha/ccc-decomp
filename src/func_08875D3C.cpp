@@ -1,4 +1,3 @@
-/* 0x08875D3C — matches SNC 1.2.7503.0 -O2 CPP. Hand draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef struct V2 V2;
@@ -25,4 +24,3 @@ extern void func_08875D3C(struct V *s)
 }
 
 }
-

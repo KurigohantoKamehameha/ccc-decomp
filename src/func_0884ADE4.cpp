@@ -1,5 +1,3 @@
-/* 0x0884ADE4 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Straight-line function, drafted by tools/translate.py (fields named by offset). */
 struct S2;
 struct S1;
 struct S2 { char pad0[0x44]; int f44; int f48; int f4C; int f50; };

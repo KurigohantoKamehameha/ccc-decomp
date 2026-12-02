@@ -1,4 +1,3 @@
-/* 0x08959360 — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" void func_0898D2BC(void *, int, int);
 extern "C" int func_0898C56C(char *, const char *, ...);
 extern "C" void func_0890E15C(char *);

@@ -1,5 +1,3 @@
-/* 0x08965A10 — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -49,4 +47,3 @@ void func_08965A10(void)
   }
   return;
 }
-

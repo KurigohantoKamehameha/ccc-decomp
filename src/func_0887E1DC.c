@@ -1,4 +1,3 @@
-/* 0x0887E1DC — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -26,7 +25,7 @@ undefined4 func_0887E1DC(undefined4 param_1,undefined4 param_2)
 {
   int iVar1;
   int iVar2;
-  
+
   iVar2 = 0;
   do {
     iVar1 = func_0887DF80(param_1,iVar2,param_2);
@@ -37,5 +36,3 @@ undefined4 func_0887E1DC(undefined4 param_1,undefined4 param_2)
   } while (iVar2 < 0x1b);
   return 0;
 }
-
-

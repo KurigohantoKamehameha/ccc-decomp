@@ -1,4 +1,3 @@
-/* 0x088E162C — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -27,7 +26,7 @@ undefined4 func_088E162C(undefined4 *param_1,undefined4 *param_2)
 
 {
   int iVar1;
-  
+
   iVar1 = sceKernelVolatileMemLock(0,&D_08A296F0,&D_08A296F4);
   if (iVar1 < 0) {
     D_08A296F0 = 0;
@@ -40,5 +39,3 @@ undefined4 func_088E162C(undefined4 *param_1,undefined4 *param_2)
   *param_2 = D_08A296F4;
   return 1;
 }
-
-

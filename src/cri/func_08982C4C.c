@@ -1,2 +1,1 @@
-/* 0x08982C4C — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fno-if-conversion. */
 int func_08982C4C(const char* s, int* pos, int* len){ const char* p; int n = 0; if (s[*pos] == '/') (*pos)++; p = (const char*)(*pos + (int)s); for (;;) { char c = *p++; if (c == '/' || c == 0) break; n++; } *len = n; { int r = 1; if (n == 0) r = 0; return r; } }

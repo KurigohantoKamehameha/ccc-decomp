@@ -1,5 +1,3 @@
-/* 0x0890A7B0 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Loads a motion (mode 0) and initialises the holder. */
 struct Key { float t; int a, b; };
 struct Tr { int w[8]; int n; int p; Key* keys; int p2; };
 struct K { int a, b; float f8; int c, d; Tr* f14; };

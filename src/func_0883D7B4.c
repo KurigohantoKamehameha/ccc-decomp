@@ -1,4 +1,3 @@
-/* 0x0883D7B4 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -26,7 +25,7 @@ undefined4 func_0883D7B4(int param_1)
 {
   undefined4 uVar1;
   int iVar2;
-  
+
   iVar2 = *(int *)(param_1 + 0x39c);
   if (iVar2 == 0) {
     if (*(int *)(param_1 + 0x390) == 0) {
@@ -44,5 +43,3 @@ undefined4 func_0883D7B4(int param_1)
   }
   return 0xffffffff;
 }
-
-

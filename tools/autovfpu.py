@@ -1,17 +1,10 @@
 #!/usr/bin/env python3
-"""Draft C (one inline-asm block, as Sony's vector library is written) for VFPU leaf functions.
-
-usage: autovfpu.py OUT.py FUNC...   -> CANDS for tools/gccmatch.py
-Handles bodies made of VFPU words plus mfc1/mtc1/lwc1/swc1/stack adjust, returning a0 (v0 = a0)
-or a float (f0) or nothing.
-"""
 import re
 import sys
 import os
 
 sys.path.insert(0, os.path.dirname(__file__))
 import lm
-
 
 def body(name):
     m = re.search(r'^[gj]label %s\n(.*?)^endlabel %s' % (name, name), lm.TXT, re.M | re.S)
@@ -28,7 +21,6 @@ def body(name):
             op = t.split()[0]
             out.append((op, t))
     return out
-
 
 def draft(name):
     ins = body(name)
@@ -124,7 +116,6 @@ def draft(name):
         else:
             cands.append('void %s(%s){\n __asm__ volatile(\n  %s: : : "memory"); }' % (name, params, a))
     return cands
-
 
 if __name__ == '__main__':
     C = {}

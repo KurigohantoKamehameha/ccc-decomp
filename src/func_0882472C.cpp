@@ -1,4 +1,3 @@
-/* 0x0882472C — matches SNC 1.2.7503.0 -O2 CPP. */
 struct S1;
 struct S1 { int f0[1]; };
 extern "C" S1 D_08A2838C;

@@ -1,5 +1,3 @@
-/* 0x088FDAA4 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Sets the parent instance (+0x138). */
 struct Bone { char pad[0xE0]; short id; char pad2[0xE]; };
 struct Skel { int n; Bone* b; int n8; int pad[1]; int f10; };
 struct E16 { int a, b, c; unsigned char bC; char pad[3]; };

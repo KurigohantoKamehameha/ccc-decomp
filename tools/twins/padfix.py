@@ -1,12 +1,3 @@
-"""Fix near-misses whose only differences are struct offsets or small constants.
-
-CANDS module. Reads PF_BEST (gccmatch best json: FUNC -> [score, src, flags]) and PF_MISS (gccmatch
-miss file). For every function with a diff list of the form `want OP x(reg) | got OP y(reg)` or
-`want ori/addiu ..., K | got ..., L`, it emits variants:
-  - each array bound inside a struct definition grown by (x - y), with and without the next bound
-    shrunk by the same amount (so later fields stay put);
-  - each literal L in the function body replaced by K.
-Run it again on its own output (new best/miss) until nothing improves."""
 import json, os, re, itertools
 best = json.load(open(os.environ.get('PF_BEST', '/tmp/xb3.json')))
 miss = {}
@@ -16,7 +7,6 @@ for l in open(os.environ.get('PF_MISS', '/tmp/xm3.txt')):
 OFF = re.compile(r'want \S+\s+.*?(-?0x[0-9A-Fa-f]+|-?\d+)\(\$\w+\) \| got \S+\s+.*?(-?0x[0-9A-Fa-f]+|-?\d+)\(\$\w+\)')
 IMM = re.compile(r'want (?:ori|addiu|li)\s+\$\w+, \$\w+, (-?0x[0-9A-Fa-f]+|-?\d+) \| got (?:ori|addiu|li)\s+\$\w+, \$\w+, (-?0x[0-9A-Fa-f]+|-?\d+)')
 def bounds(src):
-    """spans of [expr] array bounds inside struct/class bodies"""
     out = []
     for sm in re.finditer(r'\b(?:struct|class)\s+\w*\s*(?::[^{]*)?\{', src):
         depth, i = 1, sm.end()
@@ -54,7 +44,7 @@ for n, diff in miss.items():
         want, got = int(m.group(1), 0), int(m.group(2), 0)
         for f in {str(got), hex(got), hex(got).upper().replace('0X', '0x')}:
             pat = r'(?<![\w.])%s(?![\w.])' % re.escape(f)
-            for mm in re.finditer(pat, body):   # each occurrence on its own, then all
+            for mm in re.finditer(pat, body):
                 V.append(head + body[:mm.start()] + str(want) + body[mm.end():])
             if re.search(pat, body): V.append(head + re.sub(pat, str(want), body))
     if V: C[n] = list(dict.fromkeys(V))[:60]

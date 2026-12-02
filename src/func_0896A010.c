@@ -1,4 +1,3 @@
-/* 0x0896A010 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -32,7 +31,7 @@ undefined4 func_0896A010(uint param_1,uint param_2,undefined4 param_3)
   int zv_ = 0;
   int iVar1;
   undefined4 uVar2;
-  
+
   if ((param_1 & param_2) == 0xffffffff) {
     func_08806A64(param_3);
     uVar2 = 2;
@@ -50,5 +49,3 @@ undefined4 func_0896A010(uint param_1,uint param_2,undefined4 param_3)
   func_08911E64(D_08A29AA0,0x17,zv_,0,0x7f,0x40);
   return uVar2;
 }
-
-

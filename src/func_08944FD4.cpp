@@ -1,4 +1,3 @@
-/* 0x08944FD4 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct S2;
 struct S1;
 struct S2 { char pad0[0x4]; signed char f4; char pad5[0x3]; short f8; short fA; };

@@ -1,20 +1,10 @@
 #!/usr/bin/env python3
-"""Print a function's instructions as a JSON list for the decomp.me match harness.
-
-usage: target.py FUNC_NAME_OR_ADDR
-
-Lines come from asm/0.s (splat output): comments dropped, `$` kept, branch labels replaced
-by the target's offset from the function start (hex), which is how decomp.me's objdump-based
-diff prints branch targets. The harness (tools/match_harness.js) normalises both sides.
-"""
 import json
 import re
 import sys
 
-
 _TXT = None
 _BODIES = None
-
 
 def _load():
     global _TXT, _BODIES
@@ -24,7 +14,6 @@ def _load():
         for m in re.finditer(r'^glabel (\w+)\n(.*?)^endlabel \1', _TXT, re.M | re.S):
             _BODIES[m.group(1)] = m.group(2)
     return _TXT
-
 
 def lines_of(name):
     txt = _load()
@@ -48,7 +37,6 @@ def lines_of(name):
             ins.append((addr, c.group(3).strip()))
         elif lm:
             pass
-    # label addresses: a label line is followed by the instruction at its address
     addr_iter = iter(body)
     pending = []
     for l in body:
@@ -66,7 +54,6 @@ def lines_of(name):
         text = re.sub(r'(\.L[0-9A-F]+)', lambda m: '%x' % (labels[m.group(1)] - start) if m.group(1) in labels else m.group(1), text)
         out.append(text)
     return out
-
 
 if __name__ == '__main__':
     print(json.dumps(lines_of(sys.argv[1])))

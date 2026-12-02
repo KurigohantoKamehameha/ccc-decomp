@@ -1,4 +1,3 @@
-/* 0x0897C6CC — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 struct S2;
 struct S1;
 struct S3;

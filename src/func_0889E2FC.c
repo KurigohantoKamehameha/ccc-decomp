@@ -1,4 +1,3 @@
-/* 0x0889E2FC — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -31,7 +30,7 @@ void func_0889E2FC(int param_1)
   int iVar2;
   undefined *puVar3;
   undefined4 local_20;
-  
+
   func_089A33B0(param_1 + 0x36a0);
   func_089A33B0(param_1 + 14000);
   iVar2 = 0;
@@ -46,5 +45,3 @@ void func_0889E2FC(int param_1)
   } while (iVar2 < 9);
   return;
 }
-
-

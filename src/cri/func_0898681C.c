@@ -1,5 +1,3 @@
-/* 0x0898681C — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
-
 typedef struct I I;
 typedef struct E E;
 typedef struct T T;
@@ -54,4 +52,3 @@ int func_0898681C(struct T *t, unsigned idx, int i)
   }
   return r;
 }
-

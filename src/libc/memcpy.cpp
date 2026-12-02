@@ -1,4 +1,3 @@
-/* 0x0898CF24 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" void *memcpy(void *dst0, const void *src0, unsigned len0){
   char *dst = (char *) dst0; const char *src = (const char *) src0; long *aligned_dst; const long *aligned_src; unsigned len = len0;
   if (!(len < 16) && !(((long)src | (long)dst) & 3)) { aligned_dst = (long *) dst; aligned_src = (const long *) src;

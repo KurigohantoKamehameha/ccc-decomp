@@ -1,4 +1,3 @@
-/* 0x0887CEE0 — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" {
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
@@ -26,7 +25,7 @@ void func_0887CEE0(int param_1,int param_2)
 
 {
   void *p0;
-  
+
   p0 = (void *)(param_1 + 0x50);
   if (param_2 < 0) {
     func_088B6EEC(p0,(int)D_089B697C,'\0');
@@ -38,6 +37,4 @@ void func_0887CEE0(int param_1,int param_2)
   return;
 }
 
-
 }
-

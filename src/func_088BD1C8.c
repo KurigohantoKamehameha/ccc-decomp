@@ -1,4 +1,3 @@
-/* 0x088BD1C8 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -29,7 +28,7 @@ undefined4 func_088BD1C8(int param_1,int param_2)
   int *piVar2;
   int iVar3;
   undefined4 local_20;
-  
+
   iVar1 = func_088049CC(2);
   iVar3 = 0;
   if (iVar3 < iVar1) {
@@ -44,5 +43,3 @@ undefined4 func_088BD1C8(int param_1,int param_2)
   }
   return 0;
 }
-
-

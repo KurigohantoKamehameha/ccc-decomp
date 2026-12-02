@@ -1,4 +1,3 @@
-/* 0x0898D68C — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -214,4 +213,3 @@ func_0898D68C(const char *searchee , const char *lookfor)
     }
   return (char *) 0;
 }
-

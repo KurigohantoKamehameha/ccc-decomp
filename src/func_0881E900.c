@@ -1,5 +1,3 @@
-/* 0x0881E900 — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -35,4 +33,3 @@ undefined4 func_0881E900(int param_1, uint *param_2, undefined4 param_3)
   *param_2 = 2 | (*param_2);
   return 1;
 }
-

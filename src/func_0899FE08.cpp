@@ -1,4 +1,3 @@
-/* 0x0899FE08 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct S1;
 struct S2;
 struct S1 { float f0; };

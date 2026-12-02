@@ -1,11 +1,9 @@
-# usage: fingerprint.py '<OUT>/o/*.o'  -- best opcode-sequence match of each unmatched libc function
 import sys, glob, os, re, difflib, struct
 sys.path.insert(0, '/home/claude/ccc-decomp/tools'); os.chdir('/home/claude/ccc-decomp')
 import lm, rabbitizer
 from elftools.elf.elffile import ELFFile
 def ops(ws):
     return [rabbitizer.Instruction(w).getOpcodeName() for w in ws]
-# targets: remaining libc funcs
 rem = [l.split('|')[1].strip() for l in open('/tmp/gu/remaining.md') if l.startswith('| ') and '0x089' in l or '0x0898' in l]
 done = {os.path.basename(f).split('.')[0] for f in glob.glob('src/libc/*')}
 T = {}

@@ -1,4 +1,3 @@
-/* 0x08814E60 — matches SNC 1.2.7503.0 -O2 CPP. Hand draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef struct V V;
@@ -42,4 +41,3 @@ extern void func_08814E60(int id, void *a)
 }
 
 }
-

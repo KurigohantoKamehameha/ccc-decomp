@@ -1,4 +1,3 @@
-/* 0x089556BC — matches SNC 1.2.7503.0 -O2 -Xc=cp. m2c draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef int s32;
@@ -31,4 +30,3 @@ s32 func_089556BC(s32 arg0)
 }
 
 }
-

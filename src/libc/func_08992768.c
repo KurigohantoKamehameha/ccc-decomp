@@ -1,4 +1,3 @@
-/* 0x08992768 — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -419,4 +418,3 @@ static const double zero = 0.0;
        return dk*ln2_hi-((s*(f-R)-dk*ln2_lo)-f);
  }
 }
-

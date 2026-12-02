@@ -1,3 +1,2 @@
-/* 0x0897F1DC — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
 extern char D_08A2442C[1]; extern int D_08AF253C; void func_08984A78(int, const char*, int); int func_0897F07C(int, int*); void func_0898464C(void*, int, int); int func_08984BEC(int, int, void*, int);
 int func_0897F1DC(int n, void* mem, int size){ int need; if (func_0897F07C(n, &need) != 0 || size < need) { func_08984A78(0, D_08A2442C, -3); return -1; } if (size == 0) return 0; func_0898464C(mem, 0, size); D_08AF253C = func_08984BEC(0x30, n, mem, size); return D_08AF253C != 0 ? 0 : -1; }

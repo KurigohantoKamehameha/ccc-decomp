@@ -1,5 +1,3 @@
-/* 0x0887B8D0 — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -43,4 +41,3 @@ void func_0887B8D0(void)
   while (iVar2 < 5);
   return;
 }
-

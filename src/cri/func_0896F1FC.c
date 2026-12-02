@@ -1,5 +1,3 @@
-/* 0x0896F1FC — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
-
 typedef struct N N;
 typedef struct L L;
 typedef struct G G;
@@ -56,4 +54,3 @@ int func_0896F1FC(struct N *n)
   }
   return 1;
 }
-

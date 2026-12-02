@@ -1,5 +1,3 @@
-/* 0x088FDE40 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Sets field +0x1C4. */
 struct E60 { int w[11]; int f2C; int w2[3]; };
 struct Sk { int a[5]; E60* f14; };
 struct E24 { int a, b, c; void* fC; int d, e; };

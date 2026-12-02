@@ -1,4 +1,3 @@
-/* 0x0882BE60 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct T { char p0[0x44]; void *f44; };
 extern "C" char D_08A2C4E8[1];
 extern "C" void func_0882C17C(void *);

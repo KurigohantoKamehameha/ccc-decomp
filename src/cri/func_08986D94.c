@@ -1,5 +1,3 @@
-/* 0x08986D94 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
-
 unsigned int func_08986D94(unsigned int a, unsigned int b)
 {
   unsigned int r = a % b;
@@ -11,4 +9,3 @@ unsigned int func_08986D94(unsigned int a, unsigned int b)
   }
   return a;
 }
-

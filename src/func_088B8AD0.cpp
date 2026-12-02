@@ -1,4 +1,3 @@
-/* 0x088B8AD0 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct V { float x, y; int pad[2]; };
 struct P { short a; short b; };
 extern "C" void func_088B7740(void *, int, V *); extern "C" void func_088B779C(void *, int, V *);

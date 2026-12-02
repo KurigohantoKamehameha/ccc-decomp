@@ -1,5 +1,3 @@
-/* 0x088EDD60 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Initialises three object/mutex pairs. */
 struct S { int w[4]; };
 struct T { int w[3]; };
 extern "C" S D_08B69B28, D_08B69B38, D_08B69B48;

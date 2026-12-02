@@ -1,5 +1,3 @@
-/* 0x0890E80C — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Pad constructor: sampling mode analog, cycle 0, input enabled, counters reset. */
 struct Btn { int fC; unsigned int f10; };
 struct Pad { unsigned char b0; char p[3]; int f4; int f8; Btn e[16]; };
 extern "C" int sceCtrlSetSamplingMode(int);

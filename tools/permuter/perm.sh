@@ -1,5 +1,4 @@
 #!/bin/bash
-# usage: perm.sh FUNC_DIR [permuter args...]   (dir from tools/permprep.py, under D:\CCC\perm)
 T=$HOME/mnt/CCC/tools
 bash $T/permsetup.sh >/dev/null
 export PATH=$HOME/w/bin:$PATH

@@ -1,5 +1,3 @@
-/* 0x08897ACC — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Small function with calls or branches, drafted by tools/translate2.py (fields named by offset). */
 struct S1;
 struct S1 { char pad0[0x1E0]; unsigned char f1E0; unsigned char f1E1; };
 extern "C" int func_0898D2BC(S1*, int, int);

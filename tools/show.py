@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Compact one-line-per-function listing: show.py FUNC..."""
 import re, sys
 sys.path.insert(0, 'tools')
 from target import lines_of

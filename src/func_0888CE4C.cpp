@@ -1,4 +1,3 @@
-/* 0x0888CE4C — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct V { float x, y, z, w; };
 extern "C" void func_088B7470(void *, struct V *);
 extern "C" void func_088B69F4(void *);

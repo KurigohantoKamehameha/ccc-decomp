@@ -1,4 +1,3 @@
-/* 0x088180B8 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct N { void *data; struct N *next; };
 struct G { char pad[0x910]; struct { struct N head; char rest[0x1C10 - 8]; } l[4]; };
 extern "C" struct G D_08B5D330;

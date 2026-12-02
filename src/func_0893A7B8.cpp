@@ -1,4 +1,3 @@
-/* 0x0893A7B8 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" {
 
 typedef struct TT TT;
@@ -44,4 +43,3 @@ extern int func_0893A7B8(struct T *s, struct TT *t)
 }
 
 }
-

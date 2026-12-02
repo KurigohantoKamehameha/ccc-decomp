@@ -1,4 +1,3 @@
-/* 0x088980A4 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -31,7 +30,7 @@ void func_088980A4(int param_1)
 {
   undefined4 uVar1;
   int iVar2;
-  
+
   func_0890D4E0(D_089B8B00);
   uVar1 = func_08898A0C(param_1,*(undefined4 *)(param_1 + 0x324),1);
   iVar2 = func_0890D3C4(uVar1);
@@ -41,5 +40,3 @@ void func_088980A4(int param_1)
   func_089A2B48(param_1 + 0x2fc,&D_089B8AD0,0);
   return;
 }
-
-

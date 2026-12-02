@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""Disassemble FATE_MAIN code (Allegrex) with import names resolved.
-
-usage: disasm.py ADDR [COUNT]        disassemble COUNT instructions from ADDR
-       disasm.py -f ADDR             disassemble one function (until jr ra + delay slot, max 2000)
-"""
 import struct
 import sys
 
@@ -12,7 +7,6 @@ import rabbitizer
 from prx import BASE, TEXT_SIZE, Prx
 
 CAT = rabbitizer.InstrCategory.R4000ALLEGREX
-
 
 class Dis:
     def __init__(self, path='bin/jp_dump.bin'):
@@ -47,7 +41,6 @@ class Dis:
                 out.append(self.line(a + 4))
                 break
         return out
-
 
 if __name__ == '__main__':
     d = Dis()

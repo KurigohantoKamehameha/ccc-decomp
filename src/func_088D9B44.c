@@ -1,5 +1,3 @@
-/* 0x088D9B44 — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -40,4 +38,3 @@ void func_088D9B44(void *param_1)
   func_08820E00((int) acStack_10c);
   return;
 }
-

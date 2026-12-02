@@ -1,4 +1,3 @@
-/* 0x08965E58 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct FL { unsigned f; };
 struct T { struct FL *fl; char pad[0x6C]; char m[4]; };
 extern "C" int D_08A2B604;

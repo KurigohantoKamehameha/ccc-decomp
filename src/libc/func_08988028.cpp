@@ -1,4 +1,3 @@
-/* 0x08988028 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct _reent { int _errno; int _stdin; int _stdout; int _stderr; };
 extern "C" struct _reent *D_08A2BCA4;
 extern "C" char D_08A25F6C[1];

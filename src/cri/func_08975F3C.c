@@ -1,5 +1,3 @@
-/* 0x08975F3C — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
-
 typedef struct S1 S1;
 struct S1;
 struct S1
@@ -29,4 +27,3 @@ extern void *func_08975F3C(S1 *p0)
   }
   return (void *) p0->f150;
 }
-

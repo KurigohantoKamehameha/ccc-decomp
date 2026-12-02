@@ -1,5 +1,3 @@
-/* 0x088FAB60 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Loads a resource (mode 4) into the holder and initialises it. */
 struct R { void* f0; };
 extern "C" void* func_0890C820(void*, int, int, int, int, int);
 extern "C" void func_088FAFBC(R*);

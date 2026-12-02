@@ -1,4 +1,3 @@
-/* 0x08988A60 — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -429,4 +428,3 @@ huge = 1.0e30;
      return (hx<0)? -z:z;
  }
 }
-

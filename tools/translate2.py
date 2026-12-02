@@ -1,13 +1,4 @@
 #!/usr/bin/env python3
-"""Tree translator: C drafts for small functions with forward branches and calls.
-
-usage: translate2.py OUT_BATCH.py [MAX_INSNS]
-Every path through the function is followed (forward branches only, no loops); a branch
-becomes `if (cond) { taken path } fall-through path`, so each path ends in its own return,
-as SNC often lays them out. Calls become C calls; their argument count is unknown, so
-variants with 1-4 arguments are produced where it is ambiguous. Memory through pointers turns
-into structs with offset-named fields (as in translate.py). Only exact matches are kept.
-"""
 import copy
 import glob
 import itertools
@@ -17,16 +8,11 @@ import struct as pystruct
 import sys
 
 sys.path.insert(0, 'tools')
-from target import lines_of  # noqa: E402
+from target import lines_of
 
-# LM_REGION=cri drafts the CRI library (built with Sony psp-gcc) instead of the SNC game code.
 REGIONS = {'game': [(0x08804000, 0x0896E000), (0x0899EFF8, 0x089A67AC)], 'cri': [(0x0896E000, 0x08987F38)], 'libc': [(0x08987F38, 0x089933E4)]}
 
-
-# GCC code hoists argument set-up of cold calls (error reports) into branch delay slots, so a
-# call may take fewer arguments than the registers assigned before it.
 GCC = os.environ.get('LM_REGION') == 'cri'
-
 
 def in_region(a):
     return any(lo <= a < hi for lo, hi in REGIONS[os.environ.get('LM_REGION', 'game')])
@@ -42,10 +28,8 @@ ARGR = ['a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3']
 SAVED = {'s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 'fp', 'f20', 'f21', 'f22', 'f23', 'f24', 'f25', 'f26', 'f27', 'f28', 'f29', 'f30', 'f31'}
 BR = {'beqz', 'bnez', 'bltz', 'bgez', 'blez', 'bgtz', 'beq', 'bne', 'beqzl', 'bnezl', 'beql', 'bnel', 'bltzl', 'bgezl', 'blezl', 'bgtzl', 'bc1t', 'bc1f', 'bc1tl', 'bc1fl', 'b'}
 
-
 class Fail(Exception):
     pass
-
 
 def num(s):
     s = s.strip()
@@ -53,7 +37,6 @@ def num(s):
     t = s.lstrip('-')
     v = int(t, 16) if t.startswith('0x') else int(t)
     return -v if neg else v
-
 
 class Node:
     def __init__(self, ctx, expr, kind):
@@ -67,7 +50,6 @@ class Node:
     def tname(self):
         return 'S%d' % self.id
 
-
 class Val:
     def __init__(self, expr, ty='int', const=None, hi=None, sym=None):
         self.expr, self.ty, self.const, self.hi, self.sym = expr, ty, const, hi, sym
@@ -79,10 +61,8 @@ class Val:
         self.gload = None
         self.addrof = None
 
-
 def parse_lines(name):
     ls = [re.sub(r'\s+', ' ', l.split(' /*')[0]).strip().replace('$', '') for l in lines_of(name)]
-    # GCC (CRI) jumps inside a function with `j` to an alabel: turn those into `b offset`
     start = next((a for n, _, a in FUNCS if n == name), None)
     if start is not None:
         end = start + 4 * len(ls)
@@ -93,10 +73,8 @@ def parse_lines(name):
                 ls[i] = '%s %s%x' % (op, m.group(2), int(m.group(3), 16) - start)
     return ls
 
-
 class Ctx(dict):
     pass
-
 
 def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
     ctx = Ctx(lines=ls, wl=wl, locals={}, swap=swap, structured=structured, gptr={}, nid=0, params={}, fparams={}, gnodes={}, globals={}, calls={}, temps=[], callidx=0, rettypes=set())
@@ -171,7 +149,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
             r = a[0]
             if r == 'ra' or r in SAVED:
                 return
-            # a stack local: lNN at sp+NN
             k = num(a[1][:-4])
             ty = LT.get(op) or ST.get(op)
             if ctx['locals'].get(k, ty) != ty and {ctx['locals'][k], ty} not in ({'unsigned char', 'signed char'}, {'short', 'unsigned short'}):
@@ -201,7 +178,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                 if off < 0:
                     raise Fail('ptr scale')
                 if esz != scale:
-                    # array of structs with a power-of-two size: base[i].fOFF
                     if off + esz > scale:
                         raise Fail('ptr scale')
                     node = as_node(b)
@@ -287,7 +263,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                 raise Fail('global+off')
             else:
                 ptrish = bool(re.fullmatch(r'p\d', s.expr) or s.field or s.gload or s.callres is not None or s.node is not None)
-                if ptrish and k >= 0 and not (GCC and ctx['swap']):   # (GCC swap runs: plain int arithmetic)
+                if ptrish and k >= 0 and not (GCC and ctx['swap']):
                     v = Val('((char*)%s + %d)' % (s.expr, k), 'ptr')
                     v.addrof = (s, k)
                     regs[a[0]] = v
@@ -304,7 +280,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
             regs[a[0]] = Val(e)
             return
         if op in ('addu', 'subu', 'and', 'or', 'xor', 'nor', 'slt', 'sltu', 'sllv', 'srlv', 'srav'):
-            if op in ('or', 'addu') and a[2] == 'zero':   # move (SNC: or, GCC: addu)
+            if op in ('or', 'addu') and a[2] == 'zero':
                 regs[a[0]] = get(st, a[1])
                 return
             if op in ('or', 'addu') and a[1] == 'zero':
@@ -337,7 +313,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                 v.scaled = (s, 1 << k)
             regs[a[0]] = v
             return
-        if op in ('movz', 'movn'):                # rd = (rt ==/!= 0) ? rs : rd
+        if op in ('movz', 'movn'):
             s, c_ = get(st, a[1]), get(st, a[2])
             try:
                 old_ = get(st, a[0]).expr
@@ -432,7 +408,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
         tmp = 'r%d' % i
         ctx['temps'].append((tmp, i))
         out.append(('CALL', i, expr))
-        # clobber
         for r in list(st['regs']):
             if r not in SAVED:
                 del st['regs'][r]
@@ -452,7 +427,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
         m = cp(a)
         m['regs'] = {r: v for r, v in a['regs'].items() if r in b['regs'] and b['regs'][r].expr == v.expr}
         m['clobbered'] = a.get('clobbered', set()) | b.get('clobbered', set())
-        # a register that differs between the two paths has no single value: never read it as a param
         m['clobbered'] |= {r for r in set(a['regs']) | set(b['regs']) if r not in m['regs']}
         return m
 
@@ -469,7 +443,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                 'blez': '(%s <= 0)', 'bgtz': '(%s > 0)'}[base] % x.expr
 
     def loop_end(h):
-        """Index of the last conditional branch back to h (a do-while loop), or None."""
         e = None
         for i in range(h + 1, len(ls) - 1):
             op, _, rest = ls[i].partition(' ')
@@ -479,7 +452,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
         return e
 
     def do_loop(h, e, st, depth, top=False):
-        """do { body } while (cond): registers carried around the loop become variables lvN."""
         body_ls = ls[h:e + 2]
         written, read_first = set(), set()
         calls = False
@@ -502,7 +474,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                 written.add(dst)
         if calls:
             written |= {'v0', 'v1', 'a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9'}
-        # registers written in the loop and read after it (before being rewritten) are loop outputs
         live_after = set()
         killed = set()
         for l in ls[e + 2:]:
@@ -542,14 +513,13 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
             body, st_end = walk(h, st, depth + 1, end=e)
         finally:
             ctx['loopstack'].pop()
-            ctx['inloop'].discard(h)   # other paths reaching this loop must see it again
+            ctx['inloop'].discard(h)
         op, _, rest = ls[e].partition(' ')
         a = [x.strip() for x in rest.split(',')]
         likely = op in ('beql', 'bnel', 'beqzl', 'bnezl', 'bltzl', 'bgezl', 'blezl', 'bgtzl', 'bc1fl', 'bc1tl')
         base = op[:-1] if likely else op
         cond = cond_of(st_end, op, a, base)
         if likely:
-            # the delay slot only runs when the loop continues: it belongs to the next iteration
             st_cont = cp(st_end)
             extra = []
             exec1(st_cont, ls[e + 1], extra)
@@ -564,7 +534,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
             if nv is None:
                 raise Fail('loop var lost')
             ex = nv.expr
-            for pe, pn in done_:          # sequential assignment: reuse variables already updated
+            for pe, pn in done_:
                 ex = ex.replace(pe, pn)
             if ex != name:
                 nv2 = Val(ex, nv.ty)
@@ -582,7 +552,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
         return out, after
 
     def walk(pc, st, depth, end=None):
-        """Returns (items, state at end) when end is reached, else (items, None) ending in RET."""
         if depth > 14:
             raise Fail('deep')
         out = []
@@ -611,7 +580,7 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                 call(st, a[0], out)
                 pc += 2
                 continue
-            if op == 'jalr':                     # call through a function pointer
+            if op == 'jalr':
                 fv = get(st, a[-1])
                 exec1(st, ls[pc + 1], out)
                 call(st, '@' + fv.expr, out)
@@ -628,7 +597,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                         pc = e2 + 2
                         continue
                 if tgt <= pc and op == 'b' and end is None and not ctx['structured']:
-                    # GCC jumps back to a shared tail (epilogue / join): follow it, bounded
                     ctx['back'] = ctx.get('back', 0) + 1
                     if ctx['back'] > 64:
                         raise Fail('loop')
@@ -637,7 +605,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                     continue
                 if tgt <= pc and (ctx['structured'] or end is not None or loop_end(tgt) is not None):
                     raise Fail('loop')
-                # (unstructured: a conditional branch back to a shared tail is just another path)
                 likely = op in ('bnel', 'beql') or (op.endswith('l') and op != 'b')
                 base = op[:-1] if likely else op
                 if op == 'b':
@@ -649,7 +616,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                 cond = cond_of(st, op, a, base)
                 lp = ctx.get('loopstack')
                 if lp and end is not None and tgt == lp[-1]['exit'] and not likely:
-                    # leaving the loop from inside: break (loop variables updated first)
                     exec1(st, ls[pc + 1], out)
                     brk = []
                     for r, name, v in lp[-1]['lvs']:
@@ -671,7 +637,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
                             exec1(st, ls[pc + 1], out)
                             st_t = cp(st)
                             st_f = cp(st)
-                        # then-region: fall-through up to tgt; may end with `b J` (if/else)
                         k = tgt - 2
                         if k > pc + 1 and ls[k].split(' ')[0] == 'b' and int(ls[k].split(',')[-1].split()[-1], 16) // 4 > tgt:
                             J = int(ls[k].split(',')[-1].split()[-1], 16) // 4
@@ -723,7 +688,6 @@ def run(name, ls, nargs_choice, structured=False, swap=False, wl=False):
 
     tree = walk(0, new_state(), 0)[0]
     return ctx, tree
-
 
 def render(name, ctx, tree, rettype, inv=0, rv=0):
     nodes = []
@@ -778,7 +742,6 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
                 o.append('char pad%X[0x%X];' % (pos, stride - pos))
         return 'struct %s { %s };' % (n.tname(), ' '.join(o))
     decl = ''.join('struct %s;\n' % n.tname() for n in nodes) + ''.join(sdef(n) + '\n' for n in nodes)
-    # a global read back right after being stored is volatile (the compiler would reuse the value)
     vol, stored = set(), set()
     for l_ in ctx.get('lines', []):
         mm = re.match(r'(sw|sh|sb|lw|lh|lhu|lb|lbu) \w+, %lo\((\w+)\)', l_)
@@ -932,7 +895,6 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
         return v.expr
 
     def emit_rv(t, skip):
-        # tree with every return turned into an assignment to `ret`
         o = []
         for j, it in enumerate(t):
             if isinstance(it, str):
@@ -981,7 +943,6 @@ def render(name, ctx, tree, rettype, inv=0, rv=0):
     body = ''.join('%s l%X; ' % (ty, k) for k, ty in sorted(ctx['locals'].items())) + emit(tree)
     return decl + X + '%s %s(%s){ %s }' % (rettype, name, ', '.join(plist) or 'void', body)
 
-
 def drafts(name, ls):
     ncalls = sum(1 for l in ls if l.startswith('jal ') or l.startswith('jalr '))
     if ncalls > (16 if GCC else 8):
@@ -1025,7 +986,6 @@ def drafts(name, ls):
     outs.sort(key=lambda x: 2 if isinstance(x[0], str) else (bin(x[0]).count('1') and 1))
     return [s for _, s in outs][:(int(os.environ.get('CAP', 40)) if GCC else 10)]
 
-
 def main():
     out, fails = {}, {}
     maxi = int(sys.argv[2]) if len(sys.argv) > 2 else 32
@@ -1040,13 +1000,12 @@ def main():
         except Fail as e:
             k = str(e).split(' ')[0]
             fails[k] = fails.get(k, 0) + 1
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             k = 'crash:' + type(e).__name__
             fails[k] = fails.get(k, 0) + 1
     with open(sys.argv[1], 'w') as fh:
         fh.write('CANDS = %r\n' % out)
     print(len(out), 'drafted;', sum(len(v) for v in out.values()), 'variants;', sorted(fails.items(), key=lambda x: -x[1])[:14])
-
 
 if __name__ == '__main__':
     main()

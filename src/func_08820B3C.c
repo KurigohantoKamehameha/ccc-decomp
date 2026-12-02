@@ -1,4 +1,3 @@
-/* 0x08820B3C — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -32,7 +31,7 @@ void func_08820B3C(void)
   int iVar2;
   int *piVar1;
   int *piVar3;
-  
+
   D_08A28350 = 0;
   func_0898D2BC(0x8b64458,0,0x500);
   piVar1 = (int *)func_0890C820(D_089AFD54,0,0,0xffffffff,0,0);
@@ -49,5 +48,3 @@ void func_08820B3C(void)
   }
   return;
 }
-
-

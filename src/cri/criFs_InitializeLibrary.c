@@ -1,5 +1,3 @@
-/* 0x0896E120 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
-
 typedef struct S1 S1;
 struct S1;
 struct S1
@@ -69,4 +67,3 @@ extern int criFs_InitializeLibrary(S1 *p0)
   return new_var;
   return new_var;
 }
-

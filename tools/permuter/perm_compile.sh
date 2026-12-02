@@ -1,6 +1,4 @@
 #!/bin/bash
-# decomp-permuter compile script: perm_compile.sh input.c -o output.o
-# Wraps the plain-C candidate in extern "C" {} and compiles it as C++ with SNC under wibo.
 T=$HOME/mnt/CCC/tools
 IN="$1"; OUT="$3"
 TMP=$(mktemp --suffix=.c)

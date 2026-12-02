@@ -1,5 +1,3 @@
-/* 0x088E73C4 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Bump allocator for the 2D command buffer (4-byte aligned, null when full). */
 extern "C" int D_08A2977C;
 extern "C" int D_08A29780;
 extern "C" char* D_08A29770;

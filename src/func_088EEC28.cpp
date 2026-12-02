@@ -1,4 +1,3 @@
-/* 0x088EEC28 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct S1;
 struct S1 { char pad0[0x14]; int f14; int f18; int f1C; };
 extern "C" char D_80019F[];

@@ -1,4 +1,3 @@
-/* 0x088976E8 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct T;
 extern "C" T *D_08B65510; extern "C" int D_08A28D20;
 extern "C" void *func_088E1994(unsigned);

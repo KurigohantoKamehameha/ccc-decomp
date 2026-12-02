@@ -1,4 +1,3 @@
-/* 0x0897A4E0 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 int func_08979FAC();
 int func_08979FE0();
 int func_0897A530();
