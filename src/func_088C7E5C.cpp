@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_088C7F24(void *);
+void Beginning_RequestPack(void *);
 void * func_0890EF1C(void *, int);
 M2C_UNK func_0890F250(s32, void *);
 extern void *D_08A294A8;
@@ -74,7 +74,7 @@ void *func_088C7E5C(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2CDD0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     func_0890F250(D_08A29A48, arg0);
-    func_088C7F24(arg0);
+    Beginning_RequestPack(arg0);
     D_08A294A8 = arg0;
     return arg0;
 }

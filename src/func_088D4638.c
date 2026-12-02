@@ -22,7 +22,7 @@ extern int D_08A2CF20;
 extern int D_08A2CF58;
 int func_088B670C();
 int func_088BA844();
-int func_088D47B8();
+int Poem_LoadAssets();
 int func_088D9D40();
 int func_0890EF1C();
 
@@ -55,6 +55,6 @@ int func_088D4638(int param_1,undefined4 param_2)
     uVar2 = uVar2 + 1;
     iVar1 = iVar1 + 4;
   } while (uVar2 < 2);
-  func_088D47B8(param_1);
+  Poem_LoadAssets(param_1);
   return param_1;
 }

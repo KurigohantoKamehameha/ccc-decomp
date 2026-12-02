@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_0887BAA4(void *);
+M2C_UNK IfModel_LoadAssets(void *);
 M2C_UNK func_0887BCB0(void *);
 M2C_UNK func_088E48E4(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_088E6D64(void *);
@@ -75,7 +75,7 @@ void func_0887BCB8(void *arg0) {
     switch (temp_a0) {
     case 0:
         if (func_0890DA38(temp_a0) == 0) {
-            func_0887BAA4(arg0);
+            IfModel_LoadAssets(arg0);
             M2C_FIELD(arg0, s32 *, 0x50) = 0xA;
         case 10:
             func_088E6D64(M2C_FIELD(arg0, void **, 0x48));
