@@ -24,12 +24,12 @@ extern M2C_UNK D_08A28310;
 extern M2C_UNK D_08A28324;
 extern M2C_UNK D_08A28330;
 extern M2C_UNK D_08A2833C;
-extern M2C_UNK D_08B5D330;
+extern M2C_UNK g_ActorMgr;
 extern M2C_UNK D_08B64980;
 extern M2C_UNK D_08B64BB0;
 void func_0881A8EC(void)
 {
-  __vec_new((s32) (&D_08B5D330), 4, 0x1C10, (s32) func_08808844);
+  __vec_new((s32) (&g_ActorMgr), 4, 0x1C10, (s32) func_08808844);
   func_08987F38(&D_08A28324);
   func_088FB184(&D_08B64980);
   func_08987F38(&D_08A28330);

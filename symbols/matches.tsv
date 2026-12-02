@@ -1,5 +1,6 @@
 src/Actor_FindByKind.cpp	08820C04	SNC 1.2.7503.0	-O2 CPP
 src/Actor_FindByName.cpp	08820E00	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Actor_UpdateScript.cpp	0881AF84	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_ReleasePack.cpp	088BD868	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_RequestPack.cpp	088BD728	SNC 1.2.7503.0	-O2 CPP
 src/Beginning_ReleasePack.cpp	088C814C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -879,7 +880,6 @@ src/func_0881A8EC.cpp	0881A8EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0881A984.cpp	0881A984	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0881AB04.cpp	0881AB04	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0881AF08.cpp	0881AF08	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0881AF84.cpp	0881AF84	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0881B110.cpp	0881B110	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0881BA5C.cpp	0881BA5C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0881E150.cpp	0881E150	SNC 1.2.7503.0	-O2 -Xc=cp

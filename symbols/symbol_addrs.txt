@@ -612,3 +612,6 @@ DialogBox_DrawText = 0x0893C26C; // type:func
 Choice_Draw = 0x088CCC00; // type:func
 DialogBox_DrawFullScreenArrow = 0x0893BA48; // type:func
 PopupDialog_Draw = 0x08874714; // type:func
+g_ActorMgr = 0x08B5D330;
+Actor_UpdateScript = 0x0881AF84; // type:func
+CharaRes_AllReady = 0x08814C94; // type:func
