@@ -25,7 +25,7 @@ int func_089184F8(int param_1);
 int sceMpegAtracDecode();
 int sceMpegGetAtracAu();
 
-int func_08916FCC(undefined4 param_1,int param_2,int param_3,int param_4)
+int Movie_DecodeAudio(undefined4 param_1,int param_2,int param_3,int param_4)
 
 {
   int iVar1;
