@@ -1,0 +1,77 @@
+/* 0x0889D798 — matches SNC 1.2.7503.0 -O2. */
+
+typedef unsigned char undefined;
+typedef unsigned char undefined1;
+typedef unsigned short undefined2;
+typedef unsigned int undefined3;
+typedef unsigned int undefined4;
+typedef unsigned long long undefined8;
+typedef unsigned char byte;
+typedef unsigned char uchar;
+typedef unsigned short ushort;
+typedef unsigned int uint;
+typedef unsigned long ulong;
+typedef long long longlong;
+typedef unsigned long long ulonglong;
+typedef unsigned char bool;
+typedef int code();
+typedef unsigned int size_t;
+typedef unsigned short word;
+typedef unsigned int dword;
+extern int D_089B9208;
+extern int D_08A29A48;
+extern int D_08A2CA18;
+int func_0888CD5C();
+int func_08893FE4();
+int func_0889C9AC();
+int func_0889D268();
+int func_0889D308();
+int func_0889D3B8();
+int func_0889F604();
+int func_088A3D70();
+int func_088B670C();
+int func_088BA844();
+int func_088D9D40();
+int func_0890EF1C();
+int func_0890F160();
+int func_0890F250();
+int func_08988594();
+int func_089A2F0C();
+int func_089A3080();
+int func_089A3224();
+int func_0889D798(int param_1, undefined4 param_2, undefined4 param_3)
+{
+  func_0890EF1C(param_1, 0);
+  *((undefined **) (param_1 + 0x44)) = &D_08A2CA18;
+  func_088B670C(param_1 + 0x50);
+  func_088B670C(param_1 + 0xb0);
+  func_088B670C(param_1 + 0x110);
+  func_088B670C(param_1 + 0x170);
+  func_088B670C(param_1 + 0x1d0);
+  func_089A2F0C(param_1 + 0x230);
+  func_0888CD5C(param_1 + 0x260);
+  func_0889F604(param_1 + 0x2c0);
+  func_088BA844(param_1 + 0x2e0, 0xb4000000, 3, 1, 0);
+  func_0889C9AC(param_1 + 0x310);
+  func_08988594(param_1 + 0x3a0, 0xc, 0x60, func_0889D268);
+  func_0889D308(param_1 + 0x820);
+  func_08988594(param_1 + 0xda0, 5, 0x800, func_0889D3B8);
+  func_088A3D70(param_1 + 0x35a0);
+  func_089A3224(param_1 + 0x36a0);
+  func_089A3224(param_1 + 14000);
+  D_08A29A48 = D_08A29A48;
+  func_089A3224(param_1 + 0x36c0);
+  func_089A3224(param_1 + 0x36d0);
+  *((undefined4 *) (param_1 + 0x36e0)) = 0;
+  *((undefined4 *) (param_1 + 0x36e4)) = param_2;
+  *((undefined4 *) (param_1 + 0x36e8)) = param_3;
+  *((undefined4 *) (param_1 + 0x36ec)) = 0xffffffff;
+  *((undefined1 *) (param_1 + 0x36f0)) = 1;
+  func_088D9D40();
+  func_0890F250(D_08A29A48, param_1);
+  func_0890F160(param_1, 7);
+  func_089A3080(param_1 + 0x230, &D_089B9208, 0);
+  func_08893FE4(0);
+  return param_1;
+}
+
