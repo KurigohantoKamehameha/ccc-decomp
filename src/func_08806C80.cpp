@@ -62,11 +62,11 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_088057A0(int);
+int Flag_Get(int);
 extern M2C_UNK D_10003;
 
 s32 func_08806C80(s32 arg0, s32 arg1) {
-    if ((((arg0 << 0x10) | arg1) == &D_10003) && (func_088057A0(0x3E) != 0)) {
+    if ((((arg0 << 0x10) | arg1) == &D_10003) && (Flag_Get(0x3E) != 0)) {
         return 1;
     }
     return 0;

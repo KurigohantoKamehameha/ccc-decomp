@@ -18,7 +18,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define ZEXT48(x) ((unsigned long long)(unsigned)(x))
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
-int func_088057A0();
+int Flag_Get();
 int func_088CA794();
 
 undefined4 func_088CA810(void)
@@ -31,7 +31,7 @@ undefined4 func_088CA810(void)
     if (*(int *)(iVar1 + 0x80) < 0) {
       return 1;
     }
-    iVar1 = func_088057A0();
+    iVar1 = Flag_Get();
     if (iVar1 != 0) {
       return 1;
     }

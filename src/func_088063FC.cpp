@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_08805734(int, int);
+void Flag_Set(int, int);
 s32 func_0896ACBC(s32);
 extern M2C_UNK D_08B5D228;
 
@@ -73,7 +73,7 @@ void func_088063FC(s32 arg0, s32 arg1) {
     if (M2C_FIELD(&D_08B5D228, s32 *, 0x1C) == 0x6E) {
         var_a0 = arg0 + 0x12BF;
     }
-    func_08805734(var_a0, arg1);
+    Flag_Set(var_a0, arg1);
 }
 
 #ifdef __cplusplus

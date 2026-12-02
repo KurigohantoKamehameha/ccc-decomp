@@ -63,14 +63,14 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088057A0(M2C_UNK);
+s32 Flag_Get(M2C_UNK);
 extern s32 D_089A7AA0;
 
 s32 func_08806C18(s32 arg0) {
     s32 *var_a0;
     u32 var_a1;
 
-    if (func_088057A0(0x3D) != 0) {
+    if (Flag_Get(0x3D) != 0) {
         var_a1 = 0;
         var_a0 = &D_089A7AA0;
 loop_2:
