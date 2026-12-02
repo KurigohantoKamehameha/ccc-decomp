@@ -75,7 +75,7 @@ def main():
             names.update(re.findall(r'\b[A-Za-z_]\w*\b', s))
         labels[f] = lab
         jobs.append({'f': f, 'words': ws, 'vram': vram, 'srcs': srcs,
-                     'addrs': {n: addrs.get(n, int(n[2:], 16) if re.match(r'D_[0-9A-F]{8}$', n) else None) for n in names if n in addrs or re.match(r'D_[0-9A-F]{8}$', n)}})
+                     'addrs': {n: addrs.get(n, int(n[-8:], 16) if re.match(r'(D|func)_[0-9A-F]{8}$', n) else None) for n in names if n in addrs or re.match(r'(D|func)_[0-9A-F]{8}$', n)}})
     n = max(1, os.cpu_count() or 1)
     chunks = [jobs[i::n] for i in range(n)]
     lines = []

@@ -4,6 +4,16 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import matches
+import re
+
+LABELS = {}
+for f in [os.path.join(matches.ROOT, 'asm', '0.s')] + [os.path.join(matches.ROOT, 'asm', 'data', x) for x in os.listdir(os.path.join(matches.ROOT, 'asm', 'data'))]:
+    for n, a in re.findall(r'^[gd]label (\w+)\n\s*/\* [0-9A-F]+ ([0-9A-F]{8})', open(f).read(), re.M):
+        LABELS.setdefault(int(a, 16), n)
+
+
+def rename_refs(s):
+    return re.sub(r'\b(?:func|D)_([0-9A-F]{8})\b', lambda m: LABELS.get(int(m.group(1), 16), m.group(0)), s)
 
 dest = os.environ.get('SAVE_DIR', 'src')
 rows = matches.load()
@@ -18,8 +28,10 @@ for d in sys.argv[1:]:
         stem = os.path.splitext(name)[0]
         if stem in have or not os.path.exists(os.path.join(d, name)):
             continue
+        lab = LABELS.get(int(a, 16), stem)
+        name = lab + os.path.splitext(name)[1] if stem.startswith('func_') else name
         rel = os.path.join(dest, name)
-        shutil.copy(os.path.join(d, name), os.path.join(matches.ROOT, rel))
+        open(os.path.join(matches.ROOT, rel), 'w').write(rename_refs(open(os.path.join(d, stem + os.path.splitext(name)[1])).read()))
         rows[rel] = (int(a, 16), comp, opts)
         have.add(stem)
         new.append(rel)

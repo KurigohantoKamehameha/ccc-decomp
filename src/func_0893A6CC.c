@@ -1,0 +1,48 @@
+typedef unsigned char undefined;
+typedef unsigned char undefined1;
+typedef unsigned short undefined2;
+typedef unsigned int undefined3;
+typedef unsigned int undefined4;
+typedef unsigned long long undefined8;
+typedef unsigned char byte;
+typedef unsigned char uchar;
+typedef unsigned short ushort;
+typedef unsigned int uint;
+typedef unsigned long ulong;
+typedef long long longlong;
+typedef unsigned long long ulonglong;
+typedef unsigned char bool;
+typedef int code();
+typedef unsigned int size_t;
+typedef unsigned short word;
+typedef unsigned int dword;
+int func_0898D2BC();
+int func_08998B70();
+int memcpy();
+undefined4 *func_0893A6CC(undefined4 *param_1)
+{
+  undefined4 auStack_50[16];
+  undefined4 *new_var;
+  *param_1 = 0;
+  param_1[1] = 0x100;
+  param_1[2] = 0;
+  param_1[6] = 0;
+  param_1[0x1e] = 0;
+  param_1[0x12] = 0;
+  param_1[0x11] = 0;
+  param_1[0x13] = 0;
+  param_1[0x1f] = 0;
+  param_1[0x22] = 0;
+  new_var = param_1 + 0x24;
+  param_1[0x21] = 0;
+  param_1[3] = 0;
+  param_1[4] = 0;
+  param_1[5] = 0;
+  param_1[0x35] = 0;
+  param_1[0x20] = 0;
+  func_08998B70(auStack_50);
+  memcpy(new_var, auStack_50, 0x40);
+  param_1[0x34] = 0;
+  func_0898D2BC(((0, param_1)) + 0x14, 0, 0x28);
+  return param_1;
+}
