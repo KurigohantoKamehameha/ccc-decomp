@@ -32,6 +32,20 @@ src/Equip_ReleasePack.cpp	088755A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_RequestPack.cpp	0887555C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_Get.cpp	088D7A90	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_Setup.cpp	088D9BA8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FieldObj_IsBarrier.cpp	088DF620	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FieldObj_IsCheckpoint.cpp	088DEAA4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FieldObj_IsEnemyFlag.cpp	088DEE5C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FieldObj_IsRareTreasure.cpp	088DE984	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FieldObj_IsRecovery.cpp	088DEB80	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FieldObj_IsStairs.cpp	088DEA60	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FieldObj_IsSwitch.cpp	088DEBC4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FieldObj_IsTreasure.cpp	088DE918	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FieldObj_IsWall.cpp	088DECA4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FieldObj_ToggleChocolate.c	088DC08C	SNC 1.2.7503.0	-O2
+src/FieldObj_ToggleShield.c	088DC4CC	SNC 1.2.7503.0	-O2
+src/FieldObj_ToggleShieldLv1.c	088DC19C	SNC 1.2.7503.0	-O2
+src/FieldObj_ToggleShieldLv2.c	088DC2AC	SNC 1.2.7503.0	-O2
+src/FieldObj_ToggleShieldLv3.c	088DC3BC	SNC 1.2.7503.0	-O2
 src/Field_Get.cpp	08967710	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Flag_Split.cpp	0883FE80	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Font_Init.cpp	088E72F4	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2297,11 +2311,6 @@ src/func_088DB4A4.cpp	088DB4A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DB614.cpp	088DB614	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DB688.cpp	088DB688	SNC 1.2.7503.0	-O2
 src/func_088DB9D0.cpp	088DB9D0	SNC 1.2.7503.0	-O2
-src/func_088DC08C.c	088DC08C	SNC 1.2.7503.0	-O2
-src/func_088DC19C.c	088DC19C	SNC 1.2.7503.0	-O2
-src/func_088DC2AC.c	088DC2AC	SNC 1.2.7503.0	-O2
-src/func_088DC3BC.c	088DC3BC	SNC 1.2.7503.0	-O2
-src/func_088DC4CC.c	088DC4CC	SNC 1.2.7503.0	-O2
 src/func_088DCE14.cpp	088DCE14	SNC 1.2.7503.0	-O2
 src/func_088DD7D4.cpp	088DD7D4	SNC 1.2.7503.0	-O2
 src/func_088DDA44.cpp	088DDA44	SNC 1.2.7503.0	-O2
@@ -2312,24 +2321,15 @@ src/func_088DE7EC.cpp	088DE7EC	SNC 1.2.7503.0	-O2
 src/func_088DE84C.cpp	088DE84C	SNC 1.2.7503.0	-O2
 src/func_088DE8A4.cpp	088DE8A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DE8E8.cpp	088DE8E8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088DE918.cpp	088DE918	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088DE984.cpp	088DE984	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DE9F0.cpp	088DE9F0	SNC 1.2.7503.0	-O2 CPP
-src/func_088DEA60.cpp	088DEA60	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088DEAA4.cpp	088DEAA4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DEAE8.cpp	088DEAE8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088DEB80.cpp	088DEB80	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088DEBC4.cpp	088DEBC4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DEC34.cpp	088DEC34	SNC 1.2.7503.0	-O2 CPP
-src/func_088DECA4.cpp	088DECA4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DED88.cpp	088DED88	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088DEE5C.cpp	088DEE5C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DEEB0.cpp	088DEEB0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DF3E8.cpp	088DF3E8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DF550.cpp	088DF550	SNC 1.2.7503.0	-O2
 src/func_088DF5EC.cpp	088DF5EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DF5F4.cpp	088DF5F4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088DF620.cpp	088DF620	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DF68C.cpp	088DF68C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E0DB0.cpp	088E0DB0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E0DEC.cpp	088E0DEC	SNC 1.2.7503.0	-O2 -Xc=cp

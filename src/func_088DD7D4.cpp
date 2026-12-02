@@ -65,7 +65,7 @@ extern "C" {
 void func_088DF550(void *);
 int func_08968354(int);
 extern M2C_UNK D_08B5D228;
-extern s32 D_08B64958;
+extern s32 g_FieldObjLists;
 
 void func_088DD7D4(void) {
     s32 *var_s2;
@@ -77,7 +77,7 @@ void func_088DD7D4(void) {
 
     if ((func_08968354(0x1100) == 0) && (M2C_FIELD(&D_08B5D228, s32 *, 4) & 0x10)) {
         var_s3 = 0;
-        var_s2 = &D_08B64958;
+        var_s2 = &g_FieldObjLists;
         do {
             temp_a0 = *var_s2 + 0x230;
             var_s1 = M2C_FIELD(temp_a0, void **, 4);

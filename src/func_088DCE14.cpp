@@ -66,7 +66,7 @@ void func_088DEEB0(void *);
 void func_088DF14C(void *);
 s32 func_088DEF0C(void *);
 extern s32 D_08B5D228;
-extern s32 D_08B64958;
+extern s32 g_FieldObjLists;
 
 void func_088DCE14(void) {
     s32 *var_s5;
@@ -77,7 +77,7 @@ void func_088DCE14(void) {
     void *var_s4;
 
     var_s6 = 0;
-    var_s5 = &D_08B64958;
+    var_s5 = &g_FieldObjLists;
     do {
         temp_a0 = *var_s5 + 0x230;
         var_s4 = M2C_FIELD(temp_a0, void **, 4);
