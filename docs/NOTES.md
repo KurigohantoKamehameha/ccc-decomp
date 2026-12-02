@@ -557,3 +557,11 @@
   (symbols/merged_funcs.txt). The singleton teardowns match with a real `delete D`; two earlier
   "matches" (func_0880F730, func_088942AC) never produced the tail and were taken back out of
   src/ (2 instructions off). func_08911C9C still needs the construct.
+  More of the spill pattern: a value kept on the stack across a call is often a pointer held
+  in a 4-byte wrapper object (`template<class T> struct R { T *p; R(T *q) : p(q) {} };`).
+  Matched with it: func_0889A6B4 (`R r(&s->m50)`), func_08910808 (`R<S> r(s)` inside the if),
+  func_08956E78 (deleting destructor with pool delete: `if (f & 1) { R<T> r(t); ... r.p }`).
+  Still open: func_088FB4B8 (2 off: SNC copies the parameter before the test), func_08890BCC,
+  func_088981A8 (the 8-byte copy at +0x310 is scheduled differently).
+  A null-checked pointer to a member (`X *x = get(); if (x) { Sub *s = &x->s; if (s) ... }`)
+  keeps both checks (func_0896B468/func_0896B4F8).
