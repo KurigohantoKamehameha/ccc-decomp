@@ -1,0 +1,3 @@
+extern "C" int sceIoIoctl(int, unsigned int, void*, int, void*, int);
+extern "C" char D_089BE5B0[];
+extern "C" int Dns_SetKey(int fd){ int r = sceIoIoctl(fd, 0x04100001, D_089BE5B0, 0x10, 0, 0); return r != 0 ? -1 : 0; }

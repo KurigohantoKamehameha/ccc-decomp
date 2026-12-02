@@ -28,6 +28,7 @@ src/DayEnd_LoadAssets.c	088C007C	SNC 1.2.7503.0	-O2
 src/DayResult_LoadAssets.c	088C8798	SNC 1.2.7503.0	-O2
 src/Dialog_GetYesNoResult.cpp	0895A178	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Dialog_StopScript.cpp	0895A1A8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Dns_SetKey.cpp	0890B144	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DungeonSelect_ReleasePack.cpp	088CA49C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_Find.cpp	08804688	SNC 1.2.7503.0	-O2 CPP
 src/Equip_ReleasePack.cpp	088755A0	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2677,7 +2678,6 @@ src/func_0890ACF0.cpp	0890ACF0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890AD38.cpp	0890AD38	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890AD80.cpp	0890AD80	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890B0F4.cpp	0890B0F4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0890B144.cpp	0890B144	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890B188.cpp	0890B188	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890B2F0.cpp	0890B2F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890B31C.cpp	0890B31C	SNC 1.2.7503.0	-O2 -Xc=cp

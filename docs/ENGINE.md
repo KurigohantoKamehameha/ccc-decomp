@@ -26,6 +26,11 @@ deleting destructors (`X_Delete(obj, flags)`: run the destructor, free if `flags
 
 ## Files and paks
 
+All game data is one archive, `PSP_GAME/INSDIR/GAME.DNS`: a CRI CPK wrapped in Sony's PGD encryption.
+`Binder_Init` (`ielib_binder.cpp`) mounts it through CRI File System and registers `Dns_SetKey`, which
+hands the 16-byte PGD key to the kernel (`sceIoIoctl` 0x04100001) when CRI opens the file; the English
+patch replaces it with `return 0` and ships a decrypted archive. A native port needs the decrypted CPK.
+
 Game data sits in `.pak` archives (sometimes `.cmp`, compressed) loaded in the background. A screen
 calls `Pak_Request("pack/<name>")` when it opens and `Pak_Release` when it closes; `FileTask_Update`
 advances the queue every frame. `File_Load` loads a single file from the mounted archives
