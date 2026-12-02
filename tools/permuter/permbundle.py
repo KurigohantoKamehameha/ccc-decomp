@@ -62,7 +62,8 @@ for fn, (sc, src, fl) in best.items():
         % (fn, fn, fn, '\n'.join(body), fn, fn))
     names = [n for n in re.findall(r'\bstruct (\w+) \{', s) if not re.search(r'typedef struct %s \{' % n, s)]
     s = ''.join('typedef struct %s %s;\n' % (n, n) for n in dict.fromkeys(names)) + s
-    s = s.replace('bool ', 'int ').replace('true', '1').replace('false', '0')
+    if 'typedef unsigned char bool;' not in s:
+        s = s.replace('bool ', 'int ').replace('true', '1').replace('false', '0')
     open(os.path.join(d, 'base.c'), 'w').write(s)
     flags = fl.strip()
     open(os.path.join(d, 'flags.txt'), 'w').write(flags + '\n')
