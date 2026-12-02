@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void * func_08998B70(void *);
+void * Vfpu_Mat4Identity(void *);
 void func_0891BD20(void *arg0) {
     s32 var_t0;
     void *var_a1;
@@ -104,7 +104,7 @@ void func_0891BD20(void *arg0) {
         var_a2 = (void *)((s8 *)var_a2 + 0x1C);
         var_a1 = (void *)((s8 *)var_a1 + 0x18);
     } while (var_t0 < 3);
-    func_08998B70(((void *)((s8 *)arg0 + 0x1A0)));
+    Vfpu_Mat4Identity(((void *)((s8 *)arg0 + 0x1A0)));
 }
 
 #ifdef __cplusplus

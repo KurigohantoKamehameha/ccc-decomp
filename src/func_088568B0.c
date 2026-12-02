@@ -29,23 +29,23 @@ int func_0889C9AC();
 int Layout_Init();
 int func_088B9400();
 int func_088BA844();
-int func_08988594();
+int __vec_new();
 
 int func_088568B0(int param_1)
 
 {
   Layout_Init();
   Layout_Init(param_1 + 0x60);
-  func_08988594(param_1 + 0xc0,2,0x60,Layout_Init);
+  __vec_new(param_1 + 0xc0,2,0x60,Layout_Init);
   Layout_Init(param_1 + 0x180);
   Layout_Init(param_1 + 0x1e0);
-  func_08988594(param_1 + 0x240,2,0x60,Layout_Init);
+  __vec_new(param_1 + 0x240,2,0x60,Layout_Init);
   Layout_Init(param_1 + 0x300);
   Layout_Init(param_1 + 0x360);
   Layout_Init(param_1 + 0x3c0);
   Layout_Init(param_1 + 0x420);
   Layout_Init(param_1 + 0x480);
-  func_08988594(param_1 + 0x4e0,2,0x50,func_088B9400);
+  __vec_new(param_1 + 0x4e0,2,0x50,func_088B9400);
   func_088BA844(param_1 + 0x580,0xc0000000,5,0,0);
   func_088BA844(param_1 + 0x5b0,0xc0000000,2,0,0);
   func_08873C34(param_1 + 0x5e0);
@@ -61,7 +61,7 @@ int func_088568B0(int param_1)
   *(undefined4 *)(param_1 + 0x84c) = 0xffffffff;
   func_0888CD5C(param_1 + 0x920);
   func_0889C9AC(param_1 + 0x980);
-  func_08988594(param_1 + 0xa10,3,0x40,func_0889C924);
+  __vec_new(param_1 + 0xa10,3,0x40,func_0889C924);
   func_0885B2B8(param_1);
   return param_1;
 }

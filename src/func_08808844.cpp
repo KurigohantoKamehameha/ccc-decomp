@@ -72,7 +72,7 @@ void * func_088E3B70(void *);
 void func_088E418C(void *);
 void * func_088FB184(void *);
 void * func_0893A6CC(void *);
-int func_08988594(int, int, int, int);
+int __vec_new(int, int, int, int);
 void * func_0899FCCC(void *);
 extern M2C_UNK D_08A2C498;
 
@@ -97,12 +97,12 @@ void *func_08808844(void *arg0) {
     func_08808670(((void *)((s8 *)arg0 + 0x9E8)));
     M2C_FIELD(arg0, s32 *, 0xA9C) = 1;
     M2C_FIELD(arg0, s32 *, 0xAA0) = -1;
-    func_08988594((s32) (((void *)((s8 *)arg0 + 0xAE0))), 4, 0x420, (s32) func_088E3B70);
+    __vec_new((s32) (((void *)((s8 *)arg0 + 0xAE0))), 4, 0x420, (s32) func_088E3B70);
     M2C_FIELD(arg0, s32 *, 0x1B8C) = 0;
     M2C_FIELD(arg0, s32 *, 0x1B94) = 0;
     M2C_FIELD(arg0, s8 *, 0x1B98) = 0;
     M2C_FIELD(arg0, s32 *, 0x1BC0) = 0;
-    func_08988594((s32) (((void *)((s8 *)arg0 + 0x1BE4))), 8, 4, (s32) func_0899FCCC);
+    __vec_new((s32) (((void *)((s8 *)arg0 + 0x1BE4))), 8, 4, (s32) func_0899FCCC);
     func_088E418C(((void *)((s8 *)arg0 + 0x910)));
     M2C_FIELD(arg0, void **, 0x910) = arg0;
     func_088E418C(((void *)((s8 *)arg0 + 0x91C)));

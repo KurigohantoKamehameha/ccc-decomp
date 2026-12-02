@@ -3,8 +3,8 @@ extern "C" char D_08A2C738[1];
 extern "C" void func_0880559C(void *, int);
 extern "C" void Layout_Delete(void *, int);
 extern "C" void func_0890F004(void *, int);
-extern "C" void func_08988760(void *, int, int, void *, int, int);
+extern "C" void __vec_delete(void *, int, int, void *, int, int);
 extern "C" void func_089A1164(void *, int);
 extern "C" void func_088B94F8(void);
 extern "C" void Mem_Free(void *);
-extern "C" void func_08886654(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2C738; func_0880559C(((char *)t + 0x208), 2); func_089A1164(((char *)t + 0x1F0), 2); func_08988760(((char *)t + 0xB0), 4, 0x50, func_088B94F8, 0, 0); Layout_Delete(((char *)t + 0x50), 2); func_0890F004(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void func_08886654(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2C738; func_0880559C(((char *)t + 0x208), 2); func_089A1164(((char *)t + 0x1F0), 2); __vec_delete(((char *)t + 0xB0), 4, 0x50, func_088B94F8, 0, 0); Layout_Delete(((char *)t + 0x50), 2); func_0890F004(t, 0); if (f & 1) Mem_Free(t); } }

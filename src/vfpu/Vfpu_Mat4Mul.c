@@ -1,4 +1,4 @@
-void* func_08998BFC(void* a0, void* a1, void* a2){
+void* Vfpu_Mat4Mul(void* a0, void* a1, void* a2){
  __asm__ volatile(
   ".set push\n.set noreorder\n"
   "lv.q       C100, 0x0($5)\n"

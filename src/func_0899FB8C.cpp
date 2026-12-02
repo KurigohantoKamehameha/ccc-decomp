@@ -15,13 +15,13 @@ struct V4
   float z;
   float w;
 };
-extern void func_089987BC(struct V4 *, int);
+extern void Vfpu_Vec3Add(struct V4 *, int);
 extern void func_0899FB8C(int a, struct V3 *o)
 {
   struct V4 t;
   struct V3 *new_var;
   struct V4 *new_var2;
-  func_089987BC(&t, a);
+  Vfpu_Vec3Add(&t, a);
   new_var2 = &t;
   new_var = o;
   new_var->x = t.x;
