@@ -19,7 +19,7 @@ void func_08807764(void *);
 int func_0881AF08(void *);
 M2C_UNK func_0881ADB8(void *, M2C_UNK);
 M2C_UNK Script_Update(void *, M2C_UNK);
-void func_0881AF84(void *arg0)
+void Actor_UpdateScript(void *arg0)
 {
   s32 temp_v0;
   int new_var;

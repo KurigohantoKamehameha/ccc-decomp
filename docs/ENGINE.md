@@ -107,3 +107,13 @@ first Fate/Extra, so the game can read that game's save (carry-over bonuses) *(p
 
 `Pad_Init` sets the controller sampling mode, `Pad_Update` reads the buttons once per frame, keeps the
 previous state for edge detection and converts the analog stick with a dead zone of 0x30.
+
+## Actors
+
+Characters on the field and in events are actors kept by `g_ActorMgr` in four lists (list heads at
++0x910, 0x1C10 bytes per list; `Actor_FindByKind` walks them). Each frame the script's proc opcodes
+(group 0x18) run the steps over all actors: `Proc_UpdateInput`, `Proc_UpdateAnimations`,
+`Proc_UpdatePositions`, `Proc_UpdateCollisions`, `Proc_Render3D`. An actor carries its own script
+context at +0x100 (its action script, `chrAct.dat` in battle), run by `Actor_UpdateScript`; flag 0x4000
+at +0x40 skips an actor. `Actor_FindByName` maps the script names `player`, `master`, `servant` and the
+`t`-prefixed variants to actors.
