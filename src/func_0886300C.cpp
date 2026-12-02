@@ -1,0 +1,5 @@
+/* 0x0886300C — matches SNC 1.2.7503.0 -O2 CPP. */
+struct S1;
+struct S1 { int f0; char pad4[0x4]; int f8; int fC; char pad10[0x10]; int f20; char pad24[0x10]; int f34; char pad38[0x10]; int f48; char pad4C[0x10]; int f5C; char pad60[0x10]; int f70; char pad74[0x10]; int f84; };
+extern "C" int func_088637A4(int, void*, void*, int, int);
+extern "C" int func_0886300C(S1* p0){ int r0 = func_088637A4(p0->f0, ((char*)p0 + 16), ((char*)p0 + 24), p0->f8, 0xC); p0->fC = r0; int r1 = func_088637A4(p0->f0, ((char*)p0 + 36), ((char*)p0 + 44), p0->f8, 0xD); p0->f20 = r1; int r2 = func_088637A4(p0->f0, ((char*)p0 + 56), ((char*)p0 + 64), p0->f8, 0xE); p0->f34 = r2; int r3 = func_088637A4(p0->f0, ((char*)p0 + 76), ((char*)p0 + 84), p0->f8, 0xF); p0->f48 = r3; int r4 = func_088637A4(p0->f0, ((char*)p0 + 96), ((char*)p0 + 104), p0->f8, 0x10); p0->f5C = r4; int r5 = func_088637A4(p0->f0, ((char*)p0 + 116), ((char*)p0 + 124), p0->f8, 0x11); p0->f70 = r5; int r6 = func_088637A4(p0->f0, ((char*)p0 + 136), ((char*)p0 + 144), p0->f8, 0x22); p0->f84 = r6; return r6; }
