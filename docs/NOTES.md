@@ -589,3 +589,29 @@
     the "argument registers loaded in the wrong order" misses.
   The C++ mutation search (/opt/game/exp/mutperm.py: operand swaps, sign flips, cast flips,
   statement/declaration reordering, the rules above) scores mutants with the exact matcher.
+
+## Session 34 — families, offset twins, converter fixes
+
+- **Families first.** `tools/twins/families.py` ranks unmatched opcode-identical families by total size
+  (idea from lbp-psp-decomp's lbpfamilies.py, CC0). Matching the head by hand and running the twins pass
+  gave whole families at once: list-walk flag setters (088DC08C, 5), flag set/clear through a base-class
+  pointer (0896B4B8, 5), two-check predicates (0895B354, 5), slot-array state checks (088BB550, 4),
+  string-table lookups (08824EB0, 4).
+- **Twins that differ in layout.** `twins_imm.py` now substitutes load/store offsets too (they were
+  dropped with the register), and `padfix.py` grows/shrinks struct padding by the offset difference (with
+  and without compensating the next pad) and swaps literals one occurrence at a time. 15 more twins.
+  `tools/twins/run_all.sh` runs all of it.
+- **Base-class pointer null check:** `struct D : X, B {}` with `X` 0x160 bytes; `B *b = d; if (b) ...`
+  gives the `beqz a0; addiu a0,a0,0x160; beqz a0` pair (the second test is the compiler's own).
+- **bool result truncated at a join** (`andi s0,s0,0xFF` reached from both paths), -Xc=cp:
+  `u8 r = (cond1 || cond2) ? 1 : 0;`.
+- **Global reached through a pointer**: `char **t = &D; ... *t` reproduces `lui` before the index math
+  when the plain global load is scheduled too early (08824EB0).
+- **Converter (gh2c):** Ghidra's array-pointer casts `(undefined1 (*) [12])` made the call scanner declare
+  `int undefined1();`, which broke every draft using that type (about 160 drafts); casts now become
+  `(void *)`, partial-field accesses `x._3_1_` become byte loads, globals used as `*G` or `G[i]` are
+  declared as pointers.
+- **Performance trap:** a loop-guard regex with nested quantifiers (`(?:[^{};]*;\s*)*`) backtracked
+  exponentially on long functions and stalled a whole Ghidra pass; keep repeated groups unambiguous.
+- Permuter yield by starting distance (bundles 1-2): 1-10 instructions off 20-60% exact, 11-20 off 12%,
+  21+ off 8%. Every exact result is re-verified (the permuter ignores relocations).
