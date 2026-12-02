@@ -68,7 +68,7 @@ M2C_UNK func_088E46E4(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
 M2C_UNK TexBank_Free(s32);
 M2C_UNK File_Free(s32);
-M2C_UNK func_08911DD8(s32, M2C_UNK);
+M2C_UNK Sound_FreeBank(s32, M2C_UNK);
 M2C_UNK func_089564D0(u8);
 M2C_UNK func_0895668C(s32);
 extern s32 g_Sound;
@@ -99,7 +99,7 @@ void func_088D4A54(void *arg0) {
         var_s1 -= 1;
         var_s0 = (void *)((s8 *)var_s0 - 4);
     } while (var_s1 >= 0);
-    func_08911DD8(g_Sound, 0xB);
+    Sound_FreeBank(g_Sound, 0xB);
 }
 
 #ifdef __cplusplus

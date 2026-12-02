@@ -67,7 +67,7 @@ M2C_UNK func_088E46E4(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
 M2C_UNK TexBank_Free(M2C_UNK);
 M2C_UNK File_Free(s32);
-M2C_UNK func_08911DD8(s32, M2C_UNK);
+M2C_UNK Sound_FreeBank(s32, M2C_UNK);
 M2C_UNK func_089A4594(void *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK D_089BC790;
 extern s32 g_Sound;
@@ -76,7 +76,7 @@ void func_088CA420(void *arg0) {
     Layout_Release(((void *)((s8 *)arg0 + 0xB0)));
     Layout_Release(((void *)((s8 *)arg0 + 0x50)));
     File_Free(M2C_FIELD(arg0, s32 *, 0x300));
-    func_08911DD8(g_Sound, 0xA);
+    Sound_FreeBank(g_Sound, 0xA);
     TexBank_Free(0x26C);
     func_088E5754(0x42E);
     func_088E46E4(0x42F);

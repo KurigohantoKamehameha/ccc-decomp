@@ -64,14 +64,14 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 s32 strcmp(s32, s32);
-extern s32 D_089BFF2C;
+extern s32 g_SoundBankFiles;
 
 s32 func_088D9AC4(s32 arg0) {
     s32 *var_s1;
     s32 var_s2;
 
     var_s2 = 0;
-    var_s1 = &D_089BFF2C;
+    var_s1 = &g_SoundBankFiles;
 loop_1:
     if (strcmp(*var_s1, arg0) != 0) {
         var_s2 += 1;

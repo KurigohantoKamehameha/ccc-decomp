@@ -28,7 +28,7 @@ extern int g_Sound;
 int func_088E45B0();
 int func_088E5674();
 int TexBank_Load();
-int func_08911D38();
+int Sound_LoadBank();
 int func_089A3694();
 
 extern int D_08B65580[2];
@@ -47,7 +47,7 @@ void SgDir_LoadAssets(int param_1)
       func_089A3694(param_1 + 0x1f0,&D_089B9F38,0);
     }
     else {
-      func_08911D38(g_Sound,0xd);
+      Sound_LoadBank(g_Sound,0xd);
       func_089A3694(param_1 + 0x1f0,&D_089B9F18,0);
     }
   }
