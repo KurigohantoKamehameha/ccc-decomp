@@ -19,8 +19,8 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 extern char D_089BB8D4[1];
-int func_0898C56C();
-int func_0898D2BC();
+int sprintf();
+int memset();
 
 undefined4 func_088BC654(int param_1)
 
@@ -31,7 +31,7 @@ undefined4 func_088BC654(int param_1)
     return 0;
   }
   uVar1 = *(undefined4 *)(param_1 + 0x44);
-  func_0898D2BC(0x8a2e2a0,0,0x100);
-  func_0898C56C(0x8a2e2a0,D_089BB8D4,uVar1);
+  memset(0x8a2e2a0,0,0x100);
+  sprintf(0x8a2e2a0,D_089BB8D4,uVar1);
   { int ret_v = 0x8a2e2a0; return ret_v; }
 }

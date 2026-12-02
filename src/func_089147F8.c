@@ -18,7 +18,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define ZEXT48(x) ((unsigned long long)(unsigned)(x))
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
-int func_0898D2BC();
+int memset();
 int memcpy();
 int strlen();
 
@@ -27,7 +27,7 @@ void * func_089147F8(void *param_1,char *param_2,unsigned char param_3)
 {
   size_t sVar1;
 
-  func_0898D2BC(param_1,0,0x10);
+  memset(param_1,0,0x10);
   if (param_2 != (char *)0x0) {
     sVar1 = strlen(param_2);
     if ((int)sVar1 > 0xc) {

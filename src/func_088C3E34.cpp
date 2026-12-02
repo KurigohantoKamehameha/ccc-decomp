@@ -66,7 +66,7 @@ void * Layout_Init(void *);
 void * func_0890EF1C(void *, int);
 void func_0890F160(void *, int);
 M2C_UNK func_0890F250(s32, void *);
-M2C_UNK func_0898D2BC(void *, M2C_UNK, M2C_UNK);
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern s32 D_08A29A48;
 extern M2C_UNK D_08A2CCE0;
 
@@ -76,7 +76,7 @@ void *func_088C3E34(void *arg0, s32 arg1) {
     Layout_Init(((void *)((s8 *)arg0 + 0x50)));
     M2C_FIELD(arg0, s32 *, 0xB0) = 0;
     M2C_FIELD(arg0, s32 *, 0xB4) = arg1;
-    func_0898D2BC(((void *)((s8 *)arg0 + 0xB8)), 0, 0x40);
+    memset(((void *)((s8 *)arg0 + 0xB8)), 0, 0x40);
     func_0890F250(D_08A29A48, arg0);
     func_0890F160(arg0, 7);
     return arg0;

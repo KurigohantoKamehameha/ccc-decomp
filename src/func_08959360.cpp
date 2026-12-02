@@ -1,6 +1,6 @@
-extern "C" void func_0898D2BC(void *, int, int);
-extern "C" int func_0898C56C(char *, const char *, ...);
+extern "C" void memset(void *, int, int);
+extern "C" int sprintf(char *, const char *, ...);
 extern "C" void func_0890E15C(char *);
 extern "C" void Pak_Release(char *);
 extern "C" char D_08A1FBF0[1]; extern "C" char D_08B6CA30[1];
-extern "C" void func_08959360(void){ char buf[0x100]; func_0898D2BC(buf, 0, 0xFF); func_0898C56C(buf, D_08A1FBF0, D_08B6CA30); func_0890E15C(buf); Pak_Release(buf); }
+extern "C" void func_08959360(void){ char buf[0x100]; memset(buf, 0, 0xFF); sprintf(buf, D_08A1FBF0, D_08B6CA30); func_0890E15C(buf); Pak_Release(buf); }

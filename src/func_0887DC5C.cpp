@@ -64,7 +64,7 @@ extern "C" {
 #endif
 void func_08805734(int, int);
 int func_088057A0(int);
-M2C_UNK func_0898D2BC(s8 *, M2C_UNK, M2C_UNK);
+M2C_UNK memset(s8 *, M2C_UNK, M2C_UNK);
 
 void func_0887DC5C(u8 *arg0) {
     s32 var_a0;
@@ -85,7 +85,7 @@ void func_0887DC5C(u8 *arg0) {
         func_08805734(M2C_FIELD(arg0, s32 *, 0x48), 1);
     }
     M2C_FIELD(arg0, s32 *, 0x48) = -1;
-    func_0898D2BC(((s8 *)((s8 *)arg0 + 0x90)), -1, 0x180);
+    memset(((s8 *)((s8 *)arg0 + 0x90)), -1, 0x180);
     M2C_FIELD(arg0, s32 *, 0x210) = 0;
     var_a0 = 0;
     var_a1 = arg0;

@@ -16,7 +16,7 @@ typedef int code();
 typedef unsigned int size_t;
 typedef unsigned short word;
 typedef unsigned int dword;
-int func_0898D2BC();
+int memset();
 int func_08998B70();
 int memcpy();
 undefined4 *func_0893A6CC(undefined4 *param_1)
@@ -43,6 +43,6 @@ undefined4 *func_0893A6CC(undefined4 *param_1)
   func_08998B70(auStack_50);
   memcpy(new_var, auStack_50, 0x40);
   param_1[0x34] = 0;
-  func_0898D2BC(((0, param_1)) + 0x14, 0, 0x28);
+  memset(((0, param_1)) + 0x14, 0, 0x28);
   return param_1;
 }

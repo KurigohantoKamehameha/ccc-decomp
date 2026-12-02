@@ -22,8 +22,8 @@ extern char D_08A1FFE4[1];
 int func_088FB5A0();
 int func_0890ACB8();
 int func_0890AD38();
-int func_0898C56C();
-int func_0898D2BC();
+int sprintf();
+int memset();
 
 void func_0895FFE4(undefined4 *param_1,int param_2,undefined4 param_3)
 
@@ -34,8 +34,8 @@ void func_0895FFE4(undefined4 *param_1,int param_2,undefined4 param_3)
 
   puVar2 = (uint *)(param_1[2] + param_2 * 0x6c0);
   if ((puVar2 != (uint *)0x0) && ((*puVar2 & 1) != 0)) {
-    func_0898D2BC(auStack_110,0,0xff);
-    func_0898C56C(auStack_110,D_08A1FFE4,*param_1,param_3);
+    memset(auStack_110,0,0xff);
+    sprintf(auStack_110,D_08A1FFE4,*param_1,param_3);
     puVar1 = puVar2 + 0x90;
     func_0890ACB8(puVar1);
     func_0890AD38(puVar1,auStack_110);

@@ -18,7 +18,7 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 int func_088B8A24(...);
-int func_0898C678(...);
+int abs(...);
 
 void func_088B7ECC(int param_1,int param_2,int param_3)
 
@@ -28,7 +28,7 @@ void func_088B7ECC(int param_1,int param_2,int param_3)
 
   iVar1 = func_088B8A24(param_1,param_2);
   if (iVar1 != 0) {
-    uVar2 = func_0898C678(param_3);
+    uVar2 = abs(param_3);
     uVar2 = uVar2 & 0xff;
     if (*(int *)(iVar1 + 0x28) < 0) {
       uVar2 = -uVar2;

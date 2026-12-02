@@ -556,3 +556,7 @@ SkillData_Get22 = 0x08824CDC; // type:func
 SkillData_Get24 = 0x08824D38; // type:func
 SkillData_Get26 = 0x08824D94; // type:func
 SkillData_Get28 = 0x08824DF0; // type:func
+sprintf = 0x0898C56C; // type:func
+memset = 0x0898D2BC; // type:func
+abs = 0x0898C678; // type:func
+strstr = 0x0898D68C; // type:func

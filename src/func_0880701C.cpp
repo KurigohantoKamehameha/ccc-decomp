@@ -18,13 +18,13 @@ typedef s64 M2C_UNK64;
 void func_088057F4(int, int);
 int func_08806764(int);
 void func_08806FC0(void);
-M2C_UNK func_0898D2BC(M2C_UNK *, M2C_UNK, M2C_UNK *);
+M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK *);
 extern M2C_UNK D_08AF5E18;
 extern M2C_UNK D_67410;
 void func_0880701C(void)
 {
   s32 new_var;
-  func_0898D2BC(&D_08AF5E18, 0, &D_67410);
+  memset(&D_08AF5E18, 0, &D_67410);
   func_08806FC0();
   *((s32 *) (((s8 *) (&D_08AF5E18)) + 0x7C)) = 1;
   *((s32 *) (((s8 *) (&D_08AF5E18)) + 0x6C)) = -1;

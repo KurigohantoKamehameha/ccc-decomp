@@ -22,7 +22,7 @@ extern char D_089AFD54[1];
 extern int D_08A28350;
 int File_Load();
 int File_Free();
-int func_0898D2BC();
+int memset();
 int strcpy();
 
 void func_08820B3C(void)
@@ -33,7 +33,7 @@ void func_08820B3C(void)
   int *piVar3;
 
   D_08A28350 = 0;
-  func_0898D2BC(0x8b64458,0,0x500);
+  memset(0x8b64458,0,0x500);
   piVar1 = (int *)File_Load(D_089AFD54,0,0,0xffffffff,0,0);
   if (piVar1 != (int *)0x0) {
     piVar3 = piVar1;
