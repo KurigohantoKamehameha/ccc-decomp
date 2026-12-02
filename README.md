@@ -137,7 +137,7 @@ candidates for gccmatch.
 - `tools/m2c/`, `tools/ghidra/`, `tools/permuter/`, `tools/twins/` — see above
 - `tools/gcc33/`, `tools/newlib/` — library compilers and fingerprinting
 - `docs/ENGINE.md` — how the game is put together; `docs/MODULES.md` — which address range is which
-  subsystem; `docs/NOTES.md` — findings, session by session
+  subsystem; `docs/PLATFORM.md` — what a native port has to replace; `docs/NOTES.md` — findings, session by session
 
 ## Credits
 
