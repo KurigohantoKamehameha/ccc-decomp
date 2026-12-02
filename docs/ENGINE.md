@@ -54,8 +54,15 @@ position and value setters) hundreds of times. `Layout_PlayMotion` starts one of
 `Font_Init` loads two glyph textures (`font.txb` in slot 0x20, `ruby.txb` in 0x21) and three glyph
 maps: two 16x16 fonts from `kanzi.bin` and a 9x9 ruby (furigana) font from `ruby.bin`. All text goes
 through `Text_Parse`, the markup parser shared by `Text_Draw`, `Text_DrawFormatted` and
-`Text_Measure`; it expands the player's name placeholders and item references. Dialogue boxes,
-the backlog and choices are built on these (the English patch changes their widths and spacing).
+`Text_Measure`; it expands the player's name placeholders and item references. Dialogue boxes
+(`DialogBox_DrawText`), the backlog (`Backlog_Draw`), choices (`Choice_Draw`) and pop-up dialogs are
+built on these (the English patch changes their widths and spacing).
+
+The markup uses `#` codes (as the translation tools document them): `#C` + eight digits sets a
+colour and `#CDEF` restores the default, `#RUBS`...`#RUBE` wraps ruby text and `#ROFS` offsets it,
+`#FAMILY`, `#GIVEN` and `#NICK` insert the player's names, `#SVT` the servant's (optionally with
+`[a][b][c]` variants), `#[a][b]#` picks a gendered variant, `#VALnnn` and `#TVALnn` insert values,
+`#TITMnnnn` an item name, `#SPnn` special glyphs and `#Tn` a text speed or pause *(probable)*.
 
 ## Sound
 
