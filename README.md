@@ -136,7 +136,8 @@ candidates for gccmatch.
   several paths are fixed to the workspace they ran in, `/opt/game` and `/opt/ghidra_out2`)
 - `tools/m2c/`, `tools/ghidra/`, `tools/permuter/`, `tools/twins/` — see above
 - `tools/gcc33/`, `tools/newlib/` — library compilers and fingerprinting
-- `docs/NOTES.md` — findings, session by session
+- `docs/ENGINE.md` — how the game is put together; `docs/MODULES.md` — which address range is which
+  subsystem; `docs/NOTES.md` — findings, session by session
 
 ## Credits
 
