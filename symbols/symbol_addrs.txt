@@ -568,3 +568,7 @@ Vfpu_Mat4Mul = 0x08998BFC; // type:func
 Vfpu_Vec3Normalize = 0x089989B8; // type:func
 __vec_new = 0x08988594; // type:func
 __vec_delete = 0x08988760; // type:func
+Script_ReadOperand = 0x0893A568; // type:func
+Script_ReadOpOperand = 0x0893A3A4; // type:func
+Script_ReadOpOperands2 = 0x0893A440; // type:func
+Script_MemRef = 0x0893A31C; // type:func
