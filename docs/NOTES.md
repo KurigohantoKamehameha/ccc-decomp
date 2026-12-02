@@ -535,3 +535,19 @@
 - Still unexplained: functions that keep an argument on the stack across a call instead of in
   $s0 (_free_r, 0x088981A8, 0x08956E78, 0x088FB4B8, 0x08910808, 0x08890BCC, 0x088074F0). Not an
   SNC -X option (all 105 swept at 0-3), not -g, not inline new/delete as tried so far.
+- Session 32: idiom generators. Deleting destructors (`if (t) { vtable store; member dtors
+  with flag 2; base dtor; if (f & 1) delete }`) and singleton creators/teardowns are emitted
+  straight from their instruction pattern (30 + 10 matches). Virtual calls through the
+  {short d; short i; fn} entries at vptr +0x44 match as real C++ virtuals: the class that
+  declares them starts with 0x44 bytes of data, so EDG puts the vptr there; the first entry
+  (+8) is the deleting destructor, so `delete D` on such a class calls it with 3.
+  Stack-spill recipe (part of the open session-17 pattern): the debug-pool `new` family
+  (func_0896C250 and twins) matches once the null result is held in a 4-byte class built from
+  a pointer variable (`A *z = 0; R r(z); ... A *res = r.p; if (m) res = new (m) A;`); SNC keeps
+  such an object on the stack and reloads it. The pool-delete and destructor spills
+  (func_088FB4B8, func_08956E78, func_08890BCC, func_08910808, func_088981A8) are still open
+  (closest: `if (p) { R r(p); ... }`, 2 instructions off). -Xc+=exceptions is accepted but
+  changes nothing here.
+  Permuter on a Linux PC: tools/permuter/permbundle.py builds jobs from the saved best drafts
+  (325 SNC jobs at 30 or fewer differing instructions); tools/permuter/linux/ has setup,
+  compile (per-job mode from flags.txt), run_all and collect scripts.
