@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *func_08804688(s16, s16);
+void *Equip_Find(s16, s16);
 s32 func_08826A4C();
 
 void func_08825050(void *arg0, s32 *arg1, s32 *arg2) {
@@ -80,14 +80,14 @@ void func_08825050(void *arg0, s32 *arg1, s32 *arg2) {
         if (temp_a0 != -1) {
             temp_a1 = M2C_FIELD(temp_s2, s16 *, 0xC);
             if (temp_a1 != -1) {
-                *arg1 = M2C_FIELD(func_08804688(temp_a0, temp_a1), s32 *, 0x48);
+                *arg1 = M2C_FIELD(Equip_Find(temp_a0, temp_a1), s32 *, 0x48);
             }
         }
         temp_a0_2 = M2C_FIELD(temp_s2, s16 *, 0xE);
         if (temp_a0_2 != -1) {
             temp_s2_2 = M2C_FIELD(temp_s2, s16 *, 0x10);
             if (temp_s2_2 != -1) {
-                *arg2 = M2C_FIELD(func_08804688(temp_a0_2, temp_s2_2), s32 *, 0x48);
+                *arg2 = M2C_FIELD(Equip_Find(temp_a0_2, temp_s2_2), s32 *, 0x48);
             }
         }
     }
