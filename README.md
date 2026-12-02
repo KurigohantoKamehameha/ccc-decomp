@@ -138,12 +138,6 @@ candidates for gccmatch.
 - `tools/gcc33/`, `tools/newlib/` — library compilers and fingerprinting
 - `docs/NOTES.md` — findings, session by session
 
-## Style
-
-Sources and tools carry no comments: what a function does is said by its names and types, and what built it
-is in `symbols/matches.tsv`. `tools/gccmatch.py` strips comments from every match it writes, and
-`tools/strip_comments.py` does the same for any file passed to it.
-
 ## Credits
 
 [splat](https://github.com/ethteck/splat), [rabbitizer](https://github.com/Decompollaborate/rabbitizer),
