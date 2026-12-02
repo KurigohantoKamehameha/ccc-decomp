@@ -18,15 +18,15 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define ZEXT48(x) ((unsigned long long)(unsigned)(x))
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
-extern int D_08A28360;
-extern int D_08A28364;
-extern int D_08A28368;
-extern int D_08A2836C;
-extern int D_08A28370;
-extern int D_08A28374;
-extern int D_08A28378;
-extern int D_08A2837C;
-extern int D_08A28380;
+extern int g_ServantParamTbl;
+extern int g_ServantAtkTbl;
+extern int g_MasterParamTbl;
+extern int g_EnemyParamTbl;
+extern int g_AtkDataTbl;
+extern int g_EnemyAtkTbl;
+extern int g_MySvtSkillTbl;
+extern int g_SkillDataTbl;
+extern int g_ChaDataText;
 extern int D_08A28384;
 extern int D_08A28388;
 undefined4 func_0890C958(int param_1);
@@ -36,14 +36,14 @@ void func_08823BC0(void)
 {
   D_08A28388 = 0;
   func_0890C958(D_08A28384);
-  func_0890C958(D_08A28360);
-  func_0890C958(D_08A28368);
-  func_0890C958(D_08A2836C);
-  func_0890C958(D_08A28370);
-  func_0890C958(D_08A28374);
-  func_0890C958(D_08A28378);
-  func_0890C958(D_08A28364);
-  func_0890C958(D_08A2837C);
-  func_0890C958(D_08A28380);
+  func_0890C958(g_ServantParamTbl);
+  func_0890C958(g_MasterParamTbl);
+  func_0890C958(g_EnemyParamTbl);
+  func_0890C958(g_AtkDataTbl);
+  func_0890C958(g_EnemyAtkTbl);
+  func_0890C958(g_MySvtSkillTbl);
+  func_0890C958(g_ServantAtkTbl);
+  func_0890C958(g_SkillDataTbl);
+  func_0890C958(g_ChaDataText);
   return;
 }
