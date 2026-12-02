@@ -31,7 +31,7 @@ int func_0890F004();
 int __vec_delete();
 int func_089A0E98();
 
-void func_0887C98C(int param_1,uint param_2)
+void InfoMatrix_Dispose(int param_1,uint param_2)
 
 {
   if (param_1 != 0) {
