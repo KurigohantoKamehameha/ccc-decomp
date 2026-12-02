@@ -94,6 +94,18 @@ Compiler behaviour learned along the way (what produces `ori` vs `move` for zero
 signedness, loop-guard forms, the stack-spill wrapper, dead `b .` tails after `delete`...) is written down
 in `docs/NOTES.md`.
 
+## Naming
+
+Functions and data are named in `symbols/symbol_addrs.txt`. `tools/rename.py LIST` (lines of `ADDRESS
+NAME`) renames a symbol everywhere at once: the symbol file, every source that uses it, and the source
+file named after it; `tools/split.sh` regenerates the assembly and `tools/verify_changed.py` re-checks
+every source that changed. Names come from evidence: the data paths a function loads, the script
+opcodes that call it (cross-checked with the English translation's script decoder), the patch points of
+the translation, and reading the code. `docs/ENGINE.md` describes what the names add up to.
+
+Avoid "alloc" in names: SNC gives any function whose name contains it allocator semantics, which
+changes its callers' code.
+
 ## Running the permuter (Linux, or WSL on Windows)
 
 ```
