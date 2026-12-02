@@ -62,15 +62,15 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_088B87F0(void *, int);
+void Layout_ClearFlags(void *, int);
 extern s32 D_08A29340;
 extern s32 D_08A29344;
 
 void func_088B7FF8(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
-    func_088B87F0(arg0, D_08A29344);
-    func_088B87F0(arg0, D_08A29340);
+    Layout_ClearFlags(arg0, D_08A29344);
+    Layout_ClearFlags(arg0, D_08A29340);
 }
 
 #ifdef __cplusplus

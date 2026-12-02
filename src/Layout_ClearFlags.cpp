@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 void func_088E4BB8(void *, int);
 extern s32 D_08A2933C;
-void func_088B87F0(void *arg0, s32 arg1)
+void Layout_ClearFlags(void *arg0, s32 arg1)
 {
   long new_var2;
   void *new_var;

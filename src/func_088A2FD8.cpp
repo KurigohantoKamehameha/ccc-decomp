@@ -63,7 +63,7 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 M2C_UNK Layout_PlayMotion(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK func_088B87F0(s32, s32);
+M2C_UNK Layout_ClearFlags(s32, s32);
 extern s32 D_089BB8A4;
 extern s32 D_08A29338;
 
@@ -73,7 +73,7 @@ void func_088A2FD8(s32 arg0) {
     void *var_a1;
 
     temp_s1 = arg0 + 0x50;
-    func_088B87F0(temp_s1, D_08A29338);
+    Layout_ClearFlags(temp_s1, D_08A29338);
     Layout_PlayMotion(temp_s1, 0xC, 1, 0);
     var_a2 = 0;
     var_a1 = arg0 + 0xB0;

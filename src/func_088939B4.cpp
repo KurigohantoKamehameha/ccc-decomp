@@ -63,14 +63,14 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 M2C_UNK Layout_PlayMotion(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK func_088B87F0(s32, s32);
+M2C_UNK Layout_ClearFlags(s32, s32);
 extern s32 D_08A29338;
 
 void func_088939B4(void *arg0) {
     s32 temp_s1;
 
     temp_s1 = ((void *)((s8 *)arg0 + 0x50));
-    func_088B87F0(temp_s1, D_08A29338);
+    Layout_ClearFlags(temp_s1, D_08A29338);
     Layout_PlayMotion(temp_s1, 0x12, 1, 0);
     M2C_FIELD(arg0, s8 *, 0xC4) = 1;
 }

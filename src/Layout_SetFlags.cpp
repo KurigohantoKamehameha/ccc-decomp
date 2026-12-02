@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 void func_088E4B74(void *, int);
 extern s32 D_08A2933C;
-void func_088B87AC(void *arg0, unsigned long arg1)
+void Layout_SetFlags(void *arg0, unsigned long arg1)
 {
   *((s32 *) (((s8 *) arg0) + 4)) = (s32) ((*((s32 *) (((s8 *) arg0) + 4))) | arg1);
   if (arg1 & D_08A2933C)
