@@ -134,7 +134,6 @@ candidates for gccmatch.
   several paths are fixed to the workspace they ran in, `/opt/game` and `/opt/ghidra_out2`)
 - `tools/m2c/`, `tools/ghidra/`, `tools/permuter/`, `tools/twins/` — see above
 - `tools/gcc33/`, `tools/newlib/` — library compilers and fingerprinting
-- `work/` — generated candidate batches from earlier sessions (scratch, kept for reference)
 - `docs/NOTES.md` — findings, session by session
 
 ## Credits
@@ -144,3 +143,13 @@ candidates for gccmatch.
 [wibo](https://github.com/decompals/wibo), [Ghidra](https://github.com/NationalSecurityAgency/ghidra) and
 [ghidra-allegrex](https://github.com/kotcrab/ghidra-allegrex). [pspsdk](https://github.com/pspdev/pspsdk)'s
 libgu was used as a reference only.
+
+## License
+
+The code and tools in this repository are licensed under the GNU General Public License v3.0 or later
+(see `LICENSE`). This covers the work done here only: Fate/Extra CCC and its data belong to their
+copyright holders, and nothing here grants any right to the game.
+
+Third-party code: `src/libgcc/` is reconstructed from GCC's `fp-bit.c` (GPL with the GCC runtime library
+exception); `src/libc/` reconstructs newlib functions (newlib's BSD-style licenses); pspsdk's libgu (BSD)
+was used as a reference for `src/gu/`.
