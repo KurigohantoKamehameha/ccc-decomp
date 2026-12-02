@@ -68,7 +68,7 @@ M2C_UNK func_0888CF28();
 M2C_UNK func_088A2A14();
 M2C_UNK func_088E46E4(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
-M2C_UNK func_088F06EC(M2C_UNK);
+M2C_UNK TexBank_Free(M2C_UNK);
 extern M2C_UNK D_08B65000;
 
 void func_08889C18(void) {
@@ -84,9 +84,9 @@ void func_08889C18(void) {
     func_088E46E4(0x40A);
     func_088E46E4(0x41D);
     func_088E46E4(0x41C);
-    func_088F06EC(0x137);
-    func_088F06EC(0x134);
-    func_088F06EC(0x12C);
+    TexBank_Free(0x137);
+    TexBank_Free(0x134);
+    TexBank_Free(0x12C);
 }
 
 #ifdef __cplusplus

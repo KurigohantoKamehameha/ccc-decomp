@@ -2,8 +2,8 @@ extern "C" int g_Sound;
 extern "C" char D_089BBBE8[];
 extern "C" int Layout_Release(int);
 extern "C" int func_08911DD8(int, int);
-extern "C" int func_088F06EC(int);
+extern "C" int TexBank_Free(int);
 extern "C" int func_088E5754(int);
 extern "C" int func_088E46E4(int);
 extern "C" int func_089A437C(int, void*, int);
-extern "C" int func_088C0258(int p0){ Layout_Release((p0 + 80)); func_08911DD8(g_Sound, 0x7); func_088F06EC(0x271); func_088E5754(0x43D); func_088E46E4(0x43D); int r5 = func_089A437C((p0 + 176), (&D_089BBBE8), 0); return r5; }
+extern "C" int func_088C0258(int p0){ Layout_Release((p0 + 80)); func_08911DD8(g_Sound, 0x7); TexBank_Free(0x271); func_088E5754(0x43D); func_088E46E4(0x43D); int r5 = func_089A437C((p0 + 176), (&D_089BBBE8), 0); return r5; }

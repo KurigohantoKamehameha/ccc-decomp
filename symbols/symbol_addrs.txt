@@ -572,3 +572,6 @@ Script_ReadOperand = 0x0893A568; // type:func
 Script_ReadOpOperand = 0x0893A3A4; // type:func
 Script_ReadOpOperands2 = 0x0893A440; // type:func
 Script_MemRef = 0x0893A31C; // type:func
+Pak_PendingCount = 0x0890DA38; // type:func
+TexBank_Free = 0x088F06EC; // type:func
+RenderTask_Clear = 0x0891BD20; // type:func

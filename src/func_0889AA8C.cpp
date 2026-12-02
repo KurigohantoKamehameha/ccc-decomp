@@ -4,7 +4,7 @@ extern "C" void Layout_Delete(void *, int);
 extern "C" void Layout_Release(void *);
 extern "C" void func_088E46E4(int);
 extern "C" void func_088E5754(int);
-extern "C" void func_088F06EC(int);
+extern "C" void TexBank_Free(int);
 extern "C" void func_0890F004(void *, int);
 extern "C" void Mem_Free(void *);
-extern "C" void func_0889AA8C(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2C9B8; Layout_Release(((char *)t + 0x50)); func_088F06EC(0x146); func_088E5754(0x446); func_088E46E4(0x447); Layout_Delete(((char *)t + 0x50), 2); func_0890F004(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void func_0889AA8C(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2C9B8; Layout_Release(((char *)t + 0x50)); TexBank_Free(0x146); func_088E5754(0x446); func_088E46E4(0x447); Layout_Delete(((char *)t + 0x50), 2); func_0890F004(t, 0); if (f & 1) Mem_Free(t); } }

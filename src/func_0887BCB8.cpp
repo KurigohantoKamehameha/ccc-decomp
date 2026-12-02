@@ -66,7 +66,7 @@ M2C_UNK IfModel_LoadAssets(void *);
 M2C_UNK func_0887BCB0(void *);
 M2C_UNK func_088E48E4(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_088E6D64(void *);
-s32 func_0890DA38(s32);
+s32 Pak_PendingCount(s32);
 
 void func_0887BCB8(void *arg0) {
     s32 temp_a0;
@@ -74,7 +74,7 @@ void func_0887BCB8(void *arg0) {
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x50);
     switch (temp_a0) {
     case 0:
-        if (func_0890DA38(temp_a0) == 0) {
+        if (Pak_PendingCount(temp_a0) == 0) {
             IfModel_LoadAssets(arg0);
             M2C_FIELD(arg0, s32 *, 0x50) = 0xA;
         case 10:
