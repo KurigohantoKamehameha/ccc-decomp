@@ -5,6 +5,8 @@ src/AreaRoute_ReleasePack.cpp	088BD868	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_RequestPack.cpp	088BD728	SNC 1.2.7503.0	-O2 CPP
 src/Atrac_AddData.cpp	089109A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Backlog_Clear.cpp	0895854C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/BattleHud_Init.c	088568B0	SNC 1.2.7503.0	-O2
+src/Battle_Exit.cpp	0884E774	SNC 1.2.7503.0	-O2 CPP
 src/Beginning_ReleasePack.cpp	088C814C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Beginning_RequestPack.cpp	088C7F24	SNC 1.2.7503.0	-O2 CPP
 src/BgField_Get.cpp	0895DFB8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -108,6 +110,7 @@ src/ScriptOp_12.cpp	0892104C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScriptOp_31.cpp	08925434	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_33.cpp	0892548C	SNC 1.2.7503.0	-O2 CPP
 src/Script_Arg.cpp	0893AD98	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Script_Init.c	0893A6CC	SNC 1.2.7503.0	-O2
 src/Script_PrepareSub.cpp	0893A894	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SgDir_LoadAssets.c	088A3950	SNC 1.2.7503.0	-O2
 src/Sg_IsActive.cpp	0889D4C0	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1253,7 +1256,6 @@ src/func_0884E60C.cpp	0884E60C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0884E6C0.cpp	0884E6C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0884E704.cpp	0884E704	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0884E748.cpp	0884E748	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0884E774.cpp	0884E774	SNC 1.2.7503.0	-O2 CPP
 src/func_0884EB4C.cpp	0884EB4C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0884EB68.cpp	0884EB68	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0884EBA8.cpp	0884EBA8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1281,7 +1283,6 @@ src/func_08856848.cpp	08856848	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08856860.cpp	08856860	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08856888.cpp	08856888	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088568A0.cpp	088568A0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088568B0.c	088568B0	SNC 1.2.7503.0	-O2
 src/func_08856E04.cpp	08856E04	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088575F0.cpp	088575F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08857634.cpp	08857634	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2883,7 +2884,6 @@ src/func_08925734.cpp	08925734	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893A310.cpp	0893A310	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893A604.cpp	0893A604	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893A60C.cpp	0893A60C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0893A6CC.c	0893A6CC	SNC 1.2.7503.0	-O2
 src/func_0893A76C.cpp	0893A76C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893A7B8.cpp	0893A7B8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893AD7C.cpp	0893AD7C	SNC 1.2.7503.0	-O2 -Xc=cp

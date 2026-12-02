@@ -78,7 +78,9 @@ Story, events and battles are driven by `.dat` bytecode (format decoded by ccc-t
 instruction starts with a word whose low byte selects one of 64 opcode groups in `g_ScriptOpGroups`
 and whose second byte selects the opcode inside the group's switch. A handler returns 0 to suspend
 the script until a later frame. Arguments above 0x7FFFFF00 are references into the script's variable
-block (`Script_Arg`). `Script_Update` runs a script and its sub-scripts each frame. Groups known from
+block (`Script_Arg`). `Script_Update` runs a script and its sub-scripts each frame. A context is 0xE0 bytes
+(`Script_Init`); `Script_LoadFile` loads a `.dat` and points the context at its main and exit
+entries (the first two words of the file). Groups known from
 ccc-tl's decoder: 00 control/timing, 01 flow (if/goto/call/return), 02 memory, 03 compare, 04
 variables, 11 sound and voice, 17 save flags, 18 update/render steps, 1F pak loading, 20 render
 tasks, 24 render animation, 26 motions, 28 external data, 29 motion controllers, 30 game (choices,
@@ -128,3 +130,12 @@ it. The `FieldObj_Toggle*` functions walk all lists and switch flag 0x20 on ever
 name and id (chocolate walls, the three shield levels, Rani's and Jinako's doors), then store the new
 state in a story flag: `Flag_SetObject(id, on)` uses flag 0x14B7 + id, `Flag_SetFloorObject` a range
 that depends on the current floor, so opened doors stay open after saving.
+
+## Battle
+
+`Battle_Enter` (found through the English patch's hook for entering battle mode) loads the battle
+camera script `battle/Script/camSp.dat` and the battle sequence script `battleSeq.dat` into a script
+context of the battle object (+0xE0) and runs it once, then creates the battle HUD (0xAF0 bytes,
+`BattleHud_Init`). `Battle_Exit` tears it down. The battle itself is therefore script-driven: each
+character's `chrAct.dat` runs in its actor's script context, and the HUD functions around
+0x08858000 show and hide the parts named `damage_pc`, `log_pc_bg`, `cmd_pc_00`, `hp_gage_pc`...
