@@ -20,7 +20,7 @@ extern char D_089B6420[1];
 extern int D_08A289B0;
 int Pak_Release();
 int func_0890E15C();
-int func_0898C56C();
+int sprintf();
 void func_0887B8D0(void)
 {
   undefined **ppuVar1;
@@ -32,7 +32,7 @@ void func_0887B8D0(void)
   ppuVar1 = &D_08A289B0;
   do
   {
-    func_0898C56C(auStack_110, new_var, *ppuVar1);
+    sprintf(auStack_110, new_var, *ppuVar1);
     func_0890E15C(auStack_110);
     Pak_Release(auStack_110);
     iVar2 = iVar2 + 1;

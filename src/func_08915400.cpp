@@ -63,7 +63,7 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 M2C_UNK func_089147CC(s32, void *);
-M2C_UNK func_0898D2BC(void *, M2C_UNK, M2C_UNK);
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 M2C_UNK memcpy(void *, M2C_UNK *, M2C_UNK);
 M2C_UNK strcpy(void *, M2C_UNK *);
 extern M2C_UNK D_08A1C838;
@@ -76,7 +76,7 @@ extern s32 D_08A29B10;
 extern M2C_UNK D_67418;
 
 void func_08915400(s32 *arg0, void *arg1) {
-    func_0898D2BC(arg1, 0, 0x600);
+    memset(arg1, 0, 0x600);
     func_089147CC(D_08A29B10, arg1);
     M2C_FIELD(arg1, s32 *, 0) = 0x600;
     M2C_FIELD(arg1, s32 *, 0x38) = 1;

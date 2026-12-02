@@ -4028,6 +4028,7 @@ src/libc/_localeconv_r.cpp	08992008	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/_malloc_r.c	089913AC	SNC 1.2.7503.0	-O2
 src/libc/_reclaim_reent.c	0898C3B8	SNC 1.2.7503.0	-O2
 src/libc/_strtol_r.c	0898C13C	SNC 1.2.7503.0	-O2
+src/libc/abs.cpp	0898C678	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/atan2f.c	0898A7CC	SNC 1.2.7503.0	-O2
 src/libc/atanf.c	08988A60	SNC 1.2.7503.0	-O2
 src/libc/atoi.cpp	0898C730	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4068,10 +4069,8 @@ src/libc/func_0898BDE0.cpp	0898BDE0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_0898BE24.c	0898BE24	SNC 1.2.7503.0	-O2
 src/libc/func_0898C114.cpp	0898C114	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_0898C660.cpp	0898C660	SNC 1.2.7503.0	-O2 -Xc=cp
-src/libc/func_0898C678.cpp	0898C678	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_0898C68C.cpp	0898C68C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_0898D2B4.cpp	0898D2B4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/libc/func_0898D68C.c	0898D68C	SNC 1.2.7503.0	-O2
 src/libc/func_08991C8C.c	08991C8C	SNC 1.2.7503.0	-O2
 src/libc/func_089920A4.c	089920A4	SNC 1.2.7503.0	-O2
 src/libc/func_089922FC.c	089922FC	SNC 1.2.7503.0	-O2
@@ -4094,6 +4093,7 @@ src/libc/strcpy.cpp	0898D4D4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/strlen.cpp	0898D518	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/strncmp.cpp	0898D628	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/strrev.cpp	0898D758	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/strstr.c	0898D68C	SNC 1.2.7503.0	-O2
 src/libc/strtol.cpp	0898C30C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/tanf.c	08989088	SNC 1.2.7503.0	-O5
 src/libgcc/func_0899450C.c	0899450C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0

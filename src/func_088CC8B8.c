@@ -21,7 +21,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 extern int D_08A2CE90;
 undefined4 func_0888CD5C(undefined4 param_1);
 undefined4 * func_0890EF1C(undefined4 *param_1,undefined4 param_2);
-undefined4 * func_0898D2BC(undefined4 *param_1,undefined1 param_2,uint param_3);
+undefined4 * memset(undefined4 *param_1,undefined1 param_2,uint param_3);
 
 int func_088CC8B8(int param_1)
 
@@ -33,7 +33,7 @@ int func_088CC8B8(int param_1)
   *(undefined4 *)(param_1 + 0xb4) = 0;
   *(undefined4 *)(param_1 + 0xb8) = 0;
   *(undefined4 *)(param_1 + 0xbc) = 6;
-  func_0898D2BC(param_1 + 0xc0,0,0x1c0);
-  func_0898D2BC(param_1 + 0x280,0,7);
+  memset(param_1 + 0xc0,0,0x1c0);
+  memset(param_1 + 0x280,0,7);
   return param_1;
 }

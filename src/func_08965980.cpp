@@ -16,7 +16,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 s32 func_088E19DC(s32);
-M2C_UNK func_0898D2BC(s32, M2C_UNK, s32);
+M2C_UNK memset(s32, M2C_UNK, s32);
 extern s32 D_08A2B5F8;
 extern s32 D_08A2B604;
 s32 func_08965980(s32 arg0)
@@ -34,7 +34,7 @@ s32 func_08965980(s32 arg0)
     new_var2 = temp_v0;
     if (new_var2 != 0)
     {
-      func_0898D2BC(new_var2, 0, temp_s1);
+      memset(new_var2, 0, temp_s1);
       D_08A2B604 = arg0;
       return 1;
     }

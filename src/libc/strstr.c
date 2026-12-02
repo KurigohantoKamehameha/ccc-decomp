@@ -166,7 +166,7 @@ char *strncpy (char *, const char *, size_t);
 char *strpbrk (const char *, const char *);
 char *strrchr (const char *, int);
 size_t strspn (const char *, const char *);
-char *func_0898D68C (const char *, const char *);
+char *strstr (const char *, const char *);
 char *strtok (char *, const char *);
 size_t strxfrm (char *, const char *, size_t);
 char *strtok_r (char *, const char *, char **);
@@ -185,7 +185,7 @@ char *strsep (char **, const char *);
 char *strlwr (char *);
 char *strupr (char *);
 char *
-func_0898D68C(const char *searchee , const char *lookfor)
+strstr(const char *searchee , const char *lookfor)
 {
   if (*searchee == 0)
     {

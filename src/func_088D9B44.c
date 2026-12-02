@@ -19,7 +19,7 @@ typedef unsigned int dword;
 int func_08820E00();
 int func_088E4210();
 int func_088E4284();
-int func_0898D2BC();
+int memset();
 int strlen();
 void func_088D9B44(void *param_1)
 {
@@ -27,7 +27,7 @@ void func_088D9B44(void *param_1)
   char cStack_111;
   undefined4 uStack_110;
   char acStack_10c[252];
-  func_0898D2BC(&uStack_110, 0, 0xff);
+  memset(&uStack_110, 0, 0xff);
   if (sVar1)
   {
   }

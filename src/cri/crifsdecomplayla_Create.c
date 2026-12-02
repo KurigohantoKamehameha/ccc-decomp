@@ -2,7 +2,7 @@ typedef struct S S;
 extern char D_08A22AA4[1];
 extern char D_08A22ABC[1];
 extern char D_08A22AF4[1];
-void *func_0898D2BC(void *, int, unsigned int);
+void *memset(void *, int, unsigned int);
 int func_08985054(void *);
 void func_089848EC(int, const char *);
 struct S
@@ -20,7 +20,7 @@ struct S *crifsdecomplayla_Create(struct S *s, unsigned int n)
     func_089848EC(0, D_08A22AF4);
     return 0;
   }
-  func_0898D2BC(s, 0, n);
+  memset(s, 0, n);
   new_var2 = &s;
   s = *new_var2;
   s->f0 = D_08A22AA4;

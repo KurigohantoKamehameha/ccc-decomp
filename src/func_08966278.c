@@ -23,7 +23,7 @@ extern char D_08A2026C[1];
 int Pak_Release();
 int func_0890E15C();
 int func_0895DFB8();
-int func_0898C56C();
+int sprintf();
 
 void func_08966278(void)
 
@@ -34,10 +34,10 @@ void func_08966278(void)
   iVar1 = func_0895DFB8();
   if (iVar1 != 0) {
     if (*(int *)(iVar1 + 0x1ac) == 1) {
-      func_0898C56C(auStack_110,D_08A20250);
+      sprintf(auStack_110,D_08A20250);
     }
     else {
-      func_0898C56C(auStack_110,D_08A2026C);
+      sprintf(auStack_110,D_08A2026C);
     }
     func_0890E15C(auStack_110);
     Pak_Release(auStack_110);
