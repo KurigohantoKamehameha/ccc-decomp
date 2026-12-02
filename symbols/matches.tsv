@@ -62,6 +62,7 @@ src/Font_SetCellSize.cpp	088E403C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gallery_ReleasePack.cpp	088799DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GameOver_ReleasePack.cpp	0896BC24	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GameOver_RequestPack.cpp	0896BBB4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Gfx_FlushDisplayLists.cpp	088E36CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gfx_WaitVblank.cpp	088E2C04	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_Create.cpp	0890E738	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_Free.cpp	0890E7CC	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -108,6 +109,7 @@ src/Reizyu_Open.cpp	0889A618	SNC 1.2.7503.0	-O2 CPP
 src/RenderTask_Clear.cpp	0891BD20	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveData_InitParams.cpp	08915400	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveData_LoadIconFile.c	08915714	SNC 1.2.7503.0	-O2
+src/SaveData_SetSystemParams.cpp	089147CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveDialog_Update.cpp	089153B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveMenu_ReleasePack.cpp	0889B480	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScriptOp_12.cpp	0892104C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -148,6 +150,7 @@ src/Task_SetState.cpp	089A071C	SNC 1.2.7503.0	-O2 CPP
 src/Task_SetStateRef.cpp	089A069C	SNC 1.2.7503.0	-O2 CPP
 src/TexBank_Free.cpp	088F06EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TexBank_Load.c	088F072C	SNC 1.2.7503.0	-O2
+src/TextField_CalcHeight.c	088BA5CC	SNC 1.2.7503.0	-O2
 src/Text_Measure.cpp	088BA4D8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Title_ReleasePack.cpp	08957FDC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Title_RequestPack.cpp	08957F4C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1987,7 +1990,6 @@ src/func_088BA314.cpp	088BA314	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BA344.cpp	088BA344	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BA388.cpp	088BA388	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BA3C8.cpp	088BA3C8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BA5CC.c	088BA5CC	SNC 1.2.7503.0	-O2
 src/func_088BA744.c	088BA744	SNC 1.2.7503.0	-O2
 src/func_088BA7C0.cpp	088BA7C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BA88C.cpp	088BA88C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2394,7 +2396,6 @@ src/func_088E35E4.cpp	088E35E4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E3618.cpp	088E3618	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E3644.cpp	088E3644	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E3674.cpp	088E3674	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088E36CC.cpp	088E36CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E3728.cpp	088E3728	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E3B70.cpp	088E3B70	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E3BD8.cpp	088E3BD8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2796,7 +2797,6 @@ src/func_08914668.cpp	08914668	SNC 1.2.7503.0	-O2 CPP
 src/func_089146D4.cpp	089146D4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089146DC.cpp	089146DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089146E4.cpp	089146E4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_089147CC.cpp	089147CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089147F8.c	089147F8	SNC 1.2.7503.0	-O2
 src/func_08914870.cpp	08914870	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08914A10.cpp	08914A10	SNC 1.2.7503.0	-O2 -Xc=cp
