@@ -29,6 +29,8 @@ src/DungeonSelect_ReleasePack.cpp	088CA49C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_Find.cpp	08804688	SNC 1.2.7503.0	-O2 CPP
 src/Equip_ReleasePack.cpp	088755A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_RequestPack.cpp	0887555C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Event_Get.cpp	088D7A90	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Event_Setup.cpp	088D9BA8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_Get.cpp	08967710	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Flag_Split.cpp	0883FE80	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Font_Init.cpp	088E72F4	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2237,7 +2239,6 @@ src/func_088D72D8.cpp	088D72D8	SNC 1.2.7503.0	-O2 CPP
 src/func_088D7638.cpp	088D7638	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D773C.cpp	088D773C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D7A54.cpp	088D7A54	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088D7A90.cpp	088D7A90	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D7A9C.cpp	088D7A9C	SNC 1.2.7503.0	-O2 CPP
 src/func_088D7B24.c	088D7B24	SNC 1.2.7503.0	-O2
 src/func_088D7D54.cpp	088D7D54	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2264,7 +2265,6 @@ src/func_088D9958.cpp	088D9958	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D9A74.cpp	088D9A74	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D9AC4.cpp	088D9AC4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D9B44.c	088D9B44	SNC 1.2.7503.0	-O2
-src/func_088D9BA8.cpp	088D9BA8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D9BC4.cpp	088D9BC4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D9BE0.cpp	088D9BE0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D9C18.cpp	088D9C18	SNC 1.2.7503.0	-O2 -Xc=cp

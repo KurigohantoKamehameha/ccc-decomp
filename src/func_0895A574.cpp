@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088D7A90();
+s32 Event_Get();
 s32 func_088D9304(s32, s32);
 
 s32 func_0895A574(void *arg0) {
@@ -70,7 +70,7 @@ s32 func_0895A574(void *arg0) {
     s32 var_s0;
     s32 var_v0;
 
-    temp_v0 = func_088D7A90();
+    temp_v0 = Event_Get();
     var_v0 = 0;
     if (temp_v0 != 0) {
         var_s0 = 0;
