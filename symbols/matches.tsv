@@ -119,6 +119,8 @@ src/ScriptOp_33.cpp	0892548C	SNC 1.2.7503.0	-O2 CPP
 src/Script_Arg.cpp	0893AD98	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Script_Init.c	0893A6CC	SNC 1.2.7503.0	-O2
 src/Script_PrepareSub.cpp	0893A894	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Script_Run.cpp	0893A944	SNC 1.2.7503.0	-O2 CPP
+src/Script_RunAt.cpp	0893AC58	SNC 1.2.7503.0	-O2 CPP
 src/SgDir_LoadAssets.c	088A3950	SNC 1.2.7503.0	-O2
 src/Sg_IsActive.cpp	0889D4C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Sg_Open.cpp	0889D41C	SNC 1.2.7503.0	-O2 CPP
