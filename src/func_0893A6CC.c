@@ -17,7 +17,7 @@ typedef unsigned int size_t;
 typedef unsigned short word;
 typedef unsigned int dword;
 int memset();
-int func_08998B70();
+int Vfpu_Mat4Identity();
 int memcpy();
 undefined4 *func_0893A6CC(undefined4 *param_1)
 {
@@ -40,7 +40,7 @@ undefined4 *func_0893A6CC(undefined4 *param_1)
   param_1[5] = 0;
   param_1[0x35] = 0;
   param_1[0x20] = 0;
-  func_08998B70(auStack_50);
+  Vfpu_Mat4Identity(auStack_50);
   memcpy(new_var, auStack_50, 0x40);
   param_1[0x34] = 0;
   memset(((0, param_1)) + 0x14, 0, 0x28);

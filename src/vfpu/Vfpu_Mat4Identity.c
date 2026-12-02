@@ -1,4 +1,4 @@
-void* func_08998B70(void* a0){
+void* Vfpu_Mat4Identity(void* a0){
  __asm__ volatile(
   ".set push\n.set noreorder\n"
   "vmidt.q    E000\n"

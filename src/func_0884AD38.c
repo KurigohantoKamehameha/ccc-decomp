@@ -16,14 +16,14 @@ typedef int code();
 typedef unsigned int size_t;
 typedef unsigned short word;
 typedef unsigned int dword;
-int func_08988594();
+int __vec_new();
 int func_0899FF58();
 void func_0884AD38(int *param_1)
 {
   int iVar1;
   int iVar2;
   ;
-  *param_1 = func_08988594(0, 5, 0x6c0, func_0899FF58);
+  *param_1 = __vec_new(0, 5, 0x6c0, func_0899FF58);
   iVar1 = (iVar2 = 0);
   do
   {

@@ -28,7 +28,7 @@ int Layout_Delete();
 int func_088B94F8();
 int Mem_Free();
 int func_0890F004();
-int func_08988760();
+int __vec_delete();
 int func_089A0E98();
 
 void func_0887C98C(int param_1,uint param_2)
@@ -37,22 +37,22 @@ void func_0887C98C(int param_1,uint param_2)
   if (param_1 != 0) {
     *(undefined **)(param_1 + 0x44) = &D_08A2C708;
     func_0889C9E0(param_1 + 0x61c0,2);
-    func_08988760(param_1 + 0x213c,8,0x810,func_0887C93C,0,0);
+    __vec_delete(param_1 + 0x213c,8,0x810,func_0887C93C,0,0);
     func_0887C93C(param_1 + 0x192c,2);
     func_0887BDC0(param_1 + 0x1320,2);
     func_0880559C(param_1 + 0x1314,2);
     func_0888CD84(param_1 + 0x12a0,2);
     func_0888CD84(param_1 + 0x1240,2);
     func_089A0E98(param_1 + 0x1210,2);
-    func_08988760(param_1 + 0x1120,3,0x50,func_088B94F8,0,0);
+    __vec_delete(param_1 + 0x1120,3,0x50,func_088B94F8,0,0);
     func_088B94F8(param_1 + 0x10d0,2);
-    func_08988760(param_1 + 0xfe0,3,0x50,func_088B94F8,0,0);
-    func_08988760(param_1 + 0xef0,3,0x50,func_088B94F8,0,0);
-    func_08988760(param_1 + 0xae0,0xd,0x50,func_088B94F8,0,0);
-    func_08988760(param_1 + 0x860,8,0x50,func_088B94F8,0,0);
-    func_08988760(param_1 + 0x6d0,5,0x50,func_088B94F8,0,0);
-    func_08988760(param_1 + 0x450,8,0x50,func_088B94F8,0,0);
-    func_08988760(param_1 + 0x1d0,8,0x50,func_088B94F8,0,0);
+    __vec_delete(param_1 + 0xfe0,3,0x50,func_088B94F8,0,0);
+    __vec_delete(param_1 + 0xef0,3,0x50,func_088B94F8,0,0);
+    __vec_delete(param_1 + 0xae0,0xd,0x50,func_088B94F8,0,0);
+    __vec_delete(param_1 + 0x860,8,0x50,func_088B94F8,0,0);
+    __vec_delete(param_1 + 0x6d0,5,0x50,func_088B94F8,0,0);
+    __vec_delete(param_1 + 0x450,8,0x50,func_088B94F8,0,0);
+    __vec_delete(param_1 + 0x1d0,8,0x50,func_088B94F8,0,0);
     Layout_Delete(param_1 + 0x170,2);
     Layout_Delete(param_1 + 0x110,2);
     Layout_Delete(param_1 + 0xb0,2);
