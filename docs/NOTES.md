@@ -573,3 +573,19 @@
   Speed: SNC leaves temp files in TMPDIR (SNC*_0.s/.B) and wibo rescans that folder on every
   file lookup. After a day of runs /opt/snct held 328k files and each compile took 2.5 s
   instead of 0.04 s. Clean it regularly (the rerun loop now does: find -mmin +2 -delete).
+- Session 33: Ghidra with kotcrab/ghidra-allegrex (12.2, headless in WSL on the user's PC;
+  scripts in D:\CCC\ghidra_in\scripts: ImportFuncs, SetOpts, ApplyProtos, ExportDecomp).
+  Raw image loaded with BinaryLoader at 0x08804000, functions created from the splat list, our
+  matched prototypes applied before analysis, "Decompiler Parameter ID" on. Its C, converted
+  (types, xxRamADDR/DAT_/s_*_ADDR -> our symbols, address constants -> symbols, callees
+  unprototyped in C mode or variadic in C++ mode), matched about 120 functions outright and gave
+  ~300 drafts within 20 instructions. Rules that came out of the near-misses:
+  * for loops: Ghidra and m2c both write `if (0 < n) do ... while (i < n)`; the original guard
+    compares the counter (`if (i < n)`), which is what a for loop gives.
+  * signedness: most 1-3 instruction misses are lb/lbu, lh/lhu, slti/sltiu or blez/beqz, i.e. the
+    type inside a cast; flip casts one at a time.
+  * zero in a local: `ori rX, $zero, 0` (instead of `move rX, $zero`) means the 0 came from a
+    variable: `int r = 0; ... return r;` or a local passed as a call argument. This also fixes
+    the "argument registers loaded in the wrong order" misses.
+  The C++ mutation search (/opt/game/exp/mutperm.py: operand swaps, sign flips, cast flips,
+  statement/declaration reordering, the rules above) scores mutants with the exact matcher.
