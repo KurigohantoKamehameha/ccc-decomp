@@ -16,12 +16,12 @@ typedef int code();
 typedef unsigned int size_t;
 typedef unsigned short word;
 typedef unsigned int dword;
-int func_088E19DC();
+int Mem_NewArray();
 undefined4 func_089A1DF8(int *param_1, uint param_2, int param_3)
 {
   int new_var;
   void *pvVar1;
-  if ((((*param_1) == 0) || (((uint) param_1[1]) <= param_2)) || ((pvVar1 = func_088E19DC(param_3 << 2), pvVar1 == ((void *) 0x0))))
+  if ((((*param_1) == 0) || (((uint) param_1[1]) <= param_2)) || ((pvVar1 = Mem_NewArray(param_3 << 2), pvVar1 == ((void *) 0x0))))
   {
     return 0;
   }

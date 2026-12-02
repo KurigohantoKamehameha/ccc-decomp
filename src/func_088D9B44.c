@@ -16,7 +16,7 @@ typedef int code();
 typedef unsigned int size_t;
 typedef unsigned short word;
 typedef unsigned int dword;
-int func_08820E00();
+int Actor_FindByName();
 int func_088E4210();
 int func_088E4284();
 int memset();
@@ -35,6 +35,6 @@ void func_088D9B44(void *param_1)
   func_088E4284(&uStack_110, &uStack_110);
   ;
   acStack_10c[strlen(acStack_10c) - 5] = '\0';
-  func_08820E00((int) acStack_10c);
+  Actor_FindByName((int) acStack_10c);
   return;
 }

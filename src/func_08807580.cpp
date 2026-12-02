@@ -64,7 +64,7 @@ extern "C" {
 #endif
 void func_0880B4AC(void *, int, int);
 void func_0880B4F8(void *, int, int, int);
-int func_08820E00(int);
+int Actor_FindByName(int);
 extern M2C_UNK D_089A7B34;
 extern M2C_UNK D_08AF5E18;
 
@@ -72,7 +72,7 @@ void func_08807580(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_a1;
     s32 temp_v0;
 
-    temp_v0 = func_08820E00((s32) &D_089A7B34);
+    temp_v0 = Actor_FindByName((s32) &D_089A7B34);
     if (temp_v0 != 0) {
         temp_a1 = M2C_FIELD(temp_v0, s32 *, 0x14);
         switch (temp_a1) {

@@ -21,12 +21,12 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 void func_0882A4A4(int param_1);
 void func_0882A538(int param_1);
 void func_0882A5C8(int param_1);
-void func_0893A894(int param_1,int param_2);
+void Script_PrepareSub(int param_1,int param_2);
 
 void func_0882A3C8(int param_1,int param_2)
 
 {
-  func_0893A894(param_1 + 0x260,*(undefined4 *)(*(int *)(param_1 + 0x93c) + param_2 * 4));
+  Script_PrepareSub(param_1 + 0x260,*(undefined4 *)(*(int *)(param_1 + 0x93c) + param_2 * 4));
   *(uint *)(param_1 + 0x344) = *(uint *)(param_1 + 0x344) & 0xfffffffe;
   *(int *)(param_1 + 0x348) = param_2;
   *(undefined4 *)(param_1 + 0x34c) = 0;
