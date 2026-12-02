@@ -14,7 +14,7 @@ def current_names():
     out = {}
     for f in [os.path.join(ROOT, 'asm', '0.s')] + [os.path.join(ROOT, 'asm', 'data', x) for x in os.listdir(os.path.join(ROOT, 'asm', 'data'))]:
         txt = open(f).read()
-        for kind, n, a in re.findall(r'^(glabel|dlabel) (\w+)\n\s*/\* [0-9A-F]+ ([0-9A-F]{8})', txt, re.M):
+        for kind, n, a in re.findall(r'^(glabel|dlabel) (\w+)\n\s*/\* (?:[0-9A-F]+ )?([0-9A-F]{8})', txt, re.M):
             out.setdefault(int(a, 16), (n, kind))
     return out
 

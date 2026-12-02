@@ -8,7 +8,7 @@ import re
 
 LABELS = {}
 for f in [os.path.join(matches.ROOT, 'asm', '0.s')] + [os.path.join(matches.ROOT, 'asm', 'data', x) for x in os.listdir(os.path.join(matches.ROOT, 'asm', 'data'))]:
-    for n, a in re.findall(r'^[gd]label (\w+)\n\s*/\* [0-9A-F]+ ([0-9A-F]{8})', open(f).read(), re.M):
+    for n, a in re.findall(r'^[gd]label (\w+)\n\s*/\* (?:[0-9A-F]+ )?([0-9A-F]{8})', open(f).read(), re.M):
         LABELS.setdefault(int(a, 16), n)
 
 
