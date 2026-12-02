@@ -7,7 +7,7 @@ from target import lines_of
 txt = lm.TXT
 F = [(n, int(a, 16)) for n, s, a in re.findall(r'^nonmatching (\w+), (0x[0-9A-F]+)\n\nglabel \w+\n\s*/\* [0-9A-F]+ ([0-9A-F]{8})', txt, re.M)]
 src = {}
-for f in glob.glob('src/*.cpp') + glob.glob('src/*/*.c') + glob.glob('src/*/*.cpp'):
+for f in glob.glob('src/*.cpp') + glob.glob('src/*.c') + glob.glob('src/*/*.c') + glob.glob('src/*/*.cpp'):
     m = re.search(r'0x([0-9A-F]{8})', open(f).read())
     if m: src[int(m.group(1), 16)] = f
 game = lambda a: a < 0x0896E000 or 0x0899EFF8 <= a < 0x089A67AC
