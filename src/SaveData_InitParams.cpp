@@ -75,7 +75,7 @@ extern M2C_UNK *D_08A29A50;
 extern s32 D_08A29B10;
 extern M2C_UNK D_67418;
 
-void func_08915400(s32 *arg0, void *arg1) {
+void SaveData_InitParams(s32 *arg0, void *arg1) {
     memset(arg1, 0, 0x600);
     func_089147CC(D_08A29B10, arg1);
     M2C_FIELD(arg1, s32 *, 0) = 0x600;

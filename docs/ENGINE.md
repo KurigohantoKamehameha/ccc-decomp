@@ -89,3 +89,14 @@ servant and enemy attacks, attack data, the player's servant skills, skill data 
 bytes, read through `SkillData_GetXX`) and `chaDataTbl.sjis` (five strings per entry, `ChaData_TextN`).
 `ItemParam_Load` reads `cmn/item_param_01.bin` (items, 0xE4 bytes each) and `_04.bin` (equipment,
 0xB8 bytes); entries start with a (category, id) pair, looked up by `Item_Find`/`Equip_Find`.
+
+## Save data
+
+`SaveData_InitParams` fills the PSP save utility's parameter block (0x600 bytes) for this game
+(`NPJH50505`, `SECURE.BIN`); `SaveData_InitExtraParams` builds the same block for `NPJH50247`, the
+first Fate/Extra, so the game can read that game's save (carry-over bonuses) *(probable)*.
+
+## Input
+
+`Pad_Init` sets the controller sampling mode, `Pad_Update` reads the buttons once per frame, keeps the
+previous state for edge detection and converts the analog stick with a dead zone of 0x30.

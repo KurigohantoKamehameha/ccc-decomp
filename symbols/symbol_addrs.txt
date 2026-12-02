@@ -595,3 +595,6 @@ Actor_FindByKind = 0x08820C04; // type:func
 Actor_FindByName = 0x08820E00; // type:func
 Pad_Update = 0x0890EA08; // type:func
 Pad_Init = 0x0890E80C; // type:func
+SaveData_InitParams = 0x08915400; // type:func
+SaveData_InitExtraParams = 0x089154F0; // type:func
+SaveData_LoadIconFile = 0x08915714; // type:func
