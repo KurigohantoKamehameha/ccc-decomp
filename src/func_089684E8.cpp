@@ -15,14 +15,14 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-int func_08967710(void);
+int Field_Get(void);
 M2C_UNK func_08969034(s32, s32, s32);
 void func_089684E8(s32 arg0, s32 arg1)
 {
   short new_var;
   s32 temp_v0;
   new_var = arg0 & 0xFF;
-  temp_v0 = func_08967710();
+  temp_v0 = Field_Get();
   if (temp_v0 != 0)
   {
     func_08969034(temp_v0, new_var, arg1);

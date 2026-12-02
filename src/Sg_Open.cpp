@@ -1,0 +1,5 @@
+struct T;
+extern "C" struct T *D_08B65538;
+extern "C" void *Mem_New(unsigned);
+extern "C" void func_0889D798(struct T *, int, int);
+extern "C" bool Sg_Open(int a, int b){  if (!D_08B65538) { struct T *r = 0; struct T *p = (struct T *)Mem_New(0x3700); if (p) { func_0889D798(p, a, b); r = p; } D_08B65538 = r;  } return D_08B65538 != 0; }
