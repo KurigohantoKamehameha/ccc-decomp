@@ -1,2 +1,2 @@
-extern "C" int func_08967710();
-extern "C" int func_089681BC(void){ int r0 = func_08967710(); return (r0 != 0); }
+extern "C" int Field_Get();
+extern "C" int func_089681BC(void){ int r0 = Field_Get(); return (r0 != 0); }

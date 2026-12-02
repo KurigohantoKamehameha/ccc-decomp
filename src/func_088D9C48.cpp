@@ -63,20 +63,20 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 int func_08871A24(void);
-int func_0888EC74(void);
-int func_08897068(void);
+int NameEntry_IsActive(void);
+int Progress_IsActive(void);
 int func_08897A8C(void);
-int func_0889A6A8(void);
-int func_0889D4C0(void);
+int Reizyu_IsActive(void);
+int Sg_IsActive(void);
 int func_088A3710(void);
-int func_088A4B2C(void);
+int SvtSelect_IsActive(void);
 int func_088AF730(void);
 int func_088BFEB8(void);
 int func_088C89B0(void);
 int func_088CC890(void);
 int func_088D4628(void);
 s32 func_088D9C48(void) {
-    if ((func_088D4628() == 0) && (func_0888EC74() == 0) && (func_088A4B2C() != 0) && (func_088C89B0() == 0) && (func_0889D4C0() != 0) && (func_088A3710() != 0) && (func_088BFEB8() != 0) && (func_08871A24() != 0) && (func_08897068() != 0) && (func_0889A6A8() == 0) && (func_088AF730() != 0) && (func_088CC890() == 0) && (func_08897A8C() == 0)) {
+    if ((func_088D4628() == 0) && (NameEntry_IsActive() == 0) && (SvtSelect_IsActive() != 0) && (func_088C89B0() == 0) && (Sg_IsActive() != 0) && (func_088A3710() != 0) && (func_088BFEB8() != 0) && (func_08871A24() != 0) && (Progress_IsActive() != 0) && (Reizyu_IsActive() == 0) && (func_088AF730() != 0) && (func_088CC890() == 0) && (func_08897A8C() == 0)) {
         return 1;
     }
     return 0;

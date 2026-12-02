@@ -15,14 +15,14 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-int func_0895DFB8(void);
+int BgField_Get(void);
 void func_0895FA50(void *, int);
 void func_08961F94(s32 arg0)
 {
   int new_var;
   s32 temp_v0;
   new_var = arg0 & 0xFF;
-  temp_v0 = func_0895DFB8();
+  temp_v0 = BgField_Get();
   if (temp_v0 != 0)
   {
     func_0895FA50((void *) temp_v0, new_var);

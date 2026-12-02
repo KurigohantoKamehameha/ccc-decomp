@@ -6,11 +6,11 @@ struct T
   char pad[0x200];
   unsigned char b;
 };
-extern struct T *func_08967710(void);
+extern struct T *Field_Get(void);
 extern void func_08968A34(unsigned char a)
 {
   unsigned short new_var2;
-  struct T *t = func_08967710();
+  struct T *t = Field_Get();
   unsigned char new_var;
   new_var = a;
   if (t)

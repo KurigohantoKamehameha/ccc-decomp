@@ -67,7 +67,7 @@ s32 Mem_New(M2C_UNK, s32, M2C_UNK);
 extern s32 D_08A28C40;
 extern M2C_UNK D_08B5D228;
 
-s32 func_0888EBBC(void) {
+s32 NameEntry_Open(void) {
     s32 temp_a1;
     s32 temp_v0;
     s32 var_s1;

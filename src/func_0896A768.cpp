@@ -68,14 +68,14 @@ M2C_UNK func_088A3058(s32);
 M2C_UNK func_088C0DD0();
 M2C_UNK func_088C0DF4();
 M2C_UNK func_088C1030();
-s32 func_0895DFB8();
+s32 BgField_Get();
 s32 func_0895F77C(s32);
 
 void func_0896A768(void) {
     s32 temp_s0;
     s32 temp_v0;
 
-    temp_v0 = func_0895DFB8();
+    temp_v0 = BgField_Get();
     if (temp_v0 != 0) {
         temp_s0 = func_088A2FCC();
         if (func_0895F77C(temp_v0) != 0) {

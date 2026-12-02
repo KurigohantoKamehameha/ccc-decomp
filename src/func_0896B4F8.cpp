@@ -1,5 +1,5 @@
 struct Sub { int f0; unsigned f4; };
 struct X { char pad[0x160]; Sub s; };
-extern "C" X *func_08967710(void);
-inline Sub *sub(){ X *x = func_08967710(); return x ? &x->s : 0; }
-extern "C" void func_0896B4F8(void){ X *x = func_08967710(); if (x) { Sub *s = &x->s; if (s) s->f4 &= ~0x40000; } }
+extern "C" X *Field_Get(void);
+inline Sub *sub(){ X *x = Field_Get(); return x ? &x->s : 0; }
+extern "C" void func_0896B4F8(void){ X *x = Field_Get(); if (x) { Sub *s = &x->s; if (s) s->f4 &= ~0x40000; } }

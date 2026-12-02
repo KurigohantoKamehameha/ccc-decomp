@@ -63,12 +63,12 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 void func_088F0A54(int);
-int func_08967710(void);
+int Field_Get(void);
 void func_08968470(s32 arg0) {
     s32 temp_v0;
 
     if (arg0 != -1) {
-        temp_v0 = func_08967710();
+        temp_v0 = Field_Get();
         if (temp_v0 != 0) {
             M2C_FIELD(temp_v0, s32 *, 0x50) = arg0;
             if ((arg0 == 0x20) || (arg0 == 0x21)) {

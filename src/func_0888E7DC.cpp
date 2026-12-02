@@ -21,7 +21,7 @@ void func_0888E974(void *);
 void func_0888E9CC(void *);
 void func_088B6BD0(void *, int, int, int);
 int func_088B6CB4(void *, int);
-int func_08967710(void);
+int Field_Get(void);
 void func_089A1B9C(void *, int);
 M2C_UNK func_088B8F00(void *);
 void func_0888E7DC(void *arg0)
@@ -35,7 +35,7 @@ void func_0888E7DC(void *arg0)
   {
     func_088B6BD0(temp_s1, 0xB, 0, 0);
   }
-  temp_v0 = func_08967710();
+  temp_v0 = Field_Get();
   if (temp_v0 != 0)
   {
     if ((*((u8 *) (((s8 *) temp_v0) + 0x1F1))) != 0)

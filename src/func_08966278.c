@@ -22,7 +22,7 @@ extern char D_08A20250[1];
 extern char D_08A2026C[1];
 int Pak_Release();
 int func_0890E15C();
-int func_0895DFB8();
+int BgField_Get();
 int sprintf();
 
 void func_08966278(void)
@@ -31,7 +31,7 @@ void func_08966278(void)
   int iVar1;
   undefined1 auStack_110 [256];
 
-  iVar1 = func_0895DFB8();
+  iVar1 = BgField_Get();
   if (iVar1 != 0) {
     if (*(int *)(iVar1 + 0x1ac) == 1) {
       sprintf(auStack_110,D_08A20250);

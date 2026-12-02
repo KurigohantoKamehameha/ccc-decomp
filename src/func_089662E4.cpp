@@ -62,10 +62,10 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_0895DFB8(void);
+int BgField_Get(void);
 void func_08966278(void);
 void func_08966394(void);
-int func_08967710(void);
+int Field_Get(void);
 s32 func_0896B124(s32);
 s32 func_0896B24C(s32);
 
@@ -73,8 +73,8 @@ void func_089662E4(void) {
     s32 temp_s0;
     s32 temp_s1;
 
-    temp_s1 = M2C_FIELD(func_08967710(), s32 *, 0x50);
-    temp_s0 = func_0895DFB8();
+    temp_s1 = M2C_FIELD(Field_Get(), s32 *, 0x50);
+    temp_s0 = BgField_Get();
     if ((func_0896B124(temp_s1) != 0) || (func_0896B24C(temp_s1) != 0)) {
         if ((temp_s0 != 0) && (M2C_FIELD(temp_s0, s32 *, 0x1AC) != 1)) {
             func_08966394();
