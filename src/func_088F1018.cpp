@@ -1,5 +1,3 @@
-/* 0x088F1018 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Sample count of a sound block in 16-byte units, doubled for type 3, capped at 32. */
 struct H { unsigned short h0, h2; };
 struct R { int pad[3]; H* fC; };
 struct O { unsigned int f0; int pad[4]; R* f14; };

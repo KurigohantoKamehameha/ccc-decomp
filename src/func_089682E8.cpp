@@ -1,5 +1,3 @@
-/* 0x089682E8 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Small function with calls or branches, drafted by tools/translate2.py (result-variable form). */
 struct S1;
 struct S1 { char pad0[0x48]; int f48; };
 extern "C" S1* func_08967710();

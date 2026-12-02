@@ -1,4 +1,3 @@
-/* 0x08841498 — matches SNC 1.2.7503.0 -O2 CPP. Hand draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef struct F F;
@@ -31,4 +30,3 @@ extern void func_08841498(struct F *s, unsigned char on, int v)
 }
 
 }
-

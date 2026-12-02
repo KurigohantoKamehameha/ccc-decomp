@@ -1,4 +1,3 @@
-/* 0x089875A4 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 struct S1;
 struct S2;
 struct S1 { unsigned char f0; unsigned char f1; unsigned char f2; unsigned char f3; unsigned char f4; unsigned char f5; unsigned char f6; unsigned char f7; unsigned char f8; unsigned char f9; unsigned char fA; unsigned char fB; unsigned char fC; unsigned char fD; unsigned char fE; unsigned char fF; unsigned char f10; unsigned char f11; unsigned char f12; unsigned char f13; unsigned char f14; unsigned char f15; unsigned char f16; unsigned char f17; };

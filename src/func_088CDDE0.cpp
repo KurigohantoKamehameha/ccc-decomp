@@ -1,4 +1,3 @@
-/* 0x088CDDE0 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct B { char pad[0x34]; char f34; char pad35[0x44 - 0x35]; virtual ~B(); };
 struct P2 { int a; int b; };
 struct S { char pad[0x1AC]; B *f1AC; };

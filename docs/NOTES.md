@@ -615,3 +615,10 @@
   exponentially on long functions and stalled a whole Ghidra pass; keep repeated groups unambiguous.
 - Permuter yield by starting distance (bundles 1-2): 1-10 instructions off 20-60% exact, 11-20 off 12%,
   21+ off 8%. Every exact result is re-verified (the permuter ignores relocations).
+
+## Session 34b — no comments
+
+- Owner's rule: no comments in sources or tools, ever. The compiler/flags header of each source moved to
+  `symbols/matches.tsv` (path, address, compiler, flags); `tools/matches.py` reads it, `tools/save.py`
+  adds new matches, `tools/gccmatch.py` strips comments from what it writes, `tools/verify_src.py`
+  re-checks every source. All sources were re-verified after the comments were removed.

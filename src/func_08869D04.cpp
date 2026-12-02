@@ -1,4 +1,3 @@
-/* 0x08869D04 — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" void *func_088E1994(unsigned);
 inline void *operator new(unsigned n){ return func_088E1994(n); }
 inline void *operator new(unsigned, void *p){ return p; }

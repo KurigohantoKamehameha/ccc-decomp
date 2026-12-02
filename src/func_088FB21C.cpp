@@ -1,4 +1,3 @@
-/* 0x088FB21C — matches SNC 1.2.7503.0 -O2 CPP. */
 struct S1;
 struct S1 { char pad0[0x4]; int f4; unsigned char f8; char pad9[0x127]; int f130; int f134; char pad138[0x8]; int f140; };
 extern "C" char func_088F0638[];

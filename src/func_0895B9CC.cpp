@@ -1,5 +1,3 @@
-/* 0x0895B9CC — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Straight-line function, drafted by tools/translate.py (fields named by offset). */
 extern "C" int D_08A2B558;
 extern "C" int D_08A2B55C;
 extern "C" int D_08A2B560;

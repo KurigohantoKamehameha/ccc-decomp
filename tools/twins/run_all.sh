@@ -1,6 +1,4 @@
 #!/bin/bash
-# Twins pipeline after new matches: rename/immediate twins, then up to 3 padfix rounds on the misses.
-# Matches land in $OUT (default /opt/game/twout); copy new ones into src/ yourself.
 cd /home/claude/ccc-decomp; . /opt/sncenv.sh
 OUT=${OUT:-/opt/game/twout}; W=${W:-/opt/sncw9}; FS="-O2 CPP|-O2|-O2 -Xc=cp"
 find /opt/snct -mindepth 1 -mmin +2 -delete 2>/dev/null

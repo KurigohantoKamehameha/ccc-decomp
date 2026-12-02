@@ -1,4 +1,3 @@
-/* 0x088C47CC — matches SNC 1.2.7503.0 -O2 CPP. */
 struct T;
 extern "C" struct T *D_08A29438;
 extern "C" void *func_088E1994(unsigned);

@@ -1,4 +1,3 @@
-/* 0x0897A290 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 extern "C" int D_08AF14A0;
 extern "C" char D_08AF14A4[1];
 extern "C" int strlen(int);

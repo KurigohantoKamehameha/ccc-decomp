@@ -1,4 +1,3 @@
-/* 0x088BA5CC — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -25,7 +24,7 @@ undefined4 func_088BA5CC(int param_1,undefined4 param_2)
 
 {
   undefined4 local_10;
-  
+
   if (param_1 == 0) {
     return 0;
   }
@@ -33,5 +32,3 @@ undefined4 func_088BA5CC(int param_1,undefined4 param_2)
   func_088EAA18(param_1,0xf,0xf,param_2,0xffffffff,0,&local_10,0,0,0,10);
   return local_10;
 }
-
-

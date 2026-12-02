@@ -1,4 +1,3 @@
-// Turns on the decompiler-based parameter recovery analyzer (off by default).
 import ghidra.app.script.GhidraScript;
 public class SetOpts extends GhidraScript {
     @Override

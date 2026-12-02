@@ -1,5 +1,3 @@
-/* 0x0897AF5C — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
-
 typedef struct S S;
 struct S;
 typedef void (*F)(int, struct S *);
@@ -23,4 +21,3 @@ void func_0897AF5C(struct S *s)
     s->fD2 = 0;
   }
 }
-

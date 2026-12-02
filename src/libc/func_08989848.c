@@ -1,4 +1,3 @@
-/* 0x08989848 — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -452,4 +451,3 @@ static const double one = 1.0, Zero[] = {0.0, -0.0,};
  }
  return x;
 }
-

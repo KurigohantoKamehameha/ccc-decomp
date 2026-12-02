@@ -1,4 +1,3 @@
-/* 0x08991C8C — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned int size_t;
 typedef int ptrdiff_t;
 typedef int wchar_t;
@@ -491,4 +490,3 @@ int func_08991C8C(struct _reent *reent_ptr, size_t pad)
   }
 }
 extern void __malloc_update_mallinfo(void);
-

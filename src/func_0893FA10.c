@@ -1,4 +1,3 @@
-/* 0x0893FA10 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -27,10 +26,8 @@ undefined4 func_0893FA10(undefined4 *param_1,undefined4 param_2,undefined4 param
 {
   undefined1 auStack_50 [48];
   undefined1 auStack_20 [16];
-  
+
   func_088FCF98(*param_1,param_3,auStack_50);
   memcpy_fast(param_2,auStack_20,0xc);
   return param_2;
 }
-
-

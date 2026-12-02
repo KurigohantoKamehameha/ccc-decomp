@@ -1,4 +1,3 @@
-/* 0x0896A3F8 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -22,13 +21,11 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 extern int D_08B5D228;
 int func_08820C04(int param_1);
 
-
-
 undefined4 func_0896A3F8(void)
 
 {
   int iVar1;
-  
+
   iVar1 = func_08820C04(0);
   if (((iVar1 == 0) || (D_08B5D228 != 0)) ||
      ((*(int *)(iVar1 + 0x2c) != 1 && (*(int *)(iVar1 + 0x2c) != 2)))) {
@@ -36,5 +33,3 @@ undefined4 func_0896A3F8(void)
   }
   return 1;
 }
-
-

@@ -1,4 +1,3 @@
-/* 0x0897DB7C — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 extern "C" char D_08AF1534[1];
 extern "C" int D_08AF150C;
 extern "C" void func_0897E534(int);

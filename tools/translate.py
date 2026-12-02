@@ -1,13 +1,4 @@
 #!/usr/bin/env python3
-"""Straight-line translator: C drafts for branch-free leaf functions.
-
-usage: translate.py OUT_BATCH.py [MAX_INSNS]
-Symbolically executes functions that have no branches and no calls (only `jr ra` at the end),
-turning register values into C expressions. Memory accessed through a pointer becomes a struct
-with one field per offset (fields named f<offset>); a loaded value that is itself used as a
-pointer gets its own struct. Variants differ in return type. Only exact matches are kept later
-(tools/lm.py + runner + tools/autosave.py).
-"""
 import glob
 import os
 import re
@@ -15,11 +6,9 @@ import struct as pystruct
 import sys
 
 sys.path.insert(0, 'tools')
-from target import lines_of  # noqa: E402
+from target import lines_of
 
-# LM_REGION=cri drafts the CRI library (built with Sony psp-gcc) instead of the SNC game code.
 REGIONS = {'game': [(0x08804000, 0x0896E000), (0x0899EFF8, 0x089A67AC)], 'cri': [(0x0896E000, 0x08987F38)], 'libc': [(0x08987F38, 0x089933E4)]}
-
 
 def in_region(a):
     return any(lo <= a < hi for lo, hi in REGIONS[os.environ.get('LM_REGION', 'game')])
@@ -33,10 +22,8 @@ DONE = {os.path.basename(f)[:-4] for f in glob.glob('src/*.cpp')}
 LT = {'lw': 'int', 'lh': 'short', 'lhu': 'unsigned short', 'lb': 'signed char', 'lbu': 'unsigned char', 'lwc1': 'float'}
 ST = {'sw': 'int', 'sh': 'short', 'sb': 'unsigned char', 'swc1': 'float'}
 
-
 class Fail(Exception):
     pass
-
 
 def num(s):
     s = s.strip()
@@ -45,27 +32,23 @@ def num(s):
     v = int(t, 16) if t.startswith('0x') else int(t)
     return -v if neg else v
 
-
 class Node:
-    """A pointer-valued expression with fields accessed at offsets."""
     count = 0
 
     def __init__(self, expr, kind, owner=None):
         Node.count += 1
         self.id = Node.count
-        self.expr = expr        # C expression of the pointer
-        self.kind = kind        # 'param' | 'field' | 'global'
-        self.fields = {}        # off -> type or Node
+        self.expr = expr
+        self.kind = kind
+        self.fields = {}
         self.owner = owner
 
     def tname(self):
         return 'S%d' % self.id
 
-
 class Val:
     def __init__(self, expr, ty='int', node=None, const=None, sym=None, hi=None):
         self.expr, self.ty, self.node, self.const, self.sym, self.hi = expr, ty, node, const, sym, hi
-
 
 def translate(name, lines):
     Node.count = 0
@@ -96,7 +79,6 @@ def translate(name, lines):
         raise Fail('read of ' + r)
 
     def as_node(v, off):
-        """Value used as a base pointer."""
         if v.node is None:
             if v.expr.startswith('p') and v.expr[1:].isdigit():
                 v.node = Node(v.expr, 'param')
@@ -164,7 +146,7 @@ def translate(name, lines):
             else:
                 src = get(a[0]) if a[0] != 'zero' else Val('0', const=0)
                 if src.node is not None and fnode is not None:
-                    fnode.fields[foff] = src.node  # pointer stored
+                    fnode.fields[foff] = src.node
                 stmts.append('%s = %s;' % (fe, src.expr))
             continue
         if op == 'lui':
@@ -267,7 +249,6 @@ def translate(name, lines):
             regs[a[0]] = Val(x.expr, 'int')
             continue
         raise Fail('op ' + op)
-    # result
     ret = None
     if 'v0' in regs:
         ret = regs['v0']
@@ -275,13 +256,10 @@ def translate(name, lines):
         ret = regs['f0']
     return render(name, params, fparams, stmts, ret, globals_, gnodes)
 
-
 def ctype(t):
     return t
 
-
 def render(name, params, fparams, stmts, ret, globals_, gnodes):
-    # collect struct nodes reachable from params / globals
     nodes = []
 
     def walk(n):
@@ -322,7 +300,6 @@ def render(name, params, fparams, stmts, ret, globals_, gnodes):
             decls += X + 'char %s[];\n' % g
         else:
             decls += X + '%s %s;\n' % (ty, g)
-    # parameters
     np = max(params) + 1 if params else 0
     plist = []
     for i in range(np):
@@ -355,7 +332,6 @@ def render(name, params, fparams, stmts, ret, globals_, gnodes):
         variants = [X + 'float __builtin_allegrex_abs_s(float);\n' + v for v in variants]
     return variants
 
-
 def main():
     out = {}
     fails = {}
@@ -372,12 +348,11 @@ def main():
                 out[n] = v
         except Fail as e:
             fails[str(e).split(' ')[0]] = fails.get(str(e).split(' ')[0], 0) + 1
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             fails['crash:' + type(e).__name__] = fails.get('crash:' + type(e).__name__, 0) + 1
     with open(sys.argv[1], 'w') as fh:
         fh.write('CANDS = %r\n' % out)
     print(len(out), 'translated;', sorted(fails.items(), key=lambda x: -x[1])[:12])
-
 
 if __name__ == '__main__':
     main()

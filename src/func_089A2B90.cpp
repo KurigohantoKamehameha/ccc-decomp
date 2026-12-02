@@ -1,4 +1,3 @@
-/* 0x089A2B90 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct Msg { int a; int b; unsigned char c; };
 inline bool operator==(const Msg &x, const Msg &y){ return x.a == y.a && x.b == y.b && x.c == y.c; }
 struct S { char pad[0x14]; Msg m; };

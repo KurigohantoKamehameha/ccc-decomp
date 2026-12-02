@@ -1,4 +1,3 @@
-/* 0x0898A7CC — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -424,4 +423,3 @@ pi_lo = 1.5099578832e-07;
           return (z-pi_lo)-pi;
  }
 }
-

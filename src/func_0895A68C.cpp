@@ -1,4 +1,3 @@
-/* 0x0895A68C — matches SNC 1.2.7503.0 -O2 CPP. */
 struct O { char pad[0x160]; int key; };
 struct Slot { int id; O *o; float f; int x; Slot() : id(-1), o(0), f(-1.0f), x(-1) {} };
 extern "C" Slot D_08B6CB00[1]; extern "C" void func_08954C00(O *);

@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Prepare decomp-permuter inputs for one function.
-
-usage: permprep.py FUNC SOURCE_FILE OUTDIR
-Writes OUTDIR/FUNC/{base.c,target.s,settings.toml}. base.c is the candidate with `extern "C" `
-removed (the permuter parses plain C; tools/perm_compile.sh wraps it back in extern "C" {} and
-compiles it as C++ with SNC). target.s is the function's splat assembly as a standalone file
-(assembled into target.o on the machine that runs the permuter).
-"""
 import os
 import re
 import sys
@@ -32,7 +24,6 @@ open(os.path.join(d, 'target.s'), 'w').write(
 src = open(srcfile).read()
 src = re.sub(r'/\*.*?\*/', '', src, flags=re.S)
 src = src.replace('extern "C" ', 'extern ')
-# plain C needs `struct X` spelled out: forward-typedef every struct so `X*` still works
 names = [n for n in re.findall(r'\bstruct (\w+) \{', src) if not re.search(r'typedef struct %s \{' % n, src)]
 src = ''.join('typedef struct %s %s;\n' % (n, n) for n in dict.fromkeys(names)) + src
 src = src.replace('bool ', 'int ').replace('true', '1').replace('false', '0')

@@ -1,4 +1,3 @@
-/* 0x089A41A8 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" {
 
 typedef int s32;
@@ -36,4 +35,3 @@ void *func_089A41A8(void *arg0)
 }
 
 }
-

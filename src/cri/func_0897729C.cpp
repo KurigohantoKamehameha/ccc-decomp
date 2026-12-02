@@ -1,4 +1,3 @@
-/* 0x0897729C — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 struct S1;
 struct S1 { int f0; char pad4[0x50]; int f54; };
 extern "C" int func_0898D2BC(S1*, int, int);

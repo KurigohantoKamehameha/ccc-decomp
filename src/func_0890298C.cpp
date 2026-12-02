@@ -1,4 +1,3 @@
-/* 0x0890298C — matches SNC 1.2.7503.0 -O2 CPP. */
 struct Ent { int a, b, c; void *fC; };
 struct C { char pad[0x18]; int n; };
 struct S { unsigned f0; C *f4; char pad[0x204 - 8]; Ent *f204; };

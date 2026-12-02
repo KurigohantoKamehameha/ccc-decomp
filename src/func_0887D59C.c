@@ -1,4 +1,3 @@
-/* 0x0887D59C — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -28,7 +27,7 @@ undefined4 func_0887D59C(undefined4 param_1,undefined4 param_2)
   int iVar1;
   int iVar2;
   int local_40 [12];
-  
+
   local_40[0] = -1;
   local_40[1] = 0xffffffff;
   local_40[2] = 0xffffffff;
@@ -55,5 +54,3 @@ undefined4 func_0887D59C(undefined4 param_1,undefined4 param_2)
   }
   return 0;
 }
-
-

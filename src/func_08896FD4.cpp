@@ -1,4 +1,3 @@
-/* 0x08896FD4 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct T;
 extern "C" struct T *D_08B65500;
 extern "C" void *func_088E1994(unsigned);

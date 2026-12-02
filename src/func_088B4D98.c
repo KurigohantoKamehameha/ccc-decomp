@@ -1,4 +1,3 @@
-/* 0x088B4D98 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -30,7 +29,7 @@ void func_088B4D98(int param_1)
 {
   undefined4 uVar1;
   int iVar2;
-  
+
   uVar1 = func_088E4790(0x43,1);
   iVar2 = func_088E5858(1,uVar1,0xffffffff,0,0);
   *(int *)(param_1 + 0x60) = iVar2;
@@ -43,5 +42,3 @@ void func_088B4D98(int param_1)
   func_0890F160(param_1,2);
   return;
 }
-
-

@@ -1,4 +1,3 @@
-/* 0x0890F454 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct N { struct N *next; int a; int v; };
 struct H { struct N *first; };
 struct L { int x; struct H *h; };

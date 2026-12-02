@@ -1,5 +1,3 @@
-/* 0x0896009C — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -52,4 +50,3 @@ void func_0896009C(int param_1)
   }
   return;
 }
-

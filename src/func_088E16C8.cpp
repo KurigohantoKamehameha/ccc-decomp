@@ -1,5 +1,3 @@
-/* 0x088E16C8 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Clears two globals and unlocks the volatile memory block. */
 extern "C" int D_08A296F0;
 extern "C" int D_08A296F4;
 extern "C" int sceKernelVolatileMemUnlock(int);

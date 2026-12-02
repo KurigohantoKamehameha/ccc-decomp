@@ -1,4 +1,3 @@
-/* 0x0899EFF8 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct N { struct N *next; struct N *prev; };
 struct L { struct N *head; };
 extern "C" void func_088E1B34(void *);

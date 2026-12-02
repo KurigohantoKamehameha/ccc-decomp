@@ -1,5 +1,3 @@
-/* 0x088EE6C0 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Same as func_088EE63C with flag 0, after func_088EDE24. */
 extern "C" int func_08996A84(void);
 extern "C" void func_088EE314(void);
 extern "C" void func_088E7710(int, int);

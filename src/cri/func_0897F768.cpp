@@ -1,4 +1,3 @@
-/* 0x0897F768 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 extern "C" char D_08A24564[1];
 extern "C" int func_08984348(void*, int);
 extern "C" int func_08984A78(int, void*, int);

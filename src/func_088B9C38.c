@@ -1,4 +1,3 @@
-/* 0x088B9C38 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -26,7 +25,7 @@ undefined4 func_088B9C38(int *param_1,undefined4 param_2,int param_3,undefined4 
 
 {
   int iVar1;
-  
+
   if (*param_1 != 0) {
     iVar1 = *(int *)(*param_1 + 4);
     if (iVar1 != 0) {
@@ -37,5 +36,3 @@ undefined4 func_088B9C38(int *param_1,undefined4 param_2,int param_3,undefined4 
   }
   return 0;
 }
-
-

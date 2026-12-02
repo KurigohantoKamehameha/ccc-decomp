@@ -1,4 +1,3 @@
-/* 0x08988D40 — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -388,4 +387,3 @@ static const float huge = 1.0e30;
  do { ieee_float_shape_type sf_u; sf_u.word = (i0); (x) = sf_u.value; } while (0);
  return x;
 }
-

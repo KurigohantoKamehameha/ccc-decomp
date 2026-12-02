@@ -1,4 +1,3 @@
-/* 0x088D4638 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -32,7 +31,7 @@ int func_088D4638(int param_1,undefined4 param_2)
 {
   int iVar1;
   uint uVar2;
-  
+
   func_0890EF1C(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2CF20;
   *(undefined **)(param_1 + 0x48) = &D_08A2CF58;
@@ -59,5 +58,3 @@ int func_088D4638(int param_1,undefined4 param_2)
   func_088D47B8(param_1);
   return param_1;
 }
-
-

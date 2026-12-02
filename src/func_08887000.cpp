@@ -1,4 +1,3 @@
-/* 0x08887000 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct T; struct P2 { int a, b; };
 extern "C" T *D_08A28B28; extern "C" P2 D_08B64FF8;
 extern "C" void *func_088E1994(unsigned); extern "C" void func_08887670(T *);

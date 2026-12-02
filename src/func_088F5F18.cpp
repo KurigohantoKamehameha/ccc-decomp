@@ -1,5 +1,3 @@
-/* 0x088F5F18 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Destroys every object in the list at +0x50 (func_088F6070 on each). */
 struct Node { void* data; Node* next; };
 struct Lst { int a; Node* first; };
 struct Ob { char pad[0x50]; Lst list; };

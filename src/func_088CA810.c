@@ -1,4 +1,3 @@
-/* 0x088CA810 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -26,7 +25,7 @@ undefined4 func_088CA810(void)
 
 {
   int iVar1;
-  
+
   iVar1 = func_088CA794();
   if (iVar1 != 0) {
     if (*(int *)(iVar1 + 0x80) < 0) {
@@ -39,5 +38,3 @@ undefined4 func_088CA810(void)
   }
   return 0;
 }
-
-

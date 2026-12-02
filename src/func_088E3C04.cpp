@@ -1,5 +1,3 @@
-/* 0x088E3C04 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Binds an animation source: stores it, takes its frame table and copies a type-3 table (h2 words) into the object. */
 struct H { unsigned short h0, h2; int pad[2]; void* fC; };
 struct Src { int pad[3]; H* fC; };
 struct Obj { int w[256]; int f400; int f404; void* f408; Src* f40C; };

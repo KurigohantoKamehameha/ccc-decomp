@@ -1,4 +1,3 @@
-/* 0x0898824C — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct B { int a, b, c, d, e, f, g, h, i; };
 struct L { struct L *next; char t; struct B *b; };
 extern "C" struct L *D_08A2B96C;

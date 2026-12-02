@@ -1,4 +1,3 @@
-/* 0x0898748C — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 struct S2;
 struct S1;
 struct S2 { char pad0[0x8]; unsigned char f8; unsigned char f9; unsigned char fA; unsigned char fB; };

@@ -1,5 +1,3 @@
-/* 0x088F03DC — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Looks up id (< 0x400) in the 128-slot table D_08B6ABC0 through the index D_08B69BC0, scanning when the index is -1. */
 struct E16 { int id; int a; int f8; int c; };
 extern "C" int D_08B69BC0[0x400];
 extern "C" E16 D_08B6ABC0[128];

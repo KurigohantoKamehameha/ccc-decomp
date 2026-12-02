@@ -1,4 +1,3 @@
-/* 0x0880BAEC — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" {
 
 typedef int s32;
@@ -35,4 +34,3 @@ void func_0880BAEC(void *arg0)
 }
 
 }
-

@@ -1,5 +1,3 @@
-/* 0x089478D8 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Straight-line function, drafted by tools/translate.py (fields named by offset). */
 struct S1;
 struct S2;
 struct S1 { char pad0[0x10]; float f10; float f14; float f18; float f1C; };

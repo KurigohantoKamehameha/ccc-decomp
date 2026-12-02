@@ -1,5 +1,3 @@
-/* 0x0896F2B0 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -61,4 +59,3 @@ void func_0896F2B0(s32 arg0)
   }
   *(*((void ***) (((s8 *) D_08AF0D30) + 0x3C))) = var_s2;
 }
-

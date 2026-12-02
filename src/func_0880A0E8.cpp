@@ -1,4 +1,3 @@
-/* 0x0880A0E8 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct S { char pad[0x3F0]; int x; };
 extern "C" void func_088FCF98(void *, int, void *);
 extern "C" void *memcpy(void *, const void *, unsigned);

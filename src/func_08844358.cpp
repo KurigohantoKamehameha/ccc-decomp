@@ -1,4 +1,3 @@
-/* 0x08844358 — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" {
 
 typedef int s32;
@@ -48,4 +47,3 @@ void func_08844358(void *arg0)
 }
 
 }
-

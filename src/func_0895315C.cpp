@@ -1,5 +1,3 @@
-/* 0x0895315C — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Small function with calls or branches, drafted by tools/translate2.py (fields named by offset). */
 struct S1;
 struct S1 { int f0; int f4; int f8; int fC; int f10; int f14; char pad18[0x4]; short f1C; unsigned char f1E; unsigned char f1F; unsigned char f20; };
 extern "C" int func_089530EC();

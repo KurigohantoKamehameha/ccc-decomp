@@ -1,4 +1,3 @@
-/* 0x0889A618 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct T;
 extern "C" struct T *D_08A28D60;
 extern "C" void *func_088E1994(unsigned);

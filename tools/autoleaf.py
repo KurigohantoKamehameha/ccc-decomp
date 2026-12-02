@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""Draft C for tiny leaf functions (no calls, no branches): field getters/setters and constants.
-
-usage: autoleaf.py OUT.py FUNC...   -> writes CANDS for tools/gccmatch.py
-Handles lw/lh/lhu/lb/lbu/sw/sh/sb off(param), li/lui/ori/addiu/addu moves, return in v0 (v0:v1 as
-long long). Each pointer parameter gets its own struct with the fields at the offsets used.
-"""
 import re
 import sys
 
@@ -14,7 +8,6 @@ import lm
 LOADS = {'lw': 'int', 'lh': 'short', 'lhu': 'unsigned short', 'lb': 'signed char', 'lbu': 'unsigned char'}
 STORES = {'sw': 'int', 'sh': 'short', 'sb': 'char'}
 PARAMS = ['a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3']
-
 
 def body(name):
     m = re.search(r'^[gj]label %s\n(.*?)^endlabel %s' % (name, name), lm.TXT, re.M | re.S)
@@ -26,7 +19,6 @@ def body(name):
             ins.append((mm.group(1), ops))
     return ins
 
-
 def imm(s):
     s = s.strip()
     m = re.match(r'\(0x([0-9A-F]+) >> 16\)', s)
@@ -37,15 +29,14 @@ def imm(s):
         return int(m.group(1), 16) & 0xFFFF
     return int(s, 0)
 
-
 def draft(name):
     ins = body(name)
     if not ins or ins[-2][0] != 'jr' or ins[-2][1] != ['$ra']:
         return None
-    seq = ins[:-2] + ins[-1:]           # delay slot runs before the return
-    reg = {}                            # reg -> (expr, type)
+    seq = ins[:-2] + ins[-1:]
+    reg = {}
     used = set()
-    fields = {}                         # param -> {off: type}
+    fields = {}
     stmts = []
     for op, a in seq:
         a = [x.lstrip('$') for x in a]
@@ -151,7 +142,6 @@ def draft(name):
             rt, name, ', '.join(params) or 'void', ' '.join(stmts), (' return %s;' % ret) if ret else '')
         out.append(r)
     return out
-
 
 if __name__ == '__main__':
     C = {}

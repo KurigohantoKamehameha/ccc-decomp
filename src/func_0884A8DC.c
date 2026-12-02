@@ -1,5 +1,3 @@
-/* 0x0884A8DC — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -33,4 +31,3 @@ void func_0884A8DC(int param_1, undefined4 param_2, undefined1 param_3)
   }
   return;
 }
-

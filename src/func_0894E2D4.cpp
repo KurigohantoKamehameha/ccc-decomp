@@ -1,5 +1,3 @@
-/* 0x0894E2D4 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Function with calls or branches, drafted by tools/translate2.py (fields named by offset). */
 extern "C" int func_0894D910();
 extern "C" int sceGuTexFunc(int, int);
 extern "C" int sceGuTexFilter(int, int);

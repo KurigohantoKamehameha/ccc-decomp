@@ -1,4 +1,3 @@
-/* 0x089A3244 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct T { char p0[0xC]; void *fC; };
 extern "C" char D_08A2CA48[1];
 extern "C" void func_089A32F8(void *);

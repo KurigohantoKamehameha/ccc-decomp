@@ -1,5 +1,3 @@
-/* 0x088E766C — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Returns the cached object for id, loading and caching it on a miss. */
 extern "C" int D_08A29788;
 extern "C" void* D_08A2979C;
 extern "C" void* func_088F04B8(int);

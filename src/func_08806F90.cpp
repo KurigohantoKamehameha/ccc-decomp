@@ -1,4 +1,3 @@
-/* 0x08806F90 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" {
 
 typedef struct P P;
@@ -30,4 +29,3 @@ extern void func_08806F90(struct P *p)
 }
 
 }
-

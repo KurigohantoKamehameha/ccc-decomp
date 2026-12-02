@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Save every score-0 permuter output in /tmp/gperm/w that is not in src/cri yet (re-checked by gccmatch)."""
 import glob
 import os
 import subprocess

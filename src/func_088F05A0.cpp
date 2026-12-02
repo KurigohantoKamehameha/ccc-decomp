@@ -1,4 +1,3 @@
-/* 0x088F05A0 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct S1;
 struct S1 { int f0; int f4; int f8; int fC; };
 extern "C" char func_088F0594[];

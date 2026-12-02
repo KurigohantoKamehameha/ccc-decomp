@@ -1,5 +1,3 @@
-/* 0x088F6070 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Unlinks an object from its list and deletes it. */
 struct Node { void* data; Node* next; };
 struct Lst { int a; Node* first; };
 struct Ob { char pad[0x50]; Lst list; };

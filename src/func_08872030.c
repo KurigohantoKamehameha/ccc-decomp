@@ -1,5 +1,3 @@
-/* 0x08872030 — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -30,4 +28,3 @@ uchar func_08872030(void)
   }
   uVar1 = func_0890F210(D_08A28778);
 }
-

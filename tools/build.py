@@ -1,13 +1,4 @@
 #!/usr/bin/env python3
-"""Assemble the split FATE_MAIN, link it at 0x08804000 and check it matches the original.
-
-usage: build.py [--eboot OUT]     (run from the repo root, after `python3 -m splat split ccc.yaml`)
-
-Steps: every .s under asm/ (and later src/ .c files) -> build/*.o, link with fate_main.ld,
-objcopy to a flat image, compare with bin/jp_image.bin (the relocated original made by
-tools/relocate.py). With --eboot, the image is turned back into a PRX using the original's
-headers and relocation tables (tools/relocate.unrelocate) and written to OUT.
-"""
 import hashlib
 import os
 import subprocess
@@ -15,17 +6,15 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from relocate import unrelocate  # noqa: E402
+from relocate import unrelocate
 
 AS = ['mips-linux-gnu-as', '-EL', '-march=allegrex', '-mabi=eabi', '-G0', '-no-pad-sections', '-Iinclude']
 LD = 'mips-linux-gnu-ld'
-
 
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         sys.exit('FAILED: %s\n%s%s' % (' '.join(cmd), r.stdout, r.stderr[-4000:]))
-
 
 def main():
     srcs = []
@@ -64,7 +53,6 @@ def main():
         eboot = unrelocate(orig, built)
         open(out, 'wb').write(eboot)
         print('%s: %s' % (out, 'identical to bin/jp_dump.bin' if eboot == orig else 'differs from original'))
-
 
 if __name__ == '__main__':
     main()

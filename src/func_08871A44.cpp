@@ -1,4 +1,3 @@
-/* 0x08871A44 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct M { int x; };
 struct C { unsigned char st; };
 struct S { char pad[0x50]; M m50; char p54[0xB0 - 0x54]; M mB0; char pB4[0xC4 - 0xB4]; C c; };

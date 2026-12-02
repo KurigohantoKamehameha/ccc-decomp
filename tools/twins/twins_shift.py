@@ -13,9 +13,7 @@ def imms(n):
 C = {}
 for n in miss:
     for s in d['CANDS'].get(n, []):
-        # twin name: the function defined in s is n already; recover twin by opcode sig
         pass
-# need the twin name: rebuild pairs
 src = d['src']; groups = d['groups']
 for g, v in groups.items():
     done = [(x, a) for x, a in v if a in src]
@@ -30,7 +28,6 @@ for g, v in groups.items():
             vs = []
             def sub(s, f):
                 return re.sub(r'\b0x([0-9A-Fa-f]+)\b', lambda m: hex(f(int(m.group(1), 16))).upper().replace('0X', '0x'), s)
-            # direct literal substitution of twin immediates by target immediates
             mp = dict(pairs)
             vs.append(sub(s, lambda L: mp.get(L, L)))
             for dl in deltas:

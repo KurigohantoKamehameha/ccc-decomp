@@ -1,8 +1,4 @@
 #!/bin/bash
-# One-shot Ghidra headless analysis of the game image with the Allegrex module (runs in WSL).
-# usage (inside WSL): CCC_DIR=/mnt/d/CCC bash tools/ghidra/wsl_ghidra.sh [OUTDIR]
-# CCC_DIR holds ghidra/{ghidra.zip,allegrex.zip,jdk.tgz} and ghidra_in/ (from tools/ghidra/mkinputs.py).
-# Output: OUTDIR/sigs.txt (recovered signatures) and OUTDIR/c/<func>.c (decompiled C), log in OUTDIR/log.txt.
 set -e
 D=${CCC_DIR:-/mnt/d/CCC}; G=$HOME/ghidra; IN=${GHIDRA_IN:-$D/ghidra_in}; OUT=${1:-$D/ghidra_out}
 mkdir -p $G && cd $G

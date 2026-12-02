@@ -1,4 +1,3 @@
-/* 0x089A0304 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct P { int a, b; };
 extern "C" const P D_089B4D8C;
 struct T { P x; P y; int f10; unsigned char b14; unsigned char b15; };

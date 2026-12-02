@@ -1,5 +1,4 @@
 #!/bin/bash
-# sdiff.sh FUNC SRCFILE [flags]  -- compile with SNC and show target vs ours side by side
 F=$1; S=$2; FL=${3:--O2}; ext=${EXT:-cpp}
 cp "$S" /opt/sncw/sd.$ext
 cd /opt/sncw && TMPDIR=/opt/snct /opt/wibo /opt/snc/pspsnc.exe $FL -c sd.$ext -o sd.o 2>&1 | grep -i error | head -3

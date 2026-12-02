@@ -1,17 +1,10 @@
 #!/usr/bin/env python3
-"""Build a harness snippet from a batch file of candidate sources.
-
-usage: batch_js.py BATCH.py > snippet.js
-BATCH.py defines CANDS = {"func_name": ["src variant 1", ...], ...} and optional PRE (common
-header prepended to every variant). The snippet reports, per function, the index of the
-first matching variant or the best mismatch.
-"""
 import json
 import runpy
 import sys
 
 sys.path.insert(0, 'tools')
-from target import lines_of  # noqa: E402
+from target import lines_of
 
 b = runpy.run_path(sys.argv[1])
 pre = b.get('PRE', '')

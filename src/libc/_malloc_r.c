@@ -1,4 +1,3 @@
-/* 0x089913AC — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned int size_t;
 typedef int ptrdiff_t;
 typedef int wchar_t;
@@ -632,4 +631,3 @@ void* _malloc_r(struct _reent *reent_ptr, size_t bytes)
   return ((void*)((char*)(victim) + 2*(sizeof(size_t))));
 }
 extern void __malloc_update_mallinfo(void);
-

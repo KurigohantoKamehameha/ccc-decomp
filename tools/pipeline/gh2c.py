@@ -1,8 +1,3 @@
-"""Ghidra decompiler output -> compilable C drafts for gccmatch.
-
-usage (as a CANDS module): GH_DIR=dir_with_c_files GH_SIGS=sigs.txt GH_NAMES=names.json python3 -c ...
-Functions: gh_to_c(name, text, sigs, addr2name) -> C source.
-"""
 import json, os, re, glob, sys
 
 HDR = r'''typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
@@ -62,7 +57,7 @@ def load_sigs(path):
 def fix_proto(proto, name):
     p = re.sub(r'\b(\w+)\s*\(', name + '(', proto, count=1) if name else proto
     p = p.replace('undefined ', 'void ', 1) if p.startswith('undefined ') else p
-    p = re.sub(r'\b__\w+\b', '', p)   # calling-convention keywords
+    p = re.sub(r'\b__\w+\b', '', p)
     return p
 
 UNPROTO_ALL = False
@@ -93,7 +88,7 @@ _N2A = None
 LIBP = {k: v + ';' for k, v in json.load(open('/opt/game/libprotos.json')).items()} if os.path.exists('/opt/game/libprotos.json') else {}
 def gh_to_c(name, text, sigs, a2n):
     s = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
-    s = re.sub(r'\(\s*\w+\s*\(\*\)\s*\[\s*\w*\s*\]\s*\)', '(void *)', s)   # array-pointer casts
+    s = re.sub(r'\(\s*\w+\s*\(\*\)\s*\[\s*\w*\s*\]\s*\)', '(void *)', s)
     s = re.sub(r'\b(\w+)\._(\d+)_(\d+)_\b', lambda m: '(*(%s *)((char *)&%s + %s))' % ({'1': 'unsigned char', '2': 'unsigned short', '4': 'unsigned int'}.get(m.group(3), 'unsigned char'), m.group(1), m.group(2)), s)
     externs = {}
     calls = set()
@@ -121,7 +116,6 @@ def gh_to_c(name, text, sigs, a2n):
         if m.group(1) in sigs and m.group(1) != name: calls.add(m.group(1))
     for m in re.finditer(r'\b(func_[0-9A-F]{8})\s*\(', s):
         if m.group(1) != name: calls.add(m.group(1))
-    # address-like constants -> symbol addresses
     def addrc(m):
         v = int(m.group(0), 16)
         if 0x08800000 <= v < 0x08C00000:

@@ -1,5 +1,3 @@
-# usage: NLB=<OUT of build.sh> PAIRS=tools/newlib/pairs.txt GCC_FLAGSETS='-O2|-O5' tools/gccmatch.py OUTDIR tools/newlib/rename_match.py
-"""Pairs (target, obj, newlib func) -> CANDS with symbols renamed to the target's names (from relocations)."""
 import re, sys, os, glob, subprocess
 sys.path.insert(0, '/home/claude/ccc-decomp/tools')
 from target import lines_of
@@ -37,7 +35,6 @@ for tgt, objn, fn in PAIRS:
             if a[0] in ren and ren[a[0]] != b: print('conflict', tgt, a[0], ren[a[0]], b, file=sys.stderr)
             ren.setdefault(a[0], b)
     s = open('%s/i/%s.c' % (BASE, objn)).read()
-    # other functions defined in this file keep unique names so they can't clash with target names
     s = re.sub(r'\b(%s)\b' % '|'.join(map(re.escape, sorted(ren, key=len, reverse=True))), lambda m: ren[m.group(1)], s)
     C.setdefault(tgt, []).append(s)
     print(tgt, ren, file=sys.stderr)

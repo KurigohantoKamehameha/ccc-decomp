@@ -1,4 +1,3 @@
-/* 0x08976E1C — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fpsp-store-order. */
 struct C { void* f0; void* f4; void* f8; void* fC; void* f10; void* f14; void* f18; int f1C, f20, f24, f28, f2C, f30; };
 struct S { char p0[0x64]; int f64; int f68; char p1[0x74 - 0x6C]; int f74, f78, f7C, f80, f84, f88; void* f8C; char f90[0xD8 - 0x90]; int fD8; char fDC[0x20]; };
 void* criCond_Create(void*, int); void func_089844F0(void*, int, int); int func_089853F4(int, int, struct C*);

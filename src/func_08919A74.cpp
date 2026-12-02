@@ -1,4 +1,3 @@
-/* 0x08919A74 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" {
 
 typedef int s32;
@@ -53,4 +52,3 @@ f32 func_08919A74(f32 arg0, f32 arg1)
 }
 
 }
-

@@ -1,5 +1,3 @@
-/* 0x088F030C — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Creates the 0x48-byte manager singleton (base ctor, vtable D_08A2D4B0, registered with D_08A29A48) into D_08A29830. */
 struct C { char pad[0x44]; void* vt; };
 extern "C" void* func_088E1994(unsigned int);
 extern "C" void func_0890EF1C(C*, int);

@@ -1,4 +1,3 @@
-/* 0x0883D4EC — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -29,7 +28,7 @@ void func_0883D4EC(int param_1)
 {
   int iVar1;
   int iVar2;
-  
+
   iVar2 = 0;
   do {
     iVar1 = func_0883C830(param_1 + 0x8c,iVar2);
@@ -40,5 +39,3 @@ void func_0883D4EC(int param_1)
   } while (iVar2 < 4);
   return;
 }
-
-

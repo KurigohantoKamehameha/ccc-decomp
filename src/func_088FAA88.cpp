@@ -1,5 +1,3 @@
-/* 0x088FAA88 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Deleting destructor (heap 3) of the resource holder. */
 struct R { void* f0; };
 extern "C" void func_088FAAE0(R*);
 extern "C" void* func_088E1918(int);

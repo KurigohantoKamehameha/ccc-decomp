@@ -1,4 +1,3 @@
-/* 0x08956A28 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -38,8 +37,6 @@ int sceGuDepthMask();
 int sceGuDisable();
 void sceGuTexOffset(float u, float v);
 
-
-
 void func_08956A28(void)
 
 {
@@ -69,5 +66,3 @@ void func_08956A28(void)
   }
   return;
 }
-
-

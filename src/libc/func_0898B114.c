@@ -1,4 +1,3 @@
-/* 0x0898B114 — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -392,4 +391,3 @@ C6 = -1.1359647598e-11;
      return a - (hz - (z*r-x*y));
  }
 }
-

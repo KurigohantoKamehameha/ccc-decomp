@@ -1,4 +1,3 @@
-/* 0x0898C3B8 — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -311,4 +310,3 @@ _wrapup_reent(struct _reent *ptr)
   if (ptr->__cleanup)
     (*ptr->__cleanup) (ptr);
 }
-

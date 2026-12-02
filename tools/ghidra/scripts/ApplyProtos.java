@@ -1,4 +1,3 @@
-// Applies known prototypes (name<TAB>C prototype per line) as user-defined signatures.
 import ghidra.app.script.GhidraScript;
 import ghidra.app.util.parser.FunctionSignatureParser;
 import ghidra.app.cmd.function.ApplyFunctionSignatureCmd;

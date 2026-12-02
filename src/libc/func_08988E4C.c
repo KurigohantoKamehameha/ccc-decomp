@@ -1,4 +1,3 @@
-/* 0x08988E4C — matches SNC 1.2.7503.0 -O5. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -380,4 +379,3 @@ static const float one=1.0;
      }
  }
 }
-

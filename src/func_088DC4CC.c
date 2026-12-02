@@ -1,4 +1,3 @@
-/* 0x088DC4CC — matches SNC 1.2.7503.0 -O2. */
 typedef struct Node { struct Obj *obj; struct Node *next; } Node;
 typedef struct Obj { char pad[0xE8]; int id; unsigned int flags; char pad2[0x120 - 0xF0]; char name[1]; } Obj;
 extern char *D_08B64958[1];
@@ -19,5 +18,3 @@ void func_088DC4CC(int id, int on) {
         }
     }
 }
-
-

@@ -1,5 +1,3 @@
-/* 0x088AF750 — matches SNC 1.2.7503.0 -O2. */
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -30,4 +28,3 @@ void func_088AF750(s32 arg0)
     func_088AF710();
   }
 }
-

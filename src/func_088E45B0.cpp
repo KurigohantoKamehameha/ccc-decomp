@@ -1,5 +1,3 @@
-/* 0x088E45B0 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Registers a new entry under id in the 256-slot table D_08B672D8 (fails if the id exists or the table is full). */
 struct Ent { int id; int f4; int f8; int fC; int f10; int f14; };
 extern "C" Ent D_08B672D8[256];
 extern "C" void* func_088E43D8(void*, Ent*, int, void*);

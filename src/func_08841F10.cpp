@@ -1,4 +1,3 @@
-/* 0x08841F10 — matches SNC 1.2.7503.0 -O2 -Xc=cp. m2c draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef int s32;
@@ -25,4 +24,3 @@ void func_08841F10(void *arg0, s32 arg1, s32 arg2)
 }
 
 }
-

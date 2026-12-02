@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Turn permuter score-0 outputs into a batch for exact verification.
-
-usage: permcollect.py COLLECT_DIR OUT_BATCH.py
-COLLECT_DIR/<func>/source.c (plain C from the permuter) and flags.txt. The source is wrapped in
-extern "C" { } as the permuter's compile script does; tools/lm.py + the runner then re-check it
-with resolved relocations before tools/autosave.py keeps it.
-"""
 import os
 import sys
 

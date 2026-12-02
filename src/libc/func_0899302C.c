@@ -1,4 +1,3 @@
-/* 0x0899302C — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -389,4 +388,3 @@ static const double zero = 0.0;
  z = y*log10_2lo + ivln10*func_08992768(x);
  return z+y*log10_2hi;
 }
-

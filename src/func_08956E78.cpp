@@ -1,4 +1,3 @@
-/* 0x08956E78 — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" void *func_088E1918(int); extern "C" void func_0890E7CC(void *, void *);
 template<class T> struct R { T *p; R(T *q) : p(q) {} };
 struct P { int x; static void operator delete(void *p){ func_0890E7CC(func_088E1918(3), p); } };

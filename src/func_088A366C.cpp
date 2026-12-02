@@ -1,4 +1,3 @@
-/* 0x088A366C — matches SNC 1.2.7503.0 -O2 CPP. */
 struct P2 { int a, b; };
 struct T;
 extern "C" T *D_08A28F30; extern "C" P2 D_08B65580;

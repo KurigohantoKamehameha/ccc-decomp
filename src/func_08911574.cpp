@@ -1,4 +1,3 @@
-/* 0x08911574 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" {
 
 typedef int s32;
@@ -45,4 +44,3 @@ void func_08911574(void)
 }
 
 }
-

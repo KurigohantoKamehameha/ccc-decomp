@@ -1,5 +1,3 @@
-/* 0x0890D9AC — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * File system init: 32-entry pool of 0x70-byte entries, list, and the async I/O handle (priority 2). */
 extern "C" void* D_08B6C46C;
 extern "C" char D_08B6C460[];
 extern "C" int D_08B6C470;

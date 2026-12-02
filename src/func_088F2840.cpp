@@ -1,5 +1,3 @@
-/* 0x088F2840 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Function with calls or branches, drafted by tools/translate2.py (fields named by offset). */
 struct S1;
 struct S1 { int f0; int f4; int f8; };
 extern "C" S1* func_088E1994(int);

@@ -1,5 +1,3 @@
-/* 0x088E32CC — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Matrix stack pop: top of the 32-entry stack at D_08AAE900, or identity when empty, then applies it. */
 struct M { float m[16]; };
 extern "C" M D_08AAE900[];
 extern "C" M* D_08A29724;

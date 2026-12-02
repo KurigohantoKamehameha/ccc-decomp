@@ -1,9 +1,4 @@
 #!/bin/bash
-# permuter compile script: compile.sh input.c -o output.o
-# Builds the candidate with SNC under wibo in the mode its draft was made for (flags.txt next
-# to this script): CPP -> extern "C" {} wrapper, .cpp file (full C++); -Xc=cp -> wrapper, .c file
-# (older C++ dialect); otherwise plain C. Each call works in its own small folder:
-# wibo rescans the working folder on every file lookup, so a crowded /tmp makes it ~500x slower.
 D=$(cd "$(dirname "$0")" && pwd); P=${CCC_PERM:-$HOME/ccc-perm}
 IN=$(realpath "$1"); OUT=$(realpath -m "$3")
 W=$(mktemp -d -p "$P/t"); FL=$(cat "$D/flags.txt"); X=c

@@ -1,4 +1,3 @@
-/* 0x0899FFC8 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" int func_088E3BD8(void*, int);
 extern "C" int func_0890A720(void*, int);
 extern "C" int func_08907780(void*, int);

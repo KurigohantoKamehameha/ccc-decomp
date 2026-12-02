@@ -1,4 +1,3 @@
-/* 0x08915714 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -28,5 +27,3 @@ void func_08915714(undefined4 param_1,int param_2,undefined4 param_3)
   func_0890C820(D_08A29B18 + param_2 * 0xff,0,param_3,0xffffffff,0,0);
   return;
 }
-
-

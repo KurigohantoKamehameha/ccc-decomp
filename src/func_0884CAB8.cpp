@@ -1,4 +1,3 @@
-/* 0x0884CAB8 — matches SNC 1.2.7503.0 -O2 -Xc=cp. m2c draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef int s32;
@@ -29,4 +28,3 @@ s32 func_0884CAB8(void *arg0, s32 arg1)
 }
 
 }
-

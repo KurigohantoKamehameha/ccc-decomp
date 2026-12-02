@@ -1,5 +1,3 @@
-/* 0x088B75CC — matches SNC 1.2.7503.0 -O2. */
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -40,4 +38,3 @@ void func_088B75CC(s32 arg0, s32 arg1, unsigned int arg2)
     }
   }
 }
-

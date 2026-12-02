@@ -1,4 +1,3 @@
-/* 0x088CC8B8 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -38,5 +37,3 @@ int func_088CC8B8(int param_1)
   func_0898D2BC(param_1 + 0x280,0,7);
   return param_1;
 }
-
-

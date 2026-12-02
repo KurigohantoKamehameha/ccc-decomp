@@ -1,5 +1,3 @@
-/* 0x088E14D0 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Copies 128-byte entry idx (after a 32-byte header) if it is in range. */
 struct P { int a, b; };
 struct B80 { P e[16]; };
 struct Blk { int pad[8]; B80 b[1]; };

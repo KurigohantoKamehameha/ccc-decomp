@@ -1,4 +1,3 @@
-/* 0x089868C0 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 struct S1;
 struct S2;
 struct S1 { unsigned char f0; unsigned char f1; unsigned char f2; unsigned char f3; };

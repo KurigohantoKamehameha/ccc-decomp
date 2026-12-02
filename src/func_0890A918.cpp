@@ -1,4 +1,3 @@
-/* 0x0890A918 — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" {
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
@@ -26,7 +25,7 @@ undefined4 func_0890A918(float param_1,int *param_2,char *param_3,undefined4 *pa
 {
   int iVar1;
   int local_20;
-  
+
   if ((*param_2 != 0) && (*(int *)(*param_2 + 0x10) != 0)) {
     local_20 = 0;
     iVar1 = func_0890A9FC(param_2,param_3);
@@ -42,6 +41,4 @@ undefined4 func_0890A918(float param_1,int *param_2,char *param_3,undefined4 *pa
   return 0;
 }
 
-
 }
-

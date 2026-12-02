@@ -1,5 +1,3 @@
-/* 0x0897A044 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
-
 extern int D_08AF1478;
 extern volatile int D_08AF1470;
 extern volatile unsigned int D_08AF1474;
@@ -21,4 +19,3 @@ extern int func_0897A044(int p0, int p1, int p2)
   }
   return 0;
 }
-

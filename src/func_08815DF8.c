@@ -1,4 +1,3 @@
-/* 0x08815DF8 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -29,7 +28,7 @@ undefined4 func_08815DF8(undefined4 param_1)
   undefined4 uVar2;
   undefined4 local_20;
   undefined4 local_1c;
-  
+
   local_20 = 0;
   local_1c = 0;
   iVar1 = func_08815E68(param_1,&local_20,&local_1c);
@@ -39,5 +38,3 @@ undefined4 func_08815DF8(undefined4 param_1)
   uVar2 = func_08815EAC(param_1,&local_20,&local_1c);
   return uVar2;
 }
-
-

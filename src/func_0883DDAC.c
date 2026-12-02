@@ -1,5 +1,3 @@
-/* 0x0883DDAC — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -32,4 +30,3 @@ void func_0883DDAC(unsigned int *param_1, int param_2, unsigned char param_3)
   }
   return;
 }
-

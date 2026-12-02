@@ -1,5 +1,3 @@
-/* 0x089860B8 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
-
 extern int sceDisplayGetVcount();
 extern int sceDisplayWaitVblankStartCB();
 extern int sceKernelDelayThreadCB(int);
@@ -23,4 +21,3 @@ extern int func_089860B8(int p0)
   sceKernelDelayThreadCB(1000);
   return r2;
 }
-

@@ -1,5 +1,3 @@
-/* 0x08841178 — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -39,5 +37,3 @@ void func_08841178(int param_1, int param_2)
   }
   return;
 }
-
-

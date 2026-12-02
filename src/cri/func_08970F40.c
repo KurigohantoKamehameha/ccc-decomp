@@ -1,5 +1,3 @@
-/* 0x08970F40 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float . */
-
 typedef struct S S;
 extern char D_08A21DA8[1];
 extern char D_08A21DB4[1];
@@ -34,4 +32,3 @@ int func_08970F40(struct S *s, int *out)
   func_08984A78(1, D_08A21DB4, -2);
   return 0;
 }
-

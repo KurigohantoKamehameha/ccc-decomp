@@ -1,5 +1,3 @@
-/* 0x08840E80 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Small function with calls or branches, drafted by tools/translate2.py (fields named by offset). */
 struct S1;
 struct S1 { int f0; char pad4[0x1124]; int f1128; };
 extern "C" int func_08807764(int);

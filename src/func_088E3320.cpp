@@ -1,5 +1,3 @@
-/* 0x088E3320 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Matrix stack push: copies the matrix onto the stack if there is room, then applies it. */
 struct M { float m[16]; };
 extern "C" M D_08AAE900[];
 extern "C" M* D_08A29724;

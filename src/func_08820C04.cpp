@@ -1,4 +1,3 @@
-/* 0x08820C04 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct D { char pad[0xC]; int k; };
 struct N { struct D *data; struct N *next; };
 struct G { char pad[0x91C]; struct { struct N head; char rest[0x1C10 - 8]; } l[4]; };

@@ -1,4 +1,3 @@
-/* 0x088798E0 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct PMF { short d; short i; void *f; };
 struct S { char pad[0x50]; char m50[0xB0]; char m100[0x10]; int st; };
 extern "C" struct PMF D_089B5398;

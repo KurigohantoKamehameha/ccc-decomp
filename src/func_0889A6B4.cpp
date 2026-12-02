@@ -1,4 +1,3 @@
-/* 0x0889A6B4 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct M { int x; };
 struct S { char pad[0x50]; M m50; };
 extern "C" int func_088B6C88(M *); extern "C" void func_0889A68C(M *); extern "C" void func_088B8F00(M *);

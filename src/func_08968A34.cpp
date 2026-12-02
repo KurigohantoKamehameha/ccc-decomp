@@ -1,4 +1,3 @@
-/* 0x08968A34 — matches SNC 1.2.7503.0 -O2 CPP. Hand draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef struct T T;
@@ -22,4 +21,3 @@ extern void func_08968A34(unsigned char a)
 }
 
 }
-

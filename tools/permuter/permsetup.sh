@@ -1,5 +1,4 @@
 #!/bin/bash
-# Rebuilds the permuter environment in the VM home (it may not survive between sessions).
 set -e
 T=$HOME/mnt/CCC/tools
 mkdir -p $HOME/w && cd $HOME/w

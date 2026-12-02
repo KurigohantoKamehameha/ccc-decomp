@@ -1,4 +1,3 @@
-/* 0x0895FFE4 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -32,7 +31,7 @@ void func_0895FFE4(undefined4 *param_1,int param_2,undefined4 param_3)
   uint *puVar1;
   uint *puVar2;
   undefined1 auStack_110 [256];
-  
+
   puVar2 = (uint *)(param_1[2] + param_2 * 0x6c0);
   if ((puVar2 != (uint *)0x0) && ((*puVar2 & 1) != 0)) {
     func_0898D2BC(auStack_110,0,0xff);
@@ -44,5 +43,3 @@ void func_0895FFE4(undefined4 *param_1,int param_2,undefined4 param_3)
   }
   return;
 }
-
-

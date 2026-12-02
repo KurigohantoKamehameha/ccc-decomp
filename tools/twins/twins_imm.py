@@ -1,5 +1,3 @@
-"""twins.py candidates with differing immediates substituted: for every position where the
-matched twin and the target differ only in an immediate, rewrite that literal in the source."""
 import runpy, re, sys, io, contextlib
 with contextlib.redirect_stderr(io.StringIO()):
     d = runpy.run_path('/home/claude/ccc-decomp/tools/twins/twins.py')
@@ -34,7 +32,7 @@ for g, v in groups.items():
                 for p, q in ren.items():
                     for pf in forms(p):
                         t = re.sub(r'(?<![\w.])%s(?![\w.])' % re.escape(pf), '@@%d@@' % q, t)
-                    for pp in (p - 1, p + 1):  # n+1 written as n, compares written off by one
+                    for pp in (p - 1, p + 1):
                         pass
                 t = re.sub(r'@@(-?\d+)@@', lambda m: hex(int(m.group(1))) if abs(int(m.group(1))) > 9 else m.group(1), t)
                 if t != s: C.setdefault(n, []).append(t)

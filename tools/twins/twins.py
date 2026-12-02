@@ -1,15 +1,11 @@
-"""CANDS for unmatched game functions whose opcode sequence equals an already matched one:
-the twin's source with symbols renamed position by position (from the two functions' asm)."""
 import re, glob, sys, collections, os, pickle
 sys.path.insert(0, '/home/claude/ccc-decomp/tools'); os.chdir('/home/claude/ccc-decomp')
 import lm, rabbitizer
 from target import lines_of
 txt = lm.TXT
 F = [(n, int(a, 16)) for n, s, a in re.findall(r'^nonmatching (\w+), (0x[0-9A-F]+)\n\nglabel \w+\n\s*/\* [0-9A-F]+ ([0-9A-F]{8})', txt, re.M)]
-src = {}
-for f in glob.glob('src/*.cpp') + glob.glob('src/*.c') + glob.glob('src/*/*.c') + glob.glob('src/*/*.cpp'):
-    m = re.search(r'0x([0-9A-F]{8})', open(f).read())
-    if m: src[int(m.group(1), 16)] = f
+import matches
+src = {a: p for p, (a, _, _) in matches.load().items()}
 game = lambda a: a < 0x0896E000 or 0x0899EFF8 <= a < 0x089A67AC
 def sig(n):
     try: return tuple(rabbitizer.Instruction(w).getOpcodeName() for w in lm.func_words(n)[0])
@@ -39,7 +35,6 @@ for g, v in groups.items():
                     ren[x] = y
             if not ok: continue
             s = open(src[ta]).read()
-            s = re.sub(r'^/\*.*?\*/\n', '', s, count=1, flags=re.S)
             s = re.sub(r'\b(%s)\b' % '|'.join(map(re.escape, sorted(ren, key=len, reverse=True))), lambda m: ren[m.group(1)], s)
             C.setdefault(n, []).append(s)
 CANDS = C

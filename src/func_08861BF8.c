@@ -1,4 +1,3 @@
-/* 0x08861BF8 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -30,7 +29,7 @@ func_08861BF8(undefined4 param_1,undefined4 param_2,int param_3,undefined4 param
   int iVar2;
   int iVar3;
   undefined4 uVar4;
-  
+
   iVar1 = func_0886250C(param_1,param_2,param_7);
   iVar2 = func_0886250C(param_1,param_4,param_8);
   iVar3 = func_0886250C(param_1,param_6,uStackX_0);
@@ -55,5 +54,3 @@ func_08861BF8(undefined4 param_1,undefined4 param_2,int param_3,undefined4 param
   }
   return uVar4;
 }
-
-

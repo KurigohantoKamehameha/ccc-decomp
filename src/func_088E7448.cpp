@@ -1,5 +1,3 @@
-/* 0x088E7448 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Appends a 2D draw command to the tail of its layer/priority list (negative priority goes through a remap into the second table). */
 struct Cmd { int type; Cmd* next; int f8; };
 struct Lay { int a; Cmd** tails; };
 extern "C" Lay* D_08B69ADC;

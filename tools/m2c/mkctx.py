@@ -1,4 +1,3 @@
-"""Prototypes of every matched function (from src/) as an m2c context: real argument counts/types."""
 import re, glob, os
 os.chdir('/home/claude/ccc-decomp')
 P = {}
@@ -25,7 +24,6 @@ for f in glob.glob('src/*.cpp') + glob.glob('src/*/*.c') + glob.glob('src/*/*.cp
             x = re.sub(r'\b\w+\s*$', '', x) if re.search(r'[\w\*]\s+\w+$', x) or '*' in x and re.search(r'\w$', x) else x
             params.append(norm(x))
         P[name] = '%s %s(%s);' % (norm(ret), name, ', '.join(params) or 'void')
-# m2c's own signature for every drafted function (matched ones above take priority)
 for df in glob.glob('/opt/game/d/m2c_*.py'):
     d = {}; exec(open(df).read(), d)
     for n, vs in d['CANDS'].items():

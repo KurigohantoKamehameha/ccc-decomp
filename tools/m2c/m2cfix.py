@@ -1,6 +1,5 @@
 import re
 def ptrfix(s):
-    """m2c writes byte offsets on typed pointers (`p + 0xC` where p is `T *`). Make them byte adds."""
     decls = dict((n, t) for t, n in re.findall(r'\b((?:const )?(?:s8|u8|s16|u16|s32|u32|f32|f64|s64|u64|void|M2C_UNK\w*|struct \w+|\w+)\s*\*+)\s*(\w+)\s*[;,)=]', s))
     def rep(m):
         n, off = m.group(1), m.group(2)

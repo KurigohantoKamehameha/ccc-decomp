@@ -1,4 +1,3 @@
-/* 0x08993290 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" int D_08B6F500;
 extern "C" int func_0896DC04(int);
 struct _reent { int _errno; };

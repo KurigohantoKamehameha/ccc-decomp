@@ -1,4 +1,3 @@
-/* 0x089147F8 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -27,7 +26,7 @@ void * func_089147F8(void *param_1,char *param_2,unsigned char param_3)
 
 {
   size_t sVar1;
-  
+
   func_0898D2BC(param_1,0,0x10);
   if (param_2 != (char *)0x0) {
     sVar1 = strlen(param_2);
@@ -39,5 +38,3 @@ void * func_089147F8(void *param_1,char *param_2,unsigned char param_3)
   *(bool *)((int)param_1 + 0xd) = param_3 != '\0';
   return param_1;
 }
-
-

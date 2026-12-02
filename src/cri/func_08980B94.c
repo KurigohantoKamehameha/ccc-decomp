@@ -1,3 +1,2 @@
-/* 0x08980B94 — matches GCC 3.3.3 PSP build (tools/gcc33) -O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float. */
 typedef struct { char pad[8]; unsigned char b[8]; } T;
 unsigned int func_08980B94(const T* t){ unsigned long long v = (unsigned long long)t->b[0] | ((unsigned long long)t->b[1] << 8) | ((unsigned long long)t->b[2] << 16) | ((unsigned long long)t->b[3] << 24) | ((unsigned long long)t->b[4] << 32) | ((unsigned long long)t->b[5] << 40) | ((unsigned long long)t->b[6] << 48) | ((unsigned long long)t->b[7] << 56); return (unsigned int)v; }

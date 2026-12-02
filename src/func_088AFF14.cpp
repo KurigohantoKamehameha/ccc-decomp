@@ -1,4 +1,3 @@
-/* 0x088AFF14 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct T { char b[0xFC0]; };
 struct P2 { int a, b; };
 extern "C" struct T *D_08A290D0;

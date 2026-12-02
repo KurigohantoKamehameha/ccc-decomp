@@ -1,4 +1,3 @@
-/* 0x08827E24 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct P { char pad[6]; short h; char p2[0x58 - 8]; int w; };
 struct S { char pad[0x1B8C]; struct P *p; };
 extern "C" int func_08826A4C(struct S *);

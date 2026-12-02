@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""Write the inputs of the Ghidra pass (tools/ghidra/wsl_ghidra.sh) into OUTDIR (default ghidra_in/):
-
-  jp_image.bin       the relocated image (copied from bin/jp_image.bin, made by tools/split.sh; never commit)
-  funcs.txt          NAME ADDR for every function splat found (ImportFuncs.java creates them)
-  protos.txt         NAME<TAB>prototype of every matched function in src/ (ApplyProtos.java applies them,
-                     so callers of matched functions decompile with the right argument count and types)
-  symbol_addrs.txt   copy of symbols/symbol_addrs.txt
-  scripts/*.java     the four GhidraScripts
-
-Run from the repo root after tools/split.sh."""
 import glob, os, re, shutil, sys
 
 out = sys.argv[1] if len(sys.argv) > 1 else 'ghidra_in'

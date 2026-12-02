@@ -1,4 +1,3 @@
-/* 0x088C6070 — matches SNC 1.2.7503.0 -O2 CPP. Hand draft tuned by decomp-permuter. */
 extern "C" {
 
 typedef struct Q Q;
@@ -26,4 +25,3 @@ extern void func_088C6070(struct Q *q, int v, unsigned char b)
 }
 
 }
-

@@ -1,10 +1,3 @@
-"""C++-aware mutation search over near-miss drafts, scored by the exact matcher (gccmatch).
-
-usage: mutperm.py POOL.json STATE.json ROUNDS [K] [MAXFUNCS]
-POOL maps func -> [score, source, flags]. STATE keeps the current best per function between runs.
-Each round: for every function, K mutants of its best source (1-3 random mutations each) are
-compiled in one gccmatch batch; an improvement replaces the best, a match is saved to src/.
-"""
 import json, os, random, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from m2cfix2 import fix_args, fix_steps, fix_addr, ptrfix, loopguard3
@@ -36,7 +29,6 @@ SIGN = [('s32', 'u32'), ('int', 'unsigned int'), ('s16', 'u16'), ('s8', 'u8'), (
 def m_sign(s, fn):
     sp = body_span(s, fn)
     if not sp: return s
-    # declarations inside the function and its parameter list
     head = s.rfind('\n', 0, s.find(fn + '(', max(0, sp[0] - 400))) + 1
     region = s[head:sp[1]]
     cands = []
@@ -72,7 +64,6 @@ def m_ne0(s, fn):
     return s[:m.start()] + r + s[m.end():]
 
 def m_temp_cond(s, fn):
-    # hoist an if condition into a local
     sp = body_span(s, fn)
     if not sp: return s
     ms = [m for m in re.finditer(r'\n(\s+)if \(([^()]*(?:\([^()]*\)[^()]*)*)\) \{', s[sp[0]:sp[1]])]

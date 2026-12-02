@@ -1,5 +1,3 @@
-/* 0x0890E6B0 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Allocates from the object's heap with its alignment (file D_089BE770, line 0x120). */
 struct Hp { int f0, f4, f8; unsigned char bC, bD; char p[2]; int f10; int f14; void* vt; };
 extern "C" char D_08A2D050[];
 extern "C" char D_089BE770[];

@@ -1,3 +1,2 @@
-/* 0x0899DFC4 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0 -frename-registers. */
 typedef struct { char p0[0x2C]; int f2C; char p1[0x4C - 0x30]; signed char f4C; unsigned char f4D; signed char f4E; unsigned char f4F, f50; char p2[0x5D - 0x51]; unsigned char f5D; char p3[2]; unsigned char f60, f61, f62, f63; char p4[4]; } E; extern int D_08A2C494; extern unsigned int D_08AF4EC0; extern E D_08AF4ED4[1];
 int func_0899DFC4(unsigned int i, unsigned int v){ if (D_08A2C494 == -1) return 0x80450001; if (i >= D_08AF4EC0) return 0x80450011; if (v >= 0x80) return 0x8045000A; D_08AF4ED4[i].f61 = v; return 0; }

@@ -1,4 +1,3 @@
-/* 0x0887D188 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct S1;
 struct S2;
 struct S3;

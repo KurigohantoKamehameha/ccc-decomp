@@ -1,5 +1,4 @@
 #!/bin/bash
-# usage: collect.sh JOBS_DIR  -> JOBS_DIR/results/ with every match (score 0) plus scores.txt
 J=$(realpath "$1"); R="$J/results"; mkdir -p "$R"; : > "$R/scores.txt"
 for d in "$J"/func_*; do
   f=$(basename "$d")

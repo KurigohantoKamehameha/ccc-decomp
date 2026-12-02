@@ -1,4 +1,3 @@
-/* 0x088D5844 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -41,5 +40,3 @@ int func_088D5844(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
   func_0890F250(D_08A29A48,param_1);
   return param_1;
 }
-
-

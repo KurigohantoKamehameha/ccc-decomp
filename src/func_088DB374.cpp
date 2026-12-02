@@ -1,4 +1,3 @@
-/* 0x088DB374 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 struct D { int f[4]; };
 struct N { struct D *data; struct N *next; };
 extern "C" struct N D_08B64DF8;

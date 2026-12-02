@@ -1,4 +1,3 @@
-// Decompiles every function and writes OUT/c/<name>.c plus OUT/sigs.txt (name, param count, signature).
 import ghidra.app.script.GhidraScript;
 import ghidra.app.decompiler.*;
 import ghidra.program.model.listing.*;

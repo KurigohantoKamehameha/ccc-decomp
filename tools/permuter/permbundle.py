@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""Build a folder of decomp-permuter jobs from saved near-miss drafts (SNC functions only).
-
-usage: permbundle.py OUTDIR MAXSCORE best1.json [best2.json ...]
-
-linux/compile.sh builds each job in its draft's own mode (flags.txt: CPP = .cpp full C++,
--Xc=cp = older C++ dialect on a .c file, else C). Drafts using C++ features are skipped.
-Each best*.json maps FUNC -> [score, source, flags] (written by tools/gccmatch.py).
-For every function that is still unmatched (no src file) the lowest-score SNC draft is kept.
-OUTDIR/FUNC/ gets base.c, target.s, settings.toml and flags.txt; OUTDIR/index.txt lists the
-jobs from the smallest score up (score = differing instructions, function size in words).
-"""
 import glob
 import json
 import os
@@ -50,12 +39,12 @@ for fn, (sc, src, fl) in best.items():
     words = sum(1 for l in body if not l.endswith(':') and not l.strip().startswith('.'))
     d = os.path.join(out, fn)
     s = re.sub(r'/\*.*?\*/', '', src, flags=re.S)
-    while 'extern "C" {' in s:  # drop a wrapping block; compile.sh adds one back
+    while 'extern "C" {' in s:
         i = s.index('extern "C" {'); s = s[:i] + s[i + len('extern "C" {'):]
         j = s.rstrip().rfind('}'); s = s[:j] + s[j + 1:]
     s = s.replace('extern "C" ', 'extern ')
     if re.search(r'\b(template|class|operator|virtual|new|delete|this)\b|::', s):
-        continue  # C++-only draft: the permuter parses plain C
+        continue
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'target.s'), 'w').write(
         '.set noreorder\n.set noat\n.text\n.globl %s\n.type %s, @function\n%s:\n%s\n.size %s, . - %s\n'

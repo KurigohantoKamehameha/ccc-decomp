@@ -1,4 +1,3 @@
-/* 0x08806A20 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" {
 
 typedef int s32;
@@ -35,4 +34,3 @@ void func_08806A20(void)
 }
 
 }
-

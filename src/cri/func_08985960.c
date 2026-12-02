@@ -1,5 +1,3 @@
-/* 0x08985960 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
-
 extern int D_08AF28B8;
 extern int D_08AF2900;
 extern int func_08985574(int);
@@ -31,4 +29,3 @@ extern void func_08985960(void)
     return;
   }
 }
-

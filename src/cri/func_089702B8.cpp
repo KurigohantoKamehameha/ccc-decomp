@@ -1,4 +1,3 @@
-/* 0x089702B8 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
 struct S1;
 struct S1 { char pad0[0x18]; int f18; };
 extern "C" S1* func_08974404();

@@ -1,4 +1,3 @@
-/* 0x0887CC10 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -34,7 +33,7 @@ void func_0887CC10(void *param_1)
 
 {
   int iVar1;
-  
+
   iVar1 = *(int *)((int)param_1 + 0x1300);
   if (iVar1 < 2) {
     if (iVar1 > 0) {
@@ -47,5 +46,3 @@ void func_0887CC10(void *param_1)
   }
   return;
 }
-
-

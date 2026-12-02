@@ -1,4 +1,3 @@
-/* 0x088554BC — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -26,11 +25,9 @@ void func_088554BC(int *param_1,int param_2,int param_3,undefined4 *param_4)
 
 {
   undefined4 uVar1;
-  
+
   func_088B76D0(param_1,param_2,param_3);
   uVar1 = func_088B796C(param_1,param_2);
   *param_4 = uVar1;
   return;
 }
-
-

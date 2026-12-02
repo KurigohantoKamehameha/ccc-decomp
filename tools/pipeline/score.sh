@@ -1,5 +1,4 @@
 #!/bin/sh
-# usage: score.sh CANDS.py FUNC  -> mismatch count per candidate
 cd /home/claude/ccc-decomp; . /opt/sncenv.sh
 n=$(python3 -c "import runpy;print(len(runpy.run_path('$1')['CANDS']['$2']))")
 i=0

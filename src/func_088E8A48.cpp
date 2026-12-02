@@ -1,5 +1,3 @@
-/* 0x088E8A48 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Queues 2D command type 0xD with one argument. */
 struct Cmd { int type; Cmd* next; int f8; };
 extern "C" Cmd* func_088E73C4(int);
 extern "C" int func_088E7448(Cmd*, int, int);

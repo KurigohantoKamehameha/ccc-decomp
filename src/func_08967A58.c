@@ -1,5 +1,3 @@
-/* 0x08967A58 — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -31,4 +29,3 @@ undefined4 func_08967A58(int param_1, int param_2)
   }
   return 1;
 }
-

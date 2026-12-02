@@ -1,5 +1,3 @@
-/* 0x088E1338 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Initialiser for an 8-word record (fields 2 and 4 default to 4 and 0x20); returns it. */
 extern "C" int *func_088E1338(int *p)
 {
     p[0] = 0;

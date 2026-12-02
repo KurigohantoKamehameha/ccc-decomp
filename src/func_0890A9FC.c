@@ -1,4 +1,3 @@
-/* 0x0890A9FC — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -36,7 +35,7 @@ int func_0890A9FC(int *param_1,char *param_2)
   int *piVar2;
   int iVar3;
   int iVar4;
-  
+
   piVar2 = (int *)*param_1;
   if ((piVar2 == (int *)0x0) || (param_2 == (char *)0x0)) {
     return -1;
@@ -56,5 +55,3 @@ int func_0890A9FC(int *param_1,char *param_2)
   }
   return -1;
 }
-
-

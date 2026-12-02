@@ -1,4 +1,3 @@
-/* 0x088A3950 — matches SNC 1.2.7503.0 -O2. */
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -26,21 +25,18 @@ extern char D_089B9F68[1];
 extern char D_089B9F88[1];
 extern int D_08A29AA0;
 
-
 int func_088E45B0();
 int func_088E5674();
 int func_088F072C();
 int func_08911D38();
 int func_089A3694();
 
-
-
 extern int D_08B65580[2];
 void func_088A3950(int param_1)
 
 {
   int iVar1;
-  
+
   if (*(int *)(param_1 + 0x200) == 0) {
     D_08B65580[0] = 0;
     D_08B65580[1] = 0;
@@ -57,5 +53,3 @@ void func_088A3950(int param_1)
   }
   return;
 }
-
-

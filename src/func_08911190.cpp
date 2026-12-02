@@ -1,4 +1,3 @@
-/* 0x08911190 — matches SNC 1.2.7503.0 -O2 CPP. */
 extern "C" {
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
@@ -27,7 +26,7 @@ void func_08911190(int param_1,uint param_2)
 
 {
   int iVar1;
-  
+
   iVar1 = func_089115C0(param_1);
   if (iVar1 != -1) {
     iVar1 = iVar1 * 0x2c;
@@ -38,6 +37,4 @@ void func_08911190(int param_1,uint param_2)
   return;
 }
 
-
 }
-

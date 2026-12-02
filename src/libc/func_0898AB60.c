@@ -1,4 +1,3 @@
-/* 0x0898AB60 — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -489,4 +488,3 @@ pio2_3t = 6.1232342629e-17;
  if(hx<0) {y[0] = -y[0]; y[1] = -y[1]; return -n;}
  return n;
 }
-

@@ -1,5 +1,3 @@
-/* 0x08981948 — matches Sony psp-gcc 1.7.1 (GCC 3.3.3) -O2 -G0. */
-
 typedef struct S1 S1;
 struct S1;
 struct S1
@@ -30,4 +28,3 @@ extern void func_08981948(S1 *p0)
     return;
   }
 }
-

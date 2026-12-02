@@ -1,4 +1,3 @@
-/* 0x08961DAC — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" {
 
 typedef int s32;
@@ -31,4 +30,3 @@ void func_08961DAC(s32 arg0, s32 arg1, s32 arg2)
 }
 
 }
-

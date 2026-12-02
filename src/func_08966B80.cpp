@@ -1,4 +1,3 @@
-/* 0x08966B80 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" {
 
 typedef int s32;
@@ -90,4 +89,3 @@ s32 func_08966B80(void)
 }
 
 }
-

@@ -1,4 +1,3 @@
-/* 0x088C4058 — matches SNC 1.2.7503.0 -O2 CPP. */
 struct B { char pad[0x44]; virtual ~B(); };
 struct C : B { int f48; };
 extern "C" C *D_08A29430;

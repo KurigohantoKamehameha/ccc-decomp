@@ -1,4 +1,3 @@
-/* 0x0898BA80 — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -382,4 +381,3 @@ S6 = 1.5896910177e-10;
  if(iy==0) return x+v*(S1+z*r);
  else return x-((z*(half*y-v*r)-y)-v*S1);
 }
-

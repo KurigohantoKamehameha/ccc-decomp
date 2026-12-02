@@ -1,6 +1,3 @@
-/* 0x0896C250 — matches SNC 1.2.7503.0 -O2 CPP.
- * Debug-pool new of a 16-byte object. The null result is held in a 4-byte class built from a
- * pointer variable, which SNC keeps on the stack (the original's "spill" pattern). */
 extern "C" void *func_088E1918(int);
 extern "C" void *func_0890E7A8(void *, int, int, unsigned, const char *, int);
 extern "C" char D_08A21124[1];

@@ -1,4 +1,3 @@
-/* 0x089920A4 — matches SNC 1.2.7503.0 -O2. */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
@@ -403,4 +402,3 @@ static const double huge = 1.0e300;
  do { ieee_double_shape_type iw_u; iw_u.parts.msw = (i0); iw_u.parts.lsw = (i1); (x) = iw_u.value; } while (0);
  return x;
 }
-

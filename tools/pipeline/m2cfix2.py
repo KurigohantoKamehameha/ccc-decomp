@@ -23,7 +23,6 @@ import sys as _s
 _s.path.insert(0, '/opt/game')
 from m2cfix import ptrfix
 def fix_addr(s):
-    # (expr) + &D_x  /  &D_x + expr : byte offsets on a typed global
     s = re.sub(r'\+ &(D_[0-9A-F]{8})\)', r'+ (s8 *)&\1)', s)
     s = re.sub(r'\(&(D_[0-9A-F]{8}) \+', r'((s8 *)&\1 +', s)
     return s
@@ -43,7 +42,6 @@ def _match_brace(s, i):
     return -1
 
 def loopguard(s):
-    """if (0 < E) { do { ... } while (V < E); }  ->  guard uses V (a for-loop's first test)."""
     out = s; pos = 0
     while True:
         m = re.compile(r'if \(0 < ([^{};]+?)\) \{\s*do \{').search(out, pos)
@@ -54,7 +52,6 @@ def loopguard(s):
         if w:
             V = w.group(1)
             out = out[:m.start()] + 'if (%s < %s) {' % (V, E) + out[m.end() - len('do {') - (m.end() - m.start() - len('if (0 < %s) {' % E) - len('do {')):]
-            # re-insert the do
             k = out.index('{', m.start()) + 1
             pos = k
         else:
@@ -62,7 +59,6 @@ def loopguard(s):
     return out
 
 def loopguard2(s):
-    # simpler form: keep everything, only rewrite the guard text
     def rep(m):
         E = m.group(1); start = m.end()
         k = s.find('do {', start)

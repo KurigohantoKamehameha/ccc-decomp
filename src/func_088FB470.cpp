@@ -1,5 +1,3 @@
-/* 0x088FB470 — matches SNC 1.2.7503.0 -O2 -Xc=cp.
- * Class operator new, second variant (line 0x38F). */
 extern "C" char D_089BE520[];
 extern "C" void* func_088E1918(int);
 extern "C" void* func_0890E7A8(void*, unsigned int, int, int, const char*, int);

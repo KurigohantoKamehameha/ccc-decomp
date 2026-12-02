@@ -1,4 +1,3 @@
-/* 0x08898674 — matches SNC 1.2.7503.0 -O2 -Xc=cp. */
 extern "C" {
 
 typedef struct B B;
@@ -17,4 +16,3 @@ extern int func_08898674(struct B *s)
 }
 
 }
-

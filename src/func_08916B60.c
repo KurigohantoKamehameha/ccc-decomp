@@ -1,5 +1,3 @@
-/* 0x08916B60 — matches SNC 1.2.7503.0 -O2. */
-
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -32,4 +30,3 @@ undefined4 func_08916B60(int param_1, int param_2)
   *((int *) (param_1 + 0xc)) = ((*((int *) (param_1 + 0xc))) + 1) % (*((int *) (param_1 + 0x18)));
   return new_var;
 }
-
