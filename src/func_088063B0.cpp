@@ -62,11 +62,11 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_08805734(s32, M2C_UNK);
+M2C_UNK Flag_Set(s32, M2C_UNK);
 s32 func_0896ACBC();
 
 void func_088063B0(M2C_UNK arg0, s32 arg1, M2C_UNK arg2) {
-    func_08805734((func_0896ACBC() * 0xA) + arg1 + 0x1019, arg2);
+    Flag_Set((func_0896ACBC() * 0xA) + arg1 + 0x1019, arg2);
 }
 
 #ifdef __cplusplus

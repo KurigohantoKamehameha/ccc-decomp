@@ -91,6 +91,8 @@ src/TriggerGet_ReleasePack.cpp	088C5404	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TriggerGet_RequestPack.cpp	088C521C	SNC 1.2.7503.0	-O2 CPP
 src/TriggerUse_ReleasePack.cpp	088C5A18	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TriggerUse_RequestPack.cpp	088C5820	SNC 1.2.7503.0	-O2 CPP
+src/Var_Get.c	08805808	SNC 1.2.7503.0	-O2
+src/Var_Set.c	088057F4	SNC 1.2.7503.0	-O2
 src/cri/criCheap_Allocate.c	08983D88	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/criCheap_Create.c	08983CEC	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/criCond_Create.c	08984394	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
@@ -641,8 +643,6 @@ src/func_08805648.cpp	08805648	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088056D4.cpp	088056D4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805710.cpp	08805710	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805724.cpp	08805724	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088057F4.c	088057F4	SNC 1.2.7503.0	-O2
-src/func_08805808.c	08805808	SNC 1.2.7503.0	-O2
 src/func_08805AD8.cpp	08805AD8	SNC 1.2.7503.0	-O2 CPP
 src/func_08805B2C.cpp	08805B2C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805B58.cpp	08805B58	SNC 1.2.7503.0	-O2 -Xc=cp

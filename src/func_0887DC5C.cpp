@@ -62,8 +62,8 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_08805734(int, int);
-int func_088057A0(int);
+void Flag_Set(int, int);
+int Flag_Get(int);
 M2C_UNK memset(s8 *, M2C_UNK, M2C_UNK);
 
 void func_0887DC5C(u8 *arg0) {
@@ -75,14 +75,14 @@ void func_0887DC5C(u8 *arg0) {
     var_s2 = 0;
     var_s1 = arg0;
     do {
-        if (func_088057A0(M2C_FIELD(var_s1, s32 *, 0)) != 0) {
-            func_08805734(M2C_FIELD(var_s1, s32 *, 0x18), 1);
+        if (Flag_Get(M2C_FIELD(var_s1, s32 *, 0)) != 0) {
+            Flag_Set(M2C_FIELD(var_s1, s32 *, 0x18), 1);
         }
         var_s2 += 1;
         var_s1 = (s8 *)((s8 *)var_s1 + 4);
     } while (var_s2 < 5);
     if (M2C_FIELD(arg0, u8 *, 0x221) != 0) {
-        func_08805734(M2C_FIELD(arg0, s32 *, 0x48), 1);
+        Flag_Set(M2C_FIELD(arg0, s32 *, 0x48), 1);
     }
     M2C_FIELD(arg0, s32 *, 0x48) = -1;
     memset(((s8 *)((s8 *)arg0 + 0x90)), -1, 0x180);

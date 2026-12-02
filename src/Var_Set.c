@@ -19,8 +19,9 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 
-undefined4 func_08805808(int param_1)
+void Var_Set(int param_1,undefined4 param_2)
 
 {
-  return *(undefined4 *)(param_1 * 4 + 0x8b2924c);
+  *(undefined4 *)(param_1 * 4 + 0x8b2924c) = param_2;
+  return;
 }

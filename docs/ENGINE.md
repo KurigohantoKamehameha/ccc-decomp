@@ -75,3 +75,17 @@ ccc-tl's decoder: 00 control/timing, 01 flow (if/goto/call/return), 02 memory, 0
 variables, 11 sound and voice, 17 save flags, 18 update/render steps, 1F pak loading, 20 render
 tasks, 24 render animation, 26 motions, 28 external data, 29 motion controllers, 30 game (choices,
 progress, secrets), 35 field, 36 money, 37 events.
+
+## Story state
+
+Progress is kept as 8,192 one-bit flags (`g_Flags`, `Flag_Get`/`Flag_Set`, about 190 callers) and an
+array of 32-bit variables (`g_Vars`, `Var_Get`/`Var_Set`). Script group 0x17 opcodes 0x64-0x67 read and
+write them (ccc-tl: `save.flagSection` and `save.varSection`), so they are part of the save data.
+
+## Tables
+
+`ParamTables_Load` reads `paramData/*.bin` into globals: servant, master and enemy parameters,
+servant and enemy attacks, attack data, the player's servant skills, skill data (0x212 entries of 48
+bytes, read through `SkillData_GetXX`) and `chaDataTbl.sjis` (five strings per entry, `ChaData_TextN`).
+`ItemParam_Load` reads `cmn/item_param_01.bin` (items, 0xE4 bytes each) and `_04.bin` (equipment,
+0xB8 bytes); entries start with a (category, id) pair, looked up by `Item_Find`/`Equip_Find`.

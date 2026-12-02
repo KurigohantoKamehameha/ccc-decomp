@@ -18,7 +18,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define ZEXT48(x) ((unsigned long long)(unsigned)(x))
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
-uint func_088057A0(uint param_1);
+uint Flag_Get(uint param_1);
 
 bool func_088A40A0(undefined4 param_1)
 
@@ -27,31 +27,31 @@ bool func_088A40A0(undefined4 param_1)
 
   switch(param_1) {
   case 0:
-    iVar1 = func_088057A0(0x4e);
+    iVar1 = Flag_Get(0x4e);
     return iVar1 != 0;
   case 1:
-    iVar1 = func_088057A0(0x4f);
+    iVar1 = Flag_Get(0x4f);
     return iVar1 != 0;
   case 2:
-    iVar1 = func_088057A0(0x50);
+    iVar1 = Flag_Get(0x50);
     return iVar1 != 0;
   case 3:
-    iVar1 = func_088057A0(0x51);
+    iVar1 = Flag_Get(0x51);
     return iVar1 != 0;
   case 4:
-    iVar1 = func_088057A0(0x53);
+    iVar1 = Flag_Get(0x53);
     return iVar1 != 0;
   case 5:
-    iVar1 = func_088057A0(0x52);
+    iVar1 = Flag_Get(0x52);
     return iVar1 != 0;
   case 6:
-    iVar1 = func_088057A0(0x54);
+    iVar1 = Flag_Get(0x54);
     return iVar1 != 0;
   case 7:
-    iVar1 = func_088057A0(0x56);
+    iVar1 = Flag_Get(0x56);
     return iVar1 != 0;
   case 8:
-    iVar1 = func_088057A0(0x57);
+    iVar1 = Flag_Get(0x57);
     return iVar1 != 0;
   default:
     return false;

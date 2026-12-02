@@ -62,13 +62,13 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_08805808(M2C_UNK);
+s32 Var_Get(M2C_UNK);
 
 s32 func_0884BDB4(void) {
     s32 var_s0;
 
     var_s0 = 1;
-    if (func_08805808(0) >= 0x11DA) {
+    if (Var_Get(0) >= 0x11DA) {
         var_s0 = 0;
     }
     return var_s0;

@@ -15,7 +15,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-void func_08805734(int, int);
+void Flag_Set(int, int);
 void func_08805B58(int);
 void func_08806A20(void)
 {
@@ -27,7 +27,7 @@ void func_08806A20(void)
   do
   {
     var_a0 = var_s0;
-    func_08805734(var_a0, 0);
+    Flag_Set(var_a0, 0);
     var_s0 += 1;
   }
   while (var_s0 < 0x747);

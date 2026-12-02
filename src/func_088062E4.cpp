@@ -2,5 +2,5 @@ struct S1;
 struct S1 { char pad0[0x1C]; int f1C; };
 extern "C" S1 D_08B5D228;
 extern "C" int func_0896B02C(int);
-extern "C" int func_088057A0(int);
-extern "C" int func_088062E4(void){ int r0 = func_0896B02C(D_08B5D228.f1C); int r1 = func_088057A0(r0); return r1; }
+extern "C" int Flag_Get(int);
+extern "C" int func_088062E4(void){ int r0 = func_0896B02C(D_08B5D228.f1C); int r1 = Flag_Get(r0); return r1; }
