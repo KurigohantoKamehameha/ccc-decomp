@@ -20,7 +20,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 int Text_Parse();
 
-undefined4 func_088BA5CC(int param_1,undefined4 param_2)
+undefined4 TextField_CalcHeight(int param_1,undefined4 param_2)
 
 {
   undefined4 local_10;

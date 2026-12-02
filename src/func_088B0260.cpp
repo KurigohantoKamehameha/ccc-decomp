@@ -65,7 +65,7 @@ extern "C" {
 M2C_UNK func_088B11F8(s32);
 M2C_UNK func_088B1630(s32);
 M2C_UNK func_088B18F0(s32);
-M2C_UNK func_088B2488(s32);
+M2C_UNK StatusMenu_DrawProfile(s32);
 M2C_UNK func_088B3518(s32);
 M2C_UNK func_088B40AC(s32);
 M2C_UNK func_088B6B04(s32);
@@ -80,7 +80,7 @@ void func_088B0260(s32 arg0) {
     func_088B6B04(arg0 + 0x50);
     temp_s1 = arg0 + 0xF8C;
     if ((func_089A416C(temp_s1, &D_089BACD0) != 0) || (func_089A416C(temp_s1, &D_089BACC8) != 0) || (func_089A416C(temp_s1, &D_089BACD8) != 0)) {
-        func_088B2488(arg0);
+        StatusMenu_DrawProfile(arg0);
         func_088B3518(arg0);
         func_088B40AC(arg0);
         func_088B11F8(arg0 + 0xB0);

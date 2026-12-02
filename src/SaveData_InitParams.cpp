@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_089147CC(s32, void *);
+M2C_UNK SaveData_SetSystemParams(s32, void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 M2C_UNK memcpy(void *, M2C_UNK *, M2C_UNK);
 M2C_UNK strcpy(void *, M2C_UNK *);
@@ -77,7 +77,7 @@ extern M2C_UNK D_67418;
 
 void SaveData_InitParams(s32 *arg0, void *arg1) {
     memset(arg1, 0, 0x600);
-    func_089147CC(D_08A29B10, arg1);
+    SaveData_SetSystemParams(D_08A29B10, arg1);
     M2C_FIELD(arg1, s32 *, 0) = 0x600;
     M2C_FIELD(arg1, s32 *, 0x38) = 1;
     strcpy(((void *)((s8 *)arg1 + 0x3C)), &D_08A1D084);
