@@ -718,3 +718,7 @@ Install_OpenSavedDns = 0x0890B880; // type:func
 Title_CheckInstall = 0x088B58E8; // type:func
 Gfx_FlushDisplayLists = 0x088E36CC; // type:func
 StatusMenu_DrawProfile = 0x088B2488; // type:func
+InfoMatrix_Init = 0x0887C734; // type:func
+InfoMatrix_Draw = 0x08881224; // type:func
+InfoMatrix_Dispose = 0x0887C98C; // type:func
+Sg_DrawProfile = 0x0889F9C0; // type:func

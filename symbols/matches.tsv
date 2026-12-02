@@ -68,6 +68,7 @@ src/Heap_Create.cpp	0890E738	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_Free.cpp	0890E7CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_Get.cpp	088E1918	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_New.cpp	0890E784	SNC 1.2.7503.0	-O2 -Xc=cp
+src/InfoMatrix_Dispose.c	0887C98C	SNC 1.2.7503.0	-O2
 src/InfoMatrix_ReleasePack.cpp	0887CDBC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Install_Start.cpp	08914BE4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ItemMenu_ReleasePack.cpp	08887B14	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1506,7 +1507,6 @@ src/func_0887C2E0.cpp	0887C2E0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0887C3AC.cpp	0887C3AC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0887C678.cpp	0887C678	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0887C93C.cpp	0887C93C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0887C98C.c	0887C98C	SNC 1.2.7503.0	-O2
 src/func_0887CB88.cpp	0887CB88	SNC 1.2.7503.0	-O2 CPP
 src/func_0887CC10.c	0887CC10	SNC 1.2.7503.0	-O2
 src/func_0887CC60.cpp	0887CC60	SNC 1.2.7503.0	-O2 -Xc=cp
