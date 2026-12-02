@@ -47,6 +47,8 @@ src/FieldObj_ToggleShieldLv1.c	088DC19C	SNC 1.2.7503.0	-O2
 src/FieldObj_ToggleShieldLv2.c	088DC2AC	SNC 1.2.7503.0	-O2
 src/FieldObj_ToggleShieldLv3.c	088DC3BC	SNC 1.2.7503.0	-O2
 src/Field_Get.cpp	08967710	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Flag_SetFloorObject.cpp	08806140	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Flag_SetObject.cpp	08805F28	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Flag_Split.cpp	0883FE80	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Font_Init.cpp	088E72F4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Font_LoadGlyphMap.cpp	088E3E2C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -707,7 +709,6 @@ src/func_08805D0C.cpp	08805D0C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805DB4.cpp	08805DB4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805E14.cpp	08805E14	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805E58.cpp	08805E58	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08805F28.cpp	08805F28	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805F44.cpp	08805F44	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805F60.cpp	08805F60	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805FB8.cpp	08805FB8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -715,7 +716,6 @@ src/func_08806000.cpp	08806000	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08806058.cpp	08806058	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088060A0.cpp	088060A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088060F8.cpp	088060F8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08806140.cpp	08806140	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08806190.cpp	08806190	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088061D4.cpp	088061D4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08806214.cpp	08806214	SNC 1.2.7503.0	-O2 -Xc=cp

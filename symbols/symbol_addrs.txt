@@ -693,3 +693,5 @@ FieldObj_IsWall = 0x088DECA4; // type:func
 FieldObj_IsBarrier = 0x088DF620; // type:func
 FieldObj_IsEnemyFlag = 0x088DEE5C; // type:func
 g_FieldObjLists = 0x08B64958;
+Flag_SetObject = 0x08805F28; // type:func
+Flag_SetFloorObject = 0x08806140; // type:func

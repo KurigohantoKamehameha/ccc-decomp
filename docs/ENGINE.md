@@ -125,5 +125,6 @@ Objects placed on a field are kept in four lists (`g_FieldObjLists`, one list pe
 +0x230 of each). An object's type is its name at +0x120: `FieldObj_IsTreasure`, `_IsRareTreasure`,
 `_IsStairs`, `_IsCheckpoint`, `_IsRecovery`, `_IsSwitch`, `_IsWall`, `_IsBarrier`, `_IsEnemyFlag` compare
 it. The `FieldObj_Toggle*` functions walk all lists and switch flag 0x20 on every object with a given
-name and id (chocolate walls, the three shield levels, Rani's and Jinako's doors), then tell the
-collision map about it.
+name and id (chocolate walls, the three shield levels, Rani's and Jinako's doors), then store the new
+state in a story flag: `Flag_SetObject(id, on)` uses flag 0x14B7 + id, `Flag_SetFloorObject` a range
+that depends on the current floor, so opened doors stay open after saving.
