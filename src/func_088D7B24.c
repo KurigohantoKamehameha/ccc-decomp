@@ -18,7 +18,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define ZEXT48(x) ((unsigned long long)(unsigned)(x))
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
-extern int D_08A29640;
+extern int g_Event;
 void func_088D6014(int param_1,uint param_2);
 void func_088D6440(char *param_1);
 void func_088D9A74(int param_1,uint param_2);
@@ -29,17 +29,17 @@ void func_0895B23C(void);
 void func_088D7B24(void)
 
 {
-  if (D_08A29640 != 0) {
+  if (g_Event != 0) {
     func_0895B23C();
-    func_088DA618(*(undefined4 *)(D_08A29640 + 0x1c0),0);
-    func_088D6440(*(undefined4 *)(D_08A29640 + 0x1c0));
-    if (*(int *)(D_08A29640 + 0x1c0) != 0) {
-      func_088D6014(*(int *)(D_08A29640 + 0x1c0),3);
-      *(undefined4 *)(D_08A29640 + 0x1c0) = 0;
+    func_088DA618(*(undefined4 *)(g_Event + 0x1c0),0);
+    func_088D6440(*(undefined4 *)(g_Event + 0x1c0));
+    if (*(int *)(g_Event + 0x1c0) != 0) {
+      func_088D6014(*(int *)(g_Event + 0x1c0),3);
+      *(undefined4 *)(g_Event + 0x1c0) = 0;
     }
-    func_0893A9B0(D_08A29640 + 0xe0);
-    func_088D9A74(D_08A29640,3);
-    D_08A29640 = 0;
+    func_0893A9B0(g_Event + 0xe0);
+    func_088D9A74(g_Event,3);
+    g_Event = 0;
   }
   return;
 }
