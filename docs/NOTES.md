@@ -672,3 +672,9 @@
 - **Standard names are safe** when the source declares the function: sprintf, memset, abs, strstr,
   __vec_new/__vec_delete all kept every caller matching. Only names containing "alloc" change code.
 - 264 game functions named so far; docs/ENGINE.md collects what they show about the game's structure.
+
+## Session 35c — platform boundary
+
+- docs/PLATFORM.md lists the system services the game imports and who calls them (game code, CRI or
+  the other libraries). Most file and disc access goes through CRI; audio output through libsas;
+  the game calls the save utility, MPEG/ATRAC and the controller itself.
