@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088B69F4(s32);
+M2C_UNK Layout_Release(s32);
 s32 func_088D4E70(void *);
 M2C_UNK func_088E46E4(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
@@ -71,15 +71,15 @@ M2C_UNK func_0890C958(s32);
 M2C_UNK func_08911DD8(s32, M2C_UNK);
 M2C_UNK func_089564D0(u8);
 M2C_UNK func_0895668C(s32);
-extern s32 D_08A29AA0;
+extern s32 g_Sound;
 
 void func_088D4A54(void *arg0) {
     s32 var_s1;
     u8 temp_a0;
     void *var_s0;
 
-    func_088B69F4(((void *)((s8 *)arg0 + 0xB0)));
-    func_088B69F4(((void *)((s8 *)arg0 + 0x50)));
+    Layout_Release(((void *)((s8 *)arg0 + 0xB0)));
+    Layout_Release(((void *)((s8 *)arg0 + 0x50)));
     func_088F06EC(func_088D4E70(arg0));
     func_088E5754(0x419);
     func_088E5754(0x418);
@@ -99,7 +99,7 @@ void func_088D4A54(void *arg0) {
         var_s1 -= 1;
         var_s0 = (void *)((s8 *)var_s0 - 4);
     } while (var_s1 >= 0);
-    func_08911DD8(D_08A29AA0, 0xB);
+    func_08911DD8(g_Sound, 0xB);
 }
 
 #ifdef __cplusplus

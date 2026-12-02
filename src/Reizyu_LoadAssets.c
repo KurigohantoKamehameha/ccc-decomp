@@ -23,9 +23,9 @@ extern char D_089B8E04[1];
 extern char D_089B8E20[1];
 extern int D_08A29A48;
 extern int D_08A2C988;
-int func_088B670C();
+int Layout_Init();
 int func_088B67B0();
-int func_088B6B50();
+int Layout_PlayMotion();
 int func_088E45B0();
 int func_088E5674();
 int TexBank_Load();
@@ -43,7 +43,7 @@ undefined4 * Reizyu_LoadAssets(undefined4 *param_1,int param_2)
   func_0890EF1C(param_1,0);
   p0 = param_1 + 0x14;
   param_1[0x11] = &D_08A2C988;
-  func_088B670C(p0);
+  Layout_Init(p0);
   pvVar1 = func_088E45B0(D_089B8DE8,0x417,(void *)0x1);
   if (((pvVar1 == (void *)0x0) ||
       (pvVar1 = func_088E5674(D_089B8E04,0x417), pvVar1 == (void *)0x0))
@@ -54,7 +54,7 @@ undefined4 * Reizyu_LoadAssets(undefined4 *param_1,int param_2)
   if (param_2 < 0) {
     param_2 = 0;
   }
-  func_088B6B50(p0,param_2,'\x01','\0');
+  Layout_PlayMotion(p0,param_2,'\x01','\0');
   func_0890F250(D_08A29A48,(int)param_1);
   func_0890F160((int)param_1,7);
   return param_1;

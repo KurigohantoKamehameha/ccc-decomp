@@ -24,7 +24,7 @@ int func_0887BDC0();
 int func_0887C93C();
 int func_0888CD84();
 int func_0889C9E0();
-int func_088B6764();
+int Layout_Delete();
 int func_088B94F8();
 int Mem_Free();
 int func_0890F004();
@@ -53,10 +53,10 @@ void func_0887C98C(int param_1,uint param_2)
     func_08988760(param_1 + 0x6d0,5,0x50,func_088B94F8,0,0);
     func_08988760(param_1 + 0x450,8,0x50,func_088B94F8,0,0);
     func_08988760(param_1 + 0x1d0,8,0x50,func_088B94F8,0,0);
-    func_088B6764(param_1 + 0x170,2);
-    func_088B6764(param_1 + 0x110,2);
-    func_088B6764(param_1 + 0xb0,2);
-    func_088B6764(param_1 + 0x50,2);
+    Layout_Delete(param_1 + 0x170,2);
+    Layout_Delete(param_1 + 0x110,2);
+    Layout_Delete(param_1 + 0xb0,2);
+    Layout_Delete(param_1 + 0x50,2);
     func_0890F004(param_1,0);
     if ((param_2 & 1) != 0) {
       Mem_Free(param_1);

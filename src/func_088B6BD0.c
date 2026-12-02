@@ -18,13 +18,13 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define ZEXT48(x) ((unsigned long long)(unsigned)(x))
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
-int func_088B6B50();
+int Layout_PlayMotion();
 
 void func_088B6BD0(int *param_1,undefined4 param_2,undefined1 param_3,undefined1 param_4)
 
 {
   if (*param_1 != 0) {
-    func_088B6B50(param_1,param_2,param_3,param_4);
+    Layout_PlayMotion(param_1,param_2,param_3,param_4);
     *(uint *)*param_1 = *(uint *)*param_1 | 1;
   }
   return;

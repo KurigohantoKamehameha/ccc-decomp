@@ -15,7 +15,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-void func_088B6B50(void *, int, int, int);
+void Layout_PlayMotion(void *, int, int, int);
 void func_088B87F0(void *, int);
 extern s32 D_08A29338;
 void func_0888E974(void *arg0)
@@ -33,7 +33,7 @@ void func_0888E974(void *arg0)
     if (new_var != 0xB)
     {
       func_088B87F0((void *) (new_var2 + 0x50), D_08A29338);
-      func_088B6B50((void *) (new_var2 + 0x50), 9, 1, 0);
+      Layout_PlayMotion((void *) (new_var2 + 0x50), 9, 1, 0);
     }
   }
 }

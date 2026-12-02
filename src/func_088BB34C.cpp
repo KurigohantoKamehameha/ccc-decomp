@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088BBB48(M2C_UNK, s32);
+M2C_UNK Se_Play(M2C_UNK, s32);
 extern M2C_UNK D_08B64380;
 
 s32 func_088BB34C(s32 arg0) {
@@ -71,7 +71,7 @@ s32 func_088BB34C(s32 arg0) {
     temp_a1 = (M2C_FIELD(&D_08B64380, s32 *, 0xC) == 0) & 0xFF;
     if (temp_a1 != 0) {
         if (arg0 & 0xFF) {
-            func_088BBB48(6, temp_a1);
+            Se_Play(6, temp_a1);
         }
         return 1;
     }

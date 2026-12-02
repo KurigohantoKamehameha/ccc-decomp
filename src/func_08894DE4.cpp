@@ -63,7 +63,7 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 M2C_UNK func_08894F84(void *);
-M2C_UNK func_088B6B50(void *, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK Layout_PlayMotion(void *, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_088B6C88(void *);
 s32 func_0890B2F0();
 M2C_UNK func_0890B758(s32);
@@ -78,7 +78,7 @@ void func_08894DE4(void *arg0) {
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x86C);
     switch (temp_a0) {
     case 0:
-        func_088B6B50(((void *)((s8 *)arg0 + 0x50)), 1, 1, 0);
+        Layout_PlayMotion(((void *)((s8 *)arg0 + 0x50)), 1, 1, 0);
         func_089A268C(((void *)((s8 *)arg0 + 0x85C)), 1);
         func_0890B758((M2C_FIELD(&D_08AF5E18, s32 *, 0x58) != 0) & 0xFF);
         break;

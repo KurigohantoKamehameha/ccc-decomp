@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void * func_088B670C(void *);
+void * Layout_Init(void *);
 void * func_0890EF1C(void *, int);
 void func_0890F160(void *, int);
 void * func_089A08A8(void *);
@@ -73,7 +73,7 @@ extern M2C_UNK D_08A2C648;
 void *func_088787B4(void *arg0) {
     func_0890EF1C(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2C648;
-    func_088B670C(((void *)((s8 *)arg0 + 0x50)));
+    Layout_Init(((void *)((s8 *)arg0 + 0x50)));
     func_089A08A8(((void *)((s8 *)arg0 + 0xB0)));
     M2C_FIELD(arg0, s32 *, 0xC8) = 0;
     M2C_FIELD(arg0, s32 *, 0xCC) = 0;

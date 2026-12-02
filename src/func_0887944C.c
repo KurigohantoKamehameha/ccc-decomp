@@ -25,7 +25,7 @@ undefined4 * func_08805588(undefined4 *param_1);
 undefined4 func_08878F40(undefined4 param_1);
 undefined4 func_0888CD5C(undefined4 param_1);
 void func_08893FE4(int param_1);
-undefined4 * func_088B670C(undefined4 *param_1);
+undefined4 * Layout_Init(undefined4 *param_1);
 undefined4 * func_088B9400(undefined4 *param_1);
 undefined4 * func_0890EF1C(undefined4 *param_1,undefined4 param_2);
 void func_0890F160(int param_1,int param_2);
@@ -38,7 +38,7 @@ int func_0887944C(int param_1)
 {
   func_0890EF1C(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2C678;
-  func_088B670C(param_1 + 0x50);
+  Layout_Init(param_1 + 0x50);
   func_088B9400(param_1 + 0xb0);
   func_089A0B20(param_1 + 0x100);
   func_0888CD5C(param_1 + 0x140);

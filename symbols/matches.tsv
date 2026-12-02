@@ -24,7 +24,12 @@ src/Heap_Get.cpp	088E1918	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_New.cpp	0890E784	SNC 1.2.7503.0	-O2 -Xc=cp
 src/InfoMatrix_ReleasePack.cpp	0887CDBC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ItemMenu_ReleasePack.cpp	08887B14	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_Delete.cpp	088B6764	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_FindPart.cpp	088B894C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_Init.cpp	088B670C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_Release.cpp	088B69F4	SNC 1.2.7503.0	-O2 CPP
+src/Layout_ShowPart.cpp	088B6E88	SNC 1.2.7503.0	-O2 CPP
+src/Layout_ShowPartNamed.cpp	088B6EEC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Logo_LoadAssets.cpp	08889544	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_Free.cpp	088E1B34	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_New.cpp	088E1994	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1830,9 +1835,6 @@ src/func_088B5F80.cpp	088B5F80	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6010.cpp	088B6010	SNC 1.2.7503.0	-O2 CPP
 src/func_088B6170.cpp	088B6170	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B61D4.cpp	088B61D4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B670C.cpp	088B670C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6764.cpp	088B6764	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B69F4.cpp	088B69F4	SNC 1.2.7503.0	-O2 CPP
 src/func_088B6A88.cpp	088B6A88	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6BD0.c	088B6BD0	SNC 1.2.7503.0	-O2
 src/func_088B6C24.cpp	088B6C24	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1846,8 +1848,6 @@ src/func_088B6D5C.cpp	088B6D5C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6D84.cpp	088B6D84	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6D98.cpp	088B6D98	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6E48.cpp	088B6E48	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6E88.cpp	088B6E88	SNC 1.2.7503.0	-O2 CPP
-src/func_088B6EEC.cpp	088B6EEC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6F2C.cpp	088B6F2C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6F70.cpp	088B6F70	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6FB0.cpp	088B6FB0	SNC 1.2.7503.0	-O2 -Xc=cp

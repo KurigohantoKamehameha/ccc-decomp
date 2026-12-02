@@ -20,7 +20,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 extern int D_08A2CF20;
 extern int D_08A2CF58;
-int func_088B670C();
+int Layout_Init();
 int func_088BA844();
 int Poem_LoadAssets();
 int func_088D9D40();
@@ -35,8 +35,8 @@ int func_088D4638(int param_1,undefined4 param_2)
   func_0890EF1C(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2CF20;
   *(undefined **)(param_1 + 0x48) = &D_08A2CF58;
-  func_088B670C(param_1 + 0x50);
-  func_088B670C(param_1 + 0xb0);
+  Layout_Init(param_1 + 0x50);
+  Layout_Init(param_1 + 0xb0);
   func_088BA844(param_1 + 0x110,0xff000000,1,0,0);
   *(undefined4 *)(param_1 + 0x140) = 0;
   *(undefined4 *)(param_1 + 0x144) = param_2;

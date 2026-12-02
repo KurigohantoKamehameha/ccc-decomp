@@ -27,7 +27,7 @@ extern int D_08A2C898;
 int func_088054F8();
 int func_08805588();
 int func_0880562C();
-int func_088B670C();
+int Layout_Init();
 int func_088B67B0();
 int func_088B6F70();
 int func_088B87AC();
@@ -47,7 +47,7 @@ int func_08893C74(int param_1)
   func_0890EF1C(param_1,0);
   iVar4 = param_1 + 0x50;
   *(undefined **)(param_1 + 0x44) = &D_08A2C898;
-  func_088B670C(iVar4);
+  Layout_Init(iVar4);
   *(undefined4 *)(param_1 + 0xb0) = 0;
   *(undefined4 *)(param_1 + 0xb4) = 0;
   func_08805588(param_1 + 0xb8);
