@@ -62,7 +62,7 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088B87AC(s32, s32);
+M2C_UNK Layout_SetFlags(s32, s32);
 extern s32 D_089BB8A4;
 extern s32 D_08A29338;
 
@@ -70,7 +70,7 @@ void func_088A30A0(s32 arg0) {
     u32 var_a2;
     void *var_a1;
 
-    func_088B87AC(arg0 + 0x50, D_08A29338);
+    Layout_SetFlags(arg0 + 0x50, D_08A29338);
     var_a2 = 0;
     var_a1 = arg0 + 0xB0;
     do {

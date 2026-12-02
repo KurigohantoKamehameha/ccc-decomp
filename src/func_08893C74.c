@@ -30,7 +30,7 @@ int func_0880562C();
 int Layout_Init();
 int func_088B67B0();
 int func_088B6F70();
-int func_088B87AC();
+int Layout_SetFlags();
 int func_088E45B0();
 int func_0890EF1C();
 int func_0890F160();
@@ -67,7 +67,7 @@ int func_08893C74(int param_1)
     uVar3 = uVar3 + 1;
     ppuVar2 = ppuVar2 + 2;
   } while (uVar3 < 2);
-  func_088B87AC(iVar4,D_08A29338);
+  Layout_SetFlags(iVar4,D_08A29338);
   func_0890F250(D_08A29A48,param_1);
   func_0890F160(param_1,7);
   return param_1;

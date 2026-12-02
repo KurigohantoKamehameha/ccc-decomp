@@ -638,3 +638,6 @@ g_Event = 0x08A29640;
 Event_LoadPak = 0x088D7E48; // type:func
 Event_FormatPakName = 0x088D7ED4; // type:func
 Event_Setup = 0x088D9BA8; // type:func
+Layout_GetPart = 0x088B89C8; // type:func
+Layout_SetFlags = 0x088B87AC; // type:func
+Layout_ClearFlags = 0x088B87F0; // type:func

@@ -20,7 +20,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
 extern int D_08A29338;
 undefined4 func_088B6C88(int *param_1);
-void func_088B87AC(int *param_1,uint param_2);
+void Layout_SetFlags(int *param_1,uint param_2);
 bool func_088B8838(int param_1,uint param_2);
 void func_088B8F00(int *param_1);
 
@@ -34,7 +34,7 @@ void func_08893A4C(int param_1)
   iVar1 = func_088B8838(iVar2,D_08A29338);
   if (iVar1 == 0) {
     if ((*(int *)(param_1 + 0x58) == 0x13) && (iVar1 = func_088B6C88(iVar2), iVar1 != 0)) {
-      func_088B87AC(iVar2,D_08A29338);
+      Layout_SetFlags(iVar2,D_08A29338);
       return;
     }
     func_088B8F00(iVar2);

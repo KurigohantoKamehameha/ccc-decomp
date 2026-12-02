@@ -16,7 +16,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 int func_088B6C88(void *);
-void func_088B87AC(void *, int);
+void Layout_SetFlags(void *, int);
 int func_088B8838(void *, int);
 M2C_UNK func_088B8F00(void *);
 extern s32 D_089BB8A4;
@@ -30,7 +30,7 @@ void func_088A30FC(void *arg0)
   {
     if (((*((s32 *) (((s8 *) arg0) + 0x58))) == 0xD) && (func_088B6C88(temp_s2) != 0))
     {
-      func_088B87AC(temp_s2, D_08A29338);
+      Layout_SetFlags(temp_s2, D_08A29338);
       var_a0 = 0;
       arg0 = (void *) (((s8 *) arg0) + 0xB0);
       do
