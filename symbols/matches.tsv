@@ -7,6 +7,10 @@ src/Camera_BuildView.cpp	088F2D34	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Camera_GetProjection.cpp	088F2B70	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Camera_GetView.cpp	088F2CE4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Camera_SetFov.cpp	088F2B24	SNC 1.2.7503.0	-O2 -Xc=cp
+src/ChaData_Text1.cpp	08824EB0	SNC 1.2.7503.0	-O2 CPP
+src/ChaData_Text2.cpp	08824F18	SNC 1.2.7503.0	-O2 CPP
+src/ChaData_Text3.cpp	08824F80	SNC 1.2.7503.0	-O2 CPP
+src/ChaData_Text4.cpp	08824FE8	SNC 1.2.7503.0	-O2 CPP
 src/DayEnd_LoadAssets.c	088C007C	SNC 1.2.7503.0	-O2
 src/DayResult_LoadAssets.c	088C8798	SNC 1.2.7503.0	-O2
 src/DungeonSelect_ReleasePack.cpp	088CA49C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -940,10 +944,6 @@ src/func_08824CDC.cpp	08824CDC	SNC 1.2.7503.0	-O2 CPP
 src/func_08824D38.cpp	08824D38	SNC 1.2.7503.0	-O2 CPP
 src/func_08824D94.cpp	08824D94	SNC 1.2.7503.0	-O2 CPP
 src/func_08824DF0.cpp	08824DF0	SNC 1.2.7503.0	-O2 CPP
-src/func_08824EB0.cpp	08824EB0	SNC 1.2.7503.0	-O2 CPP
-src/func_08824F18.cpp	08824F18	SNC 1.2.7503.0	-O2 CPP
-src/func_08824F80.cpp	08824F80	SNC 1.2.7503.0	-O2 CPP
-src/func_08824FE8.cpp	08824FE8	SNC 1.2.7503.0	-O2 CPP
 src/func_08825050.cpp	08825050	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0882626C.cpp	0882626C	SNC 1.2.7503.0	-O2 CPP
 src/func_08826368.cpp	08826368	SNC 1.2.7503.0	-O2 CPP

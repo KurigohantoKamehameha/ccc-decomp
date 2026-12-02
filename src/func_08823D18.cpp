@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 M2C_UNK func_0898D2BC(void *, M2C_UNK, M2C_UNK);
 M2C_UNK memcpy(void *, s32, M2C_UNK);
-extern s32 D_08A2836C;
+extern s32 g_EnemyParamTbl;
 s32 func_08823D18(void *arg0, s32 arg1)
 {
   s16 temp_a0;
@@ -28,7 +28,7 @@ s32 func_08823D18(void *arg0, s32 arg1)
     return 0;
   }
   temp_a0 = 0x48;
-  memcpy(arg0, D_08A2836C + ((arg1 - 0x96) * temp_a0), 0x48);
+  memcpy(arg0, g_EnemyParamTbl + ((arg1 - 0x96) * temp_a0), 0x48);
   temp_a0 = *((s16 *) (((s8 *) arg0) + 0x10));
   temp_a1 = *((s16 *) (((s8 *) arg0) + 0x12));
   *((s32 *) (((s8 *) arg0) + 0x50)) = (s32) temp_a0;
