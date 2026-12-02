@@ -62,13 +62,13 @@ typedef s64 M2C_UNK64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_08823BC0();
+M2C_UNK ParamTables_Free();
 M2C_UNK func_08833198();
 M2C_UNK func_08873BF0();
 M2C_UNK func_08889C18();
 M2C_UNK func_088942AC();
 M2C_UNK func_088E1624();
-M2C_UNK func_0890C958(s32);
+M2C_UNK File_Free(s32);
 M2C_UNK func_0895CBDC();
 M2C_UNK func_08966060();
 extern s32 D_08B64370;
@@ -78,8 +78,8 @@ void func_08806EF0(void) {
     func_08873BF0();
     func_088942AC();
     func_08889C18();
-    func_0890C958(D_08B64370);
-    func_08823BC0();
+    File_Free(D_08B64370);
+    ParamTables_Free();
     func_08833198();
     func_08966060();
     func_0895CBDC();
