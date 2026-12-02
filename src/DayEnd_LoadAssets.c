@@ -28,7 +28,7 @@ extern int g_Sound;
 int func_088E45B0();
 int func_088E5674();
 int TexBank_Load();
-int func_08911D38();
+int Sound_LoadBank();
 int func_089A437C();
 
 extern int D_08B655C8[2];
@@ -47,7 +47,7 @@ void DayEnd_LoadAssets(int param_1)
       func_089A437C(param_1 + 0xb0,&D_089BBBE0,0);
     }
     else {
-      func_08911D38(g_Sound,7);
+      Sound_LoadBank(g_Sound,7);
       func_089A437C(param_1 + 0xb0,&D_089BBBC0,0);
     }
   }

@@ -68,8 +68,9 @@ colour and `#CDEF` restores the default, `#RUBS`...`#RUBE` wraps ruby text and `
 
 `g_Sound` is the sound manager. `Sound_PlaySe(snd, bank, ...)` plays a sound effect from one of up
 to 0xF1 banks, `Sound_PlayVoice(snd, id, ...)` one of about 13,000 voice clips (the `.at3` names in
-the data), `Se_Play(i)` plays UI sound *i* from a table of (bank, id, ...) triples (2 is the cursor
-sound used by the menus).
+the data), `Se_Play(i)` and `Sound_PlaySeIndex(snd, i, ...)` play sound *i* of `g_SeTable` (0x351 entries of
+(bank, id, ...) triples; 2 is the cursor sound used by the menus). Banks are `.pbd` files listed in
+`g_SoundBankFiles` and loaded on demand (`Sound_LoadBank`, `Sound_FreeBank`).
 
 ## Scripts
 

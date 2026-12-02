@@ -21,7 +21,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern int g_Sound;
 int func_08804890();
 int func_08806A64();
-int func_08911E64();
+int Sound_PlaySeIndex();
 int func_08969DC4();
 int func_08969E98();
 
@@ -46,6 +46,6 @@ undefined4 func_0896A010(uint param_1,uint param_2,undefined4 param_3)
     }
   }
   func_08969DC4(param_1,param_2,param_3);
-  func_08911E64(g_Sound,0x17,zv_,0,0x7f,0x40);
+  Sound_PlaySeIndex(g_Sound,0x17,zv_,0,0x7f,0x40);
   return uVar2;
 }
