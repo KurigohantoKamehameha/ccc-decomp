@@ -517,3 +517,21 @@
   (e.g. 0x0883FE08's `ori v0,0` hoisted into the last bne, 0x08898674 loading into $a0,
   0x0887D160 comparing `7 < i` with 7 in a register, 0x088057F4 folding %lo into the store).
   tools/sdiff_snc.sh FUNC FILE [flags] shows target vs SNC output side by side.
+
+## Session 31 — shape groups in the 17-50 tier
+
+- Matching one function per group of opcode-identical unmatched functions, then tools/twins
+  (+ twins_shift for different struct offsets/sizes), is the fastest lever: ~300 functions.
+- C++ library-ish templates found so far: intrusive list clear(); pointer-to-member call
+  `(o->*pm)()` (SNC expands inline: PMF {short d; short i; void *f}); PMF setter keeping the
+  previous value; create-on-demand singletons (`new T` written out: alloc, null check, ctor);
+  deleting destructors (vtable at +0x44, base dtor func_0890F004(this,0), delete func_088E1B34).
+- list<T>::push_back (0x08866xxx-0x0886Axxx): iterator `struct It { NB *p; It(NB*); It(const
+  It&); NB *node() const; }` — the user copy ctor is what makes SNC pass it by address and keep
+  &pos in $s0; `It insert(It pos, const T &x){ n = ::operator new(sizeof(Node<T>)); new
+  (&n->v) T(x); NB *p = pos.node(); NB *q = p->prev; ...; return It(n); }`. Generator: g21
+  pattern (params, negative checks, item layout and list offset read from the asm).
+- Debug operator new: func_0890E7A8(pool=func_088E1918(3), 4, 2, size, __FILE__, __LINE__).
+- Still unexplained: functions that keep an argument on the stack across a call instead of in
+  $s0 (_free_r, 0x088981A8, 0x08956E78, 0x088FB4B8, 0x08910808, 0x08890BCC, 0x088074F0). Not an
+  SNC -X option (all 105 swept at 0-3), not -g, not inline new/delete as tried so far.
