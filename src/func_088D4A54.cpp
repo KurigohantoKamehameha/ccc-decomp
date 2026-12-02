@@ -66,7 +66,7 @@ M2C_UNK Layout_Release(s32);
 s32 func_088D4E70(void *);
 M2C_UNK func_088E46E4(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
-M2C_UNK func_088F06EC(s32);
+M2C_UNK TexBank_Free(s32);
 M2C_UNK File_Free(s32);
 M2C_UNK func_08911DD8(s32, M2C_UNK);
 M2C_UNK func_089564D0(u8);
@@ -80,7 +80,7 @@ void func_088D4A54(void *arg0) {
 
     Layout_Release(((void *)((s8 *)arg0 + 0xB0)));
     Layout_Release(((void *)((s8 *)arg0 + 0x50)));
-    func_088F06EC(func_088D4E70(arg0));
+    TexBank_Free(func_088D4E70(arg0));
     func_088E5754(0x419);
     func_088E5754(0x418);
     func_088E46E4(0x40F);

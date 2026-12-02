@@ -63,7 +63,7 @@ typedef s64 M2C_UNK64;
 extern "C" {
 #endif
 void * Vfpu_Mat4Identity(void *);
-void func_0891BD20(void *arg0) {
+void RenderTask_Clear(void *arg0) {
     s32 var_t0;
     void *var_a1;
     void *var_a2;
