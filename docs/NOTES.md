@@ -737,9 +737,17 @@
   add_separators are SN's own printf code, not newlib's.
 - SN's ctype is C++: strcasecmp/strncasecmp match as `.cpp` with `tolower` an inline function
   `if (isupper(c)) return c + 32; return c;` (the macro forms give 43 of 46 instructions).
-- Varargs: `__builtin_va_start` compiles to a call and `__builtin_stdarg_start`/`__builtin_va_end`
-  crash pspcfe (segfault, no message) with every va_list type tried. The driver adds
-  `../include_snc` to the include path: SN's stdarg.h from a ProDG install is the missing piece.
+- Varargs: SN's stdarg.h (ProDG for PSP 1.4.1, whose pspsnc/pspcfe/pspcor are byte-identical to
+  ours) is `typedef char *va_list; extern char *__va_funcx(int, va_list, ...);` with
+  `va_start(ap, N)` = `ap = __va_funcx(2, (char *)&N)`, `va_arg(ap, T)` =
+  `(*((T *)__va_funcx(3, ap, ((T *)0))))`, `va_end` = `((void)0)`. The compiler expands
+  `__va_funcx`. printf, fprintf, sprintf match with it as plain C.
+- SN's vfprintf is its own: it scans the format and calls _vfprintf_r if any conversion is
+  E/G/L/e/f/g, otherwise the integer-only _vfiprintf_r.
+- More names from SN's libm/libgcs/libsncpp: __ieee754_asinf, scalbnf, __umoddi3, __muldf3,
+  __pack_f/__unpack_f/__pack_d/__unpack_d/__make_fp, the EDG runtime (__do_global_ctors, array
+  new/delete helpers, __abort_execution, _pure_error_, ...). 0x08991E3C was misnamed _realloc_r:
+  it is _memalign_r.
 - tools/snperm.py: own permuter. Mutations: operand and statement swaps, declaration order, sign,
   flag locals, inverted ifs, `!= 0`. Score: missing or extra instructions dominate, then structural
   differences, then reordering, then registers. No result yet on 0884BB68 (300 s, raw 41).

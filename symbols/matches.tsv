@@ -4193,6 +4193,7 @@ src/libc/cleanup_glue.cpp	0898C36C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/exit.cpp	0898C750	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/fabs.cpp	089887D0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/fabsf.cpp	08988F5C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/fprintf.c	0898C4C8	SNC 1.2.7503.0	-O2
 src/libc/func_08988028.cpp	08988028	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_08988230.cpp	08988230	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_0898824C.cpp	0898824C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4234,12 +4235,15 @@ src/libc/func_08993290.cpp	08993290	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_089933C4.cpp	089933C4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_089933CC.cpp	089933CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/isnanf.cpp	0898BF38	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/itoa.c	0898D7C4	SNC 1.2.7503.0	-O2
 src/libc/localeconv.cpp	08992014	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/malloc.cpp	0898C824	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/memcmp.cpp	0898CE90	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/memcpy.cpp	0898CF24	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/printf.c	0898C50C	SNC 1.2.7503.0	-O2
 src/libc/rand.cpp	0898CE5C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/realloc.cpp	0898C7FC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/sprintf.c	0898C56C	SNC 1.2.7503.0	-O2
 src/libc/srand.cpp	0898CE4C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/strcasecmp.cpp	0898D38C	SNC 1.2.7503.0	-O2 CPP
 src/libc/strcat.cpp	0898D444	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4252,6 +4256,7 @@ src/libc/strrev.cpp	0898D758	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/strstr.c	0898D68C	SNC 1.2.7503.0	-O2
 src/libc/strtol.cpp	0898C30C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/tanf.c	08989088	SNC 1.2.7503.0	-O5
+src/libc/vfprintf.c	0898E11C	SNC 1.2.7503.0	-O2
 src/libgcc/func_0899450C.c	0899450C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_08994558.c	08994558	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/libgcc/func_089948A0.c	089948A0	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fpsp-stack-align16

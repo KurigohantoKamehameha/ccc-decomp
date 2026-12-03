@@ -2,5 +2,5 @@ struct F { int f0; int f4; int f8; int fC; int f10; int pad14[11]; unsigned int 
 extern "C" F D_08B6C3E0;
 extern "C" char D_08A29A0C[];
 extern "C" F* func_0890D93C(F*);
-extern "C" void func_08987F38(void*);
-extern "C" void func_0890D980(void){ func_0890D93C(&D_08B6C3E0); func_08987F38(D_08A29A0C); }
+extern "C" void __record_needed_destruction(void*);
+extern "C" void func_0890D980(void){ func_0890D93C(&D_08B6C3E0); __record_needed_destruction(D_08A29A0C); }

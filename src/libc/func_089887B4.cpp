@@ -1,2 +1,2 @@
-extern "C" int func_08988094(int);
-extern "C" int func_089887B4(void){ return func_08988094(9); }
+extern "C" int __abort_execution(int);
+extern "C" int func_089887B4(void){ return __abort_execution(9); }

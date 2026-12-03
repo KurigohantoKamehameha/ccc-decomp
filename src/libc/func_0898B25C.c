@@ -116,7 +116,7 @@ union __dmath
   double d;
 };
 extern float func_0898BE24 (float);
-extern float func_0898BF58 (float, int);
+extern float scalbnf (float, int);
 struct exception
 {
   int type;
@@ -188,7 +188,7 @@ recompute:
      iq[i] = (__int32_t)(z-two8*fw);
      z = q[j-1]+fw;
  }
- z = func_0898BF58(z,(int)q0);
+ z = scalbnf(z,(int)q0);
  z -= (float)8.0*func_0898BE24(z*(float)0.125);
  n = (__int32_t) z;
  z -= (float)n;
@@ -220,7 +220,7 @@ recompute:
      }
      if(ih==2) {
   z = one - z;
-  if(carry!=0) z -= func_0898BF58(one,(int)q0);
+  if(carry!=0) z -= scalbnf(one,(int)q0);
      }
  }
  if(z==zero) {
@@ -241,7 +241,7 @@ recompute:
      jz -= 1; q0 -= 8;
      while(iq[jz]==0) { jz--; q0-=8;}
  } else {
-     z = func_0898BF58(z,-(int)q0);
+     z = scalbnf(z,-(int)q0);
      if(z>=two8) {
   fw = (float)((__int32_t)(twon8*z));
   iq[jz] = (__int32_t)(z-two8*fw);
@@ -249,7 +249,7 @@ recompute:
   iq[jz] = (__int32_t) fw;
      } else iq[jz] = (__int32_t) z ;
  }
- fw = func_0898BF58(one,(int)q0);
+ fw = scalbnf(one,(int)q0);
  for(i=jz;i>=0;i--) {
      q[i] = fw*(float)iq[i]; fw*=twon8;
  }
