@@ -28,8 +28,7 @@ typedef struct BattleSide {
     int f108;
 } BattleSide;
 
-typedef struct Battle {
-    Task task;
+typedef TASK_BEGIN(Battle)
     int f48;
     int f4C;
     int f50;
