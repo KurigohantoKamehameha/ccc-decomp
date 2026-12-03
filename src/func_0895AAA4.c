@@ -1,0 +1,5 @@
+typedef struct X { char p[0xF0]; int id; } X;
+typedef struct E { int a; X *x; int b, c; } E;
+extern E D_08B6CB00[0x24];
+extern int Actor_FindByName(int);
+int func_0895AAA4(int a){ int n = 0; int id = Actor_FindByName(a); int i; for (i = 0; i < 0x24; i++) { if (D_08B6CB00[i].x && D_08B6CB00[i].x->id == id) n++; } return n; }
