@@ -88,6 +88,7 @@ src/InfoMatrix_Dispose.c	0887C98C	SNC 1.2.7503.0	-O2
 src/InfoMatrix_ReleasePack.cpp	0887CDBC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Install_Start.cpp	08914BE4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ItemMenu_ReleasePack.cpp	08887B14	SNC 1.2.7503.0	-O2 -Xc=cp
+src/ItemParam_IndexOf.cpp	0880479C	SNC 1.2.7503.0	-O2 CPP
 src/Item_Count.cpp	08804E38	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Item_Find.cpp	08804624	SNC 1.2.7503.0	-O2 CPP
 src/Item_GetByIndex.cpp	088046EC	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -728,9 +729,13 @@ src/cri/func_089876A8.c	089876A8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_089876B0.c	089876B0	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/func_08804000.cpp	08804000	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08804018.cpp	08804018	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08804844.cpp	08804844	SNC 1.2.7503.0	-O2 CPP
 src/func_08804934.c	08804934	SNC 1.2.7503.0	-O2
 src/func_08804978.cpp	08804978	SNC 1.2.7503.0	-O2 CPP
+src/func_088049CC.c	088049CC	SNC 1.2.7503.0	-O2
+src/func_08804B88.cpp	08804B88	SNC 1.2.7503.0	-O2 CPP
 src/func_08804E48.cpp	08804E48	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_088050FC.cpp	088050FC	SNC 1.2.7503.0	-O2 CPP
 src/func_08805190.cpp	08805190	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088051CC.cpp	088051CC	SNC 1.2.7503.0	-O2 CPP
 src/func_08805248.c	08805248	SNC 1.2.7503.0	-O2
@@ -750,10 +755,12 @@ src/func_08805648.cpp	08805648	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088056D4.cpp	088056D4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805710.cpp	08805710	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805724.cpp	08805724	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08805A34.cpp	08805A34	SNC 1.2.7503.0	-O2 CPP
 src/func_08805AD8.cpp	08805AD8	SNC 1.2.7503.0	-O2 CPP
 src/func_08805B2C.cpp	08805B2C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805B58.cpp	08805B58	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805B68.cpp	08805B68	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08805B78.cpp	08805B78	SNC 1.2.7503.0	-O2 CPP
 src/func_08805CC0.cpp	08805CC0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805D0C.cpp	08805D0C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08805DB4.cpp	08805DB4	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2902,6 +2909,7 @@ src/func_08915DE8.cpp	08915DE8	SNC 1.2.7503.0	-O2 CPP
 src/func_08915E28.cpp	08915E28	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08915E68.cpp	08915E68	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08916AE4.cpp	08916AE4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08916B04.cpp	08916B04	SNC 1.2.7503.0	-O2 CPP
 src/func_08916B4C.cpp	08916B4C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08916B60.c	08916B60	SNC 1.2.7503.0	-O2
 src/func_08916BBC.c	08916BBC	SNC 1.2.7503.0	-O2
