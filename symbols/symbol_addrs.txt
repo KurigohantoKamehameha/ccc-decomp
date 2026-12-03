@@ -808,3 +808,6 @@ Mem_InitHeaps = 0x08806DB0; // type:func
 Config_SetDefaults = 0x08806FC0; // type:func
 Difficulty_GetRates = 0x08806928; // type:func
 Save_InitNew = 0x088070E8; // type:func
+Frame_Run = 0x0896C7E8; // type:func
+BattleUnit_HpPercent = 0x088555D8; // type:func
+BattleUnit_Hp = 0x08855508; // type:func
