@@ -18,15 +18,15 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define ZEXT48(x) ((unsigned long long)(unsigned)(x))
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
-extern int D_08A29550;
+extern int g_Choice;
 char * strcpy(char *,char *);
 
 void func_088CC79C(int param_1,char *param_2,undefined1 param_3)
 
 {
-  if (D_08A29550 != 0) {
-    strcpy((char *)(D_08A29550 + param_1 * 0x40 + 0xc0),param_2);
-    *(undefined1 *)(D_08A29550 + param_1 + 0x280) = param_3;
+  if (g_Choice != 0) {
+    strcpy((char *)(g_Choice + param_1 * 0x40 + 0xc0),param_2);
+    *(undefined1 *)(g_Choice + param_1 + 0x280) = param_3;
   }
   return;
 }

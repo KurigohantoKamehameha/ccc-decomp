@@ -29,7 +29,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern char D_089BC508[1];
 extern char D_089BC530[1];
 extern char D_089BC554[1];
-extern int D_08A294B0;
+extern int g_DayResult;
 int func_08805944();
 int func_08893FE4();
 int func_088A2A78();
@@ -74,9 +74,9 @@ void DayResult_LoadAssets(void)
     func_088C89D4(p0);
     pvVar2 = p0;
   }
-  D_08A294B0 = pvVar2;
+  g_DayResult = pvVar2;
   func_088C939C((int)pvVar2);
-  func_0890F1EC(D_08A294B0,'\0');
+  func_0890F1EC(g_DayResult,'\0');
   iVar1 = func_08805944();
   if (iVar1 != -1) {
     func_08893FE4(0);

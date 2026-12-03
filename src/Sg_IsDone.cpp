@@ -1,2 +1,2 @@
-extern "C" unsigned int D_08B65538;
-extern "C" int Sg_IsDone(void){ return D_08B65538 < 1; }
+extern "C" unsigned int g_Sg;
+extern "C" int Sg_IsDone(void){ return g_Sg < 1; }
