@@ -1,0 +1,15 @@
+typedef struct Vec3 { float x, y, z; } Vec3;
+typedef struct A { char p[0x410]; Vec3 r0; char p41C[0xA30 - 0x41C]; Vec3 rot; } A;
+extern void func_08809AF4(A *, float);
+void func_088095D8(A *a, Vec3 *v)
+{
+    Vec3 *r;
+    a->rot.x = v->x;
+    a->rot.y = v->y;
+    a->rot.z = v->z;
+    r = &a->rot;
+    a->r0.x = r->x;
+    a->r0.y = r->y;
+    a->r0.z = r->z;
+    func_08809AF4(a, v->y);
+}
