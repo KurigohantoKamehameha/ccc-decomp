@@ -9,10 +9,10 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08B64380;
+extern M2C_UNK g_Pad;
 
 s32 func_08889A6C(void) {
-    if (((M2C_FIELD(&D_08B64380, s32 *, 0x54) == 0) & 0xFF) || ((M2C_FIELD(&D_08B64380, s32 *, 0x14) == 0) & 0xFF)) {
+    if (((M2C_FIELD(&g_Pad, s32 *, 0x54) == 0) & 0xFF) || ((M2C_FIELD(&g_Pad, s32 *, 0x14) == 0) & 0xFF)) {
         return 1;
     }
     return 0;

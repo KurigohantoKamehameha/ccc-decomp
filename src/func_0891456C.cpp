@@ -7,7 +7,7 @@ struct S1
   char pad0[0x690];
   unsigned char f690;
 };
-extern char D_08B64380[];
+extern char g_Pad[];
 extern int func_0890E8CC(void *, int, int);
 extern int func_0891456C(S1 *p0)
 {
@@ -17,7 +17,7 @@ extern int func_0891456C(S1 *p0)
   new_var3 = 0x1;
   new_var = 0x0 ^ 0;
   p0->f690 = 0;
-  new_var2 = func_0890E8CC(&D_08B64380, new_var3, new_var);
+  new_var2 = func_0890E8CC(&g_Pad, new_var3, new_var);
   int r0 = new_var2;
   return r0;
 }

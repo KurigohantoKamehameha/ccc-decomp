@@ -1,7 +1,7 @@
 extern "C" {
 #include "game/battle.h"
 typedef struct Pad Pad;
-extern Pad D_08B64380;
+extern Pad g_Pad;
 extern unsigned char D_08A2B658;
 extern Task *func_088E11BC(void);
 extern int func_088E12E4(Task *);
@@ -18,7 +18,7 @@ void Frame_Run(void)
 {
     Task *t = func_088E11BC();
     if (func_088E12E4(t)) {
-        Pad_Update(&D_08B64380);
+        Pad_Update(&g_Pad);
         t->Update();
         func_0896C518();
         t->Draw();

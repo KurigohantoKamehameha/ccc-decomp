@@ -2,8 +2,8 @@ extern "C" {
 typedef unsigned char u8;
 struct Slot { int a, n; };
 struct S { char pad[0x8]; struct Slot slot[8]; };
-extern struct S D_08B64380;
+extern struct S g_Pad;
 int func_0890E978(void *, int);
 void Se_Play(int);
-u8 func_088BB5CC(u8 flag){ u8 r = ((u8)(D_08B64380.slot[4].n == 0) || func_0890E978(&D_08B64380, 4) != 0) ? 1 : 0; if (r && flag) Se_Play(2); return r; }
+u8 func_088BB5CC(u8 flag){ u8 r = ((u8)(g_Pad.slot[4].n == 0) || func_0890E978(&g_Pad, 4) != 0) ? 1 : 0; if (r && flag) Se_Play(2); return r; }
 }
