@@ -17,7 +17,7 @@ typedef unsigned int size_t;
 typedef unsigned short word;
 typedef unsigned int dword;
 int memcpy();
-size_t func_0890D670(int param_1, uint param_2, void *param_3, int param_4, size_t param_5)
+size_t MemFile_Read(int param_1, uint param_2, void *param_3, int param_4, size_t param_5)
 {
   uint new_var;
   void *new_var2;

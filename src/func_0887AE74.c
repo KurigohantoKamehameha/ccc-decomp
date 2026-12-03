@@ -36,7 +36,7 @@ int LayoutRes_Get();
 int func_088E4B2C();
 int func_088E4CD4();
 int func_088E4ED8();
-int func_088E5170();
+int Mob_FindPart();
 int func_088E5858();
 int func_0890F160();
 int List_PushBack();
@@ -53,9 +53,9 @@ void func_0887AE74(int param_1)
   puVar2 = func_088E5858(1,uVar1,-1,0,0);
   *(uint **)(param_1 + 0x48) = puVar2;
   *(undefined4 *)puVar2[7] = 0x1a;
-  iVar3 = func_088E5170(*(int *)(*(int *)(param_1 + 0x48) + 4),D_089B6350);
+  iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x48) + 4),D_089B6350);
   func_088E4CD4(*(void **)(*(int *)(param_1 + 0x48) + 4),iVar3,0xe);
-  iVar3 = func_088E5170(*(int *)(*(int *)(param_1 + 0x48) + 4),D_089B6358);
+  iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x48) + 4),D_089B6358);
   func_088E4CD4(*(void **)(*(int *)(param_1 + 0x48) + 4),iVar3,0xe);
   uVar1 = LayoutRes_Get(0x3e,1);
   puVar2 = func_088E5858(1,uVar1,-1,0,0);
@@ -63,7 +63,7 @@ void func_0887AE74(int param_1)
   *(undefined4 *)puVar2[7] = 0x1a;
   *(undefined4 *)(param_1 + 0x54) = 0;
   *(undefined4 *)(param_1 + 0x5c) = 0;
-  iVar3 = func_088E5170(*(int *)(*(int *)(param_1 + 0x4c) + 4),D_089B6360);
+  iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x4c) + 4),D_089B6360);
   if (iVar3 != -1) {
     func_088E4B2C(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0x134);
     func_088E4ED8(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0,0x134000f);
