@@ -95,6 +95,7 @@ src/LayoutRes_Unload.cpp	088E46E4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_ClearFlags.cpp	088B87F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_Delete.cpp	088B6764	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_FindPart.cpp	088B894C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_FindPartPtr.c	088B9F54	SNC 1.2.7503.0	-O2
 src/Layout_GetPart.cpp	088B89C8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_Init.cpp	088B670C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_Release.cpp	088B69F4	SNC 1.2.7503.0	-O2 CPP
@@ -102,6 +103,7 @@ src/Layout_SetFlags.cpp	088B87AC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_ShowPart.cpp	088B6E88	SNC 1.2.7503.0	-O2 CPP
 src/Layout_ShowPartNamed.cpp	088B6EEC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Logo_LoadAssets.cpp	08889544	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MemFile_Read.c	0890D670	SNC 1.2.7503.0	-O2
 src/Mem_Free.cpp	088E1B34	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_New.cpp	088E1994	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_NewArray.cpp	088E19DC	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1995,7 +1997,6 @@ src/func_088B9E00.cpp	088B9E00	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B9E44.cpp	088B9E44	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B9E60.cpp	088B9E60	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B9EDC.cpp	088B9EDC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9F54.c	088B9F54	SNC 1.2.7503.0	-O2
 src/func_088BA188.cpp	088BA188	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BA1C8.cpp	088BA1C8	SNC 1.2.7503.0	-O2 CPP
 src/func_088BA22C.cpp	088BA22C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2695,7 +2696,6 @@ src/func_0890C2E0.cpp	0890C2E0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890C2FC.cpp	0890C2FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890C508.cpp	0890C508	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890D3C4.cpp	0890D3C4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0890D670.c	0890D670	SNC 1.2.7503.0	-O2
 src/func_0890D6E0.cpp	0890D6E0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890D84C.cpp	0890D84C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890D8AC.cpp	0890D8AC	SNC 1.2.7503.0	-O2 -Xc=cp

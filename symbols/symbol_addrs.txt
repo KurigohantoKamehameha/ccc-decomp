@@ -789,3 +789,6 @@ Text_Expand = 0x088E9CA8; // type:func
 TextBuf_Reserve = 0x088E7408; // type:func
 Text_HasRuby = 0x088BA744; // type:func
 Text_MeasureExpanded = 0x088BA3FC; // type:func
+MemFile_Read = 0x0890D670; // type:func
+Layout_FindPartPtr = 0x088B9F54; // type:func
+Mob_FindPart = 0x088E5170; // type:func
