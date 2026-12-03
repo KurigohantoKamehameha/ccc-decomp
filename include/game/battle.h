@@ -3,8 +3,30 @@
 
 #include "game/task.h"
 
-typedef struct BattleUnit BattleUnit;
+typedef struct BattleUnit {
+    int id;
+    char pad4[0x14];
+    int kind;
+} BattleUnit;
 
+typedef struct BattleSide {
+    int cmd[6];
+    int f18;
+    char pad1C[0x14];
+    unsigned char used[6];
+    char pad36[0x12];
+    int f48;
+    char pad4C[0x4];
+    int f50;
+    char pad54[0x64];
+    int fB8;
+    char padBC[0x3C];
+    int fF8;
+    int fFC;
+    int f100;
+    int f104;
+    int f108;
+} BattleSide;
 
 typedef struct Battle {
     Task task;
@@ -12,10 +34,7 @@ typedef struct Battle {
     int f4C;
     int f50;
     unsigned int flags;
-    int f58;
-    int f5C;
-    int f60;
-    char pad64[0x4];
+    int slotIds[4];
     int f68;
     char pad6C[0xC];
     int f78;
@@ -48,26 +67,10 @@ typedef struct Battle {
     char padEC[0x4];
     int fF0;
     BattleUnit *units[4];
-    int f104;
-    int f108;
-    char pad10C[0x10];
-    int f11C;
-    char pad120[0x2C];
-    int f14C;
-    char pad150[0x4];
-    int f154;
-    char pad158[0x64];
-    int f1BC;
-    char pad1C0[0x3C];
-    int f1FC;
-    int f200;
-    int f204;
-    int f208;
-    int f20C;
-    char pad210[0x10C];
+    BattleSide side[2];
     int f31C;
     int f320;
-    int f324;
+    int actionIdx;
     int f328;
     int f32C;
     int f330;
@@ -110,7 +113,8 @@ typedef struct Battle {
     int f3E0;
     char pad3E4[0x1C];
     int f400;
-    char pad404[0x1C];
+    char pad404[0x4];
+    int actions[6];
     unsigned char f420;
     char pad421[0x3];
     int f424;
