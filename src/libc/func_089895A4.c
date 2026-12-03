@@ -135,7 +135,7 @@ enum __fdlibm_version
   __fdlibm_posix
 };
 extern const enum __fdlibm_version D_08A26088;
-extern float func_0898A3FC (float);
+extern float __ieee754_asinf (float);
 typedef union
 {
   double value;
@@ -155,7 +155,7 @@ extern int *__errno (void);
 {
  float z;
  struct exception exc;
- z = func_0898A3FC(x);
+ z = __ieee754_asinf(x);
  if(D_08A26088 == __fdlibm_ieee || isnanf(x)) return z;
  if(fabsf(x)>(float)1.0) {
      exc.type = 1;

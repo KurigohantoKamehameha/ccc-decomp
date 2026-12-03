@@ -1,3 +1,3 @@
 extern "C" int D_08A2B958;
-extern "C" int func_089882EC(int,int,int,int,int,int,int,int,int,int,int,int);
-extern "C" int func_089884F8(int a, int b, int c, int d, int e, int f, int g){ return func_089882EC(0, a, b, 0, c, d, e, f, g, 0, 0, D_08A2B958); }
+extern "C" int __0FRarray_new_generalPviUiTBPFPv_vPFPvi_vPFUi_PvTFNDCTD(int,int,int,int,int,int,int,int,int,int,int,int);
+extern "C" int func_089884F8(int a, int b, int c, int d, int e, int f, int g){ return __0FRarray_new_generalPviUiTBPFPv_vPFPvi_vPFUi_PvTFNDCTD(0, a, b, 0, c, d, e, f, g, 0, 0, D_08A2B958); }
