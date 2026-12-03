@@ -1,0 +1,12 @@
+extern "C" {
+typedef struct SeEnt { int bank; int id; int prio; } SeEnt;
+extern SeEnt g_SeTable[];
+extern void *g_Sound;
+extern int Sound_PlaySe(void *, int, int, int, int, int, int, int);
+int Se_Play(int se)
+{
+    if (se < 0) return 0;
+    return Sound_PlaySe(g_Sound, g_SeTable[se].bank, g_SeTable[se].id, g_SeTable[se].prio, 1, 0, 0x7F, 0x40);
+}
+
+}
