@@ -19,6 +19,7 @@ def rename_refs(s):
 dest = os.environ.get('SAVE_DIR', 'src')
 rows = matches.load()
 have = {os.path.splitext(os.path.basename(p))[0] for p in rows}
+addrs = {v[0] for v in rows.values()}
 new = []
 for d in sys.argv[1:]:
     tsv = os.path.join(d, 'matches.tsv')
@@ -27,7 +28,7 @@ for d in sys.argv[1:]:
     for line in open(tsv):
         name, a, comp, opts = line.rstrip('\n').split('\t')
         stem = os.path.splitext(name)[0]
-        if stem in have or not os.path.exists(os.path.join(d, name)):
+        if stem in have or int(a, 16) in addrs or not os.path.exists(os.path.join(d, name)):
             continue
         lab = LABELS.get(int(a, 16), stem)
         name = lab + os.path.splitext(name)[1] if stem.startswith('func_') else name
@@ -35,6 +36,7 @@ for d in sys.argv[1:]:
         open(os.path.join(matches.ROOT, rel), 'w').write(prune(rename_refs(open(os.path.join(d, stem + os.path.splitext(name)[1])).read())))
         rows[rel] = (int(a, 16), comp, opts)
         have.add(stem)
+        addrs.add(int(a, 16))
         new.append(rel)
 matches.save(rows)
 for p in new:
