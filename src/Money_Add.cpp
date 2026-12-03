@@ -1,6 +1,5 @@
 extern "C" {
-typedef struct Save { unsigned long long time; char p8[0x40 - 8]; int diff; char p44[0x70 - 0x44]; int money; } Save;
-extern Save g_Save;
+#include "game/save.h"
 extern int Var_AddClamp(int, int, int, int);
 
 void Money_Add(int n)
