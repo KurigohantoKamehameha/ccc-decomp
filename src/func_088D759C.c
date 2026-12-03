@@ -1,0 +1,17 @@
+typedef struct E { int a; int b; char c[0x44]; } E;
+typedef struct O { char pad[0x26CC]; E e[15]; } O;
+typedef struct A { char pad[0x14]; int f14; char p2[0x8DC - 0x18]; int f8DC; } A;
+void *func_0881E868(void);
+void func_0881E9E8(void *, int, int *, void *, void *, void *);
+void func_088F8384(int, int, int);
+void func_088D759C(O *o, A *a)
+{
+    int i;
+    for (i = 0; i < 15; i++) {
+        if (o->e[i].b == a->f14) {
+            int v;
+            func_0881E9E8(func_0881E868(), o->e[i].a, &v, o->e[i].c, 0, 0);
+            func_088F8384(a->f8DC, o->e[i].a, v);
+        }
+    }
+}
