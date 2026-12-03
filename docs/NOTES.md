@@ -699,3 +699,8 @@
   it on every new file.
 - Unreachable `b .; nop` tails after some functions (symbols/merged_funcs.txt) come with virtual
   `delete`; a direct call to a non-virtual deleting destructor does not produce them.
+- Shared headers start in include/game/. save.h holds `Save` (g_Save: play time, config, chapter,
+  money, the three names, language, 0x180 inventory slots, servant data, per-character bit tables)
+  and `GameState` (g_GameState: system flags at +4, current area at +0x1C). Offsets were checked
+  with SNC. tools/fieldmap.py lists every offset a global is accessed at, with the access widths
+  and the functions using it; that is how the unknown fields get found.
