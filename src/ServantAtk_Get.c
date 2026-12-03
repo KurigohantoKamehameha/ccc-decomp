@@ -2,7 +2,7 @@ typedef struct AtkEnt { char b[0x3A]; } AtkEnt;
 extern AtkEnt *g_ServantAtkTbl;
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
-int func_08824564(void *out, int id)
+int ServantAtk_Get(void *out, int id)
 {
     if (id < 0x28 || id >= 0x96) {
         memset(out, 0, sizeof(AtkEnt));

@@ -17,7 +17,7 @@ M2C_UNK func_0890B758(s32);
 M2C_UNK func_089A264C(void *, M2C_UNK *, M2C_UNK);
 M2C_UNK func_089A268C(void *, M2C_UNK);
 extern M2C_UNK D_089B8650;
-extern M2C_UNK D_08AF5E18;
+extern M2C_UNK g_Save;
 
 void func_08894DE4(void *arg0) {
     s32 temp_a0;
@@ -27,7 +27,7 @@ void func_08894DE4(void *arg0) {
     case 0:
         Layout_PlayMotion(((void *)((s8 *)arg0 + 0x50)), 1, 1, 0);
         func_089A268C(((void *)((s8 *)arg0 + 0x85C)), 1);
-        func_0890B758((M2C_FIELD(&D_08AF5E18, s32 *, 0x58) != 0) & 0xFF);
+        func_0890B758((M2C_FIELD(&g_Save, s32 *, 0x58) != 0) & 0xFF);
         break;
     case 1:
         if ((func_088B6C88(((void *)((s8 *)arg0 + 0x50))) != 0) && (func_0890B2F0() == 0)) {

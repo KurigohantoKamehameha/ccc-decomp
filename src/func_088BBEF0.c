@@ -3,7 +3,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
-int func_08804B88(void);
+int Equip_CountOwned(void);
 int func_08804C34(int param_1,undefined4 *param_2);
 
 int func_088BBEF0(void)
@@ -15,7 +15,7 @@ int func_088BBEF0(void)
   int iVar4;
 
   iVar4 = 0;
-  iVar1 = func_08804B88();
+  iVar1 = Equip_CountOwned();
   iVar3 = 0;
   if (iVar3 < iVar1) {
     do {

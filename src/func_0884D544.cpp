@@ -9,13 +9,13 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_0880581C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
+M2C_UNK Var_AddClamp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 func_088285D0(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_0883E224(s8 *, M2C_UNK, s32);
 extern M2C_UNK D_98967F;
 
 void func_0884D544(s8 *arg0) {
-    func_0880581C(0x29, 1, 0, &D_98967F);
+    Var_AddClamp(0x29, 1, 0, &D_98967F);
     func_0883E224(arg0, 0, func_088285D0(*M2C_FIELD(arg0, s32 **, 0xF4), 0xA, 1, 0));
 }
 

@@ -11,13 +11,13 @@ extern "C" {
 #endif
 M2C_UNK Flag_Set(s32, M2C_UNK);
 s32 func_0896AF14(s32);
-extern M2C_UNK D_08B5D228;
+extern M2C_UNK g_GameState;
 
 void func_08805E58(s32 arg0, M2C_UNK arg1) {
     s32 var_s1;
 
-    if (M2C_FIELD(&D_08B5D228, s32 *, 0x1C) != 0x6E) {
-        var_s1 = (func_0896AF14(M2C_FIELD(&D_08B5D228, s32 *, 0x1C)) * 0xA) + arg0 + 0x12D6;
+    if (M2C_FIELD(&g_GameState, s32 *, 0x1C) != 0x6E) {
+        var_s1 = (func_0896AF14(M2C_FIELD(&g_GameState, s32 *, 0x1C)) * 0xA) + arg0 + 0x12D6;
     } else {
         var_s1 = arg0 + 0x13EA;
     }

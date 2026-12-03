@@ -11,10 +11,10 @@ extern "C" {
 #endif
 M2C_UNK Flag_Get(s32);
 s32 func_0896ACBC(s32);
-extern M2C_UNK D_08B5D228;
+extern M2C_UNK g_GameState;
 
 void func_088062A0(s32 arg0) {
-    Flag_Get(func_0896ACBC(M2C_FIELD(&D_08B5D228, s32 *, 0x1C)) + arg0 + 0x115D);
+    Flag_Get(func_0896ACBC(M2C_FIELD(&g_GameState, s32 *, 0x1C)) + arg0 + 0x115D);
 }
 
 #ifdef __cplusplus

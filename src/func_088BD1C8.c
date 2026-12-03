@@ -3,7 +3,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
-int func_088049CC(undefined4 param_1);
+int Item_CountOwnedInCategory(undefined4 param_1);
 int func_08804A78(int param_1,undefined4 param_2,undefined4 *param_3);
 
 undefined4 func_088BD1C8(int param_1,int param_2)
@@ -14,7 +14,7 @@ undefined4 func_088BD1C8(int param_1,int param_2)
   int iVar3;
   undefined4 local_20;
 
-  iVar1 = func_088049CC(2);
+  iVar1 = Item_CountOwnedInCategory(2);
   iVar3 = 0;
   if (iVar3 < iVar1) {
     do {

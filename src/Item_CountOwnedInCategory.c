@@ -4,18 +4,18 @@ typedef struct ItemTbl { int n; ItemEnt *e; } ItemTbl;
 typedef struct EquipTbl { int n; EquipEnt *e; } EquipTbl;
 typedef struct Inv { unsigned int flags; int count; } Inv;
 typedef struct Save { char p[0xC4]; Inv inv[1]; } Save;
-extern Save D_08AF5E18;
+extern Save g_Save;
 extern int Item_Count(void);
 extern ItemEnt *Item_GetByIndex(int);
 extern int func_08826834(int, int);
 
-int func_088049CC(int cat)
+int Item_CountOwnedInCategory(int cat)
 {
     int n = Item_Count();
     int i, k = 0;
     for (i = 0; i < n; i++) {
         ItemEnt *e;
-        if (D_08AF5E18.inv[i].count && (e = Item_GetByIndex(i)) && func_08826834(cat, ((int *)e)[0x15])) k++;
+        if (g_Save.inv[i].count && (e = Item_GetByIndex(i)) && func_08826834(cat, ((int *)e)[0x15])) k++;
     }
     return k;
 }

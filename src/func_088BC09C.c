@@ -5,7 +5,7 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 #define true 1
 #define false 0
-int func_08804B88(void);
+int Equip_CountOwned(void);
 int func_08804C34(int param_1,undefined4 *param_2);
 
 undefined4 func_088BC09C(int *param_1)
@@ -23,7 +23,7 @@ undefined4 func_088BC09C(int *param_1)
   }
   bVar1 = false;
   local_20 = 0;
-  iVar2 = func_08804B88();
+  iVar2 = Equip_CountOwned();
   iVar5 = 0;
   if (iVar5 < iVar2) {
     do {
