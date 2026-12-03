@@ -5,6 +5,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import matches
 import re
+from prune import prune
 
 LABELS = {}
 for f in [os.path.join(matches.ROOT, 'asm', '0.s')] + [os.path.join(matches.ROOT, 'asm', 'data', x) for x in os.listdir(os.path.join(matches.ROOT, 'asm', 'data'))]:
@@ -31,7 +32,7 @@ for d in sys.argv[1:]:
         lab = LABELS.get(int(a, 16), stem)
         name = lab + os.path.splitext(name)[1] if stem.startswith('func_') else name
         rel = os.path.join(dest, name)
-        open(os.path.join(matches.ROOT, rel), 'w').write(rename_refs(open(os.path.join(d, stem + os.path.splitext(name)[1])).read()))
+        open(os.path.join(matches.ROOT, rel), 'w').write(prune(rename_refs(open(os.path.join(d, stem + os.path.splitext(name)[1])).read())))
         rows[rel] = (int(a, 16), comp, opts)
         have.add(stem)
         new.append(rel)
