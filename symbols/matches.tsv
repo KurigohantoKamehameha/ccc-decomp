@@ -4241,10 +4241,12 @@ src/libc/memcpy.cpp	0898CF24	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/rand.cpp	0898CE5C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/realloc.cpp	0898C7FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/srand.cpp	0898CE4C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/strcasecmp.cpp	0898D38C	SNC 1.2.7503.0	-O2 CPP
 src/libc/strcat.cpp	0898D444	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/strcmp.cpp	0898D4A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/strcpy.cpp	0898D4D4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/strlen.cpp	0898D518	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/strncasecmp.cpp	0898D53C	SNC 1.2.7503.0	-O2 CPP
 src/libc/strncmp.cpp	0898D628	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/strrev.cpp	0898D758	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/strstr.c	0898D68C	SNC 1.2.7503.0	-O2

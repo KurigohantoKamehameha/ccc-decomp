@@ -721,3 +721,26 @@
   branch-likely use, mul.s operand order, FPU register order; and that s-register choice depends on
   the functions compiled before it in the same file. Near misses of those kinds are not worth
   grinding by hand.
+
+## Session 38 — SN documentation and SN's libc
+
+- The ProDG for PSP compiler manual: register allocation is interprocedural (callees in the same
+  file are allocated first and the caller uses what they leave free), which is why s-register
+  choices drift when a function is compiled alone. Optimisation controls (sched, reg, xopt, ...)
+  can be set per function with `#pragma control name=value` and `%push`/`%pop`; a pragma cannot
+  raise an O-group control above the command line unless `flex` allows it. Only scalar locals whose
+  address is never taken are register candidates.
+- SN's own libc.a (newlib-based, objects with symbols and relocations) gives exact names: 17
+  unmatched library functions are word-for-word identical to its objects (relocations masked).
+  Named from it: _mbtowc_r, strround, fftoa, add_separators, _vfwrite (vfprintf's static copy),
+  _vfwrite_vfi (vfiprintf's static copy), malloc_extend_top, data _ctype_. strround, fftoa and
+  add_separators are SN's own printf code, not newlib's.
+- SN's ctype is C++: strcasecmp/strncasecmp match as `.cpp` with `tolower` an inline function
+  `if (isupper(c)) return c + 32; return c;` (the macro forms give 43 of 46 instructions).
+- Varargs: `__builtin_va_start` compiles to a call and `__builtin_stdarg_start`/`__builtin_va_end`
+  crash pspcfe (segfault, no message) with every va_list type tried. The driver adds
+  `../include_snc` to the include path: SN's stdarg.h from a ProDG install is the missing piece.
+- tools/snperm.py: own permuter. Mutations: operand and statement swaps, declaration order, sign,
+  flag locals, inverted ifs, `!= 0`. Score: missing or extra instructions dominate, then structural
+  differences, then reordering, then registers. No result yet on 0884BB68 (300 s, raw 41).
+

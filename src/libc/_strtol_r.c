@@ -1,5 +1,5 @@
 typedef unsigned int __uint32_t;
-extern const char D_08A265E0[1];
+extern const char _ctype_[1];
 typedef long time_t;
 struct timespec {
   time_t tv_sec;
@@ -136,7 +136,7 @@ _strtol_r(struct _reent *rptr , const char *nptr , char **endptr , int base)
  register int neg = 0, any, cutlim;
  do {
   c = *s++;
- } while (((D_08A265E0+1)[(unsigned)(c)]&010));
+ } while (((_ctype_+1)[(unsigned)(c)]&010));
  if (c == '-') {
   neg = 1;
   c = *s++;
@@ -154,10 +154,10 @@ _strtol_r(struct _reent *rptr , const char *nptr , char **endptr , int base)
  cutlim = cutoff % (unsigned long)base;
  cutoff /= (unsigned long)base;
  for (acc = 0, any = 0;; c = *s++) {
-  if (((D_08A265E0+1)[(unsigned)(c)]&04))
+  if (((_ctype_+1)[(unsigned)(c)]&04))
    c -= '0';
-  else if (((D_08A265E0+1)[(unsigned)(c)]&(01|02)))
-   c -= ((D_08A265E0+1)[(unsigned)(c)]&01) ? 'A' - 10 : 'a' - 10;
+  else if (((_ctype_+1)[(unsigned)(c)]&(01|02)))
+   c -= ((_ctype_+1)[(unsigned)(c)]&01) ? 'A' - 10 : 'a' - 10;
   else
    break;
   if (c >= base)
