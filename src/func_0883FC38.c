@@ -1,0 +1,14 @@
+typedef struct G { void *p; int f4; int f8; unsigned int fC; } G;
+extern G D_08B64E50;
+extern int D_08A28474, D_08A28470;
+void func_088E1B68(void *);
+void func_088E16C8(void);
+void func_0883FC38(void)
+{
+    if (D_08B64E50.fC & 1) { func_088E1B68(D_08B64E50.p); D_08B64E50.p = 0; D_08B64E50.fC &= ~1; } else { D_08B64E50.p = 0; }
+    D_08B64E50.f4 = 0;
+    D_08B64E50.f8 = 0;
+    D_08A28474 = 0;
+    D_08A28470 = 0;
+    func_088E16C8();
+}

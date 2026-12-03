@@ -1,0 +1,18 @@
+typedef struct Node { void *data; struct Node *next; } Node;
+typedef struct Grp { Node head; char pad[0x1C10 - 8]; } Grp;
+typedef struct Mgr { char pad[0x91C]; Grp g[4]; } Mgr;
+extern Mgr g_ActorMgr;
+void func_0881A650(void *, int);
+void func_08816E0C(void)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        Node *h = &g_ActorMgr.g[i].head;
+        Node *n = h->next;
+        while (n != h) {
+            Node *nx = n->next;
+            func_0881A650(n->data, 1);
+            n = nx;
+        }
+    }
+}
