@@ -10,13 +10,13 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 s32 func_08866618(M2C_UNK, M2C_UNK);
-extern M2C_UNK D_08B5D228;
+extern M2C_UNK g_GameState;
 
 void func_0886B664(M2C_UNK arg_pad, s32 arg1, s32 arg2, M2C_UNK arg3, f32 arg0) {
     if (func_08866618(arg_pad, arg3) != 0) {
-        M2C_FIELD(&D_08B5D228, s32 *, 0x44) = arg1;
-        M2C_FIELD(&D_08B5D228, s32 *, 0x4C) = arg2;
-        M2C_FIELD(&D_08B5D228, s32 *, 0x48) = (s32) arg0;
+        M2C_FIELD(&g_GameState, s32 *, 0x44) = arg1;
+        M2C_FIELD(&g_GameState, s32 *, 0x4C) = arg2;
+        M2C_FIELD(&g_GameState, s32 *, 0x48) = (s32) arg0;
     }
 }
 

@@ -6,10 +6,10 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 void func_089568C0(int);
-extern s32 D_08B5D228;
+extern s32 g_GameState;
 
 void func_088056D4(s32 arg0) {
-    D_08B5D228 = arg0;
+    g_GameState = arg0;
     if (arg0 != 0) {
         func_089568C0(1);
         return;

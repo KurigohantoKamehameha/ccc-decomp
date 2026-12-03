@@ -1,6 +1,6 @@
 struct S1;
 struct S1 { char pad0[0x8]; int f8; };
-extern "C" S1 D_08AF5E18;
+extern "C" S1 g_Save;
 extern "C" int func_08820CC8(int);
 extern "C" int func_08813510(int);
-extern "C" int func_088CFAFC(void){ int r0 = func_08820CC8(D_08AF5E18.f8); if (r0 == 0) { return 0; } int r1 = func_08813510(r0); return r1; }
+extern "C" int func_088CFAFC(void){ int r0 = func_08820CC8(g_Save.f8); if (r0 == 0) { return 0; } int r1 = func_08813510(r0); return r1; }

@@ -7,7 +7,7 @@ int SkillData_Get12(int);
 s32 func_08820C68(M2C_UNK);
 s32 func_088286D4(s32, s32, M2C_UNK);
 extern s32 D_08A2B618;
-extern M2C_UNK D_08B5D228;
+extern M2C_UNK g_GameState;
 extern M2C_UNK D_08B6CE40;
 inline void *inline_fn()
 {
@@ -23,7 +23,7 @@ s32 func_08966B80(void)
   void *temp_a2;
   void *var_a0;
   var_s1 = 0;
-  if ((*((s32 *) (((s8 *) (&D_08B5D228)) + 4))) & 0x40)
+  if ((*((s32 *) (((s8 *) (&g_GameState)) + 4))) & 0x40)
   {
     temp_s0 = func_08820C68(0);
     if (D_08A2B618 != 0)

@@ -10,7 +10,7 @@ extern "C" {
 void func_088DEEB0(void *);
 void func_088DF14C(void *);
 s32 func_088DEF0C(void *);
-extern s32 D_08B5D228;
+extern s32 g_GameState;
 extern s32 g_FieldObjLists;
 
 void func_088DCE14(void) {
@@ -31,7 +31,7 @@ void func_088DCE14(void) {
                 temp_s3 = M2C_FIELD(var_s4, void **, 0);
                 temp_a0_2 = M2C_FIELD(temp_s3, s32 *, 0xEC);
                 var_s4 = M2C_FIELD(var_s4, void **, 4);
-                if (!(temp_a0_2 & 0x8000) && (!(temp_a0_2 & 0x100000) || (D_08B5D228 == 0)) && !(temp_a0_2 & 0x10000)) {
+                if (!(temp_a0_2 & 0x8000) && (!(temp_a0_2 & 0x100000) || (g_GameState == 0)) && !(temp_a0_2 & 0x10000)) {
                     func_088DF14C(temp_s3);
                     if (func_088DEF0C(temp_s3) == 0) {
                         func_088DEEB0(temp_s3);

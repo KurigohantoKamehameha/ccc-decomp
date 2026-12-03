@@ -1,7 +1,7 @@
 struct S1;
 struct S1 { char pad0[0x4]; int f4; };
-extern "C" S1 D_08B5D228;
+extern "C" S1 g_GameState;
 extern "C" int func_08874024(int, int);
 extern "C" int func_0887402C(int, int);
 extern "C" int func_08873E34(int, int, int);
-extern "C" int func_08959BFC(int p0, int p1){ func_08874024((p0 + 80), 0); func_0887402C((p0 + 80), 0x3); int r2 = func_08873E34((p0 + 80), p1, 0); D_08B5D228.f4 = (D_08B5D228.f4 | 0x100000); return r2; }
+extern "C" int func_08959BFC(int p0, int p1){ func_08874024((p0 + 80), 0); func_0887402C((p0 + 80), 0x3); int r2 = func_08873E34((p0 + 80), p1, 0); g_GameState.f4 = (g_GameState.f4 | 0x100000); return r2; }

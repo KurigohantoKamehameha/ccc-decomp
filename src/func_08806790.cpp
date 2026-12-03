@@ -9,14 +9,14 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08AF5E18;
-extern M2C_UNK D_08B5D228;
+extern M2C_UNK g_Save;
+extern M2C_UNK g_GameState;
 extern M2C_UNK D_4000200;
 
 void func_08806790(void) {
-    M2C_FIELD(&D_08AF5E18, s32 *, 0x68) = (s32) (M2C_FIELD(&D_08AF5E18, s32 *, 0x68) + 1);
-    M2C_FIELD(&D_08B5D228, s32 *, 8) = -1;
-    M2C_FIELD(&D_08B5D228, s32 *, 4) = (s32) (M2C_FIELD(&D_08B5D228, s32 *, 4) | (s32) &D_4000200);
+    M2C_FIELD(&g_Save, s32 *, 0x68) = (s32) (M2C_FIELD(&g_Save, s32 *, 0x68) + 1);
+    M2C_FIELD(&g_GameState, s32 *, 8) = -1;
+    M2C_FIELD(&g_GameState, s32 *, 4) = (s32) (M2C_FIELD(&g_GameState, s32 *, 4) | (s32) &D_4000200);
 }
 
 #ifdef __cplusplus

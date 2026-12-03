@@ -14,7 +14,7 @@ M2C_UNK func_08873E34(s32, M2C_UNK, M2C_UNK);
 M2C_UNK func_08874024(s32, M2C_UNK);
 M2C_UNK func_0887402C(s32, M2C_UNK);
 s32 func_088E7C10(M2C_UNK);
-extern M2C_UNK D_08B5D228;
+extern M2C_UNK g_GameState;
 
 void func_08959B4C(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 temp_s1;
@@ -27,7 +27,7 @@ void func_08959B4C(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     temp_s1 = func_088E7C10(0);
     M2C_FIELD(arg0, s32 *, 0x168) = func_088050FC(temp_s1, func_088E7C10(1));
     M2C_FIELD(arg0, s32 *, 0x16C) = -1;
-    M2C_FIELD(&D_08B5D228, s32 *, 4) = (s32) (M2C_FIELD(&D_08B5D228, s32 *, 4) | 0x100000);
+    M2C_FIELD(&g_GameState, s32 *, 4) = (s32) (M2C_FIELD(&g_GameState, s32 *, 4) | 0x100000);
 }
 
 #ifdef __cplusplus
