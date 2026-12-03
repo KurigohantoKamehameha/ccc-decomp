@@ -10,12 +10,12 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK Se_Play(M2C_UNK, s32);
-extern M2C_UNK D_08B64380;
+extern M2C_UNK g_Pad;
 
 s32 func_088BB250(s32 arg0) {
     s32 temp_a1;
 
-    temp_a1 = (M2C_FIELD(&D_08B64380, s32 *, 0x5C) == 0) & 0xFF;
+    temp_a1 = (M2C_FIELD(&g_Pad, s32 *, 0x5C) == 0) & 0xFF;
     if (temp_a1 != 0) {
         if (arg0 & 0xFF) {
             Se_Play(5, temp_a1);

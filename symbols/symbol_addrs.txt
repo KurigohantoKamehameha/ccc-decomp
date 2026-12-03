@@ -811,3 +811,4 @@ Save_InitNew = 0x088070E8; // type:func
 Frame_Run = 0x0896C7E8; // type:func
 BattleUnit_HpPercent = 0x088555D8; // type:func
 BattleUnit_Hp = 0x08855508; // type:func
+g_Pad = 0x08B64380;
