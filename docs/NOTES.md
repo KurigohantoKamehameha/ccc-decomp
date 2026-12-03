@@ -704,3 +704,20 @@
   and `GameState` (g_GameState: system flags at +4, current area at +0x1C). Offsets were checked
   with SNC. tools/fieldmap.py lists every offset a global is accessed at, with the access widths
   and the functions using it; that is how the unknown fields get found.
+
+## Session 37 — shared headers
+
+- include/game/ now has save.h, types.h, task.h, battle.h, layout.h, actor.h and funcs.h. The matcher
+  inlines `#include "game/..."` before compiling. Offsets were checked with SNC; unknown fields are
+  named by offset.
+- In C++ mode Task is a real class: 0x44 bytes of data, then the vtable pointer, then virtual
+  ~Task/Update/Draw at vtable +0x8/+0x10/+0x18. Classes derive with TASK_BEGIN(Name).
+- Battle (0x45C, g_Battle): units[4] at +0xF4 read through Battle_UnitAt (bounds-checked, takes the
+  decayed array, which keeps the `addiu base, 0xF4`), side[2] (0x10C each) at +0x104 with the six
+  turn commands and their used flags, the turn's action queue at +0x408 indexed by +0x324.
+- Calls to Sound_PlaySeIndex whose flag argument is set before the index were written with the flag
+  in a local (`int on = 1;`); a constant puts the index first.
+- psp-autodecomp (same pspsnc 1.2.7503.0) documents three hardwired differences to later SNC builds:
+  branch-likely use, mul.s operand order, FPU register order; and that s-register choice depends on
+  the functions compiled before it in the same file. Near misses of those kinds are not worth
+  grinding by hand.
