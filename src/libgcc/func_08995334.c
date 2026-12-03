@@ -44,7 +44,6 @@ typedef union
 FLO_union_type;
 
 extern void __unpack_d (FLO_union_type *, fp_number_type *);
-extern int __fpcmp_parts_d (fp_number_type *, fp_number_type *);
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 
 extern SFtype func_08995334 (DFtype);
@@ -87,7 +86,6 @@ flip_sign ( fp_number_type * x)
   x->sign = !x->sign;
 }
 
-extern FLO_type __pack_d ( fp_number_type * );
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 SFtype
 func_08995334 (DFtype arg_a)

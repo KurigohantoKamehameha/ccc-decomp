@@ -1,16 +1,6 @@
 struct G2 { int a; unsigned int f; };
 extern struct G2 D_08B5D228;
-extern int D_089BA248;
-extern void *D_08A29A48;
 extern int D_08A2CAB8;
-extern void List_Init(void *, int);
-extern void Layout_Init(void *);
-extern void func_089A3754(void *);
-extern void func_08805588(void *);
-extern void func_08873C34(void *);
-extern void List_PushBack(void *, void *);
-extern void func_0890F160(void *, int);
-extern void func_089A38A8(void *, void *, int);
 extern void func_08873DCC(void *, int);
 extern void func_0880559C(void *, int);
 extern void func_089A3794(void *, int);

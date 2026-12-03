@@ -5,7 +5,6 @@ extern GuState D_08AF2C84;
 #define gu (G.ctx)
 static inline void sendCommandi(int cmd, int argument){ *(gu->current++) = (cmd << 24) | argument; }
 static inline void sendCommandf(int cmd, float argument){ union { float f; unsigned int i; } t; t.f = argument; sendCommandi(cmd, t.i >> 8); }
-void func_089976DC(GuCtx*, int, int);
 typedef struct { void (*f0)(void); void (*f4)(void); void (*f8)(void); void (*fC)(int, int, int); } Hooks; extern Hooks D_08AF31BC;
 void sceDisplaySetFrameBuf(void*, int, int, int);
 int func_08996204(void){

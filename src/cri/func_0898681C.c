@@ -26,7 +26,6 @@ struct T
   unsigned f30;
   struct E *f34;
 };
-void func_08986900(struct T *, char *, int, struct I *);
 int func_0898681C(struct T *t, unsigned idx, int i)
 {
   struct E *e = &t->f34[i];

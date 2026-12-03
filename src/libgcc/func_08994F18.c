@@ -87,7 +87,6 @@ flip_sign ( fp_number_type * x)
   x->sign = !x->sign;
 }
 
-extern FLO_type __pack_d ( fp_number_type * );
 SItype
 func_08994F18 (FLO_type arg_a, FLO_type arg_b)
 {

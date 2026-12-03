@@ -43,8 +43,6 @@ typedef union
 }
 FLO_union_type;
 
-extern void __unpack_d (FLO_union_type *, fp_number_type *);
-extern int __fpcmp_parts_d (fp_number_type *, fp_number_type *);
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 
 extern DFtype func_08995300 (fp_class_type, unsigned int, int, UDItype);
