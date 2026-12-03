@@ -140,10 +140,16 @@ candidates for gccmatch.
 
 - `src/` — matched sources: game code at the top level, libraries in `src/cri`, `src/libc`, `src/gu`,
   `src/vfpu`, `src/libgcc`, `src/libs`
+- `include/game/` — shared headers for the main objects (`save.h`, `battle.h`, `layout.h`, `actor.h`,
+  `task.h`, `types.h`) and `funcs.h` with the known function signatures; the matcher inlines them, so a
+  source can `#include "game/battle.h"`. Unknown fields keep their offset as name (`f324`) until identified
 - `ccc.yaml` — splat configuration of the FATE_MAIN module; `symbols/` — names, merged function tails and
   `matches.tsv` (address, compiler and flags of every matched source)
 - `tools/build.py`, `tools/split.sh`, `tools/relocate.py`, `tools/fix_asm.py` — split and rebuild
 - `tools/gccmatch.py`, `tools/target.py`, `tools/show.py`, `tools/progress.py` — matching and reporting
+- `tools/typemap.py`, `tools/fieldmap.py`, `tools/mkstruct.py`, `tools/vtables.py`, `tools/protos.py`,
+  `tools/retype.py`, `tools/cstruct.py`, `tools/prune.py` — field maps of objects from the asm, header
+  drafts, signatures, moving sources onto the headers, trimming unused declarations
 - `tools/pipeline/` — draft conversion, rewrite rules, mutation search, verification (research scripts:
   several paths are fixed to the workspace they ran in, `/opt/game` and `/opt/ghidra_out2`)
 - `tools/m2c/`, `tools/ghidra/`, `tools/permuter/`, `tools/twins/` — see above

@@ -30,8 +30,10 @@ def norm_type(t, keep):
 
 def params(plist, keep):
     plist = plist.strip()
-    if plist in ('', 'void'):
+    if plist == 'void':
         return ['void']
+    if plist == '':
+        return None
     out = []
     for p in plist.split(','):
         p = p.strip()
