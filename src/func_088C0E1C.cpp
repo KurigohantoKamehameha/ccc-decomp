@@ -6,5 +6,5 @@ struct S1 { char pad0[0x48]; S2* f48; char pad4C[0x110]; int f15C; };
 struct S2 { char pad0[0x4]; S3* f4; };
 struct S3 { char pad0[0x88]; S4* f88; };
 struct S4 { char pad0[0x14A0]; int f14A0; };
-extern "C" S1* D_08A29408;
-extern "C" void func_088C0E1C(void){ if (D_08A29408 == 0) { return; } D_08A29408->f15C = (D_08A29408->f15C | 0x2); if ((D_08A29408->f15C & 0x8) != 0) { return; } D_08A29408->f48->f4->f88->f14A0 = (D_08A29408->f48->f4->f88->f14A0 | 0x4); return; }
+extern "C" S1* g_DungeonHud;
+extern "C" void func_088C0E1C(void){ if (g_DungeonHud == 0) { return; } g_DungeonHud->f15C = (g_DungeonHud->f15C | 0x2); if ((g_DungeonHud->f15C & 0x8) != 0) { return; } g_DungeonHud->f48->f4->f88->f14A0 = (g_DungeonHud->f48->f4->f88->f14A0 | 0x4); return; }

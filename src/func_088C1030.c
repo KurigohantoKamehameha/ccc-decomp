@@ -18,16 +18,16 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define ZEXT48(x) ((unsigned long long)(unsigned)(x))
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
-extern int D_08A29408;
-undefined4 func_088E5CC8(uint *param_1,undefined4 param_2,undefined4 param_3,int param_4);
+extern int g_DungeonHud;
+undefined4 Mob_Play(uint *param_1,undefined4 param_2,undefined4 param_3,int param_4);
 void func_0890F1EC(int param_1,undefined1 param_2);
 
 void func_088C1030(void)
 
 {
-  if (D_08A29408 != 0) {
-    func_088E5CC8(*(undefined4 *)(D_08A29408 + 0x48),0xffffffff,2,0);
-    func_0890F1EC(D_08A29408,1);
+  if (g_DungeonHud != 0) {
+    Mob_Play(*(undefined4 *)(g_DungeonHud + 0x48),0xffffffff,2,0);
+    func_0890F1EC(g_DungeonHud,1);
   }
   return;
 }

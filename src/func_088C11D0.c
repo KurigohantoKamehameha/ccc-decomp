@@ -18,15 +18,15 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 #define ZEXT48(x) ((unsigned long long)(unsigned)(x))
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
-extern int D_08A29408;
+extern int g_DungeonHud;
 void func_088C3678(float param_1, undefined4 param_2, float * param_3, undefined4 param_4, size_t param_5, int param_6, undefined4 param_7, void * param_8, int param_9);
 
 void func_088C11D0(float param_1,float *param_2,undefined4 param_3,size_t param_4,int param_5,
                   undefined4 param_6,void *param_7,int param_8)
 
 {
-  if (D_08A29408 != 0) {
-    func_088C3678(param_1,D_08A29408,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+  if (g_DungeonHud != 0) {
+    func_088C3678(param_1,g_DungeonHud,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
   }
   return;
 }
