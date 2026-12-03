@@ -14,6 +14,7 @@ src/AreaRoute_RequestPack.cpp	088BD728	SNC 1.2.7503.0	-O2 CPP
 src/Atrac_AddData.cpp	089109A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Backlog_Clear.cpp	0895854C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/BattleHud_Init.c	088568B0	SNC 1.2.7503.0	-O2
+src/BattleUnit_HpPercent.cpp	088555D8	SNC 1.2.7503.0	-O2 CPP
 src/Battle_Exit.cpp	0884E774	SNC 1.2.7503.0	-O2 CPP
 src/Battle_Get.cpp	0884C7F8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Beginning_ReleasePack.cpp	088C814C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -79,6 +80,7 @@ src/Flag_Split.cpp	0883FE80	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Font_Init.cpp	088E72F4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Font_LoadGlyphMap.cpp	088E3E2C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Font_SetCellSize.cpp	088E403C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Frame_Run.cpp	0896C7E8	SNC 1.2.7503.0	-O2 CPP
 src/Gallery_ReleasePack.cpp	088799DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GameOver_ReleasePack.cpp	0896BC24	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GameOver_RequestPack.cpp	0896BBB4	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1363,7 +1365,6 @@ src/func_088504F0.cpp	088504F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08855320.cpp	08855320	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08855420.cpp	08855420	SNC 1.2.7503.0	-O2 CPP
 src/func_088554BC.c	088554BC	SNC 1.2.7503.0	-O2
-src/func_088555D8.cpp	088555D8	SNC 1.2.7503.0	-O2 CPP
 src/func_0885605C.cpp	0885605C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08856818.cpp	08856818	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08856834.cpp	08856834	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3732,7 +3733,6 @@ src/func_0896C2C4.cpp	0896C2C4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896C314.cpp	0896C314	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896C324.cpp	0896C324	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896C518.cpp	0896C518	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0896C7E8.cpp	0896C7E8	SNC 1.2.7503.0	-O2 CPP
 src/func_0896CA44.cpp	0896CA44	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896D014.cpp	0896D014	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896D030.cpp	0896D030	SNC 1.2.7503.0	-O2 -Xc=cp

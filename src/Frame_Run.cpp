@@ -14,7 +14,7 @@ extern void func_0883FCB0(void);
 extern void func_088E2CD4(void);
 extern void Gfx_WaitVblank(unsigned char);
 
-void func_0896C7E8(void)
+void Frame_Run(void)
 {
     Task *t = func_088E11BC();
     if (func_088E12E4(t)) {
