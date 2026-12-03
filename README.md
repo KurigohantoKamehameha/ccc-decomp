@@ -153,6 +153,8 @@ candidates for gccmatch.
 - `tools/pipeline/` — draft conversion, rewrite rules, mutation search, verification (research scripts:
   several paths are fixed to the workspace they ran in, `/opt/game` and `/opt/ghidra_out2`)
 - `tools/m2c/`, `tools/ghidra/`, `tools/permuter/`, `tools/twins/` — see above
+- `tools/snperm.py` — source permuter for SNC near misses; scores register-only and reordering
+  differences lower than missing or extra instructions (`snperm.py SRC FUNC --flags "-O2 CPP" --seconds N --workers N`)
 - `tools/gcc33/`, `tools/newlib/` — library compilers and fingerprinting
 - `docs/ENGINE.md` — how the game is put together; `docs/MODULES.md` — which address range is which
   subsystem; `docs/PLATFORM.md` — what a native port has to replace; `docs/NOTES.md` — findings, session by session
