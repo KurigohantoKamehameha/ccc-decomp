@@ -1,2 +1,2 @@
-extern "C" int D_08B65500;
-extern "C" int Progress_IsDone(void){ if (D_08B65500 != 0) { return 0; } return 0x1; }
+extern "C" int g_Progress;
+extern "C" int Progress_IsDone(void){ if (g_Progress != 0) { return 0; } return 0x1; }

@@ -1,2 +1,2 @@
-extern "C" unsigned int D_08A29628;
-extern "C" int Poem_IsDone(void){ return D_08A29628 < 1; }
+extern "C" unsigned int g_Poem;
+extern "C" int Poem_IsDone(void){ return g_Poem < 1; }

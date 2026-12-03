@@ -18,17 +18,17 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define ZEXT48(x) ((unsigned long long)(unsigned)(x))
 #define SEXT48(x) ((long long)(int)(x))
 #define CARRY4(a,b) ((unsigned)(a) + (unsigned)(b) < (unsigned)(a))
-extern int D_08A294B0;
+extern int g_DayResult;
 void func_088C915C(int param_1,undefined4 param_2);
 void func_0890F1EC(int param_1,undefined1 param_2);
 
 void func_088C895C(void)
 
 {
-  if (D_08A294B0 != 0) {
-    func_0890F1EC(D_08A294B0,1);
-    func_088C915C(D_08A294B0,1);
-    *(uint *)(D_08A294B0 + 0xa0) = *(uint *)(D_08A294B0 + 0xa0) & 0xfffffffc;
+  if (g_DayResult != 0) {
+    func_0890F1EC(g_DayResult,1);
+    func_088C915C(g_DayResult,1);
+    *(uint *)(g_DayResult + 0xa0) = *(uint *)(g_DayResult + 0xa0) & 0xfffffffc;
   }
   return;
 }

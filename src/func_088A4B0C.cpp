@@ -1,3 +1,3 @@
 struct S { char pad[0x34]; unsigned char v; };
-extern "C" S* D_08B65588;
-extern "C" void func_088A4B0C(void){ if (D_08B65588) { D_08B65588->v = 1; D_08B65588 = 0; } }
+extern "C" S* g_SvtSelect;
+extern "C" void func_088A4B0C(void){ if (g_SvtSelect) { g_SvtSelect->v = 1; g_SvtSelect = 0; } }
