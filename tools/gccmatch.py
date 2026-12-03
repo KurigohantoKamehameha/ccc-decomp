@@ -69,7 +69,7 @@ def main():
         srcs, lab = [], []
         for fl in FLAGSETS:
             for v in vs:
-                srcs.append('//FLAGS:%s\n%s' % (fl, v))
+                srcs.append('//FLAGS:%s\n%s' % (fl, lm.expand(v)))
                 lab.append((fl, v))
         for s in srcs:
             names.update(re.findall(r'\b[A-Za-z_]\w*\b', s))

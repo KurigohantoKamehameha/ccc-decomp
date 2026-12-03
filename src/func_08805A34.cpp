@@ -1,7 +1,6 @@
 extern "C" {
+#include "game/save.h"
 typedef struct Rec { unsigned int bits[0xA0][2]; char p[0xC80 - 0x500]; } Rec;
-typedef struct Save { char p[0x68]; int chapter; char q[0xF1C - 0x6C]; Rec rec[1]; } Save;
-extern Save g_Save;
 extern int func_08805944(void);
 
 int func_08805A34(void)

@@ -1,14 +1,12 @@
 extern "C" {
-typedef struct Cfg { int v[7]; } Cfg;
-typedef struct Save { char p[0x40]; Cfg cfg; char p5C[0xAC - 0x5C]; int lang; } Save;
-extern Save g_Save;
-extern void func_08806F90(Cfg *);
+#include "game/save.h"
+extern void func_08806F90(SaveConfig *);
 
 void Config_SetDefaults(void)
 {
-    Cfg c;
+    SaveConfig c;
     func_08806F90(&c);
-    g_Save.cfg = c;
+    g_Save.config = c;
 }
 
 }

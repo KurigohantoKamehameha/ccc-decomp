@@ -1,12 +1,28 @@
 #!/usr/bin/env python3
 import base64
 import json
+import os
 import re
 import runpy
 import sys
 import zlib
 
 TXT = open('asm/0.s').read()
+
+INCLUDE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'include')
+
+
+def expand(src, seen=None):
+    seen = set() if seen is None else seen
+
+    def sub(m):
+        path = os.path.join(INCLUDE, m.group(1))
+        if path in seen or not os.path.exists(path):
+            return m.group(0) if not os.path.exists(path) else ''
+        seen.add(path)
+        return expand(open(path).read(), seen)
+    return re.sub(r'^#include "([\w/.]+)"\s*$', sub, src, flags=re.M)
+
 
 def sym_addrs():
     m = {}
