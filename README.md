@@ -153,6 +153,7 @@ candidates for gccmatch.
 - `tools/pipeline/` — draft conversion, rewrite rules, mutation search, verification (research scripts:
   several paths are fixed to the workspace they ran in, `/opt/game` and `/opt/ghidra_out2`)
 - `tools/m2c/`, `tools/ghidra/`, `tools/permuter/`, `tools/twins/` — see above
+- `tools/bt.py`, `docs/MATCHING.md` — batch tester with variant expansion, and the matching workflow
 - `tools/snperm.py` — source permuter for SNC near misses; scores register-only and reordering
   differences lower than missing or extra instructions (`snperm.py SRC FUNC --flags "-O2 CPP" --seconds N --workers N`)
 - `tools/gcc33/`, `tools/newlib/` — library compilers and fingerprinting

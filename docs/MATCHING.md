@@ -1,0 +1,77 @@
+# Matching guide (for any assistant or person)
+
+Project: byte-matching decompilation of Fate/Extra CCC (PSP), run everything from the repo root.
+Compiler: SN Systems pspsnc 1.2.7503.0 (run through wibo; the tools handle that).
+Goal: write C/C++ that compiles to exactly the original instructions for functions in your slice.
+
+## Hard rules
+- Matches go to your own folder through the batch tester (BT_ACC); save them into src/ with
+  `python3 tools/save.py FOLDER`, check with `python3 tools/verify_changed.py`, then commit.
+- No comments in the C code at all (no // and no /* */). Sleek code.
+- Never use the word "alloc" in any name. Allocators are Mem_New / Heap_New.
+- If several people or assistants work at once, give each a separate address range and BT_ID.
+- Prefer real struct types with named fields (fXXX by offset when unknown) over pointer casts, but casts are
+  fine when they match.
+
+## Setup and tools
+The SNC environment comes from a shell file like tools/sncenv.example.sh (WIBO, SNC_DIR, TMPDIR); point
+CCC_SNCENV at yours. Remaining functions: `python3 tools/progress.py` and the `nonmatching` lines in asm/0.s.
+- Show asm of a function:           python3 tools/show.py NAME   (or read asm/0.s from `glabel NAME`)
+- Batch test sources:               BT_ID=<id> BT_ACC=<folder> python3 tools/bt.py FILE
+- Side-by-side diff for one source: tools/sdiff_snc.sh FUNC FILE [flags]
+
+Batch file format (several functions per file; text before the first //== is shared by all):
+
+    //== func_08812345            -> compiled as C with -O2
+    //== func_08812345 CPP        -> compiled as C++ (.cpp, -O2); bodies are wrapped in extern "C" automatically
+    //== func_08812345 XC         -> -O2 -Xc=cp (old C++ dialect)
+    ...source...
+
+The same name may appear in several sections (all are tried). Inside a body, <<<a|||b|||c>>> expands to
+variants (cartesian product, max 256), e.g. `<<<int|||unsigned int>>> n;`. Output: "OK name" on match
+(copied to your acc folder with a matches.tsv line), or "MISS name: vK N: ..." where N is the number of
+differing instructions of the best variant K and the first differences are listed (want | got).
+
+Headers usable via #include "game/xxx.h" (inlined automatically): save.h (g_Save, g_GameState), types.h,
+task.h (Task base class; C++ TASK_BEGIN), battle.h (Battle, BattleSide, BattleUnit, inline Battle_UnitAt),
+layout.h (Layout, Layout_PlayMotion), actor.h (Actor), pad.h (g_Pad), script.h, funcs.h (238 prototypes).
+Read them in include/game/. If a prototype there conflicts with what you need,
+don't include funcs.h; declare locally.
+
+Matched sources of neighbours are in src/ (grep them for struct layouts, globals,
+prototypes and idioms of the same subsystem — very useful). symbols/symbol_addrs.txt has names.
+docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are the most useful).
+
+## Workflow
+1. Take unmatched functions smallest first (skip ones you can't make progress on quickly;
+   come back later). Look at 6-10 functions' asm at once.
+2. Write clean C from the asm (not from Ghidra). One batch file per round, test, fix the misses with
+   variants, move on after 2-3 fix rounds. Don't grind a single function for long: breadth wins.
+3. Keep a short log: matched names, and near misses with their diff count (good permuter jobs).
+
+## Patterns that matter with this compiler
+- Many game functions only match as C++ (CPP): try both C and CPP when a C version is close.
+- Result variable vs early returns changes code layout: `int r = 0; ... r = 1; return r;` often gives the
+  duplicated `jr ra` epilogues; early `return` gives shared ones. Try both.
+- Store/argument order and which s-register gets which value follow source order of statements and
+  declarations: reorder statements/declarations when only registers differ.
+- `ori rX, $zero, 0` vs `move rX, $zero` for an argument: the ori form often comes from passing a local
+  variable (`int z = 0; f(..., z, ...)`) instead of a literal; `or rX,$zero,$zero` is a null pointer.
+- A value kept in a stack slot across a call (sw x, N(sp) with no reason) means a local whose address is
+  taken or a small struct/holder object (`struct H { T *p; int v; H(...) }` in C++).
+- Struct copies: an 8-byte-per-iteration lw/lw/sw/sw loop is a struct assignment of an int-aligned struct.
+- Jump tables: dump them with `grep -A40 "dlabel jtbl_XXXXXXXX" asm/data/*.s` and write a switch; case
+  bodies are laid out in source order, so order the cases like the jump targets.
+- `bgtzl/bltz/b` chains on one value are a switch on small values (case 0 / case 1 ...).
+- `div; mfhi; slt zero<rem; mflo; addu` is `v / n + (v % n > 0)`.
+- rand-based: `(rand() * 0x343FD + 0x269EC3) >> 16 & 0x7FFF` (often cast to unsigned short before %).
+- Virtual calls are rare; vptr of Task-derived objects is at +0x44. `if (f & 1) Mem_Free(o)` ends a
+  deleting destructor.
+- Battle_UnitAt(b->units, i) keeps `addiu base, 0xF4` (decayed array) — use it for units[].
+- Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F) with `int z = 0;` as a local.
+- An unreachable `b .; nop` after a function comes from EDG `delete p` inside `if (p)`.
+- %lo folded into a load (lw x, %lo(sym)(reg)) vs separate addiu depends on how the global is accessed
+  (array index vs pointer); try both.
+
+## Near misses
+Functions that are a few instructions off are good jobs for the permuter: see tools/permuter/linux/README.md.

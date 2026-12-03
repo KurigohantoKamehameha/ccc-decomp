@@ -5,6 +5,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import lm
+
 out, maxscore = sys.argv[1], int(sys.argv[2])
 best = {}
 for f in sys.argv[3:]:
@@ -38,7 +41,7 @@ for fn, (sc, src, fl) in best.items():
         body.append(l)
     words = sum(1 for l in body if not l.endswith(':') and not l.strip().startswith('.'))
     d = os.path.join(out, fn)
-    s = re.sub(r'/\*.*?\*/', '', src, flags=re.S)
+    s = re.sub(r'/\*.*?\*/', '', lm.expand(src), flags=re.S)
     while 'extern "C" {' in s:
         i = s.index('extern "C" {'); s = s[:i] + s[i + len('extern "C" {'):]
         j = s.rstrip().rfind('}'); s = s[:j] + s[j + 1:]
