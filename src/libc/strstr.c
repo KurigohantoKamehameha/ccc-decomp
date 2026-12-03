@@ -1,15 +1,5 @@
-typedef int __int32_t;
 typedef unsigned int __uint32_t;
 typedef unsigned int size_t;
-typedef int ptrdiff_t;
-typedef int wchar_t;
-typedef unsigned char u_char;
-typedef unsigned short u_short;
-typedef unsigned int u_int;
-typedef unsigned long u_long;
-typedef unsigned short ushort;
-typedef unsigned int uint;
-typedef unsigned long clock_t;
 typedef long time_t;
 struct timespec {
   time_t tv_sec;
@@ -19,18 +9,6 @@ struct itimerspec {
   struct timespec it_interval;
   struct timespec it_value;
 };
-typedef long daddr_t;
-typedef char * caddr_t;
-typedef unsigned short ino_t;
-typedef short dev_t;
-typedef long off_t;
-typedef unsigned short uid_t;
-typedef unsigned short gid_t;
-typedef int pid_t;
-typedef long key_t;
-typedef long ssize_t;
-typedef unsigned int mode_t ;
-typedef unsigned short nlink_t;
 typedef long fd_mask;
 typedef struct _types_fd_set {
  fd_mask fds_bits[(((64)+(((sizeof (fd_mask) * 8))-1))/((sizeof (fd_mask) * 8)))];
@@ -47,19 +25,6 @@ struct tm
   int tm_yday;
   int tm_isdst;
 };
-clock_t clock (void);
-double difftime (time_t _time2, time_t _time1);
-time_t mktime (struct tm *_timeptr);
-time_t time (time_t *_timer);
-char *asctime (const struct tm *_tblock);
-char *ctime (const time_t *_time);
-struct tm *gmtime (const time_t *_timer);
-struct tm *localtime (const time_t *_timer);
-size_t strftime (char *_s, size_t _maxsize, const char *_fmt, const struct tm *_t);
-char *asctime_r (const struct tm *, char *);
-char *ctime_r (const time_t *, char *);
-struct tm *gmtime_r (const time_t *, struct tm *);
-struct tm *localtime_r (const time_t *, struct tm *);
 typedef __uint32_t __ULong;
 struct _glue
 {
@@ -145,45 +110,7 @@ struct _reent
   struct _glue __sglue;
   struct __sFILE __sf[3];
 };
-extern struct _reent *_impure_ptr ;
-void _reclaim_reent (struct _reent *);
-void * memchr (const void *, int, size_t);
-int memcmp (const void *, const void *, size_t);
-void * memcpy (void *, const void *, size_t);
-void * memmove (void *, const void *, size_t);
-void * memset (void *, int, size_t);
-char *strcat (char *, const char *);
-char *strchr (const char *, int);
-int strcmp (const char *, const char *);
-int strcoll (const char *, const char *);
-char *strcpy (char *, const char *);
-size_t strcspn (const char *, const char *);
-char *strerror (int);
-size_t strlen (const char *);
-char *strncat (char *, const char *, size_t);
-int strncmp (const char *, const char *, size_t);
-char *strncpy (char *, const char *, size_t);
-char *strpbrk (const char *, const char *);
-char *strrchr (const char *, int);
-size_t strspn (const char *, const char *);
 char *strstr (const char *, const char *);
-char *strtok (char *, const char *);
-size_t strxfrm (char *, const char *, size_t);
-char *strtok_r (char *, const char *, char **);
-int bcmp (const char *, const char *, size_t);
-void bcopy (const char *, char *, size_t);
-void bzero (char *, size_t);
-int ffs (int);
-char *index (const char *, int);
-void * memccpy (void *, const void *, int, size_t);
-char *rindex (const char *, int);
-int strcasecmp (const char *, const char *);
-char *strdup (const char *);
-char *_strdup_r (struct _reent *, const char *);
-int strncasecmp (const char *, const char *, size_t);
-char *strsep (char **, const char *);
-char *strlwr (char *);
-char *strupr (char *);
 char *
 strstr(const char *searchee , const char *lookfor)
 {
