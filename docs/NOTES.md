@@ -678,3 +678,24 @@
 - docs/PLATFORM.md lists the system services the game imports and who calls them (game code, CRI or
   the other libraries). Most file and disc access goes through CRI; audio output through libsas;
   the game calls the save utility, MPEG/ATRAC and the controller itself.
+
+## Session 36 — clean rewrites beat permuter drafts
+
+- Most permuter "near misses" with a handful of diffs had a wrong struct offset, a wrong signedness
+  or a wrong argument order baked into the Ghidra/m2c draft. The permuter cannot fix those; reading
+  the asm and writing the function again with real structs matched them in one or two tries.
+- `addiu rX, base, off` followed by `lw rY, small(rX)` (often in a delay slot) is a local pointer to a
+  sub-struct: `Sub *s = &o->sub; ... s->field`. Writing `o->sub.field` folds the offsets.
+- Indexing with a value that was just stored (`p->idx = 0; p->cur = o->k[p->idx].v`) is not the
+  source; a block-scoped `Key *k = o->k; p->cur = k->v;` is.
+- The state library at 0x089A0000 is a template property type: `Set(const T &v)` compares field by
+  field through an inline `operator==` and an inline `operator!=` that negates it, then assigns
+  through a local `T *c = &cur`. Byte pairs are copied through `signed char` temporaries. Ctors copy a
+  static null member-function pointer twice and zero the rest. Generators for both are in this
+  session's history (field list in, source out) and matched every instance.
+- Destructors of classes with a second base at 0x48 null-check `&this->base2` before resetting its
+  vtable: an inline `Iface_Dtor(Iface *i) { if (i) i->vt = ...; }` called with `&s->i` in C++ mode.
+- tools/prune.py drops unused typedefs, macros and prototypes from saved drafts; save.py now runs
+  it on every new file.
+- Unreachable `b .; nop` tails after some functions (symbols/merged_funcs.txt) come with virtual
+  `delete`; a direct call to a non-virtual deleting destructor does not produce them.
