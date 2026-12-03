@@ -181,7 +181,9 @@ src/Task_SetState.cpp	089A071C	SNC 1.2.7503.0	-O2 CPP
 src/Task_SetStateRef.cpp	089A069C	SNC 1.2.7503.0	-O2 CPP
 src/TexBank_Free.cpp	088F06EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TexBank_Load.c	088F072C	SNC 1.2.7503.0	-O2
+src/TextBuf_Reserve.cpp	088E7408	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TextField_CalcHeight.c	088BA5CC	SNC 1.2.7503.0	-O2
+src/Text_HasRuby.c	088BA744	SNC 1.2.7503.0	-O2
 src/Text_Measure.cpp	088BA4D8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Title_ReleasePack.cpp	08957FDC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Title_RequestPack.cpp	08957F4C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2002,7 +2004,6 @@ src/func_088BA314.cpp	088BA314	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BA344.cpp	088BA344	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BA388.cpp	088BA388	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BA3C8.cpp	088BA3C8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BA744.c	088BA744	SNC 1.2.7503.0	-O2
 src/func_088BA7C0.cpp	088BA7C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BA88C.cpp	088BA88C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BAA6C.cpp	088BAA6C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2466,7 +2467,6 @@ src/func_088E5E20.cpp	088E5E20	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E5E48.cpp	088E5E48	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E7018.cpp	088E7018	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E73C4.cpp	088E73C4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088E7408.cpp	088E7408	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E7448.cpp	088E7448	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E74FC.cpp	088E74FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E764C.cpp	088E764C	SNC 1.2.7503.0	-O2 -Xc=cp

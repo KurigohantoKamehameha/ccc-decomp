@@ -21,7 +21,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern char D_089BB8B4[1];
 int strstr();
 
-bool func_088BA744(char *param_1)
+bool Text_HasRuby(char *param_1)
 
 {
   char *pcVar1;

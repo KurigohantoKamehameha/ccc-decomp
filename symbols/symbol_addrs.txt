@@ -785,3 +785,7 @@ g_StaffRoll = 0x08B655AC;
 g_Mission = 0x08A28C00;
 g_DayResult = 0x08A294B0;
 g_Bpt = 0x08A28778;
+Text_Expand = 0x088E9CA8; // type:func
+TextBuf_Reserve = 0x088E7408; // type:func
+Text_HasRuby = 0x088BA744; // type:func
+Text_MeasureExpanded = 0x088BA3FC; // type:func
