@@ -6,7 +6,7 @@ Goal: write C/C++ that compiles to exactly the original instructions for functio
 
 ## Hard rules
 - Matches go to your own folder through the batch tester (BT_ACC); save them into src/ with
-  `python3 tools/save.py FOLDER`, check with `python3 tools/verify_changed.py`, then commit.
+  `python3 tools/collect.py FOLDER` (dedupes, saves, verifies) or `python3 tools/save.py FOLDER`, check with `python3 tools/verify_changed.py`, then commit.
 - No comments in the C code at all (no // and no /* */). Sleek code.
 - Never use the word "alloc" in any name. Allocators are Mem_New / Heap_New.
 - If several people or assistants work at once, give each a separate address range and BT_ID.
