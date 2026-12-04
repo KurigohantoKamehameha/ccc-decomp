@@ -752,3 +752,16 @@
   flag locals, inverted ifs, `!= 0`. Score: missing or extra instructions dominate, then structural
   differences, then reordering, then registers. No result yet on 0884BB68 (300 s, raw 41).
 
+## Session 39 — families, helpers, testing grounds
+
+- Codex and Gemini worked on separate clones with docs/MATCHING.md and tools/bt.py, writing only to
+  their own result folders; every result was re-verified here before commit (28 functions).
+- tools/twins/families.py lists groups of unmatched functions with identical opcode sequences. Matching
+  one member and generating the rest is the cheapest win: the 6 Euler-rotation helpers at 0x08947210-
+  0x08947788 (identity, three axis rotations in each order, multiply, copy out) came from one template.
+- Next families on that list (0x0886756C x5, 0x08867824 x5) are intrusive-list template code: iterator
+  objects kept on the stack, an inline size() loop and erase with Mem_Free.
+- The permuter on drafts 10-30 instructions off yields about 1 real match per 50 jobs; only feed it
+  functions 1-5 off. It also reports false matches when only branch targets differ (func_088BB798,
+  func_08987F38): always re-verify.
+
