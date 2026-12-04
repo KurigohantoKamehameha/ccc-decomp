@@ -1,0 +1,29 @@
+typedef struct SceCtrlData {
+    unsigned int TimeStamp;
+    unsigned int Buttons;
+    unsigned char Lx;
+    unsigned char Ly;
+    unsigned char Rsrv[6];
+} SceCtrlData;
+typedef struct MovieState {
+    unsigned char f0;
+    char pad1[3];
+    int f4;
+} MovieState;
+extern unsigned int D_08A2A168;
+extern unsigned int D_08A2A16C;
+extern MovieState D_08B6C740;
+int sceCtrlReadBufferPositive(SceCtrlData *, int);
+int Movie_ReadPad(void) {
+    SceCtrlData pad;
+    D_08A2A168 = D_08A2A16C;
+    sceCtrlReadBufferPositive(&pad, 1);
+    D_08A2A16C = pad.Buttons;
+    if (D_08B6C740.f0 == 0) {
+        if ((D_08A2A16C & ~D_08A2A168) & 8) {
+            D_08B6C740.f0 = 1;
+            D_08B6C740.f4 = 0;
+        }
+    }
+    return 0;
+}

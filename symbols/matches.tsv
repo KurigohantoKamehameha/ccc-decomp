@@ -12,6 +12,7 @@ src/Advice_Open.cpp	0887199C	SNC 1.2.7503.0	-O2 CPP
 src/AreaRoute_ReleasePack.cpp	088BD868	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_RequestPack.cpp	088BD728	SNC 1.2.7503.0	-O2 CPP
 src/Atrac_AddData.cpp	089109A0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Atrac_Close.cpp	08910840	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Backlog_Clear.cpp	0895854C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/BattleHud_Init.c	088568B0	SNC 1.2.7503.0	-O2
 src/BattleUnit_HpPercent.cpp	088555D8	SNC 1.2.7503.0	-O2 CPP
@@ -55,6 +56,7 @@ src/Equip_Find.cpp	08804688	SNC 1.2.7503.0	-O2 CPP
 src/Equip_ReleasePack.cpp	088755A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_RequestPack.cpp	0887555C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_Get.cpp	088D7A90	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Event_LoadPak.cpp	088D7E48	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_Setup.cpp	088D9BA8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldObj_IsBarrier.cpp	088DF620	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldObj_IsCheckpoint.cpp	088DEAA4	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -125,6 +127,7 @@ src/Mission_Open.cpp	0888D61C	SNC 1.2.7503.0	-O2 CPP
 src/Money_Add.cpp	08806A64	SNC 1.2.7503.0	-O2 CPP
 src/MoveSelect_LoadAssets.c	088CC63C	SNC 1.2.7503.0	-O2
 src/Movie_DecodeAudio.c	08916FCC	SNC 1.2.7503.0	-O2
+src/Movie_ReadPad.c	0891623C	SNC 1.2.7503.0	-O2
 src/Movie_RingFree.cpp	089180B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Movie_StopVideo.c	08917198	SNC 1.2.7503.0	-O2
 src/MsgDialog_Update.cpp	08914F28	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -162,6 +165,7 @@ src/ScriptOp_31.cpp	08925434	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_33.cpp	0892548C	SNC 1.2.7503.0	-O2 CPP
 src/Script_Arg.cpp	0893AD98	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Script_Init.c	0893A6CC	SNC 1.2.7503.0	-O2
+src/Script_MemRef.cpp	0893A31C	SNC 1.2.7503.0	-O2 CPP
 src/Script_PrepareSub.cpp	0893A894	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Script_Run.cpp	0893A944	SNC 1.2.7503.0	-O2 CPP
 src/Script_RunAt.cpp	0893AC58	SNC 1.2.7503.0	-O2 CPP
@@ -2393,6 +2397,7 @@ src/func_088D4E70.cpp	088D4E70	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D524C.cpp	088D524C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D527C.cpp	088D527C	SNC 1.2.7503.0	-O2 CPP
 src/func_088D52EC.cpp	088D52EC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_088D5308.c	088D5308	SNC 1.2.7503.0	-O2
 src/func_088D5388.c	088D5388	SNC 1.2.7503.0	-O2
 src/func_088D5428.cpp	088D5428	SNC 1.2.7503.0	-O2 CPP
 src/func_088D56B8.cpp	088D56B8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2754,6 +2759,7 @@ src/func_088FB558.cpp	088FB558	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FB5A0.cpp	088FB5A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FB5A8.cpp	088FB5A8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FB5B0.cpp	088FB5B0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_088FB868.cpp	088FB868	SNC 1.2.7503.0	-O2 CPP
 src/func_088FBB04.cpp	088FBB04	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FBE10.cpp	088FBE10	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FBE50.c	088FBE50	SNC 1.2.7503.0	-O2
@@ -2853,6 +2859,7 @@ src/func_0890B490.cpp	0890B490	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890B758.cpp	0890B758	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890B7DC.cpp	0890B7DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890B82C.cpp	0890B82C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_0890B8F0.cpp	0890B8F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890BB08.cpp	0890BB08	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890C1E0.cpp	0890C1E0	SNC 1.2.7503.0	-O2
 src/func_0890C2E0.cpp	0890C2E0	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2958,7 +2965,9 @@ src/func_08914050.cpp	08914050	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08914094.cpp	08914094	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089140FC.cpp	089140FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08914140.cpp	08914140	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08914148.cpp	08914148	SNC 1.2.7503.0	-O2 CPP
 src/func_089141D0.cpp	089141D0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08914220.cpp	08914220	SNC 1.2.7503.0	-O2 CPP
 src/func_089142A8.cpp	089142A8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089142D4.cpp	089142D4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08914320.cpp	08914320	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3048,6 +3057,7 @@ src/func_08918BE4.cpp	08918BE4	SNC 1.2.7503.0	-O2 CPP
 src/func_08918C88.cpp	08918C88	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08918CC0.cpp	08918CC0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08918E10.cpp	08918E10	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08919110.c	08919110	SNC 1.2.7503.0	-O2
 src/func_08919A54.cpp	08919A54	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08919A74.cpp	08919A74	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08919B28.cpp	08919B28	SNC 1.2.7503.0	-O2 CPP
@@ -3060,6 +3070,7 @@ src/func_08924FD8.cpp	08924FD8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08924FF4.cpp	08924FF4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089250AC.cpp	089250AC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089250B8.cpp	089250B8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_089253A8.c	089253A8	SNC 1.2.7503.0	-O2
 src/func_08925734.cpp	08925734	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893A310.cpp	0893A310	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893A604.cpp	0893A604	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3135,6 +3146,7 @@ src/func_08940948.cpp	08940948	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08940E94.cpp	08940E94	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08940EAC.cpp	08940EAC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08940EEC.cpp	08940EEC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08940F38.cpp	08940F38	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089413C8.c	089413C8	SNC 1.2.7503.0	-O2
 src/func_089415D0.cpp	089415D0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08941624.cpp	08941624	SNC 1.2.7503.0	-O2 CPP
@@ -3269,6 +3281,7 @@ src/func_089543FC.cpp	089543FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08954560.cpp	08954560	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089545D8.cpp	089545D8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08954628.cpp	08954628	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08954B58.cpp	08954B58	SNC 1.2.7503.0	-O2 CPP
 src/func_08954BE4.cpp	08954BE4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08954C00.cpp	08954C00	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08954C44.cpp	08954C44	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3466,7 +3479,9 @@ src/func_0895A1D8.cpp	0895A1D8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895A574.cpp	0895A574	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895A5C0.c	0895A5C0	SNC 1.2.7503.0	-O2
 src/func_0895A68C.cpp	0895A68C	SNC 1.2.7503.0	-O2 CPP
+src/func_0895A740.cpp	0895A740	SNC 1.2.7503.0	-O2 CPP
 src/func_0895A920.cpp	0895A920	SNC 1.2.7503.0	-O2 CPP
+src/func_0895A9D4.cpp	0895A9D4	SNC 1.2.7503.0	-O2 CPP
 src/func_0895AAA4.c	0895AAA4	SNC 1.2.7503.0	-O2
 src/func_0895AC84.cpp	0895AC84	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895ACC8.cpp	0895ACC8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3554,6 +3569,7 @@ src/func_0895F6B4.c	0895F6B4	SNC 1.2.7503.0	-O2
 src/func_0895F73C.cpp	0895F73C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895F77C.cpp	0895F77C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895FA98.c	0895FA98	SNC 1.2.7503.0	-O2
+src/func_0895FAE8.cpp	0895FAE8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895FE58.cpp	0895FE58	SNC 1.2.7503.0	-O2 CPP
 src/func_0895FEB0.c	0895FEB0	SNC 1.2.7503.0	-O2
 src/func_0895FFE4.c	0895FFE4	SNC 1.2.7503.0	-O2
