@@ -79,4 +79,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   (array index vs pointer); try both.
 
 ## Near misses
+To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
+files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
+through tools/bt.py or tools/collect.py before it counts.
 Functions that are a few instructions off are good jobs for the permuter: see tools/permuter/linux/README.md.
