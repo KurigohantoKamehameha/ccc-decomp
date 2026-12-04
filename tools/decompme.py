@@ -34,6 +34,8 @@ def main():
                  'writes FUNC.s (target asm to paste) and FUNC.ctx.c (context: the source with game/ headers inlined)')
     name = sys.argv[1]
     source = sys.argv[2] if len(sys.argv) > 2 else None
+    if source and not os.path.exists(source):
+        sys.exit('source file not found: %s (leave it out for an empty context)' % source)
     out = sys.argv[3] if len(sys.argv) > 3 else os.getcwd()
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, name + '.s'), 'w').write(target_asm(name))
