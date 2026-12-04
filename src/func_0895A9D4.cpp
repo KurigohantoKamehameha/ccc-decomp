@@ -1,0 +1,20 @@
+struct Slot {
+    int id;
+    void *o;
+    float f;
+    int x;
+    Slot() : id(-1), o(0), f(-1.0f), x(-1) {}
+};
+extern "C" Slot D_08B6CB00[1];
+extern "C" void func_08954C00(void *);
+extern "C" void func_0895A9D4(void *o) {
+    int i;
+    Slot *e;
+    for (i = 0, e = D_08B6CB00; i < 36; i++, e++) {
+        if (e->o && e->o == o) {
+            func_08954C00(e->o);
+            *e = Slot();
+            break;
+        }
+    }
+}
