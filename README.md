@@ -153,6 +153,7 @@ candidates for gccmatch.
 - `tools/pipeline/` — draft conversion, rewrite rules, mutation search, verification (research scripts:
   several paths are fixed to the workspace they ran in, `/opt/game` and `/opt/ghidra_out2`)
 - `tools/m2c/`, `tools/ghidra/`, `tools/permuter/`, `tools/twins/` — see above
+- `tools/collect.py DIR...` — takes result folders from helpers (bt.py, permuter collects), keeps one entry per function, saves the new ones and verifies them
 - `tools/guard.py` — rejects fake matches (raw data directives, stray inline assembly), comments and "alloc" names; run by save.py and verify_changed.py
 - `tools/remaining.py` — writes `docs/REMAINING.md`, every unmatched function by size (`--mark FILE` flags a list, e.g. permuter jobs)
 - `tools/bt.py`, `docs/MATCHING.md` — batch tester with variant expansion, and the matching workflow
