@@ -13,6 +13,11 @@ Goal: write C/C++ that compiles to exactly the original instructions for functio
 - Prefer real struct types with named fields (fXXX by offset when unknown) over pointer casts, but casts are
   fine when they match.
 
+## The guard
+`tools/guard.py` (also run by save.py and verify_changed.py) rejects raw `.word`/`.byte`… directives,
+inline assembly outside src/vfpu/ and the one libgu file, comments (stripped on save) and "alloc" in
+game-code names. A match that only passes with any of those is not a match.
+
 ## Setup and tools
 The SNC environment comes from a shell file like tools/sncenv.example.sh (WIBO, SNC_DIR, TMPDIR); point
 CCC_SNCENV at yours. Remaining functions: `python3 tools/progress.py` and the `nonmatching` lines in asm/0.s.

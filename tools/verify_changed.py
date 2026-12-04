@@ -5,6 +5,7 @@ import collections
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import matches
+import guard
 
 ROOT = matches.ROOT
 out = subprocess.check_output(['git', 'status', '--porcelain', '--', 'src'], cwd=ROOT, text=True)
@@ -32,4 +33,8 @@ for fs, ps in groups.items():
     for l in miss:
         print('  MISS', l[:150].rstrip())
     bad += len(miss)
+for p in sorted(paths):
+    for x in guard.problems(os.path.join(ROOT, p)):
+        print('  GUARD', x)
+        bad += 1
 sys.exit(1 if bad else 0)

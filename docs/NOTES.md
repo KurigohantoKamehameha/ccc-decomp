@@ -764,4 +764,12 @@
 - The permuter on drafts 10-30 instructions off yields about 1 real match per 50 jobs; only feed it
   functions 1-5 off. It also reports false matches when only branch targets differ (func_088BB798,
   func_08987F38): always re-verify.
+- Next workflow steps, by payoff: (1) fuzzy family finder (same shape, different offsets/constants or one
+  extra call) feeding a template generator; (2) re-run Ghidra with pspsdk.gdt and our headers/prototypes
+  for better drafts, then permuter only on drafts 1-5 instructions off (snperm scoring); (3) objdiff
+  report with progress categories (game / libraries / VFPU) and a "named symbols only" tier for the port;
+  (4) setup straight from the ISO (pycdlib + decryption) so helper clones need one command;
+  (5) look at PSP static recompilers as a parallel route to a playable PC build.
+- Other PSP decomps checked (HST, Tag Force 5, MHP2G) use MWCC, not SNC: ideas only. Tag Force 5 matches
+  volatile game-state globals through a local pointer: worth a variant for the %lo-folding near misses.
 
