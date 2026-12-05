@@ -1,0 +1,26 @@
+typedef struct { int x,y; char pad[0x15]; unsigned char active; } Data;
+typedef struct { char pad00[0x50]; char layout[0xB0]; char parser[0x14]; Data data; } State;
+extern void func_089A0BB0(void *, State *);
+extern void func_088B8F00(void *);
+extern void func_088B7218(void *, int, float *);
+extern void func_08879068(void);
+extern int D_08A28998;
+void func_08879098(State *s)
+{
+    float position[4];
+    void *layout;
+    Data *data;
+    func_089A0BB0(s->parser, s);
+    layout = s->layout;
+    func_088B8F00(layout);
+    data = &s->data;
+    float x = (float)data->x;
+    float y = (float)data->y;
+    float px = x * 126.0f; float py = y * 74.0f;
+    position[0] = px;
+    position[1] = py;
+
+    func_088B7218(layout, D_08A28998, position);
+    if (data->active == 1)
+        func_08879068();
+}

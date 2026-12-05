@@ -1,0 +1,32 @@
+struct Item {char pad[0x3C];int skill;};
+struct Packet {
+    unsigned char a;
+    int b,c,d,e,f14,f18,f1C;
+    unsigned char f20;
+    int f24,f28,f2C,f30,f34,f38;
+    float f3C;
+    int f40;
+    Packet() {
+        b=-1; e=-1; d=-1; c=-1; a=0;
+        f18=0; f14=0; f1C=0; f20=0;
+        f40=0; f38=0; f34=0; f30=0; f2C=0; f28=0; f24=0; f3C=0;
+    }
+};
+extern "C" Item *Item_Find(int,int);
+extern "C" void *Actor_FindByKind(int);
+extern "C" int func_08966F44(int);
+extern "C" void func_08966CB4(int,int,int,int),func_0881F4C4(Packet *);
+extern "C" int func_0881F5D4(int category,int index)
+{
+    Item *item=Item_Find(category,index);
+    if(item) {
+        Actor_FindByKind(0);
+        Packet p;
+        if(func_08966F44(item->skill))
+            func_08966CB4(-1,item->skill,0,0);
+        p.b=0; p.c=category; p.d=index;
+        func_0881F4C4(&p);
+        return 1;
+    }
+    return 0;
+}
