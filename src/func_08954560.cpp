@@ -11,7 +11,7 @@ extern "C" {
 #endif
 M2C_UNK func_08947A50(s32);
 M2C_UNK func_0895569C(s16);
-M2C_UNK func_08999D20(void *, M2C_UNK, M2C_UNK);
+M2C_UNK sceVfpuMemset(void *, M2C_UNK, M2C_UNK);
 
 void func_08954560(void *arg0) {
     s32 temp_a0;
@@ -25,7 +25,7 @@ void func_08954560(void *arg0) {
         var_s2 += 1;
         var_s1 = (void *)((s8 *)var_s1 + 2);
     } while (var_s2 < 0x20);
-    func_08999D20(((void *)((s8 *)arg0 + 0x92)), -1, 0x40);
+    sceVfpuMemset(((void *)((s8 *)arg0 + 0x92)), -1, 0x40);
     temp_a0 = M2C_FIELD(arg0, s32 *, 0xD8);
     M2C_FIELD(arg0, s8 *, 0xD2) = 0;
     if (temp_a0 != 0) {

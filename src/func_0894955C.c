@@ -2,7 +2,7 @@ typedef unsigned char undefined1;
 typedef unsigned int undefined4;
 typedef unsigned char byte;
 int func_0893FDE0();
-int memcpy_fast();
+int sceVfpuMemcpy();
 void func_0894955C(int param_1)
 {
   undefined4 uVar1;
@@ -12,7 +12,7 @@ void func_0894955C(int param_1)
   *((byte *) (param_1 + 0x23c)) = (*((char *) (param_1 + 0x23c))) | 8;
   if (1)
   {
-    memcpy_fast(auStack_20, param_1 + 0xb4, 0xc);
+    sceVfpuMemcpy(auStack_20, param_1 + 0xb4, 0xc);
     uVar1 = func_0893FDE0(new_var, auStack_20);
     *((int *) (param_1 + 0x1a4)) = uVar1;
     return;

@@ -2,5 +2,5 @@ typedef struct GuCtx { unsigned int* start; unsigned int* stall; unsigned int* c
 #define gu D_08AF2CCC
 static inline void sendCommandi(int cmd, int argument){ *(gu->current++) = (cmd << 24) | argument; }
 static inline void sendCommandf(int cmd, float argument){ union { float f; unsigned int i; } t; t.f = argument; sendCommandi(cmd, t.i >> 8); }
-void func_08998040(GuCtx*, ...);
-void func_08996ED4(int a, int b){ func_08998040(gu, a, b); }
+void sceGupDepthRange(GuCtx*, ...);
+void func_08996ED4(int a, int b){ sceGupDepthRange(gu, a, b); }

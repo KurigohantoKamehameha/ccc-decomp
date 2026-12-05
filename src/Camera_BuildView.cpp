@@ -3,10 +3,10 @@ struct Camera { unsigned int dirty; int f4, f8; int width; int height; float fov
   Vec4 eye; Vec4 at; Vec4 up; float roll; int pad[3]; float proj[16]; float view[16]; };
 extern "C" void* memcpy(void*, const void*, unsigned int);
 extern "C" void func_089994E4(float*, const Vec4*, const Vec4*, const Vec4*);
-extern "C" void func_08998CE0(float*, const float*, float);
+extern "C" void sceVfpuMatrix4RotZ(float*, const float*, float);
 extern "C" void Camera_BuildView(Camera*);
 extern "C" void Camera_BuildView(Camera* c){ Vec4 eye, at, up; float m[16];
  eye.x = c->eye.x; eye.y = c->eye.y; eye.z = c->eye.z; eye.w = 1.0f;
  at.x = c->at.x; at.y = c->at.y; at.z = c->at.z; at.w = 1.0f;
  up.x = c->up.x; up.y = c->up.y; up.z = c->up.z; up.w = 1.0f;
- func_089994E4(m, &eye, &at, &up); func_08998CE0(m, m, c->roll * 0.017453292f); memcpy(c->view, m, 0x40); }
+ func_089994E4(m, &eye, &at, &up); sceVfpuMatrix4RotZ(m, m, c->roll * 0.017453292f); memcpy(c->view, m, 0x40); }

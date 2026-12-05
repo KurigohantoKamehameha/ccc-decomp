@@ -6,7 +6,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 int func_0890FFD4();
 int func_08910164();
 int func_08910F84();
-int func_08999FD0();
+int sceWaveExit();
 
 int func_0890FEF8(void)
 
@@ -21,7 +21,7 @@ int func_0890FEF8(void)
   if (iVar1 < 0) {
     return -1;
   }
-  iVar1 = func_08999FD0();
+  iVar1 = sceWaveExit();
   if (iVar1 < 0) {
     return -1;
   }

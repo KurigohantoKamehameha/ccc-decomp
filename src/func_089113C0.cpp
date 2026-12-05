@@ -9,7 +9,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_0899B104(M2C_UNK, s32, s32);
+s32 sceSsNoteOff(M2C_UNK, s32, s32);
 s32 func_0899B6F8(s32);
 extern s32 D_08A29A98;
 
@@ -24,7 +24,7 @@ void func_089113C0(s32 arg0) {
     do {
         temp_a0 = D_08A29A98 + var_s2;
         if ((M2C_FIELD(temp_a0, u8 *, 0x28) != 0) && (M2C_FIELD(temp_a0, s32 *, 8) == arg0)) {
-            var_a0 = func_0899B104(0, M2C_FIELD(temp_a0, s32 *, 0x10), M2C_FIELD(temp_a0, s32 *, 0x14));
+            var_a0 = sceSsNoteOff(0, M2C_FIELD(temp_a0, s32 *, 0x10), M2C_FIELD(temp_a0, s32 *, 0x14));
             if (var_a0 == 0) {
                 var_a0 = func_0899B6F8(M2C_FIELD((D_08A29A98 + var_s2), s32 *, 0x18));
             }

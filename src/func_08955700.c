@@ -4,7 +4,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 int * func_089479AC(int param_1);
-undefined1 * func_08999D20(undefined1 *param_1,uint param_2,uint param_3);
+undefined1 * sceVfpuMemset(undefined1 *param_1,uint param_2,uint param_3);
 
 void func_08955700(undefined4 *param_1,int param_2)
 
@@ -13,7 +13,7 @@ void func_08955700(undefined4 *param_1,int param_2)
 
   uVar1 = func_089479AC(param_2 * 0x170);
   *param_1 = uVar1;
-  func_08999D20(uVar1,0,param_2 * 0x170);
+  sceVfpuMemset(uVar1,0,param_2 * 0x170);
   param_1[1] = param_2;
   param_1[2] = 0;
   return;
