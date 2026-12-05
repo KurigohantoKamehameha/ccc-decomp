@@ -1,0 +1,20 @@
+typedef struct { char pad[0x324]; int id; } State;
+extern char D_08A2DAB0[64];
+extern const char D_089B8B10[1], D_089B8B20[1];
+extern void *memset(void *, int, unsigned int);
+extern int sprintf(char *, const char *, ...);
+extern const char *func_08898CCC(State *, int);
+char *func_08898A0C(State *s, int unused, unsigned char alternate)
+{
+    const char *name = func_08898CCC(s, s->id);
+    char *buf;
+    if (!name)
+        return 0;
+    buf = D_08A2DAB0;
+    memset(buf, 0, 64);
+    if (alternate == 0)
+        sprintf(buf, D_089B8B10, name);
+    else
+        sprintf(buf, D_089B8B20, name);
+    return buf;
+}

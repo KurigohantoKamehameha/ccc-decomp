@@ -1,0 +1,19 @@
+struct Vec {float x,y,z; int w;};
+struct Context {char pad[0x50]; char camera[1];};
+extern "C" Context *D_08A27468;
+extern "C" void func_08842908(int,Vec *,int,Vec *);
+extern "C" void func_088F3328(void *,Vec *,Vec *);
+extern "C" void func_08857884(int unused,int id,int kind,int x,int y,Vec *out)
+{
+    Vec scratch, pos, center;
+    func_08842908(id,&pos,kind,&scratch);
+    func_088F3328(D_08A27468->camera,&pos,&pos);
+    pos.x += (float)x;
+    pos.y += (float)y;
+    center.x=240.0f;
+    center.y=136.0f;
+    center.z=0.0f;
+    pos.x-=center.x;
+    pos.y-=center.y;
+    *out=pos;
+}

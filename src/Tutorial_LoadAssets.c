@@ -1,0 +1,22 @@
+typedef struct { char pad[0x48]; int index; char gap[8]; void *assets; } Tutorial;
+typedef struct { char pad[12]; void *data; } Bank;
+extern int Pak_PendingCount(void);
+extern const char *D_08A29214[1];
+extern const char D_089BB86C[1];
+extern int sprintf(char *, const char *, ...);
+extern void TexBank_Load(char *, int, void *);
+extern Bank *func_088F03DC(int);
+extern void *func_088F00D8(void *);
+extern void func_08893FE4(void *);
+int Tutorial_LoadAssets(Tutorial *self)
+{
+    char path[256];
+    if (Pak_PendingCount() == 0) {
+        sprintf(path, D_089BB86C, D_08A29214[self->index]);
+        TexBank_Load(path, 0x13A, 0);
+        self->assets = func_088F00D8(func_088F03DC(0x13A)->data);
+        func_08893FE4(0);
+        return 1;
+    }
+    return 0;
+}
