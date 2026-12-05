@@ -772,4 +772,9 @@
   (5) look at PSP static recompilers as a parallel route to a playable PC build.
 - Other PSP decomps checked (HST, Tag Force 5, MHP2G) use MWCC, not SNC: ideas only. Tag Force 5 matches
   volatile game-state globals through a local pointer: worth a variant for the %lo-folding near misses.
+- Sony PSP SDK 6.6.0 static libraries (reference only, never committed) compared word for word against the
+  game (relocations masked): 52 library functions named, mostly libvfpu (sceVfpuMatrix4Rot*, quaternion,
+  scalar atan/acos, sceVfpuMemcpy was memcpy_fast), libsndp (sceSs* sound player), libwave, libgu
+  (sceGuStart, sceGupClear, sceGupDrawSprite...) and libsas. sceSasRevEVOL/Param/VON keep their pspsdk names:
+  their code is identical to three SDK functions, so the object order would be needed to tell them apart.
 

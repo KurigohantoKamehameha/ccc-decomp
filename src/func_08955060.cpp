@@ -10,7 +10,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK func_089439C0(s16);
-M2C_UNK func_08999D20(void *, M2C_UNK, M2C_UNK);
+M2C_UNK sceVfpuMemset(void *, M2C_UNK, M2C_UNK);
 
 void func_08955060(void *arg0) {
     s32 var_s2;
@@ -29,7 +29,7 @@ void func_08955060(void *arg0) {
         var_s2 += 1;
         var_s1 = (void *)((s8 *)var_s1 + 2);
     } while (var_s2 < 0x20);
-    func_08999D20(((void *)((s8 *)arg0 + 8)), -1, 0x40);
+    sceVfpuMemset(((void *)((s8 *)arg0 + 8)), -1, 0x40);
 }
 
 #ifdef __cplusplus

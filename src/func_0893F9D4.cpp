@@ -11,12 +11,12 @@ struct S
 {
   struct B *b;
 };
-extern void memcpy_fast(void *, const void *, unsigned);
+extern void sceVfpuMemcpy(void *, const void *, unsigned);
 extern void *func_0893F9D4(struct S *s, void *dst)
 {
   int new_var;
   new_var = 0x40;
-  memcpy_fast(dst, (((char *) s->b) + new_var) + 0x30, 12);
+  sceVfpuMemcpy(dst, (((char *) s->b) + new_var) + 0x30, 12);
   return dst;
 }
 

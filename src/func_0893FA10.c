@@ -4,7 +4,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 void func_088FCF98(int param_1,undefined4 param_2,undefined4 param_3);
-undefined4 * memcpy_fast(undefined4 *param_1,undefined4 *param_2,uint param_3);
+undefined4 * sceVfpuMemcpy(undefined4 *param_1,undefined4 *param_2,uint param_3);
 
 undefined4 func_0893FA10(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
 
@@ -13,6 +13,6 @@ undefined4 func_0893FA10(undefined4 *param_1,undefined4 param_2,undefined4 param
   undefined1 auStack_20 [16];
 
   func_088FCF98(*param_1,param_3,auStack_50);
-  memcpy_fast(param_2,auStack_20,0xc);
+  sceVfpuMemcpy(param_2,auStack_20,0xc);
   return param_2;
 }

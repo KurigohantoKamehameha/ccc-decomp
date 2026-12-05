@@ -85,7 +85,7 @@ typedef struct
   void *finish_arg;
 } GeCb;
 unsigned int sceGeEdramGetAddr(void);
-void func_08998544(void);
+void _sceGuResetGlobalVariables(void);
 int sceKernelCreateEventFlag(const char *, int, int, void *);
 int sceKernelDeleteEventFlag(int);
 int sceGeSetCallback(GeCb *);
@@ -106,7 +106,7 @@ int func_08995B2C(void)
     return 0x80000020;
   }
   D_08AF2C84.edram = sceGeEdramGetAddr();
-  func_08998544();
+  _sceGuResetGlobalVariables();
   r = sceKernelCreateEventFlag(D_08A21290, 0x200, 1, 0);
   if (r < 0)
   {

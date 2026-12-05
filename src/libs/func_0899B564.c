@@ -1,2 +1,2 @@
-extern int D_08A2C490; void func_0899C538(void); void func_0899D4A4(int);
-int func_0899B564(int a){ if (D_08A2C490 == -1) return 0x80450001; func_0899C538(); func_0899D4A4(a); return 0; }
+extern int D_08A2C490; void _sceSsSmf_atick(void); void _sceSsVoice_refresh(int);
+int func_0899B564(int a){ if (D_08A2C490 == -1) return 0x80450001; _sceSsSmf_atick(); _sceSsVoice_refresh(a); return 0; }

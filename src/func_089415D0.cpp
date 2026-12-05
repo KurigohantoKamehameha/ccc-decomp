@@ -10,10 +10,10 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 void func_0894D180(void *);
-M2C_UNK func_08999D20(void *, s32, s32);
+M2C_UNK sceVfpuMemset(void *, s32, s32);
 
 void func_089415D0(void *arg0) {
-    func_08999D20(arg0, 0, 0xFC);
+    sceVfpuMemset(arg0, 0, 0xFC);
     M2C_FIELD(arg0, s16 *, 0xD8) = -1;
     M2C_FIELD(arg0, s16 *, 0xDA) = -1;
     M2C_FIELD(arg0, s32 *, 0xAC) = 2;
