@@ -53,11 +53,16 @@ prototypes and idioms of the same subsystem — very useful). symbols/symbol_add
 docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are the most useful).
 
 ## Workflow
-1. Take unmatched functions smallest first (skip ones you can't make progress on quickly;
-   come back later). Look at 6-10 functions' asm at once.
-2. Write clean C from the asm (not from Ghidra). One batch file per round, test, fix the misses with
-   variants, move on after 2-3 fix rounds. Don't grind a single function for long: breadth wins.
-3. Keep a short log: matched names, and near misses with their diff count (good permuter jobs).
+1. Pick work by value: docs/FAMILIES.md (`python3 tools/families.py`, unmatched functions that look alike;
+   match the smallest member, template the rest), docs/SIMILAR.md (look-alikes of matched code), then
+   close Ghidra drafts. Look at 6-10 functions at once.
+2. Run `python3 tools/pipeline/asmfacts.py --check drafts.json NAMES` (or plain asmfacts.py NAME) before
+   writing, and trust its signature and argument warnings. Write clean C, one batch file per round, fix the
+   misses with variants, move on after 2-3 fix rounds. Breadth wins.
+3. Stop rule: when the only differences left are s-register numbers (sN vs sM, same instructions and
+   order), log it after that round and move on. These rarely resolve by hand; plain-C ones can go to the
+   permuter.
+4. Keep a short log: matched names, and near misses with their diff count (good permuter jobs).
 
 ## Patterns that matter with this compiler
 - Many game functions only match as C++ (CPP): try both C and CPP when a C version is close.
