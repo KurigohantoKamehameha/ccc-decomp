@@ -1,0 +1,4 @@
+struct O { char f0[0x80]; char f80[0x80]; char f100[0x80]; char f180[0x80]; int f200; int f204; int f208; };
+extern char *D_08A28784, *D_08A28788;
+void TexBank_Free(int); void *memset(void *, int, unsigned int); unsigned int strlen(const char *); void *memcpy(void *, const void *, unsigned int); void func_0890E15C(char *); void Pak_Release(char *);
+void func_08872F24(struct O *o){ char a[128], b[128]; int n; char *s; TexBank_Free(o->f204 >> 16); TexBank_Free(o->f200 >> 16); memset(a, 0, 0x80); n = strlen(o->f0); memcpy(a, o->f0, n); s = D_08A28784; memcpy(a + n, s, strlen(s)); func_0890E15C(a); Pak_Release(a); memset(b, 0, 0x80); n = strlen(o->f100); memcpy(b, o->f100, n); { char *d = b + n; s = D_08A28788; memcpy(d, s, strlen(s)); } func_0890E15C(b); Pak_Release(b); memset(o->f180, 0, 0x80); memset(o->f100, 0, 0x80); memset(o->f80, 0, 0x80); memset(o->f0, 0, 0x80); o->f208 = 0; }
