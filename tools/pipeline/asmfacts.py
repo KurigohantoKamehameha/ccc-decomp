@@ -4,6 +4,8 @@
 usage: python3 tools/pipeline/asmfacts.py FUNC [FUNC...]   (run from the repo root)
        python3 tools/pipeline/asmfacts.py --check DRAFTS.json FUNC...   (drafts: {name: [score, source]})
        python3 tools/pipeline/asmfacts.py --check FILE.c FUNC...
+       python3 tools/pipeline/asmfacts.py --protos [KNOWN_PROTOS.txt] OUT.txt   (Ghidra ApplyProtos lines
+       for every function not in KNOWN: argument counts and return kind from the asm)
 
 Prints: signature (live-in argument registers, return kind), frame and saved registers, every call with
 the argument registers set for it (finds arguments Ghidra dropped) plus prototype guesses, field
@@ -11,6 +13,7 @@ accesses per base pointer with load/store types, globals used as struct bases, j
 and C++ shape hints (new, local objects with destructors, virtual calls, stack temporaries).
 All of it is a linear scan over the instructions, so treat it as hints."""
 import glob
+import os
 import re
 import sys
 from collections import OrderedDict, defaultdict
@@ -33,13 +36,23 @@ def asm_text():
     return _ASM
 
 
+_BODIES = None
+
+
+def bodies():
+    global _BODIES
+    if _BODIES is None:
+        _BODIES = {m.group(1): m.group(2) for m in re.finditer(r'^glabel (\w+)\n(.*?)^endlabel \1', asm_text(), re.M | re.S)}
+    return _BODIES
+
+
 def parse(name):
-    m = re.search(r'^glabel %s\n(.*?)^endlabel %s' % (re.escape(name), re.escape(name)), asm_text(), re.M | re.S)
-    if not m:
+    body = bodies().get(name)
+    if body is None:
         sys.exit('no function ' + name)
     ins = []
     label = None
-    for l in m.group(1).split('\n'):
+    for l in body.split('\n'):
         lm = re.match(r'\s*(?:jlabel |alabel )?(\.L[0-9A-F]+):?\s*$', l)
         if lm:
             label = lm.group(1)
@@ -429,10 +442,67 @@ def run_check(path, names):
             print('  ' + r)
 
 
+def passthrough(ins, ni, nf, counts):
+    written = set()
+    for k, i in enumerate(ins):
+        if i['op'] in ('jal', 'jalr'):
+            d = ins[k + 1] if k + 1 < len(ins) else None
+            w = set(written)
+            if d:
+                w |= set(regs_rw(d)[1])
+            if i['op'] == 'jal' and i['args'][0] in counts:
+                ci, cf = counts[i['args'][0]]
+                for r in INT_ARGS[:ci]:
+                    if r not in w:
+                        ni = max(ni, INT_ARGS.index(r) + 1)
+                for r in FLT_ARGS[:cf]:
+                    if r not in w:
+                        nf = max(nf, FLT_ARGS.index(r) + 1)
+            break
+        if BRANCH.match(i['op']) or i['op'] == 'jr':
+            break
+        written |= set(regs_rw(i)[1])
+    return ni, nf
+
+
+def run_protos(known_path, out_path):
+    known = set()
+    if known_path and os.path.exists(known_path):
+        known = {l.split('\t')[0] for l in open(known_path) if '\t' in l}
+    counts = {}
+    if known_path and os.path.exists(known_path):
+        for l in open(known_path):
+            if '\t' not in l:
+                continue
+            nm, sig = l.rstrip('\n').split('\t', 1)
+            ps = sig[sig.find('(') + 1:sig.rfind(')')].strip()
+            ps = [] if ps in ('', 'void') else [x.strip() for x in ps.split(',')]
+            counts[nm] = (sum(1 for x in ps if not re.match(r'^(float|double)\b', x) or '*' in x),
+                          sum(1 for x in ps if re.match(r'^(float|double)\b', x) and '*' not in x))
+    n = 0
+    with open(out_path, 'w') as f:
+        for name in bodies():
+            if name in known or name.startswith('jtbl_'):
+                continue
+            try:
+                ins = parse(name)
+                ni, nf, ret = signature(ins)
+                ni, nf = passthrough(ins, ni, nf, counts)
+            except Exception:
+                continue
+            params = ['int p%d' % k for k in range(ni)] + ['float f%d' % k for k in range(nf)]
+            f.write('%s\t%s %s(%s)\n' % (name, ret, name, ', '.join(params) or 'void'))
+            n += 1
+    print('%d prototypes -> %s' % (n, out_path))
+
+
 def main():
     names = sys.argv[1:]
     if not names:
         sys.exit(__doc__)
+    if names[0] == '--protos':
+        run_protos(names[1] if len(names) > 2 else None, names[-1])
+        return
     if names[0] == '--check':
         run_check(names[1], names[2:])
         return
