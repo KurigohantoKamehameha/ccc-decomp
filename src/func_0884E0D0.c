@@ -1,0 +1,4 @@
+struct O { char p[0x404]; int f404; };
+extern char *D_089B12F0[1]; extern void *g_Sound;
+int func_088528B4(struct O *); void Sound_PlayVoice(void *, char *, unsigned char, int, void *, int);
+void func_0884E0D0(struct O *o){ int v; o->f404 = -1; v = func_088528B4(o); if (v != -1) { char *s; void *snd; int z; o->f404 = v; s = D_089B12F0[v]; snd = g_Sound; z = 0; Sound_PlayVoice(snd, s, 1, z, 0, 0x7F); } }
