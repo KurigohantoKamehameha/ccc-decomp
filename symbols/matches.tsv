@@ -100,6 +100,7 @@ src/Heap_Create.cpp	0890E738	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_Free.cpp	0890E7CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_Get.cpp	088E1918	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_New.cpp	0890E784	SNC 1.2.7503.0	-O2 -Xc=cp
+src/IfModel_LoadAssets2.c	088D5B08	SNC 1.2.7503.0	-O2
 src/InfoMatPop_LoadAssets.c	08885EA0	SNC 1.2.7503.0	-O2
 src/InfoMatrix_Dispose.c	0887C98C	SNC 1.2.7503.0	-O2
 src/InfoMatrix_ReleasePack.cpp	0887CDBC	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2145,6 +2146,7 @@ src/func_088A4258.cpp	088A4258	SNC 1.2.7503.0	-O2 CPP
 src/func_088A42FC.c	088A42FC	SNC 1.2.7503.0	-O2
 src/func_088A4568.c	088A4568	SNC 1.2.7503.0	-O2
 src/func_088A46A4.cpp	088A46A4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_088A490C.c	088A490C	SNC 1.2.7503.0	-O2
 src/func_088A4B0C.cpp	088A4B0C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088A4B3C.cpp	088A4B3C	SNC 1.2.7503.0	-O2 CPP
 src/func_088A4CC4.c	088A4CC4	SNC 1.2.7503.0	-O2
@@ -4062,6 +4064,7 @@ src/func_0896A7FC.c	0896A7FC	SNC 1.2.7503.0	-O2
 src/func_0896A864.c	0896A864	SNC 1.2.7503.0	-O2
 src/func_0896AABC.cpp	0896AABC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896AEDC.cpp	0896AEDC	SNC 1.2.7503.0	-O2 CPP
+src/func_0896AF14.c	0896AF14	SNC 1.2.7503.0	-O2
 src/func_0896B0EC.cpp	0896B0EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896B21C.cpp	0896B21C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896B24C.cpp	0896B24C	SNC 1.2.7503.0	-O2 -Xc=cp
