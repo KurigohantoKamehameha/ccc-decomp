@@ -926,4 +926,12 @@
   95/64/124; within 30: 209/127/245. m2c wins the close plain-C ones, Ghidra covers far more (types, C++,
   big functions). Use the best of both per function (scratchpad gbest_all.json). 1 exact match
   (func_088F9B9C, cleaned up).
+- m2c with a context (asmfacts prototypes + the 1072 parameter structs, scratchpad m2cctx.py; PSP passes args
+  5-8 in registers, so m2c's "missing stack arg" markers are replaced by 0): 459 drafts compile (plain: 529),
+  126 better than plain m2c, 69 worse. Best of Ghidra+m2c+m2c-context: 26 drafts within 5, 45 within 10,
+  141 within 20, 259 within 30 (scratchpad gbest_all.json). 6 exact matches; MainMenu_LoadAssets,
+  func_088FBD38, func_08941524 rewritten cleanly; func_088CA794, func_08914598, func_089565E8 match only in
+  m2c's form (scratchpad goutm2/) and still need a clean version.
+- No STLport vector/map/string fingerprints; the game's STL use is list only. stl.h has insert/push_back;
+  func_08867A38 (push_back of a 0x2C struct) is 1 off (`or v0, a1, a3` operand order).
 
