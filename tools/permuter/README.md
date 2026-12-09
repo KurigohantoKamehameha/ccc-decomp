@@ -22,7 +22,8 @@ best output of earlier runs, passes `--best-only --quiet` to the permuter, stops
 has not improved for `--stall` seconds, and runs every zero through tools/bt.py. A zero that only holds with
 branch targets ignored (the permuter's default) is retried once with `--no-ignore-branch-targets`. Verified
 matches go to `--acc` with a matches.tsv, ready for tools/collect.py. State is kept in JOBS/permrun.json;
-`--again` retries jobs that stalled before.
+`--again` retries jobs that stalled before. Write a number to JOBS/permrun.n to change the number of
+parallel jobs while it runs.
 
 `python3 tools/permuter/permrun.py add NEAR_MISSES.c JOBS` makes jobs from a tools/bt.py batch file (first
 variant of each section; C++-only sources are skipped because the permuter parses C).

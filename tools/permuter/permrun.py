@@ -209,7 +209,15 @@ def cmd_run(a):
     def save():
         json.dump(state, open(state_p, 'w'), indent=1, sort_keys=True)
 
+    ctl = os.path.join(jobs, 'permrun.n')
     while queue or running:
+        try:
+            n = int(open(ctl).read().split()[0])
+            if n != a.n:
+                log('concurrency %d -> %d' % (a.n, n))
+                a.n = n
+        except (OSError, ValueError, IndexError):
+            pass
         while queue and len(running) < a.n:
             fn, branch = queue.pop(0)
             d = os.path.join(jobs, fn)
