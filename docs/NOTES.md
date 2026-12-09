@@ -877,3 +877,21 @@
   used for the second check and func_0896AAFC (register allocation). Junk output in perm6/rejected.
 - Permuter runs 9-12 otherwise without matches; closest: Script_LoadFile and func_08912388 (score 5),
   func_08918CF4 (10), func_088E49F4 (20).
+
+## Session 44 — asmfacts.py, Ghidra drafts with C++ shapes
+
+- tools/pipeline/asmfacts.py (MATCHING.md): real signature, per-call argument registers, prototypes, field
+  types, globals as struct bases, jump-table order, C++ hints; `--check drafts.json NAME...` lists where a
+  Ghidra draft disagrees. Trust its signature warning: func_088D4C14/func_088D574C took 1 parameter, the
+  draft's two extra arguments were registers the callee never got (not saved across the first call).
+- With the checker, batches of 6-8 drafts matched 4-6 each on the first or second compile.
+- C++ shapes that Ghidra hides (all now in MATCHING.md): `new T(args)` (Mem_New + null check + ctor call,
+  func_088D6D7C/func_08913D44/func_088D9988), a local object whose ctor/dtor are called with `(&s)`/`(&s, 2)`
+  (func_08918CF4), a 0x40-byte struct passed by value (func_088635E8), a VFPU vector with x/y/z copy ctor and
+  `__attribute__((aligned(16)))` (func_088635E8, func_088F8D08, func_0895DD6C), a handle assigned from a
+  temporary (`o->f88[i] = H(-1)`, func_088D9988), the vptr after the class's own members (func_088863E4),
+  C++ `bool` (`sltu; andi 0xFF`, func_08866618).
+- Values copied through a 16-byte temp at sp+0x10/sp+0 with interleaved loads/stores are a vector built from
+  a `const V3 &` (func_0895DD6C); a lerp written `lo + (hi - lo) * t` loads lo first (func_08944F14).
+- Near misses: func_0895F890 (20, bool/char store) func_088D82AC (6, regs) func_088B607C (2, sched) func_0890B3C0 (10 params) func_088DC7EC (25 regs) func_0884B8FC (28) func_088C503C (29) func_08826DDC (25, C++ clamp) MsgDialog_Start (frame 2x params) ScriptOp_Money (6, sched) func_0884BB68 (39) func_0893B238 (50, vec2 temps); func_088FBA24 (49, regs) func_08916A38 (params spilled to stack, no s-regs) func_0896D524 (42, const order in V temps); func_08815FFC (49, regs) func_0882AD94 (26, rand value spilled to sp+0) func_0887C224 (29, locals layout a@8 b@0x20) func_0889F8CC (52, 1..3 state dispatch layout) func_088B176C (90, s-reg order; widget color noalpha) func_08866EA0 (C++ list push_back of a by-value struct); func_088C07A0 (12, s-reg swap) func_088E3F24 (51, utf8 table walk) func_088F04B8 (42, handle lookup gotos) func_088BA8B8 (41, fade regs) func_088BAAC4 (C++ bool pad checks g_Pad.btn[5/3].pressed).
+
