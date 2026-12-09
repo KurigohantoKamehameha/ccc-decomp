@@ -40,6 +40,7 @@ template<class T, class Tr> struct LIter : LIterBase {
     typename Tr::pointer operator->() const { return &((TNode<T> *)node)->data; }
     LIter &operator++() { incr(); return *this; }
     LIter &operator--() { decr(); return *this; }
+    LIter operator++(int) { LIter tmp = *this; incr(); return tmp; }
 };
 
 template<class I> inline int __distance(const I &first, const I &last, const bidirectional_iterator_tag &)
