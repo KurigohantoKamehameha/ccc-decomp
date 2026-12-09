@@ -99,6 +99,12 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   (`template<class T> struct R { T *p; R(T *q) : p(q) {} };`, see func_08910808).
 - A float struct copied with `lwc1; mfc1; sw` is a plain struct assignment (`o->pos = *v`).
 
+- EDG puts a class's vptr after that class's own data members. For objects with the vptr at +0x44 and more
+  fields after it, put the 0x44 bytes and the virtuals in a base class and the extra fields in a derived class
+  (func_088B18F0: `o->items[i].Update()` over an array of 0x50-byte objects, vtable +0x10).
+- A local struct copied field by field and then partly overwritten (`p = o->sub; p.on = 1;`) is written as
+  explicit field copies, not a struct assignment (func_0887543C, func_0889D550).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
