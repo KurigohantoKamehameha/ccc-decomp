@@ -1,0 +1,5 @@
+struct E { unsigned int flags; char p[0xC]; char f10[0x26C - 0x10]; char f26C[4]; int f270; char q[0x6C0 - 0x274]; };
+struct O { int id; int b; struct E *e; };
+extern char D_08A1FFE4[1];
+void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void func_089077D8(void *); void func_08907858(void *, char *); void func_088FB4EC(void *, void *); void func_088FB654(float, void *, int, int, int, int);
+void func_0895FF08(struct O *o, int i, int n){ char buf[256]; struct E *e = &o->e[i]; if (e && (e->flags & 1)) { memset(buf, 0, 0xFF); sprintf(buf, D_08A1FFE4, o->id, n); func_089077D8(e->f26C); func_08907858(e->f26C, buf); e->f270 = 0; func_088FB4EC(e->f10, e->f26C); func_088FB654(0.0f, e->f10, 0, 0, 1, 0); } }
