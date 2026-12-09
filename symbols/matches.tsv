@@ -160,6 +160,7 @@ src/Pak_Release.cpp	0890D4E0	SNC 1.2.7503.0	-O2 CPP
 src/ParamTables_Free.c	08823BC0	SNC 1.2.7503.0	-O2
 src/PlayTime_Tick.cpp	088069B0	SNC 1.2.7503.0	-O2 CPP
 src/Poem_IsDone.cpp	088D526C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Poem_LoadAssets2.c	088D54C0	SNC 1.2.7503.0	-O2
 src/Poem_Open.cpp	088D51D4	SNC 1.2.7503.0	-O2 CPP
 src/Progress_IsDone.cpp	08897068	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Progress_Open.cpp	08896FD4	SNC 1.2.7503.0	-O2 CPP
@@ -1551,6 +1552,7 @@ src/func_08858F34.cpp	08858F34	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08858F5C.cpp	08858F5C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08859150.c	08859150	SNC 1.2.7503.0	-O2
 src/func_08861A78.cpp	08861A78	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08861A80.c	08861A80	SNC 1.2.7503.0	-O2
 src/func_08861BF8.c	08861BF8	SNC 1.2.7503.0	-O2
 src/func_0886300C.cpp	0886300C	SNC 1.2.7503.0	-O2 CPP
 src/func_0886547C.c	0886547C	SNC 1.2.7503.0	-O2
