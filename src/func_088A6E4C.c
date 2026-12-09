@@ -1,0 +1,5 @@
+struct R { int a, b, c, d; int e[3]; };
+struct G { char p[0xC]; struct R *list; int n; };
+extern struct G D_08B65598;
+int func_088A6CDC(int, int); void *Item_Find(int, int);
+int func_088A6E4C(int a, void *item){ struct R *list = D_08B65598.list; int n = D_08B65598.n; int i; for (i = 0; i < n; i++) { if (func_088A6CDC(a, i)) { struct R *r = &list[i]; if (Item_Find(r->a, r->b) == item) return r->d == 2; } } return 0; }
