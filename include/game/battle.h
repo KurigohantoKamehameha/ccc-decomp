@@ -20,7 +20,11 @@ typedef struct BattleSide {
     int f50;
     char pad54[0x64];
     int fB8;
-    char padBC[0x3C];
+    char padBC[0x4];
+    unsigned char fC0;
+    char padC1[0x13];
+    int fD4;
+    char padD8[0x20];
     int fF8;
     int fFC;
     int f100;
@@ -72,8 +76,8 @@ typedef TASK_BEGIN(Battle)
     int actionIdx;
     int f328;
     int f32C;
-    int f330;
-    char pad334[0xC];
+    int f330[2];
+    char pad338[0x8];
     int f340;
     int f344;
     int f348;
