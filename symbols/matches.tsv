@@ -145,6 +145,7 @@ src/Movie_RingFree.cpp	089180B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Movie_StopVideo.c	08917198	SNC 1.2.7503.0	-O2
 src/MsgDialog_Finish.c	08914DF0	SNC 1.2.7503.0	-O2
 src/MsgDialog_Update.cpp	08914F28	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MyRoom_LoadAssets.c	088CD9BC	SNC 1.2.7503.0	-O2
 src/NameEntry_IsDone.cpp	0888EC74	SNC 1.2.7503.0	-O2 -Xc=cp
 src/NameEntry_LoadAssets.cpp	0888EFA8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/NameEntry_MoveFirstNameCursor.c	088905D8	SNC 1.2.7503.0	-O2
@@ -1042,6 +1043,7 @@ src/func_08816C6C.cpp	08816C6C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08816D48.cpp	08816D48	SNC 1.2.7503.0	-O2 CPP
 src/func_08816DDC.cpp	08816DDC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08816E0C.c	08816E0C	SNC 1.2.7503.0	-O2
+src/func_08817134.c	08817134	SNC 1.2.7503.0	-O2
 src/func_08817208.cpp	08817208	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08817224.cpp	08817224	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08817568.cpp	08817568	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1564,6 +1566,7 @@ src/func_0886300C.cpp	0886300C	SNC 1.2.7503.0	-O2 CPP
 src/func_088635E8.cpp	088635E8	SNC 1.2.7503.0	-O2 CPP
 src/func_0886547C.c	0886547C	SNC 1.2.7503.0	-O2
 src/func_088665CC.c	088665CC	SNC 1.2.7503.0	-O2
+src/func_08866618.cpp	08866618	SNC 1.2.7503.0	-O2 CPP
 src/func_088668E8.cpp	088668E8	SNC 1.2.7503.0	-O2 CPP
 src/func_088676D4.cpp	088676D4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08867998.cpp	08867998	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3873,6 +3876,8 @@ src/func_0895CAFC.cpp	0895CAFC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895CB48.cpp	0895CB48	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895CBDC.cpp	0895CBDC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895DD50.cpp	0895DD50	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_0895DD6C.cpp	0895DD6C	SNC 1.2.7503.0	-O2 CPP
+src/func_0895DE40.cpp	0895DE40	SNC 1.2.7503.0	-O2 CPP
 src/func_0895DF14.cpp	0895DF14	SNC 1.2.7503.0	-O2 CPP
 src/func_0895DF7C.cpp	0895DF7C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895E004.cpp	0895E004	SNC 1.2.7503.0	-O2 -Xc=cp
