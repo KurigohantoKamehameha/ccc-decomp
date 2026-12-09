@@ -894,4 +894,12 @@
 - Values copied through a 16-byte temp at sp+0x10/sp+0 with interleaved loads/stores are a vector built from
   a `const V3 &` (func_0895DD6C); a lerp written `lo + (hi - lo) * t` loads lo first (func_08944F14).
 - Near misses: func_0895F890 (20, bool/char store) func_088D82AC (6, regs) func_088B607C (2, sched) func_0890B3C0 (10 params) func_088DC7EC (25 regs) func_0884B8FC (28) func_088C503C (29) func_08826DDC (25, C++ clamp) MsgDialog_Start (frame 2x params) ScriptOp_Money (6, sched) func_0884BB68 (39) func_0893B238 (50, vec2 temps); func_088FBA24 (49, regs) func_08916A38 (params spilled to stack, no s-regs) func_0896D524 (42, const order in V temps); func_08815FFC (49, regs) func_0882AD94 (26, rand value spilled to sp+0) func_0887C224 (29, locals layout a@8 b@0x20) func_0889F8CC (52, 1..3 state dispatch layout) func_088B176C (90, s-reg order; widget color noalpha) func_08866EA0 (C++ list push_back of a by-value struct); func_088C07A0 (12, s-reg swap) func_088E3F24 (51, utf8 table walk) func_088F04B8 (42, handle lookup gotos) func_088BA8B8 (41, fade regs) func_088BAAC4 (C++ bool pad checks g_Pad.btn[5/3].pressed).
+- Later in the session: the func_0888A8D8 state-machine family (func_0888A588/A704/AA44/ABE0) from the
+  template, with `p = o->f4C8; p.a = k;` (whole-struct copy, then overwrite) and `== 1` result tests;
+  func_08863500 and TriggerUse_LoadAssets from today's templates; func_08833470 with a C++ RNG object
+  (MATCHING.md); func_088D82AC from a junk permuter result (clean form keeps `int one = 1`).
+- More near misses: FieldObj_ToggleRaniDoor/JinakoDoor and func_088DC7EC (list pointer and index want
+  s4/s5, every form gives s6/s7 as in the matched ToggleShield* siblings); func_0882AD94 (22 off with the RNG
+  object, the target stores only the stepped state); func_08813554 (55, keeps o in s0); func_089123AC (19);
+  func_0893BCC4 (38, s0/s1 swap).
 
