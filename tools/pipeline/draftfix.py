@@ -90,9 +90,17 @@ def fix_calls(s, name, ins):
             depth += {'(': 1, ')': -1}.get(s[j], 0)
             j += 1
         inner = s[c.end():j - 1]
-        have = len(A.top_args(inner)) if inner.strip() else 0
+        args = A.top_args(inner) if inner.strip() else []
+        have = len(args)
         if have >= len(want):
             continue
+        if have == len(want) - 1:
+            e0 = value_expr(A.describe(regs[want[0]]), alias, pn, m2c)
+            shifted = all(value_expr(A.describe(regs[want[k + 1]]), alias, pn, m2c) in (a.strip(), None) for k, a in enumerate(args))
+            if e0 and shifted and not all(value_expr(A.describe(regs[want[k]]), alias, pn, m2c) == a.strip() for k, a in enumerate(args)):
+                s = s[:c.end()] + e0 + (', ' + inner if inner.strip() else '') + s[j - 1:]
+                s = re.sub(r'\b((?:M2C_UNK|s32|void|int|u32|\?)\s*\**\s*%s)\s*\([^)]*\)\s*;' % re.escape(tgt), r'\1();', s)
+                continue
         add = []
         for r in want[have:]:
             e = value_expr(A.describe(regs[r]), alias, pn, m2c)
