@@ -872,3 +872,8 @@
   layout of the `g_GameState.flags & 8` tail), ScriptOp_05 (53, if-chain on k < 6), func_089593AC (36).
   The first is in permuter bundle jobs12 with the other two; func_088108B4 failed there on its
   `#include "game/save.h"` and needs inline declarations before it can be re-queued.
+- Permuter (jobs12) matched func_089593AC with junk (an empty `if` reading bg->f1A4 twice); the clean
+  version only needs the `||` branch first, bg re-fetched in the else branch, and a copy `int id = k;`
+  used for the second check and func_0896AAFC (register allocation). Junk output in perm6/rejected.
+- Permuter runs 9-12 otherwise without matches; closest: Script_LoadFile and func_08912388 (score 5),
+  func_08918CF4 (10), func_088E49F4 (20).
