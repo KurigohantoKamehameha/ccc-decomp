@@ -242,6 +242,7 @@ src/Title_RequestPack.cpp	08957F4C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TriggerGet_LoadAssets.c	088C5260	SNC 1.2.7503.0	-O2
 src/TriggerGet_ReleasePack.cpp	088C5404	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TriggerGet_RequestPack.cpp	088C521C	SNC 1.2.7503.0	-O2 CPP
+src/TriggerUse_LoadAssets.c	088C5864	SNC 1.2.7503.0	-O2
 src/TriggerUse_ReleasePack.cpp	088C5A18	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TriggerUse_RequestPack.cpp	088C5820	SNC 1.2.7503.0	-O2 CPP
 src/Tutorial_LoadAssets.c	088B629C	SNC 1.2.7503.0	-O2
@@ -1563,6 +1564,7 @@ src/func_08861A78.cpp	08861A78	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08861A80.c	08861A80	SNC 1.2.7503.0	-O2
 src/func_08861BF8.c	08861BF8	SNC 1.2.7503.0	-O2
 src/func_0886300C.cpp	0886300C	SNC 1.2.7503.0	-O2 CPP
+src/func_08863500.cpp	08863500	SNC 1.2.7503.0	-O2 CPP
 src/func_088635E8.cpp	088635E8	SNC 1.2.7503.0	-O2 CPP
 src/func_0886547C.c	0886547C	SNC 1.2.7503.0	-O2
 src/func_088665CC.c	088665CC	SNC 1.2.7503.0	-O2
@@ -2677,6 +2679,7 @@ src/func_088D7DCC.cpp	088D7DCC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D7E04.cpp	088D7E04	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D7E34.cpp	088D7E34	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D7E40.cpp	088D7E40	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_088D82AC.c	088D82AC	SNC 1.2.7503.0	-O2
 src/func_088D8AF8.cpp	088D8AF8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D8CAC.cpp	088D8CAC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D8EE8.cpp	088D8EE8	SNC 1.2.7503.0	-O2 -Xc=cp
