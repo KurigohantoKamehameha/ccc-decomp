@@ -836,6 +836,7 @@
 - Permuter matches need a read before commit: func_0889CD98, func_088E56F0 and Chunk_Find had a `do {} while (0)`,
   a renamed alias pointer and empty `if (1) {}` blocks; the clean rewrites (keeping only the change that mattered)
   still match. func_08898828's only match reads an uninitialised variable (SNC fills it with `move rX, zero`);
-  not committed, kept in D:\CCC\perm6\rejected.
+  not committed, kept in D:\CCC\perm6\rejected. Same for func_088CA794 (its match depends on dead
+  branches and a dummy label; no clean version reproduces the block order).
 - Running the permuter next to hand matching: permrun at nice 10 with 10-12 jobs leaves the bt.py bursts room;
   the job count can be changed live through JOBS/permrun.n.
