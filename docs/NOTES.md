@@ -913,4 +913,11 @@
   check (Node has a destructor). The loop body matches with the List template from func_08868540 plus
   begin/erase/++/!=; the size() copy chain (begin/end temps 0x28/0x30, params 0x20/0x24, first 0x3C) does not
   yet. Next: SGI-STL shapes for distance (by-value params, iterator_category) and the list's size().
+- include/game/stl.h (STLport-shaped List, studied from the ProDG installer's STLport headers as reference only):
+  all 28 list-erase family functions plus func_0890F374, func_0884294C. Near misses: func_0886325C (iterator
+  and it++ temp slots swapped), func_088633A8 (46). About 15 more functions use the size() pattern.
+- fromtemplate --relayout works but barely helps: remaining look-alike misses are scheduling, not layout.
+- Ghidra pass 5 (asmfacts --structs, ApplyStructs.java, ghidra_in5 -> ghidra_out5): struct-typed drafts are
+  more readable; vs the best of out3/out4: 127 better, 390 worse; 2 exact matches (SaveData_InitExtraParams,
+  func_08954330, still in Ghidra style). Keep the best draft per function (scratchpad gbestm/gbest5).
 
