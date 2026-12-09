@@ -152,6 +152,41 @@ def extend_partial_arrays(s):
     return s
 
 
+_STRUCTS = None
+CT = {'char': 'char', 'uchar': 'unsigned char', 'short': 'short', 'ushort': 'unsigned short', 'int': 'int', 'float': 'float'}
+CS = {'char': 1, 'uchar': 1, 'short': 2, 'ushort': 2, 'int': 4, 'float': 4}
+
+
+def struct_defs(text):
+    global _STRUCTS
+    if _STRUCTS is None:
+        _STRUCTS = {}
+        path = os.environ.get('GH_STRUCTS', '/mnt/d/CCC/ghidra_in5/structs.tsv')
+        if os.path.exists(path):
+            for l in open(path):
+                kv = l.rstrip('\n').split('\t')
+                if len(kv) == 3:
+                    _STRUCTS['S_%s_p%s' % (kv[0], kv[1])] = [(int(o, 16), ty) for o, ty in (x.split(':') for x in kv[2].split(','))]
+    out = []
+    for name in sorted(set(re.findall(r'\bS_\w+?_p\d+\b', text))):
+        fl = _STRUCTS.get(name)
+        if not fl:
+            continue
+        parts, pos = [], 0
+        for off, ty in sorted(fl):
+            if off < pos:
+                continue
+            if off > pos:
+                parts.append('char pad%X[0x%X];' % (pos, off - pos))
+            parts.append('%s f%X;' % (CT[ty], off))
+            pos = off + CS[ty]
+        end = (pos + 3) & ~3
+        if end > pos:
+            parts.append('char pad%X[0x%X];' % (pos, end - pos))
+        out.append('typedef struct %s { %s } %s;' % (name, ' '.join(parts), name))
+    return '\n'.join(out) + ('\n' if out else '')
+
+
 def gh_to_c(name, text, sigs, a2n, merge=True):
     s = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
     if merge:
@@ -225,7 +260,7 @@ def gh_to_c(name, text, sigs, a2n, merge=True):
         else: decl.append('int %s();' % c)
     if name in sigs:
         pass
-    return HDR + '\n'.join(decl) + '\n' + s
+    return HDR + struct_defs(s + '\n'.join(decl)) + '\n'.join(decl) + '\n' + s
 
 if __name__ == '__main__':
     a2n = load_names()
