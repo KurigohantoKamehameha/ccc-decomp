@@ -118,6 +118,11 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Big switch tables that return constants: a result variable with `break`s (one shared return) matched where
   `return` in every case did not (func_088445A4).
 
+- `p = Alloc(...); x = 0; if (p) { Ctor(p); x = p; } o->f = x;` with a game allocator other than Mem_New (e.g.
+  func_088E1A24) is placement new: `inline void *operator new(unsigned, void *p) { return p; }` and
+  `x = new (func_088E1A24(400, 1)) T;` (func_0881FCBC). Game constructors written as plain C calls
+  (List_Init, the vtable store, Layout_Init, `__vec_new(arr, n, size, ctor)`) match as C.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
