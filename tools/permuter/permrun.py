@@ -204,12 +204,25 @@ def cmd_run(a):
     env = dict(os.environ, CCC_SNC=os.environ.get('CCC_SNC', os.path.expanduser('~/ccc/snc')),
                CCC_WIBO=os.environ.get('CCC_WIBO', os.path.expanduser('~/ccc/wibo')))
     running = {}
-    found = 0
 
     def save():
         json.dump(state, open(state_p, 'w'), indent=1, sort_keys=True)
 
     ctl = os.path.join(jobs, 'permrun.n')
+    try:
+        loop(a, jobs, acc, queue, running, state, save, ctl, env)
+    except KeyboardInterrupt:
+        for fn, r in running.items():
+            stop(r['p'])
+            st = state.setdefault(fn, {})
+            st['best'] = r['best']
+        save()
+        log('interrupted; %d running jobs stopped' % len(running))
+        return
+    log('done: %d verified matches in %s' % (sum(1 for s in state.values() if s.get('result') == 'match'), acc))
+
+
+def loop(a, jobs, acc, queue, running, state, save, ctl, env):
     while queue or running:
         try:
             n = int(open(ctl).read().split()[0])
@@ -259,7 +272,6 @@ def cmd_run(a):
             if r['best'] == 0:
                 if verify(fn, d, acc, a.bt_id):
                     st['result'] = 'match'
-                    found += 1
                     log('MATCH %s (verified, saved to %s)' % (fn, acc))
                 elif not r['branch']:
                     st['branch'] = True
@@ -276,7 +288,6 @@ def cmd_run(a):
                 st['result'] = 'stalled' if killed else 'error' if r['best'] is None else 'exit%s' % r['p'].returncode
                 log('%s: %s -> %s after %ds' % (fn, r.get('base'), r['best'], int(now - r['t0'])))
             save()
-    log('done: %d verified matches in %s' % (found, acc))
 
 
 def main():
