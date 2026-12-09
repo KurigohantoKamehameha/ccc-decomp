@@ -1,0 +1,90 @@
+#ifndef GAME_STL_H
+#define GAME_STL_H
+
+extern "C" void *Mem_New(unsigned int);
+extern "C" void Mem_Free(void *);
+
+struct input_iterator_tag {};
+struct forward_iterator_tag : input_iterator_tag {};
+struct bidirectional_iterator_tag : forward_iterator_tag {};
+
+struct LNode {
+    LNode *next;
+    LNode *prev;
+};
+
+template<class T> struct TNode : LNode {
+    T data;
+};
+
+struct LIterBase {
+    typedef bidirectional_iterator_tag iterator_category;
+    LNode *node;
+    LIterBase(LNode *x) : node(x) {}
+    LIterBase() {}
+    void incr() { node = node->next; }
+    void decr() { node = node->prev; }
+    bool operator==(const LIterBase &y) const { return node == y.node; }
+    bool operator!=(const LIterBase &y) const { return node != y.node; }
+};
+
+template<class T> struct NonConstTraits { typedef T &reference; typedef T *pointer; };
+template<class T> struct ConstTraits { typedef const T &reference; typedef const T *pointer; };
+
+template<class T, class Tr> struct LIter : LIterBase {
+    typedef LIter<T, NonConstTraits<T> > iterator;
+    LIter(TNode<T> *x) : LIterBase(x) {}
+    LIter() {}
+    LIter(const iterator &x) : LIterBase(x.node) {}
+    typename Tr::reference operator*() const { return ((TNode<T> *)node)->data; }
+    typename Tr::pointer operator->() const { return &((TNode<T> *)node)->data; }
+    LIter &operator++() { incr(); return *this; }
+    LIter &operator--() { decr(); return *this; }
+};
+
+template<class I> inline int __distance(const I &first, const I &last, const bidirectional_iterator_tag &)
+{
+    int n = 0;
+    I it(first);
+    while (it != last) {
+        ++it;
+        ++n;
+    }
+    return n;
+}
+
+template<class I> inline int distance(const I &first, const I &last)
+{
+    return __distance(first, last, typename I::iterator_category());
+}
+
+template<class T> struct List {
+    typedef LIter<T, NonConstTraits<T> > iterator;
+    typedef LIter<T, ConstTraits<T> > const_iterator;
+    TNode<T> *head;
+    iterator begin() { return iterator((TNode<T> *)head->next); }
+    const_iterator begin() const { return const_iterator((TNode<T> *)head->next); }
+    iterator end() { return head; }
+    const_iterator end() const { return head; }
+    unsigned int size() const
+    {
+        unsigned int r = distance(begin(), end());
+        return r;
+    }
+    bool empty() const { return head->next == head; }
+    T &back() { return *(--end()); }
+    iterator erase(iterator pos)
+    {
+        LNode *next = pos.node->next;
+        LNode *prev = pos.node->prev;
+        TNode<T> *n = (TNode<T> *)pos.node;
+        prev->next = next;
+        next->prev = prev;
+        if (n) {
+            Mem_Free(n);
+        }
+        return iterator((TNode<T> *)next);
+    }
+};
+
+#endif

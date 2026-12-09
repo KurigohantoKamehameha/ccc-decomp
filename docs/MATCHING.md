@@ -149,6 +149,12 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };` (func_08833470). C++ `bool` results show as
   `sltu; andi 0xFF` (func_08866618).
 
+- STL containers: the game uses STLport (ProDG's C++ library). include/game/stl.h has our own minimal
+  `List<T>` with the same shapes: `size()` is `distance(begin(), end())` through const iterators (begin/end
+  temporaries copied once, the iterator copied into a local, an empty bidirectional_iterator_tag byte at
+  sp+N), `erase()` unlinks and frees, `back()` is `*(--end())`. Signs in the asm: `sb zero, N(sp)` plus a
+  counting loop of `xor; sltu; andi 0xFF` (func_0886BF7C, func_0890F374; about 45 functions use it).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
