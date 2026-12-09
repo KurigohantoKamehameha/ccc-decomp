@@ -1,0 +1,3 @@
+struct O { char p[0x14C0]; char f14C0[0x118]; int f15D8; char q[0x2690 - 0x15DC]; int f2690; int f2694; int t; int f269C; int lim; int state; int f26A8; int f26AC; char f26B0[4]; };
+int func_088C1BE4(struct O *); void func_08873E34(void *, void *, int); void func_088740E4(void *, int); int func_088740EC(void *); void func_08874300(void *);
+void func_088C1C90(struct O *o){ int t; switch (o->state) { case 0: if (!func_088C1BE4(o)) break; func_08873E34(o->f14C0, o->f26B0, 0); o->f15D8 = o->f2690; o->state++; o->t = 0; case 1: t = o->t; if ((t >= 0x1F && o->f269C) || o->lim < t) { func_088740E4(o->f14C0, 3); o->state++; } else { o->t = t + 1; break; } case 2: if (!func_088740EC(o->f14C0)) { o->state = 0; o->f26AC = 0; } break; } if (o->state) func_08874300(o->f14C0); }
