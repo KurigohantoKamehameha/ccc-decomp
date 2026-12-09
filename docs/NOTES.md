@@ -818,3 +818,18 @@
   CharaRes_AllReady/0881516C 12-20 (register order only in the D_08B64450 search loops),
   Chunk_Find 13 (register order), func_088D6848 24, func_0894D620 12, func_088B6AA4 13,
   func_088FD0A0 15, func_0886D178 20, func_08825410 22, func_088B796C 17, func_08912388 9.
+
+## Session 41 — look-alikes again, permuter driver
+
+- Codex, Gemini and perm5 had nothing new. Look-alikes at 0.75: 8 matches after hand fixes (property-set
+  calls, name-search loops, g_FieldObjLists loops); patterns added to MATCHING.md.
+- The permuter ignores branch targets unless given `--no-ignore-branch-targets`: that is where the false
+  matches (func_088BB798, func_08987F38) came from. Jobs whose target leaves out a merged `b .` tail
+  (func_088942AC, func_0880F730) reach a zero that cannot verify.
+- Permuter speed: 91% of an iteration is the compile; the old compile.sh spent half of it in helper processes
+  (mktemp, realpath, cat, mv, rm). compile_fast.sh: 14 ms instead of 24 ms, identical objects.
+- Bundle 5 was mostly far drafts: of 351 jobs only 27 started within 5 instructions, 64 were matched since,
+  and the 6 named-function jobs never ran (run_all.sh only prepared func_* folders). tools/permuter/permrun.py
+  replaces the fixed 10-240 minute rounds: it skips matched and far jobs, stops jobs that stall, and verifies.
+- Since ccc.yaml uses n32 register names, target.s files for the permuter need numeric registers for the
+  o32 assembler (`$t0` is r12 in n32, r8 in o32); permrun.py converts them.
