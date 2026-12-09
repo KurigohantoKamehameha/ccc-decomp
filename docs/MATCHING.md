@@ -109,6 +109,15 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   return gets its own block further down). When only branch targets and an epilogue's position differ, try
   the other form (func_0887A15C, func_0891149C).
 
+- `p = Mem_New(n); if (p) Ctor(p);` with the result kept in one temporary across several such allocations is
+  C++ `x = new T;` (T with a constructor; define `inline void *operator new(unsigned n) { return Mem_New(n); }`),
+  e.g. Battle_Enter. A discarded `new T;` gives the same call without the store.
+- Battle_UnitAt in loops: `BattleUnit *u = Battle_UnitAt(b->units, i); if (u) f(u);` calls the inline once;
+  `bool has = Battle_UnitAt(...) != 0; if (has) f(Battle_UnitAt(...));` gives the `sltu` form. Check which one
+  the asm has (func_088503B0 vs func_08837A2C).
+- Big switch tables that return constants: a result variable with `break`s (one shared return) matched where
+  `return` in every case did not (func_088445A4).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
