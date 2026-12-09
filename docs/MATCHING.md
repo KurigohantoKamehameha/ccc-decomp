@@ -87,6 +87,10 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Most quick wins are "glue" code: asset load/release chains (Layout_Release, TexBank_Free, Pak_Request with a
   sprintf'd path). Functions of the same kind look alike: check matched neighbours for a template first.
 
+- Before writing a function from scratch, look it up in docs/SIMILAR.md: if a matched function has the same
+  shape, start from its source (tools/fromtemplate.py does the constant/symbol swaps; fix the rest by
+  diffing the two functions' asm).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
