@@ -1,0 +1,4 @@
+struct O { int a, b; char f8[0xC]; char f14[0xC]; };
+extern float D_08AEFED0;
+void *func_08944534(struct O *, int, int, float); float func_08944270(struct O *, int, int); void func_08944B14(struct O *, void *, void *, int, int, void *, float);
+void func_08944C28(struct O *o, int k){ void *e = func_08944534(o, k, 0x20, D_08AEFED0); float f; if (!e) return; f = func_08944270(o, k, 0x20); if (f == 0.0f) return; func_08944B14(o, o->f8, o->f14, k, 0x20, e, f); }

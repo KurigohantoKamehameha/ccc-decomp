@@ -1,0 +1,6 @@
+struct F { int f0; int f4; };
+struct L { char p[0x88]; char *f88; };
+struct X { char p[0x1C]; int *f1C; };
+struct O { char p[0x48]; struct X *f48; };
+struct L *LayoutRes_Get(int, int); void func_088E4C00(struct L *, int); struct X *func_088E5858(int, struct L *, int, int, void *);
+void func_08958310(struct O *o){ struct L *l = LayoutRes_Get(0x25, 1); struct X *x; struct F *f; func_088E4C00(l, 0xD); x = func_088E5858(1, l, -1, 0, 0); o->f48 = x; *x->f1C = 0x10; f = (struct F *)(l->f88 + 0x5A0); f->f0 |= 0x400; f->f4 = -1; }
