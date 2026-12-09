@@ -123,6 +123,14 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   `x = new (func_088E1A24(400, 1)) T;` (func_0881FCBC). Game constructors written as plain C calls
   (List_Init, the vtable store, Layout_Init, `__vec_new(arr, n, size, ctor)`) match as C.
 
+- A big stack frame that builds a struct, copies it field by field to sp+0 and passes `sp` is a C++ struct
+  passed by value: `A a; f(o, a);` with an inline A() constructor (body order = store order). A 16-byte
+  vector member copied as x,y,z only (no w, no padding) is a VFPU-style vector with its own copy
+  constructor and `__attribute__((aligned(16)))`; its w is copied as an int by the default assignment
+  (func_088635E8).
+- Wrong Ghidra signatures with floats: SNC passes floats in $f12.. independently of the int registers, so a
+  draft like `f(float, float, int o, ...)` can really be `f(O *o, float, float, ...)`; read the a0 use.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
