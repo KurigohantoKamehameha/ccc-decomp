@@ -833,3 +833,9 @@
   replaces the fixed 10-240 minute rounds: it skips matched and far jobs, stops jobs that stall, and verifies.
 - Since ccc.yaml uses n32 register names, target.s files for the permuter need numeric registers for the
   o32 assembler (`$t0` is r12 in n32, r8 in o32); permrun.py converts them.
+- Permuter matches need a read before commit: func_0889CD98, func_088E56F0 and Chunk_Find had a `do {} while (0)`,
+  a renamed alias pointer and empty `if (1) {}` blocks; the clean rewrites (keeping only the change that mattered)
+  still match. func_08898828's only match reads an uninitialised variable (SNC fills it with `move rX, zero`);
+  not committed, kept in D:\CCC\perm6\rejected.
+- Running the permuter next to hand matching: permrun at nice 10 with 10-12 jobs leaves the bt.py bursts room;
+  the job count can be changed live through JOBS/permrun.n.
