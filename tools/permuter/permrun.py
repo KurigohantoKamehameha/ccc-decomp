@@ -136,6 +136,13 @@ def prepare(d):
     shutil.copy(FAST, os.path.join(d, 'compile.sh'))
     os.chmod(os.path.join(d, 'compile.sh'), 0o755)
     tgt = os.path.join(d, 'target.o')
+    ts = os.path.join(d, 'target.s')
+    text = open(ts).read()
+    fixed = numeric_regs(text)
+    if fixed != text:
+        open(ts, 'w').write(fixed)
+        if os.path.exists(tgt):
+            os.remove(tgt)
     if not os.path.exists(tgt):
         subprocess.run(['mips-linux-gnu-as', '-EL', '-mips2', '-32', '-o', tgt, os.path.join(d, 'target.s')], check=True)
     sc, o = best_output(d)
