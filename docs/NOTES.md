@@ -793,3 +793,28 @@
 - Near misses left: func_08912388 (SNC shuffles a0/a2 around a two-argument tail call in every form
   tried), func_0889CD98 (2 off, scheduling of the union byte store), func_088942AC (needs the
   `b .; nop` tail, but the destructor call is direct, not virtual).
+
+## Session 40b — hand-matching from REMAINING.md (smallest first)
+
+- 40 functions matched in four batches. What worked: jump-table switches with the cases in label order,
+  a result variable when `v0` is set in a branch delay slot, a struct copy (`o->pos = *v`) for the
+  `lwc1; mfc1; sw` copies, the 0x089A property template (func_089A2388) for its siblings, a 16-byte
+  stack struct when the saved registers sit 0x10 higher than expected, and reading the branch target
+  in the asm (func_08918B5C: one store was outside the `if`).
+- The callee-spill pattern (values stored to the stack around calls instead of s-registers) comes from
+  small holder objects (`template<class T> struct R { T *p; R(T *q) : p(q) {} }`, as in
+  func_08910808). Holders get the stack slots right, but where the original reloads in a delay slot
+  (func_088981A8 family, func_088B6AA4) it is still 6-16 off.
+- Some originals re-materialise a global's `%hi` after a call where SNC here keeps it in s0
+  (func_089564D0, func_08956594, func_0895644C, func_088C0FA4, func_088895B8). `volatile`, a struct
+  wrapper and a local pointer all keep s0. Unsolved.
+- In C a `static` clamp helper is not inlined (a call is emitted); the C++ template version is, but
+  still does not match func_08856064 or func_088220EC.
+- Near misses (diff count): func_08940968 2 (store order, C++ V3 copy ctor), func_08898828 2 (addu
+  operand order, `move` vs `ori` zero), func_0891152C 2, func_0889CD98 2, func_0895AA60 3 (counter in
+  t0, moved to v0 at the end), func_0880F730 3 and func_088942AC 2 (need the `b .` tail; 0880F730 is
+  `delete[]` with a class operator delete), Flag_Get 9 (%lo not folded into the lw), func_088DB704 8,
+  func_0895FA50 3, func_088981A8 6, func_08815014/08815060/08814E10/088150AC/088151D0/
+  CharaRes_AllReady/0881516C 12-20 (register order only in the D_08B64450 search loops),
+  Chunk_Find 13 (register order), func_088D6848 24, func_0894D620 12, func_088B6AA4 13,
+  func_088FD0A0 15, func_0886D178 20, func_08825410 22, func_088B796C 17, func_08912388 9.
