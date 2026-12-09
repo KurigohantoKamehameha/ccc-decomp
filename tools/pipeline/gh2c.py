@@ -168,12 +168,23 @@ def struct_defs(text):
                 if len(kv) == 3:
                     _STRUCTS['S_%s_p%s' % (kv[0], kv[1])] = [(int(o, 16), ty) for o, ty in (x.split(':') for x in kv[2].split(','))]
     out = []
+    extra = sorted(set(int(x, 16) for x in re.findall(r'->field_0x([0-9a-fA-F]+)\b', text)))
     for name in sorted(set(re.findall(r'\bS_\w+?_p\d+\b', text))):
         fl = _STRUCTS.get(name)
         if not fl:
             continue
+        have = [(o, CS[ty]) for o, ty in fl]
+        fl = list(fl) + [(o, 'field') for o in extra if not any(a <= o < a + s for a, s in have)]
         parts, pos = [], 0
         for off, ty in sorted(fl):
+            if ty == 'field':
+                if off < pos:
+                    continue
+                if off > pos:
+                    parts.append('char pad%X[0x%X];' % (pos, off - pos))
+                parts.append('undefined1 field_0x%x;' % off)
+                pos = off + 1
+                continue
             if off < pos:
                 continue
             if off > pos:
