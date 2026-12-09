@@ -3,6 +3,7 @@
 
 extern "C" void *Mem_New(unsigned int);
 extern "C" void Mem_Free(void *);
+inline void *operator new(unsigned int, void *p) { return p; }
 
 struct input_iterator_tag {};
 struct forward_iterator_tag : input_iterator_tag {};
@@ -74,6 +75,19 @@ template<class T> struct List {
     }
     bool empty() const { return head->next == head; }
     T &back() { return *(--end()); }
+    iterator insert(iterator pos, const T &x)
+    {
+        TNode<T> *n = (TNode<T> *)Mem_New(sizeof(TNode<T>));
+        new (&n->data) T(x);
+        LNode *p = pos.node;
+        LNode *q = p->prev;
+        n->next = p;
+        n->prev = q;
+        q->next = n;
+        p->prev = n;
+        return iterator(n);
+    }
+    void push_back(const T &x) { insert(end(), x); }
     iterator erase(iterator pos)
     {
         LNode *next = pos.node->next;
