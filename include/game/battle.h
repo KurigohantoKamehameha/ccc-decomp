@@ -11,8 +11,7 @@ typedef struct BattleUnit {
 
 typedef struct BattleSide {
     int cmd[6];
-    int f18;
-    char pad1C[0x14];
+    int f18[6];
     unsigned char used[6];
     char pad36[0x12];
     int f48;
@@ -22,7 +21,9 @@ typedef struct BattleSide {
     int fB8;
     char padBC[0x4];
     unsigned char fC0;
-    char padC1[0x13];
+    char padC1[0x6];
+    unsigned char fC7[6];
+    char padCD[0x7];
     int fD4;
     char padD8[0x20];
     int fF8;
@@ -143,6 +144,7 @@ Battle *Battle_Get(void);
 
 #ifdef __cplusplus
 inline BattleUnit *Battle_UnitAt(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+inline int Battle_CurAction(Battle *b) { int *a = b->actions; return a[b->actionIdx]; }
 #endif
 
 #endif

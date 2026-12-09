@@ -1,0 +1,8 @@
+extern "C" {
+#include "game/battle.h"
+}
+struct U { char p[0x14]; int f14; };
+struct G { int f0; int f4; int f8; int fC; int f10; int f14; };
+extern "C" G *D_08A286B8;
+extern "C" int func_08866618(U *, int); extern "C" void func_088EDDF8(int);
+extern "C" int func_08869F48(U *u, int a, int b, int c, int mode, int k){ Battle *bt = Battle_Get(); if (bt) { int act = Battle_CurAction(bt); if (act == 11 || act == 12) { if (act == 11 && u->f14 == 0) return 0; if (act == 12 && u->f14 == 1) return 0; } } if (!func_08866618(u, k)) return 0; if (!D_08A286B8) return 0; if (mode == 0) { D_08A286B8->f4 = 0; D_08A286B8->f0 = c; D_08A286B8->f8 = a; D_08A286B8->fC = b; D_08A286B8->f14 = -1; } else if (mode == 1) { func_088EDDF8(2); D_08A286B8->f4 = 0; D_08A286B8->f0 = c; D_08A286B8->f8 = -1; D_08A286B8->fC = 0xFFFFFF; D_08A286B8->f14 = 0x10003; } return 0; }
