@@ -193,6 +193,12 @@ def calls(ins):
                     regs[x] = d['text']
                     sure.add(x)
             target = i['args'][0] if i['op'] == 'jal' else 'jalr ' + i['args'][-1]
+            for x in list(regs):
+                if x in INT_ARGS and regs[x].startswith('lui ') and '%hi(' not in regs[x]:
+                    last = max(j for j in range(k + 2) if x in regs_rw(ins[j])[1])
+                    if any(ins[j]['op'] == 'mtc1' and ins[j]['args'][0] == x for j in range(last + 1, k + 2)):
+                        del regs[x]
+                        sure.discard(x)
             ia = [x for x in INT_ARGS if x in regs]
             fa = [x for x in FLT_ARGS if x in regs]
             uses_ret = None
