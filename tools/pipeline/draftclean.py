@@ -90,6 +90,8 @@ def clean(s, name):
             defs.append(d)
     s = re.sub(r'\n\s*return;\s*\n(\s*\})', r'\n\1', s)
     s = re.sub(r'\bNULL\b', '0', s)
+    for k, sn in enumerate(sorted(set(re.findall(r'\bS_\w+?_p\d+\b', s)), key=lambda x: (not x.startswith('S_' + name), x))):
+        s = re.sub(r'\b%s\b' % sn, 'T%d' % k, s)
     fake = set(x for x in re.findall(r'\bD_([0-9A-F]+)\b', s) if int(x, 16) < 0x08800000)
     for x in fake:
         s = re.sub(r'\n\s*extern [^;\n]*\bD_%s\b[^;\n]*;' % x, '', s)
