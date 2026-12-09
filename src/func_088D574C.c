@@ -1,0 +1,6 @@
+struct R { char a, b, c; unsigned char ok; };
+struct T { char p[0x90]; short f90; char q[0xDC - 0x92]; void *fDC; void *fE0; void *fE4; void *fE8; char r[0xF6 - 0xEC]; unsigned short fF6; };
+struct O { char p[0x50]; char f50[4]; };
+extern char D_089BD5E8[1]; extern unsigned short D_08A1FA48; extern char func_088BBBEC[], func_088BBBE4[];
+int func_088B6CEC(void *); struct R func_088B79C0(void *, char *); struct T *func_089566C4(int, int);
+void func_088D574C(struct O *o){ if (func_088B6CEC(o->f50) % 2 == 0) { struct R r; struct T *t; r = func_088B79C0(o->f50, D_089BD5E8); if (r.ok && (t = func_089566C4(0x20C8032, 1))) { t->f90 |= 0x4000; t->fDC = func_088BBBEC; t->fE4 = o; t->fE0 = func_088BBBE4; t->fE8 = o; t->fF6 |= D_08A1FA48; } } }
