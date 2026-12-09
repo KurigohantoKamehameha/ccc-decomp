@@ -22,6 +22,11 @@ game-code names. A match that only passes with any of those is not a match.
 The SNC environment comes from a shell file like tools/sncenv.example.sh (WIBO, SNC_DIR, TMPDIR); point
 CCC_SNCENV at yours. Remaining functions: `python3 tools/progress.py` and the `nonmatching` lines in asm/0.s.
 - Show asm of a function:           python3 tools/show.py NAME   (or read asm/0.s from `glabel NAME`)
+- Facts for a draft:                python3 tools/pipeline/asmfacts.py NAME   (real signature with float
+  params, every call's argument registers, prototypes, field types per base pointer, globals used as struct
+  bases, jump-table case order, C++ hints: new/ctor, local objects with destructors, virtual calls, temps)
+- Check a Ghidra draft first:        python3 tools/pipeline/asmfacts.py --check drafts.json NAME...
+  (lists dropped call arguments, wrong signatures and wrong field types before the first compile)
 - Batch test sources:               BT_ID=<id> BT_ACC=<folder> python3 tools/bt.py FILE
 - Side-by-side diff for one source: tools/sdiff_snc.sh FUNC FILE [flags]
 

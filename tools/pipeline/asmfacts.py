@@ -1,0 +1,481 @@
+#!/usr/bin/env python3
+"""Facts about one target function, read from asm/0.s, to write or fix a draft quickly.
+
+usage: python3 tools/pipeline/asmfacts.py FUNC [FUNC...]   (run from the repo root)
+       python3 tools/pipeline/asmfacts.py --check DRAFTS.json FUNC...   (drafts: {name: [score, source]})
+       python3 tools/pipeline/asmfacts.py --check FILE.c FUNC...
+
+Prints: signature (live-in argument registers, return kind), frame and saved registers, every call with
+the argument registers set for it (finds arguments Ghidra dropped) plus prototype guesses, field
+accesses per base pointer with load/store types, globals used as struct bases, jump table case order,
+and C++ shape hints (new, local objects with destructors, virtual calls, stack temporaries).
+All of it is a linear scan over the instructions, so treat it as hints."""
+import glob
+import re
+import sys
+from collections import OrderedDict, defaultdict
+
+INT_ARGS = ['a0', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7']
+FLT_ARGS = ['f12', 'f13', 'f14', 'f15', 'f16', 'f17', 'f18', 'f19']
+LOADS = {'lb': 'char', 'lbu': 'unsigned char', 'lh': 'short', 'lhu': 'unsigned short', 'lw': 'int',
+         'lwc1': 'float', 'lwl': 'int', 'lwr': 'int', 'lv.s': 'float', 'lv.q': 'vec4'}
+STORES = {'sb': '8-bit', 'sh': '16-bit', 'sw': 'int', 'swc1': 'float', 'swl': 'int', 'swr': 'int',
+          'sv.s': 'float', 'sv.q': 'vec4'}
+BRANCH = re.compile(r'^(b|beq|bne|beqz|bnez|blez|bgtz|bltz|bgez|beql|bnel|beqzl|bnezl|blezl|bgtzl|bltzl|bgezl|bc1t|bc1f|bc1tl|bc1fl)$')
+
+_ASM = None
+
+
+def asm_text():
+    global _ASM
+    if _ASM is None:
+        _ASM = open('asm/0.s').read()
+    return _ASM
+
+
+def parse(name):
+    m = re.search(r'^glabel %s\n(.*?)^endlabel %s' % (re.escape(name), re.escape(name)), asm_text(), re.M | re.S)
+    if not m:
+        sys.exit('no function ' + name)
+    ins = []
+    label = None
+    for l in m.group(1).split('\n'):
+        lm = re.match(r'\s*(?:jlabel |alabel )?(\.L[0-9A-F]+):?\s*$', l)
+        if lm:
+            label = lm.group(1)
+            continue
+        c = re.match(r'\s*/\* [0-9A-F]+ ([0-9A-F]{8}) [0-9A-F]+ \*/\s*(\S+)\s*(.*)$', l)
+        if c:
+            args = [a.strip().replace('$', '') for a in split_args(c.group(3))]
+            ins.append({'addr': int(c.group(1), 16), 'op': c.group(2), 'args': args, 'label': label,
+                        'text': c.group(2) + ' ' + c.group(3).replace('$', '')})
+            label = None
+    return ins
+
+
+def split_args(s):
+    out, depth, cur = [], 0, ''
+    for ch in s:
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            out.append(cur)
+            cur = ''
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur)
+    return out
+
+
+def mem(arg):
+    m = re.match(r'^(.*)\((\w+)\)$', arg)
+    if not m:
+        return None
+    off = m.group(1).strip()
+    sym = None
+    lo = re.match(r'%lo\((\w+)(?:\s*\+\s*(0x[0-9A-Fa-f]+|\d+))?\)', off)
+    if lo:
+        sym = lo.group(1)
+        off = int(lo.group(2), 0) if lo.group(2) else 0
+    else:
+        try:
+            off = int(off, 0) if off else 0
+        except ValueError:
+            return None
+    return off, m.group(2), sym
+
+
+def regs_rw(i):
+    op, a = i['op'], i['args']
+    if op in ('jal', 'jalr'):
+        reads = [] if op == 'jal' else [a[-1]]
+        return reads, ['v0', 'v1', 'f0', 'ra']
+    if op in LOADS or op in STORES:
+        mm = mem(a[1]) if len(a) > 1 else None
+        base = [mm[1]] if mm else []
+        if op in STORES:
+            return [a[0]] + base, []
+        return base, [a[0]]
+    if op in ('jr',):
+        return [a[0]], []
+    if BRANCH.match(op):
+        return [x for x in a if not x.startswith('.') and not x.startswith('.L') and re.match(r'^[a-z]', x) and x not in ('zero',)], []
+    if op in ('c.eq.s', 'c.lt.s', 'c.le.s', 'c.olt.s', 'c.ole.s', 'c.un.s', 'c.ult.s', 'c.ule.s', 'c.ueq.s'):
+        return a, []
+    if op in ('mtc1',):
+        return [a[0]], [a[1]]
+    if op in ('mfc1',):
+        return [a[1]], [a[0]]
+    if op in ('mult', 'multu', 'div', 'divu', 'madd', 'maddu'):
+        return a[-2:], ['hi', 'lo']
+    if op in ('mflo', 'mfhi'):
+        return ['lo' if op == 'mflo' else 'hi'], [a[0]]
+    if op in ('nop',) or not a:
+        return [], []
+    reg = re.compile(r'^(zero|at|v[01]|a[0-7]|t[0-9]|s[0-8]|fp|gp|sp|ra|f\d+)$')
+    regs = [x for x in a if reg.match(x)]
+    return regs[1:], regs[:1]
+
+
+def live_in(ins):
+    seen, live = set(), []
+    for i in ins:
+        r, w = regs_rw(i)
+        for x in r:
+            if x not in seen:
+                seen.add(x)
+                if x in INT_ARGS or x in FLT_ARGS:
+                    live.append(x)
+        for x in w:
+            seen.add(x)
+    return live
+
+
+def signature(ins):
+    live = live_in(ins)
+    ni = max([INT_ARGS.index(x) + 1 for x in live if x in INT_ARGS] or [0])
+    nf = max([FLT_ARGS.index(x) + 1 for x in live if x in FLT_ARGS] or [0])
+    ret = 'void'
+    for k, i in enumerate(ins):
+        if i['op'] == 'jr' and i['args'] == ['ra']:
+            cand = [ins[k + 1]] if k + 1 < len(ins) else []
+            j = k - 1
+            while j >= 0 and len(cand) < 12:
+                c = ins[j]
+                if c['op'] in ('jal', 'jalr') or BRANCH.match(c['op']):
+                    break
+                cand.append(c)
+                j -= 1
+            for c in cand:
+                _, w = regs_rw(c)
+                if 'v0' in w:
+                    ret = 'int'
+                if 'f0' in w:
+                    ret = 'float'
+    return ni, nf, ret
+
+
+def frame(ins):
+    size, saved = 0, []
+    for i in ins[:40]:
+        if i['op'] == 'addiu' and i['args'][:2] == ['sp', 'sp'] and i['args'][2].startswith('-'):
+            size = int(i['args'][2][1:], 0)
+        if i['op'] in ('sw', 'swc1') and i['args'][1].endswith('(sp)'):
+            r = i['args'][0]
+            if re.match(r'^(s[0-8]|fp|ra|f2[0-9]|f3[01])$', r) and r not in saved:
+                saved.append(r)
+    return size, saved
+
+
+def calls(ins):
+    out = []
+    setr = OrderedDict()
+    block = set()
+    skip = -1
+    for k, i in enumerate(ins):
+        if i['label'] is not None:
+            block = set()
+        if k == skip:
+            continue
+        if BRANCH.match(i['op']):
+            block = set()
+            continue
+        if i['op'] in ('jal', 'jalr'):
+            d = ins[k + 1] if k + 1 < len(ins) else None
+            regs = OrderedDict(setr)
+            sure = set(block)
+            if d:
+                _, w = regs_rw(d)
+                for x in w:
+                    regs[x] = d['text']
+                    sure.add(x)
+            target = i['args'][0] if i['op'] == 'jal' else 'jalr ' + i['args'][-1]
+            ia = [x for x in INT_ARGS if x in regs]
+            fa = [x for x in FLT_ARGS if x in regs]
+            uses_ret = None
+            for j in ins[k + 2:k + 8]:
+                r, w = regs_rw(j)
+                if 'v0' in r or 'f0' in r:
+                    uses_ret = 'f0' if 'f0' in r else 'v0'
+                    break
+                if 'v0' in w or j['op'] in ('jal', 'jalr'):
+                    break
+            out.append((i['addr'], target, ia, fa, uses_ret, {x: regs[x] for x in ia + fa}, sure))
+            setr = OrderedDict()
+            block = set()
+            skip = k + 1
+            continue
+        _, w = regs_rw(i)
+        for x in w:
+            if x in INT_ARGS or x in FLT_ARGS:
+                setr[x] = i['text']
+                block.add(x)
+    return out
+
+
+def describe(text):
+    op, _, rest = text.partition(' ')
+    a = [x.strip() for x in split_args(rest)]
+    if op in ('or', 'addu', 'move') and len(a) == 3 and a[2] == 'zero':
+        return a[1]
+    if op in ('ori', 'addiu') and len(a) == 3 and a[1] == 'zero':
+        return a[2]
+    if op in ('mov.s',) and len(a) == 2:
+        return a[1]
+    if op in ('addiu',) and len(a) == 3:
+        return '%s+%s' % (a[1], a[2])
+    if op in LOADS and len(a) == 2:
+        return '%s[%s]' % (op, a[1])
+    return text
+
+
+def fields(ins):
+    alias = {r: 'arg%d' % n for n, r in enumerate(INT_ARGS)}
+    hi = {}
+    acc = defaultdict(dict)
+    for i in ins:
+        op, a = i['op'], i['args']
+        if i['label'] is not None:
+            pass
+        if op == 'lui' and len(a) == 2 and a[1].startswith('%hi('):
+            hi[a[0]] = re.match(r'%hi\((\w+)', a[1]).group(1)
+            alias[a[0]] = None
+            continue
+        if op == 'addiu' and len(a) == 3 and a[2].startswith('%lo('):
+            s = re.match(r'%lo\((\w+)(?:\s*\+\s*(\S+))?\)', a[2])
+            alias[a[0]] = '&' + s.group(1) + ('+' + s.group(2) if s.group(2) else '')
+            continue
+        if op in ('or', 'addu', 'move') and len(a) == 3 and a[2] == 'zero':
+            alias[a[0]] = alias.get(a[1])
+            continue
+        if op in LOADS or op in STORES:
+            mm = mem(a[1])
+            if mm:
+                off, base, sym = mm
+                if sym:
+                    bname = '&' + sym
+                else:
+                    bname = alias.get(base)
+                if base == 'sp':
+                    bname = 'sp'
+                if bname:
+                    kind = LOADS.get(op) or STORES.get(op)
+                    prev = acc[bname].get(off)
+                    acc[bname][off] = kind if not prev or prev == kind else prev + '/' + kind
+                if op in LOADS:
+                    alias[a[0]] = ('%s->%X' % (bname, off)) if bname and op == 'lw' else None
+            continue
+        _, w = regs_rw(i)
+        for x in w:
+            alias[x] = None
+    return acc
+
+
+def jumptables(ins, name):
+    out = []
+    for i in ins:
+        if i['op'] == 'lui' and len(i['args']) == 2 and '%hi(jtbl_' in i['args'][1]:
+            jt = re.search(r'(jtbl_\w+)', i['args'][1]).group(1)
+            data = ''.join(open(f).read() for f in glob.glob('asm/data/*.s'))
+            t = re.search(r'dlabel %s\n(.*?)enddlabel' % jt, data, re.S)
+            if not t:
+                continue
+            labs = re.findall(r'\.word (\S+)', t.group(1))
+            bound = [int(j['args'][2], 0) for j in ins if j['op'] == 'sltiu' and j['addr'] < i['addr']]
+            if bound:
+                labs = labs[:bound[-1]]
+            base = None
+            sl = [j for j in ins if j['op'] == 'sltiu' and j['addr'] < i['addr']]
+            if sl:
+                src = sl[-1]['args'][1]
+                for j in reversed([j for j in ins if j['addr'] < sl[-1]['addr']]):
+                    _, w = regs_rw(j)
+                    if src in w:
+                        if j['op'] == 'addiu' and j['args'][2].startswith('-'):
+                            base = int(j['args'][2][1:], 0)
+                        break
+            base = base or 0
+            seen = OrderedDict()
+            for n, lb in enumerate(labs):
+                seen.setdefault(lb, []).append(n + base)
+            order = sorted(seen, key=lambda lb: int(lb[2:], 16) if lb.startswith('.L') else 0)
+            out.append((jt, base, [(lb, seen[lb]) for lb in order]))
+    return out
+
+
+def cpp_hints(ins, cl):
+    h = []
+    for k, (addr, tgt, ia, fa, ur, regs, sure) in enumerate(cl):
+        if tgt == 'Mem_New':
+            nxt = cl[k + 1][1] if k + 1 < len(cl) else None
+            size = regs.get('a0', '')
+            h.append('Mem_New(%s) at %08X then %s: `new T` (null check + ctor call => T has a ctor; no ctor call '
+                     'but null check => empty inline ctor)' % (size.split()[-1] if size else '?', addr, nxt))
+        if 'a1' in regs and re.search(r'ori a1, zero, 0x2$', regs['a1']) and 'a0' in regs and \
+                re.search(r'(or|addiu) a0, sp', regs['a0']):
+            h.append('%s(local, 2) at %08X: destructor of a local object (write C++ with a class whose ~T() is %s)'
+                     % (tgt, addr, tgt))
+        if tgt.startswith('jalr'):
+            h.append('indirect call at %08X: if preceded by `lw vt, OFF(obj); lh; lw 4` it is a virtual call; '
+                     'the vptr offset is OFF (EDG puts the vptr after the class\'s own members)' % addr)
+    sp_st = set()
+    for i in ins:
+        if i['op'] in ('sw', 'swc1') and i['args'][1].endswith('(sp)'):
+            mm = mem(i['args'][1])
+            if mm and i['args'][0] not in ('ra',) and not re.match(r'^(s[0-8]|fp|f2[0-9])$', i['args'][0]):
+                sp_st.add(mm[0])
+    if sp_st:
+        h.append('stack stores at sp+%s: locals/temps (address-taken locals, holder objects, by-value '
+                 'struct args at sp+0)' % ','.join('0x%X' % x for x in sorted(sp_st)))
+    return h
+
+
+CTYPES = {'char': 'char', 'undefined1': 'char', 'byte': 'unsigned char', 'uchar': 'unsigned char', 'bool': 'unsigned char',
+          'short': 'short', 'undefined2': 'short', 'ushort': 'unsigned short', 'word': 'unsigned short',
+          'float': 'float', 'int': 'int', 'uint': 'int', 'undefined4': 'int'}
+
+
+def top_args(s):
+    n, depth, cur = [], 0, ''
+    for ch in s:
+        if ch in '([':
+            depth += 1
+        elif ch in ')]':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            n.append(cur)
+            cur = ''
+        else:
+            cur += ch
+    if cur.strip():
+        n.append(cur)
+    return n
+
+
+def check(name, src):
+    ins = parse(name)
+    ni, nf, ret = signature(ins)
+    out = []
+    m = re.search(r'([\w \*]+?)\s*\b%s\s*\(([^)]*)\)\s*\{' % re.escape(name), src)
+    if m:
+        params = [x.strip() for x in m.group(2).split(',') if x.strip() and x.strip() != 'void']
+        dfl = [k for k, x in enumerate(params) if re.match(r'^(float|double)\b', x) and '*' not in x]
+        dint = len(params) - len(dfl)
+        if dint != ni or len(dfl) != nf:
+            out.append('signature: draft has %d int + %d float params, asm reads %d int + %d float (%s)'
+                       % (dint, len(dfl), ni, nf, ', '.join(live_in(ins))))
+        dret = m.group(1).strip()
+        if (ret == 'void') != (dret == 'void'):
+            out.append('return: draft %s, asm %s' % (dret, ret))
+        if ret == 'float' and 'float' not in dret:
+            out.append('return: asm returns a float in f0')
+        body = src[m.end():]
+    else:
+        body = src
+    seen = set()
+    for addr, tgt, ia, fa, ur, regs, sure in calls(ins):
+        if tgt.startswith('jalr') or tgt in seen:
+            continue
+        seen.add(tgt)
+        n_i = max([INT_ARGS.index(x) + 1 for x in ia if x in sure] or [0])
+        n_f = max([FLT_ARGS.index(x) + 1 for x in fa if x in sure] or [0])
+        for cm in re.finditer(r'\b%s\s*\(' % re.escape(tgt), body):
+            depth, j = 1, cm.end()
+            while j < len(body) and depth:
+                depth += {'(': 1, ')': -1}.get(body[j], 0)
+                j += 1
+            got = len(top_args(body[cm.end():j - 1]))
+            if got < n_i + n_f:
+                out.append('call %s: draft passes %d args, asm sets %s' % (tgt, got, ', '.join(
+                    '%s=%s' % (x, describe(regs[x])) for x in ia + fa if x in sure)))
+            break
+    acc = fields(ins)
+    for fm in re.finditer(r'\*\s*\((\w+)\s*\*\)\s*\(\s*\(?\s*(?:int|uint|void \*|char \*)?\)?\s*(param_\d+)\s*\+\s*(0x[0-9a-fA-F]+|\d+)\s*\)', body):
+        ty, pn, off = fm.group(1), int(fm.group(2).split('_')[1]) - 1, int(fm.group(3), 0)
+        want = acc.get('arg%d' % pn, {}).get(off)
+        have = CTYPES.get(ty)
+        if want and have and have not in want.split('/') and not (have in ('char', 'unsigned char') and want == '8-bit') \
+                and not (have in ('short', 'unsigned short') and want == '16-bit'):
+            key = (pn, off)
+            if key not in seen:
+                seen.add(key)
+                out.append('field param_%d+0x%X: draft %s, asm %s' % (pn + 1, off, ty, want))
+    return out
+
+
+def run_check(path, names):
+    import json
+    if path.endswith('.json'):
+        drafts = {n: v[1] for n, v in json.load(open(path)).items()}
+    else:
+        src = open(path).read()
+        drafts = {n: src for n in names}
+    for n in names:
+        if n not in drafts:
+            print('== %s: no draft' % n)
+            continue
+        res = check(n, drafts[n])
+        print('== %s: %s' % (n, 'no disagreements found' if not res else ''))
+        for r in res:
+            print('  ' + r)
+
+
+def main():
+    names = sys.argv[1:]
+    if not names:
+        sys.exit(__doc__)
+    if names[0] == '--check':
+        run_check(names[1], names[2:])
+        return
+    for name in names:
+        ins = parse(name)
+        ni, nf, ret = signature(ins)
+        size, saved = frame(ins)
+        print('== %s  (%d instructions, frame 0x%X, saves %s)' % (name, len(ins), size, ' '.join(saved) or '-'))
+        print('signature: %s %s(%s)' % (ret, name, ', '.join(['int p%d' % n for n in range(ni)] +
+                                                               ['float f%d' % n for n in range(nf)]) or 'void'))
+        if nf:
+            print('  floats travel in f12.. independently of a0..: the source order of int and float params '
+                  'is free; match the call sites')
+        cl = calls(ins)
+        protos = OrderedDict()
+        print('calls:')
+        for addr, tgt, ia, fa, ur, regs, sure in cl:
+            print('  %08X %s(%s)%s' % (addr, tgt, ', '.join('%s%s=%s' % (x, '' if x in sure else '?', describe(regs[x])) for x in ia + fa),
+                                     '  -> uses ' + ur if ur else ''))
+            if not tgt.startswith('jalr'):
+                r = 'float' if ur == 'f0' else ('int' if ur else 'void')
+                n_i = max([INT_ARGS.index(x) + 1 for x in ia if x in sure] or [0])
+                n_f = max([FLT_ARGS.index(x) + 1 for x in fa if x in sure] or [0])
+                old = protos.get(tgt)
+                if old:
+                    r = old[0] if old[0] != 'void' else r
+                    n_i, n_f = max(n_i, old[1]), max(n_f, old[2])
+                protos[tgt] = (r, n_i, n_f)
+        print('prototypes (from registers set in the call\'s own block; `?` above = set earlier, maybe an argument):')
+        for t, (r, n_i, n_f) in protos.items():
+            print('  %s %s(%s);' % (r, t, ', '.join(['int'] * n_i + ['float'] * n_f) or 'void'))
+        acc = fields(ins)
+        if 'sp' in acc:
+            soff = [mem(i['args'][1])[0] for i in ins[:40] if i['op'] in ('sw', 'swc1') and i['args'][1].endswith('(sp)')
+                    and i['args'][0] in saved]
+            acc['sp'] = {o: v for o, v in acc['sp'].items() if o not in soff}
+            if not acc['sp']:
+                del acc['sp']
+        if acc:
+            print('fields (offset: access type):')
+            for b in sorted(acc, key=lambda x: (x != 'sp', x)):
+                print('  %s: %s' % (b, ', '.join('%X %s' % (o, t) for o, t in sorted(acc[b].items()))))
+        for jt, base, order in jumptables(ins, name):
+            print('jump table %s (cases from %d), bodies in address order -> write the cases in this order:' % (jt, base))
+            print('  ' + ' | '.join('%s: %s' % (lb, ','.join(hex(c) for c in cs[:8]) + ('...' if len(cs) > 8 else '')) for lb, cs in order))
+        for h in cpp_hints(ins, cl):
+            print('hint: ' + h)
+        print()
+
+
+if __name__ == '__main__':
+    main()
