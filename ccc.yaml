@@ -19,6 +19,7 @@ options:
   use_legacy_include_asm: False
   create_c_files: False
   gp_value: 0
+  mips_abi_gpr: n32
   add_set_gp_64: False
   section_order: [".text", ".rodata", ".data", ".bss"]
   ld_bss_is_noload: True
