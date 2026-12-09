@@ -1,0 +1,5 @@
+#include "game/save.h"
+struct O { char p[0x44]; void *vt; char f48[8]; char f50[0x60]; char fB0[0x60]; char f110[0x20]; char f130[0x60]; char f190[0x100]; char f290[0x30C - 0x290 - 0x10 - 0x20]; char pad[0x30]; int f30C; int f310; };
+extern char D_08A2CE30[1];
+void func_089685D0(int, int); void func_0896A7FC(void); void func_089686DC(int); void func_088056D4(int); void func_088BA88C(void *, int); void func_08873DCC(void *, int); void func_0888CD84(void *, int); void func_089A4480(void *, int); void Layout_Delete(void *, int); void List_Release(void *, int); void Mem_Free(void *);
+void func_088C9FF4(struct O *o, int flag){ if (o) { o->vt = D_08A2CE30; if (o->f30C >= 0) func_089685D0(o->f30C, o->f310); else { func_0896A7FC(); func_089686DC(1); } func_088056D4(0); g_GameState.flags &= ~0x100000; func_088BA88C(o->f290 + 0x30, 2); func_08873DCC(o->f190, 2); func_0888CD84(o->f130, 2); func_089A4480(o->f110, 2); Layout_Delete(o->fB0, 2); Layout_Delete(o->f50, 2); List_Release(o, 0); if (flag & 1) Mem_Free(o); } }
