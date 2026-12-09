@@ -1,0 +1,3 @@
+extern unsigned int D_08A29758; extern int D_08B6B3C0;
+void sceGuDrawBufferList(int, void *, int); void sceGuScissor(int, int, int, int); void sceGuViewport(int, int, int, int); void sceGuDepthBuffer(void *, int); void func_08996DD4(int); void sceGuOffset(int, int); void func_088E2F70(void); void func_089963E4(int);
+void func_088F9B9C(void){ int second = 0; void *buf; if (D_08A29758 & 1) second = 1; buf = 0; if (second) buf = (void *)0x44000; sceGuDrawBufferList(1, buf, 0x200); sceGuScissor(0, 0, 0x1E0, 0x110); sceGuViewport(0x620, 0x6F0, 0x1E0, 0x110); sceGuDepthBuffer((void *)0x88000, 0x200); func_08996DD4(0); sceGuOffset(0x710, 0x778); func_088E2F70(); func_089963E4(D_08B6B3C0); }

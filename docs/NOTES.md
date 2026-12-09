@@ -920,4 +920,10 @@
 - Ghidra pass 5 (asmfacts --structs, ApplyStructs.java, ghidra_in5 -> ghidra_out5): struct-typed drafts are
   more readable; vs the best of out3/out4: 127 better, 390 worse; 2 exact matches (SaveData_InitExtraParams,
   func_08954330, still in Ghidra style). Keep the best draft per function (scratchpad gbestm/gbest5).
+- m2c vs Ghidra (m2c from GitHub in ~/m2c, outside the repo; generator: n32 register names back to o32, plain
+  `.L` labels, m2cfix2): 1396 m2c drafts, ~530 compile. Where both compile: m2c closer for 278, Ghidra for
+  196, 48 equal. Within 5 instructions: Ghidra 9, m2c 14, best of both 20; within 10: 19/24/37; within 20:
+  95/64/124; within 30: 209/127/245. m2c wins the close plain-C ones, Ghidra covers far more (types, C++,
+  big functions). Use the best of both per function (scratchpad gbest_all.json). 1 exact match
+  (func_088F9B9C, cleaned up).
 
