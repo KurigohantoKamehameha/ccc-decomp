@@ -942,4 +942,13 @@
   is really a fourth argument (func_089124B0).
 - Near misses (register/scheduling only, stop rule): func_089677BC (2), func_088B6190 (2), func_0895AA60 (3),
   func_088C14F8 (4), func_088E2A00 (8), func_088CFB8C (15, needs func_088DE84C(o->f1AC)), func_0894900C (25).
+- tools/patterns.py (docs/PATTERNS.md): instruction runs shared by many functions. Biggest real helpers: a
+  flag-bitset test `Flag_Split(id, &word, &bit); (w[word] & (1 << bit)) != 0` as C++ bool over 7 three-word
+  bitsets (14 battle functions, 0x0883xxxx-0x0886xxxx; func_088636B4 is 29 off on s-register order only with
+  `struct Bits { unsigned w[3]; bool test(int id); }`), a layout part-position computation (9 UI functions,
+  the func_088CE5C8 family), the name-entry character copy (7 functions, matched siblings NameEntry_Move*).
+  The top two runs are plain 16-word struct copies.
+- Struct-typed drafts + draftfix + variants + draftclean: func_088C1C90 (state machine with fall-through),
+  func_0893A9B0, InfoMatrix_Init, func_0889E860, func_088E4630, func_0894900C. Near misses: func_0888D920
+  (needs func_088B67B0(..., 1, 1) but then the 1 is kept in a saved register), func_08804A78, func_08837ED8.
 
