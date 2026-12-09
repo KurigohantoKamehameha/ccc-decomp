@@ -91,6 +91,14 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   shape, start from its source (tools/fromtemplate.py does the constant/symbol swaps; fix the rest by
   diffing the two functions' asm).
 
+- One shared `return -1`/`return 0` block after a loop (instead of a copy right after an early check) comes
+  from wrapping the loop in `if (x) { ... }` rather than `if (!x) return -1;` (func_088FD69C).
+- Intrusive-list loops over g_FieldObjLists: `Node *h = HEAD(l); Node *p = h->next; if (p != h) do { ... }
+  while (p != HEAD(l));` (the first `next` goes through a head local, the loop condition re-reads the head).
+- Stack-slot spills around calls with no s-register come from small holder objects
+  (`template<class T> struct R { T *p; R(T *q) : p(q) {} };`, see func_08910808).
+- A float struct copied with `lwc1; mfc1; sw` is a plain struct assignment (`o->pos = *v`).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
