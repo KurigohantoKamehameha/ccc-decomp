@@ -1,0 +1,4 @@
+#include "game/pad.h"
+extern void *D_08A29A48; extern void *D_08A27468;
+void func_0896C518(void); void func_08957450(void); int func_088E2CA4(void); void Pad_Update(Pad *); void func_088E2CC8(int); void func_08814778(void); void func_0890F490(void *, int); void func_0895685C(float); void func_088E7574(void); void func_088E2CB0(void); void func_0882C4F0(void *, int); void func_0893A604(void); void func_0896C554(void);
+void Game_Frame(void){ func_0896C518(); func_08957450(); if (func_088E2CA4() < 2) { Pad_Update(&g_Pad); func_088E2CC8(0); func_08814778(); func_0890F490(D_08A29A48, 0); func_0895685C(1.0f); } else { int i; for (i = 0; i < 2; i++) { Pad_Update(&g_Pad); func_088E2CC8(1 - i); func_088E7574(); func_08814778(); func_0890F490(D_08A29A48, 0); } func_0895685C(2.0f); func_088E2CB0(); } if (D_08A27468) func_0882C4F0(D_08A27468, 0); func_0890F490(D_08A29A48, 1); func_0893A604(); func_0896C554(); }

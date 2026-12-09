@@ -94,6 +94,7 @@ src/Gallery_LoadAssets.c	08879628	SNC 1.2.7503.0	-O2
 src/Gallery_ReleasePack.cpp	088799DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GameOver_ReleasePack.cpp	0896BC24	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GameOver_RequestPack.cpp	0896BBB4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Game_Frame.c	0896C6C0	SNC 1.2.7503.0	-O2
 src/Game_LoadInitData.c	08806E1C	SNC 1.2.7503.0	-O2
 src/Gfx_FlushDisplayLists.cpp	088E36CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gfx_WaitVblank.cpp	088E2C04	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1852,6 +1853,7 @@ src/func_08887078.cpp	08887078	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08887098.c	08887098	SNC 1.2.7503.0	-O2
 src/func_08887100.cpp	08887100	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08887110.cpp	08887110	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08887584.c	08887584	SNC 1.2.7503.0	-O2
 src/func_08887670.c	08887670	SNC 1.2.7503.0	-O2
 src/func_08887758.cpp	08887758	SNC 1.2.7503.0	-O2 CPP
 src/func_08887848.cpp	08887848	SNC 1.2.7503.0	-O2 CPP
