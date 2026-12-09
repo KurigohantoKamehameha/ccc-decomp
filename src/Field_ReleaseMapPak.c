@@ -1,0 +1,6 @@
+#include "game/save.h"
+struct Info { char p[0x3804]; int n; char q[4]; };
+struct O { char p[0x1C0]; char name[0x40]; };
+int sprintf(char *, const char *, ...); void func_0890E15C(char *); void Pak_Release(char *); void func_0895CAFC(struct Info *); int func_0895D8AC(int, struct Info *); unsigned int strlen(const char *); void *memset(void *, int, unsigned int); void func_0895CB48(struct Info *, int);
+extern char D_08A1FE04[1], D_08A1FE1C[1];
+void Field_ReleaseMapPak(struct O *o){ char buf[0x100]; struct Info info; char buf2[0x80]; sprintf(buf, D_08A1FE04, g_GameState.area); func_0890E15C(buf); Pak_Release(buf); func_0895CAFC(&info); if (func_0895D8AC(g_GameState.area, &info) && info.n > 0 && strlen(o->name)) { sprintf(buf2, D_08A1FE1C, o->name); func_0890E15C(buf2); Pak_Release(buf2); memset(o->name, 0, 0x40); } func_0895CB48(&info, 2); }
