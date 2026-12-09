@@ -934,4 +934,12 @@
   m2c's form (scratchpad goutm2/) and still need a clean version.
 - No STLport vector/map/string fingerprints; the game's STL use is list only. stl.h has insert/push_back;
   func_08867A38 (push_back of a 0x2C struct) is 1 off (`or v0, a1, a3` operand order).
+- Mid-size (256-1023 B) pass from the merged drafts: func_08806640, func_088FEE00, func_0884151C,
+  func_0887CC88, func_088C9FF4, func_088F0A64, Game_Frame, func_08887584, plus func_089124B0 from the
+  small-function sweep (514 small drafts climbed in the background: 1 match). Typical draft fixes: m2c's
+  scaled pointer offsets (`&g + 0x910` on an int pointer: use a char pointer), stores m2c placed after a
+  call, float arguments Ghidra/m2c dropped (func_088F85C0 takes a trailing float), a comparison result that
+  is really a fourth argument (func_089124B0).
+- Near misses (register/scheduling only, stop rule): func_089677BC (2), func_088B6190 (2), func_0895AA60 (3),
+  func_088C14F8 (4), func_088E2A00 (8), func_088CFB8C (15, needs func_088DE84C(o->f1AC)), func_0894900C (25).
 
