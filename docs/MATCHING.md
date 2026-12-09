@@ -105,6 +105,10 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - A local struct copied field by field and then partly overwritten (`p = o->sub; p.on = 1;`) is written as
   explicit field copies, not a struct assignment (func_0887543C, func_0889D550).
 
+- Braces matter: `if (c) { return 0; }` and `if (c) return 0;` compile to different block layouts (the braced
+  return gets its own block further down). When only branch targets and an epilogue's position differ, try
+  the other form (func_0887A15C, func_0891149C).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes

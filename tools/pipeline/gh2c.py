@@ -1,10 +1,14 @@
 import json, os, re, glob, sys
 
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+GH_SIGS_ALL = os.environ.get('GH_SIGS_ALL', '/mnt/d/CCC/ghidra_out3/sigs.txt:/mnt/d/CCC/ghidra_out2/sigs.txt').split(':')
+
 HDR = r'''typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
+typedef int int3; typedef unsigned int uint3; typedef long long int5; typedef long long int6; typedef long long int7; typedef unsigned long long uint5; typedef unsigned long long uint6; typedef unsigned long long uint7; typedef unsigned long long undefined5; typedef unsigned long long undefined6; typedef unsigned long long undefined7;
 #define true 1
 #define false 0
 #define CONCAT11(a,b) ((unsigned short)(((unsigned)(a)<<8)|(unsigned char)(b)))
@@ -38,10 +42,10 @@ PFX = {'pi': 'int *', 'pu': 'unsigned int *', 'ps': 'short *', 'pus': 'unsigned 
 
 def load_names():
     a2n = {}
-    for f in glob.glob('/home/claude/ccc-decomp/asm/*.s') + glob.glob('/home/claude/ccc-decomp/asm/*/*.s'):
+    for f in glob.glob(os.path.join(ROOT, 'asm', '*.s')) + glob.glob(os.path.join(ROOT, 'asm', '*', '*.s')):
         for m in re.finditer(r'^(?:glabel|dlabel)\s+(\w+)\s*\n\s*/\* [0-9A-F]+ ([0-9A-F]{8})', open(f, errors='ignore').read(), re.M):
             a2n.setdefault(int(m.group(2), 16), m.group(1))
-    for l in open('/home/claude/ccc-decomp/symbols/symbol_addrs.txt'):
+    for l in open(os.path.join(ROOT, 'symbols', 'symbol_addrs.txt')):
         m = re.match(r'\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+)', l)
         if m: a2n[int(m.group(2), 16)] = m.group(1)
     return a2n
@@ -66,7 +70,7 @@ def addr_sigs():
     global _ASIG
     if _ASIG is None:
         _ASIG = {}
-        for path in ['/opt/ghidra_out2/sigs.txt', '/opt/ghidra_out/sigs.txt']:
+        for path in GH_SIGS_ALL:
             if not os.path.exists(path): continue
             for l in open(path):
                 p = l.rstrip('\n').split('\t')
@@ -81,14 +85,79 @@ def float_proto(name, n2a):
     m = re.search(r'\(([^)]*)\)', sg); args = m.group(1).strip() if m else ''
     tys = []
     for x in ([] if args in ('', 'void') else args.split(',')):
-        tys.append('float' if 'float' in x else ('double' if 'double' in x else ('void *' if '*' in x else 'int')))
-    ret = 'float' if sg.strip().startswith('float') else ('void' if sg.strip().startswith(('void', 'undefined ')) else 'int')
+        tys.append('void *' if '*' in x else ('float' if 'float' in x else ('double' if 'double' in x else 'int')))
+    head = sg.strip().split('(')[0]
+    ret = 'void *' if '*' in head else ('float' if head.startswith('float') else ('void' if head.startswith(('void', 'undefined ')) else 'int'))
     return '%s %s(%s);' % (ret, name, ', '.join(tys) or 'void')
 _N2A = None
-LIBP = {k: v + ';' for k, v in json.load(open('/opt/game/libprotos.json')).items()} if os.path.exists('/opt/game/libprotos.json') else {}
-def gh_to_c(name, text, sigs, a2n):
+LIBP = {k: v + ';' for k, v in json.load(open(os.path.join(ROOT, 'symbols', 'libprotos.json'))).items()} if os.path.exists(os.path.join(ROOT, 'symbols', 'libprotos.json')) else {}
+LOCAL_SIZES = {'undefined4': 4, 'uint': 4, 'int': 4, 'float': 4, 'undefined2': 2, 'ushort': 2, 'short': 2,
+               'undefined1': 1, 'uchar': 1, 'byte': 1, 'char': 1, 'undefined8': 8}
+
+
+def merge_split_arrays(s):
+    decls = list(re.finditer(r'^(\s*)(\w+)\s+local_([0-9a-f]+);\n', s, re.M))
+    runs, cur = [], []
+    for m in decls:
+        ty, off = m.group(2), int(m.group(3), 16)
+        sz = LOCAL_SIZES.get(ty)
+        if sz and cur and cur[-1].group(2) == ty and int(cur[-1].group(3), 16) - off == sz and cur[-1].end() == m.start():
+            cur.append(m)
+            continue
+        if len(cur) > 1:
+            runs.append(cur)
+        cur = [m] if sz else []
+    if len(cur) > 1:
+        runs.append(cur)
+    for run in reversed(runs):
+        first = 'local_' + run[0].group(3)
+        if not re.search(r'&%s\b' % first, s):
+            continue
+        names = ['local_' + m.group(3) for m in run]
+        decl = '%s%s %s[%d];\n' % (run[0].group(1), run[0].group(2), first, len(run))
+        head, body = s[:run[0].start()], s[run[-1].end():]
+        body = re.sub(r'&%s\b' % first, '\x01ADDR0\x01', body)
+        for k, nm in enumerate(names[1:], 1):
+            body = re.sub(r'&%s\b' % nm, '\x01ADDR%d\x01' % k, body)
+            body = re.sub(r'\b%s\b' % nm, '\x01ELEM%d\x01' % k, body)
+        body = re.sub(r'\b%s\b(?!\s*\[)' % first, '%s[0]' % first, body)
+        body = re.sub('\x01ADDR0\x01', first, body)
+        body = re.sub('\x01ADDR(\\d+)\x01', lambda m: '(%s + %s)' % (first, m.group(1)), body)
+        body = re.sub('\x01ELEM(\\d+)\x01', lambda m: '%s[%s]' % (first, m.group(1)), body)
+        s = head + decl + body
+    return s
+
+
+def extend_partial_arrays(s):
+    for m in list(re.finditer(r'^\s*(\w+)\s+local_([0-9a-f]+) \[(\d+)\];\n', s, re.M)):
+        ty, base, n = m.group(1), int(m.group(2), 16), int(m.group(3))
+        sz = LOCAL_SIZES.get(ty)
+        if not sz:
+            continue
+        first = 'local_%x' % base
+        extra = {}
+        for d in re.finditer(r'^\s*%s\s+local_([0-9a-f]+);\n' % re.escape(ty), s, re.M):
+            off = int(d.group(1), 16)
+            k, r = divmod(base - off, sz)
+            if r == 0 and n <= k < 64:
+                extra['local_' + d.group(1)] = k
+        if not extra:
+            continue
+        size = max(extra.values()) + 1
+        s = re.sub(r'^(\s*)%s\s+%s \[%d\];\n' % (re.escape(ty), first, n), r'\g<1>%s %s[%d];\n' % (ty, first, size), s, count=1, flags=re.M)
+        for nm, k in extra.items():
+            s = re.sub(r'^\s*%s\s+%s;\n' % (re.escape(ty), nm), '', s, count=1, flags=re.M)
+            s = re.sub(r'&%s\b' % nm, '(%s + %d)' % (first, k), s)
+            s = re.sub(r'\b%s\b' % nm, '%s[%d]' % (first, k), s)
+    return s
+
+
+def gh_to_c(name, text, sigs, a2n, merge=True):
     s = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
+    if merge:
+        s = extend_partial_arrays(merge_split_arrays(s))
     s = re.sub(r'\(\s*\w+\s*\(\*\)\s*\[\s*\w*\s*\]\s*\)', '(void *)', s)
+    s = re.sub(r'\bcase\s*\(\s*\w+\s*\*+\s*\)\s*(0x[0-9a-fA-F]+|\d+)\s*:', r'case \1:', s)
     s = re.sub(r'\b(\w+)\._(\d+)_(\d+)_\b', lambda m: '(*(%s *)((char *)&%s + %s))' % ({'1': 'unsigned char', '2': 'unsigned short', '4': 'unsigned int'}.get(m.group(3), 'unsigned char'), m.group(1), m.group(2)), s)
     externs = {}
     calls = set()
