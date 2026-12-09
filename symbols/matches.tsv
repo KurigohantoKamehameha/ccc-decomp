@@ -105,6 +105,7 @@ src/Heap_New.cpp	0890E784	SNC 1.2.7503.0	-O2 -Xc=cp
 src/IfModel_LoadAssets2.c	088D5B08	SNC 1.2.7503.0	-O2
 src/InfoMatPop_LoadAssets.c	08885EA0	SNC 1.2.7503.0	-O2
 src/InfoMatrix_Dispose.c	0887C98C	SNC 1.2.7503.0	-O2
+src/InfoMatrix_Init.c	0887C734	SNC 1.2.7503.0	-O2
 src/InfoMatrix_ReleasePack.cpp	0887CDBC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Install_Start.cpp	08914BE4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ItemMenu_ReleasePack.cpp	08887B14	SNC 1.2.7503.0	-O2 -Xc=cp
