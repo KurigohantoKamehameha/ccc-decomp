@@ -34,14 +34,14 @@ void func_088E4C00(void *, int);
 struct X *func_088E5858(int, void *, int, int, void *);
 void IfModel_LoadAssets2(struct O *o)
 {
-  float *new_var;
+  float *pos;
   char name[256];
   char path[256];
   float v[4];
   v[0] = 240.0f;
   v[1] = 136.0f;
   v[2] = 0.0f;
-  new_var = v;
+  pos = v;
   func_088E4210(o->f6C, name);
   func_088E430C(name, name);
   sprintf(path, D_089BD6A0, name);
@@ -52,10 +52,7 @@ void IfModel_LoadAssets2(struct O *o)
   memset(path, 0, 0xFF);
   sprintf(path, D_089BD6D8, name);
   func_088E5674(path, o->f58);
-  {
-    void *l = LayoutRes_Get(o->f54, 1);
-    func_088E4E24(l, new_var);
-  }
+  func_088E4E24(LayoutRes_Get(o->f54, 1), pos);
   func_088E4AE0(LayoutRes_Get(o->f54, 1), o->f50);
   func_088E4C00(LayoutRes_Get(o->f54, 1), o->f68);
   o->f48 = func_088E5858(1, LayoutRes_Get(o->f54, 1), -1, 0, 0);
