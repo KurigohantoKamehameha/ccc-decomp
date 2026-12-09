@@ -25,6 +25,9 @@ CCC_SNCENV at yours. Remaining functions: `python3 tools/progress.py` and the `n
 - Facts for a draft:                python3 tools/pipeline/asmfacts.py NAME   (real signature with float
   params, every call's argument registers, prototypes, field types per base pointer, globals used as struct
   bases, jump-table case order, C++ hints: new/ctor, local objects with destructors, virtual calls, temps)
+- Near-miss variants:               BT_ID=7 BT_ACC=DIR python3 tools/pipeline/variants.py FILE --climb 5 [--loose]
+  (readable edits: statement order, operand order, comparison forms, truth tests, braces, ++ forms, ternary,
+  field/local signedness, a load moved into a local; hill-climbs from the best; C and C++; ~1 s per function)
 - Check a Ghidra draft first:        python3 tools/pipeline/asmfacts.py --check drafts.json NAME...
   (lists dropped call arguments, wrong signatures and wrong field types before the first compile)
 - Batch test sources:               BT_ID=<id> BT_ACC=<folder> python3 tools/bt.py FILE
@@ -58,7 +61,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
    close Ghidra drafts. Look at 6-10 functions at once.
 2. Run `python3 tools/pipeline/asmfacts.py --check drafts.json NAMES` (or plain asmfacts.py NAME) before
    writing, and trust its signature and argument warnings. Write clean C, one batch file per round, fix the
-   misses with variants, move on after 2-3 fix rounds. Breadth wins.
+   misses with variants (tools/pipeline/variants.py first), move on after 2-3 fix rounds. Breadth wins.
 3. Stop rule: when the only differences left are s-register numbers (sN vs sM, same instructions and
    order), log it after that round and move on. These rarely resolve by hand; plain-C ones can go to the
    permuter.
