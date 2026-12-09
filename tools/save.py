@@ -16,7 +16,12 @@ for f in [os.path.join(matches.ROOT, 'asm', '0.s')] + [os.path.join(matches.ROOT
 
 
 def rename_refs(s):
-    return re.sub(r'\b(?:func|D)_([0-9A-F]{8})\b', lambda m: LABELS.get(int(m.group(1), 16), m.group(0)), s)
+    def sub(m):
+        lab = LABELS.get(int(m.group(1), 16), m.group(0))
+        if lab != m.group(0) and re.search(r'\b%s\b' % re.escape(lab), s):
+            return m.group(0)
+        return lab
+    return re.sub(r'\b(?:func|D)_([0-9A-F]{8})\b', sub, s)
 
 dest = os.environ.get('SAVE_DIR', 'src')
 rows = matches.load()
