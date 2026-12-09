@@ -1,0 +1,3 @@
+struct O { char p[0x148]; void *f148; float f14C; float f150; float f154; char q[0x1A0 - 0x158]; void *f1A0; float f1A4; float f1A8; float f1AC; char r[0x1C0 - 0x1B0]; unsigned char f1C0, f1C1, f1C2; };
+void func_088FF220(struct O *); float func_0890AD80(void *); float func_088FABA8(void *); void func_088FBE50(struct O *);
+void func_088FBD38(struct O *o){ if (!o->f1C0) func_088FF220(o); if (o->f148 && !o->f1C1) { o->f14C += o->f150 * o->f154; if (func_0890AD80(o->f148) < o->f14C) o->f14C = 0.0f; } if (o->f1A0 && !o->f1C2) { o->f1A4 += o->f1A8 * o->f1AC; if (func_088FABA8(o->f1A0) < o->f1A4) o->f1A4 = 0.0f; } func_088FBE50(o); }
