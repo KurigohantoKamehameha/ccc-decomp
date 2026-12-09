@@ -52,13 +52,25 @@ def collect(s):
         ty, base, off = m.group(1), m.group(2), int(m.group(3), 0)
         inner = ty[:-1].strip()
         acc.setdefault(base, {})[off] = inner if inner in SIZE else 'void *'
+    for m in re.finditer(r'\(\(void \*\)\(\((?:signed |unsigned )?char \*\)(\w+) \+ (0x[0-9A-Fa-f]+|\d+)\)\)', s):
+        acc.setdefault(m.group(1), {}).setdefault(int(m.group(2), 0), 'char[]')
     return acc
 
 
 def struct_def(name, fields):
     parts, pos = [], 0
-    for off in sorted(fields):
+    offs = sorted(fields)
+    for k, off in enumerate(offs):
         ty = fields[off]
+        if ty == 'char[]':
+            nxt = offs[k + 1] if k + 1 < len(offs) else off + 4
+            if off < pos:
+                return None
+            if off > pos:
+                parts.append('char pad%X[0x%X];' % (pos, off - pos))
+            parts.append('char f%X[0x%X];' % (off, nxt - off))
+            pos = nxt
+            continue
         sz = SIZE.get(ty, 4)
         if off < pos:
             return None
@@ -83,6 +95,8 @@ def clean(s, name):
                     lambda m: '%s->f%X' % (base, int(m.group(2), 0)), s2)
         s2 = re.sub(r'\*\s*\(([\w ]+?\*+)\)\s*\(\s*(?:\(int\))?\s*%s\s*\+\s*(0x[0-9A-Fa-f]+|\d+)\s*\)' % base,
                     lambda m: '%s->f%X' % (base, int(m.group(2), 0)), s2)
+        s2 = re.sub(r'\(\(void \*\)\(\((?:signed |unsigned )?char \*\)%s \+ (0x[0-9A-Fa-f]+|\d+)\)\)' % base,
+                    lambda m: '%s->f%X' % (base, int(m.group(1), 0)), s2)
         s2 = re.sub(r'(\(|,\s*|^\s*|;\s*)((?:const )?(?:void|int|unsigned int|signed char|unsigned char|short|unsigned short|char)\s*\**\s*)(%s)\b(?=\s*[,);=])' % base,
                     lambda m: '%sstruct %s *%s' % (m.group(1), sn, m.group(3)), s2, flags=re.M)
         if s2 != s:
