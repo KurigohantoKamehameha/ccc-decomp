@@ -778,3 +778,18 @@
   (sceGuStart, sceGupClear, sceGupDrawSprite...) and libsas. sceSasRevEVOL/Param/VON keep their pspsdk names:
   their code is identical to three SDK functions, so the object order would be needed to tell them apart.
 
+
+## Session 40 — setup on current splat, verify environment
+
+- splat 0.50 writes o32 register names by default while tools/build.py assembles with `-mabi=eabi`
+  (where `$t0` is r12): the build gave 20075 differing words. ccc.yaml now sets `mips_abi_gpr: n32`.
+- tools/verify_changed.py (and so collect.py) needs the SNC shell file sourced, not only CCC_SNCENV:
+  without GCC_WORK it falls back to /opt/sncw9 and reports every candidate as "0 / N matched".
+  collect.py also leaves a failing file in src/; only its exit code says so.
+- func_088BB798 from perm5 is a real match (words compared directly: only the jal relocations differ).
+  The other perm5 results were already in src/.
+- fromtemplate.py output built on m2c drafts fails in C++ (`void *` arithmetic): retry those sections as
+  plain C (func_088DCF04 matched that way after dropping one call and inverting one bit test).
+- Near misses left: func_08912388 (SNC shuffles a0/a2 around a two-argument tail call in every form
+  tried), func_0889CD98 (2 off, scheduling of the union byte store), func_088942AC (needs the
+  `b .; nop` tail, but the destructor call is direct, not virtual).
