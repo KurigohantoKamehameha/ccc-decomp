@@ -840,3 +840,18 @@
   branches and a dummy label; no clean version reproduces the block order).
 - Running the permuter next to hand matching: permrun at nice 10 with 10-12 jobs leaves the bt.py bursts room;
   the job count can be changed live through JOBS/permrun.n.
+
+## Session 42 — gh2c for the new Ghidra pass
+
+- tools/pipeline/gh2c.py and ghall2.py now run from the repo (paths from the repo root, GH_DIR / GH_SIGS_ALL
+  for the Ghidra output). Measure a pass with
+  `GH_DIR=... GCC_FLAGSETS=-O2 GCC_BEST=b.json GCC_MISS=m.txt python3 tools/gccmatch.py OUT tools/pipeline/ghall2.py`.
+- Fixes: `float_proto` turned `float *` parameters into `float` (checked "float" before "*"), the cause of most
+  compile errors on ghidra_out3; Ghidra's int3/uint3/undefined5-7 types; pointer casts in `case` labels;
+  arrays that Ghidra split into scalars when their address is passed (`local_a0[16]` became sixteen
+  locals) are merged back, and partial arrays (`float local_50 [5]` plus stray elements) are extended. The
+  merged draft is an extra candidate next to the plain one.
+- Result on the 1842 unmatched game functions (ghidra_out3): compile errors 279 -> 89, 1749 drafts scored
+  (was 1563), 87 better and none worse than with the old converter, 4 exact matches (cleaned up by hand).
+  Against the old ghidra_out2 drafts: 215 better, 46 worse (Ghidra itself, mostly char -> uchar params).
+- Braced vs unbraced single-statement `if` returns compile differently (MATCHING.md).

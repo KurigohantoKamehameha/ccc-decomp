@@ -20,7 +20,7 @@ def variants(s, fn):
     out = [s, fix_args(s, fn), fix_steps(s), fix_steps(fix_args(s, fn))]
     return list(dict.fromkeys(out))
 import sys as _s
-_s.path.insert(0, '/opt/game')
+_s.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'm2c'))
 from m2cfix import ptrfix
 def fix_addr(s):
     s = re.sub(r'\+ &(D_[0-9A-F]{8})\)', r'+ (s8 *)&\1)', s)
