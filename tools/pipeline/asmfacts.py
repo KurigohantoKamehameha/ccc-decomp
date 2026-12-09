@@ -6,6 +6,8 @@ usage: python3 tools/pipeline/asmfacts.py FUNC [FUNC...]   (run from the repo ro
        python3 tools/pipeline/asmfacts.py --check FILE.c FUNC...
        python3 tools/pipeline/asmfacts.py --protos [KNOWN_PROTOS.txt] OUT.txt   (Ghidra ApplyProtos lines
        for every function not in KNOWN: argument counts and return kind from the asm)
+       python3 tools/pipeline/asmfacts.py --structs OUT.tsv   (per unmatched function and parameter: the field
+       offsets and types it accesses, for Ghidra's ApplyStructs.java)
 
 Prints: signature (live-in argument registers, return kind), frame and saved registers, every call with
 the argument registers set for it (finds arguments Ghidra dropped) plus prototype guesses, field
@@ -496,10 +498,54 @@ def run_protos(known_path, out_path):
     print('%d prototypes -> %s' % (n, out_path))
 
 
+TYPEMAP = {'char': 'char', 'unsigned char': 'uchar', '8-bit': 'uchar', 'short': 'short', 'unsigned short': 'ushort',
+           '16-bit': 'ushort', 'int': 'int', 'float': 'float'}
+
+
+def run_structs(out_path, game_end=0x0896E000):
+    import sys as _s
+    _s.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    import matches
+    done = matches.addresses()
+    n = 0
+    with open(out_path, 'w') as f:
+        for name, body in bodies().items():
+            m = re.search(r'/\* [0-9A-F]+ ([0-9A-F]{8})', body)
+            if not m:
+                continue
+            addr = int(m.group(1), 16)
+            if addr in done or addr >= game_end:
+                continue
+            try:
+                ins = parse(name)
+                ni, nf, ret = signature(ins)
+                acc = fields(ins)
+            except Exception:
+                continue
+            for k in range(ni):
+                fl = acc.get('arg%d' % k)
+                if not fl or len(fl) < 2:
+                    continue
+                items = []
+                for off, kind in sorted(fl.items()):
+                    if off < 0 or off > 0x4000:
+                        continue
+                    ty = TYPEMAP.get(kind.split('/')[0])
+                    if ty:
+                        items.append('%X:%s' % (off, ty))
+                if len(items) >= 2:
+                    f.write('%s\t%d\t%s\n' % (name, k, ','.join(items)))
+                    n += 1
+    print('%d parameter structs -> %s' % (n, out_path))
+
+
 def main():
     names = sys.argv[1:]
     if not names:
         sys.exit(__doc__)
+    if names[0] == '--structs':
+        run_structs(names[1])
+        return
     if names[0] == '--protos':
         run_protos(names[1] if len(names) > 2 else None, names[-1])
         return
