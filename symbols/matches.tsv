@@ -105,6 +105,7 @@ src/InfoMatrix_ReleasePack.cpp	0887CDBC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Install_Start.cpp	08914BE4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ItemMenu_ReleasePack.cpp	08887B14	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ItemParam_IndexOf.cpp	0880479C	SNC 1.2.7503.0	-O2 CPP
+src/ItemParam_Load.c	088044EC	SNC 1.2.7503.0	-O2
 src/Item_Count.cpp	08804E38	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Item_CountOwnedInCategory.c	088049CC	SNC 1.2.7503.0	-O2
 src/Item_Find.cpp	08804624	SNC 1.2.7503.0	-O2 CPP
@@ -140,6 +141,7 @@ src/Movie_DecodeAudio.c	08916FCC	SNC 1.2.7503.0	-O2
 src/Movie_ReadPad.c	0891623C	SNC 1.2.7503.0	-O2
 src/Movie_RingFree.cpp	089180B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Movie_StopVideo.c	08917198	SNC 1.2.7503.0	-O2
+src/MsgDialog_Finish.c	08914DF0	SNC 1.2.7503.0	-O2
 src/MsgDialog_Update.cpp	08914F28	SNC 1.2.7503.0	-O2 -Xc=cp
 src/NameEntry_IsDone.cpp	0888EC74	SNC 1.2.7503.0	-O2 -Xc=cp
 src/NameEntry_LoadAssets.cpp	0888EFA8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -939,6 +941,7 @@ src/func_0880BBC0.cpp	0880BBC0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880BBC8.cpp	0880BBC8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880BBD0.cpp	0880BBD0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880BBD8.cpp	0880BBD8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_0880BC10.cpp	0880BC10	SNC 1.2.7503.0	-O2 CPP
 src/func_0880F4A4.cpp	0880F4A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880F4B8.cpp	0880F4B8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880F784.cpp	0880F784	SNC 1.2.7503.0	-O0 -Xc=cp
@@ -1010,6 +1013,7 @@ src/func_08813454.c	08813454	SNC 1.2.7503.0	-O2
 src/func_08813510.cpp	08813510	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08813AC8.cpp	08813AC8	SNC 1.2.7503.0	-O2 CPP
 src/func_08813B90.cpp	08813B90	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08813BC8.c	08813BC8	SNC 1.2.7503.0	-O2
 src/func_08813C50.cpp	08813C50	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08813F9C.cpp	08813F9C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088142A8.cpp	088142A8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2670,6 +2674,7 @@ src/func_088DDECC.c	088DDECC	SNC 1.2.7503.0	-O2
 src/func_088DE38C.c	088DE38C	SNC 1.2.7503.0	-O2
 src/func_088DE4D0.c	088DE4D0	SNC 1.2.7503.0	-O2
 src/func_088DE608.c	088DE608	SNC 1.2.7503.0	-O2
+src/func_088DE764.c	088DE764	SNC 1.2.7503.0	-O2
 src/func_088DE7EC.cpp	088DE7EC	SNC 1.2.7503.0	-O2
 src/func_088DE84C.cpp	088DE84C	SNC 1.2.7503.0	-O2
 src/func_088DE8A4.cpp	088DE8A4	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3386,6 +3391,7 @@ src/func_08944844.cpp	08944844	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08944850.cpp	08944850	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08944860.cpp	08944860	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08944870.cpp	08944870	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08944880.c	08944880	SNC 1.2.7503.0	-O2
 src/func_08944908.cpp	08944908	SNC 1.2.7503.0	-O2 CPP
 src/func_08944D48.cpp	08944D48	SNC 1.2.7503.0	-O2 CPP
 src/func_08944EB0.cpp	08944EB0	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3986,6 +3992,7 @@ src/func_0896A6BC.cpp	0896A6BC	SNC 1.2.7503.0	-O2
 src/func_0896A6F4.cpp	0896A6F4	SNC 1.2.7503.0	-O2
 src/func_0896A768.cpp	0896A768	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896A7FC.c	0896A7FC	SNC 1.2.7503.0	-O2
+src/func_0896A864.c	0896A864	SNC 1.2.7503.0	-O2
 src/func_0896AABC.cpp	0896AABC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896AEDC.cpp	0896AEDC	SNC 1.2.7503.0	-O2 CPP
 src/func_0896B0EC.cpp	0896B0EC	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4054,6 +4061,7 @@ src/func_0896D030.cpp	0896D030	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896D128.cpp	0896D128	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896D2BC.cpp	0896D2BC	SNC 1.2.7503.0	-O2 CPP
 src/func_0896D304.cpp	0896D304	SNC 1.2.7503.0	-O2 CPP
+src/func_0896D4A0.c	0896D4A0	SNC 1.2.7503.0	-O2
 src/func_0896DAEC.c	0896DAEC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O3 -G0
 src/func_0896DD98.c	0896DD98	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O3 -G0
 src/func_0899EFF8.cpp	0899EFF8	SNC 1.2.7503.0	-O2 CPP
