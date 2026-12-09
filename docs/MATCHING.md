@@ -28,6 +28,10 @@ CCC_SNCENV at yours. Remaining functions: `python3 tools/progress.py` and the `n
 - Near-miss variants:               BT_ID=7 BT_ACC=DIR python3 tools/pipeline/variants.py FILE --climb 5 [--loose]
   (readable edits: statement order, operand order, comparison forms, truth tests, braces, ++ forms, ternary,
   field/local signedness, a load moved into a local; hill-climbs from the best; C and C++; ~1 s per function)
+- Fix many drafts at once:           python3 tools/pipeline/draftfix.py drafts.json out_cands.py (m2c pointer
+  offsets, dropped trailing call arguments, wrong load types; then score with tools/gccmatch.py)
+- Clean a matching draft:            python3 tools/pipeline/draftclean.py IN.c NAME (struct fields from
+  M2C_FIELD/Ghidra casts, plain C types, fake D_<small> symbols as constants); re-verify, then polish
 - Check a Ghidra draft first:        python3 tools/pipeline/asmfacts.py --check drafts.json NAME...
   (lists dropped call arguments, wrong signatures and wrong field types before the first compile)
 - Batch test sources:               BT_ID=<id> BT_ACC=<folder> python3 tools/bt.py FILE
