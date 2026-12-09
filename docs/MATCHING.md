@@ -136,6 +136,11 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Wrong Ghidra signatures with floats: SNC passes floats in $f12.. independently of the int registers, so a
   draft like `f(float, float, int o, ...)` can really be `f(O *o, float, float, ...)`; read the a0 use.
 
+- `jal rand` followed by `sw v0, 0(sp)` and later `sw state, 0(sp)` is a small C++ RNG object with its state
+  in a stack slot: `struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s *
+  0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };` (func_08833470). C++ `bool` results show as
+  `sltu; andi 0xFF` (func_08866618).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes

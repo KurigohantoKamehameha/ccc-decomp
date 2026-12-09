@@ -80,6 +80,7 @@ src/FieldObj_ToggleShieldLv3.c	088DC3BC	SNC 1.2.7503.0	-O2
 src/Field_Get.cpp	08967710	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_LoadLists.cpp	0895CB74	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_LoadParamList.cpp	08966020	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Field_ReleaseMapPak.c	0895E03C	SNC 1.2.7503.0	-O2
 src/Field_ReleaseResidentPak.c	08966278	SNC 1.2.7503.0	-O2
 src/Field_RequestMapPak.cpp	0895DFC4	SNC 1.2.7503.0	-O2 CPP
 src/Flag_SetFloorObject.cpp	08806140	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1273,6 +1274,7 @@ src/func_088333E0.cpp	088333E0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08833404.cpp	08833404	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08833428.cpp	08833428	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0883344C.cpp	0883344C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08833470.cpp	08833470	SNC 1.2.7503.0	-O2 CPP
 src/func_08833614.c	08833614	SNC 1.2.7503.0	-O2
 src/func_088336E8.c	088336E8	SNC 1.2.7503.0	-O2
 src/func_088337A4.c	088337A4	SNC 1.2.7503.0	-O2
@@ -3616,6 +3618,7 @@ src/func_08954E58.c	08954E58	SNC 1.2.7503.0	-O2
 src/func_08955020.cpp	08955020	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08955060.cpp	08955060	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089550DC.cpp	089550DC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_089552A4.c	089552A4	SNC 1.2.7503.0	-O2
 src/func_08955380.cpp	08955380	SNC 1.2.7503.0	-O2
 src/func_08955624.cpp	08955624	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895569C.cpp	0895569C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4050,6 +4053,7 @@ src/func_089676C4.cpp	089676C4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089676F0.cpp	089676F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896771C.c	0896771C	SNC 1.2.7503.0	-O2
 src/func_08967934.c	08967934	SNC 1.2.7503.0	-O2
+src/func_08967978.c	08967978	SNC 1.2.7503.0	-O2
 src/func_08967A58.c	08967A58	SNC 1.2.7503.0	-O2
 src/func_08967AA8.c	08967AA8	SNC 1.2.7503.0	-O2
 src/func_08967CB0.cpp	08967CB0	SNC 1.2.7503.0	-O2 -Xc=cp
