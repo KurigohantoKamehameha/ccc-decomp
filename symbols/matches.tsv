@@ -176,6 +176,7 @@ src/Reizyu_Open.cpp	0889A618	SNC 1.2.7503.0	-O2 CPP
 src/RenderTask_Clear.cpp	0891BD20	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveBit_Get.cpp	08805B78	SNC 1.2.7503.0	-O2 CPP
 src/SaveBit_Set.cpp	08805C18	SNC 1.2.7503.0	-O2 CPP
+src/SaveData_InitExtraParams.c	089154F0	SNC 1.2.7503.0	-O2
 src/SaveData_InitParams.cpp	08915400	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveData_LoadIconFile.c	08915714	SNC 1.2.7503.0	-O2
 src/SaveData_SetSystemParams.cpp	089147CC	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3636,6 +3637,7 @@ src/func_08953594.c	08953594	SNC 1.2.7503.0	-O2
 src/func_08953A60.c	08953A60	SNC 1.2.7503.0	-O2
 src/func_08953E94.c	08953E94	SNC 1.2.7503.0	-O2
 src/func_08953F14.cpp	08953F14	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08954330.c	08954330	SNC 1.2.7503.0	-O2
 src/func_089543FC.cpp	089543FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08954560.cpp	08954560	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089545D8.cpp	089545D8	SNC 1.2.7503.0	-O2 -Xc=cp
