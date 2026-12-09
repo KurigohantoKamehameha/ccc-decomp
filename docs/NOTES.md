@@ -855,3 +855,20 @@
   (was 1563), 87 better and none worse than with the old converter, 4 exact matches (cleaned up by hand).
   Against the old ghidra_out2 drafts: 215 better, 46 worse (Ghidra itself, mostly char -> uchar params).
 - Braced vs unbraced single-statement `if` returns compile differently (MATCHING.md).
+
+## Session 43 — hand-matching close Ghidra drafts (28–53 off)
+
+- Matched by hand from the ghidra_out3 drafts: func_088A490C, func_0896AF14, func_0881FCBC, func_0889F4E0,
+  func_0895499C, func_0888A8D8, func_088FDB20, func_0881E1C0, TriggerGet_LoadAssets; the permuter matched
+  IfModel_LoadAssets2 (a pointer to the position array taken early; renamed, re-verified).
+- Switch tables: the case bodies follow the order of the cases in the source. Map the jump table to the body
+  labels (case value -> body address) and write the cases in body order (func_0896AF14 ordered by return
+  value, func_0889F4E0 in reverse). Both matched on the first try after that.
+- Ghidra drops arguments that are only visible in a call's delay slot (func_08943BA4(o), func_0881E6C4(o->f0),
+  func_0888B388(o->f4AC)); a 1-off `move $a0, ...` vs `nop` is usually that.
+- Placement new for allocators other than Mem_New (MATCHING.md).
+- func_0895BFAC keeps `&f->f78->s` (the sub-object at +0x50, as in func_0895BE1C), not the object.
+- Near misses: func_0895BFAC (3 off, float store scheduling around `f188 = a`), func_088108B4 (15, branch
+  layout of the `g_GameState.flags & 8` tail), ScriptOp_05 (53, if-chain on k < 6), func_089593AC (36).
+  The first is in permuter bundle jobs12 with the other two; func_088108B4 failed there on its
+  `#include "game/save.h"` and needs inline declarations before it can be re-queued.
