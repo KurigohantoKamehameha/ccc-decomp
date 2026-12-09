@@ -902,4 +902,15 @@
   s4/s5, every form gives s6/s7 as in the matched ToggleShield* siblings); func_0882AD94 (22 off with the RNG
   object, the target stores only the stepped state); func_08813554 (55, keeps o in s0); func_089123AC (19);
   func_0893BCC4 (38, s0/s1 swap).
+- Speed-ups (all in MATCHING.md): tools/families.py (docs/FAMILIES.md, 111 families of unmatched look-alikes,
+  279 functions); stop rule for s-register-only diffs; `asmfacts.py --protos` fed into Ghidra (ghidra_in4 ->
+  ghidra_out4, 6765 prototypes applied): 440 drafts better, 233 worse (keep the better per function), 5 exact
+  matches (func_08867108, func_0891205C, func_089559D8, func_088F8E50, func_088F91A8, cleaned up);
+  tools/pipeline/variants.py (readable variant hill-climb) matched func_0895BFAC and re-found the
+  func_0888A588/func_08967978 fixes in seconds; on raw Ghidra drafts it only nudges scores (13 of 91 closer).
+- Family 1 (26 functions, func_0886BF7C first) is an STL-style `list<T>` erase loop (EDG): size() through
+  `distance()` with an empty input_iterator_tag at sp+0x38, iterators in stack slots, `delete` with a null
+  check (Node has a destructor). The loop body matches with the List template from func_08868540 plus
+  begin/erase/++/!=; the size() copy chain (begin/end temps 0x28/0x30, params 0x20/0x24, first 0x3C) does not
+  yet. Next: SGI-STL shapes for distance (by-value params, iterator_category) and the list's size().
 
