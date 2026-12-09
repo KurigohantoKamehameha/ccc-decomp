@@ -155,6 +155,10 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   sp+N), `erase()` unlinks and frees, `back()` is `*(--end())`. Signs in the asm: `sb zero, N(sp)` plus a
   counting loop of `xor; sltu; andi 0xFF` (func_0886BF7C, func_0890F374; about 45 functions use it).
 
+- Close drafts (Ghidra or m2c): fix the draft itself first until it matches (a cast type, a missing call
+  argument, a byte offset m2c scaled), then write the clean version in the draft's statement order and with
+  its separate counters/temporaries. Rewriting from scratch often drifts far (func_088F0A64: 1 -> 57 -> 0).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
