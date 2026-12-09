@@ -95,6 +95,7 @@ def main():
     ap.add_argument('similar', help='docs/SIMILAR.md style list')
     ap.add_argument('out', help='batch file to write for tools/bt.py')
     ap.add_argument('--min', type=float, default=0.9)
+    ap.add_argument('--relayout', action='store_true', help='also move struct fields to the target offsets (variant)')
     args = ap.parse_args()
     flags = {os.path.normpath(p): v[2] for p, v in matches.load().items()}
     parts = []
@@ -111,6 +112,14 @@ def main():
         tag = {'-O2': '', '-O2 CPP': ' CPP', '-O2 -Xc=cp': ' XC'}.get(fl, '')
         if 'extern "C"' in text or path.endswith('.cpp'):
             tag = tag or ' CPP'
+        if args.relayout:
+            sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
+            import relayout
+            moved = relayout.relayout(open(p).read(), relayout.offset_pairs(insns(tmpl), insns(target)))
+            if moved:
+                moved = adapt(moved, tmpl, target)[0]
+            if moved and moved != text and '<<<' not in text and '>>>' not in text and '|||' not in text:
+                text = '<<<%s|||%s>>>' % (text, moved)
         parts.append('//== %s%s\n%s\n' % (target, tag, text))
     open(args.out, 'w').write(''.join(parts))
     print('%d candidates -> %s' % (len(parts), args.out))
