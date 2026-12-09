@@ -78,6 +78,15 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - %lo folded into a load (lw x, %lo(sym)(reg)) vs separate addiu depends on how the global is accessed
   (array index vs pointer); try both.
 
+- Float comparisons must keep their exact form: `!(x <= 360.0f)` and `x > 360.0f` differ for NaN, so the
+  compiler emits different branches. Write the test the way the asm branches.
+- Clearing a struct in C++ with a value-initialised temporary (`*e = Slot();`) gives the compiler's exact
+  copy loop; useful in CPP functions.
+- A function's own name and a `func_XXXXXXXX` alias for the same address can both appear (a destructor called
+  directly and passed as a pointer to `__vec_delete`); save.py keeps the alias in that case.
+- Most quick wins are "glue" code: asset load/release chains (Layout_Release, TexBank_Free, Pak_Request with a
+  sprintf'd path). Functions of the same kind look alike: check matched neighbours for a template first.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
