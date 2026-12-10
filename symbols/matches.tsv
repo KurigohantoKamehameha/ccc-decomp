@@ -89,6 +89,7 @@ src/Field_ReleaseMapPak.c	0895E03C	SNC 1.2.7503.0	-O2
 src/Field_ReleaseResidentPak.c	08966278	SNC 1.2.7503.0	-O2
 src/Field_RequestLevelPak.c	08959190	SNC 1.2.7503.0	-O2
 src/Field_RequestMapPak.cpp	0895DFC4	SNC 1.2.7503.0	-O2 CPP
+src/Field_RequestResidentPak.c	08966138	SNC 1.2.7503.0	-O2
 src/Flag_SetFloorObject.cpp	08806140	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Flag_SetObject.cpp	08805F28	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Flag_Split.cpp	0883FE80	SNC 1.2.7503.0	-O2 -Xc=cp
