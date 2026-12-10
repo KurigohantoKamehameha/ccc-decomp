@@ -56,6 +56,7 @@ src/Dns_SetKey.cpp	0890B144	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DungeonHud_Close.cpp	088C0D30	SNC 1.2.7503.0	-O2 CPP
 src/DungeonHud_LoadMinimap.cpp	088C0F10	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DungeonHud_Open.c	088C0BB4	SNC 1.2.7503.0	-O2
+src/DungeonSelect_LoadAssets.c	088CA16C	SNC 1.2.7503.0	-O2
 src/DungeonSelect_ReleasePack.cpp	088CA49C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_CountOwned.cpp	08804B88	SNC 1.2.7503.0	-O2 CPP
 src/Equip_Find.cpp	08804688	SNC 1.2.7503.0	-O2 CPP
