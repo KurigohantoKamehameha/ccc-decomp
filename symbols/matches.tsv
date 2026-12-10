@@ -49,6 +49,7 @@ src/DayEnd_IsDone.cpp	088BFEB8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DayEnd_LoadAssets.c	088C007C	SNC 1.2.7503.0	-O2
 src/DayEnd_Open.cpp	088BFE20	SNC 1.2.7503.0	-O2 CPP
 src/DayResult_LoadAssets.c	088C8798	SNC 1.2.7503.0	-O2
+src/DialogBox_DrawFullScreenArrow.c	0893BA48	SNC 1.2.7503.0	-O2
 src/Dialog_GetYesNoResult.cpp	0895A178	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Dialog_StopScript.cpp	0895A1A8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Difficulty_GetRates.cpp	08806928	SNC 1.2.7503.0	-O2 CPP
@@ -3497,6 +3498,7 @@ src/func_0893B8C8.cpp	0893B8C8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893B8DC.cpp	0893B8DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893B8F0.cpp	0893B8F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893B904.cpp	0893B904	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_0893B920.c	0893B920	SNC 1.2.7503.0	-O2
 src/func_0893BBE8.cpp	0893BBE8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893BBF0.cpp	0893BBF0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893BBF8.cpp	0893BBF8	SNC 1.2.7503.0	-O2 -Xc=cp
