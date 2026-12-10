@@ -122,6 +122,14 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Stack-slot spills around calls with no s-register come from small holder objects
   (`template<class T> struct R { T *p; R(T *q) : p(q) {} };`, see func_08910808).
 - A float struct copied with `lwc1; mfc1; sw` is a plain struct assignment (`o->pos = *v`).
+- The same field stored twice in a row (`sw a0, 0x70(s0)` twice) survives when the second name is a
+  member of a nested struct in a union with the field (`union { int f70; struct { int id; } k; }`,
+  `o->k.id = -1; o->f70 = -1;`, func_088E104C). Two plain members of the union get merged.
+- Argument-register order of short-lived locals follows declaration order: in Field_RequestResidentPak
+  `int k; BgField *bg;` (constant first) put k in a0 and bg in a1; the reverse order swaps them.
+- A 16-byte aligned copy of a vector at sp+0x10 with an unused 16 bytes below it is a C++ by-value
+  parameter passed on by value (`void f(.., V pos) { g(o, pos); }` with the aligned V and its copy
+  constructor), not a local copy (func_088DCBA0).
 
 - EDG puts a class's vptr after that class's own data members. For objects with the vptr at +0x44 and more
   fields after it, put the 0x44 bytes and the virtuals in a base class and the extra fields in a derived class
