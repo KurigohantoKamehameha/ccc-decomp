@@ -213,6 +213,7 @@ src/Script_ReadOpOperand.c	0893A3A4	SNC 1.2.7503.0	-O2
 src/Script_ReadOperand.c	0893A568	SNC 1.2.7503.0	-O2
 src/Script_Run.cpp	0893A944	SNC 1.2.7503.0	-O2 CPP
 src/Script_RunAt.cpp	0893AC58	SNC 1.2.7503.0	-O2 CPP
+src/Script_UpdateSub.c	0893ACD4	SNC 1.2.7503.0	-O2
 src/Se_Play.cpp	088BBB48	SNC 1.2.7503.0	-O2 CPP
 src/ServantAtk_Get.c	08824564	SNC 1.2.7503.0	-O2
 src/ServantParam_Copy.c	08823CAC	SNC 1.2.7503.0	-O2
