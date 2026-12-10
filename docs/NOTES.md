@@ -972,4 +972,11 @@
   in a0 and moved to v0 at the end, like func_0895AA60; best is `if (d < -2k) { r = 4; if (4k < d) r = 2; }
   else if (4k < d) r = 2; else r = 1;` with early cases as `r = 1` in an if/else chain, not returns).
   An enum, short or long return type does not move the result out of v0.
+- func_08948EB8 (16-byte Vec at sp+0 before a Mtx at sp+0x10: the frame size gives the vector size away).
+  Near misses: func_089078BC (2, the parts load and `i = 0` scheduled the other way round; tried
+  declaration, loop and local orders), func_0890B6E8 (15, the target loads D_08A29B10 into v0 and moves it
+  to a0; a local, an inline getter and a shared local do not change it), func_0890B774 and func_08912FB4
+  (holder pattern: the pointer is stored to the stack slot again after the first call; one holder, two
+  holders and an iterator struct do not reproduce it). bt.py does not wrap a section in extern "C" when it
+  contains `template`: declare the function and its callees extern "C" yourself.
 
