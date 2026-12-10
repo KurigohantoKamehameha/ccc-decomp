@@ -1,0 +1,7 @@
+struct V3 { float x, y, z; };
+struct K { char pad[3]; char flags; int pad4; V3 a0; V3 a1; char pad20[8]; V3 b0; V3 b1; };
+struct E { int pad[2]; V3 v0; V3 v1; };
+extern "C" void func_08998858(void *, void *, void *, float);
+extern "C" void func_08944400(void *, void *, unsigned char, E **, E **, E **, E **);
+extern "C" void sceVfpuVector3Hermite(void *, void *, void *, void *, void *, float);
+extern "C" void func_08944B14(void *p, void *o1, void *o2, void *q, unsigned char m, K *c, float f){ int k = c->flags & 0x10; if (k == 0) { func_08998858(o1, &c->a0, &c->b0, f); func_08998858(o2, &c->a1, &c->b1, f); } else if (k == 0x10) { E *e0, *e1, *e2, *e3; func_08944400(p, q, m, &e0, &e1, &e2, &e3); sceVfpuVector3Hermite(o1, &e0->v0, &e1->v0, &e2->v0, &e3->v0, f); sceVfpuVector3Hermite(o2, &e0->v1, &e1->v1, &e2->v1, &e3->v1, f); } }
