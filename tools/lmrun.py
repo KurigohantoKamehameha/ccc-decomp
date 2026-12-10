@@ -85,7 +85,7 @@ def compile_src(src, flags, tag):
     if os.path.exists(o):
         os.remove(o)
     p = subprocess.run([WIBO, SNC] + flags.split() + ['-c', c, '-o', o],
-                       capture_output=True, text=True, timeout=60)
+                       capture_output=True, text=True, timeout=60, cwd=WORK, env=dict(os.environ, TMPDIR=WORK, TMP=WORK, TEMP=WORK))
     if not os.path.exists(o):
         return None, (p.stdout + p.stderr)[-600:]
     return o, p.stdout + p.stderr
