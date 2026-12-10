@@ -106,6 +106,7 @@ src/Heap_Create.cpp	0890E738	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_Free.cpp	0890E7CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_Get.cpp	088E1918	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_New.cpp	0890E784	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Hunting_LoadAssets2.c	088C4BC0	SNC 1.2.7503.0	-O2
 src/IfModel_LoadAssets2.c	088D5B08	SNC 1.2.7503.0	-O2
 src/InfoMatPop_LoadAssets.c	08885EA0	SNC 1.2.7503.0	-O2
 src/InfoMatrix_Dispose.c	0887C98C	SNC 1.2.7503.0	-O2

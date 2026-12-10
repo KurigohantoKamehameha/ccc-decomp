@@ -1,0 +1,56 @@
+struct X { int a; void *f4; char p[0x14]; int *f1C; };
+struct O { char p[0x48]; struct X *f48; unsigned int f4C; int f50; };
+extern char D_089BC088[1], D_089BC0AC[1], D_089BC0D4[1], D_089BC0F8[1], D_089BC11C[1], D_089BC144[1], D_089BC168[1], D_089BC178[1], D_089BC188[1];
+int TexBank_Load(char *, int, int); void *LayoutRes_Load(char *, int, int); void *func_088E5674(char *, int); void *LayoutRes_Get(int, int); void func_088E4E24(void *, float *); void func_088E4AE0(void *, int); void func_088E4C00(void *, int); struct X *func_088E5858(int, void *, int, int, void *); int Mob_FindPart(void *, char *); void func_088E4B2C(void *, int, int); void func_088E4ED8(void *, int, int, int);
+void Hunting_LoadAssets2(struct O *o)
+{
+    float v[4];
+    int k;
+    v[0] = 240.0f;
+    v[1] = 136.0f;
+    v[2] = 0.0f;
+    switch (o->f50) {
+    case 0:
+    case 1:
+        TexBank_Load(D_089BC088, 0x101, 0);
+        LayoutRes_Load(D_089BC0AC, 0x4C, 1);
+        func_088E5674(D_089BC0D4, 0x23);
+        break;
+    case 2:
+    case 3:
+        TexBank_Load(D_089BC0F8, 0x101, 0);
+        LayoutRes_Load(D_089BC11C, 0x4C, 1);
+        func_088E5674(D_089BC144, 0x23);
+        o->f4C |= 1;
+        break;
+    }
+    func_088E4E24(LayoutRes_Get(0x4C, 1), v);
+    func_088E4AE0(LayoutRes_Get(0x4C, 1), 0x101);
+    func_088E4C00(LayoutRes_Get(0x4C, 1), 0xB);
+    o->f48 = func_088E5858(1, LayoutRes_Get(0x4C, 1), -1, 0, 0);
+    *o->f48->f1C = 0x23;
+    switch (o->f50) {
+    case 0:
+    case 1:
+        k = Mob_FindPart(o->f48->f4, D_089BC168);
+        if (k != -1) {
+            func_088E4B2C(o->f48->f4, k, 0x134);
+            func_088E4ED8(o->f48->f4, k, 0, 0x134000C);
+        }
+        k = Mob_FindPart(o->f48->f4, D_089BC178);
+        if (k != -1) {
+            func_088E4B2C(o->f48->f4, k, 0x134);
+            func_088E4ED8(o->f48->f4, k, 0, 0x134000C);
+        }
+        break;
+    case 2:
+    case 3: {
+        int j = Mob_FindPart(o->f48->f4, D_089BC188);
+        if (j != -1) {
+            func_088E4B2C(o->f48->f4, j, 0x134);
+            func_088E4ED8(o->f48->f4, j, 0, 0x134000C);
+        }
+        break;
+    }
+    }
+}
