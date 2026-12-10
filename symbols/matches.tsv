@@ -157,6 +157,7 @@ src/Movie_StopVideo.c	08917198	SNC 1.2.7503.0	-O2
 src/MsgDialog_Finish.c	08914DF0	SNC 1.2.7503.0	-O2
 src/MsgDialog_Update.cpp	08914F28	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MyRoom_LoadAssets.c	088CD9BC	SNC 1.2.7503.0	-O2
+src/MyRoom_LoadAssets2.c	088CDB90	SNC 1.2.7503.0	-O2
 src/NameEntry_IsDone.cpp	0888EC74	SNC 1.2.7503.0	-O2 -Xc=cp
 src/NameEntry_LoadAssets.cpp	0888EFA8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/NameEntry_MoveFirstNameCursor.c	088905D8	SNC 1.2.7503.0	-O2
