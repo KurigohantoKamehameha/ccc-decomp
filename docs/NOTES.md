@@ -997,4 +997,27 @@
   is computed with slti/bnez (not bltz) and hi is held in a register (`ori a1, 7; slt a1, a1, x; bnel`).
   func_088C8204/829C also put their 9-int table at sp+0xC in a 0x30 frame (ours at sp+0). Plain locals,
   inline Clamp() helpers and macros all miss.
+- Afternoon pass (my range, by family instead of by draft score): asset loaders (Poem, Hunting2, MyRoom2,
+  DungeonSelect, Beginning, func_088CB6D4, DungeonHud_Open), the directory-list loaders func_0895E2E8/E200/
+  E11C/E418/func_08960A70, dialogs (MsgDialog_Start, SaveDialog_Start), Field_RequestLevelPak,
+  Event_FormatPakName, LayoutRes_Get, Sound_PlaySeIndex, Script_UpdateSub and the script ops 05/0C/0D/0E/1B/
+  1C/Vars/Money. Recurring idioms:
+  * `{ int r = 1; x->flag = r; return r; }` when the target sets v0 = 1 and stores v0 (MsgDialog_Start,
+    SaveDialog_Start, Field_RequestLevelPak); `on = 1` placed where the target first materialises the 1 in
+    an s-register (Poem_LoadAssets).
+  * `move a0, a1` at entry = a local copy of the parameter used for the tests (`int k = kind;`,
+    Event_FormatPakName); a pointer parameter copied to a second s-register likewise (Install_GetStatus
+    gets to 17 with `Install *p = install;`).
+  * A field reloaded right after it was read or stored = the same field read through another type
+    (anonymous `union { int *pc; char *str; }` in ScriptOp_0E); load several operands into locals before
+    a run of global stores (ScriptOp_0C); `p = s->data = f()` when the store comes before the copy.
+  * Stack frame bigger than the locals: a struct by value (MsgDialog_Start takes a 0x29C-byte Params by
+    value: the caller-side copy explains the unused 0x29C bytes at sp+0), a 4-byte field after an array
+    (func_0895E2E8's Dir is 0x380C), 16-aligned vectors.
+  * Block-local `int j` in a second switch case when the target swaps the -1 constant and the result
+    between s-registers (Hunting_LoadAssets2).
+  Open: ScriptOp_10 (63: single-compare bools keep an andi 0xFF), Script_Update (60, s0/s1 swap only),
+  Model_ShowShape (23, s-register rotation), Field_RequestResidentPak (12, a0/a1 swap), Sound_LoadBank
+  (18), Hunting_LoadAssets (22, temp registers; needs `float *pp = position` to keep the dead stores),
+  func_088DC7EC/func_088DC8BC/FieldObj_Toggle*Door (register numbering in list walks).
 
