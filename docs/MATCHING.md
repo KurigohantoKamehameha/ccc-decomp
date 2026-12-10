@@ -24,10 +24,13 @@ CCC_SNCENV at yours. Remaining functions: `python3 tools/progress.py` and the `n
 - Show asm of a function:           python3 tools/show.py NAME   (or read asm/0.s from `glabel NAME`)
 - Facts for a draft:                python3 tools/pipeline/asmfacts.py NAME   (real signature with float
   params, every call's argument registers, prototypes, field types per base pointer, globals used as struct
-  bases, jump-table case order, C++ hints: new/ctor, local objects with destructors, virtual calls, temps)
+  bases, jump-table case order, C++ hints: new/ctor, local objects with destructors, virtual calls, temps,
+  argument registers still unchanged from entry at a call (`[a0 still holds p0]`: the callee probably takes
+  it), stack locals with their sizes and 16-byte alignment, from which local struct sizes follow)
 - Near-miss variants:               BT_ID=7 BT_ACC=DIR python3 tools/pipeline/variants.py FILE --climb 5 [--loose]
   (readable edits: statement order, operand order, comparison forms, truth tests, braces, ++ forms, ternary,
-  field/local signedness, a load moved into a local; hill-climbs from the best; C and C++; ~1 s per function)
+  field/local signedness, a load moved into a local; hill-climbs from the best; C and C++; ~1 s per function;
+  text before the first section is shared, C and CPP sections of one function climb separately)
 - Fix many drafts at once:           python3 tools/pipeline/draftfix.py drafts.json out_cands.py (m2c pointer
   offsets, dropped trailing call arguments, wrong load types; then score with tools/gccmatch.py)
 - Clean a matching draft:            python3 tools/pipeline/draftclean.py IN.c NAME (struct fields from
@@ -35,7 +38,11 @@ CCC_SNCENV at yours. Remaining functions: `python3 tools/progress.py` and the `n
 - Check a Ghidra draft first:        python3 tools/pipeline/asmfacts.py --check drafts.json NAME...
   (lists dropped call arguments, wrong signatures and wrong field types before the first compile)
 - Batch test sources:               BT_ID=<id> BT_ACC=<folder> python3 tools/bt.py FILE
-- Side-by-side diff for one source: tools/sdiff_snc.sh FUNC FILE [flags]
+  (best source per function: /tmp/bt_best<id>.json, merged over C/CPP/XC; BT_KEEP=FILE also keeps the best
+  of every run in FILE, for scoring many drafts in the background. CPP sections with a template get
+  extern "C" on their top-level functions instead of a wrapping block)
+- Side-by-side diff for one source: tools/sdiff_snc.sh FUNC FILE [C|CPP|XC] [--all]   (FILE: .c/.cpp or a
+  bt file, first alternative of each <<<>>>; * marks differing lines, 3 lines of context)
 
 Batch file format (several functions per file; text before the first //== is shared by all):
 

@@ -3,7 +3,8 @@
 
 usage: BT_ID=7 BT_ACC=DIR python3 tools/pipeline/variants.py FILE [--climb N] [--loose] [--max 250]
 
-FILE is a bt batch file (`//== NAME [CPP|XC]` sections, no <<<>>> markers). For every section the tool
+FILE is a bt batch file (`//== NAME [CPP|XC]` sections, no <<<>>> markers; text before the first section
+is shared by all sections, as in bt.py; C and C++ sections of one function climb separately). For every section the tool
 makes small source edits that keep the code natural (statement order, operand order, comparison forms,
 explicit truth tests, braces, a memory load moved into a local `k`, ++/+= forms, ternary vs if/else, signedness of struct fields and locals),
 tests them all in one bt run, and with --climb repeats from the best variant until nothing improves or the
@@ -292,24 +293,42 @@ def run_bt(sections, env):
     parts = []
     for name, flags, base, vs in sections:
         alts = [base] + vs
-        parts.append('//== %s%s\n<<<%s>>>\n' % (name, (' ' + flags) if flags else '', '|||'.join(alts)))
+        parts.append('//== %s%s\n<<<%s>>>\n' % (name[0], (' ' + flags) if flags else '', '|||'.join(alts)))
     path = os.path.join(env['WORKDIR'], 'variants_batch.c')
-    open(path, 'w').write(''.join(parts))
+    open(path, 'w').write(env.get('VARIANTS_PRE', '') + ''.join(parts))
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'bt.py'), path], cwd=ROOT, env=env,
                        capture_output=True, text=True)
-    ok = set(re.findall(r'^\s+OK (\w+)\.', r.stdout, re.M))
-    best = {}
-    bp = '/tmp/bt_best%s.json' % env.get('BT_ID', '0')
-    if os.path.exists(bp):
-        for k, v in json.load(open(bp)).items():
-            best[k] = (v[0], v[1])
-    scores = {m.group(1): int(m.group(2)) for m in re.finditer(r'MISS (\w+): v\d+ (\d+):', r.stdout)}
+    ok, scores, best, fl = set(), {}, {}, 'C'
+    for line in r.stdout.splitlines():
+        m = re.match(r'^(C|CPP|XC) ', line)
+        if m:
+            fl = m.group(1)
+            continue
+        m = re.match(r'^\s+OK (\w+)\.', line)
+        if m:
+            ok.add((m.group(1), fl))
+            continue
+        m = re.match(r'^\s+MISS (\w+): v\d+ (\d+):', line)
+        if m:
+            scores[(m.group(1), fl)] = int(m.group(2))
+    for f in ('C', 'CPP', 'XC'):
+        bp = '/tmp/bt_best%s_%s.json' % (env.get('BT_ID', '0'), f)
+        if os.path.exists(bp):
+            for k, v in json.load(open(bp)).items():
+                best[(k, f)] = (v[0], v[1])
     return ok, scores, best, r.stdout
 
 
-def strip_wrap(src):
+def strip_wrap(src, pre=''):
     if src.startswith('extern "C" {\n') and src.rstrip().endswith('}'):
-        return src[len('extern "C" {\n'):src.rstrip().rfind('}')].rstrip('\n') + '\n'
+        src = src[len('extern "C" {\n'):src.rstrip().rfind('}')].rstrip('\n') + '\n'
+    if pre:
+        if src.startswith(pre):
+            return src[len(pre):]
+        p2 = re.sub(r'\b(D_[0-9A-F]{8})\[\]', r'\1[1]', pre)
+        if src.startswith(p2):
+            return src[len(p2):]
+        return ''
     return src
 
 
@@ -323,13 +342,16 @@ def main():
     loose = '--loose' in args
     text = open(path).read()
     secs = re.split(r'^//== (\S+)(?: (.*))?$', text, flags=re.M)
+    pre = secs[0]
     cur = {}
     order = []
     for i in range(1, len(secs), 3):
         name, flags, body = secs[i], (secs[i + 1] or '').strip(), secs[i + 2]
-        cur[name] = [flags, body.strip('\n') + '\n', None]
-        order.append(name)
+        key = (name, flags or 'C')
+        cur[key] = [flags, body.strip('\n') + '\n', None]
+        order.append(key)
     env = dict(os.environ)
+    env['VARIANTS_PRE'] = pre
     env.setdefault('BT_ID', '7')
     env['WORKDIR'] = os.environ.get('VARIANTS_WORK', '/tmp/variants%s' % env['BT_ID'])
     os.makedirs(env['WORKDIR'], exist_ok=True)
@@ -343,32 +365,33 @@ def main():
             flags, base, _ = cur[n]
             vs = variants(base, loose)[:cap - 1]
             sections.append((n, flags, base, vs))
+        label = {n: n[0] + (' ' + n[1] if n[1] != 'C' else '') for n in todo}
         ok, scores, best, outp = run_bt(sections, env)
         improved = False
         for n, flags, base, vs in sections:
             if n in ok:
-                print('round %d: %s MATCHES' % (rnd + 1, n))
+                print('round %d: %s MATCHES' % (rnd + 1, label[n]))
                 done.add(n)
                 continue
             sc = scores.get(n)
             prev = cur[n][2]
             if sc is None:
-                print('round %d: %s no result' % (rnd + 1, n))
+                print('round %d: %s no result' % (rnd + 1, label[n]))
                 done.add(n)
                 continue
             if prev is None or sc < prev:
                 if n in best and best[n][0] == sc:
-                    newsrc = strip_wrap(best[n][1])
+                    newsrc = strip_wrap(best[n][1], pre)
                     cur[n][1] = newsrc if newsrc.strip() else cur[n][1]
                 cur[n][2] = sc
                 improved = improved or prev is not None
-                print('round %d: %s %d off (%d variants)' % (rnd + 1, n, sc, len(vs)))
+                print('round %d: %s %d off (%d variants)' % (rnd + 1, label[n], sc, len(vs)))
             else:
-                print('round %d: %s stays %d off' % (rnd + 1, n, prev))
+                print('round %d: %s stays %d off' % (rnd + 1, label[n], prev))
                 done.add(n)
         if not improved and rnd > 0:
             break
-    out = ''.join('//== %s%s\n%s' % (n, (' ' + cur[n][0]) if cur[n][0] else '', cur[n][1]) for n in order)
+    out = pre + ''.join('//== %s%s\n%s' % (n[0], (' ' + cur[n][0]) if cur[n][0] else '', cur[n][1]) for n in order)
     open(path + '.best.c', 'w').write(out)
     print('best sources -> %s.best.c' % path)
 
