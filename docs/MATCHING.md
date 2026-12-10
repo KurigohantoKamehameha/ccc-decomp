@@ -134,6 +134,10 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   did every unnamed form). Found by the permuter (`new_var`/`new_var2`); try renaming before reworking.
   Confirmed on func_088EE8A8 (`add.s f22, f20, f22` wanted the step first: `da`/`theta` match, `step`/`a`
   do not): the operand whose variable name sorts first comes first.
+- Very large functions: SNC stops inlining past a per-function budget (inline helpers and copy constructors
+  then become real calls); use statement macros and explicit field copies there. Saved registers are
+  handed out by priority (uses, weighted by loops): an extra or missing use of a long-lived value (e.g. a
+  reload through a union alias) can shift its register for the whole function (ScriptOp_Chara).
 - Argument-register order of short-lived locals follows declaration order: in Field_RequestResidentPak
   `int k; BgField *bg;` (constant first) put k in a0 and bg in a1; the reverse order swaps them.
 - A 16-byte aligned copy of a vector at sp+0x10 with an unused 16 bytes below it is a C++ by-value
