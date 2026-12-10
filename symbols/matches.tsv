@@ -144,6 +144,7 @@ src/Mem_NewArray.cpp	088E19DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mission_IsDone.cpp	0888D6C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mission_LoadAssets.c	0888D86C	SNC 1.2.7503.0	-O2
 src/Mission_Open.cpp	0888D61C	SNC 1.2.7503.0	-O2 CPP
+src/Mob_FindPart.c	088E5170	SNC 1.2.7503.0	-O2
 src/Money_Add.cpp	08806A64	SNC 1.2.7503.0	-O2 CPP
 src/MoveSelect_LoadAssets.c	088CC63C	SNC 1.2.7503.0	-O2
 src/Movie_DecodeAudio.c	08916FCC	SNC 1.2.7503.0	-O2
@@ -3100,6 +3101,8 @@ src/func_088FCB7C.cpp	088FCB7C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FCBC0.cpp	088FCBC0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FCF98.cpp	088FCF98	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FCFEC.cpp	088FCFEC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_088FCFF4.c	088FCFF4	SNC 1.2.7503.0	-O2
+src/func_088FD0A0.c	088FD0A0	SNC 1.2.7503.0	-O2
 src/func_088FD4DC.cpp	088FD4DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FD518.cpp	088FD518	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FD574.cpp	088FD574	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3585,6 +3588,7 @@ src/func_089456E0.c	089456E0	SNC 1.2.7503.0	-O2
 src/func_0894577C.cpp	0894577C	SNC 1.2.7503.0	-O2 CPP
 src/func_089461DC.cpp	089461DC	SNC 1.2.7503.0	-O2 CPP
 src/func_0894660C.cpp	0894660C	SNC 1.2.7503.0	-O2 CPP
+src/func_089466C8.c	089466C8	SNC 1.2.7503.0	-O2
 src/func_089469D4.cpp	089469D4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089469F0.cpp	089469F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08946C30.cpp	08946C30	SNC 1.2.7503.0	-O2 -Xc=cp
