@@ -1,0 +1,61 @@
+struct Pair { int a; int b; };
+struct Ent { int a; int b; int c; };
+struct O { char p0[0x50]; char f50[0x60]; char fB0[0x60]; char f110[0x34]; int f144; void *f148; void *f14C; char p150[8]; int f158; int f15C; char p160[8]; unsigned char f168; unsigned char f169; };
+extern void *g_Sound;
+extern void *D_08A29A48;
+extern int D_08A29338;
+extern char D_089BD4CC[1], D_089BD4E8[1], D_089BD504[1], D_089BD524[1], D_089BD554[1];
+extern struct Pair D_089BD54C[1];
+extern struct Ent D_089BD460[9];
+void func_088BAA6C(void *); void Sound_LoadBank(void *, int); void *File_Load(char *, int, void *, int, void *, int); void func_089565E8(void *, int, int); int func_089564A4(void); void func_0895644C(void);
+char *func_088D4CD8(struct O *); char *func_088D4D60(struct O *); char *func_088D4DE8(struct O *); int func_088D4E70(struct O *);
+int LayoutRes_Load(char *, int, int); int func_088E5674(char *, int); int TexBank_Load(char *, int, int);
+void func_088B67B0(void *, int, int, int, int, int); void func_088B81F8(void *, int); void func_088B6F70(void *, int, int); void Layout_SetFlags(void *, int); void Layout_ShowPartNamed(void *, char *, int);
+void List_PushBack(void *, void *); void func_0890F160(void *, int);
+void Poem_LoadAssets(struct O *o)
+{
+    char *lay;
+    char *anm;
+    char *tex;
+    int texid;
+    unsigned int i;
+    int k;
+    int on;
+    func_088BAA6C(o->f110);
+    Sound_LoadBank(g_Sound, 0xB);
+    o->f148 = File_Load(D_089BD4CC, 0, 0, -1, 0, 0);
+    on = 1;
+    func_089565E8(o->f148, 1, 0);
+    o->f14C = File_Load(D_089BD4E8, 0, 0, -1, 0, 0);
+    func_089565E8(o->f14C, 1, 0);
+    if (!func_089564A4()) {
+        func_0895644C();
+        o->f169 = on;
+    }
+    lay = func_088D4CD8(o);
+    anm = func_088D4D60(o);
+    tex = func_088D4DE8(o);
+    texid = func_088D4E70(o);
+    if (!LayoutRes_Load(D_089BD504, 0x40E, 1) || !LayoutRes_Load(lay, 0x40F, 1) || !func_088E5674(D_089BD524, 0x418) ||
+        !func_088E5674(anm, 0x419) || !TexBank_Load(tex, texid, 0))
+        return;
+    func_088B67B0(o->f50, 0x40E, 0x418, texid, 1, 1);
+    func_088B81F8(o->f50, 1);
+    for (i = 0; i < 1; i++)
+        func_088B6F70(o->f50, D_089BD54C[i].a, D_089BD54C[i].b);
+    Layout_SetFlags(o->f50, D_08A29338);
+    func_088B67B0(o->fB0, 0x40F, 0x419, texid, 1, 1);
+    func_088B81F8(o->fB0, 1);
+    Layout_SetFlags(o->fB0, D_08A29338);
+    Layout_ShowPartNamed(o->fB0, D_089BD554, 0);
+    k = o->f144;
+    if (k >= 0 && (unsigned int)k < 9) {
+        o->f15C = D_089BD460[k].b;
+    } else {
+        o->f15C = 0;
+        o->f158 = 0;
+        o->f168 = on;
+    }
+    List_PushBack(D_08A29A48, o);
+    func_0890F160(o, 7);
+}

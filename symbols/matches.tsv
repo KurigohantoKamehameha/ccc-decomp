@@ -173,6 +173,7 @@ src/ParamTables_Free.c	08823BC0	SNC 1.2.7503.0	-O2
 src/ParamTables_Load.c	088239D0	SNC 1.2.7503.0	-O2
 src/PlayTime_Tick.cpp	088069B0	SNC 1.2.7503.0	-O2 CPP
 src/Poem_IsDone.cpp	088D526C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Poem_LoadAssets.c	088D47B8	SNC 1.2.7503.0	-O2
 src/Poem_LoadAssets2.c	088D54C0	SNC 1.2.7503.0	-O2
 src/Poem_Open.cpp	088D51D4	SNC 1.2.7503.0	-O2 CPP
 src/Progress_IsDone.cpp	08897068	SNC 1.2.7503.0	-O2 -Xc=cp
