@@ -122,6 +122,7 @@ src/Item_CountOwnedInCategory.c	088049CC	SNC 1.2.7503.0	-O2
 src/Item_Find.cpp	08804624	SNC 1.2.7503.0	-O2 CPP
 src/Item_GetByIndex.cpp	088046EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Item_GetInv.cpp	08804844	SNC 1.2.7503.0	-O2 CPP
+src/LayoutRes_Get.c	088E4790	SNC 1.2.7503.0	-O2
 src/LayoutRes_Load.cpp	088E45B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LayoutRes_Unload.cpp	088E46E4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_ClearFlags.cpp	088B87F0	SNC 1.2.7503.0	-O2 -Xc=cp
