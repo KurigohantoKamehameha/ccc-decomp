@@ -1036,4 +1036,16 @@
   a call result used for a compound assignment goes through a local pointer (func_088D8B50).
   Open: func_088DAF9C (s-registers), func_088CCD5C (23, s2/s4), func_088DD514 (72), func_089194FC (42),
   ScriptOp_Compare (120: pc must land in v0), func_08911218 (0x2C-stride channels with fields past 0x2C).
-
+- Evening pass (2026-12-10): collected 35 Codex matches (menu loaders, List<T> insertions, mesh routines);
+  fixed the parallel C++ verify failures (each SNC compile now runs in its own worker folder, so `c0.ti`
+  is no longer shared). Look-alikes at 0.7-0.8 from fromtemplate were all misses (0 of 31). Shared-callee
+  search (unmatched function whose callee set overlaps a matched one by >= 60%) gave func_088D6440,
+  func_088D6548 (pak releases over two 15-entry name tables, first try), func_088E104C (constructor with a
+  doubled store), Field_RequestResidentPak (declaration order), func_088DBCBC (FieldObj flag toggle).
+  Open: func_088DC7EC, func_088DC8BC, func_088DC93C, func_088DC9E8, func_088DCA94, func_088DCBA0
+  (FieldObj list walks: the list pointer and index want the low s-registers, every form gives them the
+  high ones; func_088DCBA0 needs the by-value V, 26 off), func_088DB4C8 (6, temp registers),
+  func_08911090 (16, s2/s3 swap), func_0890D438 (43, holder spills: right slots, wrong store order),
+  func_0893FDE0 (28, holders stored twice, once per call group), func_088EE8A8 (1: `add.s f22, f20, f22`
+  wants step + angle; permuter job in ~/ccc/jobs7), Sound_FreeBank (43, holder of `o + 4*i` with the
+  bank at +0xA4; the target re-materialises -1 after the call).
