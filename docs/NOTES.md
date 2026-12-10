@@ -940,8 +940,8 @@
   scaled pointer offsets (`&g + 0x910` on an int pointer: use a char pointer), stores m2c placed after a
   call, float arguments Ghidra/m2c dropped (func_088F85C0 takes a trailing float), a comparison result that
   is really a fourth argument (func_089124B0).
-- Near misses (register/scheduling only, stop rule): func_089677BC (2), func_088B6190 (2), func_0895AA60 (3),
-  func_088C14F8 (4), func_088E2A00 (8), func_088CFB8C (15, needs func_088DE84C(o->f1AC)), func_0894900C (25).
+- Near misses (register/scheduling only, stop rule): func_088B6190 (2), func_0895AA60 (3). func_089677BC,
+  func_088C14F8, func_088E2A00, func_088CFB8C and func_0894900C are matched (see below).
 - tools/patterns.py (docs/PATTERNS.md): instruction runs shared by many functions. Biggest real helpers: a
   flag-bitset test `Flag_Split(id, &word, &bit); (w[word] & (1 << bit)) != 0` as C++ bool over 7 three-word
   bitsets (14 battle functions, 0x0883xxxx-0x0886xxxx; func_088636B4 is 29 off on s-register order only with
@@ -951,4 +951,9 @@
 - Struct-typed drafts + draftfix + variants + draftclean: func_088C1C90 (state machine with fall-through),
   func_0893A9B0, InfoMatrix_Init, func_0889E860, func_088E4630, func_0894900C. Near misses: func_0888D920
   (needs func_088B67B0(..., 1, 1) but then the 1 is kept in a saved register), func_08804A78, func_08837ED8.
-
+- Clean rewrites of the 0x088C0000+ near misses from the asm (not from the drafts): func_089677BC (int arrays
+  of 4 written in one loop), func_088E2A00 (Rect structs on the stack), func_088CFB8C (func_088DE84C takes no
+  argument), func_088C14F8 (CPP: the pad test is an inline bool helper, which gives `sltiu` + `andi 0xFF`;
+  a deep `+ 0x14A0` must be a struct field or SNC emits a separate addiu). func_0895AA60 stays 3 off: the
+  count lives in t0 and is moved to v0 at the return; declaration order, loop forms, types and C++ do not
+  change it (permuter job). variants.py drops text before the first //== section: put types inside it.
