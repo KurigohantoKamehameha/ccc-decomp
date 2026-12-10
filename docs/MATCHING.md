@@ -125,6 +125,9 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - The same field stored twice in a row (`sw a0, 0x70(s0)` twice) survives when the second name is a
   member of a nested struct in a union with the field (`union { int f70; struct { int id; } k; }`,
   `o->k.id = -1; o->f70 = -1;`, func_088E104C). Two plain members of the union get merged.
+- Several loops in one function that each get their own s-registers in the target (counter in s1 in one
+  loop, s2 in the next) want a separate loop variable per loop (`int i, k, m;`), not one reused `i`
+  (func_088D6278, func_088D6908; one shared `i` gave the right code with permuted s-registers).
 - Argument-register order of short-lived locals follows declaration order: in Field_RequestResidentPak
   `int k; BgField *bg;` (constant first) put k in a0 and bg in a1; the reverse order swaps them.
 - A 16-byte aligned copy of a vector at sp+0x10 with an unused 16 bytes below it is a C++ by-value
