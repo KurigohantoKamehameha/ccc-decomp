@@ -1,0 +1,14 @@
+typedef struct Vtx { char b[0x18]; } Vtx;
+void *func_088FDE48(void *ctx, int a, int b);
+int func_08907024(void *ctx, void *a, int b, Vtx *v);
+void sceGuDrawArray(int prim, void *vtype, int count, void *idx, void *verts);
+int func_089066C0(void *ctx, void *a, int b, int c, Vtx *v, unsigned int n)
+{
+    void *vt = func_088FDE48(ctx, 0, c);
+    unsigned int i;
+    for (i = 0; i + 2 < n; i++, v++) {
+        if (func_08907024(ctx, a, b, v) != 0)
+            sceGuDrawArray(4, vt, 3, 0, v);
+    }
+    return 0;
+}

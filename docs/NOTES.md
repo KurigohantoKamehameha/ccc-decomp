@@ -967,4 +967,9 @@
   { ok = 0; if (i < 4) ok = 1; }`: target copies i to a0 first), func_08947948 (8, scheduling),
   Script_LoadFile (the target loads base twice; only the raw Ghidra int-pointer form gets 4 off),
   func_088FB4B8/func_08912388/func_089153CC (result or argument in an odd register: holder pattern).
+- Same pass: func_0895E5B8 (strstr chain, unsigned char result via an int local), func_089066C0 (triangle
+  loop `for (i = 0; i + 2 < n; i++, v++)` with unsigned n). Near misses: func_08916C00 (6: the result is built
+  in a0 and moved to v0 at the end, like func_0895AA60; best is `if (d < -2k) { r = 4; if (4k < d) r = 2; }
+  else if (4k < d) r = 2; else r = 1;` with early cases as `r = 1` in an if/else chain, not returns).
+  An enum, short or long return type does not move the result out of v0.
 
