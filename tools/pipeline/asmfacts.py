@@ -385,7 +385,7 @@ def jumptables(ins, name):
 
 def cpp_hints(ins, cl):
     h = []
-    for k, (addr, tgt, ia, fa, ur, regs, sure) in enumerate(cl):
+    for k, (addr, tgt, ia, fa, ur, regs, sure, _) in enumerate(cl):
         if tgt == 'Mem_New':
             nxt = cl[k + 1][1] if k + 1 < len(cl) else None
             size = regs.get('a0', '')
