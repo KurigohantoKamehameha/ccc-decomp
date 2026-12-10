@@ -54,6 +54,7 @@ src/Difficulty_GetRates.cpp	08806928	SNC 1.2.7503.0	-O2 CPP
 src/Dns_SetKey.cpp	0890B144	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DungeonHud_Close.cpp	088C0D30	SNC 1.2.7503.0	-O2 CPP
 src/DungeonHud_LoadMinimap.cpp	088C0F10	SNC 1.2.7503.0	-O2 -Xc=cp
+src/DungeonHud_Open.c	088C0BB4	SNC 1.2.7503.0	-O2
 src/DungeonSelect_ReleasePack.cpp	088CA49C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_CountOwned.cpp	08804B88	SNC 1.2.7503.0	-O2 CPP
 src/Equip_Find.cpp	08804688	SNC 1.2.7503.0	-O2 CPP
@@ -185,6 +186,7 @@ src/SaveData_InitExtraParams.c	089154F0	SNC 1.2.7503.0	-O2
 src/SaveData_InitParams.cpp	08915400	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveData_LoadIconFile.c	08915714	SNC 1.2.7503.0	-O2
 src/SaveData_SetSystemParams.cpp	089147CC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/SaveDialog_Finish.c	089151B0	SNC 1.2.7503.0	-O2
 src/SaveDialog_Update.cpp	089153B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveMenu_ReleasePack.cpp	0889B480	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Save_InitNew.cpp	088070E8	SNC 1.2.7503.0	-O2 CPP
@@ -3212,6 +3214,7 @@ src/func_0890D9AC.cpp	0890D9AC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890DA00.cpp	0890DA00	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890DA30.cpp	0890DA30	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890DA58.cpp	0890DA58	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_0890DAC8.c	0890DAC8	SNC 1.2.7503.0	-O2
 src/func_0890DB94.cpp	0890DB94	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E0F0.cpp	0890E0F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E15C.cpp	0890E15C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3899,6 +3902,7 @@ src/func_0895A634.c	0895A634	SNC 1.2.7503.0	-O2
 src/func_0895A68C.cpp	0895A68C	SNC 1.2.7503.0	-O2 CPP
 src/func_0895A740.cpp	0895A740	SNC 1.2.7503.0	-O2 CPP
 src/func_0895A7D0.cpp	0895A7D0	SNC 1.2.7503.0	-O2 CPP
+src/func_0895A86C.cpp	0895A86C	SNC 1.2.7503.0	-O2 CPP
 src/func_0895A920.cpp	0895A920	SNC 1.2.7503.0	-O2 CPP
 src/func_0895A9D4.cpp	0895A9D4	SNC 1.2.7503.0	-O2 CPP
 src/func_0895AAA4.c	0895AAA4	SNC 1.2.7503.0	-O2
