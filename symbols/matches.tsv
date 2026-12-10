@@ -156,6 +156,7 @@ src/Movie_ReadPad.c	0891623C	SNC 1.2.7503.0	-O2
 src/Movie_RingFree.cpp	089180B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Movie_StopVideo.c	08917198	SNC 1.2.7503.0	-O2
 src/MsgDialog_Finish.c	08914DF0	SNC 1.2.7503.0	-O2
+src/MsgDialog_Start.c	08914E78	SNC 1.2.7503.0	-O2
 src/MsgDialog_Update.cpp	08914F28	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MyRoom_LoadAssets.c	088CD9BC	SNC 1.2.7503.0	-O2
 src/MyRoom_LoadAssets2.c	088CDB90	SNC 1.2.7503.0	-O2
@@ -195,6 +196,7 @@ src/SaveData_InitParams.cpp	08915400	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveData_LoadIconFile.c	08915714	SNC 1.2.7503.0	-O2
 src/SaveData_SetSystemParams.cpp	089147CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveDialog_Finish.c	089151B0	SNC 1.2.7503.0	-O2
+src/SaveDialog_Start.c	08915264	SNC 1.2.7503.0	-O2
 src/SaveDialog_Update.cpp	089153B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveMenu_ReleasePack.cpp	0889B480	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Save_InitNew.cpp	088070E8	SNC 1.2.7503.0	-O2 CPP
@@ -239,6 +241,7 @@ src/SkillData_Get22.cpp	08824CDC	SNC 1.2.7503.0	-O2 CPP
 src/SkillData_Get24.cpp	08824D38	SNC 1.2.7503.0	-O2 CPP
 src/SkillData_Get26.cpp	08824D94	SNC 1.2.7503.0	-O2 CPP
 src/SkillData_Get28.cpp	08824DF0	SNC 1.2.7503.0	-O2 CPP
+src/Sound_PlaySeIndex.c	08911E64	SNC 1.2.7503.0	-O2
 src/StaffRoll_IsDone.cpp	088AF730	SNC 1.2.7503.0	-O2 -Xc=cp
 src/StaffRoll_Open.cpp	088AF6A8	SNC 1.2.7503.0	-O2 CPP
 src/StatusMenu_ReleasePack.cpp	088B0B90	SNC 1.2.7503.0	-O2 -Xc=cp
