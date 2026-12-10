@@ -1,0 +1,5 @@
+struct E { void *a; void *b; void *c; char p[0x90 - 12]; unsigned short f90lo : 14; unsigned short hide : 1; unsigned short off : 1; char q[0x170 - 0x92]; };
+struct O { struct E *e; int n; };
+void func_0895499C(struct E *);
+
+void func_08955C10(struct O *o){ int i; if (!o->e) return; for (i = 0; i < o->n; i++) { struct E *e = &o->e[i]; int ok = e ? (e->a && e->b && e->c) : 0; if (ok && e->off == 1) func_0895499C(e); } }
