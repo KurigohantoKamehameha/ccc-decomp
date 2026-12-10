@@ -985,4 +985,16 @@
   after the calls were the missing pieces. Near misses from the same batch: func_0894D620 (9, holder
   R<Pool> on a global, a2/a3 swapped), func_0895FA50 (19), func_0895AB08 (18, nth match of the
   func_0895AA60 slot table), func_0893A660 (25, returns the free slot index; Ghidra drops the return).
+- Look-alike templates (similar.py + fromtemplate.py --relayout, then sdiff) are the best source today: 21
+  matches in my range from SIMILAR.md at >= 0.8. fromtemplate mangles constants sometimes (NULL -> 256,
+  +0x1F -> -0x20, o(0) -> o(1), a dropped `| 0x10`): read the sdiff, not the score. Patterns found:
+  search loops over item tables load the base pointer before the count test and start from it
+  (`Item *items = l->items; int i = 0; if (i < l->count) { Item *p = items; do { ... ++i; ++p; } while
+  (i < l->count); }`: func_088FCFF4, func_088FD0A0); a bitfield compared as a value must be read into an
+  int inside the guarded block (`if (ok) { int h = e->hide; if (h == 0) ... }`, func_08955A8C/B48); ori
+  zero arguments come from an `int z = 0` local passed twice (Install_OpenSavedDns).
+- Open idiom (3 functions: func_0891052C, func_088C8204, func_088C829C): a clamp to [0, hi] where `x < 0`
+  is computed with slti/bnez (not bltz) and hi is held in a register (`ori a1, 7; slt a1, a1, x; bnel`).
+  func_088C8204/829C also put their 9-int table at sp+0xC in a 0x30 frame (ours at sp+0). Plain locals,
+  inline Clamp() helpers and macros all miss.
 
