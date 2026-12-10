@@ -202,6 +202,8 @@ src/SaveDialog_Start.c	08915264	SNC 1.2.7503.0	-O2
 src/SaveDialog_Update.cpp	089153B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveMenu_ReleasePack.cpp	0889B480	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Save_InitNew.cpp	088070E8	SNC 1.2.7503.0	-O2 CPP
+src/ScriptOp_05.c	0891A31C	SNC 1.2.7503.0	-O2
+src/ScriptOp_0D.c	089216B8	SNC 1.2.7503.0	-O2
 src/ScriptOp_12.cpp	0892104C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScriptOp_31.cpp	08925434	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_33.cpp	0892548C	SNC 1.2.7503.0	-O2 CPP
