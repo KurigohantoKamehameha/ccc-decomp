@@ -1,0 +1,7 @@
+struct X { int a; void *f4; char p[0x14]; int *f1C; };
+struct O { char p[0x48]; struct X *f48; };
+extern char D_089BC3F0[1], D_089BC410[1], D_089BC430[1], D_089BC450[1], D_089BC45C[1];
+extern void *g_Sound;
+int TexBank_Load(char *, int, int); void *LayoutRes_Load(char *, int, int); void *func_088E5674(char *, int); void *LayoutRes_Get(int, int); void func_088E4E24(void *, float *); void func_088E4AE0(void *, int); void func_088E4C00(void *, int); struct X *func_088E5858(int, void *, int, int, void *); int Mob_FindPart(void *, char *); void func_088E4ED8(void *, int, int, int);
+void Sound_LoadBank(void *, int); int func_08805944(void); int func_088C829C(struct O *, int); void func_088C831C(struct O *, int); int func_088C8204(struct O *, int);
+void Beginning_LoadAssets(struct O *o){ float v[4]; int k; v[0] = 240.0f; v[1] = 136.0f; v[2] = 0.0f; TexBank_Load(D_089BC3F0, 0x10B, 0); LayoutRes_Load(D_089BC410, 0x45, 1); func_088E5674(D_089BC430, 0x1D); func_088E4E24(LayoutRes_Get(0x45, 1), v); func_088E4AE0(LayoutRes_Get(0x45, 1), 0x10B); func_088E4C00(LayoutRes_Get(0x45, 1), 0xB); Sound_LoadBank(g_Sound, 0x91); Sound_LoadBank(g_Sound, 0xA9); o->f48 = func_088E5858(1, LayoutRes_Get(0x45, 1), -1, 0, 0); *o->f48->f1C = 0x1D; func_088C831C(o, func_088C829C(o, func_08805944() - 1)); k = Mob_FindPart(o->f48->f4, D_089BC450); if (k != -1) func_088E4ED8(o->f48->f4, k, 0, func_088C8204(o, func_08805944() - 1)); k = Mob_FindPart(o->f48->f4, D_089BC45C); if (k != -1) func_088E4ED8(o->f48->f4, k, 0, func_088C8204(o, func_08805944())); }

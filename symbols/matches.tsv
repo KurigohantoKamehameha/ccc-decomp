@@ -21,6 +21,7 @@ src/BattleUnit_HpPercent.cpp	088555D8	SNC 1.2.7503.0	-O2 CPP
 src/Battle_Enter.cpp	0884C950	SNC 1.2.7503.0	-O2 CPP
 src/Battle_Exit.cpp	0884E774	SNC 1.2.7503.0	-O2 CPP
 src/Battle_Get.cpp	0884C7F8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Beginning_LoadAssets.c	088C7F68	SNC 1.2.7503.0	-O2
 src/Beginning_ReleasePack.cpp	088C814C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Beginning_RequestPack.cpp	088C7F24	SNC 1.2.7503.0	-O2 CPP
 src/BgField_Get.cpp	0895DFB8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2614,6 +2615,7 @@ src/func_088CA810.c	088CA810	SNC 1.2.7503.0	-O2
 src/func_088CA878.cpp	088CA878	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088CA8D0.c	088CA8D0	SNC 1.2.7503.0	-O2
 src/func_088CAA14.cpp	088CAA14	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_088CB6D4.c	088CB6D4	SNC 1.2.7503.0	-O2
 src/func_088CB790.cpp	088CB790	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088CB7E8.cpp	088CB7E8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088CB838.c	088CB838	SNC 1.2.7503.0	-O2
