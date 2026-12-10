@@ -85,6 +85,7 @@ src/Field_LoadLists.cpp	0895CB74	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_LoadParamList.cpp	08966020	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_ReleaseMapPak.c	0895E03C	SNC 1.2.7503.0	-O2
 src/Field_ReleaseResidentPak.c	08966278	SNC 1.2.7503.0	-O2
+src/Field_RequestLevelPak.c	08959190	SNC 1.2.7503.0	-O2
 src/Field_RequestMapPak.cpp	0895DFC4	SNC 1.2.7503.0	-O2 CPP
 src/Flag_SetFloorObject.cpp	08806140	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Flag_SetObject.cpp	08805F28	SNC 1.2.7503.0	-O2 -Xc=cp
