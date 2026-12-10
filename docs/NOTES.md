@@ -979,4 +979,10 @@
   (holder pattern: the pointer is stored to the stack slot again after the first call; one holder, two
   holders and an iterator struct do not reproduce it). bt.py does not wrap a section in extern "C" when it
   contains `template`: declare the function and its callees extern "C" yourself.
+- func_08916D8C (CPP holder pattern): `void *buf = s->buf; if (buf) { R<Sync> h(s); func_08918B5C(buf);
+  Heap_Free(Heap_Get(3), h.p->buf); s = h.p; s->buf = 0; } sceKernelDeleteEventFlag(s->flag); return r;`
+  with `int r = 0` (the original keeps the 0 in s0 across the calls). Load-once locals plus `s = h.p`
+  after the calls were the missing pieces. Near misses from the same batch: func_0894D620 (9, holder
+  R<Pool> on a global, a2/a3 swapped), func_0895FA50 (19), func_0895AB08 (18, nth match of the
+  func_0895AA60 slot table), func_0893A660 (25, returns the free slot index; Ghidra drops the return).
 
