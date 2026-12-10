@@ -185,10 +185,15 @@ def frame(ins):
     return size, saved
 
 
-def calls(ins):
+CALLER_SAVED = set(INT_ARGS) | set(FLT_ARGS) | {'v0', 'v1', 'at', 'ra', 'hi', 'lo'} | {'t%d' % n for n in range(10)} | {
+    'f%d' % n for n in range(20)}
+
+
+def calls(ins, params=()):
     out = []
     setr = OrderedDict()
     block = set()
+    dirty = set()
     skip = -1
     for k, i in enumerate(ins):
         if i['label'] is not None:
@@ -224,17 +229,68 @@ def calls(ins):
                     break
                 if 'v0' in w or j['op'] in ('jal', 'jalr'):
                     break
-            out.append((i['addr'], target, ia, fa, uses_ret, {x: regs[x] for x in ia + fa}, sure))
+            if d:
+                dirty |= set(regs_rw(d)[1])
+            kept = []
+            for group in (INT_ARGS, FLT_ARGS):
+                for x in group:
+                    if x in params and x not in dirty and x not in regs:
+                        kept.append(x)
+                    else:
+                        break
+            out.append((i['addr'], target, ia, fa, uses_ret, {x: regs[x] for x in ia + fa}, sure, kept))
+            dirty |= CALLER_SAVED
             setr = OrderedDict()
             block = set()
             skip = k + 1
             continue
         _, w = regs_rw(i)
+        dirty |= set(w)
         for x in w:
             if x in INT_ARGS or x in FLT_ARGS:
                 setr[x] = i['text']
                 block.add(x)
     return out
+
+
+def stack_layout(ins, size, saved):
+    soff = {mem(i['args'][1])[0] for i in ins[:40] if i['op'] in ('sw', 'swc1') and i['args'][1].endswith('(sp)')
+            and i['args'][0] in saved}
+    top = min(soff) if soff else size
+    slots = {}
+    for i in ins:
+        op, a = i['op'], i['args']
+        if op == 'addiu' and len(a) == 3 and a[1] == 'sp' and a[0] != 'sp':
+            try:
+                slots.setdefault(int(a[2], 0), set()).add('&')
+            except ValueError:
+                pass
+        elif op in ('or', 'addu', 'move') and len(a) == 3 and a[1] == 'sp' and a[2] == 'zero':
+            slots.setdefault(0, set()).add('&')
+        elif (op in LOADS or op in STORES) and len(a) > 1 and a[1].endswith('(sp)'):
+            mm = mem(a[1])
+            if mm and mm[0] not in soff and mm[0] < top:
+                slots.setdefault(mm[0], set()).add(LOADS.get(op) or STORES.get(op))
+    offs = sorted(o for o in slots if o < top)
+    merged = []
+    for o in offs:
+        if (merged and '&' not in slots[o] and '&' not in slots[merged[-1][0]] and slots[o] == slots[merged[-1][0]]
+                and o == merged[-1][1] + 4):
+            merged[-1][1] = o
+            merged[-1][2] += 1
+        else:
+            merged.append([o, o, 1])
+    out = []
+    for n, (o, last, cnt) in enumerate(merged):
+        end = merged[n + 1][0] if n + 1 < len(merged) else top
+        if cnt > 1:
+            out.append('0x%X-0x%X %s x%d' % (o, last, '/'.join(sorted(slots[o])), cnt))
+            continue
+        kind = ('address taken' if '&' in slots[o] else '') + (
+            (', ' if '&' in slots[o] and len(slots[o]) > 1 else '') + '/'.join(sorted(x for x in slots[o] if x != '&')))
+        out.append('0x%X %s (%d bytes to 0x%X%s)' % (o, kind, end - o, end,
+                                                  ', 16-aligned' if o % 16 == 0 and o and '&' in slots[o] else ''))
+    return out, top
 
 
 def describe(text):
@@ -397,7 +453,7 @@ def check(name, src):
     else:
         body = src
     seen = set()
-    for addr, tgt, ia, fa, ur, regs, sure in calls(ins):
+    for addr, tgt, ia, fa, ur, regs, sure, _ in calls(ins):
         if tgt.startswith('jalr') or tgt in seen:
             continue
         seen.add(tgt)
@@ -562,12 +618,16 @@ def main():
         if nf:
             print('  floats travel in f12.. independently of a0..: the source order of int and float params '
                   'is free; match the call sites')
-        cl = calls(ins)
+        params = INT_ARGS[:ni] + FLT_ARGS[:nf]
+        cl = calls(ins, params)
         protos = OrderedDict()
         print('calls:')
-        for addr, tgt, ia, fa, ur, regs, sure in cl:
-            print('  %08X %s(%s)%s' % (addr, tgt, ', '.join('%s%s=%s' % (x, '' if x in sure else '?', describe(regs[x])) for x in ia + fa),
-                                     '  -> uses ' + ur if ur else ''))
+        for addr, tgt, ia, fa, ur, regs, sure, kept in cl:
+            pname = {x: ('p%d' % INT_ARGS.index(x)) if x in INT_ARGS else ('f%d' % FLT_ARGS.index(x)) for x in kept}
+            print('  %08X %s(%s)%s%s' % (addr, tgt, ', '.join('%s%s=%s' % (x, '' if x in sure else '?', describe(regs[x])) for x in ia + fa),
+                                       '  -> uses ' + ur if ur else '',
+                                       ('  [%s still hold%s %s from entry: maybe passed on]' % (
+                                           ', '.join(kept), 's' if len(kept) == 1 else '', ', '.join(pname[x] for x in kept))) if kept else ''))
             if not tgt.startswith('jalr'):
                 r = 'float' if ur == 'f0' else ('int' if ur else 'void')
                 n_i = max([INT_ARGS.index(x) + 1 for x in ia if x in sure] or [0])
@@ -580,6 +640,11 @@ def main():
         print('prototypes (from registers set in the call\'s own block; `?` above = set earlier, maybe an argument):')
         for t, (r, n_i, n_f) in protos.items():
             print('  %s %s(%s);' % (r, t, ', '.join(['int'] * n_i + ['float'] * n_f) or 'void'))
+        lay, top = stack_layout(ins, size, saved)
+        if lay:
+            print('stack locals (below the saved registers at 0x%X):' % top)
+            for l in lay:
+                print('  ' + l)
         acc = fields(ins)
         if 'sp' in acc:
             soff = [mem(i['args'][1])[0] for i in ins[:40] if i['op'] in ('sw', 'swc1') and i['args'][1].endswith('(sp)')
