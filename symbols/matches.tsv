@@ -155,6 +155,7 @@ src/Mob_FindPart.c	088E5170	SNC 1.2.7503.0	-O2
 src/Money_Add.cpp	08806A64	SNC 1.2.7503.0	-O2 CPP
 src/MoveSelect_LoadAssets.c	088CC63C	SNC 1.2.7503.0	-O2
 src/Movie_DecodeAudio.c	08916FCC	SNC 1.2.7503.0	-O2
+src/Movie_DecodeVideo.c	0891708C	SNC 1.2.7503.0	-O2
 src/Movie_ReadPad.c	0891623C	SNC 1.2.7503.0	-O2
 src/Movie_RingFree.cpp	089180B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Movie_StopVideo.c	08917198	SNC 1.2.7503.0	-O2
