@@ -209,6 +209,8 @@ src/ScriptOp_12.cpp	0892104C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScriptOp_1B.c	0892E5CC	SNC 1.2.7503.0	-O2
 src/ScriptOp_31.cpp	08925434	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_33.cpp	0892548C	SNC 1.2.7503.0	-O2 CPP
+src/ScriptOp_Money.c	0892563C	SNC 1.2.7503.0	-O2
+src/ScriptOp_Vars.c	0891A1F8	SNC 1.2.7503.0	-O2
 src/Script_Arg.cpp	0893AD98	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Script_Init.c	0893A6CC	SNC 1.2.7503.0	-O2
 src/Script_MemRef.cpp	0893A31C	SNC 1.2.7503.0	-O2 CPP
