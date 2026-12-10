@@ -1,0 +1,20 @@
+struct T { int w0; unsigned int flags; int w[25]; int f6C; int x[7]; };
+void func_0896879C(struct T *); void func_089688B0(struct T *);
+void func_08925288(int a)
+{
+    struct T t, u;
+    func_0896879C(&u);
+    t = u;
+    switch (a) {
+    case 1:
+        t.flags |= 8;
+        break;
+    case 2:
+        t.flags |= 0x2000;
+        break;
+    case 3:
+        t.flags |= 0x48;
+        break;
+    }
+    func_089688B0(&t);
+}
