@@ -1047,5 +1047,7 @@
   high ones; func_088DCBA0 needs the by-value V, 26 off), func_088DB4C8 (6, temp registers),
   func_08911090 (16, s2/s3 swap), func_0890D438 (43, holder spills: right slots, wrong store order),
   func_0893FDE0 (28, holders stored twice, once per call group), func_088EE8A8 (1: `add.s f22, f20, f22`
-  wants step + angle; permuter job in ~/ccc/jobs7), Sound_FreeBank (43, holder of `o + 4*i` with the
+  wants step + angle), Sound_FreeBank (43, holder of `o + 4*i` with the
   bank at +0xA4; the target re-materialises -1 after the call).
+  Permuter (~/ccc/jobs7, 20 min each, run with /usr/bin/python3) found nothing usable for func_088EE8A8,
+  func_088DB4C8 or func_08911090: the better scores all changed behaviour.
