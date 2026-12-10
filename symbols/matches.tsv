@@ -205,8 +205,10 @@ src/Save_InitNew.cpp	088070E8	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_05.c	0891A31C	SNC 1.2.7503.0	-O2
 src/ScriptOp_0C.c	089217B8	SNC 1.2.7503.0	-O2
 src/ScriptOp_0D.c	089216B8	SNC 1.2.7503.0	-O2
+src/ScriptOp_0E.c	08921054	SNC 1.2.7503.0	-O2
 src/ScriptOp_12.cpp	0892104C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScriptOp_1B.c	0892E5CC	SNC 1.2.7503.0	-O2
+src/ScriptOp_1C.c	089254E8	SNC 1.2.7503.0	-O2
 src/ScriptOp_31.cpp	08925434	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_33.cpp	0892548C	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_Money.c	0892563C	SNC 1.2.7503.0	-O2
