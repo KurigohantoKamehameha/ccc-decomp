@@ -1,0 +1,16 @@
+typedef struct Mtx { float m[16]; int pad[4]; } Mtx;
+extern Mtx *D_08AF08F8;
+int func_0894D44C(int a, int n);
+void sceVfpuMemset(void *p, int c, int n);
+void Vfpu_Mat4Identity(Mtx *m);
+Mtx *func_0894D6F0(int a, int n)
+{
+    int i;
+    int size;
+    D_08AF08F8 = (Mtx *)((func_0894D44C(a, n) + 0x1F) & ~0x1F);
+    size = n * sizeof(Mtx);
+    sceVfpuMemset(D_08AF08F8, 0, size);
+    for (i = 0; i < n; i++)
+        Vfpu_Mat4Identity(&D_08AF08F8[i]);
+    return (Mtx *)((char *)D_08AF08F8 + size);
+}
