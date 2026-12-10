@@ -1,0 +1,39 @@
+extern "C" {
+
+typedef struct {
+    char pad[0x30];
+    int flag;
+} Item;
+typedef struct {
+    char pad[0x3630];
+    int list[27];
+    int count;
+} State;
+extern Item *func_0889E5AC(State *, int);
+extern int Flag_Get(int);
+extern int func_088A46A4(int);
+Item *func_0889E4E4(State *state, int id)
+{
+    Item *item = func_0889E5AC(state, id);
+    if (!item) {
+        return 0;
+    }
+    if (Flag_Get(0x71)) {
+        int group = 9;
+        if (id >= 0 && id < state->count) {
+            unsigned int listAddress = (unsigned int)&state->list;
+            unsigned int offset = (unsigned int)id << 2;
+            group = *(int *)(listAddress + offset);
+        }
+        if (func_088A46A4(group)) {
+            return item;
+        }
+    }
+    int flag = item->flag;
+    if (flag < 0 || Flag_Get(flag)) {
+        return item;
+    }
+    return 0;
+}
+
+}
