@@ -957,3 +957,14 @@
   a deep `+ 0x14A0` must be a struct field or SNC emits a separate addiu). func_0895AA60 stays 3 off: the
   count lives in t0 and is moved to v0 at the return; declaration order, loop forms, types and C++ do not
   change it (permuter job). variants.py drops text before the first //== section: put types inside it.
+- Fresh scoring of Ghidra passes 3-5 for the 742 unmatched functions under 1 KB at 0x088C0000+ (C and CPP):
+  best per function within 5: 3, within 10: 7, within 20: 41, within 30: 100. Clean rewrites matched
+  func_088CBED8 (CPP; func_088CBBB0 takes the panel: an a0 left untouched before a call is an argument),
+  func_0893B830 (field-by-field rect copy, then the two floats in locals before the call, so they load
+  before the int arguments), func_0894D6F0 (n * sizeof(Mtx) computed once and reused for the return).
+  Near misses: func_088CE5C8 (7, s7/fp swap; family 4 template: aligned(16) Vec2, color union passed as
+  rgba, `int *sel = &m->sel` hoisted, name local), func_08914454 (7, range check `if (i < 0) ok = 0; else
+  { ok = 0; if (i < 4) ok = 1; }`: target copies i to a0 first), func_08947948 (8, scheduling),
+  Script_LoadFile (the target loads base twice; only the raw Ghidra int-pointer form gets 4 off),
+  func_088FB4B8/func_08912388/func_089153CC (result or argument in an odd register: holder pattern).
+
