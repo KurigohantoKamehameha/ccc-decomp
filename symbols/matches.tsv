@@ -63,6 +63,7 @@ src/Equip_Find.cpp	08804688	SNC 1.2.7503.0	-O2 CPP
 src/Equip_GetByIndex.cpp	08804744	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_ReleasePack.cpp	088755A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_RequestPack.cpp	0887555C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Event_FormatPakName.c	088D7ED4	SNC 1.2.7503.0	-O2
 src/Event_Get.cpp	088D7A90	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_LoadPak.cpp	088D7E48	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_Setup.cpp	088D9BA8	SNC 1.2.7503.0	-O2 -Xc=cp
