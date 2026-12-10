@@ -1020,4 +1020,20 @@
   Model_ShowShape (23, s-register rotation), Field_RequestResidentPak (12, a0/a1 swap), Sound_LoadBank
   (18), Hunting_LoadAssets (22, temp registers; needs `float *pp = position` to keep the dead stores),
   func_088DC7EC/func_088DC8BC/FieldObj_Toggle*Door (register numbering in list walks).
+- Finding work by shared callees (unmatched function whose jal set equals or overlaps a matched one) beats the
+  instruction-shape look-alikes once those are used up: the render command builders (func_088E7A68,
+  func_088E77E0, func_088E8110, func_088E8244, func_088E8388, func_088E848C, func_088E790C, func_088E859C,
+  func_088E86F8: allocate func_088E73C4(size), func_088E7448(cmd, layer, pri), fill, return 1), the screen
+  part placers (func_088CCF70, func_088CBDF8), func_088D8380/func_088D8024 (pak-name builders),
+  func_088FDC44, func_08944B14, func_08946540, func_088F5D04 (file fix-ups with the Hp holder),
+  func_0893B920 + DialogBox_DrawFullScreenArrow (Text_Parse users), func_088D8B50/func_088D8C04,
+  func_088CE4F0, func_088EEB70, func_08925288, func_088E2708.
+  Idioms: `x = a < 0 ? 0 : (a > max ? max : a)` is the clamp when the max is compared with slti (immediate);
+  a clamp-by-pointer inline (`*v = *v < lo ? lo : (*v < hi + 1 ? *v : hi)`) keeps both stores of a field
+  (func_088E7A68); `if (cmd) { ...; return 1; } return 0;` puts the null return at the end; the RHS of
+  `o->f = *(V3 *)(call() + 8)` must be evaluated into a pointer local when the target computes &o->f after
+  the call (func_08946540); `(float)(int)` conversions inline in each expression rather than shared ints;
+  a call result used for a compound assignment goes through a local pointer (func_088D8B50).
+  Open: func_088DAF9C (s-registers), func_088CCD5C (23, s2/s4), func_088DD514 (72), func_089194FC (42),
+  ScriptOp_Compare (120: pc must land in v0), func_08911218 (0x2C-stride channels with fields past 0x2C).
 
