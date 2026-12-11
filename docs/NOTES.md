@@ -1052,7 +1052,7 @@
   Permuter (~/ccc/jobs7, 20 min each, run with /usr/bin/python3) found nothing usable for func_088EE8A8,
   func_088DB4C8 or func_08911090: the better scores all changed behaviour.
 - ScriptOp_Chara (24008 bytes, 185-case switch) is in progress outside the repo in
-  /mnt/d/CCC/claude-wip/chara (README there): all cases written, exact alignment 91.5% (loose 96.8%).
+  /mnt/d/CCC/claude-wip/chara (README there): all cases written, exact alignment 92.2% (loose 96.8%).
   Findings: the name skip must be a statement macro measuring through the `s->str` alias (an inline function
   hits SNC's per-function inline budget and is called out of line; V3 copy constructors likewise, so copies
   are written field by field); case 17's actor is a function-scope `Actor *cur = 0` that cases 124/125/158
