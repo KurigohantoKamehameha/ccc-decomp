@@ -205,6 +205,10 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - The C and C++ front ends lower the same source differently. A table walked as `t[i]` from a base
   loaded before the loop matched only as C++ (func_0895EBD4); the same body as C, or with a pointer
   that is incremented, swaps s1 and s3.
+- C-only near misses are worth one C++ try before anything else: func_088FB4EC was an a2/a3 swap as C and
+  matched as C++ unchanged. A bool field stored as `sltu x, zero, v` in a delay slot comes from a small
+  inline setter taking an int (`void SetVisible(int v) { visible = v; }`), and a flag test inside an
+  inline `bool Active() const` turned a beql into the plain beqz (func_0895FA50).
 - A loop that skips some entries with `next = it + 1; if (...) { it = next; continue; }` gives the
   shared `move s2, s0` on both paths (func_08960388).
 
