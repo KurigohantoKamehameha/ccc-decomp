@@ -1,0 +1,89 @@
+#include "game/layout.h"
+
+typedef struct {
+    int first;
+    int second;
+    unsigned char enabled;
+    unsigned char kind;
+} Selection;
+typedef struct {
+    char pad00[0x10];
+    int step;
+    Selection current;
+} Property;
+typedef struct {
+    char pad00[0xB0];
+    Layout front;
+    Layout overlay;
+    Layout background;
+    char pad1D0[0x12C];
+    Property property;
+    char pad31C[0x608];
+    void *firstObject;
+} Screen;
+
+extern unsigned int D_08A29338;
+extern int D_08A28D20;
+extern int func_088B6C88(Layout *);
+extern void func_088B6BD0(Layout *, int, unsigned char, unsigned char);
+extern void func_089A2B88(Property *, int);
+extern void func_089A2B90(Property *, const Selection *);
+extern int func_088BB204(int);
+extern void func_08897A30(void *);
+extern void func_088988A4(Screen *, int);
+
+void func_088984E4(Screen *screen)
+{
+    struct {
+        Selection selection;
+        Layout *volatile front;
+    } local;
+
+    switch (screen->property.step) {
+    case 0: {
+        if (!func_088B6C88(&screen->background)) {
+            break;
+        }
+        Layout *front = &screen->front;
+        local.front = front;
+        int ready = func_088B6C88(front);
+        front = local.front;
+        if (!ready) {
+            break;
+        }
+        func_088B6BD0(front, 0, 0, 0);
+        func_088B6BD0(&screen->overlay, 10, 0, 0);
+        func_089A2B88(&screen->property, 1);
+        break;
+    }
+    case 1: {
+        if (!func_088BB204(0x223)) {
+            break;
+        }
+        Layout_PlayMotion(&screen->front, 4, 0, 0);
+        D_08A28D20 = 0;
+        func_089A2B88(&screen->property, 2);
+        func_08897A30(screen->firstObject);
+        break;
+    }
+    case 2: {
+        Layout *front = &screen->front;
+        local.front = front;
+        int ready = func_088B6C88(front);
+        front = local.front;
+        if (!ready) {
+            break;
+        }
+        Layout_SetFlags(front, D_08A29338);
+        func_088988A4(screen, 0);
+        local.selection.first = screen->property.current.first;
+        local.selection.second = screen->property.current.second;
+        local.selection.kind = screen->property.current.kind;
+        local.selection.enabled = 1;
+        Property *property = &screen->property;
+        func_089A2B90(property, &local.selection);
+        func_089A2B88(property, 3);
+        break;
+    }
+    }
+}

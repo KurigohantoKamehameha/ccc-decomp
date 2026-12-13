@@ -1,0 +1,73 @@
+#include "game/layout.h"
+
+typedef struct {
+    char pad00[0x10];
+    int step;
+} AssetSequence;
+
+typedef struct StateHandler StateHandler;
+
+typedef struct {
+    char pad00[0x50];
+    Layout layout;
+    AssetSequence sequence;
+    char padC4[4];
+    int mode;
+} Menu;
+
+extern unsigned int D_08A29338;
+extern int func_088B6C88(Layout *);
+extern int func_088B6CEC(Layout *);
+extern void func_089A292C(AssetSequence *, int);
+extern void func_089A28EC(AssetSequence *, const StateHandler *, unsigned char);
+extern const StateHandler D_089B89C8;
+extern int func_088975E0(Menu *);
+extern int func_08897648(Menu *);
+extern void Se_Play(int);
+
+void func_08897244(Menu *menu)
+{
+    switch (menu->sequence.step) {
+    case 0: {
+        Layout *layout = &menu->layout;
+        int motion = func_088975E0(menu);
+        Layout_PlayMotion(layout, motion, 1, 0);
+        Layout_ClearFlags(layout, D_08A29338);
+        func_089A292C(&menu->sequence, 1);
+        break;
+    }
+    case 1: {
+        if (func_088B6C88(&menu->layout)) {
+            func_089A292C(&menu->sequence, 2);
+        }
+        break;
+    }
+    case 2: {
+        int motion = func_08897648(menu);
+        AssetSequence *sequence = &menu->sequence;
+        if (motion >= 0) {
+            Layout_PlayMotion(&menu->layout, motion, 1, 0);
+            func_089A292C(sequence, 3);
+        } else {
+            func_089A292C(sequence, 4);
+        }
+        break;
+    }
+    case 3: {
+        Layout *layout = &menu->layout;
+        if (menu->mode == 3) {
+            int frame = func_088B6CEC(layout);
+            if (frame == 1 || frame == 0x1A) {
+                Se_Play(0x16);
+            }
+        }
+        if (func_088B6C88(layout)) {
+            func_089A292C(&menu->sequence, 4);
+        }
+        break;
+    }
+    case 4:
+        func_089A28EC(&menu->sequence, &D_089B89C8, 0);
+        break;
+    }
+}
