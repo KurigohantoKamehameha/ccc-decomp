@@ -1,0 +1,29 @@
+extern "C" {
+#include "game/pad.h"
+void Se_Play(int);
+unsigned char func_0890E9E8(Pad *, int);
+}
+
+static inline unsigned char Released(Pad *pad, int i) { return pad->btn[i].pressed == 0; }
+
+extern "C" int func_088BAE00(int *cur, int max, int min, unsigned char sound)
+{
+    int r = 0;
+    Pad *pad = &g_Pad;
+    unsigned char down = Released(pad, 3);
+    unsigned char downRepeat = func_0890E9E8(pad, 3);
+    unsigned char up = Released(pad, 5);
+    unsigned char upRepeat = func_0890E9E8(pad, 5);
+    if (down | downRepeat) {
+        int old = *cur;
+        if (++*cur >= max + 1) *cur = down ? min : max;
+        r = 4;
+        if (old != *cur && sound == 1) Se_Play(2);
+    } else if (up | upRepeat) {
+        int old = *cur;
+        if (--*cur < 0) *cur = up ? max : min;
+        r = 3;
+        if (old != *cur && sound == 1) Se_Play(2);
+    }
+    return r;
+}
