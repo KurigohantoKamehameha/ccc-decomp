@@ -1,0 +1,24 @@
+typedef union { unsigned int word; unsigned char rgba[4]; } Color;
+struct Layout { void *handle; };
+struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
+struct Label { char pad[0x1C]; char text[1]; };
+struct Menu { char pad[0x60]; Layout layout; char pad2[0x2BC - 0x64]; Label label; };
+extern "C" const char *D_08A28C64;
+extern "C" float D_08B64FA0;
+extern "C" Color func_088B79C0(Layout *, const char *);
+extern "C" int Layout_FindPart(Layout *, const char *);
+extern "C" void Layout_GetPartPos(Layout *, int, Point *);
+extern "C" void func_088B83FC(Layout *, const Point *, const Point *, const char *, Color, int, unsigned int);
+extern "C" void func_0888F868(Menu *menu)
+{
+    Color color = func_088B79C0(&menu->layout, D_08A28C64);
+    Label *label = &menu->label;
+    const char *text = label->text;
+    if (text) {
+        Point pos(0.0f, 0.0f);
+        Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, D_08A28C64), &pos);
+        pos.y += D_08B64FA0;
+        Point size(18.0f, 18.0f);
+        func_088B83FC(&menu->layout, &pos, &size, text, color, 0, 3);
+    }
+}
