@@ -1,0 +1,45 @@
+typedef struct {
+    int kind;
+    int id;
+    const char *filename;
+    const char *name;
+    unsigned int flags;
+} Asset;
+
+extern const Asset D_089B47F8[36];
+extern const Asset D_089B4BC8[4];
+extern void *memset(void *, int, unsigned int);
+extern int strcmp(const char *, const char *);
+extern char *func_088E4210(const char *, char *);
+extern char *func_088E430C(const char *, char *);
+
+int func_08872A98(const char *path)
+{
+    int result = -1;
+    char name[255];
+
+    memset(name, 0, 255);
+    func_088E4210(path, name);
+    func_088E430C(name, name);
+
+    unsigned int firstIndex = 0;
+    do {
+        const Asset *current = &D_089B47F8[firstIndex];
+        if (strcmp(name, current->name) == 0) {
+            result = current->id;
+            break;
+        }
+        ++firstIndex;
+    } while (firstIndex < 36);
+
+    unsigned int secondIndex = 0;
+    do {
+        const Asset *current = &D_089B4BC8[secondIndex];
+        if (strcmp(name, current->name) == 0) {
+            result = current->id;
+            break;
+        }
+        ++secondIndex;
+    } while (secondIndex < 4);
+    return result;
+}
