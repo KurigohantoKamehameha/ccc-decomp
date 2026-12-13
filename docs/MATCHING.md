@@ -191,6 +191,23 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   argument, a byte offset m2c scaled), then write the clean version in the draft's statement order and with
   its separate counters/temporaries. Rewriting from scratch often drifts far (func_088F0A64: 1 -> 57 -> 0).
 
+## Compiler settings (from the ProDG for PSP compiler manual)
+- `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
+  copyp=2, fcm=1, flow=1, inllev=0, mopt=3, reg=1, sched=2, unroll=0, xopt=2, zone=1. `-O3` only
+  raises mopt to 4 (strength reduction) and fcm to 2. branchless and ivrep stay 0, so ternaries branch
+  and loop counters are not rewritten unless the source does it.
+- `#pragma control mopt=2` (or any other variable) on the line before a function changes it for that
+  function only. Never commit one, but it is a quick test of what the original might have had: mopt=2
+  takes func_089564D0 from 18 to 9 off, because the global's `%hi` is then rebuilt after each call.
+- The `register` keyword is ignored. Saved registers come from priority-based colouring, so a value
+  used more inside the loop takes the lower s-register; changing how often or where a value is used
+  changes the order more than declaration order does.
+- The C and C++ front ends lower the same source differently. A table walked as `t[i]` from a base
+  loaded before the loop matched only as C++ (func_0895EBD4); the same body as C, or with a pointer
+  that is incremented, swaps s1 and s3.
+- A loop that skips some entries with `next = it + 1; if (...) { it = next; continue; }` gives the
+  shared `move s2, s0` on both paths (func_08960388).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
