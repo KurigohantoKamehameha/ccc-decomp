@@ -1,0 +1,13 @@
+#include "game/save.h"
+extern "C" int func_088CF8CC(void *o, int x)
+{
+    unsigned int v = -1;
+    switch (g_Save.fC) {
+    case 0: v = 8; break;
+    case 1: v = 9; break;
+    case 2: v = 0xA; break;
+    case 3: v = 0xB; break;
+    }
+    if (x != v) return 0;
+    return 1;
+}

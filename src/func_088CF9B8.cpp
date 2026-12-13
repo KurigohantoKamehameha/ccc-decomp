@@ -1,0 +1,30 @@
+#include "game/save.h"
+struct Actor;
+extern "C" Actor *func_08820CC8(int);
+extern "C" int func_0880B5A4(Actor *);
+extern "C" int func_0880B5AC(Actor *);
+extern "C" int func_088CF9B8(void *o, int x)
+{
+    Actor *a = func_08820CC8(g_Save.f8);
+    if (!a) return 0;
+    unsigned int v = -1;
+    if (g_Save.f8 == 0) {
+        switch (func_0880B5A4(a)) {
+        case 0: v = 0x1A; break;
+        case 1: v = 0x1B; break;
+        case 2: v = 0x1C; break;
+        case 3: v = 0x1D; break;
+        case 4: v = 0x1E; break;
+        }
+    } else if (g_Save.f8 == 1) {
+        switch (func_0880B5AC(a)) {
+        case 0: v = 0x20; break;
+        case 1: v = 0x21; break;
+        case 2: v = 0x22; break;
+        case 3: v = 0x23; break;
+        case 4: v = 0x24; break;
+        }
+    }
+    if (x != v) return 0;
+    return 1;
+}
