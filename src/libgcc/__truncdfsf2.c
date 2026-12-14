@@ -46,7 +46,7 @@ FLO_union_type;
 extern void __unpack_d (FLO_union_type *, fp_number_type *);
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 
-extern SFtype func_08995334 (DFtype);
+extern SFtype __truncdfsf2 (DFtype);
 extern const fp_number_type __thenan_df;
 
 __inline__
@@ -88,7 +88,7 @@ flip_sign ( fp_number_type * x)
 
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 SFtype
-func_08995334 (DFtype arg_a)
+__truncdfsf2 (DFtype arg_a)
 {
   fp_number_type in;
   USItype sffrac;

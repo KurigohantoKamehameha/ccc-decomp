@@ -114,7 +114,7 @@ union __dmath
   __uint32_t i[2];
   double d;
 };
-extern double func_089892DC (double);
+extern double sqrt (double);
 extern int func_0898BDE0 (double);
 struct exception
 {
@@ -150,7 +150,7 @@ typedef union
   __uint32_t word;
 } ieee_float_shape_type;
 extern int *__errno (void);
- double func_089892DC(double x)
+ double sqrt(double x)
 {
  struct exception exc;
  double z;
@@ -158,7 +158,7 @@ extern int *__errno (void);
  if(D_08A26088 == __fdlibm_ieee || func_0898BDE0(x)) return z;
  if(x<0.0) {
    exc.type = 1;
-   exc.name = "func_089892DC";
+   exc.name = "sqrt";
    exc.err = 0;
    exc.arg1 = exc.arg2 = x;
    if (D_08A26088 == __fdlibm_svid)
