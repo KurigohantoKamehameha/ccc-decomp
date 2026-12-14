@@ -1,0 +1,20 @@
+typedef struct Obj { char pad[0x160]; int key; } Obj;
+typedef struct Slot { int f0; Obj *obj; int f8, fC; } Slot;
+extern Slot D_08B6CB00[0x24];
+Obj *func_0895AB08(int key, int n)
+{
+    int k = 0;
+    Obj *r = 0;
+    int i;
+    for (i = 0; i < 0x24; i++) {
+        Obj *o = D_08B6CB00[i].obj;
+        if (o == 0) continue;
+        if (o->key != key) continue;
+        if (k == n) {
+            r = o;
+            break;
+        }
+        k++;
+    }
+    return r;
+}
