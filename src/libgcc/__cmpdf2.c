@@ -7,10 +7,10 @@ typedef int DItype __attribute__ ((mode (DI)));
 typedef unsigned int UHItype __attribute__ ((mode (HI)));
 typedef unsigned int USItype __attribute__ ((mode (SI)));
 typedef unsigned int UDItype __attribute__ ((mode (DI)));
-        typedef USItype fractype;
-        typedef UHItype halffractype;
-        typedef SFtype FLO_type;
-        typedef SItype intfrac;
+        typedef UDItype fractype;
+        typedef USItype halffractype;
+        typedef DFtype FLO_type;
+        typedef DItype intfrac;
 typedef enum
 {
   CLASS_SNAN,
@@ -38,21 +38,24 @@ typedef union
 {
   FLO_type value;
   fractype value_raw;
+
+  halffractype words[2];
 }
 FLO_union_type;
 
-extern void __unpack_f (FLO_union_type *, fp_number_type *);
-extern DFtype __make_dp (fp_class_type, unsigned int, int, UDItype);
+extern void __unpack_d (FLO_union_type *, fp_number_type *);
+extern int __fpcmp_parts_d (fp_number_type *, fp_number_type *);
 
-extern DFtype func_0899450C (SFtype);
-extern const fp_number_type __thenan_sf;
+extern SItype __cmpdf2 (FLO_type, FLO_type);
+extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
+extern const fp_number_type __thenan_df;
 
 __inline__
 static fp_number_type *
 nan (void)
 {
 
-  return (fp_number_type *) (& __thenan_sf);
+  return (fp_number_type *) (& __thenan_df);
 
 }
 
@@ -84,15 +87,19 @@ flip_sign ( fp_number_type * x)
   x->sign = !x->sign;
 }
 
-DFtype
-func_0899450C (SFtype arg_a)
+SItype
+__cmpdf2 (FLO_type arg_a, FLO_type arg_b)
 {
-  fp_number_type in;
-  FLO_union_type au;
+  fp_number_type a;
+  fp_number_type b;
+  FLO_union_type au, bu;
 
   au.value = arg_a;
-  __unpack_f (&au, &in);
+  bu.value = arg_b;
 
-  return __make_dp (in.class, in.sign, in.normal_exp,
-                    ((UDItype) in.fraction.ll) << (52+8-(23+7)));
+  __unpack_d (&au, &a);
+  __unpack_d (&bu, &b);
+
+  return __fpcmp_parts_d (&a, &b);
 }
+extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
