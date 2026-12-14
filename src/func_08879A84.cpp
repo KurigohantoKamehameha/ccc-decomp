@@ -1,0 +1,110 @@
+extern "C" {
+#include "game/layout.h"
+}
+
+struct GallerySelection {
+    int first;
+    int second;
+    int image;
+    int motion;
+    int option;
+    int index;
+    int voice;
+    unsigned char active;
+    unsigned char variant;
+};
+
+struct Sequence {
+    char pad00[0x10];
+    int phase;
+    GallerySelection selection;
+};
+
+struct StateHandler;
+
+struct Gallery {
+    char pad00[0x50];
+    Layout layout;
+    char padB0[0x50];
+    Sequence sequence;
+};
+
+extern "C" {
+extern const StateHandler D_089B5358;
+extern int func_088B6C88(Layout *);
+extern int func_088B6CEC(Layout *);
+extern void func_088B6BD0(Layout *, int, unsigned char, unsigned char);
+extern void func_08879F28(Gallery *, int);
+extern void func_089A0CE0(Sequence *, const GallerySelection *);
+extern void func_089A0CD8(Sequence *, int);
+extern void func_089A0C98(Sequence *, const StateHandler *, unsigned char);
+}
+
+namespace {
+
+struct TransitionSelection {
+    GallerySelection selection;
+
+    explicit TransitionSelection(const GallerySelection &source)
+    {
+        selection.first = source.first;
+        selection.second = source.second;
+        selection.image = source.image;
+        selection.motion = source.motion;
+        selection.option = source.option;
+        selection.index = source.index;
+        selection.voice = source.voice;
+        selection.variant = source.variant;
+    }
+};
+
+}
+
+extern "C" void func_08879A84(Gallery *gallery)
+{
+    switch (gallery->sequence.phase) {
+    case 0: {
+        GallerySelection selection;
+        selection.first = gallery->sequence.selection.first;
+        selection.second = gallery->sequence.selection.second;
+        selection.image = gallery->sequence.selection.image;
+        selection.motion = gallery->sequence.selection.motion;
+        selection.option = gallery->sequence.selection.option;
+        selection.index = gallery->sequence.selection.index;
+        selection.voice = gallery->sequence.selection.voice;
+        selection.variant = gallery->sequence.selection.variant;
+        selection.active = 0;
+        Sequence *sequence = &gallery->sequence;
+        func_089A0CE0(sequence, &selection);
+        Layout_PlayMotion(&gallery->layout, 5, 1, 0);
+        func_089A0CD8(sequence, 1);
+        break;
+    }
+    case 1: {
+        Layout *layout = &gallery->layout;
+        if (func_088B6CEC(layout) == 4) {
+            GallerySelection selection;
+            selection.image = gallery->sequence.selection.image;
+            selection.motion = gallery->sequence.selection.motion;
+            selection.index = gallery->sequence.selection.index;
+            selection.voice = gallery->sequence.selection.voice;
+            selection.active = gallery->sequence.selection.active;
+            selection.variant = gallery->sequence.selection.variant;
+            selection.first = selection.image;
+            selection.second = selection.motion;
+            selection.option = selection.index;
+            func_08879F28(gallery, selection.index);
+            func_089A0CE0(&gallery->sequence, &selection);
+        }
+        if (func_088B6C88(layout)) {
+            TransitionSelection next(gallery->sequence.selection);
+            next.selection.active = 1;
+            Sequence *sequence = &gallery->sequence;
+            func_089A0CE0(sequence, &next.selection);
+            func_088B6BD0(layout, 1, 1, 0);
+            func_089A0C98(sequence, &D_089B5358, 0);
+        }
+        break;
+    }
+    }
+}
