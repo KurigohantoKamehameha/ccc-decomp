@@ -1,0 +1,27 @@
+#include "game/battle.h"
+
+extern "C" int D_08A28464;
+extern "C" void func_0886CF18(BattleUnit *);
+
+extern "C" int func_08837ABC(Battle *battle)
+{
+    if (D_08A28464 == 0) {
+        int index = 0;
+        int inRange = 1;
+        BattleUnit **slots = battle->units;
+        do {
+            if (index < 0 || !inRange ? 0 : *slots) {
+                func_0886CF18(index < 0 || !inRange ? 0 : *slots);
+            }
+            ++index;
+            ++slots;
+            inRange = index < 4;
+        } while (inRange);
+    }
+
+    if (D_08A28464 >= 30) {
+        return 1;
+    }
+    ++D_08A28464;
+    return 0;
+}
