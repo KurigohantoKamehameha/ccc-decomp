@@ -114,7 +114,7 @@ union __dmath
   __uint32_t i[2];
   double d;
 };
-extern double func_0898911C (double, double);
+extern double fmod (double, double);
 extern int func_0898BDE0 (double);
 struct exception
 {
@@ -150,7 +150,7 @@ typedef union
   __uint32_t word;
 } ieee_float_shape_type;
 extern int *__errno (void);
- double func_0898911C(double x, double y)
+ double fmod(double x, double y)
 {
  double z;
  struct exception exc;
@@ -158,7 +158,7 @@ extern int *__errno (void);
  if(D_08A26088 == __fdlibm_ieee ||func_0898BDE0(y)||func_0898BDE0(x)) return z;
  if(y==0.0) {
             exc.type = 1;
-            exc.name = "func_0898911C";
+            exc.name = "fmod";
      exc.arg1 = x;
      exc.arg2 = y;
      exc.err = 0;

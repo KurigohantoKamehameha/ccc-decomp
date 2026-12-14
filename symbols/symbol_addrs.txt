@@ -890,3 +890,4 @@ _sceSsVoice_getNoteOnCommon = 0x0899E230; // type:func
 _sceGuResetGlobalVariables = 0x08998544; // type:func
 sqrt = 0x089892DC; // type:func
 __truncdfsf2 = 0x08995334; // type:func
+fmod = 0x0898911C; // type:func

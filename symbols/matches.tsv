@@ -5073,6 +5073,7 @@ src/libc/cleanup_glue.cpp	0898C36C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/exit.cpp	0898C750	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/fabs.cpp	089887D0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/fabsf.cpp	08988F5C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/fmod.c	0898911C	SNC 1.2.7503.0	-O2
 src/libc/fprintf.c	0898C4C8	SNC 1.2.7503.0	-O2
 src/libc/func_08988028.cpp	08988028	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_08988230.cpp	08988230	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -5085,7 +5086,6 @@ src/libc/func_08988808.c	08988808	SNC 1.2.7503.0	-O2
 src/libc/func_08988D40.c	08988D40	SNC 1.2.7503.0	-O2
 src/libc/func_08988E4C.c	08988E4C	SNC 1.2.7503.0	-O5
 src/libc/func_08988F74.c	08988F74	SNC 1.2.7503.0	-O5
-src/libc/func_0898911C.c	0898911C	SNC 1.2.7503.0	-O2
 src/libc/func_0898946C.c	0898946C	SNC 1.2.7503.0	-O2
 src/libc/func_089895A4.c	089895A4	SNC 1.2.7503.0	-O2
 src/libc/func_089896DC.c	089896DC	SNC 1.2.7503.0	-O2
