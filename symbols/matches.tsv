@@ -121,6 +121,7 @@ src/InfoMatPop_LoadAssets.c	08885EA0	SNC 1.2.7503.0	-O2
 src/InfoMatrix_Dispose.c	0887C98C	SNC 1.2.7503.0	-O2
 src/InfoMatrix_Init.c	0887C734	SNC 1.2.7503.0	-O2
 src/InfoMatrix_ReleasePack.cpp	0887CDBC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Install_GetStatus.c	08914A6C	SNC 1.2.7503.0	-O2
 src/Install_OpenSavedDns.cpp	0890B880	SNC 1.2.7503.0	-O2 CPP
 src/Install_Start.cpp	08914BE4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ItemMenu_LoadAssets.c	088878D0	SNC 1.2.7503.0	-O2
