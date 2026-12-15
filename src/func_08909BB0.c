@@ -1,0 +1,14 @@
+unsigned short func_08909BB0(unsigned short c)
+{
+    unsigned short r;
+    if (c == 0xF0F0 || c == 0xF0) r = 0;
+    else {
+        float y = (c & 0xF) * 0.299f + ((c >> 4) & 0xF) * 0.587f + ((c >> 8) & 0xF) * 0.114f;
+        unsigned char cr = (int)(y * (240.0f / 255.0f));
+        unsigned char cg = (int)(y * (200.0f / 255.0f));
+        unsigned char cb = (int)(y * (145.0f / 255.0f));
+        int a = (c >> 12) & 0xF;
+        r = ((a >> 4) << 12) | ((cb >> 4) << 8) | ((cg >> 4) << 4) | (cr >> 4);
+    }
+    return r;
+}
