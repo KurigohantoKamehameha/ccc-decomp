@@ -17,6 +17,7 @@ src/AreaRoute_RequestPack.cpp	088BD728	SNC 1.2.7503.0	-O2 CPP
 src/Atrac_AddData.cpp	089109A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Atrac_Close.cpp	08910840	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Atrac_GetStreamInfo.cpp	089108D4	SNC 1.2.7503.0	-O2 CPP
+src/Atrac_Rewind.cpp	08910594	SNC 1.2.7503.0	-O2 CPP
 src/Backlog_Clear.cpp	0895854C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/BattleHud_Init.c	088568B0	SNC 1.2.7503.0	-O2
 src/BattleUnit_Hp.cpp	08855508	SNC 1.2.7503.0	-O2 CPP
