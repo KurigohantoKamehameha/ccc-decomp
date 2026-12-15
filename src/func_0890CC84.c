@@ -1,0 +1,19 @@
+typedef struct N { int pad0; struct N *next; unsigned int flags; int value; int key; char pad[0x58 - 0x14]; int *values; void *names; int count; } N;
+typedef struct G { int pad; N *head; } G;
+extern G D_08B6C3E0;
+int func_088F0138(void *, int);
+int func_0890CC84(int key)
+{
+    N *n;
+    for (n = D_08B6C3E0.head; n != 0; n = n->next) {
+        if (n->flags & 1) {
+            int i;
+            for (i = 0; i < n->count; i++) {
+                if (key == func_088F0138(&n->names, i)) return n->values[i];
+            }
+        } else if (key == n->key) {
+            return n->value;
+        }
+    }
+    return -1;
+}
