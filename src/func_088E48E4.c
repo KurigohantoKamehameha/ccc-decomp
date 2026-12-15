@@ -1,0 +1,26 @@
+typedef struct M { float m[16]; } M;
+typedef struct It { unsigned int flags; char p[0x1A0 - 4]; M mat; } It;
+typedef struct L { char p[0x84]; int n; It *it; } L;
+void *memcpy(void *, const void *, unsigned int);
+void func_0891C1DC(L *, int, It *, int);
+void Vfpu_Mat4Mul(M *, M *, M *);
+void func_088E48E4(L *l, int u, M *m, M *out)
+{
+    int i;
+    for (i = 0; i < l->n; i++) {
+        It *it = &l->it[i];
+        if (it->flags & 1) {
+            func_0891C1DC(l, i, it, 0);
+            if (i == 0) {
+                if (out) memcpy(out, &it->mat, 0x40);
+                if (m) {
+                    M a, b;
+                    memcpy(&b, m, 0x40);
+                    memcpy(&a, &it->mat, 0x40);
+                    Vfpu_Mat4Mul(&a, &b, &a);
+                    memcpy(&it->mat, &a, 0x40);
+                }
+            }
+        }
+    }
+}
