@@ -142,6 +142,13 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   For an `||` test that branches and masks on each path, assign first and cast after:
   `r = 0; if (a == 0 || a == 1) r = 1; r = (unsigned char)r;` (ScriptOp_10; `bool`, inline bool methods and
   `unsigned char` locals all drop the mask).
+- Script ops (ScriptOp_*): each case reads its operands with `Script_Arg(s, s->pc[n])` (the compiler hoists
+  the shared `s->pc[1]` load into the jump-table dispatch), advances with `s->pc += n;` and the function
+  ends `return s->pc;`; stores that may alias force the reload the original has. Row tables at
+  `s->ctx->rows` (rows of 480 bytes) are indexed as real arrays (`rows[i].c[j].f`), not byte
+  offsets. Two stores of one value whose address chains are both computed before either store are a chained
+  assignment `x.b = x.a = v;` (ScriptOp_21). Values read from the bytecode after a name string are floats
+  in place (`((float *)p)[3]`), not ints converted (ScriptOp_0F).
 - Argument-register order of short-lived locals follows declaration order: in Field_RequestResidentPak
   `int k; BgField *bg;` (constant first) put k in a0 and bg in a1; the reverse order swaps them.
 - A 16-byte aligned copy of a vector at sp+0x10 with an unused 16 bytes below it is a C++ by-value

@@ -236,6 +236,7 @@ src/ScriptOp_25.c	0891E19C	SNC 1.2.7503.0	-O2
 src/ScriptOp_31.cpp	08925434	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_33.cpp	0892548C	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_Compare.c	0891BB08	SNC 1.2.7503.0	-O2
+src/ScriptOp_ExtData.c	0891F238	SNC 1.2.7503.0	-O2
 src/ScriptOp_Memory.cpp	0891B558	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_MobCtrl.c	0891F978	SNC 1.2.7503.0	-O2
 src/ScriptOp_Money.c	0892563C	SNC 1.2.7503.0	-O2
