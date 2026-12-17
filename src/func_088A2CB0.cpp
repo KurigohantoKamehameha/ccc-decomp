@@ -1,0 +1,56 @@
+#include "game/asset_selection.h"
+
+extern "C" {
+struct AssetPaths {
+    char first[128];
+    char second[128];
+    unsigned int id;
+    int state;
+};
+
+void func_0890E15C(AssetPaths *);
+void Pak_Release(const char *);
+void func_088A2AB4(void);
+AssetSelection func_088A3E14(void);
+const char *func_088A41B4(AssetSelection *);
+const char *func_088A4258(AssetSelection *);
+int func_088A42FC(AssetSelection *);
+void func_088A3D44(AssetSelection *, int);
+unsigned int strlen(const char *);
+void *memcpy(void *, const void *, unsigned int);
+
+int func_088A2CB0(AssetPaths *paths)
+{
+    if (paths->state == 2) {
+        func_0890E15C(paths);
+        Pak_Release(paths->first);
+    }
+    func_088A2AB4();
+    AssetSelection selection;
+    selection = func_088A3E14();
+    if (!selection.valid) {
+        func_088A3D44(&selection, 2);
+        return 0;
+    }
+    const char *first = func_088A41B4(&selection);
+    const char *second = func_088A4258(&selection);
+    int id = func_088A42FC(&selection);
+    if (!first || !second || id == -1) {
+        func_088A3D44(&selection, 2);
+        return 0;
+    }
+    unsigned int firstLength = strlen(first);
+    unsigned int secondLength = strlen(second);
+    if (firstLength >= 128 || secondLength >= 128) {
+        func_088A3D44(&selection, 2);
+        return 0;
+    }
+    memcpy(paths->first, first, firstLength);
+    memcpy(paths->second, second, secondLength);
+    paths->id = (unsigned int)id << 16;
+    int ready = 1;
+    paths->state = ready;
+    func_088A3D44(&selection, 2);
+    return 1;
+}
+}
