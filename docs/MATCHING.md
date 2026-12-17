@@ -149,6 +149,15 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   offsets. Two stores of one value whose address chains are both computed before either store are a chained
   assignment `x.b = x.a = v;` (ScriptOp_21). Values read from the bytecode after a name string are floats
   in place (`((float *)p)[3]`), not ints converted (ScriptOp_0F).
+- A constant passed to an `unsigned char` (or any) parameter as `ori rX, zero, 0` instead of `move rX, zero`
+  came through a variable: `unsigned char q = 0; f(.., q, ..)` (ScriptOp_Sound); a literal gives `move`.
+- Operand pointers loaded before the `s->pc` store (`lw a0, 0(sp)` above `sw v0, 8(s0)`) mean the values
+  were copied to int locals first: `s->pc = Script_ReadOpOperands2(..); x = *a; y = *b; f(x, y);`.
+- `e = g->arr; e += i; e->f` keeps the array base add (`addiu +4; addu; lw 0x20`), `&g->arr[i]` and
+  `g->arr[i].f` fold the offsets into one.
+- Script ops where `pc` (s1) is both the hoisted `s->pc` and a reloaded value after a call
+  (`if (..) { call; } s->pc = s->pc + 1;`) have no function-wide `int *pc = s->pc;`: read `s->pc` in each
+  case and assign the local only where the original does (ScriptOp_Control).
 - Argument-register order of short-lived locals follows declaration order: in Field_RequestResidentPak
   `int k; BgField *bg;` (constant first) put k in a0 and bg in a1; the reverse order swaps them.
 - A 16-byte aligned copy of a vector at sp+0x10 with an unused 16 bytes below it is a C++ by-value
