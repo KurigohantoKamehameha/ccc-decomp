@@ -1,0 +1,50 @@
+extern "C" {
+
+#include "game/menu_icons.h"
+
+extern const int D_089B69F8[12];
+extern int func_0887BDEC(void *, int, int);
+extern void func_088B952C(MenuIcon *, int);
+
+static inline int ImageIndex(int value, const int &minimum, const unsigned int &maximum)
+{
+    unsigned int index;
+    if (value < minimum) {
+        index = minimum;
+    } else {
+        index = (unsigned int)value > maximum ? maximum : (unsigned int)value;
+    }
+    return index;
+}
+
+void func_0887D210(IconMenu *menu)
+{
+    int *selected = &menu->selection;
+    int selection = *selected;
+    int i;
+    for (i = 0; i < 5; ++i) {
+        func_088B952C(&menu->icons[i], 0x134004B);
+    }
+    if (func_0887BDEC(menu->records, 16, selection)) {
+        int index = ImageIndex(menu->images[0], 0, 11);
+        func_088B952C(&menu->icons[0], D_089B69F8[index]);
+    }
+    if (func_0887BDEC(menu->records, 17, selection)) {
+        int index = ImageIndex(menu->images[1], 0, 11);
+        func_088B952C(&menu->icons[1], D_089B69F8[index]);
+    }
+    if (func_0887BDEC(menu->records, 18, selection)) {
+        int index = ImageIndex(menu->images[2], 0, 11);
+        func_088B952C(&menu->icons[2], D_089B69F8[index]);
+    }
+    if (func_0887BDEC(menu->records, 19, selection)) {
+        int index = ImageIndex(menu->images[3], 0, 11);
+        func_088B952C(&menu->icons[3], D_089B69F8[index]);
+    }
+    if (func_0887BDEC(menu->records, 20, selection)) {
+        int index = ImageIndex(menu->images[4], 0, 11);
+        func_088B952C(&menu->icons[4], D_089B69F8[index]);
+    }
+}
+
+}
