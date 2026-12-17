@@ -1058,3 +1058,10 @@
   are written field by field); case 17's actor is a function-scope `Actor *cur = 0` that cases 124/125/158
   read without setting; saved-register choice is priority-ordered, so a few missing `s->pc` reloads moved the
   script pointer from s4 to s5 across the whole function.
+
+## Script ops round (2026-12-18)
+Matched: ScriptOp_10, Compare, Pak, 25, 22, 23, RenderAnim, Memory, MobCtrl, 0F, 21, ExtData, RenderTask,
+Control. Near misses parked outside the repo (claude-wip/scriptops, README there): Flow, Sound (96.9%),
+Battle (98.3%), Event (99.5% modulo s1/s2) - all register-allocation leftovers, permuter jobs. Next:
+ScriptOp_Save (drafting), then Motion, Field, Params, FieldScene, 1E, Proc, Game, 14, FieldObj, 19,
+then back to ScriptOp_Chara (92.2%, claude-wip/chara).
