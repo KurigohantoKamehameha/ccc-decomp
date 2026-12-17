@@ -1,0 +1,20 @@
+typedef struct V { float x, y; int z, w; } V;
+typedef struct O { char p0[0x10]; int a; int b; int c; char p1c[4]; V d; V e; V f; V g; float s; float t; float u; float v; } O;
+extern O *func_08902EEC(int, int);
+void func_0890311C(int p, int q, int a, int c, V *e, V *f, V *g, float s, float t, float u)
+{
+    O *o = func_08902EEC(p, q);
+    if (o) {
+        o->a = a;
+        o->b = 0;
+        o->c = c;
+        o->e = *e;
+        o->f = *f;
+        o->g = *g;
+        o->d = o->e;
+        o->s = s;
+        o->t = t;
+        o->u = u;
+        o->v = s;
+    }
+}
