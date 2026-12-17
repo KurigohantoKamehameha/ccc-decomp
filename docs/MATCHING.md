@@ -122,6 +122,10 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Stack-slot spills around calls with no s-register come from small holder objects
   (`template<class T> struct R { T *p; R(T *q) : p(q) {} };`, see func_08910808).
 - A float struct copied with `lwc1; mfc1; sw` is a plain struct assignment (`o->pos = *v`).
+- `slti t, v, 0; bnez t` in place of `bltz v` comes from a clamp template whose bounds are `const T &`
+  (`template<class T> static inline void Clamp(T &v, const T &lo, const T &hi)`, func_0891052C).
+- Two `ori` on one load of a flags word (`ori a3, a3, 0x1; ori a3, a3, 0x10`) are two bitfield stores
+  (`D.b0 = 1; D.b4 = 1;`); `|= 1; |= 0x10` folds to one `ori 0x11` (func_08956374, near miss).
 - The same field stored twice in a row (`sw a0, 0x70(s0)` twice) survives when the second name is a
   member of a nested struct in a union with the field (`union { int f70; struct { int id; } k; }`,
   `o->k.id = -1; o->f70 = -1;`, func_088E104C). Two plain members of the union get merged.
