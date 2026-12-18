@@ -241,6 +241,7 @@ src/ScriptOp_ExtData.c	0891F238	SNC 1.2.7503.0	-O2
 src/ScriptOp_Memory.cpp	0891B558	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_MobCtrl.c	0891F978	SNC 1.2.7503.0	-O2
 src/ScriptOp_Money.c	0892563C	SNC 1.2.7503.0	-O2
+src/ScriptOp_Motion.c	0891E468	SNC 1.2.7503.0	-O2
 src/ScriptOp_Pak.c	0892149C	SNC 1.2.7503.0	-O2
 src/ScriptOp_RenderAnim.c	0891DE2C	SNC 1.2.7503.0	-O2
 src/ScriptOp_RenderTask.c	0891C998	SNC 1.2.7503.0	-O2
