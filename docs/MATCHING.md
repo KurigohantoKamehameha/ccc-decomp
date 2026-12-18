@@ -162,6 +162,15 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Script ops where `pc` (s1) is both the hoisted `s->pc` and a reloaded value after a call
   (`if (..) { call; } s->pc = s->pc + 1;`) have no function-wide `int *pc = s->pc;`: read `s->pc` in each
   case and assign the local only where the original does (ScriptOp_Control).
+- `cond ? 1 : 0` stored to two fields with a merged second store and `move rX, zero` (not `ori`) on the
+  false side is `s->res2 = (cond) ? (s->res = 1) : (s->res = 0);` (ScriptOp_Save, ScriptOp_Motion); with
+  values `s->res2 = b ? (s->res = w1) : (s->res = w2);`. Assigning a local in each branch gives `ori 0`.
+- `base + off` with the offset loaded before the base (and before other row loads): read the offset into a
+  local first (`int off = s->pc[2]; r->f = s->base + off;`).
+- Text_Parse takes 11 arguments (three on the stack); Ghidra drops arguments of short helpers often:
+  check `a0..a3/t0..t3` set before each jal.
+- Function-wide `int x, y;` whose address is taken in one case (`Difficulty_GetRates(&x, &y)`) live on the
+  stack, and every case that assigns them stores through sp (ScriptOp_Motion).
 - Argument-register order of short-lived locals follows declaration order: in Field_RequestResidentPak
   `int k; BgField *bg;` (constant first) put k in a0 and bg in a1; the reverse order swaps them.
 - A 16-byte aligned copy of a vector at sp+0x10 with an unused 16 bytes below it is a C++ by-value
