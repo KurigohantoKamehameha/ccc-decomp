@@ -294,6 +294,7 @@ src/SkillData_Get22.cpp	08824CDC	SNC 1.2.7503.0	-O2 CPP
 src/SkillData_Get24.cpp	08824D38	SNC 1.2.7503.0	-O2 CPP
 src/SkillData_Get26.cpp	08824D94	SNC 1.2.7503.0	-O2 CPP
 src/SkillData_Get28.cpp	08824DF0	SNC 1.2.7503.0	-O2 CPP
+src/Sound_PlayAt3.cpp	0891024C	SNC 1.2.7503.0	-O2 CPP
 src/Sound_PlaySeIndex.c	08911E64	SNC 1.2.7503.0	-O2
 src/StaffRoll_IsDone.cpp	088AF730	SNC 1.2.7503.0	-O2 -Xc=cp
 src/StaffRoll_Open.cpp	088AF6A8	SNC 1.2.7503.0	-O2 CPP
