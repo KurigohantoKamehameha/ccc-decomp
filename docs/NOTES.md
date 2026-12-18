@@ -1065,3 +1065,11 @@ Control. Near misses parked outside the repo (claude-wip/scriptops, README there
 Battle (98.3%), Event (99.5% modulo s1/s2) - all register-allocation leftovers, permuter jobs. Next:
 ScriptOp_Save (drafting), then Motion, Field, Params, FieldScene, 1E, Proc, Game, 14, FieldObj, 19,
 then back to ScriptOp_Chara (92.2%, claude-wip/chara).
+
+## Script ops, second round (2026-12-18/19)
+Matched: ScriptOp_Motion, ScriptOp_Battle, ScriptOp_Field (plus the 14 from the first round).
+Drafts outside the repo in /mnt/d/CCC/claude-wip/scriptops (README.txt lists what is left in each; best
+drafts are named ScriptOp_X.best*.txt, permuter runs in perm/ via claude-wip/snperm_tag.py):
+Save 99.2%, FieldScene 99.0%, Game 98.8%, Params 94.8%, Proc 87.5% (93.8% ignoring registers),
+ScriptOp_14 77.6% (one register choice), Event/Sound/Flow from round one. The tails are register
+allocation or scheduling; permuter jobs. ScriptOp_1E, FieldObj, 19 are being drafted, then ScriptOp_Chara.
