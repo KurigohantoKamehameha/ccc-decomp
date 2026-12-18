@@ -153,6 +153,7 @@ src/Layout_Release.cpp	088B69F4	SNC 1.2.7503.0	-O2 CPP
 src/Layout_SetFlags.cpp	088B87AC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_ShowPart.cpp	088B6E88	SNC 1.2.7503.0	-O2 CPP
 src/Layout_ShowPartNamed.cpp	088B6EEC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/List_Release.cpp	0890F004	SNC 1.2.7503.0	-O2 CPP
 src/LoadScreen_LoadAssets.c	08893E70	SNC 1.2.7503.0	-O2
 src/Logo_LoadAssets.cpp	08889544	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenu_LoadAssets.c	08889AAC	SNC 1.2.7503.0	-O2
