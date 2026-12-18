@@ -196,6 +196,7 @@ src/Osioki_ReleasePack.c	088980A4	SNC 1.2.7503.0	-O2
 src/Pad_Init.cpp	0890E80C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Pak_PendingCount.cpp	0890DA38	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Pak_Release.cpp	0890D4E0	SNC 1.2.7503.0	-O2 CPP
+src/Pak_Request.c	0890DC54	SNC 1.2.7503.0	-O2
 src/ParamTables_Free.c	08823BC0	SNC 1.2.7503.0	-O2
 src/ParamTables_Load.c	088239D0	SNC 1.2.7503.0	-O2
 src/PlayTime_Tick.cpp	088069B0	SNC 1.2.7503.0	-O2 CPP
