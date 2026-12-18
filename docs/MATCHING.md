@@ -171,6 +171,9 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   check `a0..a3/t0..t3` set before each jal.
 - Function-wide `int x, y;` whose address is taken in one case (`Difficulty_GetRates(&x, &y)`) live on the
   stack, and every case that assigns them stores through sp (ScriptOp_Motion).
+- Two branch stores to the same field that the target keeps separate (store in the jump's delay slot, then
+  the other branch stores again) are not merged when one branch writes through a different lvalue:
+  `if (v) f->f48 |= M; else *(unsigned int *)((char *)f + 0x48) = f->f48 & ~M;` (ScriptOp_Field case 44).
 - Argument-register order of short-lived locals follows declaration order: in Field_RequestResidentPak
   `int k; BgField *bg;` (constant first) put k in a0 and bg in a1; the reverse order swaps them.
 - A 16-byte aligned copy of a vector at sp+0x10 with an unused 16 bytes below it is a C++ by-value
