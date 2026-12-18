@@ -1,0 +1,106 @@
+extern "C" {
+
+#include "game/asset_selection.h"
+
+struct MenuState {
+    char pad00[16];
+    int step;
+    AssetSelection selection;
+};
+
+struct Screen {
+    char pad00[0xB0];
+    char first[0x60], second[0x60];
+    char pad170[0x1210 - 0x170];
+    MenuState state;
+    char pad1234[0x1300 - 0x1234];
+    int mode;
+    char pad1304[8];
+    int changed;
+};
+
+extern int D_08A29338;
+extern const char D_089B6498[1];
+extern void Layout_ClearFlags(void *, int);
+extern void func_08885138(Screen *, int);
+extern int func_088854A8(Screen *, int);
+extern void func_089A0FEC(MenuState *, int);
+extern void func_089A0FF4(MenuState *, AssetSelection *);
+extern void func_089A0FAC(MenuState *, const char *, int);
+extern int func_088BB204(int);
+extern int func_088BB250(int);
+extern int func_0887D59C(Screen *, int);
+extern void func_0887CE44(Screen *, int);
+extern void func_0887CF58(Screen *);
+extern void func_0887D188(Screen *);
+extern void func_0887D210(Screen *);
+extern int func_088BACA4(int *, int, int, int);
+extern void Se_Play(int);
+
+void func_08883864(Screen *screen)
+{
+    switch (screen->state.step) {
+    case 0:
+        Layout_ClearFlags(screen->first, D_08A29338);
+        Layout_ClearFlags(screen->second, D_08A29338);
+        func_08885138(screen, 1);
+        func_089A0FEC(&screen->state, 1);
+        break;
+    case 1:
+        if (func_088854A8(screen, 1)) func_089A0FEC(&screen->state, 2);
+        break;
+    case 2: {
+        AssetSelection *selection = &screen->state.selection;
+        int group = selection->group;
+        if (func_088BB204(-1)) {
+            if (func_0887D59C(screen, group) == 1) {
+                Se_Play(3);
+                func_0887CE44(screen, group);
+                func_089A0FEC(&screen->state, 3);
+            } else {
+                Se_Play(7);
+            }
+        } else if (func_088BB250(0)) {
+            func_089A0FEC(&screen->state, 5);
+            Se_Play(5);
+        } else {
+            AssetSelection next;
+            next.group = screen->state.selection.group;
+            next.index = screen->state.selection.index;
+            next.value = screen->state.selection.value;
+            next.valid = screen->state.selection.valid;
+            next.used = screen->state.selection.used;
+            int choice = next.group;
+            int groupCount = 7;
+            if (func_088BACA4(&choice, groupCount, 0, 1) && choice != next.group) {
+                next.group = choice;
+                screen->changed = 1;
+            }
+            func_0887CF58(screen);
+            func_089A0FF4(&screen->state, &next);
+        }
+        break;
+    }
+    case 3:
+        func_08885138(screen, 3);
+        func_089A0FEC(&screen->state, 4);
+        func_0887D188(screen);
+        func_0887D210(screen);
+        break;
+    case 4:
+        if (func_088854A8(screen, 3)) {
+            func_089A0FEC(&screen->state, 0);
+            screen->mode = 2;
+        }
+        break;
+    case 5:
+        func_08885138(screen, 2);
+        func_089A0FEC(&screen->state, 6);
+        break;
+    case 6:
+        if (func_088854A8(screen, 2)) func_089A0FAC(&screen->state, D_089B6498, 0);
+        break;
+    }
+}
+
+}
