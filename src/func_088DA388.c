@@ -1,0 +1,87 @@
+typedef struct EventName {
+    char name[128];
+    unsigned char f80;
+    int f84;
+} EventName;
+typedef struct Mgr {
+    EventName a[15];
+    EventName b[15];
+    char pFF0[0x2CF8 - 0xFF0];
+    unsigned char ready;
+} Mgr;
+typedef struct Cmd { int type; char data[0x3C]; int f40; int f44; } Cmd;
+typedef struct File { int count; char p4[0xC]; Cmd cmds[1]; } File;
+extern void *g_Sound;
+extern char D_089BD888[];
+unsigned int strlen(const char *);
+void *memset(void *, int, unsigned int);
+void *memcpy(void *, const void *, unsigned int);
+int sprintf(char *, const char *, ...);
+void func_088E430C(char *, char *);
+void func_088E4210(char *, char *);
+File *File_Load(char *, int, int, int, int, int);
+void func_088D6AF0(Mgr *, File *, int);
+void func_088D6D7C(Mgr *, char *, int);
+void func_088D6E70(Mgr *, char *, int);
+void func_088D6F68(Mgr *, char *, int);
+void func_088D6B38(Mgr *, char *, int);
+void func_088D7010(Mgr *, char *, int);
+void func_088D70AC(Mgr *, char *, int);
+void func_088D7158(Mgr *, char *, int);
+void func_088D72FC(Mgr *, int, int, int);
+void func_088DA388(Mgr *m, int id)
+{
+    char name[128];
+    char base[128];
+    char path[128];
+    int i;
+    for (i = 0; i < 15; i++) {
+        int key, j;
+        Cmd *c;
+        File *f;
+        if (!strlen(m->b[i].name)) continue;
+        if (m->b[i].f84 != id) continue;
+        memset(name, 0, sizeof(name));
+        memset(base, 0, sizeof(base));
+        memset(path, 0, sizeof(path));
+        memcpy(name, m->b[i].name, strlen(m->b[i].name) + 1);
+        func_088E430C(name, base);
+        func_088E4210(base, base);
+        sprintf(path, D_089BD888, base);
+        key = m->b[i].f84;
+        f = File_Load(path, 0, 0, -1, 0, 0);
+        if (!f) continue;
+        func_088D6AF0(m, f, key);
+        c = f->cmds;
+        for (j = 0; j < f->count; j++, c++) {
+            if (!c) continue;
+            switch (c->type) {
+            case 0:
+                func_088D6D7C(m, c->data, key);
+                break;
+            case 2:
+                func_088D6E70(m, c->data, key);
+                break;
+            case 1:
+                func_088D6F68(m, c->data, key);
+                break;
+            case 3:
+                func_088D6B38(m, c->data, key);
+                break;
+            case 4:
+                func_088D7010(m, c->data, key);
+                break;
+            case 5:
+                if (g_Sound) func_088D70AC(m, c->data, key);
+                break;
+            case 6:
+                func_088D7158(m, c->data, key);
+                break;
+            case 7:
+                if (m->ready) func_088D72FC(m, c->f40, c->f44, key);
+                break;
+            }
+        }
+        return;
+    }
+}
