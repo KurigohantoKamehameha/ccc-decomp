@@ -850,6 +850,7 @@ src/cri/func_089876A8.c	089876A8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_089876B0.c	089876B0	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/func_08804000.cpp	08804000	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08804018.cpp	08804018	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_08804890.c	08804890	SNC 1.2.7503.0	-O2
 src/func_08804934.c	08804934	SNC 1.2.7503.0	-O2
 src/func_08804978.cpp	08804978	SNC 1.2.7503.0	-O2 CPP
 src/func_08804E48.cpp	08804E48	SNC 1.2.7503.0	-O2 -Xc=cp
