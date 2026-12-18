@@ -1,0 +1,83 @@
+typedef struct Link { void *owner; void *next; void *prev; } Link;
+typedef struct Req {
+    char name[0x40];
+    unsigned int flags;
+    int f44;
+    long long f48;
+    int f50;
+    int heap;
+    void *(*create)(int, int);
+    void (*release)(void *);
+    Link link;
+} Req;
+typedef struct Node { char p[0x10]; void *data; int size; } Node;
+extern char D_089BE710[];
+extern char D_089BE718[];
+extern long long D_089BE708;
+extern void *D_08B6C46C;
+extern Link D_08B6C460;
+int sprintf(char *, const char *, ...);
+char *strcpy(char *, const char *);
+int func_0890DAC8(const char *);
+Node *func_0890D3C4(const char *);
+void *func_0890BB48(void *, int, int *, void *(*)(int, int), void (*)(void *));
+int func_0890D900(int, const char *);
+void *func_0890CFB8(const char *, void *, unsigned int, int, int, void *(*)(int, int), void (*)(void *));
+Req *func_088E4118(void *);
+void func_088E418C(Link *);
+void func_088E41B8(Link *, Link *);
+int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(int, int), void (*release)(void *))
+{
+    char path[256];
+    int size;
+    Node *n;
+    Req *r;
+    if (func_0890DAC8(name)) return 1;
+    sprintf(path, D_089BE710, name);
+    if (func_0890D3C4(path)) return 2;
+    sprintf(path, D_089BE718, name);
+    n = func_0890D3C4(path);
+    if (n) {
+        void *buf;
+        int h;
+        size = 0;
+        buf = func_0890BB48(n->data, n->size, &size, create, release);
+        sprintf(path, D_089BE710, name);
+        if (create && release) flags |= 0x20000;
+        h = func_0890D900(heap, path);
+        func_0890CFB8(path, buf, flags, size, h, create, release);
+        return 1;
+    }
+    r = func_088E4118(D_08B6C46C);
+    if (r) {
+        func_088E418C(&r->link);
+        r->flags = 0;
+        r->f44 = 0;
+        r->f48 = D_089BE708;
+        r->f50 = 0;
+        r->heap = -1;
+        r->create = 0;
+        r->release = 0;
+        r->link.owner = r;
+        r->flags = flags;
+        r->f44 = 0;
+        r->f50 = 0;
+        if (create && release) {
+            r->create = create;
+            r->release = release;
+            r->flags |= 0x20000;
+        }
+        if (flags & 0x40) strcpy(r->name, name);
+        else if (flags & 0x10) {
+            r->flags |= 4;
+            sprintf(r->name, D_089BE718, name);
+        } else {
+            sprintf(r->name, D_089BE710, name);
+            r->flags |= 0x80;
+        }
+        r->heap = func_0890D900(heap, r->name);
+        func_088E41B8(&D_08B6C460, &r->link);
+        return 1;
+    }
+    return 0;
+}
