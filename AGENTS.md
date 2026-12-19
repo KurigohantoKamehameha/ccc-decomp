@@ -1,0 +1,100 @@
+# Fate/Extra CCC decompilation: guide for contributors and coding agents
+
+Byte-matching decompilation of Fate/Extra CCC (PSP, Japanese, NPJH50505), aiming at a PC port. Every
+function is rewritten in C/C++ that compiles to exactly the original instructions. This file is the
+short version; read docs/MATCHING.md (workflow, tools, the full list of compiler patterns) and
+docs/NOTES.md (findings per session) before the first function.
+
+## Rules
+- No comments in C/C++ code, ever. tools/guard.py enforces this, and also rejects inline asm outside
+  src/vfpu/, raw `.word`/`.byte` data and the word "alloc" in game-code names (allocators are
+  Mem_New / Heap_New). A function that only matches with any of these is not a match.
+- Never commit game data, ISOs, EBOOTs, generated asm, compilers, Sony SDK files, SN Systems docs or
+  anything copied from other decomp repos. Licence is GPL-3.0. Ideas from other projects are fine,
+  copied code is not.
+- The JP original and the English patch stay separate.
+- Do not bypass Cloudflare or other bot protection.
+- Commit only verified matches: the function's bytes are identical and `python3 tools/build.py` prints OK.
+- `git pull --rebase` before every push (the owner also edits on GitHub).
+- Do not add a "Style" section to the README.
+
+## Setup
+Needs Python 3, `mips-linux-gnu` binutils, wibo, the SNC compiler (not distributed here) and your own
+decrypted JP EBOOT. Follow the Setup section of README.md, copy tools/sncenv.example.sh to your own
+file, fill in the paths and point `CCC_SNCENV` at it. `python3 tools/build.py` must print OK before you
+start.
+
+## Compiler
+SN Systems pspsnc 1.2.7503.0 (ProDG for PSP 1.4.1) through wibo. Game code uses one of three flag sets:
+`-O2` (C), `-O2 CPP` (compile as .cpp) and `-O2 -Xc=cp` (old C++ dialect); symbols/matches.tsv records
+which one each source uses. CRI middleware uses GCC 3.3.3. decomp.me has the same SNC
+(`pspsnc_1.2.7503.0`) for sharing scratches.
+
+## Working together
+- Claim an address range (or a list of functions) with the owner before starting, so two people never
+  draft the same function. Use your own `BT_ID` and your own accumulation folder.
+- Hand in matches as commits or pull requests that contain only the new `src/` files, the
+  symbols/matches.tsv lines and any new headers. Regenerate README progress and docs/REMAINING.md
+  (`python3 tools/progress.py --readme`, `python3 tools/remaining.py`) or leave them to the owner.
+- Report near misses (function, diff count, what is left) instead of committing them; they are good
+  permuter jobs.
+
+## Everyday loop
+1. Pick work: docs/REMAINING.md (smallest first), docs/FAMILIES.md and docs/SIMILAR.md (look-alikes of
+   matched code; `tools/fromtemplate.py` copies a template).
+2. Facts before writing: `python3 tools/pipeline/asmfacts.py NAME` (real signature, call arguments,
+   field types, stack locals, jump-table order). `python3 tools/show.py NAME` prints the target asm.
+3. Test: `BT_ID=<n> BT_ACC=<dir> python3 tools/bt.py FILE`. Sections start with `//== NAME`,
+   `//== NAME CPP` or `//== NAME XC`; `<<<a|||b>>>` expands to variants.
+4. Near misses: `tools/pipeline/variants.py`, `tools/sdiff.py NAME FILE C|CPP --all`, the permuter
+   (`tools/snperm.py`, see README "Running the permuter").
+5. Save and verify: `python3 tools/collect.py <dir>`, then `python3 tools/build.py` (must print OK).
+6. Stop rule: when only s-register numbers differ after two or three rounds, log it and move on.
+
+## Findings that decide most matches
+The full list with examples is in docs/MATCHING.md ("Patterns that matter with this compiler").
+These are the ones that come up again and again.
+
+Language and shape
+- Try C and C++. Many game functions only match as CPP; `p = Mem_New(n); if (p) Ctor(p);` is
+  `new T` with an inline `operator new` calling Mem_New.
+- Early `return` versus a result variable, braces around a single `return`, and the order of if/else
+  branches all change block layout. The first branch in the source is usually the fall-through, so when
+  the target tests the opposite condition, swap the branches.
+- A switch on a small range compiles to a compare chain: the first case in the source is the
+  fall-through and the others are tested in source order. Jump-table case bodies follow source order.
+- `default: break;` written last moves the code after a switch to the end of the function.
+- Inline helpers are real tools: an early-return inline `bool` helper masks only the compare path, a
+  `bool` setter keeps a redundant `and ~bit` before `or bit`, and locals of an inlined helper are placed
+  at the end of the stack frame.
+
+Registers and scheduling
+- Saved registers follow the order in which locals are first defined. A dead early assignment
+  (`gs = 0;` before the real one) gives a variable an earlier register without moving its computation.
+- Argument registers of short-lived locals follow declaration order.
+- An unused `T *pt = &t;` keeps a struct in memory: its fields are then stored and reloaded as in the
+  target instead of being forwarded.
+- `ori rX, zero, 0` instead of `move rX, zero` means the constant came through a variable.
+- Reading an operand into a local before a store, or reading the offset before the base
+  (`int off = s->pc[2]; p = s->base + off;`), fixes most load-order differences.
+- Very large functions hit SNC's inline budget; priorities are global there, and one extra or missing
+  use of a long-lived value can move its register everywhere.
+
+Types
+- Copies through `lwc1; mfc1; sw` are struct assignments of float structs; a 4th word copied with
+  `lw/sw` is an int member, with `lwc1` a float member.
+- Vectors and matrices on the stack are `struct __attribute__((aligned(16)))`.
+- A zeroed vector written through a temporary (`P z; z.x = z.y = z.z = 0; dst = z;`) produces the
+  stack stores and the copy with an uninitialised w that the original has.
+- Signed versus unsigned fields show up as `lh/lhu`, `lb/lbu` and `sra/srl`; take the type from the asm.
+
+Script ops (`ScriptOp_*`)
+- Operands come from `Script_ReadOpOperand(s, pc, &a)` and friends, then `*a`; the result is
+  `s->res`/`s->res2`, and `s->pc` advances.
+- Whether there is an `int *pc = s->pc;` local decides the register of the dispatch pointer. With no
+  local (`s->pc += 2; return s->pc;`) it stays in v0. With one function-scope `pc` shared by the dispatch,
+  the first operand read of each case and the string skips, it lands in a saved register.
+- `s->res2 = cond ? (s->res = 1) : (s->res = 0);` is the merged result store; storing a null pointer
+  result directly (`if (t) {...} s->res = (int)t;`) gives the `sw s1` form.
+- String skips measure through a `char *` alias of pc (`union { int *pc; char *str; }`) when the target
+  reloads `s->pc` before `strlen`.
