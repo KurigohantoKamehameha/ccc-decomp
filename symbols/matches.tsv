@@ -265,6 +265,7 @@ src/ScriptOp_Save.c	0892CB94	SNC 1.2.7503.0	-O2
 src/ScriptOp_Vars.c	0891A1F8	SNC 1.2.7503.0	-O2
 src/Script_Arg.cpp	0893AD98	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Script_Init.c	0893A6CC	SNC 1.2.7503.0	-O2
+src/Script_LoadFile.c	0893A7F0	SNC 1.2.7503.0	-O2
 src/Script_MemRef.cpp	0893A31C	SNC 1.2.7503.0	-O2 CPP
 src/Script_PrepareSub.cpp	0893A894	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Script_ReadOpOperand.c	0893A3A4	SNC 1.2.7503.0	-O2
