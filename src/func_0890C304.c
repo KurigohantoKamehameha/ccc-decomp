@@ -1,0 +1,54 @@
+struct B;
+struct A {
+    int f00;
+    int f04;
+    int f08;
+    int f0C;
+    char pad10[0xC];
+    int f1C;
+    unsigned char f20;
+    unsigned char f21;
+    char pad22[0x36];
+    struct B *f58;
+    struct B *f5C;
+    int *f60;
+};
+struct B {
+    unsigned int f00;
+    unsigned int f04;
+    unsigned int f08;
+    unsigned int f0C;
+    int f10;
+    unsigned char f14;
+    unsigned char f15;
+    char pad16[0x32];
+    struct A *f48;
+    int *f4C;
+    int *f50;
+};
+void *memset(void *, int, int);
+int func_0890C304(struct A *a, struct B *b, int size, int p3) {
+    struct A *pa = a; struct B *pb = b;
+    memset(pb, 0xCD, size);
+    if (!pb) return 0;
+    a->f00 = size;
+    a->f08 = size;
+    a->f04 = p3;
+    a->f1C = 0x54;
+    a->f20 = 0xB3;
+    a->f21 = 1;
+    a->f5C = pb;
+    a->f58 = pb;
+    a->f60 = &a->f0C;
+    pb->f10 = size;
+    pb->f14 = 0xB3;
+    pb->f15 = 0;
+    pb->f50 = &a->f0C;
+    pb->f4C = &a->f0C;
+    pb->f48 = a;
+    pb->f00 = 0xCDCDCDCD;
+    pb->f04 = 0xCDCDCDCD;
+    pb->f08 = 0xCDCDCDCD;
+    pb->f0C = 0xCDCDCDCD;
+    return 1;
+}
