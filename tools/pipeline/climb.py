@@ -307,6 +307,10 @@ def m_commute(seg):
         a, op, b = m.group(1), m.group(2), m.group(3)
         if a == b or a.endswith('->') or op in ('&', '|') and (a.startswith('*') or b.startswith('*')):
             continue
+        before = seg[:m.start()].rstrip()
+        after = seg[m.end():].lstrip()
+        if not (before.endswith(('(', '=', ',', 'return')) or before == '') or not after.startswith((')', ';', ',')):
+            continue
         out.append((m.start(), m.end(), '%s %s %s' % (b, op, a)))
     return out
 
