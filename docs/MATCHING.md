@@ -244,6 +244,14 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - A `default: break;` written as the last label moves the code after the switch to the end of the
   function (the target jumps there from case 0 with `b`); without it SNC places that block right after
   the first empty case (ScriptOp_Flow).
+- A local the target places at the end of the frame (after every case-local slot) belongs to an inline
+  helper: SNC allocates inlined locals after the caller's (ScriptOp_1E scale matrix:
+  `inline void Scale(Mat *m, const F4 *v) { Mat sm; ... }`).
+- A read-modify-write that keeps a redundant `and ~bit` before `or bit` comes from an inline setter with a
+  bool argument (`void Set13(bool on) { f90 = (f90 & ~0x2000) | (on << 13); }`); a literal or a bitfield
+  folds to the `or` alone (ScriptOp_1E case 107).
+- Zeroed vectors written through a temporary (`P z; z.x = z.y = z.z = 0; C.pos = z;`) give the stack
+  stores plus the integer copy with the uninitialised w (ScriptOp_1E).
 
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
