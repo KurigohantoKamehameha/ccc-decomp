@@ -226,6 +226,9 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Close drafts (Ghidra or m2c): fix the draft itself first until it matches (a cast type, a missing call
   argument, a byte offset m2c scaled), then write the clean version in the draft's statement order and with
   its separate counters/temporaries. Rewriting from scratch often drifts far (func_088F0A64: 1 -> 57 -> 0).
+- Saved registers follow the order in which locals are first defined. A dead early assignment
+  (`gs = 0;` before `t = 0;`, then `gs = &g_GameState;` after the call) gives `gs` the first saved
+  register while its address is still computed after the call (ScriptOp_Save case 4).
 
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
@@ -253,6 +256,3 @@ To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_so
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
 through tools/bt.py or tools/collect.py before it counts.
 Functions that are a few instructions off are good jobs for the permuter: see tools/permuter/linux/README.md.
-- Saved registers follow the order in which locals are first defined. A dead early assignment
-  (`gs = 0;` before `t = 0;`, then `gs = &g_GameState;` after the call) gives `gs` the first saved
-  register while its address is still computed after the call (ScriptOp_Save case 4).
