@@ -253,3 +253,6 @@ To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_so
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
 through tools/bt.py or tools/collect.py before it counts.
 Functions that are a few instructions off are good jobs for the permuter: see tools/permuter/linux/README.md.
+- Saved registers follow the order in which locals are first defined. A dead early assignment
+  (`gs = 0;` before `t = 0;`, then `gs = &g_GameState;` after the call) gives `gs` the first saved
+  register while its address is still computed after the call (ScriptOp_Save case 4).
