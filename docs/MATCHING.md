@@ -301,6 +301,25 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   - Literal constants used several times become one function-wide invariant value (`OP_ILDLIT`) with its own
     live range and priority; it can take a saved register away from a variable.
 
+- Compiler diagnostics (our own findings, run the stages by hand as `tools/pipeline/sncra.py` does:
+  `pspcfe` then `pspcor -O2 -b x.B -d x.D -j x.J -s x.s <trace flags>`):
+  | flag | output |
+  | --- | --- |
+  | `-tt14,0xffffffff` / `-tr14` | global register allocation: live ranges, priorities, colours, spills |
+  | `-tt20,0xffffffff` | local register allocation and spill reasons |
+  | `-tt19,2048` / `-tt27,2048` | scheduler passes 1 and 2: each ready instruction with its priority |
+  | `-tr19` / `-tr27` | dependency graph per block (register, memory and call edges) |
+  | `-tt9,0xffffffff` | local optimisation: what was found redundant |
+  | `-tt13,0xffffffff` | which values count as global |
+  | `-tt25,0xffffffff`, `-tr25` | control-flow graph and block reordering |
+  | `-tr<n>` | code after pass n (5 IPA, 7 compress, 8 alias, 9 local opt, 10 optimizer, 13 global detection, 14 GRA, 15 expand, 17 renaming, 18 prep, 20 binding, 21 emit, 25 reorder) |
+  The driver's `-Xshow` prints the effective control variables (-O2: alias 3, constp 2, copyp 2, fcm 1,
+  flow 1, mopt 3, reg 1, sched 2, sinllev 3, xopt 2, zone 1). There is a third scheduling pass (weights
+  1,5) after the two the manual describes. The scheduler breaks priority ties in source order. A static
+  non-inline function is not inlined at -O2; only `inline` and in-class definitions are.
+  A sweep of the less common control variables (cih, jnm, jnmlev, dejnm, intedge, fltedge, domain, space,
+  alnstd, alnref, gprreserve, ...) on ScriptOp_14 and ScriptOp_19 found nothing better than the defaults.
+
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
   copyp=2, fcm=1, flow=1, inllev=0, mopt=3, reg=1, sched=2, unroll=0, xopt=2, zone=1. `-O3` only
