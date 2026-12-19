@@ -65,7 +65,10 @@ def compile_score(tgt, src, flags, tag):
     import bt, lm, lmrun
     s = bt.wrap(src) if flags != 'C' else re.sub(r'\b(D_[0-9A-F]{8})\[\]', r'\1[1]', src)
     opts = {'C': '-O2', 'CPP': '-O2 CPP', 'XC': '-O2 -Xc=cp'}[flags]
-    obj, log = lmrun.compile_src(lm.expand(s), opts, tag)
+    try:
+        obj, log = lmrun.compile_src(lm.expand(s), opts, tag)
+    except Exception:
+        return None
     if not obj:
         return None
     addrs = lm.sym_addrs()
