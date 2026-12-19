@@ -236,6 +236,8 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   slot: write the else as a real assignment of the same constant (`else r3 = 0.0f;` after `r3 = 0.0f`). The
   move is deleted after delay-slot filling and leaves the nop. A bool built from an early-return inline
   helper (`if (tg) return cmp; return true;`) masks only the compare path (ScriptOp_Params cases 27, 34).
+- A switch on a small range is compiled as a compare chain: the first case in source order is the
+  fall-through and the others are tested in source order (ScriptOp_Proc case 54 needs `case 0:` first).
 
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
