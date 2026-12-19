@@ -238,6 +238,9 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   helper (`if (tg) return cmp; return true;`) masks only the compare path (ScriptOp_Params cases 27, 34).
 - A switch on a small range is compiled as a compare chain: the first case in source order is the
   fall-through and the others are tested in source order (ScriptOp_Proc case 54 needs `case 0:` first).
+- When the target keeps the script pc in v0 (the return register) through the whole function, there is
+  no `pc` local: write `s->pc += 2; return s->pc;` and end with `s->pc = ...; return s->pc;`
+  (ScriptOp_Flow).
 
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
