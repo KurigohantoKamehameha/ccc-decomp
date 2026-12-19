@@ -1,0 +1,58 @@
+#include "game/battle_events.h"
+
+struct EventActor {
+    char pad00[0x1C04];
+    virtual void Refresh();
+    virtual void Draw();
+};
+
+struct DrawCommand {
+    int op;
+    void (*callback)(int);
+    int actor;
+};
+
+extern "C" {
+#include "game/battle.h"
+void func_0884368C(EventState *, int, int);
+int func_088400DC(int, int);
+void func_088E3674(int);
+void func_088400B4(int);
+void func_088B6B04(void *);
+void func_0883E108(void *);
+extern int *D_08B64DE0;
+
+void func_08840EC4(EventState *state, unsigned char submit)
+{
+    if (state->id && state->active) {
+        func_0884368C(state, 4, 1);
+        ((EventActor *)state->id)->Draw();
+        if (submit && func_088400DC(state->kind, state->unitKind)) {
+            func_088E3674(1);
+            int actor = state->id;
+            DrawCommand *cmd = (DrawCommand *)*D_08B64DE0;
+            cmd->op = 27;
+            cmd->callback = func_088400B4;
+            cmd->actor = actor;
+            *D_08B64DE0 += sizeof(DrawCommand);
+            *(int *)*D_08B64DE0 = 0;
+        }
+    } else if (!state->active) {
+        func_0884368C(state, 4, 0);
+    }
+    if ((state->unitKind == 18 || state->unitKind == 33) && state->kind == 31) {
+        Battle *battle = Battle_Get();
+        if (!battle || ((unsigned char *)battle)[0x48]) func_088B6B04(state->effect);
+    }
+    if (state->secondary) {
+        int enabled = 1;
+        if (state->unitKind == 40 && (!state->active || !state->secondaryActive)) enabled = 0;
+        if (enabled) {
+            func_0884368C(state, 0x100, 1);
+            func_0883E108(state->secondary);
+        } else {
+            func_0884368C(state, 0x100, 0);
+        }
+    }
+}
+}

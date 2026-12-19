@@ -1,0 +1,42 @@
+#include "game/battle_events.h"
+
+extern "C" {
+#include "game/battle.h"
+void func_08954C00(BattleObject *);
+BattleObject *func_089566C4(int, int);
+
+void func_08843018(EventState *state, int id, int, int flags, float x, float y, float z)
+{
+    if (state->events.size() >= 20 && id != -1) {
+        List<BattleEvent>::iterator it = state->events.begin();
+        BattleEvent oldest = *it;
+        func_08954C00(oldest.object);
+        state->events.erase(it);
+    }
+    BattleObject *object = 0;
+    if (id != -1) object = func_089566C4(id, 1);
+    if (object) {
+        object->fEC = -1;
+        object->fF0 = 0;
+        object->x = x;
+        object->y = y;
+        object->z = z;
+        BattleEvent event;
+        event.object = object;
+        event.owner = state;
+        if (state->kind == 31 || state->kind == 32) event.flags |= 1;
+        Battle *battle = Battle_Get();
+        if (battle) {
+            int *actions = battle->actions;
+            int action = actions[battle->actionIdx];
+            if (action == 9 || action == 10) {
+                if ((action == 9 && state->side != 0) || (action == 10 && state->side != 1))
+                    event.flags |= 8;
+            }
+        }
+        event.flags |= flags;
+        event.f08 = -1;
+        state->events.push_back(event);
+    }
+}
+}
