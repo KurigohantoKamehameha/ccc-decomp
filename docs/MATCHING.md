@@ -275,6 +275,18 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   an output pointer before initialising another pointer fixes call-argument order; arrays of a
   struct with a constructor need a default constructor.
 
+- Loop store sinking means -O3 (fcm=2). -O2 sets fcm=1, which only moves stores out of loops without
+  conditional control flow. If the target loads a struct's fields into saved registers before a loop
+  with branches, keeps them there, and stores them back after the loop, that file was built with
+  `-O3` (same as -O2 plus fcm=2 and mopt=4; `#pragma control fcm=2` reproduces it for testing).
+  ScriptOp_19 is such a file; FieldScene, Game, Sound, Event, Chara, FieldObj and ScriptOp_14 are not.
+- SNC allocates stack slots for unused locals. A 16-byte hole in the target frame that nothing touches
+  is an unused `P`; a hole in our frame is one of ours that the original did not declare.
+- A block's own locals are laid out before those of nested blocks (including a macro's do-while), so
+  a temporary that the target places before a local has to be a named variable at the same level.
+- `t = u; Len(t)` inside a loop with `t` declared outside it, plus an unused `P *pu = &u;`, gives the
+  target's mix: `t.x` stored as an int and reloaded, `u` written as floats and `u.w` reloaded each pass.
+
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
   copyp=2, fcm=1, flow=1, inllev=0, mopt=3, reg=1, sched=2, unroll=0, xopt=2, zone=1. `-O3` only
