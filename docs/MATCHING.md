@@ -31,6 +31,13 @@ CCC_SNCENV at yours. Remaining functions: `python3 tools/progress.py` and the `n
   (readable edits: statement order, operand order, comparison forms, truth tests, braces, ++ forms, ternary,
   field/local signedness, a load moved into a local; hill-climbs from the best; C and C++; ~1 s per function;
   text before the first section is shared, C and CPP sections of one function climb separately)
+- Climb a near miss automatically:  python3 tools/pipeline/climb.py FILE [--seconds N] [--workers K] [--out DIR]
+  (FILE starts with `//== NAME [CPP|XC]`. Maps the differing instructions to switch cases through the jump
+  table and only rewrites those cases: if/else swaps, statement and declaration swaps, dead early
+  assignments, unused `&local`, truth-test forms, operand reads into locals, float reads in place, merged
+  result stores, commutative swaps, declaration/initialiser splits, compound assignments, ternaries,
+  renames. Scores with the same alignment as the side-by-side tools, keeps improvements, workers share
+  their best; writes NAME.best.wK.txt and NAME.MATCH.wK.txt. Verify a MATCH with tools/bt.py.)
 - Fix many drafts at once:           python3 tools/pipeline/draftfix.py drafts.json out_cands.py (m2c pointer
   offsets, dropped trailing call arguments, wrong load types; then score with tools/gccmatch.py)
 - Clean a matching draft:            python3 tools/pipeline/draftclean.py IN.c NAME (struct fields from

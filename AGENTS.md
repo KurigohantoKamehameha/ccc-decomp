@@ -46,8 +46,9 @@ which one each source uses. CRI middleware uses GCC 3.3.3. decomp.me has the sam
    field types, stack locals, jump-table order). `python3 tools/show.py NAME` prints the target asm.
 3. Test: `BT_ID=<n> BT_ACC=<dir> python3 tools/bt.py FILE`. Sections start with `//== NAME`,
    `//== NAME CPP` or `//== NAME XC`; `<<<a|||b>>>` expands to variants.
-4. Near misses: `tools/pipeline/variants.py`, `tools/sdiff.py NAME FILE C|CPP --all`, the permuter
-   (`tools/snperm.py`, see README "Running the permuter").
+4. Near misses: `tools/pipeline/climb.py FILE` (rewrites only the cases that still differ, using the
+   patterns below, and keeps whatever scores better), `tools/pipeline/variants.py`,
+   `tools/sdiff.py NAME FILE C|CPP --all`, the permuter (`tools/snperm.py`, see README).
 5. Save and verify: `python3 tools/collect.py <dir>`, then `python3 tools/build.py` (must print OK).
 6. Stop rule: when only s-register numbers differ after two or three rounds, log it and move on.
 
