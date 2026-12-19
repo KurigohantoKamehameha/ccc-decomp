@@ -229,6 +229,13 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Saved registers follow the order in which locals are first defined. A dead early assignment
   (`gs = 0;` before `t = 0;`, then `gs = &g_GameState;` after the call) gives `gs` the first saved
   register while its address is still computed after the call (ScriptOp_Save case 4).
+- A function-scope struct that is stored and then reloaded field by field (only the last store forwarded)
+  has its address taken somewhere: an unused `V4 *pt = &t;` at function scope is enough (ScriptOp_Params
+  case 24).
+- `x = c / n` in one branch and an untouched variable in the other, with a nop in the condition's delay
+  slot: write the else as a real assignment of the same constant (`else r3 = 0.0f;` after `r3 = 0.0f`). The
+  move is deleted after delay-slot filling and leaves the nop. A bool built from an early-return inline
+  helper (`if (tg) return cmp; return true;`) masks only the compare path (ScriptOp_Params cases 27, 34).
 
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
