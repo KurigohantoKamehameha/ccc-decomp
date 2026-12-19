@@ -288,6 +288,14 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - A loop that skips some entries with `next = it + 1; if (...) { it = next; continue; }` gives the
   shared `move s2, s0` on both paths (func_08960388).
 
+- pspsnc lists its control variables in the binary (the `--help` topics need a help file that is not
+  shipped): alias asmsched bindreg branchless callmod cmul constp copyp deadstore divide fcm fltacc fltfold
+  flow inllev ivrep join mopt onetrip overalign prefetch ptrvol recursive reg relaxalias restrict retpts
+  safeintr sched sinllev unroll xopt zone, among others. `python3 tools/pipeline/ctlsweep.py FILE` compiles
+  a near miss with `#pragma control VAR=0..4` for each and reports any value that scores better. On
+  FieldScene, Game and Sound no value beat the plain -O2 defaults, so remaining near misses are source
+  shape, not settings. Never commit a pragma.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
