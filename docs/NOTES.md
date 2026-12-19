@@ -1073,3 +1073,13 @@ drafts are named ScriptOp_X.best*.txt, permuter runs in perm/ via claude-wip/snp
 Save 99.2%, FieldScene 99.0%, Game 98.8%, Params 94.8%, Proc 87.5% (93.8% ignoring registers),
 ScriptOp_14 77.6% (one register choice), Event/Sound/Flow from round one. The tails are register
 allocation or scheduling; permuter jobs. ScriptOp_1E, FieldObj, 19 are being drafted, then ScriptOp_Chara.
+
+## Script ops, third round (2026-12-19)
+- Matched ScriptOp_Save, ScriptOp_Params, ScriptOp_Flow, ScriptOp_1E (patterns in docs/MATCHING.md:
+  dead early assignment for register order, unused `&t` to keep a struct in memory, early-return inline
+  bool helpers, `else x = 0.0f`, switch compare-chain order, pc-in-v0 without a pc local, `default:` last,
+  inline helper locals at the frame end, bool setters keeping `and ~bit`).
+- Near misses (drafts outside the repo): FieldScene 99.7% (case 91), Game 99.5% (cases 10, 80),
+  Proc 98.9% (96, 104, 106), Sound 96.9% (case 0), Event 88% (s1/s2 swap only), ScriptOp_14 77.6%.
+  Not started: ScriptOp_FieldObj, ScriptOp_19.
+
