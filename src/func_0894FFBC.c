@@ -1,0 +1,68 @@
+typedef struct {
+    short u;
+    short v;
+    short x;
+    short y;
+    short z;
+} Vtx;
+extern void *D_08AF08FC;
+extern int D_08A29758;
+extern void *func_0894D948(void);
+extern int func_08996A84(void);
+extern void sceGuDrawBufferList(int, void *, int);
+extern void func_0899699C(int);
+extern void sceGuTexFilter(int, int);
+extern void sceGuTexFunc(int, int);
+extern void sceGuScissor(int, int, int, int);
+extern void func_08997110(int, int, int, int);
+extern void guState_08996E08(int);
+extern void sceGuDisable(int, int);
+extern void func_0899728C(int, int, int, int, void *);
+extern void *sceGuGetMemory(int);
+extern void sceGuEnable(int);
+extern void func_08996FA8(int);
+extern void sceGuDrawArray(int, int, int, void *, void *);
+extern void func_089963E4(int);
+void func_0894FFBC(int a0) {
+    void *tex = func_0894D948();
+    int state = func_08996A84();
+    void *fb = D_08AF08FC;
+    if (fb) {
+        Vtx *v;
+        sceGuDrawBufferList(1, fb, 0x100);
+        func_0899699C(5);
+        sceGuTexFilter(1, 1);
+        sceGuTexFunc(0, 0);
+        sceGuScissor(0, 0, 0x100, 0x80);
+        func_0899699C(6);
+        func_08997110(1, 0, 0, 0);
+        func_0899699C(4);
+        func_0899699C(1);
+        guState_08996E08(1);
+        sceGuDisable(0x15, 0);
+        func_0899728C(0, 0x200, 0x200, 0x200, tex);
+        v = (Vtx *)sceGuGetMemory(0xA0);
+        v[0].u = 0; v[0].v = 0; v[0].x = 0; v[0].y = 0; v[0].z = 0;
+        v[1].u = 0x3C; v[1].v = 0x110; v[1].x = 0x20; v[1].y = 0x80; v[1].z = 0;
+        v[2].u = 0x3C; v[2].v = 0; v[2].x = 0x20; v[2].y = 0; v[2].z = 0;
+        v[3].u = 0x78; v[3].v = 0x110; v[3].x = 0x40; v[3].y = 0x80; v[3].z = 0;
+        v[4].u = 0x78; v[4].v = 0; v[4].x = 0x40; v[4].y = 0; v[4].z = 0;
+        v[5].u = 0xB4; v[5].v = 0x110; v[5].x = 0x60; v[5].y = 0x80; v[5].z = 0;
+        v[6].u = 0xB4; v[6].v = 0; v[6].x = 0x60; v[6].y = 0; v[6].z = 0;
+        v[7].u = 0xF0; v[7].v = 0x110; v[7].x = 0x80; v[7].y = 0x80; v[7].z = 0;
+        v[8].u = 0xF0; v[8].v = 0; v[8].x = 0x80; v[8].y = 0; v[8].z = 0;
+        v[9].u = 0x12C; v[9].v = 0x110; v[9].x = 0xA0; v[9].y = 0x80; v[9].z = 0;
+        v[10].u = 0x12C; v[10].v = 0; v[10].x = 0xA0; v[10].y = 0; v[10].z = 0;
+        v[11].u = 0x168; v[11].v = 0x110; v[11].x = 0xC4; v[11].y = 0x80; v[11].z = 0;
+        v[12].u = 0x168; v[12].v = 0; v[12].x = 0xC0; v[12].y = 0; v[12].z = 0;
+        v[13].u = 0x1A4; v[13].v = 0x110; v[13].x = 0xE0; v[13].y = 0x80; v[13].z = 0;
+        v[14].u = 0x1A4; v[14].v = 0; v[14].x = 0xE0; v[14].y = 0; v[14].z = 0;
+        v[15].u = 0x1E0; v[15].v = 0x110; v[15].x = 0x100; v[15].y = 0x80; v[15].z = 0;
+        sceGuEnable(9);
+        func_08996FA8(a0);
+        sceGuDrawArray(6, 0x800102, 0x10, 0, v);
+    }
+    func_089963E4(state);
+    sceGuDrawBufferList(1, (D_08A29758 & 1) ? (void *)0x44000 : (void *)0, 0x200);
+    sceGuScissor(0, 0, 0x1E0, 0x110);
+}
