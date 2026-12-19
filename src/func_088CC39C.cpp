@@ -1,0 +1,81 @@
+extern "C" {
+
+typedef struct {
+    float x, y;
+    int w, h;
+} Rect;
+typedef struct {
+    int rgba;
+} Color;
+typedef struct {
+    int f00;
+    void *f04;
+    int f08;
+    int f0C;
+    int f10;
+    int f14;
+} Sub4C;
+typedef struct {
+    char pad00[0x4C];
+    Sub4C *f4C;
+    char f50[0x24];
+    int f74;
+    char pad78[0x18];
+    Rect f90;
+    char padA0[0x14];
+    int fB4;
+    int fB8;
+} Obj;
+extern char D_089BCB6C[1];
+extern char D_089BCAE0[1];
+extern char D_089BCB1C[1];
+extern char D_089BCB64[1];
+extern int Mob_FindPart(void *, const char *);
+extern void func_088E4D58(void *, int, Rect *);
+extern Color func_088E523C(void *, int);
+extern void func_088B7B20(void *, int, Color);
+void func_088CC39C(Obj *s) {
+    int p0 = Mob_FindPart(s->f4C->f04, D_089BCB6C);
+    int p1 = Mob_FindPart(s->f4C->f04, D_089BCAE0);
+    int p2 = Mob_FindPart(s->f4C->f04, D_089BCB1C);
+    Rect r0;
+    Rect r10, r20, r30;
+    Rect r40, r50, r60;
+    Rect r70, r80, r90;
+    Rect rA0;
+    if (s->f4C->f14 == 2) {
+        func_088E4D58(s->f4C->f04, p0, &r40);
+        func_088E4D58(s->f4C->f04, p1, &r50);
+        func_088E4D58(s->f4C->f04, p2, &r60);
+        func_088E4D58(s->f4C->f04, p0 + 4, &r10);
+        func_088E4D58(s->f4C->f04, p1 + 4, &r20);
+        func_088E4D58(s->f4C->f04, p2 + 4, &r30);
+    } else if (s->fB4 != s->fB8) {
+        func_088E4D58(s->f4C->f04, p0, &r40);
+        func_088E4D58(s->f4C->f04, p1, &r50);
+        func_088E4D58(s->f4C->f04, p2, &r60);
+        func_088E4D58(s->f4C->f04, p0 + 1, &r70);
+        func_088E4D58(s->f4C->f04, p1 + 1, &r80);
+        func_088E4D58(s->f4C->f04, p2 + 1, &r90);
+        func_088E4D58(s->f4C->f04, p0 + 4, &r10);
+        func_088E4D58(s->f4C->f04, p1 + 4, &r20);
+        func_088E4D58(s->f4C->f04, p2 + 4, &r30);
+    }
+    int p3 = Mob_FindPart(s->f4C->f04, D_089BCB64);
+    if (p3 != -1) {
+        Color c0 = func_088E523C(s->f4C->f04, p3);
+        Color c1 = c0;
+        Color c2 = c0;
+        Color *pc0 = &c0;
+        Color *pc1 = &c1;
+        for (int i = 0; i < s->f74; i++) {
+            func_088B7B20(s->f50, i, c2);
+        }
+        func_088E4D58(s->f4C->f04, p3, &r0);
+        rA0.x = r0.x;
+        rA0.y = r0.y;
+        s->f90 = rA0;
+    }
+}
+
+}
