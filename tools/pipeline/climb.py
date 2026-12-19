@@ -360,9 +360,91 @@ def m_braces(seg):
     return out
 
 
-MUTS = [m_swap_ifelse, m_swap_adjacent, m_dead_assign, m_addr_taken, m_truth, m_float_inplace, m_operand_local, m_merge_res, m_swap_decl, m_commute, m_split_init, m_compound, m_ternary, m_rename, m_braces]
-WEIGHTS = [4, 4, 2, 2, 2, 1, 2, 1, 3, 2, 2, 1, 1, 1, 1]
 
+
+def m_chain(seg):
+    out = []
+    for m in re.finditer(r'\n(\s+)([\w\.\->\[\]]+) = ([^;\n]+);\n\1([\w\.\->\[\]]+) = \2;', seg):
+        ind, a, e, b = m.groups()
+        out.append((m.start(), m.end(), '\n%s%s = %s = %s;' % (ind, b, a, e)))
+    for m in re.finditer(r'\n(\s+)([\w\.\->\[\]]+) = ([\w\.\->\[\]]+) = ([^;\n]+);', seg):
+        ind, a, b, e = m.groups()
+        out.append((m.start(), m.end(), '\n%s%s = %s = %s;' % (ind, b, a, e)))
+    return out
+
+
+def m_else_self(seg):
+    out = []
+    for m in re.finditer(r'\n(\s+)else if \([^\n]*\) ([\w\.\->]+) = [^;\n]+;(?!\n\s+else)', seg):
+        ind, v = m.group(1), m.group(2)
+        out.append((m.end(), m.end(), '\n%selse %s = %s;' % (ind, v, v)))
+    return out
+
+
+def m_hoist_decl(seg):
+    out = []
+    lines = seg.split('\n')
+    offs = []
+    pos = 0
+    for l in lines:
+        offs.append(pos)
+        pos += len(l) + 1
+    for i, l in enumerate(lines):
+        m = re.match(r'^(\s+)([A-Z]\w*|int|float|unsigned int|void \*) (\w+);$', l)
+        if not m:
+            continue
+        ind = len(m.group(1))
+        for j in range(i - 1, -1, -1):
+            lj = lines[j]
+            if lj.strip() == '':
+                continue
+            if lj.rstrip().endswith('{') and len(lj) - len(lj.lstrip()) < ind:
+                k = j - 1
+                while k >= 0 and not (lines[k].rstrip().endswith('{') and len(lines[k]) - len(lines[k].lstrip()) < ind - 4):
+                    k -= 1
+                if k >= 0:
+                    newl = ' ' * (ind - 4) + l.strip()
+                    a = offs[i]
+                    b = offs[i] + len(l) + 1
+                    ins = offs[k + 1]
+                    s2 = seg[:a] + seg[b:]
+                    s2 = s2[:ins] + newl + '\n' + s2[ins:]
+                    out.append((0, len(seg), s2))
+                break
+    return out
+
+
+def m_operand_hoist(seg):
+    out = []
+    lines = seg.split('\n')
+    offs = []
+    pos = 0
+    for l in lines:
+        offs.append(pos)
+        pos += len(l) + 1
+    for i, l in enumerate(lines):
+        for m in re.finditer(r's->pc\[(\d+)\]', l):
+            ind = len(l) - len(l.lstrip())
+            for j in range(i, -1, -1):
+                lj = lines[j]
+                mj = re.match(r'^(\s+)(?:else )?if \(', lj)
+                if mj and (len(mj.group(1)) < ind or j == i):
+                    if j == i and lj.strip().startswith('if (') and m.start() < l.index(')'):
+                        break
+                    k = j
+                    while lines[k].lstrip().startswith('else') and k > 0:
+                        k -= 1
+                    ii = ' ' * (len(lines[k]) - len(lines[k].lstrip()))
+                    name = 'op%s_%d' % (m.group(1), i)
+                    s2 = seg[:offs[i] + m.start()] + name + seg[offs[i] + m.end():]
+                    s2 = s2[:offs[k]] + '%sint %s = s->pc[%s];\n' % (ii, name, m.group(1)) + s2[offs[k]:]
+                    out.append((0, len(seg), s2))
+                    break
+    return out
+
+
+MUTS = [m_swap_ifelse, m_swap_adjacent, m_dead_assign, m_addr_taken, m_truth, m_float_inplace, m_operand_local, m_merge_res, m_swap_decl, m_commute, m_split_init, m_compound, m_ternary, m_rename, m_braces, m_chain, m_else_self, m_hoist_decl, m_operand_hoist]
+WEIGHTS = [4, 4, 2, 2, 2, 1, 2, 1, 3, 2, 2, 1, 1, 1, 1, 2, 1, 2, 2]
 
 def mutate(src, name, bad, rng):
     blocks = case_blocks(src, name)
