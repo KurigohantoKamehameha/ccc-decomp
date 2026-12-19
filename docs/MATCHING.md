@@ -296,6 +296,24 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   FieldScene, Game and Sound no value beat the plain -O2 defaults, so remaining near misses are source
   shape, not settings. Never commit a pragma.
 
+- From the compiler manual (reference only):
+  - Aliasing at -O2 is declaration-based, not type-based (`relaxalias=0`, like GCC -fno-strict-aliasing).
+    Two fields of the same base pointer, or two distinct named objects, are independent; a store through
+    one pointer is assumed to hit a load through any other pointer whatever the types. So a reload that
+    stays below a store means the two accesses go through different pointers (or a union member); a load
+    hoisted above a store means same base or named object. Casting the pointer type does not help.
+  - Evaluation order is only fixed between zones: full expressions, `&&`/`||`/`?:`/`,`, and the point just
+    before a call. Inside a zone (and with zone=1 across zones) SNC picks the order, which is why splitting
+    an operand read into its own statement (`int x = *a;`) moves loads.
+  - mopt=3 moves computations to their earliest compute point (common subexpressions, loop invariants),
+    which is what hoists addresses such as `&g_Global` to function entry when several cases use it.
+  - Global allocation is priority-based graph colouring; scheduling pass 1 runs after it with register
+    pressure in mind, then local allocation, then scheduling pass 2. Interprocedural allocation (callers
+    using scratch registers across calls to same-file callees) is not visible in the script ops, so
+    compiling one function alone is valid.
+  - inllev=0 at -O2: only functions declared inline or defined in a class are inlined.
+  - Unsuffixed float constants are double (`singleconst=0`).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
