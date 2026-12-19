@@ -267,6 +267,14 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   offsets; an aligned three-float bound instead of a four-float vector fixes a copy; branch-specific
   vector locals with explicit XYZ copies fix stack layout where a shared inline difference helper did not.
 
+- Codex batch (battle movement, skills, events) found: returning C++ `bool` can drop a saved register;
+  a struct passed by value reproduces the caller-side copies; declaring a vector local between two
+  others moves the stack offsets of everything after it (locals are laid out in declaration order);
+  a byte array address kept in an `unsigned int` local gives the original `addu` operand order;
+  reading a byte field through a byte-typed view keeps `lbu` instead of a word load and mask; taking
+  an output pointer before initialising another pointer fixes call-argument order; arrays of a
+  struct with a constructor need a default constructor.
+
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
   copyp=2, fcm=1, flow=1, inllev=0, mopt=3, reg=1, sched=2, unroll=0, xopt=2, zone=1. `-O3` only
