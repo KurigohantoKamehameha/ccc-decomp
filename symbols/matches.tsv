@@ -101,6 +101,7 @@ src/Field_RequestLevelPak.c	08959190	SNC 1.2.7503.0	-O2
 src/Field_RequestMapPak.cpp	0895DFC4	SNC 1.2.7503.0	-O2 CPP
 src/Field_RequestResidentPak.c	08966138	SNC 1.2.7503.0	-O2
 src/FileSys_Init.c	0890C3E4	SNC 1.2.7503.0	-O2
+src/File_Free.c	0890C958	SNC 1.2.7503.0	-O2
 src/Flag_SetFloorObject.cpp	08806140	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Flag_SetObject.cpp	08805F28	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Flag_Split.cpp	0883FE80	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -269,6 +270,7 @@ src/Script_ReadOpOperands2.c	0893A440	SNC 1.2.7503.0	-O2
 src/Script_ReadOperand.c	0893A568	SNC 1.2.7503.0	-O2
 src/Script_Run.cpp	0893A944	SNC 1.2.7503.0	-O2 CPP
 src/Script_RunAt.cpp	0893AC58	SNC 1.2.7503.0	-O2 CPP
+src/Script_Update.c	0893AAD4	SNC 1.2.7503.0	-O2
 src/Script_UpdateSub.c	0893ACD4	SNC 1.2.7503.0	-O2
 src/Se_Play.cpp	088BBB48	SNC 1.2.7503.0	-O2 CPP
 src/ServantAtk_Get.c	08824564	SNC 1.2.7503.0	-O2
@@ -4101,6 +4103,7 @@ src/func_089441DC.cpp	089441DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089441E8.cpp	089441E8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089441FC.cpp	089441FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08944210.c	08944210	SNC 1.2.7503.0	-O2
+src/func_08944270.c	08944270	SNC 1.2.7503.0	-O2
 src/func_08944400.c	08944400	SNC 1.2.7503.0	-O2
 src/func_08944534.c	08944534	SNC 1.2.7503.0	-O2
 src/func_089446B0.c	089446B0	SNC 1.2.7503.0	-O2
