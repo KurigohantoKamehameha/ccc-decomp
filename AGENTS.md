@@ -49,6 +49,8 @@ which one each source uses. CRI middleware uses GCC 3.3.3. decomp.me has the sam
 4. Near misses: `tools/pipeline/climb.py FILE` (rewrites only the cases that still differ, using the
    patterns below, and keeps whatever scores better), `tools/pipeline/variants.py`,
    `tools/sdiff.py NAME FILE C|CPP --all`, the permuter (`tools/snperm.py`, see README).
+   For register or spill differences, `tools/pipeline/sncra.py NAME FILE CPP` prints the allocator's own
+   priorities and choices for our build.
 5. Save and verify: `python3 tools/collect.py <dir>`, then `python3 tools/build.py` (must print OK).
 6. Stop rule: when only s-register numbers differ after two or three rounds, log it and move on.
 

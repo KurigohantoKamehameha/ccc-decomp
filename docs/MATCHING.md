@@ -287,6 +287,20 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - `t = u; Len(t)` inside a loop with `t` declared outside it, plus an unused `P *pu = &u;`, gives the
   target's mix: `t.x` stored as an int and reloaded, `u` written as floats and `u.w` reloaded each pass.
 
+- Register allocation can be read from the compiler itself: `python3 tools/pipeline/sncra.py NAME FILE CPP`
+  runs the two compiler stages with the code generator's built-in global-allocation trace and prints every
+  live range with its priority, whether it crosses a call, its interference count, the source variable or
+  expression behind it, and the register it got (or SPILL). Findings so far:
+  - The colours the global allocator picks are renumbered afterwards in order of first use, which is why
+    saved registers follow definition order. What the allocator really decides is which values share a
+    register and which are spilled; compare those, not register names.
+  - A spilled variable in our build means its live range lost on priority (uses per block, lower when it
+    spans calls) to something else; the trace says to what.
+  - `if (x < 1) x = 1; else if (x > 4) x = 4;` builds a merged temporary (".rad") for the result and copies
+    it back; adding `else x = x;` makes SNC write x directly in both arms, as the original did in Chara 133.
+  - Literal constants used several times become one function-wide invariant value (`OP_ILDLIT`) with its own
+    live range and priority; it can take a saved register away from a variable.
+
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
   copyp=2, fcm=1, flow=1, inllev=0, mopt=3, reg=1, sched=2, unroll=0, xopt=2, zone=1. `-O3` only
