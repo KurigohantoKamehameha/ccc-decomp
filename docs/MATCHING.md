@@ -241,6 +241,9 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - When the target keeps the script pc in v0 (the return register) through the whole function, there is
   no `pc` local: write `s->pc += 2; return s->pc;` and end with `s->pc = ...; return s->pc;`
   (ScriptOp_Flow).
+- A `default: break;` written as the last label moves the code after the switch to the end of the
+  function (the target jumps there from case 0 with `b`); without it SNC places that block right after
+  the first empty case (ScriptOp_Flow).
 
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
