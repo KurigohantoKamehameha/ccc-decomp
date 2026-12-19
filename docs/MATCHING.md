@@ -320,6 +320,25 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   A sweep of the less common control variables (cih, jnm, jnmlev, dejnm, intedge, fltedge, domain, space,
   alnstd, alnref, gprreserve, ...) on ScriptOp_14 and ScriptOp_19 found nothing better than the defaults.
 
+- Scheduler findings from `-tt19,2048` (pass 1): pass 1 runs in register-pressure mode
+  (`zp_pick_reg_min`) and picks the ready instruction with the LOWEST priority; ties go to source order.
+  Things that followed from reading it:
+  - A struct temporary copied to a pointer destination (`P f; f.x = ...; *dst = f;`) loads the uninitialised
+    word early unless the temporary's address is taken (`P *pf = &f;`); with it, the load waits behind the
+    destination stores as in the original (ScriptOp_19's FAR fills).
+  - A helper that needs its input address computed before its output address writes
+    `const P *pv = &v; V3 r; Vfpu_...(&r, pv, ...)`.
+  - When the target reloads `s->pc` on both paths around a null check but we reuse the dispatch value
+    (`beql` with `addiu a0, a0, k` in the slot), read the call's operands before the check.
+  - Byte-offset string skips `(int *)((char *)p + (k * sizeof(int) + sizeof(int)))` keep the add of the
+    base last, as in ScriptOp_1E and Params.
+  - A clamp written `MinF(MaxF(v, lo), hi)` with `MaxF { float r = b; if (!(a < b)) r = a; }` and
+    `MinF { float r = b; if (a <= b) r = a; }` gives the original's compare-against-variable form.
+- Locals are laid out in declaration order walking into nested blocks: a variable the original places
+  before an inner block's locals was declared in the enclosing block.
+- climb.py's operand swap used to turn `a + b * c` into `b + a * c`; fixed, but climber outputs made
+  before 2026-12-20 can contain such changes and should be checked before they are built on.
+
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
   copyp=2, fcm=1, flow=1, inllev=0, mopt=3, reg=1, sched=2, unroll=0, xopt=2, zone=1. `-O3` only
