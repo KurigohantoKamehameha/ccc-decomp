@@ -1,0 +1,43 @@
+#include "game/character_data.h"
+extern "C" {
+#include "game/funcs.h"
+extern void *func_088E1A24(unsigned, int);
+extern void func_088E418C(void *);
+extern void func_088E41B8(void *, void *);
+extern char D_08B64DE8[1], D_089AF708[1], D_089AF71C[1];
+extern int sprintf(char *, const char *, ...);
+}
+
+inline void *operator new(unsigned n) { return Mem_New(n); }
+inline void *operator new(unsigned, void *p) { return p; }
+
+extern "C" CharacterData *Chara_LoadData(int id, unsigned flags, int arg10, int arg0C, unsigned char mode)
+{
+    char path[64];
+    if (id == -1) return 0;
+    CharacterData *entry = func_0881E868(id);
+    if (entry) return entry;
+    if (mode) entry = new (func_088E1A24(sizeof(CharacterData), 1)) CharacterData;
+    else entry = new CharacterData;
+
+    func_088E418C(&entry->owner);
+    entry->owner = entry;
+    entry->id = id;
+    entry->flags = flags;
+    entry->f10 = arg10;
+    entry->f0C = arg0C;
+    entry->group = -1;
+    for (int i = 0; i < 8; ++i) entry->parts[i] = 0;
+    entry->f270 = 0;
+    entry->f274 = 0;
+    entry->f18 = 0;
+    entry->f1C = 0;
+    entry->group = func_08821F2C(id);
+    func_088E41B8(D_08B64DE8, &entry->owner);
+    if (entry->flags & 0x1000)
+        sprintf(path, D_089AF708, D_08B64458[func_08821F2C(id)]);
+    else
+        sprintf(path, D_089AF71C, D_08B64458[func_08821F2C(id)]);
+    entry->file = File_Load(path, 0, 0, -1, 0, 0);
+    return entry;
+}

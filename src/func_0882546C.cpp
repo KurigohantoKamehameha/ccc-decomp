@@ -1,0 +1,52 @@
+#include "game/skill_set.h"
+extern "C" {
+#include "game/funcs.h"
+}
+
+struct SkillEntry {
+    short id, requirement, first, second, third;
+};
+
+struct SkillTable {
+    SkillEntry primary[10];
+    SkillEntry secondary[6];
+    int reserved;
+    short special;
+};
+
+extern "C" SkillTable *D_08A2D604[26];
+extern "C" int func_08825410(const SkillEntry *, int, unsigned char);
+
+extern "C" int func_0882546C(int character, int set, int group, int index, unsigned char unlock)
+{
+    int result = -1;
+    int row = set - 40;
+    if (row >= 26) return -1;
+    int servant = g_Save.servant;
+    switch (group) {
+    case 0:
+        if (index < 10) {
+            SkillEntry entry = D_08A2D604[row]->primary[index];
+            result = func_08825410(&entry, servant, unlock);
+        }
+        break;
+    case 1:
+        if (index < 6) {
+            SkillEntry entry = D_08A2D604[row]->secondary[index];
+            result = func_08825410(&entry, servant, unlock);
+        }
+        break;
+    case 5: {
+        int available = 1;
+        if (set >= 40 && set < 46 && !Flag_Get(31)) available = 0;
+        else if (set >= 46 && set < 52 && !Flag_Get(32)) available = 0;
+        else if (set >= 52 && set < 58 && !Flag_Get(33)) available = 0;
+        else if (set >= 58 && set < 64 && !Flag_Get(34)) available = 0;
+        if (unlock) available = 1;
+        if (available) result = D_08A2D604[row]->special;
+        else result = -1;
+        break;
+    }
+    }
+    return result;
+}

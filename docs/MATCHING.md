@@ -259,6 +259,13 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   folds to the `or` alone (ScriptOp_1E case 107).
 - Zeroed vectors written through a temporary (`P z; z.x = z.y = z.z = 0; C.pos = z;`) give the stack
   stores plus the integer copy with the uninitialised w (ScriptOp_1E).
+- Codex batch (Chara_LoadData and the skill/damage helpers) found: a switch whose case ranges share one
+  return (`case 154: case 158 ... case 182: return x;`) closes a 20-instruction gap; an inline do-while
+  helper for a channel traversal fixed six register differences; an unsigned counter gives the right
+  compare operand order; reading through `unsigned char *` gives `lbu` with the original displacement;
+  a local scale (`float k = ...; k * atk`) fixes `mul.s` operand order; a local Rng object restores stack
+  offsets; an aligned three-float bound instead of a four-float vector fixes a copy; branch-specific
+  vector locals with explicit XYZ copies fix stack layout where a shared inline difference helper did not.
 
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
