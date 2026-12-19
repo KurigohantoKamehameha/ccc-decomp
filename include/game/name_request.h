@@ -1,0 +1,26 @@
+#ifndef GAME_NAME_REQUEST_H
+#define GAME_NAME_REQUEST_H
+
+typedef struct {
+    int index;
+    char last[12], first[12], nick[12];
+    unsigned char x, y;
+} Request;
+
+typedef struct {
+    char pad[0x2A8];
+    char state[0x14];
+    Request request;
+    char gap2E8[0x40];
+    int first, last, nick;
+    char gap334[0xC];
+    unsigned char nextField;
+} Screen;
+
+extern void Se_Play(int);
+extern void func_089A2388(void *, Request *);
+extern const char *D_08A28C44;
+extern int memcmp(const void *, const void *, unsigned);
+extern void *memcpy(void *, const void *, unsigned);
+
+#endif
