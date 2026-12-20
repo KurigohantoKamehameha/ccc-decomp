@@ -18,7 +18,7 @@ extern char D_089BD74C[1];
 extern char D_089BD760[1];
 int sprintf(char *, const char *, ...);
 int func_088D7638(void *, int);
-void func_088D6078(void *, const char *, int, unsigned char, unsigned char);
+void Event_RequestPak(void *, const char *, int, unsigned char, unsigned char);
 void func_088DAF9C(Obj *a0, int a1, unsigned char a2, int a3, unsigned char a4) {
     char buf[0x80];
     int s4 = -1;
@@ -74,7 +74,7 @@ void func_088DAF9C(Obj *a0, int a1, unsigned char a2, int a3, unsigned char a4) 
             }
         }
         if (func_088D7638(a0->f1C0, s4) == 0) {
-            func_088D6078(a0->f1C0, buf, s4, a2, a4);
+            Event_RequestPak(a0->f1C0, buf, s4, a2, a4);
             a0->f00 = 1;
         }
     }

@@ -3,7 +3,7 @@ extern char D_089BD79C[1];
 int sprintf(char *buf, const char *fmt, ...);
 int Var_Get(int id);
 int func_088D7638(void *res, int id);
-void func_088D6078(void *res, char *name, int id, int a, int b);
+void Event_RequestPak(void *res, char *name, int id, int a, int b);
 void func_088D8024(Ev *e, int kind)
 {
     int id = -1;
@@ -18,7 +18,7 @@ void func_088D8024(Ev *e, int kind)
         else if (kind == 8)
             id = Var_Get(0xD) + 0x5D;
         if (func_088D7638(e->res, id) == 0) {
-            func_088D6078(e->res, name, id, 0, 0);
+            Event_RequestPak(e->res, name, id, 0, 0);
             e->busy = 1;
         }
     }

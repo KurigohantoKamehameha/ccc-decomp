@@ -139,6 +139,7 @@ src/DungeonLog_PushCharaMsg.c	088C1B28	SNC 1.2.7503.0	-O2
 src/DungeonMenu_Open.c	088BDA54	SNC 1.2.7503.0	-O2
 src/DungeonNext_Ctor.c	08893C74	SNC 1.2.7503.0	-O2
 src/DungeonSelect_LoadAssets.c	088CA16C	SNC 1.2.7503.0	-O2
+src/DungeonSelect_LoadPack.cpp	088CA0E4	SNC 1.2.7503.0	-O2 CPP
 src/DungeonSelect_ReleasePack.cpp	088CA49C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DungeonSelect_Unload.cpp	088CA420	SNC 1.2.7503.0	-O2
 src/DungeonSelect_UpdateOpen.c	088CA32C	SNC 1.2.7503.0	-O2
@@ -161,6 +162,9 @@ src/Event_LoadFiles2.c	088DA0D8	SNC 1.2.7503.0	-O2
 src/Event_LoadFilesById.c	088DA388	SNC 1.2.7503.0	-O2
 src/Event_LoadPak.cpp	088D7E48	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_Open.cpp	088D7A9C	SNC 1.2.7503.0	-O2 CPP
+src/Event_ReleaseAllPaks.c	088D6440	SNC 1.2.7503.0	-O2
+src/Event_ReleasePakById.c	088D6548	SNC 1.2.7503.0	-O2
+src/Event_RequestPak.c	088D6078	SNC 1.2.7503.0	-O2
 src/Event_Setup.cpp	088D9BA8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_Update.c	088D7BB0	SNC 1.2.7503.0	-O2
 src/FieldMap_ReleasePak.cpp	0884AB04	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -174,6 +178,8 @@ src/FieldObj_IsStairs.cpp	088DEA60	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldObj_IsSwitch.cpp	088DEBC4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldObj_IsTreasure.cpp	088DE918	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldObj_IsWall.cpp	088DECA4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FieldObj_SetDoor.c	088DBDD0	SNC 1.2.7503.0	-O2
+src/FieldObj_SetSwitch.c	088DCC9C	SNC 1.2.7503.0	-O2
 src/FieldObj_ToggleChocolate.c	088DC08C	SNC 1.2.7503.0	-O2
 src/FieldObj_ToggleShield.c	088DC4CC	SNC 1.2.7503.0	-O2
 src/FieldObj_ToggleShieldLv1.c	088DC19C	SNC 1.2.7503.0	-O2
@@ -184,6 +190,9 @@ src/FieldScene_Dtor.cpp	08967F38	SNC 1.2.7503.0	-O2 CPP
 src/FieldScene_Load.cpp	0896973C	SNC 1.2.7503.0	-O2 CPP
 src/FieldScene_Open.cpp	08967FA0	SNC 1.2.7503.0	-O2 CPP
 src/FieldScene_Unload.c	089677BC	SNC 1.2.7503.0	-O2
+src/FieldTrap_SpawnPoison.c	0896D524	SNC 1.2.7503.0	-O2
+src/FieldTrap_SpawnStan.c	0896D34C	SNC 1.2.7503.0	-O2
+src/FieldTrap_SpawnStanTrap.c	0896D5FC	SNC 1.2.7503.0	-O2
 src/Field_Get.cpp	08967710	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_HasFlag.cpp	08968354	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_IsServantName.c	0895E5B8	SNC 1.2.7503.0	-O2
@@ -213,6 +222,7 @@ src/Font_LoadGlyphMap.cpp	088E3E2C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Font_SetCellSize.cpp	088E403C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Frame_Run.cpp	0896C7E8	SNC 1.2.7503.0	-O2 CPP
 src/Gallery_LoadAssets.c	08879628	SNC 1.2.7503.0	-O2
+src/Gallery_LoadPack.cpp	088795A0	SNC 1.2.7503.0	-O2 CPP
 src/Gallery_ReleasePack.cpp	088799DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gallery_Unload.cpp	08879960	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gallery_UpdateOpen.cpp	088798E0	SNC 1.2.7503.0	-O2 CPP
@@ -244,6 +254,7 @@ src/Heap_New.cpp	0890E784	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Heap_NewTagged.cpp	0890E7A8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Hunting_LoadAssets.cpp	088C3F48	SNC 1.2.7503.0	-O2 CPP
 src/Hunting_LoadAssets2.c	088C4BC0	SNC 1.2.7503.0	-O2
+src/Hunting_RequestPack.cpp	088C4880	SNC 1.2.7503.0	-O2 -Xc=cp
 src/IfModel_LoadAssets2.c	088D5B08	SNC 1.2.7503.0	-O2
 src/InfoMatPop_Close.cpp	08886090	SNC 1.2.7503.0	-O2 -Xc=cp
 src/InfoMatPop_Ctor.c	088864D8	SNC 1.2.7503.0	-O2
@@ -260,6 +271,7 @@ src/InfoMatrix_Dispose.c	0887C98C	SNC 1.2.7503.0	-O2
 src/InfoMatrix_Init.c	0887C734	SNC 1.2.7503.0	-O2
 src/InfoMatrix_InitGroups.c	0887DB1C	SNC 1.2.7503.0	-O2
 src/InfoMatrix_LoadAssets.cpp	08882DFC	SNC 1.2.7503.0	-O2 CPP
+src/InfoMatrix_LoadPack.cpp	0887CB88	SNC 1.2.7503.0	-O2 CPP
 src/InfoMatrix_ReleasePack.cpp	0887CDBC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/InfoMatrix_UpdatePulse.c	0887E258	SNC 1.2.7503.0	-O2
 src/Install_GetStatus.c	08914A6C	SNC 1.2.7503.0	-O2
@@ -267,6 +279,7 @@ src/Install_OpenSavedDns.cpp	0890B880	SNC 1.2.7503.0	-O2 CPP
 src/Install_Start.cpp	08914BE4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Install_Update.c	08914AE4	SNC 1.2.7503.0	-O2
 src/ItemMenu_LoadAssets.c	088878D0	SNC 1.2.7503.0	-O2
+src/ItemMenu_LoadPack.cpp	08887848	SNC 1.2.7503.0	-O2 CPP
 src/ItemMenu_ReleasePack.cpp	08887B14	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ItemMenu_Unload.cpp	08887AA4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ItemMenu_UpdateOpen.cpp	08887A24	SNC 1.2.7503.0	-O2 CPP
@@ -318,6 +331,7 @@ src/MainMenu_Dtor.c	0888A0D0	SNC 1.2.7503.0	-O2
 src/MainMenu_GetInstance.cpp	08889CA8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenu_InitGlobal.cpp	0888C95C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenu_LoadAssets.c	08889AAC	SNC 1.2.7503.0	-O2
+src/MainMenu_MakeSgPakName.cpp	088A41B4	SNC 1.2.7503.0	-O2 CPP
 src/MainMenu_MakeSgTxbPath.cpp	088A4258	SNC 1.2.7503.0	-O2 CPP
 src/MainMenu_Release.c	0888A518	SNC 1.2.7503.0	-O2
 src/MainMenu_Unload.cpp	08889C18	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -327,6 +341,7 @@ src/Mem_FreeHeap3.cpp	088E1B68	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_InitHeaps.cpp	08806DB0	SNC 1.2.7503.0	-O2 CPP
 src/Mem_New.cpp	088E1994	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_NewArray.cpp	088E19DC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Mem_NewFromHeap.cpp	088E1B9C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mission_IsDone.cpp	0888D6C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mission_LoadAssets.c	0888D86C	SNC 1.2.7503.0	-O2
 src/Mission_Open.cpp	0888D61C	SNC 1.2.7503.0	-O2 CPP
@@ -349,6 +364,7 @@ src/Movie_StopVideo.c	08917198	SNC 1.2.7503.0	-O2
 src/MsgDialog_Finish.c	08914DF0	SNC 1.2.7503.0	-O2
 src/MsgDialog_Start.c	08914E78	SNC 1.2.7503.0	-O2
 src/MsgDialog_Update.cpp	08914F28	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Mutex_Init.c	08918AF8	SNC 1.2.7503.0	-O2
 src/MyRoom_LoadAssets.c	088CD9BC	SNC 1.2.7503.0	-O2
 src/MyRoom_LoadAssets2.c	088CDB90	SNC 1.2.7503.0	-O2
 src/NameEntry_IsDone.cpp	0888EC74	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -360,16 +376,19 @@ src/NameEntry_Open.cpp	0888EBBC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/NpcPack_Release.c	08817970	SNC 1.2.7503.0	-O2
 src/NpcPack_Request.c	08817B94	SNC 1.2.7503.0	-O2
 src/OptionMenu_LoadAssets.c	08894C5C	SNC 1.2.7503.0	-O2
+src/OptionMenu_LoadPack.cpp	08894BD4	SNC 1.2.7503.0	-O2 CPP
 src/OptionMenu_ReleasePack.cpp	08894F14	SNC 1.2.7503.0	-O2 -Xc=cp
 src/OptionMenu_Unload.cpp	08894E94	SNC 1.2.7503.0	-O2 -Xc=cp
 src/OptionMenu_UpdateOpen.cpp	08894DE4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Osioki_LoadAssets.c	08899ABC	SNC 1.2.7503.0	-O2
+src/Osioki_LoadPack.c	08897D00	SNC 1.2.7503.0	-O2
 src/Osioki_MakeDatPath.cpp	08898ABC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Osioki_MakePakPath.c	08898A0C	SNC 1.2.7503.0	-O2
 src/Osioki_MakeTxbPath.cpp	08898BC4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Osioki_ReleasePack.c	088980A4	SNC 1.2.7503.0	-O2
 src/Osioki_UpdateOpen.c	088984E4	SNC 1.2.7503.0	-O2
 src/Pad_Init.cpp	0890E80C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Pak_Open.c	0890DF7C	SNC 1.2.7503.0	-O2
 src/Pak_PendingCount.cpp	0890DA38	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Pak_Release.cpp	0890D4E0	SNC 1.2.7503.0	-O2 CPP
 src/Pak_ReleaseByName.cpp	0890E15C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -394,6 +413,7 @@ src/Poem_MakeTxbPath.cpp	088D4DE8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Poem_Open.cpp	088D51D4	SNC 1.2.7503.0	-O2 CPP
 src/Poem_Unload.cpp	088D4A54	SNC 1.2.7503.0	-O2
 src/Poem_UpdateLight.c	088D4C14	SNC 1.2.7503.0	-O2
+src/Power_RegisterCallback.cpp	0890E530	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Proc_UpdateAnimations.c	08816E88	SNC 1.2.7503.0	-O2
 src/Progress_IsDone.cpp	08897068	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Progress_LoadAssets.c	088973E8	SNC 1.2.7503.0	-O2
@@ -417,6 +437,7 @@ src/SaveDialog_Finish.c	089151B0	SNC 1.2.7503.0	-O2
 src/SaveDialog_Start.c	08915264	SNC 1.2.7503.0	-O2
 src/SaveDialog_Update.cpp	089153B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveMenu_LoadAssets.c	0889B114	SNC 1.2.7503.0	-O2
+src/SaveMenu_LoadPack.cpp	0889B08C	SNC 1.2.7503.0	-O2 CPP
 src/SaveMenu_ReleasePack.cpp	0889B480	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveMenu_Unload.c	0889B3BC	SNC 1.2.7503.0	-O2
 src/SaveMenu_Update.c	0889B2AC	SNC 1.2.7503.0	-O2
@@ -501,6 +522,7 @@ src/Sg_IsAllUnlocked.cpp	0889E6AC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Sg_IsDone.cpp	0889D4C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Sg_IsUnlocked.cpp	0889E4AC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Sg_LoadAssets.cpp	088A085C	SNC 1.2.7503.0	-O2 CPP
+src/Sg_LoadPack.cpp	0889DA20	SNC 1.2.7503.0	-O2 CPP
 src/Sg_MakeDatPath.cpp	08898B40	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Sg_MakeTxbPath.cpp	08898C48	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Sg_Open.cpp	0889D41C	SNC 1.2.7503.0	-O2 CPP
@@ -543,9 +565,11 @@ src/SkillData_Get28.cpp	08824DF0	SNC 1.2.7503.0	-O2 CPP
 src/Sound_LoadBank.cpp	08911D38	SNC 1.2.7503.0	-O2 CPP
 src/Sound_PlayAt3.cpp	0891024C	SNC 1.2.7503.0	-O2 CPP
 src/Sound_PlaySeIndex.c	08911E64	SNC 1.2.7503.0	-O2
+src/Sound_StartThread.c	0891149C	SNC 1.2.7503.0	-O2
 src/StaffRoll_IsDone.cpp	088AF730	SNC 1.2.7503.0	-O2 -Xc=cp
 src/StaffRoll_Open.cpp	088AF6A8	SNC 1.2.7503.0	-O2 CPP
 src/StatusMenu_LoadAssets.c	088B0784	SNC 1.2.7503.0	-O2
+src/StatusMenu_LoadPack.cpp	088B06FC	SNC 1.2.7503.0	-O2 CPP
 src/StatusMenu_ReleasePack.cpp	088B0B90	SNC 1.2.7503.0	-O2 -Xc=cp
 src/StatusMenu_Unload.cpp	088B0B0C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/StatusMenu_UpdateOpen.c	088B0A68	SNC 1.2.7503.0	-O2
@@ -577,6 +601,8 @@ src/TriggerUse_LoadAssets.c	088C5864	SNC 1.2.7503.0	-O2
 src/TriggerUse_ReleasePack.cpp	088C5A18	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TriggerUse_RequestPack.cpp	088C5820	SNC 1.2.7503.0	-O2 CPP
 src/Tutorial_LoadAssets.c	088B629C	SNC 1.2.7503.0	-O2
+src/Tutorial_LoadPack.c	088B61FC	SNC 1.2.7503.0	-O2
+src/Tutorial_RequestPack.cpp	088B5F30	SNC 1.2.7503.0	-O2 CPP
 src/Var_Get.c	08805808	SNC 1.2.7503.0	-O2
 src/Var_Set.c	088057F4	SNC 1.2.7503.0	-O2
 src/cri/criCheap_Allocate.c	08983D88	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
@@ -2246,7 +2272,6 @@ src/func_08879088.cpp	08879088	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08879098.c	08879098	SNC 1.2.7503.0	-O2
 src/func_0887944C.c	0887944C	SNC 1.2.7503.0	-O2
 src/func_08879508.cpp	08879508	SNC 1.2.7503.0	-O2 CPP
-src/func_088795A0.cpp	088795A0	SNC 1.2.7503.0	-O2 CPP
 src/func_08879A1C.c	08879A1C	SNC 1.2.7503.0	-O2
 src/func_08879A84.cpp	08879A84	SNC 1.2.7503.0	-O2 CPP
 src/func_08879C3C.cpp	08879C3C	SNC 1.2.7503.0	-O2 CPP
@@ -2287,7 +2312,6 @@ src/func_0887C304.c	0887C304	SNC 1.2.7503.0	-O2
 src/func_0887C3AC.cpp	0887C3AC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0887C678.cpp	0887C678	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0887C93C.cpp	0887C93C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0887CB88.cpp	0887CB88	SNC 1.2.7503.0	-O2 CPP
 src/func_0887CC10.c	0887CC10	SNC 1.2.7503.0	-O2
 src/func_0887CC60.cpp	0887CC60	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0887CC88.c	0887CC88	SNC 1.2.7503.0	-O2
@@ -2323,7 +2347,6 @@ src/func_08887110.cpp	08887110	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08887584.c	08887584	SNC 1.2.7503.0	-O2
 src/func_08887670.c	08887670	SNC 1.2.7503.0	-O2
 src/func_08887758.cpp	08887758	SNC 1.2.7503.0	-O2 CPP
-src/func_08887848.cpp	08887848	SNC 1.2.7503.0	-O2 CPP
 src/func_08887B54.cpp	08887B54	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08887B60.cpp	08887B60	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08887B7C.cpp	08887B7C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2481,7 +2504,6 @@ src/func_08894860.cpp	08894860	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088948A0.c	088948A0	SNC 1.2.7503.0	-O2
 src/func_088949A0.cpp	088949A0	SNC 1.2.7503.0	-O2 CPP
 src/func_08894A9C.c	08894A9C	SNC 1.2.7503.0	-O2
-src/func_08894BD4.cpp	08894BD4	SNC 1.2.7503.0	-O2 CPP
 src/func_08894F54.cpp	08894F54	SNC 1.2.7503.0	-O2 CPP
 src/func_08894F84.c	08894F84	SNC 1.2.7503.0	-O2
 src/func_08895094.cpp	08895094	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2524,7 +2546,6 @@ src/func_08897A8C.cpp	08897A8C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08897ACC.cpp	08897ACC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08897B04.c	08897B04	SNC 1.2.7503.0	-O2
 src/func_08897C38.cpp	08897C38	SNC 1.2.7503.0	-O2 CPP
-src/func_08897D00.c	08897D00	SNC 1.2.7503.0	-O2
 src/func_08897DB0.c	08897DB0	SNC 1.2.7503.0	-O2
 src/func_08897EA8.c	08897EA8	SNC 1.2.7503.0	-O2
 src/func_08897F64.c	08897F64	SNC 1.2.7503.0	-O2
@@ -2566,7 +2587,6 @@ src/func_0889AC50.cpp	0889AC50	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0889AC90.cpp	0889AC90	SNC 1.2.7503.0	-O2 CPP
 src/func_0889AE04.cpp	0889AE04	SNC 1.2.7503.0	-O2 CPP
 src/func_0889AFB0.c	0889AFB0	SNC 1.2.7503.0	-O2
-src/func_0889B08C.cpp	0889B08C	SNC 1.2.7503.0	-O2 CPP
 src/func_0889B4C0.cpp	0889B4C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0889B4CC.c	0889B4CC	SNC 1.2.7503.0	-O2
 src/func_0889B5A8.c	0889B5A8	SNC 1.2.7503.0	-O2
@@ -2611,7 +2631,6 @@ src/func_0889D4D0.cpp	0889D4D0	SNC 1.2.7503.0	-O2 CPP
 src/func_0889D550.c	0889D550	SNC 1.2.7503.0	-O2
 src/func_0889D798.c	0889D798	SNC 1.2.7503.0	-O2
 src/func_0889D90C.cpp	0889D90C	SNC 1.2.7503.0	-O2 CPP
-src/func_0889DA20.cpp	0889DA20	SNC 1.2.7503.0	-O2 CPP
 src/func_0889DAA8.cpp	0889DAA8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0889DAF4.c	0889DAF4	SNC 1.2.7503.0	-O2
 src/func_0889DCE4.c	0889DCE4	SNC 1.2.7503.0	-O2
@@ -2669,7 +2688,6 @@ src/func_088A3D70.cpp	088A3D70	SNC 1.2.7503.0	-O2 CPP
 src/func_088A3DE8.cpp	088A3DE8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088A3E14.cpp	088A3E14	SNC 1.2.7503.0	-O2 CPP
 src/func_088A40A0.c	088A40A0	SNC 1.2.7503.0	-O2
-src/func_088A41B4.cpp	088A41B4	SNC 1.2.7503.0	-O2 CPP
 src/func_088A42FC.c	088A42FC	SNC 1.2.7503.0	-O2
 src/func_088A438C.c	088A438C	SNC 1.2.7503.0	-O2
 src/func_088A4568.c	088A4568	SNC 1.2.7503.0	-O2
@@ -2710,7 +2728,6 @@ src/func_088AFFE0.cpp	088AFFE0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088AFFF0.cpp	088AFFF0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B0260.cpp	088B0260	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B04C0.c	088B04C0	SNC 1.2.7503.0	-O2
-src/func_088B06FC.cpp	088B06FC	SNC 1.2.7503.0	-O2 CPP
 src/func_088B08DC.cpp	088B08DC	SNC 1.2.7503.0	-O2 CPP
 src/func_088B0BD0.cpp	088B0BD0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B0F68.cpp	088B0F68	SNC 1.2.7503.0	-O2 CPP
@@ -2738,13 +2755,11 @@ src/func_088B54F0.cpp	088B54F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B5EA4.cpp	088B5EA4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B5EB4.cpp	088B5EB4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B5EF4.cpp	088B5EF4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B5F30.cpp	088B5F30	SNC 1.2.7503.0	-O2 CPP
 src/func_088B5F80.cpp	088B5F80	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6010.cpp	088B6010	SNC 1.2.7503.0	-O2 CPP
 src/func_088B607C.c	088B607C	SNC 1.2.7503.0	-O2
 src/func_088B6170.cpp	088B6170	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B61D4.cpp	088B61D4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B61FC.c	088B61FC	SNC 1.2.7503.0	-O2
 src/func_088B6A88.cpp	088B6A88	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6C24.cpp	088B6C24	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6C50.cpp	088B6C50	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3031,7 +3046,6 @@ src/func_088C47CC.cpp	088C47CC	SNC 1.2.7503.0	-O2 CPP
 src/func_088C4814.cpp	088C4814	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088C4824.cpp	088C4824	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088C485C.cpp	088C485C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088C4880.cpp	088C4880	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088C48EC.cpp	088C48EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088C495C.cpp	088C495C	SNC 1.2.7503.0	-O2 CPP
 src/func_088C49C8.c	088C49C8	SNC 1.2.7503.0	-O2
@@ -3090,7 +3104,6 @@ src/func_088C9E6C.cpp	088C9E6C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088C9E78.c	088C9E78	SNC 1.2.7503.0	-O2
 src/func_088C9EE8.c	088C9EE8	SNC 1.2.7503.0	-O2
 src/func_088C9FF4.c	088C9FF4	SNC 1.2.7503.0	-O2
-src/func_088CA0E4.cpp	088CA0E4	SNC 1.2.7503.0	-O2 CPP
 src/func_088CA4DC.cpp	088CA4DC	SNC 1.2.7503.0	-O2 CPP
 src/func_088CA514.c	088CA514	SNC 1.2.7503.0	-O2
 src/func_088CA65C.cpp	088CA65C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3210,11 +3223,8 @@ src/func_088D5D50.cpp	088D5D50	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D5D88.cpp	088D5D88	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D5DB8.cpp	088D5DB8	SNC 1.2.7503.0	-O2 CPP
 src/func_088D6014.cpp	088D6014	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088D6078.c	088D6078	SNC 1.2.7503.0	-O2
 src/func_088D61DC.c	088D61DC	SNC 1.2.7503.0	-O2
 src/func_088D6278.c	088D6278	SNC 1.2.7503.0	-O2
-src/func_088D6440.c	088D6440	SNC 1.2.7503.0	-O2
-src/func_088D6548.c	088D6548	SNC 1.2.7503.0	-O2
 src/func_088D6684.c	088D6684	SNC 1.2.7503.0	-O2
 src/func_088D6718.c	088D6718	SNC 1.2.7503.0	-O2
 src/func_088D6788.cpp	088D6788	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3318,8 +3328,6 @@ src/func_088DB928.c	088DB928	SNC 1.2.7503.0	-O2
 src/func_088DB9D0.cpp	088DB9D0	SNC 1.2.7503.0	-O2
 src/func_088DBC54.c	088DBC54	SNC 1.2.7503.0	-O2
 src/func_088DBCBC.c	088DBCBC	SNC 1.2.7503.0	-O2
-src/func_088DBDD0.c	088DBDD0	SNC 1.2.7503.0	-O2
-src/func_088DCC9C.c	088DCC9C	SNC 1.2.7503.0	-O2
 src/func_088DCE14.cpp	088DCE14	SNC 1.2.7503.0	-O2
 src/func_088DCF04.cpp	088DCF04	SNC 1.2.7503.0	-O2
 src/func_088DCFEC.c	088DCFEC	SNC 1.2.7503.0	-O2
@@ -3386,7 +3394,6 @@ src/func_088E162C.c	088E162C	SNC 1.2.7503.0	-O2
 src/func_088E16C8.cpp	088E16C8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E16F4.cpp	088E16F4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E1704.cpp	088E1704	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088E1B9C.cpp	088E1B9C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E1BEC.cpp	088E1BEC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E1C10.cpp	088E1C10	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E257C.cpp	088E257C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3851,10 +3858,8 @@ src/func_0890DA30.cpp	0890DA30	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890DA58.cpp	0890DA58	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890DAC8.c	0890DAC8	SNC 1.2.7503.0	-O2
 src/func_0890DB94.cpp	0890DB94	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0890DF7C.c	0890DF7C	SNC 1.2.7503.0	-O2
 src/func_0890E0F0.cpp	0890E0F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E4F0.cpp	0890E4F0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0890E530.cpp	0890E530	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E5A0.cpp	0890E5A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E5AC.cpp	0890E5AC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E5BC.cpp	0890E5BC	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3915,7 +3920,6 @@ src/func_08911308.cpp	08911308	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08911384.cpp	08911384	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089113C0.cpp	089113C0	SNC 1.2.7503.0	-O2
 src/func_08911478.cpp	08911478	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0891149C.c	0891149C	SNC 1.2.7503.0	-O2
 src/func_08911574.cpp	08911574	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089115C0.c	089115C0	SNC 1.2.7503.0	-O2
 src/func_08911604.cpp	08911604	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4060,7 +4064,6 @@ src/func_08918510.cpp	08918510	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08918554.c	08918554	SNC 1.2.7503.0	-O2
 src/func_08918660.cpp	08918660	SNC 1.2.7503.0	-O2 CPP
 src/func_08918770.cpp	08918770	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08918AF8.c	08918AF8	SNC 1.2.7503.0	-O2
 src/func_08918B5C.c	08918B5C	SNC 1.2.7503.0	-O2
 src/func_08918BA4.cpp	08918BA4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08918BE4.cpp	08918BE4	SNC 1.2.7503.0	-O2 CPP
@@ -5100,10 +5103,7 @@ src/func_0896D128.cpp	0896D128	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896D138.cpp	0896D138	SNC 1.2.7503.0	-O2 CPP
 src/func_0896D2BC.cpp	0896D2BC	SNC 1.2.7503.0	-O2 CPP
 src/func_0896D304.cpp	0896D304	SNC 1.2.7503.0	-O2 CPP
-src/func_0896D34C.c	0896D34C	SNC 1.2.7503.0	-O2
 src/func_0896D4A0.c	0896D4A0	SNC 1.2.7503.0	-O2
-src/func_0896D524.c	0896D524	SNC 1.2.7503.0	-O2
-src/func_0896D5FC.c	0896D5FC	SNC 1.2.7503.0	-O2
 src/func_0896DAEC.c	0896DAEC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O3 -G0
 src/func_0896DD98.c	0896DD98	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O3 -G0
 src/func_0899EFF8.cpp	0899EFF8	SNC 1.2.7503.0	-O2 CPP
@@ -5467,7 +5467,6 @@ src/func_089A5AE8.cpp	089A5AE8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089A5B0C.cpp	089A5B0C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089A6794.cpp	089A6794	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089A67A0.cpp	089A67A0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/gu/func_08995B2C.c	08995B2C	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers -fpsp-reassoc
 src/gu/func_08996128.c	08996128	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
 src/gu/func_08996204.c	08996204	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
 src/gu/func_08996680.c	08996680	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
@@ -5525,6 +5524,7 @@ src/gu/sceGuDrawBuffer.c	089962CC	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mab
 src/gu/sceGuDrawBufferList.c	089968A0	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers -fpsp-reassoc
 src/gu/sceGuEnable.c	08996944	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/gu/sceGuGetMemory.c	0899669C	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers -fpsp-reassoc
+src/gu/sceGuInit.c	08995B2C	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers -fpsp-reassoc
 src/gu/sceGuLogicalOp.c	089975B8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/gu/sceGuOffset.c	08996F00	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/gu/sceGuPatchDivide.c	089965BC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers

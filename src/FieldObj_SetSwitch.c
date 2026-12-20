@@ -7,7 +7,7 @@ extern char D_089BDAA4[1];
 extern char D_089BDAB0[1];
 int strcmp(const char *, const char *);
 void func_088063FC(int, int);
-void func_088DCC9C(int id, int on) {
+void FieldObj_SetSwitch(int id, int on) {
     int i;
     for (i = 0; i < 4; i++) {
         Node *head = (Node *)(g_FieldObjLists[i] + 0x230);

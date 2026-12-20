@@ -7,7 +7,7 @@ extern int func_0890BB48(int, int, int *, int, int);
 extern int func_0890D900(int, const char *);
 extern void func_0890D204(Ent *, const char *, int, unsigned int, int, int, int, int);
 extern void func_0890CFB8(const char *, int, unsigned int, int, int, int, int);
-int func_0890DF7C(const char *name, unsigned int flags, int mode, int a, int b)
+int Pak_Open(const char *name, unsigned int flags, int mode, int a, int b)
 {
     char path[0x100];
     int size;

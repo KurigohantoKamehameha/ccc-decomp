@@ -6,4 +6,4 @@ extern "C" void Pak_Request(const char *, int, int, int, int);
 extern "C" void func_089A45D4(void *, int);
 extern "C" int Pak_PendingCount(void);
 extern "C" void func_089A4594(void *, const struct PMF *, bool);
-extern "C" void func_088CA0E4(struct S *s){ switch (s->st) { case 0: Pak_Request(D_089BC8C8, 0, -1, 0, 0); func_089A45D4(s->m, 1); break; case 1: if (!Pak_PendingCount()) func_089A4594(s->m, &D_089BC780, false); break; } }
+extern "C" void DungeonSelect_LoadPack(struct S *s){ switch (s->st) { case 0: Pak_Request(D_089BC8C8, 0, -1, 0, 0); func_089A45D4(s->m, 1); break; case 1: if (!Pak_PendingCount()) func_089A4594(s->m, &D_089BC780, false); break; } }

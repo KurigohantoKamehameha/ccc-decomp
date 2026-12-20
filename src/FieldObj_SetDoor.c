@@ -15,7 +15,7 @@ extern char D_089BDA18[1];
 int strcmp(const char *, const char *);
 void func_08805E58(int, int);
 struct Actor *Actor_FindByKind(int);
-void func_088DBDD0(int id, int on) {
+void FieldObj_SetDoor(int id, int on) {
     int i;
     for (i = 0; i < 4; i++) {
         Node *n;

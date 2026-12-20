@@ -17,10 +17,10 @@ unsigned int strlen(const char *);
 int sprintf(char *, const char *, ...);
 int func_088D7678(Mgr *, int);
 void func_088DAA68(Mgr *, int, int);
-void func_088D6548(Mgr *, int);
+void Event_ReleasePakById(Mgr *, int);
 int func_088D794C(Mgr *, int, int);
 int func_088D7638(Mgr *, int);
-void func_088D6078(Mgr *, const char *, int, unsigned char, unsigned char);
+void Event_RequestPak(Mgr *, const char *, int, unsigned char, unsigned char);
 int func_088D7754(Mgr *m, int arg)
 {
     char buf[128];
@@ -32,7 +32,7 @@ int func_088D7754(Mgr *m, int arg)
         k = func_088D7678(m, m->b[i].f84);
         if (k == -1) continue;
         func_088DAA68(m, m->b[i].f84, 0);
-        func_088D6548(m, m->b[i].f84);
+        Event_ReleasePakById(m, m->b[i].f84);
         v = func_088D794C(m, arg, k);
         if (k < 6 || k >= 9) continue;
         if (g_Save.area == 0x11) sprintf(buf, D_089BD724, k, arg);
@@ -41,7 +41,7 @@ int func_088D7754(Mgr *m, int arg)
         else sprintf(buf, D_089BD760, k, arg);
         if (func_088D7638(m, v)) continue;
         found = 1;
-        func_088D6078(m, buf, v, 0, 0);
+        Event_RequestPak(m, buf, v, 0, 0);
     }
     return found;
 }

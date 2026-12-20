@@ -5,7 +5,7 @@ extern int Pak_PendingCount(void);
 extern const char *Osioki_MakePakPath(State *, int, unsigned char);
 extern void func_089A2B88(void *, int);
 extern void func_089A2B48(void *, const char *, void *);
-void func_08897D00(State *s)
+void Osioki_LoadPack(State *s)
 {
     switch (s->mode) {
     case 0:

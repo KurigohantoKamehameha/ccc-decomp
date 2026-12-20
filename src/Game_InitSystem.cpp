@@ -5,7 +5,7 @@ void sceKernelRegisterExitCallback(int);
 void sceImposeSetLanguageMode(int, int);
 void Mem_InitHeaps(void);
 void func_0890E804(void);
-void func_0890E530(void);
+void Power_RegisterCallback(void);
 void func_0890E5A0(void (*)(void));
 void func_088072CC(void);
 void FileSys_Init(void);
@@ -54,7 +54,7 @@ extern "C" void Game_InitSystem(void) {
     sceImposeSetLanguageMode(0, 0);
     Mem_InitHeaps();
     func_0890E804();
-    func_0890E530();
+    Power_RegisterCallback();
     func_0890E5A0(func_088072CC);
     FileSys_Init();
     func_0890C508(func_088E0E7C);

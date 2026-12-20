@@ -1,7 +1,7 @@
 #include "game/save.h"
 struct O { int f0; char p[0x1C0 - 4]; void *f1C0; };
 extern char D_089BD828[1], D_089BD83C[1], D_089BD850[1], D_089BD864[1];
-void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void func_088D6078(void *, char *, int, int, int);
+void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Event_RequestPak(void *, char *, int, int, int);
 void func_088D8380(struct O *o, int k)
 {
     if (k == 2) {
@@ -32,7 +32,7 @@ void func_088D8380(struct O *o, int k)
             sprintf(buf, D_089BD864, n, k);
             id = 0x70;
         }
-        func_088D6078(o->f1C0, buf, id, 1, 0);
+        Event_RequestPak(o->f1C0, buf, id, 1, 0);
         o->f0 = 2;
     }
 }

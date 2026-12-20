@@ -9,7 +9,7 @@ extern char D_089BE8AC[1];
 extern char func_089116C8[];
 int sceKernelCreateThread(char *, void *, int, int, int, void *);
 int sceKernelStartThread(int, int, void *);
-int func_0891149C(void)
+int Sound_StartThread(void)
 {
   int created;
   int id;

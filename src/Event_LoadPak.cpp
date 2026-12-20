@@ -10,8 +10,8 @@ typedef struct EventMgr {
 void func_088D6908(void *, void *);
 void func_088180B8(void);
 void func_088DAA68(void *, int, int);
-void func_088D6548(void *, int);
-void func_088D6078(void *, void *, int, int, int);
+void Event_ReleasePakById(void *, int);
+void Event_RequestPak(void *, void *, int, int, int);
 void Event_LoadPak(EventMgr *e, void *arg) {
     if (e->fDC != 0) {
         func_088D6908(e->f1C0, arg);
@@ -19,8 +19,8 @@ void Event_LoadPak(EventMgr *e, void *arg) {
     } else {
         func_088180B8();
         func_088DAA68(e->f1C0, 0, 0);
-        func_088D6548(e->f1C0, 0);
-        func_088D6078(e->f1C0, arg, 0, 0, 0);
+        Event_ReleasePakById(e->f1C0, 0);
+        Event_RequestPak(e->f1C0, arg, 0, 0, 0);
     }
     e->f0 = 1;
 }

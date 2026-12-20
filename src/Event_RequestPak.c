@@ -15,7 +15,7 @@ int strcmp(const char *, const char *);
 int sprintf(char *, const char *, ...);
 void func_088D7268(void *owner, EventName *entry, const char *name, unsigned char type, int value);
 void Pak_Request(char *, int, int, int, int);
-void func_088D6078(Mgr *m, const char *name, int value, unsigned char type, unsigned char load) {
+void Event_RequestPak(Mgr *m, const char *name, int value, unsigned char type, unsigned char load) {
     char buf[256];
     int i, j;
     memset(buf, 0, 0xFF);

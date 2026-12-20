@@ -14,7 +14,7 @@ extern float D_08A29738;
 extern char D_08AAF140[1];
 extern void func_088E35B0(void);
 extern void func_088E32A4(void);
-extern void func_08995B2C(void);
+extern void sceGuInit(void);
 extern void sceGuStart(int, void *, int);
 extern void sceGuDrawBuffer(int, void *, int);
 extern void func_0899682C(int, int, void *, int);
@@ -49,7 +49,7 @@ void Gfx_SetClock(void) {
     Light l;
     func_088E35B0();
     func_088E32A4();
-    func_08995B2C();
+    sceGuInit();
     sceGuStart(0, D_08A2E900, 0x80000);
     sceGuDrawBuffer(1, 0, 0x200);
     func_0899682C(0x1E0, 0x110, (void *)0x44000, 0x200);

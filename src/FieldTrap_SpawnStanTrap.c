@@ -6,7 +6,7 @@ extern char *g_FieldObjLists[4];
 extern char D_08A211BC[];
 int func_088DD940(int, const char *, int *, int *);
 O *func_088E0174(char *, int, int, P *, V *, V *, int, int);
-void func_0896D5FC(X *x)
+void FieldTrap_SpawnStanTrap(X *x)
 {
     O *o;
     o = 0;

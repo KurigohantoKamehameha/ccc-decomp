@@ -97,7 +97,7 @@ void func_08998490(int, void *);
 void func_08998510(int, void *);
 extern const char D_08A21290[1];
 extern int D_08A26E40[1];
-int func_08995B2C(void)
+int sceGuInit(void)
 {
   GeCb cb;
   int r;

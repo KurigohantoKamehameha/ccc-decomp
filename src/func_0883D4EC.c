@@ -6,7 +6,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 int func_0883C830();
 int func_0883FD60();
 int func_0883FDC8();
-int func_0890DF7C();
+int Pak_Open();
 
 void func_0883D4EC(int param_1)
 
@@ -18,7 +18,7 @@ void func_0883D4EC(int param_1)
   do {
     iVar1 = func_0883C830(param_1 + 0x8c,iVar2);
     if (iVar1 != 0) {
-      func_0890DF7C(iVar1,0x40000,0xffffffff,func_0883FD60,func_0883FDC8);
+      Pak_Open(iVar1,0x40000,0xffffffff,func_0883FD60,func_0883FDC8);
     }
     iVar2 = iVar2 + 1;
   } while (iVar2 < 4);

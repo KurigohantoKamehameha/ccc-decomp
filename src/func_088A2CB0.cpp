@@ -12,7 +12,7 @@ void Pak_ReleaseByName(AssetPaths *);
 void Pak_Release(const char *);
 void func_088A2AB4(void);
 AssetSelection func_088A3E14(void);
-const char *func_088A41B4(AssetSelection *);
+const char *MainMenu_MakeSgPakName(AssetSelection *);
 const char *MainMenu_MakeSgTxbPath(AssetSelection *);
 int func_088A42FC(AssetSelection *);
 void func_088A3D44(AssetSelection *, int);
@@ -32,7 +32,7 @@ int func_088A2CB0(AssetPaths *paths)
         func_088A3D44(&selection, 2);
         return 0;
     }
-    const char *first = func_088A41B4(&selection);
+    const char *first = MainMenu_MakeSgPakName(&selection);
     const char *second = MainMenu_MakeSgTxbPath(&selection);
     int id = func_088A42FC(&selection);
     if (!first || !second || id == -1) {

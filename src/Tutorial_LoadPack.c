@@ -4,7 +4,7 @@ extern const char D_089BB858[1];
 extern int sprintf(char *, const char *, ...);
 extern void Pak_Request(char *, int, int, void *, void *);
 extern void func_08893FE4(int);
-void func_088B61FC(Tutorial *s, int id)
+void Tutorial_LoadPack(Tutorial *s, int id)
 {
     char path[256];
     int one = 1;

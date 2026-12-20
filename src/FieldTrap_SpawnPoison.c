@@ -6,7 +6,7 @@ extern char *g_FieldObjLists[4];
 extern char D_08A211B4[];
 int func_088DD940(int, const char *, int *, int *);
 O *func_088E0174(char *, int, int, P *, V *, V *, int, int);
-void func_0896D524(X *x)
+void FieldTrap_SpawnPoison(X *x)
 {
     P pos = x->pos;
     V scale;

@@ -8,7 +8,7 @@ extern char D_08A211AC[];
 int func_08821F2C(int);
 int func_088DD940(int, const char *, int *, int *);
 O *func_088E0174(char *, int, int, P *, V *, V *, int, int);
-void func_0896D34C(X *x)
+void FieldTrap_SpawnStan(X *x)
 {
     O *o;
     o = 0;

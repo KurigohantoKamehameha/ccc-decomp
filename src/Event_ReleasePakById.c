@@ -3,7 +3,7 @@ typedef struct { Ent a[15]; Ent b[15]; } O;
 extern char D_089BD700[1];
 unsigned int strlen(const char *); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...);
 void Pak_ReleaseByName(char *); void Pak_Release(char *); void func_088D71E0(O *, char *);
-void func_088D6548(O *o, int id) {
+void Event_ReleasePakById(O *o, int id) {
     char p1[256], p2[256];
     int i;
     for (i = 0; i < 15; i++) {
