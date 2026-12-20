@@ -11,7 +11,8 @@ docs/NOTES.md (findings per session) before the first function.
   Mem_New / Heap_New). A function that only matches with any of these is not a match.
 - Never commit game data, ISOs, EBOOTs, generated asm, compilers, Sony SDK files, SN Systems docs or
   anything copied from other decomp repos. Licence is GPL-3.0. Ideas from other projects are fine,
-  copied code is not.
+  copied code is not. Exception: tools (not game code) under CC0 or another GPL-compatible licence may
+  be copied into tools/ with a note naming the source repo, commit and licence.
 - The JP original and the English patch stay separate.
 - Do not bypass Cloudflare or other bot protection.
 - Commit only verified matches: the function's bytes are identical and `python3 tools/build.py` prints OK.
