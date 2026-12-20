@@ -1,0 +1,35 @@
+#include "game/selection_parts.h"
+
+extern int D_08A28F64[3];
+
+typedef struct { int first, current; } Slots;
+
+typedef union {
+    Screen screen;
+    struct { char pad[0xCC4]; Slots slots; } data;
+} Panel;
+
+void func_088A668C(Panel *panel)
+{
+    Slots *slots = &panel->data.slots;
+    int current = slots->current;
+    int next = 2;
+    int candidate = current - 1;
+    if (candidate >= 0) next = candidate;
+    func_088B7938(panel->screen.layout);
+    if (current == 2) {
+        BindPart(&panel->screen, D_08A28F4C, 1, current);
+        BindPart(&panel->screen, D_08A28F4C, 0, next);
+        BindPart(&panel->screen, D_08A28F58, 1, current);
+        BindPart(&panel->screen, D_08A28F58, 0, next);
+        BindPart(&panel->screen, D_08A28F64, 1, current);
+        BindPart(&panel->screen, D_08A28F64, 0, next);
+    } else {
+        BindPart(&panel->screen, D_08A28F4C, 0, next);
+        BindPart(&panel->screen, D_08A28F4C, 1, current);
+        BindPart(&panel->screen, D_08A28F58, 0, next);
+        BindPart(&panel->screen, D_08A28F58, 1, current);
+        BindPart(&panel->screen, D_08A28F64, 0, next);
+        BindPart(&panel->screen, D_08A28F64, 1, current);
+    }
+}

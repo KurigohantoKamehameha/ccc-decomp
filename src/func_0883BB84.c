@@ -1,0 +1,25 @@
+#include "game/types.h"
+
+typedef struct BoneModel { char pad[0xEC]; int bone; char *skel; } BoneModel;
+extern void Vfpu_Mat4Identity(Mat4 *);
+extern void func_088FCF98(void *, int, Mat4 *);
+extern float *func_08919E04(float *, float, float, float, float, float, float, float, float,
+                            float, float, float, float, float, float, float, float);
+extern void func_089196B0(Mat4 *);
+void func_0883BB84(Mat4 *out, BoneModel *o)
+{
+    Mat4 m;
+    Vfpu_Mat4Identity(&m);
+    if (o) {
+        Mat4 r;
+        func_088FCF98(o->skel + 0x3F0, o->bone, &m);
+        func_08919E04(r.m, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7],
+                      m.m[8], m.m[9], m.m[10], m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
+        func_089196B0(&r);
+        {
+            Mat4 *result = &r;
+            m = *result;
+        }
+    }
+    *out = m;
+}

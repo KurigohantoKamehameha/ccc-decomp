@@ -5691,3 +5691,33 @@ src/vfpu/func_089998B8.c	089998B8	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mab
 src/vfpu/func_08999980.c	08999980	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/vfpu/func_08999998.c	08999998	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/func_088942AC.c	088942AC	SNC 1.2.7503.0	-O2
+src/CharaRes_AllReady.c	08814C94	SNC 1.2.7503.0	-O2
+src/InfoMatrix_LoadAssets.cpp	08882DFC	SNC 1.2.7503.0	-O2 CPP
+src/Logo_Update.c	08889624	SNC 1.2.7503.0	-O2
+src/func_08808A6C.cpp	08808A6C	SNC 1.2.7503.0	-O2 CPP
+src/func_0880A2A8.cpp	0880A2A8	SNC 1.2.7503.0	-O2 CPP
+src/func_0880C4A8.c	0880C4A8	SNC 1.2.7503.0	-O2
+src/func_08813164.c	08813164	SNC 1.2.7503.0	-O2
+src/func_08814A9C.c	08814A9C	SNC 1.2.7503.0	-O2
+src/func_08814D60.cpp	08814D60	SNC 1.2.7503.0	-O2 CPP
+src/func_08814EC4.cpp	08814EC4	SNC 1.2.7503.0	-O2 CPP
+src/func_08814F6C.cpp	08814F6C	SNC 1.2.7503.0	-O2 CPP
+src/func_088343BC.cpp	088343BC	SNC 1.2.7503.0	-O2 CPP
+src/func_0883BB84.c	0883BB84	SNC 1.2.7503.0	-O2
+src/func_0883CDD8.cpp	0883CDD8	SNC 1.2.7503.0	-O2 CPP
+src/func_0886C1CC.cpp	0886C1CC	SNC 1.2.7503.0	-O2 CPP
+src/func_0886D08C.cpp	0886D08C	SNC 1.2.7503.0	-O2 CPP
+src/func_08874124.cpp	08874124	SNC 1.2.7503.0	-O2 CPP
+src/func_08878990.c	08878990	SNC 1.2.7503.0	-O2
+src/func_0887B0D0.cpp	0887B0D0	SNC 1.2.7503.0	-O2 CPP
+src/func_088864D8.c	088864D8	SNC 1.2.7503.0	-O2
+src/func_08889DEC.c	08889DEC	SNC 1.2.7503.0	-O2
+src/func_0888CB7C.c	0888CB7C	SNC 1.2.7503.0	-O2
+src/func_08899ABC.c	08899ABC	SNC 1.2.7503.0	-O2
+src/func_0889AC90.cpp	0889AC90	SNC 1.2.7503.0	-O2 CPP
+src/func_0889E008.c	0889E008	SNC 1.2.7503.0	-O2
+src/func_088A33F0.c	088A33F0	SNC 1.2.7503.0	-O2
+src/func_088A5E94.c	088A5E94	SNC 1.2.7503.0	-O2
+src/func_088A60E4.c	088A60E4	SNC 1.2.7503.0	-O2
+src/func_088A668C.c	088A668C	SNC 1.2.7503.0	-O2
+src/func_088BB03C.cpp	088BB03C	SNC 1.2.7503.0	-O2 CPP

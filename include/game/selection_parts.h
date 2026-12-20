@@ -1,0 +1,24 @@
+#ifndef GAME_SELECTION_PARTS_H
+#define GAME_SELECTION_PARTS_H
+
+extern int D_08A28F4C[3], D_08A28F58[3];
+extern int Layout_FindPart(void *, int);
+extern void func_088B7938(void *);
+extern void func_088B7804(void *, int, int);
+
+typedef struct { int current; } Selection;
+typedef struct {
+    char pad[0x240];
+    char layout[0xCC4 - 0x240];
+    Selection selection;
+} Screen;
+
+static inline void BindPart(Screen *s, const int *ids, int slot, int index)
+{
+    int id = ids[index];
+    int a = Layout_FindPart(s->layout, ids[slot]);
+    int b = Layout_FindPart(s->layout, id);
+    func_088B7804(s->layout, a, b);
+}
+
+#endif
