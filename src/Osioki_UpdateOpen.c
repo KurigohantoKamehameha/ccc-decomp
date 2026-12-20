@@ -24,7 +24,7 @@ typedef struct {
 
 extern unsigned int D_08A29338;
 extern int D_08A28D20;
-extern int func_088B6C88(Layout *);
+extern int Layout_IsMotionEnd(Layout *);
 extern void func_088B6BD0(Layout *, int, unsigned char, unsigned char);
 extern void func_089A2B88(Property *, int);
 extern void func_089A2B90(Property *, const Selection *);
@@ -41,12 +41,12 @@ void Osioki_UpdateOpen(Screen *screen)
 
     switch (screen->property.step) {
     case 0: {
-        if (!func_088B6C88(&screen->background)) {
+        if (!Layout_IsMotionEnd(&screen->background)) {
             break;
         }
         Layout *front = &screen->front;
         local.front = front;
-        int ready = func_088B6C88(front);
+        int ready = Layout_IsMotionEnd(front);
         front = local.front;
         if (!ready) {
             break;
@@ -69,7 +69,7 @@ void Osioki_UpdateOpen(Screen *screen)
     case 2: {
         Layout *front = &screen->front;
         local.front = front;
-        int ready = func_088B6C88(front);
+        int ready = Layout_IsMotionEnd(front);
         front = local.front;
         if (!ready) {
             break;

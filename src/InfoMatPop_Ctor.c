@@ -20,10 +20,10 @@ extern const char D_08A2C738[1], D_089B7140[1];
 extern void *D_08A29A48;
 extern void List_Init(void *, void *);
 extern void List_PushBack(void *, void *);
-extern void func_088B9400(Icon *);
+extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern void func_089A112C(void *);
-extern void func_08805588(void *);
+extern void FileBuf_Ctor(void *);
 extern void func_0890F160(void *, int);
 extern void func_089A1278(void *, const char *, int);
 
@@ -36,10 +36,10 @@ Menu *InfoMatPop_Ctor(Menu *menu, int kind, int selection, int arg)
     List_Init(menu, 0);
     menu->type = D_08A2C738;
     Layout_Init(&menu->layout);
-    __vec_new(menu->icons, 4, sizeof(Icon), func_088B9400);
+    __vec_new(menu->icons, 4, sizeof(Icon), Surface_Ctor);
     void *sequence = menu->sequence;
     func_089A112C(sequence);
-    func_08805588(menu->buffer);
+    FileBuf_Ctor(menu->buffer);
 
     menu->selection = selection;
     menu->duration = 90;

@@ -30,7 +30,7 @@ struct SelectionScreen {
 extern "C" {
 extern unsigned int D_08A29338;
 extern int D_08A28D20;
-extern int func_088B6C88(Layout *);
+extern int Layout_IsMotionEnd(Layout *);
 extern void func_088B6BD0(Layout *, int, unsigned char, unsigned char);
 extern void func_089A2B88(SelectionProperty *, int);
 extern void func_089A2B90(SelectionProperty *, const Selection *);
@@ -59,11 +59,11 @@ extern "C" void func_0889A0BC(SelectionScreen *screen)
 {
     switch (screen->property.phase) {
     case 0: {
-        if (!func_088B6C88(&screen->background)) {
+        if (!Layout_IsMotionEnd(&screen->background)) {
             break;
         }
         Layout *front = &screen->front;
-        if (!func_088B6C88(front)) {
+        if (!Layout_IsMotionEnd(front)) {
             break;
         }
         func_088B6BD0(&screen->overlay, 10, 0, 0);
@@ -99,7 +99,7 @@ extern "C" void func_0889A0BC(SelectionScreen *screen)
     }
     case 2: {
         Layout *front = &screen->front;
-        if (!func_088B6C88(front)) {
+        if (!Layout_IsMotionEnd(front)) {
             break;
         }
         Layout_SetFlags(front, D_08A29338);

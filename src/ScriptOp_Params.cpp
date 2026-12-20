@@ -73,7 +73,7 @@ extern "C" void func_0882C5A0(Cam *c, int a, float f);
 extern "C" void func_0882DF44(Cam *c);
 extern "C" void func_0882DED4(Cam *c, int a, int b, float f, float g, float h, float i, float j, float k);
 extern "C" void *Actor_FindByName(int *name);
-extern "C" float func_08809580(void *a);
+extern "C" float Actor_GetYaw(void *a);
 extern "C" void func_088FCF98(void *a, int b, Mtx *m);
 extern "C" float func_08988F74(float f);
 extern "C" float func_08988E4C(float f);
@@ -377,7 +377,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         if (act) {
             V4 v;
             Mtx m;
-            float ang = func_08809580(act);
+            float ang = Actor_GetYaw(act);
             func_088FCF98((char *)act + 0x3F0, 2, &m);
             v.x = m.x + func_08988F74(ang) * ((float *)s->pc)[0];
             v.y = m.y + ((float *)s->pc)[1];
@@ -398,7 +398,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         if (act) {
             V4 v;
             Mtx m;
-            float ang = func_08809580(act);
+            float ang = Actor_GetYaw(act);
             func_088FCF98((char *)act + 0x3F0, 2, &m);
             v.x = m.x + func_08988F74(ang) * ((float *)s->pc)[0];
             v.y = m.y + ((float *)s->pc)[1];

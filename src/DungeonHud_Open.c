@@ -15,7 +15,7 @@ extern void DungeonHud_SetupLayout(void *hud);
 extern void func_088E4AE0(void *layout, int texture);
 extern void func_088E4C00(void *layout, int id);
 extern void func_088E4E24(void *layout, const float *position);
-extern void func_088E5674(char *path, int id);
+extern void ResTable_Add(char *path, int id);
 
 void DungeonHud_Open(void)
 {
@@ -33,7 +33,7 @@ void DungeonHud_Open(void)
     TexBank_Load(D_089BBCC4, 0x116, 0);
     LayoutRes_Load(D_089BBCE4, 0x29, (void *)1);
     LayoutRes_Load(D_089BBD08, 0x2A, (void *)1);
-    func_088E5674(D_089BBD2C, 0x14);
+    ResTable_Add(D_089BBD2C, 0x14);
 
     layout = LayoutRes_Get(0x29, 1);
     func_088E4E24(layout, position);

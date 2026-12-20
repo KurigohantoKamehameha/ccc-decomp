@@ -5,7 +5,7 @@ extern "C" void func_088273F0(Actor *actor, float ratio)
     if (!actor->data) {
         return;
     }
-    switch (func_08826A4C(actor)) {
+    switch (Chara_GetKind(actor)) {
     case 0: {
         ShortGauge *gauge = (ShortGauge *)actor->data;
         gauge->current = (short)(int)(gauge->current + gauge->maximum * ratio);

@@ -4,14 +4,14 @@ int Layout_Init(void *);
 int List_Init(void *, int);
 int List_PushBack(int, void *, int);
 int __vec_new(void *, int, int, int (*)(void *));
-int func_08805588(void *);
-int func_088056D4(int);
+int FileBuf_Ctor(void *);
+int GameState_Set(int);
 int func_0887BD88(void *);
 int func_0887C678(void *);
 int Layout_Ctor(void *);
 int func_08893FE4(int);
 int func_0889C9AC(void *);
-int func_088B9400(void *);
+int Surface_Ctor(void *);
 int func_0890F160(void *, int);
 int func_089A0E4C(void *);
 int func_089A0FAC(void *, int *, int);
@@ -31,15 +31,15 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
     Layout_Init(arg0->fB0);
     Layout_Init(arg0->f110);
     Layout_Init(arg0->f170);
-    __vec_new(arg0->f1D0, 8, 0x50, func_088B9400);
-    __vec_new(arg0->f450, 8, 0x50, func_088B9400);
-    __vec_new(arg0->f6D0, 5, 0x50, func_088B9400);
-    __vec_new(arg0->f860, 8, 0x50, func_088B9400);
-    __vec_new(arg0->fAE0, 0xD, 0x50, func_088B9400);
-    __vec_new(arg0->fEF0, 3, 0x50, func_088B9400);
-    __vec_new(arg0->fFE0, 3, 0x50, func_088B9400);
-    func_088B9400(arg0->f10D0);
-    __vec_new(arg0->f1120, 3, 0x50, func_088B9400);
+    __vec_new(arg0->f1D0, 8, 0x50, Surface_Ctor);
+    __vec_new(arg0->f450, 8, 0x50, Surface_Ctor);
+    __vec_new(arg0->f6D0, 5, 0x50, Surface_Ctor);
+    __vec_new(arg0->f860, 8, 0x50, Surface_Ctor);
+    __vec_new(arg0->fAE0, 0xD, 0x50, Surface_Ctor);
+    __vec_new(arg0->fEF0, 3, 0x50, Surface_Ctor);
+    __vec_new(arg0->fFE0, 3, 0x50, Surface_Ctor);
+    Surface_Ctor(arg0->f10D0);
+    __vec_new(arg0->f1120, 3, 0x50, Surface_Ctor);
     temp_s2 = arg0->f1210;
     func_089A0E4C(temp_s2);
     Layout_Ctor(arg0->f1240);
@@ -49,7 +49,7 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
     arg0->f1308 = 0;
     arg0->f130C = 0;
     arg0->f1310 = arg1;
-    func_08805588(arg0->f1314);
+    FileBuf_Ctor(arg0->f1314);
     func_0887BD88(arg0->f1320);
     func_0887C678(arg0->f192C);
     __vec_new(arg0->f213C, 8, 0x810, func_0887C678);
@@ -70,7 +70,7 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
     func_089A0FAC(temp_s2, &D_089B64A0, 0);
     func_08893FE4(0);
     if (arg0->f1310 == 1) {
-        func_088056D4(1);
+        GameState_Set(1);
     }
     return arg0;
 }

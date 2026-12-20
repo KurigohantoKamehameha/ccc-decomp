@@ -10,7 +10,7 @@ extern "C" void Actor_GetPos(A *, P *);
 extern "C" void Vfpu_Vec3Sub(Vec *, const P *, const P *);
 extern "C" void Vfpu_Vec3Normalize(Vec *, const P *);
 extern "C" float sceVfpuScalarAtan2(float, float);
-extern "C" float func_08809580(A *);
+extern "C" float Actor_GetYaw(A *);
 extern "C" float func_08919A74(float, float);
 extern "C" double fabs(double);
 inline void Sub(P &o, const P &a, const P &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -26,7 +26,7 @@ extern "C" int func_089340D0(A *a, float arc)
     Normalize(t, p);
     p = t;
     float dir = sceVfpuScalarAtan2(p.x, p.z);
-    float d = func_08919A74(func_08809580(a), dir);
+    float d = func_08919A74(Actor_GetYaw(a), dir);
     float h = arc * 0.5f;
     if (fabs(d * 57.29578f) < h) return 1;
     return 0;

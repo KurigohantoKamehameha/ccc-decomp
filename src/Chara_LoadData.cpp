@@ -2,7 +2,7 @@
 extern "C" {
 #include "game/funcs.h"
 extern void *func_088E1A24(unsigned, int);
-extern void func_088E418C(void *);
+extern void DList_Init(void *);
 extern void func_088E41B8(void *, void *);
 extern char D_08B64DE8[1], D_089AF708[1], D_089AF71C[1];
 extern int sprintf(char *, const char *, ...);
@@ -15,12 +15,12 @@ extern "C" CharacterData *Chara_LoadData(int id, unsigned flags, int arg10, int 
 {
     char path[64];
     if (id == -1) return 0;
-    CharacterData *entry = func_0881E868(id);
+    CharacterData *entry = CharaData_Find(id);
     if (entry) return entry;
     if (mode) entry = new (func_088E1A24(sizeof(CharacterData), 1)) CharacterData;
     else entry = new CharacterData;
 
-    func_088E418C(&entry->owner);
+    DList_Init(&entry->owner);
     entry->owner = entry;
     entry->id = id;
     entry->flags = flags;

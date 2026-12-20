@@ -78,7 +78,7 @@ extern "C" void Actor_GetPos(Pl *p, P *o);
 extern "C" void func_088FCF98(void *a, int b, Mtx *m);
 extern "C" void *func_08961644(void);
 extern "C" int func_088F6ABC(void *a, P *b, P *c, int d, int e, P *f, int g, int h, int i);
-extern "C" float func_08809580(Pl *p);
+extern "C" float Actor_GetYaw(Pl *p);
 extern "C" float func_08988F74(float f);
 extern "C" float func_08988E4C(float f);
 extern "C" Obj *func_088DB760(int *pc, int a);
@@ -495,7 +495,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 break;
             }
             {
-                float ang = func_08809580(C.player);
+                float ang = Actor_GetYaw(C.player);
                 float px = C.player->pos.x;
                 C.pos.x = px + func_08988F74(ang) * F(0);
                 C.pos.y = C.player->pos.y + F(1);
@@ -518,7 +518,7 @@ extern "C" int *ScriptOp_1E(Script *s)
             break;
         case 1:
             if (C.player) {
-                float ang = func_08809580(C.player);
+                float ang = Actor_GetYaw(C.player);
                 C.rot.x = F(0) * 0.017453292f;
                 C.rot.y = F(1) * 0.017453292f + ang;
                 C.rot.z = F(2) * 0.017453292f;

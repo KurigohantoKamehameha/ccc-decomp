@@ -28,12 +28,12 @@ extern unsigned D_08A29338, D_089BB8A4;
 extern void *D_08A29A48;
 extern void List_Init(void *, void *);
 extern void List_PushBack(void *, void *);
-extern void func_088B9400(Icon *);
+extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern int LayoutRes_Load(const char *, int, int);
-extern void func_088B67B0(Layout *, int, int, int, int, int);
+extern void Layout_Setup(Layout *, int, int, int, int, int);
 extern void Layout_ShowPartNamed(Layout *, const char *, int);
-extern void func_088B952C(Icon *, int);
+extern void Surface_SetResource(Icon *, int);
 extern void func_0890F160(Menu *, int);
 
 Menu *func_088A33F0(Menu *menu)
@@ -42,9 +42,9 @@ Menu *func_088A33F0(Menu *menu)
     menu->type = D_08A2CA58;
     Layout *layout = &menu->layout;
     Layout_Init(layout);
-    __vec_new(menu->icons, 3, sizeof(Icon), func_088B9400);
+    __vec_new(menu->icons, 3, sizeof(Icon), Surface_Ctor);
     if (!LayoutRes_Load(D_089B9EFC, 33, 1)) return menu;
-    func_088B67B0(layout, 33, 0, 16, 1, 1);
+    Layout_Setup(layout, 33, 0, 16, 1, 1);
     Layout_ShowPartNamed(layout, D_08A28F2C, 0);
     Layout_SetFlags(layout, D_08A29338);
     unsigned i;
@@ -56,7 +56,7 @@ Menu *func_088A33F0(Menu *menu)
         icon->pos = origin;
         icon->layer = 7;
         icon->flags |= D_089BB8A4;
-        func_088B952C(icon, 0x100014);
+        Surface_SetResource(icon, 0x100014);
         icon->enabled = 1;
     }
     List_PushBack(D_08A29A48, menu);

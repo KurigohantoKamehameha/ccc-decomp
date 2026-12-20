@@ -18,7 +18,7 @@ extern void Actor_GetPos(Actor *, Vec3W *);
 extern void Vfpu_Vec3Sub(Vec3W *, Vec3W *, Vec3W *);
 extern void Vfpu_Vec3Normalize(Vec3W *, Vec3W *);
 extern void Vfpu_Mat4Identity(Mat4 *);
-extern float func_08809580(Actor *);
+extern float Actor_GetYaw(Actor *);
 extern void sceVfpuMatrix4RotY(Mat4 *, Mat4 *, float);
 extern void func_08998BD4(Vec4 *, Mat4 *, Vec4 *);
 extern float func_08919B28(Vec3W *, Vec3W *);
@@ -69,7 +69,7 @@ int func_08934274(Actor *a, float fov) {
     v50.y = 0.0f;
     v50.z = 1.0f;
     Vfpu_Mat4Identity(&m);
-    sceVfpuMatrix4RotY(&m, &m, func_08809580(a));
+    sceVfpuMatrix4RotY(&m, &m, Actor_GetYaw(a));
     xform(&v50, &m);
     vnorm(&v50, &v50, &t0);
     float ang = func_08919B28(&v50, &v60);

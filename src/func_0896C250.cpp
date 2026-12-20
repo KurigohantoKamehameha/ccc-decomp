@@ -1,5 +1,5 @@
 extern "C" void *Heap_Get(int);
-extern "C" void *func_0890E7A8(void *, int, int, unsigned, const char *, int);
+extern "C" void *Heap_NewTagged(void *, int, int, unsigned, const char *, int);
 extern "C" char D_08A21124[1];
 extern "C" void func_08957A04(void *);
 inline void *operator new(unsigned, void *p){ return p; }
@@ -7,4 +7,4 @@ struct A { A(){ func_08957A04(this); } int x[4]; };
 struct P { A *p; };
 struct Q { A *p; Q() : p(0) {} };
 struct R { A *p; R(A *q) : p(q) {} };
-extern "C" A *func_0896C250(void){ A *z = 0; R r(z); void *m = func_0890E7A8(Heap_Get(3), 4, 2, 16, D_08A21124, 0x9E); A *res = r.p; if (m) res = new (m) A; return res; }
+extern "C" A *func_0896C250(void){ A *z = 0; R r(z); void *m = Heap_NewTagged(Heap_Get(3), 4, 2, 16, D_08A21124, 0x9E); A *res = r.p; if (m) res = new (m) A; return res; }

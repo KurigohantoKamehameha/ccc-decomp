@@ -12,7 +12,7 @@ typedef struct {
 
 extern int func_08968438(void *name);
 extern Vec *func_089683F0(int id, void *scratch);
-extern void func_0880952C(State *self, float x, float y, float z);
+extern void Actor_SetPos(State *self, float x, float y, float z);
 
 void func_0880B9E0(State *self, void *name, int flags, float speed)
 {
@@ -21,7 +21,7 @@ void func_0880B9E0(State *self, void *name, int flags, float speed)
 
     if (id != -1) {
         Vec *position = func_089683F0(id, &scratch);
-        func_0880952C(self, position->x, position->y, position->z);
+        Actor_SetPos(self, position->x, position->y, position->z);
 
         self->id = id;
         self->frame = 0;

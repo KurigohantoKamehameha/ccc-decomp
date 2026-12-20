@@ -1,5 +1,5 @@
 #include "game/actor_effects.h"
-extern "C" int func_08826A4C(AttackOwner *);
+extern "C" int Chara_GetKind(AttackOwner *);
 extern "C" void *func_088E1A24(unsigned int, int);
 extern "C" void *Mem_New(unsigned int);
 extern "C" void ServantAtk_Get(void *, void *);
@@ -7,7 +7,7 @@ extern "C" void func_088245E8(void *, void *);
 
 extern "C" void func_08826A68(AttackOwner *actor)
 {
-    switch (func_08826A4C(actor)) {
+    switch (Chara_GetKind(actor)) {
     case 1:
         if (actor->special) {
             actor->attack = func_088E1A24(58, 1);

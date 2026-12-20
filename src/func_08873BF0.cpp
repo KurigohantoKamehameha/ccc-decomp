@@ -7,17 +7,17 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_0880555C(s32 *);
+M2C_UNK FileRef_Free(s32 *);
 M2C_UNK LayoutRes_Unload(M2C_UNK);
-M2C_UNK func_088E5754(M2C_UNK);
+M2C_UNK ResTable_Remove(M2C_UNK);
 extern s32 D_08A287A0;
 extern s32 D_08A287A4;
 
 void func_08873BF0(void) {
-    func_0880555C(&D_08A287A0);
+    FileRef_Free(&D_08A287A0);
     D_08A287A0 = 0;
     D_08A287A4 = 0;
-    func_088E5754(0x41E);
+    ResTable_Remove(0x41E);
     LayoutRes_Unload(0x41E);
 }
 

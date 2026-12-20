@@ -24,10 +24,10 @@ extern MenuFiles D_08A28DA0, D_08A28DAC;
 extern const char D_089B8EC8[1], D_089B8EA8[1], D_089B9044[1];
 extern int func_0889B788(Menu *);
 extern void *LayoutRes_Load(const char *, int, int);
-extern int func_088E5674(const char *, int);
+extern int ResTable_Add(const char *, int);
 extern int TexBank_Load(const char *, int, int);
-extern int func_088054F8(const char *, void **, unsigned int *);
-extern void func_0880562C(AssetBuffer *, void *, unsigned int);
+extern int FileRef_Load(const char *, void **, unsigned int *);
+extern void FileRef_Set(AssetBuffer *, void *, unsigned int);
 extern void func_089A2DD0(void *, const char *, int);
 extern void func_089A2E10(void *, int);
 
@@ -49,7 +49,7 @@ void SaveMenu_LoadAssets(Menu *menu)
             menu->mode = 1;
         }
         if (!LayoutRes_Load(layout, 0x405, 1) ||
-            !func_088E5674(motion, 0x405) ||
+            !ResTable_Add(motion, 0x405) ||
             !TexBank_Load(textures, 0x133, 0)) {
             func_089A2DD0(menu->sequence, D_089B8EC8, 0);
         } else {
@@ -58,10 +58,10 @@ void SaveMenu_LoadAssets(Menu *menu)
         break;
     }
     case 1:
-        if (!func_088054F8(D_089B9044, &D_08B65530.data, &D_08B65530.size)) {
+        if (!FileRef_Load(D_089B9044, &D_08B65530.data, &D_08B65530.size)) {
             func_089A2DD0(menu->sequence, D_089B8EC8, 0);
         } else {
-            func_0880562C(&menu->buffer, D_08B65530.data, D_08B65530.size);
+            FileRef_Set(&menu->buffer, D_08B65530.data, D_08B65530.size);
             func_089A2DD0(menu->sequence, D_089B8EA8, 0);
         }
         break;

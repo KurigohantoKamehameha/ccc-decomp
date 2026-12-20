@@ -9,7 +9,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_08820CC8(s32);
+s32 Actor_FindById(s32);
 M2C_UNK func_0895B258(s32);
 
 void func_088D68B0(void *arg0) {
@@ -22,7 +22,7 @@ void func_088D68B0(void *arg0) {
     do {
         temp_a0 = M2C_FIELD(var_s0, s32 *, 0x2B90);
         if (temp_a0 >= 0) {
-            func_0895B258(func_08820CC8(temp_a0));
+            func_0895B258(Actor_FindById(temp_a0));
         }
         var_s1 += 1;
         var_s0 += 8;

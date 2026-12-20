@@ -9,7 +9,7 @@ typedef struct {
     char data[0x4C];
     int f30C;
 } Menu;
-extern int func_088B6C88(Layout *);
+extern int Layout_IsMotionEnd(Layout *);
 extern void func_088B6D98(Layout *);
 extern void func_088BAA7C(void *);
 extern void func_089A4594(void *, const char *, int);
@@ -30,7 +30,7 @@ void DungeonSelect_UpdateOpen(Menu *menu)
         func_089A45D4(menu->sequence, 1);
         break;
     case 1:
-        if (func_088B6C88(&menu->layout) && func_088B6C88(&menu->layout2))
+        if (Layout_IsMotionEnd(&menu->layout) && Layout_IsMotionEnd(&menu->layout2))
             func_089A4594(menu->sequence, D_089BC788, 0);
         break;
     }

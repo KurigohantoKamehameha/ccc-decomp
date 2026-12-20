@@ -1,12 +1,12 @@
 extern "C" {
 #include "game/actor.h"
 
-int func_08826A4C(Actor *);
+int Chara_GetKind(Actor *);
 void func_08825050(Actor *, int *, int *, int);
 
 int func_088250FC(int value, Actor *actor)
 {
-    if (func_08826A4C(actor) == 0) {
+    if (Chara_GetKind(actor) == 0) {
         int first = 0;
         int second = 0;
         func_08825050(actor, &first, &second, 0);

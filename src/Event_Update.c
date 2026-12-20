@@ -14,7 +14,7 @@ int Event_IsPakReady(S *);
 void Event_LoadFiles(void *);
 void func_088D9800(S *);
 void func_088D9388(S *);
-int func_08968354(int);
+int Field_HasFlag(int);
 unsigned int *Script_RunAt(void *, unsigned int *);
 Sub *func_0896852C(void);
 void Script_UpdateSub(Sub *, int);
@@ -45,7 +45,7 @@ void Event_Update(S *s)
     case 4: {
         Sub *t;
         if (g_GameState.f0) break;
-        if (func_08968354(0x80)) break;
+        if (Field_HasFlag(0x80)) break;
         if (g_GameState.flags & 0x20000000) break;
         s->pc = Script_RunAt(s->script, s->pc);
         t = func_0896852C();

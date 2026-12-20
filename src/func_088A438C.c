@@ -1,7 +1,7 @@
 #include "game/save.h"
 
 extern const char D_089BA0D4[1];
-extern const char *func_08820DD4(int chapter);
+extern const char *Chara_GetSlot(int chapter);
 
 const char *func_088A438C(int selection)
 {
@@ -24,5 +24,5 @@ const char *func_088A438C(int selection)
     case 7: chapter = 0x27; break;
     case 8: chapter = 0x28; break;
     }
-    return func_08820DD4(chapter);
+    return Chara_GetSlot(chapter);
 }

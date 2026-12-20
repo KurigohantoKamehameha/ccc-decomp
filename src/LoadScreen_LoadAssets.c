@@ -24,8 +24,8 @@ extern int func_088BA2D0();
 extern int func_088E4AE0();
 extern int func_088E4C00();
 extern int func_088E4E24();
-extern int func_088E5674();
-extern LoadingMob *func_088E5858(int, unsigned int, int, int, int);
+extern int ResTable_Add();
+extern LoadingMob *Mob_Create(int, unsigned int, int, int, int);
 
 void LoadScreen_LoadAssets(void)
 
@@ -42,7 +42,7 @@ void LoadScreen_LoadAssets(void)
     position[2] = 0.0;
     TexBank_Load(D_089B8580, 0x14, 0);
     LayoutRes_Load(D_089B859C, 0x26, (void *)0x1);
-    func_088E5674(D_089B85B8, 0x11);
+    ResTable_Add(D_089B85B8, 0x11);
     layoutId = LayoutRes_Get(0x26, 1);
     func_088E4E24(layoutId, position);
     resource = (void *)LayoutRes_Get(0x26, 1);
@@ -58,7 +58,7 @@ void LoadScreen_LoadAssets(void)
     D_08A28C78 = resource;
     func_088940F0((int)resource);
     layoutIdForMob = LayoutRes_Get(0x26, 1);
-    mob = func_088E5858(1, layoutIdForMob, -1, 0, 0);
+    mob = Mob_Create(1, layoutIdForMob, -1, 0, 0);
     D_08A28C78->mob = mob;
     *D_08A28C78->mob->animation = 0x11;
     D_08A28C78->mob->flags |= 1;

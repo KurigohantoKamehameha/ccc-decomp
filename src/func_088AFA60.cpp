@@ -11,7 +11,7 @@ extern "C" {
 #endif
 M2C_UNK Layout_Release(s32);
 M2C_UNK LayoutRes_Unload(M2C_UNK);
-M2C_UNK func_088E5754(M2C_UNK);
+M2C_UNK ResTable_Remove(M2C_UNK);
 M2C_UNK TexBank_Free(M2C_UNK);
 M2C_UNK File_Free(s32);
 M2C_UNK func_08954C00(s32);
@@ -50,7 +50,7 @@ void func_088AFA60(void *arg0) {
     TexBank_Free(0x198);
     TexBank_Free(0x197);
     TexBank_Free(0x196);
-    func_088E5754(0x445);
+    ResTable_Remove(0x445);
     LayoutRes_Unload(0x449);
     LayoutRes_Unload(0x446);
     func_089A3EB4(((void *)((s8 *)arg0 + 0x110)), &D_089BAB28, 0);

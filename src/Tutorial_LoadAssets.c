@@ -5,7 +5,7 @@ extern const char *D_08A29214[1];
 extern const char D_089BB86C[1];
 extern int sprintf(char *, const char *, ...);
 extern void TexBank_Load(char *, int, void *);
-extern Bank *func_088F03DC(int);
+extern Bank *TexBank_Get(int);
 extern void *func_088F00D8(void *);
 extern void func_08893FE4(void *);
 int Tutorial_LoadAssets(Tutorial *self)
@@ -14,7 +14,7 @@ int Tutorial_LoadAssets(Tutorial *self)
     if (Pak_PendingCount() == 0) {
         sprintf(path, D_089BB86C, D_08A29214[self->index]);
         TexBank_Load(path, 0x13A, 0);
-        self->assets = func_088F00D8(func_088F03DC(0x13A)->data);
+        self->assets = func_088F00D8(TexBank_Get(0x13A)->data);
         func_08893FE4(0);
         return 1;
     }

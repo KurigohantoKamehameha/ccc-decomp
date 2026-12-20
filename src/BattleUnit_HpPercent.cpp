@@ -1,7 +1,7 @@
 extern "C" {
 #include "game/battle.h"
 extern int BattleUnit_Hp(int);
-extern int func_08827128(int);
+extern int Chara_GetHp(int);
 
 float BattleUnit_HpPercent(int i)
 {
@@ -11,8 +11,8 @@ float BattleUnit_HpPercent(int i)
         if (u) {
             int id = u->id;
             int hp = BattleUnit_Hp(i);
-            if (hp <= 0 || func_08827128(id) <= 0) return 0.0f;
-            return (float)hp / (float)func_08827128(id) * 100.0f;
+            if (hp <= 0 || Chara_GetHp(id) <= 0) return 0.0f;
+            return (float)hp / (float)Chara_GetHp(id) * 100.0f;
         }
     }
     return 0.0f;

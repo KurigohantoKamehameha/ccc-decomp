@@ -19,7 +19,7 @@ int LayoutRes_Get();
 int func_088E4AE0();
 int func_088E4C00();
 void func_088E4E24(int param_1, float * param_2);
-int func_088E5674();
+int ResTable_Add();
 int TexBank_Load();
 int func_0890F1EC();
 
@@ -36,7 +36,7 @@ void DayResult_LoadAssets(void)
   local_20[2] = 0.0;
   TexBank_Load(D_089BC508,0x11b,0);
   LayoutRes_Load(D_089BC530,0x36,(void *)0x1);
-  func_088E5674(D_089BC554,0x17);
+  ResTable_Add(D_089BC554,0x17);
   iVar1 = LayoutRes_Get(0x36,1);
   func_088E4E24(iVar1,local_20);
   pvVar2 = (void *)LayoutRes_Get(0x36,1);

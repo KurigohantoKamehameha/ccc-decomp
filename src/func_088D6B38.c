@@ -19,7 +19,7 @@ unsigned int strlen(const char *);
 void *memcpy(void *, const void *, unsigned int);
 int sprintf(char *, const char *, ...);
 Actor *func_088D9B44(const char *);
-void *func_0881E868(int);
+void *CharaData_Find(int);
 void func_0881E9E8(void *, int, int *, const char *, int, int);
 void func_088F8384(void *, int, int);
 int func_088D6B38(M *m, const char *name, int arg)
@@ -43,7 +43,7 @@ int func_088D6B38(M *m, const char *name, int arg)
         m->slot[idx].kind = kind;
         m->slot[idx].id = a->id;
         m->slot[idx].arg = arg;
-        func_0881E9E8(func_0881E868(a->id), kind, &t, name, 0, 1);
+        func_0881E9E8(CharaData_Find(a->id), kind, &t, name, 0, 1);
         func_088F8384(a->f8DC, kind, t);
         sprintf(m->slot[idx].name, D_089BD720, name);
         m->count++;

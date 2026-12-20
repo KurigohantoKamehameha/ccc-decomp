@@ -1,0 +1,3 @@
+extern "C" int FileBuf_Release(int);
+extern "C" int Mem_Free(int);
+extern "C" void FileBuf_Dtor(int p0, int p1){ if (p0 == 0) { return; } FileBuf_Release(p0); if ((p1 & 0x1) == 0) { return; } Mem_Free(p0); return; }

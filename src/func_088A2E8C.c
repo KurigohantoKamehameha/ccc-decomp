@@ -4,7 +4,7 @@ extern void TexBank_Free(int);
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned int strlen(const char *);
-extern void func_0890E15C(const char *);
+extern void Pak_ReleaseByName(const char *);
 extern void Pak_Release(const char *);
 void func_088A2E8C(State *s)
 {
@@ -19,7 +19,7 @@ void func_088A2E8C(State *s)
     suffix = D_08A28F24;
     tail = name + length;
     memcpy(tail, suffix, strlen(suffix));
-    func_0890E15C(name);
+    Pak_ReleaseByName(name);
     Pak_Release(name);
     memset(s->second, 0, sizeof(s->second));
     memset(s->name, 0, sizeof(s->name));

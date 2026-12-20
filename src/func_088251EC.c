@@ -1,7 +1,7 @@
 #include "game/actor.h"
 #include "game/funcs.h"
 
-extern int func_08827128(Actor *);
+extern int Chara_GetHp(Actor *);
 extern int func_088270A0(Actor *);
 extern int func_088250FC(int, Actor *);
 
@@ -13,7 +13,7 @@ int func_088251EC(int id, Actor *actor, unsigned char force)
     type = SkillData_Get06(id);
     value = SkillData_Get08(id);
     cost = 0;
-    maximum = func_08827128(actor);
+    maximum = Chara_GetHp(actor);
     current = func_088270A0(actor);
     switch (type) {
     case 0: cost = 0; break;

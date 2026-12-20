@@ -12,7 +12,7 @@ M2C_UNK MainMenu_Release(M2C_UNK *);
 M2C_UNK func_0888CF28();
 M2C_UNK func_088A2A14();
 M2C_UNK LayoutRes_Unload(M2C_UNK);
-M2C_UNK func_088E5754(M2C_UNK);
+M2C_UNK ResTable_Remove(M2C_UNK);
 M2C_UNK TexBank_Free(M2C_UNK);
 extern M2C_UNK D_08B65000;
 
@@ -21,10 +21,10 @@ void MainMenu_Unload(void) {
     func_08872BF0();
     func_0888CF28();
     MainMenu_Release(&D_08B65000);
-    func_088E5754(0x40B);
-    func_088E5754(0x40A);
-    func_088E5754(0x41D);
-    func_088E5754(0x41C);
+    ResTable_Remove(0x40B);
+    ResTable_Remove(0x40A);
+    ResTable_Remove(0x41D);
+    ResTable_Remove(0x41C);
     LayoutRes_Unload(0x40B);
     LayoutRes_Unload(0x40A);
     LayoutRes_Unload(0x41D);

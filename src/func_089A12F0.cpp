@@ -5,12 +5,12 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void * func_088B9400(void *);
+void * Surface_Ctor(void *);
 s32 func_089A12F0(s32 arg0) {
-    func_088B9400((void *) arg0);
-    func_088B9400(arg0 + 0x50);
-    func_088B9400(arg0 + 0xA0);
-    func_088B9400(arg0 + 0xF0);
+    Surface_Ctor((void *) arg0);
+    Surface_Ctor(arg0 + 0x50);
+    Surface_Ctor(arg0 + 0xA0);
+    Surface_Ctor(arg0 + 0xF0);
     return arg0;
 }
 

@@ -21,10 +21,10 @@ extern const char D_08A2CA88[1], D_089B9F30[1];
 extern void *D_08A29A48;
 extern void List_Init(void *, void *);
 extern void List_PushBack(void *, void *);
-extern void func_088B9400(Icon *);
+extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern void func_089A3548(void *);
-extern void func_08805588(void *);
+extern void FileBuf_Ctor(void *);
 extern void func_0890F160(void *, int);
 extern void func_089A3694(void *, const char *, int);
 
@@ -33,10 +33,10 @@ Menu *func_088A37D4(Menu *menu, int selection)
     List_Init(menu, 0);
     menu->type = D_08A2CA88;
     Layout_Init(&menu->layout);
-    __vec_new(menu->icons, 4, sizeof(Icon), func_088B9400);
+    __vec_new(menu->icons, 4, sizeof(Icon), Surface_Ctor);
     void *sequence = menu->sequence;
     func_089A3548(sequence);
-    func_08805588(menu->buffer);
+    FileBuf_Ctor(menu->buffer);
 
     menu->selection = selection;
     menu->active = 0;

@@ -30,7 +30,7 @@ typedef struct {
     int f08;
 } Save;
 extern Save g_Save;
-extern Actor *func_08820CC8(int);
+extern Actor *Actor_FindById(int);
 extern void Vfpu_Mat4Identity(Mat4 *);
 extern void sceVfpuOrthoMatrix(Mat4 *, float, float, float, float, float, float);
 extern void sceGuSetMatrix(int, Mat4 *);
@@ -46,7 +46,7 @@ void func_088CD4E8(Obj *s) {
     if (id == -1) {
         return;
     }
-    Actor *a = func_08820CC8(id);
+    Actor *a = Actor_FindById(id);
     if (!a) {
         return;
     }

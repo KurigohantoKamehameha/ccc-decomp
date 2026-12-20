@@ -21,8 +21,8 @@ extern void *D_08A29A48;
 extern char D_08A2C798[1];
 extern int D_089B7628[1];
 void List_Init(void *, int);
-void func_088B9400(Surface *);
-void func_088B952C(Surface *, int);
+void Surface_Ctor(Surface *);
+void Surface_SetResource(Surface *, int);
 void List_PushBack(void *, void *);
 void func_0890F160(void *, int);
 
@@ -31,7 +31,7 @@ Logo *Logo_Update(Logo *logo)
     List_Init(logo, 0);
     logo->table = D_08A2C798;
     Surface *surface = &logo->surface;
-    func_088B9400(surface);
+    Surface_Ctor(surface);
     logo->fA0 = 0;
     logo->fB4 = 0;
     logo->fB8 = 0;
@@ -43,7 +43,7 @@ Logo *Logo_Update(Logo *logo)
     Point origin;
     origin.x = origin.y = 0.0f;
     surface->position = origin;
-    func_088B952C(surface, D_089B7628[logo->index]);
+    Surface_SetResource(surface, D_089B7628[logo->index]);
     logo->surface.color = 0xFFFFFFFFu;
     logo->surface.color &= 0xFFFFFF;
     logo->surface.mode = 1;

@@ -1,3 +1,3 @@
 struct S { char pad[0x50]; char v[4]; };
-extern "C" void func_088B6B04(void*);
-extern "C" void func_0888D740(S* s){ func_088B6B04(s->v); }
+extern "C" void Layout_Draw(void*);
+extern "C" void func_0888D740(S* s){ Layout_Draw(s->v); }

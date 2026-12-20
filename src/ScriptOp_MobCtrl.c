@@ -5,10 +5,10 @@ typedef struct Script { char p0[8]; int *pc; char pC[0x70 - 0xC]; int res; int r
 typedef struct { char p[0x84]; int f84; } Res;
 int Script_Arg(Script *s, int a);
 unsigned int strlen(const char *s);
-void func_088E5674(int *name, int v);
-void func_088E5754(int v);
-Mob *func_088E5858(int a, Res *r, int b, int c, int d);
-void func_088E59CC(Mob *m);
+void ResTable_Add(int *name, int v);
+void ResTable_Remove(int v);
+Mob *Mob_Create(int a, Res *r, int b, int c, int d);
+void Mob_Delete(Mob *m);
 void Mob_Play(Mob *m, int a, int b, int c);
 void func_088E5DB4(Mob *m, int v);
 int *ScriptOp_MobCtrl(Script *s)
@@ -18,7 +18,7 @@ int *ScriptOp_MobCtrl(Script *s)
     case 0: {
         int n;
         int v = Script_Arg(s, s->pc[1]);
-        func_088E5674(s->pc + 2, v);
+        ResTable_Add(s->pc + 2, v);
         pc = s->pc;
         n = strlen((const char *)(pc + 2)) + 1;
         pc += ((n + 3) & ~3) / 4 + 2;
@@ -26,14 +26,14 @@ int *ScriptOp_MobCtrl(Script *s)
         break;
     }
     case 1:
-        func_088E5754(Script_Arg(s, s->pc[1]));
+        ResTable_Remove(Script_Arg(s, s->pc[1]));
         s->pc += 2;
         break;
     case 2: {
         int i = Script_Arg(s, s->pc[1]);
         int v = Script_Arg(s, s->pc[2]);
         Res *r = (Res *)s->ctx->rows[i].f1C;
-        s->ctx->rows[i].mob = func_088E5858(v, r, r->f84, 0, 0);
+        s->ctx->rows[i].mob = Mob_Create(v, r, r->f84, 0, 0);
         s->pc += 3;
         break;
     }
@@ -41,7 +41,7 @@ int *ScriptOp_MobCtrl(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         Mob *m = s->ctx->rows[i].mob;
         if (m) {
-            func_088E59CC(m);
+            Mob_Delete(m);
             s->ctx->rows[i].mob = 0;
         }
         s->pc += 2;

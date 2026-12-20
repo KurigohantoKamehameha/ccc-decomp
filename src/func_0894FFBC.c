@@ -22,7 +22,7 @@ extern void *sceGuGetMemory(int);
 extern void sceGuEnable(int);
 extern void func_08996FA8(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
-extern void func_089963E4(int);
+extern void sceGuSetAllStatus(int);
 void func_0894FFBC(int a0) {
     void *tex = func_0894D948();
     int state = func_08996A84();
@@ -62,7 +62,7 @@ void func_0894FFBC(int a0) {
         func_08996FA8(a0);
         sceGuDrawArray(6, 0x800102, 0x10, 0, v);
     }
-    func_089963E4(state);
+    sceGuSetAllStatus(state);
     sceGuDrawBufferList(1, (D_08A29758 & 1) ? (void *)0x44000 : (void *)0, 0x200);
     sceGuScissor(0, 0, 0x1E0, 0x110);
 }

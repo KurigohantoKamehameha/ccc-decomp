@@ -4,7 +4,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 int func_088B76D0();
-int func_088B796C();
+int Layout_GetPartColor();
 
 void func_088554BC(int *param_1,int param_2,int param_3,undefined4 *param_4)
 
@@ -12,7 +12,7 @@ void func_088554BC(int *param_1,int param_2,int param_3,undefined4 *param_4)
   undefined4 uVar1;
 
   func_088B76D0(param_1,param_2,param_3);
-  uVar1 = func_088B796C(param_1,param_2);
+  uVar1 = Layout_GetPartColor(param_1,param_2);
   *param_4 = uVar1;
   return;
 }

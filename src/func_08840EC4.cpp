@@ -18,7 +18,7 @@ void func_0884368C(EventState *, int, int);
 int func_088400DC(int, int);
 void func_088E3674(int);
 void func_088400B4(int);
-void func_088B6B04(void *);
+void Layout_Draw(void *);
 void func_0883E108(void *);
 extern int *D_08B64DE0;
 
@@ -42,7 +42,7 @@ void func_08840EC4(EventState *state, unsigned char submit)
     }
     if ((state->unitKind == 18 || state->unitKind == 33) && state->kind == 31) {
         Battle *battle = Battle_Get();
-        if (!battle || ((unsigned char *)battle)[0x48]) func_088B6B04(state->effect);
+        if (!battle || ((unsigned char *)battle)[0x48]) Layout_Draw(state->effect);
     }
     if (state->secondary) {
         int enabled = 1;

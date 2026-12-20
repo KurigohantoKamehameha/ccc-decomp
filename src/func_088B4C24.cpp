@@ -12,8 +12,8 @@ extern "C" void *D_08A29200;
 extern "C" unsigned int D_08A29204;
 extern "C" int rand(void);
 extern "C" void List_Init(void *, void *);
-extern "C" void func_08805588(void *);
-extern "C" void func_0880562C(void *, void *, unsigned int);
+extern "C" void FileBuf_Ctor(void *);
+extern "C" void FileRef_Set(void *, void *, unsigned int);
 
 namespace {
 
@@ -34,7 +34,7 @@ extern "C" State *func_088B4C24(State *state)
     List_Init(state, 0);
     state->type = D_08A2CB78;
     void *buffer = state->buffer;
-    func_08805588(buffer);
+    FileBuf_Ctor(buffer);
     state->field60 = 0;
     state->field64 = 0;
     state->field48 = 0;
@@ -58,6 +58,6 @@ extern "C" State *func_088B4C24(State *state)
     for (unsigned int index = 0; index < 6; ++index) {
         state->fields[index] = 0;
     }
-    func_0880562C(buffer, D_08A29200, D_08A29204);
+    FileRef_Set(buffer, D_08A29200, D_08A29204);
     return state;
 }

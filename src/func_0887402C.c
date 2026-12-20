@@ -6,7 +6,7 @@ typedef struct {
 } Menu;
 
 extern int D_08A287A0, D_08A287A4;
-extern void func_0880562C(void *, int, int);
+extern void FileRef_Set(void *, int, int);
 
 void func_0887402C(Menu *menu, int mode)
 {
@@ -27,7 +27,7 @@ void func_0887402C(Menu *menu, int mode)
     case 5:
     case 6:
         menu->selection = menu->mode != 3;
-        func_0880562C(menu, D_08A287A0, D_08A287A4);
+        FileRef_Set(menu, D_08A287A0, D_08A287A4);
         break;
     }
 }

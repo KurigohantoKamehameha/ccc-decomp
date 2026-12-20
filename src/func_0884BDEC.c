@@ -4,14 +4,14 @@ typedef struct {
     int kind;
 } Unit;
 
-extern int func_08826A4C(void *);
+extern int Chara_GetKind(void *);
 extern int func_08821E40(int);
 int func_0884BDEC(Unit *unit)
 {
     if (!unit) {
         return 0;
     }
-    int type = func_08826A4C(unit->data);
+    int type = Chara_GetKind(unit->data);
     int kind = unit->kind;
     unsigned char result = 0;
     if (type == 1 && !func_08821E40(kind)) {

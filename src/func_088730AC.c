@@ -11,7 +11,7 @@ typedef struct {
 } CharacterAssets;
 
 extern const char D_089B4C20[1], D_089B4C40[1];
-extern void func_0890E15C(char *);
+extern void Pak_ReleaseByName(char *);
 extern void Pak_Release(char *);
 extern void func_08872C90(void);
 extern int sprintf(char *, const char *, ...);
@@ -19,9 +19,9 @@ extern int sprintf(char *, const char *, ...);
 int func_088730AC(CharacterAssets *assets)
 {
     if (assets->state == 2) {
-        func_0890E15C(assets->partnerPack);
+        Pak_ReleaseByName(assets->partnerPack);
         Pak_Release(assets->partnerPack);
-        func_0890E15C(assets->playerPack);
+        Pak_ReleaseByName(assets->playerPack);
         Pak_Release(assets->playerPack);
     }
     func_08872C90();

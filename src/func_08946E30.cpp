@@ -8,10 +8,10 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 f32 func_08946E54();
-M2C_UNK func_08999498(f32);
+M2C_UNK Vfpu_Sqrtf(f32);
 
 void func_08946E30(void) {
-    func_08999498(func_08946E54());
+    Vfpu_Sqrtf(func_08946E54());
 }
 
 #ifdef __cplusplus

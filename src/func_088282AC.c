@@ -6,7 +6,7 @@ typedef struct {
     const short *skills;
 } SkillActor;
 
-extern int func_08826A4C(SkillActor *);
+extern int Chara_GetKind(SkillActor *);
 extern int func_0882546C(int, int, int, int, unsigned char);
 extern int func_08825358(int, void *, unsigned char);
 
@@ -14,7 +14,7 @@ int func_088282AC(SkillActor *actor, int index, unsigned char skipCheck, unsigne
 {
     int skill = -1;
     if (actor->skills && index < 10) {
-        switch (func_08826A4C(actor)) {
+        switch (Chara_GetKind(actor)) {
         case 1: {
             int set = actor->skillSet;
             const short *table = actor->skills;

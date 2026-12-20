@@ -19,7 +19,7 @@ struct SoundActor {
 
 extern int g_Sound;
 void func_0891205C(int, int, Vec3 *, float, float, float, float);
-int func_08826A4C(SoundActor *);
+int Chara_GetKind(SoundActor *);
 void func_0880BF08(int, int, int, Vec3 *);
 
 void func_0880A74C(SoundActor *actor, unsigned char enabled)
@@ -31,7 +31,7 @@ void func_0880A74C(SoundActor *actor, unsigned char enabled)
         if (actor->flags & 0x800000) sound = 50;
         func_0891205C(g_Sound, sound, &actor->position, 5.0f, 24.0f, 1.0f, 0.5f);
     } else {
-        if ((g_GameState.flags & 0x40) && func_08826A4C(actor) == 2) return;
+        if ((g_GameState.flags & 0x40) && Chara_GetKind(actor) == 2) return;
         func_0880BF08(actor->sound, 0, actor->channel, &actor->position);
     }
 }

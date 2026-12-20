@@ -14,7 +14,7 @@ extern int func_089A3514(void *);
 extern void func_089A33B0(void *);
 extern int func_089A3370(void *, int *, unsigned);
 extern int func_0889E860(Screen *, int);
-extern void func_088B6F70(void *, const char *, int);
+extern void Layout_SetPartNamed(void *, const char *, int);
 
 void func_0889E008(Screen *screen)
 {
@@ -37,7 +37,7 @@ void func_0889E008(Screen *screen)
         if (func_089A3370(screen->queue, &id, i + 1)) {
             const char *part = D_089B9518[i + 1][0];
             int value = func_0889E860(screen, id);
-            func_088B6F70(screen->layout, part, value);
+            Layout_SetPartNamed(screen->layout, part, value);
         }
     }
 }

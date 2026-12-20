@@ -16,7 +16,7 @@ typedef struct {
 } Menu;
 
 extern unsigned int D_08A29338;
-extern int func_088B6C88(Layout *);
+extern int Layout_IsMotionEnd(Layout *);
 extern int func_088B6CEC(Layout *);
 extern void func_089A292C(AssetSequence *, int);
 extern void func_089A28EC(AssetSequence *, const StateHandler *, unsigned char);
@@ -37,7 +37,7 @@ void func_08897244(Menu *menu)
         break;
     }
     case 1: {
-        if (func_088B6C88(&menu->layout)) {
+        if (Layout_IsMotionEnd(&menu->layout)) {
             func_089A292C(&menu->sequence, 2);
         }
         break;
@@ -61,7 +61,7 @@ void func_08897244(Menu *menu)
                 Se_Play(0x16);
             }
         }
-        if (func_088B6C88(layout)) {
+        if (Layout_IsMotionEnd(layout)) {
             func_089A292C(&menu->sequence, 4);
         }
         break;

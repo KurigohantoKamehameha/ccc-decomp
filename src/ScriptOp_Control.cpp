@@ -33,7 +33,7 @@ extern "C" unsigned int strlen(const char *);
 extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
 extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 extern "C" int *Script_ReadOperand(Script *s, int *pc, int **a);
-extern "C" void func_088E1B68(void *);
+extern "C" void Mem_FreeHeap3(void *);
 extern "C" int func_0893B054(Task *, int *);
 extern "C" void *func_0893A60C(int);
 extern "C" void *__vec_new(void *, int, int, void *);
@@ -79,7 +79,7 @@ extern "C" int *ScriptOp_Control(Script *s)
         break;
     case 4:
         if (s->ctx->vars) {
-            if (!(s->flags & 0x40)) func_088E1B68(s->ctx->vars);
+            if (!(s->flags & 0x40)) Mem_FreeHeap3(s->ctx->vars);
             s->ctx->nvars = 0;
         }
         s->pc = s->pc + 1;

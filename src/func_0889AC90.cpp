@@ -1,7 +1,7 @@
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 struct Layout { void *handle; };
 struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
-extern "C" void func_088B7B20(Layout *, int, Color);
+extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
 struct Panel {
     char pad[0x50];
     Layout layout;
@@ -26,7 +26,7 @@ struct Panel {
         int count = iconCount;
         point.y = y;
         if (i < count) do {
-            func_088B7B20(&icons, i, color);
+            Layout_SetPartAlpha(&icons, i, color);
             ++i;
         } while (i < iconCount);
     }
@@ -39,7 +39,7 @@ extern "C" void func_088B8F00(Layout *);
 extern "C" void func_08874300(void *);
 extern "C" void func_0888CE88(Layout *);
 extern "C" void func_0889ABC8();
-extern "C" Color func_088B79C0(Layout *, const char *);
+extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" int Layout_FindPart(Layout *, const char *);
 extern "C" void Layout_GetPartPos(Layout *, int, Point *);
 extern "C" void func_0889AC90(Panel *panel)
@@ -51,7 +51,7 @@ extern "C" void func_0889AC90(Panel *panel)
     func_08874300(panel->list);
     func_0888CE88(&panel->icons);
     int *row = &panel->row;
-    Color color = func_088B79C0(&panel->layout, D_089B8F94);
+    Color color = Layout_GetPartColorNamed(&panel->layout, D_089B8F94);
     Point pos(0.0f, 0.0f);
     Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, D_08A28D9C), &pos);
     float y = pos.y + *row * 21.0f;

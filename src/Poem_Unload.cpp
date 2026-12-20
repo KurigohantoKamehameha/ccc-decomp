@@ -12,7 +12,7 @@ extern "C" {
 M2C_UNK Layout_Release(s32);
 s32 Poem_GetTextId(void *);
 M2C_UNK LayoutRes_Unload(M2C_UNK);
-M2C_UNK func_088E5754(M2C_UNK);
+M2C_UNK ResTable_Remove(M2C_UNK);
 M2C_UNK TexBank_Free(s32);
 M2C_UNK File_Free(s32);
 M2C_UNK Sound_FreeBank(s32, M2C_UNK);
@@ -28,8 +28,8 @@ void Poem_Unload(void *arg0) {
     Layout_Release(((void *)((s8 *)arg0 + 0xB0)));
     Layout_Release(((void *)((s8 *)arg0 + 0x50)));
     TexBank_Free(Poem_GetTextId(arg0));
-    func_088E5754(0x419);
-    func_088E5754(0x418);
+    ResTable_Remove(0x419);
+    ResTable_Remove(0x418);
     LayoutRes_Unload(0x40F);
     LayoutRes_Unload(0x40E);
     temp_a0 = M2C_FIELD(arg0, u8 *, 0x169);

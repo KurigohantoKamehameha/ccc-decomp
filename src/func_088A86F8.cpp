@@ -9,7 +9,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088B6F70(void *, s32, M2C_UNK *);
+M2C_UNK Layout_SetPartNamed(void *, s32, M2C_UNK *);
 extern s32 D_08A28FDC;
 extern M2C_UNK D_1300007;
 extern M2C_UNK D_1300008;
@@ -19,10 +19,10 @@ void func_088A86F8(void *arg0) {
 
     temp_a1 = ((void *)((s8 *)arg0 + 0x2A0));
     if (M2C_FIELD(arg0, s32 *, 0xDCC) == 0) {
-        func_088B6F70(temp_a1, D_08A28FDC, &D_1300007);
+        Layout_SetPartNamed(temp_a1, D_08A28FDC, &D_1300007);
         return;
     }
-    func_088B6F70(temp_a1, D_08A28FDC, &D_1300008);
+    Layout_SetPartNamed(temp_a1, D_08A28FDC, &D_1300008);
 }
 
 #ifdef __cplusplus

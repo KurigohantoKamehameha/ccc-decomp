@@ -6,7 +6,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern char D_08A20250[1];
 extern char D_08A2026C[1];
 int Pak_Release();
-int func_0890E15C();
+int Pak_ReleaseByName();
 int BgField_Get();
 int sprintf();
 
@@ -24,7 +24,7 @@ void Field_ReleaseResidentPak(void)
     else {
       sprintf(auStack_110,D_08A2026C);
     }
-    func_0890E15C(auStack_110);
+    Pak_ReleaseByName(auStack_110);
     Pak_Release(auStack_110);
   }
   return;

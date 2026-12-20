@@ -5,7 +5,7 @@ typedef struct P
 } P;
 extern P D_089B9518[1];
 int func_089A3370(void *, int *, unsigned int);
-void func_088B6F70(void *, int, int);
+void Layout_SetPartNamed(void *, int, int);
 void func_0889E138(void *);
 void func_0889DF64(char *o)
 {
@@ -17,7 +17,7 @@ void func_0889DF64(char *o)
     if (func_089A3370(o + 0x36C0, &v, i))
     {
       new_var = D_089B9518[i].a;
-      func_088B6F70(o + 0x50, new_var, v);
+      Layout_SetPartNamed(o + 0x50, new_var, v);
     }
   }
 

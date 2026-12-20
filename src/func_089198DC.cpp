@@ -10,7 +10,7 @@ extern "C" void func_08999998(Q *, Q *, float);
 extern "C" void func_08999980(Q *, Q *);
 extern "C" void func_089998B8(Q *, Q *, Q *);
 extern "C" void Vfpu_Vec3Normalize(Vec *, const P *);
-extern "C" float func_08999498(float);
+extern "C" float Vfpu_Sqrtf(float);
 inline void Normalize(P &o, const P &v) { Vec r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" void func_089198DC(P *out, P *v, P *axis, float angle)
 {
@@ -26,7 +26,7 @@ extern "C" void func_089198DC(P *out, P *v, P *axis, float angle)
     a.z = axis->z;
     func_08999998(&rot, &a, angle);
     func_08999980(&inv, &rot);
-    len = func_08999498(v->x * v->x + v->y * v->y + v->z * v->z);
+    len = Vfpu_Sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     Normalize(n, *v);
     t.x = n.x;
     t.y = n.y;

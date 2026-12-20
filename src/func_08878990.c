@@ -8,12 +8,12 @@ typedef struct {
     int mode;
 } State;
 extern char D_089B531C[1], D_089B5324[1], D_089B532C[1], D_089B5334[1], D_089B52B8[1];
-extern void func_088B67B0(void *, int, int, int, void *, int);
-extern void func_088B6F70(void *, char *, int);
+extern void Layout_Setup(void *, int, int, int, void *, int);
+extern void Layout_SetPartNamed(void *, char *, int);
 extern void func_088B81F8(void *, int);
 extern void func_08878C80(State *);
 extern void func_089A0A3C(void *, int);
-extern int func_088B6C88(void *);
+extern int Layout_IsMotionEnd(void *);
 extern void func_089A0A44(void *, Request *, int);
 extern void func_089A09FC(void *, char *, void *);
 
@@ -30,7 +30,7 @@ void func_08878990(State *s)
     switch (ReadStep(s, &request)) {
     case 0: {
         void *layout = s->layout;
-        func_088B67B0(layout, 0x438, 0x438, 0x134, 0, 1);
+        Layout_Setup(layout, 0x438, 0x438, 0x134, 0, 1);
         func_088B81F8(layout, s->mode);
         Pair entries[4];
         entries[0].name = D_089B531C;
@@ -43,7 +43,7 @@ void func_08878990(State *s)
         entries[3].id = 0x134000C;
         unsigned int i = 0;
         do {
-            func_088B6F70(layout, entries[i].name, entries[i].id);
+            Layout_SetPartNamed(layout, entries[i].name, entries[i].id);
             ++i;
         } while (i < 4);
         func_08878C80(s);
@@ -51,7 +51,7 @@ void func_08878990(State *s)
         break;
     }
     case 1:
-        if (func_088B6C88(s->layout)) {
+        if (Layout_IsMotionEnd(s->layout)) {
             Request next;
             next.index = s->request.index;
             int active = 1;

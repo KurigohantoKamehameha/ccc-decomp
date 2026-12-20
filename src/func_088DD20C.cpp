@@ -31,7 +31,7 @@ typedef struct {
 } Effect;
 extern FieldList *g_FieldObjLists[4];
 extern void *g_Sound;
-extern int func_08968354(int);
+extern int Field_HasFlag(int);
 extern int func_088DF4D4(FieldObj *, FieldObj *);
 extern Effect *func_089566C4(int, int);
 extern void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *);
@@ -63,7 +63,7 @@ static inline Vec3A &Add(Vec3A &o, const Vec3A &a, const Vec3A &b) {
     return o;
 }
 void func_088DD20C(void) {
-    if (func_08968354(0x10000000) != 0) {
+    if (Field_HasFlag(0x10000000) != 0) {
         return;
     }
     for (int i = 0; i < 4; i++) {

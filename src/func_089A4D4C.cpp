@@ -7,10 +7,10 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void * func_088B9400(void *);
+void * Surface_Ctor(void *);
 void *func_089A4D4C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = -1;
-    func_088B9400(((void *)((s8 *)arg0 + 0x10)));
+    Surface_Ctor(((void *)((s8 *)arg0 + 0x10)));
     M2C_FIELD(arg0, s32 *, 0x60) = -1;
     M2C_FIELD(arg0, s8 *, 0x64) = 0;
     return arg0;

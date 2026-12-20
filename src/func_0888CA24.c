@@ -11,7 +11,7 @@ typedef struct {
 
 extern int rand(void);
 extern void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
-extern void func_088B67B0(Layout *, int, int, int, unsigned char, unsigned char);
+extern void Layout_Setup(Layout *, int, int, int, unsigned char, unsigned char);
 extern void func_088B8848(Layout *, unsigned int);
 
 void func_0888CA24(Layout *widgets)
@@ -19,7 +19,7 @@ void func_0888CA24(Layout *widgets)
     int index = 0;
     Layout *widget = &widgets[index];
     do {
-        func_088B67B0(widget, 0x40B, 0x40B, 0x137, 0, 0);
+        Layout_Setup(widget, 0x40B, 0x40B, 0x137, 0, 0);
         Layout_PlayMotion(widget, 0, 1, 0);
         func_088B8848(widget, 8);
         Position position;

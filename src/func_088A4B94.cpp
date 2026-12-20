@@ -11,27 +11,27 @@ extern "C" char D_089BA230[1];
 extern "C" char D_089BA238[1];
 extern "C" char D_089BA240[1];
 extern "C" int func_089A3980(State *, const char *);
-extern "C" void func_088B6B04(Layout *);
+extern "C" void Layout_Draw(Layout *);
 extern "C" void PopupDialog_Draw(void *);
 extern "C" const char *Chunk_Find(void *, int);
-extern "C" Color func_088B79C0(Layout *, const char *);
+extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" int Layout_FindPart(Layout *, const char *);
 extern "C" void Layout_GetPartPos(Layout *, int, Point *);
-extern "C" void func_088B83FC(Layout *, const Point *, const Size *, const char *, unsigned int, int, unsigned int);
+extern "C" void Layout_DrawText(Layout *, const Point *, const Size *, const char *, unsigned int, int, unsigned int);
 extern "C" void func_088A4B94(Dialog *dialog)
 {
     State *state = &dialog->state;
     if (func_089A3980(state, D_089BA230) || func_089A3980(state, D_089BA238) || func_089A3980(state, D_089BA240)) {
-        func_088B6B04(&dialog->layout);
+        Layout_Draw(&dialog->layout);
         PopupDialog_Draw(dialog->popup);
         Ref *ref = &dialog->ref;
         const char *text = Chunk_Find(dialog->chunk, ref->id);
         if (text) {
-            Color color = func_088B79C0(&dialog->layout, D_08A28F40);
+            Color color = Layout_GetPartColorNamed(&dialog->layout, D_08A28F40);
             Point pos(0.0f, 0.0f);
             Layout_GetPartPos(&dialog->layout, Layout_FindPart(&dialog->layout, D_08A28F40), &pos);
             pos.y += D_08B64F60.h * 0.5f;
-            func_088B83FC(&dialog->layout, &pos, &D_08B64F60, text, color.word, 0, 3);
+            Layout_DrawText(&dialog->layout, &pos, &D_08B64F60, text, color.word, 0, 3);
         }
     }
 }

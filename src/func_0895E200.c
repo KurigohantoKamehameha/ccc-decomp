@@ -8,7 +8,7 @@ void func_0895CB48(Dir *d, int a);
 extern char D_08A1FE1C[1];
 int strlen(const char *s);
 int sprintf(char *buf, const char *fmt, ...);
-void func_0890E15C(char *path);
+void Pak_ReleaseByName(char *path);
 void Pak_Release(char *path);
 void *memset(void *p, int c, unsigned int n);
 void func_0895E200(Obj *o)
@@ -18,7 +18,7 @@ void func_0895E200(Obj *o)
     func_0895CAFC(&d);
     if (func_0895D8AC(g_GameState.area, &d) != 0 && d.n > 0 && strlen(o->pak) != 0) {
         sprintf(path, D_08A1FE1C, o->pak);
-        func_0890E15C(path);
+        Pak_ReleaseByName(path);
         Pak_Release(path);
         memset(o->pak, 0, 0x40);
     }

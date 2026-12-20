@@ -9,12 +9,12 @@ typedef struct {
     char pad[0x1B8C];
     Param *p;
 } State;
-extern int func_08826A4C(State *);
+extern int Chara_GetKind(State *);
 float func_0882757C(State *s)
 {
     float result = 0;
     if (s->p)
-        switch (func_08826A4C(s)) {
+        switch (Chara_GetKind(s)) {
         case 0: {
             Param *p = s->p;
             int max = p->smallMax;

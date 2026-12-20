@@ -7,7 +7,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088B6B04(s32);
+M2C_UNK Layout_Draw(s32);
 s32 func_089A0AE4(s32, M2C_UNK *);
 extern M2C_UNK D_089B52B0;
 extern M2C_UNK D_089B52B8;
@@ -18,7 +18,7 @@ void func_08878700(s32 arg0) {
 
     temp_s1 = arg0 + 0xB0;
     if ((func_089A0AE4(temp_s1, &D_089B52B0) != 0) || (func_089A0AE4(temp_s1, &D_089B52B8) != 0) || (func_089A0AE4(temp_s1, &D_089B52C0) != 0)) {
-        func_088B6B04(arg0 + 0x50);
+        Layout_Draw(arg0 + 0x50);
     }
 }
 

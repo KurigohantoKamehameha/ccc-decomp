@@ -8,8 +8,8 @@ typedef struct {
     void *handle;
 } Resource;
 
-extern Color func_088E523C(void *, int);
-extern void func_088E529C(void *, int, Color);
+extern Color Mob_GetPartColor(void *, int);
+extern void Mob_SetPartColor(void *, int, Color);
 void func_088B8E50(Resource **resource, const signed short *ids)
 {
     int firstId = ids[0];
@@ -18,12 +18,12 @@ void func_088B8E50(Resource **resource, const signed short *ids)
         return;
     }
     {
-        Color first = func_088E523C((*resource)->handle, firstId);
-        Color second = func_088E523C((*resource)->handle, secondId);
+        Color first = Mob_GetPartColor((*resource)->handle, firstId);
+        Color second = Mob_GetPartColor((*resource)->handle, secondId);
         unsigned char alpha = first.channels[3];
         first.channels[3] = second.channels[3];
         second.channels[3] = alpha;
-        func_088E529C((*resource)->handle, firstId, first);
-        func_088E529C((*resource)->handle, secondId, second);
+        Mob_SetPartColor((*resource)->handle, firstId, first);
+        Mob_SetPartColor((*resource)->handle, secondId, second);
     }
 }

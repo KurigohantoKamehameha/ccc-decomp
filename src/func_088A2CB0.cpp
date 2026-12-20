@@ -8,7 +8,7 @@ struct AssetPaths {
     int state;
 };
 
-void func_0890E15C(AssetPaths *);
+void Pak_ReleaseByName(AssetPaths *);
 void Pak_Release(const char *);
 void func_088A2AB4(void);
 AssetSelection func_088A3E14(void);
@@ -22,7 +22,7 @@ void *memcpy(void *, const void *, unsigned int);
 int func_088A2CB0(AssetPaths *paths)
 {
     if (paths->state == 2) {
-        func_0890E15C(paths);
+        Pak_ReleaseByName(paths);
         Pak_Release(paths->first);
     }
     func_088A2AB4();

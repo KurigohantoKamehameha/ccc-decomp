@@ -10,12 +10,12 @@ extern "C" void func_0891FF2C(Model *);
 extern "C" void func_088E48E4(Model *, int, int *, int *);
 extern "C" void func_0888CE88(Layout *);
 extern "C" int Mob_FindPart(Model *, const char *);
-extern "C" Color func_088E523C(Model *, int);
+extern "C" Color Mob_GetPartColor(Model *, int);
 extern "C" void func_088E4D58(Model *, int, Vec *);
-extern "C" void func_088B7B20(Layout *, int, Color);
+extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
 struct Card;
 extern "C" void func_088CD0A8(Card *);
-struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pad2[0x74 - 0x54]; int iconCount; char pad3[0x90 - 0x78]; Vec pos; void tint(Color c) { for (int i = 0; i < iconCount; i++) { func_088B7B20(&layout, i, c); } } };
+struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pad2[0x74 - 0x54]; int iconCount; char pad3[0x90 - 0x78]; Vec pos; void tint(Color c) { for (int i = 0; i < iconCount; i++) { Layout_SetPartAlpha(&layout, i, c); } } };
 extern "C" void func_088CCA8C(Card *card)
 {
     Vec pos;
@@ -32,7 +32,7 @@ extern "C" void func_088CCA8C(Card *card)
     if (part == -1) {
         return;
     }
-    Color color = func_088E523C(card->frame.data->model, part);
+    Color color = Mob_GetPartColor(card->frame.data->model, part);
     card->tint(color);
     func_088E4D58(card->frame.data->model, part, &pos);
     at.x = pos.x;

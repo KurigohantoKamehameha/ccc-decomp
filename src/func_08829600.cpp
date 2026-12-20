@@ -7,7 +7,7 @@ struct ActorData {
 };
 
 struct ActorWithCharacter;
-extern "C" int func_08826A4C(ActorWithCharacter *);
+extern "C" int Chara_GetKind(ActorWithCharacter *);
 extern "C" int func_088071B8();
 
 struct ActorWithCharacter {
@@ -29,7 +29,7 @@ extern "C" int func_08829600(ActorWithCharacter *actor)
 {
     int id = 1;
     if (actor->data) {
-        switch (func_08826A4C(actor)) {
+        switch (Chara_GetKind(actor)) {
         case 0:
             id = actor->data->baseId;
             break;

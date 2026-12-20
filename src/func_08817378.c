@@ -30,9 +30,9 @@ extern void sceGuAmbient(unsigned);
 extern void sceGuDepthMask(int);
 extern void Vfpu_Mat4Identity(Mat4 *);
 extern void sceGuSetMatrix(int, Mat4 *);
-extern int func_08968354(unsigned);
+extern int Field_HasFlag(unsigned);
 extern int func_088092C8(int, int, float);
-extern void func_089963E4(int);
+extern void sceGuSetAllStatus(int);
 
 void func_08817378(void)
 {
@@ -59,7 +59,7 @@ void func_08817378(void)
             if (actor->base.status & 0x8004) continue;
             if (actor->mode == 5) continue;
             if (actor->settings->enabled == 1) draw = 1;
-            else if (func_08968354(0x200)) draw = 1;
+            else if (Field_HasFlag(0x200)) draw = 1;
             else if (actor->active) {
                 if (g_GameState.area == 156 || g_GameState.area == 157) draw = 0;
                 else draw = (actor->drawFlags & 0x80000000u) != 0;
@@ -67,5 +67,5 @@ void func_08817378(void)
             if (draw) func_088092C8((int)actor, 0, actor->y);
         }
     }
-    func_089963E4(saved);
+    sceGuSetAllStatus(saved);
 }

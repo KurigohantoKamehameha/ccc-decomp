@@ -1,7 +1,7 @@
 typedef unsigned int undefined4;
 typedef unsigned int size_t;
 int Actor_FindByName();
-int func_088E4210();
+int Path_StripExt();
 int func_088E4284();
 int memset();
 int strlen();
@@ -15,7 +15,7 @@ void func_088D9B44(void *param_1)
   if (sVar1)
   {
   }
-  func_088E4210(param_1, &uStack_110);
+  Path_StripExt(param_1, &uStack_110);
   func_088E4284(&uStack_110, &uStack_110);
   ;
   acStack_10c[strlen(acStack_10c) - 5] = '\0';

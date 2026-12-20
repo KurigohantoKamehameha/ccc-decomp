@@ -13,7 +13,7 @@ struct State {
     char gap[0x11F9];
     unsigned char flag;
 };
-extern "C" void func_08844358(State *), func_088443F0(State *), func_08809508(Actor *, Vec *),
+extern "C" void func_08844358(State *), func_088443F0(State *), Actor_SetPosVec(Actor *, Vec *),
     func_088095D8(Actor *, Vec *), func_08810A0C(void *);
 extern "C" void func_088441B0(State *s)
 {
@@ -24,7 +24,7 @@ extern "C" void func_088441B0(State *s)
     }
     func_08844358(s);
     func_088443F0(s);
-    func_08809508(s->actor, a);
+    Actor_SetPosVec(s->actor, a);
     func_088095D8(s->actor, b);
     if (s->flag) {
         s->flag = 0;

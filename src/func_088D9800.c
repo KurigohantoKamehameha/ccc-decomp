@@ -3,7 +3,7 @@ typedef struct X { char p[0x1C0]; void *list; } X;
 int func_088D6788(void *);
 E *func_088D6800(void *, int);
 void func_088D6848(void *);
-int func_08820CC8(int);
+int Actor_FindById(int);
 void func_0882220C(int, int, int, float);
 void func_088D9800(X *x)
 {
@@ -13,7 +13,7 @@ void func_088D9800(X *x)
             E *e = func_088D6800(x->list, i);
             int h;
             if (e->id < 0) continue;
-            h = func_08820CC8(e->id);
+            h = Actor_FindById(e->id);
             if (h == 0) continue;
             func_0882220C(h, e->a, e->b, 0.0f);
         }

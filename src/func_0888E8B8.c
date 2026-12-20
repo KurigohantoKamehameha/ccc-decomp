@@ -3,7 +3,7 @@ extern int func_088D9C48(void);
 extern int func_0880772C(void);
 extern int func_08807748(void);
 extern void func_088B81F8(void *, int);
-extern void func_088B6B04(void *);
+extern void Layout_Draw(void *);
 void func_0888E8B8(State *s)
 {
     int update = 0;
@@ -22,7 +22,7 @@ void func_0888E8B8(State *s)
                 first = second;
             func_088B81F8(layout, first);
         }
-        func_088B6B04(layout);
+        Layout_Draw(layout);
     }
     s->flags &= 8;
 }

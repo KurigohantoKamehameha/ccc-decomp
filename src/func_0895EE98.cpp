@@ -41,7 +41,7 @@ Entry *func_08960CF0(Obj *);
 Entry *func_08960D20(Obj *);
 void sceGuAmbient(unsigned int);
 void func_08901714(Mdl *);
-void func_089963E4(int);
+void sceGuSetAllStatus(int);
 static inline unsigned int MakeColor(unsigned char a) {
     return ((unsigned int)a << 24) | 0x9B9B9B;
 }
@@ -77,7 +77,7 @@ void func_0895EE98(Obj *o) {
         }
         it++;
     }
-    func_089963E4(st);
+    sceGuSetAllStatus(st);
     sceGuDepthMask(0);
 }
 

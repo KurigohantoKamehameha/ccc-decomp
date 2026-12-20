@@ -12,7 +12,7 @@ typedef struct {
 typedef struct StateHandler StateHandler;
 
 extern void *LayoutRes_Load(const char *, int, int);
-extern int func_088E5674(const char *, int);
+extern int ResTable_Add(const char *, int);
 extern int TexBank_Load(const char *, int, int);
 extern int func_088B988C(int);
 extern void *File_Load(const char *, int, unsigned int *, int, int, int);
@@ -73,10 +73,10 @@ void Sg_LoadAssets(Menu *menu)
             !LayoutRes_Load(D_089B9C20, 0x42A, 1) ||
             !LayoutRes_Load(D_089B9C3C, 0x42B, 1) ||
             !LayoutRes_Load(D_089B9C58, 0x42D, 1) ||
-            !func_088E5674(D_089B9C74, 0x429) ||
-            !func_088E5674(D_089B9C90, 0x42A) ||
-            !func_088E5674(D_089B9CAC, 0x42B) ||
-            !func_088E5674(D_089B9CC8, 0x42D) ||
+            !ResTable_Add(D_089B9C74, 0x429) ||
+            !ResTable_Add(D_089B9C90, 0x42A) ||
+            !ResTable_Add(D_089B9CAC, 0x42B) ||
+            !ResTable_Add(D_089B9CC8, 0x42D) ||
             !TexBank_Load(D_089B9CE0, 0x258, 0)) {
             func_089A3080(&menu->sequence, &D_089B9218, 0);
             break;

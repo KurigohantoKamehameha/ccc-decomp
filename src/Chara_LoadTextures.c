@@ -9,7 +9,7 @@ typedef struct {
 
 extern char D_089AFC60[1], D_089AFC74[1], D_089AFC84[1], D_089AFC98[1];
 extern void *func_088E1A24(unsigned int, int);
-extern const char *func_08820DD4(int);
+extern const char *Chara_GetSlot(int);
 extern int sprintf(char *, const char *, ...);
 extern int func_088F1120(const char *, void *, unsigned char);
 
@@ -25,12 +25,12 @@ CharacterTexture *Chara_LoadTextures(int character, int variant, int kind, int s
 
     switch (kind) {
     case 2:
-        if (variant >= 0) sprintf(path, D_089AFC60, func_08820DD4(character), variant);
-        else sprintf(path, D_089AFC74, func_08820DD4(character));
+        if (variant >= 0) sprintf(path, D_089AFC60, Chara_GetSlot(character), variant);
+        else sprintf(path, D_089AFC74, Chara_GetSlot(character));
         break;
     case 3:
-        if (variant >= 0) sprintf(path, D_089AFC84, func_08820DD4(character), variant);
-        else sprintf(path, D_089AFC98, func_08820DD4(character));
+        if (variant >= 0) sprintf(path, D_089AFC84, Chara_GetSlot(character), variant);
+        else sprintf(path, D_089AFC98, Chara_GetSlot(character));
         break;
     }
     if (!func_088F1120(path, entry->texture, mode)) {

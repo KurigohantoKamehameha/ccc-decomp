@@ -9,14 +9,14 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088E1B68(s32);
+M2C_UNK Mem_FreeHeap3(s32);
 
 void func_089A32F8(void *arg0) {
     s32 temp_a0;
 
     temp_a0 = M2C_FIELD(arg0, s32 *, 0);
     if (temp_a0 != 0) {
-        func_088E1B68(temp_a0);
+        Mem_FreeHeap3(temp_a0);
         M2C_FIELD(arg0, s32 *, 0) = 0;
     }
     M2C_FIELD(arg0, s32 *, 4) = 0;

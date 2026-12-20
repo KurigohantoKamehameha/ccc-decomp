@@ -61,7 +61,7 @@ extern void List_Init(Menu *, int);
 extern void Layout_Init(void *);
 extern void func_089A4758(void *);
 extern void Layout_Ctor(void *);
-extern void func_08805588(void *);
+extern void FileBuf_Ctor(void *);
 extern void func_089A4728(void);
 extern void *__vec_new(void *, int, int, void *);
 extern void func_088D3154(Menu *);
@@ -85,7 +85,7 @@ Menu *func_088D0BA8(Menu *s) {
     void *p110 = s->f110;
     func_089A4758(p110);
     Layout_Ctor(s->f140);
-    func_08805588(s->f1A0);
+    FileBuf_Ctor(s->f1A0);
     s->f1AC = 0;
     s->f1B0 = 0;
     s->f1B4 = 0;

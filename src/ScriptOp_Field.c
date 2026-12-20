@@ -47,7 +47,7 @@ void func_08961FCC(int a, unsigned char b);
 void func_08962010(int a, int b);
 void func_08962054(int a, int b, int c);
 void func_089682AC(int a);
-int func_08968354(int a);
+int Field_HasFlag(int a);
 void func_0895FE58(BgField *b, int a);
 void func_0895FEB0(BgField *b, int a);
 void func_0895FF08(BgField *b, int a, int *name);
@@ -249,7 +249,7 @@ int *ScriptOp_Field(Script *s)
         s->pc += 1;
         break;
     case 31:
-        r = func_08968354(1);
+        r = Field_HasFlag(1);
         s->res = r;
         s->res2 = r;
         s->pc += 1;

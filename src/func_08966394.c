@@ -13,7 +13,7 @@ extern void *D_08A2B610;
 extern unsigned char D_08A2B614;
 void Sound_FreeBank(void *, int);
 void Mem_Free(void *);
-void func_088E1B68(void *);
+void Mem_FreeHeap3(void *);
 void func_0895668C(void *);
 void File_Free(void *);
 void func_08966394(void) {
@@ -32,7 +32,7 @@ void func_08966394(void) {
             }
         }
         if (D_08B6CE38.data) {
-            func_088E1B68(D_08B6CE38.data);
+            Mem_FreeHeap3(D_08B6CE38.data);
             D_08B6CE38.data = 0;
         }
         D_08B6CE38.data = 0;
@@ -54,7 +54,7 @@ void func_08966394(void) {
             }
         }
         if (D_08B6CE30.data) {
-            func_088E1B68(D_08B6CE30.data);
+            Mem_FreeHeap3(D_08B6CE30.data);
             D_08B6CE30.data = 0;
         }
         D_08B6CE30.data = 0;

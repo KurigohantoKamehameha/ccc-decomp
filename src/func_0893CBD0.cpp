@@ -26,7 +26,7 @@ extern void sceGuBlendFunc(int, int, int, unsigned int, unsigned int);
 extern void sceGuDisable(int, int);
 extern void *sceGuGetMemory(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
-extern void func_089963E4(int);
+extern void sceGuSetAllStatus(int);
 void func_0893CBD0(Obj *a0) {
     Vec4 pts[6];
     pts[0].x = 0.0f;
@@ -102,7 +102,7 @@ void func_0893CBD0(Obj *a0) {
         sceGuDrawArray(4, 0x80019F, 4, 0, v);
     }
     sceGuEnable(9);
-    func_089963E4(s1);
+    sceGuSetAllStatus(s1);
 }
 
 }

@@ -1,2 +1,2 @@
-extern "C" void func_088E1B68(void*);
-extern "C" void func_088E40FC(void* p){ func_088E1B68(p); }
+extern "C" void Mem_FreeHeap3(void*);
+extern "C" void func_088E40FC(void* p){ Mem_FreeHeap3(p); }

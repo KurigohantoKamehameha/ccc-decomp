@@ -8,7 +8,7 @@ void sceGuTexFunc(int, int);
 void func_08997110(int, int, int, int);
 void sceGuTexWrap(int, int);
 void sceGuDrawBufferList(int, void *, int);
-void func_089963E4(int);
+void sceGuSetAllStatus(int);
 void sceGuLogicalOp(int);
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, void *, void *);
@@ -23,7 +23,7 @@ void func_088E25A8(struct S *s) {
     func_08997110(D_08A29718, 0, 0, 0);
     sceGuTexWrap(1, 1);
     sceGuDrawBufferList(D_08A29718, s->f10, 0x100);
-    func_089963E4(0x40000);
+    sceGuSetAllStatus(0x40000);
     sceGuLogicalOp(0);
     v = (struct Vtx *)sceGuGetMemory(sizeof(struct Vtx) * 2);
     v[0].x = 0;
@@ -33,5 +33,5 @@ void func_088E25A8(struct S *s) {
     v[1].y = 0x48;
     v[1].z = 0;
     sceGuDrawArray(6, 0x800100, 2, 0, v);
-    func_089963E4(0);
+    sceGuSetAllStatus(0);
 }

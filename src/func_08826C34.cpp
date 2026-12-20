@@ -1,6 +1,6 @@
 extern "C" {
 #include "game/actor.h"
-extern int func_08826A4C(Actor *);
+extern int Chara_GetKind(Actor *);
 }
 
 struct ActorVitals {
@@ -28,7 +28,7 @@ extern "C" void func_08826C34(Actor *actor, int maximum)
     if (!actor->data) {
         return;
     }
-    switch (func_08826A4C(actor)) {
+    switch (Chara_GetKind(actor)) {
     case 1: {
         ActorVitals *vitals = (ActorVitals *)actor->data;
         vitals->maximum = maximum;

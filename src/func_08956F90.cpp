@@ -1,5 +1,5 @@
 extern "C" void *Heap_Get(int);
-extern "C" void *func_0890E7A8(void *, int, int, unsigned, const char *, int);
+extern "C" void *Heap_NewTagged(void *, int, int, unsigned, const char *, int);
 extern "C" char D_08A1FA58[1];
 extern "C" void func_08957138(void *);
 extern "C" void func_0895785C(void *);
@@ -15,7 +15,7 @@ template<class T> inline T *Make(R<T> &r)
 {
     T *z = 0;
     r.p = z;
-    void *m = func_0890E7A8(Heap_Get(3), sizeof(T), 2, 16, D_08A1FA58, 0x9E);
+    void *m = Heap_NewTagged(Heap_Get(3), sizeof(T), 2, 16, D_08A1FA58, 0x9E);
     T *res = r.p;
     if (m) res = new (m) T;
     return res;

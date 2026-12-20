@@ -1,5 +1,5 @@
 #include "game/actor.h"
-int func_08827128(Actor *);
+int Chara_GetHp(Actor *);
 typedef struct U { char pad[0x44]; int f44; } U;
 int func_088BC994(U *a, U *b)
 {
@@ -7,6 +7,6 @@ int func_088BC994(U *a, U *b)
     int v;
     if (ac == 0)
         return 0;
-    v = func_08827128(ac);
+    v = Chara_GetHp(ac);
     if (a == 0) return v; if (b) v -= b->f44 < 0 ? 0 : b->f44; return v + a->f44;
 }

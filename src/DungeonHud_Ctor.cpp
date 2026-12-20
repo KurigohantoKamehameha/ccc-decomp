@@ -57,18 +57,18 @@ extern "C" {
 extern char D_08A2CCB0[1];
 void List_Init(void *, int);
 void __vec_new(void *, int, int, void (*)(void *));
-void func_088B9400(void *);
-void func_08805588(void *);
+void Surface_Ctor(void *);
+void FileBuf_Ctor(void *);
 void func_08873CE8(void *, int, int);
 void *memset(void *, int, int);
-void func_088B952C(void *, int);
+void Surface_SetResource(void *, int);
 }
 extern "C" Obj *DungeonHud_Ctor(Obj *o) {
     unsigned int i;
     List_Init(o, 0);
     o->vptr = D_08A2CCB0;
-    __vec_new(o->items, 3, 0x50, func_088B9400);
-    func_08805588(o->f164);
+    __vec_new(o->items, 3, 0x50, Surface_Ctor);
+    FileBuf_Ctor(o->f164);
     func_08873CE8(o->f14C0, 0, 1);
     memset(o->f150, 0, 0xC);
     o->f50 = 0;
@@ -107,7 +107,7 @@ extern "C" Obj *DungeonHud_Ctor(Obj *o) {
         p.y = 0.0f;
         it->pos = p;
         it->f28 = 6;
-        func_088B952C(it, 0x100014);
+        Surface_SetResource(it, 0x100014);
         it->f38 = 1;
     }
     return o;

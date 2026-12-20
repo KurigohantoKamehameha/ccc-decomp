@@ -3,7 +3,7 @@ typedef struct Ent { int id; int a; int c; int d; int e; Node node; } Ent;
 extern Node D_08B6CE40;
 extern int D_08A2B618;
 Ent *func_088E4118(int);
-void func_088E418C(Node *);
+void DList_Init(Node *);
 void func_088E41B8(Node *, Node *);
 Ent *func_08966A9C(int a, int id, int c, int d)
 {
@@ -15,7 +15,7 @@ Ent *func_08966A9C(int a, int id, int c, int d)
     if (!e) {
         e = func_088E4118(D_08A2B618);
         if (e) {
-        func_088E418C(&e->node);
+        DList_Init(&e->node);
         e->node.data = e;
         func_088E41B8(&D_08B6CE40, &e->node);
         }

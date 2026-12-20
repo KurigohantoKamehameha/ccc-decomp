@@ -32,8 +32,8 @@ extern char D_089BCB1C[1];
 extern char D_089BCB64[1];
 extern int Mob_FindPart(void *, const char *);
 extern void func_088E4D58(void *, int, Rect *);
-extern Color func_088E523C(void *, int);
-extern void func_088B7B20(void *, int, Color);
+extern Color Mob_GetPartColor(void *, int);
+extern void Layout_SetPartAlpha(void *, int, Color);
 void func_088CC39C(Obj *s) {
     int p0 = Mob_FindPart(s->f4C->f04, D_089BCB6C);
     int p1 = Mob_FindPart(s->f4C->f04, D_089BCAE0);
@@ -63,13 +63,13 @@ void func_088CC39C(Obj *s) {
     }
     int p3 = Mob_FindPart(s->f4C->f04, D_089BCB64);
     if (p3 != -1) {
-        Color c0 = func_088E523C(s->f4C->f04, p3);
+        Color c0 = Mob_GetPartColor(s->f4C->f04, p3);
         Color c1 = c0;
         Color c2 = c0;
         Color *pc0 = &c0;
         Color *pc1 = &c1;
         for (int i = 0; i < s->f74; i++) {
-            func_088B7B20(s->f50, i, c2);
+            Layout_SetPartAlpha(s->f50, i, c2);
         }
         func_088E4D58(s->f4C->f04, p3, &r0);
         rA0.x = r0.x;

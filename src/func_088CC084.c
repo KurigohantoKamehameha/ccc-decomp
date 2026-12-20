@@ -29,7 +29,7 @@ extern void func_088CBDF8(Obj *, int);
 extern int func_0895C254(void);
 extern void func_088CB924(Obj *);
 extern void func_0890F1EC(Obj *, int);
-extern void func_088056D4(int);
+extern void GameState_Set(int);
 extern void func_0896A7FC(void);
 extern void func_088E6D64(Mob *);
 extern void func_0891FF2C(void *);
@@ -96,7 +96,7 @@ void func_088CC084(Obj *s) {
         break;
     case 0x1E:
         if (s->f4C->f00 & 2) {
-            func_088056D4(0);
+            GameState_Set(0);
             func_0896A7FC();
             func_0890F1EC(s, 0);
         }

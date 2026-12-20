@@ -8,7 +8,7 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 void *Equip_Find(s16, s16);
-s32 func_08826A4C();
+s32 Chara_GetKind();
 
 void func_08825050(void *arg0, s32 *arg1, s32 *arg2) {
     s16 temp_a0;
@@ -19,7 +19,7 @@ void func_08825050(void *arg0, s32 *arg1, s32 *arg2) {
 
     *arg1 = 0;
     *arg2 = 0;
-    if (func_08826A4C() == 0) {
+    if (Chara_GetKind() == 0) {
         temp_s2 = M2C_FIELD(arg0, void **, 0x1B8C);
         temp_a0 = M2C_FIELD(temp_s2, s16 *, 0xA);
         if (temp_a0 != -1) {

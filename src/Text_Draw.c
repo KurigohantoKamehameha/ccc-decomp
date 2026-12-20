@@ -27,18 +27,18 @@ struct TextObj {
     int f50;
     int f54;
 };
-struct TextObj *func_088E73C4(int);
-void func_088E7448(struct TextObj *, int, int);
+struct TextObj *GfxCmd_New(int);
+void GfxCmd_Push(struct TextObj *, int, int);
 int Text_Parse(const char *, int, int, int, int, int, int, int, int, int *, int);
 void *Text_Expand(const char *, int, int);
 struct Vtx *sceGuGetMemory(int);
 int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsigned int color, float sx, float sy, int f18, unsigned int f1C, int a7, int s5, int s4, int s3) {
     if (str) {
-        struct TextObj *o = func_088E73C4(0x58);
+        struct TextObj *o = GfxCmd_New(0x58);
         if (o) {
             int len;
             int i;
-            func_088E7448(o, a7, s5);
+            GfxCmd_Push(o, a7, s5);
             o->f0 = 4;
             o->f10 = sx;
             o->f14 = sy;

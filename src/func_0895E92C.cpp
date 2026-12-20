@@ -48,7 +48,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern const char *func_088F5A88(void *, int);
 extern char *strstr(const char *, const char *);
 extern int sprintf(char *, const char *, ...);
-extern void func_088E4210(const char *, char *);
+extern void Path_StripExt(const char *, char *);
 extern void *func_088F5D04(const char *, int);
 extern void Vfpu_Mat4Identity(Mat4 *);
 extern void sceVfpuMatrix4RotY(Mat4 *, Mat4 *, float);
@@ -79,7 +79,7 @@ void func_0895E92C(Mgr *s, Actor *a, int id) {
 found:
     idx = -1;
     sprintf(buf1, D_08A1FFC8, g_GameState.f1C);
-    func_088E4210(hit, buf2);
+    Path_StripExt(hit, buf2);
     sprintf(buf0, D_08A1FFD8, buf1, buf2);
     for (int i = 0; i < s->f1A0; i++) {
         if (!s->f10[i].f04) {

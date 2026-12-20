@@ -8,13 +8,13 @@ extern char D_089B6350[1];
 extern char D_089B6358[1];
 extern char D_089B6360[1];
 extern int D_08A29A48;
-int func_088055E8();
+int FileBuf_Load();
 int LayoutRes_Get();
 int func_088E4B2C();
 int func_088E4CD4();
 int func_088E4ED8();
 int Mob_FindPart();
-int func_088E5858();
+int Mob_Create();
 int func_0890F160();
 int List_PushBack();
 
@@ -25,9 +25,9 @@ void GameOver_SetupLayout(int param_1)
   uint *puVar2;
   int iVar3;
 
-  func_088055E8((void *)(param_1 + 0x1a0),(int)D_089B6334);
+  FileBuf_Load((void *)(param_1 + 0x1a0),(int)D_089B6334);
   uVar1 = LayoutRes_Get(0x3d,1);
-  puVar2 = func_088E5858(1,uVar1,-1,0,0);
+  puVar2 = Mob_Create(1,uVar1,-1,0,0);
   *(uint **)(param_1 + 0x48) = puVar2;
   *(undefined4 *)puVar2[7] = 0x1a;
   iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x48) + 4),D_089B6350);
@@ -35,7 +35,7 @@ void GameOver_SetupLayout(int param_1)
   iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x48) + 4),D_089B6358);
   func_088E4CD4(*(void **)(*(int *)(param_1 + 0x48) + 4),iVar3,0xe);
   uVar1 = LayoutRes_Get(0x3e,1);
-  puVar2 = func_088E5858(1,uVar1,-1,0,0);
+  puVar2 = Mob_Create(1,uVar1,-1,0,0);
   *(uint **)(param_1 + 0x4c) = puVar2;
   *(undefined4 *)puVar2[7] = 0x1a;
   *(undefined4 *)(param_1 + 0x54) = 0;

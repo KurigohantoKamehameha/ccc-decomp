@@ -2,7 +2,7 @@ typedef struct { char name[0x84]; int id; } Ent;
 typedef struct { Ent a[15]; Ent b[15]; Ent c[15]; } O;
 extern char D_089BD700[1];
 unsigned int strlen(const char *); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...);
-void func_0890E15C(char *); void Pak_Release(char *); void func_088D71E0(O *, char *); void func_088D721C(O *, char *, char *);
+void Pak_ReleaseByName(char *); void Pak_Release(char *); void func_088D71E0(O *, char *); void func_088D721C(O *, char *, char *);
 void func_088D6278(O *o) {
     char p1[256], p2[256];
     int i, j, k, m;
@@ -23,14 +23,14 @@ void func_088D6278(O *o) {
         if (strlen(o->b[m].name)) {
             memset(p1, 0, 0xFF);
             sprintf(p1, D_089BD700, o->b[m].name);
-            func_0890E15C(p1);
+            Pak_ReleaseByName(p1);
             Pak_Release(p1);
             func_088D71E0(o, o->b[m].name);
         }
         if (strlen(o->a[m].name)) {
             memset(p2, 0, 0xFF);
             sprintf(p2, D_089BD700, o->a[m].name);
-            func_0890E15C(p2);
+            Pak_ReleaseByName(p2);
             Pak_Release(p2);
             func_088D71E0(o, o->a[m].name);
         }

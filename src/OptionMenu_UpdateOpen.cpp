@@ -11,7 +11,7 @@ extern "C" {
 #endif
 M2C_UNK func_08894F84(void *);
 M2C_UNK Layout_PlayMotion(void *, M2C_UNK, M2C_UNK, M2C_UNK);
-s32 func_088B6C88(void *);
+s32 Layout_IsMotionEnd(void *);
 s32 func_0890B2F0();
 M2C_UNK func_0890B758(s32);
 M2C_UNK func_089A264C(void *, M2C_UNK *, M2C_UNK);
@@ -30,7 +30,7 @@ void OptionMenu_UpdateOpen(void *arg0) {
         func_0890B758((M2C_FIELD(&g_Save, s32 *, 0x58) != 0) & 0xFF);
         break;
     case 1:
-        if ((func_088B6C88(((void *)((s8 *)arg0 + 0x50))) != 0) && (func_0890B2F0() == 0)) {
+        if ((Layout_IsMotionEnd(((void *)((s8 *)arg0 + 0x50))) != 0) && (func_0890B2F0() == 0)) {
             func_089A264C(((void *)((s8 *)arg0 + 0x85C)), &D_089B8650, 0);
         }
         break;

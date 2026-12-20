@@ -6,7 +6,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern int D_089B73B0;
 extern int D_08A29A48;
 extern int D_08A2C768;
-int func_08805588();
+int FileBuf_Ctor();
 int Layout_Ctor();
 int func_0889C9AC();
 int Layout_Init();
@@ -32,7 +32,7 @@ int func_08887670(int param_1)
   func_088BB8C4(param_1 + 0x9d0);
   func_088BB8C4(param_1 + 0x9dc);
   func_0889C9AC(param_1 + 0x9f0);
-  func_08805588(param_1 + 0xa80);
+  FileBuf_Ctor(param_1 + 0xa80);
   func_089A1400(param_1 + 0xa8c);
   *(undefined4 *)(param_1 + 0xabc) = 0;
   *(undefined4 *)(param_1 + 0xac0) = 0;

@@ -15,7 +15,7 @@ struct Actor {
 extern "C" void Actor_GetPos(Actor *, Position *);
 extern "C" void Vfpu_Vec3Sub(Vec *, const Position *, const Position *);
 extern "C" float sceVfpuScalarAtan2(float, float);
-extern "C" float func_08809580(Actor *);
+extern "C" float Actor_GetYaw(Actor *);
 extern "C" float func_08919A74(float, float);
 extern "C" double fabs(double);
 inline void Sub(Position &o, const Position &a, const Position &b)
@@ -32,7 +32,7 @@ extern "C" int func_0880A2A8(Actor *actor, const Position *target, float speed)
     Position delta;
     Position facing;
     Position position;
-    float yaw = func_08809580(actor);
+    float yaw = Actor_GetYaw(actor);
     Actor_GetPos(actor, &position);
     Sub(delta, *target, position);
     facing = delta;

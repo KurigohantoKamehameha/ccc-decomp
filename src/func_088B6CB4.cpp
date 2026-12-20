@@ -7,10 +7,10 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_088B6C88(void *);
+int Layout_IsMotionEnd(void *);
 s32 func_088B6CB4(void *arg0, s32 arg1) {
     if (arg1 == M2C_FIELD(arg0, s32 *, 8)) {
-        return func_088B6C88(arg0);
+        return Layout_IsMotionEnd(arg0);
     }
     return 0;
 }

@@ -32,7 +32,7 @@ struct Global970 {
 };
 extern struct Global970 D_08B6C970;
 int func_08996A84(void);
-void func_089963E4(int);
+void sceGuSetAllStatus(int);
 void Vfpu_Mat4Identity(struct Mat4 *);
 void sceGuSetMatrix(int, struct Mat4 *);
 void sceVfpuOrthoMatrix(struct Mat4 *, float, float, float, float, float, float);
@@ -62,7 +62,7 @@ void func_08952B20(void) {
     struct Mat4 m3, m4;
     if (!(D_08B6C970.flags & 1) || !(D_08B6C970.flags & 2) || !D_08B6C970.data) return;
     st = func_08996A84();
-    func_089963E4(0);
+    sceGuSetAllStatus(0);
     at.x = 0.0f; at.y = 0.0f; at.z = 0.0f; at.w = 0;
     eye.x = 0.0f; eye.y = 0.0f; eye.z = 50.0f; eye.w = 0;
     up.x = 0.0f; up.y = 1.0f; up.z = 0.0f; up.w = 0;
@@ -139,5 +139,5 @@ void func_08952B20(void) {
     sceGuSetMatrix(0, &m3);
     sceGuSetMatrix(1, func_089407B4(&m4));
     func_0894E07C(D_08B6C970.f11);
-    func_089963E4(st);
+    sceGuSetAllStatus(st);
 }

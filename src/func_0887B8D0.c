@@ -3,7 +3,7 @@ typedef unsigned char undefined1;
 extern char D_089B6420[1];
 extern int D_08A289B0;
 int Pak_Release();
-int func_0890E15C();
+int Pak_ReleaseByName();
 int sprintf();
 void func_0887B8D0(void)
 {
@@ -17,7 +17,7 @@ void func_0887B8D0(void)
   do
   {
     sprintf(auStack_110, new_var, *ppuVar1);
-    func_0890E15C(auStack_110);
+    Pak_ReleaseByName(auStack_110);
     Pak_Release(auStack_110);
     iVar2 = iVar2 + 1;
     ppuVar1 = ppuVar1 + 1;

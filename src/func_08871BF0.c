@@ -15,7 +15,7 @@ typedef struct {
 } Menu;
 
 extern unsigned int D_08A29338;
-extern int func_088B6C88(Layout *);
+extern int Layout_IsMotionEnd(Layout *);
 extern int func_088B6CEC(Layout *);
 extern void func_089A0218(AssetSequence *, int);
 extern void func_089A01D8(AssetSequence *, const StateHandler *, unsigned char);
@@ -34,7 +34,7 @@ void func_08871BF0(Menu *menu)
     case 1: {
         Layout *layout = &menu->layout;
         func_088B6CEC(layout);
-        if (func_088B6C88(layout)) {
+        if (Layout_IsMotionEnd(layout)) {
             func_089A0218(&menu->sequence, 2);
         }
         break;

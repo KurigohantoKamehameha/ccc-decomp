@@ -34,7 +34,7 @@ struct GameState {
 extern struct GameState g_GameState;
 extern struct GlobalD D_08B5D290;
 int Script_Update(struct Obj *, int);
-void *func_08820CC8(void);
+void *Actor_FindById(void);
 int func_0880A0E8(void *, int, struct Mat4 *);
 void Vfpu_Mat4Identity(struct Mat4 *);
 void Vfpu_Mat4Mul(struct Mat4 *, struct Mat4 *, struct Mat4 *);
@@ -47,7 +47,7 @@ int func_088DEF0C(struct Obj *s) {
     D_08B5D290.fC = s->f1B8;
     res = Script_Update(s, 0);
     if (s->f160 >= 0) {
-        void *p = func_08820CC8();
+        void *p = Actor_FindById();
         if (p) {
             struct Mat4 mat;
             if (func_0880A0E8(p, s->f164, &mat)) {

@@ -57,7 +57,7 @@ void func_0888977C(Slideshow *show)
             if (++show->index == 5) {
                 show->step = 20;
             } else {
-                func_088B952C(&show->image, D_089B7628[show->index]);
+                Surface_SetResource(&show->image, D_089B7628[show->index]);
                 show->step = 10;
             }
         }

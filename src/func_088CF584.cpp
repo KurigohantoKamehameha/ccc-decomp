@@ -32,8 +32,8 @@ extern const char D_089BD0A8[1];
 void *Chunk_Find(void *, int);
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, struct Pos *);
-union Color func_088B79C0(void *, const char *);
-void func_088B83FC(void *, struct Pos *, struct Pos *, void *, unsigned int, int, int);
+union Color Layout_GetPartColorNamed(void *, const char *);
+void Layout_DrawText(void *, struct Pos *, struct Pos *, void *, unsigned int, int, int);
 void func_088CF800(struct Obj *, int, bool);
 int func_088CF9B8(struct Obj *, int);
 int func_088CFB44(struct Obj *);
@@ -51,7 +51,7 @@ void func_088CF584(struct Obj *s) {
             union Color col;
             Layout_GetPartPos(s->f50, Layout_FindPart(s->f50, name), &pos);
             pos.y += D_08B64F60.y * 0.5f;
-            col = func_088B79C0(s->f50, name);
+            col = Layout_GetPartColorNamed(s->f50, name);
             if (func_088CF9B8(s, it->f1C)) {
                 col.c.r = 0x96;
                 col.c.g = 0x96;
@@ -74,11 +74,11 @@ void func_088CF584(struct Obj *s) {
                     union Color col2;
                     Layout_GetPartPos(s->f50, Layout_FindPart(s->f50, D_089BD0A8), &pos2);
                     pos2.y += D_08B64F60.y * 0.5f;
-                    col2 = func_088B79C0(s->f50, D_089BD0A8);
-                    func_088B83FC(s->f50, &pos2, &D_08B64F60, txt2, col2.v, 0x10, 3);
+                    col2 = Layout_GetPartColorNamed(s->f50, D_089BD0A8);
+                    Layout_DrawText(s->f50, &pos2, &D_08B64F60, txt2, col2.v, 0x10, 3);
                 }
             }
-            func_088B83FC(s->f50, &pos, &D_08B64F60, txt, col.v, 0x10, 3);
+            Layout_DrawText(s->f50, &pos, &D_08B64F60, txt, col.v, 0x10, 3);
         }
     }
 }

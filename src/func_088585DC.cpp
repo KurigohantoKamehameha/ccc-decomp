@@ -9,7 +9,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088B6B04(s32);
+M2C_UNK Layout_Draw(s32);
 
 void func_088585DC(void *arg0) {
     s32 var_s0;
@@ -21,7 +21,7 @@ void func_088585DC(void *arg0) {
     var_s0 = ((void *)((s8 *)arg0 + 0xC0));
     do {
         if (M2C_FIELD(var_s1, u8 *, 0x74C) != 0) {
-            func_088B6B04(var_s0);
+            Layout_Draw(var_s0);
         }
         var_s2 += 1;
         var_s1 = (void *)((s8 *)var_s1 + 0x20);

@@ -11,7 +11,7 @@ typedef struct {
 typedef struct StateHandler StateHandler;
 
 extern void *LayoutRes_Load(const char *, int, int);
-extern int func_088E5674(const char *, int);
+extern int ResTable_Add(const char *, int);
 extern int TexBank_Load(const char *, int, int);
 
 typedef struct {
@@ -23,8 +23,8 @@ typedef struct {
 
 extern const char D_089B50A8[1];
 extern AssetBuffer D_08B64F88;
-extern void func_0880562C(AssetBuffer *, void *, unsigned int);
-extern int func_088054F8(const char *, void **, unsigned int *);
+extern void FileRef_Set(AssetBuffer *, void *, unsigned int);
+extern int FileRef_Load(const char *, void **, unsigned int *);
 extern const char D_089B5048[1];
 extern const char D_089B506C[1];
 extern const char D_089B5088[1];
@@ -42,20 +42,20 @@ void Equip_LoadAssets(Menu *menu)
         if (!LayoutRes_Load(D_089B5048, 0x413, 1)) {
             Task_SetState(&menu->sequence, &D_089B4F40, 0);
         }
-        if (!func_088E5674(D_089B506C, 0x413)) {
+        if (!ResTable_Add(D_089B506C, 0x413)) {
             Task_SetState(&menu->sequence, &D_089B4F40, 0);
         }
         if (!TexBank_Load(D_089B5088, 0x132, 0)) {
             Task_SetState(&menu->sequence, &D_089B4F40, 0);
         }
-        if (!func_088054F8(D_089B50A8, &D_08B64F88.data, &D_08B64F88.size)) {
+        if (!FileRef_Load(D_089B50A8, &D_08B64F88.data, &D_08B64F88.size)) {
             Task_SetState(&menu->sequence, &D_089B4F40, 0);
         }
         Task_SetPhase(&menu->sequence, 1);
         break;
     }
     case 1: {
-        func_0880562C(&menu->buffer, D_08B64F88.data, D_08B64F88.size);
+        FileRef_Set(&menu->buffer, D_08B64F88.data, D_08B64F88.size);
         Task_SetState(&menu->sequence, &D_089B4F30, 0);
         break;
     }

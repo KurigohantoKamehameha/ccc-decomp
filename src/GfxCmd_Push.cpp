@@ -1,0 +1,6 @@
+struct Cmd { int type; Cmd* next; int f8; };
+struct Lay { int a; Cmd** tails; };
+extern "C" Lay* D_08B69ADC;
+extern "C" Lay* D_08B69AD8;
+extern "C" int abs(int);
+extern "C" int GfxCmd_Push(Cmd* c, int layer, int pri){ if (pri < 0) { int i = abs(pri); D_08B69ADC[layer].tails[i]->next = c; c->next = 0; D_08B69ADC[layer].tails[i] = c; } else { D_08B69AD8[layer].tails[pri]->next = c; c->next = 0; D_08B69AD8[layer].tails[pri] = c; } return 1; }

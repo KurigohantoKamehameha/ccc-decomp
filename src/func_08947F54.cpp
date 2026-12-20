@@ -1,5 +1,5 @@
 extern "C" void *Heap_Get(int);
-extern "C" void *func_0890E7A8(void *, int, int, unsigned, const char *, int);
+extern "C" void *Heap_NewTagged(void *, int, int, unsigned, const char *, int);
 extern "C" void *Heap_New(void *, int, int, unsigned, const char *, int);
 extern "C" char D_08A1F760[1];
 extern "C" void func_0890AC1C(void *);
@@ -16,7 +16,7 @@ extern "C" bool func_08947F54(S *s, int id, int unused, int *out, bool hi)
     if (hi) {
         T *z = 0;
         rb.p = z;
-        void *m = func_0890E7A8(Heap_Get(3), 0x30, 0x25, 16, D_08A1F760, 0x9E);
+        void *m = Heap_NewTagged(Heap_Get(3), 0x30, 0x25, 16, D_08A1F760, 0x9E);
         T *res = rb.p;
         if (m) res = new (m) T;
         s->fC = res;

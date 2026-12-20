@@ -24,7 +24,7 @@ void *func_0890BB48(void *, int, int *, void *(*)(int, int), void (*)(void *));
 int func_0890D900(int, const char *);
 void *func_0890CFB8(const char *, void *, unsigned int, int, int, void *(*)(int, int), void (*)(void *));
 Req *func_088E4118(void *);
-void func_088E418C(Link *);
+void DList_Init(Link *);
 void func_088E41B8(Link *, Link *);
 int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(int, int), void (*release)(void *))
 {
@@ -50,7 +50,7 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
     }
     r = func_088E4118(D_08B6C46C);
     if (r) {
-        func_088E418C(&r->link);
+        DList_Init(&r->link);
         r->flags = 0;
         r->f44 = 0;
         r->f48 = D_089BE708;

@@ -36,13 +36,13 @@ struct Panel {
 extern "C" const char *D_08A287AC;
 extern "C" const char D_089B4E20[1];
 extern "C" void func_088B7218(Layout *, const char *, Point *);
-extern "C" Color func_088B79C0(Layout *, const char *);
+extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void func_088B8848(Layout *, int);
 extern "C" void func_088B81F8(Layout *, int);
 
 inline Color GetPartColor(Layout *layout, const char *part)
 {
-    return func_088B79C0(layout, part);
+    return Layout_GetPartColorNamed(layout, part);
 }
 
 extern "C" void func_08874124(Panel *panel)

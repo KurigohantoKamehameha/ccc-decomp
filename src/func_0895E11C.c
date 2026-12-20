@@ -5,7 +5,7 @@ int func_0895D8AC(int path, Dir *d);
 void func_0895CB48(Dir *d, int a);
 
 void func_08960A70(Obj *o, int path, char *out, int a, int b);
-void func_088E4210(char *a, char *b);
+void Path_StripExt(char *a, char *b);
 void Pak_Request(char *path, int a, int b, int c, int d);
 void *memset(void *p, int c, unsigned int n);
 void *memcpy(void *d, const void *s, unsigned int n);
@@ -16,7 +16,7 @@ void func_0895E11C(Obj *o, int path, int a, int b)
     func_0895CAFC(&d);
     if (func_0895D8AC(path, &d) != 0 && d.n > 0) {
         func_08960A70(o, path, name, a, b);
-        func_088E4210(name, name);
+        Path_StripExt(name, name);
         Pak_Request(name, 0, -1, 0, 0);
         memset(o->pak, 0, 0x40);
         memcpy(o->pak, name, 0x40);

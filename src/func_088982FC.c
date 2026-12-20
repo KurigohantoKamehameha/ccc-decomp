@@ -20,7 +20,7 @@ typedef struct Screen {
     Property property;
 } Screen;
 
-extern int func_088B6C88(void *layout);
+extern int Layout_IsMotionEnd(void *layout);
 extern void func_089A2B90(Property *property, const Value *value);
 
 void func_088982FC(Screen *screen)
@@ -30,7 +30,7 @@ void func_088982FC(Screen *screen)
         Screen *owner;
     } local;
     local.owner = screen;
-    int ready = func_088B6C88(screen->layout);
+    int ready = Layout_IsMotionEnd(screen->layout);
     Screen *owner = local.owner;
     if (ready) {
         int second = owner->property.current.fields.second;

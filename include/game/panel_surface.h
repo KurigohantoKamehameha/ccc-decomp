@@ -11,11 +11,11 @@ typedef struct {
     char pad3C[0x14];
 } Surface;
 
-extern void func_088B952C(Surface *, int);
+extern void Surface_SetResource(Surface *, int);
 
 static inline void SetupSurface(Surface *surface, int id, int layer)
 {
-    func_088B952C(surface, id);
+    Surface_SetResource(surface, id);
     surface->enabled = 1;
     surface->layer = layer;
     int color = surface->color;

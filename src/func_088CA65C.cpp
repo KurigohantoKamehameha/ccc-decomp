@@ -7,7 +7,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088B6F70(s32, s32, s32);
+M2C_UNK Layout_SetPartNamed(s32, s32, s32);
 M2C_UNK func_088B70A8(s32, s32);
 s32 func_088CA8D0(s32);
 extern s32 D_089BC9C8;
@@ -36,7 +36,7 @@ void func_088CA65C(s32 arg0, s32 arg1) {
             if (temp_s5 >= var_s4) {
                 var_a0 = *var_s0;
             }
-            func_088B6F70(temp_s3, *var_s2, var_a0);
+            Layout_SetPartNamed(temp_s3, *var_s2, var_a0);
             var_s4 += 1;
             var_s2 = (s32 *)((s8 *)var_s2 + 4);
             var_s1 = (s32 *)((s8 *)var_s1 + 4);

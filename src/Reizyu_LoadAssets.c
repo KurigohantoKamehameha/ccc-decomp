@@ -9,10 +9,10 @@ extern char D_089B8E20[1];
 extern int D_08A29A48;
 extern int D_08A2C988;
 int Layout_Init();
-int func_088B67B0();
+int Layout_Setup();
 int Layout_PlayMotion();
 int LayoutRes_Load();
-int func_088E5674();
+int ResTable_Add();
 int TexBank_Load();
 int List_Init();
 int func_0890F160();
@@ -31,11 +31,11 @@ undefined4 * Reizyu_LoadAssets(undefined4 *param_1,int param_2)
   Layout_Init(p0);
   pvVar1 = LayoutRes_Load(D_089B8DE8,0x417,(void *)0x1);
   if (((pvVar1 == (void *)0x0) ||
-      (pvVar1 = func_088E5674(D_089B8E04,0x417), pvVar1 == (void *)0x0))
+      (pvVar1 = ResTable_Add(D_089B8E04,0x417), pvVar1 == (void *)0x0))
      || (iVar2 = TexBank_Load(D_089B8E20,0x13c,0), iVar2 == 0)) {
     return param_1;
   }
-  func_088B67B0(p0,0x417,0x417,0x13c,'\x01','\x01');
+  Layout_Setup(p0,0x417,0x417,0x13c,'\x01','\x01');
   if (param_2 < 0) {
     param_2 = 0;
   }

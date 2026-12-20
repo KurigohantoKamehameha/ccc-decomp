@@ -1,7 +1,7 @@
 typedef struct Y { char p[0x144]; unsigned char alpha; char q[3]; int tex; float t; } Y;
 typedef struct X { unsigned char on; char p[3]; Y *y; } X;
 int func_08996A84(void);
-void func_089963E4(int);
+void sceGuSetAllStatus(int);
 void func_0899699C(int);
 void sceGuEnable(int);
 void sceGuDepthMask(int);
@@ -31,7 +31,7 @@ void func_08948460(X *x)
         sceGuTexFilter(1, 1);
         func_08901714(y);
         func_0899699C(10);
-        func_089963E4(st);
+        sceGuSetAllStatus(st);
         sceGuDepthMask(1);
     }
 }

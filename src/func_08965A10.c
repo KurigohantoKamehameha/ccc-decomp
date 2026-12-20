@@ -1,7 +1,7 @@
 extern int D_08A2B5F8;
 extern int D_08A2B604;
 int func_088DE510();
-int func_088E1B68();
+int Mem_FreeHeap3();
 void func_08965A10(void)
 {
   int iVar1;
@@ -23,7 +23,7 @@ void func_08965A10(void)
       }
       while (iVar2 < D_08A2B604);
     }
-    func_088E1B68(D_08A2B5F8);
+    Mem_FreeHeap3(D_08A2B5F8);
     D_08A2B5F8 = (void *) 0x0;
     D_08A2B604 = 0;
   }

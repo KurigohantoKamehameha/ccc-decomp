@@ -9,7 +9,7 @@ extern "C" {
 #endif
 int func_0895BCAC(void);
 s32 Actor_FindByKind(M2C_UNK);
-s32 func_08820CC8(s32);
+s32 Actor_FindById(s32);
 s32 func_08820D2C(s32);
 s32 func_08820FAC(s32);
 s32 strcmp(M2C_UNK *, s32);
@@ -36,7 +36,7 @@ s32 Actor_FindByName(s32 arg0) {
                                 if (temp_v0 == 0) {
                                     temp_v0_2 = func_08820D2C(arg0);
                                     if (temp_v0_2 != -1) {
-                                        return func_08820CC8(temp_v0_2);
+                                        return Actor_FindById(temp_v0_2);
                                     }
                                     return 0;
                                 }

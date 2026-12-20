@@ -29,7 +29,7 @@ void func_08817608(MotionActor *actor)
         char *name = D_08B64458[func_08821F2C(id)];
         if (variant >= 0) sprintf(path, D_089AEF88, name, variant);
         else sprintf(path, D_089AEF9C, name);
-        CharacterData *entry = func_0881E868(id);
+        CharacterData *entry = CharaData_Find(id);
         if (entry) {
             void *motion = 0;
             func_0881E9E8(entry, 1, &motion, path, 0, 0);
@@ -37,7 +37,7 @@ void func_08817608(MotionActor *actor)
         }
     }
     if (g_GameState.flags & 0x40) {
-        CharacterData *entry = func_0881E868(actor->id);
+        CharacterData *entry = CharaData_Find(actor->id);
         if (entry && (entry->flags & 0x200) && func_0884B9C4(entry->id))
             entry->flags |= 0x40;
     }

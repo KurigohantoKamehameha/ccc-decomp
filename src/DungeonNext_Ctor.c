@@ -9,12 +9,12 @@ extern char D_089B8564[1];
 extern int D_08A29338;
 extern int D_08A29A48;
 extern int D_08A2C898;
-int func_088054F8();
-int func_08805588();
-int func_0880562C();
+int FileRef_Load();
+int FileBuf_Ctor();
+int FileRef_Set();
 int Layout_Init();
-int func_088B67B0();
-int func_088B6F70();
+int Layout_Setup();
+int Layout_SetPartNamed();
 int Layout_SetFlags();
 int LayoutRes_Load();
 int List_Init();
@@ -35,20 +35,20 @@ int DungeonNext_Ctor(int param_1)
   Layout_Init(iVar4);
   *(undefined4 *)(param_1 + 0xb0) = 0;
   *(undefined4 *)(param_1 + 0xb4) = 0;
-  func_08805588(param_1 + 0xb8);
+  FileBuf_Ctor(param_1 + 0xb8);
   *(undefined1 *)(param_1 + 0xc4) = 0;
   iVar1 = LayoutRes_Load(D_089B8540,0x4e,1);
   if ((iVar1 == 0) ||
-     (iVar1 = func_088054F8(D_089B8564,param_1 + 0xb0,param_1 + 0xb4),
+     (iVar1 = FileRef_Load(D_089B8564,param_1 + 0xb0,param_1 + 0xb4),
      iVar1 == 0)) {
     return param_1;
   }
-  func_0880562C(param_1 + 0xb8,*(undefined4 *)(param_1 + 0xb0),*(undefined4 *)(param_1 + 0xb4));
-  func_088B67B0(iVar4,0x4e,0,0x10,1,1);
+  FileRef_Set(param_1 + 0xb8,*(undefined4 *)(param_1 + 0xb0),*(undefined4 *)(param_1 + 0xb4));
+  Layout_Setup(iVar4,0x4e,0,0x10,1,1);
   uVar3 = 0;
   ppuVar2 = &D_089B8530;
   do {
-    func_088B6F70(iVar4,*ppuVar2,ppuVar2[1]);
+    Layout_SetPartNamed(iVar4,*ppuVar2,ppuVar2[1]);
     uVar3 = uVar3 + 1;
     ppuVar2 = ppuVar2 + 2;
   } while (uVar3 < 2);

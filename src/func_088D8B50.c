@@ -3,7 +3,7 @@ typedef struct Ev { int busy; char pad4[0x1C0 - 4]; void *res; } Ev;
 extern unsigned int D_089BB8A4;
 int func_088D6718(void *res, int a);
 Slot *func_088D6790(void *res, int i);
-void func_088B952C(void *p, int a);
+void Surface_SetResource(void *p, int a);
 void func_088D8B50(Ev *e, int id)
 {
     if (func_088D6718(e->res, 2) > 0) {
@@ -11,7 +11,7 @@ void func_088D8B50(Ev *e, int id)
         for (i = 0; i < 10; i++) {
             Slot *sl0 = func_088D6790(e->res, i);
             if (sl0->id == id && sl0->id >= 0) {
-                func_088B952C(func_088D6790(e->res, i)->f10, id << 16);
+                Surface_SetResource(func_088D6790(e->res, i)->f10, id << 16);
                 { Slot *sl = func_088D6790(e->res, i); sl->flags &= ~D_089BB8A4; }
                 break;
             }

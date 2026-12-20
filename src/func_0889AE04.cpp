@@ -29,7 +29,7 @@ extern char D_089B8EB8[1];
 void List_Init(void *, int);
 void Layout_Ctor(void *);
 void func_088BA844(void *, unsigned int, int, int, int);
-void func_08805588(void *);
+void FileBuf_Ctor(void *);
 void func_089A2C74(void *);
 void func_08873C34(void *);
 void func_088B97FC(void *);
@@ -40,7 +40,7 @@ void func_0887402C(void *, int);
 void func_088740C8(void *, int);
 void func_089A2DD0(void *, void *, int);
 void func_089686DC(int);
-void func_088056D4(int);
+void GameState_Set(int);
 int func_0889B788(Screen *);
 void func_088B9834(void *);
 
@@ -51,7 +51,7 @@ Screen *func_0889AE04(Screen *screen, int kind, int first, int second)
     Layout_Init(&screen->layout);
     Layout_Ctor(screen->panel);
     func_088BA844(screen->member110, 0xC0000000, 6, 0, 0);
-    func_08805588(screen->member140);
+    FileBuf_Ctor(screen->member140);
     func_089A2C74(screen->sequence);
     func_08873C34(screen->display);
     screen->kind = kind;
@@ -76,7 +76,7 @@ Screen *func_0889AE04(Screen *screen, int kind, int first, int second)
     }
     if (screen->kind == 4) {
         func_089686DC(2);
-        func_088056D4(1);
+        GameState_Set(1);
     }
     if (func_0889B788(screen)) screen->state = 0;
     func_088B9834(screen->member2BA);

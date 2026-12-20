@@ -23,14 +23,14 @@ extern int g_Sound;
 int func_08805724(int);
 void Vfpu_Vec3Sub(Position *, const Vec3 *, const Position *);
 void func_0891205C(int, int, Position *, float, float, float, float);
-void func_08809508(SpawnActor *, Position *);
+void Actor_SetPosVec(SpawnActor *, Position *);
 void func_0882A3C8(SpawnActor *, int);
 void func_08808CC4(SpawnActor *);
 void func_0880BAC0(SpawnActor *, int, int, int, int);
 void func_088178F0(SpawnActor *, int, int);
-int func_08826BC0(SpawnActor *);
+int Chara_GetMaxHp(SpawnActor *);
 void func_08826D0C(SpawnActor *, int);
-int func_08827128(SpawnActor *);
+int Chara_GetHp(SpawnActor *);
 void func_088271B0(SpawnActor *, int);
 
 static inline void PlaySpawnSound(Position &origin, const Position *position)
@@ -61,14 +61,14 @@ void func_08829E4C(SpawnActor *actor)
             PlaySpawnSound(origin, &actor->home);
         }
     }
-    func_08809508(actor, &actor->home);
+    Actor_SetPosVec(actor, &actor->home);
     func_0882A3C8(actor, 0);
     func_08808CC4(actor);
     actor->flags &= ~0x40000080u;
     func_0880BAC0(actor, 10, 3, 0, -1);
     func_088178F0(actor, 0, 0);
-    func_08826D0C(actor, func_08826BC0(actor));
-    func_088271B0(actor, func_08827128(actor));
+    func_08826D0C(actor, Chara_GetMaxHp(actor));
+    func_088271B0(actor, Chara_GetHp(actor));
     actor->state = 5;
     actor->counter = 0;
     actor->flags |= 0x2000;

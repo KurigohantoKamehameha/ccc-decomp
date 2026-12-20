@@ -7,10 +7,10 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_088B6B04(void *);
+void Layout_Draw(void *);
 void func_08857BAC(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x90C) != -1) {
-        func_088B6B04(((void *)((s8 *)arg0 + 0x360)));
+        Layout_Draw(((void *)((s8 *)arg0 + 0x360)));
     }
 }
 

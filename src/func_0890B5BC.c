@@ -6,13 +6,13 @@ extern G *D_08A29B10;
 extern char D_089BE620[], D_089BE61C[];
 X *func_0890B188(void);
 int func_08914714(G *);
-void func_08805588(C *);
-void func_088055E8(C *, const char *);
+void FileBuf_Ctor(C *);
+void FileBuf_Load(C *, const char *);
 int *Chunk_Find(C *, int);
 int sprintf(char *, const char *, ...);
 void func_08914148(void *, P *);
-void func_08805648(C *);
-void func_0880559C(C *, int);
+void FileBuf_Release(C *);
+void FileBuf_Dtor(C *, int);
 void *func_088E11BC(void);
 void func_088E1298(void *, int);
 int func_0890B5BC(int name, unsigned char off)
@@ -27,7 +27,7 @@ int func_0890B5BC(int name, unsigned char off)
             P p;
             C c;
             void *t;
-            func_08805588(&c);
+            FileBuf_Ctor(&c);
             t = g->f4C;
             p.a = 1;
             p.b = 0;
@@ -37,13 +37,13 @@ int func_0890B5BC(int name, unsigned char off)
             p.e = 2;
             p.g = 0;
             if (t && name) {
-                func_088055E8(&c, D_089BE620);
+                FileBuf_Load(&c, D_089BE620);
                 int *s = Chunk_Find(&c, name);
                 sprintf(p.buf, D_089BE61C, s);
                 func_08914148(t, &p);
-                func_08805648(&c);
+                FileBuf_Release(&c);
             }
-            func_0880559C(&c, 2);
+            FileBuf_Dtor(&c, 2);
         } else {
             void *v = func_088E11BC();
             if (name) func_088E1298(v, 0);

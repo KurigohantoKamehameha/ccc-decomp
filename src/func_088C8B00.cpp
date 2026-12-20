@@ -15,7 +15,7 @@ struct Obj {
 extern int D_08A294C4;
 int func_088A2AE0(Obj *);
 int func_088A2B1C(void);
-void func_088B952C(Inner *, int);
+void Surface_SetResource(Inner *, int);
 void func_088BA104(Sub *, int, V4 *);
 Color func_088BA054(Sub *, int);
 void func_088B9680(Inner *);
@@ -23,7 +23,7 @@ void func_088E4AC0(void *, int, float, float);
 void DayResult_DrawStats(Obj *);
 void func_088C8B00(Obj *o) {
     if (func_088A2AE0(o)) {
-        func_088B952C(&o->f50, func_088A2B1C());
+        Surface_SetResource(&o->f50, func_088A2B1C());
         V4 v;
         func_088BA104(o->f48, D_08A294C4, &v);
         v.x -= 136.0f;

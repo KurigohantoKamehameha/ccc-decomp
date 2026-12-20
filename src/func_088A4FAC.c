@@ -7,20 +7,20 @@ typedef struct {
 } State;
 extern Pair D_089BA344[7];
 extern char D_089BA238[1];
-extern void func_088B67B0(void *, int, int, int, void *, int), func_088B6F70(void *, int, int),
+extern void Layout_Setup(void *, int, int, int, void *, int), Layout_SetPartNamed(void *, int, int),
     Layout_PlayMotion(void *, int, int, void *), func_089A38E8(void *, int),
     func_089A38A8(void *, char *, void *);
-extern int func_088B6C88(void *);
+extern int Layout_IsMotionEnd(void *);
 void func_088A4FAC(State *s)
 {
     switch (s->state) {
     case 0: {
         void *layout = s->layout;
-        func_088B67B0(layout, 0x402, 0x400, 0x296, 0, 1);
+        Layout_Setup(layout, 0x402, 0x400, 0x296, 0, 1);
         unsigned int i = 0;
         Pair *entry = D_089BA344;
         do {
-            func_088B6F70(layout, entry->a, entry->b);
+            Layout_SetPartNamed(layout, entry->a, entry->b);
             ++i;
             ++entry;
         } while (i < 7);
@@ -29,7 +29,7 @@ void func_088A4FAC(State *s)
         break;
     }
     case 1:
-        if (func_088B6C88(s->layout))
+        if (Layout_IsMotionEnd(s->layout))
             func_089A38A8(s->seq, D_089BA238, 0);
         break;
     }

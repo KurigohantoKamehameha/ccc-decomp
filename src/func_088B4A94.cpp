@@ -26,11 +26,11 @@ extern "C" int func_089564A4(void);
 extern "C" void func_089564D0(void);
 extern "C" void func_0895668C(void);
 extern "C" void File_Free(int);
-extern "C" void func_0880555C(int *);
+extern "C" void FileRef_Free(int *);
 extern "C" void LayoutRes_Unload(int);
 extern "C" void TexBank_Free(int);
-extern "C" void func_088E5754(int);
-extern "C" void func_088E59CC(int);
+extern "C" void ResTable_Remove(int);
+extern "C" void Mob_Delete(int);
 extern "C" void func_0896C324(int);
 
 extern "C" void func_088B4A94(void)
@@ -53,15 +53,15 @@ extern "C" void func_088B4A94(void)
         File_Free(D_08A29208);
         D_08A29208 = 0;
     }
-    func_0880555C(&D_08A29200);
+    FileRef_Free(&D_08A29200);
     D_08A29200 = 0;
     D_08A29204 = 0;
     LayoutRes_Unload(0x43);
     LayoutRes_Unload(0x42);
     TexBank_Free(0x10E);
-    func_088E5754(0x1B);
-    func_088E59CC(D_08A291F8->mob0);
-    func_088E59CC(D_08A291F8->mob1);
+    ResTable_Remove(0x1B);
+    Mob_Delete(D_08A291F8->mob0);
+    Mob_Delete(D_08A291F8->mob1);
     D_08A291F8->dead = 1;
     D_08A291F8 = 0;
     func_0896C324(0);

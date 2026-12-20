@@ -70,7 +70,7 @@ extern int sprintf(char *, const char *, ...);
 extern void func_088E4284(const char *, char *);
 extern void func_088E430C(const char *, char *);
 extern int atoi(const char *);
-extern void func_088056D4(int);
+extern void GameState_Set(int);
 extern void func_0893CB6C(void);
 extern void func_088EDE0C(int);
 extern void func_088240A4(int);
@@ -112,7 +112,7 @@ void func_0896973C(Scene *s, int id) {
     g_GameState.f20 = 0;
     g_GameState.f14 = id;
     g_Save.f64 = id;
-    func_088056D4(0);
+    GameState_Set(0);
     g_GameState.f34 = 0;
     g_GameState.f38 = 0xA4;
     g_GameState.f3C = 1;

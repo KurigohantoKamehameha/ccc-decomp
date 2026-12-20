@@ -48,7 +48,7 @@ void func_0881E170(void);
 void func_08814948(void);
 void func_0893CB6C(void);
 void func_089564D0(void);
-void func_088056D4(int a);
+void GameState_Set(int a);
 void func_0882BF14(int a);
 void func_089677BC(Menu *m)
 {
@@ -82,7 +82,7 @@ void func_089677BC(Menu *m)
     func_08814948();
     func_0893CB6C();
     func_089564D0();
-    func_088056D4(0);
+    GameState_Set(0);
     func_0882BF14(D_08A27468);
     m->f48 = 0;
     m->f74 = 0;

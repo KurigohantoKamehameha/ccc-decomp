@@ -6,7 +6,7 @@ void func_0888CDD4(undefined4 param_1);
 void func_088B81F8(undefined4 param_1, undefined4 param_2);
 void func_088B8848(int *param_1, undefined4 param_2);
 int LayoutRes_Get(int param_1, int param_2);
-uint *func_088E5858(uint param_1, uint param_2, int param_3, uint param_4, int param_5);
+uint *Mob_Create(uint param_1, uint param_2, int param_3, uint param_4, int param_5);
 void func_0890F160(int param_1, int param_2);
 void func_0890F1EC(int param_1, undefined1 param_2);
 void List_PushBack(int param_1, int param_2);
@@ -16,7 +16,7 @@ void func_088CBAF4(int param_1)
   int new_var;
   int iVar2;
   uVar1 = LayoutRes_Get(0x33, 1);
-  iVar2 = func_088E5858(1, uVar1, 0xffffffff, 0, 0);
+  iVar2 = Mob_Create(1, uVar1, 0xffffffff, 0, 0);
   new_var = 0x18;
   *((int *) (param_1 + 0x4c)) = iVar2;
   *(*((undefined4 **) (iVar2 + 0x1c))) = new_var;

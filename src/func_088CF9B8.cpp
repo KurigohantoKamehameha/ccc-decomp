@@ -1,11 +1,11 @@
 #include "game/save.h"
 struct Actor;
-extern "C" Actor *func_08820CC8(int);
+extern "C" Actor *Actor_FindById(int);
 extern "C" int func_0880B5A4(Actor *);
 extern "C" int func_0880B5AC(Actor *);
 extern "C" int func_088CF9B8(void *o, int x)
 {
-    Actor *a = func_08820CC8(g_Save.f8);
+    Actor *a = Actor_FindById(g_Save.f8);
     if (!a) return 0;
     unsigned int v = -1;
     if (g_Save.f8 == 0) {

@@ -14,7 +14,7 @@ extern void GameOver_SetupLayout(void *state);
 extern void func_088E4AE0(void *layout, int texture);
 extern void func_088E4C00(void *layout, int id);
 extern void func_088E4E24(void *layout, const float *position);
-extern void func_088E5674(char *path, int id);
+extern void ResTable_Add(char *path, int id);
 
 void GameOver_LoadAssets(void)
 {
@@ -30,7 +30,7 @@ void GameOver_LoadAssets(void)
     TexBank_Load(D_089B62B0, 0x114, 0);
     LayoutRes_Load(D_089B62D0, 0x3D, (void *)1);
     LayoutRes_Load(D_089B62F0, 0x3E, (void *)1);
-    func_088E5674(D_089B6314, 0x1A);
+    ResTable_Add(D_089B6314, 0x1A);
 
     layout = LayoutRes_Get(0x3D, 1);
     func_088E4E24(layout, position);

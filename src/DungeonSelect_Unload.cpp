@@ -11,7 +11,7 @@ extern "C" {
 #endif
 M2C_UNK Layout_Release(s32);
 M2C_UNK LayoutRes_Unload(M2C_UNK);
-M2C_UNK func_088E5754(M2C_UNK);
+M2C_UNK ResTable_Remove(M2C_UNK);
 M2C_UNK TexBank_Free(M2C_UNK);
 M2C_UNK File_Free(s32);
 M2C_UNK Sound_FreeBank(s32, M2C_UNK);
@@ -25,7 +25,7 @@ void DungeonSelect_Unload(void *arg0) {
     File_Free(M2C_FIELD(arg0, s32 *, 0x300));
     Sound_FreeBank(g_Sound, 0xA);
     TexBank_Free(0x26C);
-    func_088E5754(0x42E);
+    ResTable_Remove(0x42E);
     LayoutRes_Unload(0x42F);
     LayoutRes_Unload(0x42E);
     func_089A4594(((void *)((s8 *)arg0 + 0x110)), &D_089BC790, 0);

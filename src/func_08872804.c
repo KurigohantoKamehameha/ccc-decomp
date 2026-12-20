@@ -1,6 +1,6 @@
 extern void *memset(void *, int, unsigned int);
 extern int strcmp(const char *, const char *);
-extern void func_088E4210(const char *, char *);
+extern void Path_StripExt(const char *, char *);
 extern void func_088E430C(char *, char *);
 typedef struct {
     int f0;
@@ -14,7 +14,7 @@ int func_08872804(const char *name)
     int result = -1;
     unsigned int i;
     memset(buf, 0, 255);
-    func_088E4210(name, buf);
+    Path_StripExt(name, buf);
     func_088E430C(buf, buf);
     i = 0;
     const Entry *entry = D_089B3B30;

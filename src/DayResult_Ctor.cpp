@@ -9,9 +9,9 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void * func_08805588(void *);
-void * func_088B9400(void *);
-void func_088B952C(void *, int);
+void * FileBuf_Ctor(void *);
+void * Surface_Ctor(void *);
+void Surface_SetResource(void *, int);
 void * List_Init(void *, int);
 extern s32 D_089BB8A8;
 extern M2C_UNK D_08A2CE00;
@@ -22,15 +22,15 @@ void *DayResult_Ctor(void *arg0) {
     List_Init(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2CE00;
     temp_s1 = ((void *)((s8 *)arg0 + 0x50));
-    func_088B9400(temp_s1);
-    func_08805588(((void *)((s8 *)arg0 + 0xB8)));
+    Surface_Ctor(temp_s1);
+    FileBuf_Ctor(((void *)((s8 *)arg0 + 0xB8)));
     M2C_FIELD(arg0, s32 *, 0xA0) = 0;
     M2C_FIELD(arg0, s32 *, 0xA4) = 0;
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, s32 *, 0xB4) = 0;
     M2C_FIELD(arg0, s32 *, 0xA8) = -1;
     M2C_FIELD(arg0, s32 *, 0xB0) = 0;
-    func_088B952C(temp_s1, -1);
+    Surface_SetResource(temp_s1, -1);
     M2C_FIELD(arg0, s32 *, 0x74) = 1;
     M2C_FIELD(arg0, s32 *, 0x78) = 0xE;
     M2C_FIELD(arg0, s32 *, 0x88) = 1;

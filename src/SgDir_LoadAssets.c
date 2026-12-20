@@ -11,7 +11,7 @@ extern char D_089B9F88[1];
 extern int g_Sound;
 
 int LayoutRes_Load();
-int func_088E5674();
+int ResTable_Add();
 int TexBank_Load();
 int Sound_LoadBank();
 int func_089A3694();
@@ -27,7 +27,7 @@ void SgDir_LoadAssets(int param_1)
     D_08B65580[1] = 0;
     iVar1 = LayoutRes_Load(D_089B9F48,0x428,1);
     if (((iVar1 == 0) ||
-        (iVar1 = func_088E5674(D_089B9F68,0x428), iVar1 == 0)) ||
+        (iVar1 = ResTable_Add(D_089B9F68,0x428), iVar1 == 0)) ||
        (iVar1 = TexBank_Load(D_089B9F88,0x266,0), iVar1 == 0)) {
       func_089A3694(param_1 + 0x1f0,&D_089B9F38,0);
     }

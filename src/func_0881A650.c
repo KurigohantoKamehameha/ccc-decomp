@@ -77,7 +77,7 @@ static inline void ReleaseChannels(ResourceActor *actor)
 
 void func_0881A650(ResourceActor *actor, unsigned char full)
 {
-    CharacterData *entry = func_0881E868(actor->id);
+    CharacterData *entry = CharaData_Find(actor->id);
     int i;
     func_08808C24(actor, actor->id);
     ReleaseChannels(actor);

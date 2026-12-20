@@ -41,7 +41,7 @@ extern const char D_089B4D30[1];
 extern const char D_089B4D50[1];
 extern const char D_089B4D6C[1];
 extern int TexBank_Load(const char *, int, int);
-extern void func_088B952C(Surface *, int);
+extern void Surface_SetResource(Surface *, int);
 
 void DeadEnd_LoadAssets(Menu *menu)
 {
@@ -65,7 +65,7 @@ void DeadEnd_LoadAssets(Menu *menu)
         origin.x = 0.0f;
         origin.y = 0.0f;
         menu->surface.position = origin;
-        func_088B952C(&menu->surface, 0x1930000);
+        Surface_SetResource(&menu->surface, 0x1930000);
         menu->surface.color = 0xFFFFFFFFu;
         menu->surface.color &= 0x00FFFFFFu;
         menu->surface.enabled = 1;

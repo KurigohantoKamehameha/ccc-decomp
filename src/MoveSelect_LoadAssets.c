@@ -11,7 +11,7 @@ int LayoutRes_Get();
 int func_088E4AE0();
 int func_088E4C00();
 void func_088E4E24(int param_1, float * param_2);
-int func_088E5674();
+int ResTable_Add();
 int TexBank_Load();
 
 void MoveSelect_LoadAssets(void)
@@ -26,7 +26,7 @@ void MoveSelect_LoadAssets(void)
   local_20[2] = 0.0;
   LayoutRes_Load(D_089BCCB8,0x41,(void *)0x1);
   TexBank_Load(D_089BCCD8,0x112,0);
-  func_088E5674(D_089BCCF8,0x18);
+  ResTable_Add(D_089BCCF8,0x18);
   iVar1 = LayoutRes_Get(0x41,1);
   func_088E4E24(iVar1,local_20);
   pvVar2 = (void *)LayoutRes_Get(0x41,1);

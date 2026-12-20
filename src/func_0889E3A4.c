@@ -4,7 +4,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 extern int D_089B9518;
-void func_088B6F70(undefined4 param_1,undefined4 param_2,undefined4 param_3);
+void Layout_SetPartNamed(undefined4 param_1,undefined4 param_2,undefined4 param_3);
 undefined4 func_089A3370(int *param_1,undefined4 *param_2,uint param_3);
 void func_089A346C(int *param_1);
 
@@ -24,7 +24,7 @@ void func_0889E3A4(int param_1)
     puVar3 = *ppuVar1;
     local_20 = 0xffffffff;
     func_089A3370(param_1 + 14000,&local_20,iVar2);
-    func_088B6F70(param_1 + 0x50,puVar3,local_20);
+    Layout_SetPartNamed(param_1 + 0x50,puVar3,local_20);
     iVar2 = iVar2 + 1;
     ppuVar1 = ppuVar1 + 2;
   } while (iVar2 < 9);

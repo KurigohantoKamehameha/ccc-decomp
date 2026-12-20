@@ -9,10 +9,10 @@ extern char D_089B8E84[1];
 extern int D_08A29A48;
 extern int D_08A2C9B8;
 int Layout_Init();
-int func_088B67B0();
+int Layout_Setup();
 int Layout_PlayMotion();
 int LayoutRes_Load();
-int func_088E5674();
+int ResTable_Add();
 int TexBank_Load();
 int List_Init();
 int func_0890F160();
@@ -30,9 +30,9 @@ int ReizyuLeo_LoadAssets(int param_1)
   Layout_Init(iVar2);
   iVar1 = LayoutRes_Load(D_089B8E40,0x447,1);
   if (((iVar1 != 0) &&
-      (iVar1 = func_088E5674(D_089B8E60,0x446), iVar1 != 0)) &&
+      (iVar1 = ResTable_Add(D_089B8E60,0x446), iVar1 != 0)) &&
      (iVar1 = TexBank_Load(D_089B8E84,0x146,0), iVar1 != 0)) {
-    func_088B67B0(iVar2,0x447,0x446,0x146,1,1);
+    Layout_Setup(iVar2,0x447,0x446,0x146,1,1);
     Layout_PlayMotion(iVar2,0,1,0);
     List_PushBack(D_08A29A48,param_1);
     func_0890F160(param_1,7);

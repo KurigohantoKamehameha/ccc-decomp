@@ -7,7 +7,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088E1B68(s32);
+M2C_UNK Mem_FreeHeap3(s32);
 M2C_UNK func_08965834();
 extern s32 D_08A2B5F0;
 extern s32 D_08A2B5F4;
@@ -15,11 +15,11 @@ extern s32 D_08A2B5F4;
 void func_089658F4(void) {
     func_08965834();
     if (D_08A2B5F4 != 0) {
-        func_088E1B68(D_08A2B5F4);
+        Mem_FreeHeap3(D_08A2B5F4);
         D_08A2B5F4 = 0;
     }
     if (D_08A2B5F0 != 0) {
-        func_088E1B68(D_08A2B5F0);
+        Mem_FreeHeap3(D_08A2B5F0);
         D_08A2B5F0 = 0;
     }
     D_08A2B5F4 = 0;

@@ -7,7 +7,7 @@ extern int D_08A2B510;
 extern int D_08AF0CE0;
 undefined4 * func_08940710(undefined4 *param_1);
 undefined4 * func_089407B4(undefined4 *param_1);
-void func_089963E4(uint param_1);
+void sceGuSetAllStatus(uint param_1);
 void sceGuSetMatrix(undefined4 param_1,undefined4 param_2);
 
 void func_08956B50(void)
@@ -22,6 +22,6 @@ void func_08956B50(void)
   uVar1 = func_089407B4(auStack_50);
   sceGuSetMatrix(1,uVar1);
   D_08AF0CE0 = D_08AF0CE0 & 0xfffffffd;
-  func_089963E4(D_08A2B510);
+  sceGuSetAllStatus(D_08A2B510);
   return;
 }

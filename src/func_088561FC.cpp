@@ -3,7 +3,7 @@ extern "C" {
 
 extern const int D_089B16C4[18];
 unsigned char Layout_ShowPart(Layout *, int, unsigned char);
-void func_088B6F2C(Layout *, int, int);
+void Layout_SetPart(Layout *, int, int);
 
 void func_088561FC(Layout *layout, unsigned int mask)
 {
@@ -16,7 +16,7 @@ void func_088561FC(Layout *layout, unsigned int mask)
             if (icon != -1) {
                 int part = shown + 5;
                 int image = icon;
-                func_088B6F2C(layout, part, image);
+                Layout_SetPart(layout, part, image);
                 Layout_ShowPart(layout, part, 1);
                 if (++shown >= 2) break;
             }

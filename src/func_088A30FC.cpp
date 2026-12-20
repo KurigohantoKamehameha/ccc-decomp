@@ -4,7 +4,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-int func_088B6C88(void *);
+int Layout_IsMotionEnd(void *);
 void Layout_SetFlags(void *, int);
 int func_088B8838(void *, int);
 M2C_UNK func_088B8F00(void *);
@@ -17,7 +17,7 @@ void func_088A30FC(void *arg0)
   temp_s2 = (void *) (((s8 *) arg0) + 0x50);
   if (func_088B8838(temp_s2, D_08A29338) == 0)
   {
-    if (((*((s32 *) (((s8 *) arg0) + 0x58))) == 0xD) && (func_088B6C88(temp_s2) != 0))
+    if (((*((s32 *) (((s8 *) arg0) + 0x58))) == 0xD) && (Layout_IsMotionEnd(temp_s2) != 0))
     {
       Layout_SetFlags(temp_s2, D_08A29338);
       var_a0 = 0;

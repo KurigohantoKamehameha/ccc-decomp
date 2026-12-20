@@ -20,11 +20,11 @@ struct Status {
 extern "C" PartFlag D_089BAF1C[18];
 extern "C" const char *D_08A290F0[24];
 extern "C" char D_089BACC8[1];
-extern "C" void func_088B67B0(void *, int, int, int, int, int);
-extern "C" void func_088B6F70(void *, int, int);
+extern "C" void Layout_Setup(void *, int, int, int, int, int);
+extern "C" void Layout_SetPartNamed(void *, int, int);
 extern "C" void Layout_ShowPartNamed(void *, const char *, int);
 extern "C" void Layout_PlayMotion(void *, int, int, int);
-extern "C" int func_088B6C88(void *);
+extern "C" int Layout_IsMotionEnd(void *);
 extern "C" void func_089A40F0(void *, int);
 extern "C" void func_089A40B0(void *, void *, int);
 extern "C" void func_088B0F68(void *);
@@ -41,8 +41,8 @@ extern "C" void func_088B08DC(Status *s)
         break;
     case 1: {
         void *layout = s->layout;
-        func_088B67B0(layout, 0x407, 0x407, 0x136, 1, 1);
-        for (unsigned int i = 0; i < 18; i++) func_088B6F70(layout, D_089BAF1C[i].part, D_089BAF1C[i].flag);
+        Layout_Setup(layout, 0x407, 0x407, 0x136, 1, 1);
+        for (unsigned int i = 0; i < 18; i++) Layout_SetPartNamed(layout, D_089BAF1C[i].part, D_089BAF1C[i].flag);
         for (unsigned int i = 0; i < 24; i++) Layout_ShowPartNamed(layout, D_08A290F0[i], 0);
         func_088B0F68(s->fB0);
         func_088B12F4(s->f360);
@@ -53,7 +53,7 @@ extern "C" void func_088B08DC(Status *s)
         break;
     }
     case 2:
-        if (func_088B6C88(s->layout) == 1) {
+        if (Layout_IsMotionEnd(s->layout) == 1) {
             s->fFA4 = 0;
             s->fFA8 = 0;
             s->fFAC = 0;

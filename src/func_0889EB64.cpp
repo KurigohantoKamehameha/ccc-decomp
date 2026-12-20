@@ -8,10 +8,10 @@ extern "C" char D_089B9984[1];
 extern "C" char D_089B998C[1];
 extern "C" char D_089B9994[1];
 extern "C" char D_089B999C[1];
-extern "C" Color func_088B79C0(Layout *, const char *);
+extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" int Layout_FindPart(Layout *, const char *);
 extern "C" void Layout_GetPartPos(Layout *, int, Point *);
-extern "C" void func_088B7B20(Layout *, int, Color);
+extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
 extern "C" void func_0889EB64(Panel *panel)
 {
     const char *part = 0;
@@ -36,10 +36,10 @@ extern "C" void func_0889EB64(Panel *panel)
     if (part) {
         Point pos(0.0f, 0.0f);
         Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, part), &pos);
-        Color color = func_088B79C0(&panel->layout, part);
+        Color color = Layout_GetPartColorNamed(&panel->layout, part);
         int count = panel->iconCount;
         for (int i = 0; i < count; i++) {
-            func_088B7B20(&panel->icons, i, color);
+            Layout_SetPartAlpha(&panel->icons, i, color);
         }
         panel->pos = pos;
     }

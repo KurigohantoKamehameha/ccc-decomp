@@ -5,7 +5,7 @@ struct Hud {
     unsigned char blocked;
 };
 
-extern "C" int func_088B6C88(Hud *);
+extern "C" int Layout_IsMotionEnd(Hud *);
 
 extern "C" unsigned char func_08856D9C(Hud *hud)
 {
@@ -18,7 +18,7 @@ extern "C" unsigned char func_08856D9C(Hud *hud)
         saved.hud = hud;
         int initial = 0;
         saved.ready = initial;
-        int complete = func_088B6C88(hud);
+        int complete = Layout_IsMotionEnd(hud);
         hud = saved.hud;
         status = saved.ready;
         if (complete && !hud->blocked) {

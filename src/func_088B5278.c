@@ -19,8 +19,8 @@ typedef struct {
 extern const char D_089BB4D0[1];
 extern const char D_089BB4DC[1];
 extern int Mob_FindPart(Mob *, const char *);
-extern Color func_088E523C(Mob *, int);
-extern void func_088E529C(Mob *, int, Color);
+extern Color Mob_GetPartColor(Mob *, int);
+extern void Mob_SetPartColor(Mob *, int, Color);
 
 void func_088B5278(Title *title)
 {
@@ -35,17 +35,17 @@ void func_088B5278(Title *title)
     {
         int part = Mob_FindPart(title->scene->mob, D_089BB4D0);
         if (part) {
-            color = func_088E523C(title->scene->mob, part);
+            color = Mob_GetPartColor(title->scene->mob, part);
             color.channel[3] = (unsigned char)(int)(color.channel[3] * alpha);
-            func_088E529C(title->scene->mob, part, color);
+            Mob_SetPartColor(title->scene->mob, part, color);
         }
     }
     {
         int part = Mob_FindPart(title->scene->mob, D_089BB4DC);
         if (part) {
-            color = func_088E523C(title->scene->mob, part);
+            color = Mob_GetPartColor(title->scene->mob, part);
             color.channel[3] = (unsigned char)(int)(color.channel[3] * alpha);
-            func_088E529C(title->scene->mob, part, color);
+            Mob_SetPartColor(title->scene->mob, part, color);
         }
     }
 }

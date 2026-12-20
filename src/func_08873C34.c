@@ -8,16 +8,16 @@ typedef struct {
     int f114, f118, f11C;
     unsigned char f120, f121;
 } State;
-extern void func_08805588(State *);
+extern void FileBuf_Ctor(State *);
 extern void Layout_Init(void *);
 extern void Layout_Ctor(void *);
-extern void func_0880562C(State *, int, int);
+extern void FileRef_Set(State *, int, int);
 extern int D_08A287A0, D_08A287A4;
 State *func_08873C34(State *self)
 {
     int i;
     State *p;
-    func_08805588(self);
+    FileBuf_Ctor(self);
     Layout_Init(self->layout);
     Layout_Ctor(self->extra);
     self->x = 0;
@@ -41,6 +41,6 @@ State *func_08873C34(State *self)
         ++i;
         p = (State *)((char *)p + 4);
     } while (i < 6);
-    func_0880562C(self, D_08A287A0, D_08A287A4);
+    FileRef_Set(self, D_08A287A0, D_08A287A4);
     return self;
 }
