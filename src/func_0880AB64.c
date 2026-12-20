@@ -2,9 +2,7 @@
 #include "game/actor_effects.h"
 
 int func_088270A0(AttackOwner *);
-int Chara_GetHp(AttackOwner *);
 int func_08826B4C(AttackOwner *);
-int Chara_GetMaxHp(AttackOwner *);
 int func_088287B0(AttackOwner *, int, int, int, int, int);
 void func_088272C4(AttackOwner *, int);
 void func_08826DDC(AttackOwner *, int);

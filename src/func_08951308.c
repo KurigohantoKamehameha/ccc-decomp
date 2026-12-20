@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct __attribute__((aligned(16))) Mat4 {
     float m[4][4];
 };
@@ -32,7 +33,6 @@ struct Global970 {
 extern struct Global970 D_08B6C970;
 int func_08996A84(void);
 void sceGuSetAllStatus(int);
-void Vfpu_Mat4Identity(struct Mat4 *);
 void sceGuSetMatrix(int, struct Mat4 *);
 void sceVfpuOrthoMatrix(struct Mat4 *, float, float, float, float, float, float);
 void func_089994E4(struct Mat4 *, struct Vec4 *, struct Vec4 *, struct Vec4 *);

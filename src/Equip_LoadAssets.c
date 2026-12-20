@@ -11,7 +11,6 @@ typedef struct {
 
 typedef struct StateHandler StateHandler;
 
-extern int ResTable_Add(const char *, int);
 
 typedef struct {
     char pad[0x8EC];
@@ -22,8 +21,6 @@ typedef struct {
 
 extern const char D_089B50A8[1];
 extern AssetBuffer D_08B64F88;
-extern void FileRef_Set(AssetBuffer *, void *, unsigned int);
-extern int FileRef_Load(const char *, void **, unsigned int *);
 extern const char D_089B5048[1];
 extern const char D_089B506C[1];
 extern const char D_089B5088[1];

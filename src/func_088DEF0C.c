@@ -33,8 +33,6 @@ struct GlobalD {
 extern struct GlobalD D_08B5D290;
 void *Actor_FindById(void);
 int func_0880A0E8(void *, int, struct Mat4 *);
-void Vfpu_Mat4Identity(struct Mat4 *);
-void Vfpu_Mat4Mul(struct Mat4 *, struct Mat4 *, struct Mat4 *);
 int func_088DEF0C(struct Obj *s) {
     int res;
     if ((s->fEC & 0x10) && !(g_GameState.flags & 0x10)) {

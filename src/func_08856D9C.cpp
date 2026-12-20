@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Hud {
     char pad00[0x740];
     int state;
@@ -5,7 +6,6 @@ struct Hud {
     unsigned char blocked;
 };
 
-extern "C" int Layout_IsMotionEnd(Hud *);
 
 extern "C" unsigned char func_08856D9C(Hud *hud)
 {

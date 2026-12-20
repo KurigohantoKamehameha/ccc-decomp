@@ -17,11 +17,8 @@ extern LoadingScreen *D_08A28C78;
 extern int func_08894054();
 extern int func_088940F0();
 extern int func_088BA2D0();
-extern int Mob_SetFrame();
 extern int func_088E4C00();
 extern int func_088E4E24();
-extern int ResTable_Add();
-extern LoadingMob *Mob_Create(int, unsigned int, int, int, int);
 
 void LoadScreen_LoadAssets(void)
 

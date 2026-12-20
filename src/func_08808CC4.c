@@ -1,10 +1,10 @@
+#include "game/funcs.h"
 typedef struct Actor Actor;
 typedef struct Node { Actor *actor; struct Node *next, *prev; } Node;
 struct Actor { char pad[12]; int order; char gap10[8]; int group; unsigned int flags; char gap20[0x8F0]; Node node; };
 typedef struct { Node head; char gap[0x1C04]; } Group;
 typedef struct { char pad[0x910]; Group groups[4]; } Manager;
 extern Manager g_ActorMgr;
-extern void DList_InsertAfter(Node *, Node *);
 extern void func_088E419C(Node *, Node *);
 void func_08808CC4(Actor *self)
 {

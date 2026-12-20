@@ -5,8 +5,6 @@ extern Save g_Save;
 extern char D_08A282F0[1];
 extern float D_08A28300;
 extern Actor *Chara_LoadModel(void *,void *,int,int,int,int,void *,short,void *,int,int,void *,void *,void *,void *);
-extern void Actor_SetPosVec(Actor *, void *);
-extern void Actor_SetRotY(Actor *, float);
 extern Actor *Actor_FindByKind(int);
 void func_08817D28(int model)
 {

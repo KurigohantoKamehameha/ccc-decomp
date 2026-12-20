@@ -3,7 +3,6 @@ typedef unsigned int undefined4;
 extern int D_089B4CC8;
 extern int D_08A29A48;
 extern int D_08A2C5E8;
-int Surface_Ctor();
 int func_0890F160();
 int func_089A0304();
 int func_089A045C();

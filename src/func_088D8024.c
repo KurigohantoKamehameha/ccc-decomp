@@ -3,7 +3,6 @@ typedef struct Ev { int busy; char pad4[0x1C0 - 4]; void *res; } Ev;
 extern char D_089BD79C[1];
 int sprintf(char *buf, const char *fmt, ...);
 int func_088D7638(void *res, int id);
-void Event_RequestPak(void *res, char *name, int id, int a, int b);
 void func_088D8024(Ev *e, int kind)
 {
     int id = -1;

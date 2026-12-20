@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/actor_flag_groups.h"
 
 typedef struct {
@@ -5,7 +6,6 @@ typedef struct {
     int kind;
 } NamedEffect;
 
-extern FlagActor *Actor_FindByName(const char *);
 extern int func_0895B2AC(const char *);
 extern NamedEffect *func_0895B2E4(const char *, int);
 extern void func_0895B274(NamedEffect *);

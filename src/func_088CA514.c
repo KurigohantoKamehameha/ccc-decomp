@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 typedef struct { int a; int b; } Ent;
 extern Ent D_089BC828[1];
 extern int D_08A294CC[7];
 extern char D_089BC9BC[1];
-void Layout_SetPartNamed(char *, int, int);
 void func_088B70A8(char *, int);
 int func_088CA794(char *, int);
 void func_088CA514(char *o, int sel)

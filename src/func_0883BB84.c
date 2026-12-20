@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 #include "game/types.h"
 
 typedef struct BoneModel { char pad[0xEC]; int bone; char *skel; } BoneModel;
-extern void Vfpu_Mat4Identity(Mat4 *);
 extern void func_088FCF98(void *, int, Mat4 *);
 extern float *func_08919E04(float *, float, float, float, float, float, float, float, float,
                             float, float, float, float, float, float, float, float);

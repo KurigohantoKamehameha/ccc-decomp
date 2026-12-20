@@ -1,10 +1,10 @@
+#include "game/funcs.h"
 typedef struct M { float m[16]; } M;
 typedef struct E { char p[0xD4]; signed char flags; } E;
 typedef struct D { unsigned char c[4]; } D;
 typedef struct O { char p[0x1A4]; void *spr; char q[0x23D - 0x1A8]; signed char f23D; short f23E; } O;
 D *func_0894D8E0(short);
 M *func_089407B4(M *);
-void Vfpu_Mat4Mul(M *, M *, M *);
 void func_08941748(E *, float, unsigned char *);
 void func_089482F0(void *, unsigned char);
 int func_08948BEC(O *o, E *e, M *m)

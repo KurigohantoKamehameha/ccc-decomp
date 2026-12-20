@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Ent { char name[0x80]; int arg; } Ent;
 typedef struct Slot { int kind; int id; char name[0x40]; int arg; } Slot;
 typedef struct M {
@@ -19,7 +20,6 @@ unsigned int strlen(const char *);
 void *memcpy(void *, const void *, unsigned int);
 int sprintf(char *, const char *, ...);
 Actor *func_088D9B44(const char *);
-void *CharaData_Find(int);
 void func_0881E9E8(void *, int, int *, const char *, int, int);
 void func_088F8384(void *, int, int);
 int func_088D6B38(M *m, const char *name, int arg)

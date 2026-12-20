@@ -12,11 +12,9 @@ unsigned int strlen(const char *s);
 char *strcpy(char *d, const char *s);
 void *memset(void *p, int c, unsigned int n);
 void func_088E4838(int a, Layout *l);
-void Mob_SetFrame(Layout *l, int a);
 void func_088E4C00(Layout *l, int a);
 void func_088E4E24(Layout *l, V3 *v);
 void func_088E4ED8(Layout *l, int a, int b, int c);
-void Mob_SetPartFrame(Layout *l, int a, int b);
 void func_088E4B74(Layout *l, int a);
 void func_088E4BB8(Layout *l, int a);
 int *ScriptOp_ExtData(Script *s)

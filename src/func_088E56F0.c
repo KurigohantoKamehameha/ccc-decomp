@@ -1,7 +1,6 @@
 #include "game/funcs.h"
 typedef struct E { int file; int f4; int f8; int fC; } E;
 extern E D_08B68AD8[];
-void Mem_FreeHeap3(int);
 
 void func_088E56F0(int i)
 {

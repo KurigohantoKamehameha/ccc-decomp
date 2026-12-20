@@ -6,7 +6,6 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int g_Sound;
 int func_08804890();
-int Sound_PlaySeIndex();
 int func_08969DC4();
 int func_08969E98();
 

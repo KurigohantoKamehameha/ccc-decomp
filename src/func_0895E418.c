@@ -11,7 +11,6 @@ char *strstr(const char *s, const char *t);
 int strcmp(const char *a, const char *b);
 int func_08872770(char *name);
 int func_08872A98(char *name);
-int Actor_FindByName(char *name);
 void func_0895E418(int *path)
 {
     Dir d;

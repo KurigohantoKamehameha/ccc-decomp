@@ -7,10 +7,8 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern char D_089BCCB8[1];
 extern char D_089BCCD8[1];
 extern char D_089BCCF8[1];
-int Mob_SetFrame();
 int func_088E4C00();
 void func_088E4E24(int param_1, float * param_2);
-int ResTable_Add();
 
 void MoveSelect_LoadAssets(void)
 

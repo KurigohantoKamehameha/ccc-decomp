@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 #include "game/save.h"
 
 extern int func_08805724(void);
-extern int Field_HasFlag(unsigned int);
 extern int func_08821E98(void);
 extern void func_089682AC(unsigned int);
 int func_08806D18(void)

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 extern "C" {
 
@@ -27,11 +28,9 @@ typedef struct {
 } Obj;
 
 extern Actor *Actor_FindById(int);
-extern void Vfpu_Mat4Identity(Mat4 *);
 extern void sceVfpuOrthoMatrix(Mat4 *, float, float, float, float, float, float);
 extern void sceGuSetMatrix(int, Mat4 *);
 extern void func_089994E4(Mat4 *, Vec3W *, Vec3W *, Vec3W *);
-extern void Vfpu_Mat4Mul(Mat4 *, Mat4 *, Mat4 *);
 extern void sceVfpuMatrix4RotY(Mat4 *, Mat4 *, float);
 extern void func_08998CAC(Mat4 *, Mat4 *, Vec3W *);
 void func_088CD4E8(Obj *s) {

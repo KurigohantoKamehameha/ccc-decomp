@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Vec3 {
     float x, y, z;
 };
@@ -16,8 +17,6 @@ struct Cam {
     struct Vec3 up;
 };
 extern struct Cam *D_08A27468;
-void Vfpu_Vec3Sub(void *, void *, void *);
-void Vfpu_Vec3Normalize(struct Vec3 *, struct Vec3 *);
 void func_08998984(struct Vec3 *, void *, void *);
 struct Mtx4 *func_08940B9C(struct Mtx4 *a0) {
     struct Vec3 tmp;

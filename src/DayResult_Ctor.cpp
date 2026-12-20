@@ -10,9 +10,6 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void * FileBuf_Ctor(void *);
-void * Surface_Ctor(void *);
-void Surface_SetResource(void *, int);
 extern s32 D_089BB8A8;
 extern M2C_UNK D_08A2CE00;
 

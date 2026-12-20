@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Pair {
     int first;
     int second;
@@ -20,7 +21,6 @@ typedef struct Screen {
     Property property;
 } Screen;
 
-extern int Layout_IsMotionEnd(void *layout);
 extern void func_089A2B90(Property *property, const Value *value);
 
 void func_088981FC(Screen *screen)

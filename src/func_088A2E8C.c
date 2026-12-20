@@ -4,7 +4,6 @@ extern const char *D_08A28F24;
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned int strlen(const char *);
-extern void Pak_ReleaseByName(const char *);
 void func_088A2E8C(State *s)
 {
     char name[128];

@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 typedef struct Mtx { float m[16]; int pad[4]; } Mtx;
 extern Mtx *D_08AF08F8;
 int func_0894D44C(int a, int n);
 void sceVfpuMemset(void *p, int c, int n);
-void Vfpu_Mat4Identity(Mtx *m);
 Mtx *func_0894D6F0(int a, int n)
 {
     int i;

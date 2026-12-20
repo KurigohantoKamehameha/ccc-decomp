@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct { unsigned char index, active; } Request;
 typedef struct { char *name; int id; } Pair;
 typedef struct {
@@ -9,11 +10,9 @@ typedef struct {
 } State;
 extern char D_089B531C[1], D_089B5324[1], D_089B532C[1], D_089B5334[1], D_089B52B8[1];
 extern void Layout_Setup(void *, int, int, int, void *, int);
-extern void Layout_SetPartNamed(void *, char *, int);
 extern void func_088B81F8(void *, int);
 extern void func_08878C80(State *);
 extern void func_089A0A3C(void *, int);
-extern int Layout_IsMotionEnd(void *);
 extern void func_089A0A44(void *, Request *, int);
 extern void func_089A09FC(void *, char *, void *);
 

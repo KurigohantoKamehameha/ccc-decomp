@@ -1,9 +1,9 @@
+#include "game/funcs.h"
 typedef struct V3 { float x, y, z; } V3;
 typedef struct V4 { float x, y, z, w; } V4;
 typedef struct __attribute__((aligned(16))) M4 { V4 r[4]; } M4;
 typedef struct View { M4 view; M4 rot; char pad80[0x190 - 0x80]; float dist; float depth; V3 corner[4]; } View;
 extern "C" View D_08B6C790;
-extern "C" void Vfpu_Vec3Normalize(V3 *, V3 *);
 extern "C" float func_08998954(V3 *, V3 *);
 extern "C" bool func_08943E0C(float x, float y, float z, float r)
 {

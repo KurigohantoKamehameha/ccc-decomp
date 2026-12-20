@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct V3 { float x, y, z; } V3;
 typedef struct __attribute__((aligned(16))) V4 { float x, y, z, w; } V4;
 typedef struct __attribute__((aligned(16))) M4 { V4 r[4]; } M4;
@@ -8,8 +9,6 @@ void func_089407B4(M4 *);
 void func_08998C74(M4 *, M4 *);
 void func_08940968(V3 *);
 void func_089409C8(V3 *);
-void Vfpu_Vec3Sub(V3 *, V3 *, V3 *);
-void Vfpu_Mat4Identity(M4 *);
 float sceVfpuScalarAtan(float);
 void sceVfpuMatrix4RotY(M4 *, M4 *, float);
 float func_08940908(void);

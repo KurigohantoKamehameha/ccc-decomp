@@ -4,9 +4,7 @@
 extern int D_089BA248;
 extern void *D_08A29A48;
 extern int D_08A2CAB8;
-extern void Layout_Init(void *);
 extern void func_089A3754(void *);
-extern void FileBuf_Ctor(void *);
 extern void func_08873C34(void *);
 extern void func_0890F160(void *, int);
 extern void func_089A38A8(void *, void *, int);

@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 typedef struct Vec3 { float x, y, z; } Vec3;
 typedef struct A { char p[0x410]; Vec3 r0; char p41C[0xA30 - 0x41C]; Vec3 rot; } A;
-extern void Actor_SetRotY(A *, float);
 void func_088095D8(A *a, Vec3 *v)
 {
     Vec3 *r;

@@ -21,9 +21,6 @@ extern char D_089B8764[1];
 extern char D_089B8780[1];
 extern char D_089B879C[1];
 extern char D_089B87B8[1];
-extern int ResTable_Add(char *, int);
-extern int FileRef_Load(char *path, void **data, unsigned int *size);
-extern void FileRef_Set(AssetBuffer *buffer, void *data, unsigned int size);
 extern void func_089A264C(void *, char *, int);
 extern void func_089A268C(void *, int);
 

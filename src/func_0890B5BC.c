@@ -7,12 +7,8 @@ extern G *D_08A29B10;
 extern char D_089BE620[], D_089BE61C[];
 X *func_0890B188(void);
 int func_08914714(G *);
-void FileBuf_Ctor(C *);
-void FileBuf_Load(C *, const char *);
 int sprintf(char *, const char *, ...);
 void func_08914148(void *, P *);
-void FileBuf_Release(C *);
-void FileBuf_Dtor(C *, int);
 void *func_088E11BC(void);
 void func_088E1298(void *, int);
 int func_0890B5BC(int name, unsigned char off)

@@ -1,10 +1,10 @@
+#include "game/funcs.h"
 typedef struct S140 {
     int f0[0x23];
 } S140;
 void func_08968714(int, int, int, int);
 void func_08925288(int);
 void func_08925340(int);
-void GameState_Set(int);
 void func_0896879C(S140 *);
 void func_0884C75C(S140 *);
 void func_089253A8(int a0, int a1, int a2, int a3, int a4, int a5) {

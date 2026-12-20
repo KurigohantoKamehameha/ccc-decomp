@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 #include "game/save.h"
 typedef struct Script { char pad0[8]; int *pc; char padC[0x70 - 0xC]; int f70; int f74; } Script;
-int *Script_ReadOpOperand(Script *s, int *pc, int **out);
 int *ScriptOp_Money(Script *s)
 {
     int *val = 0;

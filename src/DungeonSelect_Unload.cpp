@@ -10,7 +10,6 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK ResTable_Remove(M2C_UNK);
 M2C_UNK func_089A4594(void *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK D_089BC790;
 extern s32 g_Sound;

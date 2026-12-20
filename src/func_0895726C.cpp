@@ -1,5 +1,4 @@
 #include "game/funcs.h"
-extern "C" void *Heap_NewTagged(void *, int, int, unsigned, const char *, int);
 extern "C" char D_08A1FA90[1];
 extern "C" int GameOver_GetResult(void);
 extern "C" void func_08957A04(void *);

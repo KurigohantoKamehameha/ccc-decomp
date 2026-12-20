@@ -21,9 +21,7 @@ extern const char D_089B7864[1], D_089B7874[1];
 extern void func_089A176C(void *, void *);
 extern void Layout_Update(void *);
 extern void func_0888CB7C(void *);
-extern void Layout_SetPart(void *, int, const char *);
 extern void func_088B7BC8(void *, int, Opacity);
-extern void Layout_SetPartNamed(void *, const char *, const char *);
 extern void func_0888CF60(void);
 extern void func_088A2A4C(void);
 

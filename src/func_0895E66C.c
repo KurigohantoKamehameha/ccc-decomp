@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 struct __attribute__((aligned(16))) Vec4 {
     float x, y, z;
@@ -30,7 +31,6 @@ struct Obj {
 
 extern struct GlobalA *D_08A27468;
 void *Actor_FindByKind(int);
-void Actor_GetPos(void *, struct Vec4 *);
 void func_08963A2C(struct Obj *, struct Vec4 *, float);
 int func_088F5A40(void *);
 void func_088FBE50(void *);

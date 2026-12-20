@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 struct Vertex {
@@ -21,7 +22,6 @@ struct Rect {
 
 extern Quad D_08A29370;
 extern void *memcpy(void *, const void *, unsigned int);
-extern void Gfx_DrawPoly(Vertex *, void *, void *, int, int, int, float, float);
 
 void func_088BA9B8(Rect *r)
 {

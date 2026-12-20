@@ -1,9 +1,6 @@
 #include "game/funcs.h"
 typedef struct O { char p0[0x50]; char a[0x60]; char b[1]; } O;
 extern unsigned int D_08A29338;
-void Layout_ClearFlags(void *, unsigned int);
-void Layout_SetFlags(void *, unsigned int);
-void Layout_PlayMotion(void *, int, unsigned char, unsigned char);
 void Layout_TryPlayMotion(void *, int, unsigned char, unsigned char);
 void Layout_Update(void *);
 void func_088CD828(O *o, int id, unsigned char rev, unsigned char loop)

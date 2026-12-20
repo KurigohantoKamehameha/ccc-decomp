@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     char pad[0x50];
     char layout[0x36A0 - 0x50];
@@ -14,7 +15,6 @@ extern int func_089A3514(void *);
 extern void func_089A33B0(void *);
 extern int func_089A3370(void *, int *, unsigned);
 extern int func_0889E860(Screen *, int);
-extern void Layout_SetPartNamed(void *, const char *, int);
 
 void func_0889E008(Screen *screen)
 {

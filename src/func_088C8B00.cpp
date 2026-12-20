@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 struct V4 { float x, y; int z, w; };
@@ -15,7 +16,6 @@ struct Obj {
 extern int D_08A294C4;
 int func_088A2AE0(Obj *);
 int func_088A2B1C(void);
-void Surface_SetResource(Inner *, int);
 void func_088BA104(Sub *, int, V4 *);
 Color func_088BA054(Sub *, int);
 void func_088B9680(Inner *);

@@ -1,10 +1,10 @@
+#include "game/funcs.h"
 #include "game/save.h"
 extern "C" {
 struct Vertex { float u, v; unsigned int color; float x, y, z; };
 
 extern void *memset(void *, int, unsigned int);
 extern void *Actor_FindByKind(int);
-extern void Gfx_DrawPoly(Vertex *, void *, void *, int, void *, int, float, float);
 extern int func_0896182C(void);
 extern void func_088C65FC(int, void *, void *, int, int, int, int, int, float, float, float);
 void func_088C2004(char *o)

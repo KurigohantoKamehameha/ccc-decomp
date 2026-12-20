@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct __attribute__((aligned(16))) {
     float x, y, z, w;
 } Vector;
@@ -21,7 +22,6 @@ typedef struct {
 } Shape;
 
 extern int func_088F420C(const Vector *, const Vector *, float, float);
-extern void Vfpu_Mat4Identity(Matrix *);
 extern void sceVfpuMatrix4RotY(Matrix *, const Matrix *, float);
 extern void func_08998CAC(Matrix *, const Matrix *, const Vector *);
 extern int func_088F3CD8(const Vector *, const Bound *, const Bound *, const Matrix *);

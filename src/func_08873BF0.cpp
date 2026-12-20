@@ -8,8 +8,6 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK FileRef_Free(s32 *);
-M2C_UNK ResTable_Remove(M2C_UNK);
 extern s32 D_08A287A0;
 extern s32 D_08A287A4;
 

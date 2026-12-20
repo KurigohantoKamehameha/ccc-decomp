@@ -1,7 +1,5 @@
 #include "game/funcs.h"
 extern char D_089B8354[1], D_089B7FC8[1];
-void Layout_PlayMotion(void *, int, int, int);
-int Layout_IsMotionEnd(void *);
 void func_089A2380(void *, int);
 void func_089A2314(void *, void *, int);
 typedef struct O { char p[0x60]; char lay[0x248]; char f2A8[0x10]; int state; } O;

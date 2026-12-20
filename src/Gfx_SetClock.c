@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     unsigned char f00;
     unsigned char f01;
@@ -31,7 +32,6 @@ extern void func_088E30DC(int, int);
 extern void sceGuFog(float, float, unsigned int);
 extern void sceGuAmbient(unsigned int);
 extern void sceGuAmbientColor(unsigned int);
-extern void Vfpu_Mat4Identity(void *);
 extern void func_088E3264(void *);
 extern void func_088E3388(float, float, float, float, float);
 extern void func_08996DD4(int);

@@ -2,7 +2,6 @@ extern "C" {
 #include "game/funcs.h"
 
 void func_08854D48(int, int *);
-int Layout_SetPart(int, int, int);
 
 void func_088560B4(void *display, int value, int base)
 {

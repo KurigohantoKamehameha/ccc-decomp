@@ -15,7 +15,6 @@ typedef struct Node {
     void (*freeFn)(void *);
 } Node;
 extern char D_089BE6B8[];
-void *Heap_NewTagged(void *, unsigned int, int, int, char *, int);
 int func_088F00D8(Pack *);
 void *memset(void *, int, unsigned int);
 Node *func_0890D204(Node *n, int u, void *data, unsigned int flags, int size, int heap, void *(*create)(int, int), void (*release)(void *))

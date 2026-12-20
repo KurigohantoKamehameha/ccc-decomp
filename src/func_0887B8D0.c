@@ -3,7 +3,6 @@ typedef unsigned char undefined;
 typedef unsigned char undefined1;
 extern char D_089B6420[1];
 extern int D_08A289B0;
-int Pak_ReleaseByName();
 int sprintf();
 void func_0887B8D0(void)
 {

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 struct BattleVertex {
     float u, v;
@@ -6,7 +7,6 @@ struct BattleVertex {
 };
 
 void *memset(void *, int, unsigned);
-int Gfx_DrawPoly(BattleVertex *, int, int, int, int, int, float, float);
 
 int func_088549D0(unsigned color, int texture, int, int mode, int priority,
                   float x, float y, float width, float height, float u, float v)

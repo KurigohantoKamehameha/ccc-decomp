@@ -22,7 +22,6 @@ struct Screen {
 
 extern int D_08A29338;
 extern const char D_089B6498[1];
-extern void Layout_ClearFlags(void *, int);
 extern void func_08885138(Screen *, int);
 extern int func_088854A8(Screen *, int);
 extern void func_089A0FEC(MenuState *, int);

@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 typedef struct M4 { float m[16]; } M4;
 extern M4 D_08B6C790[4];
-extern void Vfpu_Mat4Identity(M4 *);
 extern float func_089469F0(float);
 extern void sceVfpuMatrix4RotX(M4 *, float, M4 *);
 extern void sceVfpuMatrix4RotY(M4 *, float, M4 *);

@@ -5,7 +5,6 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 extern int D_08A29A48;
-uint * Mob_Create(uint param_1,uint param_2,int param_3,uint param_4,int param_5);
 void func_0890F160(int param_1,int param_2);
 
 void func_088B4D98(int param_1)

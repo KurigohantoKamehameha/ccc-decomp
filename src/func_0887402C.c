@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     char pad00[0xFC];
     int mode;
@@ -6,7 +7,6 @@ typedef struct {
 } Menu;
 
 extern int D_08A287A0, D_08A287A4;
-extern void FileRef_Set(void *, int, int);
 
 void func_0887402C(Menu *menu, int mode)
 {

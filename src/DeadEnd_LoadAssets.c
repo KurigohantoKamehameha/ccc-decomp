@@ -41,7 +41,6 @@ extern const char D_089B4D10[1];
 extern const char D_089B4D30[1];
 extern const char D_089B4D50[1];
 extern const char D_089B4D6C[1];
-extern void Surface_SetResource(Surface *, int);
 
 void DeadEnd_LoadAssets(Menu *menu)
 {

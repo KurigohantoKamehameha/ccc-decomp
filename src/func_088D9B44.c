@@ -1,7 +1,6 @@
+#include "game/funcs.h"
 typedef unsigned int undefined4;
 typedef unsigned int size_t;
-int Actor_FindByName();
-int Path_StripExt();
 int func_088E4284();
 int memset();
 int strlen();

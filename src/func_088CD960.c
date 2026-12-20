@@ -1,5 +1,5 @@
+#include "game/funcs.h"
 typedef int s32;
-int Layout_IsMotionEnd(void *);
 int func_088B8838(void *, int);
 extern s32 D_08A29338;
 void func_088CD960(s32 arg0)

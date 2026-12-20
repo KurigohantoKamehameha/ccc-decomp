@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef struct __attribute__((aligned(16))) {
@@ -14,11 +15,6 @@ typedef struct {
     char pad00[0x380];
     Vec3W f380;
 } Actor;
-extern void Actor_GetPos(Actor *, Vec3W *);
-extern void Vfpu_Vec3Sub(Vec3W *, Vec3W *, Vec3W *);
-extern void Vfpu_Vec3Normalize(Vec3W *, Vec3W *);
-extern void Vfpu_Mat4Identity(Mat4 *);
-extern float Actor_GetYaw(Actor *);
 extern void sceVfpuMatrix4RotY(Mat4 *, Mat4 *, float);
 extern void func_08998BD4(Vec4 *, Mat4 *, Vec4 *);
 extern float func_08919B28(Vec3W *, Vec3W *);

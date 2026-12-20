@@ -1,10 +1,10 @@
+#include "game/funcs.h"
 extern "C" {
 
 #include "game/menu_icons.h"
 
 extern const int D_089B69F8[12];
 extern int func_0887BDEC(void *, int, int);
-extern void Surface_SetResource(MenuIcon *, int);
 
 static inline int ImageIndex(int value, const int &minimum, const unsigned int &maximum)
 {

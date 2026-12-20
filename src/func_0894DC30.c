@@ -1,8 +1,5 @@
+#include "game/funcs.h"
 typedef struct V { float x, y, z; } V;
-void Vfpu_Vec3Sub(V *, const V *, const V *);
-void Vfpu_Vec3Normalize(V *, const V *);
-void Vfpu_Vec3Scale(V *, const V *, float);
-void Vfpu_Vec3Add(V *, const V *, const V *);
 void func_0894DC30(V *out, const V *p)
 {
     V d;

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef struct EventMgr {
@@ -10,8 +11,6 @@ typedef struct EventMgr {
 void func_088D6908(void *, void *);
 void func_088180B8(void);
 void func_088DAA68(void *, int, int);
-void Event_ReleasePakById(void *, int);
-void Event_RequestPak(void *, void *, int, int, int);
 void Event_LoadPak(EventMgr *e, void *arg) {
     if (e->fDC != 0) {
         func_088D6908(e->f1C0, arg);

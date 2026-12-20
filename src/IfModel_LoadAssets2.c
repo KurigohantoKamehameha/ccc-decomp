@@ -21,15 +21,11 @@ struct O
 extern char D_089BD6A0[1];
 extern char D_089BD6BC[1];
 extern char D_089BD6D8[1];
-void Path_StripExt(void *, char *);
 void func_088E430C(char *, char *);
 int sprintf(char *, const char *, ...);
 void *memset(void *, int, unsigned int);
-void *ResTable_Add(char *, int);
 void func_088E4E24(void *, float *);
-void Mob_SetFrame(void *, int);
 void func_088E4C00(void *, int);
-struct X *Mob_Create(int, void *, int, int, void *);
 void IfModel_LoadAssets2(struct O *o)
 {
   float *pos;

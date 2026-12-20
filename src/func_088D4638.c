@@ -6,7 +6,6 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int D_08A2CF20;
 extern int D_08A2CF58;
-int Layout_Init();
 int func_088BA844();
 int Poem_LoadAssets();
 int func_088D9D40();

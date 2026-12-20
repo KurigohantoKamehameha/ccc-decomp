@@ -3,7 +3,6 @@ typedef struct {char pad[0x1C];int *mode;} Task;
 typedef struct {char pad[0x48];Task *task;} State;
 extern char D_089B2B48[1],D_089B2B64[1],D_089B2B84[1];
 extern void func_088E4E24(void *,float *),Mob_SetFrame(void *,int),func_088E4C00(void *,int);
-extern Task *Mob_Create(int,void *,int,void *,void *);
 void Advice_LoadAssets(State *s)
 {
     float pos[4];

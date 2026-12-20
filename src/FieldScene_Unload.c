@@ -47,7 +47,6 @@ void func_0881E170(void);
 void func_08814948(void);
 void func_0893CB6C(void);
 void func_089564D0(void);
-void GameState_Set(int a);
 void func_0882BF14(int a);
 void FieldScene_Unload(Menu *m)
 {

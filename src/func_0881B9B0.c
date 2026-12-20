@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 typedef struct O { char p[0x1BE0]; unsigned short cool; } O;
 extern void *Actor_FindByKind(int);
 extern int func_088270A0(void *);
-extern int Chara_GetHp(void *);
 int func_0881B9B0(O *o)
 {
     void *a;

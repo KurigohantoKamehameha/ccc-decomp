@@ -17,7 +17,6 @@ typedef struct Node {
 typedef struct List { int f0; Node *first; } List;
 extern List D_08B6C3E0;
 extern char D_089BE6B8[];
-void *Heap_NewTagged(void *, unsigned int, int, int, char *, int);
 void func_0890D93C(Node *);
 void func_0890E618(List *, Node *);
 int func_088F00D8(Pack *);

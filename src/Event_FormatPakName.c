@@ -1,9 +1,9 @@
+#include "game/funcs.h"
 #include "game/save.h"
 typedef struct Ev { int busy; char pad4[0x1C0 - 4]; void *res; } Ev;
 extern char D_089BD774[1], D_089BD788[1];
 int sprintf(char *buf, const char *fmt, ...);
 int func_088D7638(void *res, int id);
-void Event_RequestPak(void *res, char *name, int id, int a, int b);
 void Event_FormatPakName(Ev *e, int kind)
 {
     int id = -1;

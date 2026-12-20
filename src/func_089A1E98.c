@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 typedef struct H { void *p; unsigned int n; } H;
 void func_089A1F84(H *, int);
-void Mem_FreeHeap3(void *);
 void func_089A1E98(H *h)
 {
     long long i;

@@ -1,10 +1,10 @@
+#include "game/funcs.h"
 typedef struct __attribute__((aligned(16))) M { float m[16]; } M;
 typedef struct __attribute__((aligned(16))) V2 { float x, y; } V2;
 typedef struct Cam { float scale; char p4[0xC]; V2 pos; } Cam;
 typedef struct B { unsigned int flags; char p4[0x34]; float f38; char p3C[0x1C]; float f58; char p5C[0x1C]; float f78; } B;
 extern Cam *D_08A297A0;
 extern M D_08B69B80;
-void Vfpu_Mat4Mul(M *, M *, M *);
 static __inline V2 V2_Sub(float ax, float ay, float bx, float by) { V2 r; r.x = ax - bx; r.y = ay - by; return r; }
 void func_0893B238(M *m, B *b)
 {

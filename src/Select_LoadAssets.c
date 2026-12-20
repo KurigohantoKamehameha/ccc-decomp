@@ -3,7 +3,6 @@ extern char D_089BCAA8[1];
 extern char D_089BCAC4[1];
 extern int D_08A29520;
 extern int func_08805438(char *path);
-extern void Mob_SetFrame(void *layout, int texture);
 extern void func_088E4B74(void *layout, int flags);
 extern void func_088E4C00(void *layout, int id);
 extern void func_088E4E24(void *layout, const float *position);

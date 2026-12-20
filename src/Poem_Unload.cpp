@@ -11,7 +11,6 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 s32 Poem_GetTextId(void *);
-M2C_UNK ResTable_Remove(M2C_UNK);
 M2C_UNK func_089564D0(u8);
 M2C_UNK func_0895668C(s32);
 extern s32 g_Sound;

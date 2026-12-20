@@ -1,9 +1,9 @@
+#include "game/funcs.h"
 typedef struct M { float m[16]; } M;
 typedef struct It { unsigned int flags; char p[0x1A0 - 4]; M mat; } It;
 typedef struct L { char p[0x84]; int n; It *it; } L;
 void *memcpy(void *, const void *, unsigned int);
 void func_0891C1DC(L *, int, It *, int);
-void Vfpu_Mat4Mul(M *, M *, M *);
 void func_088E48E4(L *l, int u, M *m, M *out)
 {
     int i;

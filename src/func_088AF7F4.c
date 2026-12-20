@@ -7,7 +7,6 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 extern int D_089BAB08;
 extern int D_08A29A48;
 extern int D_08A2CB18;
-undefined4 * Layout_Init(undefined4 *param_1);
 void func_0890F160(int param_1,int param_2);
 undefined4 * func_089A3D5C(undefined4 *param_1);
 void func_089A3EB4(undefined4 param_1,undefined4 *param_2,undefined1 param_3);

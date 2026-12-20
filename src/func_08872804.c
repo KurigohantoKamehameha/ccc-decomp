@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 extern void *memset(void *, int, unsigned int);
 extern int strcmp(const char *, const char *);
-extern void Path_StripExt(const char *, char *);
 extern void func_088E430C(char *, char *);
 typedef struct {
     int f0;

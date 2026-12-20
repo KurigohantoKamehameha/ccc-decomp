@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Entry88 {
     char pad0[0x10];
     int f10;
@@ -33,7 +34,6 @@ struct Obj8C0 {
 extern const char D_089BBC84[1];
 int abs(int);
 int sprintf(char *, const char *, ...);
-void Gfx_DrawSprite(unsigned int, int, int, int, int, int, float, float, float, float, float);
 void DungeonDamage_Draw(struct Obj8C0 *a0) {
     int t0[10] = {
         0x0109000C, 0x0109000D, 0x0109000E, 0x0109000F, 0x01090010,

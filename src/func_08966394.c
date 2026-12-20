@@ -12,7 +12,6 @@ extern struct Arr2 D_08B6CE30;
 extern void *g_Sound;
 extern void *D_08A2B610;
 extern unsigned char D_08A2B614;
-void Mem_FreeHeap3(void *);
 void func_0895668C(void *);
 void func_08966394(void) {
     if (D_08B6CE38.count > 0 && D_08B6CE38.data) {

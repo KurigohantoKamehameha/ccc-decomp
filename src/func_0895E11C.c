@@ -6,7 +6,6 @@ int func_0895D8AC(int path, Dir *d);
 void func_0895CB48(Dir *d, int a);
 
 void Field_MakeSubMapPakName(Obj *o, int path, char *out, int a, int b);
-void Path_StripExt(char *a, char *b);
 void *memset(void *p, int c, unsigned int n);
 void *memcpy(void *d, const void *s, unsigned int n);
 void func_0895E11C(Obj *o, int path, int a, int b)

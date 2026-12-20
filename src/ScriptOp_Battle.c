@@ -1,10 +1,8 @@
+#include "game/funcs.h"
 typedef struct Script { char p0[8]; int *pc; char pC[0x70 - 0xC]; int res; int res2; } Script;
 typedef struct Battle { char p0[0xE8]; int fE8; char pEC[0xF4 - 0xEC]; void *fF4[4]; char p104[0x348 - 0x104]; unsigned int f348; int f34C; char p350[0x3E0 - 0x350]; void *f3E0; char p3E4[0x400 - 0x3E4]; int f400; } Battle;
 extern void *D_08A27468;
-int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 unsigned int strlen(const char *s);
-Battle *Battle_Get(void);
 int func_088160E0();
 int func_0882D470();
 int func_0882FBE0();

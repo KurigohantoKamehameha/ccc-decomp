@@ -1,11 +1,10 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-int Layout_IsMotionEnd(void *);
-void Layout_SetFlags(void *, int);
 int func_088B8838(void *, int);
 M2C_UNK Layout_Update(void *);
 extern s32 D_089BB8A4;

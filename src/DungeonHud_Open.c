@@ -9,10 +9,8 @@ extern void *g_DungeonHud;
 
 extern void DungeonHud_Ctor(void *hud);
 extern void DungeonHud_SetupLayout(void *hud);
-extern void Mob_SetFrame(void *layout, int texture);
 extern void func_088E4C00(void *layout, int id);
 extern void func_088E4E24(void *layout, const float *position);
-extern void ResTable_Add(char *path, int id);
 
 void DungeonHud_Open(void)
 {

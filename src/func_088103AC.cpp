@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 struct Matrix { float m[4][4]; };
 struct State { Matrix a, b, c, d, e, f; int id; unsigned char active; };
-extern "C" void Vfpu_Mat4Identity(Matrix *);
 extern "C" State *func_088103AC(State *state)
 {
     state->id = -1;

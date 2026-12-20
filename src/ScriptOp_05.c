@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 typedef struct Ctx { char pad0[0x4C]; int *vars; } Ctx;
 typedef struct Script { char pad0[8]; int *pc; char padC[0xD4 - 0xC]; Ctx *ctx; } Script;
-int *Script_ReadOpOperand(Script *s, int *pc, int **out);
 int *ScriptOp_05(Script *s)
 {
     int op = (s->pc[0] >> 8) & 0xFF;

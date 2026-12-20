@@ -9,10 +9,7 @@ extern char D_089B8E60[1];
 extern char D_089B8E84[1];
 extern int D_08A29A48;
 extern int D_08A2C9B8;
-int Layout_Init();
 int Layout_Setup();
-int Layout_PlayMotion();
-int ResTable_Add();
 int func_0890F160();
 
 int ReizyuLeo_LoadAssets(int param_1)

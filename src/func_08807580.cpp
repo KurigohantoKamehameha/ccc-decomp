@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
@@ -12,7 +13,6 @@ extern "C" {
 #endif
 void func_0880B4AC(void *, int, int);
 void func_0880B4F8(void *, int, int, int);
-int Actor_FindByName(int);
 extern M2C_UNK D_089A7B34;
 
 void func_08807580(s32 arg0, s32 arg1, s32 arg2) {

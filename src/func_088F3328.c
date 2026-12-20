@@ -17,7 +17,6 @@ typedef struct {
 } Cam;
 extern void *memcpy(void *, const void *, unsigned int);
 extern void func_08998BD4(Vec4 *, Mat4 *, Vec4 *);
-extern void Vfpu_Mat4Identity(Mat4 *);
 static inline void xform(Vec3 *v, Mat4 *m) {
     Vec4 out, in;
     in.x = v->x;

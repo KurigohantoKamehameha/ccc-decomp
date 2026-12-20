@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 typedef struct EventName {
     char name[128];
@@ -17,10 +18,8 @@ unsigned int strlen(const char *);
 int sprintf(char *, const char *, ...);
 int func_088D7678(Mgr *, int);
 void func_088DAA68(Mgr *, int, int);
-void Event_ReleasePakById(Mgr *, int);
 int func_088D794C(Mgr *, int, int);
 int func_088D7638(Mgr *, int);
-void Event_RequestPak(Mgr *, const char *, int, unsigned char, unsigned char);
 int func_088D7754(Mgr *m, int arg)
 {
     char buf[128];

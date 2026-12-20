@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     int kind;
     int id;
@@ -10,7 +11,6 @@ extern const Asset D_089B47F8[36];
 extern const Asset D_089B4BC8[4];
 extern void *memset(void *, int, unsigned int);
 extern int strcmp(const char *, const char *);
-extern char *Path_StripExt(const char *, char *);
 extern char *func_088E430C(const char *, char *);
 
 int func_08872A98(const char *path)

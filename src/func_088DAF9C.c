@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 
 typedef struct {
@@ -11,7 +12,6 @@ extern char D_089BD74C[1];
 extern char D_089BD760[1];
 int sprintf(char *, const char *, ...);
 int func_088D7638(void *, int);
-void Event_RequestPak(void *, const char *, int, unsigned char, unsigned char);
 void func_088DAF9C(Obj *a0, int a1, unsigned char a2, int a3, unsigned char a4) {
     char buf[0x80];
     int s4 = -1;

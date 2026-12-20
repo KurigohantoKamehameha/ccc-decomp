@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct ArrItem {
     float p0[3];
     float p1[3];
@@ -21,7 +22,6 @@ struct Col {
     unsigned char r, g, b, a;
 };
 void sceVfpuMemcpy(void *, void *, int);
-void Vfpu_Vec3Sub(void *, void *, void *);
 int func_0893FC30(struct Obj *s, struct Vtx *out, struct Col *col) {
     float inv8 = 1.0f / s->f8;
     float inv18 = 0.0f;

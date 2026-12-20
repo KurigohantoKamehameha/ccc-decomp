@@ -3,7 +3,6 @@
 
 struct Sub4C { int f00; void *f04; };
 struct Obj8C3 { char pad0[0x4C]; struct Sub4C *f4C; };
-void Mob_SetPartFrame(void *, int, int);
 void func_088E4ED8(void *, int, int, int);
 void func_088C3334(struct Obj8C3 *a0, int a1) {
     int s2 = -1;

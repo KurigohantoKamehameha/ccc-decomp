@@ -12,7 +12,6 @@ M2C_UNK func_08872BF0();
 M2C_UNK MainMenu_Release(M2C_UNK *);
 M2C_UNK func_0888CF28();
 M2C_UNK func_088A2A14();
-M2C_UNK ResTable_Remove(M2C_UNK);
 extern M2C_UNK D_08B65000;
 
 void MainMenu_Unload(void) {

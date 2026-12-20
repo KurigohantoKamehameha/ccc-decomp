@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct V { float x, y, z; } V;
 typedef struct M { float m[16]; } M;
 typedef struct P { char p0[0x10]; char d[0x80]; short flags; } P;
@@ -5,7 +6,6 @@ typedef struct O { char p0[0x9C]; V pos; char pA8[0x8C]; float rx, ry, rz; char 
 int func_08944860(void *);
 void func_08947140(M *, M *, float, float, float);
 void func_08946F6C(V *, void *, M *);
-void Vfpu_Vec3Add(V *, V *, V *);
 P *func_08944184(void);
 void func_08946EA0(V *, V *, void *);
 void func_0894883C(O *o, V *out)

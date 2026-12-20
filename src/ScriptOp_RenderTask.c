@@ -2,7 +2,6 @@
 typedef struct { unsigned int f0; int f4; int f8; int fC; int f10; int f14; int f18; char tail[480 - 0x1C]; } Row;
 typedef struct { char p[0x84]; int count; Row *rows; } Ctx;
 typedef struct Script { unsigned int flags; char p4[4]; int *pc; char pC[0x70 - 0xC]; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; } Script;
-int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 unsigned int strlen(const char *s);
 void *__vec_new(void *p, int n, int size, void *ctor);
 void __vec_delete(void *p, int n, int size, void *dtor, int del, int x);

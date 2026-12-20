@@ -1,10 +1,9 @@
+#include "game/funcs.h"
 struct V { float x, y, z; };
 struct O { int a; signed char flags; char p5[3]; float scale; struct V fC; struct V f18; };
 extern float D_08AEFED4;
 void *func_08944534(struct O *, int, int, float); float func_08944270(struct O *, int, int);
 void func_0894577C(struct O *, struct V *, int, int, void *, float);
-void Vfpu_Vec3Add(struct V *, struct V *, struct V *);
-void Vfpu_Vec3Scale(struct V *, struct V *, float);
 void func_08945838(struct O *o, int k)
 {
     void *e = func_08944534(o, k, 0x14, D_08AEFED4);

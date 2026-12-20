@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 extern "C" {
 
 struct V { float x, y, z, w; V() {} V(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} V(const V &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
-float Vfpu_Sqrtf(float v);
 void func_0891A150(V *out, V *in)
 {
     float s = Vfpu_Sqrtf(in->x * in->x + in->z * in->z);

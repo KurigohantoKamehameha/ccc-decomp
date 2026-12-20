@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Vec { float x, y, z; } Vec;
 typedef struct T { char p[0x108]; Vec pos; char p114[0xC]; Vec scale; } T;
 extern void *g_Sound;
@@ -5,7 +6,6 @@ extern int D_08A27468;
 T *func_089566C4(int, int);
 void func_088FCF98(void *, int, float *);
 void func_0882DED4(int, int, int, float, float, float, float, float, float);
-int Sound_PlaySeIndex(void *, int, unsigned char, int, int, int);
 void func_088DDF40(char *o)
 {
     T *t = func_089566C4(0x1001001, 1);

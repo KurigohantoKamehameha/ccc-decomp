@@ -1,9 +1,9 @@
+#include "game/funcs.h"
 typedef struct Seg { float a[3]; float b[3]; float len; unsigned char on; } Seg;
 typedef struct Trail { Seg *seg; unsigned int n; } Trail;
 typedef struct Vtx { float pos[3]; char pad[8]; unsigned char a; } Vtx;
 typedef struct Col { unsigned char r, g, b, a; } Col;
 void sceVfpuMemcpy(void *, const void *, int);
-void Vfpu_Vec3Sub(void *, const void *, const void *);
 int func_0893FAB4(Trail *t, Vtx *v, Col *c)
 {
     float inv = 0.0f;

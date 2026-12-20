@@ -11,7 +11,6 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK func_088E416C(s32, void *);
-M2C_UNK DList_Remove(void *);
 extern M2C_UNK D_08B5D290;
 extern s32 D_08B65668;
 

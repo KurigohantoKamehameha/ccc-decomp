@@ -10,7 +10,6 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK DList_Remove(void *);
 extern M2C_UNK D_08B64968;
 
 void func_08817F70(void) {

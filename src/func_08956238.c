@@ -1,9 +1,9 @@
+#include "game/funcs.h"
 typedef struct M { float m[16]; } __attribute__((aligned(16))) M;
 typedef struct V { float x, y, z; int w; } V;
 void func_08940710(M *);
 M *func_089407B4(M *);
 void sceGuSetMatrix(int, M *);
-void Vfpu_Mat4Identity(M *);
 void func_08940928(float *);
 void func_08940948(float *);
 void sceVfpuOrthoMatrix(M *, float, float, float, float, float, float);

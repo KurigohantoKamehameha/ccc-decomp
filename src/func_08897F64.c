@@ -2,9 +2,6 @@
 extern void *g_Sound;
 extern char D_089B8AC8[1];
 extern int D_08B65518[2];
-extern int FileRef_Free();
-extern int FileBuf_Release();
-extern int ResTable_Remove();
 extern int func_089564D0();
 extern int func_0895668C();
 extern int func_089A2B48();

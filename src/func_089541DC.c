@@ -1,8 +1,7 @@
+#include "game/funcs.h"
 typedef struct Mat4 { float m[16]; } Mat4;
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 typedef struct Node { int pad[4]; Mat4 world; Mat4 local; short flags; char pad3[0x108 - 0x92]; float pos[3]; float scale[3]; float rot[3]; } Node;
-extern void Vfpu_Mat4Identity(Mat4 *);
-extern void Vfpu_Mat4Mul(Mat4 *, Mat4 *, Mat4 *);
 extern void func_089478A0(Mat4 *, Mat4 *, float);
 extern void func_089478D8(Mat4 *, Mat4 *, float);
 extern void func_08947910(Mat4 *, Mat4 *, float);

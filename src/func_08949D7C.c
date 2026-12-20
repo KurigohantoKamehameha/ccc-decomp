@@ -1,10 +1,10 @@
+#include "game/funcs.h"
 typedef struct Mat4 { float m[16]; } Mat4;
 typedef struct Spr { char pad[0xC0]; int fC0; int fC4; short id; char padCA[0x23D - 0xCA]; signed char flags; } Spr;
 typedef struct Batch { char pad[0xE0]; int list; char padE4[0xEC - 0xE4]; void *verts; unsigned short count; char padF2[2]; int tex; } Batch;
 extern Spr *func_0894D2C0(int *);
 extern Spr *func_0894D320(int *);
 extern void sceGuTexOffset(float, float);
-extern void Vfpu_Mat4Identity(Mat4 *);
 extern void sceGuSetMatrix(int, Mat4 *);
 extern void func_08953420(void *, int, int, int);
 extern int func_08944860(void *);

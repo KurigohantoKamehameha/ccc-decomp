@@ -17,7 +17,6 @@ void * func_0881051C(void *);
 void * func_08812FE8(void *);
 void * func_088130A0(void *);
 void * func_088E3B70(void *);
-void DList_Init(void *);
 void * func_088FB184(void *);
 int __vec_new(int, int, int, int);
 void * func_0899FCCC(void *);

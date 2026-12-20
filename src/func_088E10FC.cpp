@@ -1,5 +1,4 @@
 #include "game/funcs.h"
 struct Obj { char pad[0x34]; unsigned char f34; char pad2[0x44 - 0x35]; void* vtbl; char pad3[0x50 - 0x48]; char sub[1]; };
 extern "C" char D_08A2CFF0[];
-extern "C" void Surface_Dtor(void*, int);
 extern "C" void func_088E10FC(Obj* o, int flag){ if (o) { o->vtbl = D_08A2CFF0; o->f34 = 1; Surface_Dtor(o->sub, 2); List_Release(o, 0); if (flag & 1) Mem_Free(o); } }

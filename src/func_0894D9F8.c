@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct __attribute__((aligned(16))) {
     float m[4][4];
 } Mat4;
@@ -30,7 +31,6 @@ typedef struct {
 extern Global D_08AF08FC;
 extern void *sceGeEdramGetAddr(void);
 extern void *func_089441FC(void *, int, int);
-extern void Vfpu_Mat4Identity(Mat4 *);
 extern void sceVfpuOrthoMatrix(Mat4 *, float, float, float, float, float, float);
 extern void sceGuSetMatrix(int, Mat4 *);
 extern void func_089994E4(Mat4 *, Vec3W *, Vec3W *, Vec3W *);

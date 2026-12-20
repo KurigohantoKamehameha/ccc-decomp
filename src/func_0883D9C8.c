@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 typedef struct Slots { char p[8]; int id[4]; } Slots;
 typedef struct Battle { char p0[0x50]; Slots s; } Battle;
-extern Battle *Battle_Get(void);
 short func_0883D9C8(int unused, int slot)
 {
     Battle *b = Battle_Get();

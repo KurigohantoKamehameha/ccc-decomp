@@ -3,8 +3,6 @@ typedef struct { void *left, *right; } Assets;
 extern Assets D_08B64FF0;
 extern const char D_089B7148[1], D_089B7168[1], D_089B7188[1], D_089B71A8[1];
 extern void func_088B988C(int);
-extern int ResTable_Add(const char *, int);
-extern int FileRef_Load(const char *, void **, void **);
 unsigned char InfoMatPop_LoadAssets(void)
 {
     Assets *assets = &D_08B64FF0;

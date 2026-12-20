@@ -15,7 +15,6 @@ int Event_IsPakReady(S *);
 void Event_LoadFiles(void *);
 void func_088D9800(S *);
 void func_088D9388(S *);
-int Field_HasFlag(int);
 Sub *func_0896852C(void);
 void Script_UpdateSub(Sub *, int);
 void func_0891FF2C(Sub *);

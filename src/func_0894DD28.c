@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct V3 { float x, y, z; } V3;
 typedef struct Key { unsigned short t; char pad[0xE]; float f; } Key;
 typedef struct Trail { char pad[8]; void *keys; char padC[0xC8 - 0xC]; float limit; } Trail;
@@ -5,9 +6,6 @@ typedef struct Cam { char pad[0x38C]; float shift; } Cam;
 extern Cam D_08AF08FC;
 extern float D_08A1F750;
 void func_0894DC30(V3 *, V3 *);
-void Vfpu_Vec3Sub(V3 *, V3 *, V3 *);
-void Vfpu_Vec3Scale(V3 *, V3 *, float);
-void Vfpu_Vec3Add(V3 *, V3 *, V3 *);
 Key *func_089441FC(void *, int, int);
 int func_0894DD28(V3 *out, int n, Trail *tr, V3 *from, V3 *to)
 {

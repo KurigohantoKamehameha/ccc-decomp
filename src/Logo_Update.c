@@ -21,8 +21,6 @@ typedef struct {
 extern void *D_08A29A48;
 extern char D_08A2C798[1];
 extern int D_089B7628[1];
-void Surface_Ctor(Surface *);
-void Surface_SetResource(Surface *, int);
 void func_0890F160(void *, int);
 
 Logo *Logo_Update(Logo *logo)

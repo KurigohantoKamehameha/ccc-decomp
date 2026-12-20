@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef int s32;
 typedef signed char s8;
-int Battle_Get(void);
 s32 func_0884C6D0(void)
 {
   s32 *new_var;

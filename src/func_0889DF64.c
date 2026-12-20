@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct P
 {
   int a;
@@ -5,7 +6,6 @@ typedef struct P
 } P;
 extern P D_089B9518[1];
 int func_089A3370(void *, int *, unsigned int);
-void Layout_SetPartNamed(void *, int, int);
 void func_0889E138(void *);
 void func_0889DF64(char *o)
 {

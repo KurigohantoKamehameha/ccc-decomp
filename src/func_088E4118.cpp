@@ -1,4 +1,4 @@
+#include "game/funcs.h"
 struct Node { void* data; };
 struct P { int n; int sz; int s8; Node* first; };
-extern "C" void DList_Remove(Node*);
 extern "C" void* func_088E4118(P* p){ if (p != 0 && p->first != (Node*)&p->s8) { Node* n = p->first; void* d = n->data; DList_Remove(n); return d; } return 0; }

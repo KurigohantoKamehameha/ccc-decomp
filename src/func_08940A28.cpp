@@ -1,13 +1,11 @@
+#include "game/funcs.h"
 struct __attribute__((aligned(16))) Vec { float x, y, z, w; };
 struct V3 { float x, y, z; };
 struct M { float m[16]; };
 struct __attribute__((aligned(16))) M3 { float m[12]; };
-extern "C" void Vfpu_Mat4Identity(M *);
-extern "C" void Vfpu_Mat4Mul(M *, M *, M *);
 extern "C" M *func_089407B4(M *);
 extern "C" M *func_08940710(M *);
 extern "C" void func_08946EA0(V3 *, V3 *, M *);
-extern "C" void Vfpu_Vec3Scale(V3 *, V3 *, float);
 extern "C" V3 *func_08940A28(V3 *out, V3 *in)
 {
     M proj;

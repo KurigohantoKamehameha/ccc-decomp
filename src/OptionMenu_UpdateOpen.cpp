@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
@@ -11,8 +12,6 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK func_08894F84(void *);
-M2C_UNK Layout_PlayMotion(void *, M2C_UNK, M2C_UNK, M2C_UNK);
-s32 Layout_IsMotionEnd(void *);
 s32 func_0890B2F0();
 M2C_UNK func_0890B758(s32);
 M2C_UNK func_089A264C(void *, M2C_UNK *, M2C_UNK);

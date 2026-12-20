@@ -8,7 +8,6 @@ typedef struct {
     int paused;
 } AnimatedActor;
 
-extern int CharaRes_AllReady(void);
 extern unsigned char func_08805724(void);
 extern void func_0881A984(void *);
 

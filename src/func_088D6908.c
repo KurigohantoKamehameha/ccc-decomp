@@ -1,10 +1,9 @@
+#include "game/funcs.h"
 typedef struct { char name[0x84]; int id; } Ent;
 typedef struct { Ent a[15]; Ent b[15]; Ent c[15]; } O;
-void Event_RequestPak(O *, const char *, int, int, int);
 int func_088D72D8(O *, int);
 void func_088DAA68(O *, int, int);
 void func_088D721C(O *, char *, char *);
-void Event_ReleasePakById(O *, int);
 void func_088D71E0(O *, char *);
 void func_088D6908(O *o, const char *name) {
     int i, k, m;

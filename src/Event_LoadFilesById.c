@@ -19,7 +19,6 @@ void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 int sprintf(char *, const char *, ...);
 void func_088E430C(char *, char *);
-void Path_StripExt(char *, char *);
 void func_088D6AF0(Mgr *, File *, int);
 void func_088D6D7C(Mgr *, char *, int);
 void func_088D6E70(Mgr *, char *, int);

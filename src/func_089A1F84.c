@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 typedef struct Slot { void *p; int v; } Slot;
 typedef struct Tbl { Slot *s; unsigned int n; } Tbl;
-extern void Mem_FreeHeap3(void *);
 void func_089A1F84(Tbl *t, unsigned int i)
 {
     if (t->s && i < t->n && t->s[i].p) {

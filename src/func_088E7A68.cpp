@@ -1,7 +1,6 @@
+#include "game/funcs.h"
 struct Rc { int x; int y; int w; int h; };
 struct CmdR { int type; CmdR *next; int x0; int y0; int x1; int y1; };
-extern "C" CmdR *GfxCmd_New(int);
-extern "C" int GfxCmd_Push(CmdR *, int, int);
 static inline void ClampI(int *v, int lo, int hi) { *v = *v < lo ? lo : (*v > hi ? hi : *v); }
 extern "C" int func_088E7A68(Rc *r, int layer, int pri, float dx, float dy)
 {

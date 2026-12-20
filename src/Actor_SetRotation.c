@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 typedef struct { float x,y,z,w; } Vec;
 typedef struct { float m[4][4]; } Mat;
 typedef struct { char pad[0x1E0]; Mat matrix; char gap220[0x1F0]; Vec previous; char gap420[0x610]; Vec angle; } State;
-extern void Vfpu_Mat4Identity(Mat *);
 extern void func_08998D98(Mat *, Mat *, float);
 extern void func_08998D3C(Mat *, Mat *, float);
 extern void func_08998CE0(Mat *, Mat *, float);

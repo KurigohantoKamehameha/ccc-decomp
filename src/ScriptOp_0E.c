@@ -5,8 +5,6 @@ typedef struct Field { char pad0[0xE4]; int area; } Field;
 typedef struct G { char pad0[0x18]; Field *field; } G;
 extern G D_08B5D290;
 extern Area D_08B65670[1];
-int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
-int *Script_ReadOpOperand(Script *s, int *pc, int **a);
 int strlen(const char *s);
 void func_088F6070(int a);
 void func_088F6040(int a, unsigned char b);

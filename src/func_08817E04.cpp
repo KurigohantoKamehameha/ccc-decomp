@@ -4,8 +4,6 @@ extern "C" {
 typedef int s32;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-void DList_Init(void *);
-unsigned int DList_InsertAfter(void *, void *);
 extern M2C_UNK D_08B64968;
 inline s8 *inline_fn(void *arg0)
 {

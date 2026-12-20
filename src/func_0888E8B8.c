@@ -1,9 +1,9 @@
+#include "game/funcs.h"
 typedef struct { char pad[0x50]; char layout[0x78]; unsigned int flags; } State;
 extern int func_088D9C48(void);
 extern int func_0880772C(void);
 extern int func_08807748(void);
 extern void func_088B81F8(void *, int);
-extern void Layout_Draw(void *);
 void func_0888E8B8(State *s)
 {
     int update = 0;

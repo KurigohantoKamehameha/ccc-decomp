@@ -74,7 +74,6 @@ extern struct EntryE0 D_08B65670[1];
 struct Obj8E0 *func_088E4118(void *);
 void *memset(void *, int, unsigned int);
 int func_08805B2C(void);
-void DList_InsertAfter(void *, void *);
 struct Obj8E0 *func_088E0174(struct Obj8E0 *a0, int a1, int a2, struct Vec3i *a3, struct Vec3i *t0, struct Vec3i *t1, int t2, int t3) {
     struct Obj8E0 *o = func_088E4118(D_08B65668);
     struct EntryE0 *subs;

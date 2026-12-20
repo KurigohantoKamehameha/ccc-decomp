@@ -4,7 +4,6 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
-char * Path_StripExt(char *param_1,char *param_2);
 undefined4 * memset(undefined4 *param_1,undefined1 param_2,uint param_3);
 
 void func_088D5CFC(int param_1)

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct V3 { float x, y, z; } V3;
 typedef struct Trail { V3 p[16]; } Trail;
 typedef struct Pool {
@@ -14,7 +15,6 @@ typedef struct Pool {
 typedef struct Fx { Pool *pool; signed char flags; char pad5[7]; unsigned char max; unsigned char cur; unsigned char step; char padF; unsigned char fade; unsigned char level; } Fx;
 extern Fx D_08B6C970;
 int func_08946A84(void);
-void Vfpu_Vec3Add(V3 *, V3 *, V3 *);
 void func_089523CC(void)
 {
     int i;

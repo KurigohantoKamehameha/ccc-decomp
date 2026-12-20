@@ -3,7 +3,6 @@ typedef struct { void *a, *b; } Assets;
 typedef struct { char pad[0xB0]; char request[0x10]; int pending; } State;
 extern Assets D_08B654E0;
 extern const char D_089B7D40[1], D_089B7D60[1], D_089B7D84[1], D_089B7D30[1], D_089B7D20[1];
-extern int ResTable_Add(const char *, int);
 extern void func_089A1A74(void *, const char *, void *);
 void Mission_LoadAssets(State *s)
 {

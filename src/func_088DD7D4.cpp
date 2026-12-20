@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
@@ -11,7 +12,6 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 void func_088DF550(void *);
-int Field_HasFlag(int);
 extern s32 g_FieldObjLists;
 
 void func_088DD7D4(void) {

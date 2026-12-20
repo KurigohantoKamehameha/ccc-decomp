@@ -8,10 +8,8 @@ extern int D_08A289AC;
 
 extern void GameOver_Ctor(void *state);
 extern void GameOver_SetupLayout(void *state);
-extern void Mob_SetFrame(void *layout, int texture);
 extern void func_088E4C00(void *layout, int id);
 extern void func_088E4E24(void *layout, const float *position);
-extern void ResTable_Add(char *path, int id);
 
 void GameOver_LoadAssets(void)
 {

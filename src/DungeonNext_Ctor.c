@@ -10,13 +10,7 @@ extern char D_089B8564[1];
 extern int D_08A29338;
 extern int D_08A29A48;
 extern int D_08A2C898;
-int FileRef_Load();
-int FileBuf_Ctor();
-int FileRef_Set();
-int Layout_Init();
 int Layout_Setup();
-int Layout_SetPartNamed();
-int Layout_SetFlags();
 int func_0890F160();
 
 int DungeonNext_Ctor(int param_1)

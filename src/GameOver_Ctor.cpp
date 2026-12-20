@@ -10,7 +10,6 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void * FileBuf_Ctor(void *);
 void * func_08873CE8(void *, int, int);
 extern M2C_UNK D_08A2C6A8;
 

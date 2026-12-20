@@ -1,7 +1,6 @@
+#include "game/funcs.h"
 struct Vtx { int u; int v; int color; float x; float y; float z; };
 struct CmdV { int type; CmdV *next; float dx; float dy; int b; int c; int a; Vtx *verts; };
-extern "C" CmdV *GfxCmd_New(int);
-extern "C" int GfxCmd_Push(CmdV *, int, int);
 extern "C" Vtx *sceGuGetMemory(int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void func_088E8BA0(Vtx *v, int b);

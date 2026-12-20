@@ -6,7 +6,6 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
  typedef int code(...); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern char D_089B697C[1];
-int Layout_SetPartNamed(...);
 
 void func_0887CEE0(int param_1,int param_2)
 

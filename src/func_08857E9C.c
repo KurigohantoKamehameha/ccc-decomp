@@ -4,7 +4,6 @@ int func_08873E34();
 int func_08874024();
 int func_0887402C();
 int func_08874300();
-int Sound_PlaySeIndex();
 void func_08857E9C(int param_1)
 {
   int new_var;

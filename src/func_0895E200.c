@@ -9,7 +9,6 @@ void func_0895CB48(Dir *d, int a);
 extern char D_08A1FE1C[1];
 int strlen(const char *s);
 int sprintf(char *buf, const char *fmt, ...);
-void Pak_ReleaseByName(char *path);
 void *memset(void *p, int c, unsigned int n);
 void func_0895E200(Obj *o)
 {

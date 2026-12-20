@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 extern "C" {
 
@@ -45,9 +46,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern const char *func_088F5A88(void *, int);
 extern char *strstr(const char *, const char *);
 extern int sprintf(char *, const char *, ...);
-extern void Path_StripExt(const char *, char *);
 extern void *func_088F5D04(const char *, int);
-extern void Vfpu_Mat4Identity(Mat4 *);
 extern void sceVfpuMatrix4RotY(Mat4 *, Mat4 *, float);
 extern void func_08998CAC(Mat4 *, Mat4 *, Vec4 *);
 extern void *func_08966004(void *, int, Mat4 *);

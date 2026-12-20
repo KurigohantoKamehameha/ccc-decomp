@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/actor_flag_groups.h"
 #include "game/save.h"
 #include "game/types.h"
@@ -28,9 +29,7 @@ extern void sceGuDisable(int, int);
 extern void sceGuEnable(int);
 extern void sceGuAmbient(unsigned);
 extern void sceGuDepthMask(int);
-extern void Vfpu_Mat4Identity(Mat4 *);
 extern void sceGuSetMatrix(int, Mat4 *);
-extern int Field_HasFlag(unsigned);
 extern int func_088092C8(int, int, float);
 extern void sceGuSetAllStatus(int);
 

@@ -3,7 +3,6 @@ typedef struct { char pad[0x1A0]; } State;
 extern const char D_089BBA68[1];
 extern State *D_08A293E8;
 extern void func_088E4E24(void *, float *);
-extern void Mob_SetFrame(void *, int);
 extern void func_088E4C00(void *, int);
 extern void func_088BDC60(State *);
 extern void func_088BDD2C(State *);

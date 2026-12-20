@@ -5,12 +5,9 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int D_08A2C708;
-int FileBuf_Dtor();
 int func_0887BDC0();
 int func_0887C93C();
-int Layout_Dtor();
 int func_0889C9E0();
-int Surface_Dtor();
 int __vec_delete();
 int func_089A0E98();
 

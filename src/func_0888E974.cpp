@@ -1,9 +1,8 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef int s32;
 typedef signed char s8;
-void Layout_PlayMotion(void *, int, int, int);
-void Layout_ClearFlags(void *, int);
 extern s32 D_08A29338;
 void func_0888E974(void *arg0)
 {

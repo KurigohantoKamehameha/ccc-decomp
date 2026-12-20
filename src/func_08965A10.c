@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 extern int D_08A2B5F8;
 extern int D_08A2B604;
 int func_088DE510();
-int Mem_FreeHeap3();
 void func_08965A10(void)
 {
   int iVar1;

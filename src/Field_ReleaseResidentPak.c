@@ -6,7 +6,6 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern char D_08A20250[1];
 extern char D_08A2026C[1];
-int Pak_ReleaseByName();
 int sprintf();
 
 void Field_ReleaseResidentPak(void)

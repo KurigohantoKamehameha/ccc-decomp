@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct __attribute__((aligned(16))) {
     float x;
     float y;
@@ -10,7 +11,6 @@ typedef struct {
 } Layout;
 
 extern int rand(void);
-extern void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
 extern void Layout_Setup(Layout *, int, int, int, unsigned char, unsigned char);
 extern void func_088B8848(Layout *, unsigned int);
 

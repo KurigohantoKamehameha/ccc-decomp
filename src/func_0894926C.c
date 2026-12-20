@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct { float m[16]; } Mat4;
 typedef struct { char b[0x30]; } Quad0;
 typedef struct { char b[0x50]; } Quad1;
@@ -7,7 +8,6 @@ extern Quad0 D_08A1F7C8;
 extern Quad1 D_08A1F7F8;
 void func_08996FA8(void);
 void *memcpy(void *, const void *, unsigned int);
-void Vfpu_Mat4Identity(Mat4 *);
 void sceGuSetMatrix(int, const void *);
 void sceGuTexOffset(float, float);
 void *sceGuGetMemory(int);

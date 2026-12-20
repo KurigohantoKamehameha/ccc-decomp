@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 struct Vertex {
@@ -15,7 +16,6 @@ struct Fade {
 };
 
 extern void *memset(void *, int, unsigned int);
-extern void Gfx_DrawPoly(Vertex *, void *, void *, int, void *, int, float, float);
 
 void func_088B53F4(Fade *fade)
 {

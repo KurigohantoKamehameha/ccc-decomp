@@ -20,7 +20,6 @@ typedef struct {
 } Pad;
 extern void *g_Sound;
 extern Pad g_Pad;
-extern void Sound_PlaySeIndex(void *, int, unsigned char, int, int, int);
 extern int func_088CBD48(Obj *);
 extern void func_0895C238(int, unsigned int, int, int);
 extern void func_08912C04(void *, int, int, int);
@@ -29,7 +28,6 @@ extern void func_088CBDF8(Obj *, int);
 extern int func_0895C254(void);
 extern void func_088CB924(Obj *);
 extern void func_0890F1EC(Obj *, int);
-extern void GameState_Set(int);
 extern void func_0896A7FC(void);
 extern void func_088E6D64(Mob *);
 extern void func_0891FF2C(void *);

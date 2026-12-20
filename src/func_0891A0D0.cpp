@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef signed char s8;
 typedef float f32;
-float Vfpu_Sqrtf(float);
 void func_0891A0D0(void *arg0, void *arg1)
 {
   f32 new_var2;

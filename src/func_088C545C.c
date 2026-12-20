@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 typedef unsigned int undefined4;
 extern int g_Sound;
 int func_08805944();
-int Sound_PlaySeIndex();
 void func_088C545C(int param_1)
 {
   undefined4 uVar1;

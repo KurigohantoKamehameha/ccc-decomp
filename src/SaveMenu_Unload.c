@@ -4,11 +4,8 @@ typedef struct { char pad[0x50]; char layout[0x60]; char extra[0x9C]; char job[0
 extern char D_08B65530[1];
 extern const char D_089B8ED0[1];
 extern void func_089686DC(void *);
-extern void GameState_Set(void *);
 extern void func_089A2E18(void *, Request *);
 extern void func_0888CE4C(void *);
-extern void FileRef_Free(void *);
-extern void ResTable_Remove(int);
 extern void func_089A2DD0(void *, const char *, void *);
 void SaveMenu_Unload(State *s)
 {

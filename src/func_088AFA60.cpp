@@ -10,7 +10,6 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK ResTable_Remove(M2C_UNK);
 M2C_UNK func_08954C00(s32);
 s32 func_089564A4();
 M2C_UNK func_089564D0();

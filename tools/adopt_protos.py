@@ -21,8 +21,7 @@ def declared(header_text):
 
 def adopt(path, header, names, dry):
     text = open(path).read()
-    if '#include "%s"' % header in text:
-        return 'has header'
+    has = '#include "%s"' % header in text
     removed = []
     pat = re.compile(r'^[ \t]*(?:extern\s+(?:"C"\s+)?)?(?!return\b)[\w \t\*]*?\b(%s)\s*\([^;{}\n]*\)\s*;[ \t]*$'
                      % '|'.join(sorted(names, key=len, reverse=True)))
@@ -43,7 +42,8 @@ def adopt(path, header, names, dry):
     new = '\n'.join(out)
     if not removed:
         return 'no declarations'
-    new = '#include "%s"\n' % header + new
+    if not has:
+        new = '#include "%s"\n' % header + new
     if not dry:
         open(path, 'w').write(new)
     return 'changed %d' % len(removed)

@@ -5,10 +5,6 @@ typedef struct { char p[0x88]; Row *rows; } Ctx;
 typedef struct Script { char p0[8]; int *pc; char pC[0x70 - 0xC]; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; } Script;
 typedef struct { char p[0x84]; int f84; } Res;
 unsigned int strlen(const char *s);
-void ResTable_Add(int *name, int v);
-void ResTable_Remove(int v);
-Mob *Mob_Create(int a, Res *r, int b, int c, int d);
-void Mob_Delete(Mob *m);
 void func_088E5DB4(Mob *m, int v);
 int *ScriptOp_MobCtrl(Script *s)
 {
