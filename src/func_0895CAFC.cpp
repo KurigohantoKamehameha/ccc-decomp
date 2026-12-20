@@ -1,4 +1,11 @@
-struct S1;
-struct S1 { int f0; char pad4[0x3800]; int f3804; };
-extern "C" int memset(void*, int, int);
-extern "C" void* func_0895CAFC(S1* p0){ p0->f0 = 0; p0->f3804 = 0; memset(((char*)p0 + 4), 0, 0x1800); memset(((char*)p0 + 6148), 0, 0x2000); return p0; }
+#include "game/field_directory.h"
+extern "C" void *memset(void *, int, unsigned);
+
+extern "C" FieldDirectory *func_0895CAFC(FieldDirectory *dir)
+{
+    dir->f0 = 0;
+    dir->count = 0;
+    memset(dir->entries, 0, sizeof(dir->entries));
+    memset(dir->names, 0, sizeof(dir->names));
+    return dir;
+}

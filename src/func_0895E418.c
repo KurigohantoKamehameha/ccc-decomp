@@ -1,10 +1,9 @@
+#include "game/field_directory.h"
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Dir { char pad0[0x1804]; char names[64][0x80]; int n; int f3808; } Dir;
-typedef struct Obj { char pad0[0x1C0]; char pak[0x40]; } Obj;
-void func_0895CAFC(Dir *d);
-int func_0895D8AC(int path, Dir *d);
-void func_0895CB48(Dir *d, int a);
+FieldDirectory *func_0895CAFC(FieldDirectory *d);
+int func_0895D8AC(int path, FieldDirectory *d);
+void func_0895CB48(FieldDirectory *d, int a);
 
 extern char D_08A1FE24[1], D_08A1FE34[1], D_08A1FE48[1], D_08A1FE4C[1], D_08A1FE54[1];
 char *func_088E1BEC(char *name);
@@ -14,11 +13,11 @@ int func_08872770(char *name);
 int func_08872A98(char *name);
 void func_0895E418(int *path)
 {
-    Dir d;
+    FieldDirectory d;
     int i;
     func_0895CAFC(&d);
-    if (func_0895D8AC(*path, &d) != 0 && d.n > 0) {
-        for (i = 0; i < d.n; i++) {
+    if (func_0895D8AC(*path, &d) != 0 && d.count > 0) {
+        for (i = 0; i < d.count; i++) {
             char *name = d.names[i];
             char *ext = func_088E1BEC(name);
             int id;

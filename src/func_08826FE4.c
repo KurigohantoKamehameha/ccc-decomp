@@ -1,16 +1,17 @@
-typedef struct { char pad[0x48]; int max, unused, current; } Param;
-typedef struct { char pad[0x1B8C]; Param *param; } State;
-extern int Chara_GetKind(State *);
-float func_08826FE4(State *s)
+#include "game/actor_params.h"
+#include "game/actor.h"
+
+extern int Chara_GetKind(Actor *);
+float func_08826FE4(Actor *s)
 {
     float ratio = 0.0f;
-    if (s->param) {
+    if (s->data) {
         switch (Chara_GetKind(s)) {
         case 1:
-            ratio = ((float)s->param->current / (float)s->param->max) * 100.0f;
+            ratio = ((float)((ActorParams *)s->data)->current / (float)((ActorParams *)s->data)->max) * 100.0f;
             break;
         case 2:
-            ratio = ((float)s->param->current / (float)s->param->max) * 100.0f;
+            ratio = ((float)((ActorParams *)s->data)->current / (float)((ActorParams *)s->data)->max) * 100.0f;
             break;
         }
     }

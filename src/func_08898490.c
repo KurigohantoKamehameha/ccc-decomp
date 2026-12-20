@@ -1,38 +1,17 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-typedef struct Pair {
-    int first;
-    int second;
-} Pair;
+#include "game/osioki_screen.h"
+extern int Layout_IsMotionEnd(void *);
 
-typedef struct Value {
-    Pair fields;
-    unsigned char enabled;
-    unsigned char kind;
-} Value;
+extern void func_089A2B90(OsiokiProperty *property, const OsiokiValue *value);
 
-typedef struct Property {
-    char pad[0x14];
-    Value current;
-} Property;
-
-typedef struct Screen {
-    char pad0[0x1D0];
-    char layout[0x2FC - 0x1D0];
-    Property property;
-} Screen;
-
-extern void func_089A2B90(Property *property, const Value *value);
-
-void func_08898490(Screen *screen)
+void func_08898490(OsiokiScreen *screen)
 {
     struct {
-        Value next;
-        Screen *owner;
+        OsiokiValue next;
+        OsiokiScreen *owner;
     } local;
     local.owner = screen;
-    int ready = Layout_IsMotionEnd(screen->layout);
-    Screen *owner = local.owner;
+    int ready = Layout_IsMotionEnd(&screen->layout1D0);
+    OsiokiScreen *owner = local.owner;
     if (ready) {
         int second = owner->property.current.fields.second;
         int first = owner->property.current.fields.first;

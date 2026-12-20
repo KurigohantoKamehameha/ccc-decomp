@@ -1,24 +1,10 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Pack { void *f0; int count; } Pack;
-typedef struct Node {
-    int f0;
-    struct Node *next;
-    unsigned int flags;
-    int refs;
-    void *data;
-    int size;
-    char name[0x40];
-    int *packRefs;
-    Pack pack;
-    int heap;
-    void *(*newFn)(int, int);
-    void (*freeFn)(void *);
-} Node;
+#include "game/obj_file.h"
 extern char D_089BE6B8[];
-int func_088F00D8(Pack *);
+int func_088F00D8(ObjFilePack *);
 void *memset(void *, int, unsigned int);
-Node *func_0890D204(Node *n, int u, void *data, unsigned int flags, int size, int heap, void *(*create)(int, int), void (*release)(void *))
+ObjFileEntry *func_0890D204(ObjFileEntry *n, int u, void *data, unsigned int flags, int size, int heap, void *(*create)(int, int), void (*release)(void *))
 {
     int bytes;
     if (!n) return 0;
@@ -26,10 +12,10 @@ Node *func_0890D204(Node *n, int u, void *data, unsigned int flags, int size, in
         if (n->freeFn) n->freeFn(n->packRefs);
         else Heap_Free(Heap_Get(n->heap), n->packRefs);
     }
-    n->data = data;
+    n->source.data = data;
     n->flags = flags | 1;
     n->refs = 1;
-    n->size = size;
+    n->info.size = size;
     n->heap = heap;
     n->freeFn = release;
     n->pack.f0 = data;

@@ -1,14 +1,15 @@
-typedef struct { char pad[0x48]; int max; char gap4C[0x1E]; short flags; } Param;
-typedef struct { char pad[0x1B8C]; Param *param; } State;
-extern int Chara_GetKind(State *);
+#include "game/actor_params.h"
+#include "game/actor.h"
+
+extern int Chara_GetKind(Actor *);
 extern int func_088071B8(void);
-int func_08827C64(State *s)
+int func_08827C64(Actor *s)
 {
     int result = -1;
-    if (s->param) {
+    if (s->data) {
         switch (Chara_GetKind(s)) {
         case 1: {
-            Param *p = s->param;
+            ActorParams *p = (ActorParams *)s->data;
             result = p->max;
             if (func_088071B8() == 2 && !(p->flags & 1)) {
                 p->flags |= 1;
@@ -17,7 +18,7 @@ int func_08827C64(State *s)
             break;
         }
         case 2:
-            result = s->param->max;
+            result = ((ActorParams *)s->data)->max;
             break;
         }
     }

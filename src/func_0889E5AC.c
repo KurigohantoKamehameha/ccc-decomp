@@ -1,15 +1,13 @@
 #include "game/save.h"
 
-typedef struct {
-    char data[0x60];
-} Layout;
+#include "game/layout.h"
 
 typedef struct {
     char pad00[0x3A0];
     Layout layouts[12];
 } Screen;
 
-extern int D_08B65540[1];
+extern int D_08B65540[];
 
 Layout *func_0889E5AC(Screen *screen, int kind)
 {

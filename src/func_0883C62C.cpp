@@ -1,2 +1,9 @@
-extern "C" int memset(int, int, int);
-extern "C" int func_0883C62C(int p0){ memset(p0, 0, 0x40); int r1 = memset((p0 + 64), 0, 0x40); return r1; }
+#include "game/battle_effect_paths.h"
+
+extern "C" void *memset(void *, int, unsigned);
+
+extern "C" void *func_0883C62C(BattleEffectPath *entry)
+{
+    memset(entry->name, 0, sizeof(entry->name));
+    return memset(entry->path, 0, sizeof(entry->path));
+}

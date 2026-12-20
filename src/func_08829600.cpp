@@ -1,21 +1,9 @@
+#include "game/actor_params.h"
+#include "game/actor.h"
 #include "game/save.h"
 
-struct ActorData {
-    short field0;
-    short baseId;
-    short alternateId;
-};
-
-struct ActorWithCharacter;
-extern "C" int Chara_GetKind(ActorWithCharacter *);
+extern "C" int Chara_GetKind(Actor *);
 extern "C" int func_088071B8();
-
-struct ActorWithCharacter {
-    char pad00[0x14];
-    int characterId;
-    char pad18[0x1B8C - 0x18];
-    ActorData *data;
-};
 
 static inline int IsSavedServantKind(int kind)
 {
@@ -25,20 +13,20 @@ static inline int IsSavedServantKind(int kind)
     return 0;
 }
 
-extern "C" int func_08829600(ActorWithCharacter *actor)
+extern "C" int func_08829600(Actor *actor)
 {
     int id = 1;
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 0:
-            id = actor->data->baseId;
+            id = ((ActorParams *)actor->data)->baseId;
             break;
         case 1: {
-            if (IsSavedServantKind(actor->characterId)) {
+            if (IsSavedServantKind(actor->f14)) {
                 id = g_Save.servant;
                 break;
             }
-            id = actor->data->alternateId;
+            id = ((ActorParams *)actor->data)->alternateId;
             int setting = func_088071B8();
             if (setting > 0 && setting == 2) {
                 id += 3;
@@ -46,7 +34,7 @@ extern "C" int func_08829600(ActorWithCharacter *actor)
             break;
         }
         case 2: {
-            id = actor->data->alternateId;
+            id = ((ActorParams *)actor->data)->alternateId;
             int setting = func_088071B8();
             if (setting > 0 && setting == 2) {
                 id += 3;

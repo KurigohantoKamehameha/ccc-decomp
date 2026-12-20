@@ -1,2 +1,6 @@
-struct S { char pad[0x80]; char v[4]; };
-extern "C" void* func_0883C828(S* s){ return s->v; }
+#include "game/battle_effect_paths.h"
+
+extern "C" BattleEffectPath *func_0883C828(BattleEffectPaths *paths)
+{
+    return &paths->second;
+}

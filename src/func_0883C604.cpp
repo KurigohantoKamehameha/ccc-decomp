@@ -1,2 +1,9 @@
-extern "C" void func_0883C62C(void*, int, int, int);
-extern "C" void* func_0883C604(void* p, int b, int c, int d){ func_0883C62C(p, b, c, d); return p; }
+#include "game/battle_effect_paths.h"
+
+extern "C" void *func_0883C62C(BattleEffectPath *);
+
+extern "C" BattleEffectPath *func_0883C604(BattleEffectPath *entry)
+{
+    func_0883C62C(entry);
+    return entry;
+}

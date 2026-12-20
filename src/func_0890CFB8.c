@@ -1,37 +1,22 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Pack { void *f0; int count; } Pack;
-typedef struct Node {
-    int f0;
-    struct Node *next;
-    unsigned int flags;
-    int refs;
-    void *data;
-    int size;
-    char name[0x40];
-    int *packRefs;
-    Pack pack;
-    int heap;
-    void *(*newFn)(int, int);
-    void (*freeFn)(void *);
-} Node;
-typedef struct List { int f0; Node *first; } List;
-extern List D_08B6C3E0;
+#include "game/obj_file.h"
+extern ObjFileList D_08B6C3E0;
 extern char D_089BE6B8[];
-void func_0890D93C(Node *);
-void func_0890E618(List *, Node *);
-int func_088F00D8(Pack *);
+void func_0890D93C(ObjFileEntry *);
+void func_0890E618(ObjFileList *, ObjFileEntry *);
+int func_088F00D8(ObjFilePack *);
 void *memset(void *, int, unsigned int);
 char *strcpy(char *, const char *);
-Node *func_0890CFB8(const char *name, void *data, unsigned int flags, int size, int heap, void *(*create)(int, int), void (*release)(void *))
+ObjFileEntry *func_0890CFB8(const char *name, void *data, unsigned int flags, int size, int heap, void *(*create)(int, int), void (*release)(void *))
 {
-    Node *r = 0;
-    Node *n;
+    ObjFileEntry *r = 0;
+    ObjFileEntry *n;
     int bytes;
-    if (flags & 4) n = Heap_NewTagged(Heap_Get(3), sizeof(Node), 2, 16, D_089BE6B8, 0x25D);
-    else n = Heap_New(Heap_Get(3), sizeof(Node), 2, 16, D_089BE6B8, 0x25D);
+    if (flags & 4) n = Heap_NewTagged(Heap_Get(3), sizeof(ObjFileEntry), 2, 16, D_089BE6B8, 0x25D);
+    else n = Heap_New(Heap_Get(3), sizeof(ObjFileEntry), 2, 16, D_089BE6B8, 0x25D);
     {
-        Node *t = n;
+        ObjFileEntry *t = n;
         if (t) {
             func_0890D93C(t);
             r = t;
@@ -39,13 +24,13 @@ Node *func_0890CFB8(const char *name, void *data, unsigned int flags, int size, 
     }
     n = r;
     if (!n) return 0;
-    n->data = data;
+    n->source.data = data;
     n->flags = flags | 1;
     n->refs = 1;
-    n->size = size;
+    n->info.size = size;
     n->heap = heap;
     n->freeFn = release;
-    n->pack.f0 = n->data;
+    n->pack.f0 = n->source.data;
     n->pack.count = func_088F00D8(&n->pack);
     bytes = n->pack.count * 4;
     if ((flags & 0x20000) && create && release) n->packRefs = create(bytes, 16);

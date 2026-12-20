@@ -1,14 +1,14 @@
+#include "game/field_directory.h"
 #include "game/funcs.h"
 #include "game/save.h"
-typedef struct Dir { char pad0[0x1804]; char names[64][0x80]; int n; unsigned char f3808; unsigned char f3809; char pad380A[2]; } Dir;
 extern char D_08A1FFF8[1], D_08A2001C[1], D_08A20040[1], D_08A20064[1], D_08A20088[1], D_08A200AC[1];
-void func_0895CAFC(Dir *d);
-int func_0895D8AC(int path, Dir *d);
-void func_0895CB48(Dir *d, int a);
+FieldDirectory *func_0895CAFC(FieldDirectory *d);
+int func_0895D8AC(int path, FieldDirectory *d);
+void func_0895CB48(FieldDirectory *d, int a);
 int sprintf(char *buf, const char *fmt, ...);
-void Field_MakeSubMapPakName(void *o, int path, char *out, int a, int sel)
+void Field_MakeSubMapPakName(FieldMapPack *o, int path, char *out, int a, int sel)
 {
-    Dir d;
+    FieldDirectory d;
     int area;
     int v;
     func_0895CAFC(&d);

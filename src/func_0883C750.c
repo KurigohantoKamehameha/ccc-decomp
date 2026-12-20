@@ -1,12 +1,12 @@
-typedef struct Vec3 { float x, y, z; } Vec3;
-typedef struct Mat { float m[4][4]; } Mat;
+#include "game/battle_effect_paths.h"
 
-extern void func_0883C604(void *);
-extern void __vec_new(void *, int, int, void (*)(void *));
-void *func_0883C750(char *p)
+extern BattleEffectPath *func_0883C604(BattleEffectPath *);
+extern void __vec_new(void *, int, int, BattleEffectPath *(*)(BattleEffectPath *));
+
+BattleEffectPaths *func_0883C750(BattleEffectPaths *paths)
 {
-    func_0883C604(p);
-    func_0883C604(p + 0x80);
-    __vec_new(p + 0x100, 4, 0x80, func_0883C604);
-    return p;
+    func_0883C604(&paths->first);
+    func_0883C604(&paths->second);
+    __vec_new(paths->entries, 4, sizeof(BattleEffectPath), func_0883C604);
+    return paths;
 }

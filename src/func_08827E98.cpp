@@ -1,4 +1,20 @@
-struct P { char pad[8]; short h; char p2[(0x5c - 8) - 4]; int w; };
-struct S { char pad[0x1B8C]; struct P *p; };
-extern "C" int Chara_GetKind(struct S *);
-extern "C" int func_08827E98(struct S *s){ int r = -1; if (s->p) { switch (Chara_GetKind(s)) { case 1: r = s->p->w; break; case 2: r = s->p->h; break; } } return r; }
+#include "game/actor_params.h"
+#include "game/actor.h"
+
+extern "C" int Chara_GetKind(Actor *);
+
+extern "C" int func_08827E98(Actor *actor)
+{
+    int result = -1;
+    if (actor->data) {
+        switch (Chara_GetKind(actor)) {
+        case 1:
+            result = ((ActorParams *)actor->data)->f5C;
+            break;
+        case 2:
+            result = ((ActorParams *)actor->data)->f8;
+            break;
+        }
+    }
+    return result;
+}

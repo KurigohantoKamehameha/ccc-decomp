@@ -71,7 +71,13 @@ typedef struct Actor {
     int f9D4;
     char pad9D8[0xC];
     void * f9E4;
-    char pad9E8[0x28];
+    char pad9E8[0x10];
+    int f9F8;
+    int f9FC;
+    int fA00;
+    char padA04[4];
+    int fA08;
+    int fA0C;
     int fA10;
     int fA14;
     unsigned char fA18;
@@ -87,7 +93,7 @@ typedef struct Actor {
     char pad12F0[0x89C];
     void *data;
     int f1B90;
-    int f1B94;
+    const short *f1B94;
     unsigned char f1B98;
     char pad1B99[0x27];
     int fx;

@@ -1,1 +1,6 @@
-extern "C" void* func_0883C820(void* p){ return p; }
+#include "game/battle_effect_paths.h"
+
+extern "C" BattleEffectPath *func_0883C820(BattleEffectPaths *paths)
+{
+    return &paths->first;
+}

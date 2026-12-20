@@ -13,7 +13,8 @@ typedef struct BattleSide {
     int cmd[6];
     int f18[6];
     unsigned char used[6];
-    char pad36[0x12];
+    char pad36[0xC];
+    unsigned char f42[6];
     int f48;
     char pad4C[0x4];
     int f50;
