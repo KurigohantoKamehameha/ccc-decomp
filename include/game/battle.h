@@ -5,7 +5,10 @@
 
 typedef struct BattleUnit {
     int id;
-    char pad4[0x14];
+    struct BattleUnit *f4;
+    char pad8[4];
+    struct BattleUnit *fC;
+    char pad10[8];
     int kind;
 } BattleUnit;
 

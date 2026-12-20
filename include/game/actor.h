@@ -2,6 +2,7 @@
 #define GAME_ACTOR_H
 
 #include "game/types.h"
+#include "game/actor_motion.h"
 
 typedef struct Actor {
     int f0;
@@ -40,7 +41,9 @@ typedef struct Actor {
     float f418;
     char pad41C[0x1C4];
     int f5E0;
-    char pad5E4[0x2F8];
+    char pad5E4[0x4C];
+    ActorMotion motion;
+    char pad8BC[0x20];
     int f8DC;
     int f8E0;
     int f8E4;
@@ -85,10 +88,18 @@ typedef struct Actor {
     Vec3 target;
     int fA2C;
     Vec3 rot;
-    char padA3C[0x60];
+    char padA3C[0x44];
+    unsigned int fA80;
+    float fA84;
+    float fA88;
+    char padA8C[0x10];
     int fA9C;
     int fAA0;
-    char padAA4[0x848];
+    char padAA4[0x2C];
+    unsigned char fAD0;
+    char padAD1[3];
+    float fAD4;
+    char padAD8[0x814];
     int f12EC;
     char pad12F0[0x89C];
     void *data;

@@ -18,6 +18,11 @@ struct MovingUnit : BattleUnit {
     int frames;
 };
 
+struct PositionedUnit : MovingUnit {
+    char pad140[0x1249 - sizeof(MovingUnit)];
+    unsigned char ready;
+};
+
 extern UnitPosition D_08A2D670[2];
 int func_088673F8(BattleUnit *, unsigned char, int, int);
 }

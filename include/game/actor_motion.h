@@ -1,0 +1,32 @@
+#ifndef GAME_ACTOR_MOTION_H
+#define GAME_ACTOR_MOTION_H
+
+#include "game/types.h"
+
+typedef struct MotionAxis {
+    float f0, current, f8, value;
+    int duration, elapsed;
+    float start, target, base;
+    int mode, f28, f2C;
+} MotionAxis;
+
+typedef struct ActorMotion {
+    void *vtable;
+    int f4, f8;
+    MotionAxis x, y, z;
+    char pad9C[4];
+    Vec4 fA0, fB0, fC0;
+    Mat4 fD0, f110, f150, f190;
+    Vec4 offset, position, rotation, f200, target;
+    int state, f224, mode, f22C;
+    float f230, f234;
+    unsigned int f238;
+    unsigned char f23C, f23D, f23E, f23F, f240, active, f242;
+    char pad243[0xD];
+    float f250, f254, f258, f25C, f260;
+    char f264[0x14];
+    int f278, f27C, f280;
+    int f284[2];
+} ActorMotion;
+
+#endif

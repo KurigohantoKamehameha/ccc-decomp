@@ -1,0 +1,43 @@
+#include "game/funcs.h"
+#include "game/protos.h"
+#include "game/bone_model.h"
+
+extern BoneRotation *func_08809BA8(struct Actor *);
+extern void sceVfpuMatrix4Rot(Mat4 *, Mat4 *, Vec4 *);
+extern void func_08954C50(BoneModel *, Mat4 *);
+
+int func_0883C25C(BoneModel *model)
+{
+    int result = 1;
+    if (!model) return result;
+
+    {
+        BoneTransform transform;
+        Vec4 position;
+        Mat4 original;
+
+        func_0883BB84(&original, model);
+        transform.matrix = original;
+        position = transform.parts.position;
+        Vfpu_Mat4Identity(&transform.matrix);
+
+        struct Actor *actor = model->actor;
+        if (model->f160 != 0x11F4005) {
+            if (model->f160 != 0x11F4004) {
+                BoneRotation rotation;
+                Vec4 angles;
+                BoneRotation *source = func_08809BA8(actor);
+                if (source) rotation = *source;
+                angles.x = rotation.x;
+                angles.y = rotation.y;
+                angles.z = rotation.z;
+                angles.w = 1.0f;
+                sceVfpuMatrix4Rot(&transform.matrix, &transform.matrix, &angles);
+            }
+        }
+
+        transform.parts.position = position;
+        func_08954C50(model, &transform.matrix);
+    }
+    return result;
+}
