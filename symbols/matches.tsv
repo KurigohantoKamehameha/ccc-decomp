@@ -5690,3 +5690,4 @@ src/vfpu/func_08999854.c	08999854	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mab
 src/vfpu/func_089998B8.c	089998B8	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/vfpu/func_08999980.c	08999980	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/vfpu/func_08999998.c	08999998	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
+src/func_088942AC.c	088942AC	SNC 1.2.7503.0	-O2
