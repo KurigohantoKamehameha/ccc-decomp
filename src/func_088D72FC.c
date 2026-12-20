@@ -1,3 +1,4 @@
+#include "game/save.h"
 typedef struct Slot { int kind; int x; } Slot;
 typedef struct M {
     char p0[0x2B90];
@@ -5,8 +6,7 @@ typedef struct M {
     char p2BE0[0x2CF0 - 0x2BE0];
     int count;
 } M;
-typedef struct Save { char p0[0xC]; int fC; char p10[0x28 - 0x10]; int f28; } Save;
-extern Save g_Save;
+
 int Var_Get(int);
 int func_08823EF8(int);
 void func_088147E8(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, unsigned char, int, int, unsigned char);

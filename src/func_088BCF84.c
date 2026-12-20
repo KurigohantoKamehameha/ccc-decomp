@@ -1,6 +1,6 @@
+#include "game/save.h"
 typedef struct { int type, index; char pad[0x48]; int price; } Item;
-typedef struct { char pad[0x70]; int money; } Save;
-extern Save g_Save;
+
 extern int func_088BD034(int, int);
 extern int func_08804978(int, int);
 int func_088BCF84(Item *item, int count, int *remaining)

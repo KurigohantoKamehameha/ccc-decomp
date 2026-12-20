@@ -1,11 +1,11 @@
-typedef struct Save { char pad[0x38]; int chapter; } Save;
-extern Save g_Save;
+#include "game/save.h"
+
 int func_088D794C(int unused, int base, int n)
 {
     int r = -1;
     int k = n;
     if (k >= 6 && k < 9) {
-        int ch = g_Save.chapter;
+        int ch = g_Save.f38;
         if (ch == 0x11) {
             if (n == 6) r = base + 25;
             else if (n == 7) r = base + 30;

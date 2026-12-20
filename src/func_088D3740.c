@@ -1,4 +1,5 @@
-struct Save { char pad0[0x24]; int f24; };
+#include "game/save.h"
+
 struct Item {
     int f00;
     int f04;
@@ -15,7 +16,6 @@ struct Obj {
     int f3E8;
 };
 struct Str3 { int a, b, c; };
-extern struct Save g_Save;
 extern int D_08A295A0[6];
 extern struct Str3 D_089BCF78[6];
 int func_088BD1C8(int, int);

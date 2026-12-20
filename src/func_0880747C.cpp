@@ -1,6 +1,6 @@
+#include "game/save.h"
 struct S1;
 struct S1 { char pad0[0x60]; int f60; };
-extern "C" S1 g_Save;
 extern "C" int func_08805944();
 extern "C" int Var_Set(int, int);
 extern "C" int func_0880737C(int);

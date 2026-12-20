@@ -1,3 +1,4 @@
+#include "game/save.h"
 typedef struct {
     int f00;
     void *f04;
@@ -11,11 +12,7 @@ typedef struct {
     char pad50[0x114];
     char f164[0x10];
 } Obj;
-typedef struct {
-    char pad00[0x24];
-    int f24;
-} Save;
-extern Save g_Save;
+
 extern void *D_08A29A48;
 extern char D_089BBD98[1];
 extern char D_089BBDBC[1];

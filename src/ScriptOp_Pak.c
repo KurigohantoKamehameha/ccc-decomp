@@ -1,6 +1,6 @@
+#include "game/save.h"
 typedef struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x70 - 0xC]; int res; int res2; } Script;
-typedef struct { char p[0x68]; int f68; } Save;
-extern Save g_Save;
+
 extern char D_08A1D950[1];
 extern char D_08A1D95C[1];
 int *Script_ReadOpOperand(Script *s, int *pc, int **a);
@@ -52,7 +52,7 @@ int *ScriptOp_Pak(Script *s)
         break;
     case 10: {
         int n = func_08805944();
-        if (n == -1) sprintf(buf, D_08A1D950, g_Save.f68);
+        if (n == -1) sprintf(buf, D_08A1D950, g_Save.chapter);
         else sprintf(buf, D_08A1D95C, n);
         criFs_BeginGroup(buf, 0);
         pc = s->pc + 1;

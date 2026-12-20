@@ -1,17 +1,10 @@
-typedef struct {
-    char pad00[0x24];
-    int f24;
-    int f28;
-    char pad2C[0xC];
-    int f38;
-    int f3C;
-} Save;
+#include "game/save.h"
+
 typedef struct {
     int f00;
     char pad04[0x1BC];
     void *f1C0;
 } Obj;
-extern Save g_Save;
 extern char D_089BD724[1];
 extern char D_089BD738[1];
 extern char D_089BD74C[1];

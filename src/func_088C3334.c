@@ -1,7 +1,7 @@
-struct Save { char pad0[0x3C]; int f3C; };
+#include "game/save.h"
+
 struct Sub4C { int f00; void *f04; };
 struct Obj8C3 { char pad0[0x4C]; struct Sub4C *f4C; };
-extern struct Save g_Save;
 int Var_Get(int);
 void Mob_SetPartFrame(void *, int, int);
 void func_088E4ED8(void *, int, int, int);

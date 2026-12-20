@@ -1,3 +1,4 @@
+#include "game/save.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -13,7 +14,6 @@ void func_0880B4AC(void *, int, int);
 void func_0880B4F8(void *, int, int, int);
 int Actor_FindByName(int);
 extern M2C_UNK D_089A7B34;
-extern M2C_UNK g_Save;
 
 void func_08807580(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_a1;
@@ -31,9 +31,9 @@ void func_08807580(s32 arg0, s32 arg1, s32 arg2) {
             break;
         }
     }
-    M2C_FIELD(&g_Save, s32 *, 0x10) = arg0;
-    M2C_FIELD(&g_Save, s32 *, 0x14) = arg1;
-    M2C_FIELD(&g_Save, s32 *, 0x18) = arg2;
+    g_Save.f10 = arg0;
+    g_Save.f14 = arg1;
+    g_Save.f18 = arg2;
 }
 
 #ifdef __cplusplus

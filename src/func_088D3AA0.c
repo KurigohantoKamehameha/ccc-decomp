@@ -1,4 +1,5 @@
-struct Save { int f00; int f04; int f08; };
+#include "game/save.h"
+
 struct Item {
     int f00;
     int f04;
@@ -15,7 +16,6 @@ struct Obj {
     int f42C;
 };
 struct Str3 { int a, b, c; };
-extern struct Save g_Save;
 extern int D_08A295A0[2];
 extern struct Str3 D_089BCF78[2];
 int func_088BD3BC(int);
@@ -26,7 +26,7 @@ void func_088D3AA0(struct Obj *o) {
     if (o->f42C > 0) return;
     y = 0.0f;
     n = 0;
-    switch (g_Save.f08) {
+    switch (g_Save.f8) {
     case 0:
         if (func_088BD3BC(0)) {
             o->items[0].f10 = 0x46;

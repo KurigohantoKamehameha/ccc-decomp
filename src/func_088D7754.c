@@ -1,3 +1,4 @@
+#include "game/save.h"
 typedef struct EventName {
     char name[128];
     unsigned char f80;
@@ -7,8 +8,7 @@ typedef struct Mgr {
     EventName a[15];
     EventName b[15];
 } Mgr;
-typedef struct Save { char p0[0x38]; int area; } Save;
-extern Save g_Save;
+
 extern char D_089BD724[];
 extern char D_089BD738[];
 extern char D_089BD74C[];
@@ -35,9 +35,9 @@ int func_088D7754(Mgr *m, int arg)
         Event_ReleasePakById(m, m->b[i].f84);
         v = func_088D794C(m, arg, k);
         if (k < 6 || k >= 9) continue;
-        if (g_Save.area == 0x11) sprintf(buf, D_089BD724, k, arg);
-        else if (g_Save.area == 0x12) sprintf(buf, D_089BD738, k, arg);
-        else if (g_Save.area == 0x13) sprintf(buf, D_089BD74C, k, arg);
+        if (g_Save.f38 == 0x11) sprintf(buf, D_089BD724, k, arg);
+        else if (g_Save.f38 == 0x12) sprintf(buf, D_089BD738, k, arg);
+        else if (g_Save.f38 == 0x13) sprintf(buf, D_089BD74C, k, arg);
         else sprintf(buf, D_089BD760, k, arg);
         if (func_088D7638(m, v)) continue;
         found = 1;

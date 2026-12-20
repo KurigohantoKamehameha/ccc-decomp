@@ -1,3 +1,4 @@
+#include "game/save.h"
 struct EntryC {
     int f0;
     int f4;
@@ -18,12 +19,7 @@ struct Obj {
     struct Item items[6];
     int count;
 };
-struct Save {
-    int f0;
-    int f4;
-    int f8;
-};
-extern struct Save g_Save;
+
 extern const char *D_08A295A0[6];
 extern struct EntryC D_089BCF78[6];
 int func_088BD1C8(int, int);

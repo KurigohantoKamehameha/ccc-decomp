@@ -1,3 +1,4 @@
+#include "game/save.h"
 extern "C" {
 
 typedef struct __attribute__((aligned(16))) {
@@ -24,12 +25,7 @@ typedef struct {
     float f70;
     unsigned char f74;
 } Obj;
-typedef struct {
-    int f00;
-    int f04;
-    int f08;
-} Save;
-extern Save g_Save;
+
 extern Actor *Actor_FindById(int);
 extern void Vfpu_Mat4Identity(Mat4 *);
 extern void sceVfpuOrthoMatrix(Mat4 *, float, float, float, float, float, float);
@@ -42,7 +38,7 @@ void func_088CD4E8(Obj *s) {
     if (!s->f74) {
         return;
     }
-    int id = g_Save.f08;
+    int id = g_Save.f8;
     if (id == -1) {
         return;
     }

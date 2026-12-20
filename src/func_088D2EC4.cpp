@@ -1,3 +1,4 @@
+#include "game/save.h"
 typedef struct {
     char pad00[0x1B0];
     unsigned int f1B0;
@@ -6,14 +7,8 @@ typedef struct {
     char pad4F4[0xC0];
     int f5B4;
 } Menu;
-typedef struct {
-    char pad00[8];
-    int f08;
-    char pad0C[0x18];
-    int f24;
-} Save;
+
 extern "C" {
-extern Save g_Save;
 int func_088CDF44(Menu *);
 int func_088CDF7C(Menu *);
 int func_088CDFB4(Menu *);
@@ -23,7 +18,7 @@ int func_088BD3BC(int);
 }
 static inline int GetCase2(void) {
     int r = 0;
-    switch (g_Save.f08) {
+    switch (g_Save.f8) {
     case 0:
         r = func_088BD28C(0);
         if (func_088BD49C(0) | func_088BD3BC(0)) {
@@ -87,7 +82,7 @@ extern "C" int func_088D2EC4(Menu *a0) {
         break;
     case 4:
         r = 0;
-        switch (g_Save.f08) {
+        switch (g_Save.f8) {
         case 0:
             if (func_088BD49C(0)) {
                 r++;

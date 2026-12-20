@@ -1,8 +1,8 @@
+#include "game/save.h"
 typedef struct { short id; char pad[0x16]; } First;
 typedef struct { short id; char pad[0x6A]; } Servant;
 typedef struct { short id; char pad[0x56]; } Other;
-typedef struct { char pad[0xCC6]; short option; } Save;
-extern Save g_Save;
+
 extern int CharaId_Kind(int);
 extern int func_08823C58(First *, int);
 extern void func_08826A40(Servant *);
@@ -21,7 +21,7 @@ int func_08823E1C(int id)
         break;
     case 1:
         func_08826A40(&servant);
-        if (ServantParam_Copy(&servant, id, g_Save.option))
+        if (ServantParam_Copy(&servant, id, g_Save.servant))
             result = servant.id;
         break;
     case 2:
