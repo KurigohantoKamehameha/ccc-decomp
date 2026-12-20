@@ -12,7 +12,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_08894F84(void *);
+M2C_UNK OptionMenu_SetStageParts(void *);
 s32 func_0890B2F0();
 M2C_UNK func_0890B758(s32);
 M2C_UNK func_089A264C(void *, M2C_UNK *, M2C_UNK);
@@ -35,7 +35,7 @@ void OptionMenu_UpdateOpen(void *arg0) {
         }
         break;
     }
-    func_08894F84(arg0);
+    OptionMenu_SetStageParts(arg0);
 }
 
 #ifdef __cplusplus

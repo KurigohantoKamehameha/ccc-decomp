@@ -34,7 +34,7 @@ extern int func_0887D59C(Screen *, int);
 extern void func_0887CE44(Screen *, int);
 extern void func_0887CF58(Screen *);
 extern void func_0887D188(Screen *);
-extern void func_0887D210(Screen *);
+extern void InfoMatrixEx_UpdateIcons(Screen *);
 extern int func_088BACA4(int *, int, int, int);
 
 void func_08883864(Screen *screen)
@@ -85,7 +85,7 @@ void func_08883864(Screen *screen)
         func_08885138(screen, 3);
         func_089A0FEC(&screen->state, 4);
         func_0887D188(screen);
-        func_0887D210(screen);
+        InfoMatrixEx_UpdateIcons(screen);
         break;
     case 4:
         if (func_088854A8(screen, 3)) {

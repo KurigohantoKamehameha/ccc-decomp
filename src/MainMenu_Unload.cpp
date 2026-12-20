@@ -11,14 +11,14 @@ extern "C" {
 #endif
 M2C_UNK func_08872BF0();
 M2C_UNK MainMenu_Release(M2C_UNK *);
-M2C_UNK func_0888CF28();
+M2C_UNK MainMenuPacks_Delete();
 M2C_UNK func_088A2A14();
 extern M2C_UNK D_08B65000;
 
 void MainMenu_Unload(void) {
     func_088A2A14();
     func_08872BF0();
-    func_0888CF28();
+    MainMenuPacks_Delete();
     MainMenu_Release(&D_08B65000);
     ResTable_Remove(0x40B);
     ResTable_Remove(0x40A);

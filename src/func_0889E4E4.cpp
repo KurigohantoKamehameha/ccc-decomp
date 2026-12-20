@@ -10,11 +10,11 @@ typedef struct {
     int list[27];
     int count;
 } State;
-extern Item *func_0889E5AC(State *, int);
+extern Item *Sg_GetEntryLayout(State *, int);
 extern int func_088A46A4(int);
 Item *func_0889E4E4(State *state, int id)
 {
-    Item *item = func_0889E5AC(state, id);
+    Item *item = Sg_GetEntryLayout(state, id);
     if (!item) {
         return 0;
     }

@@ -7,7 +7,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_0883C62C(s32, s32);
+M2C_UNK BattleEffectPath_Clear(s32, s32);
 M2C_UNK memcpy(s32, s32, u32);
 u32 strlen(s32);
 
@@ -23,7 +23,7 @@ s32 func_0883C668(s32 arg0, s32 arg1, s32 arg2) {
         temp_a1 = temp_s4 < 0x40U;
         temp_a0 = temp_s3 + temp_s4;
         if ((temp_a1 != 0) && (temp_a0 < 0x40U)) {
-            func_0883C62C(arg0, temp_a1);
+            BattleEffectPath_Clear(arg0, temp_a1);
             memcpy(arg0, arg1, temp_s4);
             memcpy(arg0 + 0x40, arg1, temp_s4);
             memcpy(arg0 + temp_s4 + 0x40, arg2, temp_s3);

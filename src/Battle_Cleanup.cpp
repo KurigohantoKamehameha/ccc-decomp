@@ -6,7 +6,7 @@ extern void *D_08A286B8;
 extern void *D_08A27468;
 extern int g_Sound;
 void func_08858F5C(void *, int);
-void func_08856A0C(int, int);
+void BattleMenu_Dtor(int, int);
 void func_08912B70(int, int, int);
 void func_08840294(BattleUnit *, int);
 void func_0893A76C(int, int);
@@ -26,7 +26,7 @@ void Battle_Cleanup(Battle *battle)
         D_08A286B8 = 0;
     }
     if (battle->f3E0) {
-        func_08856A0C(battle->f3E0, 3);
+        BattleMenu_Dtor(battle->f3E0, 3);
         battle->f3E0 = 0;
     }
     if (battle->f31C != -1) func_08912B70(g_Sound, 0, 0);

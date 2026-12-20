@@ -1,7 +1,7 @@
 typedef struct Rules Rules;
 
 extern Rules *func_0887C2E0(int id);
-extern int func_0888619C(int id);
+extern int InfoMatPop_GetIndex(int id);
 extern int func_0887BDEC(Rules *rules, int kind, int key);
 
 int func_0887C304(int id)
@@ -15,7 +15,7 @@ int func_0887C304(int id)
     }
 
     Rules *volatile saved = rules;
-    int key = func_0888619C(id);
+    int key = InfoMatPop_GetIndex(id);
     int priority = func_0887BDEC(saved, 4, key);
     Rules *next = saved;
     if (priority) {

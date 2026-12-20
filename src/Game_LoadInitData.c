@@ -11,7 +11,7 @@ extern const char D_089A7AD8[1];
 extern void *D_08B64370;
 extern void Save_Reset(void), func_08806F50(void), func_08807D94(void);
 extern void func_0893A310(void (*)(void));
-extern void ParamTables_Load(void), MainMenu_LoadAssets(void), func_08894244(void), func_08873B6C(void), func_088E161C(void);
+extern void ParamTables_Load(void), MainMenu_LoadAssets(void), func_08894244(void), Dialog_LoadAssets(void), func_088E161C(void);
 void Game_LoadInitData(void)
 {
     Init *init;
@@ -36,6 +36,6 @@ void Game_LoadInitData(void)
     ParamTables_Load();
     MainMenu_LoadAssets();
     func_08894244();
-    func_08873B6C();
+    Dialog_LoadAssets();
     func_088E161C();
 }

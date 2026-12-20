@@ -15,7 +15,7 @@ typedef struct {
 
 extern int func_08814E10(int);
 extern void CharaPack_Request(CharacterRequest *);
-extern int func_08813C50(CharacterRequest *);
+extern int CharaPack_IsRequestComplete(CharacterRequest *);
 extern void func_088144B8(CharacterRequest *);
 
 void func_08815220(CharacterRequest *request, int arg74, int arg78, int character,
@@ -67,7 +67,7 @@ void func_08815220(CharacterRequest *request, int arg74, int arg78, int characte
     if (!request->immediate) {
         if (!func_08814E10(request->character) && !request->skipPack) {
             CharaPack_Request(request);
-            if (func_08813C50(request)) func_088144B8(request);
+            if (CharaPack_IsRequestComplete(request)) func_088144B8(request);
             else request->state = 2;
         } else {
             if (Event_Get()) func_088144B8(request);

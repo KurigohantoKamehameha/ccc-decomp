@@ -26,8 +26,8 @@ extern void FileBuf_Ctor(void *);
 extern void func_0890F160(void *, int);
 extern void func_089A1278(void *, const char *, int);
 
-extern int func_0888619C(int);
-extern int func_088866F4(int, int *, int *);
+extern int InfoMatPop_GetIndex(int);
+extern int InfoMatPop_GetFlagTables(int, int *, int *);
 
 Menu *InfoMatPop_Ctor(Menu *menu, int kind, int selection, int arg)
 {
@@ -47,7 +47,7 @@ Menu *InfoMatPop_Ctor(Menu *menu, int kind, int selection, int arg)
 
     int flags[6] = {-1};
     int values[6] = {-1};
-    if (func_088866F4(func_0888619C(kind), flags, values)) {
+    if (InfoMatPop_GetFlagTables(InfoMatPop_GetIndex(kind), flags, values)) {
         int i;
         for (i = 0; i <= selection && i < 5; ++i) {
             if (flags[i] != -1)

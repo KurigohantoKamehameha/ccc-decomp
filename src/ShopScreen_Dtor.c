@@ -37,7 +37,7 @@ typedef struct {
 extern char D_08A2CAE8[1];
 extern ScreenResources D_08B65598;
 extern int g_Sound;
-extern void func_0888CE4C(void *);
+extern void MenuIndicator_Release(void *);
 extern void func_0889CBF8(void *);
 extern void FileRef_Free(ScreenResources *);
 extern void ResTable_Remove(int);
@@ -47,7 +47,7 @@ extern void FileBuf_Dtor(void *, int);
 extern void func_089A3A90(void *, int);
 extern void Surface_Dtor(void *, int);
 extern void func_088BB8EC(void *, int);
-extern void func_08873DCC(void *, int);
+extern void PopupDialog_Dtor(void *, int);
 extern void func_088BA88C(void *, int);
 extern void Layout_Dtor(void *, int);
 
@@ -55,7 +55,7 @@ void ShopScreen_Dtor(PanelScreen *screen, int flags)
 {
     if (!screen) return;
     screen->vtable = D_08A2CAE8;
-    func_0888CE4C(screen->control);
+    MenuIndicator_Release(screen->control);
     func_0889CBF8(screen->memberD30);
     Layout_Release(&screen->foreground);
     Layout_Release(&screen->background);
@@ -86,7 +86,7 @@ void ShopScreen_Dtor(PanelScreen *screen, int flags)
     Layout_Delete(&screen->background, 2);
     func_088BB8EC(screen->member21C, 2);
     func_088BB8EC(screen->member210, 2);
-    func_08873DCC(screen->memberE0, 2);
+    PopupDialog_Dtor(screen->memberE0, 2);
     func_088BA88C(screen->memberB0, 2);
     Layout_Dtor(screen->control, 2);
     List_Release(screen, 0);

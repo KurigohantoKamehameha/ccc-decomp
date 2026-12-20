@@ -4,7 +4,7 @@
 extern "C" char D_08A20338[];
 struct T;
 extern "C" void func_0893AE60(T *, int, int, int);
-extern "C" void func_0893B054(T *, char *);
+extern "C" void ScriptTask_LoadFile(T *, char *);
 struct T {
     char pad[0x140];
     T(int a, int b, int c) { func_0893AE60(this, a, b, c); }
@@ -16,5 +16,5 @@ extern "C" void FieldScene_Open(O *o)
     g_GameState.f18 = g_GameState.f8 != -1 ? g_GameState.f8 : 0x47;
     T *t = new T(0x20, 1, 1);
     o->f78 = t;
-    if (t) func_0893B054(t, D_08A20338);
+    if (t) ScriptTask_LoadFile(t, D_08A20338);
 }

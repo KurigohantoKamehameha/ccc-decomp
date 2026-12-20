@@ -1,0 +1,52 @@
+#include "game/funcs.h"
+#include "game/protos.h"
+typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
+typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
+typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
+typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
+typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
+extern int D_08A2CB48;
+int func_08878D38();
+int __vec_delete();
+int func_089A3F9C();
+
+void StatusMenu_Dtor(int param_1,uint param_2)
+
+{
+  if (param_1 != 0) {
+    *(undefined **)(param_1 + 0x44) = &D_08A2CB48;
+    func_089A3F9C(param_1 + 0xf8c,2);
+    FileBuf_Dtor(param_1 + 0xf80,2);
+    Layout_Dtor(param_1 + 0xf20,2);
+    if (param_1 + 0xb10 != 0) {
+      Surface_Dtor(param_1 + 0xed0,2);
+      Surface_Dtor(param_1 + 0xe80,2);
+      Surface_Dtor(param_1 + 0xe30,2);
+      __vec_delete(param_1 + 0xb10,10,0x50,Surface_Dtor,0,0);
+    }
+    if (param_1 + 0x360 != 0) {
+      func_08878D38(param_1 + 0xad0,2);
+      func_08878D38(param_1 + 0xa90,2);
+      Surface_Dtor(param_1 + 0xa40,2);
+      __vec_delete(param_1 + 0x9a0,2,0x50,Surface_Dtor,0,0);
+      __vec_delete(param_1 + 0x810,5,0x50,Surface_Dtor,0,0);
+      __vec_delete(param_1 + 0x680,5,0x50,Surface_Dtor,0,0);
+      __vec_delete(param_1 + 0x4f0,5,0x50,Surface_Dtor,0,0);
+      __vec_delete(param_1 + 0x360,5,0x50,Surface_Dtor,0,0);
+    }
+    if (param_1 + 0xb0 != 0) {
+      func_08878D38(param_1 + 800,2);
+      func_08878D38(param_1 + 0x2e0,2);
+      __vec_delete(param_1 + 0x240,2,0x50,Surface_Dtor,0,0);
+      __vec_delete(param_1 + 0x1a0,2,0x50,Surface_Dtor,0,0);
+      Surface_Dtor(param_1 + 0x150,2);
+      __vec_delete(param_1 + 0xb0,2,0x50,Surface_Dtor,0,0);
+    }
+    Layout_Delete(param_1 + 0x50,2);
+    List_Release(param_1,0);
+    if ((param_2 & 1) != 0) {
+      Mem_Free(param_1);
+    }
+  }
+  return;
+}

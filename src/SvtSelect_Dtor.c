@@ -1,0 +1,9 @@
+#include "game/funcs.h"
+#include "game/protos.h"
+#include "game/save.h"
+
+extern int D_08A2CAB8;
+extern void PopupDialog_Dtor(void *, int);
+extern void func_089A3794(void *, int);
+typedef struct S { char p0[0x44]; void *vt; char p48[0x50 - 0x48]; char m50[0xB0 - 0x50]; char mB0[0xCC - 0xB0]; char mCC[0xE0 - 0xCC]; char mE0[4]; } S;
+void SvtSelect_Dtor(S *s, unsigned int flags){ if (s) { s->vt = &D_08A2CAB8; g_GameState.flags &= ~0x100000; PopupDialog_Dtor(s->mE0, 2); FileBuf_Dtor(s->mCC, 2); func_089A3794(s->mB0, 2); Layout_Delete(s->m50, 2); List_Release(s, 0); if (flags & 1) Mem_Free(s); } }

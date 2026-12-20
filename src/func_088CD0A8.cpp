@@ -26,9 +26,9 @@ extern void *g_Sound;
 extern Pad g_Pad;
 extern void Sound_PlaySeIndex(void *, int, int, int, int, int);
 extern int func_0890E9E8(Pad *, int);
-extern void func_088CCF70(Menu *);
+extern void Choice_PositionCursor(Menu *);
 extern void func_0890F1EC(Menu *, int);
-extern void func_0888CE4C(void *);
+extern void MenuIndicator_Release(void *);
 }
 static inline bool Pad_Check(Pad *p) {
     return p->f54 == 0;
@@ -80,7 +80,7 @@ extern "C" void func_088CD0A8(Menu *a0) {
             moved = 1;
         }
         if (moved) {
-            func_088CCF70(a0);
+            Choice_PositionCursor(a0);
             PlaySeB(2, true);
         }
         break;
@@ -89,7 +89,7 @@ extern "C" void func_088CD0A8(Menu *a0) {
         if (a0->f48->f00 & 2) {
             a0->fB4 |= 1;
             func_0890F1EC(a0, 0);
-            func_0888CE4C(&a0->f50);
+            MenuIndicator_Release(&a0->f50);
         }
         break;
     }

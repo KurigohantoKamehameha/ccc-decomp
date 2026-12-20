@@ -58,12 +58,12 @@ void func_08968314(int a);
 void *func_089566C4(int a, int b);
 void func_0895B1CC(void *a);
 void func_0896B418(int a);
-void func_08961538(void);
-void func_089614A0(void);
+void Field_ReleaseMapResources(void);
+void Field_ReleaseSubMapPak(void);
 int func_08961608(void);
-void func_0896144C(int a, int b, int c);
-int func_089614D0(void);
-void func_08961500(int a);
+void Field_RequestSubMapPak(int a, int b, int c);
+int Field_IsSubMapPakReady(void);
+void Field_LoadMapTextures(int a);
 void func_08968954(void);
 int func_089689B4(void);
 int func_089689F4(void);
@@ -409,14 +409,14 @@ int *ScriptOp_Field(Script *s)
         break;
     }
     case 51:
-        func_08961538();
-        func_089614A0();
-        func_0896144C(func_08961608(), -1, -1);
+        Field_ReleaseMapResources();
+        Field_ReleaseSubMapPak();
+        Field_RequestSubMapPak(func_08961608(), -1, -1);
         s->pc += 1;
         break;
     case 52:
-        if (!func_089614D0()) return 0;
-        func_08961500(func_08961608());
+        if (!Field_IsSubMapPakReady()) return 0;
+        Field_LoadMapTextures(func_08961608());
         s->pc += 1;
         break;
     case 53:

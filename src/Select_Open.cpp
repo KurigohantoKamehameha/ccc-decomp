@@ -9,7 +9,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK Select_Ctor(s32);
-M2C_UNK func_088CBAF4(s32);
+M2C_UNK Select_CreateMob(s32);
 extern s32 D_08A29524;
 
 void Select_Open(void) {
@@ -23,7 +23,7 @@ void Select_Open(void) {
         var_s1 = temp_v0;
     }
     D_08A29524 = var_s1;
-    func_088CBAF4(var_s1);
+    Select_CreateMob(var_s1);
 }
 
 #ifdef __cplusplus

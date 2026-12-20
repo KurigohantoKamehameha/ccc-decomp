@@ -9,14 +9,14 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK FileRef_Free(M2C_UNK *);
-M2C_UNK func_0888CE4C(s32);
+M2C_UNK MenuIndicator_Release(s32);
 M2C_UNK ResTable_Remove(M2C_UNK);
 M2C_UNK func_089A264C(s32, M2C_UNK *, M2C_UNK);
 extern M2C_UNK D_089B8658;
 extern M2C_UNK D_08B654F8;
 
 void OptionMenu_Unload(s32 arg0) {
-    func_0888CE4C(arg0 + 0x7F0);
+    MenuIndicator_Release(arg0 + 0x7F0);
     Layout_Release((void *)(arg0 + 0xB0));
     Layout_Release((void *)(arg0 + 0x50));
     FileRef_Free(&D_08B654F8);

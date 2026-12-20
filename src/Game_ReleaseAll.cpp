@@ -9,7 +9,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK func_08833198();
-M2C_UNK func_08873BF0();
+M2C_UNK Dialog_Unload();
 M2C_UNK MainMenu_Unload();
 M2C_UNK func_088942AC();
 M2C_UNK func_088E1624();
@@ -19,7 +19,7 @@ extern s32 D_08B64370;
 
 void Game_ReleaseAll(void) {
     func_088E1624();
-    func_08873BF0();
+    Dialog_Unload();
     func_088942AC();
     MainMenu_Unload();
     File_Free(D_08B64370);

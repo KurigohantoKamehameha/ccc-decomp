@@ -6,7 +6,7 @@ extern char D_08B65530[1];
 extern const char D_089B8ED0[1];
 extern void func_089686DC(void *);
 extern void func_089A2E18(void *, Request *);
-extern void func_0888CE4C(void *);
+extern void MenuIndicator_Release(void *);
 extern void func_089A2DD0(void *, const char *, void *);
 void SaveMenu_Unload(State *s)
 {
@@ -23,7 +23,7 @@ void SaveMenu_Unload(State *s)
     request.d = 0;
     job = s->job;
     func_089A2E18(job, &request);
-    func_0888CE4C(s->extra);
+    MenuIndicator_Release(s->extra);
     Layout_Release(s->layout);
     FileRef_Free(D_08B65530);
     TexBank_Free(0x133);

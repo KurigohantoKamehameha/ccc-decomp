@@ -14,7 +14,7 @@ struct State {
     unsigned char flag;
 };
 extern "C" void func_08844358(State *), func_088443F0(State *), Actor_SetPosVec(Actor *, Vec *),
-    func_088095D8(Actor *, Vec *), func_08810A0C(void *);
+    Actor_SetRotationVec(Actor *, Vec *), func_08810A0C(void *);
 extern "C" void func_088441B0(State *s)
 {
     Vec *a = &s->a, *b = &s->b;
@@ -25,7 +25,7 @@ extern "C" void func_088441B0(State *s)
     func_08844358(s);
     func_088443F0(s);
     Actor_SetPosVec(s->actor, a);
-    func_088095D8(s->actor, b);
+    Actor_SetRotationVec(s->actor, b);
     if (s->flag) {
         s->flag = 0;
         if (s->actor)

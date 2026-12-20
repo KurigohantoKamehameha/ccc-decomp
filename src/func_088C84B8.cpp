@@ -21,7 +21,7 @@ extern void Mob_Play(Mob *, int, int, int);
 extern void Sound_PlaySeIndex(void *, int, int, int, int, int);
 extern int func_088E5E20(Mob *);
 extern int func_088C829C(Beginning *, int);
-extern void func_088C831C(Beginning *, int);
+extern void Hud_SetRemainingDigits(Beginning *, int);
 extern void func_088E6D64(Mob *);
 extern void func_088E48E4(void *, int, int, int);
 }
@@ -73,7 +73,7 @@ extern "C" void func_088C84B8(Beginning *a0) {
                 int s2 = a0->f48->f20 / 256;
                 int s3 = func_088C829C(a0, func_08805944() - 1);
                 int d = func_088C829C(a0, func_08805944()) - s3;
-                func_088C831C(a0, (int)((float)s3 + ((float)d / (float)s1) * (float)s2));
+                Hud_SetRemainingDigits(a0, (int)((float)s3 + ((float)d / (float)s1) * (float)s2));
             }
             if (a0->f48->f00 & 2) {
                 Mob_Play(a0->f48, -1, 8, 0);

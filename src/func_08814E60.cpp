@@ -24,7 +24,7 @@ struct E
   char p4[0xC0 - 0xAD];
 };
 extern struct E *D_08B64450;
-extern void func_088142A8(struct E *, void *);
+extern void CharaPackEntry_SetAlias(struct E *, void *);
 extern void func_08814E60(int id, void *a)
 {
   for (int i = 0; i < 50; i++)
@@ -32,7 +32,7 @@ extern void func_08814E60(int id, void *a)
     struct E *e = &D_08B64450[i];
     if (e->used && (e->id == id))
     {
-      func_088142A8(e, a);
+      CharaPackEntry_SetAlias(e, a);
  do { } while (0);
       return;
     }

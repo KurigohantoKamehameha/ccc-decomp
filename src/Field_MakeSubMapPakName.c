@@ -2,16 +2,16 @@
 #include "game/funcs.h"
 #include "game/save.h"
 extern char D_08A1FFF8[1], D_08A2001C[1], D_08A20040[1], D_08A20064[1], D_08A20088[1], D_08A200AC[1];
-FieldDirectory *func_0895CAFC(FieldDirectory *d);
+FieldDirectory *FieldDirectory_Ctor(FieldDirectory *d);
 int func_0895D8AC(int path, FieldDirectory *d);
-void func_0895CB48(FieldDirectory *d, int a);
+void FieldDirectory_Dtor(FieldDirectory *d, int a);
 int sprintf(char *buf, const char *fmt, ...);
 void Field_MakeSubMapPakName(FieldMapPack *o, int path, char *out, int a, int sel)
 {
     FieldDirectory d;
     int area;
     int v;
-    func_0895CAFC(&d);
+    FieldDirectory_Ctor(&d);
     func_0895D8AC(path, &d);
     area = g_Save.f38;
     v = sel;
@@ -31,5 +31,5 @@ void Field_MakeSubMapPakName(FieldMapPack *o, int path, char *out, int a, int se
     } else {
         sprintf(out, D_08A200AC, path);
     }
-    func_0895CB48(&d, 2);
+    FieldDirectory_Dtor(&d, 2);
 }

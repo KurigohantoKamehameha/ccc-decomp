@@ -1,0 +1,58 @@
+#include "game/funcs.h"
+typedef unsigned char undefined;
+typedef unsigned char undefined1;
+typedef unsigned int undefined4;
+extern int D_089B9208;
+extern int D_08A29A48;
+extern int D_08A2CA18;
+int Layout_Ctor();
+int func_08893FE4();
+int func_0889C9AC();
+int func_0889D268();
+int func_0889D308();
+int func_0889D3B8();
+int SgAsset_Init();
+int func_088A3D70();
+int Layout_Init();
+int func_088BA844();
+int func_088D9D40();
+int func_0890F160();
+int __vec_new();
+int func_089A2F0C();
+int func_089A3080();
+int func_089A3224();
+int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
+{
+  List_Init(param_1, 0);
+  *((undefined **) (param_1 + 0x44)) = &D_08A2CA18;
+  Layout_Init(param_1 + 0x50);
+  Layout_Init(param_1 + 0xb0);
+  Layout_Init(param_1 + 0x110);
+  Layout_Init(param_1 + 0x170);
+  Layout_Init(param_1 + 0x1d0);
+  func_089A2F0C(param_1 + 0x230);
+  Layout_Ctor(param_1 + 0x260);
+  SgAsset_Init(param_1 + 0x2c0);
+  func_088BA844(param_1 + 0x2e0, 0xb4000000, 3, 1, 0);
+  func_0889C9AC(param_1 + 0x310);
+  __vec_new(param_1 + 0x3a0, 0xc, 0x60, func_0889D268);
+  func_0889D308(param_1 + 0x820);
+  __vec_new(param_1 + 0xda0, 5, 0x800, func_0889D3B8);
+  func_088A3D70(param_1 + 0x35a0);
+  func_089A3224(param_1 + 0x36a0);
+  func_089A3224(param_1 + 14000);
+  D_08A29A48 = D_08A29A48;
+  func_089A3224(param_1 + 0x36c0);
+  func_089A3224(param_1 + 0x36d0);
+  *((undefined4 *) (param_1 + 0x36e0)) = 0;
+  *((undefined4 *) (param_1 + 0x36e4)) = param_2;
+  *((undefined4 *) (param_1 + 0x36e8)) = param_3;
+  *((undefined4 *) (param_1 + 0x36ec)) = 0xffffffff;
+  *((undefined1 *) (param_1 + 0x36f0)) = 1;
+  func_088D9D40();
+  List_PushBack(D_08A29A48, param_1);
+  func_0890F160(param_1, 7);
+  func_089A3080(param_1 + 0x230, &D_089B9208, 0);
+  func_08893FE4(0);
+  return param_1;
+}

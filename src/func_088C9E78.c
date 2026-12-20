@@ -4,7 +4,7 @@ extern void func_089A44AC(void *, O *);
 extern void func_088BA8B8(void *);
 extern void func_08874300(void *);
 extern void Layout_Update(void *);
-extern void func_0888CE88(void *);
+extern void MenuIndicator_Update(void *);
 extern void func_088C9E4C(void);
 void func_088C9E78(O *o)
 {
@@ -14,7 +14,7 @@ void func_088C9E78(O *o)
     func_08874300((char *)o + 0x190);
     Layout_Update((char *)o + 0x50);
     Layout_Update((char *)o + 0xB0);
-    func_0888CE88((char *)o + 0x130);
+    MenuIndicator_Update((char *)o + 0x130);
     s = &o->s;
     if (s->on == 1) func_088C9E4C();
 }

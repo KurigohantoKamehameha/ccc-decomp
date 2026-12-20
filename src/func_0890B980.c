@@ -11,7 +11,7 @@ struct Inst {
 };
 struct Inst *func_0890B188(void);
 int func_0890B7DC(void);
-int func_0890B82C(void);
+int Install_OpenDiscDns(void);
 int Install_OpenSavedDns(void);
 void func_08970EB4(void *, int);
 void func_08970BF0(void *);
@@ -26,7 +26,7 @@ void func_0890B980(void) {
     case 1:
         if (func_0890B7DC() == 0) {
             int r;
-            if (s->f18 != 2) r = func_0890B82C();
+            if (s->f18 != 2) r = Install_OpenDiscDns();
             else r = Install_OpenSavedDns();
             if (r == 0) {
                 s->f28 = 0;

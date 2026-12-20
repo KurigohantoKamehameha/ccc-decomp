@@ -3,7 +3,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
-undefined4 func_0887DF80(undefined4 *param_1,int param_2,int param_3);
+undefined4 InfoMatrixEx_HasAvailableGroup(undefined4 *param_1,int param_2,int param_3);
 
 undefined4 func_0887E1DC(undefined4 param_1,undefined4 param_2)
 
@@ -13,7 +13,7 @@ undefined4 func_0887E1DC(undefined4 param_1,undefined4 param_2)
 
   iVar2 = 0;
   do {
-    iVar1 = func_0887DF80(param_1,iVar2,param_2);
+    iVar1 = InfoMatrixEx_HasAvailableGroup(param_1,iVar2,param_2);
     iVar2 = iVar2 + 1;
     if (iVar1 != 0) {
       return 1;

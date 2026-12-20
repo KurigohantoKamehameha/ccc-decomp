@@ -1,7 +1,7 @@
 typedef struct Script Script;
 struct Script { char p0[8]; int *pc; char pC[0x70 - 0xC]; int res; int res2; };
 typedef struct Task { char p[0x140]; } Task;
-void func_0893AE10(Task *t);
+void ScriptTask_Init(Task *t);
 typedef struct GameState GameState;
 struct GameState { int f0; unsigned int f4; };
 typedef struct Cam Cam;
@@ -14,7 +14,7 @@ int *Script_ReadOpOperand(Script *s, int *pc, int **a);
 int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 unsigned int strlen(const char *);
 int sprintf(char *, const char *, ...);
-int func_0893B054(Task *, char *);
+int ScriptTask_LoadFile(Task *, char *);
 int Flag_Get();
 int Flag_Set();
 int Flag_SetFloorObject();
@@ -68,7 +68,7 @@ int func_08807430();
 int func_0880747C();
 int func_08807AD8();
 int func_0881F828();
-int func_0887B8D0();
+int IfModel_ReleaseAllPacks();
 int func_088DB9D0();
 int func_0890D438();
 int *ScriptOp_Save(Script *s)
@@ -90,7 +90,7 @@ int *ScriptOp_Save(Script *s)
                 func_08805710(0);
                 D_08A27468->f3B8 = 0x1E;
                 D_08A27468->f48 |= 0x40;
-                func_0887B8D0();
+                IfModel_ReleaseAllPacks();
             }
         }
         s->pc += 1;
@@ -114,12 +114,12 @@ int *ScriptOp_Save(Script *s)
             m = (Task *)Mem_New(0x140);
             gs = &g_GameState;
             if (m) {
-                func_0893AE10(m);
+                ScriptTask_Init(m);
                 t = m;
             }
             gs->f4 &= 0x800;
             sprintf(buf, D_08A1DDA8);
-            r = func_0893B054(t, buf);
+            r = ScriptTask_LoadFile(t, buf);
             s->res = r;
             s->res2 = r;
         }

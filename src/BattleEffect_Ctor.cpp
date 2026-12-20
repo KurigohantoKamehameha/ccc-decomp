@@ -28,7 +28,7 @@ struct Owner {
     unsigned char active, ready;
 };
 
-extern "C" void func_0883C750(void *);
+extern "C" void BattleEffectPaths_Ctor(void *);
 
 extern "C" Owner *BattleEffect_Ctor(Owner *owner, Config *config)
 {
@@ -44,7 +44,7 @@ extern "C" Owner *BattleEffect_Ctor(Owner *owner, Config *config)
     owner->config.flags = config->flags;
     owner->config.position = config->position;
     for (int i = 0; i < 4; ++i) owner->config.slots[i] = config->slots[i];
-    func_0883C750(owner->state);
+    BattleEffectPaths_Ctor(owner->state);
     owner->current = -1;
     owner->count = 0;
     owner->step = 0;

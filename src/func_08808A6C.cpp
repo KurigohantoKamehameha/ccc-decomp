@@ -20,7 +20,7 @@ struct Actor {
 extern "C" void func_0880B4AC(Actor *, int, int);
 extern "C" void func_0880B4F8(Actor *, int, int, int);
 extern "C" void func_0880B550(Actor *, int, int);
-extern "C" void func_0880B55C(Actor *, int, int);
+extern "C" void Actor_SetAccessoryFlags(Actor *, int, int);
 extern "C" void func_08813454(int, Actor *);
 extern "C" void func_08813640(int, Actor *);
 extern "C" void Chara_SetDeathTextures(int, int);
@@ -33,7 +33,7 @@ extern "C" void func_08808A6C(Actor *actor, int mode, int a, int b, int extra,
         actor->pack = new Pack;
         func_0880B4AC(actor, a, b);
         func_0880B550(actor, first, second);
-        func_0880B55C(actor, x, y);
+        Actor_SetAccessoryFlags(actor, x, y);
         func_08813454(first, actor);
         func_08813640(second, actor);
         break;
@@ -41,7 +41,7 @@ extern "C" void func_08808A6C(Actor *actor, int mode, int a, int b, int extra,
         actor->pack = new Pack;
         func_0880B4F8(actor, a, b, extra);
         func_0880B550(actor, first, second);
-        func_0880B55C(actor, x, y);
+        Actor_SetAccessoryFlags(actor, x, y);
         func_08813454(first, actor);
         func_08813640(second, actor);
         break;

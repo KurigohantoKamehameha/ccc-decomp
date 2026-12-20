@@ -30,7 +30,7 @@ extern void func_089A2B88(Property *, int);
 extern void func_089A2B90(Property *, const Selection *);
 extern int func_088BB204(int);
 extern void func_08897A30(void *);
-extern void func_088988A4(Screen *, int);
+extern void Osioki_ToggleLayoutFlags(Screen *, int);
 
 void Osioki_UpdateOpen(Screen *screen)
 {
@@ -75,7 +75,7 @@ void Osioki_UpdateOpen(Screen *screen)
             break;
         }
         Layout_SetFlags(front, D_08A29338);
-        func_088988A4(screen, 0);
+        Osioki_ToggleLayoutFlags(screen, 0);
         local.selection.first = screen->property.current.first;
         local.selection.second = screen->property.current.second;
         local.selection.kind = screen->property.current.kind;

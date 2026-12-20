@@ -28,7 +28,7 @@ extern Pair *D_08B69ADC;
 extern int D_08B69BC0[0x400];
 extern Entry10 D_08B6ABC0[0x80];
 extern void *memset(void *, int, unsigned int);
-extern void func_088EDDC8(void);
+extern void PrimFilter_InitBuffer(void);
 extern Obj08 *func_088F05A0(int, int);
 int func_088E7048(int a0, int a1, int a2) {
     int i;
@@ -63,7 +63,7 @@ int func_088E7048(int a0, int a1, int a2) {
         D_08B6ABC0[i].f00 = -1;
         D_08B6ABC0[i].f08 = 0;
     }
-    func_088EDDC8();
+    PrimFilter_InitBuffer();
     o = func_088F05A0(1, 4);
     o->f08[0].f00 = 2;
     o->f08[1].f00 = 2;

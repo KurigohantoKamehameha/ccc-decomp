@@ -3,7 +3,7 @@ extern "C" {
 
 #include "game/menu_groups.h"
 
-extern int func_088866F4(int, int *, int *);
+extern int InfoMatPop_GetFlagTables(int, int *, int *);
 
 int func_0887BDEC(MenuGroupData *data, int id, int selection)
 {
@@ -11,7 +11,7 @@ int func_0887BDEC(MenuGroupData *data, int id, int selection)
     if (id < 0 || id >= 27) return 0;
     int flags[6] = { -1 };
     int extra[6] = { -1 };
-    if (!func_088866F4(selection, flags, extra)) return 0;
+    if (!InfoMatPop_GetFlagTables(selection, flags, extra)) return 0;
     int active0 = Flag_Get(flags[0]) != 0;
     int active1 = Flag_Get(flags[1]) != 0;
     int active2 = Flag_Get(flags[2]) != 0;

@@ -77,7 +77,7 @@ void func_088269D0(Actor *, int);
 void func_0881F9C0(Actor *);
 void func_0880BA80(Actor *);
 int func_0880BA88(Actor *);
-void func_0880B9E0(Actor *, int *, float, int);
+void Actor_SetPosByName(Actor *, int *, float, int);
 void func_0899FC14(V3 *, V3 *);
 void func_08821D44(void);
 void func_0881F828(int);
@@ -109,8 +109,8 @@ void func_0880BAC0(Actor *, int, int, int, int);
 void *Actor_BackupPos(Actor *);
 void *func_08809BA8(Actor *);
 V3 *func_0899FB0C(V3 *, void *);
-void func_08814EC4(int, V3 *);
-void func_08814F6C(int, V3 *);
+void CharaPack_SetPosition(int, V3 *);
+void CharaPack_SetRotation(int, V3 *);
 void func_08815014(int, int);
 void func_08815060(int, int);
 void Chara_SetDeathTextures(void *, int);
@@ -126,7 +126,7 @@ void *func_0895B2E4(int *, int);
 unsigned char func_088150AC(int);
 void Var_Set(int, int);
 void *Event_Get(void);
-void func_08814A9C(int);
+void CharaPack_ResetBySecondaryId(int);
 void func_089A4CB8(Actor *, int);
 void func_088D9104(void *, int, int, int);
 void func_088D90E8(void *, Actor *);
@@ -143,15 +143,15 @@ void func_08807580(int, int, int);
 void func_08807620(int, int);
 void func_088FDFA0(void *);
 void *func_088CD7F8(void);
-void func_088CDAA8(void *);
-void func_08961538(void);
-void func_089614A0(void);
+void MyRoom_FreeTexBank(void *);
+void Field_ReleaseMapResources(void);
+void Field_ReleaseSubMapPak(void);
 void *func_08961608(void);
-void func_0896144C(void *, int, int);
+void Field_RequestSubMapPak(void *, int, int);
 void func_088D9BE0(int);
-int func_089614D0(void);
+int Field_IsSubMapPakReady(void);
 int func_088D9C18(void);
-void func_08961500(void *);
+void Field_LoadMapTextures(void *);
 void MyRoom_LoadAssets(void *);
 extern int D_08B2964C;
 int func_0880B59C(Actor *);
@@ -180,7 +180,7 @@ void func_08814CE4(int);
 void func_0881FB50(Actor *, int, int, float, float, float);
 void func_08814D60(const void *);
 int func_0881FB6C(Actor *);
-void func_0880B5D4(Actor *, int *, int);
+void Actor_ShowShape(Actor *, int *, int);
 int func_088270A0(Actor *);
 void func_0881F8C0(void);
 void func_0881F940(void);
@@ -202,9 +202,9 @@ void func_0881FBA4(Actor *);
 unsigned int strlen(const char *);
 Actor *Actor_FindByName(const char *);
 void Actor_GetPos(Actor *, V3 *);
-Actor *func_0880A2A8(Actor *, V3 *, float);
+Actor *Actor_TurnTowardPosition(Actor *, V3 *, float);
 int func_0880A730(Actor *);
-void func_088095D8(Actor *, V3 *);
+void Actor_SetRotationVec(Actor *, V3 *);
 void func_0881FCA0(Actor *);
 int *Script_ReadOpOperand(Script *, int *, int **);
 int *Script_ReadOpOperands2(Script *, int *, int **, int **);
@@ -284,7 +284,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         r.y = *(float *)s->pc * 0.017453292f;
         r.z = 0.0f;
         if (act != 0) {
-            func_088095D8(act, &r);
+            Actor_SetRotationVec(act, &r);
             func_0881FCA0(act);
         }
         s->pc += 1;
@@ -349,7 +349,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (to && from) {
             Actor_GetPos(to, &pos);
             Actor *r;
-            r = func_0880A2A8(from, &pos, *zzazd);
+            r = Actor_TurnTowardPosition(from, &pos, *zzazd);
             s->actor = r;
             s->actor2 = r;
         }
@@ -929,7 +929,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->actor2 = 0;
         if (fabs(azazdiff) > 1.0471976f) {
             Actor *r;
-            r = func_0880A2A8(tgt, (V3 *)&pb, *aaat);
+            r = Actor_TurnTowardPosition(tgt, (V3 *)&pb, *aaat);
             s->actor = r;
             s->actor2 = r;
         }
@@ -1129,7 +1129,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (!m || !act) {
             break;
         }
-        Actor *r = func_0880A2A8(act, m->pos, *t);
+        Actor *r = Actor_TurnTowardPosition(act, m->pos, *t);
         s->actor = r;
         s->actor2 = r;
         break;
@@ -1186,7 +1186,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         zzzaam = strlen(s->str) + 1;
         s->pc = zq + ((3 + zzzaam) & ~3) / 4;
         if (0 != act) {
-            func_0880B9E0(act, zq, *(float *)s->pc, s->pc[1]);
+            Actor_SetPosByName(act, zq, *(float *)s->pc, s->pc[1]);
         }
         s->pc = 2 + s->pc;
         break;
@@ -1312,7 +1312,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             break;
         }
         Actor *r;
-        r = func_0880A2A8(act, (V3 *)sp->pos, *t);
+        r = Actor_TurnTowardPosition(act, (V3 *)sp->pos, *t);
         s->actor = r;
         s->actor2 = r;
         break;
@@ -1668,8 +1668,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
             }
             func_08814B3C(id);
             func_088147E8(a18, slot, id, mode, aaa24, k, 1, pp, 1, 1, v, 1, -1, 0, 0, 0, 0, 0, 0);
-            func_08814EC4(slot, &pos);
-            func_08814F6C(slot, &rot);
+            CharaPack_SetPosition(slot, &pos);
+            CharaPack_SetRotation(slot, &rot);
         }
         s->pc = s->pc + 3;
         SKIP_STR(s->pc);
@@ -1696,7 +1696,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             V3 v;
             func_0899FAD8(&v, x, y, z);
             pk_v = &v;
-            func_0880A2A8(act, &v, azr);
+            Actor_TurnTowardPosition(act, &v, azr);
         }
         break;
     }
@@ -1776,7 +1776,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             v.z = ((float *)Actor_BackupPos(a2))[2] + z;
             Actor_SetPosVec(a1, &v);
             V3 rr(0.0f, r * 0.017453292f, 0.0f);
-            func_088095D8(a1, &rr);
+            Actor_SetRotationVec(a1, &rr);
         }
         SKIP_STR(s->pc);
         break;
@@ -1910,7 +1910,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             void *event = Event_Get();
             aev = 0;
             if (event) aev = 1;
-            func_08814A9C(aid);
+            CharaPack_ResetBySecondaryId(aid);
             func_088147E8(a18, slot, aid, mode, a24, k, 1, pp, z, 0, v, aw, -1, 0, 0, aev, 0, 0, b);
             na = Actor_FindByName((const char *)zname);
             if (na) {
@@ -1918,7 +1918,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 void *evp;
                 for (j = 0; j < cnt; j++) ents[j]->owner = na;
                 Actor_SetPosVec(na, &pos);
-                func_088095D8(na, &rot);
+                Actor_SetRotationVec(na, &rot);
                 func_089A4CB8(na, f1BCC);
                 evp = Event_Get();
                 if (evp) {
@@ -1956,7 +1956,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             func_0899FB48(&t, &u, distance);
             func_0899FB8C(&pos, result, &u);
             Actor_SetPosVec(a2, result);
-            func_088095D8(a2, &rot);
+            Actor_SetRotationVec(a2, &rot);
         }
         s->pc = s->pc + 2;
         break;
@@ -2007,23 +2007,23 @@ extern "C" int *ScriptOp_Chara(Script *s)
         void *q;
         q = func_088CD7F8();
         if (0 != q) {
-            func_088CDAA8(q);
+            MyRoom_FreeTexBank(q);
         }
-        func_08961538();
-        func_089614A0();
-        func_0896144C(func_08961608(), -1, zzzfld);
+        Field_ReleaseMapResources();
+        Field_ReleaseSubMapPak();
+        Field_RequestSubMapPak(func_08961608(), -1, zzzfld);
         func_088D9BE0(zzzfld);
         break;
     }
     case 138:
-        if (!func_089614D0()) return 0;
+        if (!Field_IsSubMapPakReady()) return 0;
         if (!func_088D9C18()) return 0;
         s->pc += 1;
         break;
     case 139: {
         int id;
         id = 0;
-        func_08961500(func_08961608());
+        Field_LoadMapTextures(func_08961608());
         id = g_Save.charaId;
         int zk;
         int slot;
@@ -2033,8 +2033,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int mode = -1;
         int second = g_Save.f28;
         func_088147E8(0, slot, id, 1, -1, zk, 1, g_Save.fEB0, 1, 1, second, 1, mode, 0, 0, 0, 0, 0, 0);
-        func_08814EC4(slot, (V3 *)&s_v0);
-        func_08814F6C(slot, (V3 *)&s_v1);
+        CharaPack_SetPosition(slot, (V3 *)&s_v0);
+        CharaPack_SetRotation(slot, (V3 *)&s_v1);
         void *q;
         q = func_088CD7F8();
         if (q != 0) MyRoom_LoadAssets(q);
@@ -2227,7 +2227,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         float f = ((float *)s->pc)[2];
         s->pc += 3;
         Mark *mk = func_088DB760(name2, v);
-        if (act && mk) func_0880A2A8(act, &mk->pos, f);
+        if (act && mk) Actor_TurnTowardPosition(act, &mk->pos, f);
         break;
     }
     case 155: {
@@ -2420,7 +2420,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         p = s->pc + 1;
         s->pc = p;
         Actor *actor = Actor_FindByName((const char *)p);
-        if (actor) func_0880B5D4(actor, first, value);
+        if (actor) Actor_ShowShape(actor, first, value);
         int *end = s->pc;
         int length = strlen((const char *)p) + 1;
         s->pc = end + ((length + 3) & ~3) / 4;

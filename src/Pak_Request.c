@@ -22,7 +22,7 @@ int func_0890DAC8(const char *);
 Node *func_0890D3C4(const char *);
 void *func_0890BB48(void *, int, int *, void *(*)(int, int), void (*)(void *));
 int func_0890D900(int, const char *);
-void *func_0890CFB8(const char *, void *, unsigned int, int, int, void *(*)(int, int), void (*)(void *));
+void *ObjFile_CreatePackEntry(const char *, void *, unsigned int, int, int, void *(*)(int, int), void (*)(void *));
 Req *func_088E4118(void *);
 void DList_Init(Link *);
 void DList_InsertAfter(Link *, Link *);
@@ -45,7 +45,7 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
         sprintf(path, D_089BE710, name);
         if (create && release) flags |= 0x20000;
         h = func_0890D900(heap, path);
-        func_0890CFB8(path, buf, flags, size, h, create, release);
+        ObjFile_CreatePackEntry(path, buf, flags, size, h, create, release);
         return 1;
     }
     r = func_088E4118(D_08B6C46C);

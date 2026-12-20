@@ -15,7 +15,7 @@ typedef struct {
 } LoadingScreen;
 
 extern LoadingScreen *D_08A28C78;
-extern int func_08894054();
+extern int LoadScreen_Ctor();
 extern int func_088940F0();
 extern int func_088BA2D0();
 extern int func_088E4C00();
@@ -46,7 +46,7 @@ void LoadScreen_LoadAssets(void)
     resource = (void *)0x0;
     memory = Mem_New(0x54);
     if (memory != (void *)0x0) {
-        func_08894054(memory);
+        LoadScreen_Ctor(memory);
         resource = memory;
     }
     D_08A28C78 = resource;

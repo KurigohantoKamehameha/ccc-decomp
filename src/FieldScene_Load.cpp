@@ -84,7 +84,7 @@ extern void *memset(void *, int, unsigned int);
 extern void RenderTask_Clear(RenderTask *);
 extern void func_08961414(int);
 extern int Script_RunAt(void *, int);
-extern void func_08961500(int);
+extern void Field_LoadMapTextures(int);
 extern int func_0896AEDC(int);
 extern void func_08806A20(void);
 extern void func_08966C7C(void);
@@ -141,7 +141,7 @@ void FieldScene_Load(Scene *s, int id) {
     }
     func_08961414(id);
     s->f88 = Script_RunAt(&s->f80, s->f88);
-    func_08961500(id);
+    Field_LoadMapTextures(id);
     if (g_GameState.f04 & 0x40) {
         if (!func_0896AEDC(g_GameState.f1C)) {
             s->f48 |= 0x100;

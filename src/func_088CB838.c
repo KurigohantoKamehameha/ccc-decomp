@@ -4,7 +4,7 @@ extern void func_0896A864(int);
 extern void func_089686DC(int);
 extern void func_0890F1EC(void *, unsigned char);
 extern void *Select_GetCurrentArea(void *);
-extern void func_088CBDF8(void *, int);
+extern void Select_PositionCursor(void *, int);
 int func_088CB838(void)
 {
     if (!D_08A29524) return 0;
@@ -15,6 +15,6 @@ int func_088CB838(void)
     ((S *)D_08A29524)->fB0 = Select_GetCurrentArea(D_08A29524);
     ((S *)D_08A29524)->fB4 = 0;
     ((S *)D_08A29524)->fB8 = 0;
-    func_088CBDF8(D_08A29524, 0);
+    Select_PositionCursor(D_08A29524, 0);
     return 1;
 }

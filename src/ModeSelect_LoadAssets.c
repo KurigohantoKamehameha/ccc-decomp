@@ -27,7 +27,7 @@ extern void Mob_SetFrame(void *, int);
 extern void func_088E4C00(void *, int);
 extern void func_088E4B74(void *, int);
 extern Display *Mob_Create(int, void *, int, int, int);
-extern void func_0888CDD4(void *);
+extern void MenuIndicator_Init(void *);
 extern void func_088B8848(void *, int);
 extern void func_088B81F8(void *, int);
 extern int Mob_FindPart(void *, const char *);
@@ -56,7 +56,7 @@ void ModeSelect_LoadAssets(Menu *menu)
     *menu->display->motion = motion;
 
     void *scene = menu->scene;
-    func_0888CDD4(scene);
+    MenuIndicator_Init(scene);
     func_088B8848(scene, 0xB);
     func_088B81F8(scene, 0);
 

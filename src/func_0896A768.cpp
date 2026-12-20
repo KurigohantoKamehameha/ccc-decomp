@@ -13,7 +13,7 @@ M2C_UNK func_088A2FD8(s32);
 M2C_UNK func_088A3058(s32);
 M2C_UNK func_088C0DD0();
 M2C_UNK func_088C0DF4();
-M2C_UNK func_088C1030();
+M2C_UNK DungeonHud_PlayMotion2();
 s32 func_0895F77C(s32);
 
 void func_0896A768(void) {
@@ -25,7 +25,7 @@ void func_0896A768(void) {
         temp_s0 = func_088A2FCC();
         if (func_0895F77C(temp_v0) != 0) {
             func_088C0DD0();
-            func_088C1030();
+            DungeonHud_PlayMotion2();
             if (temp_s0 != 0) {
                 func_088A3058(temp_s0);
             }

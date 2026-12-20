@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 typedef unsigned int undefined4;
 typedef unsigned int uint;
-undefined4 func_088866F4(undefined4 param_1, undefined4 *param_2, undefined4 *param_3);
+undefined4 InfoMatPop_GetFlagTables(undefined4 param_1, undefined4 *param_2, undefined4 *param_3);
 undefined4 func_0887D65C(int param_1, int param_2)
 {
   int iVar1;
@@ -21,7 +21,7 @@ undefined4 func_0887D65C(int param_1, int param_2)
   local_50[10] = 0xffffffff;
   local_50[0xb] = 0xffffffff;
   uVar3 = 0;
-  iVar1 = func_088866F4(param_2, local_50, local_50 + 6);
+  iVar1 = InfoMatPop_GetFlagTables(param_2, local_50, local_50 + 6);
   if (iVar1 != 0)
   {
     iVar2 = local_50[0] + (-1);

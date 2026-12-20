@@ -2,7 +2,7 @@
 struct O { int f0; char p[0x1C0 - 4]; void *f1C0; };
 extern char D_089BD7B0[1], D_089BD7C4[1], D_089BD7D8[1], D_089BD7EC[1];
 void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Event_RequestPak(void *, char *, int, int, int);
-int func_088D7638(void *res, int id); int func_088D7678(void *res, int id); void func_088DAF9C(struct O *o, int id, unsigned char a, int n, unsigned char b);
+int func_088D7638(void *res, int id); int func_088D7678(void *res, int id); void Event_RequestCharaPak(struct O *o, int id, unsigned char a, int n, unsigned char b);
 void func_088D8118(struct O *o, int lvl)
 {
     char buf[128];
@@ -38,7 +38,7 @@ void func_088D8118(struct O *o, int lvl)
         if (k == -1)
             continue;
         if (lvl != sv->f3C)
-            func_088DAF9C(o, k, 1, lvl, 0);
+            Event_RequestCharaPak(o, k, 1, lvl, 0);
     }
     o->f0 = 2;
 }

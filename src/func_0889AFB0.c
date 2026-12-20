@@ -6,7 +6,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 extern int D_08A2C9E8;
-void func_08873DCC(int param_1,uint param_2);
+void PopupDialog_Dtor(int param_1,uint param_2);
 void func_088B9808(int param_1,uint param_2);
 void func_088B9860(char *param_1);
 void func_088BA88C(int param_1,uint param_2);
@@ -23,7 +23,7 @@ void func_0889AFB0(int param_1,uint param_2)
       *(undefined4 *)(param_1 + 0x2ac) = 0;
     }
     func_088B9808(param_1 + 0x2ba,2);
-    func_08873DCC(param_1 + 0x170,2);
+    PopupDialog_Dtor(param_1 + 0x170,2);
     func_089A2CBC(param_1 + 0x14c,2);
     FileBuf_Dtor(param_1 + 0x140,2);
     func_088BA88C(param_1 + 0x110,2);

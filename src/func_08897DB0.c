@@ -7,7 +7,7 @@ extern void func_08898134(Menu *);
 extern void func_088981A8(Menu *);
 extern void func_088981FC(Menu *);
 extern void func_08898250(Menu *);
-extern void func_088982A4(Menu *);
+extern void Osioki_UpdateOpenCallback(Menu *);
 extern void func_088982C0(Menu *);
 extern void func_088982FC(Menu *);
 extern void func_08898350(Menu *);
@@ -30,7 +30,7 @@ void func_08897DB0(Menu *menu)
         func_08898250(menu);
         return;
     case 4:
-        func_088982A4(menu);
+        Osioki_UpdateOpenCallback(menu);
         return;
     case 5:
     case 6:

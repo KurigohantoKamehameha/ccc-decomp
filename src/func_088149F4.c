@@ -5,8 +5,8 @@ typedef union {
 } Entry;
 extern Entry *D_08B64450;
 extern void CharaPack_Release2(Entry *);
-extern void func_08813AC8(Entry *);
-extern void func_08813B90(Entry *, int);
+extern void CharaPackEntry_Ctor(Entry *);
+extern void CharaPackEntry_Dtor(Entry *, int);
 void func_088149F4(int id)
 {
     Entry tmp;
@@ -16,9 +16,9 @@ void func_088149F4(int id)
         Entry *current = entry;
         if (current->fields.id2 == id && current->fields.data) {
             CharaPack_Release2(current);
-            func_08813AC8(&tmp);
+            CharaPackEntry_Ctor(&tmp);
             *entry = tmp;
-            func_08813B90(&tmp, 2);
+            CharaPackEntry_Dtor(&tmp, 2);
             break;
         }
         ++i;

@@ -1,2 +1,2 @@
-extern "C" int func_0880B5CC();
-extern "C" int func_08813510(int p0){ if (p0 == 0) { return 0; } int r0 = func_0880B5CC(); if ((r0 & 0x1) == 0) { return 0; } return 0x1; }
+extern "C" int Actor_GetAccessoryFlags();
+extern "C" int func_08813510(int p0){ if (p0 == 0) { return 0; } int r0 = Actor_GetAccessoryFlags(); if ((r0 & 0x1) == 0) { return 0; } return 0x1; }

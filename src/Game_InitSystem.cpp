@@ -21,7 +21,7 @@ void func_088E116C(void);
 void func_0882BE18(void *);
 void func_088DB1C4(void);
 void func_08816C6C(void);
-void func_08814744(void);
+void CharaPack_CreateEntries(void);
 void func_088DB614(void);
 void func_088F030C(void);
 void func_08956374(int, int);
@@ -67,7 +67,7 @@ extern "C" void Game_InitSystem(void) {
     D_08A27468 = new S4;
     func_088DB1C4();
     func_08816C6C();
-    func_08814744();
+    CharaPack_CreateEntries();
     func_088DB614();
     func_088F030C();
     func_08956374(0, 0);

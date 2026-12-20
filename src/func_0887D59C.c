@@ -4,7 +4,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
-undefined4 func_088866F4(undefined4 param_1,undefined4 *param_2,undefined4 *param_3);
+undefined4 InfoMatPop_GetFlagTables(undefined4 param_1,undefined4 *param_2,undefined4 *param_3);
 
 undefined4 func_0887D59C(undefined4 param_1,undefined4 param_2)
 
@@ -25,7 +25,7 @@ undefined4 func_0887D59C(undefined4 param_1,undefined4 param_2)
   local_40[9] = 0xffffffff;
   local_40[10] = 0xffffffff;
   local_40[0xb] = 0xffffffff;
-  iVar1 = func_088866F4(param_2,local_40,local_40 + 6);
+  iVar1 = InfoMatPop_GetFlagTables(param_2,local_40,local_40 + 6);
   if (iVar1 != 0) {
     iVar2 = local_40[0] + -1;
     iVar1 = Flag_Get(local_40[0]);

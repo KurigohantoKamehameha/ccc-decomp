@@ -34,7 +34,7 @@ extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
 extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 extern "C" int *Script_ReadOperand(Script *s, int *pc, int **a);
 extern "C" void Mem_FreeHeap3(void *);
-extern "C" int func_0893B054(Task *, int *);
+extern "C" int ScriptTask_LoadFile(Task *, int *);
 extern "C" void *func_0893A60C(int);
 extern "C" void *__vec_new(void *, int, int, void *);
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
@@ -88,7 +88,7 @@ extern "C" int *ScriptOp_Control(Script *s)
         Task *t = new Task;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         {
-            int r = func_0893B054(t, s->pc);
+            int r = ScriptTask_LoadFile(t, s->pc);
             s->res = r;
             s->res2 = r;
         }

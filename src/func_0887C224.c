@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-extern int func_088866F4(int id, int *flags, int *extra);
+extern int InfoMatPop_GetFlagTables(int id, int *flags, int *extra);
 int func_0887C224(void)
 {
     struct {
@@ -9,7 +9,7 @@ int func_0887C224(void)
     unsigned int i;
     int count;
     const int *cursor;
-    if (func_088866F4(0, &scratch.words[2], scratch.extra)) {
+    if (InfoMatPop_GetFlagTables(0, &scratch.words[2], scratch.extra)) {
         count = 0;
         i = 1;
         cursor = scratch.words + 1;

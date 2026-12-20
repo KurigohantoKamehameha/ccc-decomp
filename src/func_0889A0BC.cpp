@@ -36,7 +36,7 @@ extern void func_089A2B88(SelectionProperty *, int);
 extern void func_089A2B90(SelectionProperty *, const Selection *);
 extern int func_088BB204(int);
 extern void func_08897A30(void *);
-extern void func_088988A4(SelectionScreen *, int);
+extern void Osioki_ToggleLayoutFlags(SelectionScreen *, int);
 extern int func_088BAF50(Selection *, int, int);
 }
 
@@ -103,7 +103,7 @@ extern "C" void func_0889A0BC(SelectionScreen *screen)
             break;
         }
         Layout_SetFlags(front, D_08A29338);
-        func_088988A4(screen, 0);
+        Osioki_ToggleLayoutFlags(screen, 0);
         TransitionSelection next(screen->property.current);
         next.selection.enabled = 1;
         SelectionProperty *property = &screen->property;

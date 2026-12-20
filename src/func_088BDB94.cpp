@@ -9,7 +9,7 @@ struct Shop {
 };
 extern "C" Shop *D_08A293E8;
 extern "C" int func_0890F1EC(Shop *, int);
-extern "C" void func_0888CDD4(void *);
+extern "C" void MenuIndicator_Init(void *);
 extern "C" void func_088B8848(void *, int);
 extern "C" void func_088B81F8(void *, int);
 
@@ -21,7 +21,7 @@ extern "C" int func_088BDB94(void)
     D_08A293E8->fB4 = 0;
     D_08A293E8->fC0 = D_08A293E8->fBC = r;
     D_08A293E8->fC4 = 0;
-    func_0888CDD4(D_08A293E8->widget);
+    MenuIndicator_Init(D_08A293E8->widget);
     func_088B8848(D_08A293E8->widget, 0xB);
     func_088B81F8(D_08A293E8->widget, 1);
     return r;

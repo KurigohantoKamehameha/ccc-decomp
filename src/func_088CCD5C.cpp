@@ -30,9 +30,9 @@ extern const char *D_08A29554[1];
 extern char D_089BCD20[1];
 extern int Mob_FindPart(Mob *, const char *);
 extern void func_088E4DD8(Mob *, int, Vec3 *);
-extern void func_088CCF70(Obj *);
+extern void Choice_PositionCursor(Obj *);
 extern void func_0890F1EC(Obj *, int);
-extern void func_0888CDD4(void *);
+extern void MenuIndicator_Init(void *);
 extern void func_088B8848(void *, int);
 extern void func_088B81F8(void *, int);
 void func_088CCD5C(Obj *s0, int s1) {
@@ -61,11 +61,11 @@ void func_088CCD5C(Obj *s0, int s1) {
         func_088E4DD8(s0->f48->f04, zi, &v);
     }
     s0->fB8 = s1;
-    func_088CCF70(s0);
+    Choice_PositionCursor(s0);
     s0->fB0 = 0;
     s0->fB4 &= ~1;
     func_0890F1EC(s0, 1);
-    func_0888CDD4(s0->f50);
+    MenuIndicator_Init(s0->f50);
     func_088B8848(s0->f50, 0xC);
     func_088B81F8(s0->f50, 0);
 }

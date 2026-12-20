@@ -2,7 +2,7 @@
 
 extern void *memset(void *, int, unsigned int);
 extern void func_0887DC5C(MenuGroups *);
-extern int func_088866F4(int, int *, int *);
+extern int InfoMatPop_GetFlagTables(int, int *, int *);
 extern void func_08885AF4(MenuGroups *, int *, int *, int);
 
 void InfoMatrix_InitGroups(MenuGroups *groups, int id, const MenuGroupData *data)
@@ -17,7 +17,7 @@ void InfoMatrix_InitGroups(MenuGroups *groups, int id, const MenuGroupData *data
     groups->data = *data;
     int first[6] = { -1 };
     int second[6] = { -1 };
-    if (func_088866F4(id, first, second)) {
+    if (InfoMatPop_GetFlagTables(id, first, second)) {
         func_08885AF4(groups, first, second, id);
     }
 }

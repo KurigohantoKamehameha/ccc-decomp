@@ -5,7 +5,7 @@ extern const char D_089BBA68[1];
 extern State *D_08A293E8;
 extern void func_088E4E24(void *, float *);
 extern void func_088E4C00(void *, int);
-extern void func_088BDC60(State *);
+extern void DungeonMenu_Ctor(State *);
 extern void func_088BDD2C(State *);
 void DungeonMenu_Open(void)
 {
@@ -22,7 +22,7 @@ void DungeonMenu_Open(void)
     result = 0;
     s = Mem_New(sizeof(State));
     if (s) {
-        func_088BDC60(s);
+        DungeonMenu_Ctor(s);
         result = s;
     }
     D_08A293E8 = result;
