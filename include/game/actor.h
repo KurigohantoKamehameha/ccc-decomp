@@ -52,7 +52,12 @@ typedef struct Actor {
     int f91C;
     char pad920[0x28];
     int f948;
-    char pad94C[0x54];
+    char pad94C[0x34];
+    int f980;
+    int f984;
+    int f988;
+    float f98C;
+    char pad990[0x10];
     int f9A0;
     char pad9A4[0x4];
     int f9A8;
@@ -64,7 +69,11 @@ typedef struct Actor {
     int f9CC;
     char pad9D0[0x4];
     int f9D4;
-    char pad9D8[0x40];
+    char pad9D8[0xC];
+    void * f9E4;
+    char pad9E8[0x28];
+    int fA10;
+    int fA14;
     unsigned char fA18;
     char padA19[0x7];
     Vec3 target;

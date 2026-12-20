@@ -1,20 +1,15 @@
+#include "game/actor.h"
 typedef struct {
     float x, y, z;
 } Vec;
 
-typedef struct {
-    char pad[0x980];
-    int flags;
-    int id;
-    int frame;
-    float speed;
-} State;
+
 
 extern int func_08968438(void *name);
 extern Vec *func_089683F0(int id, void *scratch);
-extern void Actor_SetPos(State *self, float x, float y, float z);
+extern void Actor_SetPos(Actor *self, float x, float y, float z);
 
-void func_0880B9E0(State *self, void *name, int flags, float speed)
+void func_0880B9E0(Actor *self, void *name, int flags, float speed)
 {
     int id = func_08968438(name);
     int scratch;
@@ -23,11 +18,11 @@ void func_0880B9E0(State *self, void *name, int flags, float speed)
         Vec *position = func_089683F0(id, &scratch);
         Actor_SetPos(self, position->x, position->y, position->z);
 
-        self->id = id;
-        self->frame = 0;
-        self->speed = speed;
-        self->flags |= 1;
-        self->flags &= ~2u;
-        self->flags |= flags;
+        self->f984 = id;
+        self->f988 = 0;
+        self->f98C = speed;
+        self->f980 |= 1;
+        self->f980 &= ~2u;
+        self->f980 |= flags;
     }
 }

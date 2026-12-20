@@ -1,27 +1,22 @@
-typedef struct {
-    char pad00[0x14];
-    int character;
-    char pad18[0x1B78];
-    int skillSet;
-    const short *skills;
-} SkillActor;
+#include "game/actor.h"
 
-extern int Chara_GetKind(SkillActor *);
+
+extern int Chara_GetKind(Actor *);
 extern int func_0882546C(int, int, int, int, unsigned char);
 extern int func_08825358(int, void *, unsigned char);
 
-int func_088284FC(SkillActor *actor, unsigned char skipCheck, unsigned char variant)
+int func_088284FC(Actor *actor, unsigned char skipCheck, unsigned char variant)
 {
     int skill = -1;
-    if (actor->skills) {
+    if (actor->f1B94) {
         switch (Chara_GetKind(actor)) {
         case 1: {
 
-            const short *table = actor->skills;
-            int set = actor->skillSet;
+            const short *table = actor->f1B94;
+            int set = actor->f1B90;
 
             if (set >= 0x28 && set < 0x42) {
-                skill = func_0882546C(actor->character, set, 5, 0, variant);
+                skill = func_0882546C(actor->f14, set, 5, 0, variant);
             } else {
                 skill = table[28];
             }
