@@ -24,6 +24,9 @@ from adopt_header import Layout, PRIM
 TYPES = {
     'Actor': ('game/actor.h', ('Actor_', 'Chara_')),
     'Layout': ('game/layout.h', ('Layout_',)),
+    'Surface': ('game/panel_surface.h', ('Surface_',)),
+    'Task': ('game/task.h', ('Task_',)),
+    'Script': ('game/script.h', ('Script_',)),
 }
 
 

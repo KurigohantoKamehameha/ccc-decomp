@@ -92,7 +92,13 @@ def pick(out):
 
 def fill(header, tname, fields):
     text = open(header).read()
-    m = re.search(r'typedef struct %s \{\n(.*?)\n\} %s;' % (tname, tname), text, re.S)
+    m = None
+    for pat in (r'typedef struct %s \{\n(.*?)\n\} %s;' % (tname, tname),
+                r'typedef struct \w*\s*\{\n(.*?)\n\} %s;' % tname,
+                r'struct %s \{\n(.*?)\n\};' % tname):
+        m = re.search(pat, text, re.S)
+        if m:
+            break
     if not m:
         sys.exit('no typedef struct %s in %s' % (tname, header))
     sys.path.insert(0, os.path.join(ROOT, 'tools'))

@@ -13,7 +13,12 @@ struct Task {
 #define TASK_BEGIN(name) struct name : Task {
 #else
 typedef struct Task {
-    char pad0[0x44];
+    int f0;
+    int f4;
+    int f8;
+    int fC;
+    int f10;
+    char pad14[0x30];
     void *vt;
 } Task;
 #define TASK_BEGIN(name) struct name { Task task;

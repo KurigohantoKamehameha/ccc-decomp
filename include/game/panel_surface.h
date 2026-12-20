@@ -2,13 +2,23 @@
 #define GAME_PANEL_SURFACE_H
 
 typedef struct {
-    char pad00[0x20];
+    float f0;
+    float f4;
+    char pad8[0x8];
+    float f10;
+    float f14;
+    char pad18[0x8];
     int color;
     int pad24;
     int layer;
-    char pad2C[12];
+    int f2C;
+    float f30;
+    int f34;
     int enabled;
-    char pad3C[0x14];
+    int f3C;
+    int f40;
+    int f44;
+    char pad48[0x8];
 } Surface;
 
 extern void Surface_SetResource(Surface *, int);
