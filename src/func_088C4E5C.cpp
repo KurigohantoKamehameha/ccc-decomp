@@ -1,3 +1,4 @@
+#include "game/pad.h"
 struct Mob {
     unsigned int flags;
     void *parts;
@@ -13,10 +14,9 @@ struct Area {
     int step;
 };
 struct Ctl { char pad[0x4C]; unsigned int flags; };
-struct Pad { char p[0x54]; int f54; };
-extern "C" Pad g_Pad;
+
 extern "C" Ctl *D_08A29438;
-inline bool Idle() { return g_Pad.f54 == 0; }
+inline bool Idle() { return g_Pad.btn[9].pressed == 0; }
 extern "C" int Pak_PendingCount(void);
 extern "C" void Hunting_LoadAssets2(Area *);
 extern "C" int func_088C503C(Area *, int);
