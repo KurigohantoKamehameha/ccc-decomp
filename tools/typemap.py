@@ -1,120 +1,143 @@
+#!/usr/bin/env python3
+"""Field accesses of a struct type, collected from the functions of its class.
+
+The object is the first argument ($a0) of every function named PREFIX_* (and of any
+function given with --also); its register is followed through moves and addiu
+offsets in a straight-line scan, as tools/globalmap.py does for globals.
+
+  python3 tools/typemap.py Layout [--also func_088B6B04 ...] [--fill include/game/layout.h]
+Prints `offset size kind count functions`. With --fill, the char pad arrays of the
+struct named PREFIX in that header are replaced by the fields found inside them
+(named fXXX by offset; existing members and offsets are kept).
+"""
+import argparse
+import collections
 import os
 import re
 import sys
-from collections import defaultdict
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-WIDTH = {'lb': 1, 'lbu': 1, 'sb': 1, 'lh': 2, 'lhu': 2, 'sh': 2, 'lw': 4, 'sw': 4, 'lwc1': 4, 'swc1': 4, 'lv.s': 4, 'sv.s': 4, 'lv.q': 16, 'sv.q': 16}
-STORES = {'sb', 'sh', 'sw', 'swc1', 'sv.s', 'sv.q'}
-INS = re.compile(r'^\s*/\* [0-9A-F]+ ([0-9A-F]{8}) [0-9A-F]{8} \*/\s+([\w.]+)\s*(.*)$')
-SAVED = {'$s%d' % i for i in range(8)} | {'$fp'}
-GENERIC = {'memset', 'memcpy', 'memmove', 'strcpy', 'strcmp', 'strlen', 'sprintf', 'Mem_Free', 'Heap_Free', 'Heap_New', 'Mem_New'}
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from globalmap import INS, MEM, KIND
 
 
-def load(path='asm/0.s'):
-    funcs = {}
-    for name, body in re.findall(r'^glabel (\w+)\n(.*?)^endlabel \1', open(path).read(), re.M | re.S):
-        ins = []
-        for line in body.split('\n'):
-            m = INS.match(line)
-            if m:
-                args = m.group(3).split('/*')[0].strip()
-                ins.append((m.group(2), [a.strip() for a in args.split(',')] if args else []))
-        funcs[name] = ins
-    return funcs
-
-
-def walk(name, ins, regs, rets, globs, fields, calls):
-    regs = dict(regs)
-    pending = None
-    for op, ops in ins:
-        if pending is not None:
-            regs.update(pending)
-            pending = None
-        if op == 'lw' and len(ops) == 2:
-            g = re.match(r'%lo\((\w+)\)\(\$\w+\)$', ops[1])
-            if g and g.group(1) in globs:
-                regs[ops[0]] = 0
+def scan(name, body, out):
+    base = {'$a0': 0}
+    for line in body.split('\n'):
+        m = INS.match(line)
+        if not m:
+            continue
+        op, args = m.group(1), [a.strip() for a in m.group(2).split(',')] if m.group(2) else []
+        if op == 'addiu' and len(args) == 3 and args[1] in base and re.match(r'^-?(0x[0-9A-Fa-f]+|\d+)$', args[2]):
+            base[args[0]] = base[args[1]] + int(args[2], 0)
+            continue
+        if op in ('or', 'addu', 'move') and len(args) >= 2:
+            srcs = [a for a in args[1:] if a != '$zero']
+            if len(srcs) == 1 and srcs[0] in base:
+                base[args[0]] = base[srcs[0]]
                 continue
-        mem = re.match(r'(-?0x[0-9A-F]+|0)\((\$\w+)\)$', ops[-1]) if ops else None
-        if op in WIDTH and mem and mem.group(2) in regs and len(ops) == 2:
-            fields[regs[mem.group(2)] + int(mem.group(1), 16)][op].add(name)
-            if op not in STORES:
-                regs.pop(ops[0], None)
+        if op in KIND and len(args) == 2:
+            mm = MEM.match(args[1])
+            if mm and mm.group(2) in base:
+                size, kind = KIND[op]
+                if op[0] == 's' and kind not in 'fv':
+                    kind = 'i'
+                out[(base[mm.group(2)] + int(mm.group(1), 0), size, kind)].add(name)
+            if op[0] == 'l' and args[0] in base:
+                base.pop(args[0])
             continue
-        if op == 'jal' and ops:
-            if regs.get('$a0') == 0:
-                calls[ops[0]].add(name)
-            pending = {r: v for r, v in regs.items() if r in SAVED}
-            regs = dict(pending)
-            if ops[0] in rets:
-                pending['$v0'] = 0
-            continue
-        if op == 'addiu' and len(ops) == 3 and ops[1] in regs and re.match(r'-?0x[0-9A-F]+$', ops[2]):
-            regs[ops[0]] = regs[ops[1]] + int(ops[2], 16)
-            continue
-        if op in ('or', 'addu') and len(ops) == 3 and ops[2] == '$zero' and ops[1] in regs:
-            regs[ops[0]] = regs[ops[1]]
-            continue
-        if op in ('or', 'addu') and len(ops) == 3 and ops[1] == '$zero' and ops[2] in regs:
-            regs[ops[0]] = regs[ops[2]]
-            continue
-        if ops and ops[0].startswith('$') and op not in STORES and not op.startswith('b') and op not in ('jr', 'mtc1'):
-            regs.pop(ops[0], None)
+        if args and not op.startswith(('s', 'b', 'j')) and args[0] in base:
+            base.pop(args[0])
+        if op in ('jal', 'jalr'):
+            for r in [r for r in base if r.startswith(('$a', '$t', '$v'))]:
+                base.pop(r)
 
 
-def run(funcs, params, rets, globs, rounds=6):
-    seeds = {f: {'$a%d' % n: 0 for n in ns} for f, ns in params.items()}
-    callers = defaultdict(set)
-    for name, ins in funcs.items():
-        for op, ops in ins:
-            if op == 'jal' and ops:
-                callers[ops[0]].add(name)
-    for _ in range(rounds):
-        fields, calls = defaultdict(lambda: defaultdict(set)), defaultdict(set)
-        for name, ins in funcs.items():
-            walk(name, ins, seeds.get(name, {}), rets, globs, fields, calls)
-        added = False
-        for name in list(seeds):
-            for op, ops in funcs.get(name, []):
-                if op == 'addiu' and len(ops) == 3:
-                    m = re.match(r'%lo\((func_\w+|[A-Z]\w+)\)$', ops[2])
-                    if m and m.group(1) in funcs and m.group(1) not in seeds and m.group(1) not in GENERIC:
-                        seeds[m.group(1)] = {'$a0': 0}
-                        added = True
-        for callee, srcs in calls.items():
-            if callee in GENERIC or callee not in funcs or callee in seeds:
+def collect(prefix, also=()):
+    src = open(os.path.join(ROOT, 'asm', '0.s')).read()
+    out = collections.defaultdict(set)
+    for name, body in re.findall(r'^glabel (\w+)\n(.*?)^endlabel', src, re.M | re.S):
+        if name.startswith(prefix + '_') or name in also:
+            scan(name, body, out)
+    return out
+
+
+CT = {(1, 's'): 'signed char', (1, 'u'): 'unsigned char', (1, 'i'): 'unsigned char',
+      (2, 's'): 'short', (2, 'u'): 'unsigned short', (2, 'i'): 'short',
+      (4, 'i'): 'int', (4, 's'): 'int', (4, 'u'): 'int', (4, 'f'): 'float'}
+
+
+def pick(out):
+    """offset -> (size, ctype), the widest access, then the most common kind."""
+    by = collections.defaultdict(collections.Counter)
+    for (off, size, kind), fs in out.items():
+        if size in (1, 2, 4):
+            by[off][(size, kind)] += len(fs)
+    res = {}
+    for off, c in by.items():
+        size = max(s for s, _ in c)
+        kinds = collections.Counter({k: n for (s, k), n in c.items() if s == size})
+        if size == 4 and kinds.get('f', 0) and kinds.get('f', 0) >= sum(kinds.values()) - kinds['f']:
+            k = 'f'
+        elif size < 4 and kinds.get('s') and not kinds.get('u'):
+            k = 's'
+        elif size < 4 and kinds.get('u'):
+            k = 'u'
+        else:
+            k = 'i'
+        if off % size == 0:
+            res[off] = (size, CT[(size, k)])
+    return res
+
+
+def fill(header, tname, fields):
+    text = open(header).read()
+    m = re.search(r'typedef struct %s \{\n(.*?)\n\} %s;' % (tname, tname), text, re.S)
+    if not m:
+        sys.exit('no typedef struct %s in %s' % (tname, header))
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    from adopt_header import Layout
+    ctx = ''.join(open(os.path.join(ROOT, 'include', 'game', f)).read() for f in sorted(os.listdir(os.path.join(ROOT, 'include', 'game'))) if f.endswith('.h') and os.path.join(ROOT, 'include', 'game', f) != os.path.abspath(header))
+    lay = Layout(ctx + text)
+    members, _, _ = lay.layout(tname)
+    lines = m.group(1).split('\n')
+    new, added = [], 0
+    for line in lines:
+        pm = re.match(r'^(\s*)char\s+(pad\w*)\s*\[([^\]]+)\];\s*$', line)
+        mem = next((x for x in members if pm and x[0] == pm.group(2)), None)
+        if not pm or not mem:
+            new.append(line)
+            continue
+        ind, start = pm.group(1), mem[1]
+        end = start + eval(pm.group(3), {}, {})
+        cur = start
+        for off in sorted(o for o in fields if start <= o and o + fields[o][0] <= end):
+            if off < cur:
                 continue
-            if len(srcs) >= max(1, 0.8 * len(callers[callee])):
-                seeds[callee] = {'$a0': 0}
-                added = True
-        if not added:
-            break
-    return fields, seeds
+            if off > cur:
+                new.append('%schar pad%X[0x%X];' % (ind, cur, off - cur))
+            new.append('%s%s f%X;' % (ind, fields[off][1], off))
+            added += 1
+            cur = off + fields[off][0]
+        if cur < end:
+            new.append('%schar pad%X[0x%X];' % (ind, cur, end - cur))
+    text = text[:m.start(1)] + '\n'.join(new) + text[m.end(1):]
+    open(header, 'w').write(text)
+    return added
 
 
 def main():
-    params, rets, globs = defaultdict(set), set(), set()
-    for a in sys.argv[1:]:
-        if a.startswith('vt:'):
-            import vtables
-            for f in vtables.vtables().get(a[3:], []):
-                if f != 'func_0':
-                    params[f].add(0)
-        elif a.startswith('@'):
-            rets.add(a[1:])
-        elif a.startswith('*'):
-            globs.add(a[1:])
-        elif ':' in a:
-            f, r = a.split(':')
-            params[f].add(int(r[1:]))
-    fields, seeds = run(load(), params, rets, globs)
-    print('functions typed by a0: %d' % len(seeds))
-    for off in sorted(fields):
-        if 0 <= off < 0x10000:
-            users = sorted(set().union(*fields[off].values()))
-            print('%6X  %-14s %4d  %s' % (off, '/'.join(sorted(fields[off])), len(users), ' '.join(users[:4])))
+    ap = argparse.ArgumentParser()
+    ap.add_argument('prefix')
+    ap.add_argument('--also', nargs='*', default=[])
+    ap.add_argument('--fill')
+    a = ap.parse_args()
+    out = collect(a.prefix, set(a.also))
+    if a.fill:
+        print('%d fields added' % fill(a.fill, a.prefix, pick(out)))
+        return
+    for (off, size, kind), fs in sorted(out.items()):
+        print('0x%04X %2d %s %3d %s' % (off, size, kind, len(fs), ' '.join(sorted(fs)[:4])))
 
 
 if __name__ == '__main__':

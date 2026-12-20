@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Mtx { float m[16]; int pad[4]; } Mtx;
 extern Mtx *D_08AF08F8;
 int func_0894D44C(int a, int n);

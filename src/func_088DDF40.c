@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Vec { float x, y, z; } Vec;
 typedef struct T { char p[0x108]; Vec pos; char p114[0xC]; Vec scale; } T;
 extern void *g_Sound;

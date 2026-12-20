@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 extern void *memset(void *, int, unsigned int);
 extern int strcmp(const char *, const char *);
 extern void func_088E430C(char *, char *);

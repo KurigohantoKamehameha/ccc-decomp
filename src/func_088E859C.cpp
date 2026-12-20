@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct Vtx { int u; int v; int color; float x; float y; float z; };
 struct CmdV { int type; CmdV *next; float dx; float dy; int b; int c; int a; Vtx *verts; };
 extern "C" Vtx *sceGuGetMemory(int);

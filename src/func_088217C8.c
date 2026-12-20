@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 #include "game/actor_flag_groups.h"
 
 typedef struct {

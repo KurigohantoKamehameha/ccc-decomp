@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct V { float x, y, z; };
 struct O { int a; signed char flags; char p5[3]; float scale; struct V fC; struct V f18; };
 extern float D_08AEFED4;

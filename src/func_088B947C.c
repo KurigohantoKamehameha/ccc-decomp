@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct V2 { float x, y; };
 struct O { float f0, f4; int f8, fC; float f10, f14; int f18, f1C; int f20; int f24; int f28; int f2C; float f30; int f34; int f38; int f3C; int f40; void *f44; };
 extern char D_08A2CBD8[1];

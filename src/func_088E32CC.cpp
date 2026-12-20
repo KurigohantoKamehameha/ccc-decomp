@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct M { float m[16]; };
 extern "C" M D_08AAE900[];
 extern "C" M* D_08A29724;

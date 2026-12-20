@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct O { char p0[0x50]; char a[0x60]; char b[1]; } O;
 extern unsigned int D_08A29338;
 void Layout_TryPlayMotion(void *, int, unsigned char, unsigned char);

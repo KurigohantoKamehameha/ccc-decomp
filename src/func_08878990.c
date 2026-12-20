@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct { unsigned char index, active; } Request;
 typedef struct { char *name; int id; } Pair;
 typedef struct {

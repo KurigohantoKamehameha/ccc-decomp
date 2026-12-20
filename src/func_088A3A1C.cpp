@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct PMF { short d; short i; void *f; };
 struct S { char pad[0x50]; char m50[0x1A0]; char m100[0x10]; int st; };
 extern "C" struct PMF D_089B9F38;

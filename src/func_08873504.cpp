@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct T { char pad[0x44]; void *vt; char p[0x40 - 0x38]; char a[0x50]; char b[4]; };
 extern "C" char D_08A2C5E8[1];
 extern "C" void func_089A0348(void *, int);

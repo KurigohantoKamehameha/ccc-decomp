@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct { int a; int b; } Ent;
 extern Ent D_089BC828[1];
 extern int D_08A294CC[7];

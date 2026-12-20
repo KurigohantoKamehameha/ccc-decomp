@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct S1;
 struct S1 { char pad0[0x748]; int f748; };
 extern "C" int Layout_Update(void*);

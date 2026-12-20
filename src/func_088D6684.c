@@ -1,3 +1,4 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 #include "game/save.h"
 void func_088D6684(void *o){ int v = g_Save.f24 == 0x26 ? g_Save.f38 : g_Save.f24; if (v == 0x11) Event_ReleasePakById(o, 0x61); else if (v == 0x12) Event_ReleasePakById(o, 0x62); else if (v == 0x13) Event_ReleasePakById(o, 0x63); else Event_ReleasePakById(o, 0x64); }

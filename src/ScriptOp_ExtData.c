@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct { float x, y, z; } __attribute__((aligned(16))) V3;
 typedef struct LRow { unsigned int f0; char p4[0x30 - 4]; int f30; char tail[480 - 0x34]; } LRow;
 typedef struct Layout { char p[0x88]; LRow *rows; } Layout;

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct Cmd6 { int type; Cmd6 *next; float f8, fC, f10, f14, f18; int f1C; int f20; int f24; int f28; int f2C; };
 extern "C" int func_088E8110(int a, int b, int c, int d, int layer, int pri, float x0, float y0, float x1, float y1, float x2)
 {

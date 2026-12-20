@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct V3 { float x, y, z; } V3;
 typedef struct Key { unsigned short t; char pad[0xE]; float f; } Key;
 typedef struct Trail { char pad[8]; void *keys; char padC[0xC8 - 0xC]; float limit; } Trail;

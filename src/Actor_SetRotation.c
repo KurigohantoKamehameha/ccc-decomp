@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct { float x,y,z,w; } Vec;
 typedef struct { float m[4][4]; } Mat;
 typedef struct { char pad[0x1E0]; Mat matrix; char gap220[0x1F0]; Vec previous; char gap420[0x610]; Vec angle; } State;

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Slot { int id; char pad4[0xC]; char f10[0x44 - 0x10]; unsigned int flags; } Slot;
 typedef struct Ev { int busy; char pad4[0x1C0 - 4]; void *res; } Ev;
 extern unsigned int D_089BB8A4;

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct __attribute__((aligned(16))) Mat4 {
     float m[4][4];
 };

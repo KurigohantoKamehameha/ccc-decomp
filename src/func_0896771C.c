@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef unsigned int undefined4;
 undefined4 MainMenu_GetInstance(void);
 void func_0888B3C0(int param_1);

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 extern char D_089BD5D8[1];
 void Layout_Setup(void *, int, int, int, int, int);
 void func_088BBBCC(void *);

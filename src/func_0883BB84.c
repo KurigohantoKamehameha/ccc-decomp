@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 #include "game/types.h"
 
 typedef struct BoneModel { char pad[0xEC]; int bone; char *skel; } BoneModel;

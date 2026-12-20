@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct Snd;
 extern "C" Snd *g_Sound;
 static inline void Se(int id, char v = 0) { Sound_PlaySeIndex(g_Sound, id, v, 0, 0x7F, 0x40); }

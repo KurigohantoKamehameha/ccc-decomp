@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef int s32;
 int func_088B8838(void *, int);
 extern s32 D_08A29338;

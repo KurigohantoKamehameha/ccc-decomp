@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Menu {
     char pad0[0x48];
     int f48;

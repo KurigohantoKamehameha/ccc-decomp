@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct H { void *p; unsigned int n; } H;
 void func_089A1F84(H *, int);
 void func_089A1E98(H *h)

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct V3 { float x, y, z; } V3;
 typedef struct Pool {
     char pad[0x9D80];

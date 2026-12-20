@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 #include "game/save.h"
 typedef struct Script { char pad0[8]; int *pc; char padC[0x70 - 0xC]; int f70; int f74; } Script;
 int *ScriptOp_Money(Script *s)

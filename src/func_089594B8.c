@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct Arr1 {
     int count;
     struct E1 { int f0; } **data;

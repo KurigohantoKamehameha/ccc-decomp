@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Actor { char pad[0x930]; struct Actor *first,*second; } Actor;
 typedef struct { char pad[8]; int id, model; char gap10[0xCB6]; short option; } Save;
 extern Save g_Save;

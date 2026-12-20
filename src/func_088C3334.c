@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 #include "game/save.h"
 
 struct Sub4C { int f00; void *f04; };

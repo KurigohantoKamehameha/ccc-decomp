@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 extern "C" {
 
 struct V4 { float x, y; int z, w; };

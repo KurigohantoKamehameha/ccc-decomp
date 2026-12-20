@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct ArrItem {
     float p0[3];
     float p1[3];

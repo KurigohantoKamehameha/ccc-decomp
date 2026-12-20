@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Ent { char name[0x80]; int arg; } Ent;
 typedef struct Slot { int kind; int id; char name[0x40]; int arg; } Slot;
 typedef struct M {

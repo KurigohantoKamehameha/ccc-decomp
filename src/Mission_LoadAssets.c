@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct { void *a, *b; } Assets;
 typedef struct { char pad[0xB0]; char request[0x10]; int pending; } State;
 extern Assets D_08B654E0;

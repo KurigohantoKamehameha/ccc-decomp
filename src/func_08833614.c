@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct { char pad[0x7CD]; unsigned char active; char gap7CE[0xA]; float time; } State;
 extern unsigned char func_08833558(int);
 extern void *g_Sound;

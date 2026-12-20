@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct {
     char pad[0xCC4];
     short stats[2];

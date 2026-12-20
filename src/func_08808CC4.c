@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Actor Actor;
 typedef struct Node { Actor *actor; struct Node *next, *prev; } Node;
 struct Actor { char pad[12]; int order; char gap10[8]; int group; unsigned int flags; char gap20[0x8F0]; Node node; };

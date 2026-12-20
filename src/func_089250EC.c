@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Script { char pad0[8]; union { int *pc; char *str; }; } Script;
 typedef struct Actor { char p0[0x1C]; unsigned int f1C; char p20[0x8DC - 0x20]; unsigned int *f8DC; char p8E0[0x958 - 0x8E0]; int f958; char p95C[0x1BD0 - 0x95C]; int f1BD0; } Actor;
 int strlen(const char *s);

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Slot { void *p; int v; } Slot;
 typedef struct Tbl { Slot *s; unsigned int n; } Tbl;
 void func_089A1F84(Tbl *t, unsigned int i)

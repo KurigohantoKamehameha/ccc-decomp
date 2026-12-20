@@ -1,6 +1,7 @@
 #include "game/actor_flag_groups.h"
 #include "game/save.h"
 #include "game/funcs.h"
+#include "game/protos.h"
 
 typedef struct {
     FlagActor base;

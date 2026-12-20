@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Pack { void *f0; int count; } Pack;
 typedef struct Node {
     int f0;

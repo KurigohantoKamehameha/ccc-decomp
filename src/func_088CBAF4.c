@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef unsigned char undefined1;
 typedef unsigned int undefined4;
 typedef unsigned int uint;

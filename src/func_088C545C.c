@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef unsigned int undefined4;
 extern int g_Sound;
 int func_08805944();

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Seg { float a[3]; float b[3]; float len; unsigned char on; } Seg;
 typedef struct Trail { Seg *seg; unsigned int n; } Trail;
 typedef struct Vtx { float pos[3]; char pad[8]; unsigned char a; } Vtx;

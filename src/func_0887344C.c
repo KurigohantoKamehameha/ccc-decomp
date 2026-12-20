@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef unsigned int undefined4;
 extern int D_089B4CC8;
 extern int D_08A29A48;

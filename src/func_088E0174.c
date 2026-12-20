@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct Vec3i {
     float x, y, z;
     int w;

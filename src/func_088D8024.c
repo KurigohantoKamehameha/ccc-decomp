@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Ev { int busy; char pad4[0x1C0 - 4]; void *res; } Ev;
 extern char D_089BD79C[1];
 int sprintf(char *buf, const char *fmt, ...);

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct Vtx {
     float u, v;
     unsigned int color;

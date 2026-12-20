@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Obj { char pad[0x44]; int kind; } Obj;
 typedef struct Node { Obj *obj; struct Node *next; } Node;
 extern Node D_08B6C460;

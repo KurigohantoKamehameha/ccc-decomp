@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct S140 {
     int f0[0x23];
 } S140;

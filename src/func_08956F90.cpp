@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 #include "game/save.h"
 extern "C" char D_08A1FA58[1];
 extern "C" void func_08957138(void *);

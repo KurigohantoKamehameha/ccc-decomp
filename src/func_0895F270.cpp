@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct S1;
 struct S1 { char pad0[0xC]; int fC; };
 extern "C" int func_0895DE40(int);

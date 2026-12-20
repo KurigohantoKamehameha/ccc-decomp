@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct V3 { float x, y, z; };
 struct V { float x, y, z; int w; V() {} V(float a, float b, float c) : x(a), y(b), z(c) {} V(const V3 &p) : x(p.x), y(p.y), z(p.z) {} };
 struct A { char p[0xA40]; V pos; };

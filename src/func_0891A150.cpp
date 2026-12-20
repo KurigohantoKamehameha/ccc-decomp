@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 extern "C" {
 
 struct V { float x, y, z, w; V() {} V(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} V(const V &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };

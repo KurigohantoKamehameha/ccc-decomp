@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Binder { int f0; void *data; unsigned int size; } Binder;
 extern char D_089BE5C0[];
 extern char D_089BE5E0[];

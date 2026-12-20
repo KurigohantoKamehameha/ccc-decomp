@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct {
     char pad[0x50];
     char layout[0x36A0 - 0x50];

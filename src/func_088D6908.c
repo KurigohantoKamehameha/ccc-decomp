@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct { char name[0x84]; int id; } Ent;
 typedef struct { Ent a[15]; Ent b[15]; Ent c[15]; } O;
 int func_088D72D8(O *, int);

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Script { char pad0[8]; union { int *pc; char *str; }; } Script;
 typedef struct Area { char pad0[0x4C]; void **files; char pad50[0xE0 - 0x50]; } Area;
 typedef struct Field { char pad0[0xE4]; int area; } Field;

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct { char pad[0x1A0]; } State;
 extern const char D_089BBA68[1];
 extern State *D_08A293E8;

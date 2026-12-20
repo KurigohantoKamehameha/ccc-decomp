@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct __attribute__((aligned(16))) Vec { float x, y, z, w; };
 struct V3 { float x, y, z; };
 struct M { float m[16]; };

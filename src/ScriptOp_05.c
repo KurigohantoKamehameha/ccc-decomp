@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Ctx { char pad0[0x4C]; int *vars; } Ctx;
 typedef struct Script { char pad0[8]; int *pc; char padC[0xD4 - 0xC]; Ctx *ctx; } Script;
 int *ScriptOp_05(Script *s)

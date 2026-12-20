@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct O { char p[0x1BE0]; unsigned short cool; } O;
 extern void *Actor_FindByKind(int);
 extern int func_088270A0(void *);

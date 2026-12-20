@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 extern "C" char D_08A1FB10[1];
 extern "C" void func_08956E5C(void *, int);
 inline void *operator new(unsigned, void *p){ return p; }

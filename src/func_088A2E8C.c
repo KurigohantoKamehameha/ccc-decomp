@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct { char name[128], second[128]; int packed, state; } State;
 extern const char *D_08A28F24;
 extern void *memset(void *, int, unsigned int);

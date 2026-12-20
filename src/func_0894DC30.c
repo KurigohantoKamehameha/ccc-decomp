@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct V { float x, y, z; } V;
 void func_0894DC30(V *out, const V *p)
 {

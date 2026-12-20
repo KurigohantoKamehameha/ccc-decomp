@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct S1;
 struct S1 { char pad0[0xCD]; unsigned char fCD; char padCE[0x2]; int fD0; };
 extern "C" char D_089BD5E0[1];

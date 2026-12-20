@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/funcs.h"
+#include "game/protos.h"
 
 void func_08854D48(int, int *);
 

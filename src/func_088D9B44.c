@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef unsigned int undefined4;
 typedef unsigned int size_t;
 int func_088E4284();

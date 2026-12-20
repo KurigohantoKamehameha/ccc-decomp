@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct { int a, b; unsigned char c, d; } Request;
 typedef struct { char pad[0x50]; char layout[0x60]; char extra[0x9C]; char job[0x14]; int a,b; char gap168[0x138]; int mode; char gap2A4[0x15]; unsigned char enabled; } State;
 extern char D_08B65530[1];

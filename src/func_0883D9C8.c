@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct Slots { char p[8]; int id[4]; } Slots;
 typedef struct Battle { char p0[0x50]; Slots s; } Battle;
 short func_0883D9C8(int unused, int slot)

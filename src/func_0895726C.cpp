@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 extern "C" char D_08A1FA90[1];
 extern "C" int GameOver_GetResult(void);
 extern "C" void func_08957A04(void *);

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 extern "C" void* D_08B6C46C;
 extern "C" char D_08B6C460[];
 extern "C" int D_08B6C470;

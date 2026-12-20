@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct Entry88 {
     char pad0[0x10];
     int f10;

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct Hud {
     char pad00[0x740];
     int state;

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct P { int a; int b; char buf[0x200]; int c; unsigned char d; int e; unsigned char f; int g; char pad[0x80]; } P;
 typedef struct C { int p[3]; } C;
 typedef struct G { char p[0x4C]; void *f4C; } G;

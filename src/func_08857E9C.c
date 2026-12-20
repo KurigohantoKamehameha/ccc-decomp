@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 extern int g_Sound;
 int func_08873E34();
 int func_08874024();

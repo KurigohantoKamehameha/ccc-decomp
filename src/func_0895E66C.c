@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 #include "game/save.h"
 struct __attribute__((aligned(16))) Vec4 {
     float x, y, z;

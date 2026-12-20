@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct Matrix { float m[4][4]; };
 struct State { Matrix a, b, c, d, e, f; int id; unsigned char active; };
 extern "C" State *func_088103AC(State *state)

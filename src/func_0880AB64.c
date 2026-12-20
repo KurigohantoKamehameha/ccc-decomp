@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 #include "game/actor_effects.h"
 
 int func_088270A0(AttackOwner *);

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 struct Rc { int x; int y; int w; int h; };
 struct CmdR { int type; CmdR *next; int x0; int y0; int x1; int y1; };
 static inline void ClampI(int *v, int lo, int hi) { *v = *v < lo ? lo : (*v > hi ? hi : *v); }

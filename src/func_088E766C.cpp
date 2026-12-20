@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 extern "C" int D_08A29788;
 extern "C" void* D_08A2979C;
 extern "C" void func_088F0CC8(void*, int);

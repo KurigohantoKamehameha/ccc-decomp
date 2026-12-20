@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef unsigned int undefined4;
 int func_088866F4();
 undefined4 func_088861B8(undefined4 param_1, undefined4 *param_2)

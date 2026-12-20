@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/protos.h"
 typedef struct __attribute__((aligned(16))) {
     float x;
     float y;
