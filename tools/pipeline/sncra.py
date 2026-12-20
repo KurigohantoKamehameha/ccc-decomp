@@ -25,7 +25,7 @@ def frontend_args(cpp):
                          '-J' + os.path.join(inc, 'include_snc'), '-J' + os.path.join(inc, 'include')]
 
 
-def trace(name, path, flags, opts='-O2', extra=('-tt14,0xffffffff', '-tr14')):
+def trace(name, path, flags, opts='-O2', extra=('-tt14,0xf7ff', '-tr14')):
     src, fl = sdiff.pick(name, path, flags)
     cpp = fl != 'C'
     if cpp:

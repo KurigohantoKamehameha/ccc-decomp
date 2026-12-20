@@ -305,7 +305,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   `pspcfe` then `pspcor -O2 -b x.B -d x.D -j x.J -s x.s <trace flags>`):
   | flag | output |
   | --- | --- |
-  | `-tt14,0xffffffff` / `-tr14` | global register allocation: live ranges, priorities, colours, spills |
+  | `-tt14,0xf7ff` / `-tr14` | global register allocation: live ranges, priorities, colours, spills (bit 0x800 changes the allocation itself; never set it) |
   | `-tt20,0xffffffff` | local register allocation and spill reasons |
   | `-tt19,2048` / `-tt27,2048` | scheduler passes 1 and 2: each ready instruction with its priority |
   | `-tr19` / `-tr27` | dependency graph per block (register, memory and call edges) |
@@ -338,6 +338,11 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   before an inner block's locals was declared in the enclosing block.
 - climb.py's operand swap used to turn `a + b * c` into `b + a * c`; fixed, but climber outputs made
   before 2026-12-20 can contain such changes and should be checked before they are built on.
+
+- Global allocator priority is (uses + defs) / blocks spanned, weighted by loop depth; live ranges are
+  coloured in priority order. Function-wide constants (`OP_ILDLIT`, e.g. the literal 1) get live-range
+  pieces of their own and compete with variables: in Chara case 133 a hoisted 1 (2/7 = 0.286) beats
+  `aw` (6/23 = 0.261) for the last free register, so `aw` is spilled where the original keeps it.
 
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
