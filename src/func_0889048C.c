@@ -1,9 +1,9 @@
 #include "game/name_request.h"
 
-void func_0889048C(Screen *s)
+void func_0889048C(NameScreen *s)
 {
     if (s->nick >= 0) {
-        Request request;
+        NameRequest request;
         int i;
         request.index = s->request.index;
         for (i = 0; i < 12; ++i)

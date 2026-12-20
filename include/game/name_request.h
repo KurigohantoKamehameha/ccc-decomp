@@ -5,20 +5,20 @@ typedef struct {
     int index;
     char last[12], first[12], nick[12];
     unsigned char x, y;
-} Request;
+} NameRequest;
 
 typedef struct {
     char pad[0x2A8];
     char state[0x14];
-    Request request;
+    NameRequest request;
     char gap2E8[0x40];
     int first, last, nick;
     char gap334[0xC];
     unsigned char nextField;
-} Screen;
+} NameScreen;
 
-extern void Se_Play(int);
-extern void func_089A2388(void *, Request *);
+extern int Se_Play(int);
+extern void func_089A2388(void *, NameRequest *);
 extern const char *D_08A28C44;
 extern int memcmp(const void *, const void *, unsigned);
 extern void *memcpy(void *, const void *, unsigned);

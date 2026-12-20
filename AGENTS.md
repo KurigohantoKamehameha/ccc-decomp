@@ -45,6 +45,8 @@ which one each source uses. CRI middleware uses GCC 3.3.3. decomp.me has the sam
    matched code; `tools/fromtemplate.py` copies a template).
 2. Facts before writing: `python3 tools/pipeline/asmfacts.py NAME` (real signature, call arguments,
    field types, stack locals, jump-table order). `python3 tools/show.py NAME` prints the target asm.
+   Shared types: `python3 tools/m2ctx.py` writes build/ctx.h (all headers) and build/ctx.m2c.h (for
+   `m2c --context`); draft against these types instead of private struct copies.
 3. Test: `BT_ID=<n> BT_ACC=<dir> python3 tools/bt.py FILE`. Sections start with `//== NAME`,
    `//== NAME CPP` or `//== NAME XC`; `<<<a|||b>>>` expands to variants.
 4. Near misses: `tools/pipeline/climb.py FILE` (rewrites only the cases that still differ, using the

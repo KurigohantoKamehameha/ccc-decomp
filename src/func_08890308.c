@@ -1,8 +1,8 @@
 #include "game/name_request.h"
 
-extern void func_0889020C(Screen *);
+extern void func_0889020C(NameScreen *);
 
-void func_08890308(Screen *s)
+void func_08890308(NameScreen *s)
 {
     if (s->last == 0) {
         s->nextField = 0;
@@ -11,7 +11,7 @@ void func_08890308(Screen *s)
         return;
     }
     {
-        Request request;
+        NameRequest request;
         int i;
         request.index = s->request.index;
         for (i = 0; i < 12; ++i)

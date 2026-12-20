@@ -280,6 +280,9 @@ def m2c_draft(f: dict, protos: dict[str, str] | None = None, eabi: bool = False)
         p = Path(t) / "f.s"
         p.write_text(src, encoding="utf-8")
         cmd = [sys.executable, "-m", "m2c.main", "--target", "mipsee" if eabi else "mips", "--valid-syntax"]
+        shared = ROOT / "build" / "ctx.m2c.h"
+        if shared.exists():
+            cmd += ["--context", str(shared)]
         used = [n for n in (protos or {}) if n != f["name"] and n in src]
         if used:
             ctx = Path(t) / "ctx.h"

@@ -11,9 +11,9 @@ typedef struct {
     char pad[0x240];
     char layout[0xCC4 - 0x240];
     Selection selection;
-} Screen;
+} SelectScreen;
 
-static inline void BindPart(Screen *s, const int *ids, int slot, int index)
+static inline void BindPart(SelectScreen *s, const int *ids, int slot, int index)
 {
     int id = ids[index];
     int a = Layout_FindPart(s->layout, ids[slot]);

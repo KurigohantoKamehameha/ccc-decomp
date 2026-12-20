@@ -1,6 +1,6 @@
 #include "game/selection_parts.h"
 
-void Shop_SelectNext(Screen *s)
+void Shop_SelectNext(SelectScreen *s)
 {
     Selection *selection = &s->selection;
     int current = selection->current;

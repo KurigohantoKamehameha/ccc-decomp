@@ -5,10 +5,10 @@ extern int sprintf(char *, const char *, ...);
 extern const char D_089B847C[1], D_089B8488[1], D_089B8494[1], D_089B84A0[1], D_089B7FD0[1];
 extern void func_089A2314(void *, const char *, void *);
 
-void func_08890A6C(Screen *s)
+void func_08890A6C(NameScreen *s)
 {
     if (func_088BB34C(1)) {
-        Request request;
+        NameRequest request;
         int i;
         request.index = s->request.index;
         for (i = 0; i < 12; ++i)

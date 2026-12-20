@@ -5,7 +5,7 @@ extern int D_08A28F64[3];
 typedef struct { int first, current; } Slots;
 
 typedef union {
-    Screen screen;
+    SelectScreen screen;
     struct { char pad[0xCC4]; Slots slots; } data;
 } Panel;
 

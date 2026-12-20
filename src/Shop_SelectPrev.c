@@ -1,6 +1,6 @@
 #include "game/selection_parts.h"
 
-void Shop_SelectPrev(Screen *s)
+void Shop_SelectPrev(SelectScreen *s)
 {
     Selection *selection = &s->selection;
     int current = selection->current;
