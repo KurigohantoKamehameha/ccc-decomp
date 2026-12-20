@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-W=${1:-/tmp/g33}; HERE=$(cd "$(dirname "$0")" && pwd)
+W=${1:-$HOME/g33}; HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$W"; cd "$W"
 [ -d gcc ] || { git init -q gcc; cd gcc; git remote add origin https://github.com/gcc-mirror/gcc.git
   git fetch -q --depth 1 origin refs/tags/releases/gcc-3.3.3:refs/tags/gcc-3.3.3; git checkout -q gcc-3.3.3

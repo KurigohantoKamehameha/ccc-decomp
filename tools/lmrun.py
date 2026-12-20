@@ -23,7 +23,7 @@ def s16(v):
 GCC_DIR = os.environ.get('GCC_DIR', '/tmp/pspgcc')
 GCCS = {'gcc131': '1.3.1/lib/gcc-lib/psp/3.3.3+allegrex-2.2.1-psp-1.3.1/cc1',
         'gcc171': '1.7.1/lib/gcc-lib/psp/3.3.3+allegrex-2.2.2-psp-1.7.1/cc1',
-        'gcc33': os.environ.get('GCC33_CC1', '/tmp/g33/build/gcc/cc1')}
+        'gcc33': os.environ.get('GCC33_CC1', os.path.expanduser('~/g33/build/gcc/cc1'))}
 
 REGN = ['zero', 'at', 'v0', 'v1', 'a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3', 't4', 't5', 't6', 't7',
         's0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 't8', 't9', 'k0', 'k1', 'gp', 'sp', 'fp', 'ra']
