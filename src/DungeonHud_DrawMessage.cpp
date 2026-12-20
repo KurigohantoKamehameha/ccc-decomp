@@ -1,3 +1,4 @@
+#include "game/save.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -11,10 +12,9 @@ extern "C" {
 #endif
 int func_08805724(void);
 M2C_UNK PopupDialog_Draw(void *);
-extern M2C_UNK g_GameState;
 
 void DungeonHud_DrawMessage(void *arg0) {
-    if ((M2C_FIELD(&g_GameState, s32 *, 4) & 0x10) && (M2C_FIELD(arg0, s32 *, 0x26A4) != 0) && (func_08805724() == 0)) {
+    if ((g_GameState.flags & 0x10) && (M2C_FIELD(arg0, s32 *, 0x26A4) != 0) && (func_08805724() == 0)) {
         PopupDialog_Draw(((void *)((s8 *)arg0 + 0x14C0)));
     }
 }

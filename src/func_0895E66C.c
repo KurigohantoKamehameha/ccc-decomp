@@ -1,3 +1,4 @@
+#include "game/save.h"
 struct __attribute__((aligned(16))) Vec4 {
     float x, y, z;
     int w;
@@ -26,12 +27,8 @@ struct Obj {
     int f8;
     struct SubC *fC;
 };
-struct GameState {
-    int f0;
-    int f4;
-};
+
 extern struct GlobalA *D_08A27468;
-extern struct GameState g_GameState;
 void *Actor_FindByKind(int);
 void Actor_GetPos(void *, struct Vec4 *);
 void func_08963A2C(struct Obj *, struct Vec4 *, float);
@@ -68,7 +65,7 @@ void func_0895E66C(struct Obj *s) {
     }
     func_08965FD8();
     if (s->f4 & 1) {
-        if (g_GameState.f4 & 0x40) {
+        if (g_GameState.flags & 0x40) {
             func_0896081C(s);
         } else {
             func_08960BD8(s);

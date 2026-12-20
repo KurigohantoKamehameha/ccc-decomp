@@ -1,12 +1,12 @@
+#include "game/save.h"
 typedef struct Node { struct Obj *obj; struct Node *next; } Node;
 typedef struct Obj { char pad[0xEC]; unsigned int flags; } Obj;
 struct A { char p0[0xC]; int c; char p1[0x18 - 0x10]; int x18; int x1C; char p2[0x40 - 0x20]; int x40; char p3[0x70 - 0x44]; int x70; };
 struct ANode { struct A *a; struct ANode *next; };
 struct L { struct ANode head; char p[0x1C10 - 8]; };
 struct M { char p[0x910]; struct L l[4]; };
-struct GS { int x0; int flags; };
+
 extern struct M g_ActorMgr;
-extern struct GS g_GameState;
 extern char *g_FieldObjLists[1];
 int func_08805724(void);
 int func_088E043C(Obj *, struct A *);

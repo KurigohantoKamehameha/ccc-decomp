@@ -1,3 +1,4 @@
+#include "game/save.h"
 struct __attribute__((aligned(16))) Vec4 {
     float x, y, z, w;
 };
@@ -27,11 +28,7 @@ struct GlobalD {
     int f14;
     struct Obj *f18;
 };
-struct GameState {
-    int f0;
-    int f4;
-};
-extern struct GameState g_GameState;
+
 extern struct GlobalD D_08B5D290;
 int Script_Update(struct Obj *, int);
 void *Actor_FindById(void);
@@ -40,7 +37,7 @@ void Vfpu_Mat4Identity(struct Mat4 *);
 void Vfpu_Mat4Mul(struct Mat4 *, struct Mat4 *, struct Mat4 *);
 int func_088DEF0C(struct Obj *s) {
     int res;
-    if ((s->fEC & 0x10) && !(g_GameState.f4 & 0x10)) {
+    if ((s->fEC & 0x10) && !(g_GameState.flags & 0x10)) {
         return 1;
     }
     D_08B5D290.f18 = s;

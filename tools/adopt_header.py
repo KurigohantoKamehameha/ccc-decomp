@@ -135,10 +135,14 @@ def canon_map(header_text, tname):
     return out
 
 
+LOOSE = False
+
+
 def ptype(kind):
     if kind[0] == 'p':
         return 'p'
-    return PRIM[kind[1]][1]
+    k = PRIM[kind[1]][1]
+    return 'i' if LOOSE and k == 'u' else k
 
 
 HTEXT = ''
@@ -202,7 +206,7 @@ def adopt(path, glob, header, tname, cmap, dry):
             raise KeyError('m2c type ' + t)
         s, k = PRIM[t]
         c = cmap.get((off, s))
-        if not c or ptype(c[1]) != k:
+        if not c or ptype(c[1]) != ('i' if LOOSE and k == 'u' else k):
             raise KeyError('no canon at 0x%X/%d' % (off, s))
         return '%s.%s' % (glob, c[0])
 
@@ -232,8 +236,11 @@ def main():
     ap.add_argument('header')
     ap.add_argument('tname')
     ap.add_argument('--dry', action='store_true')
+    ap.add_argument('--loose', action='store_true', help='accept a signed/unsigned difference (verify!)')
     ap.add_argument('files', nargs='*')
     a = ap.parse_args()
+    global LOOSE
+    LOOSE = a.loose
     global HTEXT
     htext = HTEXT = open(os.path.join(ROOT, 'include', a.header)).read()
     cmap = canon_map(htext, a.tname)

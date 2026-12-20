@@ -1,3 +1,4 @@
+#include "game/save.h"
 struct __attribute__((aligned(16))) Vec4 {
     float x, y, z, w;
 };
@@ -30,11 +31,7 @@ struct Obj1 {
     char pad4[0x1E0 - 0x74];
     struct Mat4 f1E0;
 };
-struct GameState {
-    int f0;
-    int f4;
-};
-extern struct GameState g_GameState;
+
 int func_08805724(void);
 void *memcpy(void *, const void *, unsigned int);
 void func_08954C50(struct Obj0 *, struct Mat4 *);
@@ -43,7 +40,7 @@ static inline int check_flags(struct Obj0 *a0, struct Obj1 *p1) {
     int flag = 1;
     if (a0->f160 != 0x022C5000 && (p1->f1C & 0x20)) flag = 0;
     if (p1->f40 & 0x4000) flag = 0;
-    if (!(g_GameState.f4 & 0x40)) {
+    if (!(g_GameState.flags & 0x40)) {
         if (!(p1->f1C & 0x1000) && (p1->f1C & 4) && !func_08805724()) flag = 0;
     } else {
         if (!(p1->f1C & 0x1000) && (p1->f1C & 4)) flag = 0;
