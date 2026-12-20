@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 typedef struct { unsigned int f0; char pad[0x184 - 4]; int f184; int f188; int f18C; unsigned int f190; int f194; int f198; char tail[480 - 0x19C]; } Row;
 typedef struct { char p[0x88]; Row *rows; } Ctx;
 typedef struct Script { char p0[8]; int *pc; char pC[0xD4 - 0xC]; Ctx *ctx; } Script;
-int Script_Arg(Script *s, int a);
 int *ScriptOp_RenderAnim(Script *s)
 {
     int *pc = s->pc;

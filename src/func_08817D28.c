@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Actor { char pad[0x930]; struct Actor *first,*second; } Actor;
 typedef struct { char pad[8]; int id, model; char gap10[0xCB6]; short option; } Save;
 extern Save g_Save;
@@ -7,7 +8,6 @@ extern Actor *Chara_LoadModel(void *,void *,int,int,int,int,void *,short,void *,
 extern void Actor_SetPosVec(Actor *, void *);
 extern void Actor_SetRotY(Actor *, float);
 extern Actor *Actor_FindByKind(int);
-extern void Var_Set(int,int);
 void func_08817D28(int model)
 {
     Save *save = &g_Save;

@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 extern char g_Pad[1];
 extern int func_0890E9E8(void *, int);
-extern void Se_Play(int);
 int func_088BAF50(int *position, int max, int min)
 {
     int result = 0;

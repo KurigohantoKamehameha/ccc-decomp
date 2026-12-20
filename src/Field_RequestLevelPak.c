@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct BgField { char pad0[0x1A4]; int lvlA; int lvlB; } BgField;
 extern char D_08A1FBC0[1], D_08A1FBD8[1];
 extern char D_08B6CA30[0x40];
@@ -6,10 +7,8 @@ int func_0896B124(int id);
 int func_0896B24C(int id);
 int func_0896AAFC(int id);
 int func_0896AABC(int id);
-BgField *BgField_Get(void);
 void *memset(void *p, int c, unsigned int n);
 int sprintf(char *buf, const char *fmt, ...);
-void Pak_Request(char *path, int a, int b, int c, int d);
 int Field_RequestLevelPak(int id)
 {
     BgField *bg;

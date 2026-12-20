@@ -1,9 +1,9 @@
+#include "game/funcs.h"
 #include "game/save.h"
 typedef struct Fx { int d[6]; } Fx;
 extern unsigned char D_08A2B65A;
 extern unsigned char D_08A2B658;
 extern void *D_08A29B10;
-extern void Gfx_FlushDisplayLists(void);
 extern void func_089568F8(void);
 extern void func_08956948(void);
 extern void func_08956998(void);
@@ -19,7 +19,6 @@ extern void func_088EE6C0(void);
 extern void func_0894E5B4(void);
 extern void func_088E3178(void);
 extern void func_0883FCB0(void);
-extern void Gfx_WaitVblank(int);
 extern void func_089146E4(void *);
 extern void *func_08913E38(void);
 extern void func_08913E44(void *);

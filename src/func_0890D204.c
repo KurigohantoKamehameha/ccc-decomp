@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Pack { void *f0; int count; } Pack;
 typedef struct Node {
     int f0;
@@ -14,9 +15,6 @@ typedef struct Node {
     void (*freeFn)(void *);
 } Node;
 extern char D_089BE6B8[];
-void *Heap_Get(int);
-void *Heap_New(void *, unsigned int, int, int, char *, int);
-void Heap_Free(void *, void *);
 void *Heap_NewTagged(void *, unsigned int, int, int, char *, int);
 int func_088F00D8(Pack *);
 void *memset(void *, int, unsigned int);

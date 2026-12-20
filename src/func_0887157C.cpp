@@ -1,7 +1,6 @@
+#include "game/funcs.h"
 struct T { char pad[0x44]; void *vt; char p[0x50 - 0x48]; char a[0x60]; char b[4]; };
 extern "C" char D_08A2C558[1];
 extern "C" void *D_08A28760;
 extern "C" void func_0887170C(struct T *);
-extern "C" void List_Release(struct T *, int);
-extern "C" void Mem_Free(void *);
 extern "C" void func_0887157C(struct T *t, int f){ if (t) { t->vt = D_08A2C558; func_0887170C(t); D_08A28760 = 0; List_Release(t, 0); if (f & 1) Mem_Free(t); } }

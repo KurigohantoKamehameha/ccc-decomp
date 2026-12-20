@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct EventName {
     char name[128];
     unsigned char f80;
@@ -14,7 +15,6 @@ unsigned int strlen(const char *);
 int strcmp(const char *, const char *);
 int sprintf(char *, const char *, ...);
 void func_088D7268(void *owner, EventName *entry, const char *name, unsigned char type, int value);
-void Pak_Request(char *, int, int, int, int);
 void Event_RequestPak(Mgr *m, const char *name, int value, unsigned char type, unsigned char load) {
     char buf[256];
     int i, j;

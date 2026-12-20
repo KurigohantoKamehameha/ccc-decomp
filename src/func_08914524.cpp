@@ -1,10 +1,10 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef int s32;
 typedef signed char s8;
 typedef s32 M2C_UNK;
 void func_0890E8CC(void *, int, int);
-s32 SaveDialog_Start(void *);
 extern M2C_UNK g_Pad;
 void func_08914524(void *arg0)
 {

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct FsConfig { int f0, f4, f8, fC, f10, f14, f18, f1C, f20; } FsConfig;
 extern char D_089BE6B0[1], D_089BE6B8[1];
 extern void *D_08B6C450;
@@ -11,8 +12,6 @@ void func_089848B0(void *);
 void *memset(void *, int, unsigned int);
 int func_0896DDD4(FsConfig *, int *);
 int func_0896DF80(FsConfig *, void *, int);
-void *Heap_Get(int);
-void *Heap_New(void *, unsigned int, int, int, const char *, int);
 int func_08979D34(void);
 void Binder_Init(void);
 void func_0890B758(int);

@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef int s32;
 typedef s32 M2C_UNK;
-int Field_Get(void);
 M2C_UNK func_08969034(s32, s32, s32);
 void func_089684E8(s32 arg0, s32 arg1)
 {

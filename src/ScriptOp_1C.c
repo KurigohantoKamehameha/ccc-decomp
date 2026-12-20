@@ -1,11 +1,10 @@
+#include "game/funcs.h"
 typedef struct Script { char pad0[8]; int *pc; char padC[0x70 - 0xC]; int f70; int f74; } Script;
 typedef struct Inv { int f0; int count; } Inv;
 int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 int *Script_ReadOperand(Script *s, int *pc, int **a);
-int Item_CountOwnedInCategory(int cat);
 int func_08804978(int a, int b);
 int func_08804890(int a, int b, int c);
-Inv *Item_GetInv(int a, int b);
 int *ScriptOp_1C(Script *s)
 {
     int *a;

@@ -1,11 +1,7 @@
+#include "game/funcs.h"
 extern void *g_Sound;
 extern char D_089B8AC8[1];
 extern int D_08B65518[2];
-extern int File_Free();
-extern int LayoutRes_Unload();
-extern int Layout_Release();
-extern int Sound_FreeBank();
-extern int TexBank_Free();
 extern int FileRef_Free();
 extern int FileBuf_Release();
 extern int ResTable_Remove();

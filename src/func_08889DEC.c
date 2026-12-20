@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     char pad[0xCC4];
     short stats[2];
@@ -17,7 +18,6 @@ typedef union {
 
 extern const char *D_089B783C[10];
 extern const char D_089B7864[1], D_089B7874[1];
-extern int Layout_FindPart(void *, const char *);
 extern void func_089A176C(void *, void *);
 extern void Layout_Update(void *);
 extern void func_0888CB7C(void *);

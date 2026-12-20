@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct { char pad[0x40]; int persistent; } Save;
 typedef struct {
     void *persistent, *save, *state;
@@ -10,8 +11,6 @@ extern const char D_089A7AD8[1];
 extern void *D_08B64370;
 extern void Save_Reset(void), func_08806F50(void), func_08807D94(void);
 extern void func_0893A310(void (*)(void));
-extern void *File_Load(const char *, void *, void *, int, void *, void *);
-extern void Field_LoadLists(void), Field_LoadParamList(void), func_08833154(void), CharaTable_Load(void);
 extern void ParamTables_Load(void), MainMenu_LoadAssets(void), func_08894244(void), func_08873B6C(void), func_088E161C(void);
 void Game_LoadInitData(void)
 {

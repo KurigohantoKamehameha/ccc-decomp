@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct { char pad[0x14C]; char sequence[0x10]; int mode; } State;
 typedef struct { char pad[0x48]; char *task; } Resource;
 extern Resource *D_08A29B10;
@@ -6,7 +7,6 @@ extern void func_089A2E10(void *,int);
 extern void func_08914454(void *,int);
 extern int func_08914714(Resource *);
 extern int func_089153CC(void *,void *);
-extern void Flag_Set(int,int);
 extern void func_089A2DD0(void *,const char *,void *);
 void func_0889B4CC(State *s)
 {

@@ -1,5 +1,4 @@
-extern "C" void *Heap_Get(int);
-extern "C" void Heap_Free(void *, void *);
+#include "game/funcs.h"
 template<class T> struct R { T *p; R(T *q) : p(q) {} };
 
 struct O { int a, b; void *buf; };

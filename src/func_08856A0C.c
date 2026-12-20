@@ -1,7 +1,6 @@
+#include "game/funcs.h"
 extern void __vec_delete(void *, int, int, void (*)(void), int, int);
 extern void func_0889C980(void), Surface_Dtor(void), func_088B6764(void);
-extern void Layout_Delete(void *, int);
-extern void Mem_Free(void *);
 extern int FileBuf_Dtor();
 extern int func_08857F78();
 extern int func_08873DCC();

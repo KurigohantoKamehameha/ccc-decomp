@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 extern "C" {
 typedef struct Cfg { int v[7]; } Cfg;
 typedef struct Save { char p[0x40]; Cfg cfg; char p5C[0xAC - 0x5C]; int lang; } Save;
 extern void func_0890E804(void);
-extern void Heap_InitAll(int, int, int, int, int, int, int, int);
 extern void *Mem_NewFromHeap(int, unsigned int, int);
 extern void *D_08A27470;
 

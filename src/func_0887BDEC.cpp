@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 extern "C" {
 
 #include "game/menu_groups.h"
 
-extern int Flag_Get(int);
 extern int func_088866F4(int, int *, int *);
 
 int func_0887BDEC(MenuGroupData *data, int id, int selection)

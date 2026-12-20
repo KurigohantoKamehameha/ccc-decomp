@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/layout.h"
 
 typedef struct {
@@ -38,25 +39,17 @@ extern ScreenResources D_08B65598;
 extern int g_Sound;
 extern void func_0888CE4C(void *);
 extern void func_0889CBF8(void *);
-extern void Layout_Release(Layout *);
-extern int File_Free(int);
-extern int Sound_FreeBank(int, int);
 extern void FileRef_Free(ScreenResources *);
-extern void TexBank_Free(int);
 extern void ResTable_Remove(int);
-extern void LayoutRes_Unload(int);
 extern void __vec_delete(void *, int, int, void (*)(void *, int), int, int);
-extern void Mem_Free(void *);
 extern void func_0889C9E0(void *, int);
 extern void FileBuf_Dtor(void *, int);
 extern void func_089A3A90(void *, int);
 extern void Surface_Dtor(void *, int);
-extern void Layout_Delete(void *, int);
 extern void func_088BB8EC(void *, int);
 extern void func_08873DCC(void *, int);
 extern void func_088BA88C(void *, int);
 extern void Layout_Dtor(void *, int);
-extern void List_Release(void *, int);
 
 void ShopScreen_Dtor(PanelScreen *screen, int flags)
 {

@@ -1,8 +1,6 @@
+#include "game/funcs.h"
 typedef struct Scroll { unsigned int flags; int pad; int lines; int pos; int f10; int w; int h; } Scroll;
 typedef struct Item { char pad0[0x1C]; char *text; char pad20[4]; Scroll *scroll; char pad28[0x38 - 0x28]; float x; char pad3C[0x58 - 0x3C]; float y; } Item;
-int Text_Parse(char *s, int a, int b, int c, int d, int *e, int *f, int g, int *h, int *i, int j);
-char *TextBuf_Reserve(int n);
-char *Text_Expand(char *src, char *dst, int n);
 int DialogBox_DrawFullScreenArrow(void *v, Item *it, float *x, float *y)
 {
     Scroll *sc = it->scroll;

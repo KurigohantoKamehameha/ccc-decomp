@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct __attribute__((aligned(16))) { float x, y; } Point;
 typedef struct {
     Point position;
@@ -20,10 +21,8 @@ typedef struct {
 extern void *D_08A29A48;
 extern char D_08A2C798[1];
 extern int D_089B7628[1];
-void List_Init(void *, int);
 void Surface_Ctor(Surface *);
 void Surface_SetResource(Surface *, int);
-void List_PushBack(void *, void *);
 void func_0890F160(void *, int);
 
 Logo *Logo_Update(Logo *logo)

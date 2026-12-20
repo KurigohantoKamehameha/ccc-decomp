@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 typedef struct Script { char p0[8]; int *pc; char pC[0x44 - 0xC]; char *base; char p48[0x70 - 0x48]; int res; int res2; char p78[0xE0 - 0x78]; } Script;
 
@@ -11,10 +12,6 @@ int *Script_ReadOpOperand(Script *s, int *pc, int **a);
 int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 int *Script_ReadOperand(Script *s, int *pc, int **a);
 unsigned int strlen(const char *s);
-void Script_PrepareSub(Script *s, int a);
-int *Script_RunAt(Script *s, int *pc);
-Field *Field_Get(void);
-BgField *BgField_Get(void);
 void *Actor_FindByKind(int k);
 void *Actor_FindByName(int *name);
 void func_08968470(int a);
@@ -80,7 +77,6 @@ int func_08968A68(void);
 void func_08968984(void);
 void func_089601EC(BgField *b, int a);
 unsigned char func_0896B53C(void);
-void Flag_Set(int a, int b);
 #define SKIP() do { int *p_ = s->pc; int n_ = strlen((const char *)p_) + 1; s->pc = p_ + ((n_ + 3) & ~3) / 4; } while (0)
 int *ScriptOp_Field(Script *s)
 {

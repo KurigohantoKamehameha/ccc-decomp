@@ -1,11 +1,10 @@
+#include "game/funcs.h"
 typedef struct BgField { char pad0[0x1AC]; int res; } BgField;
 extern char D_08A20220[1], D_08A20238[1];
 extern unsigned char D_08A2B614;
 int func_0896B124(int id);
 int func_0896B24C(int id);
-BgField *BgField_Get(void);
 int sprintf(char *buf, const char *fmt, ...);
-void Pak_Request(char *path, int a, int b, int c, int d);
 int Field_RequestResidentPak(int id)
 {
     char a[256], b[256];

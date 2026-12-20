@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Dir { char pad0[0x1804]; char names[64][0x80]; int n; int f3808; } Dir;
 typedef struct Obj { char pad0[0x1C0]; char pak[0x40]; } Obj;
 void func_0895CAFC(Dir *d);
@@ -9,7 +10,6 @@ extern char D_08A1FE1C[1];
 int strlen(const char *s);
 int sprintf(char *buf, const char *fmt, ...);
 void Pak_ReleaseByName(char *path);
-void Pak_Release(char *path);
 void *memset(void *p, int c, unsigned int n);
 void func_0895E200(Obj *o)
 {

@@ -1,11 +1,10 @@
+#include "game/funcs.h"
 typedef unsigned int undefined4;
 extern int D_089B4CC8;
 extern int D_08A29A48;
 extern int D_08A2C5E8;
 int Surface_Ctor();
-int List_Init();
 int func_0890F160();
-int List_PushBack();
 int func_089A0304();
 int func_089A045C();
 undefined4 *func_0887344C(undefined4 *param_1, undefined4 param_2, undefined4 param_3)

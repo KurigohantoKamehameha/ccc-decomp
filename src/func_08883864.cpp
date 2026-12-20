@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 #include "game/asset_selection.h"
@@ -35,7 +36,6 @@ extern void func_0887CF58(Screen *);
 extern void func_0887D188(Screen *);
 extern void func_0887D210(Screen *);
 extern int func_088BACA4(int *, int, int, int);
-extern void Se_Play(int);
 
 void func_08883864(Screen *screen)
 {

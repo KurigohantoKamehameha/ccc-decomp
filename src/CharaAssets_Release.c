@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 
 typedef struct {
@@ -12,7 +13,6 @@ typedef struct {
 
 extern const char D_089B4C20[1], D_089B4C40[1];
 extern void Pak_ReleaseByName(char *);
-extern void Pak_Release(char *);
 extern void func_08872C90(void);
 extern int sprintf(char *, const char *, ...);
 

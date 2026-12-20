@@ -1,7 +1,6 @@
+#include "game/funcs.h"
 typedef unsigned int undefined4;
 typedef unsigned int uint;
-int *Chunk_Find(int *param_1, int param_2);
-uint Flag_Get(uint param_1);
 undefined4 func_088866F4(undefined4 param_1, undefined4 *param_2, undefined4 *param_3);
 undefined4 func_0887D65C(int param_1, int param_2)
 {

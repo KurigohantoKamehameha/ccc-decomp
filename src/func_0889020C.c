@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     int index;
     char last[12], first[12], nick[12];
@@ -12,7 +13,6 @@ typedef struct {
     int first;
 } Screen;
 
-extern void Se_Play(int);
 extern void func_089A2388(void *, Request *);
 extern const char *D_08A28C44;
 extern void *memcpy(void *, const void *, unsigned);

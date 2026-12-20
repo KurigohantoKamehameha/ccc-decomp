@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     char pad[0x44];
     const void *type;
@@ -11,7 +12,6 @@ extern "C" const char D_08A2CB78[1];
 extern "C" void *D_08A29200;
 extern "C" unsigned int D_08A29204;
 extern "C" int rand(void);
-extern "C" void List_Init(void *, void *);
 extern "C" void FileBuf_Ctor(void *);
 extern "C" void FileRef_Set(void *, void *, unsigned int);
 

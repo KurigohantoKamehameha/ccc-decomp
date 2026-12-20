@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Vtx {
     float u, v;
     unsigned int color;
@@ -29,8 +30,6 @@ struct TextObj {
 };
 struct TextObj *GfxCmd_New(int);
 void GfxCmd_Push(struct TextObj *, int, int);
-int Text_Parse(const char *, int, int, int, int, int, int, int, int, int *, int);
-void *Text_Expand(const char *, int, int);
 struct Vtx *sceGuGetMemory(int);
 int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsigned int color, float sx, float sy, int f18, unsigned int f1C, int a7, int s5, int s4, int s3) {
     if (str) {

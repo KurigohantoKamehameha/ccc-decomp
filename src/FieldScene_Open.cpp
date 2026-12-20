@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 #include "game/save.h"
 
 extern "C" char D_08A20338[];
-extern "C" void *Mem_New(unsigned int);
 struct T;
 extern "C" void func_0893AE60(T *, int, int, int);
 extern "C" void func_0893B054(T *, char *);

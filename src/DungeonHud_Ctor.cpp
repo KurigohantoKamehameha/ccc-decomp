@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Pos { float x, y; int z, w; };
 struct Item {
     Pos pos;
@@ -55,7 +56,6 @@ struct Obj {
 };
 extern "C" {
 extern char D_08A2CCB0[1];
-void List_Init(void *, int);
 void __vec_new(void *, int, int, void (*)(void *));
 void Surface_Ctor(void *);
 void FileBuf_Ctor(void *);

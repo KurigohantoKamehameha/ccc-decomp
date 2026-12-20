@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     char pad[0x18];
     int kind;
@@ -25,7 +26,6 @@ typedef struct {
 
 extern Sound *g_Sound;
 extern int func_088331D0(void *context, int second, int first);
-extern int Sound_PlayVoice(Sound *sound, int track, int channel, unsigned char pan, int options, int volume);
 
 void func_0884EBB8(Battle *battle)
 {

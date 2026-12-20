@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 
 typedef struct {
@@ -15,7 +16,6 @@ typedef struct {
 } ConfigScreen;
 
 extern void *memset(void *, int, unsigned int);
-extern void Difficulty_GetRates(int *, int *);
 extern void func_08806F90(SaveConfig *);
 extern void func_08895118(void *, int, int, int, int, int, int, int);
 

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/battle.h"
 #include "game/actor.h"
 
@@ -10,7 +11,6 @@ typedef struct {
 } SkillState;
 
 extern int func_0883CD00(void);
-extern short SkillData_Get26(int);
 extern float func_08826FE4(Actor *);
 
 int func_08865A84(SkillState *state, int skill, int slot)

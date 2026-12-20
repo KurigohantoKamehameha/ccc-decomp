@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 struct T;
 extern "C" struct T *D_08A2B620;
-extern "C" void *Mem_New(unsigned);
 extern "C" void FieldScene_Ctor(struct T *, unsigned char);
 extern "C" void func_08968060(struct T *);
 extern "C" void func_089681A0(unsigned char);

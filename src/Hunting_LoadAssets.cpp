@@ -1,10 +1,9 @@
+#include "game/funcs.h"
 #include "game/save.h"
-extern "C" void *Mem_New(int);
 inline void *operator new(unsigned n) { return Mem_New(n); }
 extern "C" void *func_088C4150(void *);
 struct Hunt { char d[0x4C]; Hunt() { func_088C4150(this); } };
 extern "C" int func_088C41E8(void *);
-extern "C" int TexBank_Load(char *, int, int);
 extern "C" int D_089BBFF0[1], D_089BBFF4[1];
 extern "C" char D_089BBFF8[1];
 extern "C" Hunt *D_08A29430;

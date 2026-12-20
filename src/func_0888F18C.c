@@ -1,5 +1,5 @@
+#include "game/funcs.h"
 extern char D_089B8354[1], D_089B7FC8[1];
-void Layout_ShowPartNamed(void *, const char *, int);
 void Layout_PlayMotion(void *, int, int, int);
 int Layout_IsMotionEnd(void *);
 void func_089A2380(void *, int);

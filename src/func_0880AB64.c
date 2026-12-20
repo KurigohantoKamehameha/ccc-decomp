@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 #include "game/actor_effects.h"
 
-int CharaId_Kind(void *);
 int func_088270A0(AttackOwner *);
 int Chara_GetHp(AttackOwner *);
 int func_08826B4C(AttackOwner *);

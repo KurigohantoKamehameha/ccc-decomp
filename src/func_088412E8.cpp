@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Data {
     char bytes[16];
 
@@ -10,7 +11,6 @@ struct State {
     Data *data;
 };
 
-extern "C" void *Mem_New(unsigned int size);
 extern "C" void func_0883DAE8(Data *data);
 extern "C" int func_0883DB38(Data *data, int first, float speed);
 extern "C" int func_0883DBAC(Data *data, int second);

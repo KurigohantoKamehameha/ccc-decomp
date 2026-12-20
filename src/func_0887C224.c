@@ -1,5 +1,5 @@
+#include "game/funcs.h"
 extern int func_088866F4(int id, int *flags, int *extra);
-extern int Flag_Get(int);
 int func_0887C224(void)
 {
     struct {

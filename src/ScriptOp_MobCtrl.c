@@ -1,15 +1,14 @@
+#include "game/funcs.h"
 typedef struct Mob { unsigned int flags; char p4[0x10]; int f14; char p18[4]; int *f1C; char p20[4]; int f24; } Mob;
 typedef struct { char p0[4]; int f4; char p8[0x14]; void *f1C; char p20[4]; Mob *mob; char tail[480 - 0x28]; } Row;
 typedef struct { char p[0x88]; Row *rows; } Ctx;
 typedef struct Script { char p0[8]; int *pc; char pC[0x70 - 0xC]; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; } Script;
 typedef struct { char p[0x84]; int f84; } Res;
-int Script_Arg(Script *s, int a);
 unsigned int strlen(const char *s);
 void ResTable_Add(int *name, int v);
 void ResTable_Remove(int v);
 Mob *Mob_Create(int a, Res *r, int b, int c, int d);
 void Mob_Delete(Mob *m);
-void Mob_Play(Mob *m, int a, int b, int c);
 void func_088E5DB4(Mob *m, int v);
 int *ScriptOp_MobCtrl(Script *s)
 {

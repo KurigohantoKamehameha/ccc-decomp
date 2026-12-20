@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Sound { void *buf; char pad[0x19C80 - 4]; void *vt; } Sound;
 extern void *D_08A2D098[];
 extern Sound *g_Sound;
@@ -5,7 +6,6 @@ void func_08912F38(Sound *);
 void func_08912FB4(Sound *);
 void func_08913248(Sound *);
 void func_089A51C0(Sound *);
-void Mem_Free(void *);
 void func_08911C9C(Sound *s, int flag)
 {
     if (s) {

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Off { int dx; int dy; } Off;
 typedef struct Vec { float x; float y; float z; } Vec;
 typedef struct Info { char pad0[0x24]; short w; short h; float ox; float oz; } Info;
@@ -8,7 +9,6 @@ typedef struct Map { int f0; Info *info; char pad8[0x14 - 8]; Room *rooms; char 
 extern Off D_08A29454[9];
 void *memcpy(void *d, const void *s, unsigned int n);
 int func_0896ACBC(int area);
-void SaveBit_Set(int bits, int x, int y);
 void func_088C5C84(Map *m, Vec *pos, int area)
 {
     Off offs[9];

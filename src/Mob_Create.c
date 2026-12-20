@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Mat4 { float m[16]; } Mat4;
 typedef struct Owner { char pad[0x50]; void *buf; char pad54[0x84 - 0x54]; int cap; } Owner;
 typedef struct Src { int f0; int f4; void *buf; } Src;
@@ -21,8 +22,6 @@ typedef struct Pool {
     int fC0;
     char padC4[0xD0 - 0xC4];
 } Pool;
-void *Mem_New(unsigned int);
-void *Mem_NewArray(unsigned int);
 void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Identity(Mat4 *);

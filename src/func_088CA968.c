@@ -1,4 +1,4 @@
-int Flag_Get(int);
+#include "game/funcs.h"
 typedef struct E { char p[0x7C]; int f7C; int f80; int f84; char p2[0x90 - 0x88]; } E;
 typedef struct O2 { char p[0x304]; E *tab; int n; } O2;
 E *func_088CA968(O2 *o)

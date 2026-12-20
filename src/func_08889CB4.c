@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct { int id; float time; } Request;
 typedef struct {
     char pad[0x49C];
@@ -20,7 +21,6 @@ extern void func_089A189C(void *, Request *);
 extern void func_0888B300(void *);
 extern void func_088A2AB4(void);
 extern void func_0888CFF4(void);
-extern void Equip_ReleasePack(void);
 void func_08889CB4(void)
 {
     State *obj = &D_08B65000;

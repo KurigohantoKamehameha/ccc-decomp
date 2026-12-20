@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/layout.h"
 
 typedef struct {
@@ -19,7 +20,6 @@ extern const char D_089B9FF0[1];
 extern void Layout_Setup(Layout *, int, int, int, int, int);
 extern void Layout_SetPartNamed(Layout *, const char *, int);
 extern int Layout_IsMotionEnd(Layout *);
-extern void Se_Play(int);
 extern void func_089A36D4(void *, int);
 extern void func_089A3694(void *, const char *, int);
 

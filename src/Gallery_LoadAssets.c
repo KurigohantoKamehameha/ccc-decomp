@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 typedef struct {void *a,*b;} Assets;
 extern Assets D_08B64F98;
 extern char D_089B6194[1],D_089B61B8[1],D_089B61DC[1],D_089B6200[1],D_089B5398[1],D_089B5350[1];
-extern int LayoutRes_Load(char *,int,int),ResTable_Add(char *,int),TexBank_Load(char *,int,void *),FileRef_Load(char *,void **,void **);
 extern void func_089A0C98(void *,char *,void *),FileRef_Set(void *,void *,void *);
 void Gallery_LoadAssets(char *s)
 {

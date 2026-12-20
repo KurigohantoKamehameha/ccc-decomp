@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -7,7 +8,6 @@ extern int D_089B8AD0;
 extern char D_089B8B00[1];
 int Osioki_MakePakPath();
 int func_0890D3C4();
-int Pak_Release();
 int func_089A2B48();
 
 void Osioki_ReleasePack(int param_1)

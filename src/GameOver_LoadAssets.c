@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern char D_089B62B0[1];
 extern char D_089B62D0[1];
 extern char D_089B62F0[1];
@@ -5,10 +6,6 @@ extern char D_089B6314[1];
 extern void *D_08A289A8;
 extern int D_08A289AC;
 
-extern void *LayoutRes_Get(int id, int mode);
-extern void *LayoutRes_Load(void *path, int id, void *mode);
-extern void *Mem_New(unsigned int size);
-extern int TexBank_Load(void *path, int id, int mode);
 extern void GameOver_Ctor(void *state);
 extern void GameOver_SetupLayout(void *state);
 extern void Mob_SetFrame(void *layout, int texture);

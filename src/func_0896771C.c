@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 typedef unsigned int undefined4;
 undefined4 CharaRes_AllReady(void);
 undefined4 MainMenu_GetInstance(void);
 void func_0888B3C0(int param_1);
-undefined4 Event_Get(void);
 void func_088D7D54(undefined4 param_1);
 void func_0891C164(int param_1);
 void func_089615D8(void);

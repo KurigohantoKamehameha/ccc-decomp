@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 extern "C" char D_11F4004[];
 extern "C" char D_11F4005[];
 struct T;
 extern "C" struct T *g_Event;
-extern "C" void *Mem_New(unsigned);
 extern "C" void func_088D9988(struct T *, int);
 extern "C" void func_088180B8(void);
 extern "C" void func_0895B1E8(void *);

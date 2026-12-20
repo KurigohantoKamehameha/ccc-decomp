@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct EventName {
     char name[128];
     unsigned char f80;
@@ -19,7 +20,6 @@ void *memcpy(void *, const void *, unsigned int);
 int sprintf(char *, const char *, ...);
 void func_088E430C(char *, char *);
 void Path_StripExt(char *, char *);
-File *File_Load(char *, int, int, int, int, int);
 void func_088D6AF0(Mgr *, File *, int);
 void func_088D6D7C(Mgr *, char *, int);
 void func_088D6E70(Mgr *, char *, int);

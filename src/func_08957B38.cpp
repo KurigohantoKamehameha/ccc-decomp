@@ -1,4 +1,4 @@
-extern "C" void *Heap_Get(int);
+#include "game/funcs.h"
 extern "C" void *Heap_NewTagged(void *, int, int, unsigned, const char *, int);
 extern "C" char D_08A1FB10[1];
 extern "C" void func_08956E5C(void *, int);

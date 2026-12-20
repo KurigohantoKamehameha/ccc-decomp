@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 typedef int s32;
 typedef signed char s8;
-int Layout_GetPart(void *, int);
 int func_088B8A24(void *, int);
 extern s32 D_08A29364;
 extern s32 D_08A29368;

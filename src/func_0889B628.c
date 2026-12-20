@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     char pad[0x2A0];
     int mode;
@@ -8,7 +9,6 @@ typedef struct {
     int area;
 } Field;
 
-extern Field *Field_Get(void);
 
 int func_0889B628(SaveMenu *menu)
 {

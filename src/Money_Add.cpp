@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 extern "C" {
 #include "game/save.h"
-extern int Var_AddClamp(int, int, int, int);
 
 void Money_Add(int n)
 {

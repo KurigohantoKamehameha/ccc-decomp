@@ -1,10 +1,10 @@
+#include "game/funcs.h"
 typedef struct O { void *f0; char pad[0x20]; char f24[0x24]; char f48[8]; char f50[8]; char f58[0xC]; void *f64; char pad2[8]; char f70[4]; } O;
 void func_088FAAE0(void *); void func_0890A778(void *); void func_089077D8(void *);
 void func_08907780(void *, int); void func_089A4F00(void *); void func_089A4E68(void *, int);
 void func_08988788(void *, int, int, void *, void *, int);
 void __vec_delete(void *, int, int, void *, int, int);
 void func_088E3BD8(void *, int); void func_0890A720(void *, int); void func_088FAA88(void *, int); void func_0890AC48(void *, int);
-void Mem_Free(void *);
 void func_088DE510(O *o)
 {
     if (o == 0) return;

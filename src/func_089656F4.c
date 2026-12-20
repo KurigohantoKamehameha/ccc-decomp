@@ -1,10 +1,10 @@
+#include "game/funcs.h"
 typedef unsigned int undefined4;
 typedef unsigned int uint;
 extern int D_08A2B5F0;
 extern int D_08A2B5F4;
 extern int D_08A2B5FC;
 extern int D_08A2B600;
-int Mem_NewArray();
 int memset();
 void func_089656F4(int param_1)
 {

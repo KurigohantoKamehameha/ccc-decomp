@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Equip {
     int w[0x2E];
 };
@@ -5,7 +6,6 @@ struct Slot {
     Equip equip;
     int value;
 };
-extern "C" int Equip_CountOwned(void);
 extern "C" Equip *func_08804C34(int, int);
 extern "C" int func_088BC09C(void);
 

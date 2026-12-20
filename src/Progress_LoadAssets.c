@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/layout.h"
 
 typedef struct {
@@ -12,9 +13,7 @@ typedef struct {
 
 typedef struct StateHandler StateHandler;
 
-extern void *LayoutRes_Load(const char *, int, int);
 extern int ResTable_Add(const char *, int);
-extern int TexBank_Load(const char *, int, int);
 extern unsigned int D_08A29338;
 extern void Layout_Setup(Layout *, int, int, int, int, int);
 

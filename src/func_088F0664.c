@@ -1,6 +1,5 @@
+#include "game/funcs.h"
 struct S0 { int f0; char pad4[0x4]; int f8; void *fC; };
-int File_Free(int);
-int Mem_Free(int *);
 int __vec_delete();
 int func_088F0388(int, int);
 int func_088F07F0();

@@ -1,12 +1,11 @@
+#include "game/funcs.h"
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
 typedef unsigned int undefined4;
 extern int D_08A29A48;
 extern int D_08A2D0A8;
-undefined4 *List_Init(undefined4 *param_1, undefined4 param_2);
 void func_0890F160(int param_1, int param_2);
-void List_PushBack(int param_1, int param_2);
 undefined4 *func_0891489C(undefined4 *param_1, undefined1 *param_2, int param_3);
 void func_08914C2C(int param_1, char *param_2);
 void func_08914C74(int param_1, char *param_2);

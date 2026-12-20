@@ -1,11 +1,10 @@
+#include "game/funcs.h"
 typedef struct { char name[128], second[128]; int packed, state; } State;
 extern const char *D_08A28F24;
-extern void TexBank_Free(int);
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned int strlen(const char *);
 extern void Pak_ReleaseByName(const char *);
-extern void Pak_Release(const char *);
 void func_088A2E8C(State *s)
 {
     char name[128];

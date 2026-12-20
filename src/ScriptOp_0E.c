@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Script { char pad0[8]; union { int *pc; char *str; }; } Script;
 typedef struct Area { char pad0[0x4C]; void **files; char pad50[0xE0 - 0x50]; } Area;
 typedef struct Field { char pad0[0xE4]; int area; } Field;
@@ -7,7 +8,6 @@ extern Area D_08B65670[1];
 int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 int *Script_ReadOpOperand(Script *s, int *pc, int **a);
 int strlen(const char *s);
-void File_Free(void *p);
 void func_088F6070(int a);
 void func_088F6040(int a, unsigned char b);
 int *ScriptOp_0E(Script *s)

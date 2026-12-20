@@ -1,4 +1,4 @@
-extern "C" int LayoutRes_Get(int, int);
+#include "game/funcs.h"
 extern "C" void func_088BA22C(int, const char *, int);
 extern "C" const char D_089A76A0[];
 

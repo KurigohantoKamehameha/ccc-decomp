@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     void *data;
     unsigned int size;
@@ -10,9 +11,7 @@ typedef struct {
 
 typedef struct StateHandler StateHandler;
 
-extern void *LayoutRes_Load(const char *, int, int);
 extern int ResTable_Add(const char *, int);
-extern int TexBank_Load(const char *, int, int);
 
 typedef struct {
     char pad[0x8EC];
@@ -30,8 +29,6 @@ extern const char D_089B506C[1];
 extern const char D_089B5088[1];
 extern const StateHandler D_089B4F40;
 extern const StateHandler D_089B4F30;
-extern int Task_SetState(AssetSequence *, const StateHandler *, unsigned char);
-extern void Task_SetPhase(AssetSequence *, int);
 
 void Equip_LoadAssets(Menu *menu)
 {

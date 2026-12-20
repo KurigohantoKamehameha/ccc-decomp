@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Slot {
     void *f0;
     int f4;
@@ -16,7 +17,6 @@ struct Obj { char pad[0x50]; struct Slot slots[5]; };
 struct Cam { char pad[0x50]; char f50[4]; };
 struct V4 { float x, y, z, w; };
 extern struct Cam *D_08A27468;
-void Mob_Play(void *, int, int, int);
 void func_088F3328(void *, struct V4 *, void *);
 int DungeonDamage_Add(struct Obj *o, void *p1, int p2, int p3, int p4, int p5) {
     int i;

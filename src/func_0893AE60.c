@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Scr { char pad[0x44]; int owner; char pad2[0xD4 - 0x48]; void *parent; char pad3[0xE0 - 0xD8]; } Scr;
 typedef struct Task { char d[0x1E0]; } Task;
 typedef struct Mgr {
@@ -19,13 +20,9 @@ typedef struct Mgr {
     char sub[1];
 } Mgr;
 extern char D_08A2D178[];
-extern void List_Init(void *, int);
-extern void Script_Init(void *);
 extern void func_0893ADE4(void *);
 extern void *__vec_new(void *, int, int, void *);
-extern void *Mem_NewArray(unsigned int);
 extern void *memset(void *, int, unsigned int);
-extern void RenderTask_Clear(void *);
 Mgr *func_0893AE60(Mgr *m, int count, int nscr, int ntask)
 {
     int i;

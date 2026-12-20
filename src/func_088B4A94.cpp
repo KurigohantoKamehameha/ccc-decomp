@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Vec4 {
     float x, y, z;
     int w;
@@ -25,10 +26,7 @@ extern "C" void func_08912538(void *);
 extern "C" int func_089564A4(void);
 extern "C" void func_089564D0(void);
 extern "C" void func_0895668C(void);
-extern "C" void File_Free(int);
 extern "C" void FileRef_Free(int *);
-extern "C" void LayoutRes_Unload(int);
-extern "C" void TexBank_Free(int);
 extern "C" void ResTable_Remove(int);
 extern "C" void Mob_Delete(int);
 extern "C" void func_0896C324(int);

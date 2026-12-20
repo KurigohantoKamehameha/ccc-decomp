@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 typedef struct Vec3 { float x, y, z; } Vec3;
 typedef struct Save { char p[8]; int f8; int fC; char p10[0x24 - 0x10]; int f24; int f28; char p2C[0x88 - 0x2C]; char family[0xC]; char given[0xC]; char nick[0xC]; char pAC[0xEB0 - 0xAC]; char servant[4]; } Save;
@@ -8,7 +9,6 @@ extern char D_089A7AE8[1], D_089A7AF0[1], D_089A7AF8[1];
 extern void Save_Reset(void);
 extern void func_088064D0(int);
 extern void *func_08823EF8(void);
-extern void ServantParam_Copy(void *, void *, int);
 extern int sprintf(char *, const char *, ...);
 
 void Save_InitNew(void)

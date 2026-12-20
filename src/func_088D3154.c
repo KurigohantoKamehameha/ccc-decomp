@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Item {
     int f00;
     int f04;
@@ -19,7 +20,6 @@ extern struct Str3 D_089BCF78[5];
 int func_088CDF44(struct Obj *);
 int func_088CDF7C(struct Obj *);
 int func_088CDFB4(struct Obj *);
-int Flag_Get(int);
 void func_088D3154(struct Obj *o) {
     float y;
     int n;

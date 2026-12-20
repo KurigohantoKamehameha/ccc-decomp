@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 typedef struct Slot { int kind; int x; } Slot;
 typedef struct M {
@@ -7,7 +8,6 @@ typedef struct M {
     int count;
 } M;
 
-int Var_Get(int);
 int func_08823EF8(int);
 void func_088147E8(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, unsigned char, int, int, unsigned char);
 void func_088D72FC(M *m, int kind, int a2, int a3)

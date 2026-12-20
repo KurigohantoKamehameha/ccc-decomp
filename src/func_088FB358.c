@@ -1,10 +1,10 @@
+#include "game/funcs.h"
 typedef unsigned char undefined1;
 typedef unsigned int undefined4;
 typedef unsigned int uint;
 int func_088FDE60();
 int func_088FEF5C();
 int func_08900EC0();
-int File_Load();
 int sceKernelDcacheWritebackRange();
 void func_088FB358(uint *param_1, undefined4 param_2, uint param_3, undefined1 param_4)
 {

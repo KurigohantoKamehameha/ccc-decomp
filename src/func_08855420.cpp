@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 extern "C" {
 #include "game/battle.h"
 extern int func_08828638(int, int);
-extern int Item_CountOwnedInCategory(int);
 extern int func_08855394(int);
 
 int func_08855420(int k)

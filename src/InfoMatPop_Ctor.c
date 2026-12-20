@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/layout.h"
 
 typedef struct Icon {
@@ -18,8 +19,6 @@ typedef struct {
 
 extern const char D_08A2C738[1], D_089B7140[1];
 extern void *D_08A29A48;
-extern void List_Init(void *, void *);
-extern void List_PushBack(void *, void *);
 extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern void func_089A112C(void *);
@@ -29,7 +28,6 @@ extern void func_089A1278(void *, const char *, int);
 
 extern int func_0888619C(int);
 extern int func_088866F4(int, int *, int *);
-extern void Flag_Set(int, int);
 
 Menu *InfoMatPop_Ctor(Menu *menu, int kind, int selection, int arg)
 {

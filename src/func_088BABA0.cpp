@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 extern "C" {
 #include "game/pad.h"
-void Se_Play(int);
 }
 
 static inline unsigned char Released(Pad *pad, int i) { return pad->btn[i].pressed == 0; }

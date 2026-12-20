@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Arr1 {
     int count;
     struct E1 { int f0; } **data;
@@ -11,11 +12,8 @@ extern struct Arr2 D_08B6CA28;
 extern void *g_Sound;
 extern void *D_08A2B540;
 extern unsigned char D_08A2B544;
-void Sound_FreeBank(void *, int);
-void Mem_Free(void *);
 void Mem_FreeHeap3(void *);
 void func_0895668C(void *);
-void File_Free(void *);
 void func_089594B8(void) {
     if (D_08B6CA20.count > 0 && D_08B6CA20.data) {
         int i;

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     char pad00[0x10];
     int step;
@@ -40,7 +41,6 @@ extern const char D_089B4D10[1];
 extern const char D_089B4D30[1];
 extern const char D_089B4D50[1];
 extern const char D_089B4D6C[1];
-extern int TexBank_Load(const char *, int, int);
 extern void Surface_SetResource(Surface *, int);
 
 void DeadEnd_LoadAssets(Menu *menu)

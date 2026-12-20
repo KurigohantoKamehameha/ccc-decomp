@@ -1,5 +1,4 @@
-extern "C" void *Heap_Get(int);
-extern "C" void *Heap_New(void *, int, int, int, const char *, int);
+#include "game/funcs.h"
 extern "C" void func_088FB184(void *);
 extern "C" void func_088FD4DC(void *, void *, int, int);
 extern "C" void func_088FD518(void *, void *);

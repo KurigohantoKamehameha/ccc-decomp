@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 typedef struct Sub { char p0[0x78]; int count; } Sub;
 typedef struct S {
@@ -15,7 +16,6 @@ void Event_LoadFiles(void *);
 void func_088D9800(S *);
 void func_088D9388(S *);
 int Field_HasFlag(int);
-unsigned int *Script_RunAt(void *, unsigned int *);
 Sub *func_0896852C(void);
 void Script_UpdateSub(Sub *, int);
 void func_0891FF2C(Sub *);

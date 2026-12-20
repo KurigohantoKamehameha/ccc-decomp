@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -11,9 +12,7 @@ int Layout_Ctor();
 int func_0889C9AC();
 int Layout_Init();
 int func_088BB8C4();
-int List_Init();
 int func_0890F160();
-int List_PushBack();
 int __vec_new();
 int func_089A12C0();
 int func_089A12F0();

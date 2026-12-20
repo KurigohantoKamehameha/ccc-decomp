@@ -1,5 +1,5 @@
+#include "game/funcs.h"
 typedef struct Layout { char b[0x60]; } Layout;
-int Layout_Release(void *);
 typedef struct S { Layout l[3]; } S;
 void LayoutSet_Release(S *s)
 {

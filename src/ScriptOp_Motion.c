@@ -1,11 +1,10 @@
+#include "game/funcs.h"
 typedef struct { char p[0xC]; int fC; int f10; int f14; int f18; } Font;
 typedef struct { char p0[0x1C]; char *text; int f20; Font *font; int f28; int f2C; char tail[480 - 0x30]; } Row;
 typedef struct { char p[0x4C]; int *vars; char p50[0x88 - 0x50]; Row *rows; } Ctx;
 typedef struct Script { char p0[8]; int *pc; char pC[0x44 - 0xC]; char *base; char p48[0x70 - 0x48]; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; } Script;
-int Script_Arg(Script *s, int a);
 int *Script_ReadOpOperand(Script *s, int *pc, int **a);
 int func_0893ADC8(Script *s, int a);
-int Text_Parse(char *s, int a, int b, int c, int d, int *e, int *f, int g, int *h, int *i, int j);
 int func_0893B884(Row *r);
 void func_0893B8B4(Row *r, int a);
 void func_0893B8C8(Row *r, int a);
@@ -21,7 +20,6 @@ void DialogBox_DrawFullScreenArrow(Script *s, Row *r, float *x, float *y);
 void func_0893B904(Row *r, int a, int b);
 void func_0893CB94(char *p);
 void func_0893BC7C(Script *s, Row *r);
-void Difficulty_GetRates(int *a, int *b);
 void func_0893BC00(int a);
 int *ScriptOp_Motion(Script *s)
 {

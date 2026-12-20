@@ -1,8 +1,7 @@
+#include "game/funcs.h"
 typedef struct {char pad[0x1C];int *mode;} Task;
 typedef struct {char pad[0x48];Task *task;} State;
 extern char D_089BB9E8[1],D_089BBA0C[1],D_089BBA34[1];
-extern int TexBank_Load(char *,int,void *),LayoutRes_Load(char *,int,int),ResTable_Add(char *,int);
-extern void *LayoutRes_Get(int,int);
 extern void func_088E4E24(void *,float *),Mob_SetFrame(void *,int),func_088E4C00(void *,int);
 extern Task *Mob_Create(int,void *,int,void *,void *);
 void AreaRoute_LoadAssets(State *s)

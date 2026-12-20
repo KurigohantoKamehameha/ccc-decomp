@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 struct Item {
     int kind;
     int id;
 };
-extern "C" int Item_CountOwnedInCategory(int);
 extern "C" Item *func_08804A78(int, int, int *);
 extern "C" int func_08805340(int, int, int);
 

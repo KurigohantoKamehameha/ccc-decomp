@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 
 typedef struct {
@@ -5,10 +6,7 @@ typedef struct {
     int selection;
 } VoiceMenu;
 
-extern int Flag_Get(int);
-extern int Flag_Set(int, int);
 extern void *g_Sound;
-extern void Sound_PlayVoice(void *, int, int, int, void *, int);
 
 void func_088AC744(VoiceMenu *menu)
 {

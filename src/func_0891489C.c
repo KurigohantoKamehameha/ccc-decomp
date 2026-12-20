@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Ent { signed char b[13]; unsigned char d; signed char e[2]; } Ent;
 typedef struct Tbl {
     int size;
@@ -16,7 +17,6 @@ typedef struct Tbl {
     int n;
     int sel;
 } Tbl;
-extern void *Mem_NewArray(unsigned int);
 extern void *memset(void *, int, unsigned int);
 Tbl *func_0891489C(Tbl *t, Ent *src, int n)
 {

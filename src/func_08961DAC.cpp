@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef int s32;
-int BgField_Get(void);
 void func_0895F64C(void *, int, int, int);
 void func_08961DAC(s32 arg0, s32 arg1, s32 arg2)
 {

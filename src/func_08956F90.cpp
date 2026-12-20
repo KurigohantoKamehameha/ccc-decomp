@@ -1,5 +1,5 @@
+#include "game/funcs.h"
 #include "game/save.h"
-extern "C" void *Heap_Get(int);
 extern "C" void *Heap_NewTagged(void *, int, int, unsigned, const char *, int);
 extern "C" char D_08A1FA58[1];
 extern "C" void func_08957138(void *);

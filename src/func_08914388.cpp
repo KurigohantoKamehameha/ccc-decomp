@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef int s32;
@@ -5,7 +6,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 void func_08914454(void *, int);
 int func_0891456C(void *);
-void SaveDialog_Finish(void *);
 int func_089153CC(void *, volatile unsigned char);
 void func_08914388(void *arg0)
 {

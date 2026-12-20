@@ -1,9 +1,9 @@
+#include "game/funcs.h"
 typedef struct { int index; char a[12], b[12], c[12]; unsigned char x,y; } Request;
 typedef struct {
     char pad[0x2A8]; char state[0x14]; Request request;
     char gap2E8[0x44]; int last,nick;
 } Screen;
-extern void Se_Play(int);
 extern void func_089A2388(void *, Request *);
 void NameEntry_MoveNickCursor(Screen *s)
 {

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -12,7 +13,6 @@ extern "C" {
 void * FileBuf_Ctor(void *);
 void * Surface_Ctor(void *);
 void Surface_SetResource(void *, int);
-void * List_Init(void *, int);
 extern s32 D_089BB8A8;
 extern M2C_UNK D_08A2CE00;
 

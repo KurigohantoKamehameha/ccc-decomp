@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct { float x, y, z; } __attribute__((aligned(16))) V3;
 typedef struct LRow { unsigned int f0; char p4[0x30 - 4]; int f30; char tail[480 - 0x34]; } LRow;
 typedef struct Layout { char p[0x88]; LRow *rows; } Layout;
@@ -7,14 +8,9 @@ typedef struct Script { char p0[8]; int *pc; char pC[0xD4 - 0xC]; Ctx *ctx; } Sc
 typedef struct { char p[0x10]; char *names; } Names;
 typedef struct { char p[0x8C]; Names *f8C; } Field;
 extern Field D_08B5D290;
-int Script_Arg(Script *s, int a);
 unsigned int strlen(const char *s);
 char *strcpy(char *d, const char *s);
 void *memset(void *p, int c, unsigned int n);
-void *Mem_NewArray(unsigned int n);
-void LayoutRes_Load(int *name, int a, int b);
-void LayoutRes_Unload(int a);
-Layout *LayoutRes_Get(int a, int b);
 void func_088E4838(int a, Layout *l);
 void Mob_SetFrame(Layout *l, int a);
 void func_088E4C00(Layout *l, int a);

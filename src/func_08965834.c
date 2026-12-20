@@ -1,9 +1,9 @@
+#include "game/funcs.h"
 typedef unsigned int undefined4;
 extern int D_08A2B5F0;
 extern int D_08A2B5F4;
 extern int D_08A2B5FC;
 int func_088DE510();
-int File_Free();
 void func_08965834(void)
 {
   int iVar1;

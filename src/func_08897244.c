@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/layout.h"
 
 typedef struct {
@@ -23,7 +24,6 @@ extern void func_089A28EC(AssetSequence *, const StateHandler *, unsigned char);
 extern const StateHandler D_089B89C8;
 extern int func_088975E0(Menu *);
 extern int func_08897648(Menu *);
-extern void Se_Play(int);
 
 void func_08897244(Menu *menu)
 {

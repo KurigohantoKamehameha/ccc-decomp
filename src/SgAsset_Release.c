@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     const char *basePath;
     void *data;
@@ -10,8 +11,6 @@ typedef struct {
 
 extern const char *D_08A28EB8;
 extern int SgAsset_IsLoaded(Asset *);
-extern void Pak_Release(const char *);
-extern void TexBank_Free(int);
 extern unsigned int strlen(const char *);
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);

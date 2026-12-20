@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Menu {
     char pad0[0x48];
     int f48;
@@ -28,7 +29,6 @@ void func_08965C94(void);
 void func_088BDB28(void);
 void func_088C4058(void);
 void DungeonDamage_Close(void);
-void TexBank_Free(int id);
 void func_08958458(int a);
 void func_08966C98(void);
 void func_08969E20(void);
@@ -40,7 +40,6 @@ void func_08961344(void);
 void func_08965CE8(void);
 void func_08965D20(void);
 void func_0893A9B0(void *p);
-void *Event_Get(void);
 void func_088D93D0(void *e);
 void func_08817F70(void);
 void func_08816E0C(void);

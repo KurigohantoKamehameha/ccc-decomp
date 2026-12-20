@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Dir { char pad0[0x1804]; char names[64][0x80]; int n; int f3808; } Dir;
 extern char D_08A1FE24[1], D_08A1FE34[1];
 void func_0895CAFC(Dir *d);
@@ -7,7 +8,6 @@ char *func_088E1BEC(char *name);
 char *strstr(const char *s, const char *t);
 int func_08872770(char *name);
 int func_08872A98(char *name);
-int TexBank_Load(char *path, int id, int mode);
 void func_0895E2E8(int a, int path)
 {
     Dir d;

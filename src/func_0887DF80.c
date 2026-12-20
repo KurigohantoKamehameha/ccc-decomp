@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 #include "game/menu_groups.h"
 
-extern int Flag_Get(int);
 
 int func_0887DF80(MenuGroups *groups, int id, int index)
 {

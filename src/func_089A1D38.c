@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 typedef struct Pair { int a; int b; } Pair;
 typedef struct Arr { Pair *p; unsigned int n; } Arr;
 void func_089A1E98(Arr *);
-extern void *Mem_NewArray(int size);
 extern void *memset(void *, int, unsigned int);
 int func_089A1D38(Arr *a, unsigned int n)
 {

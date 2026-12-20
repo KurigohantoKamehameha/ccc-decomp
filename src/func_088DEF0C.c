@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 struct __attribute__((aligned(16))) Vec4 {
     float x, y, z, w;
@@ -30,7 +31,6 @@ struct GlobalD {
 };
 
 extern struct GlobalD D_08B5D290;
-int Script_Update(struct Obj *, int);
 void *Actor_FindById(void);
 int func_0880A0E8(void *, int, struct Mat4 *);
 void Vfpu_Mat4Identity(struct Mat4 *);

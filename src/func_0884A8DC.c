@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 typedef unsigned char undefined1;
 typedef unsigned int undefined4;
 typedef unsigned int uint;
 undefined4 func_0883CC1C(undefined4 param_1);
-void Model_ShowShape(uint *param_1, char *param_2, volatile unsigned short param_3);
 void func_0884A8DC(int param_1, undefined4 param_2, undefined1 param_3)
 {
   undefined4 new_var2;

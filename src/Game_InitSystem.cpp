@@ -1,9 +1,9 @@
+#include "game/funcs.h"
 extern "C" {
 void sceKernelChangeCurrentThreadAttr(int, int);
 int sceKernelCreateCallback(const char *, void (*)(void), void *);
 void sceKernelRegisterExitCallback(int);
 void sceImposeSetLanguageMode(int, int);
-void Mem_InitHeaps(void);
 void func_0890E804(void);
 void Power_RegisterCallback(void);
 void func_0890E5A0(void (*)(void));
@@ -13,9 +13,7 @@ void func_0890C508(int (*)(void *));
 int func_088E0E7C(void *);
 void func_0890D9AC(void);
 void Gfx_SetClock(void);
-void *Mem_New(unsigned int);
 void func_08911BB0(void *);
-void List_Init(void *, int);
 void func_088E7048(int, int, int);
 void func_088E4398(void);
 void func_08914598(void *);

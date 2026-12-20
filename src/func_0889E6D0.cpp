@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef struct Entry {
@@ -8,7 +9,6 @@ typedef struct Menu {
     char pad[0x820];
     Entry entries[11][2];
 } Menu;
-int Flag_Get(int);
 Entry *func_0889E6D0(Menu *menu, int row, int column)
 {
     Entry *entry;

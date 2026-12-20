@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct __attribute__((aligned(16))) {
     float m[4][4];
 } Mat4;
@@ -14,8 +15,6 @@ typedef struct {
     int w;
     int h;
 } Cam;
-extern void *Camera_GetView(Cam *);
-extern void *Camera_GetProjection(Cam *);
 extern void *memcpy(void *, const void *, unsigned int);
 extern void func_08998BD4(Vec4 *, Mat4 *, Vec4 *);
 extern void Vfpu_Mat4Identity(Mat4 *);

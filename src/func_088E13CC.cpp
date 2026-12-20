@@ -1,4 +1,4 @@
-extern "C" void Mem_Free(void *);
+#include "game/funcs.h"
 
 extern "C" void func_088E13CC(void *p, int flag)
 {

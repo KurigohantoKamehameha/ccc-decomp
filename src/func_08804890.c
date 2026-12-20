@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 #include "game/save.h"
 
-extern int ItemParam_IndexOf(int, int);
 
 int func_08804890(int kind, int item, int delta)
 {

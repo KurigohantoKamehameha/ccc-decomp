@@ -1,12 +1,11 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-void Var_Set(int, int);
 int func_08806764(int);
-void Config_SetDefaults(void);
 M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK *);
 extern M2C_UNK g_Save;
 extern M2C_UNK D_67410;

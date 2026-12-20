@@ -1,4 +1,4 @@
-extern void *LayoutRes_Get(int, int);
+#include "game/funcs.h"
 extern void func_088B988C(int);
 extern void Mob_SetFrame(void *, void *);
 void *func_088B9964(int id, void *ptr, unsigned char reset, unsigned char load)

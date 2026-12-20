@@ -1,4 +1,4 @@
-int Var_Get(int);
+#include "game/funcs.h"
 unsigned int DayResult_GetStatColor(int p0, int p1) {
     unsigned int r = 0xFFFFFFFF;
     switch (p1) {

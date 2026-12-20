@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct X X;
 typedef struct O O;
 struct X
@@ -23,11 +24,8 @@ extern char D_089BD6D8[1];
 void Path_StripExt(void *, char *);
 void func_088E430C(char *, char *);
 int sprintf(char *, const char *, ...);
-int TexBank_Load(char *, int, int);
 void *memset(void *, int, unsigned int);
-void *LayoutRes_Load(char *, int, int);
 void *ResTable_Add(char *, int);
-void *LayoutRes_Get(int, int);
 void func_088E4E24(void *, float *);
 void Mob_SetFrame(void *, int);
 void func_088E4C00(void *, int);

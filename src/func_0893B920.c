@@ -1,10 +1,8 @@
+#include "game/funcs.h"
 typedef struct Scroll { int f0; int pad; int lines; int pos; int f10; int w; int h; } Scroll;
 typedef struct Item { char pad0[0x1C]; char *text; char pad20[4]; Scroll *scroll; } Item;
 typedef struct Clock { int f0; int dt; } Clock;
 typedef struct View { char pad0[0xD4]; Clock *clock; } View;
-int Text_Parse(char *s, int a, int b, int c, int d, int *e, int *f, int g, int *h, int *i, int j);
-char *TextBuf_Reserve(int n);
-char *Text_Expand(char *src, char *dst, int n);
 int func_0893B920(View *v, Item *it)
 {
     Scroll *sc = it->scroll;

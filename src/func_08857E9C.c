@@ -1,5 +1,5 @@
+#include "game/funcs.h"
 extern int g_Sound;
-int Chunk_Find();
 int func_08873E34();
 int func_08874024();
 int func_0887402C();

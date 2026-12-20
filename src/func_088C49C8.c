@@ -1,4 +1,4 @@
-void Pak_Request(char *, void *, int, void *, void *);
+#include "game/funcs.h"
 void func_08893FE4(int);
 extern char D_089BC030[1], D_089BC044[1];
 typedef struct O { char pad[0x50]; int f50; int f54; int f58; } O;

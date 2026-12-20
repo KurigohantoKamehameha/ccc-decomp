@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 typedef unsigned int undefined4;
 typedef unsigned int uint;
-int Mem_NewArray();
 undefined4 func_089A1DF8(int *param_1, uint param_2, int param_3)
 {
   int new_var;

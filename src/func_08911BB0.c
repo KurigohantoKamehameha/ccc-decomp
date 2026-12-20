@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Node { struct Node *next; struct Node *prev; int data; } Node;
 typedef struct Sound {
     Node *list;
@@ -16,7 +17,6 @@ typedef struct Sound {
 } Sound;
 extern void *D_08A2D098[];
 extern Sound *g_Sound;
-void *Mem_New(int);
 void bzero(void *, int);
 void func_08913134(Sound *);
 Sound *func_08911BB0(Sound *s)

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 #include "game/battle.h"
 typedef struct Pad Pad;
@@ -8,11 +9,9 @@ extern int func_088E12E4(Task *);
 extern void Pad_Update(Pad *);
 extern void func_0896C518(void);
 extern void func_088EE6C0(void);
-extern void Gfx_FlushDisplayLists(void);
 extern void func_088E3178(void);
 extern void func_0883FCB0(void);
 extern void func_088E2CD4(void);
-extern void Gfx_WaitVblank(unsigned char);
 
 void Frame_Run(void)
 {

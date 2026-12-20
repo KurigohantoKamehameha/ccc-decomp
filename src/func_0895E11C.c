@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Dir { char pad0[0x1804]; char names[64][0x80]; int n; int f3808; } Dir;
 typedef struct Obj { char pad0[0x1C0]; char pak[0x40]; } Obj;
 void func_0895CAFC(Dir *d);
@@ -6,7 +7,6 @@ void func_0895CB48(Dir *d, int a);
 
 void Field_MakeSubMapPakName(Obj *o, int path, char *out, int a, int b);
 void Path_StripExt(char *a, char *b);
-void Pak_Request(char *path, int a, int b, int c, int d);
 void *memset(void *p, int c, unsigned int n);
 void *memcpy(void *d, const void *s, unsigned int n);
 void func_0895E11C(Obj *o, int path, int a, int b)

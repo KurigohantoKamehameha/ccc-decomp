@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -11,12 +12,8 @@ extern int D_08A2C9B8;
 int Layout_Init();
 int Layout_Setup();
 int Layout_PlayMotion();
-int LayoutRes_Load();
 int ResTable_Add();
-int TexBank_Load();
-int List_Init();
 int func_0890F160();
-int List_PushBack();
 
 int ReizyuLeo_LoadAssets(int param_1)
 

@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 typedef unsigned int undefined4;
 extern char D_089BA520[1];
 extern int g_Sound;
-int Sound_PlayVoice(int param_1, int param_2, int param_3, char param_4, int param_5, int param_6);
 int rand(void);
 void func_088A7758(void)
 {

@@ -1,8 +1,7 @@
+#include "game/funcs.h"
 typedef struct Arr { int used; int size; int *data; int fC; int owner; } Arr;
 void *func_088E1A24(int, int);
 void *func_088E1AAC(int, int);
-void *Mem_New(int);
-void *Mem_NewArray(int);
 Arr *func_088F8278(int owner, int n, unsigned char pooled)
 {
     Arr *a;

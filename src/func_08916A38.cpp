@@ -1,8 +1,7 @@
+#include "game/funcs.h"
 template<class T> struct R { T *p; R(T *q) : p(q) {} };
 struct I { int v; I(int x) : v(x) {} };
 struct S { int f0; int f4; void *f8; char pc[0xC]; int f18; };
-extern "C" void *Heap_Get(int id);
-extern "C" void *Heap_New(void *, int, int, int, const char *, int);
 extern "C" float sceDisplayGetFramePerSec(void);
 extern "C" char D_08A1D2C8[];
 extern "C" int D_08ADFD54;

@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 #include "game/layout.h"
 
 struct Mob { unsigned int flags; };
 int func_088B6D18(Layout *);
-int Mob_Play(Mob *, int, int, int);
 void Layout_PlayMotion(Layout *layout, int motion, unsigned char restart, unsigned char loop)
 {
     Mob *mob = layout->mob;

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/layout.h"
 
 typedef struct Icon {
@@ -19,8 +20,6 @@ typedef struct {
 
 extern const char D_08A2CA88[1], D_089B9F30[1];
 extern void *D_08A29A48;
-extern void List_Init(void *, void *);
-extern void List_PushBack(void *, void *);
 extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern void func_089A3548(void *);

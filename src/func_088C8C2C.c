@@ -1,7 +1,6 @@
+#include "game/funcs.h"
 typedef struct Mob { int flags; char p[0x1C]; int anim; } Mob;
 typedef struct O { char p0[0x48]; Mob *mob; char p4c[0x54]; int fA0; char pa4[4]; int fA8; int state; } O;
-int Mob_Play(Mob *, int, int, int);
-int Se_Play(int);
 int func_08805944(void);
 void func_0890F1EC(O *, int);
 void func_088C915C(O *, int);

@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef int s32;
 typedef signed char s8;
-int Field_Get(void);
 s32 func_0896B8A0(void)
 {
   s32 temp_v0;

@@ -1,4 +1,4 @@
-int Var_Get(int);
+#include "game/funcs.h"
 int func_0896A8E8(int p0) {
     int res = -1;
     switch (p0) {

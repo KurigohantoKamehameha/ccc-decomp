@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     void *data;
     unsigned int size;
@@ -18,8 +19,6 @@ extern char D_089BA2D8[1];
 extern char D_089BA26C[1];
 extern char D_089BA290[1];
 extern char D_089BA2B4[1];
-extern void *LayoutRes_Load(void *path, int id, void *mode);
-extern int TexBank_Load(char *, int, int);
 extern int ResTable_Add(char *, int);
 extern int FileRef_Load(char *path, void **data, unsigned int *size);
 extern void FileRef_Set(AssetBuffer *buffer, void *data, unsigned int size);

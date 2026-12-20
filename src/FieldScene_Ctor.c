@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct O {
     char list[0x44];
     void *vt;
@@ -22,8 +23,6 @@ typedef struct O {
     unsigned char f200;
 } O;
 extern void *D_08A2D3A0[];
-int List_Init(void *, int);
-void Script_Init(void *);
 O *FieldScene_Ctor(O *o, unsigned char k)
 {
     int i;

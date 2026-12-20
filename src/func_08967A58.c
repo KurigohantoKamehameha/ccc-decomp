@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 typedef unsigned int undefined4;
 typedef unsigned int uint;
-uint *Script_RunAt(int param_1, uint *param_2);
 undefined4 func_08967A58(int param_1, int param_2)
 {
   int new_var;

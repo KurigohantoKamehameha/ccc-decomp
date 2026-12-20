@@ -1,5 +1,5 @@
+#include "game/funcs.h"
 typedef struct Script { char p0[8]; int *pc; char pC[0x44 - 0xC]; char *base; } Script;
-int Script_Arg(Script *s, int a);
 int *ScriptOp_Compare(Script *s)
 {
     int x = Script_Arg(s, s->pc[1]);

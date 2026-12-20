@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     void *data;
     int size;
@@ -11,7 +12,6 @@ extern int D_08A28474;
 
 extern int func_088E16F4(void);
 extern int func_088E162C(void **data, int *size);
-extern void *Mem_NewArray(int size);
 
 int func_0883FB48(void)
 {

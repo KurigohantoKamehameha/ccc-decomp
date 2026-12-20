@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     unsigned int f00;
     void *f04;
@@ -19,7 +20,6 @@ typedef struct {
 } Pad;
 extern void *g_Sound;
 extern Pad g_Pad;
-extern void Mob_Play(Mob *, int, int, int);
 extern void Sound_PlaySeIndex(void *, int, unsigned char, int, int, int);
 extern int func_088CBD48(Obj *);
 extern void func_0895C238(int, unsigned int, int, int);

@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef int s32;
-void Flag_Set(int, int);
 void func_08805B58(int);
 void func_08806A20(void)
 {

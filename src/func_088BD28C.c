@@ -1,4 +1,4 @@
-extern int Item_CountOwnedInCategory(int);
+#include "game/funcs.h"
 extern int *func_08804A78(int, int, int *);
 extern int func_088051CC(int, int, int);
 extern int func_08805248(int, int, int);

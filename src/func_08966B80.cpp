@@ -1,9 +1,9 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef int s32;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-int SkillData_Get12(int);
 s32 func_08820C68(M2C_UNK);
 s32 func_088286D4(s32, s32, M2C_UNK);
 extern s32 D_08A2B618;

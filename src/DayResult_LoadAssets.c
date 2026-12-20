@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -13,14 +14,10 @@ int func_088A2A78();
 int func_088BA304();
 int DayResult_Ctor();
 int func_088C939C();
-int Mem_New();
-int LayoutRes_Load();
-int LayoutRes_Get();
 int Mob_SetFrame();
 int func_088E4C00();
 void func_088E4E24(int param_1, float * param_2);
 int ResTable_Add();
-int TexBank_Load();
 int func_0890F1EC();
 
 void DayResult_LoadAssets(void)

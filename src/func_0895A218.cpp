@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct O { char pad[0x160]; int key; };
 struct Slot { int id; O *o; float f; int x; Slot() : id(-1), o(0), f(-1.0f), x(-1) {} };
 extern "C" Slot D_08B6CB00[1];
@@ -5,7 +6,6 @@ extern "C" int D_08B6CA70[1];
 extern "C" int D_08A2B550;
 extern "C" void func_08954C00(O *);
 extern "C" void func_0895668C(int);
-extern "C" void File_Free(int);
 extern "C" void func_0895A218(void)
 {
     int i;

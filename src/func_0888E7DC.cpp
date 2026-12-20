@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef int s32;
@@ -10,7 +11,6 @@ void func_0888E974(void *);
 void func_0888E9CC(void *);
 void Layout_TryPlayMotion(void *, int, int, int);
 int func_088B6CB4(void *, int);
-int Field_Get(void);
 void func_089A1B9C(void *, int);
 M2C_UNK Layout_Update(void *);
 void func_0888E7DC(void *arg0)

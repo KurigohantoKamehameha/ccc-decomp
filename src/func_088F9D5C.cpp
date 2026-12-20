@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef struct {
@@ -6,7 +7,6 @@ typedef struct {
     float x, y, z;
 } Vtx;
 extern void *sceGeEdramGetAddr(void);
-extern void *Mem_NewArray(unsigned int);
 extern unsigned int *func_088F98F0(unsigned int *, int, int, unsigned short, unsigned int);
 extern void sceKernelDcacheWritebackRange(void *, unsigned int);
 static inline int ilog2(int x) {

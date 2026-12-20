@@ -1,9 +1,8 @@
+#include "game/funcs.h"
 typedef struct { char pad[0xF0]; int selected; } State;
 extern void *Actor_FindByKind(int);
 extern void *func_088286D4(void *, int, int);
 extern int func_088BE73C(State *, void *);
-extern int SkillData_Get0E(void *);
-extern int SkillData_Get0C(void *);
 extern int func_088BFC2C(State *, int, int);
 int func_088BE534(State *s, int id)
 {

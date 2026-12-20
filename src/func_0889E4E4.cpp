@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef struct {
@@ -10,7 +11,6 @@ typedef struct {
     int count;
 } State;
 extern Item *func_0889E5AC(State *, int);
-extern int Flag_Get(int);
 extern int func_088A46A4(int);
 Item *func_0889E4E4(State *state, int id)
 {

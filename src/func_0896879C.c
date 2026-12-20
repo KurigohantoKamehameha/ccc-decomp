@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct S {
     int f0, f4;
     int a[4], b[4], c[4], d[4], e[4], f[4];
@@ -5,7 +6,6 @@ typedef struct S {
     int i[3];
     int j[4];
 } S;
-int Field_Get(void);
 S func_0896879C(void)
 {
     S s;

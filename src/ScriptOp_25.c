@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 typedef struct { int v; char p[20]; } Cell;
 typedef struct { char pad[0x150]; Cell c[1][20]; } Grid;
 typedef struct { char p[0x88]; Grid *grid; } Ctx;
 typedef struct Script { char p0[8]; int *pc; char pC[0xD4 - 0xC]; Ctx *ctx; } Script;
-int Script_Arg(Script *s, int a);
 void func_0891C068(Script *s, int a, int b, int c, int d, int e, int f, int mode);
 int *ScriptOp_25(Script *s)
 {

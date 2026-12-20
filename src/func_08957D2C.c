@@ -1,5 +1,5 @@
+#include "game/funcs.h"
 typedef struct Boot { char pad[0x48]; int step; } Boot;
-extern void Logo_LoadAssets(void);
 extern int func_08889600(void);
 extern void func_088895B8(void);
 extern void Title_LoadAssets(void);

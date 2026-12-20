@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -7,10 +8,7 @@ extern int D_08A2CB48;
 int FileBuf_Dtor();
 int func_08878D38();
 int Layout_Dtor();
-int Layout_Delete();
 int Surface_Dtor();
-int Mem_Free();
-int List_Release();
 int __vec_delete();
 int func_089A3F9C();
 

@@ -1,17 +1,14 @@
+#include "game/funcs.h"
 typedef struct { unsigned int f0; int f4; int f8; int fC; int f10; int f14; int f18; char tail[480 - 0x1C]; } Row;
 typedef struct { char p[0x84]; int count; Row *rows; } Ctx;
 typedef struct Script { unsigned int flags; char p4[4]; int *pc; char pC[0x70 - 0xC]; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; } Script;
-int Script_Arg(Script *s, int a);
 int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 unsigned int strlen(const char *s);
 void *__vec_new(void *p, int n, int size, void *ctor);
 void __vec_delete(void *p, int n, int size, void *dtor, int del, int x);
-void RenderTask_Clear(Row *r);
 int func_088F071C();
 int func_088F0724();
-void TexBank_Free(int a);
 void func_088F05A0(int a, int b);
-int TexBank_Load(const char *name, int a, int b);
 void func_088EDDF8(int a);
 void func_088EDE0C(int a);
 #define SKIP_STR(o) do { int *p_ = s->pc; int n_ = strlen((const char *)(p_ + (o))) + 1; s->pc = (int *)((char *)p_ + ((((n_ + 3) & ~3) / 4) * sizeof(int) + (o) * sizeof(int))); } while (0)

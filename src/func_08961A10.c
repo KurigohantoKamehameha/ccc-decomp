@@ -1,5 +1,5 @@
+#include "game/funcs.h"
 typedef unsigned int undefined4;
-int BgField_Get();
 undefined4 func_08964858(float param_1, void *param_2, float *param_3);
 undefined4 func_08961A10(float *param_1)
 {

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct P { int a; int b; char buf[0x200]; int c; unsigned char d; int e; unsigned char f; int g; char pad[0x80]; } P;
 typedef struct C { int p[3]; } C;
 typedef struct G { char p[0x4C]; void *f4C; } G;
@@ -8,7 +9,6 @@ X *func_0890B188(void);
 int func_08914714(G *);
 void FileBuf_Ctor(C *);
 void FileBuf_Load(C *, const char *);
-int *Chunk_Find(C *, int);
 int sprintf(char *, const char *, ...);
 void func_08914148(void *, P *);
 void FileBuf_Release(C *);

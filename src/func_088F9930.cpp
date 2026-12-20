@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/stl.h"
 extern "C" {
 struct Vec3 { float x, y, z, w; };
@@ -27,7 +28,6 @@ int func_088F9D5C(int);
 int func_088E3594(int);
 int func_088E3574(void);
 void *func_088E3518(int, const char *, int);
-void *Mem_NewArray(unsigned int);
 
 Fx *func_088F9930(int owner)
 {

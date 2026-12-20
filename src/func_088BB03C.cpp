@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 extern "C" {
 #include "game/pad.h"
-void Se_Play(int);
 unsigned char func_0890E978(Pad *, int);
 }
 

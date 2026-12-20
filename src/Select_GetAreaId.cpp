@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 extern "C" {
 
-int Flag_Get(int);
 int Select_GetAreaId(int p0, int p1) {
     switch (p1) {
     case 0: return 0x19;

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     char pad[8];
     int choice, phase;
@@ -6,7 +7,6 @@ extern Save g_Save;
 extern char D_089AF08C[1], D_089AF0A4[1], D_089AF0BC[1], D_089AF0D4[1];
 extern char D_089AF0EC[1], D_089AF104[1], D_089AF11C[1], D_089AF134[1];
 extern void NpcPack_Release(void), func_08817A90(void);
-extern int Pak_Request(const char *, int, int, void *, void *);
 int NpcPack_Request(int phase)
 {
     Save *save = &g_Save;

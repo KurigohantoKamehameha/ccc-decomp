@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 typedef unsigned int uint;
 extern char D_089A8238[1];
 extern char D_089A8244[1];
 extern char D_089A8250[1];
-int Model_ShowShape();
 void Actor_SetHair(int param_1, uint param_2, int param_3)
 {
   char *local_10[3];

@@ -1,8 +1,8 @@
+#include "game/funcs.h"
 typedef struct O { unsigned int flags; char p4[0xC]; char m10[0x2E0 - 0x10]; void *a; void *b; } O;
 extern void func_088E3550(void *);
 extern void Mem_FreeHeap3(void *);
 extern void func_088F2AD0(void *, int);
-extern void Mem_Free(void *);
 void func_088F9A94(O *o)
 {
     if (o->b) {

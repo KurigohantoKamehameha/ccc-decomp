@@ -1,9 +1,9 @@
+#include "game/funcs.h"
 typedef struct {
     int group;
     int id;
 } Entry;
 
-extern const Entry *Item_Find(int, int);
 extern int func_088BCB64(void);
 extern int func_088BCB9C(int, const Entry **, int *);
 

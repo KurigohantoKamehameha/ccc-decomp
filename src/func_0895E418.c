@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Dir { char pad0[0x1804]; char names[64][0x80]; int n; int f3808; } Dir;
 typedef struct Obj { char pad0[0x1C0]; char pak[0x40]; } Obj;
 void func_0895CAFC(Dir *d);
@@ -10,7 +11,6 @@ char *strstr(const char *s, const char *t);
 int strcmp(const char *a, const char *b);
 int func_08872770(char *name);
 int func_08872A98(char *name);
-void TexBank_Free(int id);
 int Actor_FindByName(char *name);
 void func_0895E418(int *path)
 {

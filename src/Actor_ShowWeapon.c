@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef unsigned int uint;
 extern char D_089A8128[1];
 extern char D_089A8138[1];
@@ -6,7 +7,6 @@ extern char D_089A8158[1];
 extern char D_089A8168[1];
 extern char D_089A8178[1];
 extern char D_089A8188[1];
-int Model_ShowShape();
 void Actor_ShowWeapon(int param_1, uint param_2, int param_3)
 {
   char *local_20[7];

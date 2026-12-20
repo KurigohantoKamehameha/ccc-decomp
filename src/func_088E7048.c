@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     void *f00;
     void *f04;
@@ -26,7 +27,6 @@ extern Pair *D_08B69AD8;
 extern Pair *D_08B69ADC;
 extern int D_08B69BC0[0x400];
 extern Entry10 D_08B6ABC0[0x80];
-extern void *Mem_NewArray(int);
 extern void *memset(void *, int, unsigned int);
 extern void func_088EDDC8(void);
 extern Obj08 *func_088F05A0(int, int);

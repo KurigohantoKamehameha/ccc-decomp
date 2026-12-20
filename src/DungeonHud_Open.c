@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern char D_089BBC88[1];
 extern char D_089BBCA4[1];
 extern char D_089BBCC4[1];
@@ -6,10 +7,6 @@ extern char D_089BBD08[1];
 extern char D_089BBD2C[1];
 extern void *g_DungeonHud;
 
-extern void *LayoutRes_Get(int id, int mode);
-extern void *LayoutRes_Load(void *path, int id, void *mode);
-extern void *Mem_New(unsigned int size);
-extern int TexBank_Load(void *path, int id, int mode);
 extern void DungeonHud_Ctor(void *hud);
 extern void DungeonHud_SetupLayout(void *hud);
 extern void Mob_SetFrame(void *layout, int texture);

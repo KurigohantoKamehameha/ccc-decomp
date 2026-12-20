@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -10,7 +11,6 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 void func_0891C164(void *);
-M2C_UNK Script_RunAt(void *, s32);
 
 void func_0893B170(void *arg0) {
     s32 temp_a0;

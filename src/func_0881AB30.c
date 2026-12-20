@@ -1,9 +1,8 @@
+#include "game/funcs.h"
 typedef struct Actor Actor;
 typedef struct SkillData SkillData;
 
 extern SkillData *func_088286D4(Actor *actor, int index, int category);
-extern int SkillData_Get12(SkillData *skill);
-extern int SkillData_Get08(SkillData *skill);
 extern int func_088270A0(Actor *actor);
 
 int func_0881AB30(Actor *actor, int *requiredCost)

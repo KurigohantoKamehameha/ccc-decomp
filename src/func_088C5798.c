@@ -1,9 +1,7 @@
+#include "game/funcs.h"
 #include "game/save.h"
 extern char D_08A2CDA0[1];
 extern int D_08A29448;
-int TriggerUse_ReleasePack(void *);
-void List_Release(void *, int);
-void Mem_Free(void *);
 typedef struct O { char pad[0x44]; void *vt; } O;
 void func_088C5798(O *o, int f)
 {

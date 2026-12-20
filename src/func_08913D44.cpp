@@ -1,4 +1,4 @@
-extern "C" void *Mem_New(int);
+#include "game/funcs.h"
 inline void *operator new(unsigned n) { return Mem_New(n); }
 struct X { char d[0x5F0]; X(int, int, int, int, int, int, int, unsigned short); };
 extern "C" X *D_08A29AA8;

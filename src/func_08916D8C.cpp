@@ -1,8 +1,7 @@
+#include "game/funcs.h"
 struct Sync { int flag; void *buf; };
 template<class T> struct R { T *p; R(T *q) : p(q) {} };
 extern "C" void func_08918B5C(void *p);
-extern "C" void *Heap_Get(int id);
-extern "C" void Heap_Free(void *heap, void *p);
 extern "C" int sceKernelDeleteEventFlag(int id);
 extern "C" int func_08916D8C(Sync *s)
 {

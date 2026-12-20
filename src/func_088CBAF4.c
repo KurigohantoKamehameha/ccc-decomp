@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef unsigned char undefined1;
 typedef unsigned int undefined4;
 typedef unsigned int uint;
@@ -5,11 +6,9 @@ extern int D_08A29A48;
 void func_0888CDD4(undefined4 param_1);
 void func_088B81F8(undefined4 param_1, undefined4 param_2);
 void func_088B8848(int *param_1, undefined4 param_2);
-int LayoutRes_Get(int param_1, int param_2);
 uint *Mob_Create(uint param_1, uint param_2, int param_3, uint param_4, int param_5);
 void func_0890F160(int param_1, int param_2);
 void func_0890F1EC(int param_1, undefined1 param_2);
-void List_PushBack(int param_1, int param_2);
 void func_088CBAF4(int param_1)
 {
   undefined4 uVar1;

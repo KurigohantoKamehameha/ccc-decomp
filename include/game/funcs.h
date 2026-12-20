@@ -1,6 +1,10 @@
 #ifndef GAME_FUNCS_H
 #define GAME_FUNCS_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void *Item_Find(int, int);
 void *Equip_Find(int, int);
 void *Item_GetByIndex(unsigned int);
@@ -239,5 +243,9 @@ int GameOver_ReleasePack(void);
 void Task_SetStateRef(void *, void *, unsigned char);
 int Task_SetState(int, void *, int);
 void Task_SetPhase(void *, int);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

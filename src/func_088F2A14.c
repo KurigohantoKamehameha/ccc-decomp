@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Cam {
     int f0, f4, f8, fC, f10;
     char p14[0x3C];
@@ -14,7 +15,6 @@ typedef struct Cam {
     float f2C0, f2C4, f2C8;
 } Cam;
 void *memset(void *, int, unsigned int);
-void Camera_SetFov(Cam *, float);
 Cam *func_088F2A14(Cam *c)
 {
     c->f0 = 0;

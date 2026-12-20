@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern char D_089B8580[1];
 extern char D_089B859C[1];
 extern char D_089B85B8[1];
@@ -13,11 +14,6 @@ typedef struct {
 } LoadingScreen;
 
 extern LoadingScreen *D_08A28C78;
-extern int LayoutRes_Get();
-extern int LayoutRes_Load();
-extern void *Mem_New();
-extern int Mob_Play();
-extern int TexBank_Load();
 extern int func_08894054();
 extern int func_088940F0();
 extern int func_088BA2D0();

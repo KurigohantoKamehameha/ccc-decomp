@@ -1,6 +1,6 @@
+#include "game/funcs.h"
 typedef unsigned int undefined4;
 extern int D_08A2A36C;
-int LayoutRes_Get();
 void func_0893BDC4(int param_1)
 {
   int iVar1;
