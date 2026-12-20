@@ -1,8 +1,7 @@
+#include "game/funcs.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 struct Layout { void *handle; };
 struct Point { float x; float y; Point() {} Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
-extern "C" int Layout_FindPart(Layout *, const char *);
-extern "C" void Layout_GetPartPos(Layout *, int, Point *);
 extern "C" Point *func_089986A8(Point *, const Point *, const Point *);
 inline Point operator+(const Point &a, const Point &b)
 {
@@ -49,7 +48,7 @@ extern "C" void func_08874124(Panel *panel)
 {
     if (panel->mode == 3 || panel->mode == 4 || panel->mode == 5 || panel->mode == 6) {
         Point pos(0.0f, 0.0f);
-        Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, D_08A287AC), &pos);
+        Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, (int)(D_08A287AC)), &pos);
         Point shift(0.0f, 0.0f);
         if (panel->shifted == 1) shift.y = 20.0f;
         func_088B7218(&panel->layout, D_089B4E20, &shift);

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 extern "C" const char *func_088054B8(void *, int);
 struct Layout { void *handle; };
@@ -7,14 +8,12 @@ struct Menu { char pad[0x60]; Layout layout; char pad2[0x2A4 - 0x64]; void *stri
 extern "C" const char *D_08A28C68;
 extern "C" float D_08B64FA0;
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
-extern "C" int Layout_FindPart(Layout *, const char *);
-extern "C" void Layout_GetPartPos(Layout *, int, Point *);
 extern "C" void Layout_DrawText(Layout *, const Point *, const Point *, const char *, Color, int, unsigned int);
 extern "C" void func_0888F934(Menu *menu)
 {
     Color color = Layout_GetPartColorNamed(&menu->layout, D_08A28C68);
     Point pos(0.0f, 0.0f);
-    Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, D_08A28C68), &pos);
+    Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, (int)(D_08A28C68)), &pos);
     pos.y += D_08B64FA0;
     Point size(19.0f, 19.0f);
     Label *label = &menu->label;

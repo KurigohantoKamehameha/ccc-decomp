@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 struct ResourceName {
     const char *name;
@@ -8,9 +9,6 @@ extern const ResourceName D_089B9460[8];
 extern const ResourceName D_089B92E0[4];
 extern const char *D_08A28EB4;
 void SgAsset_Release(void *);
-void TexBank_Free(int);
-void Pak_Release(const char *);
-void Mem_Free(void *);
 void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 unsigned int strlen(const char *);
@@ -24,7 +22,7 @@ static inline void ReleasePak(const char *name)
     char *end = path + length;
     const char *extension = D_08A28EB4;
     memcpy(end, extension, strlen(extension));
-    Pak_Release(path);
+    Pak_Release((int)(path));
 }
 
 void SgScreen_Dtor(void *screen, int flags)

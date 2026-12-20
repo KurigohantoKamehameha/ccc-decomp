@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -7,8 +8,6 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 Heap_Get(M2C_UNK);
-M2C_UNK Heap_Free(s32, s32);
 M2C_UNK sceKernelWaitThreadEnd(s32, M2C_UNK);
 extern s32 D_08A29A70;
 extern s32 D_08A29A78;
@@ -31,11 +30,11 @@ s32 func_08910164(void) {
             sceKernelWaitThreadEnd(temp_a0, 0);
         }
         if (*var_s1 != 0) {
-            Heap_Free(Heap_Get(0), *var_s1);
+            Heap_Free(Heap_Get(0), (void *)(*var_s1));
             *var_s1 = 0;
         }
         if (*var_s0 != 0) {
-            Heap_Free(Heap_Get(0), *var_s0);
+            Heap_Free(Heap_Get(0), (void *)(*var_s0));
             *var_s0 = 0;
         }
         var_s3 += 1;

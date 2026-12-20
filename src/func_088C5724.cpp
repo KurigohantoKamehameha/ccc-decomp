@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/save.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
@@ -10,9 +11,6 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void TriggerUse_RequestPack(void *);
-void * List_Init(void *, int);
-M2C_UNK List_PushBack(s32, void *);
 extern void *D_08A29448;
 extern s32 D_08A29A48;
 extern M2C_UNK D_08A2CDA0;
@@ -21,7 +19,7 @@ void *func_088C5724(void *arg0) {
     List_Init(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2CDA0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    List_PushBack(D_08A29A48, arg0);
+    List_PushBack(D_08A29A48, (int)(arg0));
     TriggerUse_RequestPack(arg0);
     D_08A29448 = arg0;
     g_GameState.flags = (s32) (g_GameState.flags | 0x100000);

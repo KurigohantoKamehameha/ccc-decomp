@@ -1,7 +1,7 @@
+#include "game/funcs.h"
 extern "C" {
 #include "game/save.h"
 extern int func_08805944(void);
-extern InvSlot *Item_GetInv(int, int);
 extern void *memcpy(void *, const void *, unsigned int);
 }
 extern "C" const int D_08A27430[7][2];
@@ -28,7 +28,7 @@ extern "C" int func_08806B38(int itemSlot)
     int chapter = RestrictIndex(func_08805944() - 1, low, 6);
     int slot = RestrictIndex(itemSlot, low, 1);
     int packedId = packedItems[chapter][slot];
-    InvSlot *entry = Item_GetInv(packedId >> 16, (unsigned short)packedId);
+    InvSlot *entry = (InvSlot *)(Item_GetInv(packedId >> 16, (unsigned short)packedId));
     if (entry && entry->count) {
         return 1;
     }

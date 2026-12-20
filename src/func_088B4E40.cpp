@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Mob {
     unsigned int flags;
 };
@@ -24,7 +25,6 @@ struct Shop {
 };
 extern "C" SaveMenu *D_08A29B10;
 extern "C" void *g_Sound;
-extern "C" void Mob_Play(Mob *, int, int, int);
 extern "C" void func_08914454(SaveSlot *, int);
 extern "C" int func_08914714(SaveMenu *);
 extern "C" int func_089153CC(void *, int);
@@ -37,7 +37,7 @@ extern "C" void func_088B4E40(Shop *shop)
 {
     switch (shop->state) {
     case 0:
-        Mob_Play(shop->mob, -1, 0, 0);
+        Mob_Play((int)(shop->mob), -1, 0, 0);
         func_08914454(D_08A29B10->slot, 1);
         shop->state = 10;
         break;
@@ -51,7 +51,7 @@ extern "C" void func_088B4E40(Shop *shop)
             int bgm = shop->bgm;
             func_08912388(g_Sound, bgm, 0x1A);
         } else {
-            Mob_Play(shop->mob, -1, 7, 0);
+            Mob_Play((int)(shop->mob), -1, 7, 0);
             shop->state = 50;
         }
         break;

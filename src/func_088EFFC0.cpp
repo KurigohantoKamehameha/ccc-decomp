@@ -1,7 +1,5 @@
-extern "C" void *Mem_New(unsigned);
-extern "C" void Mem_Free(void *);
+#include "game/funcs.h"
 extern "C" void *func_088E1A24(unsigned, int);
-extern "C" void *File_Load(void *, int, void *, int, void *, int);
 struct H {
     void *p;
     H() : p(0) {}
@@ -14,7 +12,7 @@ extern "C" H *func_088EFFC0(void *a, int b, void *c, int d, void *e, int f, unsi
     if (tmp) h = new (1) H;
     else h = new H;
     if (h) {
-        h->p = File_Load(a, b, c, d, e, f);
+        h->p = File_Load(a, b, (int)(c), d, (int)(e), f);
         if (h->p) return h;
         Mem_Free(h);
     }

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -9,9 +10,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void * List_Init(void *, int);
 void func_0890F160(void *, int);
-M2C_UNK List_PushBack(s32, void *);
 extern s32 D_08A29A48;
 extern M2C_UNK D_08A2D310;
 
@@ -19,7 +18,7 @@ void *func_08957E94(void *arg0) {
     List_Init(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2D310;
     M2C_FIELD(arg0, s32 *, 0x48) = -1;
-    List_PushBack(D_08A29A48, arg0);
+    List_PushBack(D_08A29A48, (int)(arg0));
     func_0890F160(arg0, 7);
     return arg0;
 }

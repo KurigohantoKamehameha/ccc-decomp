@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct {
     int f00;
     char pad04[0x1C];
@@ -23,7 +24,6 @@ typedef struct {
 extern "C" {
 extern void *g_Sound;
 extern Pad g_Pad;
-extern void Mob_Play(Mob *, int, int, int);
 extern void Sound_PlaySeIndex(void *, int, int, int, int, int);
 extern int func_0890E9E8(Pad *, int);
 extern void func_088CCF70(Menu *);
@@ -45,7 +45,7 @@ static inline void PlaySe2(int b, int id) {
 extern "C" void func_088CD0A8(Menu *a0) {
     switch (a0->fB0) {
     case 0:
-        Mob_Play(a0->f48, -1, 3, 0);
+        Mob_Play((int)(a0->f48), -1, 3, 0);
         a0->fB0 = 1;
         break;
     case 1:
@@ -64,7 +64,7 @@ extern "C" void func_088CD0A8(Menu *a0) {
             } else {
                 a0->fB0 = 0x14;
                 PlaySeB(3, false);
-                Mob_Play(a0->f48, -1, 4, 0);
+                Mob_Play((int)(a0->f48), -1, 4, 0);
             }
         } else if (func_0890E9E8(&g_Pad, 2) && a0->fBC >= 2) {
             a0->fB8--;

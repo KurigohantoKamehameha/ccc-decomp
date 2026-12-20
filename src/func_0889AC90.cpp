@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 struct Layout { void *handle; };
 struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
@@ -40,8 +41,6 @@ extern "C" void func_08874300(void *);
 extern "C" void func_0888CE88(Layout *);
 extern "C" void func_0889ABC8();
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
-extern "C" int Layout_FindPart(Layout *, const char *);
-extern "C" void Layout_GetPartPos(Layout *, int, Point *);
 extern "C" void func_0889AC90(Panel *panel)
 {
     func_089A2CE8(panel->sequence, panel);
@@ -53,7 +52,7 @@ extern "C" void func_0889AC90(Panel *panel)
     int *row = &panel->row;
     Color color = Layout_GetPartColorNamed(&panel->layout, D_089B8F94);
     Point pos(0.0f, 0.0f);
-    Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, D_08A28D9C), &pos);
+    Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, (int)(D_08A28D9C)), &pos);
     float y = pos.y + *row * 21.0f;
     panel->positionAndTint(color, pos, y);
     panel->pos = pos;

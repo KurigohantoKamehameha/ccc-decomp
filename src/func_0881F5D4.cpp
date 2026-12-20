@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 struct Item {char pad[0x3C];int skill;};
 struct Packet {
     unsigned char a;
@@ -12,13 +13,12 @@ struct Packet {
         f40=0; f38=0; f34=0; f30=0; f2C=0; f28=0; f24=0; f3C=0;
     }
 };
-extern "C" Item *Item_Find(int,int);
 extern "C" void *Actor_FindByKind(int);
 extern "C" int func_08966F44(int);
 extern "C" void func_08966CB4(int,int,int,int),func_0881F4C4(Packet *);
 extern "C" int func_0881F5D4(int category,int index)
 {
-    Item *item=Item_Find(category,index);
+    Item *item= (Item *)(Item_Find(category,index));
     if(item) {
         Actor_FindByKind(0);
         Packet p;

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 struct Item20 {
@@ -57,7 +58,6 @@ typedef struct {
 extern char D_08A2CEF0[1];
 extern void *D_08A29A48;
 extern char D_089BCDB0[1];
-extern void List_Init(Menu *, int);
 extern void Layout_Init(void *);
 extern void func_089A4758(void *);
 extern void Layout_Ctor(void *);
@@ -70,7 +70,6 @@ extern void func_088D3740(Menu *);
 extern void func_088D3AA0(Menu *);
 extern void func_088D3CB4(Menu *);
 extern void func_088D3F88(Menu *);
-extern void List_PushBack(void *, Menu *);
 extern void func_0890F160(Menu *, int);
 extern void func_089A48C0(void *, const char *, int);
 #define CLEAR_ITEMS(arr, n) \
@@ -124,7 +123,7 @@ Menu *func_088D0BA8(Menu *s) {
     func_088D3AA0(s);
     func_088D3CB4(s);
     func_088D3F88(s);
-    List_PushBack(D_08A29A48, s);
+    List_PushBack((int)(D_08A29A48), (int)(s));
     func_0890F160(s, 2);
     func_089A48C0(p110, D_089BCDB0, 0);
     return s;

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 #include "game/battle.h"
 
@@ -9,7 +10,6 @@ void func_08856A0C(int, int);
 void func_08912B70(int, int, int);
 void func_08840294(BattleUnit *, int);
 void func_0893A76C(int, int);
-int File_Free(int);
 void func_0884EBB0(Battle *);
 void func_0884EB68(Battle *);
 void func_089688B0(void *);
@@ -17,7 +17,6 @@ void func_089688E8(void *);
 void func_089684E8(int, int);
 void func_0882E114(void *, float);
 void func_0882E168(void *, float, int);
-void Sound_PlayVoice(int, int, int, int, int, int);
 void func_0881E170(void);
 
 void Battle_Cleanup(Battle *battle)
@@ -52,7 +51,7 @@ void Battle_Cleanup(Battle *battle)
     if (!(battle->flags & 4)) {
         if (battle->f31C != -1) {
             int play = 1;
-            Sound_PlayVoice(g_Sound, battle->f31C, 0, play, 30, 127);
+            Sound_PlayVoice((void *)(g_Sound), (char *)(battle->f31C), 0, play, (void *)(30), 127);
         }
     } else {
         func_08912B70(g_Sound, 0, 0);

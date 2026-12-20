@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 typedef struct Actor {
     char pad00[0xC];
     int f0C;
@@ -71,7 +72,6 @@ extern void func_0895B274(void);
 extern void func_08967D0C(Field *);
 extern int func_08823EF8(void);
 extern void func_08829348(Actor *, int, int, int);
-extern void *Event_Get(void);
 extern void func_088D7DCC(void *);
 extern int func_088337EC(int, int);
 }
@@ -168,7 +168,7 @@ extern "C" void func_08969A04(Field *a0, Actor *a1, Actor *a2, int a3, int a4) {
         a0->f1C4 = -1;
     }
     if (a4) {
-        void *ev = Event_Get();
+        void *ev = (void *)(Event_Get());
         if (ev) {
             func_088D7DCC(ev);
         }

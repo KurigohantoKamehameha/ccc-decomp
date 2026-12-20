@@ -1,12 +1,12 @@
+#include "game/funcs.h"
 struct Hp { int f0, f4, f8; unsigned char bC, bD; char p[2]; int f10; int f14; void *vt; Hp(); ~Hp(); };
 struct A { int f0; int n; char *p; };
 struct B { int n; char *p; };
 struct H { int na; int nb; int n8; int nC; A *a; B *b; char *f18; char *f1C; char *f20; char pad24[0x30 - 0x24]; char data[1]; };
-extern "C" H *File_Load(void *, int, void *, int, void *, int);
 extern "C" H *func_088F5D04(void *name, int mode)
 {
     Hp hp;
-    H *h = File_Load(name, mode, 0, -1, 0, 0);
+    H *h = (H *)(File_Load(name, mode, 0, -1, 0, 0));
     char *p;
     int i;
     if (h == 0)

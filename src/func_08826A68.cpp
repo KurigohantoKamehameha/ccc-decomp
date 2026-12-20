@@ -1,8 +1,7 @@
+#include "game/funcs.h"
 #include "game/actor_effects.h"
 extern "C" int Chara_GetKind(AttackOwner *);
 extern "C" void *func_088E1A24(unsigned int, int);
-extern "C" void *Mem_New(unsigned int);
-extern "C" void ServantAtk_Get(void *, void *);
 extern "C" void func_088245E8(void *, void *);
 
 extern "C" void func_08826A68(AttackOwner *actor)
@@ -14,7 +13,7 @@ extern "C" void func_08826A68(AttackOwner *actor)
         } else {
             actor->attack = Mem_New(58);
         }
-        ServantAtk_Get(actor->attack, actor->identity);
+        ServantAtk_Get(actor->attack, (int)(actor->identity));
         break;
     case 2:
         if (actor->special) {

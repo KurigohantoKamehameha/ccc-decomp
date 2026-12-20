@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 
 typedef struct {
@@ -11,11 +12,8 @@ typedef struct {
 } AssetSequence;
 typedef struct StateHandler StateHandler;
 
-extern void *LayoutRes_Load(const char *, int, int);
 extern int ResTable_Add(const char *, int);
-extern int TexBank_Load(const char *, int, int);
 extern int func_088B988C(int);
-extern void *File_Load(const char *, int, unsigned int *, int, int, int);
 
 typedef struct {
     AssetBuffer general;
@@ -69,15 +67,15 @@ void Sg_LoadAssets(Menu *menu)
         for (unsigned int index = 0; index < 5; ++index) {
             D_08B65540.images[index] = 0;
         }
-        if (!LayoutRes_Load(D_089B9C04, 0x429, 1) ||
-            !LayoutRes_Load(D_089B9C20, 0x42A, 1) ||
-            !LayoutRes_Load(D_089B9C3C, 0x42B, 1) ||
-            !LayoutRes_Load(D_089B9C58, 0x42D, 1) ||
+        if (!LayoutRes_Load((void *)(D_089B9C04), 0x429, (void *)(1)) ||
+            !LayoutRes_Load((void *)(D_089B9C20), 0x42A, (void *)(1)) ||
+            !LayoutRes_Load((void *)(D_089B9C3C), 0x42B, (void *)(1)) ||
+            !LayoutRes_Load((void *)(D_089B9C58), 0x42D, (void *)(1)) ||
             !ResTable_Add(D_089B9C74, 0x429) ||
             !ResTable_Add(D_089B9C90, 0x42A) ||
             !ResTable_Add(D_089B9CAC, 0x42B) ||
             !ResTable_Add(D_089B9CC8, 0x42D) ||
-            !TexBank_Load(D_089B9CE0, 0x258, 0)) {
+            !TexBank_Load((void *)(D_089B9CE0), 0x258, 0)) {
             func_089A3080(&menu->sequence, &D_089B9218, 0);
             break;
         }
@@ -92,7 +90,7 @@ void Sg_LoadAssets(Menu *menu)
     }
     case 1: {
         D_08B65540.records.size = 0;
-        D_08B65540.records.data = File_Load(D_089B9D00, 0, &D_08B65540.records.size, -1, 0, 0);
+        D_08B65540.records.data = File_Load((void *)(D_089B9D00), 0, (int)(&D_08B65540.records.size), -1, 0, 0);
         AssetSequence *sequence = &menu->sequence;
         const unsigned char *file = static_cast<const unsigned char *>(D_08B65540.records.data);
         if (!file || !D_08B65540.records.size) {

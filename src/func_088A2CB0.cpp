@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 #include "game/asset_selection.h"
 
 extern "C" {
@@ -9,7 +10,6 @@ struct AssetPaths {
 };
 
 void Pak_ReleaseByName(AssetPaths *);
-void Pak_Release(const char *);
 void func_088A2AB4(void);
 AssetSelection func_088A3E14(void);
 const char *MainMenu_MakeSgPakName(AssetSelection *);
@@ -23,7 +23,7 @@ int func_088A2CB0(AssetPaths *paths)
 {
     if (paths->state == 2) {
         Pak_ReleaseByName(paths);
-        Pak_Release(paths->first);
+        Pak_Release((int)(paths->first));
     }
     func_088A2AB4();
     AssetSelection selection;

@@ -1,3 +1,4 @@
+#include "game/funcs.h"
 extern "C" {
 #include "game/layout.h"
 
@@ -26,14 +27,12 @@ extern char D_08A2C9E8[1];
 extern void *D_08A29A48;
 extern char D_089B8EB0[1];
 extern char D_089B8EB8[1];
-void List_Init(void *, int);
 void Layout_Ctor(void *);
 void func_088BA844(void *, unsigned int, int, int, int);
 void FileBuf_Ctor(void *);
 void func_089A2C74(void *);
 void func_08873C34(void *);
 void func_088B97FC(void *);
-void List_PushBack(void *, void *);
 void func_0890F160(void *, int);
 void func_08874024(void *, int);
 void func_0887402C(void *, int);
@@ -63,7 +62,7 @@ Screen *func_0889AE04(Screen *screen, int kind, int first, int second)
     screen->f2B8 = 0;
     screen->f2B9 = 1;
     func_088B97FC(screen->member2BA);
-    List_PushBack(D_08A29A48, screen);
+    List_PushBack((int)(D_08A29A48), (int)(screen));
     func_0890F160(screen, 7);
     func_08874024(screen->display, 1);
     func_0887402C(screen->display, 4);
