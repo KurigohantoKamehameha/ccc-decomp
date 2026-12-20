@@ -1,3 +1,4 @@
+#include "game/save.h"
 typedef struct Sub { char p0[0x78]; int count; } Sub;
 typedef struct S {
     int st;
@@ -8,8 +9,7 @@ typedef struct S {
     void *obj;
     unsigned char skip;
 } S;
-typedef struct GameState { int f0; unsigned int flags; } GameState;
-extern GameState g_GameState;
+
 int Event_IsPakReady(S *);
 void Event_LoadFiles(void *);
 void func_088D9800(S *);

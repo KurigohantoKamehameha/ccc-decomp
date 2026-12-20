@@ -1,6 +1,6 @@
-typedef struct G2 { int a; unsigned int f; } G2;
+#include "game/save.h"
+
 typedef struct M { char p[0x34]; unsigned char b; } M;
-extern G2 g_GameState;
 extern M *D_08A28F48;
 extern void func_089686DC(int);
 void Shop_Close(void)
@@ -10,5 +10,5 @@ void Shop_Close(void)
         D_08A28F48 = 0;
     }
     func_089686DC(0);
-    g_GameState.f &= ~0x100000;
+    g_GameState.flags &= ~0x100000;
 }

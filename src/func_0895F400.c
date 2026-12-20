@@ -1,3 +1,4 @@
+#include "game/save.h"
 typedef struct V3 { float x, y, z; } V3;
 typedef struct Info {
     int f0; int f4; int f8; int fC;
@@ -11,10 +12,9 @@ typedef struct Info {
     V3 c;
     int on3;
 } Info;
-typedef struct GS { char pad[0x34]; int on; int f38; int f3C; int f40; } GS;
+
 typedef struct X { int on; int f4; char data[0x30]; } X;
 typedef struct O { char pad[0xA4]; int on; char pad1[8]; V3 a; char pad2[4]; V3 b; char pad3[4]; int fD0; char pad4[0x104 - 0xD4]; V3 c; } O;
-extern GS g_GameState;
 int func_08966098(int, Info *);
 X *func_0893CB60(void);
 void *memcpy(void *, const void *, unsigned int);
@@ -24,10 +24,10 @@ void func_0895F400(O *o, int id)
     X *x;
     if (!func_08966098(id, &info)) return;
     if (info.on0) {
-        g_GameState.on = info.on0;
-        g_GameState.f38 = info.f4;
-        g_GameState.f3C = info.f8;
-        g_GameState.f40 = info.fC;
+        g_GameState.ev[0] = info.on0;
+        g_GameState.ev[1] = info.f4;
+        g_GameState.ev[2] = info.f8;
+        g_GameState.ev[3] = info.fC;
     }
     if (info.on1 && (x = func_0893CB60()) != 0) {
         x->on = info.on1;

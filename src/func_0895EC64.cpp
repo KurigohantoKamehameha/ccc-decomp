@@ -1,6 +1,7 @@
+#include "game/save.h"
 extern "C" {
 
-struct GameState { int f0; unsigned int flags; };
+
 struct V3 { float x, y, z; };
 struct Mdl {
     char pad0[0x10];
@@ -28,7 +29,6 @@ struct Entry {
     int f2C;
 };
 struct Obj { int f0; unsigned int flags; int f8; int fC; };
-extern GameState g_GameState;
 int func_08996A84(void);
 void sceGuBlendFunc(int, int, int, int, int);
 void sceGuDisable(int, int);

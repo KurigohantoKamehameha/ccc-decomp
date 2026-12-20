@@ -1,9 +1,9 @@
+#include "game/save.h"
 extern "C" void *Heap_Get(int);
 extern "C" void *Heap_NewTagged(void *, int, int, unsigned, const char *, int);
 extern "C" char D_08A1FAC8[1];
 extern "C" void func_08956E5C(void *, int);
-struct G_D_08B5D228 { char p0[0x2C]; int f2C; };
-extern "C" struct G_D_08B5D228 g_GameState;
+
 inline void *operator new(unsigned, void *p){ return p; }
 struct A { A(){ func_08956E5C(this, 0); } int x[4]; };
 struct R { A *p; R(A *q) : p(q) {} };

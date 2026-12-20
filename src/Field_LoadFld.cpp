@@ -1,3 +1,4 @@
+#include "game/save.h"
 extern "C" {
 
 typedef struct __attribute__((aligned(16))) {
@@ -36,12 +37,8 @@ typedef struct {
     char pad84[0x11C];
     int f1A0;
 } Mgr;
-typedef struct {
-    char pad00[0x1C];
-    int f1C;
-} GameState;
+
 extern const char *D_08A2B584[0x1A];
-extern GameState g_GameState;
 extern char D_08A1FFC8[1];
 extern char D_08A1FFD8[1];
 extern void *memcpy(void *, const void *, unsigned int);
@@ -78,7 +75,7 @@ void Field_LoadFld(Mgr *s, Actor *a, int id) {
     return;
 found:
     idx = -1;
-    sprintf(buf1, D_08A1FFC8, g_GameState.f1C);
+    sprintf(buf1, D_08A1FFC8, g_GameState.area);
     Path_StripExt(hit, buf2);
     sprintf(buf0, D_08A1FFD8, buf1, buf2);
     for (int i = 0; i < s->f1A0; i++) {

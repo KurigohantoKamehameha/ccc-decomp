@@ -1,5 +1,5 @@
-struct G { int f0, f4, f8, fC, f10, f14, f18; };
-extern "C" G g_GameState;
+#include "game/save.h"
+
 extern "C" char D_08A20338[];
 extern "C" void *Mem_New(unsigned int);
 struct T;

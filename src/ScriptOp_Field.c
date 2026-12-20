@@ -1,10 +1,10 @@
+#include "game/save.h"
 typedef struct Script { char p0[8]; int *pc; char pC[0x44 - 0xC]; char *base; char p48[0x70 - 0x48]; int res; int res2; char p78[0xE0 - 0x78]; } Script;
-typedef struct { int f0; unsigned int f4; char p8[0x18 - 8]; int f18; int f1C; } GameState;
+
 typedef struct { char p[0xC]; int fC; char p10[0x1C - 0x10]; unsigned int f1C; char p20[0x88 - 0x20]; int f88; } FieldCfg;
 typedef struct { char p[0x48]; unsigned int f48; char p4C[0x70 - 0x4C]; int f70; char p74[0x80 - 0x74]; Script sub; char p160[0x1F1 - 0x160]; unsigned char f1F1; char p1F2[2]; int f1F4; int f1F8; int f1FC; } Field;
 typedef struct { char p[0x1B4]; int f1B4; int f1B8; int *f1BC; } BgField;
 typedef struct { char p[0xC]; float fC; } Obj;
-extern GameState g_GameState;
 extern FieldCfg D_08B5D290;
 extern void *g_Sound;
 int *Script_ReadOpOperand(Script *s, int *pc, int **a);
@@ -97,7 +97,7 @@ int *ScriptOp_Field(Script *s)
         func_089685D0(*a, *b);
         break;
     case 2:
-        r = g_GameState.f1C;
+        r = g_GameState.area;
         s->res = r;
         s->res2 = r;
         s->pc += 1;
@@ -393,7 +393,7 @@ int *ScriptOp_Field(Script *s)
         s->pc += 1;
         break;
     case 49:
-        func_0896B418(g_GameState.f1C);
+        func_0896B418(g_GameState.area);
         s->pc += 1;
         break;
     case 50: {

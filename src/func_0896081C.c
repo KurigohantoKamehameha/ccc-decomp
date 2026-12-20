@@ -1,3 +1,4 @@
+#include "game/save.h"
 typedef struct Sub { unsigned int flags; char p4[0x144 - 4]; unsigned char alpha; } Sub;
 typedef struct E {
     unsigned int flags;
@@ -14,8 +15,7 @@ typedef struct E {
 typedef struct Z { unsigned int *f0; char p4[0x6C]; char f70[4]; } Z;
 typedef struct X { Z **list; char p4[4]; int f8; } X;
 typedef struct S { char p0[8]; E *e; X *x; char p10[0xEC - 0x10]; int fEC; int fF0; } S;
-typedef struct G { int f0; } G;
-extern G g_GameState;
+
 void func_08965E58(void);
 int func_088F5A40(int);
 void func_088E3C8C(void *);

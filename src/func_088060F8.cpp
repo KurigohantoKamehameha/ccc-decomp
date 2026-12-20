@@ -1,3 +1,4 @@
+#include "game/save.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -11,10 +12,9 @@ extern "C" {
 #endif
 M2C_UNK Flag_Get(s32);
 s32 func_0896ACBC(s32);
-extern M2C_UNK g_GameState;
 
 void func_088060F8(s32 arg0) {
-    Flag_Get((func_0896ACBC(M2C_FIELD(&g_GameState, s32 *, 0x1C)) * 0xA) + arg0 + 0x10E1);
+    Flag_Get((func_0896ACBC(g_GameState.area) * 0xA) + arg0 + 0x10E1);
 }
 
 #ifdef __cplusplus

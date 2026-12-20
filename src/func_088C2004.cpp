@@ -1,7 +1,7 @@
+#include "game/save.h"
 extern "C" {
 struct Vertex { float u, v; unsigned int color; float x, y, z; };
-struct GS { char pad[0x1C]; int f1C; };
-extern GS g_GameState;
+
 extern void *memset(void *, int, unsigned int);
 extern void *Actor_FindByKind(int);
 extern void Gfx_DrawPoly(Vertex *, void *, void *, int, void *, int, float, float);
@@ -27,7 +27,7 @@ void func_088C2004(char *o)
         v[3].z = 0.0f;
         for (int i = 0; i < 4; i++) v[i].color = 0x64000000;
         Gfx_DrawPoly(v, 0, 0, -1, 0, 12, 0.0f, 0.0f);
-        func_088C65FC(func_0896182C(), o + 0x150, a + 0xA20, g_GameState.f1C, 999, 0xFF, 12, 0, 240.0f, 116.0f, 4.0f);
+        func_088C65FC(func_0896182C(), o + 0x150, a + 0xA20, g_GameState.area, 999, 0xFF, 12, 0, 240.0f, 116.0f, 4.0f);
     }
 }
 }
