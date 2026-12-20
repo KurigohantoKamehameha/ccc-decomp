@@ -8,7 +8,7 @@ extern void List_Release(void *, int);
 extern void Mem_Free(void *);
 
 typedef struct T { char p0[0x44]; void *vt; Iface i; int pad4C; char m50[0xB0 - 0x50]; char mB0[4]; } T;
-void func_088D5428(T *s, unsigned int flags)
+void PoemTask_Dtor(T *s, unsigned int flags)
 {
     if (s) {
         s->vt = D_08A2CF70;

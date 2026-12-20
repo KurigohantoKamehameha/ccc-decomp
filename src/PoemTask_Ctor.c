@@ -14,7 +14,7 @@ void List_PushBack(int param_1,int param_2);
 undefined4 * func_089A4AAC(undefined4 *param_1);
 void func_089A4BF8(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
-int func_088D5388(int param_1)
+int PoemTask_Ctor(int param_1)
 
 {
   List_Init(param_1,0);

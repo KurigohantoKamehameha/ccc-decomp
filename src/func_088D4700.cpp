@@ -3,7 +3,7 @@ extern char D_08A2CF20[1], D_08A2CF58[1], D_08A2D498[1], D_08A2CF70[1], D_08A2CF
 typedef struct Iface { void *vt; } Iface;
 inline void Iface_Dtor(Iface *i) { if (i) i->vt = D_08A2D498; }
 extern int D_08A29620;
-extern void func_088D4A54(void *);
+extern void Poem_Unload(void *);
 extern void func_088D9D70(void);
 extern void func_088BA88C(void *, int);
 extern void Layout_Delete(void *, int);
@@ -16,7 +16,7 @@ void func_088D4700(S *s, unsigned int flags)
     if (s) {
         s->vt = D_08A2CF20;
         s->i.vt = D_08A2CF58;
-        func_088D4A54(s);
+        Poem_Unload(s);
         D_08A29620 = 0;
         func_088D9D70();
         func_088BA88C(s->m110, 2);

@@ -10,7 +10,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK Layout_Release(s32);
-s32 func_088D4E70(void *);
+s32 Poem_GetTextId(void *);
 M2C_UNK LayoutRes_Unload(M2C_UNK);
 M2C_UNK func_088E5754(M2C_UNK);
 M2C_UNK TexBank_Free(s32);
@@ -20,14 +20,14 @@ M2C_UNK func_089564D0(u8);
 M2C_UNK func_0895668C(s32);
 extern s32 g_Sound;
 
-void func_088D4A54(void *arg0) {
+void Poem_Unload(void *arg0) {
     s32 var_s1;
     u8 temp_a0;
     void *var_s0;
 
     Layout_Release(((void *)((s8 *)arg0 + 0xB0)));
     Layout_Release(((void *)((s8 *)arg0 + 0x50)));
-    TexBank_Free(func_088D4E70(arg0));
+    TexBank_Free(Poem_GetTextId(arg0));
     func_088E5754(0x419);
     func_088E5754(0x418);
     LayoutRes_Unload(0x40F);

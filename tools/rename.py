@@ -62,6 +62,16 @@ def apply(pairs):
         if t != s:
             open(full, 'w').write(t)
     matches.save(rows)
+    extra = [os.path.join(ROOT, 'symbols', 'modules.tsv'), os.path.join(ROOT, 'symbols', 'jp.txt')]
+    for d, _, fs in os.walk(os.path.join(ROOT, 'include')):
+        extra += [os.path.join(d, f) for f in fs if f.endswith(('.h', '.hpp'))]
+    for full in extra:
+        if not os.path.exists(full):
+            continue
+        s = open(full).read()
+        t = pat.sub(lambda m: ren[m.group(1)], s)
+        if t != s:
+            open(full, 'w').write(t)
     return ren
 
 
