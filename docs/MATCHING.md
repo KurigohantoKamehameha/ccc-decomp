@@ -349,6 +349,16 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   `int second = 1; int current = slot; ... else if (current == second)`; the generated compare is still
   `ori a0, zero, 1; bne`, but the constant is no longer hoisted ahead of the loop.
 
+- From finishing ScriptOp_Chara:
+  - A global read that the target places in a branch delay slot, ahead of an if/else, may be read
+    separately inside both branches in the source (`func(g_Save.f8)` in each arm); SNC merges and hoists it.
+  - In `x & m` SNC orders the operands by kind: a constant (even a hoisted one in a saved register) goes
+    second, a variable first. Write the literal (`& ~3`) when the target has the mask second.
+  - Loads from one struct and address computations (`&g_Save.fCC4`) follow source order when priorities
+    tie; if the base pointer must die in a temporary, put the address computations before the last load.
+  - A batch of permutations through the parallel runner (claude-wip/prun.py, exact count mode) finds these
+    in a minute; Codex plus the runner finished a 6002-instruction function from 98%.
+
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
   copyp=2, fcm=1, flow=1, inllev=0, mopt=3, reg=1, sched=2, unroll=0, xopt=2, zone=1. `-O3` only
