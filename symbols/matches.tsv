@@ -251,6 +251,7 @@ src/ScriptOp_25.c	0891E19C	SNC 1.2.7503.0	-O2
 src/ScriptOp_31.cpp	08925434	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_33.cpp	0892548C	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_Battle.c	08938C6C	SNC 1.2.7503.0	-O2
+src/ScriptOp_Chara.cpp	0892575C	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_Compare.c	0891BB08	SNC 1.2.7503.0	-O2
 src/ScriptOp_Control.cpp	0891A434	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_ExtData.c	0891F238	SNC 1.2.7503.0	-O2

@@ -1,0 +1,2597 @@
+extern "C" float sceVfpuScalarAtan2(float, float);
+struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3(const V3 &o) : x(o.x), y(o.y), z(o.z) {} } __attribute__((aligned(16)));
+struct Actor { char p0[0xC]; int slot; char p10[4]; int f14; int f18; unsigned int flags; unsigned int f20; int f24; int f28; int f2C; char p30[4]; int f34; char p38[4]; unsigned int f3C; unsigned int f40; char p44[8]; unsigned int f4C; char p50[0x70 - 0x50]; int f70; int f74; int f78; char p7C[0xE4 - 0x7C]; int fE4; char pE8[0x220 - 0xE8]; V3 f220; float f230, f234, f238; char p23C[0x340 - 0x23C]; int f340; char p344[0x350 - 0x344]; float f350, f354, f358; char p35C[4]; float f360; char p364[0x3AC - 0x364]; int f3AC; float f3B0; char p3B4[0x3EC - 0x3B4]; int f3EC; char f3F0[0x8DC - 0x3F0]; unsigned int *f8DC; char p8E0[8]; void *f8E8; char p8EC[0x930 - 0x8EC]; Actor *partner; Actor *owner; char p938[0x958 - 0x938]; int state; char p95C[0xA00 - 0x95C]; int fA00; char pA04[0xA20 - 0xA04]; V3 fA20; char pA2C[0xA80 - 0xA30]; unsigned int fA80; char pA84[0xAD0 - 0xA84]; unsigned char bAD0; char pAD1[0x1BCC - 0xAD1]; int f1BCC; char p1BD0[0x1BD8 - 0x1BD0]; float f1BD8; char p1BDC[0x1BE2 - 0x1BDC]; unsigned char b1BE2; };
+struct V4 { float x, y, z; int w; } __attribute__((aligned(16)));
+inline float Yaw(V4 v) { return sceVfpuScalarAtan2(v.x, v.z); }
+struct ANode { Actor *actor; };
+struct AList { char p[0x1C10]; };
+struct ActorMgr { char p[0x910]; AList lists[4]; };
+struct Spawn { float pos[3]; char pC[8]; float rot; };
+struct Save { char p0[8]; int f8; int fC; char p10[0x24 - 0x10]; int charaId; int f28; char p2C[0x38 - 0x2C]; int f38; int f3C; char p40[0xCC4 - 0x40]; union { char fCC4[0xEA0 - 0xCC4]; struct { short hCC4; short hCC6; }; }; float pos[3]; float rot; char fEB0[4]; };
+struct GameState { int f0; unsigned int flags; char p8[8]; int f10; };
+struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x70 - 0xC]; Actor *actor; Actor *actor2; };
+extern "C" {
+extern Save g_Save;
+extern GameState g_GameState;
+int *Script_ReadOperand(Script *, int *, int **);
+int func_08820D2C(int *);
+int func_089250B8(int);
+int func_08823EF8(int);
+int func_08821DD8(int);
+Actor *Chara_LoadModel(int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int);
+void *func_08961778(void);
+void func_0880A128(Actor *, V3 *, float);
+Actor *func_0880A468(Actor *, float, float);
+void func_0882AE64(Actor *);
+void func_089250EC(Script *, int, int, int);
+Spawn *func_088F5B60(void *, int);
+void func_08809AF4(Actor *, float);
+void func_0899FAD8(V3 *, float, float, float);
+void func_08961920(V3 *);
+float func_08809580(Actor *);
+float func_08988F74(float);
+float func_08988E4C(float);
+void func_08827DC8(Actor *, int, int);
+Actor *func_08820DD4(int);
+void func_088217C8(const void *, int);
+void func_088178F0(Actor *, int, int);
+void Actor_SetHands(Actor *, int, int, int);
+void func_0880A838(Actor *, int, int, int);
+int func_089617B4(void);
+struct Ent { int f0; int f4; };
+Ent *func_088DB4C8(int);
+int func_08918F5C(int, V3 *, int);
+void func_08814E60(int, int *);
+void func_0881FA14(Actor *, int);
+void func_0881FB08(Actor *, float);
+void func_0881FB24(Actor *, float, float, float);
+void func_0880AFA0(Actor *, int);
+extern ActorMgr g_ActorMgr;
+void *func_088F5CA0(void *, int);
+struct Marker { char p[0xC]; Actor *actor; };
+Marker *func_088DB374(void *);
+void Actor_ShowWeapon(Actor *, int, int);
+ANode *func_0899FCC4(void *);
+void func_0881B110(Actor *, float);
+void func_0881F9DC(Actor *);
+void func_0881FA30(Actor *, int);
+void func_0882025C(Actor *, V3 *);
+void func_0899FAEC(V3 *, V3 *);
+void func_0881FA8C(Actor *, V3 *, int);
+void func_0881FAAC(Actor *, V3 *, int);
+void func_0899FBD0(V3 *, V4 *, V3 *);
+float func_08919A74(float, float);
+double fabs(double);
+void func_0881FBC0(Actor *);
+void func_0881FBDC(Actor *);
+void func_0880B0E8(Actor *, int);
+void func_08821904(Actor *, int, int);
+void func_08817E04(Actor *, int, int);
+void func_088213E0(int, int, int);
+void func_088214DC(int, int, int);
+void func_08807764(Actor *);
+void *func_0895BB08(void);
+struct Pt { int f0; V3 *pos; };
+Pt *func_088DB2E4(void *);
+void func_088269D0(Actor *, int);
+void func_0881F9C0(Actor *);
+void func_0880BA80(Actor *);
+int func_0880BA88(Actor *);
+void func_0880B9E0(Actor *, int *, float, int);
+void func_0899FC14(V3 *, V3 *);
+void func_08821D44(void);
+void func_0881F828(int);
+void func_08822284(void);
+void Actor_SetHair(Actor *, int, int);
+void func_088219C0(int);
+Actor *func_08821E98(void);
+void func_0880A854(Actor *, int, int, int, int);
+void func_0880BAA8(Actor *, int, int, int, int);
+void *func_08820CC8(int);
+void func_0881A650(void *, unsigned char);
+void *func_0881E868(int);
+void func_0881E1C0(void *);
+void func_08814B3C(int);
+struct Field { char p[0x90]; int f90; };
+extern Field D_08B5D290;
+extern int D_08A2A248;
+extern int D_08A2A24C;
+void *Field_Get(void);
+int func_0899FCD8(void *);
+void func_08809A18(Actor *, float);
+void func_088F8850(unsigned int *, int, int, int, int, int, float, float, float, float);
+int CharaRes_AllReady(void);
+void func_08817FD4(int *, int);
+void func_0880B338(Actor *, int);
+void func_0880B340(Actor *, int);
+void Actor_UpdateMouth(Actor *);
+void func_0880BAC0(Actor *, int, int, int, int);
+void *func_08809AB4(Actor *);
+void *func_08809BA8(Actor *);
+V3 *func_0899FB0C(V3 *, void *);
+void func_08814EC4(int, V3 *);
+void func_08814F6C(int, V3 *);
+void func_08815014(int, int);
+void func_08815060(int, int);
+void func_0881F1A8(void *, int);
+int func_0880BBD0(Actor *);
+int func_0880BBC8(Actor *);
+int func_08821C28(int, int, int);
+void *func_0881E8A8(int, int, int);
+void func_08814BEC(int);
+int func_08829600(Actor *);
+void *memset(void *, int, unsigned int);
+int func_0895B2AC(int *);
+void *func_0895B2E4(int *, int);
+unsigned char func_088150AC(int);
+void Var_Set(int, int);
+void *Event_Get(void);
+void func_08814A9C(int);
+void func_089A4CB8(Actor *, int);
+void func_088D9104(void *, int, int, int);
+void func_088D90E8(void *, Actor *);
+struct Mtx { float m[16]; };
+extern char D_08A1DD78[1];
+extern char D_08A1DD80[1];
+void func_0899FC80(V3 *, V3 *);
+void func_08924FD8(Mtx *);
+void func_08924FF4(Mtx *, float);
+void func_08925010(V3 *, Mtx *, V3 *);
+void func_0899FB48(V3 *, V3 *, float);
+void func_0899FB8C(V3 *, V3 *, V3 *);
+void func_08807580(int, int, int);
+void func_08807620(int, int);
+void func_088FDFA0(void *);
+void *func_088CD7F8(void);
+void func_088CDAA8(void *);
+void func_08961538(void);
+void func_089614A0(void);
+void *func_08961608(void);
+void func_0896144C(void *, int, int);
+void func_088D9BE0(int);
+int func_089614D0(void);
+int func_088D9C18(void);
+void func_08961500(void *);
+void MyRoom_LoadAssets(void *);
+extern int D_08B2964C;
+int func_0880B59C(Actor *);
+int func_0880B5AC(Actor *);
+int func_0880B5B4(Actor *);
+void func_088222E0(void);
+void func_08822360(void);
+void ServantParam_Copy(void *, int, int);
+void func_08925734(int, V3 *, float, float, float, float);
+void func_0882A3C8(Actor *, int);
+void func_08808CC4(Actor *);
+int func_08826BC0(Actor *);
+void func_08826D0C(Actor *, int);
+int func_08827128(Actor *);
+void func_088271B0(Actor *, int);
+void func_088150FC(int, int);
+void func_0880BBC0(Actor *, float);
+void func_0882213C(Actor *, Actor *, int, int, float);
+struct Mark { char p[0x170]; V3 pos; };
+Mark *func_088DB760(int *, int);
+void func_08809628(Actor *, V3 *);
+extern char D_08A1DD88[1];
+extern char D_08A1DD90[1];
+void func_0881516C(int);
+void func_08814CE4(int);
+void func_0881FB50(Actor *, int, int, float, float, float);
+void func_08814D60(const void *);
+int func_0881FB6C(Actor *);
+void func_0880B5D4(Actor *, int *, int);
+int func_088270A0(Actor *);
+void func_0881F8C0(void);
+void func_0881F940(void);
+int *func_089250AC(Script *, int);
+int func_08821E64(int);
+void func_0880B878(Actor *, int);
+void Actor_ShowCheek(Actor *, int);
+void func_0880767C(int, int);
+struct Attach { char p[0xF0]; Actor *owner; };
+void func_088147E8(int, int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int, int, int, int);
+void func_0881FBF8(Actor *);
+void func_0881FC14(Actor *);
+void func_0881FC30(Actor *);
+void func_0881FC4C(Actor *);
+void func_0881FC68(Actor *);
+void func_0881FC84(Actor *);
+void func_0881FB88(Actor *);
+void func_0881FBA4(Actor *);
+unsigned int strlen(const char *);
+Actor *Actor_FindByName(const char *);
+void Actor_GetPos(Actor *, V3 *);
+Actor *func_0880A2A8(Actor *, V3 *, float);
+int func_0880A730(Actor *);
+void func_088095D8(Actor *, V3 *);
+void func_0881FCA0(Actor *);
+int *Script_ReadOpOperand(Script *, int *, int **);
+int *Script_ReadOpOperands2(Script *, int *, int **, int **);
+Actor *Actor_FindByKind(int);
+Actor *func_08821A4C(const char *);
+Actor *func_08821B30(const char *);
+void func_08809508(Actor *, V3 *);
+}
+struct VS { float x, y, z; int w; VS() {} VS(float a, float b, float c) : x(a), y(b), z(c) {} } __attribute__((aligned(16)));
+#define SKIP_STR(p) do { int *p_ = (p); int n_ = strlen(s->str) + 1; (p) = p_ + ((n_ + 3) & ~3) / 4; } while (0)
+extern "C" int *ScriptOp_Chara(Script *s)
+{
+    Actor *cur = 0;
+    static VS s_v0(0.0f, 0.0f, 0.0f);
+    static VS s_v1(0.0f, 0.0f, 0.0f);
+    int *a;
+    int *b;
+    int *c;
+    int *d;
+    int *pc = s->pc;
+    switch ((pc[0] >> 8) & 0xFF) {
+    case 0: {
+        Actor *act = func_08821A4C((const char *)(pc + 1));
+        pc = s->pc;
+        s->actor = act;
+        s->actor2 = act;
+        int n = strlen((const char *)(pc + 1)) + 1;
+        pc += ((n + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        break;
+    }
+    case 1: {
+        Actor *act = func_08821B30((const char *)(pc + 1));
+        pc = s->pc;
+        s->actor = act;
+        s->actor2 = act;
+        int n = strlen((const char *)(pc + 1)) + 1;
+        pc += ((n + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        break;
+    }
+    case 2: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        int ol2626 = *a;
+        Actor *act = Actor_FindByKind(ol2626);
+        s->actor = act;
+        s->actor2 = act;
+        break;
+    }
+    case 3: {
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        Actor *act = (Actor *)*a;
+        if (act) act->flags |= *b;
+        break;
+    }
+    case 4: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = (Actor *)*a;
+        if (act != 0) {
+            const V3 *v_src = (V3 *)s->pc;
+            V3 v;
+            V3 *pk_v = &v;
+            v.x = v_src->x;
+            v.y = v_src->y;
+            v.z = v_src->z;
+            func_08809508(act, &v);
+            act->state = 4;
+        }
+        s->pc += 3;
+        break;
+    }
+    case 8: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = (Actor *)*a;
+        V3 r;
+        r.x = 0.0f;
+        r.y = *(float *)s->pc * 0.017453292f;
+        r.z = 0.0f;
+        if (act != 0) {
+            func_088095D8(act, &r);
+            func_0881FCA0(act);
+        }
+        s->pc += 1;
+        break;
+    }
+    case 9: {
+        int aaaok;
+        aaaok = 1;
+        int azan = 0;
+        int azid;
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        s->pc = Script_ReadOperand(s, s->pc, &c);
+        azid = func_08820D2C(s->pc);
+        if (func_089250B8(azid) && g_Save.charaId != azid) {
+            aaaok = 0;
+        }
+        if (0 != aaaok) {
+            int ol50633;
+            ol50633 = *c;
+            azan = ol50633;
+            if (azan == -1) {
+                azan = 1;
+            }
+            Actor *act;
+            act = Chara_LoadModel(1, *a, azid, *b, func_08823EF8(azid), 1, (void *)0, azan, 0, -1, 1, 0, 0, 0, 0);
+            if (act != 0) {
+                act->flags = 0x800141 | act->flags;
+                if (0x40 & g_GameState.flags) {
+                    act->flags = act->flags & ~0x100;
+                    if (func_08821DD8(act->f14)) {
+                        act->flags = act->flags | 0x10000000;
+                    }
+                }
+            }
+        }
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 14: {
+        Actor *act = Actor_FindByName((const char *)(pc + 1));
+        pc = s->pc;
+        s->actor = act;
+        s->actor2 = act;
+        int n = strlen((const char *)(pc + 1)) + 1;
+        pc += ((n + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        break;
+    }
+    case 15: {
+        V3 pos;
+        float *zzazd;
+        Actor *to;
+        to = 0;
+        s->pc = Script_ReadOpOperand(s, pc, (int **)&zzazd);
+        Actor *from;
+        from = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        to = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        s->actor = 0;
+        s->actor2 = 0;
+        if (to && from) {
+            Actor_GetPos(to, &pos);
+            Actor *r;
+            r = func_0880A2A8(from, &pos, *zzazd);
+            s->actor = r;
+            s->actor2 = r;
+        }
+        break;
+    }
+    case 16: {
+        Actor *act = Actor_FindByName((const char *)(pc + 1));
+        if (act && !func_0880A730(act)) return 0;
+        pc = s->pc;
+        int n = strlen((const char *)(pc + 1)) + 1;
+        pc += ((3 + n) & ~3) / 4 + 1;
+        s->pc = pc;
+        break;
+    }
+    case 17: {
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        s->pc = Script_ReadOperand(s, s->pc, &c);
+        s->pc = Script_ReadOperand(s, s->pc, &d);
+        int m1;
+        m1 = -1;
+        int am2;
+        am2 = -1;
+        void *p1;
+        p1 = 0;
+        void *p2 = 0;
+        int id1, id2;
+        if (0 == *a) {
+            id1 = g_Save.f8;
+            id2 = g_Save.charaId;
+            p1 = &g_Save.fCC4;
+            p2 = &g_Save.fEB0;
+            m1 = g_Save.fC;
+            am2 = g_Save.f28;
+        } else {
+            id1 = *c;
+            int zol23916;
+            zol23916 = *d;
+            id2 = zol23916;
+        }
+        int k1;
+        k1 = func_08823EF8(id1);
+        int k2 = func_08823EF8(id2);
+        if (id1 != -1) {
+            int ol18552;
+            ol18552 = 0;
+            int ol27816 = *a;
+            int ol75018;
+            ol75018 = *a;
+            ol18552 = ol75018;
+            cur = Chara_LoadModel(ol27816, ol18552 * 2, id1, -1, k1, 1, p1, 1, 1, m1, 1, 0, 0, 0, 0);
+            if (cur != 0) {
+                int ast = g_GameState.f10;
+                void *spawn = func_08961778();
+                cur->flags |= 0x5000;
+                if (*a == 1) cur->flags |= 0x800000;
+                if (0 == *a && (0x800 & g_GameState.flags)) {
+                    V3 p;
+                    p.x = g_Save.pos[0];
+                    p.y = g_Save.pos[1];
+                    p.z = g_Save.pos[2];
+                    func_08809508(cur, &p);
+                    func_08809AF4(cur, g_Save.rot);
+                    g_GameState.flags = g_GameState.flags & ~0x800;
+                } else if (spawn != 0) {
+                    if (*b != -1) {
+                        int ol97982 = *b;
+                        ast = ol97982;
+                    }
+                    Spawn *sp;
+                    sp = func_088F5B60(spawn, ast);
+                    if (0 != sp) {
+                        func_08809508(cur, (V3 *)sp->pos);
+                        func_08809AF4(cur, sp->rot);
+                    } else {
+                        V3 z;
+                        V3 *pk_z = &z;
+                        func_0899FAD8(&z, 0.0f, 0.0f, 0.0f);
+                        func_08809508(cur, &z);
+                        func_08809AF4(cur, 0.0f);
+                    }
+                }
+                func_0881FCA0(cur);
+                cur->state = 4;
+                if ((g_GameState.flags & 0x40) && 0 == *a) {
+                    V3 pos;
+                    V3 *pk_pos = &pos;
+                    Actor_GetPos(cur, &pos);
+                    func_08961920(&pos);
+                }
+            }
+        }
+        if (id2 == -1) {
+            break;
+        }
+        int ol20890 = *a;
+        int ol33155 = *a;
+        Actor *act2 = Chara_LoadModel(ol20890, ol33155 * 2 + 1, id2, -1, k2, 1, p2, 1, 1, am2, 1, 0, 0, 0, 0);
+        if (0 == act2) {
+            break;
+        }
+        if (g_GameState.flags & 0x40) {
+            if (cur) {
+                float r;
+                r = func_08809580(cur);
+                act2->partner = cur;
+                V3 pos;
+                V3 *pk_pos = &pos;
+                cur->owner = act2;
+                Actor_GetPos(cur, &pos);
+                pos.x = pos.x - func_08988F74(r) * 1.5f;
+                pos.z = pos.z - func_08988E4C(r) * 1.5f;
+                func_08809508(act2, &pos);
+                func_08809AF4(act2, r);
+                func_0881FCA0(act2);
+                act2->flags |= 0x10000;
+                act2->state = 4;
+            }
+            if (g_GameState.flags & 0x40) {
+                func_08827DC8(act2, 1, 0);
+            }
+            else func_08827DC8(act2, 0, 0);
+            act2->flags = act2->flags | 0x801000;
+        } else {
+            Actor *o = func_08820DD4(id2);
+            func_08827DC8(act2, 0, 0);
+            if (o != 0) {
+                func_088217C8(o, 0);
+            }
+        }
+        break;
+    }
+    case 18: {
+        V3 v;
+        float *t;
+        s->pc = Script_ReadOpOperand(s, pc, (int **)&t);
+        const V3 *v_src = (V3 *)s->pc;
+        v.x = v_src->x;
+        v.y = v_src->y;
+        v.z = v_src->z;
+        s->pc += 3;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) func_0880A128(act, &v, *t);
+        break;
+    }
+    case 19: {
+        float *t;
+        s->pc = Script_ReadOpOperands2(s, pc, &a, (int **)&t);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (!act) break;
+        void *spawn = func_08961778();
+        if (!spawn) break;
+        Spawn *sp = func_088F5B60(spawn, *a);
+        if (sp == 0) break;
+        func_0880A128(act, (V3 *)sp->pos, *t);
+        break;
+    }
+    case 20: {
+        Actor *act;
+        int mask = 0;
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        act = Actor_FindByName((const char *)s->pc);
+        int *base = s->pc;
+        int count = strlen((const char *)base) + 1;
+        count += 3;
+        mask = ~3;
+        s->pc = base + (count & mask) / 4;
+        if (!act) {
+            break;
+        }
+        void *spawn;
+        spawn = func_08961778();
+        if (!spawn) {
+            break;
+        }
+        int ol46790;
+        int zaol41939;
+        ol46790 = 0;
+        zaol41939 = 0;
+        int aol99254;
+        aol99254 = *a;
+        ol46790 = aol99254;
+        zaol41939 = ol46790;
+        Spawn *sp;
+        sp = func_088F5B60(spawn, zaol41939);
+        if (!sp) {
+            break;
+        }
+        func_08809508(act, (V3 *)sp->pos);
+        func_08809AF4(act, sp->rot);
+        func_0882AE64(act);
+        func_0881FCA0(act);
+        act->fA80 &= mask;
+        act->state = 4;
+        act->bAD0 = 0;
+        break;
+    }
+    case 21: {
+        float *t;
+        s->pc = Script_ReadOpOperands2(s, pc, &a, (int **)&t);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        s->actor = 0;
+        s->actor2 = 0;
+        if (!act) break;
+        void *spawn = func_08961778();
+        if (spawn == 0) break;
+        Spawn *sp = func_088F5B60(spawn, *a);
+        if (!sp) break;
+        Actor *r = func_0880A468(act, sp->rot, *t);
+        s->actor = r;
+        s->actor2 = r;
+        break;
+    }
+    case 22:
+        func_089250EC(s, 0, 1, 0);
+        break;
+    case 23:
+        func_089250EC(s, 1, 1, 0);
+        break;
+    case 24: {
+        Actor *act = Actor_FindByName((const char *)(pc + 1));
+        if (act != 0) {
+            if (!(*act->f8DC & 2)) return 0;
+            pc = s->pc;
+            int n = strlen((const char *)(pc + 1)) + 1;
+            pc += ((n + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        } else {
+            pc = s->pc;
+            int n = strlen((const char *)(pc + 1)) + 1;
+            pc += ((n + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        }
+        break;
+    }
+    case 25: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act) func_088178F0(act, *a, 1);
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 26: {
+        func_088217C8(pc + 1, 0);
+        pc = s->pc;
+        int n = strlen((const char *)(pc + 1)) + 1;
+        pc += ((n + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        break;
+    }
+    case 27: {
+        func_088217C8(pc + 1, 1);
+        pc = s->pc;
+        int n = strlen((const char *)(pc + 1)) + 1;
+        pc += ((n + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        break;
+    }
+    case 28: {
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act != 0) Actor_SetHands(act, *a, *b, 0);
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 29: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByKind(*a);
+        if (act) {
+            act->f350 = ((float *)s->pc)[0];
+            act->f354 = ((float *)s->pc)[1];
+            act->f358 = ((float *)s->pc)[2];
+            act->f360 = ((float *)s->pc)[3];
+        }
+        s->pc += 4;
+        break;
+    }
+    case 30: {
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 31: {
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        s->pc = Script_ReadOperand(s, s->pc, &c);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act) {
+            func_0880A838(act, *a, *b, *c);
+        }
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 32: {
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (func_089617B4() && act) {
+            Ent *e = func_088DB4C8(*a);
+            if (e) {
+                V3 pos;
+                V3 *pk_pos = &pos;
+                Actor_GetPos(act, &pos);
+                int d = func_08918F5C(func_089617B4(), &pos, e->f4) - *b;
+                s->actor = (Actor *)d;
+                s->actor2 = (Actor *)d;
+            } else {
+                s->actor = (Actor *)99999;
+                s->actor2 = (Actor *)99999;
+            }
+        }
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 33: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act) {
+            act->f28 = *a;
+            act->f34 = 0;
+            act->flags |= 2;
+        }
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 34: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act != 0) {
+            act->f40 |= *a;
+        }
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 35: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act) act->f40 &= ~*a;
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 36:
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        func_08814E60(*a, s->pc);
+        SKIP_STR(s->pc);
+        break;
+    case 37: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act != 0) act->flags |= *a;
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 38: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act) act->flags &= ~*a;
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 39: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act) act->f3C &= ~*a;
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 40:
+        s->pc = pc + 1;
+        Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        s->pc += 1;
+        break;
+    case 41: {
+        s->pc += 1;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) func_0881FA14(act, *s->pc);
+        s->pc += 1;
+        break;
+    }
+    case 42: {
+        s->pc = pc + 1;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) func_0881FB08(act, *(float *)s->pc);
+        s->pc += 1;
+        break;
+    }
+    case 43: {
+        int zaaazzk = 0;
+        Actor *act = 0;
+        s->pc = 1 + s->pc;
+        act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        zaaazzk = *s->pc;
+        s->pc = 1 + s->pc;
+        if (!act) {
+            break;
+        }
+        void *spawn;
+        spawn = func_08961778();
+        if (spawn == 0) {
+            break;
+        }
+        Spawn *sp;
+        sp = func_088F5B60(spawn, zaaazzk);
+        if (0 == sp) {
+            break;
+        }
+        func_0881FB24(act, sp->pos[0], sp->pos[1], sp->pos[2]);
+        break;
+    }
+    case 44: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByKind(*a);
+        if (act) act->f3B0 = *(float *)s->pc;
+        s->pc = s->pc + 1;
+        break;
+    }
+    case 45:
+        s->pc = pc + 1;
+        Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        break;
+    case 46:
+        s->pc = 1 + pc;
+        Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        break;
+    case 47: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) func_0880AFA0(act, *a);
+        break;
+    }
+    case 48: {
+        Actor *act;
+        act = 0;
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act == 0) {
+            break;
+        }
+        void *p;
+        p = func_088F5CA0(func_08961778(), *a);
+        if (p == 0) {
+            break;
+        }
+        Marker *m;
+        m = func_088DB374(p);
+        if (m) m->actor = act;
+        Actor_GetPos(act, (V3 *)p);
+        break;
+    }
+    case 49: {
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) Actor_ShowWeapon(act, *a, *b);
+        break;
+    }
+    case 50: {
+        int i;
+        for (i = 0; i < 4; i++) {
+            ANode *n;
+            AList *l = &g_ActorMgr.lists[i];
+            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+                Actor *act = n->actor;
+                if (act->flags & 0x80008) {
+                    act->flags &= ~0x80008;
+                    act->f34 = 0;
+                    act->flags |= 2;
+                    *act->f8DC &= ~1;
+                    func_0881B110(act, 0.16f);
+                }
+                act->flags &= ~0x4000000;
+                func_0881F9DC(act);
+            }
+        }
+        s->pc += 1;
+        break;
+    }
+    case 51: {
+        int i;
+        for (i = 0; i < 4; i++) {
+            AList *l = &g_ActorMgr.lists[i];
+            ANode *n;
+            n = 0;
+            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+                Actor *act = n->actor;
+                Actor_GetPos(act, &act->f220);
+                act->f230 = 0.0f;
+                act->f234 = func_08809580(act);
+                act->f238 = 0.0f;
+            }
+        }
+        s->pc += 1;
+        break;
+    }
+    case 52: {
+        float *t;
+        s->pc = Script_ReadOpOperand(s, pc, (int **)&t);
+        int i;
+        i = 0;
+        for (i = 0; i < 4; i++) {
+            AList *l = &g_ActorMgr.lists[i];
+            ANode *n;
+            n = 0;
+            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+                Actor *act;
+                act = n->actor;
+                if ((act->flags & 0x11) == 0x11) {
+                    if (func_0880A468(act, act->f234, *t)) func_088178F0(act, 0x12, 0);
+                    else func_088178F0(act, 0, 0);
+                    func_0881B110(act, 0.16f);
+                    act->flags &= ~0x10;
+                }
+            }
+        }
+        break;
+    }
+    case 53: {
+        s->pc = pc + 1;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) func_0881FA30(act, *s->pc);
+        s->pc += 1;
+        break;
+    }
+    case 54: {
+        Actor *who;
+        who = 0;
+        s->pc = 1 + s->pc;
+        who = 0;
+        Actor *tgt;
+        tgt = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        who = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (!tgt || !who) {
+            break;
+        }
+        V3 p, q;
+        V3 *out = &q;
+        func_0882025C(who, &p);
+        func_0899FAEC(out, &p);
+        func_0881FA8C(tgt, out, who->f14);
+        break;
+    }
+    case 55: {
+        Actor *who;
+        who = 0;
+        float *aaat;
+        Actor *tgt;
+        tgt = 0;
+        s->pc = Script_ReadOpOperand(s, pc, (int **)&aaat);
+        tgt = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        who = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (!who || !tgt) {
+            break;
+        }
+        V4 d;
+        V4 pa, pb;
+        Actor_GetPos(tgt, (V3 *)&pa);
+        Actor_GetPos(who, (V3 *)&pb);
+        float azazdiff;
+        func_0899FBD0((V3 *)&pb, &d, (V3 *)&pa);
+        azazdiff = 0;
+        pa = d;
+        azazdiff = func_08919A74(sceVfpuScalarAtan2(pa.x, pa.z), tgt->f234);
+        s->actor = 0;
+        s->actor2 = 0;
+        if (fabs(azazdiff) > 1.0471976f) {
+            Actor *r;
+            r = func_0880A2A8(tgt, (V3 *)&pb, *aaat);
+            s->actor = r;
+            s->actor2 = r;
+        }
+        break;
+    }
+    case 56: {
+        Actor *who;
+        who = 0;
+        s->pc = 1 + s->pc;
+        who = 0;
+        Actor *tgt;
+        tgt = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        who = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (!tgt || !who) {
+            break;
+        }
+        V3 p, q;
+        V3 *out = &q;
+        func_0882025C(who, &p);
+        func_0899FAEC(out, &p);
+        func_0881FAAC(tgt, out, who->f14);
+        break;
+    }
+    case 57: {
+        s->pc = pc + 1;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) func_0881FBC0(act);
+        break;
+    }
+    case 58: {
+        s->pc = pc + 1;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) func_0881FBDC(act);
+        break;
+    }
+    case 60: {
+        s->pc = pc + 1;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) func_0881FBF8(act);
+        break;
+    }
+    case 61: {
+        s->pc = pc + 1;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) func_0881FC14(act);
+        break;
+    }
+    case 62: {
+        s->pc += 1;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) func_0881FC30(act);
+        break;
+    }
+    case 63: {
+        s->pc = pc + 1;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act != 0) func_0881FC4C(act);
+        break;
+    }
+    case 64: {
+        s->pc = 1 + pc;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act != 0) func_0881FC68(act);
+        break;
+    }
+    case 65: {
+        s->pc = pc + 1;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) func_0881FC84(act);
+        break;
+    }
+    case 66: {
+        s->pc = pc + 1;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) func_0881FB88(act);
+        break;
+    }
+    case 67: {
+        s->pc = pc + 1;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) {
+            func_0881FBA4(act);
+        }
+        break;
+    }
+    case 68:
+        func_089250EC(s, 0, 0, 0);
+        break;
+    case 69:
+        func_089250EC(s, 1, 0, 0);
+        break;
+    case 70: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByKind(*a);
+        if (act) act->f340 = *s->pc;
+        s->pc += 1;
+        break;
+    }
+    case 71:
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        break;
+    case 72: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act) func_0880B0E8(act, *a);
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 73: {
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        int ol2626 = *a;
+        Actor *act;
+        act = Actor_FindByKind(ol2626);
+        if (act) act->f78 = *b;
+        break;
+    }
+    case 74:
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        func_08821904(Actor_FindByName((const char *)s->pc), *a, *b);
+        SKIP_STR(s->pc);
+        break;
+    case 75:
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        func_08817E04(Actor_FindByName((const char *)s->pc), *a, *b);
+        SKIP_STR(s->pc);
+        break;
+    case 76:
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        int ol70966 = *a;
+        func_088213E0(ol70966, 4, *b);
+        break;
+    case 77:
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        func_088214DC(*a, 4, *b);
+        break;
+    case 78: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act != 0) {
+            act->f4C |= *a;
+        }
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 79: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act;
+        act = Actor_FindByName((const char *)s->pc);
+        if (act) act->f4C &= ~*a;
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 80:
+        s->pc = pc + 1;
+        break;
+    case 81: {
+        Actor *act;
+        act = Actor_FindByName((const char *)(1 + pc));
+        int *name;
+        if (act != 0) {
+            func_08807764(act);
+            pc = s->pc;
+            name = pc + 1;
+        } else {
+            func_08807764(0);
+            pc = s->pc;
+            name = pc + 1;
+        }
+        int aaazazan;
+        aaazazan = strlen((const char *)name) + 1;
+        pc += ((aaazazan + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        break;
+    }
+    case 82: {
+        float *t;
+        s->pc = Script_ReadOpOperand(s, pc, (int **)&t);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        Pt *m = func_088DB2E4(func_0895BB08());
+        s->actor = 0;
+        s->actor2 = 0;
+        if (!m || !act) {
+            break;
+        }
+        Actor *r = func_0880A2A8(act, m->pos, *t);
+        s->actor = r;
+        s->actor2 = r;
+        break;
+    }
+    case 83: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) {
+            func_088269D0(act, *a);
+        }
+        break;
+    }
+    case 84: {
+        int i;
+        for (i = 0; i < 4; i++) {
+            AList *l = &g_ActorMgr.lists[i];
+            ANode *n;
+            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+                if (n->actor) func_0881F9C0(n->actor);
+            }
+        }
+        s->pc += 1;
+        break;
+    }
+    case 85: {
+        Actor *act = Actor_FindByName((const char *)(pc + 1));
+        pc = s->pc;
+        int n = strlen((const char *)(pc + 1)) + 1;
+        pc += ((n + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        if (act) func_0880BA80(act);
+        break;
+    }
+    case 86: {
+        if (!func_0880BA88(Actor_FindByName((const char *)(pc + 1)))) return 0;
+        pc = s->pc;
+        int n = strlen((const char *)(pc + 1)) + 1;
+        pc += ((n + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        break;
+    }
+    case 87: {
+        Actor *act;
+        int *zq;
+        zq = 0;
+        act = Actor_FindByName((const char *)(pc + 1));
+        zq = s->pc;
+        int zn;
+        zn = strlen((const char *)(1 + zq)) + 1;
+        zq += ((zn + 3) & ~3) / 4 + 1;
+        int zzzaam;
+        s->pc = zq;
+        zzzaam = strlen(s->str) + 1;
+        s->pc = zq + ((3 + zzzaam) & ~3) / 4;
+        if (0 != act) {
+            func_0880B9E0(act, zq, *(float *)s->pc, s->pc[1]);
+        }
+        s->pc = 2 + s->pc;
+        break;
+    }
+    case 88: {
+        int zaazzan;
+        Actor *act;
+        int mask = 0;
+        act = Actor_FindByName((const char *)(pc + 1));
+        pc = s->pc;
+        zaazzan = strlen((const char *)(1 + pc)) + 1;
+        zaazzan += 3;
+        mask = ~3;
+        pc += (zaazzan & ~3) / 4 + 1;
+        s->pc = pc;
+        if (act != 0) {
+            const V3 *v_src;
+            v_src = 0;
+            V3 v;
+            v_src = (V3 *)s->pc;
+            V3 *pk_v;
+            pk_v = &v;
+            pk_v = 0;
+            v.x = v_src->x;
+            v.y = v_src->y;
+            v.z = v_src->z;
+            func_08809508(act, &v);
+            func_08809AF4(act, ((float *)s->pc)[3] * 0.017453292f);
+            func_0882AE64(act);
+            func_0881FCA0(act);
+            act->fA80 &= mask;
+            act->state = 4;
+            act->bAD0 = 0;
+        }
+        s->pc += 4;
+        break;
+    }
+    case 89: {
+        float *at;
+        s->pc = Script_ReadOpOperand(s, pc, (int **)&at);
+        Actor *act;
+        act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) {
+            const V3 *v_src;
+            v_src = (V3 *)s->pc;
+            V3 v;
+            v.x = v_src->x;
+            v.y = v_src->y;
+            v.z = v_src->z;
+            func_0880A128(act, &v, *at);
+        }
+        s->pc += 3;
+        break;
+    }
+    case 90: {
+        float *t1;
+        float *zt2;
+        s->pc = Script_ReadOpOperands2(s, pc, (int **)&t1, (int **)&zt2);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        s->actor = 0;
+        s->actor2 = 0;
+        if (!act) break;
+        Actor *r = func_0880A468(act, *t1 * 0.017453292f, *zt2);
+        s->actor = r;
+        s->actor2 = r;
+        break;
+    }
+    case 91: {
+        float *t;
+        s->pc = Script_ReadOpOperand(s, pc, (int **)&t);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) {
+            const V3 *v_src = (V3 *)s->pc;
+            V3 v;
+            V3 *pk_v = &v;
+            v.x = v_src->x;
+            v.y = v_src->y;
+            v.z = v_src->z;
+            func_0899FC14(&v, &act->fA20);
+            func_0880A128(act, &v, *t);
+        }
+        s->pc += 3;
+        break;
+    }
+    case 92: {
+        float *t1;
+        float *zt2;
+        s->pc = Script_ReadOpOperands2(s, pc, (int **)&t1, (int **)&zt2);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        s->actor = 0;
+        s->actor2 = 0;
+        if (!act) break;
+        Actor *r = func_0880A468(act, func_08809580(act) + *t1 * 0.017453292f, *zt2);
+        s->actor = r;
+        s->actor2 = r;
+        break;
+    }
+    case 93: {
+        float *t;
+        s->pc = Script_ReadOpOperands2(s, pc, &a, (int **)&t);
+        Actor *act;
+        act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        void *spawn;
+        spawn = func_08961778();
+        s->actor = 0;
+        s->actor2 = 0;
+        if (!spawn || !act) {
+            break;
+        }
+        int ol9409;
+        ol9409 = 0;
+        int ol23429;
+        ol9409 = *a;
+        ol23429 = ol9409;
+        Spawn *sp;
+        sp = func_088F5B60(spawn, ol23429);
+        if (0 == sp) {
+            break;
+        }
+        Actor *r;
+        r = func_0880A2A8(act, (V3 *)sp->pos, *t);
+        s->actor = r;
+        s->actor2 = r;
+        break;
+    }
+    case 94: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) {
+            act->f4C |= 0x800000;
+            act->f3EC = *a;
+        }
+        break;
+    }
+    case 95: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) act->f3AC = *a;
+        break;
+    }
+    case 96:
+        func_08821D44();
+        s->pc = s->pc + 1;
+        break;
+    case 97:
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        func_0881F828(*a);
+        break;
+    case 98:
+        func_089250EC(s, 0, 1, 1);
+        break;
+    case 99:
+        func_089250EC(s, 1, 1, 1);
+        break;
+    case 100:
+        func_089250EC(s, 0, 0, 1);
+        break;
+    case 101:
+        func_089250EC(s, 1, 0, 1);
+        break;
+    case 102:
+        func_08822284();
+        s->pc += 1;
+        break;
+    case 103: {
+        Actor *a1 = Actor_FindByName((const char *)(pc + 1));
+        pc = s->pc;
+        int n = strlen((const char *)(pc + 1)) + 1;
+        pc += ((n + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        Actor *a2;
+        a2 = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (!a1 || !a2) break;
+        a1->owner = a2;
+        a2->partner = a1;
+        a1->flags |= 0x4000;
+        a1->flags |= 0x10000;
+        break;
+    }
+    case 104: {
+        Actor *act = Actor_FindByName((const char *)(pc + 1));
+        pc = s->pc;
+        int n = strlen((const char *)(pc + 1)) + 1;
+        pc += ((n + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        if (act) {
+            func_08809508(act, &act->f220);
+            func_08809AF4(act, act->f234);
+            act->state = 4;
+        }
+        break;
+    }
+    case 105: {
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        SKIP_STR(s->pc);
+        if (act) Actor_SetHair(act, *a, *b);
+        break;
+    }
+    case 106: {
+        int n = strlen(s->str + 4) + 1;
+        pc += ((n + 3) & ~3) / 4 + 1;
+        s->pc = pc;
+        break;
+    }
+    case 107:
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        int ol5559 = *a;
+        func_088219C0(ol5559);
+        break;
+    case 108: {
+        Actor *r = func_08821E98();
+        s->actor = r;
+        s->actor2 = r;
+        s->pc += 1;
+        break;
+    }
+    case 109: {
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        s->pc = Script_ReadOperand(s, s->pc, &c);
+        s->pc = Script_ReadOperand(s, s->pc, &d);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act) {
+            func_0880A854(act, *a, *b, *c, *d);
+        }
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 110: {
+        int id = g_Save.charaId;
+        if (id != -1) {
+            int k = func_08823EF8(id);
+            void *pp = g_Save.fEB0;
+            void *x = func_08820CC8(id);
+            if (x) func_0881A650(x, 1);
+            void *y = func_0881E868(id);
+            if (y) func_0881E1C0(y);
+            func_08814B3C(id);
+            func_088147E8(0, 1, id, 1, -1, k, 1, pp, 1, 1, g_Save.f28, 1, -1, 0, 0, 0, 0, 0, 0);
+        }
+        s->pc += 1;
+        break;
+    }
+    case 111: {
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        s->pc = Script_ReadOperand(s, s->pc, &c);
+        s->pc = Script_ReadOperand(s, s->pc, &d);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act) func_0880BAA8(act, *a, *b, *c, *d);
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 112: {
+        int kind;
+        kind = pc[2];
+        int x;
+        x = pc[4];
+        int zy;
+        int zm;
+        zm = pc[6];
+        zy = pc[8];
+        int aazflag = pc[10];
+        s->pc += 11;
+        int zzid;
+        zzid = func_08820D2C(s->pc);
+        int zok = 1;
+        if (func_089250B8(zzid) && g_Save.charaId != zzid) {
+            zok = 0;
+        }
+        int n = zm;
+        if (zok != 0) {
+            int f;
+            f = aazflag != 0;
+            if (-1 == zm) {
+                n = 1;
+            }
+            if (D_08B5D290.f90 < 0) {
+                func_088147E8(1, kind, zzid, 4, x, func_08823EF8(zzid), 1, 0, n, 0, zy, 1, -1, 0, 0, 0, 0, 0, (unsigned char)f);
+            } else {
+                func_088147E8(1, kind, zzid, 4, x, func_08823EF8(zzid), 1, 0, n, 0, zy, D_08B5D290.f90, -1, 0, 0, 0, 0, 0, (unsigned char)f);
+                D_08B5D290.f90 = -1;
+            }
+        }
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 113: {
+        int kind;
+        kind = pc[2];
+        int zr1;
+        zr1 = pc[4];
+        int azid1;
+        azid1 = pc[6];
+        int ab2 = pc[8];
+        int c10;
+        c10 = pc[10];
+        int mode2;
+        int id2, m1, am2;
+        int d12;
+        d12 = pc[12];
+        s->pc += 13;
+        int f;
+        void *p1 = 0;
+        f = 0;
+        void *p2;
+        p2 = 0;
+        int mode1;
+        if (0 == kind) {
+            azid1 = g_Save.f8;
+            id2 = g_Save.charaId;
+            p1 = &g_Save.fCC4;
+            p2 = &g_Save.fEB0;
+            m1 = g_Save.fC;
+            am2 = g_Save.f28;
+            mode1 = 0;
+            int secondMode = 1;
+            mode2 = secondMode;
+        } else {
+            id2 = ab2;
+            am2 = d12;
+            m1 = c10;
+            mode2 = 3;
+            mode1 = 2;
+            if (azid1 != -1) {
+                D_08A2A248 = azid1;
+            }
+            if (id2 != -1) {
+                D_08A2A24C = id2;
+            }
+            f = 1;
+        }
+        int k1;
+        k1 = func_08823EF8(azid1);
+        int ak2;
+        ak2 = func_08823EF8(id2);
+        if (-1 != azid1) {
+            void *fl;
+            fl = Field_Get();
+            if (fl == 0) {
+                func_088147E8(kind, kind * 2, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 1, zr1, 0, 0, 0, 0, 0, f);
+            } else if (func_0899FCD8(fl) == 0x45) {
+                func_088147E8(kind, 2 * kind, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 2, zr1, 0, 0, 0, 0, 0, f);
+            } else {
+                func_088147E8(kind, 2 * kind, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 1, zr1, 0, 0, 0, 0, 0, f);
+            }
+        }
+        if (id2 != -1) {
+            func_088147E8(kind, kind * 2 + 1, id2, mode2, -1, ak2, 1, p2, 1, 1, am2, 1, -1, 0, 0, 0, 0, 0, f);
+        }
+        break;
+    }
+    case 114: {
+        float r = *(float *)(pc + 1);
+        int *name = pc + 2;
+        Actor *act;
+        act = Actor_FindByName((const char *)name);
+        if (act) func_08809A18(act, r);
+        int *p = s->pc + 2;
+        s->pc = p;
+        int n = strlen((const char *)name) + 1;
+        s->pc = p + ((3 + n) & ~3) / 4;
+        break;
+    }
+    case 115: {
+        int *name = pc + 1;
+        int n = strlen((const char *)name) + 1;
+        s->pc = pc + ((n + 3) & ~3) / 4;
+        int *p = s->pc;
+        int k;
+        k = p[1];
+        float x = ((float *)p)[2];
+        float y = ((float *)p)[3];
+        float z = ((float *)p)[4];
+        int w = p[5];
+        float q = ((float *)p)[6];
+        Actor *act = Actor_FindByName((const char *)name);
+        if (act) func_088F8850(act->f8DC, -1, k, 1, w, 0, y, z, x, q);
+        s->pc += 7;
+        break;
+    }
+    case 116:
+        if (!CharaRes_AllReady()) return 0;
+        s->pc += 1;
+        break;
+    case 117: {
+        int v = pc[2];
+        s->pc = pc + 3;
+        func_08817FD4(s->pc, v);
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 118: {
+        int *name = pc + 1;
+        int n = strlen(s->str + 4) + 1;
+        s->pc = pc + ((n + 3) & ~3) / 4;
+        int v = s->pc[1];
+        Actor *act = Actor_FindByName((const char *)name);
+        if (act != 0) {
+            func_0880B338(act, v);
+            Actor_UpdateMouth(act);
+        }
+        s->pc += 2;
+        break;
+    }
+    case 119: {
+        int *name = pc + 1;
+        int n = strlen(s->str + 4) + 1;
+        s->pc = pc + ((n + 3) & ~3) / 4;
+        int v = s->pc[1];
+        Actor *act = Actor_FindByName((const char *)name);
+        if (act) {
+            func_0880B340(act, v);
+            Actor_UpdateMouth(act);
+        }
+        s->pc += 2;
+        break;
+    }
+    case 120: {
+        int v1 = pc[2];
+        int av2 = pc[4];
+        int av3 = pc[6];
+        int v4 = pc[8];
+        s->pc = pc + 9;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act) func_0880BAC0(act, v1, av2, av3, v4);
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 121: {
+        Actor_FindByName((const char *)(pc + 1));
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 122: {
+        int v;
+        v = pc[2];
+        Actor *act = Actor_FindByName((const char *)(3 + pc));
+        if (act != 0) {
+            int a18 = act->f18;
+            int slot = act->slot;
+            int id = act->f14;
+            int aaa24 = act->f24;
+            int k = func_08823EF8(id);
+            int mode;
+            mode = -1;
+            void *pp;
+            pp = 0;
+            V3 pos, rot;
+            func_0899FB0C(&pos, func_08809AB4(act));
+            func_0899FB0C(&rot, func_08809BA8(act));
+            void *y;
+            func_0881A650(act, 1);
+            y = func_0881E868(id);
+            if (0 != y) {
+                func_0881E1C0(y);
+            }
+            if (!slot) {
+                pp = g_Save.fCC4;
+                g_Save.fC = v;
+                mode = 0;
+            } else if (slot == 1) {
+                pp = g_Save.fEB0;
+                g_Save.f28 = v;
+                mode = 1;
+            } else if (2 == slot) {
+                mode = 2;
+            } else if (slot == 3) {
+                mode = 3;
+            } else if (slot > 3) {
+                mode = 4;
+            }
+            func_08814B3C(id);
+            func_088147E8(a18, slot, id, mode, aaa24, k, 1, pp, 1, 1, v, 1, -1, 0, 0, 0, 0, 0, 0);
+            func_08814EC4(slot, &pos);
+            func_08814F6C(slot, &rot);
+        }
+        s->pc = s->pc + 3;
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 123: {
+        float x;
+        x = ((float *)pc)[1];
+        float z;
+        float y;
+        y = ((float *)pc)[2];
+        z = ((float *)pc)[3];
+        float azr;
+        azr = ((float *)pc)[4];
+        int *name = pc + 5;
+        s->pc = name;
+        Actor *act;
+        act = Actor_FindByName((const char *)s->pc);
+        int *p = s->pc;
+        int n = strlen((const char *)name) + 1;
+        s->pc = p + ((n + 3) & ~3) / 4;
+        if (act) {
+            V3 *pk_v;
+            V3 v;
+            func_0899FAD8(&v, x, y, z);
+            pk_v = &v;
+            func_0880A2A8(act, &v, azr);
+        }
+        break;
+    }
+    case 124: {
+        float x = ((float *)pc)[2];
+        float y;
+        y = ((float *)pc)[4];
+        float z = ((float *)pc)[6];
+        if (Actor_FindByName((const char *)(pc + 7))) func_0881FB24(cur, x, y, z);
+        s->pc += 7;
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 125: {
+        int *first = pc + 1;
+        int zaazn;
+        zaazn = strlen(4 + s->str) + 1;
+        Actor *a1;
+        a1 = 0;
+        pc += ((zaazn + 3) & ~3) / 4 + 1;
+        a1 = 0;
+        s->pc = pc;
+        a1 = 0;
+        Actor *a2;
+        a1 = Actor_FindByName((const char *)first);
+        a2 = Actor_FindByName((const char *)pc);
+        if (a1 && a2) {
+            float *p;
+            p = (float *)func_08809AB4(a2);
+            func_0881FB24(cur, p[0], p[1], p[2]);
+        }
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 126: {
+        int k = pc[2];
+        s->pc = pc + 3;
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act) {
+            void *spawn = func_08961778();
+            if (spawn != 0) {
+                Spawn *sp = func_088F5B60(spawn, k);
+                if (sp) {
+                    func_08809508(act, (V3 *)sp->pos);
+                    func_08809AF4(act, sp->rot);
+                    if (act->owner) {
+                        float r = func_08809580(act);
+                        V3 pos;
+                        V3 *pk_pos = &pos;
+                        Actor_GetPos(act, &pos);
+                        pos.x -= func_08988F74(r) * 1.5f;
+                        pos.z -= func_08988E4C(r) * 1.5f;
+                        func_08809508(act->owner, &pos);
+                        func_08809AF4(act->owner, r);
+                    }
+                }
+            }
+        }
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 127: {
+        float x = ((float *)pc)[1];
+        float y = ((float *)pc)[2];
+        float z = ((float *)pc)[3];
+        float r = ((float *)pc)[4];
+        int *name1 = pc + 5;
+        s->pc = name1;
+        SKIP_STR(s->pc);
+        int *name2 = s->pc;
+        Actor *a1 = Actor_FindByName((const char *)name1);
+        Actor *a2 = Actor_FindByName((const char *)name2);
+        if (a1 && a2) {
+            V3 v;
+            v.x = ((float *)func_08809AB4(a2))[0] + x;
+            v.y = ((float *)func_08809AB4(a2))[1] + y;
+            v.z = ((float *)func_08809AB4(a2))[2] + z;
+            func_08809508(a1, &v);
+            V3 rr(0.0f, r * 0.017453292f, 0.0f);
+            func_088095D8(a1, &rr);
+        }
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 128:
+        func_08815014(pc[1], pc[2]);
+        s->pc += 3;
+        break;
+    case 129: {
+        int *name = pc + 1;
+        int n = strlen((const char *)name) + 1;
+        s->pc = pc + ((n + 3) & ~3) / 4;
+        int v = s->pc[1];
+        s->pc += 2;
+        Actor *act = Actor_FindByName((const char *)name);
+        if (act) func_0881F1A8(act->f8E8, v);
+        break;
+    }
+    case 130:
+        func_08815060(pc[1], pc[2]);
+        s->pc += 3;
+        break;
+    case 131: {
+        int kind = pc[1];
+        int x = pc[2];
+        int m = pc[3];
+        int y = pc[4];
+        int q = pc[5];
+        s->pc = pc + 6;
+        int id = func_08820D2C(s->pc);
+        if (!Actor_FindByKind(kind)) {
+            int ok = 1;
+            if (func_089250B8(id) && g_Save.charaId != id) ok = 0;
+            if (ok) {
+                if (m == -1) m = 1;
+                if (q < 1) {
+                    q = 1;
+                }
+                func_088147E8(1, kind, id, 4, x, func_08823EF8(id), 1, 0, m, 0, y, q, -1, 0, 0, 0, 0, 0, 1);
+            }
+        }
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 132: {
+        int kind = pc[1];
+        s->pc = pc + 2;
+        Actor *act = Actor_FindByKind(kind);
+        if (!act) break;
+        int id = act->f14;
+        int x = func_0880BBD0(act);
+        int y = func_0880BBC8(act);
+        func_0881A650(act, 1);
+        if (func_08821C28(id, x, y)) {
+            break;
+        }
+        void *z = func_0881E8A8(id, y, x);
+        if (!z) break;
+        func_0881E1C0(z);
+        func_08814BEC(kind);
+        break;
+    }
+    case 133: {
+        int *zname = pc + 1;
+        int n = strlen((const char *)zname) + 1;
+        int v;
+        int aw;
+        Actor *act;
+        s->pc = pc + ((n + 3) & ~3) / 4;
+        v = s->pc[1];
+        aw = s->pc[2];
+        s->pc = s->pc + 3;
+        act = Actor_FindByName((const char *)zname);
+        if (act) {
+            int f1BCC = act->f1BCC;
+            int a18 = act->f18;
+            int slot = act->slot;
+            int aid = act->f14;
+            int a24 = act->f24;
+            int k = func_08823EF8(aid);
+            int z = func_08829600(act);
+            unsigned char b = act->b1BE2;
+            V3 pos, rot;
+            void *pp;
+            int mode;
+            Attach *ents[36];
+            int cnt;
+            int i;
+            unsigned char e;
+            int zbx;
+            int by;
+            void *y;
+            int aev;
+            Actor *na;
+            func_0899FB0C(&pos, func_08809AB4(act));
+            func_0899FB0C(&rot, func_08809BA8(act));
+            mode = -1;
+            pp = 0;
+            cnt = 0;
+            memset(ents, 0, sizeof(ents));
+            for (i = 0; i < func_0895B2AC(zname); i++) {
+                ents[cnt] = (Attach *)func_0895B2E4(zname, i);
+                cnt++;
+            }
+            e = func_088150AC(aid);
+            zbx = func_0880BBD0(act);
+            by = func_0880BBC8(act);
+            func_0881A650(act, 1);
+            y = func_0881E868(aid);
+            if (y != 0) func_0881E1C0(y);
+            int second = 1;
+            int current = slot;
+            if (slot == 0) {
+                pp = g_Save.fCC4;
+                Var_Set(0x12, v);
+                mode = 0;
+            } else if (current == second) {
+                pp = g_Save.fEB0;
+                Var_Set(0x13, v);
+                mode = 1;
+            } else if (slot == 2) {
+                mode = 2;
+            } else if (slot == 3) {
+                mode = 3;
+            } else if (slot > 3) {
+                mode = 4;
+            }
+            if (aw < 1) aw = 1;
+            else if (aw > 4) aw = 4;
+            else aw = aw;
+            void *event = Event_Get();
+            aev = 0;
+            if (event) aev = 1;
+            func_08814A9C(aid);
+            func_088147E8(a18, slot, aid, mode, a24, k, 1, pp, z, 0, v, aw, -1, 0, 0, aev, 0, 0, b);
+            na = Actor_FindByName((const char *)zname);
+            if (na) {
+                int j;
+                void *evp;
+                for (j = 0; j < cnt; j++) ents[j]->owner = na;
+                func_08809508(na, &pos);
+                func_088095D8(na, &rot);
+                func_089A4CB8(na, f1BCC);
+                evp = Event_Get();
+                if (evp) {
+                    if (e == 0) func_088D9104(evp, aid, zbx, by);
+                    func_088D90E8(evp, na);
+                }
+            }
+        }
+        break;
+    }
+    case 134: {
+        Actor *a1;
+        a1 = 0;
+        Actor *a2;
+        a2 = 0;
+        a1 = Actor_FindByName(D_08A1DD78);
+        a2 = Actor_FindByName(D_08A1DD80);
+        int zaaaaaang;
+        zaaaaaang = s->pc[1];
+        if (a1 && a2) {
+            V3 tmp, u, t, pos, rot, up;
+            Mtx m;
+            V3 res;
+            func_0899FB0C(&pos, func_08809AB4(a1));
+            func_0899FB0C(&rot, func_08809BA8(a1));
+            func_0899FAD8(&up, 0.0f, 0.0f, 1.0f);
+            func_0899FC80(&up, &tmp);
+            func_08924FD8(&m);
+            func_08924FF4(&m, rot.y);
+            func_08924FF4(&m, (float)zaaaaaang * 3.1415927f / 180.0f);
+            func_08925010(&up, &m, &up);
+            float distance = 0.84f;
+            V3 *result = &res;
+            func_0899FB48(&up, &t, -1.0f);
+            func_0899FB48(&t, &u, distance);
+            func_0899FB8C(&pos, result, &u);
+            func_08809508(a2, result);
+            func_088095D8(a2, &rot);
+        }
+        s->pc = s->pc + 2;
+        break;
+    }
+    case 135:
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        s->pc = Script_ReadOperand(s, s->pc, &c);
+        func_08807580(*a, *b, *c);
+        break;
+    case 136:
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        func_08807620(*a, *b);
+        break;
+    case 137: {
+        int zzzfld;
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        int ol33808;
+        ol33808 = 0;
+        int aol84733;
+        int ol17241 = *a;
+        ol33808 = ol17241;
+        aol84733 = ol33808;
+        zzzfld = aol84733;
+        int zzzaid;
+        zzzaid = g_Save.charaId;
+        if (zzzaid != -1) {
+            Actor *x;
+            x = (Actor *)func_08820CC8(zzzaid);
+            if (x) {
+                VS *pk_tmp;
+                pk_tmp = 0;
+                VS tmp;
+                func_0899FB0C((V3 *)&tmp, func_08809AB4(x));
+                pk_tmp = &tmp;
+                s_v0 = tmp;
+                func_0899FB0C((V3 *)&tmp, func_08809BA8(x));
+                s_v1 = tmp;
+                func_088FDFA0(x->f3F0);
+                func_0881A650(x, 1);
+            }
+            void *y;
+            y = func_0881E868(zzzaid);
+            if (y) {
+                func_0881E1C0(y);
+            }
+            func_08814B3C(zzzaid);
+        }
+        void *q;
+        q = func_088CD7F8();
+        if (0 != q) {
+            func_088CDAA8(q);
+        }
+        func_08961538();
+        func_089614A0();
+        func_0896144C(func_08961608(), -1, zzzfld);
+        func_088D9BE0(zzzfld);
+        break;
+    }
+    case 138:
+        if (!func_089614D0()) return 0;
+        if (!func_088D9C18()) return 0;
+        s->pc += 1;
+        break;
+    case 139: {
+        int id;
+        id = 0;
+        func_08961500(func_08961608());
+        id = g_Save.charaId;
+        int zk;
+        int slot;
+        slot = 0;
+        zk = func_08823EF8(id);
+        slot = 1;
+        int mode = -1;
+        int second = g_Save.f28;
+        func_088147E8(0, slot, id, 1, -1, zk, 1, g_Save.fEB0, 1, 1, second, 1, mode, 0, 0, 0, 0, 0, 0);
+        func_08814EC4(slot, (V3 *)&s_v0);
+        func_08814F6C(slot, (V3 *)&s_v1);
+        void *q;
+        q = func_088CD7F8();
+        if (q != 0) MyRoom_LoadAssets(q);
+        s->pc += 1;
+        break;
+    }
+    case 140: {
+        int *next = Script_ReadOpOperand(s, pc, &a);
+        int *arg = a;
+        s->pc = next;
+        int enabled = *arg;
+        if (enabled) {
+            Actor *x;
+            x = (Actor *)func_08820CC8(g_Save.f8);
+            if (!x) {
+                break;
+            }
+            if (x->f14 != 1) {
+                break;
+            }
+            D_08B2964C = x->fA00;
+            int aap;
+            aap = func_0880B59C(x);
+            func_08807580(aap, func_0880B5AC(x), 5);
+        } else {
+            Actor *x;
+            x = (Actor *)func_08820CC8(g_Save.f8);
+            if (0 == x) {
+                break;
+            }
+            if (x->f14 != 1) {
+                break;
+            }
+            if (func_0880B5B4(x) != 5) {
+                break;
+            }
+            int aap;
+            aap = func_0880B59C(x);
+            func_08807580(aap, func_0880B5AC(x), D_08B2964C);
+        }
+        break;
+    }
+    case 142:
+        func_088222E0();
+        s->pc += 2;
+        break;
+    case 143:
+        func_08822360();
+        s->pc += 2;
+        break;
+    case 144:
+        g_Save.f38 = g_Save.charaId;
+        g_Save.f3C = g_Save.f28;
+        g_Save.charaId = 0x26;
+        g_Save.f28 = -1;
+        s->pc += 1;
+        break;
+    case 145:
+        g_Save.charaId = g_Save.f38;
+        g_Save.f28 = g_Save.f3C;
+        ServantParam_Copy(g_Save.fEB0, func_08823EF8(g_Save.charaId), g_Save.hCC6);
+        s->pc += 1;
+        break;
+    case 146: {
+        float x = ((float *)pc)[1];
+        float y = ((float *)pc)[2];
+        float z = ((float *)pc)[3];
+        Actor *act = Actor_FindByName((const char *)(pc + 4));
+        if (act != 0) {
+            V3 v;
+            func_0899FAD8(&v, x, y, z);
+            func_08809508(act, &v);
+        }
+        s->pc += 4;
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 147: {
+        Actor *act = Actor_FindByName((const char *)(pc + 1));
+        if (act && (act->flags & 0x40000000) && act->f78 != -1) {
+            act->f74 = 0;
+            V3 tmp;
+            V3 *pk_tmp = &tmp;
+            func_08925734(0x3F, func_0899FB0C(&tmp, (V3 *)&act->f350), 5.0f, 24.0f, 1.0f, 0.0f);
+            func_08809508(act, (V3 *)&act->f350);
+            func_0882A3C8(act, 0);
+            func_08808CC4(act);
+            act->flags &= ~0x40000080;
+            func_0880BAC0(act, 10, 3, 0, -1);
+            func_088178F0(act, 0, 0);
+            func_08826D0C(act, func_08826BC0(act));
+            func_088271B0(act, func_08827128(act));
+            act->f70 = 5;
+            act->fE4 = 0;
+            act->flags |= 0x2000;
+            *act->f8DC &= ~4;
+        }
+        s->pc += 1;
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 148: {
+        int v;
+        v = pc[1];
+        Actor *act;
+        act = Actor_FindByName((const char *)(pc + 2));
+        if (act) func_089A4CB8(act, v);
+        s->pc += 2;
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 149: {
+        Actor *act = Actor_FindByName((const char *)(pc + 1));
+        if (act) act->f20 = act->f20 | 1;
+        s->pc += 1;
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 150:
+        func_088150FC(pc[1], pc[2]);
+        s->pc += 3;
+        break;
+    case 151: {
+        int *name = pc + 1;
+        Actor *act = Actor_FindByName((const char *)name);
+        int *q = s->pc;
+        int n = strlen((const char *)name) + 1;
+        s->pc = q + ((n + 3) & ~3) / 4;
+        float f = ((float *)s->pc)[1];
+        s->pc += 2;
+        if (act) func_0880BBC0(act, f);
+        break;
+    }
+    case 152: {
+        int *name;
+        name = pc + 1;
+        Actor *act = Actor_FindByName((const char *)name);
+        Actor *self = act;
+        int *q = s->pc;
+        int n = strlen((const char *)name) + 1;
+        int *p = q + ((n + 3) & ~3) / 4;
+        s->pc = p;
+        int x = p[1];
+        int y = p[2];
+        float f = ((float *)p)[3] * 2.0f;
+        s->pc = p + 4;
+        if (!self) {
+            break;
+        }
+        *self->f8DC &= ~1;
+        self->flags |= 8;
+        *self->f8DC |= 4;
+        func_0882213C(self, act, x, y, f);
+        self->state = 4;
+        break;
+    }
+    case 153: {
+        int *name = pc + 1;
+        Actor *act = Actor_FindByName((const char *)name);
+        Actor *self = act;
+        int *q = s->pc;
+        int n = strlen((const char *)name) + 1;
+        int *p = q + ((n + 3) & ~3) / 4;
+        s->pc = p;
+        int x = p[1];
+        int y = p[2];
+        float f = ((float *)p)[3] * 2.0f;
+        s->pc = p + 4;
+        if (self == 0) break;
+        *self->f8DC &= ~1;
+        self->flags |= 8;
+        *self->f8DC &= ~4;
+        func_0882213C(self, act, x, y, f);
+        *self->f8DC |= 4;
+        self->state = 4;
+        break;
+    }
+    case 154: {
+        int *name1 = pc + 1;
+        Actor *act = Actor_FindByName((const char *)name1);
+        int *q = s->pc;
+        int n = strlen((const char *)name1) + 1;
+        int *p = q + ((n + 3) & ~3) / 4;
+        int *name2;
+        name2 = p + 1;
+        s->pc = p;
+        int m = strlen((const char *)name2) + 1;
+        s->pc = p + ((3 + m) & ~3) / 4;
+        int v = s->pc[1];
+        float f = ((float *)s->pc)[2];
+        s->pc += 3;
+        Mark *mk = func_088DB760(name2, v);
+        if (act && mk) func_0880A2A8(act, &mk->pos, f);
+        break;
+    }
+    case 155: {
+        int kind = pc[1];
+        int v = pc[2];
+        Actor *act = Actor_FindByKind(kind);
+        if (act) {
+            float sc = 1.0f;
+            if (v > 0 && v < 2) sc = 0.5f;
+            act->f1BD8 = sc;
+        }
+        s->pc += 3;
+        break;
+    }
+    case 156: {
+        int *name = pc + 1;
+        Actor *act = Actor_FindByName((const char *)name);
+        int *q = s->pc;
+        int n = strlen((const char *)name) + 1;
+        s->pc = q + ((n + 3) & ~3) / 4;
+        float f = ((float *)s->pc)[1] * 0.017453292f;
+        s->pc += 2;
+        if (act) {
+            V3 r;
+            V3 *pk_r = &r;
+            func_0899FB0C(&r, func_08809BA8(act));
+            r.z = f;
+            func_08809628(act, &r);
+            func_0881FCA0(act);
+        }
+        break;
+    }
+    case 157: {
+        int v = pc[1];
+        int *name = pc + 2;
+        Actor *act = Actor_FindByName((const char *)name);
+        if (act) {
+            if (v) {
+                act->flags = act->flags | 0x40;
+            }
+            else act->flags &= ~0x40;
+        }
+        int *p;
+        p = s->pc + 2;
+        s->pc = p;
+        int n = strlen((const char *)name) + 1;
+        s->pc = p + ((n + 3) & ~3) / 4;
+        break;
+    }
+    case 158: {
+        int kind = pc[1];
+        if (Actor_FindByKind(kind)) {
+            func_0881A650(cur, 1);
+            void *y = func_0881E868(cur->f14);
+            if (0 != y) func_0881E1C0(y);
+            func_08814BEC(kind);
+        }
+        s->pc += 2;
+        break;
+    }
+    case 159: {
+        Actor *act = Actor_FindByName(D_08A1DD88);
+        if (act != 0) {
+            int id = act->f14;
+            func_0881516C(act->slot);
+            func_0881A650(act, 1);
+            void *y = func_0881E868(id);
+            if (y != 0) func_0881E1C0(y);
+            func_08814CE4(id);
+        }
+        s->pc += 1;
+        break;
+    }
+    case 160: {
+        Actor *act = Actor_FindByName(D_08A1DD90);
+        if (act) {
+            int id = act->f14;
+            func_0881516C(act->slot);
+            func_0881A650(act, 1);
+            void *y = func_0881E868(id);
+            if (y) {
+                func_0881E1C0(y);
+            }
+            func_08814CE4(id);
+        }
+        s->pc += 1;
+        break;
+    }
+    case 161: {
+        int *name = pc + 1;
+        Actor *act = Actor_FindByName((const char *)name);
+        int *p = s->pc;
+        int n = strlen((const char *)name) + 1;
+        p += ((n + 3) & ~3) / 4;
+        s->pc = p;
+        float x = ((float *)p)[1];
+        float y = ((float *)p)[2];
+        float z = ((float *)p)[3];
+        int i1 = p[4];
+        int i2 = p[5];
+        s->pc = p + 6;
+        if (act) func_0881FB50(act, i1, i2, x, y, z);
+        break;
+    }
+    case 162:
+        { int value = pc[1]; s->pc = pc + 2; D_08B5D290.f90 = value; }
+        break;
+    case 163: {
+        int *name = pc + 1;
+        Actor *actor = Actor_FindByName((const char *)name);
+        int *p;
+        p = s->pc;
+        int n = strlen((const char *)name) + 1;
+        p += ((n + 3) & ~3) / 4;
+        s->pc = p;
+        int enable = s->pc[1];
+        if (actor) {
+            if (!enable) {
+                actor->flags &= ~0x1000;
+                actor->flags &= ~0x4000000;
+            } else {
+                actor->flags |= 0x1000;
+                actor->flags |= 0x4000000;
+            }
+        }
+        s->pc += 2;
+        break;
+    }
+    case 164:
+        if (D_08A2A248 != -1) func_08814D60(func_08820DD4(D_08A2A248));
+        s->pc += 1;
+        break;
+    case 165:
+        if (D_08A2A24C != -1) func_08814D60(func_08820DD4(D_08A2A24C));
+        s->pc += 1;
+        break;
+    case 166: {
+        int *name = pc + 1;
+        Actor *act = Actor_FindByName((const char *)name);
+        if (act) {
+            int id = act->f14;
+            func_0881A650(act, 1);
+            void *y = func_0881E868(id);
+            if (y) {
+                func_0881E1C0(y);
+            }
+            func_08814CE4(id);
+        }
+        int *q = s->pc;
+        int n = strlen((const char *)name) + 1;
+        s->pc = q + ((n + 3) & ~3) / 4;
+        s->pc += 1;
+        break;
+    }
+    case 167: {
+        int *name = pc + 1;
+        func_08814D60(name);
+        int *q = s->pc;
+        int n = strlen((const char *)name) + 1;
+        s->pc = q + ((n + 3) & ~3) / 4;
+        s->pc += 1;
+        break;
+    }
+    case 168: {
+        int *name = pc + 1;
+        Actor *actor = Actor_FindByName((const char *)name);
+        if (actor) {
+            if (!func_0881FB6C(actor)) return 0;
+            int *p = s->pc;
+            int n = strlen((const char *)name) + 1;
+            s->pc = p + ((n + 3) & ~3) / 4;
+            s->pc++;
+        } else {
+            int *p = s->pc;
+            int n = strlen((const char *)name) + 1;
+            s->pc = p + ((n + 3) & ~3) / 4;
+            s->pc++;
+        }
+        break;
+    }
+    case 169: {
+        int value = pc[1];
+        int *first = 0;
+        int *p = pc + 1;
+        first = p + 1;
+        s->pc = p;
+        int n = strlen((const char *)first) + 1;
+        p += ((n + 3) & ~3) / 4;
+        s->pc = p;
+        p = s->pc + 1;
+        s->pc = p;
+        Actor *actor = Actor_FindByName((const char *)p);
+        if (actor) func_0880B5D4(actor, first, value);
+        int *end = s->pc;
+        int length = strlen((const char *)p) + 1;
+        s->pc = end + ((length + 3) & ~3) / 4;
+        break;
+    }
+    case 170: {
+        int *name = pc + 1;
+        Actor *actor = Actor_FindByName((const char *)name);
+        int *p = s->pc;
+        int n = strlen((const char *)name) + 1;
+        p += ((n + 3) & ~3) / 4;
+        s->pc = p;
+        int pct = s->pc[1];
+        if (pct > 100) pct = 100;
+        if (pct < -1) pct = 0;
+        if (actor && pct > 0) {
+            int hp = func_088270A0(actor);
+            pct = (int)((float)func_08827128(actor) / 100.0f * (float)pct);
+            if (pct < 1) pct = 1;
+            hp -= pct;
+            if (hp < 1) hp = 1;
+            func_088271B0(actor, hp);
+        }
+        s->pc += 2;
+        break;
+    }
+    case 171:
+        func_0881F8C0();
+        s->pc += 1;
+        break;
+    case 172:
+        func_0881F8C0();
+        s->pc += 1;
+        break;
+    case 173:
+        func_0881F940();
+        s->pc += 1;
+        break;
+    case 174: {
+        int i;
+        for (i = 0; i < 4; i++) {
+            AList *l = &g_ActorMgr.lists[i];
+            ANode *n;
+            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+                Actor *act = n->actor;
+                if (act) {
+                    act->flags |= 8;
+                    *act->f8DC |= 1;
+                    *act->f8DC &= ~4;
+                    func_0882213C(act, act, -1, act->f28, 0.0f);
+                    *act->f8DC |= 4;
+                    act->state = 4;
+                }
+            }
+        }
+        s->pc += 1;
+        break;
+    }
+    case 175: {
+        int *name = pc + 1;
+        Actor *actor = Actor_FindByName((const char *)name);
+        int *p;
+        p = s->pc;
+        int n = strlen((const char *)name) + 1;
+        p += ((n + 3) & ~3) / 4;
+        s->pc = p;
+        if (actor) {
+            if (!(actor->flags & 0x20)) s->pc = func_089250AC(s, s->pc[1]);
+            else s->pc = s->pc + 2;
+        } else {
+            s->pc = s->pc + 2;
+        }
+        break;
+    }
+    case 176: {
+        int *name = pc + 1;
+        Actor *actor = Actor_FindByName((const char *)name);
+        int *p;
+        p = s->pc;
+        int n = strlen((const char *)name) + 1;
+        p += ((n + 3) & ~3) / 4;
+        s->pc = p;
+        if (actor) {
+            if ((actor->flags & 0x20) != 0) s->pc = func_089250AC(s, s->pc[1]);
+            else s->pc = s->pc + 2;
+        } else {
+            s->pc = s->pc + 2;
+        }
+        break;
+    }
+    case 177: {
+        Actor *x;
+        x = (Actor *)func_08820CC8(g_Save.f8);
+        if (x && x->f2C == 0x18) {
+            return 0;
+        }
+        s->pc = s->pc + 1;
+        break;
+    }
+    case 178: {
+        int r = 0;
+        Actor *x = (Actor *)func_08820CC8(g_Save.f8);
+        if (x && x->f2C == 0x18) r = 1;
+        s->actor = (Actor *)r;
+        s->actor2 = (Actor *)r;
+        s->pc += 1;
+        break;
+    }
+    case 179: {
+        int i;
+        i = 0;
+        for (i = 0; i < 4; i++) {
+            AList *l;
+            l = &g_ActorMgr.lists[i];
+            ANode *n;
+            n = 0;
+            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+                Actor *act = n->actor;
+                if (act && func_08821E64(act->f14)) act->f40 |= 0x10000000;
+            }
+        }
+        s->pc += 1;
+        break;
+    }
+    case 180: {
+        int i;
+        i = 0;
+        for (i = 0; i < 4; i++) {
+            AList *l = &g_ActorMgr.lists[i];
+            ANode *n;
+            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+                Actor *act = n->actor;
+                if (act && func_08821E64(act->f14)) {
+                    act->f40 &= ~0x10000000;
+                }
+            }
+        }
+        s->pc += 1;
+        break;
+    }
+    case 181: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act) func_0880B878(act, *a);
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 182: {
+        s->pc = Script_ReadOpOperand(s, pc, &a);
+        Actor *act = Actor_FindByName((const char *)s->pc);
+        if (act != 0) Actor_ShowCheek(act, *a);
+        SKIP_STR(s->pc);
+        break;
+    }
+    case 183: {
+        int *name = pc + 1;
+        int n = strlen((const char *)name) + 1;
+        s->pc = pc + ((n + 3) & ~3) / 4;
+        int v = s->pc[1];
+        Actor *act = Actor_FindByName((const char *)name);
+        if (act) {
+            if (v) act->f20 |= 4;
+            else act->f20 &= ~4;
+        }
+        s->pc += 2;
+        break;
+    }
+    case 184:
+        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        func_0880767C(*a, *b);
+        break;
+    }
+    return s->pc;
+}
