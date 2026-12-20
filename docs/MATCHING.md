@@ -344,6 +344,11 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   pieces of their own and compete with variables: in Chara case 133 a hoisted 1 (2/7 = 0.286) beats
   `aw` (6/23 = 0.261) for the last free register, so `aw` is spilled where the original keeps it.
 
+- A literal used in several places becomes one hoisted function-wide constant that can take a saved
+  register from a variable (Chara case 133, found by Codex). Comparing through locals avoids it:
+  `int second = 1; int current = slot; ... else if (current == second)`; the generated compare is still
+  `ori a0, zero, 1; bne`, but the constant is no longer hoisted ahead of the loop.
+
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
   copyp=2, fcm=1, flow=1, inllev=0, mopt=3, reg=1, sched=2, unroll=0, xopt=2, zone=1. `-O3` only
