@@ -25,7 +25,7 @@ typedef struct {
 extern unsigned int D_08A29338;
 extern int D_08A28D20;
 extern int Layout_IsMotionEnd(Layout *);
-extern void func_088B6BD0(Layout *, int, unsigned char, unsigned char);
+extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
 extern void func_089A2B88(Property *, int);
 extern void func_089A2B90(Property *, const Selection *);
 extern int func_088BB204(int);
@@ -51,8 +51,8 @@ void Osioki_UpdateOpen(Screen *screen)
         if (!ready) {
             break;
         }
-        func_088B6BD0(front, 0, 0, 0);
-        func_088B6BD0(&screen->overlay, 10, 0, 0);
+        Layout_TryPlayMotion(front, 0, 0, 0);
+        Layout_TryPlayMotion(&screen->overlay, 10, 0, 0);
         func_089A2B88(&screen->property, 1);
         break;
     }

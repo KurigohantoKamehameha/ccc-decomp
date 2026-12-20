@@ -8,7 +8,7 @@ extern "C" int GfxCmd_Push(CmdS *, int, int);
 extern "C" Tex *TexBank_GetImage(int tex);
 extern "C" void func_088E74FC(float *x, float *y, float rot);
 extern "C" void func_088E8BA0(Vtx *v, int b);
-extern "C" int func_088E86F8(int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot)
+extern "C" int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot)
 {
     Tex *t = TexBank_GetImage(tex);
     CmdS *cmd;

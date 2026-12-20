@@ -21,7 +21,7 @@ struct Rect {
 
 extern Quad D_08A29370;
 extern void *memcpy(void *, const void *, unsigned int);
-extern void func_088E790C(Vertex *, void *, void *, int, int, int, float, float);
+extern void Gfx_DrawPoly(Vertex *, void *, void *, int, int, int, float, float);
 
 void func_088BA9B8(Rect *r)
 {
@@ -37,7 +37,7 @@ void func_088BA9B8(Rect *r)
         v[3].x = r->right;
         v[3].y = r->top;
         for (int i = 0; i < 4; i++) v[i].color = r->color;
-        func_088E790C(v, 0, 0, -1, r->layer, r->priority, 0.0f, 0.0f);
+        Gfx_DrawPoly(v, 0, 0, -1, r->layer, r->priority, 0.0f, 0.0f);
     }
 }
 

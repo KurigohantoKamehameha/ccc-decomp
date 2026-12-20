@@ -33,7 +33,7 @@ struct Obj8C0 {
 extern const char D_089BBC84[1];
 int abs(int);
 int sprintf(char *, const char *, ...);
-void func_088E86F8(unsigned int, int, int, int, int, int, float, float, float, float, float);
+void Gfx_DrawSprite(unsigned int, int, int, int, int, int, float, float, float, float, float);
 void DungeonDamage_Draw(struct Obj8C0 *a0) {
     int t0[10] = {
         0x0109000C, 0x0109000D, 0x0109000E, 0x0109000F, 0x01090010,
@@ -65,7 +65,7 @@ void DungeonDamage_Draw(struct Obj8C0 *a0) {
         j = 0;
         for (idx = 4 - len; idx < 4; idx++) {
             struct Entry88 *s = &a0->slots[i].f50->f04->f88[idx];
-            float x = a0->slots[i].f70 + s->f1D0 + 16.0f; float y = a0->slots[i].f74 + s->f1D4 + 16.0f - 32.0f; unsigned int col = (s->f187 << 24) | (((a0->slots[i].f5C >> 16) & 0xFF) << 16) | (((a0->slots[i].f5C >> 8) & 0xFF) << 8) | (a0->slots[i].f5C & 0xFF); func_088E86F8(col, 0, 0, tbl[buf[j] - '0'], 0, s->f10, x, y, 1.0f, 1.0f, 0.0f);
+            float x = a0->slots[i].f70 + s->f1D0 + 16.0f; float y = a0->slots[i].f74 + s->f1D4 + 16.0f - 32.0f; unsigned int col = (s->f187 << 24) | (((a0->slots[i].f5C >> 16) & 0xFF) << 16) | (((a0->slots[i].f5C >> 8) & 0xFF) << 8) | (a0->slots[i].f5C & 0xFF); Gfx_DrawSprite(col, 0, 0, tbl[buf[j] - '0'], 0, s->f10, x, y, 1.0f, 1.0f, 0.0f);
             j++;
         }
     }

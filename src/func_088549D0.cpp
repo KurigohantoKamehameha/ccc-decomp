@@ -6,7 +6,7 @@ struct BattleVertex {
 };
 
 void *memset(void *, int, unsigned);
-int func_088E790C(BattleVertex *, int, int, int, int, int, float, float);
+int Gfx_DrawPoly(BattleVertex *, int, int, int, int, int, float, float);
 
 int func_088549D0(unsigned color, int texture, int, int mode, int priority,
                   float x, float y, float width, float height, float u, float v)
@@ -34,6 +34,6 @@ int func_088549D0(unsigned color, int texture, int, int mode, int priority,
     quad[3].u = u + width;
     quad[3].v = v + height;
     for (int i = 0; i < 4; ++i) quad[i].color = color;
-    return func_088E790C(quad, 0, mode, texture, 0, priority, 0.0f, 0.0f);
+    return Gfx_DrawPoly(quad, 0, mode, texture, 0, priority, 0.0f, 0.0f);
 }
 }

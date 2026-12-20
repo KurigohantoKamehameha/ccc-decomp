@@ -1,7 +1,7 @@
 typedef struct { int x,y; char pad[0x15]; unsigned char active; } Data;
 typedef struct { char pad00[0x50]; char layout[0xB0]; char parser[0x14]; Data data; } State;
 extern void func_089A0BB0(void *, State *);
-extern void func_088B8F00(void *);
+extern void Layout_Update(void *);
 extern void func_088B7218(void *, int, float *);
 extern void func_08879068(void);
 extern int D_08A28998;
@@ -12,7 +12,7 @@ void func_08879098(State *s)
     Data *data;
     func_089A0BB0(s->parser, s);
     layout = s->layout;
-    func_088B8F00(layout);
+    Layout_Update(layout);
     data = &s->data;
     float x = (float)data->x;
     float y = (float)data->y;

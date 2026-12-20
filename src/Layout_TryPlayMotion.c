@@ -5,7 +5,7 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 int Layout_PlayMotion();
 
-void func_088B6BD0(int *param_1,undefined4 param_2,undefined1 param_3,undefined1 param_4)
+void Layout_TryPlayMotion(int *param_1,undefined4 param_2,undefined1 param_3,undefined1 param_4)
 
 {
   if (*param_1 != 0) {

@@ -16,11 +16,11 @@ void LayoutRes_Load(int *name, int a, int b);
 void LayoutRes_Unload(int a);
 Layout *LayoutRes_Get(int a, int b);
 void func_088E4838(int a, Layout *l);
-void func_088E4AE0(Layout *l, int a);
+void Mob_SetFrame(Layout *l, int a);
 void func_088E4C00(Layout *l, int a);
 void func_088E4E24(Layout *l, V3 *v);
 void func_088E4ED8(Layout *l, int a, int b, int c);
-void func_088E4B2C(Layout *l, int a, int b);
+void Mob_SetPartFrame(Layout *l, int a, int b);
 void func_088E4B74(Layout *l, int a);
 void func_088E4BB8(Layout *l, int a);
 int *ScriptOp_ExtData(Script *s)
@@ -65,7 +65,7 @@ int *ScriptOp_ExtData(Script *s)
     case 4: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        func_088E4AE0(s->ctx->rows[i].layout, a);
+        Mob_SetFrame(s->ctx->rows[i].layout, a);
         s->pc += 3;
         break;
     }
@@ -126,7 +126,7 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
         int b = Script_Arg(s, s->pc[3]);
-        func_088E4B2C(s->ctx->rows[i].layout, a, b);
+        Mob_SetPartFrame(s->ctx->rows[i].layout, a, b);
         s->pc += 4;
         break;
     }

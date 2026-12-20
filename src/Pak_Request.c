@@ -25,7 +25,7 @@ int func_0890D900(int, const char *);
 void *func_0890CFB8(const char *, void *, unsigned int, int, int, void *(*)(int, int), void (*)(void *));
 Req *func_088E4118(void *);
 void DList_Init(Link *);
-void func_088E41B8(Link *, Link *);
+void DList_InsertAfter(Link *, Link *);
 int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(int, int), void (*release)(void *))
 {
     char path[256];
@@ -76,7 +76,7 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
             r->flags |= 0x80;
         }
         r->heap = func_0890D900(heap, r->name);
-        func_088E41B8(&D_08B6C460, &r->link);
+        DList_InsertAfter(&D_08B6C460, &r->link);
         return 1;
     }
     return 0;

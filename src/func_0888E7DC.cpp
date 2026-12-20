@@ -8,11 +8,11 @@ void func_0888E78C(void *);
 void func_0888E79C(void *);
 void func_0888E974(void *);
 void func_0888E9CC(void *);
-void func_088B6BD0(void *, int, int, int);
+void Layout_TryPlayMotion(void *, int, int, int);
 int func_088B6CB4(void *, int);
 int Field_Get(void);
 void func_089A1B9C(void *, int);
-M2C_UNK func_088B8F00(void *);
+M2C_UNK Layout_Update(void *);
 void func_0888E7DC(void *arg0)
 {
   unsigned int temp_a0;
@@ -22,7 +22,7 @@ void func_0888E7DC(void *arg0)
   temp_s1 = (void *) (((s8 *) arg0) + 0x50);
   if (func_088B6CB4(temp_s1, 9) != 0)
   {
-    func_088B6BD0(temp_s1, 0xB, 0, 0);
+    Layout_TryPlayMotion(temp_s1, 0xB, 0, 0);
   }
   temp_v0 = Field_Get();
   if (temp_v0 != 0)
@@ -46,7 +46,7 @@ void func_0888E7DC(void *arg0)
   {
     func_0888E9CC(arg0);
   }
-  func_088B8F00(temp_s1);
+  Layout_Update(temp_s1);
 }
 
 }

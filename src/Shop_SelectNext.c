@@ -7,7 +7,7 @@ void Shop_SelectNext(Screen *s)
     int candidate = current + 1;
     int next = 0;
     if (candidate < 3) next = candidate;
-    func_088B7938(s->layout);
+    Layout_ResetParts(s->layout);
     if (current == 1) {
         BindPart(s, D_08A28F4C, 1, next);
         BindPart(s, D_08A28F4C, 0, current);

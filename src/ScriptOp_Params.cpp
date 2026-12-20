@@ -80,7 +80,7 @@ extern "C" float func_08988E4C(float f);
 extern "C" Obj *func_088DB760(int *name, int a);
 extern "C" void func_0882E1F0(Cam *c, float f);
 extern "C" void func_0882E20C(Cam *c, float f);
-extern "C" float *func_08809AB4(void *a);
+extern "C" float *Actor_BackupPos(void *a);
 extern "C" void func_0882C564(Cam *c, float f);
 extern "C" void func_0882E12C(Cam *c, float f);
 extern "C" void func_0882E088(Cam *c);
@@ -501,9 +501,9 @@ extern "C" int *ScriptOp_Params(Script *s)
         void *act = Actor_FindByName(s->pc + 4);
         if (act) {
             V4 v;
-            v.x = func_08809AB4(act)[0] + x;
-            v.y = func_08809AB4(act)[1] + y;
-            v.z = func_08809AB4(act)[2] + z;
+            v.x = Actor_BackupPos(act)[0] + x;
+            v.y = Actor_BackupPos(act)[1] + y;
+            v.z = Actor_BackupPos(act)[2] + z;
             func_0882FBE0(D_08A27468, 5, 0);
             D_08A27468->f340 = v;
         }
@@ -523,9 +523,9 @@ extern "C" int *ScriptOp_Params(Script *s)
         void *act = Actor_FindByName(s->pc + 4);
         if (act) {
             V4 v;
-            v.x = func_08809AB4(act)[0] + x;
-            v.y = func_08809AB4(act)[1] + y;
-            v.z = func_08809AB4(act)[2] + z;
+            v.x = Actor_BackupPos(act)[0] + x;
+            v.y = Actor_BackupPos(act)[1] + y;
+            v.z = Actor_BackupPos(act)[2] + z;
             D_08A27468->f330 = v;
         }
         {

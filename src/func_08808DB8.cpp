@@ -7,10 +7,10 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_088E41D0(void *);
+void DList_Remove(void *);
 void func_08808DB8(void *arg0) {
     if (!(M2C_FIELD(arg0, s32 *, 0x1C) & 0x20)) {
-        func_088E41D0(((void *)((s8 *)arg0 + 0x910)));
+        DList_Remove(((void *)((s8 *)arg0 + 0x910)));
         M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) | 0x20);
     }
 }

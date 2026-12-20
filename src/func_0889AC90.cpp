@@ -35,7 +35,7 @@ extern "C" char D_089B8F94[1];
 extern "C" const char *D_08A28D9C;
 extern "C" void func_089A2CE8(void *, Panel *);
 extern "C" void func_088BA8B8(void *);
-extern "C" void func_088B8F00(Layout *);
+extern "C" void Layout_Update(Layout *);
 extern "C" void func_08874300(void *);
 extern "C" void func_0888CE88(Layout *);
 extern "C" void func_0889ABC8();
@@ -47,7 +47,7 @@ extern "C" void func_0889AC90(Panel *panel)
     func_089A2CE8(panel->sequence, panel);
     if (panel->mode == 4)
         func_088BA8B8(panel->widget);
-    func_088B8F00(&panel->layout);
+    Layout_Update(&panel->layout);
     func_08874300(panel->list);
     func_0888CE88(&panel->icons);
     int *row = &panel->row;

@@ -8,7 +8,7 @@ extern char D_089BCCD8[1];
 extern char D_089BCCF8[1];
 int LayoutRes_Load();
 int LayoutRes_Get();
-int func_088E4AE0();
+int Mob_SetFrame();
 int func_088E4C00();
 void func_088E4E24(int param_1, float * param_2);
 int ResTable_Add();
@@ -30,7 +30,7 @@ void MoveSelect_LoadAssets(void)
   iVar1 = LayoutRes_Get(0x41,1);
   func_088E4E24(iVar1,local_20);
   pvVar2 = (void *)LayoutRes_Get(0x41,1);
-  func_088E4AE0(pvVar2,0x112);
+  Mob_SetFrame(pvVar2,0x112);
   pvVar2 = (void *)LayoutRes_Get(0x41,1);
   func_088E4C00(pvVar2,0xc);
   return;

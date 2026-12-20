@@ -23,7 +23,7 @@ extern void *LayoutRes_Load(const char *, int, int);
 extern int ResTable_Add(const char *, int);
 extern void *LayoutRes_Get(int, int);
 extern void func_088E4E24(void *, float *);
-extern void func_088E4AE0(void *, int);
+extern void Mob_SetFrame(void *, int);
 extern void func_088E4C00(void *, int);
 extern void func_088E4B74(void *, int);
 extern Display *Mob_Create(int, void *, int, int, int);
@@ -31,7 +31,7 @@ extern void func_0888CDD4(void *);
 extern void func_088B8848(void *, int);
 extern void func_088B81F8(void *, int);
 extern int Mob_FindPart(void *, const char *);
-extern void func_088E4B2C(void *, int, int);
+extern void Mob_SetPartFrame(void *, int, int);
 extern void func_088E4ED8(void *, int, int, int);
 
 void ModeSelect_LoadAssets(Menu *menu)
@@ -48,7 +48,7 @@ void ModeSelect_LoadAssets(Menu *menu)
     int motion = 0x22;
     ResTable_Add(D_089B7E38, 0x22);
     func_088E4E24(LayoutRes_Get(0x4B, 1), position);
-    func_088E4AE0(LayoutRes_Get(0x4B, 1), 0x105);
+    Mob_SetFrame(LayoutRes_Get(0x4B, 1), 0x105);
     func_088E4C00(LayoutRes_Get(0x4B, 1), 0xB);
     func_088E4B74(LayoutRes_Get(0x4B, 1), 0x200);
     void *layout = LayoutRes_Get(0x4B, 1);
@@ -62,17 +62,17 @@ void ModeSelect_LoadAssets(Menu *menu)
 
     int part = Mob_FindPart(menu->display->mob, D_089B7E58);
     if (part != -1) {
-        func_088E4B2C(menu->display->mob, part, 0x134);
+        Mob_SetPartFrame(menu->display->mob, part, 0x134);
         func_088E4ED8(menu->display->mob, part, 0, 0x134000C);
     }
     part = Mob_FindPart(menu->display->mob, D_089B7E64);
     if (part != -1) {
-        func_088E4B2C(menu->display->mob, part, 0x134);
+        Mob_SetPartFrame(menu->display->mob, part, 0x134);
         func_088E4ED8(menu->display->mob, part, 0, 0x134000C);
     }
     part = Mob_FindPart(menu->display->mob, D_089B7E70);
     if (part != -1) {
-        func_088E4B2C(menu->display->mob, part, 0x134);
+        Mob_SetPartFrame(menu->display->mob, part, 0x134);
         func_088E4ED8(menu->display->mob, part, 0, 0x1340011);
     }
 }

@@ -33,7 +33,7 @@ extern "C" {
 extern const StateHandler D_089B5358;
 extern int Layout_IsMotionEnd(Layout *);
 extern int func_088B6CEC(Layout *);
-extern void func_088B6BD0(Layout *, int, unsigned char, unsigned char);
+extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
 extern void func_08879F28(Gallery *, int);
 extern void func_089A0CE0(Sequence *, const GallerySelection *);
 extern void func_089A0CD8(Sequence *, int);
@@ -101,7 +101,7 @@ extern "C" void func_08879C3C(Gallery *gallery)
             next.selection.active = 1;
             Sequence *sequence = &gallery->sequence;
             func_089A0CE0(sequence, &next.selection);
-            func_088B6BD0(layout, 1, 1, 0);
+            Layout_TryPlayMotion(layout, 1, 1, 0);
             func_089A0C98(sequence, &D_089B5358, 0);
         }
         break;

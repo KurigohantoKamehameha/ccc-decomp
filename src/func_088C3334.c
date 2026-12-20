@@ -3,7 +3,7 @@ struct Sub4C { int f00; void *f04; };
 struct Obj8C3 { char pad0[0x4C]; struct Sub4C *f4C; };
 extern struct Save g_Save;
 int Var_Get(int);
-void func_088E4B2C(void *, int, int);
+void Mob_SetPartFrame(void *, int, int);
 void func_088E4ED8(void *, int, int, int);
 void func_088C3334(struct Obj8C3 *a0, int a1) {
     int s2 = -1;
@@ -82,8 +82,8 @@ void func_088C3334(struct Obj8C3 *a0, int a1) {
     }
     if (s2 != -1) {
         int packed = (s2 << 16) | s1;
-        func_088E4B2C(a0->f4C->f04, 1, packed >> 16);
-        func_088E4B2C(a0->f4C->f04, 2, packed >> 16);
+        Mob_SetPartFrame(a0->f4C->f04, 1, packed >> 16);
+        Mob_SetPartFrame(a0->f4C->f04, 2, packed >> 16);
         func_088E4ED8(a0->f4C->f04, 1, 0, packed);
         func_088E4ED8(a0->f4C->f04, 2, 0, packed);
     }

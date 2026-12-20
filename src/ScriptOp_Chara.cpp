@@ -106,7 +106,7 @@ void func_0880B338(Actor *, int);
 void func_0880B340(Actor *, int);
 void Actor_UpdateMouth(Actor *);
 void func_0880BAC0(Actor *, int, int, int, int);
-void *func_08809AB4(Actor *);
+void *Actor_BackupPos(Actor *);
 void *func_08809BA8(Actor *);
 V3 *func_0899FB0C(V3 *, void *);
 void func_08814EC4(int, V3 *);
@@ -1643,7 +1643,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             void *pp;
             pp = 0;
             V3 pos, rot;
-            func_0899FB0C(&pos, func_08809AB4(act));
+            func_0899FB0C(&pos, Actor_BackupPos(act));
             func_0899FB0C(&rot, func_08809BA8(act));
             void *y;
             func_0881A650(act, 1);
@@ -1725,7 +1725,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         a2 = Actor_FindByName((const char *)pc);
         if (a1 && a2) {
             float *p;
-            p = (float *)func_08809AB4(a2);
+            p = (float *)Actor_BackupPos(a2);
             func_0881FB24(cur, p[0], p[1], p[2]);
         }
         SKIP_STR(s->pc);
@@ -1771,9 +1771,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *a2 = Actor_FindByName((const char *)name2);
         if (a1 && a2) {
             V3 v;
-            v.x = ((float *)func_08809AB4(a2))[0] + x;
-            v.y = ((float *)func_08809AB4(a2))[1] + y;
-            v.z = ((float *)func_08809AB4(a2))[2] + z;
+            v.x = ((float *)Actor_BackupPos(a2))[0] + x;
+            v.y = ((float *)Actor_BackupPos(a2))[1] + y;
+            v.z = ((float *)Actor_BackupPos(a2))[2] + z;
             Actor_SetPosVec(a1, &v);
             V3 rr(0.0f, r * 0.017453292f, 0.0f);
             func_088095D8(a1, &rr);
@@ -1871,7 +1871,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             void *y;
             int aev;
             Actor *na;
-            func_0899FB0C(&pos, func_08809AB4(act));
+            func_0899FB0C(&pos, Actor_BackupPos(act));
             func_0899FB0C(&rot, func_08809BA8(act));
             mode = -1;
             pp = 0;
@@ -1942,7 +1942,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             V3 tmp, u, t, pos, rot, up;
             Mtx m;
             V3 res;
-            func_0899FB0C(&pos, func_08809AB4(a1));
+            func_0899FB0C(&pos, Actor_BackupPos(a1));
             func_0899FB0C(&rot, func_08809BA8(a1));
             func_0899FAD8(&up, 0.0f, 0.0f, 1.0f);
             func_0899FC80(&up, &tmp);
@@ -1989,7 +1989,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 VS *pk_tmp;
                 pk_tmp = 0;
                 VS tmp;
-                func_0899FB0C((V3 *)&tmp, func_08809AB4(x));
+                func_0899FB0C((V3 *)&tmp, Actor_BackupPos(x));
                 pk_tmp = &tmp;
                 s_v0 = tmp;
                 func_0899FB0C((V3 *)&tmp, func_08809BA8(x));

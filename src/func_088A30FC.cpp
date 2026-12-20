@@ -7,7 +7,7 @@ typedef s32 M2C_UNK;
 int Layout_IsMotionEnd(void *);
 void Layout_SetFlags(void *, int);
 int func_088B8838(void *, int);
-M2C_UNK func_088B8F00(void *);
+M2C_UNK Layout_Update(void *);
 extern s32 D_089BB8A4;
 extern s32 D_08A29338;
 void func_088A30FC(void *arg0)
@@ -30,7 +30,7 @@ void func_088A30FC(void *arg0)
       }
       while (var_a0 < 3U);
     }
-    func_088B8F00(temp_s2);
+    Layout_Update(temp_s2);
   }
 }
 

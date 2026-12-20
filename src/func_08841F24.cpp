@@ -15,7 +15,7 @@ struct TurningUnit {
 
 int func_0884206C(TurningUnit *, int, Direction *);
 void func_0884106C(TurningUnit *, Direction *);
-const Direction *func_08809AB4(Actor *);
+const Direction *Actor_BackupPos(Actor *);
 void Vfpu_Vec3Normalize(Direction *, const Direction *);
 void Vfpu_Vec3Sub(Direction *, const Direction *, const Direction *);
 float func_08919B6C(const Direction *, const Direction *);
@@ -43,7 +43,7 @@ void func_08841F24(TurningUnit *unit, int target, unsigned char track, int frame
     Vfpu_Vec3Normalize(&first, &facing);
     const Direction *start = &current;
     Copy(current, first);
-    Vfpu_Vec3Sub(&delta, &point, func_08809AB4(unit->actor));
+    Vfpu_Vec3Sub(&delta, &point, Actor_BackupPos(unit->actor));
     Copy(desired, delta);
     Vfpu_Vec3Normalize(&second, &desired);
     Copy(normalized, second);

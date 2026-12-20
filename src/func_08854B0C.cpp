@@ -7,7 +7,7 @@ struct SpriteInfo {
 };
 
 SpriteInfo *TexBank_GetImage(int);
-int func_088E86F8(unsigned, int, int, float, float, float, float, float, int, int, int);
+int Gfx_DrawSprite(unsigned, int, int, float, float, float, float, float, int, int, int);
 
 int func_08854B0C(float x, float y, float sx, float sy, float angle,
                   unsigned color, int a, int b, int id, int layer, int priority,
@@ -18,6 +18,6 @@ int func_08854B0C(float x, float y, float sx, float sy, float angle,
     int dx, dy;
     dx = right ? sprite->x : (int)(0u - sprite->x);
     dy = down ? sprite->y : (int)(0u - sprite->y);
-    return func_088E86F8(color, a, b, (int)(x + dx), (int)(y + dy), sx, sy, angle, id, layer, priority);
+    return Gfx_DrawSprite(color, a, b, (int)(x + dx), (int)(y + dy), sx, sy, angle, id, layer, priority);
 }
 }

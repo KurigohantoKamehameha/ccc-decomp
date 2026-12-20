@@ -3,7 +3,7 @@
 
 extern int D_08A28F4C[3], D_08A28F58[3];
 extern int Layout_FindPart(void *, int);
-extern void func_088B7938(void *);
+extern void Layout_ResetParts(void *);
 extern void func_088B7804(void *, int, int);
 
 typedef struct { int current; } Selection;

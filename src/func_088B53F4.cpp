@@ -15,7 +15,7 @@ struct Fade {
 };
 
 extern void *memset(void *, int, unsigned int);
-extern void func_088E790C(Vertex *, void *, void *, int, void *, int, float, float);
+extern void Gfx_DrawPoly(Vertex *, void *, void *, int, void *, int, float, float);
 
 void func_088B53F4(Fade *fade)
 {
@@ -43,7 +43,7 @@ void func_088B53F4(Fade *fade)
             vertices[i].color = color;
             vertices[i].z = 0.0f;
         } while (++i < 4);
-        func_088E790C(vertices, 0, 0, -1, 0, 6, 0.0f, 0.0f);
+        Gfx_DrawPoly(vertices, 0, 0, -1, 0, 6, 0.0f, 0.0f);
     }
 }
 

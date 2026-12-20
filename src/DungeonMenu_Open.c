@@ -4,7 +4,7 @@ extern State *D_08A293E8;
 extern int LayoutRes_Load(const char *, int, int);
 extern void *LayoutRes_Get(int, int);
 extern void func_088E4E24(void *, float *);
-extern void func_088E4AE0(void *, int);
+extern void Mob_SetFrame(void *, int);
 extern void func_088E4C00(void *, int);
 extern void *Mem_New(unsigned int);
 extern void func_088BDC60(State *);
@@ -19,7 +19,7 @@ void DungeonMenu_Open(void)
     pos[2] = 0;
     LayoutRes_Load(D_089BBA68, 0x31, 1);
     func_088E4E24(LayoutRes_Get(0x31, 1), pos);
-    func_088E4AE0(LayoutRes_Get(0x31, 1), 25);
+    Mob_SetFrame(LayoutRes_Get(0x31, 1), 25);
     func_088E4C00(LayoutRes_Get(0x31, 1), 5);
     result = 0;
     s = Mem_New(sizeof(State));

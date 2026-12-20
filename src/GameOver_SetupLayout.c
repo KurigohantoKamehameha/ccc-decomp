@@ -10,7 +10,7 @@ extern char D_089B6360[1];
 extern int D_08A29A48;
 int FileBuf_Load();
 int LayoutRes_Get();
-int func_088E4B2C();
+int Mob_SetPartFrame();
 int func_088E4CD4();
 int func_088E4ED8();
 int Mob_FindPart();
@@ -42,7 +42,7 @@ void GameOver_SetupLayout(int param_1)
   *(undefined4 *)(param_1 + 0x5c) = 0;
   iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x4c) + 4),D_089B6360);
   if (iVar3 != -1) {
-    func_088E4B2C(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0x134);
+    Mob_SetPartFrame(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0x134);
     func_088E4ED8(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0,0x134000f);
   }
   List_PushBack(D_08A29A48,param_1);

@@ -21,7 +21,7 @@ extern int TexBank_Load();
 extern int func_08894054();
 extern int func_088940F0();
 extern int func_088BA2D0();
-extern int func_088E4AE0();
+extern int Mob_SetFrame();
 extern int func_088E4C00();
 extern int func_088E4E24();
 extern int ResTable_Add();
@@ -46,7 +46,7 @@ void LoadScreen_LoadAssets(void)
     layoutId = LayoutRes_Get(0x26, 1);
     func_088E4E24(layoutId, position);
     resource = (void *)LayoutRes_Get(0x26, 1);
-    func_088E4AE0(resource, 0x14);
+    Mob_SetFrame(resource, 0x14);
     resource = (void *)LayoutRes_Get(0x26, 1);
     func_088E4C00(resource, 0xf);
     resource = (void *)0x0;

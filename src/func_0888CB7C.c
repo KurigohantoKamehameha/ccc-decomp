@@ -11,7 +11,7 @@ typedef struct {
 
 extern int rand(void);
 extern void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
-extern void func_088B8F00(Layout *);
+extern void Layout_Update(Layout *);
 extern int Layout_IsMotionEnd(Layout *);
 
 void func_0888CB7C(Layout *widgets)
@@ -20,7 +20,7 @@ void func_0888CB7C(Layout *widgets)
     int index = 0;
     Layout *widget = &widgets[index];
     do {
-        func_088B8F00(widget);
+        Layout_Update(widget);
         if (Layout_IsMotionEnd(widget) == 1) {
             float x = (float)(rand() & -2048) * 2.1420419216156006e-07f + 10.0f;
             float y = (float)(rand() & -2048) * 1.1129304766655e-07f;

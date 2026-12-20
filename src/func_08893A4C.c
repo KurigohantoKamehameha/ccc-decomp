@@ -7,7 +7,7 @@ extern int D_08A29338;
 undefined4 Layout_IsMotionEnd(int *param_1);
 void Layout_SetFlags(int *param_1,uint param_2);
 bool func_088B8838(int param_1,uint param_2);
-void func_088B8F00(int *param_1);
+void Layout_Update(int *param_1);
 
 void func_08893A4C(int param_1)
 
@@ -22,7 +22,7 @@ void func_08893A4C(int param_1)
       Layout_SetFlags(iVar2,D_08A29338);
       return;
     }
-    func_088B8F00(iVar2);
+    Layout_Update(iVar2);
   }
   return;
 }

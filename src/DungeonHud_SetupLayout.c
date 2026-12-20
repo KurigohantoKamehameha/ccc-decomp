@@ -31,7 +31,7 @@ extern void FileBuf_Load(void *, const char *);
 extern void *LayoutRes_Get(int, int);
 extern Mob *Mob_Create(int, void *, int, int, int);
 extern int Mob_FindPart(void *, const char *);
-extern void func_088E4B2C(void *, int, int);
+extern void Mob_SetPartFrame(void *, int, int);
 extern void func_088E4ED8(void *, int, int, int);
 extern void List_PushBack(void *, Obj *);
 extern void func_0890F160(Obj *, int);
@@ -44,32 +44,32 @@ void DungeonHud_SetupLayout(Obj *s) {
     *s->f48->f1C = 0x14;
     p = Mob_FindPart(s->f48->f04, D_089BBDBC);
     if (p != -1) {
-        func_088E4B2C(s->f48->f04, p, 0x134);
+        Mob_SetPartFrame(s->f48->f04, p, 0x134);
         func_088E4ED8(s->f48->f04, p, 0, 0x134000C);
     }
     p = Mob_FindPart(s->f48->f04, D_089BBDCC);
     if (p != -1) {
-        func_088E4B2C(s->f48->f04, p, 0x134);
+        Mob_SetPartFrame(s->f48->f04, p, 0x134);
         func_088E4ED8(s->f48->f04, p, 0, 0x134000C);
     }
     p = Mob_FindPart(s->f48->f04, D_089BBDDC);
     if (p != -1) {
-        func_088E4B2C(s->f48->f04, p, 0x134);
+        Mob_SetPartFrame(s->f48->f04, p, 0x134);
         func_088E4ED8(s->f48->f04, p, 0, 0x134000C);
     }
     p = Mob_FindPart(s->f48->f04, D_089BBDEC);
     if (p != -1) {
-        func_088E4B2C(s->f48->f04, p, 0x134);
+        Mob_SetPartFrame(s->f48->f04, p, 0x134);
         func_088E4ED8(s->f48->f04, p, 0, 0x134000C);
     }
     p = Mob_FindPart(s->f48->f04, D_089BBDFC);
     if (p != -1) {
-        func_088E4B2C(s->f48->f04, p, 0x134);
+        Mob_SetPartFrame(s->f48->f04, p, 0x134);
         func_088E4ED8(s->f48->f04, p, 0, 0x134000C);
     }
     p = Mob_FindPart(s->f48->f04, D_089BBD48);
     if (p != -1) {
-        func_088E4B2C(s->f48->f04, p, 0x10);
+        Mob_SetPartFrame(s->f48->f04, p, 0x10);
         func_088E4ED8(s->f48->f04, p, 0, 0x10001E);
     }
     texId = -1;
@@ -102,7 +102,7 @@ void DungeonHud_SetupLayout(Obj *s) {
     *s->f4C->f1C = 0x14;
     p = Mob_FindPart(s->f4C->f04, D_089BBE24);
     if (p != -1) {
-        func_088E4B2C(s->f4C->f04, p, 0x134);
+        Mob_SetPartFrame(s->f4C->f04, p, 0x134);
         func_088E4ED8(s->f4C->f04, p, 0, 0x134000C);
     }
     List_PushBack(D_08A29A48, s);

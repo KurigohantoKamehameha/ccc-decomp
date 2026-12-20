@@ -12,7 +12,7 @@ extern void *Mem_New(unsigned int size);
 extern int TexBank_Load(void *path, int id, int mode);
 extern void DungeonHud_Ctor(void *hud);
 extern void DungeonHud_SetupLayout(void *hud);
-extern void func_088E4AE0(void *layout, int texture);
+extern void Mob_SetFrame(void *layout, int texture);
 extern void func_088E4C00(void *layout, int id);
 extern void func_088E4E24(void *layout, const float *position);
 extern void ResTable_Add(char *path, int id);
@@ -38,14 +38,14 @@ void DungeonHud_Open(void)
     layout = LayoutRes_Get(0x29, 1);
     func_088E4E24(layout, position);
     layout = LayoutRes_Get(0x29, 1);
-    func_088E4AE0(layout, 0x19);
+    Mob_SetFrame(layout, 0x19);
     layout = LayoutRes_Get(0x29, 1);
     func_088E4C00(layout, 6);
 
     layout = LayoutRes_Get(0x2A, 1);
     func_088E4E24(layout, position);
     layout = LayoutRes_Get(0x2A, 1);
-    func_088E4AE0(layout, 0x19);
+    Mob_SetFrame(layout, 0x19);
     layout = LayoutRes_Get(0x2A, 1);
     func_088E4C00(layout, 5);
 

@@ -16,7 +16,7 @@ int func_088C939C();
 int Mem_New();
 int LayoutRes_Load();
 int LayoutRes_Get();
-int func_088E4AE0();
+int Mob_SetFrame();
 int func_088E4C00();
 void func_088E4E24(int param_1, float * param_2);
 int ResTable_Add();
@@ -40,7 +40,7 @@ void DayResult_LoadAssets(void)
   iVar1 = LayoutRes_Get(0x36,1);
   func_088E4E24(iVar1,local_20);
   pvVar2 = (void *)LayoutRes_Get(0x36,1);
-  func_088E4AE0(pvVar2,0x11b);
+  Mob_SetFrame(pvVar2,0x11b);
   pvVar2 = (void *)LayoutRes_Get(0x36,1);
   func_088E4C00(pvVar2,0);
   pvVar2 = (void *)LayoutRes_Get(0x36,1);

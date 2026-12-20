@@ -4,7 +4,7 @@ struct Actor { char pad[12]; int order; char gap10[8]; int group; unsigned int f
 typedef struct { Node head; char gap[0x1C04]; } Group;
 typedef struct { char pad[0x910]; Group groups[4]; } Manager;
 extern Manager g_ActorMgr;
-extern void func_088E41B8(Node *, Node *);
+extern void DList_InsertAfter(Node *, Node *);
 extern void func_088E419C(Node *, Node *);
 void func_08808CC4(Actor *self)
 {
@@ -24,7 +24,7 @@ void func_08808CC4(Actor *self)
                 if (order < node->actor->order) {
                     Node *prev = node->prev;
                     if (prev != head)
-                        func_088E41B8(&prev->actor->node, insert);
+                        DList_InsertAfter(&prev->actor->node, insert);
                     else
                         func_088E419C(head, insert);
                     return;
@@ -32,6 +32,6 @@ void func_08808CC4(Actor *self)
                 node = node->next;
             } while (node != head);
         }
-        func_088E41B8(head, insert);
+        DList_InsertAfter(head, insert);
     }
 }

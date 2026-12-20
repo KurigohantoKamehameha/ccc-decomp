@@ -11,7 +11,7 @@ extern void *Mem_New(unsigned int size);
 extern int TexBank_Load(void *path, int id, int mode);
 extern void GameOver_Ctor(void *state);
 extern void GameOver_SetupLayout(void *state);
-extern void func_088E4AE0(void *layout, int texture);
+extern void Mob_SetFrame(void *layout, int texture);
 extern void func_088E4C00(void *layout, int id);
 extern void func_088E4E24(void *layout, const float *position);
 extern void ResTable_Add(char *path, int id);
@@ -35,14 +35,14 @@ void GameOver_LoadAssets(void)
     layout = LayoutRes_Get(0x3D, 1);
     func_088E4E24(layout, position);
     layout = LayoutRes_Get(0x3D, 1);
-    func_088E4AE0(layout, 0x114);
+    Mob_SetFrame(layout, 0x114);
     layout = LayoutRes_Get(0x3D, 1);
     func_088E4C00(layout, 0xB);
 
     layout = LayoutRes_Get(0x3E, 1);
     func_088E4E24(layout, position);
     layout = LayoutRes_Get(0x3E, 1);
-    func_088E4AE0(layout, 0x114);
+    Mob_SetFrame(layout, 0x114);
     layout = LayoutRes_Get(0x3E, 1);
     func_088E4C00(layout, 0xB);
 

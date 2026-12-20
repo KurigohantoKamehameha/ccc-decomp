@@ -4,8 +4,8 @@ void Se_Play(int);
 void Layout_ClearFlags(void *, unsigned int);
 void Layout_SetFlags(void *, unsigned int);
 void Layout_PlayMotion(void *, int, unsigned char, unsigned char);
-void func_088B6BD0(void *, int, unsigned char, unsigned char);
-void func_088B8F00(void *);
+void Layout_TryPlayMotion(void *, int, unsigned char, unsigned char);
+void Layout_Update(void *);
 void func_088CD828(O *o, int id, unsigned char rev, unsigned char loop)
 {
     int on = 0;
@@ -19,12 +19,12 @@ void func_088CD828(O *o, int id, unsigned char rev, unsigned char loop)
     }
     if (on) {
         Layout_ClearFlags(o->b, D_08A29338);
-        if (rev) func_088B6BD0(o->b, id, 1, loop);
+        if (rev) Layout_TryPlayMotion(o->b, id, 1, loop);
         else Layout_PlayMotion(o->b, id, 1, loop);
-        func_088B8F00(o->b);
+        Layout_Update(o->b);
     } else {
         Layout_SetFlags(o->b, D_08A29338);
-        if (rev) func_088B6BD0(o->a, id, 1, loop);
+        if (rev) Layout_TryPlayMotion(o->a, id, 1, loop);
         else Layout_PlayMotion(o->a, id, 1, loop);
     }
 }

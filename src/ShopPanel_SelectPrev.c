@@ -16,7 +16,7 @@ void ShopPanel_SelectPrev(Panel *panel)
     int next = 2;
     int candidate = current - 1;
     if (candidate >= 0) next = candidate;
-    func_088B7938(panel->screen.layout);
+    Layout_ResetParts(panel->screen.layout);
     if (current == 2) {
         BindPart(&panel->screen, D_08A28F4C, 1, current);
         BindPart(&panel->screen, D_08A28F4C, 0, next);

@@ -1,3 +1,3 @@
-extern "C" int func_088E41D0(int);
+extern "C" int DList_Remove(int);
 extern "C" int Mem_Free(int);
-extern "C" int func_088DB2B4(int p0){ func_088E41D0((p0 + 16)); int r1 = Mem_Free(p0); return r1; }
+extern "C" int func_088DB2B4(int p0){ DList_Remove((p0 + 16)); int r1 = Mem_Free(p0); return r1; }

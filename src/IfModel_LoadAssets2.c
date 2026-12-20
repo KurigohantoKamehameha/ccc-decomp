@@ -29,7 +29,7 @@ void *LayoutRes_Load(char *, int, int);
 void *ResTable_Add(char *, int);
 void *LayoutRes_Get(int, int);
 void func_088E4E24(void *, float *);
-void func_088E4AE0(void *, int);
+void Mob_SetFrame(void *, int);
 void func_088E4C00(void *, int);
 struct X *Mob_Create(int, void *, int, int, void *);
 void IfModel_LoadAssets2(struct O *o)
@@ -53,7 +53,7 @@ void IfModel_LoadAssets2(struct O *o)
   sprintf(path, D_089BD6D8, name);
   ResTable_Add(path, o->f58);
   func_088E4E24(LayoutRes_Get(o->f54, 1), pos);
-  func_088E4AE0(LayoutRes_Get(o->f54, 1), o->f50);
+  Mob_SetFrame(LayoutRes_Get(o->f54, 1), o->f50);
   func_088E4C00(LayoutRes_Get(o->f54, 1), o->f68);
   o->f48 = Mob_Create(1, LayoutRes_Get(o->f54, 1), -1, 0, 0);
   *o->f48->f1C = 0x1C;

@@ -3,7 +3,7 @@ extern "C" {
 #include "game/funcs.h"
 extern void *func_088E1A24(unsigned, int);
 extern void DList_Init(void *);
-extern void func_088E41B8(void *, void *);
+extern void DList_InsertAfter(void *, void *);
 extern char D_08B64DE8[1], D_089AF708[1], D_089AF71C[1];
 extern int sprintf(char *, const char *, ...);
 }
@@ -33,7 +33,7 @@ extern "C" CharacterData *Chara_LoadData(int id, unsigned flags, int arg10, int 
     entry->f18 = 0;
     entry->f1C = 0;
     entry->group = func_08821F2C(id);
-    func_088E41B8(D_08B64DE8, &entry->owner);
+    DList_InsertAfter(D_08B64DE8, &entry->owner);
     if (entry->flags & 0x1000)
         sprintf(path, D_089AF708, D_08B64458[func_08821F2C(id)]);
     else
