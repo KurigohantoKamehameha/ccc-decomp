@@ -1382,3 +1382,5 @@ Shop_PlayRandomVoice5 = 0x088A7758; // type:func
 Shop_PlayCharacterVoice = 0x088A77D8; // type:func
 Shop_DrawCenteredText = 0x088A7E28; // type:func
 Status_UpdateSetup = 0x088B08DC; // type:func
+MyRoom_Unload = 0x088CDDE0; // type:func
+ObjFile_FindDataByName = 0x0890CAE4; // type:func

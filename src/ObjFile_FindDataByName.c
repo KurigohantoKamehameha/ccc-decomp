@@ -16,7 +16,7 @@ int strcmp(const char *, const char *);
 const char *func_088F0230(Pack *, int);
 int func_088F0124(Pack *, int);
 void *func_088F0138(Pack *, int);
-void *func_0890CAE4(const char *name, int ref, int *size)
+void *ObjFile_FindDataByName(const char *name, int ref, int *size)
 {
     Node *n;
     for (n = D_08B6C3E0.first; n; n = n->next) {

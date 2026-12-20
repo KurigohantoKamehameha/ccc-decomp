@@ -2919,7 +2919,7 @@
 088CDAF8	MyRoomTask_Dtor	ui/myroom
 088CDB90	func_088CDB90	ui/myroom
 088CDDB0	func_088CDDB0	?
-088CDDE0	func_088CDDE0	?
+088CDDE0	MyRoom_Unload	?
 088CDEE4	func_088CDEE4	?
 088CDEEC	func_088CDEEC	?
 088CDF44	func_088CDF44	?
@@ -3840,7 +3840,7 @@
 0890C5B0	func_0890C5B0	engine/ielib_objf
 0890C820	File_Load	engine/ielib_objf
 0890C958	func_0890C958	engine/ielib_objf
-0890CAE4	func_0890CAE4	engine/ielib_objf
+0890CAE4	ObjFile_FindDataByName	engine/ielib_objf
 0890CC84	ObjFile_FindValueByKey	engine/ielib_objf
 0890CD84	ObjFile_CreateEntry	engine/ielib_objf
 0890CE9C	func_0890CE9C	engine/ielib_objf

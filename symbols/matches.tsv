@@ -513,6 +513,7 @@ src/MyRoomTask_Dtor.cpp	088CDAF8	SNC 1.2.7503.0	-O2 CPP
 src/MyRoom_FreeTexBank.cpp	088CDAA8	SNC 1.2.7503.0	-O2 CPP
 src/MyRoom_LoadAssets.c	088CD9BC	SNC 1.2.7503.0	-O2
 src/MyRoom_LoadAssets2.c	088CDB90	SNC 1.2.7503.0	-O2
+src/MyRoom_Unload.cpp	088CDDE0	SNC 1.2.7503.0	-O2 CPP
 src/NameEntry_GetTabPart.c	088909FC	SNC 1.2.7503.0	-O2
 src/NameEntry_IsDone.cpp	0888EC74	SNC 1.2.7503.0	-O2 -Xc=cp
 src/NameEntry_LoadAssets.cpp	0888EFA8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -526,6 +527,7 @@ src/NpcPack_Release.c	08817970	SNC 1.2.7503.0	-O2
 src/NpcPack_Request.c	08817B94	SNC 1.2.7503.0	-O2
 src/ObjFile_CreateEntry.c	0890CD84	SNC 1.2.7503.0	-O2
 src/ObjFile_CreatePackEntry.c	0890CFB8	SNC 1.2.7503.0	-O2
+src/ObjFile_FindDataByName.c	0890CAE4	SNC 1.2.7503.0	-O2
 src/ObjFile_FindValueByKey.c	0890CC84	SNC 1.2.7503.0	-O2
 src/ObjFile_FreeBuffers.c	0890C514	SNC 1.2.7503.0	-O2
 src/ObjFile_ResetPackRefs.c	0890D204	SNC 1.2.7503.0	-O2
@@ -3204,7 +3206,6 @@ src/func_088CD81C.cpp	088CD81C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088CD828.c	088CD828	SNC 1.2.7503.0	-O2
 src/func_088CD960.c	088CD960	SNC 1.2.7503.0	-O2
 src/func_088CDDB0.cpp	088CDDB0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088CDDE0.cpp	088CDDE0	SNC 1.2.7503.0	-O2 CPP
 src/func_088CDEE4.cpp	088CDEE4	SNC 1.2.7503.0	-O0 -Xc=cp
 src/func_088CDEEC.c	088CDEEC	SNC 1.2.7503.0	-O2
 src/func_088CDF44.cpp	088CDF44	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3866,7 +3867,6 @@ src/func_0890C2E0.cpp	0890C2E0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890C2FC.cpp	0890C2FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890C304.c	0890C304	SNC 1.2.7503.0	-O2
 src/func_0890C508.cpp	0890C508	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0890CAE4.c	0890CAE4	SNC 1.2.7503.0	-O2
 src/func_0890CE9C.c	0890CE9C	SNC 1.2.7503.0	-O2
 src/func_0890D3C4.cpp	0890D3C4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890D6E0.cpp	0890D6E0	SNC 1.2.7503.0	-O2 -Xc=cp

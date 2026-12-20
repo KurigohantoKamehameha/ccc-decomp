@@ -11,7 +11,7 @@ struct BattleEffects {
 };
 
 extern "C" const char D_089B0918[25];
-extern "C" void *func_0890CAE4(const char *, int, void *);
+extern "C" void *ObjFile_FindDataByName(const char *, int, void *);
 extern "C" void func_0895668C(void *);
 extern "C" void func_0883CBC0(void);
 extern "C" void func_0883CB94(void);
@@ -36,7 +36,7 @@ extern "C" void BattleEffect_Dtor(BattleEffects *effects, int flags)
         ++i;
     } while (i < 3);
 
-    void *data = func_0890CAE4(D_089B0918, 0, 0);
+    void *data = ObjFile_FindDataByName(D_089B0918, 0, 0);
     if (data)
         func_0895668C(data);
 
