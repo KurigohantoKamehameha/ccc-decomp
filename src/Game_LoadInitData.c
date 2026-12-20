@@ -8,16 +8,16 @@ extern Save g_Save;
 extern char g_GameState[1];
 extern const char D_089A7AD8[1];
 extern void *D_08B64370;
-extern void func_0880701C(void), func_08806F50(void), func_08807D94(void);
+extern void Save_Reset(void), func_08806F50(void), func_08807D94(void);
 extern void func_0893A310(void (*)(void));
 extern void *File_Load(const char *, void *, void *, int, void *, void *);
-extern void Field_LoadLists(void), Field_LoadParamList(void), func_08833154(void), func_08820B3C(void);
+extern void Field_LoadLists(void), Field_LoadParamList(void), func_08833154(void), CharaTable_Load(void);
 extern void ParamTables_Load(void), MainMenu_LoadAssets(void), func_08894244(void), func_08873B6C(void), func_088E161C(void);
 void Game_LoadInitData(void)
 {
     Init *init;
     Save *save;
-    func_0880701C();
+    Save_Reset();
     func_08806F50();
     init = &D_08B5D290;
     save = &g_Save;
@@ -33,7 +33,7 @@ void Game_LoadInitData(void)
     Field_LoadLists();
     Field_LoadParamList();
     func_08833154();
-    func_08820B3C();
+    CharaTable_Load();
     ParamTables_Load();
     MainMenu_LoadAssets();
     func_08894244();

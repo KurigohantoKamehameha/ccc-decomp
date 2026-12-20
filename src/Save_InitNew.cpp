@@ -5,7 +5,7 @@ typedef struct G2 { int a; unsigned int f; int f8; int fC; } G2;
 extern Save g_Save;
 extern G2 g_GameState;
 extern char D_089A7AE8[1], D_089A7AF0[1], D_089A7AF8[1];
-extern void func_0880701C(void);
+extern void Save_Reset(void);
 extern void func_088064D0(int);
 extern void *func_08823EF8(void);
 extern void ServantParam_Copy(void *, void *, int);
@@ -13,7 +13,7 @@ extern int sprintf(char *, const char *, ...);
 
 void Save_InitNew(void)
 {
-    func_0880701C();
+    Save_Reset();
     func_088064D0(-1);
     g_Save.f8 = 1;
     g_Save.fC = 0;

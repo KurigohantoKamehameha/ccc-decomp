@@ -1,7 +1,7 @@
 typedef int s32;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-void func_0880B428(void *, int);
+void Actor_UpdateHiShape(void *, int);
 void func_088FDB20(void *, int, void *);
 void func_088FDC44(void *, int);
 extern M2C_UNK D_089A8260;
@@ -22,7 +22,7 @@ void Actor_UpdateMouth(void *arg0)
     {
       var_a0 = 0;
     }
-    func_0880B428(arg0, var_a0);
+    Actor_UpdateHiShape(arg0, var_a0);
   }
   temp_a0 = *((s32 *) (((s8 *) arg0) + 0x9D4));
   if ((temp_a0 >= 0) && (temp_a0 < (*((s32 *) (((s8 *) arg0) + 0x9C8)))))

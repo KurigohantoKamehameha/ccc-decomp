@@ -9,7 +9,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_0884AB04(s32);
+M2C_UNK FieldMap_ReleasePak(s32);
 
 void func_0883D704(s32 arg0) {
     s32 temp_a0;
@@ -21,7 +21,7 @@ void func_0883D704(s32 arg0) {
     do {
         temp_a0 = M2C_FIELD(var_s0, s32 *, 0x390);
         if (temp_a0 != 0) {
-            func_0884AB04(temp_a0);
+            FieldMap_ReleasePak(temp_a0);
         }
         var_s1 += 1;
         var_s0 += 4;

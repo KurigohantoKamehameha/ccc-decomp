@@ -58,8 +58,8 @@ int func_088067CC();
 int func_08806800();
 int func_0880682C();
 int func_088068B4();
-int func_08806EF0();
-int func_0880701C();
+int Game_ReleaseAll();
+int Save_Reset();
 int func_088071B8();
 int func_0880731C();
 int func_088073C0();
@@ -100,7 +100,7 @@ int *ScriptOp_Save(Script *s)
         s->pc += 1;
         break;
     case 3:
-        func_08806EF0();
+        Game_ReleaseAll();
         s->pc += 2;
         break;
     case 4:
@@ -142,7 +142,7 @@ int *ScriptOp_Save(Script *s)
         s->pc += 1;
         break;
     case 8:
-        func_0880701C();
+        Save_Reset();
         s->pc += 1;
         break;
     case 9:

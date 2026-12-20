@@ -2,7 +2,7 @@ typedef struct Node { void *data; struct Node *next; } Node;
 typedef struct Grp { Node head; char pad[0x1C10 - 8]; } Grp;
 typedef struct Mgr { char pad[0x91C]; Grp g[4]; } Mgr;
 extern Mgr g_ActorMgr;
-void func_0881A650(void *, int);
+void Chara_ReleaseResources(void *, int);
 void func_08816E0C(void)
 {
     int i;
@@ -11,7 +11,7 @@ void func_08816E0C(void)
         Node *n = h->next;
         while (n != h) {
             Node *nx = n->next;
-            func_0881A650(n->data, 1);
+            Chara_ReleaseResources(n->data, 1);
             n = nx;
         }
     }

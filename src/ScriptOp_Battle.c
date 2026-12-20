@@ -47,10 +47,10 @@ int func_0884D76C();
 int func_0884DC74();
 int func_0884DDA4();
 int func_0884DEF4();
-int func_0884E0D0();
+int Battle_PlayVoice();
 int func_0884E140();
 int func_0884E32C();
-int func_0884E3A8();
+int Battle_StopVoice();
 int func_0884E6C0();
 int func_0884E704();
 int func_088508B8();
@@ -235,7 +235,7 @@ int *ScriptOp_Battle(Script *s)
         break;
     case 37:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &c);
-        func_0884E0D0(b, *a, *c);
+        Battle_PlayVoice(b, *a, *c);
         break;
     case 38:
         if (func_0884E140(b) != 0) return 0;
@@ -305,7 +305,7 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 52:
-        func_0884E3A8(b);
+        Battle_StopVoice(b);
         s->pc += 1;
         break;
     case 60:

@@ -5,7 +5,7 @@ extern "C" Vec D_08A282F0; extern "C" float D_08A28300;
 extern "C" void *Actor_FindById(int),*CharaData_Find(int);
 extern "C" Vec *Actor_BackupPos(void *);
 extern "C" float Actor_GetYaw(void *);
-extern "C" void func_0881A650(void *,int),func_0881E1C0(void *),func_08814B3C(int);
+extern "C" void Chara_ReleaseResources(void *,int),func_0881E1C0(void *),func_08814B3C(int);
 extern "C" void func_08817A90(void)
 {
     int id=g_Save.id;
@@ -17,7 +17,7 @@ extern "C" void func_08817A90(void)
             if(ptr)pos=*ptr;
             D_08A282F0=pos;
             D_08A28300=Actor_GetYaw(a);
-            func_0881A650(a,1);
+            Chara_ReleaseResources(a,1);
             void *entry=CharaData_Find(id);
             if(entry){func_0881E1C0(entry);func_08814B3C(id);}
         }
