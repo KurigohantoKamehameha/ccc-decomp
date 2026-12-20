@@ -89,8 +89,8 @@ extern int func_0896AEDC(int);
 extern void func_08806A20(void);
 extern void func_08966C7C(void);
 extern void Hunting_LoadAssets(void);
-extern void func_088BDA54(void);
-extern void func_088C02F8(void);
+extern void DungeonMenu_Open(void);
+extern void DungeonDamage_Open(void);
 extern void TexBank_Load(const char *, int, int);
 extern void func_0895BA58(void);
 extern void func_0895C1AC(int);
@@ -151,8 +151,8 @@ void func_0896973C(Scene *s, int id) {
     }
     if (g_GameState.f04 & 0x40) {
         Hunting_LoadAssets();
-        func_088BDA54();
-        func_088C02F8();
+        DungeonMenu_Open();
+        DungeonDamage_Open();
         TexBank_Load(D_08A203A0, 0x109, 0);
     }
     func_0895BA58();

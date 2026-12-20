@@ -27,7 +27,7 @@ extern void *D_08A29A48;
 extern char D_089B8EB0[1];
 extern char D_089B8EB8[1];
 void List_Init(void *, int);
-void func_0888CD5C(void *);
+void Layout_Ctor(void *);
 void func_088BA844(void *, unsigned int, int, int, int);
 void func_08805588(void *);
 void func_089A2C74(void *);
@@ -49,7 +49,7 @@ Screen *func_0889AE04(Screen *screen, int kind, int first, int second)
     List_Init(screen, 0);
     screen->vtable = D_08A2C9E8;
     Layout_Init(&screen->layout);
-    func_0888CD5C(screen->panel);
+    Layout_Ctor(screen->panel);
     func_088BA844(screen->member110, 0xC0000000, 6, 0, 0);
     func_08805588(screen->member140);
     func_089A2C74(screen->sequence);

@@ -11,7 +11,7 @@ void func_088E4AC0(void *, int, float, float);
 void func_088C294C(Menu *);
 void func_088A3D44(AssetSelection *, int);
 void func_088C19B0(Menu *);
-void func_088C1DD4(Menu *);
+void DungeonHud_DrawMessage(Menu *);
 bool func_08805724();
 void func_088C2004(Menu *);
 void func_088C1E50(Menu *);
@@ -37,7 +37,7 @@ void func_088C1610(Menu *m)
     }
     if (!(m->flags & 0x10)) {
         func_088C19B0(m);
-        func_088C1DD4(m);
+        DungeonHud_DrawMessage(m);
     }
     if (m->flags & 4)
         return;

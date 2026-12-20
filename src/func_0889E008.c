@@ -8,7 +8,7 @@ typedef struct {
 
 extern const char *D_089B9518[9][2];
 extern void func_0889E138(Screen *);
-extern int func_0889E44C(Screen *);
+extern int Sg_CountUnlocked(Screen *);
 extern void func_089A346C(void *);
 extern int func_089A3514(void *);
 extern void func_089A33B0(void *);
@@ -19,14 +19,14 @@ extern void func_088B6F70(void *, const char *, int);
 void func_0889E008(Screen *screen)
 {
     func_0889E138(screen);
-    int count = func_0889E44C(screen) - 1;
+    int count = Sg_CountUnlocked(screen) - 1;
     int j;
     for (j = 0; j < count; ++j) {
         func_089A346C(screen->first);
         func_089A346C(screen->second);
     }
     int size = func_089A3514(screen->queue);
-    int target = 9 - func_0889E44C(screen);
+    int target = 9 - Sg_CountUnlocked(screen);
     while (size != target) {
         func_089A33B0(screen->queue);
         size = func_089A3514(screen->queue);

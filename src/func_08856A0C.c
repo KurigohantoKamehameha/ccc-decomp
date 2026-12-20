@@ -5,7 +5,7 @@ extern void Mem_Free(void *);
 extern int func_0880559C();
 extern int func_08857F78();
 extern int func_08873DCC();
-extern int func_0888CD84();
+extern int Layout_Dtor();
 extern int func_0889C9E0();
 extern int func_088BA88C();
 
@@ -15,7 +15,7 @@ void func_08856A0C(char *screen, unsigned int flags)
         func_08857F78(screen);
         __vec_delete(screen + 0xa10, 3, 0x40, func_0889C980, 0, 0);
         func_0889C9E0((void *)(screen + 0x980), 2);
-        func_0888CD84(screen + 0x920, 2);
+        Layout_Dtor(screen + 0x920, 2);
         func_0880559C(screen + 0x710, 2);
         func_08873DCC(screen + 0x5e0, 2);
         func_088BA88C((void *)(screen + 0x5b0), 2);

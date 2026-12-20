@@ -1,9 +1,0 @@
-struct S1;
-struct S1 { char pad0[0x324]; int f324; };
-extern "C" char D_08A2DB70[];
-extern "C" char D_089B8B70[];
-extern "C" char D_089B8B40[];
-extern "C" int func_08898CCC(S1*, int);
-extern "C" int memset(void*, int, int);
-extern "C" int sprintf(void*, void*, void*, int);
-extern "C" void* func_08898BC4(S1* p0){ int r0 = func_08898CCC(p0, p0->f324); if (r0 == 0) { return 0; } memset((&D_08A2DB70), 0, 0x40); sprintf((&D_08A2DB70), (&D_089B8B70), (&D_089B8B40), r0); return (&D_08A2DB70); }

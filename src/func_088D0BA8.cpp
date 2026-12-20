@@ -60,7 +60,7 @@ extern char D_089BCDB0[1];
 extern void List_Init(Menu *, int);
 extern void Layout_Init(void *);
 extern void func_089A4758(void *);
-extern void func_0888CD5C(void *);
+extern void Layout_Ctor(void *);
 extern void func_08805588(void *);
 extern void func_089A4728(void);
 extern void *__vec_new(void *, int, int, void *);
@@ -84,7 +84,7 @@ Menu *func_088D0BA8(Menu *s) {
     Layout_Init(s->fB0);
     void *p110 = s->f110;
     func_089A4758(p110);
-    func_0888CD5C(s->f140);
+    Layout_Ctor(s->f140);
     func_08805588(s->f1A0);
     s->f1AC = 0;
     s->f1B0 = 0;

@@ -11,7 +11,7 @@ int func_08873C34();
 int func_08874024();
 int func_0887402C();
 int func_088740C8();
-int func_0888CD5C();
+int Layout_Ctor();
 int func_0889C9AC();
 int Layout_Init();
 int func_088B9400();
@@ -38,7 +38,7 @@ int EquipMenu_Ctor(int param_1,undefined4 param_2,undefined4 param_3)
   __vec_new(param_1 + 0x420,6,0x50,func_088B9400);
   __vec_new(param_1 + 0x600,6,0x50,func_088B9400);
   __vec_new(param_1 + 0x7e0,2,0x50,func_088B9400);
-  func_0888CD5C(param_1 + 0x880);
+  Layout_Ctor(param_1 + 0x880);
   func_088BB8C4(param_1 + 0x8e0);
   func_089A05AC(param_1 + 0x8ec);
   func_08805588(param_1 + 0x91c);

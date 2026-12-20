@@ -8,7 +8,7 @@ int func_08856818();
 int func_08856860();
 int func_0885B2B8();
 int func_08873C34();
-int func_0888CD5C();
+int Layout_Ctor();
 int func_0889C924();
 int func_0889C9AC();
 int Layout_Init();
@@ -44,7 +44,7 @@ int BattleHud_Init(int param_1)
   *(undefined4 *)(param_1 + 0x840) = 0;
   *(undefined4 *)(param_1 + 0x850) = 0xffffffff;
   *(undefined4 *)(param_1 + 0x84c) = 0xffffffff;
-  func_0888CD5C(param_1 + 0x920);
+  Layout_Ctor(param_1 + 0x920);
   func_0889C9AC(param_1 + 0x980);
   __vec_new(param_1 + 0xa10,3,0x40,func_0889C924);
   func_0885B2B8(param_1);

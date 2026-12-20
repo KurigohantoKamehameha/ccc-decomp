@@ -6,7 +6,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern int D_08A2CB48;
 int func_0880559C();
 int func_08878D38();
-int func_0888CD84();
+int Layout_Dtor();
 int Layout_Delete();
 int func_088B94F8();
 int Mem_Free();
@@ -21,7 +21,7 @@ void func_088B04C0(int param_1,uint param_2)
     *(undefined **)(param_1 + 0x44) = &D_08A2CB48;
     func_089A3F9C(param_1 + 0xf8c,2);
     func_0880559C(param_1 + 0xf80,2);
-    func_0888CD84(param_1 + 0xf20,2);
+    Layout_Dtor(param_1 + 0xf20,2);
     if (param_1 + 0xb10 != 0) {
       func_088B94F8(param_1 + 0xed0,2);
       func_088B94F8(param_1 + 0xe80,2);

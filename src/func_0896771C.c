@@ -1,6 +1,6 @@
 typedef unsigned int undefined4;
 undefined4 CharaRes_AllReady(void);
-undefined4 func_08889CA8(void);
+undefined4 MainMenu_GetInstance(void);
 void func_0888B3C0(int param_1);
 undefined4 Event_Get(void);
 void func_088D7D54(undefined4 param_1);
@@ -40,7 +40,7 @@ void func_0896771C(int param_1)
       return;
     }
     func_089615D8();
-    uVar2 = func_08889CA8();
+    uVar2 = MainMenu_GetInstance();
     func_0888B3C0(uVar2);
   }
   return;

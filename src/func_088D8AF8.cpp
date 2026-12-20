@@ -7,13 +7,13 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088D7D94();
+s32 Event_IsPakReady();
 M2C_UNK func_08961500(s32);
 s32 func_08961568();
 s32 func_08961608();
 
 s32 func_088D8AF8(void) {
-    if (func_088D7D94() != 0) {
+    if (Event_IsPakReady() != 0) {
         if (func_08961568() != 0) {
             func_08961500(func_08961608());
         }

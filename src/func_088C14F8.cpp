@@ -12,7 +12,7 @@ struct Hud { char pad0[0x48]; Model *a; Model *b; char pad50[0x15C - 0x50]; unsi
 bool func_08805724();
 void func_088E6D64(Model *m);
 void func_088C2F90(Hud *h);
-void func_088C1C90(Hud *h);
+void DungeonHud_UpdateMessage(Hud *h);
 void func_088C2848(Hud *h);
 void func_088E48E4(int handle, int a, int b, int c);
 static inline bool Pad_NoPress() { return g_Pad.btn[0].pressed == 0; }
@@ -29,7 +29,7 @@ void func_088C14F8(Hud *h)
         }
         func_088E6D64(h->b);
         func_088C2F90(h);
-        func_088C1C90(h);
+        DungeonHud_UpdateMessage(h);
     }
     if ((h->flags & 4) == 0) {
         func_088E6D64(h->a);

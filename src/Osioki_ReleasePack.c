@@ -5,7 +5,7 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int D_089B8AD0;
 extern char D_089B8B00[1];
-int func_08898A0C();
+int Osioki_MakePakPath();
 int func_0890D3C4();
 int Pak_Release();
 int func_089A2B48();
@@ -17,7 +17,7 @@ void Osioki_ReleasePack(int param_1)
   int iVar2;
 
   Pak_Release(D_089B8B00);
-  uVar1 = func_08898A0C(param_1,*(undefined4 *)(param_1 + 0x324),1);
+  uVar1 = Osioki_MakePakPath(param_1,*(undefined4 *)(param_1 + 0x324),1);
   iVar2 = func_0890D3C4(uVar1);
   if (iVar2 != 0) {
     Pak_Release(uVar1);

@@ -27,7 +27,7 @@ void func_088DB688(void);
 void func_08965C94(void);
 void func_088BDB28(void);
 void func_088C4058(void);
-void func_088C03FC(void);
+void DungeonDamage_Close(void);
 void TexBank_Free(int id);
 void func_08958458(int a);
 void func_08966C98(void);
@@ -60,7 +60,7 @@ void func_089677BC(Menu *m)
     func_08965C94();
     func_088BDB28();
     func_088C4058();
-    func_088C03FC();
+    DungeonDamage_Close();
     TexBank_Free(0x109);
     func_08958458(0);
     func_08966C98();

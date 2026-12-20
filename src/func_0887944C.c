@@ -8,7 +8,7 @@ extern int D_08A29A48;
 extern int D_08A2C678;
 undefined4 * func_08805588(undefined4 *param_1);
 undefined4 func_08878F40(undefined4 param_1);
-undefined4 func_0888CD5C(undefined4 param_1);
+undefined4 Layout_Ctor(undefined4 param_1);
 void func_08893FE4(int param_1);
 undefined4 * Layout_Init(undefined4 *param_1);
 undefined4 * func_088B9400(undefined4 *param_1);
@@ -26,7 +26,7 @@ int func_0887944C(int param_1)
   Layout_Init(param_1 + 0x50);
   func_088B9400(param_1 + 0xb0);
   func_089A0B20(param_1 + 0x100);
-  func_0888CD5C(param_1 + 0x140);
+  Layout_Ctor(param_1 + 0x140);
   *(undefined4 *)(param_1 + 0x1a0) = 0;
   func_08878F40(param_1 + 0x1a4);
   func_08805588(param_1 + 0x1c4);

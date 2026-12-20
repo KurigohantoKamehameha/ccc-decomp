@@ -10,8 +10,8 @@ extern void *LayoutRes_Get(int id, int mode);
 extern void *LayoutRes_Load(void *path, int id, void *mode);
 extern void *Mem_New(unsigned int size);
 extern int TexBank_Load(void *path, int id, int mode);
-extern void func_088C1248(void *hud);
-extern void func_088C246C(void *hud);
+extern void DungeonHud_Ctor(void *hud);
+extern void DungeonHud_SetupLayout(void *hud);
 extern void func_088E4AE0(void *layout, int texture);
 extern void func_088E4C00(void *layout, int id);
 extern void func_088E4E24(void *layout, const float *position);
@@ -52,9 +52,9 @@ void DungeonHud_Open(void)
     hud = 0;
     memory = Mem_New(0x2740);
     if (memory != 0) {
-        func_088C1248(memory);
+        DungeonHud_Ctor(memory);
         hud = memory;
     }
     g_DungeonHud = hud;
-    func_088C246C(hud);
+    DungeonHud_SetupLayout(hud);
 }

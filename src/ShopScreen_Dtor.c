@@ -55,7 +55,7 @@ extern void Layout_Delete(void *, int);
 extern void func_088BB8EC(void *, int);
 extern void func_08873DCC(void *, int);
 extern void func_088BA88C(void *, int);
-extern void func_0888CD84(void *, int);
+extern void Layout_Dtor(void *, int);
 extern void List_Release(void *, int);
 
 void ShopScreen_Dtor(PanelScreen *screen, int flags)
@@ -95,7 +95,7 @@ void ShopScreen_Dtor(PanelScreen *screen, int flags)
     func_088BB8EC(screen->member210, 2);
     func_08873DCC(screen->memberE0, 2);
     func_088BA88C(screen->memberB0, 2);
-    func_0888CD84(screen->control, 2);
+    Layout_Dtor(screen->control, 2);
     List_Release(screen, 0);
     if (flags & 1) Mem_Free(screen);
 }

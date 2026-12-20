@@ -6,7 +6,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 extern int D_08A2C9E8;
 void func_0880559C(int param_1,uint param_2);
 void func_08873DCC(int param_1,uint param_2);
-void func_0888CD84(int param_1,uint param_2);
+void Layout_Dtor(int param_1,uint param_2);
 void Layout_Delete(int param_1,uint param_2);
 void func_088B9808(int param_1,uint param_2);
 void func_088B9860(char *param_1);
@@ -30,7 +30,7 @@ void func_0889AFB0(int param_1,uint param_2)
     func_089A2CBC(param_1 + 0x14c,2);
     func_0880559C(param_1 + 0x140,2);
     func_088BA88C(param_1 + 0x110,2);
-    func_0888CD84(param_1 + 0xb0,2);
+    Layout_Dtor(param_1 + 0xb0,2);
     Layout_Delete(param_1 + 0x50,2);
     List_Release(param_1,0);
     if ((param_2 & 1) != 0) {

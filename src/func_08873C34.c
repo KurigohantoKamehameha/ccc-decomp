@@ -10,7 +10,7 @@ typedef struct {
 } State;
 extern void func_08805588(State *);
 extern void Layout_Init(void *);
-extern void func_0888CD5C(void *);
+extern void Layout_Ctor(void *);
 extern void func_0880562C(State *, int, int);
 extern int D_08A287A0, D_08A287A4;
 State *func_08873C34(State *self)
@@ -19,7 +19,7 @@ State *func_08873C34(State *self)
     State *p;
     func_08805588(self);
     Layout_Init(self->layout);
-    func_0888CD5C(self->extra);
+    Layout_Ctor(self->extra);
     self->x = 0;
     self->y = 0;
     self->fF8 = 0;

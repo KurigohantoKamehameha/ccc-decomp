@@ -8,7 +8,7 @@ extern int D_08A29A48;
 extern int D_08A2C7F8;
 undefined4 * func_08805588(undefined4 *param_1);
 int func_08873CE8(int param_1,undefined4 param_2,undefined4 param_3);
-undefined4 func_0888CD5C(undefined4 param_1);
+undefined4 Layout_Ctor(undefined4 param_1);
 void ModeSelect_LoadAssets(int param_1);
 undefined4 * List_Init(undefined4 *param_1,undefined4 param_2);
 void List_PushBack(int param_1,int param_2);
@@ -18,7 +18,7 @@ int func_0888DB1C(int param_1)
 {
   List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2C7F8;
-  func_0888CD5C(param_1 + 0x50);
+  Layout_Ctor(param_1 + 0x50);
   func_08805588(param_1 + 0xb0);
   func_08873CE8(param_1 + 0xc0,2,1);
   *(undefined4 *)(param_1 + 0x48) = 0;
