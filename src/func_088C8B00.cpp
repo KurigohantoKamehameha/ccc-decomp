@@ -20,7 +20,7 @@ void func_088BA104(Sub *, int, V4 *);
 Color func_088BA054(Sub *, int);
 void func_088B9680(Inner *);
 void func_088E4AC0(void *, int, float, float);
-void func_088C8D44(Obj *);
+void DayResult_DrawStats(Obj *);
 void func_088C8B00(Obj *o) {
     if (func_088A2AE0(o)) {
         func_088B952C(&o->f50, func_088A2B1C());
@@ -35,7 +35,7 @@ void func_088C8B00(Obj *o) {
     }
     func_088E4AC0(o->f48->f4, 0, 0.0f, 0.0f);
     if (o->fA4 > 0 && o->fA4 < 2) {
-        func_088C8D44(o);
+        DayResult_DrawStats(o);
     }
 }
 

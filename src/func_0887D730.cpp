@@ -8,13 +8,13 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 s32 func_0887E2B8(s8 *, s32, s32);
-s32 func_08886130(s32);
+s32 InfoMatPop_IndexToId(s32);
 
 s32 func_0887D730(s8 *arg0, s32 arg1) {
     if ((arg1 < 0) || (arg1 >= 3)) {
         return 0x30;
     }
-    return func_0887E2B8(arg0, func_08886130(M2C_FIELD(arg0, s32 *, 0x1224)), arg1);
+    return func_0887E2B8(arg0, InfoMatPop_IndexToId(M2C_FIELD(arg0, s32 *, 0x1224)), arg1);
 }
 
 #ifdef __cplusplus

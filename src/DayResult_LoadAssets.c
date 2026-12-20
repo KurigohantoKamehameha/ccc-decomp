@@ -11,7 +11,7 @@ int func_08805944();
 int func_08893FE4();
 int func_088A2A78();
 int func_088BA304();
-int func_088C89D4();
+int DayResult_Ctor();
 int func_088C939C();
 int Mem_New();
 int LayoutRes_Load();
@@ -48,7 +48,7 @@ void DayResult_LoadAssets(void)
   pvVar2 = (void *)0x0;
   p0 = Mem_New(0xd0);
   if (p0 != (void *)0x0) {
-    func_088C89D4(p0);
+    DayResult_Ctor(p0);
     pvVar2 = p0;
   }
   g_DayResult = pvVar2;

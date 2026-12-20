@@ -9,8 +9,8 @@ extern void *LayoutRes_Get(int id, int mode);
 extern void *LayoutRes_Load(void *path, int id, void *mode);
 extern void *Mem_New(unsigned int size);
 extern int TexBank_Load(void *path, int id, int mode);
-extern void func_0887AD88(void *state);
-extern void func_0887AE74(void *state);
+extern void GameOver_Ctor(void *state);
+extern void GameOver_SetupLayout(void *state);
 extern void func_088E4AE0(void *layout, int texture);
 extern void func_088E4C00(void *layout, int id);
 extern void func_088E4E24(void *layout, const float *position);
@@ -49,10 +49,10 @@ void GameOver_LoadAssets(void)
     state = 0;
     memory = Mem_New(0x1B0);
     if (memory != 0) {
-        func_0887AD88(memory);
+        GameOver_Ctor(memory);
         state = memory;
     }
     D_08A289A8 = state;
-    func_0887AE74(state);
+    GameOver_SetupLayout(state);
     D_08A289AC = 1;
 }

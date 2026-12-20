@@ -1,7 +1,7 @@
 extern "C" void *Heap_Get(int);
 extern "C" void *func_0890E7A8(void *, int, int, unsigned, const char *, int);
 extern "C" char D_08A1FA90[1];
-extern "C" int func_0887AD7C(void);
+extern "C" int GameOver_GetResult(void);
 extern "C" void func_08957A04(void *);
 extern "C" void func_08956E5C(void *, int);
 inline void *operator new(unsigned, void *p){ return p; }
@@ -12,7 +12,7 @@ extern "C" void *func_0895726C(void)
 {
     R<A> ra;
     R<B> rb;
-    if (func_0887AD7C() == 0) {
+    if (GameOver_GetResult() == 0) {
         B *z = 0;
         rb.p = z;
         void *m = func_0890E7A8(Heap_Get(3), 8, 2, 16, D_08A1FA90, 0x9E);

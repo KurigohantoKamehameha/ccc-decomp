@@ -3,7 +3,7 @@ extern void *D_08A29524;
 extern void func_0896A864(int);
 extern void func_089686DC(int);
 extern void func_0890F1EC(void *, unsigned char);
-extern void *func_088CBBB0(void *);
+extern void *Select_GetCurrentArea(void *);
 extern void func_088CBDF8(void *, int);
 int func_088CB838(void)
 {
@@ -12,7 +12,7 @@ int func_088CB838(void)
     func_089686DC(2);
     func_0890F1EC(D_08A29524, 1);
     ((S *)D_08A29524)->f48 = 0;
-    ((S *)D_08A29524)->fB0 = func_088CBBB0(D_08A29524);
+    ((S *)D_08A29524)->fB0 = Select_GetCurrentArea(D_08A29524);
     ((S *)D_08A29524)->fB4 = 0;
     ((S *)D_08A29524)->fB8 = 0;
     func_088CBDF8(D_08A29524, 0);

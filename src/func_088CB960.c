@@ -4,7 +4,7 @@ typedef struct Menu { char pad[0x4C]; Handle *lay; char tabs[1]; } Menu;
 extern int D_08A29528[5];
 extern int D_08A2953C[5];
 extern void *D_08A29520;
-extern unsigned int func_088CBED8(Menu *, int);
+extern unsigned int Select_GetItemColor(Menu *, int);
 extern Color func_088BA054(Handle *, int);
 extern void func_088BA0BC(Handle *, int, Color);
 extern void func_088E4AC0(void *, int, float, float);
@@ -16,7 +16,7 @@ void func_088CB960(Menu *m)
     unsigned int col[5];
     unsigned int i, j, k;
     for (i = 0; i < 5; i++)
-        col[i] = func_088CBED8(m, i);
+        col[i] = Select_GetItemColor(m, i);
     for (j = 0; j < 5; j++) {
         Color c;
         Color t;

@@ -1,0 +1,51 @@
+typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
+typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
+typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
+typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
+typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
+extern char D_089B6334[1];
+extern char D_089B6350[1];
+extern char D_089B6358[1];
+extern char D_089B6360[1];
+extern int D_08A29A48;
+int func_088055E8();
+int LayoutRes_Get();
+int func_088E4B2C();
+int func_088E4CD4();
+int func_088E4ED8();
+int Mob_FindPart();
+int func_088E5858();
+int func_0890F160();
+int List_PushBack();
+
+void GameOver_SetupLayout(int param_1)
+
+{
+  uint uVar1;
+  uint *puVar2;
+  int iVar3;
+
+  func_088055E8((void *)(param_1 + 0x1a0),(int)D_089B6334);
+  uVar1 = LayoutRes_Get(0x3d,1);
+  puVar2 = func_088E5858(1,uVar1,-1,0,0);
+  *(uint **)(param_1 + 0x48) = puVar2;
+  *(undefined4 *)puVar2[7] = 0x1a;
+  iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x48) + 4),D_089B6350);
+  func_088E4CD4(*(void **)(*(int *)(param_1 + 0x48) + 4),iVar3,0xe);
+  iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x48) + 4),D_089B6358);
+  func_088E4CD4(*(void **)(*(int *)(param_1 + 0x48) + 4),iVar3,0xe);
+  uVar1 = LayoutRes_Get(0x3e,1);
+  puVar2 = func_088E5858(1,uVar1,-1,0,0);
+  *(uint **)(param_1 + 0x4c) = puVar2;
+  *(undefined4 *)puVar2[7] = 0x1a;
+  *(undefined4 *)(param_1 + 0x54) = 0;
+  *(undefined4 *)(param_1 + 0x5c) = 0;
+  iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x4c) + 4),D_089B6360);
+  if (iVar3 != -1) {
+    func_088E4B2C(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0x134);
+    func_088E4ED8(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0,0x134000f);
+  }
+  List_PushBack(D_08A29A48,param_1);
+  func_0890F160(param_1,7);
+  return;
+}
