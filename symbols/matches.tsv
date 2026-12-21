@@ -654,6 +654,7 @@ src/ScriptOp_Params.cpp	08922040	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_RenderAnim.c	0891DE2C	SNC 1.2.7503.0	-O2
 src/ScriptOp_RenderTask.c	0891C998	SNC 1.2.7503.0	-O2
 src/ScriptOp_Save.c	0892CB94	SNC 1.2.7503.0	-O2
+src/ScriptOp_Sound.c	0892184C	SNC 1.2.7503.0	-O2
 src/ScriptOp_Vars.c	0891A1F8	SNC 1.2.7503.0	-O2
 src/ScriptTask_Init.cpp	0893AE10	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScriptTask_LoadFile.cpp	0893B054	SNC 1.2.7503.0	-O2 -Xc=cp

@@ -355,6 +355,16 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - climb.py's operand swap used to turn `a + b * c` into `b + a * c`; fixed, but climber outputs made
   before 2026-12-20 can contain such changes and should be checked before they are built on.
 
+- The global allocator has two modes, visible in `sncra.py`. With few cross-block values in the whole
+  function every priority prints as 0.000 and colours (v0, a0, a1, ...) go out in reverse order of creation.
+  With one more value it computes real priorities, colours in ascending order, and splits values shared by
+  several cases (`g_Sound`), which renumbers them last. Seen between 9 and 10 live ranges in ScriptOp_Sound:
+  giving cases 4 and 26 their own `int *pc` instead of one function-scope variable fixed the registers of
+  case 0 without changing any other case. When one case has rotated registers, look for a shared or
+  missing local in the *other* cases.
+- A constant argument that must be `ori rX, zero, 0` can come through an inline wrapper's `unsigned char`
+  parameter (`inline void PlayVoice(..., unsigned char z, ...)` called with 0) without an extra instruction.
+
 - Global allocator priority is (uses + defs) / blocks spanned, weighted by loop depth; live ranges are
   coloured in priority order. Function-wide constants (`OP_ILDLIT`, e.g. the literal 1) get live-range
   pieces of their own and compete with variables: in Chara case 133 a hoisted 1 (2/7 = 0.286) beats
