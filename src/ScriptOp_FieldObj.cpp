@@ -1,0 +1,1026 @@
+struct __attribute__((aligned(16))) P { float x, y, z; int w; };
+struct __attribute__((aligned(16))) V3 { float x, y, z; };
+struct __attribute__((aligned(16))) Mat { float m[16]; };
+struct __attribute__((aligned(16))) F4 { float x, y, z, w; };
+struct U3 { float x, y, z; };
+struct __attribute__((aligned(16))) VA { float x, y, z; VA(float a, float b, float c) : x(a), y(b), z(c) {} VA(const VA &o) : x(o.x), y(o.y), z(o.z) {} };
+struct R {
+    unsigned int f0;
+    char p4[0xC];
+    float x, y, z;
+    char p1C[4];
+    float rx, ry, rz;
+    char p2C[0x40 - 0x2C];
+    Mat m40;
+    void *f80;
+    char p84[0x10C - 0x84];
+    float f10C;
+    char p110[0x144 - 0x110];
+    unsigned char a144;
+    char p145[0x1C0 - 0x145];
+    unsigned char f1C0;
+    char p1C1[0x1E0 - 0x1C1];
+    int f1E0;
+};
+struct Act { char p[0x92C]; Act *f92C; char p930[0xA20 - 0x930]; P pos; };
+struct FO {
+    char p0[0x4C];
+    R **f4C;
+    char p50[0xE4 - 0x50];
+    int fE4;
+    int fE8;
+    unsigned int fEC;
+    unsigned int fF0;
+    int fF4;
+    char pF8[0x120 - 0xF8];
+    char name[0x20];
+    char name2[0x20];
+    char p160[0x170 - 0x160];
+    P pos;
+    float f180;
+    char p184[0x190 - 0x184];
+    float rx, ry, rz;
+    char p19C[4];
+    int f1A0;
+    char p1A4[4];
+    union { int i1A8; float f1A8; };
+    union { int i1AC; float a1AC; };
+    float f1B0;
+    float f1B4;
+    Act *f1B8;
+    char p1BC[4];
+    P tgt;
+    int f1D0;
+    int f1D4;
+    char p1D8[4];
+    int f1DC;
+    int f1E0;
+    char p1E4[0x1F4 - 0x1E4];
+    int f1F4;
+};
+struct Task { char p[0x108]; U3 pos; U3 rot; };
+struct Ent { short used; short id; char p[0x10]; };
+struct Tb { char p[0x4C]; FO **list; char p50[0xE0 - 0x50]; };
+struct Cm { char p[0x330]; float x, y, z; char p33C[0x3BC - 0x33C]; int kind; };
+struct Cam { char p0[0xC]; FO *player; char p10[8]; FO *obj; unsigned int flags; P pos; P rot; };
+struct Ctx { char p[0x4C]; R **list; };
+struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x44 - 0xC]; char *base; char p48[0x70 - 0x48]; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; };
+extern "C" Cam D_08B5D290;
+extern "C" Cm *D_08A27468;
+extern "C" Tb D_08B65670[1];
+extern "C" int g_FieldObjLists[1];
+extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
+extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
+extern "C" int *Script_ReadOperand(Script *s, int *pc, int **a);
+extern "C" unsigned int strlen(const char *);
+extern "C" char *strcpy(char *, const char *);
+extern "C" char *strstr(const char *, const char *);
+extern "C" void *memcpy(void *, const void *, unsigned int);
+extern "C" int func_088DD940(int, const char *, int *, int *);
+extern "C" void *func_08961778(void);
+extern "C" int func_088F5A40(void *);
+extern "C" char *func_088F5A88(void *, int);
+extern "C" void **func_0896182C(void);
+extern "C" int func_088DE608(void *);
+extern "C" FO *func_088E0174(int, int, int, P *, P *, P *, int, int);
+extern "C" void func_08961680(FO *, int);
+extern "C" void FieldObj_IsBarrier(FO *);
+extern "C" void *func_08965E10(int);
+extern "C" void func_088DDA44(int *, int);
+extern "C" void func_088DDAF8(int *, int);
+extern "C" int func_088DFB5C(int *, int, int, int, float);
+extern "C" void func_088DE510(FO *);
+extern "C" void func_088DE764(FO *, int);
+extern "C" void func_088FCFEC(R *, float);
+extern "C" void *Actor_FindByKind(int);
+extern "C" void Actor_GetPos(void *, P *);
+extern "C" void Vfpu_Vec3Sub(V3 *, const P *, const P *);
+extern "C" float Vfpu_Sqrtf(float);
+extern "C" void func_088FCBF0(R *, int, Mat *);
+extern "C" void func_088FC788(R *, U3 *, U3 *);
+extern "C" void Vfpu_Mat4Identity(Mat *);
+extern "C" void func_08998CAC(Mat *, Mat *, F4 *);
+extern "C" float func_088F3EC0(P *, U3 *, U3 *, Mat *);
+extern "C" void func_088FBD38(R *);
+extern "C" void func_088FBE10(R *);
+extern "C" float func_0882E0DC(Cm *);
+extern "C" Mat *func_0882E0F8(Cm *);
+extern "C" void sceVfpuMatrix4RotY(Mat *, float, Mat *);
+extern "C" void func_088FBC30(R *);
+extern "C" void Vfpu_Mat4Mul(Mat *, Mat *, Mat *);
+extern "C" Task *func_089566C4(int, int);
+extern "C" void *func_088DB3B4(FO *);
+extern "C" Ent *func_08969E8C(void);
+extern "C" int func_08805D50(int);
+extern "C" int func_08805DB4(int);
+extern "C" float sceVfpuScalarAtan2(float, float);
+extern "C" float func_08919A0C(P *);
+extern "C" float func_08919A74(float, float);
+extern "C" void sceVfpuMatrix4RotX(Mat *, float, Mat *);
+extern "C" void func_08998BD4(F4 *, Mat *, F4 *);
+extern "C" void func_08998A9C(F4 *, const F4 *);
+extern "C" void func_08998A2C(F4 *, const F4 *, float);
+extern "C" float Actor_GetYaw(void *);
+extern "C" float func_08988F74(float);
+extern "C" float func_08988E4C(float);
+extern "C" void *Mem_New(int);
+extern "C" void func_088F91A8(void *, P *, int, int, float);
+extern "C" void *func_08965C40(int);
+extern "C" int func_088DE69C(void *);
+extern "C" void func_088DE3F0(void *, int, int, int, int, int, float);
+extern "C" void func_088E3C8C(void *);
+extern "C" void func_088E3D3C(void *);
+extern "C" void func_088E3D6C(void *);
+extern "C" void func_088DCE14(void);
+extern "C" void func_088DCF04(void);
+extern "C" void func_088DB928(int *, float);
+extern "C" void func_088DF5EC(FO *);
+extern "C" void func_088DF5F4(FO *);
+extern "C" void func_0896173C(void);
+extern "C" int func_08965C78(int);
+extern "C" int func_08966004(int, int, Mat *);
+extern "C" void FieldObj_SetDoor(int, int);
+extern "C" void FieldObj_SetSwitch(int, int);
+extern "C" int FieldObj_IsRareTreasure(FO *);
+extern "C" void func_088DBCBC(int *, int, int);
+extern "C" void *BgField_Get(void);
+extern "C" void func_0896009C(void *);
+extern "C" void func_088DFED4(FO *);
+extern "C" FO *func_088DB760(int *, int);
+extern "C" void func_088DB844(int *, int, int);
+extern "C" void FieldObj_ToggleChocolate(int, int);
+extern "C" void FieldObj_ToggleShieldLv1(int, int);
+extern "C" void FieldObj_ToggleShieldLv2(int, int);
+extern "C" void FieldObj_ToggleShieldLv3(int, int);
+extern "C" void FieldObj_ToggleRaniDoor(int, int);
+extern "C" void FieldObj_ToggleJinakoDoor(int, int);
+extern "C" void func_088DC8BC(int, int);
+extern "C" Task *func_08956708(int, int, void (*)(void));
+extern "C" void func_0895B1CC(void);
+extern "C" void func_088DC7EC(int, int);
+extern "C" float func_089078A0(void *);
+extern "C" void FieldObj_ToggleShield(int, int);
+extern "C" void func_088DF0B8(FO *);
+extern "C" void func_088DC9E8(void);
+extern "C" void func_088DC93C(void);
+extern "C" void func_088DE8A4(int *, int, int, int);
+extern "C" void func_088DE8E8(int *, int);
+extern "C" void func_088DCA94(int *, int, VA, int);
+extern "C" void func_088DCBA0(int *, int, VA);
+extern "C" FO *func_088DB704(int);
+inline void SubTo(P &o, const P &a, const P &b) { V3 r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline F4 Dir(const F4 &v) { F4 r; func_08998A9C(&r, &v); r.w = 0.0f; return r; }
+inline F4 Scaled(const F4 &v, float f) { F4 r; func_08998A2C(&r, &v, f); return r; }
+inline void SetPos(R *r, const P *p) { if (p) { r->x = p->x; r->y = p->y; r->z = p->z; } }
+inline void SetRot(R *r, const float *v) { r->rx = v[0]; r->ry = v[1]; r->rz = v[2]; }
+inline void SetAlpha(R *r, float a) { r->f0 |= 0x40; r->a144 = (int)(a * 255.0f); }
+inline void SetHide(R *r, bool v) { r->f1C0 = v; }
+struct Deletable { char p[0x44]; virtual ~Deletable(); };
+#define G D_08B5D290.obj
+#define F(k) (((float *)s->pc)[k])
+#define SKIPSTR() do { int *q_ = s->pc; int n_ = strlen((const char *)q_) + 1; s->pc = q_ + ((n_ + 3) & ~3) / 4; } while (0)
+extern "C" int *ScriptOp_FieldObj(Script *s)
+{
+    int *a;
+    int *b;
+    int *c;
+    switch ((s->pc[0] >> 8) & 0xFF) {
+    case 0:
+    case 1:
+        break;
+    case 2: {
+        P pos;
+        P sc;
+        P rot;
+        int au0;
+        int au1;
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        float *p = (float *)s->pc;
+        sc.x = 1.0f;
+        sc.y = 1.0f;
+        sc.z = 1.0f;
+        pos.x = p[0];
+        pos.y = p[1];
+        pos.z = p[2];
+        rot.x = p[3] * 0.017453292f;
+        rot.y = p[4] * 0.017453292f;
+        rot.z = p[5] * 0.017453292f;
+        FO *o = 0;
+        P *ps = &sc;
+        if (func_088DD940(-1, (const char *)(p + 6), &au0, &au1)) {
+            o = func_088E0174(g_FieldObjLists[*a], au0, au1, &pos, ps, &rot, 0, 0);
+            strcpy(o->name, s->str + 0x18);
+        } else if (func_08961778()) {
+            int i;
+            int n = func_088F5A40(func_08961778());
+            for (i = 0; i < n; i++) {
+                if (strstr(func_088F5A88(func_08961778(), i), s->str + 0x18)) break;
+            }
+            if (i != n) {
+                void **l = func_0896182C();
+                if (l && *l) {
+                    o = func_088E0174(g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0, func_088DE608(((void **)*l)[i]));
+                    func_08961680(o, i);
+                    strcpy(o->name, s->str + 0x18);
+                    FieldObj_IsBarrier(o);
+                }
+            }
+        }
+        if (o) o->fF4 = *b;
+        s->res2 = s->res = (int)o;
+        int n;
+        s->pc = (int *)((char *)s->pc + (((((n = strlen(s->str + 0x18) + 1) + 3) & ~3) / 4) * sizeof(int) + 6 * sizeof(int)));
+        break;
+    }
+    case 4: {
+        float *fa;
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, (int **)&fa);
+        FO *o = (FO *)*a;
+        if (o) o->f1A8 = *fa;
+        break;
+    }
+    case 5: {
+        P pos;
+        P sc;
+        P rot;
+        int u0;
+        int u1;
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        float *p = (float *)s->pc;
+        sc.x = 1.0f;
+        sc.y = 1.0f;
+        sc.z = 1.0f;
+        FO *o = 0;
+        pos.x = p[0];
+        pos.y = p[1];
+        pos.z = p[2];
+        P *ps = &sc;
+        rot.x = p[3] * 0.017453292f;
+        rot.y = p[4] * 0.017453292f;
+        rot.z = p[5] * 0.017453292f;
+        u1 = 0;
+        u0 = 0;
+        void *e = func_08965E10(*b);
+        if (e) {
+            func_088DD940(-1, (const char *)e + 4, &u0, &u1);
+            FO *f = func_088E0174(g_FieldObjLists[*a], u0, u1, &pos, ps, &rot, 0, func_088DE608(e));
+            if (f) strcpy(f->name, (const char *)e + 4);
+            o = f;
+        }
+        s->res2 = s->res = (int)o;
+        s->pc += 6;
+        break;
+    }
+    case 6: {
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        FO *o = (FO *)*a;
+        if (o) o->fEC |= *b;
+        break;
+    }
+    case 7:
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        func_088DDA44(s->pc, *a);
+        SKIPSTR();
+        break;
+    case 8:
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        func_088DDAF8(s->pc, *a);
+        SKIPSTR();
+        break;
+    case 9: {
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        FO *o = (FO *)*a;
+        if (o) o->fE8 = *b;
+        break;
+    }
+    case 10: {
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        int r = func_088DFB5C(s->pc, *a, (short)*b, 0, 1.0f);
+        s->res2 = s->res = r;
+        SKIPSTR();
+        break;
+    }
+    case 11:
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        func_088DE510(D_08B65670[G->fE4].list[*a]);
+        break;
+    case 12: {
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        int r = func_088DE608(D_08B65670[G->fE4].list[*a]);
+        s->res = r;
+        s->res2 = r;
+        break;
+    }
+    case 13:
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        func_088DE764(D_08B65670[G->fE4].list[*a], *b);
+        break;
+    case 14: {
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        R *r = (R *)*a;
+        SetPos(r, &G->pos);
+        SetRot(r, &G->rx);
+        func_088FCFEC(r, G->f180 * 0.1f);
+        SetAlpha(r, G->a1AC);
+        if (G->f4C) *G->f4C = r;
+        G->f1F4 = r->f1E0;
+        break;
+    }
+    case 15: {
+        P cp;
+        U3 v0;
+        U3 av1;
+        F4 tt;
+        Mat m;
+        float d;
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        s->pc = Script_ReadOperand(s, s->pc, &c);
+        void *ac = Actor_FindByKind(D_08A27468->kind);
+        R *r = (R *)*a;
+        if (ac) {
+            Actor_GetPos(ac, &cp);
+        } else {
+            P q;
+            P *pq = &q;
+            q.x = D_08A27468->x;
+            q.y = D_08A27468->y;
+            q.z = D_08A27468->z;
+            cp = q;
+        }
+        if (r) {
+            func_088FCBF0(r, 0, &m);
+            tt.x = m.m[12];
+            tt.y = m.m[13];
+            tt.z = m.m[14];
+            tt.w = 1.0f;
+            func_088FC788(r, &v0, &av1);
+            Vfpu_Mat4Identity(&m);
+            func_08998CAC(&m, &m, &tt);
+            d = func_088F3EC0(&cp, &v0, &av1, &m);
+        } else {
+            P st;
+            SubTo(st, G->pos, cp);
+            cp = st;
+            d = Vfpu_Sqrtf(cp.x * cp.x + cp.y * cp.y + cp.z * cp.z);
+        }
+        s->res2 = s->res = 1;
+        float f = (G->f1A8 - d) / 5.0f;
+        if (f > 1.0f) f = 1.0f;
+        else if (f <= 0.0f) {
+            s->res = 0;
+            f = 0.0f;
+            s->res2 = 0;
+        }
+        if (r) {
+            SetAlpha(r, f);
+        }
+        G->a1AC = f;
+        break;
+    }
+    case 16: {
+        int off = s->pc[1];
+        G->f1A0 = (int)(s->base + off);
+        s->pc += 2;
+        break;
+    }
+    case 18: {
+        Mat m;
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        R *r = (R *)*a;
+        func_088FBD38(r);
+        func_088FBE10(r);
+        if (G->fEC & 0x2000) {
+            Mat *dst = &r->m40;
+            Mat *cam = func_0882E0F8(D_08A27468);
+            func_088FBC30(r);
+            Vfpu_Mat4Mul(dst, dst, cam);
+        } else if (G->fEC & 0x4000) {
+            Mat *dst = &r->m40;
+            Vfpu_Mat4Identity(&m);
+            sceVfpuMatrix4RotY(&m, -func_0882E0DC(D_08A27468), &m);
+            func_088FBC30(r);
+            Vfpu_Mat4Mul(dst, dst, &m);
+        }
+        break;
+    }
+    case 19:
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        func_088FBC30((R *)*a);
+        break;
+    case 20: {
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        s->pc = Script_ReadOperand(s, s->pc, &c);
+        Task *t = func_089566C4(*a << 24 | *b << 12 | *c, 1);
+        if (t) {
+            U3 v;
+            v.x = G->pos.x + F(0);
+            v.y = G->pos.y + F(1);
+            v.z = G->pos.z + F(2);
+            t->pos = v;
+        }
+        s->res2 = s->res = (int)t;
+        s->pc += 3;
+        break;
+    }
+    case 21: {
+        s->res2 = s->res = 0;
+        void *e = func_088DB3B4(G);
+        if (e) {
+            Ent *t = func_08969E8C();
+            if (t) {
+                Ent *x = t + (*(int *)(*(int *)((char *)e + 4) + 0x28) >> 16);
+                if (x->used) {
+                    int r = func_08805D50(x->id);
+                    s->res = r;
+                    s->res2 = r;
+                }
+            }
+        }
+        s->pc += 1;
+        break;
+    }
+    case 22: {
+        P st;
+        F4 dir;
+        float *fa;
+        float *aafb;
+        float *fc;
+        P tmp;
+        F4 q;
+        float yaw;
+        Mat m;
+        float apitch;
+        float lim;
+        float diff;
+        s->pc = Script_ReadOpOperands2(s, s->pc, (int **)&fa, (int **)&aafb);
+        s->pc = Script_ReadOperand(s, s->pc, (int **)&fc);
+        q.x = 0.0f;
+        q.y = 0.0f;
+        q.z = 1.0f;
+        q.w = 1.0f;
+        F4 *pq;
+        pq = &q;
+        tmp = G->tgt;
+        SubTo(st, tmp, G->pos);
+        tmp = st;
+        yaw = sceVfpuScalarAtan2(tmp.x, tmp.z);
+        apitch = func_08919A0C(&tmp);
+        diff = func_08919A74(yaw, G->ry);
+        lim = *aafb * 0.017453292f;
+        if (lim < diff) {
+            yaw = G->ry + lim;
+        }
+        if (diff < -0.017453292f * *aafb) {
+            yaw = G->ry - lim;
+        }
+        diff = func_08919A74(apitch, G->rx);
+        lim = *fc * 0.017453292f;
+        if (lim < diff) {
+            apitch = G->rx + lim;
+        }
+        if (diff < *fc * -0.017453292f) apitch = G->rx - lim;
+        Vfpu_Mat4Identity(&m);
+        sceVfpuMatrix4RotX(&m, apitch, &m);
+        sceVfpuMatrix4RotY(&m, yaw, &m);
+        func_08998BD4(pq, &m, pq);
+        G->rx = apitch;
+        G->ry = yaw;
+        q = Scaled(dir = Dir(q), *fa);
+        G->pos.x = G->pos.x + q.x;
+        G->pos.y = G->pos.y + q.y;
+        G->pos.z = G->pos.z + q.z;
+        break;
+    }
+    case 23: {
+        P pos;
+        P sc;
+        P rot;
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        if (D_08B5D290.player) {
+            sc.x = 1.0f;
+            sc.y = 1.0f;
+            sc.z = 1.0f;
+            P *ps = &sc;
+            pos.x = D_08B5D290.pos.x;
+            pos.y = D_08B5D290.pos.y;
+            pos.z = D_08B5D290.pos.z;
+            rot.x = D_08B5D290.rot.x;
+            rot.y = D_08B5D290.rot.y;
+            rot.z = D_08B5D290.rot.z;
+            FO *f = func_088E0174(g_FieldObjLists[*(int *)((char *)D_08B5D290.player + 0x18)], *(int *)((char *)D_08B5D290.player + 0x10) + 10, *a, &pos, ps, &rot, 0, 0);
+            if (f) {
+                f->f1B8 = (Act *)D_08B5D290.player;
+                f->fEC |= 0x20000000;
+            }
+            s->res2 = s->res = (int)f;
+        } else {
+            s->res2 = s->res = 0;
+        }
+        break;
+    }
+    case 24: {
+        float *fa;
+        float *fb;
+        s->pc = Script_ReadOpOperands2(s, s->pc, (int **)&fa, (int **)&fb);
+        s->pc = Script_ReadOperand(s, s->pc, &a);
+        switch (*a) {
+        case 1: {
+            Actor_GetPos(G->f1B8, &G->tgt);
+            G->tgt.y += *fb;
+            break;
+        }
+        case 0: {
+            if (G->f1B8->f92C) {
+                Actor_GetPos(G->f1B8->f92C, &G->tgt);
+                G->tgt.y += *fb;
+            } else {
+                float ang = Actor_GetYaw(G->f1B8);
+                G->tgt.x = G->pos.x + func_08988F74(ang) * *fa;
+                G->tgt.y = G->pos.y + *fb;
+                G->tgt.z = G->pos.z + func_08988E4C(ang) * *fa;
+            }
+            break;
+        }
+        case 2:
+            G->tgt.x = G->pos.x + func_08988F74(G->ry) * *fa;
+            G->tgt.y = G->pos.y + *fb;
+            G->tgt.z = G->pos.z + func_08988E4C(G->ry) * *fa;
+            break;
+        case 3: {
+            Act *ac = 0;
+            if (G->fEC & 0x400) ac = (Act *)Actor_FindByKind(0);
+            else if (G->fEC & 0x800) ac = (Act *)Actor_FindByKind(2);
+            if (ac) {
+                G->tgt = ac->pos;
+                G->tgt.x = G->tgt.x + *fa;
+                G->tgt.y = G->tgt.y + *fb;
+            } else {
+                G->tgt.x = 0.0f;
+                G->tgt.y = 0.0f;
+                G->tgt.z = 0.0f;
+            }
+            break;
+        }
+        }
+        break;
+    }
+    case 25: {
+        float *fc;
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        s->pc = Script_ReadOperand(s, s->pc, (int **)&fc);
+        void *r = 0;
+        void *m = Mem_New(0x280);
+        if (m) {
+            func_088F91A8(m, &G->pos, *a, *b, *fc);
+            r = m;
+        }
+        s->res2 = s->res = (int)r;
+        break;
+    }
+    case 26: {
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        Deletable *o = (Deletable *)*a;
+        delete o;
+        break;
+    }
+    case 27: {
+        P d0;
+        P d1;
+        float *fa;
+        float d;
+        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&fa);
+        SubTo(d0, G->tgt, G->pos);
+        d1 = d0;
+        d = Vfpu_Sqrtf(d1.x * d1.x + d1.y * d1.y + d1.z * d1.z);
+        s->res2 = (d <= *fa) ? (s->res = 1) : (s->res = 0);
+        break;
+    }
+    case 28: {
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        int r = func_088DE69C(func_08965C40(*a));
+        s->res2 = s->res = r;
+        break;
+    }
+    case 29: {
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        void *e = func_08965C40(*a);
+        int *p = s->pc;
+        func_088DE3F0(e, p[0], p[1], p[2], p[3], p[4], ((float *)p)[5]);
+        s->pc += 6;
+        break;
+    }
+    case 30:
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        if (*a) func_088E3C8C((char *)*a + 0x70);
+        break;
+    case 31:
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        if (*a) func_088E3D3C((char *)*a + 0x70);
+        break;
+    case 32:
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        if (*a) {
+            func_088E3D6C((char *)*a + 0x70);
+        }
+        break;
+    case 33:
+        func_088DCE14();
+        func_088DCF04();
+        s->pc += 1;
+        break;
+    case 34: {
+        float *f;
+        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f);
+        func_088DB928(s->pc, *f);
+        SKIPSTR();
+        break;
+    }
+    case 35:
+        func_088DF5EC(G);
+        s->pc += 1;
+        break;
+    case 36:
+        func_088DF5F4(G);
+        s->pc += 1;
+        break;
+    case 37: {
+        Mat m;
+        F4 t;
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        Vfpu_Mat4Identity(&m);
+        sceVfpuMatrix4RotY(&m, G->ry, &m);
+        t.x = G->pos.x;
+        t.y = G->pos.y;
+        t.z = G->pos.z;
+        t.w = 1.0f;
+        func_08998CAC(&m, &m, &t);
+        func_0896173C();
+        G->f1DC = func_08965C78(*a);
+        G->f1E0 = func_08966004(G->f1DC, 0, &m);
+        s->res2 = s->res = G->f1E0;
+        break;
+    }
+    case 38:
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        FieldObj_SetDoor(*a, *b);
+        break;
+    case 39:
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        switch (*a) {
+        case 0:
+            G->pos.x = G->pos.x + F(0);
+            G->pos.y = G->pos.y + F(1);
+            G->pos.z = G->pos.z + F(2);
+            break;
+        case 1:
+        case 2:
+            G->pos.x = G->pos.x + func_08988F74(G->ry) * F(0);
+            G->pos.z = G->pos.z + func_08988E4C(G->ry) * F(0);
+            break;
+        }
+        s->pc += 3;
+        break;
+    case 40:
+        G->a1AC = G->a1AC - ((float *)s->pc)[1];
+        if (G->a1AC > 0.0f) return 0;
+        G->a1AC = 0.0f;
+        s->pc += 2;
+        break;
+    case 41:
+        G->a1AC = G->a1AC + ((float *)s->pc)[1];
+        if (G->a1AC < 0.0f) G->a1AC = 0.0f;
+        else if (G->a1AC > 1.0f) G->a1AC = 1.0f;
+        s->pc += 2;
+        break;
+    case 42: {
+        void *ac;
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        int o = *a;
+        if (G->fEC & 0x400) ac = Actor_FindByKind(0);
+        else ac = Actor_FindByKind(2);
+        G->pos = ((Act *)ac)->pos;
+        SetPos((R *)o, &G->pos);
+        break;
+    }
+    case 43:
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        FieldObj_SetSwitch(*a, *b);
+        break;
+    case 44: {
+        s->res2 = s->res = 0;
+        void *e = func_088DB3B4(G);
+        int rare = FieldObj_IsRareTreasure(G);
+        if (e) {
+            Ent *t = func_08969E8C();
+            if (t) {
+                Ent *x = t + (*(int *)(*(int *)((char *)e + 4) + 0x28) >> 16);
+                if (x->used == 0) {
+                    if (rare) s->res2 = s->res = func_08805D50(x->id);
+                    else s->res2 = s->res = func_08805DB4(x->id);
+                }
+            }
+        }
+        s->pc += 1;
+        break;
+    }
+    case 45: {
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        func_088DBCBC(s->pc, *a, *b);
+        void *bg = BgField_Get();
+        if (bg != 0) func_0896009C(bg);
+        SKIPSTR();
+        break;
+    }
+    case 46:
+        func_088DFED4(G);
+        s->pc += 1;
+        break;
+    case 47: {
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        FO *f = func_088DB760(s->pc, *a);
+        s->res2 = s->res = 0;
+        if (f && (f->fEC & *b)) {
+            s->res = 1;
+            s->res2 = 1;
+        }
+        int n;
+        s->pc = (int *)((char *)s->pc + (((((n = strlen((const char *)s->pc) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        break;
+    }
+    case 48:
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        func_088DB844(s->pc, *a, *b);
+        SKIPSTR();
+        break;
+    case 49:
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        FieldObj_ToggleChocolate(*a, *b);
+        break;
+    case 50:
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        FieldObj_ToggleShieldLv1(*a, *b);
+        break;
+    case 51:
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        FieldObj_ToggleShieldLv2(*a, *b);
+        break;
+    case 52:
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        FieldObj_ToggleShieldLv3(*a, *b);
+        break;
+    case 53: {
+        R *r = 0;
+        if (s->pc[1] > 1 && s->pc[1] == 3) r = s->ctx->list[s->pc[2]];
+        if (r) {
+            float d = 0.0f;
+            if (s->pc[3] < 2 && s->pc[3] >= 0) d = ((float *)s->pc)[4];
+            func_088FBD38(r);
+            func_088FBE10(r);
+            G->a1AC = G->a1AC - d;
+            if (G->a1AC > 0.0f) {
+                SetAlpha(r, G->a1AC);
+                return 0;
+            }
+            G->a1AC = 0.0f;
+            SetAlpha(r, G->a1AC);
+            s->pc += 5;
+        }
+        break;
+    }
+    case 54: {
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        void *e = func_08965C40(*a);
+        s->res2 = e ? (s->res = 1) : (s->res = 0);
+        break;
+    }
+    case 55: {
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        D_08B65670[G->fE4].list[*a] = (FO *)*b;
+        int v = *b;
+        s->res = v;
+        s->res2 = v;
+        break;
+    }
+    case 56:
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        FieldObj_ToggleRaniDoor(*a, *b);
+        break;
+    case 57:
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        FieldObj_ToggleJinakoDoor(*a, *b);
+        break;
+    case 58:
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        func_088DC8BC(*a, *b);
+        break;
+    case 59: {
+        int id = s->pc[2];
+        FO *g = G;
+        if (g) {
+            Task *t = func_08956708(id, 1, func_0895B1CC);
+            if (t) {
+                U3 p;
+                U3 r;
+                p.x = g->pos.x;
+                p.y = g->pos.y;
+                p.z = g->pos.z;
+                r.x = g->rx;
+                r.y = g->ry;
+                r.z = g->rz;
+                t->pos = p;
+                t->rot = r;
+            }
+        }
+        s->pc += 3;
+        break;
+    }
+    case 60:
+        func_088DC7EC(-1, s->pc[2]);
+        s->pc += 3;
+        break;
+    case 61: {
+        int id = s->pc[1];
+        int on = s->pc[2];
+        s->pc = s->pc + 3;
+        FO *f = func_088DB760(s->pc, id);
+        if (f && f->f4C) {
+            R *r = *f->f4C;
+            if (r) {
+                if (on) SetHide(r, false);
+                else SetHide(r, true);
+            }
+        }
+        SKIPSTR();
+        break;
+    }
+    case 62: {
+        int id = s->pc[1];
+        float v = ((float *)s->pc)[2];
+        s->pc = s->pc + 3;
+        FO *f = func_088DB760(s->pc, id);
+        if (f && f->f4C) {
+            R *r = *f->f4C;
+            if (r) {
+                if (!(v < func_089078A0(r->f80))) v = func_089078A0(r->f80);
+                r->f10C = v;
+                SetHide(r, false);
+                func_088FBD38(r);
+                SetHide(r, true);
+            }
+        }
+        SKIPSTR();
+        break;
+    }
+    case 63: {
+        int id = s->pc[1];
+        int on = s->pc[2];
+        FO *f = func_088DB760(s->pc + 3, id);
+        if (f) {
+            if (on) f->fF0 &= ~1;
+            else f->fF0 |= 1;
+        }
+        s->pc += 3;
+        int n;
+        s->pc = (int *)((char *)s->pc + (((((n = strlen(s->str) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        break;
+    }
+    case 64:
+        FieldObj_ToggleShield(s->pc[1], s->pc[2]);
+        s->pc += 3;
+        break;
+    case 65: {
+        int id = s->pc[1];
+        int n1 = s->pc[2];
+        float v1 = ((float *)s->pc)[3];
+        float v2 = ((float *)s->pc)[4];
+        int *name = s->pc + 5;
+        FO *f = func_088DB760(name, id);
+        if (f) {
+            f->f1D0 = 0;
+            f->f1D4 = n1;
+            f->a1AC = v1;
+            f->f1B0 = v1;
+            f->f1B4 = v2;
+            if (f->fF0 & 4) f->fF0 &= ~4;
+            if (v2 == 0.0f) f->fF0 |= 8;
+            else f->fF0 &= ~8;
+        }
+        s->pc += 5;
+        int n;
+        s->pc = (int *)((char *)s->pc + (((((n = strlen((const char *)name) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        break;
+    }
+    case 66:
+        if (G) {
+            func_088DF0B8(G);
+        }
+        s->pc = s->pc + 1;
+        break;
+    case 67:
+        if (s->pc[1]) func_088DC93C();
+        else func_088DC9E8();
+        s->pc += 2;
+        break;
+    case 68: {
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        char *q = (char *)s->pc;
+        char *o = (char *)*a;
+        if (o) {
+            unsigned int n = strlen((const char *)q);
+            if (n >= 0x20) n = 0x1F;
+            memcpy((char *)o + 0x140, q, n);
+        }
+        int n;
+        s->pc = (int *)((char *)s->pc + (((((n = strlen((const char *)q) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        break;
+    }
+    case 69: {
+        const char *name = (const char *)(s->pc + 1);
+        int n;
+        s->pc = (int *)((char *)s->pc + (((((n = strlen(name) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        int *q = s->pc;
+        int x = q[1];
+        int y = q[2];
+        int z = q[3];
+        s->pc += 4;
+        func_088DE8A4((int *)name, x, y, z);
+        break;
+    }
+    case 70: {
+        const char *name = (const char *)(s->pc + 1);
+        int n;
+        s->pc = (int *)((char *)s->pc + (((((n = strlen(name) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        int *q = s->pc;
+        int x = q[1];
+        s->pc += 2;
+        func_088DE8E8((int *)name, x);
+        break;
+    }
+    case 71: {
+        const char *name = (const char *)(s->pc + 1);
+        int n;
+        s->pc = (int *)((char *)s->pc + (((((n = strlen(name) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        int *q = s->pc;
+        int k = q[1];
+        float x = ((float *)q)[2];
+        float y = ((float *)q)[3];
+        float z = ((float *)q)[4];
+        int e = q[5];
+        VA v(x, y, z);
+        func_088DCA94((int *)name, k, v, e);
+        s->pc += 6;
+        break;
+    }
+    case 72: {
+        const char *name = (const char *)(s->pc + 1);
+        int n;
+        s->pc = (int *)((char *)s->pc + (((((n = strlen(name) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        int *q = s->pc;
+        int k = q[1];
+        VA v(((float *)q)[2], ((float *)q)[3], ((float *)q)[4]);
+        func_088DCBA0((int *)name, k, v);
+        s->pc += 5;
+        break;
+    }
+    case 73: {
+        FO *f = G;
+        float v1 = ((float *)s->pc)[1];
+        float v2 = ((float *)s->pc)[2];
+        float v3 = ((float *)s->pc)[3];
+        if (f) {
+            f->f1D0 = 0;
+            f->f1D4 = (int)v3;
+            f->a1AC = v1;
+            f->f1B0 = v1;
+            f->f1B4 = v2;
+            if (f->fF0 & 4) f->fF0 &= ~4;
+            if (v2 == 0.0f) f->fF0 |= 8;
+            else f->fF0 &= ~8;
+        }
+        s->pc += 4;
+        break;
+    }
+    case 74: {
+        int id = s->pc[2];
+        FO *f = func_088DB704(s->pc[1]);
+        if (f) {
+            Task *t = func_08956708(id, 1, func_0895B1CC);
+            if (t) {
+                U3 p;
+                U3 r;
+                p.x = f->pos.x;
+                p.y = f->pos.y;
+                p.z = f->pos.z;
+                r.x = f->rx;
+                r.y = f->ry;
+                r.z = f->rz;
+                t->pos = p;
+                t->rot = r;
+            }
+        }
+        s->pc += 3;
+        break;
+    }
+    }
+    return s->pc;
+}

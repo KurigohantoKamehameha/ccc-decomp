@@ -646,6 +646,7 @@ src/ScriptOp_Control.cpp	0891A434	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_Event.cpp	089397B0	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_ExtData.c	0891F238	SNC 1.2.7503.0	-O2
 src/ScriptOp_Field.c	0892D72C	SNC 1.2.7503.0	-O2
+src/ScriptOp_FieldObj.cpp	0892FEA8	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_FieldScene.cpp	0892B524	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_Flow.cpp	0891AEB4	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_Game.c	08932648	SNC 1.2.7503.0	-O2

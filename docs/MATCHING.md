@@ -408,6 +408,18 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
     tie; if the base pointer must die in a temporary, put the address computations before the last load.
   - A batch of permutations through the parallel runner (claude-wip/prun.py, exact count mode) finds these
     in a minute; Codex plus the runner finished a 6002-instruction function from 98%.
+- (ScriptOp_FieldObj) Working case by case beats scoring a whole script op: clean each case by hand, count
+  register-aware differences for that case only, then combine the exact ones.
+- `addiu s2, sp, N` computed early and later `move t0, s2` means the address went through a pointer local
+  (`P *ps = &sc;`); where that line stands among the other statements decides the instruction's place, even
+  when the target only shows the `addiu` a few slots earlier than the other arguments.
+- `delete obj;` through a variable gives `addiu a0, vtable, 8; lh; lw 4(a0)`; hand-written vtable calls fold the 8.
+- `if (f->flags & 4) f->flags &= ~4; ... f->flags |= 8;` on the field itself schedules differently from a
+  `flags` local, although both end with the value in a register.
+- `beql a0, zero` with the value also stored (`o = *a; if (o) o->x = *b;`) comes from a local; `if (*a) (*a)->x`
+  reloads differently.
+- In a compare-chain switch, writing two cases with the same first load separately puts the rest of the
+  dispatch after the first body; merging them (`case 0: case 1:` plus an `if`) puts it before.
 
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
