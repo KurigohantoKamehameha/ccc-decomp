@@ -1,0 +1,19 @@
+struct Entry { int used; char p4[0x74]; int id; int kind; char p80[46]; unsigned char flag; char q[17]; };
+extern "C" Entry *D_08B64450;
+extern "C" int func_088150AC(int id)
+{
+    int result = 0;
+    Entry *entry = 0;
+    int i = 0;
+    Entry *cursor = D_08B64450 + i;
+    do {
+        entry = cursor;
+        if (entry->used && entry->kind == id) {
+            result = entry->flag;
+            break;
+        }
+        ++i;
+        ++cursor;
+    } while (i < 50);
+    return result;
+}

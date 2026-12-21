@@ -468,6 +468,18 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   - inllev=0 at -O2: only functions declared inline or defined in a class are inlined.
   - Unsuffixed float constants are double (`singleconst=0`).
 
+## Small functions: search loops and constant addresses
+- A search loop whose hit block sits inside the loop as the fall-through (`bne a5, a0, next; jr ra; sw ...`)
+  leaves with `break` (or a result variable plus `break` when it returns a field). `return` in the same
+  place moves the hit block behind the loop (func_08815014, func_088150AC versus func_08814E10).
+- The cursor form `Entry *cursor = Table + i; do { entry = cursor; ... ++i; ++cursor; } while (i < N);` gives
+  `ori rX, zero, 0; addu rX, base, rX` before the loop.
+- `lui rX; addu rX, rX, idx; lw %lo(sym)(rX)` (folded low half) is an access through a constant address
+  (`((int *)0x08B28E4C)[i]`); `extern int Table[]` gives `lui; addiu; addu` instead (Flag_Get, Flag_Set).
+- Result `move v0, zero` is a literal 0; `ori v0, zero, 0` is a variable that holds 0.
+- Operands of commutative operations are ordered by variable name, so renaming a local can break a match.
+  Verify again after every rename.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
