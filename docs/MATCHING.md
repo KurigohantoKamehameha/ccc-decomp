@@ -329,6 +329,14 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
     What does: `s->pc = Script_ReadOpOperands2(...)` with no `p` local and the offset read back as
     `int off = *s->pc;` after `int x = *a;` (ScriptOp_Game case 10: store, `a`, `*a`, `b`, offset, base, `*b`).
     A store forwarded into a reload changes the dependence graph in ways a plain local does not.
+  - While a ready load has a consumer in its own block (even a copy into a variable), every other ready
+    instruction pays +6 (+3 per further consumer), so the load is issued first. A load whose value is only
+    used in later blocks pays nothing and stays in source order. String-skip cases that read `s->pc`
+    before a branch and use it after a call: write no `p` local at all and read `s->pc` inside the final
+    update, `int n; s->pc = (int *)((char *)s->pc + (((((n = strlen(s->str + K) + 1) + 3) & ~3) / 4) *
+    sizeof(int) + W * sizeof(int)));`. SNC then loads `s->pc` once before the branch (no copy, so the
+    zero result stores stay first), reloads it after the call and keeps it in s1 across strlen
+    (ScriptOp_FieldScene 46 and 91). `(n + 1) + 3` stays two addiu only through the assigned `n`.
   - Only `volatile` makes SNC skip scheduling a block (crit_path_len=9999, pure source order); register,
     address-taken locals, labels, long long, bitfields, arrays and alloca do not.
   - A struct temporary copied to a pointer destination (`P f; f.x = ...; *dst = f;`) loads the uninitialised
