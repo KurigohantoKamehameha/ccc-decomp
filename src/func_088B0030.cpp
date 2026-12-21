@@ -1,0 +1,60 @@
+extern "C" {
+struct __attribute__((aligned(16))) P2 { float x, y; int z, w; };
+struct S { char p[0x50]; char lay[0xF3C]; char seq[0x24]; int fFB0, fFB4; unsigned char bFB8; };
+extern const char D_089BACD0[1], D_089BACC8[1], D_089BACD8[1];
+extern const char *D_08A290D4, *D_08A290D8, *D_08A290DC, *D_08A290E0, *D_08A290E8, *D_08A290EC;
+void func_089A3FC8(void *, S *);
+int func_089A416C(void *, const char *);
+int func_08872CBC(void);
+int func_08872D34(void);
+int func_08872CF8(void);
+void func_08872C28(void);
+void Layout_SetPartNamed(void *, const char *, int);
+void *Layout_FindPart(void *, const char *);
+void Layout_GetPartPos(void *, void *, P2 *);
+void func_089986A8(P2 *, P2 *, P2 *);
+void func_088B7218(void *, const char *, P2 *);
+void Layout_Update(void *);
+void func_088B1C48(S *);
+void func_088B2090(S *);
+void func_088B0BDC(S *);
+void func_088AFF8C(void);
+inline P2 Add(P2 &a, P2 &b) { P2 r; func_089986A8(&r, &a, &b); return r; }
+void func_088B0030(S *s)
+{
+    func_089A3FC8(s->seq, s);
+    if (func_089A416C(s->seq, D_089BACD0) || func_089A416C(s->seq, D_089BACC8) || func_089A416C(s->seq, D_089BACD8)) {
+        bool hide;
+        if (func_08872CBC()) {
+            int a = func_08872D34();
+            Layout_SetPartNamed(s->lay, D_08A290D4, a);
+            Layout_SetPartNamed(s->lay, D_08A290D8, a);
+            int c = func_08872CF8();
+            Layout_SetPartNamed(s->lay, D_08A290DC, c);
+            Layout_SetPartNamed(s->lay, D_08A290E0, c);
+            hide = s->fFB4 == 5;
+        } else {
+            func_08872C28();
+            hide = s->fFB4 == 5;
+        }
+        if (!hide) {
+            P2 pos;
+            pos.x = 0;
+            pos.y = 0;
+            Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A290E8), &pos);
+            P2 off;
+            float x = s->fFB0, y = s->fFB4;
+            off.x = x * 217.0f;
+            off.y = y * 21.0f;
+            pos = Add(pos, off);
+            func_088B7218(s->lay, D_08A290EC, &off);
+        }
+        Layout_Update(s->lay);
+        func_088B1C48(s);
+        func_088B2090(s);
+        func_088B0BDC(s);
+    }
+    if (s->bFB8 == 1)
+        func_088AFF8C();
+}
+}

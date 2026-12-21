@@ -1,0 +1,50 @@
+extern "C" {
+void Layout_Update(void *);
+}
+extern "C" {
+struct State { int a, b, c, d, e; unsigned char f, g, h, i; State() {} State(const State &o) { a = o.a; b = o.b; c = o.c; d = o.d; e = o.e; f = o.f; g = o.g; h = o.h; i = o.i; } };
+struct Field { char p[0x800]; };
+struct S { char p[0x50]; char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60]; char f230[0x14]; State st; char f25C[4]; char ind[0x60]; char f2C0[0x20]; char f2E0[0x30]; char f310[0xAC0]; Field fields[5]; char q[0x110]; int f36E0; };
+extern S *g_Sg;
+void func_089A2F98(void *, S *);
+void func_088BA8B8(void *);
+void MenuIndicator_Update(void *);
+int TextField_CalcHeight(void *, int);
+int func_088BACA4(int *, int, int, unsigned char);
+void func_089A30C8(void *, State *);
+void func_0889CCBC(void *, int);
+void func_0889CCF4(void *, int);
+void func_0889F8CC(void *);
+void func_0889D4A0(void);
+void func_0889D5D0(S *s)
+{
+    func_089A2F98(s->f230, s);
+    func_088BA8B8(s->f2E0);
+    Layout_Update(s->l50);
+    Layout_Update(s->lB0);
+    Layout_Update(s->l110);
+    Layout_Update(s->l1D0);
+    MenuIndicator_Update(s->ind);
+    if (s->f36E0 == 1) {
+        Layout_Update(s->l170);
+        State st = s->st;
+        if (st.e >= 0) {
+            int h = TextField_CalcHeight((char *)s + st.e * 0x800 + 0xDD0, 0x1C) - 7;
+            if (h < 0)
+                h = 0;
+            int r = func_088BACA4(&st.d, h, 0, 0);
+            if (r) {
+                func_089A30C8(s->f230, &st);
+                if (r == 1)
+                    func_0889CCBC(s->f310, 1);
+                else if (r == 2)
+                    func_0889CCF4(s->f310, 1);
+            }
+        }
+    }
+    func_0889F8CC(s->f2C0);
+    State st2 = g_Sg->st;
+    if (st2.g == 1)
+        func_0889D4A0();
+}
+}

@@ -509,6 +509,18 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   (`const Vec *p = &a; Vec r; Vfpu_Vec3Scale(&r, p, k);`, func_0880A128).
 - Colors read from the layout are a 4-byte class built from an int (`Color(int v)`), and packed by a member that
   ORs one channel per statement (func_08858BE4).
+- A struct with a memberwise copy constructor (`T(const T &o) { a = o.a; ... }`) copies field by field, with
+  `lbu/sb` for the byte members (func_0889D5D0).
+- Wrapping a field read and the call that uses it in an inline helper stops the read from being shared with
+  neighbouring code and forces a reload (func_088408E4, func_08841B2C).
+- `inline int Min3(const int &a, const int &b)` (reference parameters) fixes the saved-register order when a
+  parameter is clamped on entry (func_088BB928).
+- An unused `int pad[2]; int *w = pad;` at function scope reserves an 8-byte hole at the bottom of the frame
+  (func_0884EEFC).
+- `addu rX, index, struct` followed by `lbu N(rX)` for a byte array inside a struct is an inline that offsets the
+  whole struct pointer by the index (func_08837088).
+- A vector helper that returns the callee's output local by value gives the extra int-wise copy before the
+  assignment (`pos = Add(pos, off);`, func_088B0030).
 - `ori v0, zero, 0` as the default result of a table lookup is a pointer variable (`const int *r = 0;`) that
   one case assigns (func_088A481C).
 - List loops that store the iterator to the stack twice use game/stl.h with the iterator declared first and
