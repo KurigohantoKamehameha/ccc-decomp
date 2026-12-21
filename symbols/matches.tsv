@@ -642,6 +642,7 @@ src/ScriptOp_Battle.c	08938C6C	SNC 1.2.7503.0	-O2
 src/ScriptOp_Chara.cpp	0892575C	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_Compare.c	0891BB08	SNC 1.2.7503.0	-O2
 src/ScriptOp_Control.cpp	0891A434	SNC 1.2.7503.0	-O2 CPP
+src/ScriptOp_Event.cpp	089397B0	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_ExtData.c	0891F238	SNC 1.2.7503.0	-O2
 src/ScriptOp_Field.c	0892D72C	SNC 1.2.7503.0	-O2
 src/ScriptOp_FieldScene.cpp	0892B524	SNC 1.2.7503.0	-O2 CPP

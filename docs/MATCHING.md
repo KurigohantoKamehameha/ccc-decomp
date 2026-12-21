@@ -372,6 +372,12 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   does not (ScriptOp_14 cases 0 and 5). To find such a cause quickly, strip the function to the one case
   and vary the prologue.
 
+- When two saved registers are swapped across a whole dispatcher, check which locals are shared between
+  cases. A function-scope variable reused by many cases is coloured differently from a fresh local per case,
+  and it moves every other value too, while the instructions stay the same. ScriptOp_Event had s1/s2
+  reversed in 24 cases; one shared `v`, `id` and `name`, a per-case `a`, and separate `v` in cases 18 and 23
+  fixed all of them. Declaration order, dead assignments and dispatch forms had no effect at all.
+
 - Global allocator priority is (uses + defs) / blocks spanned, weighted by loop depth; live ranges are
   coloured in priority order. Function-wide constants (`OP_ILDLIT`, e.g. the literal 1) get live-range
   pieces of their own and compete with variables: in Chara case 133 a hoisted 1 (2/7 = 0.286) beats
