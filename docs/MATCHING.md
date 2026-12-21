@@ -477,6 +477,21 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - `lui rX; addu rX, rX, idx; lw %lo(sym)(rX)` (folded low half) is an access through a constant address
   (`((int *)0x08B28E4C)[i]`); `extern int Table[]` gives `lui; addiu; addu` instead (Flag_Get, Flag_Set).
 - Result `move v0, zero` is a literal 0; `ori v0, zero, 0` is a variable that holds 0.
+- Values kept on the stack around a call instead of in a saved register (`sw a0, 0(sp); jal; lw a0, 0(sp)`):
+  a holder with a constructor, read back into a plain local right after the call
+  (`R<T> saved(p); int ok = f(p); p = saved.p; if (ok) g(p);`, func_088B6AA4), or a struct local that also
+  holds an aggregate passed by address (func_08898134). A plain struct of scalars is optimised away.
+- Struct locals that start above an untouched part of the frame: another struct declared first and kept by an
+  unused pointer (`State unused; State *pu = &unused; State local = *s;`, func_08823F58).
+- `ori rX, zero, HI; slt rY, rX, v` in a clamp (constant in a register instead of `slti`) is
+  `template<class T> T Clamp(const T &v, const T &lo, const T &hi)`; the float form gives `mov.s; mtc1; c.le.s`
+  (func_08856064, func_08878E78).
+- Random rolls use a small class (`Random() : state(rand()) {}`, `unsigned short Next()`); it explains the
+  extra `andi 0xFFFF` and the store of the state to the stack (func_0880B1D0, func_08825CC4).
+- Unit lookups are `Battle_UnitAt(battle->units, i)` from game/battle.h, called once per use, with the test held
+  in an int (`int has = Battle_UnitAt(...) != 0;`).
+- A value reloaded after a compare (`lw; blez; lw; addiu -1`) was read through a second type (int and unsigned
+  members of a union, func_0886D178).
 - Operands of commutative operations are ordered by variable name, so renaming a local can break a match.
   Verify again after every rename.
 

@@ -1,0 +1,27 @@
+#include "game/osioki_screen.h"
+extern int Layout_IsMotionEnd(void *);
+extern void func_089A2B90(OsiokiProperty *property, const OsiokiValue *value);
+void func_08898134(OsiokiScreen *screen)
+{
+    if (*(int *)((char *)screen + 0x340) == 0) {
+        struct { OsiokiValue next; OsiokiScreen *owner; } local;
+        OsiokiScreen *owner;
+        local.owner = screen;
+        int ready = Layout_IsMotionEnd((char *)screen + 0x50);
+        owner = local.owner;
+        if (ready) {
+            local.owner = owner;
+            ready = Layout_IsMotionEnd((char *)owner + 0x230);
+            owner = local.owner;
+            if (ready) {
+                int second = owner->property.current.fields.second;
+                local.next.fields.first = owner->property.current.fields.first;
+                unsigned char kind = owner->property.current.kind;
+                local.next.fields.second = second;
+                local.next.kind = kind;
+                local.next.enabled = 1;
+                func_089A2B90(&owner->property, &local.next);
+            }
+        }
+    }
+}
