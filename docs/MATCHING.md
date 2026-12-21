@@ -378,6 +378,17 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   reversed in 24 cases; one shared `v`, `id` and `name`, a per-case `a`, and separate `v` in cases 18 and 23
   fixed all of them. Declaration order, dead assignments and dispatch forms had no effect at all.
 
+- EABI passes floats in their own registers, so a prototype's float position cannot be read from the
+  registers, but it does change the order of the argument moves. When only `mov.s f12` sits in the wrong
+  place before a call, move the float in the prototype (func_08998D3C and func_088F65BC in ScriptOp_19).
+- Clamp with both compares against the same register: `inline float Clamp(const float &v, const float &lo,
+  const float &hi) { return v < lo ? lo : (v <= hi ? v : hi); }`.
+- SNC canonicalises comparisons by variable name (`c.lt a,b` against `c.le b,a` + inverted branch), so
+  renaming a local can break a match. Keep the alphabetical order when renaming (`dist` before `nearest`).
+- A spilled value is stored two instructions after its definition, or at the end of the block when fewer
+  remain. Two spill stores in the wrong order means one definition has to move; in ScriptOp_19 the address
+  comes from a second pointer (`Act *self = pl;`) and `dst = &self->tgt` is set after the loop variable.
+
 - Global allocator priority is (uses + defs) / blocks spanned, weighted by loop depth; live ranges are
   coloured in priority order. Function-wide constants (`OP_ILDLIT`, e.g. the literal 1) get live-range
   pieces of their own and compete with variables: in Chara case 133 a hoisted 1 (2/7 = 0.286) beats

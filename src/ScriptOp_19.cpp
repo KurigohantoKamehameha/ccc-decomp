@@ -1,0 +1,918 @@
+struct __attribute__((aligned(16))) P { float x, y, z; int w; };
+struct __attribute__((aligned(16))) V3 { float x, y, z; };
+struct __attribute__((aligned(16))) F4 { float x, y, z, w; };
+struct __attribute__((aligned(16))) Mat { float m[16]; };
+struct AI { float f0, f4, f8, fC; int f10; int f14; float f18; char p1C[0x28 - 0x1C]; int f28; int f2C; int f30; char p34[0x3C - 0x34]; float f3C; };
+struct Wp { char p[0x14]; float f14; };
+struct Act {
+    char p0[0x18];
+    int side;
+    unsigned int f1C;
+    char p20[0x50 - 0x20];
+    float f50;
+    char p54[0xD8 - 0x54];
+    int fD8;
+    int fDC;
+    char pE0[0x254 - 0xE0];
+    float f254;
+    float f258;
+    char p25C[0x344 - 0x25C];
+    unsigned int f344;
+    char p348[0x350 - 0x348];
+    P home;
+    float range;
+    char p364[0x370 - 0x364];
+    P mv;
+    P tgt;
+    P save;
+    char p3A0[0x3AC - 0x3A0];
+    int f3AC;
+    float f3B0;
+    char p3B4[0x3BC - 0x3B4];
+    int f3BC;
+    char p3C0[4];
+    int f3C4;
+    char p3C8[0x92C - 0x3C8];
+    Act *f92C;
+    Act *f930;
+    Act *f934;
+    char p938[0x948 - 0x938];
+    Wp *f948;
+    AI *ai;
+    char p950[0x990 - 0x950];
+    char name[0x90];
+    P pos;
+};
+struct Obj { char p[0x170]; P pos; };
+struct Node { void *data; Node *next; };
+struct Ctx { char p[4]; int dt; };
+struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x68 - 0xC]; int f68; int f6C; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; };
+struct Cam { char p0[0xC]; Act *player; };
+extern "C" Cam D_08B5D290;
+extern "C" char *D_08A27468;
+struct AMgr { char pad[0x2520]; Node list; };
+extern "C" AMgr g_ActorMgr;
+extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
+extern "C" unsigned int strlen(const char *);
+extern "C" int strcmp(const char *, const char *);
+extern "C" int rand(void);
+extern "C" float func_08934500(Act *, float);
+extern "C" int Actor_IsWithinFacingArc(Act *, float);
+extern "C" int func_08934274(Act *, float);
+extern "C" void *Actor_FindByKind(int);
+extern "C" void Actor_GetPos(void *, P *);
+extern "C" void func_0882A3C8(void *, int);
+extern "C" void func_0882A43C(void *, int);
+extern "C" void Vfpu_Vec3Sub(V3 *, const P *, const P *);
+extern "C" void Vfpu_Vec3Add(V3 *, const P *, const P *);
+extern "C" void Vfpu_Vec3Normalize(V3 *, const P *);
+extern "C" void Vfpu_Vec3Scale(V3 *, const P *, float);
+extern "C" float func_088F2E00(void *);
+extern "C" void Vfpu_Mat4Identity(Mat *);
+extern "C" void sceVfpuMatrix4RotY(Mat *, float, Mat *);
+extern "C" void func_08998BD4(F4 *, Mat *, F4 *);
+extern "C" void *func_0896173C(void);
+extern "C" int func_088F65BC(void *, P *, float, int, int, P *, P *, int);
+extern "C" int func_088F60A0(void *, P *, P *, int, P *, P *, int);
+extern "C" void *func_08961644(void);
+extern "C" int func_088F6ABC(void *, P *, P *, int, int, P *, int, int, int);
+extern "C" Obj *func_088DBA64(P *, int, int, int);
+extern "C" void *func_08961778(void);
+extern "C" P *func_088F5B60(void *, int);
+extern "C" void *func_089617B4(void);
+extern "C" int func_08918F5C(void *, P *, P *);
+extern "C" int func_08918E2C(void *, P *, P *);
+extern "C" void func_08919110(void *, P *, P *);
+extern "C" void func_08919094(P *, unsigned char);
+extern "C" float Vfpu_Sqrtf(float);
+extern "C" float func_08988F74(float);
+extern "C" float func_08988E4C(float);
+extern "C" void func_0882A628(Act *, int *);
+extern "C" void func_0882A670(Act *);
+extern "C" Act *Actor_FindByName(int *);
+extern "C" void func_0880BAA8(Act *, int, int, int, int);
+extern "C" void func_0882A4A4(Act *);
+extern "C" void Actor_TurnTowardPosition(Act *, P *, float);
+extern "C" void func_0880A710(Act *);
+extern "C" int func_0880A730(Act *);
+extern "C" int func_0882A994(Act *);
+extern "C" int func_0882171C(void *, int);
+inline void SubTo(P &o, const P &a, const P &b) { V3 r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void NormTo(P &o, const P &v) { V3 r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void ScaleTo(P &o, const P &v, float f) { const P *pv = &v; V3 r; Vfpu_Vec3Scale(&r, pv, f); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void AddTo(P &o, const P &a, const P &b) { const P *pb = &b; V3 r; Vfpu_Vec3Add(&r, &a, pb); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline F4 Xform(Mat &m, const P &v) { F4 o; F4 q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&o, &m, &q); return o; }
+inline void Proj2(Mat &m, const P &v, float &x, float &z) { F4 o; F4 q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&o, &m, &q); if (o.w == 0.0f) { x = o.x; z = o.z; } else { x = o.x / o.w; z = o.z / o.w; } }
+inline void Proj3(Mat &m, const P &v, float &x, float &y, float &z) { F4 o; F4 q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&o, &m, &q); if (o.w == 0.0f) { x = o.x; y = o.y; z = o.z; } else { y = o.y / o.w; x = o.x / o.w; z = o.z / o.w; } }
+inline void ProjP(Mat &m, const P &v, P &r) { F4 o; F4 q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&o, &m, &q); if (o.w != 0.0f) { r.x = o.x / o.w; r.y = o.y / o.w; r.z = o.z / o.w; } else { r.x = o.x; r.y = o.y; r.z = o.z; } }
+inline void ScaleP(P &out, const P &v, float f) { P o; V3 r; Vfpu_Vec3Scale(&r, &v, f); o.x = r.x; o.y = r.y; o.z = r.z; out = o; }
+inline bool Eq(const P &a, const P &b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
+inline float MaxF(float a, float b) { float r = b; if (!(a < b)) r = a; return r; }
+inline float MinF(float a, float b) { float r = b; if (a <= b) r = a; return r; }
+inline float ClampR(const float &v, const float &lo, const float &hi) { return v < lo ? lo : (v <= hi ? v : hi); }
+inline float Clamp3(const float &v) { return ClampR(v, 0.0f, 3.0f); }
+inline float Len(const P &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+#define A D_08B5D290.player
+#define FAR 99999.0f
+#define SETFAR(dst) do { P f_; P *pf_ = &f_; f_.x = FAR; f_.y = FAR; f_.z = FAR; dst = f_; } while (0)
+#define SKIPSTR() do { int *q_ = s->pc; int n_ = strlen((const char *)q_) + 1; s->pc = q_ + ((n_ + 3) & ~3) / 4; } while (0)
+inline void ScaleE(P &o, const P &v, float *&f) { const P *pv = &v; V3 r; Vfpu_Vec3Scale(&r, pv, *f); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline Node *First(AMgr *m) { return m->list.next; }
+inline Node *End(AMgr *m) { return &m->list; }
+inline void Fin(Script *s, void *best, P *dst) { if (best) { Actor_GetPos(best, dst); s->res2 = s->res = 1; } else { SETFAR(*dst); } }
+inline void FinR(Script *s, void *best, P &dst) { if (best) { Actor_GetPos(best, &dst); s->res2 = s->res = 1; } else { SETFAR(dst); } }
+inline Node *Head(AMgr *m) { return &m->list; }
+extern "C" int *ScriptOp_19(Script *s)
+{
+    int zr;
+    int *a;
+    float *fa;
+    switch ((s->pc[0] >> 8) & 0xFF) {
+    case 0: {
+        float *f0;
+        float zr;
+        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f0);
+        zr = func_08934500(A, *f0);
+        s->res2 = s->res = (int)(100.0f * zr);
+        break;
+    }
+    case 1:
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        s->res2 = s->res = 0;
+        if (A->f930 != 0) {
+            unsigned int v = A->f930->f344 & *a;
+            s->res = v;
+            s->res2 = v;
+        }
+        break;
+    case 2:
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        s->res = 0;
+        s->res2 = 0;
+        if (A->f934 != 0) {
+            unsigned int v = A->f934->f344 & *a;
+            s->res = v;
+            s->res2 = v;
+        }
+        break;
+    case 3: {
+        Act *o;
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        o = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
+        s->res = 0;
+        s->res2 = 0;
+        if (0 != o) {
+            unsigned int v;
+            v = o->f1C & *a;
+            s->res = v;
+            s->res2 = v;
+        }
+        break;
+    }
+    case 4: {
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        Act *o;
+        o = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
+        s->res = 0;
+        s->res2 = 0;
+        if (o && o->f934) {
+            unsigned int v = o->f934->f1C & *a;
+            s->res = v;
+            s->res2 = v;
+        }
+        break;
+    }
+    case 5:
+        Actor_GetPos(A, &A->home);
+        s->pc += 1;
+        break;
+    case 6:
+        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&fa);
+        A->f3B0 = *fa;
+        break;
+    case 7:
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        func_0882A3C8(A, *a);
+        break;
+    case 8:
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        func_0882A43C(A, *a);
+        break;
+    case 9: {
+        Act *o = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
+        float zr;
+        float *f9;
+        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f9);
+        zr = func_08934500(o, *f9);
+        s->res = (int)(zr * 100.0f);
+        s->res2 = (int)(zr * 100.0f);
+        break;
+    }
+    case 10: {
+        P ad;
+        P n;
+        P e;
+        P p;
+        P t;
+        Mat m;
+        P *pk_ad = &ad;
+        void *cv = D_08A27468 + 0x50;
+        float *f;
+        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f);
+        Actor_GetPos(A, &p);
+        t = A->mv;
+        SubTo(ad, t, p);
+        e = ad;
+        e.y = 0.0f;
+        NormTo(n, e);
+        ScaleE(ad, n, f);
+        e = ad;
+        float ang = func_088F2E00(cv);
+        Vfpu_Mat4Identity(&m);
+        sceVfpuMatrix4RotY(&m, ang, &m);
+        ProjP(m, e, e);
+        A->f254 = e.x;
+        A->f258 = -e.z;
+        break;
+    }
+    case 11: {
+        float nearest;
+        float reach;
+        Act *pl;
+        pl = A;
+        P p;
+        s->res2 = s->res = 0;
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        switch (*a) {
+        case 0:
+            if (pl->f930 != 0) {
+                Actor_GetPos(pl->f930, &p);
+                pl->tgt = p;
+                s->res2 = s->res = 1;
+            }
+            break;
+        case 1:
+            if (pl->f934 != 0) {
+                Actor_GetPos(pl->f934, &p);
+                pl->tgt = p;
+                s->res2 = s->res = 1;
+            }
+            break;
+        case 2: {
+            void *o;
+            o = Actor_FindByKind((pl->side ^ 1) * 2);
+            if (o) {
+                Actor_GetPos(o, &p);
+                pl->tgt = p;
+                s->res2 = s->res = 1;
+            } else {
+                SETFAR(pl->tgt);
+            }
+            break;
+        }
+        case 3: {
+            Act *o;
+            o = (Act *)Actor_FindByKind((pl->side ^ 1) * 2);
+            if (o && o->f934) {
+                Actor_GetPos(o->f934, &p);
+                pl->tgt = p;
+                s->res2 = s->res = 1;
+            }
+            break;
+        }
+        case 4: {
+            float aang;
+            Actor_GetPos(pl, &p);
+            aang = (float)(rand() % 360) * 0.017453292f;
+            pl->tgt.x = p.x + func_08988F74(aang) * pl->range;
+            pl->tgt.z = p.z + func_08988E4C(aang) * pl->range;
+            break;
+        }
+        case 5: {
+            P z;
+            float aang;
+            Mat m;
+            P ad;
+            P hit;
+            P *pk_t3;
+            P t1;
+            P *pk_t1;
+            pk_t1 = &t1;
+            P t2;
+            P *pk_t2;
+            pk_t2 = &t2;
+            P t3;
+            P v;
+            pk_t3 = &t3;
+            void *w;
+            P u;
+            float reach;
+            P nrm;
+            P *pt2;
+            bool same;
+            pt2 = &t2;
+            Actor_GetPos(pl, &p);
+            P *pt3;
+            pt3 = &t3;
+            same = Eq(pl->home, p);
+            if (same) {
+                t1.x = 1.0f;
+                t1.y = 0.0f;
+                t1.z = 0.0f;
+                ad = t1;
+            } else {
+                SubTo(t2, pl->home, p);
+                ad = t2;
+                NormTo(t2, ad);
+                ad = t2;
+            }
+            {
+                aang = (float)(rand() % 360) * 0.017453292f;
+                Vfpu_Mat4Identity(&m);
+                sceVfpuMatrix4RotY(&m, aang, &m);
+            }
+            ProjP(m, ad, ad);
+            ad.x = ad.x * Clamp3(pl->range);
+            ad.z = ad.z * Clamp3(pl->range);
+            pl->tgt.x = pl->home.x + ad.x;
+            pl->tgt.y = pl->pos.y;
+            pl->tgt.z = pl->home.z + ad.z;
+            w = func_0896173C();
+            p.x = pl->tgt.x;
+            p.y = pl->tgt.y + 2.0f;
+            p.z = pl->tgt.z;
+            ad.x = pl->pos.x;
+            ad.y = pl->pos.y + 2.0f;
+            ad.z = pl->pos.z;
+            SubTo(t3, p, ad);
+            p = t3;
+            NormTo(u, p);
+            ScaleTo(v, u, 3.0f);
+            AddTo(t3, ad, v);
+            p = t3;
+            pl->tgt = p;
+            reach = 0.1f + pl->f948->f14;
+            if (func_088F65BC(w, &ad, reach, 2, 1, &hit, &nrm, 0)) {
+                pl->tgt.x = hit.x + nrm.x * reach;
+                pl->tgt.z = hit.z + nrm.z * reach;
+            } else if (func_088F60A0(w, &ad, &p, 2, &hit, &nrm, 0)) {
+                pl->tgt.x = ad.x = hit.x + nrm.x * reach;
+                ad.z = pl->tgt.z = hit.z + nrm.z * reach;
+            } else if (func_088F65BC(w, &p, reach, 2, 1, &hit, &nrm, 0)) {
+                pl->tgt.x = hit.x + nrm.x * reach;
+                pl->tgt.z = hit.z + nrm.z * reach;
+            }
+            pl->save = pl->tgt;
+            p.x = pl->tgt.x;
+            p.y = pl->tgt.y + 100.0f;
+            p.z = pl->tgt.z;
+            ad.x = pl->tgt.x;
+            ad.y = pl->tgt.y - 100.0f;
+            ad.z = pl->tgt.z;
+            if (func_088F6ABC(func_08961644(), &p, &ad, 1, 1, &hit, 0, 0, 0)) {
+                pl->save.y = hit.y;
+                pl->tgt.y = hit.y;
+            }
+            break;
+        }
+        case 6:
+            if (pl->f92C) {
+                Actor_GetPos(pl->f92C, &p);
+                pl->tgt = p;
+                s->res2 = s->res = 1;
+            } else {
+                SETFAR(pl->tgt);
+            }
+            break;
+        case 7:
+            pl->tgt = pl->home;
+            break;
+        case 8:
+            pl->tgt = pl->save;
+            break;
+        case 9: {
+            P q; P t; void *best; Node *n; float bd; P *dst;
+            bd = 99999.9f; best = 0; Actor_GetPos(pl, &p); Node *l = &g_ActorMgr.list; Act *self = pl; n = g_ActorMgr.list.next; dst = &self->tgt; for (; n != l; n = n->next) {
+                void *o = n->data;
+                float d;
+                if (*(int *)((char *)o + 0xC) == 2) continue;
+                if (*(int *)((char *)o + 0xC) == 3 || !func_0882171C(o, 0)) continue;
+                Actor_GetPos(o, &q);
+                int k = func_08918F5C(func_089617B4(), &p, &q);
+                if (-1 == k || k < 4) { P u; P *pu = &u; SubTo(u, p, q); t = u; d = Len(t); }
+                else d = (float)(k << 2);
+                if (d > bd) continue;
+                bd = d;
+                best = o;
+            }
+            if (best) { Actor_GetPos(best, dst); s->res2 = s->res = 1; } else { SETFAR(*dst); }
+            break;
+        }
+        case 10: {
+            Obj *o;
+            o = func_088DBA64(&A->pos, 0x1000, 0x10020, 0);
+            if (0 != o) {
+                pl->tgt = o->pos;
+                s->res2 = s->res = 1;
+            } else {
+                SETFAR(pl->tgt);
+            }
+            break;
+        }
+        case 11: {
+            Obj *o;
+            o = func_088DBA64(&A->pos, 0x8000000, 0, 0);
+            if (o != 0) {
+                pl->tgt = o->pos;
+                s->res2 = s->res = 1;
+            } else {
+                SETFAR(pl->tgt);
+            }
+            break;
+        }
+        case 12: {
+            P *q;
+            q = func_088F5B60(func_08961778(), A->f3AC);
+            if (q != 0) {
+                A->tgt = *q;
+                s->res2 = s->res = 1;
+            } else {
+                SETFAR(A->tgt);
+            }
+            break;
+        }
+        case 13: {
+            void *w;
+            w = 0;
+            w = func_08961778();
+            float nearest;
+            nearest = 99999.9f;
+            P *op;
+            op = 0;
+            int idx;
+            Act *o;
+            o = 0;
+            o = (Act *)Actor_FindByKind((pl->side ^ 1) * 2);
+            idx = 0;
+            P f;
+            P *pk_f;
+            f.x = FAR;
+            P t;
+            f.y = FAR;
+            f.z = FAR;
+            op = &o->pos;
+            A->tgt = f;
+            for (idx = 0; idx < 30; idx++) {
+                P *q;
+                q = func_088F5B60(w, idx + 100);
+                if (q) {
+                    int cells;
+                    cells = func_08918F5C(func_089617B4(), q, op);
+                    float dist;
+                    if (cells == -1 || cells < 4) {
+                        P u;
+                        P *pu;
+                        pu = &u;
+                        SubTo(u, *q, *op);
+                        t = u;
+                        dist = Len(t);
+                    } else {
+                        dist = (float)(cells << 2);
+                    }
+                    if (dist < nearest) {
+                        A->tgt = *q;
+                        s->res2 = s->res = 1;
+                        nearest = dist;
+                    }
+                }
+            }
+            break;
+        }
+        case 14: {
+            void *w;
+            w = func_08961778();
+            nearest = -99999.9f;
+            Act *o;
+            o = (Act *)Actor_FindByKind((pl->side ^ 1) * 2);
+            int idx;
+            idx = 0;
+            P *op;
+            P f;
+            f.x = FAR;
+            P t;
+            f.y = FAR;
+            f.z = FAR;
+            A->tgt = f;
+            op = &o->pos;
+            for (idx = 0; idx < 30; idx++) {
+                float dist;
+                P *q;
+                q = func_088F5B60(w, idx + 100);
+                if (q != 0) {
+                    int cells;
+                    P u;
+                    cells = func_08918F5C(func_089617B4(), q, op);
+                    if (-1 == cells || cells < 4) {
+                        P *pk_u;
+                        P *pu;
+                        pu = &u;
+                        SubTo(u, *q, *op);
+                        t = u;
+                        dist = Len(t);
+                    } else {
+                        dist = (float)(cells << 2);
+                    }
+                    if (nearest < dist) {
+                        A->tgt = *q;
+                        s->res2 = s->res = 1;
+                        nearest = dist;
+                    }
+                }
+            }
+            break;
+        }
+        case 15: {
+            Obj *o;
+            o = 0;
+            o = func_088DBA64(&A->pos, 0x10000000, 0, 0);
+            if (o != 0) {
+                pl->tgt = o->pos;
+                s->res2 = s->res = 1;
+            } else {
+                SETFAR(pl->tgt);
+            }
+            break;
+        }
+        case 16: {
+            P *pk_t;
+            P t;
+            pk_t = &t;
+            P b;
+            P t3;
+            P *pk_t3;
+            pk_t3 = &t3;
+            P v;
+            P u;
+            P hit;
+            P nrm;
+            void *w;
+            w = 0;
+            Act *o;
+            o = (Act *)Actor_FindByKind(0);
+            SubTo(t, pl->pos, o->pos);
+            p = t;
+            NormTo(t, p);
+            p = t;
+            p.x = p.x * 3.0f;
+            p.z = 3.0f * p.z;
+            pl->tgt.x = pl->pos.x + p.x;
+            pl->tgt.y = pl->pos.y;
+            pl->tgt.z = pl->pos.z + p.z;
+            w = func_0896173C();
+            p.x = pl->tgt.x;
+            p.y = pl->tgt.y + 2.0f;
+            p.z = pl->tgt.z;
+            b.x = pl->pos.x;
+            b.y = 2.0f + pl->pos.y;
+            b.z = pl->pos.z;
+            SubTo(t3, p, b);
+            p = t3;
+            NormTo(u, p);
+            ScaleTo(v, u, 3.0f);
+            AddTo(t3, b, v);
+            p = t3;
+            pl->tgt = p;
+            reach = 0.1f + pl->f948->f14;
+            if (func_088F65BC(w, &b, reach, 2, 1, &hit, &nrm, 0)) {
+                pl->tgt.x = hit.x + nrm.x * reach;
+                pl->tgt.z = hit.z + nrm.z * reach;
+            } else if (func_088F60A0(w, &b, &p, 2, &hit, &nrm, 0)) {
+                b.x = pl->tgt.x = hit.x + nrm.x * reach;
+                b.z = pl->tgt.z = hit.z + nrm.z * reach;
+            } else if (func_088F65BC(w, &p, reach, 2, 1, &hit, &nrm, 0)) {
+                pl->tgt.x = hit.x + nrm.x * reach;
+                pl->tgt.z = hit.z + nrm.z * reach;
+            }
+            p.x = pl->tgt.x;
+            p.y = 100.0f + pl->tgt.y;
+            p.z = pl->tgt.z;
+            b.x = pl->tgt.x;
+            b.y = pl->tgt.y - 100.0f;
+            b.z = pl->tgt.z;
+            if (func_088F6ABC(func_08961644(), &p, &b, 1, 1, &hit, 0, 0, 0)) {
+                pl->tgt.y = hit.y;
+            }
+            break;
+        }
+        }
+        break;
+    }
+    case 12: {
+        unsigned char aak;
+        P p;
+        P t;
+        Actor_GetPos(A, &p);
+        t = A->tgt;
+        aak = func_08918E2C(func_089617B4(), &p, &t);
+        if (0 != aak) {
+            P c;
+            int zar;
+            zar = 0;
+            zar = 0;
+            zar = 0;
+            int okFlag;
+            okFlag = 0;
+            zar = 0;
+            zar = 0;
+            okFlag = 0;
+            zar = 0;
+            zar = func_08918F5C(func_089617B4(), &p, &t);
+            if (zar < 2) {
+                okFlag = 1;
+            }
+            else if (zar < 4) {
+                void *w;
+                w = func_0896173C();
+                P a0;
+                P b0;
+                a0 = p;
+                b0 = t;
+                a0.y = 0.6f + a0.y;
+                b0.y += 0.6f;
+                if (!func_088F60A0(w, &a0, &b0, 2, 0, 0, 0)) {
+                    okFlag = 1;
+                }
+            }
+            if (okFlag != 0) {
+                A->mv = t;
+            } else {
+                P dir;
+                func_08919110(func_089617B4(), &p, &c);
+                func_08919094(&dir, aak);
+                t = dir;
+                ScaleP(t, t, 4.0f);
+                AddTo(dir, t, c);
+                A->mv = dir;
+            }
+        } else {
+            A->mv = A->tgt;
+        }
+        s->pc += 1;
+        break;
+    }
+    case 13: {
+        int zr;
+        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&fa);
+        zr = Actor_IsWithinFacingArc(A, *fa);
+        s->res = zr;
+        s->res2 = zr;
+        break;
+    }
+    case 14: {
+        int zr;
+        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&fa);
+        zr = func_08934274(A, *fa);
+        s->res2 = s->res = zr;
+        break;
+    }
+    case 15: {
+        P t;
+        P p;
+        P ad;
+        Actor_GetPos(A, &p);
+        SubTo(t, A->home, p);
+        ad = t;
+        s->res2 = (Len(ad) > A->range) ? (s->res = 0) : (s->res = 1);
+        s->pc += 1;
+        break;
+    }
+    case 16:
+        func_0882A628(A, 1 + s->pc);
+        {
+            int *str_;
+            int azan;
+            str_ = s->pc;
+            azan = strlen((const char *)(1 + str_)) + 1;
+            s->pc = (int *)((char *)str_ + ((((azan + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        }
+        break;
+    case 17:
+        func_0882A670(A);
+        s->pc += 1;
+        break;
+    case 18: {
+        Act *o;
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        o = Actor_FindByName(s->pc);
+        SKIPSTR();
+        if (o) {
+            func_0882A43C(o, *a);
+        }
+        break;
+    }
+    case 19: {
+        P p;
+        P t;
+        int zr;
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        Actor_GetPos(A, &p);
+        t = A->tgt;
+        zr = func_08918F5C(func_089617B4(), &p, &t) - *a;
+        s->res2 = s->res = zr;
+        break;
+    }
+    case 20: {
+        P t;
+        P p;
+        P ad;
+        Actor_GetPos(A, &p);
+        SubTo(t, A->home, p);
+        ad = t;
+        s->res2 = (Len(ad) > A->f3B0) ? (s->res = 0) : (s->res = 1);
+        s->pc += 1;
+        break;
+    }
+    case 21: {
+        int zr = Actor_IsWithinFacingArc(A, A->ai->f0);
+        s->res = zr;
+        s->res2 = zr;
+        s->pc += 1;
+        break;
+    }
+    case 22: {
+        float zr = func_08934500(A, A->ai->f4);
+        s->pc += 1;
+        s->res = (int)(100.0f * zr);
+        s->res2 = (int)(zr * 100.0f);
+        break;
+    }
+    case 23: {
+        int zr = Actor_IsWithinFacingArc(A, A->ai->f8);
+        s->res = zr;
+        s->res2 = zr;
+        s->pc += 1;
+        break;
+    }
+    case 24: {
+        float zr = func_08934500(A, A->ai->fC);
+        s->pc = s->pc + 1;
+        s->res = (int)(zr * 100.0f);
+        s->res2 = (int)(100.0f * zr);
+        break;
+    }
+    case 25:
+        if (0 != s->f68) {
+            s->f6C = s->f6C + s->ctx->dt;
+            if (s->f6C < s->f68) {
+                return 0;
+            }
+            s->f6C = 0;
+            s->f68 = 0;
+            func_0880BAA8(A, 2, -0xDFDF01, -0x69696A, 0x3C);
+            s->pc += 1;
+        } else {
+            s->f6C = 0;
+            s->f68 = A->ai->f14 << 8;
+            func_0880BAA8(A, 2, -0x69696A, -0xDFDF01, A->ai->f14 + 1);
+            if (s->f68) {
+                return 0;
+            }
+            s->pc = s->pc + 1;
+        }
+        break;
+    case 26: {
+        float zr;
+        zr = func_08934500(A, A->ai->f18);
+        s->pc += 1;
+        s->res2 = s->res = (int)(zr * 100.0f);
+        break;
+    }
+    case 27:
+        s->res2 = (func_08934500(A, A->f50 + 0.1f) < A->f50 + 0.1f) ? (s->res = 1) : (s->res = 0);
+        s->pc = s->pc + 1;
+        break;
+    case 28:
+        func_0882A4A4(A);
+        s->pc += 1;
+        break;
+    case 29: {
+        int zr = rand() % 100 + 1;
+        AI *ai = A->ai;
+        if (zr <= ai->f28) {
+            int hi = ai->f30;
+            int lo = ai->f2C;
+            int ad = hi - lo;
+            A->f3BC = (lo + rand() % ad) * 0x100;
+        }
+        s->pc += 1;
+        break;
+    }
+    case 30: {
+        P t;
+        SubTo(t, A->home, A->tgt);
+        s->res2 = (Len(t) < A->f3B0) ? (s->res = 1) : (s->res = 0);
+        s->pc += 1;
+        break;
+    }
+    case 31:
+        s->res2 = (A->f3BC != 0) ? (s->res = 1) : (s->res = 0);
+        s->pc = s->pc + 1;
+        break;
+    case 32: {
+        Act *o;
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        o = Actor_FindByName(s->pc);
+        SKIPSTR();
+        if (o) {
+            func_0882A3C8(o, *a);
+        }
+        break;
+    }
+    case 33: {
+        int *k;
+        s->pc = Script_ReadOpOperand(s, s->pc, &k);
+        Actor_TurnTowardPosition(A, &A->tgt, *(float *)k);
+        break;
+    }
+    case 34:
+        func_0880A710(A);
+        s->pc += 1;
+        break;
+    case 35: {
+        int zr = func_0880A730(A);
+        s->res2 = s->res = zr;
+        s->pc += 1;
+        break;
+    }
+    case 36:
+        s->res2 = (A->fD8 != 0) ? (s->res = 0) : (s->res = 1);
+        s->pc += 1;
+        break;
+    case 37: {
+        zr = A->f3C4;
+        s->pc += 1;
+        s->res2 = s->res = zr;
+        break;
+    }
+    case 38:
+        s->res2 = (A->fDC != 0) ? (s->res = 0) : (s->res = 1);
+        s->pc = s->pc + 1;
+        break;
+    case 39:
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        A->f3AC = A->f3AC + 1;
+        if (*a <= A->f3AC) {
+            A->f3AC = 100;
+        }
+        break;
+    case 40: {
+        float v;
+        v = A->ai->f3C;
+        s->res2 = (v != 0.0f && func_08934500(A, v) < A->ai->f3C) ? (s->res = 1) : (s->res = 0);
+        s->pc += 1;
+        break;
+    }
+    case 41: {
+        Act *pl = A;
+        P p;
+        P q;
+        P t;
+        Node *n;
+        void *best = 0;
+        float bd = 99999.9f;
+        Actor_GetPos(pl, &p);
+        s->res2 = s->res = 0;
+        for (n = g_ActorMgr.list.next; n != &g_ActorMgr.list; n = n->next) {
+            void *o = n->data;
+            float d;
+            if (strcmp((char *)o + 0x990, s->str + 4) != 0 || !func_0882171C(o, 0)) continue;
+            Actor_GetPos(o, &q);
+            int k = func_08918F5C(func_089617B4(), &p, &q);
+            if (k == -1 || k < 4) { P u; P *pu = &u; SubTo(u, p, q); t = u; d = Len(t); }
+            else d = (float)(k << 2);
+            if (d > bd) continue; bd = d; best = o;
+        }
+        if (best) { Actor_GetPos(best, &pl->tgt); s->res2 = s->res = 1; }
+        else { SETFAR(pl->tgt); }
+        int n_;
+        s->pc = (int *)((char *)s->pc + (((((n_ = strlen(s->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        break;
+    }
+    case 42: {
+        Act *o = A;
+        s->res = 0;
+        s->res2 = 0;
+        if (o != 0) {
+            int zr;
+            zr = func_0882A994(o);
+            if (zr) {
+                s->res = 1;
+                s->res2 = 1;
+            }
+        }
+        s->pc += 1;
+        break;
+    }
+    }
+    return s->pc;
+}
