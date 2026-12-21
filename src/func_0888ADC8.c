@@ -1,0 +1,29 @@
+typedef struct { char p[0x120]; char a[0x60], b[0x60]; char q[0x2AC]; int page; } S;
+extern void Layout_PlayMotion(void *, int, int, int);
+extern void Layout_ResetParts(void *);
+extern void func_088B7FF8(void *);
+void func_0888ADC8(S *s)
+{
+    int motion = 2;
+    switch (s->page) {
+    case 0:
+        motion = 2;
+        break;
+    case 1:
+        motion = 3;
+        break;
+    case 2:
+        motion = 4;
+        break;
+    case 3:
+        motion = 5;
+        break;
+    case 4:
+        motion = 6;
+        break;
+    }
+    Layout_PlayMotion(s->a, motion, 1, 0);
+    Layout_ResetParts(s->a);
+    func_088B7FF8(s->b);
+    Layout_PlayMotion(s->b, 1, 1, 0);
+}

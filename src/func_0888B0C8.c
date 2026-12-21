@@ -1,0 +1,14 @@
+typedef struct { int kind, id; } Item;
+extern int Item_CountOwnedInCategory(int);
+extern Item *func_08804A78(int, int, int *);
+int func_0888B0C8(void *s, int kind, int id)
+{
+    int n = 0, count = Item_CountOwnedInCategory(2), i;
+    for (i = 0; i < count; i++) {
+        int owned = 0;
+        Item *item = func_08804A78(i, 2, &owned);
+        if (item && owned > 0 && item->kind == kind && item->id == id)
+            n++;
+    }
+    return n;
+}
