@@ -1,0 +1,20 @@
+struct Actor { char p[0x3F0]; char model[4]; };
+extern "C" {
+extern int D_08A27478[4], D_08A27488[4];
+int func_088FD814(void *, int);
+void Model_ShowShape(void *, int, int);
+}
+template<int *names> inline void Pick(void *model, int k)
+{
+    if (func_088FD814(model, names[k])) {
+        for (int i = 0; i < 4; i++) if (i != k) Model_ShowShape(model, names[i], 0);
+        Model_ShowShape(model, names[k], 1);
+    }
+}
+extern "C" void func_0880AFA0(Actor *a, int k)
+{
+    if (k >= 0 && k < 4) {
+        Pick<D_08A27478>(a->model, k);
+        Pick<D_08A27488>(a->model, k);
+    }
+}

@@ -1,0 +1,22 @@
+extern "C" {
+struct S { char p[0x1E0]; char m1E0[0x354]; unsigned char f534; char q[0x9B]; int color; char r[0x338]; void *f90C; };
+extern char *D_08A27468;
+int *func_08961B3C(void);
+void func_0882C4F0(void *, int);
+int func_089616C4(void);
+int func_08961700(void);
+void func_088FA5F8(void *, int, int, void *, void *, float);
+void func_08817240(S *s)
+{
+    S *self = s;
+    float v = ((self->color & 0xFF) + (self->color >> 8 & 0xFF) + (self->color >> 16 & 0xFF)) / 450.0f;
+    if (v > 1.0f)
+        v = 1.0f;
+    float alpha;
+    int *c = func_08961B3C();
+    if (c)
+        alpha = (unsigned int)(c[12] >> 24 & 0xFF) / 255.0f;
+    func_0882C4F0(D_08A27468, 0);
+    func_088FA5F8(self->f90C, func_089616C4(), func_08961700(), D_08A27468 + 0x50, self->m1E0, self->f534 / 255.0f * alpha * (v * v));
+}
+}

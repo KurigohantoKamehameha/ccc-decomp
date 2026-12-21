@@ -494,6 +494,28 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   members of a union, func_0886D178).
 - Operands of commutative operations are ordered by variable name, so renaming a local can break a match.
   Verify again after every rename.
+- Objects opened and closed around early returns (the same `jal close; ori a1, zero, 2` before every exit) are
+  locals with a destructor: `Dir st; ... return &rows[i];` (func_0880F794). Write the class, not the calls.
+- State machines with an extra `slti rX, state, N+1` test have an empty case for the last state
+  (`case 4: break;`, func_0888D174). `bnel v0, zero` to the increment means `if (!ok) reset; else state++;`.
+- A base pointer and a field loaded from it sharing one register (`lw s0, 0x18(s0)`) is an inline member
+  function called on the pointer (`actor->Index()`, func_0882129C).
+- `return f(...)` to the function itself becomes a loop. A real recursive `jal` needs an inline wrapper around
+  the call (func_0882129C).
+- `x &= ~a; x &= ~b;` that keeps both stores goes through an inline `Clear(mask)` member (func_08837ED8).
+- A constant 1 that ends up in the wrong saved register can come from an argument: `bool` in the callee's
+  prototype keeps the argument apart from the `int` ones (func_08833F84).
+- Vector helpers: `addiu a1` before `addiu a0` in the call means the operand's address was taken first
+  (`const Vec *p = &a; Vec r; Vfpu_Vec3Scale(&r, p, k);`, func_0880A128).
+- Colors read from the layout are a 4-byte class built from an int (`Color(int v)`), and packed by a member that
+  ORs one channel per statement (func_08858BE4).
+- `ori v0, zero, 0` as the default result of a table lookup is a pointer variable (`const int *r = 0;`) that
+  one case assigns (func_088A481C).
+- List loops that store the iterator to the stack twice use game/stl.h with the iterator declared first and
+  assigned afterwards (`iterator it; it = list.begin();`, func_08843F70).
+- Array helpers: `addu rX, index, base` (index first) needs the array itself in the expression, so make the
+  table a template argument or index the global directly; an `int *table` parameter gives base first
+  (func_0880AFA0).
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
