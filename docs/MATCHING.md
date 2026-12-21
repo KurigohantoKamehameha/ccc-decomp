@@ -365,6 +365,13 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - A constant argument that must be `ori rX, zero, 0` can come through an inline wrapper's `unsigned char`
   parameter (`inline void PlayVoice(..., unsigned char z, ...)` called with 0) without an extra instruction.
 
+- A struct copy whose stack stores should interleave with its destination stores (`swc1 x(sp); sw x(dst);
+  swc1 y(sp); ...`) needs a destination pointer that SNC does not think can reach the local vector. How the
+  pointer was computed decides that: `int idx = 0; if (vars) idx = *vars; ... units[idx]` makes every copy
+  through it conservative (reloads, or all stack stores first), `int idx = s->ctx->vars ? *s->ctx->vars : 0;`
+  does not (ScriptOp_14 cases 0 and 5). To find such a cause quickly, strip the function to the one case
+  and vary the prologue.
+
 - Global allocator priority is (uses + defs) / blocks spanned, weighted by loop depth; live ranges are
   coloured in priority order. Function-wide constants (`OP_ILDLIT`, e.g. the literal 1) get live-range
   pieces of their own and compete with variables: in Chara case 133 a hoisted 1 (2/7 = 0.286) beats

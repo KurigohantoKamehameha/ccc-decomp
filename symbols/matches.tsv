@@ -628,6 +628,7 @@ src/ScriptOp_0E.c	08921054	SNC 1.2.7503.0	-O2
 src/ScriptOp_0F.cpp	0892331C	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_10.c	08920E90	SNC 1.2.7503.0	-O2
 src/ScriptOp_12.cpp	0892104C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/ScriptOp_14.cpp	08936EE0	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_1B.c	0892E5CC	SNC 1.2.7503.0	-O2
 src/ScriptOp_1C.c	089254E8	SNC 1.2.7503.0	-O2
 src/ScriptOp_1E.cpp	08923934	SNC 1.2.7503.0	-O2 CPP
