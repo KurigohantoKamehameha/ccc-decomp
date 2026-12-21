@@ -323,6 +323,14 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Scheduler findings from `-tt19,2048` (pass 1): pass 1 runs in register-pressure mode
   (`zp_pick_reg_min`) and picks the ready instruction with the LOWEST priority; ties go to source order.
   Things that followed from reading it:
+  - Pass 2 chains the loads of a block with memory edges, so the load order is pass 1's. A use of a value
+    loaded by the previous pick costs +20 (`*a` right after `a` scores 49), so pass 1 never puts a
+    dereference straight after its pointer load when another load is ready; no copy or pseudo-op fixes that.
+    What does: `s->pc = Script_ReadOpOperands2(...)` with no `p` local and the offset read back as
+    `int off = *s->pc;` after `int x = *a;` (ScriptOp_Game case 10: store, `a`, `*a`, `b`, offset, base, `*b`).
+    A store forwarded into a reload changes the dependence graph in ways a plain local does not.
+  - Only `volatile` makes SNC skip scheduling a block (crit_path_len=9999, pure source order); register,
+    address-taken locals, labels, long long, bitfields, arrays and alloca do not.
   - A struct temporary copied to a pointer destination (`P f; f.x = ...; *dst = f;`) loads the uninitialised
     word early unless the temporary's address is taken (`P *pf = &f;`); with it, the load waits behind the
     destination stores as in the original (ScriptOp_19's FAR fills).
