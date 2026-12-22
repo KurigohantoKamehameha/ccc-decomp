@@ -1168,3 +1168,17 @@ does not see SNC's `_asm { }` blocks, so check by hand that these stay in `src/v
   func_08907A00 has an empty asm statement before its last call. Both reproduce the bytes and are probably not what the
   original source had.
 - func_089084E8 reads the scale key times through the positions pointer, as the original does.
+
+The last 16 functions of the vector library (0x0899889C to 0x08999E0C) are matched with the GCC 3.3.3 PSP build from
+tools/gcc33, so no function with VFPU code is left. `sceVfpuQuaternionFromMatrix` is plain C, the others are inline
+assembly inside C.
+- They were assembled with SNC's `pspas.exe --undef-as-extern` in place of Sony's psp-as. That setup reproduces 218 of
+  the 232 older gcc33 files, all of `src/vfpu/` included. The misses that were looked at come from delay-slot filling and
+  the nops after `mult`.
+- `register void *r __asm__("$2") = a0;` gives the early `addu v0, a0, zero` of the RotX/Y/Z functions and Hermite.
+- `sceVfpuQuaternionFromMatrix` needs `-frename-registers -fno-math-errno` with `__builtin_sqrtf`; `sceVfpuMatrix4Rot`
+  needs `-frename-registers` and three inlined single-axis helpers.
+- `sceVfpuMemcpy` needs `-frename-registers -fno-gcse`. `-frename-registers` takes the register that was unused the
+  longest, so an empty asm statement that reads the base address again in two places keeps $9 out of its reach, and the
+  constant 4 is loaded into $2 by an asm statement. This reproduces the bytes and is probably not what the original
+  source had; it was most likely a `switch` on `src & 15`.

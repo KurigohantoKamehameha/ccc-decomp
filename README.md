@@ -21,7 +21,7 @@ exactly the bytes of the original EBOOT.
 
 ```
 Game code  ███████████████░░░░░  76.95%   5473 / 5783 functions   1,164,444 / 1,513,252 bytes
-Libraries  ████████░░░░░░░░░░░░  41.85%   781 / 1063 functions   83,400 / 199,260 bytes
+Libraries  █████████░░░░░░░░░░░  43.72%   797 / 1063 functions   87,112 / 199,260 bytes
 ```
 <!-- progress:end -->
 

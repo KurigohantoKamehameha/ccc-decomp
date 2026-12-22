@@ -1,0 +1,25 @@
+float sceVfpuScalarAcos(float x){ float r;
+ __asm__ volatile(
+  ".set push\n.set noreorder\n.set noat\n"
+  "lv.s S000, %1\n"
+  "vcst.s S001, VFPU_SQRT1_2\n"
+  "vcst.s S002, VFPU_PI_2\n"
+  "vpfxs |X|, Y, Z, W\n"
+  "vcmp.s lt, S000, S001\n"
+  "vmul.s S003, S000, S000\n"
+  "vsgn.s S001, S000\n"
+  "bvtl 0, 1f\n"
+  "vasin.s S000, S000\n"
+  "vpfxd 0, M, M, M\n"
+  "vocp.s S003, S003\n"
+  "vsqrt.s S003, S003\n"
+  "vasin.s S003, S003\n"
+  "vocp.s S000, S003\n"
+  "vmul.s S000, S000, S001\n"
+  "1:\n"
+  "vocp.s S000, S000\n"
+  "vmul.s S000, S000, S002\n"
+  "sv.s S000, %0\n"
+  ".set pop\n"
+  : "=m"(r) : "m"(x) : "memory");
+ return r; }
