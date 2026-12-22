@@ -1,0 +1,151 @@
+struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
+union Color { struct { unsigned char r, g, b, a; }; int v; };
+struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };
+struct Surface { P2 pos; char p[0x10]; Color col; char q[0x20]; void Set(Color k) { col.v = k.v; } virtual ~Surface(); virtual void Draw(); };
+struct Msg { int f0, f4, f8, fC; };
+struct Hud { void *L60() { return l60; } char p[0x60]; char l60[0x420]; char l480[0x60]; Surface surf[7]; char q[0x10]; Msg msg; };
+struct Battle { char p[0x3E0]; Hud *f3E0; };
+extern "C" {
+Battle *Battle_Get(void);
+Color Layout_GetPartColorNamed(void *, const char *);
+Color Layout_GetPartColor(void *, int);
+extern const char D_089B17D0[1], D_089B17F4[1], D_089B1780[1], D_089B178C[1], D_089B17D8[1], D_089B17E4[1], D_089B1800[1], D_08A2D734[1];
+extern bool D_08A2868C;
+extern struct Nn { int v; operator int() const { return v; } } D_08A28698; extern int D_08A28690, D_08A28694, D_08A2869C, D_08A29338;
+void *TexBank_GetImage(int);
+int func_088556C8(void);
+void func_08854D48(int, int *);
+int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
+void Layout_ClearFlags(void *, int);
+void Layout_SetFlags(void *, int);
+void Layout_PlayMotion(void *, int, int, int);
+bool Layout_IsMotionEnd(void *);
+void func_08856848(Msg *);
+int Layout_FindPart(void *, const char *);
+void Layout_GetPartPos(void *, int, P2 *);
+int Text_Measure(const char *, int, int);
+void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, const char *, int, int, int, int, int, int, int, int);
+void Layout_ShowPartNamed(void *, const char *, bool);
+}
+inline int Digits(int n) { return n >= 10000 ? 5 : n >= 1000 ? 4 : n >= 100 ? 3 : n >= 10 ? 2 : 1; }
+extern "C" void func_08859388(void)
+{
+    Battle*b = 0;
+    b = Battle_Get();
+    if (!b)
+        return;
+    Hud *s = b->f3E0;
+    if (!s)
+        return;
+    char *l480 = s->l480;
+    Color c = Layout_GetPartColorNamed(l480, D_089B17D0);
+    P3 at(240.0f, 248.0f, 0.0f);
+    void *l60;
+    const char *nm;
+    bool on = D_08A2868C;
+    l60 = s->l60;
+    nm = D_089B17F4;
+    if (D_08A2868C && !(D_08A28690 & 2) && (D_08A28690 & 8))
+    {
+        int n = Digits(D_08A28698);
+        TexBank_GetImage(D_08A28694);
+        float w = 19.0f;
+        P2 p(at.x - (float)n * w * 0.5f, at.y);
+        int d[5];
+        bool on[5];
+        for (int i = 0; i < 5; i++)
+        {
+            d[i] = 0;
+            on[i] = false;
+        }
+        int stage = func_088556C8();
+        if (stage == 0 || stage == 6)
+            c.a = 255;
+        func_08854D48(D_08A28698, d);
+        for (int i = 0; 5 > i; i++)
+        {
+            if (i == 0)
+            {
+                if (d[i] <= 0)
+                    continue;
+                on[i] = true;
+            }
+            else
+                if (i == 4)
+                    on[i] = true;
+                else
+                {
+                    if (!on[i - 1] && d[i] <= 0)
+                        continue;
+                    on[i] = true;
+                }
+            func_08854B0C(p.x, p.y, 1.0f, 1.0f, 0.0f, c.v, 0, 0, d[i] + 0x1090002, 0, 14, true, true);
+            p.x += w;
+        }
+        if (D_08A2869C == 0)
+        {
+            Color t = Layout_GetPartColorNamed(l480, D_089B1780);
+            c.r = t.r;
+            c.g = t.g;
+            c.b = t.b;
+            if (stage == 0 || stage == 6)
+                c.a = 255;
+        }
+        else
+            if (D_08A2869C == 1)
+            {
+                Color t = Layout_GetPartColorNamed(l480, D_089B178C);
+                c.r = t.r;
+                c.g = t.g;
+                c.b = t.b;
+                if (stage == 0 || stage == 6)
+                    c.a = 255;
+            }
+        int z = D_08A2869C;
+        Surface *f = &s->surf[z];
+        f->col.v = c.v;
+        s->surf[z].Draw();
+    }
+    switch (s->msg.f0)
+    {
+    case 0:
+        Layout_ClearFlags(l480, D_08A29338);
+        Layout_PlayMotion(l480, 0x11, 1, 0);
+        s->msg.f0++;
+        break;
+    case 1:
+        if (Layout_IsMotionEnd(l480))
+            s->msg.f0++;
+        break;
+    case 2:
+        func_08856848(&s->msg);
+        Layout_SetFlags(l480, D_08A29338);
+        break;
+    }
+    if (s->msg.f0 >= 0 && s->msg.fC != 2)
+    {
+        int part = Layout_FindPart(l480, s->msg.f4 == 0 ? D_089B17D8 : D_089B17E4);
+        P2 p(0.0f, 0.0f);
+        Layout_GetPartPos(l480, part, &p);
+        if (s->msg.f4 == 1)
+        {
+            int tw = Text_Measure(D_08A2D734, 15, -1);
+            p.x -= (float)tw;
+            p.x += 15.0f;
+        }
+        Color t = Layout_GetPartColor(l480, part);
+        Text_DrawFormatted(p.x, p.y, 1.0f, 1.0f, 15, 15, 4, 2, -1, 0x63, D_08A2D734, 16, t.v, 0, 0x200000, 0, 14, 0, 0);
+    }
+    Layout_ShowPartNamed(l60, nm, false);
+    if (D_08A28690 & 2)
+    {
+        int part = Layout_FindPart(l60, D_089B1800);
+        Color t = Layout_GetPartColor(l60, part);
+        int cv = t.v;
+        P2 p(0.0f, 0.0f);
+        Layout_GetPartPos(l60, part, &p);
+        p.y += 8.0f;
+        Text_DrawFormatted(p.x, p.y, 1.0f, 1.0f, 15, 15, 4, 2, -1, 0x63, D_08A2D734, 16, cv, 0, 0x200000, 0, 14, 0, 0);
+        Layout_ShowPartNamed(l60, nm, true);
+    }
+}

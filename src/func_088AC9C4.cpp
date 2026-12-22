@@ -1,0 +1,203 @@
+extern "C" {
+struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
+struct __attribute__((aligned(16))) V3 { float x, y, z; V3() { x = 0.0f; y = 0.0f; z = 0.0f; } };
+union Color { int word; unsigned char rgba[4]; };
+struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
+struct Item { int a, b; char name[0x48]; int f50, f54, f58, f5C, f60; };
+struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d, e; };
+struct S { char p[0x2A0]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x14]; Req req; char r[0xB2]; unsigned char fDD6, fDD7; };
+extern const char D_089BA3A0[1], D_089A7898[1]; extern const char *D_08A29030, *D_08A29034, *D_08A2903C, *D_08A29040, *D_08A29038, *D_08A29048, *D_08A2904C, *D_08A29044; extern V D_08B64F60; extern float D_08B654F0; extern const float D_089B85D8, D_089B85DC; extern int D_089BA4B8[1], D_089BB8A4; extern unsigned int D_089BB8D0;
+bool func_089A3C7C(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void func_088B7334(void *, const char *, V3 *); int Shop_CountOwnedItems(S *); int func_088BCB64(void); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); Item *func_088A6B24(S *, int); int func_088BCB9C(int, Item **, int *); int func_088BCED4(Item *, int, int); int func_088BD124(Item *); int func_088A6E4C(S *, Item *); int func_088050FC(int, int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int);
+}
+inline void Col(Surf *p, int c) { p->color = c; }
+inline void Pos(Surf *p, const V &v) { p->pos = v; }
+inline void Off(Surf *p) { p->f34 &= ~D_089BB8A4; }
+inline V DigitSize() { V r(D_089B85D8, D_089B85DC); return r; }
+inline V Add(const V &a, const V &b) { V r = func_089986A8(&a, &b); return r; }
+inline void Rgb2(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g; c.rgba[2] = b; }
+inline void Rgbu(Color &c, unsigned int v) { Rgb2(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF); }
+extern "C" void func_088AC9C4(S *s)
+{
+    if (!func_089A3C7C(s->seq, D_089BA3A0))
+        return;
+    if (!s->fDD6)
+        return;
+    V cur(0.0f, 0.0f);
+    Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29030), &cur);
+    V ic(0.0f, 0.0f);
+    Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29034), &ic);
+    Req *q = &s->req;
+    if (q->v0 == 0)
+    {
+        V step(-8.0f, 0.0f);
+        V num(0.0f, 0.0f);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A2903C), &num);
+        num.x -= D_08B654F0 * 7.0f + D_08B654F0;
+        num.x -= 2.0f;
+        num.y -= 2.0f;
+        Color cn = Layout_GetPartColorNamed(s->lay, D_08A2903C);
+        V fr(0.0f, 0.0f);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29040), &fr);
+        V3 z;
+        func_088B7334(s->lay, D_08A29040, &z);
+        fr.x -= z.x;
+        fr.y -= z.y;
+        int n = Shop_CountOwnedItems(s);
+        if (8 <= n)
+            n = 7;
+        if (n <= 0)
+        {
+            V e(0.0f, 0.0f);
+            Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29038), &e);
+            Color ec = Layout_GetPartColorNamed(s->lay, D_08A29038);
+            Layout_DrawText(s->lay, &e, &D_08B64F60, D_089A7898, ec.word, 16, 3);
+        }
+        else
+        {
+            Req *r = q;
+            for (int i = 0; i < n; i++)
+            {
+                Item *it = func_088A6B24(s, r->v4 + i);
+                if (it)
+                {
+                    V x_to;
+                    V size;
+                    V tp(0.0f, 0.0f);
+                    Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29038), &tp);
+                    Color c = Layout_GetPartColorNamed(s->lay, D_08A29038);
+                    Color c2 = cn;
+                    if (!func_088BCED4(it, r->v6, 0) || func_088A6E4C(s, it) == 1)
+                    {
+                        unsigned int k = D_089BB8D0;
+                        Rgbu(c, k);
+                        Rgbu(c2, k);
+                        Col(&s->a490[i], c2.word);
+                        Col(&s->a6C0[i], c.word);
+                        Col(&s->a8F0[i], c.word);
+                    }
+                    else
+                    {
+                        Col(&s->a6C0[i], c.word);
+                        Col(&s->a8F0[i], c.word);
+                        if (i == r->v5)
+                        {
+                            c2.rgba[0] = 13;
+                            c.rgba[0] = 13;
+                            c2.rgba[1] = 48;
+                            c.rgba[1] = 48;
+                            c2.rgba[2] = 72;
+                            c.rgba[2] = 72;
+                        }
+                        Col(&s->a490[i], c2.word);
+                    }
+                    Pos(&s->a490[i], cur);
+                    cur.y += 19.0f;
+                    Surface_SetResource(&s->a6C0[i], func_088050FC(it->a, it->b));
+                    Pos(&s->a6C0[i], ic);
+                    ic.y += 19.0f;
+                    Pos(&s->a8F0[i], fr);
+                    fr.y += 19.0f;
+                    x_to = Add(tp, step);
+                    Layout_DrawText(s->lay, &x_to, &D_08B64F60, it->name, c.word, 0, 3);
+                    step.y += 19.0f;
+                    V np;
+                    np.x = num.x;
+                    np.y = num.y;
+                    np.y += i * 19.0f;
+                    size = DigitSize();
+                    func_08894350(D_089BA4B8, &size, &np, it->f5C, 6, 1, c2.word, 1, 15, 0, 0);
+                    Off(&s->a490[i]);
+                    Off(&s->a6C0[i]);
+                    Off(&s->a8F0[i]);
+                }
+            }
+        }
+    }
+    else
+        if (q->v0 == 1)
+        {
+            int n = func_088BCB64();
+            if (n >= 8)
+                n = 7;
+            V step(-8.0f, 0.0f);
+            V num(0.0f, 0.0f);
+            Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29048), &num);
+            num.x -= D_08B654F0 * 7.0f + D_08B654F0;
+            num.x -= 2.0f;
+            num.y -= 2.0f;
+            Color cn = Layout_GetPartColorNamed(s->lay, D_08A29048);
+            V fr(0.0f, 0.0f);
+            Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A2904C), &fr);
+            V3 z;
+            func_088B7334(s->lay, D_08A2904C, &z);
+            fr.x -= z.x;
+            fr.y -= z.y;
+            if (n <= 0)
+            {
+                V e(0.0f, 0.0f);
+                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29044), &e);
+                Color ec = Layout_GetPartColorNamed(s->lay, D_08A29044);
+                Layout_DrawText(s->lay, &e, &D_08B64F60, D_089A7898, ec.word, 16, 3);
+            }
+            else
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    Item *it = 0;
+                    int qty = 0;
+                    if (func_088BCB9C(q->v4 + i, &it, &qty))
+                    {
+                        V x_to;
+                        V size;
+                        V tp(0.0f, 0.0f);
+                        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29044), &tp);
+                        Color c = Layout_GetPartColorNamed(s->lay, D_08A29044);
+                        Color c2 = cn;
+                        if (!func_088BD124(it))
+                        {
+                            unsigned int k = D_089BB8D0;
+                            Rgbu(c, k);
+                            Rgbu(c2, k);
+                            Col(&s->a490[i], c2.word);
+                            Col(&s->a6C0[i], c.word);
+                            Col(&s->a8F0[i], c.word);
+                        }
+                        else
+                        {
+                            Col(&s->a6C0[i], c.word);
+                            Col(&s->a8F0[i], c.word);
+                            if (i == q->v5)
+                            {
+                                c2.rgba[0] = 13;
+                                c.rgba[0] = 13;
+                                c2.rgba[1] = 48;
+                                c.rgba[1] = 48;
+                                c2.rgba[2] = 72;
+                                c.rgba[2] = 72;
+                            }
+                            Col(&s->a490[i], c2.word);
+                        }
+                        Pos(&s->a490[i], cur);
+                        cur.y += 19.0f;
+                        Surface_SetResource(&s->a6C0[i], func_088050FC(it->a, it->b));
+                        Pos(&s->a6C0[i], ic);
+                        ic.y += 19.0f;
+                        Pos(&s->a8F0[i], fr);
+                        fr.y += 19.0f;
+                        x_to = Add(tp, step);
+                        Layout_DrawText(s->lay, &x_to, &D_08B64F60, it->name, c.word, 0, 3);
+                        step.y += 19.0f;
+                        V np;
+                        np.x = num.x;
+                        np.y = num.y;
+                        np.y += i * 19.0f;
+                        size = DigitSize();
+                        func_08894350(D_089BA4B8, &size, &np, it->f60, 6, 1, c2.word, 1, 15, 0, 0);
+                        Off(&s->a490[i]);
+                        Off(&s->a6C0[i]);
+                        Off(&s->a8F0[i]);
+                    }
+                }
+            }
+        }
+}

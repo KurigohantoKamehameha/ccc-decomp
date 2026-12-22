@@ -460,6 +460,15 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   - splat splits some functions at jump-table targets, and can also join a real function to an 8-byte
     `b .; nop` before it (func_08877300 and func_08877308). A function pointer or jump table in rodata shows
     where the function really starts.
+  - A value stored to the stack before a call and reloaded after it, where ours uses a saved register: a small
+    holder object does it (func_08858778): `struct H { S *s; void *l; H(S *a) : s(a), l(a->layout) {} };`,
+    then `H saved(s); ... s = saved.s;`. `S *t = s; S **pt = &t;` also keeps `s` in a stack slot.
+  - Sources that only match with -O3: a vector's y/z/w in saved float registers across a loop, usually
+    `V u; V *pu = &u; SubTo(u, a, b); d = u;` with `d` declared outside the loop.
+  - Repeated work on one index with no sharing means each access goes through its own inline helper.
+  - A dead first assignment (`int k = 0;`, `Image *im = 0;`) gives a variable an earlier saved register.
+  - An unfilled delay slot before a join usually means a statement sits on the wrong side of an if/else.
+  - `bool` return types give `ori v0, zero, 1`; `int` reuses a constant that is already in a register.
 
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
