@@ -1,0 +1,51 @@
+#include "game/funcs.h"
+struct __attribute__((aligned(16))) Pos { float x, y; Pos() { x = 0.0f; y = 0.0f; } };
+union Color { unsigned int v; struct { unsigned char r, g, b, a; } c; };
+struct Cur { int f0, f4, f8, fC, f10, f14; };
+struct Obj { char p0[0x50]; char f50[0x124 - 0x50]; Cur cur; char p1[0x1A0 - 0x13C]; char f1A0[0x10]; int mode; char p2[1509 - 0x1B4]; unsigned char f5E5, f5E6; };
+struct Save { char p[8]; int f8; };
+extern "C" {
+extern Pos D_08B64F60; extern Save g_Save; extern const char D_089BD0A8[1]; extern const char *D_08A295B8[12]; extern int D_08A295E8[12];
+Color Layout_GetPartColorNamed(void *, const char *);
+void Layout_DrawText(void *, Pos *, Pos *, void *, unsigned int, int, int);
+void func_088CF800(Obj *, int, bool); int func_08820CC8(int); int func_0880B5BC(int); int func_0880B5C4(int);
+}
+extern "C" void func_088D4268(Obj *s)
+{
+    Cur *c = &s->cur;
+    for (unsigned i = 0; i < 12; i++) {
+        void *txt = Chunk_Find((int *)s->f1A0, i + 110);
+        if (txt) {
+            Pos pos;
+            Color col;
+            Layout_GetPartPos(s->f50, Layout_FindPart(s->f50, (int)D_08A295B8[i]), &pos);
+            pos.y += D_08B64F60.y * 0.5f;
+            col = Layout_GetPartColorNamed(s->f50, D_08A295B8[i]);
+            int sel = 0;
+            if (s->f5E5) sel = c->f8 * 6 + c->fC;
+            else if (s->f5E6) sel = c->f10 * 6 + c->f14;
+            bool off = false;
+            int r = func_08820CC8(g_Save.f8);
+            if (r) {
+                switch (s->mode) {
+                case 6: if (i + 1 == func_0880B5BC(r)) off = true; break;
+                case 10: case 8: if (i + 1 == func_0880B5C4(r)) off = true; break;
+                }
+            }
+            if (off) { col.c.r = 0x96; col.c.g = 0x96; col.c.b = 0x96; }
+            else if (i == sel) { col.c.r = 0xD; col.c.g = 0x30; col.c.b = 0x48; func_088CF800(s, D_08A295E8[i], false); }
+            if (i == sel) {
+                void *txt2 = Chunk_Find((int *)s->f1A0, i + 1110);
+                if (txt2) {
+                    Pos pos2;
+                    Color col2;
+                    Layout_GetPartPos(s->f50, Layout_FindPart(s->f50, (int)D_089BD0A8), &pos2);
+                    pos2.y += D_08B64F60.y * 0.5f;
+                    col2 = Layout_GetPartColorNamed(s->f50, D_089BD0A8);
+                    Layout_DrawText(s->f50, &pos2, &D_08B64F60, txt2, col2.v, 0x10, 3);
+                }
+            }
+            Layout_DrawText(s->f50, &pos, &D_08B64F60, txt, col.v, 0x10, 3);
+        }
+    }
+}

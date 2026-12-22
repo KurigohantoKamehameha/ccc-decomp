@@ -3620,6 +3620,7 @@ src/func_088D3740.c	088D3740	SNC 1.2.7503.0	-O2
 src/func_088D3AA0.c	088D3AA0	SNC 1.2.7503.0	-O2
 src/func_088D3CB4.c	088D3CB4	SNC 1.2.7503.0	-O2
 src/func_088D3F88.c	088D3F88	SNC 1.2.7503.0	-O2
+src/func_088D4268.cpp	088D4268	SNC 1.2.7503.0	-O2 CPP
 src/func_088D4568.cpp	088D4568	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D4594.cpp	088D4594	SNC 1.2.7503.0	-O2 CPP
 src/func_088D460C.cpp	088D460C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3682,6 +3683,7 @@ src/func_088D7E40.cpp	088D7E40	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D8118.c	088D8118	SNC 1.2.7503.0	-O2
 src/func_088D82AC.c	088D82AC	SNC 1.2.7503.0	-O2
 src/func_088D8380.c	088D8380	SNC 1.2.7503.0	-O2
+src/func_088D84B0.cpp	088D84B0	SNC 1.2.7503.0	-O2 CPP
 src/func_088D8AF8.cpp	088D8AF8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088D8B50.c	088D8B50	SNC 1.2.7503.0	-O2
 src/func_088D8C04.c	088D8C04	SNC 1.2.7503.0	-O2
@@ -5108,6 +5110,7 @@ src/func_0895ABE4.cpp	0895ABE4	SNC 1.2.7503.0	-O2 CPP
 src/func_0895AC84.cpp	0895AC84	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895ACC8.cpp	0895ACC8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895AD0C.c	0895AD0C	SNC 1.2.7503.0	-O2
+src/func_0895AE68.cpp	0895AE68	SNC 1.2.7503.0	-O2 CPP
 src/func_0895B15C.cpp	0895B15C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895B178.cpp	0895B178	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895B194.cpp	0895B194	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -5871,6 +5874,7 @@ src/func_089A5AD8.cpp	089A5AD8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089A5AE0.cpp	089A5AE0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089A5AE8.cpp	089A5AE8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089A5B0C.cpp	089A5B0C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_089A5B20.cpp	089A5B20	SNC 1.2.7503.0	-O2 CPP
 src/func_089A6794.cpp	089A6794	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089A67A0.cpp	089A67A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/gu/func_08996128.c	08996128	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
