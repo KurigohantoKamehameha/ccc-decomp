@@ -1,0 +1,56 @@
+extern "C" {
+struct __attribute__((aligned(16))) V { float x, y;  };
+union Color { int value; unsigned char rgba[4]; };
+struct Mob { int flags; void *f4; };
+struct Img { int f0, f4, f8, w, h; };
+struct Item { int a, b; char name[4]; };
+struct S { char p[0x48]; Mob *mob; char q[0x7C]; int fC8, fCC, fD0, fD4; char r[0x28]; char f100[4]; };
+extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089A7898[1];
+int Mob_FindPart(void *, const char *); Color Mob_GetPartColor(void *, int); void func_088E4D58(void *, int, V *); int func_088E4D08(void *, int); Img *TexBank_GetImage(int); Item *func_08804A78(int, int, int *); int func_088BE758(S *, int, int);
+void func_088BE3F8(S *, Mob *, int, int, float, float, const char *, int, int); void func_088942EC(V *, int, int, int, int, int, int);
+void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int); void func_0889CC08(void *);
+void func_088BF7C4(S *s)
+{
+    Color c, c2; int n; V t, p, q;
+    int part;
+    int first = s->fD0 - s->fD4;
+    if (s->fC8 != 0) {
+        part = Mob_FindPart((s->mob->f4), D_089BBAD4);
+        if (part == -1) return;
+        c = Mob_GetPartColor(s->mob->f4, part);
+        func_088E4D58(s->mob->f4, part, &t);
+        p.x = t.x + 8.0f;
+        p.y = t.y - 2.0f;
+        part = Mob_FindPart(s->mob->f4, D_089BBB04);
+        if (part == -1) return;
+        c2 = Mob_GetPartColor(s->mob->f4, part);
+        func_088E4D58(s->mob->f4, part, &t);
+        q.x = t.x;
+        q.y = t.y;
+        int layer = func_088E4D08(s->mob->f4, part);
+        Img *img1 = TexBank_GetImage(0x1340006);
+        Img *img2 = TexBank_GetImage(0x1340044);
+        part = Mob_FindPart(s->mob->f4, D_089BBB0C);
+        if (part != -1) {
+int normal = (c.rgba[3] << 24) | 0xF0F0F0; int sel = (c.rgba[3] << 24) | 0x48300D; int dis = (c.rgba[3] << 24) | 0x808080;
+            for (int i = 0; i < 6; i++) {
+                Item *e = func_08804A78(first + i, 1, &n);
+                if (e) {
+                    int col = normal; float dy = (float)(21 * i);
+                    if (i == s->fD4) col = sel;
+                    if (func_088BE758(s, e->a, e->b)) col = dis;
+                    func_088BE3F8(s, s->mob, 15, part, 0.0f, dy, e->name, col, 0);
+                    func_088942EC(&p, n, 1, 1, col, 1, 15);
+if (img1) { float sx = 1.0f, sy = 1.0f, r = 0.0f;float px = q.x + (float)img1->w; float py = q.y + (float)img1->h + dy;Gfx_DrawSprite(px, py, sx, sy, r, c2.value, 0, 0, 0x1340006, 1, layer); }
+if (img2) Gfx_DrawSprite(q.x - 240.0f + 136.0f + 240.0f + 123.0f + (float)img2->w, q.y - 136.0f + 38.0f + 136.0f + -35.0f + 2.0f + (float)img2->h + dy, 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1340044, 1, layer);
+                    p.y += 21.0f;
+                }
+            }
+        }
+    } else {
+        part = Mob_FindPart((s->mob->f4), D_089BBB0C);
+        if (part != -1) func_088BE3F8(s, s->mob, 15, part, 0.0f, 0.0f, D_089A7898, 0xFFF0F0F0, 16);
+    }
+    if (s->fC8) func_0889CC08(s->f100);
+}
+}
