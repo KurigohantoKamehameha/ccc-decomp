@@ -679,6 +679,25 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - When only the numbering of s-registers differs, a dead `= 0` on the locals in the order of the target's registers
   usually fixes it (func_0895511C, func_088E4048).
 - The C runtime start code reads weak symbols (`extern int x __attribute__((weak)); if (&x)`), built with GCC 3.3.3 `-O3`.
+- `move a0, v0` right after an allocation, with a0 tested and v0 stored, is `new T` through an inline `operator new`
+  (func_08916CBC). A pointer kept in v0, tested there and moved in the delay slot of the next call, is an `int p` that is
+  reused for the result of that call (func_0890B6E8).
+- Clamps: `lui 1.0` before the compare means the limits are locals passed by address or reference,
+  `lo = 0.0f; hi = 1.0f; m = x; k = Clamp(&m, &lo, &hi);`. In C the locals keep their stack slot after an earlier struct,
+  in C++ template references move that struct up by 16 bytes (func_08919BB0, func_088F4668, Sound_PlaySe).
+- Text_Draw and Gfx_DrawPoly take their float arguments first; with that prototype the loads and the colour come out in
+  the right order (func_0893F510, func_088CBF64).
+- Conversions `mtc1; cvt.s.w` before unrelated work are float locals: `float fx = x, fy = y;` (func_088CBF64).
+- Pool search functions compute `next = (i + 1) % max` and the element pointer before they store the id through an inline
+  setter with a `short` parameter (func_0894D4FC, func_08943750, func_089554A8).
+- `and rX, sN, 0xFF` before a byte store is an inline setter with an `unsigned char` parameter; the same setter for floats
+  keeps two separate stores instead of one shared store (func_0895F960).
+- A second load of a local whose address was passed to a call is a union or a cast on the second read (func_08956770).
+- List walks in the `bnel`/`beql` form: `n = &list->head; for (n = n->next; n != &list->head; n = n->next)` with `n = 0`
+  and `o = 0` at the top of the function (func_088DC8BC).
+- Argument registers that are skipped belong to 64-bit parameters (func_0890B3C0).
+- Constants shared between an argument and a return value stay separate when the parameter is `unsigned char`
+  (func_088E0E7C). Renaming a local can flip the operand order of a commutative operation (func_088EF0C0).
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
