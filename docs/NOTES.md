@@ -1083,3 +1083,24 @@ allocation or scheduling; permuter jobs. ScriptOp_1E, FieldObj, 19 are being dra
   Proc 98.9% (96, 104, 106), Sound 96.9% (case 0), Event 88% (s1/s2 swap only), ScriptOp_14 77.6%.
   Not started: ScriptOp_FieldObj, ScriptOp_19.
 
+
+## Shop, gallery, battle and surface pass below 0x088C0000 (2026-12-22)
+Matched: func_0884E00C and func_088A46D8 (`-O3 CPP`), func_088A8080, func_088A81CC, func_088A832C and
+func_088B9680 (`-O2 CPP`). New shared header game/shop_request.h (used by func_088A8080 and func_088A81CC).
+- func_088A8080 / func_088A81CC (item and equipment purchase or sale total): initialising total, balance and
+  message to zero before the branches fixed the last 15 register and scheduling differences.
+- func_088A832C (money display): reading the money into a local after the colour lookup fixed 16 differences.
+- func_088A46D8 (gallery group list): only the change from -O2 to -O3 was needed, 57 differences to 0.
+- func_0884E00C (battle mask from six rolls): -O3 fixed the last 13. Slot 0 uses a roll but never sets a bit.
+- func_088B9680 (tinted Surface rectangle): inline bool flag checks; the vertices start at sp+8, modelled as
+  eight bytes of leading padding whose purpose is unknown.
+Near misses (drafts outside the repo, instructions off):
+- IfModel_LoadAssets 2: mode pointer in a1 instead of a2 at +0x148/+0x14C. One stack struct with path,
+  position and model keeps the model reloads without volatile. Setters, C++, XC and O3 did not help.
+- func_0884F8E4 2: move and spill reversed at +0x3C/+0x44, also with O3.
+- func_08843B68 2: green mask and blend factor transfer reversed at +0x48/+0x4C, a scheduler priority tie.
+- func_088443F0 7: position copy before Vfpu_Vec3Sub. Reversed chained zero initialisation fixes the first stores.
+- func_0889ED80 19: table iteration registers, one instruction long.
+- func_0886CC24 19: the mask is read and written inside the four-slot loop; caching it merges two loads.
+- func_0882A994 24: SNC turns the indexed endpoint into a second walking pointer, two extra instructions.
+- func_08841760 28, func_088B12F4 35, func_0886CF18 49, func_0888F088 51, func_088331D0 68.
