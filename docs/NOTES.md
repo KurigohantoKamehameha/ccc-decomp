@@ -1182,3 +1182,13 @@ assembly inside C.
   longest, so an empty asm statement that reads the base address again in two places keeps $9 out of its reach, and the
   constant 4 is loaded into $2 by an asm statement. This reproduces the bytes and is probably not what the original
   source had; it was most likely a `switch` on `src & 15`.
+
+Batch of eight functions of 968 to 1264 bytes above 0x088C0000: Pad_Update, Backlog_Draw, func_088EC3C8, func_088FA5F8,
+func_0893BE80 and func_089A5238 matched with `-O2 CPP`. Two are near misses with the right shape:
+- func_0893FFE8 (60, 11 of them not only registers, one instruction short): copying the matrix argument to a local inside
+  the first `if` fixes s1/s2 but moves the position reads; `count < 2` is computed in both branches before the segment
+  copy in the original; a0/a1 are swapped in the loop that finds the last active segment. The parameter order
+  `(Trail *, float *, float, float)` gives the same code as with the matrix last.
+- func_08953610 (106, 9 of them not only registers, same length): the chunk pointer is s0 and the header s1 in the
+  original, and the chunk type, data pointer and object share s3. Ours has them the other way round, with an extra copy
+  of the chunk pointer after it advances in case 2.

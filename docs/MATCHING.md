@@ -647,6 +647,21 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   callee does not show the position; only the scheduling in the caller does. Try each position in the prototype.
 - `beql i, first` where ours has `beql first, i`: make one of the two compared variables `unsigned`.
 - `if (f(...) == true)` with a hoisted `1` in a saved register means the callee was declared `int`; declare it `bool`.
+- Large body followed by a shared `return 0` block: wrap the body in `if (a && b) { ... return 1; } return 0;` instead of
+  returning early (seen in the unmatched func_08953610).
+- The same sum computed again for each vertex (`add.s` repeated): read the stored field back,
+  `vt[1].x = vt[0].x + 32.0f; vt[3].x = vt[2].x + 32.0f;` (func_0893BE80).
+- A colour or alpha expression written inside the inner loop is hoisted to the loop's preheader, where the original has
+  it. The same expression in a local before the loop lands earlier (func_088FA5F8).
+- A state test in a free inline function (`IsDown(Pad *p, int i)`) folds the field offset; the same test as a member
+  function makes its own base pointer (Pad_Update).
+- `int add = x | y; b |= add;` swaps the operands of the final `or`; `V *out = &r;` before the call sets a0 before a1
+  (Pad_Update).
+- Constants loaded before a null test (`int layer = 4; int pri = 1; if (o->log)`) are declared before that test, and
+  `int state = o->state;` before the next field read keeps the load order (Backlog_Draw).
+- A local that has to be computed between a compare and its branch: store the compare in a `bool`, set the local, then
+  test the `bool` (func_089A5238). An unused 16-byte hole at the bottom of the frame is an unused local kept by a pointer
+  (`u64 pad[2]; u64 *pp = pad;`, or two aligned vectors in Pad_Update).
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
