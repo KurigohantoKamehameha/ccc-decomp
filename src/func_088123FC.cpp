@@ -1,0 +1,96 @@
+struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
+extern "C" {
+void Vfpu_Vec3Sub(V *, const V *, const V *);
+void Vfpu_Vec3Add(V *, const V *, const V *);
+void Vfpu_Vec3Scale(V *, const V *, float);
+}
+inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
+inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
+inline V operator*(const V &a, float k) { V o; V r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); return o; }
+struct A;
+struct O { char p00[0xA0]; V pos, rot; char pC0[0x120]; V f1E0; char p1F0[0x10]; V f200; char p210[0x10]; int mode; char p224[4]; int target; char p22C[0x11]; unsigned char found; char p23E[0x3A]; int kind; };
+struct Sv { char p[8]; int f8; };
+struct Ev { char p[0x28]; int f28; short Id() const { return f28 & 0xFFFF; } };
+struct Eo { char p[0xC]; A *actor; };
+extern "C" {
+extern Sv g_Save;
+float func_0890FB48(float, float);
+int func_089681BC(void);
+Ev *func_0895BAC8(void);
+Eo *func_088DB2E4(short);
+A *Actor_FindById(int);
+void func_0882025C(A *, V *);
+void func_0881182C(V *, const V *, const V *);
+void func_088113E8(O *);
+}
+inline void Near2(float &v, const float &t) { if (!(__builtin_allegrex_abs_s(v - t) < 0.1f)) v = t; }
+inline void NearA(float &v, const float &t) { if (!(func_0890FB48(v, t) < 2.0f)) v = t; }
+extern "C" void func_088123FC(O *o, const V *pos, const V *rot)
+{
+    Near2(o->pos.x, pos->x);
+    Near2(o->pos.y, pos->y);
+    Near2(o->pos.z, pos->z);
+    V deg;
+    V *pd = &deg;
+    deg.x = rot->x * 57.29578f;
+    deg.y = rot->y * 57.29578f;
+    deg.z = rot->z * 57.29578f;
+    NearA(o->rot.x, deg.x);
+    NearA(o->rot.y, deg.y);
+    NearA(o->rot.z, deg.z);
+    o->found = 0;
+    switch (o->mode) {
+    case 0:
+        if (o->kind == 0 || o->kind == 1 || o->kind == 13) {
+            if (!func_089681BC())
+                break;
+            Ev *e = func_0895BAC8();
+            if (!e)
+                break;
+            Eo *q = func_088DB2E4(e->Id());
+            if (!q)
+                break;
+            if (!q->actor)
+                break;
+            V u, t;
+            V *dst = &o->f1E0;
+            func_0882025C(q->actor, &t);
+            func_0881182C(&u, dst, &t);
+            *dst = u;
+            o->found = 1;
+        } else {
+            A *a = Actor_FindById(g_Save.f8);
+            if (a) {
+                V u, t;
+                V *dst = &o->f1E0;
+                func_0882025C(a, &t);
+                func_0881182C(&u, dst, &t);
+                *dst = u;
+            }
+            o->found = 1;
+        }
+        break;
+    case 1:
+        {
+            V u;
+            V *dst = &o->f1E0;
+            func_0881182C(&u, dst, &o->f200);
+            *dst = u;
+            o->found = 1;
+            break;
+        }
+    case 2:
+        A *a = Actor_FindById(o->target);
+        if (a) {
+            V u, t;
+            V *dst = &o->f1E0;
+            func_0882025C(a, &t);
+            func_0881182C(&u, dst, &t);
+            *dst = u;
+            o->found = 1;
+        }
+        break;
+    }
+    func_088113E8(o);
+}
