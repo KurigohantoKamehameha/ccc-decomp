@@ -6195,6 +6195,23 @@ src/vfpu/Vfpu_Vec3Add.c	089987BC	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi
 src/vfpu/Vfpu_Vec3Normalize.c	089989B8	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/vfpu/Vfpu_Vec3Scale.c	08998924	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/vfpu/Vfpu_Vec3Sub.c	089987F0	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
+src/vfpu/func_08820388.cpp	08820388	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_08820760.cpp	08820760	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_088FBBAC.cpp	088FBBAC	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_088FBC30.cpp	088FBC30	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_088FBCA8.cpp	088FBCA8	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_088FBF20.cpp	088FBF20	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_088FC394.cpp	088FC394	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_088FC8B4.cpp	088FC8B4	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_088FCBF0.cpp	088FCBF0	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_088FCC88.cpp	088FCC88	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_088FD100.cpp	088FD100	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_088FE068.cpp	088FE068	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_088FE3E0.cpp	088FE3E0	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_088FEA54.cpp	088FEA54	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_089020EC.cpp	089020EC	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_08906B5C.cpp	08906B5C	SNC 1.2.7503.0	-O2 CPP
+src/vfpu/func_089076B0.cpp	089076B0	SNC 1.2.7503.0	-O2 CPP
 src/vfpu/func_089986A8.c	089986A8	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
 src/vfpu/func_089986D0.c	089986D0	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
 src/vfpu/func_089986F8.c	089986F8	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
