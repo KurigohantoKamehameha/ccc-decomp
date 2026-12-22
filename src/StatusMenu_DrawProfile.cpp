@@ -1,0 +1,234 @@
+extern "C" {
+struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
+union Color { int word; unsigned char rgba[4]; };
+struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
+struct Item { int a, b; char name[0x48]; };
+struct Name { char a[0xC], b[0xC], c[0xC]; };
+struct Para { char p[8]; short f8; char q[8]; short f12, f14; int f18, f1C; };
+struct Save { char p[0x88]; Name f88; char q[0xC18]; Para fCC4; };
+struct S { char p[0x50]; char lay[0x150]; Surf s1A0, s1F0, s240, s290; char q[0xBA0]; Surf sE80, sED0; char r[0x90]; int fFB0, fFB4; };
+extern Save g_Save; extern int D_08A2E260, D_08A2E268; extern float D_08A2E264, D_089BB8B0, D_08B64FA0; extern V D_08A2E270, D_08B64F60; extern const float D_089B85D8, D_089B85DC; extern int D_089BB8A4, D_089BB1A8[1], D_089BAD08[1], D_089BB1D0[1];
+extern const char *D_08A29188, *D_08A2918C, *D_08A29190, *D_08A29194, *D_08A29198, *D_08A2919C, *D_08A291A0, *D_08A291A4, *D_08A291A8, *D_08A291AC, *D_08A291B0, *D_08A291B4, *D_08A291B8, *D_08A291BC, *D_08A293D8;
+int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, int); int Text_MeasureExpanded(const char *, int);
+Item *func_088BC3FC(void); Item *func_088BC424(void); int func_088946E0(int); void func_088942EC(V *, int, int, int, int, int, int); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int);
+int func_088256C0(int, int); int func_08825954(int, int); int ChaData_Text0(int); const char *ChaData_Text2(int); const char *ChaData_Text3(int); int SkillData_Get04(int); int SkillData_Get08(int); int func_08825BF4(int); int Flag_Get(int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *);
+}
+inline V DigitSize() { V r(D_089B85D8, D_089B85DC); return r; }
+inline V Add(const V &a, const V &b) { return func_089986A8(&a, &b); }
+inline V &operator+=(V &a, const V &b) { a = Add(a, b); return a; }
+inline int Shade(Color &c) { return c.rgba[1] << 8 | c.rgba[0] | c.rgba[2] << 16 | (c.rgba[3] < 0x96 ? c.rgba[3] << 24 : 0x96000000); }
+inline int Alpha(int k) { return (k >> 24) & 0xFF; }
+inline void SetFade(Surf &s, int k) { int a = Alpha(k); s.color = a << 24 | ((s.color >> 16) & 0xFF) << 16 | ((s.color >> 8) & 0xFF) << 8 | (s.color & 0xFF); }
+extern "C" void StatusMenu_DrawProfile(S *s)
+{
+    if (!D_08A2E260) {
+        D_08A2E260 = 1;
+        D_08A2E264 = D_089BB8B0 - 6.0f;
+    }
+    Name *nm = &g_Save.f88;
+    Para *t = &g_Save.fCC4;
+    {
+        V p(0.0f, 0.0f);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29190), &p);
+        p.x -= 8.0f;
+        Color c = Layout_GetPartColorNamed(s->lay, D_08A29190);
+        Layout_DrawText(s->lay, &p, &D_08B64F60, nm->a, c.word, 16, 3);
+        p.x += D_089BB8B0 * (Text_MeasureExpanded(nm->a, -1) + 1);
+        Layout_DrawText(s->lay, &p, &D_08B64F60, nm->b, c.word, 16, 3);
+    }
+    {
+        const char *q = nm->c;
+        V p(0.0f, 0.0f);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29194), &p);
+        int n = Text_MeasureExpanded(q, -1);
+        p.x -= n * D_08B64F60.x;
+        Color c = Layout_GetPartColorNamed(s->lay, D_08A29194);
+        Layout_DrawText(s->lay, &p, &D_08B64F60, q, c.word, 16, 3);
+    }
+    {
+        V p(0.0f, 0.0f);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29198), &p);
+        Color c = Layout_GetPartColorNamed(s->lay, D_08A29198);
+        s->s1A0.pos = p;
+        SetFade(s->s1A0, c.word);
+        s->s240.pos = p;
+        SetFade(s->s240, c.word);
+    }
+    Item *it = func_088BC3FC();
+    if (it) {
+        Layout_DrawTextNamed(s->lay, D_08A2919C, &D_08B64F60, it->name, &V(-8.0f, 0.0f), 16, 3, -1, 0);
+        s->s240.f34 &= ~D_089BB8A4;
+    } else {
+        Layout_DrawTextNamed(s->lay, D_08A2919C, &D_08B64F60, D_08A293D8, &V(-8.0f, 0.0f), 16, 3, -1, 0);
+        s->s240.f34 |= D_089BB8A4;
+    }
+    {
+        V p(0.0f, 0.0f);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A291A0), &p);
+        Color c = Layout_GetPartColorNamed(s->lay, D_08A291A0);
+        s->s1F0.pos = p;
+        SetFade(s->s1F0, c.word);
+        s->s290.pos = p;
+        SetFade(s->s290, c.word);
+    }
+    {
+        Item *it = func_088BC424();
+        if (it) {
+            Layout_DrawTextNamed(s->lay, D_08A291A4, &D_08B64F60, it->name, &V(-8.0f, 0.0f), 16, 3, -1, 0);
+            s->s290.f34 &= ~D_089BB8A4;
+        } else {
+            Layout_DrawTextNamed(s->lay, D_08A291A4, &D_08B64F60, D_08A293D8, &V(-8.0f, 0.0f), 16, 3, -1, 0);
+            s->s290.f34 |= D_089BB8A4;
+        }
+    }
+    {
+        V z;
+        V p1(0.0f, 0.0f);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A291A8), &p1);
+        Color c1 = Layout_GetPartColorNamed(s->lay, D_08A291A8);
+        int n1 = t->f8;
+        p1.x -= (func_088946E0(n1) - 1) * D_089B85D8;
+        p1.x += 8.0f;
+        p1.y -= 2.0f;
+        func_088942EC(&p1, n1, 2, 0, c1.word, 1, 15);
+        V p2(0.0f, 0.0f);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A291AC), &p2);
+        Color c2 = Layout_GetPartColorNamed(s->lay, D_08A291AC);
+        int n2 = t->f18;
+        p2.x -= (func_088946E0(n2) - 1) * D_089B85D8;
+        p2.x += 8.0f;
+        p2.y -= 2.0f;
+        z = DigitSize();
+        func_08894350(D_089BB1A8, &z, &p2, n2, 6, 0, c2.word, 1, 15, 0, 0);
+        V p3(0.0f, 0.0f);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A291B0), &p3);
+        Color c3 = Layout_GetPartColorNamed(s->lay, D_08A291B0);
+        int n3 = t->f1C;
+        p3.x -= (func_088946E0(n3) - 1) * D_089B85D8;
+        p3.x += 8.0f;
+        p3.y -= 2.0f;
+        z = DigitSize();
+        func_08894350(D_089BB1A8, &z, &p3, n3, 4, 0, c3.word, 1, 15, 0, 0);
+    }
+    {
+        if (!D_08A2E268) {
+            D_08A2E268 = 1;
+            D_08A2E270.x = 12.0f;
+            D_08A2E270.y = 12.0f;
+        }
+        int m = t->f12;
+        int n = t->f14;
+        V z;
+        V p(0.0f, 0.0f);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A291B4), &p);
+        p.x -= D_08A2E270.x * 2.0f;
+        p.x -= 4.0f;
+        p.y += 2.0f;
+        Color c = Layout_GetPartColorNamed(s->lay, D_08A291B4);
+        z.x = 12.0f;
+        z.y = 12.0f;
+        func_08894350(D_089BAD08, &z, &p, n, 3, 0, c.word, 1, 15, 1, Shade(c));
+        {
+            V z;
+            V p(0.0f, 0.0f);
+            Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A291B8), &p);
+            p.x -= D_08A2E270.x * 2.0f;
+            p.x += 8.0f;
+            p.y += 2.0f;
+            Color c = Layout_GetPartColorNamed(s->lay, D_08A291B8);
+            z.x = 12.0f;
+            z.y = 12.0f;
+            func_08894350(D_089BAD08, &z, &p, m, 3, 1, c.word, 1, 15, 1, Shade(c));
+        }
+    }
+    int col;
+    int best = -1;
+    int cnt = func_088256C0(0, 1);
+    for (int i = 0; i < cnt; i++) {
+        int id = func_08825954(i, 0);
+        if (ChaData_Text0(id) && SkillData_Get04(id) == 3) {
+            best = id;
+            break;
+        }
+    }
+    V a(0.0f, 0.0f);
+    Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29188), &a);
+    V p1(a.x + 17.0f + D_08B64FA0 - 4.0f, a.y + 3.0f + D_08A2E264 - 8.0f);
+    V p2(a.x + 35.0f + D_08B64FA0, a.y + 4.0f + D_08A2E264);
+    V p3(a.x + 35.0f + D_08B64FA0, a.y + 24.0f + D_08A2E264);
+    int n = s->fFB0 + s->fFB4 * 2;
+    if (n >= 10)
+        n = 9;
+    V b(0.0f, 0.0f);
+    Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A2918C), &b);
+    Color c = Layout_GetPartColorNamed(s->lay, D_08A2918C);
+    Color w;
+    w.word = -1;
+    w.rgba[3] = c.rgba[3];
+    int sel = -1;
+    bool five = s->fFB4 == 5;
+    if (five) {
+        const char *t1 = ChaData_Text2(best);
+        Layout_DrawText(s->lay, &p2, &D_08B64F60, t1, w.word, 16, 3);
+        const char *t2 = ChaData_Text3(best);
+        Layout_DrawText(s->lay, &p3, &D_08B64F60, t2, w.word, 16, 3);
+        if (t1 || t2) {
+            int res = func_08825BF4(best);
+            Surface_SetResource(&s->sE80, res);
+            s->sE80.pos = p1;
+            s->sE80.f34 &= ~D_089BB8A4;
+        }
+        sel = best;
+    } else {
+        int k = func_088256C0(0, 1);
+        if (Flag_Get(0x1F) || Flag_Get(0x20) || Flag_Get(0x21) || Flag_Get(0x22))
+            k--;
+        if (n < k) {
+            int id = func_08825954(n, 0);
+            const char *t1 = ChaData_Text2(id);
+            Layout_DrawText(s->lay, &p2, &D_08B64F60, t1, w.word, 16, 3);
+            const char *t2 = ChaData_Text3(id);
+            Layout_DrawText(s->lay, &p3, &D_08B64F60, t2, w.word, 16, 3);
+            if (t1 || t2) {
+                int res = func_08825BF4(id);
+                Surface_SetResource(&s->sE80, res);
+                s->sE80.pos = p1;
+                s->sE80.f34 &= ~D_089BB8A4;
+            }
+            sel = id;
+        }
+    }
+    {
+        V o;
+        V p(0.0f, 0.0f);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A291BC), &p);
+        o.x = 354.0f;
+        o.y = 11.0f;
+        p += o;
+        s->sED0.pos = p;
+        s->sED0.color = col = s->sE80.color;
+    }
+    if (sel >= 0) {
+        s->sED0.f34 &= ~D_089BB8A4;
+        int v = SkillData_Get08(sel);
+        V z;
+        V p(0.0f, 0.0f);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A291BC), &p);
+        z.x = 411.0f;
+        z.y = 7.0f;
+        p += z;
+        p.x += D_089B85D8;
+        p.y -= 2.0f;
+        Color c;
+        c.word = col;
+        c.rgba[0] = 0xD8;
+        c.rgba[1] = 0xF6;
+        c.rgba[2] = 0x7E;
+        z.x = 13.0f;
+        z.y = D_089B85DC;
+        int cc = c.word;
+        func_08894350(D_089BB1D0, &z, &p, v, 1, 1, cc, 1, 15, 0, 0);
+    } else {
+        s->sED0.f34 |= D_089BB8A4;
+    }
+}

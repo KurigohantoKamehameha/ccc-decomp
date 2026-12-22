@@ -1,0 +1,138 @@
+extern "C" { extern unsigned int D_089BB8A4; void Surface_SetResource(void *, int); }
+struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
+union Color { struct { unsigned char r, g, b, a; }; int v; };
+struct Surface { P2 pos; char p[0x10]; Color col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
+    void SetRes(int r) { Surface_SetResource(this, r); }
+    void SetAlpha(const Color &c) { int v = col.v; col.v = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
+    void SetCol(int c) { col.v = c; }
+    void Show() { f34 &= ~D_089BB8A4; }
+    void Hide() { f34 |= D_089BB8A4; } };
+struct Row { Surface a, b, c, d; };
+struct Data { int a, b, c, d, e, f; bool g; };
+struct Size { float x, y; };
+struct Item { int f0, f4; char name[1]; };
+struct S { char p[0x50]; char l50[0x60]; Row rows[6]; char x[0x270]; Data d; int fABC, fAC0; };
+extern "C" {
+int func_08887B60(S *);
+int func_08887B7C(S *);
+extern const char *D_08A28B2C, *D_08A28B30, *D_08A28B34, *D_08A28B38, *D_08A28B3C;
+int Layout_FindPart(void *, const char *);
+void Layout_GetPartPos(void *, int, P2 *);
+Color Layout_GetPartColorNamed(void *, const char *);
+extern const float D_089B85D8, D_089B85DC;
+extern const Size D_08B64F60;
+void Layout_DrawText(void *, const P2 *, const Size *, const char *, unsigned int, int, int);
+extern const char D_089A7898[1], D_089B7418[1];
+Item *func_08887B98(S *, int, int *);
+Item *func_08887BB8(S *, int, int *);
+int func_088050FC(int, int);
+void func_08894350(const char *, const P2 *, const P2 *, int, int, int, unsigned int, int, int, int, int);
+int func_088BC524(Item *);
+}
+inline int Count(S *s) { return s->fABC == 0 ? func_08887B60(s) : func_08887B7C(s); }
+inline P2 Scale() { P2 r(D_089B85D8, D_089B85DC); return r; }
+extern "C" void func_08888450(S *s)
+{
+    Data *d = &s->d;
+    int n = Count(s);
+    if (n > 6)
+        n = 6;
+    for (int i = 0; i < 6; i++)
+        s->rows[i].c.Hide();
+    P2 p0(0.0f, 0.0f);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B2C), &p0);
+    p0.x -= 8.0f;
+    Color c0 = Layout_GetPartColorNamed(s->l50, D_08A28B2C);
+    P2 p1(0.0f, 0.0f);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B30), &p1);
+    Color c1 = Layout_GetPartColorNamed(s->l50, D_08A28B30);
+    P2 p2(0.0f, 0.0f);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B34), &p2);
+    Color c2 = Layout_GetPartColorNamed(s->l50, D_08A28B34);
+    P2 p3(0.0f, 0.0f);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B38), &p3);
+    p3.x += D_089B85D8;
+    p3.y -= 2.0f;
+    Color c3 = Layout_GetPartColorNamed(s->l50, D_08A28B38);
+    P2 p4(0.0f, 0.0f);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B3C), &p4);
+    p4.x -= 2.0f;
+    Color c4 = Layout_GetPartColorNamed(s->l50, D_08A28B3C);
+    for (int i = 0; i < 6; i++) {
+        s->rows[i].a.Hide();
+        s->rows[i].b.Hide();
+        s->rows[i].c.Hide();
+        s->rows[i].d.Hide();
+    }
+    if (n == 0)
+        Layout_DrawText(s->l50, &p0, &D_08B64F60, D_089A7898, c0.v, 16, 3);
+    else if (s->fABC == 0) {
+        for (int i = 0; i < n; i++) {
+            int e = 0;
+            Item *h = func_08887B98(s, d->a + i, &e);
+            if (!h)
+                continue;
+            int k0 = c0.v, k1 = c2.v, k2 = c3.v;
+            if (i == d->b) {
+                k0 = (c0.a << 24) | 0x4C4C06;
+                k1 = (c2.a << 24) | 0x4C4C06;
+                k2 = (c3.a << 24) | 0x4C4C06;
+            }
+            Layout_DrawText(s->l50, &p0, &D_08B64F60, h->name, k0, 0, 3);
+            p0.y += 21.0f;
+            s->rows[i].a.pos = p1;
+            s->rows[i].a.SetAlpha(c1);
+            s->rows[i].a.Show();
+            p1.y += 21.0f;
+            s->rows[i].d.pos = p2;
+            s->rows[i].d.SetCol(k1);
+            s->rows[i].d.Show();
+            p2.y += 21.0f;
+            s->rows[i].b.SetRes(func_088050FC(h->f0, h->f4));
+            s->rows[i].b.pos = p4;
+            s->rows[i].b.SetAlpha(c4);
+            s->rows[i].b.Show();
+            p4.y += 21.0f;
+            P2 sc = Scale();
+            func_08894350(D_089B7418, &sc, &p3, e, 1, 1, k2, 1, 15, 0, 0);
+            p3.y += 21.0f;
+        }
+    } else if (s->fABC == 1) {
+        for (int i = 0; i < n; i++) {
+            int e = 0;
+            Item *h = func_08887BB8(s, d->c + i, &e);
+            if (!h)
+                continue;
+            int k0 = c0.v, k1 = c2.v, k2 = c3.v;
+            if (i == d->d) {
+                k0 = (c0.a << 24) | 0x4C4C06;
+                k1 = (c2.a << 24) | 0x4C4C06;
+                k2 = (c3.a << 24) | 0x4C4C06;
+            }
+            Layout_DrawText(s->l50, &p0, &D_08B64F60, h->name, k0, 0, 3);
+            p0.y += 21.0f;
+            s->rows[i].a.pos = p1;
+            s->rows[i].a.SetAlpha(c1);
+            s->rows[i].a.Show();
+            p1.y += 21.0f;
+            s->rows[i].d.pos = p2;
+            s->rows[i].d.SetCol(k1);
+            s->rows[i].d.Show();
+            p2.y += 21.0f;
+            s->rows[i].b.SetRes(0x1340005);
+            s->rows[i].b.pos = p4;
+            s->rows[i].b.SetAlpha(c4);
+            s->rows[i].b.Show();
+            if (func_088BC524(h)) {
+                s->rows[i].c.Show();
+                s->rows[i].c.pos = p4;
+                s->rows[i].c.SetAlpha(c4);
+                s->rows[i].c.Show();
+            }
+            p4.y += 21.0f;
+            P2 sc = Scale();
+            func_08894350(D_089B7418, &sc, &p3, e, 1, 1, k2, 1, 15, 0, 0);
+            p3.y += 21.0f;
+        }
+    }
+}

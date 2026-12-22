@@ -1,0 +1,212 @@
+struct V { float x, y, z; } __attribute__((aligned(16)));
+struct Actor { char p[0xEC]; int fEC; char q[0x930]; V pos; };
+struct Shape { char p[0x28]; int f28, f2C; short Id() const { return f28 & 0xFFFF; } };
+struct Obj { int f0; Shape *shape; Actor *f8; Actor *fC; };
+struct Node { Obj *obj; Node *next; };
+struct Tab { char p[0x44]; int *f44; };
+struct Tab2 { char p[0x1C0]; Tab t; };
+struct Scr { char p[0x44]; int *f44; char q[0x34]; Tab2 *f7C; };
+struct Me { char p[0xC]; int kind; char p10[0xC]; int f1C; char q[0x20]; int f40; char r[0x1CC]; V f210; char p220[0x1C8]; int f3E8; };
+struct State { int f0, f4; };
+struct Pad { char p[0x54]; int f54; int Idle() const { return (unsigned char)(f54 == 0); } };
+extern "C" {
+extern Node D_08B64DF8; extern State g_GameState; extern Pad g_Pad;
+void Vfpu_Vec3Sub(V *, const V *, const V *); float Vfpu_Sqrtf(float);
+Scr *func_0896852C(void);
+int func_08961778(void);
+int func_08805724(void);
+int func_089681BC(void);
+void func_08807764(Me *);
+int func_088F420C(const V *, const V *, float, float);
+int Shape_ContainsPoint(const V *, Shape *, const V *);
+Shape *func_0895BB60(void);
+void func_0895BB44(Shape *);
+void func_0893A8D4(Scr *, int, int);
+void Script_UpdateSub(Scr *, int);
+int *func_0895BCA0(void); void func_0895BAAC(Shape *, int); void func_0895BB14(int);
+Shape *func_0895BAD4(V *); Obj *func_088DB374(Shape *); int func_0895BAFC(void); void Script_RunAt(Scr *, int); void func_0895BA90(void);
+int func_0895BB20(void); void *Field_Get(void); void func_08967D0C(void *); void func_0895BB2C(int); int func_0895BB78(void); void func_0895BB6C(int);
+}
+inline int Inside(Obj *o, Shape *s, const V *p) { const V *b = o->fC ? &o->fC->pos : (V *)o->shape; return Shape_ContainsPoint(b, s, p); }
+inline void Leave() { void *f = Field_Get(); if (f) func_08967D0C(f); }
+inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline V operator-(const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); V o; Copy(o, r); return o; }
+inline void Sub(V &d, const V &a, const V &b) { V t, r; Vfpu_Vec3Sub(&r, &a, &b); Copy(t, r); d = t; }
+inline float Len(const V &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+extern "C" void func_0882B3FC(Me *s, int force)
+{
+    Scr *scr = func_0896852C();
+    int ok = func_08961778();
+    Shape *best = 0;
+    float zqbd = 999999.9f;
+    if (s->f40 & 2)
+        return;
+    if (!(s->f1C & 0x800000))
+    {
+    }
+    else
+        if (!(s->f1C & 0x4000))
+            return;
+    if (!ok)
+        return;
+    if (!scr)
+        return;
+    if (func_08805724() == 1 && !force)
+        return;
+    if (g_GameState.f4 & 2)
+        return;
+    if (!func_089681BC())
+        return;
+    func_08807764(s);
+    V tmp, p;
+    p.x = s->f210.x;
+    p.y = s->f210.y;
+    p.z = s->f210.z;
+    if (s->f3E8 != -1 && !force)
+    {
+        int *r = func_0895BCA0();
+        func_0893A8D4(scr, 1, r[s->f3E8]);
+        Script_UpdateSub(scr, 1);
+        s->f3E8 = -1;
+        if (func_08805724())
+        {
+            func_0895BAAC(0, -1);
+            func_0895BB14(-1);
+            return;
+        }
+    }
+    if (s->kind == 0 && !force)
+    {
+        Shape *ar = func_0895BAD4(&tmp);
+        if (ar)
+        {
+            Obj *o = func_088DB374(ar);
+            if (!o || !Inside(o, ar, &p))
+            {
+                int e = func_0895BAFC();
+                if (e)
+                    Script_RunAt(scr, e);
+                func_0895BA90();
+            }
+        }
+    }
+    for (Node *n = D_08B64DF8.next; n != &D_08B64DF8; n = n->next)
+    {
+        Obj *o = n->obj;
+        if (o->f0 & 1)
+            continue;
+        if (!o->shape && !o->f8 && !o->fC)
+            continue;
+        Shape *sh = o->shape;
+        V *pos = o->fC ? &o->fC->pos : (V *)sh;
+        short id = sh->Id();
+        if (id == -1)
+            continue;
+        if ((s->f1C & 0x800000) && !(sh->f2C & 0x8000))
+            continue;
+        if (!(s->f1C & 0x800000) && (sh->f2C & 0x8000))
+            continue;
+        if (o->f8 && (o->f8->fEC & 0x10000))
+            continue;
+        if (!(0x80 & sh->f2C))
+        {
+            if (!func_088F420C(&p, pos, 0.0f, 15.0f))
+                continue;
+        }
+        if (!Shape_ContainsPoint(pos, sh, &p))
+            continue;
+        if (sh->f2C & 0x80)
+        {
+            Shape *cur = func_0895BB60();
+            if (sh == cur)
+                continue;
+            int *q = scr->f44 + id;
+            if (cur && !force)
+            {
+                Tab *st = &scr->f7C->t;
+                if ((char *)st->f44 + q[2] == (char *)st->f44 + scr->f44[cur->Id() + 2])
+                {
+                    func_0895BB44(sh);
+                    continue;
+                }
+            }
+            func_0893A8D4(scr, 2, q[2]);
+            Script_UpdateSub(scr, 2);
+            func_0895BB44(sh);
+            continue;
+        }
+        if (force)
+            continue;
+        if (sh->f2C & 2)
+        {
+            if (!g_Pad.Idle())
+            {
+                if (!(sh->f2C & 4))
+                    continue;
+            }
+            else
+                func_0895BB14(-1);
+        }
+        else
+            if (!(sh->f2C & 4))
+                continue;
+        float pri = 0.0f;
+        if (best)
+        {
+            int bf = best->f2C & 6;
+            int af = sh->f2C & 6;
+            if (bf == 6 && af == 4)
+                continue;
+            if (af == 6 && bf == 4)
+                pri = 1.0f;
+        }
+        V d;
+        Sub(d, p, *pos);
+        float dist = Len(d);
+        do
+        {
+            if (zqbd > dist)
+                break;
+            if (pri != 0.0f)
+                break;
+            goto next;
+        }
+        while (0);
+        zqbd = dist;
+        best = sh;
+    next:
+        ;
+    }
+    if (best)
+    {
+        short id = best->Id();
+        if (func_0895BB20() != id)
+        {
+            Leave();
+            func_0895BAAC(best, id);
+            func_0893A8D4(scr, 1, scr->f44[id + 2]);
+            Script_UpdateSub(scr, 1);
+            if (func_08805724())
+            {
+                func_0895BB14(-1);
+                func_0895BB2C(0);
+            }
+        }
+    }
+    if (s->kind)
+        return;
+    Shape *ar = func_0895BB60();
+    if (!ar)
+        return;
+    Obj *o = func_088DB374(ar);
+    if (o && Inside(o, ar, &p))
+        return;
+    int e = func_0895BB78();
+    if (e)
+    {
+        Leave();
+        Script_RunAt(scr, e);
+    }
+    func_0895BB6C(0);
+    func_0895BB44(0);
+}
