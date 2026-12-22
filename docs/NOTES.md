@@ -1150,3 +1150,21 @@ tools/sdiff.py has no `O3` flag: it compiles with -O2 without a warning. Use too
 
 func_089078BC matched with `-O2 CPP` and a volatile count. It also matches without it under `-O2 -Xsched=1 -Xdefvol
 -Xalias=0`, like its six neighbours from 0x0890776C; see the end of the pattern list in docs/MATCHING.md.
+
+Partner batch on base f9c3cb02: func_0880843C (`-O2`) and func_0884E400 (`-O2 CPP`) matched. Near misses from the same
+batch (drafts outside the repo): func_0889E138 8, func_0880F504 16, func_0889ED80 18, func_08858F8C 20,
+func_08859198 26, func_0884F3B0 27, func_0889DD4C 96, func_08855DD8 127, func_0884D960 145.
+
+Game functions with inline VFPU code: 22 matched, 17 of them from the partner. They live in `src/vfpu/`, the only place
+where inline assembly is allowed, and each file carries its own copy of the matrix helpers so that no assembly ends up in
+`include/`. Save such matches with `SAVE_DIR=src/vfpu python3 tools/collect.py DIR`. tools/guard.py looks for `asm (` and
+does not see SNC's `_asm { }` blocks, so check by hand that these stay in `src/vfpu/`.
+- SNC reuses one address register when loads, multiply and stores are separate `_asm { }` blocks. Without the split the
+  address is computed again.
+- `vmmul.q E000, E200, E100` and `vmmul.q M000, M200, M100` are two different helpers; take the form from the target.
+- Quaternion to matrix is written with swizzles (`vmov.q C100, C130[w,z,-y,-x]`); SNC emits the prefix instructions.
+- func_08907A00, func_08907E80 and func_089084E8 need `-O2 CPP -Xsched=1 -Xdefvol -Xalias=0`; run tools/gccmatch.py with
+  `GCC_FLAGSETS` set to that. `TruncateToInt` keeps a repeated truncation that the compiler would merge, and
+  func_08907A00 has an empty asm statement before its last call. Both reproduce the bytes and are probably not what the
+  original source had.
+- func_089084E8 reads the scale key times through the positions pointer, as the original does.
