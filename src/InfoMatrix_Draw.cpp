@@ -1,0 +1,342 @@
+struct PMF { short d; short i; void *f; };
+struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) { x = a; y = b; } };
+struct Color { unsigned char r, g, b, a; Color() {} Color(int v) { *(int *)this = v; } void Set(int x, int y, int z) { r = x; g = y; b = z; } int V() const { return *(const int *)this; } };
+struct Base { char p[0x44]; virtual void v0(); virtual void v1(); };
+struct Surf : Base { char q[8]; };
+struct Sf { char p[0x34]; int f34; char q[0x18]; };
+struct Lay { char p[0x60]; };
+struct Pic { int f0; char big[16][0x1800]; char small[16][0x44]; };
+struct Sel { int id, f4, slot; };
+struct S { char p00[0x50]; Lay l50, lB0, l110, l170; Surf f1D0[8], f450[8], f6D0[5], f860[8], fAE0[13], fEF0[3], fFE0[3]; char f10D0[0x50]; Surf f1120[3]; char seq[0x14]; Sel sel; char p1230[0x10]; Lay f1240, f12A0; int f1300, f1304, f1308, f130C, f1310; char f1314[0xC]; char f1320[0xE4]; char text[10][0x80]; char p1904[8]; Pic *pics[8]; char f192C[0x810]; };
+extern "C" {
+extern const PMF D_089B6490, D_089B6488, D_089B6498; extern const float D_089BB8B0; extern const int D_089BB8A4;
+extern const char D_089B6AE8[1], D_089B6AF0[1], D_089B6AF8[1], D_089B6B00[1], D_089B6B08[1];
+extern const char *D_08A28A48, *D_08A28A4C, *D_08A28A50, *D_08A28A54, *D_08A28A58, *D_08A28A5C, *D_08A28A60, *D_08A28A64, *D_08A28A68, *D_08A28A6C, *D_08A28A70, *D_08A28A74, *D_08A28A78;
+bool func_089A10C4(void *, PMF); int func_0887BDEC(void *, int, int); int Text_HasRuby(char *); int InfoMatrixEx_SelectAvailableGroup(void *, int, int);
+void func_08884C1C(S *, char *, char *, const char *, const char *, const char *, const V &, const V &, const V &, int, Surf *, int, bool);
+void func_0887D80C(S *, char *, char *, const char *, const char *); int func_0887D730(S *, int); char *Chunk_Find(void *, int);
+int Layout_GetPartColorNamed(void *, const char *); void func_088B7A2C(void *, const char *, int); void Layout_Draw(void *); void MenuIndicator_Draw(void *); void func_088B9680(void *);
+}
+inline void GetCol4(Color &c, void *lay, const char *name) { c = Layout_GetPartColorNamed(lay, name); }
+extern "C" void InfoMatrix_Draw(S *s)
+{
+    if (func_089A10C4(s->seq, D_089B6490) || func_089A10C4(s->seq, D_089B6488) || func_089A10C4(s->seq, D_089B6498)) {
+        if (s->f1300 == 2) {
+            V z(0.0f, 0.0f);
+            V one(1.0f, 1.0f);
+            V sc(0.9f, 0.9f);
+            V sz(D_089BB8B0, D_089BB8B0 + 4.0f);
+            V sm(sz.x * sc.x, sz.y);
+            V lg(D_089BB8B0, D_089BB8B0 + 12.0f);
+            for (int i = 0; i < 3; i++)
+                ((Sf *)&s->fEF0[i])->f34 |= D_089BB8A4;
+            Sel *sel = &s->sel;
+            int slot = sel->slot;
+            if (s->f1304 == 1) {
+                int id = sel->id;
+                Sel &q = s->sel;
+                int h6 = func_0887BDEC(s->f1320, 6, id);
+                int h7 = func_0887BDEC(s->f1320, 7, id);
+                if (h6) {
+                    if (s->f1308 == 0) {
+                        char *t = s->text[0];
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
+                        func_08884C1C(s, t, s->pics[id]->small[4], n0, D_08A28A5C, D_08A28A70, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 6, q.id), slot == 0);
+                    } else if (s->f1308 == 1) {
+                        if (q.slot == 0) {
+                            if (s->pics) {
+                                func_0887D80C(s, s->text[0], s->pics[id]->big[4], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                } else if (h7) {
+                    if (s->f1308 == 0) {
+                        char *t = s->text[1];
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
+                        func_08884C1C(s, t, s->pics[id]->small[5], n0, D_08A28A5C, D_08A28A70, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 7, q.id), slot == 0);
+                    } else if (s->f1308 == 1) {
+                        if (q.slot == 0) {
+                            if (s->pics) {
+                                func_0887D80C(s, s->text[1], s->pics[id]->big[5], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                }
+                if (func_0887BDEC(s->f1320, 8, q.id)) {
+                    if (s->f1308 == 0) {
+                        char *t = s->text[2];
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
+                        func_08884C1C(s, t, s->pics[id]->small[0], n0, D_08A28A5C, D_08A28A74, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 8, q.id), slot == 1);
+                    } else if (s->f1308 == 1) {
+                        if (q.slot == 1) {
+                            if (s->pics) {
+                                func_0887D80C(s, s->text[2], s->pics[id]->big[0], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                } else if (func_0887BDEC(s->f1320, 9, q.id)) {
+                    if (s->f1308 == 0) {
+                        char *t = s->text[3];
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
+                        func_08884C1C(s, t, s->pics[id]->small[1], n0, D_08A28A5C, D_08A28A74, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 9, q.id), slot == 1);
+                    } else if (s->f1308 == 1) {
+                        if (q.slot == 1) {
+                            if (s->pics) {
+                                func_0887D80C(s, s->text[3], s->pics[id]->big[1], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                }
+                if (func_0887BDEC(s->f1320, 10, q.id)) {
+                    if (s->f1308 == 0) {
+                        char *t = s->text[4];
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
+                        func_08884C1C(s, t, s->pics[id]->small[2], n0, D_08A28A5C, D_08A28A78, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 10, q.id), slot == 2);
+                    } else if (s->f1308 == 1) {
+                        if (q.slot == 2) {
+                            if (s->pics) {
+                                func_0887D80C(s, s->text[4], s->pics[id]->big[2], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                } else if (func_0887BDEC(s->f1320, 11, q.id)) {
+                    if (s->f1308 == 0) {
+                        char *t = s->text[5];
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
+                        func_08884C1C(s, t, s->pics[id]->small[3], n0, D_08A28A5C, D_08A28A78, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 11, q.id), slot == 2);
+                    } else if (s->f1308 == 1) {
+                        if (q.slot == 2) {
+                            if (s->pics) {
+                                func_0887D80C(s, s->text[5], s->pics[id]->big[3], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                }
+                const char *name = 0;
+                switch (slot) {
+                case 0:
+                    name = D_089B6AE8;
+                    break;
+                case 1:
+                    name = D_089B6AF0;
+                    break;
+                case 2:
+                    name = D_089B6AF8;
+                    break;
+                }
+                if (name) {
+                    Color c;
+                    GetCol4(c, &s->lB0, name);
+                    c.r = 13;
+                    c.g = 0x30;
+                    c.b = 0x48;
+                    func_088B7A2C(&s->lB0, name, c.V());
+                }
+            } else if (s->f1304 == 3) {
+                int id = sel->id;
+                if (func_0887BDEC(s->f1320, 12, sel->id)) {
+                    if (s->f1308 == 0) {
+                        char *t = s->text[6];
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A48 : D_08A28A4C;
+                        func_08884C1C(s, t, s->pics[id]->small[12], n0, D_08A28A50, D_08A28A68, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 12, sel->id), slot == 0);
+                    } else if (s->f1308 == 1) {
+                        if (sel->slot == 0) {
+                            if (s->pics) {
+                                func_0887D80C(s, s->text[6], s->pics[id]->big[12], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                } else if (func_0887BDEC(s->f1320, 13, sel->id)) {
+                    int id = sel->id;
+                    if (s->f1308 == 0) {
+                        char *t = s->text[7];
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A48 : D_08A28A4C;
+                        func_08884C1C(s, t, s->pics[id]->small[13], n0, D_08A28A50, D_08A28A68, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 13, sel->id), slot == 0);
+                    } else if (s->f1308 == 1) {
+                        if (sel->slot == 0) {
+                            if (s->pics) {
+                                func_0887D80C(s, s->text[7], s->pics[id]->big[13], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                }
+                if (func_0887BDEC(s->f1320, 14, sel->id)) {
+                    int id = sel->id;
+                    if (s->f1308 == 0) {
+                        char *t = s->text[8];
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A48 : D_08A28A4C;
+                        func_08884C1C(s, t, s->pics[id]->small[14], n0, D_08A28A50, D_08A28A6C, V(0.0f, 71.0f), V(0.0f, 71.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 14, sel->id), slot == 1);
+                    } else if (s->f1308 == 1) {
+                        if (sel->slot == 1) {
+                            if (s->pics) {
+                                func_0887D80C(s, s->text[8], s->pics[id]->big[14], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                } else if (func_0887BDEC(s->f1320, 15, sel->id)) {
+                    int id = sel->id;
+                    if (s->f1308 == 0) {
+                        char *t = s->text[9];
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A48 : D_08A28A4C;
+                        func_08884C1C(s, t, s->pics[id]->small[15], n0, D_08A28A50, D_08A28A6C, V(0.0f, 71.0f), V(0.0f, 71.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 15, sel->id), slot == 1);
+                    } else if (s->f1308 == 1) {
+                        if (sel->slot == 1) {
+                            if (s->pics) {
+                                func_0887D80C(s, s->text[9], s->pics[id]->big[15], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                }
+                const char *name = 0;
+                switch (slot) {
+                case 0:
+                    name = D_089B6B00;
+                    break;
+                case 1:
+                    name = D_089B6B08;
+                    break;
+                }
+                if (name) {
+                    Color c;
+                    GetCol4(c, &s->lB0, name);
+                    c.r = 13;
+                    c.g = 0x30;
+                    c.b = 0x48;
+                    func_088B7A2C(&s->lB0, name, c.V());
+                }
+            } else if (s->f1304 == 2) {
+                int id = sel->id;
+                if (func_0887BDEC(s->f1320, 21, sel->id)) {
+                    if (s->f1308 == 0) {
+                        int h = func_0887D730(s, 0);
+                        char *t = Chunk_Find(s->f1314, h + 1000);
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
+                        func_08884C1C(s, t, s->pics[id]->small[6], n0, D_08A28A5C, D_08A28A70, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 21, sel->id), slot == 0);
+                    } else if (s->f1308 == 1) {
+                        if (sel->slot == 0) {
+                            if (s->pics) {
+                                int h = func_0887D730(s, 0);
+                                func_0887D80C(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[6], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                } else if (func_0887BDEC(s->f1320, 22, sel->id)) {
+                    if (s->f1308 == 0) {
+                        int h = func_0887D730(s, 0);
+                        char *t = Chunk_Find(s->f1314, h + 1000);
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
+                        func_08884C1C(s, t, s->pics[id]->small[7], n0, D_08A28A5C, D_08A28A70, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 22, sel->id), slot == 0);
+                    } else if (s->f1308 == 1) {
+                        if (sel->slot == 0) {
+                            if (s->pics) {
+                                int h = func_0887D730(s, 0);
+                                func_0887D80C(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[7], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                }
+                if (func_0887BDEC(s->f1320, 23, sel->id)) {
+                    if (s->f1308 == 0) {
+                        int h = func_0887D730(s, 1);
+                        char *t = Chunk_Find(s->f1314, h + 1000);
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
+                        func_08884C1C(s, t, s->pics[id]->small[8], n0, D_08A28A5C, D_08A28A74, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 23, sel->id), slot == 1);
+                    } else if (s->f1308 == 1) {
+                        if (sel->slot == 1) {
+                            if (s->pics) {
+                                int h = func_0887D730(s, 1);
+                                func_0887D80C(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[8], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                } else if (func_0887BDEC(s->f1320, 24, sel->id)) {
+                    if (s->f1308 == 0) {
+                        int h = func_0887D730(s, 1);
+                        char *t = Chunk_Find(s->f1314, h + 1000);
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
+                        func_08884C1C(s, t, s->pics[id]->small[9], n0, D_08A28A5C, D_08A28A74, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 24, sel->id), slot == 1);
+                    } else if (s->f1308 == 1) {
+                        if (sel->slot == 1) {
+                            if (s->pics) {
+                                int h = func_0887D730(s, 1);
+                                func_0887D80C(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[9], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                }
+                if (func_0887BDEC(s->f1320, 25, sel->id)) {
+                    if (s->f1308 == 0) {
+                        int h = func_0887D730(s, 2);
+                        char *t = Chunk_Find(s->f1314, h + 1000);
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
+                        func_08884C1C(s, t, s->pics[id]->small[10], n0, D_08A28A5C, D_08A28A78, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 25, sel->id), slot == 2);
+                    } else if (s->f1308 == 1) {
+                        if (sel->slot == 2) {
+                            if (s->pics) {
+                                int h = func_0887D730(s, 2);
+                                func_0887D80C(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[10], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                } else if (func_0887BDEC(s->f1320, 26, sel->id)) {
+                    if (s->f1308 == 0) {
+                        int h = func_0887D730(s, 2);
+                        char *t = Chunk_Find(s->f1314, h + 1000);
+                        const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
+                        func_08884C1C(s, t, s->pics[id]->small[11], n0, D_08A28A5C, D_08A28A78, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 26, sel->id), slot == 2);
+                    } else if (s->f1308 == 1) {
+                        if (sel->slot == 2) {
+                            if (s->pics) {
+                                int h = func_0887D730(s, 2);
+                                func_0887D80C(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[11], D_08A28A60, D_08A28A64);
+                            }
+                        }
+                    }
+                }
+                const char *name = 0;
+                switch (slot) {
+                case 0:
+                    name = D_089B6AE8;
+                    break;
+                case 1:
+                    name = D_089B6AF0;
+                    break;
+                case 2:
+                    name = D_089B6AF8;
+                    break;
+                }
+                if (name) {
+                    Color c;
+                    GetCol4(c, &s->lB0, name);
+                    c.r = 13;
+                    c.g = 0x30;
+                    c.b = 0x48;
+                    func_088B7A2C(&s->lB0, name, c.V());
+                }
+            }
+        }
+        Layout_Draw(&s->l110);
+        Layout_Draw(&s->l50);
+        Layout_Draw(&s->lB0);
+        Layout_Draw(&s->l170);
+        MenuIndicator_Draw(&s->f1240);
+        MenuIndicator_Draw(&s->f12A0);
+        for (int i = 0; i < 8; i++)
+            s->f1D0[i].v1();
+        for (int i = 0; i < 8; i++)
+            s->f450[i].v1();
+        for (int i = 0; i < 5; i++)
+            s->f6D0[i].v1();
+        for (int i = 0; i < 8; i++)
+            s->f860[i].v1();
+        for (int i = 0; i < 13; i++)
+            s->fAE0[i].v1();
+        for (int i = 0; i < 3; i++)
+            s->fEF0[i].v1();
+        for (int i = 0; i < 3; i++)
+            s->fFE0[i].v1();
+        func_088B9680(s->f10D0);
+        for (int i = 0; i < 3; i++)
+            s->f1120[i].v1();
+    }
+}
