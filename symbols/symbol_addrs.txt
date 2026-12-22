@@ -1384,3 +1384,4 @@ Shop_DrawCenteredText = 0x088A7E28; // type:func
 Status_UpdateSetup = 0x088B08DC; // type:func
 MyRoom_Unload = 0x088CDDE0; // type:func
 ObjFile_FindDataByName = 0x0890CAE4; // type:func
+func_08877308 = 0x08877308; // type:func
