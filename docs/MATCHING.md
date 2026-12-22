@@ -716,6 +716,23 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   - `int none = -1;` used for every store keeps -1 in a saved register (func_08960418). Loading a pointer and its
     type before the null test needs both as locals (func_08908F7C).
 
+- Findings from the 2026-12-23 night batch:
+  - A copy of a value right before a switch or a call (`or a0, s0, 0`, `or s3, s1, 0`) comes from an inlined helper that
+    takes the value as a parameter: `static inline void Rot(Obj *o, int mode) { switch (mode) ... }` (func_0894A914).
+    One helper with the pointers already loaded (`Apply(o, p, o->keys, o->cur->head, i, o->time)`) also fixes the order of
+    loads shared by two branches that make the same call (func_088E6984).
+  - Repeated blocks that differ in one target address are one helper with a pointer parameter (`float *flip`).
+  - A digit pattern `base + n / 10`, `base + n % 10` whose constant is loaded into its own register is a small helper
+    `Digit(layout, name, d)` (func_088CAA50).
+  - `*(cond ? &a : &b)` keeps both colours on the stack and loads through the address.
+  - A colour returned from a call, stored and passed on through one register: `U k; k.u = Get().u; f(k.u);` with a union
+    return type.
+  - `int *p = &x; *p = 0; Call(id, p);` puts the zero store before the spills that follow it (Atrac_Decode).
+  - A `1` stored in several places from one saved register is a local (`on = 1;`) assigned where the target loads it.
+  - `B *b = 0;` as the first declaration removes an extra copy of a pointer (func_088FB048). Relocating a pointer table is
+    `p = p ? p + (int)&p : 0` with array indexing in the loop.
+  - Two STL-like `clear()` calls in a row load both `begin` pointers before clearing (func_08962110).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
