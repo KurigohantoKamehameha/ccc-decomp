@@ -1,0 +1,140 @@
+extern "C" {
+struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
+union Color { int word; unsigned char rgba[4]; };
+struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
+struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d, e; };
+struct S { char p[0x2A0]; char lay[0x880]; Surf aB20[2], aBC0[2]; char q[0x50]; char seq[0x14]; Req req; char r[0xA8]; int fDCC; };
+extern const char D_089BA3A0[1], D_089BA3A8[1]; extern const char *D_08A2908C, *D_08A29090, *D_08A29094, *D_08A29098; extern V D_08B64F60;
+bool func_089A3C7C(void *, const char *); char *func_088A6B24(S *, int); char *func_088A6C00(S *, int); int func_088BCB9C(int, char **, int *); int func_088BCBEC(int, char **, int *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Surface_SetResource(Surf *, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, unsigned char); char *func_088BC3FC(void); char *func_088BC424(void); void func_088BCA94(char *, int, int *, int *); void func_088BCB10(char *, int, int *, int *); const char *Command_FormatBoostMp(char *); void func_088BC738(char *, const char **, const char **, const char **); void func_088BC6CC(char *, const char **, const char **, const char **); const char *func_088BC620(char *);
+}
+inline int NoAlpha(int c) { return ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
+inline int Fade(int c, int k) { return ((k >> 24) & 0xFF) << 24 | ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
+extern "C" void func_088AE730(S *s)
+{
+    for (int i = 0; i < 2; i++) {
+        Surf *u = &s->aB20[i];
+        Surf *v = &s->aBC0[i];
+        u->color = NoAlpha(u->color);
+        v->color = NoAlpha(v->color);
+    }
+    if (!func_089A3C7C(s->seq, D_089BA3A0) && !func_089A3C7C(s->seq, D_089BA3A8))
+        return;
+    Req *r = &s->req;
+    int idx = r->v5 + r->v4;
+    V o(-8.0f, 0.0f);
+    if (r->v1 == 0) {
+        char *e = 0;
+        int n;
+        if (r->v0 == 0) {
+            e = func_088A6B24(s, idx);
+        } else if (r->v0 == 1) {
+            n = 0;
+            func_088BCB9C(r->v4 + r->v5, &e, &n);
+        }
+        if (!e)
+            return;
+        V p(0.0f, 0.0f);
+        char *l = s->lay;
+        Layout_GetPartPos(l, Layout_FindPart(l, D_08A2908C), &p);
+        Color c = Layout_GetPartColorNamed(l, D_08A2908C);
+        for (int i = 0; i < 1; i++) {
+            int id = -1;
+            if (s->fDCC == 0)
+                id = 0x1340011;
+            else if (s->fDCC == 1)
+                id = 0x1340012;
+            Surf *v = &s->aB20[i];
+            Surface_SetResource(v, id);
+            v->color = Fade(v->color, c.word);
+            v->pos = p;
+            p.y += 19.0f;
+        }
+        if (s->fDCC == 0) {
+            Layout_DrawTextNamed(l, D_08A29094, &D_08B64F60, e + 0x64, &o, 16, 3, -1, 0);
+        } else if (s->fDCC == 1) {
+            const char *a = e + 0x94;
+            const char *b = e + 0xC4;
+            Layout_DrawTextNamed(l, D_08A29094, &D_08B64F60, a, &o, 16, 3, -1, 0);
+            o.y += 20.0f;
+            Layout_DrawTextNamed(l, D_08A29094, &D_08B64F60, b, &o, 16, 3, -1, 0);
+        }
+    } else if (r->v1 == 1) {
+        char *e = 0;
+        int n;
+        if (r->c) {
+            if (r->v3 == 0)
+                e = func_088BC3FC();
+            else if (r->v3 == 1)
+                e = func_088BC424();
+        } else if (r->v0 == 0) {
+            e = func_088A6C00(s, idx);
+        } else if (r->v0 == 1) {
+            n = 0;
+            func_088BCBEC(r->v4 + r->v5, &e, &n);
+        }
+        if (!e)
+            return;
+        int a = -1;
+        int b = -1;
+        func_088BCA94(e, s->fDCC, &a, &b);
+        if (s->fDCC == 1) {
+            Surface_SetResource(&s->aB20[0], a);
+            Surface_SetResource(&s->aB20[1], b);
+        } else {
+            Surface_SetResource(&s->aB20[0], b);
+            Surface_SetResource(&s->aB20[1], a);
+        }
+        int c = -1;
+        int d = -1;
+        func_088BCB10(e, s->fDCC, &c, &d);
+        Surface_SetResource(&s->aBC0[0], c);
+        Surface_SetResource(&s->aBC0[1], d);
+        if (s->fDCC == 0) {
+            const char *t = Command_FormatBoostMp(e);
+            const char *x = 0;
+            const char *y = 0;
+            const char *z = 0;
+            func_088BC738(e, &x, &y, &z);
+            char *l = s->lay;
+            Layout_DrawTextNamed(l, D_08A29094, &D_08B64F60, t, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(l, D_08A29098, &D_08B64F60, x, &o, 16, 3, -1, 0);
+            o.y = 20.0f;
+            t = func_088BC620(e);
+            func_088BC6CC(e, &x, &y, &z);
+            Layout_DrawTextNamed(l, D_08A29094, &D_08B64F60, t, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(l, D_08A29098, &D_08B64F60, x, &o, 16, 3, -1, 0);
+            V p(0.0f, 0.0f);
+            Layout_GetPartPos(l, Layout_FindPart(l, D_08A2908C), &p);
+            Color c1 = Layout_GetPartColorNamed(l, D_08A2908C);
+            V q(0.0f, 0.0f);
+            Layout_GetPartPos(l, Layout_FindPart(l, D_08A29090), &q);
+            Color c2 = Layout_GetPartColorNamed(l, D_08A29090);
+            for (int i = 0; i < 2; i++) {
+                Surf *u = &s->aBC0[i];
+                u->color = Fade(u->color, c2.word);
+                u->pos = q;
+                q.y += 20.0f;
+                Surf *v = &s->aB20[i];
+                v->color = Fade(v->color, c1.word);
+                v->pos = p;
+                p.y += 20.0f;
+            }
+        } else if (s->fDCC == 1) {
+            const char *a = e + 0x58;
+            const char *b = e + 0x88;
+            char *l = s->lay;
+            Layout_DrawTextNamed(l, D_08A29094, &D_08B64F60, a, &o, 16, 3, -1, 0);
+            o.y += 20.0f;
+            Layout_DrawTextNamed(l, D_08A29094, &D_08B64F60, b, &o, 16, 3, -1, 0);
+            V p(0.0f, 0.0f);
+            Layout_GetPartPos(l, Layout_FindPart(l, D_08A2908C), &p);
+            Color c1 = Layout_GetPartColorNamed(l, D_08A2908C);
+            for (int i = 0; i < 1; i++) {
+                Surf *v = &s->aB20[i];
+                v->color = Fade(v->color, c1.word);
+                v->pos = p;
+                p.y += 19.0f;
+            }
+        }
+    }
+}
