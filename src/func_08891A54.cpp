@@ -1,0 +1,72 @@
+extern "C" {
+#include "game/pad.h"
+struct S { char p[0x60]; char lay[0x248]; char seq[0x10]; int state; char q[0x34]; float f2F0, f2F4; char r[0x18]; int f310; char t[0x1C]; int f330, f334, f338, f33C; char f340; bool f341; };
+extern const char D_089B7FB8[1], D_089B7FD0[1], D_089B7FA8[1];
+int func_089A24BC(void *, const char *); void func_089A2380(void *, int); void func_089A2314(void *, const char *, int); void Layout_PlayMotion(void *, int, int, int); int Layout_IsMotionEnd(void *); int NameEntry_UpdateCursor(S *); int func_088BB204(int);
+char *func_0888FA2C(S *, int); void NameEntry_WriteNickChar(S *, char *); void func_0889048C(S *); void NameEntry_MoveNickCursor(S *); void func_08890934(S *); int func_0888F3E4(S *, int, int); char *func_0888FD20(S *);
+inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
+inline bool Edit(S *s)
+{
+    if (Hit(11) == true) { func_0889048C(s); return true; }
+    if (Hit(7) == true) { NameEntry_MoveNickCursor(s); return true; }
+    if (Hit(6) == true) { func_08890934(s); return true; }
+    { int k = func_0888F3E4(s, 1, 3); if (k) {
+        if (k > 0) {
+            if (s->f334 < 0) { func_089A2380(s->seq, 4); }
+            else { Layout_PlayMotion(s->lay, 12, 1, 0); func_089A2380(s->seq, 5); }
+        } else { Layout_PlayMotion(s->lay, 14, 1, 1); func_089A2380(s->seq, 3); } return true; } return false; }
+}
+void func_08891A54(S *s)
+{
+    int estate = s->state;
+    switch (estate) {
+    case 0:
+        if (func_089A24BC(s->seq, D_089B7FB8) == 1 || func_089A24BC(s->seq, D_089B7FD0) == 1) {
+            func_089A2380(s->seq, 2);
+        } else {
+            Layout_PlayMotion(s->lay, 14, 1, 0);
+            func_089A2380(s->seq, 1);
+        }
+        break;
+    case 1:
+        if (Layout_IsMotionEnd(s->lay) == 1)
+            func_089A2380(s->seq, 2);
+        break;
+    case 2:
+        if (NameEntry_UpdateCursor(s))
+            break;
+        if (s->f33C != 3) {
+            if (func_088BB204(-1) && s->f310) {
+                NameEntry_WriteNickChar(s, func_0888FA2C(s, s->f33C));
+            } else {
+                Edit(s);
+            }
+        } else {
+            char *t = func_0888FD20(s);
+            if (t) {
+                NameEntry_WriteNickChar(s, t);
+            } else {
+                Edit(s);
+            }
+        }
+        break;
+    case 3:
+        if (Layout_IsMotionEnd(s->lay) == 1)
+            func_089A2314(s->seq, D_089B7FA8, 0);
+        break;
+    case 4:
+        func_089A2314(s->seq, D_089B7FB8, 0);
+        break;
+    case 5:
+        if (Layout_IsMotionEnd(s->lay) == 1)
+            func_089A2314(s->seq, D_089B7FD0, 0);
+        break;
+    }
+    int n = s->f330;
+    if (n >= 4)
+        n = 3;
+    s->f2F0 = n * 18.0f;
+    s->f2F4 = 0.0f;
+    s->f341 = (estate >= 0) & (estate < 5);
+}
+}
