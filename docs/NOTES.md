@@ -1169,7 +1169,7 @@ does not see SNC's `_asm { }` blocks, so check by hand that these stay in `src/v
   original source had.
 - func_089084E8 reads the scale key times through the positions pointer, as the original does.
 
-The last 16 functions of the vector library (0x0899889C to 0x08999E0C) are matched with the GCC 3.3.3 PSP build from
+The last 16 functions of the vector library (0x0899889C to 0x08999DC8) are matched with the GCC 3.3.3 PSP build from
 tools/gcc33, so no function with VFPU code is left. `sceVfpuQuaternionFromMatrix` is plain C, the others are inline
 assembly inside C.
 - They were assembled with SNC's `pspas.exe --undef-as-extern` in place of Sony's psp-as. That setup reproduces 218 of
