@@ -698,6 +698,23 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Argument registers that are skipped belong to 64-bit parameters (func_0890B3C0).
 - Constants shared between an argument and a return value stay separate when the parameter is `unsigned char`
   (func_088E0E7C). Renaming a local can flip the operand order of a commutative operation (func_088EF0C0).
+- Findings of 2026-12-23 (third batch):
+  - A dead `T *s = 0;` or `int t = 0;` at function scope moves that variable to an earlier register even when it is
+    only assigned inside the loop (func_08953D5C, func_08953C60).
+  - STL `reserve` for ints: the tag objects are real locals. Two empty structs plus one struct with a zeroing
+    constructor per level give the single `sb zero` at sp+2 and sp+5 (func_089A6670, func_089A616C).
+  - A one-argument clamp that ends in `bc1tl end; mov.s f, zero` is a nested ternary
+    (`x > 1 ? 1 : x < 0 ? 0 : x`), an if/else chain gives `bc1fl` (func_08945908).
+  - Integers clamped twice (`bgtzl; slti; beql; ...; bgtzl`) are `MIN(MAX(x, 0), 255)` macros: the inner maximum is
+    evaluated twice (func_08949650).
+  - Reading all fields into locals of one block before storing them (`int r = o->r, g = o->g, ...;`) loads
+    everything first, float fields included (func_0894A2F8).
+  - Constants compared with a `lhu` value are shared with stored constants of the same type; a cast of the compared
+    value to unsigned keeps them apart (func_088F0B60).
+  - A step constant that stays in a saved register but is added as an immediate is a `short` set from a byte
+    variable before the preceding call (func_088E240C).
+  - `int none = -1;` used for every store keeps -1 in a saved register (func_08960418). Loading a pointer and its
+    type before the null test needs both as locals (func_08908F7C).
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
