@@ -1,0 +1,86 @@
+extern "C" {
+struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
+union Color { int word; unsigned char rgba[4]; };
+struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0xC]; virtual void f8(); virtual void Draw(); };
+struct Ind { char p[0x24]; int count; };
+struct S { char p[0x50]; char lay[0xAC0]; Surf surf[10]; Surf icon; char q[0xA0]; Ind ind; char q2[0x68]; int fFB0, fFB4; };
+extern const char *D_08A291EC, *D_08A291F0, *D_08A290E4; extern float D_08B64FA0; extern int D_089BB8A4; extern V D_08B64F60;
+int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); int func_088256C0(int, unsigned char); int func_08825954(int, int); const char *ChaData_Text0(int); const char *ChaData_Text1(int); int SkillData_Get04(int); int func_08825BF4(int); void Surface_SetResource(Surf *, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); int Text_HasRuby(const char *); void func_088B8540(void *, V *, V *, const char *, int, int, int, int); void Layout_SetPartAlpha(Ind *, int, Color); void MenuIndicator_Draw(Ind *);
+}
+inline void Tint2(S *s, Color c) { for (int i = 0; i < s->ind.count; i++) Layout_SetPartAlpha(&s->ind, i, c); }
+inline void Show(Surf *v) { v->f34 &= ~D_089BB8A4; }
+inline void Place(Surf *v, V *p) { v->f34 |= D_089BB8A4; v->pos = *p; p->y += 21.0f; }
+extern "C" void func_088B40AC(S *s)
+{
+    V p(0.0f, 0.0f);
+    char *l = s->lay;
+    Layout_GetPartPos(l, Layout_FindPart(l, D_08A291EC), &p);
+    Color c = Layout_GetPartColorNamed(l, D_08A291EC);
+    Color white;
+    white.word = -1;
+    white.rgba[3] = c.rgba[3];
+    Color sel;
+    sel.rgba[0] = 13;
+    sel.rgba[1] = 48;
+    sel.rgba[2] = 72;
+    sel.rgba[3] = c.rgba[3];
+    V a(p.x + 37.0f, p.y + 2.0f);
+    V t1(p.x + 56.0f, p.y + 4.0f + D_08B64FA0);
+    V b(p.x + 254.0f, p.y + 2.0f);
+    V t2(p.x + 274.0f, p.y + 3.0f + D_08B64FA0);
+    for (int i = 0; i < 10; i++) {
+        if ((i & 1) == 0)
+            Place(&s->surf[i], &a);
+        else
+            Place(&s->surf[i], &b);
+    }
+    unsigned int cur = s->fFB0 + s->fFB4 * 2;
+    int skill = -1;
+    int row = 0;
+    int count = func_088256C0(0, 1);
+    for (int i = 0; i < count; i++) {
+        int id = func_08825954(i, 0);
+        const char *name = ChaData_Text0(id);
+        if (name) {
+            if (SkillData_Get04(id) == 3) {
+                skill = id;
+            } else {
+                Surface_SetResource(&s->surf[i], func_08825BF4(id));
+                int k = white.word;
+                if (i == cur)
+                    k = sel.word;
+                Show(&s->surf[i]);
+                s->surf[i].Draw();
+                if ((row & 1) == 0) {
+                    Layout_DrawText(l, &t1, &D_08B64F60, name, k, 16, 3);
+                    t1.y += 21.0f;
+                } else {
+                    Layout_DrawText(l, &t2, &D_08B64F60, name, k, 16, 3);
+                    t2.y += 21.0f;
+                }
+                row++;
+            }
+        }
+    }
+    if (skill >= 0) {
+        V q(0.0f, 0.0f);
+        Layout_GetPartPos(l, Layout_FindPart(l, D_08A291F0), &q);
+        V t(q.x + 46.0f, q.y + 15.0f);
+        V u(q.x + 25.0f, q.y + 7.0f);
+        const char *text = ChaData_Text1(skill);
+        if (Text_HasRuby(text) == 1)
+            t.y += 4.0f;
+        int on = s->fFB4 == 5;
+        int k = white.word;
+        if (on)
+            k = sel.word;
+        func_088B8540(l, &t, &D_08B64F60, text, 0x50, k, 16, 3);
+        int res = func_08825BF4(skill);
+        Surface_SetResource(&s->icon, res);
+        s->icon.f34 &= ~D_089BB8A4;
+        s->icon.pos = u;
+    }
+    Color g = Layout_GetPartColorNamed(l, D_08A290E4);
+    Tint2(s, g);
+    MenuIndicator_Draw(&s->ind);
+}
