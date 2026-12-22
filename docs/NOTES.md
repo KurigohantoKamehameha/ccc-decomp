@@ -1193,3 +1193,17 @@ func_0893BE80 and func_089A5238 matched with `-O2 CPP`. Two are near misses with
 - func_08953610 (106, 9 of them not only registers, same length): the chunk pointer is s0 and the header s1 in the
   original, and the chunk type, data pointer and object share s3. Ours has them the other way round, with an extra copy
   of the chunk pointer after it advances in case 2.
+
+## Note for the agent working above 0x088C0000 (2026-12-23)
+
+- `func_0894C218` was corrected: `func_089497C0` belongs to kind 7, not kind 6. The code was identical, only entries 4 and 5
+  of the jump table at 0x08A1F938 were swapped, and nothing compared the table. Pull before you touch that file.
+- Two gaps in the verifier are closed, so a match can now fail where it used to pass:
+  - `tools/gccmatch.py` resolves the helpers the compiler calls by itself (`__muldf3`, `__divdf3`, `__adddf3`, `__subdf3`,
+    `__floatsidf`). func_088092C8 had passed with a multiply where the game divides.
+  - `tools/lmrun.py` (`data_diffs`) compares jump tables, constants and strings in the object with `build/fate_main.bin`. It
+    prints `MISS NAME: table ADDR entry N` or `data ADDR`. It needs the image, so run `python3 tools/build.py` once first.
+- Run `python3 tools/verify_changed.py` before every commit. `tools/build.py` does not compile the C sources, so its OK says
+  nothing about a new match. Fix a table miss by moving the case labels, not the bodies: the bodies are already in order.
+- The name strings in rodata give three real names in src/libc: func_0898946C is `acosf`, func_089895A4 is `asinf`,
+  func_089896DC is `atan2f`. They are not renamed yet.

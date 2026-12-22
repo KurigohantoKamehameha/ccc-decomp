@@ -146,6 +146,66 @@ def words_of(obj, fname, addrs, vram):
                 masks[i] = 0
         return (ws, masks), None
 
+IMAGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'build', 'fate_main.bin')
+IMAGE_BASE = 0x08804000
+LOAD_SIZE = {0x20: 1, 0x24: 1, 0x21: 2, 0x25: 2, 0x23: 4, 0x31: 4, 0x35: 8, 0x37: 8}
+
+def data_diffs(obj, fname, want, vram, addrs):
+    """Compare the jump tables and constants the compiler placed in the object with the game image."""
+    if not os.path.exists(IMAGE):
+        return []
+    with open(IMAGE, 'rb') as fh:
+        image = fh.read()
+    out = []
+    with open(obj, 'rb') as fh:
+        e = ELFFile(fh)
+        symtab = e.get_section_by_name('.symtab')
+        fs = [s for s in symtab.iter_symbols() if s.name == fname][0]
+        base, text = fs['st_value'], fs['st_shndx']
+        code = e.get_section(text).data()[base:base + fs['st_size']]
+        own = struct.unpack('<%dI' % (len(code) // 4), code[:len(code) // 4 * 4])
+        rels = {}
+        for rs in e.iter_sections():
+            if rs.header['sh_type'] in ('SHT_REL', 'SHT_RELA'):
+                rels.setdefault(rs.header['sh_info'], []).extend(rs.iter_relocations())
+        his = []
+        for r in sorted(rels.get(text, []), key=lambda r: r['r_offset']):
+            i, typ, si = (r['r_offset'] - base) // 4, r['r_info_type'], r['r_info_sym']
+            if typ not in (5, 6) or not 0 <= i < min(len(own), len(want)):
+                continue
+            if typ == 5:
+                his.append(((own[i] >> 16) & 31, si, want[i] & 0xffff, own[i] & 0xffff))
+                continue
+            sym = symtab.get_symbol(si)
+            if addrs.get(sym.name) is not None or isinstance(sym['st_shndx'], str):
+                continue
+            sec = e.get_section(sym['st_shndx'])
+            same = [h for h in his if h[1] == si]
+            near = [h for h in same if h[0] == (own[i] >> 21) & 31] or same
+            if not near or sec.header['sh_type'] == 'SHT_NOBITS' or sec.header['sh_flags'] & 4:
+                continue
+            target = (near[-1][2] << 16) + s16(want[i]) - IMAGE_BASE
+            off = sym['st_value'] + (near[-1][3] << 16) + s16(own[i])
+            data = sec.data()
+            ptrs = {q['r_offset']: symtab.get_symbol(q['r_info_sym']) for q in rels.get(sym['st_shndx'], [])}
+            k = 0
+            while off + 4 * k in ptrs and ptrs[off + 4 * k]['st_shndx'] == text:
+                o = off + 4 * k
+                got = struct.unpack_from('<I', data, o)[0] + ptrs[o]['st_value'] - base
+                exp = struct.unpack_from('<I', image, target + 4 * k)[0] - vram if 0 <= target <= len(image) - 4 * k - 4 else None
+                if got != exp:
+                    out.append('table %08X entry %d: want %s | got +%x' % (target + IMAGE_BASE, k, '-' if exp is None else '+%x' % exp, got))
+                k += 1
+            if k:
+                continue
+            size = LOAD_SIZE.get(own[i] >> 26, sym['st_size'])
+            got = data[off:off + size]
+            if not size or not 0 <= target <= len(image) - size or got.rstrip(b'\0') == fname.encode():
+                continue
+            if got != image[target:target + size]:
+                out.append('data %08X: want %s | got %s' % (target + IMAGE_BASE, image[target:target + size][:16].hex(), got[:16].hex()))
+    return list(dict.fromkeys(out))
+
 def dis(w, vram):
     try:
         return rabbitizer.Instruction(w, vram).disassemble().replace('  ', ' ')
@@ -181,6 +241,8 @@ def run(job):
                             diffs.append('%x: want %s | got %s' % (
                                 i * 4, dis(a, vram + i * 4) if a is not None else '-',
                                 dis(b, vram + i * 4) if b is not None else '-'))
+                    if not diffs:
+                        diffs = data_diffs(obj, j['f'], want, vram, addrs)
                     if not diffs:
                         res = 'M%d' % ci
                         break

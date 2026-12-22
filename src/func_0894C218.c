@@ -11,7 +11,7 @@ static __inline void Disp(Q *q, O *o, int kind) {
         case 3: func_08949650(q, o); break;
         case 4: func_089495FC(q, o); break;
         case 5: func_089497A4(q, o); break;
-        case 6: func_089497C0(q, o); break;
+        case 7: func_089497C0(q, o); break;
         case 8: func_089497DC(q, o); break;
     }
 }
@@ -21,7 +21,7 @@ static __inline void Disp2(Q *q, O *o, int *kind) {
         case 3: func_08949650(q, o); break;
         case 4: func_089495FC(q, o); break;
         case 5: func_089497A4(q, o); break;
-        case 6: func_089497C0(q, o); break;
+        case 7: func_089497C0(q, o); break;
         case 8: func_089497DC(q, o); break;
     }
 }
@@ -31,7 +31,7 @@ static __inline void Disp3(Q *q, O *o, short kind) {
         case 3: func_08949650(q, o); break;
         case 4: func_089495FC(q, o); break;
         case 5: func_089497A4(q, o); break;
-        case 6: func_089497C0(q, o); break;
+        case 7: func_089497C0(q, o); break;
         case 8: func_089497DC(q, o); break;
     }
 }
@@ -41,7 +41,7 @@ static __inline void Disp4(Q *q, O *o, int kind) {
         case 1: func_08949650(q, o); break;
         case 2: func_089495FC(q, o); break;
         case 3: func_089497A4(q, o); break;
-        case 4: func_089497C0(q, o); break;
+        case 5: func_089497C0(q, o); break;
         case 6: func_089497DC(q, o); break;
     }
 }
