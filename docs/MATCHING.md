@@ -421,6 +421,41 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - In a compare-chain switch, writing two cases with the same first load separately puts the rest of the
   dispatch after the first body; merging them (`case 0: case 1:` plus an `if`) puts it before.
 
+- From the parallel run below 0x088C0000 (about 140 functions):
+  - Prototypes: a `bool` parameter (Sound_PlaySeIndex, Layout_PlayMotion) keeps the literal 1 from being
+    shared or hoisted and fixes the argument order. A callee declared `int` instead of `void` also changes
+    argument scheduling.
+  - Compare the meaning with the asm before permuting. func_0889BD1C was two differences away because the
+    draft made a call in every branch and the target makes it in one; no search finds that.
+  - Operands of commutative operations and compares can depend on variable names. When only a `mul.s`, `add.s`
+    or `c.lt` operand order differs, rename the locals.
+  - Constants: `int none = -1;`, `int zero = 0;` or `int one = 1;` as a local passes the constant through a
+    register or keeps it inside one switch case. A literal in every compare is hoisted instead.
+  - An unused `V *pt = &t;` right after a stack struct or vector keeps it in memory: fields are reloaded, and
+    the uninitialised w is not hoisted out of a loop.
+  - Vector class behind many actor and battle functions: `struct aligned(16) V { float x, y, z; int w; V() {}
+    V(const V &o) : x(o.x), y(o.y), z(o.z) {} };` with the default `operator=`, and operators written as
+    `V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o;`. `a += b` needs its own `V n; V *p = &n;`.
+  - Struct copies: a memberwise copy constructor gives per-field `lw/sw` and `lbu/sb`; a plain assignment
+    copies words. `*(T0 *)&r = tbl[i]` through another type makes the fields reload afterwards.
+  - Null-checked list access: `a = list.At(i); use(a->x);` through one shared local gives `b; a0 = 0` with a
+    single load. `At(i)->x` duplicates the load in both arms.
+  - Long chains returning constants: `r = K;` in an if / else-if chain with one `return r;` at the end.
+  - Flag tests: read the row through a second small inline after Flag_Split (`Get(&u->fl[n], q, r)`), and write
+    count loops as an inline member (`Any(k)` as `Cnt(k) > 0`).
+  - Clamp: `inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }`.
+  - Stack layout: outer-block locals get their slots first, inner `{ }` blocks after them, inlined locals last.
+    An unused struct local reserves its slot.
+  - Function-scope `int i` or `Actor *a` shared by some loops and not by others decides the a0-a3 numbering.
+  - `int k = p[3]; q = base + k;` puts the offset load first; `(m + 3)[k * 4]` keeps the offset out of the load.
+  - Double constants need `extern const double D_xxx`; adjacent float globals need one symbol each to get
+    separate `lui`s.
+  - A score of one difference with nothing visible is an unresolved jump table, an unnamed runtime function
+    (`__subdf3`, `__muldf3`) or one wrong branch target. Check which before working on it.
+  - splat splits some functions at jump-table targets, and can also join a real function to an 8-byte
+    `b .; nop` before it (func_08877300 and func_08877308). A function pointer or jump table in rodata shows
+    where the function really starts.
+
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
   copyp=2, fcm=1, flow=1, inllev=0, mopt=3, reg=1, sched=2, unroll=0, xopt=2, zone=1. `-O3` only

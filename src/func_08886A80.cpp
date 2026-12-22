@@ -1,0 +1,144 @@
+struct Surface { char p[0x28]; int f28, f2C, f30, f34, f38; char q[0x14]; };
+struct State { char p[0x10]; int f10; char q[4]; };
+struct PartRef { const char *name; int id; };
+struct Assets { int a, b; };
+struct GameState { int f0, f4; void On(int f) { f4 |= f; } void Off(int f) { f4 &= ~f; } };
+struct S { char p[0x50]; char l50[0x60]; Surface sB0[4]; State st; char f208[0xC]; int f214, f218, f21C, f220; };
+extern "C" {
+extern const char D_089B7200[1], D_089B71E8[1], D_089B71C8[1], D_089B728C[1], D_089B72A0[1], D_089B71DC[1], D_089B72AC[1];
+extern const PartRef D_089B7264[5];
+extern Assets D_08B64FF0;
+extern GameState g_GameState;
+void Pak_Request(const char *, int, int, int, int);
+void func_089A12B8(void *, int);
+int Pak_PendingCount(void);
+bool InfoMatPop_LoadAssets(void);
+void Layout_Setup(void *, int, int, int, bool, bool);
+void Layout_SetPartNamed(void *, const char *, int);
+void Layout_SetPart(void *, int, int);
+void func_088B6E48(void *, const char *, bool);
+void func_088B6DB4(void *, int, bool);
+void Layout_PlayMotion(void *, int, int, int);
+int func_0887C224(void);
+void Surface_SetResource(void *, int);
+void FileRef_Set(void *, int, int);
+void GameState_Set(int);
+int func_088B6CEC(void *);
+void Se_Play(int);
+int Layout_IsMotionEnd(void *);
+void Layout_TryPlayMotion(void *, int, int, int);
+bool func_088BB204(int);
+void Layout_Release(void *);
+void InfoMatPop_Unload(void);
+void Pak_Release(const char *);
+void InfoMatPop_Close(void);
+}
+inline void Init(Surface *f, int pri) { f->f28 = pri; f->f38 = 1; Surface_SetResource(f, -1); }
+inline int Cap(int n) { if (n >= 5) n = 4; return n; }
+extern "C" void func_08886A80(S *s)
+{
+switch (s->st.f10)
+{
+case 0:
+Pak_Request(D_089B7200, 0, -1, 0, 0);
+func_089A12B8(&s->st, 1);
+break;
+case 1:
+if (Pak_PendingCount() == 0)
+{
+if (InfoMatPop_LoadAssets())
+func_089A12B8(&s->st, 2);
+else
+{
+func_089A12B8(&s->st, 6);
+}
+}
+break;
+case 2:
+{
+Layout_Setup(s->l50, 0x412, 0x412, 0x139, false, true);
+for (unsigned int i = 0; i < 5; i++)
+Layout_SetPartNamed(s->l50, D_089B7264[i].name, D_089B7264[i].id);
+if (s->f220 == 0)
+Layout_SetPart(s->l50, 9, 0x1390010);
+else
+Layout_SetPart(s->l50, 9, 0x139000E);
+func_088B6E48(s->l50, D_089B71E8, false);
+func_088B6DB4(s->l50, 13, false);
+func_088B6E48(s->l50, D_089B71C8, false);
+func_088B6E48(s->l50, D_089B728C, false);
+Layout_PlayMotion(s->l50, 0, 1, 0);
+int k = 0; int n;
+n = s->f220 == 1 ? s->f214 : func_0887C224();
+switch (n)
+{
+case 1:
+Layout_SetPartNamed(s->l50, D_089B72A0, 0x1390001);
+Layout_SetPartNamed(s->l50, D_089B71DC, 0x1390002);
+break;
+case 2:
+Layout_SetPartNamed(s->l50, D_089B72A0, 0x1390002);
+Layout_SetPartNamed(s->l50, D_089B71DC, 0x1390003);
+break;
+case 3:
+Layout_SetPartNamed(s->l50, D_089B72A0, 0x1390003);
+Layout_SetPartNamed(s->l50, D_089B71DC, 0x1390004);
+break;
+case 4:
+Layout_SetPartNamed(s->l50, D_089B72A0, 0x1390004);
+Layout_SetPartNamed(s->l50, D_089B71DC, 0x1390005);
+break;
+}
+for (int i = 0; i < 4; i++)
+Init(&s->sB0[i], 14);
+n = Cap(n); { k = n; for (int i = 0; i < k; i++) { if (n == 4) Surface_SetResource(&s->sB0[i], 0x1340015); else Surface_SetResource(&s->sB0[i], 0x1340014); } s->f21C = k; }
+FileRef_Set(s->f208, D_08B64FF0.a, D_08B64FF0.b);
+GameState_Set(1);
+g_GameState.On(0x20000000);
+func_089A12B8(&s->st, 3);
+break;
+}
+case 3:
+if (func_088B6CEC(s->l50) == 0x24)
+Se_Play(0x19);
+if (Layout_IsMotionEnd(s->l50) == 1)
+{
+Layout_TryPlayMotion(s->l50, 1, 1, 0);
+func_089A12B8(&s->st, 4);
+}
+case 4:
+if (s->f218 > 0)
+{
+s->f218--;
+if (s->f218 <= 0)
+func_088B6DB4(s->l50, 13, true);
+}
+if (func_088BB204(-1))
+{
+if (s->f218 <= 0)
+{
+Layout_PlayMotion(s->l50, 2, 1, 0);
+func_089A12B8(&s->st, 5);
+Se_Play(3);
+}
+}
+break;
+case 5:
+if (Layout_IsMotionEnd(s->l50) == 1)
+{
+g_GameState.Off(0x20000000);
+GameState_Set(0);
+Layout_Release(s->l50);
+func_089A12B8(&s->st, 6);
+}
+break;
+case 6:
+InfoMatPop_Unload();
+Pak_Release(D_089B72AC);
+func_089A12B8(&s->st, 7);
+break;
+case 7:
+InfoMatPop_Close();
+break;
+}
+}
