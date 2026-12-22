@@ -1,0 +1,79 @@
+struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
+struct Off { int a, b, c, d, e, f; unsigned char g; Off(const Off &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };
+struct Item { int f0; const char *name[3]; int f10, f14; float f18; int f1C; };
+template <int N> struct List { Item items[N]; int count; Item *Get(int i) { return &items[i]; } };
+struct Obj {
+    char p0[0x50]; char layout[0x60]; char layout2[0x60]; char seq[0x14]; Off off;
+    char ind[0x70]; int mode; char p1B4[0xC]; List<5> l0; List<6> l1; List<6> l2; List<2> l3; List<6> l4; List<6> l5; char p5B8[0x2D]; unsigned char f5E5, f5E6, f5E7, f5E8, f5E9;
+};
+struct Names { const char *n[3]; };
+extern "C" {
+extern const char D_089BCD98[1], D_089BCDA0[1], D_089BCDA8[1], D_089BD0C8[1];
+extern Names D_089BCF78[6];
+int func_089585AC(void);
+void func_089A47D8(void *, Obj *);
+int func_089A4A10(void *, const char *);
+void func_088B7218(void *, const char *, const V *);
+void Layout_ShowPartNamed(void *, const char *, int);
+void func_088B73E8(void *, const char *);
+void Layout_Update(void *);
+void MenuIndicator_Update(void *);
+void func_088CD764(void);
+void func_088CFCD4(Obj *o);
+}
+inline void HideAll(Obj *o) {
+    for (unsigned int i = 0; i < 6; i++) {
+        Layout_ShowPartNamed(o->layout, D_089BCF78[i].n[0], 0);
+        Layout_ShowPartNamed(o->layout, D_089BCF78[i].n[1], 0);
+        Layout_ShowPartNamed(o->layout, D_089BCF78[i].n[2], 0);
+    }
+}
+inline void Show(Obj *o, const char *n, const V &p) { Layout_ShowPartNamed(o->layout, n, 1); func_088B7218(o->layout, n, &p); }
+template <int N> inline void ShowList(Obj *o, List<N> &l) {
+    Item *b = l.items; for (int i = 0; i < l.count; i++) { Item *it = &b[i];
+        V p(0.0f, it->f18);
+        Layout_ShowPartNamed(o->layout, it->name[0], 1);
+        func_088B7218(o->layout, it->name[0], &p);
+        Layout_ShowPartNamed(o->layout, it->name[1], 1);
+        func_088B7218(o->layout, it->name[1], &p);
+        Layout_ShowPartNamed(o->layout, it->name[2], 1);
+        func_088B7218(o->layout, it->name[2], &p);
+    }
+}
+void func_088CFCD4(Obj *o)
+{
+    if (!func_089585AC()) func_089A47D8(o->seq, o);
+    Off off = o->off;
+    if (func_089A4A10(o->seq, D_089BCD98) || func_089A4A10(o->seq, D_089BCDA0) || func_089A4A10(o->seq, D_089BCDA8)) {
+        if (o->f5E5 == 1) {
+            V p(off.c * 145.0f, off.d * 21.0f);
+            func_088B7218(o->layout, D_089BD0C8, &p);
+        } else if (o->f5E6 == 1) {
+            V p(off.e * 145.0f, off.f * 21.0f);
+            func_088B7218(o->layout, D_089BD0C8, &p);
+        } else {
+            V p(0.0f, off.a * 21.0f);
+            func_088B7218(o->layout, D_089BD0C8, &p);
+        }
+        for (unsigned int i = 0; i < 6; i++) {
+            Layout_ShowPartNamed(o->layout, D_089BCF78[i].n[0], 1);
+            func_088B73E8(o->layout, D_089BCF78[i].n[0]);
+            Layout_ShowPartNamed(o->layout, D_089BCF78[i].n[1], 1);
+            func_088B73E8(o->layout, D_089BCF78[i].n[1]);
+            Layout_ShowPartNamed(o->layout, D_089BCF78[i].n[2], 1);
+            func_088B73E8(o->layout, D_089BCF78[i].n[2]);
+        }
+        switch (o->mode) {
+        case 0: HideAll(o); ShowList(o, o->l0); break;
+        case 2: HideAll(o); ShowList(o, o->l1); break;
+        case 3: HideAll(o); ShowList(o, o->l2); break;
+        case 4: HideAll(o); ShowList(o, o->l3); break;
+        case 7: HideAll(o); ShowList(o, o->l4); break;
+        case 9: HideAll(o); ShowList(o, o->l5); break;
+        }
+    }
+    Layout_Update(o->layout);
+    Layout_Update(o->layout2);
+    MenuIndicator_Update(o->ind);
+    if (off.g == 1) func_088CD764();
+}

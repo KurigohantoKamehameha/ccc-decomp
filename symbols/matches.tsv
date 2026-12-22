@@ -267,6 +267,8 @@ src/FieldObj_IsWall.cpp	088DECA4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldObj_SetDoor.c	088DBDD0	SNC 1.2.7503.0	-O2
 src/FieldObj_SetSwitch.c	088DCC9C	SNC 1.2.7503.0	-O2
 src/FieldObj_ToggleChocolate.c	088DC08C	SNC 1.2.7503.0	-O2
+src/FieldObj_ToggleJinakoDoor.c	088DC6E4	SNC 1.2.7503.0	-O2
+src/FieldObj_ToggleRaniDoor.c	088DC5DC	SNC 1.2.7503.0	-O2
 src/FieldObj_ToggleShield.c	088DC4CC	SNC 1.2.7503.0	-O2
 src/FieldObj_ToggleShieldLv1.c	088DC19C	SNC 1.2.7503.0	-O2
 src/FieldObj_ToggleShieldLv2.c	088DC2AC	SNC 1.2.7503.0	-O2
@@ -513,6 +515,7 @@ src/ModeSelect_LoadAssets.c	0888DC38	SNC 1.2.7503.0	-O2
 src/ModeSelect_Unload.cpp	0888DE80	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_NewMemory.cpp	088FB428	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_NewTaggedMemory.cpp	088FB470	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Model_ShowShape.c	088FD8D0	SNC 1.2.7503.0	-O3
 src/Money_Add.cpp	08806A64	SNC 1.2.7503.0	-O2 CPP
 src/MoveSelect_LoadAssets.c	088CC63C	SNC 1.2.7503.0	-O2
 src/Movie_DecodeAudio.c	08916FCC	SNC 1.2.7503.0	-O2
@@ -894,6 +897,7 @@ src/cri/criThread_SetPriority.c	08986008	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -
 src/cri/crifsdecomplayla_Create.c	08976B54	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/crifsioutil_RegisterCallbacks.c	08979D40	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/crifsioutil_UnregisterCallbacks.c	08979E58	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
+src/cri/func_0896DDD4.c	0896DDD4	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0896E1CC.c	0896E1CC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0896E498.cpp	0896E498	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0896E4EC.c	0896E4EC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
@@ -3687,6 +3691,7 @@ src/func_088CF9B8.cpp	088CF9B8	SNC 1.2.7503.0	-O2 CPP
 src/func_088CFAFC.cpp	088CFAFC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088CFB44.cpp	088CFB44	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088CFB8C.c	088CFB8C	SNC 1.2.7503.0	-O2
+src/func_088CFCD4.cpp	088CFCD4	SNC 1.2.7503.0	-O2 CPP
 src/func_088D0BA8.cpp	088D0BA8	SNC 1.2.7503.0	-O2 CPP
 src/func_088D0EC0.cpp	088D0EC0	SNC 1.2.7503.0	-O2 CPP
 src/func_088D2EC4.cpp	088D2EC4	SNC 1.2.7503.0	-O2 CPP
@@ -3814,6 +3819,7 @@ src/func_088DB3F4.c	088DB3F4	SNC 1.2.7503.0	-O2
 src/func_088DB440.cpp	088DB440	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DB480.cpp	088DB480	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DB4A4.cpp	088DB4A4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_088DB4C8.c	088DB4C8	SNC 1.2.7503.0	-O2
 src/func_088DB59C.c	088DB59C	SNC 1.2.7503.0	-O2
 src/func_088DB614.cpp	088DB614	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DB688.cpp	088DB688	SNC 1.2.7503.0	-O2
@@ -3826,6 +3832,7 @@ src/func_088DB9D0.cpp	088DB9D0	SNC 1.2.7503.0	-O2
 src/func_088DBA64.cpp	088DBA64	SNC 1.2.7503.0	-O3 CPP
 src/func_088DBC54.c	088DBC54	SNC 1.2.7503.0	-O2
 src/func_088DBCBC.c	088DBCBC	SNC 1.2.7503.0	-O2
+src/func_088DC7EC.c	088DC7EC	SNC 1.2.7503.0	-O2
 src/func_088DCE14.cpp	088DCE14	SNC 1.2.7503.0	-O2
 src/func_088DCF04.cpp	088DCF04	SNC 1.2.7503.0	-O2
 src/func_088DCFEC.c	088DCFEC	SNC 1.2.7503.0	-O2
@@ -3957,6 +3964,7 @@ src/func_088E3E6C.cpp	088E3E6C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E3EA4.cpp	088E3EA4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E3EAC.cpp	088E3EAC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E3F24.c	088E3F24	SNC 1.2.7503.0	-O2
+src/func_088E4048.c	088E4048	SNC 1.2.7503.0	-O2
 src/func_088E40FC.cpp	088E40FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E4118.cpp	088E4118	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E416C.cpp	088E416C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4073,6 +4081,7 @@ src/func_088F07F8.c	088F07F8	SNC 1.2.7503.0	-O2
 src/func_088F0A54.cpp	088F0A54	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088F0A64.c	088F0A64	SNC 1.2.7503.0	-O2
 src/func_088F0CC0.cpp	088F0CC0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_088F0E1C.cpp	088F0E1C	SNC 1.2.7503.0	-O3 CPP
 src/func_088F0F04.c	088F0F04	SNC 1.2.7503.0	-O2
 src/func_088F0FD8.cpp	088F0FD8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088F1018.cpp	088F1018	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4082,6 +4091,7 @@ src/func_088F1C70.c	088F1C70	SNC 1.2.7503.0	-O2
 src/func_088F1D30.c	088F1D30	SNC 1.2.7503.0	-O2
 src/func_088F1EA0.c	088F1EA0	SNC 1.2.7503.0	-O2
 src/func_088F1FF8.c	088F1FF8	SNC 1.2.7503.0	-O2
+src/func_088F2104.cpp	088F2104	SNC 1.2.7503.0	-O2 CPP
 src/func_088F2840.cpp	088F2840	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088F28C0.c	088F28C0	SNC 1.2.7503.0	-O2
 src/func_088F2970.cpp	088F2970	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4206,6 +4216,7 @@ src/func_088FBE10.cpp	088FBE10	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FBE50.c	088FBE50	SNC 1.2.7503.0	-O2
 src/func_088FBEE0.cpp	088FBEE0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FC788.c	088FC788	SNC 1.2.7503.0	-O2
+src/func_088FC820.c	088FC820	SNC 1.2.7503.0	-O2
 src/func_088FC874.cpp	088FC874	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FC894.cpp	088FC894	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FCAD0.cpp	088FCAD0	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4243,6 +4254,7 @@ src/func_088FDE48.cpp	088FDE48	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FDE60.cpp	088FDE60	SNC 1.2.7503.0	-O2 CPP
 src/func_088FDFA0.c	088FDFA0	SNC 1.2.7503.0	-O2
 src/func_088FE1F0.cpp	088FE1F0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_088FE274.c	088FE274	SNC 1.2.7503.0	-O3
 src/func_088FE5A8.c	088FE5A8	SNC 1.2.7503.0	-O2
 src/func_088FE7C8.cpp	088FE7C8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088FE7D0.cpp	088FE7D0	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4965,6 +4977,7 @@ src/func_0894E5B4.cpp	0894E5B4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0894E608.cpp	0894E608	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0894E624.c	0894E624	SNC 1.2.7503.0	-O2
 src/func_0894FFBC.c	0894FFBC	SNC 1.2.7503.0	-O2
+src/func_089506D0.cpp	089506D0	SNC 1.2.7503.0	-O2 CPP
 src/func_08951308.c	08951308	SNC 1.2.7503.0	-O2
 src/func_089523CC.c	089523CC	SNC 1.2.7503.0	-O2
 src/func_08952B20.c	08952B20	SNC 1.2.7503.0	-O2
@@ -5009,6 +5022,7 @@ src/func_08954F38.c	08954F38	SNC 1.2.7503.0	-O2
 src/func_08955020.cpp	08955020	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08955060.cpp	08955060	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089550DC.cpp	089550DC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_0895511C.c	0895511C	SNC 1.2.7503.0	-O2
 src/func_089552A4.c	089552A4	SNC 1.2.7503.0	-O2
 src/func_08955380.cpp	08955380	SNC 1.2.7503.0	-O2
 src/func_08955400.c	08955400	SNC 1.2.7503.0	-O2
@@ -5425,6 +5439,7 @@ src/func_089620E0.cpp	089620E0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08963640.cpp	08963640	SNC 1.2.7503.0	-O3 CPP
 src/func_08963A2C.cpp	08963A2C	SNC 1.2.7503.0	-O3 CPP
 src/func_089644BC.cpp	089644BC	SNC 1.2.7503.0	-O2 CPP
+src/func_08964858.cpp	08964858	SNC 1.2.7503.0	-O2 CPP
 src/func_08965288.cpp	08965288	SNC 1.2.7503.0	-O2 CPP
 src/func_089656F4.c	089656F4	SNC 1.2.7503.0	-O2
 src/func_0896577C.cpp	0896577C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6085,6 +6100,7 @@ src/gu/sceGuTexProjMapMode.c	08997234	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -fr
 src/gu/sceGuTexScale.c	0899663C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/gu/sceGuTexSync.c	0899726C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/gu/sceGuTexWrap.c	089971B8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
+src/libc/Crt_Start.c	0896D6E4	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/libc/__errno.cpp	0898C338	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/__malloc_lock.cpp	08992034	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/__malloc_unlock.cpp	08992070	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6105,6 +6121,7 @@ src/libc/fabs.cpp	089887D0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/fabsf.cpp	08988F5C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/fmod.c	0898911C	SNC 1.2.7503.0	-O2
 src/libc/fprintf.c	0898C4C8	SNC 1.2.7503.0	-O2
+src/libc/func_0896DCF4.c	0896DCF4	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/libc/func_08988028.cpp	08988028	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_08988230.cpp	08988230	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_0898824C.cpp	0898824C	SNC 1.2.7503.0	-O2 -Xc=cp

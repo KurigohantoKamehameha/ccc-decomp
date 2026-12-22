@@ -668,6 +668,18 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   test the `bool` (func_089A5238). An unused 16-byte hole at the bottom of the frame is an unused local kept by a pointer
   (`u64 pad[2]; u64 *pp = pad;`, or two aligned vectors in Pad_Update).
 
+- A stack struct with an unused holder pointer (`P *pv = &v;`) gets its address materialised at the declaration, which
+  moves the stores around it (func_088F2104).
+- `mul.s f, K, x` with the constant first is `float r = K; r *= x;`, for example in an inline helper (func_089506D0).
+- `((g << 8 | r) | a << 24) | b << 16` in the asm is a colour packed as `((a << 24) | (b << 16)) | ((g << 8) | r)`.
+- `lbu; andi 0xFF` before an int to float conversion is a value passed through an inline `float f(unsigned char v)`.
+- A struct copied member by member with a trailing `lbu/sb` is a C++ copy constructor that lists every member
+  (func_088CFCD4). The loops there index through a base local: `Item *b = l.items; Item *it = &b[i];`.
+- Loops with the same body can still differ in `x[n] = v; n++;` against `x[n++] = v;`.
+- When only the numbering of s-registers differs, a dead `= 0` on the locals in the order of the target's registers
+  usually fixes it (func_0895511C, func_088E4048).
+- The C runtime start code reads weak symbols (`extern int x __attribute__((weak)); if (&x)`), built with GCC 3.3.3 `-O3`.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
