@@ -105,7 +105,12 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   deleting destructor.
 - Battle_UnitAt(b->units, i) keeps `addiu base, 0xF4` (decayed array) — use it for units[].
 - Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F) with `int z = 0;` as a local.
-- An unreachable `b .; nop` after a function comes from EDG `delete p` inside `if (p)`.
+- An unreachable `b .; nop` after a function comes from a zero test repeated directly inside the same test, where
+  the inner one has an `else` (or a second `return`) that can never run: SNC drops the dead arm and leaves an empty
+  loop at the end of the function. A virtual `delete p` inside `if (p)` does it, and so does an inline accessor:
+  `inline E *Data(S *s) { if (s->data) return s->data; return 0; }` used as `if (s->data) { delete[] Data(s); ... }`
+  (func_0880F730, func_08840294). A repeated `if (u->f14 < 2)` works too (func_08849080). Other code between the two
+  tests, or `? :` instead of if/else, did not give the tail in small tests.
 - %lo folded into a load (lw x, %lo(sym)(reg)) vs separate addiu depends on how the global is accessed
   (array index vs pointer); try both.
 
