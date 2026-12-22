@@ -4252,6 +4252,7 @@ src/func_089077D8.cpp	089077D8	SNC 1.2.7503.0	-O2 -Xc=cp -Xsched=1
 src/func_08907810.cpp	08907810	SNC 1.2.7503.0	-O2 -Xc=cp -Xsched=1
 src/func_08907858.cpp	08907858	SNC 1.2.7503.0	-O2 -Xc=cp -Xsched=1
 src/func_089078A0.cpp	089078A0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_089078BC.cpp	089078BC	SNC 1.2.7503.0	-O2 CPP
 src/func_08908C34.c	08908C34	SNC 1.2.7503.0	-O2
 src/func_08908CB8.cpp	08908CB8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08908D18.cpp	08908D18	SNC 1.2.7503.0	-O2 -Xc=cp

@@ -638,6 +638,15 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   (`Count c; c.v = n; return c.v;`, func_0895AA60).
 - `sltu`/`sltiu` results without `andi 0xFF`, with the field loaded again for the second test, come from inline
   accessors that return `int` or `unsigned` instead of `bool` (func_08953B00).
+- Counts or pointers read in source order before a constant is set (a load, then `i = 0`, where ours swaps them): mark
+  the field `volatile` (func_089078BC, `volatile int partCount`). The undocumented switch `-Xdefvol` treats every
+  field that way. With `-O2 -Xsched=1 -Xdefvol -Xalias=0` seven functions from 0x0890776C to 0x089078BC match under one
+  set of flags, so it is probably what that source file was built with.
+- Only the order of argument registers differs before a call that also takes a float (`addiu a2; move a1; addiu a3`
+  where ours sets a3 first): the float is in another place in the parameter list. It always goes in f12, so the
+  callee does not show the position; only the scheduling in the caller does. Try each position in the prototype.
+- `beql i, first` where ours has `beql first, i`: make one of the two compared variables `unsigned`.
+- `if (f(...) == true)` with a hoisted `1` in a saved register means the callee was declared `int`; declare it `bool`.
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two

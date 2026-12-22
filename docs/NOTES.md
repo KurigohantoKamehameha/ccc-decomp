@@ -1137,7 +1137,6 @@ register differences.
 Near misses (drafts outside the repo, instructions off after aligning both listings):
 - func_0893F334, func_0894EF4C, func_088F4E08, func_08962110: 2 each.
 - func_088FB4B8 2: a nop in the delay slot and `sw a1`, ours copies a1 to a0 first.
-- func_089078BC 2: the parts pointer is loaded before the counter is zeroed, ours after.
 - func_08912388 2: ours swaps the two arguments through a2, two instructions longer.
 - func_0890B6E8 6: D_08A29B10 is loaded into v0 and moved to a0, ours loads a0 directly.
 - func_089555BC 7, func_0894D680 10: the index is stored through a copy of the pool pointer made in the delay slot.
@@ -1148,3 +1147,6 @@ Near misses (drafts outside the repo, instructions off after aligning both listi
 - func_088C3678 36: f14 and f15 swapped in two sprites, and the setup before the digit loop.
 
 tools/sdiff.py has no `O3` flag: it compiles with -O2 without a warning. Use tools/bt.py for `-O3` tests.
+
+func_089078BC matched with `-O2 CPP` and a volatile count. It also matches without it under `-O2 -Xsched=1 -Xdefvol
+-Xalias=0`, like its six neighbours from 0x0890776C; see the end of the pattern list in docs/MATCHING.md.
