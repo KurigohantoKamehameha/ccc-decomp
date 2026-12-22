@@ -1,0 +1,76 @@
+extern "C" {
+struct V { float x, y; int z, w; } __attribute__((aligned(16)));
+struct P2 { int x, y; };
+struct F2 { float x, y; };
+struct S { char p[0x60]; char lay[0x190]; char f1F0[0x9C]; char f28C[0x10]; int f29C; void *f2A0; char f2A4[4]; char seq[0x68]; P2 f310, f318, f320; char q[0x14]; int f33C; };
+extern const char D_089B7FB8[1], D_089B8364[1]; extern int D_08A2DA14; extern F2 D_08A2DA20;
+int func_089A2444(void *, const char *); int func_088BB204(int); int func_088BB2A4(int); int func_088BB250(int); void func_088B7218(void *, const char *, V *); int Se_Play(int); void func_0889CA0C(void *, float, float, float, int, int);
+void *func_0888FA2C(S *, int); int func_0888FBAC(S *, void *, P2 *); int func_089A20B0(void *, int);
+inline void Show(S *s, float x, float y, float z) { func_0889CA0C(s->f1F0, x, y, z, 0xFFB2E463, 0xFF323800); }
+bool NameEntry_UpdateCursor(S *s)
+{
+    if (!func_089A2444(s->seq, D_089B7FB8)) {
+        if (func_088BB204(-1)) {
+            if (s->f310.x == 0) {
+                int y = s->f310.y;
+                if (y >= 0 && y < 3) {
+                    s->f33C = y;
+                    V v;
+                    v.x = 0.0f;
+                    v.y = y * 21.0f;
+                    func_088B7218(s->lay, D_089B8364, &v);
+                    s->f318 = s->f310;
+                    Se_Play(3);
+                    Show(s, 101.0f, 0.0f, 0.0f);
+                    return true;
+                }
+            }
+        } else if (func_088BB2A4(0)) {
+            if (s->f33C == 3) {
+                s->f33C = 0;
+                s->f310 = s->f320;
+                Show(s, 101.0f, 0.0f, 0.0f);
+                Se_Play(6);
+                return true;
+            } else if (s->f33C == 0) {
+                void *t = s->f2A0 = func_0888FA2C(s, 0);
+                if (t) {
+                    P2 at;
+                    at.x = 0;
+                    at.y = 0;
+                    if (func_0888FBAC(s, t, &at) == 1) {
+                        if (!D_08A2DA14) {
+                            D_08A2DA14 = 1;
+                            D_08A2DA20.x = 19.0f;
+                            D_08A2DA20.y = 19.0f;
+                        }
+                        s->f29C = 0;
+                        s->f33C = 3;
+                        int n = func_089A20B0(s->f28C, at.x);
+                        int rows = n / 20 + (n % 20 > 0);
+                        if (rows >= 6)
+                            Show(s, 101.0f, rows * 17.6f, rows);
+                        else
+                            Show(s, 101.0f, 0.0f, 0.0f);
+                        s->f320 = s->f310;
+                        s->f310.x = 1;
+                        s->f310.y = 0;
+                        Se_Play(6);
+                        return true;
+                    }
+                }
+                Se_Play(7);
+            }
+        } else if (func_088BB250(0)) {
+            if (s->f33C == 3) {
+                s->f33C = 0;
+                s->f310 = s->f320;
+                Show(s, 101.0f, 0.0f, 0.0f);
+                Se_Play(5);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+}
