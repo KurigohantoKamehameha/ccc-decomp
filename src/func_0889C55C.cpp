@@ -1,0 +1,120 @@
+struct Info { int a, b; unsigned char c, d; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d) {} };
+struct Dlg { char p[0x48]; void *f48; };
+struct S { char p[0x50]; char lay[0xFC]; char seq[0x10]; unsigned int state; Info info; char q[0x134]; int f2A0, f2A4, f2A8, f2AC, f2B0, f2B4; };
+extern "C" {
+extern const char D_089B8EE0[1], D_089B8EC8[1]; extern Dlg *D_08A29B10;
+void func_089A2E18(void *, Info *); void func_089A2E10(void *, int); void func_089A2DD0(void *, const char *, int); void func_0889B5A8(S *); int func_0889B5F8(S *); int func_088BB204(int); int func_088BB250(int); int func_088BAF50(Info *, int, int);
+void Layout_PlayMotion(void *, int, bool, bool); int Layout_IsMotionEnd(void *); void Layout_ResetParts(void *); void func_08914454(void *, int); int func_08914714(Dlg *); int Se_Play(int); void func_0880779C(int); void func_08807AD8(int, int, int); int func_088B6CB4(void *, int);
+void func_0889C55C(S *s)
+{
+    int m9 = 0;
+    switch (s->state)
+    {
+    case 0:
+        {
+            Info i = s->info;
+            i.c = 1;
+            func_089A2E18(s->seq, &i);
+            func_0889B5A8(s);
+            func_089A2E10(s->seq, 1);
+            break;
+        }
+    case 1:
+        {
+            Info i = s->info;
+            if (func_088BB204(-1))
+            {
+                switch (i.a)
+                {
+                case 1:
+                    int m1 = func_0889B5F8(s);
+                    Layout_PlayMotion(s->lay, m1, 1, 0);
+                    func_089A2E10(s->seq, 4);
+                    func_08914454(D_08A29B10->f48, 2);
+                    Se_Play(3);
+                    break;
+                case 0:
+                    {
+                        func_089A2E10(s->seq, 2);
+                        int eqzqk = s->f2A0;
+                        int m = 1;
+                        int three = 3;
+                        if (2 == eqzqk)
+                            m = 0;
+                        else
+                            if (three == eqzqk)
+                            {
+                                int yv7743 = 2;
+                                m = yv7743;
+                                func_0880779C(1);
+                            }
+                        int m2 = func_0889B5F8(s);
+                        Layout_PlayMotion(s->lay, m2, 1, 0);
+                        Se_Play(3);
+                        func_08807AD8(m, s->f2B0, s->f2B4);
+                        func_08914454(D_08A29B10->f48, 0);
+                        func_0880779C(0);
+                        break;
+                    }
+                }
+            }
+            else
+                if (func_088BB250(0))
+                {
+                    i.c = 0;
+                    func_089A2DD0(s->seq, D_089B8EE0, 0);
+                    Se_Play(5);
+                }
+                else
+                    if (func_088BAF50(&i, s->f2A8, 0))
+                    {
+                        if (0 == i.a)
+                        {
+                            Layout_PlayMotion(s->lay, 2, 1, 0);
+                            Layout_ResetParts(s->lay);
+                        }
+                        else
+                            if (i.a == 1)
+                            {
+                                Layout_PlayMotion(s->lay, 1, 1, 0);
+                                Layout_ResetParts(s->lay);
+                            }
+                    }
+            func_089A2E18(s->seq, &i);
+            func_0889B5A8(s);
+            break;
+        }
+    case 2:
+        if (!func_08914714(D_08A29B10))
+        {
+            int z_m3 = func_0889B5F8(s);
+            Layout_PlayMotion(s->lay, z_m3, 1, 1);
+            func_089A2E10(s->seq, 3);
+        }
+        break;
+    case 3:
+        {
+            m9 = func_0889B5F8(s);
+            if (func_088B6CB4(s->lay, m9) == 1)
+                func_089A2E10(s->seq, 1);
+        }
+        break;
+    case 4:
+        if (!func_08914714(D_08A29B10))
+        {
+            int m4 = func_0889B5F8(s);
+            Layout_PlayMotion(s->lay, m4, 1, 1);
+            func_089A2E10(s->seq, 5);
+        }
+        break;
+    case 5:
+        if (Layout_IsMotionEnd(s->lay))
+            func_089A2E10(s->seq, 1);
+        break;
+    case 6:
+        if (1 == Layout_IsMotionEnd(s->lay))
+            func_089A2DD0(s->seq, D_089B8EC8, 0);
+        break;
+    }
+}
+}

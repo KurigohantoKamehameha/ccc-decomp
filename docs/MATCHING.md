@@ -281,7 +281,8 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   `-O3` (same as -O2 plus fcm=2 and mopt=4; `#pragma control fcm=2` reproduces it for testing).
   ScriptOp_19 only matches this way. In a test, all 2406 matched game functions that could be checked, and the
   other script ops, compile to the same bytes with -O2 and -O3, so -O2 matches do not show that a file was
-  built with -O2; the whole game may well be -O3. Try `-O3` on every stuck function that has a loop with
+  built with -O2. It is probably a mix per file: Proc_UpdateInput has such a loop but the target keeps the
+  vector in memory, which only -O2 gives. Try `-O3` on every stuck function that has a loop with
   vectors or struct fields: func_0882E420 went from 83 differences to 0 with it. In bt.py use `//== NAME O3`
   (C++), `O3C` (C) or `O3X` (old dialect).
 - SNC allocates stack slots for unused locals. A 16-byte hole in the target frame that nothing touches
