@@ -1,0 +1,66 @@
+#include "game/save.h"
+struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(float a, float b, float c) : x(a), y(b), z(c) {} };
+struct Cam { char p[0x330]; V f330, f340; char q[0x30]; V f380; };
+extern "C" {
+extern void *D_08A291F8; extern int D_08A29200, D_08A29204; extern void *D_08A29208; extern Cam *D_08A27468; extern void *g_Sound;
+extern char D_089BB41C[1], D_089BB43C[1], D_089BB45C[1], D_089BB478[1], D_089BB494[1], D_089BB4AC[1];
+int LayoutRes_Load(void *, int, int); int TexBank_Load(void *, int, int); int ResTable_Add(void *, int); void *LayoutRes_Get(int, int);
+void func_088E4E24(void *, V *); void Mob_SetFrame(void *, int); void func_088E4C00(void *, int); void FileRef_Load(void *, void *, void *);
+void *File_Load(void *, int, int, int, int, int); void func_089565E8(void *, int, int); void func_0882FBE0(Cam *, int, int); void func_0882C544(Cam *, float); void func_0882E114(Cam *, float);
+int func_089564A4(void); void func_0895644C(void); void *Mem_New(unsigned); void Title_Ctor(void *); void func_088B4D98(void *); void Save_Reset(void);
+void func_08912FF4(void *, unsigned char); void func_08913094(void *, unsigned char); void func_0896C324(int);
+inline unsigned char Se() { return g_Save.config.f48; }
+inline unsigned char Bg() { return g_Save.config.f4C; }
+struct Snd { void Se(unsigned char v) { func_08912FF4(this, v); } void Bg(unsigned char v) { func_08913094(this, v); } };
+inline Snd *g_Snd() { return (Snd *)g_Sound; }
+void Title_LoadAssets(void)
+{
+    V pos;
+    pos.x = 240.0f;
+    pos.y = 136.0f;
+    pos.z = 0.0f;
+    if (!D_08A291F8) {
+        LayoutRes_Load(D_089BB41C, 0x43, 1);
+        LayoutRes_Load(D_089BB43C, 0x42, 1);
+        TexBank_Load(D_089BB45C, 0x10E, 0);
+        ResTable_Add(D_089BB478, 0x1B);
+        func_088E4E24(LayoutRes_Get(0x43, 1), &pos);
+        Mob_SetFrame(LayoutRes_Get(0x43, 1), 0x10E);
+        func_088E4C00(LayoutRes_Get(0x43, 1), 6);
+        func_088E4E24(LayoutRes_Get(0x42, 1), &pos);
+        Mob_SetFrame(LayoutRes_Get(0x42, 1), 0x10E);
+        func_088E4C00(LayoutRes_Get(0x42, 1), 0);
+        FileRef_Load(D_089BB494, &D_08A29200, &D_08A29204);
+        D_08A29208 = File_Load(D_089BB4AC, 0, 0, -1, 0, 0);
+        func_089565E8(D_08A29208, 1, 0);
+        if (D_08A27468) {
+            func_0882FBE0(D_08A27468, 5, 0);
+            V a;
+            a.x = 0.0f;
+            a.y = 0.0f;
+            a.z = 10.0f;
+            D_08A27468->f340 = a;
+            a.z = 0.0f;
+            D_08A27468->f330 = a;
+            func_0882C544(D_08A27468, 0.7853982f);
+            V c(0.0f, 0.0f, 0.0f);
+            D_08A27468->f380 = c;
+            func_0882E114(D_08A27468, 0.0f);
+        }
+        if (!func_089564A4())
+            func_0895644C();
+        void *r = 0;
+        void *p = Mem_New(0xB0);
+        if (p) {
+            Title_Ctor(p);
+            r = p;
+        }
+        D_08A291F8 = r;
+        func_088B4D98(r);
+        Save_Reset();
+        g_Snd()->Se(g_Save.config.f48);
+        g_Snd()->Bg(g_Save.config.f4C);
+        func_0896C324(1);
+    }
+}
+}
