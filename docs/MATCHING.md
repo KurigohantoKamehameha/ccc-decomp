@@ -620,6 +620,15 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Array helpers: `addu rX, index, base` (index first) needs the array itself in the expression, so make the
   table a template argument or index the global directly; an `int *table` parameter gives base first
   (func_0880AFA0).
+- Parameters spilled to the stack (`sw a0/a1, N(sp)` after a branch, reloaded after a call, no s-registers): copy the
+  parameters to locals before the test, test the local, build a two-field holder and read the values back:
+  `int g = flags; Obj *q = self; if (q) { Holder h(q, g); f(h.self); q = h.self; g = h.flags; ... }`
+  (func_08915154, func_08890BCC). The holder's constructor must assign in its body, not in an initialiser list; the
+  order of those assignments is the order of the stores. In a loop, make a new holder in each pass (func_08912FB4).
+- A counter kept in t0 and moved to v0 only at the end is returned through a one-field struct
+  (`Count c; c.v = n; return c.v;`, func_0895AA60).
+- `sltu`/`sltiu` results without `andi 0xFF`, with the field loaded again for the second test, come from inline
+  accessors that return `int` or `unsigned` instead of `bool` (func_08953B00).
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two

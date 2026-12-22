@@ -1112,18 +1112,29 @@ func_089033C8, func_08909E30, func_0890F790, func_08941E10, func_08942560, func_
 func_08943198, func_0894A588, func_0894C218. The new patterns are at the end of the pattern list in
 docs/MATCHING.md.
 
-Dead end so far: these store a parameter to the stack after a branch, or load a `%hi` again, where ours uses a
-saved register. Holder objects (`R<T>`) bring some of them to 2 differences but never to 0. Do not spend time on them
-without a new idea: func_088C0FA4, func_088E1A24, func_088E1AAC, func_088FB4B8, func_0890D438, func_08912FB4,
-func_08915154, func_089172BC, func_08943878, func_08943914, func_089555BC, func_0895576C, func_0895644C,
-func_089564D0, func_08956594, Sound_FreeBank.
+Retry of the functions under 128 bytes (skipping VFPU and CRT): func_08915154, func_08912FB4, func_0895AA60 and
+func_08953B00 matched, all `-O2 CPP`. The first two keep values on the stack where a plain draft uses
+saved registers, so that group is not a dead end: see "Parameters spilled to the stack" in docs/MATCHING.md. Not yet retried with that recipe:
+func_088E1A24, func_088E1AAC, func_0890D438, func_089172BC, func_08943878, func_08943914, func_0895576C,
+Sound_FreeBank.
+
+`%hi` loaded again after a branch where ours keeps it in s0: func_089564D0, func_08956594, func_0895644C,
+func_08956524, func_088C0FA4. Still unsolved. Pragma control variables 0 to 5, the `-X` options, early returns,
+loops, switches, inline helpers and destructors were tested on some of them and none reproduces it. For func_089564D0, reading the test
+through a constant address (`*(int *)0x08AF0CE0`) and the body through the symbol gives the right shape with 3
+register differences.
 
 Near misses (drafts outside the repo, instructions off after aligning both listings):
-- func_0893F334, func_0894EF4C, func_089078BC, func_088F4E08, func_08962110: 2 each.
-- func_0895AA60 3, func_0895FC54 5, func_088E2170 6, func_088F0E1C 6, func_08953B00 6, func_089A56C4 7.
+- func_0893F334, func_0894EF4C, func_088F4E08, func_08962110: 2 each.
+- func_088FB4B8 2: a nop in the delay slot and `sw a1`, ours copies a1 to a0 first.
+- func_089078BC 2: the parts pointer is loaded before the counter is zeroed, ours after.
+- func_08912388 2: ours swaps the two arguments through a2, two instructions longer.
+- func_0890B6E8 6: D_08A29B10 is loaded into v0 and moved to a0, ours loads a0 directly.
+- func_089555BC 7, func_0894D680 10: the index is stored through a copy of the pool pointer made in the delay slot.
+- func_0895FC54 5, func_088E2170 6, func_088F0E1C 6, func_089A56C4 7.
 - func_088F1120 8: in switch cases 0 and 1 the data pointer belongs in a1 and the count in a0, ours are swapped.
   One merged body for both cases gives the right registers but the wrong block order. About 500 forms tried.
-- func_08964070 8, Atrac_Decode 8, func_08958E48 8, func_08912388 9, func_0894D680 9, func_089A6290 10.
+- func_08964070 8, Atrac_Decode 8, func_08958E48 8, func_089A6290 10.
 - func_088C3678 36: f14 and f15 swapped in two sprites, and the setup before the digit loop.
 
 tools/sdiff.py has no `O3` flag: it compiles with -O2 without a warning. Use tools/bt.py for `-O3` tests.
