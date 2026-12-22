@@ -1,0 +1,183 @@
+struct PMF { int off; void *fn; };
+struct Pair { int a; float b; };
+struct St { char p[0x10]; int f10; Pair f14; bool f1C, f1D; };
+struct S { char p[0x120]; char l120[0x60]; char l180[0x30C]; int f48C, f490, f494, f498; bool f49C; bool Is(int k) const { return f48C == k; } char q[0x17]; St st; };
+extern "C" {
+void func_08889F84(void);
+void func_0888B2F0(void *);
+void Layout_ResetParts(void *);
+void Layout_PlayMotion(void *, int, int, int);
+extern const char *D_08A28BC8[4];
+void Layout_ShowPartNamed(void *, const char *, bool);
+void func_088B7FF8(void *);
+int func_0888AEC0(S *);
+void func_089A189C(void *, const Pair *);
+void func_089A1894(void *, int);
+void Se_Play(int);
+void MainMenu_ResetAndReleaseEquip(void);
+int Layout_IsMotionEnd(void *);
+bool func_088BB204(int);
+bool Flag_Get(int);
+void func_089A1854(void *, const PMF &, bool);
+extern const PMF D_089B76C0, D_089B76C8, D_089B76D0, D_089B76D8, D_089B76E0;
+bool func_088BB250(int);
+void func_088B7F60(void *, float, float);
+int func_088BAF50(int *, int, int);
+int func_088B8044(void *);
+void func_0888B300(void *);
+void func_08889FA0(void);
+void GameState_Set(int);
+void func_088A2AB4(void);
+void MainMenuPacks_Release(void);
+void Equip_ReleasePack(void);
+void func_0888B308(void *);
+}
+extern "C" void func_0888C360(S *s)
+{
+    switch (s->st.f10) {
+    case 0:
+        int one = 1;
+        if (s->f49C == one) {
+            func_08889F84();
+            Pair t = s->st.f14;
+            if (t.a == -1) {
+                func_0888B2F0(s->l120);
+                Layout_ResetParts(s->l120);
+                Layout_PlayMotion(s->l120, 0, 1, 0);
+                for (unsigned int i = 0; i < 4; i++)
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[i], true);
+                Layout_PlayMotion(s->l180, 0, 1, 0);
+                func_088B7FF8(s->l180);
+                switch (func_0888AEC0(s)) {
+                case 0:
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[1], true);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[3], true);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[0], false);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[2], false);
+                    break;
+                case 1:
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[0], true);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[3], true);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[1], false);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[2], false);
+                    break;
+                case 2:
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[0], true);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[2], true);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[1], false);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[3], false);
+                    break;
+                }
+                t.a = 0;
+                func_089A189C(&s->st, &t);
+                func_089A1894(&s->st, 1);
+                Se_Play(0);
+            } else if (s->st.f1C == one)
+                MainMenu_ResetAndReleaseEquip();
+            else {
+                t.a = 0;
+                func_089A189C(&s->st, &t);
+                func_089A1894(&s->st, 3);
+            }
+        }
+        break;
+    case 1:
+        if (Layout_IsMotionEnd(s->l120) == 1) {
+            s->st.f1D = 1;
+            Layout_PlayMotion(s->l120, 2, 1, 0);
+            func_089A1894(&s->st, 2);
+        }
+        break;
+    case 2:
+        if (Layout_IsMotionEnd(s->l120) == 1)
+            func_089A1894(&s->st, 3);
+        break;
+    case 3:
+        bool ok = func_088BB204(-1);
+        if (ok) {
+            int unit = 1;
+            if (s->f48C == unit && Flag_Get(0x43))
+                ok = false;
+            if (ok)
+                Se_Play(3);
+            else
+                Se_Play(7);
+        }
+        if (ok) {
+            switch (s->f48C) {
+            case 0:
+                func_089A1854(&s->st, D_089B76C0, false);
+                break;
+            case 1:
+                func_089A1854(&s->st, D_089B76C8, false);
+                break;
+            case 2:
+                func_089A1854(&s->st, D_089B76D0, false);
+                break;
+            case 3:
+                func_089A1854(&s->st, D_089B76D8, false);
+                break;
+            case 4:
+                func_089A1854(&s->st, D_089B76E0, false);
+                break;
+            }
+        } else if (func_088BB250(1)) {
+            s->st.f1D = 0;
+            func_088B7F60(s->l120, 1.0f, 0.25f);
+            func_088B7F60(s->l180, 1.0f, 0.25f);
+            func_089A1894(&s->st, 4);
+            Se_Play(5);
+        } else {
+            int sel = s->f48C;
+            int r = func_088BAF50(&sel, 4, 0);
+            if (sel != s->f48C) {
+                unsigned int limit = 1;
+                int dir = -1, m = -1;
+                if (r == limit)
+                    dir = 0;
+                else if (r == 2)
+                    dir = 1;
+                int now = sel;
+                switch (now) {
+                case 0:
+                    m = 2;
+                    break;
+                case 1:
+                    m = 3;
+                    break;
+                case 2:
+                    m = 4;
+                    break;
+                case 3:
+                    m = 5;
+                    break;
+                case 4:
+                    m = 6;
+                    break;
+                }
+                s->f48C = now;
+                Layout_PlayMotion(s->l120, m, 1, 0);
+                s->f494 = dir;
+            }
+        }
+        break;
+    case 4:
+        if (func_088B8044(s->l120) == 1) {
+            s->f49C = false;
+            func_089A1894(&s->st, 0);
+            func_088B7FF8(s->l120);
+            func_088B7FF8(s->l180);
+            Pair t = s->st.f14;
+            t.a = -1;
+            func_089A189C(&s->st, &t);
+            func_0888B300(s->l120);
+            func_08889FA0();
+            GameState_Set(0);
+            func_088A2AB4();
+            MainMenuPacks_Release();
+            Equip_ReleasePack();
+        }
+        break;
+    }
+    func_0888B308(s->l120);
+}
