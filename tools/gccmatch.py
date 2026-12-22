@@ -17,6 +17,9 @@ FLAGSETS = os.environ.get('GCC_FLAGSETS', 'gcc171 -O2 -G0|gcc131 -O2 -G0').split
 NAMES = {'gcc131': 'Sony psp-gcc 1.3.1 (GCC 3.3.3)', 'gcc171': 'Sony psp-gcc 1.7.1 (GCC 3.3.3)',
          'gcc33': 'GCC 3.3.3 PSP build (tools/gcc33)'}
 
+HELPERS = {'__adddf3': 0x089948A0, '__subdf3': 0x08994908, '__muldf3': 0x0899497C, '__divdf3': 0x08994CF4,
+           '__floatsidf': 0x0899510C}
+
 def to_c(src):
     src = re.sub(r'\b(D_[0-9A-F]{8})\[\]', r'\1[1]', src)
     return src
@@ -60,7 +63,8 @@ def main():
                     if w not in cands[f]:
                         cands[f].append(w)
     done = {os.path.splitext(p)[0] for p in os.listdir(outdir)}
-    addrs = lm.sym_addrs()
+    addrs = dict(HELPERS, **lm.sym_addrs())
+    helpers = {n for n in addrs if n.startswith('__')}
     jobs, labels = [], {}
     for f, vs in cands.items():
         if f in done:
@@ -73,6 +77,7 @@ def main():
                 lab.append((fl, v))
         for s in srcs:
             names.update(re.findall(r'\b[A-Za-z_]\w*\b', s))
+        names.update(helpers)
         labels[f] = lab
         jobs.append({'f': f, 'words': ws, 'vram': vram, 'srcs': srcs,
                      'addrs': {n: addrs.get(n, int(n[-8:], 16) if re.match(r'(D|func)_[0-9A-F]{8}$', n) else None) for n in names if n in addrs or re.match(r'(D|func)_[0-9A-F]{8}$', n)}})

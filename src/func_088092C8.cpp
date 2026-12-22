@@ -62,7 +62,7 @@ void func_088092C8(Actor *a, int state, float y)
     p.y += 0.01f;
     int al = (float)(unsigned int)((color >> 24) & 0xFF) * ((float)a->alpha / 255.0f);
     int col = (al & 0xFF) << 24 | ((color >> 16) & 0xFF) << 16 | ((color >> 8) & 0xFF) << 8 | (color & 0xFF);
-    func_088F8FE4(0, a->sh->f10 * 0.5f * D_089A8078, &p, 12, col, 0);
+    func_088F8FE4(0, a->sh->f10 * 0.5f / D_089A8078, &p, 12, col, 0);
     if (state)
         sceGuSetAllStatus(st);
 }
