@@ -1114,9 +1114,19 @@ docs/MATCHING.md.
 
 Retry of the functions under 128 bytes (skipping VFPU and CRT): func_08915154, func_08912FB4, func_0895AA60 and
 func_08953B00 matched, all `-O2 CPP`. The first two keep values on the stack where a plain draft uses
-saved registers, so that group is not a dead end: see "Parameters spilled to the stack" in docs/MATCHING.md. Not yet retried with that recipe:
-func_088E1A24, func_088E1AAC, func_0890D438, func_089172BC, func_08943878, func_08943914, func_0895576C,
-Sound_FreeBank.
+saved registers, so that group is not a dead end: see "Parameters spilled to the stack" in docs/MATCHING.md. The same
+recipe then matched func_0895576C, func_089172BC, func_08910F84 and func_088FDE60 (`-O2 CPP`).
+
+Open functions from that group. The original looks like it saves registers around each call, which a holder only
+partly reproduces:
+- func_088E1A24 4 (func_088E1AAC has the same code), func_08947D80 18, func_0890D438 19: `move a0, v0` belongs before the reload from
+  the stack, ours loads first. `delete` with a class operator delete uses saved registers instead.
+- func_08943914 4: only the order of the five stores at the start.
+- func_08943878 5: registers only, with the pool read through a constant address in the test.
+- func_08918290 9, Sound_FreeBank 8, func_088F0904 34.
+- func_088C0590 10, func_08912E54 54: a hoisted constant is loaded again after the call and the hoisted copy is dead.
+Sweep of 110 `-X` variables with values 0 to 3 on eight natural drafts from this group: 178 of the 440 settings do
+not compile, and none of the others matches any of the eight.
 
 `%hi` loaded again after a branch where ours keeps it in s0: func_089564D0, func_08956594, func_0895644C,
 func_08956524, func_088C0FA4. Still unsolved. Pragma control variables 0 to 5, the `-X` options, early returns,

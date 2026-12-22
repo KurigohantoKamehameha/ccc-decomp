@@ -1,0 +1,77 @@
+struct TexEntry { char pad0[0x20]; int f20; char pad24[0xC]; };
+struct ModelData { int f0, f4; int texCount; TexEntry *tex; char pad10[0x38]; int flags; int f4C; int *resources; };
+struct Model { int f0; ModelData *data; char pad8[0x220]; unsigned char tagged; };
+extern "C" {
+int *Model_NewTaggedMemory(Model *, int);
+int *Model_NewMemory(Model *, int);
+void *memset(void *, int, unsigned);
+int TexBank_CreateResource(int);
+}
+struct Holder {
+    int c, b, i, size;
+    Holder() {}
+    Holder &Size(int s) { size = s; return *this; }
+    Holder &Loop(int i_, int b_, int c_) { i = i_; b = b_; c = c_; return *this; }
+};
+inline void *Clear(int *q, unsigned size)
+{
+    int *a = q;
+    unsigned n = size;
+    return memset(a, 0, n);
+}
+extern "C" void func_088FDE60(Model *s)
+{
+    Holder h;
+    ModelData *m = s->data;
+    if (m && !m->resources) {
+        int c;
+        int *q;
+        c = m->texCount * 4;
+        if (s->tagged) {
+            h.Size(c);
+            int *p = Model_NewTaggedMemory(s, c);
+            m = s->data;
+            c = h.size;
+            m->resources = p;
+            m = s->data;
+            q = m->resources;
+        } else {
+            h.Size(c);
+            int *p = Model_NewMemory(s, c);
+            m = s->data;
+            c = h.size;
+            m->resources = p;
+            m = s->data;
+            q = m->resources;
+        }
+        if (q) {
+            Clear(q, c);
+            m = s->data;
+        }
+        int i;
+        int b;
+        int r;
+        i = 0;
+        if (i < m->texCount) {
+            b = 0;
+            c = 0;
+            do {
+                r = ((TexEntry *)((char *)m->tex + b))->f20;
+                if (r && !*(int *)((char *)m->resources + c)) {
+                    h.Loop(i, b, c);
+                    int v = TexBank_CreateResource(r);
+                    m = s->data;
+                    c = h.c;
+                    *(int *)((char *)m->resources + c) = v;
+                    m = s->data;
+                    b = h.b;
+                    i = h.i;
+                }
+                i++;
+                b += 0x30;
+                c += 4;
+            } while (i < m->texCount);
+        }
+        m->flags |= 4;
+    }
+}

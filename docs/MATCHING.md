@@ -625,6 +625,15 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   `int g = flags; Obj *q = self; if (q) { Holder h(q, g); f(h.self); q = h.self; g = h.flags; ... }`
   (func_08915154, func_08890BCC). The holder's constructor must assign in its body, not in an initialiser list; the
   order of those assignments is the order of the stores. In a loop, make a new holder in each pass (func_08912FB4).
+- The same spill with several values, or with stack slots shared between branches or loops: declare one holder without
+  arguments at the top and fill it through a member that returns `*this` (`Holder &Size(int s) { size = s; return
+  *this; }`, func_088FDE60). A constructor per branch gives each branch its own slot, and a `void` setter puts the
+  values back into saved registers.
+- Teardown loops that spill the index and a byte offset (`sw i; sw off` around the call): keep both as variables, set
+  `off = 0` inside `if (i < n) { off = 0; do { ... } while (i < n); }` and use a two-field holder (func_0895576C,
+  func_089172BC).
+- When only a1 and a2 are swapped between two halves of a function, reuse the variable of the first half in the second
+  (func_088FDE60 uses one variable for the buffer size and then for the byte offset).
 - A counter kept in t0 and moved to v0 only at the end is returned through a one-field struct
   (`Count c; c.v = n; return c.v;`, func_0895AA60).
 - `sltu`/`sltiu` results without `andi 0xFF`, with the field loaded again for the second test, come from inline
