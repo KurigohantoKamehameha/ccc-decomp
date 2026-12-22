@@ -1,0 +1,35 @@
+struct __attribute__((aligned(16))) Pos { float x, y; Pos(float a, float b) : x(a), y(b) {} };
+struct Color4 { int v; Color4() {} Color4(int x) { v = x; } };
+extern "C" {
+struct Size { float w, h; };
+struct S { char p[0x240]; char lay[0xA70]; char seq[0x14]; int sel[2]; char q[0x58]; char chunk[4]; };
+extern const char D_089BA398[1], D_089BA3EC[1], D_089BA3F8[1], D_089BA404[1];
+extern const char *D_08A28FBC, *D_08A28FC0, *D_08A28FC4;
+extern Size D_08B64F60;
+int func_089A3C7C(void *, const char *);
+const char *Chunk_Find(void *, int);
+void Layout_DrawTextNamed(void *, const char *, const Size *, const char *, const Pos *, int, unsigned int, unsigned int, unsigned char);
+void func_088B7AE0(void *, const char *, Color4);
+inline void Item(void *lay, const char *const &name, const Size *size, const char *text, int on, const char *part)
+{
+    int color = on ? 0xFF48300D : -1;
+    Pos p(0, 0);
+    Layout_DrawTextNamed(lay, name, size, text, &p, 0, 3, color, 1);
+    if (on) func_088B7AE0(lay, part, Color4(color));
+}
+void func_088A7B24(S *s)
+{
+    if (func_089A3C7C(s->seq, D_089BA398)) {
+        int *sel = s->sel;
+        const char *text = Chunk_Find(s->chunk, 3);
+        if (text)
+            Item(s->lay, D_08A28FBC, &D_08B64F60, text, sel[1] == 0, D_089BA3EC);
+        text = Chunk_Find(s->chunk, 4);
+        if (text)
+            Item(s->lay, D_08A28FC0, &D_08B64F60, text, sel[1] == 1, D_089BA3F8);
+        text = Chunk_Find(s->chunk, 2);
+        if (text)
+            Item(s->lay, D_08A28FC4, &D_08B64F60, text, sel[1] == 2, D_089BA404);
+    }
+}
+}
