@@ -1,0 +1,29 @@
+typedef long long s64;
+extern "C" {
+int sprintf(char *, const char *, ...); int func_0890B368(char *, s64 *); void *Heap_Get(int); void *func_0890E7A8(void *, unsigned int, int, int, const char *, int); void *Heap_New(void *, unsigned int, int, int, const char *, int);
+void func_0890B3C0(void *, char *, s64, s64, void *, s64); void func_0897C300(void *, int *); void func_0896E640(void); void sceKernelDelayThread(int); void sceKernelCheckCallback(void);
+extern void *D_08B6C454; extern const char D_089BE6EC[1], D_089BE6B8[1]; extern s64 D_089BE6F8[1];
+void *func_0890C5B0(const char *path, int flags, int *out, int heap, void *(*get)(unsigned int, int), void *put)
+{
+    s64 size;
+    int state;
+    char buf[256];
+    void *p;
+    sprintf(buf, D_089BE6EC, path);
+    if (func_0890B368(buf, &size)) { return 0; }
+    if ((flags & 0x20000) && get && put) p = get((unsigned int)size, 0x10);
+    else if (flags & 4) p = func_0890E7A8(Heap_Get(heap), (unsigned int)size, 3, 0x10, D_089BE6B8, 0xFF);
+    else p = Heap_New(Heap_Get(heap), (unsigned int)size, 3, 0x10, D_089BE6B8, 0x107);
+    func_0890B3C0(D_08B6C454, buf, 0, size, p, size);
+    for (;;) {
+        func_0897C300(D_08B6C454, &state);
+        if (state == 2) break;
+        if (state == 3) { return 0; }
+        func_0896E640();
+        sceKernelDelayThread(10000);
+        sceKernelCheckCallback();
+    }
+    if (out) *out = (int)size;
+    return p;
+}
+}

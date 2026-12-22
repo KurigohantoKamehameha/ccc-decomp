@@ -1,0 +1,124 @@
+struct __attribute__((aligned(16))) V { float x, y, z; int w; };
+struct __attribute__((aligned(16))) V3 { float x, y, z; };
+struct Grid { char p[0x24]; short w, h; float ox, oz; };
+struct Cell { int n; int idx[6]; };
+struct GS { int f0, flags; };
+extern "C" { extern GS g_GameState; }
+extern "C" { void Vfpu_Vec3Sub(V3 *, const V *, const V *); float func_08999498(float); float func_089991EC(float); void *func_088FB184(void *); void func_088FB21C(void *); void func_088FB1C4(void *, int); }
+inline void Copy(V &o, const V3 &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(V &o, const V &a, const V &b) { V3 r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline float Len(const V &v) { return func_08999498(v.x * v.x + v.y * v.y + v.z * v.z); }
+struct Ref { V pos; int f10; float f14; int f18, f1C, idx, f24; };
+struct Ent { int f0; char on, f5; char p[2]; float a; char q[0xC]; Ref *ref; void Set(char v) { on = v; } };
+inline Ent *Use(Ent *t, int i, char v) { t[i].on = v; return &t[i]; }
+struct Obj { int f0; char p[0x494]; int f498; };
+struct Map { Obj **objs; Grid *grid; void *res; int fC, f10; Ent *ents; int f18, f1C; Cell *cells; };
+struct Fld { int f0, flags, f8; Map *map; };
+struct __attribute__((aligned(16))) A { int v[140]; A() { func_088FB184(this); } ~A() { func_088FB21C(this); func_088FB1C4(this, 2); } };
+struct E1 { Obj *a; int b, c; float d, e; int p14[3]; V pos; E1() { a = 0; b = -1; c = 0; d = 0.0f; e = 0.0f; V z; z.z = z.y = z.x = 0.0f; pos.x = z.x; pos.y = z.y; pos.z = z.z; } };
+struct E2 : E1 { A q; };
+extern "C" { int func_08968354(int); int func_088F5A58(void *); void func_08960DE8(Fld *); void func_089610A8(Fld *, const E1 &); void func_0896121C(Fld *, const E2 &); }
+extern "C" void func_08963A2C(Fld *o, V *pos, float size)
+{
+    V d;
+    V t;
+    V *pt = &t;
+    if ((g_GameState.flags & 0x40) && !(o->flags & 2) && o->map) {
+        Grid *g = o->map->grid;
+        if (!g) return;
+        float ox = g->ox, oz = g->oz;
+        int cx = (int)((pos->x - ox) / size);
+        int cz = (int)((pos->z - oz) / size);
+        int w = g->w;
+        int h = g->h;
+        int r = 8;
+        int x0, x1, z0, z1;
+        int big = func_08968354(0x80000);
+        void *res = o->map->res;
+        if (big) r = 16;
+        if (func_088F5A58(res) >= 11) {
+            x0 = cx - r;
+            if (x0 < 0) x0 = 0;
+            x1 = cx + r;
+            if (x1 >= w) x1 = w;
+            z0 = cz - r;
+            if (z0 < 0) z0 = 0;
+            z1 = cz + r;
+            if (z1 >= h) z1 = h;
+        } else {
+            x0 = 0;
+            w = 1;
+            x1 = 1;
+            z0 = 0;
+            z1 = 1;
+        }
+        Cell *cells = o->map->cells;
+        Ent *ents = o->map->ents;
+        if (cells && ents) {
+            float zero = 0.0f;
+            float dist = 15.0f;
+            int far1 = func_08968354(0x80000);
+            Map *m = o->map;
+            void *res = m->res;
+            if (far1) dist = 30.0f;
+            Obj **objs = m->objs;
+            int n = func_088F5A58(res);
+            func_08960DE8(o);
+            if (n < 11) {
+                for (int i = 0; i < n; i++) ents[i].a = 0.9f;
+            } else {
+                for (int z = z0; z < z1; z++) {
+                    for (int x = x0; x < x1; x++) {
+                        int at = z * w + x; Cell *c = cells + at;
+                        int num = c->n;
+                        for (int k = 0; k < num; k++) {
+                            int id = c->idx[k];
+                            unsigned char one = 1; Ent *e = &ents[id]; e->on = one;
+                            Ref *f = e->ref;
+                            if (f) {
+                                Obj **p = &objs[f->idx];
+                                Sub(t, f->pos, *pos);
+                                d = t;
+                                d.y = zero;
+                                float len = func_089991EC(Len(d));
+                                if (!(len < dist)) {
+                                    len -= dist;
+                                    if (!ents[k].f5) {
+                                        len = 1.0f - (len - 5.0f) / 5.0f;
+                                        e->a = len;
+                                        if (len < zero) e->a = zero;
+                                        else if (len > 1.0f) e->a = 1.0f;
+                                    } else {
+                                        e->a = 1.0f;
+                                    }
+                                } else {
+                                    e->a = 1.0f;
+                                }
+                                if (*p) {
+                                    E1 a;
+                                    if ((*p)->f0) {
+                                        a.a = *p;
+                                        a.b = id;
+                                        a.c = f->f24;
+                                        a.d = e->a;
+                                        a.e = f->f14;
+                                        a.pos = f->pos;
+                                        if (!((*p)->f498 & 1)) {
+                                            if (e->a != 0.0f) func_089610A8(o, a);
+                                        } else {
+                                            if (e->a != 0.0f) {
+                                                E2 b;
+                                                (E1 &)b = a;
+                                                func_0896121C(o, b);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
