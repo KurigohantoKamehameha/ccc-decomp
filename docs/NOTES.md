@@ -1104,3 +1104,26 @@ Near misses (drafts outside the repo, instructions off):
 - func_0886CC24 19: the mask is read and written inside the four-slot loop; caching it merges two loads.
 - func_0882A994 24: SNC turns the indexed endpoint into a second walking pointer, two extra instructions.
 - func_08841760 28, func_088B12F4 35, func_0886CF18 49, func_0888F088 51, func_088331D0 68.
+
+## Pass over 0x088C0000 and up (2026-12-22)
+The last run matched 21 functions, all `-O2`: func_088DA618, func_088DAA68, func_088DF6C4, func_088E0800,
+func_088E5E60, func_088F42D4, func_088F4914, func_088F6320, func_088F6830, func_088F9320, func_088C939C,
+func_089033C8, func_08909E30, func_0890F790, func_08941E10, func_08942560, func_089429D4, func_08942D8C,
+func_08943198, func_0894A588, func_0894C218. The new patterns are at the end of the pattern list in
+docs/MATCHING.md.
+
+Dead end so far: these store a parameter to the stack after a branch, or load a `%hi` again, where ours uses a
+saved register. Holder objects (`R<T>`) bring some of them to 2 differences but never to 0. Do not spend time on them
+without a new idea: func_088C0FA4, func_088E1A24, func_088E1AAC, func_088FB4B8, func_0890D438, func_08912FB4,
+func_08915154, func_089172BC, func_08943878, func_08943914, func_089555BC, func_0895576C, func_0895644C,
+func_089564D0, func_08956594, Sound_FreeBank.
+
+Near misses (drafts outside the repo, instructions off after aligning both listings):
+- func_0893F334, func_0894EF4C, func_089078BC, func_088F4E08, func_08962110: 2 each.
+- func_0895AA60 3, func_0895FC54 5, func_088E2170 6, func_088F0E1C 6, func_08953B00 6, func_089A56C4 7.
+- func_088F1120 8: in switch cases 0 and 1 the data pointer belongs in a1 and the count in a0, ours are swapped.
+  One merged body for both cases gives the right registers but the wrong block order. About 500 forms tried.
+- func_08964070 8, Atrac_Decode 8, func_08958E48 8, func_08912388 9, func_0894D680 9, func_089A6290 10.
+- func_088C3678 36: f14 and f15 swapped in two sprites, and the setup before the digit loop.
+
+tools/sdiff.py has no `O3` flag: it compiles with -O2 without a warning. Use tools/bt.py for `-O3` tests.

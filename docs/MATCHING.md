@@ -470,6 +470,49 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   - An unfilled delay slot before a join usually means a statement sits on the wrong side of an if/else.
   - `bool` return types give `ori v0, zero, 1`; `int` reuses a constant that is already in a register.
 
+- From the pass over 0x088C0000 and up (2026-12-22):
+  - Look for a matched twin before drafting. func_088DF6C4 (1176 bytes) came from func_0882AE64 and func_088F6320
+    from func_088F6830, both almost right on the first draft.
+  - Embedded lists: inline `Begin()` / `End()` members on the list give `addiu a0, a0, K; lw a1, 4(a0)`; reading
+    `o->head.next` directly folds the offset into the load (func_088DF6C4). A separate inline `Head(i)` does the
+    same for list arrays (Minimap_Load).
+  - Keeping a compare constant out of a saved register: `switch (k) { case 1: ... }` or `const int k`
+    (func_088D84B0), or a copy (`int k = kind;`) passed to an inline that holds the switch (func_0894C218).
+  - The opposite, a constant in its own saved register: `int ret = 1; int *pr = &ret;` (func_08943198). `int step = 8;`
+    used in both a clamp and a loop step also stops the multiply from being strength-reduced (func_088E1C94).
+  - A parameter that is spilled at entry and also lives in a saved register was copied to a local and used
+    once more later (func_088D84B0).
+  - Reusing one local in a later section makes its live range longer. A new variable for the later section
+    changes the saved registers of both (func_088C939C).
+  - `v = v2; v++;` and `v = v2 + 1;` give `v` different saved registers (func_088F9320).
+  - `n * 2 - 2` followed later by `+ 2` folds away in one statement. Split it (`cnt = n * 2 - 2; ... cnt += 2;`)
+    to keep both (func_088F9320).
+  - Two branches that differ only in an address get merged. Writing the address in two forms (`&pts[i]` and
+    `(const P *)((const char *)pts + i * 16)`) keeps them apart (func_088F9320).
+  - A call nested in another call's arguments: put its result in a local first (`int d = f(...); Show(a->dmg, d);`)
+    when the target sets up the other arguments after it (func_088E0800). A constant set up before an earlier call
+    is a local written before that call (func_089644BC).
+  - A field read through an inline accessor keeps its load after earlier stores to a stack vector
+    (func_0894CE3C). A global's field read directly in each branch, not through a local, moves the load into the
+    branch delay slot (func_0895D4AC).
+  - `lw s3, 12(s5); lw s3, 32(s3); addu s3, s3, a0` (one register for owner, table and element) means indexing at
+    each use (`cells[k].idx[i]`), without an element pointer (func_089644BC, func_08965288).
+  - Colours: `r = g << 8 | r; r |= a << 24; r |= b << 16;` keeps the load order that one long `|` loses
+    (func_089403B0). A struct returned by value and assigned leaves its temporary at the end of the frame
+    (func_088C99B0). Each by-value struct parameter of an inline adds one stack copy, so the number of copies
+    tells how many levels there were (func_088CAECC).
+  - `switch` with one far-away extra case tests the dense part with signed `slti` bounds and a compare chain
+    instead of `sltiu` or a jump table (func_0894BEAC).
+  - `p.y += 0.35` reloads the double constant with a new `lui` each time; an `extern double` gets its `%hi`
+    hoisted into a saved register (func_08966FC8).
+  - `~E() { Dtor(&q); }` has no null check on the member; a member class with its own destructor adds one
+    (func_089A5DBC).
+  - An inline helper that returns `unsigned char` keeps `andi 0xFF; andi 1` (func_0894C218).
+  - `(char *)((unsigned)p + 0xCC000u)` loads the constant again; `p + 0xCC000` shares it with an earlier use
+    (func_088EDE24, func_088F9F74).
+  - Code after an endless loop with no epilogue is a separate function; split it in symbols/symbol_addrs.txt and
+    symbols/modules.tsv, then run tools/split.sh (Game_Main and func_0896C9EC).
+
 ## Compiler settings (from the ProDG for PSP compiler manual)
 - `-O2` is shorthand for a set of per-function control variables: alias=3, callmod=1, constp=2,
   copyp=2, fcm=1, flow=1, inllev=0, mopt=3, reg=1, sched=2, unroll=0, xopt=2, zone=1. `-O3` only
