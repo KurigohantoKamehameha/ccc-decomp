@@ -1,0 +1,71 @@
+struct __attribute__((aligned(16))) P2 { float x, y; P2() {}  P2(float a, float b) { x = a; y = b; } };
+union Color { struct { unsigned char r, g, b, a; }; int v; };
+struct Surface { P2 pos; char p[0x10]; int col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
+    void SetAlpha(int c) { int v = col; col = (((c >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); } };
+struct PMF { int off; void *fn; };
+struct Data { int a, b, c, d, e, f; unsigned char g; Data(const Data &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };
+struct Pair { Surface a, b; };
+struct Ind { char p[0x24]; int n; char q[0x18]; P2 pos; void SetPos(P2 v) { pos = v; } void SetColor(Color c); };
+struct S { char p[0x50]; char l50[0x7E0]; Pair pair[2]; Ind ind; char pad[0x30]; char f9F0[0x9C]; char fA8C[0x14]; Data d; int fABC, fAC0; unsigned char fAC4; };
+extern "C" {
+void func_089A1484(void *, S *);
+bool func_089A16BC(void *, const PMF &);
+extern const PMF D_089B73A0, D_089B7398, D_089B73A8;
+void Layout_Update(void *);
+void MenuIndicator_Update(void *);
+extern const char *D_08A28B40, *D_08A28B44, *D_08A28B48, *D_08A28B4C;
+int Layout_FindPart(void *, const char *);
+void Layout_GetPartPos(void *, int, P2 *);
+Color Layout_GetPartColorNamed(void *, const char *);
+P2 func_089986A8(const P2 &, const P2 &);
+void Layout_SetPartAlpha(void *, int, Color);
+void func_0889CD98(void *, int);
+void func_0889CD2C(void *, P2 *);
+void func_0889CC00(void *);
+void func_08887078(void);
+}
+inline P2 operator+(const P2 &a, const P2 &b) { return func_089986A8(a, b); }
+inline void Ind::SetColor(Color c) { for (int i = 0; i < n; i++) Layout_SetPartAlpha(this, i, c); }
+extern "C" void func_08887150(S *s)
+{
+    func_089A1484(s->fA8C, s);
+    if (func_089A16BC(s->fA8C, D_089B73A0) || func_089A16BC(s->fA8C, D_089B7398) || func_089A16BC(s->fA8C, D_089B73A8))
+        Layout_Update(s->l50);
+    MenuIndicator_Update(&s->ind);
+    P2 out;
+    P2 pos(0.0f, 0.0f);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B40), &pos);
+    Color c = Layout_GetPartColorNamed(s->l50, D_08A28B40);
+    Data t = s->d;
+    int row = s->fABC == 0 ? t.b : t.d;
+    P2 off(-1.0f, (float)row * 21.0f);
+    P2 at = func_089986A8(pos, off);
+    out = at;
+    s->ind.pos = out;
+    {
+        P2 z;
+    }
+    s->ind.SetColor(c);
+    P2 p1(0.0f, 0.0f);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B44), &p1);
+    Color c1 = Layout_GetPartColorNamed(s->l50, D_08A28B44);
+    P2 p2(0.0f, 0.0f);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B48), &p2);
+    Color c2 = Layout_GetPartColorNamed(s->l50, D_08A28B48);
+    for (int i = 0; i < 2; i++) {
+        s->pair[i].a.pos = p1;
+        p1.y += 21.0f;
+        s->pair[i].a.SetAlpha(c1.v);
+        s->pair[i].b.pos = p2;
+        p2.y += 21.0f;
+        s->pair[i].b.SetAlpha(c2.v);
+    }
+    Color c3 = Layout_GetPartColorNamed(s->l50, D_08A28B4C);
+    func_0889CD98(s->f9F0, c3.v);
+    P2 p3(0.0f, 0.0f);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B4C), &p3);
+    func_0889CD2C(s->f9F0, &p3);
+    func_0889CC00(s->f9F0);
+    if (s->fAC4 == 1)
+        func_08887078();
+}
