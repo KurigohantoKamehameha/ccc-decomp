@@ -73,6 +73,10 @@ def main():
             fl, vs = '-O2', {n: list(s) for n, s in cands.items()}
         elif flags == 'XC':
             fl, vs = '-O2 -Xc=cp', {n: [wrap(x) for x in s] for n, s in cands.items()}
+        elif flags == 'O3C':
+            fl, vs = '-O3', {n: list(s) for n, s in cands.items()}
+        elif flags in ('O3', 'O3X'):
+            fl, vs = {'O3': '-O3 CPP', 'O3X': '-O3 -Xc=cp'}[flags], {n: [wrap(x) for x in s] for n, s in cands.items()}
         else:
             fl, vs = '-O2 CPP', {n: [wrap(x) for x in s] for n, s in cands.items()}
         open(CFILE, 'w').write('CANDS=' + repr(vs))

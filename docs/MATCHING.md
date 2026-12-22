@@ -279,7 +279,11 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   conditional control flow. If the target loads a struct's fields into saved registers before a loop
   with branches, keeps them there, and stores them back after the loop, that file was built with
   `-O3` (same as -O2 plus fcm=2 and mopt=4; `#pragma control fcm=2` reproduces it for testing).
-  ScriptOp_19 is such a file; FieldScene, Game, Sound, Event, Chara, FieldObj and ScriptOp_14 are not.
+  ScriptOp_19 only matches this way. In a test, all 2406 matched game functions that could be checked, and the
+  other script ops, compile to the same bytes with -O2 and -O3, so -O2 matches do not show that a file was
+  built with -O2; the whole game may well be -O3. Try `-O3` on every stuck function that has a loop with
+  vectors or struct fields: func_0882E420 went from 83 differences to 0 with it. In bt.py use `//== NAME O3`
+  (C++), `O3C` (C) or `O3X` (old dialect).
 - SNC allocates stack slots for unused locals. A 16-byte hole in the target frame that nothing touches
   is an unused `P`; a hole in our frame is one of ours that the original did not declare.
 - A block's own locals are laid out before those of nested blocks (including a macro's do-while), so

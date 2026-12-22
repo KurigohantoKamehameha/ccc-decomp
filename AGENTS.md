@@ -28,7 +28,9 @@ start.
 ## Compiler
 SN Systems pspsnc 1.2.7503.0 (ProDG for PSP 1.4.1) through wibo. Game code uses one of three flag sets:
 `-O2` (C), `-O2 CPP` (compile as .cpp) and `-O2 -Xc=cp` (old C++ dialect); symbols/matches.tsv records
-which one each source uses. CRI middleware uses GCC 3.3.3. decomp.me has the same SNC
+which one each source uses. Some functions with
+loops only match with `-O3`, and every `-O2` match tested also matches with `-O3`, so try it on stuck ones
+(`//== NAME O3` in bt.py, see docs/MATCHING.md). CRI middleware uses GCC 3.3.3. decomp.me has the same SNC
 (`pspsnc_1.2.7503.0`) for sharing scratches.
 
 ## Working together
