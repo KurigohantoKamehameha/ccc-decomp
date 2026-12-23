@@ -138,6 +138,7 @@ src/Chara_InitCommon.cpp	08816C88	SNC 1.2.7503.0	-O2 CPP
 src/Chara_LoadCamBank.c	08844134	SNC 1.2.7503.0	-O2
 src/Chara_LoadData.cpp	0881E2E0	SNC 1.2.7503.0	-O2 CPP
 src/Chara_LoadModel.cpp	088195AC	SNC 1.2.7503.0	-O2 CPP
+src/Chara_LoadModelFiles.cpp	0881EB4C	SNC 1.2.7503.0	-O3 CPP
 src/Chara_LoadMotion.c	08817608	SNC 1.2.7503.0	-O2
 src/Chara_LoadTextures.c	0881EFD4	SNC 1.2.7503.0	-O2
 src/Chara_ReleaseResources.c	0881A650	SNC 1.2.7503.0	-O2
@@ -2610,6 +2611,7 @@ src/func_0885DC4C.cpp	0885DC4C	SNC 1.2.7503.0	-O3 CPP
 src/func_0885E098.cpp	0885E098	SNC 1.2.7503.0	-O2 CPP
 src/func_0885EDBC.cpp	0885EDBC	SNC 1.2.7503.0	-O2 CPP
 src/func_0885F3C8.cpp	0885F3C8	SNC 1.2.7503.0	-O2 CPP
+src/func_0885FFC0.cpp	0885FFC0	SNC 1.2.7503.0	-O2 CPP
 src/func_088606A4.cpp	088606A4	SNC 1.2.7503.0	-O2 CPP
 src/func_08860B9C.cpp	08860B9C	SNC 1.2.7503.0	-O2 CPP
 src/func_08860F5C.cpp	08860F5C	SNC 1.2.7503.0	-O2 CPP

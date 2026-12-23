@@ -1,0 +1,83 @@
+struct Model { int id, f4, flags, variant, f10; char p14[8]; void *f1C; char f20[0x230]; void *tex[8]; void *f270, *f274; };
+struct Link { Model *obj; Link *next; };
+struct GS { int f0, f4; };
+extern "C" {
+extern char D_08B64458[1][5]; extern Link D_08B64DE8; extern GS g_GameState;
+extern const char D_089AFB30[1];
+extern const char D_089AFB50[1];
+extern const char D_089AFB6C[1];
+extern const char D_089AFB80[1];
+extern const char D_089AFB98[1];
+extern const char D_089AFBAC[1];
+extern const char D_089AFBBC[1];
+extern const char D_089AFBD0[1];
+extern const char D_089AFBE0[1];
+extern const char D_089AFBF0[1];
+extern const char D_089AFC08[1];
+extern const char D_089AFC1C[1];
+extern const char D_089AFC2C[1];
+extern const char D_089AFC48[1];
+int sprintf(char *, const char *, ...); void func_088FB358(void *, const char *, int, int); void *func_088F83A0(void *); void *func_088F8C7C(void *); void *func_088F7EEC(const char *, int); void *func_088F89AC(const char *, int);
+void *func_088E1A24(int, int); void *Mem_New(int); void func_088F1120(const char *, void *, int); void *File_Load(const char *, int, int, int, int, int); void func_089565E8(void *, int, int); int func_0881E5D8(int, int, int, int, int);
+}
+extern "C" void Chara_LoadModelFiles(Model *o, int flags, int unused, int motion, unsigned char async)
+{
+    char path[0x40];
+    Model *same = 0;
+    if (!(o->flags & 2)) {
+        o->flags |= flags; if (o->f10 >= 0) {
+            if (o->flags & 0x1000) sprintf(path, D_089AFB30, D_08B64458[o->id], o->variant, o->f10, 0);
+            else sprintf(path, D_089AFB50, D_08B64458[o->id], o->variant, o->f10, 0);
+        } else sprintf(path, D_089AFB6C, D_08B64458[o->id], o->variant);
+        if (async) func_088FB358(o->f20, path, 0x400A, async);
+        else func_088FB358(o->f20, path, 0xA, 0);
+        int id = o->f4;
+        if (id != -1) {
+            for (Link *n = D_08B64DE8.next; n != &D_08B64DE8; n = n->next) {
+                Model *m = n->obj;
+                if (m != o && m->f4 == id) { same = m; break; }
+            }
+        }
+        if (same) {
+            for (int i = 0; i < 8; i++) o->tex[i] = func_088F83A0(same->tex[i]);
+            o->f270 = func_088F8C7C(same->f270);
+            o->flags |= 4;
+        } else {
+            int num2 = o->f10; const char *base = D_08B64458[id];
+            if (num2 >= 0) {
+                if (o->flags & 0x1000) sprintf(path, D_089AFB80, base, num2);
+                else sprintf(path, D_089AFB98, base, num2);
+            } else sprintf(path, D_089AFBAC, base);
+            o->tex[0] = func_088F7EEC(path, async);
+            if (o->flags & 0x100) {
+                if (o->f10 >= 0) sprintf(path, D_089AFBBC, base, o->f10);
+                else sprintf(path, D_089AFBD0, base);
+                o->tex[2] = func_088F7EEC(path, async);
+            }
+            if (o->flags & 8) {
+                sprintf(path, D_089AFBE0, base);
+                o->f270 = func_088F89AC(path, 0);
+            }
+            if (o->flags & 0x10) {
+                if (o->f10 >= 0) {
+                    if (o->flags & 0x1000) sprintf(path, D_089AFBF0, base, o->f10);
+                    else sprintf(path, D_089AFC08, base, o->f10);
+                } else sprintf(path, D_089AFC1C, base);
+                if (async) o->f274 = func_088E1A24(0x10, 1);
+                else o->f274 = Mem_New(0x10);
+                func_088F1120(path, o->f274, async);
+            }
+            if ((g_GameState.f4 & 0x40) && (o->flags & 0x20)) {
+                if (o->flags & 0x1000) sprintf(path, D_089AFC2C, base);
+                else sprintf(path, D_089AFC48, base);
+                o->f1C = File_Load(path, 0, 0, -1, 0, 0);
+                if (async) func_089565E8(o->f1C, 1, 1);
+                else func_089565E8(o->f1C, 1, 0);
+            }
+        }
+        if (motion) {
+            int zero = 0; bool on = (o->flags & 0x1000) != 0; if (func_0881E5D8(o->id, zero, o->f10, on, async)) o->flags |= 0x80;
+        }
+        o->flags |= 2;
+    }
+}
