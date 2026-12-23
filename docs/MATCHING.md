@@ -906,6 +906,19 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   constants placed between two statements delay the second one. In `func_08951758` that let the hoisted `-spd` be
   scheduled first and take `f12`, which put `-8.0f` in `f13` as in the target. `-tt19,2048` traces the scores.
 
+- From finishing func_0885C038 (`-O3 CPP`, 1558 instructions):
+  - At -O3 a direct field read through a pointer variable (`unit->f158`, `*p` on a local pointer) can switch
+    loop promotion off for the whole function; the same read through an inline accessor does not. If the
+    target loads struct locals before a loop and stores them after it, but our build does not, look for one.
+  - An array at a non-zero offset of a struct, read at index 0 (`struct { int a[3]; int v[2]; }`, `t.v[0]`),
+    computes the element address first (`addiu a1, a0, 12; lw a1, 0(a1)`).
+  - `const int` locals with a literal value leave no instruction, but where they are declared (here the top
+    of the inner loop) shifts the spill stores in front of the loop.
+  - A pointer set inside a loop and copied to a local after it (`const Act *last = q;`) keeps its own copy.
+    The loop pointer then has one use less, which lowers its priority and can swap two saved registers.
+  - A struct copy next to a scalar read of the same field gives one shared load when the scalar is read
+    through the source pointer; reading it from the copied struct gives a store and a reload.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
