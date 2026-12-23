@@ -9,7 +9,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088D5AD4(s32);
+s32 EventModel_IsDone(s32);
 s32 EventRes_GetCount(s32, M2C_UNK);
 s32 *EventRes_GetModel(s32, s32);
 
@@ -22,7 +22,7 @@ s32 Event_AreModelsDone(void *arg0) {
     var_s2 = 0;
     var_s1 = 0;
     do {
-        if ((M2C_FIELD(EventRes_GetModel(M2C_FIELD(arg0, s32 *, 0x1C0), var_s1), s32 *, 4) != 0) && (*EventRes_GetModel(M2C_FIELD(arg0, s32 *, 0x1C0), var_s1) >= 0) && (func_088D5AD4(M2C_FIELD(EventRes_GetModel(M2C_FIELD(arg0, s32 *, 0x1C0), var_s1), s32 *, 4)) != 0)) {
+        if ((M2C_FIELD(EventRes_GetModel(M2C_FIELD(arg0, s32 *, 0x1C0), var_s1), s32 *, 4) != 0) && (*EventRes_GetModel(M2C_FIELD(arg0, s32 *, 0x1C0), var_s1) >= 0) && (EventModel_IsDone(M2C_FIELD(EventRes_GetModel(M2C_FIELD(arg0, s32 *, 0x1C0), var_s1), s32 *, 4)) != 0)) {
             var_s2 += 1;
         }
         var_s1 += 1;

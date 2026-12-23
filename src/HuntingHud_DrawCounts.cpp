@@ -1,0 +1,54 @@
+struct O { char p[0x48]; int flags; };
+struct Img { char p[0xC]; int x, y; };
+struct GS { int f0, f4; char p8[0x14]; int f1C; };
+struct A { char p[0x3E4]; int hp; };
+extern "C" {
+extern GS g_GameState;
+extern const int D_089BBFF0[1], D_089BBFF4[1];
+extern const char D_089BC01C[1], D_089BC024[1];
+bool func_08805724(void);
+Img *TexBank_GetImage(int);
+#define SP(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
+void Gfx_DrawSprite(SP(int, int, int, int, int, int, float, float, float, float, float));
+#define PT(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
+int GfxCmd_PushType1(PT(int, int, int, int, int, int, float, float, float, float, float));
+int func_08821CA4(const char *);
+int FieldObj_CountByFlags(int, int);
+int sprintf(char *, const char *, ...);
+A *Actor_FindByKind(int);
+int Var_Get(int);
+}
+static inline int Kind()
+{
+    for (unsigned int i = 0; i < 1; i++) if (D_089BBFF0[i] != -1 && D_089BBFF0[i] == g_GameState.f1C) return 1;
+    for (unsigned int k = 0; k < 1; k++) if (D_089BBFF4[k] != -1 && D_089BBFF4[k] == g_GameState.f1C) return 2;
+    return 0;
+}
+static inline int Hp(int kind) { A *a = Actor_FindByKind(kind); int hp = 0; if (a) hp = a->hp; return hp; }
+static inline void Digits(Img *im, char *buf, int x, int y, int color, int n)
+{
+    sprintf(buf, D_089BC024, n);
+    GfxCmd_PushType1(PT(color, 0, 0, 0x1000002 + (buf[0] - '0'), 0, 0, im->x + x, im->y + y, 1.0f, 1.0f, 0.0f));
+    GfxCmd_PushType1(PT(color, 0, 0, 0x1000002 + (buf[1] - '0'), 0, 0, im->x + (x + 10), im->y + y, 1.0f, 1.0f, 0.0f));
+}
+static inline int Num0() { if (Kind() == 2) return func_08821CA4(D_089BC01C); return FieldObj_CountByFlags(0x1000, 0x1010020); }
+static inline int Num1() { if (Kind() == 2) return 0; return Hp(0); }
+static inline int Num2() { if (Kind() == 2) return Var_Get(0x31); return Hp(2); }
+extern "C" void HuntingHud_DrawCounts(O *o)
+{
+    if (!(o->flags & 2)) return;
+    if (o->flags & 4) return;
+    if (func_08805724()) return;
+    if (!(g_GameState.f4 & 0x10)) return;
+    Img *im = TexBank_GetImage(0x1000000);
+    if (im) Gfx_DrawSprite(SP(0xC8FFFFFF, 0, 0, 0x1000000, 0, 0, im->x + 183, im->y + 5, 1.0f, 1.0f, 0.0f));
+    im = TexBank_GetImage(0x1000001);
+    if (im) Gfx_DrawSprite(SP(0xC8FFFFFF, 0, 0, 0x1000001, 0, 0, im->x + 213, im->y + 8, 1.0f, 1.0f, 0.0f));
+    im = TexBank_GetImage(0x1000002);
+    if (im) {
+        char buf[4];
+        Digits(im, buf, 248, 8, -1, Num0());
+        Digits(im, buf, 214, 21, 0xFFE2AA6B, Num1());
+        Digits(im, buf, 248, 21, 0xFF8585EC, Num2());
+    }
+}

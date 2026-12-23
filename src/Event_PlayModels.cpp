@@ -9,7 +9,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088D5A94(s32);
+M2C_UNK EventModel_Play(s32);
 s32 *EventRes_GetModel(s32, s32);
 
 void Event_PlayModels(void *arg0) {
@@ -18,7 +18,7 @@ void Event_PlayModels(void *arg0) {
     var_s1 = 0;
     do {
         if ((M2C_FIELD(EventRes_GetModel(M2C_FIELD(arg0, s32 *, 0x1C0), var_s1), s32 *, 4) != 0) && (*EventRes_GetModel(M2C_FIELD(arg0, s32 *, 0x1C0), var_s1) >= 0)) {
-            func_088D5A94(M2C_FIELD(EventRes_GetModel(M2C_FIELD(arg0, s32 *, 0x1C0), var_s1), s32 *, 4));
+            EventModel_Play(M2C_FIELD(EventRes_GetModel(M2C_FIELD(arg0, s32 *, 0x1C0), var_s1), s32 *, 4));
         }
         var_s1 += 1;
     } while (var_s1 < 0xA);

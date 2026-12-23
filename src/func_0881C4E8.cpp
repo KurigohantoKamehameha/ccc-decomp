@@ -8,7 +8,7 @@ extern Save g_Save; extern State g_GameState; extern const char D_089AF430[1], D
 float func_08826FE4(Actor *); float func_0882757C(Actor *); Actor *func_08808DFC(Actor *); int func_08821684(void); int FieldObj_CountByFlags(int, int);
 int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *func_089617B4(void); int func_08918F5C(void *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *func_08829A90(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
-int func_0882171C(Actor *, int); int func_08805944(void); int func_088C119C(void); int func_0896AF14(int); int func_089682E8(void); int func_0881B9B0(Actor *); int Var_Get(int);
+int func_0882171C(Actor *, int); int func_08805944(void); int DungeonHud_IsTalking(void); int func_0896AF14(int); int func_089682E8(void); int func_0881B9B0(Actor *); int Var_Get(int);
 int func_0896B6E4(void); int func_0896B8A0(void); Fld *Field_Get(void); void func_089682AC(int);
 }
 inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
@@ -132,7 +132,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     }
     case 0x56: { Actor *t = s->leader; if (!t) break; if (t->id == v) return 1; break; }
     case 0x57: if (s->f3EC == v) return 1; break;
-    case 0x58: if (!func_088C119C()) return 1; break;
+    case 0x58: if (!DungeonHud_IsTalking()) return 1; break;
     case 0x59: if (s->f340 != v) return 1; break;
     case 0x5A: if (g_Save.f8 == v) return 1; break;
     case 0x5B: if (!s->f3D0) return 1; break;

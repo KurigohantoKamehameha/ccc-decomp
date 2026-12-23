@@ -3,7 +3,7 @@ typedef struct Mob { int flags; char p[0x1C]; int anim; } Mob;
 typedef struct O { char p0[0x48]; Mob *mob; char p4c[0x54]; int fA0; char pa4[4]; int fA8; int state; } O;
 int func_08805944(void);
 void func_0890F1EC(O *, int);
-void func_088C915C(O *, int);
+void DayResult_SetState(O *, int);
 void func_088A2A4C(void);
 void DayResult_UpdateAnimation(O *o)
 {
@@ -25,7 +25,7 @@ void DayResult_UpdateAnimation(O *o)
                 func_0890F1EC(o, 0);
                 o->state = 21;
             } else {
-                func_088C915C(o, 2);
+                DayResult_SetState(o, 2);
             }
         }
         break;

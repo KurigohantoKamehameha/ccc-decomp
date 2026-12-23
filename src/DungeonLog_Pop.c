@@ -21,7 +21,7 @@ typedef struct Msg {
 } Msg;
 extern char *strcpy(char *, const char *);
 extern int func_08805724(void);
-extern void func_088C3334(Msg *, int, int);
+extern void DungeonLog_SetCharaFace(Msg *, int, int);
 extern int func_08806AF4(int);
 int DungeonLog_Pop(Msg *m)
 {
@@ -43,7 +43,7 @@ int DungeonLog_Pop(Msg *m)
     }
     m->curName = m->name[i];
     m->curArg = m->voice[i];
-    func_088C3334(m, m->curName, m->curArg);
+    DungeonLog_SetCharaFace(m, m->curName, m->curArg);
     m->curKind = m->kind[i];
     m->curVoice = -1;
     m->se = func_08806AF4(m->arg[i]);

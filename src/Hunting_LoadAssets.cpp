@@ -1,9 +1,9 @@
 #include "game/funcs.h"
 #include "game/save.h"
 inline void *operator new(unsigned n) { return Mem_New(n); }
-extern "C" void *func_088C4150(void *);
-struct Hunt { char d[0x4C]; Hunt() { func_088C4150(this); } };
-extern "C" int func_088C41E8(void *);
+extern "C" void *HuntingHud_Ctor(void *);
+struct Hunt { char d[0x4C]; Hunt() { HuntingHud_Ctor(this); } };
+extern "C" int HuntingHud_Start(void *);
 extern "C" int D_089BBFF0[1], D_089BBFF4[1];
 extern "C" char D_089BBFF8[1];
 extern "C" Hunt *D_08A29430;
@@ -25,5 +25,5 @@ extern "C" void Hunting_LoadAssets(void)
     if (Kind())
         TexBank_Load(D_089BBFF8, 0x100, 0);
     D_08A29430 = new Hunt;
-    func_088C41E8(D_08A29430);
+    HuntingHud_Start(D_08A29430);
 }

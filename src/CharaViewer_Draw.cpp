@@ -1,0 +1,81 @@
+#include "game/funcs.h"
+#include "game/protos.h"
+#include "game/save.h"
+#include "game/vec.h"
+
+extern "C" {
+
+struct Actor {
+    char pad00[0x430];
+    Mat44A f430;
+    char pad470[0x1794];
+    virtual void v0();
+    virtual void v1();
+};
+typedef struct {
+    char pad00[0x50];
+    float f50;
+    float f54;
+    float f58;
+    float f5C;
+    Vec3WA f60;
+    float f70;
+    unsigned char f74;
+} Obj;
+
+extern Actor *Actor_FindById(int);
+extern void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
+extern void sceGuSetMatrix(int, Mat44A *);
+extern void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
+extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
+extern void func_08998CAC(Mat44A *, Mat44A *, Vec3WA *);
+void CharaViewer_Draw(Obj *s) {
+    if (!s->f74) {
+        return;
+    }
+    int id = g_Save.f8;
+    if (id == -1) {
+        return;
+    }
+    Actor *a = Actor_FindById(id);
+    if (!a) {
+        return;
+    }
+    Mat44A world;
+    Mat44A proj;
+    Mat44A view;
+    Vec3WA at;
+    Vec3WA eye;
+    Vec3WA up;
+    Mat44A scale;
+    at.w = 0;
+    at.x = 0.0f;
+    at.y = 0.0f;
+    at.z = 0.0f;
+    eye.x = 0.0f;
+    eye.y = 0.0f;
+    eye.z = 1.0f;
+    eye.w = 0;
+    up.x = 0.0f;
+    up.y = 1.0f;
+    up.z = 0.0f;
+    up.w = 0;
+    Vfpu_Mat4Identity(&proj);
+    sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 0.0f, 272.0f, -500.0f, 500.0f);
+    sceGuSetMatrix(0, &proj);
+    Vfpu_Mat4Identity(&view);
+    func_089994E4(&view, &eye, &at, &up);
+    sceGuSetMatrix(1, &view);
+    Vfpu_Mat4Identity(&world);
+    Vfpu_Mat4Identity(&scale);
+    scale.m[0][0] = s->f50;
+    scale.m[1][1] = s->f54;
+    scale.m[2][2] = s->f58;
+    Vfpu_Mat4Mul(&world, &world, &scale);
+    sceVfpuMatrix4RotY(&world, &world, s->f70);
+    func_08998CAC(&world, &world, &s->f60);
+    a->f430 = world;
+    a->v1();
+}
+
+}

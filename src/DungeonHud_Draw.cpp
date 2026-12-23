@@ -8,15 +8,15 @@ int func_088B9E00(Layout *, const char *);
 AssetSelection func_088A3E14(void);
 void func_088BA1C8(Layout *, int, unsigned char);
 void func_088E4AC0(void *, int, float, float);
-void func_088C294C(Menu *);
+void DungeonHud_DrawCounters(Menu *);
 void func_088A3D44(AssetSelection *, int);
-void func_088C19B0(Menu *);
+void DungeonLog_Draw(Menu *);
 void DungeonHud_DrawMessage(Menu *);
 bool func_08805724();
 void DungeonHud_DrawOverlay(Menu *);
-void func_088C1E50(Menu *);
-void func_088C211C(Menu *);
-void func_088C226C(Menu *);
+void DungeonHud_DrawMinimap(Menu *);
+void DungeonHud_DrawFloorNumber(Menu *);
+void DungeonHud_DrawSgIcons(Menu *);
 
 void DungeonHud_Draw(Menu *m)
 {
@@ -32,11 +32,11 @@ void DungeonHud_Draw(Menu *m)
         sel = func_088A3E14();
         func_088BA1C8(m->layout, idx, sel.valid);
         func_088E4AC0(m->layout->f4, 0, 0.0f, 0.0f);
-        func_088C294C(m);
+        DungeonHud_DrawCounters(m);
         func_088A3D44(&sel, 2);
     }
     if (!(m->flags & 0x10)) {
-        func_088C19B0(m);
+        DungeonLog_Draw(m);
         DungeonHud_DrawMessage(m);
     }
     if (m->flags & 4)
@@ -45,9 +45,9 @@ void DungeonHud_Draw(Menu *m)
         if (!func_08805724() && !(m->flags & 2))
             DungeonHud_DrawOverlay(m);
     } else if (!(m->flags & 2)) {
-        func_088C1E50(m);
+        DungeonHud_DrawMinimap(m);
     }
-    func_088C211C(m);
-    func_088C226C(m);
+    DungeonHud_DrawFloorNumber(m);
+    DungeonHud_DrawSgIcons(m);
 }
 }

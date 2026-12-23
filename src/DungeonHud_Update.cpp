@@ -11,9 +11,9 @@ extern DungeonHud *g_DungeonHud;
 struct Hud { char pad0[0x48]; Model *a; Model *b; char pad50[0x15C - 0x50]; unsigned int flags; };
 bool func_08805724();
 void func_088E6D64(Model *m);
-void func_088C2F90(Hud *h);
+void DungeonLog_Update(Hud *h);
 void DungeonHud_UpdateMessage(Hud *h);
-void func_088C2848(Hud *h);
+void DungeonHud_UpdateGauges(Hud *h);
 void func_088E48E4(int handle, int a, int b, int c);
 static inline bool Pad_NoPress() { return g_Pad.btn[0].pressed == 0; }
 void DungeonHud_Update(Hud *h)
@@ -28,12 +28,12 @@ void DungeonHud_Update(Hud *h)
             g_DungeonHud->holder->map->data->flags ^= 4;
         }
         func_088E6D64(h->b);
-        func_088C2F90(h);
+        DungeonLog_Update(h);
         DungeonHud_UpdateMessage(h);
     }
     if ((h->flags & 4) == 0) {
         func_088E6D64(h->a);
-        func_088C2848(h);
+        DungeonHud_UpdateGauges(h);
         func_088E48E4(h->a->handle, 0, 0, 0);
     }
     func_088E48E4(h->b->handle, 0, 0, 0);

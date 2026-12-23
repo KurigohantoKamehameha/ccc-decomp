@@ -114,61 +114,61 @@ int func_088BD5BC();
 int func_088BD5FC();
 int func_088BD60C();
 int func_088BD644();
-int func_088BDC3C();
-int func_088C0DD0();
-int func_088C0DF4();
-int func_088C0E1C();
-int func_088C0E6C();
-int func_088C0EC4();
-int func_088C0EEC();
-int func_088C0F3C();
-int func_088C0F58();
-void func_088C0F70(int a, unsigned char b);
-int func_088C0FA4();
-int func_088C0FF0();
+int DungeonMenu_SetArea();
+int DungeonHud_Show();
+int DungeonHud_Hide();
+int DungeonHud_HideMap();
+int DungeonHud_ShowMap();
+int DungeonHud_ShowStatus();
+int DungeonHud_HideStatus();
+int DungeonHud_ShowCounters();
+int DungeonHud_HideCounters();
+void DungeonHud_SetEnemyFlag(int a, unsigned char b);
+int DungeonHud_ClearAllMessages();
+int DungeonHud_ClearLog();
 int DungeonHud_PlayMotion2();
 int DungeonHud_PlayMotion3();
-int func_088C10B4();
-int func_088C10E0();
+int DungeonHud_Enable();
+int DungeonHud_Disable();
 void DungeonHud_PushLog(int a, char *b, int c, int d, int e);
-int func_088C3C20();
-int func_088C3CBC();
-int func_088C4058();
+int AreaTitle_Open();
+int AreaTitle_Get();
+int HuntingHud_Close();
 int func_088C40B8();
 int func_088C40DC();
 int func_088C4104();
 int func_088C412C();
-int func_088C47CC();
-int func_088C4814();
-int func_088C4824();
-int func_088C485C();
+int HuntingGet_Open();
+int HuntingGet_IsOpen();
+int HuntingGet_IsWaiting();
+int HuntingGet_SetFlag2();
 int Hunting_RequestPack();
-int func_088C5104();
-int func_088C5144();
-int func_088C56D4();
-int func_088C5714();
-int func_088C5E54();
-int func_088C7E0C();
-int func_088C7E4C();
+int TriggerGet_Open();
+int TriggerGet_IsOpen();
+int TriggerUse_Open();
+int TriggerUse_IsOpen();
+int Minimap_RevealAll();
+int Beginning_Open();
+int Beginning_IsOpen();
 int DayResult_Unload();
 int DayResult_Finish();
 int DayResult_GetState();
-int func_088C9DE4();
-int func_088C9E6C();
-void func_088CC79C(int a, char *b, unsigned char c);
-int func_088CD6FC();
-int func_088CD784();
-int func_088CD7C8();
-int func_088CD7D8();
-void *func_088CD7F8(void);
-int func_088CD804();
-int func_088CD80C();
-int func_088CD814();
+int DungeonSelect_Open();
+int DungeonSelect_Get();
+void Choice_SetItem(int a, char *b, unsigned char c);
+int MyRoom_Open();
+int MyRoom_Close();
+int MyRoom_IsClosed();
+int MyRoom_IsReady();
+void *MyRoom_Get(void);
+int MyRoom_GetResult();
+int MyRoom_IsChanged();
+int MyRoom_ClearChanged();
 void func_088CD81C(void *o, unsigned char a);
-void func_088CD828(void *o, int a, unsigned char b, unsigned char c);
-int func_088CD960();
-int func_088D4594();
-int func_088D4628();
+void MyRoom_PlayMotion(void *o, int a, unsigned char b, unsigned char c);
+int MyRoom_CheckMotionStop();
+int Poem_Start();
+int Poem_IsOpen();
 void func_08958458(char *a);
 void func_08958490(char *a, char *b, unsigned char c);
 int func_089584E4();
@@ -236,11 +236,11 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 8:
-        func_088D4594(s->pc[1]);
+        Poem_Start(s->pc[1]);
         s->pc += 2;
         break;
     case 9:
-        if (func_088D4628()) return 0;
+        if (Poem_IsOpen()) return 0;
         s->pc += 1;
         break;
     case 10:
@@ -248,7 +248,7 @@ int *ScriptOp_Game(Script *s)
             s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
             int x = *a;
             int off = *s->pc;
-            func_088CC79C(x, s->base + off, *b != 0);
+            Choice_SetItem(x, s->base + off, *b != 0);
             s->pc += 1;
         }
         break;
@@ -395,11 +395,11 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 40:
-        func_088CD6FC();
+        MyRoom_Open();
         s->pc += 1;
         break;
     case 41:
-        r = func_088CD7C8() != 0;
+        r = MyRoom_IsClosed() != 0;
         s->res = r;
         s->res2 = r;
         s->pc += 1;
@@ -408,8 +408,8 @@ int *ScriptOp_Game(Script *s)
         {
             void *o;
             r = 0;
-            o = func_088CD7F8();
-            if (o) r = func_088CD804(o);
+            o = MyRoom_Get();
+            if (o) r = MyRoom_GetResult(o);
             s->res = r;
             s->res2 = r;
         }
@@ -419,8 +419,8 @@ int *ScriptOp_Game(Script *s)
         {
             void *o;
             r = 0;
-            o = func_088CD7F8();
-            if (o) r = func_088CD80C(o) != 0;
+            o = MyRoom_Get();
+            if (o) r = MyRoom_IsChanged(o) != 0;
             s->res = r;
             s->res2 = r;
         }
@@ -428,15 +428,15 @@ int *ScriptOp_Game(Script *s)
         break;
     case 44:
         {
-            void *o = func_088CD7F8();
-            if (o) func_088CD814(o);
+            void *o = MyRoom_Get();
+            if (o) MyRoom_ClearChanged(o);
         }
         s->pc += 1;
         break;
     case 45:
         {
             int v = s->pc[1];
-            void *o = func_088CD7F8();
+            void *o = MyRoom_Get();
             if (o) func_088CD81C(o, v != 0);
         }
         s->pc += 2;
@@ -446,16 +446,16 @@ int *ScriptOp_Game(Script *s)
             int x = s->pc[1];
             int y = s->pc[2];
             int z = s->pc[3];
-            void *o = func_088CD7F8();
-            if (o) func_088CD828(o, x, y != 0, z != 0);
+            void *o = MyRoom_Get();
+            if (o) MyRoom_PlayMotion(o, x, y != 0, z != 0);
         }
         s->pc += 4;
         break;
     case 47:
         {
-            void *o = func_088CD7F8();
+            void *o = MyRoom_Get();
             if (o) {
-                if (!func_088CD960(o)) return 0;
+                if (!MyRoom_CheckMotionStop(o)) return 0;
                 s->pc += 1;
             } else {
                 s->pc += 1;
@@ -463,11 +463,11 @@ int *ScriptOp_Game(Script *s)
         }
         break;
     case 48:
-        func_088CD784();
+        MyRoom_Close();
         s->pc += 1;
         break;
     case 49:
-        if (!func_088CD7D8()) return 0;
+        if (!MyRoom_IsReady()) return 0;
         s->pc += 1;
         break;
     case 50:
@@ -557,19 +557,19 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 74:
-        func_088C10B4();
+        DungeonHud_Enable();
         s->pc += 1;
         break;
     case 75:
-        func_088C10E0();
+        DungeonHud_Disable();
         s->pc += 1;
         break;
     case 76:
-        func_088C0DD0();
+        DungeonHud_Show();
         s->pc += 1;
         break;
     case 77:
-        func_088C0DF4();
+        DungeonHud_Hide();
         s->pc += 1;
         break;
     case 78:
@@ -577,7 +577,7 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 79:
-        func_088C0FA4();
+        DungeonHud_ClearAllMessages();
         s->pc += 1;
         break;
     case 80:
@@ -593,15 +593,15 @@ int *ScriptOp_Game(Script *s)
         }
         break;
     case 81:
-        func_088C0EEC();
+        DungeonHud_HideStatus();
         s->pc += 1;
         break;
     case 82:
-        func_088C0FF0();
+        DungeonHud_ClearLog();
         s->pc += 1;
         break;
     case 83:
-        func_088C0F70(s->pc[1],s->pc[2] != 0);
+        DungeonHud_SetEnemyFlag(s->pc[1],s->pc[2] != 0);
         s->pc += 3;
         break;
     case 84:
@@ -613,27 +613,27 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 86:
-        func_088C0EC4();
+        DungeonHud_ShowStatus();
         s->pc += 1;
         break;
     case 87:
-        func_088C0E6C();
+        DungeonHud_ShowMap();
         s->pc += 1;
         break;
     case 88:
-        func_088C0E1C();
+        DungeonHud_HideMap();
         s->pc += 1;
         break;
     case 92:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_088BDC3C(*a,*b);
+        DungeonMenu_SetArea(*a,*b);
         break;
     case 100:
         Hunting_LoadAssets();
         s->pc += 1;
         break;
     case 101:
-        func_088C4058();
+        HuntingHud_Close();
         s->pc += 1;
         break;
     case 103:
@@ -645,11 +645,11 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 105:
-        func_088C3C20(s->pc[1]);
+        AreaTitle_Open(s->pc[1]);
         s->pc += 2;
         break;
     case 106:
-        if (func_088C3CBC()) return 0;
+        if (AreaTitle_Get()) return 0;
         s->pc += 1;
         break;
     case 107:
@@ -677,11 +677,11 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 114:
-        func_088C0F3C();
+        DungeonHud_ShowCounters();
         s->pc += 1;
         break;
     case 115:
-        func_088C0F58();
+        DungeonHud_HideCounters();
         s->pc += 1;
         break;
     case 120:
@@ -851,11 +851,11 @@ int *ScriptOp_Game(Script *s)
         func_0887B740(*a, *b, *c);
         break;
     case 190:
-        func_088C7E0C();
+        Beginning_Open();
         s->pc += 1;
         break;
     case 191:
-        if (func_088C7E4C()) return 0;
+        if (Beginning_IsOpen()) return 0;
         s->pc += 1;
         break;
     case 192:
@@ -867,19 +867,19 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 195:
-        func_088C5104();
+        TriggerGet_Open();
         s->pc += 1;
         break;
     case 196:
-        if (func_088C5144()) return 0;
+        if (TriggerGet_IsOpen()) return 0;
         s->pc += 1;
         break;
     case 197:
-        func_088C56D4();
+        TriggerUse_Open();
         s->pc += 1;
         break;
     case 198:
-        if (func_088C5714()) return 0;
+        if (TriggerUse_IsOpen()) return 0;
         s->pc += 1;
         break;
     case 199:
@@ -990,18 +990,18 @@ int *ScriptOp_Game(Script *s)
         break;
     case 230:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_088C47CC(*a);
+        HuntingGet_Open(*a);
         break;
     case 231:
-        if (func_088C4814()) return 0;
+        if (HuntingGet_IsOpen()) return 0;
         s->pc += 1;
         break;
     case 232:
-        if (!func_088C4824()) return 0;
+        if (!HuntingGet_IsWaiting()) return 0;
         s->pc += 1;
         break;
     case 233:
-        func_088C485C();
+        HuntingGet_SetFlag2();
         s->pc += 1;
         break;
     case 234:
@@ -1025,11 +1025,11 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 244:
-        func_088C9DE4();
+        DungeonSelect_Open();
         s->pc += 1;
         break;
     case 245:
-        if (func_088C9E6C()) return 0;
+        if (DungeonSelect_Get()) return 0;
         s->pc += 1;
         break;
     case 246:
@@ -1041,7 +1041,7 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 248:
-        func_088C5E54(func_0896182C(), g_GameState.f1C);
+        Minimap_RevealAll(func_0896182C(), g_GameState.f1C);
         s->pc += 1;
         break;
     case 249:

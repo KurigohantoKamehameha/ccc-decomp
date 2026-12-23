@@ -6,7 +6,7 @@ extern State *D_08A293E8;
 extern void func_088E4E24(void *, float *);
 extern void func_088E4C00(void *, int);
 extern void DungeonMenu_Ctor(State *);
-extern void func_088BDD2C(State *);
+extern void DungeonMenu_SetupMob(State *);
 void DungeonMenu_Open(void)
 {
     float pos[4];
@@ -26,5 +26,5 @@ void DungeonMenu_Open(void)
         result = s;
     }
     D_08A293E8 = result;
-    func_088BDD2C(result);
+    DungeonMenu_SetupMob(result);
 }

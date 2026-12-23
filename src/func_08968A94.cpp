@@ -67,12 +67,12 @@ void *MainMenu_GetInstance(void);
 void MainMenu_RequestEquip(void *);
 void MainMenu_UpdateDigits(void *);
 void GameState_Set(int);
-int func_088BDB94(void);
-int func_088CB838(void);
+int DungeonMenu_Show(void);
+int Select_Show(void);
 void func_0896A648(void);
 void func_0895857C(void);
 void FieldObj_DeleteByFlags(int);
-void func_088C0FF0(void);
+void DungeonHud_ClearLog(void);
 void *func_088939A8(void);
 void func_08893A0C(void *);
 void func_0884C75C(void *);
@@ -153,12 +153,12 @@ void func_08968A94(Field *s) {
                             func_0896A6BC();
                             if (!(g_GameState.flags & 0x8000)) {
                                 Actor *a = Actor_FindByKind(0);
-                                if (a && !(a->f40 & 2) && func_088BDB94()) GameState_Set(1);
+                                if (a && !(a->f40 & 2) && DungeonMenu_Show()) GameState_Set(1);
                             }
                         }
                     } else if (!Flag_Get(0x40)) {
                         func_0896A6BC();
-                        if (func_088CB838()) GameState_Set(1);
+                        if (Select_Show()) GameState_Set(1);
                     }
                 } else if (!(g_GameState.flags & 2) && g_Pad.C()) {
                     if (!(s->f48 & 1)) return;
@@ -181,7 +181,7 @@ void func_08968A94(Field *s) {
                 v = 0;
                 if (s->f68 == 2 || s->f68 == 3) v = 0x20000000;
                 FieldObj_DeleteByFlags(v);
-                func_088C0FF0();
+                DungeonHud_ClearLog();
                 func_08893A0C(func_088939A8());
                 func_0884C75C(s->f160);
                 func_08969034(s, 0, 1);

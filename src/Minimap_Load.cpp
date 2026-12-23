@@ -6,7 +6,7 @@ struct Ent { int kind; int f4; char p[8]; float x, y; char q[8]; float f20; int 
 struct Map { int n; Ent *e; void *f8; };
 struct Tb { short a, b; char p[16]; };
 struct Pop { int x; };
-extern "C" { extern Lst *g_FieldObjLists[4]; extern Pop D_08B655D0; extern unsigned char D_08A29450; extern const char D_089BC328[]; Tb *func_08969E8C(void); int FieldObj_IsMinimapIcon(Obj *); int FieldObj_IsTrap(Obj *); int FieldObj_IsTreasure(Obj *); int FieldObj_IsRareTreasure(Obj *); int FieldObj_IsStairs(Obj *); int FieldObj_IsCheckpoint(Obj *); int FieldObj_IsDoor(Obj *); int FieldObj_IsRecovery(Obj *); int FieldObj_IsSwitch(Obj *); int FieldObj_IsEnemyFlagObj(Obj *); int FieldObj_IsEnemyFlag(Obj *); int FieldObj_IsWall(Obj *); void *func_08961778(void); Spawn *func_088F5BC0(void *, int); void *__vec_new(void *, int, int, void *); void *memset(void *, int, unsigned); int func_088C60E8(Pop *, int, bool *); void func_088C60AC(Pop *, int); void *File_Load(const char *, int, int, int, int, int); }
+extern "C" { extern Lst *g_FieldObjLists[4]; extern Pop D_08B655D0; extern unsigned char D_08A29450; extern const char D_089BC328[]; Tb *func_08969E8C(void); int FieldObj_IsMinimapIcon(Obj *); int FieldObj_IsTrap(Obj *); int FieldObj_IsTreasure(Obj *); int FieldObj_IsRareTreasure(Obj *); int FieldObj_IsStairs(Obj *); int FieldObj_IsCheckpoint(Obj *); int FieldObj_IsDoor(Obj *); int FieldObj_IsRecovery(Obj *); int FieldObj_IsSwitch(Obj *); int FieldObj_IsEnemyFlagObj(Obj *); int FieldObj_IsEnemyFlag(Obj *); int FieldObj_IsWall(Obj *); void *func_08961778(void); Spawn *func_088F5BC0(void *, int); void *__vec_new(void *, int, int, void *); void *memset(void *, int, unsigned); int MinimapFlags_Get(Pop *, int, bool *); void MinimapFlags_Remove(Pop *, int); void *File_Load(const char *, int, int, int, int, int); }
 extern "C" int Minimap_Load(Map *m)
 {
     Tb *tb = func_08969E8C();
@@ -79,10 +79,10 @@ extern "C" int Minimap_Load(Map *m)
                 m->e[k].f2C = 0;
                 if (m->e[k].kind == 8) {
                     bool b = false;
-                    if (func_088C60E8(&D_08B655D0, en, &b)) {
+                    if (MinimapFlags_Get(&D_08B655D0, en, &b)) {
                         m->e[k].f28 = en;
                         m->e[k].f2C = b;
-                        func_088C60AC(&D_08B655D0, en);
+                        MinimapFlags_Remove(&D_08B655D0, en);
                     }
                 }
                 k++;

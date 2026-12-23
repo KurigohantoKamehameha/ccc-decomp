@@ -27,14 +27,14 @@ extern void func_08912C04(void *, int, int, int);
 extern int func_0890E9E8(Pad *, int);
 extern void Select_PositionCursor(Obj *, int);
 extern int func_0895C254(void);
-extern void func_088CB924(Obj *);
+extern void Select_JumpToArea(Obj *);
 extern void func_0890F1EC(Obj *, int);
 extern void func_0896A7FC(void);
 extern void func_088E6D64(Mob *);
 extern void RenderTask_UpdateAll(void *);
 extern void func_088E48E4(void *, int, int, int);
 extern void MenuIndicator_Update(void *);
-extern void func_088CC39C(Obj *);
+extern void Select_UpdateLayout(Obj *);
 static inline void play_se(int id, unsigned char bank) {
     Sound_PlaySeIndex(g_Sound, id, bank, 0, 0x7F, 0x40);
 }
@@ -89,7 +89,7 @@ void Select_Update(Obj *s) {
     }
     case 0x14:
         if (func_0895C254()) {
-            func_088CB924(s);
+            Select_JumpToArea(s);
             func_0890F1EC(s, 0);
         }
         break;
@@ -105,5 +105,5 @@ void Select_Update(Obj *s) {
     RenderTask_UpdateAll(s->f4C->f04);
     func_088E48E4(s->f4C->f04, 0, 0, 0);
     MenuIndicator_Update(s->f50);
-    func_088CC39C(s);
+    Select_UpdateLayout(s);
 }

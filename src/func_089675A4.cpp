@@ -10,7 +10,7 @@ extern "C" void func_089596B4(void);
 extern "C" void func_08966590(void);
 extern "C" void func_08961328(void);
 extern "C" void Select_Close(void);
-extern "C" void func_088CC758(void);
+extern "C" void Choice_Close(void);
 extern "C" void func_08965C94(void);
 extern "C" void func_08871F7C(void);
 extern "C" void func_0890DA30(void);
@@ -29,7 +29,7 @@ extern "C" void func_089675A4(void)
         func_08966590();
         func_08961328();
         Select_Close();
-        func_088CC758();
+        Choice_Close();
         func_08965C94();
         func_08871F7C();
         func_0890DA30();

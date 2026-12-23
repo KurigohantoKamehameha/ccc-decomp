@@ -2,7 +2,7 @@
 #include "game/stl.h"
 struct Item;
 struct Obj { int f0; List<Item *> l; char p8[0x54 - 8]; int f54; int f58; char p5C[0x1EC - 0x5C]; int f1EC; };
-extern "C" void func_088CC6F0(void);
+extern "C" void Choice_Open(void);
 extern "C" void Select_Open(void);
 extern "C" void func_08871F14(void);
 extern "C" void func_0896130C(void);
@@ -19,7 +19,7 @@ extern "C" void func_0890F160(void *, int);
 extern "C" void *D_08A29A48;
 extern "C" void func_08968060(Obj *o)
 {
-    func_088CC6F0();
+    Choice_Open();
     Select_Open();
     func_08871F14();
     o->f54 = 0;

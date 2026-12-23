@@ -140,7 +140,7 @@ void Vec3_Add(V3 *, V3 *, V3 *);
 void func_08807580(int, int, int);
 void func_08807620(int, int);
 void func_088FDFA0(void *);
-void *func_088CD7F8(void);
+void *MyRoom_Get(void);
 void MyRoom_FreeTexBank(void *);
 void Field_ReleaseMapResources(void);
 void Field_ReleaseSubMapPak(void);
@@ -2001,7 +2001,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             func_08814B3C(zzzaid);
         }
         void *q;
-        q = func_088CD7F8();
+        q = MyRoom_Get();
         if (0 != q) {
             MyRoom_FreeTexBank(q);
         }
@@ -2032,7 +2032,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         CharaPack_SetPosition(slot, (V3 *)&s_v0);
         CharaPack_SetRotation(slot, (V3 *)&s_v1);
         void *q;
-        q = func_088CD7F8();
+        q = MyRoom_Get();
         if (q != 0) MyRoom_LoadAssets(q);
         s->pc += 1;
         break;

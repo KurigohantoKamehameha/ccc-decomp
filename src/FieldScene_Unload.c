@@ -28,7 +28,7 @@ void AreaShape_DeleteAll(void);
 void FieldObj_DeleteAll(void);
 void func_08965C94(void);
 void DungeonMenu_Unload(void);
-void func_088C4058(void);
+void HuntingHud_Close(void);
 void DungeonDamage_Close(void);
 void func_08958458(int a);
 void func_08966C98(void);
@@ -58,7 +58,7 @@ void FieldScene_Unload(Menu *m)
     FieldObj_DeleteAll();
     func_08965C94();
     DungeonMenu_Unload();
-    func_088C4058();
+    HuntingHud_Close();
     DungeonDamage_Close();
     TexBank_Free(0x109);
     func_08958458(0);

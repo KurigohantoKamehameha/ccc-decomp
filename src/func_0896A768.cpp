@@ -11,8 +11,8 @@ extern "C" {
 s32 func_088A2FCC();
 M2C_UNK func_088A2FD8(s32);
 M2C_UNK func_088A3058(s32);
-M2C_UNK func_088C0DD0();
-M2C_UNK func_088C0DF4();
+M2C_UNK DungeonHud_Show();
+M2C_UNK DungeonHud_Hide();
 M2C_UNK DungeonHud_PlayMotion2();
 s32 func_0895F77C(s32);
 
@@ -24,13 +24,13 @@ void func_0896A768(void) {
     if (temp_v0 != 0) {
         temp_s0 = func_088A2FCC();
         if (func_0895F77C(temp_v0) != 0) {
-            func_088C0DD0();
+            DungeonHud_Show();
             DungeonHud_PlayMotion2();
             if (temp_s0 != 0) {
                 func_088A3058(temp_s0);
             }
         } else {
-            func_088C0DF4();
+            DungeonHud_Hide();
             if (temp_s0 != 0) {
                 func_088A2FD8(temp_s0);
             }

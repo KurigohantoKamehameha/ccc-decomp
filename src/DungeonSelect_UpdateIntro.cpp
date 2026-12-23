@@ -1,0 +1,88 @@
+#include "game/vec.h"
+
+struct PMF { short d; short i; void *f; };
+struct Color { int v; };
+struct Msg { int a; int b; unsigned char c; Msg(const Msg &o) : a(o.a), b(o.b), c(o.c) {} };
+struct SM { char p[16]; int v; Msg m; };
+struct L { char p[96]; };
+struct Part { const char *name; int id; };
+struct Ent { char p[132]; int f84; };
+struct Ind;
+extern "C" { extern int D_08A2933C; extern const PMF D_089BC768; extern const char D_089BCA10[], D_089BCA20[], D_089BCA40[], D_089BCA90[], D_089BCAA0[]; void Layout_Setup(L *, int, int, int, int, bool); void Layout_SetFlags(L *, int); int Layout_PlayMotion(L *, int, int, int); int Layout_TryPlayMotion(L *, int, int, int); int Layout_IsMotionStop(L *); void Layout_SetPartNamed(L *, const char *, int); int func_088B81C8(L *, const char *); void func_088B8148(L *, const char *, int); void func_088BAA6C(void *); int func_088B7218(L *, const char *, float *); void MenuIndicator_Init(Ind *); void func_088B7D88(Ind *, int, Color); void func_088B7470(Ind *, Vec2A *); void func_088B81F8(Ind *, int); void func_088B8848(Ind *, int); void DungeonSelect_SetState(SM *, PMF, bool); void DungeonSelect_SetPhase(SM *, int); void DungeonSelect_SetParam(SM *, const Msg *); void func_08874024(void *, int); void func_0887402C(void *, int); void func_088740C8(void *, int); void func_08873E34(void *, void *, int); void Se_Play(int); void Flag_Set(int, int); }
+struct Ind { char p[0x24]; int n; char q[0x38]; void SetC(Color c) { for (int i = 0; i < n; i++) func_088B7D88(this, i, c); } void Fill(Color c) { SetC(c); } };
+struct C { char p[80]; L a, b; SM sm; Ind ind; char d190[256]; int f290; char q[0x2C0 - 0x294]; char f2C0[0x30]; float f2F0, f2F4; char r[20]; int f30C, f310, f314; };
+extern "C" { void DungeonSelect_RefreshFloors(C *, int); void DungeonSelect_ShowChapterParts(C *, int); int DungeonSelect_CountOpenFloors(C *); Ent *DungeonSelect_GetFloor(C *, int); int DungeonSelect_GetMaxChapter(C *); void *DungeonSelect_GetNewFloorChapter(C *); Ent *DungeonSelect_FindNewFloor(C *); }
+inline void Bump(L *l, const char *n, int d) { func_088B8148(l, n, func_088B81C8(l, n) + d); }
+extern "C" void DungeonSelect_UpdateIntro(C *c)
+{
+    switch (c->sm.v) {
+    case 0: {
+        Vec2A p;
+        Layout_Setup(&c->a, 0x42E, 0x42E, 0x26C, 0, true);
+        Layout_SetFlags(&c->a, D_08A2933C);
+        Layout_PlayMotion(&c->a, 0, 0, 0);
+        Layout_Setup(&c->b, 0x42F, 0x42E, 0x26C, 0, true);
+        Layout_PlayMotion(&c->b, 3, 0, 0);
+        Part t[2] = { { D_089BCA90, 0x1340058 }, { D_089BCA40, 0x1340058 } };
+        for (int i = 0; i < sizeof(t) / sizeof(t[0]); i++) Layout_SetPartNamed(&c->b, t[i].name, t[i].id);
+        Bump(&c->b, D_089BCA10, 2);
+        Bump(&c->b, D_089BCA20, 2);
+        Bump(&c->b, D_089BCA90, 1);
+        Bump(&c->b, D_089BCA40, 1);
+        DungeonSelect_RefreshFloors(c, 0);
+        int n = 0;
+        DungeonSelect_ShowChapterParts(c, n);
+        c->f314 = n;
+        func_088BAA6C(c->f2C0);
+        Color k;
+        int m = DungeonSelect_CountOpenFloors(c) - 1;
+        if (m >= 0) {
+            Msg g = c->sm.m;
+            g.a = m;
+            DungeonSelect_SetParam(&c->sm, &g);
+            if (DungeonSelect_GetFloor(c, g.a)) {
+                DungeonSelect_RefreshFloors(c, g.a);
+                int r = DungeonSelect_GetMaxChapter(c);
+                DungeonSelect_ShowChapterParts(c, r);
+                c->f314 = r;
+                c->f2F4 = r * -40.0f;
+                func_088B7218(&c->a, D_089BCAA0, &c->f2F0);
+            }
+        }
+        MenuIndicator_Init(&c->ind);
+        k.v = 0;
+        c->ind.SetC(k);
+        p.x = 0.0f;
+        p.y = 0.0f;
+        func_088B7470(&c->ind, &p);
+        func_088B81F8(&c->ind, 1);
+        func_088B8848(&c->ind, 0xE);
+        DungeonSelect_SetPhase(&c->sm, 1);
+        break;
+    }
+    case 1:
+        if (Layout_IsMotionStop(&c->a) && Layout_IsMotionStop(&c->b)) {
+            void *e = DungeonSelect_GetNewFloorChapter(c);
+            if (e) {
+                func_08874024(c->d190, 1);
+                func_0887402C(c->d190, 1);
+                func_088740C8(c->d190, 1);
+                func_08873E34(c->d190, e, 0);
+                Se_Play(6);
+                DungeonSelect_SetPhase(&c->sm, 2);
+            } else {
+                Layout_TryPlayMotion(&c->b, 5, 0, 0);
+                DungeonSelect_SetState(&c->sm, D_089BC768, 0);
+            }
+        }
+        break;
+    case 2:
+        if (c->f290 == 3) {
+            Ent *e = DungeonSelect_FindNewFloor(c);
+            if (e) Flag_Set(e->f84, 1);
+            Layout_TryPlayMotion(&c->b, 5, 0, 0);
+            DungeonSelect_SetState(&c->sm, D_089BC768, 0);
+        }
+        break;
+    }
+}

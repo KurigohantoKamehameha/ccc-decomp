@@ -1,5 +1,0 @@
-#include "game/funcs.h"
-struct T;
-extern "C" struct T *D_08A29438;
-extern "C" void HuntingGet_Ctor(struct T *, int);
-extern "C" void func_088C47CC(int a){  if (!D_08A29438) { struct T *p = (struct T *)Mem_New(0x5C); if (p) { HuntingGet_Ctor(p, a); } } }

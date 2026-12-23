@@ -14,7 +14,7 @@ int func_08893FE4();
 int func_088A2A78();
 int func_088BA304();
 int DayResult_Ctor();
-int func_088C939C();
+int DayResult_SetupMob();
 int func_088E4C00();
 void func_088E4E24(int param_1, float * param_2);
 int func_0890F1EC();
@@ -48,7 +48,7 @@ void DayResult_LoadAssets(void)
     pvVar2 = p0;
   }
   g_DayResult = pvVar2;
-  func_088C939C((int)pvVar2);
+  DayResult_SetupMob((int)pvVar2);
   func_0890F1EC(g_DayResult,'\0');
   iVar1 = func_08805944();
   if (iVar1 != -1) {
