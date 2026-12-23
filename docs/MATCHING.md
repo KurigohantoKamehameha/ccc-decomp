@@ -795,6 +795,12 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - When one `mul.s`/`div.s` in a run of setup lines is a slot or two off, move the plain field loads
   (`a = s->a;`) between the float statements too. In func_0894F74C no order of the five float lines matched
   on its own; the match needed one load placed between them.
+- When only s-register numbers differ, run `tools/pipeline/sncra.py`: values with the same priority get s0, s1, s2...
+  in descending TN order, so the value created last gets s0. A constant kept in one variable is numbered at its
+  first line. To load it early but number it late, copy it: `limit = 0x80000;` at the top, `size = limit;` after
+  the other locals, then use both (func_08956374). `char *end = p;` after `used = p - base;` does the same for a pointer.
+- One load a slot or two off near a pointer that is used many times: give the pointer a second name just before
+  the loads (`Param *q = p;`) and use that from there on (func_08914F5C).
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
