@@ -9,10 +9,10 @@ code is on each side. "Unnamed fields" counts names such as `f1C`, once per file
 |---|---|---|---|---|---|---|
 | A1 | 08804000-08820C00 | Characters and models | 421 | 268 | 759 | in progress: functions named (74 left), structs and fields next |
 | A2 | 08820C00-08838D00 | Character and parameter tables, battle rules | 301 | 160 | 558 | in progress: functions named (60 left), structs and fields next |
-| A3 | 08838D00-08858000 | Battle | 380 | 204 | 1075 | |
-| A4 | 08858000-08871600 | Battle HUD and battle units | 176 | 132 | 380 | |
-| A5 | 08871600-0888D75C | Menu screens: advice to main menu | 281 | 180 | 454 | |
-| A6 | 0888D75C-088B6300 | Menu screens: mission to status menu | 373 | 272 | 657 | |
+| A3 | 08838D00-08858000 | Battle | 380 | 204 | 1075 | in progress |
+| A4 | 08858000-08871600 | Battle HUD and battle units | 176 | 132 | 380 | in progress |
+| A5 | 08871600-0888D75C | Menu screens: advice to main menu | 281 | 180 | 454 | in progress |
+| A6 | 0888D75C-088B6300 | Menu screens: mission to status menu | 373 | 272 | 657 | in progress |
 | A7 | 088B6300-088BD700 | 2D layout framework | 218 | 122 | 182 | in progress: functions named (4 left), structs and fields next |
 | | | **Total** | **2150** | **1338** | **4065** | |
 
