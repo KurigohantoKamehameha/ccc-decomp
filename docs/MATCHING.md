@@ -888,6 +888,14 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   also turn one spill per branch into a single spill. The first scheduling pass also looks at the source position, so an
   unrelated `int last = -1;` at the start of a block can swap two loads.
 
+- When loop-end increments and saved registers cannot both be matched with `a[i]`, the loop used explicit pointers:
+  `i = 0; if (i < n) { d = ...; c = ...; do { ...; c++; w++; i++; } while (i < n); }`. The order of the pointer
+  initialisations decides the registers and the order of the `++` statements the increments, with `i++` last
+  (`func_0894EF4C`).
+- `ori a0, zero, 0` for an argument of a call whose result is stored can be the result variable itself:
+  `obj = 0; obj = f(obj, ...);`. It shifts the instruction numbers and with them the scheduling ties around the call
+  (`func_08953610`).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
