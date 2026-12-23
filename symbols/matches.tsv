@@ -664,6 +664,7 @@ src/PrimFilter_InitBuffer.cpp	088EDDC8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Proc_Render3D.cpp	08819174	SNC 1.2.7503.0	-O2 CPP
 src/Proc_UpdateAnimations.c	08816E88	SNC 1.2.7503.0	-O2
 src/Proc_UpdateCollisions.cpp	088187A4	SNC 1.2.7503.0	-O3 CPP
+src/Proc_UpdateInput.cpp	08818170	SNC 1.2.7503.0	-O2 CPP
 src/Proc_UpdatePositions.c	08816FE4	SNC 1.2.7503.0	-O2
 src/Progress_Ctor.c	0889713C	SNC 1.2.7503.0	-O2
 src/Progress_Dtor.cpp	088971D0	SNC 1.2.7503.0	-O2 CPP
@@ -2939,6 +2940,7 @@ src/func_0887D80C.cpp	0887D80C	SNC 1.2.7503.0	-O2 CPP
 src/func_0887DC5C.cpp	0887DC5C	SNC 1.2.7503.0	-O2
 src/func_0887E1DC.c	0887E1DC	SNC 1.2.7503.0	-O2
 src/func_0887E2B8.cpp	0887E2B8	SNC 1.2.7503.0	-O3 CPP
+src/func_0887E944.cpp	0887E944	SNC 1.2.7503.0	-O2 CPP
 src/func_08883168.cpp	08883168	SNC 1.2.7503.0	-O2 CPP
 src/func_08883864.cpp	08883864	SNC 1.2.7503.0	-O2 CPP
 src/func_08883ABC.cpp	08883ABC	SNC 1.2.7503.0	-O2 CPP
