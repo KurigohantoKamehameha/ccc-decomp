@@ -52,7 +52,7 @@ void LoadScreen_LoadAssets(void)
     D_08A28C78 = resource;
     func_088940F0((int)resource);
     layoutIdForMob = LayoutRes_Get(0x26, 1);
-    mob = Mob_Create(1, layoutIdForMob, -1, 0, 0);
+    mob = Mob_CreateOrFail(1, layoutIdForMob, -1, 0, 0);
     D_08A28C78->mob = mob;
     *D_08A28C78->mob->animation = 0x11;
     D_08A28C78->mob->flags |= 1;

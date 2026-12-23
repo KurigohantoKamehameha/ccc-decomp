@@ -25,7 +25,7 @@ extern char D_089BE4D8[];
 extern char D_089BE4E4[];
 int func_088FD814(int, const char *);
 int func_088F9D5C(int);
-int func_088E3594(int);
+int Size_Align16OrFail(int);
 int func_088E3574(void);
 void *func_088E3518(int, const char *, int);
 
@@ -43,7 +43,7 @@ Fx *Shadow_Create(int owner)
     fx->owner = owner;
     fx->res = func_088FD814(owner, D_089BE4D8);
     fx->kind = func_088F9D5C(owner);
-    if (func_088E3594(0x4000) < func_088E3574())
+    if (Size_Align16OrFail(0x4000) < func_088E3574())
         big = 1;
     if (big == 1 && (fx->buf = func_088E3518(0x4000, D_089BE4E4, 0xB2)) != 0)
         fx->flags |= 2;

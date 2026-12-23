@@ -14,7 +14,7 @@ int Mob_SetPartFrame();
 int func_088E4CD4();
 int func_088E4ED8();
 int Mob_FindPart();
-int Mob_Create();
+int Mob_CreateOrFail();
 int func_0890F160();
 int List_PushBack();
 
@@ -27,7 +27,7 @@ void GameOver_SetupLayout(int param_1)
 
   FileBuf_Load((void *)(param_1 + 0x1a0),(int)D_089B6334);
   uVar1 = LayoutRes_Get(0x3d,1);
-  puVar2 = Mob_Create(1,uVar1,-1,0,0);
+  puVar2 = Mob_CreateOrFail(1,uVar1,-1,0,0);
   *(uint **)(param_1 + 0x48) = puVar2;
   *(undefined4 *)puVar2[7] = 0x1a;
   iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x48) + 4),D_089B6350);
@@ -35,7 +35,7 @@ void GameOver_SetupLayout(int param_1)
   iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x48) + 4),D_089B6358);
   func_088E4CD4(*(void **)(*(int *)(param_1 + 0x48) + 4),iVar3,0xe);
   uVar1 = LayoutRes_Get(0x3e,1);
-  puVar2 = Mob_Create(1,uVar1,-1,0,0);
+  puVar2 = Mob_CreateOrFail(1,uVar1,-1,0,0);
   *(uint **)(param_1 + 0x4c) = puVar2;
   *(undefined4 *)puVar2[7] = 0x1a;
   *(undefined4 *)(param_1 + 0x54) = 0;

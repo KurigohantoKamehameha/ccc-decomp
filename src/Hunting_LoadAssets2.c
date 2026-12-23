@@ -1,7 +1,7 @@
 struct X { int a; void *f4; char p[0x14]; int *f1C; };
 struct O { char p[0x48]; struct X *f48; unsigned int f4C; int f50; };
 extern char D_089BC088[1], D_089BC0AC[1], D_089BC0D4[1], D_089BC0F8[1], D_089BC11C[1], D_089BC144[1], D_089BC168[1], D_089BC178[1], D_089BC188[1];
-int TexBank_Load(char *, int, int); void *LayoutRes_Load(char *, int, int); void *ResTable_Add(char *, int); void *LayoutRes_Get(int, int); void func_088E4E24(void *, float *); void Mob_SetFrame(void *, int); void func_088E4C00(void *, int); struct X *Mob_Create(int, void *, int, int, void *); int Mob_FindPart(void *, char *); void Mob_SetPartFrame(void *, int, int); void func_088E4ED8(void *, int, int, int);
+int TexBank_Load(char *, int, int); void *LayoutRes_Load(char *, int, int); void *ResTable_Add(char *, int); void *LayoutRes_Get(int, int); void func_088E4E24(void *, float *); void Mob_SetFrame(void *, int); void func_088E4C00(void *, int); struct X *Mob_CreateOrFail(int, void *, int, int, void *); int Mob_FindPart(void *, char *); void Mob_SetPartFrame(void *, int, int); void func_088E4ED8(void *, int, int, int);
 void Hunting_LoadAssets2(struct O *o)
 {
     float v[4];
@@ -27,7 +27,7 @@ void Hunting_LoadAssets2(struct O *o)
     func_088E4E24(LayoutRes_Get(0x4C, 1), v);
     Mob_SetFrame(LayoutRes_Get(0x4C, 1), 0x101);
     func_088E4C00(LayoutRes_Get(0x4C, 1), 0xB);
-    o->f48 = Mob_Create(1, LayoutRes_Get(0x4C, 1), -1, 0, 0);
+    o->f48 = Mob_CreateOrFail(1, LayoutRes_Get(0x4C, 1), -1, 0, 0);
     *o->f48->f1C = 0x23;
     switch (o->f50) {
     case 0:

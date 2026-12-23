@@ -29,7 +29,7 @@ int *ScriptOp_MobCtrl(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int v = Script_Arg(s, s->pc[2]);
         Res *r = (Res *)s->ctx->rows[i].f1C;
-        s->ctx->rows[i].mob = Mob_Create(v, r, r->f84, 0, 0);
+        s->ctx->rows[i].mob = Mob_CreateOrFail(v, r, r->f84, 0, 0);
         s->pc += 3;
         break;
     }

@@ -52,7 +52,7 @@ int Layout_SetPart(int, int, int);
 void Layout_SetPartColor(void *, int, int);
 int Layout_SetPartNamed(void *, int, int);
 void Mem_FreeHeap3(void *);
-void *Mob_Create(int, void *, int, unsigned int, void *);
+void *Mob_CreateOrFail(int, void *, int, unsigned int, void *);
 void Mob_Delete(void *);
 void Mob_SetFrame(void *, int);
 void Mob_SetPartFrame(void *, int, int);

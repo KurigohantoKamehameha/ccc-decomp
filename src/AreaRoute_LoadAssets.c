@@ -16,7 +16,7 @@ void AreaRoute_LoadAssets(State *s)
     func_088E4E24(LayoutRes_Get(0x4D,1),pos);
     Mob_SetFrame(LayoutRes_Get(0x4D,1),0xFF);
     func_088E4C00(LayoutRes_Get(0x4D,1),1);
-    Task *task=Mob_Create(1,LayoutRes_Get(0x4D,1),-1,0,0);
+    Task *task=Mob_CreateOrFail(1,LayoutRes_Get(0x4D,1),-1,0,0);
     s->task=task;
     *task->mode=mode;
 }

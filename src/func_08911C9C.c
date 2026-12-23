@@ -5,7 +5,7 @@ extern Sound *g_Sound;
 void func_08912F38(Sound *);
 void func_08912FB4(Sound *);
 void func_08913248(Sound *);
-void func_089A51C0(Sound *);
+void List_ClearNoFail_089A51C0(Sound *);
 void func_08911C9C(Sound *s, int flag)
 {
     if (s) {
@@ -14,7 +14,7 @@ void func_08911C9C(Sound *s, int flag)
         func_08912FB4(s);
         g_Sound = 0;
         func_08913248(s);
-        func_089A51C0(s);
+        List_ClearNoFail_089A51C0(s);
         if (s->buf) Mem_Free(s->buf);
         if (flag & 1) Mem_Free(s);
     }

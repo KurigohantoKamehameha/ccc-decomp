@@ -16,7 +16,7 @@ void func_088CC994(int param_1)
   int iVar2;
 
   uVar1 = LayoutRes_Get(0x41,1);
-  iVar2 = Mob_Create(1,uVar1,0xffffffff,0,0);
+  iVar2 = Mob_CreateOrFail(1,uVar1,0xffffffff,0,0);
   *(int *)(param_1 + 0x48) = iVar2;
   **(undefined4 **)(iVar2 + 0x1c) = 0x18;
   List_PushBack(D_08A29A48,param_1);

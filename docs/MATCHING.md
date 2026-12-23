@@ -772,6 +772,23 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - **Check jump tables with bt.py**: equal code is not enough, cases that share a body or an empty `case 41: break;` only
   show in the table.
 
+- **Callee prototypes decide more than the ABI**: the position of float parameters changes scheduling and registers (try
+  floats first: func_088C1E50, func_088C4248), and an `unsigned` or `bool` parameter decides whether a constant 1 is hoisted.
+- **Strength reduction**: `p[i]` with an int and `p + (unsigned)i` through an inline getter stay two separate walkers
+  (func_088E5A90). A separate `last--` counter with the source pointer computed before the memcpy does the same
+  (func_088F1748).
+- **Clamp forms**: `T r = lo; if (r <= v) r = Min(v, hi);` with `v` by value gives `c.le.s; bc1f`, `T r = v; if (hi < r) r = hi;`
+  gives `c.lt.s; bc1tl`.
+- **Self call at the end**: it becomes a loop unless a statement follows it (func_088FE630 resets its flag there).
+- **Sentinel lists**: `B *end = &h->head; B *b = end->prev; while (b != end)` keeps the list head in a register
+  (func_0890BFF0). `int neg = x < 0; if (neg)` gives `slti; bnez` instead of `bltz`.
+- **Split live ranges**: loading the same pointer field into a new local inside each switch case, or a block-scoped local per
+  repeated lookup, fixes the s-register order (func_088E043C, func_08964E6C).
+- **Float stores** drop a cached load of a global pointer, int stores do not. An array member of a stack struct is reloaded
+  after it is zeroed, a plain int member is forwarded.
+- **Two functions under one symbol**: if the last instructions do not belong to the function and a vtable points at them, add
+  the symbol and run `tools/split.sh` (func_088C3E18 after func_088C3CC8).
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
@@ -790,7 +807,8 @@ Functions that are a few instructions off are good jobs for the permuter: see to
     Layout_IsMotionStopAt, InfoMatrixEx_IsMotionStop, Dialog_GetError, Heap_NewOrFail, PtrList_NewOrFail, Table_NewRowOrFail.
     The words are certain, the rest of each name is descriptive; Dialog_GetError is a guess.
   - Above 0x088C0000: Heap_FreeOrFail, Heap_NewTaggedOrFail, Sound_StopNote, Sound_StopBank, Sound_StopAt3, Slot_StopById,
-    Elem_NewOrFail, Elem_ClearNoFail, Slot_ClearNoFail_08955060, Slot_ClearNoFail_089498A8. Signs in the target: values go to
+    Size_Align16OrFail, Sound_GetStopTimeAt3, ScreenFx_Stop, Mob_CreateOrFail, Model_NewMemoryOrFail,
+    Model_NewTaggedMemoryOrFail, List_ClearNoFail_089A51C0, Elem_NewOrFail, Elem_ClearNoFail, Slot_ClearNoFail_08955060, Slot_ClearNoFail_089498A8. Signs in the target: values go to
     `sp` before a call and are read back after it, `lui` of the same global is repeated after the call, no s-registers in a
     function that keeps values over a call. All matched callers of each were compiled again before the rename.
   - The 32 identical list clears from 0x0899EFF8 to 0x0899FEF8 are List_ClearNoFail_<address>. Their real names are probably

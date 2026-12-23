@@ -11,7 +11,7 @@ extern "C" {
     extern const char *D_08A294BC[2];
     void FileBuf_Load(void *, const char *);
     void *LayoutRes_Get(int, int);
-    Mob *Mob_Create(int, void *, int, int, int);
+    Mob *Mob_CreateOrFail(int, void *, int, int, int);
     void List_PushBack(int, void *);
     void func_0890F160(void *, int);
     int Mob_FindPart(void *, const char *);
@@ -30,7 +30,7 @@ extern "C" void func_088C939C(O *o)
 {
     int i, p;
     FileBuf_Load(&o->file, D_089BC5E4);
-    o->mob = Mob_Create(1, LayoutRes_Get(0x36, 1), -1, 0, 0);
+    o->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0);
     o->mob->f1C->kind = 0x17;
     List_PushBack(D_08A29A48, o);
     func_0890F160(o, 7);

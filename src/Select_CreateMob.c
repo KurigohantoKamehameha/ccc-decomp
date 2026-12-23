@@ -15,7 +15,7 @@ void Select_CreateMob(int param_1)
   int new_var;
   int iVar2;
   uVar1 = LayoutRes_Get(0x33, 1);
-  iVar2 = Mob_Create(1, uVar1, 0xffffffff, 0, 0);
+  iVar2 = Mob_CreateOrFail(1, uVar1, 0xffffffff, 0, 0);
   new_var = 0x18;
   *((int *) (param_1 + 0x4c)) = iVar2;
   *(*((undefined4 **) (iVar2 + 0x1c))) = new_var;

@@ -4,7 +4,7 @@ struct S { char p[0x48]; Mob *mob; };
 extern const char D_089BBA8C[1], D_089BBA94[1], D_089BBA9C[1], D_089BBAA8[1], D_089BBAB0[1], D_089BBABC[1], D_089BBAC8[1], D_089BBAD4[1], D_089BBAE0[1];
 extern void *D_08A29A48;
 void *LayoutRes_Get(int, int);
-Mob *Mob_Create(int, void *, int, int, int);
+Mob *Mob_CreateOrFail(int, void *, int, int, int);
 void func_088BA2D0(Mob *, int);
 int Mob_FindPart(int, const char *);
 void Mob_SetPartFrame(int, int, int);
@@ -15,7 +15,7 @@ void func_0890F160(S *, int);
 void func_0890F1EC(S *, int);
 void func_088BDD2C(S *s)
 {
-    s->mob = Mob_Create(1, LayoutRes_Get(0x31, 1), -1, 0, 0);
+    s->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x31, 1), -1, 0, 0);
     *s->mob->f1C = 0x14;
     func_088BA2D0(s->mob, 1);
     const char *names[9] = { D_089BBA8C, D_089BBA94, D_089BBA9C, D_089BBAA8, D_089BBAB0, D_089BBABC, D_089BBAC8, D_089BBAD4, D_089BBAE0 };

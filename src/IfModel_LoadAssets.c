@@ -12,7 +12,7 @@ extern int ResTable_Add(const char *, int);
 extern void func_088E4E24(void *, P *);
 extern void Mob_SetFrame(void *, int);
 extern void func_088E4C00(void *, int);
-extern Mob *Mob_Create(int, void *, int, int, int);
+extern Mob *Mob_CreateOrFail(int, void *, int, int, int);
 extern void Mob_Play(Mob *, int, int, int);
 static __inline int G58(S **p) { return (*p)->f58; }
 static __inline void SetK(Mob *m, int k) { *m->f1C = k; }
@@ -41,7 +41,7 @@ void IfModel_LoadAssets(S *s)
     func_088E4E24(LayoutRes_Get(0x44, 1), q);
     Mob_SetFrame(LayoutRes_Get(0x44, 1), 0x10C);
     func_088E4C00(LayoutRes_Get(0x44, 1), t->f58);
-    Mob *m = Mob_Create(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
+    Mob *m = Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
     s = t;
     S *sValue = s;
     s->mob = m;

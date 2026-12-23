@@ -26,7 +26,7 @@ void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Identity(Mat4 *);
 
-Pool *Mob_Create(int n, Owner *owner, int cap, unsigned int flags, Src *src)
+Pool *Mob_CreateOrFail(int n, Owner *owner, int cap, unsigned int flags, Src *src)
 {
     Owner *ow = owner;
     Pool *r = 0;

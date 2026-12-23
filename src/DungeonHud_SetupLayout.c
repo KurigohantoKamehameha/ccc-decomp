@@ -26,7 +26,7 @@ extern char D_089BBE18[1];
 extern char D_089BBE24[1];
 extern void FileBuf_Load(void *, const char *);
 extern void *LayoutRes_Get(int, int);
-extern Mob *Mob_Create(int, void *, int, int, int);
+extern Mob *Mob_CreateOrFail(int, void *, int, int, int);
 extern int Mob_FindPart(void *, const char *);
 extern void Mob_SetPartFrame(void *, int, int);
 extern void func_088E4ED8(void *, int, int, int);
@@ -37,7 +37,7 @@ void DungeonHud_SetupLayout(Obj *s) {
     int p;
     int texId;
     FileBuf_Load(s->f164, D_089BBD98);
-    s->f48 = Mob_Create(1, LayoutRes_Get(0x29, 1), -1, 0, 0);
+    s->f48 = Mob_CreateOrFail(1, LayoutRes_Get(0x29, 1), -1, 0, 0);
     *s->f48->f1C = 0x14;
     p = Mob_FindPart(s->f48->f04, D_089BBDBC);
     if (p != -1) {
@@ -95,7 +95,7 @@ void DungeonHud_SetupLayout(Obj *s) {
     if (p != -1) {
         func_088E4ED8(s->f48->f04, p, 0, 0x190094);
     }
-    s->f4C = Mob_Create(1, LayoutRes_Get(0x2A, 1), -1, 0, 0);
+    s->f4C = Mob_CreateOrFail(1, LayoutRes_Get(0x2A, 1), -1, 0, 0);
     *s->f4C->f1C = 0x14;
     p = Mob_FindPart(s->f4C->f04, D_089BBE24);
     if (p != -1) {

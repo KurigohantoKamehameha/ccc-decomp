@@ -50,7 +50,7 @@ void IfModel_LoadAssets2(struct O *o)
   func_088E4E24(LayoutRes_Get(o->f54, 1), pos);
   Mob_SetFrame(LayoutRes_Get(o->f54, 1), o->f50);
   func_088E4C00(LayoutRes_Get(o->f54, 1), o->f68);
-  o->f48 = Mob_Create(1, LayoutRes_Get(o->f54, 1), -1, 0, 0);
+  o->f48 = Mob_CreateOrFail(1, LayoutRes_Get(o->f54, 1), -1, 0, 0);
   *o->f48->f1C = 0x1C;
   if (o->f48)
   {

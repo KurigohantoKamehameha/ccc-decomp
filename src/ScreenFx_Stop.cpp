@@ -11,7 +11,7 @@ extern "C" {
 #endif
 extern M2C_UNK D_08B6C970;
 
-void func_0894E608(void) {
+void ScreenFx_Stop(void) {
     M2C_FIELD(&D_08B6C970, s8 *, 4) = 0;
     M2C_FIELD(&D_08B6C970, s8 *, 4) = (s8) (M2C_FIELD(&D_08B6C970, s8 *, 4) | 0x10);
 }

@@ -2,8 +2,8 @@ struct TexEntry { char pad0[0x20]; int f20; char pad24[0xC]; };
 struct ModelData { int f0, f4; int texCount; TexEntry *tex; char pad10[0x38]; int flags; int f4C; int *resources; };
 struct Model { int f0; ModelData *data; char pad8[0x220]; unsigned char tagged; };
 extern "C" {
-int *Model_NewTaggedMemory(Model *, int);
-int *Model_NewMemory(Model *, int);
+int *Model_NewTaggedMemoryOrFail(Model *, int);
+int *Model_NewMemoryOrFail(Model *, int);
 void *memset(void *, int, unsigned);
 int TexBank_CreateResource(int);
 }
@@ -29,7 +29,7 @@ extern "C" void func_088FDE60(Model *s)
         c = m->texCount * 4;
         if (s->tagged) {
             h.Size(c);
-            int *p = Model_NewTaggedMemory(s, c);
+            int *p = Model_NewTaggedMemoryOrFail(s, c);
             m = s->data;
             c = h.size;
             m->resources = p;
@@ -37,7 +37,7 @@ extern "C" void func_088FDE60(Model *s)
             q = m->resources;
         } else {
             h.Size(c);
-            int *p = Model_NewMemory(s, c);
+            int *p = Model_NewMemoryOrFail(s, c);
             m = s->data;
             c = h.size;
             m->resources = p;
