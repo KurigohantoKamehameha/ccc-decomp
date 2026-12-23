@@ -3,8 +3,8 @@
 #include "game/layout.h"
 typedef struct { char pad[0x50]; Layout layout; char padB0[0x18]; unsigned int flags; } State;
 extern int Ui_AreAllDone(void);
-extern int func_0880772C(void);
-extern int func_08807748(void);
+extern int GameUi_GetNamePlateLayer(void);
+extern int GameUi_GetDialogFrameLayer(void);
 extern void Layout_SetLayer(Layout *, int);
 void func_0888E8B8(State *s)
 {
@@ -14,8 +14,8 @@ void func_0888E8B8(State *s)
     if (!Ui_AreAllDone())
         update = 0;
     if (update) {
-        int first = func_0880772C();
-        int second = func_08807748();
+        int first = GameUi_GetNamePlateLayer();
+        int second = GameUi_GetDialogFrameLayer();
         Layout *layout = &s->layout;
         if ((first & second) < 0) {
             Layout_SetLayer(layout, 0);

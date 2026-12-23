@@ -2,7 +2,7 @@
 #include "game/protos.h"
 #include "game/bone_model.h"
 
-extern BoneRotation *func_08809BA8(struct Actor *);
+extern BoneRotation *Actor_GetRotation(struct Actor *);
 extern void sceVfpuMatrix4Rot(Mat4 *, Mat4 *, Vec4 *);
 extern void Effect_SetMatrix(BoneModel *, Mat4 *);
 
@@ -26,7 +26,7 @@ int func_0883C25C(BoneModel *model)
             if (model->f160 != 0x11F4004) {
                 BoneRotation rotation;
                 Vec4 angles;
-                BoneRotation *source = func_08809BA8(actor);
+                BoneRotation *source = Actor_GetRotation(actor);
                 if (source) rotation = *source;
                 angles.x = rotation.x;
                 angles.y = rotation.y;

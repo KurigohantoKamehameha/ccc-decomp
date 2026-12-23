@@ -7,11 +7,11 @@ struct State { int f0, f4; char p8[0x14]; int f1C; };
 struct Cam { char p[0x330]; Vec3WA f330, f340; char p350[0x6C]; int f3BC; };
 extern "C" {
 extern Group g_ActorMgr[4]; extern State g_GameState; extern Cam *g_Camera; extern int g_FrameIndex; extern const double D_089AF150;
-bool CharaRes_AllReady(void); void FieldObj_UpdateAll(void); void func_0881644C(void); void func_08816138(void); int func_08805724(void);
-void func_0882AE64(Actor *); void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void); void func_08817134(void);
-Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void Shadow_BeginPass(void); void Shadow_EndPass(void); void func_0880AA50(Actor *);
-int Event_Get(void); float func_0880A86C(Actor *); void MotionSet_Update(void *, int); void func_0880970C(Actor *); void func_0881FE50(Actor *, int);
-int Field_HasFlag(int); void func_0880C6C8(Actor *, int); void func_0880B108(Actor *); void PaletteAnim_Update(ActorSlot *); int BgField_GetShadowCollision(void);
+bool CharaRes_AllReady(void); void FieldObj_UpdateAll(void); void ActorMgr_CollideActors(void); void ActorMgr_CollideFieldObjs(void); int Event_IsActive(void);
+void func_0882AE64(Actor *); void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void); void ActorMgr_UpdateReactions(void);
+Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void Shadow_BeginPass(void); void Shadow_EndPass(void); void Actor_Reappear(Actor *);
+int Event_Get(void); float Actor_GetFadeRate(Actor *); void MotionSet_Update(void *, int); void Actor_UpdateWorldMatrix(Actor *); void Actor_UpdateLookPose(Actor *, int);
+int Field_HasFlag(int); void Actor_UpdateFootsteps(Actor *, int); void Actor_UpdateBlink(Actor *); void PaletteAnim_Update(ActorSlot *); int BgField_GetShadowCollision(void);
 void Shadow_RenderModel(Eff *, Vec3WA *, unsigned int); void func_0882C4F0(Cam *, int); void func_0882B3FC(Actor *, int); int BgField_GetMap(void); void Minimap_RevealAround(int, Vec3WA *, int);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
 }
@@ -24,19 +24,19 @@ extern "C" void Proc_UpdateCollisions(void)
     if (!CharaRes_AllReady()) return;
     int i; Node *h, *n;
     Actor *a;
-    FieldObj_UpdateAll(); func_0881644C(); func_08816138();
+    FieldObj_UpdateAll(); ActorMgr_CollideActors(); ActorMgr_CollideFieldObjs();
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].head;
         for (n = h->next; n != h; n = n->next) {
             a = n->a;
             if (a->stateFlags & 0x4000) continue;
-            if (!(g_GameState.f4 & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !func_08805724()) continue; }
+            if (!(g_GameState.f4 & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive()) continue; }
             else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
             if (!(a->flags & 0x1000) && a->f70 == 5) continue;
             func_0882AE64(a); FieldObj_CollideActor(a);
         }
     }
-    FieldObj_CollidePairs(); FieldObj_CollideActors(); func_08817134();
+    FieldObj_CollidePairs(); FieldObj_CollideActors(); ActorMgr_UpdateReactions();
     Vec3WA t, pos, center, look; Vec3WA *pt = &t;
     { t.x = g_Camera->f340.x; t.y = g_Camera->f340.y; t.z = g_Camera->f340.z; look = t; }
     Actor *p = Actor_FindByKind(g_Camera->f3BC);
@@ -51,7 +51,7 @@ extern "C" void Proc_UpdateCollisions(void)
                 if (a->blinkTime && !(a->options & 0x580)) a->blinkTime--;
                 if (a->firstLock && !(a->options & 0x40)) a->firstLock--;
                 if (a->secondLock && !(a->options & 0x2000)) a->secondLock--;
-                if ((a->stateFlags & 0x10000) && a->fE0) { a->fE0--; if (!a->fE0) func_0880AA50(a); }
+                if ((a->stateFlags & 0x10000) && a->fE0) { a->fE0--; if (!a->fE0) Actor_Reappear(a); }
                 if ((a->options & 0x8000) && a->fE4) a->fE4--;
                 if (a->f7C < 18000) a->f7C++;
             }
@@ -74,24 +74,24 @@ extern "C" void Proc_UpdateCollisions(void)
             } else if (a->flags & 0x2000) {
                 fade = true;
                 a->f70--;
-                if (a->f70 == 0 || func_08805724()) { a->f70 = 0; a->flags &= ~0x2000; }
+                if (a->f70 == 0 || Event_IsActive()) { a->f70 = 0; a->flags &= ~0x2000; }
             }
             if (fade && !(a->flags & 0x80)) {
-                float al = (1.0f - a->f70 / 5.0f) * func_0880A86C(a);
+                float al = (1.0f - a->f70 / 5.0f) * Actor_GetFadeRate(a);
                 SetAlpha(a, al);
             }
-            if (!(g_GameState.f4 & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !func_08805724()) continue; }
+            if (!(g_GameState.f4 & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive()) continue; }
             else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
             bool gone = false;
             if (!(a->flags & 0x2000) && a->f70 == 5) gone = true;
             if (!a->hidden) MotionSet_Update(a->model, (a->flags & 4) | gone);
-            func_0880970C(a);
+            Actor_UpdateWorldMatrix(a);
             { int z = 0; a->resource.f9 = z; }
-            if ((a->stateFlags & 8) && !a->motion.f23C) func_0881FE50(a, 1);
-            else if (!a->hidden && !((a->flags & 4) | gone)) func_0881FE50(a, 0);
-            if (!gone && !Field_HasFlag(0x4000000)) func_0880C6C8(a, 0);
+            if ((a->stateFlags & 8) && !a->motion.f23C) Actor_UpdateLookPose(a, 1);
+            else if (!a->hidden && !((a->flags & 4) | gone)) Actor_UpdateLookPose(a, 0);
+            if (!gone && !Field_HasFlag(0x4000000)) Actor_UpdateFootsteps(a, 0);
             if (a->flags & 4) continue;
-            func_0880B108(a);
+            Actor_UpdateBlink(a);
             for (int k = 0; k < 4; k++) PaletteAnim_Update(&a->slots[k]);
             if ((g_GameState.f4 & 0x40) && !(g_GameState.f4 & 0x80)) continue;
             if (a->flags & 0x8000) continue;

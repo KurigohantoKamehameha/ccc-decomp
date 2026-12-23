@@ -6,7 +6,7 @@ extern "C" {
 extern "C" {
 extern int g_LayoutHidden;
 void Layout_PlayMotion(void *, int, unsigned char, unsigned char); int Layout_IsMotionStop(void *); void Layout_SetFlags(void *, int); void NameEntry_SetPhase(void *, int);
-int strlen(const char *); void func_088064D0(int); int func_08823EF8(int); int func_08823C58(void *, int);
+int strlen(const char *); void Save_SetPlayer(int); int func_08823EF8(int); int func_08823C58(void *, int);
 }
 struct Names { char a[12], b[12], c[12]; };
 struct H { void *p; H() {} H(Layout *q) : p(q) {} };
@@ -46,7 +46,7 @@ extern "C" void func_08892208(S *s)
         NameEntry_SetParam(s->seq, &r);
         Save *sv = &g_Save;
         Names *nm = (Names *)sv->familyName;
-        func_088064D0(r.index);
+        Save_SetPlayer(r.index);
         TRIM(r.first) TRIM(r.last) TRIM(r.nick) memcpy(nm->a, r.first, 12);
         memcpy(nm->b, r.last, 12);
         memcpy(nm->c, r.nick, 12);

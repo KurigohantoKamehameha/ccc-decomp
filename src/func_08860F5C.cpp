@@ -48,18 +48,18 @@ int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int
 const char *ChaData_Text0(int);
 extern const Vec2 g_LayoutTextScale;
 void Layout_DrawTextNamed(Layout *, const char *, const Vec2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
-int func_08806764(int);
+int Level_GetNextExp(int);
 void func_088549D0(unsigned int, int, int, int, int, float, float, float, float, float, float);
-int Chara_GetHp(void *);
+int Chara_GetMaxMp(void *);
 int Chara_GetMaxHp(void *);
 void func_08858BE4(BattleHudView *, Stat *, int);
 void Layout_Draw(Layout *);
 }
-inline float Ratio(BattleHudView *s) { float r = 1.0f; if (g_Save.fCE0 > 0 && s->f85C != 3 && s->f840 < 99) { int need = func_08806764(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; } return r; }
-inline float R0(const BattleHudView *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = func_08806764(s->f840); int left = need - g_Save.fCE0; if (left <= 0) return 0.0f; return (float)left / (float)need; }
-inline float R1(const BattleHudView *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = func_08806764(s->f840); int left = need - g_Save.fCE0; return left <= 0 ? 0.0f : (float)left / (float)need; }
-inline float R2(const BattleHudView *s) { float r = 1.0f; if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return r; int need = func_08806764(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; return r; }
-inline float R3(const BattleHudView *s) { float r = 1.0f; if (!(g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99)) { int need = func_08806764(s->f840); int left = need - g_Save.fCE0; if (left <= 0) r = 0.0f; else r = (float)left / (float)need; } return r; }
+inline float Ratio(BattleHudView *s) { float r = 1.0f; if (g_Save.fCE0 > 0 && s->f85C != 3 && s->f840 < 99) { int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; } return r; }
+inline float R0(const BattleHudView *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; if (left <= 0) return 0.0f; return (float)left / (float)need; }
+inline float R1(const BattleHudView *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; return left <= 0 ? 0.0f : (float)left / (float)need; }
+inline float R2(const BattleHudView *s) { float r = 1.0f; if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return r; int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; return r; }
+inline float R3(const BattleHudView *s) { float r = 1.0f; if (!(g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99)) { int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; if (left <= 0) r = 0.0f; else r = (float)left / (float)need; } return r; }
 extern "C" void func_08860F5C(BattleHudView *s)
 {
     if (s->f85C <= 0) return;
@@ -154,13 +154,13 @@ float rate = R1(s) * 86.0f;
         Stat st; st.a = 0; st.b = 0;
         func_08858A1C(s, s->f840, s->f878);
         st.a = s->f87C; st.b = 0;
-        { Battle *b = Battle_Get(); if (b) st.b = Chara_GetHp(((Units *)b->units)->At(2)->actor); }
+        { Battle *b = Battle_Get(); if (b) st.b = Chara_GetMaxMp(((Units *)b->units)->At(2)->actor); }
         func_08858BE4(s, &st, 0);
         st.a = s->f880; st.b = 0;
         { Battle *b = Battle_Get(); if (b) st.b = Chara_GetMaxHp(((Units *)b->units)->At(0)->actor); }
         func_08858BE4(s, &st, 1);
         st.a = s->f884; st.b = 0;
-        { Battle *b = Battle_Get(); if (b) st.b = Chara_GetHp(((Units *)b->units)->At(0)->actor); }
+        { Battle *b = Battle_Get(); if (b) st.b = Chara_GetMaxMp(((Units *)b->units)->At(0)->actor); }
         func_08858BE4(s, &st, 2);
         st.a = s->f888; st.b = g_Save.fCCC;
         func_08858BE4(s, &st, 3);

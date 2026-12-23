@@ -1,5 +1,5 @@
 #include "game/actor.h"
-int Chara_GetHp(Actor *);
+int Chara_GetMaxMp(Actor *);
 typedef struct U { char pad[0x44]; int f44; } U;
 int Equip_GetBoostedMp(U *a, U *b)
 {
@@ -7,6 +7,6 @@ int Equip_GetBoostedMp(U *a, U *b)
     int v;
     if (ac == 0)
         return 0;
-    v = Chara_GetHp(ac);
+    v = Chara_GetMaxMp(ac);
     if (a == 0) return v; if (b) v -= b->f44 < 0 ? 0 : b->f44; return v + a->f44;
 }

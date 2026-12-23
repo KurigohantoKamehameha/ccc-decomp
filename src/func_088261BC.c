@@ -1,6 +1,6 @@
 extern int func_08829600(void *);
 extern int func_08825CC4(unsigned char, int, int);
-extern void func_08826DDC(void *, int);
+extern void Chara_AddHp(void *, int);
 int func_088261BC(void *source, void *target, int amount, unsigned char kind)
 {
     int base = func_08829600(source);
@@ -8,6 +8,6 @@ int func_088261BC(void *source, void *target, int amount, unsigned char kind)
     int scale = func_08825CC4(kind, 240, 271);
     int total = (int)((value * (float)scale) * (1.0f / 256.0f));
     if (total > 0)
-        func_08826DDC(target, total);
+        Chara_AddHp(target, total);
     return total;
 }

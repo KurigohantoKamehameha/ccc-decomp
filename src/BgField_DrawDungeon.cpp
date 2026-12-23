@@ -24,7 +24,7 @@ int DesignData_GetModelCount(void *);
 int Field_HasFlag(int);
 void RenderQueue_Select(int);
 void func_0895DD50(void);
-void func_08817378(void);
+void ActorMgr_DrawBlobShadows(void);
 void ScreenFx_DrawWave(void);
 int *func_0895C1E4(void);
 void sceGuScissor(int, int, int, int);
@@ -78,7 +78,7 @@ void BgField_DrawDungeon(Field *o) {
             FieldAsset_RestorePropColors();
         }
         if (Field_HasFlag(0x200)) { RenderQueue_Select(1); Call(func_0895DD50, 0); }
-        else func_08817378();
+        else ActorMgr_DrawBlobShadows();
         if (func_089620A8()) ScreenFx_DrawWave();
     }
     {

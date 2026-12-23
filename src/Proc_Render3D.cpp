@@ -12,9 +12,9 @@ extern GS g_GameState;
 extern Group g_ActorMgr[4];
 extern Ge *g_RenderQueue;
 int CharaRes_AllReady(void); int BgField_GetShadowCollision(void); void RenderQueue_Select(int);
-void func_08817208(void *); void func_08817240(void *); void func_08817224(void *);
-int FieldStatus_GetFlags(void); int func_08805724(void); void func_0880E1F0(Actor *); void func_0882282C(Actor *); void func_0880BB30(Actor *);
-int func_08826B4C(Actor *); int Chara_GetMaxHp(Actor *); int func_088270A0(Actor *); int Chara_GetHp(Actor *); int func_08829600(Actor *);
+void ActorMgr_BeginShadows(void *); void Actor_DrawShadow(void *); void ActorMgr_EndShadows(void *);
+int FieldStatus_GetFlags(void); int Event_IsActive(void); void Actor_ApplyOverlay(Actor *); void func_0882282C(Actor *); void Actor_EndOverlay(Actor *);
+int Chara_GetHp(Actor *); int Chara_GetMaxHp(Actor *); int Chara_GetMp(Actor *); int Chara_GetMaxMp(Actor *); int func_08829600(Actor *);
 void DungeonHud_DrawNumberAt(Vec4 *, float, int, int, int, int, int, int);
 void BgField_RunAnimatedPass(void); void FieldObj_DrawFirst(void); void FieldObj_DrawNormal(void); void BgField_RunOpaquePass(void); void FieldObj_DrawLast(void); void BgField_RunFadedPass(void);
 }
@@ -26,7 +26,7 @@ extern "C" void Proc_Render3D(void)
     if (!CharaRes_AllReady())
         return;
     if ((!(g_GameState.flags & 0x40) || (g_GameState.flags & 0x80)) && BgField_GetShadowCollision()) {
-        Callback(func_08817208, 0);
+        Callback(ActorMgr_BeginShadows, 0);
         for (i = 0; i < 4; i++) {
             Node *head = &g_ActorMgr[i].head;
             for (n = head->next; n != head; n = n->next) {
@@ -41,10 +41,10 @@ extern "C" void Proc_Render3D(void)
                     continue;
                 if (!(*((int *)a->effect) & 1))
                     continue;
-                Callback(func_08817240, a);
+                Callback(Actor_DrawShadow, a);
             }
         }
-        Callback(func_08817224, 0);
+        Callback(ActorMgr_EndShadows, 0);
     }
     int m8 = FieldStatus_GetFlags();
     i = 0;
@@ -56,16 +56,16 @@ extern "C" void Proc_Render3D(void)
                 continue;
             if (a->flags & 4)
                 continue;
-            if (!func_08805724() && a->blinkTime && !(a->options & 0x580)) {
+            if (!Event_IsActive() && a->blinkTime && !(a->options & 0x580)) {
                 if (a->blinkTime % 8 < 3)
                     continue;
             }
             if (a->f70 == 5)
                 continue;
-            func_0880E1F0(a);
+            Actor_ApplyOverlay(a);
             func_0882282C(a);
             ((ActorClass *)a)->Draw();
-            func_0880BB30(a);
+            Actor_EndOverlay(a);
             if (a->flags & 0x80)
                 continue;
             if (!(m8 & 8))
@@ -74,9 +74,9 @@ extern "C" void Proc_Render3D(void)
                 continue;
             if (a->kind == 2 || a->kind == 3)
                 continue;
-            if (func_08805724())
+            if (Event_IsActive())
                 continue;
-            DungeonHud_DrawNumberAt(((Vec4 *)&a->position), a->settings->radius, func_08826B4C(a), Chara_GetMaxHp(a), func_088270A0(a), Chara_GetHp(a), func_08829600(a), (int)(255.0f - a->f70 / 5.0f * 255.0f));
+            DungeonHud_DrawNumberAt(((Vec4 *)&a->position), a->settings->radius, Chara_GetHp(a), Chara_GetMaxHp(a), Chara_GetMp(a), Chara_GetMaxMp(a), func_08829600(a), (int)(255.0f - a->f70 / 5.0f * 255.0f));
         }
     }
     BgField_RunAnimatedPass();

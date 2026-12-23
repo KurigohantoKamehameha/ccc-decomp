@@ -1,6 +1,6 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
-extern "C" { int func_088071B8(void); int func_08833B20(int, int, int, int, int); }
+extern "C" { int Save_GetDifficulty(void); int func_08833B20(int, int, int, int, int); }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 extern "C" int func_08834964(Battle *b, int i, int k, int p3)
 {
@@ -9,7 +9,7 @@ extern "C" int func_08834964(Battle *b, int i, int k, int p3)
     int n;
     if (id != -1) {
         n = id;
-        if (!p3 && !func_088071B8() && id > 0 && id < 9)
+        if (!p3 && !Save_GetDifficulty() && id > 0 && id < 9)
             n = id + 1;
         n = Clamp(n, 0, 9);
     } else if (u) {

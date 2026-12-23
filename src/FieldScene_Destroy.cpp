@@ -3,7 +3,7 @@
 extern "C" FieldScene *g_FieldScene;
 extern "C" int FieldScene_Unload(FieldScene *);
 extern "C" int ScriptTask_Release(void *);
-extern "C" void func_08816D48(void);
+extern "C" void Chara_ReleaseCommon(void);
 extern "C" void Backlog_Destroy(void);
 extern "C" void Dialog_Destroy(void);
 extern "C" void Event_CloseCurrent(void);
@@ -22,7 +22,7 @@ extern "C" void FieldScene_Destroy(void)
         if (g_FieldScene->screenTask) ScriptTask_Release(g_FieldScene->screenTask);
         g_FieldScene->done = 1;
         g_FieldScene = 0;
-        func_08816D48();
+        Chara_ReleaseCommon();
         Backlog_Destroy();
         Dialog_Destroy();
         Event_CloseCurrent();

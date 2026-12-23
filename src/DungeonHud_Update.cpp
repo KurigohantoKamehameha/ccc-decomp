@@ -10,7 +10,7 @@ struct Holder { int f0; Map *map; };
 
 extern DungeonHud *g_DungeonHud;
 
-bool func_08805724();
+bool Event_IsActive();
 void Mob_Update(Model *m);
 void DungeonLog_Update(DungeonHud *h);
 void DungeonHud_UpdateMessage(DungeonHud *h);
@@ -24,7 +24,7 @@ void DungeonHud_Update(DungeonHud *h)
     if ((h->flags & 1) == 0 || (h->flags & 0x20) != 0)
         return;
     if (g_GameState.f0 == 0) {
-        if (!func_08805724() && Pad_NoPress()) {
+        if (!Event_IsActive() && Pad_NoPress()) {
             h->flags ^= 8;
             ((Holder *)((Model *)g_DungeonHud->layout))->map->data->flags ^= 4;
         }

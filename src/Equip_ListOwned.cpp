@@ -6,7 +6,7 @@ struct Slot {
     Equip equip;
     int value;
 };
-extern "C" Equip *func_08804C34(int, int);
+extern "C" Equip *Equip_GetOwnedAt(int, int);
 extern "C" int Equip_GetOwnedCount(void);
 
 extern "C" int Equip_ListOwned(Slot *out, int max, int skip)
@@ -15,7 +15,7 @@ extern "C" int Equip_ListOwned(Slot *out, int max, int skip)
     int n = 0;
     int count = Equip_CountOwned();
     for (int i = 0; i < count; i++) {
-        Equip *e = func_08804C34(i, 0);
+        Equip *e = Equip_GetOwnedAt(i, 0);
         if (!e) continue;
         if (--skip >= 0) continue;
         out[n].equip = *e;

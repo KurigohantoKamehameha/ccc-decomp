@@ -23,7 +23,7 @@ void func_08860B9C(BattleHud *);
 void func_08858778(BattleHud *);
 void func_0885F3C8(BattleHud *);
 float func_0882757C(Actor *);
-float BattleUnit_HpPercent(int);
+float BattleUnit_MpPercent(int);
 void FadeRect_FadeIn(void *);
 void FadeRect_FadeOut(void *);
 void FadeRect_Update(void *);
@@ -86,7 +86,7 @@ extern "C" void func_0885A218(BattleHud *s)
         func_0885F3C8(s);
     BattleView *b = (BattleView *)Battle_Get();
     if (b && b->Ptr(0)->f50 > 0 && s->f740 != 3) {
-        D_08A286A8 += (func_0882757C((*b->units)->actor)) - BattleUnit_HpPercent(0);
+        D_08A286A8 += (func_0882757C((*b->units)->actor)) - BattleUnit_MpPercent(0);
     }
     if (s->f83C & 2)
         Layout_Update(&s->l3C0);

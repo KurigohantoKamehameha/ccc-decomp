@@ -11,7 +11,7 @@ void Actor_ShowWeapon(Actor *, int, int);
 void Script_Dtor(void *, int);
 void func_08841408(BattleUnit *);
 void func_0883DB0C(int, int);
-void func_088177A0(Actor *);
+void Chara_ReleaseMotion(Actor *);
 void Chara_ReleaseResources(Actor *, int);
 }
 extern "C" void func_08843F70(BattleUnit *s)
@@ -44,7 +44,7 @@ extern "C" void func_08843F70(BattleUnit *s)
         func_0883DB0C(s->f10, 3);
         s->f10 = 0;
     }
-    func_088177A0(s->actor);
+    Chara_ReleaseMotion(s->actor);
     if (s->actor->f1B94) {
         Mem_Free(s->actor->f1B94);
         s->actor->f1B94 = 0;

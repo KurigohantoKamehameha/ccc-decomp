@@ -25,7 +25,7 @@ inline int Index(Actor *actor)
 float Actor_GetYaw(Actor *);
 void *BgField_GetDesign(void);
 Entry *DesignData_FindStartMarker(void *, int);
-void func_0880A468(Actor *, float, float);
+void Actor_TurnToRad(Actor *, float, float);
 float func_0882129C(Actor *, int, float);
 
 inline float WithMode(Actor *actor, int mode, float value)
@@ -55,7 +55,7 @@ float func_0882129C(Actor *actor, int mode, float value)
         }
         break;
     case 5:
-        func_0880A468(actor, actor->f234, value);
+        Actor_TurnToRad(actor, actor->f234, value);
         actor->flags &= ~0x10u;
         break;
     }

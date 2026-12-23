@@ -5,8 +5,8 @@ extern "C" {
 #include "game/actor.h"
 #include "game/battle_unit.h"
 #include "game/funcs.h"
-extern void func_08826DDC(Actor *, int);
-extern void func_088272C4(Actor *, int);
+extern void Chara_AddHp(Actor *, int);
+extern void Chara_AddMp(Actor *, int);
 }
 
 struct Effects { EffectGroup groups[7]; };

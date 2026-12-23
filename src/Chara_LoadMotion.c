@@ -4,8 +4,8 @@
 extern char D_089AEF88[1], D_089AEF9C[1];
 extern void *memset(void *, int, unsigned);
 extern int sprintf(char *, const char *, ...);
-extern int func_0880BBC8(Actor *);
-extern void func_0881E9E8(CharacterData *, int, void **, char *, int, int);
+extern int Actor_GetVariant(Actor *);
+extern void CharaData_GetMotionPak(CharacterData *, int, void **, char *, int, int);
 extern void MotionSet_SetPak(void *, int, void *);
 extern int func_0884B9C4(int);
 extern void Actor_SetHiShape(Actor *, int);
@@ -15,7 +15,7 @@ void Chara_LoadMotion(Actor *actor)
     if (actor->settings->flags & 1) {
         char path[128];
         memset(path, 0, sizeof(path));
-        int variant = func_0880BBC8(actor);
+        int variant = Actor_GetVariant(actor);
         int id = actor->id;
         char *name = D_08B64458[func_08821F2C(id)];
         if (variant >= 0) sprintf(path, D_089AEF88, name, variant);
@@ -23,7 +23,7 @@ void Chara_LoadMotion(Actor *actor)
         CharacterData *entry = CharaData_Find(id);
         if (entry) {
             void *motion = 0;
-            func_0881E9E8(entry, 1, &motion, path, 0, 0);
+            CharaData_GetMotionPak(entry, 1, &motion, path, 0, 0);
             MotionSet_SetPak(actor->model, 1, motion);
         }
     }

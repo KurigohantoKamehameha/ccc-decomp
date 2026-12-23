@@ -8,7 +8,7 @@ struct M { char p[0x910]; struct L l[4]; };
 
 extern struct M g_ActorMgr;
 extern char *g_FieldObjLists[1];
-int func_08805724(void);
+int Event_IsActive(void);
 int FieldObj_IsActorInside(FieldObj *, struct Actor *);
 void FieldObj_HitActor(FieldObj *, struct Actor *);
 void FieldObj_CollideActors(void) {
@@ -29,7 +29,7 @@ void FieldObj_CollideActors(void) {
                     if (o->flags & 0x10200) continue;
                     if (o->flags & 0x80000000) {
                         if (a->kind) continue;
-                    } else if (func_08805724()) continue;
+                    } else if (Event_IsActive()) continue;
                     if ((o->flags & 0x400000) && !(a->flags & 0x4000)) continue;
                     if (!(o->flags & 0x140)) continue;
                     if (!FieldObj_IsActorInside(o, a)) continue;

@@ -14,9 +14,9 @@ extern Node g_AreaShapeList; extern State g_GameState; extern Pad g_Pad;
 void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); float Vfpu_Sqrtf(float);
 Scr *Field_GetScript(void);
 int BgField_GetDesign(void);
-int func_08805724(void);
+int Event_IsActive(void);
 int Field_IsActive(void);
-void func_08807764(Me *);
+void ScriptContext_SetActor(Me *);
 int Sphere_Overlaps(const Vec3A *, const Vec3A *, float, float);
 int Shape_ContainsPoint(const Vec3A *, Shape *, const Vec3A *);
 Shape *FieldTrigger_GetZone(void);
@@ -51,13 +51,13 @@ extern "C" void func_0882B3FC(Me *s, int force)
         return;
     if (!scr)
         return;
-    if (func_08805724() == 1 && !force)
+    if (Event_IsActive() == 1 && !force)
         return;
     if (g_GameState.f4 & 2)
         return;
     if (!Field_IsActive())
         return;
-    func_08807764(s);
+    ScriptContext_SetActor(s);
     Vec3A tmp, p;
     p.x = s->f210.x;
     p.y = s->f210.y;
@@ -68,7 +68,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
         Script_PrepareSubAt(scr, 1, r[s->f3E8]);
         Script_UpdateSub(scr, 1);
         s->f3E8 = -1;
-        if (func_08805724())
+        if (Event_IsActive())
         {
             FieldTrigger_SetCurrent(0, -1);
             FieldTrigger_SetLastId(-1);
@@ -186,7 +186,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
             FieldTrigger_SetCurrent(best, id);
             Script_PrepareSubAt(scr, 1, scr->f44[id + 2]);
             Script_UpdateSub(scr, 1);
-            if (func_08805724())
+            if (Event_IsActive())
             {
                 FieldTrigger_SetLastId(-1);
                 func_0895BB2C(0);

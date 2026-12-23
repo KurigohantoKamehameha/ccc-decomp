@@ -14,7 +14,7 @@ extern char D_089BD9F8[1];
 extern char D_089BDA08[1];
 extern char D_089BDA18[1];
 int strcmp(const char *, const char *);
-void func_08805E58(int, int);
+void Flag_SetDoor(int, int);
 Actor *Actor_FindByKind(int);
 void FieldObj_SetDoor(int id, int on) {
     int i;
@@ -26,8 +26,8 @@ void FieldObj_SetDoor(int id, int on) {
                 if (on) {
                     Actor *a = Actor_FindByKind(1);
                     if (a) a->f4C |= 0x2000;
-                    o->flags |= 0x20; func_08805E58(o->id, 1);
-                } else { o->flags &= ~0x20; func_08805E58(o->id, 0); }
+                    o->flags |= 0x20; Flag_SetDoor(o->id, 1);
+                } else { o->flags &= ~0x20; Flag_SetDoor(o->id, 0); }
             }
         }
     }

@@ -28,7 +28,7 @@ struct Obj1 {
     struct Mat44A f1E0;
 };
 
-int func_08805724(void);
+int Event_IsActive(void);
 void *memcpy(void *, const void *, unsigned int);
 void Effect_SetMatrix(struct Obj0 *, struct Mat44A *);
 void FieldEffect_IsVisible(void);
@@ -37,7 +37,7 @@ static inline int check_flags(struct Obj0 *a0, struct Obj1 *p1) {
     if (a0->f160 != 0x022C5000 && (p1->f1C & 0x20)) flag = 0;
     if (p1->f40 & 0x4000) flag = 0;
     if (!(g_GameState.flags & 0x40)) {
-        if (!(p1->f1C & 0x1000) && (p1->f1C & 4) && !func_08805724()) flag = 0;
+        if (!(p1->f1C & 0x1000) && (p1->f1C & 4) && !Event_IsActive()) flag = 0;
     } else {
         if (!(p1->f1C & 0x1000) && (p1->f1C & 4)) flag = 0;
     }

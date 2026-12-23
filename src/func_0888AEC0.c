@@ -6,7 +6,7 @@ extern const int D_089B7A5C[2];
 extern const int D_089B7A64[2];
 extern const int D_089B7A6C[2];
 
-extern int func_08805A34(void);
+extern int Day_GetNearestRound(void);
 extern int func_0888B0C8(void *, int, int);
 
 static inline void AddPair(void *context, const int *pair, unsigned int *total)
@@ -22,7 +22,7 @@ static inline void AddPair(void *context, const int *pair, unsigned int *total)
 int func_0888AEC0(void *context)
 {
     unsigned int total = 0;
-    switch (func_08805A34()) {
+    switch (Day_GetNearestRound()) {
     case 1: AddPair(context, D_089B7A3C, &total); break;
     case 2: AddPair(context, D_089B7A44, &total); break;
     case 3: AddPair(context, D_089B7A4C, &total); break;

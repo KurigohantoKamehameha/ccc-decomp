@@ -6,7 +6,7 @@ struct Hit { unsigned char f0; int skill; unsigned char f8; int fC, f10, f14; fl
     Hit() { f0 = 0; skill = 0; f8 = 0; f10 = 0; fC = 0; f14 = 0; f20 = 0.0f; f1C = 0.0f; f18 = 0.0f; f2C = 0; f24 = 1; f28 = -1.0f; f30 = 0; } };
 struct Req { unsigned char f0; int skill; unsigned char f8; int fC, f10, f14; char p18[8]; float f20, f24, f28; int f2C_; float f30; int f34, f38; };
 inline int RF14(Req *r) { return r->f14; }
-extern "C" { int SkillData_Get0E(int); int SkillData_Get10(int); void *func_08827694(void *); int func_08826800(void *); int func_08828F88(void *, void *, Hit *); void func_08826DDC(void *, int); void func_088272C4(void *, int); int func_08825D2C(void *, void *, Req *, bool); int func_08827FF4(void *); int func_08826B4C(void *); int func_088270A0(void *); int Chara_GetMaxHp(void *); void func_08826D0C(void *, int); int rand(void); }
+extern "C" { int SkillData_Get0E(int); int SkillData_Get10(int); void *func_08827694(void *); int func_08826800(void *); int func_08828F88(void *, void *, Hit *); void Chara_AddHp(void *, int); void Chara_AddMp(void *, int); int func_08825D2C(void *, void *, Req *, bool); int func_08827FF4(void *); int Chara_GetHp(void *); int Chara_GetMp(void *); int Chara_GetMaxHp(void *); void Chara_SetHp(void *, int); int rand(void); }
 struct Rng { int pad[2]; unsigned int s; int e[2]; unsigned short next(unsigned int v) { s = v * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline int AtLeast(const int &a, const int &b) { return a < b ? b : a; }
 inline int ClampR(const int &v, const int &lo, const int &hi) { return v < lo ? lo : (hi < v ? hi : v); }
@@ -50,8 +50,8 @@ if (kind == want)
                 a = 0;
                 b = 0;
             }
-            func_08826DDC(c, -a);
-            func_088272C4(c, -b);
+            Chara_AddHp(c, -a);
+            Chara_AddMp(c, -b);
             break;
         }
     case 14:
@@ -77,7 +77,7 @@ if (kind == want)
             int n = ClampR(lo + g.next(rand()) % span, 0, 256);
             int q = AtLeast((int)(atk * n * 0.00390625f * ((256 - zzr->f34) * 0.00390625f)), 0); zzr->fC = q; d = zzr->fC; ret = q > 0; if (zzr->f0)
                 d = 0;
-            func_08826DDC(c, -d);
+            Chara_AddHp(c, -d);
             break;
         }
     case 21:
@@ -86,10 +86,10 @@ if (kind == want)
             float zero = 0.0f;
             int k = 0x23;
             float hund = 100.0f;
-            float x = (float)(func_08826B4C(c) * SkillData_Get10(zzr->skill)) / hund;
+            float x = (float)(Chara_GetHp(c) * SkillData_Get10(zzr->skill)) / hund;
             float y = zero;
             if (*type == k)
-                y = (float)(func_088270A0(c) * SkillData_Get10(zzr->skill)) / hund;
+                y = (float)(Chara_GetMp(c) * SkillData_Get10(zzr->skill)) / hund;
             float z = (256 - zzr->f34) * 0.00390625f;
             int a = AtLeast((int)(x * z), 0);
             int b = AtLeast((int)(y * z), 0); int hit = a > 0;
@@ -102,9 +102,9 @@ ret = *type == k ? (a > 0) | (b > 0) : (a > 0);
                 a = 0;
                 d = 0;
             }
-            func_08826DDC(c, -a);
+            Chara_AddHp(c, -a);
             if (*type == k)
-                func_088272C4(c, -d);
+                Chara_AddMp(c, -d);
             break;
         }
     case 22:
@@ -118,16 +118,16 @@ ret = *type == k ? (a > 0) | (b > 0) : (a > 0);
             d = a; ret = zzr->fC > 0;
             if (zzr->f0)
                 d = 0;
-            func_08826DDC(c, -d);
+            Chara_AddHp(c, -d);
             break;
         }
     case 23:
-        func_08826D0C(c, 0);
+        Chara_SetHp(c, 0);
         break;
     case 24:
         zzr->fC = 99999;
         ret = 1;
-        func_08826DDC(c, -99999);
+        Chara_AddHp(c, -99999);
         break;
     case 34:
         {
@@ -138,7 +138,7 @@ ret = *type == k ? (a > 0) | (b > 0) : (a > 0);
     case 36:
         break;
     case 40:
-        func_08826D0C(c, 0);
+        Chara_SetHp(c, 0);
         break;
     }
     return ret;

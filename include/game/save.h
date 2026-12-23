@@ -2,12 +2,12 @@
 #define GAME_SAVE_H
 
 typedef struct SaveConfig {
-    int difficulty;
+    int messageSpeed;
     int f44;
     int f48;
     int f4C;
     int f50;
-    int f54;
+    int difficulty;
     int f58;
 } SaveConfig;
 

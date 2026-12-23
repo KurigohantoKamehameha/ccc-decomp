@@ -9,9 +9,9 @@ struct Action {
 };
 
 void func_08841760(BattleUnit *, int);
-int func_08804E48(unsigned, int);
+int Item_GetScriptIndex(unsigned, int);
 void Script_PrepareSubAt(void *, int, int);
-int func_08804890(int, int, int);
+int Inventory_Add(int, int, int);
 void func_08857ABC(struct BattleHud *, const char *, int);
 void func_08849554(BattleUnit *, int, int);
 int strcmp(const char *, const char *);
@@ -27,9 +27,9 @@ void func_08845DB0(BattleUnit *unit, Action action)
         func_08841760(unit, 33);
         int kind = action.kind;
         int item = action.item;
-        int index = func_08804E48(kind, item);
+        int index = Item_GetScriptIndex(kind, item);
         if (index != -1) Script_PrepareSubAt(unit->script, 0, unit->items[index]);
-        func_08804890(kind, item, -1);
+        Inventory_Add(kind, item, -1);
         char *entry = (char *)Item_Find(kind, item);
         if (entry) {
             Battle *battle = Battle_Get();

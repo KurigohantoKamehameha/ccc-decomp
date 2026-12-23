@@ -19,8 +19,8 @@ int func_08823EF8(int);
 int func_08821DD8(int);
 Actor *Chara_LoadModel(int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int);
 void *BgField_GetDesign(void);
-void func_0880A128(Actor *, V3 *, float);
-Actor *func_0880A468(Actor *, float, float);
+void Actor_MoveTo(Actor *, V3 *, float);
+Actor *Actor_TurnToRad(Actor *, float, float);
 void func_0882AE64(Actor *);
 void ScriptOp_PlayMotionOf(Script *, int, int, int);
 Spawn *DesignData_FindStartMarker(void *, int);
@@ -33,80 +33,80 @@ float func_08988E4C(float);
 void func_08827DC8(Actor *, int, int);
 Actor *Chara_GetSlot(int);
 void func_088217C8(const void *, int);
-void func_088178F0(Actor *, int, int);
+void Actor_SetAction(Actor *, int, int);
 void Actor_SetHands(Actor *, int, int, int);
-void func_0880A838(Actor *, int, int, int);
+void Actor_StartFade(Actor *, int, int, int);
 int BgField_GetNavigation(void);
 struct Ent { int f0; int f4; };
 Ent *AreaShape_FindByGroup(int);
 int NavGrid_GetDistance(int, V3 *, int);
-void func_08814E60(int, int *);
-void func_0881FA14(Actor *, int);
-void func_0881FB08(Actor *, float);
-void func_0881FB24(Actor *, float, float, float);
-void func_0880AFA0(Actor *, int);
+void CharaPack_SetAliasById(int, int *);
+void Actor_SetLookAtMode(Actor *, int);
+void Actor_SetLookAtRange(Actor *, float);
+void Actor_LookAtPoint(Actor *, float, float, float);
+void Actor_SelectFace(Actor *, int);
 extern ActorMgr g_ActorMgr;
 void *DesignData_FindMarkerByData(void *, int);
 struct Marker { char p[0xC]; Actor *actor; };
 Marker *AreaShape_FindByShape(void *);
 void Actor_ShowWeapon(Actor *, int, int);
 ANode *ListLink_GetNext(void *);
-void func_0881B110(Actor *, float);
-void func_0881F9DC(Actor *);
-void func_0881FA30(Actor *, int);
-void func_0882025C(Actor *, V3 *);
+void Actor_SetMotionBlend(Actor *, float);
+void Actor_ResumeLookAt(Actor *);
+void Actor_StartLookAtMode(Actor *, int);
+void Actor_GetHeadPos(Actor *, V3 *);
 void Vec3_Copy(V3 *, V3 *);
-void func_0881FA8C(Actor *, V3 *, int);
-void func_0881FAAC(Actor *, V3 *, int);
+void Actor_LookAtActor(Actor *, V3 *, int);
+void Actor_StartLookAtActor(Actor *, V3 *, int);
 void Vec3_Sub(V3 *, Vec3WA *, V3 *);
 float Angle_AbsDiffRad(float, float);
 double fabs(double);
-void func_0881FBC0(Actor *);
-void func_0881FBDC(Actor *);
-void func_0880B0E8(Actor *, int);
+void Actor_EnableLookPitch(Actor *);
+void Actor_DisableLookPitch(Actor *);
+void Actor_SetBlinkMode(Actor *, int);
 void func_08821904(Actor *, int, int);
-void func_08817E04(Actor *, int, int);
+void ActorMgr_RequestHidden(Actor *, int, int);
 void func_088213E0(int, int, int);
 void func_088214DC(int, int, int);
-void func_08807764(Actor *);
+void ScriptContext_SetActor(Actor *);
 void *FieldTrigger_GetCurrentId(void);
 struct Pt { int f0; V3 *pos; };
 Pt *AreaShape_FindById(void *);
 void func_088269D0(Actor *, int);
-void func_0881F9C0(Actor *);
+void Actor_SuspendLookAt(Actor *);
 void func_0880BA80(Actor *);
 int func_0880BA88(Actor *);
 void Actor_SetPosByName(Actor *, int *, float, int);
 void Vec3_AddTo(V3 *, V3 *);
 void func_08821D44(void);
-void func_0881F828(int);
+void ActorMgr_DisableLookAt(int);
 void func_08822284(void);
 void Actor_SetHair(Actor *, int, int);
 void func_088219C0(int);
 Actor *func_08821E98(void);
-void func_0880A854(Actor *, int, int, int, int);
-void func_0880BAA8(Actor *, int, int, int, int);
+void Actor_StartFadeFrom(Actor *, int, int, int, int);
+void Actor_StartTint(Actor *, int, int, int, int);
 void *Actor_FindById(int);
 void Chara_ReleaseResources(void *, unsigned char);
 void *CharaData_Find(int);
-void func_0881E1C0(void *);
-void func_08814B3C(int);
+void CharaData_Free(void *);
+void CharaPack_ReleaseByCharaId(int);
 struct Field { char p[0x90]; int f90; };
 extern Field g_ScriptContext;
 extern int D_08A2A248;
 extern int D_08A2A24C;
 void *Field_Get(void);
 int func_0899FCD8(void *);
-void func_08809A18(Actor *, float);
+void Actor_SetScale(Actor *, float);
 void MotionSet_PlayRange(unsigned int *, int, int, int, int, int, float, float, float, float);
 int CharaRes_AllReady(void);
-void func_08817FD4(int *, int);
-void func_0880B338(Actor *, int);
-void func_0880B340(Actor *, int);
+void Actor_SetNoCollideByName(int *, int);
+void Actor_SetEyeTexture(Actor *, int);
+void Actor_SetMouthTexture(Actor *, int);
 void Actor_UpdateMouth(Actor *);
-void func_0880BAC0(Actor *, int, int, int, int);
+void Actor_StartOverlay(Actor *, int, int, int, int);
 void *Actor_BackupPos(Actor *);
-void *func_08809BA8(Actor *);
+void *Actor_GetRotation(Actor *);
 V3 *Vec3_CopyIfSet(V3 *, void *);
 void CharaPack_SetPosition(int, V3 *);
 void CharaPack_SetRotation(int, V3 *);
@@ -114,10 +114,10 @@ void func_08815014(int, int);
 void func_08815060(int, int);
 void Chara_SetDeathTextures(void *, int);
 int func_0880BBD0(Actor *);
-int func_0880BBC8(Actor *);
+int Actor_GetVariant(Actor *);
 int func_08821C28(int, int, int);
-void *func_0881E8A8(int, int, int);
-void func_08814BEC(int);
+void *CharaData_FindExact(int, int, int);
+void CharaPack_ReleaseByKind(int);
 int func_08829600(Actor *);
 void *memset(void *, int, unsigned int);
 int FieldEffect_CountByActor(int *);
@@ -137,8 +137,8 @@ void Mat4_RotateY(Mat4 *, float);
 void Vec3_Transform(V3 *, Mat4 *, V3 *);
 void Vec3_Scale(V3 *, V3 *, float);
 void Vec3_Add(V3 *, V3 *, V3 *);
-void func_08807580(int, int, int);
-void func_08807620(int, int);
+void Player_SetCostume(int, int, int);
+void Player_SetColors(int, int);
 void Model_DeleteTextures(void *);
 void *MyRoom_Get(void);
 void MyRoom_FreeTexBank(void *);
@@ -160,50 +160,50 @@ void func_08822360(void);
 void ServantParam_Copy(void *, int, int);
 void Sound_PlaySeAt(int, V3 *, float, float, float, float);
 void func_0882A3C8(Actor *, int);
-void func_08808CC4(Actor *);
+void ActorMgr_Link(Actor *);
 int Chara_GetMaxHp(Actor *);
-void func_08826D0C(Actor *, int);
-int Chara_GetHp(Actor *);
-void func_088271B0(Actor *, int);
-void func_088150FC(int, int);
-void func_0880BBC0(Actor *, float);
+void Chara_SetHp(Actor *, int);
+int Chara_GetMaxMp(Actor *);
+void Chara_SetMp(Actor *, int);
+void CharaPack_RequestNew(int, int);
+void Actor_SetDrawDistance(Actor *, float);
 void func_0882213C(Actor *, Actor *, int, int, float);
 struct Mark { char p[0x170]; V3 pos; };
 Mark *FieldObj_FindByName(int *, int);
 void Actor_SetRotation(Actor *, V3 *);
 extern char D_08A1DD88[1];
 extern char D_08A1DD90[1];
-void func_0881516C(int);
-void func_08814CE4(int);
-void func_0881FB50(Actor *, int, int, float, float, float);
-void func_08814D60(const void *);
-int func_0881FB6C(Actor *);
+void CharaPack_SaveTransformById(int);
+void CharaPack_UnloadByCharaId(int);
+void Actor_SetLookAtAngles(Actor *, int, int, float, float, float);
+void CharaPack_ReloadByName(const void *);
+int Actor_IsLookAtDone(Actor *);
 void Actor_ShowShape(Actor *, int *, int);
-int func_088270A0(Actor *);
-void func_0881F8C0(void);
-void func_0881F940(void);
+int Chara_GetMp(Actor *);
+void ActorMgr_ResetLookAt(void);
+void ActorMgr_SyncLookAt(void);
 int *Script_GetCodeAddr(Script *, int);
 int func_08821E64(int);
-void func_0880B878(Actor *, int);
+void Actor_SelectAnkle(Actor *, int);
 void Actor_ShowCheek(Actor *, int);
-void func_0880767C(int, int);
+void Player_SetAccessoryFlags(int, int);
 struct Attach { char p[0xF0]; Actor *owner; };
-void func_088147E8(int, int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int, int, int, int);
-void func_0881FBF8(Actor *);
-void func_0881FC14(Actor *);
+void CharaPack_Spawn(int, int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int, int, int, int);
+void Actor_EnableLookYaw(Actor *);
+void Actor_DisableLookYaw(Actor *);
 void func_0881FC30(Actor *);
 void func_0881FC4C(Actor *);
-void func_0881FC68(Actor *);
-void func_0881FC84(Actor *);
-void func_0881FB88(Actor *);
-void func_0881FBA4(Actor *);
+void Actor_EnableLookBody(Actor *);
+void Actor_DisableLookBody(Actor *);
+void Actor_DisableLookAt(Actor *);
+void Actor_EnableLookAt(Actor *);
 unsigned int strlen(const char *);
 Actor *Actor_FindByName(const char *);
 void Actor_GetPos(Actor *, V3 *);
 Actor *Actor_TurnTowardPosition(Actor *, V3 *, float);
-int func_0880A730(Actor *);
+int Actor_IsMoveDone(Actor *);
 void Actor_SetRotationVec(Actor *, V3 *);
-void func_0881FCA0(Actor *);
+void Actor_SyncLookAt(Actor *);
 Actor *Actor_FindByKind(int);
 Actor *func_08821A4C(const char *);
 Actor *func_08821B30(const char *);
@@ -281,7 +281,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         r.z = 0.0f;
         if (act != 0) {
             Actor_SetRotationVec(act, &r);
-            func_0881FCA0(act);
+            Actor_SyncLookAt(act);
         }
         s->pc += 1;
         break;
@@ -353,7 +353,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     }
     case 16: {
         Actor *act = Actor_FindByName((const char *)(pc + 1));
-        if (act && !func_0880A730(act)) return 0;
+        if (act && !Actor_IsMoveDone(act)) return 0;
         pc = s->pc;
         int n = strlen((const char *)(pc + 1)) + 1;
         pc += ((3 + n) & ~3) / 4 + 1;
@@ -427,7 +427,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                         Actor_SetRotY(cur, 0.0f);
                     }
                 }
-                func_0881FCA0(cur);
+                Actor_SyncLookAt(cur);
                 cur->state = 4;
                 if ((g_GameState.flags & 0x40) && 0 == *a) {
                     V3 pos;
@@ -459,7 +459,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 pos.z = pos.z - func_08988E4C(r) * 1.5f;
                 Actor_SetPosVec(act2, &pos);
                 Actor_SetRotY(act2, r);
-                func_0881FCA0(act2);
+                Actor_SyncLookAt(act2);
                 act2->flags |= 0x10000;
                 act2->state = 4;
             }
@@ -488,7 +488,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc += 3;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act) func_0880A128(act, &v, *t);
+        if (act) Actor_MoveTo(act, &v, *t);
         break;
     }
     case 19: {
@@ -501,7 +501,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (!spawn) break;
         Spawn *sp = DesignData_FindStartMarker(spawn, *a);
         if (sp == 0) break;
-        func_0880A128(act, (V3 *)sp->pos, *t);
+        Actor_MoveTo(act, (V3 *)sp->pos, *t);
         break;
     }
     case 20: {
@@ -538,7 +538,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor_SetPosVec(act, (V3 *)sp->pos);
         Actor_SetRotY(act, sp->rot);
         func_0882AE64(act);
-        func_0881FCA0(act);
+        Actor_SyncLookAt(act);
         act->fA80 &= mask;
         act->state = 4;
         act->bAD0 = 0;
@@ -556,7 +556,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (spawn == 0) break;
         Spawn *sp = DesignData_FindStartMarker(spawn, *a);
         if (!sp) break;
-        Actor *r = func_0880A468(act, sp->rot, *t);
+        Actor *r = Actor_TurnToRad(act, sp->rot, *t);
         s->res = (int)r;
         s->res2 = (int)r;
         break;
@@ -586,7 +586,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 25: {
         s->pc = Script_ReadOpOperand(s, pc, &a);
         Actor *act = Actor_FindByName((const char *)s->pc);
-        if (act) func_088178F0(act, *a, 1);
+        if (act) Actor_SetAction(act, *a, 1);
         SKIP_STR(s->pc);
         break;
     }
@@ -635,7 +635,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOperand(s, s->pc, &c);
         Actor *act = Actor_FindByName((const char *)s->pc);
         if (act) {
-            func_0880A838(act, *a, *b, *c);
+            Actor_StartFade(act, *a, *b, *c);
         }
         SKIP_STR(s->pc);
         break;
@@ -689,7 +689,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     }
     case 36:
         s->pc = Script_ReadOpOperand(s, pc, &a);
-        func_08814E60(*a, s->pc);
+        CharaPack_SetAliasById(*a, s->pc);
         SKIP_STR(s->pc);
         break;
     case 37: {
@@ -723,7 +723,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc += 1;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act) func_0881FA14(act, *s->pc);
+        if (act) Actor_SetLookAtMode(act, *s->pc);
         s->pc += 1;
         break;
     }
@@ -731,7 +731,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = pc + 1;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act) func_0881FB08(act, *(float *)s->pc);
+        if (act) Actor_SetLookAtRange(act, *(float *)s->pc);
         s->pc += 1;
         break;
     }
@@ -756,7 +756,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (0 == sp) {
             break;
         }
-        func_0881FB24(act, sp->pos[0], sp->pos[1], sp->pos[2]);
+        Actor_LookAtPoint(act, sp->pos[0], sp->pos[1], sp->pos[2]);
         break;
     }
     case 44: {
@@ -780,7 +780,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOpOperand(s, pc, &a);
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act) func_0880AFA0(act, *a);
+        if (act) Actor_SelectFace(act, *a);
         break;
     }
     case 48: {
@@ -822,10 +822,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
                     act->f34 = 0;
                     act->flags |= 2;
                     *act->f8DC &= ~1;
-                    func_0881B110(act, 0.16f);
+                    Actor_SetMotionBlend(act, 0.16f);
                 }
                 act->flags &= ~0x4000000;
-                func_0881F9DC(act);
+                Actor_ResumeLookAt(act);
             }
         }
         s->pc += 1;
@@ -861,9 +861,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 Actor *act;
                 act = n->actor;
                 if ((act->flags & 0x11) == 0x11) {
-                    if (func_0880A468(act, act->f234, *t)) func_088178F0(act, 0x12, 0);
-                    else func_088178F0(act, 0, 0);
-                    func_0881B110(act, 0.16f);
+                    if (Actor_TurnToRad(act, act->f234, *t)) Actor_SetAction(act, 0x12, 0);
+                    else Actor_SetAction(act, 0, 0);
+                    Actor_SetMotionBlend(act, 0.16f);
                     act->flags &= ~0x10;
                 }
             }
@@ -874,7 +874,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = pc + 1;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act) func_0881FA30(act, *s->pc);
+        if (act) Actor_StartLookAtMode(act, *s->pc);
         s->pc += 1;
         break;
     }
@@ -893,9 +893,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
         }
         V3 p, q;
         V3 *out = &q;
-        func_0882025C(who, &p);
+        Actor_GetHeadPos(who, &p);
         Vec3_Copy(out, &p);
-        func_0881FA8C(tgt, out, who->f14);
+        Actor_LookAtActor(tgt, out, who->f14);
         break;
     }
     case 55: {
@@ -946,37 +946,37 @@ extern "C" int *ScriptOp_Chara(Script *s)
         }
         V3 p, q;
         V3 *out = &q;
-        func_0882025C(who, &p);
+        Actor_GetHeadPos(who, &p);
         Vec3_Copy(out, &p);
-        func_0881FAAC(tgt, out, who->f14);
+        Actor_StartLookAtActor(tgt, out, who->f14);
         break;
     }
     case 57: {
         s->pc = pc + 1;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act) func_0881FBC0(act);
+        if (act) Actor_EnableLookPitch(act);
         break;
     }
     case 58: {
         s->pc = pc + 1;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act) func_0881FBDC(act);
+        if (act) Actor_DisableLookPitch(act);
         break;
     }
     case 60: {
         s->pc = pc + 1;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act) func_0881FBF8(act);
+        if (act) Actor_EnableLookYaw(act);
         break;
     }
     case 61: {
         s->pc = pc + 1;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act) func_0881FC14(act);
+        if (act) Actor_DisableLookYaw(act);
         break;
     }
     case 62: {
@@ -997,21 +997,21 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = 1 + pc;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act != 0) func_0881FC68(act);
+        if (act != 0) Actor_EnableLookBody(act);
         break;
     }
     case 65: {
         s->pc = pc + 1;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act) func_0881FC84(act);
+        if (act) Actor_DisableLookBody(act);
         break;
     }
     case 66: {
         s->pc = pc + 1;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act) func_0881FB88(act);
+        if (act) Actor_DisableLookAt(act);
         break;
     }
     case 67: {
@@ -1019,7 +1019,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
         if (act) {
-            func_0881FBA4(act);
+            Actor_EnableLookAt(act);
         }
         break;
     }
@@ -1044,7 +1044,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 72: {
         s->pc = Script_ReadOpOperand(s, pc, &a);
         Actor *act = Actor_FindByName((const char *)s->pc);
-        if (act) func_0880B0E8(act, *a);
+        if (act) Actor_SetBlinkMode(act, *a);
         SKIP_STR(s->pc);
         break;
     }
@@ -1063,7 +1063,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     case 75:
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        func_08817E04(Actor_FindByName((const char *)s->pc), *a, *b);
+        ActorMgr_RequestHidden(Actor_FindByName((const char *)s->pc), *a, *b);
         SKIP_STR(s->pc);
         break;
     case 76:
@@ -1100,11 +1100,11 @@ extern "C" int *ScriptOp_Chara(Script *s)
         act = Actor_FindByName((const char *)(1 + pc));
         int *name;
         if (act != 0) {
-            func_08807764(act);
+            ScriptContext_SetActor(act);
             pc = s->pc;
             name = pc + 1;
         } else {
-            func_08807764(0);
+            ScriptContext_SetActor(0);
             pc = s->pc;
             name = pc + 1;
         }
@@ -1145,7 +1145,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             AList *l = &g_ActorMgr.lists[i];
             ANode *n;
             for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
-                if (n->actor) func_0881F9C0(n->actor);
+                if (n->actor) Actor_SuspendLookAt(n->actor);
             }
         }
         s->pc += 1;
@@ -1212,7 +1212,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Actor_SetPosVec(act, &v);
             Actor_SetRotY(act, ((float *)s->pc)[3] * 0.017453292f);
             func_0882AE64(act);
-            func_0881FCA0(act);
+            Actor_SyncLookAt(act);
             act->fA80 &= mask;
             act->state = 4;
             act->bAD0 = 0;
@@ -1233,7 +1233,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             v.x = v_src->x;
             v.y = v_src->y;
             v.z = v_src->z;
-            func_0880A128(act, &v, *at);
+            Actor_MoveTo(act, &v, *at);
         }
         s->pc += 3;
         break;
@@ -1247,7 +1247,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (!act) break;
-        Actor *r = func_0880A468(act, *t1 * 0.017453292f, *zt2);
+        Actor *r = Actor_TurnToRad(act, *t1 * 0.017453292f, *zt2);
         s->res = (int)r;
         s->res2 = (int)r;
         break;
@@ -1265,7 +1265,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             v.y = v_src->y;
             v.z = v_src->z;
             Vec3_AddTo(&v, &act->fA20);
-            func_0880A128(act, &v, *t);
+            Actor_MoveTo(act, &v, *t);
         }
         s->pc += 3;
         break;
@@ -1279,7 +1279,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (!act) break;
-        Actor *r = func_0880A468(act, Actor_GetYaw(act) + *t1 * 0.017453292f, *zt2);
+        Actor *r = Actor_TurnToRad(act, Actor_GetYaw(act) + *t1 * 0.017453292f, *zt2);
         s->res = (int)r;
         s->res2 = (int)r;
         break;
@@ -1336,7 +1336,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     case 97:
         s->pc = Script_ReadOpOperand(s, pc, &a);
-        func_0881F828(*a);
+        ActorMgr_DisableLookAt(*a);
         break;
     case 98:
         ScriptOp_PlayMotionOf(s, 0, 1, 1);
@@ -1414,7 +1414,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOperand(s, s->pc, &d);
         Actor *act = Actor_FindByName((const char *)s->pc);
         if (act) {
-            func_0880A854(act, *a, *b, *c, *d);
+            Actor_StartFadeFrom(act, *a, *b, *c, *d);
         }
         SKIP_STR(s->pc);
         break;
@@ -1427,9 +1427,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
             void *x = Actor_FindById(id);
             if (x) Chara_ReleaseResources(x, 1);
             void *y = CharaData_Find(id);
-            if (y) func_0881E1C0(y);
-            func_08814B3C(id);
-            func_088147E8(0, 1, id, 1, -1, k, 1, pp, 1, 1, g_Save.f28, 1, -1, 0, 0, 0, 0, 0, 0);
+            if (y) CharaData_Free(y);
+            CharaPack_ReleaseByCharaId(id);
+            CharaPack_Spawn(0, 1, id, 1, -1, k, 1, pp, 1, 1, g_Save.f28, 1, -1, 0, 0, 0, 0, 0, 0);
         }
         s->pc += 1;
         break;
@@ -1439,7 +1439,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOperand(s, s->pc, &c);
         s->pc = Script_ReadOperand(s, s->pc, &d);
         Actor *act = Actor_FindByName((const char *)s->pc);
-        if (act) func_0880BAA8(act, *a, *b, *c, *d);
+        if (act) Actor_StartTint(act, *a, *b, *c, *d);
         SKIP_STR(s->pc);
         break;
     }
@@ -1468,9 +1468,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 n = 1;
             }
             if (g_ScriptContext.f90 < 0) {
-                func_088147E8(1, kind, zzid, 4, x, func_08823EF8(zzid), 1, 0, n, 0, zy, 1, -1, 0, 0, 0, 0, 0, (unsigned char)f);
+                CharaPack_Spawn(1, kind, zzid, 4, x, func_08823EF8(zzid), 1, 0, n, 0, zy, 1, -1, 0, 0, 0, 0, 0, (unsigned char)f);
             } else {
-                func_088147E8(1, kind, zzid, 4, x, func_08823EF8(zzid), 1, 0, n, 0, zy, g_ScriptContext.f90, -1, 0, 0, 0, 0, 0, (unsigned char)f);
+                CharaPack_Spawn(1, kind, zzid, 4, x, func_08823EF8(zzid), 1, 0, n, 0, zy, g_ScriptContext.f90, -1, 0, 0, 0, 0, 0, (unsigned char)f);
                 g_ScriptContext.f90 = -1;
             }
         }
@@ -1530,15 +1530,15 @@ extern "C" int *ScriptOp_Chara(Script *s)
             void *fl;
             fl = Field_Get();
             if (fl == 0) {
-                func_088147E8(kind, kind * 2, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 1, zr1, 0, 0, 0, 0, 0, f);
+                CharaPack_Spawn(kind, kind * 2, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 1, zr1, 0, 0, 0, 0, 0, f);
             } else if (func_0899FCD8(fl) == 0x45) {
-                func_088147E8(kind, 2 * kind, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 2, zr1, 0, 0, 0, 0, 0, f);
+                CharaPack_Spawn(kind, 2 * kind, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 2, zr1, 0, 0, 0, 0, 0, f);
             } else {
-                func_088147E8(kind, 2 * kind, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 1, zr1, 0, 0, 0, 0, 0, f);
+                CharaPack_Spawn(kind, 2 * kind, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 1, zr1, 0, 0, 0, 0, 0, f);
             }
         }
         if (id2 != -1) {
-            func_088147E8(kind, kind * 2 + 1, id2, mode2, -1, ak2, 1, p2, 1, 1, am2, 1, -1, 0, 0, 0, 0, 0, f);
+            CharaPack_Spawn(kind, kind * 2 + 1, id2, mode2, -1, ak2, 1, p2, 1, 1, am2, 1, -1, 0, 0, 0, 0, 0, f);
         }
         break;
     }
@@ -1547,7 +1547,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int *name = pc + 2;
         Actor *act;
         act = Actor_FindByName((const char *)name);
-        if (act) func_08809A18(act, r);
+        if (act) Actor_SetScale(act, r);
         int *p = s->pc + 2;
         s->pc = p;
         int n = strlen((const char *)name) + 1;
@@ -1578,7 +1578,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 117: {
         int v = pc[2];
         s->pc = pc + 3;
-        func_08817FD4(s->pc, v);
+        Actor_SetNoCollideByName(s->pc, v);
         SKIP_STR(s->pc);
         break;
     }
@@ -1589,7 +1589,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int v = s->pc[1];
         Actor *act = Actor_FindByName((const char *)name);
         if (act != 0) {
-            func_0880B338(act, v);
+            Actor_SetEyeTexture(act, v);
             Actor_UpdateMouth(act);
         }
         s->pc += 2;
@@ -1602,7 +1602,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int v = s->pc[1];
         Actor *act = Actor_FindByName((const char *)name);
         if (act) {
-            func_0880B340(act, v);
+            Actor_SetMouthTexture(act, v);
             Actor_UpdateMouth(act);
         }
         s->pc += 2;
@@ -1615,7 +1615,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int v4 = pc[8];
         s->pc = pc + 9;
         Actor *act = Actor_FindByName((const char *)s->pc);
-        if (act) func_0880BAC0(act, v1, av2, av3, v4);
+        if (act) Actor_StartOverlay(act, v1, av2, av3, v4);
         SKIP_STR(s->pc);
         break;
     }
@@ -1640,12 +1640,12 @@ extern "C" int *ScriptOp_Chara(Script *s)
             pp = 0;
             V3 pos, rot;
             Vec3_CopyIfSet(&pos, Actor_BackupPos(act));
-            Vec3_CopyIfSet(&rot, func_08809BA8(act));
+            Vec3_CopyIfSet(&rot, Actor_GetRotation(act));
             void *y;
             Chara_ReleaseResources(act, 1);
             y = CharaData_Find(id);
             if (0 != y) {
-                func_0881E1C0(y);
+                CharaData_Free(y);
             }
             if (!slot) {
                 pp = g_Save.fCC4;
@@ -1662,8 +1662,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
             } else if (slot > 3) {
                 mode = 4;
             }
-            func_08814B3C(id);
-            func_088147E8(a18, slot, id, mode, aaa24, k, 1, pp, 1, 1, v, 1, -1, 0, 0, 0, 0, 0, 0);
+            CharaPack_ReleaseByCharaId(id);
+            CharaPack_Spawn(a18, slot, id, mode, aaa24, k, 1, pp, 1, 1, v, 1, -1, 0, 0, 0, 0, 0, 0);
             CharaPack_SetPosition(slot, &pos);
             CharaPack_SetRotation(slot, &rot);
         }
@@ -1701,7 +1701,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         float y;
         y = ((float *)pc)[4];
         float z = ((float *)pc)[6];
-        if (Actor_FindByName((const char *)(pc + 7))) func_0881FB24(cur, x, y, z);
+        if (Actor_FindByName((const char *)(pc + 7))) Actor_LookAtPoint(cur, x, y, z);
         s->pc += 7;
         SKIP_STR(s->pc);
         break;
@@ -1722,7 +1722,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (a1 && a2) {
             float *p;
             p = (float *)Actor_BackupPos(a2);
-            func_0881FB24(cur, p[0], p[1], p[2]);
+            Actor_LookAtPoint(cur, p[0], p[1], p[2]);
         }
         SKIP_STR(s->pc);
         break;
@@ -1811,7 +1811,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 if (q < 1) {
                     q = 1;
                 }
-                func_088147E8(1, kind, id, 4, x, func_08823EF8(id), 1, 0, m, 0, y, q, -1, 0, 0, 0, 0, 0, 1);
+                CharaPack_Spawn(1, kind, id, 4, x, func_08823EF8(id), 1, 0, m, 0, y, q, -1, 0, 0, 0, 0, 0, 1);
             }
         }
         SKIP_STR(s->pc);
@@ -1824,15 +1824,15 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (!act) break;
         int id = act->f14;
         int x = func_0880BBD0(act);
-        int y = func_0880BBC8(act);
+        int y = Actor_GetVariant(act);
         Chara_ReleaseResources(act, 1);
         if (func_08821C28(id, x, y)) {
             break;
         }
-        void *z = func_0881E8A8(id, y, x);
+        void *z = CharaData_FindExact(id, y, x);
         if (!z) break;
-        func_0881E1C0(z);
-        func_08814BEC(kind);
+        CharaData_Free(z);
+        CharaPack_ReleaseByKind(kind);
         break;
     }
     case 133: {
@@ -1868,7 +1868,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             int aev;
             Actor *na;
             Vec3_CopyIfSet(&pos, Actor_BackupPos(act));
-            Vec3_CopyIfSet(&rot, func_08809BA8(act));
+            Vec3_CopyIfSet(&rot, Actor_GetRotation(act));
             mode = -1;
             pp = 0;
             cnt = 0;
@@ -1879,10 +1879,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
             }
             e = func_088150AC(aid);
             zbx = func_0880BBD0(act);
-            by = func_0880BBC8(act);
+            by = Actor_GetVariant(act);
             Chara_ReleaseResources(act, 1);
             y = CharaData_Find(aid);
-            if (y != 0) func_0881E1C0(y);
+            if (y != 0) CharaData_Free(y);
             int second = 1;
             int current = slot;
             if (slot == 0) {
@@ -1907,7 +1907,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             aev = 0;
             if (event) aev = 1;
             CharaPack_ResetBySecondaryId(aid);
-            func_088147E8(a18, slot, aid, mode, a24, k, 1, pp, z, 0, v, aw, -1, 0, 0, aev, 0, 0, b);
+            CharaPack_Spawn(a18, slot, aid, mode, a24, k, 1, pp, z, 0, v, aw, -1, 0, 0, aev, 0, 0, b);
             na = Actor_FindByName((const char *)zname);
             if (na) {
                 int j;
@@ -1939,7 +1939,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Mat4 m;
             V3 res;
             Vec3_CopyIfSet(&pos, Actor_BackupPos(a1));
-            Vec3_CopyIfSet(&rot, func_08809BA8(a1));
+            Vec3_CopyIfSet(&rot, Actor_GetRotation(a1));
             Vec3_Set(&up, 0.0f, 0.0f, 1.0f);
             Vec3_Normalize(&up, &tmp);
             Mat4_Identity(&m);
@@ -1960,11 +1960,11 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 135:
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        func_08807580(*a, *b, *c);
+        Player_SetCostume(*a, *b, *c);
         break;
     case 136:
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        func_08807620(*a, *b);
+        Player_SetColors(*a, *b);
         break;
     case 137: {
         int zzzfld;
@@ -1988,7 +1988,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 Vec3_CopyIfSet((V3 *)&tmp, Actor_BackupPos(x));
                 pk_tmp = &tmp;
                 s_v0 = tmp;
-                Vec3_CopyIfSet((V3 *)&tmp, func_08809BA8(x));
+                Vec3_CopyIfSet((V3 *)&tmp, Actor_GetRotation(x));
                 s_v1 = tmp;
                 Model_DeleteTextures(x->f3F0);
                 Chara_ReleaseResources(x, 1);
@@ -1996,9 +1996,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
             void *y;
             y = CharaData_Find(zzzaid);
             if (y) {
-                func_0881E1C0(y);
+                CharaData_Free(y);
             }
-            func_08814B3C(zzzaid);
+            CharaPack_ReleaseByCharaId(zzzaid);
         }
         void *q;
         q = MyRoom_Get();
@@ -2028,7 +2028,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         slot = 1;
         int mode = -1;
         int second = g_Save.f28;
-        func_088147E8(0, slot, id, 1, -1, zk, 1, g_Save.fEB0, 1, 1, second, 1, mode, 0, 0, 0, 0, 0, 0);
+        CharaPack_Spawn(0, slot, id, 1, -1, zk, 1, g_Save.fEB0, 1, 1, second, 1, mode, 0, 0, 0, 0, 0, 0);
         CharaPack_SetPosition(slot, (V3 *)&s_v0);
         CharaPack_SetRotation(slot, (V3 *)&s_v1);
         void *q;
@@ -2054,7 +2054,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             D_08B2964C = x->fA00;
             int aap;
             aap = func_0880B59C(x);
-            func_08807580(aap, func_0880B5AC(x), 5);
+            Player_SetCostume(aap, func_0880B5AC(x), 5);
         } else {
             Actor *x;
             x = (Actor *)Actor_FindById(g_Save.f8);
@@ -2069,7 +2069,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             }
             int aap;
             aap = func_0880B59C(x);
-            func_08807580(aap, func_0880B5AC(x), D_08B2964C);
+            Player_SetCostume(aap, func_0880B5AC(x), D_08B2964C);
         }
         break;
     }
@@ -2117,12 +2117,12 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Sound_PlaySeAt(0x3F, Vec3_CopyIfSet(&tmp, (V3 *)&act->f350), 5.0f, 24.0f, 1.0f, 0.0f);
             Actor_SetPosVec(act, (V3 *)&act->f350);
             func_0882A3C8(act, 0);
-            func_08808CC4(act);
+            ActorMgr_Link(act);
             act->flags &= ~0x40000080;
-            func_0880BAC0(act, 10, 3, 0, -1);
-            func_088178F0(act, 0, 0);
-            func_08826D0C(act, Chara_GetMaxHp(act));
-            func_088271B0(act, Chara_GetHp(act));
+            Actor_StartOverlay(act, 10, 3, 0, -1);
+            Actor_SetAction(act, 0, 0);
+            Chara_SetHp(act, Chara_GetMaxHp(act));
+            Chara_SetMp(act, Chara_GetMaxMp(act));
             act->f70 = 5;
             act->fE4 = 0;
             act->flags |= 0x2000;
@@ -2150,7 +2150,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 150:
-        func_088150FC(pc[1], pc[2]);
+        CharaPack_RequestNew(pc[1], pc[2]);
         s->pc += 3;
         break;
     case 151: {
@@ -2161,7 +2161,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = q + ((n + 3) & ~3) / 4;
         float f = ((float *)s->pc)[1];
         s->pc += 2;
-        if (act) func_0880BBC0(act, f);
+        if (act) Actor_SetDrawDistance(act, f);
         break;
     }
     case 152: {
@@ -2249,10 +2249,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (act) {
             V3 r;
             V3 *pk_r = &r;
-            Vec3_CopyIfSet(&r, func_08809BA8(act));
+            Vec3_CopyIfSet(&r, Actor_GetRotation(act));
             r.z = f;
             Actor_SetRotation(act, &r);
-            func_0881FCA0(act);
+            Actor_SyncLookAt(act);
         }
         break;
     }
@@ -2278,8 +2278,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (Actor_FindByKind(kind)) {
             Chara_ReleaseResources(cur, 1);
             void *y = CharaData_Find(cur->f14);
-            if (0 != y) func_0881E1C0(y);
-            func_08814BEC(kind);
+            if (0 != y) CharaData_Free(y);
+            CharaPack_ReleaseByKind(kind);
         }
         s->pc += 2;
         break;
@@ -2288,11 +2288,11 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByName(D_08A1DD88);
         if (act != 0) {
             int id = act->f14;
-            func_0881516C(act->slot);
+            CharaPack_SaveTransformById(act->slot);
             Chara_ReleaseResources(act, 1);
             void *y = CharaData_Find(id);
-            if (y != 0) func_0881E1C0(y);
-            func_08814CE4(id);
+            if (y != 0) CharaData_Free(y);
+            CharaPack_UnloadByCharaId(id);
         }
         s->pc += 1;
         break;
@@ -2301,13 +2301,13 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByName(D_08A1DD90);
         if (act) {
             int id = act->f14;
-            func_0881516C(act->slot);
+            CharaPack_SaveTransformById(act->slot);
             Chara_ReleaseResources(act, 1);
             void *y = CharaData_Find(id);
             if (y) {
-                func_0881E1C0(y);
+                CharaData_Free(y);
             }
-            func_08814CE4(id);
+            CharaPack_UnloadByCharaId(id);
         }
         s->pc += 1;
         break;
@@ -2325,7 +2325,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int i1 = p[4];
         int i2 = p[5];
         s->pc = p + 6;
-        if (act) func_0881FB50(act, i1, i2, x, y, z);
+        if (act) Actor_SetLookAtAngles(act, i1, i2, x, y, z);
         break;
     }
     case 162:
@@ -2353,11 +2353,11 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 164:
-        if (D_08A2A248 != -1) func_08814D60(Chara_GetSlot(D_08A2A248));
+        if (D_08A2A248 != -1) CharaPack_ReloadByName(Chara_GetSlot(D_08A2A248));
         s->pc += 1;
         break;
     case 165:
-        if (D_08A2A24C != -1) func_08814D60(Chara_GetSlot(D_08A2A24C));
+        if (D_08A2A24C != -1) CharaPack_ReloadByName(Chara_GetSlot(D_08A2A24C));
         s->pc += 1;
         break;
     case 166: {
@@ -2368,9 +2368,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Chara_ReleaseResources(act, 1);
             void *y = CharaData_Find(id);
             if (y) {
-                func_0881E1C0(y);
+                CharaData_Free(y);
             }
-            func_08814CE4(id);
+            CharaPack_UnloadByCharaId(id);
         }
         int *q = s->pc;
         int n = strlen((const char *)name) + 1;
@@ -2380,7 +2380,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     }
     case 167: {
         int *name = pc + 1;
-        func_08814D60(name);
+        CharaPack_ReloadByName(name);
         int *q = s->pc;
         int n = strlen((const char *)name) + 1;
         s->pc = q + ((n + 3) & ~3) / 4;
@@ -2391,7 +2391,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int *name = pc + 1;
         Actor *actor = Actor_FindByName((const char *)name);
         if (actor) {
-            if (!func_0881FB6C(actor)) return 0;
+            if (!Actor_IsLookAtDone(actor)) return 0;
             int *p = s->pc;
             int n = strlen((const char *)name) + 1;
             s->pc = p + ((n + 3) & ~3) / 4;
@@ -2433,26 +2433,26 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (pct > 100) pct = 100;
         if (pct < -1) pct = 0;
         if (actor && pct > 0) {
-            int hp = func_088270A0(actor);
-            pct = (int)((float)Chara_GetHp(actor) / 100.0f * (float)pct);
+            int hp = Chara_GetMp(actor);
+            pct = (int)((float)Chara_GetMaxMp(actor) / 100.0f * (float)pct);
             if (pct < 1) pct = 1;
             hp -= pct;
             if (hp < 1) hp = 1;
-            func_088271B0(actor, hp);
+            Chara_SetMp(actor, hp);
         }
         s->pc += 2;
         break;
     }
     case 171:
-        func_0881F8C0();
+        ActorMgr_ResetLookAt();
         s->pc += 1;
         break;
     case 172:
-        func_0881F8C0();
+        ActorMgr_ResetLookAt();
         s->pc += 1;
         break;
     case 173:
-        func_0881F940();
+        ActorMgr_SyncLookAt();
         s->pc += 1;
         break;
     case 174: {
@@ -2560,7 +2560,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 181: {
         s->pc = Script_ReadOpOperand(s, pc, &a);
         Actor *act = Actor_FindByName((const char *)s->pc);
-        if (act) func_0880B878(act, *a);
+        if (act) Actor_SelectAnkle(act, *a);
         SKIP_STR(s->pc);
         break;
     }
@@ -2586,7 +2586,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     }
     case 184:
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        func_0880767C(*a, *b);
+        Player_SetAccessoryFlags(*a, *b);
         break;
     }
     return s->pc;

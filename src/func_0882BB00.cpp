@@ -12,7 +12,7 @@ extern Node g_AreaShapeList;
 Scr *Field_GetScript(void);
 int BgField_GetDesign(void);
 int Field_IsActive(void);
-void func_08807764(Me *);
+void ScriptContext_SetActor(Me *);
 int Sphere_Overlaps(const Vec3A *, const Vec3A *, float, float);
 int Shape_ContainsPoint(const Vec3A *, Shape *, const Vec3A *);
 Shape *FieldTrigger_GetZone(void);
@@ -34,7 +34,7 @@ void func_0882BB00(Me *s)
         return;
     if (!Field_IsActive())
         return;
-    func_08807764(s);
+    ScriptContext_SetActor(s);
     Vec3A p;
     p.x = s->f210.x;
     p.y = s->f210.y;

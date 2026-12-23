@@ -17,7 +17,7 @@ void func_089688E8(void *);
 void Field_SetEnabled(int, int);
 void func_0882E114(void *, float);
 void func_0882E168(void *, float, int);
-void func_0881E170(void);
+void CharaData_FreeAll(void);
 
 void Battle_Cleanup(Battle *battle)
 {
@@ -55,7 +55,7 @@ void Battle_Cleanup(Battle *battle)
         }
     } else {
         Sound_StopVoice(g_Sound, 0, 0);
-        func_0881E170();
+        CharaData_FreeAll();
     }
 }
 }

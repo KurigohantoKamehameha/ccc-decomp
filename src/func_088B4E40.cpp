@@ -28,7 +28,7 @@ extern "C" void *g_Sound;
 extern "C" void SaveDialogTask_Request(SaveSlot *, int);
 extern "C" int SystemDialog_IsBusy(SaveMenu *);
 extern "C" int SaveDialog_GetMode(void *, int);
-extern "C" void func_0880731C(void);
+extern "C" void Save_LoadFromDialog(void);
 extern "C" void func_088B53E0(Shop *, int, int, int);
 extern "C" void Sound_StopVoiceById(void *, int, int);
 extern "C" void Sound_ReleaseSe(void *, int, int);
@@ -44,7 +44,7 @@ extern "C" void func_088B4E40(Shop *shop)
     case 10:
         if (SystemDialog_IsBusy(g_SystemDialog)) break;
         if (!SaveDialog_GetMode(g_SystemDialog->slot->data, 0)) {
-            func_0880731C();
+            Save_LoadFromDialog();
             shop->state = 60;
             func_088B53E0(shop, 0, 0xFF, 0x1E);
             Sound_StopVoiceById(g_Sound, 0, 0x1E);

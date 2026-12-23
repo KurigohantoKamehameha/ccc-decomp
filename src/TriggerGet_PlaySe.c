@@ -2,7 +2,7 @@
 #include "game/protos.h"
 typedef unsigned int undefined4;
 extern int g_Sound;
-int func_08805944();
+int Day_GetRound();
 void TriggerGet_PlaySe(int param_1)
 {
   undefined4 uVar1;
@@ -10,7 +10,7 @@ void TriggerGet_PlaySe(int param_1)
   iVar2 = -1;
   if ((*((int *) ((*((int *) (param_1 + 0x48))) + 0x20))) == 0xe00)
   {
-    uVar1 = func_08805944();
+    uVar1 = Day_GetRound();
     switch (uVar1)
     {
       case 1:

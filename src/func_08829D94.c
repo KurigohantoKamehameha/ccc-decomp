@@ -1,6 +1,6 @@
 #include "game/actor.h"
 
-extern void func_088178F0(Actor *, int, int);
+extern void Actor_SetAction(Actor *, int, int);
 
 void func_08829D94(Actor *actor)
 {
@@ -24,7 +24,7 @@ void func_08829D94(Actor *actor)
 
     actor->targetActor->flags &= clear;
     actor->targetActor->flags |= 0x80u;
-    func_088178F0(actor->targetActor, 0x11, 0);
+    Actor_SetAction(actor->targetActor, 0x11, 0);
     actor->targetActor = 0;
     --actor->f3CC;
 }

@@ -5,7 +5,7 @@ extern char D_08A1D95C[1];
 void Pak_Request(int *path, int a, int b, int c, int d);
 int Pak_PendingCount(void);
 void ObjFile_ReleaseByFlags(int a, int b);
-int func_08805944(void);
+int Day_GetRound(void);
 int sprintf(char *buf, const char *fmt, ...);
 void criFs_BeginGroup(char *name, int a);
 void criFs_EndGroup(void);
@@ -48,7 +48,7 @@ int *ScriptOp_Pak(Script *s)
         s->pc = pc;
         break;
     case 10: {
-        int n = func_08805944();
+        int n = Day_GetRound();
         if (n == -1) sprintf(buf, D_08A1D950, g_Save.chapter);
         else sprintf(buf, D_08A1D95C, n);
         criFs_BeginGroup(buf, 0);

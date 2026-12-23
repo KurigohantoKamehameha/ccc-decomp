@@ -53,7 +53,7 @@ int Field_IsSubMapPakReady(void);
 void FieldScene_Load(Field *, int);
 void BgField_UpdateCurrent(void);
 void FieldEffect_RemoveFinished(void);
-int func_08805724(void);
+int Event_IsActive(void);
 int ScreenFx_IsFadeDone(void);
 int ScreenFx_IsFieldFadeDone(void);
 void *Event_Get(void);
@@ -128,7 +128,7 @@ void FieldScene_Update(Field *s) {
     case 7:
         BgField_UpdateCurrent();
         FieldEffect_RemoveFinished();
-        if (!func_08805724()) {
+        if (!Event_IsActive()) {
             if (ScreenFx_IsFadeDone() && ScreenFx_IsFieldFadeDone() && g_GameState.mode == 0 && !Event_Get()) {
                 Field_UpdateObjectiveTimer();
                 if (!(g_GameState.flags & 2) && g_Pad.A()) {
@@ -196,7 +196,7 @@ void FieldScene_Update(Field *s) {
             }
         }
         MainMenu_UpdateDigits(MainMenu_GetInstance());
-        if (g_GameState.mode == 0 && !func_08805724()) FieldStatus_Update();
+        if (g_GameState.mode == 0 && !Event_IsActive()) FieldStatus_Update();
         break;
     case 8:
         if (!Event_Get()) {

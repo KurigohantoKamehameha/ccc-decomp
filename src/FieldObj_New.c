@@ -59,7 +59,7 @@ extern void *g_FieldObjPool;
 extern struct Script g_FieldObjScripts[1];
 struct Obj8E0 *FixedPool_Take(void *);
 void *memset(void *, int, unsigned int);
-int func_08805B2C(void);
+int GameState_NextSerial(void);
 struct Obj8E0 *FieldObj_New(struct Obj8E0 *a0, int a1, int a2, struct Vec3W *a3, struct Vec3W *t0, struct Vec3W *t1, int t2, int t3) {
     struct Obj8E0 *o = FixedPool_Take(g_FieldObjPool);
     struct Script *subs;
@@ -72,7 +72,7 @@ struct Obj8E0 *FieldObj_New(struct Obj8E0 *a0, int a1, int a2, struct Vec3W *a3,
         o->fE4 = a1;
         o->fE8 = -1;
         o->fF4 = -1;
-        o->fF8 = func_08805B2C();
+        o->fF8 = GameState_NextSerial();
         o->f168 = t3;
         o->f100[0] = -1;
         o->f100[1] = -1;

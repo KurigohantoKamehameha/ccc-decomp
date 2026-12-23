@@ -1,16 +1,16 @@
 #include "game/dungeon_hud.h"
 
 extern char *strcpy(char *, const char *);
-extern int func_08805724(void);
+extern int Event_IsActive(void);
 extern void DungeonLog_SetCharaFace(DungeonHud *, int, int);
-extern int func_08806AF4(int);
+extern int Save_SelectByPlayer(int);
 int DungeonLog_Pop(DungeonHud *m)
 {
     int i;
     if (!m->logCount)
         return 0;
     i = (m->logWrite - m->logCount) & 31;
-    if (m->logTimes[i] == -3 && func_08805724())
+    if (m->logTimes[i] == -3 && Event_IsActive())
         return 0;
     if (m->logSpeakers[i] == -1) {
         strcpy(m->lines[m->lineIndex], m->logText[i]);
@@ -27,7 +27,7 @@ int DungeonLog_Pop(DungeonHud *m)
     DungeonLog_SetCharaFace(m, m->lineSpeaker, m->lineFace);
     m->lineTime = m->logTimes[i];
     m->lineTimer = -1;
-    m->lineVoice = func_08806AF4(m->logVoices[i]);
+    m->lineVoice = Save_SelectByPlayer(m->logVoices[i]);
     m->logCount--;
     return 1;
 }

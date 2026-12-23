@@ -2,8 +2,8 @@
 #include "game/protos.h"
 #include "game/script.h"
 typedef struct Inv { int f0; int count; } Inv;
-int func_08804978(int a, int b);
-int func_08804890(int a, int b, int c);
+int Inventory_GetFreeSpace(int a, int b);
+int Inventory_Add(int a, int b, int c);
 int *ScriptOp_1C(Script *s)
 {
     int *a;
@@ -20,7 +20,7 @@ int *ScriptOp_1C(Script *s)
     case 0x32: {
         int v;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        v = func_08804978(*a, *b);
+        v = Inventory_GetFreeSpace(*a, *b);
         s->res = v;
         s->res2 = v;
         break;
@@ -29,7 +29,7 @@ int *ScriptOp_1C(Script *s)
         int v;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        v = func_08804890(*a, *b, *c);
+        v = Inventory_Add(*a, *b, *c);
         s->res = v;
         s->res2 = v;
         break;

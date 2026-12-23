@@ -6,7 +6,7 @@ struct S { char p[0x50]; char lay[0xFC]; char seq[0x10]; unsigned int state; Inf
 extern "C" {
 extern const char D_089B8EE0[1], D_089B8EC8[1]; extern Dlg *g_SystemDialog;
 void SaveMenu_SetParam(void *, Info *); void SaveMenu_SetPhase(void *, int); void SaveMenu_SetState(void *, const char *, int); void func_0889B5A8(S *); int func_0889B5F8(S *); int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(int); int MenuInput_SelectUpDownWrap(Info *, int, int);
-void Layout_PlayMotion(void *, int, bool, bool); int Layout_IsMotionStop(void *); void Layout_ResetParts(void *); void SaveDialogTask_Request(void *, int); int SystemDialog_IsBusy(Dlg *); int Se_Play(int); void func_0880779C(int); void func_08807AD8(int, int, int); int Layout_IsMotionStopAt(void *, int);
+void Layout_PlayMotion(void *, int, bool, bool); int Layout_IsMotionStop(void *); void Layout_ResetParts(void *); void SaveDialogTask_Request(void *, int); int SystemDialog_IsBusy(Dlg *); int Se_Play(int); void func_0880779C(int); void Save_SetResumePoint(int, int, int); int Layout_IsMotionStopAt(void *, int);
 void func_0889C55C(S *s)
 {
     int m9 = 0;
@@ -53,7 +53,7 @@ void func_0889C55C(S *s)
                         int m2 = func_0889B5F8(s);
                         Layout_PlayMotion(s->lay, m2, 1, 0);
                         Se_Play(3);
-                        func_08807AD8(m, s->f2B0, s->f2B4);
+                        Save_SetResumePoint(m, s->f2B0, s->f2B4);
                         SaveDialogTask_Request(g_SystemDialog->f48, 0);
                         func_0880779C(0);
                         break;

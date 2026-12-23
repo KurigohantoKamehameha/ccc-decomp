@@ -18,12 +18,12 @@ void Layout_GetPartPos(void *, int, P2 *);
 LocalColor Layout_GetPartColorNamed(void *, const char *);
 int func_088286D4(Actor *, int, int);
 int func_08825358(int, void *, unsigned char);
-int func_08806C18(int);
+int Skill_IsBlocked(int);
 void BattleHud_DrawSkillRow(int, int, int, int, int, int, int, unsigned int, int, Actor *, unsigned char, int);
 extern unsigned char D_08A2868C;
 extern Flags D_08A28690;
-int func_088270A0(Actor *);
-int Chara_GetHp(Actor *);
+int Chara_GetMp(Actor *);
+int Chara_GetMaxMp(Actor *);
 void func_08854F78(int, int, int, LocalColor, int, int, int);
 void BattleHud_DrawPercentBar(int, int, unsigned int, int, int, int, int, unsigned int, float, float);
 }
@@ -62,7 +62,7 @@ extern "C" void func_088606A4(BattleHud *s)
                 col = (c.a << 24) | 0x48300D;
             if (!func_08825358(sk, h->a, 0))
                 col = (c.a << 24) | 0x969696;
-            if (func_08806C18(sk))
+            if (Skill_IsBlocked(sk))
                 col = (c.a << 24) | 0x969696;
             func_08854B0C(icon.x, icon.y + (float)(i * 21), 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1090020, 0, 15, true, true);
             BattleHud_DrawSkillRow((int)ic.x, (int)ic.y, (int)name.x, (int)name.y, (int)cost.x, (int)cost.y, sk, col, i, h->a, s->f7F4[s->f804] == i, c.v);
@@ -76,8 +76,8 @@ extern "C" void func_088606A4(BattleHud *s)
     }
     func_088554BC(((char *)&s->l60), 0, &v, &c);
     Actor *a = h->a;
-    int max = func_088270A0(a);
-    int hp = Chara_GetHp(a);
+    int max = Chara_GetMp(a);
+    int hp = Chara_GetMaxMp(a);
     int pct = 0;
     if (hp > 0)
         pct = (int)((float)max / (float)hp * 100.0f);

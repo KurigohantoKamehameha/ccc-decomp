@@ -15,9 +15,9 @@ extern "C" {
 extern Snd *g_Sound;
 bool func_0886C54C(int, bool);
 int Chara_GetMaxHp(Chara *);
-int Chara_GetHp(Chara *);
-void func_08826DDC(Chara *, int);
-void func_088272C4(Chara *, int);
+int Chara_GetMaxMp(Chara *);
+void Chara_AddHp(Chara *, int);
+void Chara_AddMp(Chara *, int);
 void Sound_StopVoice(Snd *, int, int);
 }
 struct Chan { char p[0x20]; int f20; };
@@ -35,13 +35,13 @@ extern "C" void func_0886D1D0(BattleUnitView *u, bool side)
                         if (j == 0x13) {
                             int v = Chara_GetMaxHp(((Chara *)u->actor)) * u->effectTurns[i][j] / 100;
                             if (v > 0) {
-                                func_08826DDC(((Chara *)u->actor), v);
+                                Chara_AddHp(((Chara *)u->actor), v);
                                 if (u->Shown(side)) { { int one = 1; u->f1364 = one; } u->f136C += v; }
                             }
                         } else if (j == 0x1E) {
-                            int v = Chara_GetHp(((Chara *)u->actor)) * u->effectTurns[i][j] / 100;
+                            int v = Chara_GetMaxMp(((Chara *)u->actor)) * u->effectTurns[i][j] / 100;
                             if (v > 0) {
-                                func_088272C4(((Chara *)u->actor), v);
+                                Chara_AddMp(((Chara *)u->actor), v);
                                 if (u->Shown(side)) { { int one = 1; u->f1364 = one; } u->f1370 += v; }
                             }
                         }

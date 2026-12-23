@@ -11,7 +11,7 @@ int Sound_IsStreamPlaying(void *, int);
 int func_088423E0(BattleUnit *);
 int Chara_GetMaxHp(int);
 void func_08857678(Hud *, int, int, int, int, int, int, int);
-void func_08826D0C(int, int);
+void Chara_SetHp(int, int);
 void func_08841760(BattleUnit *, int);
 void func_08842A90(BattleUnit *, Hit);
 int func_08838020(Battle *);
@@ -40,7 +40,7 @@ int func_08838744(Battle *b)
                         func_08841760(u, 7);
                         int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * b->f3D8[i]) / 100.0f);
                         func_08857678(((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
-                        func_08826D0C(((int)u->actor), dmg);
+                        Chara_SetHp(((int)u->actor), dmg);
                         Hit hit;
                         int act = 0;
                         if (u->kind == 0x16)

@@ -4,7 +4,7 @@ extern "C" {
 void func_08846008(BattleUnit *, int, int);
 void func_0884E400(Battle *, int, UnitPosition *, UnitPosition *);
 void func_08845964(BattleUnit *);
-void func_0880B0E8(int, int);
+void Actor_SetBlinkMode(int, int);
 void func_08841F10(BattleUnit *, int, int);
 
 static inline int HasUnit(BattleUnit **units, int i)
@@ -37,7 +37,7 @@ void func_0884D0E4(Battle *battle)
     for (int i = 0; i < 4; ++i) {
         if (HasUnit(units, i)) {
             BattleUnit *unit = Battle_UnitAt(units, i);
-            func_0880B0E8((int)unit->actor, 2);
+            Actor_SetBlinkMode((int)unit->actor, 2);
             if (i >= 2) func_08841F10(Battle_UnitAt(units, i), 0, 0);
         }
     }

@@ -21,7 +21,7 @@ struct GlobalD {
 
 extern struct GlobalD g_ScriptContext;
 void *Actor_FindById(void);
-int func_0880A0E8(void *, int, struct Mat44A *);
+int Actor_GetBoneMatrix(void *, int, struct Mat44A *);
 int FieldObj_Update(struct FieldObj *s) {
     int res;
     if ((s->flags & 0x10) && !(g_GameState.flags & 0x10)) {
@@ -34,7 +34,7 @@ int FieldObj_Update(struct FieldObj *s) {
         void *p = Actor_FindById();
         if (p) {
             struct Mat44A mat;
-            if (func_0880A0E8(p, s->attachBone, &mat)) {
+            if (Actor_GetBoneMatrix(p, s->attachBone, &mat)) {
                 struct Sub168 *sub = s->model;
                 if (sub) {
                     struct Vec4A sc;

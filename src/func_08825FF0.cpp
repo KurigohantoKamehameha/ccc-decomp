@@ -13,8 +13,8 @@ struct Damage {
 int func_08829600(Actor *);
 int func_08827F80(Actor *);
 int func_08825CC4(unsigned char, int, int);
-void func_08826DDC(Actor *, int);
-void func_088272C4(Actor *, int);
+void Chara_AddHp(Actor *, int);
+void Chara_AddMp(Actor *, int);
 
 static inline int AtLeast(const int &amount, const int &minimum)
 {
@@ -46,8 +46,8 @@ int func_08825FF0(void *context, int power, Actor *source, Actor *target, Damage
         mp = 0;
     }
     if (drainMp) {
-        if (mp > 0) func_088272C4(target, -mp);
-    } else if (hp > 0) func_08826DDC(target, -hp);
+        if (mp > 0) Chara_AddMp(target, -mp);
+    } else if (hp > 0) Chara_AddHp(target, -hp);
     return result;
 }
 }

@@ -10,7 +10,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_08804890(s32, s32, s32);
+M2C_UNK Inventory_Add(s32, s32, s32);
 M2C_UNK Var_AddClamp(M2C_UNK, s32, M2C_UNK, M2C_UNK *);
 M2C_UNK Money_Add(s32, s32);
 s32 abs(s32);
@@ -22,7 +22,7 @@ void Shop_ApplyTransaction(void *arg0) {
     if ((M2C_FIELD(arg0, s32 *, 4) >= 0) && (M2C_FIELD(arg0, s32 *, 8) >= 0)) {
         temp_s1 = M2C_FIELD(arg0, s32 *, 0) - g_Save.money;
         Money_Add(temp_s1, g_Save.money);
-        func_08804890(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC));
+        Inventory_Add(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC));
         Var_AddClamp(0x50, abs(temp_s1), 0, &D_7FFFFFFE);
         M2C_FIELD(arg0, s32 *, 4) = -1;
         M2C_FIELD(arg0, s32 *, 8) = -1;

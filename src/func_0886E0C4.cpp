@@ -1,6 +1,6 @@
 #include "game/battle.h"
 
-extern "C" { struct BattleUnitView; struct Battle; void Flag_Split(unsigned int, int *, int *); int Chara_GetKind(Actor *); void func_0886C598(BattleUnitView *); void func_0884E00C(Battle *, int); int rand(void); void func_08843434(BattleUnitView *, int); int func_08821F2C(int); void func_08842C6C(BattleUnitView *, int, int, int, int, int); void func_08826D0C(void *, int); }
+extern "C" { struct BattleUnitView; struct Battle; void Flag_Split(unsigned int, int *, int *); int Chara_GetKind(Actor *); void func_0886C598(BattleUnitView *); void func_0884E00C(Battle *, int); int rand(void); void func_08843434(BattleUnitView *, int); int func_08821F2C(int); void func_08842C6C(BattleUnitView *, int, int, int, int, int); void Chara_SetHp(void *, int); }
 
 inline bool HasAt(EffectGroup *g, int j) { int w, k; Flag_Split(j, &w, &k); return (g->flags[w] & (1 << k)) != 0; }
 struct BattleUnitView : BattleUnit {
@@ -28,7 +28,7 @@ extern "C" bool func_0886E0C4(BattleUnitView *s, int op, int a, int slot, int b,
     case 0x7: s->Part(2, b, c); break;
     case 0x8: s->Part(3, b, c); break;
     case 0x9: { s->f17C = c; func_08843434(s, 4); int k = 0x206A000; if (func_08821F2C(s->kind) == 0x61) k = 0x206A00A; func_08842C6C(s, k, 0, -1, 1, 4); } break;
-    case 0xA: func_08826D0C(s->actor, 0); break;
+    case 0xA: Chara_SetHp(s->actor, 0); break;
     case 0xB: if (slot == 0 && HasAt(s->effects, 5)) s->Clear(0, 5); else s->Set(slot, 0, a, b, c, d); break;
     case 0xC: if (slot == 0 && HasAt(s->effects, 5)) s->Clear(0, 5); else s->Set(slot, 1, a, b, c, d); break;
     case 0xD: if (slot == 0 && HasAt(s->effects, 6)) s->Clear(0, 6); else s->Set(slot, 2, a, b, c, d); break;

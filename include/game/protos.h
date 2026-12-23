@@ -14,7 +14,7 @@ void Actor_SetRotY(void *, float);
 struct Battle *Battle_Get(void);
 void *CharaData_Find(int);
 int CharaRes_AllReady(void);
-int Chara_GetHp(void *);
+int Chara_GetMaxMp(void *);
 void Chara_GetKind(void *);
 int Chara_GetMaxHp(void *);
 void DList_Init(void *);

@@ -1,7 +1,7 @@
 #include "game/actor.h"
 
 extern Actor *func_08829A90(Actor *, void *, int, void *);
-extern int func_08805944(void);
+extern int Day_GetRound(void);
 extern void Field_PlayEncounterEffect(Actor *, Actor *);
 int func_08829CB8(Actor *s)
 {
@@ -15,7 +15,7 @@ int func_08829CB8(Actor *s)
             s->partner->targetActor = target;
         }
         duration = 30;
-        if (func_08805944() == 4)
+        if (Day_GetRound() == 4)
             duration = 90;
         s->timer = duration;
         s->targetActor = target;

@@ -5,9 +5,9 @@ struct Save { char p0[3268]; char fCC4[492]; char fEB0[1]; };
 struct E { int id, lv, who; E() {} E(int a, int b, int c) : id(a), lv(b), who(c) {} };
 struct Q { char p[8]; E e[10]; int n; unsigned char f84; };
 struct Pack { char p[136]; int f88, f8C; };
-extern "C" { extern Save g_Save; Actor *Actor_FindById(int); int func_08823EF8(int); int func_08829600(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *func_08809BA8(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void func_0881E1C0(int); void Var_Set(int, int); unsigned char func_088150AC(int); void CharaPack_ResetBySecondaryId(int);
-void func_088147E8(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
-void Actor_SetPosVec(Actor *, Vec3WA *); void Actor_SetRotationVec(Actor *, Vec3WA *); const char *Chara_GetSlot(int); void func_088217C8(const char *, int); Pack *func_088151D0(int); void func_088149F4(int); }
+extern "C" { extern Save g_Save; Actor *Actor_FindById(int); int func_08823EF8(int); int func_08829600(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *Actor_GetRotation(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void CharaData_Free(int); void Var_Set(int, int); unsigned char func_088150AC(int); void CharaPack_ResetBySecondaryId(int);
+void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
+void Actor_SetPosVec(Actor *, Vec3WA *); void Actor_SetRotationVec(Actor *, Vec3WA *); const char *Chara_GetSlot(int); void func_088217C8(const char *, int); Pack *CharaPack_FindByCharaId(int); void CharaPack_Release2ByCharaId(int); }
 extern "C" void Event_RestoreActors(Q *q)
 {
     for (int i = 0; i < q->n; i++) {
@@ -25,14 +25,14 @@ extern "C" void Event_RestoreActors(Q *q)
             int m = func_08829600(a);
             Vec3WA *p = Actor_BackupPos(a);
             if (p) pos = *p;
-            Vec3WA *r = func_08809BA8(a);
+            Vec3WA *r = Actor_GetRotation(a);
             if (r) rot = *r;
             unsigned char b = a->async;
             int x = -1;
             char *w = 0;
             Chara_ReleaseResources(a, 1);
             int h = CharaData_Find(id);
-            if (h) func_0881E1C0(h);
+            if (h) CharaData_Free(h);
             if (k == 0) { w = g_Save.fCC4; Var_Set(0x12, who); x = 0; }
             else if (k == 1) { w = g_Save.fEB0; Var_Set(0x13, who); x = 1; }
             else if (k == 2) x = 2;
@@ -42,7 +42,7 @@ extern "C" void Event_RestoreActors(Q *q)
             else if (lv >= 5) lv = 4;
             unsigned char g = func_088150AC(id);
             CharaPack_ResetBySecondaryId(id);
-            func_088147E8(f18, k, id, x, f24, n, 1, w, m, 0, who, lv, -1, 0, 0, g, 0, 0, b);
+            CharaPack_Spawn(f18, k, id, x, f24, n, 1, w, m, 0, who, lv, -1, 0, 0, g, 0, 0, b);
             a = Actor_FindById(q->e[i].id);
             if (a) {
                 a->f1BCC = s;
@@ -51,11 +51,11 @@ extern "C" void Event_RestoreActors(Q *q)
                 if (!q->f84) func_088217C8(Chara_GetSlot(q->e[i].id), 0);
             }
         } else {
-            Pack *t = func_088151D0(q->e[i].id);
+            Pack *t = CharaPack_FindByCharaId(q->e[i].id);
             if (t) {
                 t->f88 = who;
                 t->f8C = lv;
-                func_088149F4(q->e[i].id);
+                CharaPack_Release2ByCharaId(q->e[i].id);
             }
         }
         q->e[i] = E(-1, 0, -1);

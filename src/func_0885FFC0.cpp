@@ -18,7 +18,7 @@ int func_08855394(int);
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 int func_088285D0(Actor *, int, int, int);
-int BattleUnit_Hp(int);
+int BattleUnit_Mp(int);
 int func_088251EC(int, Actor *, bool);
 short SkillData_Get04(int);
 bool func_088505FC(int);
@@ -88,7 +88,7 @@ extern "C" void func_0885FFC0(S *s)
             if (id == -1)
                 continue;
             int col = (c.a << 24) | 0xF0F0F0, col2 = (c.a << 24) | 0xFFFFFF;
-            int hp = BattleUnit_Hp(0);
+            int hp = BattleUnit_Mp(0);
             int cost = func_088251EC(id, me, false);
             if (s->f804[s->f7F4] == i)
                 col = (c.a << 24) | 0x48300D;

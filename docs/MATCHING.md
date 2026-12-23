@@ -109,7 +109,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   the inner one has an `else` (or a second `return`) that can never run: SNC drops the dead arm and leaves an empty
   loop at the end of the function. A virtual `delete p` inside `if (p)` does it, and so does an inline accessor:
   `inline E *Data(S *s) { if (s->data) return s->data; return 0; }` used as `if (s->data) { delete[] Data(s); ... }`
-  (func_0880F730, func_08840294). A repeated `if (u->f14 < 2)` works too (func_08849080). Other code between the two
+  (CharaAnimPaks_Release, func_08840294). A repeated `if (u->f14 < 2)` works too (func_08849080). Other code between the two
   tests, or `? :` instead of if/else, did not give the tail in small tests.
 - %lo folded into a load (lw x, %lo(sym)(reg)) vs separate addiu depends on how the global is accessed
   (array index vs pointer); try both.
@@ -181,7 +181,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   local first (`int off = s->pc[2]; r->f = s->base + off;`).
 - Text_Parse takes 11 arguments (three on the stack); Ghidra drops arguments of short helpers often:
   check `a0..a3/t0..t3` set before each jal.
-- Function-wide `int x, y;` whose address is taken in one case (`Difficulty_GetRates(&x, &y)`) live on the
+- Function-wide `int x, y;` whose address is taken in one case (`MessageSpeed_GetRates(&x, &y)`) live on the
   stack, and every case that assigns them stores through sp (ScriptOp_Motion).
 - Two branch stores to the same field that the target keeps separate (store in the jump's delay slot, then
   the other branch stores again) are not merged when one branch writes through a different lvalue:
@@ -213,7 +213,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 
 - `p = Alloc(...); x = 0; if (p) { Ctor(p); x = p; } o->f = x;` with a game allocator other than Mem_New (e.g.
   func_088E1A24) is placement new: `inline void *operator new(unsigned, void *p) { return p; }` and
-  `x = new (func_088E1A24(400, 1)) T;` (func_0881FCBC). Game constructors written as plain C calls
+  `x = new (func_088E1A24(400, 1)) T;` (Actor_CreateLookPose). Game constructors written as plain C calls
   (List_Init, the vtable store, Layout_Init, `__vec_new(arr, n, size, ctor)`) match as C.
 
 - A big stack frame that builds a struct, copies it field by field to sp+0 and passes `sp` is a C++ struct
@@ -568,7 +568,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 ## Small functions: search loops and constant addresses
 - A search loop whose hit block sits inside the loop as the fall-through (`bne a5, a0, next; jr ra; sw ...`)
   leaves with `break` (or a result variable plus `break` when it returns a field). `return` in the same
-  place moves the hit block behind the loop (func_08815014, func_088150AC versus func_08814E10).
+  place moves the hit block behind the loop (func_08815014, func_088150AC versus CharaPack_HasCharaId).
 - The cursor form `Entry *cursor = Table + i; do { entry = cursor; ... ++i; ++cursor; } while (i < N);` gives
   `ori rX, zero, 0; addu rX, base, rX` before the loop.
 - `lui rX; addu rX, rX, idx; lw %lo(sym)(rX)` (folded low half) is an access through a constant address
@@ -584,7 +584,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   `template<class T> T Clamp(const T &v, const T &lo, const T &hi)`; the float form gives `mov.s; mtc1; c.le.s`
   (func_08856064, func_08878E78).
 - Random rolls use a small class (`Random() : state(rand()) {}`, `unsigned short Next()`); it explains the
-  extra `andi 0xFFFF` and the store of the state to the stack (func_0880B1D0, func_08825CC4).
+  extra `andi 0xFFFF` and the store of the state to the stack (Blink_ShouldRepeat, func_08825CC4).
 - Unit lookups are `Battle_UnitAt(battle->units, i)` from game/battle.h, called once per use, with the test held
   in an int (`int has = Battle_UnitAt(...) != 0;`).
 - A value reloaded after a compare (`lw; blez; lw; addiu -1`) was read through a second type (int and unsigned
@@ -592,7 +592,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Operands of commutative operations are ordered by variable name, so renaming a local can break a match.
   Verify again after every rename.
 - Objects opened and closed around early returns (the same `jal close; ori a1, zero, 2` before every exit) are
-  locals with a destructor: `Dir st; ... return &rows[i];` (func_0880F794). Write the class, not the calls.
+  locals with a destructor: `Dir st; ... return &rows[i];` (CharaAnimPaks_Find). Write the class, not the calls.
 - State machines with an extra `slti rX, state, N+1` test have an empty case for the last state
   (`case 4: break;`, func_0888D174). `bnel v0, zero` to the increment means `if (!ok) reset; else state++;`.
 - A base pointer and a field loaded from it sharing one register (`lw s0, 0x18(s0)`) is an inline member
@@ -603,7 +603,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - A constant 1 that ends up in the wrong saved register can come from an argument: `bool` in the callee's
   prototype keeps the argument apart from the `int` ones (func_08833F84).
 - Vector helpers: `addiu a1` before `addiu a0` in the call means the operand's address was taken first
-  (`const Vec *p = &a; Vec r; Vfpu_Vec3Scale(&r, p, k);`, func_0880A128).
+  (`const Vec *p = &a; Vec r; Vfpu_Vec3Scale(&r, p, k);`, Actor_MoveTo).
 - Colors read from the layout are a 4-byte class built from an int (`Color(int v)`), and packed by a member that
   ORs one channel per statement (func_08858BE4).
 - A struct with a memberwise copy constructor (`T(const T &o) { a = o.a; ... }`) copies field by field, with
@@ -624,7 +624,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   assigned afterwards (`iterator it; it = list.begin();`, func_08843F70).
 - Array helpers: `addu rX, index, base` (index first) needs the array itself in the expression, so make the
   table a template argument or index the global directly; an `int *table` parameter gives base first
-  (func_0880AFA0).
+  (Actor_SelectFace).
 - Parameters spilled to the stack (`sw a0/a1, N(sp)` after a branch, reloaded after a call, no s-registers): copy the
   parameters to locals before the test, test the local, build a two-field holder and read the values back:
   `int g = flags; Obj *q = self; if (q) { Holder h(q, g); f(h.self); q = h.self; g = h.flags; ... }`
@@ -944,14 +944,14 @@ Functions that are a few instructions off are good jobs for the permuter: see to
   - The 32 identical list clears from 0x0899EFF8 to 0x0899FEF8 are List_ClearNoFail_<address>. Their real names are probably
     those of STL list members, which carry the banned word in a template argument. They are what func_0885368C and
     func_08844FB4 needed.
-- Colour blends with an odd conversion order (func_0880E1F0, func_0882282C): the `cvt.s.w` of the unsigned channel comes before
+- Colour blends with an odd conversion order (Actor_ApplyOverlay, func_0882282C): the `cvt.s.w` of the unsigned channel comes before
   that of a difference whose `mtc1` is earlier, and the other channels' `subu/mtc1/cvt` sit before the first `bgez`. SNC hoists an
   expression out of a later block only when the same expression with the same variables occurs elsewhere in the function. Write
   the whole blend inline, with identical text in every block or case, and assign the shared variable again (`from = ...;`, `to = aw;`)
   instead of adding a second one. A block whose target code is not hoisted needs its own variable. Locals for the channel or the
   difference, and blend helpers, all give another order.
 - `far = near + 255.0f; from = c ? -1 : 0xFFFFFF;` and the same two statements the other way round differ in registers
-  (func_0880E1F0); in a branch that sets a factor and a colour, the factor comes first (func_0882282C).
+  (Actor_ApplyOverlay); in a branch that sets a factor and a colour, the factor comes first (func_0882282C).
 - A struct that is copied and then tested: a member-wise constructor or copy constructor lets SNC reuse the loaded first word
   (func_088764D0, func_088D1330), while a plain struct copy reloads it from the stack. A plain copy of four words uses only three
   temporaries and the fourth word overwrites the first, which is why only the first field is reloaded. Loads are merged only

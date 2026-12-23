@@ -7,7 +7,7 @@ struct Img { int f0, f4, f8, w, h; };
 struct Item { int a, b; char name[4]; };
 
 extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089A7898[1];
-int Mob_FindPart(void *, const char *); LayoutColor Mob_GetPartColor(void *, int); void Mob_GetPartPos(void *, int, Vec2A *); int Mob_GetPartPriority(void *, int); Img *TexBank_GetImage(int); Item *func_08804A78(int, int, int *); int DungeonMenu_IsItemBlocked(DungeonMenu *, int, int);
+int Mob_FindPart(void *, const char *); LayoutColor Mob_GetPartColor(void *, int); void Mob_GetPartPos(void *, int, Vec2A *); int Mob_GetPartPriority(void *, int); Img *TexBank_GetImage(int); Item *Item_GetOwnedInCategory(int, int, int *); int DungeonMenu_IsItemBlocked(DungeonMenu *, int, int);
 void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, int, int, float, float, const char *, int, int); void func_088942EC(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int); void func_0889CC08(void *);
 void DungeonMenu_DrawItemList(DungeonMenu *s)
@@ -35,7 +35,7 @@ void DungeonMenu_DrawItemList(DungeonMenu *s)
         if (part != -1) {
 int normal = (c.rgba[3] << 24) | 0xF0F0F0; int sel = (c.rgba[3] << 24) | 0x48300D; int dis = (c.rgba[3] << 24) | 0x808080;
             for (int i = 0; i < 6; i++) {
-                Item *e = func_08804A78(first + i, 1, &n);
+                Item *e = Item_GetOwnedInCategory(first + i, 1, &n);
                 if (e) {
                     int col = normal; float dy = (float)(21 * i);
                     if (i == s->itemCursor) col = sel;

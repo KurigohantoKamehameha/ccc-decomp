@@ -5,7 +5,7 @@ typedef int s32;
 typedef short s16;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-int func_08806764(int);
+int Level_GetNextExp(int);
 M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK *);
 extern M2C_UNK g_Save;
 extern M2C_UNK D_67410;
@@ -27,7 +27,7 @@ void Save_Reset(void)
   *((s16 *) (((s8 *) (&g_Save)) + 0x22)) = 0;
   new_var = 1;
   *((s32 *) (((s8 *) (&g_Save)) + 0xCDC)) = 0;
-  *((s32 *) (((s8 *) (&g_Save)) + 0xCE0)) = func_08806764(1);
+  *((s32 *) (((s8 *) (&g_Save)) + 0xCE0)) = Level_GetNextExp(1);
   *((s32 *) (((s8 *) (&g_Save)) + 8)) = new_var;
   *((s32 *) (((s8 *) (&g_Save)) + 0xC)) = new_var;
   *((s32 *) (((s8 *) (&g_Save)) + 0x24)) = 0x11;

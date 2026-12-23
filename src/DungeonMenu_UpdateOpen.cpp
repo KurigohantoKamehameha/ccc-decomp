@@ -5,7 +5,7 @@ extern "C" {
 struct S { char p[0x48]; Mob *mob; char q[0x68]; int fB4, fB8, fBC, fC0, fC4, fC8, fCC, fD0, fD4; char r[0x10]; int fE8, fEC, fF0, fF4; char t[8]; char f100[4]; };
 
 extern DungeonMenu *g_DungeonMenu; extern void *g_Sound;
-int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); int func_0881F790(void); int Item_CountOwnedInCategory(int);
+int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); int Player_GetSkillCount(void); int Item_CountOwnedInCategory(int);
 void func_0889CA0C(void *, int, int, float, float, float); void func_0889CDD4(void *, int); void func_0889CDDC(void *, int); void func_0889CF2C(void *); void Shop_UpdateTabAndHelpIcons(S *); void DungeonMenu_ScrollList(S *, int);
 void DungeonMenu_UpdateItemList(S *); void DungeonMenu_UpdateSkillList(S *); void DungeonMenu_Close(S *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
@@ -23,7 +23,7 @@ void DungeonMenu_UpdateOpen(S *s)
         s->fB4 = 1;
         s->fF0 = s->fC4 = 0;
         s->fF4 = 0;
-        s->fE8 = func_0881F790();
+        s->fE8 = Player_GetSkillCount();
         s->fEC = 6;
         s->fEC = Min(s->fE8, 6);
         s->fD4 = s->fD0 = 0;

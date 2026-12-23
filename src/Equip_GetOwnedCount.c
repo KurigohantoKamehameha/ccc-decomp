@@ -6,7 +6,7 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 #define true 1
 #define false 0
-int func_08804C34(int param_1,undefined4 *param_2);
+int Equip_GetOwnedAt(int param_1,undefined4 *param_2);
 
 undefined4 Equip_GetOwnedCount(int *param_1)
 
@@ -27,7 +27,7 @@ undefined4 Equip_GetOwnedCount(int *param_1)
   iVar5 = 0;
   if (iVar5 < iVar2) {
     do {
-      piVar3 = (int *)func_08804C34(iVar5,&local_20);
+      piVar3 = (int *)Equip_GetOwnedAt(iVar5,&local_20);
       if (((piVar3 != (int *)0x0) && (*piVar3 == *param_1)) && (piVar3[1] == param_1[1])) {
         bVar1 = true;
         break;

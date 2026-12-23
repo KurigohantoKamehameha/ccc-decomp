@@ -19,10 +19,10 @@ struct BattleUnitView : BattleUnit {
 
 extern "C" {
 void func_088673F8(BattleUnitView *, int, int, int); void func_088438D4(void *, int); void func_08841F10(BattleUnitView *, int, int);
-void Layout_PlayMotion(void *, int, int, int); void Actor_SetRotationVec(Actor *, V *); void func_08845964(BattleUnitView *); void func_08809A64(Actor *, float);
+void Layout_PlayMotion(void *, int, int, int); void Actor_SetRotationVec(Actor *, V *); void func_08845964(BattleUnitView *); void Actor_SetSpeed(Actor *, float);
 int func_0883FE08(int); int func_0883FE44(int); void func_0884106C(BattleUnitView *, V *); void func_08841E04(BattleUnitView *, int); void func_08843434(BattleUnitView *, int);
 void func_08842C6C(BattleUnitView *, int, int, int, int, int); int func_088445A4(BattleUnitView *, int); void func_0884151C(BattleUnitView *, int, int); int func_0884BDEC(BattleUnitView *);
-int func_08849080(BattleUnitView *, int); void func_08849554(BattleUnitView *, int, int); void func_0880B0E8(Actor *, int); void Flag_Split(int, int *, int *);
+int func_08849080(BattleUnitView *, int); void func_08849554(BattleUnitView *, int, int); void Actor_SetBlinkMode(Actor *, int); void Flag_Split(int, int *, int *);
 void List_ClearNoFail_0899EFF8(int *); void List_ClearNoFail_0899FA78(int *); void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0B8(int *); void List_ClearNoFail_0899F118(int *); void List_ClearNoFail_0899F178(int *); void List_ClearNoFail_0899F1D8(int *); void List_ClearNoFail_0899F238(int *); void List_ClearNoFail_0899F298(int *); void List_ClearNoFail_0899F2F8(int *); void List_ClearNoFail_0899F358(int *); void List_ClearNoFail_0899F3B8(int *); void List_ClearNoFail_0899F418(int *); void List_ClearNoFail_0899F478(int *); void List_ClearNoFail_0899F4D8(int *); void List_ClearNoFail_0899F538(int *); void List_ClearNoFail_0899F598(int *); void List_ClearNoFail_0899F5F8(int *); void List_ClearNoFail_0899F658(int *); void List_ClearNoFail_0899F6B8(int *); void List_ClearNoFail_0899F718(int *); void List_ClearNoFail_0899F778(int *); void List_ClearNoFail_0899F7D8(int *); void List_ClearNoFail_0899F838(int *); void List_ClearNoFail_0899F898(int *); void List_ClearNoFail_0899F8F8(int *); void List_ClearNoFail_0899F958(int *); void List_ClearNoFail_0899F9B8(int *); void List_ClearNoFail_0899FA18(int *);
 }
 
@@ -109,7 +109,7 @@ extern "C" void func_08846008(BattleUnitView *s, int st, int arg)
     List_ClearNoFail_0899F9B8(&s->textEvents);
     List_ClearNoFail_0899FA18(&s->events1244);
     s->f138 = 0;
-    func_08809A64(s->actor, 1.0f);
+    Actor_SetSpeed(s->actor, 1.0f);
     switch (st) {
     case 1: case 2:
         s->moveTime = 0; s->moveLength = s->frames; (*(V *)&s->moveStart) = (*(V *)&s->position);
@@ -128,6 +128,6 @@ extern "C" void func_08846008(BattleUnitView *s, int st, int arg)
     if (s->state == 4 && func_0884BDEC(s) && !Any((BattleUnit *)s)) func_08849080(s, 7);
     else if (s->state == 7 && func_0884BDEC(s)) func_08849554(s, 0x15, 0);
     else if (s->state == 6) func_08849554(s, 9, 0);
-    if (s->state == 4 || s->state == 5) func_0880B0E8(s->actor, 1);
-    else if (s->lastState == 4 || s->state == 5) { if (Battle_Get()) func_0880B0E8(s->actor, 2); else func_0880B0E8(s->actor, 0); }
+    if (s->state == 4 || s->state == 5) Actor_SetBlinkMode(s->actor, 1);
+    else if (s->lastState == 4 || s->state == 5) { if (Battle_Get()) Actor_SetBlinkMode(s->actor, 2); else Actor_SetBlinkMode(s->actor, 0); }
 }

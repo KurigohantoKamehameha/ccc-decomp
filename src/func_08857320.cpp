@@ -11,7 +11,7 @@ extern unsigned char D_08A286B1;
 extern void *g_Sound;
 void func_08856B94(BattleHud *, int, bool, int, int);
 void Pad_Clear(int *);
-int Chara_GetHp(int);
+int Chara_GetMaxMp(int);
 int Chara_GetMaxHp(int);
 void Sound_ReleaseSe(void *, int, int);
 void FadeRect_FadeIn(void *);
@@ -39,9 +39,9 @@ void func_08857320(BattleHud *s, Arg arg)
     Battle *b = Battle_Get();
     if (!b) {
         BattleUnit **units = b->units;
-        s->f87C = Chara_GetHp(((int)units[2]->actor));
+        s->f87C = Chara_GetMaxMp(((int)units[2]->actor));
         s->f880 = Chara_GetMaxHp(((int)units[0]->actor));
-        s->f884 = Chara_GetHp(((int)units[0]->actor));
+        s->f884 = Chara_GetMaxMp(((int)units[0]->actor));
     }
     s->f888 = g_Save.fCCC;
     int w = -1;

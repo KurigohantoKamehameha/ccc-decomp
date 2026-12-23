@@ -11,10 +11,10 @@ struct Gs { char pad0[0x4]; int f4; };
 extern "C" { extern Gs g_GameState; void func_0883CD78(int); void func_0883CDA8(int); H *func_0883CC1C(int); void func_0884AF64(H *, int, bool, bool); void *Mem_New(int); void func_08844AE8(void *, int); void func_08844FB4(BattleUnit *, int, int, int, int, int, int);
 void func_0883CC5C(int *, int); void func_0884EBA8(BattleView *); void func_0884D7F4(BattleView *, int, Vec3WA *); void func_08845964(BattleUnit *); void func_088410B0(BattleUnit *, int); void func_08841114(BattleUnit *, int); void func_08841178(BattleUnit *, int); void func_08827DC8(Actor *, int, int); int func_088283DC(Actor *, int, int);
 int SkillData_Get0E(int); int SkillData_Get12(int); int SkillData_Get10(int); void func_08865C80(BattleUnit *, int, int, int, int, int, int, int, int); void func_088352CC(BattleView *); void func_0884EBB8(BattleView *); int Flag_Get(int); void Flag_Set(int, int); int EffectSystem_Create(int, int); int func_08853F24(BattleView *);
-int Chara_GetMaxHp(Actor *); int Chara_GetHp(Actor *); void func_08826D0C(Actor *, int); void func_088271B0(Actor *, int); void func_08841760(BattleUnit *, int); void func_08840E80(BattleUnit *); }
+int Chara_GetMaxHp(Actor *); int Chara_GetMaxMp(Actor *); void Chara_SetHp(Actor *, int); void Chara_SetMp(Actor *, int); void func_08841760(BattleUnit *, int); void func_08840E80(BattleUnit *); }
 struct Un : BattleUnit { Un(int i) { func_08844AE8(this, i); } void *operator new(unsigned n) { return Mem_New(n); } };
 inline int Cl6(int v) { int r = 0; bool n = v < 0; if (!n) { r = 6; if (!(r < v)) r = v; } return r; }
-inline void Heal(Actor *a) { func_08826D0C(a, Chara_GetMaxHp(a)); func_088271B0(a, Chara_GetHp(a)); }
+inline void Heal(Actor *a) { Chara_SetHp(a, Chara_GetMaxHp(a)); Chara_SetMp(a, Chara_GetMaxMp(a)); }
 extern "C" int func_088508B8(BattleView *s)
 {
     int res = 0; g_GameState.f4 |= 0x40; bool q = s->Has(0x10), p = (s->flags & 8) != 0; func_0883CD78(0); func_0883CDA8(0); H *h = func_0883CC1C(0); if (h) func_0884AF64(h, s->fB8, q, p);

@@ -63,17 +63,17 @@ void Se_Play(int);
 void func_08879000(void);
 int func_08879088(void);
 int NpcPack_Request(int);
-int func_08817CF0(void);
-void func_08817D28(int);
+int Pak_IsIdle(void);
+void Player_LoadModel(int);
 Actor *Actor_FindById(int);
 void func_0880B60C(Actor *, int);
-int func_08813454(int, Actor *);
-int func_08813640(int, Actor *);
+int Actor_ApplyGlassColor(int, Actor *);
+int Actor_ApplyLegColor(int, Actor *);
 void Actor_SetAccessoryFlags(Actor *, int, int);
-int func_0880B5BC(Actor *);
-int func_0880B5C4(Actor *);
-void func_0880B4AC(Actor *, int, int);
-void func_0880B4F8(Actor *, int, int, int);
+int Actor_GetGlassColorId(Actor *);
+int Actor_GetLegColorId(Actor *);
+void Actor_SetCostumeTextures(Actor *, int, int);
+void Actor_SetCostumeTextures3(Actor *, int, int, int);
 }
 #define PLAY(m, r) Layout_PlayMotion(&c->a, m, 1, r)
 #define STATE(n) MyRoom_SetPhase(&c->sm, n)
@@ -89,13 +89,13 @@ void func_0880B4F8(Actor *, int, int, int);
     MyRoom_SetParam(&c->sm, &t); \
     c->f1BC = c->f1B8
 #define DRESS() \
-    func_08813454(g_Save.f1C, act); \
-    func_08813640(g_Save.f1E, act)
+    Actor_ApplyGlassColor(g_Save.f1C, act); \
+    Actor_ApplyLegColor(g_Save.f1E, act)
 #define SET2(k) \
     g_Save.f10 = k; \
     g_Save.f14 = k; \
     if (act) { \
-        func_0880B4AC(act, g_Save.f10, g_Save.f14); \
+        Actor_SetCostumeTextures(act, g_Save.f10, g_Save.f14); \
         DRESS(); \
     } \
     Se_Play(0x2EC)
@@ -104,7 +104,7 @@ void func_0880B4F8(Actor *, int, int, int);
     g_Save.f14 = k; \
     g_Save.f18 = k; \
     if (act) { \
-        func_0880B4F8(act, g_Save.f10, g_Save.f14, g_Save.f18); \
+        Actor_SetCostumeTextures3(act, g_Save.f10, g_Save.f14, g_Save.f18); \
         DRESS(); \
     } \
     Se_Play(0x2EC)
@@ -299,13 +299,13 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         break;
     }
     case 11:
-        if (func_08817CF0()) {
+        if (Pak_IsIdle()) {
             const Info &t = c->sm.m;
             switch (c->f264[t.a].cmd) {
-            case 8: func_08817D28(0); break;
-            case 9: func_08817D28(1); break;
-            case 10: func_08817D28(2); break;
-            case 11: func_08817D28(3); break;
+            case 8: Player_LoadModel(0); break;
+            case 9: Player_LoadModel(1); break;
+            case 10: Player_LoadModel(2); break;
+            case 11: Player_LoadModel(3); break;
             }
             int id = g_Save.f8;
             if (id != -1) {
@@ -434,7 +434,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             int no = t.c * 6 + t.d + 1;
             int ok = 0;
             Actor *act = Actor_FindById(g_Save.f8);
-            if (act && no != func_0880B5BC(act) && func_08813454(no, act)) {
+            if (act && no != Actor_GetGlassColorId(act) && Actor_ApplyGlassColor(no, act)) {
                 g_Save.f1C = no;
                 ok = 1;
             }
@@ -527,7 +527,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             int no = t.e * 6 + t.f + 1;
             int ok = 0;
             Actor *act = Actor_FindById(g_Save.f8);
-            if (act && no != func_0880B5C4(act) && func_08813640(no, act)) {
+            if (act && no != Actor_GetLegColorId(act) && Actor_ApplyLegColor(no, act)) {
                 g_Save.f1E = no;
                 ok = 1;
             }

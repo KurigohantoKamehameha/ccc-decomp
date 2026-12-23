@@ -18,11 +18,11 @@ int SeVoice_IsPlaying(int);
 void Sound_SilenceStreams(Snd *);
 int Sound_ReleaseAllBanks(Snd *);
 void Sound_SetStreamVolume(Snd *, int, int, int);
-int func_088160E0(int);
+int Sound_GetAt3State(int);
 void Sound_StopStream(Snd *);
 void Sound_QueueSe(Snd *, int, int, unsigned char, int, int, int);
 void Sound_FadeSeVolume(Snd *, int, int, int);
-int func_08806AF4(int);
+int Save_SelectByPlayer(int);
 int Pak_PendingCount(void);
 inline void PlayVoice(Snd *g, int id, int ch, unsigned char z, int x, int y) { Sound_PlayVoice(g, id, ch, z, x, y); }
 int *ScriptOp_Sound(Script *s)
@@ -201,7 +201,7 @@ int *ScriptOp_Sound(Script *s)
             if (v != -1) {
                 int id;
                 if (Pak_PendingCount()) return 0;
-                id = func_08806AF4(v);
+                id = Save_SelectByPlayer(v);
                 { unsigned char q = 0; Sound_PlayVoice(g_Sound, id, 1, q, 0, 0x7F); }
             }
         }
@@ -209,7 +209,7 @@ int *ScriptOp_Sound(Script *s)
         break;
     case 36: {
         int one = 1;
-        if (func_088160E0(one) == 1) return 0;
+        if (Sound_GetAt3State(one) == 1) return 0;
         s->pc += 1;
         break;
     }

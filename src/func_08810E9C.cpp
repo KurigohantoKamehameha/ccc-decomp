@@ -1,6 +1,0 @@
-struct S1;
-struct S1 { char pad0[0x4]; int f4; };
-extern "C" int func_08810F3C(S1*, int);
-extern "C" int func_08811498(S1*);
-extern "C" int func_088114E8(S1*);
-extern "C" int func_08810E9C(S1* p0){ func_08810F3C(p0, p0->f4); func_08811498(p0); int r2 = func_088114E8(p0); return r2; }

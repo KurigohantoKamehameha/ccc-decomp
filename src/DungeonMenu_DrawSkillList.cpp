@@ -16,7 +16,7 @@ void *Actor_FindByKind(int);
 int func_088286D4(void *, int, int);
 int func_088251EC(int, void *, int);
 int DungeonMenu_CanUseSkill(DungeonMenu *, int);
-int func_088270A0(void *);
+int Chara_GetMp(void *);
 const char *ChaData_Text0(int);
 int func_08825BF4(int);
 void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, float, float, int, int, const char *, int, int);
@@ -58,7 +58,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
             if (!DungeonMenu_CanUseSkill(s, idx)) {
                 col = (c.rgba[3] << 24) | 0x808080;
                 col2 = col;
-            } else if (func_088270A0(act) < cost) {
+            } else if (Chara_GetMp(act) < cost) {
                 col = (c.rgba[3] << 24) | 0x808080;
                 col2 = col;
             } else {

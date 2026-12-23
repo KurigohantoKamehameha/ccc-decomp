@@ -1,4 +1,0 @@
-#include "game/actor.h"
-
-void *memcpy(void *, const void *, unsigned int); void Vfpu_Mat4Identity(struct Mat4 *); void Vfpu_Mat4Mul(struct Mat4 *, struct Mat4 *, struct Mat4 *);
-void func_08809900(struct Mat4 *out, Actor *o){ struct Mat4 m; struct Vec4 s; struct Mat4 r; float k; memcpy(&m, &o->right, 0x40); k = o->settings->f8 * o->scale.x; s.w = 1.0f; s.x = k; s.y = k; s.z = k; Vfpu_Mat4Identity(&r); r.m[0] = s.x; r.m[5] = s.y; r.m[10] = s.z; Vfpu_Mat4Mul(&m, &m, &r); *out = m; }

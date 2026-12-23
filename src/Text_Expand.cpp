@@ -15,7 +15,7 @@ int sprintf(char *, const char *, ...);
 char *func_0882472C(int);
 char *ChaData_Text0(int);
 char *ItemParam_FindData(int, int);
-int func_08806B38(int);
+int Item_HasRoundItem(int);
 int Flag_Get(int);
 #define VARS ((int *)0x08B2924C)
 #define SJIS(c) (((unsigned char)(c) >= 0x81 && (unsigned char)(c) < 0xA0) || ((unsigned char)(c) >= 0xE0 && (unsigned char)(c) < 0xFD))
@@ -119,7 +119,7 @@ char *Text_Expand(const char *src, char *out, int size) {
                 *dst = 'S'; dst++;
                 *dst = 'P'; dst++;
                 *dst = '2'; p += 5; dst++;
-                if (func_08806B38(atoi(num))) { *dst = '3'; dst++; }
+                if (Item_HasRoundItem(atoi(num))) { *dst = '3'; dst++; }
                 else { *dst = '4'; dst++; }
                 continue;
             } else if (p[1] == 'T') {

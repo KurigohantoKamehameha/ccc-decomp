@@ -13,7 +13,7 @@ int Chara_GetKind(int);
 int func_0884BDB4(void);
 float func_08826FE4(int);
 int func_08821E40(int);
-void func_08815FFC(int, int, void *, int);
+void CharaSound_PlayVoice(int, int, void *, int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline bool Has(BattleUnit **u, int i) { bool r = At(u, i) != 0; return r; }
 inline int Pick(Rng &r, const int *t, int k) { int n = k; return t[r.next() % n]; }
@@ -85,7 +85,7 @@ void func_08852F14(Battle *b, int who)
             }
             if (tgt && line != -1) {
                 b->f404 = 5;
-                func_08815FFC(tgt->kind, line, 0, 0x7F);
+                CharaSound_PlayVoice(tgt->kind, line, 0, 0x7F);
             }
         }
     }

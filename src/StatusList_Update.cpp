@@ -4,28 +4,28 @@ struct Actor { char p[0x40]; int f40, f44; char q[0x9C]; int fE4; char r[0x938];
 struct Task { int kind; int f4; int count; int fC; int timer; };
 struct Node { Task *data; Node *next; };
 extern "C" { extern int g_StatusPool; extern Node g_StatusList; extern void *g_Sound; extern double D_08A202F8;
-Actor *Actor_FindByKind(int); float *func_08961C5C(void); int Chara_GetHp(Actor *); void func_088272C4(Actor *, int); void DungeonDamage_Show(Vec3WA *, int, int, int, int);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int); void func_0880BAA8(Actor *, int, int, int, int); void func_08826DDC(Actor *, int); int func_08826B4C(Actor *); void func_08826D0C(Actor *, int);
+Actor *Actor_FindByKind(int); float *func_08961C5C(void); int Chara_GetMaxMp(Actor *); void Chara_AddMp(Actor *, int); void DungeonDamage_Show(Vec3WA *, int, int, int, int);
+void Sound_PlaySeIndex(void *, int, bool, int, int, int); void Actor_StartTint(Actor *, int, int, int, int); void Chara_AddHp(Actor *, int); int Chara_GetHp(Actor *); void Chara_SetHp(Actor *, int);
 void FieldTrap_ClearPoisonOn(void); void FieldTrap_ClearStanOn(void); void StatusList_Remove(Task *); void FieldEffect_SpawnAt(int, Vec3WA *); void DungeonHud_PushCharaMsg(int); }
 inline void Se(int id, bool f = false) { Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40); }
 inline void HitB(int dmg, int col)
 {
     Actor *b = Actor_FindByKind(1);
     if (b) {
-        func_08826DDC(b, -dmg);
-        if (func_08826B4C(b) <= 0) func_08826D0C(b, 1);
-        func_088272C4(b, -dmg);
-        func_0880BAA8(b, 2, col, 0xFF969696, 0x18);
+        Chara_AddHp(b, -dmg);
+        if (Chara_GetHp(b) <= 0) Chara_SetHp(b, 1);
+        Chara_AddMp(b, -dmg);
+        Actor_StartTint(b, 2, col, 0xFF969696, 0x18);
     }
 }
 inline void HitA(Actor *a, int dmg, int col)
 {
-    func_088272C4(a, -dmg);
+    Chara_AddMp(a, -dmg);
     Vec3WA p = a->pos;
     p.y += 0.35;
     DungeonDamage_Show(&a->pos, -dmg, -1, 0, 0);
     Se(0x50);
-    func_0880BAA8(a, 2, col, 0xFF969696, 0x18);
+    Actor_StartTint(a, 2, col, 0xFF969696, 0x18);
 }
 extern "C" void StatusList_Update(void)
 {
@@ -47,7 +47,7 @@ extern "C" void StatusList_Update(void)
                     float *x = func_08961C5C();
                     if (x) {
                         if (a) {
-                            dmg = (int)((float)Chara_GetHp(a) * (*x / 100.0f));
+                            dmg = (int)((float)Chara_GetMaxMp(a) * (*x / 100.0f));
                             col = 0xFF2020FF;
                             HitA(a, dmg, col);
                         }

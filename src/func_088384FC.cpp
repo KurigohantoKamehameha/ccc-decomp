@@ -6,7 +6,7 @@ struct Hud;
 
 int Chara_GetMaxHp(int);
 void func_08857678(Hud *, int, int, int, int, int, int, int);
-void func_08826D0C(int, int);
+void Chara_SetHp(int, int);
 void func_08849554(BattleUnit *, int, int);
 void func_08841760(BattleUnit *, int);
 }
@@ -22,7 +22,7 @@ extern "C" void func_088384FC(Battle *b)
             BattleUnit *u = At(units, i);
             int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * b->f3D8[i]) / 100.0f);
             func_08857678(((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
-            func_08826D0C(((int)u->actor), dmg);
+            Chara_SetHp(((int)u->actor), dmg);
             Hit hit;
             func_08842A90(u, hit);
             if (i == 0)

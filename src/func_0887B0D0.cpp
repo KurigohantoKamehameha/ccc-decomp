@@ -24,7 +24,7 @@ extern "C" SaveMenu *g_SystemDialog;
 extern "C" void SaveDialogTask_Request(SaveSlot *, int);
 extern "C" int SystemDialog_IsBusy(SaveMenu *);
 extern "C" int SaveDialog_GetMode(void *, int);
-extern "C" void func_0880731C(void);
+extern "C" void Save_LoadFromDialog(void);
 
 extern "C" void func_0887B0D0(SaveScreen *screen)
 {
@@ -55,7 +55,7 @@ extern "C" void func_0887B0D0(SaveScreen *screen)
         screen->right->flags |= 1;
         Mob_Play((int)(screen->right), -1, 3, 0);
         if (!SaveDialog_GetMode(g_SystemDialog->slot->data, 0)) {
-            func_0880731C();
+            Save_LoadFromDialog();
             screen->state = 20;
         }
         screen->active = 0;

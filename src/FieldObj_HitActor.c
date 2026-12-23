@@ -3,13 +3,13 @@
 typedef struct A A;
 struct A { char p0[0xC]; int fC, f10, f14, f18, f1C; char p20[0x20]; int f40, f44; char p48[4]; int f4C; char p50[0x84]; int fD4; char pD8[0xC]; int fE4; char pE8[0x3CC - 0xE8]; int f3CC; char p3D0[0x930 - 0x3D0]; A *f930, *f934; char p938[0x10]; int *f948; char p94C[0x44]; char name[0x90]; char dmg[0x10]; };
 extern const char D_089BDBCC[1]; extern int g_Camera;
-int func_0880B988(A *, int); void func_0880B9B4(A *, int); int func_08821E64(int); char *strstr(const char *, const char *); int func_0882171C(A *, int); int func_0880AB64(A *, int, int, int); void DungeonDamage_Show(void *, int, int, int, int); int func_0882AD94(A *); void func_088273F0(A *, float); void func_08826EBC(A *, float); int Chara_GetHp(A *); int Chara_GetMaxHp(A *); void FieldTrap_ShowBlast(A *); void Actor_SwapWithPartner(void *, void *, A *); void FieldTrap_ShowHit(A *); void func_08817E04(int, int, int); void func_0882DED4(int, float, int, int, float, float, float, float, float); A *Actor_FindByKind(int); int func_08829600(A *); void func_088178F0(A *, int, int); int FieldStatus_GetFlags(void); void FieldTrap_SpawnStan(A *); int func_08826B4C(A *); void func_08826D0C(A *, int);
+int Actor_HasHitId(A *, int); void Actor_AddHitId(A *, int); int func_08821E64(int); char *strstr(const char *, const char *); int func_0882171C(A *, int); int Actor_ApplyHpMpEffect(A *, int, int, int); void DungeonDamage_Show(void *, int, int, int, int); int func_0882AD94(A *); void func_088273F0(A *, float); void func_08826EBC(A *, float); int Chara_GetMaxMp(A *); int Chara_GetMaxHp(A *); void FieldTrap_ShowBlast(A *); void Actor_SwapWithPartner(void *, void *, A *); void FieldTrap_ShowHit(A *); void ActorMgr_RequestHidden(int, int, int); void func_0882DED4(int, float, int, int, float, float, float, float, float); A *Actor_FindByKind(int); int func_08829600(A *); void Actor_SetAction(A *, int, int); int FieldStatus_GetFlags(void); void FieldTrap_SpawnStan(A *); int Chara_GetHp(A *); void Chara_SetHp(A *, int);
 void FieldObj_HitActor(FieldObj *b, A *a);
 void FieldObj_HitActor(FieldObj *b, A *a)
 {
     int st = 0, fl = 0;
     if (a->f1C & 0x10000) return;
-    if (func_0880B988(a, b->fF8)) return;
+    if (Actor_HasHitId(a, b->fF8)) return;
     if (a->fC && !func_08821E64(a->f14)) return;
     if (strstr(a->name, D_089BDBCC)) return;
     if ((b->flags & 0x400000) && a->f18) return;
@@ -18,9 +18,9 @@ void FieldObj_HitActor(FieldObj *b, A *a)
         if (a->f14 == 0x72) return;
     }
     if (b->f10C != -1) {
-        int d = func_0880AB64(a, b->f10C, b->f110, b->f11C);
+        int d = Actor_ApplyHpMpEffect(a, b->f10C, b->f110, b->f11C);
         DungeonDamage_Show(a->dmg, d, -1, 0, 0);
-        if ((a->f1C & 0x4000) && a->f934) { d = func_0880AB64(a->f934, b->f10C, b->f110, b->f11C); DungeonDamage_Show(a->f934->dmg, d, -1, 0, 0); }
+        if ((a->f1C & 0x4000) && a->f934) { d = Actor_ApplyHpMpEffect(a->f934, b->f10C, b->f110, b->f11C); DungeonDamage_Show(a->f934->dmg, d, -1, 0, 0); }
     }
     switch (b->f10C) {
         case -1:
@@ -28,7 +28,7 @@ void FieldObj_HitActor(FieldObj *b, A *a)
             if (!func_0882AD94(a)) {
                 if (!a->fC) {
                     func_088273F0(a, -0.13f);
-                    DungeonDamage_Show(a->dmg, (int)(Chara_GetHp(a) * -0.13f), -1, 0, 0);
+                    DungeonDamage_Show(a->dmg, (int)(Chara_GetMaxMp(a) * -0.13f), -1, 0, 0);
                     if (a->f934) {
                         func_08826EBC(a->f934, -0.13f);
                         DungeonDamage_Show(a->f934->dmg, (int)(Chara_GetMaxHp(a->f934) * -0.13f), -1, 0, 0);
@@ -43,7 +43,7 @@ void FieldObj_HitActor(FieldObj *b, A *a)
                 FieldTrap_ShowHit(a);
                 fl = 0x8000;
             }
-            func_08817E04(0, 0xF, 0);
+            ActorMgr_RequestHidden(0, 0xF, 0);
         }
         break;
         case 0x1D:
@@ -78,7 +78,7 @@ void FieldObj_HitActor(FieldObj *b, A *a)
                 if (func_08829600(p) - func_08829600(a) >= 5) {
                     if (!(*a->f948 & 0x8000)) {
                         a->f1C |= 0x80;
-                        func_088178F0(a, 0x11, 0);
+                        Actor_SetAction(a, 0x11, 0);
                     }
                     goto end;
                 } else if (((A *)b->f1B8) && !((A *)b->f1B8)->f18 && (FieldStatus_GetFlags() & 0x80)) {
@@ -99,10 +99,10 @@ void FieldObj_HitActor(FieldObj *b, A *a)
             a->f934->f40 |= fl;
             a->f934->f44 = st;
         }
-        if ((a->f1C & 0x4000) && a->f934 && func_08826B4C(a->f934) <= 0) func_08826D0C(a->f934, 1);
+        if ((a->f1C & 0x4000) && a->f934 && Chara_GetHp(a->f934) <= 0) Chara_SetHp(a->f934, 1);
     }
     if (b->flags & 0x4000000) a->f4C |= 0x80;
     else if (b->flags & 0x400000) a->f4C |= 0x40;
     b->flags |= 0x200;
-    func_0880B9B4(a, b->fF8);
+    Actor_AddHitId(a, b->fF8);
 }

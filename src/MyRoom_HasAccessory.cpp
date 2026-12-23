@@ -1,4 +1,4 @@
 #include "game/save.h"
 extern "C" int Actor_FindById(int);
-extern "C" int func_08813510(int);
-extern "C" int MyRoom_HasAccessory(void){ int r0 = Actor_FindById(g_Save.f8); if (r0 == 0) { return 0; } int r1 = func_08813510(r0); return r1; }
+extern "C" int Actor_HasAccessory(int);
+extern "C" int MyRoom_HasAccessory(void){ int r0 = Actor_FindById(g_Save.f8); if (r0 == 0) { return 0; } int r1 = Actor_HasAccessory(r0); return r1; }

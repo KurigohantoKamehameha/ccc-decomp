@@ -76,7 +76,7 @@ extern void RenderTask_Clear(RenderTask *);
 extern void BgField_Open(int);
 extern void Field_LoadMapTextures(int);
 extern int Area_GetStartFloor(int);
-extern void func_08806A20(void);
+extern void Field_ResetSceneFlags(void);
 extern void FieldStatus_Init(void);
 extern void Hunting_LoadAssets(void);
 extern void DungeonMenu_Open(void);
@@ -136,7 +136,7 @@ void FieldScene_Load(Scene *s, int id) {
         if (!Area_GetStartFloor(g_GameState.f1C)) {
             s->f48 |= 0x100;
         }
-        func_08806A20();
+        Field_ResetSceneFlags();
         FieldStatus_Init();
     }
     if (g_GameState.f04 & 0x40) {

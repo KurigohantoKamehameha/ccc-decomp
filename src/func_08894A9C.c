@@ -4,36 +4,36 @@
 typedef struct {
     int first;
     int second;
-} DifficultyRates;
+} MessageSpeedRates;
 
 typedef struct {
     char pad00[0x874];
     char controls[0x24];
-    DifficultyRates rates[4];
+    MessageSpeedRates rates[4];
     char pad8B8[4];
     SaveConfig defaults;
     SaveConfig current;
 } ConfigScreen;
 
 extern void *memset(void *, int, unsigned int);
-extern void func_08806F90(SaveConfig *);
+extern void SaveConfig_SetDefaults(SaveConfig *);
 extern void func_08895118(void *, int, int, int, int, int, int, int);
 
 void func_08894A9C(ConfigScreen *screen)
 {
-    int saved = g_Save.config.difficulty;
+    int saved = g_Save.config.messageSpeed;
     memset(screen->rates, 0, sizeof(screen->rates));
     int i;
     for (i = 0; i < 4; ++i) {
-        g_Save.config.difficulty = i;
-        Difficulty_GetRates(&screen->rates[i].first, &screen->rates[i].second);
+        g_Save.config.messageSpeed = i;
+        MessageSpeed_GetRates(&screen->rates[i].first, &screen->rates[i].second);
     }
-    g_Save.config.difficulty = saved;
+    g_Save.config.messageSpeed = saved;
     screen->current = g_Save.config;
     SaveConfig defaults;
-    func_08806F90(&defaults);
+    SaveConfig_SetDefaults(&defaults);
     screen->defaults = defaults;
-    func_08895118(screen->controls, screen->current.difficulty, screen->current.f44,
+    func_08895118(screen->controls, screen->current.messageSpeed, screen->current.f44,
                   screen->current.f48, screen->current.f4C, screen->current.f50,
-                  screen->current.f54, screen->current.f58);
+                  screen->current.difficulty, screen->current.f58);
 }

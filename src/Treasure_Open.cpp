@@ -44,11 +44,11 @@ extern TreasureEntry *g_TreasureTable;
 extern void *g_Sound;
 Obj *AreaShape_FindById(int);
 void Money_Add(int);
-int func_08804890(int, int, int);
+int Inventory_Add(int, int, int);
 int Treasure_GetMessageKind(int, int, int);
 int FieldObj_IsRareTreasure(FieldObj *);
-void func_08805CC0(int);
-void func_08805D0C(int);
+void Flag_SetRareTreasure(int);
+void Flag_SetTreasure(int);
 void Var_AddClamp(int, int, int, int);
 void Treasure_SetTextVars(int, int, int);
 void AreaShape_Delete(Obj *);
@@ -76,16 +76,16 @@ extern "C" int Treasure_Open(int unused, int a1) {
         Money_Add(e->f10);
         res = 2;
     } else {
-        int r = func_08804890(e->f08, e->f0C, e->f10);
+        int r = Inventory_Add(e->f08, e->f0C, e->f10);
         if (r == 2) res = Treasure_GetMessageKind(e->f08, e->f0C, 1);
         else res = Treasure_GetMessageKind(e->f08, e->f0C, 0);
     }
     FieldObj *fo = obj->f08;
     if (FieldObj_IsRareTreasure(fo)) {
-        func_08805CC0(e->f02);
+        Flag_SetRareTreasure(e->f02);
         Var_AddClamp(0x4F, 1, 0, 9999999);
     } else {
-        func_08805D0C(e->f02);
+        Flag_SetTreasure(e->f02);
     }
     Treasure_SetTextVars(e->f08, e->f0C, e->f10);
     obj->f08->flags |= 0x40020;

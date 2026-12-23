@@ -21,7 +21,7 @@ float func_08863A34(BattleUnitView *, int);
 float func_08863E00(BattleUnitView *);
 int func_088644DC(BattleUnitView *);
 int Chara_GetMaxHp(void *);
-int func_08826B4C(void *);
+int Chara_GetHp(void *);
 void func_08828F88(void *, void *, Info *);
 int func_0882678C(int, int, int, bool);
 }
@@ -54,7 +54,7 @@ extern "C" void func_08864F68(BattleUnitView *s, int unused, unsigned char flag,
     info.f2C = func_088644DC(foe);
     if (s->F18() == 0x6F) {
         int m = Chara_GetMaxHp(s->actor);
-        int lost = m - func_08826B4C(s->actor);
+        int lost = m - Chara_GetHp(s->actor);
         info.f28 = ((float)info.f4 + (float)(info.f4 * lost) / (float)m) / 100.0f;
     }
     func_08828F88(s->actor, foe->actor, &info);

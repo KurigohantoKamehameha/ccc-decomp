@@ -4,7 +4,7 @@
 typedef struct Battle { char p0[0xE8]; int fE8; char pEC[0xF4 - 0xEC]; void *fF4[4]; char p104[0x348 - 0x104]; unsigned int f348; int f34C; char p350[0x3E0 - 0x350]; void *f3E0; char p3E4[0x400 - 0x3E4]; int f400; } Battle;
 extern void *g_Camera;
 unsigned int strlen(const char *s);
-int func_088160E0();
+int Sound_GetAt3State();
 int func_0882D470();
 int func_0882FBE0();
 int func_088340F8();
@@ -224,12 +224,12 @@ int *ScriptOp_Battle(Script *s)
     case 35:
         {
             int one = 1;
-            if (func_088160E0(one) == 1) return 0;
+            if (Sound_GetAt3State(one) == 1) return 0;
         }
         s->pc += 1;
         break;
     case 36:
-        if (func_088160E0(1) != 0) return 0;
+        if (Sound_GetAt3State(1) != 0) return 0;
         s->pc += 1;
         break;
     case 37:

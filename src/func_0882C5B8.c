@@ -12,13 +12,13 @@ typedef struct {
     int frame;
 } Motion;
 
-extern unsigned char func_08805724(void);
+extern unsigned char Event_IsActive(void);
 extern float Camera_GetYaw(void *);
 extern float Angle_AbsDiffRad(float, float);
 
 void func_0882C5B8(Motion *motion)
 {
-    if (func_08805724() || !(g_GameState.flags & 0x10)) return;
+    if (Event_IsActive() || !(g_GameState.flags & 0x10)) return;
     switch (motion->mode) {
     case 3:
     case 5:

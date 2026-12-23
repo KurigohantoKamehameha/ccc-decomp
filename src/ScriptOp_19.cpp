@@ -85,11 +85,11 @@ extern "C" float func_08988E4C(float);
 extern "C" void func_0882A628(Act *, int *);
 extern "C" void func_0882A670(Act *);
 extern "C" Act *Actor_FindByName(int *);
-extern "C" void func_0880BAA8(Act *, int, int, int, int);
+extern "C" void Actor_StartTint(Act *, int, int, int, int);
 extern "C" void func_0882A4A4(Act *);
 extern "C" void Actor_TurnTowardPosition(Act *, Vec3WA *, float);
-extern "C" void func_0880A710(Act *);
-extern "C" int func_0880A730(Act *);
+extern "C" void Actor_HaltMove(Act *);
+extern "C" int Actor_IsMoveDone(Act *);
 extern "C" int func_0882A994(Act *);
 extern "C" int func_0882171C(void *, int);
 inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -763,12 +763,12 @@ extern "C" int *ScriptOp_19(Script *s)
             }
             s->timer = 0;
             s->wait = 0;
-            func_0880BAA8(A, 2, -0xDFDF01, -0x69696A, 0x3C);
+            Actor_StartTint(A, 2, -0xDFDF01, -0x69696A, 0x3C);
             s->pc += 1;
         } else {
             s->timer = 0;
             s->wait = A->ai->f14 << 8;
-            func_0880BAA8(A, 2, -0x69696A, -0xDFDF01, A->ai->f14 + 1);
+            Actor_StartTint(A, 2, -0x69696A, -0xDFDF01, A->ai->f14 + 1);
             if (s->wait) {
                 return 0;
             }
@@ -830,11 +830,11 @@ extern "C" int *ScriptOp_19(Script *s)
         break;
     }
     case 34:
-        func_0880A710(A);
+        Actor_HaltMove(A);
         s->pc += 1;
         break;
     case 35: {
-        int zr = func_0880A730(A);
+        int zr = Actor_IsMoveDone(A);
         s->res2 = s->res = zr;
         s->pc += 1;
         break;

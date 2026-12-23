@@ -13,7 +13,7 @@ void DungeonHud_DrawCounters(DungeonHud *);
 void func_088A3D44(AssetSelection *, int);
 void DungeonLog_Draw(DungeonHud *);
 void DungeonHud_DrawMessage(DungeonHud *);
-bool func_08805724();
+bool Event_IsActive();
 void DungeonHud_DrawOverlay(DungeonHud *);
 void DungeonHud_DrawMinimap(DungeonHud *);
 void DungeonHud_DrawFloorNumber(DungeonHud *);
@@ -43,7 +43,7 @@ void DungeonHud_Draw(DungeonHud *m)
     if (m->flags & 4)
         return;
     if (m->flags & 8) {
-        if (!func_08805724() && !(m->flags & 2))
+        if (!Event_IsActive() && !(m->flags & 2))
             DungeonHud_DrawOverlay(m);
     } else if (!(m->flags & 2)) {
         DungeonHud_DrawMinimap(m);

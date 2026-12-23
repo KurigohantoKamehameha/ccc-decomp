@@ -1,11 +1,11 @@
 extern "C" {
 #include "game/save.h"
-extern void func_08806F90(SaveConfig *);
+extern void SaveConfig_SetDefaults(SaveConfig *);
 
 void Config_SetDefaults(void)
 {
     SaveConfig c;
-    func_08806F90(&c);
+    SaveConfig_SetDefaults(&c);
     g_Save.config = c;
 }
 

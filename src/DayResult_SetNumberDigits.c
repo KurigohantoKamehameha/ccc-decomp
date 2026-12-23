@@ -4,7 +4,7 @@ typedef struct E { int a; int b; } E;
 typedef struct T { char p[0x2C]; E e[8]; } T;
 extern T *D_08B64370;
 extern char D_089BC5BC[], D_089BC5C4[], D_089BC5D4[];
-int func_08805944(void);
+int Day_GetRound(void);
 int sprintf(char *, const char *, ...);
 int Mob_FindPart(void *, const char *);
 void Mob_SetPartFrame(void *, int, int);
@@ -12,7 +12,7 @@ void Mob_SetPartImage(void *, int, int, int);
 void DayResult_SetNumberDigits(DayResult *o)
 {
     char buf[16];
-    int n = func_08805944();
+    int n = Day_GetRound();
     int i;
     i = 0;
     if (n >= i) {

@@ -1,9 +1,9 @@
 #include "game/recovery.h"
 
 extern int Chara_GetMaxHp(Actor *);
-extern int Chara_GetHp(Actor *);
-extern void func_08826DDC(Actor *, int);
-extern void func_088272C4(Actor *, int);
+extern int Chara_GetMaxMp(Actor *);
+extern void Chara_AddHp(Actor *, int);
+extern void Chara_AddMp(Actor *, int);
 
 static inline int Percentage(int maximum, int percent)
 {
@@ -22,11 +22,11 @@ void func_08826544(Actor *actor, Recovery *amount, int mode, int value)
         if (mode == 1 || mode == 5 || mode == 7 || mode == 8)
             amount->first = Percentage(Chara_GetMaxHp(actor), value);
         if (mode == 3 || mode == 5 || mode == 8)
-            amount->second = Percentage(Chara_GetHp(actor), value);
+            amount->second = Percentage(Chara_GetMaxMp(actor), value);
         break;
     }
     int first = amount->first;
-    if (first > 0) func_08826DDC(actor, first);
+    if (first > 0) Chara_AddHp(actor, first);
     int second = amount->second;
-    if (second > 0) func_088272C4(actor, second);
+    if (second > 0) Chara_AddMp(actor, second);
 }

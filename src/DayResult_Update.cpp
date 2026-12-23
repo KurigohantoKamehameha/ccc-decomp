@@ -2,7 +2,7 @@
 #include "game/day_result.h"
 union Color { int v; unsigned char b[4]; };
 
-extern "C" { extern const char *D_08A294B4[2]; extern const char *D_08A294BC; extern const char D_089BC64C[], D_089BC65C[], D_089BC66C[], D_089BC67C[]; void DayResult_UpdateAnimation(DayResult *); void DayResult_UpdateClose(DayResult *); void Mob_Update(Mob *); void Mob_UpdateParts(void *, int, int, int); int Mob_FindPart(void *, const char *); Color Mob_GetPartColor(void *, int); void Mob_SetPartColor(void *, int, int); int func_08806B38(int); int DayResult_GetStatColor(DayResult *, int); int DayResult_GetCharaFaces(DayResult *, int, int); }
+extern "C" { extern const char *D_08A294B4[2]; extern const char *D_08A294BC; extern const char D_089BC64C[], D_089BC65C[], D_089BC66C[], D_089BC67C[]; void DayResult_UpdateAnimation(DayResult *); void DayResult_UpdateClose(DayResult *); void Mob_Update(Mob *); void Mob_UpdateParts(void *, int, int, int); int Mob_FindPart(void *, const char *); Color Mob_GetPartColor(void *, int); void Mob_SetPartColor(void *, int, int); int Item_HasRoundItem(int); int DayResult_GetStatColor(DayResult *, int); int DayResult_GetCharaFaces(DayResult *, int, int); }
 extern "C" void DayResult_Update(DayResult *s)
 {
     if (s->step) { s->step--; return; }
@@ -17,7 +17,7 @@ extern "C" void DayResult_Update(DayResult *s)
         int p = Mob_FindPart(((Mob *)s->mob)->layout, D_08A294B4[i]);
         if (p != -1) {
             Color c; c = Mob_GetPartColor(((Mob *)s->mob)->layout, p);
-            if (func_08806B38(i)) { c.b[0] = 0xFF; c.b[1] = 0xFF; c.b[2] = 0x8C; }
+            if (Item_HasRoundItem(i)) { c.b[0] = 0xFF; c.b[1] = 0xFF; c.b[2] = 0x8C; }
             else { c.b[0] = 0x96; c.b[1] = 0x96; c.b[2] = 0x96; }
             Mob_SetPartColor(((Mob *)s->mob)->layout, p, c.v);
         }

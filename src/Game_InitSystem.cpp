@@ -20,7 +20,7 @@ void SystemDialog_Ctor(void *);
 void InstallNotice_Create(void);
 void func_0882BE18(void *);
 void AreaShape_InitList(void);
-void func_08816C6C(void);
+void Chara_InitDataList(void);
 void CharaPack_CreateEntries(void);
 void FieldObj_InitLists(void);
 void PrimTask_Create(void);
@@ -66,7 +66,7 @@ extern "C" void Game_InitSystem(void) {
     InstallNotice_Create();
     g_Camera = new S4;
     AreaShape_InitList();
-    func_08816C6C();
+    Chara_InitDataList();
     CharaPack_CreateEntries();
     FieldObj_InitLists();
     PrimTask_Create();

@@ -7,7 +7,7 @@ code is on each side. "Unnamed fields" counts names such as `f1C`, once per file
 
 | Packet | Range (end not included) | Contents | Unnamed functions | Files with their own structs | Unnamed fields | Status |
 |---|---|---|---|---|---|---|
-| A1 | 08804000-08820C00 | Characters and models | 421 | 268 | 759 | in progress |
+| A1 | 08804000-08820C00 | Characters and models | 421 | 268 | 759 | in progress: functions named (74 left), structs and fields next |
 | A2 | 08820C00-08838D00 | Character and parameter tables, battle rules | 301 | 160 | 558 | |
 | A3 | 08838D00-08858000 | Battle | 380 | 204 | 1075 | |
 | A4 | 08858000-08871600 | Battle HUD and battle units | 176 | 132 | 380 | |

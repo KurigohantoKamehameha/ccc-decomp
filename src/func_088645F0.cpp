@@ -24,8 +24,8 @@ void Flag_Split(unsigned, int *, int *);
 int func_08827F0C(void *);
 void func_0886300C(Args *);
 int func_08865C80(Unit *, int, int, int, int, int, int, int, bool);
-void func_08826DDC(void *, int);
-void func_088272C4(void *, int);
+void Chara_AddHp(void *, int);
+void Chara_AddMp(void *, int);
 Battle *Battle_Get(void);
 void func_08857678(void *, int, int, int, int, int, int, int);
 short func_0882433C(int);
@@ -36,7 +36,7 @@ short func_088244AC(int);
 short func_08824508(int);
 int func_088373B0(int);
 void BattleUnit_ApplyHpMpLoss(Unit *, int, int);
-int func_08826B4C(void *);
+int Chara_GetHp(void *);
 int func_0884DC28(Battle *);
 void func_088635E8(Unit *);
 void func_08842A90(Unit *, A);
@@ -60,14 +60,14 @@ extern "C" int func_088645F0(Unit *u, Res h, bool cmp)
     if (a.c5.count > 0) { int pow = a.c5.vals[0] + a.c5.vals[1]; int kind = 0x16, cmd = 0, who = 1, n = 2; func_08865C80(u, kind, pow, cmd, who, n, a.c5.turns[0] + a.c5.turns[1], h.src->side, true); }
     if (a.c0.count > 0) {
         int n = (int)((float)(h.dmg * (a.c0.turns[0] + a.c0.turns[1])) / 100.0f);
-        func_08826DDC(h.src->f0, n);
+        Chara_AddHp(h.src->f0, n);
         Battle *b = Battle_Get();
         if (b) func_08857678(b->hud, h.src->side, n, -1, 12, 0, 0, 0);
     }
     int mp = 0;
     if (a.c1.count > 0) {
         int n = (int)((float)(h.dmg * (a.c1.turns[0] + a.c1.turns[1])) / 100.0f);
-        func_088272C4(h.src->f0, n);
+        Chara_AddMp(h.src->f0, n);
         mp = n;
         Battle *b = Battle_Get();
         if (b) func_08857678(b->hud, h.src->side, -1, n, 12, 0, 0, 0);
@@ -90,7 +90,7 @@ extern "C" int func_088645F0(Unit *u, Res h, bool cmp)
     int dm = h.dmg;
     if (h.src) { h.src->f1250 += dm; h.src->f13C += dm; }
     BattleUnit_ApplyHpMpLoss(u, dm, mp);
-    if (func_08826B4C(u->f0) <= 0) u->f113C.v = 0;
+    if (Chara_GetHp(u->f0) <= 0) u->f113C.v = 0;
     else if (h.src) {
 h.src->SetF(1); if (h.src->Has(2)) { h.src->ClF(2); } if (h.src->Has(64)) { h.src->ClF(64); h.src->SetF(2); } if (b && func_0884DC28(b) > 0) h.src->SetF(4);
     }

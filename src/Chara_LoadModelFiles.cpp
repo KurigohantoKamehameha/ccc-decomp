@@ -18,7 +18,7 @@ extern const char D_089AFC1C[1];
 extern const char D_089AFC2C[1];
 extern const char D_089AFC48[1];
 int sprintf(char *, const char *, ...); void Model_Load(void *, const char *, int, int); void *MotionPak_AddRef(void *); void *UvAnimPak_AddRef(void *); void *MotionPak_Load(const char *, int); void *UvAnimPak_Load(const char *, int);
-void *Heap3_NewTagged(int, int); void *Mem_New(int); void TexPack_Load(const char *, void *, int); void *File_Load(const char *, int, int, int, int, int); void EffectSystem_AddPack(void *, int, int); int func_0881E5D8(int, int, int, int, int);
+void *Heap3_NewTagged(int, int); void *Mem_New(int); void TexPack_Load(const char *, void *, int); void *File_Load(const char *, int, int, int, int, int); void EffectSystem_AddPack(void *, int, int); int Portrait_Load(int, int, int, int, int);
 }
 extern "C" void Chara_LoadModelFiles(Model *o, int flags, int unused, int motion, unsigned char async)
 {
@@ -76,7 +76,7 @@ extern "C" void Chara_LoadModelFiles(Model *o, int flags, int unused, int motion
             }
         }
         if (motion) {
-            int zero = 0; bool on = (o->flags & 0x1000) != 0; if (func_0881E5D8(o->id, zero, o->f10, on, async)) o->flags |= 0x80;
+            int zero = 0; bool on = (o->flags & 0x1000) != 0; if (Portrait_Load(o->id, zero, o->f10, on, async)) o->flags |= 0x80;
         }
         o->flags |= 2;
     }

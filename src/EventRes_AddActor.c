@@ -4,7 +4,7 @@
 
 
 int func_08823EF8(int);
-void func_088147E8(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, unsigned char, int, int, unsigned char);
+void CharaPack_Spawn(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, unsigned char, int, int, unsigned char);
 void EventRes_AddActor(EventRes *m, int kind, int a2, int a3)
 {
     int val;
@@ -49,6 +49,6 @@ void EventRes_AddActor(EventRes *m, int kind, int a2, int a3)
             break;
         }
     }
-    func_088147E8(1, id, kind, 4, -1, func_08823EF8(kind), 1, 0, 1, 0, val, a2, -1, 0, 0, 1, 0, 0, 1);
+    CharaPack_Spawn(1, id, kind, 4, -1, func_08823EF8(kind), 1, 0, 1, 0, val, a2, -1, 0, 0, 1, 0, 0, 1);
     m->actorCount++;
 }

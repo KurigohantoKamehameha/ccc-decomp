@@ -12,7 +12,7 @@ int func_088419E8(BattleUnit *unit, int skill)
     Script_PrepareSubAt(unit->script, 0, unit->skills[skill]);
     int cost = 0;
     if (!HasEffect((Effects *)unit->effects, 27)) cost = func_088251EC(skill, unit->actor, 0);
-    func_088272C4(unit->actor, (int)(0u - cost));
+    Chara_AddMp(unit->actor, (int)(0u - cost));
     ++unit->uses;
     return cost;
 }

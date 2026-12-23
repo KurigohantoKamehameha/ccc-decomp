@@ -24,7 +24,7 @@ struct Obj1 {
     char pad4[0x1E0 - 0x74];
     struct Mat44A f1E0;
 };
-int func_08805724(void);
+int Event_IsActive(void);
 void *memcpy(void *, const void *, unsigned int);
 void Effect_SetMatrix(struct Obj0 *, struct Mat44A *);
 void FieldEffect_IsVisible(void);
@@ -32,8 +32,8 @@ static inline int check_flags(struct Obj1 *p1) {
     int flag = 1;
     if (p1->f40 & 0x02000000) flag = 0;
     if (p1->f1C & 0x20) flag = 0;
-    if (func_08805724()) flag = 0;
-    if (!(p1->f1C & 0x1000) && (p1->f1C & 4) && !func_08805724()) flag = 0;
+    if (Event_IsActive()) flag = 0;
+    if (!(p1->f1C & 0x1000) && (p1->f1C & 4) && !Event_IsActive()) flag = 0;
     return flag;
 }
 int FieldEffect_FollowActorAlways(struct Obj0 *a0, struct Obj1 *a1) {

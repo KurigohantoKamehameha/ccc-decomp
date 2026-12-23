@@ -21,16 +21,16 @@ extern Sv g_Save;
 extern GameCamera *g_Camera;
 extern char D_08A20358[1], D_08A20364[1], D_08A20370[1], D_08A2037C[1];
 void Task_SetEnabled(void *, int);
-void func_08816DDC(int);
+void Chara_SetTaskEnabled(int);
 void ScreenFx_SaveOrRestore(int);
-void func_08805710(int);
+void Event_SetActive(int);
 void ScreenFx_StartFade(int, int, int, int);
 Actor *Actor_FindByKind(int);
 void FieldStatus_Remove(int);
 void func_0882A4A4(Actor *);
 int strcmp(const char *, const char *);
 int func_08822230(Actor *, Actor *);
-void func_088178F0(Actor *, int, int);
+void Actor_SetAction(Actor *, int, int);
 int func_088337EC(int, int);
 int Event_Get(void);
 void Event_StartLoad(int);
@@ -49,14 +49,14 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
     for (it = Iter(((Node *)self->f4)->next); it != Iter(((Node *)self->f4)); ++it) {
         if (it->obj) Task_SetEnabled(it->obj, mode);
     }
-    func_08816DDC(mode);
+    Chara_SetTaskEnabled(mode);
     ScreenFx_SaveOrRestore(mode);
     if (skip) {
         if (mode == 0) {
             State *g = &g_GameState;
             g->flags &= ~0x10;
             g->flags |= 8;
-            func_08805710(1);
+            Event_SetActive(1);
             if (g->flags & 0x2000) ScreenFx_StartFade(0, 0xFF000000, 1, 0);
         }
         return;
@@ -64,7 +64,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
     if (mode == 0) {
         g_GameState.flags &= ~0x10;
         g_GameState.flags |= 8;
-        func_08805710(1);
+        Event_SetActive(1);
         if (g_GameState.flags & 0x2000) ScreenFx_StartFade(0, 0xFF000000, 1, 0);
         return;
     }
@@ -174,10 +174,10 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                     int id;
                     if (o->f20 & 1) {
                         o->f40 |= 0x200;
-                        func_088178F0(o, 0x17, 0);
+                        Actor_SetAction(o, 0x17, 0);
                     } else {
                         o->f1C |= 0x80;
-                        func_088178F0(o, 0x11, 0);
+                        Actor_SetAction(o, 0x11, 0);
                     }
                     id = self->f64;
                     if (id != func_088337EC(o->f1B90, o->f14)) {

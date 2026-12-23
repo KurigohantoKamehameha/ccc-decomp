@@ -1,7 +1,0 @@
-#include "game/save.h"
-struct S1;
-struct S1 { char pad0[0x20]; short f20; short f22; };
-extern "C" char D_089A7B34[];
-extern "C" int Actor_FindByName(void*);
-extern "C" int Actor_SetAccessoryFlags(int, int, int);
-extern "C" void func_0880767C(int p0, int p1){ int r0 = Actor_FindByName((&D_089A7B34)); if (!(r0 == 0)) { Actor_SetAccessoryFlags(r0, p0, p1); } g_Save.f20 = p0; g_Save.f22 = p1; return; }

@@ -4,8 +4,8 @@
 struct Save { char p0[8]; int f8; char pC[0x30]; int f3C; char p40[3760 - 0x40]; char fEB0[1]; };
 
 
-extern "C" { extern Save g_Save; extern const char D_089BD878[]; Actor *Actor_FindByName(const char *); int func_0880BBD0(Actor *); int func_08823EF8(int); int func_08829600(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *func_08809BA8(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void func_0881E1C0(int); void Var_Set(int, int); void func_08814B3C(int);
-void func_088147E8(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
+extern "C" { extern Save g_Save; extern const char D_089BD878[]; Actor *Actor_FindByName(const char *); int func_0880BBD0(Actor *); int func_08823EF8(int); int func_08829600(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *Actor_GetRotation(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void CharaData_Free(int); void Var_Set(int, int); void CharaPack_ReleaseByCharaId(int);
+void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 void Actor_SetPosVec(Actor *, Vec3WA *); void Actor_SetRotationVec(Actor *, Vec3WA *); int EventRes_HasPakId(void *, int); int EventRes_GetServantPakIndex(void *, int); void EventRes_ReleaseById(void *, int, int); void EventRes_ReleasePakById(void *, int); void Event_LoadFiles2(void *); void Event_LoadFilesById(void *, int); }
 extern "C" { int BgField_IsCurrentServantName(void); void Field_ReleaseMapResources(void); void Field_ReleaseSubMapPak(void); int BgField_GetId(void); void Field_RequestSubMapPak(int, int, int); void EventRes_ReleaseServantExPak(void *); void CharaPack_ResetBySecondaryId(int); void CharaPack_SetPosition(int, Vec3WA *); void CharaPack_SetRotation(int, Vec3WA *); int EventRes_GetServantPakGroup(void *, int); void Event_RequestCharaPak(Event *, int, int, int, int); }
 extern "C" void Event_ReloadServantEx(Event *o, int kind)
@@ -23,13 +23,13 @@ extern "C" void Event_ReloadServantEx(Event *o, int kind)
         int f20 = a->f20;
         Vec3WA *p = Actor_BackupPos(a);
         if (p) pos = *p;
-        Vec3WA *q = func_08809BA8(a);
+        Vec3WA *q = Actor_GetRotation(a);
         if (q) rot = *q;
         int x = -1;
         char *w = 0;
         Chara_ReleaseResources(a, 1);
         int r = CharaData_Find(id);
-        if (r) func_0881E1C0(r);
+        if (r) CharaData_Free(r);
         switch (k) {
         case 1:
             w = g_Save.fEB0;
@@ -44,10 +44,10 @@ extern "C" void Event_ReloadServantEx(Event *o, int kind)
         if (f20 & 2) {
             EventRes_ReleaseServantExPak(o->res);
             CharaPack_ResetBySecondaryId(id);
-            func_088147E8(f18, k, id, x, f24, n2, 1, w, m, 0, kind, n, -1, 0, 0, 0, 0, 0, 1);
+            CharaPack_Spawn(f18, k, id, x, f24, n2, 1, w, m, 0, kind, n, -1, 0, 0, 0, 0, 0, 1);
         } else {
-            func_08814B3C(id);
-            func_088147E8(f18, k, id, x, f24, n2, 1, w, m, 0, kind, n, -1, 0, 0, 0, 0, 0, 0);
+            CharaPack_ReleaseByCharaId(id);
+            CharaPack_Spawn(f18, k, id, x, f24, n2, 1, w, m, 0, kind, n, -1, 0, 0, 0, 0, 0, 0);
         }
         CharaPack_SetPosition(k, &pos);
         CharaPack_SetRotation(k, &rot);

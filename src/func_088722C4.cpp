@@ -6,7 +6,7 @@ struct S { char p[0x4C]; int f4C; int f50; int f54, f58; const char *f5C; };
 struct GameState { int f0, f4; };
 struct Save { int f0, f4, f8; };
 extern "C" {
-bool func_08805724(void);
+bool Event_IsActive(void);
 extern GameState g_GameState;
 extern Save g_Save;
 Actor *Actor_FindById(int);
@@ -18,7 +18,7 @@ inline void Draw(S *s, int tex, float x, float y) { Gfx_DrawSprite(x, y, 1.0f, 1
 extern "C" void func_088722C4(S *s)
 {
     int tex = -1; Image *im = 0;
-    if (!s->f5C || func_08805724()) return;
+    if (!s->f5C || Event_IsActive()) return;
     if (!(g_GameState.f4 & 0x10) || g_GameState.f0 != 0) return;
     Actor *a = Actor_FindById(g_Save.f8);
     if (a && a->action == 0x18) return;

@@ -4,8 +4,8 @@ extern "C" int rand(void);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" {
 
-int func_0884BDB4(void); int Flag_Get(int); int func_08826B4C(struct Actor *); int Chara_GetMaxHp(struct Actor *);
-float BattleUnit_GetHpPercent(const float &, const float &); int func_08815EF0(int, int, int, int, int);
+int func_0884BDB4(void); int Flag_Get(int); int Chara_GetHp(struct Actor *); int Chara_GetMaxHp(struct Actor *);
+float BattleUnit_GetHpPercent(const float &, const float &); int CharaSound_PlaySe(int, int, int, int, int);
 inline BattleSide *Sd(Battle *b, int i) { BattleSide *p = b->side; return &p[i]; }
 int func_08849080(BattleUnit *u, int mode)
 {
@@ -31,7 +31,7 @@ int func_08849080(BattleUnit *u, int mode)
         if (b && u->side < 2) {
             if (u->side < 2) {
                 int hp = Sd(b, u->side)->fF4;
-                int cur = func_08826B4C(u->actor);
+                int cur = Chara_GetHp(u->actor);
                 if (cur < hp) {
                     int max = Chara_GetMaxHp(u->actor);
                     float p = BattleUnit_GetHpPercent((float)(hp - cur), (float)max);
@@ -45,7 +45,7 @@ int func_08849080(BattleUnit *u, int mode)
         break;
     }
     }
-    if (id != -1) res = func_08815EF0(u->kind, id, 0, 0x7F, 0x40);
+    if (id != -1) res = CharaSound_PlaySe(u->kind, id, 0, 0x7F, 0x40);
     return res;
 }
 }

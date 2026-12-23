@@ -42,12 +42,12 @@ int StaffRoll_Open();
 int SvtSelect_IsDone();
 int SvtSelect_Open();
 int Title_LoadAssets();
-void func_08804018(unsigned char a);
+void CommonUi_ShowNoise(unsigned char a);
 int func_08806C08();
 int func_08807554();
-int func_088076D8();
-int func_088076F4();
-int func_08807710();
+int GameUi_SetNamePlateLayer();
+int GameUi_SetDialogTextLayer();
+int GameUi_SetDialogFrameLayer();
 void func_088077B8(unsigned char a);
 int func_088714CC();
 int func_0887150C();
@@ -273,14 +273,14 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 15:
-        func_08804018(s->pc[1] != 0);
+        CommonUi_ShowNoise(s->pc[1] != 0);
         s->pc += 2;
         break;
     case 16:
         {
             int v = s->pc[1];
             if (v > 2) v = 2;
-            func_088076D8(v);
+            GameUi_SetNamePlateLayer(v);
         }
         s->pc += 2;
         break;
@@ -288,7 +288,7 @@ int *ScriptOp_Game(Script *s)
         {
             int v = s->pc[1];
             if (v > 2) v = 2;
-            func_088076F4(v);
+            GameUi_SetDialogTextLayer(v);
         }
         s->pc += 2;
         break;
@@ -296,7 +296,7 @@ int *ScriptOp_Game(Script *s)
         {
             int v = s->pc[1];
             if (v > 2) v = 2;
-            func_08807710(v);
+            GameUi_SetDialogFrameLayer(v);
         }
         s->pc += 2;
         break;

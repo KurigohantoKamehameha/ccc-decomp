@@ -19,52 +19,52 @@ int Flag_SetObject();
 int Game_LoadInitData();
 int Var_Get();
 int Var_Set();
-int func_08805710();
-int func_08805724();
-int func_08805870();
-int func_08805AD8();
+int Event_SetActive();
+int Event_IsActive();
+int Day_GetIndexInRound();
+int Day_GetNumberInRound();
 int func_08805B58();
 int func_08805B68();
-int func_08805D50();
-int func_08805DB4();
-int func_08805E58();
-int func_08805EC8();
+int Flag_GetRareTreasure();
+int Flag_GetTreasure();
+int Flag_SetDoor();
+int Flag_GetDoor();
 int func_08805F44();
-int func_08805F60();
-int func_08805FB8();
-int func_08806000();
-int func_08806058();
-int func_088060A0();
-int func_088060F8();
+int Flag_SetShieldLv1();
+int Flag_GetShieldLv1();
+int Flag_SetShieldLv2();
+int Flag_GetShieldLv2();
+int Flag_SetShieldLv3();
+int Flag_GetShieldLv3();
 int func_08806190();
 int func_088061D4();
-int func_08806214();
-int func_08806260();
-int func_088062A0();
+int Flag_SetJinakoDoor();
+int Flag_SetJinakoDoorInArea();
+int Flag_GetJinakoDoor();
 int func_088062DC();
 int func_088062E4();
-int func_08806310();
-int func_08806368();
-int func_088063B0();
-int func_088063FC();
-int func_0880646C();
-int func_088065F0();
-int func_08806640();
-int func_08806790();
-int func_088067CC();
+int Flag_SetShield();
+int Flag_GetShield();
+int Flag_SetShieldInArea();
+int Flag_SetSwitch();
+int Flag_GetSwitch();
+int Save_SetServant();
+int Actor_MakePartner();
+int Day_Advance();
+int Day_Set();
 int func_08806800();
 int func_0880682C();
 int func_088068B4();
 int Game_ReleaseAll();
 int Save_Reset();
-int func_088071B8();
-int func_0880731C();
-int func_088073C0();
-int func_088073FC();
-int func_08807430();
-int func_0880747C();
-int func_08807AD8();
-int func_0881F828();
+int Save_GetDifficulty();
+int Save_LoadFromDialog();
+int Checkpoint_Load();
+int Checkpoint_Store();
+int Checkpoint_Restore();
+int Checkpoint_CreateForRound();
+int Save_SetResumePoint();
+int ActorMgr_DisableLookAt();
 int IfModel_ReleaseAllPacks();
 int FieldObj_DeleteByFlags();
 int ObjFile_ReleaseByFlags();
@@ -75,7 +75,7 @@ int *ScriptOp_Save(Script *s)
     int r;
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0:
-        func_08805710(1);
+        Event_SetActive(1);
         FieldObj_DeleteByFlags(0x20000000);
         s->pc += 1;
         break;
@@ -83,8 +83,8 @@ int *ScriptOp_Save(Script *s)
         {
             unsigned int f = g_GameState.f4;
             if (!(f & 0x40200) && (f & 0x100)) {
-                if (f & 0x40) func_0881F828(1);
-                func_08805710(0);
+                if (f & 0x40) ActorMgr_DisableLookAt(1);
+                Event_SetActive(0);
                 g_Camera->f3B8 = 0x1E;
                 g_Camera->f48 |= 0x40;
                 IfModel_ReleaseAllPacks();
@@ -123,7 +123,7 @@ int *ScriptOp_Save(Script *s)
         s->pc += 1;
         break;
     case 5:
-        r = func_08805724();
+        r = Event_IsActive();
         s->res = r;
         s->res2 = r;
         s->pc += 1;
@@ -144,10 +144,10 @@ int *ScriptOp_Save(Script *s)
         break;
     case 9:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_088065F0(*a);
+        Save_SetServant(*a);
         break;
     case 10:
-        func_08806640(s->pc + 1);
+        Actor_MakePartner(s->pc + 1);
         {
             int n;
             int *pc = s->pc;
@@ -159,15 +159,15 @@ int *ScriptOp_Save(Script *s)
         s->pc += 1;
         break;
     case 12:
-        func_0880747C();
+        Checkpoint_CreateForRound();
         s->pc += 1;
         break;
     case 13:
-        func_0880731C();
+        Save_LoadFromDialog();
         s->pc += 1;
         break;
     case 14:
-        func_08806790();
+        Day_Advance();
         s->pc += 1;
         break;
     case 15:
@@ -183,49 +183,49 @@ int *ScriptOp_Save(Script *s)
         s->pc += 1;
         break;
     case 18:
-        func_088073C0();
+        Checkpoint_Load();
         s->pc += 1;
         break;
     case 19:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_08805E58(*a, *b);
+        Flag_SetDoor(*a, *b);
         break;
     case 20:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_08805EC8(*a);
+        r = Flag_GetDoor(*a);
         s->res = r;
         s->res2 = r;
         break;
     case 21:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_08807AD8(*a, -1, -1);
+        Save_SetResumePoint(*a, -1, -1);
         break;
     case 22:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_088063FC(*a, *b);
+        Flag_SetSwitch(*a, *b);
         break;
     case 23:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_0880646C(*a);
+        r = Flag_GetSwitch(*a);
         s->res = r;
         s->res2 = r;
         break;
     case 25:
-        r = func_088071B8();
+        r = Save_GetDifficulty();
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 26:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_088067CC(*a);
+        Day_Set(*a);
         break;
     case 27:
-        func_088073FC();
+        Checkpoint_Store();
         s->pc += 1;
         break;
     case 28:
-        func_08807430();
+        Checkpoint_Restore();
         s->pc += 1;
         break;
     case 29:
@@ -244,31 +244,31 @@ int *ScriptOp_Save(Script *s)
         break;
     case 32:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_08805F60(*a, *b);
+        Flag_SetShieldLv1(*a, *b);
         break;
     case 33:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_08805FB8(*a);
+        r = Flag_GetShieldLv1(*a);
         s->res = r;
         s->res2 = r;
         break;
     case 34:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_08806000(*a, *b);
+        Flag_SetShieldLv2(*a, *b);
         break;
     case 35:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_08806058(*a);
+        r = Flag_GetShieldLv2(*a);
         s->res = r;
         s->res2 = r;
         break;
     case 36:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_088060A0(*a, *b);
+        Flag_SetShieldLv3(*a, *b);
         break;
     case 37:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_088060F8(*a);
+        r = Flag_GetShieldLv3(*a);
         s->res = r;
         s->res2 = r;
         break;
@@ -284,11 +284,11 @@ int *ScriptOp_Save(Script *s)
         break;
     case 40:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_08806214(*a, *b);
+        Flag_SetJinakoDoor(*a, *b);
         break;
     case 41:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_088062A0(*a);
+        r = Flag_GetJinakoDoor(*a);
         s->res = r;
         s->res2 = r;
         break;
@@ -303,21 +303,21 @@ int *ScriptOp_Save(Script *s)
         s->res2 = r;
         break;
     case 44:
-        func_08806310(s->pc[1], s->pc[2]);
+        Flag_SetShield(s->pc[1], s->pc[2]);
         s->pc += 3;
         break;
     case 45:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_08806368(*a);
+        r = Flag_GetShield(*a);
         s->res = r;
         s->res2 = r;
         break;
     case 46:
-        func_088063B0(s->pc[1], s->pc[2], s->pc[3]);
+        Flag_SetShieldInArea(s->pc[1], s->pc[2], s->pc[3]);
         s->pc += 4;
         break;
     case 47:
-        func_08806260(s->pc[1], s->pc[2], s->pc[3]);
+        Flag_SetJinakoDoorInArea(s->pc[1], s->pc[2], s->pc[3]);
         s->pc += 4;
         break;
     case 48:
@@ -345,26 +345,26 @@ int *ScriptOp_Save(Script *s)
         s->res2 = r;
         break;
     case 104:
-        r = func_08805AD8(-1);
+        r = Day_GetNumberInRound(-1);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 105:
-        r = func_08805870(-1);
+        r = Day_GetIndexInRound(-1);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 106:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_08805D50(*a);
+        r = Flag_GetRareTreasure(*a);
         s->res = r;
         s->res2 = r;
         break;
     case 107:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_08805DB4(*a);
+        r = Flag_GetTreasure(*a);
         s->res = r;
         s->res2 = r;
         break;

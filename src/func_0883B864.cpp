@@ -12,7 +12,7 @@ extern int g_LayoutHidden;
 extern void *g_Sound;
 void func_0886CBCC(BattleUnit *, void *);
 void func_08841500(BattleUnit *);
-int func_08826B4C(Actor *);
+int Chara_GetHp(Actor *);
 BattleHud *func_0884C694(void);
 void Layout_SetFlags(void *, int);
 int func_0884F118(Battle *, void *);
@@ -46,7 +46,7 @@ int func_0883B864(Battle *b)
             u->f124C = 0;
             u->f1250 = 0;
             u->f1254 = 0;
-            b->side[i].fF4 = func_08826B4C(u->actor);
+            b->side[i].fF4 = Chara_GetHp(u->actor);
         } else
             b->side[i].fF4 = 0;
         BattleHud *d = func_0884C694();

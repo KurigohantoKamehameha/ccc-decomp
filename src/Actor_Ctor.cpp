@@ -12,12 +12,12 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void * func_08808670(void *);
-void func_0880C298(void *);
-void * func_0880F4A4(void *);
-void * func_0881051C(void *);
-void * func_08812FE8(void *);
-void * func_088130A0(void *);
+void * ActorTextures_Ctor(void *);
+void Actor_Reset(void *);
+void * CharaAnimPaks_Ctor(void *);
+void * LookAt_Ctor(void *);
+void * ActorCallback_Ctor(void *);
+void * CharaRotationList_Ctor(void *);
 void * PaletteAnim_Ctor(void *);
 void * Model_Ctor(void *);
 int __vec_new(int, int, int, int);
@@ -35,14 +35,14 @@ void *Actor_Ctor(void *arg0) {
     Script_Init((Script *)(((void *)((s8 *)arg0 + 0x100))));
     Script_Init((Script *)(((void *)((s8 *)arg0 + 0x260))));
     Model_Ctor(((void *)((s8 *)arg0 + 0x3F0)));
-    func_088130A0(((void *)((s8 *)arg0 + 0x620)));
-    func_0881051C(((void *)((s8 *)arg0 + 0x630)));
-    func_08812FE8(((void *)((s8 *)arg0 + 0x8C0)));
-    func_0880F4A4(((void *)((s8 *)arg0 + 0x8D0)));
+    CharaRotationList_Ctor(((void *)((s8 *)arg0 + 0x620)));
+    LookAt_Ctor(((void *)((s8 *)arg0 + 0x630)));
+    ActorCallback_Ctor(((void *)((s8 *)arg0 + 0x8C0)));
+    CharaAnimPaks_Ctor(((void *)((s8 *)arg0 + 0x8D0)));
     M2C_FIELD(arg0, s32 *, 0x90C) = 0;
-    func_08808670(((void *)((s8 *)arg0 + 0x9A4)));
-    func_08808670(((void *)((s8 *)arg0 + 0x9C4)));
-    func_08808670(((void *)((s8 *)arg0 + 0x9E8)));
+    ActorTextures_Ctor(((void *)((s8 *)arg0 + 0x9A4)));
+    ActorTextures_Ctor(((void *)((s8 *)arg0 + 0x9C4)));
+    ActorTextures_Ctor(((void *)((s8 *)arg0 + 0x9E8)));
     M2C_FIELD(arg0, s32 *, 0xA9C) = 1;
     M2C_FIELD(arg0, s32 *, 0xAA0) = -1;
     __vec_new((s32) (((void *)((s8 *)arg0 + 0xAE0))), 4, 0x420, (s32) PaletteAnim_Ctor);
@@ -55,7 +55,7 @@ void *Actor_Ctor(void *arg0) {
     M2C_FIELD(arg0, void **, 0x910) = arg0;
     DList_Init(((void *)((s8 *)arg0 + 0x91C)));
     M2C_FIELD(arg0, void **, 0x91C) = arg0;
-    func_0880C298(arg0);
+    Actor_Reset(arg0);
     M2C_FIELD(arg0, s32 *, 0x9A0) = 0;
     M2C_FIELD(arg0, s32 *, 0x90C) = 0;
     M2C_FIELD(arg0, s32 *, 0x8E4) = 0;

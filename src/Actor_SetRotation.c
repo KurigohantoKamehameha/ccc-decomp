@@ -7,7 +7,7 @@ extern void sceVfpuMatrix4RotY(Mat44 *, Mat44 *, float);
 extern void sceVfpuMatrix4RotZ(Mat44 *, Mat44 *, float);
 extern void func_08998CAC(Mat44 *, Mat44 *, Vec4 *);
 extern void *memcpy(void *, const void *, unsigned int);
-extern void func_0880970C(Actor *);
+extern void Actor_UpdateWorldMatrix(Actor *);
 void Actor_SetRotation(Actor *s, const Vec4 *angle)
 {
     Vec4 pos;
@@ -29,5 +29,5 @@ void Actor_SetRotation(Actor *s, const Vec4 *angle)
     sceVfpuMatrix4RotZ(&matrix, &matrix, s->rot.z);
     func_08998CAC(&matrix, &matrix, &pos);
     memcpy(((Mat44 *)&s->right), &matrix, sizeof(matrix));
-    func_0880970C(s);
+    Actor_UpdateWorldMatrix(s);
 }

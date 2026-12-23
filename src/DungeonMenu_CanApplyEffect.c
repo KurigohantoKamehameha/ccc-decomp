@@ -1,8 +1,8 @@
 #include "game/actor.h"
-extern int func_08826B4C(Actor *);
-extern int Chara_GetMaxHp(Actor *);
-extern int func_088270A0(Actor *);
 extern int Chara_GetHp(Actor *);
+extern int Chara_GetMaxHp(Actor *);
+extern int Chara_GetMp(Actor *);
+extern int Chara_GetMaxMp(Actor *);
 int DungeonMenu_CanApplyEffect(void *context, int mode, int target)
 {
     int missing = 0;
@@ -27,14 +27,14 @@ int DungeonMenu_CanApplyEffect(void *context, int mode, int target)
         if (!actors[i]) continue;
         switch (mode) {
         case 0: case 1: case 7:
-            if (func_08826B4C(actors[i]) < Chara_GetMaxHp(actors[i])) missing++;
+            if (Chara_GetHp(actors[i]) < Chara_GetMaxHp(actors[i])) missing++;
             break;
         case 2: case 3:
-            if (func_088270A0(actors[i]) < Chara_GetHp(actors[i])) missing++;
+            if (Chara_GetMp(actors[i]) < Chara_GetMaxMp(actors[i])) missing++;
             break;
         case 4: case 5: case 8:
-            if (func_08826B4C(actors[i]) < Chara_GetMaxHp(actors[i])) missing++;
-            if (func_088270A0(actors[i]) < Chara_GetHp(actors[i])) missing++;
+            if (Chara_GetHp(actors[i]) < Chara_GetMaxHp(actors[i])) missing++;
+            if (Chara_GetMp(actors[i]) < Chara_GetMaxMp(actors[i])) missing++;
             break;
         }
     }

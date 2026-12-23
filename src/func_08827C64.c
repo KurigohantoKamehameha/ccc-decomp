@@ -2,7 +2,7 @@
 #include "game/actor.h"
 
 extern int Chara_GetKind(Actor *);
-extern int func_088071B8(void);
+extern int Save_GetDifficulty(void);
 int func_08827C64(Actor *s)
 {
     int result = -1;
@@ -11,7 +11,7 @@ int func_08827C64(Actor *s)
         case 1: {
             ActorParams *p = (ActorParams *)s->data;
             result = p->max;
-            if (func_088071B8() == 2 && !(p->flags & 1)) {
+            if (Save_GetDifficulty() == 2 && !(p->flags & 1)) {
                 p->flags |= 1;
                 result = (int)((float)result * 1.25f);
             }

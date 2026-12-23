@@ -3,8 +3,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 
-extern unsigned char func_08805724(void);
-extern void func_0881A984(void *);
+extern unsigned char Event_IsActive(void);
+extern void Actor_UpdateBusyState(void *);
 
 void Proc_UpdateAnimations(void)
 {
@@ -18,13 +18,13 @@ void Proc_UpdateAnimations(void)
             if (actor->stateFlags & 0x4000) continue;
             if (actor->hidden) continue;
             if (!(g_GameState.flags & 0x40)) {
-                if (!(actor->flags & 0x1000) && (actor->flags & 4) && !func_08805724()) continue;
+                if (!(actor->flags & 0x1000) && (actor->flags & 4) && !Event_IsActive()) continue;
             } else {
                 if (!(actor->flags & 0x1000) && (actor->flags & 4)) continue;
             }
             if (actor->flags & 8) continue;
             Actor_UpdateScript(actor);
-            func_0881A984(actor);
+            Actor_UpdateBusyState(actor);
             if (actor->flags & 0x100000) {
                 Actor_UpdateScript(actor);
                 actor->flags &= ~0x100000u;

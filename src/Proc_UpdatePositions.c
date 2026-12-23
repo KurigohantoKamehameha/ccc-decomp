@@ -6,8 +6,8 @@ extern Group g_ActorMgr[4];
 extern void *g_Camera;
 extern int CharaRes_AllReady(void);
 extern void func_0882C5B8(void *);
-extern int func_08805724(void);
-extern void func_0880DAB8(Actor *), func_08808F34(Actor *), func_0880A8AC(Actor *), func_0880B27C(Actor *), func_0880E028(Actor *), func_0880BAEC(Actor *), func_088233BC(Actor *);
+extern int Event_IsActive(void);
+extern void Actor_UpdatePathFollow(Actor *), Actor_UpdateMovement(Actor *), Actor_UpdateFade(Actor *), Actor_UpdateFace(Actor *), Actor_UpdateTint(Actor *), Actor_UpdateOverlay(Actor *), func_088233BC(Actor *);
 void Proc_UpdatePositions(void)
 {
     int i;
@@ -23,18 +23,18 @@ void Proc_UpdatePositions(void)
                 if (a->hidden)
                     continue;
                 if (!(g_GameState.flags & 0x40)) {
-                    if (!(a->flags & 0x1000) && (a->flags & 4) && !func_08805724())
+                    if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive())
                         continue;
                 } else {
                     if (!(a->flags & 0x1000) && (a->flags & 4))
                         continue;
                 }
-                func_0880DAB8(a);
-                func_08808F34(a);
-                func_0880A8AC(a);
-                func_0880B27C(a);
-                func_0880E028(a);
-                func_0880BAEC(a);
+                Actor_UpdatePathFollow(a);
+                Actor_UpdateMovement(a);
+                Actor_UpdateFade(a);
+                Actor_UpdateFace(a);
+                Actor_UpdateTint(a);
+                Actor_UpdateOverlay(a);
                 if (!(a->flags & 8))
                     func_088233BC(a);
             }

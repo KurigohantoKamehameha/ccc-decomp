@@ -4,7 +4,7 @@ struct BattleUnitView : BattleUnit {
     bool Has(unsigned int m) const { return (f140 & m) != 0; }
     void Fold() { int d = turnDamage; turnDamage = 0; totalDamage += d; }
 };
-extern "C" { int func_08826B4C(Actor *); void *memset(void *, int, int); int rand(void); void func_0884E00C(Battle *, int); }
+extern "C" { int Chara_GetHp(Actor *); void *memset(void *, int, int); int rand(void); void func_0884E00C(Battle *, int); }
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } bool Roll(int p) { return Next() % 100 <= p; } };
 extern "C" void func_088352CC(Battle *b)
 {
@@ -26,7 +26,7 @@ extern "C" void func_088352CC(Battle *b)
         int has = l.At(i) != 0;
         if (has) {
             BattleUnitView *u = (BattleUnitView *)l.At(i);
-            n = func_08826B4C(u->actor);
+            n = Chara_GetHp(u->actor);
         }
         b->side[i].fF4 = n;
         b->side[i].f48 = 0;

@@ -8,7 +8,7 @@ struct S { char p[0x50]; char lay[0x60]; Surf a, b, c; char r[0x140]; char g1[0x
 struct Stat { short f0, lv, f4, f6, f8, fA, fC, fE, f10, max, cur; };
 extern const char D_089BB150[1], D_089BAFDC[1]; extern const char *D_08A29160, *D_08A29164, *D_08A29168, *D_08A2916C, *D_08A29170; extern int D_089BB128[10];
 int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColorNamed(Layout *, const char *);
-void func_08878E44(void *, V *); void func_08878E70(void *, int); void func_08878E78(void *, float); int func_08806764(int); void Surface_SetResource(Surf *, int);
+void func_08878E44(void *, V *); void func_08878E70(void *, int); void func_08878E78(void *, float); int Level_GetNextExp(int); void Surface_SetResource(Surf *, int);
 inline void Alpha(Surf *s, int c) { int k = s->color; s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF); }
 void func_088B1C48(S *s)
 {
@@ -40,7 +40,7 @@ void func_088B1C48(S *s)
     if (cc.rgba[3] < 0xC8)
         col = (cc.rgba[3] << 24) | 0xFFFFFF;
     func_08878E70(s->g2, col);
-    int need = func_08806764(g_Save.servant);
+    int need = Level_GetNextExp(g_Save.servant);
     int rest = need - g_Save.fCE0;
     float rate = 0.0f;
     if (rest > 0)

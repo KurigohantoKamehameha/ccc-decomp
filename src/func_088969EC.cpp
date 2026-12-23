@@ -35,7 +35,7 @@ extern "C" void func_088969EC(S *s)
         func_08895094(s, &s->cur);
     } else if (MenuInput_IsSquarePressed(1)) {
         Opt *o = &s->opt;
-        func_08895118(o, s->def.difficulty, s->def.f44, s->def.f48, s->def.f4C, s->def.f50, s->def.f54, s->def.f58);
+        func_08895118(o, s->def.messageSpeed, s->def.f44, s->def.f48, s->def.f4C, s->def.f50, s->def.difficulty, s->def.f58);
         {
             SaveConfig c;
             c = func_08895144(&s->opt);

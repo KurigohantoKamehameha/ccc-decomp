@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-extern int *func_08804A78(int, int, int *);
+extern int *Item_GetOwnedInCategory(int, int, int *);
 extern int func_088053BC(int, int, int), func_08805340(int, int, int);
 int func_088BD49C(int mode)
 {
@@ -10,7 +10,7 @@ int func_088BD49C(int mode)
 
     for (; i < total; ++i) {
         extra = 0;
-        int *item = func_08804A78(i, 2, &extra);
+        int *item = Item_GetOwnedInCategory(i, 2, &extra);
         if (!item)
             continue;
         if (mode == 0) {

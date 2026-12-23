@@ -7,8 +7,8 @@ struct T { int flags[2]; int items[2][2]; };
 struct Item { int a, b; };
 extern const char D_089BA238[1], D_089BA250[1];
 void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); void SvtSelect_SetPhase(void *, int); void SvtSelect_SetState(void *, const char *, int);
-int func_08823EF8(int); void ServantParam_Copy(void *, int, int); int Var_Get(int); void Var_Set(int, int); void func_088240A4(int); int func_08806764(int); void func_08824074(void); void func_08824088(void);
-int Flag_Get(int); Item *Item_Find(int, int); void func_08804934(int, int, int);
+int func_08823EF8(int); void ServantParam_Copy(void *, int, int); int Var_Get(int); void Var_Set(int, int); void func_088240A4(int); int Level_GetNextExp(int); void func_08824074(void); void func_08824088(void);
+int Flag_Get(int); Item *Item_Find(int, int); void Inventory_SetCount(int, int, int);
 inline int Level(int r)
 {
     if (r == 0x11 && Var_Get(0x5B) > 0) return Var_Get(0x5B);
@@ -61,12 +61,12 @@ void func_088A54FC(S *s)
             if (lv > 0) {
                 g_Save.servant = lv;
                 func_088240A4(g_Save.servant);
-                g_Save.fCE0 = func_08806764(g_Save.servant);
+                g_Save.fCE0 = Level_GetNextExp(g_Save.servant);
                 func_08824074();
                 func_08824088();
                 g_Save.fCDC = 0;
                 for (int i = 1; i < lv; i++)
-                    g_Save.fCDC += func_08806764(i);
+                    g_Save.fCDC += Level_GetNextExp(i);
             }
             t.flags[0] = 0x7B;
             t.flags[1] = 0x7F;
@@ -80,7 +80,7 @@ void func_088A54FC(S *s)
                     if (id != -1) {
                         Item *it = Item_Find(id >> 16, id & 0xFFFF);
                         if (it)
-                            func_08804934(it->a, it->b, 1);
+                            Inventory_SetCount(it->a, it->b, 1);
                     }
                 }
             }

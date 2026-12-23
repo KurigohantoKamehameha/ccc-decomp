@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/mob.h"
 #include "game/day_result.h"
-int func_08805944(void);
+int Day_GetRound(void);
 void Task_SetEnabled(DayResult *, int);
 void DayResult_SetState(DayResult *, int);
 void func_088A2A4C(void);
@@ -20,7 +20,7 @@ void DayResult_UpdateAnimation(DayResult *o)
         break;
     case 20:
         if (((Mob *)o->mob)->flags & 2) {
-            if (func_08805944() == -1) {
+            if (Day_GetRound() == -1) {
                 o->animFlags |= 2;
                 Task_SetEnabled(o, 0);
                 o->state = 21;

@@ -23,7 +23,7 @@ extern "C" int sprintf(char *b, const char *f, ...);
 extern "C" void Event_Setup(int a);
 extern "C" int *Event_Get(void);
 extern "C" void Event_LoadPak(int *e, int *name);
-extern "C" void func_08805710(int a);
+extern "C" void Event_SetActive(int a);
 extern "C" void Event_PlayModels(int *e);
 extern "C" int Event_AreModelsDone(int *e);
 extern "C" void Event_ReleaseModels(int *e);
@@ -36,8 +36,8 @@ extern "C" void MotionSet_SetPak(MotionSet *m, int a, int b);
 extern "C" void MotionPak_Release(int a);
 extern "C" void Event_ShowPicture(int *e, int a);
 extern "C" void Event_HidePicture(int *e, int a);
-extern "C" void func_0881E6F4(int a, int b, int c);
-extern "C" void func_0881E7B0(int a);
+extern "C" void Portrait_LoadEvent(int a, int b, int c);
+extern "C" void Portrait_FreeEvent(int a);
 extern "C" void Event_FormatPakName(int *e, int a);
 extern "C" void Event_RequestCharaPak(int *e, int a, int b, int c, int d);
 extern "C" void Event_RequestSakuraPak(int *e, int a);
@@ -83,7 +83,7 @@ extern "C" int *ScriptOp_Event(Script *s)
         e = Event_Get();
         if (e) {
             Event_LoadPak(e, s->pc + 1);
-            func_08805710(1);
+            Event_SetActive(1);
         }
         {
             int n;
@@ -169,13 +169,13 @@ extern "C" int *ScriptOp_Event(Script *s)
     }
     case 12: {
         Actor *a = Actor_FindByName(s->pc + 1);
-        if (a) func_0881E6F4(a->f14, 0, a->fAA0);
+        if (a) Portrait_LoadEvent(a->f14, 0, a->fAA0);
         SKIP_STR1();
         break;
     }
     case 13: {
         Actor *a = Actor_FindByName(s->pc + 1);
-        if (a) func_0881E7B0(a->f14);
+        if (a) Portrait_FreeEvent(a->f14);
         SKIP_STR1();
         break;
     }

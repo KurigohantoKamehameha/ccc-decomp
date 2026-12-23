@@ -40,8 +40,8 @@ extern "C" void func_0886827C(Unit *u, int a, float f, int b, int c);
 extern "C" void func_08868498(Unit *u, float f, int a, int b);
 extern "C" void Actor_SetHands(int a, int b, int c, int d);
 extern "C" void Actor_ShowWeapon(int a, int b, int c);
-extern "C" void func_0880AFA0(int a, int b);
-extern "C" void func_0880B0E8(int a, int b);
+extern "C" void Actor_SelectFace(int a, int b);
+extern "C" void Actor_SetBlinkMode(int a, int b);
 extern "C" void func_08868A08(Unit *u, int a, int b, int c, int d);
 extern "C" void func_08868CA0(Unit *u, int a, int b, int c, int d);
 extern "C" void func_08868F34(Unit *u, int a, int b, int c);
@@ -303,11 +303,11 @@ extern "C" int *ScriptOp_14(Script *s)
         break;
     case 52:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_0880AFA0(u->f0, *a);
+        Actor_SelectFace(u->f0, *a);
         break;
     case 53:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_0880B0E8(u->f0, *a);
+        Actor_SetBlinkMode(u->f0, *a);
         break;
     case 54:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);

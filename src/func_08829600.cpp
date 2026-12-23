@@ -3,7 +3,7 @@
 #include "game/save.h"
 
 extern "C" int Chara_GetKind(Actor *);
-extern "C" int func_088071B8();
+extern "C" int Save_GetDifficulty();
 
 static inline int IsSavedServantKind(int kind)
 {
@@ -27,7 +27,7 @@ extern "C" int func_08829600(Actor *actor)
                 break;
             }
             id = ((ActorParams *)actor->data)->alternateId;
-            int setting = func_088071B8();
+            int setting = Save_GetDifficulty();
             if (setting > 0 && setting == 2) {
                 id += 3;
             }
@@ -35,7 +35,7 @@ extern "C" int func_08829600(Actor *actor)
         }
         case 2: {
             id = ((ActorParams *)actor->data)->alternateId;
-            int setting = func_088071B8();
+            int setting = Save_GetDifficulty();
             if (setting > 0 && setting == 2) {
                 id += 3;
             }

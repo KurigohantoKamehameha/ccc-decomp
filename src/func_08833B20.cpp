@@ -1,12 +1,12 @@
 extern "C" int func_08833A50(int);
 extern "C" int func_088339E8(int);
 extern "C" int func_088337EC(int);
-extern "C" int func_088071B8(void);
+extern "C" int Save_GetDifficulty(void);
 struct Rank { int value; };
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 static inline int AdjustRank(int value, int skipBonus, int maximum)
 {
-    if (!skipBonus && !func_088071B8() && value > 0 && value < 9)
+    if (!skipBonus && !Save_GetDifficulty() && value > 0 && value < 9)
         value++;
     return Clamp(value, 0, maximum);
 }

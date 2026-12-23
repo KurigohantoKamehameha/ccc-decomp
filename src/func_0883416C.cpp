@@ -17,7 +17,7 @@ void func_0884D0E4(BattleView *);
 void func_08856B94(Hud *, int, int, int, int);
 int Layout_IsMotionStop(void *);
 void func_0885A218(Hud *);
-void func_0880B0E8(Actor *, int);
+void Actor_SetBlinkMode(Actor *, int);
 void func_0884FA20(BattleView *, int);
 void func_0882FBE0(void *, int, int);
 void func_088673F8(BattleUnit *, int, int, int);
@@ -53,7 +53,7 @@ void func_0883416C(BattleView *b)
             if (has)
             {
                 BattleUnit *ew = At(b->units, i);
-                func_0880B0E8(ew->actor, 2);
+                Actor_SetBlinkMode(ew->actor, 2);
             }
         }
     }
@@ -76,7 +76,7 @@ void func_0883416C(BattleView *b)
             if (has)
             {
                 BattleUnit *ew = At(b->units, i);
-                func_0880B0E8(ew->actor, 0);
+                Actor_SetBlinkMode(ew->actor, 0);
             }
         }
     }

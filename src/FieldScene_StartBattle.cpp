@@ -36,7 +36,7 @@ extern void *g_Sound;
 extern GameState g_GameState;
 extern Save g_Save;
 extern void Sound_StopStream(void *);
-extern void func_088180B8(void);
+extern void ActorMgr_DeleteStepEffects(void);
 extern void FieldEffect_Delete(void);
 extern void func_08967D0C(FieldScene *);
 extern int func_08823EF8(void);
@@ -49,7 +49,7 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
         return;
     }
     Sound_StopStream(g_Sound);
-    func_088180B8();
+    ActorMgr_DeleteStepEffects();
     if (a2->f1BC0) {
         FieldEffect_Delete();
         a2->f1BC0 = 0;

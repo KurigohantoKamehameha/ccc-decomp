@@ -6,7 +6,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int g_Sound;
-int func_08804890();
+int Inventory_Add();
 int Treasure_SetTextVars();
 int Treasure_GetMessageKind();
 
@@ -22,7 +22,7 @@ undefined4 Treasure_GiveItem(uint param_1,uint param_2,undefined4 param_3)
     uVar2 = 2;
   }
   else {
-    iVar1 = func_08804890(param_1,param_2,param_3);
+    iVar1 = Inventory_Add(param_1,param_2,param_3);
     if (iVar1 == 2) {
       uVar2 = Treasure_GetMessageKind(param_1,param_2,1);
     }

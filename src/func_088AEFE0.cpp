@@ -10,7 +10,7 @@ struct Entry { int a, b; char name[4]; };
 struct Sel { char p[0xC]; int fC; char q[0xC]; int f1C, f20; };
 struct S { char p[0x2A0]; Layout lay; Surf a, b, c, d, e; char q[0x834]; Sel sel; };
 extern const char *D_08A293D8, *D_08A2909C, *D_08A28F98, *D_08A28F9C, *D_08A290A0, *D_08A290A4, *D_08A290A8, *D_08A290B0, *D_08A290AC; extern Vec2WA g_LayoutTextScale; extern int D_089BB8A4; extern unsigned int D_089BB8CC, D_089BB8C8;
-Entry *Equip_GetSlot0(void); Entry *Equip_GetSlot1(void); int Equip_GetOwnedCount(Entry *); void Layout_DrawTextNamed(Layout *, const char *, Vec2WA *, const char *, Vec2WA *, int, int, int, unsigned char); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Vec2WA *); Color Layout_GetPartColorNamed(Layout *, const char *); void Layout_OverridePartColorNamed(Layout *, const char *, Color); void *Actor_FindByKind(int); int Chara_GetHp(void *); void Shop_DrawCounter(S *, Vec2WA *, int, Color); int Equip_FindOwned(int, int, Entry **, int *); int Equip_GetBoostedMpSlot0(Entry *); int Equip_GetBoostedMpSlot1(Entry *); int Equip_IsEquipped(Entry *);
+Entry *Equip_GetSlot0(void); Entry *Equip_GetSlot1(void); int Equip_GetOwnedCount(Entry *); void Layout_DrawTextNamed(Layout *, const char *, Vec2WA *, const char *, Vec2WA *, int, int, int, unsigned char); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Vec2WA *); Color Layout_GetPartColorNamed(Layout *, const char *); void Layout_OverridePartColorNamed(Layout *, const char *, Color); void *Actor_FindByKind(int); int Chara_GetMaxMp(void *); void Shop_DrawCounter(S *, Vec2WA *, int, Color); int Equip_FindOwned(int, int, Entry **, int *); int Equip_GetBoostedMpSlot0(Entry *); int Equip_GetBoostedMpSlot1(Entry *); int Equip_IsEquipped(Entry *);
 }
 inline void SetRgb(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g; c.rgba[2] = b; }
 inline void Rgb(Color &c, unsigned int v) { SetRgb(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF); }
@@ -67,7 +67,7 @@ extern "C" void func_088AEFE0(S *s)
     int hp = 0;
     void *actor = Actor_FindByKind(0);
     if (actor)
-        hp = Chara_GetHp(actor);
+        hp = Chara_GetMaxMp(actor);
     VZ r;
     Layout_GetPartPos(&s->lay, Layout_FindPart(&s->lay, D_08A290A4), &r);
     r.x -= 12.0f;

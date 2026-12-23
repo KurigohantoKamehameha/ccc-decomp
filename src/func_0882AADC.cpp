@@ -7,14 +7,14 @@ extern "C" {
 extern GS g_GameState;
 int rand(void);
 int func_08821E98(void);
-void func_08807764(Actor *);
+void ScriptContext_SetActor(Actor *);
 void func_0882A3C0(Actor *);
-void func_0881BA84(Actor *, int, int);
-int func_08805724(void);
+void Actor_RunAiScript(Actor *, int, int);
+int Event_IsActive(void);
 
 void func_0882A4A4(Actor *);
 void func_0882A538(Actor *);
-void func_0880A710(Actor *);
+void Actor_HaltMove(Actor *);
 void func_0882A5C8(Actor *);
 }
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
@@ -31,10 +31,10 @@ extern "C" void func_0882AADC(Actor *s)
         return;
     if (s->hidden)
         return;
-    func_08807764(s);
+    ScriptContext_SetActor(s);
     func_0882A3C0(s);
-    func_0881BA84(s, s->f954, 1);
-    if (func_08805724())
+    Actor_RunAiScript(s, s->f954, 1);
+    if (Event_IsActive())
         return;
     if (s->options & 0x8080)
         return;
@@ -58,7 +58,7 @@ extern "C" void func_0882AADC(Actor *s)
             Par *p = ((Par *)s->f94C);
             if (r <= p->f28) {
                 s->f3BC = Range(p->f30, p->f2C) << 8;
-                func_0880A710(s);
+                Actor_HaltMove(s);
             } else
                 func_0882A538(s);
         }

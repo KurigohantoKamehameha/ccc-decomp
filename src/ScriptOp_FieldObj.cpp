@@ -103,8 +103,8 @@ extern "C" void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 extern "C" Task *EffectSystem_Create(int, int);
 extern "C" void *AreaShape_FindByFieldObj(FO *);
 extern "C" Ent *Treasure_GetTable(void);
-extern "C" int func_08805D50(int);
-extern "C" int func_08805DB4(int);
+extern "C" int Flag_GetRareTreasure(int);
+extern "C" int Flag_GetTreasure(int);
 extern "C" float sceVfpuScalarAtan2(float, float);
 extern "C" float Vec3_GetPitch(Vec3WA *);
 extern "C" float Angle_AbsDiffRad(float, float);
@@ -422,7 +422,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             if (t) {
                 Ent *x = t + (*(int *)(*(int *)((char *)e + 4) + 0x28) >> 16);
                 if (x->used) {
-                    int r = func_08805D50(x->id);
+                    int r = Flag_GetRareTreasure(x->id);
                     s->res = r;
                     s->res2 = r;
                 }
@@ -707,8 +707,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             if (t) {
                 Ent *x = t + (*(int *)(*(int *)((char *)e + 4) + 0x28) >> 16);
                 if (x->used == 0) {
-                    if (rare) s->res2 = s->res = func_08805D50(x->id);
-                    else s->res2 = s->res = func_08805DB4(x->id);
+                    if (rare) s->res2 = s->res = Flag_GetRareTreasure(x->id);
+                    else s->res2 = s->res = Flag_GetTreasure(x->id);
                 }
             }
         }

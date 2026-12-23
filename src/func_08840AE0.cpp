@@ -7,13 +7,13 @@ struct BattleUnitView : BattleUnit {
     int Id() const { return kind; }
 };
 
-extern "C" int func_0880BBC8(struct A *);
+extern "C" int Actor_GetVariant(struct A *);
 extern "C" {
 extern const char D_089B09C8[1], D_089B09D8[1], D_089B09EC[1], D_089B0A08[1], D_089B0A28[1], D_089B0A48[1];
-int func_088160E0(bool);
+int Sound_GetAt3State(bool);
 int Pak_PendingCount(void);
 void func_0883CC98(void);
-int func_0880BBC8(struct A *);
+int Actor_GetVariant(struct A *);
 int Chara_GetSlot(int);
 int sprintf(char *, const char *, ...);
 int MotionPak_Load(const char *, int);
@@ -30,12 +30,12 @@ int func_08840AE0(BattleUnitView *b)
 {
     char buf[0x100];
     if (b->active)
-        return func_088160E0(1) != 1;
+        return Sound_GetAt3State(1) != 1;
     if (!Pak_PendingCount()) {
         func_0883CC98();
         int n = -1;
         if (((A *)b->actor))
-            n = func_0880BBC8(((A *)b->actor));
+            n = Actor_GetVariant(((A *)b->actor));
         int id = b->Id();
         if (b->kind == 0x2D) {
             id = 0x13;

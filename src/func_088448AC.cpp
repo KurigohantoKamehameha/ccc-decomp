@@ -4,7 +4,7 @@ extern "C" {
 
 void Actor_ShowWeapon(Actor *, int, int);
 void Actor_SetHands(Actor *, int, int, int);
-void func_0880AFA0(Actor *, int);
+void Actor_SelectFace(Actor *, int);
 int Chara_GetKind(Actor *);
 
 void func_088448AC(BattleUnit *unit)
@@ -46,7 +46,7 @@ void func_088448AC(BattleUnit *unit)
         if (unitValueValue->kind != 22 && unitValueValue->kind != 8)
             enable = 1;
         if ((unsigned char)enable)
-            func_0880AFA0((Actor *)unitValueValue->actor, 1);
+            Actor_SelectFace((Actor *)unitValueValue->actor, 1);
     }
 }
 }

@@ -3,7 +3,7 @@
 #include "game/battle.h"
 struct Ls { BattleUnit *u[4]; };
 
-extern "C" { int func_08806764(int); void func_088277A0(int, int); void func_088240A4(int); void func_08824074(void); void func_08824088(void); }
+extern "C" { int Level_GetNextExp(int); void func_088277A0(int, int); void func_088240A4(int); void func_08824074(void); void func_08824088(void); }
 inline int Min(int a, int b) { if (a < b) return a; return b; }
 extern "C" int func_088562E8(int *exp, int *level)
 {
@@ -22,7 +22,7 @@ extern "C" int func_088562E8(int *exp, int *level)
         ++*level;
         g_Save.fCCC += 3;
         g_Save.fE9C += 3;
-        g_Save.fCE0 = func_08806764(*level);
+        g_Save.fCE0 = Level_GetNextExp(*level);
         Battle *b = Battle_Get();
         if (b) {
             Ls &l = (*(Ls *)b->units);

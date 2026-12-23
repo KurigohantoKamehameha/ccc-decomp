@@ -34,7 +34,7 @@ FieldObj *FieldEffect_Attach(void *a, int b, int c, int d, float f);
 void BgField_SetCurrentModelScroll(int a, float f);
 void Field_ShowObjectiveBriefly(void);
 void Field_HideObjective(void);
-int func_08806AF4(int a);
+int Save_SelectByPlayer(int a);
 int Sound_IsVoicePlaying(void *s, int a);
 void BgField_PlayAllCurrentModels(unsigned char a);
 void BgField_PlayCurrentModel(int a, unsigned char b);
@@ -201,7 +201,7 @@ int *ScriptOp_Field(Script *s)
     case 22:
         {
             int off = s->pc[2];
-            int id = func_08806AF4(*(int *)(s->base + off));
+            int id = Save_SelectByPlayer(*(int *)(s->base + off));
             if (Sound_IsVoicePlaying(g_Sound, id)) return 0;
         }
         s->pc += 3;
@@ -209,7 +209,7 @@ int *ScriptOp_Field(Script *s)
     case 23:
         {
             int off = s->pc[2];
-            int id = func_08806AF4(*(int *)(s->base + off));
+            int id = Save_SelectByPlayer(*(int *)(s->base + off));
             if (!Sound_IsVoicePlaying(g_Sound, id)) return 0;
         }
         s->pc += 3;

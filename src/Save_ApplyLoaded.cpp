@@ -1,0 +1,30 @@
+extern "C" {
+#include "game/save.h"
+extern void *g_Sound;
+void Save_StartNewGamePlus(void);
+void Sound_SetBgmLevel(void *, unsigned char);
+void Sound_SetVoiceLevel(void *, unsigned char);
+inline void SetA(void *s, int v) { Sound_SetBgmLevel(s, v); }
+inline void SetB(void *s, unsigned char v) { Sound_SetVoiceLevel(s, v); }
+void Binder_UseSavedData(bool);
+void Save_ApplyLoaded(void)
+{
+    g_GameState.flags = 0;
+    if (g_Save.f5C & 4) {
+        g_Save.f5C &= ~4;
+        Save_StartNewGamePlus();
+        g_GameState.f8 = 0x47;
+    } else if (2 & g_Save.f5C) {
+        g_GameState.f8 = g_Save.f30;
+        g_GameState.f10 = g_Save.f34;
+    } else
+        g_GameState.f8 = g_Save.f64;
+    g_GameState.fC = -1;
+    SetA(g_Sound, (unsigned char)g_Save.config.f48);
+    SetB(g_Sound, g_Save.config.f4C);
+    if (g_Save.f5C & 1)
+        g_GameState.flags |= 0x800;
+    g_Save.f5C &= ~3;
+    Binder_UseSavedData(g_Save.config.f58 != 0);
+}
+}

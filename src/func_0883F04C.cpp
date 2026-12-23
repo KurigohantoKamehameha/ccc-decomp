@@ -5,7 +5,7 @@ struct R { int f0; BattleUnit *f4; int f8, fC, f10, f14, f18; V v; unsigned char
 struct Bb { unsigned char f0; int f4, f8, fC, f10, f14, f18, f1C; unsigned char f20; int f24, f28, f2C, f30, f34, f38; float f3C; int f40; int Is20() const { return f20; } };
 
 extern "C" { float func_08864344(BattleUnit *); int func_088644DC(BattleUnit *); unsigned char func_08828D54(int, int, Bb *, int *); int func_0886CE54(BattleUnit *, int, int); void func_088570F4(struct BattleHud *, int, int, int, int, int, int); int func_08865C80(BattleUnit *, int, int, int, int, int, int, int, int); int func_0884BDEC(BattleUnit *); void func_08849554(BattleUnit *, int, int);
-void func_08857678(struct BattleHud *, int, int, int, int, int, int, int); void func_08841D80(BattleUnit *); int func_088251EC(int, Actor *, int); void func_088272C4(Actor *, int); void func_088635E8(BattleUnit *); void func_08842A90(BattleUnit *, R); void Flag_Split(int, int *, int *); }
+void func_08857678(struct BattleHud *, int, int, int, int, int, int, int); void func_08841D80(BattleUnit *); int func_088251EC(int, Actor *, int); void Chara_AddMp(Actor *, int); void func_088635E8(BattleUnit *); void func_08842A90(BattleUnit *, R); void Flag_Split(int, int *, int *); }
 inline void AddC(int &a, int v) { a += v; }
 inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
 inline bool Any(BattleUnit *u, int f) { int n = 0; for (int i = 0; i < 7; i++) if (Bt((const int (*)[3])((int *)&u->effects), i, f)) n++; return n > 0; }
@@ -77,7 +77,7 @@ extern "C" void func_0883F04C(BattleUnit *a, BattleUnit *t, R r, Bb b)
             if (ok && b.f4 == 1 && Any(t, 0x16))
             {
                 int v = func_088251EC(b.f10, a->actor, 1);
-                func_088272C4(t->actor, v);
+                Chara_AddMp(t->actor, v);
                 Battle *bt = Battle_Get();
                 if (bt)
                     func_08857678(bt->hud, t->side, -1, v, 0xC, 0, 0, 0);

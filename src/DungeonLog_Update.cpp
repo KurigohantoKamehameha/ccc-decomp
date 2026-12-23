@@ -9,7 +9,7 @@ void Sound_PlayVoice(void *, int, int, int, int, int);
 void Mob_Play(Mob *, int, int, int);
 void Mob_Update(Mob *);
 void Mob_UpdateParts(void *, int, int, int);
-int func_088160E0(int);
+int Sound_GetAt3State(int);
 int Sound_IsChannelStarted(void *, int);
 }
 static inline void PlayVoice(int id, bool k)
@@ -35,7 +35,7 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
         break;
     case 2: {
         bool waiting = false;
-        int playing = func_088160E0(1);
+        int playing = Sound_GetAt3State(1);
         if (s->lineTime == -3 || s->lineTime == -2 || s->lineTime == -1 || s->f1394 >= s->lineTime) {
             if (s->lineTimer == -1) {
                 if (s->lineTime == -1 && Sound_IsChannelStarted(g_Sound, 1)) break;

@@ -10,8 +10,8 @@ typedef struct {
 extern int FieldEffect_CountByActor(const char *);
 extern NamedEffect *FieldEffect_GetByActor(const char *, int);
 extern void FieldEffect_Delete(NamedEffect *);
-extern void func_08808DB8(Actor *);
-extern void func_08808CC4(Actor *);
+extern void ActorMgr_Unlink(Actor *);
+extern void ActorMgr_Link(Actor *);
 extern unsigned int *AreaShape_FindByActor(Actor *);
 
 void func_088217C8(const char *name, int enabled)
@@ -27,12 +27,12 @@ void func_088217C8(const char *name, int enabled)
             if (effect && (effect->kind == 0x11F4000 || effect->kind == 0x11F4002))
                 FieldEffect_Delete(effect);
         }
-        func_08808DB8(actor);
+        ActorMgr_Unlink(actor);
         unsigned int *flags = AreaShape_FindByActor(actor);
         if (flags) *flags |= 1;
     } else {
         if (!(actor->flags & 0x20)) return;
-        func_08808CC4(actor);
+        ActorMgr_Link(actor);
         unsigned int *flags = AreaShape_FindByActor(actor);
         if (flags) *flags &= ~1u;
     }

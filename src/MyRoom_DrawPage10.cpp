@@ -9,7 +9,7 @@ extern "C" {
 extern Pos g_LayoutTextScale; extern Save g_Save; extern const char D_089BD0A8[1]; extern const char *D_08A295B8[12]; extern int D_08A295E8[12];
 ColorValue Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_DrawText(Layout *, Pos *, Pos *, void *, unsigned int, int, int);
-void MyRoom_HighlightPart(Obj *, int, bool); int Actor_FindById(int); int func_0880B5BC(int); int func_0880B5C4(int);
+void MyRoom_HighlightPart(Obj *, int, bool); int Actor_FindById(int); int Actor_GetGlassColorId(int); int Actor_GetLegColorId(int);
 }
 extern "C" void MyRoom_DrawPage10(Obj *s)
 {
@@ -29,8 +29,8 @@ extern "C" void MyRoom_DrawPage10(Obj *s)
             int r = Actor_FindById(g_Save.f8);
             if (r) {
                 switch (s->mode) {
-                case 6: if (i + 1 == func_0880B5BC(r)) off = true; break;
-                case 10: case 8: if (i + 1 == func_0880B5C4(r)) off = true; break;
+                case 6: if (i + 1 == Actor_GetGlassColorId(r)) off = true; break;
+                case 10: case 8: if (i + 1 == Actor_GetLegColorId(r)) off = true; break;
                 }
             }
             if (off) { col.c.r = 0x96; col.c.g = 0x96; col.c.b = 0x96; }

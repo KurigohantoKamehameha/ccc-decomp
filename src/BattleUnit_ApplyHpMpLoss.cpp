@@ -6,6 +6,6 @@ extern "C" void BattleUnit_ApplyHpMpLoss(BattleUnit *unit, int hp, int mp)
         hp = 0;
         mp = 0;
     }
-    func_08826DDC(unit->actor, (int)(0u - hp));
-    func_088272C4(unit->actor, (int)(0u - mp));
+    Chara_AddHp(unit->actor, (int)(0u - hp));
+    Chara_AddMp(unit->actor, (int)(0u - mp));
 }

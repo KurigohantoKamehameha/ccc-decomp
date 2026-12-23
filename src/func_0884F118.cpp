@@ -11,7 +11,7 @@ int func_088337EC(int, int);
 int func_08833854(int, int);
 void func_08841760(BattleUnit *, int);
 int Chara_GetMaxHp(int);
-void func_08826D0C(int, int);
+void Chara_SetHp(int, int);
 void func_08857ABC(void *, const char *, int);
 void func_08857E60(void *);
 void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
@@ -76,7 +76,7 @@ extern "C" bool func_0884F118(Battle *b, bool quick)
             BattleUnit *u = l.At(who);
             int hp = Chara_GetMaxHp(((int)u->actor));
             hp = (int)((hp * b->f3D8[who]) / 100.0f);
-            func_08826D0C(((int)u->actor), hp);
+            Chara_SetHp(((int)u->actor), hp);
         }
     }
     bool q_any = n > 0;

@@ -7,7 +7,7 @@ extern "C" {
 extern GS g_GameState;
 extern const int D_089BBFF0[1], D_089BBFF4[1];
 extern const char D_089BC01C[1], D_089BC024[1];
-bool func_08805724(void);
+bool Event_IsActive(void);
 Img *TexBank_GetImage(int);
 #define SP(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
 void Gfx_DrawSprite(SP(int, int, int, int, int, int, float, float, float, float, float));
@@ -39,7 +39,7 @@ extern "C" void HuntingHud_DrawCounts(HuntingHud *o)
 {
     if (!(o->flags & 2)) return;
     if (o->flags & 4) return;
-    if (func_08805724()) return;
+    if (Event_IsActive()) return;
     if (!(g_GameState.f4 & 0x10)) return;
     Img *im = TexBank_GetImage(0x1000000);
     if (im) Gfx_DrawSprite(SP(0xC8FFFFFF, 0, 0, 0x1000000, 0, 0, im->x + 183, im->y + 5, 1.0f, 1.0f, 0.0f));

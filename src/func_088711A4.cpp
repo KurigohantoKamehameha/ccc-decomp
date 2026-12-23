@@ -9,11 +9,11 @@ struct BattleUnitView : BattleUnit {
 extern "C" {
 bool func_0886C54C(int, bool);
 int Chara_GetMaxHp(Actor *);
-int func_08826B4C(Actor *);
+int Chara_GetHp(Actor *);
 int func_08827F80(Actor *);
 void BattleUnit_ApplyHpMpLoss(BattleUnitView *, int, int);
-void func_08826DDC(Actor *, int);
-void func_08826D0C(Actor *, int);
+void Chara_AddHp(Actor *, int);
+void Chara_SetHp(Actor *, int);
 void func_0886C598(BattleUnitView *);
 }
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
@@ -27,13 +27,13 @@ extern "C" void func_088711A4(BattleUnitView *s, bool side)
             int mp = 0;
             if (s->Has(1)) {
                 loss = (int)((float)(Chara_GetMaxHp(s->actor) * s->f14C) / 100.0f);
-                if (func_08826B4C(s->actor) - loss <= 0)
-                    loss = func_08826B4C(s->actor) - 1;
+                if (Chara_GetHp(s->actor) - loss <= 0)
+                    loss = Chara_GetHp(s->actor) - 1;
                 mp = loss;
             } else if (s->Has(2)) {
                 loss = (int)((float)(s->turnDamage * s->f14C) / 100.0f);
-                if (func_08826B4C(s->actor) - loss <= 0)
-                    loss = func_08826B4C(s->actor) - 1;
+                if (Chara_GetHp(s->actor) - loss <= 0)
+                    loss = Chara_GetHp(s->actor) - 1;
             } else if (s->Has(4) || s->Has(0x20)) {
                 loss = -1;
                 Battle *b = Battle_Get();
@@ -45,8 +45,8 @@ extern "C" void func_088711A4(BattleUnitView *s, bool side)
                 loss = v;
                 if (s->Has(4) && s->f150 > 0)
                     loss = v * s->f150;
-                if (func_08826B4C(s->actor) - loss <= 0)
-                    loss = func_08826B4C(s->actor) - 1;
+                if (Chara_GetHp(s->actor) - loss <= 0)
+                    loss = Chara_GetHp(s->actor) - 1;
             }
             if (s->f144 != 3) {
                 if (--s->f148 < 0)
@@ -63,7 +63,7 @@ extern "C" void func_088711A4(BattleUnitView *s, bool side)
                 }
             }
             if (mp > 0) {
-                func_08826DDC(s->f4->actor, mp);
+                Chara_AddHp(s->f4->actor, mp);
                 int show = 1;
                 if (side && ((BattleUnitView *)s->f4)->Side() && ((BattleUnitView *)s->f4)->Side() != 2)
                     show = 0;
@@ -72,8 +72,8 @@ extern "C" void func_088711A4(BattleUnitView *s, bool side)
                     s->f4->f136C += mp;
                 }
             }
-            if (func_08826B4C(s->actor) <= 0)
-                func_08826D0C(s->actor, 1);
+            if (Chara_GetHp(s->actor) <= 0)
+                Chara_SetHp(s->actor, 1);
         }
         if (ended)
             func_0886C598(s);

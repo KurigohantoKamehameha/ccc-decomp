@@ -8,18 +8,18 @@ extern "C" Actor *Actor_FindByKind(int);
 
 
 extern int g_Sound;
-int func_08805724(int);
+int Event_IsActive(int);
 void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3A *);
 void Sound_PlaySeAtPos(int, int, Vec3A *, float, float, float, float);
 void Actor_SetPosVec(Actor *, Vec3A *);
 void func_0882A3C8(Actor *, int);
-void func_08808CC4(Actor *);
-void func_0880BAC0(Actor *, int, int, int, int);
-void func_088178F0(Actor *, int, int);
+void ActorMgr_Link(Actor *);
+void Actor_StartOverlay(Actor *, int, int, int, int);
+void Actor_SetAction(Actor *, int, int);
 int Chara_GetMaxHp(Actor *);
-void func_08826D0C(Actor *, int);
-int Chara_GetHp(Actor *);
-void func_088271B0(Actor *, int);
+void Chara_SetHp(Actor *, int);
+int Chara_GetMaxMp(Actor *);
+void Chara_SetMp(Actor *, int);
 
 static inline void PlaySpawnSound(Vec3A &origin, const Vec3A *position)
 {
@@ -31,7 +31,7 @@ void func_08829E4C(Actor *actor)
 {
     if (Flag_Get(73)) return;
     if (!(actor->flags & 0x40000000)) return;
-    if (actor->f78 == -1 || func_08805724(actor->f78)) return;
+    if (actor->f78 == -1 || Event_IsActive(actor->f78)) return;
     if (--actor->f74 > 0) return;
     Actor *player = Actor_FindByKind(0);
     if (player) {
@@ -51,12 +51,12 @@ void func_08829E4C(Actor *actor)
     }
     Actor_SetPosVec(actor, &actor->spawnPos);
     func_0882A3C8(actor, 0);
-    func_08808CC4(actor);
+    ActorMgr_Link(actor);
     actor->flags &= ~0x40000080u;
-    func_0880BAC0(actor, 10, 3, 0, -1);
-    func_088178F0(actor, 0, 0);
-    func_08826D0C(actor, Chara_GetMaxHp(actor));
-    func_088271B0(actor, Chara_GetHp(actor));
+    Actor_StartOverlay(actor, 10, 3, 0, -1);
+    Actor_SetAction(actor, 0, 0);
+    Chara_SetHp(actor, Chara_GetMaxHp(actor));
+    Chara_SetMp(actor, Chara_GetMaxMp(actor));
     actor->f70 = 5;
     actor->fE4 = 0;
     actor->flags |= 0x2000;

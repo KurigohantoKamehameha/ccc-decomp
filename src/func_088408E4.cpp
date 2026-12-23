@@ -5,7 +5,7 @@ extern "C" {
 extern void *g_Sound;
 extern const char D_089B099C[1], D_089B09B4[1];
 void func_08840D88(BattleUnit *);
-int func_0880BBC8(int);
+int Actor_GetVariant(int);
 int Chara_GetSlot(int);
 int sprintf(char *, const char *, ...);
 void func_08893FE4(int);
@@ -19,7 +19,7 @@ void func_088408E4(BattleUnit *s)
     func_08840D88(s);
     int n = -1;
     if (((int)s->actor))
-        n = func_0880BBC8(((int)s->actor));
+        n = Actor_GetVariant(((int)s->actor));
     if (n < 0) {
         if (s->kind == 0x2D)
             sprintf(path, D_089B099C, Chara_GetSlot(0x13), 1);

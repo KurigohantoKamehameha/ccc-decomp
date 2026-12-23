@@ -5,7 +5,7 @@ extern "C" char D_08B64BB0[1], D_08B64980[1];
 extern "C" C *D_08A289A8;
 extern "C" void ResTable_Remove(int);
 extern "C" void Mob_Delete(int);
-extern "C" void func_088076D8(int);
-extern "C" void func_088076F4(int);
-extern "C" void func_08807710(int);
-extern "C" void GameOver_Unload(void){ if (D_08A289A8) { LayoutRes_Unload(0x3D); LayoutRes_Unload(0x3E); TexBank_Free(0x114); ResTable_Remove(0x1A); Mob_Delete(D_08A289A8->f48); Mob_Delete(D_08A289A8->f4C); delete D_08A289A8; D_08A289A8 = 0; func_088076D8(-1); func_088076F4(-1); func_08807710(-1); } }
+extern "C" void GameUi_SetNamePlateLayer(int);
+extern "C" void GameUi_SetDialogTextLayer(int);
+extern "C" void GameUi_SetDialogFrameLayer(int);
+extern "C" void GameOver_Unload(void){ if (D_08A289A8) { LayoutRes_Unload(0x3D); LayoutRes_Unload(0x3E); TexBank_Free(0x114); ResTable_Remove(0x1A); Mob_Delete(D_08A289A8->f48); Mob_Delete(D_08A289A8->f4C); delete D_08A289A8; D_08A289A8 = 0; GameUi_SetNamePlateLayer(-1); GameUi_SetDialogTextLayer(-1); GameUi_SetDialogFrameLayer(-1); } }

@@ -310,14 +310,14 @@ int *ScriptOp_Motion(Script *s)
     }
     case 68: {
         int i = Script_Arg(s, s->pc[1]);
-        Difficulty_GetRates(&x, &y);
+        MessageSpeed_GetRates(&x, &y);
         TextTask_SetF4(&((RenderTask *)s->owner->tasks)[i], x);
         s->pc += 2;
         break;
     }
     case 69: {
         int i = Script_Arg(s, s->pc[1]);
-        Difficulty_GetRates(&x, &y);
+        MessageSpeed_GetRates(&x, &y);
         TextTask_SetF8(&((RenderTask *)s->owner->tasks)[i], y);
         s->pc += 2;
         break;

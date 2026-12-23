@@ -38,10 +38,10 @@ void Gfx_SetLinearFilter(void);
 void Gfx_SetNearestFilter(void);
 float Actor_GetYaw(Actor *);
 int FieldObj_IsEnabledId(int);
-int func_08805DB4(int);
+int Flag_GetTreasure(int);
 FieldObj *FieldObj_FindByFlags(unsigned, int);
-int func_08805D50(int);
-int func_08805EC8(int);
+int Flag_GetRareTreasure(int);
+int Flag_GetDoor(int);
 int FieldObj_IsReliefId(int);
 int FieldObj_IsShinjiWallOrRoadblock(int);
 Actor *Actor_FindByKind(int);
@@ -243,7 +243,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
             int col = colA;
             switch (e->type) {
             case 0: {
-                int state = func_08805DB4(e->id);
+                int state = Flag_GetTreasure(e->id);
                 if (show || state) {
                     FieldObj *obj = FieldObj_FindByFlags(0x1000, marks->e[i].obj);
                     if (obj && !(obj->flags & 0x10000)) {
@@ -256,7 +256,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                 break;
             }
             case 1: {
-                int state = func_08805D50(e->id);
+                int state = Flag_GetRareTreasure(e->id);
                 if (show || state) {
                     FieldObj *obj = FieldObj_FindByFlags(0x1000, marks->e[i].obj);
                     if (obj && !(obj->flags & 0x10000)) {
@@ -278,7 +278,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
             }
             case 5: {
                 int gx = (int)((e->x - ox) / scale), gz = (int)((e->z - oz) / scale);
-                if (!func_08805EC8(e->id) && (show || SaveBit_Get(area, gx, gz))) MARK(D_089BC36C, SX(dx), SY(dy), marks->e[i].angle);
+                if (!Flag_GetDoor(e->id) && (show || SaveBit_Get(area, gx, gz))) MARK(D_089BC36C, SX(dx), SY(dy), marks->e[i].angle);
                 break;
             }
             case 6:
@@ -294,7 +294,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                 break;
             case 9: {
                 int gx = (int)((e->x - ox) / scale), gz = (int)((e->z - oz) / scale);
-                if (SaveBit_Get(area, gx, gz) && !func_08805EC8(marks->e[i].id)) {
+                if (SaveBit_Get(area, gx, gz) && !Flag_GetDoor(marks->e[i].id)) {
                     dx = SX(dx);
                     dy = SY(dy);
                     if (FieldObj_IsReliefId(marks->e[i].obj)) {

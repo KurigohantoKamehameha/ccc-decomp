@@ -9,7 +9,7 @@ extern char D_089BC508[1];
 extern char D_089BC530[1];
 extern char D_089BC554[1];
 extern int g_DayResult;
-int func_08805944();
+int Day_GetRound();
 int func_08893FE4();
 int func_088A2A78();
 int LayoutScript_SetLayer();
@@ -50,7 +50,7 @@ void DayResult_LoadAssets(void)
   g_DayResult = pvVar2;
   DayResult_SetupMob((int)pvVar2);
   Task_SetEnabled(g_DayResult,'\0');
-  iVar1 = func_08805944();
+  iVar1 = Day_GetRound();
   if (iVar1 != -1) {
     func_08893FE4(0);
     func_088A2A78();

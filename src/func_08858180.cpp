@@ -12,7 +12,7 @@ void func_088554BC(void *, int, V *, LocalColor *);
 int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, P2 *);
 int Flag_Get(int);
-void *func_08804A78(int, int, int *);
+void *Item_GetOwnedInCategory(int, int, int *);
 void func_08855DD8(int, int, int, int, int, int, int, int, void *, int, bool, int, int, int);
 void func_08858180(BattleHud *s)
 {
@@ -36,7 +36,7 @@ void func_08858180(BattleHud *s)
             col = c.a << 24 | 0x48300D;
         if (Flag_Get(0x42))
             col = c.a << 24 | 0x969696;
-        void *it = func_08804A78((int)((unsigned)top + i), 0, &count);
+        void *it = Item_GetOwnedInCategory((int)((unsigned)top + i), 0, &count);
         if (it) {
             func_08855DD8(a.x, a.y, b.x, b.y, d.x, d.y, e.x, e.y, it, i, s->f7F4[s->f804] == i, count, col, *(int *)&c);
             none = 0;

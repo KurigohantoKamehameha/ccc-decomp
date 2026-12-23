@@ -3,7 +3,7 @@
 extern char *g_FieldObjLists[1];
 extern char D_089BDA34[1];
 int strcmp(const char *, const char *);
-void func_08805F60(int, int);
+void Flag_SetShieldLv1(int, int);
 void FieldObj_ToggleShieldLv1(int id, int on) {
     int i;
     for (i = 0; i < 4; i++) {
@@ -12,8 +12,8 @@ void FieldObj_ToggleShieldLv1(int id, int on) {
         for (n = head->next; n != (FieldObjNode *)(g_FieldObjLists[i] + 0x230); n = n->next) {
             FieldObj *o = n->obj;
             if (strcmp(o->name, D_089BDA34) == 0 && id == o->id) {
-                if (on) { o->flags |= 0x20; func_08805F60(o->id, 1); }
-                else { o->flags &= ~0x20; func_08805F60(o->id, 0); }
+                if (on) { o->flags |= 0x20; Flag_SetShieldLv1(o->id, 1); }
+                else { o->flags &= ~0x20; Flag_SetShieldLv1(o->id, 0); }
             }
         }
     }

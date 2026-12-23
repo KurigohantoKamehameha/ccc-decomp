@@ -24,7 +24,7 @@ int SaveBit_Get(int, int, int);
 void SaveBit_Set(int, int, int);
 void Flag_SetObject(void *);
 int Flag_SetFloorObject(int, int);
-void Difficulty_GetRates(int *, int *);
+void MessageSpeed_GetRates(int *, int *);
 void PlayTime_Tick(void);
 void Money_Add(int);
 void Mem_InitHeaps(void);

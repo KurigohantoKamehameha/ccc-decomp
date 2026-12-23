@@ -4,7 +4,7 @@ extern "C" {
 extern void *g_Sound;
 extern int Pak_PendingCount(void);
 extern void Beginning_LoadAssets(Beginning *);
-extern int func_08805944(void);
+extern int Day_GetRound(void);
 extern void Mob_Play(Mob *, int, int, int);
 extern void Sound_PlaySeIndex(void *, int, int, int, int, int);
 extern int Mob_GetLength(Mob *);
@@ -28,7 +28,7 @@ extern "C" void Beginning_Update(Beginning *a0) {
         switch (a0->step) {
         case 10: {
             int s1 = 0;
-            switch (func_08805944()) {
+            switch (Day_GetRound()) {
             case 1: s1 = 0; break;
             case 2: s1 = 1; break;
             case 3: s1 = 2; break;
@@ -59,8 +59,8 @@ extern "C" void Beginning_Update(Beginning *a0) {
             int s1 = Mob_GetLength(((Mob *)a0->mob));
             if (s1 != 0) {
                 int s2 = ((Mob *)a0->mob)->time / 256;
-                int s3 = Beginning_GetRemainingCount(a0, func_08805944() - 1);
-                int d = Beginning_GetRemainingCount(a0, func_08805944()) - s3;
+                int s3 = Beginning_GetRemainingCount(a0, Day_GetRound() - 1);
+                int d = Beginning_GetRemainingCount(a0, Day_GetRound()) - s3;
                 Hud_SetRemainingDigits(a0, (int)((float)s3 + ((float)d / (float)s1) * (float)s2));
             }
             if (((Mob *)a0->mob)->flags & 2) {

@@ -9,7 +9,7 @@ extern Save g_Save;
 extern char g_GameState[1];
 extern const char D_089A7AD8[1];
 extern void *D_08B64370;
-extern void Save_Reset(void), func_08806F50(void), func_08807D94(void);
+extern void Save_Reset(void), GameState_Reset(void), ScriptContext_GetVarPtr(void);
 extern void Script_SetMemRefHandler(void (*)(void));
 extern void ParamTables_Load(void), MainMenu_LoadAssets(void), func_08894244(void), Dialog_LoadAssets(void), func_088E161C(void);
 void Game_LoadInitData(void)
@@ -17,7 +17,7 @@ void Game_LoadInitData(void)
     Init *init;
     Save *save;
     Save_Reset();
-    func_08806F50();
+    GameState_Reset();
     init = &g_ScriptContext;
     save = &g_Save;
     init->f94 = 0;
@@ -27,7 +27,7 @@ void Game_LoadInitData(void)
     init->state = g_GameState;
     init->f1C = 0;
     init->f90 = -1;
-    Script_SetMemRefHandler(func_08807D94);
+    Script_SetMemRefHandler(ScriptContext_GetVarPtr);
     D_08B64370 = File_Load(D_089A7AD8, 0, 0, -1, 0, 0);
     Field_LoadLists();
     Field_LoadParamList();
