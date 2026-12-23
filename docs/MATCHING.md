@@ -767,5 +767,6 @@ Functions that are a few instructions off are good jobs for the permuter: see to
   - Named this way: Sound_StopStream, Sound_StopVoice, Sound_StopVoiceById, Script_StopSub, Layout_IsMotionStop,
     Layout_IsMotionStopAt, InfoMatrixEx_IsMotionStop, Dialog_GetError, Heap_NewOrFail, PtrList_NewOrFail, Table_NewRowOrFail.
     The words are certain, the rest of each name is descriptive; Dialog_GetError is a guess.
-  - Likely the same, not renamed yet: the list clears func_0899EFF8 to func_0899FEF8 (func_0885368C and func_08844FB4 match
-    with one of them renamed).
+  - The 32 identical list clears from 0x0899EFF8 to 0x0899FEF8 are List_ClearNoFail_<address>. Their real names are probably
+    those of STL list members, which carry the banned word in a template argument. They are what func_0885368C and
+    func_08844FB4 needed.

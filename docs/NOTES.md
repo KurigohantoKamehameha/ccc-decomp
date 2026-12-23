@@ -1211,3 +1211,4 @@ func_0893BE80 and func_089A5238 matched with `-O2 CPP`. Two are near misses with
   Layout_IsMotionEnd (now Layout_IsMotionStop). After pulling, run `tools/split.sh` once so that asm/ has the new names. Read
   "The name of a called function changes the code" at the end of docs/MATCHING.md: it probably solves near misses above
   0x088C0000 where values are spilled to the stack around a call or a constant is built again after it.
+- The 32 list clears from 0x0899EFF8 to 0x0899FEF8 were renamed too (List_ClearNoFail_<address>). Run `tools/split.sh` again.

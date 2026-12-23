@@ -8,7 +8,7 @@ void func_08844188(S *);
 void func_0884294C(S *);
 void func_0895668C(File *);
 void File_Free(File *);
-void func_0899FE98(List<File *> *);
+void List_ClearNoFail_0899FE98(List<File *> *);
 void Actor_ShowWeapon(Actor *, int, int);
 void func_0893A76C(void *, int);
 void func_08841408(S *);
@@ -29,7 +29,7 @@ extern "C" void func_08843F70(S *s)
         File_Free(file);
         it = s->files.erase(it);
     }
-    func_0899FE98(&s->files);
+    List_ClearNoFail_0899FE98(&s->files);
     Actor_ShowWeapon(s->actor, 0, 0);
     Actor_ShowWeapon(s->actor, 1, 0);
     Actor_ShowWeapon(s->actor, 2, 0);
