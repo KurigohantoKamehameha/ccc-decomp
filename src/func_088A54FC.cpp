@@ -5,7 +5,7 @@ struct H { S *p; H(S *q) : p(q) {} };
 struct T { int flags[2]; int items[2][2]; };
 struct Item { int a, b; };
 extern const char D_089BA238[1], D_089BA250[1];
-void Layout_PlayMotion(void *, int, int, int); int Layout_IsMotionEnd(void *); void func_089A38E8(void *, int); void func_089A38A8(void *, const char *, int);
+void Layout_PlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); void func_089A38E8(void *, int); void func_089A38A8(void *, const char *, int);
 int func_08823EF8(int); void ServantParam_Copy(void *, int, int); int Var_Get(int); void Var_Set(int, int); void func_088240A4(int); int func_08806764(int); void func_08824074(void); void func_08824088(void);
 int Flag_Get(int); Item *Item_Find(int, int); void func_08804934(int, int, int);
 inline int Level(int r)
@@ -90,7 +90,7 @@ void func_088A54FC(S *s)
         break;
     case 1:
         H h(s);
-        int e = Layout_IsMotionEnd(h.p->lay);
+        int e = Layout_IsMotionStop(h.p->lay);
         S *q = h.p;
         if (e)
             func_089A38A8(q->seq, D_089BA250, 0);

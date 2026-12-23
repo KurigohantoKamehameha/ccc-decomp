@@ -13,7 +13,7 @@ int Sound_PlaySeIndex(Snd *, int, unsigned char, int, int, int);
 int Sound_LoadBank(Snd *, int);
 int Sound_FreeBank(Snd *, int);
 void func_08912D88(Snd *, int, int);
-void func_08912B70(Snd *, int, int);
+void Sound_StopVoice(Snd *, int, int);
 int func_08912D28(Snd *, int);
 void func_08912388(Snd *, int, int);
 int func_08911384(int);
@@ -21,7 +21,7 @@ void func_08912F08(Snd *);
 int func_08912F38(Snd *);
 void func_08912C04(Snd *, int, int, int);
 int func_088160E0(int);
-void func_08912538(Snd *);
+void Sound_StopStream(Snd *);
 void func_08911F14(Snd *, int, int, unsigned char, int, int, int);
 void func_08912428(Snd *, int, int, int);
 int func_08806AF4(int);
@@ -48,7 +48,7 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         x = *a;
         y = *b;
-        func_08912B70(g_Sound, x, y);
+        Sound_StopVoice(g_Sound, x, y);
         break;
     }
     case 4: {
@@ -216,7 +216,7 @@ int *ScriptOp_Sound(Script *s)
         break;
     }
     case 37:
-        func_08912538(g_Sound);
+        Sound_StopStream(g_Sound);
         s->pc += 1;
         break;
     case 38: {
@@ -254,7 +254,7 @@ int *ScriptOp_Sound(Script *s)
         break;
     }
     case 41:
-        func_08912538(g_Sound);
+        Sound_StopStream(g_Sound);
         s->pc += 1;
         break;
     }

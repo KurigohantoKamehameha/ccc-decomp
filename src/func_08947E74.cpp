@@ -1,7 +1,7 @@
 extern "C" {
 extern const char D_08A1F760[1];
 void *Heap_Get(int);
-void *Heap_New(void *, int, int, int, const char *, int);
+void *Heap_NewOrFail(void *, int, int, int, const char *, int);
 struct Anim;
 void func_0890776C(Anim *);
 void func_08907910(Anim *);
@@ -14,7 +14,7 @@ template<class T> struct R { T *p; R() {} R(T *q) { p = q; } };
 int func_08947E74(Handle *h, void *data, int unused, int *out) {
     Anim *z = 0;
     R<Anim> r(z);
-    Anim *a = (Anim *)Heap_New(Heap_Get(3), 0x10, 0x24, 0x10, D_08A1F760, 0x9D);
+    Anim *a = (Anim *)Heap_NewOrFail(Heap_Get(3), 0x10, 0x24, 0x10, D_08A1F760, 0x9D);
     { Anim *c = r.p; if (a) { func_0890776C(a); c = a; } a = c; }
     if (a && data) {
         a->f00 = data;

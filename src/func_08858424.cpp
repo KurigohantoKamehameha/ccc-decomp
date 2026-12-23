@@ -4,7 +4,7 @@ struct Panel { P2 pos; char q[0x40]; };
 struct Shake { unsigned char on; char p[0x1F]; };
 struct S { char p[0xC0]; Lay lay[2]; char q[0x360]; Panel panel[2]; char r[0x1CC]; Shake shake[2]; };
 extern "C" P2 func_0885796C(S *, Shake *);
-extern "C" int Layout_IsMotionEnd(Lay *);
+extern "C" int Layout_IsMotionStop(Lay *);
 extern "C" void Layout_Update(Lay *);
 inline void SetPos(Lay *l, const P2 &v) { P2 *d = &l->pos; *d = v; }
 extern "C" void func_08858424(S *s)
@@ -14,7 +14,7 @@ extern "C" void func_08858424(S *s)
         if (s->shake[i].on) {
             pos = func_0885796C(s, &s->shake[i]);
             SetPos(&s->lay[i], pos);
-            if (Layout_IsMotionEnd(&s->lay[i]))
+            if (Layout_IsMotionStop(&s->lay[i]))
                 s->shake[i].on = 0;
             Layout_Update(&s->lay[i]);
         }

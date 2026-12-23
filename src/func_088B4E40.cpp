@@ -30,7 +30,7 @@ extern "C" int func_08914714(SaveMenu *);
 extern "C" int func_089153CC(void *, int);
 extern "C" void func_0880731C(void);
 extern "C" void func_088B53E0(Shop *, int, int, int);
-extern "C" void func_08912B18(void *, int, int);
+extern "C" void Sound_StopVoiceById(void *, int, int);
 extern "C" void func_08912388(void *, int, int);
 
 extern "C" void func_088B4E40(Shop *shop)
@@ -47,7 +47,7 @@ extern "C" void func_088B4E40(Shop *shop)
             func_0880731C();
             shop->state = 60;
             func_088B53E0(shop, 0, 0xFF, 0x1E);
-            func_08912B18(g_Sound, 0, 0x1E);
+            Sound_StopVoiceById(g_Sound, 0, 0x1E);
             int bgm = shop->bgm;
             func_08912388(g_Sound, bgm, 0x1A);
         } else {

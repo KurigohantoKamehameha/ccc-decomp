@@ -4,7 +4,7 @@ struct S { char p[0x50]; char lay[0xFC]; char seq[0x10]; unsigned int state; Inf
 extern "C" {
 extern const char D_089B8EE0[1], D_089B8EC8[1]; extern Dlg *D_08A29B10;
 void func_089A2E18(void *, Info *); void func_089A2E10(void *, int); void func_089A2DD0(void *, const char *, int); void func_0889B5A8(S *); int func_0889B5F8(S *); int func_088BB204(int); int func_088BB250(int); int func_088BAF50(Info *, int, int);
-void Layout_PlayMotion(void *, int, bool, bool); int Layout_IsMotionEnd(void *); void Layout_ResetParts(void *); void func_08914454(void *, int); int func_08914714(Dlg *); int Se_Play(int); void func_0880779C(int); void func_08807AD8(int, int, int); int func_088B6CB4(void *, int);
+void Layout_PlayMotion(void *, int, bool, bool); int Layout_IsMotionStop(void *); void Layout_ResetParts(void *); void func_08914454(void *, int); int func_08914714(Dlg *); int Se_Play(int); void func_0880779C(int); void func_08807AD8(int, int, int); int Layout_IsMotionStopAt(void *, int);
 void func_0889C55C(S *s)
 {
     int m9 = 0;
@@ -95,7 +95,7 @@ void func_0889C55C(S *s)
     case 3:
         {
             m9 = func_0889B5F8(s);
-            if (func_088B6CB4(s->lay, m9) == 1)
+            if (Layout_IsMotionStopAt(s->lay, m9) == 1)
                 func_089A2E10(s->seq, 1);
         }
         break;
@@ -108,11 +108,11 @@ void func_0889C55C(S *s)
         }
         break;
     case 5:
-        if (Layout_IsMotionEnd(s->lay))
+        if (Layout_IsMotionStop(s->lay))
             func_089A2E10(s->seq, 1);
         break;
     case 6:
-        if (1 == Layout_IsMotionEnd(s->lay))
+        if (1 == Layout_IsMotionStop(s->lay))
             func_089A2DD0(s->seq, D_089B8EC8, 0);
         break;
     }

@@ -9,7 +9,7 @@ func_08996750: func_08996798 func_089967B0
 func_0899829C: func_0899835C
 func_088975E0: func_08897610 func_08897618 func_08897620 func_08897628 func_08897630 func_08897638 func_08897640
 func_08807D94: func_08808244 func_08808254 func_08808264 func_08808274 func_08808284 func_08808294 func_088082A4 func_088082B4 func_088082C4 func_088082D4 func_088082E4 func_088082F4 func_08808308 func_0880831C func_08808330
-func_088854A8: func_08885784 func_0888579C func_088857B4 func_088857CC func_088857E4
+InfoMatrixEx_IsMotionStop: func_08885784 func_0888579C func_088857B4 func_088857CC func_088857E4
 # Unreachable 'b .; nop' tails that splat split into their own 8-byte function.
 func_0883D008: func_0883D0FC
 func_08840294: func_088408DC

@@ -975,7 +975,7 @@
   An enum, short or long return type does not move the result out of v0.
 - func_08948EB8 (16-byte Vec at sp+0 before a Mtx at sp+0x10: the frame size gives the vector size away).
   Near misses: func_089078BC (2, the parts load and `i = 0` scheduled the other way round; tried
-  declaration, loop and local orders), func_0890B6E8 (15, the target loads D_08A29B10 into v0 and moves it
+  declaration, loop and local orders), Dialog_GetError (15, the target loads D_08A29B10 into v0 and moves it
   to a0; a local, an inline getter and a shared local do not change it), func_0890B774 and func_08912FB4
   (holder pattern: the pointer is stored to the stack slot again after the first call; one holder, two
   holders and an iterator struct do not reproduce it). bt.py does not wrap a section in extern "C" when it
@@ -1139,7 +1139,7 @@ Near misses (drafts outside the repo, instructions off after aligning both listi
 - func_0893F334, func_0894EF4C, func_088F4E08, func_08962110: 2 each.
 - func_088FB4B8 2: a nop in the delay slot and `sw a1`, ours copies a1 to a0 first.
 - func_08912388 2: ours swaps the two arguments through a2, two instructions longer.
-- func_0890B6E8 6: D_08A29B10 is loaded into v0 and moved to a0, ours loads a0 directly.
+- Dialog_GetError 6: D_08A29B10 is loaded into v0 and moved to a0, ours loads a0 directly.
 - func_089555BC 7, func_0894D680 10: the index is stored through a copy of the pool pointer made in the delay slot.
 - func_0895FC54 5, func_088E2170 6, func_088F0E1C 6, func_089A56C4 7.
 - func_088F1120 8: in switch cases 0 and 1 the data pointer belongs in a1 and the count in a0, ours are swapped.
@@ -1207,3 +1207,7 @@ func_0893BE80 and func_089A5238 matched with `-O2 CPP`. Two are near misses with
   nothing about a new match. Fix a table miss by moving the case labels, not the bodies: the bodies are already in order.
 - The name strings in rodata give three real names in src/libc: func_0898946C is `acosf`, func_089895A4 is `asinf`,
   func_089896DC is `atan2f`. They are not renamed yet.
+- 11 functions were renamed because their names change the code of their callers, among them Heap_New (now Heap_NewOrFail) and
+  Layout_IsMotionEnd (now Layout_IsMotionStop). After pulling, run `tools/split.sh` once so that asm/ has the new names. Read
+  "The name of a called function changes the code" at the end of docs/MATCHING.md: it probably solves near misses above
+  0x088C0000 where values are spilled to the stack around a call or a constant is built again after it.

@@ -10,7 +10,7 @@ void Layout_SetPartNamed(void *, const char *, int);
 void Layout_SetFlags(void *, const char *);
 void Layout_PlayMotion(void *, int, int, int);
 void func_089A2B88(void *, int);
-int Layout_IsMotionEnd(void *);
+int Layout_IsMotionStop(void *);
 void func_089A2B48(void *, const char *, int);
 void func_08899DFC(S *s)
 {
@@ -42,7 +42,7 @@ void func_08899DFC(S *s)
         func_089A2B88(s->seq, 1);
         break;
     case 1:
-        if (Layout_IsMotionEnd(s->l5))
+        if (Layout_IsMotionStop(s->l5))
             func_089A2B48(s->seq, D_089B8A98, 0);
         break;
     }

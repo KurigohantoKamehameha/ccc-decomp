@@ -15,7 +15,7 @@ extern int Sound_PlayVoice(void *, int, int, unsigned char, int, int);
 extern const char D_089B627C[1], D_089B5358[1];
 extern void func_089A0CD8(GallerySequence *, int);
 extern void func_089A0C98(GallerySequence *, const void *, int);
-extern void func_08912B70(GallerySound *, int, int);
+extern void Sound_StopVoice(GallerySound *, int, int);
 extern void func_089158C4(char *);
 extern void *memset(void *, int, unsigned);
 extern int sprintf(char *, const char *, ...);
@@ -31,7 +31,7 @@ void func_08879DF0(Gallery *gallery)
         if (--gallery->delay <= 0) {
             VoiceBank *bank = &g_Sound->bank;
             gallery->voiceId = bank->id;
-            func_08912B70(g_Sound, 0, 0);
+            Sound_StopVoice(g_Sound, 0, 0);
             func_089A0CD8(&gallery->sequence, 2);
         }
         break;

@@ -7,7 +7,7 @@ struct Part { int flags; char p[0x30]; Key k[3]; char q[0x13C]; Vec4 v; };
 struct Slot { Part part; unsigned char used, done; char p[0xE]; };
 struct S { char p[0x50]; char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60], l230[0x60], l290[0x60]; char f2F0[0xC]; char seq[0x14]; Msg msg; int f31C, f320, f324, f328, f32C; V f330; char f340[4]; int f344, f348, f34C; Slot slot[3]; };
 extern const char D_089B8B98[1], D_089B8BA4[1], D_089B8BD4[1], D_089B8BE0[1]; extern const char *D_08A28D40, *D_08A28D44, *D_08A28D48; extern V D_08B65520;
-int func_089585AC(void); void func_089A2A60(void *, S *); void Layout_Update(void *); void *func_088B8A1C(void *); Part *Layout_FindPartPtr(void *, const char *); int printf(const char *, ...); int Layout_IsMotionEnd(void *); void func_088B9FDC(void *, const char *, Slot *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); void func_088B7218(void *, const char *, V *);
+int func_089585AC(void); void func_089A2A60(void *, S *); void Layout_Update(void *); void *func_088B8A1C(void *); Part *Layout_FindPartPtr(void *, const char *); int printf(const char *, ...); int Layout_IsMotionStop(void *); void func_088B9FDC(void *, const char *, Slot *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); void func_088B7218(void *, const char *, V *);
 }
 inline void Apply(void *h, Slot *t, const char *&name)
 {
@@ -55,7 +55,7 @@ extern "C" void func_08898CE8(S *s)
                 }
             }
         }
-        if (Layout_IsMotionEnd(s->l290)) {
+        if (Layout_IsMotionStop(s->l290)) {
             s->f344 = -1;
             for (unsigned int i = 0; i < 3; i++) {
                 if (s->slot[i].used)

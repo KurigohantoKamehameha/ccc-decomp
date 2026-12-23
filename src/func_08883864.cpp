@@ -24,7 +24,7 @@ struct Screen {
 extern int D_08A29338;
 extern const char D_089B6498[1];
 extern void func_08885138(Screen *, int);
-extern int func_088854A8(Screen *, int);
+extern int InfoMatrixEx_IsMotionStop(Screen *, int);
 extern void func_089A0FEC(MenuState *, int);
 extern void func_089A0FF4(MenuState *, AssetSelection *);
 extern void func_089A0FAC(MenuState *, const char *, int);
@@ -47,7 +47,7 @@ void func_08883864(Screen *screen)
         func_089A0FEC(&screen->state, 1);
         break;
     case 1:
-        if (func_088854A8(screen, 1)) func_089A0FEC(&screen->state, 2);
+        if (InfoMatrixEx_IsMotionStop(screen, 1)) func_089A0FEC(&screen->state, 2);
         break;
     case 2: {
         AssetSelection *selection = &screen->state.selection;
@@ -88,7 +88,7 @@ void func_08883864(Screen *screen)
         InfoMatrixEx_UpdateIcons(screen);
         break;
     case 4:
-        if (func_088854A8(screen, 3)) {
+        if (InfoMatrixEx_IsMotionStop(screen, 3)) {
             func_089A0FEC(&screen->state, 0);
             screen->mode = 2;
         }
@@ -98,7 +98,7 @@ void func_08883864(Screen *screen)
         func_089A0FEC(&screen->state, 6);
         break;
     case 6:
-        if (func_088854A8(screen, 2)) func_089A0FAC(&screen->state, D_089B6498, 0);
+        if (InfoMatrixEx_IsMotionStop(screen, 2)) func_089A0FAC(&screen->state, D_089B6498, 0);
         break;
     }
 }

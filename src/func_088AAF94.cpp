@@ -8,7 +8,7 @@ struct Scroll { int a, b, c; };
 struct Save { char p[0x70]; int f70; };
 struct S { char p[0xE0]; char fE0[0x100]; int f1E0; char q0[0x2C]; char q1[0xC]; Scroll f21C; char f228[0x78]; char lay[0x60]; Surf a300[3], a3F0[2]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x10]; int state; Req req; char fD24[0xC]; char fD30[0x90]; const char *fDC0; int fDC4, fDC8, fDCC, fDD0; char r2[2]; unsigned char fDD6, fDD7, fDD8, fDD9; };
 extern int D_089BB8A4; extern Save g_Save; extern const char *D_08A28F70, *D_08A28F84, *D_08A28F98, *D_08A28F9C, *D_08A28F74, *D_08A28F80, *D_08A28F7C, *D_08A29028, *D_08A2902C; extern const char D_089BA398[1];
-void func_088A71C8(S *, int); void func_088B7E9C(void *, const char *); Item *func_088A6C00(S *, int); int func_088BCF84(Item *, int, int *); void func_088BCD88(int, int, Item **, int *); int Shop_CountOwnedEquips(S *); int func_088BCBEC(int, Item **, int *); int func_088BD140(Item *); int func_088BCB80(void); int func_088BC524(Item *); int func_088BB798(void); int func_088B6CB4(void *, int); void func_088AEFE0(S *); int func_088BC498(Item *); int func_088BC20C(int, int); int func_088BC2AC(int, int); void func_089A3BE4(void *, int); void Shop_ApplyTransaction(void *); int Layout_IsMotionEnd(void *); int func_088BB204(int); Item *func_088A6B24(S *, int); int func_088A6E4C(S *, Item *); void Se_Play(int); int func_088BCED4(Item *, int, int *); void func_088BCC3C(int, int, Item **, int *); int func_088BD0EC(int, int); int func_088BD034(int, int); void Shop_PlayCharacterVoice(S *); int func_088BB250(unsigned char); int func_088BB2F8(unsigned char); void func_088A86F8(S *); int Shop_CountOwnedItems(S *); void func_088BB03C(int *, int *, int, int); unsigned int func_088BB928(void *, int, int, unsigned char *); void func_0889CCA4(void *); void func_0889CCF4(void *, bool); void func_0889CCB0(void *); void func_0889CCBC(void *, bool); void func_089A3BEC(void *, Req *); void func_088B7218(void *, const char *, V *); int func_088BCB9C(int, Item **, int *); int func_088BD124(Item *); int func_088BCB64(void); void Layout_PlayMotion(void *, int, unsigned char, int); void func_089A3BA4(void *, const char *, int); void func_08874024(void *, int); void func_088740C8(void *, int); void func_0887402C(void *, int); const char *Chunk_Find(void *, int); void func_08873E34(void *, const char *, int); void Shop_PlayRandomVoice3(S *); void Shop_PlayRandomVoice5(S *); void func_088BD0BC(int, int); void ShopSlot_Set(void *, int, int, int, int); void func_088A7474(S *, int, int, int, int);
+void func_088A71C8(S *, int); void func_088B7E9C(void *, const char *); Item *func_088A6C00(S *, int); int func_088BCF84(Item *, int, int *); void func_088BCD88(int, int, Item **, int *); int Shop_CountOwnedEquips(S *); int func_088BCBEC(int, Item **, int *); int func_088BD140(Item *); int func_088BCB80(void); int func_088BC524(Item *); int func_088BB798(void); int Layout_IsMotionStopAt(void *, int); void func_088AEFE0(S *); int func_088BC498(Item *); int func_088BC20C(int, int); int func_088BC2AC(int, int); void func_089A3BE4(void *, int); void Shop_ApplyTransaction(void *); int Layout_IsMotionStop(void *); int func_088BB204(int); Item *func_088A6B24(S *, int); int func_088A6E4C(S *, Item *); void Se_Play(int); int func_088BCED4(Item *, int, int *); void func_088BCC3C(int, int, Item **, int *); int func_088BD0EC(int, int); int func_088BD034(int, int); void Shop_PlayCharacterVoice(S *); int func_088BB250(unsigned char); int func_088BB2F8(unsigned char); void func_088A86F8(S *); int Shop_CountOwnedItems(S *); void func_088BB03C(int *, int *, int, int); unsigned int func_088BB928(void *, int, int, unsigned char *); void func_0889CCA4(void *); void func_0889CCF4(void *, bool); void func_0889CCB0(void *); void func_0889CCBC(void *, bool); void func_089A3BEC(void *, Req *); void func_088B7218(void *, const char *, V *); int func_088BCB9C(int, Item **, int *); int func_088BD124(Item *); int func_088BCB64(void); void Layout_PlayMotion(void *, int, unsigned char, int); void func_089A3BA4(void *, const char *, int); void func_08874024(void *, int); void func_088740C8(void *, int); void func_0887402C(void *, int); const char *Chunk_Find(void *, int); void func_08873E34(void *, const char *, int); void Shop_PlayRandomVoice3(S *); void Shop_PlayRandomVoice5(S *); void func_088BD0BC(int, int); void ShopSlot_Set(void *, int, int, int, int); void func_088A7474(S *, int, int, int, int);
 }
 inline void Off(Surf *p) { p->f34 |= D_089BB8A4; }
 extern "C" void func_088AAF94(S *s)
@@ -36,7 +36,7 @@ extern "C" void func_088AAF94(S *s)
         break;
     case 2:
         s->fDD7 = 1;
-        if (Layout_IsMotionEnd(s->lay)) {
+        if (Layout_IsMotionStop(s->lay)) {
             Req *q = &s->req;
             if (q->v0 == 0) func_089A3BE4(s->seq, 3);
             else func_089A3BE4(s->seq, 4);
@@ -164,7 +164,7 @@ extern "C" void func_088AAF94(S *s)
         break;
     case 7:
         s->fDD7 = 1;
-        if (Layout_IsMotionEnd(s->lay)) {
+        if (Layout_IsMotionStop(s->lay)) {
             Req *q = &s->req;
             if (q->v7 < 0 && q->v8 < 0) func_089A3BA4(s->seq, D_089BA398, 0);
             else func_089A3BE4(s->seq, 8);
@@ -179,7 +179,7 @@ extern "C" void func_088AAF94(S *s)
         break;
     }
     case 9:
-        if (Layout_IsMotionEnd(s->lay)) {
+        if (Layout_IsMotionStop(s->lay)) {
             Req *q = &s->req;
             if (q->v0 == 0) func_089A3BE4(s->seq, 10);
             else func_089A3BE4(s->seq, 11);
@@ -273,7 +273,7 @@ extern "C" void func_088AAF94(S *s)
         break;
     case 13:
         s->fDD8 = 1;
-        if (Layout_IsMotionEnd(s->lay)) {
+        if (Layout_IsMotionStop(s->lay)) {
             Req r = s->req;
             if (r.v0 == 0 && (r.v7 | r.v8) >= 0) {
                 Shop_ApplyTransaction(s->f228);
@@ -302,7 +302,7 @@ extern "C" void func_088AAF94(S *s)
         break;
     }
     case 15:
-        if (Layout_IsMotionEnd(s->lay)) func_089A3BE4(s->seq, 16);
+        if (Layout_IsMotionStop(s->lay)) func_089A3BE4(s->seq, 16);
         break;
     case 16: {
         Req r = s->req;
@@ -329,14 +329,14 @@ extern "C" void func_088AAF94(S *s)
         func_089A3BE4(s->seq, 20);
         break;
     case 19:
-        if (func_088B6CB4(s->lay, 7)) {
+        if (Layout_IsMotionStopAt(s->lay, 7)) {
             Req *q = &s->req;
             if (q->v2 == 0) func_089A3BE4(s->seq, 21);
             else func_089A3BE4(s->seq, 1);
         }
         break;
     case 20:
-        if (func_088B6CB4(s->lay, 2)) func_089A3BE4(s->seq, 1);
+        if (Layout_IsMotionStopAt(s->lay, 2)) func_089A3BE4(s->seq, 1);
         break;
     case 21: {
         Req r = s->req;
@@ -353,7 +353,7 @@ extern "C" void func_088AAF94(S *s)
     }
     case 22:
         func_088AEFE0(s);
-        if (Layout_IsMotionEnd(s->lay)) func_089A3BE4(s->seq, 23);
+        if (Layout_IsMotionStop(s->lay)) func_089A3BE4(s->seq, 23);
         break;
     case 23:
         if (func_088BB204(-1)) {
@@ -406,7 +406,7 @@ extern "C" void func_088AAF94(S *s)
         }
         break;
     case 25:
-        if (Layout_IsMotionEnd(s->lay)) {
+        if (Layout_IsMotionStop(s->lay)) {
             Req r = s->req;
             r.c2 = 0;
             r.v7 = -1;

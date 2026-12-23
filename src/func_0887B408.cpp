@@ -19,7 +19,7 @@ void func_0887402C(void *, int);
 void func_08874300(void *);
 bool func_0890E9E8(Pad *, int);
 int func_088E5E20(Mob *);
-void func_08912B70(void *, int, int);
+void Sound_StopVoice(void *, int, int);
 }
 inline void Voice(int id, bool lp) { Sound_PlayVoice(g_Sound, id, 0, lp, 0, 0x7F); }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
@@ -74,7 +74,7 @@ extern "C" void func_0887B408(S *s)
         s->f54 = 0x15;
         s->f48->flags &= ~1;
         Mob_Play(s->f48, -1, 1, 0);
-        int n = func_088E5E20(s->f48); func_08912B70(g_Sound, 0, n);
+        int n = func_088E5E20(s->f48); Sound_StopVoice(g_Sound, 0, n);
         break;
     case 21:
         if (s->f48->flags & 2) s->f50 |= 1;

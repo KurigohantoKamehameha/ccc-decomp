@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 typedef unsigned int undefined4;
 typedef unsigned int uint;
-undefined4 func_089A1DF8(int *param_1, uint param_2, int param_3)
+undefined4 Table_NewRowOrFail(int *param_1, uint param_2, int param_3)
 {
   int new_var;
   void *pvVar1;

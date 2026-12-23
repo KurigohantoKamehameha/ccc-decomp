@@ -18,7 +18,7 @@ void func_08893A4C(int param_1)
   iVar2 = param_1 + 0x50;
   iVar1 = func_088B8838(iVar2,D_08A29338);
   if (iVar1 == 0) {
-    if ((*(int *)(param_1 + 0x58) == 0x13) && (iVar1 = Layout_IsMotionEnd(iVar2), iVar1 != 0)) {
+    if ((*(int *)(param_1 + 0x58) == 0x13) && (iVar1 = Layout_IsMotionStop(iVar2), iVar1 != 0)) {
       Layout_SetFlags(iVar2,D_08A29338);
       return;
     }

@@ -3,13 +3,13 @@ typedef struct {
     char pad[0x1D0], layout[0x12C], seq[0x10];
     int mode,a,b; unsigned char other,flag;
 } State;
-extern int Layout_IsMotionEnd(void *),func_088BB204(int);
+extern int Layout_IsMotionStop(void *),func_088BB204(int);
 extern void func_089A2B90(void *,Request *),func_089A2B88(void *,int);
 void func_088983A4(State *s)
 {
     switch (s->mode) {
     case 0:
-        if (Layout_IsMotionEnd(s->layout)) {
+        if (Layout_IsMotionStop(s->layout)) {
             Request r;
             r.a = s->a;
             r.d = s->flag;

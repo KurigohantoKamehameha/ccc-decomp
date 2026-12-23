@@ -2,7 +2,7 @@ extern "C" {
 #include "game/name_request.h"
 struct S { char p[0x60]; char lay[0x248]; char seq[0x10]; int state; NameRequest req; };
 extern const char D_089B7FA8[1];
-void func_089A2380(void *, int); void func_089A2314(void *, const char *, int); void Layout_PlayMotion(void *, int, int, int); int Layout_IsMotionEnd(void *); void func_088B6D5C(void *);
+void func_089A2380(void *, int); void func_089A2314(void *, const char *, int); void Layout_PlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); void func_088B6D5C(void *);
 int func_088BB204(int); int func_088BB4C0(int); int func_088BB430(int); int func_088BB508(int); int func_088BB478(int);
 void func_088910A4(S *s)
 {
@@ -68,13 +68,13 @@ void func_088910A4(S *s)
                     Se_Play(2);
                 }
             }
-            if (!moved && Layout_IsMotionEnd(s->lay) == 1)
+            if (!moved && Layout_IsMotionStop(s->lay) == 1)
                 func_089A2380(s->seq, 1);
             func_089A2388(s->seq, &r);
             break;
         }
     case 3:
-        if (Layout_IsMotionEnd(s->lay) == 1)
+        if (Layout_IsMotionStop(s->lay) == 1)
             func_089A2314(s->seq, D_089B7FA8, 0);
         break;
     }

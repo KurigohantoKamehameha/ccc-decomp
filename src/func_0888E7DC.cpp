@@ -10,7 +10,7 @@ void func_0888E79C(void *);
 void func_0888E974(void *);
 void func_0888E9CC(void *);
 void Layout_TryPlayMotion(void *, int, int, int);
-int func_088B6CB4(void *, int);
+int Layout_IsMotionStopAt(void *, int);
 void func_089A1B9C(void *, int);
 M2C_UNK Layout_Update(void *);
 void func_0888E7DC(void *arg0)
@@ -20,7 +20,7 @@ void func_0888E7DC(void *arg0)
   void *temp_s1;
   func_089A1B9C((void *) (((s8 *) arg0) + 0xB0), (s32) arg0);
   temp_s1 = (void *) (((s8 *) arg0) + 0x50);
-  if (func_088B6CB4(temp_s1, 9) != 0)
+  if (Layout_IsMotionStopAt(temp_s1, 9) != 0)
   {
     Layout_TryPlayMotion(temp_s1, 0xB, 0, 0);
   }

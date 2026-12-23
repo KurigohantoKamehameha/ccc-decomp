@@ -9,7 +9,7 @@ typedef struct {
     char pad160[0x140];
     int mode;
 } SaveMenu;
-extern int Layout_IsMotionEnd(Layout *);
+extern int Layout_IsMotionStop(Layout *);
 extern void func_088BAA7C(void *);
 extern void func_089A2DD0(void *, const char *, int);
 extern void func_089A2E10(void *, int);
@@ -26,7 +26,7 @@ void SaveMenu_UpdateOpen(SaveMenu *menu)
         func_089A2E10(menu->sequence, 1);
         break;
     case 1:
-        if (Layout_IsMotionEnd(&menu->layout)) {
+        if (Layout_IsMotionStop(&menu->layout)) {
             func_089A2DD0(menu->sequence, D_089B8EC8, 0);
         }
         break;

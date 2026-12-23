@@ -8,7 +8,7 @@ typedef struct {
 typedef struct StateHandler StateHandler;
 
 extern void Layout_Setup(Layout *, int, int, int, unsigned char, unsigned char);
-extern int Layout_IsMotionEnd(Layout *);
+extern int Layout_IsMotionStop(Layout *);
 extern void Layout_SetPartNamed(Layout *, const char *, int);
 
 typedef struct {
@@ -40,7 +40,7 @@ void Mission_UpdateMotion(Menu *menu)
         break;
     }
     case 1:
-        if (Layout_IsMotionEnd(&menu->layout) == 1) {
+        if (Layout_IsMotionStop(&menu->layout) == 1) {
             func_089A1AB4(&menu->sequence, 2);
         }
         break;

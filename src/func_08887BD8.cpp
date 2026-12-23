@@ -22,7 +22,7 @@ int func_08887B60(S *);
 int func_08887B7C(S *);
 void func_0889CAA4(void *, float, float, int, int, float, int, int);
 void func_0889CF2C(void *);
-int Layout_IsMotionEnd(void *);
+int Layout_IsMotionStop(void *);
 extern const PMF D_089B7398;
 void func_089A156C(void *, const PMF &, bool);
 }
@@ -67,7 +67,7 @@ extern "C" void func_08887BD8(S *s)
         break;
     }
     case 2:
-        if (Layout_IsMotionEnd(s->l50) == 1) func_089A156C(s->fA8C, D_089B7398, false);
+        if (Layout_IsMotionStop(s->l50) == 1) func_089A156C(s->fA8C, D_089B7398, false);
         break;
     }
 }

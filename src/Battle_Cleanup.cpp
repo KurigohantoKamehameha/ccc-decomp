@@ -7,7 +7,7 @@ extern void *D_08A27468;
 extern int g_Sound;
 void func_08858F5C(void *, int);
 void BattleMenu_Dtor(int, int);
-void func_08912B70(int, int, int);
+void Sound_StopVoice(int, int, int);
 void func_08840294(BattleUnit *, int);
 void func_0893A76C(int, int);
 void func_0884EBB0(Battle *);
@@ -29,7 +29,7 @@ void Battle_Cleanup(Battle *battle)
         BattleMenu_Dtor(battle->f3E0, 3);
         battle->f3E0 = 0;
     }
-    if (battle->f31C != -1) func_08912B70(g_Sound, 0, 0);
+    if (battle->f31C != -1) Sound_StopVoice(g_Sound, 0, 0);
     for (int i = 0; i < 4; ++i) {
         if (battle->units[i]) {
             func_08840294(battle->units[i], 3);
@@ -54,7 +54,7 @@ void Battle_Cleanup(Battle *battle)
             Sound_PlayVoice((void *)(g_Sound), (char *)(battle->f31C), 0, play, (void *)(30), 127);
         }
     } else {
-        func_08912B70(g_Sound, 0, 0);
+        Sound_StopVoice(g_Sound, 0, 0);
         func_0881E170();
     }
 }

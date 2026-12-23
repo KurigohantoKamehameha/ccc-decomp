@@ -17,7 +17,7 @@ void func_088C0140(O *o)
         func_089A43BC(o->fB0, 1);
         break;
     case 1:
-        if (Layout_IsMotionEnd(o->lay) == 1 && !func_088BBBB0(o->se))
+        if (Layout_IsMotionStop(o->lay) == 1 && !func_088BBBB0(o->se))
             func_089A437C(o->fB0, D_089BBBD0, 0);
         break;
     }

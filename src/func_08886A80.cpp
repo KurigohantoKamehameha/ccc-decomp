@@ -25,7 +25,7 @@ void FileRef_Set(void *, int, int);
 void GameState_Set(int);
 int func_088B6CEC(void *);
 void Se_Play(int);
-int Layout_IsMotionEnd(void *);
+int Layout_IsMotionStop(void *);
 void Layout_TryPlayMotion(void *, int, int, int);
 bool func_088BB204(int);
 void Layout_Release(void *);
@@ -101,7 +101,7 @@ break;
 case 3:
 if (func_088B6CEC(s->l50) == 0x24)
 Se_Play(0x19);
-if (Layout_IsMotionEnd(s->l50) == 1)
+if (Layout_IsMotionStop(s->l50) == 1)
 {
 Layout_TryPlayMotion(s->l50, 1, 1, 0);
 func_089A12B8(&s->st, 4);
@@ -124,7 +124,7 @@ Se_Play(3);
 }
 break;
 case 5:
-if (Layout_IsMotionEnd(s->l50) == 1)
+if (Layout_IsMotionStop(s->l50) == 1)
 {
 g_GameState.Off(0x20000000);
 GameState_Set(0);

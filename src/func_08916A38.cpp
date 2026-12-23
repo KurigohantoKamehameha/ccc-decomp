@@ -13,7 +13,7 @@ extern "C" int func_08916A38(S *s, int a, int b, int n)
     s->f0 = a;
     s->f4 = b;
     s->f8 = 0;
-    buf = Heap_New(Heap_Get(3), hn.v * 4, 2, 0x10, D_08A1D2C8, 0x9D);
+    buf = Heap_NewOrFail(Heap_Get(3), hn.v * 4, 2, 0x10, D_08A1D2C8, 0x9D);
     s = hs.p;
     s->f8 = buf;
     n = hn.v;

@@ -11,7 +11,7 @@ extern const PMF D_089B5358;
 extern int D_089BB8A4;
 extern const char D_089B62A8[1];
 void Layout_PlayMotion(void *, int, int, int);
-bool Layout_IsMotionEnd(void *);
+bool Layout_IsMotionStop(void *);
 const char *func_0887A238(S *, int, int);
 Rec *func_0887A15C(S *, int, int);
 void Pak_Request(const char *, int, int, int, int);
@@ -44,7 +44,7 @@ extern "C" void func_0887A770(S *s)
         func_089A0CD8(s->state, 1);
         break;
     case 1:
-        if (Layout_IsMotionEnd(s->l50) && Pak_PendingCount() == 0) {
+        if (Layout_IsMotionStop(s->l50) && Pak_PendingCount() == 0) {
             Rec *r = func_0887A15C(s, cur->e, cur->a * 2 + cur->b);
             if (r) {
                 for (int i = 0; i < r->count; i++) {
@@ -83,7 +83,7 @@ extern "C" void func_0887A770(S *s)
         func_089A0CD8(s->state, 4);
         break;
     case 4:
-        if (Layout_IsMotionEnd(s->l50)) {
+        if (Layout_IsMotionStop(s->l50)) {
             int e = cur->e, idx = cur->a * 2 + cur->b;
             Rec *r = func_0887A15C(s, e, idx);
             if (r)

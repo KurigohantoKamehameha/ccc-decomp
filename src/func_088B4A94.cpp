@@ -22,7 +22,7 @@ extern "C" int D_08A29208;
 extern "C" int D_08A29200;
 extern "C" int D_08A29204;
 extern "C" void func_0882FBE0(Camera *, int, int);
-extern "C" void func_08912538(void *);
+extern "C" void Sound_StopStream(void *);
 extern "C" int func_089564A4(void);
 extern "C" void func_089564D0(void);
 extern "C" void func_0895668C(void);
@@ -44,7 +44,7 @@ extern "C" void func_088B4A94(void)
     v.y = 10000.0f;
     v.z = 0.0f;
     D_08A27468->near = v;
-    func_08912538(g_Sound);
+    Sound_StopStream(g_Sound);
     if (func_089564A4()) func_089564D0();
     if (D_08A29208) {
         func_0895668C();

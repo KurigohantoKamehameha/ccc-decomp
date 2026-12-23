@@ -23,7 +23,7 @@ ObjFileEntry *ObjFile_ResetPackRefs(ObjFileEntry *n, int u, void *data, unsigned
     bytes = n->pack.count * 4;
     if ((flags & 0x20000) && create && release) n->packRefs = create(bytes, 16);
     else if (flags & 4) n->packRefs = Heap_NewTagged(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x2B6);
-    else n->packRefs = Heap_New(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x2BE);
+    else n->packRefs = Heap_NewOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x2BE);
     memset(n->packRefs, 0, bytes);
     return n;
 }

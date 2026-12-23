@@ -15,7 +15,7 @@ void func_089A189C(void *, const Pair *);
 void func_089A1894(void *, int);
 void Se_Play(int);
 void MainMenu_ResetAndReleaseEquip(void);
-int Layout_IsMotionEnd(void *);
+int Layout_IsMotionStop(void *);
 bool func_088BB204(int);
 bool Flag_Get(int);
 void func_089A1854(void *, const PMF &, bool);
@@ -82,14 +82,14 @@ extern "C" void func_0888C360(S *s)
         }
         break;
     case 1:
-        if (Layout_IsMotionEnd(s->l120) == 1) {
+        if (Layout_IsMotionStop(s->l120) == 1) {
             s->st.f1D = 1;
             Layout_PlayMotion(s->l120, 2, 1, 0);
             func_089A1894(&s->st, 2);
         }
         break;
     case 2:
-        if (Layout_IsMotionEnd(s->l120) == 1)
+        if (Layout_IsMotionStop(s->l120) == 1)
             func_089A1894(&s->st, 3);
         break;
     case 3:

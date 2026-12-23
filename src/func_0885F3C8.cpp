@@ -16,7 +16,7 @@ extern "C" {
 extern void *g_Sound; extern Pad g_Pad; extern float D_08A286A8;
 extern unsigned char D_08A2868C; struct G1 { unsigned char on; void Set() { on = 1; } void SetB(bool b) { on = b; } }; extern G1 D_08A286B0;
 extern const char D_089B2010[1], D_089B201C[1];
-Battle *Battle_Get(void); int Layout_IsMotionEnd(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void func_0890E89C(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
+Battle *Battle_Get(void); int Layout_IsMotionStop(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void func_0890E89C(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 void func_088B71E4(Layout *, int, P2 *); int func_08855420(int); void func_0889CAA4(BarData *, float, float, int, int, float, int, int); void func_0889CDE4(BarData *, const BarData *);
 int func_088285D0(int, int, int, int); int func_088251EC(int, int, bool); short SkillData_Get04(int); int func_088505FC(int); int func_088343BC(Battle *, int, int); int func_0884B8E0(int); int BattleUnit_Hp(int); int func_0885605C(int); void func_08856B94(int, int, int, int, int);
 int func_088286D4(int, int, int); int func_08825358(int, int, bool); int func_08806C18(int); int Flag_Get(int); Item *func_08804A78(int, int, int *); void func_08855740(int, int *, int *); int func_08855394(int);
@@ -33,7 +33,7 @@ extern "C" void func_0885F3C8(S *s)
     int n = s->f7F4;
     if (s->l60.f8 == 6)
     {
-        if (Layout_IsMotionEnd(&s->l60))
+        if (Layout_IsMotionStop(&s->l60))
         {
             if (Hit(9))
             {
@@ -246,7 +246,7 @@ extern "C" void func_0885F3C8(S *s)
     else
         if (s->l60.f8 == 7)
         {
-            if (Layout_IsMotionEnd(&s->l60))
+            if (Layout_IsMotionStop(&s->l60))
             {
                 func_08856E4C(s, false);
                 for (int i = 0; i < 3; i++)

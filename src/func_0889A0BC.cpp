@@ -30,7 +30,7 @@ struct SelectionScreen {
 extern "C" {
 extern unsigned int D_08A29338;
 extern int D_08A28D20;
-extern int Layout_IsMotionEnd(Layout *);
+extern int Layout_IsMotionStop(Layout *);
 extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
 extern void func_089A2B88(SelectionProperty *, int);
 extern void func_089A2B90(SelectionProperty *, const Selection *);
@@ -59,15 +59,14 @@ extern "C" void func_0889A0BC(SelectionScreen *screen)
 {
     switch (screen->property.phase) {
     case 0: {
-        if (!Layout_IsMotionEnd(&screen->background)) {
+        if (!Layout_IsMotionStop(&screen->background)) {
             break;
         }
-        Layout *front = &screen->front;
-        if (!Layout_IsMotionEnd(front)) {
+        if (!Layout_IsMotionStop(&screen->front)) {
             break;
         }
         Layout_TryPlayMotion(&screen->overlay, 10, 0, 0);
-        Layout_TryPlayMotion(front, 1, 0, 0);
+        Layout_TryPlayMotion(&screen->front, 1, 0, 0);
         func_089A2B88(&screen->property, 1);
         break;
     }
@@ -98,11 +97,10 @@ extern "C" void func_0889A0BC(SelectionScreen *screen)
         break;
     }
     case 2: {
-        Layout *front = &screen->front;
-        if (!Layout_IsMotionEnd(front)) {
+        if (!Layout_IsMotionStop(&screen->front)) {
             break;
         }
-        Layout_SetFlags(front, D_08A29338);
+        Layout_SetFlags(&screen->front, D_08A29338);
         Osioki_ToggleLayoutFlags(screen, 0);
         TransitionSelection next(screen->property.current);
         next.selection.enabled = 1;

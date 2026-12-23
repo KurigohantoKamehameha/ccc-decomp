@@ -24,7 +24,7 @@ extern "C" char D_089BACC8[1];
 extern "C" void Layout_Setup(void *, int, int, int, int, int);
 extern "C" void Layout_SetPartNamed(void *, int, int);
 extern "C" void Layout_PlayMotion(void *, int, int, int);
-extern "C" int Layout_IsMotionEnd(void *);
+extern "C" int Layout_IsMotionStop(void *);
 extern "C" void func_089A40F0(void *, int);
 extern "C" void func_089A40B0(void *, void *, int);
 extern "C" void StatusMenu_SetupSurfaces(void *);
@@ -53,7 +53,7 @@ extern "C" void Status_UpdateSetup(Status *s)
         break;
     }
     case 2:
-        if (Layout_IsMotionEnd(s->layout) == 1) {
+        if (Layout_IsMotionStop(s->layout) == 1) {
             s->fFA4 = 0;
             s->fFA8 = 0;
             s->fFAC = 0;

@@ -45,7 +45,7 @@ void Layout_DrawText(void *, void *, void *, void *, unsigned int, int, unsigned
 void Layout_Dtor(int, int);
 int Layout_GetPartColorNamed(void *, int, int, int);
 void *Layout_Init(void *);
-int Layout_IsMotionEnd(void *);
+int Layout_IsMotionStop(void *);
 void Layout_PlayMotion(void *, int, unsigned char, unsigned char);
 void Layout_SetFlags(void *, unsigned int);
 int Layout_SetPart(int, int, int);

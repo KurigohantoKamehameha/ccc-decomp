@@ -14,7 +14,7 @@ s32 func_08857BD8(void *arg0) {
 
     var_v0 = 1;
     if (M2C_FIELD(arg0, s32 *, 0x90C) != -1) {
-        var_v0 = Layout_IsMotionEnd(((void *)((s8 *)arg0 + 0x360))) != 0;
+        var_v0 = Layout_IsMotionStop(((void *)((s8 *)arg0 + 0x360))) != 0;
     }
     return var_v0;
 }

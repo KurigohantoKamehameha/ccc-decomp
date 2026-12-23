@@ -4,7 +4,7 @@ struct Color { int v; };
 struct L { char p[96]; };
 struct Part { const char *name; int id; };
 struct Ind;
-extern "C" { extern int D_08A29338; void Layout_Setup(L *, int, int, int, int, bool); void Layout_SetFlags(L *, int); int Layout_PlayMotion(L *, int, int, int); int Layout_IsMotionEnd(L *); void Layout_SetPartNamed(L *, const char *, int); void Layout_Draw(L *); int Layout_FindPart(L *, const char *); void Layout_ShowPartNamed(L *, const char *, int); void Layout_GetPartPos(L *, int, P2 *); Color Layout_GetPartColorNamed(L *, const char *); void Layout_DrawText(L *, P2 *, P2 *, const char *, Color, int, int); void Layout_SetPartColor(Ind *, int, Color); void func_088B81F8(L *, int); void MenuIndicator_Init(Ind *); void MenuIndicator_Draw(Ind *); void func_088B7D88(Ind *, int, Color); void func_088B7470(Ind *, P2 *); void func_088B8848(Ind *, int); int func_088B7218(L *, const char *, P2 *); void func_088B7AE0(L *, const char *, Color); void func_088B700C(L *, const char *, int, int); }
+extern "C" { extern int D_08A29338; void Layout_Setup(L *, int, int, int, int, bool); void Layout_SetFlags(L *, int); int Layout_PlayMotion(L *, int, int, int); int Layout_IsMotionStop(L *); void Layout_SetPartNamed(L *, const char *, int); void Layout_Draw(L *); int Layout_FindPart(L *, const char *); void Layout_ShowPartNamed(L *, const char *, int); void Layout_GetPartPos(L *, int, P2 *); Color Layout_GetPartColorNamed(L *, const char *); void Layout_DrawText(L *, P2 *, P2 *, const char *, Color, int, int); void Layout_SetPartColor(Ind *, int, Color); void func_088B81F8(L *, int); void MenuIndicator_Init(Ind *); void MenuIndicator_Draw(Ind *); void func_088B7D88(Ind *, int, Color); void func_088B7470(Ind *, P2 *); void func_088B8848(Ind *, int); int func_088B7218(L *, const char *, P2 *); void func_088B7AE0(L *, const char *, Color); void func_088B700C(L *, const char *, int, int); }
 struct Ind { char p[0x24]; int n; char q[0x18]; P2 f40; char r[0x10]; void SetC(Color c) { for (int i = 0; i < n; i++) func_088B7D88(this, i, c); } void SetD(Color c) { for (int i = 0; i < n; i++) Layout_SetPartColor(this, i, c); } };
 extern "C" { void *Mem_New(unsigned); void *func_088CD314(void *); }
 struct Obj { char p[0x80]; Obj() { func_088CD314(this); } static void *operator new(unsigned n) { return Mem_New(n); } };
@@ -54,7 +54,7 @@ extern "C" void func_088D0EC0(C *c)
         break;
     }
     case 1:
-        if (Layout_IsMotionEnd(&c->a)) {
+        if (Layout_IsMotionStop(&c->a)) {
             c->f5E8 = 1;
             func_089A48C0(&c->sm, D_089BCDA0, 0);
         }

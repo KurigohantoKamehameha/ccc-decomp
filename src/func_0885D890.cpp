@@ -13,7 +13,7 @@ void Layout_ShowPartNamed(void *, const char *, bool);
 void Layout_SetPartNamed(void *, const char *, int);
 void Layout_ClearFlags(void *, int);
 void Layout_PlayMotion(void *, int, int, int);
-bool Layout_IsMotionEnd(void *);
+bool Layout_IsMotionStop(void *);
 bool func_088B6C50(void *, int);
 int func_0884C410(void);
 Side func_0884C44C(int);
@@ -56,10 +56,10 @@ extern "C" void func_0885D890(S *s)
                 s->slot[i].fC = 5;
             } else if (s->slot[i].fC == 3) {
             } else if (s->slot[i].fC == 4) {
-                if (Layout_IsMotionEnd(s->l480))
+                if (Layout_IsMotionStop(s->l480))
                     s->slot[i].fC = 3;
             } else if (s->slot[i].fC == 5) {
-                if (Layout_IsMotionEnd(s->l480))
+                if (Layout_IsMotionStop(s->l480))
                     s->slot[i].fC = -1;
             }
         }

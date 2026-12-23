@@ -10,7 +10,7 @@ int func_0884BAA8(void);
 int func_088332E4(int, int);
 void func_0884D0E4(Battle *);
 void func_08856B94(Hud *, int, int, int, int);
-int Layout_IsMotionEnd(Hud *);
+int Layout_IsMotionStop(Hud *);
 void func_0885A218(Hud *);
 void func_0880B0E8(int, int);
 void func_0884FA20(Battle *, int);
@@ -39,7 +39,7 @@ void func_0883416C(Battle *b)
         if (!b->fE8)
         {
             func_08856B94(b->hud, 3, 1, 0, 1);
-            while (!Layout_IsMotionEnd(b->hud))
+            while (!Layout_IsMotionStop(b->hud))
                 func_0885A218(b->hud);
         }
         for (int i = 0; i < 4; i++)

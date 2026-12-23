@@ -4,7 +4,7 @@ extern "C" {
 extern char D_08A1D300[1];
 extern char D_08A1D334[1];
 void *Heap_Get(int);
-void *Heap_New(void *, int, int, int, const char *, int);
+void *Heap_NewOrFail(void *, int, int, int, const char *, int);
 void Heap_Free(void *, void *);
 int Mutex_Init(Mutex *);
 void func_08918B5C(Mutex *);
@@ -12,8 +12,8 @@ int sceKernelCreateEventFlag(const char *, int, int, int);
 int sceKernelDeleteEventFlag(int);
 int func_08916CBC(Obj *o);
 }
-inline void *operator new(unsigned int n, int h) { return Heap_New(Heap_Get(h), n, 2, 0x10, D_08A1D300, 0x9D); }
-inline void *operator new(unsigned int n, void *h, int l) { return Heap_New(h, n, 2, 0x10, D_08A1D300, l); }
+inline void *operator new(unsigned int n, int h) { return Heap_NewOrFail(Heap_Get(h), n, 2, 0x10, D_08A1D300, 0x9D); }
+inline void *operator new(unsigned int n, void *h, int l) { return Heap_NewOrFail(h, n, 2, 0x10, D_08A1D300, l); }
 int func_08916CBC(Obj *o) {
     int r;
     o->buf = 0;

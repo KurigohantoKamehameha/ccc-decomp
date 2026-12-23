@@ -7,7 +7,7 @@ struct S1
   char pad0[0x740];
   int f740;
 };
-extern int Layout_IsMotionEnd(S1 *, int, int);
+extern int Layout_IsMotionStop(S1 *, int, int);
 inline int inline_fn(S1 *arg0)
 {
   return arg0->f740;
@@ -22,7 +22,7 @@ extern int func_08856E04(S1 *p0)
   {
     return 0;
   }
-  int r0 = Layout_IsMotionEnd(p0, inline_fn(p0), new_var);
+  int r0 = Layout_IsMotionStop(p0, inline_fn(p0), new_var);
   if (r0 == 0)
   {
     return 0;

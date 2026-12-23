@@ -1,0 +1,89 @@
+extern "C" {
+#include "game/name_request.h"
+struct F2 { float x, y; void Set(float a, float b) { x = a; y = b; } };
+struct P2 { int x, y; };
+struct Ent { int a, b, id; };
+struct S { char p[0x44]; void *vt; int f48[6]; char lay[0x60]; char fC0[0x130]; char f1F0[0x90]; char f280[0xC]; char f28C[0xC]; int f298, f29C, f2A0, f2A4; char seq[0x14]; NameRequest req; int pad2E8[2]; F2 f2F0; int f2F8[2]; F2 f300; int f308[2]; P2 f310, f318, f320; int f328, f32C, f330, f334, f338, f33C; unsigned char f340, f341, f342; };
+extern char D_08A2C858[1]; extern void *D_08A29A48; extern int D_08A29350; extern const char D_089B8354[1], D_089B7FC0[1]; extern const Ent D_089B7FE0[70]; extern const char *D_08A28C44; extern const char D_08A28C50[1];
+void List_Init(void *, int); void func_08890BA4(void *); void Layout_Init(void *); void func_08873C34(void *); void func_0889C9AC(void *); void FileBuf_Ctor(void *); void func_089A1CC4(void *); void func_089A2170(void *); void NameEntry_LoadAssets(S *); void List_PushBack(void *, S *); void func_0890F160(S *, int);
+void Layout_Setup(void *, int, int, int, int, int); void func_088B758C(void *, const char *, int); void func_088B7F20(void *, const char *, int); void FileRef_Set(void *, int, int); void func_089A1D38(void *, int); char *Chunk_Find(void *, int); unsigned int strlen(const char *); int Table_NewRowOrFail(void *, int, int); void func_089A1FF8(void *, char **, int, int); void *memcpy(void *, const void *, unsigned int);
+void func_0889CAA4(void *, float, float, int, float, int, int, int); void func_0889CD2C(void *, const char *); void func_0889CF2C(void *); void func_089A2314(void *, const char *, int);
+}
+inline int Len(char ch) { int n = 1; unsigned char c = ch; if ((c > 0x80 && c < 0xA0) || (c >= 0xE0 && c < 0xFD)) n = 2; return n; }
+enum { ONE = 1 };
+enum { FAIL, OK };
+extern "C" S *NameEntry_Init(S *s)
+{
+    List_Init(s, 0);
+    s->vt = D_08A2C858;
+    func_08890BA4(s->f48);
+    Layout_Init(s->lay);
+    func_08873C34(s->fC0);
+    func_0889C9AC(s->f1F0);
+    FileBuf_Ctor(s->f280);
+    func_089A1CC4(s->f28C);
+    s->f298 = -1;
+    s->f29C = 0;
+    s->f2A0 = 0;
+    s->f2A4 = 0;
+    func_089A2170(s->seq);
+    s->f2F0.Set(0.0f, 0.0f);
+    s->f300.Set(0.0f, 0.0f);
+P2 z0, z1, z2; P2 *q0 = &z0, *q1 = &z1, *q2 = &z2; { int a = 0; int b = 0; s->f310.x = a; s->f310.y = b; }
+{ int a = 0; int b = 0; s->f318.x = a; s->f318.y = b; }
+{ int a = 0; int b = 0; s->f320.x = a; s->f320.y = b; }
+    s->f328 = 0;
+    s->f32C = 0;
+    s->f330 = 0;
+    s->f334 = 0;
+    s->f338 = 0;
+    s->f33C = 0;
+    s->f340 = 0;
+    s->f341 = 0;
+    s->f342 = 0;
+    NameEntry_LoadAssets(s);
+    List_PushBack(D_08A29A48, s);
+    func_0890F160(s, 7);
+    Layout_Setup(s->lay, 0x401, 0x401, 0x12D, 1, 1);
+    func_088B758C(s->lay, D_089B8354, D_08A29350);
+    func_088B7F20(s->lay, D_089B8354, 0x20);
+    s->f2A4 = s->f48[0];
+    FileRef_Set(s->f280, s->f48[1], s->f48[2]);
+    func_089A1D38(s->f28C, 70);
+    for (unsigned int i = 0; i < 70; i++) {
+        char *text = Chunk_Find(s->f280, D_089B7FE0[i].id);
+        if (text) {
+            int len = strlen(text);
+            if (len >= 3) {
+int k; int count = 0, used = 0; const char *p = text; while (len - used != 0) { k = Len(*p); used += k; p += k; count++; }
+if (Table_NewRowOrFail(s->f28C, i, count) == 1) {
+                    char *q = text;
+                    for (int j = 0; j < count; j++) {
+                        int k = Len(*q);
+                        func_089A1FF8(s->f28C, &q, i, j);
+                        q += k;
+                    }
+                }
+            }
+        }
+    }
+    NameRequest r;
+    int i;
+    r.index = s->req.index;
+    for (i = 0; i < 12; ++i) r.last[i] = s->req.last[i];
+    for (i = 0; i < 12; ++i) r.first[i] = s->req.first[i];
+    for (i = 0; i < 12; ++i) r.nick[i] = s->req.nick[i];
+    r.x = s->req.x;
+    r.y = s->req.y;
+    for (i = 0; i < 4; i++) {
+        memcpy(&r.first[i * 2], D_08A28C44, 2);
+        memcpy(&r.last[i * 2], D_08A28C44, 2);
+        memcpy(&r.nick[i * 2], D_08A28C44, 2);
+    }
+    func_089A2388(s->seq, &r);
+    func_0889CAA4(s->f1F0, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
+    func_0889CD2C(s->f1F0, D_08A28C50);
+    func_0889CF2C(s->f1F0);
+    func_089A2314(s->seq, D_089B7FC0, 0);
+    return s;
+}

@@ -19,7 +19,7 @@ extern "C" unsigned char func_08856D9C(Hud *hud)
         saved.hud = hud;
         int initial = 0;
         saved.ready = initial;
-        int complete = Layout_IsMotionEnd(hud);
+        int complete = Layout_IsMotionStop(hud);
         hud = saved.hud;
         status = saved.ready;
         if (complete && !hud->blocked) {

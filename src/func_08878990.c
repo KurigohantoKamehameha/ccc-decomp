@@ -51,7 +51,7 @@ void func_08878990(State *s)
         break;
     }
     case 1:
-        if (Layout_IsMotionEnd(s->layout)) {
+        if (Layout_IsMotionStop(s->layout)) {
             Request next;
             next.index = s->request.index;
             int active = 1;

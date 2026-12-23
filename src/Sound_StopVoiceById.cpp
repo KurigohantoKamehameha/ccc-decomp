@@ -7,8 +7,12 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_0893AD7C(void *arg0, s32 arg1) {
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x7C) + (arg1 * 0xE0)), s32 *, 8) = 0;
+void Sound_StopVoice(int, int, int);
+int func_08912CCC(void *, int);
+void Sound_StopVoiceById(s32 arg0, s32 arg1, s32 arg2) {
+    if (func_08912CCC((void *) arg0, arg1) != 0) {
+        Sound_StopVoice(arg0, M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x468), arg2);
+    }
 }
 
 #ifdef __cplusplus

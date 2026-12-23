@@ -10,7 +10,7 @@ extern char D_089BA238[1];
 extern void Layout_Setup(void *, int, int, int, void *, int), Layout_SetPartNamed(void *, int, int),
     Layout_PlayMotion(void *, int, int, void *), func_089A38E8(void *, int),
     func_089A38A8(void *, char *, void *);
-extern int Layout_IsMotionEnd(void *);
+extern int Layout_IsMotionStop(void *);
 void func_088A4FAC(State *s)
 {
     switch (s->state) {
@@ -29,7 +29,7 @@ void func_088A4FAC(State *s)
         break;
     }
     case 1:
-        if (Layout_IsMotionEnd(s->layout))
+        if (Layout_IsMotionStop(s->layout))
             func_089A38A8(s->seq, D_089BA238, 0);
         break;
     }

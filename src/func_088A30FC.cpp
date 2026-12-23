@@ -17,7 +17,7 @@ void func_088A30FC(void *arg0)
   temp_s2 = (void *) (((s8 *) arg0) + 0x50);
   if (func_088B8838(temp_s2, D_08A29338) == 0)
   {
-    if (((*((s32 *) (((s8 *) arg0) + 0x58))) == 0xD) && (Layout_IsMotionEnd(temp_s2) != 0))
+    if (((*((s32 *) (((s8 *) arg0) + 0x58))) == 0xD) && (Layout_IsMotionStop(temp_s2) != 0))
     {
       Layout_SetFlags(temp_s2, D_08A29338);
       var_a0 = 0;

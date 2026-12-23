@@ -66,7 +66,7 @@ extern "C" {
 extern void *g_Sound;
 extern GameState g_GameState;
 extern Save g_Save;
-extern void func_08912538(void *);
+extern void Sound_StopStream(void *);
 extern void func_088180B8(void);
 extern void func_0895B274(void);
 extern void func_08967D0C(Field *);
@@ -79,7 +79,7 @@ extern "C" void func_08969A04(Field *a0, Actor *a1, Actor *a2, int a3, int a4) {
     if (a0->f48 & 0x400) {
         return;
     }
-    func_08912538(g_Sound);
+    Sound_StopStream(g_Sound);
     func_088180B8();
     if (a2->f1BC0) {
         func_0895B274();

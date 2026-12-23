@@ -24,7 +24,7 @@ void Layout_PlayMotion(void *, int, int, int);
 void MenuIndicator_Init(void *);
 void func_088B8848(void *, int);
 void func_089A2E10(void *, int);
-int Layout_IsMotionEnd(void *);
+int Layout_IsMotionStop(void *);
 void func_089A2DD0(void *, const char *, int);
 void func_0889BA80(S *s)
 {
@@ -66,7 +66,7 @@ void func_0889BA80(S *s)
         func_089A2E10(s->seq, 2);
         break;
     case 2:
-        if (Layout_IsMotionEnd(s->lay) == 1)
+        if (Layout_IsMotionStop(s->lay) == 1)
             func_089A2DD0(s->seq, D_089B8EB0, 0);
         break;
     }

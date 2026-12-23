@@ -1,5 +1,3 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -9,11 +7,8 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088B6CB4(void *arg0, s32 arg1) {
-    if (arg1 == M2C_FIELD(arg0, s32 *, 8)) {
-        return Layout_IsMotionEnd(arg0);
-    }
-    return 0;
+void Script_StopSub(void *arg0, s32 arg1) {
+    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x7C) + (arg1 * 0xE0)), s32 *, 8) = 0;
 }
 
 #ifdef __cplusplus

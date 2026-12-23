@@ -19,7 +19,7 @@ int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int
 void Layout_ClearFlags(void *, int);
 void Layout_SetFlags(void *, int);
 void Layout_PlayMotion(void *, int, int, int);
-bool Layout_IsMotionEnd(void *);
+bool Layout_IsMotionStop(void *);
 void func_08856848(Msg *);
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
@@ -114,7 +114,7 @@ extern "C" void func_08859388(void)
         s->msg.f0++;
         break;
     case 1:
-        if (Layout_IsMotionEnd(l480))
+        if (Layout_IsMotionStop(l480))
             s->msg.f0++;
         break;
     case 2:

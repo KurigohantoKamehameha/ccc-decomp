@@ -20,7 +20,7 @@ What the code shows so far about Fate/Extra CCC's program structure. Function an
 
 Seven named heaps are created by `Heap_InitAll` and returned by `Heap_Get(i)`: 0 `SOUND`,
 1 `NewWork`, 2 `SYSTEM`, 3 `GDATA`, 4 `MASTER`, 5 `SERVANT`, 6 `CRI`. `Mem_New(size)` allocates from
-`GDATA` through `Heap_New`, which also records the source file and line (a debug allocator kept in the
+`GDATA` through `Heap_NewOrFail`, which also records the source file and line (a debug allocator kept in the
 release build); `Mem_Free` returns memory there. Objects are created with `Mem_New` and destroyed by
 deleting destructors (`X_Delete(obj, flags)`: run the destructor, free if `flags & 1`).
 

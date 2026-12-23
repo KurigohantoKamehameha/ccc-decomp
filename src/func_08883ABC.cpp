@@ -1,0 +1,224 @@
+struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
+union Color { struct { unsigned char r, g, b, a; }; int v; Color() {} Color(int c) { v = c; } };
+struct Surface { char p[0x50]; };
+struct Layout { char p[0x60]; };
+struct Bar { char p[0x98]; };
+struct Sel { int a, b, c; bool d, e; Sel(const Sel &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e) {} };
+struct State { char p[0x10]; int st; Sel sel; char q[0xC]; };
+extern "C" {
+extern int D_08A29338, D_08A2D920, D_08A2D940; extern P2 D_08A2D930, D_08A2D950; extern const float D_089BB8B0; extern const char *D_08A28AE8, *D_08A28AEC; extern const char D_089B6E14[1];
+void func_089A0FEC(State *, int); void func_089A0FF4(State *, const Sel *); void Layout_ClearFlags(void *, int); void Layout_SetFlags(void *, int); void Layout_PlayMotion(void *, int, bool, int); int Layout_IsMotionStop(void *); int Layout_SetPartNamed(void *, const char *, int);
+void func_088B7D88(void *, int, Color); void func_088B7470(void *, const P2 *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, P2 *); Color Layout_GetPartColorNamed(void *, const char *);
+int func_088BB204(int); int func_088BB250(bool); int func_0887BDEC(void *, int, int); int TextField_CalcHeight(int, int); void func_0889CAA4(Bar *, float, float, int, int, float, int, int); void func_0889CD2C(Bar *, const P2 *); void func_0889CF2C(Bar *); void Se_Play(int); int func_088BABA0(int *, int, int, int, int); int func_088BACA4(int *, int, int, bool); void Surface_SetResource(void *, int); void func_0887DC5C(void *); void func_0889CCBC(Bar *, int); void func_0889CCF4(Bar *, int);
+}
+struct Ind { char p[0x24]; int n; char q[0x38];
+    void SetC(Color c) { for (int i = 0; i < n; i++) func_088B7D88(this, i, c); } void Fill(Color c) { SetC(c); } };
+struct S { char p[0x50]; Layout l50, lB0, l110, l170; char p1D0[0x500]; Surface s6D0[5]; char p860[0x9B0]; State st; Ind i1240, i12A0; int f1300, f1304, f1308, f130C, f1310; char p1314[0xC]; char f1320[0x5EC]; char f190C[0x20]; char f192C[0x4894]; Bar f61C0; bool f6258; int Txt(int k, const Sel *t); };
+extern "C" { void func_08885138(S *, int); int InfoMatrixEx_IsMotionStop(S *, int); int func_088846D4(S *, int, int, int); void func_0887CF58(S *); void func_0887D188(S *); void InfoMatrixEx_UpdateIcons(S *); int func_0887D79C(S *); }
+inline int Txt(S *s, int k, const Sel *t) { return func_088846D4(s, k, s->f1304, t->c); }
+inline int S::Txt(int k, const Sel *t) { return func_088846D4(this, k, f1304, t->c); }
+extern "C" void func_08883ABC(S *s) {
+    switch (s->st.st) {
+    case 0: {
+        Sel h = s->st.sel;
+        State *t = &s->st;
+        if (!h.e) {
+            func_089A0FEC(t, 2);
+        } else {
+            Layout_ClearFlags(&s->lB0, D_08A29338);
+            Layout_ClearFlags(&s->l110, D_08A29338);
+            h.e = false;
+            func_089A0FF4(t, &h);
+            func_08885138(s, 0);
+            func_089A0FEC(t, 1);
+        }
+        break;
+    }
+    case 1:
+        if (InfoMatrixEx_IsMotionStop(s, 0)) {
+            s->f130C = 4;
+            func_089A0FEC(&s->st, 2);
+        }
+        break;
+    case 2: {
+        if (s->f6258 == true) {
+            if (s->f1304 == 0) {
+                if (InfoMatrixEx_IsMotionStop(s, 5)) s->f6258 = false;
+            }
+            else if (s->f1304 == 1) {
+                if (InfoMatrixEx_IsMotionStop(s, 10)) s->f6258 = false;
+            }
+            else if (s->f1304 == 2) {
+                if (InfoMatrixEx_IsMotionStop(s, 10)) s->f6258 = false;
+            }
+            else if (s->f1304 == 3) {
+                if (InfoMatrixEx_IsMotionStop(s, 11)) s->f6258 = false;
+            }
+        } else if (func_088BB204(-1)) {
+            int se = 7;
+            void *obj = s->f190C;
+            if (obj) {
+                if (s->f1308 == 0) {
+                    if (s->f1304 != 0) {
+                        bool ok = false;
+                        Sel *g = &s->st.sel;
+                        int k = g->a;
+                        switch (s->f1304) {
+                        case 1:
+                            switch (g->c) {
+                            case 0: if (func_0887BDEC(s->f1320, 6, k) || func_0887BDEC(s->f1320, 7, k)) ok = true; break;
+                            case 1: if (func_0887BDEC(s->f1320, 8, k) || func_0887BDEC(s->f1320, 9, k)) ok = true; break;
+                            case 2: if (func_0887BDEC(s->f1320, 10, k) || func_0887BDEC(s->f1320, 11, k)) ok = true; break;
+                            }
+                            break;
+                        case 2:
+                            switch (g->c) {
+                            case 0: if (func_0887BDEC(s->f1320, 0x15, k)) ok = true; if (func_0887BDEC(s->f1320, 0x16, k)) ok = true; break;
+                            case 1: if (func_0887BDEC(s->f1320, 0x17, k)) ok = true; if (func_0887BDEC(s->f1320, 0x18, k)) ok = true; break;
+                            case 2: if (func_0887BDEC(s->f1320, 0x19, k)) ok = true; if (func_0887BDEC(s->f1320, 0x1A, k)) ok = true; break;
+                            }
+                            break;
+                        case 3:
+                            switch (g->c) {
+                            case 0: if (func_0887BDEC(s->f1320, 12, k) || func_0887BDEC(s->f1320, 13, k)) ok = true; break;
+                            case 1: if (func_0887BDEC(s->f1320, 14, k) || func_0887BDEC(s->f1320, 15, k)) ok = true; break;
+                            }
+                            break;
+                        }
+                        if (ok) {
+                            s->f1308 = 1;
+                            func_089A0FEC(&s->st, 5);
+                            se = 0x2C;
+                            const Sel *t = g; if (!D_08A2D920) { D_08A2D920 = 1; D_08A2D930.x = D_089BB8B0; D_08A2D930.y = D_089BB8B0 + 12.0f; } int h1 = TextField_CalcHeight(func_088846D4(s, k, s->f1304, t->c), 28);
+                            func_0889CAA4(&s->f61C0, 177.0f, h1 * D_08A2D930.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
+                            P2 pos(452.0f, 58.0f);
+                            func_0889CD2C(&s->f61C0, &pos);
+                            func_0889CF2C(&s->f61C0);
+                        }
+                        Se_Play(se);
+                    }
+                }
+            }
+        } else {
+            if (func_088BB250(1)) {
+            func_089A0FEC(&s->st, 3);
+        } else {
+            func_0887CF58(s);
+            if (s->f1308 == 0) {
+                int mv = 0;
+                if (!s->f6258) mv = func_088BABA0(&s->f1304, 3, 0, 1, 0);
+                if (mv) {
+                    Se_Play(15);
+                    Sel h = s->st.sel;
+                    h.b = 0;
+                    h.c = 0;
+                    func_0887D188(s);
+                    if (s->f1304 == 0) {
+                        func_08885138(s, 5);
+                        s->f6258 = true;
+                    }
+                    else if (s->f1304 == 1) {
+                        func_08885138(s, 10);
+                        s->f6258 = true;
+                    }
+                    else if (s->f1304 == 2) {
+                        func_08885138(s, 10);
+                        s->f6258 = true;
+                    }
+                    else if (s->f1304 == 3) {
+                        func_08885138(s, 11);
+                        s->f6258 = true;
+                    }
+                    func_089A0FF4(&s->st, &h);
+                }
+                if (s->f1304 != 0) {
+                    const char *nm = D_08A28AEC;
+                    int cnt = 2;
+                    if (s->f1304 == 3) {
+                        nm = D_08A28AE8;
+                        cnt = 1;
+                    }
+                    Sel h = s->st.sel;
+                    if (func_088BACA4(&h.c, cnt, 0, true)) {
+                        if (!D_08A2D940) { D_08A2D940 = 1; D_08A2D950.x = D_089BB8B0; D_08A2D950.y = D_089BB8B0 + 12.0f; }
+                        int h1 = TextField_CalcHeight(func_088846D4(s, h.a, s->f1304, h.c), 28);
+                            func_0889CAA4(&s->f61C0, 177.0f, h1 * D_08A2D950.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
+                            P2 pos(452.0f, 58.0f);
+                            func_0889CD2C(&s->f61C0, &pos);
+                            func_0889CF2C(&s->f61C0);
+                    }
+                    Color c = Layout_GetPartColorNamed(&s->lB0, nm);
+                    s->i12A0.SetC(c);
+                    P2 p(0.0f, 0.0f);
+                    Layout_GetPartPos(&s->lB0, Layout_FindPart(&s->lB0, nm), &p);
+                    func_088B7470(&s->i12A0, &p);
+                    func_089A0FF4(&s->st, &h);
+                }
+            }
+        }
+        }
+        for (int i = 0; i < 5; i++) Surface_SetResource(&s->s6D0[i], -1);
+        if (s->f1304 == 0) InfoMatrixEx_UpdateIcons(s);
+        break;
+    }
+    case 3: {
+        State *t = &s->st;
+        if (s->f1304 == 0) func_08885138(s, 6);
+        else if (s->f1304 == 1 || s->f1304 == 2) func_08885138(s, 8);
+        else if (s->f1304 == 3) func_08885138(s, 7);
+        func_0887DC5C(s->f192C);
+        func_089A0FEC(t, 4);
+        break;
+    }
+    case 4:
+        if (s->f1304 == 0) { if (InfoMatrixEx_IsMotionStop(s, 6)) { s->f1300 = 1; s->f1304 = 0; func_089A0FEC(&s->st, 2); } }
+        else if (s->f1304 == 1 || s->f1304 == 2) { if (InfoMatrixEx_IsMotionStop(s, 8)) { s->f1300 = 1; s->f1304 = 0; func_089A0FEC(&s->st, 2); } }
+        else if (s->f1304 == 3) { if (InfoMatrixEx_IsMotionStop(s, 7)) { s->f1300 = 1; s->f1304 = 0; func_089A0FEC(&s->st, 2); } }
+        break;
+    case 5: {
+        Sel h = s->st.sel;
+        State *t = &s->st;
+        h.b = 0;
+        func_089A0FF4(t, &h);
+        Layout *l = &s->l170;
+        Layout_ClearFlags(l, D_08A29338);
+        Layout_PlayMotion(l, 0, 1, 0);
+        int id = 0x13D0005;
+        if (h.c == 1) id = 0x13D0006;
+        else if (h.c == 2) id = 0x13D0007;
+        Layout_SetPartNamed(l, D_089B6E14, id);
+        func_089A0FEC(t, 6);
+        break;
+    }
+    case 6:
+        if (Layout_IsMotionStop(&s->l170)) func_089A0FEC(&s->st, 7);
+        break;
+    case 7:
+        if (func_088BB250(1)) {
+            func_089A0FEC(&s->st, 8);
+        } else {
+            int m = TextField_CalcHeight(func_0887D79C(s), 28) - 7;
+            if (m < 0) m = 0;
+            Sel h = s->st.sel;
+            int r = func_088BACA4(&h.b, m, 0, false);
+            if (r) {
+                func_089A0FF4(&s->st, &h);
+                if (r == 1) func_0889CCBC(&s->f61C0, 1);
+                else if (r == 2) func_0889CCF4(&s->f61C0, 1);
+            }
+        }
+        break;
+    case 8:
+        Layout_PlayMotion(&s->l170, 1, 1, 0);
+        func_089A0FEC(&s->st, 9);
+        break;
+    case 9: {
+        if (Layout_IsMotionStop(&s->l170)) {
+            Layout_SetFlags(&s->l170, D_08A29338);
+            s->f1308 = 0;
+            func_089A0FEC(&s->st, 2);
+        }
+        break;
+    }
+    }
+}

@@ -8,7 +8,7 @@ Goal: write C/C++ that compiles to exactly the original instructions for functio
 - Matches go to your own folder through the batch tester (BT_ACC); save them into src/ with
   `python3 tools/collect.py FOLDER` (dedupes, saves, verifies) or `python3 tools/save.py FOLDER`, check with `python3 tools/verify_changed.py`, then commit.
 - No comments in the C code at all (no // and no /* */). Sleek code.
-- Never use the word "alloc" in any name. Allocators are Mem_New / Heap_New.
+- Never use the word "alloc" in any name. Allocators are Mem_New / Heap_NewOrFail.
 - If several people or assistants work at once, give each a separate address range and BT_ID.
 - Prefer real struct types with named fields (fXXX by offset when unknown) over pointer casts, but casts are
   fine when they match.
@@ -681,7 +681,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - The C runtime start code reads weak symbols (`extern int x __attribute__((weak)); if (&x)`), built with GCC 3.3.3 `-O3`.
 - `move a0, v0` right after an allocation, with a0 tested and v0 stored, is `new T` through an inline `operator new`
   (func_08916CBC). A pointer kept in v0, tested there and moved in the delay slot of the next call, is an `int p` that is
-  reused for the result of that call (func_0890B6E8).
+  reused for the result of that call (Dialog_GetError).
 - Clamps: `lui 1.0` before the compare means the limits are locals passed by address or reference,
   `lo = 0.0f; hi = 1.0f; m = x; k = Clamp(&m, &lo, &hi);`. In C the locals keep their stack slot after an earlier struct,
   in C++ template references move that struct up by 16 bytes (func_08919BB0, func_088F4668, Sound_PlaySe).
@@ -755,3 +755,17 @@ To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_so
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
 through tools/bt.py or tools/collect.py before it counts.
 Functions that are a few instructions off are good jobs for the permuter: see tools/permuter/linux/README.md.
+- **The name of a called function changes the code.** SNC treats a call as a rarely used path when the callee's name contains
+  `stop`, `exit`, `abort`, `error`, `fatal`, `fail` or the word banned in game names (any case, anywhere in the name). In the
+  block with that call it avoids s-registers, builds constants and `%hi` again after the call, and keeps live values on the
+  stack (`sw` before, `lw` after). A placeholder name such as `func_08912B70` hides this, and holder objects only imitate it.
+  - Test: rename one callee at a time in the draft (`Name_Stop`, with the address known to the matcher) and write the function
+    plainly. Several callees in the same block can give the same result, so check what the function does and recompile its other
+    matched callers before renaming the symbol (`tools/rename.py`, then `tools/split.sh`, `tools/build.py` and
+    `tools/verify_changed.py`).
+  - The other way round: do not give a function a name with one of these words unless the code of its callers shows it.
+  - Named this way: Sound_StopStream, Sound_StopVoice, Sound_StopVoiceById, Script_StopSub, Layout_IsMotionStop,
+    Layout_IsMotionStopAt, InfoMatrixEx_IsMotionStop, Dialog_GetError, Heap_NewOrFail, PtrList_NewOrFail, Table_NewRowOrFail.
+    The words are certain, the rest of each name is descriptive; Dialog_GetError is a guess.
+  - Likely the same, not renamed yet: the list clears func_0899EFF8 to func_0899FEF8 (func_0885368C and func_08844FB4 match
+    with one of them renamed).

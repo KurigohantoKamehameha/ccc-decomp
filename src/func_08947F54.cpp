@@ -22,7 +22,7 @@ extern "C" bool func_08947F54(S *s, int id, int unused, int *out, bool hi)
     } else {
         T *z = 0;
         ra.p = z;
-        void *m = Heap_New(Heap_Get(3), 0x30, 0x25, 16, D_08A1F760, 0x9D);
+        void *m = Heap_NewOrFail(Heap_Get(3), 0x30, 0x25, 16, D_08A1F760, 0x9D);
         T *res = ra.p;
         if (m) res = new (m) T;
         s->fC = res;

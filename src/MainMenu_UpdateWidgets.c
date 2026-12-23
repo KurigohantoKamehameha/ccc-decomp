@@ -21,7 +21,7 @@ void MainMenu_UpdateWidgets(Layout *widgets)
     Layout *widget = &widgets[index];
     do {
         Layout_Update(widget);
-        if (Layout_IsMotionEnd(widget) == 1) {
+        if (Layout_IsMotionStop(widget) == 1) {
             float x = (float)(rand() & -2048) * 2.1420419216156006e-07f + 10.0f;
             float y = (float)(rand() & -2048) * 1.1129304766655e-07f;
             Position *point = &position;

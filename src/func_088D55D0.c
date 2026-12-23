@@ -19,7 +19,7 @@ void func_088D55D0(O *o)
         break;
     case 1:
         func_088D574C(o);
-        if (Layout_IsMotionEnd(o->lay) == 1)
+        if (Layout_IsMotionStop(o->lay) == 1)
             func_089A4C38(o->fB0, 2);
         break;
     case 2:

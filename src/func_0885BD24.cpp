@@ -4,7 +4,7 @@ struct Battle { char p[0x324]; int f324; };
 extern "C" {
 Battle *Battle_Get(void);
 bool func_08856D9C(S *);
-bool Layout_IsMotionEnd(void *);
+bool Layout_IsMotionStop(void *);
 void Layout_PlayMotion(void *, int, int, int);
 extern int D_08A286AC;
 extern void *g_Sound;
@@ -39,7 +39,7 @@ extern "C" void func_0885BD24(S *s)
                 }
             }
         } else if (s->f740 == 0 || s->f740 == 1) {
-            if (Layout_IsMotionEnd(s)) {
+            if (Layout_IsMotionStop(s)) {
                 if (s->f83C & 1) {
                     s->f83C &= ~1;
                     s->f83C |= 2;
@@ -63,7 +63,7 @@ extern "C" void func_0885BD24(S *s)
                 } else if (s->f83C & 2) {
                     if (D_08A286AC == 0x62)
                         Play(0x77, false);
-                    if (Layout_IsMotionEnd(s->l3C0))
+                    if (Layout_IsMotionStop(s->l3C0))
                         s->f83C = 0;
                     D_08A286AC++;
                 } else {

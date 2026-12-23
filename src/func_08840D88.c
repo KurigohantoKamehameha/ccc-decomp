@@ -24,7 +24,7 @@ typedef struct {
 extern void func_088F80EC(void *), func_088F8384(Model *, int, void *), func_08843434(State *, int),
     func_0895668C(void *), File_Free(void *);
 extern void Layout_Release(void *), TexBank_Free(int), ResTable_Remove(int), LayoutRes_Unload(int),
-    func_08912B70(void *, int, void *), func_0890D438(int, void *);
+    Sound_StopVoice(void *, int, void *), func_0890D438(int, void *);
 extern void *g_Sound;
 void func_08840D88(State *s)
 {
@@ -44,7 +44,7 @@ void func_08840D88(State *s)
         TexBank_Free(0x1F7);
         ResTable_Remove(0x7D1);
         LayoutRes_Unload(0x7D9);
-        func_08912B70(g_Sound, 1, 0);
+        Sound_StopVoice(g_Sound, 1, 0);
     }
     func_0890D438(0x200, 0);
     Actor *actor = s->actor;

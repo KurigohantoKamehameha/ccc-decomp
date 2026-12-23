@@ -7,7 +7,7 @@ int func_088BB508(int);
 int func_088BB2F8(int);
 int func_088BB838(int);
 int func_088B6CEC(void *);
-int Layout_IsMotionEnd(void *);
+int Layout_IsMotionStop(void *);
 void Layout_PlayMotion(void *, int, int, int);
 void func_089A40F0(void *, int);
 void func_089A40B0(void *, const char *, int);
@@ -80,7 +80,7 @@ void func_088B1970(S *s)
             else if (s->fA8 == 1)
                 s->fA8 = 0;
         }
-        if (Layout_IsMotionEnd(s->lay))
+        if (Layout_IsMotionStop(s->lay))
             func_089A40F0(s->seq, 0);
         break;
     }

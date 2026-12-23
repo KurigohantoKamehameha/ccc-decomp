@@ -19,7 +19,7 @@ extern char D_089B5358[1];
 extern void Layout_Setup(void *, int, int, int, int, int), Layout_SetPartNamed(void *, int, int),
     Layout_PlayMotion(void *, int, int, void *), func_089A0CD8(void *, int),
     func_089A0C98(void *, char *, void *);
-extern int Layout_IsMotionEnd(void *);
+extern int Layout_IsMotionStop(void *);
 extern int D_089BB8A4;
 extern void Surface_SetResource(void *, int);
 extern void func_08879F28(State *, int);
@@ -61,7 +61,7 @@ void func_08879724(State *s)
             break;
         }
     case 1:
-        if (Layout_IsMotionEnd(s->layout)) {
+        if (Layout_IsMotionStop(s->layout)) {
             Layout_TryPlayMotion(s->layout, 1, 1, 0);
             func_089A0C98(s->seq, D_089B5358, 0);
         }

@@ -8,7 +8,7 @@ extern float D_08A286A8;
 extern void *g_Sound;
 int func_0884BFF0(void);
 Battle *Battle_Get(void);
-bool Layout_IsMotionEnd(void *);
+bool Layout_IsMotionStop(void *);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 void Layout_Update(void *);
 void func_0885BD24(S *);
@@ -32,7 +32,7 @@ extern "C" void func_0885A218(S *s)
     if (s->f740 != -1) {
         if (func_0884BFF0()) {
             Battle *b = Battle_Get();
-            if (s->f740 == 3 && s->f8 == 3 && Layout_IsMotionEnd(s) && s->f83C == 0 && s->f908)
+            if (s->f740 == 3 && s->f8 == 3 && Layout_IsMotionStop(s) && s->f83C == 0 && s->f908)
                 s->f908 = false;
             if (!(s->f7EC & 2)) {
                 if (s->fAE0 >= 13) {

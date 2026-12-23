@@ -30,7 +30,7 @@ struct Battle {
 
 extern "C" Effect *D_08A286B8;
 extern "C" Sound *g_Sound;
-extern "C" void func_08912B70(Sound *sound, int channel, int fadeTicks);
+extern "C" void Sound_StopVoice(Sound *sound, int channel, int fadeTicks);
 
 struct BattleReference {
     Battle *pointer;
@@ -53,7 +53,7 @@ extern "C" void func_08838358(Battle *battle)
     if (stream->track != battle->track) {
         BattleReference saved(battle);
         int fadeTicks = 15;
-        func_08912B70(sound, 0, 15);
+        Sound_StopVoice(sound, 0, 15);
         Battle *current = saved.pointer;
         current->fadeActive = 1;
         current->fadeTicks = fadeTicks;

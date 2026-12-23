@@ -31,7 +31,7 @@ struct Gallery {
 
 extern "C" {
 extern const StateHandler D_089B5358;
-extern int Layout_IsMotionEnd(Layout *);
+extern int Layout_IsMotionStop(Layout *);
 extern int func_088B6CEC(Layout *);
 extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
 extern void func_08879F28(Gallery *, int);
@@ -96,7 +96,7 @@ extern "C" void func_08879C3C(Gallery *gallery)
             func_08879F28(gallery, selection.index);
             func_089A0CE0(&gallery->sequence, &selection);
         }
-        if (Layout_IsMotionEnd(layout)) {
+        if (Layout_IsMotionStop(layout)) {
             TransitionSelection next(gallery->sequence.selection);
             next.selection.active = 1;
             Sequence *sequence = &gallery->sequence;

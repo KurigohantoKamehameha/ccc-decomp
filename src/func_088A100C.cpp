@@ -4,7 +4,7 @@ struct S { char p[0x50]; Lay lay; char q[0x180]; char seq[0x10]; int state; Info
 extern "C" {
 extern const char D_089B9200[1], D_089B9D18[1];
 int func_088BB250(unsigned int); int func_088BB204(int); void func_089A3080(void *, const char *, int); void func_089A30C0(void *, int); void func_089A30C8(void *, Info *); char *Sg_GetCharaPakName(S *, int); void Pak_Request(char *, int, int, int, int);
-void Layout_PlayMotion(void *, int, bool, bool); int Layout_IsMotionEnd(void *); int func_088BAF50(Info *, int, int); void func_088A2680(void *, int, int); int Sg_IsAllUnlocked(S *); void func_0889E2FC(S *); void func_0889E3A4(S *);
+void Layout_PlayMotion(void *, int, bool, bool); int Layout_IsMotionStop(void *); int func_088BAF50(Info *, int, int); void func_088A2680(void *, int, int); int Sg_IsAllUnlocked(S *); void func_0889E2FC(S *); void func_0889E3A4(S *);
 int func_088B6CEC(void *); void Sg_RefreshListParts(S *); void Sg_RefreshUnlockedList(S *); int Pak_PendingCount(void); void func_088A219C(S *, int); int SgAsset_IsLoaded(void *); void Layout_SetPartNamed(void *, const char *, int);
 inline void Finish(S *s, Info *cur, void *asset) {
     if (SgAsset_IsLoaded(s->f2C0)) {
@@ -71,11 +71,11 @@ void func_088A100C(S *s)
             case 4: Sg_RefreshUnlockedList(s); break;
             }
         }
-        if (Layout_IsMotionEnd(l)) func_089A30C0(s->seq, 0);
+        if (Layout_IsMotionStop(l)) func_089A30C0(s->seq, 0);
         break;
     }
     case 2:
-        if (Layout_IsMotionEnd(&s->lay) && !Pak_PendingCount()) {
+        if (Layout_IsMotionStop(&s->lay) && !Pak_PendingCount()) {
             func_089A30C0(s->seq, 0);
             func_088A219C(s, s->f3630[cur.a]);
             cur.b = 0;
