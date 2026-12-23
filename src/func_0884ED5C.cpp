@@ -1,5 +1,5 @@
-struct S1;
-struct S1 { char pad0[0x3E0]; int f3E0; };
+#include "game/battle.h"
+
 extern "C" int func_08857B80(int);
 extern "C" int func_08857BAC(int);
-extern "C" int func_0884ED5C(S1* p0){ func_08857B80(p0->f3E0); int r1 = func_08857BAC(p0->f3E0); return r1; }
+extern "C" int func_0884ED5C(Battle* p0){ func_08857B80(p0->hud); int r1 = func_08857BAC(p0->hud); return r1; }

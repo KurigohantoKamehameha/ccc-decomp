@@ -1,3 +1,5 @@
+#include "game/battle.h"
+
 struct Effect {
     int mode;
     int frame;
@@ -17,16 +19,7 @@ struct Sound {
     SoundTrack stream;
 };
 
-struct Battle {
-    char pad[0x320];
-    int track;
-    char pad324[0x24];
-    int flags;
-    int frame;
-    char pad350[0xD0];
-    unsigned char fadeActive;
-    int fadeTicks;
-};
+
 
 extern "C" Effect *D_08A286B8;
 extern "C" Sound *g_Sound;
@@ -40,8 +33,8 @@ struct BattleReference {
 
 extern "C" void func_08838358(Battle *battle)
 {
-    battle->flags |= 1;
-    battle->frame = 10;
+    battle->f348 |= 1;
+    battle->f34C = 10;
     D_08A286B8->frame = 0;
     D_08A286B8->mode = 5;
     D_08A286B8->color = 0xFFFFFF;
@@ -50,12 +43,12 @@ extern "C" void func_08838358(Battle *battle)
 
     Sound *sound = g_Sound;
     SoundTrack *stream = &sound->stream;
-    if (stream->track != battle->track) {
+    if (stream->track != battle->f320) {
         BattleReference saved(battle);
         int fadeTicks = 15;
         Sound_StopVoice(sound, 0, 15);
         Battle *current = saved.pointer;
-        current->fadeActive = 1;
-        current->fadeTicks = fadeTicks;
+        current->f420 = 1;
+        current->f424 = fadeTicks;
     }
 }

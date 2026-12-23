@@ -1,19 +1,6 @@
 #include "game/funcs.h"
-typedef struct {
-    char pad[0x18];
-    int kind;
-} Unit;
-
-typedef struct {
-    char pad[0xB8];
-    void *context;
-    char padBC[0x38];
-    Unit *units[4];
-    char pad104[0x218];
-    int previousTrack;
-    int nextTrack;
-} Battle;
-
+#include "game/battle_unit.h"
+#include "game/battle.h"
 typedef struct {
     char pad[0x20];
     int track;
@@ -30,26 +17,26 @@ extern int func_088331D0(void *context, int second, int first);
 void func_0884EBB8(Battle *battle)
 {
     SoundTrack *stream = &g_Sound->stream;
-    battle->previousTrack = stream->track;
+    battle->f31C = stream->track;
 
-    Unit **units = battle->units;
-    Unit *secondUnit = units[1];
+    BattleUnit **units = battle->units;
+    BattleUnit *secondUnit = units[1];
     int second = -1;
     if (secondUnit) {
         second = secondUnit->kind;
     }
-    Unit *firstUnit = units[0];
+    BattleUnit *firstUnit = units[0];
     int first = -1;
     if (firstUnit) {
         first = firstUnit->kind;
     }
 
-    int track = func_088331D0(battle->context, second, first);
-    if (battle->previousTrack != track) {
+    int track = func_088331D0(battle->fB8, second, first);
+    if (battle->f31C != track) {
         int pan = 0;
         Sound_PlayVoice(g_Sound, track, 0, pan, 0, 0x7F);
     } else {
-        battle->previousTrack = -1;
+        battle->f31C = -1;
     }
-    battle->nextTrack = track;
+    battle->f320 = track;
 }

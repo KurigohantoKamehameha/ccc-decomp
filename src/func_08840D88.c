@@ -1,5 +1,5 @@
 #include "game/actor.h"
-
+#include "game/battle_unit.h"
 typedef struct {
     char pad[0xC];
     void *animation;
@@ -9,34 +9,26 @@ typedef struct {
     Chunk *chunk;
 } Model;
 
-typedef struct {
-    Actor *actor;
-    char pad[0x14];
-    int mode;
-    char gap[0x12D4];
-    void *file;
-    char pad12F4[0xC], layout[0x60];
-    unsigned char active;
-} State;
-extern void func_088F80EC(void *), func_088F8384(Model *, int, void *), func_08843434(State *, int),
+
+extern void func_088F80EC(void *), func_088F8384(Model *, int, void *), func_08843434(BattleUnit *, int),
     func_0895668C(void *), File_Free(void *);
 extern void Layout_Release(void *), TexBank_Free(int), ResTable_Remove(int), LayoutRes_Unload(int),
     Sound_StopVoice(void *, int, void *), func_0890D438(int, void *);
 extern void *g_Sound;
-void func_08840D88(State *s)
+void func_08840D88(BattleUnit *s)
 {
     if (((Model *)s->actor->model)->chunk->animation) {
         func_088F80EC(((Model *)s->actor->model)->chunk->animation);
         func_088F8384(((Model *)s->actor->model), 3, 0);
         ((Model *)s->actor->model)->chunk->animation = 0;
     }
-    if (s->file) {
+    if (s->f12F0) {
         func_08843434(s, 1);
-        func_0895668C(s->file);
-        File_Free(s->file);
-        s->file = 0;
+        func_0895668C(s->f12F0);
+        File_Free(s->f12F0);
+        s->f12F0 = 0;
     }
-    if (s->mode == 0x12 || s->mode == 0x21) {
+    if (s->kind == 0x12 || s->kind == 0x21) {
         Layout_Release(s->layout);
         TexBank_Free(0x1F7);
         ResTable_Remove(0x7D1);

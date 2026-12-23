@@ -1,2 +1,3 @@
-struct S { char pad[0x1C]; int v; };
-extern "C" int func_0886D084(S* s){ return s->v; }
+#include "game/battle_unit.h"
+
+extern "C" int func_0886D084(BattleUnit* s){ return s->f1C; }

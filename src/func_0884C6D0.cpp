@@ -1,20 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-extern "C" {
+#include "game/battle.h"
 
-typedef int s32;
-typedef signed char s8;
-s32 func_0884C6D0(void)
+extern "C" BattleUnit *func_0884C6D0(void)
 {
-  s32 *new_var;
-  s32 temp_v0;
-  temp_v0 = Battle_Get();
-  if (temp_v0 != 0)
-  {
-    new_var = (s32 *) (((s8 *) temp_v0) + 0xF4);
-    return *new_var;
-  }
-  return 0;
-}
-
+    Battle *battle = Battle_Get();
+    if (battle) {
+        BattleUnit **units = battle->units;
+        return units[0];
+    }
+    return 0;
 }

@@ -1,35 +1,34 @@
 #include "game/actor.h"
-
-union Color { struct { unsigned char r, g, b, a; }; int v; };
+#include "game/battle.h"
+union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 struct __attribute__((aligned(16))) PartPos { float x, y, z; float X() const { return x; } float Y() const { return y; } };
 
 struct Unit { Actor *f0; char p[0x14]; int f18; int Id() const { return f18; } Actor *Act() const { return f0; } };
-struct Battle { char p[0x3E0]; void *f3E0; };
+
 extern "C" {
-Battle *Battle_Get(void);
 extern const char D_089B1814[1], D_089B1820[1];
 int Layout_FindPart(void *, const char *);
 void func_088B76D0(void *, int, PartPos *);
-Color Layout_GetPartColorNamed(void *, const char *);
+LocalColor Layout_GetPartColorNamed(void *, const char *);
 int Chara_GetKind(Actor *);
 int func_088549D0(unsigned int, int, int, int, int, float, float, float, float, float, float);
 }
 extern "C" void func_08859C30(Unit *a, int which, int pri)
 {
-    PartPos pos; Color c;
+    PartPos pos; LocalColor c;
     pos.x = 0.0f; pos.y = 0.0f; pos.z = 0.0f; c.v = 0;
     Battle *b = Battle_Get();
     int v = 0, u = 0, w = 80;
     if (b) {
         if (which == 0) {
-            void *l = b->f3E0;
+            void *l = ((void *)b->hud);
             func_088B76D0(l, Layout_FindPart(l, D_089B1814), &pos);
-            c = Layout_GetPartColorNamed(b->f3E0, D_089B1814);
+            c = Layout_GetPartColorNamed(((void *)b->hud), D_089B1814);
             u = 0; v = 0x30;
         } else if (which == 1) {
-            void *l = b->f3E0;
+            void *l = ((void *)b->hud);
             func_088B76D0(l, Layout_FindPart(l, D_089B1820), &pos);
-            c = Layout_GetPartColorNamed(b->f3E0, D_089B1820);
+            c = Layout_GetPartColorNamed(((void *)b->hud), D_089B1820);
             u = 0; v = 0x40;
         }
     }

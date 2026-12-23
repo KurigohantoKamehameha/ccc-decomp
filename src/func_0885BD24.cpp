@@ -1,8 +1,9 @@
+#include "game/battle.h"
+
 struct Timer { bool on; char p[3]; int count; };
 struct S { char p0[0x3C0]; char l3C0[0x380]; int f740; char p744[0x88]; bool f7CC, f7CD; char p7CE[6]; float f7D4, f7D8; char p7DC[0xC]; int f7E8; int f7EC; bool f7F0; char p7F1[0x27]; int f818, f81C, f820[6]; bool f838; char p839[3]; int f83C; char p840[0x80]; Timer t[6]; char q[0x1E0]; int fAD0; };
-struct Battle { char p[0x324]; int f324; };
+
 extern "C" {
-Battle *Battle_Get(void);
 bool func_08856D9C(S *);
 bool Layout_IsMotionStop(void *);
 void Layout_PlayMotion(void *, int, int, int);
@@ -17,8 +18,8 @@ extern "C" void func_0885BD24(S *s)
     Battle *b = Battle_Get();
     if (b) {
         if (func_08856D9C(s)) {
-            if (s->f7E8 != b->f324) {
-                s->f7E8 = b->f324;
+            if (s->f7E8 != b->actionIdx) {
+                s->f7E8 = b->actionIdx;
                 s->f7CC = false;
                 s->f7D4 = 0.0f;
             }

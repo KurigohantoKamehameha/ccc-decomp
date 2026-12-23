@@ -1,38 +1,27 @@
-typedef struct {
-    char pad[0x50];
-    int mode;
-} Unit;
-
-typedef struct {
-    char pad[0xDC];
-    int mode;
-    char gap[0x10];
-    unsigned int flags;
-    Unit *units[4];
-} Battle;
-
-extern int func_08841D30(Unit *unit);
-extern int func_088423E0(Unit *unit);
+#include "game/battle_unit.h"
+#include "game/battle.h"
+extern int func_08841D30(BattleUnit *unit);
+extern int func_088423E0(BattleUnit *unit);
 
 int func_0884CAE4(Battle *battle)
 {
     int result = 0;
     int mode = 6;
-    unsigned int flags = battle->flags;
-    battle->mode = mode;
+    unsigned int flags = battle->fF0;
+    battle->fDC = mode;
 
     if (flags & 1) {
         int total = 0;
         unsigned int ready = 0;
         int i = 0;
-        Unit **slot = battle->units;
+        BattleUnit **slot = battle->units;
 
         do {
-            Unit *unit = i < 0 || i >= 4 ? 0 : *slot;
+            BattleUnit *unit = i < 0 || i >= 4 ? 0 : *slot;
             if (func_08841D30(unit)) {
                 ++total;
                 unit = i < 0 || i >= 4 ? 0 : *slot;
-                if (unit->mode == mode && func_088423E0(i < 0 || i >= 4 ? 0 : *slot)) {
+                if (unit->f50 == mode && func_088423E0(i < 0 || i >= 4 ? 0 : *slot)) {
                     ++ready;
                 }
             }

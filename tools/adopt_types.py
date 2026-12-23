@@ -185,30 +185,20 @@ def insert_fields(text, tname, add):
     return text
 
 
-def adopt(path, flags, tname, header, prefixes, dry, ctx):
-    text = open(path).read()
+def rewrite(text, ptype, tname, header, ctx):
+    """Source text with private struct ptype replaced by tname, and the fields the header lacks."""
     bodies = Layout(text).bodies
-    cands = candidates(text, prefixes, bodies)
-    if tname in bodies:
-        cands[tname] = 99
-    if not cands:
-        return 'no candidate'
-    ptype = max(cands, key=cands.get)
     body, a, b = bodies[ptype]
     rest = text[:a] + text[b:]
-    try:
-        lay_file = Layout(ctx + text)
-        lay_h = Layout(ctx)
-        res, why = plan(rest, ptype, tname, lay_file, lay_h)
-        psize, tsize = lay_file.layout(ptype)[1], lay_h.layout(tname)[1]
-    except (KeyError, SyntaxError, NameError, ZeroDivisionError) as e:
-        return 'skip: layout %s' % e
+    lay_file, lay_h = Layout(ctx + text), Layout(ctx)
+    res, why = plan(rest, ptype, tname, lay_file, lay_h)
     if not res:
-        return 'skip: %s' % why
+        raise KeyError(why)
     ren, add, whole = res
+    psize, tsize = lay_file.layout(ptype)[1], lay_h.layout(tname)[1]
     byval = re.search(r'\b%s\b(?!\s*\*)' % re.escape(ptype), re.sub(r'\bstruct\s+%s\s*;' % re.escape(ptype), '', rest))
     if byval and psize != tsize:
-        return 'skip: used by value with size 0x%X != 0x%X' % (psize, tsize)
+        raise KeyError('used by value with size 0x%X != 0x%X' % (psize, tsize))
     new = rest
     for n in bodies:
         if n != ptype and n in lay_h.bodies and same_size(lay_file, lay_h, n):
@@ -239,6 +229,24 @@ def adopt(path, flags, tname, header, prefixes, dry, ctx):
         incs = list(re.finditer(r'^#include .*\n', new, re.M))
         at = incs[-1].end() if incs else 0
         new = new[:at] + '#include "%s"\n' % header + ('' if incs else '\n') + new[at:].lstrip('\n')
+    return new, ren, add
+
+
+def adopt(path, flags, tname, header, prefixes, dry, ctx):
+    text = open(path).read()
+    bodies = Layout(text).bodies
+    cands = candidates(text, prefixes, bodies)
+    if tname in bodies:
+        cands[tname] = 99
+    if not cands:
+        return 'no candidate'
+    ptype = max(cands, key=cands.get)
+    body = bodies[ptype][0]
+    try:
+        new, ren, add = rewrite(text, ptype, tname, header, ctx)
+        lay_h = Layout(ctx)
+    except (KeyError, SyntaxError, NameError, ZeroDivisionError) as e:
+        return 'skip: %s' % (e.args[0] if e.args else e)
     hnames = {f[0] for f in lay_h.layout(tname)[0] if f[3][0] == 'p'}
     hpath = os.path.join(ROOT, 'include', header)
     old = open(hpath).read()

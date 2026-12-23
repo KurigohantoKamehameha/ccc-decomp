@@ -1,8 +1,14 @@
+#include "game/battle.h"
+
 extern "C" { void Layout_PlayMotion(void *, int, int, int); void Layout_Update(void *); }
-struct Side { int cmd[6]; int f18[6]; unsigned char used[6]; char p[0xD6]; int Count() const { int n = 0; for (int i = 0; i < 6; i++) if (!used[i]) n++; return n; } };
-struct Battle { char p[0x104]; Side side[2]; int C(int k) const { const Side *s = &side[k]; int n = 0; for (int i = 0; i < 6; i++) if (!s->used[i]) n++; return n; } };
+
+struct BattleSideView : BattleSide {
+    int Count() const { int n = 0; for (int i = 0; i < 6; i++) if (!used[i]) n++; return n; }
+};
+
+
 struct S { char p[0x740]; int kind; unsigned char b744; char q[0xAB]; unsigned char b7F0; char r[0x23]; unsigned char b814; int count; void Rs(int n) { count = n; f81C = -1; for (int i = 0; i < 6; i++) f820[i] = 0; } void Rt() { f81C = -1; for (int i = 0; i < 6; i++) f820[i] = 0; } void Ru(int v) { f81C = v; for (int i = 0; i < 6; i++) f820[i] = 0; } void Put(int n) { count = n; f81C = -1; } int f81C, f820[6]; unsigned char b838; char t[0xCF]; unsigned char b908; };
-extern "C" { Battle *Battle_Get(void); void func_08835A14(Battle *); }
+extern "C" { void func_08835A14(Battle *); }
 extern "C" void func_08856B94(S *s, int kind, unsigned char a, unsigned char skip, unsigned char on)
 {
     Battle *b = Battle_Get();
@@ -10,7 +16,7 @@ extern "C" void func_08856B94(S *s, int kind, unsigned char a, unsigned char ski
         s->b814 = 0;
         s->b7F0 = !on;
         if (kind == 0 || kind == 1 || kind == 4) {
-            Side *sd = b->side;
+            BattleSideView *sd = (BattleSideView *)b->side;
             s->count = sd[1].Count();
             s->f81C = -1;
             for (int i = 0; i < 6; i++)

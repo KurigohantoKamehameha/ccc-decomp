@@ -22,7 +22,7 @@ int func_0884E1BC(Battle *battle)
             BattleUnit *unit = Battle_UnitAt(units, i);
             kind[i] = unit->kind;
             unit = Battle_UnitAt(units, i);
-            Combatant *actor = (Combatant *)unit->id;
+            Combatant *actor = (Combatant *)unit->actor;
             character[i] = actor->character;
         } else {
             kind[i] = -1;

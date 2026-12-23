@@ -1,16 +1,18 @@
+#include "game/battle.h"
+#include "game/battle_unit.h"
 extern "C" int rand(void);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" {
-struct Unit { int f0; };
-struct Side { int cmd[6]; char pad18[0x18]; unsigned char b30[6]; char pad36[0xD6]; };
-struct Battle { char pad0[0xF4]; Unit* units[4]; Side side[2]; };
+
+
+
 int func_08833470(int, int); int func_0884B8CC(int); int func_08833F84(int, int);
-inline Unit *At(Unit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 void func_08835554(Battle *b, int idx)
 {
-    Unit *u;
+    BattleUnit *u;
     for (int i = 0; i < 6; i++) {
-        unsigned char dn = b->side[idx].b30[i];
+        unsigned char dn = b->side[idx].used[i];
         int c = b->side[idx].cmd[i];
         if (!dn) {
             if (c == 4 || c == 7 || c == 0xD || c == 0x10 || c == 0xA) {
@@ -35,13 +37,13 @@ void func_08835554(Battle *b, int idx)
             b->side[idx].cmd[i] = r;
         } else if (c == 0x22) {
             u = At(b->units, idx);
-            b->side[idx].cmd[i] = func_08833F84(u->f0, 0);
+            b->side[idx].cmd[i] = func_08833F84(((int)u->actor), 0);
         } else if (c == 0x23) {
             u = At(b->units, idx);
-            b->side[idx].cmd[i] = func_08833F84(u->f0, 1);
+            b->side[idx].cmd[i] = func_08833F84(((int)u->actor), 1);
         } else if (c == 0x24) {
             u = At(b->units, idx);
-            b->side[idx].cmd[i] = func_08833F84(u->f0, 2);
+            b->side[idx].cmd[i] = func_08833F84(((int)u->actor), 2);
         } else if (c == 0x25 || c == 0x26 || c == 0x27) {
             int p = i != 0 ? b->side[idx].cmd[i - 1] : 0;
             bool r;

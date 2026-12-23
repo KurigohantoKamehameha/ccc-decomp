@@ -42,14 +42,14 @@ class Body(tuple):
 
 def struct_bodies(text):
     out = {}
-    for m in re.finditer(r'(?:typedef\s+)?struct\s+(?:__attribute__\(\(\s*(aligned)\s*\(16\)\s*\)\)\s*)?(\w+)?\s*\{', text):
+    for m in re.finditer(r'(?:typedef\s+)?(?:struct\s+(?:__attribute__\(\(\s*(aligned)\s*\(16\)\s*\)\)\s*)?(\w+)?\s*\{|TASK_BEGIN\((\w+)\))', text):
         i, depth = m.end(), 1
         while depth and i < len(text):
             depth += {'{': 1, '}': -1}.get(text[i], 0)
             i += 1
-        body = text[m.end():i - 1]
+        body = ('char padTask[0x44]; void *vt;\n' if m.group(3) else '') + text[m.end():i - 1]
         tail = re.match(r'\s*(\w+)?\s*;', text[i:])
-        names = [n for n in (m.group(2), tail.group(1) if tail and m.group(0).startswith('typedef') else None) if n]
+        names = [n for n in (m.group(2) or m.group(3), tail.group(1) if tail and m.group(0).startswith('typedef') else None) if n]
         for n in names:
             out[n] = Body((body, m.start(), i + (tail.end() if tail else 0)))
             out[n].align = 16 if m.group(1) else 1
@@ -75,10 +75,12 @@ class Layout:
         raise KeyError(t)
 
     def layout(self, name):
+        """Fields as (name, offset, size, kind, dims); an anonymous union counts as its first member."""
         if name in self.cache:
             return self.cache[name]
         body = self.bodies[name][0]
         body = re.sub(r'/\*.*?\*/|//[^\n]*', '', body, flags=re.S)
+        body = re.sub(r'\bunion\s*\{([^{};]*);[^{}]*\}\s*;', r'\1;', body)
         fields, off, align = [], 0, self.bodies[name].align
         for decl in [d.strip() for d in body.split(';') if d.strip()]:
             if '(' in decl or '{' in decl:

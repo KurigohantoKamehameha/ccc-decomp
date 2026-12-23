@@ -3,45 +3,15 @@
 
 extern "C" {
 #include "game/actor.h"
+#include "game/battle_unit.h"
 #include "game/funcs.h"
 extern void func_08826DDC(Actor *, int);
 extern void func_088272C4(Actor *, int);
 }
 
-struct EffectGroup {
-    unsigned int flags[3];
-};
-
 struct Effects { EffectGroup groups[7]; };
 
-struct SkillParams {
-    unsigned char f0;
-    int id;
-    unsigned char f8;
-    int fC, f10, f14;
-    float f18, f1C, f20, f24, f28, f2C, f30;
-    int f34, f38;
-};
-
-struct SkillUnit {
-    Actor *actor;
-    char pad04[0x10];
-    int side;
-    char pad18[0x58 - 0x18];
-    int skill;
-    SkillParams params;
-    char pad98[0x124 - 0x98];
-    unsigned uses;
-    char pad128[0x58];
-    Effects effects;
-    char pad1D4[0x1128 - 0x1D4];
-    void *script;
-    int *actions, *skills;
-    char pad1134[0x12E8 - 0x1134];
-    int pending;
-};
-
-extern "C" int func_088419E8(SkillUnit *, int);
+extern "C" int func_088419E8(BattleUnit *, int);
 
 static inline bool HasFlag(EffectGroup *group, int word, int bit)
 {

@@ -1,3 +1,5 @@
+#include "game/battle.h"
+
 typedef struct {
     unsigned char active;
     int counter;
@@ -8,21 +10,18 @@ typedef struct {
     Slot slots[];
 } SlotTable;
 
-typedef struct {
-    char pad00[0x3E0];
-    SlotTable *table;
-} Owner;
 
-extern int func_08836730(Owner *, int, int *);
 
-int func_08834DC8(Owner *owner, int action, int *values, int index)
+extern int func_08836730(Battle *, int, int *);
+
+int func_08834DC8(Battle *owner, int action, int *values, int index)
 {
     int value = values[index];
     int changed = 1;
     unsigned int slot = index;
     changed = 0;
     if (func_08836730(owner, action, &value)) {
-        SlotTable *atable = owner->table;
+        SlotTable *atable = owner->hud;
         atable->slots[index].active = 1;
         changed = 1;
         atable->slots[index].counter = 0;

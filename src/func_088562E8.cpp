@@ -1,8 +1,9 @@
 #include "game/save.h"
-struct Unit { int f0; };
-struct Ls { Unit *u[4]; };
-struct Battle { char p[0xF4]; Ls l; };
-extern "C" { int func_08806764(int); Battle *Battle_Get(void); void func_088277A0(int, int); void func_088240A4(int); void func_08824074(void); void func_08824088(void); }
+#include "game/battle_unit.h"
+#include "game/battle.h"
+struct Ls { BattleUnit *u[4]; };
+
+extern "C" { int func_08806764(int); void func_088277A0(int, int); void func_088240A4(int); void func_08824074(void); void func_08824088(void); }
 inline int Min(int a, int b) { if (a < b) return a; return b; }
 extern "C" int func_088562E8(int *exp, int *level)
 {
@@ -24,10 +25,10 @@ extern "C" int func_088562E8(int *exp, int *level)
         g_Save.fCE0 = func_08806764(*level);
         Battle *b = Battle_Get();
         if (b) {
-            Ls &l = b->l;
-            Unit *u = l.u[2];
+            Ls &l = (*(Ls *)b->units);
+            BattleUnit *u = l.u[2];
             if (u) {
-                func_088277A0(u->f0, *level);
+                func_088277A0(((int)u->actor), *level);
                 func_088240A4(*level);
             }
         }

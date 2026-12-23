@@ -1,8 +1,10 @@
 #include "game/save.h"
+#include "game/battle_unit.h"
+#include "game/battle.h"
 extern "C" {
 struct Arg { int v[7]; };
-struct Unit { int f0; };
-struct Battle { char p[0xF4]; Unit *units[4]; };
+
+
 struct Panel { unsigned char on; char p[0x1F]; };
 struct S { char p[0x744]; unsigned char b744, b745; char q[6]; Panel a[2], b[2]; unsigned char b7CC_[0x40]; char r[8]; unsigned char b814; char t[0x2B]; int v[7]; int f85C, f860, f864, f868; char u[0xC]; int f878, f87C, f880, f884, f888; };
 extern int g_Pad, D_08A286A4, D_08A286B4;
@@ -10,7 +12,6 @@ extern unsigned char D_08A286B1;
 extern void *g_Sound;
 void func_08856B94(S *, int, bool, int, int);
 void func_0890E89C(int *);
-Battle *Battle_Get(void);
 int Chara_GetHp(int);
 int Chara_GetMaxHp(int);
 void func_08912388(void *, int, int);
@@ -38,10 +39,10 @@ void func_08857320(S *s, Arg arg)
     s->f878 = s->v[0];
     Battle *b = Battle_Get();
     if (!b) {
-        Unit **units = b->units;
-        s->f87C = Chara_GetHp(units[2]->f0);
-        s->f880 = Chara_GetMaxHp(units[0]->f0);
-        s->f884 = Chara_GetHp(units[0]->f0);
+        BattleUnit **units = b->units;
+        s->f87C = Chara_GetHp(((int)units[2]->actor));
+        s->f880 = Chara_GetMaxHp(((int)units[0]->actor));
+        s->f884 = Chara_GetHp(((int)units[0]->actor));
     }
     s->f888 = g_Save.fCCC;
     int w = -1;

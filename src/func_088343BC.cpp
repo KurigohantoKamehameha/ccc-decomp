@@ -15,7 +15,7 @@ int func_088343BC(Battle *battle, int side, int slot)
         int action = func_08833398(command);
         if (action != -1) {
             BattleUnit *unit = Battle_UnitAt(battle->units, side);
-            int actor = unit->id;
+            int actor = (int)unit->actor;
             int value = func_088285D0(actor, action, 1, 0);
             result = func_088251EC(value, actor, 0);
         }

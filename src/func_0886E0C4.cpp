@@ -1,6 +1,8 @@
-extern "C" { struct Unit; struct Battle; void Flag_Split(unsigned int, int *, int *); int Chara_GetKind(void *); void func_0886C598(Unit *); Battle *Battle_Get(void); void func_0884E00C(Battle *, int); int rand(void); void func_08843434(Unit *, int); int func_08821F2C(int); void func_08842C6C(Unit *, int, int, int, int, int); void func_08826D0C(void *, int); }
-struct Side { char p0[0x3C]; unsigned char f3C[6]; char p42[0xCA]; };
-struct Battle { char p0[0x104]; Side side[2]; };
+#include "game/battle.h"
+
+extern "C" { struct Unit; struct Battle; void Flag_Split(unsigned int, int *, int *); int Chara_GetKind(void *); void func_0886C598(Unit *); void func_0884E00C(Battle *, int); int rand(void); void func_08843434(Unit *, int); int func_08821F2C(int); void func_08842C6C(Unit *, int, int, int, int, int); void func_08826D0C(void *, int); }
+
+
 struct Group { unsigned int flags[3]; };
 inline bool HasAt(Group *g, int j) { int w, k; Flag_Split(j, &w, &k); return (g->flags[w] & (1 << k)) != 0; }
 struct Unit { void *f0; char p4[0x10]; int side; int f18; char p1C[0x124]; int f140, f144, f148, f14C, f150, f154; unsigned int f158; int f15C[4], f16C[4]; int f17C; Group groups[7]; int a1D4[7][35], a5A8[7][35], a97C[7][35], aD50[7][35];

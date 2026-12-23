@@ -1,14 +1,15 @@
-struct Unit { int f0; char p[0x14]; int f18; char q[0x1358]; int f1374; };
-struct Units { Unit *u[4]; Unit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
-struct Battle { char p[0xF0]; int fF0; Units l; char q[0x2D0]; unsigned char f3D4, f3D5; int f3D8[2]; void *hud; };
+#include "game/battle_unit.h"
+#include "game/battle.h"
+struct Units { BattleUnit *u[4]; BattleUnit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
+
 extern "C" {
 extern void *g_Sound;
 bool func_0884EEFC(Battle *, int, bool);
 int func_088337A4(int);
-int func_0886D084(Unit *);
+int func_0886D084(BattleUnit *);
 int func_088337EC(int, int);
 int func_08833854(int, int);
-void func_08841760(Unit *, int);
+void func_08841760(BattleUnit *, int);
 int Chara_GetMaxHp(int);
 void func_08826D0C(int, int);
 void func_08857ABC(void *, const char *, int);
@@ -18,11 +19,11 @@ void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
 inline void Se(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 extern "C" bool func_0884F118(Battle *b, bool quick)
 {
-    Unit*w;
+    BattleUnit*w;
     int who;
     int n = 0;
     bool up = 0;
-    Units *lp = &b->l;
+    Units *lp = ((Units *)b->units);
     int i = 0;
     Units &l = *lp;
     while (1 >= i)
@@ -33,13 +34,13 @@ extern "C" bool func_0884F118(Battle *b, bool quick)
             if (!quick && i == 1 && 1 == n)
             {
                 w = l.At(i);
-                int v = func_088337A4(w->f18);
+                int v = func_088337A4(w->kind);
                 if (v != -1)
                 {
-                    Unit *u = l.At(i);
+                    BattleUnit *u = l.At(i);
                     if (u)
                     {
-                        up = func_088337EC(func_0886D084(u), u->f18) < (func_08833854(func_0886D084(u), v + 1));
+                        up = func_088337EC(func_0886D084(u), u->kind) < (func_08833854(func_0886D084(u), v + 1));
                     }
                 }
             }
@@ -49,17 +50,17 @@ extern "C" bool func_0884F118(Battle *b, bool quick)
     if (!quick)
     {
         who = -1;
-        if (b->f3D4 && b->f3D5)
+        if (b->f3D4[0] && b->f3D4[1])
         {
         }
         else
-            if (b->f3D4 && n == 1)
+            if (b->f3D4[0] && n == 1)
             {
                 who = 0;
                 l.u[0]->f1374 = 1;
             }
             else
-                if (b->f3D5 && n == 1)
+                if (b->f3D4[1] && n == 1)
                 {
                     who = 1;
                     l.u[1]->f1374 = 1;
@@ -72,10 +73,10 @@ extern "C" bool func_0884F118(Battle *b, bool quick)
                     }
         if (who != -1 && (who == 0 || who == 1))
         {
-            Unit *u = l.At(who);
-            int hp = Chara_GetMaxHp(u->f0);
+            BattleUnit *u = l.At(who);
+            int hp = Chara_GetMaxHp(((int)u->actor));
             hp = (int)((hp * b->f3D8[who]) / 100.0f);
-            func_08826D0C(u->f0, hp);
+            func_08826D0C(((int)u->actor), hp);
         }
     }
     bool q_any = n > 0;
@@ -84,8 +85,8 @@ extern "C" bool func_0884F118(Battle *b, bool quick)
         b->fF0 |= 1;
         if (up)
         {
-            func_08857ABC(b->hud, 0, 0);
-            func_08857E60(b->hud);
+            func_08857ABC(((void *)b->hud), 0, 0);
+            func_08857E60(((void *)b->hud));
             Se(0x4C, 1);
         }
     }

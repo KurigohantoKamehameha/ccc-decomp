@@ -1,15 +1,16 @@
-typedef struct { char pad[0x138]; int value; } State;
-extern int func_08866618(State *, int);
-extern void func_088666F0(State *, int, State **);
+#include "game/battle_unit.h"
 
-int func_0886A2D0(State *state, int value, int group, int kind)
+extern int func_08866618(BattleUnit *, int);
+extern void func_088666F0(BattleUnit *, int, BattleUnit **);
+
+int func_0886A2D0(BattleUnit *state, int value, int group, int kind)
 {
     int ready = func_08866618(state, kind);
     if (ready) {
         if (group == 0) {
-            state->value = value;
+            state->f138 = value;
         } else {
-            State *entries[4];
+            BattleUnit *entries[4];
             int i = 0;
             do {
                 entries[i] = 0;
@@ -17,12 +18,12 @@ int func_0886A2D0(State *state, int value, int group, int kind)
             } while (i < 4);
             func_088666F0(state, group, entries);
             int j = 0;
-            State **cursor = entries;
+            BattleUnit **cursor = entries;
             do {
-                State *entry = *cursor;
+                BattleUnit *entry = *cursor;
                 if (entry) {
                     if (entry == state) {
-                        state->value = value;
+                        state->f138 = value;
                     } else {
                         volatile int savedIndex = j;
                         func_0886A2D0(entry, value, 0, 0);

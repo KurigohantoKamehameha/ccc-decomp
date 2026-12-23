@@ -1,11 +1,12 @@
+#include "game/battle_unit.h"
+#include "game/battle.h"
 struct Chara { char p[0x14]; int id; char q[0x1B78]; int skin; };
-struct Unit { Chara *f0; };
-struct Battle { char p[0xF4]; Unit *units[4]; char q[0x2FC]; int f400; Unit *At(int i) { if (i < 0 || i >= 4) return 0; return units[i]; } };
-inline Unit *At(Unit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+
+
+inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 struct S { char p[0x360]; char layout[0x5AC]; int f90C; bool f910; };
 struct Ids { int v[2]; Ids() { for (int i = 0; i < 2; i++) v[i] = -1; } };
 extern "C" {
-Battle *Battle_Get(void);
 bool func_0883CAD0(void);
 int sprintf(char *, const char *, ...);
 void LayoutRes_Load(char *, int, int);
@@ -35,15 +36,15 @@ extern "C" bool func_0885AA60(S *s)
     if (s->f90C != -1) Layout_PlayMotion(s->layout, s->f90C, 1, 0);
     int ids[2]; for (int i = 0; i < 2; i++) ids[i] = -1;
     int id = -1;
-    Unit *u0 = At(b->units, 0); Chara *ch; if (u0 && (ch = u0->f0)) id = ch->id;
+    BattleUnit *u0 = At(b->units, 0); Chara *ch; if (u0 && (ch = ((Chara *)u0->actor))) id = ch->id;
     func_088559A4(id, ids);
     if (ids[0] != -1) Layout_SetPartNamed(s->layout, D_089B18F4, ids[0]);
-    Unit *u3 = At(b->units, 3);
+    BattleUnit *u3 = At(b->units, 3);
     int a = -1, as = -1;
 
-    if (u3 && u3->f0) { a = u3->f0->id; as = u3->f0->skin; }
-    Unit *u1 = At(b->units, 1); int c = -1, cs = -1;
-    if (u1 && u1->f0) { c = u1->f0->id; cs = u1->f0->skin; }
+    if (u3 && ((Chara *)u3->actor)) { a = ((Chara *)u3->actor)->id; as = ((Chara *)u3->actor)->skin; }
+    BattleUnit *u1 = At(b->units, 1); int c = -1, cs = -1;
+    if (u1 && ((Chara *)u1->actor)) { c = ((Chara *)u1->actor)->id; cs = ((Chara *)u1->actor)->skin; }
     int o1 = -1, o2 = -1, o3 = -1;
     const char *n = 0;
     func_088599D0(a, c, as, cs, &o1, &o2, &o3, &n);

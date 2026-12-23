@@ -1,7 +1,4 @@
-typedef struct {
-    char pad00[0xDC];
-    int state;
-} Battle;
+#include "game/battle.h"
 
 extern void func_0884ED5C(Battle *);
 extern void func_0884ED8C(Battle *);
@@ -15,7 +12,7 @@ extern void func_0884EDE0(Battle *);
 
 void func_0884EC6C(Battle *battle)
 {
-    switch (battle->state) {
+    switch (battle->fDC) {
     case 0:
         return;
     case 1:

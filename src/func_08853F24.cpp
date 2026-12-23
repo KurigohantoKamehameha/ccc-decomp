@@ -1,15 +1,16 @@
 #include "game/actor.h"
-
+#include "game/battle_unit.h"
+#include "game/battle.h"
 extern "C" {
 
-struct Unit { Actor* f0; char pad4[0x14]; int f18; };
-struct Battle { char pad0[0x54]; unsigned int f54; char pad58[0x64]; int fBC; char padC0[0x34]; Unit* units[4]; };
+
+
 int Chara_GetKind(Actor *);
-inline Unit *At(Unit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-inline bool Has(Unit **u, int i) { bool r = At(u, i) != 0; return r; }
-inline int Nine(Battle *b) { int r = 9; if ((b->f54 & 8) && b->fBC != 1) r = 4; return r; }
+inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+inline bool Has(BattleUnit **u, int i) { bool r = At(u, i) != 0; return r; }
+inline int Nine(Battle *b) { int r = 9; if ((b->flags & 8) && b->fBC != 1) r = 4; return r; }
 inline int Rest(Battle *b, int q, Actor *d) {
-    int r = 7; if (q != 0x28) { r = 8; if (q != 0x27) { if (d->charaId == 0x43 || d->charaId == 0x45) r = 9; else { r = 0; if (!(b->f54 & 8) || b->fBC == 1) r = 1; } } } return r;
+    int r = 7; if (q != 0x28) { r = 8; if (q != 0x27) { if (d->charaId == 0x43 || d->charaId == 0x45) r = 9; else { r = 0; if (!(b->flags & 8) || b->fBC == 1) r = 1; } } } return r;
 }
 inline int Rm(Battle *b, int q, Actor *d) { int r;     if (q == 0x21) r = 0;
     else if (q == 0x2D || q == 0x15) r = 10;
@@ -31,26 +32,26 @@ inline int Both(Battle *b, int *k, Actor *d) {
 int func_08853F24(Battle *b)
 {
     int kinds[4];
-    Unit **us = b->units;
-    Unit *u;
+    BattleUnit **us = b->units;
+    BattleUnit *u;
     int k;
     for (int i = 0; i < 4; i++) {
         k = -1;
         if (Has(us, i)) {
             u = At(us, i);
-            k = u->f18;
+            k = u->kind;
         }
         kinds[i] = k;
     }
-    Unit *a = us[0];
-    Unit *c = us[1];
+    BattleUnit *a = us[0];
+    BattleUnit *c = us[1];
     int ka = -1;
     if (a)
-        ka = Chara_GetKind(a->f0);
+        ka = Chara_GetKind(a->actor);
     Actor *d = 0;
     int kc = -1;
     if (c) {
-        d = c->f0;
+        d = c->actor;
         kc = Chara_GetKind(d);
     }
     int r;

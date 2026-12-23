@@ -1,3 +1,5 @@
+#include "game/battle.h"
+
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 inline V V0() { V z; z.z = z.y = z.x = 0.0f; return z; }
 struct Unit;
@@ -9,8 +11,8 @@ inline int Min(const int &v, const int &hi) { int r = v; if (hi < v) r = hi; ret
 inline int Clamp(const int &v, const int &lo, const int &hi) { int r = lo; if (!(v < lo)) { r = hi; if (!(r < v)) r = v; } return r; }
 struct Unit { int f0; Unit* f4; char pad8[0xC]; int f14; char pad18[0x38]; int f50; char pad54[0xE8]; int f13C; int f140; char pad144[0x4]; int f148; char pad14C[0x4]; int f150; char pad154[0x2C]; Fg f180; int a1D4[7][35], a5A8[7][35], a97C[7][35], aD50[7][35]; char pad1124[0x18]; int f113C; char pad1140[0x4]; int f1144; char pad1148[0x108]; int f1250; int f1254; void Clear(int i, int j); void AddDamage(const int &v) { f1250 += v; f13C += v; } void AddGauge(int v) { f1250 += v; f1254 |= 0x20000; } void Mark(int m) { f1254 |= m; } void AddCombo(int v) { if (f1144 < 10) { f1144 += v; f1144 = Clamp(f1144, 0, 6); } } void GrowStack() { if (f150 <= 0) f150 = 1; f150 += f150; f148++; } bool Is(int m) const { return (f1254 & m) != 0; } };
 struct Sides { Q q[2]; int Get(int i, int j) const { return q[i].fDC[j]; } int F4(int i) const { return q[i].fF4; } };
-struct Battle { char pad0[0x104]; Sides f104; char pad31C[0x8]; int f324; char pad328[0xB8]; int* f3E0; };
-extern "C" { int SkillData_Get04(int); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); int SkillData_Get14(int); int SkillData_Get1E(int); int SkillData_Get20(int); int SkillData_Get22(int); int SkillData_Get24(int); float func_088641AC(Unit *); float func_08864344(Unit *); float func_08863A34(Unit *, int); float func_08863E00(Unit *); float func_08864090(Unit *); int func_088644DC(Unit *); int func_08827F80(int); Battle *Battle_Get(void); int Chara_GetMaxHp(int); int func_08826B4C(int);
+
+extern "C" { int SkillData_Get04(int); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); int SkillData_Get14(int); int SkillData_Get1E(int); int SkillData_Get20(int); int SkillData_Get22(int); int SkillData_Get24(int); float func_088641AC(Unit *); float func_08864344(Unit *); float func_08863A34(Unit *, int); float func_08863E00(Unit *); float func_08864090(Unit *); int func_088644DC(Unit *); int func_08827F80(int); int Chara_GetMaxHp(int); int func_08826B4C(int);
 void Flag_Split(int, int *, int *); unsigned char func_088287B8(int, int, A *, int *); void func_08826DDC(int, int); void func_08857678(int *, int, int, int, int, int, int, int); int func_0886C9A4(Unit *, Unit *); int func_0886CE54(Unit *, int, int); void func_088570F4(int *, int, int, int, int, int, int);
 void func_08865C80(Unit *, int, int, int, int, int, int, int, bool); void func_08863500(Unit *); void func_08842A90(Unit *, R); int func_088251EC(int, int, int); void func_088272C4(int, int); void func_088635E8(Unit *); }
 inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
@@ -35,13 +37,13 @@ extern "C" void func_0883E43C(Unit *u, Unit *t, R r, A a)
             a.f30 = (float)p * (c * ((float)q / 255.0f * 15.0f + 5.0f) + 100.0f) / 100.0f / 100.0f;
         } else if (kind == 0x10) {
             int p = SkillData_Get10(a.f4); int sd = u->f14; int sum = 0;
-            if (sd == 0 || sd == 1) { Battle *b = Battle_Get(); if (b) { for (int j = 0; j < b->f324; j++) sum += b->f104.Get(sd, j); } }
+            if (sd == 0 || sd == 1) { Battle *b = Battle_Get(); if (b) { for (int j = 0; j < b->actionIdx; j++) sum += ((Sides *)b->side)->Get(sd, j); } }
             a.f30 = ((float)p + (float)(p * sum) / 10.0f) / 100.0f;
         } else if (kind == 0x13) {
             int p = SkillData_Get10(a.f4); int mx = Chara_GetMaxHp(u->f0); int hp = func_08826B4C(u->f0);
             a.f30 = (float)(p + p * (mx - hp) / mx) / 100.0f;
         } else if (kind == 0x14) {
-            Battle *b = Battle_Get(); if (b) a.f38 = b->f104.F4(t->f14);
+            Battle *b = Battle_Get(); if (b) a.f38 = ((Sides *)b->side)->F4(t->f14);
         } else if (kind == 0x18) {
             u->Mark(0x10); t->Clear(0, 0x14);
         } else if (kind == 0x1C) {
@@ -51,17 +53,17 @@ extern "C" void func_0883E43C(Unit *u, Unit *t, R r, A a)
         unsigned char ok = func_088287B8(x, y, &a, &kind);
         if (kind == 0x25 && a.fC > 0) {
             int h = (int)(float)a.fC; func_08826DDC(x, h);
-            Battle *b = Battle_Get(); if (b) func_08857678(b->f3E0, u->f14, h, -1, 0xC, 0, 0, 0);
+            Battle *b = Battle_Get(); if (b) func_08857678(((int *)b->hud), u->f14, h, -1, 0xC, 0, 0, 0);
         }
         if (kind == 0x26) { if (func_0886C9A4(t, u)) u->Mark(0x4000); } else if (kind == 0x27) k24 = 2;
         if (func_0886CE54(t, kind, k24)) {
             if (kind == 0x27) u->Mark(0x4000);
-            else { int side = 0; if (t->f14 == 0 || t->f14 == 2) side = 1; Battle *b = Battle_Get(); if (b) func_088570F4(b->f3E0, side, -1, 0xC, 0, 0, 0x4000); }
+            else { int side = 0; if (t->f14 == 0 || t->f14 == 2) side = 1; Battle *b = Battle_Get(); if (b) func_088570F4(((int *)b->hud), side, -1, 0xC, 0, 0, 0x4000); }
         }
         if (r.f14) {
             int c1 = SkillData_Get12(a.f4), c2 = SkillData_Get14(a.f4), c3 = SkillData_Get1E(a.f4), c4 = SkillData_Get20(a.f4), c5 = SkillData_Get22(a.f4);
             func_08865C80(t, c1, c2, c3, c4, c5, SkillData_Get24(a.f4), u->f14, true);
-            if (kind == 0xB && a.f4 != 0x24) { int side = 0; if (t->f14 == 0 || t->f14 == 2) side = 1; Battle *b = Battle_Get(); if (b) func_088570F4(b->f3E0, side, -1, 0xC, 0, 0, u->f1254); }
+            if (kind == 0xB && a.f4 != 0x24) { int side = 0; if (t->f14 == 0 || t->f14 == 2) side = 1; Battle *b = Battle_Get(); if (b) func_088570F4(((int *)b->hud), side, -1, 0xC, 0, 0, u->f1254); }
             if (a.f4 == 0x24) u->f4->f1254 |= 0x10000;
         }
         if (!ok) r.f18 = -1;
@@ -73,7 +75,7 @@ extern "C" void func_0883E43C(Unit *u, Unit *t, R r, A a)
         if (a.f4 == 0x199 && Has(t->f140, 4)) { t->GrowStack(); }
         if (ok && Any(t, 0x16)) {
             int v = func_088251EC(a.f4, u->f0, 1); func_088272C4(t->f0, v);
-            Battle *b = Battle_Get(); if (b) func_08857678(b->f3E0, t->f14, -1, v, 0xC, 0, 0, 0);
+            Battle *b = Battle_Get(); if (b) func_08857678(((int *)b->hud), t->f14, -1, v, 0xC, 0, 0, 0);
             r.f18 = 8; func_088635E8(t); u->Mark(1);
         }
     } else if (a.f14) r.f18 = -1;

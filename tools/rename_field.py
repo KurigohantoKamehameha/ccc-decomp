@@ -52,6 +52,15 @@ def includers(header):
 
 
 def rename(text, tname, names, loose):
+    view = re.search(r'struct (%sView) : %s \{\n(.*?)\n\};' % (tname, tname), text, re.S)
+    if view:
+        body = re.sub(r'(?<![\w.])(?<!->)(%s)\b' % '|'.join(map(re.escape, names)), lambda m: names[m.group(1)], view.group(2))
+        text = text[:view.start(2)] + body + text[view.end(2):]
+        text = rename_type(text, view.group(1), names, loose)
+    return rename_type(text, tname, names, loose)
+
+
+def rename_type(text, tname, names, loose):
     own = set(re.findall(r'\b%s\s*(?:const\s*)?[*&]+\s*(?:const\s+)?(\w+)' % tname, text)) | set(re.findall(r'\b%s\s+(\w+)\s*[;=\[]' % tname, text))
     for m in re.finditer(r'\b%s\s*\*[^;(){}]*;' % tname, text):
         own |= set(re.findall(r'\*\s*(\w+)', m.group(0)))

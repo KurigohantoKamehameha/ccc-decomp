@@ -1,7 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/battle.h"
 typedef struct Slots { char p[8]; int id[4]; } Slots;
-typedef struct Battle { char p0[0x50]; Slots s; } Battle;
+
 short func_0883D9C8(int unused, int slot)
 {
     Battle *b = Battle_Get();
@@ -9,7 +10,7 @@ short func_0883D9C8(int unused, int slot)
     int i;
     if (b) {
         int *p;
-        s = &b->s;
+        s = ((Slots *)&b->f50);
         i = 0;
         p = s->id;
         for (; i < 4; i++, p++) {

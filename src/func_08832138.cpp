@@ -1,3 +1,5 @@
+#include "game/battle.h"
+
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
 void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *); float Vfpu_Sqrtf(float); void func_089198DC(V *, const V *, const V *, float);
@@ -26,9 +28,9 @@ inline V Dir(const V &a, const V &b) { V d = a - b; return Nrm(d); }
 inline float Len(const V &d) { return Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z); }
 struct E { int f0, f4, kind, fC, f10; float f14; int f18[6]; int lim, st1, mode; float d1; int tot1, st2, pad; float d2; int tot2; };
 struct Bi { char pad0[0x8B4]; E f8B4[8]; char padB54[0x4AC]; };
-struct Bt { char pad0[0x360]; Bi* f360; };
+
 struct Cam { char p00[0x70]; V f70, f80; char p90[0x2A0]; V f330, f340; char p350[0xA4]; int f3F4; char p3F8[0x18]; int f410; char p414[0xC]; V f420, f430; char p440[8]; int f448[8]; float f468[8]; void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
-extern "C" { Bt *Battle_Get(void); int func_0882F9D8(Cam *, V *, V *, E *); }
+extern "C" { int func_0882F9D8(Cam *, V *, V *, E *); }
 inline void EaseA(float &r, const int &mode, int d, int tot, const float &a, const float &b)
 {
     if (d >= tot) r = a + b;
@@ -67,10 +69,10 @@ inline void Rot6(V *r, const V &a, const V &u, float w) { func_089198DC(r, &a, &
 inline void Rot(V &r, const V &a, const V &u, float w) { func_089198DC(&r, &a, &u, w * 0.017453292f); }
 extern "C" void func_08832138(Cam *s)
 {
-    Bt *b = Battle_Get();
+    Battle *b = Battle_Get();
     if (!b) return;
     V t; V *pt = &t;
-    Bi *c = b->f360; int id = s->f3F4; E e = c->f8B4[id];
+    Bi *c = ((Bi *)b->table); int id = s->f3F4; E e = c->f8B4[id];
     V p, q, n;
     V *pn = &n;
     Copy(t, s->f340); p = t; s->PutAt(&t); q = t;

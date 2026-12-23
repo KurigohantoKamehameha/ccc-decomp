@@ -1,11 +1,8 @@
-typedef struct {
-    char pad00[0x50];
-    int mode;
-} Unit;
+#include "game/battle_unit.h"
 
-extern int func_088426D8(Unit *, int);
+extern int func_088426D8(BattleUnit *, int);
 
-int func_088424A4(Unit *unit, int command, int variant)
+int func_088424A4(BattleUnit *unit, int command, int variant)
 {
     int result = -1;
     switch (command) {
@@ -15,15 +12,15 @@ int func_088424A4(Unit *unit, int command, int variant)
     case 2:
         if (variant == 1 && func_088426D8(unit, 1)) result = 13;
         else if (variant == 2 && func_088426D8(unit, 2)) result = 14;
-        else if (unit->mode == 12 && func_088426D8(unit, 1)) result = 13;
-        else if (unit->mode == 13 && func_088426D8(unit, 2)) result = 14;
+        else if (unit->f50 == 12 && func_088426D8(unit, 1)) result = 13;
+        else if (unit->f50 == 13 && func_088426D8(unit, 2)) result = 14;
         else if (func_088426D8(unit, 0)) result = 12;
         break;
     case 3:
         if (variant == 1 && func_088426D8(unit, 9)) result = 16;
         else if (variant == 2 && func_088426D8(unit, 10)) result = 17;
-        else if (unit->mode == 15 && func_088426D8(unit, 9)) result = 16;
-        else if (unit->mode == 16 && func_088426D8(unit, 10)) result = 17;
+        else if (unit->f50 == 15 && func_088426D8(unit, 9)) result = 16;
+        else if (unit->f50 == 16 && func_088426D8(unit, 10)) result = 17;
         else if (func_088426D8(unit, 8)) result = 15;
         break;
     case 21: result = 20; break;

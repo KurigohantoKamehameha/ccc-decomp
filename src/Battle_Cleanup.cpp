@@ -25,9 +25,9 @@ void Battle_Cleanup(Battle *battle)
         func_08858F5C(D_08A286B8, 3);
         D_08A286B8 = 0;
     }
-    if (battle->f3E0) {
-        BattleMenu_Dtor(battle->f3E0, 3);
-        battle->f3E0 = 0;
+    if (battle->hud) {
+        BattleMenu_Dtor(battle->hud, 3);
+        battle->hud = 0;
     }
     if (battle->f31C != -1) Sound_StopVoice(g_Sound, 0, 0);
     for (int i = 0; i < 4; ++i) {
@@ -36,11 +36,11 @@ void Battle_Cleanup(Battle *battle)
             battle->units[i] = 0;
         }
     }
-    if (battle->fE0) {
-        Script_Dtor(battle->fE0, 3);
-        battle->fE0 = 0;
+    if (battle->script) {
+        Script_Dtor(battle->script, 3);
+        battle->script = 0;
     }
-    File_Free(battle->f360);
+    File_Free(battle->table);
     func_0884EBB0(battle);
     func_0884EB68(battle);
     func_089688B0(&battle->f50);

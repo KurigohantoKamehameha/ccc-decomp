@@ -1,16 +1,17 @@
-typedef struct { char pad[0x18]; int id; char gap[0x34]; int mode; char gap54[0x6C]; int target, current; } Unit;
+#include "game/battle_unit.h"
+
 extern int func_0883FE08(int);
 extern int func_0883FE44(int);
-int func_088442A4(Unit *u)
+int func_088442A4(BattleUnit *u)
 {
     int result = 0;
-    switch (u->mode) {
+    switch (u->f50) {
     case 1:
-        if (!func_0883FE08(u->id) && u->current >= u->target)
+        if (!func_0883FE08(u->kind) && u->fC4 >= u->fC0)
             result = 1;
         break;
     case 2:
-        if (!func_0883FE44(u->id) && u->current >= u->target)
+        if (!func_0883FE44(u->kind) && u->fC4 >= u->fC0)
             result = 1;
         break;
     }

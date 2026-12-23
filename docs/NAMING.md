@@ -39,7 +39,7 @@ Almost everything uses these, so settle them before the packets. Until then, nei
 
 | Type | Owner |
 |---|---|
-| Vectors and matrices (`game/vec.h`, done in both ranges), `Actor` (`game/actor.h`, done in range A), `Battle`, `Layout` | A |
+| Vectors and matrices (`game/vec.h`, done in both ranges), `Actor` (`game/actor.h`, done in range A), `Battle` (`game/battle.h`, `game/battle_unit.h`, in progress), `Layout` | A |
 | `Script` (done; the struct is in `game/script_state.h`, `Actor` contains two; include `game/script.h` to call `Script_*`), `Surface`, camera, `Task`, lists | B |
 
 Vectors: use the types in `include/game/vec.h`. `W` means the last words are integers, and `A` means aligned to 16 bytes, which
@@ -58,6 +58,11 @@ methods are part of the match. In range B, `Field_LoadFld` and the `ScriptOp_*` 
 `g_ActorMgr` is four `Actor` objects used as list heads (`game/actor_flag_groups.h`). The script state is in `game/script_state.h`.
 Equal offsets do not prove that a struct is an actor: cameras and battle units have fields at the same places. Check what the
 callers pass.
+
+`Battle` is 0x45C bytes (built by `func_08853334`), a `BattleUnit` 0x1390 (`func_08844AE8`) and a `BattleSide` 0x10C
+(`func_08850520`). `tools/adopt_battle.py` converts the three together, because they point to each other. A private struct whose inline
+methods are part of the match becomes a view, `struct BattleView : Battle { ... }`, that adds methods and no fields. Still private:
+the sources that walk the unit's event lists (`List<Ev>`, 0x11D4-0x125C), which need one shared event type per list.
 
 ## Working rules
 
@@ -81,7 +86,8 @@ callers pass.
 ## Checks before every push
 
 - `python3 tools/verify_changed.py`, then `python3 tools/build.py` (must print OK). build.py alone does not compile the C.
-- After changing a header, pass every file that includes it, directly or through another header, to `verify_changed.py`.
+- After changing a header, run `python3 tools/verify_headers.py game/HEADER.h`. It checks every file that includes it, directly or
+  through another header.
 - A name can change the compiled code: callee names containing stop, exit, abort, error, fatal, fail or alloc are
   treated as cold paths, and "alloc" is not allowed at all. The order of local names can matter too. If a match
   breaks after a rename, pick another name.

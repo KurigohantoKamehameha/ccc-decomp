@@ -1,10 +1,12 @@
+#include "game/battle_unit.h"
+#include "game/battle.h"
 extern "C" {
 struct Fl { int w[3]; };
-struct Unit { char pad0[0x180]; Fl f180[7]; };
-struct Battle { char pad0[0xF4]; Unit* units[4]; };
+
+
 void Flag_Split(int, int *, int *); int func_0884B8CC(int);
 inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
-inline bool Any(Unit *u) { int n = 0; const int (*f)[3] = (const int (*)[3])u->f180; for (int i = 0; i < 7; i++) if (Bt(f, i, 0x15)) n++; return n > 0; }
+inline bool Any(BattleUnit *u) { int n = 0; const int (*f)[3] = (const int (*)[3])((Fl *)u->effects); for (int i = 0; i < 7; i++) if (Bt(f, i, 0x15)) n++; return n > 0; }
 inline int Judge(int *c) {
     int r;
     if (c[0] == 1) { switch (c[1]) { case 1: return 2; case 3: return 1; case 0: case 2: return 0; } return 0; }
@@ -15,7 +17,7 @@ inline int Judge(int *c) {
 }
 int func_08851C5C(Battle *b, int *c)
 {
-    Unit **us = b->units;
+    BattleUnit **us = b->units;
     if (Any(us[0]))
         return 0;
     if (Any(us[1]))

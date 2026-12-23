@@ -1,12 +1,11 @@
 #include "game/vec.h"
-
+#include "game/battle.h"
 struct CamA { float dist, height, y; char p[0x1C]; float a, b, c, roll, tilt; };
 struct CamB { float dist, height, y, a, b, c, roll, tilt; char p[0x30]; };
 struct CamSet { CamA a; char p[0x6A8]; CamB b, c; };
-struct Battle { char p[0x360]; CamSet *cams; };
+
 struct Cam { char p[0x3E4]; float fov; };
 extern "C" {
-Battle *Battle_Get(void);
 void func_0884D960(Battle *, Vec3WA *, Vec3WA *);
 float Vfpu_Sqrtf(float);
 int func_0884D778(Battle *, float);
@@ -26,7 +25,7 @@ extern "C" void func_08831E98(Cam *s, Vec3WA *at, Vec3WA *eye, int mode)
         func_0884D960(b, &dir, eye);
         float len = Len(dir);
 float dist = 0, angle = 0, lo = 0, hi = 0, da = 0, db = 0, dc = 0, y = 0, tilt = 0; float roll;
-        CamSet *st = b->cams; CamA *a = &st->a; CamB *b1 = &st->b, *b2 = &st->c;
+        CamSet *st = ((CamSet *)b->table); CamA *a = &st->a; CamB *b1 = &st->b, *b2 = &st->c;
         roll = 0; switch (mode)
         {
         case 0: lo = a->dist; hi = a->height; da = a->a; db = a->b; dc = a->c; y = a->y; tilt = a->tilt; roll = a->roll; s->fov = 90.0f; break;

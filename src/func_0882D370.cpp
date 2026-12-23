@@ -33,7 +33,7 @@ extern "C" int func_0882D370(ViewMode *view, int mode, unsigned char force)
     view->mode = ClampMode(mode, 1, 2);
     Battle *battle = Battle_Get();
     if (!battle) return 0;
-    ViewSettings *settings = (ViewSettings *)battle->f360;
+    ViewSettings *settings = (ViewSettings *)battle->table;
     switch (view->mode) {
     case 1:
         view->value = settings->first;

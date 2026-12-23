@@ -1,17 +1,18 @@
 #include "game/vec.h"
-
+#include "game/battle_unit.h"
+#include "game/battle.h"
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };
-union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct Unit { void *f0; };
-struct Units { Unit *u[4]; Unit *At(int i) { Unit **p = u; return p[i]; } };
-struct Battle { char p[0xF4]; Units u; };
-struct Save { char p[0x70]; int f70; char q[0x14]; char f88[12], f94[0xC38]; short fCCC; char r[0x12]; int fCE0; };
+union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
+
+struct Units { BattleUnit *u[4]; BattleUnit *At(int i) { BattleUnit **p = u; return p[i]; } };
+
+struct LocalSave { char p[0x70]; int f70; char q[0x14]; char f88[12], f94[0xC38]; short fCCC; char r[0x12]; int fCE0; };
 struct Stat { int a, b; Stat() {} Stat(int x, int y) { a = x; b = y; } };
 struct Named;
 extern "C" { Named *Item_Find(int, int); Named *Equip_Find(int, int); }
 struct S { Named *It() const { return Item_Find(f84C, f850); } Named *Eq() const { return Equip_Find(f84C, f850); } char p[0x180]; char l180[0x400]; char f580[0x2C0]; int f840, f844, f848, f84C, f850, f854, f858, f85C, f860, f864, f868, f86C, f870, f874, f878, f87C, f880, f884, f888; int A() const { return f84C; } int B() const { return f850; } bool Has2() const { return A() != -1 && B() != -1; } int F840() const { return f840; } int F878() const { return f878; } bool Has() const { return f84C != -1 && f850 != -1; } };
-inline int Bgr(Color c) { int v = (c.g << 8) | c.r; v |= c.a << 24; v |= c.b << 16; return v; }
+inline int Bgr(LocalColor c) { int v = (c.g << 8) | c.r; v |= c.a << 24; v |= c.b << 16; return v; }
 struct Named { char p[8]; char name[1]; };
 extern "C" {
 void func_088BA9B8(void *);
@@ -19,9 +20,9 @@ void func_08858A1C(S *, int, int);
 extern int D_08A2D6A4[36];
 extern const char *D_08A285FC[36];
 void func_088B76D0(void *, int, P3 *);
-Color Layout_GetPartColor(void *, int);
-Color Layout_GetPartColorNamed(void *, const char *);
-extern Save g_Save;
+LocalColor Layout_GetPartColor(void *, int);
+LocalColor Layout_GetPartColorNamed(void *, const char *);
+extern LocalSave g_Save;
 int sprintf(char *, const char *, ...);
 extern const char D_089B2044[1], D_089B16C0[1], D_089B204C[1];
 void Text_Draw(float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
@@ -47,7 +48,6 @@ extern const Vec2 D_08B64F60;
 void Layout_DrawTextNamed(void *, const char *, const Vec2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
 int func_08806764(int);
 void func_088549D0(unsigned int, int, int, int, int, float, float, float, float, float, float);
-Battle *Battle_Get(void);
 int Chara_GetHp(void *);
 int Chara_GetMaxHp(void *);
 void func_08858BE4(S *, Stat *, int);
@@ -66,7 +66,7 @@ extern "C" void func_08860F5C(S *s)
     func_08858A1C(s, s->f840, s->f878);
     void *l = s->l180;
     func_088B76D0(l, D_08A2D6A4[4], &p);
-    Color c = Layout_GetPartColor(l, D_08A2D6A4[4]);
+    LocalColor c = Layout_GetPartColor(l, D_08A2D6A4[4]);
     char name[0x100];
     sprintf(name, D_089B2044, g_Save.f88, g_Save.f94);
     Text_Draw(p.x - 8.0f, p.y, 1.0f, 1.0f, 15, 15, name, 0, (c.a << 24) | 0xFFFFFF, 0, 0x200000, 0, 13, 0, 0);
@@ -125,7 +125,7 @@ extern "C" void func_08860F5C(S *s)
             int tex = func_08825BF4(s->f86C);
             P2 q(0.0f, 0.0f);
             Layout_GetPartPos(l, Layout_FindPart(l, nm), &q);
-            Color t = Layout_GetPartColorNamed(l, nm);
+            LocalColor t = Layout_GetPartColorNamed(l, nm);
             func_08854B0C(q.x, q.y, 1.0f, 1.0f, 0.0f, t.v, 0, 0, tex, 0, 13, true, true);
         }
         nm = D_08A285FC[32];
@@ -152,13 +152,13 @@ float rate = R1(s) * 86.0f;
         Stat st; st.a = 0; st.b = 0;
         func_08858A1C(s, s->f840, s->f878);
         st.a = s->f87C; st.b = 0;
-        { Battle *b = Battle_Get(); if (b) st.b = Chara_GetHp(b->u.At(2)->f0); }
+        { Battle *b = Battle_Get(); if (b) st.b = Chara_GetHp(((Units *)b->units)->At(2)->actor); }
         func_08858BE4(s, &st, 0);
         st.a = s->f880; st.b = 0;
-        { Battle *b = Battle_Get(); if (b) st.b = Chara_GetMaxHp(b->u.At(0)->f0); }
+        { Battle *b = Battle_Get(); if (b) st.b = Chara_GetMaxHp(((Units *)b->units)->At(0)->actor); }
         func_08858BE4(s, &st, 1);
         st.a = s->f884; st.b = 0;
-        { Battle *b = Battle_Get(); if (b) st.b = Chara_GetHp(b->u.At(0)->f0); }
+        { Battle *b = Battle_Get(); if (b) st.b = Chara_GetHp(((Units *)b->units)->At(0)->actor); }
         func_08858BE4(s, &st, 2);
         st.a = s->f888; st.b = g_Save.fCCC;
         func_08858BE4(s, &st, 3);

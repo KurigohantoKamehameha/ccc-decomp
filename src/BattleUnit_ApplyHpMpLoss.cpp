@@ -1,8 +1,8 @@
 #include "game/battle_skills.h"
 
-extern "C" void BattleUnit_ApplyHpMpLoss(SkillUnit *unit, int hp, int mp)
+extern "C" void BattleUnit_ApplyHpMpLoss(BattleUnit *unit, int hp, int mp)
 {
-    if (HasEffect(&unit->effects, 24)) {
+    if (HasEffect((Effects *)unit->effects, 24)) {
         hp = 0;
         mp = 0;
     }

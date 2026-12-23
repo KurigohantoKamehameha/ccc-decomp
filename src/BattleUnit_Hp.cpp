@@ -15,7 +15,7 @@ int BattleUnit_Hp(int index)
     if (!unit) {
         return 0;
     }
-    int character = unit->id;
+    int character = (int)unit->actor;
     int extra = func_088343BC(battle, index, battle->actionIdx);
     int base = func_088270A0(character);
     BattleSide *sides = battle->side;

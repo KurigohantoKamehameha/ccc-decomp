@@ -1,17 +1,18 @@
+#include "game/battle.h"
+
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };
-union Color { struct { unsigned char r, g, b, a; }; int v; Color() {} };
+union LocalColor { struct { unsigned char r, g, b, a; }; int v; LocalColor() {} };
 struct Actor;
 struct Node { Actor *a; };
-struct List { Node *head; Node *Head() { return head; } };
-struct Battle { char p[0xF4]; List list; };
+struct LocalList { Node *head; Node *Head() { return head; } };
+
 extern "C" {
 void func_08859198(unsigned int, int, int, int, float, float, float, float);
-void func_088554BC(void *, int, P3 *, Color *);
+void func_088554BC(void *, int, P3 *, LocalColor *);
 void func_088B8848(void *, int);
 void Layout_ShowPartNamed(void *, const char *, bool);
 extern const char D_089B18E4[1], D_089B2028[1], D_089B2034[1], D_089B203C[1], D_089B1DB8[1], D_089B1728[1], D_089B1714[1], D_089B171C[1], D_089A7898[1], D_089B1DB4[1], D_089B1DBC[1];
-Battle *Battle_Get(void);
 int func_08855394(int);
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
@@ -26,7 +27,7 @@ extern bool D_08A2868C;
 extern int D_08A28690;
 int func_08855420(int);
 void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, const char *, int, int, int, int, int, int, int, int);
-void Layout_SetPartAlpha(void *, int, Color);
+void Layout_SetPartAlpha(void *, int, LocalColor);
 void MenuIndicator_Draw(void *);
 void func_0889CD60(void *, int);
 void func_0889CD2C(void *, const P2 *);
@@ -34,7 +35,7 @@ void func_0889CC08(void *);
 void Layout_Draw(void *);
 }
 struct Ind { char p[0x24]; int n; char q[0x18]; P2 pos; char r[0x10];
-    void SetC(Color c) { for (int i = 0; i < n; i++) Layout_SetPartAlpha(this, i, c); } };
+    void SetC(LocalColor c) { for (int i = 0; i < n; i++) Layout_SetPartAlpha(this, i, c); } };
 struct S { char p[0x60]; char l60[0x794]; int f7F4; int f7F8[3]; int f804[3]; char q[0x110]; Ind ind; char f980[0x40]; };
 extern "C" { void func_088606A4(S *); void func_08858180(S *); }
 inline int Clamp(int v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
@@ -42,7 +43,7 @@ extern "C" void func_0885FFC0(S *s)
 {
     func_08859198(0xC8000000, -1, 0, 13, 0.0f, 0.0f, 480.0f, 272.0f);
     P3 v(0.0f, 0.0f, 0.0f);
-    Color c;
+    LocalColor c;
     func_088554BC(s->l60, 4, &v, &c);
     func_088B8848(s->l60, 14);
     Layout_ShowPartNamed(s->l60, D_089B18E4, false);
@@ -56,7 +57,7 @@ extern "C" void func_0885FFC0(S *s)
         b = Battle_Get();
         if (b)
         {
-            List *l = &b->list;
+            LocalList *l = ((LocalList *)b->units);
             nd = l->Head();
         }
         Actor *a = 0;
@@ -118,7 +119,7 @@ extern "C" void func_0885FFC0(S *s)
     if (func_08855420(s->f7F4) <= 0)
     {
         P3 w(0.0f, 0.0f, 0.0f);
-        Color d;
+        LocalColor d;
         func_088554BC(s->l60, 4, &w, &d);
         unsigned int k = (d.a << 24) | 0xFFFFFF;
         Text_DrawFormatted(w.x + 60.0f, w.y + 4.0f + 8.0f, 1.0f, 1.0f, 15, 15, 4, 2, -1, 0x63, D_089A7898, 16, k, 0, 0x200000, 0, 14, 0, 0);
@@ -134,7 +135,7 @@ extern "C" void func_0885FFC0(S *s)
     if ((s->f7F4 == 0 || s->f7F4 == 2) && func_08855420(s->f7F4) >= 1)
     {
         P3 w(0.0f, 0.0f, 0.0f);
-        Color d;
+        LocalColor d;
         func_088554BC(s->l60, 4, &w, &d);
         func_0889CD60(s->f980, d.a);
         P2 q(0.0f, 0.0f);

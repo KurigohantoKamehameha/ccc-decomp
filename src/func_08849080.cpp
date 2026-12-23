@@ -1,12 +1,14 @@
+#include "game/battle.h"
+
 extern "C" int rand(void);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" {
 struct Unit { int f0; char pad4[0x10]; int f14; int f18; };
-struct Side { char pad0[0xF4]; int fF4; char padF8[0x14]; };
-struct Battle { char pad0[0x104]; Side side[2]; };
-int func_0884BDB4(void); int Flag_Get(int); Battle *Battle_Get(void); int func_08826B4C(int); int Chara_GetMaxHp(int);
+
+
+int func_0884BDB4(void); int Flag_Get(int); int func_08826B4C(int); int Chara_GetMaxHp(int);
 float func_0899FE08(const float &, const float &); int func_08815EF0(int, int, int, int, int);
-inline Side *Sd(Battle *b, int i) { Side *p = b->side; return &p[i]; }
+inline BattleSide *Sd(Battle *b, int i) { BattleSide *p = b->side; return &p[i]; }
 int func_08849080(Unit *u, int mode)
 {
     int k = u->f18;

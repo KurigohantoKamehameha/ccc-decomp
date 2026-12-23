@@ -1,12 +1,13 @@
+#include "game/battle.h"
+
 extern "C" {
 int rand(void);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 struct Hud { char pad0[0x7EC]; unsigned int f7EC; char pad7F0[0x10]; };
-struct Side { int cmd[6]; char pad18[0x18]; unsigned char f30[6]; char pad36[0x12]; int f48; char pad4C[0x4]; int f50; char pad54[0x64]; int fB8; char padBC[0x50]; };
-struct Battle { char pad0[0x104]; Side side[2]; char pad31C[0xC4]; Hud* f3E0; char pad3E4[0x1C]; };
+
+
 struct Pad { char p0[0x44]; int f44; char p48[0xC]; int f54; char p58[0xC]; int f64; };
 extern Pad g_Pad;
-extern Battle *g_Battle;
 extern void *g_Sound;
 extern int D_08A28450[1];
 int func_088504DC(Battle *);
@@ -35,7 +36,7 @@ int func_08836730(Battle *b, int side, int *act, int idx)
         if (func_088504F0(b)) {
             int o = side == 0;
             int pick = 0;
-            if (!b->side[o].f30[idx]) {
+            if (!b->side[o].used[idx]) {
                 int c = b->side[o].cmd[idx];
                 if (func_0884B8B4(c)) { used = 1; *act = 1; }
                 else if (func_0884B8A8(c)) { used = 1; *act = 3; }
@@ -48,7 +49,7 @@ int func_08836730(Battle *b, int side, int *act, int idx)
             r = 1;
         }
     } else {
-        func_088336E8(&b->side[side].f48, b->f3E0);
+        func_088336E8(&b->side[side].f48, ((Hud *)b->hud));
         if (Trig(g_Pad.f44)) {
             func_088504D0(b, (void *)1);
             func_088504E4(b, 2);
@@ -61,7 +62,7 @@ int func_08836730(Battle *b, int side, int *act, int idx)
             default: if (*act) r = 1; break;
             }
         } else if (Trig(g_Pad.f64)) {
-            { int v = (b->f3E0->f7EC & 1) ^ 1; func_08856E4C(b->f3E0, v != 0); }
+            { int v = (((Hud *)b->hud)->f7EC & 1) ^ 1; func_08856E4C(((Hud *)b->hud), v != 0); }
             b->side[side].f48 = 0;
             func_0890E89C(&g_Pad);
             Play(0, true);

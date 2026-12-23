@@ -1,3 +1,5 @@
+#include "game/battle.h"
+
 extern "C" { void Flag_Split(unsigned, int *, int *); }
 struct Group { unsigned int flags[3]; };
 struct Chara;
@@ -7,9 +9,8 @@ struct Unit { Chara *f0; Unit *f4; char p8[0xC]; int side; int f18; char p1C[0x1
     bool Any() const { for (int i = 0; i < 7; i++) for (int j = 0; j < 3; j++) if (groups[i].flags[j]) return true; return false; }
     void Clear(int i, int j) { int word, bit; Flag_Split(j, &word, &bit); groups[i].flags[word] &= ~(1 << bit); aD50[i][j] = 0; a97C[i][j] = 0; a5A8[i][j] = 0; a1D4[i][j] = 0; }
 };
-struct Battle { char p[0x4C]; int f4C; char q[0x2F8]; int f348; };
+
 extern "C" {
-Battle *Battle_Get(void);
 bool func_08866618(Unit *, int);
 int func_0883CD3C(void);
 int func_0883CD00(void);

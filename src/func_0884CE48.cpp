@@ -1,8 +1,16 @@
 #include "game/battle_movement.h"
 
+struct MovingUnit {
+    char pad00[0x30];
+    UnitPosition position;
+    char pad40[0xF0];
+    float speed;
+    int frames;
+};
+
 extern "C" {
 int func_0884BDEC(BattleUnit *);
-float func_08826FE4(int);
+float func_08826FE4(struct Actor *);
 void func_08849554(BattleUnit *, int, int);
 int rand(void);
 
@@ -34,14 +42,14 @@ void func_0884CE48(Battle *battle)
     if (func_0884BDEC(units[1])) {
         Random random;
         if (random.Next() % 3 == 0) {
-            if (func_08826FE4(units[1]->id) >= 30.0f)
+            if (func_08826FE4(units[1]->actor) >= 30.0f)
                 selected = units[1];
-            else if (func_08826FE4(units[0]->id) >= 30.0f)
+            else if (func_08826FE4(units[0]->actor) >= 30.0f)
                 selected = units[0];
-        } else if (func_08826FE4(units[0]->id) >= 30.0f) {
+        } else if (func_08826FE4(units[0]->actor) >= 30.0f) {
             selected = units[0];
         }
-    } else if (func_08826FE4(units[0]->id) >= 30.0f) {
+    } else if (func_08826FE4(units[0]->actor) >= 30.0f) {
         selected = units[0];
     }
     if (selected) func_08849554(selected, 19, 0);

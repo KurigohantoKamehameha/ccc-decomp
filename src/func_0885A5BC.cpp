@@ -1,11 +1,12 @@
+#include "game/battle.h"
+
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
-union Color { struct { unsigned char r, g, b, a; }; int v; };
+union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 extern "C" int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 struct Rect { float x, y, w, h; };
-struct Battle { char p[0x48]; bool f48; char q[0x73]; int fBC; char r[0x28]; int fE8; };
+
 struct S { char l0[0x300]; char l300[0xC0]; char l3C0[0x60]; char l420[0x60]; char l480[0x130]; char l5B0[0x30]; char l5E0[0x150]; const char *f730; int f734, f738, f73C, f740; bool f744, f745; char p[0xA6]; int f7EC; char q[0x24]; bool f814; char r[0x27]; int f83C; char t[0x294]; int fAD4, fAD8; bool fADC; };
 extern "C" {
-Battle *Battle_Get(void);
 extern const char D_089B1854[1], D_089B1860[1], D_089B186C[1], D_089B1878[1];
 extern const int D_089B182C[10];
 void Layout_ShowPartNamed(void *, const char *, bool);
@@ -38,7 +39,7 @@ extern "C" void func_0885A5BC(S *s)
         return;
     if (s->fADC) {
         if (b->fBC > 0) {
-            int n = b->fBC - b->fE8;
+            int n = b->fBC - b->turn;
             if (n >= 10)
                 n = 9;
             else if (n < 0)
@@ -52,7 +53,7 @@ extern "C" void func_0885A5BC(S *s)
             Layout_ShowPartNamed(s, D_089B1854, false);
             Layout_ShowPartNamed(s, D_089B1860, true);
             Layout_ShowPartNamed(s, D_089B186C, true);
-            int n = b->fE8 + 1;
+            int n = b->turn + 1;
             if (n >= 100)
                 n = 99;
             int hi = n / 10;

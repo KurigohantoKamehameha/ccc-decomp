@@ -1,5 +1,6 @@
-struct Side { int cmd[6]; int f18[6]; unsigned char used[6]; unsigned char f36[6]; char p[0xD0]; };
-struct Battle { char p[0xF4]; int units[4]; Side side[2]; };
+#include "game/battle.h"
+
+
 extern "C" { int func_08833CA8(int); void func_0883466C(Battle *, int, int *, int); int func_08834964(Battle *, int, int, int); int rand(void); }
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" void func_088344F8(Battle *b, int i)

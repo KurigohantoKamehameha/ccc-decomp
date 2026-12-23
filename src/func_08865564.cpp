@@ -1,12 +1,12 @@
 #include "game/stl.h"
+#include "game/battle.h"
 struct Unit;
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) { x = o.x; y = o.y; z = o.z; } };
 struct Msg { int f0, f4, f8, fC, f10, f14, f18; V pos; unsigned char f30, f31; Msg() {}  };
 struct Side { char p[0x14]; int f14; };
 struct Unit { char p[4]; Side *f4; char q[0xC]; int f14; char r[0x123C]; int f1254, f1258; List<Msg> f125C; Msg f1260; };
-struct Battle { char p[0x324]; int f324; char q[0x10]; int f338[2]; char r[0xC8]; int f408[2]; int *Lim() { return f338; } };
+
 extern "C" {
-Battle *Battle_Get(void);
 void func_0883F5A0(Battle *, Unit *);
 int func_0884BE5C(int, int);
 }
@@ -71,8 +71,8 @@ extern "C" void func_08865564(Unit *u, int kind, int a, int b, int c, int d, int
     Battle *bt = Battle_Get();
     if (bt) {
         int i;
-        int *cmds = bt->f408;
-        int c = bt->f324[cmds];
+        int *cmds = bt->actions;
+        int c = bt->actionIdx[cmds];
         if (c == 9 || c == 10) {
             if (!func_0884BE5C(u->f14, 0)) {
                 i = u->f4->f14;

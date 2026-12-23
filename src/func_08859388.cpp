@@ -1,14 +1,15 @@
+#include "game/battle.h"
+
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
-union Color { struct { unsigned char r, g, b, a; }; int v; };
+union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };
-struct Surface { P2 pos; char p[0x10]; Color col; char q[0x20]; void Set(Color k) { col.v = k.v; } virtual ~Surface(); virtual void Draw(); };
+struct LocalSurface { P2 pos; char p[0x10]; LocalColor col; char q[0x20]; void Set(LocalColor k) { col.v = k.v; } virtual ~LocalSurface(); virtual void Draw(); };
 struct Msg { int f0, f4, f8, fC; };
-struct Hud { void *L60() { return l60; } char p[0x60]; char l60[0x420]; char l480[0x60]; Surface surf[7]; char q[0x10]; Msg msg; };
-struct Battle { char p[0x3E0]; Hud *f3E0; };
+struct Hud { void *L60() { return l60; } char p[0x60]; char l60[0x420]; char l480[0x60]; LocalSurface surf[7]; char q[0x10]; Msg msg; };
+
 extern "C" {
-Battle *Battle_Get(void);
-Color Layout_GetPartColorNamed(void *, const char *);
-Color Layout_GetPartColor(void *, int);
+LocalColor Layout_GetPartColorNamed(void *, const char *);
+LocalColor Layout_GetPartColor(void *, int);
 extern const char D_089B17D0[1], D_089B17F4[1], D_089B1780[1], D_089B178C[1], D_089B17D8[1], D_089B17E4[1], D_089B1800[1], D_08A2D734[1];
 extern bool D_08A2868C;
 extern struct Nn { int v; operator int() const { return v; } } D_08A28698; extern int D_08A28690, D_08A28694, D_08A2869C, D_08A29338;
@@ -34,11 +35,11 @@ extern "C" void func_08859388(void)
     b = Battle_Get();
     if (!b)
         return;
-    Hud *s = b->f3E0;
+    Hud *s = ((Hud *)b->hud);
     if (!s)
         return;
     char *l480 = s->l480;
-    Color c = Layout_GetPartColorNamed(l480, D_089B17D0);
+    LocalColor c = Layout_GetPartColorNamed(l480, D_089B17D0);
     P3 at(240.0f, 248.0f, 0.0f);
     void *l60;
     const char *nm;
@@ -84,7 +85,7 @@ extern "C" void func_08859388(void)
         }
         if (D_08A2869C == 0)
         {
-            Color t = Layout_GetPartColorNamed(l480, D_089B1780);
+            LocalColor t = Layout_GetPartColorNamed(l480, D_089B1780);
             c.r = t.r;
             c.g = t.g;
             c.b = t.b;
@@ -94,7 +95,7 @@ extern "C" void func_08859388(void)
         else
             if (D_08A2869C == 1)
             {
-                Color t = Layout_GetPartColorNamed(l480, D_089B178C);
+                LocalColor t = Layout_GetPartColorNamed(l480, D_089B178C);
                 c.r = t.r;
                 c.g = t.g;
                 c.b = t.b;
@@ -102,7 +103,7 @@ extern "C" void func_08859388(void)
                     c.a = 255;
             }
         int z = D_08A2869C;
-        Surface *f = &s->surf[z];
+        LocalSurface *f = &s->surf[z];
         f->col.v = c.v;
         s->surf[z].Draw();
     }
@@ -133,14 +134,14 @@ extern "C" void func_08859388(void)
             p.x -= (float)tw;
             p.x += 15.0f;
         }
-        Color t = Layout_GetPartColor(l480, part);
+        LocalColor t = Layout_GetPartColor(l480, part);
         Text_DrawFormatted(p.x, p.y, 1.0f, 1.0f, 15, 15, 4, 2, -1, 0x63, D_08A2D734, 16, t.v, 0, 0x200000, 0, 14, 0, 0);
     }
     Layout_ShowPartNamed(l60, nm, false);
     if (D_08A28690 & 2)
     {
         int part = Layout_FindPart(l60, D_089B1800);
-        Color t = Layout_GetPartColor(l60, part);
+        LocalColor t = Layout_GetPartColor(l60, part);
         int cv = t.v;
         P2 p(0.0f, 0.0f);
         Layout_GetPartPos(l60, part, &p);

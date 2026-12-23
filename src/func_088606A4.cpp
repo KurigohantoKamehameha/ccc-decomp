@@ -1,20 +1,19 @@
 #include "game/vec.h"
-
+#include "game/battle.h"
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
-union Color { struct { unsigned char r, g, b, a; }; int v; };
+union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 extern "C" int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 struct Actor; struct Hand { Actor *a; };
 struct Side { int f0, f4; Hand *f8; };
-struct Battle { char p[0xF4]; Side fF4; };
+
 struct S { char p[0x60]; char l60[0x794]; int f7F4; int f7F8[3]; int f804[3]; int Top() const { return f7F8[f7F4] - f804[f7F4]; } int Sk(int i) const { return f7F8[f7F4] - f804[f7F4] + i; } int Row() const { return f804[f7F4]; } };
 union Flags { int v; struct { int k; } b; };
 extern "C" {
-Battle *Battle_Get(void);
-void func_088554BC(void *, int, Vec3A *, Color *);
+void func_088554BC(void *, int, Vec3A *, LocalColor *);
 extern const char D_089B1DB8[1], D_089B1728[1], D_089B1714[1], D_089B171C[1], D_089B2034[1], D_089B203C[1], D_089B2028[1];
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
-Color Layout_GetPartColorNamed(void *, const char *);
+LocalColor Layout_GetPartColorNamed(void *, const char *);
 int func_088286D4(Actor *, int, int);
 int func_08825358(int, void *, unsigned char);
 int func_08806C18(int);
@@ -23,7 +22,7 @@ extern unsigned char D_08A2868C;
 extern Flags D_08A28690;
 int func_088270A0(Actor *);
 int Chara_GetHp(Actor *);
-void func_08854F78(int, int, int, Color, int, int, int);
+void func_08854F78(int, int, int, LocalColor, int, int, int);
 void BattleHud_DrawPercentBar(int, int, unsigned int, int, int, int, int, unsigned int, float, float);
 }
 extern "C" void func_088606A4(S *s)
@@ -31,12 +30,12 @@ extern "C" void func_088606A4(S *s)
     Battle *b = Battle_Get();
     if (!b)
         return;
-    Side *sd = &b->fF4;
+    Side *sd = ((Side *)b->units);
     Hand *h = sd->f8;
     if (!h)
         return;
     Vec3A v;
-    Color c;
+    LocalColor c;
     v.x = 0.0f;
     v.y = 0.0f;
     v.z = 0.0f;

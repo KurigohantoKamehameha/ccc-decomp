@@ -1,11 +1,11 @@
 extern "C" {
 #include "game/battle.h"
-struct P { int f0; char p4[0x10]; int f14; int kind; char p1C[0x34]; int f50; char p54[0x11FC]; int f1250, f1254; };
-int func_08866618(P *, int);
+#include "game/battle_unit.h"
+int func_08866618(BattleUnit *, int);
 void func_088570F4(int, int, int, int, int, int, int);
-void func_08857C98(int, P *);
+void func_08857C98(int, BattleUnit *);
 inline bool Busy(int *f) { return (*f & 8) || (*f & 0x10); }
-int func_08869624(P *p, int a, int b, int c, int d)
+int func_08869624(BattleUnit *p, int a, int b, int c, int d)
 {
     if (a >= 0 && func_08866618(p, d)) {
         if (!((p->kind == 0x17 || p->kind == 0x19 || p->kind == 0x16) && p->f50 == 0x1F)
@@ -16,11 +16,11 @@ int func_08869624(P *p, int a, int b, int c, int d)
             && !(p->kind == 0x27 && p->f50 == 0x1F)) {
             Battle *battle = Battle_Get();
             if (battle)
-                func_088570F4(battle->f3E0, p->f14, p->f1250, a, b, c, p->f1254);
+                func_088570F4(battle->hud, p->side, p->f1250, a, b, c, p->f1254);
         }
         Battle *battle = Battle_Get();
         if (battle && !Busy(battle->f330))
-            func_08857C98(battle->f3E0, p);
+            func_08857C98(battle->hud, p);
     }
     return 0;
 }

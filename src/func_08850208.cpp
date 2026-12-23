@@ -1,6 +1,8 @@
+#include "game/battle_unit.h"
+#include "game/battle.h"
 extern "C" {
-struct Unit { char p[0x18]; int kind; };
-struct Battle { char p[0x54]; int flags; char q[0x88]; int fE0, fE4; char r[0xC]; Unit *units[4]; char s[0x2C4]; unsigned char f3C8; char t[0x17]; int f3E0; };
+
+
 extern void *D_08A27468, *g_Sound, *D_08A286B8;
 void func_0885A5BC(int);
 void func_0884EC6C(Battle *);
@@ -8,18 +10,18 @@ void RenderTask_DrawAll(int);
 void func_0882C4F0(void *, int);
 int func_0883CD00(void);
 void func_0895C2A8(bool);
-void BattleEvent_UpdateDisplay(Unit *, int);
+void BattleEvent_UpdateDisplay(BattleUnit *, int);
 void func_0894E438(void);
 void Sound_PlaySeIndex(void *, int, int, int, int, int);
 void func_08859150(void *);
-inline Unit *At(Unit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 void func_08850208(Battle *b)
 {
     int z = 0;
     if (b->fE4 == 5) {
-        func_0885A5BC(b->f3E0);
+        func_0885A5BC(b->hud);
         func_0884EC6C(b);
-        RenderTask_DrawAll(b->fE0);
+        RenderTask_DrawAll(b->script);
         func_0882C4F0(D_08A27468, 0);
         func_0895C2A8(func_0883CD00() == 0);
         int i = 0;

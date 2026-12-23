@@ -4,7 +4,7 @@ extern "C" {
 #include "game/battle.h"
 void func_08849554(BattleUnit *, int, int);
 
-void func_088417D8(SkillUnit *unit, int id, SkillParams params)
+void func_088417D8(BattleUnit *unit, int id, SkillParams params)
 {
     if (id < 0 || id >= 530) return;
     func_088419E8(unit, id);
@@ -21,6 +21,6 @@ void func_088417D8(SkillUnit *unit, int id, SkillParams params)
         }
     }
     int effect = SkillData_Get28(id);
-    if (effect != -1) func_08849554((BattleUnit *)unit, effect, 0);
+    if (effect != -1) func_08849554(unit, effect, 0);
 }
 }
