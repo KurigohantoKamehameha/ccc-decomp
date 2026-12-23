@@ -1,23 +1,25 @@
+#include "game/battle_unit.h"
+
 extern "C" {
 int rand(void);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
-struct Unit { int f0; int f4; Unit *f8; char pC[0xC]; int f18; };
-int Chara_GetKind(int);
+
+int Chara_GetKind(struct Actor *);
 int func_08821E40(int);
-int func_0884BDEC(Unit *);
-void func_08849554(Unit *, int, void *);
+int func_0884BDEC(BattleUnit *);
+void func_08849554(BattleUnit *, int, void *);
 struct T { int kind[2]; int type[2]; };
-void func_088373F8(int act, int who, Unit *self, Unit *other)
+void func_088373F8(int act, int who, BattleUnit *self, BattleUnit *other)
 {
     if (self && other) {
         T z_t;
         T *w2 = &z_t;
         int o = who == 0;
-        w2->kind[who] = self->f18;
-        w2->kind[o] = other->f18;
-        w2->type[who] = Chara_GetKind(self->f0);
-        w2->type[o] = Chara_GetKind(other->f0);
-        Unit *tgt = 0;
+        w2->kind[who] = self->kind;
+        w2->kind[o] = other->kind;
+        w2->type[who] = Chara_GetKind(self->actor);
+        w2->type[o] = Chara_GetKind(other->actor);
+        BattleUnit *tgt = 0;
         int msg = -1;
         if (z_t.type[0] == 1 && !func_08821E40(z_t.kind[0])) {
             Rng er;

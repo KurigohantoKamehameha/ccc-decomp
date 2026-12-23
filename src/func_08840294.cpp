@@ -1,3 +1,5 @@
+#define UNIT_LIST(type, name) int *name
+#include "game/battle.h"
 extern "C" { void Mem_Free(void *); void func_08843F70(void *); void Layout_Delete(void *, int); void List_ClearNoFail_0899FEF8(void *); void List_ClearNoFail_0899FE98(void *); void List_ClearNoFail_0899FA78(void *); void List_ClearNoFail_0899FA18(void *); void List_ClearNoFail_0899F9B8(void *); void List_ClearNoFail_0899F958(void *); void List_ClearNoFail_0899F8F8(void *); void List_ClearNoFail_0899F898(void *); void List_ClearNoFail_0899F838(void *); void List_ClearNoFail_0899F7D8(void *); void List_ClearNoFail_0899F778(void *); void List_ClearNoFail_0899F718(void *); void List_ClearNoFail_0899F6B8(void *); void List_ClearNoFail_0899F658(void *); void List_ClearNoFail_0899F5F8(void *); void List_ClearNoFail_0899F598(void *); void List_ClearNoFail_0899F538(void *); void List_ClearNoFail_0899F4D8(void *); void List_ClearNoFail_0899F478(void *); void List_ClearNoFail_0899F418(void *); void List_ClearNoFail_0899F3B8(void *); void List_ClearNoFail_0899F358(void *); void List_ClearNoFail_0899F2F8(void *); void List_ClearNoFail_0899F298(void *); void List_ClearNoFail_0899F238(void *); void List_ClearNoFail_0899F1D8(void *); void List_ClearNoFail_0899F178(void *); void List_ClearNoFail_0899F118(void *); void List_ClearNoFail_0899F0B8(void *); void List_ClearNoFail_0899F058(void *); void List_ClearNoFail_0899FE38(void *); void List_ClearNoFail_0899EFF8(void *); }
 inline void Fre(void *p) { if (p) Mem_Free(p); else return; }
 inline int *Gt(int **p) { if (*p) return *p; return 0; }
@@ -35,44 +37,44 @@ inline void DFE38(int **p) { if (p) { List_ClearNoFail_0899FE38(p); if (*p) Mem_
 inline void DEFF8(int **p) { if (p) { List_ClearNoFail_0899EFF8(p); if (*p) Mem_Free(Gt(p)); } }
 struct Bk { void operator delete(void *p) { Mem_Free(p); } };
 struct Vk { virtual ~Vk(); void operator delete(void *p) { Mem_Free(p); } };
-struct S { char _0[0xE8]; int *fE8; char _1[0x10C4]; int f11B0[9]; int *f11D4; int *f11D8; int *f11DC; int *f11E0; char p11E4[0x4]; int *f11E8; int *f11EC; int *f11F0; int *f11F4; int *f11F8; int *f11FC; int *f1200; int *f1204; int *f1208; int *f120C; int *f1210; int *f1214; int *f1218; int *f121C; int *f1220; int *f1224; int *f1228; int *f122C; int *f1230; int *f1234; int *f1238; int *f123C; int *f1240; int *f1244; char p1248[0x14]; int *f125C; char p1260[0xA0]; char f1300[0x78]; int *f1378; int *f137C; };
-extern "C" void func_08840294(S *s, int f)
+
+extern "C" void func_08840294(BattleUnit *s, int f)
 {
     if (!s) return;
     func_08843F70(s);
-    DFEF8(&s->f137C);
-    DFE98(&s->f1378);
-    Layout_Delete(s->f1300, 2);
-    DFA78(&s->f125C);
-    DFA18(&s->f1244);
-    DF9B8(&s->f1240);
-    DF958(&s->f123C);
-    DF8F8(&s->f1238);
-    DF898(&s->f1234);
-    DF838(&s->f1230);
-    DF7D8(&s->f122C);
-    DF778(&s->f1228);
-    DF718(&s->f1224);
-    DF6B8(&s->f1220);
-    DF658(&s->f121C);
-    DF5F8(&s->f1218);
-    DF598(&s->f1214);
-    DF538(&s->f1210);
-    DF4D8(&s->f120C);
-    DF478(&s->f1208);
-    DF418(&s->f1204);
-    DF3B8(&s->f1200);
-    DF358(&s->f11FC);
-    DF2F8(&s->f11F8);
-    DF298(&s->f11F4);
-    DF238(&s->f11F0);
-    DF1D8(&s->f11EC);
-    DF178(&s->f11E8);
-    DF118(&s->f11E0);
-    DF0B8(&s->f11DC);
-    DF058(&s->f11D8);
-    if (s->f11B0) DFE38(&s->f11D4);
-    DEFF8(&s->fE8);
+    DFEF8(&s->effectHandles);
+    DFE98(&s->files);
+    Layout_Delete(s->layout, 2);
+    DFA78(&s->messages);
+    DFA18(&s->events1244);
+    DF9B8(&s->textEvents);
+    DF958(&s->events123C);
+    DF8F8(&s->events1238);
+    DF898(&s->events1234);
+    DF838(&s->moveEvents);
+    DF7D8(&s->events122C);
+    DF778(&s->events1228);
+    DF718(&s->events1224);
+    DF6B8(&s->events1220);
+    DF658(&s->events121C);
+    DF5F8(&s->events1218);
+    DF598(&s->events1214);
+    DF538(&s->events1210);
+    DF4D8(&s->events120C);
+    DF478(&s->weaponEvents);
+    DF418(&s->handEvents);
+    DF3B8(&s->events1200);
+    DF358(&s->events11FC);
+    DF2F8(&s->events11F8);
+    DF298(&s->events11F4);
+    DF238(&s->effectEvents);
+    DF1D8(&s->events11EC);
+    DF178(&s->events11E8);
+    DF118(&s->events11E0);
+    DF0B8(&s->events11DC);
+    DF058(&s->cameraEvents);
+    if (&s->f11B0) DFE38(&s->patterns);
+    DEFF8(&s->requests);
     if (f & 1) delete (Bk *)s;
 
 }

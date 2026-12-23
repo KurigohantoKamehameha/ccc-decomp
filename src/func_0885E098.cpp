@@ -1,20 +1,28 @@
+#include "game/battle.h"
 #include "game/vec.h"
 
-union Color { unsigned int v; unsigned int Get() const { return v; } struct { unsigned char r, g, b, a; }; };
-struct Actor;
+union Tint { unsigned int v; unsigned int Get() const { return v; } struct { unsigned char r, g, b, a; }; };
 struct Flags { unsigned int w[3]; };
-struct Unit { Actor *act; Unit *f4; char p8[0x10]; int f18; char p1C[0x124]; unsigned int f140; char p144[0xC]; int f150; char p154[0x2C]; Flags fl[7]; char p1D4[0xF70]; int f1144; int Cnt(int k) const; bool Any(int k) const { return Cnt(k) > 0; } bool Is(unsigned int m) const { return (f140 & m) != 0; } };
-struct Side { char p[0x50]; int f50; char q[0xB8]; };
+struct BattleUnitView : BattleUnit {
+    bool Any(int k) const { return Cnt(k) > 0; }
+    bool Is(unsigned int m) const { return (f140 & m) != 0; }
+    int Cnt(int k) const;
+};
+
 struct Hid { unsigned char v[4]; const unsigned char &Rf(int i) const { return v[i]; } unsigned char At(int i) const { return v[i]; } };
-struct Battle { char p0[0x54]; int f54; char p58[0x9C]; Unit *units[4]; Side side[2]; char p[0xE0]; Hid f3FC; const unsigned char *Hd(int i) const { return &f3FC.v[i]; } const Side &At(int i) const { const Side *p = side; return p[i]; } Unit *Get(int i) const { return (i < 0 || i >= 4) ? 0 : units[i]; } };
+struct BattleView : Battle {
+    const unsigned char *Hd(int i) const { return &(*(Hid *)f3FC).v[i]; }
+    const BattleSide &At(int i) const { const BattleSide *p = side; return p[i]; }
+    BattleUnitView *Get(int i) const { return (i < 0 || i >= 4) ? 0 : (BattleUnitView *)units[i]; }
+};
 struct Osc { float v, w; float Get() const { const Osc *o = this; return o->v; } int Val(int up, float lo, float hi) const; };
 struct S { char p[0x740]; int f740; char p744[0x88]; bool f7CC, f7CD, f7CE, f7CF, f7D0; Osc f7D4, f7DC, f7E4; int f7EC; int Fade(int a) const { if (a == 0xFF) return f7DC.Val(f7CE, 100.0f, 255.0f); return a; } };
-extern "C" { Battle *Battle_Get(void); void func_08859C30(Unit *, int, int); int Layout_FindPart(void *, const char *); void func_088B7708(void *, int, Vec4 *); Color Layout_GetPartColorNamed(void *, const char *); int func_08826B4C(Actor *); void func_08854F78(int, int, int, unsigned int, int, int, int); float func_08826FE4(Actor *); void BattleHud_DrawPercentBar(int, int, unsigned int, int, int, int, int, unsigned int, float, float); int func_088270A0(Actor *); float func_0882757C(Actor *); int BattleUnit_Hp(int); bool func_0884C048(int); int Layout_SetPartNamed(void *, const char *, int); void func_0885EDBC(S *, int); void func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, int, int); void Flag_Split(unsigned int, int *, int *);
+extern "C" {  void func_08859C30(BattleUnitView *, int, int); int Layout_FindPart(void *, const char *); void func_088B7708(void *, int, Vec4 *); Tint Layout_GetPartColorNamed(void *, const char *); int func_08826B4C(Actor *); void func_08854F78(int, int, int, unsigned int, int, int, int); float func_08826FE4(Actor *); void BattleHud_DrawPercentBar(int, int, unsigned int, int, int, int, int, unsigned int, float, float); int func_088270A0(Actor *); float func_0882757C(Actor *); int BattleUnit_Hp(int); bool func_0884C048(int); int Layout_SetPartNamed(void *, const char *, int); void func_0885EDBC(S *, int); void func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, int, int); void Flag_Split(unsigned int, int *, int *);
 extern const char D_089B1F9C[12], D_089B1FA8[12], D_089B1D84[12], D_089B1D9C[12], D_089B1FB4[12], D_089B1D90[12], D_089B1FC0[12], D_089B1FCC[12], D_089B1FDC[12], D_089B1FE8[12]; extern float D_08A286A8; }
 inline bool Get(const Flags *f, int q, int r) { return (f->w[q] & (1 << r)) != 0; }
-inline bool K1(const Unit *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&u->fl[n], q, r); }
-inline int Unit::Cnt(int k) const { int n = 0; for (int i = 0; i < 7; i++) if (K1(this, i, k)) n++; return n; }
-inline void Part(void *l, const char *n, Vec4 *p, Color *c) { func_088B7708(l, Layout_FindPart(l, n), p); *c = Layout_GetPartColorNamed(l, n); }
+inline bool K1(const BattleUnitView *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&((Flags *)u->effects)[n], q, r); }
+inline int BattleUnitView::Cnt(int k) const { int n = 0; for (int i = 0; i < 7; i++) if (K1(this, i, k)) n++; return n; }
+inline void Part(void *l, const char *n, Vec4 *p, Tint *c) { func_088B7708(l, Layout_FindPart(l, n), p); *c = Layout_GetPartColorNamed(l, n); }
 inline int Osc::Val(int up, float lo, float hi) const { int r; if (up) r = (int)(Get() * (hi - lo) + lo); else r = (int)(Get() * (lo - hi) + hi); return r; }
 inline unsigned int Rgb(int a, unsigned int c) { return (a << 24) | c; }
 inline int PZ(const S *s) { return (s->f7EC & 1) ? 14 : 12; }
@@ -22,10 +30,10 @@ inline int Px(int side) { int px = 446; if (side == 0) px = 2; return px; }
 inline void Ic(int x, int y, unsigned int c, int tex, int z) { func_08854B0C(x, y, 1.0f, 1.0f, 0.0f, c, 0, 0, tex, 0, z, 1, 1); }
 inline void Icon(int side, int a, int tex, int z) { int px = 446; if (side == 0) px = 2; func_08854B0C(px, 2.0f, 1.0f, 1.0f, 0.0f, (a << 24) | 0xFFFFFF, 0, 0, tex, 0, z, 1, 1); }
 extern "C" void func_0885E098(S *s, int side) {
-    Battle *b = Battle_Get();
+    BattleView *b = ((BattleView *)Battle_Get());
     if (!b) return;
-        Unit *u = b->Get(side); Unit *v = u; Actor *act = 0; if (v) act = v->act; int z = PZ(s); if (u) func_08859C30(v, side, z); Vec4 pos;
-    Color c;
+        BattleUnitView *u = b->Get(side); BattleUnitView *v = u; Actor *act = 0; if (v) act = v->actor; int z = PZ(s); if (u) func_08859C30(v, side, z); Vec4 pos;
+    Tint c;
     pos.x = 0.0f; pos.y = 0.0f; pos.z = 0.0f;
     c.v = 0;
     if (side == 0) Part(s, D_089B1F9C, &pos, &c);
@@ -35,7 +43,7 @@ extern "C" void func_0885E098(S *s, int side) {
     int y = (int)pos.y;
     unsigned int col = c.v;
     if (act) val = func_08826B4C(act);
-    if (b->f3FC.At(side) || (side == 1 && (b->f54 & 0x400))) val = 10000;
+    if ((*(Hid *)b->f3FC).At(side) || (side == 1 && (b->flags & 0x400))) val = 10000;
     func_08854F78(val, x, y, col, z, 0x1340016, 12);
     pos.x = pos.y = pos.z = 0.0f;
     c.v = 0;
@@ -43,7 +51,7 @@ extern "C" void func_0885E098(S *s, int side) {
     else if (side == 1) Part(s, D_089B1D9C, &pos, &c);
     int alpha; unsigned int white; float fx = pos.x; float fy = pos.y; alpha = c.a; white = (alpha << 24) | 0xFFFFFF; x = (int)fx; y = (int)fy;
     float pct = act ? func_08826FE4(act) : 0.0f;
-    if (b->f3FC.At(side) || (side == 1 && (b->f54 & 0x400))) pct = 100.0f;
+    if ((*(Hid *)b->f3FC).At(side) || (side == 1 && (b->flags & 0x400))) pct = 100.0f;
     float sub = 0.0f;
     unsigned int glow = 0;
     if (alpha >= 0xFF) {
@@ -84,15 +92,15 @@ x = (int)pos.x; y = (int)pos.y; float gm = D_08A286A8; alpha = c.a; if (gm != 0.
     }
     func_0885EDBC(s, side);
     int fade = s->Fade(alpha);
-    if (u && (v->f18 == 18 || v->f18 == 33)) {
+    if (u && (v->kind == 18 || v->kind == 33)) {
         int n = v->f1144;
         if (n > 0) {
             int px = Px(side); int al = n < 6 ? alpha : fade; bool few = n < 6;
             if (n < 7) { Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008A, z);  int tex = 0x1F40090; if (few) tex = n + 0x1F4008B; Ic(px, 22, Rgb(al, 0xFFFFFF), tex, z); } else Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008B, z);
         }
     }
-    if (u && v->f18 == 17 && v->f4 && v->f4->Any(0x19)) Icon(side, fade, 0x1F400A6, z);
-    if (u && (v->f18 == 19 || v->f18 == 45) && v->Any(0x1B)) Icon(side, fade, 0x1F400A9, z);
-    if (u && v->f4 && v->f4->Is(4) && v->f4->f150 >= 2) Icon(side, fade, 0x1F400AA, z);
-    if (u && v->f4 && v->f4->Any(0x20)) Icon(side, fade, 0x1F400D2, z);
+    if (u && v->kind == 17 && v->f4 && ((BattleUnitView *)v->f4)->Any(0x19)) Icon(side, fade, 0x1F400A6, z);
+    if (u && (v->kind == 19 || v->kind == 45) && v->Any(0x1B)) Icon(side, fade, 0x1F400A9, z);
+    if (u && v->f4 && ((BattleUnitView *)v->f4)->Is(4) && v->f4->f150 >= 2) Icon(side, fade, 0x1F400AA, z);
+    if (u && v->f4 && ((BattleUnitView *)v->f4)->Any(0x20)) Icon(side, fade, 0x1F400D2, z);
 }

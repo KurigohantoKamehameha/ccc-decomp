@@ -1,9 +1,15 @@
+#include "game/battle.h"
+
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 struct Unit;
 struct Key { int who, part; float f8, fC, f10, f14, f18, f1C, f20, f24; };
 struct Shot { Key a, b; int f50, f54; };
-struct Battle { char pad0[0xF4]; Unit *units[4]; char pad104[0x25C]; char *f360; char *Tab() const { return f360; } };
+
+struct BattleView : Battle {
+    char *Tab() const { return (char *)table; }
+};
+
 struct Cam {
     char pad0[0x48]; int f48; char pad4C[0x2E4]; V f330, f340; char pad350[0xB0]; V f400; int f410; char pad414[0x30]; int f444; char pad448[0x48]; V f490, f4A0, f4B0, f4C0; char pad4D0[4]; int f4D4, f4D8;
 };
@@ -17,28 +23,27 @@ struct CamM : Cam {
 };
 struct CamN : CamM { };
 extern "C" {
-Battle *Battle_Get(void);
 void func_0882E114(CamM *, float);
 void func_0882E168(CamM *, int, float);
-int func_0882BDB4(Unit *, Unit *);
-void func_0884106C(Unit *, V *);
+int func_0882BDB4(BattleUnit *, BattleUnit *);
+void func_0884106C(BattleUnit *, V *);
 void func_0882FE64(CamM *, int, int, V *, float, float, float);
 void func_0882D65C(CamM *, V *, V *, V *, float, float, float, float);
 void func_0882FBE0(CamM *, int, int);
 void func_0882D30C(CamM *);
 }
 inline float MaxR(const float &a, const float &b) { return a < b ? b : a; }
-inline Unit *At(Unit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline void ClampLo(V *p) { p->y = MaxR(p->y, 0.0f); }
 extern "C" void func_08832AA0(CamN *o)
 {
-    Battle *b = Battle_Get();
+    BattleView *b = (BattleView *)Battle_Get();
     if (!b) return;
     V t, eye, at; V *pt = &t; Copy(t, o->f340); eye = t; CamN *c2 = o; t.x = c2->f330.x; t.y = c2->f330.y; t.z = c2->f330.z; at = t;
     if (o->f410 == 0) {
         func_0882E114(o, 0.0f);
         func_0882E168(o, 0, 0.0f);
-        Unit **us = b->units;
+        BattleUnit **us = b->units;
         int r = func_0882BDB4(us[0], us[1]); Shot sh = *(Shot *)(b->Tab() + r * 0x108 + o->f444 * 0x58 + 0x3C);
         Key k0 = sh.a, k1 = sh.b;
         if (!At(us, k0.who)) return;
@@ -46,7 +51,7 @@ extern "C" void func_08832AA0(CamN *o)
         for (int i = 0; i < 2; i++) {
             Key *p = i == 0 ? &k0 : &k1;
             e = *p;
-            Unit *u = At(us, e.who);
+            BattleUnit *u = At(us, e.who);
             if (!u) return;
             V *pa, *pe;
             if (i == 0) { pa = &ea; pe = &eb; } else { pa = &ta; pe = &tb; }

@@ -1,11 +1,5 @@
 #include "game/vec.h"
-
-struct Unit {
-    char pad[0x30];
-    Vec3W pos;
-    char gap[0x12AC];
-    void *model;
-};
+#include "game/battle_unit.h"
 struct Camera {
     char pad[0x48];
     unsigned int flags;
@@ -19,11 +13,11 @@ struct Camera {
 };
 extern "C" Camera *D_08A27468;
 extern "C" int CamBank_Find(void *);
-extern "C" void func_0884106C(Unit *, Vec3W *), func_0882FBE0(Camera *, int, void *);
+extern "C" void func_0884106C(BattleUnit *, Vec3W *), func_0882FBE0(Camera *, int, void *);
 extern "C" float Vec3_YawDiff(Vec3W *, Vec3W *);
-extern "C" void func_08841E04(Unit *u)
+extern "C" void func_08841E04(BattleUnit *u)
 {
-    int target = CamBank_Find(u->model);
+    int target = CamBank_Find(((void *)u->f12EC));
     if (target) {
         Vec3W from, to;
         float zero = 0, one = 1;
@@ -39,7 +33,7 @@ extern "C" void func_08841E04(Unit *u)
         c->t = zero;
         c->a = 0;
         c->b = flag;
-        c->pos = u->pos;
+        c->pos = (*(Vec3W *)&u->position);
         unsigned int flags = c->flags;
         c->yaw = yaw;
         c->scale = one;

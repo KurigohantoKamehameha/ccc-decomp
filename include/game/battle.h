@@ -4,6 +4,17 @@
 #include "game/battle_unit.h"
 #include "game/task.h"
 
+#ifdef BATTLE_UNIT_ARRAY
+struct BattleUnitArray {
+    BattleUnit *u[4];
+    BattleUnit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; }
+    int Has(int i) const { int r = At(i) != 0; return r; }
+};
+#define BATTLE_UNITS BattleUnitArray units
+#else
+#define BATTLE_UNITS BattleUnit *units[4]
+#endif
+
 typedef struct BattleSide {
     int cmd[6];
     int f18[6];
@@ -14,21 +25,7 @@ typedef struct BattleSide {
     int f48;
     int f4C;
     int f50;
-    int f54;
-    int f58;
-    int f5C;
-    int f60[6];
-    int f78[6];
-    int f90;
-    int f94;
-    int f98;
-    int f9C;
-    int fA0;
-    int fA4;
-    int fA8;
-    int fAC;
-    int fB0;
-    int fB4;
+    BattlePattern pattern;
     int fB8;
     int fBC;
     unsigned char fC0;
@@ -77,7 +74,7 @@ typedef TASK_BEGIN(Battle)
     int turn;
     int fEC;
     int fF0;
-    BattleUnit *units[4];
+    BATTLE_UNITS;
     BattleSide side[2];
     int f31C;
     int f320;
@@ -100,7 +97,7 @@ typedef TASK_BEGIN(Battle)
     int f364;
     int f368;
     int f36C;
-    int f370;
+    BattleUnit *f370;
     int f374;
     int f378;
     int f37C;
@@ -131,9 +128,9 @@ typedef TASK_BEGIN(Battle)
     int f3D8[2];
     int hud;
     BattleTarget f3E4[2];
-    char pad3FC[0x4];
+    unsigned char f3FC[4];
     int f400;
-    char pad404[0x4];
+    int f404;
     int actions[6];
     unsigned char f420;
     char pad421[0x3];
@@ -152,7 +149,8 @@ typedef TASK_BEGIN(Battle)
     float f44C;
     float f450;
     int f454;
-    char pad458[0x4];
+    unsigned char f458;
+    char pad459[0x3];
 } Battle;
 
 #ifdef __cplusplus

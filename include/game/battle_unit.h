@@ -7,6 +7,18 @@
 #define UNIT_LIST(type, name) int name
 #endif
 
+typedef struct PatternCondition {
+    int a, b, c, d, e, f, g, h;
+} PatternCondition;
+
+typedef struct BattlePattern {
+    int f0, f4, f8;
+    int commands[6];
+    int rates[6];
+    PatternCondition cond;
+    int weight, priority;
+} BattlePattern;
+
 typedef struct EffectGroup {
     unsigned int flags[3];
 } EffectGroup;
@@ -51,7 +63,10 @@ typedef struct BattleUnit {
     char padA0[0x20];
     int fC0;
     int fC4;
-    char padC8[0x20];
+    char padC8[0x8];
+    Vec3WA fD0;
+    char padE0[0x4];
+    int fE4;
     UNIT_LIST(UnitRequest, requests);
     int fEC;
     int fF0;
@@ -63,15 +78,17 @@ typedef struct BattleUnit {
     int f108;
     unsigned int f10C;
     int f110;
-    char pad114[0x8];
+    int f114;
+    int f118;
     int f11C;
-    char pad120[0x4];
+    int f120;
     unsigned int uses;
-    char pad128[0x8];
+    int f128;
+    char pad12C[0x4];
     float speed;
     int frames;
     int f138;
-    char pad13C[0x4];
+    int f13C;
     unsigned int f140;
     int f144;
     int f148;
@@ -145,7 +162,7 @@ typedef struct BattleUnit {
     int f1250;
     int f1254;
     int f1258;
-    int f125C;
+    UNIT_LIST(UnitMessage, messages);
     int f1260;
     int f1264;
     int f1268;
@@ -157,7 +174,8 @@ typedef struct BattleUnit {
     Vec3WA f1280;
     unsigned char f1290;
     unsigned char f1291;
-    char pad1292[0x12];
+    char pad1292[0xE];
+    int f12A0;
     unsigned char f12A4;
     char pad12A5[0x3];
     int f12A8;
@@ -178,7 +196,7 @@ typedef struct BattleUnit {
     float f12E0;
     int f12E4;
     int pending;
-    char pad12EC[0x4];
+    int f12EC;
     int f12F0;
     char pad12F4[0xC];
     char layout[0x60];

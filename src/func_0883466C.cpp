@@ -1,12 +1,12 @@
-struct Cmd { int f0[9]; int rate[6]; int f3C[10]; };
+#include "game/battle.h"
+
 extern "C" int rand(void);
 extern "C" void func_08833EE0(int *, int);
 struct Rng { unsigned long s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
-struct Side { char p[0x54]; Cmd cmd; char q[0x54]; };
-struct Battle { char p[0x104]; Side sides[2]; };
+
 extern "C" void func_0883466C(Battle *b, int side, int *out, int n)
 {
-    Cmd c = b->sides[side].cmd;
+    BattlePattern c = b->side[side].pattern;
     bool used[6];
     used[0] = 0;
     used[1] = 0;
@@ -29,13 +29,13 @@ extern "C" void func_0883466C(Battle *b, int side, int *out, int n)
     while (n > 0) {
         int best = 0;
         for (int i = 0; i < 6; i++)
-            if (!used[i] && best < c.rate[i])
-                best = c.rate[i];
+            if (!used[i] && best < c.rates[i])
+                best = c.rates[i];
         int k = 0;
         int cand[6];
         for (int i = 0; i < 6; i++) {
-            if (!used[i] && best == c.rate[i]) {
-                if (c.rate[i] >= g.next() % 100) {
+            if (!used[i] && best == c.rates[i]) {
+                if (c.rates[i] >= g.next() % 100) {
                     cand[k++] = i;
                     hit[i] = 1;
                 }

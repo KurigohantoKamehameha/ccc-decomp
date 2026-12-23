@@ -1,16 +1,16 @@
+#include "game/battle.h"
+
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 struct Param { int who, kind; float f8, fC, f10, f14, f18, f1C, f20, f24; };
-struct Actor;
 struct Table { char p00[0x66C]; Param list[8]; };
-inline Actor *Pick(Actor **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
-struct ActorList { Actor *list[4]; Actor *Get(int i) { return Pick(list, i); } };
-struct Battle { char p00[0xF4]; ActorList actors; char p104[0x25C]; Table *f360; };
+inline BattleUnit *Pick(BattleUnit **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
+struct UnitList { BattleUnit *list[4]; BattleUnit *Get(int i) { return Pick(list, i); } };
+
 struct Cam { char p00[0x330]; V f330, f340; char p350[0xB0]; V f400; int f410;
     void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
 extern "C" {
-Battle *Battle_Get(void);
-void func_0884106C(Actor *, V *);
+void func_0884106C(BattleUnit *, V *);
 void func_0882FE64(Cam *, int, int, V *, float, float, float);
 void func_0882D65C(Cam *, V *, V *, V *, float, float, float, float);
 void Vec3_RotateAxis(V *, const V *, const V *, float);
@@ -51,9 +51,9 @@ extern "C" void func_0882F2A0(Cam *o)
     eye = t;
     o->PutAt(&t);
     at = t;
-    p = ((Battle *)b)->f360->list[7];
+    p = ((Table *)((Battle *)b)->table)->list[7];
     int who = p.who;
-    Actor *a = ((Battle *)b)->actors.Get(who);
+    BattleUnit *a = ((UnitList *)((Battle *)b)->units)->Get(who);
     if (!a) return;
     func_0884106C(a, &t);
     o->f400 = t;

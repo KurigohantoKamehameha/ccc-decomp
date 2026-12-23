@@ -1,5 +1,11 @@
+#include "game/battle_unit.h"
+
 struct A { char p[0x8DC]; int f8DC; };
-struct Battle { A *f0; char p[0x14]; int f18; char q[0x12D4]; void *f12F0; char r[0xC]; char lay[0x60]; bool f1360; int Id() const { return f18; } };
+
+struct BattleUnitView : BattleUnit {
+    int Id() const { return kind; }
+};
+
 extern "C" int func_0880BBC8(struct A *);
 extern "C" {
 extern const char D_089B09C8[1], D_089B09D8[1], D_089B09EC[1], D_089B0A08[1], D_089B0A28[1], D_089B0A48[1];
@@ -18,22 +24,22 @@ void ResTable_Add(const char *, int);
 void TexBank_Load(const char *, int, int);
 void Layout_Setup(void *, int, int, int, bool, bool);
 int func_0883FF2C(int);
-void func_08849554(Battle *, int, int);
-int func_08840AE0(Battle *b)
+void func_08849554(BattleUnitView *, int, int);
+int func_08840AE0(BattleUnitView *b)
 {
     char buf[0x100];
-    if (b->f1360)
+    if (b->active)
         return func_088160E0(1) != 1;
     if (!Pak_PendingCount()) {
         func_0883CC98();
         int n = -1;
-        if (b->f0)
-            n = func_0880BBC8(b->f0);
+        if (((A *)b->actor))
+            n = func_0880BBC8(((A *)b->actor));
         int id = b->Id();
-        if (b->f18 == 0x2D) {
+        if (b->kind == 0x2D) {
             id = 0x13;
             n = 1;
-        } else if (b->f18 == 0x21) {
+        } else if (b->kind == 0x21) {
             id = 0x12;
             n = 1;
         }
@@ -42,25 +48,25 @@ int func_08840AE0(Battle *b)
         else
             sprintf(buf, D_089B09D8, Chara_GetSlot(id), n);
         int h = MotionPak_Load(buf, 0);
-        MotionSet_SetPak(b->f0->f8DC, 3, h);
+        MotionSet_SetPak(((A *)b->actor)->f8DC, 3, h);
         sprintf(buf, D_089B09EC, Chara_GetSlot(id));
-        void *p = b->f12F0 = ObjFile_FindDataByName(buf, 0, 0);
+        void *p = (void *)(b->f12F0 = (int)ObjFile_FindDataByName(buf, 0, 0));
         if (p)
             EffectSystem_AddPack(p, 0, 0);
-        if (b->f18 == 0x12 || b->f18 == 0x21) {
+        if (b->kind == 0x12 || b->kind == 0x21) {
             sprintf(buf, D_089B0A08, Chara_GetSlot(id));
             LayoutRes_Load(buf, 0x7D9, 1);
             sprintf(buf, D_089B0A28, Chara_GetSlot(id));
             ResTable_Add(buf, 0x7D1);
             sprintf(buf, D_089B0A48, Chara_GetSlot(id));
             TexBank_Load(buf, 0x1F7, 0);
-            Layout_Setup(b->lay, 0x7D9, 0x7D1, 0x1F7, 1, 1);
+            Layout_Setup(b->layout, 0x7D9, 0x7D1, 0x1F7, 1, 1);
         }
-        int k = func_0883FF2C(b->f18);
+        int k = func_0883FF2C(b->kind);
         if (k == -1)
             return 1;
         func_08849554(b, k, 0);
-        b->f1360 = 1;
+        b->active = 1;
     }
     return 0;
 }

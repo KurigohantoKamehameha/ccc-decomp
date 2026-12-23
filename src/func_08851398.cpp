@@ -1,48 +1,56 @@
-struct Unit { int f0; char pad4[0x14]; int f18; char pad1C[0x104]; int f120; char pad124[0x18]; int f13C; char pad140[0x1118]; void Ad(int n) { f120 += n; } bool Sv() const { return Id() == 0x11 || Id() == 0x13 || Id() == 0x12 || Id() == 0x14; } int Id() const { return f18; } bool Is(int k) const { return f18 == k; } };
-struct Ls { Unit *u[4]; Unit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
-struct S { char pad0[0xC0]; int fC0; char padC4[0x4]; int fC8; char padCC[0x10]; int fDC; char padE0[0x14]; Ls fF4; char pad104[0x2A8]; int f3AC; char pad3B0[0x4]; int f3B4; int f3B8; int f3BC; int f3C0; char pad3C4[0x1C]; int* f3E0; int G3() const { return f3AC; } };
+#define BATTLE_UNIT_ARRAY
+#include "game/battle.h"
+struct BattleUnitView : BattleUnit {
+    void Ad(int n) { f120 += n; }
+    bool Sv() const { return Id() == 0x11 || Id() == 0x13 || Id() == 0x12 || Id() == 0x14; }
+    int Id() const { return kind; }
+    bool Is(int k) const { return kind == k; }
+};
+struct BattleView : Battle {
+    int G3() const { return f3AC; }
+};
 template<class T> inline const T &ClT(const T &v, const T &lo, const T &hi) { return v < lo ? lo : hi < v ? hi : v; }
 struct Sv { char _0[0xCE4]; int fCE4[64]; void Inc(int i) { fCE4[i]++; fCE4[i] = ClT<int>(fCE4[i], 0, 255); } };
 struct Rs { int a, b, c, d, e, f, g; };
 extern "C" { extern Sv g_Save; int rand(void); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); void func_08857ABC(int *, int, int); void ScreenFx_SetFilterOn(int); int func_088283DC(int, int, int); int Chara_GetHp(int); int Chara_GetMaxHp(int); void func_088272C4(int, int); void func_08826DDC(int, int); int func_08829600(int); void func_08825050(int, int *, int *, int);
-int func_08827824(int); int func_08827898(int); int func_088071B8(void); int func_0882790C(int); int func_08827FF4(int); int func_08827AD8(int); int func_08827980(int, int); int func_08827A2C(int, int); void func_08804890(int, int, int); int func_088220EC(int); void Var_AddClamp(int, int, int, int); float func_08826FE4(int); int func_088267CC(int); int Chara_GetKind(int); int func_08821E40(int); void func_08849554(Unit *, int, int); void func_08857320(int *, Rs *); }
+int func_08827824(int); int func_08827898(int); int func_088071B8(void); int func_0882790C(int); int func_08827FF4(int); int func_08827AD8(int); int func_08827980(int, int); int func_08827A2C(int, int); void func_08804890(int, int, int); int func_088220EC(int); void Var_AddClamp(int, int, int, int); float func_08826FE4(int); int func_088267CC(int); int Chara_GetKind(int); int func_08821E40(int); void func_08849554(BattleUnitView *, int, int); void func_08857320(int *, Rs *); }
 struct Rn { unsigned seed; Rn() { seed = rand(); } unsigned short Next() { seed = seed * 0x343FD + 0x269EC3; return (seed >> 16) & 0x7FFF; } int Pct() { return Next() % 100 + 1; } };
 inline int Max(const int &a, const int &b) { return a < b ? b : a; }
 inline int Clv(int v, int lo, int hi) { return v < lo ? lo : hi < v ? hi : v; }
 inline int Mx2(const int &a, const int &b) { return b > a ? b : a; }
 inline int Mxv(int a, int b) { return Max(a, b); }
 inline void Inc(int &r, int a, int lo, int hi) { r += a; r = ClT(r, lo, hi); }
-inline bool Sv5(const Unit &u) { return u.Id() == 0x11 || u.Id() == 0x13 || u.Id() == 0x12 || u.Id() == 0x14; }
-inline bool Sv4(Unit *u) { return u->Id() == 0x11 || u->Id() == 0x13 || u->Id() == 0x12 || u->Id() == 0x14; }
+inline bool Sv5(const BattleUnitView &u) { return u.Id() == 0x11 || u.Id() == 0x13 || u.Id() == 0x12 || u.Id() == 0x14; }
+inline bool Sv4(BattleUnitView *u) { return u->Id() == 0x11 || u->Id() == 0x13 || u->Id() == 0x12 || u->Id() == 0x14; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
-inline int Kx(Unit *u) { if (u->Id() == 0x11) return 0; if (u->Id() == 0x12) return 1; if (u->Id() == 0x13) return 2; return 3; }
-inline int Kp(S *s, Unit *u) { return func_08826FE4(u->f0) <= 30.0f ? 2 : 1; }
-extern "C" void func_08851398(S *s)
+inline int Kx(BattleUnitView *u) { if (u->Id() == 0x11) return 0; if (u->Id() == 0x12) return 1; if (u->Id() == 0x13) return 2; return 3; }
+inline int Kp(BattleView *s, BattleUnitView *u) { return func_08826FE4(((int)u->actor)) <= 30.0f ? 2 : 1; }
+extern "C" void func_08851398(BattleView *s)
 {
     Rs z; int a, b; s->fDC = 8;
-    func_08857ABC(s->f3E0, 0, 0); ScreenFx_SetFilterOn(0);
+    func_08857ABC(((int *)s->hud), 0, 0); ScreenFx_SetFilterOn(0);
     if (!s->fC0) {
-int aa, zz, mm; mm = 0; aa = 0; zz = 0; Ls &l = s->fF4;
-    if (l.u[0]->Id() == 0x11 || l.u[0]->Id() == 0x13 || l.u[0]->Id() == 0x12 || l.u[0]->Id() == 0x14) {
+int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = s->units;
+    if (((BattleUnitView *)l.u[0])->Id() == 0x11 || ((BattleUnitView *)l.u[0])->Id() == 0x13 || ((BattleUnitView *)l.u[0])->Id() == 0x12 || ((BattleUnitView *)l.u[0])->Id() == 0x14) {
         int z0 = 0;
         for (int j = 0; j < 6; j++) {
-            int sk = func_088283DC(l.u[0]->f0, j, z0);
+            int sk = func_088283DC(((int)l.u[0]->actor), j, z0);
             if (SkillData_Get0E(sk) == 0x1A) {
                 if (SkillData_Get12(sk) == 0x29) mm = SkillData_Get10(sk);
-                else if (SkillData_Get12(sk) == 0x2C) { int p = SkillData_Get10(sk); int h = Chara_GetHp(l.u[0]->f0); h = (int)((float)(h * p) / 100.0f); func_088272C4(l.u[0]->f0, h); }
-                else if (SkillData_Get12(sk) == 0x2B) { int p = SkillData_Get10(sk); int h = Chara_GetMaxHp(l.u[0]->f0); h = (int)((float)(h * p) / 100.0f); func_08826DDC(l.u[0]->f0, h); }
+                else if (SkillData_Get12(sk) == 0x2C) { int p = SkillData_Get10(sk); int h = Chara_GetHp(((int)l.u[0]->actor)); h = (int)((float)(h * p) / 100.0f); func_088272C4(((int)l.u[0]->actor), h); }
+                else if (SkillData_Get12(sk) == 0x2B) { int p = SkillData_Get10(sk); int h = Chara_GetMaxHp(((int)l.u[0]->actor)); h = (int)((float)(h * p) / 100.0f); func_08826DDC(((int)l.u[0]->actor), h); }
                 else if (SkillData_Get12(sk) == 0x28) zz = SkillData_Get10(sk);
                 else if (SkillData_Get12(sk) == 0x2A) aa = SkillData_Get10(sk);
             }
         }
     }
     int l1 = 1, l0;
-    if (l.u[2]) l1 = func_08829600(l.u[2]->f0);
-    if (l.u[3]) l0 = func_08829600(l.u[3]->f0); else l0 = func_08829600(l.u[1]->f0);
+    if (l.u[2]) l1 = func_08829600(((int)l.u[2]->actor));
+    if (l.u[3]) l0 = func_08829600(((int)l.u[3]->actor)); else l0 = func_08829600(((int)l.u[1]->actor));
     int one = 0;
-    if (l.u[2]) { a = 0; b = 0; func_08825050(l.u[2]->f0, &a, &b, 0); one = l.u[2]->f18 == 1; }
-    int kd = 0; if (l.u[0]->Id() == 0x11) kd = 0; else if (l.u[0]->Id() == 0x12) kd = 1; else if (l.u[0]->Id() == 0x13) kd = 2; else kd = 3;
-    Unit *foe = l.u[1]; int ex = func_08827824(foe->f0);
+    if (l.u[2]) { a = 0; b = 0; func_08825050(((int)l.u[2]->actor), &a, &b, 0); one = l.u[2]->kind == 1; }
+    int kd = 0; if (((BattleUnitView *)l.u[0])->Id() == 0x11) kd = 0; else if (((BattleUnitView *)l.u[0])->Id() == 0x12) kd = 1; else if (((BattleUnitView *)l.u[0])->Id() == 0x13) kd = 2; else kd = 3;
+    BattleUnitView *foe = (BattleUnitView *)l.u[1]; int ex = func_08827824(((int)foe->actor));
     int v = 0;
     if (l1 < 0x63) {
         int d = l1 - l0;
@@ -53,36 +61,36 @@ int aa, zz, mm; mm = 0; aa = 0; zz = 0; Ls &l = s->fF4;
     }
     v = Max(v, 0);
     s->f3AC = v; s->f3AC = Clamp(s->f3AC, 0, 99999);
-    int g = (int)((float)(func_08827898(l.u[1]->f0) * 100) / 100.0f);
+    int g = (int)((float)(func_08827898(((int)l.u[1]->actor)) * 100) / 100.0f);
     if (!func_088071B8()) g = (int)((float)g * 125.0f / 100.0f);
     if (zz > 0) g = (int)((float)g * ((float)(zz + 100) / 100.0f));
     s->f3B4 = g;
-    int r = func_0882790C(l.u[1]->f0);
-    int lk = func_08827FF4(l.u[0]->f0);
+    int r = func_0882790C(((int)l.u[1]->actor));
+    int lk = func_08827FF4(((int)l.u[0]->actor));
     float m; if (!func_088071B8()) m = 1.25f; else m = 1.0f;
     int x; { int y = (int)((float)(r * (lk + 0xFF)) / 255.0f * (float)(mm + 100) / 100.0f * m); x = Clamp(y, 0, 100); }
     { Rn rn;
     if (x >= rn.Pct()) {
-        float q = (float)func_08827AD8(l.u[1]->f0) / 255.0f;
+        float q = (float)func_08827AD8(((int)l.u[1]->actor)) / 255.0f;
         int w = (int)(q * 100.0f) >= rn.Pct();
-        int it = func_08827980(l.u[1]->f0, w);
-        int n = Clamp(func_08827A2C(l.u[1]->f0, w), 0, 5);
+        int it = func_08827980(((int)l.u[1]->actor), w);
+        int n = Clamp(func_08827A2C(((int)l.u[1]->actor), w), 0, 5);
         s->f3B8 = it; s->f3BC = n; s->f3C0 = 1;
         if (s->f3B8 != -1 && s->f3BC != -1 && s->f3C0 > 0) func_08804890(s->f3B8, s->f3BC, s->f3C0);
     } }
-    int m1 = func_088220EC(l.u[1]->f18);
+    int m1 = func_088220EC(l.u[1]->kind);
     if (m1 != -1) { g_Save.fCE4[m1]++; g_Save.fCE4[m1] = Clamp(g_Save.fCE4[m1], 0, 255); }
-    for (int i = 0; i < 4; i++) { Unit *u = l.At(i); if (u) u->Ad(u->f13C); }
+    for (int i = 0; i < 4; i++) { BattleUnitView *u = (BattleUnitView *)l.At(i); if (u) u->Ad(u->f13C); }
     int k;
-    if (s->fC8 & 1) { if (l.u[1]->f18 != 0x2F) Var_AddClamp(0x25, 1, 0, 9999999); k = 0; }
-    else { if (func_08826FE4(l.u[0]->f0) <= 30.0f) k = 2; else k = 1; }
-    if (func_088267CC(l.u[1]->Id())) Var_AddClamp(0x26, 1, 0, 9999999);
+    if (s->fC8 & 1) { if (l.u[1]->kind != 0x2F) Var_AddClamp(0x25, 1, 0, 9999999); k = 0; }
+    else { if (func_08826FE4(((int)l.u[0]->actor)) <= 30.0f) k = 2; else k = 1; }
+    if (func_088267CC(((BattleUnitView *)l.u[1])->Id())) Var_AddClamp(0x26, 1, 0, 9999999);
     if (m1 != -1) Var_AddClamp(0x2A, 1, 0, 9999999);
     Var_AddClamp(0x28, l.u[0]->f120, 0, 9999999); Var_AddClamp(0x2E, l.u[1]->f120, 0, 9999999);
-    if (Chara_GetKind(l.u[1]->f0) != 1 || func_08821E40(l.u[1]->f18)) {
-        if (k == 0) func_08849554(l.u[0], 0x19, 0); else if (k == 1) func_08849554(l.u[0], 0x1A, 0); else if (k == 2) func_08849554(l.u[0], 0x1B, 0);
+    if (Chara_GetKind(((int)l.u[1]->actor)) != 1 || func_08821E40(l.u[1]->kind)) {
+        if (k == 0) func_08849554((BattleUnitView *)l.u[0], 0x19, 0); else if (k == 1) func_08849554((BattleUnitView *)l.u[0], 0x1A, 0); else if (k == 2) func_08849554((BattleUnitView *)l.u[0], 0x1B, 0);
     }
     z.a = l1; z.b = s->f3AC; z.c = s->f3B4; z.d = s->f3B8; z.e = s->f3BC; z.f = one; z.g = kd;
-    func_08857320(s->f3E0, &z);
+    func_08857320(((int *)s->hud), &z);
 }
 }

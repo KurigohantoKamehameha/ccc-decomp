@@ -258,6 +258,19 @@ struct UnitEffectHandle {
     int d;
 };
 
+struct __attribute__((aligned(16))) UnitMessageVec {
+    float x, y, z;
+    UnitMessageVec() {}
+    UnitMessageVec(const UnitMessageVec &o) : x(o.x), y(o.y), z(o.z) {}
+};
+
+struct UnitMessage {
+    int frame;
+    int f4, f8, fC, f10, f14, f18;
+    UnitMessageVec position;
+    unsigned char f30, f31;
+};
+
 typedef struct BattleFile *BattleFilePtr;
 
 #define UNIT_LIST(type, name) List<type> name

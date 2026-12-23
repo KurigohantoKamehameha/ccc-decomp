@@ -1,33 +1,40 @@
-union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct __attribute__((aligned(16))) Vec3 { float x, y, z; int X() const { return (int)x; } int Y() const { return (int)y; } };
+#include "game/battle_unit.h"
+#include "game/battle.h"
+union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
+struct __attribute__((aligned(16))) LocalVec3 { float x, y, z; int X() const { return (int)x; } int Y() const { return (int)y; } };
 extern "C" void Flag_Split(unsigned int, int *, int *);
-struct Group { int w[3]; };
-struct Unit { char p[0x140]; int f140; char q[0x14]; int f158; char r[0x24]; Group g[7];
+struct BattleUnitView : BattleUnit {
     bool Has(int m) const { return (f140 & m) != 0; }
-    bool Any() const { for (int i = 0; i < 7; i++) for (int j = 0; j < 3; j++) if (g[i].w[j]) return true; return false; }
-    int F140() const { return f140; } int F158() const { return f158; } };
-inline bool AnyN(Unit *u) { for (int i = 0; i < 7; i++) for (int j = 0; j < 3; j++) if (u->g[i].w[j]) return true; return false; }
-inline bool Get(const Group *f, int q, int r) { return (f->w[q] & (1 << r)) != 0; }
-inline bool K1(const Unit *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&u->g[n], q, r); }
-struct Battle { char p[0xF4]; Unit *side[4]; Unit *Get(int i) { if (i < 0 || i >= 4) return 0; Unit **t = side; return t[i]; } };
+    bool Any() const { for (int i = 0; i < 7; i++) for (int j = 0; j < 3; j++) if (effects[i].flags[j]) return true; return false; }
+    int F140() const { return f140; }
+    int F158() const { return statusMask; }
+};
+
+inline bool AnyN(BattleUnitView *u) { for (int i = 0; i < 7; i++) for (int j = 0; j < 3; j++) if (u->effects[i].flags[j]) return true; return false; }
+inline bool Get(const EffectGroup *f, int q, int r) { return (f->flags[q] & (1 << r)) != 0; }
+inline bool K1(const BattleUnitView *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&u->effects[n], q, r); }
+
+struct BattleView : Battle {
+    BattleUnit *Get(int i) { if (i < 0 || i >= 4) return 0; BattleUnit **t = units; return t[i]; }
+};
+
 struct S { char p[0x7EC]; int f7EC; int F() const { return f7EC; } bool B() const { return (f7EC & 1) != 0; } };
 extern "C" {
-Battle *Battle_Get(void);
 extern const char D_089B1FF8[1], D_089B2004[1];
 int Layout_FindPart(void *, const char *);
-void func_088B76D0(void *, int, Vec3 *);
-Color Layout_GetPartColorNamed(void *, const char *);
+void func_088B76D0(void *, int, LocalVec3 *);
+LocalColor Layout_GetPartColorNamed(void *, const char *);
 int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 extern const int D_089B1670[20];
 }
 extern "C" void func_0885EDBC(S *s, int who)
 {
-    Battle *b = Battle_Get();
+    BattleView *b = (BattleView *)Battle_Get();
     if (!b)
         return;
-    Unit *u = b->Get(who);
-    Vec3 pos;
-    Color c;
+    BattleUnitView *u = (BattleUnitView *)b->Get(who);
+    LocalVec3 pos;
+    LocalColor c;
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
@@ -69,7 +76,7 @@ extern "C" void func_0885EDBC(S *s, int who)
             cx += step;
         }
     }
-    if (u->f158) {
+    if (u->statusMask) {
         func_08854B0C((float)cx, (float)y, 1.0f, 1.0f, 0.0f, (c.a << 24) | 0xFFFFFF, 0, 0, 0x1F40011, 0, pri, true, true);
         cx += step;
     }

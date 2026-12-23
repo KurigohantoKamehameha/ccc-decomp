@@ -1,11 +1,11 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
-struct Unit { int *f0; Unit *f4; char _0[0xC]; int f14; char _1[0x18]; V f30; char _2[0x90]; V fD0; };
-struct Ls { Unit *u[4]; Unit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
-struct Battle { char _0[0xF4]; Ls l; };
+#define BATTLE_UNIT_ARRAY
+#include "game/battle.h"
+struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} V(const Vec3WA &o) : x(o.x), y(o.y), z(o.z) {} };
+
 struct Cam { char _0[0x330]; V f330, f340; };
-extern "C" { extern Cam *D_08A27468; Battle *Battle_Get(void); V *Actor_BackupPos(int *); }
+extern "C" { extern Cam *D_08A27468;  V *Actor_BackupPos(Actor *); }
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-extern "C" int func_0884206C(Unit *s, int k, V *o)
+extern "C" int func_0884206C(BattleUnit *s, int k, V *o)
 {
     V *pa;
     int r = 0;
@@ -17,10 +17,10 @@ extern "C" int func_0884206C(Unit *s, int k, V *o)
         break;
     case 1:
         {
-            Unit *u = s->f4;
+            BattleUnit *u = s->f4;
             if (u)
             {
-                V t(u->f30);
+                V t(u->position);
                 *o = t;
                 r = 1;
             }
@@ -32,40 +32,40 @@ extern "C" int func_0884206C(Unit *s, int k, V *o)
             Battle *b = Battle_Get();
             if (b)
             {
-                int e = s->f14;
-                if (e == 0 && b->l.At(2))
+                int e = s->side;
+                if (e == 0 && b->units.At(2))
                     j = 2;
                 else
-                    if (e == 1 && b->l.At(3))
+                    if (e == 1 && b->units.At(3))
                         j = 3;
                     else
-                        if (2 == e && b->l.At(0))
+                        if (2 == e && b->units.At(0))
                             j = 0;
                         else
-                            if (e == 3 && b->l.At(1))
+                            if (e == 3 && b->units.At(1))
                                 j = 1;
             }
             if (j != -1)
             {
-                Unit *u;
-                u = b->l.At(j);
-                V t(u->f30);
+                BattleUnit *u;
+                u = b->units.At(j);
+                V t(u->position);
                 *o = t;
                 r = 1;
             }
             break;
         }
     case 3:
-        *o = s->fD0;
+        *o = *(V *)&s->fD0;
         r = 1;
         break;
     case 4:
         {
-            Unit *w = s;
-            V *q = Actor_BackupPos(s->f0);
+            BattleUnit *w = s;
+            V *q = Actor_BackupPos(s->actor);
             V a(*q);
             pa = &a;
-            V b(w->f30);
+            V b(w->position);
             V *pb = &b;
             if (!(a.x == b.x && a.y == b.y && a.z == b.z))
             {

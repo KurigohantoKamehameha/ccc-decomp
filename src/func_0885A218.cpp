@@ -1,13 +1,16 @@
+#include "game/battle.h"
+#include "game/battle_unit.h"
 struct Chara;
-struct Unit { Chara *f0; };
-struct Sub { char p[0x50]; int f50; char q[0xB8]; };
-struct Battle { char p[0xE8]; int fE8; char q[8]; Unit *units[4]; Sub side[2]; Sub *Ptr(int i) { Sub *s = side; return s + i; } };
+
+struct BattleView : Battle {
+    BattleSide *Ptr(int i) { BattleSide *s = side; return s + i; }
+};
+
 struct S { char p0[8]; int f8; char pC[0x2F4]; char l300[0xC0]; char l3C0[0x60]; char l420[0x60]; char l480[0x130]; char f5B0[0x30]; char f5E0[0x158]; int f738, f73C, f740; bool f744, f745; char p746[0x86]; bool f7CC, f7CD, f7CE, f7CF, f7D0; char p7D1[3]; float f7D4, f7D8, f7DC, f7E0, f7E4; int f7E8, f7EC; char p7F0[0x4C]; int f83C; char p840[0xC8]; bool f908; char p909[0x1CB]; int fAD4, fAD8, fADC, fAE0; };
 extern "C" {
 extern float D_08A286A8;
 extern void *g_Sound;
 int func_0884BFF0(void);
-Battle *Battle_Get(void);
 bool Layout_IsMotionStop(void *);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 void Layout_Update(void *);
@@ -18,7 +21,7 @@ void func_088587E8(S *);
 void func_08860B9C(S *);
 void func_08858778(S *);
 void func_0885F3C8(S *);
-float func_0882757C(Chara *);
+float func_0882757C(Actor *);
 float BattleUnit_HpPercent(int);
 void func_088BAA6C(void *);
 void func_088BAA7C(void *);
@@ -31,7 +34,7 @@ extern "C" void func_0885A218(S *s)
     D_08A286A8 = 0.0f;
     if (s->f740 != -1) {
         if (func_0884BFF0()) {
-            Battle *b = Battle_Get();
+            BattleView *b = (BattleView *)Battle_Get();
             if (s->f740 == 3 && s->f8 == 3 && Layout_IsMotionStop(s) && s->f83C == 0 && s->f908)
                 s->f908 = false;
             if (!(s->f7EC & 2)) {
@@ -43,7 +46,7 @@ extern "C" void func_0885A218(S *s)
                     s->fAE0++;
             }
             Layout_Update(s->l300);
-            int k = b->fE8;
+            int k = b->turn;
             float step;
             if (k == 0)
                 step = 0.05f;
@@ -80,9 +83,9 @@ extern "C" void func_0885A218(S *s)
     }
     if (s->f7EC & 1)
         func_0885F3C8(s);
-    Battle *b = Battle_Get();
+    BattleView *b = (BattleView *)Battle_Get();
     if (b && b->Ptr(0)->f50 > 0 && s->f740 != 3) {
-        D_08A286A8 += (func_0882757C((*b->units)->f0)) - BattleUnit_HpPercent(0);
+        D_08A286A8 += (func_0882757C((*b->units)->actor)) - BattleUnit_HpPercent(0);
     }
     if (s->f83C & 2)
         Layout_Update(s->l3C0);

@@ -80,6 +80,7 @@ class Layout:
             return self.cache[name]
         body = self.bodies[name][0]
         body = re.sub(r'/\*.*?\*/|//[^\n]*', '', body, flags=re.S)
+        body = body.replace('BATTLE_UNITS;', 'BattleUnit *units[4];')
         body = re.sub(r'\bUNIT_LIST\(\w+, (\w+)\)', r'int \1', body)
         body = re.sub(r'\bunion\s*\{([^{};]*);[^{}]*\}\s*;', r'\1;', body)
         fields, off, align = [], 0, self.bodies[name].align
