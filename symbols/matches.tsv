@@ -2869,11 +2869,11 @@ src/Model_FindBone.cpp	088FCAD0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_FindBoneByName.c	088FCFF4	SNC 1.2.7503.0	-O2
 src/Model_FindBoneIndex.c	088FD0A0	SNC 1.2.7503.0	-O2
 src/Model_FindChildBones.c	088FE9A0	SNC 1.2.7503.0	-O2
-src/Model_FindMaterial.c	088FD758	SNC 1.2.7503.0	-O2
-src/Model_FindMaterialLike.c	088FD69C	SNC 1.2.7503.0	-O2
+src/Model_FindMaterialIndex.cpp	088FBB04	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_FindMesh.c	088FD814	SNC 1.2.7503.0	-O2
-src/Model_FindShape.cpp	088FBB04	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_FindTexture.cpp	088FD574	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Model_FindTextureIndex.c	088FD758	SNC 1.2.7503.0	-O2
+src/Model_FindTextureIndexLike.c	088FD69C	SNC 1.2.7503.0	-O2
 src/Model_FindTextureLike.cpp	088FD5A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_FreeBoneTweens.cpp	0890298C	SNC 1.2.7503.0	-O2 CPP
 src/Model_FreeMaterialTweens.cpp	08902A34	SNC 1.2.7503.0	-O2 CPP
@@ -2918,28 +2918,28 @@ src/Model_ReleaseDrawLists.cpp	089028BC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_Relocate.cpp	08900EC0	SNC 1.2.7503.0	-O2 CPP
 src/Model_RelocateMorph.c	089033C8	SNC 1.2.7503.0	-O2
 src/Model_RemoveMotion.cpp	088FB558	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Model_ReplaceTexture.c	088FDB20	SNC 1.2.7503.0	-O2
 src/Model_Reset.c	088FEE00	SNC 1.2.7503.0	-O2
-src/Model_ResetMaterialTexture.c	088FDC44	SNC 1.2.7503.0	-O2
 src/Model_ResetPlayback.cpp	088FB2CC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Model_RestoreTexture.c	088FDC44	SNC 1.2.7503.0	-O2
 src/Model_SetBaseModel.cpp	088FDAA4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_SetBoneMatrices.c	088FBA24	SNC 1.2.7503.0	-O2
 src/Model_SetColorAnim.cpp	088FB5A8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_SetColorAnimSpeed.cpp	088FE7D0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_SetFlags.cpp	088FDA80	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_SetFog.cpp	088FE990	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Model_SetMaterialAlpha.cpp	088FDDBC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Model_SetMaterialAlphaByName.cpp	088FDE00	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_SetMaterialAnim.cpp	088FB5B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_SetMaterialAnimSpeed.cpp	088FE7D8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Model_SetMaterialTexture.c	088FDB20	SNC 1.2.7503.0	-O2
 src/Model_SetMeshVisible.c	088FD9E8	SNC 1.2.7503.0	-O2
 src/Model_SetPartVisible.c	08902780	SNC 1.2.7503.0	-O2
+src/Model_SetPartVisibleByName.c	089025C4	SNC 1.2.7503.0	-O2
 src/Model_SetRootMode.cpp	088FDE40	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_SetScale.cpp	088FCFEC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Model_SetShapeAlpha.cpp	088FDDBC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Model_SetShapeAlphaByName.cpp	088FDE00	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Model_SetShapeVisible.c	089025C4	SNC 1.2.7503.0	-O2
 src/Model_SetUvAnim.cpp	088FB5A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_SetUvAnimSpeed.cpp	088FE7C8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Model_ShowShape.c	088FD8D0	SNC 1.2.7503.0	-O3
+src/Model_ShowMesh.c	088FD8D0	SNC 1.2.7503.0	-O3
 src/Model_StartBoneTween.c	08902D40	SNC 1.2.7503.0	-O2
 src/Model_StartColorTween.cpp	0890326C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_StartUvTween.c	0890311C	SNC 1.2.7503.0	-O2

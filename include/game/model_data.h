@@ -26,7 +26,7 @@ typedef struct MeshGroup {
 } MeshGroup;
 
 typedef struct ModelMesh {
-    char pad0[0x20];
+    char name[32];
     int count;
     int bone;
     MeshGroup *groups;
@@ -52,26 +52,29 @@ typedef struct ModelBone {
     char padE8[0x8];
 } ModelBone;
 
-typedef struct ModelShape {
-    char name[32];
-    char pad20[0xC];
-    int material;
-    char pad30[0xC];
-} ModelShape;
-
-typedef struct ModelMaterial {
+typedef struct ModelTexture {
     char name[32];
     void *texture;
     char pad24[0xC];
+} ModelTexture;
+
+typedef struct ModelMaterial {
+    char name[32];
+    unsigned int diffuse;
+    unsigned int specular;
+    char pad28[0x4];
+    int texture;
+    unsigned int flags;
+    char pad34[0x8];
 } ModelMaterial;
 
 typedef struct ModelData {
     int boneCount;
     ModelBone *bones;
+    int textureCount;
+    ModelTexture *textures;
     int materialCount;
     ModelMaterial *materials;
-    int shapeCount;
-    ModelShape *shapes;
     int meshCount;
     ModelMesh *meshes;
     Vec3 boundsMin;
@@ -79,8 +82,8 @@ typedef struct ModelData {
     Vec3 center;
     float radius;
     int flags;
-    char pad4C[0x4];
-    void **textures;
+    void * f4C;
+    void **textureResources;
 } ModelData;
 
 #endif

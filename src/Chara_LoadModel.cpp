@@ -48,7 +48,7 @@ void Actor_ResetAiScript(Actor *, int); void Chara_InitParams(Actor *, int, int,
 void CharaData_GetModel(Data *, ActorModel *, char *, int); void Model_SetScale(ActorModel *, float); void Actor_SetScale(Actor *, float); void Model_SetFlags(ActorModel *, int); Shp *MotionSet_New(ActorModel *, int, int);
 void CharaData_GetMotionPak(Data *, int, int *, char *, int, int); void MotionSet_SetPak(Shp *, int, int); int func_08804000(int); int func_0896B21C(void); void FieldObj_LoadScript(char *, int); void CharaData_GetUvAnimPak(Data *, int *, char *, int);
 void MotionSet_SetUvAnims(Shp *, int); int Chara_LoadTextures(int, int, int, ActorModel *, int); int Shadow_Create(ActorModel *); void Vfpu_Mat4Identity(Mat *); void Model_Update(ActorModel *); void Actor_ClearButtons(Actor *); void Actor_CreateLookPose(Actor *, Actor *);
-int func_08821E40(int); void Actor_InitLookAt(Actor *); int func_08815DF8(int); void Actor_InitLookAtNpc(Actor *, int); void Actor_SetHands(Actor *, int, int, int); void Model_ShowShape(ActorModel *, const char *, int); void Actor_ShowWeapon(Actor *, int, int);
+int func_08821E40(int); void Actor_InitLookAt(Actor *); int func_08815DF8(int); void Actor_InitLookAtNpc(Actor *, int); void Actor_SetHands(Actor *, int, int, int); void Model_ShowMesh(ActorModel *, const char *, int); void Actor_ShowWeapon(Actor *, int, int);
 void Actor_ShowGlasses(Actor *, int); void Actor_SelectFace(Actor *, int); void Actor_SetBlinkMode(Actor *, int); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void Actor_ShowCheek(Actor *, int); void Actor_SelectAnkle(Actor *, int); int func_0896B0EC(void); void Model_SetBaseModel(ActorModel *, void *);
 int Model_GetTexture(ActorModel *, int); void PaletteAnim_SetParams(ActorSlot *, unsigned char, unsigned char, unsigned char, unsigned char, float); void PaletteAnim_SetTexture(ActorSlot *, int); void func_0881F7B8(Actor *); char *Chara_GetSlot(int); int File_Load(const char *, int, int, int, int, int);
 void CharaAnimPaks_Load(void *, int, int); void Chara_SetMaterialAnimById(void); void ActorCallback_Set(void *, Actor *, void (*)(void)); void ActorTextures_Load(void *, char *); void func_0881E7E0(int, int, bool, int); void Actor_InitCostume(Actor *, int, int, int, int, short, short, short, short); void Actor_AttachDefaultEffect(Actor *, int, int);
@@ -250,8 +250,8 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
         Actor_SetHands(a, 0, 0, 0);
         Actor_SetHands(a, 1, 0, 0);
     }
-    Model_ShowShape(&a->resource, D_089AF23C, 0);
-    Model_ShowShape(&a->resource, D_089AF248, 0);
+    Model_ShowMesh(&a->resource, D_089AF23C, 0);
+    Model_ShowMesh(&a->resource, D_089AF248, 0);
     Actor_ShowWeapon(a, 0, 0);
     Actor_ShowWeapon(a, 1, 0);
     Actor_ShowWeapon(a, 2, 0);

@@ -9,7 +9,7 @@ struct __attribute__((aligned(16))) V4 { float x, y, z, w; V4() {} V4(float f) :
 
 extern char D_089B0AFC[1], D_089B0B04[1];
 void func_08844504(BattleUnit *); void func_088441B0(BattleUnit *); void func_08842AEC(BattleUnit *);
-void Model_SetShapeAlphaByName(int *, char *, unsigned char);
+void Model_SetMaterialAlphaByName(int *, char *, unsigned char);
 void Layout_Update(void *);
 int func_0884BE5C(int, void *); int func_0884BF5C(int);
 void func_08842C6C(BattleUnit *, int, int, int, void *, void *);
@@ -71,8 +71,8 @@ void func_08845964(BattleUnit *s)
                     case 0x95:
                     case 0x96:
                     case 0x97:
-                        Model_SetShapeAlphaByName(&((Base *)s->actor)->m0, D_089B0AFC, c);
-                        Model_SetShapeAlphaByName(&((Base *)s->actor)->m0, D_089B0B04, c);
+                        Model_SetMaterialAlphaByName(&((Base *)s->actor)->m0, D_089B0AFC, c);
+                        Model_SetMaterialAlphaByName(&((Base *)s->actor)->m0, D_089B0B04, c);
                     }
                     break;
                 }

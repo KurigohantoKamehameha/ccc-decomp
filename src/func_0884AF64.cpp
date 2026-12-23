@@ -7,7 +7,7 @@ struct S { Md* f0; Script* f4; unsigned char f8; char pad9[0x4B]; int f54[8]; in
 extern "C" { extern const char D_089B10FC[1]; extern const char D_089B110C[1]; extern const char D_089B1124[1]; extern const char D_089B113C[1]; extern const char D_089B1144[1]; extern const char D_089B1148[1]; extern const char D_089B1158[1]; extern const char D_089B115C[1]; extern const char D_089B1164[1]; extern const char D_089B116C[1]; extern const char D_089B1174[1]; extern const char D_089B1178[1]; extern const char D_089B118C[1]; extern const char D_089B11A4[1]; extern const char D_089B11B4[1]; extern const char D_089B11C4[1]; extern const char D_089B11D8[1]; extern const char D_089B11E8[1];
 int sprintf(char *, const char *, ...); void *Mem_New(int); int func_0896B24C(int); void FieldDirectory_Ctor(Dir *); void FieldDirectory_Dtor(Dir *, int); int BgField_GetId(void); Md *BgField_GetModels(void);
 void Model_InitFrom(Mo *, Mo *, int, int); void Model_CopyAnims(Mo *, Mo *); void Model_SetScale(Mo *, float); void Model_PlayMotion(Mo *, float, int, int, int, int); int FieldDirectory_Find(int, Dir *); void Path_GetDir(char *, char *); char *Path_GetExt(char *); void *memset(void *, int, unsigned); int strcmp(const char *, const char *);
-void Model_Load(Mo *, char *, int, int); void Model_ShowShape(Mo *, const char *, int); void Motion_LoadFileMode4(int *, char *); void Model_AddMotion(Mo *, int *); void UvAnimData_LoadFileMode4(int *, char *); void Model_SetUvAnim(Mo *, int *); void MaterialAnim_LoadFileMode4(int *, char *); void Model_SetMaterialAnim(Mo *, int *); void ColorAnim_LoadMode4(int *, char *); void Model_SetColorAnim(Mo *, int *);
+void Model_Load(Mo *, char *, int, int); void Model_ShowMesh(Mo *, const char *, int); void Motion_LoadFileMode4(int *, char *); void Model_AddMotion(Mo *, int *); void UvAnimData_LoadFileMode4(int *, char *); void Model_SetUvAnim(Mo *, int *); void MaterialAnim_LoadFileMode4(int *, char *); void Model_SetMaterialAnim(Mo *, int *); void ColorAnim_LoadMode4(int *, char *); void Model_SetColorAnim(Mo *, int *);
 int File_Load(char *, int, int, int, int, int); void BgField_ApplyCurrentParam(int); void func_0884B664(S *); void func_0884ADE4(S *); }
 inline Script *NewScript() { Script *r = 0; void *p = Mem_New(0xE0); if (p) { Script_Init((Script *)p); r = (Script *)p; } return r; }
 extern "C" void func_0884AF64(S *s, int id)
@@ -59,7 +59,7 @@ extern "C" void func_0884AF64(S *s, int id)
                         else
                             Model_Load(&d->f10, b3, 2, 0);
                         if (idValue == 0xAC && i == 0)
-                            Model_ShowShape(&d->f10, D_089B1148, 0);
+                            Model_ShowMesh(&d->f10, D_089B1148, 0);
                         Model_SetScale(&d->f10, 0.1f);
                         d->f0 |= 1;
                         s->f54[i] = d->f10.f1E0;
@@ -106,13 +106,13 @@ extern "C" void func_0884AF64(S *s, int id)
     if (idValue == 0x9D) {
         Md *d = &s->f0[1];
         if (d) {
-            Model_ShowShape(&d->f10, D_089B1178, 0);
-            Model_ShowShape(&d->f10, D_089B118C, 0);
-            Model_ShowShape(&d->f10, D_089B11A4, 0);
-            Model_ShowShape(&d->f10, D_089B11B4, 0);
-            Model_ShowShape(&d->f10, D_089B11C4, 0);
-            Model_ShowShape(&d->f10, D_089B11D8, 0);
-            Model_ShowShape(&d->f10, D_089B11E8, 0);
+            Model_ShowMesh(&d->f10, D_089B1178, 0);
+            Model_ShowMesh(&d->f10, D_089B118C, 0);
+            Model_ShowMesh(&d->f10, D_089B11A4, 0);
+            Model_ShowMesh(&d->f10, D_089B11B4, 0);
+            Model_ShowMesh(&d->f10, D_089B11C4, 0);
+            Model_ShowMesh(&d->f10, D_089B11D8, 0);
+            Model_ShowMesh(&d->f10, D_089B11E8, 0);
         }
     }
     if (idValue == 0x9E || idValue == 0x9F || idValue == 0xA0 || idValue == 0xA1)

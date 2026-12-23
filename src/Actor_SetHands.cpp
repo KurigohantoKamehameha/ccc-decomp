@@ -19,7 +19,7 @@ void Actor_SetHands(Actor *actor, int side, int shape, unsigned char hide)
         D_089A80E8, D_089A80F8, D_089A8108, D_089A8118
     };
     for (int i = 0; i < 4; ++i) {
-        Model_ShowShape((int)(((char *)&actor->resource)), (void *)(names[i * 2 + side]), 0);
+        Model_ShowMesh((int)(((char *)&actor->resource)), (void *)(names[i * 2 + side]), 0);
     }
     if (!hide) {
         unsigned int doubled = (unsigned int)shape * 2;
@@ -29,7 +29,7 @@ void Actor_SetHands(Actor *actor, int side, int shape, unsigned char hide)
             unsigned int sideBytes = (unsigned int)side * sizeof(*names);
             const char *const *row = (const char *const *)((unsigned char *)&names + rowBytes);
             const char *const *slot = (const char *const *)(sideBytes + (unsigned int)row);
-            Model_ShowShape((int)(((char *)&actor->resource)), (void *)(*slot), 1);
+            Model_ShowMesh((int)(((char *)&actor->resource)), (void *)(*slot), 1);
         }
     }
 }

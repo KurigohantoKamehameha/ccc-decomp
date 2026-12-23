@@ -12,7 +12,7 @@ void BgField_SetShapeVisible(int param_1,int param_2,undefined4 param_3,undefine
 
   puVar1 = (uint *)(*(int *)(param_1 + 8) + param_2 * 0x6c0);
   if ((puVar1 != (uint *)0x0) && ((*puVar1 & 1) != 0)) {
-    Model_ShowShape(puVar1 + 4,param_3,param_4);
+    Model_ShowMesh(puVar1 + 4,param_3,param_4);
   }
   return;
 }

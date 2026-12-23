@@ -13,7 +13,7 @@ void func_0884A95C(int param_1,undefined4 param_2,undefined1 param_3)
 
   piVar1 = (int *)func_0883CC1C(1);
   if (piVar1 != (int *)0x0) {
-    Model_ShowShape(*piVar1 + param_1 * 0x6c0 + 0x10,param_2,param_3);
+    Model_ShowMesh(*piVar1 + param_1 * 0x6c0 + 0x10,param_2,param_3);
   }
   return;
 }

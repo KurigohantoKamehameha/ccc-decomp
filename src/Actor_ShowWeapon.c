@@ -19,7 +19,7 @@ void Actor_ShowWeapon(int param_1, uint param_2, int param_3)
   local_20[6] = D_089A8188;
   if (param_2 < 7)
   {
-    Model_ShowShape(param_1 + 0x3f0, local_20[param_2], (unsigned char) (param_3 != 0));
+    Model_ShowMesh(param_1 + 0x3f0, local_20[param_2], (unsigned char) (param_3 != 0));
   }
   return;
 }

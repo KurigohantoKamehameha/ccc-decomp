@@ -1,10 +1,7 @@
 #include "game/vec.h"
 #include "game/model.h"
 #include "game/tex_ref.h"
-typedef struct Mat { char pad0[0x20]; unsigned int diffuse, ambient; int f28, tex; int flags; char pad34[8]; } Mat;
-typedef struct Tex { char pad0[0x30]; } Tex;
-
-typedef struct Mdl { char pad0[0xC]; Tex *tex; int f10; Mat *mat; } Mdl;
+#include "game/model_data.h"
 
 typedef unsigned long Op;
 typedef struct ColorCmd { Op op; int kind; unsigned int color; } ColorCmd;
@@ -18,7 +15,7 @@ extern "C" {
 extern int **g_RenderQueue;
 void RenderQueue_Select(int);
 void ColorAnim_WriteColor(void *, int, unsigned int *, float);
-bool MaterialAnim_GetValue(void *, Tex *, int *, float);
+bool MaterialAnim_GetValue(void *, ModelTexture *, int *, float);
 void TexRef_SetTexture(TexRef *, int);
 void TexRef_QueueImage(TexRef *, int);
 void TexRef_QueueClut(TexRef *);
@@ -38,13 +35,13 @@ static inline void PutDepth(int a) { IntCmd *k = (IntCmd *)*g_RenderQueue; k->op
 #define Alpha(c) (((c) & 0xFF000000) >> 24)
 int Model_EmitMaterial(Model *o, int idx) {
     Mat44 m; unsigned int col; int tex;
-    unsigned char res = 0; Mat *mat = &((Mdl *)o->data)->mat[idx];
+    unsigned char res = 0; ModelMaterial *mat = &((ModelData *)o->data)->materials[idx];
     o->alpha = 0xFF;
     RenderQueue_Select(0);
     if (o->colorAnim) {
         col = mat->diffuse;
         if (Alpha(col) < 0xFF) { RenderQueue_Select(1); res = 1; }
-        else if (!(mat->flags & 0x100)) RenderQueue_Select(0);
+        else if (!(((int)mat->flags) & 0x100)) RenderQueue_Select(0);
         ColorAnim_WriteColor(o->colorAnim, idx, &col, o->colorTime);
         unsigned char a = col >> 24 & 0xFF;
         col = 0xFF000000 | (col >> 16 & 0xFF) << 16 | (col >> 8 & 0xFF) << 8 | (col & 0xFF);
@@ -52,26 +49,26 @@ int Model_EmitMaterial(Model *o, int idx) {
         PutColor(1, col);
         PutAmbient((a & 0xFF) << 24 | 0x9B9B9B);
     } else if (o->alpha == 0xFF) {
-        if (Alpha(mat->diffuse) < 0xFF || Alpha(mat->ambient) < 0xFF) { res = 1; RenderQueue_Select(1); }
-        else if (!(mat->flags & 0x100)) RenderQueue_Select(0);
+        if (Alpha(mat->diffuse) < 0xFF || Alpha(mat->specular) < 0xFF) { res = 1; RenderQueue_Select(1); }
+        else if (!(((int)mat->flags) & 0x100)) RenderQueue_Select(0);
         PutColor(2, mat->diffuse);
-        PutColor(1, mat->ambient);
+        PutColor(1, mat->specular);
         PutAmbient(0xFF9B9B9B);
     } else {
         PutColor(2, mat->diffuse);
-        PutColor(1, mat->ambient);
+        PutColor(1, mat->specular);
         PutAmbient((o->alpha & 0xFF) << 24 | 0x9B9B9B);
         res = 1;
     }
-    if (mat->tex != -1) {
+    if (mat->texture != -1) {
         if (o->materialAnim) {
-            if (MaterialAnim_GetValue(o->materialAnim, &((Mdl *)o->data)->tex[mat->tex], &tex, o->materialTime)) TexRef_SetTexture(&((TexRef *)o->textures)[mat->tex], tex);
+            if (MaterialAnim_GetValue(o->materialAnim, &((ModelData *)o->data)->textures[mat->texture], &tex, o->materialTime)) TexRef_SetTexture(&((TexRef *)o->textures)[mat->texture], tex);
         }
-        TexRef_QueueImage(&((TexRef *)o->textures)[mat->tex], 0);
-        TexRef_QueueClut(&((TexRef *)o->textures)[mat->tex]);
+        TexRef_QueueImage(&((TexRef *)o->textures)[mat->texture], 0);
+        TexRef_QueueClut(&((TexRef *)o->textures)[mat->texture]);
         int u = 0, v = 0;
-        if (mat->flags & 0x400) u = 1;
-        if (mat->flags & 0x800) v = 1;
+        if (((int)mat->flags) & 0x400) u = 1;
+        if (((int)mat->flags) & 0x800) v = 1;
         PutWrap(u, v);
         PutState(9, 1);
     } else {
@@ -85,14 +82,14 @@ int Model_EmitMaterial(Model *o, int idx) {
     } else {
         PutUv(0.0f, 0.0f);
     }
-    if (mat->flags & 1) PutState(5, 0);
+    if (((int)mat->flags) & 1) PutState(5, 0);
     else PutState(5, 1);
-    if (mat->flags & 8) PutBlend(0, 2, 10, 0, -1);
-    else if (mat->flags & 0x10) PutBlend(2, 2, 10, 0, -1);
+    if (((int)mat->flags) & 8) PutBlend(0, 2, 10, 0, -1);
+    else if (((int)mat->flags) & 0x10) PutBlend(2, 2, 10, 0, -1);
     else PutBlend(0, 2, 3, 0, 0);
-    { int f = mat->flags & 0x20, g = mat->flags & 0x40; int a = 1, b = 1; if (f) a = 0; if (g) b = 0; PutFilter(a, b); }
-    if (mat->flags & 0x80) PutDepth(1);
+    { int f = ((int)mat->flags) & 0x20, g = ((int)mat->flags) & 0x40; int a = 1, b = 1; if (f) a = 0; if (g) b = 0; PutFilter(a, b); }
+    if (((int)mat->flags) & 0x80) PutDepth(1);
     else PutDepth(0);
-    if (o->flags & 4) { unsigned char a = 1; if (mat->flags & 0x200) a = 0; PutState(7, a); }
+    if (o->flags & 4) { unsigned char a = 1; if (((int)mat->flags) & 0x200) a = 0; PutState(7, a); }
     return res;
 }

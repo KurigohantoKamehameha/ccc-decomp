@@ -12,7 +12,7 @@ void Actor_SetHair(int param_1, uint param_2, int param_3)
   local_10[2] = D_089A8250;
   if (param_2 < 3)
   {
-    Model_ShowShape((uint *) (param_1 + 0x3f0), local_10[param_2], (param_3 != (new_var = 0)) & 0xFF);
+    Model_ShowMesh((uint *) (param_1 + 0x3f0), local_10[param_2], (param_3 != (new_var = 0)) & 0xFF);
   }
   return;
 }

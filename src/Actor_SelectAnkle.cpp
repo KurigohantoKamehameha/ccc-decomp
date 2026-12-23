@@ -6,7 +6,7 @@ typedef struct Model Model;
 
 extern const char *D_08A2749C[1];
 extern const char *D_08A274A0[2];
-extern void Model_ShowShape(Model *, const char *, unsigned char);
+extern void Model_ShowMesh(Model *, const char *, unsigned char);
 int Actor_SelectAnkle(Actor *object, int selection)
 {
     int kind = object->id;
@@ -25,13 +25,13 @@ int Actor_SelectAnkle(Actor *object, int selection)
     if (i < count) {
         const char **cursor = names;
         do {
-            Model_ShowShape(((Model *)&object->resource.flags), names[i], 0);
+            Model_ShowMesh(((Model *)&object->resource.flags), names[i], 0);
             ++i;
             ++cursor;
         } while (i < count);
     }
     int shown = 1;
-    Model_ShowShape(((Model *)&object->resource.flags), names[selection], 1);
+    Model_ShowMesh(((Model *)&object->resource.flags), names[selection], 1);
     return shown;
 }
 

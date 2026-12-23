@@ -1,0 +1,80 @@
+#ifndef GAME_MODEL_PARTS_H
+#define GAME_MODEL_PARTS_H
+
+#include "game/vec.h"
+
+typedef struct ModelBoneCmds {
+    int type;
+    unsigned int *commands;
+} ModelBoneCmds;
+
+typedef struct BoneTween {
+    int mode;
+    int time;
+    int duration;
+    char padC[0x4];
+    Vec3W from;
+    Vec3W to;
+    Vec3W step;
+    Vec3W current;
+} BoneTween;
+
+typedef struct BoneTweens {
+    int f0;
+    char pad4[0xC];
+    BoneTween position;
+    BoneTween scale;
+    BoneTween rotation;
+} BoneTweens;
+
+typedef struct ModelPartCmds {
+    unsigned int *commands;
+    unsigned int *end;
+    unsigned int flags;
+    BoneTweens *tweens;
+} ModelPartCmds;
+
+typedef struct UvTween {
+    int mode;
+    int time;
+    int duration;
+    char padC[0x4];
+    Vec2W current;
+    Vec2W from;
+    Vec2W to;
+    Vec2W step;
+    float angleFrom;
+    float angleTo;
+    float angleStep;
+    float angle;
+} UvTween;
+
+typedef struct MaterialColorTween {
+    int mode;
+    int time;
+    int duration;
+    int current;
+    int from;
+    int to;
+    int step;
+} MaterialColorTween;
+
+typedef struct MaterialTween {
+    int f0;
+    char pad4[0xC];
+    UvTween uv;
+    Vec2 offset;
+    char pad78[0x8];
+    MaterialColorTween color;
+    char pad9C[0x4];
+} MaterialTween;
+
+typedef struct ModelMaterialCmds {
+    unsigned int *commands;
+    unsigned int flags;
+    MaterialTween *tween;
+    unsigned char alpha;
+    char padD[0x3];
+} ModelMaterialCmds;
+
+#endif

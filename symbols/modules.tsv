@@ -3629,7 +3629,7 @@
 088FB868	Model_PlayMotionRange	?
 088FB8F8	Model_AdvanceMotion	?
 088FBA24	Model_SetBoneMatrices	?
-088FBB04	Model_FindShape	?
+088FBB04	Model_FindMaterialIndex	?
 088FBBAC	Model_BuildYawMatrix	?
 088FBC30	Model_BuildMatrix	?
 088FBCA8	Model_Update	?
@@ -3663,10 +3663,10 @@
 088FD5D4	Model_GetTexture	?
 088FD62C	Model_GetTextureAt	?
 088FD684	Model_GetTextureCount	?
-088FD69C	Model_FindMaterialLike	?
-088FD758	Model_FindMaterial	?
+088FD69C	Model_FindTextureIndexLike	?
+088FD758	Model_FindTextureIndex	?
 088FD814	Model_FindMesh	?
-088FD8D0	Model_ShowShape	?
+088FD8D0	Model_ShowMesh	?
 088FD9E8	Model_SetMeshVisible	?
 088FDA80	Model_SetFlags	?
 088FDA90	Model_ClearFlags	?
@@ -3674,10 +3674,10 @@
 088FDAAC	func_088FDAAC	?
 088FDAB8	func_088FDAB8	?
 088FDAC0	Model_FindBaseBone	?
-088FDB20	Model_SetMaterialTexture	?
-088FDC44	Model_ResetMaterialTexture	?
-088FDDBC	Model_SetShapeAlpha	?
-088FDE00	Model_SetShapeAlphaByName	?
+088FDB20	Model_ReplaceTexture	?
+088FDC44	Model_RestoreTexture	?
+088FDDBC	Model_SetMaterialAlpha	?
+088FDE00	Model_SetMaterialAlphaByName	?
 088FDE40	Model_SetRootMode	?
 088FDE48	Model_GetVertexFormat	?
 088FDE60	Model_CreateTextures	?
@@ -3714,7 +3714,7 @@
 08901858	Model_BuildMaterialCmd	?
 08901A4C	Model_PatchMaterialCmd	?
 089020EC	Model_UpdateDrawLists	?
-089025C4	Model_SetShapeVisible	?
+089025C4	Model_SetPartVisibleByName	?
 08902780	Model_SetPartVisible	?
 089028BC	Model_ReleaseDrawLists	?
 0890298C	Model_FreeBoneTweens	?

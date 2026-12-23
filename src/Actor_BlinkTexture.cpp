@@ -8,8 +8,8 @@ struct Set { char p[8]; Key *entries; };
 extern const char D_089A8260[1];
 int Blink_GetRandomWait(Actor *);
 int Blink_ShouldRepeat(Actor *);
-void Model_SetMaterialTexture(void *, const char *, void *);
-void Model_ResetMaterialTexture(void *, const char *);
+void Model_ReplaceTexture(void *, const char *, void *);
+void Model_RestoreTexture(void *, const char *);
 void Actor_UpdateHiShape(Actor *, int);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline Key *Pick(Actor *a, int i) { return &((Set *)a->f8E0)->entries[i]; }
@@ -69,13 +69,13 @@ void Actor_BlinkTexture(Actor *a)
             break;
         }
         if (r == 1 || r == 2) {
-            Model_SetMaterialTexture(((char *)&a->resource), D_089A8260, Pick(a, r != 1));
+            Model_ReplaceTexture(((char *)&a->resource), D_089A8260, Pick(a, r != 1));
             Actor_UpdateHiShape(a, 0);
         } else {
             if (a->f9A4.current >= 0 && a->f9A4.current < a->f9A4.count)
-                Model_SetMaterialTexture(((char *)&a->resource), D_089A8260, &a->f9A4.current[((Key *)a->f9A4.textures)]);
+                Model_ReplaceTexture(((char *)&a->resource), D_089A8260, &a->f9A4.current[((Key *)a->f9A4.textures)]);
             else
-                Model_ResetMaterialTexture(((char *)&a->resource), D_089A8260);
+                Model_RestoreTexture(((char *)&a->resource), D_089A8260);
             Actor_UpdateHiShape(a, 1);
         }
         a->hiShape = r;

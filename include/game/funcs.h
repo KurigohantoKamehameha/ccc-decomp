@@ -184,7 +184,7 @@ void Camera_BuildProjection(void *);
 float *Camera_GetView(void *);
 void Camera_BuildView(void *);
 void Camera_ApplyViewport(void *);
-int Model_ShowShape(int, void *, int);
+int Model_ShowMesh(int, void *, int);
 int Dns_SetKey(int);
 void *File_Load(void *, int, int, int, int, int);
 int File_Free(int);

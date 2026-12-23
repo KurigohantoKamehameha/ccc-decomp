@@ -1,7 +1,5 @@
+#include "game/model_data.h"
 #include "game/model.h"
-
-struct TexEntry { char pad0[0x20]; int f20; char pad24[0xC]; };
-struct ModelData { int f0, f4; int texCount; TexEntry *tex; char pad10[0x38]; int flags; int f4C; int *resources; };
 
 extern "C" {
 int *Model_NewTaggedMemoryOrFail(Model *, int);
@@ -25,26 +23,26 @@ extern "C" void Model_CreateTextures(Model *s)
 {
     Holder h;
     ModelData *m = ((ModelData *)s->data);
-    if (m && !m->resources) {
+    if (m && !((int *)m->textureResources)) {
         int c;
         int *q;
-        c = m->texCount * 4;
+        c = m->textureCount * 4;
         if (s->useTaggedHeap) {
             h.Size(c);
             int *p = Model_NewTaggedMemoryOrFail(s, c);
             m = ((ModelData *)s->data);
             c = h.size;
-            m->resources = p;
+            m->textureResources = (void **)(p);
             m = ((ModelData *)s->data);
-            q = m->resources;
+            q = ((int *)m->textureResources);
         } else {
             h.Size(c);
             int *p = Model_NewMemoryOrFail(s, c);
             m = ((ModelData *)s->data);
             c = h.size;
-            m->resources = p;
+            m->textureResources = (void **)(p);
             m = ((ModelData *)s->data);
-            q = m->resources;
+            q = ((int *)m->textureResources);
         }
         if (q) {
             Clear(q, c);
@@ -54,17 +52,17 @@ extern "C" void Model_CreateTextures(Model *s)
         int b;
         int r;
         i = 0;
-        if (i < m->texCount) {
+        if (i < m->textureCount) {
             b = 0;
             c = 0;
             do {
-                r = ((TexEntry *)((char *)m->tex + b))->f20;
-                if (r && !*(int *)((char *)m->resources + c)) {
+                r = ((int)((ModelTexture *)((char *)m->textures + b))->texture);
+                if (r && !*(int *)((char *)((int *)m->textureResources) + c)) {
                     h.Loop(i, b, c);
                     int v = TexBank_CreateResource(r);
                     m = ((ModelData *)s->data);
                     c = h.c;
-                    *(int *)((char *)m->resources + c) = v;
+                    *(int *)((char *)((int *)m->textureResources) + c) = v;
                     m = ((ModelData *)s->data);
                     b = h.b;
                     i = h.i;
@@ -72,7 +70,7 @@ extern "C" void Model_CreateTextures(Model *s)
                 i++;
                 b += 0x30;
                 c += 4;
-            } while (i < m->texCount);
+            } while (i < m->textureCount);
         }
         m->flags |= 4;
     }

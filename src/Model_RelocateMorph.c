@@ -1,3 +1,6 @@
+#include "game/model.h"
+#include "game/model_data.h"
+
 #define REL(x) ((x) = (int)((x) ? (int)(x) + (int)&(x) : 0))
 typedef struct Src { signed char f0; int f4; unsigned int f8; } Src;
 typedef struct Q { int f0, f4, f8, fC; Src *f10; } Q;
@@ -5,13 +8,12 @@ typedef struct N { int f0, f4, f8; Q *fC; } N;
 typedef struct M { char p0[0x20]; int f20, f24; N *f28; char p2C[0xC]; } M;
 typedef struct R8 { int f0, f4; } R8;
 typedef struct D { R8 *f0; int f4, f8; unsigned int ***fC; R8 *f10; } D;
-typedef struct C { char p0[0x10]; int f10; int f14, f18; M *f1C; char p20[0x4C - 0x20]; D *f4C; } C;
-typedef struct Ctx { int f0; C *f4; } Ctx;
+
 extern int D_FFFFFF;
-int Model_GetVertexFormat(Ctx *, int, int);
-void Model_RelocateMorph(Ctx *c)
+int Model_GetVertexFormat(Model *, int, int);
+void Model_RelocateMorph(Model *c)
 {
-    D *d = c->f4->f4C;
+    D *d = ((ModelData *)c->data)->f4C;
     unsigned int ***u;
     int i, j, k, x;
     REL(d->f0);
@@ -19,8 +21,8 @@ void Model_RelocateMorph(Ctx *c)
     REL(d->fC);
     for (i = 0; (int)d->f4 > i; i++) REL(d->f0[i].f4);
     u = d->fC;
-    for (i = 0; i < c->f4->f18; i++) {
-        M *m = &c->f4->f1C[i];
+    for (i = 0; i < ((ModelData *)c->data)->meshCount; i++) {
+        M *m = &((ModelData *)c->data)->meshes[i];
         REL(u[i]);
         for (j = 0; (int)j < m->f20; j++) {
             N *node = &m->f28[j];
@@ -52,5 +54,5 @@ void Model_RelocateMorph(Ctx *c)
             }
         }
     }
-    for (i = 0; i < c->f4->f10; i++) REL(d->f10[i].f0);
+    for (i = 0; i < ((ModelData *)c->data)->materialCount; i++) REL(d->f10[i].f0);
 }

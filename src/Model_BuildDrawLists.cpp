@@ -1,28 +1,23 @@
+#include "game/model.h"
+#include "game/model_parts.h"
 #include "game/vec.h"
-
+#include "game/model_data.h"
 typedef unsigned int u32;
-struct Mat { char pad0[0x30]; int flags; char pad34[8]; };
-struct Prim { int f0, type, numBones; int *bones; int f10; };
-struct Sub { int f0, mat, numPrims; Prim *prims; };
-struct Part { char pad0[0x20]; int numSubs; int f24; Sub *subs; char pad2C[0xC]; };
+
 struct BoneSet { int num; int *bones; };
 struct MatList { u32 *cmds; int f4; };
 struct Pack { BoneSet *sets; int numSets; int size; u32 ****prims; MatList *mats; };
-struct Mdl { char pad0[0x10]; int numMats; Mat *mats; int numParts; Part *parts; char pad20[0x2C]; Pack *pack; };
-struct BoneCmd { int type; u32 *cmds; };
-struct PartCmd { u32 *begin, *end; int f8, fC; };
-struct MatCmd { u32 *cmds; int kind; int f8; unsigned char alpha; };
-struct Obj { int flags; Mdl *mdl; char pad8[0x1EC]; BoneCmd *bones; int numBones; u32 *boneBuf; int boneSize; PartCmd *parts; u32 *partBuf; int partSize; MatCmd *mats; u32 *matBuf; int matSize; char pad21C[0xC]; unsigned char useHeap; };
+
 extern "C" {
-int Model_GetTexCmdCount(Obj *, int);
-int Model_GetMaterialCmdCount(Obj *, int);
-u32 *Model_EmitTextureImage(Obj *, u32 *, int);
-u32 *Model_BuildMaterialCmd(Obj *, u32 *, int);
+int Model_GetTexCmdCount(Model *, int);
+int Model_GetMaterialCmdCount(Model *, int);
+u32 *Model_EmitTextureImage(Model *, u32 *, int);
+u32 *Model_BuildMaterialCmd(Model *, u32 *, int);
 void *Heap3_NewArrayTagged(int, int);
 void *Mem_NewArray(int);
 void sceKernelDcacheWritebackRange(void *, int);
 void Vfpu_Mat4Identity(Mat44A *);
-int Model_BuildDrawLists(Obj *);
+int Model_BuildDrawLists(Model *);
 }
 union Bits { float f; u32 u; };
 #define CMD(op, v) ((u32)(op) << 24 | (v))
@@ -34,62 +29,62 @@ union Bits { float f; u32 u; };
     PUTF(p, op, m.m[3][0]) PUTF(p, op, m.m[3][1]) PUTF(p, op, m.m[3][2])
 #define PUTADR(p, op, a) { *p++ = ((u32)(a) >> 24 & 0xF) << 16 | 0x10000000; *p++ = ((u32)(a) & 0xFFFFFF) | (op) << 24; }
 #define CALL(p, a) PUTADR(p, 0xA, a)
-int Model_BuildDrawLists(Obj *o) {
-    Pack *pack = o->mdl->pack;
+int Model_BuildDrawLists(Model *o) {
+    Pack *pack = ((Pack *)((ModelData *)o->data)->f4C);
     int i, j, k;
     int cmdSize, size, partsSize;
-    Sub *sub;
-    Prim *prim = 0;
+    MeshGroup *sub;
+    MeshBatch *prim = 0;
     u32 *p;
     o->flags |= 0x20;
-    if (o->mdl->numMats) {
+    if (((ModelData *)o->data)->materialCount) {
         cmdSize = 0;
-        if (o->flags & 0x100) {
-            for (i = 0; i < o->mdl->numMats; i++) cmdSize += Model_GetTexCmdCount(o, i);
+        if (((int)o->flags) & 0x100) {
+            for (i = 0; i < ((ModelData *)o->data)->materialCount; i++) cmdSize += Model_GetTexCmdCount(o, i);
         } else {
-            for (i = 0; i < o->mdl->numMats; i++) cmdSize += Model_GetMaterialCmdCount(o, i);
+            for (i = 0; i < ((ModelData *)o->data)->materialCount; i++) cmdSize += Model_GetMaterialCmdCount(o, i);
         }
         cmdSize *= 4;
-        if (o->useHeap) o->matBuf = (u32 *)Heap3_NewArrayTagged(cmdSize, 1);
-        else o->matBuf = (u32 *)Mem_NewArray(cmdSize);
-        o->matSize = cmdSize;
-        size = o->mdl->numMats * sizeof(MatCmd);
-        if (o->useHeap) o->mats = (MatCmd *)Heap3_NewArrayTagged(size, 1);
-        else o->mats = (MatCmd *)Mem_NewArray(size);
-        p = o->matBuf;
-        for (i = 0; i < o->mdl->numMats; i++) {
-            o->mats[i].cmds = p;
-            o->mats[i].f8 = 0;
-            o->mats[i].kind = (o->mdl->mats[i].flags & 0x100) ? 2 : 0;
-            if (o->flags & 0x100) p = Model_EmitTextureImage(o, p, i);
+        if (o->useTaggedHeap) o->materialBuffer = (void *)((u32 *)Heap3_NewArrayTagged(cmdSize, 1));
+        else o->materialBuffer = (void *)((u32 *)Mem_NewArray(cmdSize));
+        o->materialBufferSize = cmdSize;
+        size = ((ModelData *)o->data)->materialCount * sizeof(ModelMaterialCmds);
+        if (o->useTaggedHeap) o->materials = (void *)((ModelMaterialCmds *)Heap3_NewArrayTagged(size, 1));
+        else o->materials = (void *)((ModelMaterialCmds *)Mem_NewArray(size));
+        p = ((u32 *)o->materialBuffer);
+        for (i = 0; i < ((ModelData *)o->data)->materialCount; i++) {
+            ((ModelMaterialCmds *)o->materials)[i].commands = p;
+            ((ModelMaterialCmds *)o->materials)[i].tween = (MaterialTween *)(0);
+            ((ModelMaterialCmds *)o->materials)[i].flags = (((ModelData *)o->data)->materials[i].flags & 0x100) ? 2 : 0;
+            if (((int)o->flags) & 0x100) p = Model_EmitTextureImage(o, p, i);
             else p = Model_BuildMaterialCmd(o, p, i);
             *p++ = CMD(0xB, 0);
-            o->mats[i].alpha = 0xFF;
+            ((ModelMaterialCmds *)o->materials)[i].alpha = 0xFF;
         }
-        sceKernelDcacheWritebackRange(o->mats, o->matSize);
+        sceKernelDcacheWritebackRange(((ModelMaterialCmds *)o->materials), o->materialBufferSize);
     }
-    o->numBones = pack->numSets;
-    o->boneSize = pack->size;
-    if (!(o->flags & 0x18)) {
-        o->numBones += o->mdl->numParts;
-        o->boneSize += (o->mdl->numParts * 15 - o->mdl->numParts) * 4;
+    o->boneCount = pack->numSets;
+    o->boneBufferSize = pack->size;
+    if (!(((int)o->flags) & 0x18)) {
+        o->boneCount += ((ModelData *)o->data)->meshCount;
+        o->boneBufferSize += (((ModelData *)o->data)->meshCount * 15 - ((ModelData *)o->data)->meshCount) * 4;
     }
-    if (o->numBones) {
+    if (o->boneCount) {
         Mat44A m;
         Vfpu_Mat4Identity(&m);
-        if (o->useHeap) {
-            o->bones = (BoneCmd *)Heap3_NewArrayTagged(o->numBones * sizeof(BoneCmd), 1);
-            o->boneBuf = (u32 *)Heap3_NewArrayTagged(o->boneSize, 1);
+        if (o->useTaggedHeap) {
+            o->bones = (void *)((ModelBoneCmds *)Heap3_NewArrayTagged(o->boneCount * sizeof(ModelBoneCmds), 1));
+            o->boneBuffer = (void *)((u32 *)Heap3_NewArrayTagged(o->boneBufferSize, 1));
         } else {
-            o->bones = (BoneCmd *)Mem_NewArray(o->numBones * sizeof(BoneCmd));
-            o->boneBuf = (u32 *)Mem_NewArray(o->boneSize);
+            o->bones = (void *)((ModelBoneCmds *)Mem_NewArray(o->boneCount * sizeof(ModelBoneCmds)));
+            o->boneBuffer = (void *)((u32 *)Mem_NewArray(o->boneBufferSize));
         }
-        for (i = 0; i < pack->numSets; i++) o->bones[i].type = 0;
-        for (; i < o->numBones; i++) o->bones[i].type = 1;
-        u32 *p = o->boneBuf;
-        for (i = 0; i < o->numBones; i++) {
-            BoneCmd *bone = &o->bones[i];
-            bone->cmds = p;
+        for (i = 0; i < pack->numSets; i++) ((ModelBoneCmds *)o->bones)[i].type = 0;
+        for (; i < o->boneCount; i++) ((ModelBoneCmds *)o->bones)[i].type = 1;
+        u32 *p = ((u32 *)o->boneBuffer);
+        for (i = 0; i < o->boneCount; i++) {
+            ModelBoneCmds *bone = &((ModelBoneCmds *)o->bones)[i];
+            bone->commands = p;
             switch (bone->type) {
             case 0:
                 for (j = 0; j < pack->sets[i].num; j++) {
@@ -105,64 +100,64 @@ int Model_BuildDrawLists(Obj *o) {
             }
             *p++ = CMD(0xB, 0);
         }
-        sceKernelDcacheWritebackRange(o->boneBuf, o->boneSize);
+        sceKernelDcacheWritebackRange(((u32 *)o->boneBuffer), o->boneBufferSize);
     }
     size = 0;
-    for (i = 0; i < o->mdl->numParts; i++) {
-        Part *part = &o->mdl->parts[i];
+    for (i = 0; i < ((ModelData *)o->data)->meshCount; i++) {
+        ModelMesh *part = &((ModelData *)o->data)->meshes[i];
         size += 2;
-        if (!(o->flags & 0x18)) size += 2;
-        for (j = 0; j < part->numSubs; j++) {
-            sub = &part->subs[j];
-            if (sub->mat != -1) {
-                if (o->flags & 0x100) size += 2;
-                else if (o->flags & 0x800) size += 2;
+        if (!(((int)o->flags) & 0x18)) size += 2;
+        for (j = 0; j < part->count; j++) {
+            sub = &part->groups[j];
+            if (sub->material != -1) {
+                if (((int)o->flags) & 0x100) size += 2;
+                else if (((int)o->flags) & 0x800) size += 2;
                 else { size += 2; size += 2; }
             }
-            for (k = 0; k < sub->numPrims; k++) {
-                prim = &sub->prims[k];
-                if (prim->type != 0 && prim->type != 3 && prim->numBones) size += 2;
+            for (k = 0; k < sub->count; k++) {
+                prim = &sub->batches[k];
+                if (prim->type != 0 && prim->type != 3 && prim->format) size += 2;
                 size += 2;
             }
         }
-        if (!(o->flags & 0x18)) size++;
+        if (!(((int)o->flags) & 0x18)) size++;
     }
-    if (o->flags & 0x18) size++;
+    if (((int)o->flags) & 0x18) size++;
     size = size * 4;
-    o->partSize = size;
-    if (o->useHeap) o->partBuf = (u32 *)Heap3_NewArrayTagged(size, 1);
-    else o->partBuf = (u32 *)Mem_NewArray(size);
-    partsSize = o->mdl->numParts * sizeof(PartCmd);
-    if (o->useHeap) o->parts = (PartCmd *)Heap3_NewArrayTagged(partsSize, 1);
-    else o->parts = (PartCmd *)Mem_NewArray(partsSize);
-    p = o->partBuf;
-    for (i = 0; i < o->mdl->numParts; i++) {
-        Part *part = &o->mdl->parts[i];
-        o->parts[i].begin = p;
-        o->parts[i].f8 = 0;
-        o->parts[i].fC = 0;
-        PUTADR(p, 8, o->parts[i].begin + 2)
-        if (!(o->flags & 0x18)) CALL(p, o->bones[i + pack->numSets].cmds)
-        for (j = 0; j < part->numSubs; j++) {
-            sub = &part->subs[j];
-            if (sub->mat != -1) {
-                if (o->flags & 0x100) CALL(p, o->mats[sub->mat].cmds)
-                else if (o->flags & 0x800) CALL(p, o->mats[sub->mat].cmds)
+    o->partBufferSize = size;
+    if (o->useTaggedHeap) o->partBuffer = (void *)((u32 *)Heap3_NewArrayTagged(size, 1));
+    else o->partBuffer = (void *)((u32 *)Mem_NewArray(size));
+    partsSize = ((ModelData *)o->data)->meshCount * sizeof(ModelPartCmds);
+    if (o->useTaggedHeap) o->parts = (void *)((ModelPartCmds *)Heap3_NewArrayTagged(partsSize, 1));
+    else o->parts = (void *)((ModelPartCmds *)Mem_NewArray(partsSize));
+    p = ((u32 *)o->partBuffer);
+    for (i = 0; i < ((ModelData *)o->data)->meshCount; i++) {
+        ModelMesh *part = &((ModelData *)o->data)->meshes[i];
+        ((ModelPartCmds *)o->parts)[i].commands = p;
+        ((ModelPartCmds *)o->parts)[i].flags = 0;
+        ((ModelPartCmds *)o->parts)[i].tweens = (BoneTweens *)(0);
+        PUTADR(p, 8, ((ModelPartCmds *)o->parts)[i].commands + 2)
+        if (!(((int)o->flags) & 0x18)) CALL(p, ((ModelBoneCmds *)o->bones)[i + pack->numSets].commands)
+        for (j = 0; j < part->count; j++) {
+            sub = &part->groups[j];
+            if (sub->material != -1) {
+                if (((int)o->flags) & 0x100) CALL(p, ((ModelMaterialCmds *)o->materials)[sub->material].commands)
+                else if (((int)o->flags) & 0x800) CALL(p, ((ModelMaterialCmds *)o->materials)[sub->material].commands)
                 else {
-                    CALL(p, o->mats[sub->mat].cmds)
-                    CALL(p, pack->mats[sub->mat].cmds)
+                    CALL(p, ((ModelMaterialCmds *)o->materials)[sub->material].commands)
+                    CALL(p, pack->mats[sub->material].cmds)
                 }
             }
-            for (k = 0; k < sub->numPrims; k++) {
-                prim = &sub->prims[k];
-                if (prim->type != 0 && prim->type != 3 && prim->numBones) {
+            for (k = 0; k < sub->count; k++) {
+                prim = &sub->batches[k];
+                if (prim->type != 0 && prim->type != 3 && prim->format) {
                     for (int s = 0; s < pack->numSets; s++) {
                         BoneSet *set = &pack->sets[s];
-                        if (set->num == prim->numBones) {
+                        if (set->num == prim->format) {
                             int b;
-                            for (b = 0; b < set->num; b++) if (set->bones[b] != prim->bones[b]) break;
+                            for (b = 0; b < set->num; b++) if (set->bones[b] != ((int *)prim->parameter)[b]) break;
                             if (b == set->num) {
-                                CALL(p, o->bones[s].cmds)
+                                CALL(p, ((ModelBoneCmds *)o->bones)[s].commands)
                                 break;
                             }
                         }
@@ -171,10 +166,10 @@ int Model_BuildDrawLists(Obj *o) {
                 CALL(p, pack->prims[i][j][k])
             }
         }
-        o->parts[i].end = p;
-        if (!(o->flags & 0x18)) *p++ = CMD(0xB, 0);
+        ((ModelPartCmds *)o->parts)[i].end = p;
+        if (!(((int)o->flags) & 0x18)) *p++ = CMD(0xB, 0);
     }
-    if (o->flags & 0x18) *p++ = CMD(0xB, 0);
-    sceKernelDcacheWritebackRange(o->partBuf, o->partSize);
+    if (((int)o->flags) & 0x18) *p++ = CMD(0xB, 0);
+    sceKernelDcacheWritebackRange(((u32 *)o->partBuffer), o->partBufferSize);
     return 1;
 }

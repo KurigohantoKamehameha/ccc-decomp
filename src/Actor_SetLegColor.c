@@ -17,7 +17,7 @@ typedef struct {
 } Color;
 
 extern char D_089A832C[1];
-extern int Model_FindMaterialLike(void *, const char *);
+extern int Model_FindTextureIndexLike(void *, const char *);
 extern Part *Model_GetTexture(void *, int);
 extern int Model_GetPaletteKind(void *, int);
 extern int Model_GetPaletteFormat(void *, int);
@@ -31,7 +31,7 @@ void Actor_SetLegColor(Actor *actor, const Color *colors, int count)
         return;
     }
     void *resource = ((char *)&actor->resource);
-    int index = Model_FindMaterialLike(resource, D_089A832C);
+    int index = Model_FindTextureIndexLike(resource, D_089A832C);
     if (index < 0) {
         return;
     }

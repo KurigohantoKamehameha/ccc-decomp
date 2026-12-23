@@ -59,9 +59,9 @@ typedef struct Model {
     float rootScaleZ;
     char pad1DC[0x4];
     int color;
-    void *boneTweens;
+    void *f1E4;
     char pad1E8[0x4];
-    void *materialTweens;
+    void *f1EC;
     void *boneListener;
     void *bones;
     int boneCount;

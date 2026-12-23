@@ -1,20 +1,19 @@
+#include "game/model_parts.h"
 #include "game/vec.h"
 #include "game/tex_ref.h"
+#include "game/model_data.h"
 extern "C" {
-typedef struct Mat { char pad[0x20]; unsigned int diffuse, specular; char pad28[4]; int tex; char pad30[0xC]; } Mat;
 
-typedef struct Name { char s[0x30]; } Name;
-typedef struct Model { char pad[0xC]; Name *names; int count; Mat *mats; } Model;
 typedef struct Over { char pad[0x70]; float u, v; char pad78[0x14]; union { unsigned int color; unsigned char ch[4]; } c; } Over;
-typedef struct Slot { int f0; int flags; Over *over; int fC; } Slot;
-typedef struct Obj { int flags; Model *model; char pad8[0x140 - 8]; TexRef *texs; unsigned char alpha; char p145[3]; int uvAnim; float uvTime; char p150[0x50]; int colAnim; float colTime; char p1A8[8]; int texAnim; float texTime; char p1B8[0x28]; unsigned char r, g, b; char p1E3[0x2D]; Slot *slots; } Obj;
+
+typedef struct Obj { int flags; ModelData *model; char pad8[0x138]; TexRef *texs; unsigned char alpha; char p145[3]; int uvAnim; float uvTime; char p150[0x50]; int colAnim; float colTime; char p1A8[8]; int texAnim; float texTime; char p1B8[0x28]; unsigned char r, g, b; char p1E3[0x2D]; ModelMaterialCmds *slots; } Obj;
 typedef union GeFloat { float f; unsigned int u; } GeFloat;
 unsigned int *TexRef_WriteImageCmds(TexRef *, unsigned int *, int);
 unsigned int *TexRef_WriteClutCmds(TexRef *, unsigned int *);
 void TexRef_SetTexture(TexRef *, int);
 void ColorAnim_WriteColor(int, int, unsigned int *, float);
 int UvAnimData_GetMatrix(int, int, Mat44A *, float);
-int MaterialAnim_GetValue(int, Name *, int *, float);
+int MaterialAnim_GetValue(int, ModelTexture *, int *, float);
 static inline unsigned int Fix(float f) { GeFloat x; x.f = f; return x.u >> 8; }
 #define GE(op, v) ((v) & 0xFFFFFF | (op) << 24)
 #define GEI(op, v) ((v) | (op) << 24)
@@ -28,13 +27,13 @@ static inline void SetBlend(Obj *o, int idx, int a) {
 }
 int Model_PatchMaterialCmd(Obj *o, unsigned int *p, int idx, unsigned char *fade) {
     int ret = 0;
-    Model *model = o->model;
-    if (model && idx < model->count && idx >= 0 && o->slots) {
+    ModelData *model = o->model;
+    if (model && idx < model->materialCount && idx >= 0 && o->slots) {
         Over *ov = 0;
-        if (o->slots && o->slots[idx].over) {
-            ov = o->slots[idx].over;
+        if (o->slots && ((Over *)o->slots[idx].tween)) {
+            ov = ((Over *)o->slots[idx].tween);
         }
-        Mat *m = &model->mats[idx];
+        ModelMaterial *m = &((ModelMaterial *)model->materials)[idx];
         if (o->colAnim) {
             float f = o->alpha / 255.0f;
             unsigned int col = m->diffuse;
@@ -95,23 +94,23 @@ int Model_PatchMaterialCmd(Obj *o, unsigned int *p, int idx, unsigned char *fade
             *p++ = GEI(0x4A, Fix(0.0f));
             *p++ = GEI(0x4B, Fix(0.0f));
         }
-        int tex = m->tex;
+        int tex = m->texture;
         if (tex != -1) {
             if (o->texAnim) {
                 int id;
                 model = o->model;
-                Name *nm = &model->names[tex];
+                ModelTexture *nm = &((ModelTexture *)model->textures)[tex];
                 float tm = o->texTime;
                 id = 0;
                 if (MaterialAnim_GetValue(o->texAnim, nm, &id, tm)) {
-                    TexRef_SetTexture(&o->texs[m->tex], id);
-                    p = TexRef_WriteImageCmds(&o->texs[m->tex], p, 0);
-                    TexRef_WriteClutCmds(&o->texs[m->tex], p);
+                    TexRef_SetTexture(&o->texs[m->texture], id);
+                    p = TexRef_WriteImageCmds(&o->texs[m->texture], p, 0);
+                    TexRef_WriteClutCmds(&o->texs[m->texture], p);
                     ret = 1;
                 }
-            } else if (o->flags & 0x1000 || o->slots[idx].flags & 4) {
+            } else if (o->flags & 0x1000 || ((int)o->slots[idx].flags) & 4) {
                 p = TexRef_WriteImageCmds(&o->texs[tex], p, 0);
-                TexRef_WriteClutCmds(&o->texs[m->tex], p);
+                TexRef_WriteClutCmds(&o->texs[m->texture], p);
                 ret = 1;
             }
         }

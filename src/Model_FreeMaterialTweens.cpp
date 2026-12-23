@@ -1,6 +1,6 @@
+#include "game/model_data.h"
 #include "game/funcs.h"
 #include "game/model.h"
-struct Ent { int a, b; void *fC; int c; };
-struct C { char pad[0x10]; int n; };
+#include "game/model_parts.h"
 
-extern "C" void Model_FreeMaterialTweens(Model *s){ if (((Ent *)s->materials)) { if (((C *)s->data)) { for (int i = 0; i < ((C *)s->data)->n; i++) { if (((Ent *)s->materials)[i].fC) { Mem_Free(((Ent *)s->materials)[i].fC); ((Ent *)s->materials)[i].fC = 0; } } } s->flags &= ~0x400; } }
+extern "C" void Model_FreeMaterialTweens(Model *s){ if (((ModelMaterialCmds *)s->materials)) { if (((ModelData *)s->data)) { for (int i = 0; i < ((ModelData *)s->data)->materialCount; i++) { if (((ModelMaterialCmds *)s->materials)[i].tween) { Mem_Free(((ModelMaterialCmds *)s->materials)[i].tween); ((ModelMaterialCmds *)s->materials)[i].tween = 0; } } } s->flags &= ~0x400; } }

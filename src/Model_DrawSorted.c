@@ -1,11 +1,11 @@
-typedef struct Obj { unsigned int flags; char pad4[0x3C]; float mtx[16]; char pad80[0x144 - 0x80]; unsigned char alpha; char pad145[0x208 - 0x145]; int dl; char pad20C[0x21C - 0x20C]; float fogNear; float fogFar; int fogColor; } Obj;
+#include "game/model.h"
 typedef struct StateCmd { int op; int state; unsigned char on; } StateCmd;
 typedef struct FogCmd { int op; int color; float fogNear; float fogFar; } FogCmd;
 typedef struct CallCmd { int op; int list; } CallCmd;
 extern int *g_RenderQueue;
-int ModelClip_Draw(Obj *);
-void Model_UpdateDrawLists(Obj *);
-void Model_QueueDraw(Obj *);
+int ModelClip_Draw(Model *);
+void Model_UpdateDrawLists(Model *);
+void Model_QueueDraw(Model *);
 void RenderQueue_Select(int);
 void sceVfpuMemcpy(void *, const void *, int);
 void sceGuSetMatrix(int, const void *);
@@ -38,7 +38,7 @@ static inline void PutCall(int list)
     *g_RenderQueue += 8;
     *(int *)*g_RenderQueue = 0;
 }
-void Model_DrawSorted(Obj *o)
+void Model_DrawSorted(Model *o)
 {
     int *c;
     if (!(o->flags & 0x8000) || !ModelClip_Draw(o)) {
@@ -54,18 +54,18 @@ void Model_DrawSorted(Obj *o)
             }
             c = (int *)*g_RenderQueue;
             c[0] = 0x12;
-            sceVfpuMemcpy(c + 4, o->mtx, 0x40);
+            sceVfpuMemcpy(c + 4, o->matrix.m, 0x40);
             *g_RenderQueue += 0x50;
             *(int *)*g_RenderQueue = 0;
-            PutCall(o->dl);
+            PutCall(((int)o->partBuffer));
             c = (int *)*g_RenderQueue;
             c[0] = 0x13;
             *g_RenderQueue += 4;
             *(int *)*g_RenderQueue = 0;
         } else {
-            sceGuSetMatrix(2, o->mtx);
+            sceGuSetMatrix(2, o->matrix.m);
             func_08996744(0);
-            sceGuCallList(o->dl);
+            sceGuCallList(((int)o->partBuffer));
         }
     }
 }

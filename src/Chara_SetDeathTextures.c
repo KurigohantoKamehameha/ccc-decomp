@@ -19,7 +19,7 @@ extern char D_089AFD18[1], D_089AFD24[1];
 extern int sprintf(char *, const char *, ...);
 extern char *strstr(const char *, const char *);
 extern const char *PackFile_GetName(void *, int);
-extern void Model_SetMaterialTexture(void *, const char *, Texture *);
+extern void Model_ReplaceTexture(void *, const char *, Texture *);
 
 void Chara_SetDeathTextures(TextureSet *set, int index)
 {
@@ -38,10 +38,10 @@ void Chara_SetDeathTextures(TextureSet *set, int index)
             for (i = 0; i < set->count; ++i) {
                 if (strstr(PackFile_GetName(set->names, i), name)) {
                     switch (part) {
-                    case 0: Model_SetMaterialTexture(set->model, D_089AFCE8, &set->textures[i]); break;
-                    case 1: Model_SetMaterialTexture(set->model, D_089AFCF4, &set->textures[i]); break;
-                    case 2: Model_SetMaterialTexture(set->model, D_089AFD00, &set->textures[i]); break;
-                    case 3: Model_SetMaterialTexture(set->model, D_089AFD0C, &set->textures[i]); break;
+                    case 0: Model_ReplaceTexture(set->model, D_089AFCE8, &set->textures[i]); break;
+                    case 1: Model_ReplaceTexture(set->model, D_089AFCF4, &set->textures[i]); break;
+                    case 2: Model_ReplaceTexture(set->model, D_089AFD00, &set->textures[i]); break;
+                    case 3: Model_ReplaceTexture(set->model, D_089AFD0C, &set->textures[i]); break;
                     }
                     break;
                 }
@@ -52,7 +52,7 @@ void Chara_SetDeathTextures(TextureSet *set, int index)
         sprintf(name, D_089AFD18, index + 1);
         for (i = 0; i < set->count; ++i) {
             if (strstr(PackFile_GetName(set->names, i), name)) {
-                Model_SetMaterialTexture(set->model, D_089AFD24, &set->textures[i]);
+                Model_ReplaceTexture(set->model, D_089AFD24, &set->textures[i]);
                 break;
             }
         }

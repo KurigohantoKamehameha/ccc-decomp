@@ -15,7 +15,7 @@ extern "C" void Model_DrawLists(Obj *o);
 extern "C" void Model_StartBoneTween(int o, int *name, int a, int b, int c, Vec3A *p, Vec3A *q, Vec3A *r);
 extern "C" void Model_StartUvTween(int o, int *name, int a, int b, Vec2A *p, Vec2A *q, Vec2A *r, float x, float y, float z);
 extern "C" void Model_StartColorTween(int o, int *name, int a, int b, int c, int d, int e);
-extern "C" void Model_ShowShape(Obj *o, int *name, bool on);
+extern "C" void Model_ShowMesh(Obj *o, int *name, bool on);
 extern "C" float Motion_GetLength(void *p);
 extern "C" void Model_EnableMaterialTween(Obj *o, int *name);
 #define SKIP_STR(p) do { int *p_ = (p); int n_ = strlen(s->str) + 1; (p) = p_ + ((n_ + 3) & ~3) / 4; } while (0)
@@ -120,7 +120,7 @@ extern "C" int *ScriptOp_0F(Script *s)
         break;
     case 13:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        Model_ShowShape((Obj *)*a, s->pc, *b != 0);
+        Model_ShowMesh((Obj *)*a, s->pc, *b != 0);
         SKIP_STR(s->pc);
         break;
     case 14: {

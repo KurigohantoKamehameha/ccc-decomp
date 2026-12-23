@@ -22,14 +22,14 @@ struct Fade {
 struct Part : Fade { int id; };
 
 extern "C" {
-void Model_SetShapeAlpha(void *, int, int);
+void Model_SetMaterialAlpha(void *, int, int);
 void Actor_UpdatePartFades(Actor *a)
 {
     if (((Part *)a->partFades)) {
         for (int i = 0; i < a->partFadeCount; i++) {
             Part *p = &((Part *)a->partFades)[i];
             p->Step();
-            Model_SetShapeAlpha(((char *)&a->resource), p->id, p->cur.a);
+            Model_SetMaterialAlpha(((char *)&a->resource), p->id, p->cur.a);
         }
     }
 }
