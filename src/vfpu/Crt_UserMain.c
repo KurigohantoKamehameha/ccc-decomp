@@ -52,7 +52,7 @@ extern void user_main_cleanup(void) __attribute__((weak));
 extern void user_main_prepare(void) __attribute__((weak));
 extern int user_main_no_exit __attribute__((weak));
 extern char D_08A2120C[1];
-void *func_0896DC04(int);
+void *Crt_Sbrk(int);
 size_t strlen(const char *);
 void *memset(void *, int, size_t);
 int Crt_Start(int, void *);
@@ -139,7 +139,7 @@ int Crt_UserMain(int args, void *argp)
     char *p;
     int ret;
     Reent *r = &reent;
-    if (!&user_heap_ready || !user_heap_ready) func_0896DC04(0);
+    if (!&user_heap_ready || !user_heap_ready) Crt_Sbrk(0);
     argc = 0;
     p = argp;
     while (p - (char *)argp < args) {

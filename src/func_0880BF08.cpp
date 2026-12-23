@@ -4,7 +4,7 @@ struct GS { int f0, flags; char p[0x14]; int scene; };
 extern "C" {
 extern GS g_GameState;
 extern void *g_Sound;
-int func_0880843C(void); int func_08961A10(const Vec3WA *); void func_0891205C(void *, int, Vec3WA *, float, float, float, float);
+int func_0880843C(void); int BgField_CheckCurrentWalkable(const Vec3WA *); void func_0891205C(void *, int, Vec3WA *, float, float, float, float);
 }
 extern "C" void func_0880BF08(void *self, int k, int mask, const Vec3WA *pos)
 {
@@ -13,7 +13,7 @@ extern "C" void func_0880BF08(void *self, int k, int mask, const Vec3WA *pos)
     if (g_GameState.flags & 0x40) {
         if (func_0880843C() == 0x222600D) { switch (k) { case 0: id = 0x8B; break; case 1: id = 0x8B; break; } }
         else if (g_GameState.scene == 0x6C) id = 0x213;
-        else if (!func_08961A10(pos)) { switch (k) { case 0: id = 0x1C; break; case 1: id = 0x1D; break; } }
+        else if (!BgField_CheckCurrentWalkable(pos)) { switch (k) { case 0: id = 0x1C; break; case 1: id = 0x1D; break; } }
         else { switch (k) { case 0: id = 0x10; break; case 1: id = 0x24; break; } }
     } else {
         int scene = g_GameState.scene;

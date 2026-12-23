@@ -1,2 +1,2 @@
-extern "C" int func_0896BFB0(int, int, int, int);
-extern "C" int func_08957934(int a, int b, int c, int d){ return func_0896BFB0(a, b, c, d); }
+extern "C" int DemoScene_Close(int, int, int, int);
+extern "C" int func_08957934(int a, int b, int c, int d){ return DemoScene_Close(a, b, c, d); }

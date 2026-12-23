@@ -17,7 +17,7 @@ struct Random {
 }
 
 
-extern "C" int func_08966F90(void);
+extern "C" int FieldStatus_GetFlags(void);
 extern "C" int func_0882AD94(Actor *actor)
 {
     if (actor->kind) {
@@ -30,7 +30,7 @@ extern "C" int func_0882AD94(Actor *actor)
     if ((flags & 0x4000) && !actor->partner) {
         return 0;
     }
-    if (func_08966F90() & 0x20) {
+    if (FieldStatus_GetFlags() & 0x20) {
         return 1;
     }
     Random random;

@@ -5,7 +5,7 @@ extern "C" {
 struct Field { char p[0x50]; int id; };
 int func_0883CCC4(void);
 Field *Field_Get(void);
-int func_0896B284(int);
+int Area_GetColor(int);
 int func_08996A84(void);
 void func_0899699C(int);
 void sceGuBlendFunc(int, int, int, int, int);
@@ -32,7 +32,7 @@ void func_088092C8(Actor *a, int state, float y)
         if (f)
             id = f->id;
     }
-    int c = func_0896B284(id);
+    int c = Area_GetColor(id);
     int none = -1;
     if (c == none)
         return;

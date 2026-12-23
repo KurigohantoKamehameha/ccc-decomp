@@ -16,8 +16,8 @@ struct Eo { char p[0xC]; A *actor; };
 extern "C" {
 extern Sv g_Save;
 float func_0890FB48(float, float);
-int func_089681BC(void);
-Ev *func_0895BAC8(void);
+int Field_IsActive(void);
+Ev *FieldTrigger_GetCurrent(void);
 Eo *AreaShape_FindById(short);
 A *Actor_FindById(int);
 void func_0882025C(A *, V *);
@@ -43,9 +43,9 @@ extern "C" void func_088123FC(O *o, const V *pos, const V *rot)
     switch (o->mode) {
     case 0:
         if (o->kind == 0 || o->kind == 1 || o->kind == 13) {
-            if (!func_089681BC())
+            if (!Field_IsActive())
                 break;
-            Ev *e = func_0895BAC8();
+            Ev *e = FieldTrigger_GetCurrent();
             if (!e)
                 break;
             Eo *q = AreaShape_FindById(e->Id());

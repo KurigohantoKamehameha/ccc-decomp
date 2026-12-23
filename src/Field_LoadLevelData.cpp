@@ -34,7 +34,7 @@ struct List8 {
 
 BgField *BgField_Get(void);
 Field *Field_Get(void);
-int func_0896B124(int);
+int Area_IsDungeon(int);
 int func_0896B24C(int);
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
@@ -65,7 +65,7 @@ extern "C" void Field_LoadLevelData(void) {
     int lvl = Field_Get()->f50;
     int isSub = 0;
     int id;
-    if (func_0896B124(lvl) || func_0896B24C(lvl)) {
+    if (Area_IsDungeon(lvl) || func_0896B24C(lvl)) {
         id = bg->f1A4;
         isSub = 1;
     } else {

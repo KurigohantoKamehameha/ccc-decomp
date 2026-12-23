@@ -6,7 +6,7 @@ struct Battle { char p[0x50]; Cfg c; char q[0x18]; int units[4]; Side side[2]; c
 extern Battle *g_Battle;
 extern void *D_08A29A48;
 extern void *D_08A27468;
-void func_089684E8(int, int);
+void Field_SetEnabled(int, int);
 void List_PushBack(void *, Battle *);
 void func_0890F160(Battle *, int);
 void func_0882C544(void *, float);
@@ -17,7 +17,7 @@ void func_088352CC(Battle *);
 void func_0884DC30(Battle *, int);
 void func_0884E7F0(Battle *b, Arg *arg)
 {
-    func_089684E8(0, 1);
+    Field_SetEnabled(0, 1);
     List_PushBack(D_08A29A48, b);
     func_0890F160(b, 2);
     func_0882C544(D_08A27468, 0.785398185f);

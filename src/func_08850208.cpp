@@ -9,7 +9,7 @@ void func_0884EC6C(Battle *);
 void RenderTask_DrawAll(int);
 void func_0882C4F0(void *, int);
 int func_0883CD00(void);
-void func_0895C2A8(bool);
+void ScreenFx_SetFilterOn(bool);
 void BattleEvent_UpdateDisplay(BattleUnit *, int);
 void func_0894E438(void);
 void Sound_PlaySeIndex(void *, int, int, int, int, int);
@@ -23,7 +23,7 @@ void func_08850208(Battle *b)
         func_0884EC6C(b);
         RenderTask_DrawAll(b->script);
         func_0882C4F0(D_08A27468, 0);
-        func_0895C2A8(func_0883CD00() == 0);
+        ScreenFx_SetFilterOn(func_0883CD00() == 0);
         int i = 0;
         for (; i < 4; i++) {
             bool iValue = At(b->units, i) != 0;

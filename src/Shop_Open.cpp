@@ -12,7 +12,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK Shop_LoadAssets(s32);
-M2C_UNK func_089686DC(M2C_UNK, s32, M2C_UNK);
+M2C_UNK Field_RunScript(M2C_UNK, s32, M2C_UNK);
 extern s32 D_08A28F48;
 
 s32 Shop_Open(void) {
@@ -23,7 +23,7 @@ s32 Shop_Open(void) {
     if (D_08A28F48 == 0) {
         temp_a1 = g_GameState.flags | 0x100000;
         g_GameState.flags = temp_a1;
-        func_089686DC(2, temp_a1, 0x100000);
+        Field_RunScript(2, temp_a1, 0x100000);
         var_s1 = 0;
         temp_v0 = (s32)(Mem_New(0xDE0));
         if (temp_v0 != 0) {

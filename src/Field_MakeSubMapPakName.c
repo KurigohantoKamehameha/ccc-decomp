@@ -3,7 +3,7 @@
 #include "game/save.h"
 extern char D_08A1FFF8[1], D_08A2001C[1], D_08A20040[1], D_08A20064[1], D_08A20088[1], D_08A200AC[1];
 FieldDirectory *FieldDirectory_Ctor(FieldDirectory *d);
-int func_0895D8AC(int path, FieldDirectory *d);
+int FieldDirectory_Find(int path, FieldDirectory *d);
 void FieldDirectory_Dtor(FieldDirectory *d, int a);
 int sprintf(char *buf, const char *fmt, ...);
 void Field_MakeSubMapPakName(FieldMapPack *o, int path, char *out, int a, int sel)
@@ -12,7 +12,7 @@ void Field_MakeSubMapPakName(FieldMapPack *o, int path, char *out, int a, int se
     int area;
     int v;
     FieldDirectory_Ctor(&d);
-    func_0895D8AC(path, &d);
+    FieldDirectory_Find(path, &d);
     area = g_Save.f38;
     v = sel;
     if (sel < 0)

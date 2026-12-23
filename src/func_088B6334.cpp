@@ -2,7 +2,7 @@ extern "C" {
 #include "game/pad.h"
 struct S { char p[0x34]; unsigned char f34; char q[0x13]; int page, state, idx, count, mode, timer, from, to, cur; };
 extern void *g_Sound;
-int Tutorial_LoadAssets(S *); void GameState_Set(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void func_0895C238(int, int, int, int);
+int Tutorial_LoadAssets(S *); void GameState_Set(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void ScreenFx_StartFade(int, int, int, int);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
@@ -66,7 +66,7 @@ void func_088B6334(S *s)
         if (s->timer >= 10) {
             s->state = 7;
             if (s->page != 31) GameState_Set(0);
-            else if (s->page == 31) func_0895C238(0, 0xFF000000, 1, 0);
+            else if (s->page == 31) ScreenFx_StartFade(0, 0xFF000000, 1, 0);
         }
         break;
     }

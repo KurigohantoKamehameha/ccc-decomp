@@ -3,9 +3,9 @@
 typedef unsigned int size_t;
 extern "C" {
 extern int D_08A2B958;
-void *func_08961778(void);
+void *BgField_GetDesign(void);
 int func_088F5C2C(void *, int);
-Script *func_0896852C(void);
+Script *Field_GetScript(void);
 void *func_088E1AAC(size_t, int);
 void func_0882A3C8(void *, int);
 Script *__vec_new(int, int, int, Script *(*)(Script *));
@@ -18,8 +18,8 @@ extern "C" void func_0882A1A0(A *s)
     bool ok = false;
     int id = s->id, none = -1;
     Script *xev = &s->own;
-    if (id != none && func_08961778() && func_088F5C2C(func_08961778(), s->id)) {
-        *xev = *(Script *)func_0896852C();
+    if (id != none && BgField_GetDesign() && func_088F5C2C(BgField_GetDesign(), s->id)) {
+        *xev = *(Script *)Field_GetScript();
         int *base = 0;
         base = (int *)s->own.base;
         s->f93C = (int *)((char *)base + base[s->id + 2]);

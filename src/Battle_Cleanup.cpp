@@ -12,9 +12,9 @@ void func_08840294(BattleUnit *, int);
 void Script_Dtor(int, int);
 void func_0884EBB0(Battle *);
 void func_0884EB68(Battle *);
-void func_089688B0(void *);
+void Field_SetBattleParam(void *);
 void func_089688E8(void *);
-void func_089684E8(int, int);
+void Field_SetEnabled(int, int);
 void func_0882E114(void *, float);
 void func_0882E168(void *, float, int);
 void func_0881E170(void);
@@ -43,9 +43,9 @@ void Battle_Cleanup(Battle *battle)
     File_Free(battle->table);
     func_0884EBB0(battle);
     func_0884EB68(battle);
-    func_089688B0(&battle->f50);
+    Field_SetBattleParam(&battle->f50);
     func_089688E8(&battle->fC0);
-    func_089684E8(1, 0);
+    Field_SetEnabled(1, 0);
     func_0882E114(D_08A27468, 0.0f);
     func_0882E168(D_08A27468, 0.0f, 0);
     if (!(battle->flags & 4)) {

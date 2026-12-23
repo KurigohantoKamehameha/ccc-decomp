@@ -9,20 +9,20 @@ struct Scr { char p[0x44]; int *f44; char q[0x34]; Tab2 *f7C; int Get(int i) { i
 struct Me { char p[0x1C]; int f1C; char q[0x20]; int f40; char r[0x1CC]; Vec3A f210; };
 extern "C" {
 extern Node D_08B64DF8;
-Scr *func_0896852C(void);
-int func_08961778(void);
-int func_089681BC(void);
+Scr *Field_GetScript(void);
+int BgField_GetDesign(void);
+int Field_IsActive(void);
 void func_08807764(Me *);
 int func_088F420C(const Vec3A *, const Vec3A *, float, float);
 int Shape_ContainsPoint(const Vec3A *, Shape *, const Vec3A *);
-Shape *func_0895BB60(void);
-void func_0895BB44(Shape *);
+Shape *FieldTrigger_GetZone(void);
+void FieldTrigger_SetZone(Shape *);
 void Script_PrepareSubAt(Scr *, int, int);
 void Script_UpdateSub(Scr *, int);
 void func_0882BB00(Me *s)
 {
-    Scr *scr = func_0896852C();
-    int ok = func_08961778();
+    Scr *scr = Field_GetScript();
+    int ok = BgField_GetDesign();
     if (s->f40 & 2)
         return;
     if (!(s->f1C & 0x800000)) {
@@ -32,7 +32,7 @@ void func_0882BB00(Me *s)
         return;
     if (!scr)
         return;
-    if (!func_089681BC())
+    if (!Field_IsActive())
         return;
     func_08807764(s);
     Vec3A p;
@@ -63,20 +63,20 @@ void func_0882BB00(Me *s)
         if (!Shape_ContainsPoint(pos, sh, &p))
             continue;
         if (sh->f2C & 0x80) {
-            Shape *cur = func_0895BB60();
+            Shape *cur = FieldTrigger_GetZone();
             if (sh == cur)
                 continue;
             int *q = scr->f44 + id;
             if (cur) {
                 Tab *t = &scr->f7C->t;
                 if ((char *)t->f44 + q[2] == (char *)t->f44 + scr->f44[cur->Id() + 2]) {
-                    func_0895BB44(sh);
+                    FieldTrigger_SetZone(sh);
                     continue;
                 }
             }
             Script_PrepareSubAt(scr, 2, q[2]);
             Script_UpdateSub(scr, 2);
-            func_0895BB44(sh);
+            FieldTrigger_SetZone(sh);
         }
         continue;
     }

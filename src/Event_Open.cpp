@@ -5,6 +5,6 @@ struct T;
 extern "C" struct T *g_Event;
 extern "C" void Event_Ctor(struct T *, int);
 extern "C" void func_088180B8(void);
-extern "C" void func_0895B1E8(void *);
-extern "C" void func_0895B1E8(void *);
-extern "C" void Event_Open(int a){ func_088180B8(); func_0895B1E8(D_11F4004); func_0895B1E8(D_11F4005); if (!g_Event) { struct T *r = 0; struct T *p = (struct T *)Mem_New(0x1D0); if (p) { Event_Ctor(p, a); r = p; } g_Event = r;  } }
+extern "C" void FieldEffect_DeleteById(void *);
+extern "C" void FieldEffect_DeleteById(void *);
+extern "C" void Event_Open(int a){ func_088180B8(); FieldEffect_DeleteById(D_11F4004); FieldEffect_DeleteById(D_11F4005); if (!g_Event) { struct T *r = 0; struct T *p = (struct T *)Mem_New(0x1D0); if (p) { Event_Ctor(p, a); r = p; } g_Event = r;  } }

@@ -22,9 +22,9 @@ func_0894ADC0: func_0894BEA4
 func_08957560: func_08957828
 func_08957C08: func_08957C54
 func_08958074: func_089580C0
-func_08959A24: func_08959A70
-func_0896B9A4: func_0896B9F0
-func_0896BCBC: func_0896BD08
-func_0896BEF4: func_0896BF40
+FieldDialog_Destroy: func_08959A70
+GameOver_Destroy: func_0896B9F0
+LoadWait_Destroy: func_0896BD08
+DemoScene_Destroy: func_0896BF40
 func_0880F730: func_0880F784
 func_088942AC: func_088942E4

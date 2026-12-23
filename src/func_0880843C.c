@@ -1,7 +1,7 @@
 typedef struct { int id; } BgField;
 
 extern BgField *BgField_Get(void);
-extern int func_0896AAFC(int);
+extern int Area_GetChapter(int);
 
 int func_0880843C(void)
 {
@@ -30,7 +30,7 @@ int func_0880843C(void)
             break;
         }
         if (resource < 0) {
-            switch (func_0896AAFC(field->id)) {
+            switch (Area_GetChapter(field->id)) {
             case 1: resource = 0x200200A; break;
             case 2: resource = 0x2002014; break;
             case 3: resource = 0x200201E; break;

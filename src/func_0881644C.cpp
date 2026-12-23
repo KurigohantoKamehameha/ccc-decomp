@@ -9,8 +9,8 @@ struct State { int f0, f4; };
 extern "C" {
 extern Group g_ActorMgr[4]; extern State g_GameState;
 int Field_HasFlag(int); int func_08805724(void); int func_088160FC(Actor *); void func_088FCF98(ActorModel *, int, Mat *); void Actor_GetPos(Actor *, Vec3WA *);
-int func_088F4128(Vec3WA *, Vec3WA *, float, float, float *); int func_0882171C(Actor *, int); int func_08821E64(int); void func_08968714(Actor *, Actor *, int, int, float);
-Script *func_0896852C(void);   void Actor_SetPosVec(Actor *, Vec3WA *);
+int func_088F4128(Vec3WA *, Vec3WA *, float, float, float *); int func_0882171C(Actor *, int); int func_08821E64(int); void Field_StartBattle(Actor *, Actor *, int, int, float);
+Script *Field_GetScript(void);   void Actor_SetPosVec(Actor *, Vec3WA *);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
 }
 inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -95,7 +95,7 @@ extern "C" void func_0881644C(void)
                         if (b->blinkTime)
                             continue;
                         if (func_08821E64(b->id)) {
-                            func_08968714(a, b, 0, 0, 0.0f);
+                            Field_StartBattle(a, b, 0, 0, 0.0f);
                             done = true;
                         }
                     }
@@ -104,7 +104,7 @@ extern "C" void func_0881644C(void)
                     if (b->f48 & 8)
                         continue;
                     if (b->f1BCC != -1 && a->kind == 0) {
-                        Script *s = func_0896852C();
+                        Script *s = Field_GetScript();
                         if (s) {
                             Script_PrepareSub(s, b->f1BCC);
                             Script_RunAt(s, s->pc);

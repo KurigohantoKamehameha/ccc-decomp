@@ -5,10 +5,10 @@ struct Md { int f0; char _4[0xC]; Mo f10; char _1[0x4C]; int f240; char _2[0x20]
 struct Dir { int n; char e[288][0x30]; char pad[0x208]; };
 struct S { Md* f0; Script* f4; unsigned char f8; char pad9[0x4B]; int f54[8]; int f74; int f78; };
 extern "C" { extern const char D_089B10FC[1]; extern const char D_089B110C[1]; extern const char D_089B1124[1]; extern const char D_089B113C[1]; extern const char D_089B1144[1]; extern const char D_089B1148[1]; extern const char D_089B1158[1]; extern const char D_089B115C[1]; extern const char D_089B1164[1]; extern const char D_089B116C[1]; extern const char D_089B1174[1]; extern const char D_089B1178[1]; extern const char D_089B118C[1]; extern const char D_089B11A4[1]; extern const char D_089B11B4[1]; extern const char D_089B11C4[1]; extern const char D_089B11D8[1]; extern const char D_089B11E8[1];
-int sprintf(char *, const char *, ...); void *Mem_New(int); int func_0896B24C(int); void FieldDirectory_Ctor(Dir *); void FieldDirectory_Dtor(Dir *, int); int func_08961608(void); Md *func_089617F0(void);
-void func_088FD4DC(Mo *, Mo *, int, int); void func_088FD518(Mo *, Mo *); void func_088FCFEC(Mo *, float); void func_088FB654(Mo *, float, int, int, int, int); int func_0895D8AC(int, Dir *); void func_088E4284(char *, char *); char *func_088E1BEC(char *); void *memset(void *, int, unsigned); int strcmp(const char *, const char *);
+int sprintf(char *, const char *, ...); void *Mem_New(int); int func_0896B24C(int); void FieldDirectory_Ctor(Dir *); void FieldDirectory_Dtor(Dir *, int); int BgField_GetId(void); Md *BgField_GetModels(void);
+void func_088FD4DC(Mo *, Mo *, int, int); void func_088FD518(Mo *, Mo *); void func_088FCFEC(Mo *, float); void func_088FB654(Mo *, float, int, int, int, int); int FieldDirectory_Find(int, Dir *); void func_088E4284(char *, char *); char *func_088E1BEC(char *); void *memset(void *, int, unsigned); int strcmp(const char *, const char *);
 void func_088FB358(Mo *, char *, int, int); void Model_ShowShape(Mo *, const char *, int); void func_08907858(int *, char *); void func_088FB4EC(Mo *, int *); void func_0890AD38(int *, char *); void func_088FB5A0(Mo *, int *); void func_0890A7F8(int *, char *); void func_088FB5B0(Mo *, int *); void func_088FAB60(int *, char *); void func_088FB5A8(Mo *, int *);
-int File_Load(char *, int, int, int, int, int); void func_08961D74(int); void func_0884B664(S *); void func_0884ADE4(S *); }
+int File_Load(char *, int, int, int, int, int); void BgField_ApplyCurrentParam(int); void func_0884B664(S *); void func_0884ADE4(S *); }
 inline Script *NewScript() { Script *r = 0; void *p = Mem_New(0xE0); if (p) { Script_Init((Script *)p); r = (Script *)p; } return r; }
 extern "C" void func_0884AF64(S *s, int id)
 {
@@ -25,8 +25,8 @@ extern "C" void func_0884AF64(S *s, int id)
     s->f4->pc = Script_RunAt(s->f4, s->f4->pc);
     Dir dir;
     FieldDirectory_Ctor(&dir);
-    if (func_08961608() == idValue) {
-        Md *src = func_089617F0();
+    if (BgField_GetId() == idValue) {
+        Md *src = BgField_GetModels();
         for (int i = 0; i < 5; i++) {
             Md *d = &s->f0[i];
             if (d && src && (src[i].f0 & 1)) {
@@ -38,7 +38,7 @@ extern "C" void func_0884AF64(S *s, int id)
                     func_088FB654(&d->f10, 0.0f, 0, 0, 1, 0);
             }
         }
-    } else if (func_0895D8AC(idValue, &dir)) {
+    } else if (FieldDirectory_Find(idValue, &dir)) {
         char b2[0x100];
         sprintf(b2, D_089B1124, idValue);
         func_088E4284(b2, b1);
@@ -102,7 +102,7 @@ extern "C" void func_0884AF64(S *s, int id)
             }
         }
     }
-    func_08961D74(idValue);
+    BgField_ApplyCurrentParam(idValue);
     if (idValue == 0x9D) {
         Md *d = &s->f0[1];
         if (d) {

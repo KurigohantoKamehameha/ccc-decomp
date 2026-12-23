@@ -4,7 +4,7 @@ struct S { char pad0[0xC0]; int fC0; char padC4[0x4]; int fC8; char padCC[0x10];
 template<class T> inline const T &ClT(const T &v, const T &lo, const T &hi) { return v < lo ? lo : hi < v ? hi : v; }
 struct Sv { char _0[0xCE4]; int fCE4[64]; void Inc(int i) { fCE4[i]++; fCE4[i] = ClT<int>(fCE4[i], 0, 255); } };
 struct Rs { int a, b, c, d, e, f, g; };
-extern "C" { extern Sv g_Save; int rand(void); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); void func_08857ABC(int *, int, int); void func_0895C2A8(int); int func_088283DC(int, int, int); int Chara_GetHp(int); int Chara_GetMaxHp(int); void func_088272C4(int, int); void func_08826DDC(int, int); int func_08829600(int); void func_08825050(int, int *, int *, int);
+extern "C" { extern Sv g_Save; int rand(void); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); void func_08857ABC(int *, int, int); void ScreenFx_SetFilterOn(int); int func_088283DC(int, int, int); int Chara_GetHp(int); int Chara_GetMaxHp(int); void func_088272C4(int, int); void func_08826DDC(int, int); int func_08829600(int); void func_08825050(int, int *, int *, int);
 int func_08827824(int); int func_08827898(int); int func_088071B8(void); int func_0882790C(int); int func_08827FF4(int); int func_08827AD8(int); int func_08827980(int, int); int func_08827A2C(int, int); void func_08804890(int, int, int); int func_088220EC(int); void Var_AddClamp(int, int, int, int); float func_08826FE4(int); int func_088267CC(int); int Chara_GetKind(int); int func_08821E40(int); void func_08849554(Unit *, int, int); void func_08857320(int *, Rs *); }
 struct Rn { unsigned seed; Rn() { seed = rand(); } unsigned short Next() { seed = seed * 0x343FD + 0x269EC3; return (seed >> 16) & 0x7FFF; } int Pct() { return Next() % 100 + 1; } };
 inline int Max(const int &a, const int &b) { return a < b ? b : a; }
@@ -20,7 +20,7 @@ inline int Kp(S *s, Unit *u) { return func_08826FE4(u->f0) <= 30.0f ? 2 : 1; }
 extern "C" void func_08851398(S *s)
 {
     Rs z; int a, b; s->fDC = 8;
-    func_08857ABC(s->f3E0, 0, 0); func_0895C2A8(0);
+    func_08857ABC(s->f3E0, 0, 0); ScreenFx_SetFilterOn(0);
     if (!s->fC0) {
 int aa, zz, mm; mm = 0; aa = 0; zz = 0; Ls &l = s->fF4;
     if (l.u[0]->Id() == 0x11 || l.u[0]->Id() == 0x13 || l.u[0]->Id() == 0x12 || l.u[0]->Id() == 0x14) {

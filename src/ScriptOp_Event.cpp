@@ -46,8 +46,8 @@ extern "C" void Event_DisableActors(int *e);
 extern "C" int func_08820D2C(int *name);
 extern "C" void Event_AddActor(int *e, int a, int b);
 extern "C" void func_08817814(void);
-extern "C" int func_0895B290(int id);
-extern "C" Mdl *func_0895B2C8(int id, int i);
+extern "C" int FieldEffect_CountById(int id);
+extern "C" Mdl *FieldEffect_GetById(int id, int i);
 extern "C" void Event_RequestServantExPak(int *e, int a);
 extern "C" void Event_ReloadServant(int *e, int a);
 extern "C" void Event_ReloadServantEx(int *e, int a);
@@ -299,8 +299,8 @@ extern "C" int *ScriptOp_Event(Script *s)
         for (i = 0; i < 3; i++) {
             for (j = 0; ; j++) {
                 Mdl *m;
-                if (j >= func_0895B290(ids[i])) break;
-                m = func_0895B2C8(ids[i], j);
+                if (j >= FieldEffect_CountById(ids[i])) break;
+                m = FieldEffect_GetById(ids[i], j);
                 if (m) m->f90 = (m->f90 & ~0x400) | (on << 10);
             }
         }
@@ -317,8 +317,8 @@ extern "C" int *ScriptOp_Event(Script *s)
         for (i = 0; i < 3; i++) {
             for (j = 0; ; j++) {
                 Mdl *m;
-                if (j >= func_0895B290(ids[i])) break;
-                m = func_0895B2C8(ids[i], j);
+                if (j >= FieldEffect_CountById(ids[i])) break;
+                m = FieldEffect_GetById(ids[i], j);
                 if (m) m->f90 = (m->f90 & ~0x400) | (on << 10);
             }
         }

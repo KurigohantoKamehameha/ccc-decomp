@@ -52,27 +52,27 @@ inline Vec3WA Scaled(const Vec3WA &v, float f) { Vec r; Vfpu_Vec3Scale(&r, &v, f
 inline void Add3(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; const Vec3WA *pb = &b; Vfpu_Vec3Add(&r, &a, pb); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" void func_0895680C(void);
 extern "C" void func_089568C0(unsigned char a);
-extern "C" void func_0895B1CC(void);
+extern "C" void FieldEffect_Add(void);
 extern "C" Task *func_08956708(int id, int a, void (*cb)(void));
 extern "C" void FieldObj_ApplySpawnParams(Task *t);
 extern "C" int FieldObj_CreateWithTarget(int a, int b, int *pc);
 extern "C" void func_089502C4(int a);
 extern "C" void *Actor_FindByName(int *name);
-extern "C" void func_0896CC58(void);
-extern "C" void func_0896CA4C(void);
-extern "C" void func_0896D050(void);
+extern "C" void FieldEffect_FollowActorAlways(void);
+extern "C" void FieldEffect_FollowActor(void);
+extern "C" void FieldEffect_FollowObj(void);
 extern "C" void func_0896D128(void);
 extern "C" void func_0894E438(void);
 extern "C" void func_08954C00(void *a);
-extern "C" void func_0895B1E8(int a);
-extern "C" void func_0895B204(int a);
+extern "C" void FieldEffect_DeleteById(int a);
+extern "C" void FieldEffect_DeleteFirstById(int a);
 extern "C" void func_0896D2BC(int a, float f);
 extern "C" void func_0896D304(int a, float f);
 extern "C" void func_0896D4A0(int a);
-extern "C" Task *func_0895B194(Pl *p, int a, int b, int c, float f);
+extern "C" Task *FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
 extern "C" void Actor_GetPos(Pl *p, Vec3WA *o);
 extern "C" void func_088FCF98(void *a, int b, Mtx *m);
-extern "C" void *func_08961644(void);
+extern "C" void *BgField_GetCollision(void);
 extern "C" int func_088F6ABC(void *a, Vec3WA *b, Vec3WA *c, int d, int e, Vec3WA *f, int g, int h, int i);
 extern "C" float Actor_GetYaw(Pl *p);
 extern "C" float func_08988F74(float f);
@@ -82,7 +82,7 @@ extern "C" Mdl *func_0895B300(int a);
 extern "C" Mdl *func_0895B31C(int a);
 extern "C" void func_08954C44(Mdl *m);
 extern "C" void func_08954BE4(Mdl *m);
-extern "C" void func_0895B220(int *name, int a);
+extern "C" void FieldEffect_DeleteFirstByActor(int *name, int a);
 #define C D_08B5D290
 #define F(k) (((float *)s->pc)[k])
 inline void Scale(Mat *m, const Vec4A *v) { Mat sm; Vfpu_Mat4Identity(&sm); sm.m[0] = v->x; sm.m[5] = v->y; sm.m[10] = v->z; Vfpu_Mat4Mul(m, m, &sm); }
@@ -106,7 +106,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         Task *t;
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        t = func_08956708(*a << 24 | *b << 12 | *c, 1, func_0895B1CC);
+        t = func_08956708(*a << 24 | *b << 12 | *c, 1, FieldEffect_Add);
         if (t) {
             FieldObj_ApplySpawnParams(t);
         }
@@ -137,14 +137,14 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res2 = 0;
         ac = Actor_FindByName(s->pc);
         if (ac) {
-            Task *t = func_08956708(*a, 1, func_0895B1CC);
+            Task *t = func_08956708(*a, 1, FieldEffect_Add);
             if (t) {
                 FieldObj_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
-                    t->cb = (void *)func_0896CC58;
+                    t->cb = (void *)FieldEffect_FollowActorAlways;
                     t->arg = ac;
                 } else {
-                    t->cb = (void *)func_0896CA4C;
+                    t->cb = (void *)FieldEffect_FollowActor;
                     t->arg = ac;
                 }
             }
@@ -166,14 +166,14 @@ extern "C" int *ScriptOp_1E(Script *s)
             if (C.player) ac = C.player->f934;
         } else ac = C.player;
         if (ac) {
-            Task *t = func_08956708(*a, 1, func_0895B1CC);
+            Task *t = func_08956708(*a, 1, FieldEffect_Add);
             if (t) {
                 FieldObj_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
-                    t->cb = (void *)func_0896CC58;
+                    t->cb = (void *)FieldEffect_FollowActorAlways;
                     t->arg = ac;
                 } else {
-                    t->cb = (void *)func_0896CA4C;
+                    t->cb = (void *)FieldEffect_FollowActor;
                     t->arg = ac;
                 }
             }
@@ -201,12 +201,12 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (C.obj) {
-            Task *t = func_08956708(*a, 1, func_0895B1CC);
+            Task *t = func_08956708(*a, 1, FieldEffect_Add);
             if (t) {
                 Obj *o;
                 FieldObj_ApplySpawnParams(t);
                 o = C.obj;
-                t->cb = (void *)func_0896D050;
+                t->cb = (void *)FieldEffect_FollowObj;
                 t->arg = o;
             }
             s->res = (int)t;
@@ -220,7 +220,7 @@ extern "C" int *ScriptOp_1E(Script *s)
     case 13: {
         Task *t;
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        t = func_08956708(*a, 1, func_0895B1CC);
+        t = func_08956708(*a, 1, FieldEffect_Add);
         if (t) {
             FieldObj_ApplySpawnParams(t);
             int *x = b;
@@ -236,7 +236,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (C.player) {
-            Task *t = func_08956708(*a, 1, func_0895B1CC);
+            Task *t = func_08956708(*a, 1, FieldEffect_Add);
             if (t) {
                 FieldObj_ApplySpawnParams(t);
             }
@@ -247,10 +247,10 @@ extern "C" int *ScriptOp_1E(Script *s)
     case 15:
         s->pc = Script_ReadOpOperand(s, pc, &a);
         if (C.flags & 0x10) {
-            func_0895B204(*a);
+            FieldEffect_DeleteFirstById(*a);
             C.flags &= ~0x10;
         } else {
-            func_0895B1E8(*a);
+            FieldEffect_DeleteById(*a);
         }
         break;
     case 16:
@@ -273,7 +273,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (C.player) {
-            Task *t = func_0895B194(C.player, x, y, z, -1.0f);
+            Task *t = FieldEffect_Attach(C.player, x, y, z, -1.0f);
             if (t) {
                 FieldObj_ApplySpawnParams(t);
             }
@@ -353,7 +353,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 bot.x = C.pos.x;
                 bot.y = C.pos.y - 100.0f;
                 bot.z = C.pos.z;
-                int hit = func_088F6ABC(func_08961644(), &top, &bot, 1, 1, &out, 0, 0, 0);
+                int hit = func_088F6ABC(BgField_GetCollision(), &top, &bot, 1, 1, &out, 0, 0, 0);
                 if (hit) C.pos.y = out.y;
             } else {
                 Vec3WA z;
@@ -633,10 +633,10 @@ extern "C" int *ScriptOp_1E(Script *s)
     case 109: {
         int id = pc[1];
         if (C.flags & 0x10) {
-            func_0895B204(id);
+            FieldEffect_DeleteFirstById(id);
             C.flags &= ~0x10;
         } else {
-            func_0895B1E8(id);
+            FieldEffect_DeleteById(id);
         }
         s->pc += 2;
         break;
@@ -658,7 +658,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         int *name = pc + 1;
         int n = strlen(s->str + 4) + 1;
         s->pc = (int *)((char *)pc + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
-        func_0895B220(name, s->pc[0]);
+        FieldEffect_DeleteFirstByActor(name, s->pc[0]);
         s->pc += 1;
         break;
     }

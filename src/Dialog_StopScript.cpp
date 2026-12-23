@@ -6,13 +6,13 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 s32 func_088740EC(s32);
-s32 func_08959A78();
+s32 FieldDialog_Get();
 
 s32 Dialog_StopScript(void) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_08959A78();
+    temp_v0 = FieldDialog_Get();
     var_v0 = 0;
     if (temp_v0 != 0) {
         var_v0 = func_088740EC(temp_v0 + 0x50);

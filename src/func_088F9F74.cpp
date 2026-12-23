@@ -18,7 +18,7 @@ inline void operator*=(Vec3WA &a, float k) { Vec3WA n; Vec3WA *p = &n; Mul(n, a,
 struct Cam { char p[0x2D0]; };
 struct R { int flags; void *f4; void *f8; int fC; Cam cam; void *f2E0; void *f2E4; };
 struct Mx { char p[0x30]; float x, y, z; };
-extern "C" { void func_088FC820(void *, Vec3WA *, float *); char *func_08961B3C(void); void func_088F2C24(Cam *, Vec3WA *); void func_088F2C64(Cam *, Vec3WA *); float func_089895A4(float); void Camera_SetFov(Cam *, float); void func_088F2B38(Cam *, float); void func_088F2B54(Cam *, float); void Camera_ApplyViewport(Cam *); void func_088FC394(void *, void *); void func_088F3320(Cam *); }
+extern "C" { void func_088FC820(void *, Vec3WA *, float *); char *BgField_GetLight(void); void func_088F2C24(Cam *, Vec3WA *); void func_088F2C64(Cam *, Vec3WA *); float func_089895A4(float); void Camera_SetFov(Cam *, float); void func_088F2B38(Cam *, float); void func_088F2B54(Cam *, float); void Camera_ApplyViewport(Cam *); void func_088FC394(void *, void *); void func_088F3320(Cam *); }
 extern "C" void func_088F9F74(R *r, Mx *m, unsigned color)
 {
     Vec3WA t;
@@ -42,7 +42,7 @@ extern "C" void func_088F9F74(R *r, Mx *m, unsigned color)
     pos.z = m->z;
     pos += off;
     eye = pos;
-    dir = *(Vec3WA *)(func_08961B3C() + 0x10);
+    dir = *(Vec3WA *)(BgField_GetLight() + 0x10);
     Nrm(t, dir);
     dir = t;
     dir *= rad * 2.0f;

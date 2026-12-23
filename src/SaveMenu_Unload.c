@@ -4,7 +4,7 @@ typedef struct { int a, b; unsigned char c, d; } Request;
 typedef struct { char pad[0x50]; char layout[0x60]; char extra[0x9C]; char job[0x14]; int a,b; char gap168[0x138]; int mode; char gap2A4[0x15]; unsigned char enabled; } State;
 extern char D_08B65530[1];
 extern const char D_089B8ED0[1];
-extern void func_089686DC(void *);
+extern void Field_RunScript(void *);
 extern void SaveMenu_SetParam(void *, Request *);
 extern void MenuIndicator_Release(void *);
 extern void SaveMenu_SetState(void *, const char *, void *);
@@ -13,7 +13,7 @@ void SaveMenu_Unload(State *s)
     Request request;
     void *job;
     if (s->mode == 4) {
-        func_089686DC(0);
+        Field_RunScript(0);
         if (s->enabled == 1)
             GameState_Set(0);
     }

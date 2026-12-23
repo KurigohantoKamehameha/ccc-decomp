@@ -9,13 +9,13 @@ void Event_ReleaseAllPaks(char *param_1);
 void Event_Dtor(int param_1,uint param_2);
 void EventRes_ReleaseAll(int param_1,char param_2);
 void Script_Release(uint *param_1);
-void func_0895B23C(void);
+void FieldEffect_DeleteEventEffects(void);
 
 void Event_Close(void)
 
 {
   if (g_Event != 0) {
-    func_0895B23C();
+    FieldEffect_DeleteEventEffects();
     EventRes_ReleaseAll(*(undefined4 *)(g_Event + 0x1c0),0);
     Event_ReleaseAllPaks(*(undefined4 *)(g_Event + 0x1c0));
     if (*(int *)(g_Event + 0x1c0) != 0) {

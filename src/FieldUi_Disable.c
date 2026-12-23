@@ -1,0 +1,2 @@
+void *BgField_Get(void); int BgField_IsDungeon(void *); void DungeonHud_Disable(void); void *func_088A2FCC(void); void func_088A30A0(void *); void func_088A3058(void *);
+void FieldUi_Disable(unsigned char flag){ void *bg = BgField_Get(); if (bg) { if (BgField_IsDungeon(bg)) { DungeonHud_Disable(); } else { void *x = func_088A2FCC(); if (x) { if (flag) func_088A30A0(x); else func_088A3058(x); } } } }

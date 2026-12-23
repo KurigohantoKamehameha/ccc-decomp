@@ -16,9 +16,9 @@ inline void operator+=(V &a, const V &b) { a = a + b; }
 inline void operator*=(V &a, float k) { a = a * k; }
 
 extern "C" {
-const Vec3 *func_089683F0(int, int *);
+const Vec3 *Field_GetPoint(int, int *);
 void Actor_GetPos(Actor *, V *);
-void *func_089617B4(void);
+void *BgField_GetNavigation(void);
 int func_08918F5C(void *, const V *, const V *);
 int func_08918E2C(void *, const V *, const V *);
 void func_08919094(V *, int);
@@ -30,7 +30,7 @@ void func_0882A670(Actor *a)
     int count;
     int mask = 0;
     if (a->pathId != -1) {
-        const Vec3 *pts = func_089683F0(a->pathId, &count);
+        const Vec3 *pts = Field_GetPoint(a->pathId, &count);
         if (pts) {
             float reach = a->speed + 0.1f;
             if (a->pathTo == -1)
@@ -40,9 +40,9 @@ void func_0882A670(Actor *a)
             Actor_GetPos(a, &pos);
             d = pos - goal;
             d.y = 0.0f;
-            int cells = func_08918F5C(func_089617B4(), &pos, &goal);
+            int cells = func_08918F5C(BgField_GetNavigation(), &pos, &goal);
             if (cells >= 4)
-                mask = func_08918E2C(func_089617B4(), &pos, &goal);
+                mask = func_08918E2C(BgField_GetNavigation(), &pos, &goal);
             if (Len(d) <= reach || (cells >= 4 && !mask)) {
                 if (a->pathTo != -1)
                     a->pathFrom = a->pathTo;
@@ -58,7 +58,7 @@ void func_0882A670(Actor *a)
                 func_08919094(&dir, mask);
                 goal = dir;
                 goal *= 4.0f;
-                func_08919110(func_089617B4(), &pos, &cell);
+                func_08919110(BgField_GetNavigation(), &pos, &cell);
                 goal += cell;
             }
             *(V *)&a->pathGoal = goal;

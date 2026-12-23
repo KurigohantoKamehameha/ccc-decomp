@@ -9,13 +9,13 @@ typedef struct Cell { int used; int room; char pad8[0x1C - 8]; } Cell;
 typedef struct Map { int f0; Info *info; char pad8[0x14 - 8]; Room *rooms; char pad18[0x20 - 0x18]; Cell *cells; } Map;
 extern Off D_08A29454[9];
 void *memcpy(void *d, const void *s, unsigned int n);
-int func_0896ACBC(int area);
+int Area_GetSaveIndex(int area);
 void Minimap_RevealAround(Map *m, Vec3 *pos, int area)
 {
     Off offs[9];
     int bits;
     memcpy(offs, D_08A29454, 0x48);
-    bits = func_0896ACBC(area);
+    bits = Area_GetSaveIndex(area);
     if (bits != -1 && m != 0) {
         int cx = (pos->x - m->info->ox) * 0.25f;
         int cy = (pos->z - m->info->oz) * 0.25f;

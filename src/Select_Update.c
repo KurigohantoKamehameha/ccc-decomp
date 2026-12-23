@@ -22,14 +22,14 @@ typedef struct {
 extern void *g_Sound;
 extern Pad g_Pad;
 extern int Select_GetSelectedAreaId(Obj *);
-extern void func_0895C238(int, unsigned int, int, int);
+extern void ScreenFx_StartFade(int, unsigned int, int, int);
 extern void func_08912C04(void *, int, int, int);
 extern int func_0890E9E8(Pad *, int);
 extern void Select_PositionCursor(Obj *, int);
-extern int func_0895C254(void);
+extern int ScreenFx_IsFadeDone(void);
 extern void Select_JumpToArea(Obj *);
 extern void func_0890F1EC(Obj *, int);
-extern void func_0896A7FC(void);
+extern void FieldUi_Enable(void);
 extern void func_088E6D64(Mob *);
 extern void RenderTask_UpdateAll(void *);
 extern void func_088E48E4(void *, int, int, int);
@@ -57,7 +57,7 @@ void Select_Update(Obj *s) {
             int r = Select_GetSelectedAreaId(s);
             if (s->fB0 != s->fB4 && r >= 0) {
                 s->f48 = 0x14;
-                func_0895C238(0, 0xFF000000U, 0x10, 0);
+                ScreenFx_StartFade(0, 0xFF000000U, 0x10, 0);
                 func_08912C04(g_Sound, 0, 0x10, 0x2A);
                 play_se(3, 0);
             } else {
@@ -88,7 +88,7 @@ void Select_Update(Obj *s) {
         break;
     }
     case 0x14:
-        if (func_0895C254()) {
+        if (ScreenFx_IsFadeDone()) {
             Select_JumpToArea(s);
             func_0890F1EC(s, 0);
         }
@@ -96,7 +96,7 @@ void Select_Update(Obj *s) {
     case 0x1E:
         if (s->f4C->f00 & 2) {
             GameState_Set(0);
-            func_0896A7FC();
+            FieldUi_Enable();
             func_0890F1EC(s, 0);
         }
         break;

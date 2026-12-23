@@ -7,8 +7,8 @@ typedef struct {
 } ActionInfo;
 
 extern unsigned char func_08805724(void);
-extern unsigned func_08966F90(void);
-extern ActionInfo *func_0895BAD4(int);
+extern unsigned FieldStatus_GetFlags(void);
+extern ActionInfo *FieldTrigger_GetCurrentAndScript(int);
 extern int func_0881B128(Actor *, void *);
 
 int func_0881AC24(Actor *actor)
@@ -20,8 +20,8 @@ int func_0881AC24(Actor *actor)
 
     if (!(actor->options & 0x40)) {
         if (!actor->kind) {
-            if (!(func_08966F90() & 0x1C0)) return -1;
-            ActionInfo *info = func_0895BAD4(0);
+            if (!(FieldStatus_GetFlags() & 0x1C0)) return -1;
+            ActionInfo *info = FieldTrigger_GetCurrentAndScript(0);
             if (info && (info->flags & 2)) return -1;
         }
         if ((actor->options & 0x20) || (actor->stateFlags & 4))

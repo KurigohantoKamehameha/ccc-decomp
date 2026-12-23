@@ -7,7 +7,7 @@ extern unsigned char D_08A2B658;
 extern Task *func_088E11BC(void);
 extern int func_088E12E4(Task *);
 extern void Pad_Update(Pad *);
-extern void func_0896C518(void);
+extern void Frame_Begin(void);
 extern void func_088EE6C0(void);
 extern void func_088E3178(void);
 extern void func_0883FCB0(void);
@@ -19,7 +19,7 @@ void Frame_Run(void)
     if (func_088E12E4(t)) {
         Pad_Update(&g_Pad);
         t->Update();
-        func_0896C518();
+        Frame_Begin();
         t->Draw();
         func_088EE6C0();
         Gfx_FlushDisplayLists();

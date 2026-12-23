@@ -3,7 +3,7 @@
 struct Mat { Vec4A r[4]; };
 
 extern "C" {
-void func_0880BC98(Actor *, int); int BgField_Get(void); int func_089601D4(int); void Actor_GetPos(Actor *, Vec4A *); int Flag_Get(int); float func_089078A0(void *);
+void func_0880BC98(Actor *, int); int BgField_Get(void); int BgField_IsHidden(int); void Actor_GetPos(Actor *, Vec4A *); int Flag_Get(int); float func_089078A0(void *);
 void func_088FCF98(void *, int, Mat *); void func_0880CB60(Actor *, int, int); void func_0880A74C(Actor *, int);
 }
 inline float Length(void *m) { return func_089078A0(m); }
@@ -20,7 +20,7 @@ extern "C" void func_0880C6C8(Actor *a, int arg)
     float lim, h;
     float value;
     int field = BgField_Get();
-    if (field && func_089601D4(field))
+    if (field && BgField_IsHidden(field))
         return;
     Actor_GetPos(a, &spos);
     if (Flag_Get(0x60)) {

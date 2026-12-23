@@ -31,8 +31,8 @@ void func_08956BD8(void *);
 void sceRtcGetCurrentClockLocalTime(void *);
 void srand(unsigned int);
 void func_0893CB6C(void);
-void func_0896C2C4(void);
-void func_0896C194(void);
+void GameFlow_Init(void);
+void Game_Exit(void);
 extern char D_08A21158[1];
 extern char D_08A21160[1];
 extern void *D_08A29A48;
@@ -48,7 +48,7 @@ static inline void *operator new(unsigned int sz) { return Mem_New(sz); }
 extern "C" void Game_InitSystem(void) {
     unsigned int tm[4];
     sceKernelChangeCurrentThreadAttr(0, 0x4000);
-    sceKernelRegisterExitCallback(sceKernelCreateCallback(D_08A21158, func_0896C194, 0));
+    sceKernelRegisterExitCallback(sceKernelCreateCallback(D_08A21158, Game_Exit, 0));
     sceImposeSetLanguageMode(0, 0);
     Mem_InitHeaps();
     func_0890E804();
@@ -77,5 +77,5 @@ extern "C" void Game_InitSystem(void) {
     srand(tm[3]);
     func_0893CB6C();
     D_08A2B65B = 1;
-    func_0896C2C4();
+    GameFlow_Init();
 }

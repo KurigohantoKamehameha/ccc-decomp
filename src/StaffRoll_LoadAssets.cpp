@@ -5,7 +5,7 @@ extern void *D_08B655B0; extern int D_089BAB38[3], D_089BAB44[3]; extern Ent D_0
 extern char D_089BABC0[1], D_089BABE4[1], D_089BAC0C[1], D_089BAC30[1], D_089BAC58[1], D_089BAC80[1], D_089BACA8[1], D_089BAB10[1], D_089BAB20[1];
 int LayoutRes_Load(void *, int, int); int TexBank_Load(void *, int, int); int ResTable_Add(void *, int); void *File_Load(void *, int, int, int, int, int);
 void StaffRoll_SetState(void *, void *, int); void StaffRoll_SetPhase(void *, int); void func_089565E8(void *, int, int); int func_089564A4(void); void func_0895644C(void);
-void Layout_Setup(void *, int, int, int, int, int); void Layout_PlayMotion(void *, int, int, int); void *func_089566C4(int, int); int func_0895C238(int, int, int, int); int func_0895C270(int, int, int);
+void Layout_Setup(void *, int, int, int, int, int); void Layout_PlayMotion(void *, int, int, int); void *func_089566C4(int, int); int ScreenFx_StartFade(int, int, int, int); int ScreenFx_StartFieldFade(int, int, int);
 void StaffRoll_LoadAssets(S *s)
 {
     switch (s->f120) {
@@ -43,8 +43,8 @@ void StaffRoll_LoadAssets(S *s)
                 s->f14C++;
             }
         }
-        func_0895C238(0, 0, 0, 0);
-        func_0895C270(0, 0, 0);
+        ScreenFx_StartFade(0, 0, 0, 0);
+        ScreenFx_StartFieldFade(0, 0, 0);
         StaffRoll_SetState(s->seq, D_089BAB20, 0);
         break;
     }

@@ -40,7 +40,7 @@ struct Obj {
 extern int g_GameState;
 extern void *g_Sound;
 
-void func_089682AC(int);
+void Field_SetFlag(int);
 void func_089568C0(int);
 int Text_Parse(const char *, int, int, int, int, int, int *, int, int, int *, int);
 char *TextBuf_Reserve(int);
@@ -70,7 +70,7 @@ extern "C" void func_08958E48(Obj *s) {
         if (!n) return;
         break;
     }
-    func_089682AC(0x80);
+    Field_SetFlag(0x80);
     g_GameState = 1;
     func_089568C0(1);
     s->fE4 = 10;

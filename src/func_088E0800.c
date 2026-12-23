@@ -3,7 +3,7 @@ struct A { char p0[0xC]; int fC, f10, f14, f18, f1C; char p20[0x20]; int f40, f4
 typedef struct S8 { char p[0x18]; int f18; } S8;
 typedef struct B { char p0[0xEC]; int fEC; char pF0[8]; int fF8, fFC; char p100[0xC]; int f10C, f110; char p114[8]; int f11C; char p120[0x50]; char s170[0x48]; A *f1B8; } B;
 extern const char D_089BDBCC[1]; extern int D_08A27468;
-int func_0880B988(A *, int); void func_0880B9B4(A *, int); int func_08821E64(int); char *strstr(const char *, const char *); int func_0882171C(A *, int); int func_0880AB64(A *, int, int, int); void DungeonDamage_Show(void *, int, int, int, int); int func_0882AD94(A *); void func_088273F0(A *, float); void func_08826EBC(A *, float); int Chara_GetHp(A *); int Chara_GetMaxHp(A *); void FieldTrap_ShowBlast(A *); void Actor_SwapWithPartner(void *, void *, A *); void FieldTrap_ShowHit(A *); void func_08817E04(int, int, int); void func_0882DED4(int, float, int, int, float, float, float, float, float); A *Actor_FindByKind(int); int func_08829600(A *); void func_088178F0(A *, int, int); int func_08966F90(void); void FieldTrap_SpawnStan(A *); int func_08826B4C(A *); void func_08826D0C(A *, int);
+int func_0880B988(A *, int); void func_0880B9B4(A *, int); int func_08821E64(int); char *strstr(const char *, const char *); int func_0882171C(A *, int); int func_0880AB64(A *, int, int, int); void DungeonDamage_Show(void *, int, int, int, int); int func_0882AD94(A *); void func_088273F0(A *, float); void func_08826EBC(A *, float); int Chara_GetHp(A *); int Chara_GetMaxHp(A *); void FieldTrap_ShowBlast(A *); void Actor_SwapWithPartner(void *, void *, A *); void FieldTrap_ShowHit(A *); void func_08817E04(int, int, int); void func_0882DED4(int, float, int, int, float, float, float, float, float); A *Actor_FindByKind(int); int func_08829600(A *); void func_088178F0(A *, int, int); int FieldStatus_GetFlags(void); void FieldTrap_SpawnStan(A *); int func_08826B4C(A *); void func_08826D0C(A *, int);
 void func_088E0800(B *b, A *a);
 void func_088E0800(B *b, A *a)
 {
@@ -81,7 +81,7 @@ void func_088E0800(B *b, A *a)
                         func_088178F0(a, 0x11, 0);
                     }
                     goto end;
-                } else if (b->f1B8 && !b->f1B8->f18 && (func_08966F90() & 0x80)) {
+                } else if (b->f1B8 && !b->f1B8->f18 && (FieldStatus_GetFlags() & 0x80)) {
                     a->fE4 = 0xE1;
                     st |= 0x40;
                     FieldTrap_SpawnStan(a);

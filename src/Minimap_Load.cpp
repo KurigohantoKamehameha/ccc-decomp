@@ -6,10 +6,10 @@ struct Ent { int kind; int f4; char p[8]; float x, y; char q[8]; float f20; int 
 struct Map { int n; Ent *e; void *f8; };
 struct Tb { short a, b; char p[16]; };
 struct Pop { int x; };
-extern "C" { extern Lst *g_FieldObjLists[4]; extern Pop D_08B655D0; extern unsigned char D_08A29450; extern const char D_089BC328[]; Tb *func_08969E8C(void); int FieldObj_IsMinimapIcon(Obj *); int FieldObj_IsTrap(Obj *); int FieldObj_IsTreasure(Obj *); int FieldObj_IsRareTreasure(Obj *); int FieldObj_IsStairs(Obj *); int FieldObj_IsCheckpoint(Obj *); int FieldObj_IsDoor(Obj *); int FieldObj_IsRecovery(Obj *); int FieldObj_IsSwitch(Obj *); int FieldObj_IsEnemyFlagObj(Obj *); int FieldObj_IsEnemyFlag(Obj *); int FieldObj_IsWall(Obj *); void *func_08961778(void); Spawn *func_088F5BC0(void *, int); void *__vec_new(void *, int, int, void *); void *memset(void *, int, unsigned); int MinimapFlags_Get(Pop *, int, bool *); void MinimapFlags_Remove(Pop *, int); void *File_Load(const char *, int, int, int, int, int); }
+extern "C" { extern Lst *g_FieldObjLists[4]; extern Pop D_08B655D0; extern unsigned char D_08A29450; extern const char D_089BC328[]; Tb *Treasure_GetTable(void); int FieldObj_IsMinimapIcon(Obj *); int FieldObj_IsTrap(Obj *); int FieldObj_IsTreasure(Obj *); int FieldObj_IsRareTreasure(Obj *); int FieldObj_IsStairs(Obj *); int FieldObj_IsCheckpoint(Obj *); int FieldObj_IsDoor(Obj *); int FieldObj_IsRecovery(Obj *); int FieldObj_IsSwitch(Obj *); int FieldObj_IsEnemyFlagObj(Obj *); int FieldObj_IsEnemyFlag(Obj *); int FieldObj_IsWall(Obj *); void *BgField_GetDesign(void); Spawn *func_088F5BC0(void *, int); void *__vec_new(void *, int, int, void *); void *memset(void *, int, unsigned); int MinimapFlags_Get(Pop *, int, bool *); void MinimapFlags_Remove(Pop *, int); void *File_Load(const char *, int, int, int, int, int); }
 extern "C" int Minimap_Load(Map *m)
 {
-    Tb *tb = func_08969E8C();
+    Tb *tb = Treasure_GetTable();
     int n = 0;
     for (int i = 0; i < 4; i++) {
         for (Node *p = g_FieldObjLists[i]->head.Next(); p != &g_FieldObjLists[i]->head; p = p->next) {
@@ -30,7 +30,7 @@ extern "C" int Minimap_Load(Map *m)
                 ok = 1;
             } else if (FieldObj_IsTreasure(o)) {
                 if (tb) {
-                    Spawn *s = func_088F5BC0(func_08961778(), o->fF4);
+                    Spawn *s = func_088F5BC0(BgField_GetDesign(), o->fF4);
                     if (!s) continue;
                     int id = s->f28 >> 16;
                     m->e[k].kind = 0;
@@ -39,7 +39,7 @@ extern "C" int Minimap_Load(Map *m)
                 }
             } else if (FieldObj_IsRareTreasure(o)) {
                 if (tb) {
-                    Spawn *s = func_088F5BC0(func_08961778(), o->fF4);
+                    Spawn *s = func_088F5BC0(BgField_GetDesign(), o->fF4);
                     if (!s) continue;
                     int id = s->f28 >> 16;
                     m->e[k].kind = 1;

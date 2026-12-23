@@ -6,10 +6,10 @@ struct Fld { char p0[0x74]; int f74; };
 extern "C" {
 extern Save g_Save; extern State g_GameState; extern const char D_089AF430[1], D_089AF438[1];
 float func_08826FE4(Actor *); float func_0882757C(Actor *); Actor *func_08808DFC(Actor *); int func_08821684(void); int FieldObj_CountByFlags(int, int);
-int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *func_089617B4(void); int func_08918F5C(void *, const Vec3WA *, const Vec3WA *);
+int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *BgField_GetNavigation(void); int func_08918F5C(void *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *func_08829A90(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
-int func_0882171C(Actor *, int); int func_08805944(void); int DungeonHud_IsTalking(void); int func_0896AF14(int); int func_089682E8(void); int func_0881B9B0(Actor *); int Var_Get(int);
-int func_0896B6E4(void); int func_0896B8A0(void); Fld *Field_Get(void); void func_089682AC(int);
+int func_0882171C(Actor *, int); int func_08805944(void); int DungeonHud_IsTalking(void); int Area_GetFloor(int); int Field_GetFlags(void); int func_0881B9B0(Actor *); int Var_Get(int);
+int func_0896B6E4(void); int func_0896B8A0(void); Fld *Field_Get(void); void Field_SetFlag(int);
 }
 inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec4A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -65,7 +65,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     case 0x2E: if (!Flag_Get(v)) return 1; break;
     case 0x2F: { Actor *t = Foe(s);
         if (!t) break;
-        int c = func_08918F5C(func_089617B4(), &t->position, &s->position);
+        int c = func_08918F5C(BgField_GetNavigation(), &t->position, &s->position);
         if (c == -1 || c < 4) {
             Vec3WA d; Vec3WA u;
             Sub(u, t->position, s->position);
@@ -76,7 +76,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     }
     case 0x30: { Actor *t = Foe(s);
         if (!t) break;
-        int c = func_08918F5C(func_089617B4(), &t->position, &s->position);
+        int c = func_08918F5C(BgField_GetNavigation(), &t->position, &s->position);
         if (c == -1 || c < 4) {
             Vec3WA d; Vec3WA u;
             Sub(u, t->position, s->position);
@@ -148,9 +148,9 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     }
     case 0x5F: break;
     case 0x60: if (g_GameState.f1C != v) return 1; break;
-    case 0x61: if (func_0896AF14(g_GameState.f1C) == func_0896AF14(v)) return 1; break;
-    case 0x62: if (func_089682E8() & v) return 1; break;
-    case 0x63: if (!(func_089682E8() & v)) return 1; break;
+    case 0x61: if (Area_GetFloor(g_GameState.f1C) == Area_GetFloor(v)) return 1; break;
+    case 0x62: if (Field_GetFlags() & v) return 1; break;
+    case 0x63: if (!(Field_GetFlags() & v)) return 1; break;
     case 0x64: { Actor *t = Foe(s); if (!t) break; if (t->f4C & v) return 1; break; }
     case 0x65: if (!func_0881B9B0(s)) { s->f340 = 2; break; } return 1;
     case 0x66: if (Var_Get(0) != v) { s->f340 = 2; break; } return 1;
@@ -162,7 +162,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     case 0x6C: if (Var_Get(0) <= v) return 1; break;
     case 0x6D: { Actor *t = Actor_FindByName(D_089AF438);
         if (!t) break; if ((t->stateFlags & 0x4000) || (t->flags & 0x20)) break;
-        int c = func_08918F5C(func_089617B4(), &t->position, &s->position);
+        int c = func_08918F5C(BgField_GetNavigation(), &t->position, &s->position);
         if (c == -1 || c < 4) {
             Vec3WA d; Vec3WA u;
             Sub(u, t->position, s->position);
@@ -175,7 +175,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     case 0x6F: if (((int *)s->model) && s->action == v && !(*((int *)s->model) & 2)) return 1; break;
     case 0x70: if (Var_Get(0x64) == v) return 1; break;
     case 0x71: if (g_GameState.f1C == v) return 1; break;
-    case 0x72: if (!Flag_Get(0x11DA)) break; Flag_Set(0x11DA, 0); func_089682AC(0x1000000); return 1;
+    case 0x72: if (!Flag_Get(0x11DA)) break; Flag_Set(0x11DA, 0); Field_SetFlag(0x1000000); return 1;
     }
     return 0;
 }

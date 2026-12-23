@@ -75,18 +75,18 @@ extern void *__vec_new(void *, int, int, void *);
 extern void *Mem_NewArray(int);
 extern void *memset(void *, int, unsigned int);
 extern void RenderTask_Clear(RenderTask *);
-extern void func_08961414(int);
+extern void BgField_Open(int);
 extern void Field_LoadMapTextures(int);
-extern int func_0896AEDC(int);
+extern int Area_GetStartFloor(int);
 extern void func_08806A20(void);
-extern void func_08966C7C(void);
+extern void FieldStatus_Init(void);
 extern void Hunting_LoadAssets(void);
 extern void DungeonMenu_Open(void);
 extern void DungeonDamage_Open(void);
 extern void TexBank_Load(const char *, int, int);
-extern void func_0895BA58(void);
-extern void func_0895C1AC(int);
-extern int func_0896A8E8(int);
+extern void FieldTrigger_Init(void);
+extern void ScreenFx_SaveOrRestore(int);
+extern int Area_GetBattleArea(int);
 void FieldScene_Load(Scene *s, int id) {
     char buf0[0x100];
     char buf1[0x100];
@@ -131,15 +131,15 @@ void FieldScene_Load(Scene *s, int id) {
     for (int i = 0; i < s->f104; i++) {
         RenderTask_Clear(&s->f108[i]);
     }
-    func_08961414(id);
+    BgField_Open(id);
     s->f88 = (int)Script_RunAt((Script *)&s->f80, (int *)s->f88);
     Field_LoadMapTextures(id);
     if (g_GameState.f04 & 0x40) {
-        if (!func_0896AEDC(g_GameState.f1C)) {
+        if (!Area_GetStartFloor(g_GameState.f1C)) {
             s->f48 |= 0x100;
         }
         func_08806A20();
-        func_08966C7C();
+        FieldStatus_Init();
     }
     if (g_GameState.f04 & 0x40) {
         Hunting_LoadAssets();
@@ -147,9 +147,9 @@ void FieldScene_Load(Scene *s, int id) {
         DungeonDamage_Open();
         TexBank_Load(D_08A203A0, 0x109, 0);
     }
-    func_0895BA58();
-    func_0895C1AC(0);
-    s->f1C8 = func_0896A8E8(g_GameState.f1C);
+    FieldTrigger_Init();
+    ScreenFx_SaveOrRestore(0);
+    s->f1C8 = Area_GetBattleArea(g_GameState.f1C);
 }
 
 }

@@ -1,5 +1,5 @@
 struct Save { int f0; char *f4, *f8, *fC, *f10, *f14, *f18; };
-extern "C" { extern Save D_08B5D290; void *func_08968280(void); void *func_08961CD4(void); void *func_0895C1E4(void); void *func_0895C200(void); void *func_0895C21C(void); }
+extern "C" { extern Save D_08B5D290; void *Field_GetInfo(void); void *func_08961CD4(void); void *func_0895C1E4(void); void *func_0895C200(void); void *func_0895C21C(void); }
 extern "C" void *func_08807D94(void *self, int type, int index)
 {
     char *p;
@@ -79,7 +79,7 @@ extern "C" void *func_08807D94(void *self, int type, int index)
         return 0;
     case 10:
         switch (index) {
-        case 0: return func_08968280();
+        case 0: return Field_GetInfo();
         case 1: return 0;
         case 2: return 0;
         case 3: return 0;

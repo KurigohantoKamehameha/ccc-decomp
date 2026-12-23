@@ -6,8 +6,8 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int D_08A2D238;
 extern int D_08A2D4E0;
-int func_0896BCBC();
-int func_0896BD3C();
+int LoadWait_Destroy();
+int LoadWait_Close();
 
 void func_0895737C(undefined4 *param_1,uint param_2)
 
@@ -16,8 +16,8 @@ void func_0895737C(undefined4 *param_1,uint param_2)
 
   if (param_1 != (undefined4 *)0x0) {
     *param_1 = &D_08A2D238;
-    func_0896BD3C();
-    func_0896BCBC();
+    LoadWait_Close();
+    LoadWait_Destroy();
     *param_1 = &D_08A2D4E0;
     if ((param_2 & 1) != 0) {
       uVar1 = Heap_Get(3);

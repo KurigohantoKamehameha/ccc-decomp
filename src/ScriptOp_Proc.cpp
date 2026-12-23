@@ -117,7 +117,7 @@ extern "C" float func_0882129C(Pl *p, int a, float f);
 extern "C" void Actor_ShowWeapon(Pl *p, int a, int b);
 extern "C" short SkillData_Get18(int a);
 extern "C" void func_08817E04(Pl *p, int a, int b);
-extern "C" void *func_0896173C(float f);
+extern "C" void *BgField_GetCollisionList(float f);
 extern "C" int func_088F60A0(void *a, Vec3WA *b, Vec3WA *c, int d, Vec3WA *e, Vec3WA *f, int g);
 extern "C" int func_08829CB8(Pl *p);
 extern "C" Hit *FieldObj_FindNearest(Vec3WA *p, int a, int b, int c);
@@ -127,7 +127,7 @@ extern "C" void func_0881BA5C(Pl *p);
 extern "C" void DungeonDamage_Show(Vec3WA *p, int a, int b, int c, int d);
 extern "C" int func_08822230(Pl *p, Pl *q);
 extern "C" int func_08821F2C(int a);
-extern "C" int func_0895B194(Pl *p, int a, int b, int c, float f);
+extern "C" int FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
 extern "C" void func_08816DDC(unsigned char a);
 #define PL (D_08B5D290.player)
 inline int PickId(int k) { int id = 0x11F4004; if (k == 0x61 || k == 0x70) id = 0x11F4005; return id; }
@@ -586,7 +586,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
                   GetNodeR(PL->f934, 3, pb, Arg(s, 1), 0.0f, 0.0f);
                 pa.y += 0.5f;
                 pb.y += 0.5f;
-                r = func_088F60A0(func_0896173C(pa.y), &pa, &pb, 2, &pe, &pf, 0);
+                r = func_088F60A0(BgField_GetCollisionList(pa.y), &pa, &pb, 2, &pe, &pf, 0);
                 s->res = r;
                 s->res2 = r;
             } else {
@@ -668,7 +668,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         s->pc += 2;
         break;
     case 106:
-        if (PL) { Pl *p = PL; if (p->f1BC0 == 0) { int id = -1; id = PickId(func_08821F2C(p->kind)); if (id != -1) p->f1BC0 = func_0895B194(p, id, 0x385, 3, -1.0f); } }
+        if (PL) { Pl *p = PL; if (p->f1BC0 == 0) { int id = -1; id = PickId(func_08821F2C(p->kind)); if (id != -1) p->f1BC0 = FieldEffect_Attach(p, id, 0x385, 3, -1.0f); } }
         s->pc += 1;
         break;
     case 107:

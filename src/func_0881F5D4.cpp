@@ -14,16 +14,16 @@ struct Packet {
     }
 };
 extern "C" void *Actor_FindByKind(int);
-extern "C" int func_08966F44(int);
-extern "C" void func_08966CB4(int,int,int,int),func_0881F4C4(Packet *);
+extern "C" int FieldStatus_IsKnownType(int);
+extern "C" void FieldStatus_Add(int,int,int,int),func_0881F4C4(Packet *);
 extern "C" int func_0881F5D4(int category,int index)
 {
     Item *item= (Item *)(Item_Find(category,index));
     if(item) {
         Actor_FindByKind(0);
         Packet p;
-        if(func_08966F44(item->skill))
-            func_08966CB4(-1,item->skill,0,0);
+        if(FieldStatus_IsKnownType(item->skill))
+            FieldStatus_Add(-1,item->skill,0,0);
         p.b=0; p.c=category; p.d=index;
         func_0881F4C4(&p);
         return 1;

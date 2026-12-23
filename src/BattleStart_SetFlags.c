@@ -1,9 +1,9 @@
 struct T { int w0; unsigned int flags; int w[25]; int f6C; int x[7]; };
-void func_0896879C(struct T *); void func_089688B0(struct T *);
+void Field_GetBattleParam(struct T *); void Field_SetBattleParam(struct T *);
 void BattleStart_SetFlags(int a)
 {
     struct T t, u;
-    func_0896879C(&u);
+    Field_GetBattleParam(&u);
     t = u;
     switch (a) {
     case 1:
@@ -16,5 +16,5 @@ void BattleStart_SetFlags(int a)
         t.flags |= 0x48;
         break;
     }
-    func_089688B0(&t);
+    Field_SetBattleParam(&t);
 }

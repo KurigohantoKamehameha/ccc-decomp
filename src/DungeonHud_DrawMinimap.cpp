@@ -37,13 +37,13 @@ struct Hud {
 };
 extern struct GameState g_GameState;
 extern struct Hud *g_DungeonHud;
-void *func_0896182C(void);
+void *BgField_GetMap(void);
 void *Actor_FindByKind(int);
 void Actor_GetPos(void *, struct Vec3A *);
 void func_088E7A68(float x, float y, struct Rect *r, int a, int b);
 void Minimap_Draw(void *map, void *marks, float x, float y, struct Vec3A *c, int field, float scale, int radius, int alpha, int pri, int mode);
 void DungeonHud_DrawMinimap(struct Obj *o) {
-    if (func_0896182C()) {
+    if (BgField_GetMap()) {
         void *actor = Actor_FindByKind(0);
         struct Sub14A0 *sub = &o->f48->f4->f88->f14A0;
         struct Vec3A pos;
@@ -59,7 +59,7 @@ void DungeonHud_DrawMinimap(struct Obj *o) {
         r.x1 = (int)(sub->f1D0 + 65.0f);
         r.y1 = (int)(sub->f1D4 + 65.0f);
         func_088E7A68(0.0f, 0.0f, &r, 0, 6);
-        Minimap_Draw(func_0896182C(), g_DungeonHud->f150, sub->f1D0 + 35.0f, sub->f1D4 + 35.0f, &pos, g_GameState.f1C, 4.0f, 5, alpha, 6, 0);
+        Minimap_Draw(BgField_GetMap(), g_DungeonHud->f150, sub->f1D0 + 35.0f, sub->f1D4 + 35.0f, &pos, g_GameState.f1C, 4.0f, 5, alpha, 6, 0);
         r.x0 = 0;
         r.y0 = 0;
         r.x1 = 480;

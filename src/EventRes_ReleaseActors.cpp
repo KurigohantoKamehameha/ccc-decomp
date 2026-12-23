@@ -10,7 +10,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 s32 Actor_FindById(s32);
-M2C_UNK func_0895B258(s32);
+M2C_UNK FieldEffect_DeleteByKey(s32);
 
 void EventRes_ReleaseActors(void *arg0) {
     s32 temp_a0;
@@ -22,7 +22,7 @@ void EventRes_ReleaseActors(void *arg0) {
     do {
         temp_a0 = M2C_FIELD(var_s0, s32 *, 0x2B90);
         if (temp_a0 >= 0) {
-            func_0895B258(Actor_FindById(temp_a0));
+            FieldEffect_DeleteByKey(Actor_FindById(temp_a0));
         }
         var_s1 += 1;
         var_s0 += 8;

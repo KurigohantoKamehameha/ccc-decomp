@@ -1,3 +1,3 @@
 struct T { int w[27]; int f6C; int x[7]; };
-void func_0896879C(struct T *); void func_089688B0(struct T *);
-void BattleStart_SetParam(int a){ struct T t, u; func_0896879C(&u); t = u; t.f6C = a; func_089688B0(&t); }
+void Field_GetBattleParam(struct T *); void Field_SetBattleParam(struct T *);
+void BattleStart_SetParam(int a){ struct T t, u; Field_GetBattleParam(&u); t = u; t.f6C = a; Field_SetBattleParam(&t); }

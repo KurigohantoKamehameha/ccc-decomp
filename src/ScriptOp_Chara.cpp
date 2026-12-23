@@ -18,7 +18,7 @@ int CharaId_IsServant(int);
 int func_08823EF8(int);
 int func_08821DD8(int);
 Actor *Chara_LoadModel(int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int);
-void *func_08961778(void);
+void *BgField_GetDesign(void);
 void func_0880A128(Actor *, V3 *, float);
 Actor *func_0880A468(Actor *, float, float);
 void func_0882AE64(Actor *);
@@ -26,7 +26,7 @@ void ScriptOp_PlayMotionOf(Script *, int, int, int);
 Spawn *func_088F5B60(void *, int);
 void Actor_SetRotY(Actor *, float);
 void Vec3_Set(V3 *, float, float, float);
-void func_08961920(V3 *);
+void BgField_UpdateCurrentVisibility(V3 *);
 float Actor_GetYaw(Actor *);
 float func_08988F74(float);
 float func_08988E4C(float);
@@ -36,7 +36,7 @@ void func_088217C8(const void *, int);
 void func_088178F0(Actor *, int, int);
 void Actor_SetHands(Actor *, int, int, int);
 void func_0880A838(Actor *, int, int, int);
-int func_089617B4(void);
+int BgField_GetNavigation(void);
 struct Ent { int f0; int f4; };
 Ent *AreaShape_FindByGroup(int);
 int func_08918F5C(int, V3 *, int);
@@ -69,7 +69,7 @@ void func_08817E04(Actor *, int, int);
 void func_088213E0(int, int, int);
 void func_088214DC(int, int, int);
 void func_08807764(Actor *);
-void *func_0895BB08(void);
+void *FieldTrigger_GetCurrentId(void);
 struct Pt { int f0; V3 *pos; };
 Pt *AreaShape_FindById(void *);
 void func_088269D0(Actor *, int);
@@ -120,8 +120,8 @@ void *func_0881E8A8(int, int, int);
 void func_08814BEC(int);
 int func_08829600(Actor *);
 void *memset(void *, int, unsigned int);
-int func_0895B2AC(int *);
-void *func_0895B2E4(int *, int);
+int FieldEffect_CountByActor(int *);
+void *FieldEffect_GetByActor(int *, int);
 unsigned char func_088150AC(int);
 void Var_Set(int, int);
 void *Event_Get(void);
@@ -144,7 +144,7 @@ void *MyRoom_Get(void);
 void MyRoom_FreeTexBank(void *);
 void Field_ReleaseMapResources(void);
 void Field_ReleaseSubMapPak(void);
-void *func_08961608(void);
+void *BgField_GetId(void);
 void Field_RequestSubMapPak(void *, int, int);
 void Event_RefreshCurrentPaks(int);
 int Field_IsSubMapPakReady(void);
@@ -398,7 +398,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             cur = Chara_LoadModel(ol27816, ol18552 * 2, id1, -1, k1, 1, p1, 1, 1, m1, 1, 0, 0, 0, 0);
             if (cur != 0) {
                 int ast = g_GameState.f10;
-                void *spawn = func_08961778();
+                void *spawn = BgField_GetDesign();
                 cur->flags |= 0x5000;
                 if (*a == 1) cur->flags |= 0x800000;
                 if (0 == *a && (0x800 & g_GameState.flags)) {
@@ -433,7 +433,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                     V3 pos;
                     V3 *pk_pos = &pos;
                     Actor_GetPos(cur, &pos);
-                    func_08961920(&pos);
+                    BgField_UpdateCurrentVisibility(&pos);
                 }
             }
         }
@@ -497,7 +497,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
         if (!act) break;
-        void *spawn = func_08961778();
+        void *spawn = BgField_GetDesign();
         if (!spawn) break;
         Spawn *sp = func_088F5B60(spawn, *a);
         if (sp == 0) break;
@@ -518,7 +518,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             break;
         }
         void *spawn;
-        spawn = func_08961778();
+        spawn = BgField_GetDesign();
         if (!spawn) {
             break;
         }
@@ -552,7 +552,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (!act) break;
-        void *spawn = func_08961778();
+        void *spawn = BgField_GetDesign();
         if (spawn == 0) break;
         Spawn *sp = func_088F5B60(spawn, *a);
         if (!sp) break;
@@ -643,13 +643,13 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 32: {
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         Actor *act = Actor_FindByName((const char *)s->pc);
-        if (func_089617B4() && act) {
+        if (BgField_GetNavigation() && act) {
             Ent *e = AreaShape_FindByGroup(*a);
             if (e) {
                 V3 pos;
                 V3 *pk_pos = &pos;
                 Actor_GetPos(act, &pos);
-                int d = func_08918F5C(func_089617B4(), &pos, e->f4) - *b;
+                int d = func_08918F5C(BgField_GetNavigation(), &pos, e->f4) - *b;
                 s->res = d;
                 s->res2 = d;
             } else {
@@ -747,7 +747,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             break;
         }
         void *spawn;
-        spawn = func_08961778();
+        spawn = BgField_GetDesign();
         if (spawn == 0) {
             break;
         }
@@ -793,7 +793,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             break;
         }
         void *p;
-        p = func_088F5CA0(func_08961778(), *a);
+        p = func_088F5CA0(BgField_GetDesign(), *a);
         if (p == 0) {
             break;
         }
@@ -1119,7 +1119,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOpOperand(s, pc, (int **)&t);
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        Pt *m = AreaShape_FindById(func_0895BB08());
+        Pt *m = AreaShape_FindById(FieldTrigger_GetCurrentId());
         s->res = 0;
         s->res2 = 0;
         if (!m || !act) {
@@ -1291,7 +1291,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
         void *spawn;
-        spawn = func_08961778();
+        spawn = BgField_GetDesign();
         s->res = 0;
         s->res2 = 0;
         if (!spawn || !act) {
@@ -1732,7 +1732,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = pc + 3;
         Actor *act = Actor_FindByName((const char *)s->pc);
         if (act) {
-            void *spawn = func_08961778();
+            void *spawn = BgField_GetDesign();
             if (spawn != 0) {
                 Spawn *sp = func_088F5B60(spawn, k);
                 if (sp) {
@@ -1873,8 +1873,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
             pp = 0;
             cnt = 0;
             memset(ents, 0, sizeof(ents));
-            for (i = 0; i < func_0895B2AC(zname); i++) {
-                ents[cnt] = (Attach *)func_0895B2E4(zname, i);
+            for (i = 0; i < FieldEffect_CountByActor(zname); i++) {
+                ents[cnt] = (Attach *)FieldEffect_GetByActor(zname, i);
                 cnt++;
             }
             e = func_088150AC(aid);
@@ -2007,7 +2007,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         }
         Field_ReleaseMapResources();
         Field_ReleaseSubMapPak();
-        Field_RequestSubMapPak(func_08961608(), -1, zzzfld);
+        Field_RequestSubMapPak(BgField_GetId(), -1, zzzfld);
         Event_RefreshCurrentPaks(zzzfld);
         break;
     }
@@ -2019,7 +2019,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 139: {
         int id;
         id = 0;
-        Field_LoadMapTextures(func_08961608());
+        Field_LoadMapTextures(BgField_GetId());
         id = g_Save.charaId;
         int zk;
         int slot;

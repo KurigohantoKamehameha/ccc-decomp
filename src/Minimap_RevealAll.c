@@ -4,7 +4,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
-int func_0896ACBC();
+int Area_GetSaveIndex();
 
 void Minimap_RevealAll(int param_1,undefined4 param_2)
 
@@ -15,7 +15,7 @@ void Minimap_RevealAll(int param_1,undefined4 param_2)
   int p2;
   int p1;
 
-  p0 = func_0896ACBC(param_2);
+  p0 = Area_GetSaveIndex(param_2);
   if ((p0 != -1) && (param_1 != 0)) {
     p1 = 0;
     iVar2 = (int)*(short *)(*(int *)(param_1 + 4) + 0x24);

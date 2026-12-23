@@ -15,7 +15,7 @@ Mat4A *Camera_GetView(void *);
 void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 void sceGuSetMatrix(int, Mat4A *);
 void func_0899728C(int, int, int, int, void *);
-Sys *func_08961B3C(void);
+Sys *BgField_GetLight(void);
 void func_088F8F34(Vec3WA *, int, unsigned int);
 }
 extern "C"
@@ -80,7 +80,7 @@ void func_088FA5F8(Map *o, Grid *g, int *seen, int unused, Act *a, float alpha)
                         v[0].y += 0.01f;
                         v[1].y += 0.01f;
                         v[2].y += 0.01f;
-                        col = func_08961B3C()->color;
+                        col = BgField_GetLight()->color;
                         func_088F8F34(v, -1, ((int)(alpha * 255.0f) & 0xFF) << 24 | (col >> 16 & 0xFF) << 16 | (col >> 8 & 0xFF) << 8 | (col & 0xFF));
                     }
                 }

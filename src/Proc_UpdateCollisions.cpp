@@ -11,8 +11,8 @@ bool CharaRes_AllReady(void); void FieldObj_UpdateAll(void); void func_0881644C(
 void func_0882AE64(Actor *); void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void); void func_08817134(void);
 Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void func_088F9B14(void); void func_088F9B9C(void); void func_0880AA50(Actor *);
 int Event_Get(void); float func_0880A86C(Actor *); void func_088F8880(void *, int); void func_0880970C(Actor *); void func_0881FE50(Actor *, int);
-int Field_HasFlag(int); void func_0880C6C8(Actor *, int); void func_0880B108(Actor *); void func_088E3C8C(ActorSlot *); int func_089616C4(void);
-void func_088F9F74(Eff *, Vec3WA *, unsigned int); void func_0882C4F0(Cam *, int); void func_0882B3FC(Actor *, int); int func_0896182C(void); void Minimap_RevealAround(int, Vec3WA *, int);
+int Field_HasFlag(int); void func_0880C6C8(Actor *, int); void func_0880B108(Actor *); void func_088E3C8C(ActorSlot *); int BgField_GetShadowCollision(void);
+void func_088F9F74(Eff *, Vec3WA *, unsigned int); void func_0882C4F0(Cam *, int); void func_0882B3FC(Actor *, int); int BgField_GetMap(void); void Minimap_RevealAround(int, Vec3WA *, int);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
 }
 inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -96,7 +96,7 @@ extern "C" void Proc_UpdateCollisions(void)
             if ((g_GameState.f4 & 0x40) && !(g_GameState.f4 & 0x80)) continue;
             if (a->flags & 0x8000) continue;
             if (a->f70 == 5) continue;
-            if (!func_089616C4()) continue;
+            if (!BgField_GetShadowCollision()) continue;
             if (!((Eff *)a->effect)) continue;
             bool draw = false;
             if (a->kind == 0) draw = true;
@@ -124,6 +124,6 @@ extern "C" void Proc_UpdateCollisions(void)
     }
     if (g_GameState.f4 & 0x40) {
         Actor *q = Actor_FindByKind(0);
-        if (q) Minimap_RevealAround(func_0896182C(), &q->position, g_GameState.f1C);
+        if (q) Minimap_RevealAround(BgField_GetMap(), &q->position, g_GameState.f1C);
     }
 }

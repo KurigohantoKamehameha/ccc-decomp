@@ -17,8 +17,8 @@ struct Packet {
     }
 };
 extern "C" void *Actor_FindByKind(int);
-extern "C" int func_08966F44(int);
-extern "C" void func_08966CB4(void *, int, int, int);
+extern "C" int FieldStatus_IsKnownType(int);
+extern "C" void FieldStatus_Add(void *, int, int, int);
 extern "C" void func_0881F4C4(Packet *);
 extern "C" int func_0881F6C4(void *skill, int arg)
 {
@@ -27,8 +27,8 @@ extern "C" int func_0881F6C4(void *skill, int arg)
     int one = 1;
     p.b = one;
     p.skill = skill;
-    if (func_08966F44(SkillData_Get12((int)(skill))))
-        func_08966CB4(skill, SkillData_Get12((int)(skill)), arg, 1);
+    if (FieldStatus_IsKnownType(SkillData_Get12((int)(skill))))
+        FieldStatus_Add(skill, SkillData_Get12((int)(skill)), arg, 1);
     func_0881F4C4(&p);
     return one;
 }

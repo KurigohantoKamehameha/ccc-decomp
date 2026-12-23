@@ -6,20 +6,20 @@ struct Area { int type, color; char p8[8]; Vec3A lo, hi, pos; float rot; };
 struct Areas { int n; char p4[0xC]; Area l[1]; };
 struct Obj { char p0[0xEC]; int fEC; };
 
-extern "C" { int func_089681BC(void); Areas *func_08961BA8(void); void Actor_GetPos(Actor *, Vec3A *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec3A *); int func_088F3CD8(Vec3A *, Vec3A *, Vec3A *, Mat *); int func_08805724(void); Obj *FieldObj_FindNearest(Vec3A *, int, int, float *); int func_08961C98(void); }
+extern "C" { int Field_IsActive(void); Areas *BgField_GetLightBox(void); void Actor_GetPos(Actor *, Vec3A *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec3A *); int func_088F3CD8(Vec3A *, Vec3A *, Vec3A *, Mat *); int func_08805724(void); Obj *FieldObj_FindNearest(Vec3A *, int, int, float *); int func_08961C98(void); }
 inline void SetColor(Actor *a, int color) { a->resource.flags |= 0x80; a->resource.color = color; }
 extern "C" void func_0882282C(Actor *a)
 {
     bool hit = false;
     float k;
     int to;
-    if (!func_089681BC()) return;
+    if (!Field_IsActive()) return;
     if (a->tintMode) return;
     Vec3A pos;
     float dist;
     int cur = a->resource.color, aw = cur;
-    if (func_08961BA8()) {
-        Areas *g = func_08961BA8();
+    if (BgField_GetLightBox()) {
+        Areas *g = BgField_GetLightBox();
         int n = g->n;
         if (n > 0) {
             Actor_GetPos(a, &pos);

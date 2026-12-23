@@ -43,7 +43,7 @@ extern const char D_089AF2E8[1];
 extern const char D_089AF2FC[1];
 Data *Chara_LoadData(int, int, int, int, int); void *func_088E1A24(int, int); void Actor_Ctor(Actor *); void *Mem_New(int); void DList_InsertAfter(Node *, Node *);
 void func_0880BBC0(Actor *, float); void *memset(void *, int, unsigned); void *memcpy(void *, const void *, unsigned); int sprintf(char *, const char *, ...); void func_0881E900(Data *, void *, char *);
-int func_088E1AAC(char *, int); Script *func_0898854C(void *, int, int, Script *(*)(Script *), int); Script *__vec_new(void *, int, int, Script *(*)(Script *)); int func_0896AF14(int);
+int func_088E1AAC(char *, int); Script *func_0898854C(void *, int, int, Script *(*)(Script *), int); Script *__vec_new(void *, int, int, Script *(*)(Script *)); int Area_GetFloor(int);
 void func_0881B88C(Actor *, int); void func_08829348(Actor *, int, int, int); void func_0881788C(Actor *); int func_08817568(ActorSettings *, int); void Chara_LoadModelFiles(Data *, int, int, int, unsigned char);
 void func_0881E978(Data *, ActorModel *, char *, int); void func_088FCFEC(ActorModel *, float); void func_08809A18(Actor *, float); void func_088FDA80(ActorModel *, int); Shp *func_088F8278(ActorModel *, int, int);
 void func_0881E9E8(Data *, int, int *, char *, int, int); void func_088F8384(Shp *, int, int); int func_08804000(int); int func_0896B21C(void); void FieldObj_LoadScript(char *, int); void func_0881EA74(Data *, int *, char *, int);
@@ -125,7 +125,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     tab[1] = (Eq *)((int)a->script.base + ((int *)a->script.base)[7]);
     tab[2] = (Eq *)((int)a->script.base + ((int *)a->script.base)[8]);
     tab[3] = (Eq *)((int)a->script.base + ((int *)a->script.base)[9]);
-    int st = func_0896AF14(g_GameState.f1C);
+    int st = Area_GetFloor(g_GameState.f1C);
     { int *h = (int *)a->script.base;
     if (!st) { a->f950 = (int)h + h[11]; h = (int *)a->script.base; } else { a->f950 = (int)h + h[12]; h = (int *)a->script.base; }
     int p = h[13]; a->f954 = (int)h + p; }

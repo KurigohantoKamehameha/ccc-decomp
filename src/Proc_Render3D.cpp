@@ -11,12 +11,12 @@ extern "C" {
 extern GS g_GameState;
 extern Group g_ActorMgr[4];
 extern Ge *D_08B64DE0;
-int CharaRes_AllReady(void); int func_089616C4(void); void func_088E3674(int);
+int CharaRes_AllReady(void); int BgField_GetShadowCollision(void); void func_088E3674(int);
 void func_08817208(void *); void func_08817240(void *); void func_08817224(void *);
-int func_08966F90(void); int func_08805724(void); void func_0880E1F0(Actor *); void func_0882282C(Actor *); void func_0880BB30(Actor *);
+int FieldStatus_GetFlags(void); int func_08805724(void); void func_0880E1F0(Actor *); void func_0882282C(Actor *); void func_0880BB30(Actor *);
 int func_08826B4C(Actor *); int Chara_GetMaxHp(Actor *); int func_088270A0(Actor *); int Chara_GetHp(Actor *); int func_08829600(Actor *);
 void DungeonHud_DrawNumberAt(Vec4 *, float, int, int, int, int, int, int);
-void func_08961AC0(void); void FieldObj_DrawFirst(void); void FieldObj_DrawNormal(void); void func_08961A90(void); void FieldObj_DrawLast(void); void func_08961A60(void);
+void BgField_RunAnimatedPass(void); void FieldObj_DrawFirst(void); void FieldObj_DrawNormal(void); void BgField_RunOpaquePass(void); void FieldObj_DrawLast(void); void BgField_RunFadedPass(void);
 }
 inline void Callback(void (*fn)(void *), void *arg) { func_088E3674(1); Cmd *c = D_08B64DE0->cur; c->op = 0x1B; c->fn = (void *)fn; c->arg = arg; D_08B64DE0->cur++; D_08B64DE0->cur->op = 0; }
 extern "C" void Proc_Render3D(void)
@@ -25,7 +25,7 @@ extern "C" void Proc_Render3D(void)
     Node *n;
     if (!CharaRes_AllReady())
         return;
-    if ((!(g_GameState.flags & 0x40) || (g_GameState.flags & 0x80)) && func_089616C4()) {
+    if ((!(g_GameState.flags & 0x40) || (g_GameState.flags & 0x80)) && BgField_GetShadowCollision()) {
         Callback(func_08817208, 0);
         for (i = 0; i < 4; i++) {
             Node *head = &g_ActorMgr[i].head;
@@ -46,7 +46,7 @@ extern "C" void Proc_Render3D(void)
         }
         Callback(func_08817224, 0);
     }
-    int m8 = func_08966F90();
+    int m8 = FieldStatus_GetFlags();
     i = 0;
     for (; i < 4; i++) {
         Node *head = &g_ActorMgr[i].head;
@@ -79,10 +79,10 @@ extern "C" void Proc_Render3D(void)
             DungeonHud_DrawNumberAt(((Vec4 *)&a->position), a->settings->radius, func_08826B4C(a), Chara_GetMaxHp(a), func_088270A0(a), Chara_GetHp(a), func_08829600(a), (int)(255.0f - a->f70 / 5.0f * 255.0f));
         }
     }
-    func_08961AC0();
+    BgField_RunAnimatedPass();
     FieldObj_DrawFirst();
     FieldObj_DrawNormal();
-    func_08961A90();
+    BgField_RunOpaquePass();
     FieldObj_DrawLast();
-    func_08961A60();
+    BgField_RunFadedPass();
 }

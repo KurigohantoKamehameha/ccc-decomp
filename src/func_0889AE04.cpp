@@ -38,7 +38,7 @@ void func_08874024(void *, int);
 void func_0887402C(void *, int);
 void func_088740C8(void *, int);
 void SaveMenu_SetState(void *, void *, int);
-void func_089686DC(int);
+void Field_RunScript(int);
 void GameState_Set(int);
 int func_0889B788(Screen *);
 void func_088B9834(void *);
@@ -74,7 +74,7 @@ Screen *func_0889AE04(Screen *screen, int kind, int first, int second)
         SaveMenu_SetState(screen->sequence, D_089B8EB8, 0);
     }
     if (screen->kind == 4) {
-        func_089686DC(2);
+        Field_RunScript(2);
         GameState_Set(1);
     }
     if (func_0889B788(screen)) screen->state = 0;

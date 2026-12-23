@@ -13,8 +13,8 @@ M2C_UNK Dialog_Unload();
 M2C_UNK MainMenu_Unload();
 M2C_UNK func_088942AC();
 M2C_UNK func_088E1624();
-M2C_UNK func_0895CBDC();
-M2C_UNK func_08966060();
+M2C_UNK Field_ReleaseLists();
+M2C_UNK Field_ReleaseParamList();
 extern s32 D_08B64370;
 
 void Game_ReleaseAll(void) {
@@ -25,8 +25,8 @@ void Game_ReleaseAll(void) {
     File_Free(D_08B64370);
     ParamTables_Free();
     func_08833198();
-    func_08966060();
-    func_0895CBDC();
+    Field_ReleaseParamList();
+    Field_ReleaseLists();
 }
 
 #ifdef __cplusplus

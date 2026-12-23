@@ -66,15 +66,15 @@ extern "C" float func_088F2E00(void *);
 extern "C" void Vfpu_Mat4Identity(Mat4A *);
 extern "C" void sceVfpuMatrix4RotY(Mat4A *, float, Mat4A *);
 extern "C" void func_08998BD4(Vec4A *, Mat4A *, Vec4A *);
-extern "C" void *func_0896173C(void);
+extern "C" void *BgField_GetCollisionList(void);
 extern "C" int func_088F65BC(void *, Vec3WA *, float, int, int, Vec3WA *, Vec3WA *, int);
 extern "C" int func_088F60A0(void *, Vec3WA *, Vec3WA *, int, Vec3WA *, Vec3WA *, int);
-extern "C" void *func_08961644(void);
+extern "C" void *BgField_GetCollision(void);
 extern "C" int func_088F6ABC(void *, Vec3WA *, Vec3WA *, int, int, Vec3WA *, int, int, int);
 extern "C" Obj *FieldObj_FindNearest(Vec3WA *, int, int, int);
-extern "C" void *func_08961778(void);
+extern "C" void *BgField_GetDesign(void);
 extern "C" Vec3WA *func_088F5B60(void *, int);
-extern "C" void *func_089617B4(void);
+extern "C" void *BgField_GetNavigation(void);
 extern "C" int func_08918F5C(void *, Vec3WA *, Vec3WA *);
 extern "C" int func_08918E2C(void *, Vec3WA *, Vec3WA *);
 extern "C" void func_08919110(void *, Vec3WA *, Vec3WA *);
@@ -332,7 +332,7 @@ extern "C" int *ScriptOp_19(Script *s)
             pl->tgt.x = pl->home.x + ad.x;
             pl->tgt.y = pl->pos.y;
             pl->tgt.z = pl->home.z + ad.z;
-            w = func_0896173C();
+            w = BgField_GetCollisionList();
             p.x = pl->tgt.x;
             p.y = pl->tgt.y + 2.0f;
             p.z = pl->tgt.z;
@@ -364,7 +364,7 @@ extern "C" int *ScriptOp_19(Script *s)
             ad.x = pl->tgt.x;
             ad.y = pl->tgt.y - 100.0f;
             ad.z = pl->tgt.z;
-            if (func_088F6ABC(func_08961644(), &p, &ad, 1, 1, &hit, 0, 0, 0)) {
+            if (func_088F6ABC(BgField_GetCollision(), &p, &ad, 1, 1, &hit, 0, 0, 0)) {
                 pl->save.y = hit.y;
                 pl->tgt.y = hit.y;
             }
@@ -393,7 +393,7 @@ extern "C" int *ScriptOp_19(Script *s)
                 if (*(int *)((char *)o + 0xC) == 2) continue;
                 if (*(int *)((char *)o + 0xC) == 3 || !func_0882171C(o, 0)) continue;
                 Actor_GetPos(o, &q);
-                int k = func_08918F5C(func_089617B4(), &p, &q);
+                int k = func_08918F5C(BgField_GetNavigation(), &p, &q);
                 if (-1 == k || k < 4) { Vec3WA u; Vec3WA *pu = &u; SubTo(u, p, q); t = u; d = Len(t); }
                 else d = (float)(k << 2);
                 if (d > bd) continue;
@@ -427,7 +427,7 @@ extern "C" int *ScriptOp_19(Script *s)
         }
         case 12: {
             Vec3WA *q;
-            q = func_088F5B60(func_08961778(), A->f3AC);
+            q = func_088F5B60(BgField_GetDesign(), A->f3AC);
             if (q != 0) {
                 A->tgt = *q;
                 s->res2 = s->res = 1;
@@ -439,7 +439,7 @@ extern "C" int *ScriptOp_19(Script *s)
         case 13: {
             void *w;
             w = 0;
-            w = func_08961778();
+            w = BgField_GetDesign();
             float nearest;
             nearest = 99999.9f;
             Vec3WA *op;
@@ -462,7 +462,7 @@ extern "C" int *ScriptOp_19(Script *s)
                 q = func_088F5B60(w, idx + 100);
                 if (q) {
                     int cells;
-                    cells = func_08918F5C(func_089617B4(), q, op);
+                    cells = func_08918F5C(BgField_GetNavigation(), q, op);
                     float dist;
                     if (cells == -1 || cells < 4) {
                         Vec3WA u;
@@ -485,7 +485,7 @@ extern "C" int *ScriptOp_19(Script *s)
         }
         case 14: {
             void *w;
-            w = func_08961778();
+            w = BgField_GetDesign();
             nearest = -99999.9f;
             Act *o;
             o = (Act *)Actor_FindByKind((pl->side ^ 1) * 2);
@@ -506,7 +506,7 @@ extern "C" int *ScriptOp_19(Script *s)
                 if (q != 0) {
                     int cells;
                     Vec3WA u;
-                    cells = func_08918F5C(func_089617B4(), q, op);
+                    cells = func_08918F5C(BgField_GetNavigation(), q, op);
                     if (-1 == cells || cells < 4) {
                         Vec3WA *pk_u;
                         Vec3WA *pu;
@@ -563,7 +563,7 @@ extern "C" int *ScriptOp_19(Script *s)
             pl->tgt.x = pl->pos.x + p.x;
             pl->tgt.y = pl->pos.y;
             pl->tgt.z = pl->pos.z + p.z;
-            w = func_0896173C();
+            w = BgField_GetCollisionList();
             p.x = pl->tgt.x;
             p.y = pl->tgt.y + 2.0f;
             p.z = pl->tgt.z;
@@ -594,7 +594,7 @@ extern "C" int *ScriptOp_19(Script *s)
             b.x = pl->tgt.x;
             b.y = pl->tgt.y - 100.0f;
             b.z = pl->tgt.z;
-            if (func_088F6ABC(func_08961644(), &p, &b, 1, 1, &hit, 0, 0, 0)) {
+            if (func_088F6ABC(BgField_GetCollision(), &p, &b, 1, 1, &hit, 0, 0, 0)) {
                 pl->tgt.y = hit.y;
             }
             break;
@@ -608,7 +608,7 @@ extern "C" int *ScriptOp_19(Script *s)
         Vec3WA t;
         Actor_GetPos(A, &p);
         t = A->tgt;
-        aak = func_08918E2C(func_089617B4(), &p, &t);
+        aak = func_08918E2C(BgField_GetNavigation(), &p, &t);
         if (0 != aak) {
             Vec3WA c;
             int zar;
@@ -621,13 +621,13 @@ extern "C" int *ScriptOp_19(Script *s)
             zar = 0;
             okFlag = 0;
             zar = 0;
-            zar = func_08918F5C(func_089617B4(), &p, &t);
+            zar = func_08918F5C(BgField_GetNavigation(), &p, &t);
             if (zar < 2) {
                 okFlag = 1;
             }
             else if (zar < 4) {
                 void *w;
-                w = func_0896173C();
+                w = BgField_GetCollisionList();
                 Vec3WA a0;
                 Vec3WA b0;
                 a0 = p;
@@ -642,7 +642,7 @@ extern "C" int *ScriptOp_19(Script *s)
                 A->mv = t;
             } else {
                 Vec3WA dir;
-                func_08919110(func_089617B4(), &p, &c);
+                func_08919110(BgField_GetNavigation(), &p, &c);
                 func_08919094(&dir, aak);
                 t = dir;
                 ScaleP(t, t, 4.0f);
@@ -712,7 +712,7 @@ extern "C" int *ScriptOp_19(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         Actor_GetPos(A, &p);
         t = A->tgt;
-        zr = func_08918F5C(func_089617B4(), &p, &t) - *a;
+        zr = func_08918F5C(BgField_GetNavigation(), &p, &t) - *a;
         s->res2 = s->res = zr;
         break;
     }
@@ -882,7 +882,7 @@ extern "C" int *ScriptOp_19(Script *s)
             float d;
             if (strcmp((char *)o + 0x990, (char *)s->pc + 4) != 0 || !func_0882171C(o, 0)) continue;
             Actor_GetPos(o, &q);
-            int k = func_08918F5C(func_089617B4(), &p, &q);
+            int k = func_08918F5C(BgField_GetNavigation(), &p, &q);
             if (k == -1 || k < 4) { Vec3WA u; Vec3WA *pu = &u; SubTo(u, p, q); t = u; d = Len(t); }
             else d = (float)(k << 2);
             if (d > bd) continue; bd = d; best = o;

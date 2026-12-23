@@ -11,10 +11,10 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_0896ACBC(s32);
+s32 Area_GetSaveIndex(s32);
 
 void func_088060F8(s32 arg0) {
-    Flag_Get((func_0896ACBC(g_GameState.area) * 0xA) + arg0 + 0x10E1);
+    Flag_Get((Area_GetSaveIndex(g_GameState.area) * 0xA) + arg0 + 0x10E1);
 }
 
 #ifdef __cplusplus

@@ -2,7 +2,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 FieldDirectory *FieldDirectory_Ctor(FieldDirectory *d);
-int func_0895D8AC(int path, FieldDirectory *d);
+int FieldDirectory_Find(int path, FieldDirectory *d);
 void FieldDirectory_Dtor(FieldDirectory *d, int a);
 
 #include "game/save.h"
@@ -15,7 +15,7 @@ void BgField_ReleaseSubMapPak(FieldMapPack *o)
     FieldDirectory d;
     char path[0x80];
     FieldDirectory_Ctor(&d);
-    if (func_0895D8AC(g_GameState.area, &d) != 0 && d.count > 0 && strlen(o->pak) != 0) {
+    if (FieldDirectory_Find(g_GameState.area, &d) != 0 && d.count > 0 && strlen(o->pak) != 0) {
         sprintf(path, D_08A1FE1C, o->pak);
         Pak_ReleaseByName(path);
         Pak_Release(path);

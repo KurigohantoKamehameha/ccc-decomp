@@ -11,13 +11,13 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_0896AF14(s32);
+s32 Area_GetFloor(s32);
 
 void func_08805E58(s32 arg0, M2C_UNK arg1) {
     s32 var_s1;
 
     if (g_GameState.area != 0x6E) {
-        var_s1 = (func_0896AF14(g_GameState.area) * 0xA) + arg0 + 0x12D6;
+        var_s1 = (Area_GetFloor(g_GameState.area) * 0xA) + arg0 + 0x12D6;
     } else {
         var_s1 = arg0 + 0x13EA;
     }

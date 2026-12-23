@@ -173,7 +173,7 @@ void func_08958458(char *a);
 void func_08958490(char *a, char *b, unsigned char c);
 int func_089584E4();
 int func_0895851C();
-int func_0896182C();
+int BgField_GetMap();
 int *ScriptOp_Game(Script *s)
 {
     int *a;
@@ -1041,7 +1041,7 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 248:
-        Minimap_RevealAll(func_0896182C(), g_GameState.f1C);
+        Minimap_RevealAll(BgField_GetMap(), g_GameState.f1C);
         s->pc += 1;
         break;
     case 249:

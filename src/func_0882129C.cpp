@@ -23,7 +23,7 @@ inline int Index(Actor *actor)
 }
 
 float Actor_GetYaw(Actor *);
-void *func_08961778(void);
+void *BgField_GetDesign(void);
 Entry *func_088F5B60(void *, int);
 void func_0880A468(Actor *, float, float);
 float func_0882129C(Actor *, int, float);
@@ -47,7 +47,7 @@ float func_0882129C(Actor *actor, int mode, float value)
         break;
     case 4:
         if (actor->flags & 0x4000) {
-            Entry *entry = func_088F5B60(func_08961778(), Index(actor));
+            Entry *entry = func_088F5B60(BgField_GetDesign(), Index(actor));
             if (entry) value += entry->offset;
         } else {
             float result = WithMode(actor, 3, value);

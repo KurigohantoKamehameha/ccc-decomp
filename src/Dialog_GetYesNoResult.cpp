@@ -5,17 +5,17 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_08959A78();
-s32 func_08959DE4(s32);
+s32 FieldDialog_Get();
+s32 FieldDialog_IsYes(s32);
 
 s32 Dialog_GetYesNoResult(void) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_08959A78();
+    temp_v0 = FieldDialog_Get();
     var_v0 = 0;
     if (temp_v0 != 0) {
-        var_v0 = func_08959DE4(temp_v0);
+        var_v0 = FieldDialog_IsYes(temp_v0);
     }
     return var_v0;
 }

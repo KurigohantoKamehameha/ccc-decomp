@@ -16,10 +16,10 @@ int Event_IsPakReady(S *);
 void Event_LoadFiles(void *);
 void Event_StartMotions(S *);
 void Event_PrepareScript(S *);
-Script *func_0896852C(void);
+Script *Field_GetScript(void);
 void RenderTask_UpdateAll(Script *);
 void EventRes_ReleaseActors(void *);
-void func_0895B23C(void);
+void FieldEffect_DeleteEventEffects(void);
 void Event_RestoreActors(S *);
 void Event_Close(void);
 void Event_Update(S *s)
@@ -47,7 +47,7 @@ void Event_Update(S *s)
         if (Field_HasFlag(0x80)) break;
         if (g_GameState.flags & 0x20000000) break;
         s->pc = Script_RunAt(s->script, s->pc);
-        t = func_0896852C();
+        t = Field_GetScript();
         if (t) {
             int i;
             for (i = 0; i < t->subCount; i++) {
@@ -63,7 +63,7 @@ void Event_Update(S *s)
         break;
     case 6:
         EventRes_ReleaseActors(s->obj);
-        func_0895B23C();
+        FieldEffect_DeleteEventEffects();
         Event_RestoreActors(s);
         Event_Close();
         break;

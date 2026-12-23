@@ -16,7 +16,7 @@ inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.
 struct Actor;
 struct Cam { char p00[0x320]; int mode; char p324[0xC]; Vec3WA f330, f340; char p350[0x10]; Vec3WA f360, f370; char p380[0x3C]; int kind; Vec3WA f3C0; int path; };
 extern "C" {
-Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); const Vec3 *func_089683F0(int, int *);
+Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); const Vec3 *Field_GetPoint(int, int *);
 int func_08919BB0(Vec3WA *, Vec3WA *, Vec3WA *, Vec3WA *); void func_0882E914(Cam *, Vec3WA *);
 }
 inline void operator+=(Vec3WA &a, const Vec3WA &b) { Vec3WA n; Vec3WA *p = &n; Add(n, a, b); a = n; }
@@ -32,7 +32,7 @@ extern "C" void func_0882E420(Cam *o)
     if (!a)
         return;
     Actor_GetPos(a, &p);
-    const Vec3 *q = func_089683F0(o->path, &count);
+    const Vec3 *q = Field_GetPoint(o->path, &count);
     if (!q)
         return;
     float best = 999999.9f;

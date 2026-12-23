@@ -18,7 +18,7 @@ extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *
 struct GS { char p[0x1C]; int scene; };
 extern "C" {
 extern GS g_GameState;
-void *func_08961644(void); void *func_0896173C(void); int Field_HasFlag(int); int Event_Get(void);
+void *BgField_GetCollision(void); void *BgField_GetCollisionList(void); int Field_HasFlag(int); int Event_Get(void);
 int func_088F6ABC(void *, V *, V *, int, int, Vec4A *, V *, int *, int);
 int func_088F60A0(void *, V *, V *, int, Vec4A *, V *, int);
 int func_088F65BC(void *, V *, int, int, Vec4A *, V *, int *, float);
@@ -27,8 +27,8 @@ inline void Set(V &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
 inline void operator*=(V &a, float k) { V n; V *p = &n; V r; Vfpu_Vec3Scale(&r, &a, k); Copy(n, r); a = n; }
 extern "C" void func_0882AE64(Actor *a)
 {
-    void *map = func_08961644();
-    void *grid = func_0896173C();
+    void *map = BgField_GetCollision();
+    void *grid = BgField_GetCollisionList();
     if (Field_HasFlag(0x10000000))
         return;
     if (a->flags & 0x100)

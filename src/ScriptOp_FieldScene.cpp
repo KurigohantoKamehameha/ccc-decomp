@@ -13,77 +13,77 @@ struct Pos { char p[0x10]; float x, y, z; char p1C[4]; float f20, f24, f28; char
 extern "C" GameState g_GameState;
 extern "C" unsigned int strlen(const char *s);
 extern "C" int strcmp(const char *a, const char *b);
-extern "C" void func_08968470(int a);
-extern "C" void func_089681DC(void);
-extern "C" void func_089685D0(int a, int b);
-extern "C" void func_0895BAF0(char *p);
-extern "C" void func_0895BB6C(char *p);
-extern "C" int func_089681BC(void);
-extern "C" int func_0895BB08(void);
-extern "C" void func_0895BB84(void);
-extern "C" void func_08961920(Vec3A *p);
-extern "C" void func_089684E8(unsigned char a, int b);
-extern "C" void func_08968558(Script *s);
-extern "C" void func_08968390(char *p);
+extern "C" void Field_SetArea(int a);
+extern "C" void Field_Destroy(void);
+extern "C" void Field_RequestArea(int a, int b);
+extern "C" void FieldTrigger_SetLeaveScript(char *p);
+extern "C" void FieldTrigger_SetZoneLeaveScript(char *p);
+extern "C" int Field_IsActive(void);
+extern "C" int FieldTrigger_GetCurrentId(void);
+extern "C" void AreaShape_LinkObjects(void);
+extern "C" void BgField_UpdateCurrentVisibility(Vec3A *p);
+extern "C" void Field_SetEnabled(unsigned char a, int b);
+extern "C" void Field_CopyScript(Script *s);
+extern "C" void Field_SetPointTable(char *p);
 extern "C" void func_0895BB2C(int a);
 extern "C" int func_0895BB38(void);
-extern "C" void func_089683C0(char *p);
-extern "C" void func_08961DAC(int a, int *pc, unsigned char b);
+extern "C" void Field_SetPointNames(char *p);
+extern "C" void BgField_SetCurrentShapeVisible(int a, int *pc, unsigned char b);
 extern "C" void func_08961AF0(int a, int b);
-extern "C" void *func_08961778(void);
+extern "C" void *BgField_GetDesign(void);
 extern "C" void *func_088F5B60(void *a, int b);
-extern "C" void *func_089617B4(void);
+extern "C" void *BgField_GetNavigation(void);
 extern "C" int func_08918F5C(void *a, void *b, void *c);
-extern "C" void func_08961B78(char *p);
-extern "C" int func_08961E00(int a);
+extern "C" void BgField_SetLightBox(char *p);
+extern "C" int BgField_GetCurrentModel(int a);
 extern "C" Actor *Actor_FindByKind(int k);
 extern "C" Actor *Actor_FindByName(int *name);
 extern "C" void Battle_StartFromField(Actor *a, Actor *b, int c, int d, int e, int f, float g);
 extern "C" void Actor_GetPos(Actor *a, Vec3A *p);
-extern "C" void func_08965D04(int a);
-extern "C" void func_08965D3C(int *pc, int a, int b, int c);
+extern "C" void FieldAsset_CreateProps(int a);
+extern "C" void FieldAsset_LoadProp(int *pc, int a, int b, int c);
 extern "C" Field *Field_Get(void);
 extern "C" void func_08965D58(int *pc, int a, int b);
-extern "C" void *func_08965E10(int i);
+extern "C" void *FieldAsset_GetProp(int i);
 extern "C" void FieldModel_PlayAnim(void *a, int b, int c);
-extern "C" Pos *func_08961B3C(void);
-extern "C" Ent *func_089617F0(void);
+extern "C" Pos *BgField_GetLight(void);
+extern "C" Ent *BgField_GetModels(void);
 extern "C" Copy4 *func_088F5CA0(void *a, int b);
 extern "C" Shape *AreaShape_FindByShape(Copy4 *a);
-extern "C" void func_089685F4(int a);
-extern "C" void func_089681F8(void);
-extern "C" int func_0896A0E4(Script *s, int a);
-extern "C" ObjList *func_0896182C(void);
+extern "C" void Field_ChangeArea(int a);
+extern "C" void Field_Unload(void);
+extern "C" int Treasure_Open(Script *s, int a);
+extern "C" ObjList *BgField_GetMap(void);
 extern "C" int func_088F5A40(void *a);
 extern "C" void FieldModel_SetMaterialColor(Named *o, int a, int b, int c, int d, int e, float f);
-extern "C" int func_08965E04(void);
-extern "C" void func_08965D7C(int i, int a, int b, int c, int d, int e, float f);
+extern "C" int FieldAsset_GetPropCount(void);
+extern "C" void FieldAsset_SetPropColor(int i, int a, int b, int c, int d, int e, float f);
 extern "C" void func_08965D60(int i, int a);
 extern "C" void func_0893CB94(char *p);
-extern "C" void func_08961E80(int a, int *name, int b, int c, int d, int e, float f);
-extern "C" void func_08961CDC(int a, int b, float c, float d);
+extern "C" void BgField_StartCurrentMaterialColor(int a, int *name, int b, int c, int d, int e, float f);
+extern "C" void BgField_StartCurrentModelFade(int a, int b, float c, float d);
 extern "C" int ObjFile_FindDataByName(int *pc, int a, int b);
 extern "C" int TexBank_Load(int *name, int a, int b);
-extern "C" int func_0895BCFC(int a, int *pc);
-extern "C" int func_08969FAC(Script *s, int a);
-extern "C" void func_08959F20(char *p, int a, int b);
+extern "C" int Field_LoadTexture(int a, int *pc);
+extern "C" int Treasure_OpenByGroup(Script *s, int a);
+extern "C" void Dialog_Open(char *p, int a, int b);
 extern "C" int Dialog_StopScript(void);
 extern "C" int Dialog_GetYesNoResult(void);
-extern "C" void func_08959FC8(char *p);
-extern "C" void func_089686AC(char *p);
+extern "C" void Dialog_OpenMode3(char *p);
+extern "C" void Field_SetScriptTable(char *p);
 extern "C" void func_08824074(void);
 extern "C" void func_08824088(void);
-extern "C" int func_0896A010(int a, int b, int c);
-extern "C" void func_08959F74(char *p, int a, int b);
-extern "C" void func_08966CB4(int a, int b, int c, int d);
-extern "C" void func_08966FAC(int a);
-extern "C" int func_08968928(void);
-extern "C" void func_08968230(void);
-extern "C" void func_0895A038(char *a, char *b);
-extern "C" void func_0895A0C0(char *a, int b);
-extern "C" void func_0895A108(char *a, char *b, int c);
-extern "C" void func_0895A000(char *p);
-extern "C" void func_0895A07C(char *a, char *b);
+extern "C" int Treasure_GiveItem(int a, int b, int c);
+extern "C" void Dialog_OpenItem(char *p, int a, int b);
+extern "C" void FieldStatus_Add(int a, int b, int c, int d);
+extern "C" void FieldStatus_Remove(int a);
+extern "C" int Field_GetEnemyKind(void);
+extern "C" void Field_Exit(void);
+extern "C" void Dialog_OpenMode5(char *a, char *b);
+extern "C" void Dialog_OpenMode1(char *a, int b);
+extern "C" void Dialog_OpenMode2(char *a, char *b, int c);
+extern "C" void Dialog_OpenMode4(char *p);
+extern "C" void Dialog_OpenMode6(char *a, char *b);
 #define SKIPAT(o) do { int *p_ = s->pc; int n_ = strlen((const char *)(p_ + (o))) + 1; s->pc = (int *)((char *)p_ + ((((n_ + 3) & ~3) / 4) * sizeof(int) + (o) * sizeof(int))); } while (0)
 extern "C" int *ScriptOp_FieldScene(Script *s)
 {
@@ -94,27 +94,27 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (!(g_GameState.f4 & 0x280000)) func_08968470(*a);
+        if (!(g_GameState.f4 & 0x280000)) Field_SetArea(*a);
         break;
     case 1:
-        func_089681DC();
+        Field_Destroy();
         s->pc += 1;
         break;
     case 2:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_089685D0(*a, *b);
+        Field_RequestArea(*a, *b);
         break;
     case 3:
         {
             int off = s->pc[1];
-            func_0895BAF0(s->base + off);
+            FieldTrigger_SetLeaveScript(s->base + off);
         }
         s->pc += 2;
         break;
     case 4:
         {
             int off = s->pc[1];
-            func_0895BB6C(s->base + off);
+            FieldTrigger_SetZoneLeaveScript(s->base + off);
         }
         s->pc += 2;
         break;
@@ -130,11 +130,11 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         }
         break;
     case 6:
-        s->res2 = func_089681BC() ? (s->res = func_0895BB08()) : (s->res = -1);
+        s->res2 = Field_IsActive() ? (s->res = FieldTrigger_GetCurrentId()) : (s->res = -1);
         s->pc += 1;
         break;
     case 7:
-        if (func_089681BC()) func_0895BB84();
+        if (Field_IsActive()) AreaShape_LinkObjects();
         s->pc += 1;
         break;
     case 8: {
@@ -142,48 +142,48 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        func_08961920(&v);
+        BgField_UpdateCurrentVisibility(&v);
         s->pc += 4;
         break;
     }
     case 9:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_089684E8(*a != 0, 1);
+        Field_SetEnabled(*a != 0, 1);
         break;
     case 10:
-        func_08968558(s);
+        Field_CopyScript(s);
         s->pc += 1;
         break;
     case 11:
         {
             int off = s->pc[1];
-            func_08968390(s->base + off);
+            Field_SetPointTable(s->base + off);
         }
         s->pc += 2;
         break;
     case 12:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (func_089681BC()) func_0895BB2C(*a);
+        if (Field_IsActive()) func_0895BB2C(*a);
         break;
     case 13:
-        s->res2 = func_089681BC() ? (s->res = func_0895BB38()) : (s->res = 0);
+        s->res2 = Field_IsActive() ? (s->res = func_0895BB38()) : (s->res = 0);
         s->pc += 1;
         break;
     case 14:
         {
             int off = s->pc[1];
-            func_089683C0(s->base + off);
+            Field_SetPointNames(s->base + off);
         }
         s->pc += 2;
         break;
     case 15:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_08961DAC(*a, s->pc, *b != 0);
+        BgField_SetCurrentShapeVisible(*a, s->pc, *b != 0);
         SKIPAT(0);
         break;
     case 16:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        if (func_089681BC()) func_08961AF0(*a, *b);
+        if (Field_IsActive()) func_08961AF0(*a, *b);
         break;
     case 17:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -194,10 +194,10 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 19: {
         void *p1, *p2;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        p1 = func_088F5B60(func_08961778(), *a);
-        p2 = func_088F5B60(func_08961778(), *b);
+        p1 = func_088F5B60(BgField_GetDesign(), *a);
+        p2 = func_088F5B60(BgField_GetDesign(), *b);
         if (p1 && p2) {
-            r = func_08918F5C(func_089617B4(), p1, p2);
+            r = func_08918F5C(BgField_GetNavigation(), p1, p2);
             s->res = r;
             s->res2 = r;
         }
@@ -206,13 +206,13 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 20:
         {
             int off = s->pc[1];
-            func_08961B78(s->base + off);
+            BgField_SetLightBox(s->base + off);
         }
         s->pc += 2;
         break;
     case 21:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_08961E00(*a);
+        r = BgField_GetCurrentModel(*a);
         s->res = r;
         s->res2 = r;
         break;
@@ -233,18 +233,18 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         ac = Actor_FindByKind(*a);
         if (ac) {
             Actor_GetPos(ac, &pos);
-            func_08961920(&pos);
+            BgField_UpdateCurrentVisibility(&pos);
         }
         break;
     }
     case 26:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_08965D04(*a);
+        FieldAsset_CreateProps(*a);
         break;
     case 27:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        func_08965D3C(s->pc, *a, *b, *c);
+        FieldAsset_LoadProp(s->pc, *a, *b, *c);
         SKIPAT(0);
         break;
     case 28: {
@@ -282,10 +282,10 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 30:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        FieldModel_PlayAnim(func_08965E10(*a), *b, *c);
+        FieldModel_PlayAnim(FieldAsset_GetProp(*a), *b, *c);
         break;
     case 31: {
-        Pos *p = func_08961B3C();
+        Pos *p = BgField_GetLight();
         if (p) {
             p->x = ((float *)s->pc)[1];
             p->y = ((float *)s->pc)[2];
@@ -295,19 +295,19 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         break;
     }
     case 32: {
-        int *p = (int *)func_08961B3C();
+        int *p = (int *)BgField_GetLight();
         if (p) p[12] = s->pc[1];
         s->pc += 2;
         break;
     }
     case 33: {
-        int *p = (int *)func_08961B3C();
+        int *p = (int *)BgField_GetLight();
         if (p) p[1] = s->pc[1];
         s->pc += 2;
         break;
     }
     case 34: {
-        Pos *p = func_08961B3C();
+        Pos *p = BgField_GetLight();
         if (p) {
             p->f20 = ((float *)s->pc)[1];
             p->f24 = ((float *)s->pc)[2];
@@ -320,7 +320,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         Ent *e;
         int i;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        e = func_089617F0();
+        e = BgField_GetModels();
         if (e) {
             for (i = 0; i < 2; i++) {
                 if (e[i].f0 & 1) e[i].sub.Set0(*a != 0);
@@ -332,7 +332,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         Ent *e;
         int i;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        e = func_089617F0();
+        e = BgField_GetModels();
         for (i = 0; i < 2; i++) {
             if (e[i].f0 & 1) e[i].sub.Set1(*a != 0);
         }
@@ -342,7 +342,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         Ent *e;
         int i;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        e = func_089617F0();
+        e = BgField_GetModels();
         for (i = 0; i < 2; i++) {
             if (e[i].f0 & 1) e[i].sub.Set2(*a != 0);
         }
@@ -352,7 +352,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         Ent *e;
         int i;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        e = func_089617F0();
+        e = BgField_GetModels();
         for (i = 0; i < 2; i++) {
             if (e[i].f0 & 1) e[i].sub.Set3(*a != 0);
         }
@@ -362,7 +362,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         void *l;
         Copy4 *d, *src;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        l = func_08961778();
+        l = BgField_GetDesign();
         d = func_088F5CA0(l, *a);
         if (d && (src = (Copy4 *)func_088F5B60(l, *b)) != 0) {
             Shape *sh;
@@ -376,11 +376,11 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         break;
     case 41:
-        func_089685F4(g_GameState.f8);
+        Field_ChangeArea(g_GameState.f8);
         s->pc += 1;
         break;
     case 42:
-        func_089681F8();
+        Field_Unload();
         s->pc += 1;
         break;
     case 43:
@@ -389,7 +389,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         break;
     case 44:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_0896A0E4(s, *a);
+        r = Treasure_Open(s, *a);
         s->res = r;
         s->res2 = r;
         break;
@@ -412,9 +412,9 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     }
     case 46: {
         int i;
-        if (func_0896182C()) {
-            int n = func_088F5A40(func_0896182C()->f8);
-            Named **lst = func_0896182C()->items;
+        if (BgField_GetMap()) {
+            int n = func_088F5A40(BgField_GetMap()->f8);
+            Named **lst = BgField_GetMap()->items;
             int j;
             for (j = 0; j < n; j++) {
                 if (lst[j] && lst[j]->f0 && strcmp(lst[j]->name, (const char *)(s->pc + 7)) == 0) {
@@ -424,11 +424,11 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
                 }
             }
         }
-        for (i = 0; i < func_08965E04(); i++) {
-            char *e = (char *)func_08965E10(i);
+        for (i = 0; i < FieldAsset_GetPropCount(); i++) {
+            char *e = (char *)FieldAsset_GetProp(i);
             if (e && strcmp(e + 4, (const char *)(s->pc + 7)) == 0) {
                 int *p = s->pc;
-                func_08965D7C(i, p[1], p[2], p[3], p[4], p[5], ((float *)p)[6]);
+                FieldAsset_SetPropColor(i, p[1], p[2], p[3], p[4], p[5], ((float *)p)[6]);
                 break;
             }
         }
@@ -440,8 +440,8 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     }
     case 47: {
         int i;
-        for (i = 0; i < func_08965E04(); i++) {
-            char *e = (char *)func_08965E10(i);
+        for (i = 0; i < FieldAsset_GetPropCount(); i++) {
+            char *e = (char *)FieldAsset_GetProp(i);
             if (e && strcmp(e + 4, (const char *)(s->pc + 2)) == 0) func_08965D60(i, s->pc[1]);
         }
         SKIPAT(2);
@@ -474,7 +474,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 52: {
         int *p = Script_ReadOpOperand(s, s->pc, &a);
         s->pc = p;
-        func_08961E80(*a, p + 5, p[0], p[1], p[2], p[3], ((float *)p)[4]);
+        BgField_StartCurrentMaterialColor(*a, p + 5, p[0], p[1], p[2], p[3], ((float *)p)[4]);
         SKIPAT(5);
         break;
     }
@@ -487,7 +487,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
             int i = *a;
             float x = *fx;
             float y = *fy;
-            func_08961CDC(i, *b, x, y);
+            BgField_StartCurrentModelFade(i, *b, x, y);
         }
         break;
     }
@@ -519,7 +519,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     }
     case 60:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_0895BCFC(*a, s->pc);
+        r = Field_LoadTexture(*a, s->pc);
         s->res = r;
         s->res2 = r;
         SKIPAT(0);
@@ -541,14 +541,14 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         break;
     case 65:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_08969FAC(s, *a);
+        r = Treasure_OpenByGroup(s, *a);
         s->res = r;
         s->res2 = r;
         break;
     case 80:
         {
             int off = s->pc[1];
-            func_08959F20(s->base + off, 1, 2);
+            Dialog_Open(s->base + off, 1, 2);
         }
         s->pc += 2;
         break;
@@ -567,14 +567,14 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 83:
         {
             int off = s->pc[1];
-            func_08959FC8(s->base + off);
+            Dialog_OpenMode3(s->base + off);
         }
         s->pc += 2;
         break;
     case 84:
         {
             int off = s->pc[1];
-            func_089686AC(s->base + off);
+            Field_SetScriptTable(s->base + off);
         }
         s->pc += 2;
         break;
@@ -611,22 +611,22 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 88:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->res2 = func_0896A010(*a, *b, *c);
+        s->res2 = Treasure_GiveItem(*a, *b, *c);
         break;
     case 89:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         {
             int off = *a;
-            func_08959F74(s->base + off, 1, 2);
+            Dialog_OpenItem(s->base + off, 1, 2);
         }
         break;
     case 90:
-        func_08966CB4(-1, 0x70, 0, 0);
-        func_08966FAC(0x6E);
+        FieldStatus_Add(-1, 0x70, 0, 0);
+        FieldStatus_Remove(0x6E);
         s->pc += 1;
         break;
     case 91: {
-        Actor *ac = Actor_FindByKind(func_08968928());
+        Actor *ac = Actor_FindByKind(Field_GetEnemyKind());
         s->res = 0;
         s->res2 = 0;
         if (ac) {
@@ -644,54 +644,54 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->pc += 1;
         break;
     case 93:
-        func_08968230();
+        Field_Exit();
         break;
     case 94:
         {
             int off = s->pc[1];
-            func_0895A038(s->base + off, 0);
+            Dialog_OpenMode5(s->base + off, 0);
         }
         s->pc += 2;
         break;
     case 95:
         {
             int o1 = s->pc[1];
-            func_0895A038(s->base + o1, s->base + s->pc[2]);
+            Dialog_OpenMode5(s->base + o1, s->base + s->pc[2]);
         }
         s->pc += 3;
         break;
     case 96:
         {
             int off = s->pc[1];
-            func_0895A0C0(s->base + off, 1);
+            Dialog_OpenMode1(s->base + off, 1);
         }
         s->pc += 2;
         break;
     case 97:
         {
             int o1 = s->pc[1];
-            func_0895A108(s->base + o1, s->base + s->pc[2], 1);
+            Dialog_OpenMode2(s->base + o1, s->base + s->pc[2], 1);
         }
         s->pc += 3;
         break;
     case 98:
         {
             int off = s->pc[1];
-            func_0895A000(s->base + off);
+            Dialog_OpenMode4(s->base + off);
         }
         s->pc += 2;
         break;
     case 99:
         {
             int off = s->pc[1];
-            func_0895A07C(s->base + off, 0);
+            Dialog_OpenMode6(s->base + off, 0);
         }
         s->pc += 2;
         break;
     case 100:
         {
             int o1 = s->pc[1];
-            func_0895A07C(s->base + o1, s->base + s->pc[2]);
+            Dialog_OpenMode6(s->base + o1, s->base + s->pc[2]);
         }
         s->pc += 3;
         break;

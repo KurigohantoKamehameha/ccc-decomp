@@ -9,7 +9,7 @@ struct __attribute__((aligned(16))) Vec {
 struct A { char p[0x380]; Vec3W pos; };
 extern "C" void Vfpu_Vec3Sub(Vec *, const void *, const void *);
 extern "C" void Actor_GetPos(A *, Vec *);
-extern "C" void *func_089617B4(void);
+extern "C" void *BgField_GetNavigation(void);
 extern "C" int func_08918F5C(void *, const Vec *, const Vec3W *);
 extern "C" float Vfpu_Sqrtf(float);
 inline void Sub(Vec3W &o, const void *a, const void *b) { Vec r; Vfpu_Vec3Sub(&r, a, b); o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -23,7 +23,7 @@ extern "C" float Actor_GetPathDistance(A *a, float r)
     float l;
     Actor_GetPos(a, &p);
     q = a->pos;
-    k = func_08918F5C(func_089617B4(), &p, &q);
+    k = func_08918F5C(BgField_GetNavigation(), &p, &q);
     if (k == -1 || k < 4) {
         Sub(d, &p, &q);
         h = d;

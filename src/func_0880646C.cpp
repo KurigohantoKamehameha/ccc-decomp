@@ -11,12 +11,12 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_0896ACBC(s32);
+s32 Area_GetSaveIndex(s32);
 
 void func_0880646C(s32 arg0) {
     s32 var_a0;
 
-    var_a0 = (func_0896ACBC(g_GameState.area) * 0xA) + arg0 + 0x1240;
+    var_a0 = (Area_GetSaveIndex(g_GameState.area) * 0xA) + arg0 + 0x1240;
     if (g_GameState.area == 0x6E) {
         var_a0 = arg0 + 0x12BF;
     }

@@ -10,7 +10,7 @@ int strcmp(const char *, const char *);
 int func_0882171C(Actor *, int);
 int func_08821E64(int);
 int func_08822230(Actor *, Actor *);
-void *func_089617B4(void);
+void *BgField_GetNavigation(void);
 int func_08918F5C(void *, Vec3WA *, Vec3WA *);
 void Vfpu_Vec3Sub(Vec3WA *, Vec3WA *, Vec3WA *);
 float Vfpu_Sqrtf(float);
@@ -37,7 +37,7 @@ extern "C" Actor *func_08829A90(Actor *self, float *out, int team, const char *n
         if (team != -1 && func_08822230(self, b_a) != team)
             continue;
         Actor_GetPos(b_a, &p);
-        int c = func_08918F5C(func_089617B4(), &pos, &p);
+        int c = func_08918F5C(BgField_GetNavigation(), &pos, &p);
         if (c == -1 || c < 4) {
             Vec3WA u;
             Vec3WA *pu = &u;

@@ -7,7 +7,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_0895BCAC(void);
+int FieldTrigger_GetCurrentActor(void);
 s32 Actor_FindByKind(M2C_UNK);
 s32 Actor_FindById(s32);
 s32 func_08820D2C(s32);
@@ -42,7 +42,7 @@ s32 Actor_FindByName(s32 arg0) {
                                 }
                                 return temp_v0;
                             }
-                            return func_0895BCAC();
+                            return FieldTrigger_GetCurrentActor();
                         }
                         return Actor_FindByKind(3);
                     }

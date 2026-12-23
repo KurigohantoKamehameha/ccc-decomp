@@ -8,10 +8,10 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_0896ACBC();
+s32 Area_GetSaveIndex();
 
 void func_088063B0(M2C_UNK arg0, s32 arg1, M2C_UNK arg2) {
-    Flag_Set((func_0896ACBC() * 0xA) + arg1 + 0x1019, arg2);
+    Flag_Set((Area_GetSaveIndex() * 0xA) + arg1 + 0x1019, arg2);
 }
 
 #ifdef __cplusplus

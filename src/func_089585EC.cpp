@@ -4,7 +4,7 @@ struct Mob { int flags; N1 *l; };
 struct Btn { int held; int pressed; };
 struct Pad { int f0, f4; Btn btn[12]; };
 struct O { char p[72]; Mob *f48; char q[4]; char f50[144]; int e0, fE4, fE8, eC; float fF0, fF4, fF8, fFC; };
-extern "C" { extern Pad g_Pad; extern int g_GameState; extern void *g_Sound; int Field_HasFlag(int); void func_08968314(int); void func_0896C324(unsigned char); int Mob_Play(Mob *, int, int, int); unsigned char func_0890E978(Pad *, int); void func_0889CCBC(void *, int); void func_0889CCF4(void *, int); void func_0889CC00(void *); void func_0889CD60(void *, unsigned char); void func_088E6D64(Mob *); void func_088E48E4(N1 *, int, int, int); void func_089568C0(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); }
+extern "C" { extern Pad g_Pad; extern int g_GameState; extern void *g_Sound; int Field_HasFlag(int); void Field_ClearFlag(int); void func_0896C324(unsigned char); int Mob_Play(Mob *, int, int, int); unsigned char func_0890E978(Pad *, int); void func_0889CCBC(void *, int); void func_0889CCF4(void *, int); void func_0889CC00(void *); void func_0889CD60(void *, unsigned char); void func_088E6D64(Mob *); void func_088E48E4(N1 *, int, int, int); void func_089568C0(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); }
 inline void PlaySe(int id, bool b, int c, int d, int e) { Sound_PlaySeIndex(g_Sound, id, b, c, d, e); }
 inline unsigned char Released(Pad *pad, int i) { return pad->btn[i].pressed == 0; }
 extern "C" void func_089585EC(O *s)
@@ -64,7 +64,7 @@ extern "C" void func_089585EC(O *s)
         if (s->f48->flags & 2) s->fE4 = 31;
         break;
     case 31:
-        func_08968314(0x80);
+        Field_ClearFlag(0x80);
         g_GameState = 0;
         func_089568C0(0);
         func_0896C324(0);

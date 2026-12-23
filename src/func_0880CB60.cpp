@@ -3,7 +3,7 @@
 struct Mat { Vec4A x, y, z, w; };
 struct State { int f0, f4; char p8[0x14]; int f1C; };
 
-extern "C" { extern State g_GameState; void *BgField_Get(void); int func_089601D4(void *); int Chara_GetKind(Actor *); int func_08805724(void); void Actor_GetPos(Actor *, Vec3A *); int Field_HasFlag(int); int func_08961A10(Vec3A *); void func_088FCF98(ActorModel *, int, Mat *); int Flag_Get(int); void Vfpu_Mat4Identity(Mat *); int func_0880843C(void); float sceVfpuScalarAtan2(float, float); float func_08919A0C(Vec3A *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); float Actor_GetYaw(Actor *); void Vfpu_Mat4Mul(Mat *, Mat *, Mat *); void func_0880BD10(Actor *, Mat *); extern char D_2002050[], D_200206E[]; }
+extern "C" { extern State g_GameState; void *BgField_Get(void); int BgField_IsHidden(void *); int Chara_GetKind(Actor *); int func_08805724(void); void Actor_GetPos(Actor *, Vec3A *); int Field_HasFlag(int); int BgField_CheckCurrentWalkable(Vec3A *); void func_088FCF98(ActorModel *, int, Mat *); int Flag_Get(int); void Vfpu_Mat4Identity(Mat *); int func_0880843C(void); float sceVfpuScalarAtan2(float, float); float func_08919A0C(Vec3A *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); float Actor_GetYaw(Actor *); void Vfpu_Mat4Mul(Mat *, Mat *, Mat *); void func_0880BD10(Actor *, Mat *); extern char D_2002050[], D_200206E[]; }
 inline float Fabs(float v) { return __builtin_allegrex_abs_s(v); }
 inline bool Room(State *s) { return s->f1C != 0x9C && s->f1C != 0x9D; }
 extern "C" void func_0880CB60(Actor *a, int air, bool on)
@@ -19,7 +19,7 @@ extern "C" void func_0880CB60(Actor *a, int air, bool on)
     if (a->stateFlags & 0x10000)
         return;
     void *bg = BgField_Get();
-    if (bg && func_089601D4(bg))
+    if (bg && BgField_IsHidden(bg))
         return;
     if ((g_GameState.f4 & 0x40) && Chara_GetKind(a) == 2)
         return;
@@ -28,7 +28,7 @@ extern "C" void func_0880CB60(Actor *a, int air, bool on)
     Actor_GetPos(a, &pos);
     if (Field_HasFlag(0x200))
         fld = false;
-    if (!func_08961A10(&pos))
+    if (!BgField_CheckCurrentWalkable(&pos))
         hit = Room(&g_GameState);
     for (int i = 0; i < 2; i++) {
         if (!on)

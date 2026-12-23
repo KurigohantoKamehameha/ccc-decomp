@@ -12,20 +12,20 @@ struct Pad { char p[0x54]; int f54; int Idle() const { return (unsigned char)(f5
 extern "C" {
 extern Node D_08B64DF8; extern State g_GameState; extern Pad g_Pad;
 void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); float Vfpu_Sqrtf(float);
-Scr *func_0896852C(void);
-int func_08961778(void);
+Scr *Field_GetScript(void);
+int BgField_GetDesign(void);
 int func_08805724(void);
-int func_089681BC(void);
+int Field_IsActive(void);
 void func_08807764(Me *);
 int func_088F420C(const Vec3A *, const Vec3A *, float, float);
 int Shape_ContainsPoint(const Vec3A *, Shape *, const Vec3A *);
-Shape *func_0895BB60(void);
-void func_0895BB44(Shape *);
+Shape *FieldTrigger_GetZone(void);
+void FieldTrigger_SetZone(Shape *);
 void Script_PrepareSubAt(Scr *, int, int);
 void Script_UpdateSub(Scr *, int);
-int *func_0895BCA0(void); void func_0895BAAC(Shape *, int); void func_0895BB14(int);
-Shape *func_0895BAD4(Vec3A *); Obj *AreaShape_FindByShape(Shape *); int func_0895BAFC(void); void Script_RunAt(Scr *, int); void func_0895BA90(void);
-int func_0895BB20(void); void *Field_Get(void); void func_08967D0C(void *); void func_0895BB2C(int); int func_0895BB78(void); void func_0895BB6C(int);
+int *func_0895BCA0(void); void FieldTrigger_SetCurrent(Shape *, int); void FieldTrigger_SetLastId(int);
+Shape *FieldTrigger_GetCurrentAndScript(Vec3A *); Obj *AreaShape_FindByShape(Shape *); int FieldTrigger_GetLeaveScript(void); void Script_RunAt(Scr *, int); void FieldTrigger_ClearCurrent(void);
+int FieldTrigger_GetLastId(void); void *Field_Get(void); void func_08967D0C(void *); void func_0895BB2C(int); int FieldTrigger_GetZoneLeaveScript(void); void FieldTrigger_SetZoneLeaveScript(int);
 }
 inline int Inside(Obj *o, Shape *s, const Vec3A *p) { const Vec3A *b = o->fC ? ((Vec3A *)&o->fC->position) : (Vec3A *)o->shape; return Shape_ContainsPoint(b, s, p); }
 inline void Leave() { void *f = Field_Get(); if (f) func_08967D0C(f); }
@@ -35,8 +35,8 @@ inline void Sub(Vec3A &d, const Vec3A &a, const Vec3A &b) { Vec3A t, r; Vfpu_Vec
 inline float Len(const Vec3A &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 extern "C" void func_0882B3FC(Me *s, int force)
 {
-    Scr *scr = func_0896852C();
-    int ok = func_08961778();
+    Scr *scr = Field_GetScript();
+    int ok = BgField_GetDesign();
     Shape *best = 0;
     float zqbd = 999999.9f;
     if (s->f40 & 2)
@@ -55,7 +55,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
         return;
     if (g_GameState.f4 & 2)
         return;
-    if (!func_089681BC())
+    if (!Field_IsActive())
         return;
     func_08807764(s);
     Vec3A tmp, p;
@@ -70,23 +70,23 @@ extern "C" void func_0882B3FC(Me *s, int force)
         s->f3E8 = -1;
         if (func_08805724())
         {
-            func_0895BAAC(0, -1);
-            func_0895BB14(-1);
+            FieldTrigger_SetCurrent(0, -1);
+            FieldTrigger_SetLastId(-1);
             return;
         }
     }
     if (s->kind == 0 && !force)
     {
-        Shape *ar = func_0895BAD4(&tmp);
+        Shape *ar = FieldTrigger_GetCurrentAndScript(&tmp);
         if (ar)
         {
             Obj *o = AreaShape_FindByShape(ar);
             if (!o || !Inside(o, ar, &p))
             {
-                int e = func_0895BAFC();
+                int e = FieldTrigger_GetLeaveScript();
                 if (e)
                     Script_RunAt(scr, e);
-                func_0895BA90();
+                FieldTrigger_ClearCurrent();
             }
         }
     }
@@ -117,7 +117,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
             continue;
         if (sh->f2C & 0x80)
         {
-            Shape *cur = func_0895BB60();
+            Shape *cur = FieldTrigger_GetZone();
             if (sh == cur)
                 continue;
             int *q = scr->f44 + id;
@@ -126,13 +126,13 @@ extern "C" void func_0882B3FC(Me *s, int force)
                 Tab *st = &scr->f7C->t;
                 if ((char *)st->f44 + q[2] == (char *)st->f44 + scr->f44[cur->Id() + 2])
                 {
-                    func_0895BB44(sh);
+                    FieldTrigger_SetZone(sh);
                     continue;
                 }
             }
             Script_PrepareSubAt(scr, 2, q[2]);
             Script_UpdateSub(scr, 2);
-            func_0895BB44(sh);
+            FieldTrigger_SetZone(sh);
             continue;
         }
         if (force)
@@ -145,7 +145,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
                     continue;
             }
             else
-                func_0895BB14(-1);
+                FieldTrigger_SetLastId(-1);
         }
         else
             if (!(sh->f2C & 4))
@@ -180,33 +180,33 @@ extern "C" void func_0882B3FC(Me *s, int force)
     if (best)
     {
         short id = best->Id();
-        if (func_0895BB20() != id)
+        if (FieldTrigger_GetLastId() != id)
         {
             Leave();
-            func_0895BAAC(best, id);
+            FieldTrigger_SetCurrent(best, id);
             Script_PrepareSubAt(scr, 1, scr->f44[id + 2]);
             Script_UpdateSub(scr, 1);
             if (func_08805724())
             {
-                func_0895BB14(-1);
+                FieldTrigger_SetLastId(-1);
                 func_0895BB2C(0);
             }
         }
     }
     if (s->kind)
         return;
-    Shape *ar = func_0895BB60();
+    Shape *ar = FieldTrigger_GetZone();
     if (!ar)
         return;
     Obj *o = AreaShape_FindByShape(ar);
     if (o && Inside(o, ar, &p))
         return;
-    int e = func_0895BB78();
+    int e = FieldTrigger_GetZoneLeaveScript();
     if (e)
     {
         Leave();
         Script_RunAt(scr, e);
     }
-    func_0895BB6C(0);
-    func_0895BB44(0);
+    FieldTrigger_SetZoneLeaveScript(0);
+    FieldTrigger_SetZone(0);
 }

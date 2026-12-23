@@ -46,7 +46,7 @@ extern int sprintf(char *, const char *, ...);
 extern void *func_088F5D04(const char *, int);
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
 extern void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
-extern void *func_08966004(void *, int, Mat44A *);
+extern void *FieldAsset_AddCollision(void *, int, Mat44A *);
 void Field_LoadFld(Mgr *s, Actor *a, int id) {
     const char *tbl[0x1A];
     char buf0[0x100];
@@ -94,8 +94,8 @@ found:
     pos.w = 1.0f;
     func_08998CAC(&m, &m, &pos);
     if (a->f1DC) {
-        a->f1E0 = func_08966004(a->f1DC, 0, &m);
-        s->f10[idx].f08 = func_08966004(a->f1DC, 0, &m);
+        a->f1E0 = FieldAsset_AddCollision(a->f1DC, 0, &m);
+        s->f10[idx].f08 = FieldAsset_AddCollision(a->f1DC, 0, &m);
         a->f4C->f14 = s->f10[idx].f08;
     }
 }

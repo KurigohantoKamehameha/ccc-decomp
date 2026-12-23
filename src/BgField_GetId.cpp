@@ -1,0 +1,4 @@
+struct S1;
+struct S1 { int f0; };
+extern "C" S1* BgField_Get();
+extern "C" int BgField_GetId(void){ S1* r0 = BgField_Get(); if (!(r0 == 0)) { return r0->f0; } return -1; }

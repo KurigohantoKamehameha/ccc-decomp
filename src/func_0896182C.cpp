@@ -1,3 +1,0 @@
-struct S { char pad[0xC]; int v; };
-extern "C" S* BgField_Get(int, int, int, int);
-extern "C" int func_0896182C(int a, int b, int c, int d){ S* p = BgField_Get(a, b, c, d); if (!p) return 0; return p->v; }

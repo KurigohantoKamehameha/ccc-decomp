@@ -8,7 +8,7 @@ extern Vec2WA D_08B64F60;
 int func_088B8838(void *, int);
 char *Chunk_Find(void *, int);
 void *BgField_Get(void);
-int func_0895F77C(void *);
+int BgField_IsDungeon(void *);
 void Layout_SetPartNamed(void *, const char *, int);
 void Layout_ShowPartNamed(void *, const char *, int);
 int Flag_Get(int);
@@ -27,7 +27,7 @@ extern "C" void NextObjective_Draw(char *s)
             void *field = BgField_Get();
             if (field) {
                 bool on = true;
-                if (!func_0895F77C(field))
+                if (!BgField_IsDungeon(field))
                     on = false;
                 const char *part = D_089B8510;
                 Layout_SetPartNamed(lay, part, -1);

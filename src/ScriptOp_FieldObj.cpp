@@ -69,15 +69,15 @@ extern "C" char *strcpy(char *, const char *);
 extern "C" char *strstr(const char *, const char *);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" int FieldObj_FindScriptEntry(int, const char *, int *, int *);
-extern "C" void *func_08961778(void);
+extern "C" void *BgField_GetDesign(void);
 extern "C" int func_088F5A40(void *);
 extern "C" char *func_088F5A88(void *, int);
-extern "C" void **func_0896182C(void);
+extern "C" void **BgField_GetMap(void);
 extern "C" int FieldModel_AcquireInstance(void *);
 extern "C" FO *func_088E0174(int, int, int, Vec3WA *, Vec3WA *, Vec3WA *, int, int);
 extern "C" void func_08961680(FO *, int);
 extern "C" void FieldObj_IsBarrier(FO *);
-extern "C" void *func_08965E10(int);
+extern "C" void *FieldAsset_GetProp(int);
 extern "C" void FieldObj_SetFlagsByName(int *, int);
 extern "C" void FieldObj_ClearFlagsByName(int *, int);
 extern "C" int FieldModel_New(int *, int, int, int, float);
@@ -102,7 +102,7 @@ extern "C" void func_088FBC30(R *);
 extern "C" void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 extern "C" Task *func_089566C4(int, int);
 extern "C" void *AreaShape_FindByFieldObj(FO *);
-extern "C" Ent *func_08969E8C(void);
+extern "C" Ent *Treasure_GetTable(void);
 extern "C" int func_08805D50(int);
 extern "C" int func_08805DB4(int);
 extern "C" float sceVfpuScalarAtan2(float, float);
@@ -117,7 +117,7 @@ extern "C" float func_08988F74(float);
 extern "C" float func_08988E4C(float);
 extern "C" void *Mem_New(int);
 extern "C" void func_088F91A8(void *, Vec3WA *, int, int, float);
-extern "C" void *func_08965C40(int);
+extern "C" void *FieldAsset_GetModel(int);
 extern "C" int FieldModel_NewInstance(void *);
 extern "C" void FieldModel_SetMaterialColor(void *, int, int, int, int, int, float);
 extern "C" void func_088E3C8C(void *);
@@ -128,15 +128,15 @@ extern "C" void FieldObj_UpdateManual(void);
 extern "C" void func_088DB928(int *, float);
 extern "C" void func_088DF5EC(FO *);
 extern "C" void FieldObj_SetTakenFlag(FO *);
-extern "C" void func_0896173C(void);
-extern "C" int func_08965C78(int);
-extern "C" int func_08966004(int, int, Mat4A *);
+extern "C" void BgField_GetCollisionList(void);
+extern "C" int FieldAsset_GetCollision(int);
+extern "C" int FieldAsset_AddCollision(int, int, Mat4A *);
 extern "C" void FieldObj_SetDoor(int, int);
 extern "C" void FieldObj_SetSwitch(int, int);
 extern "C" int FieldObj_IsRareTreasure(FO *);
 extern "C" void FieldObj_SetDisabled(int *, int, int);
 extern "C" void *BgField_Get(void);
-extern "C" void func_0896009C(void *);
+extern "C" void BgField_UpdatePartCollisions(void *);
 extern "C" void FieldObj_UpdateSinking(FO *);
 extern "C" FO *FieldObj_FindByName(int *, int);
 extern "C" void FieldObj_SetHidden(int *, int, int);
@@ -148,7 +148,7 @@ extern "C" void FieldObj_ToggleRaniDoor(int, int);
 extern "C" void FieldObj_ToggleJinakoDoor(int, int);
 extern "C" void FieldObj_SetHiddenById(int, int);
 extern "C" Task *func_08956708(int, int, void (*)(void));
-extern "C" void func_0895B1CC(void);
+extern "C" void FieldEffect_Add(void);
 extern "C" void FieldObj_SetCheckpointActive(int, int);
 extern "C" float func_089078A0(void *);
 extern "C" void FieldObj_ToggleShield(int, int);
@@ -202,14 +202,14 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         if (FieldObj_FindScriptEntry(-1, (const char *)(p + 6), &au0, &au1)) {
             o = func_088E0174(g_FieldObjLists[*a], au0, au1, &pos, ps, &rot, 0, 0);
             strcpy(o->name, (char *)s->pc + 0x18);
-        } else if (func_08961778()) {
+        } else if (BgField_GetDesign()) {
             int i;
-            int n = func_088F5A40(func_08961778());
+            int n = func_088F5A40(BgField_GetDesign());
             for (i = 0; i < n; i++) {
-                if (strstr(func_088F5A88(func_08961778(), i), (char *)s->pc + 0x18)) break;
+                if (strstr(func_088F5A88(BgField_GetDesign(), i), (char *)s->pc + 0x18)) break;
             }
             if (i != n) {
-                void **l = func_0896182C();
+                void **l = BgField_GetMap();
                 if (l && *l) {
                     o = func_088E0174(g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0, FieldModel_AcquireInstance(((void **)*l)[i]));
                     func_08961680(o, i);
@@ -252,7 +252,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         rot.z = p[5] * 0.017453292f;
         u1 = 0;
         u0 = 0;
-        void *e = func_08965E10(*b);
+        void *e = FieldAsset_GetProp(*b);
         if (e) {
             FieldObj_FindScriptEntry(-1, (const char *)e + 4, &u0, &u1);
             FO *f = func_088E0174(g_FieldObjLists[*a], u0, u1, &pos, ps, &rot, 0, FieldModel_AcquireInstance(e));
@@ -418,7 +418,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         s->res2 = s->res = 0;
         void *e = AreaShape_FindByFieldObj(G);
         if (e) {
-            Ent *t = func_08969E8C();
+            Ent *t = Treasure_GetTable();
             if (t) {
                 Ent *x = t + (*(int *)(*(int *)((char *)e + 4) + 0x28) >> 16);
                 if (x->used) {
@@ -589,13 +589,13 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 28: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        int r = FieldModel_NewInstance(func_08965C40(*a));
+        int r = FieldModel_NewInstance(FieldAsset_GetModel(*a));
         s->res2 = s->res = r;
         break;
     }
     case 29: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        void *e = func_08965C40(*a);
+        void *e = FieldAsset_GetModel(*a);
         int *p = s->pc;
         FieldModel_SetMaterialColor(e, p[0], p[1], p[2], p[3], p[4], ((float *)p)[5]);
         s->pc += 6;
@@ -646,9 +646,9 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         t.z = G->pos.z;
         t.w = 1.0f;
         func_08998CAC(&m, &m, &t);
-        func_0896173C();
-        G->f1DC = func_08965C78(*a);
-        G->f1E0 = func_08966004(G->f1DC, 0, &m);
+        BgField_GetCollisionList();
+        G->f1DC = FieldAsset_GetCollision(*a);
+        G->f1E0 = FieldAsset_AddCollision(G->f1DC, 0, &m);
         s->res2 = s->res = G->f1E0;
         break;
     }
@@ -703,7 +703,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         void *e = AreaShape_FindByFieldObj(G);
         int rare = FieldObj_IsRareTreasure(G);
         if (e) {
-            Ent *t = func_08969E8C();
+            Ent *t = Treasure_GetTable();
             if (t) {
                 Ent *x = t + (*(int *)(*(int *)((char *)e + 4) + 0x28) >> 16);
                 if (x->used == 0) {
@@ -719,7 +719,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         FieldObj_SetDisabled(s->pc, *a, *b);
         void *bg = BgField_Get();
-        if (bg != 0) func_0896009C(bg);
+        if (bg != 0) BgField_UpdatePartCollisions(bg);
         SKIPSTR();
         break;
     }
@@ -781,7 +781,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 54: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        void *e = func_08965C40(*a);
+        void *e = FieldAsset_GetModel(*a);
         s->res2 = e ? (s->res = 1) : (s->res = 0);
         break;
     }
@@ -809,7 +809,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int id = s->pc[2];
         FO *g = G;
         if (g) {
-            Task *t = func_08956708(id, 1, func_0895B1CC);
+            Task *t = func_08956708(id, 1, FieldEffect_Add);
             if (t) {
                 Vec3 p;
                 Vec3 r;
@@ -996,7 +996,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int id = s->pc[2];
         FO *f = FieldObj_FindById(s->pc[1]);
         if (f) {
-            Task *t = func_08956708(id, 1, func_0895B1CC);
+            Task *t = func_08956708(id, 1, FieldEffect_Add);
             if (t) {
                 Vec3 p;
                 Vec3 r;

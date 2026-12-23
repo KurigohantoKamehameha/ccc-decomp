@@ -6,7 +6,7 @@ struct O { int state; char p[444]; void *list; };
 extern "C" { extern Save g_Save; extern const char D_089BD878[]; A *Actor_FindByName(const char *); int func_0880BBD0(A *); int func_08823EF8(int); int func_08829600(A *); Vec3WA *Actor_BackupPos(A *); Vec3WA *func_08809BA8(A *); void Chara_ReleaseResources(A *, unsigned char); int CharaData_Find(int); void func_0881E1C0(int); void Var_Set(int, int); void func_08814B3C(int);
 void func_088147E8(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 void Actor_SetPosVec(A *, Vec3WA *); void Actor_SetRotationVec(A *, Vec3WA *); int EventRes_HasPakId(void *, int); int EventRes_GetServantPakIndex(void *, int); void EventRes_ReleaseById(void *, int, int); void Event_ReleasePakById(void *, int); void Event_LoadFiles2(void *); void Event_LoadFilesById(void *, int); }
-extern "C" { int func_08961568(void); void Field_ReleaseMapResources(void); void Field_ReleaseSubMapPak(void); int func_08961608(void); void Field_RequestSubMapPak(int, int, int); void EventRes_ReleaseServantExPak(void *); void CharaPack_ResetBySecondaryId(int); void CharaPack_SetPosition(int, Vec3WA *); void CharaPack_SetRotation(int, Vec3WA *); int EventRes_GetServantPakGroup(void *, int); void Event_RequestCharaPak(O *, int, int, int, int); }
+extern "C" { int BgField_IsCurrentServantName(void); void Field_ReleaseMapResources(void); void Field_ReleaseSubMapPak(void); int BgField_GetId(void); void Field_RequestSubMapPak(int, int, int); void EventRes_ReleaseServantExPak(void *); void CharaPack_ResetBySecondaryId(int); void CharaPack_SetPosition(int, Vec3WA *); void CharaPack_SetRotation(int, Vec3WA *); int EventRes_GetServantPakGroup(void *, int); void Event_RequestCharaPak(O *, int, int, int, int); }
 extern "C" void Event_ReloadServantEx(O *o, int kind)
 {
     A *a = Actor_FindByName(D_089BD878);
@@ -35,10 +35,10 @@ extern "C" void Event_ReloadServantEx(O *o, int kind)
             Var_Set(0x13, kind);
             x = 1;
         }
-        if (func_08961568()) {
+        if (BgField_IsCurrentServantName()) {
             Field_ReleaseMapResources();
             Field_ReleaseSubMapPak();
-            Field_RequestSubMapPak(func_08961608(), -1, kind);
+            Field_RequestSubMapPak(BgField_GetId(), -1, kind);
         }
         if (f20 & 2) {
             EventRes_ReleaseServantExPak(o->list);

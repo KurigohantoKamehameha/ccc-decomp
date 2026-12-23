@@ -9,7 +9,7 @@ struct Sv { char p[0xEA0]; float x, y, z, yaw; };
 struct Pt { float x, y, z; int w; int f10; float yaw; };
 extern GS g_GameState;
 extern Sv g_Save;
-void *func_08961778(void);
+void *BgField_GetDesign(void);
 Pt *func_088F5B60(void *, int);
 void Actor_SetPosVec(Actor *, const void *);
 void Actor_SetRotY(Actor *, float);
@@ -19,7 +19,7 @@ void *memcpy(void *, const void *, unsigned int);
 Actor *Actor_FindByKind(int);
 void func_0881FCA0(Actor *);
 void Actor_GetPos(Actor *, AVec *);
-void func_08961920(AVec *);
+void BgField_UpdateCurrentVisibility(AVec *);
 void func_0882A074(Actor *);
 inline void *Slot(S *s) { return Chara_GetSlot(s->f7C); }
 inline void Set(AVec *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }
@@ -28,7 +28,7 @@ inline void Copy(AVec *p, const float *f) { p->x = f[0]; p->y = f[1]; p->z = f[2
 inline void CopySlot(S *s, void *d) { void *q = Chara_GetSlot(s->f7C); memcpy(d, q, 0x20); }
 void func_088157E4(S *s)
 {
-    void *m = func_08961778();
+    void *m = BgField_GetDesign();
     s->actor->flags |= 0x5000;
     if (s->kind == 2)
         s->actor->flags |= 0x800000;
@@ -82,7 +82,7 @@ void func_088157E4(S *s)
     if (g_GameState.flags & 0x40) {
         AVec p;
         Actor_GetPos(s->actor, &p);
-        func_08961920(&p);
+        BgField_UpdateCurrentVisibility(&p);
     }
     func_0882A074(s->actor);
 }

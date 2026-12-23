@@ -11,7 +11,7 @@ struct Save { char p[0x24]; int f24; };
 extern "C" {
 extern Save g_Save;
 Actor *Actor_FindByKind(int); int func_0881C4E8(Actor *, int, int); int func_08821684(void); int FieldObj_CountByFlags(int, int); int func_0882171C(Actor *, int);
-void Flag_Set(int, int); int Flag_Get(int); void DungeonHud_PushLog(int, int, int, int, int); void DungeonHud_ClearLog(void); int Field_Get(void); void func_08967DF8(int);
+void Flag_Set(int, int); int Flag_Get(int); void DungeonHud_PushLog(int, int, int, int, int); void DungeonHud_ClearLog(void); int Field_Get(void); void FieldScene_RunSubScript(int);
 }
 inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
 extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
@@ -159,7 +159,7 @@ extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
             }
             case 18: {
                 int f = Field_Get();
-                if (f) func_08967DF8(f);
+                if (f) FieldScene_RunSubScript(f);
                 p++;
                 break;
             }

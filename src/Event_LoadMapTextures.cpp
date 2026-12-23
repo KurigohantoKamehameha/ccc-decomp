@@ -9,13 +9,13 @@ extern "C" {
 #endif
 s32 Event_IsPakReady();
 M2C_UNK Field_LoadMapTextures(s32);
-s32 func_08961568();
-s32 func_08961608();
+s32 BgField_IsCurrentServantName();
+s32 BgField_GetId();
 
 s32 Event_LoadMapTextures(void) {
     if (Event_IsPakReady() != 0) {
-        if (func_08961568() != 0) {
-            Field_LoadMapTextures(func_08961608());
+        if (BgField_IsCurrentServantName() != 0) {
+            Field_LoadMapTextures(BgField_GetId());
         }
         return 1;
     }

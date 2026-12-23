@@ -1,3 +1,3 @@
-extern "C" int func_0896BE8C();
-extern "C" int func_0896BF48();
-extern "C" int func_089578B4(void){ int r0 = func_0896BE8C(); if (r0 == 0) { return 0; } func_0896BF48(); return 0x1; }
+extern "C" int DemoScene_Create();
+extern "C" int DemoScene_Open();
+extern "C" int func_089578B4(void){ int r0 = DemoScene_Create(); if (r0 == 0) { return 0; } DemoScene_Open(); return 0x1; }

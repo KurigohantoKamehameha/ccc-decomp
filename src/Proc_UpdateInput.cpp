@@ -7,7 +7,7 @@ struct Node { Actor *a; Node *next; };
 struct Cam { char p0[0x50]; int view; char p54[0x2DC]; float x, y, z; char p33C[0x80]; int who; };
 struct List { char p0[0x910]; Node head; char p918[4]; Node head2; char p924[0x12EC]; };
 struct State { int f0, f4; };
-extern "C" { extern List g_ActorMgr[4]; extern State g_GameState; extern Cam *D_08A27468; int CharaRes_AllReady(void); void func_08817E7C(void); void func_08829D94(Actor *); void func_08829E4C(Actor *); int func_08805724(void); void func_0880BBD8(Actor *); void func_08808DB8(Actor *); Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3A *); Actor *func_088210D4(Actor *, float, int); int func_089682E8(void); void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); void func_088FC820(int *, V4 *, float *); int func_088F3584(int *, V4 *, float); void func_0882380C(Actor *); }
+extern "C" { extern List g_ActorMgr[4]; extern State g_GameState; extern Cam *D_08A27468; int CharaRes_AllReady(void); void func_08817E7C(void); void func_08829D94(Actor *); void func_08829E4C(Actor *); int func_08805724(void); void func_0880BBD8(Actor *); void func_08808DB8(Actor *); Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3A *); Actor *func_088210D4(Actor *, float, int); int Field_GetFlags(void); void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); void func_088FC820(int *, V4 *, float *); int func_088F3584(int *, V4 *, float); void func_0882380C(Actor *); }
 inline void Sub(Vec3A &o, const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" void Proc_UpdateInput(void)
 {
@@ -94,7 +94,7 @@ extern "C" void Proc_UpdateInput(void)
             a->stateFlags &= ~8;
             if (!(a->flags & 0x80) && !a->fE4)
             {
-                if (a->f70 == 5 && (!(0x800000 & func_089682E8()) || !func_08805724()))
+                if (a->f70 == 5 && (!(0x800000 & Field_GetFlags()) || !func_08805724()))
                     a->flags |= 4;
                 else
                     if (!(a->stateFlags & 0x8000000))
