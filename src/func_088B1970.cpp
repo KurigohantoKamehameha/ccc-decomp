@@ -9,8 +9,8 @@ int func_088BB838(int);
 int func_088B6CEC(void *);
 int Layout_IsMotionStop(void *);
 void Layout_PlayMotion(void *, int, int, int);
-void func_089A40F0(void *, int);
-void func_089A40B0(void *, const char *, int);
+void StatusMenu_SetPhase(void *, int);
+void StatusMenu_SetState(void *, const char *, int);
 void func_088BACA4(void *, int, int, int);
 int Se_Play(int);
 void func_088B1970(S *s)
@@ -25,13 +25,13 @@ void func_088B1970(S *s)
                 if (s->fAC == 1) {
                     s->fAC = 0;
                     Layout_PlayMotion(s->lay, 2, 0, 0);
-                    func_089A40F0(s->seq, 1);
+                    StatusMenu_SetPhase(s->seq, 1);
                 } else
                     ok = 1;
             }
             if (ok == 1) {
                 Se_Play(5);
-                func_089A40B0(s->seq, D_089BACD8, 0);
+                StatusMenu_SetState(s->seq, D_089BACD8, 0);
             } else
                 Se_Play(5);
         } else if (func_088BB4C0(0) || func_088BB508(0)) {
@@ -43,7 +43,7 @@ void func_088B1970(S *s)
                     Layout_PlayMotion(s->lay, 3, 0, 0);
                     s->fA4 = 0;
                 }
-                func_089A40F0(s->seq, 1);
+                StatusMenu_SetPhase(s->seq, 1);
                 Se_Play(0x2D);
             }
         } else if (func_088BB2F8(0)) {
@@ -59,7 +59,7 @@ void func_088B1970(S *s)
                     ok = 1;
                 }
                 if (ok) {
-                    func_089A40F0(s->seq, 1);
+                    StatusMenu_SetPhase(s->seq, 1);
                     Se_Play(0xF);
                 }
             }
@@ -81,7 +81,7 @@ void func_088B1970(S *s)
                 s->fA8 = 0;
         }
         if (Layout_IsMotionStop(s->lay))
-            func_089A40F0(s->seq, 0);
+            StatusMenu_SetPhase(s->seq, 0);
         break;
     }
 }

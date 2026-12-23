@@ -35,9 +35,9 @@ extern int Layout_IsMotionStop(Layout *);
 extern int func_088B6CEC(Layout *);
 extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
 extern void func_08879F28(Gallery *, int);
-extern void func_089A0CE0(Sequence *, const GallerySelection *);
-extern void func_089A0CD8(Sequence *, int);
-extern void func_089A0C98(Sequence *, const StateHandler *, unsigned char);
+extern void Gallery_SetParam(Sequence *, const GallerySelection *);
+extern void Gallery_SetPhase(Sequence *, int);
+extern void Gallery_SetState(Sequence *, const StateHandler *, unsigned char);
 }
 
 namespace {
@@ -76,8 +76,8 @@ extern "C" void func_08879C3C(Gallery *gallery)
         selection.variant = gallery->sequence.selection.variant;
         selection.active = 0;
         Sequence *sequence = &gallery->sequence;
-        func_089A0CE0(sequence, &selection);
-        func_089A0CD8(sequence, 1);
+        Gallery_SetParam(sequence, &selection);
+        Gallery_SetPhase(sequence, 1);
         break;
     }
     case 1: {
@@ -94,15 +94,15 @@ extern "C" void func_08879C3C(Gallery *gallery)
             selection.second = selection.motion;
             selection.option = selection.index;
             func_08879F28(gallery, selection.index);
-            func_089A0CE0(&gallery->sequence, &selection);
+            Gallery_SetParam(&gallery->sequence, &selection);
         }
         if (Layout_IsMotionStop(layout)) {
             TransitionSelection next(gallery->sequence.selection);
             next.selection.active = 1;
             Sequence *sequence = &gallery->sequence;
-            func_089A0CE0(sequence, &next.selection);
+            Gallery_SetParam(sequence, &next.selection);
             Layout_TryPlayMotion(layout, 1, 1, 0);
-            func_089A0C98(sequence, &D_089B5358, 0);
+            Gallery_SetState(sequence, &D_089B5358, 0);
         }
         break;
     }

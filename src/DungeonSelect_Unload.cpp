@@ -11,7 +11,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_089A4594(void *, M2C_UNK *, M2C_UNK);
+M2C_UNK DungeonSelect_SetState(void *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK D_089BC790;
 extern s32 g_Sound;
 
@@ -24,7 +24,7 @@ void DungeonSelect_Unload(void *arg0) {
     ResTable_Remove(0x42E);
     LayoutRes_Unload(0x42F);
     LayoutRes_Unload(0x42E);
-    func_089A4594(((void *)((s8 *)arg0 + 0x110)), &D_089BC790, 0);
+    DungeonSelect_SetState(((void *)((s8 *)arg0 + 0x110)), &D_089BC790, 0);
 }
 
 #ifdef __cplusplus

@@ -9,8 +9,8 @@ extern int D_089BAB08;
 extern int D_08A29A48;
 extern int D_08A2CB18;
 void func_0890F160(int param_1,int param_2);
-undefined4 * func_089A3D5C(undefined4 *param_1);
-void func_089A3EB4(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
+undefined4 * StaffRollState_Ctor(undefined4 *param_1);
+void StaffRoll_SetState(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
 int StaffRoll_Ctor(int param_1)
 
@@ -22,7 +22,7 @@ int StaffRoll_Ctor(int param_1)
   *(undefined **)(param_1 + 0x44) = &D_08A2CB18;
   Layout_Init(param_1 + 0x50);
   Layout_Init(param_1 + 0xb0);
-  func_089A3D5C(param_1 + 0x110);
+  StaffRollState_Ctor(param_1 + 0x110);
   *(undefined4 *)(param_1 + 0x128) = 0;
   *(undefined4 *)(param_1 + 300) = 0;
   *(undefined4 *)(param_1 + 0x14c) = 0;
@@ -35,6 +35,6 @@ int StaffRoll_Ctor(int param_1)
   } while (uVar2 < 7);
   List_PushBack(D_08A29A48,param_1);
   func_0890F160(param_1,2);
-  func_089A3EB4(param_1 + 0x110,&D_089BAB08,0);
+  StaffRoll_SetState(param_1 + 0x110,&D_089BAB08,0);
   return param_1;
 }

@@ -2,17 +2,17 @@ extern "C" {
 #include "game/name_request.h"
 struct S { char p[0x60]; char lay[0x248]; char seq[0x10]; int state; NameRequest req; };
 extern const char D_089B7FA8[1];
-void func_089A2380(void *, int); void func_089A2314(void *, const char *, int); void Layout_PlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); void func_088B6D5C(void *);
+void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); void func_088B6D5C(void *);
 int func_088BB204(int); int func_088BB4C0(int); int func_088BB430(int); int func_088BB508(int); int func_088BB478(int);
 void func_088910A4(S *s)
 {
     switch (s->state) {
     case 0:
-        func_089A2380(s->seq, 1);
+        NameEntry_SetPhase(s->seq, 1);
         break;
     case 1:
         if (func_088BB204(3)) {
-            func_089A2380(s->seq, 3);
+            NameEntry_SetPhase(s->seq, 3);
             NameRequest r = s->req;
             if (r.index == 0)
                 Layout_PlayMotion(s->lay, 1, 1, 0);
@@ -23,8 +23,8 @@ void func_088910A4(S *s)
             if (r.index == 1) {
                 r.index = 0;
                 Layout_PlayMotion(s->lay, 3, 1, 0);
-                func_089A2388(s->seq, &r);
-                func_089A2380(s->seq, 2);
+                NameEntry_SetParam(s->seq, &r);
+                NameEntry_SetPhase(s->seq, 2);
                 Se_Play(2);
             }
         } else if (func_088BB508(0) || func_088BB478(0)) {
@@ -32,8 +32,8 @@ void func_088910A4(S *s)
             if (r.index == 0) {
                 r.index = 1;
                 Layout_PlayMotion(s->lay, 2, 1, 0);
-                func_089A2388(s->seq, &r);
-                func_089A2380(s->seq, 2);
+                NameEntry_SetParam(s->seq, &r);
+                NameEntry_SetPhase(s->seq, 2);
                 Se_Play(2);
             }
         }
@@ -69,13 +69,13 @@ void func_088910A4(S *s)
                 }
             }
             if (!moved && Layout_IsMotionStop(s->lay) == 1)
-                func_089A2380(s->seq, 1);
-            func_089A2388(s->seq, &r);
+                NameEntry_SetPhase(s->seq, 1);
+            NameEntry_SetParam(s->seq, &r);
             break;
         }
     case 3:
         if (Layout_IsMotionStop(s->lay) == 1)
-            func_089A2314(s->seq, D_089B7FA8, 0);
+            NameEntry_SetState(s->seq, D_089B7FA8, 0);
         break;
     }
 }

@@ -3,7 +3,7 @@ extern "C" {
 struct Info { int a; unsigned char b; };
 struct S { char p[0x50]; char lay[0x60]; char seq[0x10]; int state; Info info; char fCC[0x14]; char fE0[0x100]; int f1E0, f1E4, f1E8; };
 extern const char D_089BA240[1];
-void Layout_PlayMotion(void *, int, int, int); void func_089A38E8(void *, int); void func_089A38A8(void *, const char *, int); void func_089A38F0(void *, Info *);
+void Layout_PlayMotion(void *, int, int, int); void SvtSelect_SetPhase(void *, int); void SvtSelect_SetState(void *, const char *, int); void SvtSelect_SetParam(void *, Info *);
 int func_088BB204(int); int func_088BAF50(int *, int, int); void Var_Set(int, int); void func_0887402C(void *, int); void func_08874024(void *, int); void func_088740C8(void *, int); void func_08873E34(void *, void *, int); void *Chunk_Find(void *, int);
 inline void Serv(int v) { g_Save.f24 = v; g_Save.f38 = v; }
 void func_088A5150(S *s)
@@ -41,12 +41,12 @@ void func_088A5150(S *s)
                 id = 11;
             }
             func_08873E34(s->fE0, Chunk_Find(s->fCC, id), 0);
-            func_089A38E8(s->seq, 1);
+            SvtSelect_SetPhase(s->seq, 1);
         } else {
             int r = func_088BAF50(&cur, 3, 0);
             if (r == 2) {
                 info.a = cur;
-                func_089A38F0(s->seq, &info);
+                SvtSelect_SetParam(s->seq, &info);
                 if (prev == 0 && cur == 1)
                     Layout_PlayMotion(s->lay, 1, 1, 0);
                 else if (prev == 1 && cur == 2)
@@ -57,7 +57,7 @@ void func_088A5150(S *s)
                     Layout_PlayMotion(s->lay, 4, 1, 0);
             } else if (r == 1) {
                 info.a = cur;
-                func_089A38F0(s->seq, &info);
+                SvtSelect_SetParam(s->seq, &info);
                 if (prev == 0 && cur == 3)
                     Layout_PlayMotion(s->lay, 5, 1, 0);
                 else if (prev == 3 && cur == 2)
@@ -73,11 +73,11 @@ void func_088A5150(S *s)
         int r = s->f1E0;
         if (r == 3) {
             if (s->f1E4 == 0)
-                func_089A38A8(s->seq, D_089BA240, 0);
+                SvtSelect_SetState(s->seq, D_089BA240, 0);
             else
-                func_089A38E8(s->seq, 0);
+                SvtSelect_SetPhase(s->seq, 0);
         } else if (r == 0) {
-            func_089A38E8(s->seq, 0);
+            SvtSelect_SetPhase(s->seq, 0);
         }
         break;
     }

@@ -15,8 +15,8 @@ extern "C" {
 M2C_UNK OptionMenu_SetStageParts(void *);
 s32 func_0890B2F0();
 M2C_UNK func_0890B758(s32);
-M2C_UNK func_089A264C(void *, M2C_UNK *, M2C_UNK);
-M2C_UNK func_089A268C(void *, M2C_UNK);
+M2C_UNK OptionMenu_SetState(void *, M2C_UNK *, M2C_UNK);
+M2C_UNK OptionMenu_SetPhase(void *, M2C_UNK);
 extern M2C_UNK D_089B8650;
 
 void OptionMenu_UpdateOpen(void *arg0) {
@@ -26,12 +26,12 @@ void OptionMenu_UpdateOpen(void *arg0) {
     switch (temp_a0) {
     case 0:
         Layout_PlayMotion(((void *)((s8 *)arg0 + 0x50)), 1, 1, 0);
-        func_089A268C(((void *)((s8 *)arg0 + 0x85C)), 1);
+        OptionMenu_SetPhase(((void *)((s8 *)arg0 + 0x85C)), 1);
         func_0890B758((g_Save.config.f58 != 0) & 0xFF);
         break;
     case 1:
         if ((Layout_IsMotionStop(((void *)((s8 *)arg0 + 0x50))) != 0) && (func_0890B2F0() == 0)) {
-            func_089A264C(((void *)((s8 *)arg0 + 0x85C)), &D_089B8650, 0);
+            OptionMenu_SetState(((void *)((s8 *)arg0 + 0x85C)), &D_089B8650, 0);
         }
         break;
     }

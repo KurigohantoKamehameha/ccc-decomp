@@ -31,7 +31,7 @@ void func_08890308(NameScreen *s)
             memcpy(&request.last[s->last * 2], D_08A28C44, 2);
             --s->last;
         }
-        func_089A2388(s->state, &request);
+        NameEntry_SetParam(s->state, &request);
         Se_Play(5);
     }
 }

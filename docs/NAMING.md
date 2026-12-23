@@ -20,14 +20,14 @@ code is on each side. "Unnamed fields" counts names such as `f1C`, once per file
 
 | Packet | Range (end not included) | Contents | Unnamed functions | Files with their own structs | Unnamed fields | Status |
 |---|---|---|---|---|---|---|
-| B1 | 088BD700-088D5C00 | Dungeon UI | 234 | 239 | 682 | |
+| B1 | 088BD700-088D5C00 | Dungeon UI | 234 | 239 | 682 | in progress |
 | B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | in progress |
 | B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | |
 | B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | |
 | B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | in progress |
 | B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | |
 | B7 | 08959000-0896DDD4 | Field and dungeon runtime, game flow | 479 | 208 | 558 | |
-| B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | |
+| B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | in progress |
 | | | **Total** | **2646** | **1842** | **3992** | |
 
 Range B skips the libraries (0896DDD4-0899EFF8). B8 is mostly copies of a few templates. The line between B3 and B4 is

@@ -34,7 +34,7 @@ struct Panel {
 };
 extern "C" char D_089B8F94[1];
 extern "C" const char *D_08A28D9C;
-extern "C" void func_089A2CE8(void *, Panel *);
+extern "C" void SaveMenu_CallState(void *, Panel *);
 extern "C" void func_088BA8B8(void *);
 extern "C" void Layout_Update(Layout *);
 extern "C" void func_08874300(void *);
@@ -43,7 +43,7 @@ extern "C" void func_0889ABC8();
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Menu_UpdateRowIcons(Panel *panel)
 {
-    func_089A2CE8(panel->sequence, panel);
+    SaveMenu_CallState(panel->sequence, panel);
     if (panel->mode == 4)
         func_088BA8B8(panel->widget);
     Layout_Update(&panel->layout);

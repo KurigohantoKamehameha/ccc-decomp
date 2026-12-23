@@ -33,8 +33,8 @@ int InfoMatPop_IndexToId(int);
 int InfoMatPop_IdToIndex(int);
 void *func_0887C3AC(int);
 void InfoMatrix_InitGroups(void *, int, void *);
-void func_089A0FF4(void *, const Sel *);
-void func_089A0FAC(void *, const char *, int);
+void InfoMatrix_SetParam(void *, const Sel *);
+void InfoMatrix_SetState(void *, const char *, int);
 }
 struct Ind { char p[0x24]; int n; char q[0x38];
     void SetC(Color c) { for (int i = 0; i < n; i++) func_088B7D88(this, i, c.v); }
@@ -154,7 +154,7 @@ extern "C" void func_08883168(S *s)
         } else
             func_0887CE44(s, 0);
         sel.e = true;
-        func_089A0FF4(&s->st, &sel);
+        InfoMatrix_SetParam(&s->st, &sel);
         func_0887D7E0(s);
     }
     for (int i = 0; i < 8; i++) {
@@ -162,5 +162,5 @@ extern "C" void func_08883168(S *s)
         if (d)
             InfoMatrix_InitGroups(&s->g[i], i, d);
     }
-    func_089A0FAC(&s->st, D_089B6488, 0);
+    InfoMatrix_SetState(&s->st, D_089B6488, 0);
 }

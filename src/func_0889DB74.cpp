@@ -3,15 +3,15 @@ struct Screen { char p0[0x50]; char a[0x60], b[0x60], c[0x120]; char seq[0xE0]; 
 extern "C" {
 extern Res D_08B65540;
 extern const char D_089B9220[1];
-void func_0889CBF8(void *); void func_089A32F8(void *); void Layout_Release(void *); void File_Free(int); void FileRef_Free(void *);
-void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); void func_089A3080(void *, const char *, int);
+void func_0889CBF8(void *); void IntRing_Clear(void *); void Layout_Release(void *); void File_Free(int); void FileRef_Free(void *);
+void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); void Sg_SetState(void *, const char *, int);
 void func_0889DB74(Screen *s)
 {
     func_0889CBF8(s->label);
-    func_089A32F8(s->l0);
-    func_089A32F8(s->l1);
-    func_089A32F8(s->l2);
-    func_089A32F8(s->l3);
+    IntRing_Clear(s->l0);
+    IntRing_Clear(s->l1);
+    IntRing_Clear(s->l2);
+    IntRing_Clear(s->l3);
     Layout_Release(s->c);
     Layout_Release(s->b);
     Layout_Release(s->a);
@@ -36,6 +36,6 @@ void func_0889DB74(Screen *s)
     LayoutRes_Unload(0x42B);
     LayoutRes_Unload(0x42A);
     LayoutRes_Unload(0x429);
-    func_089A3080(s->seq, D_089B9220, 0);
+    Sg_SetState(s->seq, D_089B9220, 0);
 }
 }

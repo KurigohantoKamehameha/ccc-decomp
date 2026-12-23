@@ -3,12 +3,12 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
 void func_088AF710(void);
-void func_089A3DCC(void *, int);
+void StaffRoll_CallState(void *, int);
 M2C_UNK Layout_Update(s32);
 void func_088AF750(s32 arg0)
 {
   int new_var;
-  func_089A3DCC(arg0 + 0x110, arg0);
+  StaffRoll_CallState(arg0 + 0x110, arg0);
   Layout_Update(arg0 + 0x50);
   new_var = 0x124;
   Layout_Update(arg0 + 0xB0);

@@ -4,7 +4,7 @@ struct Named { const char *name; int id; };
 struct S { char p[0x50]; char l0[0x60]; char l1[0x24]; int fD4; char q[0x38]; Surface a[10], b[10], c[2]; char f7F0[0x6C]; char seq[0x10]; int state; unsigned char f870; char r[0x47]; int f8B8; };
 extern const char D_089B8958[1], D_089B86E8[1], D_089B8968[1], D_089B8870[1], D_089B889C[1], D_089B888C[1], D_089B88BC[1], D_089B88AC[1], D_089B887C[1], D_089B8628[1];
 extern const char *D_08A28CB0, *D_08A28CB4; extern int D_08A2933C;
-void func_089A268C(void *, int); void func_089A264C(void *, const char *, int); void func_08894A9C(S *); void Layout_Setup(void *, int, int, int, bool, bool); void Layout_SetFlags(void *, int); void func_088B81F8(void *, int); void MenuIndicator_Init(void *);
+void OptionMenu_SetPhase(void *, int); void OptionMenu_SetState(void *, const char *, int); void func_08894A9C(S *); void Layout_Setup(void *, int, int, int, bool, bool); void Layout_SetFlags(void *, int); void func_088B81F8(void *, int); void MenuIndicator_Init(void *);
 int Layout_FindPart(void *, const char *); int Layout_SetPart(void *, int, int); void func_088B6E48(void *, const char *, int); void Layout_PlayMotion(void *, int, bool, int); void Layout_ShowPart(void *, int, int); void OptionMenu_SetStageParts(S *); int Layout_IsMotionStop(void *);
 void func_088965D4(S *s)
 {
@@ -12,7 +12,7 @@ void func_088965D4(S *s)
     case 0:
         unsigned char *ready = &s->f870;
         if (*ready == 1)
-            func_089A268C(s->seq, 1);
+            OptionMenu_SetPhase(s->seq, 1);
         break;
     case 1:
         func_08894A9C(s);
@@ -39,14 +39,14 @@ void func_088965D4(S *s)
         Layout_PlayMotion(m, 0, 1, 0);
         for (int i = 0; i < s->fD4; i++)
             Layout_ShowPart(m, i, 0);
-        func_089A268C(s->seq, 2);
+        OptionMenu_SetPhase(s->seq, 2);
         break;
     case 2:
         OptionMenu_SetStageParts(s);
         if (Layout_IsMotionStop(s->l0) == 1) {
             for (int i = 0; i < s->fD4; i++)
                 Layout_ShowPart(s->l1, i, 1);
-            func_089A264C(s->seq, D_089B8628, 0);
+            OptionMenu_SetState(s->seq, D_089B8628, 0);
         }
         break;
     }

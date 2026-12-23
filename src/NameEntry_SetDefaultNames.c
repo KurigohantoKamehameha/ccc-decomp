@@ -3,7 +3,7 @@
 extern int func_088BB34C(int);
 extern int sprintf(char *, const char *, ...);
 extern const char D_089B847C[1], D_089B8488[1], D_089B8494[1], D_089B84A0[1], D_089B7FD0[1];
-extern void func_089A2314(void *, const char *, void *);
+extern void NameEntry_SetState(void *, const char *, void *);
 
 void NameEntry_SetDefaultNames(NameScreen *s)
 {
@@ -25,7 +25,7 @@ void NameEntry_SetDefaultNames(NameScreen *s)
             sprintf(request.nick, D_089B8494);
         else
             sprintf(request.nick, D_089B84A0);
-        func_089A2388(s->state, &request);
-        func_089A2314(s->state, D_089B7FD0, 0);
+        NameEntry_SetParam(s->state, &request);
+        NameEntry_SetState(s->state, D_089B7FD0, 0);
     }
 }

@@ -3,13 +3,13 @@ struct Pad { int f[0x20]; };
 struct Pos { int row, col; };
 struct S { char p[0x60]; char lay[0x190]; char bar[0x9C]; char f28C[0x10]; int f29C, f2A0, f2A4; char seq[0x48]; char f2F0[0x20]; Pos cur, prev; char q[0x18]; int f338, f33C; unsigned char f340; unsigned char f341; unsigned char f342; };
 extern Pad g_Pad; extern const char D_089B7FB8[1], D_089B8364[1], D_089B8354[1];
-int func_089A2444(void *, const char *); int func_0890E9E8(Pad *, int); void Se_Play(int); int func_0888FBAC(S *, int, int *); void func_0889CCF4(void *, int); void func_0889CCBC(void *, int); void func_0889CCA4(void *); void func_0889CCB0(void *); int func_089A20B0(void *, int); int func_08890978(S *); void Layout_ShowPartNamed(void *, const char *, int); void func_088B7218(void *, const char *, void *);
+int NameEntry_IsState(void *, const char *); int func_0890E9E8(Pad *, int); void Se_Play(int); int func_0888FBAC(S *, int, int *); void func_0889CCF4(void *, int); void func_0889CCBC(void *, int); void func_0889CCA4(void *); void func_0889CCB0(void *); int CharTable_GetRowLength(void *, int); int func_08890978(S *); void Layout_ShowPartNamed(void *, const char *, int); void func_088B7218(void *, const char *, void *);
 }
 inline int Abs(int x) { int r = x; if ((float)r < 0.0f) r = -x; return r; }
 inline bool Same(const Pos &a, const Pos &b) { return a.row == b.row && a.col == b.col; }
 extern "C" void func_088928D4(S *s)
 {
-    if (func_089A2444(s->seq, D_089B7FB8))
+    if (NameEntry_IsState(s->seq, D_089B7FB8))
         return;
     if (s->f342)
         return;
@@ -51,7 +51,7 @@ extern "C" void func_088928D4(S *s)
                 moved = 1;
                 if (s->cur.col >= 5) {
                     s->cur.col = 4;
-                    if (func_089A20B0(s->f28C, r[0]) >= 100) {
+                    if (CharTable_GetRowLength(s->f28C, r[0]) >= 100) {
                         if (s->cur.col >= 4) {
                             s->f29C++;
                             int max = func_08890978(s);

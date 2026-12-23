@@ -7,7 +7,7 @@ struct Pair { Surface a, b; };
 struct Data { int a, b, c, d, e, f; unsigned char g; };
 struct S { char p[0x50]; char l50[0x60]; Row row[6]; Pair pair[2]; char f970[0x80]; char f9F0[0x9C]; char fA8C[0x10]; int fA9C; Data d; int fABC; };
 extern "C" {
-void func_089A15AC(void *, int);
+void ItemMenu_SetPhase(void *, int);
 void Layout_Setup(void *, int, int, int, bool, bool);
 extern const PartRef D_089B757C[7];
 extern const char *D_08A28B50[4];
@@ -24,7 +24,7 @@ void func_0889CAA4(void *, float, float, int, int, float, int, int);
 void func_0889CF2C(void *);
 int Layout_IsMotionStop(void *);
 extern const PMF D_089B7398;
-void func_089A156C(void *, const PMF &, bool);
+void ItemMenu_SetState(void *, const PMF &, bool);
 }
 inline void I13(Surface *f, int id) { Surface_SetResource(f, id); f->f38 = 1; f->f28 = 13; f->Dark(); }
 inline void I14(Surface *f, int id) { Surface_SetResource(f, id); f->f38 = 1; f->f28 = 14; f->Dark(); }
@@ -39,7 +39,7 @@ extern "C" void func_08887BD8(S *s)
     switch (s->fA9C) {
     case 0: {
         Data *d = &s->d;
-        if (d->g == 1) func_089A15AC(s->fA8C, 1);
+        if (d->g == 1) ItemMenu_SetPhase(s->fA8C, 1);
         break;
     }
     case 1: {
@@ -63,11 +63,11 @@ extern "C" void func_08887BD8(S *s)
         float h = (float)n;
         func_0889CAA4(s->f9F0, 126.0f, h * 21.0f, 0xFFBA8914, 0xFF293E00, h, 1, 14);
         func_0889CF2C(s->f9F0);
-        func_089A15AC(s->fA8C, 2);
+        ItemMenu_SetPhase(s->fA8C, 2);
         break;
     }
     case 2:
-        if (Layout_IsMotionStop(s->l50) == 1) func_089A156C(s->fA8C, D_089B7398, false);
+        if (Layout_IsMotionStop(s->l50) == 1) ItemMenu_SetState(s->fA8C, D_089B7398, false);
         break;
     }
 }

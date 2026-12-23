@@ -1,4 +1,4 @@
-extern "C" { void *Mem_New(unsigned); void *func_0890AC1C(void *); void *func_088FAA7C(void *); void *func_0890776C(void *); void *func_0890A708(void *); void *func_088E3B70(void *); void *__vec_new(int, int, int, void (*)(void)); void func_089A4F34(void); }
+extern "C" { void *Mem_New(unsigned); void *func_0890AC1C(void *); void *func_088FAA7C(void *); void *func_0890776C(void *); void *func_0890A708(void *); void *func_088E3B70(void *); void *__vec_new(int, int, int, void (*)(void)); void FieldModelInstance_Ctor(void); }
 struct T1 { int w[9]; T1() { func_0890AC1C(this); } };
 struct T2 { int w[2]; T2() { func_088FAA7C(this); } };
 struct T3 { int w[2]; T3() { func_0890776C(this); } };
@@ -10,7 +10,7 @@ extern "C" { extern const char D_089BDBA0[], D_089BDBAC[], D_089BDBB4[], D_089BD
 extern "C" Obj *FieldModel_New(char *name, int n, short flags, unsigned fl, float f)
 {
     Obj *o = new Obj;
-    o->f0 = (Mdl *)__vec_new(0, n, 0x240, func_089A4F34);
+    o->f0 = (Mdl *)__vec_new(0, n, 0x240, FieldModelInstance_Ctor);
     o->f58.w[3] = 0;
     if (flags & 0x10) fl |= 0x10;
     if (flags & 0x20) fl |= 8;

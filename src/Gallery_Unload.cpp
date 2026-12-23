@@ -12,7 +12,7 @@ extern "C" {
 #endif
 M2C_UNK FileRef_Free(M2C_UNK *);
 M2C_UNK ResTable_Remove(M2C_UNK);
-M2C_UNK func_089A0C98(s32, M2C_UNK *, M2C_UNK);
+M2C_UNK Gallery_SetState(s32, M2C_UNK *, M2C_UNK);
 extern M2C_UNK D_089B53A0;
 extern M2C_UNK D_08B64F98;
 
@@ -24,7 +24,7 @@ void Gallery_Unload(s32 arg0) {
     TexBank_Free(0x2EE);
     ResTable_Remove(0x447);
     LayoutRes_Unload(0x448);
-    func_089A0C98(arg0 + 0x100, &D_089B53A0, 0);
+    Gallery_SetState(arg0 + 0x100, &D_089B53A0, 0);
 }
 
 #ifdef __cplusplus

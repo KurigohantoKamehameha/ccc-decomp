@@ -1,6 +1,6 @@
 struct Scr { char p[0x44]; void *vtable; };
-extern "C" { extern char D_08A2C858[1]; void func_0889CBF8(void *); void func_089A1E98(void *); void Layout_Release(void *); void NameEntry_Unload(void *);
-void func_089A2200(void *, int); void func_089A1CE0(void *, int); void FileBuf_Dtor(void *, int); void func_0889C9E0(void *, int); void PopupDialog_Dtor(void *, int);
+extern "C" { extern char D_08A2C858[1]; void func_0889CBF8(void *); void CharTable_Clear(void *); void Layout_Release(void *); void NameEntry_Unload(void *);
+void NameEntryState_Dtor(void *, int); void CharTable_Dtor(void *, int); void FileBuf_Dtor(void *, int); void func_0889C9E0(void *, int); void PopupDialog_Dtor(void *, int);
 void Layout_Delete(void *, int); void func_08890BCC(void *, int); void List_Release(void *, int); void Mem_Free(void *); }
 struct H { int flags; char *self; H(char *s, int f) { self = s; flags = f; } };
 extern "C" void func_0888F088(char *self, int flags)
@@ -16,15 +16,15 @@ extern "C" void func_0888F088(char *self, int flags)
         func_0889CBF8(a);
         q = h.self;
         char *c = q + 0x28C;
-        func_089A1E98(c);
+        CharTable_Clear(c);
         q = h.self;
         char *l = q + 0x60;
         Layout_Release(l);
         q = h.self;
         NameEntry_Unload(q);
         q = h.self;
-        func_089A2200(q + 0x2A8, 2);
-        func_089A1CE0(c, 2);
+        NameEntryState_Dtor(q + 0x2A8, 2);
+        CharTable_Dtor(c, 2);
         q = h.self;
         FileBuf_Dtor(q + 0x280, 2);
         func_0889C9E0(a, 2);

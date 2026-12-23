@@ -6,7 +6,7 @@ struct S { char p[0x240]; char lay[0xA70]; char seq[0x14]; int sel[2]; char q[0x
 extern const char D_089BA390[1], D_089BA534[1], D_089BA540[1], D_089BA54C[1];
 extern const char *D_08A28FB0, *D_08A28FB4, *D_08A28FB8;
 extern Size D_08B64F60;
-int func_089A3C7C(void *, const char *);
+int Shop_IsState(void *, const char *);
 const char *Chunk_Find(void *, int);
 void Layout_DrawTextNamed(void *, const char *, const Size *, const char *, const Pos *, int, unsigned int, unsigned int, unsigned char);
 void func_088B7AE0(void *, const char *, Color4);
@@ -27,7 +27,7 @@ inline void Item2(void *lay, const char *const &name, const Size *size, const ch
 }
 void func_088A78D8(S *s)
 {
-    if (func_089A3C7C(s->seq, D_089BA390)) {
+    if (Shop_IsState(s->seq, D_089BA390)) {
         int *sel = s->sel;
         const char *text = Chunk_Find(s->chunk, 0);
         if (text)

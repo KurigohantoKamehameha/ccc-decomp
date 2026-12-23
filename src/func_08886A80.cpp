@@ -10,7 +10,7 @@ extern const PartRef D_089B7264[5];
 extern Assets D_08B64FF0;
 extern GameState g_GameState;
 void Pak_Request(const char *, int, int, int, int);
-void func_089A12B8(void *, int);
+void InfoMatPop_SetPhase(void *, int);
 int Pak_PendingCount(void);
 bool InfoMatPop_LoadAssets(void);
 void Layout_Setup(void *, int, int, int, bool, bool);
@@ -41,16 +41,16 @@ switch (s->st.f10)
 {
 case 0:
 Pak_Request(D_089B7200, 0, -1, 0, 0);
-func_089A12B8(&s->st, 1);
+InfoMatPop_SetPhase(&s->st, 1);
 break;
 case 1:
 if (Pak_PendingCount() == 0)
 {
 if (InfoMatPop_LoadAssets())
-func_089A12B8(&s->st, 2);
+InfoMatPop_SetPhase(&s->st, 2);
 else
 {
-func_089A12B8(&s->st, 6);
+InfoMatPop_SetPhase(&s->st, 6);
 }
 }
 break;
@@ -95,7 +95,7 @@ n = Cap(n); { k = n; for (int i = 0; i < k; i++) { if (n == 4) Surface_SetResour
 FileRef_Set(s->f208, D_08B64FF0.a, D_08B64FF0.b);
 GameState_Set(1);
 g_GameState.On(0x20000000);
-func_089A12B8(&s->st, 3);
+InfoMatPop_SetPhase(&s->st, 3);
 break;
 }
 case 3:
@@ -104,7 +104,7 @@ Se_Play(0x19);
 if (Layout_IsMotionStop(s->l50) == 1)
 {
 Layout_TryPlayMotion(s->l50, 1, 1, 0);
-func_089A12B8(&s->st, 4);
+InfoMatPop_SetPhase(&s->st, 4);
 }
 case 4:
 if (s->f218 > 0)
@@ -118,7 +118,7 @@ if (func_088BB204(-1))
 if (s->f218 <= 0)
 {
 Layout_PlayMotion(s->l50, 2, 1, 0);
-func_089A12B8(&s->st, 5);
+InfoMatPop_SetPhase(&s->st, 5);
 Se_Play(3);
 }
 }
@@ -129,13 +129,13 @@ if (Layout_IsMotionStop(s->l50) == 1)
 g_GameState.Off(0x20000000);
 GameState_Set(0);
 Layout_Release(s->l50);
-func_089A12B8(&s->st, 6);
+InfoMatPop_SetPhase(&s->st, 6);
 }
 break;
 case 6:
 InfoMatPop_Unload();
 Pak_Release(D_089B72AC);
-func_089A12B8(&s->st, 7);
+InfoMatPop_SetPhase(&s->st, 7);
 break;
 case 7:
 InfoMatPop_Close();

@@ -6,8 +6,8 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 extern int D_089B9518;
-undefined4 func_089A3370(int *param_1,undefined4 *param_2,uint param_3);
-void func_089A346C(int *param_1);
+undefined4 IntRing_Get(int *param_1,undefined4 *param_2,uint param_3);
+void IntRing_RotateBack(int *param_1);
 
 void func_0889E3A4(int param_1)
 
@@ -17,14 +17,14 @@ void func_0889E3A4(int param_1)
   undefined *puVar3;
   undefined4 local_20;
 
-  func_089A346C(param_1 + 0x36a0);
-  func_089A346C(param_1 + 14000);
+  IntRing_RotateBack(param_1 + 0x36a0);
+  IntRing_RotateBack(param_1 + 14000);
   iVar2 = 0;
   ppuVar1 = &D_089B9518;
   do {
     puVar3 = *ppuVar1;
     local_20 = 0xffffffff;
-    func_089A3370(param_1 + 14000,&local_20,iVar2);
+    IntRing_Get(param_1 + 14000,&local_20,iVar2);
     Layout_SetPartNamed(param_1 + 0x50,puVar3,local_20);
     iVar2 = iVar2 + 1;
     ppuVar1 = ppuVar1 + 2;

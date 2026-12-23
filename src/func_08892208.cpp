@@ -4,7 +4,7 @@ extern "C" {
 }
 extern "C" {
 extern int D_08A29338;
-void Layout_PlayMotion(void *, int, unsigned char, unsigned char); int Layout_IsMotionStop(void *); void Layout_SetFlags(void *, int); void func_089A2380(void *, int);
+void Layout_PlayMotion(void *, int, unsigned char, unsigned char); int Layout_IsMotionStop(void *); void Layout_SetFlags(void *, int); void NameEntry_SetPhase(void *, int);
 int strlen(const char *); void func_088064D0(int); int func_08823EF8(int); int func_08823C58(void *, int);
 }
 struct Names { char a[12], b[12], c[12]; };
@@ -27,7 +27,7 @@ extern "C" void func_08892208(S *s)
     switch (s->state) {
     case 0:
         Layout_PlayMotion(s->lay, 6, 0, 0);
-        func_089A2380(s->seq, 1);
+        NameEntry_SetPhase(s->seq, 1);
         break;
     case 1:
         H l;
@@ -36,13 +36,13 @@ extern "C" void func_08892208(S *s)
         void *q = l.p;
         if (e == 1) {
             Layout_SetFlags(q, D_08A29338);
-            func_089A2380(s->seq, 2);
+            NameEntry_SetPhase(s->seq, 2);
         }
         break;
     case 2:
         r = s->req;
         r.y = 1;
-        func_089A2388(s->seq, &r);
+        NameEntry_SetParam(s->seq, &r);
         Save *sv = &g_Save;
         Names *nm = (Names *)sv->familyName;
         func_088064D0(r.index);

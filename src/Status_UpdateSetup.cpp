@@ -25,8 +25,8 @@ extern "C" void Layout_Setup(void *, int, int, int, int, int);
 extern "C" void Layout_SetPartNamed(void *, int, int);
 extern "C" void Layout_PlayMotion(void *, int, int, int);
 extern "C" int Layout_IsMotionStop(void *);
-extern "C" void func_089A40F0(void *, int);
-extern "C" void func_089A40B0(void *, void *, int);
+extern "C" void StatusMenu_SetPhase(void *, int);
+extern "C" void StatusMenu_SetState(void *, void *, int);
 extern "C" void StatusMenu_SetupSurfaces(void *);
 extern "C" void func_088B12F4(void *);
 extern "C" void StatusMenu_SetupExtraSurfaces(void *);
@@ -37,7 +37,7 @@ extern "C" void Status_UpdateSetup(Status *s)
     switch (s->state) {
     case 0:
         unsigned char *ready = &s->ready;
-        if (*ready == 1) func_089A40F0(s->task, 1);
+        if (*ready == 1) StatusMenu_SetPhase(s->task, 1);
         break;
     case 1: {
         void *layout = s->layout;
@@ -49,7 +49,7 @@ extern "C" void Status_UpdateSetup(Status *s)
         StatusMenu_SetupExtraSurfaces(s->fB10);
         MenuIndicator_Init(s->fF20);
         Layout_PlayMotion(layout, 4, 0, 0);
-        func_089A40F0(s->task, 2);
+        StatusMenu_SetPhase(s->task, 2);
         break;
     }
     case 2:
@@ -57,7 +57,7 @@ extern "C" void Status_UpdateSetup(Status *s)
             s->fFA4 = 0;
             s->fFA8 = 0;
             s->fFAC = 0;
-            func_089A40B0(s->task, D_089BACC8, 0);
+            StatusMenu_SetState(s->task, D_089BACC8, 0);
         }
         break;
     }

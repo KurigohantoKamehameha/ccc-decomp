@@ -11,8 +11,8 @@ extern "C" {
 extern const char D_089BCD98[1], D_089BCDA0[1], D_089BCDA8[1], D_089BD0C8[1];
 extern Names D_089BCF78[6];
 int func_089585AC(void);
-void func_089A47D8(void *, Obj *);
-int func_089A4A10(void *, const char *);
+void MyRoom_CallState(void *, Obj *);
+int MyRoom_IsState(void *, const char *);
 void func_088B7218(void *, const char *, const V *);
 void Layout_ShowPartNamed(void *, const char *, int);
 void func_088B73E8(void *, const char *);
@@ -42,9 +42,9 @@ template <int N> inline void ShowList(Obj *o, List<N> &l) {
 }
 void func_088CFCD4(Obj *o)
 {
-    if (!func_089585AC()) func_089A47D8(o->seq, o);
+    if (!func_089585AC()) MyRoom_CallState(o->seq, o);
     Off off = o->off;
-    if (func_089A4A10(o->seq, D_089BCD98) || func_089A4A10(o->seq, D_089BCDA0) || func_089A4A10(o->seq, D_089BCDA8)) {
+    if (MyRoom_IsState(o->seq, D_089BCD98) || MyRoom_IsState(o->seq, D_089BCDA0) || MyRoom_IsState(o->seq, D_089BCDA8)) {
         if (o->f5E5 == 1) {
             V p(off.c * 145.0f, off.d * 21.0f);
             func_088B7218(o->layout, D_089BD0C8, &p);

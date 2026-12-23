@@ -11,14 +11,13 @@ func_088975E0: func_08897610 func_08897618 func_08897620 func_08897628 func_0889
 func_08807D94: func_08808244 func_08808254 func_08808264 func_08808274 func_08808284 func_08808294 func_088082A4 func_088082B4 func_088082C4 func_088082D4 func_088082E4 func_088082F4 func_08808308 func_0880831C func_08808330
 InfoMatrixEx_IsMotionStop: func_08885784 func_0888579C func_088857B4 func_088857CC func_088857E4
 # Unreachable 'b .; nop' tails that splat split into their own 8-byte function.
-func_0883D008: func_0883D0FC
+BattleEffect_Dtor: func_0883D0FC
 func_08840294: func_088408DC
 func_08849080: func_0884954C
 func_0887B7A4: func_0887B7F0
-func_088CDDE0: func_088CDEE4
+MyRoom_Unload: func_088CDEE4
 EventRes_ReleaseAll: func_088DAA60
 EventRes_ReleaseById: func_088DAF94
-func_0890F004: func_0890F158
 func_0894ADC0: func_0894BEA4
 func_08957560: func_08957828
 func_08957C08: func_08957C54

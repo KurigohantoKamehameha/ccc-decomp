@@ -8,8 +8,8 @@ struct Pair { Surface a, b; };
 struct Ind { char p[0x24]; int n; char q[0x18]; P2 pos; void SetPos(P2 v) { pos = v; } void SetColor(Color c); };
 struct S { char p[0x50]; char l50[0x7E0]; Pair pair[2]; Ind ind; char pad[0x30]; char f9F0[0x9C]; char fA8C[0x14]; Data d; int fABC, fAC0; unsigned char fAC4; };
 extern "C" {
-void func_089A1484(void *, S *);
-bool func_089A16BC(void *, const PMF &);
+void ItemMenu_CallState(void *, S *);
+bool ItemMenu_IsState(void *, const PMF &);
 extern const PMF D_089B73A0, D_089B7398, D_089B73A8;
 void Layout_Update(void *);
 void MenuIndicator_Update(void *);
@@ -28,8 +28,8 @@ inline P2 operator+(const P2 &a, const P2 &b) { return func_089986A8(a, b); }
 inline void Ind::SetColor(Color c) { for (int i = 0; i < n; i++) Layout_SetPartAlpha(this, i, c); }
 extern "C" void func_08887150(S *s)
 {
-    func_089A1484(s->fA8C, s);
-    if (func_089A16BC(s->fA8C, D_089B73A0) || func_089A16BC(s->fA8C, D_089B7398) || func_089A16BC(s->fA8C, D_089B73A8))
+    ItemMenu_CallState(s->fA8C, s);
+    if (ItemMenu_IsState(s->fA8C, D_089B73A0) || ItemMenu_IsState(s->fA8C, D_089B7398) || ItemMenu_IsState(s->fA8C, D_089B73A8))
         Layout_Update(s->l50);
     MenuIndicator_Update(&s->ind);
     P2 out;

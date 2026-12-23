@@ -10,7 +10,7 @@ int func_088BB648(int);
 int func_088BB5CC(int);
 int func_088BB6C4(int);
 int Se_Play(int);
-void func_089A3BEC(void *, St *);
+void Shop_SetParam(void *, St *);
 void func_088A7474(S *s, int have, int price, int x, int y)
 {
     St st = s->st;
@@ -62,7 +62,7 @@ void func_088A7474(S *s, int have, int price, int x, int y)
                 s->fDD9 = 0;
             }
         }
-        func_089A3BEC(s->seq, &st);
+        Shop_SetParam(s->seq, &st);
     }
 }
 }

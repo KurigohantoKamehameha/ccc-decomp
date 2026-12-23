@@ -18,7 +18,7 @@ typedef struct {
     unsigned char nextField;
 } NameEntry;
 
-extern void func_089A2388(void *, const NameValues *);
+extern void NameEntry_SetParam(void *, const NameValues *);
 extern void Se_Play(int);
 
 void NameEntry_WriteFirstNameChar(NameEntry *entry, const char *character)
@@ -48,7 +48,7 @@ void NameEntry_WriteFirstNameChar(NameEntry *entry, const char *character)
     values.given[next] = character[0];
     values.given[next + 1] = character[1];
     ++entry->first;
-    func_089A2388(entry->state, &values);
+    NameEntry_SetParam(entry->state, &values);
 }
 
 }

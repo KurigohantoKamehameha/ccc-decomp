@@ -33,8 +33,8 @@ typedef struct {
 
 extern const StateHandler D_089B4CC0;
 extern const StateHandler D_089B4CD8;
-extern void func_089A045C(Sequence *, const StateHandler *, unsigned char);
-extern void func_089A049C(Sequence *, int);
+extern void DeadEnd_SetState(Sequence *, const StateHandler *, unsigned char);
+extern void DeadEnd_SetPhase(Sequence *, int);
 extern const char D_089B4CF0[1];
 extern const char D_089B4D10[1];
 extern const char D_089B4D30[1];
@@ -53,9 +53,9 @@ void DeadEnd_LoadAssets(Menu *menu)
             reason = 4;
         }
         if (!TexBank_Load(paths[reason], 0x193, 0)) {
-            func_089A045C(&menu->sequence, &D_089B4CD8, 0);
+            DeadEnd_SetState(&menu->sequence, &D_089B4CD8, 0);
         }
-        func_089A049C(&menu->sequence, 1);
+        DeadEnd_SetPhase(&menu->sequence, 1);
         break;
     }
     case 1: {
@@ -68,7 +68,7 @@ void DeadEnd_LoadAssets(Menu *menu)
         menu->surface.color &= 0x00FFFFFFu;
         menu->surface.enabled = 1;
         menu->surface.visible = 1;
-        func_089A045C(&menu->sequence, &D_089B4CC0, 0);
+        DeadEnd_SetState(&menu->sequence, &D_089B4CC0, 0);
         break;
     }
     }

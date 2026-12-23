@@ -11,10 +11,10 @@ typedef struct {
 extern const char *D_089B9518[9][2];
 extern void func_0889E138(Screen *);
 extern int Sg_CountUnlocked(Screen *);
-extern void func_089A346C(void *);
-extern int func_089A3514(void *);
-extern void func_089A33B0(void *);
-extern int func_089A3370(void *, int *, unsigned);
+extern void IntRing_RotateBack(void *);
+extern int IntRing_GetOffset(void *);
+extern void IntRing_RotateForward(void *);
+extern int IntRing_Get(void *, int *, unsigned);
 extern int Sg_GetEntryImage(Screen *, int);
 
 void Sg_RefreshUnlockedList(Screen *screen)
@@ -23,19 +23,19 @@ void Sg_RefreshUnlockedList(Screen *screen)
     int count = Sg_CountUnlocked(screen) - 1;
     int j;
     for (j = 0; j < count; ++j) {
-        func_089A346C(screen->first);
-        func_089A346C(screen->second);
+        IntRing_RotateBack(screen->first);
+        IntRing_RotateBack(screen->second);
     }
-    int size = func_089A3514(screen->queue);
+    int size = IntRing_GetOffset(screen->queue);
     int target = 9 - Sg_CountUnlocked(screen);
     while (size != target) {
-        func_089A33B0(screen->queue);
-        size = func_089A3514(screen->queue);
+        IntRing_RotateForward(screen->queue);
+        size = IntRing_GetOffset(screen->queue);
     }
     unsigned i;
     for (i = 0; i < 8; ++i) {
         int id = 0;
-        if (func_089A3370(screen->queue, &id, i + 1)) {
+        if (IntRing_Get(screen->queue, &id, i + 1)) {
             const char *part = D_089B9518[i + 1][0];
             int value = Sg_GetEntryImage(screen, id);
             Layout_SetPartNamed(screen->layout, part, value);

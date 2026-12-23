@@ -22,7 +22,7 @@ void func_0889048C(NameScreen *s)
             memcpy(&request.nick[s->nick * 2], D_08A28C44, 2);
             --s->nick;
         }
-        func_089A2388(s->state, &request);
+        NameEntry_SetParam(s->state, &request);
         Se_Play(5);
     }
 }

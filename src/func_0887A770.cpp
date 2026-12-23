@@ -16,7 +16,7 @@ const char *func_0887A238(S *, int, int);
 Rec *func_0887A15C(S *, int, int);
 void Pak_Request(const char *, int, int, int, int);
 int Pak_PendingCount(void);
-void func_089A0CD8(void *, int);
+void Gallery_SetPhase(void *, int);
 bool Flag_Get(int);
 bool TexBank_Load(const char *, int, int);
 void func_08878FB4(Tex *, int, unsigned char);
@@ -30,7 +30,7 @@ void TexBank_Free(int);
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 void Pak_Release(char *);
-void func_089A0C98(void *, const PMF &, bool);
+void Gallery_SetState(void *, const PMF &, bool);
 }
 extern "C" void func_0887A770(S *s)
 {
@@ -41,7 +41,7 @@ extern "C" void func_0887A770(S *s)
         const char *path = func_0887A238(s, cur->e, cur->a * 2 + cur->b);
         if (path)
             Pak_Request(path, 0, -1, 0, 0);
-        func_089A0CD8(s->state, 1);
+        Gallery_SetPhase(s->state, 1);
         break;
     case 1:
         if (Layout_IsMotionStop(s->l50) && Pak_PendingCount() == 0) {
@@ -62,12 +62,12 @@ extern "C" void func_0887A770(S *s)
                     }
                 }
             }
-            func_089A0CD8(s->state, 2);
+            Gallery_SetPhase(s->state, 2);
         }
         break;
     case 2:
         if (func_088BB250(1))
-            func_089A0CD8(s->state, 3);
+            Gallery_SetPhase(s->state, 3);
         else if (func_088BB204(-1)) {
             if (s->tex.n >= 2) {
                 s->tex.Next();
@@ -80,7 +80,7 @@ extern "C" void func_0887A770(S *s)
         Layout_PlayMotion(s->l50, 6, 1, 0);
         Surface_SetResource(&s->sB0, -1);
         s->sB0.f34 |= D_089BB8A4;
-        func_089A0CD8(s->state, 4);
+        Gallery_SetPhase(s->state, 4);
         break;
     case 4:
         if (Layout_IsMotionStop(s->l50)) {
@@ -97,7 +97,7 @@ extern "C" void func_0887A770(S *s)
                 Pak_Release(buf);
             }
             func_08878F68(&s->tex);
-            func_089A0C98(s->state, D_089B5358, false);
+            Gallery_SetState(s->state, D_089B5358, false);
         }
         break;
     }

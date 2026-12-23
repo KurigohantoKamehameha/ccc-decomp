@@ -44,7 +44,7 @@ extern void ResTable_Remove(int);
 extern void __vec_delete(void *, int, int, void (*)(void *, int), int, int);
 extern void func_0889C9E0(void *, int);
 extern void FileBuf_Dtor(void *, int);
-extern void func_089A3A90(void *, int);
+extern void ShopState_Dtor(void *, int);
 extern void Surface_Dtor(void *, int);
 extern void func_088BB8EC(void *, int);
 extern void PopupDialog_Dtor(void *, int);
@@ -73,7 +73,7 @@ void ShopScreen_Dtor(PanelScreen *screen, int flags)
     LayoutRes_Unload(0x403);
     func_0889C9E0(screen->memberD30, 2);
     FileBuf_Dtor(screen->memberD24, 2);
-    func_089A3A90(screen->memberCB0, 2);
+    ShopState_Dtor(screen->memberCB0, 2);
     Surface_Dtor(&screen->panel, 2);
     __vec_delete(screen->rowBC0, 2, sizeof(Panel), Surface_Dtor, 0, 0);
     __vec_delete(screen->rowB20, 2, sizeof(Panel), Surface_Dtor, 0, 0);

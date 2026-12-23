@@ -21,10 +21,10 @@ extern const char D_08A2C738[1], D_089B7140[1];
 extern void *D_08A29A48;
 extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
-extern void func_089A112C(void *);
+extern void InfoMatPopState_Ctor(void *);
 extern void FileBuf_Ctor(void *);
 extern void func_0890F160(void *, int);
-extern void func_089A1278(void *, const char *, int);
+extern void InfoMatPop_SetState(void *, const char *, int);
 
 extern int InfoMatPop_GetIndex(int);
 extern int InfoMatPop_GetFlagTables(int, int *, int *);
@@ -36,7 +36,7 @@ Menu *InfoMatPop_Ctor(Menu *menu, int kind, int selection, int arg)
     Layout_Init(&menu->layout);
     __vec_new(menu->icons, 4, sizeof(Icon), Surface_Ctor);
     void *sequence = menu->sequence;
-    func_089A112C(sequence);
+    InfoMatPopState_Ctor(sequence);
     FileBuf_Ctor(menu->buffer);
 
     menu->selection = selection;
@@ -57,6 +57,6 @@ Menu *InfoMatPop_Ctor(Menu *menu, int kind, int selection, int arg)
 
     List_PushBack(D_08A29A48, menu);
     func_0890F160(menu, 7);
-    func_089A1278(sequence, D_089B7140, 0);
+    InfoMatPop_SetState(sequence, D_089B7140, 0);
     return menu;
 }

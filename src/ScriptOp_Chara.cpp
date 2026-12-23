@@ -25,7 +25,7 @@ void func_0882AE64(Actor *);
 void ScriptOp_PlayMotionOf(Script *, int, int, int);
 Spawn *func_088F5B60(void *, int);
 void Actor_SetRotY(Actor *, float);
-void func_0899FAD8(V3 *, float, float, float);
+void Vec3_Set(V3 *, float, float, float);
 void func_08961920(V3 *);
 float Actor_GetYaw(Actor *);
 float func_08988F74(float);
@@ -50,15 +50,15 @@ void *func_088F5CA0(void *, int);
 struct Marker { char p[0xC]; Actor *actor; };
 Marker *AreaShape_FindByShape(void *);
 void Actor_ShowWeapon(Actor *, int, int);
-ANode *func_0899FCC4(void *);
+ANode *ListLink_GetNext(void *);
 void func_0881B110(Actor *, float);
 void func_0881F9DC(Actor *);
 void func_0881FA30(Actor *, int);
 void func_0882025C(Actor *, V3 *);
-void func_0899FAEC(V3 *, V3 *);
+void Vec3_Copy(V3 *, V3 *);
 void func_0881FA8C(Actor *, V3 *, int);
 void func_0881FAAC(Actor *, V3 *, int);
-void func_0899FBD0(V3 *, Vec3WA *, V3 *);
+void Vec3_Sub(V3 *, Vec3WA *, V3 *);
 float func_08919A74(float, float);
 double fabs(double);
 void func_0881FBC0(Actor *);
@@ -77,7 +77,7 @@ void func_0881F9C0(Actor *);
 void func_0880BA80(Actor *);
 int func_0880BA88(Actor *);
 void Actor_SetPosByName(Actor *, int *, float, int);
-void func_0899FC14(V3 *, V3 *);
+void Vec3_AddTo(V3 *, V3 *);
 void func_08821D44(void);
 void func_0881F828(int);
 void func_08822284(void);
@@ -107,7 +107,7 @@ void Actor_UpdateMouth(Actor *);
 void func_0880BAC0(Actor *, int, int, int, int);
 void *Actor_BackupPos(Actor *);
 void *func_08809BA8(Actor *);
-V3 *func_0899FB0C(V3 *, void *);
+V3 *Vec3_CopyIfSet(V3 *, void *);
 void CharaPack_SetPosition(int, V3 *);
 void CharaPack_SetRotation(int, V3 *);
 void func_08815014(int, int);
@@ -126,17 +126,17 @@ unsigned char func_088150AC(int);
 void Var_Set(int, int);
 void *Event_Get(void);
 void CharaPack_ResetBySecondaryId(int);
-void func_089A4CB8(Actor *, int);
+void Actor_SetScriptEntry(Actor *, int);
 void Event_AddActorRestore(void *, int, int, int);
 void Event_AttachMotions(void *, Actor *);
 extern char D_08A1DD78[1];
 extern char D_08A1DD80[1];
-void func_0899FC80(V3 *, V3 *);
+void Vec3_Normalize(V3 *, V3 *);
 void Mat4_Identity(Mat4 *);
 void Mat4_RotateY(Mat4 *, float);
 void Vec3_Transform(V3 *, Mat4 *, V3 *);
-void func_0899FB48(V3 *, V3 *, float);
-void func_0899FB8C(V3 *, V3 *, V3 *);
+void Vec3_Scale(V3 *, V3 *, float);
+void Vec3_Add(V3 *, V3 *, V3 *);
 void func_08807580(int, int, int);
 void func_08807620(int, int);
 void func_088FDFA0(void *);
@@ -422,7 +422,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                     } else {
                         V3 z;
                         V3 *pk_z = &z;
-                        func_0899FAD8(&z, 0.0f, 0.0f, 0.0f);
+                        Vec3_Set(&z, 0.0f, 0.0f, 0.0f);
                         Actor_SetPosVec(cur, &z);
                         Actor_SetRotY(cur, 0.0f);
                     }
@@ -815,7 +815,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         for (i = 0; i < 4; i++) {
             ANode *n;
             AList *l = &g_ActorMgr.lists[i];
-            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
                 Actor *act = n->actor;
                 if (act->flags & 0x80008) {
                     act->flags &= ~0x80008;
@@ -837,7 +837,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             AList *l = &g_ActorMgr.lists[i];
             ANode *n;
             n = 0;
-            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
                 Actor *act = n->actor;
                 Actor_GetPos(act, &act->f220);
                 act->f230 = 0.0f;
@@ -857,7 +857,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             AList *l = &g_ActorMgr.lists[i];
             ANode *n;
             n = 0;
-            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
                 Actor *act;
                 act = n->actor;
                 if ((act->flags & 0x11) == 0x11) {
@@ -894,7 +894,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         V3 p, q;
         V3 *out = &q;
         func_0882025C(who, &p);
-        func_0899FAEC(out, &p);
+        Vec3_Copy(out, &p);
         func_0881FA8C(tgt, out, who->f14);
         break;
     }
@@ -917,7 +917,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor_GetPos(tgt, (V3 *)&pa);
         Actor_GetPos(who, (V3 *)&pb);
         float azazdiff;
-        func_0899FBD0((V3 *)&pb, &d, (V3 *)&pa);
+        Vec3_Sub((V3 *)&pb, &d, (V3 *)&pa);
         azazdiff = 0;
         pa = d;
         azazdiff = func_08919A74(sceVfpuScalarAtan2(pa.x, pa.z), tgt->f234);
@@ -947,7 +947,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         V3 p, q;
         V3 *out = &q;
         func_0882025C(who, &p);
-        func_0899FAEC(out, &p);
+        Vec3_Copy(out, &p);
         func_0881FAAC(tgt, out, who->f14);
         break;
     }
@@ -1144,7 +1144,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         for (i = 0; i < 4; i++) {
             AList *l = &g_ActorMgr.lists[i];
             ANode *n;
-            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
                 if (n->actor) func_0881F9C0(n->actor);
             }
         }
@@ -1264,7 +1264,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             v.x = v_src->x;
             v.y = v_src->y;
             v.z = v_src->z;
-            func_0899FC14(&v, &act->fA20);
+            Vec3_AddTo(&v, &act->fA20);
             func_0880A128(act, &v, *t);
         }
         s->pc += 3;
@@ -1639,8 +1639,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
             void *pp;
             pp = 0;
             V3 pos, rot;
-            func_0899FB0C(&pos, Actor_BackupPos(act));
-            func_0899FB0C(&rot, func_08809BA8(act));
+            Vec3_CopyIfSet(&pos, Actor_BackupPos(act));
+            Vec3_CopyIfSet(&rot, func_08809BA8(act));
             void *y;
             Chara_ReleaseResources(act, 1);
             y = CharaData_Find(id);
@@ -1690,7 +1690,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (act) {
             V3 *pk_v;
             V3 v;
-            func_0899FAD8(&v, x, y, z);
+            Vec3_Set(&v, x, y, z);
             pk_v = &v;
             Actor_TurnTowardPosition(act, &v, azr);
         }
@@ -1867,8 +1867,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
             void *y;
             int aev;
             Actor *na;
-            func_0899FB0C(&pos, Actor_BackupPos(act));
-            func_0899FB0C(&rot, func_08809BA8(act));
+            Vec3_CopyIfSet(&pos, Actor_BackupPos(act));
+            Vec3_CopyIfSet(&rot, func_08809BA8(act));
             mode = -1;
             pp = 0;
             cnt = 0;
@@ -1915,7 +1915,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 for (j = 0; j < cnt; j++) ents[j]->owner = na;
                 Actor_SetPosVec(na, &pos);
                 Actor_SetRotationVec(na, &rot);
-                func_089A4CB8(na, f1BCC);
+                Actor_SetScriptEntry(na, f1BCC);
                 evp = Event_Get();
                 if (evp) {
                     if (e == 0) Event_AddActorRestore(evp, aid, zbx, by);
@@ -1938,19 +1938,19 @@ extern "C" int *ScriptOp_Chara(Script *s)
             V3 tmp, u, t, pos, rot, up;
             Mat4 m;
             V3 res;
-            func_0899FB0C(&pos, Actor_BackupPos(a1));
-            func_0899FB0C(&rot, func_08809BA8(a1));
-            func_0899FAD8(&up, 0.0f, 0.0f, 1.0f);
-            func_0899FC80(&up, &tmp);
+            Vec3_CopyIfSet(&pos, Actor_BackupPos(a1));
+            Vec3_CopyIfSet(&rot, func_08809BA8(a1));
+            Vec3_Set(&up, 0.0f, 0.0f, 1.0f);
+            Vec3_Normalize(&up, &tmp);
             Mat4_Identity(&m);
             Mat4_RotateY(&m, rot.y);
             Mat4_RotateY(&m, (float)zaaaaaang * 3.1415927f / 180.0f);
             Vec3_Transform(&up, &m, &up);
             float distance = 0.84f;
             V3 *result = &res;
-            func_0899FB48(&up, &t, -1.0f);
-            func_0899FB48(&t, &u, distance);
-            func_0899FB8C(&pos, result, &u);
+            Vec3_Scale(&up, &t, -1.0f);
+            Vec3_Scale(&t, &u, distance);
+            Vec3_Add(&pos, result, &u);
             Actor_SetPosVec(a2, result);
             Actor_SetRotationVec(a2, &rot);
         }
@@ -1985,10 +1985,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 VS *pk_tmp;
                 pk_tmp = 0;
                 VS tmp;
-                func_0899FB0C((V3 *)&tmp, Actor_BackupPos(x));
+                Vec3_CopyIfSet((V3 *)&tmp, Actor_BackupPos(x));
                 pk_tmp = &tmp;
                 s_v0 = tmp;
-                func_0899FB0C((V3 *)&tmp, func_08809BA8(x));
+                Vec3_CopyIfSet((V3 *)&tmp, func_08809BA8(x));
                 s_v1 = tmp;
                 func_088FDFA0(x->f3F0);
                 Chara_ReleaseResources(x, 1);
@@ -2101,7 +2101,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByName((const char *)(pc + 4));
         if (act != 0) {
             V3 v;
-            func_0899FAD8(&v, x, y, z);
+            Vec3_Set(&v, x, y, z);
             Actor_SetPosVec(act, &v);
         }
         s->pc += 4;
@@ -2114,7 +2114,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             act->f74 = 0;
             V3 tmp;
             V3 *pk_tmp = &tmp;
-            Sound_PlaySeAt(0x3F, func_0899FB0C(&tmp, (V3 *)&act->f350), 5.0f, 24.0f, 1.0f, 0.0f);
+            Sound_PlaySeAt(0x3F, Vec3_CopyIfSet(&tmp, (V3 *)&act->f350), 5.0f, 24.0f, 1.0f, 0.0f);
             Actor_SetPosVec(act, (V3 *)&act->f350);
             func_0882A3C8(act, 0);
             func_08808CC4(act);
@@ -2137,7 +2137,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         v = pc[1];
         Actor *act;
         act = Actor_FindByName((const char *)(pc + 2));
-        if (act) func_089A4CB8(act, v);
+        if (act) Actor_SetScriptEntry(act, v);
         s->pc += 2;
         SKIP_STR(s->pc);
         break;
@@ -2249,7 +2249,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (act) {
             V3 r;
             V3 *pk_r = &r;
-            func_0899FB0C(&r, func_08809BA8(act));
+            Vec3_CopyIfSet(&r, func_08809BA8(act));
             r.z = f;
             Actor_SetRotation(act, &r);
             func_0881FCA0(act);
@@ -2460,7 +2460,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         for (i = 0; i < 4; i++) {
             AList *l = &g_ActorMgr.lists[i];
             ANode *n;
-            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
                 Actor *act = n->actor;
                 if (act) {
                     act->flags |= 8;
@@ -2533,7 +2533,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             l = &g_ActorMgr.lists[i];
             ANode *n;
             n = 0;
-            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
                 Actor *act = n->actor;
                 if (act && func_08821E64(act->f14)) act->f40 |= 0x10000000;
             }
@@ -2547,7 +2547,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         for (i = 0; i < 4; i++) {
             AList *l = &g_ActorMgr.lists[i];
             ANode *n;
-            for (n = func_0899FCC4(l); n != (ANode *)l; n = func_0899FCC4(n)) {
+            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
                 Actor *act = n->actor;
                 if (act && func_08821E64(act->f14)) {
                     act->f40 &= ~0x10000000;

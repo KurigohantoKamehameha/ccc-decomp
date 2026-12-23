@@ -11,8 +11,8 @@ typedef struct {
 } SaveMenu;
 extern int Layout_IsMotionStop(Layout *);
 extern void func_088BAA7C(void *);
-extern void func_089A2DD0(void *, const char *, int);
-extern void func_089A2E10(void *, int);
+extern void SaveMenu_SetState(void *, const char *, int);
+extern void SaveMenu_SetPhase(void *, int);
 extern const char D_089B8EC8[1];
 
 void SaveMenu_UpdateOpen(SaveMenu *menu)
@@ -23,11 +23,11 @@ void SaveMenu_UpdateOpen(SaveMenu *menu)
         if (menu->mode == 4) {
             func_088BAA7C(menu->data);
         }
-        func_089A2E10(menu->sequence, 1);
+        SaveMenu_SetPhase(menu->sequence, 1);
         break;
     case 1:
         if (Layout_IsMotionStop(&menu->layout)) {
-            func_089A2DD0(menu->sequence, D_089B8EC8, 0);
+            SaveMenu_SetState(menu->sequence, D_089B8EC8, 0);
         }
         break;
     }

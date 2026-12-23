@@ -11,8 +11,8 @@ bool func_088BB250(bool);
 bool func_088BB838(int);
 bool func_088BB2F8(int);
 extern const PMF D_089B73A8;
-void func_089A156C(void *, const PMF &, bool);
-void func_089A15B4(void *, const Data *);
+void ItemMenu_SetState(void *, const PMF &, bool);
+void ItemMenu_SetParam(void *, const Data *);
 void Se_Play(int);
 extern const char *D_08A28B60, *D_08A28B64, *D_08A28B68;
 void Layout_SetPartNamed(void *, const char *, int);
@@ -34,7 +34,7 @@ extern "C" void func_08888004(S *s)
     int n = Count(s);
     Data t = s->d;
     if (func_088BB250(true))
-        func_089A156C(s->fA8C, D_089B73A8, false);
+        ItemMenu_SetState(s->fA8C, D_089B73A8, false);
     else if (func_088BB838(0)) {
         Se_Play(15);
         s->fABC = s->fABC == 0;
@@ -103,5 +103,5 @@ extern "C" void func_08888004(S *s)
     int row = s->fABC == 0 ? t.b : t.d;
     P2 pos(0.0f, (float)row * 21.0f);
     func_088B7218(s->l50, D_08A28B60, &pos);
-    func_089A15B4(s->fA8C, &t);
+    ItemMenu_SetParam(s->fA8C, &t);
 }

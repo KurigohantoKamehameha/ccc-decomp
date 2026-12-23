@@ -4,8 +4,8 @@ extern "C" {
 struct S { char p[0x50]; char lay[0xF3C]; char seq[0x24]; int fFB0, fFB4; unsigned char bFB8; };
 extern const char D_089BACD0[1], D_089BACC8[1], D_089BACD8[1];
 extern const char *D_08A290D4, *D_08A290D8, *D_08A290DC, *D_08A290E0, *D_08A290E8, *D_08A290EC;
-void func_089A3FC8(void *, S *);
-int func_089A416C(void *, const char *);
+void StatusMenu_CallState(void *, S *);
+int StatusMenu_IsState(void *, const char *);
 int func_08872CBC(void);
 int func_08872D34(void);
 int func_08872CF8(void);
@@ -23,8 +23,8 @@ void func_088AFF8C(void);
 inline Vec2WA Add(Vec2WA &a, Vec2WA &b) { Vec2WA r; func_089986A8(&r, &a, &b); return r; }
 void func_088B0030(S *s)
 {
-    func_089A3FC8(s->seq, s);
-    if (func_089A416C(s->seq, D_089BACD0) || func_089A416C(s->seq, D_089BACC8) || func_089A416C(s->seq, D_089BACD8)) {
+    StatusMenu_CallState(s->seq, s);
+    if (StatusMenu_IsState(s->seq, D_089BACD0) || StatusMenu_IsState(s->seq, D_089BACC8) || StatusMenu_IsState(s->seq, D_089BACD8)) {
         bool hide;
         if (func_08872CBC()) {
             int a = func_08872D34();

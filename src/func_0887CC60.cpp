@@ -1,3 +1,3 @@
 extern "C" char D_089B64B0[];
-extern "C" int func_089A0FAC(int, void*, int);
-extern "C" int func_0887CC60(int p0){ int r0 = func_089A0FAC((p0 + 4624), (&D_089B64B0), 0); return r0; }
+extern "C" int InfoMatrix_SetState(int, void*, int);
+extern "C" int func_0887CC60(int p0){ int r0 = InfoMatrix_SetState((p0 + 4624), (&D_089B64B0), 0); return r0; }

@@ -14,7 +14,7 @@ void func_088B7218(void *, const char *, Vec2A *);
 int Shop_CountOwnedItems(S *);
 int func_088BCB64(void);
 void func_0889CAA4(void *, float, float, int, int, float, int, int);
-void func_089A3BEC(void *, St *);
+void Shop_SetParam(void *, St *);
 }
 inline void SetBar(S *s, int n) { func_0889CAA4(s->bar, 133.0f, n * 19.0f, 0xFF92C928, 0xFF293E00, n, 1, 14); }
 extern "C" void func_088A6F24(S *s, int motion)
@@ -48,5 +48,5 @@ extern "C" void func_088A6F24(S *s, int motion)
         SetBar(s, func_088BCB64());
         Layout_SetPartNamed(s->lay, D_08A28F8C, 0x130002A);
     }
-    func_089A3BEC(s->seq, &st);
+    Shop_SetParam(s->seq, &st);
 }

@@ -29,14 +29,14 @@ struct Menu {
 
 extern "C" const char *D_08A28F78;
 extern "C" const char D_089BA390[1], D_089BA398[1], D_089BA3A0[1], D_089BA3A8[1];
-extern "C" void func_089A3ABC(void *, Menu *);
+extern "C" void Shop_CallState(void *, Menu *);
 extern "C" void func_088BA8B8(void *);
 extern "C" void Layout_Update(Layout *);
 extern "C" void func_08874300(void *);
 extern "C" void func_0889CD98(void *, unsigned);
 extern "C" void func_0889CD2C(void *, const Point *);
 extern "C" void func_0889CC00(void *);
-extern "C" int func_089A3C7C(void *, const char *);
+extern "C" int Shop_IsState(void *, const char *);
 extern "C" void func_088B7470(Layout *, const Point *);
 extern "C" void MenuIndicator_Update(Layout *);
 extern "C" void Shop_Close();
@@ -46,7 +46,7 @@ extern "C" void Layout_GetPartPos(Layout *, int, Point *);
 
 extern "C" void func_088A59E0(Menu *menu)
 {
-    func_089A3ABC(menu->sequence, menu);
+    Shop_CallState(menu->sequence, menu);
     func_088BA8B8(menu->widget);
     Layout_Update(&menu->first);
     Layout_Update(&menu->second);
@@ -61,10 +61,10 @@ extern "C" void func_088A59E0(Menu *menu)
     Point pos(0.0f, 0.0f);
     Color color;
     color.word = 0;
-    if (func_089A3C7C(menu->sequence, D_089BA390) || func_089A3C7C(menu->sequence, D_089BA398)) {
+    if (Shop_IsState(menu->sequence, D_089BA390) || Shop_IsState(menu->sequence, D_089BA398)) {
         Layout_GetPartPos(&menu->first, Layout_FindPart(&menu->first, menu->part), &pos);
         color = Layout_GetPartColorNamed(&menu->first, menu->part);
-    } else if (func_089A3C7C(menu->sequence, D_089BA3A0) || func_089A3C7C(menu->sequence, D_089BA3A8)) {
+    } else if (Shop_IsState(menu->sequence, D_089BA3A0) || Shop_IsState(menu->sequence, D_089BA3A8)) {
         Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, menu->part), &pos);
         pos.x -= 1.0f;
         color = Layout_GetPartColorNamed(&menu->second, menu->part);

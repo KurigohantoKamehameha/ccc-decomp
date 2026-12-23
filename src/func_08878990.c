@@ -13,9 +13,9 @@ extern char D_089B531C[1], D_089B5324[1], D_089B532C[1], D_089B5334[1], D_089B52
 extern void Layout_Setup(void *, int, int, int, void *, int);
 extern void func_088B81F8(void *, int);
 extern void func_08878C80(State *);
-extern void func_089A0A3C(void *, int);
-extern void func_089A0A44(void *, Request *, int);
-extern void func_089A09FC(void *, char *, void *);
+extern void EventUI_SetPhase(void *, int);
+extern void EventUI_SetParam(void *, Request *, int);
+extern void EventUI_SetState(void *, char *, void *);
 
 static inline int ReadStep(const State *s, Request *request)
 {
@@ -47,7 +47,7 @@ void func_08878990(State *s)
             ++i;
         } while (i < 4);
         func_08878C80(s);
-        func_089A0A3C(s->seq, 1);
+        EventUI_SetPhase(s->seq, 1);
         break;
     }
     case 1:
@@ -57,8 +57,8 @@ void func_08878990(State *s)
             int active = 1;
             Request *out = &next;
             next.active = active;
-            func_089A0A44(s->seq, out, active);
-            func_089A09FC(s->seq, D_089B52B8, 0);
+            EventUI_SetParam(s->seq, out, active);
+            EventUI_SetState(s->seq, D_089B52B8, 0);
         }
         break;
     }

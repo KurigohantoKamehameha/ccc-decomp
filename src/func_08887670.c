@@ -14,10 +14,10 @@ int Layout_Init();
 int func_088BB8C4();
 int func_0890F160();
 int __vec_new();
-int func_089A12C0();
-int func_089A12F0();
-int func_089A1400();
-int func_089A156C();
+int ItemMenuIcon_Ctor();
+int ItemMenuRow_Ctor();
+int ItemMenuState_Ctor();
+int ItemMenu_SetState();
 
 int func_08887670(int param_1)
 
@@ -25,19 +25,19 @@ int func_08887670(int param_1)
   List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2C768;
   Layout_Init(param_1 + 0x50);
-  __vec_new(param_1 + 0xb0,6,0x140,func_089A12F0);
-  __vec_new(param_1 + 0x830,2,0xa0,func_089A12C0);
+  __vec_new(param_1 + 0xb0,6,0x140,ItemMenuRow_Ctor);
+  __vec_new(param_1 + 0x830,2,0xa0,ItemMenuIcon_Ctor);
   Layout_Ctor(param_1 + 0x970);
   func_088BB8C4(param_1 + 0x9d0);
   func_088BB8C4(param_1 + 0x9dc);
   func_0889C9AC(param_1 + 0x9f0);
   FileBuf_Ctor(param_1 + 0xa80);
-  func_089A1400(param_1 + 0xa8c);
+  ItemMenuState_Ctor(param_1 + 0xa8c);
   *(undefined4 *)(param_1 + 0xabc) = 0;
   *(undefined4 *)(param_1 + 0xac0) = 0;
   *(undefined1 *)(param_1 + 0xac4) = 0;
   List_PushBack(D_08A29A48,param_1);
   func_0890F160(param_1,7);
-  func_089A156C(param_1 + 0xa8c,&D_089B73B0,0);
+  ItemMenu_SetState(param_1 + 0xa8c,&D_089B73B0,0);
   return param_1;
 }

@@ -13,8 +13,8 @@ typedef struct {
 extern GallerySound *g_Sound;
 extern int Sound_PlayVoice(void *, int, int, unsigned char, int, int);
 extern const char D_089B627C[1], D_089B5358[1];
-extern void func_089A0CD8(GallerySequence *, int);
-extern void func_089A0C98(GallerySequence *, const void *, int);
+extern void Gallery_SetPhase(GallerySequence *, int);
+extern void Gallery_SetState(GallerySequence *, const void *, int);
 extern void Sound_StopVoice(GallerySound *, int, int);
 extern void func_089158C4(char *);
 extern void *memset(void *, int, unsigned);
@@ -25,14 +25,14 @@ void func_08879DF0(Gallery *gallery)
     switch (gallery->sequence.phase) {
     case 0:
         gallery->delay = 30;
-        func_089A0CD8(&gallery->sequence, 1);
+        Gallery_SetPhase(&gallery->sequence, 1);
         break;
     case 1:
         if (--gallery->delay <= 0) {
             VoiceBank *bank = &g_Sound->bank;
             gallery->voiceId = bank->id;
             Sound_StopVoice(g_Sound, 0, 0);
-            func_089A0CD8(&gallery->sequence, 2);
+            Gallery_SetPhase(&gallery->sequence, 2);
         }
         break;
     case 2: {
@@ -42,14 +42,14 @@ void func_08879DF0(Gallery *gallery)
         memset(path, 0, sizeof(path));
         sprintf(path, D_089B627C, voice);
         func_089158C4(path);
-        func_089A0CD8(&gallery->sequence, 3);
+        Gallery_SetPhase(&gallery->sequence, 3);
         break;
     }
     case 3: {
         int id = gallery->voiceId;
         int play = 1;
         Sound_PlayVoice(g_Sound, id, 0, play, 30, 127);
-        func_089A0C98(&gallery->sequence, D_089B5358, 0);
+        Gallery_SetState(&gallery->sequence, D_089B5358, 0);
         break;
     }
     }

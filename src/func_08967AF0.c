@@ -35,7 +35,7 @@ extern Data967 *D_08B64370;
 extern Cam967 *D_08A27468;
 void func_0882C544(float, Cam967 *);
 void *Actor_FindByKind(int);
-float func_08809580(void *);
+float Actor_GetYaw(void *);
 void func_0882E114(Cam967 *, float);
 void func_08967AF0(int *obj) {
     Vec3WA rot;
@@ -61,7 +61,7 @@ void func_08967AF0(int *obj) {
     D_08A27468->f48 |= 0x20;
     actor = Actor_FindByKind(0);
     if (actor) {
-        rot.y = func_08809580(actor) + 3.1415927f;
+        rot.y = Actor_GetYaw(actor) + 3.1415927f;
     }
     D_08A27468->f380 = rot;
     func_0882E114(D_08A27468, 0.0f);

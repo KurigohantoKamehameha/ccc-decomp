@@ -10,7 +10,7 @@ struct S { char p[0x50]; Lay l0, l1, l2, l3, l4; char seq[0x10]; int state; Info
 extern const char D_089B91F8[1], D_089B91F0[1], D_089B9200[1], D_089B9BEC[1], D_089B9BF4[1], D_089B9B9C[1], D_089B9BFC[1];
 extern const char *D_08A28EE4, *D_08A28EE8, *D_08A28EEC, *D_08A29338, *D_08A28EF0[9], *D_08A28EBC[10], *D_08A28E30[11], *D_08A28E5C[11], *D_08A28E88[11];
 extern float D_089BB8B0; extern int D_08A2E070, D_08A2E074; extern V D_08A2E080, D_08A2E090;
-int func_089A31E8(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); void func_088B779C(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, int); void MenuIndicator_Draw(Ind *); void func_088BA9B8(void *); void Layout_ShowPartNamed(void *, const char *, int); const char *Sg_GetEntryLayout(S *, int); int Text_Measure(const char *, int, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); void Layout_ClearFlags(void *, const char *); void Layout_SetFlags(void *, const char *); void func_088B7A2C(void *, const char *, int); V func_089986A8(const V *, const V *); V func_089986D0(const V *, const V *); const char *func_0889E750(S *, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, int); void func_088BA77C(float, float, float, float, int, int); void func_088BA6B0(V *, V *, V *, const char *, int, int, int, int, int); void func_0889CD58(void *, int); void func_0889CC08(void *); void func_088BA7C0(int, int); void Layout_Draw(void *); void Sg_PositionProfileIcons(S *);
+int Sg_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); void func_088B779C(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, int); void MenuIndicator_Draw(Ind *); void func_088BA9B8(void *); void Layout_ShowPartNamed(void *, const char *, int); const char *Sg_GetEntryLayout(S *, int); int Text_Measure(const char *, int, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); void Layout_ClearFlags(void *, const char *); void Layout_SetFlags(void *, const char *); void func_088B7A2C(void *, const char *, int); V func_089986A8(const V *, const V *); V func_089986D0(const V *, const V *); const char *func_0889E750(S *, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, int); void func_088BA77C(float, float, float, float, int, int); void func_088BA6B0(V *, V *, V *, const char *, int, int, int, int, int); void func_0889CD58(void *, int); void func_0889CC08(void *); void func_088BA7C0(int, int); void Layout_Draw(void *); void Sg_PositionProfileIcons(S *);
 }
 inline V Add(const V &a, const V &b) { V r = func_089986A8(&a, &b); return r; }
 inline V Sub(const V &a, const V &b) { V r = func_089986D0(&a, &b); return r; }
@@ -22,7 +22,7 @@ extern "C" void Sg_DrawProfile(S *s)
 {
     if (!GetInfo(s).f)
         return;
-    if (!func_089A31E8(s->seq, D_089B91F8) && !func_089A31E8(s->seq, D_089B91F0) && !func_089A31E8(s->seq, D_089B9200))
+    if (!Sg_IsState(s->seq, D_089B91F8) && !Sg_IsState(s->seq, D_089B91F0) && !Sg_IsState(s->seq, D_089B9200))
         return;
     Info cur = s->info;
     int n = s->f369C;

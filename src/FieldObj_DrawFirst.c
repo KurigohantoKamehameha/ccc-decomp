@@ -16,12 +16,12 @@ struct GameState {
 extern struct GameState g_GameState;
 extern Script D_08B65670[0x20];
 extern char *g_FieldObjLists[4];
-int func_08968354(int);
+int Field_HasFlag(int);
 
 void FieldObj_Draw(struct FieldObj *);
 void FieldObj_DrawFirst(void) {
     int i, j, k;
-    if (func_08968354(0x1100)) {
+    if (Field_HasFlag(0x1100)) {
         return;
     }
     if ((g_GameState.flags & 0x10) == 0) {

@@ -4,7 +4,7 @@
 extern "C" char D_08A2C4B0[1];
 extern "C" MotionAxis *func_0880F9D8(MotionAxis *);
 extern "C" void *func_0881037C(void *);
-extern "C" void *func_0899FD64(void *);
+extern "C" void *MotionKeys_Ctor(void *);
 
 static inline void ClearXYZ(Vec4 *v)
 {
@@ -60,6 +60,6 @@ extern "C" ActorMotion *func_0881051C(ActorMotion *motion)
     func_0881037C(motion->f264);
     motion->f27C = -1;
     motion->f280 = 0;
-    func_0899FD64(motion->f284);
+    MotionKeys_Ctor(motion->f284);
     return motion;
 }

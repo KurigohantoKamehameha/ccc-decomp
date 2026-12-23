@@ -19,7 +19,7 @@ extern const char D_089B6A34[1], D_089B6A7C[1], D_089B68B8[1], D_089B6AD0[1], D_
 extern const int D_089B6AB0[8];
 extern const char *D_08A28AA8, *D_08A28AB0, *D_08A28AAC, *D_08A28AB4, *D_08A289E0, *D_08A28AB8, *D_08A28ABC, *D_08A28AC0, *D_08A28AC4, *D_08A28AC8, *D_08A28ACC, *D_08A28A7C, *D_08A28A80, *D_08A289E4, *D_08A28A84;
 extern P2 D_08A289D0;
-void func_089A0EC4(void *, S *); bool func_089A10C4(void *, const PMF &);
+void InfoMatrix_CallState(void *, S *); bool InfoMatrix_IsState(void *, const PMF &);
 void func_088B7218(void *, const char *, const P2 *); void Layout_Update(void *); void InfoMatrix_UpdatePulse(void *);
 int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, P2 *); Color Layout_GetPartColor(void *, int); Color Layout_GetPartColorNamed(void *, const char *);
 void func_088B7470(void *, const P2 *); bool func_0887E1DC(void *, int); const char *func_0887D65C(S *, int); const char *Chunk_Find(void *, int);
@@ -36,7 +36,7 @@ inline int Rgba(int r, int g, int b, int a) { return (a << 24) | (b << 16) | (g 
 inline int CurId(S *s) { const Sel &r = s->sel; return r.id; }
 extern "C" void func_0887E944(S *s)
 {
-    func_089A0EC4(s->seq, s);
+    InfoMatrix_CallState(s->seq, s);
     { P2 p(0.0f, CurId(s) * 21.0f); func_088B7218(&s->lB0, D_089B6A34, &p); }
     if (s->f1300 == 2 && s->f1304 != 0) {
         Sel t = s->sel;
@@ -65,7 +65,7 @@ extern "C" void func_0887E944(S *s)
         s->i1240.Fill(c);
     }
     Sel *sb = &s->sel;
-    if (func_089A10C4(s->seq, D_089B6490) || func_089A10C4(s->seq, D_089B6488) || func_089A10C4(s->seq, D_089B6498)) {
+    if (InfoMatrix_IsState(s->seq, D_089B6490) || InfoMatrix_IsState(s->seq, D_089B6488) || InfoMatrix_IsState(s->seq, D_089B6498)) {
         for (int i = 0; i < 8; i++) s->s860[i].Hide();
         if (s->f1300 == 1) {
             int part = Layout_FindPart(&s->lB0, D_089B68B8);
@@ -216,7 +216,7 @@ extern "C" void func_0887E944(S *s)
         if (InfoMatrixEx_SelectAvailableGroup(&s->f192C, 25, sb->id)) { P2 p(pos); p += arr[0]; p += arr[1]; s->sAE0[12].Show(); s->sAE0[12].pos = p; Color d = c; if (d.a >= 0xFF) d.a = (int)s->f192C.pulse; s->sAE0[12].SetAlpha(d); }
         else if (InfoMatrixEx_SelectAvailableGroup(&s->f192C, 26, sb->id)) { P2 p(pos); p += arr[0]; p += arr[1]; s->sAE0[12].Show(); s->sAE0[12].pos = p; Color d = c; if (d.a >= 0xFF) d.a = (int)s->f192C.pulse; s->sAE0[12].SetAlpha(d); }
     }
-    if (func_089A10C4(s->seq, D_089B6490) || func_089A10C4(s->seq, D_089B6488) || func_089A10C4(s->seq, D_089B6498)) {
+    if (InfoMatrix_IsState(s->seq, D_089B6490) || InfoMatrix_IsState(s->seq, D_089B6488) || InfoMatrix_IsState(s->seq, D_089B6498)) {
         Sel *sd = &s->sel; const char *n1 = 0; bool b1 = false; const char *n2 = 0; bool b2 = false; const char *n3 = 0; bool b3 = false;
         func_088857FC(&s->f192C, sd->id, s->f1304, &n1, &b1, &n2, &b2, &n3, &b3);
         P2 p(0.0f, 0.0f);
@@ -225,7 +225,7 @@ extern "C" void func_0887E944(S *s)
         if (b2) { Layout_GetPartPos(&s->lB0, Layout_FindPart(&s->lB0, n2), &p); c = Layout_GetPartColorNamed(&s->lB0, n2); s->sFE0[1].Show(); s->sFE0[1].pos = p; Color d = c; if (d.a >= 0xFF) d.a = (int)s->f192C.pulse; s->sFE0[1].SetAlpha(d); } else s->sFE0[1].Hide();
         if (b3) { Layout_GetPartPos(&s->lB0, Layout_FindPart(&s->lB0, n3), &p); c = Layout_GetPartColorNamed(&s->lB0, n3); s->sFE0[2].Show(); s->sFE0[2].pos = p; Color d = c; if (d.a >= 0xFF) d.a = (int)s->f192C.pulse; s->sFE0[2].SetAlpha(d); } else s->sFE0[2].Hide();
     }
-    if (func_089A10C4(s->seq, D_089B6490) || func_089A10C4(s->seq, D_089B6488) || func_089A10C4(s->seq, D_089B6498)) {Sel *sc = &s->sel;int part = Layout_FindPart(&s->lB0, D_08A28A84);
+    if (InfoMatrix_IsState(s->seq, D_089B6490) || InfoMatrix_IsState(s->seq, D_089B6488) || InfoMatrix_IsState(s->seq, D_089B6498)) {Sel *sc = &s->sel;int part = Layout_FindPart(&s->lB0, D_08A28A84);
         P2 p(0.0f, 0.0f);
         Layout_GetPartPos(&s->lB0, part, &p);
         Color c = Layout_GetPartColor(&s->lB0, part);

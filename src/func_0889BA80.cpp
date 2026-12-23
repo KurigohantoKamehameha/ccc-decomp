@@ -23,9 +23,9 @@ void func_088B7C64(void *, int, int);
 void Layout_PlayMotion(void *, int, int, int);
 void MenuIndicator_Init(void *);
 void func_088B8848(void *, int);
-void func_089A2E10(void *, int);
+void SaveMenu_SetPhase(void *, int);
 int Layout_IsMotionStop(void *);
-void func_089A2DD0(void *, const char *, int);
+void SaveMenu_SetState(void *, const char *, int);
 void func_0889BA80(S *s)
 {
     switch (s->f15C) {
@@ -63,11 +63,11 @@ void func_0889BA80(S *s)
         MenuIndicator_Init(s->ind);
         func_088B8848(s->ind, 0xE);
         func_088B81F8(s->ind, func_088B8228(s->lay));
-        func_089A2E10(s->seq, 2);
+        SaveMenu_SetPhase(s->seq, 2);
         break;
     case 2:
         if (Layout_IsMotionStop(s->lay) == 1)
-            func_089A2DD0(s->seq, D_089B8EB0, 0);
+            SaveMenu_SetState(s->seq, D_089B8EB0, 0);
         break;
     }
 }

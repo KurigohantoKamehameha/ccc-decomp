@@ -1,6 +1,6 @@
 typedef struct Sub { char p[8]; unsigned char on; } Sub;
 typedef struct O { char p[0x124]; Sub s; } O;
-extern void func_089A44AC(void *, O *);
+extern void DungeonSelect_CallState(void *, O *);
 extern void func_088BA8B8(void *);
 extern void func_08874300(void *);
 extern void Layout_Update(void *);
@@ -9,7 +9,7 @@ extern void func_088C9E4C(void);
 void func_088C9E78(O *o)
 {
     Sub *s;
-    func_089A44AC((char *)o + 0x110, o);
+    DungeonSelect_CallState((char *)o + 0x110, o);
     func_088BA8B8((char *)o + 0x2C0);
     func_08874300((char *)o + 0x190);
     Layout_Update((char *)o + 0x50);

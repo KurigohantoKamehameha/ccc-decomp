@@ -12,7 +12,7 @@ extern const char *const D_08A28980[6];
 extern const char *D_08A2899C, *D_08A289A0;
 extern float D_08B64FA0;
 extern P2 D_08B64F60;
-bool func_089A0E10(void *, const PMF &);
+bool Gallery_IsState(void *, const PMF &);
 void func_088B7B88(void *, const char *, unsigned int);
 void Layout_Draw(void *);
 bool func_0887A298(S *, int, int);
@@ -25,7 +25,7 @@ void func_088B9680(void *);
 extern "C" void func_08879140(S *s)
 {
     Info info(D_08B64F94->info);
-    if (func_089A0E10(s->state, D_089B5350) || func_089A0E10(s->state, D_089B5358) || func_089A0E10(s->state, D_089B5360) || func_089A0E10(s->state, D_089B5368) || func_089A0E10(s->state, D_089B5370) || func_089A0E10(s->state, D_089B5378) || func_089A0E10(s->state, D_089B5380)) {
+    if (Gallery_IsState(s->state, D_089B5350) || Gallery_IsState(s->state, D_089B5358) || Gallery_IsState(s->state, D_089B5360) || Gallery_IsState(s->state, D_089B5368) || Gallery_IsState(s->state, D_089B5370) || Gallery_IsState(s->state, D_089B5378) || Gallery_IsState(s->state, D_089B5380)) {
         int id;
         if (info.h) {
             id = info.Index();
@@ -55,6 +55,6 @@ extern "C" void func_08879140(S *s)
             Layout_ShowPartNamed(s->layout, D_08A2899C, true);
             Layout_DrawTextNamed(s->layout, D_08A289A0, &D_08B64F60, text, &P2(0.0f, D_08B64FA0 + 1.0f), 0, 3, 0xFFFFFFFF, 0);
         } else Layout_ShowPartNamed(s->layout, D_08A2899C, false);
-        if (func_089A0E10(s->state, D_089B5370)) func_088B9680(s->fB0);
+        if (Gallery_IsState(s->state, D_089B5370)) func_088B9680(s->fB0);
     }
 }

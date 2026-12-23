@@ -6,7 +6,7 @@ struct Lay { char p[0x24]; int count; char q[0x18]; V pos; char r[0x10]; };
 struct Flag { unsigned char a, b; };
 struct S { char p[0x50]; Lay l50, lB0; Surf s110[10], s430[10]; char q[0xA0]; Lay ind; char r[0xC]; char seq[0x14]; Flag f870; char t[0xA]; int f87C, f880, f884, f888, f88C, f890; };
 extern const char *D_08A28C8C[8], *D_08A28CAC, *D_08A28CB0, *D_08A28CB4; extern const char D_089B8870[1], D_089B887C[1]; extern int D_08A29338, D_089BB8A4;
-void func_089A2564(void *, S *); void Layout_Update(Lay *); int Layout_FindPart(Lay *, const char *); void Layout_GetPartPos(Lay *, int, V *); V func_089986A8(const V *, const V *); void func_088B779C(Lay *, int, V *); Color Layout_GetPartColor(Lay *, int); void MenuIndicator_Update(Lay *); void Layout_SetPartAlpha(Lay *, int, Color); void func_088B7470(Lay *, V *); void Layout_SetFlags(Lay *, int); void Layout_ClearFlags(Lay *, int); Color Layout_GetPartColorNamed(Lay *, const char *); void Layout_SetPartColor(Lay *, int, Color); void func_088947E8(void);
+void OptionMenu_CallState(void *, S *); void Layout_Update(Lay *); int Layout_FindPart(Lay *, const char *); void Layout_GetPartPos(Lay *, int, V *); V func_089986A8(const V *, const V *); void func_088B779C(Lay *, int, V *); Color Layout_GetPartColor(Lay *, int); void MenuIndicator_Update(Lay *); void Layout_SetPartAlpha(Lay *, int, Color); void func_088B7470(Lay *, V *); void Layout_SetFlags(Lay *, int); void Layout_ClearFlags(Lay *, int); Color Layout_GetPartColorNamed(Lay *, const char *); void Layout_SetPartColor(Lay *, int, Color); void func_088947E8(void);
 }
 inline void Tint(Lay *d, Color c) { for (int i = 0; i < d->count; i++) Layout_SetPartAlpha(d, i, c); }
 inline int Min(int a, int b) { return a < b ? a : b; }
@@ -14,7 +14,7 @@ inline V Add(const V &a, const V &b) { V r = func_089986A8(&a, &b); return r; }
 inline int Fade(int c, int k) { return ((k >> 24) & 0xFF) << 24 | ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
 extern "C" void func_0889518C(S *s)
 {
-    func_089A2564(s->seq, s);
+    OptionMenu_CallState(s->seq, s);
     Lay *l = &s->l50;
     Layout_Update(l);
     V a(0.0f, 0.0f);

@@ -9,8 +9,8 @@ extern int D_089B89C0;
 extern int D_08A29A48;
 extern int D_08A2C928;
 void func_0890F160(int param_1,int param_2);
-undefined4 * func_089A279C(undefined4 *param_1);
-void func_089A28EC(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
+undefined4 * ProgressState_Ctor(undefined4 *param_1);
+void Progress_SetState(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
 int Progress_Ctor(int param_1,undefined4 param_2)
 
@@ -18,10 +18,10 @@ int Progress_Ctor(int param_1,undefined4 param_2)
   List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2C928;
   Layout_Init(param_1 + 0x50);
-  func_089A279C(param_1 + 0xb0);
+  ProgressState_Ctor(param_1 + 0xb0);
   *(undefined4 *)(param_1 + 200) = param_2;
   List_PushBack(D_08A29A48,param_1);
   func_0890F160(param_1,7);
-  func_089A28EC(param_1 + 0xb0,&D_089B89C0,0);
+  Progress_SetState(param_1 + 0xb0,&D_089B89C0,0);
   return param_1;
 }

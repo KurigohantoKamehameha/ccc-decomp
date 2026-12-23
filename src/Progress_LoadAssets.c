@@ -30,8 +30,8 @@ extern const char D_089B8A08[1];
 extern const char D_089B8A28[1];
 extern const StateHandler D_089B89C8;
 extern const StateHandler D_089B89B8;
-extern void func_089A28EC(AssetSequence *, const StateHandler *, unsigned char);
-extern void func_089A292C(AssetSequence *, int);
+extern void Progress_SetState(AssetSequence *, const StateHandler *, unsigned char);
+extern void Progress_SetPhase(AssetSequence *, int);
 
 void Progress_LoadAssets(Menu *menu)
 {
@@ -40,15 +40,15 @@ void Progress_LoadAssets(Menu *menu)
         D_08B65508.data = 0;
         D_08B65508.size = 0;
         if (!LayoutRes_Load(D_089B89E8, 0x443, 1)) {
-            func_089A28EC(&menu->sequence, &D_089B89C8, 0);
+            Progress_SetState(&menu->sequence, &D_089B89C8, 0);
         }
         if (!ResTable_Add(D_089B8A08, 0x443)) {
-            func_089A28EC(&menu->sequence, &D_089B89C8, 0);
+            Progress_SetState(&menu->sequence, &D_089B89C8, 0);
         }
         if (!TexBank_Load(D_089B8A28, 0x192, 0)) {
-            func_089A28EC(&menu->sequence, &D_089B89C8, 0);
+            Progress_SetState(&menu->sequence, &D_089B89C8, 0);
         }
-        func_089A292C(&menu->sequence, 1);
+        Progress_SetPhase(&menu->sequence, 1);
         break;
     }
     case 1: {
@@ -56,7 +56,7 @@ void Progress_LoadAssets(Menu *menu)
         Layout_Setup(layout, 0x443, 0x443, 0x192, 1, 1);
         Layout_SetFlags(layout, D_08A29338);
         func_088B81F8(layout, 1);
-        func_089A28EC(&menu->sequence, &D_089B89B8, 0);
+        Progress_SetState(&menu->sequence, &D_089B89B8, 0);
         break;
     }
     }

@@ -15,7 +15,7 @@ struct Obj {
 extern PMF D_089BC760, D_089BC768, D_089BC770;
 extern const char D_089BCA50[1], D_089BCA5C[1], D_089BCA68[1], D_089BCA74[1], D_089BCA80[1];
 extern const char *D_08A29504, *D_08A29508, *D_08A2950C, *D_08A29510[3];
-bool func_089A4684(void *, PMF);
+bool DungeonSelect_IsState(void *, PMF);
 void func_088BA9B8(void *);
 void PopupDialog_Draw(void *);
 void func_088B7218(void *, const char *, void *);
@@ -37,7 +37,7 @@ void MenuIndicator_Draw(void *);
 }
 static inline void Digit(void *l, const char *n, int d) { Layout_SetPartNamed(l, n, 0x1340016 + d); }
 extern "C" void func_088CAA50(Obj *o) {
-    if (func_089A4684(o->state, D_089BC760) || func_089A4684(o->state, D_089BC768) || func_089A4684(o->state, D_089BC770)) {
+    if (DungeonSelect_IsState(o->state, D_089BC760) || DungeonSelect_IsState(o->state, D_089BC768) || DungeonSelect_IsState(o->state, D_089BC770)) {
         Sel sel; Sel *ps = &sel; sel.a = o->sel.a; sel.b = o->sel.b; sel.c = o->sel.c;
         func_088BA9B8(o->anim);
         PopupDialog_Draw(o->popup);

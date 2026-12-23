@@ -20,8 +20,8 @@ extern char D_089B74D0[1];
 extern char D_089B747C[1];
 extern char D_089B749C[1];
 extern char D_089B74B4[1];
-extern void func_089A156C(void *, char *, int);
-extern void func_089A15AC(void *, int);
+extern void ItemMenu_SetState(void *, char *, int);
+extern void ItemMenu_SetPhase(void *, int);
 
 void ItemMenu_LoadAssets(Menu *menu)
 {
@@ -33,17 +33,17 @@ void ItemMenu_LoadAssets(Menu *menu)
         if (!LayoutRes_Load(D_089B747C, 0x406, (void *)1) ||
             !ResTable_Add(D_089B749C, 0x406) ||
             !TexBank_Load(D_089B74B4, 0x135, 0)) {
-            func_089A156C(menu->sequence, D_089B73C0, 0);
+            ItemMenu_SetState(menu->sequence, D_089B73C0, 0);
         } else {
-            func_089A15AC(menu->sequence, 1);
+            ItemMenu_SetPhase(menu->sequence, 1);
         }
         break;
     case 1:
         if (!FileRef_Load(D_089B74D0, &D_08B64FF8.data, &D_08B64FF8.size)) {
-            func_089A156C(menu->sequence, D_089B73C0, 0);
+            ItemMenu_SetState(menu->sequence, D_089B73C0, 0);
         } else {
             FileRef_Set(&menu->buffer, D_08B64FF8.data, D_08B64FF8.size);
-            func_089A156C(menu->sequence, D_089B73A0, 0);
+            ItemMenu_SetState(menu->sequence, D_089B73A0, 0);
         }
         break;
     }

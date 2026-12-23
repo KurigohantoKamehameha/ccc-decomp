@@ -26,8 +26,8 @@ extern unsigned int D_08A29338;
 extern int D_08A28D20;
 extern int Layout_IsMotionStop(Layout *);
 extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
-extern void func_089A2B88(Property *, int);
-extern void func_089A2B90(Property *, const Selection *);
+extern void Osioki_SetPhase(Property *, int);
+extern void Osioki_SetParam(Property *, const Selection *);
 extern int func_088BB204(int);
 extern void func_08897A30(void *);
 extern void Osioki_ToggleLayoutFlags(Screen *, int);
@@ -53,7 +53,7 @@ void Osioki_UpdateOpen(Screen *screen)
         }
         Layout_TryPlayMotion(front, 0, 0, 0);
         Layout_TryPlayMotion(&screen->overlay, 10, 0, 0);
-        func_089A2B88(&screen->property, 1);
+        Osioki_SetPhase(&screen->property, 1);
         break;
     }
     case 1: {
@@ -62,7 +62,7 @@ void Osioki_UpdateOpen(Screen *screen)
         }
         Layout_PlayMotion(&screen->front, 4, 0, 0);
         D_08A28D20 = 0;
-        func_089A2B88(&screen->property, 2);
+        Osioki_SetPhase(&screen->property, 2);
         func_08897A30(screen->firstObject);
         break;
     }
@@ -81,8 +81,8 @@ void Osioki_UpdateOpen(Screen *screen)
         local.selection.kind = screen->property.current.kind;
         local.selection.enabled = 1;
         Property *property = &screen->property;
-        func_089A2B90(property, &local.selection);
-        func_089A2B88(property, 3);
+        Osioki_SetParam(property, &local.selection);
+        Osioki_SetPhase(property, 3);
         break;
     }
     }

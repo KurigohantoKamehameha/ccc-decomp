@@ -8,7 +8,7 @@ extern "C" {
 extern Pos D_08B64F60; extern Save g_Save; extern const char D_089BD0A8[1]; extern const char *D_08A295B8[12]; extern int D_08A295E8[12];
 Color Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, Pos *, Pos *, void *, unsigned int, int, int);
-void func_088CF800(Obj *, int, bool); int func_08820CC8(int); int func_0880B5BC(int); int func_0880B5C4(int);
+void func_088CF800(Obj *, int, bool); int Actor_FindById(int); int func_0880B5BC(int); int func_0880B5C4(int);
 }
 extern "C" void func_088D4268(Obj *s)
 {
@@ -25,7 +25,7 @@ extern "C" void func_088D4268(Obj *s)
             if (s->f5E5) sel = c->f8 * 6 + c->fC;
             else if (s->f5E6) sel = c->f10 * 6 + c->f14;
             bool off = false;
-            int r = func_08820CC8(g_Save.f8);
+            int r = Actor_FindById(g_Save.f8);
             if (r) {
                 switch (s->mode) {
                 case 6: if (i + 1 == func_0880B5BC(r)) off = true; break;

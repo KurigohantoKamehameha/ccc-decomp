@@ -8,7 +8,7 @@ extern int D_089B8AD0;
 extern char D_089B8B00[1];
 int Osioki_MakePakPath();
 int func_0890D3C4();
-int func_089A2B48();
+int Osioki_SetState();
 
 void Osioki_ReleasePack(int param_1)
 
@@ -22,6 +22,6 @@ void Osioki_ReleasePack(int param_1)
   if (iVar2 != 0) {
     Pak_Release(uVar1);
   }
-  func_089A2B48(param_1 + 0x2fc,&D_089B8AD0,0);
+  Osioki_SetState(param_1 + 0x2fc,&D_089B8AD0,0);
   return;
 }

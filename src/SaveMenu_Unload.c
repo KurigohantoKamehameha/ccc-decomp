@@ -5,9 +5,9 @@ typedef struct { char pad[0x50]; char layout[0x60]; char extra[0x9C]; char job[0
 extern char D_08B65530[1];
 extern const char D_089B8ED0[1];
 extern void func_089686DC(void *);
-extern void func_089A2E18(void *, Request *);
+extern void SaveMenu_SetParam(void *, Request *);
 extern void MenuIndicator_Release(void *);
-extern void func_089A2DD0(void *, const char *, void *);
+extern void SaveMenu_SetState(void *, const char *, void *);
 void SaveMenu_Unload(State *s)
 {
     Request request;
@@ -22,12 +22,12 @@ void SaveMenu_Unload(State *s)
     request.c = 0;
     request.d = 0;
     job = s->job;
-    func_089A2E18(job, &request);
+    SaveMenu_SetParam(job, &request);
     MenuIndicator_Release(s->extra);
     Layout_Release(s->layout);
     FileRef_Free(D_08B65530);
     TexBank_Free(0x133);
     ResTable_Remove(0x405);
     LayoutRes_Unload(0x405);
-    func_089A2DD0(job, D_089B8ED0, 0);
+    SaveMenu_SetState(job, D_089B8ED0, 0);
 }

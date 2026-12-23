@@ -7,7 +7,7 @@ struct Unit { int f0; char pad4[0x10]; int f14; int f18; };
 
 
 int func_0884BDB4(void); int Flag_Get(int); int func_08826B4C(int); int Chara_GetMaxHp(int);
-float func_0899FE08(const float &, const float &); int func_08815EF0(int, int, int, int, int);
+float BattleUnit_GetHpPercent(const float &, const float &); int func_08815EF0(int, int, int, int, int);
 inline BattleSide *Sd(Battle *b, int i) { BattleSide *p = b->side; return &p[i]; }
 int func_08849080(Unit *u, int mode)
 {
@@ -36,7 +36,7 @@ int func_08849080(Unit *u, int mode)
                 int cur = func_08826B4C(u->f0);
                 if (cur < hp) {
                     int max = Chara_GetMaxHp(u->f0);
-                    float p = func_0899FE08((float)(hp - cur), (float)max);
+                    float p = BattleUnit_GetHpPercent((float)(hp - cur), (float)max);
                     if (sv && p >= 25.0f) low = true; else if (!sv && p >= 5.0f) low = true;
                 }
             } else low = false;

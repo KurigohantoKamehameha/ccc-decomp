@@ -13,14 +13,14 @@ struct S {
     char pCC[0xE0 - 0xCC];
     M mE0;
 };
-extern "C" void func_089A37C0(M *, S *);
+extern "C" void SvtSelect_CallState(M *, S *);
 extern "C" void Layout_Update(Layout *);
 extern "C" void func_08874300(M *);
 extern "C" void func_088A4B0C(void);
 
 extern "C" void func_088A4B3C(S *s)
 {
-    func_089A37C0(&s->mB0, s);
+    SvtSelect_CallState(&s->mB0, s);
     Layout_Update(&s->layout);
     func_08874300(&s->mE0);
     C4 *c = &s->c;

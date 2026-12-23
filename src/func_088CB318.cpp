@@ -14,9 +14,9 @@ int Layout_IsMotionStopAt(L *, int);
 void func_088B6D98(L *);
 void func_088B6D84(L *, int);
 int func_088B7218(L *, const char *, float *);
-void func_089A4594(SM *, PMF, bool);
-void func_089A45D4(SM *, int);
-void func_089A45DC(SM *, const Msg *);
+void DungeonSelect_SetState(SM *, PMF, bool);
+void DungeonSelect_SetPhase(SM *, int);
+void DungeonSelect_SetParam(SM *, const Msg *);
 int func_088BB250(unsigned int);
 int func_088BB204(int);
 int func_088BACA4(int *, int, int, bool);
@@ -32,11 +32,11 @@ extern "C" void func_088CB318(C *c)
     switch (c->sm.v) {
     case 0:
         if (func_088BB250(1)) {
-            func_089A4594(&c->sm, D_089BC770, 0);
+            DungeonSelect_SetState(&c->sm, D_089BC770, 0);
         } else if (func_088BB204(3)) {
             g.b = 0;
             Layout_PlayMotion(&c->b, 4, 1, 0);
-            func_089A45D4(&c->sm, 1);
+            DungeonSelect_SetPhase(&c->sm, 1);
         } else {
             int m = func_088CA724(c) - 1;
             if (m < 0) m = 0;
@@ -51,7 +51,7 @@ extern "C" void func_088CB318(C *c)
                         if (back == 1) c->f2F4 = c->f314 * -40.0f;
                         Layout_PlayMotion(&c->a, 1, 1, back);
                         func_088B6D98(&c->a);
-                        func_089A45D4(&c->sm, 4);
+                        DungeonSelect_SetPhase(&c->sm, 4);
                     }
                 }
             }
@@ -63,16 +63,16 @@ extern "C" void func_088CB318(C *c)
             func_088B6D84(&c->a, 0);
             if (c->f314 > 0) c->f2F4 = c->f314 * -40.0f;
             else if (c->f314 == 0) c->f2F4 = 0.0f;
-            func_089A45D4(&c->sm, 0);
+            DungeonSelect_SetPhase(&c->sm, 0);
         }
         break;
     case 1:
-        if (Layout_IsMotionStop(&c->b)) func_089A45D4(&c->sm, 2);
+        if (Layout_IsMotionStop(&c->b)) DungeonSelect_SetPhase(&c->sm, 2);
         break;
     case 2:
         if (func_088BB250(1)) {
             Layout_PlayMotion(&c->b, 4, 1, 1);
-            func_089A45D4(&c->sm, 3);
+            DungeonSelect_SetPhase(&c->sm, 3);
         } else if (func_088BB204(3)) {
             Ent *e = func_088CA794(c, g.a);
             if (e) {
@@ -80,9 +80,9 @@ extern "C" void func_088CB318(C *c)
                 if (Flag_Get(e->f8C)) v = g.b == 0 ? e->f6C : e->f70;
                 c->f30C = v;
                 c->f310 = g.b == 0 ? e->f74 : e->f78;
-                func_089A4594(&c->sm, D_089BC770, 0);
+                DungeonSelect_SetState(&c->sm, D_089BC770, 0);
             }
-            func_089A4594(&c->sm, D_089BC770, 0);
+            DungeonSelect_SetState(&c->sm, D_089BC770, 0);
         } else if (func_088CA810(c, g.a)) {
             func_088BACA4(&g.b, 1, 0, 1);
         }
@@ -90,10 +90,10 @@ extern "C" void func_088CB318(C *c)
     case 3:
         if (Layout_IsMotionStop(&c->b)) {
             Layout_TryPlayMotion(&c->b, 5, 0, 0);
-            func_089A45D4(&c->sm, 0);
+            DungeonSelect_SetPhase(&c->sm, 0);
         }
         break;
     }
     func_088B7218(&c->a, D_089BCAA0, &c->f2F0);
-    func_089A45DC(&c->sm, &g);
+    DungeonSelect_SetParam(&c->sm, &g);
 }

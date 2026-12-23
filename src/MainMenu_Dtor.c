@@ -1,9 +1,9 @@
-extern void func_089A1740(void *,int),FileBuf_Dtor(void *,int),func_08878D38(void *,int),Surface_Dtor(void *,int),Layout_Delete(void *,int),LayoutSet_Dtor(void *,int),Mem_Free(void *);
+extern void MainMenuState_Dtor(void *,int),FileBuf_Dtor(void *,int),func_08878D38(void *,int),Surface_Dtor(void *,int),Layout_Delete(void *,int),LayoutSet_Dtor(void *,int),Mem_Free(void *);
 extern void __vec_delete(void *,int,int,void (*)(void *,int),int,int);
 void MainMenu_Dtor(char *s,int flags)
 {
     if(s) {
-        func_089A1740(s+0x4B4,2);
+        MainMenuState_Dtor(s+0x4B4,2);
         void *base=s+0x120;
         if(base) {
             FileBuf_Dtor(s+0x480,2);

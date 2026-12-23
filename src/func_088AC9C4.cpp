@@ -7,7 +7,7 @@ struct Item { int a, b; char name[0x48]; int f50, f54, f58, f5C, f60; };
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d, e; };
 struct S { char p[0x2A0]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x14]; Req req; char r[0xB2]; unsigned char fDD6, fDD7; };
 extern const char D_089BA3A0[1], D_089A7898[1]; extern const char *D_08A29030, *D_08A29034, *D_08A2903C, *D_08A29040, *D_08A29038, *D_08A29048, *D_08A2904C, *D_08A29044; extern V D_08B64F60; extern float D_08B654F0; extern const float D_089B85D8, D_089B85DC; extern int D_089BA4B8[1], D_089BB8A4; extern unsigned int D_089BB8D0;
-bool func_089A3C7C(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void func_088B7334(void *, const char *, V3 *); int Shop_CountOwnedItems(S *); int func_088BCB64(void); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); Item *func_088A6B24(S *, int); int func_088BCB9C(int, Item **, int *); int func_088BCED4(Item *, int, int); int func_088BD124(Item *); int func_088A6E4C(S *, Item *); int func_088050FC(int, int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int);
+bool Shop_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void func_088B7334(void *, const char *, V3 *); int Shop_CountOwnedItems(S *); int func_088BCB64(void); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); Item *func_088A6B24(S *, int); int func_088BCB9C(int, Item **, int *); int func_088BCED4(Item *, int, int); int func_088BD124(Item *); int func_088A6E4C(S *, Item *); int func_088050FC(int, int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int);
 }
 inline void Col(Surf *p, int c) { p->color = c; }
 inline void Pos(Surf *p, const V &v) { p->pos = v; }
@@ -18,7 +18,7 @@ inline void Rgb2(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g; 
 inline void Rgbu(Color &c, unsigned int v) { Rgb2(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF); }
 extern "C" void func_088AC9C4(S *s)
 {
-    if (!func_089A3C7C(s->seq, D_089BA3A0))
+    if (!Shop_IsState(s->seq, D_089BA3A0))
         return;
     if (!s->fDD6)
         return;

@@ -20,8 +20,8 @@ extern char D_089BA2D8[1];
 extern char D_089BA26C[1];
 extern char D_089BA290[1];
 extern char D_089BA2B4[1];
-extern void func_089A38A8(void *, char *, int);
-extern void func_089A38E8(void *, int);
+extern void SvtSelect_SetState(void *, char *, int);
+extern void SvtSelect_SetPhase(void *, int);
 extern int func_088B988C(int);
 
 void SvtSelect_LoadAssets(Menu *menu)
@@ -34,21 +34,21 @@ void SvtSelect_LoadAssets(Menu *menu)
         if (!LayoutRes_Load(D_089BA26C, 0x402, (void *)1) ||
             !ResTable_Add(D_089BA290, 0x400) ||
             !TexBank_Load(D_089BA2B4, 0x296, 0)) {
-            func_089A38A8(menu->sequence, D_089BA250, 0);
+            SvtSelect_SetState(menu->sequence, D_089BA250, 0);
         } else {
             if (!func_088B988C(0x402)) {
-                func_089A38A8(menu->sequence, D_089BA250, 0);
+                SvtSelect_SetState(menu->sequence, D_089BA250, 0);
                 return;
             }
-            func_089A38E8(menu->sequence, 1);
+            SvtSelect_SetPhase(menu->sequence, 1);
         }
         break;
     case 1:
         if (!FileRef_Load(D_089BA2D8, &D_08B65590.data, &D_08B65590.size)) {
-            func_089A38A8(menu->sequence, D_089BA250, 0);
+            SvtSelect_SetState(menu->sequence, D_089BA250, 0);
         } else {
             FileRef_Set(&menu->buffer, D_08B65590.data, D_08B65590.size);
-            func_089A38A8(menu->sequence, D_089BA230, 0);
+            SvtSelect_SetState(menu->sequence, D_089BA230, 0);
         }
         break;
     }

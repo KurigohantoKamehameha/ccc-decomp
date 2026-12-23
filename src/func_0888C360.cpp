@@ -11,14 +11,14 @@ extern const char *D_08A28BC8[4];
 void Layout_ShowPartNamed(void *, const char *, bool);
 void func_088B7FF8(void *);
 int func_0888AEC0(S *);
-void func_089A189C(void *, const Pair *);
-void func_089A1894(void *, int);
+void MainMenu_SetParam(void *, const Pair *);
+void MainMenu_SetPhase(void *, int);
 void Se_Play(int);
 void MainMenu_ResetAndReleaseEquip(void);
 int Layout_IsMotionStop(void *);
 bool func_088BB204(int);
 bool Flag_Get(int);
-void func_089A1854(void *, const PMF &, bool);
+void MainMenu_SetState(void *, const PMF &, bool);
 extern const PMF D_089B76C0, D_089B76C8, D_089B76D0, D_089B76D8, D_089B76E0;
 bool func_088BB250(int);
 void func_088B7F60(void *, float, float);
@@ -69,15 +69,15 @@ extern "C" void func_0888C360(S *s)
                     break;
                 }
                 t.a = 0;
-                func_089A189C(&s->st, &t);
-                func_089A1894(&s->st, 1);
+                MainMenu_SetParam(&s->st, &t);
+                MainMenu_SetPhase(&s->st, 1);
                 Se_Play(0);
             } else if (s->st.f1C == one)
                 MainMenu_ResetAndReleaseEquip();
             else {
                 t.a = 0;
-                func_089A189C(&s->st, &t);
-                func_089A1894(&s->st, 3);
+                MainMenu_SetParam(&s->st, &t);
+                MainMenu_SetPhase(&s->st, 3);
             }
         }
         break;
@@ -85,12 +85,12 @@ extern "C" void func_0888C360(S *s)
         if (Layout_IsMotionStop(s->l120) == 1) {
             s->st.f1D = 1;
             Layout_PlayMotion(s->l120, 2, 1, 0);
-            func_089A1894(&s->st, 2);
+            MainMenu_SetPhase(&s->st, 2);
         }
         break;
     case 2:
         if (Layout_IsMotionStop(s->l120) == 1)
-            func_089A1894(&s->st, 3);
+            MainMenu_SetPhase(&s->st, 3);
         break;
     case 3:
         bool ok = func_088BB204(-1);
@@ -106,26 +106,26 @@ extern "C" void func_0888C360(S *s)
         if (ok) {
             switch (s->f48C) {
             case 0:
-                func_089A1854(&s->st, D_089B76C0, false);
+                MainMenu_SetState(&s->st, D_089B76C0, false);
                 break;
             case 1:
-                func_089A1854(&s->st, D_089B76C8, false);
+                MainMenu_SetState(&s->st, D_089B76C8, false);
                 break;
             case 2:
-                func_089A1854(&s->st, D_089B76D0, false);
+                MainMenu_SetState(&s->st, D_089B76D0, false);
                 break;
             case 3:
-                func_089A1854(&s->st, D_089B76D8, false);
+                MainMenu_SetState(&s->st, D_089B76D8, false);
                 break;
             case 4:
-                func_089A1854(&s->st, D_089B76E0, false);
+                MainMenu_SetState(&s->st, D_089B76E0, false);
                 break;
             }
         } else if (func_088BB250(1)) {
             s->st.f1D = 0;
             func_088B7F60(s->l120, 1.0f, 0.25f);
             func_088B7F60(s->l180, 1.0f, 0.25f);
-            func_089A1894(&s->st, 4);
+            MainMenu_SetPhase(&s->st, 4);
             Se_Play(5);
         } else {
             int sel = s->f48C;
@@ -164,12 +164,12 @@ extern "C" void func_0888C360(S *s)
     case 4:
         if (func_088B8044(s->l120) == 1) {
             s->f49C = false;
-            func_089A1894(&s->st, 0);
+            MainMenu_SetPhase(&s->st, 0);
             func_088B7FF8(s->l120);
             func_088B7FF8(s->l180);
             Pair t = s->st.f14;
             t.a = -1;
-            func_089A189C(&s->st, &t);
+            MainMenu_SetParam(&s->st, &t);
             func_0888B300(s->l120);
             func_08889FA0();
             GameState_Set(0);

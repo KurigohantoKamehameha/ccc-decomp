@@ -1,12 +1,12 @@
 typedef unsigned int undefined4;
 int __vec_new();
-int func_0899FF58();
+int FieldModelSlot_Ctor();
 void func_0884AD38(int *param_1)
 {
   int iVar1;
   int iVar2;
   ;
-  *param_1 = __vec_new(0, 5, 0x6c0, func_0899FF58);
+  *param_1 = __vec_new(0, 5, 0x6c0, FieldModelSlot_Ctor);
   iVar1 = (iVar2 = 0);
   do
   {

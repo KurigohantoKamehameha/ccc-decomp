@@ -4,12 +4,12 @@ extern "C" {
 struct P2 { int x, y; };
 struct S { char p[0x60]; char lay[0x190]; char f1F0[0x9C]; char f28C[0x10]; int f29C; void *f2A0; char f2A4[4]; char seq[0x68]; P2 f310, f318, f320; char q[0x14]; int f33C; };
 extern const char D_089B7FB8[1], D_089B8364[1]; extern int D_08A2DA14; extern Vec2 D_08A2DA20;
-int func_089A2444(void *, const char *); int func_088BB204(int); int func_088BB2A4(int); int func_088BB250(int); void func_088B7218(void *, const char *, Vec2WA *); int Se_Play(int); void func_0889CA0C(void *, float, float, float, int, int);
-void *func_0888FA2C(S *, int); int func_0888FBAC(S *, void *, P2 *); int func_089A20B0(void *, int);
+int NameEntry_IsState(void *, const char *); int func_088BB204(int); int func_088BB2A4(int); int func_088BB250(int); void func_088B7218(void *, const char *, Vec2WA *); int Se_Play(int); void func_0889CA0C(void *, float, float, float, int, int);
+void *func_0888FA2C(S *, int); int func_0888FBAC(S *, void *, P2 *); int CharTable_GetRowLength(void *, int);
 inline void Show(S *s, float x, float y, float z) { func_0889CA0C(s->f1F0, x, y, z, 0xFFB2E463, 0xFF323800); }
 bool NameEntry_UpdateCursor(S *s)
 {
-    if (!func_089A2444(s->seq, D_089B7FB8)) {
+    if (!NameEntry_IsState(s->seq, D_089B7FB8)) {
         if (func_088BB204(-1)) {
             if (s->f310.x == 0) {
                 int y = s->f310.y;
@@ -46,7 +46,7 @@ bool NameEntry_UpdateCursor(S *s)
                         }
                         s->f29C = 0;
                         s->f33C = 3;
-                        int n = func_089A20B0(s->f28C, at.x);
+                        int n = CharTable_GetRowLength(s->f28C, at.x);
                         int rows = n / 20 + (n % 20 > 0);
                         if (rows >= 6)
                             Show(s, 101.0f, rows * 17.6f, rows);

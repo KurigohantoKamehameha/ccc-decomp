@@ -36,7 +36,7 @@ extern "C" {
 void *__vec_new(void *, int, int, void (*)(void *));
 void func_08909224(void *);
 void *memset(void *, int, int);
-void func_0899FF58(void *);
+void FieldModelSlot_Ctor(void *);
 void func_0895E870(void *);
 void func_08960DB0(void *);
 void func_08960DE8(void *);
@@ -117,7 +117,7 @@ extern "C" Obj *func_08960418(Obj *o) {
     p168 = &o->f168;
     o->f1B4 = none;
     memset(o->f1C0, 0, 0x40);
-    o->entries = (Entry *)__vec_new(0, 5, 0x6C0, func_0899FF58);
+    o->entries = (Entry *)__vec_new(0, 5, 0x6C0, FieldModelSlot_Ctor);
     { int j; Entry *e; for (j = 0; j < 5; j++) { e = &o->entries[j]; if (e) e->f00 = 0; o->slots[j].a = 0; o->slots[j].b = 0; } }
     func_0895E870(o);
     func_08960DB0(o);

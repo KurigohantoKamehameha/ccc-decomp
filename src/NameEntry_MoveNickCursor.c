@@ -4,7 +4,7 @@ typedef struct {
     char pad[0x2A8]; char state[0x14]; Request request;
     char gap2E8[0x44]; int last,nick;
 } Screen;
-extern void func_089A2388(void *, Request *);
+extern void NameEntry_SetParam(void *, Request *);
 void NameEntry_MoveNickCursor(Screen *s)
 {
     if (s->nick + 1 < 4) {
@@ -21,6 +21,6 @@ void NameEntry_MoveNickCursor(Screen *s)
         r.x = s->request.x;
         r.y = s->request.y;
         ++s->nick;
-        func_089A2388(s->state, &r);
+        NameEntry_SetParam(s->state, &r);
     }
 }

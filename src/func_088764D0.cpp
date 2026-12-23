@@ -15,7 +15,7 @@ struct Actor;
 extern "C" {
 extern const Handler D_089B4F30; extern const unsigned int D_089BB8A4; extern const Color D_089BB8CC, D_089BB8C8; extern Point D_08B64F60; extern const float D_089B85D8, D_089B85DC; extern const char D_089A7898[8]; extern const int D_089B5004[10];
 extern const char *D_08A288A0, *D_08A28850, *D_08A293D8, *D_08A288A4, *D_08A288A8, *D_08A288AC, *D_08A28854, *D_08A288B8, *D_08A288B0, *D_08A288B4, *D_08A288BC, *D_08A288C0, *D_08A2886C, *D_08A28868, *D_08A28858;
-int func_089A086C(Phase *, const Handler &); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Point *); Color Layout_GetPartColorNamed(Layout *, const char *); Item *func_088BC3FC(void); Item *func_088BC424(void); int func_088BC524(Item *); void Layout_DrawText(Layout *, const Point *, const Point *, const char *, unsigned int, int, int); int func_088BBF60(Item *, int, int); int func_088BC498(Item *); void func_08894350(const int *, const Point *, const Point *, int, int, int, unsigned int, int, int, int, int); int func_08875D94(S *); int func_08875D70(S *); void func_08878068(S *, Item *); void Layout_DrawTextNamed(Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool); Actor *Actor_FindByKind(int); int Chara_GetHp(Actor *); void func_08875B88(S *, const Point *, int, unsigned int); int func_088BCA34(Item *); int func_088BCA64(Item *); void Layout_Draw(Layout *); void Layout_SetPartAlpha(Layout *, int, Color); void MenuIndicator_Draw(Layout *); void func_0889CD98(Scroll *, unsigned int); void func_0889CC08(Scroll *); void PopupDialog_Draw(void *);
+int EquipMenu_IsState(Phase *, const Handler &); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Point *); Color Layout_GetPartColorNamed(Layout *, const char *); Item *func_088BC3FC(void); Item *func_088BC424(void); int func_088BC524(Item *); void Layout_DrawText(Layout *, const Point *, const Point *, const char *, unsigned int, int, int); int func_088BBF60(Item *, int, int); int func_088BC498(Item *); void func_08894350(const int *, const Point *, const Point *, int, int, int, unsigned int, int, int, int, int); int func_08875D94(S *); int func_08875D70(S *); void func_08878068(S *, Item *); void Layout_DrawTextNamed(Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool); Actor *Actor_FindByKind(int); int Chara_GetHp(Actor *); void func_08875B88(S *, const Point *, int, unsigned int); int func_088BCA34(Item *); int func_088BCA64(Item *); void Layout_Draw(Layout *); void Layout_SetPartAlpha(Layout *, int, Color); void MenuIndicator_Draw(Layout *); void func_0889CD98(Scroll *, unsigned int); void func_0889CC08(Scroll *); void PopupDialog_Draw(void *);
 }
 inline void Layout::SetC(Color c) { for (int i = 0; i < n; i++) Layout_SetPartAlpha(this, i, c); }
 inline void Surface::Hide() { f34 |= D_089BB8A4; }
@@ -25,7 +25,7 @@ inline void Rgb(Color &c, unsigned int v) { Rgb4(c, v & 0xFF, (v >> 8) & 0xFF, (
 inline bool Tab(const Args &a, int k) { return a.tab == k; }
 inline Point Size9() { Point r(D_089B85D8, D_089B85DC); return r; }
 extern "C" void func_088764D0(S *s) {
-    if (func_089A086C(&s->t, D_089B4F30)) {
+    if (EquipMenu_IsState(&s->t, D_089B4F30)) {
         Item *cur = 0;
         Point pos(0.0f, 0.0f);
         Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, D_08A288A0), &pos);

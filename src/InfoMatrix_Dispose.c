@@ -10,7 +10,7 @@ int func_0887BDC0();
 int func_0887C93C();
 int func_0889C9E0();
 int __vec_delete();
-int func_089A0E98();
+int InfoMatrixState_Dtor();
 
 void InfoMatrix_Dispose(int param_1,uint param_2)
 
@@ -24,7 +24,7 @@ void InfoMatrix_Dispose(int param_1,uint param_2)
     FileBuf_Dtor(param_1 + 0x1314,2);
     Layout_Dtor(param_1 + 0x12a0,2);
     Layout_Dtor(param_1 + 0x1240,2);
-    func_089A0E98(param_1 + 0x1210,2);
+    InfoMatrixState_Dtor(param_1 + 0x1210,2);
     __vec_delete(param_1 + 0x1120,3,0x50,Surface_Dtor,0,0);
     Surface_Dtor(param_1 + 0x10d0,2);
     __vec_delete(param_1 + 0xfe0,3,0x50,Surface_Dtor,0,0);

@@ -25,9 +25,9 @@ extern int D_08A29338;
 extern const char D_089B6498[1];
 extern void func_08885138(Screen *, int);
 extern int InfoMatrixEx_IsMotionStop(Screen *, int);
-extern void func_089A0FEC(MenuState *, int);
-extern void func_089A0FF4(MenuState *, AssetSelection *);
-extern void func_089A0FAC(MenuState *, const char *, int);
+extern void InfoMatrix_SetPhase(MenuState *, int);
+extern void InfoMatrix_SetParam(MenuState *, AssetSelection *);
+extern void InfoMatrix_SetState(MenuState *, const char *, int);
 extern int func_088BB204(int);
 extern int func_088BB250(int);
 extern int func_0887D59C(Screen *, int);
@@ -44,10 +44,10 @@ void func_08883864(Screen *screen)
         Layout_ClearFlags(screen->first, D_08A29338);
         Layout_ClearFlags(screen->second, D_08A29338);
         func_08885138(screen, 1);
-        func_089A0FEC(&screen->state, 1);
+        InfoMatrix_SetPhase(&screen->state, 1);
         break;
     case 1:
-        if (InfoMatrixEx_IsMotionStop(screen, 1)) func_089A0FEC(&screen->state, 2);
+        if (InfoMatrixEx_IsMotionStop(screen, 1)) InfoMatrix_SetPhase(&screen->state, 2);
         break;
     case 2: {
         AssetSelection *selection = &screen->state.selection;
@@ -56,12 +56,12 @@ void func_08883864(Screen *screen)
             if (func_0887D59C(screen, group) == 1) {
                 Se_Play(3);
                 func_0887CE44(screen, group);
-                func_089A0FEC(&screen->state, 3);
+                InfoMatrix_SetPhase(&screen->state, 3);
             } else {
                 Se_Play(7);
             }
         } else if (func_088BB250(0)) {
-            func_089A0FEC(&screen->state, 5);
+            InfoMatrix_SetPhase(&screen->state, 5);
             Se_Play(5);
         } else {
             AssetSelection next;
@@ -77,28 +77,28 @@ void func_08883864(Screen *screen)
                 screen->changed = 1;
             }
             func_0887CF58(screen);
-            func_089A0FF4(&screen->state, &next);
+            InfoMatrix_SetParam(&screen->state, &next);
         }
         break;
     }
     case 3:
         func_08885138(screen, 3);
-        func_089A0FEC(&screen->state, 4);
+        InfoMatrix_SetPhase(&screen->state, 4);
         func_0887D188(screen);
         InfoMatrixEx_UpdateIcons(screen);
         break;
     case 4:
         if (InfoMatrixEx_IsMotionStop(screen, 3)) {
-            func_089A0FEC(&screen->state, 0);
+            InfoMatrix_SetPhase(&screen->state, 0);
             screen->mode = 2;
         }
         break;
     case 5:
         func_08885138(screen, 2);
-        func_089A0FEC(&screen->state, 6);
+        InfoMatrix_SetPhase(&screen->state, 6);
         break;
     case 6:
-        if (InfoMatrixEx_IsMotionStop(screen, 2)) func_089A0FAC(&screen->state, D_089B6498, 0);
+        if (InfoMatrixEx_IsMotionStop(screen, 2)) InfoMatrix_SetState(&screen->state, D_089B6498, 0);
         break;
     }
 }

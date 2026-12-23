@@ -14,7 +14,7 @@ M2C_UNK StatusMenu_DrawProfile(s32);
 M2C_UNK func_088B3518(s32);
 M2C_UNK func_088B40AC(s32);
 M2C_UNK Layout_Draw(s32);
-s32 func_089A416C(s32, M2C_UNK *);
+s32 StatusMenu_IsState(s32, M2C_UNK *);
 extern M2C_UNK D_089BACC8;
 extern M2C_UNK D_089BACD0;
 extern M2C_UNK D_089BACD8;
@@ -24,7 +24,7 @@ void StatusMenu_Draw(s32 arg0) {
 
     Layout_Draw(arg0 + 0x50);
     temp_s1 = arg0 + 0xF8C;
-    if ((func_089A416C(temp_s1, &D_089BACD0) != 0) || (func_089A416C(temp_s1, &D_089BACC8) != 0) || (func_089A416C(temp_s1, &D_089BACD8) != 0)) {
+    if ((StatusMenu_IsState(temp_s1, &D_089BACD0) != 0) || (StatusMenu_IsState(temp_s1, &D_089BACC8) != 0) || (StatusMenu_IsState(temp_s1, &D_089BACD8) != 0)) {
         StatusMenu_DrawProfile(arg0);
         func_088B3518(arg0);
         func_088B40AC(arg0);

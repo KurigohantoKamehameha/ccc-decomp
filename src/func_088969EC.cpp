@@ -4,7 +4,7 @@ typedef unsigned char T;
 struct Opt { int f0; unsigned char f4; char p5[3]; int f8; int fC; unsigned char f10; char p11[3]; int f14; unsigned char f18; };
 struct S { char p[0xB0]; char l1[0x7AC]; char seq[0x18]; Opt opt; int f890, f894; char q[0x24]; SaveConfig def; SaveConfig cur; };
 extern const char D_089B8638[1];
-int func_088BB250(unsigned char); int func_088BB2F8(unsigned char); void func_089A264C(void *, const char *, int); void func_08895094(S *, SaveConfig *); void func_08895118(Opt *, int, int, int, int, int, int, int); SaveConfig func_08895144(Opt *); int func_088BACA4(int *, int, int, T); int func_088BAAC4(int *, int, int, T, T); int func_088BAE00(int *, int, int, T); int func_088BB430(unsigned char); int func_088BB478(unsigned char); int func_088BB204(int); void Layout_PlayMotion(void *, int, int, int); void Se_Play(int); void OptionMenu_SetStageParts(S *);
+int func_088BB250(unsigned char); int func_088BB2F8(unsigned char); void OptionMenu_SetState(void *, const char *, int); void func_08895094(S *, SaveConfig *); void func_08895118(Opt *, int, int, int, int, int, int, int); SaveConfig func_08895144(Opt *); int func_088BACA4(int *, int, int, T); int func_088BAAC4(int *, int, int, T, T); int func_088BAE00(int *, int, int, T); int func_088BB430(unsigned char); int func_088BB478(unsigned char); int func_088BB204(int); void Layout_PlayMotion(void *, int, int, int); void Se_Play(int); void OptionMenu_SetStageParts(S *);
 }
 inline void Toggle(S *s, unsigned char &v)
 {
@@ -30,7 +30,7 @@ inline void Pick(S *s, int *v, int n)
 extern "C" void func_088969EC(S *s)
 {
     if (func_088BB250(1)) {
-        func_089A264C(s->seq, D_089B8638, 0);
+        OptionMenu_SetState(s->seq, D_089B8638, 0);
         func_08895094(s, &s->cur);
     } else if (func_088BB2F8(1)) {
         Opt *o = &s->opt;
@@ -110,7 +110,7 @@ extern "C" void func_088969EC(S *s)
             c = func_08895144(&s->opt);
             func_08895094(s, &c);
         }
-                func_089A264C(s->seq, D_089B8638, 0);
+                OptionMenu_SetState(s->seq, D_089B8638, 0);
                 Se_Play(4);
             }
             break;

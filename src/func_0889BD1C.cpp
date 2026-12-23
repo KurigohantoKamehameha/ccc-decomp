@@ -5,7 +5,7 @@ struct Menu { char p[0x48]; char *f48; };
 struct GS { char p[8]; int f8, fC, f10; };
 struct S { char p[0x50]; char lay[0x60], fB0[0x60], f110[0x30]; char f140[0xC]; char seq[0x10]; int state; Req req; char q[4]; char f170[0x104]; int f274; char r[0x28]; int f2A0, f2A4, f2A8; void (*f2AC)(void); int f2B0, f2B4; unsigned char f2B8, f2B9; };
 extern const char D_089B8EE0[1], D_089B8EC8[1]; extern Menu *D_08A29B10; extern void *g_Sound; extern GS g_GameState; extern int D_08A29338;
-void func_089A2E18(void *, const Req *); void func_0889B5A8(S *); void func_089A2E10(void *, int); int func_088BB204(int); int func_088BB250(int); int func_0889B628(S *); void func_0880779C(unsigned char); int func_0889B5F8(S *); void Layout_PlayMotion(void *, int, int, int); void func_08807AD8(int, int, int); void func_08914454(void *, int); void Se_Play(int); void func_089A2DD0(void *, const char *, int); int func_088BAF50(int *, int, int); int func_08914714(Menu *); int Layout_IsMotionStopAt(void *, int); int func_089153CC(void *, int); void func_0895C238(int, int, int, int); void func_08912E54(void *, int); int Layout_IsMotionStop(void *); int func_0895C254(void); void Sound_StopStream(void *); void MainMenu_ResetAndReleaseEquip(void); void func_0880731C(void); void func_089685D0(int, int); int func_08889D70(void); void func_08807360(void); void func_08807464(void); const char *Chunk_Find(void *, int); void func_08873E34(void *, const char *, int); int func_088740EC(void *); int func_088B8228(void *); void *func_08957470(void); void func_0895748C(void *); int func_08894760(int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); int func_08894860(void); void func_08894808(void); int func_08894850(void); void Layout_ResetParts(void *);
+void SaveMenu_SetParam(void *, const Req *); void func_0889B5A8(S *); void SaveMenu_SetPhase(void *, int); int func_088BB204(int); int func_088BB250(int); int func_0889B628(S *); void func_0880779C(unsigned char); int func_0889B5F8(S *); void Layout_PlayMotion(void *, int, int, int); void func_08807AD8(int, int, int); void func_08914454(void *, int); void Se_Play(int); void SaveMenu_SetState(void *, const char *, int); int func_088BAF50(int *, int, int); int func_08914714(Menu *); int Layout_IsMotionStopAt(void *, int); int func_089153CC(void *, int); void func_0895C238(int, int, int, int); void func_08912E54(void *, int); int Layout_IsMotionStop(void *); int func_0895C254(void); void Sound_StopStream(void *); void MainMenu_ResetAndReleaseEquip(void); void func_0880731C(void); void func_089685D0(int, int); int func_08889D70(void); void func_08807360(void); void func_08807464(void); const char *Chunk_Find(void *, int); void func_08873E34(void *, const char *, int); int func_088740EC(void *); int func_088B8228(void *); void *func_08957470(void); void func_0895748C(void *); int func_08894760(int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); int func_08894860(void); void func_08894808(void); int func_08894850(void); void Layout_ResetParts(void *);
 }
 inline void Play(S *s, int m, int k) { Layout_PlayMotion(s->lay, m, 1, k); }
 inline int Test(S *s, int m) { return Layout_IsMotionStopAt(s->lay, m); }
@@ -15,9 +15,9 @@ extern "C" void func_0889BD1C(S *s)
     case 0: {
         Req r = s->req;
         r.c = 1;
-        func_089A2E18(s->seq, &r);
+        SaveMenu_SetParam(s->seq, &r);
         func_0889B5A8(s);
-        func_089A2E10(s->seq, 1);
+        SaveMenu_SetPhase(s->seq, 1);
         break;
     }
     case 1: {
@@ -26,7 +26,7 @@ extern "C" void func_0889BD1C(S *s)
             switch (r.a) {
             case 0:
                 if (func_0889B628(s)) {
-                    func_089A2E10(s->seq, 2);
+                    SaveMenu_SetPhase(s->seq, 2);
                     int m = 1;
                     if (s->f2A0 == 2) m = 0;
                     else if (s->f2A0 == 3) { m = 2; func_0880779C(1); }
@@ -41,28 +41,28 @@ extern "C" void func_0889BD1C(S *s)
                 break;
             case 1:
                 Play(s, func_0889B5F8(s), 0);
-                func_089A2E10(s->seq, 4);
+                SaveMenu_SetPhase(s->seq, 4);
                 func_08914454(D_08A29B10->f48, 1);
                 Se_Play(3);
                 break;
             case 2:
                 Play(s, func_0889B5F8(s), 0);
-                func_089A2E10(s->seq, 8);
+                SaveMenu_SetPhase(s->seq, 8);
                 func_08914454(D_08A29B10->f48, 2);
                 Se_Play(3);
                 break;
             case 3:
-                func_089A2E10(s->seq, 14);
+                SaveMenu_SetPhase(s->seq, 14);
                 Se_Play(3);
                 break;
             case 4:
-                func_089A2E10(s->seq, 10);
+                SaveMenu_SetPhase(s->seq, 10);
                 Se_Play(3);
                 break;
             }
         } else if (func_088BB250(0)) {
             r.c = 0;
-            func_089A2DD0(s->seq, D_089B8EE0, 0);
+            SaveMenu_SetState(s->seq, D_089B8EE0, 0);
             Se_Play(5);
         } else {
             int old = r.a;
@@ -72,33 +72,33 @@ extern "C" void func_0889BD1C(S *s)
                 else if (k == 2) Layout_PlayMotion(s->lay, 1, 1, 0);
             }
         }
-        func_089A2E18(s->seq, &r);
+        SaveMenu_SetParam(s->seq, &r);
         func_0889B5A8(s);
         break;
     }
     case 2:
         if (!func_08914714(D_08A29B10)) {
             Play(s, func_0889B5F8(s), 1);
-            func_089A2E10(s->seq, 3);
+            SaveMenu_SetPhase(s->seq, 3);
         }
         break;
     case 3:
-        if (Test(s, func_0889B5F8(s)) == 1) func_089A2E10(s->seq, 1);
+        if (Test(s, func_0889B5F8(s)) == 1) SaveMenu_SetPhase(s->seq, 1);
         break;
     case 4:
         if (!func_08914714(D_08A29B10)) {
             if (!func_089153CC(D_08A29B10->f48 + 0x48, 0)) {
                 func_0895C238(0, 0xFF000000, 0x10, 0);
                 func_08912E54(g_Sound, 0x10);
-                func_089A2E10(s->seq, 6);
+                SaveMenu_SetPhase(s->seq, 6);
             } else {
                 Play(s, func_0889B5F8(s), 1);
-                func_089A2E10(s->seq, 5);
+                SaveMenu_SetPhase(s->seq, 5);
             }
         }
         break;
     case 5:
-        if (Layout_IsMotionStop(s->lay)) func_089A2E10(s->seq, 1);
+        if (Layout_IsMotionStop(s->lay)) SaveMenu_SetPhase(s->seq, 1);
         break;
     case 6:
         if (func_0895C254()) {
@@ -106,7 +106,7 @@ extern "C" void func_0889BD1C(S *s)
             MainMenu_ResetAndReleaseEquip();
             func_0880731C();
             func_089685D0(g_GameState.f8, g_GameState.f10);
-            func_089A2E10(s->seq, 7);
+            SaveMenu_SetPhase(s->seq, 7);
         }
         break;
     case 7: {
@@ -119,34 +119,34 @@ extern "C" void func_0889BD1C(S *s)
         }
         if (ok == true) {
             s->f2AC = func_08807360;
-            func_089A2DD0(s->seq, D_089B8EC8, 0);
+            SaveMenu_SetState(s->seq, D_089B8EC8, 0);
         }
         break;
     }
     case 8:
         if (!func_08914714(D_08A29B10)) {
             Play(s, func_0889B5F8(s), 1);
-            func_089A2E10(s->seq, 9);
+            SaveMenu_SetPhase(s->seq, 9);
         }
         break;
     case 9:
-        if (Layout_IsMotionStop(s->lay)) func_089A2E10(s->seq, 1);
+        if (Layout_IsMotionStop(s->lay)) SaveMenu_SetPhase(s->seq, 1);
         break;
     case 10:
         func_08873E34(s->f170, Chunk_Find(s->f140, 11), 0);
-        func_089A2E10(s->seq, 11);
+        SaveMenu_SetPhase(s->seq, 11);
         break;
     case 11:
         if (!func_088740EC(s->f170)) {
-            if (s->f274 == 0) func_089A2E10(s->seq, 12);
-            else if (s->f274 == 1) func_089A2E10(s->seq, 1);
+            if (s->f274 == 0) SaveMenu_SetPhase(s->seq, 12);
+            else if (s->f274 == 1) SaveMenu_SetPhase(s->seq, 1);
         }
         break;
     case 12:
         s->f2B9 = 0;
         func_0895C238(0, 0xFF000000, 0x10, func_088B8228(s->lay));
         func_08912E54(g_Sound, 0x10);
-        func_089A2E10(s->seq, 13);
+        SaveMenu_SetPhase(s->seq, 13);
         break;
     case 13:
         if (func_0895C254()) {
@@ -158,7 +158,7 @@ extern "C" void func_0889BD1C(S *s)
             else if (!func_08889D70()) ok = true;
             if (ok == true) {
                 s->f2AC = func_08807464;
-                func_089A2DD0(s->seq, D_089B8EC8, 0);
+                SaveMenu_SetState(s->seq, D_089B8EC8, 0);
             }
         }
         break;
@@ -166,33 +166,33 @@ extern "C" void func_0889BD1C(S *s)
         if (func_08894760(func_088B8228(s->lay)) == 1) {
             Layout_SetFlags(s->fB0, D_08A29338);
             Layout_PlayMotion(s->lay, 3, 1, 0);
-            func_089A2E10(s->seq, 15);
+            SaveMenu_SetPhase(s->seq, 15);
         } else {
-            func_089A2E10(s->seq, 1);
+            SaveMenu_SetPhase(s->seq, 1);
         }
         break;
     case 15:
         if (func_08894860() == 1 && Layout_IsMotionStop(s->lay)) {
             func_08894808();
-            func_089A2E10(s->seq, 16);
+            SaveMenu_SetPhase(s->seq, 16);
         }
         break;
     case 16:
-        if (func_08894850() == 1) func_089A2E10(s->seq, 17);
+        if (func_08894850() == 1) SaveMenu_SetPhase(s->seq, 17);
         break;
     case 17:
         Layout_ResetParts(s->lay);
         Layout_PlayMotion(s->lay, 0, 1, 0);
-        func_089A2E10(s->seq, 18);
+        SaveMenu_SetPhase(s->seq, 18);
         break;
     case 18:
         if (Layout_IsMotionStop(s->lay)) {
             Layout_ClearFlags(s->fB0, D_08A29338);
-            func_089A2E10(s->seq, 1);
+            SaveMenu_SetPhase(s->seq, 1);
         }
         break;
     case 19:
-        if (Layout_IsMotionStop(s->lay) == 1) func_089A2DD0(s->seq, D_089B8EC8, 0);
+        if (Layout_IsMotionStop(s->lay) == 1) SaveMenu_SetState(s->seq, D_089B8EC8, 0);
         break;
     }
 }

@@ -4,10 +4,10 @@ struct Grid { char p[0x24]; short w, h; float ox, oz; };
 struct Cell { int n; int idx[6]; };
 struct GS { int f0, flags; };
 extern "C" { extern GS g_GameState; }
-extern "C" { void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *); float func_08999498(float); float func_089991EC(float); void *func_088FB184(void *); void func_088FB21C(void *); void func_088FB1C4(void *, int); }
+extern "C" { void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *); float Vfpu_Sqrtf(float); float func_089991EC(float); void *func_088FB184(void *); void func_088FB21C(void *); void func_088FB1C4(void *, int); }
 inline void Copy(Vec3WA &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline float Len(const Vec3WA &v) { return func_08999498(v.x * v.x + v.y * v.y + v.z * v.z); }
+inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 struct Ref { Vec3WA pos; int f10; float f14; int f18, f1C, idx, f24; };
 struct Ent { int f0; char on, f5; char p[2]; float a; char q[0xC]; Ref *ref; void Set(char v) { on = v; } };
 inline Ent *Use(Ent *t, int i, char v) { t[i].on = v; return &t[i]; }
@@ -17,7 +17,7 @@ struct Fld { int f0, flags, f8; Map *map; };
 struct __attribute__((aligned(16))) A { int v[140]; A() { func_088FB184(this); } ~A() { func_088FB21C(this); func_088FB1C4(this, 2); } };
 struct E1 { Obj *a; int b, c; float d, e; int p14[3]; Vec3WA pos; E1() { a = 0; b = -1; c = 0; d = 0.0f; e = 0.0f; Vec3WA z; z.z = z.y = z.x = 0.0f; pos.x = z.x; pos.y = z.y; pos.z = z.z; } };
 struct E2 : E1 { A q; };
-extern "C" { int func_08968354(int); int func_088F5A58(void *); void func_08960DE8(Fld *); void func_089610A8(Fld *, const E1 &); void func_0896121C(Fld *, const E2 &); }
+extern "C" { int Field_HasFlag(int); int func_088F5A58(void *); void func_08960DE8(Fld *); void func_089610A8(Fld *, const E1 &); void func_0896121C(Fld *, const E2 &); }
 extern "C" void func_08963A2C(Fld *o, Vec3WA *pos, float size)
 {
     Vec3WA d;
@@ -33,7 +33,7 @@ extern "C" void func_08963A2C(Fld *o, Vec3WA *pos, float size)
         int h = g->h;
         int r = 8;
         int x0, x1, z0, z1;
-        int big = func_08968354(0x80000);
+        int big = Field_HasFlag(0x80000);
         void *res = o->map->res;
         if (big) r = 16;
         if (func_088F5A58(res) >= 11) {
@@ -57,7 +57,7 @@ extern "C" void func_08963A2C(Fld *o, Vec3WA *pos, float size)
         if (cells && ents) {
             float zero = 0.0f;
             float dist = 15.0f;
-            int far1 = func_08968354(0x80000);
+            int far1 = Field_HasFlag(0x80000);
             Map *m = o->map;
             void *res = m->res;
             if (far1) dist = 30.0f;

@@ -2,7 +2,7 @@
 
 struct Eff { char p[0x108]; Vec3 pos; };
 struct Obj { char p[0x54]; int state; char q[0x88]; int kind; char r[0x84]; void *model; char s[8]; float y; };
-extern "C" { int func_08968354(int); void Vfpu_Mat4Identity(Mat44A *); void func_088FCBF0(void *, int, Mat44A *); Eff *func_089566C4(int, int); }
+extern "C" { int Field_HasFlag(int); void Vfpu_Mat4Identity(Mat44A *); void func_088FCBF0(void *, int, Mat44A *); Eff *func_089566C4(int, int); }
 extern "C" void FieldObj_UpdateSinking(Obj *o)
 {
     Mat44A m;
@@ -12,7 +12,7 @@ extern "C" void FieldObj_UpdateSinking(Obj *o)
     Vec3 a, b;
     int id, n;
     int *p;
-    if (mdl && !func_08968354(0x100)) {
+    if (mdl && !Field_HasFlag(0x100)) {
         Vfpu_Mat4Identity(&m);
         switch (o->kind) {
         case 0x17:

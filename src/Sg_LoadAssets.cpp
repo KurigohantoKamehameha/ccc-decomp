@@ -37,8 +37,8 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern CachedAssets D_08B65540;
 extern const StateHandler D_089B9218;
 extern const StateHandler D_089B91F8;
-extern void func_089A3080(AssetSequence *, const StateHandler *, unsigned char);
-extern void func_089A30C0(AssetSequence *, int);
+extern void Sg_SetState(AssetSequence *, const StateHandler *, unsigned char);
+extern void Sg_SetPhase(AssetSequence *, int);
 extern const char D_089B9C04[1];
 extern const char D_089B9C20[1];
 extern const char D_089B9C3C[1];
@@ -76,16 +76,16 @@ void Sg_LoadAssets(Menu *menu)
             !ResTable_Add(D_089B9CAC, 0x42B) ||
             !ResTable_Add(D_089B9CC8, 0x42D) ||
             !TexBank_Load((void *)(D_089B9CE0), 0x258, 0)) {
-            func_089A3080(&menu->sequence, &D_089B9218, 0);
+            Sg_SetState(&menu->sequence, &D_089B9218, 0);
             break;
         }
         if (!func_088B988C(0x429) ||
             !func_088B988C(0x42A) ||
             !func_088B988C(0x42B)) {
-            func_089A3080(&menu->sequence, &D_089B9218, 0);
+            Sg_SetState(&menu->sequence, &D_089B9218, 0);
             return;
         }
-        func_089A30C0(&menu->sequence, 1);
+        Sg_SetPhase(&menu->sequence, 1);
         break;
     }
     case 1: {
@@ -94,11 +94,11 @@ void Sg_LoadAssets(Menu *menu)
         AssetSequence *sequence = &menu->sequence;
         const unsigned char *file = static_cast<const unsigned char *>(D_08B65540.records.data);
         if (!file || !D_08B65540.records.size) {
-            func_089A3080(sequence, &D_089B9218, 0);
+            Sg_SetState(sequence, &D_089B9218, 0);
             break;
         }
         if (D_08B65540.records.size / sizeof(Record) != 12) {
-            func_089A3080(sequence, &D_089B9218, 0);
+            Sg_SetState(sequence, &D_089B9218, 0);
             break;
         }
         const unsigned char *source = file;
@@ -110,7 +110,7 @@ void Sg_LoadAssets(Menu *menu)
             source += sizeof(Record);
             ++destination;
         } while (index < 12);
-        func_089A3080(sequence, &D_089B91F8, 0);
+        Sg_SetState(sequence, &D_089B91F8, 0);
         break;
     }
     }

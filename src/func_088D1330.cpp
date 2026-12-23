@@ -53,9 +53,9 @@ int Layout_IsMotionStop(L *);
 void Layout_SetPartNamed(L *, const char *, int);
 void func_088B700C(L *, const char *, int, int);
 int func_088B6CEC(L *);
-void func_089A4900(SM *, int);
-void func_089A4908(SM *, const Info *);
-void func_089A48C0(SM *, PMF, bool);
+void MyRoom_SetPhase(SM *, int);
+void MyRoom_SetParam(SM *, const Info *);
+void MyRoom_SetState(SM *, PMF, bool);
 int func_088BAF50(int *, int, int);
 int func_088BAE00(int *, int, int, int);
 void Se_Play(int);
@@ -75,17 +75,17 @@ void func_0880B4AC(Actor *, int, int);
 void func_0880B4F8(Actor *, int, int, int);
 }
 #define PLAY(m, r) Layout_PlayMotion(&c->a, m, 1, r)
-#define STATE(n) func_089A4900(&c->sm, n)
+#define STATE(n) MyRoom_SetPhase(&c->sm, n)
 #define MOVE() \
     int n = func_088D2EC4(c); \
     Info t = c->sm.m; \
     func_088BAF50(&t.a, n, 0); \
-    func_089A4908(&c->sm, &t)
+    MyRoom_SetParam(&c->sm, &t)
 #define ENTER() \
     c->f1B0 = c->f1B4; \
     Info t = c->sm.m; \
     t.a = t.b; \
-    func_089A4908(&c->sm, &t); \
+    MyRoom_SetParam(&c->sm, &t); \
     c->f1BC = c->f1B8
 #define DRESS() \
     func_08813454(g_Save.f1C, act); \
@@ -145,7 +145,7 @@ extern "C" void func_088D1330(C *c)
                     PLAY(1, 0);
                     STATE(1);
                     t.b = c->f5B8[1];
-                    func_089A4908(&c->sm, &t);
+                    MyRoom_SetParam(&c->sm, &t);
                 } else if (cmd == 2) {
                     PLAY(5, 0);
                     STATE(3);
@@ -167,7 +167,7 @@ extern "C" void func_088D1330(C *c)
                     PLAY(2, 0);
                     STATE(1);
                     t.b = c->f5B8[2];
-                    func_089A4908(&c->sm, &t);
+                    MyRoom_SetParam(&c->sm, &t);
                 } else if (t.a == 1) {
                     c->f5B8[1] = t.a;
                     c->f1B4 = 3;
@@ -176,7 +176,7 @@ extern "C" void func_088D1330(C *c)
                     func_088B700C(&c->a, D_089BCF48, 0x2990000, 2);
                     STATE(1);
                     t.b = c->f5B8[3];
-                    func_089A4908(&c->sm, &t);
+                    MyRoom_SetParam(&c->sm, &t);
                 } else if (t.a == 2) {
                     func_088CE02C(c);
                 }
@@ -193,7 +193,7 @@ extern "C" void func_088D1330(C *c)
                     Info u = c->sm.m;
                     c->f5B8[2] = u.a;
                     u.b = c->f5B8[4];
-                    func_089A4908(&c->sm, &u);
+                    MyRoom_SetParam(&c->sm, &u);
                     c->f1B4 = 4;
                     PLAY(0xA, 0);
                     STATE(0xC);
@@ -236,7 +236,7 @@ extern "C" void func_088D1330(C *c)
         if ((c->a.motion == 1 || c->a.motion == 2 || c->a.motion == 3 || c->a.motion == 4) && func_088B6CEC(&c->a) == 5) {
             Info t = c->sm.m;
             t.a = t.b;
-            func_089A4908(&c->sm, &t);
+            MyRoom_SetParam(&c->sm, &t);
             c->f1B0 = c->f1B4;
             if (c->f1B0 == 0) Layout_SetPartNamed(&c->a, D_089BCF48, 0x2990001);
             c->f1BC = c->f1B8;
@@ -244,7 +244,7 @@ extern "C" void func_088D1330(C *c)
         if (Layout_IsMotionStop(&c->a)) STATE(0);
         break;
     case 2:
-        if (Layout_IsMotionStop(&c->a)) func_089A48C0(&c->sm, D_089BCDA8, 0);
+        if (Layout_IsMotionStop(&c->a)) MyRoom_SetState(&c->sm, D_089BCDA8, 0);
         break;
     case 3:
         if (Layout_IsMotionStop(&c->a)) {
@@ -351,7 +351,7 @@ extern "C" void func_088D1330(C *c)
                 c->f5B8[4] = t.a;
                 t.b = c->f5B8[9];
             }
-            func_089A4908(&c->sm, &t);
+            MyRoom_SetParam(&c->sm, &t);
             c->f1B8 = cmd;
             Se_Play(3);
         } else {
@@ -406,7 +406,7 @@ extern "C" void func_088D1330(C *c)
                 }
                 break;
             }
-            func_089A4908(&c->sm, &t);
+            MyRoom_SetParam(&c->sm, &t);
         } else {
             MOVE();
         }
@@ -419,7 +419,7 @@ extern "C" void func_088D1330(C *c)
         if (func_088B6CEC(&c->a) == 5) {
             c->f1B0 = c->f1B4;
             Info t = c->sm.m;
-            func_089A4908(&c->sm, &t);
+            MyRoom_SetParam(&c->sm, &t);
             c->f1BC = c->f1B8;
             c->f5E5 = 1;
         }
@@ -443,7 +443,7 @@ extern "C" void func_088D1330(C *c)
             Info t = c->sm.m;
             func_088BAE00(&t.c, row, 0, 1);
             func_088BAF50(&t.d, col, 0);
-            func_089A4908(&c->sm, &t);
+            MyRoom_SetParam(&c->sm, &t);
         }
         break;
     case 20:
@@ -512,7 +512,7 @@ extern "C" void func_088D1330(C *c)
         if (func_088B6CEC(&c->a) == 5) {
             c->f1B0 = c->f1B4;
             Info t = c->sm.m;
-            func_089A4908(&c->sm, &t);
+            MyRoom_SetParam(&c->sm, &t);
             c->f1BC = c->f1B8;
             c->f5E6 = 1;
         }
@@ -536,7 +536,7 @@ extern "C" void func_088D1330(C *c)
             Info t = c->sm.m;
             func_088BAE00(&t.e, row, 0, 1);
             func_088BAF50(&t.f, col, 0);
-            func_089A4908(&c->sm, &t);
+            MyRoom_SetParam(&c->sm, &t);
         }
         break;
     case 26:

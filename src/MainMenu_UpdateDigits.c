@@ -19,7 +19,7 @@ typedef union {
 
 extern const char *D_089B783C[10];
 extern const char D_089B7864[1], D_089B7874[1];
-extern void func_089A176C(void *, void *);
+extern void MainMenu_CallState(void *, void *);
 extern void Layout_Update(void *);
 extern void MainMenu_UpdateWidgets(void *);
 extern void func_088B7BC8(void *, int, Opacity);
@@ -28,7 +28,7 @@ extern void func_088A2A4C(void);
 
 void MainMenu_UpdateDigits(unsigned char *screen)
 {
-    func_089A176C(screen + 0x4B4, screen);
+    MainMenu_CallState(screen + 0x4B4, screen);
     Layout_Update(screen + 0x180);
     MainMenu_UpdateWidgets(screen);
     if (screen[0x49C] == 1) {

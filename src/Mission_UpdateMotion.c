@@ -22,8 +22,8 @@ typedef struct {
 extern const char D_089B7DA4[1];
 extern const char D_089B7DAC[1];
 extern const StateHandler D_089B7D30;
-extern void func_089A1AB4(Sequence *, int);
-extern void func_089A1A74(Sequence *, const StateHandler *, unsigned char);
+extern void Mission_SetPhase(Sequence *, int);
+extern void Mission_SetState(Sequence *, const StateHandler *, unsigned char);
 
 void Mission_UpdateMotion(Menu *menu)
 {
@@ -36,16 +36,16 @@ void Mission_UpdateMotion(Menu *menu)
             Layout_SetPartNamed(layout, D_089B7DAC, 0x2720006);
         }
         Layout_PlayMotion(layout, 0, 1, 0);
-        func_089A1AB4(&menu->sequence, 1);
+        Mission_SetPhase(&menu->sequence, 1);
         break;
     }
     case 1:
         if (Layout_IsMotionStop(&menu->layout) == 1) {
-            func_089A1AB4(&menu->sequence, 2);
+            Mission_SetPhase(&menu->sequence, 2);
         }
         break;
     case 2:
-        func_089A1A74(&menu->sequence, &D_089B7D30, 0);
+        Mission_SetState(&menu->sequence, &D_089B7D30, 0);
         break;
     }
 }

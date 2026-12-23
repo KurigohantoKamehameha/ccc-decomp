@@ -11,7 +11,7 @@ extern "C" {
 M2C_UNK FileRef_Free(M2C_UNK *);
 M2C_UNK MenuIndicator_Release(s32);
 M2C_UNK ResTable_Remove(M2C_UNK);
-M2C_UNK func_089A264C(s32, M2C_UNK *, M2C_UNK);
+M2C_UNK OptionMenu_SetState(s32, M2C_UNK *, M2C_UNK);
 extern M2C_UNK D_089B8658;
 extern M2C_UNK D_08B654F8;
 
@@ -25,7 +25,7 @@ void OptionMenu_Unload(s32 arg0) {
     ResTable_Remove(0x415);
     LayoutRes_Unload(0x416);
     LayoutRes_Unload(0x415);
-    func_089A264C(arg0 + 0x85C, &D_089B8658, 0);
+    OptionMenu_SetState(arg0 + 0x85C, &D_089B8658, 0);
 }
 
 #ifdef __cplusplus

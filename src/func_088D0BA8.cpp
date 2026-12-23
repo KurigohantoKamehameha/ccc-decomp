@@ -59,10 +59,10 @@ extern char D_08A2CEF0[1];
 extern void *D_08A29A48;
 extern char D_089BCDB0[1];
 extern void Layout_Init(void *);
-extern void func_089A4758(void *);
+extern void MyRoomState_Ctor(void *);
 extern void Layout_Ctor(void *);
 extern void FileBuf_Ctor(void *);
-extern void func_089A4728(void);
+extern void MyRoomItem_Ctor(void);
 extern void *__vec_new(void *, int, int, void *);
 extern void func_088D3154(Menu *);
 extern void func_088D3398(Menu *);
@@ -71,7 +71,7 @@ extern void func_088D3AA0(Menu *);
 extern void func_088D3CB4(Menu *);
 extern void func_088D3F88(Menu *);
 extern void func_0890F160(Menu *, int);
-extern void func_089A48C0(void *, const char *, int);
+extern void MyRoom_SetState(void *, const char *, int);
 #define CLEAR_ITEMS(arr, n) \
     for (unsigned int i = 0; i < (n); i++) { \
         (arr)[i].clear(); \
@@ -82,7 +82,7 @@ Menu *func_088D0BA8(Menu *s) {
     Layout_Init(s->f50);
     Layout_Init(s->fB0);
     void *p110 = s->f110;
-    func_089A4758(p110);
+    MyRoomState_Ctor(p110);
     Layout_Ctor(s->f140);
     FileBuf_Ctor(s->f1A0);
     s->f1AC = 0;
@@ -90,17 +90,17 @@ Menu *func_088D0BA8(Menu *s) {
     s->f1B4 = 0;
     s->f1B8 = -1;
     s->f1BC = -1;
-    __vec_new(s->f1C0, 5, 0x20, (void *)func_089A4728);
+    __vec_new(s->f1C0, 5, 0x20, (void *)MyRoomItem_Ctor);
     s->f260 = 0;
-    __vec_new(s->f264, 6, 0x20, (void *)func_089A4728);
+    __vec_new(s->f264, 6, 0x20, (void *)MyRoomItem_Ctor);
     s->f324 = 0;
-    __vec_new(s->f328, 6, 0x20, (void *)func_089A4728);
+    __vec_new(s->f328, 6, 0x20, (void *)MyRoomItem_Ctor);
     s->f3E8 = 0;
-    __vec_new(s->f3EC, 2, 0x20, (void *)func_089A4728);
+    __vec_new(s->f3EC, 2, 0x20, (void *)MyRoomItem_Ctor);
     s->f42C = 0;
-    __vec_new(s->f430, 6, 0x20, (void *)func_089A4728);
+    __vec_new(s->f430, 6, 0x20, (void *)MyRoomItem_Ctor);
     s->f4F0 = 0;
-    __vec_new(s->f4F4, 6, 0x20, (void *)func_089A4728);
+    __vec_new(s->f4F4, 6, 0x20, (void *)MyRoomItem_Ctor);
     s->f5B4 = 0;
     s->f5E4 = 0;
     s->f5E5 = 0;
@@ -125,7 +125,7 @@ Menu *func_088D0BA8(Menu *s) {
     func_088D3F88(s);
     List_PushBack((int)(D_08A29A48), (int)(s));
     func_0890F160(s, 2);
-    func_089A48C0(p110, D_089BCDB0, 0);
+    MyRoom_SetState(p110, D_089BCDB0, 0);
     return s;
 }
 

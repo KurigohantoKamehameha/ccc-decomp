@@ -12,7 +12,7 @@ typedef struct {
     int state;
 } NameEntry;
 
-extern int func_089A2050(void *table, char **character, unsigned int listIndex, unsigned int characterIndex);
+extern int CharTable_Get(void *table, char **character, unsigned int listIndex, unsigned int characterIndex);
 
 char *func_0888FD20(NameEntry *menu)
 {
@@ -38,6 +38,6 @@ char *func_0888FD20(NameEntry *menu)
     }
 
     char *character = 0;
-    func_089A2050(menu->characters, &character, listIndex, index);
+    CharTable_Get(menu->characters, &character, listIndex, index);
     return character;
 }

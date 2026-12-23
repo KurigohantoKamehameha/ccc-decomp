@@ -16,7 +16,7 @@ struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], 
 struct Handler { int a, b, c; };
 extern "C" {
 extern const char *D_08A29364, *D_08A2885C, *D_08A288C4[13]; extern const Name D_089B51E4[13]; extern int D_08A2D860; extern const unsigned int D_089BB8A4; extern const Handler D_089B4F40;
-void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, const char *); void func_088B71E4(Layout *, int, const Point *); int Layout_SetPartNamed(Layout *, const char *, int); void func_088B6E48(Layout *, const char *, unsigned char); void MenuIndicator_Init(void *); void Surface_SetResource(Surface *, int); void func_0889CF2C(Scroll *); void func_08875DBC(S *); void Layout_PlayMotion(Layout *, int, int, int); void func_089A0764(Phase *, const Args *); void Task_SetPhase(Phase *, int); int Layout_IsMotionStop(Layout *); int func_088BB204(int); void func_088BB918(List *); int func_088BB2A4(int); int func_088BC3FC(void); void func_088BC34C(void); int func_088BC424(void); void func_088BC3A4(void); void Se_Play(int); int func_088BB2F8(int); int func_088BB250(int); int func_088BACA4(int *, int, int, int); void func_08875C20(S *); void Task_SetState(Phase *, const Handler *, int); void func_088B6CEC(Layout *); int Layout_IsMotionStopAt(Layout *, int); void Layout_ResetParts(Layout *); void func_088B6D34(Layout *); void func_08875D3C(S *); int func_088BBEF0(void); void func_0889CAA4(Scroll *, float, float, unsigned int, unsigned int, float, int, int); int func_088740EC(void *); int func_088BBF60(Item *, int, int); int func_088BC524(Item *); int func_088BC5B0(void); void *Chunk_Find(Chunk *, int); void func_08873E34(void *, void *, int); int func_088BC174(Item *); int func_088BC5E8(void); int func_088BC1C0(Item *); int func_088BC44C(Item *, int); void func_088BB03C(int *, int *, int, int); int func_088BB928(List *, int, int, bool *); void func_0889CCA4(Scroll *); void func_0889CCF4(Scroll *, int); void func_0889CCB0(Scroll *); void func_0889CCBC(Scroll *, int);
+void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, const char *); void func_088B71E4(Layout *, int, const Point *); int Layout_SetPartNamed(Layout *, const char *, int); void func_088B6E48(Layout *, const char *, unsigned char); void MenuIndicator_Init(void *); void Surface_SetResource(Surface *, int); void func_0889CF2C(Scroll *); void func_08875DBC(S *); void Layout_PlayMotion(Layout *, int, int, int); void EquipMenu_SetParam(Phase *, const Args *); void Task_SetPhase(Phase *, int); int Layout_IsMotionStop(Layout *); int func_088BB204(int); void func_088BB918(List *); int func_088BB2A4(int); int func_088BC3FC(void); void func_088BC34C(void); int func_088BC424(void); void func_088BC3A4(void); void Se_Play(int); int func_088BB2F8(int); int func_088BB250(int); int func_088BACA4(int *, int, int, int); void func_08875C20(S *); void Task_SetState(Phase *, const Handler *, int); void func_088B6CEC(Layout *); int Layout_IsMotionStopAt(Layout *, int); void Layout_ResetParts(Layout *); void func_088B6D34(Layout *); void func_08875D3C(S *); int func_088BBEF0(void); void func_0889CAA4(Scroll *, float, float, unsigned int, unsigned int, float, int, int); int func_088740EC(void *); int func_088BBF60(Item *, int, int); int func_088BC524(Item *); int func_088BC5B0(void); void *Chunk_Find(Chunk *, int); void func_08873E34(void *, void *, int); int func_088BC174(Item *); int func_088BC5E8(void); int func_088BC1C0(Item *); int func_088BC44C(Item *, int); void func_088BB03C(int *, int *, int, int); int func_088BB928(List *, int, int, bool *); void func_0889CCA4(Scroll *); void func_0889CCF4(Scroll *, int); void func_0889CCB0(Scroll *); void func_0889CCBC(Scroll *, int);
 }
 extern "C" void func_08877308(S *s) {
     switch (s->t.phase) {
@@ -89,7 +89,7 @@ extern "C" void func_08877308(S *s) {
         }
         Layout_PlayMotion(&s->l50, 0, 1, 0);
         p.f19 = true;
-        func_089A0764(&s->t, &p);
+        EquipMenu_SetParam(&s->t, &p);
         Task_SetPhase(&s->t, 1);
         break;
     }
@@ -101,7 +101,7 @@ extern "C" void func_08877308(S *s) {
             Args p = s->t.args;
             p.page = 0;
             p.cur = 0;
-            func_089A0764(&s->t, &p);
+            EquipMenu_SetParam(&s->t, &p);
             func_088BB918(&s->f8E0);
             Task_SetPhase(&s->t, 5);
         } else if (func_088BB2A4(0)) {
@@ -130,7 +130,7 @@ extern "C" void func_08877308(S *s) {
                 if (p.tab == 0) Layout_PlayMotion(&s->l50, 4, 1, 0);
                 else Layout_PlayMotion(&s->l50, 3, 1, 0);
             }
-            func_089A0764(&s->t, &p);
+            EquipMenu_SetParam(&s->t, &p);
         }
         break;
     case 3:
@@ -254,7 +254,7 @@ extern "C" void func_08877308(S *s) {
                     }
                 }
             }
-            func_089A0764(&s->t, &p);
+            EquipMenu_SetParam(&s->t, &p);
             }
         }
         break;

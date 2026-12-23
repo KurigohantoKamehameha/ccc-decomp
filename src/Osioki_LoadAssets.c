@@ -31,8 +31,8 @@ int ResTable_Add(char *path, int id);
 int TexBank_Load(char *path, int id, int mode);
 int func_088B988C(int id);
 void Sound_LoadBank(void *s, int id);
-void func_089A2B48(void *msg, char *text, int a);
-void func_089A2B88(void *msg, int a);
+void Osioki_SetState(void *msg, char *text, int a);
+void Osioki_SetPhase(void *msg, int a);
 void *File_Load(char *path, int a, unsigned int *size, int b, int c, int d);
 
 void Osioki_LoadAssets(Screen *s)
@@ -53,17 +53,17 @@ void Osioki_LoadAssets(Screen *s)
             !TexBank_Load(D_089B8CFC, 0x294, 0) ||
             !TexBank_Load(Osioki_MakeTxbPath(s, s->kind), 0x295, 0) ||
             !TexBank_Load(Sg_MakeTxbPath(s, s->kind), 0x265, 0)) {
-            func_089A2B48(s->msg, D_089B8AC0, 0);
+            Osioki_SetState(s->msg, D_089B8AC0, 0);
             break;
         }
         if (!func_088B988C(0x432) || !func_088B988C(0x433) ||
             !func_088B988C(0x434) || !func_088B988C(0x435) ||
             !func_088B988C(0x437) || !func_088B988C(0x436) ||
             !func_088B988C(0x42C)) {
-            func_089A2B48(s->msg, D_089B8AC0, 0);
+            Osioki_SetState(s->msg, D_089B8AC0, 0);
             return;
         }
-        func_089A2B88(s->msg, 1);
+        Osioki_SetPhase(s->msg, 1);
         break;
     case 1:
         FileRef_Load(D_089B8D1C, &D_08B65518.data, &D_08B65518.size);
@@ -75,7 +75,7 @@ void Osioki_LoadAssets(Screen *s)
             func_0895644C();
             s->started = 1;
         }
-        func_089A2B48(s->msg, D_089B8AA0, 0);
+        Osioki_SetState(s->msg, D_089B8AA0, 0);
         break;
     }
 }

@@ -11,14 +11,14 @@ void func_0888E974(void *);
 void func_0888E9CC(void *);
 void Layout_TryPlayMotion(void *, int, int, int);
 int Layout_IsMotionStopAt(void *, int);
-void func_089A1B9C(void *, int);
+void SkillIcon_CallState(void *, int);
 M2C_UNK Layout_Update(void *);
 void func_0888E7DC(void *arg0)
 {
   unsigned int temp_a0;
   s32 temp_v0;
   void *temp_s1;
-  func_089A1B9C((void *) (((s8 *) arg0) + 0xB0), (s32) arg0);
+  SkillIcon_CallState((void *) (((s8 *) arg0) + 0xB0), (s32) arg0);
   temp_s1 = (void *) (((s8 *) arg0) + 0x50);
   if (Layout_IsMotionStopAt(temp_s1, 9) != 0)
   {

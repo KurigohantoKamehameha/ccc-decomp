@@ -29,7 +29,7 @@ extern "C" {
 extern const char D_089BCD98[1], D_089BCDA0[1], D_089BCDA8[1], D_089BD0B0[1], D_089BD0DC[1];
 extern Save g_Save;
 extern const char *D_08A29618;
-int func_089A4A10(const char *, const char *);
+int MyRoom_IsState(const char *, const char *);
 int TexBank_Get(int);
 void Layout_SetPartNamed(void *, const char *, int);
 void Layout_ShowPartNamed(void *, const char *, unsigned char);
@@ -72,7 +72,7 @@ extern "C" void func_088D0504(Obj *o)
 {
     Off off = o->off;
     const char *name = o->name;
-    if (!func_089A4A10(name, D_089BCD98) && !func_089A4A10(name, D_089BCDA0) && !func_089A4A10(name, D_089BCDA8)) return;
+    if (!MyRoom_IsState(name, D_089BCD98) && !MyRoom_IsState(name, D_089BCDA0) && !MyRoom_IsState(name, D_089BCDA8)) return;
     int part = -1;
     int cur = off.row;
     int page = g_Save.state;

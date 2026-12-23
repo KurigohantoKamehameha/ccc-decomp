@@ -4,11 +4,11 @@ struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d; Uc e; };
 struct S { char p[0xB0]; char fB0[0x190]; char lay[8]; int f248; char lay2[0x54]; char l2A0[0xA10]; char seq[0x10]; int state; Req req; char q[0x9C]; const char *fDC0; };
 extern const char *D_08A28F90, *D_08A28F7C, *D_08A28F94; extern int D_08A29338; extern const char D_089BA390[1], D_089BA3A0[1], D_089BA3A8[1], D_089BA670[1];
-void Layout_SetPartNamed(void *, const char *, int); void Layout_ClearFlags(void *, int); void Layout_SetFlags(void *, int); void Layout_ResetParts(void *); bool func_089A3CF4(void *, const char *); void Layout_PlayMotion(void *, int, int, int); void func_089A3BE4(void *, int); void func_088BAA6C(void *); void func_088BAA7C(void *); void func_089A3BEC(void *, const Req *); void func_088B7218(void *, const char *, V *); int func_088B6CEC(void *); void func_088A6330(S *); void ShopPanel_SelectPrev(S *); int Layout_IsMotionStop(void *); int func_088BAF50(int *, int, int); int func_088BB204(int); int func_088BB250(int); void Shop_PlayCategoryVoice(S *); void func_089A3BA4(void *, const char *, int);
+void Layout_SetPartNamed(void *, const char *, int); void Layout_ClearFlags(void *, int); void Layout_SetFlags(void *, int); void Layout_ResetParts(void *); bool Shop_IsPrevState(void *, const char *); void Layout_PlayMotion(void *, int, int, int); void Shop_SetPhase(void *, int); void func_088BAA6C(void *); void func_088BAA7C(void *); void Shop_SetParam(void *, const Req *); void func_088B7218(void *, const char *, V *); int func_088B6CEC(void *); void func_088A6330(S *); void ShopPanel_SelectPrev(S *); int Layout_IsMotionStop(void *); int func_088BAF50(int *, int, int); int func_088BB204(int); int func_088BB250(int); void Shop_PlayCategoryVoice(S *); void Shop_SetState(void *, const char *, int);
 }
 inline void Leave(S *s, int m)
 {
-    func_089A3BE4(s->seq, 3);
+    Shop_SetPhase(s->seq, 3);
     Layout_PlayMotion(s->lay, m, 1, 0);
     func_088A6330(s);
 }
@@ -22,7 +22,7 @@ extern "C" void func_088A9A38(S *s)
         Layout_ClearFlags(s->lay, D_08A29338);
         Layout_SetFlags(s->l2A0, D_08A29338);
         int m = 1;
-        if (func_089A3CF4(s->seq, D_089BA3A0) || func_089A3CF4(s->seq, D_089BA3A8))
+        if (Shop_IsPrevState(s->seq, D_089BA3A0) || Shop_IsPrevState(s->seq, D_089BA3A8))
             m = 2;
         Layout_ResetParts(s->lay);
         Layout_PlayMotion(s->lay, m, 1, 0);
@@ -30,7 +30,7 @@ extern "C" void func_088A9A38(S *s)
         func_088B7218(s->lay, D_089BA670, &p);
         s->fDC0 = D_08A28F7C;
         func_088B7218(s->lay, s->fDC0, &p);
-        func_089A3BE4(s->seq, 1);
+        Shop_SetPhase(s->seq, 1);
         break;
     case 1:
         {
@@ -40,7 +40,7 @@ extern "C" void func_088A9A38(S *s)
                 func_088A6330(s);
         }
         if (Layout_IsMotionStop(s->lay))
-            func_089A3BE4(s->seq, 2);
+            Shop_SetPhase(s->seq, 2);
         break;
     case 2:
         {
@@ -66,7 +66,7 @@ extern "C" void func_088A9A38(S *s)
                 back = true;
                 r.e.v = 1;
             }
-            func_089A3BEC(s->seq, &r);
+            Shop_SetParam(s->seq, &r);
             if (back == true) {
                 Leave(s, 10);
             } else if (ok == true) {
@@ -86,7 +86,7 @@ extern "C" void func_088A9A38(S *s)
         }
     case 3:
         if (Layout_IsMotionStop(s->lay))
-            func_089A3BE4(s->seq, 4);
+            Shop_SetPhase(s->seq, 4);
         break;
     case 4:
         {
@@ -94,24 +94,24 @@ extern "C" void func_088A9A38(S *s)
             if (r.e.v == 1) {
                 r.v1 = 0;
                 r.e.v = 0;
-                func_089A3BA4(s->seq, D_089BA390, 0);
+                Shop_SetState(s->seq, D_089BA390, 0);
             } else {
                 switch (r.v1) {
                 case 0:
-                    func_089A3BA4(s->seq, D_089BA3A0, 0);
+                    Shop_SetState(s->seq, D_089BA3A0, 0);
                     break;
                 case 1:
-                    func_089A3BA4(s->seq, D_089BA3A8, 0);
+                    Shop_SetState(s->seq, D_089BA3A8, 0);
                     break;
                 default:
                     r.v1 = 0;
-                    func_089A3BA4(s->seq, D_089BA390, 0);
+                    Shop_SetState(s->seq, D_089BA390, 0);
                     break;
                 }
             }
             r.v4 = 0;
             r.v5 = 0;
-            func_089A3BEC(s->seq, &r);
+            Shop_SetParam(s->seq, &r);
             break;
         }
     }

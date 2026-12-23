@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 extern void __vec_delete(void *, int, int, void (*)(void), int, int);
-extern void func_0889C980(void), Surface_Dtor(void), func_088B6764(void);
+extern void func_0889C980(void), Surface_Dtor(void), Layout_Delete();
 extern int FileBuf_Dtor();
 extern int BattleMenu_Unload();
 extern int PopupDialog_Dtor();
@@ -25,10 +25,10 @@ void BattleMenu_Dtor(char *screen, unsigned int flags)
         Layout_Delete(screen + 0x3c0, 2);
         Layout_Delete(screen + 0x360, 2);
         Layout_Delete(screen + 0x300, 2);
-        __vec_delete(screen + 0x240, 2, 0x60, func_088B6764, 0, 0);
+        __vec_delete(screen + 0x240, 2, 0x60, Layout_Delete, 0, 0);
         Layout_Delete(screen + 0x1e0, 2);
         Layout_Delete(screen + 0x180, 2);
-        __vec_delete(screen + 0xc0, 2, 0x60, func_088B6764, 0, 0);
+        __vec_delete(screen + 0xc0, 2, 0x60, Layout_Delete, 0, 0);
         Layout_Delete(screen + 0x60, 2);
         Layout_Delete(screen, 2);
         if ((flags & 1) != 0) {

@@ -9,7 +9,7 @@ extern const char *D_08A28FD8;
 extern const float D_08B654F0;
 extern const float D_089B85D8, D_089B85DC;
 extern const int D_089BA4B8[10];
-int func_089A3C7C(void *, const char *);
+int Shop_IsState(void *, const char *);
 Item *func_088A6B24(S *, int);
 Item *func_088A6C00(S *, int);
 void func_088BCC3C(int, int, Item **, int *);
@@ -27,8 +27,8 @@ void func_088A847C(S *s)
     St *st = &s->st;
     int idx = st->row + st->top;
     int number = 0;
-    int a = func_089A3C7C(s->seq, D_089BA3A0);
-    int b = func_089A3C7C(s->seq, D_089BA3A8);
+    int a = Shop_IsState(s->seq, D_089BA3A0);
+    int b = Shop_IsState(s->seq, D_089BA3A8);
     if (st->mode == 0) {
         if (a) {
             Item *it = func_088A6B24(s, idx);

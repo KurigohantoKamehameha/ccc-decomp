@@ -12,7 +12,7 @@ extern "C" {
 extern const PMF D_089B6490, D_089B6488, D_089B6498; extern const float D_089BB8B0; extern const int D_089BB8A4;
 extern const char D_089B6AE8[1], D_089B6AF0[1], D_089B6AF8[1], D_089B6B00[1], D_089B6B08[1];
 extern const char *D_08A28A48, *D_08A28A4C, *D_08A28A50, *D_08A28A54, *D_08A28A58, *D_08A28A5C, *D_08A28A60, *D_08A28A64, *D_08A28A68, *D_08A28A6C, *D_08A28A70, *D_08A28A74, *D_08A28A78;
-bool func_089A10C4(void *, PMF); int func_0887BDEC(void *, int, int); int Text_HasRuby(char *); int InfoMatrixEx_SelectAvailableGroup(void *, int, int);
+bool InfoMatrix_IsState(void *, PMF); int func_0887BDEC(void *, int, int); int Text_HasRuby(char *); int InfoMatrixEx_SelectAvailableGroup(void *, int, int);
 void func_08884C1C(S *, char *, char *, const char *, const char *, const char *, const V &, const V &, const V &, int, Surf *, int, bool);
 void func_0887D80C(S *, char *, char *, const char *, const char *); int func_0887D730(S *, int); char *Chunk_Find(void *, int);
 int Layout_GetPartColorNamed(void *, const char *); void func_088B7A2C(void *, const char *, int); void Layout_Draw(void *); void MenuIndicator_Draw(void *); void func_088B9680(void *);
@@ -20,7 +20,7 @@ int Layout_GetPartColorNamed(void *, const char *); void func_088B7A2C(void *, c
 inline void GetCol4(Color &c, void *lay, const char *name) { c = Layout_GetPartColorNamed(lay, name); }
 extern "C" void InfoMatrix_Draw(S *s)
 {
-    if (func_089A10C4(s->seq, D_089B6490) || func_089A10C4(s->seq, D_089B6488) || func_089A10C4(s->seq, D_089B6498)) {
+    if (InfoMatrix_IsState(s->seq, D_089B6490) || InfoMatrix_IsState(s->seq, D_089B6488) || InfoMatrix_IsState(s->seq, D_089B6498)) {
         if (s->f1300 == 2) {
             V z(0.0f, 0.0f);
             V one(1.0f, 1.0f);

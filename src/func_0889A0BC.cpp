@@ -32,8 +32,8 @@ extern unsigned int D_08A29338;
 extern int D_08A28D20;
 extern int Layout_IsMotionStop(Layout *);
 extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
-extern void func_089A2B88(SelectionProperty *, int);
-extern void func_089A2B90(SelectionProperty *, const Selection *);
+extern void Osioki_SetPhase(SelectionProperty *, int);
+extern void Osioki_SetParam(SelectionProperty *, const Selection *);
 extern int func_088BB204(int);
 extern void func_08897A30(void *);
 extern void Osioki_ToggleLayoutFlags(SelectionScreen *, int);
@@ -67,7 +67,7 @@ extern "C" void func_0889A0BC(SelectionScreen *screen)
         }
         Layout_TryPlayMotion(&screen->overlay, 10, 0, 0);
         Layout_TryPlayMotion(&screen->front, 1, 0, 0);
-        func_089A2B88(&screen->property, 1);
+        Osioki_SetPhase(&screen->property, 1);
         break;
     }
     case 1: {
@@ -75,7 +75,7 @@ extern "C" void func_0889A0BC(SelectionScreen *screen)
             Layout_PlayMotion(&screen->front, 5, 0, 0);
             Selection *value = &screen->property.current;
             D_08A28D20 = value->index;
-            func_089A2B88(&screen->property, 2);
+            Osioki_SetPhase(&screen->property, 2);
             switch (value->index) {
             case 0:
                 func_08897A30(screen->firstObject);
@@ -91,7 +91,7 @@ extern "C" void func_0889A0BC(SelectionScreen *screen)
             value.enabled = screen->property.current.enabled;
             value.kind = screen->property.current.kind;
             if (func_088BAF50(&value, 1, 0)) {
-                func_089A2B90(&screen->property, &value);
+                Osioki_SetParam(&screen->property, &value);
             }
         }
         break;
@@ -105,8 +105,8 @@ extern "C" void func_0889A0BC(SelectionScreen *screen)
         TransitionSelection next(screen->property.current);
         next.selection.enabled = 1;
         SelectionProperty *property = &screen->property;
-        func_089A2B90(property, &next.selection);
-        func_089A2B88(property, 3);
+        Osioki_SetParam(property, &next.selection);
+        Osioki_SetPhase(property, 3);
         break;
     }
     }

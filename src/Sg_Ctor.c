@@ -18,9 +18,9 @@ int func_088BA844();
 int Event_SetCurrentBusy();
 int func_0890F160();
 int __vec_new();
-int func_089A2F0C();
-int func_089A3080();
-int func_089A3224();
+int SgState_Ctor();
+int Sg_SetState();
+int IntRing_Ctor();
 int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
 {
   List_Init(param_1, 0);
@@ -30,7 +30,7 @@ int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
   Layout_Init(param_1 + 0x110);
   Layout_Init(param_1 + 0x170);
   Layout_Init(param_1 + 0x1d0);
-  func_089A2F0C(param_1 + 0x230);
+  SgState_Ctor(param_1 + 0x230);
   Layout_Ctor(param_1 + 0x260);
   SgAsset_Init(param_1 + 0x2c0);
   func_088BA844(param_1 + 0x2e0, 0xb4000000, 3, 1, 0);
@@ -39,11 +39,11 @@ int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
   func_0889D308(param_1 + 0x820);
   __vec_new(param_1 + 0xda0, 5, 0x800, func_0889D3B8);
   func_088A3D70(param_1 + 0x35a0);
-  func_089A3224(param_1 + 0x36a0);
-  func_089A3224(param_1 + 14000);
+  IntRing_Ctor(param_1 + 0x36a0);
+  IntRing_Ctor(param_1 + 14000);
   D_08A29A48 = D_08A29A48;
-  func_089A3224(param_1 + 0x36c0);
-  func_089A3224(param_1 + 0x36d0);
+  IntRing_Ctor(param_1 + 0x36c0);
+  IntRing_Ctor(param_1 + 0x36d0);
   *((undefined4 *) (param_1 + 0x36e0)) = 0;
   *((undefined4 *) (param_1 + 0x36e4)) = param_2;
   *((undefined4 *) (param_1 + 0x36e8)) = param_3;
@@ -52,7 +52,7 @@ int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
   Event_SetCurrentBusy();
   List_PushBack(D_08A29A48, param_1);
   func_0890F160(param_1, 7);
-  func_089A3080(param_1 + 0x230, &D_089B9208, 0);
+  Sg_SetState(param_1 + 0x230, &D_089B9208, 0);
   func_08893FE4(0);
   return param_1;
 }

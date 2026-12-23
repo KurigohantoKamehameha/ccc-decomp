@@ -10,7 +10,7 @@ void PopupDialog_Dtor(int param_1,uint param_2);
 void func_088B9808(int param_1,uint param_2);
 void func_088B9860(char *param_1);
 void func_088BA88C(int param_1,uint param_2);
-void func_089A2CBC(int param_1,uint param_2);
+void SaveMenuState_Dtor(int param_1,uint param_2);
 
 void func_0889AFB0(int param_1,uint param_2)
 
@@ -24,7 +24,7 @@ void func_0889AFB0(int param_1,uint param_2)
     }
     func_088B9808(param_1 + 0x2ba,2);
     PopupDialog_Dtor(param_1 + 0x170,2);
-    func_089A2CBC(param_1 + 0x14c,2);
+    SaveMenuState_Dtor(param_1 + 0x14c,2);
     FileBuf_Dtor(param_1 + 0x140,2);
     func_088BA88C(param_1 + 0x110,2);
     Layout_Dtor(param_1 + 0xb0,2);

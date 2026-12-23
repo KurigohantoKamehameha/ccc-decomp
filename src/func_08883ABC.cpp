@@ -7,7 +7,7 @@ struct Sel { int a, b, c; bool d, e; Sel(const Sel &o) : a(o.a), b(o.b), c(o.c),
 struct State { char p[0x10]; int st; Sel sel; char q[0xC]; };
 extern "C" {
 extern int D_08A29338, D_08A2D920, D_08A2D940; extern P2 D_08A2D930, D_08A2D950; extern const float D_089BB8B0; extern const char *D_08A28AE8, *D_08A28AEC; extern const char D_089B6E14[1];
-void func_089A0FEC(State *, int); void func_089A0FF4(State *, const Sel *); void Layout_ClearFlags(void *, int); void Layout_SetFlags(void *, int); void Layout_PlayMotion(void *, int, bool, int); int Layout_IsMotionStop(void *); int Layout_SetPartNamed(void *, const char *, int);
+void InfoMatrix_SetPhase(State *, int); void InfoMatrix_SetParam(State *, const Sel *); void Layout_ClearFlags(void *, int); void Layout_SetFlags(void *, int); void Layout_PlayMotion(void *, int, bool, int); int Layout_IsMotionStop(void *); int Layout_SetPartNamed(void *, const char *, int);
 void func_088B7D88(void *, int, Color); void func_088B7470(void *, const P2 *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, P2 *); Color Layout_GetPartColorNamed(void *, const char *);
 int func_088BB204(int); int func_088BB250(bool); int func_0887BDEC(void *, int, int); int TextField_CalcHeight(int, int); void func_0889CAA4(Bar *, float, float, int, int, float, int, int); void func_0889CD2C(Bar *, const P2 *); void func_0889CF2C(Bar *); void Se_Play(int); int func_088BABA0(int *, int, int, int, int); int func_088BACA4(int *, int, int, bool); void Surface_SetResource(void *, int); void func_0887DC5C(void *); void func_0889CCBC(Bar *, int); void func_0889CCF4(Bar *, int);
 }
@@ -23,21 +23,21 @@ extern "C" void func_08883ABC(S *s) {
         Sel h = s->st.sel;
         State *t = &s->st;
         if (!h.e) {
-            func_089A0FEC(t, 2);
+            InfoMatrix_SetPhase(t, 2);
         } else {
             Layout_ClearFlags(&s->lB0, D_08A29338);
             Layout_ClearFlags(&s->l110, D_08A29338);
             h.e = false;
-            func_089A0FF4(t, &h);
+            InfoMatrix_SetParam(t, &h);
             func_08885138(s, 0);
-            func_089A0FEC(t, 1);
+            InfoMatrix_SetPhase(t, 1);
         }
         break;
     }
     case 1:
         if (InfoMatrixEx_IsMotionStop(s, 0)) {
             s->f130C = 4;
-            func_089A0FEC(&s->st, 2);
+            InfoMatrix_SetPhase(&s->st, 2);
         }
         break;
     case 2: {
@@ -87,7 +87,7 @@ extern "C" void func_08883ABC(S *s) {
                         }
                         if (ok) {
                             s->f1308 = 1;
-                            func_089A0FEC(&s->st, 5);
+                            InfoMatrix_SetPhase(&s->st, 5);
                             se = 0x2C;
                             const Sel *t = g; if (!D_08A2D920) { D_08A2D920 = 1; D_08A2D930.x = D_089BB8B0; D_08A2D930.y = D_089BB8B0 + 12.0f; } int h1 = TextField_CalcHeight(func_088846D4(s, k, s->f1304, t->c), 28);
                             func_0889CAA4(&s->f61C0, 177.0f, h1 * D_08A2D930.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
@@ -101,7 +101,7 @@ extern "C" void func_08883ABC(S *s) {
             }
         } else {
             if (func_088BB250(1)) {
-            func_089A0FEC(&s->st, 3);
+            InfoMatrix_SetPhase(&s->st, 3);
         } else {
             func_0887CF58(s);
             if (s->f1308 == 0) {
@@ -129,7 +129,7 @@ extern "C" void func_08883ABC(S *s) {
                         func_08885138(s, 11);
                         s->f6258 = true;
                     }
-                    func_089A0FF4(&s->st, &h);
+                    InfoMatrix_SetParam(&s->st, &h);
                 }
                 if (s->f1304 != 0) {
                     const char *nm = D_08A28AEC;
@@ -152,7 +152,7 @@ extern "C" void func_08883ABC(S *s) {
                     P2 p(0.0f, 0.0f);
                     Layout_GetPartPos(&s->lB0, Layout_FindPart(&s->lB0, nm), &p);
                     func_088B7470(&s->i12A0, &p);
-                    func_089A0FF4(&s->st, &h);
+                    InfoMatrix_SetParam(&s->st, &h);
                 }
             }
         }
@@ -167,19 +167,19 @@ extern "C" void func_08883ABC(S *s) {
         else if (s->f1304 == 1 || s->f1304 == 2) func_08885138(s, 8);
         else if (s->f1304 == 3) func_08885138(s, 7);
         func_0887DC5C(s->f192C);
-        func_089A0FEC(t, 4);
+        InfoMatrix_SetPhase(t, 4);
         break;
     }
     case 4:
-        if (s->f1304 == 0) { if (InfoMatrixEx_IsMotionStop(s, 6)) { s->f1300 = 1; s->f1304 = 0; func_089A0FEC(&s->st, 2); } }
-        else if (s->f1304 == 1 || s->f1304 == 2) { if (InfoMatrixEx_IsMotionStop(s, 8)) { s->f1300 = 1; s->f1304 = 0; func_089A0FEC(&s->st, 2); } }
-        else if (s->f1304 == 3) { if (InfoMatrixEx_IsMotionStop(s, 7)) { s->f1300 = 1; s->f1304 = 0; func_089A0FEC(&s->st, 2); } }
+        if (s->f1304 == 0) { if (InfoMatrixEx_IsMotionStop(s, 6)) { s->f1300 = 1; s->f1304 = 0; InfoMatrix_SetPhase(&s->st, 2); } }
+        else if (s->f1304 == 1 || s->f1304 == 2) { if (InfoMatrixEx_IsMotionStop(s, 8)) { s->f1300 = 1; s->f1304 = 0; InfoMatrix_SetPhase(&s->st, 2); } }
+        else if (s->f1304 == 3) { if (InfoMatrixEx_IsMotionStop(s, 7)) { s->f1300 = 1; s->f1304 = 0; InfoMatrix_SetPhase(&s->st, 2); } }
         break;
     case 5: {
         Sel h = s->st.sel;
         State *t = &s->st;
         h.b = 0;
-        func_089A0FF4(t, &h);
+        InfoMatrix_SetParam(t, &h);
         Layout *l = &s->l170;
         Layout_ClearFlags(l, D_08A29338);
         Layout_PlayMotion(l, 0, 1, 0);
@@ -187,22 +187,22 @@ extern "C" void func_08883ABC(S *s) {
         if (h.c == 1) id = 0x13D0006;
         else if (h.c == 2) id = 0x13D0007;
         Layout_SetPartNamed(l, D_089B6E14, id);
-        func_089A0FEC(t, 6);
+        InfoMatrix_SetPhase(t, 6);
         break;
     }
     case 6:
-        if (Layout_IsMotionStop(&s->l170)) func_089A0FEC(&s->st, 7);
+        if (Layout_IsMotionStop(&s->l170)) InfoMatrix_SetPhase(&s->st, 7);
         break;
     case 7:
         if (func_088BB250(1)) {
-            func_089A0FEC(&s->st, 8);
+            InfoMatrix_SetPhase(&s->st, 8);
         } else {
             int m = TextField_CalcHeight(func_0887D79C(s), 28) - 7;
             if (m < 0) m = 0;
             Sel h = s->st.sel;
             int r = func_088BACA4(&h.b, m, 0, false);
             if (r) {
-                func_089A0FF4(&s->st, &h);
+                InfoMatrix_SetParam(&s->st, &h);
                 if (r == 1) func_0889CCBC(&s->f61C0, 1);
                 else if (r == 2) func_0889CCF4(&s->f61C0, 1);
             }
@@ -210,13 +210,13 @@ extern "C" void func_08883ABC(S *s) {
         break;
     case 8:
         Layout_PlayMotion(&s->l170, 1, 1, 0);
-        func_089A0FEC(&s->st, 9);
+        InfoMatrix_SetPhase(&s->st, 9);
         break;
     case 9: {
         if (Layout_IsMotionStop(&s->l170)) {
             Layout_SetFlags(&s->l170, D_08A29338);
             s->f1308 = 0;
-            func_089A0FEC(&s->st, 2);
+            InfoMatrix_SetPhase(&s->st, 2);
         }
         break;
     }

@@ -13,8 +13,8 @@ int func_08893FE4(int);
 int func_0889C9AC(void *);
 int Surface_Ctor(void *);
 int func_0890F160(void *, int);
-int func_089A0E4C(void *);
-int func_089A0FAC(void *, int *, int);
+int InfoMatrixState_Ctor(void *);
+int InfoMatrix_SetState(void *, int *, int);
 extern int D_089B64A0;
 extern int D_08A29A48;
 extern int D_08A2C708;
@@ -41,7 +41,7 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
     Surface_Ctor(arg0->f10D0);
     __vec_new(arg0->f1120, 3, 0x50, Surface_Ctor);
     temp_s2 = arg0->f1210;
-    func_089A0E4C(temp_s2);
+    InfoMatrixState_Ctor(temp_s2);
     Layout_Ctor(arg0->f1240);
     Layout_Ctor(arg0->f12A0);
     arg0->f1300 = 0;
@@ -67,7 +67,7 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
     } while (temp_a2 != 0);
     List_PushBack(D_08A29A48, arg0, temp_a2);
     func_0890F160(arg0, 7);
-    func_089A0FAC(temp_s2, &D_089B64A0, 0);
+    InfoMatrix_SetState(temp_s2, &D_089B64A0, 0);
     func_08893FE4(0);
     if (arg0->f1310 == 1) {
         GameState_Set(1);

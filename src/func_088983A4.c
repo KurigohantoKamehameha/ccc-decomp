@@ -4,7 +4,7 @@ typedef struct {
     int mode,a,b; unsigned char other,flag;
 } State;
 extern int Layout_IsMotionStop(void *),func_088BB204(int);
-extern void func_089A2B90(void *,Request *),func_089A2B88(void *,int);
+extern void Osioki_SetParam(void *,Request *),Osioki_SetPhase(void *,int);
 void func_088983A4(State *s)
 {
     switch (s->mode) {
@@ -16,8 +16,8 @@ void func_088983A4(State *s)
             r.c = 1;
             r.b = 10;
             void *seq = s->seq;
-            func_089A2B90(seq, &r);
-            func_089A2B88(seq, 1);
+            Osioki_SetParam(seq, &r);
+            Osioki_SetPhase(seq, 1);
         }
         break;
     case 1:
@@ -30,8 +30,8 @@ void func_088983A4(State *s)
             void *seq = 0;
             r.c = 1;
             seq = s->seq;
-            func_089A2B90(seq, rPtr);
-            func_089A2B88(seq, 3);
+            Osioki_SetParam(seq, rPtr);
+            Osioki_SetPhase(seq, 3);
         }
         break;
     }

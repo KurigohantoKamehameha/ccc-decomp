@@ -5,7 +5,7 @@ struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d, e; };
 struct S { char p[0x2A0]; char lay[0x880]; Surf aB20[2], aBC0[2]; char q[0x50]; char seq[0x14]; Req req; char r[0xA8]; int fDCC; };
 extern const char D_089BA3A0[1], D_089BA3A8[1]; extern const char *D_08A2908C, *D_08A29090, *D_08A29094, *D_08A29098; extern V D_08B64F60;
-bool func_089A3C7C(void *, const char *); char *func_088A6B24(S *, int); char *func_088A6C00(S *, int); int func_088BCB9C(int, char **, int *); int func_088BCBEC(int, char **, int *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Surface_SetResource(Surf *, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, unsigned char); char *func_088BC3FC(void); char *func_088BC424(void); void func_088BCA94(char *, int, int *, int *); void func_088BCB10(char *, int, int *, int *); const char *Command_FormatBoostMp(char *); void func_088BC738(char *, const char **, const char **, const char **); void func_088BC6CC(char *, const char **, const char **, const char **); const char *func_088BC620(char *);
+bool Shop_IsState(void *, const char *); char *func_088A6B24(S *, int); char *func_088A6C00(S *, int); int func_088BCB9C(int, char **, int *); int func_088BCBEC(int, char **, int *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Surface_SetResource(Surf *, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, unsigned char); char *func_088BC3FC(void); char *func_088BC424(void); void func_088BCA94(char *, int, int *, int *); void func_088BCB10(char *, int, int *, int *); const char *Command_FormatBoostMp(char *); void func_088BC738(char *, const char **, const char **, const char **); void func_088BC6CC(char *, const char **, const char **, const char **); const char *func_088BC620(char *);
 }
 inline int NoAlpha(int c) { return ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
 inline int Fade(int c, int k) { return ((k >> 24) & 0xFF) << 24 | ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
@@ -17,7 +17,7 @@ extern "C" void func_088AE730(S *s)
         u->color = NoAlpha(u->color);
         v->color = NoAlpha(v->color);
     }
-    if (!func_089A3C7C(s->seq, D_089BA3A0) && !func_089A3C7C(s->seq, D_089BA3A8))
+    if (!Shop_IsState(s->seq, D_089BA3A0) && !Shop_IsState(s->seq, D_089BA3A8))
         return;
     Req *r = &s->req;
     int idx = r->v5 + r->v4;

@@ -13,7 +13,7 @@ typedef struct {
     int first;
 } Screen;
 
-extern void func_089A2388(void *, Request *);
+extern void NameEntry_SetParam(void *, Request *);
 extern const char *D_08A28C44;
 extern void *memcpy(void *, const void *, unsigned);
 
@@ -34,7 +34,7 @@ void func_0889020C(Screen *s)
         memcpy(&request.first[s->first * 2], D_08A28C44, 2);
         --s->first;
         s->first = s->first < 0 ? 0 : s->first;
-        func_089A2388(s->state, &request);
+        NameEntry_SetParam(s->state, &request);
         Se_Play(5);
     }
 }

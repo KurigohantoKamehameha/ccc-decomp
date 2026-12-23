@@ -9,9 +9,9 @@ void Layout_ShowPartNamed(void *, const char *, int);
 void Layout_SetPartNamed(void *, const char *, int);
 void Layout_SetFlags(void *, const char *);
 void Layout_PlayMotion(void *, int, int, int);
-void func_089A2B88(void *, int);
+void Osioki_SetPhase(void *, int);
 int Layout_IsMotionStop(void *);
-void func_089A2B48(void *, const char *, int);
+void Osioki_SetState(void *, const char *, int);
 void func_08899DFC(S *s)
 {
     Info info = s->info;
@@ -39,11 +39,11 @@ void func_08899DFC(S *s)
         Layout_SetFlags(s->l3, D_08A29338);
         Layout_PlayMotion(s->l3, 11, 0, 0);
         Layout_PlayMotion(s->l5, 5, 0, 0);
-        func_089A2B88(s->seq, 1);
+        Osioki_SetPhase(s->seq, 1);
         break;
     case 1:
         if (Layout_IsMotionStop(s->l5))
-            func_089A2B48(s->seq, D_089B8A98, 0);
+            Osioki_SetState(s->seq, D_089B8A98, 0);
         break;
     }
 }

@@ -1,4 +1,4 @@
 extern "C" char D_089B2BC0[];
-extern "C" int func_089A029C(int, void*);
+extern "C" int Advice_IsState(int, void*);
 extern "C" int Layout_Draw(int);
-extern "C" void Advice_Draw(int p0){ int r0 = func_089A029C((p0 + 176), (&D_089B2BC0)); if (r0 == 0) { return; } Layout_Draw((p0 + 80)); return; }
+extern "C" void Advice_Draw(int p0){ int r0 = Advice_IsState((p0 + 176), (&D_089B2BC0)); if (r0 == 0) { return; } Layout_Draw((p0 + 80)); return; }

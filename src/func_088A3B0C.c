@@ -20,8 +20,8 @@ extern const char D_089B9FF0[1];
 extern void Layout_Setup(Layout *, int, int, int, int, int);
 extern void Layout_SetPartNamed(Layout *, const char *, int);
 extern int Layout_IsMotionStop(Layout *);
-extern void func_089A36D4(void *, int);
-extern void func_089A3694(void *, const char *, int);
+extern void SgDir_SetPhase(void *, int);
+extern void SgDir_SetState(void *, const char *, int);
 
 void func_088A3B0C(Menu *menu)
 {
@@ -49,12 +49,12 @@ void func_088A3B0C(Menu *menu)
         }
         Layout_PlayMotion(layout, 0, 1, 0);
         Se_Play(0x222);
-        func_089A36D4(menu->sequence, 1);
+        SgDir_SetPhase(menu->sequence, 1);
         break;
     }
     case 1:
         if (Layout_IsMotionStop(&menu->layout) == 1) {
-            func_089A3694(menu->sequence, D_089B9F28, 0);
+            SgDir_SetState(menu->sequence, D_089B9F28, 0);
         }
         break;
     }

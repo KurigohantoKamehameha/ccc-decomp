@@ -1,5 +1,5 @@
 typedef unsigned int size_t;
-extern "C" { extern const char D_089A84C8[1]; extern const char *D_089BE5A8; void func_088E1338(void *); int func_088E13F8(void *, void *); void func_088E1368(void *, int); void *func_088E1538(void *, void *, int); void func_0890A840(void *, void *); void func_0890AAD8(void *, const char *); void func_0890A708(void *); void *func_0899FCE0(size_t); void *Heap_Get(int); void *Heap_NewOrFail(void *, size_t, int, int, const char *, int); }
+extern "C" { extern const char D_089A84C8[1]; extern const char *D_089BE5A8; void func_088E1338(void *); int func_088E13F8(void *, void *); void func_088E1368(void *, int); void *func_088E1538(void *, void *, int); void func_0890A840(void *, void *); void func_0890AAD8(void *, const char *); void func_0890A708(void *); void *CharaAnimPaks_New(size_t); void *Heap_Get(int); void *Heap_NewOrFail(void *, size_t, int, int, const char *, int); }
 struct Arc { int a, b, c; };
 extern "C" Arc *func_0898854C(char *, int, int, void (*)(void *), int); extern "C" int D_08A2B958; extern "C" Arc *func_089884F8(int, int, void (*)(void *), int, void *(*)(size_t), int, int);
 inline void *New(size_t z) { return Heap_NewOrFail(Heap_Get(3), z, 0x25, 0x10, D_089A84C8, 0x9D); }
@@ -13,7 +13,7 @@ extern "C" void func_0880F504(S *s, void *ar, unsigned char pooled)
     if (!func_088E13F8(ar, &d)) return;
     if (d.n <= 0) return;
     if (pooled) s->rows = NewRows(d.n);
-    else s->rows = func_089884F8(d.n, 0xC, func_0890A708, 0, func_0899FCE0, 0, 0);
+    else s->rows = func_089884F8(d.n, 0xC, func_0890A708, 0, CharaAnimPaks_New, 0, 0);
     if (!s->rows) return;
     s->n = d.n;
     s->ar = ar;

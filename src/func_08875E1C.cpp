@@ -21,7 +21,7 @@ struct Slot { char p[0xBC]; };
 struct Cur { int f0, f4, f8, fC, f10; };
 struct S { char p[0x50]; char l50[0x60]; Surface surf[25]; char l880[0x6C]; char f8EC[0x14]; Cur cur; char q[0x1C]; char f930[0x90]; char f9C0[0x140]; bool fB00; };
 extern "C" {
-void func_089A0634(void *, S *);
+void EquipMenu_CallState(void *, S *);
 int func_08875D94(S *);
 extern const char *D_08A28864, *D_08A28868, *D_08A28860, *D_08A2886C, *D_08A28844, *D_08A28848, *D_08A2884C, *D_08A2885C, *D_08A2889C, *D_08A28858;
 void func_088B7218(void *, const char *, P2 *);
@@ -39,7 +39,7 @@ void func_0887541C(void);
 }
 extern "C" void func_08875E1C(S *s)
 {
-    func_089A0634(s->f8EC, s);
+    EquipMenu_CallState(s->f8EC, s);
     Cur *cur = &s->cur;
     Slot slots[5];
     if (!func_08875D94(s)) {

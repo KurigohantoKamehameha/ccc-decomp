@@ -30,8 +30,8 @@ struct InfoMatrixMenu {
 extern InfoMatrixCache D_08B64FA8;
 extern StateHandler D_089B64B0, D_089B6490;
 extern const char *D_08A28A28[8], *D_08A28A08[8], *D_08A289E8[8];
-extern void func_089A0FAC(AssetSequence *, StateHandler *, int);
-extern void func_089A0FEC(AssetSequence *, int);
+extern void InfoMatrix_SetState(AssetSequence *, StateHandler *, int);
+extern void InfoMatrix_SetPhase(AssetSequence *, int);
 extern int FileRef_Load(const char *, AssetBuffer *, unsigned int *);
 extern void FileRef_Set(void *, void *, unsigned int);
 extern const char D_089B6B10[1];
@@ -64,20 +64,20 @@ void InfoMatrix_LoadAssets(InfoMatrixMenu *menu)
             !ResTable_Add(D_089B6BD0, 0x422) ||
             !ResTable_Add(D_089B6BF0, 0x423) ||
             !TexBank_Load((void *)(D_089B6C10), 0x13D, 0)) {
-            func_089A0FAC(&menu->sequence, &D_089B64B0, 0);
+            InfoMatrix_SetState(&menu->sequence, &D_089B64B0, 0);
             break;
         }
         if (!func_088B988C(0x41F) || !func_088B988C(0x420) ||
             !func_088B988C(0x421) || !func_088B988C(0x422)) {
-            func_089A0FAC(&menu->sequence, &D_089B64B0, 0);
+            InfoMatrix_SetState(&menu->sequence, &D_089B64B0, 0);
             return;
         }
-        func_089A0FEC(&menu->sequence, 1);
+        InfoMatrix_SetPhase(&menu->sequence, 1);
         break;
     }
     case 1: {
         if (!FileRef_Load(D_089B6C30, &D_08B64FA8.records, &D_08B64FA8.records.size)) {
-            func_089A0FAC(&menu->sequence, &D_089B64B0, 0);
+            InfoMatrix_SetState(&menu->sequence, &D_089B64B0, 0);
             break;
         }
         AssetSequence *sequence = &menu->sequence;
@@ -88,7 +88,7 @@ void InfoMatrix_LoadAssets(InfoMatrixMenu *menu)
         }
         for (int i = 0; i < 8; ++i) menu->images[i] = D_08B64FA8.images[i];
         for (unsigned int i = 0; i < 8; ++i) TexBank_Load((void *)(D_08A289E8[i]), i + 0x13E, 0);
-        func_089A0FAC(sequence, &D_089B6490, 0);
+        InfoMatrix_SetState(sequence, &D_089B6490, 0);
         break;
     }
     }

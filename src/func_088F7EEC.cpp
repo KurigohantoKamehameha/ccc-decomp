@@ -10,7 +10,7 @@ void *Heap_NewTaggedOrFail(void *, int, int, int, const char *, int);
 void *func_0898854C(char *, int, int, void *(*)(void *), int);
 void *func_089884F8(int, int, void *(*)(void *), int, void *(*)(unsigned), int, int);
 void *func_0890776C(void *);
-void *func_089A4EB8(unsigned);
+void *MotionPak_ArrayNew(unsigned);
 void *func_088F0138(void *, int);
 int func_08907910(void *);
 const char *func_088F0230(void *, int);
@@ -31,7 +31,7 @@ extern "C" Res *func_088F7EEC(void *name, unsigned char pooled) {
     }
     r->n = func_088F00D8(r->file);
     if (pooled) r->e = NewPool(r->n);
-    else r->e = (Elem *)func_089884F8(r->n, sizeof(Elem), func_0890776C, 0, func_089A4EB8, 0, 0);
+    else r->e = (Elem *)func_089884F8(r->n, sizeof(Elem), func_0890776C, 0, MotionPak_ArrayNew, 0, 0);
     for (int i = 0; i < r->n; i++) {
         void *p = func_088F0138(r->file, i);
         if (p) {

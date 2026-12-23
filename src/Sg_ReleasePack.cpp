@@ -1,5 +1,5 @@
 #include "game/funcs.h"
 extern "C" char D_089B9970[];
 extern "C" char D_089B9228[];
-extern "C" int func_089A3080(int, void*, int);
-extern "C" int Sg_ReleasePack(int p0){ Pak_Release((int)((&D_089B9970))); int r1 = func_089A3080((p0 + 560), (&D_089B9228), 0); return r1; }
+extern "C" int Sg_SetState(int, void*, int);
+extern "C" int Sg_ReleasePack(int p0){ Pak_Release((int)((&D_089B9970))); int r1 = Sg_SetState((p0 + 560), (&D_089B9228), 0); return r1; }

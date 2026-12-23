@@ -12,8 +12,8 @@ typedef struct {
 extern int Layout_IsMotionStop(Layout *);
 extern void func_088B6D98(Layout *);
 extern void func_088BAA7C(void *);
-extern void func_089A4594(void *, const char *, int);
-extern void func_089A45D4(void *, int);
+extern void DungeonSelect_SetState(void *, const char *, int);
+extern void DungeonSelect_SetPhase(void *, int);
 extern const char D_089BC788[1];
 
 void DungeonSelect_UpdateOpen(Menu *menu)
@@ -27,11 +27,11 @@ void DungeonSelect_UpdateOpen(Menu *menu)
         else
             Layout_PlayMotion(&menu->layout2, 7, 0, 0);
         func_088BAA7C(menu->data);
-        func_089A45D4(menu->sequence, 1);
+        DungeonSelect_SetPhase(menu->sequence, 1);
         break;
     case 1:
         if (Layout_IsMotionStop(&menu->layout) && Layout_IsMotionStop(&menu->layout2))
-            func_089A4594(menu->sequence, D_089BC788, 0);
+            DungeonSelect_SetState(menu->sequence, D_089BC788, 0);
         break;
     }
 }

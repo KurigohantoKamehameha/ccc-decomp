@@ -5,7 +5,7 @@ extern char D_089B8AC8[1];
 extern int D_08B65518[2];
 extern int func_089564D0();
 extern int func_0895668C();
-extern int func_089A2B48();
+extern int Osioki_SetState();
 
 void Osioki_Unload(int screen)
 
@@ -42,5 +42,5 @@ void Osioki_Unload(int screen)
     LayoutRes_Unload(0x432);
     D_08B65518[0] = 0;
     D_08B65518[1] = 0;
-    func_089A2B48((void *)(screen + 0x2fc), D_089B8AC8, '\0');
+    Osioki_SetState((void *)(screen + 0x2fc), D_089B8AC8, '\0');
 }

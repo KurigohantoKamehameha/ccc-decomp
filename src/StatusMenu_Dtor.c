@@ -8,14 +8,14 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern int D_08A2CB48;
 int func_08878D38();
 int __vec_delete();
-int func_089A3F9C();
+int StatusMenuState_Dtor();
 
 void StatusMenu_Dtor(int param_1,uint param_2)
 
 {
   if (param_1 != 0) {
     *(undefined **)(param_1 + 0x44) = &D_08A2CB48;
-    func_089A3F9C(param_1 + 0xf8c,2);
+    StatusMenuState_Dtor(param_1 + 0xf8c,2);
     FileBuf_Dtor(param_1 + 0xf80,2);
     Layout_Dtor(param_1 + 0xf20,2);
     if (param_1 + 0xb10 != 0) {

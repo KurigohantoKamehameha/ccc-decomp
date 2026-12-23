@@ -10,7 +10,7 @@ void *Heap_NewOrFail(void *, int, int, int, const char *, int);
 void *func_0898854C(char *, int, int, void *(*)(void *), int);
 void *func_089884F8(int, int, void *(*)(void *), int, void *(*)(unsigned), int, int);
 void *func_0890AC1C(void *);
-void *func_089A4FF0(unsigned);
+void *CharaModelPak_ArrayNew(unsigned);
 void *func_088F0138(void *, int);
 void func_0890B068(void *);
 const char *func_088F0230(void *, int);
@@ -31,7 +31,7 @@ extern "C" Res *func_088F89AC(void *name, unsigned char pooled) {
         r = new Res;
         r->file = func_088EFFC0(name, 0, 0, -1, 0, 0, 0);
         r->n = func_088F00D8(r->file);
-        r->e = (Elem *)func_089884F8(r->n, sizeof(Elem), func_0890AC1C, 0, func_089A4FF0, 0, 0);
+        r->e = (Elem *)func_089884F8(r->n, sizeof(Elem), func_0890AC1C, 0, CharaModelPak_ArrayNew, 0, 0);
     }
     for (int i = 0; i < r->n; i++) {
         Elem *d = &r->e[i];

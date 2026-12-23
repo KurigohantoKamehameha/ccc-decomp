@@ -1,7 +1,7 @@
 #include "game/osioki_screen.h"
 extern int Layout_IsMotionStop(void *);
 
-extern void func_089A2B90(OsiokiProperty *property, const OsiokiValue *value);
+extern void Osioki_SetParam(OsiokiProperty *property, const OsiokiValue *value);
 
 void func_088981FC(OsiokiScreen *screen)
 {
@@ -20,6 +20,6 @@ void func_088981FC(OsiokiScreen *screen)
         local.next.fields.second = second;
         local.next.kind = kind;
         local.next.enabled = 1;
-        func_089A2B90(&owner->property, &local.next);
+        Osioki_SetParam(&owner->property, &local.next);
     }
 }

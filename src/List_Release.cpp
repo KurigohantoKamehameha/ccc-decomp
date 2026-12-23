@@ -5,7 +5,7 @@ struct Task { int f0; List<int> l; char p8[8]; Reg *reg; char p14[0x44 - 0x14]; 
 extern "C" void *D_08A2D068;
 extern "C" int D_08A29A4C;
 extern "C" void func_0890F374(Task *);
-extern "C" void func_089A5134(List<int> *);
+extern "C" void TaskList_Clear(List<int> *);
 extern "C" void List_Release(Task *o, int flags)
 {
     if (o) {
@@ -26,7 +26,7 @@ extern "C" void List_Release(Task *o, int flags)
         D_08A29A4C--;
         o->f0 = 0;
         if (&o->l) {
-            func_089A5134(&o->l);
+            TaskList_Clear(&o->l);
             if (o->l.head)
                 Mem_Free(o->l.head);
         }

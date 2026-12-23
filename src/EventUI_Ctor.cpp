@@ -12,7 +12,7 @@ extern "C" {
 #endif
 void * Layout_Init(void *);
 void func_0890F160(void *, int);
-void * func_089A08A8(void *);
+void * EventUIState_Ctor(void *);
 extern s32 D_08A29A48;
 extern M2C_UNK D_08A2C648;
 
@@ -20,7 +20,7 @@ void *EventUI_Ctor(void *arg0) {
     List_Init(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2C648;
     Layout_Init(((void *)((s8 *)arg0 + 0x50)));
-    func_089A08A8(((void *)((s8 *)arg0 + 0xB0)));
+    EventUIState_Ctor(((void *)((s8 *)arg0 + 0xB0)));
     M2C_FIELD(arg0, s32 *, 0xC8) = 0;
     M2C_FIELD(arg0, s32 *, 0xCC) = 0;
     M2C_FIELD(arg0, s32 *, 0xD0) = 0;

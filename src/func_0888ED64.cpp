@@ -2,7 +2,7 @@ union Color { int word; unsigned char rgba[4]; };
 extern "C" {
 struct S { char p[0x60]; char lay[0x60]; char popup[0x130]; char field[0xB8]; char seq[0x48]; char f2F0[0x20]; int mode, tab, f318, cur; char q[0x21]; unsigned char f341; };
 extern const char D_089B7FA8[1], D_089B7FB0[1], D_089B7FB8[1], D_089B8364[1], D_089B836C[1], D_089B837C[1], D_089B838C[1];
-int func_089A2444(void *, const char *);
+int NameEntry_IsState(void *, const char *);
 void func_08893210(S *, int, void *);
 Color Layout_GetPartColorNamed(void *, const char *);
 void func_088B7A2C(void *, const char *, Color);
@@ -23,7 +23,7 @@ inline void Tint(S *s, const char *part) {
 }
 void func_0888ED64(S *s)
 {
-    if (func_089A2444(s->seq, D_089B7FA8) || func_089A2444(s->seq, D_089B7FB0) || func_089A2444(s->seq, D_089B7FB8))
+    if (NameEntry_IsState(s->seq, D_089B7FA8) || NameEntry_IsState(s->seq, D_089B7FB0) || NameEntry_IsState(s->seq, D_089B7FB8))
         func_08893210(s, s->f341, s->f2F0);
     Color un;
     un.word = 0;

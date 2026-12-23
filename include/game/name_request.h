@@ -18,7 +18,7 @@ typedef struct {
 } NameScreen;
 
 extern int Se_Play(int);
-extern void func_089A2388(void *, NameRequest *);
+extern void NameEntry_SetParam(void *, NameRequest *);
 extern const char *D_08A28C44;
 extern int memcmp(const void *, const void *, unsigned);
 extern void *memcpy(void *, const void *, unsigned);

@@ -15,7 +15,7 @@ M2C_UNK func_08954C00(s32);
 s32 func_089564A4();
 M2C_UNK func_089564D0();
 M2C_UNK func_0895668C(s32);
-M2C_UNK func_089A3EB4(void *, M2C_UNK *, M2C_UNK);
+M2C_UNK StaffRoll_SetState(void *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK D_089BAB28;
 extern s32 D_08B655B0;
 
@@ -50,7 +50,7 @@ void StaffRoll_Unload(void *arg0) {
     ResTable_Remove(0x445);
     LayoutRes_Unload(0x449);
     LayoutRes_Unload(0x446);
-    func_089A3EB4(((void *)((s8 *)arg0 + 0x110)), &D_089BAB28, 0);
+    StaffRoll_SetState(((void *)((s8 *)arg0 + 0x110)), &D_089BAB28, 0);
 }
 
 #ifdef __cplusplus

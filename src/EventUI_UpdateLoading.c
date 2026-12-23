@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 typedef struct {char pad[0xB0],seq[0x10];int mode;} State;
 extern char D_089B52E0[1],D_089B5300[1],D_089B52C8[1],D_089B52B0[1];
-extern void func_089A09FC(void *,char *,void *),func_089A0A3C(void *,int);
+extern void EventUI_SetState(void *,char *,void *),EventUI_SetPhase(void *,int);
 void EventUI_UpdateLoading(State *s)
 {
     switch(s->mode) {
@@ -9,16 +9,16 @@ void EventUI_UpdateLoading(State *s)
         int loaded=LayoutRes_Load(D_089B52E0,0x438,1);
         void *seq=s->seq;
         if(!loaded || !ResTable_Add(D_089B5300,0x438)) {
-            func_089A09FC(seq,D_089B52C8,0);
+            EventUI_SetState(seq,D_089B52C8,0);
             break;
         }
         if(func_088B988C(0x438)) {
-            func_089A0A3C(seq,1);
+            EventUI_SetPhase(seq,1);
             break;
         }
-        func_089A09FC(seq,D_089B52C8,0);
+        EventUI_SetState(seq,D_089B52C8,0);
         return;
     }
-    case 1: func_089A09FC(s->seq,D_089B52B0,0);break;
+    case 1: EventUI_SetState(s->seq,D_089B52B0,0);break;
     }
 }

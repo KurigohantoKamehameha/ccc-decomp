@@ -4,7 +4,7 @@ typedef struct {
     char gap2E8[0x44]; int last,nick;
 } Screen;
 extern void Se_Play(int);
-extern void func_089A2388(void *, Request *);
+extern void NameEntry_SetParam(void *, Request *);
 void NameEntry_WriteLastNameChar(Screen *s, const char *ch)
 {
     Request r;
@@ -30,7 +30,7 @@ void NameEntry_WriteLastNameChar(Screen *s, const char *ch)
         Request *fullPtr = &full;
         full.a[offset] = lead;
         full.a[offset + 1] = trail;
-        func_089A2388(s->state, fullPtr);
+        NameEntry_SetParam(s->state, fullPtr);
         return;
     }
     r.index = s->request.index;
@@ -46,5 +46,5 @@ void NameEntry_WriteLastNameChar(Screen *s, const char *ch)
     r.a[2 * s->last] = lead;
     r.a[2 * s->last + 1] = trail;
     s->last = next;
-    func_089A2388(s->state, &r);
+    NameEntry_SetParam(s->state, &r);
 }

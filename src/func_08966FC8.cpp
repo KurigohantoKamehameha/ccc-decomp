@@ -4,9 +4,9 @@ struct Actor { char p[0x40]; int f40, f44; char q[0x9C]; int fE4; char r[0x938];
 struct Task { int kind; int f4; int count; int fC; int timer; };
 struct Node { Task *data; Node *next; };
 extern "C" { extern int D_08A2B618; extern Node D_08B6CE40; extern void *g_Sound; extern double D_08A202F8;
-Actor *Actor_FindByKind(int); float *func_08961C5C(void); int func_08827128(Actor *); void func_088272C4(Actor *, int); void func_088C049C(Vec3WA *, int, int, int, int);
+Actor *Actor_FindByKind(int); float *func_08961C5C(void); int Chara_GetHp(Actor *); void func_088272C4(Actor *, int); void DungeonDamage_Show(Vec3WA *, int, int, int, int);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int); void func_0880BAA8(Actor *, int, int, int, int); void func_08826DDC(Actor *, int); int func_08826B4C(Actor *); void func_08826D0C(Actor *, int);
-void func_0896B4F8(void); void func_0896B5CC(void); void func_089669F4(Task *); void func_0895B178(int, Vec3WA *); void func_088C116C(int); }
+void func_0896B4F8(void); void func_0896B5CC(void); void func_089669F4(Task *); void func_0895B178(int, Vec3WA *); void DungeonHud_PushCharaMsg(int); }
 inline void Se(int id, bool f = false) { Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40); }
 inline void HitB(int dmg, int col)
 {
@@ -23,7 +23,7 @@ inline void HitA(Actor *a, int dmg, int col)
     func_088272C4(a, -dmg);
     Vec3WA p = a->pos;
     p.y += 0.35;
-    func_088C049C(&a->pos, -dmg, -1, 0, 0);
+    DungeonDamage_Show(&a->pos, -dmg, -1, 0, 0);
     Se(0x50);
     func_0880BAA8(a, 2, col, 0xFF969696, 0x18);
 }
@@ -47,7 +47,7 @@ extern "C" void func_08966FC8(void)
                     float *x = func_08961C5C();
                     if (x) {
                         if (a) {
-                            dmg = (int)((float)func_08827128(a) * (*x / 100.0f));
+                            dmg = (int)((float)Chara_GetHp(a) * (*x / 100.0f));
                             col = 0xFF2020FF;
                             HitA(a, dmg, col);
                         }
@@ -97,7 +97,7 @@ extern "C" void func_08966FC8(void)
         default:
             if (t->count != -1 && --t->count <= 0) {
                 Se(0x6D);
-                func_088C116C(t->f4);
+                DungeonHud_PushCharaMsg(t->f4);
                 func_089669F4(t);
             }
             break;

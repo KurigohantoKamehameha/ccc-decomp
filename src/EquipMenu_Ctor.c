@@ -19,7 +19,7 @@ int Surface_Ctor();
 int func_088BB8C4();
 int func_0890F160();
 int __vec_new();
-int func_089A05AC();
+int EquipMenuState_Ctor();
 
 int EquipMenu_Ctor(int param_1,undefined4 param_2,undefined4 param_3)
 
@@ -38,7 +38,7 @@ int EquipMenu_Ctor(int param_1,undefined4 param_2,undefined4 param_3)
   __vec_new(param_1 + 0x7e0,2,0x50,Surface_Ctor);
   Layout_Ctor(param_1 + 0x880);
   func_088BB8C4(param_1 + 0x8e0);
-  func_089A05AC(param_1 + 0x8ec);
+  EquipMenuState_Ctor(param_1 + 0x8ec);
   FileBuf_Ctor(param_1 + 0x91c);
   func_0889C9AC(param_1 + 0x930);
   iVar1 = param_1 + 0x9c0;

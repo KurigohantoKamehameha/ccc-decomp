@@ -19,8 +19,8 @@ typedef struct {
 extern unsigned int D_08A29338;
 extern int Layout_IsMotionStop(Layout *);
 extern int func_088B6CEC(Layout *);
-extern void func_089A292C(AssetSequence *, int);
-extern void func_089A28EC(AssetSequence *, const StateHandler *, unsigned char);
+extern void Progress_SetPhase(AssetSequence *, int);
+extern void Progress_SetState(AssetSequence *, const StateHandler *, unsigned char);
 extern const StateHandler D_089B89C8;
 extern int func_088975E0(Menu *);
 extern int func_08897648(Menu *);
@@ -33,12 +33,12 @@ void func_08897244(Menu *menu)
         int motion = func_088975E0(menu);
         Layout_PlayMotion(layout, motion, 1, 0);
         Layout_ClearFlags(layout, D_08A29338);
-        func_089A292C(&menu->sequence, 1);
+        Progress_SetPhase(&menu->sequence, 1);
         break;
     }
     case 1: {
         if (Layout_IsMotionStop(&menu->layout)) {
-            func_089A292C(&menu->sequence, 2);
+            Progress_SetPhase(&menu->sequence, 2);
         }
         break;
     }
@@ -47,9 +47,9 @@ void func_08897244(Menu *menu)
         AssetSequence *sequence = &menu->sequence;
         if (motion >= 0) {
             Layout_PlayMotion(&menu->layout, motion, 1, 0);
-            func_089A292C(sequence, 3);
+            Progress_SetPhase(sequence, 3);
         } else {
-            func_089A292C(sequence, 4);
+            Progress_SetPhase(sequence, 4);
         }
         break;
     }
@@ -62,12 +62,12 @@ void func_08897244(Menu *menu)
             }
         }
         if (Layout_IsMotionStop(layout)) {
-            func_089A292C(&menu->sequence, 4);
+            Progress_SetPhase(&menu->sequence, 4);
         }
         break;
     }
     case 4:
-        func_089A28EC(&menu->sequence, &D_089B89C8, 0);
+        Progress_SetState(&menu->sequence, &D_089B89C8, 0);
         break;
     }
 }

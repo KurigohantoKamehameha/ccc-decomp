@@ -13,7 +13,7 @@ struct Info { int a, b, c, d, e, f; unsigned char g; Info(const Info &o) : a(o.a
 struct SM { char p[16]; int v; Info m; };
 struct C { char p[80]; L a, b; SM sm; Ind ind; char q[0x1AC - 0x1A0]; Obj *f1AC; char r[0x5E8 - 0x1B0]; char f5E8; };
 struct Sv { char p[8]; int f8; char q[24]; int f24; };
-extern "C" { extern Sv g_Save; extern const PMF D_089BCDA0; extern const char D_089BD0E4[], D_089BD0F0[], D_089BD0C8[], D_089BD0F8[], D_089BD100[], D_089BCF48[], D_089BCEE8[], D_089BCF00[], D_089BCF18[], D_089BCF30[], D_089BD108[], D_089BD110[]; void func_089A4900(SM *, int); void func_089A48C0(SM *, PMF, bool); }
+extern "C" { extern Sv g_Save; extern const PMF D_089BCDA0; extern const char D_089BD0E4[], D_089BD0F0[], D_089BD0C8[], D_089BD0F8[], D_089BD100[], D_089BCF48[], D_089BCEE8[], D_089BCF00[], D_089BCF18[], D_089BCF30[], D_089BD108[], D_089BD110[]; void MyRoom_SetPhase(SM *, int); void MyRoom_SetState(SM *, PMF, bool); }
 extern "C" void func_088D0EC0(C *c)
 {
     Info info = c->sm.m;
@@ -51,13 +51,13 @@ extern "C" void func_088D0EC0(C *c)
         p.y = 0.0f;
         func_088B7470(&c->ind, &p);
         func_088B8848(&c->ind, 0xE);
-        func_089A4900(&c->sm, 1);
+        MyRoom_SetPhase(&c->sm, 1);
         break;
     }
     case 1:
         if (Layout_IsMotionStop(&c->a)) {
             c->f5E8 = 1;
-            func_089A48C0(&c->sm, D_089BCDA0, 0);
+            MyRoom_SetState(&c->sm, D_089BCDA0, 0);
         }
         break;
     }

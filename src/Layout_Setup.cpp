@@ -6,7 +6,7 @@ struct Layout { int Frames() { if (mob) f28 = mob->f24; return 0; } void Set(int
 extern "C" {
 void Layout_Release(Layout *); void *func_088B9964(int, int, unsigned char, unsigned char); bool func_088B9A04(Layout *, int, int); int func_088B9A70(Layout *, void *, int);
 int func_088E4D40(void *); int func_088B8228(Layout *); int func_088E4F40(void *, int, int); void *__vec_new(void *, int, int, void *);
-void func_089A41A8(void); void func_089A41EC(void);
+void LayoutPart_Ctor(void); void LayoutBind_Ctor(void);
 void Layout_Setup(Layout *l, int id, int name, int n, unsigned char reset, unsigned char load)
 {
     Layout_Release(l);
@@ -30,7 +30,7 @@ void Layout_Setup(Layout *l, int id, int name, int n, unsigned char reset, unsig
     l->f24 = func_088E4D40(l->mob->f4);
     if (l->f24 <= 0)
         return;
-    l->f1C = (Part *)__vec_new(0, l->f24, 0x30, (void *)func_089A41A8);
+    l->f1C = (Part *)__vec_new(0, l->f24, 0x30, (void *)LayoutPart_Ctor);
     if (l->f1C) {
         for (int i = 0; i < l->f24; i++) {
             l->f1C[i].f28 = 0x20;
@@ -42,7 +42,7 @@ void Layout_Setup(Layout *l, int id, int name, int n, unsigned char reset, unsig
             l->f1C[i].f2D = 0;
         }
     }
-    l->f20 = (Bind *)__vec_new(0, l->f24, 8, (void *)func_089A41EC);
+    l->f20 = (Bind *)__vec_new(0, l->f24, 8, (void *)LayoutBind_Ctor);
     if (l->f20) {
         for (int i = 0; l->f24 > i; ++i) {
             Bind *b = l->f20 + i;

@@ -21,7 +21,7 @@ void * func_088130A0(void *);
 void * func_088E3B70(void *);
 void * func_088FB184(void *);
 int __vec_new(int, int, int, int);
-void * func_0899FCCC(void *);
+void * ActorRef_Ctor(void *);
 extern M2C_UNK D_08A2C498;
 
 void *Actor_Ctor(void *arg0) {
@@ -50,7 +50,7 @@ void *Actor_Ctor(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1B94) = 0;
     M2C_FIELD(arg0, s8 *, 0x1B98) = 0;
     M2C_FIELD(arg0, s32 *, 0x1BC0) = 0;
-    __vec_new((s32) (((void *)((s8 *)arg0 + 0x1BE4))), 8, 4, (s32) func_0899FCCC);
+    __vec_new((s32) (((void *)((s8 *)arg0 + 0x1BE4))), 8, 4, (s32) ActorRef_Ctor);
     DList_Init(((void *)((s8 *)arg0 + 0x910)));
     M2C_FIELD(arg0, void **, 0x910) = arg0;
     DList_Init(((void *)((s8 *)arg0 + 0x91C)));

@@ -1,4 +1,0 @@
-#include "game/funcs.h"
-struct T { char pad[0x44]; void *vt; };
-extern "C" char D_08A2D020[1];
-extern "C" void func_089A506C(struct T *t, int f){ if (t) { t->vt = D_08A2D020; List_Release(t, 0); if (f & 1) Mem_Free(t); } }

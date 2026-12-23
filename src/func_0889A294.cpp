@@ -4,7 +4,7 @@ extern "C" {
 extern const char D_089B8D60[1];
 extern const char *D_08A29338;
 void Layout_ShowPartNamed(void *, const char *, int); void Layout_SetFlags(void *, const char *); void Layout_ClearFlags(void *, const char *); void Layout_PlayMotion(void *, int, int, int);
-void func_089A2B88(void *, int); void func_089A2B90(void *, const Info *); int func_088978C8(int); int Se_Play(int); void Osioki_PlayMotion12(S *); void func_08898680(S *); void func_08898710(S *);
+void Osioki_SetPhase(void *, int); void Osioki_SetParam(void *, const Info *); int func_088978C8(int); int Se_Play(int); void Osioki_PlayMotion12(S *); void func_08898680(S *); void func_08898710(S *);
 void func_0889A294(S *s, int kind, int a, int b, int c)
 {
     if (!func_088978C8(kind)) return;
@@ -13,8 +13,8 @@ void func_0889A294(S *s, int kind, int a, int b, int c)
     info.a = 0;
     info.c = 0;
     char *seq = s->seq;
-    func_089A2B90(seq, &info);
-    func_089A2B88(seq, 0);
+    Osioki_SetParam(seq, &info);
+    Osioki_SetPhase(seq, 0);
     s->f31C = kind;
     s->f320 = a;
     s->f340 = 0;

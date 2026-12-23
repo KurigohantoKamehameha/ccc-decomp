@@ -7,7 +7,7 @@ struct Files { char p[0x10]; void *f10; int f14; void *text[5]; int size[5]; };
 struct S { char p[0x170]; char l170[0x60]; char l1D0[0x60]; char seq[0x14]; Info info; char q[0x5C4]; char f820[0x580]; char fDA0[0x800]; char f15A0[0x800]; char f1DA0[0x800]; char f25A0[0x800]; char f2DA0[0x940]; int f36E0; };
 extern Files D_08B65540; extern int D_08A29338;
 const char *SgChara_MakeDatPath(S *, int); const char *SgChara_MakeMobPath(S *, int); const char *SgChara_MakeTxbPath(S *, int); const char *SgChara_MakeBinPath(S *, int); const char *SgChara_MakeText1Path(S *, int); const char *SgChara_MakeText2Path(S *, int); const char *SgChara_MakeText3Path(S *, int); const char *SgChara_MakeText4Path(S *, int); const char *SgChara_MakeTextExPath(S *, int);
-void File_Free(void *); void *File_Load(const char *, int, int *, int, int, int); int LayoutRes_Load(const char *, int, int); int ResTable_Add(const char *, int); int TexBank_Load(const char *, int, int); int func_088B988C(int); void func_089A30C8(void *, Info *);
+void File_Free(void *); void *File_Load(const char *, int, int *, int, int, int); int LayoutRes_Load(const char *, int, int); int ResTable_Add(const char *, int); int TexBank_Load(const char *, int, int); int func_088B988C(int); void Sg_SetParam(void *, Info *);
 void Layout_Setup(void *, int, int, int, T, T); void Layout_PlayMotion(void *, int, T, T); void func_088B7470(void *, Vec2A *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void Layout_TryPlayMotion(void *, int, T, T); void func_0889D348(void *); void *memcpy(void *, const void *, unsigned int);
 }
 inline void Clear(Files *d)
@@ -53,7 +53,7 @@ extern "C" bool func_088A219C(S *s, int id)
         Vec2A pos;
         Info m(s->info);
         m.b = 0;
-        func_089A30C8(s->seq, &m);
+        Sg_SetParam(s->seq, &m);
         Layout_Setup(s->l170, 0x42C, 0x42C, 0x265, 0, 1);
         Layout_PlayMotion(s->l170, 0, 1, 0);
         char *l = s->l1D0;

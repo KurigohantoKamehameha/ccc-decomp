@@ -16,7 +16,7 @@ extern "C" {
 void func_08962110(Obj *);
 void Field_ReleaseMapPak(Obj *);
 void __vec_delete(void *, int, int, void *, int, int);
-void func_0899FFC8(void *, int);
+void FieldModelSlot_Dtor(void *, int);
 void func_08909234(void *, int);
 void func_088FB21C(void *);
 void func_088FB1C4(void *, int);
@@ -57,7 +57,7 @@ extern "C" void func_08960640(Obj *o, int flags)
         func_08962110(o);
         Field_ReleaseMapPak(o);
         if (o->cells) {
-            __vec_delete(o->cells, -1, 0x6C0, (void *)func_0899FFC8, 1, 0);
+            __vec_delete(o->cells, -1, 0x6C0, (void *)FieldModelSlot_Dtor, 1, 0);
             o->cells = 0;
         }
         D_08A2B580 = 0;

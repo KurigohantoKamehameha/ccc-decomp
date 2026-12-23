@@ -11,14 +11,14 @@ extern "C" Size D_08B64F60;
 extern "C" char D_089BA230[1];
 extern "C" char D_089BA238[1];
 extern "C" char D_089BA240[1];
-extern "C" int func_089A3980(State *, const char *);
+extern "C" int SvtSelect_IsState(State *, const char *);
 extern "C" void Layout_Draw(Layout *);
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_DrawText(Layout *, const Point *, const Size *, const char *, unsigned int, int, unsigned int);
 extern "C" void func_088A4B94(Dialog *dialog)
 {
     State *state = &dialog->state;
-    if (func_089A3980(state, D_089BA230) || func_089A3980(state, D_089BA238) || func_089A3980(state, D_089BA240)) {
+    if (SvtSelect_IsState(state, D_089BA230) || SvtSelect_IsState(state, D_089BA238) || SvtSelect_IsState(state, D_089BA240)) {
         Layout_Draw(&dialog->layout);
         PopupDialog_Draw(dialog->popup);
         Ref *ref = &dialog->ref;

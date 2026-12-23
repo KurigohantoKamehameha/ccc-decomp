@@ -15,7 +15,7 @@ M2C_UNK func_088B11C8(s32);
 M2C_UNK func_088B1600(s32);
 M2C_UNK func_088B18E8(s32);
 M2C_UNK ResTable_Remove(M2C_UNK);
-M2C_UNK func_089A40B0(s32, M2C_UNK *, M2C_UNK);
+M2C_UNK StatusMenu_SetState(s32, M2C_UNK *, M2C_UNK);
 extern M2C_UNK D_089BACF8;
 extern M2C_UNK D_08B655B8;
 
@@ -30,7 +30,7 @@ void StatusMenu_Unload(s32 arg0) {
     TexBank_Free(0x136);
     ResTable_Remove(0x407);
     LayoutRes_Unload(0x407);
-    func_089A40B0(arg0 + 0xF8C, &D_089BACF8, 0);
+    StatusMenu_SetState(arg0 + 0xF8C, &D_089BACF8, 0);
 }
 
 #ifdef __cplusplus
