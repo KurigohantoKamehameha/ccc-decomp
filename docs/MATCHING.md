@@ -820,6 +820,11 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   globals), moving it to the end of the Briggs simplify/color order (`$s5` in `func_0895BB84`, `$t2` in `Field_LoadLevelData`). Resetting `e = entries;`
   before intermediate calls (`Field_LoadLevelData`) keeps `entries` call-free (`#avail=26`) so it coalesces with `$s2` and shifts the remaining loop temps.
 
+- Two names for one pointer parameter, split by position (func_0893FFE8): read the fields through the parameter itself
+  (`pos.x = m[12]; pos.y = m[13]; pos.z = m[14];`) and declare the copy after them (`float *mat = m;`, used by the later call).
+  With the copy declared first, one load and store of the vector swap places; with no copy at all, the order is right but the
+  pointer takes the s-register of the next local. One `int i` shared by all loops of the function fixed its other registers.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
