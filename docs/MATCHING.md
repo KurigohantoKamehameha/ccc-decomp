@@ -750,6 +750,28 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - **`beql` delay slots** are nullified when the branch is not taken: the instruction there belongs to the target
   block, not to the fall-through.
 
+- **Dead initialiser at the declaration** (`Prim *prim = 0;`, `Tween *tw = 0;`) gives the variable an early internal
+  number, and its later live range is then coloured last. This fixes a pure rotation of registers that no reshaping of the
+  loops touches. The opposite, `f(&a); p = &a;` instead of `p = &a; f(p);`, lowers a pointer's priority.
+- **Tell-tale for `-O3`**: fields of a stack struct are kept in registers or spill slots before a loop and written back
+  after it (func_08905040, func_088C65FC).
+- **Hoisted constants and types**: a constant is only reused across blocks when the types agree. If ours keeps `1` in a
+  register and the target loads it again, try `bool` or `unsigned char` for that parameter. `int none = -1;` compared as
+  `none != x` gives a hoisted `-1` as the first operand.
+- **`a || b` and operand order** follow the alphabetical order of the names as well, not the source order.
+- **Shared locals**: loops that reuse one function-scope `int x, y, i;` share spill slots; separate `for (int x ...)`
+  declarations give extra slots and a bigger frame.
+- **Colour chains**: `(a << 24 | b << 16) | (g << 8 | r)` stops SNC from folding `g | r` into one constant per branch
+  while the colour is still hoisted out of a loop.
+- **Unexplained copies into argument registers** can mean the callee has one more parameter than its prototype
+  (File_Load's callee has three).
+- **By-value aligned vectors** with a copy constructor, passed on by value, give the 16-byte copy on the stack
+  (func_088DCBA0, func_088DCA94).
+- **Fixed address or symbol**: for the save flags and variables a literal base (`((int *)0x08B2924C)[i]`) is not hoisted out
+  of a loop, an array symbol is (Text_Parse, Text_Expand).
+- **Check jump tables with bt.py**: equal code is not enough, cases that share a body or an empty `case 41: break;` only
+  show in the table.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes

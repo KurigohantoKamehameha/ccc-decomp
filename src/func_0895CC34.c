@@ -1,0 +1,180 @@
+typedef struct Sv { char p0[0x24]; int mode; int sub; char p2C[0xC]; int mode2; int sub2; } Sv;
+extern Sv g_Save;
+extern const char D_08A1FC90[1], D_08A1FC94[1], D_08A1FCAC[1], D_08A1FCB0[1], D_08A1FCB4[1], D_08A1FCB8[1];
+void *memset(void *, int, unsigned int);
+int sprintf(char *, const char *, ...);
+char *func_0887274C(int);
+int Var_Get(int);
+static inline void GetFloor(int *mode, int *sub)
+{
+    if (g_Save.mode == 0x26) {
+        *mode = g_Save.mode2;
+        *sub = g_Save.sub2;
+    } else {
+        *mode = g_Save.mode;
+        *sub = g_Save.sub;
+    }
+}
+void func_0895CC34(char *p, unsigned int size, int kind)
+{
+    int mode, sub;
+    GetFloor(&mode, &sub);
+    memset(p, 0, size);
+    switch (kind) {
+    case 0:
+        if (mode == 17) {
+            sprintf(p, func_0887274C(0x5A), sub);
+        } else if (mode == 18) {
+            sprintf(p, func_0887274C(0x5B), sub);
+        } else if (mode == 19) {
+            sprintf(p, func_0887274C(0x5C), sub);
+        } else {
+            sprintf(p, func_0887274C(0x7F), sub);
+        }
+        break;
+    case 1:
+        sprintf(p, func_0887274C(0x69), Var_Get(13));
+        break;
+    case 2:
+        sprintf(p, func_0887274C(0x50), 0);
+        break;
+    case 3:
+        sprintf(p, func_0887274C(0x50), 1);
+        break;
+    case 4:
+        sprintf(p, func_0887274C(0x50), 2);
+        break;
+    case 5:
+        sprintf(p, func_0887274C(0x51), 0);
+        break;
+    case 6:
+        sprintf(p, func_0887274C(0x51), 1);
+        break;
+    case 7:
+        sprintf(p, func_0887274C(0x58), 0);
+        break;
+    case 8:
+        sprintf(p, func_0887274C(0x58), 1);
+        break;
+    case 9:
+        sprintf(p, func_0887274C(0x52), 0);
+        break;
+    case 10:
+        sprintf(p, func_0887274C(0x52), 1);
+        break;
+    case 11:
+        sprintf(p, D_08A1FC90, func_0887274C(0x81));
+        break;
+    case 12:
+        sprintf(p, D_08A1FC90, func_0887274C(0x57));
+        break;
+    case 13:
+        sprintf(p, D_08A1FC90, func_0887274C(0x55));
+        break;
+    case 14:
+        sprintf(p, D_08A1FC90, func_0887274C(0x77));
+        break;
+    case 15:
+        sprintf(p, D_08A1FC90, func_0887274C(0x7E));
+        break;
+    case 16:
+        sprintf(p, D_08A1FC90, func_0887274C(0x7D));
+        break;
+    case 17:
+        sprintf(p, D_08A1FC90, func_0887274C(0x7B));
+        break;
+    case 18:
+        sprintf(p, D_08A1FC90, func_0887274C(0x7C));
+        break;
+    case 19:
+        sprintf(p, D_08A1FC90, func_0887274C(0x72));
+        break;
+    case 20:
+        sprintf(p, D_08A1FC90, func_0887274C(0x78));
+        break;
+    case 21:
+        sprintf(p, D_08A1FC90, func_0887274C(0x79));
+        break;
+    case 22:
+        sprintf(p, D_08A1FC90, func_0887274C(0x82));
+        break;
+    case 23:
+        sprintf(p, D_08A1FC90, func_0887274C(0x65));
+        break;
+    case 24:
+        sprintf(p, D_08A1FC90, func_0887274C(0x83));
+        break;
+    case 25:
+        sprintf(p, D_08A1FC90, func_0887274C(0x60));
+        break;
+    case 26:
+        sprintf(p, D_08A1FC90, func_0887274C(0x54));
+        break;
+    case 27:
+        sprintf(p, D_08A1FC90, func_0887274C(0x61));
+        break;
+    case 28:
+        sprintf(p, D_08A1FC90, func_0887274C(0x5D));
+        break;
+    case 29:
+        sprintf(p, D_08A1FC90, func_0887274C(0x73));
+        break;
+    case 30:
+        sprintf(p, D_08A1FC90, func_0887274C(0x74));
+        break;
+    case 31:
+        sprintf(p, D_08A1FC90, func_0887274C(0x75));
+        break;
+    case 32:
+        sprintf(p, D_08A1FC90, func_0887274C(0x76));
+        break;
+    case 33:
+        sprintf(p, D_08A1FC90, func_0887274C(0x80));
+        break;
+    case 34:
+        sprintf(p, D_08A1FC90, func_0887274C(0x59));
+        break;
+    case 35:
+        sprintf(p, D_08A1FC90, func_0887274C(0x6E));
+        break;
+    case 36:
+        sprintf(p, D_08A1FC90, func_0887274C(0x6B));
+        break;
+    case 37:
+        sprintf(p, D_08A1FC90, func_0887274C(0x6D));
+        break;
+    case 38:
+        sprintf(p, D_08A1FC90, func_0887274C(0x86));
+        break;
+    case 39:
+        sprintf(p, D_08A1FC90, func_0887274C(0x6C));
+        break;
+    case 40:
+        mode = g_Save.mode;
+        if (mode == 17) {
+            sprintf(p, D_08A1FC94, D_08A1FCAC, g_Save.sub);
+        } else if (mode == 18) {
+            sprintf(p, D_08A1FC94, D_08A1FCB0, g_Save.sub);
+        } else if (mode == 19) {
+            sprintf(p, D_08A1FC94, D_08A1FCB4, g_Save.sub);
+        } else {
+            sprintf(p, D_08A1FC94, D_08A1FCB8, g_Save.sub);
+        }
+    case 41:
+        break;
+    case 42:
+        sprintf(p, D_08A1FC90, func_0887274C(0x96));
+        break;
+    case 43:
+        sprintf(p, D_08A1FC90, func_0887274C(0x99));
+        break;
+    case 44:
+        sprintf(p, D_08A1FC90, func_0887274C(0x98));
+        break;
+    case 45:
+        sprintf(p, D_08A1FC90, func_0887274C(0x9A));
+        break;
+    case 46:
+        sprintf(p, D_08A1FC90, func_0887274C(0x9C));
+    }
+}
