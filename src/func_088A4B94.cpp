@@ -8,7 +8,7 @@ struct State { char pad[0x14]; };
 struct Ref { int id; };
 struct Dialog { char pad[0x50]; Layout layout; State state; Ref ref; char pad3[0xCC - 0xC8]; char chunk[0x14]; char popup[1]; };
 extern "C" const char *D_08A28F40;
-extern "C" Size D_08B64F60;
+extern "C" Size g_LayoutTextScale;
 extern "C" char D_089BA230[1];
 extern "C" char D_089BA238[1];
 extern "C" char D_089BA240[1];
@@ -28,8 +28,8 @@ extern "C" void func_088A4B94(Dialog *dialog)
             Color color = Layout_GetPartColorNamed(&dialog->layout, D_08A28F40);
             Point pos(0.0f, 0.0f);
             Layout_GetPartPos(&dialog->layout, Layout_FindPart(&dialog->layout, (int)(D_08A28F40)), &pos);
-            pos.y += D_08B64F60.h * 0.5f;
-            Layout_DrawText(&dialog->layout, &pos, &D_08B64F60, text, color.word, 0, 3);
+            pos.y += g_LayoutTextScale.h * 0.5f;
+            Layout_DrawText(&dialog->layout, &pos, &g_LayoutTextScale, text, color.word, 0, 3);
         }
     }
 }

@@ -1,2 +1,2 @@
-extern "C" unsigned char D_08ADFB84[];
-extern "C" unsigned char At3_IsFinished(int i){ return D_08ADFB84[i]; }
+extern "C" unsigned char g_At3Finished[];
+extern "C" unsigned char At3_IsFinished(int i){ return g_At3Finished[i]; }

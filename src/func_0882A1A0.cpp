@@ -2,7 +2,7 @@
 
 typedef unsigned int size_t;
 extern "C" {
-extern int D_08A2B958;
+extern int g_ArrayHeaderSize;
 void *BgField_GetDesign(void);
 int DesignData_FindScriptMarker(void *, int);
 Script *Field_GetScript(void);
@@ -12,7 +12,7 @@ Script *__vec_new(int, int, int, Script *(*)(Script *));
 }
 extern "C" Script *func_0898854C(char *, int, int, Script *(*)(Script *), int);
 struct A { char p[0x100]; Script main; char q[0x80]; Script own; char r[0x5FC]; int *f93C; char r2[0x1288]; int id; char r3[0x16]; unsigned char pooled; };
-inline Script *PoolA(A *s) { Script *r = 0; int n = s->own.subCount; int p = (int)Heap3_NewArrayTagged(n * 0xE0 + D_08A2B958, 1);  if (p) { int zd = D_08A2B958; r = func_0898854C((char *)(p + zd), n, 0xE0, Script_Init, 0); } return r; }
+inline Script *PoolA(A *s) { Script *r = 0; int n = s->own.subCount; int p = (int)Heap3_NewArrayTagged(n * 0xE0 + g_ArrayHeaderSize, 1);  if (p) { int zd = g_ArrayHeaderSize; r = func_0898854C((char *)(p + zd), n, 0xE0, Script_Init, 0); } return r; }
 extern "C" void func_0882A1A0(A *s)
 {
     bool ok = false;

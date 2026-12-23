@@ -7,7 +7,7 @@ struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18
 struct Para { char p[0x48]; int f48, f4C, f50, f54, f58, f5C, f60, f64; short f68; };
 struct Save { char p[8]; int f8, fC; char q[0x14]; int f24, f28; char r[0xE84]; Para fEB0; };
 struct S { char p[0x50]; char lay[0x630]; Surf s680[5]; char q[0x190]; Surf s9A0, s9F0, sA40; char gA90[0x40], gAD0[0x4B0]; char fF80[0x28]; int fFA8; };
-extern Save g_Save; extern int D_08A2E280; extern V D_08A2E290, D_08B64F60; extern int D_089BB1FC[9], D_089BAD08[1], D_089BB21C[1];
+extern Save g_Save; extern int D_08A2E280; extern V D_08A2E290, g_LayoutTextScale; extern int D_089BB1FC[9], D_089BAD08[1], D_089BB21C[1];
 extern const char *D_08A291C0, *D_08A291C4, *D_08A291C8, *D_08A291CC, *D_08A291D0, *D_08A291D4, *D_08A291D8, *D_08A291DC, *D_08A291E0, *D_08A291E4, *D_08A291E8;
 int func_088B4610(S *, int, int); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int); void func_08878E44(void *, V *); void func_08878E70(void *, Color); void func_08878E78(void *, float); int func_088268E4(int); void Surface_SetResource(Surf *, int); const char *Chunk_Find(void *, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int);
 }
@@ -166,6 +166,6 @@ Para *t = &g->fEB0;
             }
         }
         const char *text = Chunk_Find(o->fF80, id);
-        if (text) Layout_DrawText(o->lay, &p, &D_08B64F60, text, c.word, 16, 3);
+        if (text) Layout_DrawText(o->lay, &p, &g_LayoutTextScale, text, c.word, 16, 3);
     }
 }

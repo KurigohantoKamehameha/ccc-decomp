@@ -9,7 +9,7 @@ struct Name { char a[0xC], b[0xC], c[0xC]; };
 struct Para { char p[8]; short f8; char q[8]; short f12, f14; int f18, f1C; };
 struct Save { char p[0x88]; Name f88; char q[0xC18]; Para fCC4; };
 struct S { char p[0x50]; char lay[0x150]; Surf s1A0, s1F0, s240, s290; char q[0xBA0]; Surf sE80, sED0; char r[0x90]; int fFB0, fFB4; };
-extern Save g_Save; extern int D_08A2E260, D_08A2E268; extern float D_08A2E264, D_089BB8B0, D_08B64FA0; extern V D_08A2E270, D_08B64F60; extern const float D_089B85D8, D_089B85DC; extern int D_089BB8A4, D_089BB1A8[1], D_089BAD08[1], D_089BB1D0[1];
+extern Save g_Save; extern int D_08A2E260, D_08A2E268; extern float D_08A2E264, D_089BB8B0, D_08B64FA0; extern V D_08A2E270, g_LayoutTextScale; extern const float D_089B85D8, D_089B85DC; extern int D_089BB8A4, D_089BB1A8[1], D_089BAD08[1], D_089BB1D0[1];
 extern const char *D_08A29188, *D_08A2918C, *D_08A29190, *D_08A29194, *D_08A29198, *D_08A2919C, *D_08A291A0, *D_08A291A4, *D_08A291A8, *D_08A291AC, *D_08A291B0, *D_08A291B4, *D_08A291B8, *D_08A291BC, *D_08A293D8;
 int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, int); int Text_MeasureExpanded(const char *, int);
 Item *Equip_GetSlot0(void); Item *Equip_GetSlot1(void); int func_088946E0(int); void func_088942EC(V *, int, int, int, int, int, int); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int);
@@ -34,18 +34,18 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29190), &p);
         p.x -= 8.0f;
         Color c = Layout_GetPartColorNamed(s->lay, D_08A29190);
-        Layout_DrawText(s->lay, &p, &D_08B64F60, nm->a, c.word, 16, 3);
+        Layout_DrawText(s->lay, &p, &g_LayoutTextScale, nm->a, c.word, 16, 3);
         p.x += D_089BB8B0 * (Text_MeasureExpanded(nm->a, -1) + 1);
-        Layout_DrawText(s->lay, &p, &D_08B64F60, nm->b, c.word, 16, 3);
+        Layout_DrawText(s->lay, &p, &g_LayoutTextScale, nm->b, c.word, 16, 3);
     }
     {
         const char *q = nm->c;
         V p(0.0f, 0.0f);
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29194), &p);
         int n = Text_MeasureExpanded(q, -1);
-        p.x -= n * D_08B64F60.x;
+        p.x -= n * g_LayoutTextScale.x;
         Color c = Layout_GetPartColorNamed(s->lay, D_08A29194);
-        Layout_DrawText(s->lay, &p, &D_08B64F60, q, c.word, 16, 3);
+        Layout_DrawText(s->lay, &p, &g_LayoutTextScale, q, c.word, 16, 3);
     }
     {
         V p(0.0f, 0.0f);
@@ -58,10 +58,10 @@ extern "C" void StatusMenu_DrawProfile(S *s)
     }
     Item *it = Equip_GetSlot0();
     if (it) {
-        Layout_DrawTextNamed(s->lay, D_08A2919C, &D_08B64F60, it->name, &V(-8.0f, 0.0f), 16, 3, -1, 0);
+        Layout_DrawTextNamed(s->lay, D_08A2919C, &g_LayoutTextScale, it->name, &V(-8.0f, 0.0f), 16, 3, -1, 0);
         s->s240.f34 &= ~D_089BB8A4;
     } else {
-        Layout_DrawTextNamed(s->lay, D_08A2919C, &D_08B64F60, D_08A293D8, &V(-8.0f, 0.0f), 16, 3, -1, 0);
+        Layout_DrawTextNamed(s->lay, D_08A2919C, &g_LayoutTextScale, D_08A293D8, &V(-8.0f, 0.0f), 16, 3, -1, 0);
         s->s240.f34 |= D_089BB8A4;
     }
     {
@@ -76,10 +76,10 @@ extern "C" void StatusMenu_DrawProfile(S *s)
     {
         Item *it = Equip_GetSlot1();
         if (it) {
-            Layout_DrawTextNamed(s->lay, D_08A291A4, &D_08B64F60, it->name, &V(-8.0f, 0.0f), 16, 3, -1, 0);
+            Layout_DrawTextNamed(s->lay, D_08A291A4, &g_LayoutTextScale, it->name, &V(-8.0f, 0.0f), 16, 3, -1, 0);
             s->s290.f34 &= ~D_089BB8A4;
         } else {
-            Layout_DrawTextNamed(s->lay, D_08A291A4, &D_08B64F60, D_08A293D8, &V(-8.0f, 0.0f), 16, 3, -1, 0);
+            Layout_DrawTextNamed(s->lay, D_08A291A4, &g_LayoutTextScale, D_08A293D8, &V(-8.0f, 0.0f), 16, 3, -1, 0);
             s->s290.f34 |= D_089BB8A4;
         }
     }
@@ -171,9 +171,9 @@ extern "C" void StatusMenu_DrawProfile(S *s)
     bool five = s->fFB4 == 5;
     if (five) {
         const char *t1 = ChaData_Text2(best);
-        Layout_DrawText(s->lay, &p2, &D_08B64F60, t1, w.word, 16, 3);
+        Layout_DrawText(s->lay, &p2, &g_LayoutTextScale, t1, w.word, 16, 3);
         const char *t2 = ChaData_Text3(best);
-        Layout_DrawText(s->lay, &p3, &D_08B64F60, t2, w.word, 16, 3);
+        Layout_DrawText(s->lay, &p3, &g_LayoutTextScale, t2, w.word, 16, 3);
         if (t1 || t2) {
             int res = func_08825BF4(best);
             Surface_SetResource(&s->sE80, res);
@@ -188,9 +188,9 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         if (n < k) {
             int id = func_08825954(n, 0);
             const char *t1 = ChaData_Text2(id);
-            Layout_DrawText(s->lay, &p2, &D_08B64F60, t1, w.word, 16, 3);
+            Layout_DrawText(s->lay, &p2, &g_LayoutTextScale, t1, w.word, 16, 3);
             const char *t2 = ChaData_Text3(id);
-            Layout_DrawText(s->lay, &p3, &D_08B64F60, t2, w.word, 16, 3);
+            Layout_DrawText(s->lay, &p3, &g_LayoutTextScale, t2, w.word, 16, 3);
             if (t1 || t2) {
                 int res = func_08825BF4(id);
                 Surface_SetResource(&s->sE80, res);

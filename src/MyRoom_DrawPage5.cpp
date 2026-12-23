@@ -10,7 +10,7 @@ struct EntryC {
 };
 
 extern "C" {
-extern Vec2Zero D_08B64F60;
+extern Vec2Zero g_LayoutTextScale;
 extern const char D_089BD0A8[1];
 extern const char *D_08A295A0[3];
 extern struct EntryC D_089BCF78[3];
@@ -29,7 +29,7 @@ void MyRoom_DrawPage5(struct MyRoom *s) {
             Vec2Zero pos;
             ColorValue col;
             Layout_GetPartPos(((char *)&s->background), Layout_FindPart(((char *)&s->background), (int)(D_08A295A0[i])), &pos);
-            pos.y += D_08B64F60.y * 0.5f;
+            pos.y += g_LayoutTextScale.y * 0.5f;
             col = Layout_GetPartColorNamed(((char *)&s->background), D_08A295A0[i]);
             if (*p124 == i) {
                 col.c.r = 0xD;
@@ -40,9 +40,9 @@ void MyRoom_DrawPage5(struct MyRoom *s) {
                     Vec2Zero pos2;
                     ColorValue col2;
                     Layout_GetPartPos(((char *)&s->background), Layout_FindPart(((char *)&s->background), (int)(D_089BD0A8)), &pos2);
-                    pos2.y += D_08B64F60.y * 0.5f;
+                    pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(((char *)&s->background), D_089BD0A8);
-                    Layout_DrawText(((char *)&s->background), &pos2, &D_08B64F60, txt2, col2.word, 0x10, 3);
+                    Layout_DrawText(((char *)&s->background), &pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
                 MyRoom_HighlightPart(s, D_089BCF78[i].f0, false);
             }
@@ -51,7 +51,7 @@ void MyRoom_DrawPage5(struct MyRoom *s) {
                 col.c.g = 0x96;
                 col.c.b = 0x96;
             }
-            Layout_DrawText(((char *)&s->background), &pos, &D_08B64F60, txt, col.word, 0x10, 3);
+            Layout_DrawText(((char *)&s->background), &pos, &g_LayoutTextScale, txt, col.word, 0x10, 3);
         }
     }
 }

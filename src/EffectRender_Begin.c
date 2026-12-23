@@ -3,7 +3,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
-extern int D_08A2B510;
+extern int g_EffectSavedGuState;
 extern int g_EffectSystem;
 int EffectContext_ClearCounters();
 int func_08948600();
@@ -18,7 +18,7 @@ void EffectRender_Begin(void)
 
 {
   EffectContext_ClearCounters();
-  D_08A2B510 = func_08996A84();
+  g_EffectSavedGuState = func_08996A84();
   sceGuDisable(0,1);
   sceGuAlphaFunc(7,0,0xff);
   sceGuDisable(1,1);

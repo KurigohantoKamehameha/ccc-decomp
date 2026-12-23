@@ -4,7 +4,7 @@ typedef struct Au { int f0; int f4; } Au;
 typedef struct Stream { void *f0; Au *au; } Stream;
 
 typedef struct Detail { int f0; int f4; int w; int h; int f10[12]; } Detail;
-extern int D_08ADFD58;
+extern int g_MovieDecodeTarget;
 int MovieVideo_GetFreeCount(void *b);
 int sceMpegGetAvcAu(void *mpeg, void *a, Au *au, int *attr);
 void MovieVideo_GetWriteBuffer(void *b, int *out);
@@ -27,8 +27,8 @@ int Movie_DecodeVideo(void *mpeg, Stream *st, MovieTime *c)
         r = 1;
     } else if ((r = sceMpegGetAvcAu(mpeg, st->f0, st->au, &attr)) == 0) {
         MovieVideo_GetWriteBuffer(c->video, &buf);
-        D_08ADFD58 = buf;
-        r = sceMpegAvcDecodeYCbCr(mpeg, st->au, &D_08ADFD58, &init);
+        g_MovieDecodeTarget = buf;
+        r = sceMpegAvcDecodeYCbCr(mpeg, st->au, &g_MovieDecodeTarget, &init);
         if (r == 0) {
             if (init != 0) {
                 r = sceMpegAvcDecodeDetail(mpeg, &d);

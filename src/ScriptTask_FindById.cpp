@@ -10,13 +10,13 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08B6C748;
+extern M2C_UNK g_ScriptTaskList;
 
 void *ScriptTask_FindById(s32 arg0) {
     void *temp_v0;
     void *var_a1;
 
-    var_a1 = M2C_FIELD(&D_08B6C748, void **, 4);
+    var_a1 = M2C_FIELD(&g_ScriptTaskList, void **, 4);
     if (arg0 == -1) {
         if (var_a1 != NULL) {
             return M2C_FIELD(var_a1, void **, 8);

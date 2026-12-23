@@ -39,9 +39,9 @@ struct SVec {
 
 
 
-extern Pak *D_08A2B610;
-extern RVec D_08B6CE30;
-extern SVec D_08B6CE38;
+extern Pak *g_ResidentFile;
+extern RVec g_ResidentEffects;
+extern SVec g_ResidentSoundBanks;
 extern void *g_Sound;
 extern const char D_08A20288[];
 extern const char D_08A202AC[];
@@ -99,47 +99,47 @@ extern "C" void Field_LoadResident(void) {
     } else {
         sprintf(path, D_08A202AC);
     }
-    D_08A2B610 = (Pak *)File_Load(path, 0, 0, -1, 0, 0);
-    if (!D_08A2B610) return;
-    Rec *recs = D_08A2B610->recs;
+    g_ResidentFile = (Pak *)File_Load(path, 0, 0, -1, 0, 0);
+    if (!g_ResidentFile) return;
+    Rec *recs = g_ResidentFile->recs;
     Rec *r = recs;
-    for (int i = 0; i < D_08A2B610->count; i++, r++) {
+    for (int i = 0; i < g_ResidentFile->count; i++, r++) {
         if (!r) continue;
         switch (r->type) {
         case 2:
-            D_08B6CE38.n++;
+            g_ResidentSoundBanks.n++;
             break;
         case 0:
-            D_08B6CE30.n++;
+            g_ResidentEffects.n++;
             break;
         }
     }
     r = recs;
-    if (D_08B6CE38.n > 0) {
-        D_08B6CE38.items = new Snd *[D_08B6CE38.n];
-        memset(D_08B6CE38.items, 0, D_08B6CE38.n * 4);
+    if (g_ResidentSoundBanks.n > 0) {
+        g_ResidentSoundBanks.items = new Snd *[g_ResidentSoundBanks.n];
+        memset(g_ResidentSoundBanks.items, 0, g_ResidentSoundBanks.n * 4);
     }
-    if (D_08B6CE30.n > 0) {
-        D_08B6CE30.items = new Res *[D_08B6CE30.n];
-        memset(D_08B6CE30.items, 0, D_08B6CE30.n * 4);
+    if (g_ResidentEffects.n > 0) {
+        g_ResidentEffects.items = new Res *[g_ResidentEffects.n];
+        memset(g_ResidentEffects.items, 0, g_ResidentEffects.n * 4);
     }
     int ia = 0, ib = 0;
-    for (int i = 0; i < D_08A2B610->count; i++, r++) {
+    for (int i = 0; i < g_ResidentFile->count; i++, r++) {
         if (!r) continue;
         switch (r->type) {
         case 2: {
             Snd *s = new Snd;
             if (s) {
                 s->Load(FindBank(r->name));
-                D_08B6CE38.items[ib] = s;
+                g_ResidentSoundBanks.items[ib] = s;
                 ib++;
             }
             break;
         }
         case 0:
-            D_08B6CE30.items[ia] = new Res;
-            D_08B6CE30.items[ia]->data = File_Load(r->name, 0, 0, -1, 0, 0);
-            EffectSystem_AddPack(D_08B6CE30.items[ia]->data, 1, 0);
+            g_ResidentEffects.items[ia] = new Res;
+            g_ResidentEffects.items[ia]->data = File_Load(r->name, 0, 0, -1, 0, 0);
+            EffectSystem_AddPack(g_ResidentEffects.items[ia]->data, 1, 0);
             ia++;
             break;
         }

@@ -1,5 +1,5 @@
 typedef unsigned int undefined4;
-extern int D_08ADFD58;
+extern int g_MovieDecodeTarget;
 int MovieTime_Pop();
 int MovieVideo_GetWriteBuffer();
 int MovieVideo_Push();
@@ -20,8 +20,8 @@ int Movie_StopVideo(undefined4 param_1, undefined4 *param_2)
   else
   {
     MovieVideo_GetWriteBuffer(*param_2, &local_20);
-    D_08ADFD58 = local_20;
-    iVar1 = sceMpegAvcDecodeStopYCbCr(param_1, &D_08ADFD58, &local_18);
+    g_MovieDecodeTarget = local_20;
+    iVar1 = sceMpegAvcDecodeStopYCbCr(param_1, &g_MovieDecodeTarget, &local_18);
     if ((iVar1 == 0) && ((iVar1 = 0, local_18 > 0)))
     {
       MovieTime_Pop(param_2, &local_1c);

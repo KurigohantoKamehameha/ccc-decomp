@@ -8,7 +8,7 @@ extern "C" const char *D_08A28FC8;
 extern "C" const char *D_08A28FCC;
 extern "C" const char *D_08A28FD0;
 extern "C" float D_08B64FA0;
-extern "C" Size D_08B64F60;
+extern "C" Size g_LayoutTextScale;
 extern "C" int Text_MeasureExpanded(const char *, int);
 extern "C" void Layout_DrawTextNamed(Layout *, const char *, const Size *, const char *, const Point *, int, unsigned int, unsigned int, unsigned char);
 extern "C" void Shop_DrawCenteredText(Shop *shop)
@@ -17,10 +17,10 @@ extern "C" void Shop_DrawCenteredText(Shop *shop)
     Point offset(0.0f, 0.0f);
 const char *text = (const char *)(Chunk_Find((int *)(shop->chunk), 7));
     offset.x = -(Text_MeasureExpanded(text, -1) * D_08B64FA0);
-    Layout_DrawTextNamed(&shop->layout, D_08A28FC8, &D_08B64F60, text, &offset, 0, 3, 0xFFFFFFFF, 0);
+    Layout_DrawTextNamed(&shop->layout, D_08A28FC8, &g_LayoutTextScale, text, &offset, 0, 3, 0xFFFFFFFF, 0);
     text = (const char *)(Chunk_Find((int *)(shop->chunk), 9));
     offset.x = -(Text_MeasureExpanded(text, -1) * D_08B64FA0);
-    Layout_DrawTextNamed(&shop->layout, D_08A28FD0, &D_08B64F60, text, &offset, 0, 3, pick->side == 1 ? 0xFF48300D : 0xFFA3B33E, 1);
+    Layout_DrawTextNamed(&shop->layout, D_08A28FD0, &g_LayoutTextScale, text, &offset, 0, 3, pick->side == 1 ? 0xFF48300D : 0xFFA3B33E, 1);
     text = (const char *)(Chunk_Find((int *)(shop->chunk), 8));
-    Layout_DrawTextNamed(&shop->layout, D_08A28FCC, &D_08B64F60, text, &offset, 0, 3, pick->side == 0 ? 0xFF48300D : 0xFFA3B33E, 1);
+    Layout_DrawTextNamed(&shop->layout, D_08A28FCC, &g_LayoutTextScale, text, &offset, 0, 3, pick->side == 0 ? 0xFF48300D : 0xFFA3B33E, 1);
 }

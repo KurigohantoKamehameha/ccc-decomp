@@ -12,7 +12,7 @@ struct Obj {
     char p0[0x50]; Layout bg; Layout main; char state[0x14];
     Sel sel; char p130[0x24]; int n; char p158[0x18]; Vec2WA pos; char p180[0x10]; char popup[0x130]; char anim[1];
 };
-extern MethodPtr D_089BC760, D_089BC768, D_089BC770;
+extern MethodPtr DungeonSelect_UpdateIntro_method, DungeonSelect_UpdateSelect_method, DungeonSelect_UpdateOpen_method;
 extern const char D_089BCA50[1], D_089BCA5C[1], D_089BCA68[1], D_089BCA74[1], D_089BCA80[1];
 extern const char *D_08A29504, *D_08A29508, *D_08A2950C, *D_08A29510[3];
 bool DungeonSelect_IsState(void *, MethodPtr);
@@ -37,7 +37,7 @@ void MenuIndicator_Draw(void *);
 }
 static inline void Digit(Layout *l, const char *n, int d) { Layout_SetPartNamed(l, n, 0x1340016 + d); }
 extern "C" void DungeonSelect_Draw(Obj *o) {
-    if (DungeonSelect_IsState(o->state, D_089BC760) || DungeonSelect_IsState(o->state, D_089BC768) || DungeonSelect_IsState(o->state, D_089BC770)) {
+    if (DungeonSelect_IsState(o->state, DungeonSelect_UpdateIntro_method) || DungeonSelect_IsState(o->state, DungeonSelect_UpdateSelect_method) || DungeonSelect_IsState(o->state, DungeonSelect_UpdateOpen_method)) {
         Sel sel; Sel *ps = &sel; sel.a = o->sel.a; sel.b = o->sel.b; sel.c = o->sel.c;
         FadeRect_Draw(o->anim);
         PopupDialog_Draw(o->popup);

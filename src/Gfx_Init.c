@@ -12,7 +12,7 @@ typedef struct {
 } Light;
 extern char g_GuDisplayList[1];
 extern float D_08A29734;
-extern float D_08A29738;
+extern float g_FarPlane;
 extern char g_ViewMatrix[1];
 extern void RenderQueue_Init(void);
 extern void Gfx_InitMatrixStack(void);
@@ -87,7 +87,7 @@ void Gfx_Init(void) {
     sceGuAmbientColor(0x808080);
     Vfpu_Mat4Identity(g_ViewMatrix);
     Gfx_SetViewMatrix(g_ViewMatrix);
-    Gfx_SetPerspective(0.7853982f, 480.0f, 272.0f, D_08A29734, D_08A29738);
+    Gfx_SetPerspective(0.7853982f, 480.0f, 272.0f, D_08A29734, g_FarPlane);
     func_08996DD4(0);
     func_08996DF8(0);
     func_08996DE8(0);

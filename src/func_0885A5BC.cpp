@@ -28,7 +28,7 @@ void func_08859388(void);
 void func_0885FFC0(BattleHud *);
 void FadeRect_SetRect(void *, Rect *);
 void FadeRect_Draw(void *);
-extern P2 D_08B64F60;
+extern P2 g_LayoutTextScale;
 int Text_Measure(const char *, int, int);
 void Layout_DrawText(void *, P2 *, P2 *, const char *, int, int, int);
 void PopupDialog_Draw(void *);
@@ -118,9 +118,9 @@ extern "C" void func_0885A5BC(BattleHud *s)
             FadeRect_Draw(s->f5B0);
             P2 pos(240.0f, (r.y + r.h) * 0.5f);
             const char *text = s->f730;
-            int w = Text_Measure(text, (int)D_08B64F60.x, -1);
+            int w = Text_Measure(text, (int)g_LayoutTextScale.x, -1);
             pos.x -= (float)(w >> 1);
-            Layout_DrawText(&s->l480, &pos, &D_08B64F60, text, -1, 0, 3);
+            Layout_DrawText(&s->l480, &pos, &g_LayoutTextScale, text, -1, 0, 3);
         }
         PopupDialog_Draw(s->f5E0);
     }

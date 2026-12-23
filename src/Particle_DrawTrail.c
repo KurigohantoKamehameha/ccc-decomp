@@ -3,7 +3,7 @@
 #include "game/emitter.h"
 typedef struct Cam { char pad[0x90]; short flags; char pad92[0x120 - 0x92]; float sx, sy; } Cam;
 typedef struct Img { char pad[0x40]; int f40; } Img;
-extern unsigned char D_08AF08AC;
+extern unsigned char g_EffectTexCount;
 extern void EffectPack_BindTexture(void *, int, int, int);
 extern int KeyAnim_IsFlag4(void *);
 extern void EffectRender_SetDepthTest(Particle *, int);
@@ -24,8 +24,8 @@ void Particle_DrawTrail(Particle *s, Emitter *c, void *dst)
         n = (n + 1) & 0xFF;
     }
     EffectRender_SetDepthTest(s, KeyAnim_IsFlag4((char *)s + 0xC0));
-    if (D_08AF08AC != n)
-        D_08AF08AC = n;
+    if (g_EffectTexCount != n)
+        g_EffectTexCount = n;
     v = s->scale;
     img = ParticlePool_GetMatrix(s->node);
     int zoom = (unsigned int)(EffectContext_GetEffect()->flags & 4) >> 2;

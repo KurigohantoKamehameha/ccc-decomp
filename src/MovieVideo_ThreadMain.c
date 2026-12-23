@@ -1,7 +1,7 @@
 #include "game/movie_video.h"
 #include "game/movie_time.h"
-extern int D_08ADFD80;
-extern int D_08ADFD84;
+extern int g_MovieShownFrames;
+extern int g_MovieMissedFrames;
 extern void MovieSync_WaitVideoStart(int);
 extern void func_089967BC(int);
 extern int MovieVideo_IsEnd(MovieVideo *);
@@ -39,10 +39,10 @@ int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv)
                 sceKernelWaitSema(s->sema, 1, 0);
                 s->queued--;
                 sceKernelSignalSema(s->sema, 1);
-                D_08ADFD80++;
+                g_MovieShownFrames++;
             }
         } else {
-            D_08ADFD84++;
+            g_MovieMissedFrames++;
         }
         MovieSync_WaitVblank(s->thread);
     }

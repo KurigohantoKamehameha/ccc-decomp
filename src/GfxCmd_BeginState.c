@@ -1,4 +1,4 @@
-extern int D_08A29784;
+extern int g_CurrentBlend;
 extern int g_CurrentTextureId;
 extern int g_CurrentTexture;
 int Gfx_BindTexture();
@@ -30,5 +30,5 @@ void GfxCmd_BeginState(void)
   Gfx_BindTexture(0,-1, -0x1);
   g_CurrentTextureId = 0xffffffff;
   g_CurrentTexture = 0;
-  D_08A29784 = 0xffffffff;
+  g_CurrentBlend = 0xffffffff;
 }

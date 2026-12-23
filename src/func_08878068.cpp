@@ -17,7 +17,7 @@ void func_088BCB10(Item *, int, int *, int *);
 void Equip_GetEffectIcons(Item *, int, int *, int *);
 void Surface_SetResource(void *, int);
 extern int D_089BB8A4;
-extern P2 D_08B64F60;
+extern P2 g_LayoutTextScale;
 extern const char *D_08A288FC, *D_08A28900, *D_08A288F8;
 void Equip_FormatEffectText(Item *, const char **, const char **, const char **);
 void Equip_GetSkillTexts(Item *, const char **, const char **, const char **);
@@ -64,28 +64,28 @@ extern "C" void func_08878068(S *s, Item *it)
             P2 pos(-8.0f, 0.0f);
             Texts t;
             Equip_FormatEffectText(it, &t.a, &t.b, &t.c);
-            Layout_DrawTextNamed(s->l50, D_08A288FC, &D_08B64F60, mp, &pos, 16, 3, -1, false);
-            Layout_DrawTextNamed(s->l50, D_08A28900, &D_08B64F60, t.a, &pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(s->l50, D_08A288FC, &g_LayoutTextScale, mp, &pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(s->l50, D_08A28900, &g_LayoutTextScale, t.a, &pos, 16, 3, -1, false);
             Surface_SetResource(&s->s380[0], f);
             pos.y = 21.0f;
             Equip_GetSkillTexts(it, &t.a, &t.b, &t.c);
-            Layout_DrawTextNamed(s->l50, D_08A288FC, &D_08B64F60, text, &pos, 16, 3, -1, false);
-            Layout_DrawTextNamed(s->l50, D_08A28900, &D_08B64F60, t.a, &pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(s->l50, D_08A288FC, &g_LayoutTextScale, text, &pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(s->l50, D_08A28900, &g_LayoutTextScale, t.a, &pos, 16, 3, -1, false);
             Surface_SetResource(&s->s380[1], e);
         } else {
             P2 pos(-8.0f, 0.0f);
             const char *t1 = it->f58, *t2 = it->f88;
-            Layout_DrawTextNamed(s->l50, D_08A288FC, &D_08B64F60, t1, &pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(s->l50, D_08A288FC, &g_LayoutTextScale, t1, &pos, 16, 3, -1, false);
             pos.y += 21.0f;
-            Layout_DrawTextNamed(s->l50, D_08A288FC, &D_08B64F60, t2, &pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(s->l50, D_08A288FC, &g_LayoutTextScale, t2, &pos, 16, 3, -1, false);
         }
         if (s->fAF0 == 0 && text) {
             Layout_ShowPart(s->l50, 0x2A, true);
             int v = Equip_GetSkillData08(it);
             P2 pos(0.0f, 0.0f);
             Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A288F8), &pos);
-            pos.x -= D_08B64F60.x * 0.5f;
-            pos.y += D_08B64F60.y * 0.75f;
+            pos.x -= g_LayoutTextScale.x * 0.5f;
+            pos.y += g_LayoutTextScale.y * 0.75f;
             pos.Down(2.0f);
             Color col = Layout_GetPartColorNamed(s->l50, D_08A288F8);
             memset(D_08A2D864, 0, 64);

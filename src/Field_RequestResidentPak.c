@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/bg_field.h"
 extern char D_08A20220[1], D_08A20238[1];
-extern unsigned char D_08A2B614;
+extern unsigned char g_ResidentRequested;
 int Area_IsDungeon(int id);
 int func_0896B24C(int id);
 int sprintf(char *buf, const char *fmt, ...);
@@ -33,7 +33,7 @@ int Field_RequestResidentPak(int id)
     }
     {
         int r = 1;
-        D_08A2B614 = r;
+        g_ResidentRequested = r;
         return r;
     }
 }

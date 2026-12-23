@@ -7,7 +7,7 @@ struct SM { char p[16]; int v; Msg m; };
 struct Ent { char p[96]; int f60, f64, f68, f6C, f70, f74, f78; char q[16]; int f8C; };
 struct C { char p[80]; Layout a, b; SM sm; char q[0x2F0 - 0x130]; float f2F0, f2F4; char r[20]; int f30C, f310, f314; };
 extern "C" {
-extern const MethodPtr D_089BC770;
+extern const MethodPtr DungeonSelect_UpdateOpen_method;
 extern const char D_089BCAA0[1];
 int Layout_PlayMotion(Layout *, int, int, int);
 int Layout_TryPlayMotion(Layout *, int, int, int);
@@ -34,7 +34,7 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
     switch (c->sm.v) {
     case 0:
         if (MenuInput_IsCrossPressed(1)) {
-            DungeonSelect_SetState(&c->sm, D_089BC770, 0);
+            DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateOpen_method, 0);
         } else if (MenuInput_IsCirclePressed(3)) {
             g.b = 0;
             Layout_PlayMotion(&c->b, 4, 1, 0);
@@ -82,9 +82,9 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
                 if (Flag_Get(e->f8C)) v = g.b == 0 ? e->f6C : e->f70;
                 c->f30C = v;
                 c->f310 = g.b == 0 ? e->f74 : e->f78;
-                DungeonSelect_SetState(&c->sm, D_089BC770, 0);
+                DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateOpen_method, 0);
             }
-            DungeonSelect_SetState(&c->sm, D_089BC770, 0);
+            DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateOpen_method, 0);
         } else if (DungeonSelect_IsFloorCleared(c, g.a)) {
             MenuInput_SelectUpDown(&g.b, 1, 0, 1);
         }

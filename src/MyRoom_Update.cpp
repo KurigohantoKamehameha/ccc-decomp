@@ -10,7 +10,7 @@ struct Obj {
 };
 struct Names { const char *n[3]; };
 extern "C" {
-extern const char D_089BCD98[1], D_089BCDA0[1], D_089BCDA8[1], D_089BD0C8[1];
+extern const char D_089BCD98[1], MyRoom_UpdateSelect_method[1], MyRoom_StartOpen_method[1], D_089BD0C8[1];
 extern Names D_089BCF78[6];
 int Backlog_IsOpen(void);
 void MyRoom_CallState(void *, Obj *);
@@ -46,7 +46,7 @@ void MyRoom_Update(Obj *o)
 {
     if (!Backlog_IsOpen()) MyRoom_CallState(o->seq, o);
     Off off = o->off;
-    if (MyRoom_IsState(o->seq, D_089BCD98) || MyRoom_IsState(o->seq, D_089BCDA0) || MyRoom_IsState(o->seq, D_089BCDA8)) {
+    if (MyRoom_IsState(o->seq, D_089BCD98) || MyRoom_IsState(o->seq, MyRoom_UpdateSelect_method) || MyRoom_IsState(o->seq, MyRoom_StartOpen_method)) {
         if (o->f5E5 == 1) {
             V p(off.c * 145.0f, off.d * 21.0f);
             Layout_SetPartOffsetNamed(o->layout, D_089BD0C8, &p);

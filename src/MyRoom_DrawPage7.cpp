@@ -6,7 +6,7 @@
 
 
 extern "C" {
-extern Vec2Zero D_08B64F60;
+extern Vec2Zero g_LayoutTextScale;
 extern const char D_089BD0A8[1];
 ColorValue Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, Vec2Zero *, Vec2Zero *, void *, unsigned int, int, int);
@@ -26,7 +26,7 @@ void MyRoom_DrawPage7(struct MyRoom *s) {
             Vec2Zero pos;
             ColorValue col;
             Layout_GetPartPos(((char *)&s->background), Layout_FindPart(((char *)&s->background), (int)(name)), &pos);
-            pos.y += D_08B64F60.y * 0.5f;
+            pos.y += g_LayoutTextScale.y * 0.5f;
             col = Layout_GetPartColorNamed(((char *)&s->background), name);
             if (MyRoom_IsPlayerItem(s, it->costumeId)) {
                 col.c.r = 0x96;
@@ -49,12 +49,12 @@ void MyRoom_DrawPage7(struct MyRoom *s) {
                     Vec2Zero pos2;
                     ColorValue col2;
                     Layout_GetPartPos(((char *)&s->background), Layout_FindPart(((char *)&s->background), (int)(D_089BD0A8)), &pos2);
-                    pos2.y += D_08B64F60.y * 0.5f;
+                    pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(((char *)&s->background), D_089BD0A8);
-                    Layout_DrawText(((char *)&s->background), &pos2, &D_08B64F60, txt2, col2.word, 0x10, 3);
+                    Layout_DrawText(((char *)&s->background), &pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
             }
-            Layout_DrawText(((char *)&s->background), &pos, &D_08B64F60, txt, col.word, 0x10, 3);
+            Layout_DrawText(((char *)&s->background), &pos, &g_LayoutTextScale, txt, col.word, 0x10, 3);
         }
     }
 }

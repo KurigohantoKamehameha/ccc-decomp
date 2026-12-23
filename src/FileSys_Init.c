@@ -2,7 +2,7 @@
 typedef struct FsConfig { int f0, f4, f8, fC, f10, f14, f18, f1C, f20; } FsConfig;
 extern char D_089BE6B0[1], D_089BE6B8[1];
 extern void *D_08B6C450;
-extern int D_08B6C454, D_08B6C458;
+extern int g_FileLoader, D_08B6C458;
 int sceUmdCheckMedium(void);
 int sceUmdWaitDriveStatCB(int, int);
 int sceUmdActivate(int, const char *);
@@ -43,5 +43,5 @@ void FileSys_Init(void)
     Binder_UseSavedData(1);
     Binder_WaitSwitch();
     Binder_UseSavedData(0);
-    func_0897AA14(&D_08B6C454);
+    func_0897AA14(&g_FileLoader);
 }

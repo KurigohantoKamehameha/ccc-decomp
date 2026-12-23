@@ -13,7 +13,7 @@ typedef struct T1
   signed char pad10[0xF];
   unsigned char f1F;
 } T1;
-extern unsigned char D_08AF08AC;
+extern unsigned char g_EffectTexCount;
 void Particle_DrawPoint(T0 *p0, int p1, int p2)
 {
   short temp_a0;
@@ -31,9 +31,9 @@ void Particle_DrawPoint(T0 *p0, int p1, int p2)
     n = (n + 1) & 0xFF;
   }
   EffectRender_SetDepthTest((int) p0, KeyAnim_IsFlag4(&p0->pad0[0xC0]));
-  if (D_08AF08AC != n)
+  if (g_EffectTexCount != n)
   {
-    D_08AF08AC = n;
+    g_EffectTexCount = n;
   }
   Particle_DrawPointShape((int) p0, (int) n, p0->f23E & 0xFFFF);
 }

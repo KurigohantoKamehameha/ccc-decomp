@@ -1,2 +1,2 @@
-extern "C" int D_08A2A370;
-extern "C" void DialogBox_SetOutline(int x){ D_08A2A370 = x; }
+extern "C" int g_DialogOutline;
+extern "C" void DialogBox_SetOutline(int x){ g_DialogOutline = x; }

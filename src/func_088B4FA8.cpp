@@ -5,7 +5,7 @@ struct __attribute__((aligned(16))) Pos { float x, y; Pos() {} Pos(float a, floa
 struct S { char p[0x54]; int flags; char q[8]; Mob *f60, *f64; char chunk[4]; };
 extern const char D_089BB4C8[1];
 extern const float D_089BB8B0;
-extern int D_08B64F60;
+extern int g_LayoutTextScale;
 extern int D_08A29714;
 void Mob_NegatePriorities(int);
 void Mob_Draw(int, float, float, int);
@@ -39,7 +39,7 @@ void func_088B4FA8(S *s)
             else
                 sprintf(buf, t);
             Pos p(pos.x - half, pos.y);
-            Text_DrawVec(&p, &scale, &D_08B64F60, buf, color.word, 0, 14, 0);
+            Text_DrawVec(&p, &scale, &g_LayoutTextScale, buf, color.word, 0, 14, 0);
         }
         pos.y += 18.0f;
     }

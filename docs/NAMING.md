@@ -111,4 +111,6 @@ Still private: `func_08887150` and `func_0885FFC0` (the indicator's position cop
   through another header.
 - A name can change the compiled code: callee names containing stop, exit, abort, error, fatal, fail or alloc are
   treated as cold paths, and "alloc" is not allowed at all. The order of local names can matter too. If a match
-  breaks after a rename, pick another name.
+  breaks after a rename, pick another name. The operands of `==`, `+` and `&` are ordered by the names of the two variables
+  (globals and locals together), so swapping them in the source changes nothing, but renaming one of them does: in
+  `Gfx_BindTexture` the local had to become `newBlend` once the global was called `g_CurrentBlend`.

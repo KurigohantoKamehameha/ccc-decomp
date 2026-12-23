@@ -6,7 +6,7 @@ struct __attribute__((aligned(16))) VZ : Vec2WA { VZ() { x = 0.0f; y = 0.0f; } }
 union Color { int word; unsigned char rgba[4]; };
 struct Msg { int a, b; unsigned char c, d; Msg() {} Msg(const Msg &o) { a = o.a; b = o.b; c = o.c; d = o.d; } };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170, l1D0, l230, l290; char f2F0[0xC]; char seq[0x14]; Msg msg; int f31C, f320, f324, f328, f32C; Vec2WA f330; };
-extern S *D_08B65510; extern const char D_089B8AA0[1], D_089B8A98[1], D_089B8AA8[1], D_089B8BE8[1], D_089B8BF8[1], D_089B8BD4[1]; extern const char *D_08A28D4C, *D_08A28D50, *D_08A28D54, *D_08A28D58; extern int g_LayoutHidden; extern Vec2WA D_08B64F60;
+extern S *D_08B65510; extern const char D_089B8AA0[1], D_089B8A98[1], D_089B8AA8[1], D_089B8BE8[1], D_089B8BF8[1], D_089B8BD4[1]; extern const char *D_08A28D4C, *D_08A28D50, *D_08A28D54, *D_08A28D58; extern int g_LayoutHidden; extern Vec2WA g_LayoutTextScale;
 bool Osioki_IsState(void *, const char *); void Layout_Draw(Layout *); void Layout_ShowPartNamed(Layout *, const char *, bool); bool Layout_HasFlags(Layout *, int); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Vec2WA *); Color Layout_GetPartColorNamed(Layout *, const char *); const char *Chunk_Find(void *, int); void Layout_DrawText(Layout *, Vec2WA *, Vec2WA *, const char *, Color, int, int); void Layout_SetPartColor(Layout *, int, Color);
 }
 extern "C" void func_088994A0(S *s)
@@ -26,12 +26,12 @@ extern "C" void func_088994A0(S *s)
             if (s->f31C == 4) {
                 VZ p;
                 Layout_GetPartPos(l, Layout_FindPart(l, D_08A28D4C), &p);
-                p.y += D_08B64F60.y * 0.5f;
+                p.y += g_LayoutTextScale.y * 0.5f;
                 Color c = Layout_GetPartColorNamed(l, D_08A28D4C);
                 int id = s->f324 * 13;
                 const char *t = Chunk_Find(s->f2F0, id);
                 if (t)
-                    Layout_DrawText(l, &p, &D_08B64F60, t, c, 0, 3);
+                    Layout_DrawText(l, &p, &g_LayoutTextScale, t, c, 0, 3);
             } else if (s->f31C == 5 || s->f31C == 6 || s->f31C == 7 || s->f31C == 8 || s->f31C == 13 || s->f31C == 14) {
                 if (s->f320 == 0) {
                     int a = 1, b = 2;
@@ -53,7 +53,7 @@ extern "C" void func_088994A0(S *s)
                     }
                     VZ p;
                     Layout_GetPartPos(l, Layout_FindPart(l, D_08A28D50), &p);
-                    p.y += D_08B64F60.y * 0.5f;
+                    p.y += g_LayoutTextScale.y * 0.5f;
                     Color c = Layout_GetPartColorNamed(l, D_08A28D50);
                     if (which == 0) {
                         c.rgba[0] = 0x4C;
@@ -62,11 +62,11 @@ extern "C" void func_088994A0(S *s)
                     }
                     const char *t = Chunk_Find(s->f2F0, s->f324 * 13 + a);
                     if (t)
-                        Layout_DrawText(l, &p, &D_08B64F60, t, c, 0, 3);
+                        Layout_DrawText(l, &p, &g_LayoutTextScale, t, c, 0, 3);
                     {
                         VZ p;
                         Layout_GetPartPos(l, Layout_FindPart(l, D_08A28D54), &p);
-                        p.y += D_08B64F60.y * 0.5f;
+                        p.y += g_LayoutTextScale.y * 0.5f;
                         Color c = Layout_GetPartColorNamed(l, D_08A28D54);
                         if (which == 1) {
                             c.rgba[0] = 0x4C;
@@ -75,12 +75,12 @@ extern "C" void func_088994A0(S *s)
                         }
                         const char *t = Chunk_Find(s->f2F0, s->f324 * 13 + b);
                         if (t)
-                            Layout_DrawText(l, &p, &D_08B64F60, t, c, 0, 3);
+                            Layout_DrawText(l, &p, &g_LayoutTextScale, t, c, 0, 3);
                     }
                 } else {
                     VZ p;
                     Layout_GetPartPos(l, Layout_FindPart(l, D_08A28D58), &p);
-                    p.y += D_08B64F60.y * 0.5f;
+                    p.y += g_LayoutTextScale.y * 0.5f;
                     Color c = Layout_GetPartColorNamed(l, D_08A28D58);
                     int k = 1;
                     if (s->f31C == 6)
@@ -95,7 +95,7 @@ extern "C" void func_088994A0(S *s)
                         k = 11;
                     const char *t = Chunk_Find(s->f2F0, s->f324 * 13 + k);
                     if (t)
-                        Layout_DrawText(l, &p, &D_08B64F60, t, c, 0, 3);
+                        Layout_DrawText(l, &p, &g_LayoutTextScale, t, c, 0, 3);
                 }
             }
             Color cc = Layout_GetPartColorNamed(l, D_089B8BD4);

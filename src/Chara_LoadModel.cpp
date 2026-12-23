@@ -15,7 +15,7 @@ struct Eq { int f0, f4, f8, fC, f10; float f14; };
 struct ScriptS;
 
 extern "C" {
-extern Group g_ActorMgr[4]; extern GS g_GameState; extern SaveD g_Save; extern char D_08B64458[1][5]; extern char *D_08A2B958; extern char D_08B64980[1], D_08B64BB0[1];
+extern Group g_ActorMgr[4]; extern GS g_GameState; extern SaveD g_Save; extern char D_08B64458[1][5]; extern char *g_ArrayHeaderSize; extern char D_08B64980[1], D_08B64BB0[1];
 extern const char D_089AEF64[1];
 extern const char D_089AEF78[1];
 extern const char D_089AF158[1];
@@ -56,7 +56,7 @@ void func_0880F504(void *, int, int); void func_0880838C(void); void func_088130
 inline void *operator new(unsigned n) { return Mem_New(n); }
 inline void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
 struct ActorC : Actor { ActorC() { Actor_Ctor(this); } };
-inline Script *Scripts(int n) { Script *s = 0; int k = n; int off = Heap3_NewArrayTagged(D_08A2B958 + 0x1C0, 1); if (off) s = func_0898854C((char *)(off + (int)D_08A2B958), k, 0xE0, Script_Init, 0); return s; }
+inline Script *Scripts(int n) { Script *s = 0; int k = n; int off = Heap3_NewArrayTagged(g_ArrayHeaderSize + 0x1C0, 1); if (off) s = func_0898854C((char *)(off + (int)g_ArrayHeaderSize), k, 0xE0, Script_Init, 0); return s; }
 extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4, bool player, int arg6, int arg7, int arg8, int num, int variant, bool quiet, bool force, bool alt, bool async)
 {
     int mode = 0, flags = 0;

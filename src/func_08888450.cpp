@@ -22,7 +22,7 @@ int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
 extern const float D_089B85D8, D_089B85DC;
-extern const Vec2 D_08B64F60;
+extern const Vec2 g_LayoutTextScale;
 void Layout_DrawText(void *, const P2 *, const Vec2 *, const char *, unsigned int, int, int);
 extern const char D_089A7898[1], D_089B7418[1];
 Item *func_08887B98(S *, int, int *);
@@ -67,7 +67,7 @@ extern "C" void func_08888450(S *s)
         s->rows[i].d.Hide();
     }
     if (n == 0)
-        Layout_DrawText(s->l50, &p0, &D_08B64F60, D_089A7898, c0.v, 16, 3);
+        Layout_DrawText(s->l50, &p0, &g_LayoutTextScale, D_089A7898, c0.v, 16, 3);
     else if (s->fABC == 0) {
         for (int i = 0; i < n; i++) {
             int e = 0;
@@ -80,7 +80,7 @@ extern "C" void func_08888450(S *s)
                 k1 = (c2.a << 24) | 0x4C4C06;
                 k2 = (c3.a << 24) | 0x4C4C06;
             }
-            Layout_DrawText(s->l50, &p0, &D_08B64F60, h->name, k0, 0, 3);
+            Layout_DrawText(s->l50, &p0, &g_LayoutTextScale, h->name, k0, 0, 3);
             p0.y += 21.0f;
             s->rows[i].a.pos = p1;
             s->rows[i].a.SetAlpha(c1);
@@ -111,7 +111,7 @@ extern "C" void func_08888450(S *s)
                 k1 = (c2.a << 24) | 0x4C4C06;
                 k2 = (c3.a << 24) | 0x4C4C06;
             }
-            Layout_DrawText(s->l50, &p0, &D_08B64F60, h->name, k0, 0, 3);
+            Layout_DrawText(s->l50, &p0, &g_LayoutTextScale, h->name, k0, 0, 3);
             p0.y += 21.0f;
             s->rows[i].a.pos = p1;
             s->rows[i].a.SetAlpha(c1);

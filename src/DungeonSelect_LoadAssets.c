@@ -1,6 +1,6 @@
 #include "game/dungeon_select.h"
 
-extern char D_089BC8DC[1], D_089BC904[1], D_089BC92C[1], D_089BC954[1], D_089BC980[1], D_089BC788[1], D_089BC760[1];
+extern char D_089BC8DC[1], D_089BC904[1], D_089BC92C[1], D_089BC954[1], D_089BC980[1], D_089BC788[1], DungeonSelect_UpdateIntro_method[1];
 extern void *g_Sound;
 
 int LayoutRes_Load(char *path, int id, int mode);
@@ -34,7 +34,7 @@ void DungeonSelect_LoadAssets(DungeonSelect *s)
         if (p != 0) {
             s->entries = p;
             s->entryCount = size / 0x90;
-            DungeonSelect_SetState(s->state, D_089BC760, 0);
+            DungeonSelect_SetState(s->state, DungeonSelect_UpdateIntro_method, 0);
         } else {
             DungeonSelect_SetState(s->state, D_089BC788, 0);
         }

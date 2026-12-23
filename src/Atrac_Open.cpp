@@ -1,7 +1,7 @@
 #include "game/atrac.h"
 
-extern "C" void *D_08A29A70[];
-extern "C" int D_08ADFB88[];
+extern "C" void *g_At3StreamBuffers[];
+extern "C" int g_At3States[];
 extern "C" int MemFile_Read(int, int, void *, unsigned int, unsigned int);
 extern "C" int func_0897AA14(int *);
 extern "C" int File_ReadAsync(int, int, void *, int, unsigned int, int);
@@ -13,7 +13,7 @@ extern "C" void Atrac_Close(Atrac *);
 extern "C" int Atrac_Open(Atrac *a)
 {
     int ok, n;
-    a->heapBuffer = D_08A29A70[a->channel];
+    a->heapBuffer = g_At3StreamBuffers[a->channel];
     a->bufferSize = 0x20000;
     ok = 1;
     if (a->memFile) {
@@ -38,6 +38,6 @@ extern "C" int Atrac_Open(Atrac *a)
         Atrac_Close(a);
         return -1;
     }
-    D_08ADFB88[a->channel] = 2;
+    g_At3States[a->channel] = 2;
     return 0;
 }

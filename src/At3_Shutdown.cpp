@@ -9,9 +9,9 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK sceKernelWaitThreadEnd(s32, M2C_UNK);
-extern s32 D_08A29A70;
-extern s32 D_08A29A78;
-extern s32 D_08A29A80;
+extern s32 g_At3StreamBuffers;
+extern s32 g_At3OutputBuffers;
+extern s32 g_At3Threads;
 
 s32 At3_Shutdown(void) {
     s32 *var_s0;
@@ -21,9 +21,9 @@ s32 At3_Shutdown(void) {
     s32 var_s3;
 
     var_s3 = 0;
-    var_s2 = &D_08A29A80;
-    var_s1 = &D_08A29A70;
-    var_s0 = &D_08A29A78;
+    var_s2 = &g_At3Threads;
+    var_s1 = &g_At3StreamBuffers;
+    var_s0 = &g_At3OutputBuffers;
     do {
         temp_a0 = *var_s2;
         if (temp_a0 > 0) {

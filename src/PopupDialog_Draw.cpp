@@ -10,7 +10,7 @@ struct LayoutView : Layout { void SetC(Color c); };
 struct Vertex { float u, v; unsigned int c; float x, y, z; };
 struct S { char p[0x10]; LayoutView l10, l70; Point offset; const char *fE0[6]; int fF8, fFC, f100, f104, f108, f10C; float f110; int f114, f118, f11C; bool f120, f121; };
 extern "C" {
-extern int g_GameState; extern const Vertex D_08A287B0[4]; extern const float D_089BB8B0; extern Point D_08B64F60;
+extern int g_GameState; extern const Vertex D_08A287B0[4]; extern const float D_089BB8B0; extern Point g_LayoutTextScale;
 extern const char *D_08A287AC, *D_08A28810, *D_08A28814, *D_08A28818, *D_08A2881C, *D_08A28820, *D_08A28824, *D_08A28828, *D_08A2882C, *D_08A28830;
 void *memcpy(void *, const void *, unsigned int); int Gfx_DrawPoly(Vertex *, int, int, int, int, int, float, float); void Layout_SetLayer(Layout *, int); void Layout_SetPriority(Layout *, int); void Layout_Draw(Layout *); Color Layout_GetPartColorNamed(Layout *, const char *); void Layout_SetPartColor(Layout *, int, Color); void MenuIndicator_Draw(Layout *);
 int Text_Measure(const char *, int, int); void Layout_DrawTextNamed(Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Point *); int Gfx_DrawSprite(unsigned int, int, int, int, float, float, float, float, float, int, int); void Layout_DrawText(Layout *, const Point *, const Point *, const char *, unsigned int, int, int); const char *Chunk_Find(S *, int);
@@ -41,7 +41,7 @@ extern "C" void PopupDialog_Draw(S *s) {
             float half = Half(s->fE0[0], -1);
             Point pos;
             const char *t = s->fE0[0]; Point off; off.Set(-half, 0.0f);
-            Layout_DrawTextNamed(l, D_08A28810, &D_08B64F60, s->fE0[0], &(pos = off + s->offset), 16, 3, -1, false);
+            Layout_DrawTextNamed(l, D_08A28810, &g_LayoutTextScale, s->fE0[0], &(pos = off + s->offset), 16, 3, -1, false);
             Point at(0.0f, 0.0f);
             Color c = Layout_GetPartColorNamed(l, D_08A28810);
             Layout_GetPartPos(l, Layout_FindPart(l, D_08A28810), &at);
@@ -64,9 +64,9 @@ extern "C" void PopupDialog_Draw(S *s) {
             p1.x -= h1;
             p0 += s->offset;
             p1 += s->offset;
-            Point sz(D_08B64F60.x, p1.y - p0.y);
+            Point sz(g_LayoutTextScale.x, p1.y - p0.y);
             Layout_DrawText(l, &p0, &sz, s->fE0[0], c.v, 16, 3);
-            Layout_DrawText(l, &p1, &D_08B64F60, s->fE0[1], c.v, 16, 3);
+            Layout_DrawText(l, &p1, &g_LayoutTextScale, s->fE0[1], c.v, 16, 3);
             if (s->f118 != -1) Gfx_DrawSprite(c.v, 0, 0, s->f118, p0.x + 4.0f, p0.y - 1.0f, 1.0f, 1.0f, 0.0f, s->f114, 15);
             if (s->f11C != -1) Gfx_DrawSprite(c.v, 0, 0, s->f11C, p1.x + 4.0f, p1.y - 1.0f, 1.0f, 1.0f, 0.0f, s->f114, 15);
             break;
@@ -76,13 +76,13 @@ extern "C" void PopupDialog_Draw(S *s) {
             Point pos;
             const char *t = s->fE0[0]; Point off; off.Set(-half, 0.0f);
             Two col;
-            Layout_DrawTextNamed(l, D_08A2881C, &D_08B64F60, s->fE0[0], &(pos = off + s->offset), 16, 3, -1, false);
+            Layout_DrawTextNamed(l, D_08A2881C, &g_LayoutTextScale, s->fE0[0], &(pos = off + s->offset), 16, 3, -1, false);
             const char *ta = Chunk_Find(s, 0);
             const char *tb = Chunk_Find(s, 1);
-half = Half(tb, -1); if (s->f104 == 0) { col.a = 0xFF48300D; col.b = 0xFFA3B33E; } else { col.a = 0xFFA3B33E; col.b = 0xFF48300D; } int al = 3; off.X(-half); off.Y(0.0f); Layout_DrawTextNamed(l, D_08A28820, &D_08B64F60, ta, &(pos = off + s->offset), 16, al, col.a, true);
+half = Half(tb, -1); if (s->f104 == 0) { col.a = 0xFF48300D; col.b = 0xFFA3B33E; } else { col.a = 0xFFA3B33E; col.b = 0xFF48300D; } int al = 3; off.X(-half); off.Y(0.0f); Layout_DrawTextNamed(l, D_08A28820, &g_LayoutTextScale, ta, &(pos = off + s->offset), 16, al, col.a, true);
             off.X(-half);
             off.Y(0.0f);
-            Layout_DrawTextNamed(l, D_08A28824, &D_08B64F60, tb, &(pos = off + s->offset), 16, al, col.b, true);
+            Layout_DrawTextNamed(l, D_08A28824, &g_LayoutTextScale, tb, &(pos = off + s->offset), 16, al, col.b, true);
             break;
         }
         case 5: case 6: {
@@ -99,11 +99,11 @@ half = Half(tb, -1); if (s->f104 == 0) { col.a = 0xFF48300D; col.b = 0xFFA3B33E;
             Color c = Layout_GetPartColorNamed(l, D_08A28828);
             p0.x -= h0;
             p0 += s->offset;
-            Point sz(D_08B64F60.x, D_08B64F60.y);
+            Point sz(g_LayoutTextScale.x, g_LayoutTextScale.y);
             Layout_DrawText(l, &p0, &sz, s->fE0[0], c.v, 16, 3);
             p1.x -= h1;
             p1 += s->offset;
-            Layout_DrawText(l, &p1, &D_08B64F60, s->fE0[1], c.v, 16, 3);
+            Layout_DrawText(l, &p1, &g_LayoutTextScale, s->fE0[1], c.v, 16, 3);
             Two col;
             const char *ta = Chunk_Find(s, 0);
             const char *tb = Chunk_Find(s, 1);
@@ -118,10 +118,10 @@ half = Half(tb, -1); if (s->f104 == 0) { col.a = 0xFF48300D; col.b = 0xFFA3B33E;
             int al = 3;
             off.X(-half);
             off.Y(0.0f);
-            Layout_DrawTextNamed(l, D_08A2882C, &D_08B64F60, ta, &(pos = off + s->offset), 16, al, col.a, true);
+            Layout_DrawTextNamed(l, D_08A2882C, &g_LayoutTextScale, ta, &(pos = off + s->offset), 16, al, col.a, true);
             off.X(-half);
             off.Y(0.0f);
-            Layout_DrawTextNamed(l, D_08A28830, &D_08B64F60, tb, &(pos = off + s->offset), 16, al, col.b, true);
+            Layout_DrawTextNamed(l, D_08A28830, &g_LayoutTextScale, tb, &(pos = off + s->offset), 16, al, col.b, true);
             break;
         }
         }

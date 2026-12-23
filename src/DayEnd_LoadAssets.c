@@ -16,15 +16,15 @@ int TexBank_Load();
 int Sound_LoadBank();
 int DayEnd_SetState();
 
-extern int D_08B655C8[2];
+extern int g_DayEndPos[2];
 void DayEnd_LoadAssets(int param_1)
 
 {
   int iVar1;
 
   if (*(int *)(param_1 + 0xc0) == 0) {
-    D_08B655C8[0] = 0;
-    D_08B655C8[1] = 0;
+    g_DayEndPos[0] = 0;
+    g_DayEndPos[1] = 0;
     iVar1 = LayoutRes_Load(D_089BBBF0,0x43d,1);
     if (((iVar1 == 0) ||
         (iVar1 = ResTable_Add(D_089BBC0C,0x43d), iVar1 == 0)) ||

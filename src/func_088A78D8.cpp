@@ -7,7 +7,7 @@ struct Size { float w, h; };
 struct S { char p[0x240]; Layout lay; char pad2A0[0xA10]; char seq[0x14]; int sel[2]; char q[0x58]; char chunk[4]; };
 extern const char D_089BA390[1], D_089BA534[1], D_089BA540[1], D_089BA54C[1];
 extern const char *D_08A28FB0, *D_08A28FB4, *D_08A28FB8;
-extern Size D_08B64F60;
+extern Size g_LayoutTextScale;
 int Shop_IsState(void *, const char *);
 const char *Chunk_Find(void *, int);
 void Layout_DrawTextNamed(Layout *, const char *, const Size *, const char *, const Pos *, int, unsigned int, unsigned int, unsigned char);
@@ -33,13 +33,13 @@ void func_088A78D8(S *s)
         int *sel = s->sel;
         const char *text = Chunk_Find(s->chunk, 0);
         if (text)
-            Item(&s->lay, D_08A28FB0, &D_08B64F60, text, sel[0] == 0, D_089BA534);
+            Item(&s->lay, D_08A28FB0, &g_LayoutTextScale, text, sel[0] == 0, D_089BA534);
         text = Chunk_Find(s->chunk, 1);
         if (text)
-            Item2(&s->lay, D_08A28FB4, &D_08B64F60, text, sel[0] == 1, D_089BA540);
+            Item2(&s->lay, D_08A28FB4, &g_LayoutTextScale, text, sel[0] == 1, D_089BA540);
         text = Chunk_Find(s->chunk, 2);
         if (text)
-            Item2(&s->lay, D_08A28FB8, &D_08B64F60, text, sel[0] == 2, D_089BA54C);
+            Item2(&s->lay, D_08A28FB8, &g_LayoutTextScale, text, sel[0] == 2, D_089BA54C);
     }
 }
 }

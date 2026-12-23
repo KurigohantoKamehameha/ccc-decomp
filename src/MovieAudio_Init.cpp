@@ -7,8 +7,8 @@ void Heap_FreeOrFail(void *, void *);
 int func_08999EF8(int, int);
 int sceKernelCreateSema(const char *, int, int, int, void *);
 extern const char D_08A1D3B8[1], D_08A1D3C8[1];
-extern void *D_08AEFDCC[2];
-extern int D_08AEFDC8;
+extern void *g_MovieAudioOutput[2];
+extern int g_MovieAudioTicks;
 int MovieAudio_Init(struct MovieAudio *a, int size, int count, int x) {
     int i;
     int ret;
@@ -17,8 +17,8 @@ int MovieAudio_Init(struct MovieAudio *a, int size, int count, int x) {
     a->bufferSize = size;
     a->bufferCount = count;
     a->sync = x;
-    D_08AEFDCC[0] = 0;
-    D_08AEFDCC[1] = 0;
+    g_MovieAudioOutput[0] = 0;
+    g_MovieAudioOutput[1] = 0;
     ret = 0;
     if (func_08999EF8(0, 0x800)) { ret = -1; goto fail; }
     a->sema = sceKernelCreateSema(D_08A1D3B8, 0, 1, 1, 0);
@@ -32,10 +32,10 @@ int MovieAudio_Init(struct MovieAudio *a, int size, int count, int x) {
     a->work = (void *)(Heap_NewOrFail(Heap_Get(3), a->bufferCount * 4, 2, 0x10, D_08A1D3C8, 0x9D));
     if (!((void *)a->work)) { ret = -1; goto fail; }
     for (i = 0; i < 2; i++) {
-        D_08AEFDCC[i] = Heap_NewOrFail(Heap_Get(3), a->bufferSize, 2, 0x10, D_08A1D3C8, 0x9D);
-        if (!D_08AEFDCC[i]) goto fail;
+        g_MovieAudioOutput[i] = Heap_NewOrFail(Heap_Get(3), a->bufferSize, 2, 0x10, D_08A1D3C8, 0x9D);
+        if (!g_MovieAudioOutput[i]) goto fail;
     }
-    D_08AEFDC8 = 0x1053;
+    g_MovieAudioTicks = 0x1053;
     goto end;
 fail:
     if (((void **)a->buffers)) {
@@ -53,9 +53,9 @@ fail:
         a->work = (void *)(0);
     }
     for (i = 0; i < 2; i++) {
-        if (D_08AEFDCC[i]) {
-            Heap_FreeOrFail(Heap_Get(3), D_08AEFDCC[i]);
-            D_08AEFDCC[i] = 0;
+        if (g_MovieAudioOutput[i]) {
+            Heap_FreeOrFail(Heap_Get(3), g_MovieAudioOutput[i]);
+            g_MovieAudioOutput[i] = 0;
         }
     }
 end:

@@ -2,16 +2,16 @@ extern "C" {
 void *Heap_Get(int);
 void *Heap_NewOrFail(void *, int, int, int, const char *, int);
 extern const char D_089BE830[1];
-extern void *D_08A29A70[2], *D_08A29A78[2];
-extern int D_08ADFB74[2], D_08ADFB7C[2], D_08ADFB88[2];
-extern char D_08ADFB70[2], D_08ADFB72[2];
+extern void *g_At3StreamBuffers[2], *g_At3OutputBuffers[2];
+extern int g_At3Volumes[2], g_At3Positions[2], g_At3States[2];
+extern char g_At3Playing[2], g_At3Stopping[2];
 }
 inline void *New(unsigned size, int align) { unsigned n = size; return Heap_NewOrFail(Heap_Get(0), n, 2, align, D_089BE830, 0x9D); }
 extern "C" int At3_Init(void) {
     for (int i = 0; i < 2; i++) {
-        D_08A29A70[i] = New(0x20002, 0x40);
-        D_08A29A78[i] = New(0x8038, 0x10);
+        g_At3StreamBuffers[i] = New(0x20002, 0x40);
+        g_At3OutputBuffers[i] = New(0x8038, 0x10);
     }
-    for (int k = 0; k < 2; k++) { D_08ADFB70[k] = 0; D_08ADFB72[k] = 0; D_08ADFB74[k] = 0; D_08ADFB7C[k] = 0; D_08ADFB88[k] = 0; }
+    for (int k = 0; k < 2; k++) { g_At3Playing[k] = 0; g_At3Stopping[k] = 0; g_At3Volumes[k] = 0; g_At3Positions[k] = 0; g_At3States[k] = 0; }
     return 0;
 }

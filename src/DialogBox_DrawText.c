@@ -36,7 +36,7 @@ struct DialogObj {
 };
 extern int g_DialogTextLayer;
 extern int g_DialogWindowLayer;
-extern int D_08A2A370;
+extern int g_DialogOutline;
 void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, int, int, unsigned int, int, int, int, int, int, int);
 void *func_0888E758(void);
 void func_0888E7CC(void *);
@@ -47,7 +47,7 @@ int DialogBox_DrawText(struct DialogObj *a0, struct Sub1 *a1) {
         return 1;
     }
     if ((g_DialogTextLayer & g_DialogWindowLayer) < 0) {
-        if (D_08A2A370) {
+        if (g_DialogOutline) {
             int y, x;
             for (y = -1; y < 2; y++) {
                 for (x = -1; x < 2; x++) {

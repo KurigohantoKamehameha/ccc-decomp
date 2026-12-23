@@ -3,7 +3,7 @@
 extern char D_089BD00C[1], D_089BD02C[1], D_089BD050[1], D_089BD070[1], D_089BD08C[1], D_089BCDB8[1], D_089BCD98[1];
 extern void *g_Sound;
 typedef struct Pos { int a; int b; } Pos;
-extern Pos D_08B65658;
+extern Pos g_MyRoomPos;
 
 int MyRoom_LoadAssets(MyRoom *r);
 int LayoutRes_Load(char *path, int id, int mode);
@@ -19,8 +19,8 @@ void MyRoom_LoadAssets2(MyRoom *r)
 {
     switch (r->step) {
     case 0:
-        D_08B65658.a = 0;
-        D_08B65658.b = 0;
+        g_MyRoomPos.a = 0;
+        g_MyRoomPos.b = 0;
         if (MyRoom_LoadAssets(r) == 0) {
             MyRoom_SetState(r->state, D_089BCDB8, 0);
             return;
@@ -39,11 +39,11 @@ void MyRoom_LoadAssets2(MyRoom *r)
         MyRoom_SetState(r->state, D_089BCDB8, 0);
         return;
     case 1:
-        if (FileRef_Load(D_089BD08C, &D_08B65658.a, &D_08B65658.b) == 0) {
+        if (FileRef_Load(D_089BD08C, &g_MyRoomPos.a, &g_MyRoomPos.b) == 0) {
             MyRoom_SetState(r->state, D_089BCDB8, 0);
             break;
         }
-        FileRef_Set(r->file, D_08B65658.a, D_08B65658.b);
+        FileRef_Set(r->file, g_MyRoomPos.a, g_MyRoomPos.b);
         MyRoom_SetState(r->state, D_089BCD98, 0);
         return;
     }

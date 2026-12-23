@@ -3,7 +3,7 @@ struct PadState { unsigned char paused; int count; };
 extern "C" {
 #endif
 extern struct PadState g_MoviePlayback;
-extern int g_MovieHasAudio, D_08A2A15C, D_08A2A160;
+extern int g_MovieHasAudio, g_MovieAudioFirst, D_08A2A160;
 int MovieRing_IsFull(void *);
 int Movie_CheckEndFlag(void *);
 int sceKernelDelayThreadCB(int);
@@ -53,8 +53,8 @@ int Movie_FlushVideo(void *mpeg, void *ring, void *au, void *file, void *video, 
         ret = Movie_CheckEndFlag(flag);
         if (ret) goto fail;
         if (g_MovieHasAudio == 1) {
-            ret = Movie_DecodeAudio(mpeg, au, video, D_08A2A15C);
-            if (ret >= 0) D_08A2A15C = 0;
+            ret = Movie_DecodeAudio(mpeg, au, video, g_MovieAudioFirst);
+            if (ret >= 0) g_MovieAudioFirst = 0;
             else if (ret != (int)0x80618001) goto fail;
         }
         ret = Movie_DecodeVideo(mpeg, au, video);

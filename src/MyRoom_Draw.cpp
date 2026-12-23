@@ -28,7 +28,7 @@ struct Obj {
     unsigned char f5E5, f5E6, f5E7, f5E8, f5E9;
 };
 extern "C" {
-extern const char D_089BCD98[1], D_089BCDA0[1], D_089BCDA8[1], D_089BD0B0[1], D_089BD0DC[1];
+extern const char D_089BCD98[1], MyRoom_UpdateSelect_method[1], MyRoom_StartOpen_method[1], D_089BD0B0[1], D_089BD0DC[1];
 extern Save g_Save;
 extern const char *D_08A29618;
 int MyRoom_IsState(const char *, const char *);
@@ -74,7 +74,7 @@ extern "C" void MyRoom_Draw(Obj *o)
 {
     Off off = o->off;
     const char *name = o->name;
-    if (!MyRoom_IsState(name, D_089BCD98) && !MyRoom_IsState(name, D_089BCDA0) && !MyRoom_IsState(name, D_089BCDA8)) return;
+    if (!MyRoom_IsState(name, D_089BCD98) && !MyRoom_IsState(name, MyRoom_UpdateSelect_method) && !MyRoom_IsState(name, MyRoom_StartOpen_method)) return;
     int part = -1;
     int cur = off.row;
     int page = g_Save.state;

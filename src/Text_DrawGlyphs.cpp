@@ -34,7 +34,7 @@ struct TextObj {
     struct Font *f50;
     struct Font *f54;
 };
-extern int D_08A29790;
+extern int g_TextCharIndex;
 extern int D_08A29794;
 extern int D_08A29798;
 extern struct Font g_GlyphMap0;
@@ -114,7 +114,7 @@ int Text_DrawGlyphs(struct TextObj *o) {
     x = o->f8;
     CENTER(0)
     if (o->f10 != 1.0f || o->f14 != 1.0f) sceGuTexFilter(1, 1);
-    D_08A29790 = 0;
+    g_TextCharIndex = 0;
     icon = -1;
 w = cw; h = ch;
     drawn = 0;
@@ -190,7 +190,7 @@ w = cw; h = ch;
                 else if (p[2] == 'O' && p[3] == 'F' && p[4] == 'S') {
                     char num[5];
                     num[0] = p[5]; num[1] = p[6]; num[2] = p[7]; num[3] = p[8]; num[4] = 0;
-                    D_08A29790 = atoi(num);
+                    g_TextCharIndex = atoi(num);
                     p += 9;
                     draw = 0;
                 } else {

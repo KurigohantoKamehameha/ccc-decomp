@@ -1,8 +1,8 @@
 #include "game/movie_audio.h"
 
 typedef struct X { int a; MovieAudio *c; } X;
-extern int D_08AEFDC0;
-extern int D_08AEFDC4;
+extern int g_MovieAudioPlayed;
+extern int g_MovieAudioMissed;
 void MovieSync_WaitAudioStart(int);
 void MovieSync_WaitVblank(int);
 int MovieAudio_IsEnd(MovieAudio *);
@@ -26,9 +26,9 @@ int MovieAudio_ThreadMain(unsigned int argc, X **argp)
             sceKernelWaitSema(c->sema, 1, 0);
             c->filledCount--;
             sceKernelSignalSema(c->sema, 1);
-            D_08AEFDC0++;
+            g_MovieAudioPlayed++;
         } else {
-            D_08AEFDC4++;
+            g_MovieAudioMissed++;
             sceKernelDelayThread(1000);
         }
     }

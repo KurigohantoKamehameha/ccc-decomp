@@ -1,3 +1,3 @@
 typedef void (*Fn)(int, int, void*);
-extern "C" Fn D_08A29A24;
-extern "C" int Debug_CallPrintHook(int a, int b, void* c){ if (D_08A29A24) D_08A29A24(a, b, c); return 0; }
+extern "C" Fn g_DebugPrintHook;
+extern "C" int Debug_CallPrintHook(int a, int b, void* c){ if (g_DebugPrintHook) g_DebugPrintHook(a, b, c); return 0; }

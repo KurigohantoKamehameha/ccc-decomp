@@ -2,7 +2,7 @@
 #include "game/bg_field.h"
 extern char D_08A1FBC0[1], D_08A1FBD8[1];
 extern char D_08B6CA30[0x40];
-extern unsigned char D_08A2B544;
+extern unsigned char g_LevelRequested;
 int Area_IsDungeon(int id);
 int func_0896B24C(int id);
 int Area_GetChapter(int id);
@@ -44,7 +44,7 @@ int Field_RequestLevelPak(int id)
     }
     {
         int r = 1;
-        D_08A2B544 = r;
+        g_LevelRequested = r;
         return r;
     }
 }

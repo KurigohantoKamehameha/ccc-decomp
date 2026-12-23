@@ -1,2 +1,2 @@
-extern "C" int D_08ADFB88[];
-extern "C" int At3_GetState(int i){ return D_08ADFB88[i]; }
+extern "C" int g_At3States[];
+extern "C" int At3_GetState(int i){ return g_At3States[i]; }

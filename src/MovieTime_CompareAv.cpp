@@ -5,12 +5,12 @@ int MovieAudio_GetCount(void *);
 int MovieVideo_GetCount(void *);
 int MovieAudio_GetTime(void *, int *);
 int MovieVideo_GetTime(void *, int *);
-extern int D_08ADFD54;
+extern int g_MovieFrameTicks;
 }
 inline int GetRange(int d) {
     int r;
-    if (d >= -(D_08ADFD54 * 2) && d <= D_08ADFD54 * 4) r = 1;
-    else if (d > D_08ADFD54 * 4) r = 2;
+    if (d >= -(g_MovieFrameTicks * 2) && d <= g_MovieFrameTicks * 4) r = 1;
+    else if (d > g_MovieFrameTicks * 4) r = 2;
     else r = 4;
     return r;
 }

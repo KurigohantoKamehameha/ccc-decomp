@@ -8,58 +8,58 @@ struct Arr2 {
     int count;
     struct E2 { int f0; void *f4; } **data;
 };
-extern struct Arr1 D_08B6CE38;
-extern struct Arr2 D_08B6CE30;
+extern struct Arr1 g_ResidentSoundBanks;
+extern struct Arr2 g_ResidentEffects;
 extern void *g_Sound;
-extern void *D_08A2B610;
-extern unsigned char D_08A2B614;
+extern void *g_ResidentFile;
+extern unsigned char g_ResidentRequested;
 void EffectSystem_RemovePack(void *);
 void Field_ReleaseResidentData(void) {
-    if (D_08B6CE38.count > 0 && D_08B6CE38.data) {
+    if (g_ResidentSoundBanks.count > 0 && g_ResidentSoundBanks.data) {
         int i;
-        for (i = 0; i < D_08B6CE38.count; i++) {
-            if (D_08B6CE38.data[i]) {
-                if (D_08B6CE38.data[i]->f0 >= 0) {
-                    Sound_FreeBank(g_Sound, D_08B6CE38.data[i]->f0);
+        for (i = 0; i < g_ResidentSoundBanks.count; i++) {
+            if (g_ResidentSoundBanks.data[i]) {
+                if (g_ResidentSoundBanks.data[i]->f0 >= 0) {
+                    Sound_FreeBank(g_Sound, g_ResidentSoundBanks.data[i]->f0);
                 }
-                if (D_08B6CE38.data[i]) {
-                    Mem_Free(D_08B6CE38.data[i]);
-                    D_08B6CE38.data[i] = 0;
+                if (g_ResidentSoundBanks.data[i]) {
+                    Mem_Free(g_ResidentSoundBanks.data[i]);
+                    g_ResidentSoundBanks.data[i] = 0;
                 }
-                D_08B6CE38.data[i] = 0;
+                g_ResidentSoundBanks.data[i] = 0;
             }
         }
-        if (D_08B6CE38.data) {
-            Mem_FreeHeap3(D_08B6CE38.data);
-            D_08B6CE38.data = 0;
+        if (g_ResidentSoundBanks.data) {
+            Mem_FreeHeap3(g_ResidentSoundBanks.data);
+            g_ResidentSoundBanks.data = 0;
         }
-        D_08B6CE38.data = 0;
+        g_ResidentSoundBanks.data = 0;
     }
-    if (D_08B6CE30.count > 0 && D_08B6CE30.data) {
+    if (g_ResidentEffects.count > 0 && g_ResidentEffects.data) {
         int i;
-        for (i = 0; i < D_08B6CE30.count; i++) {
-            if (D_08B6CE30.data[i]) {
-                if (D_08B6CE30.data[i]->f4) {
-                    EffectSystem_RemovePack(D_08B6CE30.data[i]->f4);
-                    File_Free(D_08B6CE30.data[i]->f4);
-                    D_08B6CE30.data[i]->f4 = 0;
+        for (i = 0; i < g_ResidentEffects.count; i++) {
+            if (g_ResidentEffects.data[i]) {
+                if (g_ResidentEffects.data[i]->f4) {
+                    EffectSystem_RemovePack(g_ResidentEffects.data[i]->f4);
+                    File_Free(g_ResidentEffects.data[i]->f4);
+                    g_ResidentEffects.data[i]->f4 = 0;
                 }
-                if (D_08B6CE30.data[i]) {
-                    Mem_Free(D_08B6CE30.data[i]);
-                    D_08B6CE30.data[i] = 0;
+                if (g_ResidentEffects.data[i]) {
+                    Mem_Free(g_ResidentEffects.data[i]);
+                    g_ResidentEffects.data[i] = 0;
                 }
-                D_08B6CE30.data[i] = 0;
+                g_ResidentEffects.data[i] = 0;
             }
         }
-        if (D_08B6CE30.data) {
-            Mem_FreeHeap3(D_08B6CE30.data);
-            D_08B6CE30.data = 0;
+        if (g_ResidentEffects.data) {
+            Mem_FreeHeap3(g_ResidentEffects.data);
+            g_ResidentEffects.data = 0;
         }
-        D_08B6CE30.data = 0;
+        g_ResidentEffects.data = 0;
     }
-    if (D_08A2B610) {
-        File_Free(D_08A2B610);
-        D_08A2B610 = 0;
+    if (g_ResidentFile) {
+        File_Free(g_ResidentFile);
+        g_ResidentFile = 0;
     }
-    D_08A2B614 = 0;
+    g_ResidentRequested = 0;
 }

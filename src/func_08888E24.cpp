@@ -20,7 +20,7 @@ char *func_08887B98(S *, int, int *);
 void func_088BCB10(char *, int, int *, int *);
 void Equip_GetEffectIcons(char *, int, int *, int *);
 extern const char *D_08A28B6C, *D_08A28B70, *D_08A28B74, *D_08A28B78;
-extern const Vec2 D_08B64F60;
+extern const Vec2 g_LayoutTextScale;
 void Layout_DrawTextNamed(void *, const char *, const Vec2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
 const char *Command_FormatBoostMp(char *);
 void Equip_FormatEffectText(char *, const char **, int *, int *);
@@ -70,13 +70,13 @@ extern "C" void func_08888E24(S *s)
         char *h = func_08887B98(s, idx, &e);
         if (h) {
             if (s->fAC0 == 0)
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &D_08B64F60, ((Eq *)h)->a, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, ((Eq *)h)->a, &pos, 16, 3, -1, 0);
             else {
                 const char *t1 = h + 0x94;
                 h += 0xC4;
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &D_08B64F60, t1, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, t1, &pos, 16, 3, -1, 0);
                 pos.y += 21.0f;
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &D_08B64F60, h, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, h, &pos, 16, 3, -1, 0);
             }
         }
         mp = -1;
@@ -89,18 +89,18 @@ extern "C" void func_08888E24(S *s)
                 const char *u = 0;
                 int v = 0, w = 0;
                 Equip_FormatEffectText(h, &u, &v, &w);
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &D_08B64F60, t, &pos, 16, 3, -1, 0);
-                Layout_DrawTextNamed(s->l50, D_08A28B70, &D_08B64F60, u, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, t, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, D_08A28B70, &g_LayoutTextScale, u, &pos, 16, 3, -1, 0);
                 pos.y = 21.0f;
                 t = Equip_GetSkillName(h);
                 Equip_GetSkillTexts(h, &u, &v, &w);
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &D_08B64F60, t, &pos, 16, 3, -1, 0);
-                Layout_DrawTextNamed(s->l50, D_08A28B70, &D_08B64F60, u, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, t, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, D_08A28B70, &g_LayoutTextScale, u, &pos, 16, 3, -1, 0);
             } else {
                 const char *t2 = h + 0x58, *t3 = h + 0x88;
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &D_08B64F60, ((It *)h)->a, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, ((It *)h)->a, &pos, 16, 3, -1, 0);
                 pos.y += 21.0f;
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &D_08B64F60, t3, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, t3, &pos, 16, 3, -1, 0);
             }
             if (s->fAC0 == 0)
                 mp = Equip_GetSkillData08(h);
@@ -140,12 +140,12 @@ extern "C" void func_08888E24(S *s)
             Layout_ShowPart(s->l50, 0x1B, true);
             P2 p(0.0f, 0.0f);
             Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B74), &p);
-            p.x -= D_08B64F60.x * 0.5f;
-            p.y += D_08B64F60.y * 0.75f;
+            p.x -= g_LayoutTextScale.x * 0.5f;
+            p.y += g_LayoutTextScale.y * 0.75f;
             Color c = Layout_GetPartColorNamed(s->l50, D_08A28B74);
             memset(D_08A2D9D0, 0, 0x40);
             sprintf(D_08A2D9D0, D_089B75F4, mp);
-            Layout_DrawText(s->l50, &p, &D_08B64F60, D_08A2D9D0, c.v, 16, 3);
+            Layout_DrawText(s->l50, &p, &g_LayoutTextScale, D_08A2D9D0, c.v, 16, 3);
         } else
             Layout_ShowPart(s->l50, 0x1B, false);
     }

@@ -6,10 +6,10 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 void func_08996FA8(int);
-extern s32 D_08AF08B4;
+extern s32 g_EffectColor;
 
 void EffectRender_ResetColor(void) {
-    D_08AF08B4 = -1;
+    g_EffectColor = -1;
     func_08996FA8(0);
 }
 

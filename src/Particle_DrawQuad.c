@@ -9,7 +9,7 @@ typedef struct T0
   short f23E;
 } T0;
 
-extern unsigned char D_08AF08AC;
+extern unsigned char g_EffectTexCount;
 extern int D_08AF08B0;
 void EffectPack_BindTexture(void *, int, int, int);
 int KeyAnim_IsFlag4(void *);
@@ -32,7 +32,7 @@ void Particle_DrawQuad(T0 *p0, Emitter *p1, void *p2)
     n = (n + 1) & 0xFF;
   }
   EffectRender_SetDepthTest(p0, KeyAnim_IsFlag4(&p0->pad0[0xC0]));
-  if (D_08AF08AC != n) D_08AF08AC = n;
+  if (g_EffectTexCount != n) g_EffectTexCount = n;
   if (D_08AF08B0 != m) D_08AF08B0 = m;
   k = ParticlePool_GetMatrix(p0->f23E);
   Particle_DrawShape(p0, n, p0->f23E & 0xFFFF, k);

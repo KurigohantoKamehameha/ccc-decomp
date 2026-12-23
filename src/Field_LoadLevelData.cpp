@@ -40,9 +40,9 @@ void EffectSystem_AddPack(void *, int, int);
 
 extern char D_08A1FBF8[];
 extern char D_08A1FC20[];
-extern LevelFile *D_08A2B540;
-extern List8 D_08B6CA20;
-extern List8 D_08B6CA28;
+extern LevelFile *g_LevelFile;
+extern List8 g_LevelSoundBanks;
+extern List8 g_LevelEffects;
 }
 
 inline void *operator new(unsigned int n) {
@@ -73,38 +73,38 @@ extern "C" void Field_LoadLevelData(void) {
     } else {
         sprintf(buf, D_08A1FC20, id);
     }
-    D_08A2B540 = (LevelFile *)File_Load(buf, 0, 0, -1, 0, 0);
-    if (!D_08A2B540) return;
-    Entry *entries = D_08A2B540->entries;
+    g_LevelFile = (LevelFile *)File_Load(buf, 0, 0, -1, 0, 0);
+    if (!g_LevelFile) return;
+    Entry *entries = g_LevelFile->entries;
     Entry *e = entries;
-    for (int i = 0; i < D_08A2B540->count; i++, e++) {
+    for (int i = 0; i < g_LevelFile->count; i++, e++) {
         if (!e) continue;
         switch (e->type) {
         case 2:
-            D_08B6CA20.count++;
+            g_LevelSoundBanks.count++;
             break;
         case 0:
-            D_08B6CA28.count++;
+            g_LevelEffects.count++;
             break;
         }
     }
     e = entries;
-    if (D_08B6CA20.count > 0) {
-        D_08B6CA20.arr = new Item8 *[D_08B6CA20.count];
-        memset(D_08B6CA20.arr, 0, D_08B6CA20.count * 4);
+    if (g_LevelSoundBanks.count > 0) {
+        g_LevelSoundBanks.arr = new Item8 *[g_LevelSoundBanks.count];
+        memset(g_LevelSoundBanks.arr, 0, g_LevelSoundBanks.count * 4);
     }
-    if (D_08B6CA28.count > 0) {
-        D_08B6CA28.arr = new Item8 *[D_08B6CA28.count];
-        memset(D_08B6CA28.arr, 0, D_08B6CA28.count * 4);
+    if (g_LevelEffects.count > 0) {
+        g_LevelEffects.arr = new Item8 *[g_LevelEffects.count];
+        memset(g_LevelEffects.arr, 0, g_LevelEffects.count * 4);
     }
     int idx = 0;
-    for (int i = 0; i < D_08A2B540->count; i++, e++) {
+    for (int i = 0; i < g_LevelFile->count; i++, e++) {
         if (!e) continue;
         switch (e->type) {
         case 0:
-            D_08B6CA28.arr[idx] = new Item8;
-            D_08B6CA28.arr[idx]->f04 = File_Load(e->name, 0, 0, -1, 0, 0);
-            EffectSystem_AddPack(D_08B6CA28.arr[idx]->f04, 1, 0);
+            g_LevelEffects.arr[idx] = new Item8;
+            g_LevelEffects.arr[idx]->f04 = File_Load(e->name, 0, 0, -1, 0, 0);
+            EffectSystem_AddPack(g_LevelEffects.arr[idx]->f04, 1, 0);
             idx++;
             break;
         case 1:

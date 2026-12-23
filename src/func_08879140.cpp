@@ -13,7 +13,7 @@ extern const PMF D_089B5350, D_089B5358, D_089B5360, D_089B5368, D_089B5370, D_0
 extern const char *const D_08A28980[6];
 extern const char *D_08A2899C, *D_08A289A0;
 extern float D_08B64FA0;
-extern P2 D_08B64F60;
+extern P2 g_LayoutTextScale;
 bool Gallery_IsState(void *, const PMF &);
 void Layout_SetPartAlphaNamed(Layout *, const char *, unsigned int);
 void Layout_Draw(Layout *);
@@ -55,7 +55,7 @@ extern "C" void func_08879140(S *s)
         const char *text = Chunk_Find(s->chunk, id);
         if (text) {
             Layout_ShowPartNamed(&s->layout, D_08A2899C, true);
-            Layout_DrawTextNamed(&s->layout, D_08A289A0, &D_08B64F60, text, &P2(0.0f, D_08B64FA0 + 1.0f), 0, 3, 0xFFFFFFFF, 0);
+            Layout_DrawTextNamed(&s->layout, D_08A289A0, &g_LayoutTextScale, text, &P2(0.0f, D_08B64FA0 + 1.0f), 0, 3, 0xFFFFFFFF, 0);
         } else Layout_ShowPartNamed(&s->layout, D_08A2899C, false);
         if (Gallery_IsState(s->state, D_089B5370)) Surface_Draw(s->fB0);
     }

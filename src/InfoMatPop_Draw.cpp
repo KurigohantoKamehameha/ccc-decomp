@@ -4,6 +4,6 @@ struct B0 { char p[0x44]; virtual void v0(); virtual void v1(); };
 struct B : B0 { char q[0x50 - 0x48]; };
 struct C { float a; float b; } __attribute__((aligned(16)));
 struct O { char p[0x50]; char f50[0x60]; B b[4]; char q[0x200 - 0x1F0]; int f200; char r[4]; char f208[0x14]; int f21C; };
-extern "C" float D_08B64FA0; extern "C" char D_089B71E8[1]; extern "C" float D_08B64F60[1];
+extern "C" float D_08B64FA0; extern "C" char D_089B71E8[1]; extern "C" float g_LayoutTextScale[1];
 extern "C" void Layout_Draw(void *); extern "C" unsigned char *Chunk_Find(void *, int); extern "C" void Layout_DrawTextNamed(void *, char *, float *, unsigned char *, C *, int, int, int, int);
-extern "C" void InfoMatPop_Draw(O *o){ if (o->f200 != 4) { int i; unsigned char *ch; C c; Layout_Draw(o->f50); for (i = 0; i < o->f21C; i++) o->b[i].v1(); ch = Chunk_Find(o->f208, 0); c.a = 0; c.b = D_08B64FA0; Layout_DrawTextNamed(o->f50, D_089B71E8, D_08B64F60, ch, &c, 0, 3, -1, 0); } }
+extern "C" void InfoMatPop_Draw(O *o){ if (o->f200 != 4) { int i; unsigned char *ch; C c; Layout_Draw(o->f50); for (i = 0; i < o->f21C; i++) o->b[i].v1(); ch = Chunk_Find(o->f208, 0); c.a = 0; c.b = D_08B64FA0; Layout_DrawTextNamed(o->f50, D_089B71E8, g_LayoutTextScale, ch, &c, 0, 3, -1, 0); } }

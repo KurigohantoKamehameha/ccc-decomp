@@ -5,7 +5,7 @@ void Mem_Free(void *);
 int SeVoice_EndThread(void);
 int func_0899ADCC(void);
 extern void *g_SeVoices;
-extern void *D_08A29A90[2];
+extern void *g_SeVoiceBuffers[2];
 }
 struct Holder {
     int i;
@@ -17,7 +17,7 @@ extern "C" int SeVoice_Shutdown(void)
     if (a < 0) return a;
     int b = func_0899ADCC();
     if (b < 0) return b;
-    void **p = D_08A29A90;
+    void **p = g_SeVoiceBuffers;
     if (g_SeVoices) {
         Mem_Free(g_SeVoices);
         g_SeVoices = 0;

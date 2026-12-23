@@ -2,7 +2,7 @@
 typedef struct Text { char p0[0x1C]; int image; int visible; int f24; int flags; int color; int fade; int f34; int time; int f3C; int f40; int *start; } Text;
 typedef struct Font { int w, h; } Font;
 extern "C" {
-extern int D_08A29790;
+extern int g_TextCharIndex;
 extern int D_08A29798;
 int GlyphMap_FindIndex(Font *, short);
 TexColorVertex *sceGuGetMemory(int);
@@ -15,7 +15,7 @@ int Text_DrawFontGlyphs(Text *o, Font *font, int perRow, int unused, int perPage
 {
     int offset = 0;
     int count = 0;
-    int base = D_08A29790;
+    int base = g_TextCharIndex;
     const char *p;
     int step;
     float rate, pos;

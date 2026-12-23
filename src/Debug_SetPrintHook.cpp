@@ -1,2 +1,2 @@
-extern "C" void* D_08A29A24;
-extern "C" void Debug_SetPrintHook(void* f){ D_08A29A24 = f; }
+extern "C" void* g_DebugPrintHook;
+extern "C" void Debug_SetPrintHook(void* f){ g_DebugPrintHook = f; }

@@ -22,7 +22,7 @@ struct SndSys {
 };
 
 extern unsigned char g_SeVoiceThreadRunning;
-extern void *D_08A29A90[2];
+extern void *g_SeVoiceBuffers[2];
 static SndSys *g_SeVoices;
 
 void func_0899B564(void *);
@@ -44,8 +44,8 @@ extern "C" int SeVoice_ThreadMain(void) {
     int buf = 0;
     while (g_SeVoiceThreadRunning) {
         int i;
-        func_0899B564(D_08A29A90[buf]);
-        func_08999F68(2, 0x8000, 0x8000, D_08A29A90[buf]);
+        func_0899B564(g_SeVoiceBuffers[buf]);
+        func_08999F68(2, 0x8000, 0x8000, g_SeVoiceBuffers[buf]);
         buf ^= 1;
         for (i = 0; i < 32; i++) {
             unsigned int state, flags;

@@ -24,7 +24,7 @@ void FileTask_Remove(struct Task *);
 void func_0896E640(void);
 extern struct ListNode g_FileTaskList;
 extern struct SaveState g_Save;
-extern int g_FileTaskPool, D_08B6C470;
+extern int g_FileTaskPool, g_FileTaskLoader;
 extern const long long D_089BE708;
 extern const char D_089BE720[1];
 void FileTask_Update(void) {
@@ -50,10 +50,10 @@ void FileTask_Update(void) {
             if (!t->data) break;
             t->state = 0xA;
         case 0xA:
-            if (Binder_LoadFile(D_08B6C470, path, D_089BE708, t->size, t->data, t->size)) break;
+            if (Binder_LoadFile(g_FileTaskLoader, path, D_089BE708, t->size, t->data, t->size)) break;
             t->state = 0x14;
         case 0x14:
-            func_0897C300(D_08B6C470, &st);
+            func_0897C300(g_FileTaskLoader, &st);
             if (st == 2) t->state = 0x1E;
             else if (st == 3) t->state = 0xA;
             if ((int)t->state != 0x1E) break;
@@ -69,10 +69,10 @@ void FileTask_Update(void) {
             break;
         }
         case 0x32:
-            func_0897C1E8(D_08B6C470);
+            func_0897C1E8(g_FileTaskLoader);
             t->state = 0x33;
         case 0x33:
-            func_0897C300(D_08B6C470, &st2);
+            func_0897C300(g_FileTaskLoader, &st2);
             if (st2) break;
             FileTask_Remove(t);
             break;

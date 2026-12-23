@@ -6,7 +6,7 @@ extern "C" {
 typedef struct Clut { unsigned short mode; short pad2; int f4, f8; void *data; } Clut;
 typedef struct Tex { int pad0[3]; Clut *clut; } Tex;
 
-extern int D_08A29784;
+extern int g_CurrentBlend;
 extern int g_RecolorMode;
 extern int D_08A29810[1];
 int TexRef_GetClutSize(TexRef *);
@@ -17,7 +17,7 @@ int TexRef_GetClutBlocks(TexRef *);
 void sceGuClutLoad(int, const void *);
 void sceGuBlendFunc(int, int, int, int, int);
 void Gfx_BindTexture(TexRef *o, int mode) {
-    int *cur = &D_08A29784; int blend = mode & 0xFF00;
+    int *cur = &g_CurrentBlend; int newBlend = mode & 0xFF00;
     if (o) {
         if (o->flags & 4) {
             if (g_RecolorMode != -1) {
@@ -38,9 +38,9 @@ void Gfx_BindTexture(TexRef *o, int mode) {
             }
         }
     }
-    if (blend != D_08A29784) {
-        D_08A29784 = blend;
-        switch (blend) {
+    if (newBlend != g_CurrentBlend) {
+        g_CurrentBlend = newBlend;
+        switch (newBlend) {
         case 0x100: sceGuBlendFunc(0, 2, 10, 0, -1); break;
         case 0x200: sceGuBlendFunc(2, 2, 10, 0, -1); break;
         case 0x300: sceGuBlendFunc(1, 2, 0, 0, 0); break;

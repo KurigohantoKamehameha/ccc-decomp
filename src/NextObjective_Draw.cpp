@@ -5,7 +5,7 @@
 extern "C" {
 extern int g_LayoutHidden;
 extern const char D_089B8510[1], D_089B8518[1];
-extern Vec2WA D_08B64F60;
+extern Vec2WA g_LayoutTextScale;
 int Layout_HasFlags(Layout *, int);
 char *Chunk_Find(void *, int);
 void *BgField_Get(void);
@@ -40,8 +40,8 @@ extern "C" void NextObjective_Draw(char *s)
             }
             Layout_Draw(lay);
             const char *nm = D_089B8518;
-            Vec2WA at = Mul2(*(&D_08B64F60), 0.5f);
-            Layout_DrawTextNamed(lay, nm, &D_08B64F60, text, &at, 0, 3, -1, 0);
+            Vec2WA at = Mul2(*(&g_LayoutTextScale), 0.5f);
+            Layout_DrawTextNamed(lay, nm, &g_LayoutTextScale, text, &at, 0, 3, -1, 0);
         }
     }
 }

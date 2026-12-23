@@ -8,7 +8,7 @@ struct BattleUnitView : BattleUnit {
     int Id() const { return kind; }
 };
 extern "C" {
-extern const M4 D_08B64E10; int rand(void); int Chara_GetKind(void *); void Model_GetWorldMatrixById(void *, int, M4 *); void Vec3_NormalizeXZ(const V *, V *); float Vec3_GetYaw(const V *);
+extern const M4 g_IdentityMatrix; int rand(void); int Chara_GetKind(void *); void Model_GetWorldMatrixById(void *, int, M4 *); void Vec3_NormalizeXZ(const V *, V *); float Vec3_GetYaw(const V *);
 M4 *sceVfpuMatrix4RotY(M4 *, const M4 *, float); M4 *sceVfpuMatrix4RotX(M4 *, const M4 *, float);
 void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *); float Vfpu_Sqrtf(float); void Vec3_RotateAxis(V *, const V *, const V *, float);
 }
@@ -34,7 +34,7 @@ inline void Bone(BattleUnitView *u, int b, M4 *m) { Model_GetWorldMatrixById(((c
 inline void Mh2(V &o, const V &a, float k) { V r; const V *q = &a; k = k * 0.5f; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
 extern "C" M4 func_08846EC0(BattleUnitView *u, int kind, V *out)
 {
-    M4 m = D_08B64E10;
+    M4 m = g_IdentityMatrix;
 if (out) { V z(0.0f, 0.0f, 0.0f); *out = z; }
     int fl = 0;
     switch (kind) {
@@ -93,7 +93,7 @@ if (out) { V z(0.0f, 0.0f, 0.0f); *out = z; }
         break; }
     case 8: {
         if (Chara_GetKind(((char *)u->actor)) != 2) Bone(u, 2, &m); else Bone(u, 0x384, &m);
-        V c, f, q; M4 m2 = D_08B64E10; BattleUnitView *o = (BattleUnitView *)u->f4;
+        V c, f, q; M4 m2 = g_IdentityMatrix; BattleUnitView *o = (BattleUnitView *)u->f4;
         if (Chara_GetKind(((char *)o->actor)) != 2) Bone((BattleUnitView *)u->f4, 2, &m2); else Bone((BattleUnitView *)u->f4, 0x384, &m2);
         V a, b, d; Wx(a, m); Wx(b, m2); Sub(d, a, b);
         float len = Len(d);

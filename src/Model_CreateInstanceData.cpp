@@ -4,7 +4,7 @@ struct Node { char p0[0x20]; void *track; char p24[0xC]; };
 struct Data { int bones; int f4; int nodes; struct Node *node; char p10[0x38]; int flags; int f4C; void **names; };
 struct Model { int flags; struct Data *data; char p8[0x128]; struct Mat44 *local; struct Mat44 *world; char p138[8]; struct TexRef *track; char p144[0xE4]; unsigned char tagged; };
 extern "C" {
-extern int D_08A2B958;
+extern int g_ArrayHeaderSize;
 void Model_FreeMemory(struct Model *, void *);
 void *Model_NewTaggedMemoryOrFail(struct Model *, int);
 void *Model_NewMemoryOrFail(struct Model *, int);
@@ -17,7 +17,7 @@ void TexRef_SetTexture(struct TexRef *, void *);
 void Model_BuildBindPose(struct Model *);
 void Model_BuildDrawLists(struct Model *);
 }
-inline struct TexRef *NewPool(int m) { struct TexRef *r = 0; int n; int p = (int)Heap3_NewArrayTagged((n = m) * sizeof(struct TexRef) + D_08A2B958, 1); if (p) { int zd = D_08A2B958; r = (struct TexRef *)func_0898854C((char *)(p + zd), n, sizeof(struct TexRef), TexRef_Ctor, 0); } return r; }
+inline struct TexRef *NewPool(int m) { struct TexRef *r = 0; int n; int p = (int)Heap3_NewArrayTagged((n = m) * sizeof(struct TexRef) + g_ArrayHeaderSize, 1); if (p) { int zd = g_ArrayHeaderSize; r = (struct TexRef *)func_0898854C((char *)(p + zd), n, sizeof(struct TexRef), TexRef_Ctor, 0); } return r; }
 extern "C" void Model_CreateInstanceData(struct Model *m, unsigned char tagged) {
     m->tagged = tagged;
     if (m->local) {

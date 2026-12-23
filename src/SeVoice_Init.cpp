@@ -10,14 +10,14 @@ int sceSsSetEffectParam(struct EffectParam *);
 void SeVoice_Clear(void);
 int Sound_StartThread(void);
 extern const char D_089BE878[1];
-extern void *D_08A29A90[2];
+extern void *g_SeVoiceBuffers[2];
 extern void *g_SeVoices;
 }
 inline void *New(unsigned size, int align) { unsigned n = size; return Heap_NewOrFail(Heap_Get(0), n, 2, align, D_089BE878, 0x9D); }
 extern "C" int SeVoice_Init(void) {
     int i, r;
     struct EffectParam p;
-    for (i = 0; i < 2; i++) D_08A29A90[i] = New(0x400, 0x40);
+    for (i = 0; i < 2; i++) g_SeVoiceBuffers[i] = New(0x400, 0x40);
     r = func_0899A054(2, 0);
     if (r < 0) return r;
     r = func_08999EF8(2, 0x100);

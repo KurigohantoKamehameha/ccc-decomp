@@ -9,7 +9,7 @@ struct RecA { short f0, f2; unsigned short w, h; int f8; int size; char *data; i
 struct RecB { unsigned short fmt, n; int size; int f8; char *data; };
 struct Pal { int a[4]; char *data; };
 struct Img { int na, nb; RecA *a; RecB *b; RecA recs[1]; };
-extern int D_08A2B958;
+extern int g_ArrayHeaderSize;
 void *Heap3_NewArrayTagged(unsigned, int);
 void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
 void *__vec_new(void *, int, int, TexRef *(*)(TexRef *));
@@ -23,8 +23,8 @@ void Palette_ClearKeyColor(void *, int, int, int);
 inline TexRef *NewItems(int n) {
     TexRef *r = 0;
     int s = n;
-    void *p = Heap3_NewArrayTagged(s * sizeof(TexRef) + D_08A2B958, 1);
-    if (p) r = (TexRef *)func_0898854C((char *)p + D_08A2B958, s, sizeof(TexRef), TexRef_Ctor, 0);
+    void *p = Heap3_NewArrayTagged(s * sizeof(TexRef) + g_ArrayHeaderSize, 1);
+    if (p) r = (TexRef *)func_0898854C((char *)p + g_ArrayHeaderSize, s, sizeof(TexRef), TexRef_Ctor, 0);
     return r;
 }
 

@@ -3,7 +3,7 @@
 extern "C" {
 
 typedef void *(*MemRefHook)(void *, int, int);
-extern MemRefHook D_08A2A354;
+extern MemRefHook g_ScriptMemRefHandler;
 void *Script_MemRef(Script *s, int type, int off) {
     char *base = 0;
     switch (type) {
@@ -14,8 +14,8 @@ void *Script_MemRef(Script *s, int type, int off) {
             base = ((char *)s->owner) + 0x50;
             break;
         default:
-            if (D_08A2A354 != 0) {
-                return D_08A2A354(s, type, off);
+            if (g_ScriptMemRefHandler != 0) {
+                return g_ScriptMemRefHandler(s, type, off);
             }
             break;
     }

@@ -1,6 +1,6 @@
 #include "game/vec.h"
 
-extern Mat4 D_08B64E10;
+extern Mat4 g_IdentityMatrix;
 extern float Mat4_Determinant(Mat4 *);
 extern void sceVfpuMatrix4Inverse2(Mat4 *, float *, Mat4 *);
 Mat4 Mat4_Inverse(Mat4 *m)
@@ -9,7 +9,7 @@ Mat4 Mat4_Inverse(Mat4 *m)
     Mat4 r;
     det.x = Mat4_Determinant(m);
     if (det.x == 0.0f)
-        return D_08B64E10;
+        return g_IdentityMatrix;
     sceVfpuMatrix4Inverse2(&r, &det.x, m);
     return r;
 }

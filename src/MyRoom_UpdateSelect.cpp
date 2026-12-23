@@ -28,7 +28,7 @@ struct C {
     unsigned char f5E4, f5E5, f5E6;
 };
 extern "C" {
-extern const PMF D_089BCDA8;
+extern const PMF MyRoom_StartOpen_method;
 extern const char D_089BCF48[1];
 int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsCirclePressed(int);
@@ -245,7 +245,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         if (Layout_IsMotionStop(&c->a)) STATE(0);
         break;
     case 2:
-        if (Layout_IsMotionStop(&c->a)) MyRoom_SetState(&c->sm, D_089BCDA8, 0);
+        if (Layout_IsMotionStop(&c->a)) MyRoom_SetState(&c->sm, MyRoom_StartOpen_method, 0);
         break;
     case 3:
         if (Layout_IsMotionStop(&c->a)) {

@@ -5,7 +5,7 @@
 typedef struct { char b[0x30]; } Quad0;
 typedef struct { char b[0x50]; } Quad1;
 typedef struct Src { float mtx[16]; unsigned char c[4]; } Src;
-extern unsigned int D_08AF08B4;
+extern unsigned int g_EffectColor;
 extern Quad0 D_08A1F7C8;
 extern Quad1 D_08A1F7F8;
 void func_08996FA8(void);
@@ -21,7 +21,7 @@ void Particle_DrawShape(int a, int mode, int b, Src *s)
 {
     Mat4 m;
     void *p;
-    D_08AF08B4 = (s->c[1] << 8 | s->c[0]) | (s->c[3] << 24 | s->c[2] << 16);
+    g_EffectColor = (s->c[1] << 8 | s->c[0]) | (s->c[3] << 24 | s->c[2] << 16);
     func_08996FA8();
     Vfpu_Mat4Identity(&m);
     sceGuSetMatrix(3, &m);

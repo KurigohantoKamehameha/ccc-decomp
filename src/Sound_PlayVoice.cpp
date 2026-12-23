@@ -5,9 +5,9 @@ struct Sound { int f0; struct Chan ch[2]; struct Fade fade[2]; char padA4[0x468 
 extern "C" {
 extern const struct Entry D_08A027DC[1];
 extern unsigned char g_SoundChannelStarted[1];
-extern int D_08ADFB94[1];
-extern struct Chan D_08ADFB9C[1];
-extern struct Fade D_08ADFC1C[1];
+extern int g_NextVoiceIds[1];
+extern struct Chan g_NextStreams[1];
+extern struct Fade g_NextFades[1];
 int At3_IsValidChannel(int);
 int Sound_IsStreamPlaying(struct Sound *, int);
 int Sound_PlayAt3(struct Chan *);
@@ -56,9 +56,9 @@ extern "C" int Sound_PlayVoice(struct Sound *s, int id, int ch, unsigned char re
     } else {
         Sound_StopAt3(ch);
         g_SoundChannelStarted[ch] = 1;
-        D_08ADFB9C[ch] = c;
-        D_08ADFB94[ch] = id;
-        D_08ADFC1C[ch] = f;
+        g_NextStreams[ch] = c;
+        g_NextVoiceIds[ch] = id;
+        g_NextFades[ch] = f;
         return ch;
     }
 start:

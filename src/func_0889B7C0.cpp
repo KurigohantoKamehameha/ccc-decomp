@@ -8,7 +8,7 @@ extern const char *const D_08A28D74[5], *const D_08A28D88[5];
 extern const char D_089B8F38[1], D_089B9080[1];
 extern void *g_SystemDialog;
 extern float D_08B64FA0;
-extern Vec2A D_08B64F60;
+extern Vec2A g_LayoutTextScale;
 void FadeRect_Draw(void *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_SetPartColorNamed(Layout *, const char *, int);
@@ -74,7 +74,7 @@ void func_0889B7C0(S *s)
         p.y = 0;
         p.x = -D_08B64FA0;
         Vec2A *pPtr = &p;
-        Layout_DrawTextNamed(&s->lay, D_089B9080, &D_08B64F60, text, pPtr, 0, 3, -1, 0);
+        Layout_DrawTextNamed(&s->lay, D_089B9080, &g_LayoutTextScale, text, pPtr, 0, 3, -1, 0);
     }
 }
 }

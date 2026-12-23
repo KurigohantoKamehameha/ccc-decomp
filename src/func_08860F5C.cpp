@@ -46,7 +46,7 @@ int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, P2 *);
 int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 const char *ChaData_Text0(int);
-extern const Vec2 D_08B64F60;
+extern const Vec2 g_LayoutTextScale;
 void Layout_DrawTextNamed(Layout *, const char *, const Vec2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
 int func_08806764(int);
 void func_088549D0(unsigned int, int, int, int, int, float, float, float, float, float, float);
@@ -134,8 +134,8 @@ extern "C" void func_08860F5C(BattleHudView *s)
         if (nm) {
             const char *t = ChaData_Text0(s->f86C);
             if (t) {
-                P2 at(0.0f, D_08B64F60.y * 0.5f);
-                Layout_DrawTextNamed(l, nm, &D_08B64F60, t, &at, 0, 3, -1, 0);
+                P2 at(0.0f, g_LayoutTextScale.y * 0.5f);
+                Layout_DrawTextNamed(l, nm, &g_LayoutTextScale, t, &at, 0, 3, -1, 0);
             }
         }
     } else {

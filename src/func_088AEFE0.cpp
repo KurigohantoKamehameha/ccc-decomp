@@ -9,7 +9,7 @@ struct Surf { Vec2WA pos; char p[0x10]; int color; char q[0x10]; int f34; char r
 struct Entry { int a, b; char name[4]; };
 struct Sel { char p[0xC]; int fC; char q[0xC]; int f1C, f20; };
 struct S { char p[0x2A0]; Layout lay; Surf a, b, c, d, e; char q[0x834]; Sel sel; };
-extern const char *D_08A293D8, *D_08A2909C, *D_08A28F98, *D_08A28F9C, *D_08A290A0, *D_08A290A4, *D_08A290A8, *D_08A290B0, *D_08A290AC; extern Vec2WA D_08B64F60; extern int D_089BB8A4; extern unsigned int D_089BB8CC, D_089BB8C8;
+extern const char *D_08A293D8, *D_08A2909C, *D_08A28F98, *D_08A28F9C, *D_08A290A0, *D_08A290A4, *D_08A290A8, *D_08A290B0, *D_08A290AC; extern Vec2WA g_LayoutTextScale; extern int D_089BB8A4; extern unsigned int D_089BB8CC, D_089BB8C8;
 Entry *Equip_GetSlot0(void); Entry *Equip_GetSlot1(void); int Equip_GetOwnedCount(Entry *); void Layout_DrawTextNamed(Layout *, const char *, Vec2WA *, const char *, Vec2WA *, int, int, int, unsigned char); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Vec2WA *); Color Layout_GetPartColorNamed(Layout *, const char *); void Layout_OverridePartColorNamed(Layout *, const char *, Color); void *Actor_FindByKind(int); int Chara_GetHp(void *); void Shop_DrawCounter(S *, Vec2WA *, int, Color); int Equip_FindOwned(int, int, Entry **, int *); int Equip_GetBoostedMpSlot0(Entry *); int Equip_GetBoostedMpSlot1(Entry *); int Equip_IsEquipped(Entry *);
 }
 inline void SetRgb(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g; c.rgba[2] = b; }
@@ -27,9 +27,9 @@ extern "C" void func_088AEFE0(S *s)
     bool first = cur == 0;
     bool second = cur == 1;
     VZ p;
-    Layout_DrawTextNamed(&s->lay, D_08A2909C, &D_08B64F60, n1, &p, 0, 3, first ? 0xFF48300D : -1, 1);
+    Layout_DrawTextNamed(&s->lay, D_08A2909C, &g_LayoutTextScale, n1, &p, 0, 3, first ? 0xFF48300D : -1, 1);
     p.y += 23.0f;
-    Layout_DrawTextNamed(&s->lay, D_08A2909C, &D_08B64F60, n2, &p, 0, 3, second ? 0xFF48300D : -1, 1);
+    Layout_DrawTextNamed(&s->lay, D_08A2909C, &g_LayoutTextScale, n2, &p, 0, 3, second ? 0xFF48300D : -1, 1);
     if (first) {
         Color c = Layout_GetPartColorNamed(&s->lay, D_08A28F98);
         c.rgba[0] = 13;
@@ -102,7 +102,7 @@ extern "C" void func_088AEFE0(S *s)
         int qty2 = 0;
         if (Equip_FindOwned(sel->f1C, sel->f20, &f, &qty2)) {
             VN u(-8.0f, 0.0f);
-            Layout_DrawTextNamed(&s->lay, D_08A290B0, &D_08B64F60, f->name, &u, 0, 3, -1, 0);
+            Layout_DrawTextNamed(&s->lay, D_08A290B0, &g_LayoutTextScale, f->name, &u, 0, 3, -1, 0);
             VZ w;
             Layout_GetPartPos(&s->lay, Layout_FindPart(&s->lay, D_08A290AC), &w);
             Color cw = Layout_GetPartColorNamed(&s->lay, D_08A290AC);
