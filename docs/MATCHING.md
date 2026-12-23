@@ -882,6 +882,12 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   block until `model = o->model;` was repeated before its next use (a dead `model = 0;` has the same effect). Try it
   for every local when only instruction order differs.
 
+- `func_088EF394`: local names decide the operand order of commutative float adds and multiplies (the alphabetically
+  first name goes first), so rename locals when only `add.s`/`mul.s` operands are swapped. A `0.0f` initialiser placed
+  before the last use of another float makes the two overlap and shifts the FP registers of everything after it; it can
+  also turn one spill per branch into a single spill. The first scheduling pass also looks at the source position, so an
+  unrelated `int last = -1;` at the start of a block can swap two loads.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
