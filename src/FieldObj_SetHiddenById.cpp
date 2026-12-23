@@ -1,18 +1,17 @@
+#include "game/field_obj_list.h"
+#include "game/field_obj.h"
 #include "game/vec.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Obj { char pad[0xE8]; int id; int flags; int fF0; char pad2[0x120 - 0xF4]; char name[1]; } Obj;
-typedef struct Node { Obj *obj; struct Node *next; } Node;
-typedef struct Mgr { char pad[0x230]; Node head; } Mgr;
-extern Mgr *g_FieldObjLists[];
+extern FieldObjList *g_FieldObjLists[];
 void FieldObj_SetHiddenById(int id, int on) {
-    Node *n = 0; Obj *o = 0; int i;
+    FieldObjNode *n = 0; FieldObj *o = 0; int i;
     for (i = 0; i < 4; i++) {
         n = &g_FieldObjLists[i]->head; for (n = n->next; n != &g_FieldObjLists[i]->head; n = n->next) {
             o = n->obj;
-            if (o && id == o->id) { if (on) o->fF0 |= 1; else o->fF0 &= ~1; }
+            if (o && id == o->id) { if (on) o->f0F0 |= 1; else o->f0F0 &= ~1; }
         }
     }
 }

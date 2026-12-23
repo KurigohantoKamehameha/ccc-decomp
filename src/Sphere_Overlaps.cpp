@@ -1,14 +1,9 @@
+#include "game/vec_copy.h"
 #include "game/vec.h"
 
-struct __attribute__((aligned(16))) Vec {
-    float x, y, z, w;
-    Vec() {}
-    Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {}
-    Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
-extern "C" void Vfpu_Vec3Sub(Vec *, const Vec *, const Vec *);
-inline void Sub(Vec3W &o, const Vec &a, const Vec &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
-extern "C" int Sphere_Overlaps(const Vec *a, const Vec *b, float r0, float r1)
+extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3Copy *, const Vec3Copy *);
+inline void Sub(Vec3W &o, const Vec3Copy &a, const Vec3Copy &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
+extern "C" int Sphere_Overlaps(const Vec3Copy *a, const Vec3Copy *b, float r0, float r1)
 {
     Vec3W d, q;
     Sub(d, *a, *b);

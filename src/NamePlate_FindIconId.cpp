@@ -1,6 +1,6 @@
+#include "game/named_id.h"
 extern "C" {
-typedef struct NameId { const char *name; int id; } NameId;
-extern NameId D_08A1F504[0x26];
+extern NamedId D_08A1F504[0x26];
 extern int strcmp(const char *, const char *);
 int NamePlate_FindIconId(const char *name)
 {

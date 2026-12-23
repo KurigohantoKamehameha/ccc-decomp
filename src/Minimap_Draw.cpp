@@ -1,3 +1,4 @@
+#include "game/field_obj.h"
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
 #include "game/minimap.h"
@@ -16,7 +17,6 @@ struct File { int f0; char name[0x48C]; int tex; };
 struct Mark { int type; int id; char p8[8]; float x, z; char p18[8]; float angle; int obj; char p28[4]; unsigned char on; char p2D[3]; };
 struct Marks { int n; Mark *e; struct Arr *ofs; };
 struct Image { int f0; int u, v, w, h; };
-struct FieldObject { char pad0[0xE8]; int id; unsigned int flags; };
 extern ActorMgr g_ActorMgr;
 int Area_GetSaveIndex(int);
 void DesignData_GetPartCount(void *);
@@ -39,7 +39,7 @@ void Gfx_SetNearestFilter(void);
 float Actor_GetYaw(Actor *);
 int FieldObj_IsEnabledId(int);
 int func_08805DB4(int);
-FieldObject *FieldObj_FindByFlags(unsigned, int);
+FieldObj *FieldObj_FindByFlags(unsigned, int);
 int func_08805D50(int);
 int func_08805EC8(int);
 int FieldObj_IsReliefId(int);
@@ -245,7 +245,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
             case 0: {
                 int state = func_08805DB4(e->id);
                 if (show || state) {
-                    FieldObject *obj = FieldObj_FindByFlags(0x1000, marks->e[i].obj);
+                    FieldObj *obj = FieldObj_FindByFlags(0x1000, marks->e[i].obj);
                     if (obj && !(obj->flags & 0x10000)) {
                         dx = SX(dx);
                         dy = SY(dy);
@@ -258,7 +258,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
             case 1: {
                 int state = func_08805D50(e->id);
                 if (show || state) {
-                    FieldObject *obj = FieldObj_FindByFlags(0x1000, marks->e[i].obj);
+                    FieldObj *obj = FieldObj_FindByFlags(0x1000, marks->e[i].obj);
                     if (obj && !(obj->flags & 0x10000)) {
                         float sx = SX(dx);
                         float sy = SY(dy);

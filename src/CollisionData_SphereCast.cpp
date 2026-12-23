@@ -1,6 +1,6 @@
+#include "game/vec_copy.h"
 #include "game/vec.h"
 
-struct __attribute__((aligned(16))) Vec { float x, y, z, w; Vec() {} Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {} Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct M4;
 struct Tri { union { int v[3]; unsigned int flag; }; int attr; int group; };
 struct Group { int f0, f4; int *attrs; };
@@ -9,15 +9,15 @@ struct Mesh { int f0, f4; int numTris; int fC; Group *groups; Cell *cells; Tri *
 struct Offset { int x, z; };
 extern "C" {
 extern Offset D_08A29840[1];
-void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Normalize(Vec *, const Vec3WA *);
+void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
+void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
 void func_08998984(Vec3WA *, const Vec3WA *, const Vec3WA *);
 void func_08998BD4(Vec4A *, const M4 *, const Vec4A *);
 int Geom_SphereVsPolygon(Vec4A *, const Vec3WA *, const Vec3WA *, Vec3WA *, int, int, float);
 }
-inline void Copy(Vec3WA &o, const Vec &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
+inline void Copy(Vec3WA &o, const Vec3Copy &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec3Copy r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 inline void Xform(Vec3WA *v, const M4 *m) { Vec4A r, in; in.x = v->x; in.y = v->y; in.z = v->z; in.w = 1.0f; func_08998BD4(&r, m, &in); if (r.w != 0.0f) { v->x = r.x / r.w; v->y = r.y / r.w; v->z = r.z / r.w; } else { v->x = r.x; v->y = r.y; v->z = r.z; } }
 extern "C" Tri *CollisionData_SphereCast(Mesh *m, Vec3WA *a, int mask, int grid, Vec4A *out, Vec3WA *on, int *count, M4 *xf, float rad) {
 Vec4A hit; Vec3WA tri[3]; int j;

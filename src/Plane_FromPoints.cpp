@@ -1,21 +1,16 @@
+#include "game/vec_copy.h"
 #include "game/vec.h"
 
-struct __attribute__((aligned(16))) Vec {
-    float x, y, z, w;
-    Vec() {}
-    Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {}
-    Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 struct Plane { float x, y, z, d; };
-extern "C" void Vfpu_Vec3Sub(Vec *, const Vec *, const Vec *);
-extern "C" void Vfpu_Vec3Normalize(Vec *, const Vec3W *);
-extern "C" void func_08998984(Vec3W *, const Vec *, const Vec *);
-inline void Sub(Vec &o, const Vec &a, const Vec &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o = r; }
-inline void Normalize(Vec3W &o, const Vec3W &v) { Vec r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
-extern "C" Plane *Plane_FromPoints(Plane *pl, const Vec *a, const Vec *b, const Vec *c)
+extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3Copy *, const Vec3Copy *);
+extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3W *);
+extern "C" void func_08998984(Vec3W *, const Vec3Copy *, const Vec3Copy *);
+inline void Sub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); o = r; }
+inline void Normalize(Vec3W &o, const Vec3W &v) { Vec3Copy r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
+extern "C" Plane *Plane_FromPoints(Plane *pl, const Vec3Copy *a, const Vec3Copy *b, const Vec3Copy *c)
 {
     Vec3W n;
-    Vec e1, e2;
+    Vec3Copy e1, e2;
     Vec3W q;
     Sub(e1, *a, *b);
     Sub(e2, *a, *c);

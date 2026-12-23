@@ -1,5 +1,5 @@
+#include "game/gfx_cmds.h"
 #include "game/gfx_vertex.h"
-typedef struct O { char p[8]; float f8, fC, f10, f14, f18; int f1C; int f20; int f24; unsigned int f28; unsigned int f2C; } O;
 TexColorVertex *sceGuGetMemory(int);
 int Gfx_UseTexture(int);
 void Gfx_BindTexture(int, int, int);
@@ -8,7 +8,7 @@ void sceGuDrawArray(int, int, int, void *, void *);
 void sceGuEnable(int);
 float func_08988E4C(float);
 float func_08988F74(float);
-int GfxCmd_RunCircle(O *o) {
+int GfxCmd_RunCircle(GfxCircleCmd *o) {
     TexColorVertex *v = sceGuGetMemory((o->f1C + 2) * sizeof(TexColorVertex));
     int t;
     float da, theta;

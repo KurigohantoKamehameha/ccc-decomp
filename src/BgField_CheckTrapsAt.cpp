@@ -1,11 +1,11 @@
+#include "game/block_cell.h"
 #include "game/vec.h"
 #include "game/bg_field.h"
 struct Actor { char p[0x40]; int f40, f44; char q[0x9C]; int fE4; char r[0x938]; Vec3WA pos; };
 struct Grid { char p[0x24]; short w, h; float ox, oz; };
-struct Cell { int n; int idx[6]; };
 struct Ref { char p[0x24]; int f24; };
 struct Ent { char p[24]; Ref *ref; };
-struct Map { void **objs; Grid *grid; void *res; int fC, f10; Ent *ents; int f18, f1C; Cell *cells; };
+struct Map { void **objs; Grid *grid; void *res; int fC, f10; Ent *ents; int f18, f1C; BlockCell *cells; };
 
 struct GS { int f0, flags; };
 extern "C" { extern GS g_GameState; extern void *g_Sound; char *Field_Get(void); int DesignData_GetPartCount(void *); bool FieldTrap_IsPoisonOn(void); bool FieldTrap_IsStanOn(void); bool FieldTrap_IsZoneOn(void); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void FieldEffect_SpawnAt(int, Vec3WA *); void FieldStatus_Add(int, int, int, int); void FieldTrap_SpawnPoison(Actor *); void FieldTrap_SetPoisonOn(void); void FieldTrap_SpawnStanTrap(Actor *); void FieldTrap_SetStanOn(void); void BgField_SpawnGroundEffect(BgField *); void FieldTrap_SetZoneOn(void); void FieldTrap_ClearZoneOn(void); void BgField_DeleteGroundEffect(BgField *); }
@@ -24,11 +24,11 @@ extern "C" void BgField_CheckTrapsAt(BgField *o, Actor *a, float size)
     if (c1 < 0 || c1 >= c0 || c2 < 0 || c2 >= h) return;
     Map *m = ((Map *)o->map);
     Ent *ents = m->ents;
-    Cell *cells = m->cells;
+    BlockCell *cells = m->cells;
     if (!ents) return;
     int k = c0 * c2 + c1;
     for (int i = 0; i < 1; i++) {
-        int fl = ents[cells[k].idx[i]].ref->f24;
+        int fl = ents[cells[k].indices[i]].ref->f24;
         if (fl & 0x1000000) {
             if (FieldTrap_IsPoisonOn()) continue;
             int fx = 0x22C3000;

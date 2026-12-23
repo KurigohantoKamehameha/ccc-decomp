@@ -10,4 +10,9 @@ typedef struct Rgba {
     unsigned char a;
 } Rgba;
 
+typedef union ColorValue {
+    unsigned int word;
+    Rgba c;
+} ColorValue;
+
 #endif

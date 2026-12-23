@@ -1,11 +1,6 @@
+#include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/script.h"
-struct __attribute__((aligned(16))) Vec {
-    float x, y, z, w;
-    Vec() {}
-    Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {}
-    Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 struct Flags { unsigned int v; void Set(unsigned int m) { v |= m; } };
 struct Target { char p[0x84]; int f84; };
 struct Cam {
@@ -50,12 +45,12 @@ struct __attribute__((aligned(16))) Mtx { char p[0x30]; float x, y, z; };
 struct Obj { char p[0x170]; float x, y, z; char p17C[0x194 - 0x17C]; float ang; };
 extern "C" Cam *g_Camera;
 extern "C" unsigned int strlen(const char *s);
-extern "C" void Vfpu_Vec3Sub(Vec *, const Vec *, const Vec *);
-extern "C" void Vfpu_Vec3Normalize(Vec *, const Vec *);
-inline void Sub(Vec &o, const Vec &a, const Vec &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o = r; }
-inline void Normalize(Vec &o, const Vec &v) { Vec r; Vfpu_Vec3Normalize(&r, &v); o = r; }
+extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3Copy *, const Vec3Copy *);
+extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3Copy *);
+inline void Sub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); o = r; }
+inline void Normalize(Vec3Copy &o, const Vec3Copy &v) { Vec3Copy r; Vfpu_Vec3Normalize(&r, &v); o = r; }
 extern "C" void func_0882C544(Cam *c, float f);
-extern "C" void func_0882C6D8(Cam *c, Vec *v, float f);
+extern "C" void func_0882C6D8(Cam *c, Vec3Copy *v, float f);
 extern "C" unsigned char func_0882D318(Cam *c);
 extern "C" void func_0882D30C(Cam *c);
 extern "C" void func_0882FBE0(Cam *c, int a, int b);
@@ -119,9 +114,9 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     case 3: {
         float a = ((float *)s->pc)[1];
-        Vec d;
-        Vec n;
-        Sub(d, *(Vec *)&g_Camera->f330, *(Vec *)&g_Camera->f340);
+        Vec3Copy d;
+        Vec3Copy n;
+        Sub(d, *(Vec3Copy *)&g_Camera->f330, *(Vec3Copy *)&g_Camera->f340);
         Normalize(n, d);
         func_0882C6D8(g_Camera, &n, a);
         s->pc += 2;

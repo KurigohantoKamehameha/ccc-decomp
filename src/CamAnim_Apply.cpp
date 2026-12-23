@@ -1,6 +1,6 @@
+#include "game/vec_copy.h"
 #include "game/vec.h"
 
-struct __attribute__((aligned(16))) Vec { float x, y, z, w; Vec() {} Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {} Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct Track { int end; int n; void *keys; };
 struct Anim { Track pos[3]; Track look[3]; Track rot[3]; Track fov; Track roll; int len; int flags; };
 struct Cam { int flags; int p4[4]; float fov; int p18[2]; Vec3WA pos; Vec3WA look; int p40[4]; float roll; };
@@ -9,10 +9,10 @@ void CamAnim_SamplePosition(Vec3WA *, Track *, float);
 void CamAnim_SampleAngles(Vec3WA *, Track *, float);
 float CamAnim_SampleFocalLength(Track *, float);
 void Vec3_RotateAxis(Vec3WA *, Vec3WA *, Vec3WA *, float);
-void Vfpu_Vec3Add(Vec *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec *, const Vec3WA *, float);
-void Vfpu_Vec3Normalize(Vec *, const Vec3WA *);
+void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *);
+void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
+void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
+void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
 float Vfpu_Sqrtf(float);
 void Vfpu_Mat4Identity(Mat44A *);
 void sceVfpuMatrix4RotX(Mat44A *, Mat44A *, float);
@@ -23,11 +23,11 @@ float atanf(float);
 float tanf(float);
 void CamAnim_Apply(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, float angle);
 }
-inline void Copy(Vec3WA &o, const Vec &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { Vec r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
-inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
+inline void Copy(Vec3WA &o, const Vec3Copy &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { Vec3Copy r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
+inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec3Copy r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 inline float Len(const Vec3WA &a) { return Vfpu_Sqrtf(a.x * a.x + a.y * a.y + a.z * a.z); }
 inline float Fov(float f, float k) { f = atanf(35.991871f / (f * 2.0f)) * 2.0f; return atanf(tanf(f * 0.5f) / k) * 2.0f; }
 void CamAnim_Apply(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, float angle)

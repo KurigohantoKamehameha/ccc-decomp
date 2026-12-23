@@ -1,11 +1,11 @@
+#include "game/gfx_cmds.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/gfx_cmd.h"
-struct CmdR { int type; CmdR *next; int x0; int y0; int x1; int y1; };
 static inline void ClampI(int *v, int lo, int hi) { *v = *v < lo ? lo : (*v > hi ? hi : *v); }
 extern "C" int GfxCmd_PushScissor(GfxCmd *r, int layer, int pri, float dx, float dy)
 {
-    CmdR *cmd = (CmdR *)GfxCmd_New(0x18);
+    GfxRectCmd *cmd = (GfxRectCmd *)GfxCmd_New(0x18);
     if (cmd) {
         GfxCmd_Push(cmd, layer, pri);
         cmd->type = 3;

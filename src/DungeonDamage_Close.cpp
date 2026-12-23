@@ -1,6 +1,6 @@
+#include "game/task.h"
 #include "game/funcs.h"
-struct B { char pad[0x44]; virtual ~B(); };
-struct C : B { int f48; int f4C; struct E { int f50; int r[11]; } e[5]; };
+struct C : Task { int f48; int f4C; struct E { int f50; int r[11]; } e[5]; };
 extern "C" char D_08B64BB0[1], D_08B64980[1];
 extern "C" C *g_DungeonDamage;
 extern "C" void Mob_Delete(int);

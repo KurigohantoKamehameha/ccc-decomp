@@ -1,6 +1,6 @@
+#include "game/mob.h"
 #include "game/vec.h"
 
-typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 struct Model;
 struct LayoutData { int pad; Model *model; };
 struct Layout { LayoutData *data; };
@@ -11,12 +11,12 @@ extern "C" void RenderTask_UpdateAll(Model *);
 extern "C" void Mob_UpdateParts(Model *, int, int *, int *);
 extern "C" void MenuIndicator_Update(Layout *);
 extern "C" int Mob_FindPart(Model *, const char *);
-extern "C" Color Mob_GetPartColor(Model *, int);
+extern "C" LayoutColor Mob_GetPartColor(Model *, int);
 extern "C" void Mob_GetPartPos(Model *, int, Vec2A *);
-extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
+extern "C" void Layout_SetPartAlpha(Layout *, int, LayoutColor);
 struct Card;
 extern "C" void Choice_UpdateInput(Card *);
-struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pad2[0x74 - 0x54]; int iconCount; char pad3[0x90 - 0x78]; Vec2A pos; void tint(Color c) { for (int i = 0; i < iconCount; i++) { Layout_SetPartAlpha(&layout, i, c); } } };
+struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pad2[0x74 - 0x54]; int iconCount; char pad3[0x90 - 0x78]; Vec2A pos; void tint(LayoutColor c) { for (int i = 0; i < iconCount; i++) { Layout_SetPartAlpha(&layout, i, c); } } };
 extern "C" void Choice_Update(Card *card)
 {
     Vec2A pos;
@@ -33,7 +33,7 @@ extern "C" void Choice_Update(Card *card)
     if (part == -1) {
         return;
     }
-    Color color = Mob_GetPartColor(card->frame.data->model, part);
+    LayoutColor color = Mob_GetPartColor(card->frame.data->model, part);
     card->tint(color);
     Mob_GetPartPos(card->frame.data->model, part, &pos);
     at.x = pos.x;

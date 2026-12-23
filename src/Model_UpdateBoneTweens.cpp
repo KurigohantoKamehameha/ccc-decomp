@@ -1,6 +1,6 @@
+#include "game/vec_copy.h"
 #include "game/vec.h"
 
-struct __attribute__((aligned(16))) Vec { float x, y, z, w; Vec() {} Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {} Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct Tween { int mode, time, dur, fC; Vec3WA from, to, delta, cur; };
 struct Track { int f0, f4, f8, fC; Tween tw[3]; };
 struct Slot { int f0, f4, f8; Track *track; };
@@ -8,19 +8,19 @@ struct Bone { char pad0[0x24]; int mtx; char pad28[0x10]; };
 struct Model { char pad0[0x18]; int numBones; Bone *bones; };
 struct Obj { int flags; Model *mdl; char pad8[0x128]; Mat44A *base; Mat44A *local; char pad138[0xCC]; Slot *slots; };
 extern "C" {
-void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Add(Vec *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec *, const Vec3WA *, float);
+void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
+void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *);
+void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
 void Vfpu_Mat4Identity(Mat44A *);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void sceVfpuMatrix4Rot(Mat44A *, const Mat44A *, const Vec4A *);
 void func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
 void Model_UpdateBoneTweens(Obj *);
 }
-inline void Copy(Vec3WA &o, const Vec &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vec *pr = &r; Vfpu_Vec3Add(pr, &a, &b); Copy(o, r); }
-inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { Vec r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
+inline void Copy(Vec3WA &o, const Vec3Copy &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vec3Copy *pr = &r; Vfpu_Vec3Add(pr, &a, &b); Copy(o, r); }
+inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { Vec3Copy r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
 inline void AddTo(Vec3WA *o, const Vec3WA &d) { Vec3WA t; Vec3WA *pt = &t; Add(t, *o, d); *o = t; }
 inline void Scale(Mat44A *d, const Vec4A &s) { Mat44A m; Vfpu_Mat4Identity(&m); m.m[0][0] = s.x; m.m[1][1] = s.y; m.m[2][2] = s.z; Vfpu_Mat4Mul(d, d, &m); }
 void Model_UpdateBoneTweens(Obj *o) {

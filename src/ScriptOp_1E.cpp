@@ -1,12 +1,7 @@
+#include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/field_obj.h"
-struct __attribute__((aligned(16))) Vec {
-    float x, y, z, w;
-    Vec() {}
-    Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {}
-    Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 struct __attribute__((aligned(16))) Mat { union { float m[16]; struct { Vec4A r0, r1, r2, r3; }; }; };
 struct __attribute__((aligned(16))) Mtx { char p[0x30]; float x, y, z, w; };
 struct Pl {
@@ -40,17 +35,17 @@ struct Mdl { char p[0x90]; short f90; void Set13(bool on) { f90 = (f90 & ~0x2000
 extern "C" Cam g_ScriptContext;
 extern "C" unsigned int strlen(const char *s);
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
-extern "C" void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);
-extern "C" void Vfpu_Vec3Add(Vec *, const Vec3WA *, const Vec3WA *);
-extern "C" void Vfpu_Vec3Normalize(Vec *, const Vec3WA *);
-extern "C" void Vfpu_Vec3Scale(Vec *, const Vec3WA *, float);
+extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
+extern "C" void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *);
+extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
+extern "C" void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
 extern "C" void Vfpu_Mat4Identity(Mat *);
 extern "C" void Vfpu_Mat4Mul(Mat *, Mat *, Mat *);
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Normalize(Vec3WA &o, const Vec3WA &v) { Vec r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Scale3(Vec3WA &o, const Vec3WA &v, float f) { Vec r; Vfpu_Vec3Scale(&r, &v, f); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline Vec3WA Scaled(const Vec3WA &v, float f) { Vec r; Vfpu_Vec3Scale(&r, &v, f); Vec3WA o; o.x = r.x; o.y = r.y; o.z = r.z; return o; }
-inline void Add3(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; const Vec3WA *pb = &b; Vfpu_Vec3Add(&r, &a, pb); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Normalize(Vec3WA &o, const Vec3WA &v) { Vec3Copy r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Scale3(Vec3WA &o, const Vec3WA &v, float f) { Vec3Copy r; Vfpu_Vec3Scale(&r, &v, f); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline Vec3WA Scaled(const Vec3WA &v, float f) { Vec3Copy r; Vfpu_Vec3Scale(&r, &v, f); Vec3WA o; o.x = r.x; o.y = r.y; o.z = r.z; return o; }
+inline void Add3(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; const Vec3WA *pb = &b; Vfpu_Vec3Add(&r, &a, pb); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" void EffectSystem_ResetEffects(void);
 extern "C" void EffectSystem_SetPaused(unsigned char a);
 extern "C" void FieldEffect_Add(void);

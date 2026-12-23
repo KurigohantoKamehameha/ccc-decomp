@@ -1,13 +1,13 @@
+#include "game/vec_copy.h"
 #include "game/vec.h"
 
-struct __attribute__((aligned(16))) Vec { float x, y, z, w; Vec() {} Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {} Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; } };
-extern "C" { void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec *, const Vec3WA *, float); float Vfpu_Sqrtf(float); float func_08998954(const Vec3WA *, const Vec3WA *); void func_08998984(Vec3WA *, const Vec3WA *, const Vec3WA *); }
-inline void Copy(Vec3WA &o, const Vec &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { Vec r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
+extern "C" { void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float); float Vfpu_Sqrtf(float); float func_08998954(const Vec3WA *, const Vec3WA *); void func_08998984(Vec3WA *, const Vec3WA *, const Vec3WA *); }
+inline void Copy(Vec3WA &o, const Vec3Copy &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
+inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { Vec3Copy r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
 inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-extern "C" int Geom_SegmentVsPolygon(Vec *out, const Vec3WA *a, const Vec3WA *b, const Vec3WA *tri, const Vec3WA *n, int cnt)
+extern "C" int Geom_SegmentVsPolygon(Vec3Copy *out, const Vec3WA *a, const Vec3WA *b, const Vec3WA *tri, const Vec3WA *n, int cnt)
 {
     Vec3WA ac, pt, ab, dir, hit, c, e, f;
     Vec3WA *pp = &pt;

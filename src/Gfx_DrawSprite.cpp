@@ -1,5 +1,5 @@
-struct Vtx { int u; int v; int color; float x; float y; float z; };
-struct CmdS { int type; CmdS *next; float f8; float fC; int b; int tex; int a; Vtx v[4]; int pad; };
+#include "game/gfx_vertex.h"
+struct CmdS { int type; CmdS *next; float f8; float fC; int b; int tex; int a; TexColorVertex v[4]; int pad; };
 struct TexInfo { char pad0[0x14]; unsigned int flags; };
 struct TexSet { char pad0[8]; TexInfo *info; };
 struct Tex { char pad0[0xC]; int w; int h; TexSet *set; };
@@ -7,7 +7,7 @@ extern "C" CmdS *GfxCmd_New(int);
 extern "C" int GfxCmd_Push(CmdS *, int, int);
 extern "C" Tex *TexBank_GetImage(int tex);
 extern "C" void Gfx_RotatePoint(float *x, float *y, float rot);
-extern "C" void Gfx_FlipQuad(Vtx *v, int b);
+extern "C" void Gfx_FlipQuad(TexColorVertex *v, int b);
 extern "C" int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot)
 {
     Tex *t = TexBank_GetImage(tex);

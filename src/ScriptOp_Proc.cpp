@@ -1,11 +1,6 @@
+#include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/script.h"
-struct __attribute__((aligned(16))) Vec {
-    float x, y, z, w;
-    Vec() {}
-    Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {}
-    Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 struct S3F0 { char p[0x10C]; float f10C; float Get() { return f10C; } };
 struct Pl {
     char pad0[0x14];
@@ -73,10 +68,10 @@ struct FieldCfg { char p[0xC]; Pl *player; };
 struct Hit { char p[0xE8]; void *fE8; };
 struct Sub35 { char p[0x1C]; unsigned int f1C; char p20[0x38 - 0x20]; int f38; };
 extern "C" FieldCfg g_ScriptContext;
-extern "C" void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);
-extern "C" void Vfpu_Vec3Normalize(Vec *, const Vec3WA *);
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Normalize(Vec3WA &o, const Vec3WA &v) { Vec r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
+extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
+extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Normalize(Vec3WA &o, const Vec3WA &v) { Vec3Copy r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" void Chara_InitCommon(void);
 extern "C" void Proc_UpdateInput(void);
 extern "C" void Proc_UpdateAnimations(void);

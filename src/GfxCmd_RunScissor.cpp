@@ -1,3 +1,3 @@
-struct R { int a, b; int x0, y0, x1, y1; };
+#include "game/gfx_cmds.h"
 extern "C" void sceGuScissor(int, int, int, int);
-extern "C" int GfxCmd_RunScissor(R* r){ sceGuScissor(r->x0, r->y0, r->x1 - r->x0, r->y1 - r->y0); return 1; }
+extern "C" int GfxCmd_RunScissor(GfxRectCmd* r){ sceGuScissor(r->x0, r->y0, r->x1 - r->x0, r->y1 - r->y0); return 1; }

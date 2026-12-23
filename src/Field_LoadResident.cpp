@@ -1,3 +1,4 @@
+#include "game/named_id.h"
 extern "C" {
 struct Rec {
     int type;
@@ -34,10 +35,6 @@ struct SVec {
     Snd **items;
 };
 
-struct Pair {
-    const char *name;
-    int id;
-};
 
 struct Bg {
     char pad00[0x1AC];
@@ -78,7 +75,7 @@ inline void Snd::Load(int k) {
 }
 
 inline int FindBank(const char *name) {
-    Pair tab[2];
+    NamedId tab[2];
     tab[0].name = D_08A202D0;
     tab[0].id = 0x3E;
     tab[1].name = D_08A202E0;

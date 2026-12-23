@@ -1,10 +1,10 @@
+#include "game/named_id.h"
 #include "game/vec.h"
 #include "game/layout.h"
 
 struct PMF { short d; short i; void *f; };
 struct Color { int v; };
 struct L { char p[96]; };
-struct Part { const char *name; int id; };
 struct Ind;
 extern "C" { extern int g_LayoutHidden; void Layout_Setup(void *, int, int, int, int, bool); void Layout_SetFlags(void *, int); int Layout_PlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); void Layout_SetPartNamed(void *, const char *, int); void Layout_Draw(void *); int Layout_FindPart(void *, const char *); void Layout_ShowPartNamed(void *, const char *, int); void Layout_GetPartPos(void *, int, Vec2A *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_DrawText(void *, Vec2A *, Vec2A *, const char *, Color, int, int); void Layout_SetPartColor(void *, int, Color); void Layout_SetLayer(void *, int); void MenuIndicator_Init(Ind *); void MenuIndicator_Draw(Ind *); void Layout_OverridePartColor(void *, int, Color); void Layout_SetAllPartOffsets(void *, Vec2A *); void Layout_SetPriority(void *, int); int Layout_SetPartOffsetNamed(void *, const char *, Vec2A *); void Layout_SetPartRgbNamed(void *, const char *, Color); void Layout_SetPartSlotNamed(void *, const char *, int, int); }
 struct Ind { char p[0x24]; int n; char q[0x18]; Vec2A f40; char r[0x10]; void SetC(Color c) { for (int i = 0; i < n; i++) Layout_OverridePartColor(this, i, c); } void SetD(Color c) { for (int i = 0; i < n; i++) Layout_SetPartColor(this, i, c); } };
@@ -24,7 +24,7 @@ extern "C" void MyRoom_UpdateOpen(C *c)
         c->f1AC = new Obj;
         Layout_Setup(&c->a, 0x442, 0x442, 0x299, 0, true);
         Layout_PlayMotion(&c->a, 0, 1, 0);
-        Part t[5] = { { D_089BD0E4, 0x134000C }, { D_089BD0F0, 0x134000C }, { D_089BD0C8, 0x134000C }, { D_089BD0F8, 0x1340011 }, { D_089BD100, 0x134000C } };
+        NamedId t[5] = { { D_089BD0E4, 0x134000C }, { D_089BD0F0, 0x134000C }, { D_089BD0C8, 0x134000C }, { D_089BD0F8, 0x1340011 }, { D_089BD100, 0x134000C } };
         for (int i = 0; i < sizeof(t) / sizeof(t[0]); i++) Layout_SetPartNamed(&c->a, t[i].name, t[i].id);
         Layout_SetPartNamed(&c->a, D_089BCF48, 0x2990001);
         if (g_Save.f8 == 1) {

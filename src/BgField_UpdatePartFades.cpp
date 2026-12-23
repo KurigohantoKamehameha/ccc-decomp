@@ -1,3 +1,4 @@
+#include "game/block_cell.h"
 #include "game/vec.h"
 #include "game/bg_field.h"
 extern "C" { void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *); float Vfpu_Sqrtf(float); float func_089991EC(float); }
@@ -5,9 +6,8 @@ inline void Copy(Vec3WA &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 struct Ent { int f0; unsigned char on; char p[3]; float a; char q[0xC]; Vec3WA *pos; };
-struct Cell { int n; int idx[6]; };
 struct Grid { char p[0x24]; short w, h; float ox, oz; };
-struct Map { int f0; Grid *grid; void *res; int fC, f10; Ent *ents; int f18, f1C; Cell *cells; };
+struct Map { int f0; Grid *grid; void *res; int fC, f10; Ent *ents; int f18, f1C; BlockCell *cells; };
 
 struct GS { int f0, flags; };
 extern "C" { extern GS g_GameState; int Field_HasFlag(int); int DesignData_GetPartCount(void *); void BgField_ClearPartFades(BgField *); }
@@ -43,7 +43,7 @@ extern "C" void BgField_UpdatePartFades(BgField *o, Vec3WA *pos, float size)
             z0 = 0;
             z1 = 1;
         }
-        Cell *cells = ((Map *)o->map)->cells;
+        BlockCell *cells = ((Map *)o->map)->cells;
         Ent *ents = ((Map *)o->map)->ents;
         if (cells && ents) {
             int n = DesignData_GetPartCount(((Map *)o->map)->res);
@@ -55,10 +55,10 @@ extern "C" void BgField_UpdatePartFades(BgField *o, Vec3WA *pos, float size)
             } else {
                 for (int z = z0; z < z1; z++) {
                     for (int x = x0; x < x1; x++) {
-                        int at = z * w + x; Cell *c = cells + at;
-                        int num = c->n;
+                        int at = z * w + x; BlockCell *c = cells + at;
+                        int num = c->count;
                         for (int k = 0; k < num; k++) {
-                            Ent *e = &ents[c->idx[k]];
+                            Ent *e = &ents[c->indices[k]];
                             e->on = 1;
                             if (e->pos) {
                                 Sub(t, *e->pos, *pos);

@@ -1,3 +1,4 @@
+#include "game/named_id.h"
 #include "game/screen_state.h"
 #include "game/vec.h"
 #include "game/layout.h"
@@ -6,7 +7,6 @@ struct Color { int v; };
 struct Msg { int a; int b; unsigned char c; Msg(const Msg &o) : a(o.a), b(o.b), c(o.c) {} };
 struct SM { char p[16]; int v; Msg m; };
 struct L { char p[96]; };
-struct Part { const char *name; int id; };
 struct Ent { char p[132]; int f84; };
 struct Ind;
 extern "C" { extern int D_08A2933C; extern const MethodPtr D_089BC768; extern const char D_089BCA10[], D_089BCA20[], D_089BCA40[], D_089BCA90[], D_089BCAA0[]; void Layout_Setup(void *, int, int, int, int, bool); void Layout_SetFlags(void *, int); int Layout_PlayMotion(void *, int, int, int); int Layout_TryPlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); void Layout_SetPartNamed(void *, const char *, int); int func_088B81C8(void *, const char *); void func_088B8148(void *, const char *, int); void func_088BAA6C(void *); int func_088B7218(void *, const char *, float *); void MenuIndicator_Init(Ind *); void func_088B7D88(void *, int, Color); void func_088B7470(void *, Vec2A *); void func_088B81F8(void *, int); void func_088B8848(void *, int); void DungeonSelect_SetState(SM *, MethodPtr, bool); void DungeonSelect_SetPhase(SM *, int); void DungeonSelect_SetParam(SM *, const Msg *); void func_08874024(void *, int); void func_0887402C(void *, int); void func_088740C8(void *, int); void func_08873E34(void *, void *, int); void Se_Play(int); void Flag_Set(int, int); }
@@ -24,7 +24,7 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
         Layout_PlayMotion(&c->a, 0, 0, 0);
         Layout_Setup(&c->b, 0x42F, 0x42E, 0x26C, 0, true);
         Layout_PlayMotion(&c->b, 3, 0, 0);
-        Part t[2] = { { D_089BCA90, 0x1340058 }, { D_089BCA40, 0x1340058 } };
+        NamedId t[2] = { { D_089BCA90, 0x1340058 }, { D_089BCA40, 0x1340058 } };
         for (int i = 0; i < sizeof(t) / sizeof(t[0]); i++) Layout_SetPartNamed(&c->b, t[i].name, t[i].id);
         Bump(&c->b, D_089BCA10, 2);
         Bump(&c->b, D_089BCA20, 2);

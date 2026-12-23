@@ -1,6 +1,6 @@
+#include "game/mob.h"
 #include "game/vec.h"
 
-typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 struct Model;
 struct LayoutData { int pad; Model *model; };
 struct Layout { LayoutData *data; };
@@ -9,9 +9,9 @@ extern "C" void Mob_Update(LayoutData *);
 extern "C" void Mob_UpdateParts(Model *, int, int *, int *);
 extern "C" void MenuIndicator_Update(Layout *);
 extern "C" int Mob_FindPart(Model *, const char *);
-extern "C" Color Mob_GetPartColor(Model *, int);
+extern "C" LayoutColor Mob_GetPartColor(Model *, int);
 extern "C" void Mob_GetPartPos(Model *, int, Vec2A *);
-extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
+extern "C" void Layout_SetPartAlpha(Layout *, int, LayoutColor);
 struct Card;
 extern "C" void DungeonMenu_UpdateOpen(Card *);
 struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pad2[0x74 - 0x54]; int iconCount; char pad3[0x90 - 0x78]; Vec2A pos;
@@ -23,7 +23,7 @@ struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pa
     int second;
     char gap4[8];
     char label[4];
-    void tint(Color c) { for (int i = 0; i < iconCount; i++) { Layout_SetPartAlpha(&layout, i, c); } } };
+    void tint(LayoutColor c) { for (int i = 0; i < iconCount; i++) { Layout_SetPartAlpha(&layout, i, c); } } };
 extern "C" char D_089BBABC[1];
 extern "C" void func_0889CC00(void *);
 extern "C" void func_0889CD60(void *, unsigned char);
@@ -44,7 +44,7 @@ extern "C" void DungeonMenu_Update(Card *card)
             row = card->second;
             break;
         }
-        Color color = Mob_GetPartColor(card->frame.data->model, part);
+        LayoutColor color = Mob_GetPartColor(card->frame.data->model, part);
         card->tint(color);
         Vec2A pos, at;
         Mob_GetPartPos(card->frame.data->model, part, &pos);
@@ -58,7 +58,7 @@ extern "C" void DungeonMenu_Update(Card *card)
     part = Mob_FindPart(card->frame.data->model, D_089BBABC);
     if (part != -1) {
         Vec2A pos, at;
-        Color labelColor = Mob_GetPartColor(card->frame.data->model, part);
+        LayoutColor labelColor = Mob_GetPartColor(card->frame.data->model, part);
         Mob_GetPartPos(card->frame.data->model, part, &pos);
         func_0889CD60(card->label, labelColor.rgba[3]);
         at.x = pos.x + 353.0f;

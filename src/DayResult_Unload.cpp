@@ -1,6 +1,6 @@
+#include "game/task.h"
 #include "game/funcs.h"
-struct B { char pad[0x44]; virtual ~B(); };
-struct C : B { int f48; };
+struct C : Task { int f48; };
 extern "C" C *g_DayResult;
 extern "C" void func_088A2AB4(void);
 extern "C" void ResTable_Remove(int);

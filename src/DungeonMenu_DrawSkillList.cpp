@@ -2,13 +2,12 @@
 #include "game/dungeon_menu.h"
 #include "game/mob.h"
 extern "C" {
-union Color { int value; unsigned char rgba[4]; };
 
 struct Img { int f0, f4, f8, w, h; };
 
 extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089BBAE0[1], D_089A7898[1];
 int Mob_FindPart(void *, const char *);
-Color Mob_GetPartColor(void *, int);
+LayoutColor Mob_GetPartColor(void *, int);
 void Mob_GetPartPos(void *, int, Vec2A *);
 int Mob_GetPartPriority(void *, int);
 Img *TexBank_GetImage(int);
@@ -25,7 +24,7 @@ void func_088942EC(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
 void DungeonMenu_DrawSkillList(DungeonMenu *s)
 {
-    Color c;
+    LayoutColor c;
     Vec2A t, p, q;
     int part, text;
     void *act = Actor_FindByKind(0);
@@ -64,7 +63,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
                 col2 = col;
             } else {
                 col = (c.rgba[3] << 24) | 0xF0F0F0;
-                col2 = c.value;
+                col2 = c.word;
                 if (i == s->fF4) col = (c.rgba[3] << 24) | 0x48300D;
             }
             DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 0.0f, dy, 15, text, ChaData_Text0(id), col, 16);

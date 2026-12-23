@@ -1,7 +1,7 @@
+#include "game/field_obj_list.h"
+#include "game/field_obj.h"
 #include "game/actor.h"
 
-typedef struct Node { struct Obj *obj; struct Node *next; } Node;
-typedef struct Obj { char pad[0xE8]; int id; unsigned int flags; char pad2[0x120 - 0xF0]; char name[1]; } Obj;
 extern char *g_FieldObjLists[1];
 extern char D_089BD998[1];
 extern char D_089BD9A0[1];
@@ -19,9 +19,9 @@ Actor *Actor_FindByKind(int);
 void FieldObj_SetDoor(int id, int on) {
     int i;
     for (i = 0; i < 4; i++) {
-        Node *n;
-        for (n = ((Node *)(g_FieldObjLists[i] + 0x230))->next; n != (Node *)(g_FieldObjLists[i] + 0x230); n = n->next) {
-            Obj *o = n->obj;
+        FieldObjNode *n;
+        for (n = ((FieldObjNode *)(g_FieldObjLists[i] + 0x230))->next; n != (FieldObjNode *)(g_FieldObjLists[i] + 0x230); n = n->next) {
+            FieldObj *o = n->obj;
             if ((strcmp(o->name, D_089BD998) == 0 || strcmp(o->name, D_089BD9A0) == 0 || strcmp(o->name, D_089BD9B0) == 0 || strcmp(o->name, D_089BD9C0) == 0 || strcmp(o->name, D_089BD9D0) == 0) && id == o->id) {
                 if (on) {
                     Actor *a = Actor_FindByKind(1);
@@ -32,9 +32,9 @@ void FieldObj_SetDoor(int id, int on) {
         }
     }
     for (i = 0; i < 4; i++) {
-        Node *n;
-        for (n = ((Node *)(g_FieldObjLists[i] + 0x230))->next; n != (Node *)(g_FieldObjLists[i] + 0x230); n = n->next) {
-            Obj *o = n->obj;
+        FieldObjNode *n;
+        for (n = ((FieldObjNode *)(g_FieldObjLists[i] + 0x230))->next; n != (FieldObjNode *)(g_FieldObjLists[i] + 0x230); n = n->next) {
+            FieldObj *o = n->obj;
             if ((strcmp(o->name, D_089BD9E0) == 0 || strcmp(o->name, D_089BD9E8) == 0 || strcmp(o->name, D_089BD9F8) == 0 || strcmp(o->name, D_089BDA08) == 0 || strcmp(o->name, D_089BDA18) == 0) && id == o->id) {
                 if (on) o->flags |= 0x20; else o->flags &= ~0x20;
             }

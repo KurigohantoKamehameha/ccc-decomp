@@ -1,29 +1,29 @@
-struct Vtx { int u; int v; int color; float x; float y; float z; };
-struct CmdV { int type; CmdV *next; float dx; float dy; int b; int c; int a; Vtx *verts; };
-extern "C" CmdV *GfxCmd_New(int);
-extern "C" int GfxCmd_Push(CmdV *, int, int);
-extern "C" Vtx *sceGuGetMemory(int);
+#include "game/gfx_cmds.h"
+#include "game/gfx_vertex.h"
+extern "C" GfxPolyCmd *GfxCmd_New(int);
+extern "C" int GfxCmd_Push(GfxPolyCmd *, int, int);
+extern "C" TexColorVertex *sceGuGetMemory(int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
-extern "C" void Gfx_FlipQuad(Vtx *v, int b);
-extern "C" int Gfx_DrawPoly(Vtx *src, int a, int b, int c, int layer, int pri, float dx, float dy)
+extern "C" void Gfx_FlipQuad(TexColorVertex *v, int b);
+extern "C" int Gfx_DrawPoly(TexColorVertex *src, int a, int b, int c, int layer, int pri, float dx, float dy)
 {
-    CmdV *cmd = (CmdV *)GfxCmd_New(0x20);
+    GfxPolyCmd *cmd = (GfxPolyCmd *)GfxCmd_New(0x20);
     if (cmd) {
         int i;
         GfxCmd_Push(cmd, layer, pri);
         cmd->type = 2;
-        cmd->verts = sceGuGetMemory(0x60);
-        memcpy(cmd->verts, src, 0x60);
+        cmd->vertices = sceGuGetMemory(0x60);
+        memcpy(cmd->vertices, src, 0x60);
         for (i = 0; i < 4; i++) {
-            cmd->verts[i].x += dx;
-            cmd->verts[i].y += dy;
+            cmd->vertices[i].x += dx;
+            cmd->vertices[i].y += dy;
         }
         cmd->dx = dx;
         cmd->dy = dy;
-        cmd->a = a;
-        cmd->b = b;
-        cmd->c = c;
-        Gfx_FlipQuad(cmd->verts, b);
+        cmd->f18 = a;
+        cmd->f10 = b;
+        cmd->f14 = c;
+        Gfx_FlipQuad(cmd->vertices, b);
         return 1;
     }
     return 0;
