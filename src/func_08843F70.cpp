@@ -1,30 +1,28 @@
-#include "game/stl.h"
+#include "game/unit_events.h"
 #include "game/actor.h"
-struct File;
-struct S { Actor *actor; char p[0xC]; void *f10; char q[0x1114]; void *f1128; char r[0x24C]; List<File *> files; };
 extern "C" {
-void func_08840D88(S *);
-void func_08844188(S *);
-void func_0884294C(S *);
-void EffectSystem_RemovePack(File *);
-void File_Free(File *);
-void List_ClearNoFail_0899FE98(List<File *> *);
+void func_08840D88(BattleUnit *);
+void func_08844188(BattleUnit *);
+void func_0884294C(BattleUnit *);
+void EffectSystem_RemovePack(struct BattleFile *);
+void File_Free(struct BattleFile *);
+void List_ClearNoFail_0899FE98(List<BattleFilePtr> *);
 void Actor_ShowWeapon(Actor *, int, int);
 void Script_Dtor(void *, int);
-void func_08841408(S *);
-void func_0883DB0C(void *, int);
+void func_08841408(BattleUnit *);
+void func_0883DB0C(int, int);
 void func_088177A0(Actor *);
 void Chara_ReleaseResources(Actor *, int);
 }
-extern "C" void func_08843F70(S *s)
+extern "C" void func_08843F70(BattleUnit *s)
 {
     func_08840D88(s);
     func_08844188(s);
     func_0884294C(s);
-    List<File *>::iterator it;
+    List<BattleFilePtr>::iterator it;
     it = s->files.begin();
     while (it != s->files.end()) {
-        File *file = *it;
+        struct BattleFile *file = *it;
         EffectSystem_RemovePack(file);
         File_Free(file);
         it = s->files.erase(it);
@@ -37,9 +35,9 @@ extern "C" void func_08843F70(S *s)
     Actor_ShowWeapon(s->actor, 4, 0);
     Actor_ShowWeapon(s->actor, 5, 0);
     Actor_ShowWeapon(s->actor, 6, 0);
-    if (s->f1128) {
-        Script_Dtor(s->f1128, 3);
-        s->f1128 = 0;
+    if (s->script) {
+        Script_Dtor(s->script, 3);
+        s->script = 0;
     }
     func_08841408(s);
     if (s->f10) {

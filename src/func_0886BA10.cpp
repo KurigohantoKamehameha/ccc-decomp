@@ -1,5 +1,4 @@
-#include "game/stl.h"
-struct Ev { int key; int a; int b; int c; int d; int e; };
-struct S { char p[0x98]; int f98; char q[0x123C - 0x9C]; List<Ev> l; };
-extern "C" void func_0886BB80(S *, int, int, int, int, int);
-extern "C" int func_0886BA10(S *s){ if (s->l.size()) { List<Ev>::iterator it = s->l.begin(); while (it != s->l.end()) { if ((*it).key == s->f98) { Ev e = *it; func_0886BB80(s, e.a, e.b, e.c, e.d, e.e); it = s->l.erase(it); } else ++it; } } return 0; }
+#include "game/unit_events.h"
+
+extern "C" void func_0886BB80(BattleUnit *, int, int, int, int, int);
+extern "C" int func_0886BA10(BattleUnit *s){ if (s->events123C.size()) { List<UnitEvent123C>::iterator it = s->events123C.begin(); while (it != s->events123C.end()) { if ((*it).frame == s->frame) { UnitEvent123C e = *it; func_0886BB80(s, e.a, e.b, e.c, e.d, e.cond); it = s->events123C.erase(it); } else ++it; } } return 0; }

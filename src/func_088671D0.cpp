@@ -1,20 +1,7 @@
-#include "game/stl.h"
+#include "game/unit_events.h"
 
-namespace {
 
-struct Item {
-    int index;
-    unsigned char enabled;
-    int kind;
-    int extra;
-};
-struct Owner {
-    char pad[0x11E0];
-    List<Item> list;
-};
-}
-
-extern "C" void func_088671D0(Owner *owner, int index, unsigned char enabled, int kind, int extra)
+extern "C" void func_088671D0(BattleUnit *owner, int index, unsigned char enabled, int kind, int extra)
 {
     if (index < 0) {
         return;
@@ -26,10 +13,10 @@ extern "C" void func_088671D0(Owner *owner, int index, unsigned char enabled, in
         return;
     }
 
-    Item item;
-    item.index = index;
-    item.enabled = enabled;
-    item.kind = kind;
-    item.extra = extra;
-    owner->list.push_back(item);
+    UnitEvent11E0 item;
+    item.frame = index;
+    item.a = enabled;
+    item.b = kind;
+    item.cond = extra;
+    owner->events11E0.push_back(item);
 }

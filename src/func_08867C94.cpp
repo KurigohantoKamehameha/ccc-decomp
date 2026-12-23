@@ -1,45 +1,21 @@
-#include "game/stl.h"
+#include "game/unit_events.h"
 
-namespace {
 
-struct Item {
-    int index;
-    int value;
-    int f8;
-    int extra;
-    int flags;
-    int f14;
-    int f18;
-    float x;
-    float y;
-    float z;
-    unsigned char kind;
-};
-
-struct Owner {
-    char pad[0x98];
-    int current;
-    char gap[0x1154];
-    List<Item> list;
-};
-
-}
-
-extern "C" void func_0886C1CC(Owner *);
-extern "C" void func_08867C94(Owner *owner, int index, int value, int state, int extra)
+extern "C" void func_0886C1CC(BattleUnit *);
+extern "C" void func_08867C94(BattleUnit *owner, int index, int value, int state, int extra)
 {
     if (index < 0) {
         return;
     }
 
-    Item item;
-    item.index = index;
-    item.value = value;
-    item.extra = extra;
-    item.f18 = state;
+    UnitEffectEvent item;
+    item.frame = index;
+    item.id = value;
+    item.cond = extra;
+    item.slot = state;
     item.kind = 1;
-    owner->list.push_back(item);
-    if (index == owner->current) {
+    owner->effectEvents.push_back(item);
+    if (index == owner->frame) {
         func_0886C1CC(owner);
     }
 }

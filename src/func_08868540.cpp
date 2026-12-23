@@ -1,10 +1,3 @@
-#include "game/funcs.h"
-inline void *operator new(unsigned n){ return Mem_New(n); }
-inline void *operator new(unsigned, void *p){ return p; }
-struct NB { NB *next; NB *prev; };
-template<class T> struct Node : NB { T v; };
-struct It { NB *p; It(NB *q) : p(q) {} It(const It &o) : p(o.p) {} NB *node() const { return p; } };
-template<class T> struct List { NB *head; It end(){ return It(head); } It insert(It pos, const T &x){ Node<T> *n = (Node<T> *)::operator new(sizeof(Node<T>)); new (&n->v) T(x); NB *p = pos.node(); NB *q = p->prev; n->next = p; n->prev = q; q->next = n; p->prev = n; return It(n); } void push_back(const T &x){ insert(end(), x); } };
-struct Item { int a; float f; int c; };
-struct S { char pad[0x11FC]; List<Item> l; };
-extern "C" void func_08868540(struct S *s, int a, float f, int c){ if (a < 0 || f < 0.0f) return; Item it; it.a = a; it.f = f; it.c = c; s->l.push_back(it); }
+#include "game/unit_events.h"
+
+extern "C" void func_08868540(BattleUnit *s, int a, float f, int c){ if (a < 0 || f < 0.0f) return; UnitEvent11FC it; it.frame = a; it.f = f; it.cond = c; s->events11FC.push_back(it); }

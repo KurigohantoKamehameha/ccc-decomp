@@ -3,6 +3,10 @@
 
 #include "game/vec.h"
 
+#ifndef UNIT_LIST
+#define UNIT_LIST(type, name) int name
+#endif
+
 typedef struct EffectGroup {
     unsigned int flags[3];
 } EffectGroup;
@@ -42,13 +46,13 @@ typedef struct BattleUnit {
     char pad54[0x4];
     int skill;
     SkillParams params;
-    char pad98[0x4];
+    int frame;
     int f9C;
     char padA0[0x20];
     int fC0;
     int fC4;
     char padC8[0x20];
-    int fE8;
+    UNIT_LIST(UnitRequest, requests);
     int fEC;
     int fF0;
     int fF4;
@@ -104,36 +108,36 @@ typedef struct BattleUnit {
     int f11C8;
     int f11CC;
     int f11D0;
-    int f11D4;
-    int f11D8;
-    int f11DC;
-    int f11E0;
+    UNIT_LIST(UnitPattern, patterns);
+    UNIT_LIST(UnitCameraEvent, cameraEvents);
+    UNIT_LIST(UnitEvent11DC, events11DC);
+    UNIT_LIST(UnitEvent11E0, events11E0);
     unsigned char f11E4;
     char pad11E5[0x3];
-    int f11E8;
-    int f11EC;
-    int f11F0;
-    int f11F4;
-    int f11F8;
-    int f11FC;
-    int f1200;
-    int f1204;
-    int f1208;
-    int f120C;
-    int f1210;
-    int f1214;
-    int f1218;
-    int f121C;
-    int f1220;
-    int f1224;
-    int f1228;
-    int f122C;
-    int f1230;
-    int f1234;
-    int f1238;
-    int f123C;
-    int f1240;
-    int f1244;
+    UNIT_LIST(UnitEvent11E8, events11E8);
+    UNIT_LIST(UnitEvent11EC, events11EC);
+    UNIT_LIST(UnitEffectEvent, effectEvents);
+    UNIT_LIST(UnitEvent11F4, events11F4);
+    UNIT_LIST(UnitEvent11F8, events11F8);
+    UNIT_LIST(UnitEvent11FC, events11FC);
+    UNIT_LIST(UnitEvent1200, events1200);
+    UNIT_LIST(UnitHandEvent, handEvents);
+    UNIT_LIST(UnitWeaponEvent, weaponEvents);
+    UNIT_LIST(UnitEvent120C, events120C);
+    UNIT_LIST(UnitEvent1210, events1210);
+    UNIT_LIST(UnitEvent1214, events1214);
+    UNIT_LIST(UnitEvent1218, events1218);
+    UNIT_LIST(UnitEvent121C, events121C);
+    UNIT_LIST(UnitEvent1220, events1220);
+    UNIT_LIST(UnitEvent1224, events1224);
+    UNIT_LIST(UnitEvent1228, events1228);
+    UNIT_LIST(UnitEvent122C, events122C);
+    UNIT_LIST(UnitMoveEvent, moveEvents);
+    UNIT_LIST(UnitEvent1234, events1234);
+    UNIT_LIST(UnitEvent1238, events1238);
+    UNIT_LIST(UnitEvent123C, events123C);
+    UNIT_LIST(UnitTextEvent, textEvents);
+    UNIT_LIST(UnitEvent1244, events1244);
     unsigned char f1248;
     unsigned char ready;
     char pad124A[0x2];
@@ -186,8 +190,8 @@ typedef struct BattleUnit {
     int f136C;
     int f1370;
     int f1374;
-    int f1378;
-    int f137C;
+    UNIT_LIST(BattleFilePtr, files);
+    UNIT_LIST(UnitEffectHandle, effectHandles);
     int f1380;
     int f1384;
     char pad1388[0x8];

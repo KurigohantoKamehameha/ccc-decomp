@@ -1,30 +1,16 @@
-#include "game/stl.h"
+#include "game/unit_events.h"
 
-struct Event {
-    int key;
-    char text[0x60];
-    int value;
-    int extra;
-};
+extern "C" int func_0886BE64(BattleUnit *, const char *, int, int);
 
-struct EventOwner {
-    char pad00[0x98];
-    int current;
-    char pad9C[0x1240 - 0x9C];
-    List<Event> events;
-};
-
-extern "C" int func_0886BE64(EventOwner *, const char *, int, int);
-
-extern "C" int func_0886BCDC(EventOwner *owner)
+extern "C" int func_0886BCDC(BattleUnit *owner)
 {
-    if (owner->events.size()) {
-        List<Event>::iterator it = owner->events.begin();
-        while (it != owner->events.end()) {
-            if ((*it).key == owner->current) {
-                Event event = *it;
-                func_0886BE64(owner, event.text, event.value, event.extra);
-                it = owner->events.erase(it);
+    if (owner->textEvents.size()) {
+        List<UnitTextEvent>::iterator it = owner->textEvents.begin();
+        while (it != owner->textEvents.end()) {
+            if ((*it).frame == owner->frame) {
+                UnitTextEvent event = *it;
+                func_0886BE64(owner, event.text, event.value, event.cond);
+                it = owner->textEvents.erase(it);
             } else {
                 ++it;
             }
