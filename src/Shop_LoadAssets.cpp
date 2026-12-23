@@ -1,0 +1,93 @@
+extern "C" {
+struct Surf { char p[0x20]; int color; char q[4]; int f28; char r[8]; int f34, f38; char t[0x14]; void Or(int f) { f34 |= f; } void SetL(int l) { f28 = l; } void SetF(int l) { f38 = l; } };
+struct Bind { const char *name; int id; };
+struct Ref { int a, b; void *f8, *fC; int f10; };
+struct S { char p[0x44]; void *vt; char q[8]; char ind[0x60]; char fB0[0x30]; char fE0[0x130]; char f210[0xC], f21C[0xC], f228[0x18]; char l240[0x60], l2A0[0x60]; Surf a300[3], a3F0[2], a490[7], a6C0[7], a8F0[7], aB20[2], aBC0[2], aC60; char seq[0x74]; char fD24[0xC]; char bar[0x90]; int fDC0, fDC4, fDC8, fDCC, fDD0; unsigned char fDD4, fDD5, fDD6, fDD7, fDD8, fDD9; void Init(int m, unsigned char a = 1, unsigned char b = 1) { fDD0 = m; fDD4 = a; fDD5 = b; } void Mode(int m) { fDD0 = m; } void Flags(bool a, bool b) { fDD4 = a; fDD5 = b; } };
+extern int D_08A2CAE8[1]; extern const char D_089BA5B0[1], D_089BA5D0[1], D_089BA5F0[1], D_089BA608[1], D_089BA620[1], D_089BA63C[1], D_089BA654[1], D_089BA390[1]; extern Ref D_08B65598; extern void *g_Sound, *D_08A29A48; extern Bind D_089BA690[2], D_089BA818[29]; extern const char *D_08A28FE4[1], *D_08A28FE8[16]; extern int D_08A29338, D_08A2933C, D_089BB8A8;
+void *List_Init(S *, int); void *Layout_Ctor(void *); void *func_088BA844(void *, unsigned int, int, int, int); void *func_08873C34(void *); void *func_088BB8C4(void *); void *ShopSlot_Init(void *); void *Layout_Init(void *); void *Surface_Ctor(void *); void *__vec_new(void *, int, int, void *(*)(void *)); void *func_089A39E8(void *); void *FileBuf_Ctor(void *); void *func_0889C9AC(void *); int LayoutRes_Load(const char *, int, int); int func_088B988C(int); int ResTable_Add(const char *, int); int TexBank_Load(const char *, int, int); int FileRef_Load(const char *, int *, int *); void Sound_LoadBank(void *, int); void *File_Load(const char *, int, unsigned int *, int, int, int); void List_PushBack(void *, S *); void func_0890F160(S *, int); void FileRef_Set(void *, int, int); void Layout_Setup(void *, int, int, int, unsigned char, unsigned char); void Layout_SetPartNamed(void *, const char *, int); void func_088B6E48(void *, const char *, int); void Layout_SetFlags(void *, int); void func_088A86F8(S *); void Surface_SetResource(Surf *, int); void func_0889CAA4(void *, float, float, int, int, float, int, int); void MenuIndicator_Init(void *); int Var_Get(int); void func_088AC744(S *); void func_089A3BA4(void *, const char *, int);
+}
+inline int NoAlpha(int c) { return ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
+inline void Setup(Surf *v, int id, int layer, int vis = 1) { Surface_SetResource(v, id); v->f28 = layer; v->f38 = vis; v->color = NoAlpha(v->color); }
+inline void SetupB(Surf *v, int id, int layer, bool vis = true) { Surface_SetResource(v, id); v->f38 = vis; v->f28 = layer; v->color = NoAlpha(v->color); }
+extern "C" S *Shop_LoadAssets(S *s)
+{
+    List_Init(s, 0);
+    s->vt = D_08A2CAE8;
+    Layout_Ctor(s->ind);
+    func_088BA844(s->fB0, 0xC0000000, 6, 0, 0);
+    func_08873C34(s->fE0);
+    func_088BB8C4(s->f210);
+    func_088BB8C4(s->f21C);
+    ShopSlot_Init(s->f228);
+    Layout_Init(s->l240);
+    Layout_Init(s->l2A0);
+    __vec_new(s->a300, 3, 0x50, Surface_Ctor);
+    __vec_new(s->a3F0, 2, 0x50, Surface_Ctor);
+    __vec_new(s->a490, 7, 0x50, Surface_Ctor);
+    __vec_new(s->a6C0, 7, 0x50, Surface_Ctor);
+    __vec_new(s->a8F0, 7, 0x50, Surface_Ctor);
+    __vec_new(s->aB20, 2, 0x50, Surface_Ctor);
+    __vec_new(s->aBC0, 2, 0x50, Surface_Ctor);
+    Surface_Ctor(&s->aC60);
+    func_089A39E8(s->seq);
+    FileBuf_Ctor(s->fD24);
+    func_0889C9AC(s->bar);
+s->fDC0 = 0;
+s->fDC4 = 0;
+s->fDC8 = 0;
+s->fDCC = 0;
+s->fDD6 = 0;
+s->fDD7 = 0;
+s->fDD8 = 0;
+s->fDD9 = 0;
+s->fDD0 = 4;
+    s->fDD4 = 1;
+    s->fDD5 = 1;
+    if (!LayoutRes_Load(D_089BA5B0, 0x403, 1)) return s;
+    if (!LayoutRes_Load(D_089BA5D0, 0x404, 1)) return s;
+    if (!func_088B988C(0x403)) return s;
+    if (!func_088B988C(0x404)) return s;
+    if (!ResTable_Add(D_089BA5F0, 0x402)) return s;
+    if (!ResTable_Add(D_089BA608, 0x403)) return s;
+    if (!TexBank_Load(D_089BA620, 0x130, 0)) return s;
+    if (!FileRef_Load(D_089BA63C, &D_08B65598.a, &D_08B65598.b)) return s;
+    Sound_LoadBank(g_Sound, 6);
+    unsigned int size = 0;
+    void *buf = File_Load(D_089BA654, 0, &size, -1, 0, 0);
+    if (buf) {
+        D_08B65598.f8 = buf;
+        D_08B65598.fC = buf;
+        D_08B65598.f10 = size / 0x1C;
+    }
+    List_PushBack(D_08A29A48, s);
+    func_0890F160(s, 7);
+    FileRef_Set(s->fD24, D_08B65598.a, D_08B65598.b);
+    Layout_Setup(s->l240, 0x403, 0x402, 0x130, 0, 1);
+    Layout_Setup(s->l2A0, 0x404, 0x403, 0x130, 0, 1);
+    for (unsigned int i = 0; i < 2; i++) Layout_SetPartNamed(s->l240, D_089BA690[i].name, D_089BA690[i].id);
+    for (unsigned int i = 0; i < 29; i++) Layout_SetPartNamed(s->l2A0, D_089BA818[i].name, D_089BA818[i].id);
+    for (unsigned int i = 0; i < 1; i++) func_088B6E48(s->l240, D_08A28FE4[i], 0);
+    for (unsigned int i = 0; i < 16; i++) func_088B6E48(s->l2A0, D_08A28FE8[i], 0);
+    Layout_SetFlags(s->l240, D_08A29338);
+    Layout_SetFlags(s->l240, D_08A2933C);
+    Layout_SetFlags(s->l2A0, D_08A29338);
+    func_088A86F8(s);
+    for (int i = 0; i < 3; i++) Setup(&s->a300[i], 0x1340005, 14);
+    for (int i = 0; i < 2; i++) Setup(&s->a3F0[i], 0x1340004, 14);
+    for (int i = 0; i < 7; i++) {
+        Setup(&s->a490[i], 0x1340042, 14);
+        Setup(&s->a6C0[i], 0x1340006, 14);
+Surf *v = &s->a8F0[i]; SetupB(v, 0x1340058, 13); v->f34 |= D_089BB8A8;
+    }
+    for (int i = 0; i < 2; i++) {
+        Setup(&s->aB20[i], 0x1340006, 14);
+        Setup(&s->aBC0[i], 0x134000E, 14);
+    }
+    Setup(&s->aC60, 0x1340004, 14);
+    func_0889CAA4(s->bar, 133.0f, 133.0f, 0xFF92C928, 0xFF293E00, 0.0f, 1, 14);
+    MenuIndicator_Init(s->ind);
+    s->fDC4 = Var_Get(1);
+    func_088AC744(s);
+    func_089A3BA4(s->seq, D_089BA390, 0);
+    return s;
+}
