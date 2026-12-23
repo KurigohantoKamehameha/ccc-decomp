@@ -13,7 +13,7 @@ code is on each side. "Unnamed fields" counts names such as `f1C`, once per file
 | A4 | 08858000-08871600 | Battle HUD and battle units | 176 | 132 | 380 | |
 | A5 | 08871600-0888D75C | Menu screens: advice to main menu | 281 | 180 | 454 | |
 | A6 | 0888D75C-088B6300 | Menu screens: mission to status menu | 373 | 272 | 657 | |
-| A7 | 088B6300-088BD700 | 2D layout framework | 218 | 122 | 182 | |
+| A7 | 088B6300-088BD700 | 2D layout framework | 218 | 122 | 182 | in progress |
 | | | **Total** | **2150** | **1338** | **4065** | |
 
 ## Range B: 0x088BD700-0x089A67AC (lepoissonauchocolat)
