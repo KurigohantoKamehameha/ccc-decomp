@@ -853,6 +853,14 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - The position of float parameters in a prototype changes the order of argument setup: `(..., int n, float
   x, float y, int a, int b)` and `(..., int n, int a, int b, float x, float y)` use the same registers
   but are scheduled differently at the call (Text_DrawGlyphs).
+- Loops over two arrays: `s[i]` / `d[i]` with `for (int i = 0; ...)` declared in the loop give `i` the first
+  free register and copy the array pointers in front of the loop (`move t1,a2`); `s++; d++` with one
+  shared `i` does not. A switch with several such loops is best scored loop by loop, since each loop is
+  allocated on its own (func_088E8C98).
+- `((int *)d)[i] = 0` shares the pointer of `d[i].r`, `*(int *)&d[i] = 0` makes a second one.
+- Reading bitfields inline in every expression (`(s[i] >> 5 & 0x1F) * 0.587f`, again in the next formula)
+  instead of through `float g = ...` locals interleaves the conversions with the first products; the
+  order in which integer locals are declared (r, b, g) picks their registers (func_088E8C98).
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
