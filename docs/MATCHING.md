@@ -877,6 +877,11 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - `lwc1` x, y, z into three registers followed by the three `swc1` is a constructor or setter taking three floats
   (`Vec4 p(e->pos.x, e->pos.y, e->pos.z)`); member-by-member copies interleave the loads and stores.
 
+- A second assignment to a local that is otherwise assigned once changes the first scheduling pass even in blocks
+  that never touch it, and can emit no code of its own. `func_08901A4C` was two instructions off in an unrelated
+  block until `model = o->model;` was repeated before its next use (a dead `model = 0;` has the same effect). Try it
+  for every local when only instruction order differs.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
