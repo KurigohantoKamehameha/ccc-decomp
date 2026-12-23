@@ -1,2 +1,2 @@
-extern "C" int D_08A29438;
-extern "C" int HuntingGet_IsOpen(void){ return D_08A29438 != 0; }
+extern "C" int g_HuntingGet;
+extern "C" int HuntingGet_IsOpen(void){ return g_HuntingGet != 0; }

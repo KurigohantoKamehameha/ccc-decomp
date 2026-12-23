@@ -1,6 +1,6 @@
 typedef struct Key { char pad00[0x8]; unsigned short r, g, b, a; } Key;
 typedef struct Obj { char pad00[0x20]; unsigned char r, g, b, a; } Obj;
-extern float D_08AEFED4;
+extern float g_ParticleStep;
 Key *KeyAnim_Advance(Obj *, int, int, float);
 float KeyAnim_GetRatio(Obj *, int, int);
 static inline float Lerp(float a, float b, float t) { return (b - a) * t + a; }
@@ -14,7 +14,7 @@ static inline void SetColor(Obj *s, float r, float g, float b, float a)
 }
 void ColorAnim_Update(Obj *s, int frame)
 {
-    Key *k = KeyAnim_Advance(s, frame, 0x10, D_08AEFED4);
+    Key *k = KeyAnim_Advance(s, frame, 0x10, g_ParticleStep);
     float t;
     unsigned char r, g, b, a;
     if (!k) return;

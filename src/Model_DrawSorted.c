@@ -2,7 +2,7 @@ typedef struct Obj { unsigned int flags; char pad4[0x3C]; float mtx[16]; char pa
 typedef struct StateCmd { int op; int state; unsigned char on; } StateCmd;
 typedef struct FogCmd { int op; int color; float fogNear; float fogFar; } FogCmd;
 typedef struct CallCmd { int op; int list; } CallCmd;
-extern int *D_08B64DE0;
+extern int *g_RenderQueue;
 int ModelClip_Draw(Obj *);
 void Model_UpdateDrawLists(Obj *);
 void Model_QueueDraw(Obj *);
@@ -13,30 +13,30 @@ void func_08996744(int);
 void sceGuCallList(int);
 static inline void PutFog(float n, float f, int color)
 {
-    FogCmd *k = (FogCmd *)*D_08B64DE0;
+    FogCmd *k = (FogCmd *)*g_RenderQueue;
     k->op = 4;
     k->color = color;
     k->fogNear = n;
     k->fogFar = f;
-    *D_08B64DE0 += 0x10;
-    *(int *)*D_08B64DE0 = 0;
+    *g_RenderQueue += 0x10;
+    *(int *)*g_RenderQueue = 0;
 }
 static inline void PutState(int state, unsigned char on)
 {
-    StateCmd *k = (StateCmd *)*D_08B64DE0;
+    StateCmd *k = (StateCmd *)*g_RenderQueue;
     k->op = 0xA;
     k->state = state;
     k->on = on;
-    *D_08B64DE0 += 0xC;
-    *(int *)*D_08B64DE0 = 0;
+    *g_RenderQueue += 0xC;
+    *(int *)*g_RenderQueue = 0;
 }
 static inline void PutCall(int list)
 {
-    CallCmd *k = (CallCmd *)*D_08B64DE0;
+    CallCmd *k = (CallCmd *)*g_RenderQueue;
     k->op = 0x1E;
     k->list = list;
-    *D_08B64DE0 += 8;
-    *(int *)*D_08B64DE0 = 0;
+    *g_RenderQueue += 8;
+    *(int *)*g_RenderQueue = 0;
 }
 void Model_DrawSorted(Obj *o)
 {
@@ -52,16 +52,16 @@ void Model_DrawSorted(Obj *o)
                 PutState(7, 1);
                 PutFog(o->fogNear, o->fogFar, o->fogColor);
             }
-            c = (int *)*D_08B64DE0;
+            c = (int *)*g_RenderQueue;
             c[0] = 0x12;
             sceVfpuMemcpy(c + 4, o->mtx, 0x40);
-            *D_08B64DE0 += 0x50;
-            *(int *)*D_08B64DE0 = 0;
+            *g_RenderQueue += 0x50;
+            *(int *)*g_RenderQueue = 0;
             PutCall(o->dl);
-            c = (int *)*D_08B64DE0;
+            c = (int *)*g_RenderQueue;
             c[0] = 0x13;
-            *D_08B64DE0 += 4;
-            *(int *)*D_08B64DE0 = 0;
+            *g_RenderQueue += 4;
+            *(int *)*g_RenderQueue = 0;
         } else {
             sceGuSetMatrix(2, o->mtx);
             func_08996744(0);

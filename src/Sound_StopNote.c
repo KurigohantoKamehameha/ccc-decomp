@@ -1,9 +1,9 @@
 typedef struct Ch { char p[0x10]; int note; char p14[4]; int h; int fade; float t; float step; unsigned char busy; char q[7]; unsigned char vol; unsigned char dst; unsigned char src; char r; } Ch;
-extern char *D_08A29A98;
+extern char *g_SeVoices;
 int SeVoice_Find(int);
 int sceSsNoteOff(int, int, int);
 int func_0899B6F8(int);
-#define CH(o) ((Ch *)(D_08A29A98 + (o)))
+#define CH(o) ((Ch *)(g_SeVoices + (o)))
 void Sound_StopNote(int id, int n)
 {
     int i = SeVoice_Find(id);

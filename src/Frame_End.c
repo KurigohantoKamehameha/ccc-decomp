@@ -1,9 +1,9 @@
 #include "game/funcs.h"
 #include "game/save.h"
 typedef struct Fx { int d[6]; } Fx;
-extern unsigned char D_08A2B65A;
-extern unsigned char D_08A2B658;
-extern void *D_08A29B10;
+extern unsigned char g_EffectsBeforeUi;
+extern unsigned char g_FrameInterval;
+extern void *g_SystemDialog;
 extern void EffectSystem_DrawFront(void);
 extern void EffectSystem_DrawBack(void);
 extern void EffectSystem_DrawOverlay(void);
@@ -27,7 +27,7 @@ void Frame_End(void)
 {
     Gfx_FlushDisplayLists();
     EffectSystem_DrawFront();
-    if (D_08A2B65A) {
+    if (g_EffectsBeforeUi) {
         EffectSystem_DrawBack();
         EffectSystem_DrawOverlay();
     }
@@ -46,13 +46,13 @@ void Frame_End(void)
     }
     ScreenFilter_Draw(0);
     GfxCmd_FlushFront();
-    if (!D_08A2B65A)
+    if (!g_EffectsBeforeUi)
         EffectSystem_DrawBack();
     ScreenBreak_Draw();
     Gfx_FinishList();
     func_0883FCB0();
-    Gfx_WaitVblank(D_08A2B658);
-    SystemDialog_UpdateDialogs(D_08A29B10);
+    Gfx_WaitVblank(g_FrameInterval);
+    SystemDialog_UpdateDialogs(g_SystemDialog);
     {
         void *p = InstallTask_Get();
         if (p)

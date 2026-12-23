@@ -9,11 +9,11 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08B6C970;
+extern M2C_UNK g_ScreenBreak;
 
 void ScreenFx_Stop(void) {
-    M2C_FIELD(&D_08B6C970, s8 *, 4) = 0;
-    M2C_FIELD(&D_08B6C970, s8 *, 4) = (s8) (M2C_FIELD(&D_08B6C970, s8 *, 4) | 0x10);
+    M2C_FIELD(&g_ScreenBreak, s8 *, 4) = 0;
+    M2C_FIELD(&g_ScreenBreak, s8 *, 4) = (s8) (M2C_FIELD(&g_ScreenBreak, s8 *, 4) | 0x10);
 }
 
 #ifdef __cplusplus

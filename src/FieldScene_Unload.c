@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/field_scene.h"
-extern int D_08A27468;
+extern int g_Camera;
 void func_08872004(void);
 void AreaShape_DeleteAll(void);
 void FieldObj_DeleteAll(void);
@@ -61,7 +61,7 @@ void FieldScene_Unload(FieldScene *m)
     ScreenFilter_Clear();
     EffectSystem_Close();
     GameState_Set(0);
-    func_0882BF14(D_08A27468);
+    func_0882BF14(g_Camera);
     m->f48 = 0;
     m->f74 = 0;
     m->f160 = -1;

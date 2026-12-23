@@ -5,11 +5,11 @@ struct Fade { int mode; float value; float step; int target; };
 struct Sound { int f0; struct Chan ch[2]; struct Fade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[8]; struct Mat44A view; unsigned char v0; unsigned char v1; };
 extern "C" {
 extern struct Mat44A D_08B64E10;
-extern unsigned char D_08ADFB90[1];
+extern unsigned char g_SoundChannelStarted[1];
 extern int D_08ADFB94[1];
 extern struct Chan D_08ADFB9C[1];
 extern struct Fade D_08ADFC1C[1];
-extern char *D_08A27468;
+extern char *g_Camera;
 struct Mat44A *Camera_GetListenerMatrix(void *);
 int At3_IsPlaying(int);
 int Sound_GetStopTimeAt3(int);
@@ -26,7 +26,7 @@ inline void SetVolume(struct Sound *s, int ch, int vol) { At3_SetVolume(ch, (int
 inline int Lerp(const int &a, const int &b, const float &t) { return (int)((float)a + (float)(b - a) * t); }
 extern "C" void Sound_Update(struct Sound *s) {
     struct Mat44A view = D_08B64E10;
-    if (D_08A27468) view = *Camera_GetListenerMatrix(D_08A27468 + 0x50);
+    if (g_Camera) view = *Camera_GetListenerMatrix(g_Camera + 0x50);
     s->view = view;
     int n = 0;
     for (int i = 0; i < 0x32F6; i++) {
@@ -71,10 +71,10 @@ extern "C" void Sound_Update(struct Sound *s) {
         if (n >= 2) break;
     }
     for (int i = 0; i < 2; i++) {
-        if (D_08ADFB90[i] && !At3_IsPlaying(i)) {
+        if (g_SoundChannelStarted[i] && !At3_IsPlaying(i)) {
             s->ch[i] = D_08ADFB9C[i];
             s->fade[i] = D_08ADFC1C[i];
-            D_08ADFB90[i] = 0;
+            g_SoundChannelStarted[i] = 0;
             if (Sound_PlayAt3(&s->ch[i]) >= 0) {
                 if (s->fade[i].mode == 0) At3_SetVolume(i, 0);
                 s->ids[D_08ADFB94[i]] = i;

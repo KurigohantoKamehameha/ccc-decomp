@@ -10,7 +10,7 @@ struct Me { char p[0xC]; int kind; char p10[0xC]; int f1C; char q[0x20]; int f40
 struct State { int f0, f4; };
 struct Pad { char p[0x54]; int f54; int Idle() const { return (unsigned char)(f54 == 0); } };
 extern "C" {
-extern Node D_08B64DF8; extern State g_GameState; extern Pad g_Pad;
+extern Node g_AreaShapeList; extern State g_GameState; extern Pad g_Pad;
 void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); float Vfpu_Sqrtf(float);
 Scr *Field_GetScript(void);
 int BgField_GetDesign(void);
@@ -90,7 +90,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
             }
         }
     }
-    for (Node *n = D_08B64DF8.next; n != &D_08B64DF8; n = n->next)
+    for (Node *n = g_AreaShapeList.next; n != &g_AreaShapeList; n = n->next)
     {
         Obj *o = n->obj;
         if (o->f0 & 1)

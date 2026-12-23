@@ -72,7 +72,7 @@ struct Pl {
 struct FieldCfg { char p[0xC]; Pl *player; };
 struct Hit { char p[0xE8]; void *fE8; };
 struct Sub35 { char p[0x1C]; unsigned int f1C; char p20[0x38 - 0x20]; int f38; };
-extern "C" FieldCfg D_08B5D290;
+extern "C" FieldCfg g_ScriptContext;
 extern "C" void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);
 extern "C" void Vfpu_Vec3Normalize(Vec *, const Vec3WA *);
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -129,7 +129,7 @@ extern "C" int func_08822230(Pl *p, Pl *q);
 extern "C" int func_08821F2C(int a);
 extern "C" int FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
 extern "C" void func_08816DDC(unsigned char a);
-#define PL (D_08B5D290.player)
+#define PL (g_ScriptContext.player)
 inline int PickId(int k) { int id = 0x11F4004; if (k == 0x61 || k == 0x70) id = 0x11F4005; return id; }
 inline void GetNodeR(Pl *t, int k, Vec3WA &o, float a, float b, float c) { func_088223E0(t, k, &o, a, b, c); }
 inline float Arg(Script *s, int k) { return ((float *)s->pc)[k]; }

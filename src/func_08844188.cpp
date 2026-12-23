@@ -8,10 +8,10 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 void CamBank_Delete(void *);
-extern void *D_08A27468;
+extern void *g_Camera;
 
 void func_08844188(void *arg0) {
-    M2C_FIELD(D_08A27468, s32 *, 0x55C) = 0;
+    M2C_FIELD(g_Camera, s32 *, 0x55C) = 0;
     CamBank_Delete(M2C_FIELD(arg0, void **, 0x12EC));
 }
 

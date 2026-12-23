@@ -4,7 +4,7 @@
 typedef struct Scr { char pad[0x44]; int owner; char pad2[0xD4 - 0x48]; void *parent; char pad3[0xE0 - 0xD8]; } Scr;
 typedef struct Task { char d[0x1E0]; } Task;
 
-extern char D_08A2D178[];
+extern char ScriptTask_vtable[];
 extern void ListLink_Init(void *);
 extern void *__vec_new(void *, int, int, void *);
 extern void *memset(void *, int, unsigned int);
@@ -13,7 +13,7 @@ ScriptTask *ScriptTask_Ctor(ScriptTask *m, int count, int nscr, int ntask)
     int i;
     int j;
     List_Init(m, 0);
-    m->vtable = D_08A2D178;
+    m->vtable = ScriptTask_vtable;
     Script_Init(m->f50);
     ListLink_Init(m->f130);
     m->f48 = 0x100;

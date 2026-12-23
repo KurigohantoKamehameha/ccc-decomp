@@ -1,3 +1,3 @@
-extern "C" void* D_08A2B640;
+extern "C" void* g_GameOver;
 extern "C" int GameOver_LoadIfReady(void*);
-extern "C" int GameOver_UpdateOpen(void){ if (D_08A2B640) return GameOver_LoadIfReady(D_08A2B640); return 0; }
+extern "C" int GameOver_UpdateOpen(void){ if (g_GameOver) return GameOver_LoadIfReady(g_GameOver); return 0; }

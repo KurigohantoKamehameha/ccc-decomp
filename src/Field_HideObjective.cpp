@@ -7,14 +7,14 @@ extern "C" {
 #endif
 int func_088939A8(void);
 int func_08893A0C(void *);
-extern s32 D_08A2B630;
-extern s32 D_08A2B634;
-extern s32 D_08A2B638;
+extern s32 g_ObjectiveTimerState;
+extern s32 g_ObjectiveTimerCount;
+extern s32 g_ObjectiveTimerLimit;
 
 void Field_HideObjective(void) {
-    D_08A2B634 = 0;
-    D_08A2B638 = 0;
-    D_08A2B630 = 0;
+    g_ObjectiveTimerCount = 0;
+    g_ObjectiveTimerLimit = 0;
+    g_ObjectiveTimerState = 0;
     func_08893A0C(func_088939A8());
 }
 

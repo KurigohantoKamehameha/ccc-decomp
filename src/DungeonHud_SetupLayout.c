@@ -13,7 +13,7 @@ typedef struct {
     char f164[0x10];
 } Obj;
 
-extern void *D_08A29A48;
+extern void *g_TaskList;
 extern char D_089BBD98[1];
 extern char D_089BBDBC[1];
 extern char D_089BBDCC[1];
@@ -102,7 +102,7 @@ void DungeonHud_SetupLayout(Obj *s) {
         Mob_SetPartFrame(s->f4C->f04, p, 0x134);
         Mob_SetPartImage(s->f4C->f04, p, 0, 0x134000C);
     }
-    List_PushBack(D_08A29A48, s);
+    List_PushBack(g_TaskList, s);
     Task_SetPriority(s, 7);
     Task_SetEnabled(s, 0);
 }

@@ -6,7 +6,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 extern int D_089B5388;
-extern int D_08A29A48;
+extern int g_TaskList;
 extern int D_08A2C678;
 undefined4 * FileBuf_Ctor(undefined4 *param_1);
 undefined4 func_08878F40(undefined4 param_1);
@@ -32,7 +32,7 @@ int func_0887944C(int param_1)
   FileBuf_Ctor(param_1 + 0x1c4);
   *(undefined4 *)(param_1 + 0x1d0) = 0xffffffff;
   *(undefined4 *)(param_1 + 0x1d4) = 0;
-  List_PushBack(D_08A29A48,param_1);
+  List_PushBack(g_TaskList,param_1);
   Task_SetPriority(param_1,7);
   Gallery_SetState(param_1 + 0x100,&D_089B5388,0);
   func_08893FE4(1);

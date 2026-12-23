@@ -15,7 +15,7 @@ typedef struct Sound {
     char pad3[0x19C80 - 0x19C68];
     void *vt;
 } Sound;
-extern void *D_08A2D098[];
+extern void *Sound_vtable[];
 extern Sound *g_Sound;
 void bzero(void *, int);
 void Sound_Init(Sound *);
@@ -23,7 +23,7 @@ Sound *Sound_Ctor(Sound *s)
 {
     Node *n;
     
-    s->vt = D_08A2D098;
+    s->vt = Sound_vtable;
     s->list = 0;
     n = Mem_New(sizeof(Node));
     n->next = n;

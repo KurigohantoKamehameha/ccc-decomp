@@ -6,7 +6,7 @@ struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 struct State { int f0, f4; char p8[0x14]; int f1C; };
 struct Cam { char p[0x330]; Vec3WA f330, f340; char p350[0x6C]; int f3BC; };
 extern "C" {
-extern Group g_ActorMgr[4]; extern State g_GameState; extern Cam *D_08A27468; extern int D_08A29758; extern const double D_089AF150;
+extern Group g_ActorMgr[4]; extern State g_GameState; extern Cam *g_Camera; extern int g_FrameIndex; extern const double D_089AF150;
 bool CharaRes_AllReady(void); void FieldObj_UpdateAll(void); void func_0881644C(void); void func_08816138(void); int func_08805724(void);
 void func_0882AE64(Actor *); void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void); void func_08817134(void);
 Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void Shadow_BeginPass(void); void Shadow_EndPass(void); void func_0880AA50(Actor *);
@@ -38,10 +38,10 @@ extern "C" void Proc_UpdateCollisions(void)
     }
     FieldObj_CollidePairs(); FieldObj_CollideActors(); func_08817134();
     Vec3WA t, pos, center, look; Vec3WA *pt = &t;
-    { t.x = D_08A27468->f340.x; t.y = D_08A27468->f340.y; t.z = D_08A27468->f340.z; look = t; }
-    Actor *p = Actor_FindByKind(D_08A27468->f3BC);
+    { t.x = g_Camera->f340.x; t.y = g_Camera->f340.y; t.z = g_Camera->f340.z; look = t; }
+    Actor *p = Actor_FindByKind(g_Camera->f3BC);
     if (p) Actor_GetPos(p, &center);
-    else { Vec3WA t; Vec3WA *pt = &t; t.x = D_08A27468->f330.x; t.y = D_08A27468->f330.y; t.z = D_08A27468->f330.z; center = t; }
+    else { Vec3WA t; Vec3WA *pt = &t; t.x = g_Camera->f330.x; t.y = g_Camera->f330.y; t.z = g_Camera->f330.z; center = t; }
     if (!(g_GameState.f4 & 0x40) || (g_GameState.f4 & 0x80)) Shadow_BeginPass();
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].head;
@@ -100,7 +100,7 @@ extern "C" void Proc_UpdateCollisions(void)
             if (!((Eff *)a->effect)) continue;
             bool draw = false;
             if (a->kind == 0) draw = true;
-            else if ((D_08A29758 + a->kind) % 10 == 0 || !(((Eff *)a->effect)->f0 & 1)) draw = true;
+            else if ((g_FrameIndex + a->kind) % 10 == 0 || !(((Eff *)a->effect)->f0 & 1)) draw = true;
             else if ((a->fA80 & 3) || (a->flags & 8) || a->action) draw = true;
             if (!draw && !(a->flags & 0x1000000)) continue;
             float al = a->resource.alpha / 255.0f;
@@ -110,7 +110,7 @@ extern "C" void Proc_UpdateCollisions(void)
             SetAlpha(a, al);
         }
     }
-    func_0882C4F0(D_08A27468, 0);
+    func_0882C4F0(g_Camera, 0);
     if (!(g_GameState.f4 & 0x40) || (g_GameState.f4 & 0x80)) Shadow_EndPass();
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].head;

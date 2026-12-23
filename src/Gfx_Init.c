@@ -10,10 +10,10 @@ typedef struct {
     float f0C;
     float f10;
 } Light;
-extern char D_08A2E900[1];
+extern char g_GuDisplayList[1];
 extern float D_08A29734;
 extern float D_08A29738;
-extern char D_08AAF140[1];
+extern char g_ViewMatrix[1];
 extern void RenderQueue_Init(void);
 extern void Gfx_InitMatrixStack(void);
 extern void sceGuInit(void);
@@ -51,7 +51,7 @@ void Gfx_Init(void) {
     RenderQueue_Init();
     Gfx_InitMatrixStack();
     sceGuInit();
-    sceGuStart(0, D_08A2E900, 0x80000);
+    sceGuStart(0, g_GuDisplayList, 0x80000);
     sceGuDrawBuffer(1, 0, 0x200);
     func_0899682C(0x1E0, 0x110, (void *)0x44000, 0x200);
     sceGuDepthBuffer((void *)0x88000, 0x200);
@@ -85,8 +85,8 @@ void Gfx_Init(void) {
     sceGuFog(14.5f, 25.0f, 0xFFFFFF);
     sceGuAmbient(0xFF9B9B9B);
     sceGuAmbientColor(0x808080);
-    Vfpu_Mat4Identity(D_08AAF140);
-    Gfx_SetViewMatrix(D_08AAF140);
+    Vfpu_Mat4Identity(g_ViewMatrix);
+    Gfx_SetViewMatrix(g_ViewMatrix);
     Gfx_SetPerspective(0.7853982f, 480.0f, 272.0f, D_08A29734, D_08A29738);
     func_08996DD4(0);
     func_08996DF8(0);

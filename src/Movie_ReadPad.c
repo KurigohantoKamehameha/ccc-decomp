@@ -12,17 +12,17 @@ typedef struct MovieState {
 } MovieState;
 extern unsigned int D_08A2A168;
 extern unsigned int D_08A2A16C;
-extern MovieState D_08B6C740;
+extern MovieState g_MoviePlayback;
 int sceCtrlReadBufferPositive(SceCtrlData *, int);
 int Movie_ReadPad(void) {
     SceCtrlData pad;
     D_08A2A168 = D_08A2A16C;
     sceCtrlReadBufferPositive(&pad, 1);
     D_08A2A16C = pad.Buttons;
-    if (D_08B6C740.f0 == 0) {
+    if (g_MoviePlayback.f0 == 0) {
         if ((D_08A2A16C & ~D_08A2A168) & 8) {
-            D_08B6C740.f0 = 1;
-            D_08B6C740.f4 = 0;
+            g_MoviePlayback.f0 = 1;
+            g_MoviePlayback.f4 = 0;
         }
     }
     return 0;

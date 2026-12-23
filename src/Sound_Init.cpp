@@ -4,7 +4,7 @@ struct Sound { struct Chan ch[2]; int pad80; struct Fade fade[2]; int notes[0xF1
 extern "C" {
 int SoundSystem_Init(void);
 void List_ClearNoFail_089A51C0(struct Sound *);
-extern char D_08ADFB90[2];
+extern char g_SoundChannelStarted[2];
 void Sound_Init(struct Sound *s) {
     int i;
     SoundSystem_Init();
@@ -13,7 +13,7 @@ void Sound_Init(struct Sound *s) {
         s->ch[i].f14 = -1;
         s->ch[i].f18 = -1;
         s->ch[i].at3 = -1;
-        D_08ADFB90[i] = 0;
+        g_SoundChannelStarted[i] = 0;
         s->fade[i].mode = 2;
         s->fade[i].value = 0.0f;
         s->fade[i].step = 0.0f;

@@ -8,7 +8,7 @@ typedef struct { char p[0xC]; int fC; char p10[0x1C - 0x10]; unsigned int f1C; c
 
 
 typedef struct { char p[0xC]; float fC; } Obj;
-extern FieldCfg D_08B5D290;
+extern FieldCfg g_ScriptContext;
 extern void *g_Sound;
 unsigned int strlen(const char *s);
 void *Actor_FindByKind(int k);
@@ -104,7 +104,7 @@ int *ScriptOp_Field(Script *s)
         s->pc += 2;
         break;
     case 5:
-        if (D_08B5D290.fC) BgField_CheckTraps(D_08B5D290.fC);
+        if (g_ScriptContext.fC) BgField_CheckTraps(g_ScriptContext.fC);
         s->pc = s->pc + 1;
         break;
     case 6: {
@@ -173,9 +173,9 @@ int *ScriptOp_Field(Script *s)
         act = Actor_FindByName(s->pc);
         o = 0;
         if (act) o = FieldEffect_Attach(act, x, y, z, -1.0f);
-        if (o && (D_08B5D290.f1C & 0x20)) o->fC = (float)D_08B5D290.f88;
-        D_08B5D290.f88 = 0;
-        D_08B5D290.f1C &= ~0x20;
+        if (o && (g_ScriptContext.f1C & 0x20)) o->fC = (float)g_ScriptContext.f88;
+        g_ScriptContext.f88 = 0;
+        g_ScriptContext.f1C &= ~0x20;
         SKIP();
         break;
     }

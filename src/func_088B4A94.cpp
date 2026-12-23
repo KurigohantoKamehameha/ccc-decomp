@@ -14,7 +14,7 @@ struct Shop {
     int mob1;
 };
 extern "C" Shop *D_08A291F8;
-extern "C" Camera *D_08A27468;
+extern "C" Camera *g_Camera;
 extern "C" void *g_Sound;
 extern "C" int D_08A29208;
 extern "C" int D_08A29200;
@@ -32,16 +32,16 @@ extern "C" void func_0896C324(int);
 extern "C" void func_088B4A94(void)
 {
     if (!D_08A291F8) return;
-    func_0882FBE0(D_08A27468, 1, 0);
+    func_0882FBE0(g_Camera, 1, 0);
     Vec3W v;
     v.x = 0.0f;
     v.y = 100000.0f;
     v.z = 10.0f;
-    D_08A27468->far = v;
+    g_Camera->far = v;
     v.x = 0.0f;
     v.y = 10000.0f;
     v.z = 0.0f;
-    D_08A27468->near = v;
+    g_Camera->near = v;
     Sound_StopStream(g_Sound);
     if (EffectSystem_IsOpen()) EffectSystem_Close();
     if (D_08A29208) {

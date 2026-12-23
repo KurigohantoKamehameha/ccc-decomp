@@ -16,7 +16,7 @@ extern "C" void ScreenFx_Reset(void);
 extern "C" void *Task_GetChild(Obj *, int);
 extern "C" void Task_SetEnabled(void *, unsigned char);
 extern "C" void Task_SetPriority(void *, int);
-extern "C" void *D_08A29A48;
+extern "C" void *g_TaskList;
 extern "C" void FieldScene_Init(Obj *o)
 {
     Choice_Open();
@@ -36,6 +36,6 @@ extern "C" void FieldScene_Init(Obj *o)
     for (int i = 0; i < (int)o->l.size(); i++)
         Task_SetEnabled(Task_GetChild(o, i), 0);
     o->f1EC = 0;
-    List_PushBack((int)(D_08A29A48), (int)(o));
+    List_PushBack((int)(g_TaskList), (int)(o));
     Task_SetPriority(o, 3);
 }

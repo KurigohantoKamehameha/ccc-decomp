@@ -8,7 +8,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern char D_089B8DE8[1];
 extern char D_089B8E04[1];
 extern char D_089B8E20[1];
-extern int D_08A29A48;
+extern int g_TaskList;
 extern int D_08A2C988;
 int Layout_Init();
 int Layout_Setup();
@@ -42,7 +42,7 @@ undefined4 * Reizyu_LoadAssets(undefined4 *param_1,int param_2)
     param_2 = 0;
   }
   Layout_PlayMotion(p0,param_2,'\x01','\0');
-  List_PushBack(D_08A29A48,(int)param_1);
+  List_PushBack(g_TaskList,(int)param_1);
   Task_SetPriority((int)param_1,7);
   return param_1;
 }

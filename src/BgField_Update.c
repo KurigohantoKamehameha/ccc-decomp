@@ -28,7 +28,7 @@ struct Obj {
     struct SubC *fC;
 };
 
-extern struct GlobalA *D_08A27468;
+extern struct GlobalA *g_Camera;
 void *Actor_FindByKind(int);
 void BgField_CollectParts(struct Obj *, struct Vec3WA *, float);
 int DesignData_GetModelCount(void *);
@@ -41,16 +41,16 @@ void BgField_UpdateColorFade(struct Obj *);
 void BgField_Update(struct Obj *s) {
     if (s->fC) {
         struct Vec3WA pos;
-        void *act = Actor_FindByKind(D_08A27468->f3BC);
+        void *act = Actor_FindByKind(g_Camera->f3BC);
         int n, i;
         if (act) {
             Actor_GetPos(act, &pos);
         } else {
             struct Vec3WA tmp;
             struct Vec3WA *pt = &tmp;
-            tmp.x = D_08A27468->f330;
-            tmp.y = D_08A27468->f334;
-            tmp.z = D_08A27468->f338;
+            tmp.x = g_Camera->f330;
+            tmp.y = g_Camera->f334;
+            tmp.z = g_Camera->f338;
             pos = tmp;
         }
         BgField_CollectParts(s, &pos, 4.0f);

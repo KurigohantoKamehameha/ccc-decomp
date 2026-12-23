@@ -3,7 +3,7 @@
 struct Actor { char p[0x40]; int f40, f44; char q[0x9C]; int fE4; char r[0x938]; Vec3WA pos; };
 struct Task { int kind; int f4; int count; int fC; int timer; };
 struct Node { Task *data; Node *next; };
-extern "C" { extern int D_08A2B618; extern Node D_08B6CE40; extern void *g_Sound; extern double D_08A202F8;
+extern "C" { extern int g_StatusPool; extern Node g_StatusList; extern void *g_Sound; extern double D_08A202F8;
 Actor *Actor_FindByKind(int); float *func_08961C5C(void); int Chara_GetHp(Actor *); void func_088272C4(Actor *, int); void DungeonDamage_Show(Vec3WA *, int, int, int, int);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int); void func_0880BAA8(Actor *, int, int, int, int); void func_08826DDC(Actor *, int); int func_08826B4C(Actor *); void func_08826D0C(Actor *, int);
 void FieldTrap_ClearPoisonOn(void); void FieldTrap_ClearStanOn(void); void StatusList_Remove(Task *); void FieldEffect_SpawnAt(int, Vec3WA *); void DungeonHud_PushCharaMsg(int); }
@@ -29,9 +29,9 @@ inline void HitA(Actor *a, int dmg, int col)
 }
 extern "C" void StatusList_Update(void)
 {
-    if (!D_08A2B618) return;
+    if (!g_StatusPool) return;
     Node *next;
-    for (Node *it = D_08B6CE40.next; it != &D_08B6CE40; it = next) {
+    for (Node *it = g_StatusList.next; it != &g_StatusList; it = next) {
         Task *t = it->data;
         next = it->next;
         switch (t->kind) {

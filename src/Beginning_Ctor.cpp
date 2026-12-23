@@ -10,17 +10,17 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *D_08A294A8;
-extern s32 D_08A29A48;
-extern M2C_UNK D_08A2CDD0;
+extern void *g_Beginning;
+extern s32 g_TaskList;
+extern M2C_UNK Beginning_vtable;
 
 void *Beginning_Ctor(void *arg0) {
     List_Init(arg0, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2CDD0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &Beginning_vtable;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    List_PushBack(D_08A29A48, (int)(arg0));
+    List_PushBack(g_TaskList, (int)(arg0));
     Beginning_RequestPack(arg0);
-    D_08A294A8 = arg0;
+    g_Beginning = arg0;
     return arg0;
 }
 

@@ -37,7 +37,7 @@ struct Cam {
 };
 
 struct Mdl { char p[0x90]; short f90; void Set13(bool on) { f90 = (f90 & ~0x2000) | (on << 13); } };
-extern "C" Cam D_08B5D290;
+extern "C" Cam g_ScriptContext;
 extern "C" unsigned int strlen(const char *s);
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);
@@ -84,7 +84,7 @@ extern "C" Mdl *func_0895B31C(int a);
 extern "C" void Effect_RequestEnd(Mdl *m);
 extern "C" void Effect_ClearTracksOf(Mdl *m);
 extern "C" void FieldEffect_DeleteFirstByActor(int *name, int a);
-#define C D_08B5D290
+#define C g_ScriptContext
 #define F(k) (((float *)s->pc)[k])
 inline void Scale(Mat *m, const Vec4A *v) { Mat sm; Vfpu_Mat4Identity(&sm); sm.m[0] = v->x; sm.m[5] = v->y; sm.m[10] = v->z; Vfpu_Mat4Mul(m, m, &sm); }
 extern "C" int *ScriptOp_1E(Script *s)

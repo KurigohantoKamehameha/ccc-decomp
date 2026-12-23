@@ -14,7 +14,7 @@ typedef struct Entry {
     void (*freeFn)(void *);
 } Entry;
 typedef struct EntryList { int f0; Entry *first; } EntryList;
-extern EntryList D_08B6C3E0;
+extern EntryList g_ObjFileList;
 void *Heap_Get(int);
 void Heap_FreeOrFail(void *, void *);
 void ListLink_Remove(Entry *);
@@ -32,7 +32,7 @@ static inline void FreeBuffers(Entry *e) {
 int ObjFile_ReleaseFlag10(void) {
     int n = 0;
     Entry *next = 0;
-    Entry *e = D_08B6C3E0.first;
+    Entry *e = g_ObjFileList.first;
     while (e) {
         next = e->next;
         if (e->flags & 0x10) {

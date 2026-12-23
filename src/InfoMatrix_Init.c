@@ -18,7 +18,7 @@ int Task_SetPriority(void *, int);
 int InfoMatrixState_Ctor(void *);
 int InfoMatrix_SetState(void *, int *, int);
 extern int D_089B64A0;
-extern int D_08A29A48;
+extern int g_TaskList;
 extern int D_08A2C708;
 
 void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
@@ -67,7 +67,7 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
         temp_a2 = var_a1 < 8;
         var_a0 = (void *)((signed char *)var_a0 + 4);
     } while (temp_a2 != 0);
-    List_PushBack(D_08A29A48, arg0, temp_a2);
+    List_PushBack(g_TaskList, arg0, temp_a2);
     Task_SetPriority(arg0, 7);
     InfoMatrix_SetState(temp_s2, &D_089B64A0, 0);
     func_08893FE4(0);

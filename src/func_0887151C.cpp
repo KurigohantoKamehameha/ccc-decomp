@@ -12,7 +12,7 @@ extern "C" {
 #endif
 void func_088715E8(void *);
 extern void *D_08A28760;
-extern s32 D_08A29A48;
+extern s32 g_TaskList;
 extern M2C_UNK D_08A2C558;
 
 void *func_0887151C(void *arg0) {
@@ -20,7 +20,7 @@ void *func_0887151C(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2C558;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    List_PushBack(D_08A29A48, (int)(arg0));
+    List_PushBack(g_TaskList, (int)(arg0));
     func_088715E8(arg0);
     D_08A28760 = arg0;
     return arg0;

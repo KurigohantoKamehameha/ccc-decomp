@@ -8,7 +8,7 @@ inline void Chan_Start(struct Chan *c, struct Mgr *m, unsigned char on) {
     c->f24 = on;
 }
 extern "C" {
-extern struct Mgr *D_08A29A98;
+extern struct Mgr *g_SeVoices;
 void Sound_StopNote(int, int);
 int sceSsNoteOnByTone(int, int, int, int, struct Tone *);
 int SeVoice_FindFirstBit(int);
@@ -17,17 +17,17 @@ int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsig
     bool found = false;
     if (single) {
         for (int i = 0; i < 32; i++) {
-            if (D_08A29A98->ch[i].used && D_08A29A98->ch[i].bank == bank && D_08A29A98->ch[i].prog == prog && D_08A29A98->ch[i].tone == tone) {
-                Sound_StopNote(D_08A29A98->ch[i].serial, 0);
+            if (g_SeVoices->ch[i].used && g_SeVoices->ch[i].bank == bank && g_SeVoices->ch[i].prog == prog && g_SeVoices->ch[i].tone == tone) {
+                Sound_StopNote(g_SeVoices->ch[i].serial, 0);
                 found = true;
-                c = &D_08A29A98->ch[i];
+                c = &g_SeVoices->ch[i];
             }
         }
     }
     if (!found) {
         for (int i = 0; i < 32; i++) {
-            if (!D_08A29A98->ch[i].used) {
-                c = &D_08A29A98->ch[i];
+            if (!g_SeVoices->ch[i].used) {
+                c = &g_SeVoices->ch[i];
                 found = true;
                 break;
             }
@@ -37,7 +37,7 @@ int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsig
     struct Tone t;
     t.volL = fade > 0 ? 0 : (unsigned char)vol;
     t.panL = pan;
-    struct Mgr *m = D_08A29A98;
+    struct Mgr *m = g_SeVoices;
     t.volR = fade > 0 ? 0 : (unsigned char)vol;
     t.panR = pan;
     t.f4 = 0;
@@ -53,7 +53,7 @@ int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsig
     int h = sceSsNoteOnByTone(c->bank, c->tone, 0x40, m->serial + 1, &t);
     if (h < 0) return 0;
     int handle = SeVoice_FindFirstBit(h << 1);
-    m = D_08A29A98;
+    m = g_SeVoices;
     c->handle = handle;
     Chan_Start(c, m, 1);
     return c->serial;

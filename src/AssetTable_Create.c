@@ -1,10 +1,10 @@
 #include "game/funcs.h"
 typedef unsigned int undefined4;
 typedef unsigned int uint;
-extern int D_08A2B5F0;
-extern int D_08A2B5F4;
-extern int D_08A2B5FC;
-extern int D_08A2B600;
+extern int g_AssetModels;
+extern int g_AssetCollisions;
+extern int g_AssetModelCount;
+extern int g_AssetCollisionCount;
 int memset();
 void AssetTable_Create(int param_1)
 {
@@ -12,17 +12,17 @@ void AssetTable_Create(int param_1)
   if (param_1 > 0)
   {
     p0 = param_1 << 2;
-    D_08A2B5F0 = Mem_NewArray(p0);
-    if (D_08A2B5F0 != ((undefined4 *) 0x0))
+    g_AssetModels = Mem_NewArray(p0);
+    if (g_AssetModels != ((undefined4 *) 0x0))
     {
-      memset(D_08A2B5F0, 0, p0);
-      D_08A2B5FC = param_1;
+      memset(g_AssetModels, 0, p0);
+      g_AssetModelCount = param_1;
     }
-    D_08A2B5F4 = Mem_NewArray(p0);
-    if (D_08A2B5F4 != ((undefined4 *) 0x0))
+    g_AssetCollisions = Mem_NewArray(p0);
+    if (g_AssetCollisions != ((undefined4 *) 0x0))
     {
-      memset(D_08A2B5F4, 0, p0);
-      D_08A2B600 = param_1;
+      memset(g_AssetCollisions, 0, p0);
+      g_AssetCollisionCount = param_1;
     }
   }
   return;

@@ -3,7 +3,7 @@
 extern "C" {
 
 
-extern void *D_08A27468, *g_Sound, *D_08A286B8;
+extern void *g_Camera, *g_Sound, *D_08A286B8;
 void func_0885A5BC(int);
 void func_0884EC6C(Battle *);
 void RenderTask_DrawAll(int);
@@ -22,7 +22,7 @@ void func_08850208(Battle *b)
         func_0885A5BC(b->hud);
         func_0884EC6C(b);
         RenderTask_DrawAll(b->script);
-        func_0882C4F0(D_08A27468, 0);
+        func_0882C4F0(g_Camera, 0);
         ScreenFx_SetFilterOn(func_0883CD00() == 0);
         int i = 0;
         for (; i < 4; i++) {

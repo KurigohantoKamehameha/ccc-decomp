@@ -1,2 +1,2 @@
-extern "C" int D_08A2B628;
-extern "C" void Treasure_Init(void){ D_08A2B628 = 0; }
+extern "C" int g_TreasureTable;
+extern "C" void Treasure_Init(void){ g_TreasureTable = 0; }

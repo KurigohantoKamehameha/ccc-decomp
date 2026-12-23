@@ -12,13 +12,13 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 extern s32 D_089BB8A8;
-extern M2C_UNK D_08A2CE00;
+extern M2C_UNK DayResult_vtable;
 
 void *DayResult_Ctor(void *arg0) {
     void *temp_s1;
 
     List_Init(arg0, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2CE00;
+    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &DayResult_vtable;
     temp_s1 = ((void *)((s8 *)arg0 + 0x50));
     Surface_Ctor(temp_s1);
     FileBuf_Ctor(((void *)((s8 *)arg0 + 0xB8)));

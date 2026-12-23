@@ -11,7 +11,7 @@ struct Fade {
     int count;
 };
 extern const float D_08A1D348[];
-extern Fade D_08B6C740;
+extern Fade g_MoviePlayback;
 extern char D_08ADFDC0[];
 extern const short D_08A1D354[];
 int MovieVideo_GetWindow(MovieVideo *, int *, int *);
@@ -94,17 +94,17 @@ extern "C" int Movie_ConvertFrame(MovieVideo *self, void *src) {
         sceGuDisable(0x15, 1);
         func_08996680();
         func_08996750(0, 0);
-        if (D_08B6C740.on) {
+        if (g_MoviePlayback.on) {
             sceGuStart(0, D_08ADFDC0, 0x10000);
             sceGuBlendFunc(0, 2, 3, 0, 0);
             sceGuEnable(4);
             func_0899699C(9);
-            func_08996FA8(ClampFloatToInt(Clamp(D_08B6C740.count / 5.0f, 0.0f, 1.0f) * 255.0f, 0, 255) << 24);
+            func_08996FA8(ClampFloatToInt(Clamp(g_MoviePlayback.count / 5.0f, 0.0f, 1.0f) * 255.0f, 0, 255) << 24);
             sceGuDrawArray(6, 0x800100, 2, 0, D_08A1D354);
             sceGuEnable(9);
             func_08996680();
             func_08996750(0, 0);
-            D_08B6C740.count++;
+            g_MoviePlayback.count++;
         }
     }
     return ret;

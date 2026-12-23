@@ -18,7 +18,7 @@ typedef struct Sv { char p[0xF00]; int fF00; } Sv;
 typedef struct Light { char p[0x48]; u32 f48; char p4C[0x2D4]; int f320, f324; char p328[0xAC]; int f3D4; } Light;
 extern State g_GameState;
 extern Sv g_Save;
-extern Light *D_08A27468;
+extern Light *g_Camera;
 extern char D_08A20358[1], D_08A20364[1], D_08A20370[1], D_08A2037C[1];
 void Task_SetEnabled(void *, int);
 void func_08816DDC(int);
@@ -201,15 +201,15 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
     } else {
         g_GameState.flags |= 0x30;
     }
-    if (D_08A27468) {
-        D_08A27468->f48 |= 2;
-        func_0882E114(D_08A27468, 0.0f);
-        func_0882C544(D_08A27468, 0.7853982f);
-        D_08A27468->f48 |= 0x10;
-        D_08A27468->f3D4 = 5;
-        D_08A27468->f324 = D_08A27468->f320;
-        D_08A27468->f320 = 1;
-        func_0882DF44(D_08A27468);
+    if (g_Camera) {
+        g_Camera->f48 |= 2;
+        func_0882E114(g_Camera, 0.0f);
+        func_0882C544(g_Camera, 0.7853982f);
+        g_Camera->f48 |= 0x10;
+        g_Camera->f3D4 = 5;
+        g_Camera->f324 = g_Camera->f320;
+        g_Camera->f320 = 1;
+        func_0882DF44(g_Camera);
     }
     func_08829A1C();
     if (!FieldTrap_IsPoisonOn()) FieldStatus_Remove(3);

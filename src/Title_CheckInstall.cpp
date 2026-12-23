@@ -4,7 +4,7 @@ struct Mob { int flags; void *f4; };
 struct S { char p[0x48]; int f48, f4C, f50; char q[0xC]; Mob *f60; };
 struct Dlg { char p[0x48]; void *f48; };
 struct Buf { int a[4]; };
-extern Dlg *D_08A29B10; extern void *g_Sound; extern int D_08A296FC, D_08A29700, D_08A29708, D_08A2970C, D_08A29710; extern char D_089BB4E4[1];
+extern Dlg *g_SystemDialog; extern void *g_Sound; extern int D_08A296FC, D_08A29700, D_08A29708, D_08A2970C, D_08A29710; extern char D_089BB4E4[1];
 int Mob_Play(Mob *, int, int, int); int Se_Play(int); void InstallEntry_Ctor(Buf *, void *, int); void InstallEntry_Dtor(Buf *, int);
 int InstallTask_Create(int, int, int, int, int, int, int, unsigned short); void *InstallTask_Get(void); void InstallTask_Start(void *); int InstallTask_IsInstalled(void *); int InstallTask_GetPhase(void *);
 void Sound_StopVoiceById(void *, int, int); void SaveDialogTask_Request(void *, int); int SystemDialog_IsBusy(Dlg *); void InstallTask_Destroy(void); int Install_SetMessage(int, unsigned char); int Dialog_GetError(void);
@@ -48,7 +48,7 @@ InstallEntry_Dtor(&b, 2);
 else
 if (Hit(11))
 {
-SaveDialogTask_Request(D_08A29B10->f48, 2);
+SaveDialogTask_Request(g_SystemDialog->f48, 2);
 Se_Play(3);
 self->f50 = 80;
 }
@@ -95,7 +95,7 @@ self->f50 = 50;
 break;
 }
 case 80:
-if (!SystemDialog_IsBusy(D_08A29B10))
+if (!SystemDialog_IsBusy(g_SystemDialog))
 self->f50 = 10;
 break;
 case 50:

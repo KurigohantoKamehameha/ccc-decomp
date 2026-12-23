@@ -28,27 +28,27 @@ typedef struct {
 
 extern "C" {
 
-extern Camera *D_08A27468;
+extern Camera *g_Camera;
 extern void func_0884D960(Battle *, CameraVector *, CameraVector *);
 extern void func_0882FE64(Camera *, int, int, CameraVector *, float, float, float);
 extern void func_0882D65C(Camera *, CameraVector *, CameraVector *, const CameraVector *, float, float, float, float);
 
 void func_0884DC74(Battle *setup)
 {
-    Camera *camera = D_08A27468;
+    Camera *camera = g_Camera;
     CameraVector focus = camera->focus;
     CameraVector position = camera->position;
     CameraVector relative;
     CameraVector pivot;
 
     func_0884D960(setup, &pivot, &relative);
-    func_0882FE64(D_08A27468, setup->f388, setup->f38C, &position,
+    func_0882FE64(g_Camera, setup->f388, setup->f38C, &position,
                   setup->f390, setup->f394, setup->f398);
-    func_0882D65C(D_08A27468, &focus, &position, &pivot,
+    func_0882D65C(g_Camera, &focus, &position, &pivot,
                   setup->f39C, setup->f3A0, setup->f3A4, setup->f3A8);
 
-    D_08A27468->focus = focus;
-    D_08A27468->position = position;
+    g_Camera->focus = focus;
+    g_Camera->position = position;
 }
 
 }

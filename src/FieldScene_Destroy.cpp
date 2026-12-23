@@ -1,6 +1,6 @@
 #include "game/field_scene.h"
 
-extern "C" FieldScene *D_08A2B620;
+extern "C" FieldScene *g_FieldScene;
 extern "C" int FieldScene_Unload(FieldScene *);
 extern "C" int ScriptTask_Release(void *);
 extern "C" void func_08816D48(void);
@@ -17,11 +17,11 @@ extern "C" void func_08871F7C(void);
 extern "C" void func_0890DA30(void);
 extern "C" void FieldScene_Destroy(void)
 {
-    if (D_08A2B620) {
-        FieldScene_Unload(D_08A2B620);
-        if (D_08A2B620->f78) ScriptTask_Release(D_08A2B620->f78);
-        D_08A2B620->done = 1;
-        D_08A2B620 = 0;
+    if (g_FieldScene) {
+        FieldScene_Unload(g_FieldScene);
+        if (g_FieldScene->f78) ScriptTask_Release(g_FieldScene->f78);
+        g_FieldScene->done = 1;
+        g_FieldScene = 0;
         func_08816D48();
         Backlog_Destroy();
         Dialog_Destroy();

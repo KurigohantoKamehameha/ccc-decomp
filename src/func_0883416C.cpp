@@ -7,7 +7,7 @@ struct Hud;
 struct BattleView : Battle {
     void Show(int k);
 };
-extern void *D_08A27468;
+extern void *g_Camera;
 void func_0884EDE8(BattleView *);
 void func_08834A70(BattleView *, int);
 int func_0884BA5C(void);
@@ -60,7 +60,7 @@ void func_0883416C(BattleView *b)
     else
     {
         func_0884FA20(b, 2);
-        func_0882FBE0(D_08A27468, 0xB, 0);
+        func_0882FBE0(g_Camera, 0xB, 0);
         func_088673F8(*b->units, 1, 4, 0);
         if (!b->turn)
         {

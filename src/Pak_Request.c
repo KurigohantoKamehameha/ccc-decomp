@@ -14,8 +14,8 @@ typedef struct Node { char p[0x10]; void *data; int size; } Node;
 extern char D_089BE710[];
 extern char D_089BE718[];
 extern long long D_089BE708;
-extern void *D_08B6C46C;
-extern Link D_08B6C460;
+extern void *g_FileTaskPool;
+extern Link g_FileTaskList;
 int sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
 int FileTask_FindByBaseName(const char *);
@@ -48,7 +48,7 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
         ObjFile_CreatePackEntry(path, buf, flags, size, h, create, release);
         return 1;
     }
-    r = FixedPool_Take(D_08B6C46C);
+    r = FixedPool_Take(g_FileTaskPool);
     if (r) {
         DList_Init(&r->link);
         r->flags = 0;
@@ -76,7 +76,7 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
             r->flags |= 0x80;
         }
         r->heap = File_PickHeap(heap, r->name);
-        DList_InsertAfter(&D_08B6C460, &r->link);
+        DList_InsertAfter(&g_FileTaskList, &r->link);
         return 1;
     }
     return 0;

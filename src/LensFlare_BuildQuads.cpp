@@ -30,7 +30,7 @@ struct Global4EF {
     char pad0[0x38C];
     float f38C;
 };
-extern struct Global4EF D_08AF08FC;
+extern struct Global4EF g_EffectWorkBuffer;
 void *KeyAnim_GetKey(void *, int, int);
 void Vfpu_Mat4Identity(struct Mat4 *);
 void sceVfpuMatrix4RotZ(struct Mat4 *, struct Mat4 *, float);
@@ -40,7 +40,7 @@ void LensFlare_BuildQuads(struct Quad *a0, unsigned int *a1, int a2, struct Vec3
     float half = 0.5f;
     i = 0;
     if (i < a2) {
-        struct Global4EF *d = &D_08AF08FC;
+        struct Global4EF *d = &g_EffectWorkBuffer;
         unsigned int *c = a1;
         struct Quad *q = a0;
         struct Vec3 *w = a3;

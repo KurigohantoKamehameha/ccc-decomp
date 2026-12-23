@@ -2,7 +2,7 @@
 #include "game/protos.h"
 #include "game/dungeon_menu.h"
 extern const char D_089BBA68[1];
-extern DungeonMenu *D_08A293E8;
+extern DungeonMenu *g_DungeonMenu;
 extern void Mob_MoveRootParts(void *, float *);
 extern void Mob_SetPriority(void *, int);
 extern void DungeonMenu_Ctor(DungeonMenu *);
@@ -25,6 +25,6 @@ void DungeonMenu_Open(void)
         DungeonMenu_Ctor(s);
         result = s;
     }
-    D_08A293E8 = result;
+    g_DungeonMenu = result;
     DungeonMenu_SetupMob(result);
 }

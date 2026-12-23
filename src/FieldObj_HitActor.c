@@ -2,7 +2,7 @@
 
 typedef struct A A;
 struct A { char p0[0xC]; int fC, f10, f14, f18, f1C; char p20[0x20]; int f40, f44; char p48[4]; int f4C; char p50[0x84]; int fD4; char pD8[0xC]; int fE4; char pE8[0x3CC - 0xE8]; int f3CC; char p3D0[0x930 - 0x3D0]; A *f930, *f934; char p938[0x10]; int *f948; char p94C[0x44]; char name[0x90]; char dmg[0x10]; };
-extern const char D_089BDBCC[1]; extern int D_08A27468;
+extern const char D_089BDBCC[1]; extern int g_Camera;
 int func_0880B988(A *, int); void func_0880B9B4(A *, int); int func_08821E64(int); char *strstr(const char *, const char *); int func_0882171C(A *, int); int func_0880AB64(A *, int, int, int); void DungeonDamage_Show(void *, int, int, int, int); int func_0882AD94(A *); void func_088273F0(A *, float); void func_08826EBC(A *, float); int Chara_GetHp(A *); int Chara_GetMaxHp(A *); void FieldTrap_ShowBlast(A *); void Actor_SwapWithPartner(void *, void *, A *); void FieldTrap_ShowHit(A *); void func_08817E04(int, int, int); void func_0882DED4(int, float, int, int, float, float, float, float, float); A *Actor_FindByKind(int); int func_08829600(A *); void func_088178F0(A *, int, int); int FieldStatus_GetFlags(void); void FieldTrap_SpawnStan(A *); int func_08826B4C(A *); void func_08826D0C(A *, int);
 void FieldObj_HitActor(FieldObj *b, A *a);
 void FieldObj_HitActor(FieldObj *b, A *a)
@@ -71,7 +71,7 @@ void FieldObj_HitActor(FieldObj *b, A *a)
             }
         }
         if (b->flags & 0x400000) {
-            func_0882DED4(D_08A27468, 0.0f, 4, 0x1E, 1.25f, 0.75f, 0.75f, 100.0f, 100.0f);
+            func_0882DED4(g_Camera, 0.0f, 4, 0x1E, 1.25f, 0.75f, 0.75f, 100.0f, 100.0f);
         } else if (a->fC) {
             A *p = Actor_FindByKind(0);
             if (p) {

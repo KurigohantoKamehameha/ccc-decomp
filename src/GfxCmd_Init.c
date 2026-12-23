@@ -18,50 +18,50 @@ typedef struct {
     int f04;
     Sub18 *f08;
 } Obj08;
-extern void *D_08A29770;
-extern int D_08A29774;
-extern int D_08A29778;
-extern int D_08A2977C;
-extern int D_08A29780;
-extern Pair *D_08B69AD8;
-extern Pair *D_08B69ADC;
-extern int D_08B69BC0[0x400];
-extern Entry10 D_08B6ABC0[0x80];
+extern void *g_GfxCmdBuffer;
+extern int g_GfxLayerCount;
+extern int g_GfxPriorityCount;
+extern int g_GfxCmdBufferUsed;
+extern int g_GfxCmdBufferSize;
+extern Pair *g_GfxLists;
+extern Pair *g_GfxBackLists;
+extern int g_TexBankSlots[0x400];
+extern Entry10 g_TexBankEntries[0x80];
 extern void *memset(void *, int, unsigned int);
 extern void PrimFilter_InitBuffer(void);
 extern Obj08 *TexBank_New(int, int);
 int GfxCmd_Init(int a0, int a1, int a2) {
     int i;
     Obj08 *o;
-    if (D_08A29770 != 0) {
+    if (g_GfxCmdBuffer != 0) {
         return 0;
     }
-    D_08A29770 = Mem_NewArray(a0);
-    memset(D_08A29770, 0, a0);
-    D_08A29780 = a0;
-    D_08A29774 = a1;
-    D_08A29778 = a2;
-    D_08A2977C = 0;
-    D_08B69AD8 = (Pair *)Mem_NewArray(a1 * 8);
+    g_GfxCmdBuffer = Mem_NewArray(a0);
+    memset(g_GfxCmdBuffer, 0, a0);
+    g_GfxCmdBufferSize = a0;
+    g_GfxLayerCount = a1;
+    g_GfxPriorityCount = a2;
+    g_GfxCmdBufferUsed = 0;
+    g_GfxLists = (Pair *)Mem_NewArray(a1 * 8);
     for (i = 0; i < a1; i++) {
-        D_08B69AD8[i].f00 = Mem_NewArray(a2 * 8);
-        D_08B69AD8[i].f04 = Mem_NewArray(a2 * 4);
-        memset(D_08B69AD8[i].f00, 0, a2 * 8);
-        memset(D_08B69AD8[i].f04, 0, a2 * 4);
+        g_GfxLists[i].f00 = Mem_NewArray(a2 * 8);
+        g_GfxLists[i].f04 = Mem_NewArray(a2 * 4);
+        memset(g_GfxLists[i].f00, 0, a2 * 8);
+        memset(g_GfxLists[i].f04, 0, a2 * 4);
     }
-    D_08B69ADC = (Pair *)Mem_NewArray(a1 * 8);
+    g_GfxBackLists = (Pair *)Mem_NewArray(a1 * 8);
     for (i = 0; i < a1; i++) {
-        D_08B69ADC[i].f00 = Mem_NewArray(a2 * 8);
-        D_08B69ADC[i].f04 = Mem_NewArray(a2 * 4);
-        memset(D_08B69ADC[i].f00, 0, a2 * 8);
-        memset(D_08B69ADC[i].f04, 0, a2 * 4);
+        g_GfxBackLists[i].f00 = Mem_NewArray(a2 * 8);
+        g_GfxBackLists[i].f04 = Mem_NewArray(a2 * 4);
+        memset(g_GfxBackLists[i].f00, 0, a2 * 8);
+        memset(g_GfxBackLists[i].f04, 0, a2 * 4);
     }
     for (i = 0; i < 0x400; i++) {
-        D_08B69BC0[i] = -1;
+        g_TexBankSlots[i] = -1;
     }
     for (i = 0; i < 0x80; i++) {
-        D_08B6ABC0[i].f00 = -1;
-        D_08B6ABC0[i].f08 = 0;
+        g_TexBankEntries[i].f00 = -1;
+        g_TexBankEntries[i].f08 = 0;
     }
     PrimFilter_InitBuffer();
     o = TexBank_New(1, 4);

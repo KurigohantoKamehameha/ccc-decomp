@@ -5,7 +5,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int D_089B4F38;
-extern int D_08A29A48;
+extern int g_TaskList;
 extern int D_08A2C618;
 int FileBuf_Ctor();
 int func_08873C34();
@@ -49,7 +49,7 @@ int EquipMenu_Ctor(int param_1,undefined4 param_2,undefined4 param_3)
   *(undefined4 *)(param_1 + 0xafc) = 4;
   *(undefined1 *)(param_1 + 0xb00) = 0;
   *(undefined4 *)(param_1 + 0xb04) = 0;
-  List_PushBack(D_08A29A48,param_1);
+  List_PushBack(g_TaskList,param_1);
   Task_SetPriority(param_1,7);
   func_08874024(iVar1,1);
   func_0887402C(iVar1,1);

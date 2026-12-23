@@ -3,7 +3,7 @@ extern "C" {
 #include "game/battle.h"
 typedef struct Pad Pad;
 extern Pad g_Pad;
-extern unsigned char D_08A2B658;
+extern unsigned char g_FrameInterval;
 extern Task *InstallNotice_Get(void);
 extern int InstallNotice_IsOpen(Task *);
 extern void Pad_Update(Pad *);
@@ -34,7 +34,7 @@ void Frame_Run(void)
         }
         func_0883FCB0();
     }
-    Gfx_WaitVblank(D_08A2B658);
+    Gfx_WaitVblank(g_FrameInterval);
 }
 
 }

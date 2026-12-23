@@ -2,7 +2,7 @@
 
 struct Cam { char p[0x3D8]; int f3D8; };
 struct Pad { char p[0x5C]; int f5C; bool Off() const { return f5C == 0; } };
-extern "C" { extern Pad g_Pad; extern Cam *D_08A27468; extern void *g_Sound; int func_08805724(void); int Flag_Get(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); float Motion_GetLength(void *); double fabs(double); extern const double D_089AF428; }
+extern "C" { extern Pad g_Pad; extern Cam *g_Camera; extern void *g_Sound; int func_08805724(void); int Flag_Get(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); float Motion_GetLength(void *); double fabs(double); extern const double D_089AF428; }
 struct V2 { float x, y; float Sq() const { return x * x + y * y; } } __attribute__((aligned(16)));
 
 extern "C" float func_08822E94(Actor *, int *);
@@ -33,7 +33,7 @@ extern "C" int func_0881B30C(Actor *a)
             if (Left(a) <= 22.0f)
                 done = true;
             if ((a->buttons[0] & 0xF) || a->stickX != 0.0f || a->stickY != 0.0f) {
-                if (fabs(func_08822E94(a, 0) * 57.29578f) > D_089AF428 && !(a->stateFlags & 0x2000) && D_08A27468->f3D8 >= 4) {
+                if (fabs(func_08822E94(a, 0) * 57.29578f) > D_089AF428 && !(a->stateFlags & 0x2000) && g_Camera->f3D8 >= 4) {
                     a->stateFlags |= 2;
                     a->stateFlags &= ~1;
                 }
@@ -42,7 +42,7 @@ extern "C" int func_0881B30C(Actor *a)
             }
         } else if ((a->buttons[0] & 0xF) || a->stickX != 0.0f || a->stickY != 0.0f) {
             if (fabs(func_08822E94(a, 0) * 57.29578f) > D_089AF428 && !(a->stateFlags & 0x2000)) {
-                if (D_08A27468->f3D8 >= 4) {
+                if (g_Camera->f3D8 >= 4) {
                     r = 3;
                     a->stateFlags |= 2;
                     a->stateFlags &= ~1;
@@ -53,7 +53,7 @@ extern "C" int func_0881B30C(Actor *a)
             r = 0;
     } else if ((a->buttons[0] & 0xF) || a->stickX != 0.0f || a->stickY != 0.0f) {
         if (fabs(func_08822E94(a, 0) * 57.29578f) > D_089AF428 && !(a->stateFlags & 0x2000)) {
-            if (D_08A27468->f3D8 >= 4) {
+            if (g_Camera->f3D8 >= 4) {
                 r = 3;
                 a->stateFlags |= 2;
                 a->stateFlags &= ~1;

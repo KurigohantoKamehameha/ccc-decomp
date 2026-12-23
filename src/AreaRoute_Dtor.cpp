@@ -1,5 +1,5 @@
 #include "game/funcs.h"
 struct T { char pad[0x44]; void *vt; char p[0x50 - 0x48]; char a[0x60]; char b[4]; };
 extern "C" char D_08A2CBF0[1];
-extern "C" void *D_08A293E0;
-extern "C" void AreaRoute_Dtor(struct T *t, int f){ if (t) { t->vt = D_08A2CBF0; AreaRoute_ReleasePack(t); D_08A293E0 = 0; List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void *g_AreaRoute;
+extern "C" void AreaRoute_Dtor(struct T *t, int f){ if (t) { t->vt = D_08A2CBF0; AreaRoute_ReleasePack(t); g_AreaRoute = 0; List_Release(t, 0); if (f & 1) Mem_Free(t); } }

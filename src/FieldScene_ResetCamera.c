@@ -32,7 +32,7 @@ extern struct {
     int f4;
 } g_GameState;
 extern Data967 *D_08B64370;
-extern Cam967 *D_08A27468;
+extern Cam967 *g_Camera;
 void func_0882C544(float, Cam967 *);
 void *Actor_FindByKind(int);
 float Actor_GetYaw(void *);
@@ -44,27 +44,27 @@ void FieldScene_ResetCamera(int *obj) {
     rot.y = 0.0f;
     rot.z = 0.0f;
     if (g_GameState.f4 & 0x40) {
-        D_08A27468->f394 = D_08A27468->f390 = D_08B64370->f14;
-        D_08A27468->f398 = D_08B64370->f18;
-        D_08A27468->f39C = D_08B64370->f1C;
-        func_0882C544(D_08B64370->f24 * 0.017453292f, D_08A27468);
+        g_Camera->f394 = g_Camera->f390 = D_08B64370->f14;
+        g_Camera->f398 = D_08B64370->f18;
+        g_Camera->f39C = D_08B64370->f1C;
+        func_0882C544(D_08B64370->f24 * 0.017453292f, g_Camera);
     } else {
-        D_08A27468->f394 = D_08A27468->f390 = D_08B64370->f0;
-        D_08A27468->f398 = D_08B64370->f4;
-        D_08A27468->f39C = D_08B64370->f8;
-        func_0882C544(D_08B64370->f10 * 0.017453292f, D_08A27468);
+        g_Camera->f394 = g_Camera->f390 = D_08B64370->f0;
+        g_Camera->f398 = D_08B64370->f4;
+        g_Camera->f39C = D_08B64370->f8;
+        func_0882C544(D_08B64370->f10 * 0.017453292f, g_Camera);
     }
-    D_08A27468->f3BC = 0;
-    D_08A27468->f48 |= 0x20;
-    D_08A27468->f3A8 = 0.0f;
-    D_08A27468->f3AC = 360.0f;
-    D_08A27468->f48 |= 0x20;
+    g_Camera->f3BC = 0;
+    g_Camera->f48 |= 0x20;
+    g_Camera->f3A8 = 0.0f;
+    g_Camera->f3AC = 360.0f;
+    g_Camera->f48 |= 0x20;
     actor = Actor_FindByKind(0);
     if (actor) {
         rot.y = Actor_GetYaw(actor) + 3.1415927f;
     }
-    D_08A27468->f380 = rot;
-    func_0882E114(D_08A27468, 0.0f);
-    D_08A27468->f48 = 2;
+    g_Camera->f380 = rot;
+    func_0882E114(g_Camera, 0.0f);
+    g_Camera->f48 = 2;
     obj[0x6C / 4] = 0;
 }

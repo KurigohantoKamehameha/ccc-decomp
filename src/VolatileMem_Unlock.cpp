@@ -1,10 +1,10 @@
-extern "C" int D_08A296F0;
-extern "C" int D_08A296F4;
+extern "C" int g_VolatileMemBase;
+extern "C" int g_VolatileMemSize;
 extern "C" int sceKernelVolatileMemUnlock(int);
 
 extern "C" void VolatileMem_Unlock(void)
 {
-    D_08A296F0 = 0;
-    D_08A296F4 = 0;
+    g_VolatileMemBase = 0;
+    g_VolatileMemSize = 0;
     sceKernelVolatileMemUnlock(0);
 }

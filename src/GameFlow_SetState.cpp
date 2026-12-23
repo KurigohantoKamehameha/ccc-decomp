@@ -1,2 +1,2 @@
-extern "C" int D_08B6CA08;
-extern "C" int GameFlow_SetState(int (*fn)(void)){ if (fn) D_08B6CA08 = fn(); return 1; }
+extern "C" int g_GameFlow;
+extern "C" int GameFlow_SetState(int (*fn)(void)){ if (fn) g_GameFlow = fn(); return 1; }

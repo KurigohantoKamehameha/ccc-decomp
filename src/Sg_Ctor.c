@@ -3,7 +3,7 @@ typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned int undefined4;
 extern int D_089B9208;
-extern int D_08A29A48;
+extern int g_TaskList;
 extern int D_08A2CA18;
 int Layout_Ctor();
 int func_08893FE4();
@@ -41,7 +41,7 @@ int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
   func_088A3D70(param_1 + 0x35a0);
   IntRing_Ctor(param_1 + 0x36a0);
   IntRing_Ctor(param_1 + 14000);
-  D_08A29A48 = D_08A29A48;
+  g_TaskList = g_TaskList;
   IntRing_Ctor(param_1 + 0x36c0);
   IntRing_Ctor(param_1 + 0x36d0);
   *((undefined4 *) (param_1 + 0x36e0)) = 0;
@@ -50,7 +50,7 @@ int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
   *((undefined4 *) (param_1 + 0x36ec)) = 0xffffffff;
   *((undefined1 *) (param_1 + 0x36f0)) = 1;
   Event_SetCurrentBusy();
-  List_PushBack(D_08A29A48, param_1);
+  List_PushBack(g_TaskList, param_1);
   Task_SetPriority(param_1, 7);
   Sg_SetState(param_1 + 0x230, &D_089B9208, 0);
   func_08893FE4(0);

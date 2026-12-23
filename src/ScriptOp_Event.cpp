@@ -12,7 +12,7 @@ typedef struct { char p[0x91C]; List lists[4]; } ActorMgr;
 typedef struct { char p[0x90]; short f90; } Mdl;
 struct Cam { char p[0x561]; unsigned char f561; void Set561(bool v) { f561 = v; } };
 extern "C" ActorMgr g_ActorMgr;
-extern "C" Cam *D_08A27468;
+extern "C" Cam *g_Camera;
 typedef struct { char p[0x34]; int f34, f38, f3C, f40; int f44, f48, f4C; int f50, f54, f58; } EvCfg;
 extern "C" EvCfg g_GameState;
 extern "C" char D_08A1F270[1], D_08A1F284[1];
@@ -396,7 +396,7 @@ extern "C" int *ScriptOp_Event(Script *s)
         break;
     case 36: {
         v = s->pc[1];
-        if (Event_Get()) D_08A27468->Set561(v != 0);
+        if (Event_Get()) g_Camera->Set561(v != 0);
         s->pc += 2;
         break;
     }

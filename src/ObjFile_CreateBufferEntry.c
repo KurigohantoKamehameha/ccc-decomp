@@ -2,7 +2,7 @@
 #include "game/protos.h"
 #include "game/obj_file.h"
 extern char D_089BE6B8[1];
-extern ObjFileList D_08B6C3E0;
+extern ObjFileList g_ObjFileList;
 extern void ObjFileEntry_Ctor(void *);
 extern char *strcpy(char *, const char *);
 extern void ListLink_InsertAfter(ObjFileList *, ObjFileEntry *);
@@ -25,6 +25,6 @@ ObjFileEntry *ObjFile_CreateBufferEntry(const char *name, int mode, unsigned int
     e->info.heap = heap;
     e->heap = owner;
     strcpy(e->name, name);
-    ListLink_InsertAfter(&D_08B6C3E0, e);
+    ListLink_InsertAfter(&g_ObjFileList, e);
     return e;
 }

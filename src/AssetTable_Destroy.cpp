@@ -9,21 +9,21 @@ extern "C" {
 #endif
 M2C_UNK Mem_FreeHeap3(s32);
 M2C_UNK AssetTable_Clear();
-extern s32 D_08A2B5F0;
-extern s32 D_08A2B5F4;
+extern s32 g_AssetModels;
+extern s32 g_AssetCollisions;
 
 void AssetTable_Destroy(void) {
     AssetTable_Clear();
-    if (D_08A2B5F4 != 0) {
-        Mem_FreeHeap3(D_08A2B5F4);
-        D_08A2B5F4 = 0;
+    if (g_AssetCollisions != 0) {
+        Mem_FreeHeap3(g_AssetCollisions);
+        g_AssetCollisions = 0;
     }
-    if (D_08A2B5F0 != 0) {
-        Mem_FreeHeap3(D_08A2B5F0);
-        D_08A2B5F0 = 0;
+    if (g_AssetModels != 0) {
+        Mem_FreeHeap3(g_AssetModels);
+        g_AssetModels = 0;
     }
-    D_08A2B5F4 = 0;
-    D_08A2B5F0 = 0;
+    g_AssetCollisions = 0;
+    g_AssetModels = 0;
 }
 
 #ifdef __cplusplus

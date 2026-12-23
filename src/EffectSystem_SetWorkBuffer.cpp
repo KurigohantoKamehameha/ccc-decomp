@@ -10,11 +10,11 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 void EffectScreen_SetWorkBuffer(int);
-extern M2C_UNK D_08AF0CE0;
+extern M2C_UNK g_EffectSystem;
 
 void EffectSystem_SetWorkBuffer(s32 arg0) {
-    if (M2C_FIELD(&D_08AF0CE0, s32 *, 0) & 1) {
-        M2C_FIELD(&D_08AF0CE0, s32 *, 4) = arg0;
+    if (M2C_FIELD(&g_EffectSystem, s32 *, 0) & 1) {
+        M2C_FIELD(&g_EffectSystem, s32 *, 4) = arg0;
         EffectScreen_SetWorkBuffer(arg0);
     }
 }

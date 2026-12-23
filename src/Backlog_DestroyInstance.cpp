@@ -1,3 +1,3 @@
 struct B { char pad[0x44]; virtual ~B(); };
-extern "C" B *D_08A2B538;
-extern "C" void Backlog_DestroyInstance(void){ if (D_08A2B538) { delete D_08A2B538; D_08A2B538 = 0; } }
+extern "C" B *g_Backlog;
+extern "C" void Backlog_DestroyInstance(void){ if (g_Backlog) { delete g_Backlog; g_Backlog = 0; } }

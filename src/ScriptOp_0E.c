@@ -4,8 +4,8 @@
 typedef struct Area { char pad0[0x4C]; void **files; char pad50[0xE0 - 0x50]; } Area;
 typedef struct Field { char pad0[0xE4]; int area; } Field;
 typedef struct G { char pad0[0x18]; Field *field; } G;
-extern G D_08B5D290;
-extern Area D_08B65670[1];
+extern G g_ScriptContext;
+extern Area g_FieldObjScripts[1];
 int strlen(const char *s);
 void Collision_Delete(int a);
 void Collision_SetEnabled(int a, unsigned char b);
@@ -23,7 +23,7 @@ int *ScriptOp_0E(Script *s)
     }
     case 1:
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        File_Free(D_08B65670[D_08B5D290.field->area].files[*a]);
+        File_Free(g_FieldObjScripts[g_ScriptContext.field->area].files[*a]);
         pc = s->pc;
         break;
     case 0x14:

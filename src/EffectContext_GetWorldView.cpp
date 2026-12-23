@@ -1,9 +1,9 @@
 extern "C" {
 
-extern unsigned char D_08B6C790;
+extern unsigned char g_EffectContext;
 void *EffectContext_GetWorldView(void)
 {
-  return (&D_08B6C790) + 0x40;
+  return (&g_EffectContext) + 0x40;
 }
 
 }

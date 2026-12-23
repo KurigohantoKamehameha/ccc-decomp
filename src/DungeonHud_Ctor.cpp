@@ -56,7 +56,7 @@ struct Obj {
     bool f2738;
 };
 extern "C" {
-extern char D_08A2CCB0[1];
+extern char DungeonHud_vtable[1];
 void __vec_new(void *, int, int, void (*)(void *));
 void Surface_Ctor(void *);
 void FileBuf_Ctor(void *);
@@ -67,7 +67,7 @@ void Surface_SetResource(void *, int);
 extern "C" Obj *DungeonHud_Ctor(Obj *o) {
     unsigned int i;
     List_Init(o, 0);
-    o->vptr = D_08A2CCB0;
+    o->vptr = DungeonHud_vtable;
     __vec_new(o->items, 3, 0x50, Surface_Ctor);
     FileBuf_Ctor(o->f164);
     func_08873CE8(o->f14C0, 0, 1);

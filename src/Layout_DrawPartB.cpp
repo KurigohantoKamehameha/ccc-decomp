@@ -10,8 +10,8 @@ struct ImgC { char p[0x14]; unsigned int flags; };
 struct ImgB { char p[8]; ImgC *c; };
 struct Img { int f0; int w, h; int cx, cy; ImgB *b; };
 extern "C" {
-extern Cam *D_08A297A0;
-extern Mat44A D_08B69B80;
+extern Cam *g_LayoutCamera;
+extern Mat44A g_LayoutCameraMatrix;
 int Layout_DrawPartB(Obj *, Entry *, int, int, float, float);
 void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
@@ -22,14 +22,14 @@ Img *TexBank_GetImage(int);
 int Gfx_DrawPoly(float, float, Vtx *, int, int, int, int, int);
 int Gfx_DrawTriangle(float, float, Vtx *, int, int, int, int, int);
 }
-inline Vec2WA ToCam(float x, float y) { Vec2WA r; r.x = x - D_08A297A0->x; r.y = y - D_08A297A0->y; return r; }
+inline Vec2WA ToCam(float x, float y) { Vec2WA r; r.x = x - g_LayoutCamera->x; r.y = y - g_LayoutCamera->y; return r; }
 #define TOVIEW(E, M) \
     if (E->flags & 0x20) { \
         Vec2WA d; \
         d = ToCam(M.m[3][0], M.m[3][1]); \
         M.m[3][0] = d.x; \
         M.m[3][1] = d.y; \
-        if (D_08A297A0->scale != 1.0f) Vfpu_Mat4Mul(&M, &D_08B69B80, &M); \
+        if (g_LayoutCamera->scale != 1.0f) Vfpu_Mat4Mul(&M, &g_LayoutCameraMatrix, &M); \
         E->vx = M.m[3][0]; \
         E->vy = M.m[3][1]; \
         E->vz = M.m[3][2]; \
@@ -72,7 +72,7 @@ int Layout_DrawPartB(Obj *o, Entry *e, int color, int no, float x, float y)
             func_08998CAC(&r, &r, &t);
             Vfpu_Mat4Mul(&pm, &pm, &r);
             memcpy(&q, &par->mtx, sizeof(Mat44A));
-            if (D_08A297A0->scale != 1.0f) Vfpu_Mat4Mul(&q, &D_08B69B80, &q);
+            if (g_LayoutCamera->scale != 1.0f) Vfpu_Mat4Mul(&q, &g_LayoutCameraMatrix, &q);
             q.m[3][0] = 0.0f;
             q.m[3][1] = 0.0f;
             p.x = fr->x;

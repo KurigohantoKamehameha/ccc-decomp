@@ -6,12 +6,12 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 s32 func_08820C68(M2C_UNK);
 s32 func_088286D4(s32, s32, M2C_UNK);
-extern s32 D_08A2B618;
+extern s32 g_StatusPool;
 extern M2C_UNK g_GameState;
-extern M2C_UNK D_08B6CE40;
+extern M2C_UNK g_StatusList;
 inline void *inline_fn()
 {
-  return *((void **) (((s8 *) (&D_08B6CE40)) + 4));
+  return *((void **) (((s8 *) (&g_StatusList)) + 4));
 }
 
 s32 StatusList_GetFlags(void)
@@ -26,10 +26,10 @@ s32 StatusList_GetFlags(void)
   if ((*((s32 *) (((s8 *) (&g_GameState)) + 4))) & 0x40)
   {
     temp_s0 = func_08820C68(0);
-    if (D_08A2B618 != 0)
+    if (g_StatusPool != 0)
     {
       var_a0 = inline_fn();
-      if (var_a0 != (&D_08B6CE40))
+      if (var_a0 != (&g_StatusList))
       {
         do
         {
@@ -37,7 +37,7 @@ s32 StatusList_GetFlags(void)
           var_a0 = *((void **) (((s8 *) var_a0) + 4));
           var_s1 |= *((s32 *) (((s8 *) temp_a2) + 0xC));
         }
-        while (var_a0 != (&D_08B6CE40));
+        while (var_a0 != (&g_StatusList));
       }
     }
     var_s2 = 0;

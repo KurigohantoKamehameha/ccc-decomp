@@ -1,11 +1,11 @@
 typedef struct Arena { struct Arena *next; unsigned int size; unsigned int magic; int pad; } Arena;
-extern Arena *D_08A2A3B0;
+extern Arena *g_EffectHeap;
 void *EffectHeap_New(unsigned int n)
 {
     unsigned int size = (n + 31) & ~15;
     void *r = 0;
     int wrapped = 0;
-    Arena *head = D_08A2A3B0;
+    Arena *head = g_EffectHeap;
     Arena *prev = head;
     Arena *p = prev->next;
     for (;;) {
@@ -18,7 +18,7 @@ void *EffectHeap_New(unsigned int n)
                 p->size = size;
             }
             r = p + 1;
-            D_08A2A3B0 = prev;
+            g_EffectHeap = prev;
             p->magic = 0xABABABAB;
             break;
         }

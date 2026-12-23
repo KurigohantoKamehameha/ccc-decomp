@@ -7,7 +7,7 @@ struct S1
   char pad0[0x4];
   int f4;
 };
-extern S1 D_08AF08E8;
+extern S1 g_ParticlePool;
 extern int D_08AF08F8;
 inline int inline_fn(int arg0, int arg1, int arg2, int arg3)
 {
@@ -20,7 +20,7 @@ extern int ParticlePool_GetMatrix(int p0)
   {
     return 0;
   }
-  if ((((p0 << 16) >> 16) < D_08AF08E8.f4) == 0)
+  if ((((p0 << 16) >> 16) < g_ParticlePool.f4) == 0)
   {
     return 0;
   }

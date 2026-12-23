@@ -1,27 +1,27 @@
-extern int D_08A2B630;
-extern int D_08A2B634;
-extern int D_08A2B638;
+extern int g_ObjectiveTimerState;
+extern int g_ObjectiveTimerCount;
+extern int g_ObjectiveTimerLimit;
 int ObjectiveTimer_IsPlayerMoving(void);
 void Field_ShowObjective(void);
 int func_088939A8(void);
 void func_08893A0C(int);
 void ObjectiveTimer_Update(void) {
-    switch (D_08A2B630) {
+    switch (g_ObjectiveTimerState) {
     case 0:
-        D_08A2B630 = 1;
+        g_ObjectiveTimerState = 1;
         break;
     case 1:
-        D_08A2B634 = 0;
-        D_08A2B638 = 0x3C;
-        D_08A2B630 = 2;
+        g_ObjectiveTimerCount = 0;
+        g_ObjectiveTimerLimit = 0x3C;
+        g_ObjectiveTimerState = 2;
         break;
     case 2:
         if (ObjectiveTimer_IsPlayerMoving()) {
-            D_08A2B630 = 1;
+            g_ObjectiveTimerState = 1;
             break;
         }
-        if (D_08A2B634 <= D_08A2B638) {
-            D_08A2B634++;
+        if (g_ObjectiveTimerCount <= g_ObjectiveTimerLimit) {
+            g_ObjectiveTimerCount++;
             break;
         }
         Field_ShowObjective();
@@ -29,31 +29,31 @@ void ObjectiveTimer_Update(void) {
     case 3:
         if (ObjectiveTimer_IsPlayerMoving()) {
             func_08893A0C(func_088939A8());
-            D_08A2B634 = 0;
-            D_08A2B638 = 0x1E;
-            D_08A2B630 = 4;
+            g_ObjectiveTimerCount = 0;
+            g_ObjectiveTimerLimit = 0x1E;
+            g_ObjectiveTimerState = 4;
         }
         break;
     case 4:
-        if (D_08A2B634 <= D_08A2B638) {
-            D_08A2B634++;
+        if (g_ObjectiveTimerCount <= g_ObjectiveTimerLimit) {
+            g_ObjectiveTimerCount++;
             break;
         }
-        D_08A2B634 = 0;
-        D_08A2B638 = 0;
-        D_08A2B630 = 5;
+        g_ObjectiveTimerCount = 0;
+        g_ObjectiveTimerLimit = 0;
+        g_ObjectiveTimerState = 5;
         break;
     case 5:
-        D_08A2B630 = 1;
+        g_ObjectiveTimerState = 1;
         break;
     case 6:
-        D_08A2B634 = 0;
-        D_08A2B638 = 0x5A;
-        D_08A2B630 = 7;
+        g_ObjectiveTimerCount = 0;
+        g_ObjectiveTimerLimit = 0x5A;
+        g_ObjectiveTimerState = 7;
         break;
     case 7:
-        if (D_08A2B634 <= D_08A2B638) {
-            D_08A2B634++;
+        if (g_ObjectiveTimerCount <= g_ObjectiveTimerLimit) {
+            g_ObjectiveTimerCount++;
             break;
         }
         {
@@ -61,9 +61,9 @@ void ObjectiveTimer_Update(void) {
             if (x) {
                 func_08893A0C(x);
             }
-            D_08A2B634 = 0;
-            D_08A2B638 = 0;
-            D_08A2B630 = 1;
+            g_ObjectiveTimerCount = 0;
+            g_ObjectiveTimerLimit = 0;
+            g_ObjectiveTimerState = 1;
         }
         break;
     }

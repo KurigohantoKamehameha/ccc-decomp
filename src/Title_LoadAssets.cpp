@@ -2,7 +2,7 @@
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Cam { char p[0x330]; V f330, f340; char q[0x30]; V f380; };
 extern "C" {
-extern void *D_08A291F8; extern int D_08A29200, D_08A29204; extern void *D_08A29208; extern Cam *D_08A27468; extern void *g_Sound;
+extern void *D_08A291F8; extern int D_08A29200, D_08A29204; extern void *D_08A29208; extern Cam *g_Camera; extern void *g_Sound;
 extern char D_089BB41C[1], D_089BB43C[1], D_089BB45C[1], D_089BB478[1], D_089BB494[1], D_089BB4AC[1];
 int LayoutRes_Load(void *, int, int); int TexBank_Load(void *, int, int); int ResTable_Add(void *, int); void *LayoutRes_Get(int, int);
 void Mob_MoveRootParts(void *, V *); void Mob_SetFrame(void *, int); void Mob_SetPriority(void *, int); void FileRef_Load(void *, void *, void *);
@@ -33,19 +33,19 @@ void Title_LoadAssets(void)
         FileRef_Load(D_089BB494, &D_08A29200, &D_08A29204);
         D_08A29208 = File_Load(D_089BB4AC, 0, 0, -1, 0, 0);
         EffectSystem_AddPack(D_08A29208, 1, 0);
-        if (D_08A27468) {
-            func_0882FBE0(D_08A27468, 5, 0);
+        if (g_Camera) {
+            func_0882FBE0(g_Camera, 5, 0);
             V a;
             a.x = 0.0f;
             a.y = 0.0f;
             a.z = 10.0f;
-            D_08A27468->f340 = a;
+            g_Camera->f340 = a;
             a.z = 0.0f;
-            D_08A27468->f330 = a;
-            func_0882C544(D_08A27468, 0.7853982f);
+            g_Camera->f330 = a;
+            func_0882C544(g_Camera, 0.7853982f);
             V c(0.0f, 0.0f, 0.0f);
-            D_08A27468->f380 = c;
-            func_0882E114(D_08A27468, 0.0f);
+            g_Camera->f380 = c;
+            func_0882E114(g_Camera, 0.0f);
         }
         if (!EffectSystem_IsOpen())
             EffectSystem_Open();

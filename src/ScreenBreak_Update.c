@@ -1,14 +1,14 @@
 typedef struct S { int on; signed char flags; char p[7]; unsigned char max; unsigned char hold; unsigned char cur; unsigned char mode; unsigned char total; } S;
-extern S D_08B6C970;
+extern S g_ScreenBreak;
 void ScreenFx_Stop(void);
 void ScreenBreak_UpdateQuads(void);
 void ScreenBreak_UpdateShards(void);
 void ScreenBreak_UpdateMatrices(void);
 void ScreenBreak_Update(void)
 {
-    S *s = &D_08B6C970;
+    S *s = &g_ScreenBreak;
     signed char f = s->flags;
-    if (!(f & 1) || !D_08B6C970.on) return;
+    if (!(f & 1) || !g_ScreenBreak.on) return;
     s->cur++; s->total++;
     if (s->max < s->cur || (f & 0x10)) { ScreenFx_Stop(); return; }
     if (s->hold < s->cur) {

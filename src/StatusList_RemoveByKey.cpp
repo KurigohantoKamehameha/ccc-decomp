@@ -10,23 +10,23 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 int StatusList_Remove(int);
-extern s32 D_08A2B618;
-extern M2C_UNK D_08B6CE40;
+extern s32 g_StatusPool;
+extern M2C_UNK g_StatusList;
 
 void StatusList_RemoveByKey(s32 arg0) {
     s32 *temp_a0;
     void *var_s1;
 
-    if (D_08A2B618 != 0) {
-        var_s1 = M2C_FIELD(&D_08B6CE40, void **, 4);
-        if (var_s1 != &D_08B6CE40) {
+    if (g_StatusPool != 0) {
+        var_s1 = M2C_FIELD(&g_StatusList, void **, 4);
+        if (var_s1 != &g_StatusList) {
             do {
                 temp_a0 = M2C_FIELD(var_s1, s32 **, 0);
                 var_s1 = M2C_FIELD(var_s1, void **, 4);
                 if (*temp_a0 == arg0) {
                     StatusList_Remove((s32) temp_a0);
                 }
-            } while (var_s1 != &D_08B6CE40);
+            } while (var_s1 != &g_StatusList);
         }
     }
 }

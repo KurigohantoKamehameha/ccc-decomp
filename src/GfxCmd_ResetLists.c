@@ -1,4 +1,4 @@
 struct E { int a; int f4; };
 struct P { struct E *e; struct E **p; };
-extern int D_08A29774, D_08A29778, D_08A2977C; extern struct P *D_08B69ADC, *D_08B69AD8;
-void GfxCmd_ResetLists(void){ int i, j; for (i = 0; i < D_08A29774; i++) { for (j = 0; j < D_08A29778; j++) { D_08B69ADC[i].e[j].f4 = 0; D_08B69ADC[i].p[j] = &D_08B69ADC[i].e[j]; D_08B69AD8[i].e[j].f4 = 0; D_08B69AD8[i].p[j] = &D_08B69AD8[i].e[j]; } } D_08A2977C = 0; }
+extern int g_GfxLayerCount, g_GfxPriorityCount, g_GfxCmdBufferUsed; extern struct P *g_GfxBackLists, *g_GfxLists;
+void GfxCmd_ResetLists(void){ int i, j; for (i = 0; i < g_GfxLayerCount; i++) { for (j = 0; j < g_GfxPriorityCount; j++) { g_GfxBackLists[i].e[j].f4 = 0; g_GfxBackLists[i].p[j] = &g_GfxBackLists[i].e[j]; g_GfxLists[i].e[j].f4 = 0; g_GfxLists[i].p[j] = &g_GfxLists[i].e[j]; } } g_GfxCmdBufferUsed = 0; }

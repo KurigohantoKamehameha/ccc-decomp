@@ -10,7 +10,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08B6CB00;
+extern M2C_UNK g_EffectSlots;
 
 void *func_0895ACC8(s32 arg0) {
     M2C_UNK *var_a1;
@@ -18,7 +18,7 @@ void *func_0895ACC8(s32 arg0) {
     void *temp_v0;
 
     var_a2 = 0;
-    var_a1 = &D_08B6CB00;
+    var_a1 = &g_EffectSlots;
 loop_1:
     temp_v0 = M2C_FIELD(var_a1, void **, 4);
     if ((temp_v0 == NULL) || (M2C_FIELD(temp_v0, s32 *, 0x164) != arg0)) {

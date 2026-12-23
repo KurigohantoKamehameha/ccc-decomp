@@ -6,10 +6,10 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 int PropTable_Get(int);
-extern s32 D_08A2B604;
+extern s32 g_PropCount;
 
 s32 FieldAsset_GetProp(s32 arg0) {
-    if (arg0 < D_08A2B604) {
+    if (arg0 < g_PropCount) {
         return PropTable_Get(arg0);
     }
     return 0;

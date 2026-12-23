@@ -7,7 +7,7 @@ extern int D_08B6C738;
 extern Pair D_08B6C488[86];
 extern const Pair D_08A1C588[86];
 extern const char D_08A1D190[1], D_08A1D198[1], D_08A1D1A4[1], D_08A1D1A8[1], D_08A1D1B0[1], D_08A1D1BC[1], D_08A1D1C4[1], D_08A1D1CC[1], D_08A1D1D4[1], D_08A1D1DC[1], D_08A1D1E4[1], D_08A1D1EC[1], D_08A1D1F4[1], D_08A1D1FC[1], D_08A1D200[1];
-extern char D_08B69B38[1];
+extern char g_GlyphMap1[1];
 int Var_Get(int);
 int func_088077AC(void);
 int func_088077C8(void);
@@ -60,7 +60,7 @@ void SaveData_FormatTitle(int unused, char *out, Obj *o) {
     while ((c = *s) != 0) {
         if ((c & 0xFF) < 0x80) { *d = *s; s++; c = *s; d++; continue; }
         else {
-            GlyphMap_GetUtf8(D_08B69B38, (short)((unsigned char)*s << 8 | (unsigned char)s[1]), d, &n);
+            GlyphMap_GetUtf8(g_GlyphMap1, (short)((unsigned char)*s << 8 | (unsigned char)s[1]), d, &n);
             if (n == 1) s++; else s += 2;
             d += n;
         }

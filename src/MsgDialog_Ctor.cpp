@@ -9,10 +9,10 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08A2D168;
+extern M2C_UNK MsgDialog_vtable;
 
 void *MsgDialog_Ctor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0x2C8) = &D_08A2D168;
+    M2C_FIELD(arg0, M2C_UNK **, 0x2C8) = &MsgDialog_vtable;
     M2C_FIELD(arg0, s8 *, 0) = 0;
     M2C_FIELD(arg0, s8 *, 1) = 0;
     return arg0;

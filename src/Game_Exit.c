@@ -1,4 +1,4 @@
-extern unsigned char D_08A2B65B;
+extern unsigned char g_GameRunning;
 extern void *g_Sound;
 void Sound_SilenceStreams(void *);
 int Sound_IsStreamPlaying(void *, int);
@@ -8,7 +8,7 @@ int criFs_FinalizeLibrary(void);
 int sceKernelExitGame(void);
 int Game_Exit(void)
 {
-    if (D_08A2B65B) {
+    if (g_GameRunning) {
         if (g_Sound) Sound_SilenceStreams(g_Sound);
         if (Sound_IsStreamPlaying(g_Sound, 0) || Sound_IsStreamPlaying(g_Sound, 1)) {
             while (Sound_IsStreamPlaying(g_Sound, 0) || Sound_IsStreamPlaying(g_Sound, 1)) sceKernelDelayThread(10000);

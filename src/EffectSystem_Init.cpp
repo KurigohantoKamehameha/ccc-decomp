@@ -3,7 +3,7 @@ extern "C" {
 #endif
 typedef struct Flags { unsigned int b0 : 1, b1 : 3, b4 : 1, rest : 27; } Flags;
 extern char *D_08A27470;
-extern Flags D_08AF0CE0;
+extern Flags g_EffectSystem;
 char *EffectPackPool_Init(char *, int);
 char *EffectTrackPool_Init(char *, int);
 char *EmitterPool_Init(char *, int);
@@ -26,8 +26,8 @@ char *EffectSystem_Init(void) {
     if (used > limit) return 0;
     Random_Init();
     EffectContext_Init();
-    D_08AF0CE0.b0 = 1;
-    D_08AF0CE0.b4 = 1;
+    g_EffectSystem.b0 = 1;
+    g_EffectSystem.b4 = 1;
     EffectHeap_Init(end, size - used);
     func_08947B3C();
     EffectScreen_Init();

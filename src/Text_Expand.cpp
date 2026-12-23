@@ -5,7 +5,7 @@ extern "C" {
 extern char D_089BE170[4];
 extern char D_089BE174[4];
 extern char D_089BE178[4];
-extern int D_08B69AE0[256];
+extern int g_TextNumberVars[256];
 char *GfxCmd_New(int);
 void Text_CopyBytes(char *, const char *, int);
 char *strstr(const char *, const char *);
@@ -94,7 +94,7 @@ char *Text_Expand(const char *src, char *out, int size) {
             } else if (p[1] == 'T' && p[2] == 'V' && p[3] == 'A' && p[4] == 'L') {
                 char num[32];
                 num[0] = p[5]; num[1] = p[6]; num[2] = 0;
-                sprintf(num, D_089BE178, D_08B69AE0[atoi(num)]);
+                sprintf(num, D_089BE178, g_TextNumberVars[atoi(num)]);
                 PUT(num);
                 SKIP(ValueTag);
                 continue;
@@ -103,9 +103,9 @@ char *Text_Expand(const char *src, char *out, int size) {
                 int kind;
                 const char *name;
                 num[0] = p[5]; num[1] = p[6]; num[2] = 0;
-                kind = D_08B69AE0[atoi(num)];
+                kind = g_TextNumberVars[atoi(num)];
                 num[0] = p[7]; num[1] = p[8]; num[2] = 0;
-                name = ItemParam_FindData(kind, D_08B69AE0[atoi(num)]);
+                name = ItemParam_FindData(kind, g_TextNumberVars[atoi(num)]);
                 if (name) PUT(name);
                 SKIP(ItemVarTag);
                 continue;

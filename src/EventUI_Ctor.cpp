@@ -14,7 +14,7 @@ extern "C" {
 void * Layout_Init(void *);
 void Task_SetPriority(void *, int);
 void * EventUIState_Ctor(void *);
-extern s32 D_08A29A48;
+extern s32 g_TaskList;
 extern M2C_UNK D_08A2C648;
 
 void *EventUI_Ctor(void *arg0) {
@@ -26,7 +26,7 @@ void *EventUI_Ctor(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xCC) = 0;
     M2C_FIELD(arg0, s32 *, 0xD0) = 0;
     M2C_FIELD(arg0, s8 *, 0xD4) = 0;
-    List_PushBack(D_08A29A48, (int)(arg0));
+    List_PushBack(g_TaskList, (int)(arg0));
     Task_SetPriority(arg0, 7);
     return arg0;
 }

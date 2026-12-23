@@ -12,7 +12,7 @@ extern "C" {
 s32 SeVoice_Find();
 M2C_UNK func_0899B8AC(s32, M2C_UNK);
 M2C_UNK func_0899B9CC(s32, M2C_UNK);
-extern s32 D_08A29A98;
+extern s32 g_SeVoices;
 
 void SeVoice_SetPan(M2C_UNK arg0, M2C_UNK arg1) {
     s32 temp_s1;
@@ -21,8 +21,8 @@ void SeVoice_SetPan(M2C_UNK arg0, M2C_UNK arg1) {
     temp_v0 = SeVoice_Find();
     if (temp_v0 != -1) {
         temp_s1 = temp_v0 * 0x2C;
-        func_0899B8AC(M2C_FIELD((D_08A29A98 + temp_s1), s32 *, 0x18), arg1);
-        func_0899B9CC(M2C_FIELD((D_08A29A98 + temp_s1), s32 *, 0x18), arg1);
+        func_0899B8AC(M2C_FIELD((g_SeVoices + temp_s1), s32 *, 0x18), arg1);
+        func_0899B9CC(M2C_FIELD((g_SeVoices + temp_s1), s32 *, 0x18), arg1);
     }
 }
 

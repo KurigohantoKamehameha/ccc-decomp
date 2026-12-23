@@ -1,5 +1,5 @@
 typedef struct Arena { struct Arena *next; unsigned int size; unsigned int magic; int pad; } Arena;
-extern Arena *D_08A2A3B0;
+extern Arena *g_EffectHeap;
 void EffectHeap_Free(void *ap)
 {
     Arena *bp;
@@ -9,7 +9,7 @@ void EffectHeap_Free(void *ap)
     bp = (Arena *)ap - 1;
     if (bp->magic != 0xABABABAB)
         return;
-    for (p = D_08A2A3B0; !(bp > p && bp < p->next); p = p->next)
+    for (p = g_EffectHeap; !(bp > p && bp < p->next); p = p->next)
         if (p >= p->next && (bp > p || bp < p->next))
             break;
     if ((Arena *)((char *)bp + bp->size) == p->next) {
@@ -18,7 +18,7 @@ void EffectHeap_Free(void *ap)
         bp->magic = 0xBCBCBCBC;
         if (p == p->next) {
             bp->next = bp;
-            D_08A2A3B0 = bp;
+            g_EffectHeap = bp;
             return;
         }
     } else {
@@ -31,5 +31,5 @@ void EffectHeap_Free(void *ap)
     } else {
         p->next = bp;
     }
-    D_08A2A3B0 = p;
+    g_EffectHeap = p;
 }

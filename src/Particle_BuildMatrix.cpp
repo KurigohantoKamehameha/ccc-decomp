@@ -9,7 +9,7 @@ struct Sys { char p0[0x10]; Mat44A view; Mat44A world; short flags; char p92[0xF
 struct Node { Mat44A mat; unsigned char c[4]; };
 
 extern "C" {
-extern Cfg D_08AF08BC;
+extern Cfg g_EffectRenderContext;
 int KeyAnim_IsFlag4(void *);
 Sys *EffectContext_GetEffect(void);
 Vec3 *func_08998788(Vec3 *, float, float, float);
@@ -59,7 +59,7 @@ void EffectModel_UpdateMatrix(Model *);
 #define APPLY(M) if (cam) func_08998BD4(out->m[3], M, out->m[3]); else Vfpu_Mat4Mul(out, M, out)
 #define PLACE() { Mat44A u[3]; Vec4A uv[3]; } if (par) { par->m[3][0] = 0.0f; par->m[3][1] = 0.0f; par->m[3][2] = 0.0f; Vfpu_Mat4Mul(out, par, out); } \
     out->m[3][0] += pos.x; out->m[3][1] += pos.y; out->m[3][2] += pos.z; \
-    if (D_08AF08BC.kind != 11 && MOVING() && !linked && !D_08AF08BC.noScale) { \
+    if (g_EffectRenderContext.kind != 11 && MOVING() && !linked && !g_EffectRenderContext.noScale) { \
         if (rel) { APPLY(&sys->world); } \
         else { APPLY(&sys->view); } \
     }
@@ -87,9 +87,9 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
         Mat44A *cam = 0;
         Mat44A *post = 0;
         Mat44A *par = 0;
-        int space = D_08AF08BC.space;
+        int space = g_EffectRenderContext.space;
         int hasOfs = KeyAnim_IsFlag4(o->f190);
-        int ofsScale = (hasOfs != 0) & (D_08AF08BC.ofsScale != 0);
+        int ofsScale = (hasOfs != 0) & (g_EffectRenderContext.ofsScale != 0);
         int linked = 0;
         int rel = 0;
         func_08998788(&pos, 0.0f, 0.0f, 0.0f);
@@ -102,10 +102,10 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
         Vfpu_Mat4Identity(&n);
         Vfpu_Mat4Identity(out);
         pos = o->position;
-        if (D_08AF08BC.follow) {
+        if (g_EffectRenderContext.follow) {
             rel = 1;
-            if (!D_08AF08BC.noScale) func_08998824(&pos, &pos, &sys->scale);
-            switch (D_08AF08BC.kind) {
+            if (!g_EffectRenderContext.noScale) func_08998824(&pos, &pos, &sys->scale);
+            switch (g_EffectRenderContext.kind) {
             case 6: {
                 Particle *q = ParticlePool_Get(o->parent);
                 if (q) {
@@ -116,7 +116,7 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
                         float x = p->mat.m[3][0], y = p->mat.m[3][1], z = p->mat.m[3][2];
                         func_08998788(&t, x, y, z);
                         Vfpu_Vec3Add(&pos, &pos, &t);
-                        if (D_08AF08BC.follow == 2 && space != 7) {
+                        if (g_EffectRenderContext.follow == 2 && space != 7) {
                             func_08998B90(&a, &p->mat);
                             func_08999198(&a, &a);
                             par = &a;
@@ -128,53 +128,53 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
             }
             case 17:
             case 18:
-                if (D_08AF08BC.follow == 1) { Vec3 t; EffectCamera_GetEye(&t); Vfpu_Vec3Add(&pos, &t, &pos); }
-                else if (D_08AF08BC.follow == 2) { Mat44A t; EffectCamera_GetBasis(&t); Mat4_TransformPoint(&pos, &pos, &t); func_08998B90(&a, &t); par = &a; }
+                if (g_EffectRenderContext.follow == 1) { Vec3 t; EffectCamera_GetEye(&t); Vfpu_Vec3Add(&pos, &t, &pos); }
+                else if (g_EffectRenderContext.follow == 2) { Mat44A t; EffectCamera_GetBasis(&t); Mat4_TransformPoint(&pos, &pos, &t); func_08998B90(&a, &t); par = &a; }
                 break;
             case 21:
                 if (sys->bones) {
-                    if (D_08AF08BC.follow == 1) { Vec4A t; Model_GetPosition(sys->bones, &t); Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos); }
-                    else if (D_08AF08BC.follow == 2) { Mat44A t; Model_GetRotation(sys->bones, &t); Mat4_TransformPoint(&pos, &pos, &t); func_08998B90(&a, &t); par = &a; }
+                    if (g_EffectRenderContext.follow == 1) { Vec4A t; Model_GetPosition(sys->bones, &t); Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos); }
+                    else if (g_EffectRenderContext.follow == 2) { Mat44A t; Model_GetRotation(sys->bones, &t); Mat4_TransformPoint(&pos, &pos, &t); func_08998B90(&a, &t); par = &a; }
                 }
                 break;
             case 22:
                 if (sys->bones) {
-                    if (D_08AF08BC.follow == 1) { Vec4A t; Model_GetPosition(sys->bones, &t); pos.x += t.x; pos.z += t.z; }
-                    else if (D_08AF08BC.follow == 2) { Mat44A t; Model_GetRotation(sys->bones, &t); func_08998B90(&a, &t); par = &a; a.m[3][1] = 0.0f; Mat4_TransformPoint(&pos, &pos, &a); }
+                    if (g_EffectRenderContext.follow == 1) { Vec4A t; Model_GetPosition(sys->bones, &t); pos.x += t.x; pos.z += t.z; }
+                    else if (g_EffectRenderContext.follow == 2) { Mat44A t; Model_GetRotation(sys->bones, &t); func_08998B90(&a, &t); par = &a; a.m[3][1] = 0.0f; Mat4_TransformPoint(&pos, &pos, &a); }
                 }
                 break;
             default:
-                if ((unsigned)D_08AF08BC.kind >= 26 && (unsigned)D_08AF08BC.kind < 1026) {
+                if ((unsigned)g_EffectRenderContext.kind >= 26 && (unsigned)g_EffectRenderContext.kind < 1026) {
                     if (sys->bones) {
-                        if (D_08AF08BC.follow == 1) { Vec4A t; Bone_LoadPositionOrZero(&t, sys->bones, D_08AF08BC.kind - 26); Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos); }
-                        else if (D_08AF08BC.follow == 2) { Mat44A t; Bone_LoadRotation(&t, sys->bones, D_08AF08BC.kind - 26); Mat4_TransformPoint(&pos, &pos, &t); func_08998B90(&a, &t); par = &a; }
+                        if (g_EffectRenderContext.follow == 1) { Vec4A t; Bone_LoadPositionOrZero(&t, sys->bones, g_EffectRenderContext.kind - 26); Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos); }
+                        else if (g_EffectRenderContext.follow == 2) { Mat44A t; Bone_LoadRotation(&t, sys->bones, g_EffectRenderContext.kind - 26); Mat4_TransformPoint(&pos, &pos, &t); func_08998B90(&a, &t); par = &a; }
                     }
                 }
                 break;
             }
-        } else if (D_08AF08BC.kind) {
+        } else if (g_EffectRenderContext.kind) {
             Vec3 t;
             Vec3 *org = &o->origin;
             rel = 1;
             Vfpu_Vec3Sub(&t, &pos, org);
-            if (!D_08AF08BC.noScale) func_08998824(&t, &t, &sys->scale);
+            if (!g_EffectRenderContext.noScale) func_08998824(&t, &t, &sys->scale);
             Vfpu_Vec3Add(&pos, org, &t);
         }
-        switch (D_08AF08BC.mode) {
+        switch (g_EffectRenderContext.mode) {
         case 0: {
             int id = o->texture;
-            if (id >= 0) TexSize(D_08AF08BC.tex, id, &w, &h);
+            if (id >= 0) TexSize(g_EffectRenderContext.tex, id, &w, &h);
             else { w = 1; h = 1; }
-            if (!D_08AF08BC.useScale) { scl.x = scale->x; scl.y = scale->y; scl.z = scale->z; }
+            if (!g_EffectRenderContext.useScale) { scl.x = scale->x; scl.y = scale->y; scl.z = scale->z; }
             else { scl.x = scale->x; scl.y = scale->y; scl.z = scale->z; space = 4; }
             break;
         }
         case 2:
             scl.x = 1.0f; scl.y = 1.0f; scl.z = 1.0f;
-            if (D_08AF08BC.useScale) space = 4;
+            if (g_EffectRenderContext.useScale) space = 4;
             break;
         case 1:
-            if (MOVING() && !linked && !D_08AF08BC.noScale) {
+            if (MOVING() && !linked && !g_EffectRenderContext.noScale) {
                 if (rel) Mat4_TransformPoint(&pos, &pos, &sys->world);
                 else Mat4_TransformPoint(&pos, &pos, &sys->view);
             }
@@ -183,7 +183,7 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
         case 4:
         case 6:
             scl = *scale;
-            { int v = 4; if (!D_08AF08BC.useScale) v = 0; space = v; }
+            { int v = 4; if (!g_EffectRenderContext.useScale) v = 0; space = v; }
             break;
         case 5:
             scl.x = 1.0f; scl.y = 1.0f; scl.z = 1.0f;
@@ -203,23 +203,23 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
             cam = EffectContext_GetWorldView();
             break;
         case 4:
-            if (rel && !D_08AF08BC.noScale) func_08998824(&scl, &scl, &sys->scale);
+            if (rel && !g_EffectRenderContext.noScale) func_08998824(&scl, &scl, &sys->scale);
             break;
         case 5:
             post = EffectContext_GetRotX();
-            if (rel && !D_08AF08BC.noScale) func_08998824(&scl, &scl, &sys->scale);
+            if (rel && !g_EffectRenderContext.noScale) func_08998824(&scl, &scl, &sys->scale);
             break;
         case 6:
             post = EffectContext_GetRotY();
-            if (rel && !D_08AF08BC.noScale) func_08998824(&scl, &scl, &sys->scale);
+            if (rel && !g_EffectRenderContext.noScale) func_08998824(&scl, &scl, &sys->scale);
             break;
         case 7:
             break;
         }
         if (cam) {
-            if ((sys->flags & 4) && !D_08AF08BC.noScale) func_08998824(&scl, &scl, &sys->scale);
+            if ((sys->flags & 4) && !g_EffectRenderContext.noScale) func_08998824(&scl, &scl, &sys->scale);
             if (space == 0 || space == 2) {
-                if ((sys->flags & 4) && !rel && !D_08AF08BC.noScale) func_08998824(&pos, &pos, &sys->scale);
+                if ((sys->flags & 4) && !rel && !g_EffectRenderContext.noScale) func_08998824(&pos, &pos, &sys->scale);
                 if (hasOfs) {
                     if (ofsScale) {
                         Vec3 t;
@@ -282,7 +282,7 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
                 if (post) {
                     Vfpu_Mat4Mul(&n, ((Mat44A *)&o->matrix), post);
                     Vfpu_Mat4Mul(out, &n, &m);
-                } else if (((Model *)o->model) && D_08AF08BC.mode == 2) {
+                } else if (((Model *)o->model) && g_EffectRenderContext.mode == 2) {
                     func_08998B90(out, ((Mat44A *)&o->matrix));
                 } else {
                     Vfpu_Mat4Mul(out, ((Mat44A *)&o->matrix), &m);
@@ -290,11 +290,11 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
             }
             PLACE();
         }
-        if (D_08AF08BC.key->flags & 0x10) out->m[3][2] = 0.0f;
+        if (g_EffectRenderContext.key->flags & 0x10) out->m[3][2] = 0.0f;
         if (scl.x > scl.y) r = scl.x; else r = scl.y; r *= 1.5f;
     }
     if ((o->flags & 0x20) && out) CopyMat(out, ((Mat44A *)&o->matrix));
-    if (((Model *)o->model) && D_08AF08BC.mode == 2) {
+    if (((Model *)o->model) && g_EffectRenderContext.mode == 2) {
         if ((EffectContext_GetEffect()->flags & 0x2000) || EffectSystem_IsPaused()) EffectModel_SetFlag(((Model *)o->model), 1);
         else EffectModel_SetFlag(((Model *)o->model), 0);
         Mat44A work[14]; Vec3 last;

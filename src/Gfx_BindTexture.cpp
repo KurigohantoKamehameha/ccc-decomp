@@ -7,7 +7,7 @@ typedef struct Clut { unsigned short mode; short pad2; int f4, f8; void *data; }
 typedef struct Tex { int pad0[3]; Clut *clut; } Tex;
 
 extern int D_08A29784;
-extern int D_08A2978C;
+extern int g_RecolorMode;
 extern int D_08A29810[1];
 int TexRef_GetClutSize(TexRef *);
 void *func_089966EC(int, int);
@@ -20,7 +20,7 @@ void Gfx_BindTexture(TexRef *o, int mode) {
     int *cur = &D_08A29784; int blend = mode & 0xFF00;
     if (o) {
         if (o->flags & 4) {
-            if (D_08A2978C != -1) {
+            if (g_RecolorMode != -1) {
                 void *p = func_089966EC(0x10, TexRef_GetClutSize(o));
                 if (p) {
                     if (o->flags & 4) Gfx_RecolorClut(((Tex *)o->texture), 0xFF, p, ((Tex *)o->texture)->clut->data);

@@ -3,7 +3,7 @@
 extern "C" {
 
 
-extern void *D_08A27468;
+extern void *g_Camera;
 int func_088423E0(BattleUnit *);
 void func_08857ABC(void *, int, int);
 void func_088673F8(BattleUnit *, int, int, int);
@@ -43,9 +43,9 @@ int func_088380C8(Battle *b)
         func_0886A2D0(units[0], 0, 0, 0);
         func_0886A2D0(units[0], 0, 3, 0);
         if (!func_0884F118(b, 0)) {
-            func_0882FBE0(D_08A27468, 2, 0);
-            func_0882D370(D_08A27468, 1, 1);
-            func_0882D320(D_08A27468, 4);
+            func_0882FBE0(g_Camera, 2, 0);
+            func_0882D370(g_Camera, 1, 1);
+            func_0882D320(g_Camera, 4);
             b->f32C &= ~8;
             if (func_088384D8(b)) {
                 b->f32C |= 0x20;

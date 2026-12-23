@@ -3,8 +3,8 @@
 extern "C" {
 struct Arg { int w[35]; };
 struct Cfg { int f50, f54, f58[4], f68[4], f78[4], f88[4], f98[4], fA8[4], fB8, fBC, fC0, fC4, fC8, fCC[4]; };
-extern void *D_08A29A48;
-extern void *D_08A27468;
+extern void *g_TaskList;
+extern void *g_Camera;
 void Field_SetEnabled(int, int);
 void List_PushBack(void *, Battle *);
 void Task_SetPriority(Battle *, int);
@@ -17,11 +17,11 @@ void func_0884DC30(Battle *, int);
 void func_0884E7F0(Battle *b, Arg *arg)
 {
     Field_SetEnabled(0, 1);
-    List_PushBack(D_08A29A48, b);
+    List_PushBack(g_TaskList, b);
     Task_SetPriority(b, 2);
-    func_0882C544(D_08A27468, 0.785398185f);
-    func_0882E114(D_08A27468, 0.0f);
-    func_0882DF44(D_08A27468);
+    func_0882C544(g_Camera, 0.785398185f);
+    func_0882E114(g_Camera, 0.0f);
+    func_0882DF44(g_Camera);
     func_0884EB4C(b);
     g_Battle = b;
     for (int i = 0; i < 4; i++) {

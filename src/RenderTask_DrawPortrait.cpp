@@ -31,7 +31,7 @@ struct TexInfo {
 };
 
 extern "C" {
-extern int D_08A2A378;
+extern int g_NamePlateLayer;
 LayoutRes *LayoutRes_Get(int, int);
 TexInfo *TexBank_GetImage(int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
@@ -62,17 +62,17 @@ extern "C" int RenderTask_DrawPortrait(void *a0, RenderTask *info) {
             }
             TexInfo *img = TexBank_GetImage(bg << 16);
             if (img) {
-                if (D_08A2A378 < 0)
+                if (g_NamePlateLayer < 0)
                     Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, bg << 16, 0, e->f10 + 5);
                 else
-                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, bg << 16, D_08A2A378, e->f10 + 5);
+                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, bg << 16, g_NamePlateLayer, e->f10 + 5);
             }
             img = TexBank_GetImage((hi << 16) | lo);
             if (img) {
-                if (D_08A2A378 < 0)
+                if (g_NamePlateLayer < 0)
                     Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, (hi << 16) | lo, 0, e->f10 + 5);
                 else
-                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, (hi << 16) | lo, D_08A2A378, e->f10 + 5);
+                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, (hi << 16) | lo, g_NamePlateLayer, e->f10 + 5);
             }
         }
     }

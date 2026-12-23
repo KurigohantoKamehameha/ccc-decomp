@@ -8,7 +8,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern char D_089B8E40[1];
 extern char D_089B8E60[1];
 extern char D_089B8E84[1];
-extern int D_08A29A48;
+extern int g_TaskList;
 extern int D_08A2C9B8;
 int Layout_Setup();
 int Task_SetPriority();
@@ -29,7 +29,7 @@ int ReizyuLeo_LoadAssets(int param_1)
      (iVar1 = TexBank_Load(D_089B8E84,0x146,0), iVar1 != 0)) {
     Layout_Setup(iVar2,0x447,0x446,0x146,1,1);
     Layout_PlayMotion(iVar2,0,1,0);
-    List_PushBack(D_08A29A48,param_1);
+    List_PushBack(g_TaskList,param_1);
     Task_SetPriority(param_1,7);
   }
   return param_1;

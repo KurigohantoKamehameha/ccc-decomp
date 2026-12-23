@@ -11,7 +11,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08B5D290;
+extern M2C_UNK g_ScriptContext;
 
 void FieldObj_Draw(void *arg0) {
     s32 temp_a0;
@@ -19,8 +19,8 @@ void FieldObj_Draw(void *arg0) {
     s32 var_s1;
     s32 var_s2;
 
-    M2C_FIELD(&D_08B5D290, void **, 0x18) = arg0;
-    M2C_FIELD(&D_08B5D290, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0x1B8);
+    M2C_FIELD(&g_ScriptContext, void **, 0x18) = arg0;
+    M2C_FIELD(&g_ScriptContext, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0x1B8);
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x10);
     if (temp_a0 != 0) {
         Script_RunAt(arg0, temp_a0);

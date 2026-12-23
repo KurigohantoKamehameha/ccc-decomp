@@ -24,7 +24,7 @@ typedef struct {
 extern const char D_08A2CA58[1], D_089B9EFC[1];
 extern const char *D_08A28F2C;
 extern unsigned D_08A29338, D_089BB8A4;
-extern void *D_08A29A48;
+extern void *g_TaskList;
 extern void List_Init(void *, void *);
 extern void List_PushBack(void *, void *);
 extern void Surface_Ctor(Icon *);
@@ -58,7 +58,7 @@ Menu *TimeIcon_Ctor(Menu *menu)
         Surface_SetResource(icon, 0x100014);
         icon->enabled = 1;
     }
-    List_PushBack(D_08A29A48, menu);
+    List_PushBack(g_TaskList, menu);
     Task_SetPriority(menu, 7);
     return menu;
 }

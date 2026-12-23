@@ -21,7 +21,7 @@ void RenderQueue_Select(int);
 void func_088400B4(int);
 void Layout_Draw(void *);
 void func_0883E108(void *);
-extern int *D_08B64DE0;
+extern int *g_RenderQueue;
 
 void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
 {
@@ -31,12 +31,12 @@ void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
         if (submit && func_088400DC(state->kind, state->unitKind)) {
             RenderQueue_Select(1);
             int actor = state->id;
-            DrawCommand *cmd = (DrawCommand *)*D_08B64DE0;
+            DrawCommand *cmd = (DrawCommand *)*g_RenderQueue;
             cmd->op = 27;
             cmd->callback = func_088400B4;
             cmd->actor = actor;
-            *D_08B64DE0 += sizeof(DrawCommand);
-            *(int *)*D_08B64DE0 = 0;
+            *g_RenderQueue += sizeof(DrawCommand);
+            *(int *)*g_RenderQueue = 0;
         }
     } else if (!state->active) {
         func_0884368C(state, 4, 0);

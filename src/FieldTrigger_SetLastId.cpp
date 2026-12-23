@@ -1,2 +1,2 @@
-extern "C" int D_08A2B56C;
-extern "C" void FieldTrigger_SetLastId(int x){ D_08A2B56C = x; }
+extern "C" int g_TriggerLastId;
+extern "C" void FieldTrigger_SetLastId(int x){ g_TriggerLastId = x; }

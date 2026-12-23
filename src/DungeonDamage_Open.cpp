@@ -13,7 +13,7 @@ M2C_UNK DungeonDamage_LoadAssets(s32);
 M2C_UNK Mob_SetFrame(s32, M2C_UNK);
 M2C_UNK Mob_SetPartImage(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 extern M2C_UNK D_089BBC60;
-extern s32 D_08A29400;
+extern s32 g_DungeonDamage;
 
 void DungeonDamage_Open(void) {
     s32 temp_v0;
@@ -27,7 +27,7 @@ void DungeonDamage_Open(void) {
         DungeonDamage_Ctor(temp_v0);
         var_s1 = temp_v0;
     }
-    D_08A29400 = var_s1;
+    g_DungeonDamage = var_s1;
     DungeonDamage_LoadAssets(var_s1);
     Mob_SetPartImage(LayoutRes_Get(0x3F, 1), 0, 0, -1);
     Mob_SetPartImage(LayoutRes_Get(0x3F, 1), 1, 0, -1);

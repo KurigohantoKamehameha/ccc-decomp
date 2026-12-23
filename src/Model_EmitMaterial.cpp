@@ -15,7 +15,7 @@ typedef struct UvCmd { Op op; float u, v; } UvCmd;
 typedef struct BlendCmd { Op op; int eq, src, dst; int fa; unsigned int fb; } BlendCmd;
 typedef struct FilterCmd { Op op; int a, b; } FilterCmd;
 extern "C" {
-extern int **D_08B64DE0;
+extern int **g_RenderQueue;
 void RenderQueue_Select(int);
 void ColorAnim_WriteColor(void *, int, unsigned int *, float);
 bool MaterialAnim_GetValue(void *, Tex *, int *, float);
@@ -25,16 +25,16 @@ void TexRef_QueueClut(TexRef *);
 bool UvAnimData_GetMatrix(void *, int, Mat44 *, float);
 int Model_EmitMaterial(Model *, int);
 }
-template <class T> static inline void Next(T *k) { *D_08B64DE0 = (int *)((char *)*D_08B64DE0 + sizeof(T)); **D_08B64DE0 = 0; }
-static inline void PutColor(int kind, unsigned int color) { ColorCmd *k = (ColorCmd *)*D_08B64DE0; k->op = 0x15; k->color = color; k->kind = kind; Next(k); }
-static inline void PutAmbient(unsigned int color) { IntCmd *k = (IntCmd *)*D_08B64DE0; k->op = 0x1C; k->v = color; Next(k); }
-static inline void PutState(int state, unsigned char on) { StateCmd *k = (StateCmd *)*D_08B64DE0; k->op = 0xA; k->state = state; k->on = on; Next(k); }
-static inline void PutWrap(int a, int b) { ByteCmd *k = (ByteCmd *)*D_08B64DE0; k->op = 9; k->a = a; k->b = b; Next(k); }
-static inline void PutTexMode(unsigned int a) { ByteCmd *k = (ByteCmd *)*D_08B64DE0; k->op = 8; k->a = a; Next(k); }
-static inline void PutUv(float u, float v) { UvCmd *k = (UvCmd *)*D_08B64DE0; k->op = 7; k->u = u; k->v = v; Next(k); }
-static inline void PutBlend(int eq, int src, int dst, int fa, unsigned int fb) { BlendCmd *k = (BlendCmd *)*D_08B64DE0; k->op = 0x10; k->eq = eq; k->src = src; k->dst = dst; k->fa = fa; k->fb = fb; Next(k); }
-static inline void PutFilter(int a, int b) { FilterCmd *k = (FilterCmd *)*D_08B64DE0; k->op = 3; k->a = a; k->b = b; Next(k); }
-static inline void PutDepth(int a) { IntCmd *k = (IntCmd *)*D_08B64DE0; k->op = 2; k->v = a; Next(k); }
+template <class T> static inline void Next(T *k) { *g_RenderQueue = (int *)((char *)*g_RenderQueue + sizeof(T)); **g_RenderQueue = 0; }
+static inline void PutColor(int kind, unsigned int color) { ColorCmd *k = (ColorCmd *)*g_RenderQueue; k->op = 0x15; k->color = color; k->kind = kind; Next(k); }
+static inline void PutAmbient(unsigned int color) { IntCmd *k = (IntCmd *)*g_RenderQueue; k->op = 0x1C; k->v = color; Next(k); }
+static inline void PutState(int state, unsigned char on) { StateCmd *k = (StateCmd *)*g_RenderQueue; k->op = 0xA; k->state = state; k->on = on; Next(k); }
+static inline void PutWrap(int a, int b) { ByteCmd *k = (ByteCmd *)*g_RenderQueue; k->op = 9; k->a = a; k->b = b; Next(k); }
+static inline void PutTexMode(unsigned int a) { ByteCmd *k = (ByteCmd *)*g_RenderQueue; k->op = 8; k->a = a; Next(k); }
+static inline void PutUv(float u, float v) { UvCmd *k = (UvCmd *)*g_RenderQueue; k->op = 7; k->u = u; k->v = v; Next(k); }
+static inline void PutBlend(int eq, int src, int dst, int fa, unsigned int fb) { BlendCmd *k = (BlendCmd *)*g_RenderQueue; k->op = 0x10; k->eq = eq; k->src = src; k->dst = dst; k->fa = fa; k->fb = fb; Next(k); }
+static inline void PutFilter(int a, int b) { FilterCmd *k = (FilterCmd *)*g_RenderQueue; k->op = 3; k->a = a; k->b = b; Next(k); }
+static inline void PutDepth(int a) { IntCmd *k = (IntCmd *)*g_RenderQueue; k->op = 2; k->v = a; Next(k); }
 #define Alpha(c) (((c) & 0xFF000000) >> 24)
 int Model_EmitMaterial(Model *o, int idx) {
     Mat44 m; unsigned int col; int tex;

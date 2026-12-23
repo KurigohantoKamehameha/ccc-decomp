@@ -3,7 +3,7 @@ extern "C" {
 #include "game/mob.h"
 struct S { char p[0x48]; Mob *mob; char q[0x68]; int fB4, fB8, fBC, fC0, fC4, fC8, fCC, fD0, fD4; char r[0x10]; int fE8, fEC, fF0, fF4; char t[8]; char f100[4]; };
 struct Shop { char p[0x48]; Mob *mob; };
-extern Shop *D_08A293E8; extern void *g_Sound;
+extern Shop *g_DungeonMenu; extern void *g_Sound;
 int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); int func_0881F790(void); int Item_CountOwnedInCategory(int);
 void func_0889CA0C(void *, int, int, float, float, float); void func_0889CDD4(void *, int); void func_0889CDDC(void *, int); void func_0889CF2C(void *); void Shop_UpdateTabAndHelpIcons(S *); void DungeonMenu_ScrollList(S *, int);
 void DungeonMenu_UpdateItemList(S *); void DungeonMenu_UpdateSkillList(S *); void DungeonMenu_Close(S *);
@@ -18,7 +18,7 @@ void DungeonMenu_UpdateOpen(S *s)
     {
     case 0:
         Play(0x21);
-        Mob_Play(D_08A293E8->mob, -1, 7, 0);
+        Mob_Play(g_DungeonMenu->mob, -1, 7, 0);
         s->fB4 = 1;
         s->fF0 = s->fC4 = 0;
         s->fF4 = 0;

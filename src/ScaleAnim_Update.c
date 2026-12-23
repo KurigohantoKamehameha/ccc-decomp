@@ -3,14 +3,14 @@
 #include "game/vec.h"
 
 struct O { int a; signed char flags; char p5[3]; struct Vec3 f8; struct Vec3 f14; };
-extern float D_08AEFED4;
+extern float g_ParticleStep;
 void *KeyAnim_Advance(struct O *, int, int, float); float KeyAnim_GetRatio(struct O *, int, int);
 void ScaleAnim_Interpolate(struct O *, struct Vec3 *, int, int, void *, float);
 void func_08998824(struct Vec3 *, struct Vec3 *, struct Vec3 *);
 float func_08956110(int);
 void ScaleAnim_Update(struct O *o, int k)
 {
-    void *e = KeyAnim_Advance(o, k, 0x14, D_08AEFED4);
+    void *e = KeyAnim_Advance(o, k, 0x14, g_ParticleStep);
     float f;
     if (!e) return;
     f = KeyAnim_GetRatio(o, k, 0x14);

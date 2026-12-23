@@ -1,6 +1,6 @@
 extern int D_08A29784;
-extern int D_08A29788;
-extern int D_08A2979C;
+extern int g_CurrentTextureId;
+extern int g_CurrentTexture;
 int Gfx_BindTexture();
 int func_0899699C();
 int func_08997078();
@@ -28,7 +28,7 @@ void GfxCmd_BeginState(void)
   sceGuEnable(4);
   sceGuDisable(0x15,0);
   Gfx_BindTexture(0,-1, -0x1);
-  D_08A29788 = 0xffffffff;
-  D_08A2979C = 0;
+  g_CurrentTextureId = 0xffffffff;
+  g_CurrentTexture = 0;
   D_08A29784 = 0xffffffff;
 }

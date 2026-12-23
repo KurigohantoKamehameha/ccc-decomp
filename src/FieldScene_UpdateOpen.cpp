@@ -1,3 +1,3 @@
-extern "C" void* D_08A2B620;
+extern "C" void* g_FieldScene;
 extern "C" int FieldScene_IsOpen(void*);
-extern "C" int FieldScene_UpdateOpen(void){ if (D_08A2B620) return FieldScene_IsOpen(D_08A2B620); return 0; }
+extern "C" int FieldScene_UpdateOpen(void){ if (g_FieldScene) return FieldScene_IsOpen(g_FieldScene); return 0; }

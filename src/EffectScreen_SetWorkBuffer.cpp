@@ -1,2 +1,2 @@
-extern "C" int D_08AF08FC;
-extern "C" void EffectScreen_SetWorkBuffer(int x){ D_08AF08FC = x; }
+extern "C" int g_EffectWorkBuffer;
+extern "C" void EffectScreen_SetWorkBuffer(int x){ g_EffectWorkBuffer = x; }

@@ -16,7 +16,7 @@ struct TexInfo {
 };
 struct TexHolder { int f0, f4; struct TexInfo *info; };
 
-extern int D_08A29758;
+extern int g_FrameIndex;
 void func_08997110(int, int, int, int);
 void func_0899728C(int, int, int, int, void *);
 int sceGeEdramGetAddr(void);
@@ -29,7 +29,7 @@ void TexRef_BindImage(struct TexRef *o) {
         }
     } else if (o->flags & 2) {
         int vram = sceGeEdramGetAddr();
-        int off = ((D_08A29758 % 2) ^ 1) * 0x44000; int ptr = vram + off;
+        int off = ((g_FrameIndex % 2) ^ 1) * 0x44000; int ptr = vram + off;
         func_08997110(1, 0, 0, 0);
         func_0899728C(0, 0x200, 0x200, 0x200, (void *)ptr);
     } else if (o->flags & 0x20) {

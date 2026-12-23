@@ -3,7 +3,7 @@
 #include "game/hunting_get.h"
 struct Ctl { char pad[0x4C]; unsigned int flags; };
 
-extern "C" Ctl *D_08A29438;
+extern "C" Ctl *g_HuntingGet;
 inline bool Idle() { return g_Pad.btn[9].pressed == 0; }
 extern "C" int Pak_PendingCount(void);
 extern "C" void Hunting_LoadAssets2(HuntingGet *);
@@ -32,7 +32,7 @@ extern "C" void HuntingGet_Update(HuntingGet *a)
         case 12: {
             bool go = false;
             if (Idle() && !(a->flags & 1)) go = true;
-            if (D_08A29438->flags & 2) go = true;
+            if (g_HuntingGet->flags & 2) go = true;
             if (go) {
                 Mob_Play(((Mob *)a->mob), -1, HuntingGet_GetMotion(a, 1), 0);
                 a->step = 13;

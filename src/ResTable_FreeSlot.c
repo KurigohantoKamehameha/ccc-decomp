@@ -1,11 +1,11 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 typedef struct E { int file; int f4; int f8; int fC; } E;
-extern E D_08B68AD8[];
+extern E g_ResTable[];
 
 void ResTable_FreeSlot(int i)
 {
-    E *e = &D_08B68AD8[i];
+    E *e = &g_ResTable[i];
     if (e->fC) {
         Mem_FreeHeap3(e->fC);
         if (e->file) {

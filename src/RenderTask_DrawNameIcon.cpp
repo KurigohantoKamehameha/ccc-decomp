@@ -9,7 +9,7 @@ extern int D_08AEFE10;
 extern Sprite D_08AEFE20;
 extern int D_08A2A388;
 extern int D_08A2A37C[1];
-extern int D_08A2A378;
+extern int g_NamePlateLayer;
 LayoutRes *LayoutRes_Get(int, int);
 void *func_0888E758(void);
 void func_0888E7AC(void *);
@@ -43,7 +43,7 @@ int RenderTask_DrawNameIcon(LayoutRes *res, Slot *s) {
             D_08AEFE20.pos = pos;
             Surface_SetResource(&D_08AEFE20, D_08A2A388);
             D_08AEFE20.color = p->color;
-            if (D_08A2A378 < 0) SetPrio(&D_08AEFE20, 0); else SetPrio(&D_08AEFE20, D_08A2A378);
+            if (g_NamePlateLayer < 0) SetPrio(&D_08AEFE20, 0); else SetPrio(&D_08AEFE20, g_NamePlateLayer);
             func_088B9680(&D_08AEFE20);
         }
     }

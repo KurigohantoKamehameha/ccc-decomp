@@ -1,2 +1,2 @@
-extern "C" int D_08A29754;
-extern "C" void Game_SetCatchUpStep(int v){ D_08A29754 = v; }
+extern "C" int g_CatchUpStep;
+extern "C" void Game_SetCatchUpStep(int v){ g_CatchUpStep = v; }

@@ -19,7 +19,7 @@ typedef struct {
 } Menu;
 
 extern const char D_08A2C738[1], D_089B7140[1];
-extern void *D_08A29A48;
+extern void *g_TaskList;
 extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern void InfoMatPopState_Ctor(void *);
@@ -56,7 +56,7 @@ Menu *InfoMatPop_Ctor(Menu *menu, int kind, int selection, int arg)
         }
     }
 
-    List_PushBack(D_08A29A48, menu);
+    List_PushBack(g_TaskList, menu);
     Task_SetPriority(menu, 7);
     InfoMatPop_SetState(sequence, D_089B7140, 0);
     return menu;

@@ -6,7 +6,7 @@ typedef struct Unit { int f0; struct Unit *f4; struct Unit *f8; char pC[4]; void
 typedef struct Side { char p[0xD0]; int fD0; char rest[0x10C - 0xD4]; } Side;
 typedef struct Battle { char p[0xF4]; Unit *units[4]; Side sides[2]; } Battle;
 typedef struct { char p[0x14]; int f14; } Actor;
-extern void *D_08A27468;
+extern void *g_Camera;
 extern char D_08A1ED28[1], D_08A1ED3C[1];
 extern "C" unsigned int strlen(const char *s);
 extern "C" void *memset(void *p, int c, unsigned int n);
@@ -583,14 +583,14 @@ extern "C" int *ScriptOp_14(Script *s)
         {
             int x = s->pc[1];
             int y = s->pc[2];
-            void *g = D_08A27468;
+            void *g = g_Camera;
             float value = F(3);
             if (g) func_0882DD54(g, x, y, value);
         }
         s->pc = s->pc + 4;
         break;
     case 98:
-        if (D_08A27468) func_0882DDB0(D_08A27468);
+        if (g_Camera) func_0882DDB0(g_Camera);
         s->pc += 1;
         break;
     case 99: {

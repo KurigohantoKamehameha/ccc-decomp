@@ -13,12 +13,12 @@ M2C_UNK func_08996DD4(M2C_UNK);
 M2C_UNK sceGuAmbient(M2C_UNK *);
 M2C_UNK sceGuDrawBufferList(M2C_UNK, M2C_UNK *, M2C_UNK);
 M2C_UNK sceGuScissor(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-extern s32 D_08B6B3C0;
+extern s32 g_ShadowSavedState;
 extern M2C_UNK D_CC000;
 extern M2C_UNK D_FF9B9B9B;
 
 void Shadow_BeginPass(void) {
-    D_08B6B3C0 = func_08996A84();
+    g_ShadowSavedState = func_08996A84();
     sceGuDrawBufferList(1, &D_CC000, 0x80);
     sceGuScissor(0, 0, 0x80, 0x40);
     func_08996DD4(0);

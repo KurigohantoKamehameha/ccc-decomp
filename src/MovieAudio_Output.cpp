@@ -2,7 +2,7 @@
 
 struct MovieState { unsigned char f0; char pad1[3]; int f4; };
 
-extern "C" MovieState D_08B6C740;
+extern "C" MovieState g_MoviePlayback;
 extern "C" int D_08A2A170;
 extern "C" void *D_08AEFDCC[2];
 extern "C" void *memcpy(void *, const void *, unsigned int);
@@ -14,8 +14,8 @@ extern "C" int MovieAudio_Output(MovieAudio *r, void *src)
     memcpy(D_08AEFDCC[D_08A2A170], src, r->bufferSize);
     r->readIndex = (r->readIndex + 1) % r->bufferCount;
     vol = 0x2500;
-    if (D_08B6C740.f0) {
-        float t = (float)D_08B6C740.f4 / 5.0f;
+    if (g_MoviePlayback.f0) {
+        float t = (float)g_MoviePlayback.f4 / 5.0f;
         float v = Clamp(t, 0.0f, 1.0f);
         vol = (int)(v * -9472.0f + 9472.0f);
     }

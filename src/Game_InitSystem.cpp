@@ -35,10 +35,10 @@ void GameFlow_Init(void);
 void Game_Exit(void);
 extern char D_08A21158[1];
 extern char D_08A21160[1];
-extern void *D_08A29A48;
-extern void *D_08A29B10;
-extern void *D_08A27468;
-extern char D_08A2B65B;
+extern void *g_TaskList;
+extern void *g_SystemDialog;
+extern void *g_Camera;
+extern char g_GameRunning;
 }
 struct S1 { char pad[0x19C90]; S1() { Sound_Ctor(this); } };
 struct S2 { char pad[0x48]; S2() { List_Init(this, 0); } };
@@ -59,12 +59,12 @@ extern "C" void Game_InitSystem(void) {
     FileTask_InitQueue();
     Gfx_Init();
     new S1;
-    D_08A29A48 = new S2;
+    g_TaskList = new S2;
     GfxCmd_Init(0x40000, 5, 0x10);
     LayoutRes_InitTable();
-    D_08A29B10 = new S3;
+    g_SystemDialog = new S3;
     InstallNotice_Create();
-    D_08A27468 = new S4;
+    g_Camera = new S4;
     AreaShape_InitList();
     func_08816C6C();
     CharaPack_CreateEntries();
@@ -76,6 +76,6 @@ extern "C" void Game_InitSystem(void) {
     sceRtcGetCurrentClockLocalTime(tm);
     srand(tm[3]);
     ScreenFilter_Clear();
-    D_08A2B65B = 1;
+    g_GameRunning = 1;
     GameFlow_Init();
 }

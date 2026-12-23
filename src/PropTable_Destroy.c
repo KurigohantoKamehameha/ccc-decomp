@@ -1,32 +1,32 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-extern int D_08A2B5F8;
-extern int D_08A2B604;
+extern int g_PropModels;
+extern int g_PropCount;
 int FieldModel_Delete();
 void PropTable_Destroy(void)
 {
   int iVar1;
   int iVar2;
-  if (D_08A2B5F8 != ((void *) 0x0))
+  if (g_PropModels != ((void *) 0x0))
   {
     iVar2 = 0;
-    if (!D_08A2B604)
+    if (!g_PropCount)
     {
     }
     iVar1 = 0;
-    if (iVar2 < D_08A2B604)
+    if (iVar2 < g_PropCount)
     {
       do
       {
-        FieldModel_Delete(*((int **) (((int) D_08A2B5F8) + iVar1)));
+        FieldModel_Delete(*((int **) (((int) g_PropModels) + iVar1)));
         iVar2 = iVar2 + 1;
         iVar1 = iVar1 + 4;
       }
-      while (iVar2 < D_08A2B604);
+      while (iVar2 < g_PropCount);
     }
-    Mem_FreeHeap3(D_08A2B5F8);
-    D_08A2B5F8 = (void *) 0x0;
-    D_08A2B604 = 0;
+    Mem_FreeHeap3(g_PropModels);
+    g_PropModels = (void *) 0x0;
+    g_PropCount = 0;
   }
   return;
 }

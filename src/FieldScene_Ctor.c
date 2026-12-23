@@ -1,12 +1,12 @@
 #include "game/funcs.h"
 #include "game/script.h"
 #include "game/field_scene.h"
-extern void *D_08A2D3A0[];
+extern void *FieldScene_vtable[];
 FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
 {
     int i;
     List_Init(o, 0);
-    o->vtable = D_08A2D3A0;
+    o->vtable = FieldScene_vtable;
     o->f48 = 0;
     o->f4C = 0;
     o->f50 = -1;

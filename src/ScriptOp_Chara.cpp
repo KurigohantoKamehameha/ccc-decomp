@@ -92,7 +92,7 @@ void *CharaData_Find(int);
 void func_0881E1C0(void *);
 void func_08814B3C(int);
 struct Field { char p[0x90]; int f90; };
-extern Field D_08B5D290;
+extern Field g_ScriptContext;
 extern int D_08A2A248;
 extern int D_08A2A24C;
 void *Field_Get(void);
@@ -1467,11 +1467,11 @@ extern "C" int *ScriptOp_Chara(Script *s)
             if (-1 == zm) {
                 n = 1;
             }
-            if (D_08B5D290.f90 < 0) {
+            if (g_ScriptContext.f90 < 0) {
                 func_088147E8(1, kind, zzid, 4, x, func_08823EF8(zzid), 1, 0, n, 0, zy, 1, -1, 0, 0, 0, 0, 0, (unsigned char)f);
             } else {
-                func_088147E8(1, kind, zzid, 4, x, func_08823EF8(zzid), 1, 0, n, 0, zy, D_08B5D290.f90, -1, 0, 0, 0, 0, 0, (unsigned char)f);
-                D_08B5D290.f90 = -1;
+                func_088147E8(1, kind, zzid, 4, x, func_08823EF8(zzid), 1, 0, n, 0, zy, g_ScriptContext.f90, -1, 0, 0, 0, 0, 0, (unsigned char)f);
+                g_ScriptContext.f90 = -1;
             }
         }
         SKIP_STR(s->pc);
@@ -2329,7 +2329,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 162:
-        { int value = pc[1]; s->pc = pc + 2; D_08B5D290.f90 = value; }
+        { int value = pc[1]; s->pc = pc + 2; g_ScriptContext.f90 = value; }
         break;
     case 163: {
         int *name = pc + 1;

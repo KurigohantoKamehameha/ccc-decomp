@@ -5,8 +5,8 @@ typedef struct {
     short y;
     short z;
 } Vtx;
-extern void *D_08AF08FC;
-extern int D_08A29758;
+extern void *g_EffectWorkBuffer;
+extern int g_FrameIndex;
 extern void *EffectScreen_GetShownBuffer(void);
 extern int func_08996A84(void);
 extern void sceGuDrawBufferList(int, void *, int);
@@ -26,7 +26,7 @@ extern void sceGuSetAllStatus(int);
 void EffectScreen_CopyToWork(int a0) {
     void *tex = EffectScreen_GetShownBuffer();
     int state = func_08996A84();
-    void *fb = D_08AF08FC;
+    void *fb = g_EffectWorkBuffer;
     if (fb) {
         Vtx *v;
         sceGuDrawBufferList(1, fb, 0x100);
@@ -63,6 +63,6 @@ void EffectScreen_CopyToWork(int a0) {
         sceGuDrawArray(6, 0x800102, 0x10, 0, v);
     }
     sceGuSetAllStatus(state);
-    sceGuDrawBufferList(1, (D_08A29758 & 1) ? (void *)0x44000 : (void *)0, 0x200);
+    sceGuDrawBufferList(1, (g_FrameIndex & 1) ? (void *)0x44000 : (void *)0, 0x200);
     sceGuScissor(0, 0, 0x1E0, 0x110);
 }

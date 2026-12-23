@@ -1,10 +1,10 @@
 #include "game/funcs.h"
 typedef unsigned int undefined4;
-extern int D_08A2A378;
+extern int g_NamePlateLayer;
 void NamePlate_SetLayer(int param_1)
 {
   int iVar1;
-  D_08A2A378 = param_1;
+  g_NamePlateLayer = param_1;
   if (param_1 <= (1 - 1))
   {
     iVar1 = LayoutRes_Get(0x20, 1);

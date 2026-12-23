@@ -1,3 +1,3 @@
-extern "C" void* D_08A2B530;
+extern "C" void* g_TitleScene;
 extern "C" int TitleScene_IsPackReady(void*);
-extern "C" int TitleScene_UpdateOpen(void){ if (D_08A2B530) return TitleScene_IsPackReady(D_08A2B530); return 0; }
+extern "C" int TitleScene_UpdateOpen(void){ if (g_TitleScene) return TitleScene_IsPackReady(g_TitleScene); return 0; }

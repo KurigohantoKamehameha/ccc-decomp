@@ -19,7 +19,7 @@ struct GlobalD {
     struct FieldObj *f18;
 };
 
-extern struct GlobalD D_08B5D290;
+extern struct GlobalD g_ScriptContext;
 void *Actor_FindById(void);
 int func_0880A0E8(void *, int, struct Mat44A *);
 int FieldObj_Update(struct FieldObj *s) {
@@ -27,8 +27,8 @@ int FieldObj_Update(struct FieldObj *s) {
     if ((s->flags & 0x10) && !(g_GameState.flags & 0x10)) {
         return 1;
     }
-    D_08B5D290.f18 = s;
-    D_08B5D290.fC = s->f1B8;
+    g_ScriptContext.f18 = s;
+    g_ScriptContext.fC = s->f1B8;
     res = Script_Update((Script *)s, 0);
     if (s->f160 >= 0) {
         void *p = Actor_FindById();

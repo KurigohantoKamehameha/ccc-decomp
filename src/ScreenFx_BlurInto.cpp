@@ -1,6 +1,6 @@
 extern "C" {
 struct Vert { unsigned short u, v; short x, y, z; };
-extern void *D_08A29718;
+extern void *g_GuPixelFormat;
 void *sceGeEdramGetAddr(void);
 void func_0899728C(int, int, int, int, void *);
 void sceGuDrawBufferList(void *, void *, int);
@@ -11,7 +11,7 @@ void sceGuDrawArray(int, int, int, const void *, const void *);
 extern "C" void ScreenFx_BlurInto(void *dst, int stride, int src, int sw, int ox, int oy)
 {
     func_0899728C(0, sw, sw, sw, (char *)sceGeEdramGetAddr() + src);
-    sceGuDrawBufferList(D_08A29718, dst, stride);
+    sceGuDrawBufferList(g_GuPixelFormat, dst, stride);
     sceGuScissor(0, 0, stride * 480 / 512, stride * 272 / 512);
     int step = 8;
     int sh = sw * 272 / 512;

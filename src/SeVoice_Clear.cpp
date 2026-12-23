@@ -2,7 +2,7 @@ extern "C" {
 
 typedef int s32;
 typedef signed char s8;
-extern void *D_08A29A98;
+extern void *g_SeVoices;
 void SeVoice_Clear(void)
 {
   s32 var_a1;
@@ -10,7 +10,7 @@ void SeVoice_Clear(void)
   if (!var_a1)
   {
   }
-  var_a0 = D_08A29A98;
+  var_a0 = g_SeVoices;
   var_a1 = 0;
   *((s32 *) (((s8 *) var_a0) + 4)) = 0;
   do

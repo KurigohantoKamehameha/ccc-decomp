@@ -2,8 +2,8 @@ struct PadState { unsigned char paused; int count; };
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct PadState D_08B6C740;
-extern int D_08A2A118, D_08A2A15C, D_08A2A160;
+extern struct PadState g_MoviePlayback;
+extern int g_MovieHasAudio, D_08A2A15C, D_08A2A160;
 int MovieRing_IsFull(void *);
 int Movie_CheckEndFlag(void *);
 int sceKernelDelayThreadCB(int);
@@ -35,7 +35,7 @@ int Movie_FlushVideo(void *mpeg, void *ring, void *au, void *file, void *video, 
             goto end;
         } else {
             Movie_ReadPad();
-            if (D_08B6C740.paused && D_08B6C740.count >= 6) {
+            if (g_MoviePlayback.paused && g_MoviePlayback.count >= 6) {
                 sceMpegAvcDecodeFlush(mpeg);
                 Movie_RaiseAllFlags(flag);
                 goto end;
@@ -52,7 +52,7 @@ int Movie_FlushVideo(void *mpeg, void *ring, void *au, void *file, void *video, 
         }
         ret = Movie_CheckEndFlag(flag);
         if (ret) goto fail;
-        if (D_08A2A118 == 1) {
+        if (g_MovieHasAudio == 1) {
             ret = Movie_DecodeAudio(mpeg, au, video, D_08A2A15C);
             if (ret >= 0) D_08A2A15C = 0;
             else if (ret != (int)0x80618001) goto fail;

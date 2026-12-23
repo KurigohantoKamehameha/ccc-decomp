@@ -4,7 +4,7 @@ typedef struct {
     void *persistent, *save, *state;
     char pad0C[0x10]; int f1C; char gap20[0x70]; int f90; unsigned char f94;
 } Init;
-extern Init D_08B5D290;
+extern Init g_ScriptContext;
 extern Save g_Save;
 extern char g_GameState[1];
 extern const char D_089A7AD8[1];
@@ -18,12 +18,12 @@ void Game_LoadInitData(void)
     Save *save;
     Save_Reset();
     func_08806F50();
-    init = &D_08B5D290;
+    init = &g_ScriptContext;
     save = &g_Save;
     init->f94 = 0;
     int *persistent = &save->persistent;
     init->save = save;
-    D_08B5D290.persistent = persistent;
+    g_ScriptContext.persistent = persistent;
     init->state = g_GameState;
     init->f1C = 0;
     init->f90 = -1;

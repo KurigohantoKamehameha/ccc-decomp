@@ -2,7 +2,7 @@
 #include "game/protos.h"
 #include "game/script.h"
 typedef struct Battle { char p0[0xE8]; int fE8; char pEC[0xF4 - 0xEC]; void *fF4[4]; char p104[0x348 - 0x104]; unsigned int f348; int f34C; char p350[0x3E0 - 0x350]; void *f3E0; char p3E4[0x400 - 0x3E4]; int f400; } Battle;
-extern void *D_08A27468;
+extern void *g_Camera;
 unsigned int strlen(const char *s);
 int func_088160E0();
 int func_0882D470();
@@ -329,8 +329,8 @@ int *ScriptOp_Battle(Script *s)
     case 92:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (*a >= 0) {
-            func_0882FBE0(D_08A27468, 7, 0);
-            func_0882D470(D_08A27468, *a);
+            func_0882FBE0(g_Camera, 7, 0);
+            func_0882D470(g_Camera, *a);
         }
         break;
     case 100:

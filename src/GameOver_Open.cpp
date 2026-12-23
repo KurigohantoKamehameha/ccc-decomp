@@ -1,3 +1,3 @@
-extern "C" void* D_08A2B640;
+extern "C" void* g_GameOver;
 extern "C" void GameOver_RequestPack(void*);
-extern "C" void GameOver_Open(void){ if (D_08A2B640) GameOver_RequestPack(D_08A2B640); }
+extern "C" void GameOver_Open(void){ if (g_GameOver) GameOver_RequestPack(g_GameOver); }

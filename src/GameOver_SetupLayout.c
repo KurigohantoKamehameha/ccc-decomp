@@ -7,7 +7,7 @@ extern char D_089B6334[1];
 extern char D_089B6350[1];
 extern char D_089B6358[1];
 extern char D_089B6360[1];
-extern int D_08A29A48;
+extern int g_TaskList;
 int FileBuf_Load();
 int LayoutRes_Get();
 int Mob_SetPartFrame();
@@ -45,7 +45,7 @@ void GameOver_SetupLayout(int param_1)
     Mob_SetPartFrame(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0x134);
     Mob_SetPartImage(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0,0x134000f);
   }
-  List_PushBack(D_08A29A48,param_1);
+  List_PushBack(g_TaskList,param_1);
   Task_SetPriority(param_1,7);
   return;
 }

@@ -1,7 +1,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int D_08A2A118;
+extern int g_MovieHasAudio;
 extern int D_08A2A11C;
 extern int D_08A2A120;
 extern int D_08A2A124;
@@ -17,8 +17,8 @@ extern void *D_08A2A14C;
 extern void *D_08A2A150;
 extern void *D_08A2A154;
 extern void *D_08A2A158;
-extern int D_08A2A164;
-extern int D_08ADFC3C;
+extern int g_MovieFile;
+extern int g_MovieMpeg;
 extern int D_08ADFC40;
 extern void sceKernelWaitThreadEnd(int, void *);
 extern void sceKernelDeleteThread(int);
@@ -37,12 +37,12 @@ extern void sceMpegRingbufferDestruct(void *);
 extern void sceMpegFinish(void);
 extern void Movie_UnloadModules(void);
 int Movie_Shutdown(void) {
-    if (D_08A2A118 == 1) {
+    if (g_MovieHasAudio == 1) {
         sceKernelWaitThreadEnd(D_08A2A128, 0);
     }
     sceKernelWaitThreadEnd(D_08A2A120, 0);
     sceKernelWaitThreadEnd(D_08A2A124, 0);
-    if (D_08A2A118 == 1) {
+    if (g_MovieHasAudio == 1) {
         sceKernelDeleteThread(D_08A2A128);
     }
     sceKernelDeleteThread(D_08A2A120);
@@ -76,26 +76,26 @@ int Movie_Shutdown(void) {
         Heap_FreeOrFail(Heap_Get(3), D_08A2A148);
         D_08A2A148 = 0;
     }
-    if (D_08A2A118 == 1) {
+    if (g_MovieHasAudio == 1) {
         if (D_08A2A158) {
             Heap_FreeOrFail(Heap_Get(3), D_08A2A158);
             D_08A2A158 = 0;
         }
     }
     if (D_08A2A14C) {
-        sceMpegFreeAvcEsBuf(&D_08ADFC3C, D_08A2A14C);
+        sceMpegFreeAvcEsBuf(&g_MovieMpeg, D_08A2A14C);
     }
     if (D_08A2A12C[0]) {
-        sceMpegUnRegistStream(&D_08ADFC3C, D_08A2A12C[0]);
+        sceMpegUnRegistStream(&g_MovieMpeg, D_08A2A12C[0]);
     }
-    if (D_08A2A118 == 1 && D_08A2A12C[1]) {
-        sceMpegUnRegistStream(&D_08ADFC3C, D_08A2A12C[1]);
+    if (g_MovieHasAudio == 1 && D_08A2A12C[1]) {
+        sceMpegUnRegistStream(&g_MovieMpeg, D_08A2A12C[1]);
     }
     if (D_08A2A11C & 8) {
-        func_0897EA4C(D_08A2A164);
+        func_0897EA4C(g_MovieFile);
     }
     if (D_08A2A11C & 4) {
-        sceMpegDelete((&D_08ADFC3C));
+        sceMpegDelete((&g_MovieMpeg));
     }
     if (D_08A2A11C & 2) {
         sceMpegRingbufferDestruct(&D_08ADFC40);

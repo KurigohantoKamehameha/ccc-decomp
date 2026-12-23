@@ -10,7 +10,7 @@ struct Ge { Cmd *cur; };
 extern "C" {
 extern GS g_GameState;
 extern Group g_ActorMgr[4];
-extern Ge *D_08B64DE0;
+extern Ge *g_RenderQueue;
 int CharaRes_AllReady(void); int BgField_GetShadowCollision(void); void RenderQueue_Select(int);
 void func_08817208(void *); void func_08817240(void *); void func_08817224(void *);
 int FieldStatus_GetFlags(void); int func_08805724(void); void func_0880E1F0(Actor *); void func_0882282C(Actor *); void func_0880BB30(Actor *);
@@ -18,7 +18,7 @@ int func_08826B4C(Actor *); int Chara_GetMaxHp(Actor *); int func_088270A0(Actor
 void DungeonHud_DrawNumberAt(Vec4 *, float, int, int, int, int, int, int);
 void BgField_RunAnimatedPass(void); void FieldObj_DrawFirst(void); void FieldObj_DrawNormal(void); void BgField_RunOpaquePass(void); void FieldObj_DrawLast(void); void BgField_RunFadedPass(void);
 }
-inline void Callback(void (*fn)(void *), void *arg) { RenderQueue_Select(1); Cmd *c = D_08B64DE0->cur; c->op = 0x1B; c->fn = (void *)fn; c->arg = arg; D_08B64DE0->cur++; D_08B64DE0->cur->op = 0; }
+inline void Callback(void (*fn)(void *), void *arg) { RenderQueue_Select(1); Cmd *c = g_RenderQueue->cur; c->op = 0x1B; c->fn = (void *)fn; c->arg = arg; g_RenderQueue->cur++; g_RenderQueue->cur->op = 0; }
 extern "C" void Proc_Render3D(void)
 {
     int i;

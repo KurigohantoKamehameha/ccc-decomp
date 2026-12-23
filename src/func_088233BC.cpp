@@ -19,14 +19,14 @@ inline float Wrap(float a) { if (a > 3.1415927f) a -= 6.2831855f; else a = WL(a)
 struct Cam { char p00[0x48]; int f48; char p4C[4]; char f50[0x2D0]; int f320, f324; char p328[0xB0]; int f3D8; };
 
 extern "C" {
-extern Cam *D_08A27468; extern int D_08A28358; extern float D_08A2835C;
+extern Cam *g_Camera; extern int D_08A28358; extern float D_08A2835C;
 float Camera_GetYaw(void *); float func_08822E94(Actor *, int *); float func_08988F74(float); float func_08988E4C(float); void Actor_SetRotationVec(Actor *, V *);
 }
 extern "C" void func_088233BC(Actor *a)
 {
     int moved = 0;
     int flags = a->stateFlags;
-    Cam *cam = D_08A27468;
+    Cam *cam = g_Camera;
     char *view = cam->f50;
     if (a->stateFlags & 0x2000)
         return;

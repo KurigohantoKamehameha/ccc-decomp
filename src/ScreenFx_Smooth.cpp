@@ -1,6 +1,6 @@
 extern "C" {
 typedef struct Vtx { short u, v; short x, y, z; } Vtx;
-extern int D_08A29718;
+extern int g_GuPixelFormat;
 char *sceGeEdramGetAddr(void);
 void func_0899728C(int, int, int, int, void *);
 void sceGuDrawBufferList(int, int, int);
@@ -13,7 +13,7 @@ extern "C" void ScreenFx_Smooth(int addr, int size, int count) {
     void *p = sceGeEdramGetAddr() + addr;
     func_0899728C(0, size, size, size, p);
     unsigned char b = 8;
-    sceGuDrawBufferList(D_08A29718, addr, size);
+    sceGuDrawBufferList(g_GuPixelFormat, addr, size);
     step = b;
     rows = 272 * size / 512;
     for (i = 0; i < rows; i += step) {

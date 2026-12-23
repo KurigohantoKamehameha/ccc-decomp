@@ -21,7 +21,7 @@ void PaletteList_Dtor(void *, int);
 void Model_Unload(void *);
 void Model_Dtor(void *, int);
 void Mem_Free(void *);
-extern int D_08A2B580;
+extern int g_BgField;
 }
 static inline void DestroyModel(char *m)
 {
@@ -60,7 +60,7 @@ extern "C" void BgField_Dtor(Obj *o, int flags)
             __vec_delete(o->cells, -1, 0x6C0, (void *)FieldModelSlot_Dtor, 1, 0);
             o->cells = 0;
         }
-        D_08A2B580 = 0;
+        g_BgField = 0;
         FREE_VECTOR(o->f168);
         FREE_VECTOR(o->items);
         FREE_VECTOR(o->blocks);

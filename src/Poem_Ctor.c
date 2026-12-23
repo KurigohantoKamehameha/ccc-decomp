@@ -5,8 +5,8 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
-extern int D_08A2CF20;
-extern int D_08A2CF58;
+extern int Poem_vtable;
+extern int Poem_ifaceVtable;
 int func_088BA844();
 int Poem_LoadAssets();
 int Event_SetCurrentBusy();
@@ -18,8 +18,8 @@ int Poem_Ctor(int param_1,undefined4 param_2)
   uint uVar2;
 
   List_Init(param_1,0);
-  *(undefined **)(param_1 + 0x44) = &D_08A2CF20;
-  *(undefined **)(param_1 + 0x48) = &D_08A2CF58;
+  *(undefined **)(param_1 + 0x44) = &Poem_vtable;
+  *(undefined **)(param_1 + 0x48) = &Poem_ifaceVtable;
   Layout_Init(param_1 + 0x50);
   Layout_Init(param_1 + 0xb0);
   func_088BA844(param_1 + 0x110,0xff000000,1,0,0);

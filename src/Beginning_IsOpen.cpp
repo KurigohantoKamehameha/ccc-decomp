@@ -1,2 +1,2 @@
-extern "C" int D_08A294A8;
-extern "C" int Beginning_IsOpen(void){ return D_08A294A8 != 0; }
+extern "C" int g_Beginning;
+extern "C" int Beginning_IsOpen(void){ return g_Beginning != 0; }

@@ -1,11 +1,11 @@
 #include "game/script.h"
 
-extern Script D_08B65670[];
+extern Script g_FieldObjScripts[];
 void Script_Release(Script *);
 
 void FieldObj_LoadScript(const char *path, int i)
 {
-    Script *s = &D_08B65670[i];
+    Script *s = &g_FieldObjScripts[i];
     if (!path) {
         if (!s->file) return;
         Script_PrepareSub(s, ((int *)s->base)[1]);

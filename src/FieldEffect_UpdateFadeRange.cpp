@@ -13,7 +13,7 @@ typedef struct Global {
 } Global;
 typedef struct FadeRange { float distance; float radius; } FadeRange;
 
-extern Global *D_08A27468;
+extern Global *g_Camera;
 void *Actor_FindByKind(int);
 void Actor_GetPos(void *, Vec3WA *);
 float Vfpu_Sqrtf(float);
@@ -30,13 +30,13 @@ int FieldEffect_UpdateFadeRange(Effect *o, void *arg)
     void *actor;
     float alpha;
     int ret = 1;
-    actor = Actor_FindByKind(D_08A27468->f3BC);
+    actor = Actor_FindByKind(g_Camera->f3BC);
     if (actor) {
         Actor_GetPos(actor, &pos);
     } else {
-        tmp.x = D_08A27468->f330.x;
-        tmp.y = D_08A27468->f330.y;
-        tmp.z = D_08A27468->f330.z;
+        tmp.x = g_Camera->f330.x;
+        tmp.y = g_Camera->f330.y;
+        tmp.z = g_Camera->f330.z;
         pos = tmp;
     }
     pos.x -= o->position.x;
@@ -50,7 +50,7 @@ int FieldEffect_UpdateFadeRange(Effect *o, void *arg)
     col.z = 1.0f;
     col.w = alpha;
     (*(Vec4A *)&o->color) = col;
-    if (alpha == 0.0f || !Camera_TestSphere(&D_08A27468->f50, &o->position, range->radius)) {
+    if (alpha == 0.0f || !Camera_TestSphere(&g_Camera->f50, &o->position, range->radius)) {
         o->callback = (void *)FieldEffect_IsVisible;
         ret = 0;
     } else {

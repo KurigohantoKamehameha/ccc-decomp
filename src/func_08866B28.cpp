@@ -16,7 +16,7 @@ struct BattleView : Battle {
 struct Camera;
 extern "C" {
 
-extern Camera *D_08A27468;
+extern Camera *g_Camera;
 bool func_08866618(BattleUnitView *, int);
 int CamBank_Find(int, int);
 void func_0884106C(BattleUnitView *, A3 *);
@@ -37,15 +37,15 @@ extern "C" int func_08866B28(BattleUnitView *u, int id, int pri, int c, int d)
         if ((k == 0xB || k == 0xC) && ((k == 0xB && u->side == 0) || (k == 0xC && u->side == 1)))
             return 0;
     }
-    int cur = D_08A27468->f440;
+    int cur = g_Camera->f440;
     int r = func_08866618(u, c);
     if (cur == -1 || cur >= pri) {
         if (r) {
-            D_08A27468->f440 = pri;
+            g_Camera->f440 = pri;
             if (d) {
                 A3 dir;
                 A3 v(0.0f, 0.0f, 1.0f);
-                Camera *cam = D_08A27468;
+                Camera *cam = g_Camera;
                 int n = CamBank_Find(u->f12EC, id);
                 func_0884106C(u, &dir);
                 cam->Set(n, false, *(Vec3W *)&u->position, Vec3_YawDiff(&v, &dir));
@@ -67,18 +67,18 @@ extern "C" int func_08866B28(BattleUnitView *u, int id, int pri, int c, int d)
                         } else {
                             q->f370 = u;
                             if (id >= 0) {
-                                func_0882FBE0(D_08A27468, 7, 0);
-                                func_0882D470(D_08A27468, id);
+                                func_0882FBE0(g_Camera, 7, 0);
+                                func_0882D470(g_Camera, id);
                             } else {
-                                func_0882FBE0(D_08A27468, 2, 0);
-                                func_0882D370(D_08A27468, 1, 1);
-                                func_0882D320(D_08A27468, 3);
+                                func_0882FBE0(g_Camera, 2, 0);
+                                func_0882D370(g_Camera, 1, 1);
+                                func_0882D320(g_Camera, 3);
                             }
                         }
                     } else {
-                        func_0882FBE0(D_08A27468, 2, 0);
-                        func_0882D370(D_08A27468, 1, 1);
-                        func_0882D320(D_08A27468, 3);
+                        func_0882FBE0(g_Camera, 2, 0);
+                        func_0882D370(g_Camera, 1, 1);
+                        func_0882D320(g_Camera, 3);
                     }
                 }
             }

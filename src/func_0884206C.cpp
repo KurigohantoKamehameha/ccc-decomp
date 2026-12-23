@@ -3,7 +3,7 @@
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} V(const Vec3WA &o) : x(o.x), y(o.y), z(o.z) {} };
 
 struct Cam { char _0[0x330]; V f330, f340; };
-extern "C" { extern Cam *D_08A27468;  V *Actor_BackupPos(Actor *); }
+extern "C" { extern Cam *g_Camera;  V *Actor_BackupPos(Actor *); }
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" int func_0884206C(BattleUnit *s, int k, V *o)
 {
@@ -75,12 +75,12 @@ extern "C" int func_0884206C(BattleUnit *s, int k, V *o)
             break;
         }
     case 5:
-        Copy(c, D_08A27468->f340);
+        Copy(c, g_Camera->f340);
         *o = c;
         r = 1;
         break;
     case 6:
-        Copy(c, D_08A27468->f330);
+        Copy(c, g_Camera->f330);
         *o = c;
         r = 1;
         break;

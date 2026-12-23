@@ -10,11 +10,11 @@ extern "C" {
 M2C_UNK EffectLists_DrawFront(M2C_UNK);
 M2C_UNK EffectRender_Begin();
 M2C_UNK EffectRender_End();
-extern s32 D_08AF0CE0;
+extern s32 g_EffectSystem;
 
 void EffectSystem_DrawFront(void) {
     EffectRender_Begin();
-    if (D_08AF0CE0 & 8) {
+    if (g_EffectSystem & 8) {
         EffectLists_DrawFront(1);
     } else {
         EffectLists_DrawFront(0);

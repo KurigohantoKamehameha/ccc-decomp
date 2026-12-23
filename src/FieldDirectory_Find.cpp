@@ -2,8 +2,8 @@ extern "C" {
 typedef struct Rec { int id; unsigned int items[4]; unsigned int text[2]; } Rec;
 typedef struct Item { char b[0x30]; } Item;
 typedef struct Out { int n; Item items[128]; char text[64][0x80]; int m; unsigned char f3808, f3809; } Out;
-extern int *D_08A2B578;
-extern int *D_08A2B57C;
+extern int *g_FieldDirList;
+extern int *g_FieldFileList;
 void *memcpy(void *, const void *, unsigned int);
 void *memset(void *, int, unsigned int);
 int strlen(const char *);
@@ -30,12 +30,12 @@ static inline int HasI(Rec *v, int i, int j) {
     return on;
 }
 bool FieldDirectory_Find(int id, Out *out) {
-    if (!D_08A2B578 || !D_08A2B57C) return 0;
-    ItemTab *q = (ItemTab *)D_08A2B57C;
-    int cnt = *D_08A2B57C;
-    RecTab *rl = (RecTab *)D_08A2B578;
+    if (!g_FieldDirList || !g_FieldFileList) return 0;
+    ItemTab *q = (ItemTab *)g_FieldFileList;
+    int cnt = *g_FieldFileList;
+    RecTab *rl = (RecTab *)g_FieldDirList;
     Item *it = q->v;
-    int rn = *D_08A2B578;
+    int rn = *g_FieldDirList;
     Rec *v = rl->v;
     for (int i = 0; i < rn; i++) {
         if (v[i].id == id) {

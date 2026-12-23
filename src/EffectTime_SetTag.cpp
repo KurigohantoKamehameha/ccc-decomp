@@ -1,2 +1,2 @@
-extern "C" int D_08AEFEDC;
-extern "C" void EffectTime_SetTag(int x){ D_08AEFEDC = x; }
+extern "C" int g_EffectTag;
+extern "C" void EffectTime_SetTag(int x){ g_EffectTag = x; }

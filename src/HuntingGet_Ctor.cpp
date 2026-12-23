@@ -11,19 +11,19 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 void HuntingGet_RequestPack(void *);
-extern void *D_08A29438;
-extern s32 D_08A29A48;
-extern M2C_UNK D_08A2CD40;
+extern void *g_HuntingGet;
+extern s32 g_TaskList;
+extern M2C_UNK HuntingGet_vtable;
 
 void *HuntingGet_Ctor(void *arg0, s32 arg1) {
     List_Init(arg0, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2CD40;
+    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &HuntingGet_vtable;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = arg1;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    List_PushBack(D_08A29A48, (int)(arg0));
+    List_PushBack(g_TaskList, (int)(arg0));
     HuntingGet_RequestPack(arg0);
-    D_08A29438 = arg0;
+    g_HuntingGet = arg0;
     return arg0;
 }
 

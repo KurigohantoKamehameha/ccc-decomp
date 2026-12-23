@@ -9,7 +9,7 @@ struct GameState {
     unsigned int flags;
 };
 extern struct GameState g_GameState;
-extern Script D_08B65670[0x20];
+extern Script g_FieldObjScripts[0x20];
 extern char *g_FieldObjLists[4];
 int Field_HasFlag(int);
 
@@ -23,10 +23,10 @@ void FieldObj_DrawFirst(void) {
         return;
     }
     for (i = 0; i < 0x20; i++) {
-        Script *s = &D_08B65670[i];
+        Script *s = &g_FieldObjScripts[i];
         if (s->file) {
-            D_08B65670[i].regs[0] = 0;
-            Script_RunAt(&D_08B65670[i], D_08B65670[i].frameCode);
+            g_FieldObjScripts[i].regs[0] = 0;
+            Script_RunAt(&g_FieldObjScripts[i], g_FieldObjScripts[i].frameCode);
         }
     }
     for (j = 0; j < 4; j++) {
@@ -42,10 +42,10 @@ void FieldObj_DrawFirst(void) {
         }
     }
     for (k = 0; k < 0x20; k++) {
-        Script *s = &D_08B65670[k];
+        Script *s = &g_FieldObjScripts[k];
         if (s->file) {
-            D_08B65670[k].regs[0] = 1;
-            Script_RunAt(&D_08B65670[k], D_08B65670[k].frameCode);
+            g_FieldObjScripts[k].regs[0] = 1;
+            Script_RunAt(&g_FieldObjScripts[k], g_FieldObjScripts[k].frameCode);
         }
     }
 }

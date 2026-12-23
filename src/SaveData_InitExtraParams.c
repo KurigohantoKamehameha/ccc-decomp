@@ -12,7 +12,7 @@ extern char D_08A1D03C[1];
 extern char D_08A1D090[1];
 extern char D_08A1D09C[1];
 extern int D_08A29A54;
-extern int D_08A29B10;
+extern int g_SystemDialog;
 int memcpy();
 int memset();
 int strcpy();
@@ -21,7 +21,7 @@ void SaveData_InitExtraParams(int p0,S_SaveData_InitExtraParams_p1 *p1)
 
 {
   memset((int)p1,0,0x600);
-  SaveData_SetSystemParams(D_08A29B10,p1);
+  SaveData_SetSystemParams(g_SystemDialog,p1);
   p1->f0 = 0x600;
   p1->f38 = 1;
   strcpy(&p1->field_0x3c,D_08A1D09C);

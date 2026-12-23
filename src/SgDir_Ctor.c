@@ -20,7 +20,7 @@ typedef struct {
 } Menu;
 
 extern const char D_08A2CA88[1], D_089B9F30[1];
-extern void *D_08A29A48;
+extern void *g_TaskList;
 extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern void SgDirState_Ctor(void *);
@@ -46,7 +46,7 @@ Menu *SgDir_Ctor(Menu *menu, int selection)
         menu->selection = 2;
     }
 
-    List_PushBack(D_08A29A48, menu);
+    List_PushBack(g_TaskList, menu);
     Task_SetPriority(menu, 7);
     SgDir_SetState(sequence, D_089B9F30, 0);
     return menu;

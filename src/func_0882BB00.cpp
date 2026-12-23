@@ -8,7 +8,7 @@ struct Tab2 { char p[0x1C0]; Tab t; };
 struct Scr { char p[0x44]; int *f44; char q[0x34]; Tab2 *f7C; int Get(int i) { int r = (int)(f44 + i); return ((int *)r)[2]; } };
 struct Me { char p[0x1C]; int f1C; char q[0x20]; int f40; char r[0x1CC]; Vec3A f210; };
 extern "C" {
-extern Node D_08B64DF8;
+extern Node g_AreaShapeList;
 Scr *Field_GetScript(void);
 int BgField_GetDesign(void);
 int Field_IsActive(void);
@@ -39,7 +39,7 @@ void func_0882BB00(Me *s)
     p.x = s->f210.x;
     p.y = s->f210.y;
     p.z = s->f210.z;
-    for (Node *n = D_08B64DF8.next; n != &D_08B64DF8; n = n->next) {
+    for (Node *n = g_AreaShapeList.next; n != &g_AreaShapeList; n = n->next) {
         Obj *o = n->obj;
         if (o->f0 & 1)
             continue;

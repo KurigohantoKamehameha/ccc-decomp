@@ -1,2 +1,2 @@
-extern "C" int D_08B6C758;
-extern "C" void ScreenFilter_SetEnabled(int x){ D_08B6C758 = x; }
+extern "C" int g_ScreenFilter;
+extern "C" void ScreenFilter_SetEnabled(int x){ g_ScreenFilter = x; }

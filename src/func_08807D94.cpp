@@ -1,5 +1,5 @@
 struct Save { int f0; char *f4, *f8, *fC, *f10, *f14, *f18; };
-extern "C" { extern Save D_08B5D290; void *Field_GetInfo(void); void *func_08961CD4(void); void *func_0895C1E4(void); void *func_0895C200(void); void *func_0895C21C(void); }
+extern "C" { extern Save g_ScriptContext; void *Field_GetInfo(void); void *func_08961CD4(void); void *func_0895C1E4(void); void *func_0895C200(void); void *func_0895C21C(void); }
 extern "C" void *func_08807D94(void *self, int type, int index)
 {
     char *p;
@@ -8,42 +8,42 @@ extern "C" void *func_08807D94(void *self, int type, int index)
         return 0;
     case 3:
         switch (index) {
-        case 0: return D_08B5D290.f4 + 0x8;
-        case 1: return D_08B5D290.f4 + 0x24;
-        case 2: return D_08B5D290.f4 + 0x2c;
-        case 3: return D_08B5D290.f4 + 0x60;
-        case 4: return D_08B5D290.f4 + 0x64;
-        case 5: return D_08B5D290.f4 + 0x68;
-        case 6: return D_08B5D290.f4 + 0x6c;
-        case 7: return D_08B5D290.f4 + 0x74;
-        case 8: return D_08B5D290.f4 + 0x7c;
-        case 9: return D_08B5D290.f4 + 0x80;
-        case 10: return D_08B5D290.f4 + 0x28;
-        case 11: return D_08B5D290.f4 + 0xc;
-        case 12: return D_08B5D290.f4 + 0x38;
+        case 0: return g_ScriptContext.f4 + 0x8;
+        case 1: return g_ScriptContext.f4 + 0x24;
+        case 2: return g_ScriptContext.f4 + 0x2c;
+        case 3: return g_ScriptContext.f4 + 0x60;
+        case 4: return g_ScriptContext.f4 + 0x64;
+        case 5: return g_ScriptContext.f4 + 0x68;
+        case 6: return g_ScriptContext.f4 + 0x6c;
+        case 7: return g_ScriptContext.f4 + 0x74;
+        case 8: return g_ScriptContext.f4 + 0x7c;
+        case 9: return g_ScriptContext.f4 + 0x80;
+        case 10: return g_ScriptContext.f4 + 0x28;
+        case 11: return g_ScriptContext.f4 + 0xc;
+        case 12: return g_ScriptContext.f4 + 0x38;
         }
         return 0;
     case 8:
         switch (index) {
-        case 0: return D_08B5D290.f8 + 0x0;
-        case 1: return D_08B5D290.f8 + 0x4;
-        case 2: return D_08B5D290.f8 + 0x8;
-        case 3: return D_08B5D290.f8 + 0xc;
-        case 4: return D_08B5D290.f8 + 0x10;
-        case 5: return D_08B5D290.f8 + 0x1c;
-        case 6: return D_08B5D290.f8 + 0x20;
-        case 7: return D_08B5D290.f8 + 0x34;
-        case 8: return D_08B5D290.f8 + 0x38;
-        case 9: return D_08B5D290.f8 + 0x3c;
-        case 10: return D_08B5D290.f8 + 0x40;
+        case 0: return g_ScriptContext.f8 + 0x0;
+        case 1: return g_ScriptContext.f8 + 0x4;
+        case 2: return g_ScriptContext.f8 + 0x8;
+        case 3: return g_ScriptContext.f8 + 0xc;
+        case 4: return g_ScriptContext.f8 + 0x10;
+        case 5: return g_ScriptContext.f8 + 0x1c;
+        case 6: return g_ScriptContext.f8 + 0x20;
+        case 7: return g_ScriptContext.f8 + 0x34;
+        case 8: return g_ScriptContext.f8 + 0x38;
+        case 9: return g_ScriptContext.f8 + 0x3c;
+        case 10: return g_ScriptContext.f8 + 0x40;
         }
         return 0;
     case 5:
     case 6:
     case 7:
-        if (type == 5) p = D_08B5D290.fC;
-        else if (type == 6) p = D_08B5D290.f10;
-        else p = D_08B5D290.f14;
+        if (type == 5) p = g_ScriptContext.fC;
+        else if (type == 6) p = g_ScriptContext.f10;
+        else p = g_ScriptContext.f14;
         switch (index) {
         case 0: return p + 0x1c;
         case 1: return p + 0x3c;
@@ -68,13 +68,13 @@ extern "C" void *func_08807D94(void *self, int type, int index)
         return 0;
     case 9:
         switch (index) {
-        case 0: return D_08B5D290.f18 + 0xe0;
-        case 1: return D_08B5D290.f18 + 0xe4;
-        case 2: return D_08B5D290.f18 + 0xe8;
-        case 3: return D_08B5D290.f18 + 0xec;
-        case 4: return D_08B5D290.f18 + 0x168;
-        case 5: return D_08B5D290.f18 + 0x1a4;
-        case 6: return D_08B5D290.f18 + 0xf0;
+        case 0: return g_ScriptContext.f18 + 0xe0;
+        case 1: return g_ScriptContext.f18 + 0xe4;
+        case 2: return g_ScriptContext.f18 + 0xe8;
+        case 3: return g_ScriptContext.f18 + 0xec;
+        case 4: return g_ScriptContext.f18 + 0x168;
+        case 5: return g_ScriptContext.f18 + 0x1a4;
+        case 6: return g_ScriptContext.f18 + 0xf0;
         }
         return 0;
     case 10:

@@ -1,4 +1,4 @@
-extern "C" char D_08AF0CC0[];
-extern "C" char D_08AF0CD0[];
+extern "C" char g_FieldEffectList[];
+extern "C" char g_BattleEffectList[];
 extern "C" int EffectList_GetCount(void*);
-extern "C" int EffectLists_GetCount(void){ int r0 = EffectList_GetCount((&D_08AF0CC0)); int r1 = EffectList_GetCount((&D_08AF0CD0)); return (r0 + r1); }
+extern "C" int EffectLists_GetCount(void){ int r0 = EffectList_GetCount((&g_FieldEffectList)); int r1 = EffectList_GetCount((&g_BattleEffectList)); return (r0 + r1); }

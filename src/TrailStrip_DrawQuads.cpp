@@ -3,7 +3,7 @@
 struct __attribute__((aligned(16))) Vec { float x, y, z, w; Vec() {} Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {} Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct Vtx { float u, v; int col; Vec3 p; };
 struct G { char p0[0x330]; float ex, ey, ez, ew; float ax, ay, az, aw; };
-extern "C" { extern G *D_08A27468; void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec *, const Vec3WA *); void func_08998984(Vec3WA *, const Vec3WA *, const Vec3WA *); void *sceGuGetMemory(int); void sceGuDrawArray(int, int, int, const void *, const void *); }
+extern "C" { extern G *g_Camera; void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec *, const Vec3WA *); void func_08998984(Vec3WA *, const Vec3WA *, const Vec3WA *); void *sceGuGetMemory(int); void sceGuDrawArray(int, int, int, const void *, const void *); }
 inline void Copy(Vec3WA &o, const Vec &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
@@ -13,7 +13,7 @@ extern "C" void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask
 {
     if (n == 1) return;
     Vec3WA t, at, eye, dir, nn, cr, e, s, cr2, e2, s2;
-    G *g = D_08A27468;
+    G *g = g_Camera;
     t.x = g->ex;
     t.y = g->ey;
     t.z = g->ez;

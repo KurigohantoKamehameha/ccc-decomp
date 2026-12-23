@@ -20,7 +20,7 @@ typedef struct {
     int fA0, fA4, fA8, fAC, fB0, fB4, fB8, index;
 } Logo;
 
-extern void *D_08A29A48;
+extern void *g_TaskList;
 extern char D_08A2C798[1];
 extern int D_089B7628[1];
 void Task_SetPriority(void *, int);
@@ -48,7 +48,7 @@ Logo *Logo_Update(Logo *logo)
     logo->surface.mode = 1;
     logo->surface.flags = 0;
     logo->surface.active = 1;
-    List_PushBack(D_08A29A48, logo);
+    List_PushBack(g_TaskList, logo);
     Task_SetPriority(logo, 7);
     return logo;
 }

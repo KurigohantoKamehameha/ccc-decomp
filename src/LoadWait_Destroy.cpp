@@ -1,3 +1,3 @@
 struct B { char pad[0x44]; virtual ~B(); };
-extern "C" B *D_08A2B648;
-extern "C" void LoadWait_Destroy(void){ if (D_08A2B648) { delete D_08A2B648; D_08A2B648 = 0; } }
+extern "C" B *g_LoadWait;
+extern "C" void LoadWait_Destroy(void){ if (g_LoadWait) { delete g_LoadWait; g_LoadWait = 0; } }

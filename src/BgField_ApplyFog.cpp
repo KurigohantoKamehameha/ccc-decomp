@@ -3,7 +3,7 @@
 extern "C" {
 typedef struct Cmd { int op; int a; float x; float y; } Cmd;
 
-extern int *D_08B64DE0;
+extern int *g_RenderQueue;
 void RenderQueue_Select(int);
 void RenderQueue_Flush(void);
 inline void Put(BgField *o)
@@ -11,13 +11,13 @@ inline void Put(BgField *o)
     float x = o->fogNear;
     float y = o->fogFar;
     int a = o->fogColor;
-    Cmd *c = (Cmd *)*D_08B64DE0;
+    Cmd *c = (Cmd *)*g_RenderQueue;
     c->op = 4;
     c->a = a;
     c->x = x;
     c->y = y;
-    *D_08B64DE0 += 0x10;
-    *(int *)*D_08B64DE0 = 0;
+    *g_RenderQueue += 0x10;
+    *(int *)*g_RenderQueue = 0;
 }
 void BgField_ApplyFog(BgField *o)
 {

@@ -1,6 +1,6 @@
 extern "C" {
 extern float D_08A29728, D_08A2972C, D_08A29730, D_08A29734, D_08A29738;
-extern float D_08AAF100[16];
+extern float g_ProjectionMatrix[16];
 float func_08988E4C(float);
 float func_08988F74(float);
 void Gfx_SetProjectionMatrix(float *);
@@ -17,22 +17,22 @@ void Gfx_SetPerspective(float fov, float width, float height, float znear, float
     asp = 1.0f / D_08A29730;
     d = 1.0f / (znear - zfar);
     sum = znear + zfar;
-    D_08AAF100[0] = asp * cot;
-    D_08AAF100[1] = 0.0f;
-    D_08AAF100[2] = 0.0f;
-    D_08AAF100[3] = 0.0f;
-    D_08AAF100[4] = 0.0f;
-    D_08AAF100[5] = cot;
-    D_08AAF100[6] = 0.0f;
-    D_08AAF100[7] = 0.0f;
-    D_08AAF100[8] = 0.0f;
-    D_08AAF100[9] = 0.0f;
-    D_08AAF100[10] = d * sum;
-    D_08AAF100[11] = -1.0f;
-    D_08AAF100[12] = 0.0f;
-    D_08AAF100[13] = 0.0f;
-    D_08AAF100[14] = 2.0f * znear * zfar * d;
-    D_08AAF100[15] = 0.0f;
-    Gfx_SetProjectionMatrix(D_08AAF100);
+    g_ProjectionMatrix[0] = asp * cot;
+    g_ProjectionMatrix[1] = 0.0f;
+    g_ProjectionMatrix[2] = 0.0f;
+    g_ProjectionMatrix[3] = 0.0f;
+    g_ProjectionMatrix[4] = 0.0f;
+    g_ProjectionMatrix[5] = cot;
+    g_ProjectionMatrix[6] = 0.0f;
+    g_ProjectionMatrix[7] = 0.0f;
+    g_ProjectionMatrix[8] = 0.0f;
+    g_ProjectionMatrix[9] = 0.0f;
+    g_ProjectionMatrix[10] = d * sum;
+    g_ProjectionMatrix[11] = -1.0f;
+    g_ProjectionMatrix[12] = 0.0f;
+    g_ProjectionMatrix[13] = 0.0f;
+    g_ProjectionMatrix[14] = 2.0f * znear * zfar * d;
+    g_ProjectionMatrix[15] = 0.0f;
+    Gfx_SetProjectionMatrix(g_ProjectionMatrix);
 }
 }

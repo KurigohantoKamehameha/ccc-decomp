@@ -5,7 +5,7 @@ typedef struct Req { unsigned char a, b; Data d; char *vt; } Req;
 typedef struct Src { char pad[0x48]; unsigned char a, b; Data d; } Src;
 typedef struct Sub { char pad[0x50]; unsigned char busy; } Sub;
 
-extern char D_08A2D168[1];
+extern char MsgDialog_vtable[1];
 void MsgDialog_Dtor(Req *, int);
 int SystemDialog_IsBusy(SystemDialog *m)
 {
@@ -14,7 +14,7 @@ int SystemDialog_IsBusy(SystemDialog *m)
     int a;
     if (((Sub *)m->saveDialog)->busy) r = 1;
     Src *s = ((Src *)m->msgDialog);
-    q.vt = D_08A2D168;
+    q.vt = MsgDialog_vtable;
     q.a = s->a;
     q.b = s->b;
     q.d = s->d;

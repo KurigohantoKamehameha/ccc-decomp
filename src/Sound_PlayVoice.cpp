@@ -4,7 +4,7 @@ struct Fade { int mode; float value; float step; int target; };
 struct Sound { int f0; struct Chan ch[2]; struct Fade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[0x48]; unsigned char v0; unsigned char v1; char pad19C62[2]; int index; };
 extern "C" {
 extern const struct Entry D_08A027DC[1];
-extern unsigned char D_08ADFB90[1];
+extern unsigned char g_SoundChannelStarted[1];
 extern int D_08ADFB94[1];
 extern struct Chan D_08ADFB9C[1];
 extern struct Fade D_08ADFC1C[1];
@@ -55,7 +55,7 @@ extern "C" int Sound_PlayVoice(struct Sound *s, int id, int ch, unsigned char re
         return 0x270F;
     } else {
         Sound_StopAt3(ch);
-        D_08ADFB90[ch] = 1;
+        g_SoundChannelStarted[ch] = 1;
         D_08ADFB9C[ch] = c;
         D_08ADFB94[ch] = id;
         D_08ADFC1C[ch] = f;

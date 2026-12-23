@@ -5,12 +5,12 @@ struct Entry {
     unsigned Is(int k) const { return k == id; }
 };
 struct List { Entry *e; int n; };
-extern "C" List D_08A2B500;
+extern "C" List g_EffectPackPool;
 extern "C" int EffectPackPool_Contains(int id)
 {
     int i;
-    for (i = 0; i < D_08A2B500.n; i++) {
-        if (D_08A2B500.e[i].Valid() && D_08A2B500.e[i].Is(id))
+    for (i = 0; i < g_EffectPackPool.n; i++) {
+        if (g_EffectPackPool.e[i].Valid() && g_EffectPackPool.e[i].Is(id))
             return 1;
     }
     return 0;

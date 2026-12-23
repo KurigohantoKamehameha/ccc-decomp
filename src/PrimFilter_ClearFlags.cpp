@@ -1,2 +1,2 @@
-extern "C" unsigned int D_08A2980C;
-extern "C" void PrimFilter_ClearFlags(unsigned int m){ D_08A2980C &= ~m; }
+extern "C" unsigned int g_PrimFilterFlags;
+extern "C" void PrimFilter_ClearFlags(unsigned int m){ g_PrimFilterFlags &= ~m; }

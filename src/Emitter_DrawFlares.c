@@ -24,7 +24,7 @@ typedef struct {
     char pad18[0xDC];
     void *fF4;
 } Obj0;
-extern Global D_08AF08FC;
+extern Global g_EffectWorkBuffer;
 extern void *sceGeEdramGetAddr(void);
 extern void *KeyAnim_GetKey(void *, int, int);
 extern void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
@@ -38,12 +38,12 @@ extern void func_08996FA8(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
 void Emitter_DrawFlares(Obj0 *s0, void *s1) {
     unsigned int edram = (unsigned int)sceGeEdramGetAddr();
-    int v = (edram + (int)D_08AF08FC.f394 + (int)D_08AF08FC.f390 + 0x883C0) & 0xFFFF;
+    int v = (edram + (int)g_EffectWorkBuffer.f394 + (int)g_EffectWorkBuffer.f390 + 0x883C0) & 0xFFFF;
     unsigned short *p = (unsigned short *)KeyAnim_GetKey(s0->f0C, 0x1C, 0);
     if (*p != 0 && v >= *p) {
-        D_08AF08FC.f39C &= ~1;
+        g_EffectWorkBuffer.f39C &= ~1;
     }
-    if (D_08AF08FC.f39C & 1) {
+    if (g_EffectWorkBuffer.f39C & 1) {
         Mat44A proj;
         Mat44A view;
         Vec3WA at;
@@ -72,11 +72,11 @@ void Emitter_DrawFlares(Obj0 *s0, void *s1) {
         sceGuEnable(9);
         sceGuDepthMask(1);
         func_0899699C(1);
-        for (i = 0; i < D_08AF08FC.f40; i++) {
+        for (i = 0; i < g_EffectWorkBuffer.f40; i++) {
             short *q = (short *)KeyAnim_GetKey(s0->f14, 0xC, i);
             EffectPack_BindTexture(s1, q[4], 0, s0->fF4);
-            func_08996FA8(D_08AF08FC.f364[i]);
-            sceGuDrawArray(4, vtype, 4, 0, &D_08AF08FC.f44[i]);
+            func_08996FA8(g_EffectWorkBuffer.f364[i]);
+            sceGuDrawArray(4, vtype, 4, 0, &g_EffectWorkBuffer.f44[i]);
         }
         func_0899699C(9);
         sceGuDepthMask(0);

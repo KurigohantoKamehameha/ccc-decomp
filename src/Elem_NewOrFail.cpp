@@ -3,24 +3,24 @@ extern "C" {
 #endif
 typedef struct Elem { char pad0[0xD8]; short id; char pad1[0xFC - 0xD8 - 2]; } Elem;
 typedef struct Mgr { Elem *elems; int max; int count; int cursor; } Mgr;
-extern Mgr D_08AEFEC0;
+extern Mgr g_EmitterPool;
 void Emitter_Clear(Elem *);
 static inline void SetId(Elem *e, short id) { e->id = id; }
 Elem *Elem_NewOrFail(void) {
-    if (D_08AEFEC0.count < D_08AEFEC0.max) {
-        int start = D_08AEFEC0.cursor; int i = start;
+    if (g_EmitterPool.count < g_EmitterPool.max) {
+        int start = g_EmitterPool.cursor; int i = start;
         for (;;) {
-            Elem *e = &D_08AEFEC0.elems[i];
+            Elem *e = &g_EmitterPool.elems[i];
             if (e->id < 0) {
-                Emitter_Clear(&D_08AEFEC0.elems[i]);
-                int next = (i + 1) % D_08AEFEC0.max;
-                Elem *r = &D_08AEFEC0.elems[i];
+                Emitter_Clear(&g_EmitterPool.elems[i]);
+                int next = (i + 1) % g_EmitterPool.max;
+                Elem *r = &g_EmitterPool.elems[i];
                 SetId(r, i);
-                D_08AEFEC0.count++;
-                D_08AEFEC0.cursor = next;
+                g_EmitterPool.count++;
+                g_EmitterPool.cursor = next;
                 return r;
             }
-            i = (i + 1) % D_08AEFEC0.max;
+            i = (i + 1) % g_EmitterPool.max;
             if (i == start) break;
         }
     }

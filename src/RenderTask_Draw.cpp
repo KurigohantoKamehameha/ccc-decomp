@@ -13,8 +13,8 @@ typedef struct Cam { float zoom; char p4[0xC]; float x, y; } Cam;
 typedef struct Elem { int flags; int icon; int f8, fC, f10; char p14[0xC]; int cb; char p24[0x14]; float x; char p3C[0x1C]; float y; char p5C[0x1C]; float z; char p7C[0x108]; union { int color; unsigned char c[4]; } u; char p188[0x18]; float mat[16]; } Elem;
 
 extern int (*D_08A2A178[1])(MobLayout *, Elem *);
-extern Cam *D_08A297A0;
-extern Mat D_08B69B80;
+extern Cam *g_LayoutCamera;
+extern Mat g_LayoutCameraMatrix;
 void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Mul(void *, const void *, const void *);
 Img *TexBank_GetImage(int);
@@ -30,8 +30,8 @@ void RenderTask_Draw(MobLayout *c, Elem *e) {
         Vtx vt[4];
         memcpy(&m, e->mat, 0x40);
         if (e->flags & 0x20) {
-            Vec2W a, b, d, q; d.x = m.t.x - D_08A297A0->x; d.y = m.t.y - D_08A297A0->y; b = d; a = b; m.t.x = a.x; m.t.y = a.y;
-            if (D_08A297A0->zoom != 1.0f) Vfpu_Mat4Mul(&m, &D_08B69B80, &m);
+            Vec2W a, b, d, q; d.x = m.t.x - g_LayoutCamera->x; d.y = m.t.y - g_LayoutCamera->y; b = d; a = b; m.t.x = a.x; m.t.y = a.y;
+            if (g_LayoutCamera->zoom != 1.0f) Vfpu_Mat4Mul(&m, &g_LayoutCameraMatrix, &m);
             e->x = m.t.x; e->y = m.t.y; e->z = ((FMat *)&m)->z;
         }
         if (e->u.c[3] && !(e->flags & 4)) {

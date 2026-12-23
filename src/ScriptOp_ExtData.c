@@ -7,7 +7,7 @@ typedef struct Layout { char p[0x88]; LRow *rows; } Layout;
 typedef struct { char p0[0x1C]; Layout *layout; int f20; int f24; char tail[480 - 0x28]; } Row;
 typedef struct { char p[0x10]; char *names; } Names;
 typedef struct { char p[0x8C]; Names *f8C; } Field;
-extern Field D_08B5D290;
+extern Field g_ScriptContext;
 unsigned int strlen(const char *s);
 char *strcpy(char *d, const char *s);
 void *memset(void *p, int c, unsigned int n);
@@ -140,9 +140,9 @@ int *ScriptOp_ExtData(Script *s)
     }
     case 14: {
         int n = Script_Arg(s, s->pc[1]);
-        if (D_08B5D290.f8C->names == 0) {
-            D_08B5D290.f8C->names = (char *)Mem_NewArray(n << 5);
-            memset(D_08B5D290.f8C->names, 0, n << 5);
+        if (g_ScriptContext.f8C->names == 0) {
+            g_ScriptContext.f8C->names = (char *)Mem_NewArray(n << 5);
+            memset(g_ScriptContext.f8C->names, 0, n << 5);
         }
         s->pc += 2;
         break;
@@ -150,7 +150,7 @@ int *ScriptOp_ExtData(Script *s)
     case 15: {
         int n;
         int i = Script_Arg(s, s->pc[1]);
-        strcpy(D_08B5D290.f8C->names + i * 32, (const char *)(s->pc + 2));
+        strcpy(g_ScriptContext.f8C->names + i * 32, (const char *)(s->pc + 2));
         pc = s->pc;
         n = strlen((const char *)(pc + 2)) + 1;
         pc += ((n + 3) & ~3) / 4 + 2;

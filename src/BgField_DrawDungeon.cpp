@@ -9,8 +9,8 @@ typedef struct Map { Ent **items; int f4; void *f8; } Map;
 typedef struct Field { char p0[0xC]; Map *map; char p10[0x128]; Act **begin, **end; } Field;
 typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
 typedef struct CmdBuf { int *cur; } CmdBuf;
-extern CmdBuf *D_08B64DE0;
-extern int D_08A27468;
+extern CmdBuf *g_RenderQueue;
+extern int g_Camera;
 void func_0882C4F0(int, int);
 void BgField_ApplyFog(Field *);
 int func_089620A8(void);
@@ -41,7 +41,7 @@ void sceGuDisable(int, int);
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 void sceGuSetAllStatus(int);
-static inline void Call(void (*f)(void), int arg) { int *p = D_08B64DE0->cur; p[0] = 0x1B; p[1] = (int)f; p[2] = arg; D_08B64DE0->cur += 3; *D_08B64DE0->cur = 0; }
+static inline void Call(void (*f)(void), int arg) { int *p = g_RenderQueue->cur; p[0] = 0x1B; p[1] = (int)f; p[2] = arg; g_RenderQueue->cur += 3; *g_RenderQueue->cur = 0; }
 static inline void Pos(Vtx *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 static inline void Uv(Vtx *v, float a, float b) { v->v = b; v->u = a; }
 static inline void Bar(float y0, float y1, int c0, int c1) {
@@ -53,7 +53,7 @@ static inline void Bar(float y0, float y1, int c0, int c1) {
 }
 static inline int On(Ent *x) { return x && x->info && (*x->info & 0x1000); }
 void BgField_DrawDungeon(Field *o) {
-    func_0882C4F0(D_08A27468, 0);
+    func_0882C4F0(g_Camera, 0);
     BgField_ApplyFog(o);
     if (func_089620A8()) {
         Act **it = o->begin, **end = o->end; int fl = 0; Mdl *m = 0; Act *a = 0; Part *p = 0;

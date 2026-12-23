@@ -60,9 +60,9 @@ struct Ent { short used; short id; char p[0x10]; };
 struct Tb { char p[0x4C]; FO **list; char p50[0xE0 - 0x50]; };
 struct Cm { char p[0x330]; float x, y, z; char p33C[0x3BC - 0x33C]; int kind; };
 struct Cam { char p0[0xC]; FO *player; char p10[8]; FO *obj; unsigned int flags; Vec3WA pos; Vec3WA rot; };
-extern "C" Cam D_08B5D290;
-extern "C" Cm *D_08A27468;
-extern "C" Tb D_08B65670[1];
+extern "C" Cam g_ScriptContext;
+extern "C" Cm *g_Camera;
+extern "C" Tb g_FieldObjScripts[1];
 extern "C" int g_FieldObjLists[1];
 extern "C" unsigned int strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
@@ -168,7 +168,7 @@ inline void SetRot(R *r, const float *v) { r->rx = v[0]; r->ry = v[1]; r->rz = v
 inline void SetAlpha(R *r, float a) { r->f0 |= 0x40; r->a144 = (int)(a * 255.0f); }
 inline void SetHide(R *r, bool v) { r->f1C0 = v; }
 struct Deletable { char p[0x44]; virtual ~Deletable(); };
-#define G D_08B5D290.obj
+#define G g_ScriptContext.obj
 #define F(k) (((float *)s->pc)[k])
 #define SKIPSTR() do { int *q_ = s->pc; int n_ = strlen((const char *)q_) + 1; s->pc = q_ + ((n_ + 3) & ~3) / 4; } while (0)
 extern "C" int *ScriptOp_FieldObj(Script *s)
@@ -294,18 +294,18 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 11:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        FieldModel_Delete(D_08B65670[G->fE4].list[*a]);
+        FieldModel_Delete(g_FieldObjScripts[G->fE4].list[*a]);
         break;
     case 12: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        int r = FieldModel_AcquireInstance(D_08B65670[G->fE4].list[*a]);
+        int r = FieldModel_AcquireInstance(g_FieldObjScripts[G->fE4].list[*a]);
         s->res = r;
         s->res2 = r;
         break;
     }
     case 13:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        FieldModel_ReleaseInstance(D_08B65670[G->fE4].list[*a], *b);
+        FieldModel_ReleaseInstance(g_FieldObjScripts[G->fE4].list[*a], *b);
         break;
     case 14: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
@@ -327,16 +327,16 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         float d;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        void *ac = Actor_FindByKind(D_08A27468->kind);
+        void *ac = Actor_FindByKind(g_Camera->kind);
         R *r = (R *)*a;
         if (ac) {
             Actor_GetPos(ac, &cp);
         } else {
             Vec3WA q;
             Vec3WA *pq = &q;
-            q.x = D_08A27468->x;
-            q.y = D_08A27468->y;
-            q.z = D_08A27468->z;
+            q.x = g_Camera->x;
+            q.y = g_Camera->y;
+            q.z = g_Camera->z;
             cp = q;
         }
         if (r) {
@@ -383,13 +383,13 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         Model_UpdateTweens(r);
         if (G->fEC & 0x2000) {
             Mat4A *dst = &r->m40;
-            Mat4A *cam = func_0882E0F8(D_08A27468);
+            Mat4A *cam = func_0882E0F8(g_Camera);
             Model_BuildMatrix(r);
             Vfpu_Mat4Mul(dst, dst, cam);
         } else if (G->fEC & 0x4000) {
             Mat4A *dst = &r->m40;
             Vfpu_Mat4Identity(&m);
-            sceVfpuMatrix4RotY(&m, -func_0882E0DC(D_08A27468), &m);
+            sceVfpuMatrix4RotY(&m, -func_0882E0DC(g_Camera), &m);
             Model_BuildMatrix(r);
             Vfpu_Mat4Mul(dst, dst, &m);
         }
@@ -488,20 +488,20 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         Vec3WA sc;
         Vec3WA rot;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (D_08B5D290.player) {
+        if (g_ScriptContext.player) {
             sc.x = 1.0f;
             sc.y = 1.0f;
             sc.z = 1.0f;
             Vec3WA *ps = &sc;
-            pos.x = D_08B5D290.pos.x;
-            pos.y = D_08B5D290.pos.y;
-            pos.z = D_08B5D290.pos.z;
-            rot.x = D_08B5D290.rot.x;
-            rot.y = D_08B5D290.rot.y;
-            rot.z = D_08B5D290.rot.z;
-            FO *f = FieldObj_New(g_FieldObjLists[*(int *)((char *)D_08B5D290.player + 0x18)], *(int *)((char *)D_08B5D290.player + 0x10) + 10, *a, &pos, ps, &rot, 0, 0);
+            pos.x = g_ScriptContext.pos.x;
+            pos.y = g_ScriptContext.pos.y;
+            pos.z = g_ScriptContext.pos.z;
+            rot.x = g_ScriptContext.rot.x;
+            rot.y = g_ScriptContext.rot.y;
+            rot.z = g_ScriptContext.rot.z;
+            FO *f = FieldObj_New(g_FieldObjLists[*(int *)((char *)g_ScriptContext.player + 0x18)], *(int *)((char *)g_ScriptContext.player + 0x10) + 10, *a, &pos, ps, &rot, 0, 0);
             if (f) {
-                f->f1B8 = (Act *)D_08B5D290.player;
+                f->f1B8 = (Act *)g_ScriptContext.player;
                 f->fEC |= 0x20000000;
             }
             s->res2 = s->res = (int)f;
@@ -787,7 +787,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 55: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        D_08B65670[G->fE4].list[*a] = (FO *)*b;
+        g_FieldObjScripts[G->fE4].list[*a] = (FO *)*b;
         int v = *b;
         s->res = v;
         s->res2 = v;

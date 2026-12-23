@@ -3,7 +3,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
-extern int D_08B6B3C0;
+extern int g_ShadowSavedState;
 void func_0899699C(uint param_1);
 undefined4 func_08996A84(void);
 void func_08997078(undefined4 param_1);
@@ -21,7 +21,7 @@ void sceGuTexWrap(uint param_1,int param_2);
 void Shadow_BeginDraw(void)
 
 {
-  D_08B6B3C0 = func_08996A84();
+  g_ShadowSavedState = func_08996A84();
   sceGuEnable(1);
   sceGuTexFilter(1,1);
   func_08997078(0);

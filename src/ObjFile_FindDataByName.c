@@ -11,7 +11,7 @@ typedef struct Node {
     Pack pack;
 } Node;
 typedef struct List { int f0; Node *first; } List;
-extern List D_08B6C3E0;
+extern List g_ObjFileList;
 int strcmp(const char *, const char *);
 const char *PackFile_GetName(Pack *, int);
 int PackFile_GetSize(Pack *, int);
@@ -19,7 +19,7 @@ void *PackFile_GetData(Pack *, int);
 void *ObjFile_FindDataByName(const char *name, int ref, int *size)
 {
     Node *n;
-    for (n = D_08B6C3E0.first; n; n = n->next) {
+    for (n = g_ObjFileList.first; n; n = n->next) {
         if (n->flags & 1) {
             int i;
             for (i = 0; i < n->pack.count; i++) {

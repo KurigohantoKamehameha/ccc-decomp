@@ -3,7 +3,7 @@
 typedef struct Node { Actor *actor; struct Node *next; } Node;
 typedef struct { char p[0x910]; Node head; char q[0x12F8]; } Group;
 extern Group g_ActorMgr[4];
-extern void *D_08A27468;
+extern void *g_Camera;
 extern int CharaRes_AllReady(void);
 extern void func_0882C5B8(void *);
 extern int func_08805724(void);
@@ -13,7 +13,7 @@ void Proc_UpdatePositions(void)
     int i;
     Node *n;
     if (CharaRes_AllReady()) {
-        func_0882C5B8(D_08A27468);
+        func_0882C5B8(g_Camera);
         for (i = 0; i < 4; i++) {
             Node *head = &g_ActorMgr[i].head;
             for (n = head->next; n != head; n = n->next) {

@@ -7,7 +7,7 @@ struct Kf { int f0; float f4, f8, fC, f10, f14, f18, f1C; int f20, f24, f28, f2C
 
 struct Cam { float scale; char p4[0xC]; Vec2A pos; };
 struct Own { unsigned flags; int f4; char p8[20]; MobLayout *f1C; int f20; char *f24; char p28[16]; float f38; char p3c[28]; float f58; char p5c[28]; float f78; char p7c[292]; Mat4A mat; };
-extern "C" { extern Cam *D_08A297A0; extern Mat4A D_08B69B80; void Mob_Update(void *); void RenderTask_BuildMatrix(MobLayout *, int, It *, Mat4A *); }
+extern "C" { extern Cam *g_LayoutCamera; extern Mat4A g_LayoutCameraMatrix; void Mob_Update(void *); void RenderTask_BuildMatrix(MobLayout *, int, It *, Mat4A *); }
 inline Vec2A Sub2(const Vec2A &a, const Cam *b) { Vec2A r; r.x = a.x - b->pos.x; r.y = a.y - b->pos.y; return r; }
 extern "C" int MobTask_Update(MobLayout *l, Own *o)
 {
@@ -23,10 +23,10 @@ extern "C" int MobTask_Update(MobLayout *l, Own *o)
             Vec2A p;
             p.x = b.m[12];
             p.y = b.m[13];
-            p = Sub2(p, D_08A297A0);
+            p = Sub2(p, g_LayoutCamera);
             b.m[12] = p.x;
             b.m[13] = p.y;
-            if (D_08A297A0->scale != 1.0f) Vfpu_Mat4Mul(&b, &D_08B69B80, &b);
+            if (g_LayoutCamera->scale != 1.0f) Vfpu_Mat4Mul(&b, &g_LayoutCameraMatrix, &b);
         }
         Mob_Update(mob);
         memcpy(&a, mob + 0x40, 0x40);

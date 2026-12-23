@@ -22,9 +22,9 @@ void FixedPool_Return(int, void *);
 void func_0897C1E8(int);
 void FileTask_Remove(struct Task *);
 void func_0896E640(void);
-extern struct ListNode D_08B6C460;
+extern struct ListNode g_FileTaskList;
 extern struct SaveState g_Save;
-extern int D_08B6C46C, D_08B6C470;
+extern int g_FileTaskPool, D_08B6C470;
 extern const long long D_089BE708;
 extern const char D_089BE720[1];
 void FileTask_Update(void) {
@@ -35,8 +35,8 @@ void FileTask_Update(void) {
         g_Save.f58 = 0;
         return;
     }
-    struct ListNode *n = D_08B6C460.next;
-    if (n != &D_08B6C460) {
+    struct ListNode *n = g_FileTaskList.next;
+    if (n != &g_FileTaskList) {
         struct Task *t = n->task;
         char path[0x100];
         int st, st2;
@@ -65,7 +65,7 @@ void FileTask_Update(void) {
             else if (t->flags & 0x10) ObjFile_CreateBufferEntry(t, t->data, t->flags, (int)t->size, t->heap);
             else ObjFile_CreatePackEntry(t, t->data, t->flags, (int)t->size, t->heap, t->f58, t->f5C);
             DList_Remove(&t->node);
-            FixedPool_Return(D_08B6C46C, t);
+            FixedPool_Return(g_FileTaskPool, t);
             break;
         }
         case 0x32:

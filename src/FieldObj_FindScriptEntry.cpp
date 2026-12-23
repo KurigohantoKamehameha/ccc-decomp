@@ -12,11 +12,11 @@ typedef struct {
     Sub80 *f80;
     char pad84[0x5C];
 } Slot;
-extern Slot D_08B65670[0x20];
+extern Slot g_FieldObjScripts[0x20];
 int strcmp(const char *, const char *);
 int FieldObj_FindScriptEntry(int unused, const char *name, int *outSlot, int *outIndex) {
     int i = 0;
-    Slot *s = &D_08B65670[i];
+    Slot *s = &g_FieldObjScripts[i];
     do {
         if (s->f80) {
             int j; int *p = (int *)(s->base + s->f80->f08); for (j = 0; *p; j++) {

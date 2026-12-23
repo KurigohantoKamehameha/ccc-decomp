@@ -1,4 +1,4 @@
-extern int D_08A2A118;
+extern int g_MovieHasAudio;
 int MovieVideo_GetFreeCount(int);
 int MovieAudio_GetFreeCount(int);
 int MovieRing_IsFull(int);
@@ -8,7 +8,7 @@ void MovieSync_StartAudio(int);
 int Movie_CheckBuffered(int *a, int b, int c)
 {
     int r;
-    if (D_08A2A118 == 1) {
+    if (g_MovieHasAudio == 1) {
         if ((!MovieVideo_GetFreeCount(a[0]) && !MovieAudio_GetFreeCount(a[1]) && MovieRing_IsFull(b)) || Movie_CheckReadDone(c) == 1) {
             MovieSync_StartVideo(c);
             MovieSync_StartAudio(c);

@@ -4,7 +4,7 @@ extern "C" {
 
 struct Anim { char p[0x84]; int length; };
 struct Camera { char p[0x558]; float time; Anim *anim; bool Late() { return (float)anim->length <= time; } int Done() { if (anim) return Late(); return 1; } };
-extern Camera *D_08A27468;
+extern Camera *g_Camera;
 int func_0883FE08(int);
 int func_0883FE44(int);
 int Model_IsMotionDone(void *);
@@ -21,7 +21,7 @@ int func_08841B2C(BattleUnit *u)
     case 1:
         if (func_0883FE08(u->kind)) {
             int a = Busy(u);
-            int d = D_08A27468->Done();
+            int d = g_Camera->Done();
             r = (a != 0) & (d != 0);
         } else if (func_088442A4(u))
             r = 0;
@@ -29,7 +29,7 @@ int func_08841B2C(BattleUnit *u)
     case 2:
         if (func_0883FE44(u->kind)) {
             int a = Busy(u);
-            int d = D_08A27468->Done();
+            int d = g_Camera->Done();
             r = (a != 0) & (d != 0);
         } else if (func_088442A4(u))
             r = 0;

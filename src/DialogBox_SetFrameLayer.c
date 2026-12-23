@@ -1,10 +1,10 @@
 #include "game/funcs.h"
 typedef unsigned int undefined4;
-extern int D_08A2A36C;
+extern int g_DialogWindowLayer;
 void DialogBox_SetFrameLayer(int param_1)
 {
   int iVar1;
-  D_08A2A36C = param_1;
+  g_DialogWindowLayer = param_1;
   if (param_1 <= (1 - 1))
   {
     iVar1 = LayoutRes_Get(0x34, 0);

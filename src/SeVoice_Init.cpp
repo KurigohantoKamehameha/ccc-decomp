@@ -11,7 +11,7 @@ void SeVoice_Clear(void);
 int Sound_StartThread(void);
 extern const char D_089BE878[1];
 extern void *D_08A29A90[2];
-extern void *D_08A29A98;
+extern void *g_SeVoices;
 }
 inline void *New(unsigned size, int align) { unsigned n = size; return Heap_NewOrFail(Heap_Get(0), n, 2, align, D_089BE878, 0x9D); }
 extern "C" int SeVoice_Init(void) {
@@ -34,7 +34,7 @@ extern "C" int SeVoice_Init(void) {
     p.f1C = 1;
     r = sceSsSetEffectParam(&p);
     if (r < 0) return r;
-    D_08A29A98 = Mem_New(0x588);
+    g_SeVoices = Mem_New(0x588);
     SeVoice_Clear();
     r = Sound_StartThread();
     if (r < 0) return r;

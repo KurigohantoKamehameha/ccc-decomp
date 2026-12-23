@@ -4,7 +4,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int D_08A2B510;
-extern int D_08AF0CE0;
+extern int g_EffectSystem;
 int EffectContext_ClearCounters();
 int func_08948600();
 int func_08996A84();
@@ -38,7 +38,7 @@ void EffectRender_Begin(void)
   sceGuDepthMask(1);
   func_08997078(1);
   sceGuTexOffset(0,0);
-  if ((D_08AF0CE0 & 0x10) != 0) {
+  if ((g_EffectSystem & 0x10) != 0) {
     func_08948600();
   }
   return;

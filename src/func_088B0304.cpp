@@ -3,7 +3,7 @@
 extern "C" {
 struct List;
 extern char D_08A2CB48[1], D_089BACE0[1];
-extern void *D_08A29A48;
+extern void *g_TaskList;
 void *List_Init(void *, int);
 void *Layout_Init(void *);
 void *Layout_Ctor(void *);
@@ -42,7 +42,7 @@ char *func_088B0304(char *s)
     Layout_Ctor(s + 0xF20);
     FileBuf_Ctor(0xF80 + s);
     StatusMenuState_Ctor(s + 0xF8C);
-    T *t = (T *)s; t->fB8 = 0; t->fA4 = -1; t->fA8 = -1; t->fAC = -1; int x = 0; t->fB0 = x; int y = 0; t->fB4 = y; List_PushBack(D_08A29A48, s); Task_SetPriority(s, 7);
+    T *t = (T *)s; t->fB8 = 0; t->fA4 = -1; t->fA8 = -1; t->fAC = -1; int x = 0; t->fB0 = x; int y = 0; t->fB4 = y; List_PushBack(g_TaskList, s); Task_SetPriority(s, 7);
     StatusMenu_SetState(0xF8C + s, D_089BACE0, 0);
     return s;
 }

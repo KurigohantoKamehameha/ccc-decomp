@@ -10,7 +10,7 @@ struct Cam {
     int pad34C;
     struct Vec3 up;
 };
-extern struct Cam *D_08A27468;
+extern struct Cam *g_Camera;
 void func_08998984(struct Vec3 *, void *, void *);
 struct Mat44 *EffectCamera_GetBasis(struct Mat44 *a0) {
     struct Vec3 tmp;
@@ -23,7 +23,7 @@ struct Mat44 *EffectCamera_GetBasis(struct Mat44 *a0) {
     struct Vec4A diff;
     struct Cam *cam;
     if (!a0) return 0;
-    cam = D_08A27468;
+    cam = g_Camera;
     if (!cam) return 0;
     target.x = 0.0f; target.y = 0.0f; target.z = 0.0f; target.w = 1.0f;
     tmp.x = cam->target.x; tmp.y = cam->target.y; tmp.z = cam->target.z; target.x = tmp.x;

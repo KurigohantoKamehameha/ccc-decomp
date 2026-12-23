@@ -11,17 +11,17 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *D_08A29448;
-extern s32 D_08A29A48;
-extern M2C_UNK D_08A2CDA0;
+extern void *g_TriggerUse;
+extern s32 g_TaskList;
+extern M2C_UNK TriggerUse_vtable;
 
 void *TriggerUse_Ctor(void *arg0) {
     List_Init(arg0, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2CDA0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &TriggerUse_vtable;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    List_PushBack(D_08A29A48, (int)(arg0));
+    List_PushBack(g_TaskList, (int)(arg0));
     TriggerUse_RequestPack(arg0);
-    D_08A29448 = arg0;
+    g_TriggerUse = arg0;
     g_GameState.flags = (s32) (g_GameState.flags | 0x100000);
     return arg0;
 }

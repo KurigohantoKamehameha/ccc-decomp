@@ -5,24 +5,24 @@ extern "C" {
 #endif
 
 typedef struct Mgr { EffectTrack *elems; int max; int count; int cursor; } Mgr;
-extern Mgr D_08AF0CA8;
+extern Mgr g_EffectTrackPool;
 void EffectTrack_Clear(EffectTrack *);
 static inline void SetId(EffectTrack *e, short id) { e->f48 = id; }
 EffectTrack *EffectTrackPool_Take(void) {
-    if (D_08AF0CA8.count < D_08AF0CA8.max) {
-        int start = D_08AF0CA8.cursor; int i = start;
+    if (g_EffectTrackPool.count < g_EffectTrackPool.max) {
+        int start = g_EffectTrackPool.cursor; int i = start;
         for (;;) {
-            EffectTrack *e = &D_08AF0CA8.elems[i];
+            EffectTrack *e = &g_EffectTrackPool.elems[i];
             if (e->f48 < 0) {
-                EffectTrack_Clear(&D_08AF0CA8.elems[i]);
-                int next = (i + 1) % D_08AF0CA8.max;
-                EffectTrack *r = &D_08AF0CA8.elems[i];
+                EffectTrack_Clear(&g_EffectTrackPool.elems[i]);
+                int next = (i + 1) % g_EffectTrackPool.max;
+                EffectTrack *r = &g_EffectTrackPool.elems[i];
                 SetId(r, i);
-                D_08AF0CA8.count++;
-                D_08AF0CA8.cursor = next;
+                g_EffectTrackPool.count++;
+                g_EffectTrackPool.cursor = next;
                 return r;
             }
-            i = (i + 1) % D_08AF0CA8.max;
+            i = (i + 1) % g_EffectTrackPool.max;
             if (i == start) break;
         }
     }

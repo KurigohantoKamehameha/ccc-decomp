@@ -1,2 +1,2 @@
-extern "C" void* D_08A29AA8;
-extern "C" void* InstallTask_Get(void){ return D_08A29AA8; }
+extern "C" void* g_InstallTask;
+extern "C" void* InstallTask_Get(void){ return g_InstallTask; }

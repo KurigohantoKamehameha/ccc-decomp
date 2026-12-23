@@ -5,7 +5,7 @@ extern "C" {
 extern char D_089BE170[4];
 extern char D_089BE174[4];
 extern char D_089BE178[4];
-extern int D_08B69AE0[256];
+extern int g_TextNumberVars[256];
 char *strstr(const char *, const char *);
 int strlen(const char *);
 int atoi(const char *);
@@ -140,7 +140,7 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
                 char num[32];
                 int amount;
                 num[0] = p[5]; num[1] = p[6]; num[2] = 0;
-                sprintf(num, D_089BE178, D_08B69AE0[atoi(num)]);
+                sprintf(num, D_089BE178, g_TextNumberVars[atoi(num)]);
                 amount = strlen(num);
                 n += amount;
                 count += amount;
@@ -153,9 +153,9 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
                 int kind;
                 const char *name;
                 num[0] = p[5]; num[1] = p[6]; num[2] = 0;
-                kind = D_08B69AE0[atoi(num)];
+                kind = g_TextNumberVars[atoi(num)];
                 num[0] = p[7]; num[1] = p[8]; num[2] = 0;
-                name = ItemParam_FindData(kind, D_08B69AE0[atoi(num)]);
+                name = ItemParam_FindData(kind, g_TextNumberVars[atoi(num)]);
                 if (name) {
                     int amount = strlen(name);
                     GROW(amount * cw);

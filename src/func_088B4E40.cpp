@@ -23,7 +23,7 @@ struct Shop {
     int frame;
     int frames;
 };
-extern "C" SaveMenu *D_08A29B10;
+extern "C" SaveMenu *g_SystemDialog;
 extern "C" void *g_Sound;
 extern "C" void SaveDialogTask_Request(SaveSlot *, int);
 extern "C" int SystemDialog_IsBusy(SaveMenu *);
@@ -38,12 +38,12 @@ extern "C" void func_088B4E40(Shop *shop)
     switch (shop->state) {
     case 0:
         Mob_Play((int)(shop->mob), -1, 0, 0);
-        SaveDialogTask_Request(D_08A29B10->slot, 1);
+        SaveDialogTask_Request(g_SystemDialog->slot, 1);
         shop->state = 10;
         break;
     case 10:
-        if (SystemDialog_IsBusy(D_08A29B10)) break;
-        if (!SaveDialog_GetMode(D_08A29B10->slot->data, 0)) {
+        if (SystemDialog_IsBusy(g_SystemDialog)) break;
+        if (!SaveDialog_GetMode(g_SystemDialog->slot->data, 0)) {
             func_0880731C();
             shop->state = 60;
             func_088B53E0(shop, 0, 0xFF, 0x1E);

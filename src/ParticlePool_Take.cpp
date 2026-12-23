@@ -5,24 +5,24 @@ extern "C" {
 #endif
 
 typedef struct Mgr { Particle *elems; int max; int count; int cursor; } Mgr;
-extern Mgr D_08AF08E8;
+extern Mgr g_ParticlePool;
 void Particle_Clear(Particle *);
 static inline void SetId(Particle *e, short id) { e->node = id; }
 Particle *ParticlePool_Take(void) {
-    if (D_08AF08E8.count < D_08AF08E8.max) {
-        int start = D_08AF08E8.cursor; int i = start;
+    if (g_ParticlePool.count < g_ParticlePool.max) {
+        int start = g_ParticlePool.cursor; int i = start;
         for (;;) {
-            Particle *e = &D_08AF08E8.elems[i];
+            Particle *e = &g_ParticlePool.elems[i];
             if (e->node < 0) {
-                Particle_Clear(&D_08AF08E8.elems[i]);
-                int next = (i + 1) % D_08AF08E8.max;
-                Particle *r = &D_08AF08E8.elems[i];
+                Particle_Clear(&g_ParticlePool.elems[i]);
+                int next = (i + 1) % g_ParticlePool.max;
+                Particle *r = &g_ParticlePool.elems[i];
                 SetId(r, i);
-                D_08AF08E8.count++;
-                D_08AF08E8.cursor = next;
+                g_ParticlePool.count++;
+                g_ParticlePool.cursor = next;
                 return r;
             }
-            i = (i + 1) % D_08AF08E8.max;
+            i = (i + 1) % g_ParticlePool.max;
             if (i == start) break;
         }
     }

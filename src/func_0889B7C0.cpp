@@ -6,7 +6,7 @@ struct S { char p[0x50]; Layout lay; Layout ind; char f110[0x30]; char f140[0x20
 extern "C" {
 extern const char *const D_08A28D74[5], *const D_08A28D88[5];
 extern const char D_089B8F38[1], D_089B9080[1];
-extern void *D_08A29B10;
+extern void *g_SystemDialog;
 extern float D_08B64FA0;
 extern Vec2A D_08B64F60;
 void func_088BA9B8(void *);
@@ -62,7 +62,7 @@ void func_0889B7C0(S *s)
     func_088B8848(&s->ind, 0xE);
     func_088B81F8(&s->ind, func_088B8228(&s->lay));
     MenuIndicator_Draw(&s->ind);
-    if (D_08A29B10 && !SystemDialog_IsBusy()) {
+    if (g_SystemDialog && !SystemDialog_IsBusy()) {
         int k = *sel;
         Vec2A p;
         Color c = func_088B7CF0(&s->lay, Layout_FindPart(&s->lay, D_089B8F38));

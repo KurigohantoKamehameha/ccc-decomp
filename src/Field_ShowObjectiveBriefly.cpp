@@ -8,18 +8,18 @@ extern "C" {
 int func_088939A8(void);
 void func_088939B4(void *);
 int func_08893A44(void *);
-extern s32 D_08A2B630;
-extern s32 D_08A2B634;
-extern s32 D_08A2B638;
+extern s32 g_ObjectiveTimerState;
+extern s32 g_ObjectiveTimerCount;
+extern s32 g_ObjectiveTimerLimit;
 
 void Field_ShowObjectiveBriefly(void) {
     s32 temp_v0;
 
     temp_v0 = func_088939A8();
-    if ((temp_v0 != 0) && (D_08A2B630 != 6) && (func_08893A44((void *) temp_v0) == 0)) {
-        D_08A2B634 = 0;
-        D_08A2B638 = 0;
-        D_08A2B630 = 6;
+    if ((temp_v0 != 0) && (g_ObjectiveTimerState != 6) && (func_08893A44((void *) temp_v0) == 0)) {
+        g_ObjectiveTimerCount = 0;
+        g_ObjectiveTimerLimit = 0;
+        g_ObjectiveTimerState = 6;
         func_088939B4(func_088939A8());
     }
 }

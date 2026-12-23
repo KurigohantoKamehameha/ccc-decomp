@@ -3,8 +3,8 @@ extern "C" {
 #endif
 typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
 typedef struct Wave { int on; float amp, speed; int phase; int _mz; int color; int flash; float fade; float steps; } Wave;
-extern int D_08A29758;
-extern int D_08A27468;
+extern int g_FrameIndex;
+extern int g_Camera;
 Wave *BgField_GetWave(void);
 void sceGuDrawBufferList(int, int, int);
 void func_0899699C(int);
@@ -32,7 +32,7 @@ float func_08999470(float);
 static inline void Pos(Vtx *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 static inline void Uv(Vtx *v, float s, float t) { v->u = s; v->v = t; }
 static inline void Rect(Vtx *v, float x0, float y0, float x1, float y1) { Pos(&v[0], x0, y0, 0.0f); Pos(&v[1], x1, y0, 0.0f); Pos(&v[2], x0, y1, 0.0f); Pos(&v[3], x1, y1, 0.0f); }
-static inline int Index(void) { int i = 0; if (D_08A29758 & 1) i = 1; return i; }
+static inline int Index(void) { int i = 0; if (g_FrameIndex & 1) i = 1; return i; }
 static inline int Off(int i) { int o = 0; if (i) o = 0x44000; return o; }
 static inline int Back(void) { return Off(Index()); }
 void FieldScreen_DrawWave(void) {
@@ -68,7 +68,7 @@ void FieldScreen_DrawWave(void) {
     sceGuOffset(0x710, 0x778);
     Gfx_ResetState();
     st = func_08996A84();
-    func_0882C4F0(D_08A27468, 0);
+    func_0882C4F0(g_Camera, 0);
     func_0899699C(5);
     func_08997110(1, 0, 0, 0);
     func_0899728C(0, 0x100, 0x100, 0x100, (void *)((unsigned int)sceGeEdramGetAddr() + 0xCC000u));

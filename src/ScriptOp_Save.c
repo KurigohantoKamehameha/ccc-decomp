@@ -6,7 +6,7 @@ struct GameState { int f0; unsigned int f4; };
 typedef struct Cam Cam;
 struct Cam { char p[0x48]; unsigned int f48; char p4C[0x3B8 - 0x4C]; int f3B8; };
 GameState g_GameState;
-Cam *D_08A27468;
+Cam *g_Camera;
 char D_08A1DDA8[1];
 void *Mem_New(int);
 unsigned int strlen(const char *);
@@ -85,8 +85,8 @@ int *ScriptOp_Save(Script *s)
             if (!(f & 0x40200) && (f & 0x100)) {
                 if (f & 0x40) func_0881F828(1);
                 func_08805710(0);
-                D_08A27468->f3B8 = 0x1E;
-                D_08A27468->f48 |= 0x40;
+                g_Camera->f3B8 = 0x1E;
+                g_Camera->f48 |= 0x40;
                 IfModel_ReleaseAllPacks();
             }
         }

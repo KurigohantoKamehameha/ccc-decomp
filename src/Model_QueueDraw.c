@@ -42,7 +42,7 @@ struct Obj901 {
     int f20C;
     struct Entry210 *f210;
 };
-extern struct CmdBuf *D_08B64DE0;
+extern struct CmdBuf *g_RenderQueue;
 void RenderQueue_Select(int);
 void sceVfpuMemcpy(void *, void *, int);
 void sceGuSetMatrix(int, void *);
@@ -52,11 +52,11 @@ void Model_QueueDraw(struct Obj901 *a0) {
     int i;
     unsigned int *p;
     RenderQueue_Select(1);
-    p = D_08B64DE0->cur;
+    p = g_RenderQueue->cur;
     *p = 0x12;
     sceVfpuMemcpy(p + 4, a0->f40, 0x40);
-    D_08B64DE0->cur += 0x14;
-    *D_08B64DE0->cur = 0;
+    g_RenderQueue->cur += 0x14;
+    *g_RenderQueue->cur = 0;
     sceGuSetMatrix(2, a0->f40);
     func_08996744(0);
     for (i = 0; i < a0->f04->count; i++) {
@@ -67,16 +67,16 @@ void Model_QueueDraw(struct Obj901 *a0) {
         for (j = 0; j < sub->count; j++) { struct Entry28 *e = &sub->f28[j]; if (e->idx != -1 && (a0->f210[e->idx].f04 & 3)) { flag = 1; break; } }
         dl = a0->f204[i].dl;
         if (flag) {
-            unsigned int *q = D_08B64DE0->cur;
+            unsigned int *q = g_RenderQueue->cur;
             q[0] = 0x1E;
             q[1] = (unsigned int)dl;
-            D_08B64DE0->cur += 2;
-            *D_08B64DE0->cur = 0;
+            g_RenderQueue->cur += 2;
+            *g_RenderQueue->cur = 0;
         } else {
             sceGuCallList(dl);
         }
     }
-    *D_08B64DE0->cur = 0x13;
-    D_08B64DE0->cur += 1;
-    *D_08B64DE0->cur = 0;
+    *g_RenderQueue->cur = 0x13;
+    g_RenderQueue->cur += 1;
+    *g_RenderQueue->cur = 0;
 }

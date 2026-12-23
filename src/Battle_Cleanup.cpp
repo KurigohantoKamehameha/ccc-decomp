@@ -3,7 +3,7 @@ extern "C" {
 #include "game/battle.h"
 
 extern void *D_08A286B8;
-extern void *D_08A27468;
+extern void *g_Camera;
 extern int g_Sound;
 void func_08858F5C(void *, int);
 void BattleMenu_Dtor(int, int);
@@ -46,8 +46,8 @@ void Battle_Cleanup(Battle *battle)
     Field_SetBattleParam(&battle->f50);
     func_089688E8(&battle->fC0);
     Field_SetEnabled(1, 0);
-    func_0882E114(D_08A27468, 0.0f);
-    func_0882E168(D_08A27468, 0.0f, 0);
+    func_0882E114(g_Camera, 0.0f);
+    func_0882E168(g_Camera, 0.0f, 0);
     if (!(battle->flags & 4)) {
         if (battle->f31C != -1) {
             int play = 1;

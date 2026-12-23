@@ -1,8 +1,8 @@
 int EffectPackPool_Contains(int p0);
-extern int D_08AF0CE0;
+extern int g_EffectSystem;
 
 int EffectSystem_AddPack(int p0, int p1, int p2) {
-    if ((D_08AF0CE0 & 1) && (p0 != 0)) {
+    if ((g_EffectSystem & 1) && (p0 != 0)) {
         if (EffectPackPool_Contains(p0) != 0) {
             return 1;
         }

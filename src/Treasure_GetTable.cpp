@@ -1,2 +1,2 @@
-extern "C" int D_08A2B628;
-extern "C" int Treasure_GetTable(void){ return D_08A2B628; }
+extern "C" int g_TreasureTable;
+extern "C" int Treasure_GetTable(void){ return g_TreasureTable; }

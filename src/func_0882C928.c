@@ -20,7 +20,7 @@ typedef struct {
 typedef struct CameraSystem CameraSystem;
 
 extern const CameraParameters *D_08B64370;
-extern CameraSystem *D_08A27468;
+extern CameraSystem *g_Camera;
 extern float Actor_GetYaw(Actor *);
 extern void func_0882C544(CameraSystem *, float);
 
@@ -32,9 +32,9 @@ void func_0882C928(CameraController *controller)
         controller->facingAngle = Actor_GetYaw(target) + 3.14159265f;
     }
     if (g_GameState.flags & 0x40) {
-        func_0882C544(D_08A27468, D_08B64370->specialFov * degreesToRadians);
+        func_0882C544(g_Camera, D_08B64370->specialFov * degreesToRadians);
     } else {
-        func_0882C544(D_08A27468, D_08B64370->normalFov * degreesToRadians);
+        func_0882C544(g_Camera, D_08B64370->normalFov * degreesToRadians);
     }
     controller->flags |= 0x22;
 }

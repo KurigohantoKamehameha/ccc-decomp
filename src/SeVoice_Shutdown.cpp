@@ -4,7 +4,7 @@ void Heap_FreeOrFail(void *, void *);
 void Mem_Free(void *);
 int SeVoice_EndThread(void);
 int func_0899ADCC(void);
-extern void *D_08A29A98;
+extern void *g_SeVoices;
 extern void *D_08A29A90[2];
 }
 struct Holder {
@@ -18,9 +18,9 @@ extern "C" int SeVoice_Shutdown(void)
     int b = func_0899ADCC();
     if (b < 0) return b;
     void **p = D_08A29A90;
-    if (D_08A29A98) {
-        Mem_Free(D_08A29A98);
-        D_08A29A98 = 0;
+    if (g_SeVoices) {
+        Mem_Free(g_SeVoices);
+        g_SeVoices = 0;
     }
     int i = 0;
     do {

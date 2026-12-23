@@ -8,7 +8,7 @@ struct Sel {
     ~Sel();
 };
 extern "C" {
-    extern int D_08A29A48;
+    extern int g_TaskList;
     extern const char D_089BC5E4[1], D_089BC608[1], D_089BC614[1], D_089BC61C[1], D_089BC624[1], D_089BC62C[1], D_089BC634[1], D_089BC63C[1], D_089BC644[1];
     extern const char *D_08A294BC[2];
     void FileBuf_Load(void *, const char *);
@@ -34,7 +34,7 @@ extern "C" void DayResult_SetupMob(O *o)
     FileBuf_Load(&o->file, D_089BC5E4);
     o->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0);
     ((Mob *)o->mob->packs)->flags = 0x17;
-    List_PushBack(D_08A29A48, o);
+    List_PushBack(g_TaskList, o);
     Task_SetPriority(o, 7);
     p = Mob_FindPart(o->mob->layout, D_089BC608);
     if (p != -1) {

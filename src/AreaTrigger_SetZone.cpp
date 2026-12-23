@@ -1,2 +1,2 @@
-extern "C" int D_08A2B558;
-extern "C" void AreaTrigger_SetZone(int x){ D_08A2B558 = x; }
+extern "C" int g_TriggerZone;
+extern "C" void AreaTrigger_SetZone(int x){ g_TriggerZone = x; }

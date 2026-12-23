@@ -9,7 +9,7 @@ extern int D_089B8530;
 extern char D_089B8540[1];
 extern char D_089B8564[1];
 extern int D_08A29338;
-extern int D_08A29A48;
+extern int g_TaskList;
 extern int D_08A2C898;
 int Layout_Setup();
 int Task_SetPriority();
@@ -46,7 +46,7 @@ int DungeonNext_Ctor(int param_1)
     ppuVar2 = ppuVar2 + 2;
   } while (uVar3 < 2);
   Layout_SetFlags(iVar4,D_08A29338);
-  List_PushBack(D_08A29A48,param_1);
+  List_PushBack(g_TaskList,param_1);
   Task_SetPriority(param_1,7);
   return param_1;
 }

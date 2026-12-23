@@ -2,11 +2,11 @@ extern "C" {
 typedef struct Clut { unsigned short mode; unsigned short count; int f4, f8; void *data; } Clut;
 typedef struct Tex { int pad0[3]; Clut *clut; } Tex;
 typedef struct Rgba { unsigned char r, g, b, a; } Rgba;
-extern int D_08A2978C;
-extern Rgba D_08B69B20;
+extern int g_RecolorMode;
+extern Rgba g_RecolorColor;
 #define LUM(r, g, b) ((r) * 0.299f + (g) * 0.587f + (b) * 0.114f)
-#define MIX(from, to) ((from) + ((to) - (from)) * D_08B69B20.r / 255)
-#define MIXF(from, to) ((from) + ((to) - (from)) * D_08B69B20.r / 255.0f)
+#define MIX(from, to) ((from) + ((to) - (from)) * g_RecolorColor.r / 255)
+#define MIXF(from, to) ((from) + ((to) - (from)) * g_RecolorColor.r / 255.0f)
 #define P5551(r, g, b, a) ((a) << 15 | ((b) >> 3) << 10 | ((g) >> 3) << 5 | (r) >> 3)
 #define P565(r, g, b) (((b) >> 3) << 11 | ((g) >> 2) << 5 | (r) >> 3)
 #define P4444(r, g, b, a) (((a) >> 4) << 12 | ((b) >> 4) << 8 | ((g) >> 4) << 4 | (r) >> 4)
@@ -17,15 +17,15 @@ void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src) {
         {
             Rgba *s = (Rgba *)src;
             Rgba *d = (Rgba *)dst;
-            switch (D_08A2978C) {
+            switch (g_RecolorMode) {
             case 1:
                 for (int i = 0; i < tex->clut->count; i++) {
                     if (s[i].r == 0 && s[i].g == 0xFF && s[i].b == 0) {
                         ((int *)d)[i] = 0;
                     } else {
-                        d[i].r = D_08B69B20.r;
-                        d[i].g = D_08B69B20.g;
-                        d[i].b = D_08B69B20.b;
+                        d[i].r = g_RecolorColor.r;
+                        d[i].g = g_RecolorColor.g;
+                        d[i].b = g_RecolorColor.b;
                         d[i].a = s[i].a;
                     }
                 }
@@ -75,10 +75,10 @@ void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src) {
         {
             short *s = (short *)src;
             short *d = (short *)dst;
-            switch (D_08A2978C) {
+            switch (g_RecolorMode) {
             case 1:
                 for (int i = 0; i < tex->clut->count; i++) {
-                    d[i] = (s[i] == 0x83E0 || s[i] == 0x3E0) ? 0 : P5551(D_08B69B20.b, D_08B69B20.g, D_08B69B20.r, s[i] >> 15 & 1);
+                    d[i] = (s[i] == 0x83E0 || s[i] == 0x3E0) ? 0 : P5551(g_RecolorColor.b, g_RecolorColor.g, g_RecolorColor.r, s[i] >> 15 & 1);
                 }
                 break;
             case 2:
@@ -120,10 +120,10 @@ void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src) {
         {
             short *s = (short *)src;
             short *d = (short *)dst;
-            switch (D_08A2978C) {
+            switch (g_RecolorMode) {
             case 1:
                 for (int i = 0; i < tex->clut->count; i++) {
-                    d[i] = (s[i] == 0x7E0) ? 0 : P565(D_08B69B20.b, D_08B69B20.g, D_08B69B20.r);
+                    d[i] = (s[i] == 0x7E0) ? 0 : P565(g_RecolorColor.b, g_RecolorColor.g, g_RecolorColor.r);
                 }
                 break;
             case 2:
@@ -165,10 +165,10 @@ void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src) {
         {
             unsigned short *s = (unsigned short *)src;
             unsigned short *d = (unsigned short *)dst;
-            switch (D_08A2978C) {
+            switch (g_RecolorMode) {
             case 1:
                 for (int i = 0; i < tex->clut->count; i++) {
-                    d[i] = (s[i] == 0xF0F0 || s[i] == 0xF0) ? 0 : P4444(D_08B69B20.r, D_08B69B20.g, D_08B69B20.b, (s[i] >> 12 & 0xF) << 4);
+                    d[i] = (s[i] == 0xF0F0 || s[i] == 0xF0) ? 0 : P4444(g_RecolorColor.r, g_RecolorColor.g, g_RecolorColor.b, (s[i] >> 12 & 0xF) << 4);
                 }
                 break;
             case 2:

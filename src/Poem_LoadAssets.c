@@ -2,7 +2,7 @@ struct Pair { int a; int b; };
 struct Ent { int a; int b; int c; };
 struct O { char p0[0x50]; char f50[0x60]; char fB0[0x60]; char f110[0x34]; int f144; void *f148; void *f14C; char p150[8]; int f158; int f15C; char p160[8]; unsigned char f168; unsigned char f169; };
 extern void *g_Sound;
-extern void *D_08A29A48;
+extern void *g_TaskList;
 extern int D_08A29338;
 extern char D_089BD4CC[1], D_089BD4E8[1], D_089BD504[1], D_089BD524[1], D_089BD554[1];
 extern struct Pair D_089BD54C[1];
@@ -56,6 +56,6 @@ void Poem_LoadAssets(struct O *o)
         o->f158 = 0;
         o->f168 = on;
     }
-    List_PushBack(D_08A29A48, o);
+    List_PushBack(g_TaskList, o);
     Task_SetPriority(o, 7);
 }

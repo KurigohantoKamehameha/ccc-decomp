@@ -12,7 +12,7 @@ extern "C" {
 #endif
 void IfModel_BeginLoad(void *, int);
 extern void *D_08A289C4;
-extern s32 D_08A29A48;
+extern s32 g_TaskList;
 extern M2C_UNK D_08A2C6D8;
 
 void *IfModel_Ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -21,7 +21,7 @@ void *IfModel_Ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x54) = arg2;
     M2C_FIELD(arg0, s32 *, 0x58) = arg3;
-    List_PushBack(D_08A29A48, (int)(arg0));
+    List_PushBack(g_TaskList, (int)(arg0));
     IfModel_BeginLoad(arg0, arg1);
     D_08A289C4 = arg0;
     return arg0;

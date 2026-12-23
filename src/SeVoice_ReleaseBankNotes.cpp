@@ -11,7 +11,7 @@ extern "C" {
 #endif
 s32 sceSsNoteOff(M2C_UNK, s32, s32);
 s32 func_0899B6F8(s32);
-extern s32 D_08A29A98;
+extern s32 g_SeVoices;
 
 void SeVoice_ReleaseBankNotes(s32 arg0) {
     s32 var_a0;
@@ -22,14 +22,14 @@ void SeVoice_ReleaseBankNotes(s32 arg0) {
     var_s3 = 0;
     var_s2 = 0;
     do {
-        temp_a0 = D_08A29A98 + var_s2;
+        temp_a0 = g_SeVoices + var_s2;
         if ((M2C_FIELD(temp_a0, u8 *, 0x28) != 0) && (M2C_FIELD(temp_a0, s32 *, 8) == arg0)) {
             var_a0 = sceSsNoteOff(0, M2C_FIELD(temp_a0, s32 *, 0x10), M2C_FIELD(temp_a0, s32 *, 0x14));
             if (var_a0 == 0) {
-                var_a0 = func_0899B6F8(M2C_FIELD((D_08A29A98 + var_s2), s32 *, 0x18));
+                var_a0 = func_0899B6F8(M2C_FIELD((g_SeVoices + var_s2), s32 *, 0x18));
             }
             if (var_a0 != 0) {
-                M2C_FIELD((D_08A29A98 + var_s2), s8 *, 0x28) = 0;
+                M2C_FIELD((g_SeVoices + var_s2), s8 *, 0x28) = 0;
             }
         }
         var_s3 += 1;

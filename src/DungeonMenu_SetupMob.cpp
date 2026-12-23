@@ -4,7 +4,7 @@ extern "C" {
 struct Mob { int f0; int f4; char p[0x14]; int *f1C; };
 
 extern const char D_089BBA8C[1], D_089BBA94[1], D_089BBA9C[1], D_089BBAA8[1], D_089BBAB0[1], D_089BBABC[1], D_089BBAC8[1], D_089BBAD4[1], D_089BBAE0[1];
-extern void *D_08A29A48;
+extern void *g_TaskList;
 void *LayoutRes_Get(int, int);
 Mob *Mob_CreateOrFail(int, void *, int, int, int);
 void func_088BA2D0(Mob *, int);
@@ -32,7 +32,7 @@ void DungeonMenu_SetupMob(DungeonMenu *s)
     func_088BA188(((Mob *)s->mob), D_089BBAE0, 0);
     func_088BA188(((Mob *)s->mob), D_089BBA8C, 0);
     func_088BA188(((Mob *)s->mob), D_089BBAD4, 0);
-    List_PushBack(D_08A29A48, s);
+    List_PushBack(g_TaskList, s);
     Task_SetPriority(s, 7);
     Task_SetEnabled(s, 0);
 }

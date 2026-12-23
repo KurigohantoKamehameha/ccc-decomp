@@ -6,7 +6,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 extern int D_08A28C10;
-extern int D_08A29A48;
+extern int g_TaskList;
 extern int D_08A2C7F8;
 undefined4 * FileBuf_Ctor(undefined4 *param_1);
 int func_08873CE8(int param_1,undefined4 param_2,undefined4 param_3);
@@ -22,7 +22,7 @@ int ModeSelect_Ctor(int param_1)
   func_08873CE8(param_1 + 0xc0,2,1);
   *(undefined4 *)(param_1 + 0x48) = 0;
   *(undefined4 *)(param_1 + 500) = 1;
-  List_PushBack(D_08A29A48,param_1);
+  List_PushBack(g_TaskList,param_1);
   ModeSelect_LoadAssets(param_1);
   D_08A28C10 = param_1;
   return param_1;

@@ -17,7 +17,7 @@ typedef struct {
     char pad28[0x15F];
     unsigned char f187;
 } Sub;
-extern int D_08A2A36C;
+extern int g_DialogWindowLayer;
 extern void Gfx_DrawPoly(float, float, Vtx *, int, int, int, int, int);
 extern void *func_0888E758(void);
 extern void func_0888E7BC(void *);
@@ -45,8 +45,8 @@ int RenderTask_DrawScreenFrame(MobLayout *a0, Sub *a1) {
         brdR = 0xBC;
     }
     layer = a0->layer;
-    if (D_08A2A36C >= 0) {
-        layer = D_08A2A36C;
+    if (g_DialogWindowLayer >= 0) {
+        layer = g_DialogWindowLayer;
     }
     int i;
     for (i = 0; i < 4; i++) {

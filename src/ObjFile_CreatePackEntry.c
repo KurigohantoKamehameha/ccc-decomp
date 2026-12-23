@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/obj_file.h"
-extern ObjFileList D_08B6C3E0;
+extern ObjFileList g_ObjFileList;
 extern char D_089BE6B8[];
 void ObjFileEntry_Ctor(ObjFileEntry *);
 void ListLink_InsertAfter(ObjFileList *, ObjFileEntry *);
@@ -38,6 +38,6 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
     else n->packRefs = Heap_NewOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x284);
     memset(n->packRefs, 0, bytes);
     strcpy(n->name, name);
-    ListLink_InsertAfter(&D_08B6C3E0, n);
+    ListLink_InsertAfter(&g_ObjFileList, n);
     return r;
 }

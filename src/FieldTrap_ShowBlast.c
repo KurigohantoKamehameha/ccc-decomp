@@ -4,7 +4,7 @@
 
 typedef struct T { char p[0x108]; Vec3 pos; char p114[0xC]; Vec3 scale; } T;
 extern void *g_Sound;
-extern int D_08A27468;
+extern int g_Camera;
 T *EffectSystem_Create(int, int);
 void Model_GetWorldMatrixById(void *, int, float *);
 void func_0882DED4(int, int, int, float, float, float, float, float, float);
@@ -25,6 +25,6 @@ void FieldTrap_ShowBlast(char *o)
         t->pos = p;
         t->scale = s;
     }
-    func_0882DED4(D_08A27468, 4, 30, 0.0f, 0.6f, 0.75f, 0.75f, 140.0f, 140.0f);
+    func_0882DED4(g_Camera, 4, 30, 0.0f, 0.6f, 0.75f, 0.75f, 140.0f, 140.0f);
     Sound_PlaySeIndex(g_Sound, 0x4E, z = 0, 0, 0x7F, 0x40);
 }

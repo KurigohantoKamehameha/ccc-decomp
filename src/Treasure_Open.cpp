@@ -40,7 +40,7 @@ struct Item {
 };
 
 extern "C" {
-extern TreasureEntry *D_08A2B628;
+extern TreasureEntry *g_TreasureTable;
 extern void *g_Sound;
 Obj *AreaShape_FindById(int);
 void Money_Add(int);
@@ -64,7 +64,7 @@ inline void PlaySe(int id, bool flag = false) {
 
 extern "C" int Treasure_Open(int unused, int a1) {
     Equip *eq = 0;
-    TreasureEntry *tbl = D_08A2B628;
+    TreasureEntry *tbl = g_TreasureTable;
     Obj *obj = AreaShape_FindById(a1);
     if (!tbl) return 0;
     int idx = obj->f04->f28 >> 16;

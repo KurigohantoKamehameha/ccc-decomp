@@ -12,7 +12,7 @@ typedef struct {
     int f04;
     unsigned int colors[12];
 } Obj;
-extern Obj D_08B6C758;
+extern Obj g_ScreenFilter;
 extern int func_08996A84(void);
 extern void sceGuEnable(int);
 extern void func_0899699C(int);
@@ -41,7 +41,7 @@ void ScreenFilter_Draw(Obj *a0) {
     pts[5].x = 320.0f;
     pts[5].y = 136.0f;
     if (!a0) {
-        a0 = &D_08B6C758;
+        a0 = &g_ScreenFilter;
     }
     if (!a0->f00) {
         return;

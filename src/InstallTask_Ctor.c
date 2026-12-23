@@ -3,8 +3,8 @@ typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
 typedef unsigned int undefined4;
-extern int D_08A29A48;
-extern int D_08A2D0A8;
+extern int g_TaskList;
+extern int InstallTask_vtable;
 void Task_SetPriority(int param_1, int param_2);
 undefined4 *Install_Init(undefined4 *param_1, undefined1 *param_2, int param_3);
 void Install_SetTitleId(int param_1, char *param_2);
@@ -17,10 +17,10 @@ int InstallTask_Ctor(int param_1, undefined4 param_2, undefined4 param_3, undefi
 {
   int iVar1;
   List_Init(param_1, 0);
-  *((undefined **) (param_1 + 0x44)) = &D_08A2D0A8;
+  *((undefined **) (param_1 + 0x44)) = &InstallTask_vtable;
   iVar1 = param_1 + 0x48;
   Install_Init(iVar1, param_2, param_3);
-  List_PushBack(D_08A29A48, param_1);
+  List_PushBack(g_TaskList, param_1);
   Task_SetPriority(param_1, 7);
   Install_SetTitleId(iVar1, param_4);
   Install_SetDirName(iVar1, param_5);

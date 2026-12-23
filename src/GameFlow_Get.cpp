@@ -1,2 +1,2 @@
-extern "C" char D_08B6CA08[];
-extern "C" void* GameFlow_Get(void){ return D_08B6CA08; }
+extern "C" char g_GameFlow[];
+extern "C" void* GameFlow_Get(void){ return g_GameFlow; }

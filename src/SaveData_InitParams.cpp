@@ -19,12 +19,12 @@ extern M2C_UNK D_08A1D03C;
 extern M2C_UNK D_08A1D084;
 extern M2C_UNK D_08A1D090;
 extern M2C_UNK *D_08A29A50;
-extern s32 D_08A29B10;
+extern s32 g_SystemDialog;
 extern M2C_UNK D_67418;
 
 void SaveData_InitParams(s32 *arg0, void *arg1) {
     memset(arg1, 0, 0x600);
-    SaveData_SetSystemParams(D_08A29B10, arg1);
+    SaveData_SetSystemParams(g_SystemDialog, arg1);
     M2C_FIELD(arg1, s32 *, 0) = 0x600;
     M2C_FIELD(arg1, s32 *, 0x38) = 1;
     strcpy(((void *)((s8 *)arg1 + 0x3C)), &D_08A1D084);

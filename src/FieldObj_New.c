@@ -69,13 +69,13 @@ struct Obj8E0 {
     struct Obj8E0 *f230;
     char pad234[0xC];
 };
-extern void *D_08B65668;
-extern struct EntryE0 D_08B65670[1];
+extern void *g_FieldObjPool;
+extern struct EntryE0 g_FieldObjScripts[1];
 struct Obj8E0 *FixedPool_Take(void *);
 void *memset(void *, int, unsigned int);
 int func_08805B2C(void);
 struct Obj8E0 *FieldObj_New(struct Obj8E0 *a0, int a1, int a2, struct Vec3W *a3, struct Vec3W *t0, struct Vec3W *t1, int t2, int t3) {
-    struct Obj8E0 *o = FixedPool_Take(D_08B65668);
+    struct Obj8E0 *o = FixedPool_Take(g_FieldObjPool);
     struct EntryE0 *subs;
     int i;
     if (o) {
@@ -102,7 +102,7 @@ struct Obj8E0 *FieldObj_New(struct Obj8E0 *a0, int a1, int a2, struct Vec3W *a3,
         o->f180 = *t0;
         o->f190 = *t1;
         o->f1A0 = 0;
-        o->f44 = D_08B65670[a1].f44;
+        o->f44 = g_FieldObjScripts[a1].f44;
         o->fD4 = o;
         o->f14 = 0;
         o->f10 = 0;

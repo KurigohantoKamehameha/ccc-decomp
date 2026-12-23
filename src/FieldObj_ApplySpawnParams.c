@@ -24,36 +24,36 @@ struct Obj211 {
     char pad120[0x44];
     int f164;
 };
-extern struct Global211 D_08B5D290;
+extern struct Global211 g_ScriptContext;
 void Effect_SetMatrix(struct Obj211 *, struct Mtx4 *);
 void FieldObj_ApplySpawnParams(struct Obj211 *a0) {
     struct Vec3W z;
     struct Mtx4 m;
-    if (D_08B5D290.f1C & 1) {
-        a0->f108 = *(struct Vec3 *)&D_08B5D290.f20; a0->f114 = *(struct Vec3 *)&D_08B5D290.f30;
-        D_08B5D290.f20 = z;
-        D_08B5D290.f30 = z;
-        D_08B5D290.f1C &= ~1;
-    } else if (D_08B5D290.f1C & 2) {
-        Effect_SetMatrix(a0, &D_08B5D290.f40);
-        D_08B5D290.f40 = m;
-        D_08B5D290.f1C &= ~2;
+    if (g_ScriptContext.f1C & 1) {
+        a0->f108 = *(struct Vec3 *)&g_ScriptContext.f20; a0->f114 = *(struct Vec3 *)&g_ScriptContext.f30;
+        g_ScriptContext.f20 = z;
+        g_ScriptContext.f30 = z;
+        g_ScriptContext.f1C &= ~1;
+    } else if (g_ScriptContext.f1C & 2) {
+        Effect_SetMatrix(a0, &g_ScriptContext.f40);
+        g_ScriptContext.f40 = m;
+        g_ScriptContext.f1C &= ~2;
     }
-    if (D_08B5D290.f1C & 8) {
-        a0->f164 = D_08B5D290.f84;
-        D_08B5D290.f84 = -1;
-        D_08B5D290.f1C &= ~8;
+    if (g_ScriptContext.f1C & 8) {
+        a0->f164 = g_ScriptContext.f84;
+        g_ScriptContext.f84 = -1;
+        g_ScriptContext.f1C &= ~8;
     }
-    if (D_08B5D290.f1C & 0x20) {
-        a0->f0C = (float)D_08B5D290.f88;
-        D_08B5D290.f88 = 0;
-        D_08B5D290.f1C &= ~0x20;
+    if (g_ScriptContext.f1C & 0x20) {
+        a0->f0C = (float)g_ScriptContext.f88;
+        g_ScriptContext.f88 = 0;
+        g_ScriptContext.f1C &= ~0x20;
     }
-    if (D_08B5D290.f1C & 4) {
-        if (D_08B5D290.f80 & 1) {
+    if (g_ScriptContext.f1C & 4) {
+        if (g_ScriptContext.f80 & 1) {
             a0->f90 |= 0x4000;
         }
-        D_08B5D290.f80 = 0;
-        D_08B5D290.f1C &= ~4;
+        g_ScriptContext.f80 = 0;
+        g_ScriptContext.f1C &= ~4;
     }
 }

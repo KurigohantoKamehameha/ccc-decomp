@@ -12,14 +12,14 @@ extern "C" {
 #endif
 void * func_08873C34(void *);
 void Task_SetPriority(void *, int);
-extern s32 D_08A29A48;
-extern M2C_UNK D_08A2D370;
+extern s32 g_TaskList;
+extern M2C_UNK FieldDialog_vtable;
 
 void *FieldDialog_Ctor(void *arg0) {
     List_Init(arg0, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2D370;
+    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &FieldDialog_vtable;
     func_08873C34(((void *)((s8 *)arg0 + 0x50)));
-    List_PushBack(D_08A29A48, (int)(arg0));
+    List_PushBack(g_TaskList, (int)(arg0));
     Task_SetPriority(arg0, 4);
     return arg0;
 }

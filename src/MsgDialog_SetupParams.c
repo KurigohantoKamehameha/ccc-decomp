@@ -1,13 +1,13 @@
 typedef struct Info { int hasError, error; char message[0x200]; int f208; unsigned char f20C; int f210; unsigned char f214; int f218; char left[0x40]; char right[0x40]; } Info;
 typedef struct Param { int size; char p4[0x30]; int mode; int err; char msg[0x200]; int flags; char p240[4]; char left[0x40]; char right[0x40]; } Param;
-extern int D_08A29B10;
+extern int g_SystemDialog;
 void *memset(void *, int, unsigned int);
 char *strcpy(char *, const char *);
 void SaveData_SetSystemParams(int, Param *);
 void MsgDialog_SetupParams(int unused, Param *p, Info info) {
     int size = sizeof(Param);
     memset(p, 0, sizeof(Param));
-    SaveData_SetSystemParams(D_08A29B10, p);
+    SaveData_SetSystemParams(g_SystemDialog, p);
     p->size = size;
     if (info.hasError == 0) {
         p->mode = 0;

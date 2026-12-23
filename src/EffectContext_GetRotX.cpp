@@ -1,9 +1,9 @@
 extern "C" {
 
-extern unsigned char D_08B6C790;
+extern unsigned char g_EffectContext;
 void *EffectContext_GetRotX(void)
 {
-  return 0x80 + (&D_08B6C790);
+  return 0x80 + (&g_EffectContext);
 }
 
 }

@@ -3,7 +3,7 @@ typedef struct Save { u64 time; char p8[0x1C]; int cls; char p28[0x60]; char tit
 extern "C" {
 extern char D_08A1D0A8[1], D_08A1D0E8[1], D_08A1D110[1], D_08A1D12C[1], D_08A1D130[1], D_08A1D134[1], D_08A1D140[1], D_08A1D14C[1], D_08A1D158[1], D_08A1D168[1];
 extern const u64 D_08A1D178, D_08A1D180, D_08A1D188, D_08A1D218, D_08A1D220, D_08A1D228;
-extern char D_08B69B38[1];
+extern char g_GlyphMap1[1];
 int Var_Get(int);
 int func_088077AC(void);
 int sprintf(char *, const char *, ...);
@@ -66,7 +66,7 @@ void SaveData_FormatDetail(void *self, char *out, Save *o)
             *d++ = c;
             c = *++s;
         } else {
-            GlyphMap_GetUtf8(D_08B69B38, (unsigned char)c << 8 | (unsigned char)s[1], d, &len);
+            GlyphMap_GetUtf8(g_GlyphMap1, (unsigned char)c << 8 | (unsigned char)s[1], d, &len);
             if (len == 1) s++;
             else s += 2;
             c = *s;

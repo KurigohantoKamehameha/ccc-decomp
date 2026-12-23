@@ -1,6 +1,6 @@
-extern "C" int D_08A296F0;
+extern "C" int g_VolatileMemBase;
 
 extern "C" int VolatileMem_IsLocked(void)
 {
-    return D_08A296F0 != 0;
+    return g_VolatileMemBase != 0;
 }

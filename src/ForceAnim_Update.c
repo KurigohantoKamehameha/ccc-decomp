@@ -1,6 +1,6 @@
 typedef struct Key { unsigned short flags; char pad2[0x12]; float val; } Key;
 typedef struct Anim { float time; signed char flags; unsigned char key; char pad6[2]; char state[0xC]; float val; float angle; } Anim;
-extern float D_08AEFED4;
+extern float g_ParticleStep;
 extern float D_08A1F750;
 Key *KeyAnim_Advance(Anim *, void *, int, float);
 float KeyAnim_GetRatio(Anim *, void *, int);
@@ -17,7 +17,7 @@ static inline float Lerp(float a, float b, float t)
 }
 void ForceAnim_Update(Anim *a, void *t)
 {
-    Key *k = KeyAnim_Advance(a, t, 0x18, D_08AEFED4);
+    Key *k = KeyAnim_Advance(a, t, 0x18, g_ParticleStep);
     float f;
     if (k) {
         f = KeyAnim_GetRatio(a, t, 0x18);
@@ -29,7 +29,7 @@ void ForceAnim_Update(Anim *a, void *t)
             a->angle = Random_FloatHalf() * D_08A1F750 * 2.0f;
     }
     if (a->flags & 4) {
-        f = a->time - D_08AEFED4;
+        f = a->time - g_ParticleStep;
         if (f != a->time) {
             if (!k)
                 k = KeyAnim_GetKey(t, 0x18, a->key);

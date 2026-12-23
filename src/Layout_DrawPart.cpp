@@ -10,8 +10,8 @@ struct ImgC { char p[0x14]; int flags; };
 struct ImgB { char p[8]; ImgC *c; };
 struct Img { int f0; int w, h; int cx, cy; ImgB *b; };
 extern "C" {
-extern Cam *D_08A297A0;
-extern Mat44A D_08B69B80;
+extern Cam *g_LayoutCamera;
+extern Mat44A g_LayoutCameraMatrix;
 int Layout_DrawPartB(Obj *, Entry *, int, int, float, float);
 int Layout_DrawPartA(Obj *, Entry *, int, int, float, float);
 int Layout_DrawPart(Obj *, Entry *, int, int, float, float);
@@ -32,8 +32,8 @@ void Gfx_SetRecolorMode1(void);
 }
 inline Vec2WA ToCam(float x, float y) {
     Vec2WA r;
-    r.x = x - D_08A297A0->x;
-    r.y = y - D_08A297A0->y;
+    r.x = x - g_LayoutCamera->x;
+    r.y = y - g_LayoutCamera->y;
     return r;
 }
 #define TOVIEW(E, M) \
@@ -42,7 +42,7 @@ inline Vec2WA ToCam(float x, float y) {
         d = ToCam(M.m[3][0], M.m[3][1]); \
         M.m[3][0] = d.x; \
         M.m[3][1] = d.y; \
-        if (D_08A297A0->scale != 1.0f) Vfpu_Mat4Mul(&M, &D_08B69B80, &M); \
+        if (g_LayoutCamera->scale != 1.0f) Vfpu_Mat4Mul(&M, &g_LayoutCameraMatrix, &M); \
         E->vx = M.m[3][0]; \
         E->vy = M.m[3][1]; \
         E->vz = M.m[3][2]; \

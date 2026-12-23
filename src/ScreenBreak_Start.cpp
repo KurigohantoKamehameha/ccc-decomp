@@ -3,9 +3,9 @@ extern "C" {
 #endif
 typedef struct Snap { int f0; union { signed char flags; struct { signed char busy : 1, ready : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 3; }; }; char p5[3]; void *data; char pC[2]; signed char fE, fF, f10; } Snap;
 typedef struct Vtx { short u, v, x, y, z; } Vtx;
-extern Snap D_08B6C970;
-extern void *D_08AF08FC;
-extern int D_08A29758;
+extern Snap g_ScreenBreak;
+extern void *g_EffectWorkBuffer;
+extern int g_FrameIndex;
 void ScreenFx_Stop(void);
 void Random_Seed(int);
 void ScreenBreak_InitQuads(void);
@@ -33,11 +33,11 @@ void sceGuSetAllStatus(int);
 static inline void Put(Vtx *p, int u, int v, int x, int y, int z) { p->u = u; p->v = v; p->x = x; p->y = y; p->z = z; }
 static inline void Step(int kind) { switch (kind) { case 0: ScreenBreak_InitQuads(); break; case 1: ScreenBreak_InitShards(); break; } }
 void ScreenBreak_Start(int kind) {
-    Snap *s = &D_08B6C970;
-    if ((s->flags & 1) || !D_08AF08FC) return;
+    Snap *s = &g_ScreenBreak;
+    if ((s->flags & 1) || !g_EffectWorkBuffer) return;
     ScreenFx_Stop();
     Random_Seed(0);
-    if (!D_08B6C970.f0) return;
+    if (!g_ScreenBreak.f0) return;
     Step(kind);
     s->fF = kind;
     {
@@ -69,9 +69,9 @@ void ScreenBreak_Start(int kind) {
         sceGuEnable(9);
         func_08996FA8(-1);
         sceGuDrawArrayN(6, 0x800102, 2, 8, 0, v);
-        sceGuDrawBufferList(1, D_08A29758 & 1 ? 0x44000 : 0, 0x200);
+        sceGuDrawBufferList(1, g_FrameIndex & 1 ? 0x44000 : 0, 0x200);
         sceGuScissor(0, 0, 480, 272);
-        s->data = D_08AF08FC;
+        s->data = g_EffectWorkBuffer;
         sceGuCopyImage(1, 0, 0, 0x100, 0x80, 0x100, (void *)((unsigned int)vram + 0xCC000u), 0, 0, 0x100, s->data);
         sceGuTexSync();
         func_08997350();

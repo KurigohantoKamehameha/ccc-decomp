@@ -20,7 +20,7 @@ typedef struct {
     SubA *f08;
     SubB *f0C;
 } Res;
-extern unsigned char D_08A29838;
+extern unsigned char g_UseEdramTextures;
 extern char D_089BE460[1];
 int Edram_GetFreeSize(void);
 int TexBank_GetResourceSize(Res *);
@@ -32,7 +32,7 @@ Res *TexBank_CreateResource(Res *a0) {
     int err = 0;
     Res *dst;
     int i;
-    if (!D_08A29838) {
+    if (!g_UseEdramTextures) {
         return 0;
     }
     if (Edram_GetFreeSize() < TexBank_GetResourceSize(a0)) {

@@ -44,8 +44,8 @@ struct Act {
 struct Obj { char p[0x170]; Vec3WA pos; };
 struct Node { void *data; Node *next; };
 struct Cam { char p0[0xC]; Act *player; };
-extern "C" Cam D_08B5D290;
-extern "C" char *D_08A27468;
+extern "C" Cam g_ScriptContext;
+extern "C" char *g_Camera;
 struct AMgr { char pad[0x2520]; Node list; };
 extern "C" AMgr g_ActorMgr;
 extern "C" unsigned int strlen(const char *);
@@ -107,7 +107,7 @@ inline float MinF(float a, float b) { float r = b; if (a <= b) r = a; return r; 
 inline float ClampR(const float &v, const float &lo, const float &hi) { return v < lo ? lo : (v <= hi ? v : hi); }
 inline float Clamp3(const float &v) { return ClampR(v, 0.0f, 3.0f); }
 inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-#define A D_08B5D290.player
+#define A g_ScriptContext.player
 #define FAR 99999.0f
 #define SETFAR(dst) do { Vec3WA f_; Vec3WA *pf_ = &f_; f_.x = FAR; f_.y = FAR; f_.z = FAR; dst = f_; } while (0)
 #define SKIPSTR() do { int *q_ = s->pc; int n_ = strlen((const char *)q_) + 1; s->pc = q_ + ((n_ + 3) & ~3) / 4; } while (0)
@@ -211,7 +211,7 @@ extern "C" int *ScriptOp_19(Script *s)
         Vec3WA t;
         Mat4A m;
         Vec3WA *pk_ad = &ad;
-        void *cv = D_08A27468 + 0x50;
+        void *cv = g_Camera + 0x50;
         float *f;
         s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f);
         Actor_GetPos(A, &p);

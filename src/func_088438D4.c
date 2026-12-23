@@ -13,7 +13,7 @@ typedef struct {
     Display display;
 } BattleOwner;
 
-extern Camera *D_08A27468;
+extern Camera *g_Camera;
 extern int *D_08A286B8;
 extern int Script_Update(Script *, int);
 extern void func_0882DF44(Camera *);
@@ -90,7 +90,7 @@ void func_088438D4(BattleUnit *action)
     List_ClearNoFail_0899F9B8(&action->textEvents);
     List_ClearNoFail_0899FA18(&action->events1244);
     func_0884294C(action);
-    func_0882DF44(D_08A27468);
+    func_0882DF44(g_Camera);
     func_088673F8(action, 1, 0, 0);
     func_088673F8(action, 1, 1, 0);
 

@@ -10,19 +10,19 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK AreaShape_Delete(s32);
-extern M2C_UNK D_08B64DF8;
+extern M2C_UNK g_AreaShapeList;
 
 void AreaShape_DeleteAll(void) {
     void *temp_s1;
     void *var_a0;
 
-    var_a0 = M2C_FIELD(&D_08B64DF8, void **, 4);
-    if (var_a0 != &D_08B64DF8) {
+    var_a0 = M2C_FIELD(&g_AreaShapeList, void **, 4);
+    if (var_a0 != &g_AreaShapeList) {
         do {
             temp_s1 = M2C_FIELD(var_a0, void **, 4);
             AreaShape_Delete(M2C_FIELD(var_a0, s32 *, 0));
             var_a0 = temp_s1;
-        } while (var_a0 != &D_08B64DF8);
+        } while (var_a0 != &g_AreaShapeList);
     }
 }
 

@@ -43,9 +43,9 @@ struct TextObj {
 extern int D_08A29790;
 extern int D_08A29794;
 extern int D_08A29798;
-extern struct Font D_08B69B28;
-extern struct Font D_08B69B38;
-extern struct Font D_08B69B48;
+extern struct Font g_GlyphMap0;
+extern struct Font g_GlyphMap1;
+extern struct Font g_GlyphMap2;
 struct Img *TexBank_GetImage(int);
 struct Tex *TexBank_Get(int);
 void Gfx_BindTexture(struct Img *, int, int);
@@ -87,14 +87,14 @@ int Text_DrawGlyphs(struct TextObj *o) {
     line = 0;
     bank = o->f1C >> 16;
     if (bank == 0) {
-        font = &D_08B69B28;
+        font = &g_GlyphMap0;
         cols = img->w / font->w;
         total = img->h / font->h * cols;
         bw = (int)((float)(font->w - 1) * o->f10);
         bh = (int)((float)(font->h >> 1) * o->f14);
     } else {
         font = o->f50;
-        if (!font) font = &D_08B69B38;
+        if (!font) font = &g_GlyphMap1;
         cols = img->w / font->w;
         total = img->h / font->h * cols;
         bw = (int)((float)(font->w - 1) * o->f10);
@@ -103,7 +103,7 @@ int Text_DrawGlyphs(struct TextObj *o) {
     cw = bw;
     ch = bh;
     rfont = o->f54;
-    if (!rfont) rfont = &D_08B69B48;
+    if (!rfont) rfont = &g_GlyphMap2;
     img = TexBank_GetImage((bank + 1) << 16);
     if (!img) return 0;
     rcols = img->w / rfont->w;

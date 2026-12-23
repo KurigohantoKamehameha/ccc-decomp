@@ -1,19 +1,19 @@
 #include "game/vec.h"
 
-extern "C" { extern int D_08A29758; extern void *D_08A27468; void sceGuStart(int, void *, int); void sceGuDrawBufferList(int, void *, int); void sceGuDepthBuffer(void *, int); void func_0899699C(int); void sceGuTexFilter(int, int); void sceGuTexFunc(int, int); void sceGuScissor(int, int, int, int); void func_08997110(int, int, int, int); void guState_08996E08(int); void sceGuDisable(int, int); void sceGuEnable(int); void func_0899728C(int, int, int, int, void *); void *sceGuGetMemory(int); void func_08996FA8(int); void sceGuDrawArray(int, int, int, void *, void *); void sceGuCopyImage(int, int, int, int, int, int, void *, int, int, int, void *); void sceGuTexSync(void); void func_08997350(void); void sceGuSetAllStatus(int); char *sceGeEdramGetAddr(void); void func_08996DD4(int); void sceGuOffset(int, int); void Gfx_ResetState(void); void func_0882C4F0(void *, int); void sceGuBlendFunc(int, int, int, unsigned, unsigned); int func_08996A84(void); void sceGuDepthMask(int); void sceGuViewport(int, int, int, int); void func_08996744(int); void sceGuCallList(void *); }
+extern "C" { extern int g_FrameIndex; extern void *g_Camera; void sceGuStart(int, void *, int); void sceGuDrawBufferList(int, void *, int); void sceGuDepthBuffer(void *, int); void func_0899699C(int); void sceGuTexFilter(int, int); void sceGuTexFunc(int, int); void sceGuScissor(int, int, int, int); void func_08997110(int, int, int, int); void guState_08996E08(int); void sceGuDisable(int, int); void sceGuEnable(int); void func_0899728C(int, int, int, int, void *); void *sceGuGetMemory(int); void func_08996FA8(int); void sceGuDrawArray(int, int, int, void *, void *); void sceGuCopyImage(int, int, int, int, int, int, void *, int, int, int, void *); void sceGuTexSync(void); void func_08997350(void); void sceGuSetAllStatus(int); char *sceGeEdramGetAddr(void); void func_08996DD4(int); void sceGuOffset(int, int); void Gfx_ResetState(void); void func_0882C4F0(void *, int); void sceGuBlendFunc(int, int, int, unsigned, unsigned); int func_08996A84(void); void sceGuDepthMask(int); void sceGuViewport(int, int, int, int); void func_08996744(int); void sceGuCallList(void *); }
 struct Vtx { float u, v; unsigned color; float x, y, z; };
-inline char *Back(void) { int second = 0; if (D_08A29758 & 1) second = 1; char *b = 0; if (second) b = (char *)0x44000; return b; }
+inline char *Back(void) { int second = 0; if (g_FrameIndex & 1) second = 1; char *b = 0; if (second) b = (char *)0x44000; return b; }
 inline void Pos(Vtx *v, float w, float h) { v[0].x = 0.0f; v[0].y = 0.0f; v[0].z = 0.0f; v[1].x = w; v[1].y = 0.0f; v[1].z = 0.0f; v[2].x = 0.0f; v[2].y = h; v[2].z = 0.0f; v[3].x = w; v[3].y = h; v[3].z = 0.0f; }
 inline void Uv(Vtx *v, float w, float h) { v[0].u = 0.0f; v[0].v = 0.0f; v[1].u = w; v[1].v = 0.0f; v[2].u = 0.0f; v[2].v = h; v[3].u = w; v[3].v = h; }
 inline void Col(Vtx *v, unsigned c) { for (int i = 0; i < 4; i++) v[i].color = c; }
-extern "C" { extern int D_08A2980C; extern void *D_08A29808; }
+extern "C" { extern int g_PrimFilterFlags; extern void *g_PrimFilterBuffer; }
 extern "C" void PrimFilter_Capture(void)
 {
-    if (!(D_08A2980C & 7)) return;
+    if (!(g_PrimFilterFlags & 7)) return;
     int blur = 0;
-    if (D_08A2980C & 5) blur = 1;
-    D_08A2980C &= ~3;
-    if (!D_08A29808) return;
+    if (g_PrimFilterFlags & 5) blur = 1;
+    g_PrimFilterFlags &= ~3;
+    if (!g_PrimFilterBuffer) return;
     sceGuDrawBufferList(1, (void *)0xCC000, 0x100);
     func_0899699C(5);
     sceGuTexFilter(1, 1);
@@ -64,7 +64,7 @@ extern "C" void PrimFilter_Capture(void)
         Uv(v, 256.0f, 128.0f);
         sceGuDrawArray(4, 0x80019F, 4, 0, v);
     }
-    sceGuCopyImage(1, 0, 0, 0x100, 0x80, 0x100, (char *)((unsigned)ed + 0xDC000u), 0, 0, 0x100, D_08A29808);
+    sceGuCopyImage(1, 0, 0, 0x100, 0x80, 0x100, (char *)((unsigned)ed + 0xDC000u), 0, 0, 0x100, g_PrimFilterBuffer);
     func_08997350();
     sceGuTexSync();
     sceGuDrawBufferList(1, Back(), 0x200);
@@ -74,5 +74,5 @@ extern "C" void PrimFilter_Capture(void)
     sceGuOffset(0x710, 0x778);
     Gfx_ResetState();
     sceGuEnable(1);
-    func_0882C4F0(D_08A27468, 0);
+    func_0882C4F0(g_Camera, 0);
 }

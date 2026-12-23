@@ -15,7 +15,7 @@ struct Mgr8E4 {
 extern "C" struct {
     char pad0[0x8C];
     Mgr8E4 *f8C;
-} D_08B5D290;
+} g_ScriptContext;
 
 extern "C" void *__vec_new(void *, int, int, void *);
 extern "C" void *Mem_NewArray(int);
@@ -27,7 +27,7 @@ extern "C" int LayoutRes_LoadScripts(void *file, Mgr8E4 *mgr, int a2, int n) {
     Script *s;
     void *buf;
     int i;
-    D_08B5D290.f8C = mgr;
+    g_ScriptContext.f8C = mgr;
     s = (Script *)__vec_new(0, n, sizeof(Script), (void *)Script_Init);
     buf = Mem_NewArray(n * 4);
     memset(buf, 0, n * 4);

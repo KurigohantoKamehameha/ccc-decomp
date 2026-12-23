@@ -9,11 +9,11 @@ extern "C" {
 #endif
 f32 func_0882E228(s32);
 f32 func_0882E244(s32);
-extern s32 D_08A27468;
+extern s32 g_Camera;
 
 void func_0884E6C0(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x44C) = func_0882E228(D_08A27468);
-    M2C_FIELD(arg0, f32 *, 0x450) = func_0882E244(D_08A27468);
+    M2C_FIELD(arg0, f32 *, 0x44C) = func_0882E228(g_Camera);
+    M2C_FIELD(arg0, f32 *, 0x450) = func_0882E244(g_Camera);
 }
 
 #ifdef __cplusplus

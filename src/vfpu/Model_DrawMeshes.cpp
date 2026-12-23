@@ -80,7 +80,7 @@ struct Mesh {
     char pad30[8];
 };
 
-extern "C" int **D_08B64DE0;
+extern "C" int **g_RenderQueue;
 extern "C" void RenderQueue_Select(int);
 extern "C" void RenderQueue_Flush();
 extern "C" int Model_EmitMaterial(ModelTransform *, int);
@@ -92,14 +92,14 @@ extern "C" void sceGuDrawArray(int, int, int, const void *, const void *);
 
 static inline void AdvanceCommand(int words)
 {
-    *D_08B64DE0 += words;
-    **D_08B64DE0 = 0;
+    *g_RenderQueue += words;
+    **g_RenderQueue = 0;
 }
 
 static inline void PushTransform(int list, const Mat4 *matrix)
 {
     RenderQueue_Select(list);
-    int *cmd = *D_08B64DE0;
+    int *cmd = *g_RenderQueue;
     cmd[0] = 0x12;
     sceVfpuMemcpy(cmd + 4, matrix, sizeof(Mat4));
     AdvanceCommand(20);
@@ -108,7 +108,7 @@ static inline void PushTransform(int list, const Mat4 *matrix)
 static inline void PopTransform(int list)
 {
     RenderQueue_Select(list);
-    **D_08B64DE0 = 0x13;
+    **g_RenderQueue = 0x13;
     AdvanceCommand(1);
 }
 
@@ -117,7 +117,7 @@ static inline void Draw(int queued, int primitive, int format, const DrawRange *
     if (queued) {
         int count = range->count;
         void *vertices = range->vertices;
-        int *cmd = *D_08B64DE0;
+        int *cmd = *g_RenderQueue;
         cmd[0] = 0x1D;
         cmd[1] = primitive;
         cmd[2] = format;

@@ -7,7 +7,7 @@ struct Node { Actor *a; Node *next; };
 struct Cam { char p0[0x50]; int view; char p54[0x2DC]; float x, y, z; char p33C[0x80]; int who; };
 struct List { char p0[0x910]; Node head; char p918[4]; Node head2; char p924[0x12EC]; };
 struct State { int f0, f4; };
-extern "C" { extern List g_ActorMgr[4]; extern State g_GameState; extern Cam *D_08A27468; int CharaRes_AllReady(void); void func_08817E7C(void); void func_08829D94(Actor *); void func_08829E4C(Actor *); int func_08805724(void); void func_0880BBD8(Actor *); void func_08808DB8(Actor *); Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3A *); Actor *func_088210D4(Actor *, float, int); int Field_GetFlags(void); void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); void Model_GetBoundSphere(int *, V4 *, float *); int Camera_TestSphere(int *, V4 *, float); void func_0882380C(Actor *); }
+extern "C" { extern List g_ActorMgr[4]; extern State g_GameState; extern Cam *g_Camera; int CharaRes_AllReady(void); void func_08817E7C(void); void func_08829D94(Actor *); void func_08829E4C(Actor *); int func_08805724(void); void func_0880BBD8(Actor *); void func_08808DB8(Actor *); Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3A *); Actor *func_088210D4(Actor *, float, int); int Field_GetFlags(void); void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); void Model_GetBoundSphere(int *, V4 *, float *); int Camera_TestSphere(int *, V4 *, float); void func_0882380C(Actor *); }
 inline void Sub(Vec3A &o, const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" void Proc_UpdateInput(void)
 {
@@ -58,16 +58,16 @@ extern "C" void Proc_UpdateInput(void)
         }
     }
     Vec3A eye;
-    Actor *who = Actor_FindByKind(D_08A27468->who);
+    Actor *who = Actor_FindByKind(g_Camera->who);
     if (who)
         Actor_GetPos(who, &eye);
     else
     {
         Vec3A t;
         Vec3A *pt = &t;
-        t.x = D_08A27468->x;
-        t.y = D_08A27468->y;
-        t.z = D_08A27468->z;
+        t.x = g_Camera->x;
+        t.y = g_Camera->y;
+        t.z = g_Camera->z;
         eye = t;
     }
     for (i = 0; i < 4; i++)
@@ -99,7 +99,7 @@ extern "C" void Proc_UpdateInput(void)
                 else
                     if (!(a->stateFlags & 0x8000000))
                     {
-                        int *zview = &D_08A27468->view;
+                        int *zview = &g_Camera->view;
                         int vis = 1;
                         if (g_GameState.f4 & 0x40)
                         {

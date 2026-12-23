@@ -2,7 +2,7 @@
 #include "game/protos.h"
 #include "game/script.h"
 typedef struct G { char pad0[0x18]; int f18; } G;
-extern G D_08B5D290;
+extern G g_ScriptContext;
 void AreaShape_DeleteById(int a);
 int AreaShape_RemoveGroup(int a, int b);
 void AreaShape_DeleteByFieldObj(int a);
@@ -25,7 +25,7 @@ int *ScriptOp_1B(Script *s)
         break;
     }
     case 12:
-        AreaShape_DeleteByFieldObj(D_08B5D290.f18);
+        AreaShape_DeleteByFieldObj(g_ScriptContext.f18);
         s->pc++;
         break;
     case 13:

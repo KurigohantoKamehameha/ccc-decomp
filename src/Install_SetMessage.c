@@ -5,7 +5,7 @@ typedef struct P { int a; int b; char buf[0x200]; int c; unsigned char d; int e;
 typedef struct C { int p[3]; } C;
 
 typedef struct X { char p[0x29]; unsigned char f29; } X;
-extern SystemDialog *D_08A29B10;
+extern SystemDialog *g_SystemDialog;
 extern char D_089BE620[], D_089BE61C[];
 X *Binder_Get(void);
 int SystemDialog_IsBusy(SystemDialog *);
@@ -16,7 +16,7 @@ void InstallNotice_Open(void *, int);
 int Install_SetMessage(int name, unsigned char off)
 {
     X *x = Binder_Get();
-    SystemDialog *g = D_08A29B10;
+    SystemDialog *g = g_SystemDialog;
     int r = 0;
     if (!SystemDialog_IsBusy(g)) {
         x->f29 = off;

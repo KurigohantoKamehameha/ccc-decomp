@@ -1,2 +1,2 @@
-extern "C" float D_08AEFED0;
-extern "C" void EffectTime_SetStep(float x){ D_08AEFED0 = x; }
+extern "C" float g_EffectStep;
+extern "C" void EffectTime_SetStep(float x){ g_EffectStep = x; }

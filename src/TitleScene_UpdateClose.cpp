@@ -1,3 +1,3 @@
-extern "C" void* D_08A2B530;
+extern "C" void* g_TitleScene;
 extern "C" int TitleScene_IsReleased(void*);
-extern "C" int TitleScene_UpdateClose(void){ if (D_08A2B530) return TitleScene_IsReleased(D_08A2B530); return 0; }
+extern "C" int TitleScene_UpdateClose(void){ if (g_TitleScene) return TitleScene_IsReleased(g_TitleScene); return 0; }
