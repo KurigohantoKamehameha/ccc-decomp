@@ -12,7 +12,7 @@ struct Ob { int k; Obj *p; int id; };
 struct An { int k, a; char m[0x40]; int id; };
 struct R { char p0[0x17E8]; Mem mem[15]; Pair file[15]; Pair bank[20]; Pair tex[15]; char p2134[0xC]; Tex tx[10]; Fil fil[15]; Ob ob[10]; An an[15]; Pair eff[10]; Pair act[7]; char p2BC8[0x2CD0 - 0x2BC8]; int nFile, nBank, nTex, nTx, nFil, nOb, nAn, nEff, nAct; };
 struct G { char p[0x55C]; int f55C; };
-extern "C" { extern G *D_08A27468; extern int g_Sound; void func_088F2970(int); void Sound_FreeBank(int, int); void EffectSystem_RemovePack(void *); void File_Free(void *); A *Actor_FindById(int); void *CharaData_Find(int); void Event_AddEntry(R *, int, int, int, bool); void func_088FB558(void *, Id *); void func_088F80EC(X *); void *memset(void *, int, unsigned); void TexBank_Free(int); void Chara_ReleaseResources(A *, int); void func_0881E1C0(void *); void func_08814B3C(int); }
+extern "C" { extern G *D_08A27468; extern int g_Sound; void CamBank_Delete(int); void Sound_FreeBank(int, int); void EffectSystem_RemovePack(void *); void File_Free(void *); A *Actor_FindById(int); void *CharaData_Find(int); void Event_AddEntry(R *, int, int, int, bool); void Model_RemoveMotion(void *, Id *); void MotionPak_Release(X *); void *memset(void *, int, unsigned); void TexBank_Free(int); void Chara_ReleaseResources(A *, int); void func_0881E1C0(void *); void func_08814B3C(int); }
 inline int Mid(A *a) { if (a->f470) return a->f470->f4; return -1; }
 inline void Del(Obj *&p) { if (p) { delete p; p = 0; } }
 inline void Del2(Obj *p) { if (p) delete p; }
@@ -22,7 +22,7 @@ extern "C" void EventRes_ReleaseAll(R *r, unsigned char ev)
         D_08A27468->f55C = 0;
         for (int i = 0; i < 10; i++) {
             if (r->eff[i].v) {
-                func_088F2970(r->eff[i].v);
+                CamBank_Delete(r->eff[i].v);
                 r->eff[i].v = 0;
             }
         }
@@ -58,11 +58,11 @@ extern "C" void EventRes_ReleaseAll(R *r, unsigned char ev)
                         for (int j = 0; j < a->f8DC->f8[k]->f8; j++) {
                             if (Mid(a) == a->f8DC->f8[k]->f4[j].f4) {
                                 Event_AddEntry(r, a->f14, k, Mid(a), a->b535 != 0);
-                                func_088FB558(a->s3F0, a->f470);
+                                Model_RemoveMotion(a->s3F0, a->f470);
                             }
                         }
                     }
-                    func_088F80EC(a->f8DC->f8[k]);
+                    MotionPak_Release(a->f8DC->f8[k]);
                     a->f8DC->f8[k] = 0;
                 }
             }

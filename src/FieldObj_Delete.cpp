@@ -12,7 +12,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088E416C(s32, void *);
+M2C_UNK FixedPool_Return(s32, void *);
 extern M2C_UNK D_08B5D290;
 extern s32 D_08B65668;
 
@@ -22,7 +22,7 @@ void FieldObj_Delete(void *arg0) {
     if (!(M2C_FIELD(arg0, s32 *, 0xEC) & 2)) {
         DList_Remove(((void *)((s8 *)arg0 + 0x230)));
     }
-    func_088E416C(D_08B65668, arg0);
+    FixedPool_Return(D_08B65668, arg0);
 }
 
 #ifdef __cplusplus

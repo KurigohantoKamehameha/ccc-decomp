@@ -2,7 +2,7 @@
 
 struct Slot { int flags; char p[0xC]; char body[0x6B0]; };
 struct S { Slot *slots; void *script; char p[0x58]; int total, cur, from, to, color; void Fin(int c) { color = c; total = cur = -1; } void Sc(int c) { color = c; } int Gc() const { return color; } void Rs() { total = cur = -1; } };
-extern "C" { void func_088FBCA8(void *); void func_0884AE3C(S *, int); }
+extern "C" { void Model_Update(void *); void func_0884AE3C(S *, int); }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 inline int Lerp(const int &from, const int &to, const int &n, const int &t) {
 unsigned char r2 = (from >> 0 & 0xFFu) + (int)((to >> 0 & 0xFF) - (from >> 0 & 0xFFu)) / (float)n * t;
@@ -18,7 +18,7 @@ extern "C" void func_0884B664(S *s)
         Script_Update((Script *)s->script, 0);
         for (int i = 0; i < 5; i++)
             if (s->slots[i].flags & 1)
-                func_088FBCA8(s->slots[i].body);
+                Model_Update(s->slots[i].body);
         if (s->total >= 0)
         {
             if (s->total != s->cur)

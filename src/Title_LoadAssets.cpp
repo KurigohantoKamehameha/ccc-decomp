@@ -5,7 +5,7 @@ extern "C" {
 extern void *D_08A291F8; extern int D_08A29200, D_08A29204; extern void *D_08A29208; extern Cam *D_08A27468; extern void *g_Sound;
 extern char D_089BB41C[1], D_089BB43C[1], D_089BB45C[1], D_089BB478[1], D_089BB494[1], D_089BB4AC[1];
 int LayoutRes_Load(void *, int, int); int TexBank_Load(void *, int, int); int ResTable_Add(void *, int); void *LayoutRes_Get(int, int);
-void func_088E4E24(void *, V *); void Mob_SetFrame(void *, int); void func_088E4C00(void *, int); void FileRef_Load(void *, void *, void *);
+void Mob_MoveRootParts(void *, V *); void Mob_SetFrame(void *, int); void Mob_SetPriority(void *, int); void FileRef_Load(void *, void *, void *);
 void *File_Load(void *, int, int, int, int, int); void EffectSystem_AddPack(void *, int, int); void func_0882FBE0(Cam *, int, int); void func_0882C544(Cam *, float); void func_0882E114(Cam *, float);
 int EffectSystem_IsOpen(void); void EffectSystem_Open(void); void *Mem_New(unsigned); void Title_Ctor(void *); void func_088B4D98(void *); void Save_Reset(void);
 void Sound_SetBgmLevel(void *, unsigned char); void Sound_SetVoiceLevel(void *, unsigned char); void func_0896C324(int);
@@ -24,12 +24,12 @@ void Title_LoadAssets(void)
         LayoutRes_Load(D_089BB43C, 0x42, 1);
         TexBank_Load(D_089BB45C, 0x10E, 0);
         ResTable_Add(D_089BB478, 0x1B);
-        func_088E4E24(LayoutRes_Get(0x43, 1), &pos);
+        Mob_MoveRootParts(LayoutRes_Get(0x43, 1), &pos);
         Mob_SetFrame(LayoutRes_Get(0x43, 1), 0x10E);
-        func_088E4C00(LayoutRes_Get(0x43, 1), 6);
-        func_088E4E24(LayoutRes_Get(0x42, 1), &pos);
+        Mob_SetPriority(LayoutRes_Get(0x43, 1), 6);
+        Mob_MoveRootParts(LayoutRes_Get(0x42, 1), &pos);
         Mob_SetFrame(LayoutRes_Get(0x42, 1), 0x10E);
-        func_088E4C00(LayoutRes_Get(0x42, 1), 0);
+        Mob_SetPriority(LayoutRes_Get(0x42, 1), 0);
         FileRef_Load(D_089BB494, &D_08A29200, &D_08A29204);
         D_08A29208 = File_Load(D_089BB4AC, 0, 0, -1, 0, 0);
         EffectSystem_AddPack(D_08A29208, 1, 0);

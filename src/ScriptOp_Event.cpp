@@ -29,9 +29,9 @@ extern "C" void Event_PlayCamera(int *e, int a);
 extern "C" Actor *Actor_FindByName(int *name);
 extern "C" char *Chara_GetSlot(int a);
 extern "C" void CharaData_Find(int a);
-extern "C" int func_088F7EEC(char *b, int a);
-extern "C" void func_088F8384(Model *m, int a, int b);
-extern "C" void func_088F80EC(int a);
+extern "C" int MotionPak_Load(char *b, int a);
+extern "C" void MotionSet_SetPak(Model *m, int a, int b);
+extern "C" void MotionPak_Release(int a);
 extern "C" void Event_ShowPicture(int *e, int a);
 extern "C" void Event_HidePicture(int *e, int a);
 extern "C" void func_0881E6F4(int a, int b, int c);
@@ -132,8 +132,8 @@ extern "C" int *ScriptOp_Event(Script *s)
             else sprintf(buf, D_08A1F284, Chara_GetSlot(a->f14));
             CharaData_Find(a->f14);
             {
-                int h = func_088F7EEC(buf, 0);
-                func_088F8384(a->f8DC, 5, h);
+                int h = MotionPak_Load(buf, 0);
+                MotionSet_SetPak(a->f8DC, 5, h);
             }
         }
         SKIP_STR1();
@@ -144,7 +144,7 @@ extern "C" int *ScriptOp_Event(Script *s)
         if (a) {
             int x = a->f8DC->f8->f14;
             if (x) {
-                func_088F80EC(x);
+                MotionPak_Release(x);
                 a->f8DC->f8->f14 = 0;
             }
         }

@@ -16,7 +16,7 @@ extern "C" {
     void Task_SetPriority(void *, int);
     int Mob_FindPart(void *, const char *);
     void Mob_SetPartFrame(void *, int, int);
-    void func_088E4ED8(void *, int, int, int);
+    void Mob_SetPartImage(void *, int, int, int);
     void DayResult_SetCharaFaces(O *);
     void DayResult_SetNumberDigits(O *);
     Sel func_088A3E14(void);
@@ -37,11 +37,11 @@ extern "C" void DayResult_SetupMob(O *o)
     p = Mob_FindPart(o->mob->parts, D_089BC608);
     if (p != -1) {
         Mob_SetPartFrame(o->mob->parts, p, 0x134);
-        func_088E4ED8(o->mob->parts, p, 0, 0x134000C);
+        Mob_SetPartImage(o->mob->parts, p, 0, 0x134000C);
     }
     for (i = 0; i < 2; i++) {
         p = Mob_FindPart(o->mob->parts, D_08A294BC[i]);
-        if (p != -1) func_088E4ED8(o->mob->parts, p, 0, -1);
+        if (p != -1) Mob_SetPartImage(o->mob->parts, p, 0, -1);
     }
     DayResult_SetCharaFaces(o);
     DayResult_SetNumberDigits(o);

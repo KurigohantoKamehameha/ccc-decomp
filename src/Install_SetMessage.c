@@ -10,8 +10,8 @@ X *Binder_Get(void);
 int SystemDialog_IsBusy(G *);
 int sprintf(char *, const char *, ...);
 void MsgDialogTask_Request(void *, P *);
-void *func_088E11BC(void);
-void func_088E1298(void *, int);
+void *InstallNotice_Get(void);
+void InstallNotice_Open(void *, int);
 int Install_SetMessage(int name, unsigned char off)
 {
     X *x = Binder_Get();
@@ -42,8 +42,8 @@ int Install_SetMessage(int name, unsigned char off)
             }
             FileBuf_Dtor(&c, 2);
         } else {
-            void *v = func_088E11BC();
-            if (name) func_088E1298(v, 0);
+            void *v = InstallNotice_Get();
+            if (name) InstallNotice_Open(v, 0);
         }
     }
     return r;

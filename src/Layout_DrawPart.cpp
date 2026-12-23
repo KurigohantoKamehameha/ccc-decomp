@@ -21,14 +21,14 @@ void Vfpu_Mat4Identity(Mat44A *);
 void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
 void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
 Img *TexBank_GetImage(int);
-int func_088E8A48(void (*)(void), int, int);
-int func_088E8AFC(int, int, int);
-int func_088E890C(float, float, Vtx *, int, int, int, int, int);
+int GfxCmd_PushCallback(void (*)(void), int, int);
+int GfxCmd_PushRecolor(int, int, int);
+int Gfx_DrawTiledImage(float, float, Vtx *, int, int, int, int, int);
 int Gfx_DrawPoly(float, float, Vtx *, int, int, int, int, int);
-void func_088E765C(void);
-void func_088E764C(void);
-void func_088EE434(void);
-void func_088EE424(void);
+void Gfx_SetRecolorMode3(void);
+void Gfx_SetRecolorMode2(void);
+void Gfx_ClearRecolorMode(void);
+void Gfx_SetRecolorMode1(void);
 }
 inline Vec2WA ToCam(float x, float y) {
     Vec2WA r;
@@ -47,7 +47,7 @@ inline Vec2WA ToCam(float x, float y) {
         E->vy = M.m[3][1]; \
         E->vz = M.m[3][2]; \
     }
-inline void DrawQuad(Vtx *v, Img *img, int id, Obj *o, Entry *e, int a, float x, float y) { if (img->b->c->flags & 1) func_088E890C(x, y, v, a, e->b, id, o->layer, e->pri); else Gfx_DrawPoly(x, y, v, a, e->b, id, o->layer, e->pri); }
+inline void DrawQuad(Vtx *v, Img *img, int id, Obj *o, Entry *e, int a, float x, float y) { if (img->b->c->flags & 1) Gfx_DrawTiledImage(x, y, v, a, e->b, id, o->layer, e->pri); else Gfx_DrawPoly(x, y, v, a, e->b, id, o->layer, e->pri); }
 #define DRAW_COLORED(COLOR, TEX_A) \
     for (i = 0; i < 4; i++) v[i].color = COLOR; \
     DrawQuad(v, img, id, o, e, TEX_A, x, y);
@@ -112,27 +112,27 @@ int Layout_DrawPart(Obj *o, Entry *e, int color, int no, float x, float y)
             }
             if (ext) {
                 if (e->flags & 0x1000) {
-                    func_088E8A48(func_088E765C, o->layer, e->pri);
-                    func_088E8AFC(0xFF000000, o->layer, e->pri);
+                    GfxCmd_PushCallback(Gfx_SetRecolorMode3, o->layer, e->pri);
+                    GfxCmd_PushRecolor(0xFF000000, o->layer, e->pri);
                     color = alpha << 24 | 0xFFFFFF;
                 } else if (ext[no].flags & 0x4000) {
-                    func_088E8A48(func_088E764C, o->layer, e->pri);
-                    func_088E8AFC(color, o->layer, e->pri);
+                    GfxCmd_PushCallback(Gfx_SetRecolorMode2, o->layer, e->pri);
+                    GfxCmd_PushRecolor(color, o->layer, e->pri);
                     color = alpha << 24 | 0xFFFFFF;
                 } else if (ext[no].flags & 0x8000) {
-                    func_088E8A48(func_088E765C, o->layer, e->pri);
-                    func_088E8AFC(color, o->layer, e->pri);
+                    GfxCmd_PushCallback(Gfx_SetRecolorMode3, o->layer, e->pri);
+                    GfxCmd_PushRecolor(color, o->layer, e->pri);
                     color = alpha << 24 | 0xFFFFFF;
                 }
             }
             DRAW_COLORED(color, e->a)
             if (ext) {
-                if ((ext[no].flags & 0xC000) || (e->flags & 0x1000)) func_088E8A48(func_088EE434, o->layer, e->pri);
+                if ((ext[no].flags & 0xC000) || (e->flags & 0x1000)) GfxCmd_PushCallback(Gfx_ClearRecolorMode, o->layer, e->pri);
                 if (ext[no].tint >> 24 & 0xFF) {
-                    func_088E8A48(func_088EE424, o->layer, e->pri);
-                    func_088E8AFC(ext[no].tint, o->layer, e->pri);
+                    GfxCmd_PushCallback(Gfx_SetRecolorMode1, o->layer, e->pri);
+                    GfxCmd_PushRecolor(ext[no].tint, o->layer, e->pri);
                     DRAW_COLORED(ext[no].tint, 0)
-                    func_088E8A48(func_088EE434, o->layer, e->pri);
+                    GfxCmd_PushCallback(Gfx_ClearRecolorMode, o->layer, e->pri);
                 }
             }
         }

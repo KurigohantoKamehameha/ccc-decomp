@@ -1,7 +1,7 @@
 #include "game/character_data.h"
 extern "C" {
 #include "game/funcs.h"
-extern void *func_088E1A24(unsigned, int);
+extern void *Heap3_NewTagged(unsigned, int);
 extern void DList_Init(void *);
 extern void DList_InsertAfter(void *, void *);
 extern char D_08B64DE8[1], D_089AF708[1], D_089AF71C[1];
@@ -17,7 +17,7 @@ extern "C" CharacterData *Chara_LoadData(int id, unsigned flags, int arg10, int 
     if (id == -1) return 0;
     CharacterData *entry = CharaData_Find(id);
     if (entry) return entry;
-    if (mode) entry = new (func_088E1A24(sizeof(CharacterData), 1)) CharacterData;
+    if (mode) entry = new (Heap3_NewTagged(sizeof(CharacterData), 1)) CharacterData;
     else entry = new CharacterData;
 
     DList_Init(&entry->owner);

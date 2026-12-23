@@ -7,7 +7,7 @@ extern void *D_08A29520;
 extern unsigned int Select_GetItemColor(Menu *, int);
 extern Color func_088BA054(Handle *, int);
 extern void func_088BA0BC(Handle *, int, Color);
-extern void func_088E4AC0(void *, int, float, float);
+extern void Mob_Draw(void *, int, float, float);
 extern int func_08805488(void *, int);
 extern void Select_DrawTextAtPart(Menu *, Handle *, int, int, int, int, unsigned int);
 extern void MenuIndicator_Draw(void *);
@@ -30,7 +30,7 @@ void Select_UpdateItemColors(Menu *m)
         }
         func_088BA0BC(m->lay, D_08A29528[j], c);
     }
-    func_088E4AC0(m->lay->mob, 0, 0.0f, 0.0f);
+    Mob_Draw(m->lay->mob, 0, 0.0f, 0.0f);
     for (k = 0; k < 5; k++)
         Select_DrawTextAtPart(m, m->lay, 0, 0, D_08A2953C[k], func_08805488(D_08A29520, k), col[k]);
     MenuIndicator_Draw((char *)m + 0x50);

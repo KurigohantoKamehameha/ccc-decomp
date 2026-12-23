@@ -17,7 +17,7 @@ int BgField_GetDesign(void);
 int func_08805724(void);
 int Field_IsActive(void);
 void func_08807764(Me *);
-int func_088F420C(const Vec3A *, const Vec3A *, float, float);
+int Sphere_Overlaps(const Vec3A *, const Vec3A *, float, float);
 int Shape_ContainsPoint(const Vec3A *, Shape *, const Vec3A *);
 Shape *FieldTrigger_GetZone(void);
 void FieldTrigger_SetZone(Shape *);
@@ -110,7 +110,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
             continue;
         if (!(0x80 & sh->f2C))
         {
-            if (!func_088F420C(&p, pos, 0.0f, 15.0f))
+            if (!Sphere_Overlaps(&p, pos, 0.0f, 15.0f))
                 continue;
         }
         if (!Shape_ContainsPoint(pos, sh, &p))

@@ -6,7 +6,7 @@ extern int D_08A28C14[2], D_08A28C1C[2], D_08A28C24[2];
 int Mob_FindPart(void *, int);
 int Mob_GetPartColor(void *, int);
 void Mob_SetPartColor(void *, int, int);
-void func_088E4AC0(void *, int, float, float);
+void Mob_Draw(void *, int, float, float);
 void MenuIndicator_Draw(void *);
 void PopupDialog_Draw(void *);
 void func_0888E058(S *);
@@ -42,7 +42,7 @@ void func_0888DEDC(S *s)
                 }
             }
         }
-        func_088E4AC0(s->lay->mob, 0, 0, 0);
+        Mob_Draw(s->lay->mob, 0, 0, 0);
         MenuIndicator_Draw(s->ind);
         PopupDialog_Draw(s->dlg);
         func_0888E058(s);

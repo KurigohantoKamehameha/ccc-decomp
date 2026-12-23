@@ -19,11 +19,11 @@ extern void Beginning_LoadAssets(Beginning *);
 extern int func_08805944(void);
 extern void Mob_Play(Mob *, int, int, int);
 extern void Sound_PlaySeIndex(void *, int, int, int, int, int);
-extern int func_088E5E20(Mob *);
+extern int Mob_GetLength(Mob *);
 extern int Beginning_GetRemainingCount(Beginning *, int);
 extern void Hud_SetRemainingDigits(Beginning *, int);
-extern void func_088E6D64(Mob *);
-extern void func_088E48E4(void *, int, int, int);
+extern void Mob_Update(Mob *);
+extern void Mob_UpdateParts(void *, int, int, int);
 }
 static inline void PlaySeB(int id, bool b) {
     Sound_PlaySeIndex(g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
@@ -68,7 +68,7 @@ extern "C" void Beginning_Update(Beginning *a0) {
             }
             break;
         case 13: {
-            int s1 = func_088E5E20(a0->f48);
+            int s1 = Mob_GetLength(a0->f48);
             if (s1 != 0) {
                 int s2 = a0->f48->f20 / 256;
                 int s3 = Beginning_GetRemainingCount(a0, func_08805944() - 1);
@@ -89,8 +89,8 @@ extern "C" void Beginning_Update(Beginning *a0) {
             }
             break;
         }
-        func_088E6D64(a0->f48);
-        func_088E48E4(a0->f48->f04, 0, 0, 0);
+        Mob_Update(a0->f48);
+        Mob_UpdateParts(a0->f48->f04, 0, 0, 0);
         break;
     }
 }

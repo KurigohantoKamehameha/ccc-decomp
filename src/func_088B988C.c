@@ -11,13 +11,13 @@ typedef struct {
     LayoutEntry *entries;
 } LayoutResource;
 
-extern LayoutResource *func_088E4740(int id);
-extern void func_088E4E24(LayoutEntry *entry, const Vec3A *position);
+extern LayoutResource *LayoutRes_Find(int id);
+extern void Mob_MoveRootParts(LayoutEntry *entry, const Vec3A *position);
 extern Vec3A D_08B65520;
 
 int func_088B988C(int id)
 {
-    LayoutResource *resource = func_088E4740(id);
+    LayoutResource *resource = LayoutRes_Find(id);
     if (resource) {
         int index = 0;
         if (index < resource->count) {
@@ -28,7 +28,7 @@ int func_088B988C(int id)
                     position.x = D_08B65520.x;
                     position.y = D_08B65520.y;
                     position.z = D_08B65520.z;
-                    func_088E4E24(entry, &position);
+                    Mob_MoveRootParts(entry, &position);
                 }
                 ++index;
             } while (index < resource->count);

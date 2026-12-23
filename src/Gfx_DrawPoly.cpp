@@ -4,7 +4,7 @@ extern "C" CmdV *GfxCmd_New(int);
 extern "C" int GfxCmd_Push(CmdV *, int, int);
 extern "C" Vtx *sceGuGetMemory(int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
-extern "C" void func_088E8BA0(Vtx *v, int b);
+extern "C" void Gfx_FlipQuad(Vtx *v, int b);
 extern "C" int Gfx_DrawPoly(Vtx *src, int a, int b, int c, int layer, int pri, float dx, float dy)
 {
     CmdV *cmd = (CmdV *)GfxCmd_New(0x20);
@@ -23,7 +23,7 @@ extern "C" int Gfx_DrawPoly(Vtx *src, int a, int b, int c, int layer, int pri, f
         cmd->a = a;
         cmd->b = b;
         cmd->c = c;
-        func_088E8BA0(cmd->verts, b);
+        Gfx_FlipQuad(cmd->verts, b);
         return 1;
     }
     return 0;

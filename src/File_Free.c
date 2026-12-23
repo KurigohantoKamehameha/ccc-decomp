@@ -12,7 +12,7 @@ struct FileNode {
 };
 struct FileList { int f0; struct FileNode *head; };
 extern struct FileList D_08B6C3E0;
-void *func_088F0138(void *, int);
+void *PackFile_GetData(void *, int);
 void *Heap_Get(int);
 void Heap_FreeOrFail(void *, void *);
 void ListLink_Remove(struct FileNode *);
@@ -23,7 +23,7 @@ int File_Free(void *ptr) {
         if (n->flags & 1) {
             int i;
             for (i = 0; i < n->count; i++) {
-                if (ptr == func_088F0138(&n->f5C, i)) {
+                if (ptr == PackFile_GetData(&n->f5C, i)) {
                     n->refs[i]--;
                     if (n->refs[i] == 0) goto ret0;
                     return 1;

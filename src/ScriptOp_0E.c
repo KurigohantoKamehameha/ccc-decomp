@@ -7,8 +7,8 @@ typedef struct G { char pad0[0x18]; Field *field; } G;
 extern G D_08B5D290;
 extern Area D_08B65670[1];
 int strlen(const char *s);
-void func_088F6070(int a);
-void func_088F6040(int a, unsigned char b);
+void Collision_Delete(int a);
+void Collision_SetEnabled(int a, unsigned char b);
 int *ScriptOp_0E(Script *s)
 {
     int *pc = s->pc;
@@ -28,12 +28,12 @@ int *ScriptOp_0E(Script *s)
         break;
     case 0x14:
         s->pc = Script_ReadOpOperand(s, pc, &a);
-        func_088F6070(*a);
+        Collision_Delete(*a);
         pc = s->pc;
         break;
     case 0x15:
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        func_088F6040(*a, *b != 0);
+        Collision_SetEnabled(*a, *b != 0);
         pc = s->pc;
         break;
     }

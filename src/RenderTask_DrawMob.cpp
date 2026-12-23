@@ -35,7 +35,7 @@ typedef struct Slot
   int f8;
   int fC;
 } Slot;
-void func_088E4AC0(int a, int b, float x, float y);
+void Mob_Draw(int a, int b, float x, float y);
 typedef struct S5
 {
   char pad[0x28];
@@ -59,7 +59,7 @@ int RenderTask_DrawMob(int a, Sc *s)
   {
     if (1)
     {
-      func_088E4AC0(new_var, 0, 0.0f, 0.0f);
+      Mob_Draw(new_var, 0, 0.0f, 0.0f);
     }
   }
   return r;

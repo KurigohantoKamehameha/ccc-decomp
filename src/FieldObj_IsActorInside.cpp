@@ -1,0 +1,82 @@
+#include "game/vec.h"
+
+struct Shape { int type; Vec3 pts[8]; };
+struct Obj { char pad0[0x170]; Vec3 pos; char pad17C[0x18]; float yaw; char pad198[8]; Shape *shape; };
+struct ActorSub { char pad0[0x10]; float radius; };
+struct Actor { char pad0[0x948]; ActorSub *sub; };
+extern "C" {
+void Actor_GetPos(Actor *, Vec4A *);
+void Vfpu_Mat4Identity(Mat44A *);
+void Gfx_SetWorldMatrix(Mat44A *);
+void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
+void func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
+int Box_ContainsPoint(Vec4A *, Vec4A *, Vec4A *, Mat44A *);
+int Sphere_Overlaps(Vec4A *, Vec3 *, float, float);
+}
+#define SET_VEC(v, p) v.x = p.x; v.y = p.y; v.z = p.z;
+#define DEG2RAD(d) ((d) * 0.017453292f)
+#define TEST_EDGES(n) \
+    for (int i = 0; i < n; i += 2) { \
+        SET_VEC(a, s->pts[i]) \
+        SET_VEC(b, s->pts[i + 1]) \
+        if (Box_ContainsPoint(&pos, &a, &b, &m)) \
+            return 1; \
+    }
+extern "C" int FieldObj_IsActorInside(Obj *o, Actor *actor)
+{
+    Vec4A pos;
+    Actor_GetPos(actor, &pos);
+    if (o->shape) {
+        switch (o->shape->type) {
+        case 0: {
+            Shape *s = o->shape;
+            Vec4A a, b, t;
+            Mat44A m;
+            Vfpu_Mat4Identity(&m);
+            sceVfpuMatrix4RotY(&m, &m, DEG2RAD(o->yaw));
+            SET_VEC(t, o->pos)
+            t.w = 1.0f;
+            func_08998CAC(&m, &m, &t);
+            SET_VEC(a, s->pts[0])
+            SET_VEC(b, s->pts[1])
+            if (Box_ContainsPoint(&pos, &a, &b, &m))
+                return 1;
+            break;
+        }
+        case 1: {
+            Shape *s = o->shape;
+            Mat44A m;
+            Vec4A a, b, t;
+            Vfpu_Mat4Identity(&m);
+            Gfx_SetWorldMatrix(&m);
+            sceVfpuMatrix4RotY(&m, &m, DEG2RAD(o->yaw));
+            SET_VEC(t, o->pos)
+            t.w = 1.0f;
+            func_08998CAC(&m, &m, &t);
+            TEST_EDGES(4)
+            break;
+        }
+        case 2: {
+            Shape *s = o->shape;
+            pos.y += 0.75f;
+            if (Sphere_Overlaps(&pos, &o->pos, actor->sub->radius, s->pts[0].x))
+                return 1;
+            break;
+        }
+        case 3: {
+            Shape *s = o->shape;
+            Mat44A m;
+            Vec4A a, b, t;
+            Vfpu_Mat4Identity(&m);
+            Gfx_SetWorldMatrix(&m);
+            sceVfpuMatrix4RotY(&m, &m, DEG2RAD(o->yaw));
+            SET_VEC(t, o->pos)
+            t.w = 1.0f;
+            func_08998CAC(&m, &m, &t);
+            TEST_EDGES(8)
+            break;
+        }
+        }
+    }
+    return 0;
+}

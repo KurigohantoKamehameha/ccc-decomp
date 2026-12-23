@@ -12,7 +12,7 @@ extern const Asset D_089B47F8[36];
 extern const Asset D_089B4BC8[4];
 extern void *memset(void *, int, unsigned int);
 extern int strcmp(const char *, const char *);
-extern char *func_088E430C(const char *, char *);
+extern char *Path_GetFileName(const char *, char *);
 
 int func_08872A98(const char *path)
 {
@@ -21,7 +21,7 @@ int func_08872A98(const char *path)
 
     memset(name, 0, 255);
     Path_StripExt(path, name);
-    func_088E430C(name, name);
+    Path_GetFileName(name, name);
 
     unsigned int firstIndex = 0;
     do {

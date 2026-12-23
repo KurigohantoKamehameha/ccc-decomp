@@ -2,8 +2,8 @@ extern "C" {
 struct Mob { int f0, f4; };
 struct S { Mob *mob; };
 struct Quad { float v[12]; };
-void func_088E4FAC(int, int, Quad **);
-void func_088E4FEC(int, int, Quad *);
+void Mob_GetPartMatrix(int, int, Quad **);
+void Mob_SetPartMatrix(int, int, Quad *);
 inline void Swap(float *a, float *b) { float t = *a; *a = *b; *b = t; }
 void func_088B8C40(S *s, short *pair)
 {
@@ -12,8 +12,8 @@ void func_088B8C40(S *s, short *pair)
     if (i >= 0 && j >= 0) {
         Quad *a = 0;
         Quad *b = 0;
-        func_088E4FAC(s->mob->f4, i, &a);
-        func_088E4FAC(s->mob->f4, j, &b);
+        Mob_GetPartMatrix(s->mob->f4, i, &a);
+        Mob_GetPartMatrix(s->mob->f4, j, &b);
         Swap(&a->v[0], &b->v[0]);
         Swap(&a->v[1], &b->v[1]);
         Swap(&a->v[2], &b->v[2]);
@@ -26,8 +26,8 @@ void func_088B8C40(S *s, short *pair)
         Swap(&a->v[9], &b->v[9]);
         Swap(&a->v[10], &b->v[10]);
         Swap(&a->v[11], &b->v[11]);
-        func_088E4FEC(s->mob->f4, i, a);
-        func_088E4FEC(s->mob->f4, j, b);
+        Mob_SetPartMatrix(s->mob->f4, i, a);
+        Mob_SetPartMatrix(s->mob->f4, j, b);
     }
 }
 }

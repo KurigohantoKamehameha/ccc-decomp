@@ -3,7 +3,7 @@ extern "C" {
 void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 int strcmp(const char *, const char *);
-void *func_088E1A24(unsigned int, int);
+void *Heap3_NewTagged(unsigned int, int);
 }
 struct __attribute__((aligned(16))) Vec4 {
     float x, y, z;
@@ -25,7 +25,7 @@ struct Node {
     Vec4 vF0;
     Node() {}
     static void *operator new(unsigned int n) { return Mem_New(n); }
-    static void *operator new(unsigned int n, int a) { return func_088E1A24(n, a); }
+    static void *operator new(unsigned int n, int a) { return Heap3_NewTagged(n, a); }
 };
 struct Slot {
     int f0;

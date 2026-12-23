@@ -29,7 +29,7 @@ extern void *LayoutRes_Get(int, int);
 extern Mob *Mob_CreateOrFail(int, void *, int, int, int);
 extern int Mob_FindPart(void *, const char *);
 extern void Mob_SetPartFrame(void *, int, int);
-extern void func_088E4ED8(void *, int, int, int);
+extern void Mob_SetPartImage(void *, int, int, int);
 extern void List_PushBack(void *, Obj *);
 extern void Task_SetPriority(Obj *, int);
 extern void Task_SetEnabled(Obj *, int);
@@ -42,32 +42,32 @@ void DungeonHud_SetupLayout(Obj *s) {
     p = Mob_FindPart(s->f48->f04, D_089BBDBC);
     if (p != -1) {
         Mob_SetPartFrame(s->f48->f04, p, 0x134);
-        func_088E4ED8(s->f48->f04, p, 0, 0x134000C);
+        Mob_SetPartImage(s->f48->f04, p, 0, 0x134000C);
     }
     p = Mob_FindPart(s->f48->f04, D_089BBDCC);
     if (p != -1) {
         Mob_SetPartFrame(s->f48->f04, p, 0x134);
-        func_088E4ED8(s->f48->f04, p, 0, 0x134000C);
+        Mob_SetPartImage(s->f48->f04, p, 0, 0x134000C);
     }
     p = Mob_FindPart(s->f48->f04, D_089BBDDC);
     if (p != -1) {
         Mob_SetPartFrame(s->f48->f04, p, 0x134);
-        func_088E4ED8(s->f48->f04, p, 0, 0x134000C);
+        Mob_SetPartImage(s->f48->f04, p, 0, 0x134000C);
     }
     p = Mob_FindPart(s->f48->f04, D_089BBDEC);
     if (p != -1) {
         Mob_SetPartFrame(s->f48->f04, p, 0x134);
-        func_088E4ED8(s->f48->f04, p, 0, 0x134000C);
+        Mob_SetPartImage(s->f48->f04, p, 0, 0x134000C);
     }
     p = Mob_FindPart(s->f48->f04, D_089BBDFC);
     if (p != -1) {
         Mob_SetPartFrame(s->f48->f04, p, 0x134);
-        func_088E4ED8(s->f48->f04, p, 0, 0x134000C);
+        Mob_SetPartImage(s->f48->f04, p, 0, 0x134000C);
     }
     p = Mob_FindPart(s->f48->f04, D_089BBD48);
     if (p != -1) {
         Mob_SetPartFrame(s->f48->f04, p, 0x10);
-        func_088E4ED8(s->f48->f04, p, 0, 0x10001E);
+        Mob_SetPartImage(s->f48->f04, p, 0, 0x10001E);
     }
     texId = -1;
     switch (g_Save.f24) {
@@ -89,18 +89,18 @@ void DungeonHud_SetupLayout(Obj *s) {
     }
     p = Mob_FindPart(s->f48->f04, D_089BBE0C);
     if (texId != -1 && p != -1) {
-        func_088E4ED8(s->f48->f04, p, 0, texId);
+        Mob_SetPartImage(s->f48->f04, p, 0, texId);
     }
     p = Mob_FindPart(s->f48->f04, D_089BBE18);
     if (p != -1) {
-        func_088E4ED8(s->f48->f04, p, 0, 0x190094);
+        Mob_SetPartImage(s->f48->f04, p, 0, 0x190094);
     }
     s->f4C = Mob_CreateOrFail(1, LayoutRes_Get(0x2A, 1), -1, 0, 0);
     *s->f4C->f1C = 0x14;
     p = Mob_FindPart(s->f4C->f04, D_089BBE24);
     if (p != -1) {
         Mob_SetPartFrame(s->f4C->f04, p, 0x134);
-        func_088E4ED8(s->f4C->f04, p, 0, 0x134000C);
+        Mob_SetPartImage(s->f4C->f04, p, 0, 0x134000C);
     }
     List_PushBack(D_08A29A48, s);
     Task_SetPriority(s, 7);

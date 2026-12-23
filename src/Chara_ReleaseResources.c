@@ -13,7 +13,7 @@ typedef struct {
 } AssetOwner;
 
 extern void func_08808C24(Actor *, int);
-extern void func_088E3C5C(void *);
+extern void PaletteAnim_Detach(void *);
 extern void func_08813044(void *);
 extern void func_0880F730(void *);
 extern AssetOwner *AreaShape_FindById(int);
@@ -25,11 +25,11 @@ extern void func_08808E74(Actor *);
 extern void func_0881EAF8(CharacterData *, void *);
 extern void func_0881E82C(int, int, unsigned char);
 extern void func_08808714(void *);
-extern void func_088F9A94(void *);
+extern void Shadow_Delete(void *);
 extern void func_0881F174(void *);
-extern void func_088F8384(CharacterModel *, int, void *);
+extern void MotionSet_SetPak(CharacterModel *, int, void *);
 extern void func_0881EB14(CharacterData *, void *, int);
-extern void func_088F8344(CharacterModel *);
+extern void MotionSet_Delete(CharacterModel *);
 extern void func_0881EB30(CharacterData *, void *);
 extern void FieldObj_LoadScript(int, int);
 extern void Script_Release(void *);
@@ -39,7 +39,7 @@ static inline void ReleaseChannels(Actor *actor)
 {
     int i = 0;
     do {
-        func_088E3C5C(&actor->slots[i]);
+        PaletteAnim_Detach(&actor->slots[i]);
     } while (++i < 4);
 }
 
@@ -81,14 +81,14 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
         Mem_Free(actor->data);
         actor->data = 0;
     }
-    if (actor->effect) func_088F9A94(actor->effect);
+    if (actor->effect) Shadow_Delete(actor->effect);
     if (actor->textures) func_0881F174(actor->textures);
-    func_088F8384(((CharacterModel *)actor->model), 2, 0);
+    MotionSet_SetPak(((CharacterModel *)actor->model), 2, 0);
     for (i = 0; i < ((CharacterModel *)actor->model)->count; ++i) {
         void *part = ((CharacterModel *)actor->model)->parts[i];
         if (part) func_0881EB14(entry, part, i);
     }
-    func_088F8344(((CharacterModel *)actor->model));
+    MotionSet_Delete(((CharacterModel *)actor->model));
     if (actor->attachment) func_0881EB30(entry, actor->attachment);
     if ((actor->settings->flags & 2) && full) {
         int channel = actor->f10 + 10;

@@ -118,7 +118,7 @@ extern "C" void Actor_ShowWeapon(Pl *p, int a, int b);
 extern "C" short SkillData_Get18(int a);
 extern "C" void func_08817E04(Pl *p, int a, int b);
 extern "C" void *BgField_GetCollisionList(float f);
-extern "C" int func_088F60A0(void *a, Vec3WA *b, Vec3WA *c, int d, Vec3WA *e, Vec3WA *f, int g);
+extern "C" int CollisionGroup_RayCast(void *a, Vec3WA *b, Vec3WA *c, int d, Vec3WA *e, Vec3WA *f, int g);
 extern "C" int func_08829CB8(Pl *p);
 extern "C" Hit *FieldObj_FindNearest(Vec3WA *p, int a, int b, int c);
 extern "C" int AreaShape_RemoveGroup(void *a, int b);
@@ -586,7 +586,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
                   GetNodeR(PL->f934, 3, pb, Arg(s, 1), 0.0f, 0.0f);
                 pa.y += 0.5f;
                 pb.y += 0.5f;
-                r = func_088F60A0(BgField_GetCollisionList(pa.y), &pa, &pb, 2, &pe, &pf, 0);
+                r = CollisionGroup_RayCast(BgField_GetCollisionList(pa.y), &pa, &pb, 2, &pe, &pf, 0);
                 s->res = r;
                 s->res2 = r;
             } else {

@@ -1,5 +1,5 @@
 typedef unsigned int undefined4;
-int func_088F2840();
+int CamBank_Load();
 void EventRes_AddCamBank(int param_1, int param_2, undefined4 param_3)
 {
   void *pvVar1;
@@ -14,7 +14,7 @@ void EventRes_AddCamBank(int param_1, int param_2, undefined4 param_3)
       iVar2 = iVar2 + 1;
       if ((*((int *) (iVar3 + 0x2b40))) == 0)
       {
-        pvVar1 = func_088F2840(param_2);
+        pvVar1 = CamBank_Load(param_2);
         *((void **) (iVar3 + 0x2b40)) = pvVar1;
         if (pvVar1 == ((void *) 0x0))
         {

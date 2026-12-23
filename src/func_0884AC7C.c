@@ -2,7 +2,7 @@ typedef struct { unsigned int flags; char pad[0xC]; char data[0x6B0]; } Entry;
 typedef struct { Entry *entries; void *context; unsigned char initialized; char gap09[0x57]; int id; char gap64[12]; int value; } State;
 extern void RenderTask_UpdateAll(void *);
 extern void BgField_ApplyCurrentFog(void);
-extern void func_088FBEE0(void *);
+extern void Model_Draw(void *);
 extern void ScreenFx_DrawWave(void);
 extern void func_0884AE3C(State *, int);
 void func_0884AC7C(State *s)
@@ -17,7 +17,7 @@ void func_0884AC7C(State *s)
         do {
             Entry *entry = (Entry *)((char *)s->entries + offset);
             if (entry->flags & 1)
-                func_088FBEE0(entry->data);
+                Model_Draw(entry->data);
             ++i;
             offset += 0x6C0;
         } while (i < 5);

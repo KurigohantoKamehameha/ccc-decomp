@@ -18,12 +18,12 @@ struct Camera {
     float yaw, scale;
 };
 extern "C" Camera *D_08A27468;
-extern "C" int func_088F29CC(void *);
+extern "C" int CamBank_Find(void *);
 extern "C" void func_0884106C(Unit *, Vec3W *), func_0882FBE0(Camera *, int, void *);
 extern "C" float Vec3_YawDiff(Vec3W *, Vec3W *);
 extern "C" void func_08841E04(Unit *u)
 {
-    int target = func_088F29CC(u->model);
+    int target = CamBank_Find(u->model);
     if (target) {
         Vec3W from, to;
         float zero = 0, one = 1;

@@ -1,2 +1,2 @@
-extern "C" void func_088F80EC(int);
-extern "C" void func_0881EB14(void* o, int a){ func_088F80EC(a); }
+extern "C" void MotionPak_Release(int);
+extern "C" void func_0881EB14(void* o, int a){ MotionPak_Release(a); }

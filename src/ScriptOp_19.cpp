@@ -62,18 +62,18 @@ extern "C" void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
 extern "C" void Vfpu_Vec3Add(Vec3A *, const Vec3WA *, const Vec3WA *);
 extern "C" void Vfpu_Vec3Normalize(Vec3A *, const Vec3WA *);
 extern "C" void Vfpu_Vec3Scale(Vec3A *, const Vec3WA *, float);
-extern "C" float func_088F2E00(void *);
+extern "C" float Camera_GetYaw(void *);
 extern "C" void Vfpu_Mat4Identity(Mat4A *);
 extern "C" void sceVfpuMatrix4RotY(Mat4A *, float, Mat4A *);
 extern "C" void func_08998BD4(Vec4A *, Mat4A *, Vec4A *);
 extern "C" void *BgField_GetCollisionList(void);
-extern "C" int func_088F65BC(void *, Vec3WA *, float, int, int, Vec3WA *, Vec3WA *, int);
-extern "C" int func_088F60A0(void *, Vec3WA *, Vec3WA *, int, Vec3WA *, Vec3WA *, int);
+extern "C" int CollisionGroup_SphereCast(void *, Vec3WA *, float, int, int, Vec3WA *, Vec3WA *, int);
+extern "C" int CollisionGroup_RayCast(void *, Vec3WA *, Vec3WA *, int, Vec3WA *, Vec3WA *, int);
 extern "C" void *BgField_GetCollision(void);
-extern "C" int func_088F6ABC(void *, Vec3WA *, Vec3WA *, int, int, Vec3WA *, int, int, int);
+extern "C" int CollisionData_RayCast(void *, Vec3WA *, Vec3WA *, int, int, Vec3WA *, int, int, int);
 extern "C" Obj *FieldObj_FindNearest(Vec3WA *, int, int, int);
 extern "C" void *BgField_GetDesign(void);
-extern "C" Vec3WA *func_088F5B60(void *, int);
+extern "C" Vec3WA *DesignData_FindStartMarker(void *, int);
 extern "C" void *BgField_GetNavigation(void);
 extern "C" int NavGrid_GetDistance(void *, Vec3WA *, Vec3WA *);
 extern "C" int NavGrid_GetDirection(void *, Vec3WA *, Vec3WA *);
@@ -222,7 +222,7 @@ extern "C" int *ScriptOp_19(Script *s)
         NormTo(n, e);
         ScaleE(ad, n, f);
         e = ad;
-        float ang = func_088F2E00(cv);
+        float ang = Camera_GetYaw(cv);
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotY(&m, ang, &m);
         ProjP(m, e, e);
@@ -347,13 +347,13 @@ extern "C" int *ScriptOp_19(Script *s)
             p = t3;
             pl->tgt = p;
             reach = 0.1f + pl->f948->f14;
-            if (func_088F65BC(w, &ad, reach, 2, 1, &hit, &nrm, 0)) {
+            if (CollisionGroup_SphereCast(w, &ad, reach, 2, 1, &hit, &nrm, 0)) {
                 pl->tgt.x = hit.x + nrm.x * reach;
                 pl->tgt.z = hit.z + nrm.z * reach;
-            } else if (func_088F60A0(w, &ad, &p, 2, &hit, &nrm, 0)) {
+            } else if (CollisionGroup_RayCast(w, &ad, &p, 2, &hit, &nrm, 0)) {
                 pl->tgt.x = ad.x = hit.x + nrm.x * reach;
                 ad.z = pl->tgt.z = hit.z + nrm.z * reach;
-            } else if (func_088F65BC(w, &p, reach, 2, 1, &hit, &nrm, 0)) {
+            } else if (CollisionGroup_SphereCast(w, &p, reach, 2, 1, &hit, &nrm, 0)) {
                 pl->tgt.x = hit.x + nrm.x * reach;
                 pl->tgt.z = hit.z + nrm.z * reach;
             }
@@ -364,7 +364,7 @@ extern "C" int *ScriptOp_19(Script *s)
             ad.x = pl->tgt.x;
             ad.y = pl->tgt.y - 100.0f;
             ad.z = pl->tgt.z;
-            if (func_088F6ABC(BgField_GetCollision(), &p, &ad, 1, 1, &hit, 0, 0, 0)) {
+            if (CollisionData_RayCast(BgField_GetCollision(), &p, &ad, 1, 1, &hit, 0, 0, 0)) {
                 pl->save.y = hit.y;
                 pl->tgt.y = hit.y;
             }
@@ -427,7 +427,7 @@ extern "C" int *ScriptOp_19(Script *s)
         }
         case 12: {
             Vec3WA *q;
-            q = func_088F5B60(BgField_GetDesign(), A->f3AC);
+            q = DesignData_FindStartMarker(BgField_GetDesign(), A->f3AC);
             if (q != 0) {
                 A->tgt = *q;
                 s->res2 = s->res = 1;
@@ -459,7 +459,7 @@ extern "C" int *ScriptOp_19(Script *s)
             A->tgt = f;
             for (idx = 0; idx < 30; idx++) {
                 Vec3WA *q;
-                q = func_088F5B60(w, idx + 100);
+                q = DesignData_FindStartMarker(w, idx + 100);
                 if (q) {
                     int cells;
                     cells = NavGrid_GetDistance(BgField_GetNavigation(), q, op);
@@ -502,7 +502,7 @@ extern "C" int *ScriptOp_19(Script *s)
             for (idx = 0; idx < 30; idx++) {
                 float dist;
                 Vec3WA *q;
-                q = func_088F5B60(w, idx + 100);
+                q = DesignData_FindStartMarker(w, idx + 100);
                 if (q != 0) {
                     int cells;
                     Vec3WA u;
@@ -578,13 +578,13 @@ extern "C" int *ScriptOp_19(Script *s)
             p = t3;
             pl->tgt = p;
             reach = 0.1f + pl->f948->f14;
-            if (func_088F65BC(w, &b, reach, 2, 1, &hit, &nrm, 0)) {
+            if (CollisionGroup_SphereCast(w, &b, reach, 2, 1, &hit, &nrm, 0)) {
                 pl->tgt.x = hit.x + nrm.x * reach;
                 pl->tgt.z = hit.z + nrm.z * reach;
-            } else if (func_088F60A0(w, &b, &p, 2, &hit, &nrm, 0)) {
+            } else if (CollisionGroup_RayCast(w, &b, &p, 2, &hit, &nrm, 0)) {
                 b.x = pl->tgt.x = hit.x + nrm.x * reach;
                 b.z = pl->tgt.z = hit.z + nrm.z * reach;
-            } else if (func_088F65BC(w, &p, reach, 2, 1, &hit, &nrm, 0)) {
+            } else if (CollisionGroup_SphereCast(w, &p, reach, 2, 1, &hit, &nrm, 0)) {
                 pl->tgt.x = hit.x + nrm.x * reach;
                 pl->tgt.z = hit.z + nrm.z * reach;
             }
@@ -594,7 +594,7 @@ extern "C" int *ScriptOp_19(Script *s)
             b.x = pl->tgt.x;
             b.y = pl->tgt.y - 100.0f;
             b.z = pl->tgt.z;
-            if (func_088F6ABC(BgField_GetCollision(), &p, &b, 1, 1, &hit, 0, 0, 0)) {
+            if (CollisionData_RayCast(BgField_GetCollision(), &p, &b, 1, 1, &hit, 0, 0, 0)) {
                 pl->tgt.y = hit.y;
             }
             break;
@@ -634,7 +634,7 @@ extern "C" int *ScriptOp_19(Script *s)
                 b0 = t;
                 a0.y = 0.6f + a0.y;
                 b0.y += 0.6f;
-                if (!func_088F60A0(w, &a0, &b0, 2, 0, 0, 0)) {
+                if (!CollisionGroup_RayCast(w, &a0, &b0, 2, 0, 0, 0)) {
                     okFlag = 1;
                 }
             }

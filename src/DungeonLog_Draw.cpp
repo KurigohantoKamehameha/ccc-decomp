@@ -8,12 +8,12 @@ typedef struct GS { int f0, f4; } GS;
 extern GS g_GameState;
 typedef struct Mob { int f0; Res *res; } Mob;
 typedef struct Talk { char p0[0x4C]; Mob *mob; char p50[0x1354]; int f13A4; int f13A8; int f13AC; int f13B0; int f13B4; int f13B8; signed char text[2][0x81]; } Talk;
-void func_088E4AC0(Res *, float, float, int);
+void Mob_Draw(Res *, float, float, int);
 void DungeonLog_Draw(Talk *o) {
     if ((g_GameState.f4 & 0x10) && o->f13A4) {
         int i, n;
         Part *p;
-        func_088E4AC0(o->mob->res, 0.0f, 0.0f, 0);
+        Mob_Draw(o->mob->res, 0.0f, 0.0f, 0);
         p = o->mob->res->parts;
         p[3].f04 = -1;
         p += 3;

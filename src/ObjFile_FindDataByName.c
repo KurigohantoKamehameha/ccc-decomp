@@ -13,9 +13,9 @@ typedef struct Node {
 typedef struct List { int f0; Node *first; } List;
 extern List D_08B6C3E0;
 int strcmp(const char *, const char *);
-const char *func_088F0230(Pack *, int);
-int func_088F0124(Pack *, int);
-void *func_088F0138(Pack *, int);
+const char *PackFile_GetName(Pack *, int);
+int PackFile_GetSize(Pack *, int);
+void *PackFile_GetData(Pack *, int);
 void *ObjFile_FindDataByName(const char *name, int ref, int *size)
 {
     Node *n;
@@ -23,11 +23,11 @@ void *ObjFile_FindDataByName(const char *name, int ref, int *size)
         if (n->flags & 1) {
             int i;
             for (i = 0; i < n->pack.count; i++) {
-                const char *s = func_088F0230(&n->pack, i);
+                const char *s = PackFile_GetName(&n->pack, i);
                 if (s && strcmp(name, s) == 0) {
                     if (ref) n->packRefs[i]++;
-                    if (size) *size = func_088F0124(&n->pack, i);
-                    return func_088F0138(&n->pack, i);
+                    if (size) *size = PackFile_GetSize(&n->pack, i);
+                    return PackFile_GetData(&n->pack, i);
                 }
             }
         } else if (strcmp(name, n->name) == 0) {

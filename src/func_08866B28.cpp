@@ -3,15 +3,15 @@
 struct __attribute__((aligned(16))) A3 { float x, y, z; A3() {} A3(float a, float b, float c) { x = a; y = b; z = c; } void Set(float a, float b, float c) { x = a; y = b; z = c; } };
 struct Rec { int w[10]; int f28, f2C; int r[9]; };
 struct Table { char p[0x8B4]; Rec rec[1]; };
-extern "C" int func_088F29CC(int, int);
-struct Unit { char p[0x14]; int side; char q[0x18]; Vec3W f30; char r[0x12AC]; int f12EC; int Model() const { return f12EC; } int Mot(int k) { return func_088F29CC(f12EC, k); } };
+extern "C" int CamBank_Find(int, int);
+struct Unit { char p[0x14]; int side; char q[0x18]; Vec3W f30; char r[0x12AC]; int f12EC; int Model() const { return f12EC; } int Mot(int k) { return CamBank_Find(f12EC, k); } };
 struct Battle { char p[0x324]; int f324; char q[0x20]; int f348, f34C; char r[0x10]; Table *f360; int f364, f368, f36C; Unit *f370; char t[0x94]; int f408[2]; void Mark(int a, int b, int c) { f364 = a; f368 = b; f36C = c; } int Kind(int i) { int *p = f408; return p[i]; } };
 struct Camera;
 extern "C" {
 Battle *Battle_Get(void);
 extern Camera *D_08A27468;
 bool func_08866618(Unit *, int);
-int func_088F29CC(int, int);
+int CamBank_Find(int, int);
 void func_0884106C(Unit *, A3 *);
 float Vec3_YawDiff(const A3 *, const A3 *);
 void func_0882FBE0(Camera *, int, void *);
@@ -39,7 +39,7 @@ extern "C" int func_08866B28(Unit *u, int id, int pri, int c, int d)
                 A3 dir;
                 A3 v(0.0f, 0.0f, 1.0f);
                 Camera *cam = D_08A27468;
-                int n = func_088F29CC(u->f12EC, id);
+                int n = CamBank_Find(u->f12EC, id);
                 func_0884106C(u, &dir);
                 cam->Set(n, false, u->f30, Vec3_YawDiff(&v, &dir));
                 if (u->side >= 2)

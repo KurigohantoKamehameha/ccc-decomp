@@ -23,7 +23,7 @@ void func_0880A128(Actor *, V3 *, float);
 Actor *func_0880A468(Actor *, float, float);
 void func_0882AE64(Actor *);
 void ScriptOp_PlayMotionOf(Script *, int, int, int);
-Spawn *func_088F5B60(void *, int);
+Spawn *DesignData_FindStartMarker(void *, int);
 void Actor_SetRotY(Actor *, float);
 void Vec3_Set(V3 *, float, float, float);
 void BgField_UpdateCurrentVisibility(V3 *);
@@ -46,7 +46,7 @@ void func_0881FB08(Actor *, float);
 void func_0881FB24(Actor *, float, float, float);
 void func_0880AFA0(Actor *, int);
 extern ActorMgr g_ActorMgr;
-void *func_088F5CA0(void *, int);
+void *DesignData_FindMarkerByData(void *, int);
 struct Marker { char p[0xC]; Actor *actor; };
 Marker *AreaShape_FindByShape(void *);
 void Actor_ShowWeapon(Actor *, int, int);
@@ -98,7 +98,7 @@ extern int D_08A2A24C;
 void *Field_Get(void);
 int func_0899FCD8(void *);
 void func_08809A18(Actor *, float);
-void func_088F8850(unsigned int *, int, int, int, int, int, float, float, float, float);
+void MotionSet_PlayRange(unsigned int *, int, int, int, int, int, float, float, float, float);
 int CharaRes_AllReady(void);
 void func_08817FD4(int *, int);
 void func_0880B338(Actor *, int);
@@ -139,7 +139,7 @@ void Vec3_Scale(V3 *, V3 *, float);
 void Vec3_Add(V3 *, V3 *, V3 *);
 void func_08807580(int, int, int);
 void func_08807620(int, int);
-void func_088FDFA0(void *);
+void Model_DeleteTextures(void *);
 void *MyRoom_Get(void);
 void MyRoom_FreeTexBank(void *);
 void Field_ReleaseMapResources(void);
@@ -415,7 +415,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                         ast = ol97982;
                     }
                     Spawn *sp;
-                    sp = func_088F5B60(spawn, ast);
+                    sp = DesignData_FindStartMarker(spawn, ast);
                     if (0 != sp) {
                         Actor_SetPosVec(cur, (V3 *)sp->pos);
                         Actor_SetRotY(cur, sp->rot);
@@ -499,7 +499,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (!act) break;
         void *spawn = BgField_GetDesign();
         if (!spawn) break;
-        Spawn *sp = func_088F5B60(spawn, *a);
+        Spawn *sp = DesignData_FindStartMarker(spawn, *a);
         if (sp == 0) break;
         func_0880A128(act, (V3 *)sp->pos, *t);
         break;
@@ -531,7 +531,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         ol46790 = aol99254;
         zaol41939 = ol46790;
         Spawn *sp;
-        sp = func_088F5B60(spawn, zaol41939);
+        sp = DesignData_FindStartMarker(spawn, zaol41939);
         if (!sp) {
             break;
         }
@@ -554,7 +554,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (!act) break;
         void *spawn = BgField_GetDesign();
         if (spawn == 0) break;
-        Spawn *sp = func_088F5B60(spawn, *a);
+        Spawn *sp = DesignData_FindStartMarker(spawn, *a);
         if (!sp) break;
         Actor *r = func_0880A468(act, sp->rot, *t);
         s->res = (int)r;
@@ -752,7 +752,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             break;
         }
         Spawn *sp;
-        sp = func_088F5B60(spawn, zaaazzk);
+        sp = DesignData_FindStartMarker(spawn, zaaazzk);
         if (0 == sp) {
             break;
         }
@@ -793,7 +793,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             break;
         }
         void *p;
-        p = func_088F5CA0(BgField_GetDesign(), *a);
+        p = DesignData_FindMarkerByData(BgField_GetDesign(), *a);
         if (p == 0) {
             break;
         }
@@ -1303,7 +1303,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         ol9409 = *a;
         ol23429 = ol9409;
         Spawn *sp;
-        sp = func_088F5B60(spawn, ol23429);
+        sp = DesignData_FindStartMarker(spawn, ol23429);
         if (0 == sp) {
             break;
         }
@@ -1567,7 +1567,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int w = p[5];
         float q = ((float *)p)[6];
         Actor *act = Actor_FindByName((const char *)name);
-        if (act) func_088F8850(act->f8DC, -1, k, 1, w, 0, y, z, x, q);
+        if (act) MotionSet_PlayRange(act->f8DC, -1, k, 1, w, 0, y, z, x, q);
         s->pc += 7;
         break;
     }
@@ -1734,7 +1734,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (act) {
             void *spawn = BgField_GetDesign();
             if (spawn != 0) {
-                Spawn *sp = func_088F5B60(spawn, k);
+                Spawn *sp = DesignData_FindStartMarker(spawn, k);
                 if (sp) {
                     Actor_SetPosVec(act, (V3 *)sp->pos);
                     Actor_SetRotY(act, sp->rot);
@@ -1990,7 +1990,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 s_v0 = tmp;
                 Vec3_CopyIfSet((V3 *)&tmp, func_08809BA8(x));
                 s_v1 = tmp;
-                func_088FDFA0(x->f3F0);
+                Model_DeleteTextures(x->f3F0);
                 Chara_ReleaseResources(x, 1);
             }
             void *y;

@@ -1,0 +1,3 @@
+extern "C" char D_88000[]; extern "C" char D_AA000[]; extern "C" char D_CD000[];
+struct Bufs { int a, b; void* p8; void* pC; void* p10; };
+extern "C" Bufs* ScreenFx_Ctor(Bufs* b){ b->p8 = D_88000; b->pC = D_AA000; b->p10 = D_CD000; return b; }

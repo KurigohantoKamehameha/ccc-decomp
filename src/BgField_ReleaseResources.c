@@ -6,7 +6,7 @@ int FieldDirectory_Find(int path, FieldDirectory *d);
 void FieldDirectory_Dtor(FieldDirectory *d, int a);
 
 extern char D_08A1FE24[1], D_08A1FE34[1], D_08A1FE48[1], D_08A1FE4C[1], D_08A1FE54[1];
-char *func_088E1BEC(char *name);
+char *Path_GetExt(char *name);
 char *strstr(const char *s, const char *t);
 int strcmp(const char *a, const char *b);
 int func_08872770(char *name);
@@ -19,7 +19,7 @@ void BgField_ReleaseResources(int *path)
     if (FieldDirectory_Find(*path, &d) != 0 && d.count > 0) {
         for (i = 0; i < d.count; i++) {
             char *name = d.names[i];
-            char *ext = func_088E1BEC(name);
+            char *ext = Path_GetExt(name);
             int id;
             if (strcmp(ext, D_08A1FE48) == 0) {
                 Actor_FindByName(D_08A1FE4C);

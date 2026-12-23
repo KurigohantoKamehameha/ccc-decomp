@@ -3,8 +3,8 @@ typedef struct S { char p[0x48]; Obj *obj; int state; } S;
 void EventModel_RequestPak(S *);
 int EventModel_IsPakReady(S *);
 void EventModel_FreePak(S *);
-void func_088E6D64(Obj *);
-void func_088E48E4(int, int, int, int);
+void Mob_Update(Obj *);
+void Mob_UpdateParts(int, int, int, int);
 void EventModel_Update(S *s)
 {
     switch (s->state) {
@@ -18,8 +18,8 @@ void EventModel_Update(S *s)
         if (EventModel_IsPakReady(s)) s->state = 0;
         break;
     case 3:
-        func_088E6D64(s->obj);
-        func_088E48E4(s->obj->id, 0, 0, 0);
+        Mob_Update(s->obj);
+        Mob_UpdateParts(s->obj->id, 0, 0, 0);
         break;
     case 4:
         EventModel_FreePak(s);

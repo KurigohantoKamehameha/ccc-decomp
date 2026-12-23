@@ -11,15 +11,15 @@ struct Cam {
     float ow, oh;
 };
 void *Camera_GetProjection(struct Cam *);
-void func_088E3224(void *);
+void Gfx_SetProjectionMatrix(void *);
 void *Camera_GetView(struct Cam *);
-void func_088E3264(void *);
+void Gfx_SetViewMatrix(void *);
 void sceGuViewport(int, int, int, int);
 void guState_08996E08(int);
 void Camera_ApplyViewport(struct Cam *c) {
     int dx, dy;
-    func_088E3224(Camera_GetProjection(c));
-    func_088E3264(Camera_GetView(c));
+    Gfx_SetProjectionMatrix(Camera_GetProjection(c));
+    Gfx_SetViewMatrix(Camera_GetView(c));
     dx = (c->w == 480) ? 0 : (c->w >> 1);
     dy = (c->h == 272) ? 0 : (c->h >> 1);
     {

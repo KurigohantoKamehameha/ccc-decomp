@@ -5,7 +5,7 @@ typedef struct X { char p[0x3C]; unsigned int flags; char q[0xA20 - 0x40]; Vec3W
 extern char *g_FieldObjLists[4];
 extern char D_08A211BC[];
 int FieldObj_FindScriptEntry(int, const char *, int *, int *);
-O *func_088E0174(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
+O *FieldObj_New(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
 void FieldTrap_SpawnStanTrap(X *x)
 {
     O *o;
@@ -18,7 +18,7 @@ void FieldTrap_SpawnStanTrap(X *x)
         scale.x = 1.0f; scale.y = 1.0f; scale.z = 1.0f;
         rot.x = 0.0f; rot.y = 0.0f; rot.z = 0.0f;
         if (FieldObj_FindScriptEntry(-1, D_08A211BC, &a, &b))
-            o = func_088E0174(g_FieldObjLists[1], a, b, &pos, &scale, &rot, 0, 0);
+            o = FieldObj_New(g_FieldObjLists[1], a, b, &pos, &scale, &rot, 0, 0);
         if (o) o->owner = x;
     }
 }

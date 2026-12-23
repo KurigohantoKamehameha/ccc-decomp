@@ -7,9 +7,9 @@ extern const char D_089BB4C8[1];
 extern const float D_089BB8B0;
 extern int D_08B64F60;
 extern int D_08A29714;
-void func_088E4C3C(int);
-void func_088E4AC0(int, float, float, int);
-void func_088E4C88(int);
+void Mob_NegatePriorities(int);
+void Mob_Draw(int, float, float, int);
+void Mob_RestorePriorities(int);
 void func_088BA104(Mob *, const char *, Pos *);
 Color func_088BA054(Mob *, const char *);
 const char *Chunk_Find(void *, int);
@@ -21,10 +21,10 @@ void func_088B4FA8(S *s)
 {
     if (s->flags & 1)
         return;
-    func_088E4C3C(s->f64->f4);
-    func_088E4AC0(s->f64->f4, 0, 0, 0);
-    func_088E4C88(s->f64->f4);
-    func_088E4AC0(s->f60->f4, 0, 0, 0);
+    Mob_NegatePriorities(s->f64->f4);
+    Mob_Draw(s->f64->f4, 0, 0, 0);
+    Mob_RestorePriorities(s->f64->f4);
+    Mob_Draw(s->f60->f4, 0, 0, 0);
     Pos pos(0.0f, 0.0f);
     func_088BA104(s->f60, D_089BB4C8, &pos);
     Color color = func_088BA054(s->f60, D_089BB4C8);

@@ -4,7 +4,7 @@ extern char D_08A1FE24[1], D_08A1FE34[1];
 FieldDirectory *FieldDirectory_Ctor(FieldDirectory *d);
 int FieldDirectory_Find(int path, FieldDirectory *d);
 void FieldDirectory_Dtor(FieldDirectory *d, int a);
-char *func_088E1BEC(char *name);
+char *Path_GetExt(char *name);
 char *strstr(const char *s, const char *t);
 int func_08872770(char *name);
 int func_08872A98(char *name);
@@ -16,7 +16,7 @@ void BgField_LoadTextures(int a, int path)
     if (FieldDirectory_Find(path, &d) != 0 && d.count > 0) {
         for (i = 0; i < d.count; i++) {
             char *name = d.names[i];
-            char *ext = func_088E1BEC(name);
+            char *ext = Path_GetExt(name);
             int id;
             if (strstr(name, D_08A1FE24) != 0) {
                 id = func_08872770(name);

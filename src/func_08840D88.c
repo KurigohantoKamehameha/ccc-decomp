@@ -10,7 +10,7 @@ typedef struct {
 } Model;
 
 
-extern void func_088F80EC(void *), func_088F8384(Model *, int, void *), func_08843434(BattleUnit *, int),
+extern void MotionPak_Release(void *), MotionSet_SetPak(Model *, int, void *), func_08843434(BattleUnit *, int),
     EffectSystem_RemovePack(void *), File_Free(void *);
 extern void Layout_Release(void *), TexBank_Free(int), ResTable_Remove(int), LayoutRes_Unload(int),
     Sound_StopVoice(void *, int, void *), ObjFile_ReleaseByFlags(int, void *);
@@ -18,8 +18,8 @@ extern void *g_Sound;
 void func_08840D88(BattleUnit *s)
 {
     if (((Model *)s->actor->model)->chunk->animation) {
-        func_088F80EC(((Model *)s->actor->model)->chunk->animation);
-        func_088F8384(((Model *)s->actor->model), 3, 0);
+        MotionPak_Release(((Model *)s->actor->model)->chunk->animation);
+        MotionSet_SetPak(((Model *)s->actor->model), 3, 0);
         ((Model *)s->actor->model)->chunk->animation = 0;
     }
     if (s->f12F0) {

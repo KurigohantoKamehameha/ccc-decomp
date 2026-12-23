@@ -43,7 +43,7 @@ struct Obj901 {
     struct Entry210 *f210;
 };
 extern struct CmdBuf *D_08B64DE0;
-void func_088E3674(int);
+void RenderQueue_Select(int);
 void sceVfpuMemcpy(void *, void *, int);
 void sceGuSetMatrix(int, void *);
 void func_08996744(int);
@@ -51,7 +51,7 @@ void sceGuCallList(void *);
 void Model_QueueDraw(struct Obj901 *a0) {
     int i;
     unsigned int *p;
-    func_088E3674(1);
+    RenderQueue_Select(1);
     p = D_08B64DE0->cur;
     *p = 0x12;
     sceVfpuMemcpy(p + 4, a0->f40, 0x40);

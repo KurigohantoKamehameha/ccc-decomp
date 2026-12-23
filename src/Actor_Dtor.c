@@ -7,8 +7,8 @@ int func_0880F4B8();
 int func_08810698();
 int func_08813004();
 int func_088130C4();
-int func_088E3BD8();
-int func_088FB1C4();
+int PaletteAnim_Dtor();
+int Model_Dtor();
 int Script_Dtor();
 int Effect_Delete();
 
@@ -22,12 +22,12 @@ void Actor_Dtor(struct Actor *param_1,unsigned int param_2)
       param_1->fx = 0;
     }
     func_0880B690(param_1);
-    __vec_delete((int)param_1 + 0xae0,4,0x420,(int)func_088E3BD8,0, 0);
+    __vec_delete((int)param_1 + 0xae0,4,0x420,(int)PaletteAnim_Dtor,0, 0);
     func_0880F4B8((int)param_1 + 0x8d0,2);
     func_08813004((void *)((int)param_1 + 0x8c0),2);
     func_08810698((void *)((int)param_1 + 0x630),2);
     func_088130C4((void *)((int)param_1 + 0x620),2);
-    func_088FB1C4((void *)((int)param_1 + 0x3f0),2);
+    Model_Dtor((void *)((int)param_1 + 0x3f0),2);
     if ((int)param_1 + 0x260 != 0) {
       Script_Dtor((int)param_1 + 0x260,2);
     }

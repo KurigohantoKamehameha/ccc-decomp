@@ -4,7 +4,7 @@ struct Grid { char p[0x24]; short w, h; float ox, oz; };
 struct Cell { int n; int idx[6]; };
 struct GS { int f0, flags; };
 extern "C" { extern GS g_GameState; }
-extern "C" { void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *); float Vfpu_Sqrtf(float); float func_089991EC(float); void *func_088FB184(void *); void func_088FB21C(void *); void func_088FB1C4(void *, int); }
+extern "C" { void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *); float Vfpu_Sqrtf(float); float func_089991EC(float); void *Model_Ctor(void *); void Model_Unload(void *); void Model_Dtor(void *, int); }
 inline void Copy(Vec3WA &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
@@ -14,10 +14,10 @@ inline Ent *Use(Ent *t, int i, char v) { t[i].on = v; return &t[i]; }
 struct Obj { int f0; char p[0x494]; int f498; };
 struct Map { Obj **objs; Grid *grid; void *res; int fC, f10; Ent *ents; int f18, f1C; Cell *cells; };
 struct Fld { int f0, flags, f8; Map *map; };
-struct __attribute__((aligned(16))) A { int v[140]; A() { func_088FB184(this); } ~A() { func_088FB21C(this); func_088FB1C4(this, 2); } };
+struct __attribute__((aligned(16))) A { int v[140]; A() { Model_Ctor(this); } ~A() { Model_Unload(this); Model_Dtor(this, 2); } };
 struct E1 { Obj *a; int b, c; float d, e; int p14[3]; Vec3WA pos; E1() { a = 0; b = -1; c = 0; d = 0.0f; e = 0.0f; Vec3WA z; z.z = z.y = z.x = 0.0f; pos.x = z.x; pos.y = z.y; pos.z = z.z; } };
 struct E2 : E1 { A q; };
-extern "C" { int Field_HasFlag(int); int func_088F5A58(void *); void BgField_ClearParts(Fld *); void BgField_AddPart(Fld *, const E1 &); void BgField_AddAnimPart(Fld *, const E2 &); }
+extern "C" { int Field_HasFlag(int); int DesignData_GetPartCount(void *); void BgField_ClearParts(Fld *); void BgField_AddPart(Fld *, const E1 &); void BgField_AddAnimPart(Fld *, const E2 &); }
 extern "C" void BgField_CollectParts(Fld *o, Vec3WA *pos, float size)
 {
     Vec3WA d;
@@ -36,7 +36,7 @@ extern "C" void BgField_CollectParts(Fld *o, Vec3WA *pos, float size)
         int big = Field_HasFlag(0x80000);
         void *res = o->map->res;
         if (big) r = 16;
-        if (func_088F5A58(res) >= 11) {
+        if (DesignData_GetPartCount(res) >= 11) {
             x0 = cx - r;
             if (x0 < 0) x0 = 0;
             x1 = cx + r;
@@ -62,7 +62,7 @@ extern "C" void BgField_CollectParts(Fld *o, Vec3WA *pos, float size)
             void *res = m->res;
             if (far1) dist = 30.0f;
             Obj **objs = m->objs;
-            int n = func_088F5A58(res);
+            int n = DesignData_GetPartCount(res);
             BgField_ClearParts(o);
             if (n < 11) {
                 for (int i = 0; i < n; i++) ents[i].a = 0.9f;

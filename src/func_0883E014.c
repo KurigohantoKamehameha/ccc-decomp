@@ -12,8 +12,8 @@ typedef struct {
     int index;
     unsigned char active;
 } State;
-extern void func_088FBCA8(void *), func_0883DE60(State *), func_0883DDAC(State *, int, void *);
-extern int func_088FD444(void *);
+extern void Model_Update(void *), func_0883DE60(State *), func_0883DDAC(State *, int, void *);
+extern int Model_IsMotionDone(void *);
 void func_0883E014(State *s)
 {
     Info *info = s->info;
@@ -22,11 +22,11 @@ void func_0883E014(State *s)
         for (; i < info->count; ++i, offset += 0x240) {
             void *item = info->items + offset;
             if (item) {
-                func_088FBCA8(item);
+                Model_Update(item);
                 info = s->info;
             }
         }
-        if (s->list && s->index >= 0 && func_088FD444(info->items)) {
+        if (s->list && s->index >= 0 && Model_IsMotionDone(info->items)) {
             int next = s->index + 1;
             int count = s->list->count;
             s->index = next;

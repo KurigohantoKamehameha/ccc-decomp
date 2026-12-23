@@ -4,7 +4,7 @@ typedef struct Screen { char pad[0x4C]; LayoutSlot *layout; char pad50[0xB4 - 0x
 extern char D_089BCB58[1], D_089BCB64[1];
 int Mob_FindPart(void *, const char *);
 int Mob_Play(LayoutSlot *slot, int a, int b, int c);
-void func_088E4DD8(void *, int, Vec4 *);
+void Mob_SetPartOffset(void *, int, Vec4 *);
 void Select_PositionCursor(Screen *screen, int play)
 {
     Vec4 position;
@@ -16,8 +16,8 @@ void Select_PositionCursor(Screen *screen, int play)
     position.y = (float)screen->row * 21.0f;
     position.z = 0.0f;
     if (part != -1)
-        func_088E4DD8(screen->layout->mob, part, &position);
+        Mob_SetPartOffset(screen->layout->mob, part, &position);
     part = Mob_FindPart(screen->layout->mob, D_089BCB64);
     if (part != -1)
-        func_088E4DD8(screen->layout->mob, part, &position);
+        Mob_SetPartOffset(screen->layout->mob, part, &position);
 }

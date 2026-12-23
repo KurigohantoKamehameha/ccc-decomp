@@ -13,8 +13,8 @@ struct Area {
 extern "C" int Pak_PendingCount(void);
 extern "C" void AreaRoute_LoadAssets(Area *);
 extern "C" void Mob_Play(Mob *, int, int, int);
-extern "C" void func_088E6D64(Mob *);
-extern "C" void func_088E48E4(void *, int, int, int);
+extern "C" void Mob_Update(Mob *);
+extern "C" void Mob_UpdateParts(void *, int, int, int);
 extern "C" void func_088BD8C0(Area *);
 
 extern "C" void AreaRoute_Update(Area *a)
@@ -44,8 +44,8 @@ extern "C" void AreaRoute_Update(Area *a)
             }
             break;
         }
-        func_088E6D64(a->mob);
-        func_088E48E4(a->mob->parts, 0, 0, 0);
+        Mob_Update(a->mob);
+        Mob_UpdateParts(a->mob->parts, 0, 0, 0);
         if (a->step == 11) func_088BD8C0(a);
         break;
     }

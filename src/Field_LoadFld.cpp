@@ -40,10 +40,10 @@ extern const char *D_08A2B584[0x1A];
 extern char D_08A1FFC8[1];
 extern char D_08A1FFD8[1];
 extern void *memcpy(void *, const void *, unsigned int);
-extern const char *func_088F5A88(void *, int);
+extern const char *DesignData_GetModel(void *, int);
 extern char *strstr(const char *, const char *);
 extern int sprintf(char *, const char *, ...);
-extern void *func_088F5D04(const char *, int);
+extern void *CollisionData_Load(const char *, int);
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
 extern void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
 extern void *FieldAsset_AddCollision(void *, int, Mat44A *);
@@ -61,7 +61,7 @@ void Field_LoadFld(Mgr *s, Actor *a, int id) {
         return;
     }
     memcpy(tbl, D_08A2B584, sizeof(tbl));
-    name = func_088F5A88(s->f80, id);
+    name = DesignData_GetModel(s->f80, id);
     for (int i = 0; i < 0x1A; i++) {
         hit = strstr(name, tbl[i]);
         if (hit) {
@@ -76,7 +76,7 @@ found:
     sprintf(buf0, D_08A1FFD8, buf1, buf2);
     for (int i = 0; i < s->f1A0; i++) {
         if (!s->f10[i].f04) {
-            s->f10[i].f04 = func_088F5D04(buf0, 0);
+            s->f10[i].f04 = CollisionData_Load(buf0, 0);
             a->f1DC = s->f10[i].f04;
             s->f10[i].f00 = a;
             idx = i;

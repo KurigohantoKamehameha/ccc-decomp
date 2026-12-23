@@ -10,9 +10,9 @@ extern Save g_Save;
 extern const char D_089BBE90[1];
 Vec4A *Camera_GetView(Cam *);
 void func_08998BD4(Vec4A *, Vec4A *, Vec4A *);
-float func_088F2E00(Cam *);
+float Camera_GetYaw(Cam *);
 void Vec3_RotateY(Vec3WA *, Vec3WA *, float);
-void func_088F3328(Cam *, Vec3WA *, Vec3WA *);
+void Camera_Project(Cam *, Vec3WA *, Vec3WA *);
 Img *TexBank_GetImage(int);
 int Gfx_DrawSprite(int, int, int, int, int, int, float, float, float, float, float);
 int sprintf(char *, const char *, ...);
@@ -39,9 +39,9 @@ void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, 
     int lv = 0;
     if (diff < 4) lv = diff < -1 ? 2 : 1;
     v.x = 0.35f; v.y = 0.0f; v.z = 0.0f;
-    Vec3_RotateY(&tmp, &v, -func_088F2E00(cam)); v = tmp;
+    Vec3_RotateY(&tmp, &v, -Camera_GetYaw(cam)); v = tmp;
     p.x = pos->x + v.x; p.y = pos->y + 1.7f; p.z = pos->z + v.z;
-    func_088F3328(cam, &p, &p);
+    Camera_Project(cam, &p, &p);
     Img *t = TexBank_GetImage(0x19006F);
     if (t) { float x = p.x + t->w; float y = p.y + t->h; Gfx_DrawSprite(Mix(alpha, back[lv]), 0x100, 0, 0x19006F, 0, 5, x, y, 1.0f, 1.0f, 0.0f); }
     t = TexBank_GetImage(0x19006E);

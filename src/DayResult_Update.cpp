@@ -1,7 +1,7 @@
 struct Mob { int f0; void *l; };
 union Color { int v; unsigned char b[4]; };
 struct S { char p[72]; Mob *f48; char q[164 - 76]; int fA4, fA8, fAC, fB0; };
-extern "C" { extern const char *D_08A294B4[2]; extern const char *D_08A294BC; extern const char D_089BC64C[], D_089BC65C[], D_089BC66C[], D_089BC67C[]; void DayResult_UpdateAnimation(S *); void DayResult_UpdateClose(S *); void func_088E6D64(Mob *); void func_088E48E4(void *, int, int, int); int Mob_FindPart(void *, const char *); Color Mob_GetPartColor(void *, int); void Mob_SetPartColor(void *, int, int); int func_08806B38(int); int DayResult_GetStatColor(S *, int); int DayResult_GetCharaFaces(S *, int, int); }
+extern "C" { extern const char *D_08A294B4[2]; extern const char *D_08A294BC; extern const char D_089BC64C[], D_089BC65C[], D_089BC66C[], D_089BC67C[]; void DayResult_UpdateAnimation(S *); void DayResult_UpdateClose(S *); void Mob_Update(Mob *); void Mob_UpdateParts(void *, int, int, int); int Mob_FindPart(void *, const char *); Color Mob_GetPartColor(void *, int); void Mob_SetPartColor(void *, int, int); int func_08806B38(int); int DayResult_GetStatColor(S *, int); int DayResult_GetCharaFaces(S *, int, int); }
 extern "C" void DayResult_Update(S *s)
 {
     if (s->fB0) { s->fB0--; return; }
@@ -10,8 +10,8 @@ extern "C" void DayResult_Update(S *s)
     case 1: DayResult_UpdateAnimation(s); break;
     case 2: DayResult_UpdateClose(s); break;
     }
-    func_088E6D64(s->f48);
-    func_088E48E4(s->f48->l, 0, 0, 0);
+    Mob_Update(s->f48);
+    Mob_UpdateParts(s->f48->l, 0, 0, 0);
     for (int i = 0; i < 2; i++) {
         int p = Mob_FindPart(s->f48->l, D_08A294B4[i]);
         if (p != -1) {

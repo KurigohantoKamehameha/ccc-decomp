@@ -5,7 +5,7 @@ struct Mat { Vec4A x, y, z, w; };
 struct Turn { float f0, f4; int f8; float fC; int limit, frame; float f18, f1C, f20; char p24[8]; };
 struct O { int f0, f4, f8; Turn yaw; char p38[4]; Turn pitch; char p68[0x38]; Vec3WA pos, rot; char pC0[0x110]; float f1D0, f1D4; char p1D8[8]; Vec3WA f1E0; char p1F0[0x20]; float f210, f214; char p218[8]; int mode; char p224[0xC]; float f230; char p234[4]; int flags; unsigned char f23C, f23D; char p23E[3]; unsigned char f241; char p242[0x36]; int kind; };
 extern "C" {
-IMat func_08820760(int); void func_088FCF98(int, int, IMat *); float Mat4_GetPitch(IMat *); float Mat4_GetYaw(IMat *);
+IMat func_08820760(int); void Model_GetWorldMatrixById(int, int, IMat *); float Mat4_GetPitch(IMat *); float Mat4_GetYaw(IMat *);
 void func_088123FC(O *, const Vec3WA *, const Vec3WA *); void func_08810CDC(O *, float); void Vfpu_Mat4Identity(Mat *);
 void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998BD4(Vec4A *, Mat *, Vec4A *);
 void func_0881178C(int, const Vec3WA *, const Vec3WA *, const Vec3WA *, float *);
@@ -38,7 +38,7 @@ extern "C" void func_08811D54(O *o, const Vec3WA *pos, const Vec3WA *rot, float 
             const IMat &q = t;
             m = q;
         } else
-            func_088FCF98(o->f4, 2, &m);
+            Model_GetWorldMatrixById(o->f4, 2, &m);
         ang.x = Mat4_GetPitch(&m);
         ang.y = Mat4_GetYaw(&m);
     }

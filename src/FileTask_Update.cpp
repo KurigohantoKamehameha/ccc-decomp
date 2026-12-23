@@ -18,7 +18,7 @@ void ObjFile_CreateEntry(struct Task *, void *, int, int, int);
 void ObjFile_CreateBufferEntry(struct Task *, void *, int, int, int);
 void ObjFile_CreatePackEntry(struct Task *, void *, int, int, int, int, int);
 void DList_Remove(void *);
-void func_088E416C(int, void *);
+void FixedPool_Return(int, void *);
 void func_0897C1E8(int);
 void FileTask_Remove(struct Task *);
 void func_0896E640(void);
@@ -65,7 +65,7 @@ void FileTask_Update(void) {
             else if (t->flags & 0x10) ObjFile_CreateBufferEntry(t, t->data, t->flags, (int)t->size, t->heap);
             else ObjFile_CreatePackEntry(t, t->data, t->flags, (int)t->size, t->heap, t->f58, t->f5C);
             DList_Remove(&t->node);
-            func_088E416C(D_08B6C46C, t);
+            FixedPool_Return(D_08B6C46C, t);
             break;
         }
         case 0x32:

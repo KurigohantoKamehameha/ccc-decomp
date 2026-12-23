@@ -17,10 +17,10 @@ typedef struct {
 } Color;
 
 extern char D_089A832C[1];
-extern int func_088FD69C(void *, const char *);
-extern Part *func_088FD5D4(void *, int);
-extern int func_088FE7E0(void *, int);
-extern int func_088FE820(void *, int);
+extern int Model_FindMaterialLike(void *, const char *);
+extern Part *Model_GetTexture(void *, int);
+extern int Model_GetPaletteKind(void *, int);
+extern int Model_GetPaletteFormat(void *, int);
 extern void Palette_SetColor(int, int, int, int, int, int, int, int);
 
 extern int func_0880B5AC(Actor *);
@@ -31,16 +31,16 @@ void Actor_SetLegColor(Actor *actor, const Color *colors, int count)
         return;
     }
     void *resource = ((char *)&actor->resource);
-    int index = func_088FD69C(resource, D_089A832C);
+    int index = Model_FindMaterialLike(resource, D_089A832C);
     if (index < 0) {
         return;
     }
-    Part *part = func_088FD5D4(resource, index);
+    Part *part = Model_GetTexture(resource, index);
     if (!part || !part->mesh) {
         return;
     }
-    int first = func_088FE7E0(resource, index);
-    int second = func_088FE820(resource, index);
+    int first = Model_GetPaletteKind(resource, index);
+    int second = Model_GetPaletteFormat(resource, index);
     switch (func_0880B5AC(actor)) {
     case 0: {
         int colorIndex = 0;

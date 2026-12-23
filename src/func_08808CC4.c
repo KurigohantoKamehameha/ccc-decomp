@@ -6,7 +6,7 @@ typedef struct Node { struct Actor *actor; struct Node *next, *prev; } Node;
 typedef struct { Node head; char gap[0x1C04]; } Group;
 typedef struct { char pad[0x910]; Group groups[4]; } Manager;
 extern Manager g_ActorMgr;
-extern void func_088E419C(Node *, Node *);
+extern void DList_InsertBefore(Node *, Node *);
 void func_08808CC4(Actor *self)
 {
     unsigned int flags = self->flags;
@@ -27,7 +27,7 @@ void func_08808CC4(Actor *self)
                     if (prev != head)
                         DList_InsertAfter(((Node *)&prev->actor->node), insert);
                     else
-                        func_088E419C(head, insert);
+                        DList_InsertBefore(head, insert);
                     return;
                 }
                 node = node->next;

@@ -22,12 +22,12 @@ void FieldAsset_Create(int a);
 void FieldAsset_Destroy(void);
 int FieldModel_New(int *name, int a, int b, int c, float f);
 void FieldAsset_SetModel(int a, int b);
-int func_088F5D04(int *name, int a);
+int CollisionData_Load(int *name, int a);
 void FieldAsset_SetCollision(int a, int b);
 char *FieldAsset_GetModel(int a);
-void func_088E3C8C(char *p);
-void func_088E3D3C(char *p);
-void func_088E3D6C(char *p);
+void PaletteAnim_Update(char *p);
+void PaletteAnim_Apply(char *p);
+void PaletteAnim_Restore(char *p);
 Obj *FieldEffect_Attach(void *a, int b, int c, int d, float f);
 void BgField_SetCurrentModelScroll(int a, float f);
 void Field_ShowObjectiveBriefly(void);
@@ -138,7 +138,7 @@ int *ScriptOp_Field(Script *s)
     case 11: {
         int y = s->pc[2];
         s->pc += 3;
-        FieldAsset_SetCollision(func_088F5D04(s->pc, 0), y);
+        FieldAsset_SetCollision(CollisionData_Load(s->pc, 0), y);
         SKIP();
         break;
     }
@@ -146,19 +146,19 @@ int *ScriptOp_Field(Script *s)
         break;
     case 13: {
         char *o = FieldAsset_GetModel(s->pc[2]);
-        if (o) func_088E3C8C(o + 0x70);
+        if (o) PaletteAnim_Update(o + 0x70);
         s->pc += 3;
         break;
     }
     case 14: {
         char *o = FieldAsset_GetModel(s->pc[2]);
-        if (o) func_088E3D3C(o + 0x70);
+        if (o) PaletteAnim_Apply(o + 0x70);
         s->pc += 3;
         break;
     }
     case 15: {
         char *o = FieldAsset_GetModel(s->pc[2]);
-        if (o) func_088E3D6C(o + 0x70);
+        if (o) PaletteAnim_Restore(o + 0x70);
         s->pc += 3;
         break;
     }

@@ -8,7 +8,7 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_088F0A54(int);
+void TexBank_SetUseEdram(int);
 void Field_SetArea(s32 arg0) {
     s32 temp_v0;
 
@@ -17,9 +17,9 @@ void Field_SetArea(s32 arg0) {
         if (temp_v0 != 0) {
             M2C_FIELD(temp_v0, s32 *, 0x50) = arg0;
             if ((arg0 == 0x20) || (arg0 == 0x21)) {
-                func_088F0A54(0);
+                TexBank_SetUseEdram(0);
             } else {
-                func_088F0A54(1);
+                TexBank_SetUseEdram(1);
             }
             M2C_FIELD(temp_v0, s32 *, 0x4C) = 1;
         }

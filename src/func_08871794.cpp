@@ -20,8 +20,8 @@ struct Advice {
 extern int Pak_PendingCount(void);
 extern void Advice_LoadAssets(Advice *);
 extern int Mob_Play(Animation *, int, int, int);
-extern void func_088E6D64(Animation *);
-extern void func_088E48E4(void *, int, int, int);
+extern void Mob_Update(Animation *);
+extern void Mob_UpdateParts(void *, int, int, int);
 
 static inline bool Advance()
 {
@@ -78,8 +78,8 @@ void func_08871794(Advice *advice)
             }
             break;
         }
-        func_088E6D64(advice->animation);
-        func_088E48E4(advice->animation->layout, 0, 0, 0);
+        Mob_Update(advice->animation);
+        Mob_UpdateParts(advice->animation->layout, 0, 0, 0);
         break;
     }
 }

@@ -17,21 +17,21 @@ typedef struct X { Z **list; char p4[4]; int f8; } X;
 typedef struct S { char p0[8]; E *e; X *x; char p10[0xEC - 0x10]; int fEC; int fF0; } S;
 
 void FieldAsset_UpdatePropColors(void);
-int func_088F5A40(int);
-void func_088E3C8C(void *);
-void func_088FBCA8(Sub *);
+int DesignData_GetModelCount(int);
+void PaletteAnim_Update(void *);
+void Model_Update(Sub *);
 void BgField_UpdateDungeonModels(S *s)
 {
     int i;
     if (g_GameState.f0) return;
     FieldAsset_UpdatePropColors();
     if (s->x) {
-        int n = func_088F5A40(s->x->f8);
+        int n = DesignData_GetModelCount(s->x->f8);
         Z **list = s->x->list;
         int j;
         for (j = 0; j < n; j++) {
             Z *z = list[j];
-            if (z && z->f0 && (*z->f0 & 0x1000)) func_088E3C8C(z->f70);
+            if (z && z->f0 && (*z->f0 & 0x1000)) PaletteAnim_Update(z->f70);
         }
     }
     for (i = 0; i < 5; i++) {
@@ -47,7 +47,7 @@ void BgField_UpdateDungeonModels(S *s)
                 sub->alpha = v * 255.0f;
             }
         }
-        func_088FBCA8(&s->e[i].sub);
+        Model_Update(&s->e[i].sub);
     }
     if (!g_GameState.f0) s->fEC += s->fF0;
 }

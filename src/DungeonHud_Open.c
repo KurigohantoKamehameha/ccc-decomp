@@ -10,8 +10,8 @@ extern void *g_DungeonHud;
 
 extern void DungeonHud_Ctor(void *hud);
 extern void DungeonHud_SetupLayout(void *hud);
-extern void func_088E4C00(void *layout, int id);
-extern void func_088E4E24(void *layout, const float *position);
+extern void Mob_SetPriority(void *layout, int id);
+extern void Mob_MoveRootParts(void *layout, const float *position);
 
 void DungeonHud_Open(void)
 {
@@ -32,18 +32,18 @@ void DungeonHud_Open(void)
     ResTable_Add(D_089BBD2C, 0x14);
 
     layout = LayoutRes_Get(0x29, 1);
-    func_088E4E24(layout, position);
+    Mob_MoveRootParts(layout, position);
     layout = LayoutRes_Get(0x29, 1);
     Mob_SetFrame(layout, 0x19);
     layout = LayoutRes_Get(0x29, 1);
-    func_088E4C00(layout, 6);
+    Mob_SetPriority(layout, 6);
 
     layout = LayoutRes_Get(0x2A, 1);
-    func_088E4E24(layout, position);
+    Mob_MoveRootParts(layout, position);
     layout = LayoutRes_Get(0x2A, 1);
     Mob_SetFrame(layout, 0x19);
     layout = LayoutRes_Get(0x2A, 1);
-    func_088E4C00(layout, 5);
+    Mob_SetPriority(layout, 5);
 
     hud = 0;
     memory = Mem_New(0x2740);

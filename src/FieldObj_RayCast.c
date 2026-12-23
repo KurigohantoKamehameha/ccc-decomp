@@ -1,7 +1,7 @@
 typedef struct Node { struct Obj *obj; struct Node *next; } Node;
 typedef struct Obj { char pad[0xEC]; unsigned int flags; char pad2[0x1DC - 0xF0]; int f1DC; void *f1E0; } Obj;
 extern char *g_FieldObjLists[1];
-int func_088F6320(void *, int, int, int, int, int, int);
+int Collision_RayCast(void *, int, int, int, int, int, int);
 int FieldObj_RayCast(int a, int b, int c, int d) {
     int i;
     for (i = 0; i < 4; i++) {
@@ -9,7 +9,7 @@ int FieldObj_RayCast(int a, int b, int c, int d) {
         Node *n;
         for (n = head->next; n != (Node *)(g_FieldObjLists[i] + 0x230); n = n->next) {
             Obj *o = n->obj;
-            if (o && !(o->flags & 0x10008) && o->f1DC && o->f1E0 && func_088F6320(o->f1E0, a, b, 4, c, d, 0)) return 1;
+            if (o && !(o->flags & 0x10008) && o->f1DC && o->f1E0 && Collision_RayCast(o->f1E0, a, b, 4, c, d, 0)) return 1;
 
         }
     }

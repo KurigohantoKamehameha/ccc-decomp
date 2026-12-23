@@ -2,7 +2,7 @@
 #include "game/protos.h"
 #include "game/obj_file.h"
 extern char D_089BE6B8[];
-int func_088F00D8(ObjFilePack *);
+int PackFile_GetCount(ObjFilePack *);
 void *memset(void *, int, unsigned int);
 ObjFileEntry *ObjFile_ResetPackRefs(ObjFileEntry *n, int u, void *data, unsigned int flags, int size, int heap, void *(*create)(int, int), void (*release)(void *))
 {
@@ -19,7 +19,7 @@ ObjFileEntry *ObjFile_ResetPackRefs(ObjFileEntry *n, int u, void *data, unsigned
     n->heap = heap;
     n->freeFn = release;
     n->pack.f0 = data;
-    n->pack.count = func_088F00D8(&n->pack);
+    n->pack.count = PackFile_GetCount(&n->pack);
     bytes = n->pack.count * 4;
     if ((flags & 0x20000) && create && release) n->packRefs = create(bytes, 16);
     else if (flags & 4) n->packRefs = Heap_NewTaggedOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x2B6);

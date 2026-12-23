@@ -3,7 +3,7 @@ typedef struct L { char p[0x84]; int n; It *it; char q[0xD0 - 0x8C]; int w; } L;
 typedef struct E { int a; int id; char p[0x14]; L *l; } E;
 int DialogBox_GetTextLayer(void);
 int DialogBox_GetFrameLayer();
-void func_088E4AC0(L *, int, float, float);
+void Mob_Draw(L *, int, float, float);
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 int RenderTask_DrawDialogMob(void *o, E *e)
 {
@@ -18,6 +18,6 @@ int RenderTask_DrawDialogMob(void *o, E *e)
     if (b > 0) w = MAX(w, b);
     l->w = w;
     for (i = 0; i < l->n; i++) l->it[i].state = 8;
-    func_088E4AC0(l, 0, 0.0f, 0.0f);
+    Mob_Draw(l, 0, 0.0f, 0.0f);
     return r;
 }

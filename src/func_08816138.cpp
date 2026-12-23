@@ -28,7 +28,7 @@ extern FList *g_FieldObjLists[4];
 int Field_HasFlag(int);
 void Actor_GetPos(Actor *, V *);
 void Actor_SetPosVec(Actor *, const V *);
-int func_088F4128(const V *, const V *, float, float, float *);
+int Sphere_GetOverlap(const V *, const V *, float, float, float *);
 void func_08816138(void)
 {
     if (Field_HasFlag(0x10000000))
@@ -59,7 +59,7 @@ void func_08816138(void)
                     q = o->pos;
                     q.y = 0.0f;
                     pos.y = 0.0f;
-                    if (func_088F4128(&pos, &q, a->settings->radius, o->radius, &push)) {
+                    if (Sphere_GetOverlap(&pos, &q, a->settings->radius, o->radius, &push)) {
                         Sub(n, pos, q);
                         dir = n;
                         Nrm(n, dir);

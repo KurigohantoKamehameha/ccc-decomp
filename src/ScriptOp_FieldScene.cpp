@@ -31,7 +31,7 @@ extern "C" void Field_SetPointNames(char *p);
 extern "C" void BgField_SetCurrentShapeVisible(int a, int *pc, unsigned char b);
 extern "C" void func_08961AF0(int a, int b);
 extern "C" void *BgField_GetDesign(void);
-extern "C" void *func_088F5B60(void *a, int b);
+extern "C" void *DesignData_FindStartMarker(void *a, int b);
 extern "C" void *BgField_GetNavigation(void);
 extern "C" int NavGrid_GetDistance(void *a, void *b, void *c);
 extern "C" void BgField_SetLightBox(char *p);
@@ -48,19 +48,19 @@ extern "C" void *FieldAsset_GetProp(int i);
 extern "C" void FieldModel_PlayAnim(void *a, int b, int c);
 extern "C" Pos *BgField_GetLight(void);
 extern "C" Ent *BgField_GetModels(void);
-extern "C" Copy4 *func_088F5CA0(void *a, int b);
+extern "C" Copy4 *DesignData_FindMarkerByData(void *a, int b);
 extern "C" Shape *AreaShape_FindByShape(Copy4 *a);
 extern "C" void Field_ChangeArea(int a);
 extern "C" void Field_Unload(void);
 extern "C" int Treasure_Open(Script *s, int a);
 extern "C" ObjList *BgField_GetMap(void);
-extern "C" int func_088F5A40(void *a);
-extern "C" void FieldModel_SetMaterialColor(Named *o, int a, int b, int c, int d, int e, float f);
+extern "C" int DesignData_GetModelCount(void *a);
+extern "C" void FieldModel_SetPaletteAnim(Named *o, int a, int b, int c, int d, int e, float f);
 extern "C" int FieldAsset_GetPropCount(void);
 extern "C" void FieldAsset_SetPropColor(int i, int a, int b, int c, int d, int e, float f);
 extern "C" void func_08965D60(int i, int a);
 extern "C" void ScreenFilter_Set(char *p);
-extern "C" void BgField_StartCurrentMaterialColor(int a, int *name, int b, int c, int d, int e, float f);
+extern "C" void BgField_StartCurrentPaletteAnim(int a, int *name, int b, int c, int d, int e, float f);
 extern "C" void BgField_StartCurrentModelFade(int a, int b, float c, float d);
 extern "C" int ObjFile_FindDataByName(int *pc, int a, int b);
 extern "C" int TexBank_Load(int *name, int a, int b);
@@ -194,8 +194,8 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 19: {
         void *p1, *p2;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        p1 = func_088F5B60(BgField_GetDesign(), *a);
-        p2 = func_088F5B60(BgField_GetDesign(), *b);
+        p1 = DesignData_FindStartMarker(BgField_GetDesign(), *a);
+        p2 = DesignData_FindStartMarker(BgField_GetDesign(), *b);
         if (p1 && p2) {
             r = NavGrid_GetDistance(BgField_GetNavigation(), p1, p2);
             s->res = r;
@@ -363,8 +363,8 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         Copy4 *d, *src;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         l = BgField_GetDesign();
-        d = func_088F5CA0(l, *a);
-        if (d && (src = (Copy4 *)func_088F5B60(l, *b)) != 0) {
+        d = DesignData_FindMarkerByData(l, *a);
+        if (d && (src = (Copy4 *)DesignData_FindStartMarker(l, *b)) != 0) {
             Shape *sh;
             *d = *src;
             sh = AreaShape_FindByShape(d);
@@ -413,13 +413,13 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 46: {
         int i;
         if (BgField_GetMap()) {
-            int n = func_088F5A40(BgField_GetMap()->f8);
+            int n = DesignData_GetModelCount(BgField_GetMap()->f8);
             Named **lst = BgField_GetMap()->items;
             int j;
             for (j = 0; j < n; j++) {
                 if (lst[j] && lst[j]->f0 && strcmp(lst[j]->name, (const char *)(s->pc + 7)) == 0) {
                     int *p = s->pc;
-                    FieldModel_SetMaterialColor(lst[j], p[1], p[2], p[3], p[4], p[5], ((float *)p)[6]);
+                    FieldModel_SetPaletteAnim(lst[j], p[1], p[2], p[3], p[4], p[5], ((float *)p)[6]);
                     break;
                 }
             }
@@ -474,7 +474,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 52: {
         int *p = Script_ReadOpOperand(s, s->pc, &a);
         s->pc = p;
-        BgField_StartCurrentMaterialColor(*a, p + 5, p[0], p[1], p[2], p[3], ((float *)p)[4]);
+        BgField_StartCurrentPaletteAnim(*a, p + 5, p[0], p[1], p[2], p[3], ((float *)p)[4]);
         SKIPAT(5);
         break;
     }

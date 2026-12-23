@@ -13,7 +13,7 @@ Scr *Field_GetScript(void);
 int BgField_GetDesign(void);
 int Field_IsActive(void);
 void func_08807764(Me *);
-int func_088F420C(const Vec3A *, const Vec3A *, float, float);
+int Sphere_Overlaps(const Vec3A *, const Vec3A *, float, float);
 int Shape_ContainsPoint(const Vec3A *, Shape *, const Vec3A *);
 Shape *FieldTrigger_GetZone(void);
 void FieldTrigger_SetZone(Shape *);
@@ -57,7 +57,7 @@ void func_0882BB00(Me *s)
         if (o->f8 && (o->f8->fade.from.v & 0x10000))
             continue;
         if (!(0x80 & sh->f2C)) {
-            if (!func_088F420C(&p, pos, 0.0f, 15.0f))
+            if (!Sphere_Overlaps(&p, pos, 0.0f, 15.0f))
                 continue;
         }
         if (!Shape_ContainsPoint(pos, sh, &p))

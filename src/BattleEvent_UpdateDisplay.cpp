@@ -16,7 +16,7 @@ extern "C" {
 #include "game/battle.h"
 void func_0884368C(EventState *, int, int);
 int func_088400DC(int, int);
-void func_088E3674(int);
+void RenderQueue_Select(int);
 void func_088400B4(int);
 void Layout_Draw(void *);
 void func_0883E108(void *);
@@ -28,7 +28,7 @@ void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
         func_0884368C(state, 4, 1);
         ((EventActor *)state->id)->Draw();
         if (submit && func_088400DC(state->kind, state->unitKind)) {
-            func_088E3674(1);
+            RenderQueue_Select(1);
             int actor = state->id;
             DrawCommand *cmd = (DrawCommand *)*D_08B64DE0;
             cmd->op = 27;

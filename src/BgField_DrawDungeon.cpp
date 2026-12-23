@@ -14,15 +14,15 @@ extern int D_08A27468;
 void func_0882C4F0(int, int);
 void BgField_ApplyFog(Field *);
 int func_089620A8(void);
-void func_088E3D3C(void *);
-void func_088E3D6C(void *);
+void PaletteAnim_Apply(void *);
+void PaletteAnim_Restore(void *);
 void Model_DrawSorted(Part *);
 void Model_DrawLists(Part *);
 void FieldAsset_ApplyPropColors(Map *);
 void FieldAsset_RestorePropColors(void);
-int func_088F5A40(void *);
+int DesignData_GetModelCount(void *);
 int Field_HasFlag(int);
-void func_088E3674(int);
+void RenderQueue_Select(int);
 void func_0895DD50(void);
 void func_08817378(void);
 void ScreenFx_DrawWave(void);
@@ -61,23 +61,23 @@ void BgField_DrawDungeon(Field *o) {
             Act **next;
             a = *it; next = it + 1; fl = a->flags;
             if (!(fl & 1) || (fl & 0x20)) { it = next; continue; }
-            func_088E3D3C(a->prof);
+            PaletteAnim_Apply(a->prof);
             a = *it; p = &a->part; m = p->mdl;
             if (m) { if (m->flags & 1) Model_DrawSorted(p); else Model_DrawLists(p); a = *it; }
-            func_088E3D6C(a->prof);
+            PaletteAnim_Restore(a->prof);
             it = next;
         }
         if (o->map) {
             int n, i;
             Ent **e;
             FieldAsset_ApplyPropColors(o->map);
-            n = func_088F5A40(o->map->f8);
+            n = DesignData_GetModelCount(o->map->f8);
             e = o->map->items;
-            for (i = 0; i < n; i++) if (On(e[i])) func_088E3D3C(e[i]->prof);
-            for (i = 0; i < n; i++) if (On(e[i])) func_088E3D6C(e[i]->prof);
+            for (i = 0; i < n; i++) if (On(e[i])) PaletteAnim_Apply(e[i]->prof);
+            for (i = 0; i < n; i++) if (On(e[i])) PaletteAnim_Restore(e[i]->prof);
             FieldAsset_RestorePropColors();
         }
-        if (Field_HasFlag(0x200)) { func_088E3674(1); Call(func_0895DD50, 0); }
+        if (Field_HasFlag(0x200)) { RenderQueue_Select(1); Call(func_0895DD50, 0); }
         else func_08817378();
         if (func_089620A8()) ScreenFx_DrawWave();
     }

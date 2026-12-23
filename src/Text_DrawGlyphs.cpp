@@ -48,13 +48,13 @@ extern struct Font D_08B69B38;
 extern struct Font D_08B69B48;
 struct Img *TexBank_GetImage(int);
 struct Tex *TexBank_Get(int);
-void func_088EE444(struct Img *, int, int);
+void Gfx_BindTexture(struct Img *, int, int);
 int Text_Parse(const char *, int, int, int, int, int *, int *, int, int *, int *, int);
 void sceGuTexFilter(int, int);
-int func_088EC3C8(struct TextObj *, struct Font *, int, int, int, const char *, const char *, int, float, float, int, int);
+int Text_DrawFontGlyphs(struct TextObj *, struct Font *, int, int, int, const char *, const char *, int, float, float, int, int);
 int atoi(const char *);
-int func_088E3EAC(struct Font *, short);
-void *func_088E766C(unsigned int);
+int GlyphMap_FindIndex(struct Font *, short);
+void *Gfx_UseTexture(unsigned int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 #define SJIS(c) (((c) >= 0x81 && (c) < 0xA0) || ((c) >= 0xE0 && (c) < 0xFD))
 #define CENTER(line) \
@@ -82,7 +82,7 @@ int Text_DrawGlyphs(struct TextObj *o) {
     img = TexBank_GetImage(o->f1C);
     tex = TexBank_Get(o->f1C >> 16);
     if (!tex || !img) return 0;
-    func_088EE444(img, o->f18, -1);
+    Gfx_BindTexture(img, o->f18, -1);
     p = o->f48;
     line = 0;
     bank = o->f1C >> 16;
@@ -187,7 +187,7 @@ w = cw; h = ch;
                             span += unit;
                         }
                     }
-                    if (!(o->f28 & 0x40)) func_088EC3C8(o, rfont, rcols, rrows, rtotal, ruby, p - 1, n, rx, ry - (float)ch - 10.0f, drawn, span);
+                    if (!(o->f28 & 0x40)) Text_DrawFontGlyphs(o, rfont, rcols, rrows, rtotal, ruby, p - 1, n, rx, ry - (float)ch - 10.0f, drawn, span);
                     p = next;
                     ruby = 0;
                     draw = 0;
@@ -261,11 +261,11 @@ w = cw; h = ch;
             if (icon != -1) {
                 code = total * tex->base + icon - cols * 2;
             } else {
-int c = (unsigned char)*p; code = c << 8; if (SJIS(c)) { code |= (unsigned char)p[1]; code = func_088E3EAC(font, code); } else { short k = code; code = func_088E3EAC(font, k); }
+int c = (unsigned char)*p; code = c << 8; if (SJIS(c)) { code |= (unsigned char)p[1]; code = GlyphMap_FindIndex(font, code); } else { short k = code; code = GlyphMap_FindIndex(font, k); }
             }
             if (code != -1) {
                 if (drawn >= o->f20) break;
-                int page = code / total; if (func_088E766C(o->f1C >> 16 << 16 | page)) {
+                int page = code / total; if (Gfx_UseTexture(o->f1C >> 16 << 16 | page)) {
                     int cell = code % total;
                     int cx = cell % cols;
                     int cy = cell / cols;

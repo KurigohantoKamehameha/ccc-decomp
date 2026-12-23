@@ -11,7 +11,7 @@ extern "C" {
 #endif
 s32 func_08840100(s32);
 M2C_UNK func_0884151C(void *, s32, M2C_UNK);
-s32 func_088FD444(s32);
+s32 Model_IsMotionDone(s32);
 
 void func_08844504(void *arg0) {
     s32 temp_a0;
@@ -20,7 +20,7 @@ void func_08844504(void *arg0) {
 
     temp_s2 = M2C_FIELD(arg0, s32 *, 0x9C);
     var_s1 = temp_s2;
-    if ((func_08840100(var_s1) == 0) && (func_088FD444(M2C_FIELD(arg0, s32 *, 0) + 0x3F0) != 0)) {
+    if ((func_08840100(var_s1) == 0) && (Model_IsMotionDone(M2C_FIELD(arg0, s32 *, 0) + 0x3F0) != 0)) {
         temp_a0 = M2C_FIELD(arg0, s32 *, 0x50);
         switch (temp_a0) {
         case 6:

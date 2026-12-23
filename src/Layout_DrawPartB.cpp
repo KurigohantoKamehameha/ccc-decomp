@@ -20,7 +20,7 @@ void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
 void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
 Img *TexBank_GetImage(int);
 int Gfx_DrawPoly(float, float, Vtx *, int, int, int, int, int);
-int func_088E859C(float, float, Vtx *, int, int, int, int, int);
+int Gfx_DrawTriangle(float, float, Vtx *, int, int, int, int, int);
 }
 inline Vec2WA ToCam(float x, float y) { Vec2WA r; r.x = x - D_08A297A0->x; r.y = y - D_08A297A0->y; return r; }
 #define TOVIEW(E, M) \
@@ -128,9 +128,9 @@ int Layout_DrawPartB(Obj *o, Entry *e, int color, int no, float x, float y)
                 v[i].color = color;
             }
             SPOS(0, 4) SPOS(1, 5) SPOS(2, 7) SUV(0, 4) SUV(1, 5) SUV(2, 7)
-            func_088E859C(x, y, v, e->a, e->b, id, o->layer, e->pri);
+            Gfx_DrawTriangle(x, y, v, e->a, e->b, id, o->layer, e->pri);
             SPOS(0, 3) SPOS(1, 4) SPOS(2, 6) SUV(0, 3) SUV(1, 4) SUV(2, 6)
-            func_088E859C(x, y, v, e->a, e->b, id, o->layer, e->pri);
+            Gfx_DrawTriangle(x, y, v, e->a, e->b, id, o->layer, e->pri);
             SPOS(0, 0) SPOS(1, 1) SPOS(2, 3) SPOS(3, 4) SUV(0, 0) SUV(1, 1) SUV(2, 3) SUV(3, 4)
             Gfx_DrawPoly(x, y, v, e->a, e->b, id, o->layer, e->pri);
             SPOS(0, 1) SPOS(1, 2) SPOS(2, 4) SPOS(3, 5) SUV(0, 1) SUV(1, 2) SUV(2, 4) SUV(3, 5)

@@ -21,7 +21,7 @@ int func_088A2B1C(void);
 void func_088BA104(Sub *, int, Vec2W *);
 Color func_088BA054(Sub *, int);
 void func_088B9680(Inner *);
-void func_088E4AC0(void *, int, float, float);
+void Mob_Draw(void *, int, float, float);
 void DayResult_DrawStats(Obj *);
 void DayResult_Draw(Obj *o) {
     if (func_088A2AE0(o)) {
@@ -35,7 +35,7 @@ void DayResult_Draw(Obj *o) {
         o->f50.color = (((c.c >> 24) & 0xFF) << 24) | (((cur >> 16) & 0xFF) << 16) | (((cur >> 8) & 0xFF) << 8) | (cur & 0xFF);
         func_088B9680(&o->f50);
     }
-    func_088E4AC0(o->f48->f4, 0, 0.0f, 0.0f);
+    Mob_Draw(o->f48->f4, 0, 0.0f, 0.0f);
     if (o->fA4 > 0 && o->fA4 < 2) {
         DayResult_DrawStats(o);
     }

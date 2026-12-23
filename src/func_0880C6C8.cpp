@@ -4,7 +4,7 @@ struct Mat { Vec4A r[4]; };
 
 extern "C" {
 void func_0880BC98(Actor *, int); int BgField_Get(void); int BgField_IsHidden(int); void Actor_GetPos(Actor *, Vec4A *); int Flag_Get(int); float Motion_GetLength(void *);
-void func_088FCF98(void *, int, Mat *); void func_0880CB60(Actor *, int, int); void func_0880A74C(Actor *, int);
+void Model_GetWorldMatrixById(void *, int, Mat *); void func_0880CB60(Actor *, int, int); void func_0880A74C(Actor *, int);
 }
 inline float Length(void *m) { return Motion_GetLength(m); }
 inline float Left(const Actor *a) { if (!a->resource.motion) return 0.0f; if (!(a->resource.frame < Length(a->resource.motion))) return 0.0f; return Length(a->resource.motion) - a->resource.frame; }
@@ -35,7 +35,7 @@ extern "C" void func_0880C6C8(Actor *a, int arg)
                 step = 1;
         }
         if (!step) {
-            func_088FCF98(((char *)&a->resource), 0x10, &m);
+            Model_GetWorldMatrixById(((char *)&a->resource), 0x10, &m);
             int x400000 = a->stateFlags & 0x400000;
             h = __builtin_allegrex_abs_s(spos.y - (3 + m.r)->y + a->fA90);
             if (!(x400000)) {
@@ -59,7 +59,7 @@ extern "C" void func_0880C6C8(Actor *a, int arg)
                     step = 1;
                 }
             }
-            func_088FCF98(((char *)&a->resource), 0x13, &m);
+            Model_GetWorldMatrixById(((char *)&a->resource), 0x13, &m);
             h = __builtin_allegrex_abs_s(spos.y - m.r[3].y + a->fA90);
             if (!(0x800000 & a->stateFlags)) {
                 lim = 0.05f;

@@ -3,8 +3,8 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
-int func_088F80EC();
-int func_088FB558();
+int MotionPak_Release();
+int Model_RemoveMotion();
 
 void func_0883DC68(int *param_1)
 
@@ -18,13 +18,13 @@ void func_0883DC68(int *param_1)
     iVar2 = 0;
     if (iVar3 < *(int *)(iVar1 + 8)) {
       do {
-        func_088FB558(*(undefined4 *)*param_1,*(int *)(iVar1 + 4) + iVar2);
+        Model_RemoveMotion(*(undefined4 *)*param_1,*(int *)(iVar1 + 4) + iVar2);
         iVar1 = param_1[1];
         iVar3 = iVar3 + 1;
         iVar2 = iVar2 + 8;
       } while (iVar3 < *(int *)(iVar1 + 8));
     }
-    func_088F80EC();
+    MotionPak_Release();
   }
   return;
 }

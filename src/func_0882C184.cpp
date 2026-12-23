@@ -17,7 +17,7 @@ extern GS g_GameState;
 extern Cam *D_08A27468;
 void func_088312C4(Cam *); void func_0882EF60(Cam *); void func_0882E338(Cam *); void func_0882EC90(Cam *); void func_0882E420(Cam *); void func_08832138(Cam *);
 void func_0882EDA0(Cam *); void func_08832AA0(Cam *); void func_0882F2A0(Cam *); void func_0882C4F0(Cam *, int); void func_08830CB4(Cam *); void func_0882E260(Cam *); void func_0882E2A8(Cam *); void func_0882E088(Cam *);
-void func_088F2104(void *, char *, float *, char *, float, unsigned char);
+void CamAnim_Apply(void *, char *, float *, char *, float, unsigned char);
 void func_0882C544(Cam *, float); void func_0882E114(Cam *, float);
 void func_0882C184(Cam *o)
 {
@@ -37,7 +37,7 @@ void func_0882C184(Cam *o)
 
         if (o->f55C && !o->f560) {
             o->f558 += o->f584;
-            func_088F2104(o->f55C, o->f50, &o->f558, o->f570, o->f580, o->f561);
+            CamAnim_Apply(o->f55C, o->f50, &o->f558, o->f570, o->f580, o->f561);
         }
         D_08A27468->SetEye(t, &o->f70);
         D_08A27468->SetAt(t, &o->f80);

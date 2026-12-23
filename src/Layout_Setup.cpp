@@ -5,7 +5,7 @@ struct Mob { int f0; void *f4; char p[0x1C]; int f24; };
 struct Layout { int Frames() { if (mob) f28 = mob->f24; return 0; } void Set(int a, int b) { f10 = a; f14 = b; } Mob *mob; int f4, f8, fC, f10, f14, f18; Part *f1C; Bind *f20; int f24, f28; char p2C[0x24]; unsigned char f50; };
 extern "C" {
 void Layout_Release(Layout *); void *func_088B9964(int, int, unsigned char, unsigned char); bool func_088B9A04(Layout *, int, int); int func_088B9A70(Layout *, void *, int);
-int func_088E4D40(void *); int func_088B8228(Layout *); int func_088E4F40(void *, int, int); void *__vec_new(void *, int, int, void *);
+int Mob_GetPartCount(void *); int func_088B8228(Layout *); int Mob_GetPartImage(void *, int, int); void *__vec_new(void *, int, int, void *);
 void LayoutPart_Ctor(void); void LayoutBind_Ctor(void);
 void Layout_Setup(Layout *l, int id, int name, int n, unsigned char reset, unsigned char load)
 {
@@ -27,7 +27,7 @@ void Layout_Setup(Layout *l, int id, int name, int n, unsigned char reset, unsig
     l->f50 = load;
     if (l->mob)
         l->f28 = l->mob->f24;
-    l->f24 = func_088E4D40(l->mob->f4);
+    l->f24 = Mob_GetPartCount(l->mob->f4);
     if (l->f24 <= 0)
         return;
     l->f1C = (Part *)__vec_new(0, l->f24, 0x30, (void *)LayoutPart_Ctor);
@@ -36,7 +36,7 @@ void Layout_Setup(Layout *l, int id, int name, int n, unsigned char reset, unsig
             l->f1C[i].f28 = 0x20;
             V z(0.0f, 0.0f, 0.0f);
             l->f1C[i].pos = z;
-            l->f1C[i].f10 = func_088E4F40(l->mob->f4, i, func_088B8228(l));
+            l->f1C[i].f10 = Mob_GetPartImage(l->mob->f4, i, func_088B8228(l));
             l->f1C[i].f20 = 0;
             l->f1C[i].f2C = 0xFF;
             l->f1C[i].f2D = 0;

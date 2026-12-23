@@ -70,11 +70,11 @@ extern "C" char *strstr(const char *, const char *);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" int FieldObj_FindScriptEntry(int, const char *, int *, int *);
 extern "C" void *BgField_GetDesign(void);
-extern "C" int func_088F5A40(void *);
-extern "C" char *func_088F5A88(void *, int);
+extern "C" int DesignData_GetModelCount(void *);
+extern "C" char *DesignData_GetModel(void *, int);
 extern "C" void **BgField_GetMap(void);
 extern "C" int FieldModel_AcquireInstance(void *);
-extern "C" FO *func_088E0174(int, int, int, Vec3WA *, Vec3WA *, Vec3WA *, int, int);
+extern "C" FO *FieldObj_New(int, int, int, Vec3WA *, Vec3WA *, Vec3WA *, int, int);
 extern "C" void func_08961680(FO *, int);
 extern "C" void FieldObj_IsBarrier(FO *);
 extern "C" void *FieldAsset_GetProp(int);
@@ -83,22 +83,22 @@ extern "C" void FieldObj_ClearFlagsByName(int *, int);
 extern "C" int FieldModel_New(int *, int, int, int, float);
 extern "C" void FieldModel_Delete(FO *);
 extern "C" void FieldModel_ReleaseInstance(FO *, int);
-extern "C" void func_088FCFEC(R *, float);
+extern "C" void Model_SetScale(R *, float);
 extern "C" void *Actor_FindByKind(int);
 extern "C" void Actor_GetPos(void *, Vec3WA *);
 extern "C" void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
 extern "C" float Vfpu_Sqrtf(float);
-extern "C" void func_088FCBF0(R *, int, Mat4A *);
-extern "C" void func_088FC788(R *, Vec3 *, Vec3 *);
+extern "C" void Model_GetBoneWorldMatrix(R *, int, Mat4A *);
+extern "C" void Model_GetBounds(R *, Vec3 *, Vec3 *);
 extern "C" void Vfpu_Mat4Identity(Mat4A *);
 extern "C" void func_08998CAC(Mat4A *, Mat4A *, Vec4A *);
-extern "C" float func_088F3EC0(Vec3WA *, Vec3 *, Vec3 *, Mat4A *);
-extern "C" void func_088FBD38(R *);
-extern "C" void func_088FBE10(R *);
+extern "C" float Box_GetDistance(Vec3WA *, Vec3 *, Vec3 *, Mat4A *);
+extern "C" void Model_UpdateAnims(R *);
+extern "C" void Model_UpdateTweens(R *);
 extern "C" float func_0882E0DC(Cm *);
 extern "C" Mat4A *func_0882E0F8(Cm *);
 extern "C" void sceVfpuMatrix4RotY(Mat4A *, float, Mat4A *);
-extern "C" void func_088FBC30(R *);
+extern "C" void Model_BuildMatrix(R *);
 extern "C" void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 extern "C" Task *EffectSystem_Create(int, int);
 extern "C" void *AreaShape_FindByFieldObj(FO *);
@@ -116,13 +116,13 @@ extern "C" float Actor_GetYaw(void *);
 extern "C" float func_08988F74(float);
 extern "C" float func_08988E4C(float);
 extern "C" void *Mem_New(int);
-extern "C" void func_088F91A8(void *, Vec3WA *, int, int, float);
+extern "C" void TrailTask_Ctor(void *, Vec3WA *, int, int, float);
 extern "C" void *FieldAsset_GetModel(int);
 extern "C" int FieldModel_NewInstance(void *);
-extern "C" void FieldModel_SetMaterialColor(void *, int, int, int, int, int, float);
-extern "C" void func_088E3C8C(void *);
-extern "C" void func_088E3D3C(void *);
-extern "C" void func_088E3D6C(void *);
+extern "C" void FieldModel_SetPaletteAnim(void *, int, int, int, int, int, float);
+extern "C" void PaletteAnim_Update(void *);
+extern "C" void PaletteAnim_Apply(void *);
+extern "C" void PaletteAnim_Restore(void *);
 extern "C" void FieldObj_UpdateAll(void);
 extern "C" void FieldObj_UpdateManual(void);
 extern "C" void func_088DB928(int *, float);
@@ -200,18 +200,18 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         FO *o = 0;
         Vec3WA *ps = &sc;
         if (FieldObj_FindScriptEntry(-1, (const char *)(p + 6), &au0, &au1)) {
-            o = func_088E0174(g_FieldObjLists[*a], au0, au1, &pos, ps, &rot, 0, 0);
+            o = FieldObj_New(g_FieldObjLists[*a], au0, au1, &pos, ps, &rot, 0, 0);
             strcpy(o->name, (char *)s->pc + 0x18);
         } else if (BgField_GetDesign()) {
             int i;
-            int n = func_088F5A40(BgField_GetDesign());
+            int n = DesignData_GetModelCount(BgField_GetDesign());
             for (i = 0; i < n; i++) {
-                if (strstr(func_088F5A88(BgField_GetDesign(), i), (char *)s->pc + 0x18)) break;
+                if (strstr(DesignData_GetModel(BgField_GetDesign(), i), (char *)s->pc + 0x18)) break;
             }
             if (i != n) {
                 void **l = BgField_GetMap();
                 if (l && *l) {
-                    o = func_088E0174(g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0, FieldModel_AcquireInstance(((void **)*l)[i]));
+                    o = FieldObj_New(g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0, FieldModel_AcquireInstance(((void **)*l)[i]));
                     func_08961680(o, i);
                     strcpy(o->name, (char *)s->pc + 0x18);
                     FieldObj_IsBarrier(o);
@@ -255,7 +255,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         void *e = FieldAsset_GetProp(*b);
         if (e) {
             FieldObj_FindScriptEntry(-1, (const char *)e + 4, &u0, &u1);
-            FO *f = func_088E0174(g_FieldObjLists[*a], u0, u1, &pos, ps, &rot, 0, FieldModel_AcquireInstance(e));
+            FO *f = FieldObj_New(g_FieldObjLists[*a], u0, u1, &pos, ps, &rot, 0, FieldModel_AcquireInstance(e));
             if (f) strcpy(f->name, (const char *)e + 4);
             o = f;
         }
@@ -312,7 +312,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         R *r = (R *)*a;
         SetPos(r, &G->pos);
         SetRot(r, &G->rx);
-        func_088FCFEC(r, G->f180 * 0.1f);
+        Model_SetScale(r, G->f180 * 0.1f);
         SetAlpha(r, G->a1AC);
         if (G->f4C) *G->f4C = r;
         G->f1F4 = r->f1E0;
@@ -340,15 +340,15 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             cp = q;
         }
         if (r) {
-            func_088FCBF0(r, 0, &m);
+            Model_GetBoneWorldMatrix(r, 0, &m);
             tt.x = m.m[12];
             tt.y = m.m[13];
             tt.z = m.m[14];
             tt.w = 1.0f;
-            func_088FC788(r, &v0, &av1);
+            Model_GetBounds(r, &v0, &av1);
             Vfpu_Mat4Identity(&m);
             func_08998CAC(&m, &m, &tt);
-            d = func_088F3EC0(&cp, &v0, &av1, &m);
+            d = Box_GetDistance(&cp, &v0, &av1, &m);
         } else {
             Vec3WA st;
             SubTo(st, G->pos, cp);
@@ -379,25 +379,25 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         Mat4A m;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         R *r = (R *)*a;
-        func_088FBD38(r);
-        func_088FBE10(r);
+        Model_UpdateAnims(r);
+        Model_UpdateTweens(r);
         if (G->fEC & 0x2000) {
             Mat4A *dst = &r->m40;
             Mat4A *cam = func_0882E0F8(D_08A27468);
-            func_088FBC30(r);
+            Model_BuildMatrix(r);
             Vfpu_Mat4Mul(dst, dst, cam);
         } else if (G->fEC & 0x4000) {
             Mat4A *dst = &r->m40;
             Vfpu_Mat4Identity(&m);
             sceVfpuMatrix4RotY(&m, -func_0882E0DC(D_08A27468), &m);
-            func_088FBC30(r);
+            Model_BuildMatrix(r);
             Vfpu_Mat4Mul(dst, dst, &m);
         }
         break;
     }
     case 19:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_088FBC30((R *)*a);
+        Model_BuildMatrix((R *)*a);
         break;
     case 20: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -499,7 +499,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             rot.x = D_08B5D290.rot.x;
             rot.y = D_08B5D290.rot.y;
             rot.z = D_08B5D290.rot.z;
-            FO *f = func_088E0174(g_FieldObjLists[*(int *)((char *)D_08B5D290.player + 0x18)], *(int *)((char *)D_08B5D290.player + 0x10) + 10, *a, &pos, ps, &rot, 0, 0);
+            FO *f = FieldObj_New(g_FieldObjLists[*(int *)((char *)D_08B5D290.player + 0x18)], *(int *)((char *)D_08B5D290.player + 0x10) + 10, *a, &pos, ps, &rot, 0, 0);
             if (f) {
                 f->f1B8 = (Act *)D_08B5D290.player;
                 f->fEC |= 0x20000000;
@@ -563,7 +563,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         void *r = 0;
         void *m = Mem_New(0x280);
         if (m) {
-            func_088F91A8(m, &G->pos, *a, *b, *fc);
+            TrailTask_Ctor(m, &G->pos, *a, *b, *fc);
             r = m;
         }
         s->res2 = s->res = (int)r;
@@ -597,22 +597,22 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         void *e = FieldAsset_GetModel(*a);
         int *p = s->pc;
-        FieldModel_SetMaterialColor(e, p[0], p[1], p[2], p[3], p[4], ((float *)p)[5]);
+        FieldModel_SetPaletteAnim(e, p[0], p[1], p[2], p[3], p[4], ((float *)p)[5]);
         s->pc += 6;
         break;
     }
     case 30:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (*a) func_088E3C8C((char *)*a + 0x70);
+        if (*a) PaletteAnim_Update((char *)*a + 0x70);
         break;
     case 31:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (*a) func_088E3D3C((char *)*a + 0x70);
+        if (*a) PaletteAnim_Apply((char *)*a + 0x70);
         break;
     case 32:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (*a) {
-            func_088E3D6C((char *)*a + 0x70);
+            PaletteAnim_Restore((char *)*a + 0x70);
         }
         break;
     case 33:
@@ -766,8 +766,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         if (r) {
             float d = 0.0f;
             if (s->pc[3] < 2 && s->pc[3] >= 0) d = ((float *)s->pc)[4];
-            func_088FBD38(r);
-            func_088FBE10(r);
+            Model_UpdateAnims(r);
+            Model_UpdateTweens(r);
             G->a1AC = G->a1AC - d;
             if (G->a1AC > 0.0f) {
                 SetAlpha(r, G->a1AC);
@@ -856,7 +856,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
                 if (!(v < Motion_GetLength(r->f80))) v = Motion_GetLength(r->f80);
                 r->f10C = v;
                 SetHide(r, false);
-                func_088FBD38(r);
+                Model_UpdateAnims(r);
                 SetHide(r, true);
             }
         }

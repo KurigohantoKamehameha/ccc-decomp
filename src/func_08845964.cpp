@@ -9,13 +9,13 @@ struct Battle { char p0[0x3FC]; unsigned char f3FC[4]; };
 Battle *Battle_Get(void);
 extern char D_089B0AFC[1], D_089B0B04[1];
 void func_08844504(S *); void func_088441B0(S *); void func_08842AEC(S *);
-void func_088FDE00(int *, char *, unsigned char);
+void Model_SetShapeAlphaByName(int *, char *, unsigned char);
 void Layout_Update(int *);
 int func_0884BE5C(int, void *); int func_0884BF5C(int);
 void func_08842C6C(S *, int, int, int, void *, void *);
 void func_088673F8(S *, int, void *, void *);
 void func_0883E014(void);
-void func_088FCF98(int *, int, Mat4A *);
+void Model_GetWorldMatrixById(int *, int, Mat4A *);
 void Mat4_Set(Mat4A *, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
 void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 void func_0883DE94(int, Mat4A *);
@@ -71,8 +71,8 @@ void func_08845964(S *s)
                     case 0x95:
                     case 0x96:
                     case 0x97:
-                        func_088FDE00(&s->f0->m0, D_089B0AFC, c);
-                        func_088FDE00(&s->f0->m0, D_089B0B04, c);
+                        Model_SetShapeAlphaByName(&s->f0->m0, D_089B0AFC, c);
+                        Model_SetShapeAlphaByName(&s->f0->m0, D_089B0B04, c);
                     }
                     break;
                 }
@@ -96,7 +96,7 @@ void func_08845964(S *s)
         func_0883E014();
         if (s->f18 == 0x28) {
             Mat4A m;
-            func_088FCF98(&s->f0->m0, 0x3E7, &m);
+            Model_GetWorldMatrixById(&s->f0->m0, 0x3E7, &m);
             Mat4A o;
             Mat4_Set(&o, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10], m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
             V4 v(10.0f);

@@ -6,8 +6,8 @@ struct Dir { int n; char e[288][0x30]; char pad[0x208]; };
 struct S { Md* f0; Script* f4; unsigned char f8; char pad9[0x4B]; int f54[8]; int f74; int f78; };
 extern "C" { extern const char D_089B10FC[1]; extern const char D_089B110C[1]; extern const char D_089B1124[1]; extern const char D_089B113C[1]; extern const char D_089B1144[1]; extern const char D_089B1148[1]; extern const char D_089B1158[1]; extern const char D_089B115C[1]; extern const char D_089B1164[1]; extern const char D_089B116C[1]; extern const char D_089B1174[1]; extern const char D_089B1178[1]; extern const char D_089B118C[1]; extern const char D_089B11A4[1]; extern const char D_089B11B4[1]; extern const char D_089B11C4[1]; extern const char D_089B11D8[1]; extern const char D_089B11E8[1];
 int sprintf(char *, const char *, ...); void *Mem_New(int); int func_0896B24C(int); void FieldDirectory_Ctor(Dir *); void FieldDirectory_Dtor(Dir *, int); int BgField_GetId(void); Md *BgField_GetModels(void);
-void func_088FD4DC(Mo *, Mo *, int, int); void func_088FD518(Mo *, Mo *); void func_088FCFEC(Mo *, float); void func_088FB654(Mo *, float, int, int, int, int); int FieldDirectory_Find(int, Dir *); void func_088E4284(char *, char *); char *func_088E1BEC(char *); void *memset(void *, int, unsigned); int strcmp(const char *, const char *);
-void func_088FB358(Mo *, char *, int, int); void Model_ShowShape(Mo *, const char *, int); void Motion_LoadFileMode4(int *, char *); void func_088FB4EC(Mo *, int *); void UvAnimData_LoadFileMode4(int *, char *); void func_088FB5A0(Mo *, int *); void MaterialAnim_LoadFileMode4(int *, char *); void func_088FB5B0(Mo *, int *); void func_088FAB60(int *, char *); void func_088FB5A8(Mo *, int *);
+void Model_InitFrom(Mo *, Mo *, int, int); void Model_CopyAnims(Mo *, Mo *); void Model_SetScale(Mo *, float); void Model_PlayMotion(Mo *, float, int, int, int, int); int FieldDirectory_Find(int, Dir *); void Path_GetDir(char *, char *); char *Path_GetExt(char *); void *memset(void *, int, unsigned); int strcmp(const char *, const char *);
+void Model_Load(Mo *, char *, int, int); void Model_ShowShape(Mo *, const char *, int); void Motion_LoadFileMode4(int *, char *); void Model_AddMotion(Mo *, int *); void UvAnimData_LoadFileMode4(int *, char *); void Model_SetUvAnim(Mo *, int *); void MaterialAnim_LoadFileMode4(int *, char *); void Model_SetMaterialAnim(Mo *, int *); void ColorAnim_LoadMode4(int *, char *); void Model_SetColorAnim(Mo *, int *);
 int File_Load(char *, int, int, int, int, int); void BgField_ApplyCurrentParam(int); void func_0884B664(S *); void func_0884ADE4(S *); }
 inline Script *NewScript() { Script *r = 0; void *p = Mem_New(0xE0); if (p) { Script_Init((Script *)p); r = (Script *)p; } return r; }
 extern "C" void func_0884AF64(S *s, int id)
@@ -31,22 +31,22 @@ extern "C" void func_0884AF64(S *s, int id)
             Md *d = &s->f0[i];
             if (d && src && (src[i].f0 & 1)) {
                 d->f0 = src[i].f0;
-                func_088FD4DC(&d->f10, &src[i].f10, src[i].f10.P()[0], 0);
-                func_088FD518(&d->f10, &src[i].f10);
-                func_088FCFEC(&d->f10, 0.1f);
+                Model_InitFrom(&d->f10, &src[i].f10, src[i].f10.P()[0], 0);
+                Model_CopyAnims(&d->f10, &src[i].f10);
+                Model_SetScale(&d->f10, 0.1f);
                 if (d->f10.f88)
-                    func_088FB654(&d->f10, 0.0f, 0, 0, 1, 0);
+                    Model_PlayMotion(&d->f10, 0.0f, 0, 0, 1, 0);
             }
         }
     } else if (FieldDirectory_Find(idValue, &dir)) {
         char b2[0x100];
         sprintf(b2, D_089B1124, idValue);
-        func_088E4284(b2, b1);
+        Path_GetDir(b2, b1);
         int n1 = 0, n2 = 0, n3 = 0, n4 = 0, nm = 0;
         int mx = 5;
         for (int i = 0; i < dir.n; i++) {
             char *name = dir.e[i];
-            char *ext = func_088E1BEC(name);
+            char *ext = Path_GetExt(name);
             if (ext) {
                 char b3[0x100];
                 memset(b3, 0, 0xFF);
@@ -55,12 +55,12 @@ extern "C" void func_0884AF64(S *s, int id)
                     if (nm <= mx) {
                         Md *d = &s->f0[nm];
                         if (nm == 0)
-                            func_088FB358(&d->f10, b3, 0x12, 0);
+                            Model_Load(&d->f10, b3, 0x12, 0);
                         else
-                            func_088FB358(&d->f10, b3, 2, 0);
+                            Model_Load(&d->f10, b3, 2, 0);
                         if (idValue == 0xAC && i == 0)
                             Model_ShowShape(&d->f10, D_089B1148, 0);
-                        func_088FCFEC(&d->f10, 0.1f);
+                        Model_SetScale(&d->f10, 0.1f);
                         d->f0 |= 1;
                         s->f54[i] = d->f10.f1E0;
                         nm++;
@@ -70,29 +70,29 @@ extern "C" void func_0884AF64(S *s, int id)
                         Md *d = &s->f0[nm - 1];
                         Motion_LoadFileMode4(&d->f26C, b3);
                         d->f270 = 0;
-                        func_088FB4EC(&d->f10, &d->f26C);
-                        func_088FB654(&d->f10, 0.0f, 0, 0, 1, 0);
+                        Model_AddMotion(&d->f10, &d->f26C);
+                        Model_PlayMotion(&d->f10, 0.0f, 0, 0, 1, 0);
                         n2++;
                     }
                 } else if (!strcmp(ext, D_089B115C)) {
                     if (n1 <= mx) {
                         Md *d = &s->f0[nm - 1];
                         UvAnimData_LoadFileMode4(&d->f240, b3);
-                        func_088FB5A0(&d->f10, &d->f240);
+                        Model_SetUvAnim(&d->f10, &d->f240);
                         n1++;
                     }
                 } else if (!strcmp(ext, D_089B1164)) {
                     if (n3 <= mx) {
                         Md *d = &s->f0[nm - 1];
                         MaterialAnim_LoadFileMode4(&d->f274, b3);
-                        func_088FB5B0(&d->f10, &d->f274);
+                        Model_SetMaterialAnim(&d->f10, &d->f274);
                         n3++;
                     }
                 } else if (!strcmp(ext, D_089B116C)) {
                     if (n4 <= mx) {
                         Md *d = &s->f0[nm - 1];
-                        func_088FAB60(&d->f264, b3);
-                        func_088FB5A8(&d->f10, &d->f264);
+                        ColorAnim_LoadMode4(&d->f264, b3);
+                        Model_SetColorAnim(&d->f10, &d->f264);
                         n4++;
                     }
                 } else if (!strcmp(ext, D_089B1174)) {

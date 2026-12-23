@@ -3,8 +3,8 @@ struct O { char pad[0x34]; unsigned char done; char pad1[0x48 - 0x35]; Mob *mob;
 extern "C" int Pak_PendingCount(void);
 extern "C" void TriggerUse_LoadAssets(O *);
 extern "C" void Mob_Play(Mob *, int, int, int);
-extern "C" void func_088E6D64(Mob *);
-extern "C" void func_088E48E4(void *, int, int *, int *);
+extern "C" void Mob_Update(Mob *);
+extern "C" void Mob_UpdateParts(void *, int, int *, int *);
 extern "C" void TriggerUse_PlaySe(O *);
 extern "C" void TriggerUse_Update(O *o)
 {
@@ -27,8 +27,8 @@ extern "C" void TriggerUse_Update(O *o)
             }
             break;
         }
-        func_088E6D64(o->mob);
-        func_088E48E4(o->mob->model, 0, 0, 0);
+        Mob_Update(o->mob);
+        Mob_UpdateParts(o->mob->model, 0, 0, 0);
         TriggerUse_PlaySe(o);
         break;
     }

@@ -11,8 +11,8 @@ void Title_CheckInstall(S *);
 Eff *EffectSystem_Create(int, bool);
 void Effect_RequestEnd(Eff *);
 void Effect_Delete(Eff *);
-void func_088E6D64(Obj *);
-void func_088E48E4(void *, int, int, int);
+void Mob_Update(Obj *);
+void Mob_UpdateParts(void *, int, int, int);
 void func_088B5278(S *);
 }
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
@@ -57,11 +57,11 @@ extern "C" void func_088B5C08(S *s)
         Rng g;
         s->f58 = g.next() % 150 + 250;
     }
-    func_088E6D64(s->f60);
-    func_088E48E4(s->f60->f4, 0, 0, 0);
+    Mob_Update(s->f60);
+    Mob_UpdateParts(s->f60->f4, 0, 0, 0);
     if (!(s->f48 == 1 || s->f48 == 2)) {
-        func_088E6D64(s->f64);
-        func_088E48E4(s->f64->f4, 0, 0, 0);
+        Mob_Update(s->f64);
+        Mob_UpdateParts(s->f64->f4, 0, 0, 0);
         func_088B5278(s);
     }
     if (++s->fA8 == 0x28)

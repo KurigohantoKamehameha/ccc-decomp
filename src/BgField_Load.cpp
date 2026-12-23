@@ -13,27 +13,27 @@ char *strstr(const char *, const char *);
 void FieldDirectory_Ctor(Dir *);
 void FieldDirectory_Dtor(Dir *, int);
 int FieldDirectory_Find(int, Dir *);
-void func_088E4284(char *, char *);
-char *func_088E1BEC(char *);
-void *func_088F59A8(char *);
-void *func_088F5D04(char *, int);
-void *func_088F5EA0(void *);
-void func_088F5EFC(void *);
-void func_088F5F60(void *, void *, int, void *);
+void Path_GetDir(char *, char *);
+char *Path_GetExt(char *);
+void *DesignData_Load(char *);
+void *CollisionData_Load(char *, int);
+void *DesignData_NewPartTable(void *);
+void CollisionGroup_Init(void *);
+void CollisionGroup_Add(void *, void *, int, void *);
 Set *DungeonMap_Load(char *);
 int Field_HasFlag(int);
 void *NavGrid_Load(char *);
-void func_088FB358(Mo *, char *, int, int);
-void func_088FCFEC(Mo *, float);
+void Model_Load(Mo *, char *, int, int);
+void Model_SetScale(Mo *, float);
 void Motion_LoadFile(int *, char *);
-void func_088FB4EC(Mo *, int *);
-void func_088FB654(Mo *, float, int, int, int, int);
+void Model_AddMotion(Mo *, int *);
+void Model_PlayMotion(Mo *, float, int, int, int, int);
 void UvAnimData_LoadFile(int *, char *);
-void func_088FB5A0(Mo *, int *);
+void Model_SetUvAnim(Mo *, int *);
 void MaterialAnim_LoadFile(int *, char *);
-void func_088FB5B0(Mo *, int *);
-void func_088FAB18(int *, char *);
-void func_088FB5A8(Mo *, int *);
+void Model_SetMaterialAnim(Mo *, int *);
+void ColorAnim_Load(int *, char *);
+void Model_SetColorAnim(Mo *, int *);
 int Treasure_Load(char *);
 void *File_Load(char *, int, int, int, int, int);
 int Sound_LoadBank(void *, int);
@@ -97,7 +97,7 @@ void BgField_Load(Obj *o, int id)
     char path[0x100], base[0x100], file[0x100];
     int i;
     sprintf(path, D_08A200C8, id);
-    func_088E4284(path, base);
+    Path_GetDir(path, base);
     o->f0 = id;
     BgField_ResetState(o);
     if (FieldDirectory_Find(id, &dir)) {
@@ -105,21 +105,21 @@ void BgField_Load(Obj *o, int id)
         int mx = 5;
         for (i = 0; i < dir.n; i++) {
             char *name = dir.e[i];
-            char *ext = func_088E1BEC(name);
+            char *ext = Path_GetExt(name);
             if (ext) {
                 memset(file, 0, 0xFF);
                 sprintf(file, D_08A200E0, base, name);
                 if (!strcmp(ext, D_08A200E8)) {
-                    o->f80 = func_088F59A8(file);
+                    o->f80 = DesignData_Load(file);
                     BgField_AddAreaShapes(o);
                 } else if (!strcmp(ext, D_08A200EC)) {
                     if (strstr(name, D_08A200F0)) {
-                        o->f18 = func_088F5D04(file, 0);
-                        o->f1C = func_088F5EA0(o->f18);
+                        o->f18 = CollisionData_Load(file, 0);
+                        o->f1C = DesignData_NewPartTable(o->f18);
                     } else {
-                        o->f14 = func_088F5D04(file, 0);
-                        func_088F5EFC(o->f20);
-                        func_088F5F60(o->f14, o->f20, 1, 0);
+                        o->f14 = CollisionData_Load(file, 0);
+                        CollisionGroup_Init(o->f20);
+                        CollisionGroup_Add(o->f14, o->f20, 1, 0);
                     }
                 } else if (!strcmp(ext, D_08A200FC)) {
                     o->fC = DungeonMap_Load(file);
@@ -132,9 +132,9 @@ void BgField_Load(Obj *o, int id)
                 } else if (!strcmp(ext, D_08A20104) && strstr(name, D_08A20108)) {
                     if (nm <= mx) {
                         Md *d = &o->f8[nm];
-                        if (nm == 0) func_088FB358(&d->f10, file, 0x12, 0);
-                        else func_088FB358(&d->f10, file, 2, 0);
-                        func_088FCFEC(&d->f10, 0.1f);
+                        if (nm == 0) Model_Load(&d->f10, file, 0x12, 0);
+                        else Model_Load(&d->f10, file, 2, 0);
+                        Model_SetScale(&d->f10, 0.1f);
                         d->f0 |= 1;
                         d->f6B4 = d->f10.f1E0;
                         nm++;
@@ -144,29 +144,29 @@ void BgField_Load(Obj *o, int id)
                         Md *d = &o->f8[nm - 1];
                         Motion_LoadFile(&d->f26C, file);
                         d->f270 = 0;
-                        func_088FB4EC(&d->f10, &d->f26C);
-                        func_088FB654(&d->f10, 0.0f, 0, 0, 1, 0);
+                        Model_AddMotion(&d->f10, &d->f26C);
+                        Model_PlayMotion(&d->f10, 0.0f, 0, 0, 1, 0);
                         n2++;
                     }
                 } else if (!strcmp(ext, D_08A20114) && strstr(name, D_08A20108)) {
                     if (n1 <= mx) {
                         Md *d = &o->f8[nm - 1];
                         UvAnimData_LoadFile(&d->f240, file);
-                        func_088FB5A0(&d->f10, &d->f240);
+                        Model_SetUvAnim(&d->f10, &d->f240);
                         n1++;
                     }
                 } else if (!strcmp(ext, D_08A2011C) && strstr(name, D_08A20108)) {
                     if (n3 <= mx) {
                         Md *d = &o->f8[nm - 1];
                         MaterialAnim_LoadFile(&d->f274, file);
-                        func_088FB5B0(&d->f10, &d->f274);
+                        Model_SetMaterialAnim(&d->f10, &d->f274);
                         n3++;
                     }
                 } else if (!strcmp(ext, D_08A20124) && strstr(name, D_08A20108)) {
                     if (n4 <= mx) {
                         Md *d = &o->f8[nm - 1];
-                        func_088FAB18(&d->f264, file);
-                        func_088FB5A8(&d->f10, &d->f264);
+                        ColorAnim_Load(&d->f264, file);
+                        Model_SetColorAnim(&d->f10, &d->f264);
                         n4++;
                     }
                 } else if (!strcmp(ext, D_08A2012C)) {

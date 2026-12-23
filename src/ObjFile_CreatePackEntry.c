@@ -5,7 +5,7 @@ extern ObjFileList D_08B6C3E0;
 extern char D_089BE6B8[];
 void ObjFileEntry_Ctor(ObjFileEntry *);
 void ListLink_InsertAfter(ObjFileList *, ObjFileEntry *);
-int func_088F00D8(ObjFilePack *);
+int PackFile_GetCount(ObjFilePack *);
 void *memset(void *, int, unsigned int);
 char *strcpy(char *, const char *);
 ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int flags, int size, int heap, void *(*create)(int, int), void (*release)(void *))
@@ -31,7 +31,7 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
     n->heap = heap;
     n->freeFn = release;
     n->pack.f0 = n->source.data;
-    n->pack.count = func_088F00D8(&n->pack);
+    n->pack.count = PackFile_GetCount(&n->pack);
     bytes = n->pack.count * 4;
     if ((flags & 0x20000) && create && release) n->packRefs = create(bytes, 16);
     else if (flags & 4) n->packRefs = Heap_NewTaggedOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x27C);

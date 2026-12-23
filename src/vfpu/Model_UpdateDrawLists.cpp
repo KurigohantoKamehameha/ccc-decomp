@@ -110,7 +110,7 @@ struct Mesh {
     char pad30[8];
 };
 
-extern "C" Mat4 *func_088FC894(ModelTransform *, int);
+extern "C" Mat4 *Model_GetBoneMatrix(ModelTransform *, int);
 
 struct MatrixPatch {
     int type;
@@ -192,7 +192,7 @@ extern "C" void Model_UpdateDrawLists(ModelTransform *model)
         case 1: {
             Mesh *mesh = &model->skeleton->meshes[i - table->listCount];
             Mat4 transform;
-            const Mat4 *local = func_088FC894(model, mesh->bone);
+            const Mat4 *local = Model_GetBoneMatrix(model, mesh->bone);
             MultiplyAttachment(&transform, local, &model->world);
             *out++ = 0x3A000000;
             WriteMatrix(out, 0x3B000000, &transform);

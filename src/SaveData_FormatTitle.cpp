@@ -14,7 +14,7 @@ int func_088077C8(void);
 int sprintf(char *, const char *, ...);
 void sceVfpuMemset(void *, int, int);
 void sceVfpuMemcpy(void *, const void *, int);
-void func_088E3F24(void *, short, char *, int *);
+void GlyphMap_GetUtf8(void *, short, char *, int *);
 void SaveData_FormatTitle(int unused, char *out, Obj *o) {
     const char *fc, *fa, *fb, *fd;
     const char *names[9];
@@ -60,7 +60,7 @@ void SaveData_FormatTitle(int unused, char *out, Obj *o) {
     while ((c = *s) != 0) {
         if ((c & 0xFF) < 0x80) { *d = *s; s++; c = *s; d++; continue; }
         else {
-            func_088E3F24(D_08B69B38, (short)((unsigned char)*s << 8 | (unsigned char)s[1]), d, &n);
+            GlyphMap_GetUtf8(D_08B69B38, (short)((unsigned char)*s << 8 | (unsigned char)s[1]), d, &n);
             if (n == 1) s++; else s += 2;
             d += n;
         }

@@ -7,8 +7,8 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088E4048(M2C_UNK, M2C_UNK);
-s32 func_088E4118(s32);
+s32 FixedPool_New(M2C_UNK, M2C_UNK);
+s32 FixedPool_Take(s32);
 M2C_UNK DList_Init(s32);
 extern s32 g_FieldObjLists;
 extern s32 D_08B65668;
@@ -18,11 +18,11 @@ s32 FieldObj_InitLists(void) {
     s32 temp_v0;
     s32 var_s1;
 
-    D_08B65668 = func_088E4048(0x420, 0x80);
+    D_08B65668 = FixedPool_New(0x420, 0x80);
     var_s1 = 0;
     var_s0 = &g_FieldObjLists;
     do {
-        temp_v0 = func_088E4118(D_08B65668);
+        temp_v0 = FixedPool_Take(D_08B65668);
         *var_s0 = temp_v0;
         DList_Init(temp_v0 + 0x230);
         var_s1 += 1;

@@ -5,7 +5,7 @@ int *BgField_GetLight(void);
 void func_0882C4F0(void *, int);
 int BgField_GetShadowCollision(void);
 int BgField_GetShadowMesh(void);
-void func_088FA5F8(void *, int, int, void *, void *, float);
+void Shadow_DrawOnGround(void *, int, int, void *, void *, float);
 void func_08817240(S *s)
 {
     S *self = s;
@@ -17,6 +17,6 @@ void func_08817240(S *s)
     if (c)
         alpha = (unsigned int)(c[12] >> 24 & 0xFF) / 255.0f;
     func_0882C4F0(D_08A27468, 0);
-    func_088FA5F8(self->f90C, BgField_GetShadowCollision(), BgField_GetShadowMesh(), D_08A27468 + 0x50, self->m1E0, self->f534 / 255.0f * alpha * (v * v));
+    Shadow_DrawOnGround(self->f90C, BgField_GetShadowCollision(), BgField_GetShadowMesh(), D_08A27468 + 0x50, self->m1E0, self->f534 / 255.0f * alpha * (v * v));
 }
 }

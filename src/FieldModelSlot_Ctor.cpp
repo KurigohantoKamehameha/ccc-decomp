@@ -9,21 +9,21 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088E3B70(void *);
-M2C_UNK func_088FAA7C(void *);
-M2C_UNK func_088FB184(void *);
+M2C_UNK PaletteAnim_Ctor(void *);
+M2C_UNK ColorAnim_Ctor(void *);
+M2C_UNK Model_Ctor(void *);
 M2C_UNK Motion_Ctor(void *);
 M2C_UNK MaterialAnim_Ctor(void *);
 M2C_UNK UvAnimData_Ctor(void *);
 
 void *FieldModelSlot_Ctor(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
-    func_088FB184(((void *)((s8 *)arg0 + 0x10)));
+    Model_Ctor(((void *)((s8 *)arg0 + 0x10)));
     UvAnimData_Ctor(((void *)((s8 *)arg0 + 0x240)));
-    func_088FAA7C(((void *)((s8 *)arg0 + 0x264)));
+    ColorAnim_Ctor(((void *)((s8 *)arg0 + 0x264)));
     Motion_Ctor(((void *)((s8 *)arg0 + 0x26C)));
     MaterialAnim_Ctor(((void *)((s8 *)arg0 + 0x274)));
-    func_088E3B70(((void *)((s8 *)arg0 + 0x280)));
+    PaletteAnim_Ctor(((void *)((s8 *)arg0 + 0x280)));
     M2C_FIELD(arg0, s32 *, 0x6A0) = 0;
     M2C_FIELD(arg0, s32 *, 0x6A4) = 0;
     M2C_FIELD(arg0, s32 *, 0x6A8) = 0;

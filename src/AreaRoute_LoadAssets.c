@@ -3,7 +3,7 @@
 typedef struct {char pad[0x1C];int *mode;} Task;
 typedef struct {char pad[0x48];Task *task;} State;
 extern char D_089BB9E8[1],D_089BBA0C[1],D_089BBA34[1];
-extern void func_088E4E24(void *,float *),Mob_SetFrame(void *,int),func_088E4C00(void *,int);
+extern void Mob_MoveRootParts(void *,float *),Mob_SetFrame(void *,int),Mob_SetPriority(void *,int);
 void AreaRoute_LoadAssets(State *s)
 {
     float pos[4];
@@ -13,9 +13,9 @@ void AreaRoute_LoadAssets(State *s)
     LayoutRes_Load(D_089BBA0C,0x4D,1);
     mode=0x24;
     ResTable_Add(D_089BBA34,0x24);
-    func_088E4E24(LayoutRes_Get(0x4D,1),pos);
+    Mob_MoveRootParts(LayoutRes_Get(0x4D,1),pos);
     Mob_SetFrame(LayoutRes_Get(0x4D,1),0xFF);
-    func_088E4C00(LayoutRes_Get(0x4D,1),1);
+    Mob_SetPriority(LayoutRes_Get(0x4D,1),1);
     Task *task=Mob_CreateOrFail(1,LayoutRes_Get(0x4D,1),-1,0,0);
     s->task=task;
     *task->mode=mode;

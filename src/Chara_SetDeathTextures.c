@@ -18,8 +18,8 @@ extern char D_089AFCE8[1], D_089AFCF4[1], D_089AFD00[1], D_089AFD0C[1];
 extern char D_089AFD18[1], D_089AFD24[1];
 extern int sprintf(char *, const char *, ...);
 extern char *strstr(const char *, const char *);
-extern const char *func_088F0230(void *, int);
-extern void func_088FDB20(void *, const char *, Texture *);
+extern const char *PackFile_GetName(void *, int);
+extern void Model_SetMaterialTexture(void *, const char *, Texture *);
 
 void Chara_SetDeathTextures(TextureSet *set, int index)
 {
@@ -36,12 +36,12 @@ void Chara_SetDeathTextures(TextureSet *set, int index)
             case 3: sprintf(name, D_089AFCD8, index + 1); break;
             }
             for (i = 0; i < set->count; ++i) {
-                if (strstr(func_088F0230(set->names, i), name)) {
+                if (strstr(PackFile_GetName(set->names, i), name)) {
                     switch (part) {
-                    case 0: func_088FDB20(set->model, D_089AFCE8, &set->textures[i]); break;
-                    case 1: func_088FDB20(set->model, D_089AFCF4, &set->textures[i]); break;
-                    case 2: func_088FDB20(set->model, D_089AFD00, &set->textures[i]); break;
-                    case 3: func_088FDB20(set->model, D_089AFD0C, &set->textures[i]); break;
+                    case 0: Model_SetMaterialTexture(set->model, D_089AFCE8, &set->textures[i]); break;
+                    case 1: Model_SetMaterialTexture(set->model, D_089AFCF4, &set->textures[i]); break;
+                    case 2: Model_SetMaterialTexture(set->model, D_089AFD00, &set->textures[i]); break;
+                    case 3: Model_SetMaterialTexture(set->model, D_089AFD0C, &set->textures[i]); break;
                     }
                     break;
                 }
@@ -51,8 +51,8 @@ void Chara_SetDeathTextures(TextureSet *set, int index)
     case 3:
         sprintf(name, D_089AFD18, index + 1);
         for (i = 0; i < set->count; ++i) {
-            if (strstr(func_088F0230(set->names, i), name)) {
-                func_088FDB20(set->model, D_089AFD24, &set->textures[i]);
+            if (strstr(PackFile_GetName(set->names, i), name)) {
+                Model_SetMaterialTexture(set->model, D_089AFD24, &set->textures[i]);
                 break;
             }
         }

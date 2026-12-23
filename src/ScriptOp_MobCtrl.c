@@ -5,7 +5,7 @@ typedef struct Mob { unsigned int flags; char p4[0x10]; int f14; char p18[4]; in
 typedef struct { char p0[4]; int f4; char p8[0x14]; void *f1C; char p20[4]; Mob *mob; char tail[480 - 0x28]; } Row;
 typedef struct { char p[0x84]; int f84; } Res;
 unsigned int strlen(const char *s);
-void func_088E5DB4(Mob *m, int v);
+void Mob_SetTime(Mob *m, int v);
 int *ScriptOp_MobCtrl(Script *s)
 {
     int *pc;
@@ -90,7 +90,7 @@ int *ScriptOp_MobCtrl(Script *s)
     case 9: {
         int i = Script_Arg(s, s->pc[1]);
         int v = Script_Arg(s, s->pc[2]);
-        func_088E5DB4(((Row *)s->owner->tasks)[i].mob, v);
+        Mob_SetTime(((Row *)s->owner->tasks)[i].mob, v);
         s->pc += 3;
         break;
     }

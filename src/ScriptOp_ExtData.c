@@ -11,12 +11,12 @@ extern Field D_08B5D290;
 unsigned int strlen(const char *s);
 char *strcpy(char *d, const char *s);
 void *memset(void *p, int c, unsigned int n);
-void func_088E4838(int a, Layout *l);
-void func_088E4C00(Layout *l, int a);
-void func_088E4E24(Layout *l, Vec3A *v);
-void func_088E4ED8(Layout *l, int a, int b, int c);
-void func_088E4B74(Layout *l, int a);
-void func_088E4BB8(Layout *l, int a);
+void LayoutRes_ReturnCopy(int a, Layout *l);
+void Mob_SetPriority(Layout *l, int a);
+void Mob_MoveRootParts(Layout *l, Vec3A *v);
+void Mob_SetPartImage(Layout *l, int a, int b, int c);
+void Mob_SetPartFlags(Layout *l, int a);
+void Mob_ClearPartFlags(Layout *l, int a);
 int *ScriptOp_ExtData(Script *s)
 {
     int *pc;
@@ -52,7 +52,7 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
         Layout *l = ((Row *)s->owner->tasks)[i].layout;
-        if (l) func_088E4838(a, l);
+        if (l) LayoutRes_ReturnCopy(a, l);
         s->pc += 3;
         break;
     }
@@ -66,7 +66,7 @@ int *ScriptOp_ExtData(Script *s)
     case 5: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        func_088E4C00(((Row *)s->owner->tasks)[i].layout, a);
+        Mob_SetPriority(((Row *)s->owner->tasks)[i].layout, a);
         s->pc += 3;
         break;
     }
@@ -87,7 +87,7 @@ int *ScriptOp_ExtData(Script *s)
         v.x = (float)x;
         v.y = (float)y;
         v.z = (float)z;
-        func_088E4E24(l, &v);
+        Mob_MoveRootParts(l, &v);
         s->pc += 5;
         break;
     }
@@ -112,7 +112,7 @@ int *ScriptOp_ExtData(Script *s)
         int a = Script_Arg(s, s->pc[2]);
         int b = Script_Arg(s, s->pc[3]);
         int c = Script_Arg(s, s->pc[4]);
-        func_088E4ED8(((Row *)s->owner->tasks)[i].layout, a, b, c);
+        Mob_SetPartImage(((Row *)s->owner->tasks)[i].layout, a, b, c);
         s->pc += 5;
         break;
     }
@@ -127,14 +127,14 @@ int *ScriptOp_ExtData(Script *s)
     case 12: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        func_088E4B74(((Row *)s->owner->tasks)[i].layout, a);
+        Mob_SetPartFlags(((Row *)s->owner->tasks)[i].layout, a);
         s->pc += 3;
         break;
     }
     case 13: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        func_088E4BB8(((Row *)s->owner->tasks)[i].layout, a);
+        Mob_ClearPartFlags(((Row *)s->owner->tasks)[i].layout, a);
         s->pc += 3;
         break;
     }

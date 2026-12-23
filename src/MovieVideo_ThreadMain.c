@@ -16,7 +16,7 @@ extern void MovieVideo_ShowFrame(Strm *);
 extern int sceKernelWaitSema(int, int, void *);
 extern int sceKernelSignalSema(int, int);
 extern void MovieSync_WaitVblank(int);
-extern void func_088E2CD4(void);
+extern void Gfx_SwapBuffers(void);
 extern void MovieSync_SetFlag(int, int);
 extern int sceKernelExitThread(int);
 int MovieVideo_ThreadMain(unsigned int argc, Arg **argv)
@@ -47,7 +47,7 @@ int MovieVideo_ThreadMain(unsigned int argc, Arg **argv)
         MovieSync_WaitVblank(s->thread);
     }
     MovieSync_WaitVblank(s->thread);
-    func_088E2CD4();
+    Gfx_SwapBuffers();
     MovieSync_SetFlag(s->thread, 0x40);
     sceKernelExitThread(0);
     return 0;

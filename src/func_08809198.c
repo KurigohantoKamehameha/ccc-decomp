@@ -6,8 +6,8 @@ extern void func_08808F34(State *);
 extern void func_0880A8AC(State *);
 extern void func_0880B27C(State *);
 extern void func_0880E028(State *);
-extern void func_088E3C8C(Entry *);
-extern void func_088FBCA8(void *);
+extern void PaletteAnim_Update(Entry *);
+extern void Model_Update(void *);
 void func_08809198(State *s)
 {
     int i;
@@ -22,7 +22,7 @@ void func_08809198(State *s)
     entry = s->entries;
     pos = &s->currentPos;
     do {
-        func_088E3C8C(entry);
+        PaletteAnim_Update(entry);
         ++i;
         ++entry;
     } while (i < 4);
@@ -35,5 +35,5 @@ void func_08809198(State *s)
         s->pos.y = pos->y;
         s->pos.z = pos->z;
     }
-    func_088FBCA8(s->transform);
+    Model_Update(s->transform);
 }

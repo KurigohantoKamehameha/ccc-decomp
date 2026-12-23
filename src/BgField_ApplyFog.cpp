@@ -2,8 +2,8 @@ extern "C" {
 typedef struct Cmd { int op; int a; float x; float y; } Cmd;
 typedef struct O { char pad[0x8C]; int f8C; float f90; float f94; } O;
 extern int *D_08B64DE0;
-void func_088E3674(int);
-void func_088E3728(void);
+void RenderQueue_Select(int);
+void RenderQueue_Flush(void);
 inline void Put(O *o)
 {
     float x = o->f90;
@@ -19,11 +19,11 @@ inline void Put(O *o)
 }
 void BgField_ApplyFog(O *o)
 {
-    func_088E3674(1);
+    RenderQueue_Select(1);
     Put(o);
-    func_088E3674(0);
+    RenderQueue_Select(0);
     Put(o);
-    func_088E3728();
+    RenderQueue_Flush();
 }
 
 }

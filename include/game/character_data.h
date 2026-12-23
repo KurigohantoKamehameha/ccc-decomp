@@ -6,7 +6,7 @@ typedef struct CharacterData CharacterData;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void func_088FB184(void *);
+extern void Model_Ctor(void *);
 extern int func_08821F2C(int);
 extern char D_08B64458[256][5];
 extern CharacterData *CharaData_Find(int);
@@ -27,7 +27,7 @@ struct CharacterData {
     char pad27C[0x14];
 
 #ifdef __cplusplus
-    CharacterData() { func_088FB184(resource); }
+    CharacterData() { Model_Ctor(resource); }
 #endif
 };
 

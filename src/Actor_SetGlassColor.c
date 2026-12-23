@@ -17,10 +17,10 @@ typedef struct {
 } Color;
 
 extern char D_089A8080[1];
-extern int func_088FD69C(void *, const char *);
-extern Part *func_088FD5D4(void *, int);
-extern int func_088FE7E0(void *, int);
-extern int func_088FE820(void *, int);
+extern int Model_FindMaterialLike(void *, const char *);
+extern Part *Model_GetTexture(void *, int);
+extern int Model_GetPaletteKind(void *, int);
+extern int Model_GetPaletteFormat(void *, int);
 extern void Palette_SetColor(int, int, int, int, int, int, int, int);
 
 void Actor_SetGlassColor(Actor *actor, const Color *colors, int count)
@@ -29,16 +29,16 @@ void Actor_SetGlassColor(Actor *actor, const Color *colors, int count)
         return;
     }
     void *resource = ((char *)&actor->resource);
-    int index = func_088FD69C(resource, D_089A8080);
+    int index = Model_FindMaterialLike(resource, D_089A8080);
     if (index < 0) {
         return;
     }
-    Part *part = func_088FD5D4(resource, index);
+    Part *part = Model_GetTexture(resource, index);
     if (!part || !part->mesh) {
         return;
     }
-    int first = func_088FE7E0(resource, index);
-    int second = func_088FE820(resource, index);
+    int first = Model_GetPaletteKind(resource, index);
+    int second = Model_GetPaletteFormat(resource, index);
     int colorIndex = 0;
     if (colorIndex < count) do {
         Palette_SetColor(first, second, part->mesh->value, colorIndex,

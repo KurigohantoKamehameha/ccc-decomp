@@ -1,14 +1,14 @@
 extern "C" void *Mem_New(unsigned int);
 extern "C" void Mem_Free(void *);
-extern "C" void func_088FB21C(void *);
-extern "C" void func_088FB1C4(void *, int);
+extern "C" void Model_Unload(void *);
+extern "C" void Model_Dtor(void *, int);
 inline void *operator new(unsigned, void *p) { return p; }
 struct __attribute__((aligned(16))) V { float x, y, z; V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 struct M { int w[0x230 / 4]; };
 struct T { int a, b, c; float d, e; V v; M m; T(const T &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), v(o.v), m(o.m) {} };
 struct Tag {};
 inline T *UCopy(T *first, T *last, T *out, const Tag &) { T *cur = out; for (; first != last; ++first, ++cur) new (cur) T(*first); return cur; }
-inline void Destroy(T *p) { if (p) { func_088FB21C(&p->m); func_088FB1C4(&p->m, 2); } }
+inline void Destroy(T *p) { if (p) { Model_Unload(&p->m); Model_Dtor(&p->m, 2); } }
 inline void DestroyRange(T *first, T *last, const Tag &) { for (; first != last; ++first) Destroy(first); }
 inline T *Get(unsigned int n) { return n ? (T *)Mem_New(n * sizeof(T)) : 0; }
 struct Vec {

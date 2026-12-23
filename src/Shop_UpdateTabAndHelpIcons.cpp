@@ -16,7 +16,7 @@ extern "C" char D_089BBAF8[1];
 extern "C" char D_089BBAFC[1];
 extern "C" char D_089BBAB0[1];
 extern "C" int Mob_FindPart(void *, const char *);
-extern "C" void func_088E4ED8(void *, int, int, int);
+extern "C" void Mob_SetPartImage(void *, int, int, int);
 
 extern "C" void Shop_UpdateTabAndHelpIcons(Shop *shop)
 {
@@ -36,12 +36,12 @@ extern "C" void Shop_UpdateTabAndHelpIcons(Shop *shop)
         break;
     }
     int part = Mob_FindPart(shop->mob->parts, D_089BBAF8);
-    if (part != -1) func_088E4ED8(shop->mob->parts, part, 0, icon);
+    if (part != -1) Mob_SetPartImage(shop->mob->parts, part, 0, icon);
     part = Mob_FindPart(shop->mob->parts, D_089BBAFC);
-    if (part != -1) func_088E4ED8(shop->mob->parts, part, 0, frame);
+    if (part != -1) Mob_SetPartImage(shop->mob->parts, part, 0, frame);
     part = Mob_FindPart(shop->mob->parts, D_089BBAB0);
     if (part != -1) {
-        if (isNew) func_088E4ED8(shop->mob->parts, part, 0, 0x1340011);
-        else func_088E4ED8(shop->mob->parts, part, 0, -1);
+        if (isNew) Mob_SetPartImage(shop->mob->parts, part, 0, 0x1340011);
+        else Mob_SetPartImage(shop->mob->parts, part, 0, -1);
     }
 }

@@ -7,7 +7,7 @@ extern char D_089BBD48[];
 int func_088B9E00(Layout *, const char *);
 AssetSelection func_088A3E14(void);
 void func_088BA1C8(Layout *, int, unsigned char);
-void func_088E4AC0(void *, int, float, float);
+void Mob_Draw(void *, int, float, float);
 void DungeonHud_DrawCounters(Menu *);
 void func_088A3D44(AssetSelection *, int);
 void DungeonLog_Draw(Menu *);
@@ -31,7 +31,7 @@ void DungeonHud_Draw(Menu *m)
         AssetSelection sel;
         sel = func_088A3E14();
         func_088BA1C8(m->layout, idx, sel.valid);
-        func_088E4AC0(m->layout->f4, 0, 0.0f, 0.0f);
+        Mob_Draw(m->layout->f4, 0, 0.0f, 0.0f);
         DungeonHud_DrawCounters(m);
         func_088A3D44(&sel, 2);
     }

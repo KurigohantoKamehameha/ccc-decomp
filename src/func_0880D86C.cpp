@@ -4,8 +4,8 @@ struct E { char p[24]; };
 struct Set { E a[5], b[5], c[5]; };
 struct S { char p[0x3F0]; char anim[0x5F4]; void *f9E4; char q[8]; Set *set; int f9F4, a, b, c, mode; };
 extern const char D_089A832C[1], D_089A8090[1], D_089A8080[1], D_089A8334[1], D_089A8088[1];
-void func_088FDB20(void *, const char *, void *);
-Track *func_088FD5A4(void *, const char *);
+void Model_SetMaterialTexture(void *, const char *, void *);
+Track *Model_FindTextureLike(void *, const char *);
 void func_088087F0(void *, int, int, int);
 inline int Val(Track *t) { return t ? t->fC : 0; }
 void func_0880D86C(S *s)
@@ -15,14 +15,14 @@ void func_0880D86C(S *s)
     case 0:
         if (s->set) {
             if (a >= 0)
-                func_088FDB20(s->anim, D_089A8334, &s->set->a[a]);
+                Model_SetMaterialTexture(s->anim, D_089A8334, &s->set->a[a]);
             if (b >= 0)
-                func_088FDB20(s->anim, D_089A832C, &s->set->b[b]);
+                Model_SetMaterialTexture(s->anim, D_089A832C, &s->set->b[b]);
             if (c >= 0)
-                func_088FDB20(s->anim, D_089A8090, &s->set->c[c]);
-            Track *k1 = func_088FD5A4(s->anim, D_089A8080);
-            Track *k2 = func_088FD5A4(s->anim, D_089A832C);
-            Track *k3 = func_088FD5A4(s->anim, D_089A8090);
+                Model_SetMaterialTexture(s->anim, D_089A8090, &s->set->c[c]);
+            Track *k1 = Model_FindTextureLike(s->anim, D_089A8080);
+            Track *k2 = Model_FindTextureLike(s->anim, D_089A832C);
+            Track *k3 = Model_FindTextureLike(s->anim, D_089A8090);
             if (s->f9E4)
                 func_088087F0(s->f9E4, Val(k1), Val(k2), Val(k3));
         }
@@ -30,12 +30,12 @@ void func_0880D86C(S *s)
     case 1:
         if (s->set) {
             if (a >= 0)
-                func_088FDB20(s->anim, D_089A8334, &s->set->a[a]);
+                Model_SetMaterialTexture(s->anim, D_089A8334, &s->set->a[a]);
             if (b >= 0)
-                func_088FDB20(s->anim, D_089A8088, &s->set->b[b]);
+                Model_SetMaterialTexture(s->anim, D_089A8088, &s->set->b[b]);
             int zero = 0;
-            Track *k1 = func_088FD5A4(s->anim, D_089A8080);
-            Track *k2 = func_088FD5A4(s->anim, D_089A8088);
+            Track *k1 = Model_FindTextureLike(s->anim, D_089A8080);
+            Track *k2 = Model_FindTextureLike(s->anim, D_089A8088);
             if (s->f9E4)
                 func_088087F0(s->f9E4, Val(k1), Val(k2), zero);
         }

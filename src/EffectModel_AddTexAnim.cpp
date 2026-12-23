@@ -3,7 +3,7 @@
 extern "C" char D_08A1F760[1];
 extern "C" void UvAnimData_Ctor(void *);
 extern "C" void UvAnimData_Relocate(void *);
-extern "C" void func_088FB5A0(void *, void *);
+extern "C" void Model_SetUvAnim(void *, void *);
 inline void *operator new(unsigned, void *p){ return p; }
 struct T { T(){ UvAnimData_Ctor(this); } char p[0x1C]; int f1C; int f20; char q[0xC]; };
 template<class X> struct R { X *p; R() {} R(X *q) : p(q) {} };
@@ -31,7 +31,7 @@ extern "C" bool EffectModel_AddTexAnim(S *s, int id, int unused, int *out, bool 
         s->fC->f1C = id;
         UvAnimData_Relocate(s->fC);
         s->fC->f20 = 1;
-        func_088FB5A0(s->f4, s->fC);
+        Model_SetUvAnim(s->f4, s->fC);
         if (out) *out = s->fC->f20;
         return true;
     }

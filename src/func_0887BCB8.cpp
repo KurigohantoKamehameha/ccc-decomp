@@ -11,8 +11,8 @@ extern "C" {
 #endif
 M2C_UNK IfModel_LoadAssets(void *);
 M2C_UNK func_0887BCB0(void *);
-M2C_UNK func_088E48E4(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK func_088E6D64(void *);
+M2C_UNK Mob_UpdateParts(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK Mob_Update(void *);
 s32 Pak_PendingCount(s32);
 
 void func_0887BCB8(void *arg0) {
@@ -25,8 +25,8 @@ void func_0887BCB8(void *arg0) {
             IfModel_LoadAssets(arg0);
             M2C_FIELD(arg0, s32 *, 0x50) = 0xA;
         case 10:
-            func_088E6D64(M2C_FIELD(arg0, void **, 0x48));
-            func_088E48E4(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 4), 0, 0, 0);
+            Mob_Update(M2C_FIELD(arg0, void **, 0x48));
+            Mob_UpdateParts(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 4), 0, 0, 0);
             func_0887BCB0(arg0);
         }
         return;

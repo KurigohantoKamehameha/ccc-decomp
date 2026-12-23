@@ -9,7 +9,7 @@ struct Hdr { int n0; int ents; int n8; int texs; int f10; int f14; int n18; int 
 struct S { int f0; Hdr *h; };
 struct Hit { Ent *e; int id; };
 struct HS { int cnt; Hit h[256]; };
-extern "C" { void func_088FB048(Tex *); void Model_RelocateMorph(S *); int func_088FE9A0(S *, Ent *, Hit *, int *); }
+extern "C" { void TexData_Relocate(Tex *); void Model_RelocateMorph(S *); int Model_FindChildBones(S *, Ent *, Hit *, int *); }
 extern "C" void Model_Relocate(S *s)
 {
     if (s->h->f48 & 2) return;
@@ -22,7 +22,7 @@ extern "C" void Model_Relocate(S *s)
     }
     }
     Tex *t = (Tex *)s->h->texs;
-    for (int i = 0; i < s->h->n8; i++) func_088FB048(&t[i]);
+    for (int i = 0; i < s->h->n8; i++) TexData_Relocate(&t[i]);
     s->h->f1C = Rel(s->h->f1C, &s->h->f1C);
     G3 *g = (G3 *)s->h->f1C;
     for (int i = 0; i < s->h->n18; i++) {
@@ -51,7 +51,7 @@ extern "C" void Model_Relocate(S *s)
     for (int i = 0; i < 256; i++) { q.h[i].e = 0; q.h[i].id = -1; }
     e = (Ent *)s->h->ents;
     for (int i = 0; i < s->h->n0; i++, e++) {
-        if (func_088FE9A0(s, e, q.h, &q.cnt) == 1) {
+        if (Model_FindChildBones(s, e, q.h, &q.cnt) == 1) {
             if (i != q.h[0].id) e->fA4 = q.h[0].id;
             for (int j = 0; j < q.cnt - 1; j++) q.h[j].e->fE4 = q.h[j + 1].id;
         }

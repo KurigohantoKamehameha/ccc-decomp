@@ -18,7 +18,7 @@ struct GS { char p[0x10]; int door; };
 extern "C" {
 extern GS g_GameState;
 void Actor_GetPos(Actor *, V *); float Actor_GetYaw(Actor *); float func_08988F74(float); float func_08988E4C(float);
-void *BgField_GetDesign(void); V *func_088F5B60(void *, int); void func_088FCF98(void *, int, Mat *); Actor *Actor_FindByKind(int); void *BgField_GetNavigation(void); int NavGrid_FindNearbyCell(void *, V *, int, V *);
+void *BgField_GetDesign(void); V *DesignData_FindStartMarker(void *, int); void Model_GetWorldMatrixById(void *, int, Mat *); Actor *Actor_FindByKind(int); void *BgField_GetNavigation(void); int NavGrid_FindNearbyCell(void *, V *, int, V *);
 inline int Id2(const int &side) { int id = 0; switch (side) { case 0: id = g_GameState.door; break; case 1: id = 1; break; } return id; }
 V *func_088223E0(Actor *a, int kind, V *out, float x, float y, float z)
 {
@@ -57,13 +57,13 @@ V *func_088223E0(Actor *a, int kind, V *out, float x, float y, float z)
     case 4:
         if (a->flags & 0x4000) {
             void *map = BgField_GetDesign();
-            V *q; int id = Id2(a->group); q = func_088F5B60(map, id);
+            V *q; int id = Id2(a->group); q = DesignData_FindStartMarker(map, id);
             if (q) *out = *q;
             else { out->x = 0.0f; out->y = 0.0f; out->z = 0.0f; }
         } else return func_088223E0(a, 3, out, -1.5f, 0.0f, 0.0f);
         break;
     case 5:
-        func_088FCF98(((char *)&a->resource), 0, &m);
+        Model_GetWorldMatrixById(((char *)&a->resource), 0, &m);
         Copy(*out, m.pos);
         break;
     case 6: {

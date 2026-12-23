@@ -19,23 +19,23 @@ struct Image { int f0; int u, v, w, h; };
 struct FieldObject { char pad0[0xE8]; int id; unsigned int flags; };
 extern ActorMgr g_ActorMgr;
 int Area_GetSaveIndex(int);
-void func_088F5A58(void *);
+void DesignData_GetPartCount(void *);
 int FieldStatus_GetFlags(void);
 void *memset(void *, int, unsigned);
 signed char *func_088E1704(struct Arr *, int);
 int SaveBit_Get(int, int, int);
 int Gfx_DrawPoly(PO(Vtx *, int, int, int, int, int, float, float));
 char *strstr(const char *, const char *);
-Image *func_088E766C(unsigned);
-void func_088E74FC(float *, float *, float);
+Image *Gfx_UseTexture(unsigned);
+void Gfx_RotatePoint(float *, float *, float);
 int GfxCmd_PushType1(float, float, float, float, float, int, int, int, int, int, int);
 void Actor_GetPos(Actor *, Vec3WA *);
 void Vfpu_Vec3Sub(void *, const void *, const void *);
 float Vfpu_Sqrtf(float);
 int func_08821E64(int);
-int func_088E8A48(void (*)(void), int, int);
-void func_088EE3E4(void);
-void func_088EE404(void);
+int GfxCmd_PushCallback(void (*)(void), int, int);
+void Gfx_SetLinearFilter(void);
+void Gfx_SetNearestFilter(void);
 float Actor_GetYaw(Actor *);
 int FieldObj_IsEnabledId(int);
 int func_08805DB4(int);
@@ -72,7 +72,7 @@ extern "C" void Minimap_Draw(Map *map, Marks *marks, Vec3 *c, int field, int rad
     int cz = (int)((c->z - oz) / scale);
     int area = Area_GetSaveIndex(field);
     if (area == -1) return;
-    func_088F5A58(map->res);
+    DesignData_GetPartCount(map->res);
     int colA = alpha << 24 | 0xFFFFFF;
     int colB = (alpha >> 1) << 24 | 0xFFFFFF;
     int x0 = cx - radius;
@@ -155,7 +155,7 @@ extern "C" void Minimap_Draw(Map *map, Marks *marks, Vec3 *c, int field, int rad
                         if ((seen || show) && files[part->file]) {
                             if (strstr(files[part->file]->name, D_089BC348)) {
                                 int id = 0x1160001;
-                                Image *im = func_088E766C(id);
+                                Image *im = Gfx_UseTexture(id);
                                 if (im) {
                                     Vtx q[4];
                                     float size = 1.0f;
@@ -167,10 +167,10 @@ extern "C" void Minimap_Draw(Map *map, Marks *marks, Vec3 *c, int field, int rad
                                     SetPos(&q[2], 7.0f - iw, ih, 0.0f);
                                     SetPos(&q[3], iw, ih, 0.0f);
                                     float ang = -part->angle;
-                                    func_088E74FC(&q[0].x, &q[0].y, ang);
-                                    func_088E74FC(&q[1].x, &q[1].y, ang);
-                                    func_088E74FC(&q[2].x, &q[2].y, ang);
-                                    func_088E74FC(&q[3].x, &q[3].y, ang);
+                                    Gfx_RotatePoint(&q[0].x, &q[0].y, ang);
+                                    Gfx_RotatePoint(&q[1].x, &q[1].y, ang);
+                                    Gfx_RotatePoint(&q[2].x, &q[2].y, ang);
+                                    Gfx_RotatePoint(&q[3].x, &q[3].y, ang);
                                     SetUv(&q[0], 7.0f, 0.0f);
                                     q[1].u = (float)im->u; q[1].v = 0.0f;
                                     q[2].u = 7.0f; q[2].v = (float)im->v;
@@ -223,9 +223,9 @@ extern "C" void Minimap_Draw(Map *map, Marks *marks, Vec3 *c, int field, int rad
                 dx = SX(dx);
                 dy = SY(dy);
                 if (kind == 2) {
-                    func_088E8A48(func_088EE3E4, 0, pri);
+                    GfxCmd_PushCallback(Gfx_SetLinearFilter, 0, pri);
                     PUSH(col, 0, 0, 0x1160006, 0, pri, dx, dy, 1.0f, 1.0f, 3.1415927f - Actor_GetYaw(a));
-                    func_088E8A48(func_088EE404, 0, pri);
+                    GfxCmd_PushCallback(Gfx_SetNearestFilter, 0, pri);
                 } else if (none == a->id) {
                     PUSH(col, 0, 0, 0x1160008, 0, pri, dx, dy, 2.0f, 2.0f, 0.0f);
                 } else {
@@ -320,7 +320,7 @@ extern "C" void Minimap_Draw(Map *map, Marks *marks, Vec3 *c, int field, int rad
     }
     Actor *pl = Actor_FindByKind(0);
     if (pl) {
-        func_088E8A48(func_088EE3E4, 0, pri);
+        GfxCmd_PushCallback(Gfx_SetLinearFilter, 0, pri);
         if (mode == 0) {
             float ang = 3.1415927f - Actor_GetYaw(pl);
             PUSH(colA, 0, 0, D_089BC3A4[mode], 0, pri, X, Y, 1.0f, 1.0f, ang);
@@ -332,6 +332,6 @@ extern "C" void Minimap_Draw(Map *map, Marks *marks, Vec3 *c, int field, int rad
             float ang = 3.1415927f - Actor_GetYaw(pl);
             PUSH(colA, 0, 0, D_089BC3AC[mode], 0, pri, dx, dy, 1.0f, 1.0f, ang);
         }
-        func_088E8A48(func_088EE404, 0, pri);
+        GfxCmd_PushCallback(Gfx_SetNearestFilter, 0, pri);
     }
 }

@@ -22,7 +22,7 @@ void *memcpy(void *, const void *, unsigned int);
 int sprintf(char *, const char *, ...);
 Actor *Actor_FindByMotionPath(const char *);
 void func_0881E9E8(void *, int, int *, const char *, int, int);
-void func_088F8384(void *, int, int);
+void MotionSet_SetPak(void *, int, int);
 int EventRes_AddMotion(M *m, const char *name, int arg)
 {
     int idx, i, j, k, kind, found;
@@ -45,7 +45,7 @@ int EventRes_AddMotion(M *m, const char *name, int arg)
         m->slot[idx].id = a->id;
         m->slot[idx].arg = arg;
         func_0881E9E8(CharaData_Find(a->id), kind, &t, name, 0, 1);
-        func_088F8384(a->f8DC, kind, t);
+        MotionSet_SetPak(a->f8DC, kind, t);
         sprintf(m->slot[idx].name, D_089BD720, name);
         m->count++;
         return 1;

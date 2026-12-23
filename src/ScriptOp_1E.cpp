@@ -71,9 +71,9 @@ extern "C" void func_0896D304(int a, float f);
 extern "C" void func_0896D4A0(int a);
 extern "C" Task *FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
 extern "C" void Actor_GetPos(Pl *p, Vec3WA *o);
-extern "C" void func_088FCF98(void *a, int b, Mtx *m);
+extern "C" void Model_GetWorldMatrixById(void *a, int b, Mtx *m);
 extern "C" void *BgField_GetCollision(void);
-extern "C" int func_088F6ABC(void *a, Vec3WA *b, Vec3WA *c, int d, int e, Vec3WA *f, int g, int h, int i);
+extern "C" int CollisionData_RayCast(void *a, Vec3WA *b, Vec3WA *c, int d, int e, Vec3WA *f, int g, int h, int i);
 extern "C" float Actor_GetYaw(Pl *p);
 extern "C" float func_08988F74(float f);
 extern "C" float func_08988E4C(float f);
@@ -326,7 +326,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         case 3:
             if (C.player) {
                 Mtx m;
-                func_088FCF98(C.player->f3F0, *b, &m);
+                Model_GetWorldMatrixById(C.player->f3F0, *b, &m);
                 C.pos.x = m.x;
                 C.pos.y = m.y;
                 C.pos.z = m.z;
@@ -353,7 +353,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 bot.x = C.pos.x;
                 bot.y = C.pos.y - 100.0f;
                 bot.z = C.pos.z;
-                int hit = func_088F6ABC(BgField_GetCollision(), &top, &bot, 1, 1, &out, 0, 0, 0);
+                int hit = CollisionData_RayCast(BgField_GetCollision(), &top, &bot, 1, 1, &out, 0, 0, 0);
                 if (hit) C.pos.y = out.y;
             } else {
                 Vec3WA z;
@@ -369,7 +369,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 Vec4A t;
                 Vec4A sc;
                 Vec4A *psc = &sc;
-                func_088FCF98(C.player->f3F0, *b, (Mtx *)&C.mat);
+                Model_GetWorldMatrixById(C.player->f3F0, *b, (Mtx *)&C.mat);
                 t = C.mat.r3;
                 sc.x = 100.0f;
                 sc.y = 100.0f;
@@ -399,7 +399,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         case 7:
             if (C.player->f934) {
                 Mtx m;
-                func_088FCF98(C.player->f934->f3F0, *b, &m);
+                Model_GetWorldMatrixById(C.player->f934->f3F0, *b, &m);
                 C.pos.x = m.x;
                 C.pos.y = m.y;
                 C.pos.z = m.z;
@@ -422,7 +422,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         case 9:
             if (C.player) {
                 Mtx m;
-                func_088FCF98(C.player->f3F0, *b, &m);
+                Model_GetWorldMatrixById(C.player->f3F0, *b, &m);
                 C.pos.x = m.x - C.player->pos.x;
                 C.pos.y = m.y - C.player->pos.y;
                 C.pos.z = m.z - C.player->pos.z;
@@ -441,7 +441,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         case 10:
             if (C.player->f934) {
                 Mtx m;
-                func_088FCF98(C.player->f934->f3F0, *b, &m);
+                Model_GetWorldMatrixById(C.player->f934->f3F0, *b, &m);
                 C.pos.x = C.mat.m[12] = m.x - C.player->f934->pos.x;
                 C.pos.y = C.mat.m[13] = m.y - C.player->f934->pos.y;
                 C.pos.z = C.mat.m[14] = m.z - C.player->f934->pos.z;

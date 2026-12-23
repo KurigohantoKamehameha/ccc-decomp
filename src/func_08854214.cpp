@@ -13,7 +13,7 @@ struct S { char pad0[0x34]; unsigned char f34; char pad35[0x1B]; int f50; char p
 extern "C" { extern Bt *g_Battle; extern Snd *g_Sound; extern Mg *D_08A27468; extern Eff *D_08A286B8;
 void func_0883FAFC(void); void BattleEffect_Open(int *); void func_0883C950(void); void func_0883C97C(void); int func_0883C9A8(void); void func_0883C9E4(void); void Battle_Enter(S *); int func_0883CA3C(void); void BattleEffect_UpdateCurrentLoad(void);
 int Sound_IsStreamPlaying(Snd *, int); void Sound_PlayVoice(Snd *, int, int, int, int, int); void func_0885A218(int *); void func_0882FBE0(Mg *, int, int); void func_0882D470(Mg *, int); void func_08838408(S *); void func_08858F8C(Eff *); int func_0883CD00(void);
-int func_088E2CBC(void); int func_0883CC1C(int); void func_0884AC7C(int); void func_0884B664(int); void func_08840E80(Unit *); void func_0885368C(S *); void func_0883E3B0(S *); void func_08853C54(S *); void func_0884F8E4(S *); void func_088575F0(int *);
+int Game_IsCatchUpStep(void); int func_0883CC1C(int); void func_0884AC7C(int); void func_0884B664(int); void func_08840E80(Unit *); void func_0885368C(S *); void func_0883E3B0(S *); void func_08853C54(S *); void func_0884F8E4(S *); void func_088575F0(int *);
 void func_0882D884(Mg *, int); void func_0882D8A0(Mg *, int); void func_0882E180(Mg *); void func_08869624(Unit *, int, int, int, int); void func_08845964(Unit *); }
 struct Step { Unit *const *p; int i; Step(Unit *const *a, int b) : i(b) { p = a; } };
 inline void KillAll(S *s)
@@ -66,7 +66,7 @@ extern "C" void func_08854214(S *s)
         func_08858F8C(D_08A286B8);
         int v = func_0883CD00();
         if (stop) {
-            if (!s->f34 && v != 3 && !func_088E2CBC()) { v = func_0883CC1C(v); if (v) func_0884AC7C(v); }
+            if (!s->f34 && v != 3 && !Game_IsCatchUpStep()) { v = func_0883CC1C(v); if (v) func_0884AC7C(v); }
             return;
         }
         Script_Update((Script *)s->fE0, 1);
@@ -121,7 +121,7 @@ extern "C" void func_08854214(S *s)
         }
         func_0882E180(D_08A27468);
         if (two) for (int i = 0; i < 2; i++) func_08869624(s->fF4.At(i), 0xC, 0, 0, 0);
-        if (!s->f34 && v != 3 && !func_088E2CBC()) { v = func_0883CC1C(v); if (v) func_0884AC7C(v); }
+        if (!s->f34 && v != 3 && !Game_IsCatchUpStep()) { v = func_0883CC1C(v); if (v) func_0884AC7C(v); }
         for (int i = 0; i < 4; i++) if (s->fF4.Has(i)) func_08845964(s->fF4.At(i));
         break; }
     }

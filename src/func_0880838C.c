@@ -14,8 +14,8 @@ extern unsigned int D_089BE5A8;
 extern void *func_0880F794(void *owner, int id);
 extern void MaterialAnim_ClearFlag(void *motion, unsigned int mask);
 extern void MaterialAnim_SetFlag(void *motion, unsigned int mask);
-extern void func_088FB5B0(Anim *anim, void *motion);
-extern void func_088FB5B8(Anim *anim);
+extern void Model_SetMaterialAnim(Anim *anim, void *motion);
+extern void Model_ClearMaterialAnim(Anim *anim);
 
 void func_0880838C(char *owner, Anim *anim, Request *request)
 {
@@ -35,9 +35,9 @@ void func_0880838C(char *owner, Anim *anim, Request *request)
         } else {
             MaterialAnim_SetFlag(motion, mask);
         }
-        func_088FB5B0(anim, motion);
+        Model_SetMaterialAnim(anim, motion);
         anim->time = 0.0f;
     } else {
-        func_088FB5B8(anim);
+        Model_ClearMaterialAnim(anim);
     }
 }

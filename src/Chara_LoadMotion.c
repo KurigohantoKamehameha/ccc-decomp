@@ -6,7 +6,7 @@ extern void *memset(void *, int, unsigned);
 extern int sprintf(char *, const char *, ...);
 extern int func_0880BBC8(Actor *);
 extern void func_0881E9E8(CharacterData *, int, void **, char *, int, int);
-extern void func_088F8384(void *, int, void *);
+extern void MotionSet_SetPak(void *, int, void *);
 extern int func_0884B9C4(int);
 extern void Actor_SetHiShape(Actor *, int);
 
@@ -24,7 +24,7 @@ void Chara_LoadMotion(Actor *actor)
         if (entry) {
             void *motion = 0;
             func_0881E9E8(entry, 1, &motion, path, 0, 0);
-            func_088F8384(actor->model, 1, motion);
+            MotionSet_SetPak(actor->model, 1, motion);
         }
     }
     if (g_GameState.flags & 0x40) {

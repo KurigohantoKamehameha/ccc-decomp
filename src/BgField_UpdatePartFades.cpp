@@ -10,7 +10,7 @@ struct Grid { char p[0x24]; short w, h; float ox, oz; };
 struct Map { int f0; Grid *grid; void *res; int fC, f10; Ent *ents; int f18, f1C; Cell *cells; };
 struct Fld { int f0, f4, f8; Map *map; };
 struct GS { int f0, flags; };
-extern "C" { extern GS g_GameState; int Field_HasFlag(int); int func_088F5A58(void *); void BgField_ClearPartFades(Fld *); }
+extern "C" { extern GS g_GameState; int Field_HasFlag(int); int DesignData_GetPartCount(void *); void BgField_ClearPartFades(Fld *); }
 extern "C" void BgField_UpdatePartFades(Fld *o, Vec3WA *pos, float size)
 {
     Vec3WA d;
@@ -25,7 +25,7 @@ extern "C" void BgField_UpdatePartFades(Fld *o, Vec3WA *pos, float size)
         int r = 8;
         int x0, x1, z0, z1;
         if (Field_HasFlag(0x80000)) r = 16;
-        int cnt = func_088F5A58(o->map->res);
+        int cnt = DesignData_GetPartCount(o->map->res);
         BgField_ClearPartFades(o);
         if (cnt >= 11) {
             x0 = cx - r;
@@ -46,7 +46,7 @@ extern "C" void BgField_UpdatePartFades(Fld *o, Vec3WA *pos, float size)
         Cell *cells = o->map->cells;
         Ent *ents = o->map->ents;
         if (cells && ents) {
-            int n = func_088F5A58(o->map->res);
+            int n = DesignData_GetPartCount(o->map->res);
             float zero = 0.0f;
             float dist = 15.0f;
             if (Field_HasFlag(0x80000)) dist = 30.0f;

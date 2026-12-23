@@ -6,7 +6,7 @@ typedef struct T { char p[0x108]; Vec3 pos; char p114[0xC]; Vec3 scale; } T;
 extern void *g_Sound;
 extern int D_08A27468;
 T *EffectSystem_Create(int, int);
-void func_088FCF98(void *, int, float *);
+void Model_GetWorldMatrixById(void *, int, float *);
 void func_0882DED4(int, int, int, float, float, float, float, float, float);
 void FieldTrap_ShowBlast(char *o)
 {
@@ -15,7 +15,7 @@ void FieldTrap_ShowBlast(char *o)
     if (t) {
         float m[16];
         Vec3 p, s;
-        func_088FCF98(o + 0x3F0, 0, m);
+        Model_GetWorldMatrixById(o + 0x3F0, 0, m);
         p.x = m[12];
         p.z = m[14];
         p.y = m[13] + 1.5f;

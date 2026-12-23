@@ -7,7 +7,7 @@ struct Img { int f0, f4, f8, w, h; };
 struct Item { int a, b; char name[4]; };
 struct S { char p[0x48]; Mob *mob; char q[0x7C]; int fC8, fCC, fD0, fD4; char r[0x28]; char f100[4]; };
 extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089A7898[1];
-int Mob_FindPart(void *, const char *); Color Mob_GetPartColor(void *, int); void func_088E4D58(void *, int, Vec2A *); int func_088E4D08(void *, int); Img *TexBank_GetImage(int); Item *func_08804A78(int, int, int *); int DungeonMenu_IsItemBlocked(S *, int, int);
+int Mob_FindPart(void *, const char *); Color Mob_GetPartColor(void *, int); void Mob_GetPartPos(void *, int, Vec2A *); int Mob_GetPartPriority(void *, int); Img *TexBank_GetImage(int); Item *func_08804A78(int, int, int *); int DungeonMenu_IsItemBlocked(S *, int, int);
 void DungeonMenu_DrawTextAtPart(S *, Mob *, int, int, float, float, const char *, int, int); void func_088942EC(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int); void func_0889CC08(void *);
 void DungeonMenu_DrawItemList(S *s)
@@ -19,16 +19,16 @@ void DungeonMenu_DrawItemList(S *s)
         part = Mob_FindPart((s->mob->f4), D_089BBAD4);
         if (part == -1) return;
         c = Mob_GetPartColor(s->mob->f4, part);
-        func_088E4D58(s->mob->f4, part, &t);
+        Mob_GetPartPos(s->mob->f4, part, &t);
         p.x = t.x + 8.0f;
         p.y = t.y - 2.0f;
         part = Mob_FindPart(s->mob->f4, D_089BBB04);
         if (part == -1) return;
         c2 = Mob_GetPartColor(s->mob->f4, part);
-        func_088E4D58(s->mob->f4, part, &t);
+        Mob_GetPartPos(s->mob->f4, part, &t);
         q.x = t.x;
         q.y = t.y;
-        int layer = func_088E4D08(s->mob->f4, part);
+        int layer = Mob_GetPartPriority(s->mob->f4, part);
         Img *img1 = TexBank_GetImage(0x1340006);
         Img *img2 = TexBank_GetImage(0x1340044);
         part = Mob_FindPart(s->mob->f4, D_089BBB0C);

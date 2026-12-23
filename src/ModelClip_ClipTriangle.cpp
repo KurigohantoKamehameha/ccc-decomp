@@ -6,7 +6,7 @@ typedef struct Plane { float x, y, z, w; float scale; float pad[3]; } Plane;
 typedef struct Dist { float f; } Dist;
 extern Vtx D_08ADF1D0[32];
 extern Vtx D_08ADF4D0[2][32];
-int func_088FDE48(int, int, int);
+int Model_GetVertexFormat(int, int, int);
 void *sceGuGetMemory(int);
 void *memcpy(void *, const void *, unsigned int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
@@ -29,7 +29,7 @@ int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, Vtx *src) {
     int buf = 0;
     unsigned int num = 3;
     int clipped = 0;
-    int vtype = func_088FDE48(fmt, 0, 7);
+    int vtype = Model_GetVertexFormat(fmt, 0, 7);
     while (n-- > 0) {
         Vtx *first = src;
         Vtx *prev = 0;

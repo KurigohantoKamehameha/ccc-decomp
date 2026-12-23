@@ -7,10 +7,10 @@ typedef struct Ent { Res *res; char pad4[8]; float alpha; float size; char pad14
 typedef struct Mgr { int f0; unsigned int flags; int f8; int count; } Mgr;
 extern Ent *BgField_AnimPartsBegin(Mgr *);
 extern Ent *BgField_AnimPartsEnd(Mgr *);
-extern void func_088FD4DC(Mdl *, int *, int, int);
-extern void func_088FD518(Mdl *, int *);
-extern void func_088FCFEC(Mdl *, float);
-extern void func_088FBBAC(Mdl *, float);
+extern void Model_InitFrom(Mdl *, int *, int, int);
+extern void Model_CopyAnims(Mdl *, int *);
+extern void Model_SetScale(Mdl *, float);
+extern void Model_BuildYawMatrix(Mdl *, float);
 extern void Model_DrawLists(Mdl *);
 void BgField_DrawAnimatedPartList(Mgr *m)
 {
@@ -31,8 +31,8 @@ void BgField_DrawAnimatedPartList(Mgr *m)
                 Mdl *d = &e->mdl;
                 Vec3 *p = &e->pos;
                 if (!e->mdl.loaded) {
-                    func_088FD4DC(d, r->data, *r->data, 0);
-                    func_088FD518(d, r->data);
+                    Model_InitFrom(d, r->data, *r->data, 0);
+                    Model_CopyAnims(d, r->data);
                 }
                 if (p) {
                     e->mdl.pos.x = p->x;
@@ -40,10 +40,10 @@ void BgField_DrawAnimatedPartList(Mgr *m)
                     e->mdl.pos.z = p->z;
                 }
                 e->mdl.scale = e->size;
-                func_088FCFEC(d, 0.1f);
+                Model_SetScale(d, 0.1f);
                 e->alpha8 = (int)(e->alpha * 255.0f);
                 e->mdl.flags |= 0x40;
-                func_088FBBAC(d, e->size);
+                Model_BuildYawMatrix(d, e->size);
                 Model_DrawLists(d);
             }
         }

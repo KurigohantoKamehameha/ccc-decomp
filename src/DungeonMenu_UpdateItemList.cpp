@@ -5,7 +5,7 @@ struct Actor { char p[0x8DC]; void *f8DC; char q[0x1294]; int f1B74, f1B78; };
 struct S { char p[0x48]; int *mob; char q[0x64]; int fB0, fB4, fB8; char r[0xC]; int fC8, fCC, fD0, fD4; char t[0x28]; char f100[4]; };
 extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, bool, int, int, int); bool Pad_IsFastRepeat(Pad *, int); int DungeonMenu_CanUseItem(S *); void func_0889CCB0(void *); void func_0889CCBC(void *, int); void func_0889CCA4(void *); void func_0889CCF4(void *, int); void DungeonMenu_ScrollList(S *, int);
-Item *func_08804A78(int, int, int *); Actor *Actor_FindByKind(int); float func_088F88E0(void *, int, int); int func_088178F0(Actor *, int, int); void func_08817E04(Actor *, int, int); int Field_GetFlags(void); void func_08804890(int, int, int); void func_08806AC8(int); void DungeonMenu_Close(S *);
+Item *func_08804A78(int, int, int *); Actor *Actor_FindByKind(int); float MotionSet_GetLength(void *, int, int); int func_088178F0(Actor *, int, int); void func_08817E04(Actor *, int, int); int Field_GetFlags(void); void func_08804890(int, int, int); void func_08806AC8(int); void DungeonMenu_Close(S *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline bool Held(int i) { return g_Pad.btn[i].pressed == 0 || g_Pad.btn[i].pressed == 1; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
@@ -103,7 +103,7 @@ void DungeonMenu_UpdateItemList(S *s)
                 if (a) {
                     a->f1B74 = item->a;
                     a->f1B78 = item->b;
-                    int v = (int)(0.5f * func_088F88E0(a->f8DC, -1, 0x5DC));
+                    int v = (int)(0.5f * MotionSet_GetLength(a->f8DC, -1, 0x5DC));
                     func_088178F0(a, 10, 1);
                     if (v == 0)
                         v = 45;

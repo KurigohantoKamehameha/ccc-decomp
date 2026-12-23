@@ -20,8 +20,8 @@ extern void *g_Sound;
 int DungeonLog_Pop(Talk *);
 void Sound_PlayVoice(void *, int, int, int, int, int);
 void Mob_Play(Mob *, int, int, int);
-void func_088E6D64(Mob *);
-void func_088E48E4(void *, int, int, int);
+void Mob_Update(Mob *);
+void Mob_UpdateParts(void *, int, int, int);
 int func_088160E0(int);
 int Sound_IsChannelStarted(void *, int);
 }
@@ -39,8 +39,8 @@ extern "C" void DungeonLog_Update(Talk *s)
         Mob_Play(s->mob, -1, 4, 0);
         s->state++;
     case 1:
-        func_088E6D64(s->mob);
-        func_088E48E4(s->mob->model, 0, 0, 0);
+        Mob_Update(s->mob);
+        Mob_UpdateParts(s->mob->model, 0, 0, 0);
         if (s->mob->flags & 2) {
             s->timer = 0;
             s->state++;
@@ -93,8 +93,8 @@ extern "C" void DungeonLog_Update(Talk *s)
         break;
     }
     case 3:
-        func_088E6D64(s->mob);
-        func_088E48E4(s->mob->model, 0, 0, 0);
+        Mob_Update(s->mob);
+        Mob_UpdateParts(s->mob->model, 0, 0, 0);
         if (s->mob->flags & 2) {
             s->state = 0;
             s->f13B0 = 0;

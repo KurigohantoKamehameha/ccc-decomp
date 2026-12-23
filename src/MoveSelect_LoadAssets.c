@@ -8,8 +8,8 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern char D_089BCCB8[1];
 extern char D_089BCCD8[1];
 extern char D_089BCCF8[1];
-int func_088E4C00();
-void func_088E4E24(int param_1, float * param_2);
+int Mob_SetPriority();
+void Mob_MoveRootParts(int param_1, float * param_2);
 
 void MoveSelect_LoadAssets(void)
 
@@ -25,10 +25,10 @@ void MoveSelect_LoadAssets(void)
   TexBank_Load(D_089BCCD8,0x112,0);
   ResTable_Add(D_089BCCF8,0x18);
   iVar1 = LayoutRes_Get(0x41,1);
-  func_088E4E24(iVar1,local_20);
+  Mob_MoveRootParts(iVar1,local_20);
   pvVar2 = (void *)LayoutRes_Get(0x41,1);
   Mob_SetFrame(pvVar2,0x112);
   pvVar2 = (void *)LayoutRes_Get(0x41,1);
-  func_088E4C00(pvVar2,0xc);
+  Mob_SetPriority(pvVar2,0xc);
   return;
 }

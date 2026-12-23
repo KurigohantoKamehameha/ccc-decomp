@@ -7,8 +7,8 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_088E3C8C(void *);
-void func_088FBCA8(void *);
+void PaletteAnim_Update(void *);
+void Model_Update(void *);
 void BgField_UpdateModels(void *arg0) {
     s32 *temp_a1;
     s32 temp_a0;
@@ -21,8 +21,8 @@ void BgField_UpdateModels(void *arg0) {
         temp_a1 = M2C_FIELD(arg0, s32 *, 8) + var_s1;
         temp_a0 = *temp_a1;
         if ((temp_a0 & 1) && !(temp_a0 & 0x20)) {
-            func_088E3C8C(((s32 *)((s8 *)temp_a1 + 0x280)));
-            func_088FBCA8(M2C_FIELD(arg0, s32 *, 8) + var_s1 + 0x10);
+            PaletteAnim_Update(((s32 *)((s8 *)temp_a1 + 0x280)));
+            Model_Update(M2C_FIELD(arg0, s32 *, 8) + var_s1 + 0x10);
         }
         var_s2 += 1;
         var_s1 += 0x6C0;

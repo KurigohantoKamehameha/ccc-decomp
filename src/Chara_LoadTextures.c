@@ -8,16 +8,16 @@ typedef struct {
 } CharacterTexture;
 
 extern char D_089AFC60[1], D_089AFC74[1], D_089AFC84[1], D_089AFC98[1];
-extern void *func_088E1A24(unsigned int, int);
+extern void *Heap3_NewTagged(unsigned int, int);
 extern const char *Chara_GetSlot(int);
 extern int sprintf(char *, const char *, ...);
-extern int func_088F1120(const char *, void *, unsigned char);
+extern int TexPack_Load(const char *, void *, unsigned char);
 
 CharacterTexture *Chara_LoadTextures(int character, int variant, int kind, int slot, unsigned char mode)
 {
     char path[256];
     CharacterTexture *entry;
-    if (mode) entry = func_088E1A24(sizeof(CharacterTexture), 1);
+    if (mode) entry = Heap3_NewTagged(sizeof(CharacterTexture), 1);
     else entry = Mem_New(sizeof(CharacterTexture));
     entry->kind = kind;
     entry->character = character;
@@ -33,7 +33,7 @@ CharacterTexture *Chara_LoadTextures(int character, int variant, int kind, int s
         else sprintf(path, D_089AFC98, Chara_GetSlot(character));
         break;
     }
-    if (!func_088F1120(path, entry->texture, mode)) {
+    if (!TexPack_Load(path, entry->texture, mode)) {
         Mem_Free(entry);
         entry = 0;
     }

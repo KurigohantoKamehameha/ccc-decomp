@@ -4,28 +4,28 @@ extern "C" {
 typedef struct Pad Pad;
 extern Pad g_Pad;
 extern unsigned char D_08A2B658;
-extern Task *func_088E11BC(void);
-extern int func_088E12E4(Task *);
+extern Task *InstallNotice_Get(void);
+extern int InstallNotice_IsOpen(Task *);
 extern void Pad_Update(Pad *);
 extern void Frame_Begin(void);
-extern void func_088EE6C0(void);
-extern void func_088E3178(void);
+extern void GfxCmd_FlushFront(void);
+extern void Gfx_FinishList(void);
 extern void func_0883FCB0(void);
-extern void func_088E2CD4(void);
+extern void Gfx_SwapBuffers(void);
 
 void Frame_Run(void)
 {
-    Task *t = func_088E11BC();
-    if (func_088E12E4(t)) {
+    Task *t = InstallNotice_Get();
+    if (InstallNotice_IsOpen(t)) {
         Pad_Update(&g_Pad);
         t->Update();
         Frame_Begin();
         t->Draw();
-        func_088EE6C0();
+        GfxCmd_FlushFront();
         Gfx_FlushDisplayLists();
-        func_088E3178();
+        Gfx_FinishList();
         func_0883FCB0();
-        func_088E2CD4();
+        Gfx_SwapBuffers();
     } else {
         Battle *b = Battle_Get();
         if (b) {

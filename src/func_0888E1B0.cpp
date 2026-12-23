@@ -8,8 +8,8 @@ struct Mob { int flags; void *f4; };
 struct Ind { char p[0x24]; int count; char q[0x18]; V2 pos; void Tint(Color c); };
 struct S { char p[0x34]; unsigned char f34; char q[0x13]; Mob *mob; int f4C; Ind ind; char fA0[0x10]; char fB0[0x10]; char fC0[0x130]; int f1F0, f1F4; };
 extern void *g_Sound; extern const char D_089B7EE4[1], D_089B7E58[1];
-void Mob_Play(Mob *, int, int, int); void func_0887402C(void *, int); void *Chunk_Find(void *, int); void func_08873E34(void *, void *, int); void func_08807198(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); bool Pad_IsMenuRepeat(Pad *, int); int func_088740EC(void *); void func_088E6D64(Mob *); void func_088E48E4(void *, int, int, int);
-int Mob_FindPart(void *, const char *); void func_088E4D58(void *, int, V *); void func_088E4D88(void *, int, V *); void Vfpu_Vec3Add(V *, V *, V *); void MenuIndicator_Update(void *); void func_08874300(void *); Color Mob_GetPartColor(void *, int); void Layout_SetPartAlpha(void *, int, Color);
+void Mob_Play(Mob *, int, int, int); void func_0887402C(void *, int); void *Chunk_Find(void *, int); void func_08873E34(void *, void *, int); void func_08807198(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); bool Pad_IsMenuRepeat(Pad *, int); int func_088740EC(void *); void Mob_Update(Mob *); void Mob_UpdateParts(void *, int, int, int);
+int Mob_FindPart(void *, const char *); void Mob_GetPartPos(void *, int, V *); void Mob_SetPartPos(void *, int, V *); void Vfpu_Vec3Add(V *, V *, V *); void MenuIndicator_Update(void *); void func_08874300(void *); Color Mob_GetPartColor(void *, int); void Layout_SetPartAlpha(void *, int, Color);
 }
 inline void Ind::Tint(Color c) { for (int i = 0; i < count; i++) Layout_SetPartAlpha(this, i, c); }
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
@@ -69,22 +69,22 @@ extern "C" void func_0888E1B0(S *s)
     case 30:
         return;
     }
-    func_088E6D64(s->mob);
-    func_088E48E4(s->mob->f4, 0, 0, 0);
+    Mob_Update(s->mob);
+    Mob_UpdateParts(s->mob->f4, 0, 0, 0);
     V off(0.0f, s->f1F4 * 21.0f, 0.0f);
     int part = Mob_FindPart(s->mob->f4, D_089B7EE4);
     if (part != -1) {
         V p(0.0f, 0.0f, 0.0f);
-        func_088E4D58(s->mob->f4, part, &p);
+        Mob_GetPartPos(s->mob->f4, part, &p);
         Add(p, p, off);
-        func_088E4D88(s->mob->f4, part, &p);
+        Mob_SetPartPos(s->mob->f4, part, &p);
     }
     part = Mob_FindPart(s->mob->f4, D_089B7E58);
     if (part != -1) {
         V p(0.0f, 0.0f, 0.0f);
-        func_088E4D58(s->mob->f4, part, &p);
+        Mob_GetPartPos(s->mob->f4, part, &p);
         Add(p, p, off);
-        func_088E4D88(s->mob->f4, part, &p);
+        Mob_SetPartPos(s->mob->f4, part, &p);
     }
     MenuIndicator_Update(&s->ind);
     func_08874300(s->fC0);
@@ -93,7 +93,7 @@ extern "C" void func_0888E1B0(S *s)
         Color c = Mob_GetPartColor(s->mob->f4, last);
         s->ind.Tint(c);
         V t;
-        func_088E4D58(s->mob->f4, last, &t);
+        Mob_GetPartPos(s->mob->f4, last, &t);
         V2 u(t.x, t.y);
         s->ind.pos = u;
     }

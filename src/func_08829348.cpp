@@ -4,7 +4,7 @@ struct Save { char p[0xCC6]; short fCC6; };
 extern "C" {
 extern Save g_Save;
 int Chara_GetKind(Actor *);
-void *func_088E1A24(unsigned int, int);
+void *Heap3_NewTagged(unsigned int, int);
 void *Mem_New(unsigned int);
 void Mem_Free(void *);
 void func_08826A40(void *);
@@ -12,14 +12,14 @@ void func_08823C58(void *, void *);
 void ServantParam_Copy(void *, void *, int);
 void func_08823D18(void *, void *, int);
 }
-inline void *operator new(unsigned int n, int h) { return func_088E1A24(n, h); }
+inline void *operator new(unsigned int n, int h) { return Heap3_NewTagged(n, h); }
 inline void *operator new(unsigned int n) { return Mem_New(n); }
 struct Param { char p[0x6C]; Param() { func_08826A40(this); } };
 inline void Set0(Actor *s, int id, void *data, int own) {
 if (data && !own) s->data = data;
 else {
 if (!own || !data) {
-if (s->async) s->data = func_088E1A24(0x16, 1); else s->data = Mem_New(0x16);
+if (s->async) s->data = Heap3_NewTagged(0x16, 1); else s->data = Mem_New(0x16);
 s->flags |= 0x40000; data = s->data;
 } else s->data = data;
 func_08823C58(data, (void *)s->charaId);
@@ -40,7 +40,7 @@ if (data && !own) s->data = data;
 else {
 if (!own || !data) {
 if (s->data) { Mem_Free(s->data); s->data = 0; }
-if (s->async) s->data = func_088E1A24(0x58, 1); else s->data = Mem_New(0x58);
+if (s->async) s->data = Heap3_NewTagged(0x58, 1); else s->data = Mem_New(0x58);
 s->flags |= 0x40000;
 } else s->data = data;
 func_08823D18(s->data, (void *)s->charaId, id);

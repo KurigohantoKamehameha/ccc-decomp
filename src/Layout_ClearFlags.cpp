@@ -2,7 +2,7 @@ extern "C" {
 
 typedef int s32;
 typedef signed char s8;
-void func_088E4BB8(void *, int);
+void Mob_ClearPartFlags(void *, int);
 extern s32 D_08A2933C;
 void Layout_ClearFlags(void *arg0, s32 arg1)
 {
@@ -12,7 +12,7 @@ void Layout_ClearFlags(void *arg0, s32 arg1)
   new_var2 = D_08A2933C;
   if (arg1 & new_var2)
   {
-    func_088E4BB8(*((void **) (((s8 *) (new_var = *((void **) (((s8 *) arg0) + 0)))) + 4)), 0x200);
+    Mob_ClearPartFlags(*((void **) (((s8 *) (new_var = *((void **) (((s8 *) arg0) + 0)))) + 4)), 0x200);
   }
 }
 

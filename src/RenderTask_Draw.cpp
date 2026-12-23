@@ -19,7 +19,7 @@ void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Mul(void *, const void *, const void *);
 Img *TexBank_GetImage(int);
 void func_08998BD4(Vec4A *, void *, Vec4A *);
-void func_088E890C(Vtx *, int, int, int, int, int, float, float);
+void Gfx_DrawTiledImage(Vtx *, int, int, int, int, int, float, float);
 void Gfx_DrawPoly(Vtx *, int, int, int, int, int, float, float);
 void RenderTask_Draw(Ctx *c, Elem *e) {
     int r = 0;
@@ -47,7 +47,7 @@ void RenderTask_Draw(Ctx *c, Elem *e) {
                 vt[1].u = img->tw; vt[1].v = 0.0f;
                 vt[2].u = 0.0f; vt[2].v = img->th;
                 vt[3].u = img->tw; vt[3].v = img->th;
-                if (img->tex && (img->tex->sub->flags & 1)) func_088E890C(vt, e->f8, e->fC, e->icon, c->fD0, e->f10, 0.0f, 0.0f);
+                if (img->tex && (img->tex->sub->flags & 1)) Gfx_DrawTiledImage(vt, e->f8, e->fC, e->icon, c->fD0, e->f10, 0.0f, 0.0f);
                 else Gfx_DrawPoly(vt, e->f8, e->fC, e->icon, c->fD0, e->f10, 0.0f, 0.0f);
             }
         }

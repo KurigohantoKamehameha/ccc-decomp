@@ -6,8 +6,8 @@ struct Tex { char pad0[0xC]; int w; int h; TexSet *set; };
 extern "C" CmdS *GfxCmd_New(int);
 extern "C" int GfxCmd_Push(CmdS *, int, int);
 extern "C" Tex *TexBank_GetImage(int tex);
-extern "C" void func_088E74FC(float *x, float *y, float rot);
-extern "C" void func_088E8BA0(Vtx *v, int b);
+extern "C" void Gfx_RotatePoint(float *x, float *y, float rot);
+extern "C" void Gfx_FlipQuad(Vtx *v, int b);
 extern "C" int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot)
 {
     Tex *t = TexBank_GetImage(tex);
@@ -32,7 +32,7 @@ extern "C" int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int p
         cmd->v[3].x = hw;
         cmd->v[3].y = hh;
         for (i = 0; i < 4; i++)
-            func_088E74FC(&cmd->v[i].x, &cmd->v[i].y, rot);
+            Gfx_RotatePoint(&cmd->v[i].x, &cmd->v[i].y, rot);
         for (i = 0; i < 4; i++) {
             cmd->v[i].color = color;
             cmd->v[i].x += x;
@@ -43,7 +43,7 @@ extern "C" int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int p
         cmd->b = b;
         cmd->a = a;
         cmd->tex = tex;
-        func_088E8BA0(cmd->v, cmd->b);
+        Gfx_FlipQuad(cmd->v, cmd->b);
         return 1;
     }
     return 0;

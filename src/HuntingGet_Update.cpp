@@ -21,8 +21,8 @@ extern "C" int Pak_PendingCount(void);
 extern "C" void Hunting_LoadAssets2(Area *);
 extern "C" int HuntingGet_GetMotion(Area *, int);
 extern "C" void Mob_Play(Mob *, int, int, int);
-extern "C" void func_088E6D64(Mob *);
-extern "C" void func_088E48E4(void *, int, int, int);
+extern "C" void Mob_Update(Mob *);
+extern "C" void Mob_UpdateParts(void *, int, int, int);
 extern "C" void HuntingGet_PlaySe(Area *);
 
 extern "C" void HuntingGet_Update(Area *a)
@@ -59,8 +59,8 @@ extern "C" void HuntingGet_Update(Area *a)
             }
             break;
         }
-        func_088E6D64(a->mob);
-        func_088E48E4(a->mob->parts, 0, 0, 0);
+        Mob_Update(a->mob);
+        Mob_UpdateParts(a->mob->parts, 0, 0, 0);
         if (a->step == 11) HuntingGet_PlaySe(a);
         break;
     }

@@ -18,15 +18,15 @@ void Field_ReleaseMapPak(Obj *);
 void __vec_delete(void *, int, int, void *, int, int);
 void FieldModelSlot_Dtor(void *, int);
 void PaletteList_Dtor(void *, int);
-void func_088FB21C(void *);
-void func_088FB1C4(void *, int);
+void Model_Unload(void *);
+void Model_Dtor(void *, int);
 void Mem_Free(void *);
 extern int D_08A2B580;
 }
 static inline void DestroyModel(char *m)
 {
-    func_088FB21C(m);
-    func_088FB1C4(m, 2);
+    Model_Unload(m);
+    Model_Dtor(m, 2);
 }
 static inline void Destroy(Item *p)
 {

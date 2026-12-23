@@ -18,7 +18,7 @@ int Model_GetTexCmdCount(Obj *, int);
 int Model_GetMaterialCmdCount(Obj *, int);
 u32 *Model_EmitTextureImage(Obj *, u32 *, int);
 u32 *Model_BuildMaterialCmd(Obj *, u32 *, int);
-void *func_088E1AAC(int, int);
+void *Heap3_NewArrayTagged(int, int);
 void *Mem_NewArray(int);
 void sceKernelDcacheWritebackRange(void *, int);
 void Vfpu_Mat4Identity(Mat44A *);
@@ -50,11 +50,11 @@ int Model_BuildDrawLists(Obj *o) {
             for (i = 0; i < o->mdl->numMats; i++) cmdSize += Model_GetMaterialCmdCount(o, i);
         }
         cmdSize *= 4;
-        if (o->useHeap) o->matBuf = (u32 *)func_088E1AAC(cmdSize, 1);
+        if (o->useHeap) o->matBuf = (u32 *)Heap3_NewArrayTagged(cmdSize, 1);
         else o->matBuf = (u32 *)Mem_NewArray(cmdSize);
         o->matSize = cmdSize;
         size = o->mdl->numMats * sizeof(MatCmd);
-        if (o->useHeap) o->mats = (MatCmd *)func_088E1AAC(size, 1);
+        if (o->useHeap) o->mats = (MatCmd *)Heap3_NewArrayTagged(size, 1);
         else o->mats = (MatCmd *)Mem_NewArray(size);
         p = o->matBuf;
         for (i = 0; i < o->mdl->numMats; i++) {
@@ -78,8 +78,8 @@ int Model_BuildDrawLists(Obj *o) {
         Mat44A m;
         Vfpu_Mat4Identity(&m);
         if (o->useHeap) {
-            o->bones = (BoneCmd *)func_088E1AAC(o->numBones * sizeof(BoneCmd), 1);
-            o->boneBuf = (u32 *)func_088E1AAC(o->boneSize, 1);
+            o->bones = (BoneCmd *)Heap3_NewArrayTagged(o->numBones * sizeof(BoneCmd), 1);
+            o->boneBuf = (u32 *)Heap3_NewArrayTagged(o->boneSize, 1);
         } else {
             o->bones = (BoneCmd *)Mem_NewArray(o->numBones * sizeof(BoneCmd));
             o->boneBuf = (u32 *)Mem_NewArray(o->boneSize);
@@ -130,10 +130,10 @@ int Model_BuildDrawLists(Obj *o) {
     if (o->flags & 0x18) size++;
     size = size * 4;
     o->partSize = size;
-    if (o->useHeap) o->partBuf = (u32 *)func_088E1AAC(size, 1);
+    if (o->useHeap) o->partBuf = (u32 *)Heap3_NewArrayTagged(size, 1);
     else o->partBuf = (u32 *)Mem_NewArray(size);
     partsSize = o->mdl->numParts * sizeof(PartCmd);
-    if (o->useHeap) o->parts = (PartCmd *)func_088E1AAC(partsSize, 1);
+    if (o->useHeap) o->parts = (PartCmd *)Heap3_NewArrayTagged(partsSize, 1);
     else o->parts = (PartCmd *)Mem_NewArray(partsSize);
     p = o->partBuf;
     for (i = 0; i < o->mdl->numParts; i++) {

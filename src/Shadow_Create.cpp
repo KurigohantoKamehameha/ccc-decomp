@@ -4,10 +4,10 @@
 
 extern "C" {
 struct Emit { int f0; int f4; int f8; };
-void func_088F2A14(Emit *);
-void func_088F2AFC(Emit *, int);
-void func_088F2B10(Emit *, int);
-void func_088F2CA4(Emit *, Vec4 *);
+void Camera_Ctor(Emit *);
+void Camera_SetWidth(Emit *, int);
+void Camera_SetHeight(Emit *, int);
+void Camera_SetUp(Emit *, Vec4 *);
 }
 struct Fx {
     unsigned int flags;
@@ -19,16 +19,16 @@ struct Fx {
     int kind;
     void *buf;
     char pad2E8[8];
-    Fx() { func_088F2A14(&emit); }
+    Fx() { Camera_Ctor(&emit); }
 };
 extern "C" {
 extern char D_089BE4D8[];
 extern char D_089BE4E4[];
-int func_088FD814(int, const char *);
-int func_088F9D5C(int);
+int Model_FindMesh(int, const char *);
+int Shadow_BuildCopyList(int);
 int Size_Align16OrFail(int);
-int func_088E3574(void);
-void *func_088E3518(int, const char *, int);
+int Edram_GetFreeSize(void);
+void *Edram_New(int, const char *, int);
 
 Fx *Shadow_Create(int owner)
 {
@@ -42,19 +42,19 @@ Fx *Shadow_Create(int owner)
         return 0;
     fx->flags = 0;
     fx->owner = owner;
-    fx->res = func_088FD814(owner, D_089BE4D8);
-    fx->kind = func_088F9D5C(owner);
-    if (Size_Align16OrFail(0x4000) < func_088E3574())
+    fx->res = Model_FindMesh(owner, D_089BE4D8);
+    fx->kind = Shadow_BuildCopyList(owner);
+    if (Size_Align16OrFail(0x4000) < Edram_GetFreeSize())
         big = 1;
-    if (big == 1 && (fx->buf = func_088E3518(0x4000, D_089BE4E4, 0xB2)) != 0)
+    if (big == 1 && (fx->buf = Edram_New(0x4000, D_089BE4E4, 0xB2)) != 0)
         fx->flags |= 2;
     else
         fx->buf = Mem_NewArray(0x4000);
     fx->emit.f4 = 0;
     fx->emit.f8 = 0;
-    func_088F2AFC(&fx->emit, 0x80);
-    func_088F2B10(&fx->emit, 0x40);
-    func_088F2CA4(&fx->emit, &up);
+    Camera_SetWidth(&fx->emit, 0x80);
+    Camera_SetHeight(&fx->emit, 0x40);
+    Camera_SetUp(&fx->emit, &up);
     return fx;
 }
 }

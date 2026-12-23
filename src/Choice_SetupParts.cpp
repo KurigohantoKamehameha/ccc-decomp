@@ -28,7 +28,7 @@ typedef struct {
 extern const char *D_08A29554[1];
 extern char D_089BCD20[1];
 extern int Mob_FindPart(Mob *, const char *);
-extern void func_088E4DD8(Mob *, int, Vec3A *);
+extern void Mob_SetPartOffset(Mob *, int, Vec3A *);
 extern void Choice_PositionCursor(Obj *);
 extern void Task_SetEnabled(Obj *, int);
 extern void MenuIndicator_Init(void *);
@@ -57,7 +57,7 @@ void Choice_SetupParts(Obj *s0, int s1) {
         Vec3A *pk_v = &v;
         v.y = (float)(s0->fBC * -21 / 2);
         v.z = 0.0f;
-        func_088E4DD8(s0->f48->f04, zi, &v);
+        Mob_SetPartOffset(s0->f48->f04, zi, &v);
     }
     s0->fB8 = s1;
     Choice_PositionCursor(s0);

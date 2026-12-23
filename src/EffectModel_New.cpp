@@ -7,13 +7,13 @@ void *EffectHeap_New(int);
 void *Heap_Get(int);
 void *Heap_NewOrFail(void *, int, int, int, const char *, int);
 void *Heap_NewTaggedOrFail(void *, int, int, int, const char *, int);
-void *func_088FB184(void *);
+void *Model_Ctor(void *);
 void Model_Relocate(void *);
-void func_088FEF5C(void *, unsigned char);
+void Model_CreateInstanceData(void *, unsigned char);
 int sceKernelDcacheWritebackRange(const void *, unsigned);
 extern const char D_08A1F760[1];
 }
-struct ModelBase { unsigned flags; void *data; char pad08[0x228]; ModelBase() { func_088FB184(this); } };
+struct ModelBase { unsigned flags; void *data; char pad08[0x228]; ModelBase() { Model_Ctor(this); } };
 struct Model : ModelBase { Vec4 v230; Mat4V m240; Vec3 v280; int size; Model() : v230(), m240(), v280() { flags |= 0x800; } };
 struct Handle { unsigned char f0; Model *model; void *f8; void *fC; unsigned char f10; };
 inline void *operator new(unsigned, void *p) { return p; }
@@ -35,7 +35,7 @@ extern "C" Handle *EffectModel_New(Handle *h, void *data, int size, unsigned cha
         m->flags |= 0x800;
         m->data = data;
         Model_Relocate(m);
-        func_088FEF5C(m, tagged);
+        Model_CreateInstanceData(m, tagged);
         m->size = size;
         sceKernelDcacheWritebackRange(m->data, size);
         h->model = m;

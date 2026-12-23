@@ -6,7 +6,7 @@ extern int *D_08B64DE0;
 int ModelClip_Draw(Obj *);
 void Model_UpdateDrawLists(Obj *);
 void Model_QueueDraw(Obj *);
-void func_088E3674(int);
+void RenderQueue_Select(int);
 void sceVfpuMemcpy(void *, const void *, int);
 void sceGuSetMatrix(int, const void *);
 void func_08996744(int);
@@ -47,7 +47,7 @@ void Model_DrawSorted(Obj *o)
         if (!(o->flags & 0x18)) {
             Model_QueueDraw(o);
         } else if (o->alpha != 0xFF) {
-            func_088E3674(1);
+            RenderQueue_Select(1);
             if (o->flags & 0x10000) {
                 PutState(7, 1);
                 PutFog(o->fogNear, o->fogFar, o->fogColor);

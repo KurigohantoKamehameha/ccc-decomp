@@ -22,7 +22,7 @@ void sceGuDrawArray(int, int, int, const void *, const void *);
 void sceGuDepthBuffer(int, int);
 void func_08996DD4(int);
 void sceGuOffset(int, int);
-void func_088E2F70(void);
+void Gfx_ResetState(void);
 int func_08996A84(void);
 void func_0882C4F0(int, int);
 void sceGuBlendFunc(int, int, int, int, int);
@@ -66,7 +66,7 @@ void FieldScreen_DrawWave(void) {
     sceGuDepthBuffer(0x88000, 0x200);
     func_08996DD4(0);
     sceGuOffset(0x710, 0x778);
-    func_088E2F70();
+    Gfx_ResetState();
     st = func_08996A84();
     func_0882C4F0(D_08A27468, 0);
     func_0899699C(5);

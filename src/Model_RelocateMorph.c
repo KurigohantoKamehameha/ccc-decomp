@@ -8,7 +8,7 @@ typedef struct D { R8 *f0; int f4, f8; unsigned int ***fC; R8 *f10; } D;
 typedef struct C { char p0[0x10]; int f10; int f14, f18; M *f1C; char p20[0x4C - 0x20]; D *f4C; } C;
 typedef struct Ctx { int f0; C *f4; } Ctx;
 extern int D_FFFFFF;
-int func_088FDE48(Ctx *, int, int);
+int Model_GetVertexFormat(Ctx *, int, int);
 void Model_RelocateMorph(Ctx *c)
 {
     D *d = c->f4->f4C;
@@ -33,7 +33,7 @@ void Model_RelocateMorph(Ctx *c)
                 unsigned int *line = u[i][j][k];
                 src = item->f10;
                 cmd = (unsigned int *)line;
-                int base = func_088FDE48(c, item->f8, item->f4);
+                int base = Model_GetVertexFormat(c, item->f8, item->f4);
                 for (x = 0; item->f0 > x; x++) {
                     if (src->f0) {
                         *cmd++ = (base & (int)&D_FFFFFF) | 0x12000000;

@@ -7,7 +7,7 @@ extern char D_08A211A4[];
 extern char D_08A211AC[];
 int func_08821F2C(int);
 int FieldObj_FindScriptEntry(int, const char *, int *, int *);
-O *func_088E0174(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
+O *FieldObj_New(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
 void FieldTrap_SpawnStan(X *x)
 {
     O *o;
@@ -21,10 +21,10 @@ void FieldTrap_SpawnStan(X *x)
         rot.x = 0.0f; rot.y = 0.0f; rot.z = 0.0f;
         if (func_08821F2C(x->chara) == 0x61) {
             if (FieldObj_FindScriptEntry(-1, D_08A211A4, &a, &b))
-                o = func_088E0174(g_FieldObjLists[1], a, b, &pos, &scale, &rot, 0, 0);
+                o = FieldObj_New(g_FieldObjLists[1], a, b, &pos, &scale, &rot, 0, 0);
         } else {
             if (FieldObj_FindScriptEntry(-1, D_08A211AC, &a, &b))
-                o = func_088E0174(g_FieldObjLists[1], a, b, &pos, &scale, &rot, 0, 0);
+                o = FieldObj_New(g_FieldObjLists[1], a, b, &pos, &scale, &rot, 0, 0);
         }
         if (o) o->owner = x;
     }

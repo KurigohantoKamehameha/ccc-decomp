@@ -7,9 +7,9 @@ void *__vec_new(void *p, int n, int size, void *ctor);
 void __vec_delete(void *p, int n, int size, void *dtor, int del, int x);
 int func_088F071C();
 int func_088F0724();
-void func_088F05A0(int a, int b);
-void func_088EDDF8(int a);
-void func_088EDE0C(int a);
+void TexBank_New(int a, int b);
+void PrimFilter_SetFlags(int a);
+void PrimFilter_ClearFlags(int a);
 #define SKIP_STR(o) do { int *p_ = s->pc; int n_ = strlen((const char *)(p_ + (o))) + 1; s->pc = (int *)((char *)p_ + ((((n_ + 3) & ~3) / 4) * sizeof(int) + (o) * sizeof(int))); } while (0)
 int *ScriptOp_RenderTask(Script *s)
 {
@@ -43,7 +43,7 @@ int *ScriptOp_RenderTask(Script *s)
     case 4: {
         int x = Script_Arg(s, s->pc[1]);
         int y = Script_Arg(s, s->pc[2]);
-        func_088F05A0(x, y);
+        TexBank_New(x, y);
         s->pc += 3;
         break;
     }
@@ -145,7 +145,7 @@ int *ScriptOp_RenderTask(Script *s)
         break;
     }
     case 18:
-        func_088EDDF8(1);
+        PrimFilter_SetFlags(1);
         s->pc += 1;
         break;
     case 19: {
@@ -157,15 +157,15 @@ int *ScriptOp_RenderTask(Script *s)
         break;
     }
     case 20:
-        func_088EDDF8(2);
+        PrimFilter_SetFlags(2);
         s->pc += 1;
         break;
     case 21:
-        func_088EDDF8(4);
+        PrimFilter_SetFlags(4);
         s->pc += 1;
         break;
     case 22:
-        func_088EDE0C(4);
+        PrimFilter_ClearFlags(4);
         s->pc += 1;
         break;
     }

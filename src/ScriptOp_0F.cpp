@@ -9,8 +9,8 @@ struct Obj {
     void SetF1C3(bool v) { f1C3 = v; }
 };
 extern "C" unsigned int strlen(const char *s);
-extern "C" void func_088FB1C4(Obj *o, int v);
-extern "C" void func_088FBCA8(Obj *o);
+extern "C" void Model_Dtor(Obj *o, int v);
+extern "C" void Model_Update(Obj *o);
 extern "C" void Model_DrawLists(Obj *o);
 extern "C" void Model_StartBoneTween(int o, int *name, int a, int b, int c, Vec3A *p, Vec3A *q, Vec3A *r);
 extern "C" void Model_StartUvTween(int o, int *name, int a, int b, Vec2A *p, Vec2A *q, Vec2A *r, float x, float y, float z);
@@ -30,11 +30,11 @@ extern "C" int *ScriptOp_0F(Script *s)
         break;
     case 1:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_088FB1C4((Obj *)*a, 3);
+        Model_Dtor((Obj *)*a, 3);
         break;
     case 2:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_088FBCA8((Obj *)*a);
+        Model_Update((Obj *)*a);
         break;
     case 3:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);

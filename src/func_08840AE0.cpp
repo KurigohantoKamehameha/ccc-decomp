@@ -9,8 +9,8 @@ void func_0883CC98(void);
 int func_0880BBC8(struct A *);
 int Chara_GetSlot(int);
 int sprintf(char *, const char *, ...);
-int func_088F7EEC(const char *, int);
-void func_088F8384(int, int, int);
+int MotionPak_Load(const char *, int);
+void MotionSet_SetPak(int, int, int);
 void *ObjFile_FindDataByName(const char *, int, int);
 void EffectSystem_AddPack(void *, int, int);
 void LayoutRes_Load(const char *, int, bool);
@@ -41,8 +41,8 @@ int func_08840AE0(Battle *b)
             sprintf(buf, D_089B09C8, Chara_GetSlot(id));
         else
             sprintf(buf, D_089B09D8, Chara_GetSlot(id), n);
-        int h = func_088F7EEC(buf, 0);
-        func_088F8384(b->f0->f8DC, 3, h);
+        int h = MotionPak_Load(buf, 0);
+        MotionSet_SetPak(b->f0->f8DC, 3, h);
         sprintf(buf, D_089B09EC, Chara_GetSlot(id));
         void *p = b->f12F0 = ObjFile_FindDataByName(buf, 0, 0);
         if (p)

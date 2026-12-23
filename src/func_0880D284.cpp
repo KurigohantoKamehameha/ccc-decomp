@@ -9,9 +9,9 @@ extern "C" {
 extern float D_08A274A8, D_08A274AC;
 int func_0880B17C(Actor *);
 int func_0880B1D0(Actor *);
-int func_088FCAD0(int *, int);
-Mat *func_088FC894(int *, int);
-void func_088FC8B4(int *, int, Mat *);
+int Model_FindBone(int *, int);
+Mat *Model_GetBoneMatrix(int *, int);
+void Model_SetBoneMatrix(int *, int, Mat *);
 void sceVfpuMatrix4RotX(Mat *, Mat *, float);
 }
 inline int Pick() { Rng g; return g.next() % 5 + 5; }
@@ -66,10 +66,10 @@ extern "C" void func_0880D284(Actor *a)
                 closed = 1;
                 break;
             }
-            int bone = func_088FCAD0((int *)&a->resource.flags, 0x320);
+            int bone = Model_FindBone((int *)&a->resource.flags, 0x320);
             if (bone < 0)
                 return;
-            Mat *src = func_088FC894((int *)&a->resource.flags, bone);
+            Mat *src = Model_GetBoneMatrix((int *)&a->resource.flags, bone);
             if (!src)
                 return;
             if (closed == 1) {
@@ -82,7 +82,7 @@ extern "C" void func_0880D284(Actor *a)
                     m.f[13] = pos.y;
                     m.f[14] = pos.z;
                     m.f[15] = pos.w;
-                    func_088FC8B4((int *)&a->resource.flags, bone, &m);
+                    Model_SetBoneMatrix((int *)&a->resource.flags, bone, &m);
                     a->f900 = 1;
                 } else if (!a->f900) {
                     Mat m = *src;
@@ -93,7 +93,7 @@ extern "C" void func_0880D284(Actor *a)
                     m.f[13] = pos.y;
                     m.f[14] = pos.z;
                     m.f[15] = pos.w;
-                    func_088FC8B4((int *)&a->resource.flags, bone, &m);
+                    Model_SetBoneMatrix((int *)&a->resource.flags, bone, &m);
                     a->f900 = 1;
                 }
             } else

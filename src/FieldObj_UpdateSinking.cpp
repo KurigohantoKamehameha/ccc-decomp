@@ -2,7 +2,7 @@
 
 struct Eff { char p[0x108]; Vec3 pos; };
 struct Obj { char p[0x54]; int state; char q[0x88]; int kind; char r[0x84]; void *model; char s[8]; float y; };
-extern "C" { int Field_HasFlag(int); void Vfpu_Mat4Identity(Mat44A *); void func_088FCBF0(void *, int, Mat44A *); Eff *EffectSystem_Create(int, int); }
+extern "C" { int Field_HasFlag(int); void Vfpu_Mat4Identity(Mat44A *); void Model_GetBoneWorldMatrix(void *, int, Mat44A *); Eff *EffectSystem_Create(int, int); }
 extern "C" void FieldObj_UpdateSinking(Obj *o)
 {
     Mat44A m;
@@ -17,13 +17,13 @@ extern "C" void FieldObj_UpdateSinking(Obj *o)
         switch (o->kind) {
         case 0x17:
             id = 0x222600B;
-            func_088FCBF0(mdl, 4, &m);
+            Model_GetBoneWorldMatrix(mdl, 4, &m);
             p = ids;
             n = 3;
             break;
         case 0x18:
             id = 0x222600C;
-            func_088FCBF0(mdl, 9, &m);
+            Model_GetBoneWorldMatrix(mdl, 9, &m);
             p = one;
             n = 1;
             break;
@@ -38,7 +38,7 @@ extern "C" void FieldObj_UpdateSinking(Obj *o)
                     for (int i = 0; i < n; i++) {
                 Eff *e = EffectSystem_Create(id, 1);
                 if (e) {
-                    func_088FCBF0(mdl, p[i], &m);
+                    Model_GetBoneWorldMatrix(mdl, p[i], &m);
                     a.x = m.m[3][0];
                     a.y = o->y;
                     a.z = m.m[3][2];
@@ -54,7 +54,7 @@ extern "C" void FieldObj_UpdateSinking(Obj *o)
                 for (int i = 0; i < n; i++) {
                 Eff *e = EffectSystem_Create(id, 1);
                 if (e) {
-                    func_088FCBF0(mdl, p[i], &m);
+                    Model_GetBoneWorldMatrix(mdl, p[i], &m);
                     b.x = m.m[3][0];
                     b.y = o->y;
                     b.z = m.m[3][2];

@@ -9,10 +9,10 @@ extern "C" {
 extern Group g_ActorMgr[4]; extern State g_GameState; extern Cam *D_08A27468; extern int D_08A29758; extern const double D_089AF150;
 bool CharaRes_AllReady(void); void FieldObj_UpdateAll(void); void func_0881644C(void); void func_08816138(void); int func_08805724(void);
 void func_0882AE64(Actor *); void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void); void func_08817134(void);
-Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void func_088F9B14(void); void func_088F9B9C(void); void func_0880AA50(Actor *);
-int Event_Get(void); float func_0880A86C(Actor *); void func_088F8880(void *, int); void func_0880970C(Actor *); void func_0881FE50(Actor *, int);
-int Field_HasFlag(int); void func_0880C6C8(Actor *, int); void func_0880B108(Actor *); void func_088E3C8C(ActorSlot *); int BgField_GetShadowCollision(void);
-void func_088F9F74(Eff *, Vec3WA *, unsigned int); void func_0882C4F0(Cam *, int); void func_0882B3FC(Actor *, int); int BgField_GetMap(void); void Minimap_RevealAround(int, Vec3WA *, int);
+Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void Shadow_BeginPass(void); void Shadow_EndPass(void); void func_0880AA50(Actor *);
+int Event_Get(void); float func_0880A86C(Actor *); void MotionSet_Update(void *, int); void func_0880970C(Actor *); void func_0881FE50(Actor *, int);
+int Field_HasFlag(int); void func_0880C6C8(Actor *, int); void func_0880B108(Actor *); void PaletteAnim_Update(ActorSlot *); int BgField_GetShadowCollision(void);
+void Shadow_RenderModel(Eff *, Vec3WA *, unsigned int); void func_0882C4F0(Cam *, int); void func_0882B3FC(Actor *, int); int BgField_GetMap(void); void Minimap_RevealAround(int, Vec3WA *, int);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
 }
 inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -42,7 +42,7 @@ extern "C" void Proc_UpdateCollisions(void)
     Actor *p = Actor_FindByKind(D_08A27468->f3BC);
     if (p) Actor_GetPos(p, &center);
     else { Vec3WA t; Vec3WA *pt = &t; t.x = D_08A27468->f330.x; t.y = D_08A27468->f330.y; t.z = D_08A27468->f330.z; center = t; }
-    if (!(g_GameState.f4 & 0x40) || (g_GameState.f4 & 0x80)) func_088F9B14();
+    if (!(g_GameState.f4 & 0x40) || (g_GameState.f4 & 0x80)) Shadow_BeginPass();
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].head;
         for (n = h->next; n != h; n = n->next) {
@@ -84,7 +84,7 @@ extern "C" void Proc_UpdateCollisions(void)
             else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
             bool gone = false;
             if (!(a->flags & 0x2000) && a->f70 == 5) gone = true;
-            if (!a->hidden) func_088F8880(a->model, (a->flags & 4) | gone);
+            if (!a->hidden) MotionSet_Update(a->model, (a->flags & 4) | gone);
             func_0880970C(a);
             { int z = 0; a->resource.f9 = z; }
             if ((a->stateFlags & 8) && !a->motion.f23C) func_0881FE50(a, 1);
@@ -92,7 +92,7 @@ extern "C" void Proc_UpdateCollisions(void)
             if (!gone && !Field_HasFlag(0x4000000)) func_0880C6C8(a, 0);
             if (a->flags & 4) continue;
             func_0880B108(a);
-            for (int k = 0; k < 4; k++) func_088E3C8C(&a->slots[k]);
+            for (int k = 0; k < 4; k++) PaletteAnim_Update(&a->slots[k]);
             if ((g_GameState.f4 & 0x40) && !(g_GameState.f4 & 0x80)) continue;
             if (a->flags & 0x8000) continue;
             if (a->f70 == 5) continue;
@@ -106,12 +106,12 @@ extern "C" void Proc_UpdateCollisions(void)
             float al = a->resource.alpha / 255.0f;
             a->flags &= ~0x1000000;
             a->resource.alpha = 255; a->resource.flags |= 0x40;
-            { unsigned col = 0x20FFFFFF; func_088F9F74(((Eff *)a->effect), ((Vec3WA *)&a->right), col); }
+            { unsigned col = 0x20FFFFFF; Shadow_RenderModel(((Eff *)a->effect), ((Vec3WA *)&a->right), col); }
             SetAlpha(a, al);
         }
     }
     func_0882C4F0(D_08A27468, 0);
-    if (!(g_GameState.f4 & 0x40) || (g_GameState.f4 & 0x80)) func_088F9B9C();
+    if (!(g_GameState.f4 & 0x40) || (g_GameState.f4 & 0x80)) Shadow_EndPass();
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].head;
         for (n = h->next; n != h; n = n->next) {

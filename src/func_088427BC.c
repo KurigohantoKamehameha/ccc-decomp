@@ -10,24 +10,24 @@ typedef struct {
     void *resource;
 } Owner;
 extern void Model_Relocate(void *);
-extern void func_088F81C4(void *);
-extern void func_088F28C0(void *);
+extern void MotionPak_Relocate(void *);
+extern void CamBank_Relocate(void *);
 extern void UvAnimData_Relocate(void *);
 void func_088427BC(Owner *s)
 {
     if (s->unit) {
         Model_Relocate(&s->unit->state);
         if (s->unit->holder->record->resource)
-            func_088F81C4(s->unit->holder->record->resource);
+            MotionPak_Relocate(s->unit->holder->record->resource);
     }
     if (s->resource)
-        func_088F28C0(s->resource);
+        CamBank_Relocate(s->resource);
     if (s->record) {
         Model_Relocate(*(void **)s->record->f0);
         if (s->mode == 0x28)
             UvAnimData_Relocate((char *)s->record->f0 + 0x24);
         Record *r = s->record;
         if (*(unsigned int *)((char *)r + 4))
-            func_088F81C4(r->resource);
+            MotionPak_Relocate(r->resource);
     }
 }

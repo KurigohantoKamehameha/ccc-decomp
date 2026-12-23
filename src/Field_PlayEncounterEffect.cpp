@@ -18,7 +18,7 @@ extern "C" char *g_FieldObjLists[4];
 extern "C" char D_08A21198[];
 extern "C" void *D_08A27468;
 extern "C" int FieldObj_FindScriptEntry(int, const char *, int *, int *);
-extern "C" O *func_088E0174(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
+extern "C" O *FieldObj_New(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
 extern "C" void func_0882DED4(void *, int, int, float, float, float, float, float, float);
 extern "C" void func_08967518(X *, int);
 extern "C" void Field_PlayEncounterEffect(X *a, X *b)
@@ -36,7 +36,7 @@ extern "C" void Field_PlayEncounterEffect(X *a, X *b)
     scale.x = 1.0f; scale.y = 1.0f; scale.z = 1.0f;
     rot.x = 0.0f; rot.y = 0.0f; rot.z = 0.0f;
     if (FieldObj_FindScriptEntry(-1, D_08A21198, &i, &j))
-        func_088E0174(g_FieldObjLists[2], i, j, &pos, &scale, &rot, 0, 0);
+        FieldObj_New(g_FieldObjLists[2], i, j, &pos, &scale, &rot, 0, 0);
     func_0882DED4(D_08A27468, 4, 0x5A, 0.0f, 1.25f, 0.875f, 0.875f, 100.0f, 100.0f);
     func_08967518(b, 0);
 }

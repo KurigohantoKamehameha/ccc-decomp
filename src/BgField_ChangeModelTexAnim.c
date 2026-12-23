@@ -4,7 +4,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern char D_08A1FFE4[1];
-int func_088FB5A0();
+int Model_SetUvAnim();
 int UvAnimData_Release();
 int UvAnimData_LoadFileMode4();
 int sprintf();
@@ -24,7 +24,7 @@ void BgField_ChangeModelTexAnim(undefined4 *param_1,int param_2,undefined4 param
     puVar1 = puVar2 + 0x90;
     UvAnimData_Release(puVar1);
     UvAnimData_LoadFileMode4(puVar1,auStack_110);
-    func_088FB5A0(puVar2 + 4,puVar1);
+    Model_SetUvAnim(puVar2 + 4,puVar1);
   }
   return;
 }

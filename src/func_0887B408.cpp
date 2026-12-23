@@ -11,14 +11,14 @@ void Mob_Play(Mob *, int, int, int);
 int Sound_IsVoicePlaying(void *, int);
 int Sound_PlayVoice(void *, int, int, unsigned char, int, int);
 int Mob_FindPart(void *, const char *);
-void func_088E4ED8(void *, int, int, int);
+void Mob_SetPartImage(void *, int, int, int);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 const char *Chunk_Find(void *, int);
 void func_08873E34(void *, const char *, int);
 void func_0887402C(void *, int);
 void func_08874300(void *);
 bool Pad_IsMenuRepeat(Pad *, int);
-int func_088E5E20(Mob *);
+int Mob_GetLength(Mob *);
 void Sound_StopVoice(void *, int, int);
 }
 inline void Voice(int id, bool lp) { Sound_PlayVoice(g_Sound, id, 0, lp, 0, 0x7F); }
@@ -35,7 +35,7 @@ extern "C" void func_0887B408(S *s)
     case 1:
         if (s->f48->flags & 2) {
             int p = Mob_FindPart(s->f48->f4, D_089B6368);
-            if (p != -1) func_088E4ED8(s->f48->f4, p, 0, -1);
+            if (p != -1) Mob_SetPartImage(s->f48->f4, p, 0, -1);
             s->f48->flags |= 1; Mob_Play(s->f48, -1, 0, 0);
             s->f4C->flags |= 1; Mob_Play(s->f4C, -1, 3, 0);
             s->f54 = 10;
@@ -74,7 +74,7 @@ extern "C" void func_0887B408(S *s)
         s->f54 = 0x15;
         s->f48->flags &= ~1;
         Mob_Play(s->f48, -1, 1, 0);
-        int n = func_088E5E20(s->f48); Sound_StopVoice(g_Sound, 0, n);
+        int n = Mob_GetLength(s->f48); Sound_StopVoice(g_Sound, 0, n);
         break;
     case 21:
         if (s->f48->flags & 2) s->f50 |= 1;

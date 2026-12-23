@@ -10,7 +10,7 @@ struct Pt { float x, y, z; int w; int f10; float yaw; };
 extern GS g_GameState;
 extern Sv g_Save;
 void *BgField_GetDesign(void);
-Pt *func_088F5B60(void *, int);
+Pt *DesignData_FindStartMarker(void *, int);
 void Actor_SetPosVec(Actor *, const void *);
 void Actor_SetRotY(Actor *, float);
 void Actor_SetRotationVec(Actor *, const void *);
@@ -46,7 +46,7 @@ void func_088157E4(S *s)
         int id = g_GameState.f10;
         if (s->f94 != -1)
             id = s->f94;
-        Pt *q = func_088F5B60(m, id);
+        Pt *q = DesignData_FindStartMarker(m, id);
         if (q) {
             Actor_SetPosVec(s->actor, q);
             Actor_SetRotY(s->actor, q->yaw);

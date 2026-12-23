@@ -8,7 +8,7 @@ Mob *Mob_CreateOrFail(int, void *, int, int, int);
 void func_088BA2D0(Mob *, int);
 int Mob_FindPart(int, const char *);
 void Mob_SetPartFrame(int, int, int);
-void func_088E4ED8(int, int, int, int);
+void Mob_SetPartImage(int, int, int, int);
 void func_088BA188(Mob *, const char *, int);
 void List_PushBack(void *, S *);
 void Task_SetPriority(S *, int);
@@ -24,7 +24,7 @@ void DungeonMenu_SetupMob(S *s)
         int part = Mob_FindPart(s->mob->f4, names[i]);
         if (part != -1) {
             Mob_SetPartFrame(s->mob->f4, part, tex[i] >> 16);
-            func_088E4ED8(s->mob->f4, part, 0, tex[i]);
+            Mob_SetPartImage(s->mob->f4, part, 0, tex[i]);
         }
     }
     func_088BA188(s->mob, D_089BBAE0, 0);

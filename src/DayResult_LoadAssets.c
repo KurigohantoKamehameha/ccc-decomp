@@ -15,8 +15,8 @@ int func_088A2A78();
 int func_088BA304();
 int DayResult_Ctor();
 int DayResult_SetupMob();
-int func_088E4C00();
-void func_088E4E24(int param_1, float * param_2);
+int Mob_SetPriority();
+void Mob_MoveRootParts(int param_1, float * param_2);
 int Task_SetEnabled();
 
 void DayResult_LoadAssets(void)
@@ -34,11 +34,11 @@ void DayResult_LoadAssets(void)
   LayoutRes_Load(D_089BC530,0x36,(void *)0x1);
   ResTable_Add(D_089BC554,0x17);
   iVar1 = LayoutRes_Get(0x36,1);
-  func_088E4E24(iVar1,local_20);
+  Mob_MoveRootParts(iVar1,local_20);
   pvVar2 = (void *)LayoutRes_Get(0x36,1);
   Mob_SetFrame(pvVar2,0x11b);
   pvVar2 = (void *)LayoutRes_Get(0x36,1);
-  func_088E4C00(pvVar2,0);
+  Mob_SetPriority(pvVar2,0);
   pvVar2 = (void *)LayoutRes_Get(0x36,1);
   func_088BA304(pvVar2,1);
   pvVar2 = (void *)0x0;

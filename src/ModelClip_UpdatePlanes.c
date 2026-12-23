@@ -5,11 +5,11 @@ typedef struct G { char p[0x50]; O o; } G;
 typedef struct D { Vec4 v; float f10; char p[0xC]; } D;
 extern G *D_08A27468;
 extern D D_08ADFAD0[5];
-void func_088F3620(O *);
+void Camera_UpdateFrustum(O *);
 int ModelClip_UpdatePlanes(void)
 {
     O *o = &D_08A27468->o;
-    func_088F3620(o);
+    Camera_UpdateFrustum(o);
     {
         int idx[5] = { 0, 2, 3, 4, 5 };
         int i;

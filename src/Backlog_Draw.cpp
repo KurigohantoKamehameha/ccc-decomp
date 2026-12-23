@@ -7,8 +7,8 @@ typedef struct Backlog { char p0[0x48]; Res *res; int f4C; Bar bar; Log *log; in
 typedef struct Rect { int x, y, w, h; } Rect;
 extern "C" {
 int Field_HasFlag(int);
-void func_088E4AC0(Lay *, int, float, float);
-int func_088E7A68(Rect *, int, int, float, float);
+void Mob_Draw(Lay *, int, float, float);
+int GfxCmd_PushScissor(Rect *, int, int, float, float);
 int Text_Parse(char *, int, int, int, int, int *, int *, int, int, int *, int);
 char *TextBuf_Reserve(int);
 void Text_Expand(char *, char *, int);
@@ -35,7 +35,7 @@ void Backlog_Draw(Backlog *o)
             unsigned int color;
             o->res->lay->layer = layer;
             { int zero = 0; o->res->lay->it->pri = zero; }
-            func_088E4AC0(o->res->lay, 0, 0.0f, 0.0f);
+            Mob_Draw(o->res->lay, 0, 0.0f, 0.0f);
             item = o->res->lay->it + 3;
             text = o->log->text;
             name = text + o->log->cap;
@@ -43,7 +43,7 @@ void Backlog_Draw(Backlog *o)
             rect.y = (int)(item->y - 8.0f);
             rect.w = 480;
             rect.h = 243;
-            func_088E7A68(&rect, layer, pri, 0.0f, 0.0f);
+            GfxCmd_PushScissor(&rect, layer, pri, 0.0f, 0.0f);
             y = item->y + o->offset;
             x = item->x - 30.0f;
             y += o->scroll;
@@ -84,7 +84,7 @@ void Backlog_Draw(Backlog *o)
             rect.y = 0;
             rect.w = 480;
             rect.h = 272;
-            func_088E7A68(&rect, layer, pri, 0.0f, 0.0f);
+            GfxCmd_PushScissor(&rect, layer, pri, 0.0f, 0.0f);
             func_0889CDD4(&o->bar, layer);
             func_0889CDDC(&o->bar, pri);
         }

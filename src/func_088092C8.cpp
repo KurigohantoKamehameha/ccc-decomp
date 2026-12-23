@@ -16,9 +16,9 @@ void sceGuDepthMask(int);
 void Vfpu_Mat4Identity(Mat4A *);
 void sceGuSetMatrix(int, Mat4A *);
 void sceGuAmbient(int);
-void func_088FCF98(void *, int, Mat4A *);
+void Model_GetWorldMatrixById(void *, int, Mat4A *);
 extern const double D_089A8078;
-void func_088F8FE4(int, float, Vec3WA *, int, int, int);
+void Gfx_DrawDisc(int, float, Vec3WA *, int, int, int);
 void sceGuSetAllStatus(int);
 void func_088092C8(Actor *a, int state, float y)
 {
@@ -54,14 +54,14 @@ void func_088092C8(Actor *a, int state, float y)
         sceGuSetMatrix(2, &m);
         sceGuAmbient(-1);
     }
-    func_088FCF98(((char *)&a->resource), 0, &m);
+    Model_GetWorldMatrixById(((char *)&a->resource), 0, &m);
     p.x = m.m[12];
     p.y = y;
     p.z = m.m[14];
     p.y += 0.01f;
     int al = (float)(unsigned int)((color >> 24) & 0xFF) * ((float)a->resource.alpha / 255.0f);
     int col = (al & 0xFF) << 24 | ((color >> 16) & 0xFF) << 16 | ((color >> 8) & 0xFF) << 8 | (color & 0xFF);
-    func_088F8FE4(0, a->settings->radius * 0.5f / D_089A8078, &p, 12, col, 0);
+    Gfx_DrawDisc(0, a->settings->radius * 0.5f / D_089A8078, &p, 12, col, 0);
     if (state)
         sceGuSetAllStatus(st);
 }

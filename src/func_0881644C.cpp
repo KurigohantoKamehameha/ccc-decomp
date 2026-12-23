@@ -8,8 +8,8 @@ struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 struct State { int f0, f4; };
 extern "C" {
 extern Group g_ActorMgr[4]; extern State g_GameState;
-int Field_HasFlag(int); int func_08805724(void); int func_088160FC(Actor *); void func_088FCF98(ActorModel *, int, Mat *); void Actor_GetPos(Actor *, Vec3WA *);
-int func_088F4128(Vec3WA *, Vec3WA *, float, float, float *); int func_0882171C(Actor *, int); int func_08821E64(int); void Field_StartBattle(Actor *, Actor *, int, int, float);
+int Field_HasFlag(int); int func_08805724(void); int func_088160FC(Actor *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void Actor_GetPos(Actor *, Vec3WA *);
+int Sphere_GetOverlap(Vec3WA *, Vec3WA *, float, float, float *); int func_0882171C(Actor *, int); int func_08821E64(int); void Field_StartBattle(Actor *, Actor *, int, int, float);
 Script *Field_GetScript(void);   void Actor_SetPosVec(Actor *, Vec3WA *);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
 }
@@ -69,11 +69,11 @@ extern "C" void func_0881644C(void)
                     bool done = false;
                     float ra, rb;
                     if (g_GameState.f4 & 0x40) {
-                        func_088FCF98(&a->resource, func_088160FC(a), &mt);
+                        Model_GetWorldMatrixById(&a->resource, func_088160FC(a), &mt);
                         pa.x = mt.w.x;
                         pa.y = 0.0f;
                         pa.z = mt.w.z;
-                        func_088FCF98(&b->resource, func_088160FC(b), &mt);
+                        Model_GetWorldMatrixById(&b->resource, func_088160FC(b), &mt);
                         pb.x = mt.w.x;
                         pb.y = 0.0f;
                         pb.z = mt.w.z;
@@ -85,7 +85,7 @@ extern "C" void func_0881644C(void)
                         ra = a->settings->radius;
                         rb = b->settings->radius;
                     }
-                    if (!func_088F4128(&pa, &pb, ra, rb, &pen))
+                    if (!Sphere_GetOverlap(&pa, &pb, ra, rb, &pen))
                         continue;
                     if (func_0882171C(a, 0) && func_0882171C(b, 0) && (g_GameState.f4 & 1) && !(g_GameState.f4 & 2) && i == 0 && a->kind == 0 && i != j) {
                         if (Field_HasFlag(0x8000000))

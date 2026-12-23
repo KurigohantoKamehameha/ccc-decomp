@@ -11,7 +11,7 @@ extern "C" {
 M2C_UNK DungeonDamage_Ctor(s32);
 M2C_UNK DungeonDamage_LoadAssets(s32);
 M2C_UNK Mob_SetFrame(s32, M2C_UNK);
-M2C_UNK func_088E4ED8(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK Mob_SetPartImage(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 extern M2C_UNK D_089BBC60;
 extern s32 D_08A29400;
 
@@ -29,10 +29,10 @@ void DungeonDamage_Open(void) {
     }
     D_08A29400 = var_s1;
     DungeonDamage_LoadAssets(var_s1);
-    func_088E4ED8(LayoutRes_Get(0x3F, 1), 0, 0, -1);
-    func_088E4ED8(LayoutRes_Get(0x3F, 1), 1, 0, -1);
-    func_088E4ED8(LayoutRes_Get(0x3F, 1), 2, 0, -1);
-    func_088E4ED8(LayoutRes_Get(0x3F, 1), 3, 0, -1);
+    Mob_SetPartImage(LayoutRes_Get(0x3F, 1), 0, 0, -1);
+    Mob_SetPartImage(LayoutRes_Get(0x3F, 1), 1, 0, -1);
+    Mob_SetPartImage(LayoutRes_Get(0x3F, 1), 2, 0, -1);
+    Mob_SetPartImage(LayoutRes_Get(0x3F, 1), 3, 0, -1);
 }
 
 #ifdef __cplusplus

@@ -2,7 +2,7 @@
 #include "game/protos.h"
 extern void *memset(void *, int, unsigned int);
 extern int strcmp(const char *, const char *);
-extern void func_088E430C(char *, char *);
+extern void Path_GetFileName(char *, char *);
 typedef struct {
     int f0;
     const char *name;
@@ -16,7 +16,7 @@ int func_08872804(const char *name)
     unsigned int i;
     memset(buf, 0, 255);
     Path_StripExt(name, buf);
-    func_088E430C(buf, buf);
+    Path_GetFileName(buf, buf);
     i = 0;
     const Entry *entry = D_089B3B30;
     do {

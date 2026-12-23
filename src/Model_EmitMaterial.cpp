@@ -15,12 +15,12 @@ typedef struct BlendCmd { Op op; int eq, src, dst; int fa; unsigned int fb; } Bl
 typedef struct FilterCmd { Op op; int a, b; } FilterCmd;
 extern "C" {
 extern int **D_08B64DE0;
-void func_088E3674(int);
-void func_088FACA0(void *, int, unsigned int *, float);
+void RenderQueue_Select(int);
+void ColorAnim_WriteColor(void *, int, unsigned int *, float);
 bool MaterialAnim_GetValue(void *, Tex *, int *, float);
-void func_088F10E0(Spr *, int);
-void func_088F0B60(Spr *, int);
-void func_088F0A64(Spr *);
+void TexRef_SetTexture(Spr *, int);
+void TexRef_QueueImage(Spr *, int);
+void TexRef_QueueClut(Spr *);
 bool UvAnimData_GetMatrix(void *, int, Mat44 *, float);
 int Model_EmitMaterial(Obj *, int);
 }
@@ -39,20 +39,20 @@ int Model_EmitMaterial(Obj *o, int idx) {
     Mat44 m; unsigned int col; int tex;
     unsigned char res = 0; Mat *mat = &o->mdl->mat[idx];
     o->alpha = 0xFF;
-    func_088E3674(0);
+    RenderQueue_Select(0);
     if (o->colAnim) {
         col = mat->diffuse;
-        if (Alpha(col) < 0xFF) { func_088E3674(1); res = 1; }
-        else if (!(mat->flags & 0x100)) func_088E3674(0);
-        func_088FACA0(o->colAnim, idx, &col, o->colTime);
+        if (Alpha(col) < 0xFF) { RenderQueue_Select(1); res = 1; }
+        else if (!(mat->flags & 0x100)) RenderQueue_Select(0);
+        ColorAnim_WriteColor(o->colAnim, idx, &col, o->colTime);
         unsigned char a = col >> 24 & 0xFF;
         col = 0xFF000000 | (col >> 16 & 0xFF) << 16 | (col >> 8 & 0xFF) << 8 | (col & 0xFF);
         PutColor(2, col);
         PutColor(1, col);
         PutAmbient((a & 0xFF) << 24 | 0x9B9B9B);
     } else if (o->alpha == 0xFF) {
-        if (Alpha(mat->diffuse) < 0xFF || Alpha(mat->ambient) < 0xFF) { res = 1; func_088E3674(1); }
-        else if (!(mat->flags & 0x100)) func_088E3674(0);
+        if (Alpha(mat->diffuse) < 0xFF || Alpha(mat->ambient) < 0xFF) { res = 1; RenderQueue_Select(1); }
+        else if (!(mat->flags & 0x100)) RenderQueue_Select(0);
         PutColor(2, mat->diffuse);
         PutColor(1, mat->ambient);
         PutAmbient(0xFF9B9B9B);
@@ -64,10 +64,10 @@ int Model_EmitMaterial(Obj *o, int idx) {
     }
     if (mat->tex != -1) {
         if (o->texAnim) {
-            if (MaterialAnim_GetValue(o->texAnim, &o->mdl->tex[mat->tex], &tex, o->texTime)) func_088F10E0(&o->spr[mat->tex], tex);
+            if (MaterialAnim_GetValue(o->texAnim, &o->mdl->tex[mat->tex], &tex, o->texTime)) TexRef_SetTexture(&o->spr[mat->tex], tex);
         }
-        func_088F0B60(&o->spr[mat->tex], 0);
-        func_088F0A64(&o->spr[mat->tex]);
+        TexRef_QueueImage(&o->spr[mat->tex], 0);
+        TexRef_QueueClut(&o->spr[mat->tex]);
         int u = 0, v = 0;
         if (mat->flags & 0x400) u = 1;
         if (mat->flags & 0x800) v = 1;

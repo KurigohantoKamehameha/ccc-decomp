@@ -15,7 +15,7 @@ struct Layout {
 }
 
 extern "C" Vec2A *func_08998730(Vec2A *, const Vec2A *, float);
-extern "C" void func_088E52EC(Group *, int, const Vec2A *);
+extern "C" void Mob_SetPartScale(Group *, int, const Vec2A *);
 
 static inline Vec2A ScaleOffset(const Vec2A &source, float factor)
 {
@@ -29,6 +29,6 @@ extern "C" void func_088B8064(Layout *layout, int part, const Vec2A *position)
     if (layout->surface) {
         Group *group = layout->surface->group;
         Vec2A scaled = ScaleOffset(*position, 100.0f);
-        func_088E52EC(group, part, &scaled);
+        Mob_SetPartScale(group, part, &scaled);
     }
 }

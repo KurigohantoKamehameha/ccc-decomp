@@ -16,8 +16,8 @@ extern "C" void TriggerGet_LoadAssets(Area *);
 extern "C" void Mob_Play(Mob *, int, int, int);
 
 inline bool Idle() { return g_Pad.btn[9].pressed == 0; }
-extern "C" void func_088E6D64(Mob *);
-extern "C" void func_088E48E4(void *, int, int, int);
+extern "C" void Mob_Update(Mob *);
+extern "C" void Mob_UpdateParts(void *, int, int, int);
 extern "C" void TriggerGet_PlaySe(Area *);
 
 extern "C" void TriggerGet_Update(Area *a)
@@ -50,8 +50,8 @@ extern "C" void TriggerGet_Update(Area *a)
             }
             break;
         }
-        func_088E6D64(a->mob);
-        func_088E48E4(a->mob->parts, 0, 0, 0);
+        Mob_Update(a->mob);
+        Mob_UpdateParts(a->mob->parts, 0, 0, 0);
         if (a->step == 11) TriggerGet_PlaySe(a);
         break;
     }

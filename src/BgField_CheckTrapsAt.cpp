@@ -9,7 +9,7 @@ struct Map { void **objs; Grid *grid; void *res; int fC, f10; Ent *ents; int f18
 struct Fld { int f0, flags, f8; Map *map; };
 struct GS { int f0, flags; };
 struct Pt { int z, x, w; };
-extern "C" { extern GS g_GameState; extern void *g_Sound; char *Field_Get(void); int func_088F5A58(void *); bool FieldTrap_IsPoisonOn(void); bool FieldTrap_IsStanOn(void); bool FieldTrap_IsZoneOn(void); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void FieldEffect_SpawnAt(int, Vec3WA *); void FieldStatus_Add(int, int, int, int); void FieldTrap_SpawnPoison(Actor *); void FieldTrap_SetPoisonOn(void); void FieldTrap_SpawnStanTrap(Actor *); void FieldTrap_SetStanOn(void); void BgField_SpawnGroundEffect(Fld *); void FieldTrap_SetZoneOn(void); void FieldTrap_ClearZoneOn(void); void BgField_DeleteGroundEffect(Fld *); }
+extern "C" { extern GS g_GameState; extern void *g_Sound; char *Field_Get(void); int DesignData_GetPartCount(void *); bool FieldTrap_IsPoisonOn(void); bool FieldTrap_IsStanOn(void); bool FieldTrap_IsZoneOn(void); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void FieldEffect_SpawnAt(int, Vec3WA *); void FieldStatus_Add(int, int, int, int); void FieldTrap_SpawnPoison(Actor *); void FieldTrap_SetPoisonOn(void); void FieldTrap_SpawnStanTrap(Actor *); void FieldTrap_SetStanOn(void); void BgField_SpawnGroundEffect(Fld *); void FieldTrap_SetZoneOn(void); void FieldTrap_ClearZoneOn(void); void BgField_DeleteGroundEffect(Fld *); }
 inline void Se(int id, bool f = false) { Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40); }
 extern "C" void BgField_CheckTrapsAt(Fld *o, Actor *a, float size)
 {
@@ -21,7 +21,7 @@ extern "C" void BgField_CheckTrapsAt(Fld *o, Actor *a, float size)
     int h = g->h;
     int c0 = g->w;
     int c2 = (int)((a->pos.z - oz) / size);
-    func_088F5A58(o->map->res);
+    DesignData_GetPartCount(o->map->res);
     if (c1 < 0 || c1 >= c0 || c2 < 0 || c2 >= h) return;
     Map *m = o->map;
     Ent *ents = m->ents;

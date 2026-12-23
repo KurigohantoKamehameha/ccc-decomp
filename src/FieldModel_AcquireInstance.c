@@ -3,7 +3,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
-int func_088FB2CC();
+int Model_ResetPlayback();
 
 int FieldModel_AcquireInstance(int *param_1)
 
@@ -20,7 +20,7 @@ int FieldModel_AcquireInstance(int *param_1)
       iVar1 = iVar1 + 1;
       if (*(char *)(iVar2 + 0x230) == '\0') {
         *(undefined1 *)(iVar2 + 0x230) = 1;
-        func_088FB2CC((void *)(*param_1 + iVar3));
+        Model_ResetPlayback((void *)(*param_1 + iVar3));
         return *param_1 + iVar3;
       }
       iVar3 = iVar3 + 0x240;

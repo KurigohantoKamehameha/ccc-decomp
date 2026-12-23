@@ -5,7 +5,7 @@ typedef struct B { char p0[8]; int f8; char pC[4]; int f10; char p14[8]; const c
 typedef struct A { char p[0xD0]; int fD0; } A;
 void *memcpy(void *, const void *, unsigned int);
 void RenderTask_ApplyCamera(Mat4A *, B *);
-void func_088E7E88(float, float, float, float, int, int, const char *, int, unsigned int, unsigned int, int, unsigned int, int, int, int, int);
+void Text_DrawTwoColor(float, float, float, float, int, int, const char *, int, unsigned int, unsigned int, int, unsigned int, int, int, int, int);
 int RenderTask_DrawText2Color(A *a, B *b)
 {
     int r = 1;
@@ -18,7 +18,7 @@ int RenderTask_DrawText2Color(A *a, B *b)
         c2.u = b->c28.u;
         c1.b.a = b->f184.b.a;
         c2.b.a = b->f184.b.a;
-        func_088E7E88(m.m[12], m.m[13], b->f98, b->fB4, -1, -1, b->f1C, 0, c1.u, c2.u, b->f8, 0x200000, a->fD0, b->f10, 0, 0);
+        Text_DrawTwoColor(m.m[12], m.m[13], b->f98, b->fB4, -1, -1, b->f1C, 0, c1.u, c2.u, b->f8, 0x200000, a->fD0, b->f10, 0, 0);
     }
     return r;
 }

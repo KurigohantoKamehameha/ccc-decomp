@@ -31,8 +31,8 @@ struct Obj {
 extern struct GlobalA *D_08A27468;
 void *Actor_FindByKind(int);
 void BgField_CollectParts(struct Obj *, struct Vec3WA *, float);
-int func_088F5A40(void *);
-void func_088FBE50(void *);
+int DesignData_GetModelCount(void *);
+void Model_UpdateMaterialAnim(void *);
 void FieldObj_UpdateIfRunning(void);
 void BgField_UpdateDungeonModels(struct Obj *);
 void BgField_UpdateModels(struct Obj *);
@@ -54,11 +54,11 @@ void BgField_Update(struct Obj *s) {
             pos = tmp;
         }
         BgField_CollectParts(s, &pos, 4.0f);
-        n = func_088F5A40(s->fC->f8);
+        n = DesignData_GetModelCount(s->fC->f8);
         for (i = 0; i < n; i++) {
             struct Ent *e = s->fC->f0[i];
             if (e && (e->f498 & 2)) {
-                func_088FBE50(e->f0);
+                Model_UpdateMaterialAnim(e->f0);
             }
         }
     }

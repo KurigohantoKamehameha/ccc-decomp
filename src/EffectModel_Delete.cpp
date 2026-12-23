@@ -6,7 +6,7 @@ struct Handle { int f00; struct Obj4 *f04; struct Obj8 *f08; struct ObjC *f0C; }
 extern "C" {
 void UvAnimData_Dtor(void *, int);
 void Motion_Dtor(void *, int);
-void func_088FB1C4(void *, int);
+void Model_Dtor(void *, int);
 void *Heap_Get(int);
 void Heap_FreeOrFail(void *, void *);
 void EffectHeap_Free(void *);
@@ -31,7 +31,7 @@ void EffectModel_Delete(struct Handle *h) {
         struct Obj4 *a = h->f04;
         if (a) {
             a->f04 = 0;
-            func_088FB1C4(a, 0);
+            Model_Dtor(a, 0);
             Heap_FreeOrFail(Heap_Get(3), a);
         }
         EffectHeap_Free(h);

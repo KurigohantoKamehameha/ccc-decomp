@@ -22,11 +22,11 @@ struct O
 extern char D_089BD6A0[1];
 extern char D_089BD6BC[1];
 extern char D_089BD6D8[1];
-void func_088E430C(char *, char *);
+void Path_GetFileName(char *, char *);
 int sprintf(char *, const char *, ...);
 void *memset(void *, int, unsigned int);
-void func_088E4E24(void *, float *);
-void func_088E4C00(void *, int);
+void Mob_MoveRootParts(void *, float *);
+void Mob_SetPriority(void *, int);
 void IfModel_LoadAssets2(struct O *o)
 {
   float *pos;
@@ -38,7 +38,7 @@ void IfModel_LoadAssets2(struct O *o)
   v[2] = 0.0f;
   pos = v;
   Path_StripExt(o->f6C, name);
-  func_088E430C(name, name);
+  Path_GetFileName(name, name);
   sprintf(path, D_089BD6A0, name);
   TexBank_Load(path, o->f50, 0);
   memset(path, 0, 0xFF);
@@ -47,9 +47,9 @@ void IfModel_LoadAssets2(struct O *o)
   memset(path, 0, 0xFF);
   sprintf(path, D_089BD6D8, name);
   ResTable_Add(path, o->f58);
-  func_088E4E24(LayoutRes_Get(o->f54, 1), pos);
+  Mob_MoveRootParts(LayoutRes_Get(o->f54, 1), pos);
   Mob_SetFrame(LayoutRes_Get(o->f54, 1), o->f50);
-  func_088E4C00(LayoutRes_Get(o->f54, 1), o->f68);
+  Mob_SetPriority(LayoutRes_Get(o->f54, 1), o->f68);
   o->f48 = Mob_CreateOrFail(1, LayoutRes_Get(o->f54, 1), -1, 0, 0);
   *o->f48->f1C = 0x1C;
   if (o->f48)

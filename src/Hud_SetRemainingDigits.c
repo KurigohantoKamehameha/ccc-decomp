@@ -7,7 +7,7 @@ extern char D_089BC490[];
 extern char D_089BC49C[];
 extern int sprintf(char *, const char *, ...);
 extern int Mob_FindPart(Mob *, const char *);
-extern void func_088E4ED8(Mob *, int, int, int);
+extern void Mob_SetPartImage(Mob *, int, int, int);
 void Hud_SetRemainingDigits(Hud *h, int n)
 {
     int digits[10] = { 0x10B0031, 0x10B0032, 0x10B0033, 0x10B0034, 0x10B0035, 0x10B0036, 0x10B0037, 0x10B0038, 0x10B0039, 0x10B003A };
@@ -16,11 +16,11 @@ void Hud_SetRemainingDigits(Hud *h, int n)
     sprintf(buf, D_089BC47C, n);
     p = Mob_FindPart(h->lay->mob, D_089BC484);
     if (p != -1)
-        func_088E4ED8(h->lay->mob, p, 0, digits[buf[0] - '0']);
+        Mob_SetPartImage(h->lay->mob, p, 0, digits[buf[0] - '0']);
     p = Mob_FindPart(h->lay->mob, D_089BC490);
     if (p != -1)
-        func_088E4ED8(h->lay->mob, p, 0, digits[buf[1] - '0']);
+        Mob_SetPartImage(h->lay->mob, p, 0, digits[buf[1] - '0']);
     p = Mob_FindPart(h->lay->mob, D_089BC49C);
     if (p != -1)
-        func_088E4ED8(h->lay->mob, p, 0, digits[buf[2] - '0']);
+        Mob_SetPartImage(h->lay->mob, p, 0, digits[buf[2] - '0']);
 }

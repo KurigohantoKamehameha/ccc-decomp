@@ -1,5 +1,5 @@
 typedef unsigned int uint;
-void func_088F6040(int param_1, char param_2);
+void Collision_SetEnabled(int param_1, char param_2);
 void BgField_UpdatePartCollisions(int param_1)
 {
   int iVar1;
@@ -18,12 +18,12 @@ void BgField_UpdatePartCollisions(int param_1)
       {
         if (!(((*((uint *) ((*piVar2) + 0xec))) & 0x10000) == 0))
         {
-          func_088F6040(piVar2[2], 0);
+          Collision_SetEnabled(piVar2[2], 0);
           iVar1 = *((int *) (param_1 + 0x1a0));
         }
         else
         {
-          func_088F6040(piVar2[2], 1);
+          Collision_SetEnabled(piVar2[2], 1);
           iVar1 = *((int *) (param_1 + 0x1a0));
         }
       }

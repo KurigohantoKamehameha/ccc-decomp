@@ -20,7 +20,7 @@ struct Cam { char p00[0x48]; int f48; char p4C[4]; char f50[0x2D0]; int f320, f3
 
 extern "C" {
 extern Cam *D_08A27468; extern int D_08A28358; extern float D_08A2835C;
-float func_088F2E00(void *); float func_08822E94(Actor *, int *); float func_08988F74(float); float func_08988E4C(float); void Actor_SetRotationVec(Actor *, V *);
+float Camera_GetYaw(void *); float func_08822E94(Actor *, int *); float func_08988F74(float); float func_08988E4C(float); void Actor_SetRotationVec(Actor *, V *);
 }
 extern "C" void func_088233BC(Actor *a)
 {
@@ -63,7 +63,7 @@ extern "C" void func_088233BC(Actor *a)
             }
         }
         if (use)
-            D_08A2835C = func_088F2E00(view);
+            D_08A2835C = Camera_GetYaw(view);
     }
     if (a->speed != 0.0f) {
         float turn = func_08822E94(a, &moved);

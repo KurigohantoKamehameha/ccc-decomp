@@ -5,7 +5,7 @@ struct Actor { char p[0x8DC]; void *f8DC; char q[0x54]; Actor *f934; char r[0x1B
 struct S { char p[0x48]; Mob *mob; char q[0x68]; int fB4, fB8, fBC, fC0, fC4, fC8, fCC, fD0, fD4; char r[0x10]; int fE8, fEC, fF0, fF4; };
 extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, bool, int, int, int); int DungeonMenu_CanUseSkill(S *, int); Actor *Actor_FindByKind(int); void *func_088286D4(Actor *, int, int); int func_088251EC(void *, Actor *, int); int func_088270A0(Actor *);
-void DungeonMenu_ScrollList(S *, int); void func_088272C4(Actor *, int); short SkillData_Get18(void *); float func_088F88E0(void *, int, int); void func_088178F0(Actor *, int, int); void func_08817E04(Actor *, int, int); void DungeonMenu_Close(S *);
+void DungeonMenu_ScrollList(S *, int); void func_088272C4(Actor *, int); short SkillData_Get18(void *); float MotionSet_GetLength(void *, int, int); void func_088178F0(Actor *, int, int); void func_08817E04(Actor *, int, int); void DungeonMenu_Close(S *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 inline int Max0(int v) { int r = 0; if (v >= 0) r = v; return r; }
@@ -102,7 +102,7 @@ void DungeonMenu_UpdateSkillList(S *s)
                 if (a->f934)
                     a->f934->f1B84 = sk;
                 void *eff = a->f8DC;
-                int n = (int)(func_088F88E0(eff, -1, SkillData_Get18(sk)) * 0.5f);
+                int n = (int)(MotionSet_GetLength(eff, -1, SkillData_Get18(sk)) * 0.5f);
                 if (n == 0)
                     n = 45;
                 func_088178F0(a, 11, 1);

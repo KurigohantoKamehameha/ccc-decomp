@@ -1,7 +1,7 @@
 #include "game/actor.h"
 
 
-extern "C" { void sceGuFog(float, float, unsigned int); void sceGuEnable(int); void func_088FE990(ActorModel *, float, float, unsigned int); void func_088FDA80(ActorModel *, int); }
+extern "C" { void sceGuFog(float, float, unsigned int); void sceGuEnable(int); void Model_SetFog(ActorModel *, float, float, unsigned int); void Model_SetFlags(ActorModel *, int); }
 extern "C" void func_0880E1F0(Actor *a)
 {
     float near = 0.0f, far = 1000.0f;
@@ -63,6 +63,6 @@ extern "C" void func_0880E1F0(Actor *a)
     sceGuEnable(7);
     a->resource.flags |= 0x40;
     a->resource.alpha = (int)((float)al / 255.0f * 255.0f);
-    func_088FE990(&a->resource, near, far, color);
-    func_088FDA80(&a->resource, 0x10000);
+    Model_SetFog(&a->resource, near, far, color);
+    Model_SetFlags(&a->resource, 0x10000);
 }

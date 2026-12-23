@@ -7,12 +7,12 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_088F2970(void *);
+void CamBank_Delete(void *);
 extern void *D_08A27468;
 
 void func_08844188(void *arg0) {
     M2C_FIELD(D_08A27468, s32 *, 0x55C) = 0;
-    func_088F2970(M2C_FIELD(arg0, void **, 0x12EC));
+    CamBank_Delete(M2C_FIELD(arg0, void **, 0x12EC));
 }
 
 #ifdef __cplusplus

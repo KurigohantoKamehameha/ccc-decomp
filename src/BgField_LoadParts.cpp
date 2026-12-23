@@ -4,7 +4,7 @@ struct Mdl { int f0; char p[320]; unsigned char f144; };
 struct Obj { Mdl *f0; char name[1164]; int f490, f494, f498; };
 struct Map { Obj **objs; void *grid; void *res; };
 struct Fld { int f0, f4, f8; Map *map; void *f10; void *f14; char p[416 - 24]; int f1A0; };
-extern "C" { extern const char D_08A2018C[], D_08A20194[], D_08A201A8[], D_08A201B0[], D_08A201C0[], D_08A201C8[], D_08A201D8[]; int func_088F5A40(void *); void *Mem_NewArray(unsigned); char *func_088F5A88(void *, int); int func_088F5AB0(void *, int); short func_088F5ADC(void *, int); void Path_StripExt(const char *, char *); int sprintf(char *, const char *, ...); char *strstr(const char *, const char *); Obj *FieldModel_New(char *, int, short, unsigned, float); void Model_EnableClip(Mdl *); char *strcpy(char *, const char *); int atoi(const char *); void *__vec_new(int, int, int, void (*)(void)); void func_089A5B0C(void); void BgField_InitParts(Fld *); void BgField_UpdatePartFades(Fld *, Vec3WA *, float); }
+extern "C" { extern const char D_08A2018C[], D_08A20194[], D_08A201A8[], D_08A201B0[], D_08A201C0[], D_08A201C8[], D_08A201D8[]; int DesignData_GetModelCount(void *); void *Mem_NewArray(unsigned); char *DesignData_GetModel(void *, int); int DesignData_GetModelInstances(void *, int); short DesignData_GetModelFlags(void *, int); void Path_StripExt(const char *, char *); int sprintf(char *, const char *, ...); char *strstr(const char *, const char *); Obj *FieldModel_New(char *, int, short, unsigned, float); void Model_EnableClip(Mdl *); char *strcpy(char *, const char *); int atoi(const char *); void *__vec_new(int, int, int, void (*)(void)); void func_089A5B0C(void); void BgField_InitParts(Fld *); void BgField_UpdatePartFades(Fld *, Vec3WA *, float); }
 inline void Setup(Mdl *m, int v) { m->f144 = v; m->f0 |= 0x40; }
 extern "C" void BgField_LoadParts(Fld *o, const char *dir)
 {
@@ -12,15 +12,15 @@ extern "C" void BgField_LoadParts(Fld *o, const char *dir)
     char path[128];
     char base[128];
     const char *keys[3] = { D_08A2018C, D_08A20194, D_08A201A8 };
-    int n = func_088F5A40(o->map->res);
+    int n = DesignData_GetModelCount(o->map->res);
     if (!n) return;
     o->f1A0 = n;
     o->map->objs = (Obj **)Mem_NewArray(n * 4);
     Obj **objs = o->map->objs;
     for (int i = 0; i < n; i++) {
-        char *nm = func_088F5A88(o->map->res, i);
-        int cnt = func_088F5AB0(o->map->res, i);
-        short fl = func_088F5ADC(o->map->res, i);
+        char *nm = DesignData_GetModel(o->map->res, i);
+        int cnt = DesignData_GetModelInstances(o->map->res, i);
+        short fl = DesignData_GetModelFlags(o->map->res, i);
         if (cnt == 0) cnt = 1;
         if (*nm) {
             Path_StripExt(nm, base);

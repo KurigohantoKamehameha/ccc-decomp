@@ -27,7 +27,7 @@ Battle *Battle_Get(void); void func_0884106C(Unit *, Vec3A *);
 struct IMat { int m[16]; };
 struct Rows { float m[12]; float px, py, pz, pw; } __attribute__((aligned(16)));
 union Mat { IMat i; Rows r; };
-extern "C" { extern IMat D_08B64E10; int Chara_GetKind(Actor *); void func_088FCF98(ActorModel *, int, Mat *); void func_0884D960(Battle *, Vec3A *, Vec3A *); void Vec3_RotateY(Vec3A *, const Vec3A *, float); }
+extern "C" { extern IMat D_08B64E10; int Chara_GetKind(Actor *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void func_0884D960(Battle *, Vec3A *, Vec3A *); void Vec3_RotateY(Vec3A *, const Vec3A *, float); }
 inline void operator+=(Vec3A &a, const Vec3A &b) { Vec3A n; Vec3A *p = &n; Add(n, a, b); a = n; }
 inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z) { t.x = x; t.y = y; t.z = z; o = t; }
 extern "C" void func_0882FE64(Cam *o, int who, int kind, Vec3A *out, float x, float y, float z)
@@ -54,9 +54,9 @@ extern "C" void func_0882FE64(Cam *o, int who, int kind, Vec3A *out, float x, fl
         } break;
     case 1:
         { pt = &t;         if (Chara_GetKind(a->body) != 2)
-            func_088FCF98(&a->body->resource, 4, &m);
+            Model_GetWorldMatrixById(&a->body->resource, 4, &m);
         else
-            func_088FCF98(&a->body->resource, 0x385, &m);
+            Model_GetWorldMatrixById(&a->body->resource, 0x385, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         if (a->id == 0x57 || a->id == 0x58 || a->id == 0x59 || a->id == 0x5A || a->id == 0x5B)
             out->y += 1.0f;
@@ -64,7 +64,7 @@ extern "C" void func_0882FE64(Cam *o, int who, int kind, Vec3A *out, float x, fl
             out->y += 0.5f;
         } break;
     case 2:
-        { pt = &t;         func_088FCF98(&a->body->resource, 0, &m);
+        { pt = &t;         Model_GetWorldMatrixById(&a->body->resource, 0, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 3:
@@ -73,38 +73,38 @@ extern "C" void func_0882FE64(Cam *o, int who, int kind, Vec3A *out, float x, fl
         }
         } break;
     case 4:
-        { pt = &t;         func_088FCF98(&a->body->resource, 0xcd, &m);
+        { pt = &t;         Model_GetWorldMatrixById(&a->body->resource, 0xcd, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 5:
-        { pt = &t;         func_088FCF98(&a->body->resource, 0xce, &m);
+        { pt = &t;         Model_GetWorldMatrixById(&a->body->resource, 0xce, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 6:
-        { pt = &t;         func_088FCF98(&a->body->resource, 0xcf, &m);
+        { pt = &t;         Model_GetWorldMatrixById(&a->body->resource, 0xcf, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 7:
-        { pt = &t;         func_088FCF98(&a->body->resource, 0xd0, &m);
+        { pt = &t;         Model_GetWorldMatrixById(&a->body->resource, 0xd0, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 8:
-        { pt = &t;         func_088FCF98(&a->body->resource, 0xd1, &m);
+        { pt = &t;         Model_GetWorldMatrixById(&a->body->resource, 0xd1, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 9:
-        { pt = &t;         func_088FCF98(&a->body->resource, 0xd2, &m);
+        { pt = &t;         Model_GetWorldMatrixById(&a->body->resource, 0xd2, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 10:
-        { pt = &t;         func_088FCF98(&a->body->resource, 0xd3, &m);
+        { pt = &t;         Model_GetWorldMatrixById(&a->body->resource, 0xd3, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 11:
         { pt = &t;         if (Chara_GetKind(a->body) != 2)
-            func_088FCF98(&a->body->resource, 4, &m);
+            Model_GetWorldMatrixById(&a->body->resource, 4, &m);
         else
-            func_088FCF98(&a->body->resource, 0x385, &m);
+            Model_GetWorldMatrixById(&a->body->resource, 0x385, &m);
         SetV(*out, t, m.r.px, m.r.py, 0.0f);
         } break;
     }

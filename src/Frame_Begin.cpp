@@ -1,6 +1,6 @@
-extern "C" int func_088E3674(int);
-extern "C" int func_088E3150();
-extern "C" int func_088E2F70();
+extern "C" int RenderQueue_Select(int);
+extern "C" int Gfx_StartList();
+extern "C" int Gfx_ResetState();
 extern "C" int guState_08996E08(int);
-extern "C" int func_088E7574();
-extern "C" int Frame_Begin(void){ func_088E3674(0); func_088E3150(); func_088E2F70(); guState_08996E08(0x17); int r4 = func_088E7574(); return r4; }
+extern "C" int GfxCmd_ResetLists();
+extern "C" int Frame_Begin(void){ RenderQueue_Select(0); Gfx_StartList(); Gfx_ResetState(); guState_08996E08(0x17); int r4 = GfxCmd_ResetLists(); return r4; }

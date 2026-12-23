@@ -24,7 +24,7 @@ extern Global *D_08A27468;
 void *Actor_FindByKind(int);
 void Actor_GetPos(void *, Vec3WA *);
 float Vfpu_Sqrtf(float);
-int func_088F3584(void *, Vec3 *, float);
+int Camera_TestSphere(void *, Vec3 *, float);
 void FieldEffect_IsVisible(void);
 int FieldEffect_UpdateFadeRange(Obj *o, void *arg)
 {
@@ -57,7 +57,7 @@ int FieldEffect_UpdateFadeRange(Obj *o, void *arg)
     col.z = 1.0f;
     col.w = alpha;
     o->color = col;
-    if (alpha == 0.0f || !func_088F3584(&D_08A27468->f50, &o->pos, range->radius)) {
+    if (alpha == 0.0f || !Camera_TestSphere(&D_08A27468->f50, &o->pos, range->radius)) {
         o->callback = (void *)FieldEffect_IsVisible;
         ret = 0;
     } else {

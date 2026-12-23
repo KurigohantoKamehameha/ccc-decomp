@@ -18,8 +18,8 @@ extern LoadingScreen *D_08A28C78;
 extern int LoadScreen_Ctor();
 extern int func_088940F0();
 extern int func_088BA2D0();
-extern int func_088E4C00();
-extern int func_088E4E24();
+extern int Mob_SetPriority();
+extern int Mob_MoveRootParts();
 
 void LoadScreen_LoadAssets(void)
 
@@ -38,11 +38,11 @@ void LoadScreen_LoadAssets(void)
     LayoutRes_Load(D_089B859C, 0x26, (void *)0x1);
     ResTable_Add(D_089B85B8, 0x11);
     layoutId = LayoutRes_Get(0x26, 1);
-    func_088E4E24(layoutId, position);
+    Mob_MoveRootParts(layoutId, position);
     resource = (void *)LayoutRes_Get(0x26, 1);
     Mob_SetFrame(resource, 0x14);
     resource = (void *)LayoutRes_Get(0x26, 1);
-    func_088E4C00(resource, 0xf);
+    Mob_SetPriority(resource, 0xf);
     resource = (void *)0x0;
     memory = Mem_New(0x54);
     if (memory != (void *)0x0) {

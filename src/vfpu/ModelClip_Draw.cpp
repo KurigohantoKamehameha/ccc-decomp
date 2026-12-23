@@ -115,13 +115,13 @@ extern "C" char *D_08A27468;
 extern "C" ClipPlane D_08ADFAD0[1];
 extern "C" float *Camera_GetView(void *);
 extern "C" Vec4 *func_08998BD4(Vec4 *, float *, Vec4 *);
-extern "C" void func_088FC820(ModelTransform *, Vec3 *, float *);
+extern "C" void Model_GetBoundSphere(ModelTransform *, Vec3 *, float *);
 extern "C" void sceVfpuMatrix4RotY(Mat4 *, Mat4 *, float);
 extern "C" void Mat4_InverseTransform(Mat4 *, const Mat4 *);
 extern "C" void ModelClip_TransformPlane(ClipPlane *, const ClipPlane *, const Mat4 *);
 extern "C" float sqrtf(float);
 extern "C" float ModelClip_GetPlaneDistance(const Vec3 *, const ClipPlane *);
-extern "C" void func_088FBBAC(ModelTransform *, float);
+extern "C" void Model_BuildYawMatrix(ModelTransform *, float);
 extern "C" void sceGuSetMatrix(int, const Mat4 *);
 extern "C" void sceGuCallList(void *);
 extern "C" int ModelClip_DrawStrip(ModelTransform *, ClipPlane *, int, int, void *, unsigned);
@@ -142,7 +142,7 @@ extern "C" int ModelClip_Draw(ModelTransform *model)
         return 1;
 
     int count = 0;
-    func_088FC820(model, &center, &radius);
+    Model_GetBoundSphere(model, &center, &radius);
     radius *= 0.1f;
     scaled.z = scaled.y = scaled.x = center.x * 0.1f;
     Vfpu_Mat4Identity(&rotation);
@@ -168,7 +168,7 @@ extern "C" int ModelClip_Draw(ModelTransform *model)
             ++count;
         }
     }
-    func_088FBBAC(model, model->rotation.y);
+    Model_BuildYawMatrix(model, model->rotation.y);
     if (!count)
         return 0;
 

@@ -4,8 +4,8 @@ typedef struct { int f0, f4; } R;
 typedef struct { char p[0x80]; R *f80; } Model;
 typedef struct { char p[0xD0]; char a[0x40], b[0x40], c[0x40]; char q[0xEC]; int f27C; } S;
 extern void func_08811434(S *);
-extern int func_088FCAD0(Model *, int);
-extern void *func_088FC894(Model *, int);
+extern int Model_FindBone(Model *, int);
+extern void *Model_GetBoneMatrix(Model *, int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern int func_08811704(S *);
 extern void func_088113F0(S *);
@@ -19,9 +19,9 @@ void func_088108B4(S *s, Model *m)
         void *a, *b, *c;
         if (m->f80)
             s->f27C = m->f80->f4;
-        a = func_088FC894(m, func_088FCAD0(m, 4));
-        b = func_088FC894(m, func_088FCAD0(m, 2));
-        c = func_088FC894(m, func_088FCAD0(m, 3));
+        a = Model_GetBoneMatrix(m, Model_FindBone(m, 4));
+        b = Model_GetBoneMatrix(m, Model_FindBone(m, 2));
+        c = Model_GetBoneMatrix(m, Model_FindBone(m, 3));
         if (a && b && c) {
             memcpy(s->a, a, 0x40);
             memcpy(s->b, b, 0x40);

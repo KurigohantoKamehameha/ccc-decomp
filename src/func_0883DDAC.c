@@ -1,6 +1,6 @@
 typedef unsigned int undefined4;
 typedef unsigned int uint;
-void func_088FB654(float param_1, uint *param_2, int param_3, int param_4, volatile int param_5, char param_6);
+void Model_PlayMotion(float param_1, uint *param_2, int param_3, int param_4, volatile int param_5, char param_6);
 void func_0883DDAC(unsigned int *param_1, int param_2, unsigned char param_3)
 {
   uint *puVar1;
@@ -9,7 +9,7 @@ void func_0883DDAC(unsigned int *param_1, int param_2, unsigned char param_3)
     puVar1 = *((uint **) (*param_1));
     if (puVar1 != ((uint *) 0x0))
     {
-      func_088FB654(0.0, puVar1, 0, param_2, param_3 != '\0', '\x01');
+      Model_PlayMotion(0.0, puVar1, 0, param_2, param_3 != '\0', '\x01');
     }
   }
   return;

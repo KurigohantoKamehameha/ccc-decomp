@@ -6,7 +6,7 @@ extern "C" {
 #endif
 void *LayoutRes_Get(int, int);
 struct Prop *Mob_CreateOrFail(int, void *, int, int, int);
-void func_088E4C00(void *, int);
+void Mob_SetPriority(void *, int);
 void List_PushBack(void *, void *);
 void Task_SetPriority(void *, int);
 extern void *D_08A29A48;
@@ -17,7 +17,7 @@ void DungeonDamage_LoadAssets(struct S *s) {
         s->e[i].f10 = 0;
         s->e[i].mob = Mob_CreateOrFail(1, LayoutRes_Get(0x3F, 0), -1, 0, 0);
         *s->e[i].mob->f1C = 0x14;
-        func_088E4C00(s->e[i].mob->layout, 0);
+        Mob_SetPriority(s->e[i].mob->layout, 0);
     }
     List_PushBack(D_08A29A48, s);
     Task_SetPriority(s, 7);

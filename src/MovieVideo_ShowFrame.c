@@ -3,7 +3,7 @@ int MovieVideo_GetMode(Movie *);
 void Movie_ConvertFrame(Movie *, int);
 void func_08996750(int, int);
 int MovieSync_WaitVblank(int);
-void func_088E2CD4(void);
+void Gfx_SwapBuffers(void);
 int MovieVideo_ShowFrame(Movie *m)
 {
     if (MovieVideo_GetMode(m) == 1 || MovieVideo_GetMode(m) == 0xFF) {
@@ -11,7 +11,7 @@ int MovieVideo_ShowFrame(Movie *m)
         func_08996750(0, 0);
         m->cur = (m->cur + 1) % m->count;
         MovieSync_WaitVblank(m->vblank);
-        func_088E2CD4();
+        Gfx_SwapBuffers();
     } else {
         m->cur = (m->cur + 1) % m->count;
     }

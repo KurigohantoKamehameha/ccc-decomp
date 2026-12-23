@@ -1,9 +1,9 @@
 typedef unsigned int undefined4;
 typedef unsigned int uint;
-int func_088F0388();
+int TexBank_SetSlot();
 int TexBank_Get();
-int func_088F0454();
-int func_088F1120();
+int TexBank_FindFree();
+int TexPack_Load();
 undefined4 TexBank_Load(char *param_1, int param_2, uint param_3)
 {
   int new_var;
@@ -18,13 +18,13 @@ undefined4 TexBank_Load(char *param_1, int param_2, uint param_3)
   {
     return 1;
   }
-  piVar2 = func_088F0454(&local_20);
+  piVar2 = TexBank_FindFree(&local_20);
   if (piVar2 == ((int *) 0x0))
   {
     return 0;
   }
-  func_088F1120(param_1, piVar2, new_var2);
-  func_088F0388(param_2, local_20);
+  TexPack_Load(param_1, piVar2, new_var2);
+  TexBank_SetSlot(param_2, local_20);
   *piVar2 = param_2;
   return 1;
 }

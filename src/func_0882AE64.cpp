@@ -19,9 +19,9 @@ struct GS { char p[0x1C]; int scene; };
 extern "C" {
 extern GS g_GameState;
 void *BgField_GetCollision(void); void *BgField_GetCollisionList(void); int Field_HasFlag(int); int Event_Get(void);
-int func_088F6ABC(void *, V *, V *, int, int, Vec4A *, V *, int *, int);
-int func_088F60A0(void *, V *, V *, int, Vec4A *, V *, int);
-int func_088F65BC(void *, V *, int, int, Vec4A *, V *, int *, float);
+int CollisionData_RayCast(void *, V *, V *, int, int, Vec4A *, V *, int *, int);
+int CollisionGroup_RayCast(void *, V *, V *, int, Vec4A *, V *, int);
+int CollisionGroup_SphereCast(void *, V *, int, int, Vec4A *, V *, int *, float);
 }
 inline void Set(V &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
 inline void operator*=(V &a, float k) { V n; V *p = &n; V r; Vfpu_Vec3Scale(&r, &a, k); Copy(n, r); a = n; }
@@ -45,7 +45,7 @@ extern "C" void func_0882AE64(Actor *a)
     from.y = a->pos.y + 100.0f;
     from.z = a->pos.z;
     Set(to, a->pos.x, a->pos.y - 100.0f, a->pos.z);
-    a->onGround = func_088F6ABC(map, &from, &to, 1, 1, &hit, (V *)((Vec3WA *)&a->groundNormal), &a->groundAttr, 0);
+    a->onGround = CollisionData_RayCast(map, &from, &to, 1, 1, &hit, (V *)((Vec3WA *)&a->groundNormal), &a->groundAttr, 0);
     if (a->onGround) {
         if (!Event_Get() && (g_GameState.scene != 0x20 || g_GameState.scene != 0x21))
             a->pos.y = hit.y;
@@ -59,14 +59,14 @@ extern "C" void func_0882AE64(Actor *a)
         to = *(V *)&a->prevPosition;
         from.y += 0.5f;
         to.y += 0.5f;
-        if (func_088F60A0(grid, &from, &to, 2, &hit, &n, 0)) {
+        if (CollisionGroup_RayCast(grid, &from, &to, 2, &hit, &n, 0)) {
             a->pos.x = hit.x + n.x * a->settings->width;
             a->pos.z = hit.z + n.z * a->settings->width;
             from.x = a->pos.x;
             from.y = a->pos.y + 100.0f;
             from.z = a->pos.z;
             Set(to, a->pos.x, a->pos.y - 100.0f, a->pos.z);
-            a->onGround = func_088F6ABC(map, &from, &to, 1, 1, &hit, (V *)((Vec3WA *)&a->groundNormal), &a->groundAttr, 0);
+            a->onGround = CollisionData_RayCast(map, &from, &to, 1, 1, &hit, (V *)((Vec3WA *)&a->groundNormal), &a->groundAttr, 0);
             if (a->onGround)
                 a->pos.y = hit.y;
         }
@@ -77,7 +77,7 @@ extern "C" void func_0882AE64(Actor *a)
     for (int i = 0; i < 2; i++) {
         count = 0;
         hit.w = -99999.9f;
-        if (func_088F65BC(grid, &from, 2, 1, &hit, &n, &count, a->settings->width)) {
+        if (CollisionGroup_SphereCast(grid, &from, 2, 1, &hit, &n, &count, a->settings->width)) {
             n *= hit.w;
             from.x += n.x;
             from.z += n.z;

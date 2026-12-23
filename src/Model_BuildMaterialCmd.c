@@ -5,8 +5,8 @@ typedef struct Tex { char pad[0x18]; } Tex;
 typedef struct Model { char pad[0x14]; Mat *mats; } Model;
 typedef struct Obj { unsigned int flags; Model *model; char pad8[0x140 - 8]; Tex *texs; } Obj;
 typedef union GeFloat { float f; unsigned int u; } GeFloat;
-unsigned int *func_088F0E1C(Tex *, unsigned int *, int);
-unsigned int *func_088F0F04(Tex *, unsigned int *);
+unsigned int *TexRef_WriteImageCmds(Tex *, unsigned int *, int);
+unsigned int *TexRef_WriteClutCmds(Tex *, unsigned int *);
 unsigned int *Model_BuildMaterialCmd(Obj *o, unsigned int *p, int idx)
 {
     Mat *m = &o->model->mats[idx];
@@ -22,8 +22,8 @@ unsigned int *Model_BuildMaterialCmd(Obj *o, unsigned int *p, int idx)
     b.f = 0.0f;
     *p++ = GEI(0x4B, b.u >> 8);
     if (m->tex != -1) {
-        p = func_088F0E1C(&o->texs[m->tex], p, 0);
-        p = func_088F0F04(&o->texs[m->tex], p);
+        p = TexRef_WriteImageCmds(&o->texs[m->tex], p, 0);
+        p = TexRef_WriteClutCmds(&o->texs[m->tex], p);
         if (o->flags & 0x2000) {
             *p++ = 0xC7000101;
         } else {

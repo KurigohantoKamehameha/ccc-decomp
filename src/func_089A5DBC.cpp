@@ -1,10 +1,10 @@
 extern "C" void *Mem_New(unsigned int);
 extern "C" void Mem_Free(void *);
 inline void *operator new(unsigned int, void *p) { return p; }
-extern "C" { void func_088FB21C(void *); void func_088FB1C4(void *, int); }
+extern "C" { void Model_Unload(void *); void Model_Dtor(void *, int); }
 struct P { int x, y; };
 struct A { P v[70]; };
-struct E { int a, b, c; float d, e; char p14[0xC]; float f, g, h; char p2C[4]; A q; E(const E &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), q(o.q) {} ~E() { func_088FB21C(&q); func_088FB1C4(&q, 2); } };
+struct E { int a, b, c; float d, e; char p14[0xC]; float f, g, h; char p2C[4]; A q; E(const E &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), q(o.q) {} ~E() { Model_Unload(&q); Model_Dtor(&q, 2); } };
 struct F {};
 inline const unsigned &Max(const unsigned &a, const unsigned &b) { return a < b ? b : a; }
 inline E *UCopy(E *first, E *last, E *out, const F &) { E *cur = out; for (; first != last; ++first, ++cur) new (cur) E(*first); return cur; }

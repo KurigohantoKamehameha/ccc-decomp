@@ -1,2 +1,2 @@
-extern "C" void func_088FB21C(int);
-extern "C" void func_0881EAF8(void* o, int a){ func_088FB21C(a); }
+extern "C" void Model_Unload(int);
+extern "C" void func_0881EAF8(void* o, int a){ Model_Unload(a); }

@@ -9,8 +9,8 @@ struct M { char p[0x910]; struct L l[4]; };
 extern struct M g_ActorMgr;
 extern char *g_FieldObjLists[1];
 int func_08805724(void);
-int func_088E043C(Obj *, struct A *);
-void func_088E0800(Obj *, struct A *);
+int FieldObj_IsActorInside(Obj *, struct A *);
+void FieldObj_HitActor(Obj *, struct A *);
 void FieldObj_CollideActors(void) {
     int i, j;
     if (g_GameState.flags & 2) return;
@@ -32,10 +32,10 @@ void FieldObj_CollideActors(void) {
                     } else if (func_08805724()) continue;
                     if ((o->flags & 0x400000) && !(a->x1C & 0x4000)) continue;
                     if (!(o->flags & 0x140)) continue;
-                    if (!func_088E043C(o, a)) continue;
+                    if (!FieldObj_IsActorInside(o, a)) continue;
                     if (!a->x18) o->flags |= 0x400; else o->flags |= 0x800;
                     if (o->flags & 0x40) o->flags |= 0x80;
-                    if (o->flags & 0x100) func_088E0800(o, a);
+                    if (o->flags & 0x100) FieldObj_HitActor(o, a);
                 }
             }
         }

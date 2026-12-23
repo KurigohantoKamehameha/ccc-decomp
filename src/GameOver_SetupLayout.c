@@ -11,8 +11,8 @@ extern int D_08A29A48;
 int FileBuf_Load();
 int LayoutRes_Get();
 int Mob_SetPartFrame();
-int func_088E4CD4();
-int func_088E4ED8();
+int Mob_SetPartPriority();
+int Mob_SetPartImage();
 int Mob_FindPart();
 int Mob_CreateOrFail();
 int Task_SetPriority();
@@ -31,9 +31,9 @@ void GameOver_SetupLayout(int param_1)
   *(uint **)(param_1 + 0x48) = puVar2;
   *(undefined4 *)puVar2[7] = 0x1a;
   iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x48) + 4),D_089B6350);
-  func_088E4CD4(*(void **)(*(int *)(param_1 + 0x48) + 4),iVar3,0xe);
+  Mob_SetPartPriority(*(void **)(*(int *)(param_1 + 0x48) + 4),iVar3,0xe);
   iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x48) + 4),D_089B6358);
-  func_088E4CD4(*(void **)(*(int *)(param_1 + 0x48) + 4),iVar3,0xe);
+  Mob_SetPartPriority(*(void **)(*(int *)(param_1 + 0x48) + 4),iVar3,0xe);
   uVar1 = LayoutRes_Get(0x3e,1);
   puVar2 = Mob_CreateOrFail(1,uVar1,-1,0,0);
   *(uint **)(param_1 + 0x4c) = puVar2;
@@ -43,7 +43,7 @@ void GameOver_SetupLayout(int param_1)
   iVar3 = Mob_FindPart(*(int *)(*(int *)(param_1 + 0x4c) + 4),D_089B6360);
   if (iVar3 != -1) {
     Mob_SetPartFrame(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0x134);
-    func_088E4ED8(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0,0x134000f);
+    Mob_SetPartImage(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0,0x134000f);
   }
   List_PushBack(D_08A29A48,param_1);
   Task_SetPriority(param_1,7);

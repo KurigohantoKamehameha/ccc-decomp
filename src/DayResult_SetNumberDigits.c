@@ -8,7 +8,7 @@ int func_08805944(void);
 int sprintf(char *, const char *, ...);
 int Mob_FindPart(void *, const char *);
 void Mob_SetPartFrame(void *, int, int);
-void func_088E4ED8(void *, int, int, int);
+void Mob_SetPartImage(void *, int, int, int);
 void DayResult_SetNumberDigits(O *o)
 {
     char buf[16];
@@ -23,11 +23,11 @@ void DayResult_SetNumberDigits(O *o)
     i = Mob_FindPart(o->mob->parts, D_089BC5C4);
     if (i != -1) {
         Mob_SetPartFrame(o->mob->parts, i, 0x134);
-        func_088E4ED8(o->mob->parts, i, 0, buf[8] + 0x133FFFE);
+        Mob_SetPartImage(o->mob->parts, i, 0, buf[8] + 0x133FFFE);
     }
     i = Mob_FindPart(o->mob->parts, D_089BC5D4);
     if (i != -1) {
         Mob_SetPartFrame(o->mob->parts, i, 0x134);
-        func_088E4ED8(o->mob->parts, i, 0, buf[9] + 0x133FFFE);
+        Mob_SetPartImage(o->mob->parts, i, 0, buf[9] + 0x133FFFE);
     }
 }

@@ -7,12 +7,12 @@ struct Camera { char p[0x558]; float time; Anim *anim; bool Late() { return (flo
 extern Camera *D_08A27468;
 int func_0883FE08(int);
 int func_0883FE44(int);
-int func_088FD444(void *);
+int Model_IsMotionDone(void *);
 int func_088442A4(BattleUnit *);
 void func_08846008(BattleUnit *, int, int);
 int func_0884C644(int);
 void func_0884151C(BattleUnit *, int, int);
-inline int Busy1(char *a) { return func_088FD444(a + 0x3F0); }
+inline int Busy1(char *a) { return Model_IsMotionDone(a + 0x3F0); }
 inline int Busy(BattleUnit *u) { return Busy1(((char *)u->actor)); }
 int func_08841B2C(BattleUnit *u)
 {

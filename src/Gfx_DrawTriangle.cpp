@@ -1,0 +1,30 @@
+#include "game/funcs.h"
+#include "game/protos.h"
+struct Vtx { int u; int v; int color; float x; float y; float z; };
+struct CmdV { int type; CmdV *next; float dx; float dy; int b; int c; int a; Vtx *verts; };
+extern "C" Vtx *sceGuGetMemory(int);
+extern "C" void *memcpy(void *, const void *, unsigned int);
+extern "C" void Gfx_FlipQuad(Vtx *v, int b);
+extern "C" int Gfx_DrawTriangle(Vtx *src, int a, int b, int c, int layer, int pri, float dx, float dy)
+{
+    CmdV *cmd = (CmdV *)GfxCmd_New(0x20);
+    if (cmd) {
+        int i;
+        GfxCmd_Push(cmd, layer, pri);
+        cmd->type = 0xA;
+        cmd->verts = sceGuGetMemory(0x48);
+        memcpy(cmd->verts, src, 0x48);
+        for (i = 0; i < 3; i++) {
+            cmd->verts[i].x += dx;
+            cmd->verts[i].y += dy;
+        }
+        cmd->dx = dx;
+        cmd->dy = dy;
+        cmd->a = a;
+        cmd->b = b;
+        cmd->c = c;
+        Gfx_FlipQuad(cmd->verts, b);
+        return 1;
+    }
+    return 0;
+}

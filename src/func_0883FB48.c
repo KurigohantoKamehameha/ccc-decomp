@@ -10,15 +10,15 @@ extern Cache D_08B64E50;
 extern void *D_08A28470;
 extern int D_08A28474;
 
-extern int func_088E16F4(void);
-extern int func_088E162C(void **data, int *size);
+extern int VolatileMem_IsLocked(void);
+extern int VolatileMem_Lock(void **data, int *size);
 
 int func_0883FB48(void)
 {
-    if (func_088E16F4()) {
+    if (VolatileMem_IsLocked()) {
         return 1;
     }
-    if (!func_088E162C(&D_08A28470, &D_08A28474)) {
+    if (!VolatileMem_Lock(&D_08A28470, &D_08A28474)) {
     failure:
         return 0;
     }

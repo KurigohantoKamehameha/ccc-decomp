@@ -7,7 +7,7 @@ extern char D_089BE174[4];
 extern char D_089BE178[4];
 extern int D_08B69AE0[256];
 char *GfxCmd_New(int);
-void func_088E7BC4(char *, const char *, int);
+void Text_CopyBytes(char *, const char *, int);
 char *strstr(const char *, const char *);
 int strlen(const char *);
 int atoi(const char *);
@@ -30,7 +30,7 @@ typedef struct GivenTag { char mark[6]; } GivenTag;
 typedef struct VarTag { char mark[4]; char id[3]; } VarTag;
 typedef struct FlagTag { char mark[4]; char id[4]; } FlagTag;
 #define SKIP(T) p = (const char *)((const T *)p + 1)
-#define COPY(n) func_088E7BC4(dst, p, n); p += n; dst += n
+#define COPY(n) Text_CopyBytes(dst, p, n); p += n; dst += n
 #define PUT(s) { int len = strlen(s); int i; for (i = 0; i < len; i++) { *dst = (s)[i]; dst++; } }
 char *Text_Expand(const char *src, char *out, int size) {
     char *start = out;

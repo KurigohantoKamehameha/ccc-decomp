@@ -9,7 +9,7 @@ int func_088077AC(void);
 int sprintf(char *, const char *, ...);
 void *sceVfpuMemset(void *, int, int);
 void *sceVfpuMemcpy(void *, const void *, int);
-int func_088E3F24(void *, short, char *, int *);
+int GlyphMap_GetUtf8(void *, short, char *, int *);
 }
 static inline u64 Clamp(u64 v, u64 lo, u64 hi)
 {
@@ -66,7 +66,7 @@ void SaveData_FormatDetail(void *self, char *out, Save *o)
             *d++ = c;
             c = *++s;
         } else {
-            func_088E3F24(D_08B69B38, (unsigned char)c << 8 | (unsigned char)s[1], d, &len);
+            GlyphMap_GetUtf8(D_08B69B38, (unsigned char)c << 8 | (unsigned char)s[1], d, &len);
             if (len == 1) s++;
             else s += 2;
             c = *s;

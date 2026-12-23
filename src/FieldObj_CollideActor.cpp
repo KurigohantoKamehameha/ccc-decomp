@@ -14,9 +14,9 @@ struct Lists { char p[0x230]; List head; };
 extern "C" {
 extern Lists *g_FieldObjLists[4];
 int Field_HasFlag(int);
-int func_088F6ABC(void *, V *, V *, int, int, Vec4A *, V *, int *, int);
-int func_088F6320(void *, V *, V *, int, Vec4A *, V *, int);
-int func_088F6830(void *, V *, int, int, Vec4A *, V *, int *, float);
+int CollisionData_RayCast(void *, V *, V *, int, int, Vec4A *, V *, int *, int);
+int Collision_RayCast(void *, V *, V *, int, Vec4A *, V *, int);
+int Collision_SphereCast(void *, V *, int, int, Vec4A *, V *, int *, float);
 }
 inline void Set(V &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
 inline void operator*=(V &a, float k) { V n; V *p = &n; V r; Vfpu_Vec3Scale(&r, &a, k); Copy(n, r); a = n; }
@@ -54,14 +54,14 @@ extern "C" void FieldObj_CollideActor(Actor *a)
                 to = a->prev;
                 from.y += 0.5f;
                 to.y += 0.5f;
-                if (func_088F6320(o->f1E0, &from, &to, 2, &hit, &n, 0)) {
+                if (Collision_RayCast(o->f1E0, &from, &to, 2, &hit, &n, 0)) {
                     a->world.r[3].x = hit.x + n.x * a->chr->width;
                     a->world.r[3].z = hit.z + n.z * a->chr->width;
                     from.x = a->world.r[3].x;
                     from.y = a->world.r[3].y + 100.0f;
                     from.z = a->world.r[3].z;
                     Set(to, a->world.r[3].x, a->world.r[3].y - 100.0f, a->world.r[3].z);
-                    a->f960 = func_088F6ABC(o->f1DC, &from, &to, 1, 1, &hit, &a->f970, &a->f95C, 0);
+                    a->f960 = CollisionData_RayCast(o->f1DC, &from, &to, 1, 1, &hit, &a->f970, &a->f95C, 0);
                     if (a->f960)
                         a->world.r[3].y = hit.y;
                 }
@@ -72,7 +72,7 @@ extern "C" void FieldObj_CollideActor(Actor *a)
             for (int i = 0; i < 2; i++) {
                 count = 0;
                 hit.w = -99999.9f;
-                if (func_088F6830(o->f1E0, &from, 2, 1, &hit, &n, &count, a->chr->width)) {
+                if (Collision_SphereCast(o->f1E0, &from, 2, 1, &hit, &n, &count, a->chr->width)) {
                     n *= hit.w;
                     from.x += n.x;
                     from.z += n.z;

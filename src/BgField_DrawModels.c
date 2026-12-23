@@ -1,9 +1,9 @@
 typedef struct Actor { int flags; char pad0[0xC]; char body[0x270]; char sound[4]; } Actor;
 typedef struct Scene { char pad0[0x138]; Actor **begin; Actor **end; } Scene;
 void BgField_ApplyFog(Scene *);
-void func_088E3D3C(void *);
-void func_088FBEE0(void *);
-void func_088E3D6C(void *);
+void PaletteAnim_Apply(void *);
+void Model_Draw(void *);
+void PaletteAnim_Restore(void *);
 
 void BgField_DrawModels(Scene *s)
 {
@@ -18,9 +18,9 @@ void BgField_DrawModels(Scene *s)
             it = next;
             continue;
         }
-        func_088E3D3C((*it)->sound);
-        func_088FBEE0((*it)->body);
-        func_088E3D6C((*it)->sound);
+        PaletteAnim_Apply((*it)->sound);
+        Model_Draw((*it)->body);
+        PaletteAnim_Restore((*it)->sound);
         it = next;
     }
 }

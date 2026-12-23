@@ -13,7 +13,7 @@ typedef struct {
 } Motion;
 
 extern unsigned char func_08805724(void);
-extern float func_088F2E00(void *);
+extern float Camera_GetYaw(void *);
 extern float Angle_AbsDiffRad(float, float);
 
 void func_0882C5B8(Motion *motion)
@@ -25,9 +25,9 @@ void func_0882C5B8(Motion *motion)
     case 6:
     case 9:
     case 15: {
-        float target = func_088F2E00(motion->model);
+        float target = Camera_GetYaw(motion->model);
         if (motion->flags & 0x40) {
-            motion->current = motion->output = func_088F2E00(motion->model);
+            motion->current = motion->output = Camera_GetYaw(motion->model);
             motion->flags &= ~0x40u;
         }
         if (motion->frame < 30) {

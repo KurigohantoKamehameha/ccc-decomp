@@ -3,7 +3,7 @@ typedef struct O { char pad[0x26CC]; E e[15]; } O;
 typedef struct A { char pad[0x14]; int f14; char p2[0x8DC - 0x18]; int f8DC; } A;
 void *CharaData_Find(void);
 void func_0881E9E8(void *, int, int *, void *, void *, void *);
-void func_088F8384(int, int, int);
+void MotionSet_SetPak(int, int, int);
 void EventRes_AttachMotions(O *o, A *a)
 {
     int i;
@@ -11,7 +11,7 @@ void EventRes_AttachMotions(O *o, A *a)
         if (o->e[i].b == a->f14) {
             int v;
             func_0881E9E8(CharaData_Find(), o->e[i].a, &v, o->e[i].c, 0, 0);
-            func_088F8384(a->f8DC, o->e[i].a, v);
+            MotionSet_SetPak(a->f8DC, o->e[i].a, v);
         }
     }
 }

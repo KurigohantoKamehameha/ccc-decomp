@@ -14,7 +14,7 @@ static inline bool HasFlag(int flags, int mask)
     return (flags & mask) != 0;
 }
 
-extern "C" int func_088E890C(void *, int, int, int, int, int, float, float);
+extern "C" int Gfx_DrawTiledImage(void *, int, int, int, int, int, float, float);
 
 extern "C" void func_088B9680(Surface *s)
 {
@@ -58,5 +58,5 @@ extern "C" void func_088B9680(Surface *s)
     if (HasFlag(s->f34, 2))
         Gfx_DrawPoly(quad.vertices, mode, flip, s->f2C, s->pad24, s->layer, 0, 0);
     else if (s->f34 & 1)
-        func_088E890C(quad.vertices, mode, flip, s->f2C, s->pad24, s->layer, 0, 0);
+        Gfx_DrawTiledImage(quad.vertices, mode, flip, s->f2C, s->pad24, s->layer, 0, 0);
 }

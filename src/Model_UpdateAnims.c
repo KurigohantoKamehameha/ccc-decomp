@@ -1,0 +1,3 @@
+struct O { char p[0x148]; void *f148; float f14C; float f150; float f154; char q[0x1A0 - 0x158]; void *f1A0; float f1A4; float f1A8; float f1AC; char r[0x1C0 - 0x1B0]; unsigned char f1C0, f1C1, f1C2; };
+void Model_UpdateMotion(struct O *); float UvAnimData_GetLength(void *); float ColorAnim_GetLength(void *); void Model_UpdateMaterialAnim(struct O *);
+void Model_UpdateAnims(struct O *o){ if (!o->f1C0) Model_UpdateMotion(o); if (o->f148 && !o->f1C1) { o->f14C += o->f150 * o->f154; if (UvAnimData_GetLength(o->f148) < o->f14C) o->f14C = 0.0f; } if (o->f1A0 && !o->f1C2) { o->f1A4 += o->f1A8 * o->f1AC; if (ColorAnim_GetLength(o->f1A0) < o->f1A4) o->f1A4 = 0.0f; } Model_UpdateMaterialAnim(o); }

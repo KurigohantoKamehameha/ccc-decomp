@@ -22,16 +22,16 @@ typedef struct {
 
 
 
-extern int func_088FD684(void *);
-extern void func_088FE8F8(void *,int),Palette_ToSepia(int,int,int);
+extern int Model_GetTextureCount(void *);
+extern void Model_MakePaletteSepia(void *,int),Palette_ToSepia(int,int,int);
 extern int Palette_GetKind(Mesh *),Palette_GetFormat(Mesh *);
 void func_08809D00(Actor *a)
 {
     void *resource = ((char *)&a->resource);
-    int count = func_088FD684(resource);
+    int count = Model_GetTextureCount(resource);
     int i = 0;
     for (; i < count; ++i) {
-        func_088FE8F8(resource, i);
+        Model_MakePaletteSepia(resource, i);
     }
 
     Model *model = ((Model *)a->f8E0);

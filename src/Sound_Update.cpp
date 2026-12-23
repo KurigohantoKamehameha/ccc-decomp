@@ -10,7 +10,7 @@ extern int D_08ADFB94[1];
 extern struct Chan D_08ADFB9C[1];
 extern struct Fade D_08ADFC1C[1];
 extern char *D_08A27468;
-struct Mat44A *func_088F2F2C(void *);
+struct Mat44A *Camera_GetListenerMatrix(void *);
 int At3_IsPlaying(int);
 int Sound_GetStopTimeAt3(int);
 int At3_IsFinished(int);
@@ -26,7 +26,7 @@ inline void SetVolume(struct Sound *s, int ch, int vol) { At3_SetVolume(ch, (int
 inline int Lerp(const int &a, const int &b, const float &t) { return (int)((float)a + (float)(b - a) * t); }
 extern "C" void Sound_Update(struct Sound *s) {
     struct Mat44A view = D_08B64E10;
-    if (D_08A27468) view = *func_088F2F2C(D_08A27468 + 0x50);
+    if (D_08A27468) view = *Camera_GetListenerMatrix(D_08A27468 + 0x50);
     s->view = view;
     int n = 0;
     for (int i = 0; i < 0x32F6; i++) {

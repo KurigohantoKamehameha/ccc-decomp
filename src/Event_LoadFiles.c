@@ -19,7 +19,7 @@ unsigned int strlen(const char *);
 void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 int sprintf(char *, const char *, ...);
-void func_088E430C(char *, char *);
+void Path_GetFileName(char *, char *);
 void EventRes_AddPak(Mgr *, File *, int);
 void EventRes_AddModel(Mgr *, char *, int);
 void EventRes_AddPicture(Mgr *, char *, int);
@@ -56,7 +56,7 @@ void Event_LoadFiles(Mgr *m)
         memset(base, 0, 0xFF);
         memset(path, 0, 0xFF);
         memcpy(name, m->a[i].name, strlen(m->a[i].name) + 1);
-        func_088E430C(name, base);
+        Path_GetFileName(name, base);
         Path_StripExt(base, base);
         sprintf(path, D_089BD888, base);
         key = m->a[i].f84;

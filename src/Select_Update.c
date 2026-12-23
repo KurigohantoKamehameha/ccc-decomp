@@ -30,9 +30,9 @@ extern int ScreenFx_IsFadeDone(void);
 extern void Select_JumpToArea(Obj *);
 extern void Task_SetEnabled(Obj *, int);
 extern void FieldUi_Enable(void);
-extern void func_088E6D64(Mob *);
+extern void Mob_Update(Mob *);
 extern void RenderTask_UpdateAll(void *);
-extern void func_088E48E4(void *, int, int, int);
+extern void Mob_UpdateParts(void *, int, int, int);
 extern void MenuIndicator_Update(void *);
 extern void Select_UpdateLayout(Obj *);
 static inline void play_se(int id, unsigned char bank) {
@@ -101,9 +101,9 @@ void Select_Update(Obj *s) {
         }
         break;
     }
-    func_088E6D64(s->f4C);
+    Mob_Update(s->f4C);
     RenderTask_UpdateAll(s->f4C->f04);
-    func_088E48E4(s->f4C->f04, 0, 0, 0);
+    Mob_UpdateParts(s->f4C->f04, 0, 0, 0);
     MenuIndicator_Update(s->f50);
     Select_UpdateLayout(s);
 }

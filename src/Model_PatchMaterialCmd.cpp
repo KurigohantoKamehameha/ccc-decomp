@@ -9,10 +9,10 @@ typedef struct Over { char pad[0x70]; float u, v; char pad78[0x14]; union { unsi
 typedef struct Slot { int f0; int flags; Over *over; int fC; } Slot;
 typedef struct Obj { int flags; Model *model; char pad8[0x140 - 8]; Tex *texs; unsigned char alpha; char p145[3]; int uvAnim; float uvTime; char p150[0x50]; int colAnim; float colTime; char p1A8[8]; int texAnim; float texTime; char p1B8[0x28]; unsigned char r, g, b; char p1E3[0x2D]; Slot *slots; } Obj;
 typedef union GeFloat { float f; unsigned int u; } GeFloat;
-unsigned int *func_088F0E1C(Tex *, unsigned int *, int);
-unsigned int *func_088F0F04(Tex *, unsigned int *);
-void func_088F10E0(Tex *, int);
-void func_088FACA0(int, int, unsigned int *, float);
+unsigned int *TexRef_WriteImageCmds(Tex *, unsigned int *, int);
+unsigned int *TexRef_WriteClutCmds(Tex *, unsigned int *);
+void TexRef_SetTexture(Tex *, int);
+void ColorAnim_WriteColor(int, int, unsigned int *, float);
 int UvAnimData_GetMatrix(int, int, Mat44A *, float);
 int MaterialAnim_GetValue(int, Name *, int *, float);
 static inline unsigned int Fix(float f) { GeFloat x; x.f = f; return x.u >> 8; }
@@ -38,7 +38,7 @@ int Model_PatchMaterialCmd(Obj *o, unsigned int *p, int idx, unsigned char *fade
         if (o->colAnim) {
             float f = o->alpha / 255.0f;
             unsigned int col = m->diffuse;
-            func_088FACA0(o->colAnim, idx, &col, o->colTime);
+            ColorAnim_WriteColor(o->colAnim, idx, &col, o->colTime);
             if (ov) {
                 f *= ov->c.ch[3] / 255.0f;
             }
@@ -104,14 +104,14 @@ int Model_PatchMaterialCmd(Obj *o, unsigned int *p, int idx, unsigned char *fade
                 float tm = o->texTime;
                 id = 0;
                 if (MaterialAnim_GetValue(o->texAnim, nm, &id, tm)) {
-                    func_088F10E0(&o->texs[m->tex], id);
-                    p = func_088F0E1C(&o->texs[m->tex], p, 0);
-                    func_088F0F04(&o->texs[m->tex], p);
+                    TexRef_SetTexture(&o->texs[m->tex], id);
+                    p = TexRef_WriteImageCmds(&o->texs[m->tex], p, 0);
+                    TexRef_WriteClutCmds(&o->texs[m->tex], p);
                     ret = 1;
                 }
             } else if (o->flags & 0x1000 || o->slots[idx].flags & 4) {
-                p = func_088F0E1C(&o->texs[tex], p, 0);
-                func_088F0F04(&o->texs[m->tex], p);
+                p = TexRef_WriteImageCmds(&o->texs[tex], p, 0);
+                TexRef_WriteClutCmds(&o->texs[m->tex], p);
                 ret = 1;
             }
         }

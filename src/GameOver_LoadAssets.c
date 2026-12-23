@@ -9,8 +9,8 @@ extern int D_08A289AC;
 
 extern void GameOver_Ctor(void *state);
 extern void GameOver_SetupLayout(void *state);
-extern void func_088E4C00(void *layout, int id);
-extern void func_088E4E24(void *layout, const float *position);
+extern void Mob_SetPriority(void *layout, int id);
+extern void Mob_MoveRootParts(void *layout, const float *position);
 
 void GameOver_LoadAssets(void)
 {
@@ -29,18 +29,18 @@ void GameOver_LoadAssets(void)
     ResTable_Add(D_089B6314, 0x1A);
 
     layout = LayoutRes_Get(0x3D, 1);
-    func_088E4E24(layout, position);
+    Mob_MoveRootParts(layout, position);
     layout = LayoutRes_Get(0x3D, 1);
     Mob_SetFrame(layout, 0x114);
     layout = LayoutRes_Get(0x3D, 1);
-    func_088E4C00(layout, 0xB);
+    Mob_SetPriority(layout, 0xB);
 
     layout = LayoutRes_Get(0x3E, 1);
-    func_088E4E24(layout, position);
+    Mob_MoveRootParts(layout, position);
     layout = LayoutRes_Get(0x3E, 1);
     Mob_SetFrame(layout, 0x114);
     layout = LayoutRes_Get(0x3E, 1);
-    func_088E4C00(layout, 0xB);
+    Mob_SetPriority(layout, 0xB);
 
     state = 0;
     memory = Mem_New(0x1B0);

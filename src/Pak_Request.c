@@ -23,7 +23,7 @@ Node *ObjFile_FindEntry(const char *);
 void *Lz_Decode(void *, int, int *, void *(*)(int, int), void (*)(void *));
 int File_PickHeap(int, const char *);
 void *ObjFile_CreatePackEntry(const char *, void *, unsigned int, int, int, void *(*)(int, int), void (*)(void *));
-Req *func_088E4118(void *);
+Req *FixedPool_Take(void *);
 void DList_Init(Link *);
 void DList_InsertAfter(Link *, Link *);
 int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(int, int), void (*release)(void *))
@@ -48,7 +48,7 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
         ObjFile_CreatePackEntry(path, buf, flags, size, h, create, release);
         return 1;
     }
-    r = func_088E4118(D_08B6C46C);
+    r = FixedPool_Take(D_08B6C46C);
     if (r) {
         DList_Init(&r->link);
         r->flags = 0;
