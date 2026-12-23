@@ -1,5 +1,5 @@
 #include "game/field_scene.h"
-
+#include "game/game_camera.h"
 extern "C" {
 typedef unsigned int u32;
 typedef struct Actor { char p0[0x14]; int f14; char p18[4]; u32 f1C; u32 f20; char p24[0x10]; int f34; char p38[8]; u32 f40; char p44[8]; u32 f4C; char p50[0x84]; int fD4; char pD8[0xC]; int fE4; char pE8[0x2E4]; int f3CC; char p3D0[0x10]; int f3E0; char p3E4[0x550]; struct Actor *f934; char p938[0x20]; int f958; char p95C[0x34]; char name[0x1200]; int f1B90; } Actor;
@@ -15,10 +15,10 @@ struct Iter {
 
 typedef struct State { int f0; u32 flags; } State;
 typedef struct Sv { char p[0xF00]; int fF00; } Sv;
-typedef struct Light { char p[0x48]; u32 f48; char p4C[0x2D4]; int f320, f324; char p328[0xAC]; int f3D4; } Light;
+
 extern State g_GameState;
 extern Sv g_Save;
-extern Light *g_Camera;
+extern GameCamera *g_Camera;
 extern char D_08A20358[1], D_08A20364[1], D_08A20370[1], D_08A2037C[1];
 void Task_SetEnabled(void *, int);
 void func_08816DDC(int);
@@ -34,9 +34,9 @@ void func_088178F0(Actor *, int, int);
 int func_088337EC(int, int);
 int Event_Get(void);
 void Event_StartLoad(int);
-void func_0882E114(Light *, float);
-void func_0882C544(Light *, float);
-void func_0882DF44(Light *);
+void func_0882E114(GameCamera *, float);
+void func_0882C544(GameCamera *, float);
+void func_0882DF44(GameCamera *);
 void func_08829A1C(void);
 int FieldTrap_IsPoisonOn(void);
 int FieldTrap_IsZoneOn(void);
@@ -202,10 +202,10 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         g_GameState.flags |= 0x30;
     }
     if (g_Camera) {
-        g_Camera->f48 |= 2;
+        g_Camera->flags |= 2;
         func_0882E114(g_Camera, 0.0f);
         func_0882C544(g_Camera, 0.7853982f);
-        g_Camera->f48 |= 0x10;
+        g_Camera->flags |= 0x10;
         g_Camera->f3D4 = 5;
         g_Camera->f324 = g_Camera->f320;
         g_Camera->f320 = 1;

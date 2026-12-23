@@ -1,9 +1,9 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
-
+#include "game/game_camera.h"
 struct Vtx { float u, v; int col; Vec3 p; };
-struct G { char p0[0x330]; float ex, ey, ez, ew; float ax, ay, az, aw; };
-extern "C" { extern G *g_Camera; void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *); void func_08998984(Vec3WA *, const Vec3WA *, const Vec3WA *); void *sceGuGetMemory(int); void sceGuDrawArray(int, int, int, const void *, const void *); }
+
+extern "C" { extern GameCamera *g_Camera; void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *); void func_08998984(Vec3WA *, const Vec3WA *, const Vec3WA *); void *sceGuGetMemory(int); void sceGuDrawArray(int, int, int, const void *, const void *); }
 inline void Copy(Vec3WA &o, const Vec3Copy &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
@@ -13,14 +13,14 @@ extern "C" void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask
 {
     if (n == 1) return;
     Vec3WA t, at, eye, dir, nn, cr, e, s, cr2, e2, s2;
-    G *g = g_Camera;
-    t.x = g->ex;
-    t.y = g->ey;
-    t.z = g->ez;
+    GameCamera *g = g_Camera;
+    t.x = g->target.x;
+    t.y = g->target.y;
+    t.z = g->target.z;
     eye = t;
-    t.x = g->ax;
-    t.y = g->ay;
-    t.z = g->az;
+    t.x = g->eye.x;
+    t.y = g->eye.y;
+    t.z = g->eye.z;
     at = t;
     Sub(t, eye, at);
     dir = t;

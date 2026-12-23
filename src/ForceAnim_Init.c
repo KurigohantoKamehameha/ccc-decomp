@@ -1,11 +1,5 @@
 #include "game/vec.h"
-
-struct Data {
-    int f0;
-    int f4;
-    struct Vec3 v;
-    float f14;
-};
+#include "game/value_anims.h"
 struct Obj {
     int f0;
     signed char f4;
@@ -17,7 +11,7 @@ struct Obj {
 };
 extern float D_08A1F750;
 void KeyAnim_Clear(struct Obj *);
-struct Data *KeyAnim_GetKey(void *, int, int);
+struct ForceKey *KeyAnim_GetKey(void *, int, int);
 int func_089561C0(void *);
 void KeyAnim_CheckKeys(struct Obj *, void *, int);
 int func_089561B4(void *);
@@ -27,14 +21,14 @@ float Random_FloatHalf(void);
 void ForceAnim_Init(struct Obj *s, void *a1) {
     KeyAnim_Clear(s);
     if (a1) {
-        struct Data *d = KeyAnim_GetKey(a1, 0x18, 0);
+        struct ForceKey *d = KeyAnim_GetKey(a1, 0x18, 0);
         float r;
         {
             unsigned char b = func_089561C0(a1);
             b &= 1; s->f4 = (s->f4 & ~4) | (b << 2);
         }
-        s->v = d->v;
-        s->f14 = (s->f4 & 4) ? 0.0f : d->f14;
+        s->v = d->force;
+        s->f14 = (s->f4 & 4) ? 0.0f : d->strength;
         KeyAnim_CheckKeys(s, a1, 0x18);
         if (func_089561B4(a1) == 2) {
             s->f18 = Random_Float01() * D_08A1F750 * 2.0f;

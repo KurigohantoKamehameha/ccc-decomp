@@ -1,7 +1,8 @@
-typedef struct Key { char pad00[0x8]; unsigned short r, g, b, a; } Key;
+#include "game/value_anims.h"
+
 typedef struct Obj { char pad00[0x20]; unsigned char r, g, b, a; } Obj;
 extern float g_ParticleStep;
-Key *KeyAnim_Advance(Obj *, int, int, float);
+ColorKey *KeyAnim_Advance(Obj *, int, int, float);
 float KeyAnim_GetRatio(Obj *, int, int);
 static inline float Lerp(float a, float b, float t) { return (b - a) * t + a; }
 static inline unsigned char ToByte(float v) { return v < 0.0f ? 0 : (v > 255.0f ? 255 : (int)v); }
@@ -14,7 +15,7 @@ static inline void SetColor(Obj *s, float r, float g, float b, float a)
 }
 void ColorAnim_Update(Obj *s, int frame)
 {
-    Key *k = KeyAnim_Advance(s, frame, 0x10, g_ParticleStep);
+    ColorKey *k = KeyAnim_Advance(s, frame, 0x10, g_ParticleStep);
     float t;
     unsigned char r, g, b, a;
     if (!k) return;

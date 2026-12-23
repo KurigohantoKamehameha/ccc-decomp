@@ -1,14 +1,14 @@
 #include "game/vec.h"
-
+#include "game/game_camera.h"
 typedef struct O { char p[0x1E0]; Vec4 tbl[6]; } O;
-typedef struct G { char p[0x50]; O o; } G;
+
 typedef struct D { Vec4 v; float f10; char p[0xC]; } D;
-extern G *g_Camera;
+extern GameCamera *g_Camera;
 extern D D_08ADFAD0[5];
 void Camera_UpdateFrustum(O *);
 int ModelClip_UpdatePlanes(void)
 {
-    O *o = &g_Camera->o;
+    O *o = ((O *)&g_Camera->camera);
     Camera_UpdateFrustum(o);
     {
         int idx[5] = { 0, 2, 3, 4, 5 };

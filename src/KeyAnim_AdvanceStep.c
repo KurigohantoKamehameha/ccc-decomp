@@ -1,17 +1,15 @@
 #include "game/key_anim.h"
-
-struct Key { unsigned short frame; char jump; char pad; int tag; };
-
+#include "game/value_anims.h"
 extern int g_EffectTag;
-struct Key *KeyAnim_GetKey(void *, unsigned char, int);
-struct Key *KeyAnim_AdvanceStep(struct KeyAnim *a, void *p1, unsigned char p2, float dt) {
-    struct Key *ret = 0;
+struct FloatKey *KeyAnim_GetKey(void *, unsigned char, int);
+struct FloatKey *KeyAnim_AdvanceStep(struct KeyAnim *a, void *p1, unsigned char p2, float dt) {
+    struct FloatKey *ret = 0;
     if ((a->flags & 1) && !(a->flags & 0x10) && a->time < 16384.0f) {
-        struct Key *k = KeyAnim_GetKey(p1, p2, a->key + 1);
+        struct FloatKey *k = KeyAnim_GetKey(p1, p2, a->key + 1);
         if (!(a->time < (float)k->frame)) {
-            struct Key *kcur = KeyAnim_GetKey(p1, p2, a->key);
-            if (kcur->jump >= 0 && kcur->tag == 0 && kcur->tag == g_EffectTag) {
-                struct Key *k2 = KeyAnim_GetKey(p1, p2, kcur->jump);
+            struct FloatKey *kcur = KeyAnim_GetKey(p1, p2, a->key);
+            if (kcur->jump >= 0 && kcur->f4 == 0 && kcur->f4 == g_EffectTag) {
+                struct FloatKey *k2 = KeyAnim_GetKey(p1, p2, kcur->jump);
                 a->time = (float)k2->frame;
                 a->key = kcur->jump;
             } else {

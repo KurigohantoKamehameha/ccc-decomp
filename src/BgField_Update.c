@@ -2,15 +2,7 @@
 #include "game/protos.h"
 #include "game/save.h"
 #include "game/vec.h"
-
-struct GlobalA {
-    char pad0[0x330];
-    float f330;
-    float f334;
-    float f338;
-    char pad1[0x3BC - 0x33C];
-    int f3BC;
-};
+#include "game/game_camera.h"
 struct Ent {
     void *f0;
     char pad[0x498 - 4];
@@ -28,7 +20,7 @@ struct Obj {
     struct SubC *fC;
 };
 
-extern struct GlobalA *g_Camera;
+extern struct GameCamera *g_Camera;
 void *Actor_FindByKind(int);
 void BgField_CollectParts(struct Obj *, struct Vec3WA *, float);
 int DesignData_GetModelCount(void *);
@@ -41,16 +33,16 @@ void BgField_UpdateColorFade(struct Obj *);
 void BgField_Update(struct Obj *s) {
     if (s->fC) {
         struct Vec3WA pos;
-        void *act = Actor_FindByKind(g_Camera->f3BC);
+        void *act = Actor_FindByKind(g_Camera->actorKind);
         int n, i;
         if (act) {
             Actor_GetPos(act, &pos);
         } else {
             struct Vec3WA tmp;
             struct Vec3WA *pt = &tmp;
-            tmp.x = g_Camera->f330;
-            tmp.y = g_Camera->f334;
-            tmp.z = g_Camera->f338;
+            tmp.x = g_Camera->target.x;
+            tmp.y = g_Camera->target.y;
+            tmp.z = g_Camera->target.z;
             pos = tmp;
         }
         BgField_CollectParts(s, &pos, 4.0f);

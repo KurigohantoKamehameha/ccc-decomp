@@ -4,7 +4,8 @@
 #include "game/vec.h"
 
 typedef struct EffectModel {
-    int visible;
+    unsigned char visible;
+    char pad1[0x3];
     void *model;
     void *uvAnim;
     void *motion;

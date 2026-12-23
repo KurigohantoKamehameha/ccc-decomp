@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 #include "game/vec.h"
-
+#include "game/game_camera.h"
 struct Slot {
     void *f0;
     int f4;
@@ -16,14 +16,14 @@ struct Slot {
     int f2C;
 };
 struct Obj { char pad[0x50]; struct Slot slots[5]; };
-struct Cam { char pad[0x50]; char f50[4]; };
-extern struct Cam *g_Camera;
+
+extern struct GameCamera *g_Camera;
 void Camera_Project(void *, struct Vec4 *, void *);
 int DungeonDamage_Add(struct Obj *o, void *p1, int p2, int p3, int p4, int p5) {
     int i;
     for (i = 0; i < 5; i++) {
         if (!(o->slots[i].f4 & 1)) {
-            void *cam = g_Camera->f50;
+            void *cam = ((char *)&g_Camera->camera);
             struct Vec4 v;
             if (p2 < 0) {
                 Mob_Play(o->slots[i].f0, -1, 0, 0);

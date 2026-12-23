@@ -1,6 +1,5 @@
 #include "game/model.h"
-
-typedef struct X { unsigned char on; char p[3]; Model *y; } X;
+#include "game/effect_model.h"
 int func_08996A84(void);
 void sceGuSetAllStatus(int);
 void func_0899699C(int);
@@ -10,10 +9,10 @@ void sceGuTexOffset(float, float);
 void sceGuTexFilter(int, int);
 int UvAnimData_GetMatrix(int, int, float *, float);
 void Model_DrawLists(Model *);
-void EffectModel_Draw(X *x)
+void EffectModel_Draw(EffectModel *x)
 {
-    if (x->on) {
-        Model *y = x->y;
+    if (x->visible) {
+        Model *y = x->model;
         int st = func_08996A84();
         float m[16];
         if (y->alpha / 255.0f == 1.0f) {

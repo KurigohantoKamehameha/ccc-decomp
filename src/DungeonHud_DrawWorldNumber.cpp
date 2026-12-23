@@ -1,11 +1,11 @@
 #include "game/vec.h"
-
+#include "game/game_camera.h"
 extern "C" {
 struct Cam { int a[4]; };
 struct Img { int f0, f4, f8; int w, h; };
-struct Game { char pad[0x50]; Cam cam; };
+
 struct Save { char pad[0xEB4]; short level; };
-extern Game *g_Camera;
+extern GameCamera *g_Camera;
 extern Save g_Save;
 extern const char D_089BBE90[1];
 Vec4A *Camera_GetView(Cam *);
@@ -26,7 +26,7 @@ void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, 
     Vec3WA scr;
     Vec4A out, in;
     back[0] = 0xFF2D00E9; back[1] = 0xFF00E1E9; back[2] = 0xFFE9A000;
-    Cam *cam = &g_Camera->cam;
+    Cam *cam = ((Cam *)&g_Camera->camera);
     fore[0] = 0xFF3E008B; fore[1] = 0xFF004659; fore[2] = 0xFF3E008B;
     Vec4A *view = Camera_GetView(cam);
     in.x = pos->x; in.y = pos->y; in.z = pos->z; in.w = 1.0f;

@@ -1,2 +1,3 @@
-struct S { unsigned char v; };
-extern "C" void EffectModel_SetVisible(S* s, unsigned char x){ s->v = x; }
+#include "game/effect_model.h"
+
+extern "C" void EffectModel_SetVisible(EffectModel* s, unsigned char x){ s->visible = x; }
