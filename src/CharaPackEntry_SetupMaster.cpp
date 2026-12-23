@@ -20,7 +20,7 @@ Actor *Actor_FindByKind(int);
 void Actor_SyncLookAt(Actor *);
 void Actor_GetPos(Actor *, AVec *);
 void BgField_UpdateCurrentVisibility(AVec *);
-void func_0882A074(Actor *);
+void Actor_ResetAi(Actor *);
 inline void *Slot(S *s) { return Chara_GetSlot(s->f7C); }
 inline void Set(AVec *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }
 inline void Set2(AVec &p, const float &x, const float &y, const float &z) { p.x = x; p.y = y; p.z = z; }
@@ -84,6 +84,6 @@ void CharaPackEntry_SetupMaster(S *s)
         Actor_GetPos(s->actor, &p);
         BgField_UpdateCurrentVisibility(&p);
     }
-    func_0882A074(s->actor);
+    Actor_ResetAi(s->actor);
 }
 }

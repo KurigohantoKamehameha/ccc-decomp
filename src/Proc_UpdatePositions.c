@@ -5,15 +5,15 @@ typedef struct { char p[0x910]; Node head; char q[0x12F8]; } Group;
 extern Group g_ActorMgr[4];
 extern void *g_Camera;
 extern int CharaRes_AllReady(void);
-extern void func_0882C5B8(void *);
+extern void GameCamera_SmoothYaw(void *);
 extern int Event_IsActive(void);
-extern void Actor_UpdatePathFollow(Actor *), Actor_UpdateMovement(Actor *), Actor_UpdateFade(Actor *), Actor_UpdateFace(Actor *), Actor_UpdateTint(Actor *), Actor_UpdateOverlay(Actor *), func_088233BC(Actor *);
+extern void Actor_UpdatePathFollow(Actor *), Actor_UpdateMovement(Actor *), Actor_UpdateFade(Actor *), Actor_UpdateFace(Actor *), Actor_UpdateTint(Actor *), Actor_UpdateOverlay(Actor *), Actor_UpdateSteering(Actor *);
 void Proc_UpdatePositions(void)
 {
     int i;
     Node *n;
     if (CharaRes_AllReady()) {
-        func_0882C5B8(g_Camera);
+        GameCamera_SmoothYaw(g_Camera);
         for (i = 0; i < 4; i++) {
             Node *head = &g_ActorMgr[i].head;
             for (n = head->next; n != head; n = n->next) {
@@ -36,7 +36,7 @@ void Proc_UpdatePositions(void)
                 Actor_UpdateTint(a);
                 Actor_UpdateOverlay(a);
                 if (!(a->flags & 8))
-                    func_088233BC(a);
+                    Actor_UpdateSteering(a);
             }
         }
     }

@@ -6,7 +6,7 @@ extern void *D_08A291F8; extern int D_08A29200, D_08A29204; extern void *D_08A29
 extern char D_089BB41C[1], D_089BB43C[1], D_089BB45C[1], D_089BB478[1], D_089BB494[1], D_089BB4AC[1];
 int LayoutRes_Load(void *, int, int); int TexBank_Load(void *, int, int); int ResTable_Add(void *, int); void *LayoutRes_Get(int, int);
 void Mob_MoveRootParts(void *, V *); void Mob_SetFrame(void *, int); void Mob_SetPriority(void *, int); void FileRef_Load(void *, void *, void *);
-void *File_Load(void *, int, int, int, int, int); void EffectSystem_AddPack(void *, int, int); void func_0882FBE0(Cam *, int, int); void func_0882C544(Cam *, float); void func_0882E114(Cam *, float);
+void *File_Load(void *, int, int, int, int, int); void EffectSystem_AddPack(void *, int, int); void GameCamera_SetMode(Cam *, int, int); void GameCamera_SetFov(Cam *, float); void GameCamera_SetRoll(Cam *, float);
 int EffectSystem_IsOpen(void); void EffectSystem_Open(void); void *Mem_New(unsigned); void Title_Ctor(void *); void func_088B4D98(void *); void Save_Reset(void);
 void Sound_SetBgmLevel(void *, unsigned char); void Sound_SetVoiceLevel(void *, unsigned char); void func_0896C324(int);
 inline unsigned char Se() { return g_Save.config.f48; }
@@ -34,7 +34,7 @@ void Title_LoadAssets(void)
         D_08A29208 = File_Load(D_089BB4AC, 0, 0, -1, 0, 0);
         EffectSystem_AddPack(D_08A29208, 1, 0);
         if (g_Camera) {
-            func_0882FBE0(g_Camera, 5, 0);
+            GameCamera_SetMode(g_Camera, 5, 0);
             V a;
             a.x = 0.0f;
             a.y = 0.0f;
@@ -42,10 +42,10 @@ void Title_LoadAssets(void)
             g_Camera->f340 = a;
             a.z = 0.0f;
             g_Camera->f330 = a;
-            func_0882C544(g_Camera, 0.7853982f);
+            GameCamera_SetFov(g_Camera, 0.7853982f);
             V c(0.0f, 0.0f, 0.0f);
             g_Camera->f380 = c;
-            func_0882E114(g_Camera, 0.0f);
+            GameCamera_SetRoll(g_Camera, 0.0f);
         }
         if (!EffectSystem_IsOpen())
             EffectSystem_Open();

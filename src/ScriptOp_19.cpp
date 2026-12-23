@@ -56,8 +56,8 @@ extern "C" int Actor_IsWithinFacingArc(Act *, float);
 extern "C" int Actor_IsTargetInView(Act *, float);
 extern "C" void *Actor_FindByKind(int);
 extern "C" void Actor_GetPos(void *, Vec3WA *);
-extern "C" void func_0882A3C8(void *, int);
-extern "C" void func_0882A43C(void *, int);
+extern "C" void Actor_SetAiState(void *, int);
+extern "C" void Actor_SetAiSubState(void *, int);
 extern "C" void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
 extern "C" void Vfpu_Vec3Add(Vec3A *, const Vec3WA *, const Vec3WA *);
 extern "C" void Vfpu_Vec3Normalize(Vec3A *, const Vec3WA *);
@@ -82,16 +82,16 @@ extern "C" void NavGrid_DirToVec(Vec3WA *, unsigned char);
 extern "C" float Vfpu_Sqrtf(float);
 extern "C" float func_08988F74(float);
 extern "C" float func_08988E4C(float);
-extern "C" void func_0882A628(Act *, int *);
-extern "C" void func_0882A670(Act *);
+extern "C" void Actor_SetPath(Act *, int *);
+extern "C" void Actor_FollowPath(Act *);
 extern "C" Act *Actor_FindByName(int *);
 extern "C" void Actor_StartTint(Act *, int, int, int, int);
 extern "C" void func_0882A4A4(Act *);
 extern "C" void Actor_TurnTowardPosition(Act *, Vec3WA *, float);
 extern "C" void Actor_HaltMove(Act *);
 extern "C" int Actor_IsMoveDone(Act *);
-extern "C" int func_0882A994(Act *);
-extern "C" int func_0882171C(void *, int);
+extern "C" int Actor_IsOnPath(Act *);
+extern "C" int Actor_IsTargetable(void *, int);
 inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void NormTo(Vec3WA &o, const Vec3WA &v) { Vec3A r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void ScaleTo(Vec3WA &o, const Vec3WA &v, float f) { const Vec3WA *pv = &v; Vec3A r; Vfpu_Vec3Scale(&r, pv, f); o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -187,11 +187,11 @@ extern "C" int *ScriptOp_19(Script *s)
         break;
     case 7:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_0882A3C8(A, *a);
+        Actor_SetAiState(A, *a);
         break;
     case 8:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_0882A43C(A, *a);
+        Actor_SetAiSubState(A, *a);
         break;
     case 9: {
         Act *o = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
@@ -391,7 +391,7 @@ extern "C" int *ScriptOp_19(Script *s)
                 void *o = n->data;
                 float d;
                 if (*(int *)((char *)o + 0xC) == 2) continue;
-                if (*(int *)((char *)o + 0xC) == 3 || !func_0882171C(o, 0)) continue;
+                if (*(int *)((char *)o + 0xC) == 3 || !Actor_IsTargetable(o, 0)) continue;
                 Actor_GetPos(o, &q);
                 int k = NavGrid_GetDistance(BgField_GetNavigation(), &p, &q);
                 if (-1 == k || k < 4) { Vec3WA u; Vec3WA *pu = &u; SubTo(u, p, q); t = u; d = Len(t); }
@@ -682,7 +682,7 @@ extern "C" int *ScriptOp_19(Script *s)
         break;
     }
     case 16:
-        func_0882A628(A, 1 + s->pc);
+        Actor_SetPath(A, 1 + s->pc);
         {
             int *str_;
             int azan;
@@ -692,7 +692,7 @@ extern "C" int *ScriptOp_19(Script *s)
         }
         break;
     case 17:
-        func_0882A670(A);
+        Actor_FollowPath(A);
         s->pc += 1;
         break;
     case 18: {
@@ -701,7 +701,7 @@ extern "C" int *ScriptOp_19(Script *s)
         o = Actor_FindByName(s->pc);
         SKIPSTR();
         if (o) {
-            func_0882A43C(o, *a);
+            Actor_SetAiSubState(o, *a);
         }
         break;
     }
@@ -819,7 +819,7 @@ extern "C" int *ScriptOp_19(Script *s)
         o = Actor_FindByName(s->pc);
         SKIPSTR();
         if (o) {
-            func_0882A3C8(o, *a);
+            Actor_SetAiState(o, *a);
         }
         break;
     }
@@ -880,7 +880,7 @@ extern "C" int *ScriptOp_19(Script *s)
         for (n = g_ActorMgr.list.next; n != &g_ActorMgr.list; n = n->next) {
             void *o = n->data;
             float d;
-            if (strcmp((char *)o + 0x990, (char *)s->pc + 4) != 0 || !func_0882171C(o, 0)) continue;
+            if (strcmp((char *)o + 0x990, (char *)s->pc + 4) != 0 || !Actor_IsTargetable(o, 0)) continue;
             Actor_GetPos(o, &q);
             int k = NavGrid_GetDistance(BgField_GetNavigation(), &p, &q);
             if (k == -1 || k < 4) { Vec3WA u; Vec3WA *pu = &u; SubTo(u, p, q); t = u; d = Len(t); }
@@ -899,7 +899,7 @@ extern "C" int *ScriptOp_19(Script *s)
         s->res2 = 0;
         if (o != 0) {
             int zr;
-            zr = func_0882A994(o);
+            zr = Actor_IsOnPath(o);
             if (zr) {
                 s->res = 1;
                 s->res2 = 1;

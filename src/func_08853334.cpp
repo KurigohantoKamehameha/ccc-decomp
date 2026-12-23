@@ -8,7 +8,7 @@ void List_Init(Battle *, void *);
 void *func_08850520(void *);
 void __vec_new(void *, int, int, void *(*)(void *));
 void func_0884E7F0(Battle *, int);
-int func_08823E1C(int);
+int CharaParam_GetId(int);
 Battle *func_08853334(Battle *s, int arg)
 {
     List_Init(s, 0);
@@ -41,7 +41,7 @@ Battle *func_08853334(Battle *s, int arg)
                     switch (s->fA8[j]) { case 1: s->f78[j] = 1; break; case 2: s->f78[j] = 2; break; case 3: s->f78[j] = 4; break; case 4: s->f78[j] = 3; break; }
                 }
             }
-            int v = -1; if (s->f68[j] != -1) v = func_08823E1C(s->f68[j] + s->f78[j]); s->slotIds[j] = v;
+            int v = -1; if (s->f68[j] != -1) v = CharaParam_GetId(s->f68[j] + s->f78[j]); s->slotIds[j] = v;
         }
     } else set = 1;
     if (set) {
@@ -49,7 +49,7 @@ Battle *func_08853334(Battle *s, int arg)
             int id = D_08A28498[s->f50].a[k];
             s->f68[k] = id;
             if (id != -1) {
-                s->slotIds[k] = func_08823E1C(id);
+                s->slotIds[k] = CharaParam_GetId(id);
                 s->f88[k] = D_08A28498[s->f50].b[k];
             }
         }

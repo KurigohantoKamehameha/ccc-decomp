@@ -6,7 +6,7 @@ extern "C" {
 
 struct BattleHudView : BattleHud { void Show(bool on, int kind, int part); bool Neg() const { return f720 < 0; } };
 extern const char D_089B1428[1], D_089B1434[1];
-int func_088285D0(int, int, bool, int);
+int Chara_GetSkill(int, int, bool, int);
 void func_0883E224(Battle *, int, int);
 char *ChaData_Text0(int);
 char *ChaData_Text1(int);
@@ -25,7 +25,7 @@ extern "C" {
 void func_0884D5A8(Battle *b)
 {
     BattleUnit **units = b->units;
-    int id = func_088285D0(((int)units[1]->actor), 10, 1, 0);
+    int id = Chara_GetSkill(((int)units[1]->actor), 10, 1, 0);
     if (id != -1) {
         func_0883E224(g_Battle, 1, id);
         int diff = 0 != strcmp(ChaData_Text0(id), ChaData_Text1(id));

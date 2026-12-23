@@ -20,14 +20,14 @@ bool func_08866618(BattleUnitView *, int);
 int CamBank_Find(int, int);
 void func_0884106C(BattleUnitView *, A3 *);
 float Vec3_YawDiff(const A3 *, const A3 *);
-void func_0882FBE0(Camera *, int, void *);
+void GameCamera_SetMode(Camera *, int, void *);
 void func_08841F10(BattleUnitView *, int, int);
-void func_0882D470(Camera *, int);
-void func_0882D370(Camera *, int, int);
-void func_0882D320(Camera *, int);
+void GameCamera_StartShot(Camera *, int);
+void GameCamera_SetViewMode(Camera *, int, int);
+void GameCamera_SetBattleMode(Camera *, int);
 }
 struct Camera { char p[0x48]; int f48; char q[0x3F4]; int f440; char r[0x114]; float f558; int f55C; bool f560, f561; char t[0xE]; Vec3W f570; float f580, f584;
-    void Set(int id, bool a, const Vec3W &pos, float ang) { func_0882FBE0(this, 12, 0); f55C = id; f558 = 0.0f; f560 = false; f561 = a; f570 = pos; f580 = ang; f584 = 1.0f; f48 |= 0x20; } };
+    void Set(int id, bool a, const Vec3W &pos, float ang) { GameCamera_SetMode(this, 12, 0); f55C = id; f558 = 0.0f; f560 = false; f561 = a; f570 = pos; f580 = ang; f584 = 1.0f; f48 |= 0x20; } };
 extern "C" int func_08866B28(BattleUnitView *u, int id, int pri, int c, int d)
 {
     BattleView *b = ((BattleView *)Battle_Get());
@@ -66,18 +66,18 @@ extern "C" int func_08866B28(BattleUnitView *u, int id, int pri, int c, int d)
                         } else {
                             q->f370 = u;
                             if (id >= 0) {
-                                func_0882FBE0(g_Camera, 7, 0);
-                                func_0882D470(g_Camera, id);
+                                GameCamera_SetMode(g_Camera, 7, 0);
+                                GameCamera_StartShot(g_Camera, id);
                             } else {
-                                func_0882FBE0(g_Camera, 2, 0);
-                                func_0882D370(g_Camera, 1, 1);
-                                func_0882D320(g_Camera, 3);
+                                GameCamera_SetMode(g_Camera, 2, 0);
+                                GameCamera_SetViewMode(g_Camera, 1, 1);
+                                GameCamera_SetBattleMode(g_Camera, 3);
                             }
                         }
                     } else {
-                        func_0882FBE0(g_Camera, 2, 0);
-                        func_0882D370(g_Camera, 1, 1);
-                        func_0882D320(g_Camera, 3);
+                        GameCamera_SetMode(g_Camera, 2, 0);
+                        GameCamera_SetViewMode(g_Camera, 1, 1);
+                        GameCamera_SetBattleMode(g_Camera, 3);
                     }
                 }
             }

@@ -18,10 +18,10 @@ extern struct {
 } g_GameState;
 extern Data967 *D_08B64370;
 extern GameCamera *g_Camera;
-void func_0882C544(float, GameCamera *);
+void GameCamera_SetFov(float, GameCamera *);
 void *Actor_FindByKind(int);
 float Actor_GetYaw(void *);
-void func_0882E114(GameCamera *, float);
+void GameCamera_SetRoll(GameCamera *, float);
 void FieldScene_ResetCamera(int *obj) {
     Vec3WA rot;
     void *actor;
@@ -32,12 +32,12 @@ void FieldScene_ResetCamera(int *obj) {
         g_Camera->f394 = g_Camera->f390 = D_08B64370->f14;
         g_Camera->f398 = D_08B64370->f18;
         g_Camera->f39C = D_08B64370->f1C;
-        func_0882C544(D_08B64370->f24 * 0.017453292f, g_Camera);
+        GameCamera_SetFov(D_08B64370->f24 * 0.017453292f, g_Camera);
     } else {
         g_Camera->f394 = g_Camera->f390 = D_08B64370->f0;
         g_Camera->f398 = D_08B64370->f4;
         g_Camera->f39C = D_08B64370->f8;
-        func_0882C544(D_08B64370->f10 * 0.017453292f, g_Camera);
+        GameCamera_SetFov(D_08B64370->f10 * 0.017453292f, g_Camera);
     }
     g_Camera->actorKind = 0;
     g_Camera->flags |= 0x20;
@@ -49,7 +49,7 @@ void FieldScene_ResetCamera(int *obj) {
         rot.y = Actor_GetYaw(actor) + 3.1415927f;
     }
     g_Camera->angles = rot;
-    func_0882E114(g_Camera, 0.0f);
+    GameCamera_SetRoll(g_Camera, 0.0f);
     g_Camera->flags = 2;
     obj[0x6C / 4] = 0;
 }

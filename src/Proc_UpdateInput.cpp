@@ -1,13 +1,13 @@
 #include "game/vec.h"
 #include "game/actor.h"
 struct V4 { float x, y, z, r; } __attribute__((aligned(16)));
-struct Actor; extern "C" Actor *func_088210D4(Actor *, float, int);
+struct Actor; extern "C" Actor *Actor_FindNearestTarget(Actor *, float, int);
 
 struct Node { Actor *a; Node *next; };
 struct Cam { char p0[0x50]; int view; char p54[0x2DC]; float x, y, z; char p33C[0x80]; int who; };
 struct List { char p0[0x910]; Node head; char p918[4]; Node head2; char p924[0x12EC]; };
 struct State { int f0, f4; };
-extern "C" { extern List g_ActorMgr[4]; extern State g_GameState; extern Cam *g_Camera; int CharaRes_AllReady(void); void ActorMgr_ApplyHiddenRequest(void); void func_08829D94(Actor *); void func_08829E4C(Actor *); int Event_IsActive(void); void Actor_DeleteEffect(Actor *); void ActorMgr_Unlink(Actor *); Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3A *); Actor *func_088210D4(Actor *, float, int); int Field_GetFlags(void); void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); void Model_GetBoundSphere(int *, V4 *, float *); int Camera_TestSphere(int *, V4 *, float); void func_0882380C(Actor *); }
+extern "C" { extern List g_ActorMgr[4]; extern State g_GameState; extern Cam *g_Camera; int CharaRes_AllReady(void); void ActorMgr_ApplyHiddenRequest(void); void Actor_UpdateAutoBattle(Actor *); void Actor_UpdateRespawn(Actor *); int Event_IsActive(void); void Actor_DeleteEffect(Actor *); void ActorMgr_Unlink(Actor *); Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3A *); Actor *Actor_FindNearestTarget(Actor *, float, int); int Field_GetFlags(void); void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); void Model_GetBoundSphere(int *, V4 *, float *); int Camera_TestSphere(int *, V4 *, float); void Actor_UpdateButtons(Actor *); }
 inline void Sub(Vec3A &o, const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" void Proc_UpdateInput(void)
 {
@@ -27,8 +27,8 @@ extern "C" void Proc_UpdateInput(void)
                 Actor *a = n->a;
                 if (!a->nextHidden && !a->hidden)
                 {
-                    func_08829D94(a);
-                    func_08829E4C(a);
+                    Actor_UpdateAutoBattle(a);
+                    Actor_UpdateRespawn(a);
                 }
             }
         }
@@ -79,9 +79,9 @@ extern "C" void Proc_UpdateInput(void)
             if (a->stateFlags & 0x4000)
                 continue;
             if (!a->group)
-                a->f92C = func_088210D4(a, 8.1f, 0);
+                a->f92C = Actor_FindNearestTarget(a, 8.1f, 0);
             else
-                a->f92C = func_088210D4(a, 99999.9f, 0);
+                a->f92C = Actor_FindNearestTarget(a, 99999.9f, 0);
             int was = a->flags;
             a->flags &= ~4;
             if (!g_GameState.f0)
@@ -128,7 +128,7 @@ extern "C" void Proc_UpdateInput(void)
                 a->stateFlags |= 8;
             if (a->flags & 0x200000) { if ((a->flags & 4) || a->f70 == 5) a->f74++; else a->f74 = 0; }
             if (!g_GameState.f0)
-                func_0882380C(a);
+                Actor_UpdateButtons(a);
             (*(Vec3A *)&a->prevPosition) = (*(Vec3A *)&a->position);
         }
     }

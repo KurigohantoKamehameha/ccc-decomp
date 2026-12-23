@@ -8,7 +8,7 @@ struct Sc : Script { Sc() { Script_Init(this); } void *operator new(unsigned int
 
 
 struct Bg { char pad0[0x104]; float f104[3]; };
-extern "C" { Actor *Chara_LoadModel(int, int, int, int, int, bool, int, int, int, int, int, bool, bool, bool, bool); void func_08826A68(Actor *); void Chara_LoadMotion(Actor *); int func_0882771C(Actor *); int func_08821F2C(int); int Chara_GetSlot(int); int sprintf(char *, const char *, ...);  void func_08841760(BattleUnit *, int);  int Chara_GetKind(Actor *); int func_0883FE94(int); void func_08841F10(BattleUnit *, int, int); void func_0886CDEC(BattleUnit *); void func_0886CE34(BattleUnit *); void func_088448AC(BattleUnit *, int); void List_ClearNoFail_0899FE98(List<BattleFilePtr> *); int File_Load(const char *, int, int, int, int, int); void EffectSystem_AddPack(int, int, int); void Chara_LoadCamBank(BattleUnit *); void Actor_SetPos(Actor *, float, float, float); Bg *BgField_Get(void); void func_0886C598(BattleUnit *); void func_088412E8(BattleUnit *, float, const char *, const char *); void func_0883DCF8(int, const char *); void func_0883DD60(int, int, int); void func_08842C6C(BattleUnit *, int, int, int, int, int); void Chara_SetDeathTextures(void *, int);
+extern "C" { Actor *Chara_LoadModel(int, int, int, int, int, bool, int, int, int, int, int, bool, bool, bool, bool); void Chara_LoadAtk(Actor *); void Chara_LoadMotion(Actor *); int func_0882771C(Actor *); int CharaId_GetBase(int); int Chara_GetSlot(int); int sprintf(char *, const char *, ...);  void func_08841760(BattleUnit *, int);  int Chara_GetKind(Actor *); int func_0883FE94(int); void func_08841F10(BattleUnit *, int, int); void func_0886CDEC(BattleUnit *); void func_0886CE34(BattleUnit *); void func_088448AC(BattleUnit *, int); void List_ClearNoFail_0899FE98(List<BattleFilePtr> *); int File_Load(const char *, int, int, int, int, int); void EffectSystem_AddPack(int, int, int); void Chara_LoadCamBank(BattleUnit *); void Actor_SetPos(Actor *, float, float, float); Bg *BgField_Get(void); void func_0886C598(BattleUnit *); void func_088412E8(BattleUnit *, float, const char *, const char *); void func_0883DCF8(int, const char *); void func_0883DD60(int, int, int); void func_08842C6C(BattleUnit *, int, int, int, int, int); void Chara_SetDeathTextures(void *, int);
 extern const char D_089B0A78[1], D_089B0A98[1], D_089B0AB0[1], D_089B0ACC[1], D_089B0AE4[1]; }
 inline void SetHd(BattleUnit *s, const Hd *p) { s->f11B0 = p->a; s->f11B4 = p->b; s->f11B8 = p->c; s->f11BC = p->d; s->f11C0 = p->e; s->f11C4 = p->f; s->f11C8 = p->g; s->f11CC = p->h; s->f11D0 = p->i; }
 inline void Mv(BattleUnit *s, int bit, int v) { int k = s->side; int o = s->f150; func_0886C598(s); s->f150 = o; s->f140 |= bit; s->f144 = 3; s->f148 = -1; s->f14C = v; s->f154 = k; }
@@ -19,13 +19,13 @@ extern "C" void func_08844FB4(BattleUnit *s, int id, int a2, int a3, int a4, int
     int kd;
         if (s->side == 0) kd = 0; else if (s->side == 1) kd = 2; else if (s->side == 2) kd = 1; else if (s->side == 3) kd = 3; else kd = 4; Actor *m = Chara_LoadModel(0, kd, Rf(s->kind), -1, Rf(s->f1C), 0, a3, a4, 0, a5, a6, 0, 0, 0, 0);
     if (m) {
-        s->actor = m; func_08826A68(m); Chara_LoadMotion(s->actor);
+        s->actor = m; Chara_LoadAtk(m); Chara_LoadMotion(s->actor);
         if (s->side < 2) s->f20 = s->kind < 0x2F ? 1 : 3; else if (s->side < 4) s->f20 = 2;
         s->f24 = func_0882771C(s->actor);
         s->f11E4 = s->f20 != 2;
         s->script = new Sc;
         char buf[0x100];
-        sprintf(buf, D_089B0A78, Chara_GetSlot(func_08821F2C(s->kind)));
+        sprintf(buf, D_089B0A78, Chara_GetSlot(CharaId_GetBase(s->kind)));
         Script_LoadFile(((Script *)s->script), buf);
         ((Script *)s->script)->pc = (int *)((Script *)s->script)->file;
         ((Script *)s->script)->varCount = 2;

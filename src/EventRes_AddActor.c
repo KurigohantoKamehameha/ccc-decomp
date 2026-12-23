@@ -3,7 +3,7 @@
 #include "game/event_res.h"
 
 
-int func_08823EF8(int);
+int CharaParam_FindIndex(int);
 void CharaPack_Spawn(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, unsigned char, int, int, unsigned char);
 void EventRes_AddActor(EventRes *m, int kind, int a2, int a3)
 {
@@ -49,6 +49,6 @@ void EventRes_AddActor(EventRes *m, int kind, int a2, int a3)
             break;
         }
     }
-    CharaPack_Spawn(1, id, kind, 4, -1, func_08823EF8(kind), 1, 0, 1, 0, val, a2, -1, 0, 0, 1, 0, 0, 1);
+    CharaPack_Spawn(1, id, kind, 4, -1, CharaParam_FindIndex(kind), 1, 0, 1, 0, val, a2, -1, 0, 0, 1, 0, 0, 1);
     m->actorCount++;
 }

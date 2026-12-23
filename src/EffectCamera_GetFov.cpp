@@ -5,12 +5,12 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-f32 func_0882C598(s32);
+f32 GameCamera_GetFov(s32);
 extern s32 g_Camera;
 
 f32 EffectCamera_GetFov(void) {
     if (g_Camera != 0) {
-        return func_0882C598(g_Camera);
+        return GameCamera_GetFov(g_Camera);
     }
     return 0.0f;
 }

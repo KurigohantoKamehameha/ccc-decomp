@@ -7,7 +7,7 @@ struct Ar { int v[11]; int At(int i) const { return v[i]; } };
 
 struct Mg;
 extern "C" { extern Mg *g_Camera; void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0B8(int *); void List_ClearNoFail_0899F178(int *); void List_ClearNoFail_0899F298(int *); void List_ClearNoFail_0899F2F8(int *); void List_ClearNoFail_0899F358(int *); void List_ClearNoFail_0899F3B8(int *); void List_ClearNoFail_0899F5F8(int *); void List_ClearNoFail_0899F658(int *); void List_ClearNoFail_0899F6B8(int *); void List_ClearNoFail_0899F7D8(int *); void List_ClearNoFail_0899F598(int *); void List_ClearNoFail_0899F238(int *); void List_ClearNoFail_0899F898(int *); void List_ClearNoFail_0899F8F8(int *); void List_ClearNoFail_0899F958(int *); void List_ClearNoFail_0899F9B8(int *); void List_ClearNoFail_0899FA18(int *); int func_0883A75C(Battle *, int, int); void func_08840E80(BattleUnit *); void func_088438D4(BattleUnit *, int); int func_088423E0(BattleUnit *); void func_08857ABC(struct BattleHud *, int, int); bool func_0884F118(Battle *, bool); int func_088373B0(int); void func_0884F5B0(Battle *, int, int, int); void func_08869624(BattleUnit *, int, int, int, int);
-int func_0884F3B0(Battle *, int, int, bool, bool, bool); void func_08863500(BattleUnit *); int func_088423AC(BattleUnit *); void func_0882D8BC(Mg *, int); int func_08837C9C(Battle *, int); int func_0883CD00(void); int func_088384D8(Battle *); void func_088384FC(Battle *); void func_08837CE0(Battle *); int func_08838AF4(Battle *); void func_08838AFC(Battle *); int func_08838304(Battle *); void func_08838358(Battle *); int func_0883B864(Battle *); }
+int func_0884F3B0(Battle *, int, int, bool, bool, bool); void func_08863500(BattleUnit *); int func_088423AC(BattleUnit *); void GameCamera_StartKeyShot(Mg *, int); int func_08837C9C(Battle *, int); int func_0883CD00(void); int Battle_HasRevive(Battle *); void Battle_StartRevive(Battle *); void func_08837CE0(Battle *); int func_08838AF4(Battle *); void func_08838AFC(Battle *); int func_08838304(Battle *); void func_08838358(Battle *); int func_0883B864(Battle *); }
 inline void Kill(BattleUnit *u) { List_ClearNoFail_0899F058(&u->cameraEvents); List_ClearNoFail_0899F0B8(&u->events11DC); List_ClearNoFail_0899F178(&u->events11E8); List_ClearNoFail_0899F298(&u->events11F4); List_ClearNoFail_0899F2F8(&u->events11F8); List_ClearNoFail_0899F358(&u->events11FC); List_ClearNoFail_0899F3B8(&u->events1200); List_ClearNoFail_0899F5F8(&u->events1218); List_ClearNoFail_0899F658(&u->events121C); List_ClearNoFail_0899F6B8(&u->events1220); List_ClearNoFail_0899F7D8(&u->events122C); List_ClearNoFail_0899F598(&u->events1214); List_ClearNoFail_0899F238(&u->effectEvents); List_ClearNoFail_0899F898(&u->events1234); List_ClearNoFail_0899F8F8(&u->events1238); List_ClearNoFail_0899F958(&u->events123C); List_ClearNoFail_0899F9B8(&u->textEvents); List_ClearNoFail_0899FA18(&u->events1244); }
 inline bool Pos(int v) { return v > 0; }
 extern "C" int func_0883ABC0(Battle *s)
@@ -67,13 +67,13 @@ extern "C" int func_0883ABC0(Battle *s)
     if (!(s->f3CC & 1) && !(s->f3CC & 2)) for (int i = 0; i < 2; i++) if ((s->f330[i] & 4) && !func_088423AC(Battle_UnitAt(s->units, i)) && (a = Battle_UnitAt(s->units, i), !Pos(a->f128))) n++;
     int go = 0; if (n >= 2 || b4 || s->f384) go = 1; if (go) {
         func_08857ABC(s->hud, 0, 0);
-        if (b5) func_0882D8BC(g_Camera, Battle_UnitAt(s->units, 0)->kind);
+        if (b5) GameCamera_StartKeyShot(g_Camera, Battle_UnitAt(s->units, 0)->kind);
         if (!func_0884F118(s, 0)) {
             s->f32C &= ~2; s->f378 = -1;
             for (int j = 0; j < 2; j++) if (func_08837C9C(s, j)) { s->f378 = j; break; }
             int k = func_0883CD00();
             if (s->actionIdx + 1 >= 6 && (k == 1 || k == 2)) s->f4C--;
-            if (func_088384D8(s)) { s->f32C |= 0x20; func_088384FC(s); }
+            if (Battle_HasRevive(s)) { s->f32C |= 0x20; Battle_StartRevive(s); }
             else if (s->f378 != -1) func_08837CE0(s);
             else if (func_08838AF4(s)) { s->f32C |= 0x40; func_08838AFC(s); }
             else if (func_08838304(s)) { s->f32C |= 0x10; func_08838358(s); }

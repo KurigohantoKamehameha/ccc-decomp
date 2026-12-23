@@ -10,8 +10,8 @@ extern "C" {
 int FieldTrigger_GetCurrentActor(void);
 s32 Actor_FindByKind(M2C_UNK);
 s32 Actor_FindById(s32);
-s32 func_08820D2C(s32);
-s32 func_08820FAC(s32);
+s32 Chara_FindIdByName(s32);
+s32 Actor_FindByExactName(s32);
 s32 strcmp(M2C_UNK *, s32);
 extern M2C_UNK D_089AFD64;
 extern M2C_UNK D_089AFD6C;
@@ -32,9 +32,9 @@ s32 Actor_FindByName(s32 arg0) {
                     if (strcmp(&D_089AFD84, arg0) != 0) {
                         if (strcmp(&D_089AFD8C, arg0) != 0) {
                             if (strcmp(&D_089AFD98, arg0) != 0) {
-                                temp_v0 = func_08820FAC(arg0);
+                                temp_v0 = Actor_FindByExactName(arg0);
                                 if (temp_v0 == 0) {
-                                    temp_v0_2 = func_08820D2C(arg0);
+                                    temp_v0_2 = Chara_FindIdByName(arg0);
                                     if (temp_v0_2 != -1) {
                                         return Actor_FindById(temp_v0_2);
                                     }

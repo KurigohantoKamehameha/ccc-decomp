@@ -13,7 +13,7 @@ struct Camera {
 };
 extern "C" Camera *g_Camera;
 extern "C" int CamBank_Find(void *);
-extern "C" void func_0884106C(BattleUnit *, Vec3W *), func_0882FBE0(Camera *, int, void *);
+extern "C" void func_0884106C(BattleUnit *, Vec3W *), GameCamera_SetMode(Camera *, int, void *);
 extern "C" float Vec3_YawDiff(Vec3W *, Vec3W *);
 extern "C" void func_08841E04(BattleUnit *u)
 {
@@ -28,7 +28,7 @@ extern "C" void func_08841E04(BattleUnit *u)
         float yaw = Vec3_YawDiff(&to, &from);
         Camera *c = g_Camera;
         int flag = 0;
-        func_0882FBE0(c, 12, 0);
+        GameCamera_SetMode(c, 12, 0);
         c->target = target;
         c->t = zero;
         c->a = 0;

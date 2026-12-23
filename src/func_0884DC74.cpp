@@ -30,8 +30,8 @@ extern "C" {
 
 extern Camera *g_Camera;
 extern void func_0884D960(Battle *, CameraVector *, CameraVector *);
-extern void func_0882FE64(Camera *, int, int, CameraVector *, float, float, float);
-extern void func_0882D65C(Camera *, CameraVector *, CameraVector *, const CameraVector *, float, float, float, float);
+extern void GameCamera_GetUnitPoint(Camera *, int, int, CameraVector *, float, float, float);
+extern void GameCamera_PlaceAround(Camera *, CameraVector *, CameraVector *, const CameraVector *, float, float, float, float);
 
 void func_0884DC74(Battle *setup)
 {
@@ -42,9 +42,9 @@ void func_0884DC74(Battle *setup)
     CameraVector pivot;
 
     func_0884D960(setup, &pivot, &relative);
-    func_0882FE64(g_Camera, setup->f388, setup->f38C, &position,
+    GameCamera_GetUnitPoint(g_Camera, setup->f388, setup->f38C, &position,
                   setup->f390, setup->f394, setup->f398);
-    func_0882D65C(g_Camera, &focus, &position, &pivot,
+    GameCamera_PlaceAround(g_Camera, &focus, &position, &pivot,
                   setup->f39C, setup->f3A0, setup->f3A4, setup->f3A8);
 
     g_Camera->focus = focus;

@@ -7,7 +7,7 @@ typedef struct CharacterData CharacterData;
 extern "C" {
 #endif
 extern void Model_Ctor(void *);
-extern int func_08821F2C(int);
+extern int CharaId_GetBase(int);
 extern char D_08B64458[256][5];
 extern CharacterData *CharaData_Find(int);
 #ifdef __cplusplus

@@ -6,7 +6,7 @@ struct S1
 {
   int f0;
 };
-extern int func_08827D2C(int, int);
+extern int Chara_RecalcMaxMp(int, int);
 extern int func_0886CE34(S1 *p0)
 {
   volatile int new_var;
@@ -14,7 +14,7 @@ extern int func_0886CE34(S1 *p0)
   int r0;
   r0 = (new_var = p0->f0);
   new_var2 = 0x0;
-  return func_08827D2C(r0, new_var2);
+  return Chara_RecalcMaxMp(r0, new_var2);
 }
 
 }

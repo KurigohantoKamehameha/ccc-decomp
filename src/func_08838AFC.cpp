@@ -3,7 +3,7 @@
 #include "game/battle_hud.h"
 extern "C" {
 extern unsigned char D_08A28460;
-int func_088285D0(struct Actor *, int, int, int);
+int Chara_GetSkill(struct Actor *, int, int, int);
 struct Battle;
 void func_0883E224(Battle *, int, int);
 const char *ChaData_Text0(int);
@@ -27,7 +27,7 @@ void func_08838AFC(Battle *b)
 {
     D_08A28460 = 1;
     Units *u = ((Units *)b->units);
-    int id = func_088285D0(u->foe->actor, 10, 1, 0);
+    int id = Chara_GetSkill(u->foe->actor, 10, 1, 0);
     if (id != -1) {
         func_0883E224(g_Battle, 1, id);
         int diff = strcmp(ChaData_Text0(id), ChaData_Text1(id)) != 0;

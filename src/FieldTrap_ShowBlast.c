@@ -6,7 +6,7 @@ extern void *g_Sound;
 extern int g_Camera;
 Effect *EffectSystem_Create(int, int);
 void Model_GetWorldMatrixById(void *, int, float *);
-void func_0882DED4(int, int, int, float, float, float, float, float, float);
+void GameCamera_StartShakeEx(int, int, int, float, float, float, float, float, float);
 void FieldTrap_ShowBlast(char *o)
 {
     Effect *t = EffectSystem_Create(0x1001001, 1);
@@ -24,6 +24,6 @@ void FieldTrap_ShowBlast(char *o)
         t->position = p;
         t->rotation = s;
     }
-    func_0882DED4(g_Camera, 4, 30, 0.0f, 0.6f, 0.75f, 0.75f, 140.0f, 140.0f);
+    GameCamera_StartShakeEx(g_Camera, 4, 30, 0.0f, 0.6f, 0.75f, 0.75f, 140.0f, 140.0f);
     Sound_PlaySeIndex(g_Sound, 0x4E, z = 0, 0, 0x7F, 0x40);
 }

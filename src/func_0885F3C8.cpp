@@ -25,8 +25,8 @@ extern unsigned char D_08A2868C; struct G1 { unsigned char on; void Set() { on =
 extern const char D_089B2010[1], D_089B201C[1];
  int Layout_IsMotionStop(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void Pad_Clear(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 void Layout_SetPartOffset(Layout *, int, Vec2A *); int func_08855420(int); void func_0889CAA4(BarData *, float, float, int, int, float, int, int); void func_0889CDE4(BarData *, const BarData *);
-int func_088285D0(int, int, int, int); int func_088251EC(int, int, bool); short SkillData_Get04(int); int func_088505FC(int); int func_088343BC(BattleView *, int, int); int func_0884B8E0(int); int BattleUnit_Mp(int); int func_0885605C(int); void func_08856B94(BattleHud *, int, int, int, int);
-int func_088286D4(int, int, int); int func_08825358(int, int, bool); int Skill_IsBlocked(int); int Flag_Get(int); Item *Item_GetOwnedInCategory(int, int, int *); void func_08855740(int, int *, int *); int func_08855394(int);
+int Chara_GetSkill(int, int, int, int); int Skill_GetMpCost(int, int, bool); short SkillData_Get04(int); int func_088505FC(int); int Battle_GetCmdMpCost(BattleView *, int, int); int func_0884B8E0(int); int BattleUnit_Mp(int); int func_0885605C(int); void func_08856B94(BattleHud *, int, int, int, int);
+int Master_GetEquipSkill(int, int, int); int Skill_TryPayMp(int, int, bool); int Skill_IsBlocked(int); int Flag_Get(int); Item *Item_GetOwnedInCategory(int, int, int *); void func_08855740(int, int *, int *); int func_08855394(int);
 void func_0889CCB0(BarData *); void func_0889CCF4(BarData *, int); void func_0889CCA4(BarData *); void func_0889CCBC(BarData *, int); void func_08856E4C(S *, bool); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_Update(Layout *); void MenuIndicator_Update(Layout *); void func_0889CC00(BarData *);
 }
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
@@ -102,17 +102,17 @@ extern "C" void func_0885F3C8(S *s)
                                 if (b)
                                 {
                                     BattleUnit *u = At(b->units, 0);
-                                    int id = func_088285D0((int)u->actor, s->f810, 1, 0);
+                                    int id = Chara_GetSkill((int)u->actor, s->f810, 1, 0);
                                     if (s->f7F8[s->f7F4] != -1 && id != -1)
                                     {
                                         bool over = false;
-                                        int cost = func_088251EC(id, (int)u->actor, false);
+                                        int cost = Skill_GetMpCost(id, (int)u->actor, false);
                                         int can = 1;
                                         if (SkillData_Get04(id) == 3)
                                             can = func_088505FC(0);
                                         if (can)
                                         {
-                                            b->Add(-func_088343BC(b, 0, b->actionIdx));
+                                            b->Add(-Battle_GetCmdMpCost(b, 0, b->actionIdx));
                                             if (func_0884B8E0(AtI(b->side[0].cmd, b->actionIdx)) && b->side[0].fB8 > 0)
                                                 b->side[0].fB8--;
                                         }
@@ -150,8 +150,8 @@ extern "C" void func_0885F3C8(S *s)
                                         BattleUnit *u = At(b->units, 2);
                                         if (u)
                                         {
-                                            int id = func_088286D4((int)u->actor, s->f7F8[s->f7F4], 0);
-                                            if (id != -1 && func_08825358(id, (int)u->actor, false) && !Skill_IsBlocked(id))
+                                            int id = Master_GetEquipSkill((int)u->actor, s->f7F8[s->f7F4], 0);
+                                            if (id != -1 && Skill_TryPayMp(id, (int)u->actor, false) && !Skill_IsBlocked(id))
                                             {
                                                 b->Act(1, -1, -1, id);
                                                 done = true;
@@ -218,7 +218,7 @@ extern "C" void func_0885F3C8(S *s)
                                 int top = s->f7F8[s->f7F4] - s->f804[s->f7F4];
                                 int id = -1;
                                 if (act)
-                                    id = func_088285D0(act, top + bj, 1, 0);
+                                    id = Chara_GetSkill(act, top + bj, 1, 0);
                                 if (id != -1)
                                 {
                                     if (s->f804[s->f7F4] == i)

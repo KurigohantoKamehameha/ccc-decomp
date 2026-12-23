@@ -1,0 +1,35 @@
+#include "game/actor.h"
+
+extern int Chara_GetKind(Actor *);
+extern int ServantSkill_Get(int, int, int, int, unsigned char);
+extern int Skill_TryPayMp(int, void *, unsigned char);
+
+int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char variant)
+{
+    int skill = -1;
+    if (actor->f1B94) {
+        switch (Chara_GetKind(actor)) {
+        case 1: {
+
+            const short *table = actor->f1B94;
+            int set = actor->charaId;
+
+            if (set >= 0x28 && set < 0x42) {
+                skill = ServantSkill_Get(actor->id, set, 5, 0, variant);
+            } else {
+                skill = table[28];
+            }
+            break;
+        }
+        }
+    }
+
+    if (skill != -1 && !skipCheck) {
+        int selected = -1;
+        if (Skill_TryPayMp(skill, actor, 0)) {
+            selected = skill;
+        }
+        skill = selected;
+    }
+    return skill;
+}

@@ -11,7 +11,7 @@ int func_0884E1BC(Battle *, int);
 void Sound_PlayVoice(void *, int, bool, bool, void *, int);
 int Chara_GetKind(int);
 int func_0884BDB4(void);
-float func_08826FE4(int);
+float Chara_GetHpPercent(int);
 int func_08821E40(int);
 void CharaSound_PlayVoice(int, int, void *, int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
@@ -54,7 +54,7 @@ void func_08852F14(Battle *b, int who)
             int line = -1;
             if (who == 0) {
                 int q = func_0884BDB4();
-                if (!(func_08826FE4(((int)us[0]->actor)) < 30.0f)) {
+                if (!(Chara_GetHpPercent(((int)us[0]->actor)) < 30.0f)) {
                     tgt = us[0];
                     int kd = t.kind[0];
                     if (kd == 0x26) {

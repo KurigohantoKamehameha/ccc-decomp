@@ -45,7 +45,7 @@ extern "C" void Actor_GetPos(Actor *a, Vec3A *p);
 extern "C" float Vec3_YawDiff(Vec3A *a, Vec3A *b);
 extern "C" void Event_PlayCameraAt(int *e, int a, Vec3A *p, float f);
 extern "C" void Event_DisableActors(int *e);
-extern "C" int func_08820D2C(int *name);
+extern "C" int Chara_FindIdByName(int *name);
 extern "C" void Event_AddActor(int *e, int a, int b);
 extern "C" void func_08817814(void);
 extern "C" int FieldEffect_CountById(int id);
@@ -281,7 +281,7 @@ extern "C" int *ScriptOp_Event(Script *s)
         int n;
         s->pc += (((n = strlen((const char *)name) + 1) + 3) & ~3) / 4;
         int v = s->pc[1];
-        id = func_08820D2C(name);
+        id = Chara_FindIdByName(name);
         e = Event_Get();
         if (e) Event_AddActor(e, id, v);
         s->pc += 2;

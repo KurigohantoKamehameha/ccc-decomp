@@ -20,7 +20,7 @@ int func_0884BA5C(void);
 int func_0884BAA8(void);
 void *EffectSystem_Create(int, int);
 void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
-int func_08838020(Battle *);
+int Battle_HasSupportAction(Battle *);
 void func_0883B434(Battle *);
 int func_0884DFA4(Battle *, int);
 void func_08838DA4(Battle *);
@@ -74,7 +74,7 @@ int func_0883B864(Battle *b)
         }
     }
     b->f32C = 0;
-    if (!next && func_08838020(b)) {
+    if (!next && Battle_HasSupportAction(b)) {
         b->f32C |= 8;
         func_0883B434(b);
     } else if (!next && func_0884DFA4(b, b->actionIdx)) {

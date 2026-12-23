@@ -41,7 +41,7 @@ Named *Equip_Find(int, int);
 extern int D_08A286B4;
 extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, int, int, int, int);
-int func_08825BF4(int);
+int Skill_GetIcon(int);
 int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, P2 *);
 int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
@@ -124,7 +124,7 @@ extern "C" void func_08860F5C(BattleHudView *s)
         Layout_ShowPartNamed(l, D_08A285FC[35], true);
         const char *nm = D_08A285FC[31];
         if (nm) {
-            int tex = func_08825BF4(s->f86C);
+            int tex = Skill_GetIcon(s->f86C);
             P2 q(0.0f, 0.0f);
             Layout_GetPartPos(l, Layout_FindPart(l, nm), &q);
             LocalColor t = Layout_GetPartColorNamed(l, nm);

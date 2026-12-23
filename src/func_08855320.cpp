@@ -7,7 +7,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088285D0(s32, s32, M2C_UNK, M2C_UNK);
+s32 Chara_GetSkill(s32, s32, M2C_UNK, M2C_UNK);
 
 s32 func_08855320(s32 arg0) {
     s32 var_s2;
@@ -16,7 +16,7 @@ s32 func_08855320(s32 arg0) {
     var_s3 = 0;
     var_s2 = 0;
     do {
-        if (func_088285D0(arg0, var_s2, 1, 0) != -1) {
+        if (Chara_GetSkill(arg0, var_s2, 1, 0) != -1) {
             var_s3 += 1;
         }
         var_s2 += 1;

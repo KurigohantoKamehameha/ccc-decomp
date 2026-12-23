@@ -20,7 +20,7 @@ struct BattleView : Battle {
     const BattleSideView &At(int i) const { const BattleSideView *p = ((BattleSideView *)side); return p[i]; }
     bool Is(int m) const { return (flags & m) != 0; }
 };
-extern "C" {  float func_08826FE4(Actor *); float func_0882757C(Actor *); void Flag_Split(unsigned int, int *, int *); bool func_088701D4(BattleUnitView *, int); int func_08861A80(int); }
+extern "C" {  float Chara_GetHpPercent(Actor *); float Chara_GetMpPercent(Actor *); void Flag_Split(unsigned int, int *, int *); bool func_088701D4(BattleUnitView *, int); int func_08861A80(int); }
 inline bool HasA(const Flags *f, int n, int k) { int q, r; Flag_Split(k, &q, &r); return (f[n].w[q] & (1 << r)) != 0; }
 inline bool Has(const Flags *f, int k) { int q, r; Flag_Split(k, &q, &r); return (f->w[q] & (1 << r)) != 0; }
 inline bool BattleUnitView::HasF(int n, int k) const { const Flags *f = ((Flags *)effects); int q, r; Flag_Split(k, &q, &r); return (f[n].w[q] & (1 << r)) != 0; }
@@ -43,17 +43,17 @@ extern "C" bool func_0886250C(BattleUnitView *u, int type, int n) {
     Actor *ta = t ? t->actor : 0;
     switch (type) {
     case 0x0: r = true; break;
-    case 0x1: r = func_08826FE4(u->actor) <= 25.0f; break;
-    case 0x2: r = func_08826FE4(u->actor) <= 50.0f; break;
-    case 0x3: r = func_08826FE4(u->actor) >= 51.0f; break;
-    case 0x4: r = func_0882757C(u->actor) == 100.0f; break;
-    case 0x5: r = func_0882757C(u->actor) >= 75.0f; break;
-    case 0x6: r = func_0882757C(u->actor) >= 50.0f; break;
-    case 0x7: r = func_0882757C(u->actor) >= 25.0f; break;
-    case 0x8: r = o && func_0882757C(o) == 100.0f; break;
-    case 0x9: r = o && func_0882757C(o) >= 75.0f; break;
-    case 0xa: r = o && func_0882757C(o) >= 50.0f; break;
-    case 0xb: r = o && func_0882757C(o) >= 25.0f; break;
+    case 0x1: r = Chara_GetHpPercent(u->actor) <= 25.0f; break;
+    case 0x2: r = Chara_GetHpPercent(u->actor) <= 50.0f; break;
+    case 0x3: r = Chara_GetHpPercent(u->actor) >= 51.0f; break;
+    case 0x4: r = Chara_GetMpPercent(u->actor) == 100.0f; break;
+    case 0x5: r = Chara_GetMpPercent(u->actor) >= 75.0f; break;
+    case 0x6: r = Chara_GetMpPercent(u->actor) >= 50.0f; break;
+    case 0x7: r = Chara_GetMpPercent(u->actor) >= 25.0f; break;
+    case 0x8: r = o && Chara_GetMpPercent(o) == 100.0f; break;
+    case 0x9: r = o && Chara_GetMpPercent(o) >= 75.0f; break;
+    case 0xa: r = o && Chara_GetMpPercent(o) >= 50.0f; break;
+    case 0xb: r = o && Chara_GetMpPercent(o) >= 25.0f; break;
     case 0xc: r = u->f140 != 0; break;
     case 0xd: r = t->f140 != 0; break;
     case 0xe: r = b->fC4 >= 0x48; break;
@@ -74,8 +74,8 @@ extern "C" bool func_0886250C(BattleUnitView *u, int type, int n) {
     case 0x36: r = (b->turn + 1) % n == 8; break;
     case 0x37: r = (b->turn + 1) % n == 9; break;
     case 0x22: r = b->turn + 1 >= n; break;
-    case 0x23: r = func_08826FE4(u->actor) <= (float)n; break;
-    case 0x24: r = func_08826FE4(u->actor) > (float)n; break;
+    case 0x23: r = Chara_GetHpPercent(u->actor) <= (float)n; break;
+    case 0x24: r = Chara_GetHpPercent(u->actor) > (float)n; break;
     case 0x25: if (n >= 0 && n < 7) { int c = 0; for (int i = 0; i < 35; i++) { if (HasA(((Flags *)u->effects), n, i)) c++; } r = c > 0; } break;
     case 0x26: if (n >= 0 && n < 7) { int c = 0; for (int i = 0; i < 35; i++) { if (HasA(((Flags *)u->effects), n, i)) c++; } r = c < 1; } break;
     case 0x27: r = func_088701D4(u, n); break;
@@ -83,8 +83,8 @@ extern "C" bool func_0886250C(BattleUnitView *u, int type, int n) {
     case 0x29: { int id = func_08861A80(n); for (int i = 0; i < 6; i++) { if (b->At(u->side).Id(i) == id && b->At(u->side).On(i)) { r = true; break; } } } break;
     case 0x2a: { r = true; int id = func_08861A80(n); for (int i = 0; i < 6; i++) { if (b->At(u->side).Id(i) == id && b->At(u->side).On(i)) { r = false; break; } } } break;
     case 0x2b: r = u->f12A0 == 0; break;
-    case 0x2c: r = func_08826FE4(ta) <= (float)n; break;
-    case 0x2d: r = func_08826FE4(ta) > (float)n; break;
+    case 0x2c: r = Chara_GetHpPercent(ta) <= (float)n; break;
+    case 0x2d: r = Chara_GetHpPercent(ta) > (float)n; break;
     case 0x2e: { int c = t->CntA(); r = c >= n; } break;
     case 0x2f: r = func_088701D4(t, n); break;
     case 0x30: switch (n) { case 1: r = func_088701D4(t, 5); break; case 2: r = func_088701D4(t, 6); break; case 3: r = func_088701D4(t, 7); break; case 4: r = func_088701D4(t, 8); break; } break;

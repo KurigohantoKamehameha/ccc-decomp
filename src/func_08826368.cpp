@@ -1,3 +1,0 @@
-extern "C" int Chara_GetMaxMp(int);
-extern "C" void Chara_AddMp(int, int);
-extern "C" int func_08826368(void *t, int a, int b){ int r = (int)((float)(Chara_GetMaxMp(a) * b) / 100.0f); if (r > 0) Chara_AddMp(a, r); return r; }

@@ -10,7 +10,7 @@ extern "C" char D_089BBAEC[1];
 extern "C" int Mob_FindPart(void *, const char *);
 extern "C" Item *Item_GetOwnedInCategory(int, int, int *);
 extern "C" void *Actor_FindByKind(int);
-extern "C" int func_088286D4(void *, int, int);
+extern "C" int Master_GetEquipSkill(void *, int, int);
 extern "C" const char *ChaData_Text4(int);
 extern "C" void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, int, int, float, float, const char *, int, int);
 
@@ -26,7 +26,7 @@ extern "C" void DungeonMenu_DrawHelp(DungeonMenu *shop)
         break;
     }
     case 2: {
-        int id = func_088286D4(Actor_FindByKind(0), shop->chara, 1);
+        int id = Master_GetEquipSkill(Actor_FindByKind(0), shop->chara, 1);
         DungeonMenu_DrawTextAtPart(shop, ((Mob *)shop->mob), -1, part, 0.0f, 0.0f, ChaData_Text4(id), -1, 0);
         break;
     }

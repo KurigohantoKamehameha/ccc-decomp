@@ -3,7 +3,7 @@ extern "C" {
 typedef int s32;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-void func_08825AE0(void *, int);
+void ServantSkill_List(void *, int);
 M2C_UNK memcpy(M2C_UNK *, void *, M2C_UNK);
 extern char g_Save;
 extern M2C_UNK D_08B28D34;
@@ -18,7 +18,7 @@ void func_088068B4(void)
   memcpy(&D_08B28DB8, (&g_Save) + 0xB0, 0x14);
   if (1)
   {
-    func_08825AE0(&D_08B28DCC, 0);
+    ServantSkill_List(&D_08B28DCC, 0);
   }
 }
 

@@ -8,11 +8,11 @@ struct Cam { char p[0x330]; Vec3WA f330, f340; char p350[0x6C]; int f3BC; };
 extern "C" {
 extern Group g_ActorMgr[4]; extern State g_GameState; extern Cam *g_Camera; extern int g_FrameIndex; extern const double D_089AF150;
 bool CharaRes_AllReady(void); void FieldObj_UpdateAll(void); void ActorMgr_CollideActors(void); void ActorMgr_CollideFieldObjs(void); int Event_IsActive(void);
-void func_0882AE64(Actor *); void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void); void ActorMgr_UpdateReactions(void);
+void Actor_UpdateGround(Actor *); void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void); void ActorMgr_UpdateReactions(void);
 Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void Shadow_BeginPass(void); void Shadow_EndPass(void); void Actor_Reappear(Actor *);
 int Event_Get(void); float Actor_GetFadeRate(Actor *); void MotionSet_Update(void *, int); void Actor_UpdateWorldMatrix(Actor *); void Actor_UpdateLookPose(Actor *, int);
 int Field_HasFlag(int); void Actor_UpdateFootsteps(Actor *, int); void Actor_UpdateBlink(Actor *); void PaletteAnim_Update(ActorSlot *); int BgField_GetShadowCollision(void);
-void Shadow_RenderModel(Eff *, Vec3WA *, unsigned int); void func_0882C4F0(Cam *, int); void func_0882B3FC(Actor *, int); int BgField_GetMap(void); void Minimap_RevealAround(int, Vec3WA *, int);
+void Shadow_RenderModel(Eff *, Vec3WA *, unsigned int); void GameCamera_ApplyViewport(Cam *, int); void Actor_UpdateTriggerZone(Actor *, int); int BgField_GetMap(void); void Minimap_RevealAround(int, Vec3WA *, int);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
 }
 inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -33,7 +33,7 @@ extern "C" void Proc_UpdateCollisions(void)
             if (!(g_GameState.f4 & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive()) continue; }
             else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
             if (!(a->flags & 0x1000) && a->f70 == 5) continue;
-            func_0882AE64(a); FieldObj_CollideActor(a);
+            Actor_UpdateGround(a); FieldObj_CollideActor(a);
         }
     }
     FieldObj_CollidePairs(); FieldObj_CollideActors(); ActorMgr_UpdateReactions();
@@ -110,7 +110,7 @@ extern "C" void Proc_UpdateCollisions(void)
             SetAlpha(a, al);
         }
     }
-    func_0882C4F0(g_Camera, 0);
+    GameCamera_ApplyViewport(g_Camera, 0);
     if (!(g_GameState.f4 & 0x40) || (g_GameState.f4 & 0x80)) Shadow_EndPass();
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].head;
@@ -118,7 +118,7 @@ extern "C" void Proc_UpdateCollisions(void)
             Actor *a = n->a;
             if (a->stateFlags & 0x4000) continue;
             if (a->hidden) a->hidden--;
-            if (!g_GameState.f0) func_0882B3FC(a, 0);
+            if (!g_GameState.f0) Actor_UpdateTriggerZone(a, 0);
             if (a->f958) a->f958--;
         }
     }

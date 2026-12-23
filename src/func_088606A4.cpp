@@ -16,8 +16,8 @@ extern const char D_089B1DB8[1], D_089B1728[1], D_089B1714[1], D_089B171C[1], D_
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 LocalColor Layout_GetPartColorNamed(void *, const char *);
-int func_088286D4(Actor *, int, int);
-int func_08825358(int, void *, unsigned char);
+int Master_GetEquipSkill(Actor *, int, int);
+int Skill_TryPayMp(int, void *, unsigned char);
 int Skill_IsBlocked(int);
 void BattleHud_DrawSkillRow(int, int, int, int, int, int, int, unsigned int, int, Actor *, unsigned char, int);
 extern unsigned char D_08A2868C;
@@ -56,11 +56,11 @@ extern "C" void func_088606A4(BattleHud *s)
         unsigned int col = (c.a << 24) | 0xF0F0F0;
         int idx = top;
         idx += i;
-        int sk = func_088286D4(h->a, (int)((unsigned int)top + i), 0);
+        int sk = Master_GetEquipSkill(h->a, (int)((unsigned int)top + i), 0);
         if (sk != -1) {
             if (s->f7F4[s->f804] == i)
                 col = (c.a << 24) | 0x48300D;
-            if (!func_08825358(sk, h->a, 0))
+            if (!Skill_TryPayMp(sk, h->a, 0))
                 col = (c.a << 24) | 0x969696;
             if (Skill_IsBlocked(sk))
                 col = (c.a << 24) | 0x969696;

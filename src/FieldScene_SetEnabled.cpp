@@ -29,14 +29,14 @@ Actor *Actor_FindByKind(int);
 void FieldStatus_Remove(int);
 void func_0882A4A4(Actor *);
 int strcmp(const char *, const char *);
-int func_08822230(Actor *, Actor *);
+int Actor_CompareLevel(Actor *, Actor *);
 void Actor_SetAction(Actor *, int, int);
-int func_088337EC(int, int);
+int EnemyId_GetRank(int, int);
 int Event_Get(void);
 void Event_StartLoad(int);
-void func_0882E114(GameCamera *, float);
-void func_0882C544(GameCamera *, float);
-void func_0882DF44(GameCamera *);
+void GameCamera_SetRoll(GameCamera *, float);
+void GameCamera_SetFov(GameCamera *, float);
+void GameCamera_HaltShake(GameCamera *);
 void func_08829A1C(void);
 int FieldTrap_IsPoisonOn(void);
 int FieldTrap_IsZoneOn(void);
@@ -120,7 +120,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                                 self->trapFlags &= ~0x8000;
                                 me->f4C |= 0x4000000;
                             } else {
-                                if (!func_08822230(t, o)) me->f4C |= 4;
+                                if (!Actor_CompareLevel(t, o)) me->f4C |= 4;
                                 else me->f4C |= 1;
                             }
                             if (self->trapFlags & 0x200000) {
@@ -180,7 +180,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                         Actor_SetAction(o, 0x11, 0);
                     }
                     id = self->f64;
-                    if (id != func_088337EC(o->f1B90, o->f14)) {
+                    if (id != EnemyId_GetRank(o->f1B90, o->f14)) {
                         Actor *m = Actor_FindByKind(0);
                         if (m) m->f4C |= 0x4000;
                     }
@@ -203,13 +203,13 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
     }
     if (g_Camera) {
         g_Camera->flags |= 2;
-        func_0882E114(g_Camera, 0.0f);
-        func_0882C544(g_Camera, 0.7853982f);
+        GameCamera_SetRoll(g_Camera, 0.0f);
+        GameCamera_SetFov(g_Camera, 0.7853982f);
         g_Camera->flags |= 0x10;
         g_Camera->f3D4 = 5;
         g_Camera->f324 = g_Camera->f320;
         g_Camera->f320 = 1;
-        func_0882DF44(g_Camera);
+        GameCamera_HaltShake(g_Camera);
     }
     func_08829A1C();
     if (!FieldTrap_IsPoisonOn()) FieldStatus_Remove(3);

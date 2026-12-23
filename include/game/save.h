@@ -58,7 +58,7 @@ typedef struct Save {
     char padB0[0xC4 - 0xB0];
     InvSlot inv[0x180];
     short fCC4;
-    short servant;
+    short servantLevel;
     char padCC8[0xCCC - 0xCC8];
     short fCCC;
     short fCCE;
@@ -70,7 +70,7 @@ typedef struct Save {
     short padCDA;
     int fCDC;
     int fCE0;
-    int servantVals[1];
+    int enemyKills[1];
     char padCE8[0xE9C - 0xCE8];
     int fE9C;
     float fEA0[4];

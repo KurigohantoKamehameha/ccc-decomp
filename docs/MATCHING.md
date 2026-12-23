@@ -226,7 +226,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 
 - `jal rand` followed by `sw v0, 0(sp)` and later `sw state, 0(sp)` is a small C++ RNG object with its state
   in a stack slot: `struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s *
-  0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };` (func_08833470). C++ `bool` results show as
+  0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };` (BattleCmd_PickRandom). C++ `bool` results show as
   `sltu; andi 0xFF` (func_08866618).
 
 - STL containers: the game uses STLport (ProDG's C++ library). include/game/stl.h has our own minimal
@@ -288,7 +288,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   other script ops, compile to the same bytes with -O2 and -O3, so -O2 matches do not show that a file was
   built with -O2. It is probably a mix per file: Proc_UpdateInput has such a loop but the target keeps the
   vector in memory, which only -O2 gives. Try `-O3` on every stuck function that has a loop with
-  vectors or struct fields: func_0882E420 went from 83 differences to 0 with it. In bt.py use `//== NAME O3`
+  vectors or struct fields: GameCamera_UpdateOnPath went from 83 differences to 0 with it. In bt.py use `//== NAME O3`
   (C++), `O3C` (C) or `O3X` (old dialect).
 - SNC allocates stack slots for unused locals. A 16-byte hole in the target frame that nothing touches
   is an unused `P`; a hole in our frame is one of ours that the original did not declare.
@@ -476,7 +476,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   - `bool` return types give `ori v0, zero, 1`; `int` reuses a constant that is already in a register.
 
 - From the pass over 0x088C0000 and up (2026-12-22):
-  - Look for a matched twin before drafting. func_088DF6C4 (1176 bytes) came from func_0882AE64 and func_088F6320
+  - Look for a matched twin before drafting. func_088DF6C4 (1176 bytes) came from Actor_UpdateGround and func_088F6320
     from func_088F6830, both almost right on the first draft.
   - Embedded lists: inline `Begin()` / `End()` members on the list give `addiu a0, a0, K; lw a1, 4(a0)`; reading
     `o->head.next` directly folds the offset into the load (func_088DF6C4). A separate inline `Head(i)` does the
@@ -579,12 +579,12 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   (`R<T> saved(p); int ok = f(p); p = saved.p; if (ok) g(p);`, func_088B6AA4), or a struct local that also
   holds an aggregate passed by address (func_08898134). A plain struct of scalars is optimised away.
 - Struct locals that start above an untouched part of the frame: another struct declared first and kept by an
-  unused pointer (`State unused; State *pu = &unused; State local = *s;`, func_08823F58).
+  unused pointer (`State unused; State *pu = &unused; State local = *s;`, MasterParam_CalcMaxMp).
 - `ori rX, zero, HI; slt rY, rX, v` in a clamp (constant in a register instead of `slti`) is
   `template<class T> T Clamp(const T &v, const T &lo, const T &hi)`; the float form gives `mov.s; mtc1; c.le.s`
   (func_08856064, func_08878E78).
 - Random rolls use a small class (`Random() : state(rand()) {}`, `unsigned short Next()`); it explains the
-  extra `andi 0xFFFF` and the store of the state to the stack (Blink_ShouldRepeat, func_08825CC4).
+  extra `andi 0xFFFF` and the store of the state to the stack (Blink_ShouldRepeat, Random_Range).
 - Unit lookups are `Battle_UnitAt(battle->units, i)` from game/battle.h, called once per use, with the test held
   in an int (`int has = Battle_UnitAt(...) != 0;`).
 - A value reloaded after a compare (`lw; blez; lw; addiu -1`) was read through a second type (int and unsigned
@@ -596,12 +596,12 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - State machines with an extra `slti rX, state, N+1` test have an empty case for the last state
   (`case 4: break;`, func_0888D174). `bnel v0, zero` to the increment means `if (!ok) reset; else state++;`.
 - A base pointer and a field loaded from it sharing one register (`lw s0, 0x18(s0)`) is an inline member
-  function called on the pointer (`actor->Index()`, func_0882129C).
+  function called on the pointer (`actor->Index()`, Actor_ResolveTurnAngle).
 - `return f(...)` to the function itself becomes a loop. A real recursive `jal` needs an inline wrapper around
-  the call (func_0882129C).
+  the call (Actor_ResolveTurnAngle).
 - `x &= ~a; x &= ~b;` that keeps both stores goes through an inline `Clear(mask)` member (func_08837ED8).
 - A constant 1 that ends up in the wrong saved register can come from an argument: `bool` in the callee's
-  prototype keeps the argument apart from the `int` ones (func_08833F84).
+  prototype keeps the argument apart from the `int` ones (Chara_PickSkillCmd).
 - Vector helpers: `addiu a1` before `addiu a0` in the call means the operand's address was taken first
   (`const Vec *p = &a; Vec r; Vfpu_Vec3Scale(&r, p, k);`, Actor_MoveTo).
 - Colors read from the layout are a 4-byte class built from an int (`Color(int v)`), and packed by a member that
@@ -944,14 +944,14 @@ Functions that are a few instructions off are good jobs for the permuter: see to
   - The 32 identical list clears from 0x0899EFF8 to 0x0899FEF8 are List_ClearNoFail_<address>. Their real names are probably
     those of STL list members, which carry the banned word in a template argument. They are what func_0885368C and
     func_08844FB4 needed.
-- Colour blends with an odd conversion order (Actor_ApplyOverlay, func_0882282C): the `cvt.s.w` of the unsigned channel comes before
+- Colour blends with an odd conversion order (Actor_ApplyOverlay, Actor_UpdateLightTint): the `cvt.s.w` of the unsigned channel comes before
   that of a difference whose `mtc1` is earlier, and the other channels' `subu/mtc1/cvt` sit before the first `bgez`. SNC hoists an
   expression out of a later block only when the same expression with the same variables occurs elsewhere in the function. Write
   the whole blend inline, with identical text in every block or case, and assign the shared variable again (`from = ...;`, `to = aw;`)
   instead of adding a second one. A block whose target code is not hoisted needs its own variable. Locals for the channel or the
   difference, and blend helpers, all give another order.
 - `far = near + 255.0f; from = c ? -1 : 0xFFFFFF;` and the same two statements the other way round differ in registers
-  (Actor_ApplyOverlay); in a branch that sets a factor and a colour, the factor comes first (func_0882282C).
+  (Actor_ApplyOverlay); in a branch that sets a factor and a colour, the factor comes first (Actor_UpdateLightTint).
 - A struct that is copied and then tested: a member-wise constructor or copy constructor lets SNC reuse the loaded first word
   (func_088764D0, func_088D1330), while a plain struct copy reloads it from the stack. A plain copy of four words uses only three
   temporaries and the fourth word overwrites the first, which is why only the first field is reloaded. Loads are merged only

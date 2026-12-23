@@ -9,7 +9,7 @@ struct State { int f0, f4; };
 extern "C" {
 extern Group g_ActorMgr[4]; extern State g_GameState;
 int Field_HasFlag(int); int Event_IsActive(void); int func_088160FC(Actor *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void Actor_GetPos(Actor *, Vec3WA *);
-int Sphere_GetOverlap(Vec3WA *, Vec3WA *, float, float, float *); int func_0882171C(Actor *, int); int func_08821E64(int); void Field_StartBattle(Actor *, Actor *, int, int, float);
+int Sphere_GetOverlap(Vec3WA *, Vec3WA *, float, float, float *); int Actor_IsTargetable(Actor *, int); int CharaId_IsEnemy(int); void Field_StartBattle(Actor *, Actor *, int, int, float);
 Script *Field_GetScript(void);   void Actor_SetPosVec(Actor *, Vec3WA *);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
 }
@@ -87,14 +87,14 @@ extern "C" void ActorMgr_CollideActors(void)
                     }
                     if (!Sphere_GetOverlap(&pa, &pb, ra, rb, &pen))
                         continue;
-                    if (func_0882171C(a, 0) && func_0882171C(b, 0) && (g_GameState.f4 & 1) && !(g_GameState.f4 & 2) && i == 0 && a->kind == 0 && i != j) {
+                    if (Actor_IsTargetable(a, 0) && Actor_IsTargetable(b, 0) && (g_GameState.f4 & 1) && !(g_GameState.f4 & 2) && i == 0 && a->kind == 0 && i != j) {
                         if (Field_HasFlag(0x8000000))
                             continue;
                         if (a->blinkTime)
                             continue;
                         if (b->blinkTime)
                             continue;
-                        if (func_08821E64(b->id)) {
+                        if (CharaId_IsEnemy(b->id)) {
                             Field_StartBattle(a, b, 0, 0, 0.0f);
                             done = true;
                         }

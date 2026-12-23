@@ -9,7 +9,7 @@ extern G2 g_GameState;
 extern char D_089A7AE8[1], D_089A7AF0[1], D_089A7AF8[1];
 extern void Save_Reset(void);
 extern void Save_SetPlayer(int);
-extern void *func_08823EF8(void);
+extern void *CharaParam_FindIndex(void);
 extern int sprintf(char *, const char *, ...);
 
 void Save_InitNew(void)
@@ -21,7 +21,7 @@ void Save_InitNew(void)
     g_Save.f24 = 0x11;
     g_Save.f28 = 0;
     {
-        void *p = func_08823EF8();
+        void *p = CharaParam_FindIndex();
         ServantParam_Copy(g_Save.servant, p, -1);
     }
     sprintf(g_Save.family, D_089A7AE8);

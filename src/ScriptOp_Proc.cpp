@@ -90,43 +90,43 @@ extern "C" void Actor_SetSpeedFixed(Pl *p, int a);
 extern "C" int Item_GetScriptIndex(int a, int b);
 extern "C" void Actor_Reappear(Pl *p);
 extern "C" void Actor_StartFade(Pl *p, int a, int b, int c);
-extern "C" int func_088337EC(int a, int b);
+extern "C" int EnemyId_GetRank(int a, int b);
 extern "C" void Actor_PlayActionSe(Pl *p, int a);
 extern "C" void Actor_StartTint(Pl *p, int a, int b, int c, int d);
 extern "C" void Player_UseItem(int a, int b);
 extern "C" void Player_UseSkill(int a, int b);
-extern "C" void func_0882220C(Pl *p, int a, int b, float f);
-extern "C" Sub35 *func_08821070(Pl *p);
+extern "C" void Actor_PlayMotion(Pl *p, int a, int b, float f);
+extern "C" Sub35 *Actor_FindByLeader(Pl *p);
 extern "C" void Actor_GetPos(Pl *p, Vec3WA *o);
 extern "C" float sceVfpuScalarAtan2(float a, float b);
 extern "C" void Actor_SetRotY(Pl *p, float f);
 extern "C" void Actor_TurnTowardPosition(Pl *p, Vec3WA *o, float f);
-extern "C" float func_08822E94(Pl *p, int a);
+extern "C" float Actor_GetStickTurn(Pl *p, int a);
 extern "C" float Actor_GetYaw(Pl *p);
 extern "C" void Actor_TurnToDeg(Pl *p, float a, float b);
 extern "C" int Actor_IsMoveDone(Pl *p);
 extern "C" void Actor_SetHands(Pl *p, int a, int b, int c);
-extern "C" void func_088223E0(Pl *p, int a, Vec3WA *o, float x, float y, float z);
+extern "C" void Actor_ResolvePosition(Pl *p, int a, Vec3WA *o, float x, float y, float z);
 extern "C" void Actor_SetPosVec(Pl *p, Vec3WA *o);
-extern "C" float func_0882129C(Pl *p, int a, float f);
+extern "C" float Actor_ResolveTurnAngle(Pl *p, int a, float f);
 extern "C" void Actor_ShowWeapon(Pl *p, int a, int b);
 extern "C" short SkillData_Get18(int a);
 extern "C" void ActorMgr_RequestHidden(Pl *p, int a, int b);
 extern "C" void *BgField_GetCollisionList(float f);
 extern "C" int CollisionGroup_RayCast(void *a, Vec3WA *b, Vec3WA *c, int d, Vec3WA *e, Vec3WA *f, int g);
-extern "C" int func_08829CB8(Pl *p);
+extern "C" int Actor_StartAutoBattle(Pl *p);
 extern "C" Hit *FieldObj_FindNearest(Vec3WA *p, int a, int b, int c);
 extern "C" int AreaShape_RemoveGroup(void *a, int b);
 extern "C" void Actor_RunAiScript(Pl *p, int a, int b);
 extern "C" void Actor_TickCooldown(Pl *p);
 extern "C" void DungeonDamage_Show(Vec3WA *p, int a, int b, int c, int d);
-extern "C" int func_08822230(Pl *p, Pl *q);
-extern "C" int func_08821F2C(int a);
+extern "C" int Actor_CompareLevel(Pl *p, Pl *q);
+extern "C" int CharaId_GetBase(int a);
 extern "C" int FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
 extern "C" void Chara_SetTaskEnabled(unsigned char a);
 #define PL (g_ScriptContext.player)
 inline int PickId(int k) { int id = 0x11F4004; if (k == 0x61 || k == 0x70) id = 0x11F4005; return id; }
-inline void GetNodeR(Pl *t, int k, Vec3WA &o, float a, float b, float c) { func_088223E0(t, k, &o, a, b, c); }
+inline void GetNodeR(Pl *t, int k, Vec3WA &o, float a, float b, float c) { Actor_ResolvePosition(t, k, &o, a, b, c); }
 inline float Arg(Script *s, int k) { return ((float *)s->pc)[k]; }
 extern "C" int *ScriptOp_Proc(Script *s)
 {
@@ -270,7 +270,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (PL) {
-            r = func_088337EC(PL->f1B90, PL->kind);
+            r = EnemyId_GetRank(PL->f1B90, PL->kind);
             s->res = r;
             s->res2 = r;
         }
@@ -312,7 +312,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 50:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         if (PL) {
-            func_0882220C(PL, *a, *b, 0.0f);
+            Actor_PlayMotion(PL, *a, *b, 0.0f);
             *PL->f8DC |= 4;
         }
         break;
@@ -328,7 +328,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 53: {
         Sub35 *o;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (PL && (o = func_08821070(PL)) != 0) {
+        if (PL && (o = Actor_FindByLeader(PL)) != 0) {
             o->f38 = *a;
             o->f1C |= 0x200;
         }
@@ -342,7 +342,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
             switch (*a) {
             case 0:
                 {
-                    float f = func_08822E94(PL, 0) * 57.29578f;
+                    float f = Actor_GetStickTurn(PL, 0) * 57.29578f;
                     Pl *p = PL;
                     Actor_TurnToDeg(p, f + Actor_GetYaw(p) * 57.29578f, *fb);
                     s->res = 1;
@@ -450,7 +450,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         float *pf = (float *)s->pc;
         if (PL) {
             Vec3WA o;
-            func_088223E0(PL, *a, &o, pf[0], pf[1], pf[2]);
+            Actor_ResolvePosition(PL, *a, &o, pf[0], pf[1], pf[2]);
             Actor_SetPosVec(PL, &o);
             pf = (float *)s->pc;
         }
@@ -461,7 +461,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         float *pf = (float *)s->pc;
         if (PL) {
-            float ang = func_0882129C(PL, *a, *pf * 0.017453292f);
+            float ang = Actor_ResolveTurnAngle(PL, *a, *pf * 0.017453292f);
             Actor_SetRotY(PL, ang);
             pf = (float *)s->pc;
         }
@@ -471,8 +471,8 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 59:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         if (PL) {
-            if (PL->f28 == -1) func_0882220C(PL, *a, *b, 0.0f);
-            else func_0882220C(PL, *a, PL->f28, 0.0f);
+            if (PL->f28 == -1) Actor_PlayMotion(PL, *a, *b, 0.0f);
+            else Actor_PlayMotion(PL, *a, PL->f28, 0.0f);
         }
         break;
     case 60:
@@ -532,14 +532,14 @@ extern "C" int *ScriptOp_Proc(Script *s)
         break;
     case 69:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        { Pl *p = PL; S3F0 *q = &p->f3F0; if (p) { float f = q->f10C; func_0882220C(p, *a, *b, f); } }
+        { Pl *p = PL; S3F0 *q = &p->f3F0; if (p) { float f = q->f10C; Actor_PlayMotion(p, *a, *b, f); } }
         break;
     case 70:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         if (PL) Actor_ShowWeapon(PL, *a, *b);
         break;
     case 71: {
-        if (PL) func_0882220C(PL, -1, SkillData_Get18(PL->f1B84), 0.0f);
+        if (PL) Actor_PlayMotion(PL, -1, SkillData_Get18(PL->f1B84), 0.0f);
         s->pc += 1;
         break;
     }
@@ -594,7 +594,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 100:
         r = 0;
         if (PL) {
-            r = s->res = func_08829CB8(PL);
+            r = s->res = Actor_StartAutoBattle(PL);
         }
         s->res2 = r;
         s->pc += 1;
@@ -654,7 +654,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 104: {
         s->res = 0;
         s->res2 = 0;
-        if (PL && PL->f92C) { if (func_08822230(PL, PL->f92C) == 2) { s->res = 1; s->res2 = 1; } }
+        if (PL && PL->f92C) { if (Actor_CompareLevel(PL, PL->f92C) == 2) { s->res = 1; s->res2 = 1; } }
         s->pc += 1;
         break;
     }
@@ -663,7 +663,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         s->pc += 2;
         break;
     case 106:
-        if (PL) { Pl *p = PL; if (p->f1BC0 == 0) { int id = -1; id = PickId(func_08821F2C(p->kind)); if (id != -1) p->f1BC0 = FieldEffect_Attach(p, id, 0x385, 3, -1.0f); } }
+        if (PL) { Pl *p = PL; if (p->f1BC0 == 0) { int id = -1; id = PickId(CharaId_GetBase(p->kind)); if (id != -1) p->f1BC0 = FieldEffect_Attach(p, id, 0x385, 3, -1.0f); } }
         s->pc += 1;
         break;
     case 107:

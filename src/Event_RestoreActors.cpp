@@ -5,9 +5,9 @@ struct Save { char p0[3268]; char fCC4[492]; char fEB0[1]; };
 struct E { int id, lv, who; E() {} E(int a, int b, int c) : id(a), lv(b), who(c) {} };
 struct Q { char p[8]; E e[10]; int n; unsigned char f84; };
 struct Pack { char p[136]; int f88, f8C; };
-extern "C" { extern Save g_Save; Actor *Actor_FindById(int); int func_08823EF8(int); int func_08829600(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *Actor_GetRotation(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void CharaData_Free(int); void Var_Set(int, int); unsigned char func_088150AC(int); void CharaPack_ResetBySecondaryId(int);
+extern "C" { extern Save g_Save; Actor *Actor_FindById(int); int CharaParam_FindIndex(int); int Chara_GetLevel(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *Actor_GetRotation(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void CharaData_Free(int); void Var_Set(int, int); unsigned char func_088150AC(int); void CharaPack_ResetBySecondaryId(int);
 void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
-void Actor_SetPosVec(Actor *, Vec3WA *); void Actor_SetRotationVec(Actor *, Vec3WA *); const char *Chara_GetSlot(int); void func_088217C8(const char *, int); Pack *CharaPack_FindByCharaId(int); void CharaPack_Release2ByCharaId(int); }
+void Actor_SetPosVec(Actor *, Vec3WA *); void Actor_SetRotationVec(Actor *, Vec3WA *); const char *Chara_GetSlot(int); void Actor_ShowByName(const char *, int); Pack *CharaPack_FindByCharaId(int); void CharaPack_Release2ByCharaId(int); }
 extern "C" void Event_RestoreActors(Q *q)
 {
     for (int i = 0; i < q->n; i++) {
@@ -21,8 +21,8 @@ extern "C" void Event_RestoreActors(Q *q)
             int k = a->kind;
             int id = a->id;
             int f24 = a->linkId;
-            int n = func_08823EF8(id);
-            int m = func_08829600(a);
+            int n = CharaParam_FindIndex(id);
+            int m = Chara_GetLevel(a);
             Vec3WA *p = Actor_BackupPos(a);
             if (p) pos = *p;
             Vec3WA *r = Actor_GetRotation(a);
@@ -48,7 +48,7 @@ extern "C" void Event_RestoreActors(Q *q)
                 a->f1BCC = s;
                 Actor_SetPosVec(a, &pos);
                 Actor_SetRotationVec(a, &rot);
-                if (!q->f84) func_088217C8(Chara_GetSlot(q->e[i].id), 0);
+                if (!q->f84) Actor_ShowByName(Chara_GetSlot(q->e[i].id), 0);
             }
         } else {
             Pack *t = CharaPack_FindByCharaId(q->e[i].id);

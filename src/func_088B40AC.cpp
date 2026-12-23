@@ -7,7 +7,7 @@ struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0xC]
 struct Ind { char p[0x24]; int count; };
 struct S { char p[0x50]; char lay[0xAC0]; Surf surf[10]; Surf icon; char q[0xA0]; Ind ind; char q2[0x68]; int fFB0, fFB4; };
 extern const char *D_08A291EC, *D_08A291F0, *D_08A290E4; extern float D_08B64FA0; extern int D_089BB8A4; extern V g_LayoutTextScale;
-int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); int func_088256C0(int, unsigned char); int func_08825954(int, int); const char *ChaData_Text0(int); const char *ChaData_Text1(int); int SkillData_Get04(int); int func_08825BF4(int); void Surface_SetResource(Surf *, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); int Text_HasRuby(const char *); void Layout_DrawFormattedText(void *, V *, V *, const char *, int, int, int, int); void Layout_SetPartAlpha(void *, int, Color); void MenuIndicator_Draw(Ind *);
+int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); int ServantSkill_Count(int, unsigned char); int ServantSkill_GetNth(int, int); const char *ChaData_Text0(int); const char *ChaData_Text1(int); int SkillData_Get04(int); int Skill_GetIcon(int); void Surface_SetResource(Surf *, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); int Text_HasRuby(const char *); void Layout_DrawFormattedText(void *, V *, V *, const char *, int, int, int, int); void Layout_SetPartAlpha(void *, int, Color); void MenuIndicator_Draw(Ind *);
 }
 inline void Tint2(S *s, Color c) { for (int i = 0; i < s->ind.count; i++) Layout_SetPartAlpha(&s->ind, i, c); }
 inline void Show(Surf *v) { v->f34 &= ~D_089BB8A4; }
@@ -39,15 +39,15 @@ extern "C" void func_088B40AC(S *s)
     unsigned int cur = s->fFB0 + s->fFB4 * 2;
     int skill = -1;
     int row = 0;
-    int count = func_088256C0(0, 1);
+    int count = ServantSkill_Count(0, 1);
     for (int i = 0; i < count; i++) {
-        int id = func_08825954(i, 0);
+        int id = ServantSkill_GetNth(i, 0);
         const char *name = ChaData_Text0(id);
         if (name) {
             if (SkillData_Get04(id) == 3) {
                 skill = id;
             } else {
-                Surface_SetResource(&s->surf[i], func_08825BF4(id));
+                Surface_SetResource(&s->surf[i], Skill_GetIcon(id));
                 int k = white.word;
                 if (i == cur)
                     k = sel.word;
@@ -77,7 +77,7 @@ extern "C" void func_088B40AC(S *s)
         if (on)
             k = sel.word;
         Layout_DrawFormattedText(l, &t, &g_LayoutTextScale, text, 0x50, k, 16, 3);
-        int res = func_08825BF4(skill);
+        int res = Skill_GetIcon(skill);
         Surface_SetResource(&s->icon, res);
         s->icon.f34 &= ~D_089BB8A4;
         s->icon.pos = u;

@@ -13,15 +13,15 @@ struct GameState { int f0; unsigned int flags; char p8[8]; int f10; };
 extern "C" {
 extern Save g_Save;
 extern GameState g_GameState;
-int func_08820D2C(int *);
+int Chara_FindIdByName(int *);
 int CharaId_IsServant(int);
-int func_08823EF8(int);
-int func_08821DD8(int);
+int CharaParam_FindIndex(int);
+int CharaId_IsNpc(int);
 Actor *Chara_LoadModel(int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int);
 void *BgField_GetDesign(void);
 void Actor_MoveTo(Actor *, V3 *, float);
 Actor *Actor_TurnToRad(Actor *, float, float);
-void func_0882AE64(Actor *);
+void Actor_UpdateGround(Actor *);
 void ScriptOp_PlayMotionOf(Script *, int, int, int);
 Spawn *DesignData_FindStartMarker(void *, int);
 void Actor_SetRotY(Actor *, float);
@@ -30,9 +30,9 @@ void BgField_UpdateCurrentVisibility(V3 *);
 float Actor_GetYaw(Actor *);
 float func_08988F74(float);
 float func_08988E4C(float);
-void func_08827DC8(Actor *, int, int);
+void Chara_FillMp(Actor *, int, int);
 Actor *Chara_GetSlot(int);
-void func_088217C8(const void *, int);
+void Actor_ShowByName(const void *, int);
 void Actor_SetAction(Actor *, int, int);
 void Actor_SetHands(Actor *, int, int, int);
 void Actor_StartFade(Actor *, int, int, int);
@@ -64,10 +64,10 @@ double fabs(double);
 void Actor_EnableLookPitch(Actor *);
 void Actor_DisableLookPitch(Actor *);
 void Actor_SetBlinkMode(Actor *, int);
-void func_08821904(Actor *, int, int);
+void ActorMgr_SetNoCollideOthers(Actor *, int, int);
 void ActorMgr_RequestHidden(Actor *, int, int);
-void func_088213E0(int, int, int);
-void func_088214DC(int, int, int);
+void ActorMgr_SetFlags(int, int, int);
+void ActorMgr_ClearFlags(int, int, int);
 void ScriptContext_SetActor(Actor *);
 void *FieldTrigger_GetCurrentId(void);
 struct Pt { int f0; V3 *pos; };
@@ -78,12 +78,12 @@ void func_0880BA80(Actor *);
 int func_0880BA88(Actor *);
 void Actor_SetPosByName(Actor *, int *, float, int);
 void Vec3_AddTo(V3 *, V3 *);
-void func_08821D44(void);
+void ActorMgr_ClearInvisible(void);
 void ActorMgr_DisableLookAt(int);
 void func_08822284(void);
 void Actor_SetHair(Actor *, int, int);
-void func_088219C0(int);
-Actor *func_08821E98(void);
+void ActorMgr_SetNoCollideEnemies(int);
+Actor *Party_IsDown(void);
 void Actor_StartFadeFrom(Actor *, int, int, int, int);
 void Actor_StartTint(Actor *, int, int, int, int);
 void *Actor_FindById(int);
@@ -115,10 +115,10 @@ void func_08815060(int, int);
 void Chara_SetDeathTextures(void *, int);
 int func_0880BBD0(Actor *);
 int Actor_GetVariant(Actor *);
-int func_08821C28(int, int, int);
+int Actor_FindByIdVariant(int, int, int);
 void *CharaData_FindExact(int, int, int);
 void CharaPack_ReleaseByKind(int);
-int func_08829600(Actor *);
+int Chara_GetLevel(Actor *);
 void *memset(void *, int, unsigned int);
 int FieldEffect_CountByActor(int *);
 void *FieldEffect_GetByActor(int *, int);
@@ -155,11 +155,11 @@ extern int D_08B2964C;
 int func_0880B59C(Actor *);
 int func_0880B5AC(Actor *);
 int func_0880B5B4(Actor *);
-void func_088222E0(void);
-void func_08822360(void);
+void ActorMgr_MakeGray(void);
+void ActorMgr_MakeSepia(void);
 void ServantParam_Copy(void *, int, int);
 void Sound_PlaySeAt(int, V3 *, float, float, float, float);
-void func_0882A3C8(Actor *, int);
+void Actor_SetAiState(Actor *, int);
 void ActorMgr_Link(Actor *);
 int Chara_GetMaxHp(Actor *);
 void Chara_SetHp(Actor *, int);
@@ -167,7 +167,7 @@ int Chara_GetMaxMp(Actor *);
 void Chara_SetMp(Actor *, int);
 void CharaPack_RequestNew(int, int);
 void Actor_SetDrawDistance(Actor *, float);
-void func_0882213C(Actor *, Actor *, int, int, float);
+void Actor_PlayMotionOf(Actor *, Actor *, int, int, float);
 struct Mark { char p[0x170]; V3 pos; };
 Mark *FieldObj_FindByName(int *, int);
 void Actor_SetRotation(Actor *, V3 *);
@@ -183,7 +183,7 @@ int Chara_GetMp(Actor *);
 void ActorMgr_ResetLookAt(void);
 void ActorMgr_SyncLookAt(void);
 int *Script_GetCodeAddr(Script *, int);
-int func_08821E64(int);
+int CharaId_IsEnemy(int);
 void Actor_SelectAnkle(Actor *, int);
 void Actor_ShowCheek(Actor *, int);
 void Player_SetAccessoryFlags(int, int);
@@ -205,8 +205,8 @@ int Actor_IsMoveDone(Actor *);
 void Actor_SetRotationVec(Actor *, V3 *);
 void Actor_SyncLookAt(Actor *);
 Actor *Actor_FindByKind(int);
-Actor *func_08821A4C(const char *);
-Actor *func_08821B30(const char *);
+Actor *Actor_FindByNameOrId(const char *);
+Actor *Actor_FindTargetableByName(const char *);
 void Actor_SetPosVec(Actor *, V3 *);
 }
 struct VS { float x, y, z; int w; VS() {} VS(float a, float b, float c) : x(a), y(b), z(c) {} } __attribute__((aligned(16)));
@@ -223,7 +223,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     int *pc = s->pc;
     switch ((pc[0] >> 8) & 0xFF) {
     case 0: {
-        Actor *act = func_08821A4C((const char *)(pc + 1));
+        Actor *act = Actor_FindByNameOrId((const char *)(pc + 1));
         pc = s->pc;
         s->res = (int)act;
         s->res2 = (int)act;
@@ -233,7 +233,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 1: {
-        Actor *act = func_08821B30((const char *)(pc + 1));
+        Actor *act = Actor_FindTargetableByName((const char *)(pc + 1));
         pc = s->pc;
         s->res = (int)act;
         s->res2 = (int)act;
@@ -293,7 +293,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int azid;
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        azid = func_08820D2C(s->pc);
+        azid = Chara_FindIdByName(s->pc);
         if (CharaId_IsServant(azid) && g_Save.charaId != azid) {
             aaaok = 0;
         }
@@ -305,12 +305,12 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 azan = 1;
             }
             Actor *act;
-            act = Chara_LoadModel(1, *a, azid, *b, func_08823EF8(azid), 1, (void *)0, azan, 0, -1, 1, 0, 0, 0, 0);
+            act = Chara_LoadModel(1, *a, azid, *b, CharaParam_FindIndex(azid), 1, (void *)0, azan, 0, -1, 1, 0, 0, 0, 0);
             if (act != 0) {
                 act->flags = 0x800141 | act->flags;
                 if (0x40 & g_GameState.flags) {
                     act->flags = act->flags & ~0x100;
-                    if (func_08821DD8(act->f14)) {
+                    if (CharaId_IsNpc(act->f14)) {
                         act->flags = act->flags | 0x10000000;
                     }
                 }
@@ -386,8 +386,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
             id2 = zol23916;
         }
         int k1;
-        k1 = func_08823EF8(id1);
-        int k2 = func_08823EF8(id2);
+        k1 = CharaParam_FindIndex(id1);
+        int k2 = CharaParam_FindIndex(id2);
         if (id1 != -1) {
             int ol18552;
             ol18552 = 0;
@@ -464,15 +464,15 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 act2->state = 4;
             }
             if (g_GameState.flags & 0x40) {
-                func_08827DC8(act2, 1, 0);
+                Chara_FillMp(act2, 1, 0);
             }
-            else func_08827DC8(act2, 0, 0);
+            else Chara_FillMp(act2, 0, 0);
             act2->flags = act2->flags | 0x801000;
         } else {
             Actor *o = Chara_GetSlot(id2);
-            func_08827DC8(act2, 0, 0);
+            Chara_FillMp(act2, 0, 0);
             if (o != 0) {
-                func_088217C8(o, 0);
+                Actor_ShowByName(o, 0);
             }
         }
         break;
@@ -537,7 +537,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         }
         Actor_SetPosVec(act, (V3 *)sp->pos);
         Actor_SetRotY(act, sp->rot);
-        func_0882AE64(act);
+        Actor_UpdateGround(act);
         Actor_SyncLookAt(act);
         act->fA80 &= mask;
         act->state = 4;
@@ -591,7 +591,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 26: {
-        func_088217C8(pc + 1, 0);
+        Actor_ShowByName(pc + 1, 0);
         pc = s->pc;
         int n = strlen((const char *)(pc + 1)) + 1;
         pc += ((n + 3) & ~3) / 4 + 1;
@@ -599,7 +599,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 27: {
-        func_088217C8(pc + 1, 1);
+        Actor_ShowByName(pc + 1, 1);
         pc = s->pc;
         int n = strlen((const char *)(pc + 1)) + 1;
         pc += ((n + 3) & ~3) / 4 + 1;
@@ -1058,7 +1058,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     }
     case 74:
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        func_08821904(Actor_FindByName((const char *)s->pc), *a, *b);
+        ActorMgr_SetNoCollideOthers(Actor_FindByName((const char *)s->pc), *a, *b);
         SKIP_STR(s->pc);
         break;
     case 75:
@@ -1069,11 +1069,11 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 76:
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         int ol70966 = *a;
-        func_088213E0(ol70966, 4, *b);
+        ActorMgr_SetFlags(ol70966, 4, *b);
         break;
     case 77:
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        func_088214DC(*a, 4, *b);
+        ActorMgr_ClearFlags(*a, 4, *b);
         break;
     case 78: {
         s->pc = Script_ReadOpOperand(s, pc, &a);
@@ -1211,7 +1211,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             v.z = v_src->z;
             Actor_SetPosVec(act, &v);
             Actor_SetRotY(act, ((float *)s->pc)[3] * 0.017453292f);
-            func_0882AE64(act);
+            Actor_UpdateGround(act);
             Actor_SyncLookAt(act);
             act->fA80 &= mask;
             act->state = 4;
@@ -1331,7 +1331,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 96:
-        func_08821D44();
+        ActorMgr_ClearInvisible();
         s->pc = s->pc + 1;
         break;
     case 97:
@@ -1399,10 +1399,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 107:
         s->pc = Script_ReadOpOperand(s, pc, &a);
         int ol5559 = *a;
-        func_088219C0(ol5559);
+        ActorMgr_SetNoCollideEnemies(ol5559);
         break;
     case 108: {
-        Actor *r = func_08821E98();
+        Actor *r = Party_IsDown();
         s->res = (int)r;
         s->res2 = (int)r;
         s->pc += 1;
@@ -1422,7 +1422,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 110: {
         int id = g_Save.charaId;
         if (id != -1) {
-            int k = func_08823EF8(id);
+            int k = CharaParam_FindIndex(id);
             void *pp = g_Save.fEB0;
             void *x = Actor_FindById(id);
             if (x) Chara_ReleaseResources(x, 1);
@@ -1455,7 +1455,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int aazflag = pc[10];
         s->pc += 11;
         int zzid;
-        zzid = func_08820D2C(s->pc);
+        zzid = Chara_FindIdByName(s->pc);
         int zok = 1;
         if (CharaId_IsServant(zzid) && g_Save.charaId != zzid) {
             zok = 0;
@@ -1468,9 +1468,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 n = 1;
             }
             if (g_ScriptContext.f90 < 0) {
-                CharaPack_Spawn(1, kind, zzid, 4, x, func_08823EF8(zzid), 1, 0, n, 0, zy, 1, -1, 0, 0, 0, 0, 0, (unsigned char)f);
+                CharaPack_Spawn(1, kind, zzid, 4, x, CharaParam_FindIndex(zzid), 1, 0, n, 0, zy, 1, -1, 0, 0, 0, 0, 0, (unsigned char)f);
             } else {
-                CharaPack_Spawn(1, kind, zzid, 4, x, func_08823EF8(zzid), 1, 0, n, 0, zy, g_ScriptContext.f90, -1, 0, 0, 0, 0, 0, (unsigned char)f);
+                CharaPack_Spawn(1, kind, zzid, 4, x, CharaParam_FindIndex(zzid), 1, 0, n, 0, zy, g_ScriptContext.f90, -1, 0, 0, 0, 0, 0, (unsigned char)f);
                 g_ScriptContext.f90 = -1;
             }
         }
@@ -1523,9 +1523,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
             f = 1;
         }
         int k1;
-        k1 = func_08823EF8(azid1);
+        k1 = CharaParam_FindIndex(azid1);
         int ak2;
-        ak2 = func_08823EF8(id2);
+        ak2 = CharaParam_FindIndex(id2);
         if (-1 != azid1) {
             void *fl;
             fl = Field_Get();
@@ -1633,7 +1633,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             int slot = act->slot;
             int id = act->f14;
             int aaa24 = act->f24;
-            int k = func_08823EF8(id);
+            int k = CharaParam_FindIndex(id);
             int mode;
             mode = -1;
             void *pp;
@@ -1802,7 +1802,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int y = pc[4];
         int q = pc[5];
         s->pc = pc + 6;
-        int id = func_08820D2C(s->pc);
+        int id = Chara_FindIdByName(s->pc);
         if (!Actor_FindByKind(kind)) {
             int ok = 1;
             if (CharaId_IsServant(id) && g_Save.charaId != id) ok = 0;
@@ -1811,7 +1811,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 if (q < 1) {
                     q = 1;
                 }
-                CharaPack_Spawn(1, kind, id, 4, x, func_08823EF8(id), 1, 0, m, 0, y, q, -1, 0, 0, 0, 0, 0, 1);
+                CharaPack_Spawn(1, kind, id, 4, x, CharaParam_FindIndex(id), 1, 0, m, 0, y, q, -1, 0, 0, 0, 0, 0, 1);
             }
         }
         SKIP_STR(s->pc);
@@ -1826,7 +1826,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int x = func_0880BBD0(act);
         int y = Actor_GetVariant(act);
         Chara_ReleaseResources(act, 1);
-        if (func_08821C28(id, x, y)) {
+        if (Actor_FindByIdVariant(id, x, y)) {
             break;
         }
         void *z = CharaData_FindExact(id, y, x);
@@ -1852,8 +1852,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
             int slot = act->slot;
             int aid = act->f14;
             int a24 = act->f24;
-            int k = func_08823EF8(aid);
-            int z = func_08829600(act);
+            int k = CharaParam_FindIndex(aid);
+            int z = Chara_GetLevel(act);
             unsigned char b = act->b1BE2;
             V3 pos, rot;
             void *pp;
@@ -2024,7 +2024,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int zk;
         int slot;
         slot = 0;
-        zk = func_08823EF8(id);
+        zk = CharaParam_FindIndex(id);
         slot = 1;
         int mode = -1;
         int second = g_Save.f28;
@@ -2074,11 +2074,11 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 142:
-        func_088222E0();
+        ActorMgr_MakeGray();
         s->pc += 2;
         break;
     case 143:
-        func_08822360();
+        ActorMgr_MakeSepia();
         s->pc += 2;
         break;
     case 144:
@@ -2091,7 +2091,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 145:
         g_Save.charaId = g_Save.f38;
         g_Save.f28 = g_Save.f3C;
-        ServantParam_Copy(g_Save.fEB0, func_08823EF8(g_Save.charaId), g_Save.hCC6);
+        ServantParam_Copy(g_Save.fEB0, CharaParam_FindIndex(g_Save.charaId), g_Save.hCC6);
         s->pc += 1;
         break;
     case 146: {
@@ -2116,7 +2116,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             V3 *pk_tmp = &tmp;
             Sound_PlaySeAt(0x3F, Vec3_CopyIfSet(&tmp, (V3 *)&act->f350), 5.0f, 24.0f, 1.0f, 0.0f);
             Actor_SetPosVec(act, (V3 *)&act->f350);
-            func_0882A3C8(act, 0);
+            Actor_SetAiState(act, 0);
             ActorMgr_Link(act);
             act->flags &= ~0x40000080;
             Actor_StartOverlay(act, 10, 3, 0, -1);
@@ -2183,7 +2183,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         *self->f8DC &= ~1;
         self->flags |= 8;
         *self->f8DC |= 4;
-        func_0882213C(self, act, x, y, f);
+        Actor_PlayMotionOf(self, act, x, y, f);
         self->state = 4;
         break;
     }
@@ -2203,7 +2203,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         *self->f8DC &= ~1;
         self->flags |= 8;
         *self->f8DC &= ~4;
-        func_0882213C(self, act, x, y, f);
+        Actor_PlayMotionOf(self, act, x, y, f);
         *self->f8DC |= 4;
         self->state = 4;
         break;
@@ -2466,7 +2466,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                     act->flags |= 8;
                     *act->f8DC |= 1;
                     *act->f8DC &= ~4;
-                    func_0882213C(act, act, -1, act->f28, 0.0f);
+                    Actor_PlayMotionOf(act, act, -1, act->f28, 0.0f);
                     *act->f8DC |= 4;
                     act->state = 4;
                 }
@@ -2535,7 +2535,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             n = 0;
             for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
                 Actor *act = n->actor;
-                if (act && func_08821E64(act->f14)) act->f40 |= 0x10000000;
+                if (act && CharaId_IsEnemy(act->f14)) act->f40 |= 0x10000000;
             }
         }
         s->pc += 1;
@@ -2549,7 +2549,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             ANode *n;
             for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
                 Actor *act = n->actor;
-                if (act && func_08821E64(act->f14)) {
+                if (act && CharaId_IsEnemy(act->f14)) {
                     act->f40 &= ~0x10000000;
                 }
             }

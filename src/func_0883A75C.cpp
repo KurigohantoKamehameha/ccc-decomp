@@ -13,7 +13,7 @@ struct BattleView : Battle {
 
 extern char D_089B08C8[1], D_089B08D4[1];
 int func_08837338(int); int func_08837374(int); void func_0884DC30(BattleView *, int);
-int func_088285D0(int, int, int, int); int Var_AddClamp(int, int, int, int);
+int Chara_GetSkill(int, int, int, int); int Var_AddClamp(int, int, int, int);
 void func_0883E224(BattleView *, int, int); int func_0884BE5C(int, int);
 char *ChaData_Text0(int); char *ChaData_Text1(int); int strcmp(const char *, const char *);
 void func_08857ABC(BattleHud *, char *, bool); int func_088372C0(int, int);
@@ -32,11 +32,11 @@ int func_0883A75C(BattleView *b, int idx, int arg)
         func_0884DC30(b, 0);
         int r;
         if (b->side[idx].fBC == 0x1F) {
-            r = func_088285D0((int)u->actor, 10, 1, 0);
+            r = Chara_GetSkill((int)u->actor, 10, 1, 0);
             if (idx == 0) Var_AddClamp(0x29, 1, 0, 0x98967F);
             b->f458 = 1;
         } else {
-            int kd = func_08837374(b->side[idx].fBC); r = func_088285D0((int)u->actor, kd, 1, 0);
+            int kd = func_08837374(b->side[idx].fBC); r = Chara_GetSkill((int)u->actor, kd, 1, 0);
             if (idx == 0) Var_AddClamp(0x2B, 1, 0, 0x98967F);
         }
         func_0883E224(((BattleView *)g_Battle), idx, r);

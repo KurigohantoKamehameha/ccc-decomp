@@ -13,12 +13,12 @@ int Mob_GetPartPriority(void *, int);
 Img *TexBank_GetImage(int);
 void LayoutMob_GetPartPosNamed(Mob *, const char *, Vec2A *);
 void *Actor_FindByKind(int);
-int func_088286D4(void *, int, int);
-int func_088251EC(int, void *, int);
+int Master_GetEquipSkill(void *, int, int);
+int Skill_GetMpCost(int, void *, int);
 int DungeonMenu_CanUseSkill(DungeonMenu *, int);
 int Chara_GetMp(void *);
 const char *ChaData_Text0(int);
-int func_08825BF4(int);
+int Skill_GetIcon(int);
 void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, float, float, int, int, const char *, int, int);
 void func_088942EC(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
@@ -52,8 +52,8 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
         for (int i = 0; i < n; i++) {
             int col, col2;
             int idx = first + i;
-            int id = func_088286D4(act, idx, 1);
-            int cost = func_088251EC(id, act, 0);
+            int id = Master_GetEquipSkill(act, idx, 1);
+            int cost = Skill_GetMpCost(id, act, 0);
             int dy = 21 * i;
             if (!DungeonMenu_CanUseSkill(s, idx)) {
                 col = (c.rgba[3] << 24) | 0x808080;
@@ -75,7 +75,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
                 float y = off.y + (float)img->h + dy;
                 Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, col, 0, 0, res, 1, layer);
             }
-            res = func_08825BF4(id);
+            res = Skill_GetIcon(id);
             img = TexBank_GetImage(res);
             if (img) {
                 float x = q.x + (float)img->w;

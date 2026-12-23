@@ -3,8 +3,8 @@
 
 #include "game/save.h"
 
-extern "C" int func_08823EF8(int);
-extern "C" int func_0882546C(int, int, int, int, unsigned char);
+extern "C" int CharaParam_FindIndex(int);
+extern "C" int ServantSkill_Get(int, int, int, int, unsigned char);
 
 static inline bool UsesSkillSet(int character)
 {

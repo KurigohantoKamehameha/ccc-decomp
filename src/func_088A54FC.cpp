@@ -7,7 +7,7 @@ struct T { int flags[2]; int items[2][2]; };
 struct Item { int a, b; };
 extern const char D_089BA238[1], D_089BA250[1];
 void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); void SvtSelect_SetPhase(void *, int); void SvtSelect_SetState(void *, const char *, int);
-int func_08823EF8(int); void ServantParam_Copy(void *, int, int); int Var_Get(int); void Var_Set(int, int); void func_088240A4(int); int Level_GetNextExp(int); void func_08824074(void); void func_08824088(void);
+int CharaParam_FindIndex(int); void ServantParam_Copy(void *, int, int); int Var_Get(int); void Var_Set(int, int); void Save_RecalcParams(int); int Level_GetNextExp(int); void Save_FillMasterMp(void); void Save_FillServantHpMp(void);
 int Flag_Get(int); Item *Item_Find(int, int); void Inventory_SetCount(int, int, int);
 inline int Level(int r)
 {
@@ -47,7 +47,7 @@ void func_088A54FC(S *s)
             g_Save.f28 = 0;
             g_Save.f38 = r;
             g_Save.f3C = 0;
-            ServantParam_Copy(g_Save.servantParam, func_08823EF8(r), g_Save.servant);
+            ServantParam_Copy(g_Save.servantParam, CharaParam_FindIndex(r), g_Save.servantLevel);
             Var_Set(0x15, r);
             int lv = 0;
             if (r == 0x11 && Var_Get(0x5B) > 0)
@@ -59,11 +59,11 @@ void func_088A54FC(S *s)
             else if (r == 0x14 && Var_Get(0x5E) > 0)
                 lv = Var_Get(0x5E);
             if (lv > 0) {
-                g_Save.servant = lv;
-                func_088240A4(g_Save.servant);
-                g_Save.fCE0 = Level_GetNextExp(g_Save.servant);
-                func_08824074();
-                func_08824088();
+                g_Save.servantLevel = lv;
+                Save_RecalcParams(g_Save.servantLevel);
+                g_Save.fCE0 = Level_GetNextExp(g_Save.servantLevel);
+                Save_FillMasterMp();
+                Save_FillServantHpMp();
                 g_Save.fCDC = 0;
                 for (int i = 1; i < lv; i++)
                     g_Save.fCDC += Level_GetNextExp(i);

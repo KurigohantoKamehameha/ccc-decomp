@@ -2,7 +2,7 @@
 #include "game/battle.h"
 struct Ls { BattleUnit *u[4]; BattleUnit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } bool Has(int i) const { return At(i) != 0; } };
 
-extern "C" { int func_0884B8CC(int); int func_0884EE44(Battle *, int, int, int); void Flag_Split(int, int *, int *); int func_088285D0(int, int, unsigned char, int); int func_08837374(int); bool func_08865A84(BattleUnit *, int, int); int func_08827F0C(int); int SkillData_Get1C(int); int SkillData_Get1A(int); }
+extern "C" { int func_0884B8CC(int); int func_0884EE44(Battle *, int, int, int); void Flag_Split(int, int *, int *); int Chara_GetSkill(int, int, unsigned char, int); int func_08837374(int); bool func_08865A84(BattleUnit *, int, int); int Chara_GetAgility(int); int SkillData_Get1C(int); int SkillData_Get1A(int); }
 inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
 inline bool Any(const int *u, int f) { const int (*p)[3] = (const int (*)[3])u; int n = 0; for (int i = 0; i < 7; i++) if (Bt(p, i, f)) n++; return n > 0; }
 extern "C" int func_0885204C(Battle *s, int *act, int g, unsigned char *out)
@@ -23,17 +23,17 @@ extern "C" int func_0885204C(Battle *s, int *act, int g, unsigned char *out)
                 f = 1;
             if (m == 0x1F) {
                 a = Battle_UnitAt(s->units, i);
-                sk[i] = func_088285D0(((int)a->actor), 0xA, f, 0);
+                sk[i] = Chara_GetSkill(((int)a->actor), 0xA, f, 0);
             } else {
                 int k = func_08837374(m);
                 a = Battle_UnitAt(s->units, i);
-                sk[i] = func_088285D0(((int)a->actor), k, f, 0);
+                sk[i] = Chara_GetSkill(((int)a->actor), k, f, 0);
             }
             if (sk[i] != -1) {
                 ok[i] = func_08865A84(Battle_UnitAt(s->units, i), sk[i], g);
                 if (ok[i]) {
                     a = Battle_UnitAt(s->units, i);
-                    pw[i] = (float)(func_08827F0C(((int)a->actor)) * SkillData_Get1C(sk[i])) / 100.0f;
+                    pw[i] = (float)(Chara_GetAgility(((int)a->actor)) * SkillData_Get1C(sk[i])) / 100.0f;
                 } else
                     sk[i] = -1;
             }
@@ -98,11 +98,11 @@ extern "C" int func_0885204C(Battle *s, int *act, int g, unsigned char *out)
                 int k;
                 if (m == 0x1F) {
                     a = Battle_UnitAt(s->units, i);
-                    k = func_088285D0(((int)a->actor), 0xA, f, 0);
+                    k = Chara_GetSkill(((int)a->actor), 0xA, f, 0);
                 } else {
                     int m2 = func_08837374(m);
                     a = Battle_UnitAt(s->units, i);
-                    k = func_088285D0(((int)a->actor), m2, f, 0);
+                    k = Chara_GetSkill(((int)a->actor), m2, f, 0);
                 }
                 if (k != -1) {
                     if (k == 0x24 || k == 0x97 || k == 0x157) {

@@ -13,8 +13,8 @@ extern Group g_ActorMgr[4];
 extern Ge *g_RenderQueue;
 int CharaRes_AllReady(void); int BgField_GetShadowCollision(void); void RenderQueue_Select(int);
 void ActorMgr_BeginShadows(void *); void Actor_DrawShadow(void *); void ActorMgr_EndShadows(void *);
-int FieldStatus_GetFlags(void); int Event_IsActive(void); void Actor_ApplyOverlay(Actor *); void func_0882282C(Actor *); void Actor_EndOverlay(Actor *);
-int Chara_GetHp(Actor *); int Chara_GetMaxHp(Actor *); int Chara_GetMp(Actor *); int Chara_GetMaxMp(Actor *); int func_08829600(Actor *);
+int FieldStatus_GetFlags(void); int Event_IsActive(void); void Actor_ApplyOverlay(Actor *); void Actor_UpdateLightTint(Actor *); void Actor_EndOverlay(Actor *);
+int Chara_GetHp(Actor *); int Chara_GetMaxHp(Actor *); int Chara_GetMp(Actor *); int Chara_GetMaxMp(Actor *); int Chara_GetLevel(Actor *);
 void DungeonHud_DrawNumberAt(Vec4 *, float, int, int, int, int, int, int);
 void BgField_RunAnimatedPass(void); void FieldObj_DrawFirst(void); void FieldObj_DrawNormal(void); void BgField_RunOpaquePass(void); void FieldObj_DrawLast(void); void BgField_RunFadedPass(void);
 }
@@ -63,7 +63,7 @@ extern "C" void Proc_Render3D(void)
             if (a->f70 == 5)
                 continue;
             Actor_ApplyOverlay(a);
-            func_0882282C(a);
+            Actor_UpdateLightTint(a);
             ((ActorClass *)a)->Draw();
             Actor_EndOverlay(a);
             if (a->flags & 0x80)
@@ -76,7 +76,7 @@ extern "C" void Proc_Render3D(void)
                 continue;
             if (Event_IsActive())
                 continue;
-            DungeonHud_DrawNumberAt(((Vec4 *)&a->position), a->settings->radius, Chara_GetHp(a), Chara_GetMaxHp(a), Chara_GetMp(a), Chara_GetMaxMp(a), func_08829600(a), (int)(255.0f - a->f70 / 5.0f * 255.0f));
+            DungeonHud_DrawNumberAt(((Vec4 *)&a->position), a->settings->radius, Chara_GetHp(a), Chara_GetMaxHp(a), Chara_GetMp(a), Chara_GetMaxMp(a), Chara_GetLevel(a), (int)(255.0f - a->f70 / 5.0f * 255.0f));
         }
     }
     BgField_RunAnimatedPass();

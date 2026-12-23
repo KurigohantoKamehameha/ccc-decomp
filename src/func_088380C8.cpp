@@ -9,12 +9,12 @@ void func_08857ABC(void *, int, int);
 void func_088673F8(BattleUnit *, int, int, int);
 void func_0886A2D0(BattleUnit *, int, int, int);
 int func_0884F118(Battle *, int);
-void func_0882FBE0(void *, int, int);
-void func_0882D370(void *, int, int);
-void func_0882D320(void *, int);
-int func_088384D8(Battle *);
-void func_088384FC(Battle *);
-int func_08838020(Battle *);
+void GameCamera_SetMode(void *, int, int);
+void GameCamera_SetViewMode(void *, int, int);
+void GameCamera_SetBattleMode(void *, int);
+int Battle_HasRevive(Battle *);
+void Battle_StartRevive(Battle *);
+int Battle_HasSupportAction(Battle *);
 void func_0883B434(Battle *);
 int func_0884DFA4(Battle *, int);
 void func_08838DA4(Battle *);
@@ -43,14 +43,14 @@ int func_088380C8(Battle *b)
         func_0886A2D0(units[0], 0, 0, 0);
         func_0886A2D0(units[0], 0, 3, 0);
         if (!func_0884F118(b, 0)) {
-            func_0882FBE0(g_Camera, 2, 0);
-            func_0882D370(g_Camera, 1, 1);
-            func_0882D320(g_Camera, 4);
+            GameCamera_SetMode(g_Camera, 2, 0);
+            GameCamera_SetViewMode(g_Camera, 1, 1);
+            GameCamera_SetBattleMode(g_Camera, 4);
             b->f32C &= ~8;
-            if (func_088384D8(b)) {
+            if (Battle_HasRevive(b)) {
                 b->f32C |= 0x20;
-                func_088384FC(b);
-            } else if (func_08838020(b)) {
+                Battle_StartRevive(b);
+            } else if (Battle_HasSupportAction(b)) {
                 b->f32C |= 8;
                 func_0883B434(b);
             } else if (func_0884DFA4(b, b->actionIdx)) {

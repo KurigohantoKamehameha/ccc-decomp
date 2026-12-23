@@ -5,10 +5,10 @@ struct State { char p0[0x1C]; int f1C; char p20[8]; int f28; };
 struct Fld { char p0[0x74]; int f74; };
 extern "C" {
 extern Save g_Save; extern State g_GameState; extern const char D_089AF430[1], D_089AF438[1];
-float func_08826FE4(Actor *); float func_0882757C(Actor *); Actor *Actor_GetPartnerOrLeader(Actor *); int func_08821684(void); int FieldObj_CountByFlags(int, int);
+float Chara_GetHpPercent(Actor *); float Chara_GetMpPercent(Actor *); Actor *Actor_GetPartnerOrLeader(Actor *); int ActorMgr_CountEnemies(void); int FieldObj_CountByFlags(int, int);
 int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *BgField_GetNavigation(void); int NavGrid_GetDistance(void *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *func_08829A90(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
-int func_0882171C(Actor *, int); int Day_GetRound(void); int DungeonHud_IsTalking(void); int Area_GetFloor(int); int Field_GetFlags(void); int Actor_CheckMasterMpHalf(Actor *); int Var_Get(int);
+void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *Actor_FindNearestByLevel(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
+int Actor_IsTargetable(Actor *, int); int Day_GetRound(void); int DungeonHud_IsTalking(void); int Area_GetFloor(int); int Field_GetFlags(void); int Actor_CheckMasterMpHalf(Actor *); int Var_Get(int);
 int func_0896B6E4(void); int func_0896B8A0(void); Fld *Field_Get(void); void Field_SetFlag(int);
 }
 inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
@@ -31,31 +31,31 @@ extern "C" int Actor_CheckAiCondition(Actor *s, int op, int v)
     case 0xC: if (g_GameState.f28 >= v) return 1; break;
     case 0xD: if (g_GameState.f28 <= v) return 1; break;
     case 0xE: if (g_GameState.f28 == v) return 1; break;
-    case 0xF: if (func_08826FE4(s) > v) return 1; break;
-    case 0x10: if (func_08826FE4(s) < v) return 1; break;
-    case 0x11: if (func_08826FE4(s) >= v) return 1; break;
-    case 0x12: if (func_08826FE4(s) <= v) return 1; break;
-    case 0x13: if (func_08826FE4(s) == v) return 1; break;
-    case 0x14: if (func_0882757C(s) > v) return 1; break;
-    case 0x15: if (func_0882757C(s) < v) return 1; break;
-    case 0x16: if (func_0882757C(s) >= v) return 1; break;
-    case 0x17: if (func_0882757C(s) <= v) return 1; break;
-    case 0x18: if (func_0882757C(s) == v) return 1; break;
-    case 0x19: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (func_08826FE4(t) > v) return 1; break; }
-    case 0x1A: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (func_08826FE4(t) < v) return 1; break; }
-    case 0x1B: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (func_08826FE4(t) >= v) return 1; break; }
-    case 0x1C: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (func_08826FE4(t) <= v) return 1; break; }
-    case 0x1D: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (func_08826FE4(t) == v) return 1; break; }
-    case 0x1E: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (func_0882757C(t) > v) return 1; break; }
-    case 0x1F: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (func_0882757C(t) < v) return 1; break; }
-    case 0x20: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (func_0882757C(t) >= v) return 1; break; }
-    case 0x21: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (func_0882757C(t) <= v) return 1; break; }
-    case 0x22: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (func_0882757C(t) == v) return 1; break; }
-    case 0x23: if (func_08821684() > v) return 1; break;
-    case 0x24: if (func_08821684() < v) return 1; break;
-    case 0x25: if (func_08821684() >= v) return 1; break;
-    case 0x26: if (func_08821684() <= v) return 1; break;
-    case 0x27: if (func_08821684() == v) return 1; break;
+    case 0xF: if (Chara_GetHpPercent(s) > v) return 1; break;
+    case 0x10: if (Chara_GetHpPercent(s) < v) return 1; break;
+    case 0x11: if (Chara_GetHpPercent(s) >= v) return 1; break;
+    case 0x12: if (Chara_GetHpPercent(s) <= v) return 1; break;
+    case 0x13: if (Chara_GetHpPercent(s) == v) return 1; break;
+    case 0x14: if (Chara_GetMpPercent(s) > v) return 1; break;
+    case 0x15: if (Chara_GetMpPercent(s) < v) return 1; break;
+    case 0x16: if (Chara_GetMpPercent(s) >= v) return 1; break;
+    case 0x17: if (Chara_GetMpPercent(s) <= v) return 1; break;
+    case 0x18: if (Chara_GetMpPercent(s) == v) return 1; break;
+    case 0x19: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (Chara_GetHpPercent(t) > v) return 1; break; }
+    case 0x1A: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (Chara_GetHpPercent(t) < v) return 1; break; }
+    case 0x1B: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (Chara_GetHpPercent(t) >= v) return 1; break; }
+    case 0x1C: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (Chara_GetHpPercent(t) <= v) return 1; break; }
+    case 0x1D: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (Chara_GetHpPercent(t) == v) return 1; break; }
+    case 0x1E: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (Chara_GetMpPercent(t) > v) return 1; break; }
+    case 0x1F: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (Chara_GetMpPercent(t) < v) return 1; break; }
+    case 0x20: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (Chara_GetMpPercent(t) >= v) return 1; break; }
+    case 0x21: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (Chara_GetMpPercent(t) <= v) return 1; break; }
+    case 0x22: { Actor *t = Actor_GetPartnerOrLeader(s); if (!t) break; if (Chara_GetMpPercent(t) == v) return 1; break; }
+    case 0x23: if (ActorMgr_CountEnemies() > v) return 1; break;
+    case 0x24: if (ActorMgr_CountEnemies() < v) return 1; break;
+    case 0x25: if (ActorMgr_CountEnemies() >= v) return 1; break;
+    case 0x26: if (ActorMgr_CountEnemies() <= v) return 1; break;
+    case 0x27: if (ActorMgr_CountEnemies() == v) return 1; break;
     case 0x28: if (FieldObj_CountByFlags(0x1000, 0x10020) > v) return 1; break;
     case 0x29: if (FieldObj_CountByFlags(0x1000, 0x10020) < v) return 1; break;
     case 0x2A: if (FieldObj_CountByFlags(0x1000, 0x10020) >= v) return 1; break;
@@ -95,8 +95,8 @@ extern "C" int Actor_CheckAiCondition(Actor *s, int op, int v)
     case 0x38: { Actor *t = Foe(s); if (!t) break; if (s->f3E4 - t->f3E4 >= v) return 1; break; }
     case 0x39: { Actor *t = Foe(s); if (!t) break; if (s->f3E4 - t->f3E4 <= v) return 1; break; }
     case 0x3A: { Actor *t = Foe(s); if (!t) break; if (s->f3E4 - t->f3E4 == v) return 1; break; }
-    case 0x3B: { float d; if (!func_08829A90(s, &d, -1, 0)) break; if (d >= v) return 1; break; }
-    case 0x3C: { float d; if (!func_08829A90(s, &d, -1, 0)) break; if (d <= v) return 1; break; }
+    case 0x3B: { float d; if (!Actor_FindNearestByLevel(s, &d, -1, 0)) break; if (d >= v) return 1; break; }
+    case 0x3C: { float d; if (!Actor_FindNearestByLevel(s, &d, -1, 0)) break; if (d <= v) return 1; break; }
     case 0x3D: { float d; if (!FieldObj_FindNearest(&s->position, 0x1000, 0x10020, &d)) break; if (d >= v) return 1; break; }
     case 0x3E: { float d; if (!FieldObj_FindNearest(&s->position, 0x1000, 0x10020, &d)) break; if (d <= v) return 1; break; }
     case 0x3F: if (!s->firstLock) return 1; break;
@@ -111,7 +111,7 @@ extern "C" int Actor_CheckAiCondition(Actor *s, int op, int v)
     case 0x4B: if (s->f3C8 >= v) return 1; break;
     case 0x4C: if (s->f3C8 <= v) return 1; break;
     case 0x4D: if (s->f3C8 == v) return 1; break;
-    case 0x4E: { Actor *t = Foe(s); if (!t) break; if (func_0882171C(t, 0)) return 1; break; }
+    case 0x4E: { Actor *t = Foe(s); if (!t) break; if (Actor_IsTargetable(t, 0)) return 1; break; }
     case 0x40: case 0x41: case 0x42: case 0x4F: return 0;
     case 0x50: break;
     case 0x51: if (Day_GetRound() == v) return 1; break;
@@ -120,7 +120,7 @@ extern "C" int Actor_CheckAiCondition(Actor *s, int op, int v)
     case 0x54: if (g_Save.f78 == v) return 1; break;
     case 0x55: {
         float d;
-        Actor *t = func_08829A90(s, &d, 0, 0);
+        Actor *t = Actor_FindNearestByLevel(s, &d, 0, 0);
         if (!t || (t->stateFlags & 0x4000) || (t->flags & 0x20)) break;
         if (d < 12.0f) {
             if (s->f4C & 0x40000) break;
@@ -137,7 +137,7 @@ extern "C" int Actor_CheckAiCondition(Actor *s, int op, int v)
     case 0x5A: if (g_Save.f8 == v) return 1; break;
     case 0x5B: if (!s->f3D0) return 1; break;
     case 0x5C: if (!s->f3D4) return 1; break;
-    case 0x5D: { float d; if (!func_08829A90(s, &d, -1, D_089AF430)) break; if (d <= v) return 1; break; }
+    case 0x5D: { float d; if (!Actor_FindNearestByLevel(s, &d, -1, D_089AF430)) break; if (d <= v) return 1; break; }
     case 0x5E: {
         switch (g_Save.f24) {
         case 17: if (Flag_Get(0x8B5)) return v; break;

@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 extern "C" {
 #include "game/battle.h"
-extern int func_08828638(struct Actor *, int);
+extern int Master_CountEquipSkills(struct Actor *, int);
 extern int func_08855394(int);
 
 int func_08855420(int k)
@@ -11,7 +11,7 @@ int func_08855420(int k)
     case 2: r = Item_CountOwnedInCategory(0); break;
     case 1: {
         Battle *b = Battle_Get();
-        if (b && Battle_UnitAt(b->units, 2)) r = func_08828638(Battle_UnitAt(b->units, 2)->actor, 0);
+        if (b && Battle_UnitAt(b->units, 2)) r = Master_CountEquipSkills(Battle_UnitAt(b->units, 2)->actor, 0);
         break;
     }
     case 0: r = func_08855394(0); break;

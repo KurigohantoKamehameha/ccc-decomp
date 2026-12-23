@@ -1,7 +1,7 @@
 typedef unsigned int undefined4;
 extern int g_Camera;
-int func_0882C544(void *, float);
-void func_0882C5A0(void *, int, float);
+int GameCamera_SetFov(void *, float);
+void GameCamera_StartFovStep(void *, int, float);
 int func_08866618();
 undefined4 func_08868498(float param_1, int param_2, int param_3, int param_4)
 {
@@ -17,11 +17,11 @@ undefined4 func_08868498(float param_1, int param_2, int param_3, int param_4)
   {
     if (param_3 == 0)
     {
-      func_0882C544(g_Camera, param_1);
+      GameCamera_SetFov(g_Camera, param_1);
     }
     else
     {
-      func_0882C5A0(g_Camera, param_3, param_1);
+      GameCamera_StartFovStep(g_Camera, param_3, param_1);
     }
   }
   return new_var;

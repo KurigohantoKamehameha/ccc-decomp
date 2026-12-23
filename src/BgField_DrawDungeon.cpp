@@ -11,7 +11,7 @@ typedef struct Field { char p0[0xC]; Map *map; char p10[0x128]; Act **begin, **e
 typedef struct CmdBuf { int *cur; } CmdBuf;
 extern CmdBuf *g_RenderQueue;
 extern int g_Camera;
-void func_0882C4F0(int, int);
+void GameCamera_ApplyViewport(int, int);
 void BgField_ApplyFog(Field *);
 int func_089620A8(void);
 void PaletteAnim_Apply(void *);
@@ -53,7 +53,7 @@ static inline void Bar(float y0, float y1, int c0, int c1) {
 }
 static inline int On(Ent *x) { return x && x->info && (*x->info & 0x1000); }
 void BgField_DrawDungeon(Field *o) {
-    func_0882C4F0(g_Camera, 0);
+    GameCamera_ApplyViewport(g_Camera, 0);
     BgField_ApplyFog(o);
     if (func_089620A8()) {
         Act **it = o->begin, **end = o->end; int fl = 0; Mdl *m = 0; Act *a = 0; Part *p = 0;

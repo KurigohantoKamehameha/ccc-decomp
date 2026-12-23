@@ -19,10 +19,10 @@ int func_0884B8F4(int);
 int func_0884B8E0(int);
 void func_088504D0(Battle *, void *);
 void func_088504E4(Battle *, int);
-void func_088336E8(int *, BattleHud *);
+void BattleCmd_ChangeByInput(int *, BattleHud *);
 void func_08856E4C(BattleHud *, int);
 void Pad_Clear(LocalPad *);
-int func_088343BC(Battle *, int, int);
+int Battle_GetCmdMpCost(Battle *, int, int);
 void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 inline void AddMp(Battle *b, int i, int d) { b->side[i].f50 += d; }
@@ -49,7 +49,7 @@ int func_08836730(Battle *b, int side, int *act, int idx)
             r = 1;
         }
     } else {
-        func_088336E8(&b->side[side].f48, ((BattleHud *)b->hud));
+        BattleCmd_ChangeByInput(&b->side[side].f48, ((BattleHud *)b->hud));
         if (Trig(g_Pad.f44)) {
             func_088504D0(b, (void *)1);
             func_088504E4(b, 2);
@@ -71,7 +71,7 @@ int func_08836730(Battle *b, int side, int *act, int idx)
     if (r) Play(3, true);
     else if (back) Play(3, true);
     if (used) {
-        int v = func_088343BC(b, side, idx);
+        int v = Battle_GetCmdMpCost(b, side, idx);
         AddMp(g_Battle, side, -v);
         if (func_0884B8E0(b->side[side].cmd[idx])) {
             if (b->side[0].fB8 > 0) b->side[0].fB8--;

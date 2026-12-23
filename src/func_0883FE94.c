@@ -11,9 +11,9 @@ typedef struct {
 } EnemyParam;
 
 extern int CharaId_Kind(int);
-extern ServantParam *func_08826A40(ServantParam *);
+extern ServantParam *ServantParam_Ctor(ServantParam *);
 extern int ServantParam_Copy(ServantParam *, int, int);
-extern int func_08823D18(EnemyParam *, int, int);
+extern int EnemyParam_Copy(EnemyParam *, int, int);
 
 int func_0883FE94(int id)
 {
@@ -25,13 +25,13 @@ int func_0883FE94(int id)
     case 0:
         break;
     case 1: {
-        func_08826A40(&servant);
+        ServantParam_Ctor(&servant);
         if (ServantParam_Copy(&servant, id, -1))
             result = servant.resourceIndex;
         break;
     }
     case 2: {
-        if (func_08823D18(&enemy, id, 1))
+        if (EnemyParam_Copy(&enemy, id, 1))
             result = enemy.resourceIndex;
         break;
     }

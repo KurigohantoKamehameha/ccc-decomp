@@ -6,7 +6,7 @@ extern "C" {
 extern "C" {
 extern int g_LayoutHidden;
 void Layout_PlayMotion(void *, int, unsigned char, unsigned char); int Layout_IsMotionStop(void *); void Layout_SetFlags(void *, int); void NameEntry_SetPhase(void *, int);
-int strlen(const char *); void Save_SetPlayer(int); int func_08823EF8(int); int func_08823C58(void *, int);
+int strlen(const char *); void Save_SetPlayer(int); int CharaParam_FindIndex(int); int MasterParam_Copy(void *, int);
 }
 struct Names { char a[12], b[12], c[12]; };
 struct H { void *p; H() {} H(Layout *q) : p(q) {} };
@@ -68,8 +68,8 @@ extern "C" void func_08892208(S *s)
             sv->f1E = 0;
             break;
         }
-        int t = func_08823EF8(idx);
-        func_08823C58(&sv->fCC4, t);
+        int t = CharaParam_FindIndex(idx);
+        MasterParam_Copy(&sv->fCC4, t);
         break;
     }
 }

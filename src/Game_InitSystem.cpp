@@ -18,7 +18,7 @@ void GfxCmd_Init(int, int, int);
 void LayoutRes_InitTable(void);
 void SystemDialog_Ctor(void *);
 void InstallNotice_Create(void);
-void func_0882BE18(void *);
+void GameCamera_Ctor(void *);
 void AreaShape_InitList(void);
 void Chara_InitDataList(void);
 void CharaPack_CreateEntries(void);
@@ -43,7 +43,7 @@ extern char g_GameRunning;
 struct S1 { char pad[0x19C90]; S1() { Sound_Ctor(this); } };
 struct S2 { char pad[0x48]; S2() { List_Init(this, 0); } };
 struct S3 { char pad[0x50]; S3() { SystemDialog_Ctor(this); } };
-struct S4 { char pad[0x590]; S4() { func_0882BE18(this); } };
+struct S4 { char pad[0x590]; S4() { GameCamera_Ctor(this); } };
 static inline void *operator new(unsigned int sz) { return Mem_New(sz); }
 extern "C" void Game_InitSystem(void) {
     unsigned int tm[4];

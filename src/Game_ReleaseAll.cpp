@@ -8,7 +8,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_08833198();
+M2C_UNK BattleBgm_FreeTable();
 M2C_UNK Dialog_Unload();
 M2C_UNK MainMenu_Unload();
 M2C_UNK func_088942AC();
@@ -24,7 +24,7 @@ void Game_ReleaseAll(void) {
     MainMenu_Unload();
     File_Free(D_08B64370);
     ParamTables_Free();
-    func_08833198();
+    BattleBgm_FreeTable();
     Field_ReleaseParamList();
     Field_ReleaseLists();
 }

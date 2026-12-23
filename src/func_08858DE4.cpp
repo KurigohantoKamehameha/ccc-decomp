@@ -4,7 +4,7 @@ extern "C" {
 #include "game/battle_hud.h"
 extern void *g_Sound;
 extern int Sound_PlaySeIndex(void *, int, unsigned char, int, int, int);
-extern int func_088256C0(int, int);
+extern int ServantSkill_Count(int, int);
 
 void func_08858DE4(BattleHud *h)
 {
@@ -17,7 +17,7 @@ void func_08858DE4(BattleHud *h)
         Sound_PlaySeIndex(g_Sound, 0x20, on, 0, 0x7F, 0x40);
     }
     changed = 0;
-    v = func_088256C0(0, 0);
+    v = ServantSkill_Count(0, 0);
     l = &h->l180;
     if (v != h->f870) {
         Battle *b;

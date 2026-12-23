@@ -40,7 +40,7 @@ void func_088B1C48(S *s)
     if (cc.rgba[3] < 0xC8)
         col = (cc.rgba[3] << 24) | 0xFFFFFF;
     func_08878E70(s->g2, col);
-    int need = Level_GetNextExp(g_Save.servant);
+    int need = Level_GetNextExp(g_Save.servantLevel);
     int rest = need - g_Save.fCE0;
     float rate = 0.0f;
     if (rest > 0)

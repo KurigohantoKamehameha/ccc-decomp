@@ -81,8 +81,8 @@ extern "C" void func_08867E90(Unit *u, int a, int b, int c, float f, float g, fl
 extern "C" void Actor_ShowShape(int a, int *name, int b);
 extern "C" void func_0884151C(Unit *u, int a, int b);
 extern "C" int func_08841738(Unit *u);
-extern "C" void func_0882DD54(void *c, int a, int b, float f);
-extern "C" void func_0882DDB0(void *c);
+extern "C" void GameCamera_SetShotBlend(void *c, int a, int b, float f);
+extern "C" void GameCamera_ClearShotBlends(void *c);
 extern "C" void func_0886BC0C(Unit *u, int a, int *name, int b, int c);
 extern "C" char *Chara_GetSlot(int a);
 extern "C" void func_088411DC(Unit *u, char *a, char *b);
@@ -585,12 +585,12 @@ extern "C" int *ScriptOp_14(Script *s)
             int y = s->pc[2];
             void *g = g_Camera;
             float value = F(3);
-            if (g) func_0882DD54(g, x, y, value);
+            if (g) GameCamera_SetShotBlend(g, x, y, value);
         }
         s->pc = s->pc + 4;
         break;
     case 98:
-        if (g_Camera) func_0882DDB0(g_Camera);
+        if (g_Camera) GameCamera_ClearShotBlends(g_Camera);
         s->pc += 1;
         break;
     case 99: {

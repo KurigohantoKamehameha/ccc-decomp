@@ -3,7 +3,7 @@
 #include "game/game_camera.h"
 extern "C" GameCamera *g_Camera;
 extern "C" int CamBank_Find(void *, int);
-extern "C" void func_0882FBE0(GameCamera *, int, void *);
+extern "C" void GameCamera_SetMode(GameCamera *, int, void *);
 extern "C" int EventRes_GetCount(void *, int);
 extern "C" void **EventRes_GetCamBank(void *, int);
 extern "C" void Event_PlayCameraAt(Event *o, int idx, Vec3W *pos, float yaw)
@@ -15,7 +15,7 @@ extern "C" void Event_PlayCameraAt(Event *o, int idx, Vec3W *pos, float yaw)
     if (target) {
         GameCamera *c = g_Camera;
         int flag = 0;
-        func_0882FBE0(c, 12, 0);
+        GameCamera_SetMode(c, 12, 0);
         c->f55C = target;
         c->f558 = 0.0f;
         c->f560 = 0;

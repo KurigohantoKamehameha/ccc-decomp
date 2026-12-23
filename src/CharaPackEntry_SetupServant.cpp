@@ -9,8 +9,8 @@ extern GS g_GameState;
 extern float D_08B29650, D_08B29654, D_08B29658;
 extern int D_08B2965C;
 void Actor_GetPos(Actor *, Vec3WA *); void Actor_SetPosVec(Actor *, const void *); void Actor_SetRotY(Actor *, float); void Actor_SetRotationVec(Actor *, const void *); float Actor_GetYaw(Actor *);
-void *Chara_GetSlot(int); void *memcpy(void *, const void *, unsigned); Actor *Actor_FindByKind(int); void func_0882A074(Actor *);
-int func_0896B24C(int); float func_08988F74(float); float func_08988E4C(float); void func_08827DC8(Actor *, int, int); void func_08829348(Actor *, int, Eq *, int); void func_08827D2C(Actor *, int); void func_088217C8(void *, int);
+void *Chara_GetSlot(int); void *memcpy(void *, const void *, unsigned); Actor *Actor_FindByKind(int); void Actor_ResetAi(Actor *);
+int func_0896B24C(int); float func_08988F74(float); float func_08988E4C(float); void Chara_FillMp(Actor *, int, int); void Chara_InitParams(Actor *, int, Eq *, int); void Chara_RecalcMaxMp(Actor *, int); void Actor_ShowByName(void *, int);
 void CharaPackEntry_SetupServant(S *s)
 {
     if ((g_GameState.flags & 0x40) || func_0896B24C(g_GameState.scene)) {
@@ -46,17 +46,17 @@ void CharaPackEntry_SetupServant(S *s)
         if (s->fAC)
             Actor_SetPosVec(s->actor, &s->pos);
         if (g_GameState.flags & 0x40)
-            func_08827DC8(s->actor, 1, 0);
+            Chara_FillMp(s->actor, 1, 0);
         else
-            func_08827DC8(s->actor, 0, 0);
+            Chara_FillMp(s->actor, 0, 0);
         if (s->actor->id == 0x26) {
             s->actor->charaId = 0x40;
-            func_08829348(s->actor, 1, ((Eq *)s->actor->data), 1);
-            func_08827D2C(s->actor, 0);
-            func_08827DC8(s->actor, 1, 0);
+            Chara_InitParams(s->actor, 1, ((Eq *)s->actor->data), 1);
+            Chara_RecalcMaxMp(s->actor, 0);
+            Chara_FillMp(s->actor, 1, 0);
         }
         s->actor->flags |= 0x801000;
-        func_0882A074(s->actor);
+        Actor_ResetAi(s->actor);
     } else {
         if (g_GameState.scene == 0x20 || g_GameState.scene == 0x21) {
             if (s->actor) {
@@ -69,14 +69,14 @@ void CharaPackEntry_SetupServant(S *s)
                     s->actor->flags |= 0x10000;
                     s->actor->f958 = 4;
                 }
-                func_08827DC8(s->actor, 0, 0);
+                Chara_FillMp(s->actor, 0, 0);
                 s->actor->flags |= 0x801000;
             }
         } else {
             void *q = Chara_GetSlot(s->f7C);
-            func_08827DC8(s->actor, 0, 0);
+            Chara_FillMp(s->actor, 0, 0);
             if (q)
-                func_088217C8(q, 0);
+                Actor_ShowByName(q, 0);
         }
         memcpy(s->slot, Chara_GetSlot(s->f7C), 0x20);
         if (s->fAC)

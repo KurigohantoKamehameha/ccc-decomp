@@ -27,7 +27,7 @@ void CharaData_FreeAll(void);
 void CharaPack_ResetAll(void);
 void ScreenFilter_Clear(void);
 void EffectSystem_Close(void);
-void func_0882BF14(int a);
+void GameCamera_Reset(int a);
 void FieldScene_Unload(FieldScene *m)
 {
     void *e;
@@ -61,7 +61,7 @@ void FieldScene_Unload(FieldScene *m)
     ScreenFilter_Clear();
     EffectSystem_Close();
     GameState_Set(0);
-    func_0882BF14(g_Camera);
+    GameCamera_Reset(g_Camera);
     m->flags = 0;
     m->f74 = 0;
     m->f160 = -1;

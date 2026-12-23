@@ -9,15 +9,15 @@ inline bool Bt(unsigned int v, unsigned int b) { return (v & b) != 0; }
 extern "C" int rand(void);
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" { extern void *g_Camera; extern void *g_Sound; int Sound_PlaySeIndex(void *, int, bool, int, int, int);
-void func_0882FBE0(void *, int, int); void func_0882D8BC(void *, int); int func_088372C0(int, int); void func_0884F62C(Battle *, int, int, int); void func_0884DC30(Battle *, int); void func_08841760(BattleUnit *, int); int func_0884EEBC(Battle *, int, int); int func_0883734C(int); int func_08837360(int); int func_0884DC28(Battle *); void func_088575F0(void *); int func_08837338(int); void func_088414D0(BattleUnit *); int func_0884B8A8(void *); int func_0884B8B4(void *); int func_0884B8C0(void *); int func_0884B8CC(void *); int func_0885204C(Battle *, void **, int, unsigned char *); int func_08851C5C(Battle *, void **); int func_0884EE44(Battle *, int, void *, int); void func_08840E80(BattleUnit *); void func_08845964(BattleUnit *); void func_08837B8C(Battle *); }
+void GameCamera_SetMode(void *, int, int); void GameCamera_StartKeyShot(void *, int); int func_088372C0(int, int); void func_0884F62C(Battle *, int, int, int); void func_0884DC30(Battle *, int); void func_08841760(BattleUnit *, int); int func_0884EEBC(Battle *, int, int); int func_0883734C(int); int func_08837360(int); int func_0884DC28(Battle *); void func_088575F0(void *); int func_08837338(int); void func_088414D0(BattleUnit *); int func_0884B8A8(void *); int func_0884B8B4(void *); int func_0884B8C0(void *); int func_0884B8CC(void *); int func_0885204C(Battle *, void **, int, unsigned char *); int func_08851C5C(Battle *, void **); int func_0884EE44(Battle *, int, void *, int); void func_08840E80(BattleUnit *); void func_08845964(BattleUnit *); void func_08837B8C(Battle *); }
 struct Hv { BattleHudView *v[256]; }; struct Hw { BattleHudView *h; };
 inline void St(Battle *s, int i, int v) { BattleHudView *h = ((BattleHudView *)s->hud); h->f8F0[i].id = v; h->f8F0[i].state = 0; h->f8F0[i].time = 0; }
 inline unsigned char Lk(const BattleSide *q, int i, int t) { return q[i].f3C[t]; }
 inline void SetT(Battle *s, int i, int a, int b, int c) { s->f3E4[i].f0 = a; s->f3E4[i].f4 = b; s->f3E4[i].f8 = c; }
 inline void Se2(int n, bool c) { Sound_PlaySeIndex(g_Sound, n, c, 0, 0x7F, 0x40); }
 inline void Se(int n) { Se2(n, 1); }
-inline void Draw(Battle *s) { for (int j = 0; j < 2; j++) { s->f338[j] = 0xF; s->f330[j] |= 0x20; s->f330[j] |= 0x100; } func_0882FBE0(g_Camera, 0xE, 0); }
-inline void Miss(Battle *s) { for (int j = 0; j < 2; j++) { s->f338[j] = 0xF; s->f330[j] |= 0x400; } func_0882FBE0(g_Camera, 0xE, 0); }
+inline void Draw(Battle *s) { for (int j = 0; j < 2; j++) { s->f338[j] = 0xF; s->f330[j] |= 0x20; s->f330[j] |= 0x100; } GameCamera_SetMode(g_Camera, 0xE, 0); }
+inline void Miss(Battle *s) { for (int j = 0; j < 2; j++) { s->f338[j] = 0xF; s->f330[j] |= 0x400; } GameCamera_SetMode(g_Camera, 0xE, 0); }
 inline int L39(BattleUnitArray &l, int i) { BattleUnit *u = l.At(i); return u->f1138; }
 inline int PI(Battle *s, BattleUnitArray &l, int i) { return func_088372C0(s->side[i].fBC, L39(l, i)); }
 inline void Dn(Battle *s, bool *done, int i, int v) { done[i] = 1; { BattleHudView *h = ((Hv *)s)->v[0xF8]; h->f8F0[i].id = v; h->f8F0[i].state = 0; h->f8F0[i].time = 0; } Se(0x72); }
@@ -30,7 +30,7 @@ extern "C" void func_088390BC(Battle *s)
     if (b10) s->f348 |= 0x10;
     if (b20) s->f348 |= 0x20;
     s->f378 = -1; int best = -1;
-    if (s->actionIdx == 0 && Gr(s->units.u, 0)) func_0882D8BC(g_Camera, Gr(s->units.u, 0)->kind);
+    if (s->actionIdx == 0 && Gr(s->units.u, 0)) GameCamera_StartKeyShot(g_Camera, Gr(s->units.u, 0)->kind);
     if (!b4) { if (s->actionIdx == 0) ((BattleHudView *)s->hud)->One(1, 0, 0); else ((BattleHudView *)s->hud)->One(s->actionIdx + 1, 0, 0); }
     for (int i = 0; i < 2; i++) {
         BattleUnit *u = s->units.At(i);
@@ -99,7 +99,7 @@ extern "C" void func_088390BC(Battle *s)
         else if (r == 2) {
             if (ids[0] == 8 && ids[1] == 8) {
                 for (int j = 0; j < 2; j++) { s->f338[j] = 0xF; s->f330[j] |= 0x20; }
-                func_0882FBE0(g_Camera, 0xE, 0); func_088575F0(((BattleHudView *)s->hud));
+                GameCamera_SetMode(g_Camera, 0xE, 0); func_088575F0(((BattleHudView *)s->hud));
             }
             if (ids[0] == 8 || ids[1] == 8) { for (int j = 0; j < 2; j++) s->f330[j] |= 8; }
             else {

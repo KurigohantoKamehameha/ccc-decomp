@@ -32,7 +32,7 @@ int GfxCmd_PushType1(float, float, float, float, float, int, int, int, int, int,
 void Actor_GetPos(Actor *, Vec3WA *);
 void Vfpu_Vec3Sub(void *, const void *, const void *);
 float Vfpu_Sqrtf(float);
-int func_08821E64(int);
+int CharaId_IsEnemy(int);
 int GfxCmd_PushCallback(void (*)(void), int, int);
 void Gfx_SetLinearFilter(void);
 void Gfx_SetNearestFilter(void);
@@ -218,7 +218,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
             if (kind == 2 && mode == 1) {
                 int tex[2] = { 0x1160006, 0x1160006 };
                 PUSH(col, 0, 0, tex[mode], 0, pri, SX(dx), SY(dy), 1.0f, 1.0f, 0.0f);
-            } else if (mode == 0 && func_08821E64(a->id)) {
+            } else if (mode == 0 && CharaId_IsEnemy(a->id)) {
                 kind = a->kind;
                 dx = SX(dx);
                 dy = SY(dy);

@@ -4,8 +4,8 @@ extern "C" {
 typedef int s32;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-s32 func_08820C68(M2C_UNK);
-s32 func_088286D4(s32, s32, M2C_UNK);
+s32 Actor_GetAt(M2C_UNK);
+s32 Master_GetEquipSkill(s32, s32, M2C_UNK);
 extern s32 g_StatusPool;
 extern M2C_UNK g_GameState;
 extern M2C_UNK g_StatusList;
@@ -25,7 +25,7 @@ s32 StatusList_GetFlags(void)
   var_s1 = 0;
   if ((*((s32 *) (((s8 *) (&g_GameState)) + 4))) & 0x40)
   {
-    temp_s0 = func_08820C68(0);
+    temp_s0 = Actor_GetAt(0);
     if (g_StatusPool != 0)
     {
       var_a0 = inline_fn();
@@ -45,7 +45,7 @@ s32 StatusList_GetFlags(void)
     {
       do
       {
-        temp_v0 = SkillData_Get12(func_088286D4(temp_s0, var_s2, 2));
+        temp_v0 = SkillData_Get12(Master_GetEquipSkill(temp_s0, var_s2, 2));
         switch (temp_v0)
         {
           if (1)

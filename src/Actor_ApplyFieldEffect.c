@@ -1,8 +1,8 @@
 #include "game/actor.h"
 
 typedef struct { int f0, f4; char p[0xC]; int f14, f18; } Arg;
-extern void func_088266A0(int *, int *, int *);
-extern void func_08828D54(Actor *, Actor *, Arg *, int *);
+extern void Action_GetTargets(int *, int *, int *);
+extern void Action_Apply(Actor *, Actor *, Arg *, int *);
 void Actor_ApplyFieldEffect(Arg *arg)
 {
     Actor *a = Actor_FindByKind(0);
@@ -10,7 +10,7 @@ void Actor_ApplyFieldEffect(Arg *arg)
     Actor *target[2];
     int x, y, i;
     target[0] = target[1] = 0;
-    func_088266A0(&arg->f4, &x, &y);
+    Action_GetTargets(&arg->f4, &x, &y);
     switch (y) {
     case 0:
         target[0] = a;
@@ -26,7 +26,7 @@ void Actor_ApplyFieldEffect(Arg *arg)
     for (i = 0; i < 2; i++) {
         if (target[i]) {
             int out = -1;
-            func_08828D54(a, target[i], arg, &out);
+            Action_Apply(a, target[i], arg, &out);
             target[i]->f1B7C = arg->f14;
             target[i]->f1B80 = arg->f18;
         }

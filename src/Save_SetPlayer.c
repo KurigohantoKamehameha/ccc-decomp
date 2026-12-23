@@ -2,8 +2,8 @@
 #include "game/funcs.h"
 
 extern void Inventory_SetCount(int, int, int);
-extern int func_08823C58(void *, int);
-extern int func_08823EF8(int);
+extern int MasterParam_Copy(void *, int);
+extern int CharaParam_FindIndex(int);
 extern int Level_GetNextExp(int);
 
 void Save_SetPlayer(int profile)
@@ -26,8 +26,8 @@ void Save_SetPlayer(int profile)
         language = profile;
     }
     g_Save.lang = language;
-    int paramIndex = func_08823EF8(g_Save.f8);
-    func_08823C58(&g_Save.fCC4, paramIndex);
+    int paramIndex = CharaParam_FindIndex(g_Save.f8);
+    MasterParam_Copy(&g_Save.fCC4, paramIndex);
     if (g_Save.fCCE != -1) {
         Inventory_SetCount(g_Save.fCCE, g_Save.fCD0, 1);
     }

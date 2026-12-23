@@ -31,7 +31,7 @@ void Game_LoadInitData(void)
     D_08B64370 = File_Load(D_089A7AD8, 0, 0, -1, 0, 0);
     Field_LoadLists();
     Field_LoadParamList();
-    func_08833154();
+    BattleBgm_LoadTable();
     CharaTable_Load();
     ParamTables_Load();
     MainMenu_LoadAssets();

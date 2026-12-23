@@ -24,7 +24,7 @@ void func_08996DD4(int);
 void sceGuOffset(int, int);
 void Gfx_ResetState(void);
 int func_08996A84(void);
-void func_0882C4F0(int, int);
+void GameCamera_ApplyViewport(int, int);
 void sceGuBlendFunc(int, int, int, int, int);
 void sceGuDepthMask(int);
 void sceGuSetAllStatus(int);
@@ -68,7 +68,7 @@ void FieldScreen_DrawWave(void) {
     sceGuOffset(0x710, 0x778);
     Gfx_ResetState();
     st = func_08996A84();
-    func_0882C4F0(g_Camera, 0);
+    GameCamera_ApplyViewport(g_Camera, 0);
     func_0899699C(5);
     func_08997110(1, 0, 0, 0);
     func_0899728C(0, 0x100, 0x100, 0x100, (void *)((unsigned int)sceGeEdramGetAddr() + 0xCC000u));

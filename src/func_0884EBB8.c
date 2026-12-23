@@ -12,7 +12,7 @@ typedef struct {
 } Sound;
 
 extern Sound *g_Sound;
-extern int func_088331D0(void *context, int second, int first);
+extern int BattleBgm_Find(void *context, int second, int first);
 
 void func_0884EBB8(Battle *battle)
 {
@@ -31,7 +31,7 @@ void func_0884EBB8(Battle *battle)
         first = firstUnit->kind;
     }
 
-    int track = func_088331D0(battle->fB8, second, first);
+    int track = BattleBgm_Find(battle->fB8, second, first);
     if (battle->f31C != track) {
         int pan = 0;
         Sound_PlayVoice(g_Sound, track, 0, pan, 0, 0x7F);

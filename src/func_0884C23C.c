@@ -4,7 +4,7 @@
 typedef struct BUnit { char p[0x18]; int kind; } BUnit;
 typedef struct BSide { int f0; BUnit *u; } BSide;
 
-extern int func_08834964(Battle *, int, int, int);
+extern int Battle_GetInfoRank(Battle *, int, int, int);
 extern int func_0884BB68(int, unsigned char);
 int func_0884C23C(void)
 {
@@ -15,7 +15,7 @@ int func_0884C23C(void)
     s = ((BSide *)b->units);
     r = 0;
     if (s->u->kind == 0x27 && b->turn == 9) r = 1;
-    else if (func_08834964(b, 1, 4, 1) >= 3 && func_0884BB68(1, 1)) r = 1;
+    else if (Battle_GetInfoRank(b, 1, 4, 1) >= 3 && func_0884BB68(1, 1)) r = 1;
     else if (func_0884BB68(1, 0)) r = 1;
     return r;
 }

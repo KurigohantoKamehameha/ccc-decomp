@@ -12,8 +12,8 @@ struct BattleView : Battle {
 template<class T> inline const T &ClT(const T &v, const T &lo, const T &hi) { return v < lo ? lo : hi < v ? hi : v; }
 struct Sv { char _0[0xCE4]; int fCE4[64]; void Inc(int i) { fCE4[i]++; fCE4[i] = ClT<int>(fCE4[i], 0, 255); } };
 struct Rs { int a, b, c, d, e, f, g; };
-extern "C" { extern Sv g_Save; int rand(void); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); void func_08857ABC(struct BattleHud *, int, int); void ScreenFx_SetFilterOn(int); int func_088283DC(int, int, int); int Chara_GetMaxMp(int); int Chara_GetMaxHp(int); void Chara_AddMp(int, int); void Chara_AddHp(int, int); int func_08829600(int); void func_08825050(int, int *, int *, int);
-int func_08827824(int); int func_08827898(int); int Save_GetDifficulty(void); int func_0882790C(int); int func_08827FF4(int); int func_08827AD8(int); int func_08827980(int, int); int func_08827A2C(int, int); void Inventory_Add(int, int, int); int func_088220EC(int); void Var_AddClamp(int, int, int, int); float func_08826FE4(int); int func_088267CC(int); int Chara_GetKind(int); int func_08821E40(int); void func_08849554(BattleUnitView *, int, int); void func_08857320(struct BattleHud *, Rs *); }
+extern "C" { extern Sv g_Save; int rand(void); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); void func_08857ABC(struct BattleHud *, int, int); void ScreenFx_SetFilterOn(int); int Chara_GetExtraSkill(int, int, int); int Chara_GetMaxMp(int); int Chara_GetMaxHp(int); void Chara_AddMp(int, int); void Chara_AddHp(int, int); int Chara_GetLevel(int); void Master_GetEquipMpEffects(int, int *, int *, int);
+int Chara_GetExp(int); int Chara_GetMoney(int); int Save_GetDifficulty(void); int Chara_GetDropRate(int); int Chara_GetLuck(int); int Chara_GetRareDropRate(int); int Chara_GetDropKind(int, int); int Chara_GetDropId(int, int); void Inventory_Add(int, int, int); int EnemyId_GetIndex(int); void Var_AddClamp(int, int, int, int); float Chara_GetHpPercent(int); int func_088267CC(int); int Chara_GetKind(int); int func_08821E40(int); void func_08849554(BattleUnitView *, int, int); void func_08857320(struct BattleHud *, Rs *); }
 struct Rn { unsigned seed; Rn() { seed = rand(); } unsigned short Next() { seed = seed * 0x343FD + 0x269EC3; return (seed >> 16) & 0x7FFF; } int Pct() { return Next() % 100 + 1; } };
 inline int Max(const int &a, const int &b) { return a < b ? b : a; }
 inline int Clv(int v, int lo, int hi) { return v < lo ? lo : hi < v ? hi : v; }
@@ -24,7 +24,7 @@ inline bool Sv5(const BattleUnitView &u) { return u.Id() == 0x11 || u.Id() == 0x
 inline bool Sv4(BattleUnitView *u) { return u->Id() == 0x11 || u->Id() == 0x13 || u->Id() == 0x12 || u->Id() == 0x14; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 inline int Kx(BattleUnitView *u) { if (u->Id() == 0x11) return 0; if (u->Id() == 0x12) return 1; if (u->Id() == 0x13) return 2; return 3; }
-inline int Kp(BattleView *s, BattleUnitView *u) { return func_08826FE4(((int)u->actor)) <= 30.0f ? 2 : 1; }
+inline int Kp(BattleView *s, BattleUnitView *u) { return Chara_GetHpPercent(((int)u->actor)) <= 30.0f ? 2 : 1; }
 extern "C" void func_08851398(BattleView *s)
 {
     Rs z; int a, b; s->fDC = 8;
@@ -34,7 +34,7 @@ int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = s->units;
     if (((BattleUnitView *)l.u[0])->Id() == 0x11 || ((BattleUnitView *)l.u[0])->Id() == 0x13 || ((BattleUnitView *)l.u[0])->Id() == 0x12 || ((BattleUnitView *)l.u[0])->Id() == 0x14) {
         int z0 = 0;
         for (int j = 0; j < 6; j++) {
-            int sk = func_088283DC(((int)l.u[0]->actor), j, z0);
+            int sk = Chara_GetExtraSkill(((int)l.u[0]->actor), j, z0);
             if (SkillData_Get0E(sk) == 0x1A) {
                 if (SkillData_Get12(sk) == 0x29) mm = SkillData_Get10(sk);
                 else if (SkillData_Get12(sk) == 0x2C) { int p = SkillData_Get10(sk); int h = Chara_GetMaxMp(((int)l.u[0]->actor)); h = (int)((float)(h * p) / 100.0f); Chara_AddMp(((int)l.u[0]->actor), h); }
@@ -45,12 +45,12 @@ int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = s->units;
         }
     }
     int l1 = 1, l0;
-    if (l.u[2]) l1 = func_08829600(((int)l.u[2]->actor));
-    if (l.u[3]) l0 = func_08829600(((int)l.u[3]->actor)); else l0 = func_08829600(((int)l.u[1]->actor));
+    if (l.u[2]) l1 = Chara_GetLevel(((int)l.u[2]->actor));
+    if (l.u[3]) l0 = Chara_GetLevel(((int)l.u[3]->actor)); else l0 = Chara_GetLevel(((int)l.u[1]->actor));
     int one = 0;
-    if (l.u[2]) { a = 0; b = 0; func_08825050(((int)l.u[2]->actor), &a, &b, 0); one = l.u[2]->kind == 1; }
+    if (l.u[2]) { a = 0; b = 0; Master_GetEquipMpEffects(((int)l.u[2]->actor), &a, &b, 0); one = l.u[2]->kind == 1; }
     int kd = 0; if (((BattleUnitView *)l.u[0])->Id() == 0x11) kd = 0; else if (((BattleUnitView *)l.u[0])->Id() == 0x12) kd = 1; else if (((BattleUnitView *)l.u[0])->Id() == 0x13) kd = 2; else kd = 3;
-    BattleUnitView *foe = (BattleUnitView *)l.u[1]; int ex = func_08827824(((int)foe->actor));
+    BattleUnitView *foe = (BattleUnitView *)l.u[1]; int ex = Chara_GetExp(((int)foe->actor));
     int v = 0;
     if (l1 < 0x63) {
         int d = l1 - l0;
@@ -61,29 +61,29 @@ int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = s->units;
     }
     v = Max(v, 0);
     s->f3AC = v; s->f3AC = Clamp(s->f3AC, 0, 99999);
-    int g = (int)((float)(func_08827898(((int)l.u[1]->actor)) * 100) / 100.0f);
+    int g = (int)((float)(Chara_GetMoney(((int)l.u[1]->actor)) * 100) / 100.0f);
     if (!Save_GetDifficulty()) g = (int)((float)g * 125.0f / 100.0f);
     if (zz > 0) g = (int)((float)g * ((float)(zz + 100) / 100.0f));
     s->f3B4 = g;
-    int r = func_0882790C(((int)l.u[1]->actor));
-    int lk = func_08827FF4(((int)l.u[0]->actor));
+    int r = Chara_GetDropRate(((int)l.u[1]->actor));
+    int lk = Chara_GetLuck(((int)l.u[0]->actor));
     float m; if (!Save_GetDifficulty()) m = 1.25f; else m = 1.0f;
     int x; { int y = (int)((float)(r * (lk + 0xFF)) / 255.0f * (float)(mm + 100) / 100.0f * m); x = Clamp(y, 0, 100); }
     { Rn rn;
     if (x >= rn.Pct()) {
-        float q = (float)func_08827AD8(((int)l.u[1]->actor)) / 255.0f;
+        float q = (float)Chara_GetRareDropRate(((int)l.u[1]->actor)) / 255.0f;
         int w = (int)(q * 100.0f) >= rn.Pct();
-        int it = func_08827980(((int)l.u[1]->actor), w);
-        int n = Clamp(func_08827A2C(((int)l.u[1]->actor), w), 0, 5);
+        int it = Chara_GetDropKind(((int)l.u[1]->actor), w);
+        int n = Clamp(Chara_GetDropId(((int)l.u[1]->actor), w), 0, 5);
         s->f3B8 = it; s->f3BC = n; s->f3C0 = 1;
         if (s->f3B8 != -1 && s->f3BC != -1 && s->f3C0 > 0) Inventory_Add(s->f3B8, s->f3BC, s->f3C0);
     } }
-    int m1 = func_088220EC(l.u[1]->kind);
+    int m1 = EnemyId_GetIndex(l.u[1]->kind);
     if (m1 != -1) { g_Save.fCE4[m1]++; g_Save.fCE4[m1] = Clamp(g_Save.fCE4[m1], 0, 255); }
     for (int i = 0; i < 4; i++) { BattleUnitView *u = (BattleUnitView *)l.At(i); if (u) u->Ad(u->turnDamage); }
     int k;
     if (s->fC8 & 1) { if (l.u[1]->kind != 0x2F) Var_AddClamp(0x25, 1, 0, 9999999); k = 0; }
-    else { if (func_08826FE4(((int)l.u[0]->actor)) <= 30.0f) k = 2; else k = 1; }
+    else { if (Chara_GetHpPercent(((int)l.u[0]->actor)) <= 30.0f) k = 2; else k = 1; }
     if (func_088267CC(((BattleUnitView *)l.u[1])->Id())) Var_AddClamp(0x26, 1, 0, 9999999);
     if (m1 != -1) Var_AddClamp(0x2A, 1, 0, 9999999);
     Var_AddClamp(0x28, l.u[0]->totalDamage, 0, 9999999); Var_AddClamp(0x2E, l.u[1]->totalDamage, 0, 9999999);

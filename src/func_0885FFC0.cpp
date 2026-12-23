@@ -17,9 +17,9 @@ extern const char D_089B18E4[1], D_089B2028[1], D_089B2034[1], D_089B203C[1], D_
 int func_08855394(int);
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
-int func_088285D0(Actor *, int, int, int);
+int Chara_GetSkill(Actor *, int, int, int);
 int BattleUnit_Mp(int);
-int func_088251EC(int, Actor *, bool);
+int Skill_GetMpCost(int, Actor *, bool);
 short SkillData_Get04(int);
 bool func_088505FC(int);
 int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
@@ -84,12 +84,12 @@ extern "C" void func_0885FFC0(S *s)
             int top = s->f7F8[s->f7F4] - s->f804[s->f7F4];
             int id = -1;
             if (a)
-                id = func_088285D0(me, top + z, 1, 0);
+                id = Chara_GetSkill(me, top + z, 1, 0);
             if (id == -1)
                 continue;
             int col = (c.a << 24) | 0xF0F0F0, col2 = (c.a << 24) | 0xFFFFFF;
             int hp = BattleUnit_Mp(0);
-            int cost = func_088251EC(id, me, false);
+            int cost = Skill_GetMpCost(id, me, false);
             if (s->f804[s->f7F4] == i)
                 col = (c.a << 24) | 0x48300D;
             if (hp - cost < 0)

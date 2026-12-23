@@ -95,8 +95,8 @@ extern "C" void func_08998CAC(Mat4A *, Mat4A *, Vec4A *);
 extern "C" float Box_GetDistance(Vec3WA *, Vec3 *, Vec3 *, Mat4A *);
 extern "C" void Model_UpdateAnims(R *);
 extern "C" void Model_UpdateTweens(R *);
-extern "C" float func_0882E0DC(Cm *);
-extern "C" Mat4A *func_0882E0F8(Cm *);
+extern "C" float GameCamera_GetYaw(Cm *);
+extern "C" Mat4A *GameCamera_GetInverseRotation(Cm *);
 extern "C" void sceVfpuMatrix4RotY(Mat4A *, float, Mat4A *);
 extern "C" void Model_BuildMatrix(R *);
 extern "C" void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
@@ -383,13 +383,13 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         Model_UpdateTweens(r);
         if (G->fEC & 0x2000) {
             Mat4A *dst = &r->m40;
-            Mat4A *cam = func_0882E0F8(g_Camera);
+            Mat4A *cam = GameCamera_GetInverseRotation(g_Camera);
             Model_BuildMatrix(r);
             Vfpu_Mat4Mul(dst, dst, cam);
         } else if (G->fEC & 0x4000) {
             Mat4A *dst = &r->m40;
             Vfpu_Mat4Identity(&m);
-            sceVfpuMatrix4RotY(&m, -func_0882E0DC(g_Camera), &m);
+            sceVfpuMatrix4RotY(&m, -GameCamera_GetYaw(g_Camera), &m);
             Model_BuildMatrix(r);
             Vfpu_Mat4Mul(dst, dst, &m);
         }

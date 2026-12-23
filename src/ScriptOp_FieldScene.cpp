@@ -71,8 +71,8 @@ extern "C" int Dialog_StopScript(void);
 extern "C" int Dialog_GetYesNoResult(void);
 extern "C" void Dialog_OpenMode3(char *p);
 extern "C" void Field_SetScriptTable(char *p);
-extern "C" void func_08824074(void);
-extern "C" void func_08824088(void);
+extern "C" void Save_FillMasterMp(void);
+extern "C" void Save_FillServantHpMp(void);
 extern "C" int Treasure_GiveItem(int a, int b, int c);
 extern "C" void Dialog_OpenItem(char *p, int a, int b);
 extern "C" void FieldStatus_Add(int a, int b, int c, int d);
@@ -582,8 +582,8 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         break;
     case 86:
-        func_08824074();
-        func_08824088();
+        Save_FillMasterMp();
+        Save_FillServantHpMp();
         s->pc += 1;
         break;
     case 87: {

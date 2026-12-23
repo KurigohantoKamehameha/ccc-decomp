@@ -13,7 +13,7 @@ Img *TexBank_GetImage(int);
 void Gfx_DrawSprite(SP(int, int, int, int, int, int, float, float, float, float, float));
 #define PT(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
 int GfxCmd_PushType1(PT(int, int, int, int, int, int, float, float, float, float, float));
-int func_08821CA4(const char *);
+int ActorMgr_CountByName(const char *);
 int FieldObj_CountByFlags(int, int);
 int sprintf(char *, const char *, ...);
 Actor *Actor_FindByKind(int);
@@ -32,7 +32,7 @@ static inline void Digits(Img *im, char *buf, int x, int y, int color, int n)
     GfxCmd_PushType1(PT(color, 0, 0, 0x1000002 + (buf[0] - '0'), 0, 0, im->x + x, im->y + y, 1.0f, 1.0f, 0.0f));
     GfxCmd_PushType1(PT(color, 0, 0, 0x1000002 + (buf[1] - '0'), 0, 0, im->x + (x + 10), im->y + y, 1.0f, 1.0f, 0.0f));
 }
-static inline int Num0() { if (Kind() == 2) return func_08821CA4(D_089BC01C); return FieldObj_CountByFlags(0x1000, 0x1010020); }
+static inline int Num0() { if (Kind() == 2) return ActorMgr_CountByName(D_089BC01C); return FieldObj_CountByFlags(0x1000, 0x1010020); }
 static inline int Num1() { if (Kind() == 2) return 0; return Hp(0); }
 static inline int Num2() { if (Kind() == 2) return Var_Get(0x31); return Hp(2); }
 extern "C" void HuntingHud_DrawCounts(HuntingHud *o)

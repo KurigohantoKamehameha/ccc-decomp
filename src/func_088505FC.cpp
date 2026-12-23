@@ -4,7 +4,7 @@
 struct BattleView : Battle {
     bool Flag(int m) { return (flags & m) != 0; }
 };
-extern "C" {  float func_08826FE4(int); int func_088285D0(int, int, int, int); }
+extern "C" {  float Chara_GetHpPercent(int); int Chara_GetSkill(int, int, int, int); }
 extern "C" bool func_088505FC(int i)
 {
     BattleView *b = ((BattleView *)Battle_Get());
@@ -23,11 +23,11 @@ extern "C" bool func_088505FC(int i)
             case 0x11: if (e->kind == 0x97) r = idle; else r = (turn > 3 && idle) ? !lock : 0; break;
             case 0x12: if (e->kind == 0x97) r = idle; else r = (u->f1144 > 5 && u->f1144 != 10 && !busy && idle) ? !lock : 0; break;
             case 0x13: if (e->kind == 0x97) r = idle; else r = ((int)u->uses > 8 && !busy && idle) ? !lock : 0; break;
-            case 0x14: bool q = idle; if (e->kind != 0x97) { int low = (turn > 4 && ((int *)u->f4) && func_08826FE4(*((int *)u->f4)) < 30.0f) ? 1 : 0; q = low & !busy & (idle != 0); } r = q; break; case 0x26: { int low = func_08826FE4(((int)u->actor)) <= 50.0f; r = low & !busy & (idle != 0); break; }
+            case 0x14: bool q = idle; if (e->kind != 0x97) { int low = (turn > 4 && ((int *)u->f4) && Chara_GetHpPercent(*((int *)u->f4)) < 30.0f) ? 1 : 0; q = low & !busy & (idle != 0); } r = q; break; case 0x26: { int low = Chara_GetHpPercent(((int)u->actor)) <= 50.0f; r = low & !busy & (idle != 0); break; }
 
             }
         }
-        if (r) r = func_088285D0(((int)u->actor), 10, 1, 0) != -1;
+        if (r) r = Chara_GetSkill(((int)u->actor), 10, 1, 0) != -1;
     }
     return r;
 }

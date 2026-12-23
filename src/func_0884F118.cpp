@@ -5,10 +5,10 @@ struct Units { BattleUnit *u[4]; BattleUnit *At(int i) const { if (i < 0 || i >=
 extern "C" {
 extern void *g_Sound;
 bool func_0884EEFC(Battle *, int, bool);
-int func_088337A4(int);
+int EnemyId_GetKillCount(int);
 int func_0886D084(BattleUnit *);
-int func_088337EC(int, int);
-int func_08833854(int, int);
+int EnemyId_GetRank(int, int);
+int EnemyId_GetRankForKills(int, int);
 void func_08841760(BattleUnit *, int);
 int Chara_GetMaxHp(int);
 void Chara_SetHp(int, int);
@@ -34,13 +34,13 @@ extern "C" bool func_0884F118(Battle *b, bool quick)
             if (!quick && i == 1 && 1 == n)
             {
                 w = l.At(i);
-                int v = func_088337A4(w->kind);
+                int v = EnemyId_GetKillCount(w->kind);
                 if (v != -1)
                 {
                     BattleUnit *u = l.At(i);
                     if (u)
                     {
-                        up = func_088337EC(func_0886D084(u), u->kind) < (func_08833854(func_0886D084(u), v + 1));
+                        up = EnemyId_GetRank(func_0886D084(u), u->kind) < (EnemyId_GetRankForKills(func_0886D084(u), v + 1));
                     }
                 }
             }

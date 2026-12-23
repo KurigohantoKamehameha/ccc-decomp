@@ -7,7 +7,7 @@ extern void *g_Camera, *g_Sound, *D_08A286B8;
 void func_0885A5BC(struct BattleHud *);
 void func_0884EC6C(Battle *);
 void RenderTask_DrawAll(int);
-void func_0882C4F0(void *, int);
+void GameCamera_ApplyViewport(void *, int);
 int func_0883CD00(void);
 void ScreenFx_SetFilterOn(bool);
 void BattleEvent_UpdateDisplay(BattleUnit *, int);
@@ -22,7 +22,7 @@ void func_08850208(Battle *b)
         func_0885A5BC(b->hud);
         func_0884EC6C(b);
         RenderTask_DrawAll(b->script);
-        func_0882C4F0(g_Camera, 0);
+        GameCamera_ApplyViewport(g_Camera, 0);
         ScreenFx_SetFilterOn(func_0883CD00() == 0);
         int i = 0;
         for (; i < 4; i++) {

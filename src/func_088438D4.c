@@ -16,7 +16,7 @@ typedef struct {
 extern Camera *g_Camera;
 extern int *D_08A286B8;
 extern int Script_Update(Script *, int);
-extern void func_0882DF44(Camera *);
+extern void GameCamera_HaltShake(Camera *);
 extern int func_0883CD00(void);
 extern void func_08840D88(BattleUnit *);
 extern void func_08841760(BattleUnit *, int);
@@ -90,7 +90,7 @@ void func_088438D4(BattleUnit *action)
     List_ClearNoFail_0899F9B8(&action->textEvents);
     List_ClearNoFail_0899FA18(&action->events1244);
     func_0884294C(action);
-    func_0882DF44(g_Camera);
+    GameCamera_HaltShake(g_Camera);
     func_088673F8(action, 1, 0, 0);
     func_088673F8(action, 1, 1, 0);
 

@@ -13,7 +13,7 @@ extern Save g_Save; extern int D_08A2E260, D_08A2E268; extern float D_08A2E264, 
 extern const char *D_08A29188, *D_08A2918C, *D_08A29190, *D_08A29194, *D_08A29198, *D_08A2919C, *D_08A291A0, *D_08A291A4, *D_08A291A8, *D_08A291AC, *D_08A291B0, *D_08A291B4, *D_08A291B8, *D_08A291BC, *D_08A293D8;
 int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, int); int Text_MeasureExpanded(const char *, int);
 Item *Equip_GetSlot0(void); Item *Equip_GetSlot1(void); int func_088946E0(int); void func_088942EC(V *, int, int, int, int, int, int); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int);
-int func_088256C0(int, int); int func_08825954(int, int); int ChaData_Text0(int); const char *ChaData_Text2(int); const char *ChaData_Text3(int); int SkillData_Get04(int); int SkillData_Get08(int); int func_08825BF4(int); int Flag_Get(int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *);
+int ServantSkill_Count(int, int); int ServantSkill_GetNth(int, int); int ChaData_Text0(int); const char *ChaData_Text2(int); const char *ChaData_Text3(int); int SkillData_Get04(int); int SkillData_Get08(int); int Skill_GetIcon(int); int Flag_Get(int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *);
 }
 inline V DigitSize() { V r(D_089B85D8, D_089B85DC); return r; }
 inline V Add(const V &a, const V &b) { return func_089986A8(&a, &b); }
@@ -145,9 +145,9 @@ extern "C" void StatusMenu_DrawProfile(S *s)
     }
     int col;
     int best = -1;
-    int cnt = func_088256C0(0, 1);
+    int cnt = ServantSkill_Count(0, 1);
     for (int i = 0; i < cnt; i++) {
-        int id = func_08825954(i, 0);
+        int id = ServantSkill_GetNth(i, 0);
         if (ChaData_Text0(id) && SkillData_Get04(id) == 3) {
             best = id;
             break;
@@ -175,24 +175,24 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         const char *t2 = ChaData_Text3(best);
         Layout_DrawText(s->lay, &p3, &g_LayoutTextScale, t2, w.word, 16, 3);
         if (t1 || t2) {
-            int res = func_08825BF4(best);
+            int res = Skill_GetIcon(best);
             Surface_SetResource(&s->sE80, res);
             s->sE80.pos = p1;
             s->sE80.f34 &= ~D_089BB8A4;
         }
         sel = best;
     } else {
-        int k = func_088256C0(0, 1);
+        int k = ServantSkill_Count(0, 1);
         if (Flag_Get(0x1F) || Flag_Get(0x20) || Flag_Get(0x21) || Flag_Get(0x22))
             k--;
         if (n < k) {
-            int id = func_08825954(n, 0);
+            int id = ServantSkill_GetNth(n, 0);
             const char *t1 = ChaData_Text2(id);
             Layout_DrawText(s->lay, &p2, &g_LayoutTextScale, t1, w.word, 16, 3);
             const char *t2 = ChaData_Text3(id);
             Layout_DrawText(s->lay, &p3, &g_LayoutTextScale, t2, w.word, 16, 3);
             if (t1 || t2) {
-                int res = func_08825BF4(id);
+                int res = Skill_GetIcon(id);
                 Surface_SetResource(&s->sE80, res);
                 s->sE80.pos = p1;
                 s->sE80.f34 &= ~D_089BB8A4;

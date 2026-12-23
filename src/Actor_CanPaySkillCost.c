@@ -2,7 +2,7 @@
 typedef struct Actor Actor;
 typedef struct SkillData SkillData;
 
-extern SkillData *func_088286D4(Actor *actor, int index, int category);
+extern SkillData *Master_GetEquipSkill(Actor *actor, int index, int category);
 extern int Chara_GetMp(Actor *actor);
 
 int Actor_CanPaySkillCost(Actor *actor, int *requiredCost)
@@ -14,7 +14,7 @@ int Actor_CanPaySkillCost(Actor *actor, int *requiredCost)
 
     int index = 0;
     do {
-        SkillData *skill = func_088286D4(actor, index, 2);
+        SkillData *skill = Master_GetEquipSkill(actor, index, 2);
         int kind = SkillData_Get12(skill);
         if (kind >= 106 && kind < 109) {
             int cost = SkillData_Get08(skill);

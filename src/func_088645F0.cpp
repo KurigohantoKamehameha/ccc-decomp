@@ -21,19 +21,19 @@ struct Cmds { CmdRow c[2]; int Get(int i, int j) { const Cmds *t = this; return 
 struct Battle { char p[0xF4]; Unit *u[4]; Cmds cmds; char q[8]; int f324; char r[0xB8]; void *hud; };
 extern "C" {
 void Flag_Split(unsigned, int *, int *);
-int func_08827F0C(void *);
+int Chara_GetAgility(void *);
 void func_0886300C(Args *);
 int func_08865C80(Unit *, int, int, int, int, int, int, int, bool);
 void Chara_AddHp(void *, int);
 void Chara_AddMp(void *, int);
 Battle *Battle_Get(void);
 void func_08857678(void *, int, int, int, int, int, int, int);
-short func_0882433C(int);
-short func_08824398(int);
-short func_088243F4(int);
-short func_08824450(int);
-short func_088244AC(int);
-short func_08824508(int);
+short AtkData_Get02(int);
+short AtkData_Get04(int);
+short AtkData_Get06(int);
+short AtkData_Get08(int);
+short AtkData_Get0A(int);
+short AtkData_Get0C(int);
 int func_088373B0(int);
 void BattleUnit_ApplyHpMpLoss(Unit *, int, int);
 int Chara_GetHp(void *);
@@ -47,7 +47,7 @@ extern "C" int func_088645F0(Unit *u, Res h, bool cmp)
 {
     int res = h.f4;
     if (cmp) {
-        int d = func_08827F0C(h.src->f0); d -= func_08827F0C(u->f0);
+        int d = Chara_GetAgility(h.src->f0); d -= Chara_GetAgility(u->f0);
         if (d >= 0) h.dmg = (int)((float)h.dmg * 9.0f * 0.125f);
         h.dmg = (int)((float)h.dmg * 0.5f);
     }
@@ -77,7 +77,7 @@ extern "C" int func_088645F0(Unit *u, Res h, bool cmp)
     if (b) {
         int id = -1;
         if (h.src) id = h.src->f1124;
-        int e1 = func_0882433C(id), e2 = func_08824398(id), e3 = func_088243F4(id), e4 = func_08824450(id), e5 = func_088244AC(id), e6 = func_08824508(id);
+        int e1 = AtkData_Get02(id), e2 = AtkData_Get04(id), e3 = AtkData_Get06(id), e4 = AtkData_Get08(id), e5 = AtkData_Get0A(id), e6 = AtkData_Get0C(id);
         int k = func_088373B0(b->cmds.Get(u->side, b->f324));
         bool ok = false;
         if (e3 == 1 && k == 2) ok = true;

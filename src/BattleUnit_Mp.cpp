@@ -2,7 +2,7 @@ extern "C" {
 
 #include "game/battle.h"
 
-extern int func_088343BC(Battle *, int, int);
+extern int Battle_GetCmdMpCost(Battle *, int, int);
 extern int Chara_GetMp(int);
 
 int BattleUnit_Mp(int index)
@@ -16,7 +16,7 @@ int BattleUnit_Mp(int index)
         return 0;
     }
     int character = (int)unit->actor;
-    int extra = func_088343BC(battle, index, battle->actionIdx);
+    int extra = Battle_GetCmdMpCost(battle, index, battle->actionIdx);
     int base = Chara_GetMp(character);
     BattleSide *sides = battle->side;
     return extra + (base - sides[index].f50);

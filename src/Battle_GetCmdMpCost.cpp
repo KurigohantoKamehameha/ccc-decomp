@@ -1,0 +1,25 @@
+extern "C" {
+#include "game/battle.h"
+
+int func_0884B8CC(int);
+int BattleCmd_GetSkillSlot(int);
+int Chara_GetSkill(int, int, int, int);
+int Skill_GetMpCost(int, int, int);
+
+int Battle_GetCmdMpCost(Battle *battle, int side, int slot)
+{
+    if (slot < 0 || slot >= 6) return 0;
+    int command = battle->side[side].cmd[slot];
+    int result = 0;
+    if (func_0884B8CC(command) && !battle->side[side].f42[slot]) {
+        int action = BattleCmd_GetSkillSlot(command);
+        if (action != -1) {
+            BattleUnit *unit = Battle_UnitAt(battle->units, side);
+            int actor = (int)unit->actor;
+            int value = Chara_GetSkill(actor, action, 1, 0);
+            result = Skill_GetMpCost(value, actor, 0);
+        }
+    }
+    return result;
+}
+}

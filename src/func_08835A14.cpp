@@ -7,7 +7,7 @@ struct BattleUnitView : BattleUnit {
 };
 struct W4 { int v; };
 struct Bt { char pad0[0xA8]; W4 fA8; char padAC[0x4]; };
-extern "C" { float func_08826FE4(Actor *); int Chara_GetKind(Actor *); unsigned char func_0884BDB4(void); int rand(void); void Battle_PlayVoice(Battle *, int, int); int func_0884C23C(void); int func_0884BC48(int); int func_0884C1AC(void); int func_0884C048(int); int func_08822230(Actor *, Actor *);  int Flag_Get(int); void Sound_PlayVoice(void *, int, int, int, int, int); int func_08821E40(int); int func_08834964(Battle *, int, int, int); void func_08849554(BattleUnitView *, int, int); extern void *g_Sound; }
+extern "C" { float Chara_GetHpPercent(Actor *); int Chara_GetKind(Actor *); unsigned char func_0884BDB4(void); int rand(void); void Battle_PlayVoice(Battle *, int, int); int func_0884C23C(void); int func_0884BC48(int); int func_0884C1AC(void); int func_0884C048(int); int Actor_CompareLevel(Actor *, Actor *);  int Flag_Get(int); void Sound_PlayVoice(void *, int, int, int, int, int); int func_08821E40(int); int Battle_GetInfoRank(Battle *, int, int, int); void func_08849554(BattleUnitView *, int, int); extern void *g_Sound; }
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline int Is4(int id) { if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14) return 1; return 0; }
 inline unsigned char Is5(int id) { int r = 0; if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14 || id == 0x26) r = 1; return r; }
@@ -30,7 +30,7 @@ extern "C" void func_08835A14(Battle *s)
         if (u) {
             ids[i] = u->kind;
             x[i] = u->actor->charaId;
-            low[i] = func_08826FE4(u->actor) >= 50.0f;
+            low[i] = Chara_GetHpPercent(u->actor) >= 50.0f;
             kd[i] = Chara_GetKind(u->actor);
         }
     }
@@ -85,7 +85,7 @@ extern "C" void func_08835A14(Battle *s)
             int vo = -1;
             int k = 0;
             if (u)
-                k = func_08822230(u->actor, l.u[1]->actor);
+                k = Actor_CompareLevel(u->actor, l.u[1]->actor);
             Bt *b = (Bt *)Battle_Get();
             int mode = 0;
             if (b) {
@@ -331,7 +331,7 @@ extern "C" void func_08835A14(Battle *s)
                 v = 0x1E;
         } else if (g.Next() % 2 == 0) {
             who = (BattleUnitView *)l.u[0];
-            v = Lv(func_08834964(s, 1, 3, 1), low[0]);
+            v = Lv(Battle_GetInfoRank(s, 1, 3, 1), low[0]);
         } else {
             v = low[1] ? 0xE : 0xF;
             if (has) {

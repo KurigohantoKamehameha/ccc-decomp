@@ -11,11 +11,11 @@ typedef struct Log {
 } Log;
 extern char D_089BBD50[];
 int sprintf(char *, const char *, ...);
-int func_08825BF4(int);
+int Skill_GetIcon(int);
 void DungeonLog_PushCharaMsg(Log *l, int id)
 {
     sprintf(l->msg[l->head], D_089BBD50, ChaData_Text0(id), Chunk_Find(l->chunk, 0));
-    l->ids[l->head] = func_08825BF4(id);
+    l->ids[l->head] = Skill_GetIcon(id);
     l->head++;
     l->count++;
     l->head &= 0x1F;

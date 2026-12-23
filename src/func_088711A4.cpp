@@ -10,7 +10,7 @@ extern "C" {
 bool func_0886C54C(int, bool);
 int Chara_GetMaxHp(Actor *);
 int Chara_GetHp(Actor *);
-int func_08827F80(Actor *);
+int Chara_GetMagic(Actor *);
 void BattleUnit_ApplyHpMpLoss(BattleUnitView *, int, int);
 void Chara_AddHp(Actor *, int);
 void Chara_SetHp(Actor *, int);
@@ -39,7 +39,7 @@ extern "C" void func_088711A4(BattleUnitView *s, bool side)
                 Battle *b = Battle_Get();
                 if (b) {
                     BattleUnitView *u = (BattleUnitView *)At(b->units, s->f154);
-                    loss = func_08827F80(u->actor);
+                    loss = Chara_GetMagic(u->actor);
                 }
                 int v = loss == -1 ? s->f14C : (int)((float)(loss * s->f14C) * 0.0625f);
                 loss = v;

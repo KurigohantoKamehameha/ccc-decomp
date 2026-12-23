@@ -3,7 +3,7 @@
 #include "game/save.h"
 
 extern int Event_IsActive(void);
-extern int func_08821E98(void);
+extern int Party_IsDown(void);
 extern void Field_SetFlag(unsigned int);
 int func_08806D18(void)
 {
@@ -11,7 +11,7 @@ int func_08806D18(void)
     if (Event_IsActive()) return 0;
     if (g_GameState.f0) return 0;
     if (Field_HasFlag(0x400) || Field_HasFlag(0x40000)) r = 1;
-    if (func_08821E98()) {
+    if (Party_IsDown()) {
         Field_SetFlag(0x4000);
         r = 1;
     }

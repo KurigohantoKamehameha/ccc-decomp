@@ -3,7 +3,7 @@
 #include "game/actor.h"
 
 extern int func_0883CD00(void);
-extern float func_08826FE4(Actor *);
+extern float Chara_GetHpPercent(Actor *);
 
 int func_08865A84(BattleUnit *state, int skill, int slot)
 {
@@ -31,7 +31,7 @@ int func_08865A84(BattleUnit *state, int skill, int slot)
         if (state->f1144 >= 5) allowed = 1;
         break;
     case 8:
-        if (func_08826FE4(state->actor) <= 30.0f) allowed = 1;
+        if (Chara_GetHpPercent(state->actor) <= 30.0f) allowed = 1;
         break;
     case 9:
         if (slot >= 0) {

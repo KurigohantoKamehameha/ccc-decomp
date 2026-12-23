@@ -15,14 +15,14 @@ struct BattleUnitView : BattleUnit {
 extern "C" {
 void Flag_Split(unsigned, int *, int *);
 int func_088633A8(BattleUnitView *, PendingEntry *);
-int func_088242E4(int);
+int AtkData_Get00(int);
 float func_08864090(BattleUnitView *);
 float func_08863A34(BattleUnitView *, int);
 float func_08863E00(BattleUnitView *);
 int func_088644DC(BattleUnitView *);
 int Chara_GetMaxHp(void *);
 int Chara_GetHp(void *);
-void func_08828F88(void *, void *, Info *);
+void Damage_CalcPhysical(void *, void *, Info *);
 int func_0882678C(int, int, int, bool);
 }
 inline bool HasAt(Group *g, int i, int j) { int word, bit; Flag_Split(j, &word, &bit); return (g[i].flags[word] & (1 << bit)) != 0; }
@@ -44,7 +44,7 @@ extern "C" void func_08864F68(BattleUnitView *s, int unused, unsigned char flag,
         return;
     }
     Info info;
-    info.f4 = func_088242E4(s->F1124());
+    info.f4 = AtkData_Get00(s->F1124());
     info.f14 = flag != 0;
     if (AnyAt(((Group *)foe->effects), 0x18))
         info.crit = true;
@@ -57,7 +57,7 @@ extern "C" void func_08864F68(BattleUnitView *s, int unused, unsigned char flag,
         int lost = m - Chara_GetHp(s->actor);
         info.f28 = ((float)info.f4 + (float)(info.f4 * lost) / (float)m) / 100.0f;
     }
-    func_08828F88(s->actor, foe->actor, &info);
+    Damage_CalcPhysical(s->actor, foe->actor, &info);
     bool hit = info.f8;
     int dmg = info.fC;
     int f4 = 4;

@@ -2,7 +2,7 @@
 typedef struct { char p[0x54]; int kind; } Item;
 extern int Item_Count(void);
 extern Item *Item_GetByIndex(int);
-extern int func_08826834(int, int);
+extern int UseScope_Matches(int, int);
 void *Item_GetOwnedInCategory(int n, int category, int *count)
 {
     int end = Item_Count();
@@ -10,7 +10,7 @@ void *Item_GetOwnedInCategory(int n, int category, int *count)
     for (i = 0; i < end; i++) {
         if (g_Save.inv[i].count) {
             Item *item = Item_GetByIndex(i);
-            if (item && func_08826834(category, item->kind)) {
+            if (item && UseScope_Matches(category, item->kind)) {
                 if (k == n) {
                     if (count)
                         *count = g_Save.inv[i].count;

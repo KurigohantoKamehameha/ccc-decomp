@@ -32,12 +32,12 @@ extern "C" CharacterData *Chara_LoadData(int id, unsigned flags, int arg10, int 
     entry->f274 = 0;
     entry->f18 = 0;
     entry->f1C = 0;
-    entry->group = func_08821F2C(id);
+    entry->group = CharaId_GetBase(id);
     DList_InsertAfter(D_08B64DE8, &entry->owner);
     if (entry->flags & 0x1000)
-        sprintf(path, D_089AF708, D_08B64458[func_08821F2C(id)]);
+        sprintf(path, D_089AF708, D_08B64458[CharaId_GetBase(id)]);
     else
-        sprintf(path, D_089AF71C, D_08B64458[func_08821F2C(id)]);
+        sprintf(path, D_089AF71C, D_08B64458[CharaId_GetBase(id)]);
     entry->file = File_Load(path, 0, 0, -1, 0, 0);
     return entry;
 }

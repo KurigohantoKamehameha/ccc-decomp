@@ -10,7 +10,7 @@ struct Random {
 struct Save { char p[0x24]; int f24; };
 extern "C" {
 extern Save g_Save;
-Actor *Actor_FindByKind(int); int Actor_CheckAiCondition(Actor *, int, int); int func_08821684(void); int FieldObj_CountByFlags(int, int); int func_0882171C(Actor *, int);
+Actor *Actor_FindByKind(int); int Actor_CheckAiCondition(Actor *, int, int); int ActorMgr_CountEnemies(void); int FieldObj_CountByFlags(int, int); int Actor_IsTargetable(Actor *, int);
 void Flag_Set(int, int); int Flag_Get(int); void DungeonHud_PushLog(int, int, int, int, int); void DungeonHud_ClearLog(void); int Field_Get(void); void FieldScene_RunSubScript(int);
 }
 inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
@@ -35,13 +35,13 @@ extern "C" void Actor_RunAiScript(Actor *s, int *prog, int hold)
                 case 0:
                     switch (p[2]) {
                     case 0: case 16:
-                        if (func_08821684()) { s->f340 = p[2]; done = 1; } else run = 0;
+                        if (ActorMgr_CountEnemies()) { s->f340 = p[2]; done = 1; } else run = 0;
                         break;
                     case 1:
                         if (FieldObj_CountByFlags(0x1000, 0x10020)) { s->f340 = p[2]; done = 1; } else run = 0;
                         break;
                     case 2: case 3: case 4: case 5: case 6: case 7:
-                        if (func_0882171C(Foe(s), 0)) { s->f340 = p[2]; done = 1; } else run = 0;
+                        if (Actor_IsTargetable(Foe(s), 0)) { s->f340 = p[2]; done = 1; } else run = 0;
                         break;
                     case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15:
                         s->f340 = p[2]; done = 1;
@@ -51,7 +51,7 @@ extern "C" void Actor_RunAiScript(Actor *s, int *prog, int hold)
                         int k = 0;
                         if (!Actor_CheckAiCondition(a, 0x23, 0)) {
                             k = 1;
-                            if (!Actor_CheckAiCondition(a, 0x28, 0)) k = func_0882171C(a, 0) ? 2 : -1;
+                            if (!Actor_CheckAiCondition(a, 0x28, 0)) k = Actor_IsTargetable(a, 0) ? 2 : -1;
                         }
                         s->f340 = k; done = 1;
                         break;
@@ -175,7 +175,7 @@ extern "C" void Actor_RunAiScript(Actor *s, int *prog, int hold)
             }
             case 20:
                 if (p[1] == 0 && p[2] == 3 && p[3] == 0) {
-                    if (func_0882171C(Foe(s), 0)) { s->f340 = 3; p[3] = 1; } else run = 0;
+                    if (Actor_IsTargetable(Foe(s), 0)) { s->f340 = 3; p[3] = 1; } else run = 0;
                 }
                 p += 4;
                 break;

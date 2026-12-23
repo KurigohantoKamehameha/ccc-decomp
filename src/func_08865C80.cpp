@@ -16,7 +16,7 @@ int func_088280DC(void *);
 int func_08828150(void *);
 int func_088281C4(void *);
 int func_08828238(void *);
-int func_08827FF4(void *);
+int Chara_GetLuck(void *);
 int func_088644DC(BattleUnit *);
 int rand(void);
 int func_0886E0C4(BattleUnit *, int, int, int, int, int, int, int);
@@ -69,7 +69,7 @@ extern "C" int func_08865C80(BattleUnit *u, int kind, int power, int cmd, int a4
         if (lv >= 255) { res = 0; t->f1254 |= 0x10000; }
         else if (lv <= 0 || pct >= 255) res = 1;
         else {
-            pct = (int)((float)pct * (256.0f - (float)lv) / ((float)func_08827FF4(u->actor) + 256.0f));
+            pct = (int)((float)pct * (256.0f - (float)lv) / ((float)Chara_GetLuck(u->actor) + 256.0f));
             pct = Clamp(pct, 0, 100);
             int rate = pct;
             if (stat) {

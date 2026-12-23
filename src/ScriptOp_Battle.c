@@ -5,13 +5,13 @@ typedef struct Battle { char p0[0xE8]; int fE8; char pEC[0xF4 - 0xEC]; void *fF4
 extern void *g_Camera;
 unsigned int strlen(const char *s);
 int Sound_GetAt3State();
-int func_0882D470();
-int func_0882FBE0();
-int func_088340F8();
-int func_0883416C();
-int func_08837778();
-int func_0883789C();
-int func_088379B8();
+int GameCamera_StartShot();
+int GameCamera_SetMode();
+int Battle_UpdateCmdInput();
+int Battle_SetupTurn();
+int Battle_UpdateAction();
+int Battle_StartAction();
+int Battle_HasDeadUnit();
 int func_08837A2C();
 int func_08837ABC();
 int func_0883CC1C();
@@ -86,13 +86,13 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 3:
-        r = func_088340F8(b);
+        r = Battle_UpdateCmdInput(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 4:
-        r = func_08837778(b);
+        r = Battle_UpdateAction(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
@@ -116,11 +116,11 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 10:
-        func_0883416C(b);
+        Battle_SetupTurn(b);
         s->pc += 1;
         break;
     case 11:
-        func_0883789C(b);
+        Battle_StartAction(b);
         s->pc += 1;
         break;
     case 14:
@@ -188,7 +188,7 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 27:
-        r = func_088379B8(b);
+        r = Battle_HasDeadUnit(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
@@ -329,8 +329,8 @@ int *ScriptOp_Battle(Script *s)
     case 92:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (*a >= 0) {
-            func_0882FBE0(g_Camera, 7, 0);
-            func_0882D470(g_Camera, *a);
+            GameCamera_SetMode(g_Camera, 7, 0);
+            GameCamera_StartShot(g_Camera, *a);
         }
         break;
     case 100:

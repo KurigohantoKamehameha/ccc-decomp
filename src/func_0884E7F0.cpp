@@ -8,20 +8,20 @@ extern void *g_Camera;
 void Field_SetEnabled(int, int);
 void List_PushBack(void *, Battle *);
 void Task_SetPriority(Battle *, int);
-void func_0882C544(void *, float);
-void func_0882E114(void *, float);
-void func_0882DF44(void *);
+void GameCamera_SetFov(void *, float);
+void GameCamera_SetRoll(void *, float);
+void GameCamera_HaltShake(void *);
 void func_0884EB4C(Battle *);
-void func_088352CC(Battle *);
+void Battle_ResetCmds(Battle *);
 void func_0884DC30(Battle *, int);
 void func_0884E7F0(Battle *b, Arg *arg)
 {
     Field_SetEnabled(0, 1);
     List_PushBack(g_TaskList, b);
     Task_SetPriority(b, 2);
-    func_0882C544(g_Camera, 0.785398185f);
-    func_0882E114(g_Camera, 0.0f);
-    func_0882DF44(g_Camera);
+    GameCamera_SetFov(g_Camera, 0.785398185f);
+    GameCamera_SetRoll(g_Camera, 0.0f);
+    GameCamera_HaltShake(g_Camera);
     func_0884EB4C(b);
     g_Battle = b;
     for (int i = 0; i < 4; i++) {
@@ -45,7 +45,7 @@ void func_0884E7F0(Battle *b, Arg *arg)
     b->fC0 = 0;
     b->fC4 = 0;
     b->fC8 = 0;
-    func_088352CC(b);
+    Battle_ResetCmds(b);
     func_0884DC30(b, 0);
     for (int i = 0; i < 2; i++) {
         b->f3D4[i] = 0;

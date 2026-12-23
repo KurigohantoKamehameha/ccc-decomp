@@ -4,7 +4,7 @@ extern "C" {
 struct Actor { char p[0x8DC]; void *f8DC; char q[0x54]; Actor *f934; char r[0x1B84 - 0x938]; void *f1B84; int f1B88; void SetSk(void *k, int c) { f1B88 = c; f1B84 = k; } void Set(void *k) { f1B84 = k; if (f934) f934->f1B84 = k; } void SetC(int c, void *k) { f1B88 = c; f1B84 = k; if (f934) f934->f1B84 = k; } };
 struct S { char p[0x48]; Mob *mob; char q[0x68]; int fB4, fB8, fBC, fC0, fC4, fC8, fCC, fD0, fD4; char r[0x10]; int fE8, fEC, fF0, fF4; };
 extern void *g_Sound;
-void Sound_PlaySeIndex(void *, int, bool, int, int, int); int DungeonMenu_CanUseSkill(S *, int); Actor *Actor_FindByKind(int); void *func_088286D4(Actor *, int, int); int func_088251EC(void *, Actor *, int); int Chara_GetMp(Actor *);
+void Sound_PlaySeIndex(void *, int, bool, int, int, int); int DungeonMenu_CanUseSkill(S *, int); Actor *Actor_FindByKind(int); void *Master_GetEquipSkill(Actor *, int, int); int Skill_GetMpCost(void *, Actor *, int); int Chara_GetMp(Actor *);
 void DungeonMenu_ScrollList(S *, int); void Chara_AddMp(Actor *, int); short SkillData_Get18(void *); float MotionSet_GetLength(void *, int, int); void Actor_SetAction(Actor *, int, int); void ActorMgr_RequestHidden(Actor *, int, int); void DungeonMenu_Close(S *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
@@ -28,7 +28,7 @@ void DungeonMenu_UpdateSkillList(S *s)
                     if (DungeonMenu_CanUseSkill(s, -1))
                     {
                         Actor *a = Actor_FindByKind(0);
-                        int cost = func_088251EC(func_088286D4(a, s->fF0, 1), a, 0);
+                        int cost = Skill_GetMpCost(Master_GetEquipSkill(a, s->fF0, 1), a, 0);
                         int have = Chara_GetMp(a);
                         if (have < cost)
                         {
@@ -92,8 +92,8 @@ void DungeonMenu_UpdateSkillList(S *s)
         if (s->mob->flags & 2)
         {
             Actor *a = Actor_FindByKind(0);
-            void *sk = func_088286D4(a, s->fF0, 1);
-            int cost = func_088251EC(sk, a, 0);
+            void *sk = Master_GetEquipSkill(a, s->fF0, 1);
+            int cost = Skill_GetMpCost(sk, a, 0);
             if (!(Chara_GetMp(a) < cost) && a)
             {
                 Chara_AddMp(a, -cost);

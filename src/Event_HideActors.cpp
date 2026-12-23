@@ -10,9 +10,9 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *func_08820C68(s32);
-s32 func_088215DC(M2C_UNK);
-s32 func_08821E64(s32);
+void *Actor_GetAt(s32);
+s32 ActorMgr_Count(M2C_UNK);
+s32 CharaId_IsEnemy(s32);
 M2C_UNK Event_AddHiddenActor(s32, void *);
 
 void Event_HideActors(s32 arg0) {
@@ -22,9 +22,9 @@ void Event_HideActors(s32 arg0) {
 
     var_s2 = 0;
 loop_1:
-    if (var_s2 < func_088215DC(-1)) {
-        temp_v0 = func_08820C68(var_s2);
-        if ((temp_v0 != NULL) && (func_08821E64(M2C_FIELD(temp_v0, s32 *, 0x14)) != 0)) {
+    if (var_s2 < ActorMgr_Count(-1)) {
+        temp_v0 = Actor_GetAt(var_s2);
+        if ((temp_v0 != NULL) && (CharaId_IsEnemy(M2C_FIELD(temp_v0, s32 *, 0x14)) != 0)) {
             temp_a0 = M2C_FIELD(temp_v0, s32 *, 0x40);
             if (!(temp_a0 & 0x4000)) {
                 M2C_FIELD(temp_v0, s32 *, 0x40) = (s32) (temp_a0 | 0x4000);

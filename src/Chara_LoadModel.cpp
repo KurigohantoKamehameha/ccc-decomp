@@ -44,10 +44,10 @@ extern const char D_089AF2FC[1];
 Data *Chara_LoadData(int, int, int, int, int); void *Heap3_NewTagged(int, int); void Actor_Ctor(Actor *); void *Mem_New(int); void DList_InsertAfter(Node *, Node *);
 void Actor_SetDrawDistance(Actor *, float); void *memset(void *, int, unsigned); void *memcpy(void *, const void *, unsigned); int sprintf(char *, const char *, ...); void CharaData_GetScript(Data *, void *, char *);
 int Heap3_NewArrayTagged(char *, int); Script *func_0898854C(void *, int, int, Script *(*)(Script *), int); Script *__vec_new(void *, int, int, Script *(*)(Script *)); int Area_GetFloor(int);
-void Actor_ResetAiScript(Actor *, int); void func_08829348(Actor *, int, int, int); void func_0881788C(Actor *); int CharaData_GetModelFlags(ActorSettings *, int); void Chara_LoadModelFiles(Data *, int, int, int, unsigned char);
+void Actor_ResetAiScript(Actor *, int); void Chara_InitParams(Actor *, int, int, int); void func_0881788C(Actor *); int CharaData_GetModelFlags(ActorSettings *, int); void Chara_LoadModelFiles(Data *, int, int, int, unsigned char);
 void CharaData_GetModel(Data *, ActorModel *, char *, int); void Model_SetScale(ActorModel *, float); void Actor_SetScale(Actor *, float); void Model_SetFlags(ActorModel *, int); Shp *MotionSet_New(ActorModel *, int, int);
 void CharaData_GetMotionPak(Data *, int, int *, char *, int, int); void MotionSet_SetPak(Shp *, int, int); int func_08804000(int); int func_0896B21C(void); void FieldObj_LoadScript(char *, int); void CharaData_GetUvAnimPak(Data *, int *, char *, int);
-void MotionSet_SetUvAnims(Shp *, int); int Chara_LoadTextures(int, int, int, ActorModel *, int); int Shadow_Create(ActorModel *); void Vfpu_Mat4Identity(Mat *); void Model_Update(ActorModel *); void func_088237E8(Actor *); void Actor_CreateLookPose(Actor *, Actor *);
+void MotionSet_SetUvAnims(Shp *, int); int Chara_LoadTextures(int, int, int, ActorModel *, int); int Shadow_Create(ActorModel *); void Vfpu_Mat4Identity(Mat *); void Model_Update(ActorModel *); void Actor_ClearButtons(Actor *); void Actor_CreateLookPose(Actor *, Actor *);
 int func_08821E40(int); void Actor_InitLookAt(Actor *); int func_08815DF8(int); void Actor_InitLookAtNpc(Actor *, int); void Actor_SetHands(Actor *, int, int, int); void Model_ShowShape(ActorModel *, const char *, int); void Actor_ShowWeapon(Actor *, int, int);
 void Actor_ShowGlasses(Actor *, int); void Actor_SelectFace(Actor *, int); void Actor_SetBlinkMode(Actor *, int); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void Actor_ShowCheek(Actor *, int); void Actor_SelectAnkle(Actor *, int); int func_0896B0EC(void); void Model_SetBaseModel(ActorModel *, void *);
 int Model_GetTexture(ActorModel *, int); void PaletteAnim_SetParams(ActorSlot *, unsigned char, unsigned char, unsigned char, unsigned char, float); void PaletteAnim_SetTexture(ActorSlot *, int); void func_0881F7B8(Actor *); char *Chara_GetSlot(int); int File_Load(const char *, int, int, int, int, int);
@@ -141,7 +141,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     a->partner = 0;
     a->charaId = arg4;
     a->data = (void *)arg6;
-    func_08829348(a, arg7, arg6, 0);
+    Chara_InitParams(a, arg7, arg6, 0);
     if (player && kind != 0 && kind != 1)
         func_0881788C(a);
     Chara_LoadModelFiles(data, CharaData_GetModelFlags(a->settings, id), 0, player, async);
@@ -230,7 +230,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     Model_Update(&a->resource);
     if (player)
     {
-        func_088237E8(a);
+        Actor_ClearButtons(a);
         Node *h = &g_ActorMgr[side].head;
         Actor *b = h->next->a;
         a->owner = b;

@@ -12,9 +12,9 @@ inline int Clamp(const int &v, const int &lo, const int &hi) { int r = lo; if (!
 struct Unit { int f0; Unit* f4; char pad8[0xC]; int f14; char pad18[0x38]; int f50; char pad54[0xE8]; int f13C; int f140; char pad144[0x4]; int f148; char pad14C[0x4]; int f150; char pad154[0x2C]; Fg f180; int a1D4[7][35], a5A8[7][35], a97C[7][35], aD50[7][35]; char pad1124[0x18]; int f113C; char pad1140[0x4]; int f1144; char pad1148[0x108]; int f1250; int f1254; void Clear(int i, int j); void AddDamage(const int &v) { f1250 += v; f13C += v; } void AddGauge(int v) { f1250 += v; f1254 |= 0x20000; } void Mark(int m) { f1254 |= m; } void AddCombo(int v) { if (f1144 < 10) { f1144 += v; f1144 = Clamp(f1144, 0, 6); } } void GrowStack() { if (f150 <= 0) f150 = 1; f150 += f150; f148++; } bool Is(int m) const { return (f1254 & m) != 0; } };
 struct Sides { Q q[2]; int Get(int i, int j) const { return q[i].fDC[j]; } int F4(int i) const { return q[i].fF4; } };
 
-extern "C" { int SkillData_Get04(int); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); int SkillData_Get14(int); int SkillData_Get1E(int); int SkillData_Get20(int); int SkillData_Get22(int); int SkillData_Get24(int); float func_088641AC(Unit *); float func_08864344(Unit *); float func_08863A34(Unit *, int); float func_08863E00(Unit *); float func_08864090(Unit *); int func_088644DC(Unit *); int func_08827F80(int); int Chara_GetMaxHp(int); int Chara_GetHp(int);
-void Flag_Split(int, int *, int *); unsigned char func_088287B8(int, int, A *, int *); void Chara_AddHp(int, int); void func_08857678(struct BattleHud *, int, int, int, int, int, int, int); int func_0886C9A4(Unit *, Unit *); int func_0886CE54(Unit *, int, int); void func_088570F4(struct BattleHud *, int, int, int, int, int, int);
-void func_08865C80(Unit *, int, int, int, int, int, int, int, bool); void func_08863500(Unit *); void func_08842A90(Unit *, R); int func_088251EC(int, int, int); void Chara_AddMp(int, int); void func_088635E8(Unit *); }
+extern "C" { int SkillData_Get04(int); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); int SkillData_Get14(int); int SkillData_Get1E(int); int SkillData_Get20(int); int SkillData_Get22(int); int SkillData_Get24(int); float func_088641AC(Unit *); float func_08864344(Unit *); float func_08863A34(Unit *, int); float func_08863E00(Unit *); float func_08864090(Unit *); int func_088644DC(Unit *); int Chara_GetMagic(int); int Chara_GetMaxHp(int); int Chara_GetHp(int);
+void Flag_Split(int, int *, int *); unsigned char Skill_Apply(int, int, A *, int *); void Chara_AddHp(int, int); void func_08857678(struct BattleHud *, int, int, int, int, int, int, int); int func_0886C9A4(Unit *, Unit *); int func_0886CE54(Unit *, int, int); void func_088570F4(struct BattleHud *, int, int, int, int, int, int);
+void func_08865C80(Unit *, int, int, int, int, int, int, int, bool); void func_08863500(Unit *); void func_08842A90(Unit *, R); int Skill_GetMpCost(int, int, int); void Chara_AddMp(int, int); void func_088635E8(Unit *); }
 inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
 inline bool Any(Unit *u, int f) { int n = 0; for (int i = 0; i < 7; i++) if (Bt(u->f180.v, i, f)) n++; return n > 0; }
 inline void Unit::Clear(int i, int j) { int w, k; Flag_Split(j, &w, &k); f180.v[i][w] &= ~(1 << k); aD50[i][j] = 0; a97C[i][j] = 0; a5A8[i][j] = 0; a1D4[i][j] = 0; }
@@ -32,7 +32,7 @@ extern "C" void func_0883E43C(Unit *u, Unit *t, R r, A a)
         int k24 = SkillData_Get24(a.f4);
         bool b1 = false;
         if (kind == 0xF || kind == 0x20) {
-            int p = SkillData_Get10(a.f4); int q = func_08827F80(u->f0);
+            int p = SkillData_Get10(a.f4); int q = Chara_GetMagic(u->f0);
             float c = u->f1144 < 7 ? (float)Min(u->f1144, 5) : 10.0f;
             a.f30 = (float)p * (c * ((float)q / 255.0f * 15.0f + 5.0f) + 100.0f) / 100.0f / 100.0f;
         } else if (kind == 0x10) {
@@ -50,7 +50,7 @@ extern "C" void func_0883E43C(Unit *u, Unit *t, R r, A a)
             int p = SkillData_Get10(a.f4); u->AddCombo(p);
         }
         if (kind == 0x14 || kind == 0x15 || kind == 0x18 || kind == 0x1E || kind == 0x1F || kind == 0x20 || kind == 0x21) { if (a.f14) { a.f14 = 0; b1 = true; } }
-        unsigned char ok = func_088287B8(x, y, &a, &kind);
+        unsigned char ok = Skill_Apply(x, y, &a, &kind);
         if (kind == 0x25 && a.fC > 0) {
             int h = (int)(float)a.fC; Chara_AddHp(x, h);
             Battle *b = Battle_Get(); if (b) func_08857678(b->hud, u->f14, h, -1, 0xC, 0, 0, 0);
@@ -74,7 +74,7 @@ extern "C" void func_0883E43C(Unit *u, Unit *t, R r, A a)
         if (a.f8) u->Mark(4);
         if (a.f4 == 0x199 && Has(t->f140, 4)) { t->GrowStack(); }
         if (ok && Any(t, 0x16)) {
-            int v = func_088251EC(a.f4, u->f0, 1); Chara_AddMp(t->f0, v);
+            int v = Skill_GetMpCost(a.f4, u->f0, 1); Chara_AddMp(t->f0, v);
             Battle *b = Battle_Get(); if (b) func_08857678(b->hud, t->f14, -1, v, 0xC, 0, 0, 0);
             r.f18 = 8; func_088635E8(t); u->Mark(1);
         }

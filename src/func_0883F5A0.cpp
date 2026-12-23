@@ -13,7 +13,7 @@ struct BattleUnitView : BattleUnit {
     void Rd(R *a) const { a->f0 = f1260; a->f4 = (BattleUnit *)f1264; a->f8 = f1268; a->fC = f126C; a->f10 = f1270; a->f14 = f1274; a->f18 = f1278; a->v.x = f1280.x; a->v.y = f1280.y; a->v.z = f1280.z; a->f30 = f1290; a->f31 = f1291; }
 };
 struct Rq { A a; Bb b; Rq() {} Rq(A x, Bb y) : a(x), b(y) {} };
-extern "C" { int SkillData_Get0A(int); int SkillData_Get0C(int); void func_088266A0(int *, int *, int *); BattleUnit *func_0883E198(BattleUnit *, int); void Flag_Split(int, int *, int *);
+extern "C" { int SkillData_Get0A(int); int SkillData_Get0C(int); void Action_GetTargets(int *, int *, int *); BattleUnit *func_0883E198(BattleUnit *, int); void Flag_Split(int, int *, int *);
 void func_0883E43C(BattleUnit *, BattleUnit *, R, A *); void func_0883F04C(BattleUnit *, BattleUnit *, R, Bb *); }
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline bool Has(BattleUnit **u, int i) { bool r = At(u, i) != 0; return r; }
@@ -36,7 +36,7 @@ extern "C" void func_0883F5A0(Battle *b, BattleUnitView *q)
         sub = SkillData_Get0C(id);
         break;
     case 2:
-        func_088266A0(&rq.b.v[0], &kind, &sub);
+        Action_GetTargets(&rq.b.v[0], &kind, &sub);
         break;
     }
     BattleUnit *t = 0;

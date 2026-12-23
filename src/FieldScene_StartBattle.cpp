@@ -39,10 +39,10 @@ extern void Sound_StopStream(void *);
 extern void ActorMgr_DeleteStepEffects(void);
 extern void FieldEffect_Delete(void);
 extern void func_08967D0C(FieldScene *);
-extern int func_08823EF8(void);
-extern void func_08829348(Actor *, int, int, int);
+extern int CharaParam_FindIndex(void);
+extern void Chara_InitParams(Actor *, int, int, int);
 extern void Event_ReleaseRes(void *);
-extern int func_088337EC(int, int);
+extern int EnemyId_GetRank(int, int);
 }
 extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int a3, int a4) {
     if (a0->flags & 0x400) {
@@ -92,9 +92,9 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
         a0->f1A8[1] = a2->fA9C;
         a0->f1B8[1] = a2->fAA0;
         if (a2->f1BC4 != -1) {
-            int r = func_08823EF8();
+            int r = CharaParam_FindIndex();
             a2->f1B90 = r;
-            func_08829348(a2, 1, 0, 0);
+            Chara_InitParams(a2, 1, 0, 0);
             int m = a2->f1B8C;
             a0->f178[1] = r;
             a0->f1DC[1] = m;
@@ -143,7 +143,7 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
         }
     }
     a0->f160 = -1;
-    a0->f64 = func_088337EC(a2->f1B90, a2->f14);
+    a0->f64 = EnemyId_GetRank(a2->f1B90, a2->f14);
     a0->enemyKind = a2->f0C;
     if (a1->f0C == 0 || a1->f0C == 1) {
         g_Save.f78++;

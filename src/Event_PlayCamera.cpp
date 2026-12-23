@@ -5,7 +5,7 @@ struct V : Vec3W { V(float a, float b, float c) { x = a; y = b; z = c; } };
 
 extern "C" GameCamera *g_Camera;
 extern "C" int CamBank_Find(void *, int);
-extern "C" void func_0882FBE0(GameCamera *, int, void *);
+extern "C" void GameCamera_SetMode(GameCamera *, int, void *);
 extern "C" int EventRes_GetCount(void *, int);
 extern "C" void **EventRes_GetCamBank(void *, int);
 extern "C" void Event_PlayCamera(Event *o, int idx)
@@ -19,7 +19,7 @@ extern "C" void Event_PlayCamera(Event *o, int idx)
         V pos(zero, zero, zero);
         GameCamera *c = g_Camera;
         int flag = 0;
-        func_0882FBE0(c, 12, 0);
+        GameCamera_SetMode(c, 12, 0);
         c->f55C = target;
         c->f558 = zero;
         c->f560 = 0;

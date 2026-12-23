@@ -6,7 +6,7 @@ int EventRes_GetMotionStartCount(void *);
 E *EventRes_GetMotionStart(void *, int);
 void EventRes_ClearMotionStarts(void *);
 int Actor_FindById(int);
-void func_0882220C(int, int, int, float);
+void Actor_PlayMotion(int, int, int, float);
 void Event_StartMotions(Event *x)
 {
     int i;
@@ -17,7 +17,7 @@ void Event_StartMotions(Event *x)
             if (e->id < 0) continue;
             h = Actor_FindById(e->id);
             if (h == 0) continue;
-            func_0882220C(h, e->a, e->b, 0.0f);
+            Actor_PlayMotion(h, e->a, e->b, 0.0f);
         }
         EventRes_ClearMotionStarts(x->res);
     }

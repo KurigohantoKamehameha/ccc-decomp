@@ -4,8 +4,8 @@ extern "C" {
 #include "game/actor.h"
 #include "game/funcs.h"
 
-int func_08825BF4(int);
-int func_088251EC(int, Actor *, unsigned char);
+int Skill_GetIcon(int);
+int Skill_GetMpCost(int, Actor *, unsigned char);
 void BattleHud_DrawFourDigits(int, int, int, unsigned, int);
 int Text_Draw(float, float, int, int, const char *, int, unsigned, float, float, int, unsigned, int, int, int, int);
 extern unsigned char D_08A2868C;
@@ -18,12 +18,12 @@ void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int cost
                    int skill, unsigned color, int row, Actor *actor, unsigned char selected,
                    unsigned iconColor)
 {
-    int icon = func_08825BF4(skill);
+    int icon = Skill_GetIcon(skill);
     int offset = row * 21;
     func_08854B0C(iconX, iconY + offset, 1.0f, 1.0f, 0.0f, iconColor, 0, 0, icon, 0, 15, 1, 1);
     Text_Draw(nameX, nameY + offset + 8, 15, 15, (const char *)ChaData_Text0(skill),
               16, color, 1.0f, 1.0f, 0, 0x200000, 0, 15, 0, 0);
-    int cost = func_088251EC(skill, actor, 0);
+    int cost = Skill_GetMpCost(skill, actor, 0);
     BattleHud_DrawFourDigits(cost, costX, costY + offset, color, 15);
     if (selected) {
         D_08A2868C = 1;

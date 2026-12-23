@@ -10,8 +10,8 @@ struct BattleView : Battle {
 int func_088423E0(BattleUnit *);
 void func_08857ABC(struct BattleHud *, int, int);
 int func_0884F118(BattleView *, int);
-int func_088384D8(BattleView *);
-void func_088384FC(BattleView *);
+int Battle_HasRevive(BattleView *);
+void Battle_StartRevive(BattleView *);
 int func_08838AF4(BattleView *);
 void func_08838AFC(BattleView *);
 int func_08838304(BattleView *);
@@ -28,9 +28,9 @@ int func_08837ED8(BattleView *b)
         if (!func_0884F118(b, 0)) {
             b->Clear(4);
             b->Clear(0x80);
-            if (func_088384D8(b)) {
+            if (Battle_HasRevive(b)) {
                 b->f32C |= 0x20;
-                func_088384FC(b);
+                Battle_StartRevive(b);
             } else if (func_08838AF4(b)) {
                 b->f32C |= 0x40;
                 func_08838AFC(b);

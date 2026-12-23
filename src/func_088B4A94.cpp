@@ -19,7 +19,7 @@ extern "C" void *g_Sound;
 extern "C" int D_08A29208;
 extern "C" int D_08A29200;
 extern "C" int D_08A29204;
-extern "C" void func_0882FBE0(Camera *, int, int);
+extern "C" void GameCamera_SetMode(Camera *, int, int);
 extern "C" void Sound_StopStream(void *);
 extern "C" int EffectSystem_IsOpen(void);
 extern "C" void EffectSystem_Close(void);
@@ -32,7 +32,7 @@ extern "C" void func_0896C324(int);
 extern "C" void func_088B4A94(void)
 {
     if (!D_08A291F8) return;
-    func_0882FBE0(g_Camera, 1, 0);
+    GameCamera_SetMode(g_Camera, 1, 0);
     Vec3W v;
     v.x = 0.0f;
     v.y = 100000.0f;

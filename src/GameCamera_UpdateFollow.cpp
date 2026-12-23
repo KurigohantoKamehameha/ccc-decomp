@@ -1,0 +1,196 @@
+#include "game/vec.h"
+#include "game/actor.h"
+struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
+
+struct Cam { char p00[0x48]; int f48; char p4C[0x24]; V f70, f80; char p90[0x290]; int f320; char p324[0xC]; V f330, f340; char p350[0x34]; float f384; char p388[8]; float f390, f394, f398, f39C, f3A0, f3A4; char p3A8[0x14]; int f3BC; char p3C0[0x10]; int f3D0, f3D4; const float &H() const { return f39C; } float F398() const { return f398; } };
+struct Gs { int f0; int f4; };
+struct Sv { char pad0[0x50]; int f50; };
+struct Pd { char pad0[0x3C]; int f3C; char pad40[0x4]; int f44; };
+struct Tm { char pad0[0xC]; float fC; };
+extern "C" { void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *); float Vfpu_Sqrtf(float);
+Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, V *); float Actor_GetYaw(Actor *); float *Field_GetPoint(int, int *); int Segment_ClosestPoint(V *, V *, V *, V *); int Event_IsActive(void); float Angle_AbsDiffRad(float, float); float func_08999470(float); float func_08999448(float); void *BgField_GetCollision(void); void *BgField_GetCollisionList(void); int CollisionData_RayCast(void *, V *, V *, int, int, V *, int, int, int); int CollisionGroup_RayCast(void *, V *, V *, int, V *, V *, int); int FieldObj_RayCast(V *, V *, V *, V *); void Model_GetWorldMatrixById(int *, int, Mat4A *); double fabs(double);
+extern Gs g_GameState; extern Sv g_Save; extern Pd g_Pad; extern Tm *D_08B64370; extern const double D_089B0360, D_089B0368; }
+inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
+inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
+inline V operator*(const V &a, float k) { V o; V r; { const V *q = &a; Vfpu_Vec3Scale(&r, q, k); } Copy(o, r); return o; }
+inline V MulP(const V &a, float k) { V o; V r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); return o; }
+inline V Nrm(const V &a) { V o; V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); return o; }
+inline void Add(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
+inline void Sub(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline float Len(const V &d) { return Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z); }
+inline void Set(V &o, float x, float y, float z) { o.x = x; o.y = y; o.z = z; }
+inline void Set(V &o, const V &b, float y) { o = b; o.y = y; }
+struct Fv { float v[4]; };
+inline unsigned char Off(int v) { int r = 0; if (v == 0 || v == 1) r = true; return r; }
+extern "C" void GameCamera_UpdateFollow(Cam *s)
+{
+    float k = s->f3A4;
+    Actor *a = Actor_FindByKind(s->f3BC);
+    V n;
+    if (a) {
+        V pos, best, from, pts[2], hit;
+        int cnt;
+        V eye, at;
+        if (s->f320 != 0xD)
+            Actor_GetPos(a, &pos);
+        else {
+            Actor_GetPos(a, &from);
+            float *p = Field_GetPoint(s->f3D0, &cnt);
+            if (p) {
+                float best_d = 999999.9f;
+                int m = 0;
+                for (int i = 0; i < cnt; i++, p += 3) {
+                    pts[m].x = p[0];
+                    pts[m].y = p[1];
+                    pts[m].z = p[2];
+                    m++;
+                    if (m == 2) {
+                        if (Segment_ClosestPoint(&hit, &pts[0], &pts[1], &from)) {
+                            V d;
+                            d = hit - from;
+                            float len = Len(d);
+                            if (best_d <= len)
+                                goto skip;
+                            best_d = len;
+                            best = hit;
+                        skip:
+                            ;
+                        }
+                        pts[0] = pts[1];
+                        m = 1;
+                    }
+                }
+            }
+            pos = best;
+            pos.z += (from.z - best.z) * 0.25f;
+            ((Fv *)&pos)->v[1] = from.y;
+        }
+        float yaw = Actor_GetYaw(a);
+        if (s->f320 != 0xF && !(Event_IsActive() | g_GameState.f0)) {
+            int dir = 1;
+            if (g_Save.f50)
+                dir = -1;
+            if (Off(g_Pad.f44) && Off(g_Pad.f3C)) {
+                s->f3A0 = yaw + 3.1415927f;
+                s->f48 |= 4;
+                s->f48 |= 0x200;
+            } else {
+                if (Off(g_Pad.f44)) {
+                    s->f384 -= D_08B64370->fC * 0.017453292f * (float)dir;
+                    if (s->f384 <= -6.2831855f)
+                        s->f384 += 6.2831855f;
+                    s->f48 &= ~4;
+                    s->f48 |= 0x200;
+                }
+                if (Off(g_Pad.f3C)) {
+                    s->f384 += D_08B64370->fC * 0.017453292f * (float)dir;
+                    if (s->f384 >= 6.2831855f)
+                        s->f384 -= 6.2831855f;
+                    s->f48 &= ~4;
+                    s->f48 |= 0x200;
+                }
+            }
+        }
+        if (s->f48 & 0x80) {
+            s->f394 = s->f390;
+            s->f384 = s->f3A0 = yaw + 3.1415927f;
+            s->f48 &= ~0x80;
+        }
+        if (s->f48 & 8) {
+            if (s->f390 != s->f394) {
+                s->f394 += 0.1f;
+                if (s->f390 < s->f394) {
+                    s->f394 = s->f390;
+                    s->f48 &= ~8;
+                } else
+                    k = 1.0f;
+            }
+        }
+        if (s->f48 & 4) {
+            float d = Angle_AbsDiffRad(s->f3A0, s->f384) * 57.29578f;
+            k = 1.0f;
+            if (d > 15.0f)
+                s->f384 += 0.2617994f;
+            else if (d < -15.0f)
+                s->f384 -= 0.2617994f;
+            else {
+                s->f384 = s->f3A0;
+                s->f48 &= ~4;
+            }
+        }
+        if (s->f48 & 2) {
+            s->f48 &= ~2;
+            k = 1.0f;
+        } else if (s->f48 & 0x10) {
+            s->f3D4--;
+            k = 0.25f;
+            if (s->f3D4 == -5)
+                s->f48 &= ~0x10;
+        }
+        const V &pp = pos;
+        at.x = pp.x;
+        at.y = pp.y + s->H();
+        at.z = pp.z;
+        eye.x = pp.x + func_08999470(s->f384) * s->f390;
+        eye.y = pp.y;
+        eye.z = pp.z + func_08999448(s->f384) * s->f390;
+        {
+            V ra, rb, hit;
+            ra.x = eye.x;
+            ra.y = eye.y + 100.0f;
+            ra.z = eye.z;
+            rb.x = eye.x;
+            rb.y = eye.y - 100.0f;
+            rb.z = eye.z;
+            if (CollisionData_RayCast(BgField_GetCollision(), &ra, &rb, 1, 1, &hit, 0, 0, 0)) {
+                float y = hit.y;
+                if (fabs(eye.y - y) < D_089B0360)
+                    eye.y = y;
+            }
+        }
+        eye.y += s->F398();
+        Sub(n, eye, at);
+        pos = n;
+        Add(n, at, MulP(Nrm(pos), s->f394));
+        eye = n;
+        if (BgField_GetCollision() && (g_GameState.f4 & 0x40)) {
+            V o2, o1;
+            if (CollisionGroup_RayCast(BgField_GetCollisionList(), &at, &eye, 4, &o1, &o2, 0) || FieldObj_RayCast(&at, &eye, &o1, &o2)) {
+                Copy(eye, o1);
+                k = 1.0f;
+                V df = eye - at;
+                float z = 0.0f;
+                float t = 1.0f - Len(df) / s->f394;
+                if (t < z)
+                    t = z;
+                if (s->f320 != 0xD) {
+                    float u = t * 0.3f;
+                    eye.y += u;
+                    at.y += u;
+                } else {
+                    eye.y += t * 0.2f;
+                    at.y += t * 0.5f;
+                }
+            }
+        }
+        if (a->options & 0x80) {
+            Mat4A m;
+            Model_GetWorldMatrixById((int *)&a->resource.flags, 0xD, &m);
+            float y = m.m[13], d = y - a->position.y;
+            if (fabs(d) > D_089B0368) {
+                at.y += d * 0.45f;
+                eye.y -= (y - 1.5f) * 0.5f;
+                if (a->position.y + 0.5f < eye.y)
+                    a->position.y = eye.y;
+                k = 1.0f;
+            }
+        }
+        Add(n, s->f70, (eye - s->f70) * k);
+        eye = n;
+        Add(n, s->f80, (at - s->f80) * k);
+        at = n;
+        s->f340 = eye;
+        s->f330 = at;
+    }
+}
