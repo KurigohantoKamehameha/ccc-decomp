@@ -895,3 +895,15 @@ Functions that are a few instructions off are good jobs for the permuter: see to
   - The 32 identical list clears from 0x0899EFF8 to 0x0899FEF8 are List_ClearNoFail_<address>. Their real names are probably
     those of STL list members, which carry the banned word in a template argument. They are what func_0885368C and
     func_08844FB4 needed.
+- Colour blends with an odd conversion order (func_0880E1F0, func_0882282C): the `cvt.s.w` of the unsigned channel comes before
+  that of a difference whose `mtc1` is earlier, and the other channels' `subu/mtc1/cvt` sit before the first `bgez`. SNC hoists an
+  expression out of a later block only when the same expression with the same variables occurs elsewhere in the function. Write
+  the whole blend inline, with identical text in every block or case, and assign the shared variable again (`from = ...;`, `to = aw;`)
+  instead of adding a second one. A block whose target code is not hoisted needs its own variable. Locals for the channel or the
+  difference, and blend helpers, all give another order.
+- `far = near + 255.0f; from = c ? -1 : 0xFFFFFF;` and the same two statements the other way round differ in registers
+  (func_0880E1F0); in a branch that sets a factor and a colour, the factor comes first (func_0882282C).
+- A struct that is copied and then tested: a member-wise constructor or copy constructor lets SNC reuse the loaded first word
+  (func_088764D0, func_088D1330), while a plain struct copy reloads it from the stack.
+- Allocator priority of a pointer inside a loop counts its uses after copy propagation: reading a field through a pointer and
+  copying the struct through the same pointer are two uses, four field reads through one reference are one.
