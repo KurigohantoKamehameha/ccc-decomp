@@ -1,0 +1,336 @@
+extern "C" {
+struct Vtx {
+    float u, v;
+    unsigned int color;
+    float x, y, z;
+};
+struct Font {
+    int w, h;
+};
+struct Img {
+    int f0;
+    int w;
+    int h;
+};
+struct Tex {
+    int f0;
+    int base;
+};
+struct TextObj {
+    int f0;
+    int f4;
+    float f8;
+    float fC;
+    float f10;
+    float f14;
+    int f18;
+    int f1C;
+    int f20;
+    int f24;
+    int f28;
+    int f2C;
+    int f30;
+    int f34;
+    int f38;
+    int f3C;
+    int f40;
+    int *f44;
+    char *f48;
+    struct Vtx *f4C;
+    struct Font *f50;
+    struct Font *f54;
+};
+extern int D_08A29790;
+extern int D_08A29794;
+extern int D_08A29798;
+extern struct Font D_08B69B28;
+extern struct Font D_08B69B38;
+extern struct Font D_08B69B48;
+struct Img *TexBank_GetImage(int);
+struct Tex *TexBank_Get(int);
+void func_088EE444(struct Img *, int, int);
+int Text_Parse(const char *, int, int, int, int, int *, int *, int, int *, int *, int);
+void sceGuTexFilter(int, int);
+int func_088EC3C8(struct TextObj *, struct Font *, int, int, int, const char *, const char *, int, float, float, int, int);
+int atoi(const char *);
+int func_088E3EAC(struct Font *, short);
+void *func_088E766C(unsigned int);
+void sceGuDrawArray(int, int, int, const void *, const void *);
+#define SJIS(c) (((c) >= 0x81 && (c) < 0xA0) || ((c) >= 0xE0 && (c) < 0xFD))
+#define CENTER(line) \
+    if (o->f28 & 2) { \
+        Text_Parse(o->f48, o->f3C, o->f40, o->f24, line, &width, 0, 0, 0, 0, 10); \
+        width >>= 1; \
+        x -= (float)width; \
+    }
+#define SIZE(k) cw = (int)((float)bw * k); ch = (int)((float)bh * k)
+int Text_DrawGlyphs(struct TextObj *o) {
+    const char *ruby = 0;
+    float rx = 0.0f, ry = 0.0f;
+    struct Img *img;
+    struct Tex *tex;
+    struct Font *font, *rfont;
+    const char *p;
+    int line;
+    int bw, bh;
+    int w, h, cw, ch, cols, total, rcols, rrows, rtotal;
+    int bank;
+    int width, lines;
+    float x, y;
+    int icon, col, drawn, i;
+    D_08A29798 = D_08A29794;
+    img = TexBank_GetImage(o->f1C);
+    tex = TexBank_Get(o->f1C >> 16);
+    if (!tex || !img) return 0;
+    func_088EE444(img, o->f18, -1);
+    p = o->f48;
+    line = 0;
+    bank = o->f1C >> 16;
+    if (bank == 0) {
+        font = &D_08B69B28;
+        cols = img->w / font->w;
+        total = img->h / font->h * cols;
+        bw = (int)((float)(font->w - 1) * o->f10);
+        bh = (int)((float)(font->h >> 1) * o->f14);
+    } else {
+        font = o->f50;
+        if (!font) font = &D_08B69B38;
+        cols = img->w / font->w;
+        total = img->h / font->h * cols;
+        bw = (int)((float)(font->w - 1) * o->f10);
+        bh = (int)((float)(font->h >> 1) * o->f14);
+    }
+    cw = bw;
+    ch = bh;
+    rfont = o->f54;
+    if (!rfont) rfont = &D_08B69B48;
+    img = TexBank_GetImage((bank + 1) << 16);
+    if (!img) return 0;
+    rcols = img->w / rfont->w;
+    rrows = img->h / rfont->h;
+    rtotal = img->h / rfont->h * rcols;
+    y = o->fC;
+    if (o->f28 & 4) {
+        Text_Parse(o->f48, o->f3C, o->f40, o->f24, -1, 0, &lines, 0, 0, 0, 10);
+        if (lines) {
+            { int size = ch * 2; lines = lines * size; }
+            y -= (float)(lines >> 1);
+        }
+    }
+    x = o->f8;
+    CENTER(0)
+    if (o->f10 != 1.0f || o->f14 != 1.0f) sceGuTexFilter(1, 1);
+    D_08A29790 = 0;
+    icon = -1;
+w = cw; h = ch;
+    drawn = 0;
+    col = 0;
+    for (i = 0; *p;) {
+        int draw = 1;
+        switch (*p) {
+        case '#':
+            if (p[1] == 'C') {
+                if (p[2] == 'D' && p[3] == 'E' && p[4] == 'F') p += 5; else p += 11;
+                draw = 0;
+            } else if (p[1] == 'R') {
+                if (p[2] == 'E' && p[3] == 'N' && p[4] == 'D') { p += 5; draw = 0; }
+                else if (p[2] == 'U' && p[3] == 'B' && p[4] == 'E') {
+                    const char *q = p + 5;
+                    const char *next = p + 5;
+                    int n = 0;
+                    int span = 0;
+                    int unit = cw;
+                    while (q && *q) {
+                        switch (*q) {
+                        case '#':
+                            if (q[1] == 'C') {
+                                if (q[2] == 'D' && q[3] == 'E' && q[4] == 'F') { q += 5; continue; }
+                                q += 11;
+                                continue;
+                            }
+                            if (q[1] == 'R') {
+                                if (q[2] == 'E' && q[3] == 'N' && q[4] == 'D') { q = 0; continue; }
+                                if (q[2] == 'U' && q[3] == 'B') {
+                                    if (q[4] == 'E') { q += 5; continue; }
+                                    if (q[4] == 'S') { q += 5; continue; }
+                                }
+                                q += 11;
+                                continue;
+                            }
+                            if (q[1] == 'S') {
+                                switch (q[2]) {
+                                case '1': unit = (int)((float)bw * 0.25f); q += 3; continue;
+                                case '2': unit = (int)((float)bw * 0.5f); q += 3; continue;
+                                case '3': unit = (int)((float)bw * 0.75f); q += 3; continue;
+                                case '4': unit = w; q += 3; continue;
+                                case '5': unit = (int)((float)bw * 1.25f); q += 3; continue;
+                                case '6': unit = (int)((float)bw * 1.5f); q += 3; continue;
+                                case '7': unit = (int)((float)bw * 2.0f); q += 3; continue;
+                                }
+                            } else if (q[1] == 'T') {
+                                switch (q[2]) {
+                                case '1': case '2': case '3': case '4': case '5': case '6': case '7':
+                                    q += 3;
+                                    continue;
+                                }
+                            }
+                            break;
+                        case '\r':
+                        case '\n':
+                            if (q[1] == 0xD) q++;
+                            q++;
+                            continue;
+                        }
+                        {
+                            int c = (unsigned char)*q;
+                            if (SJIS(c)) { q += 2; n++; } else { n++; q++; }
+                            span += unit;
+                        }
+                    }
+                    if (!(o->f28 & 0x40)) func_088EC3C8(o, rfont, rcols, rrows, rtotal, ruby, p - 1, n, rx, ry - (float)ch - 10.0f, drawn, span);
+                    p = next;
+                    ruby = 0;
+                    draw = 0;
+                }
+                else if (p[2] == 'U' && p[3] == 'B' && p[4] == 'S') { rx = x; ry = y; p += 5; ruby = p; draw = 0; }
+                else if (p[2] == 'O' && p[3] == 'F' && p[4] == 'S') {
+                    char num[5];
+                    num[0] = p[5]; num[1] = p[6]; num[2] = p[7]; num[3] = p[8]; num[4] = 0;
+                    D_08A29790 = atoi(num);
+                    p += 9;
+                    draw = 0;
+                } else {
+                    if (!(o->f28 & 0x20)) {
+                        char num[4];
+                        int r, g, b;
+                        num[0] = p[2]; num[1] = p[3]; num[2] = p[4]; num[3] = 0;
+                        r = atoi(num) & 0xFF;
+                        num[0] = p[5]; num[1] = p[6]; num[2] = p[7]; num[3] = 0;
+                        g = atoi(num) & 0xFF;
+                        num[0] = p[8]; num[1] = p[9]; num[2] = p[10]; num[3] = 0;
+                        b = atoi(num) & 0xFF;
+                        D_08A29798 = 0xFF000000 | b << 16 | g << 8 | r;
+                    }
+                    p += 11;
+                    draw = 0;
+                }
+            } else if (p[1] == 'S' && p[2] == 'P') {
+                char num[3];
+                num[0] = p[3]; num[1] = p[4]; num[2] = 0;
+                icon = atoi(num);
+            } else if (p[1] == 'S') {
+                switch (p[2]) {
+                case '1': SIZE(0.25f); p += 3; continue;
+                case '2': SIZE(0.5f); p += 3; continue;
+                case '3': SIZE(0.75f); p += 3; continue;
+                case '4': cw = w; ch = h; p += 3; continue;
+                case '5': SIZE(1.25f); p += 3; continue;
+                case '6': SIZE(1.5f); p += 3; continue;
+                case '7': SIZE(2.0f); p += 3; continue;
+                }
+            } else if (p[1] == 'T') {
+                switch (p[2]) {
+                case '1': case '2': case '3': case '4': case '5': case '6': case '7':
+                    p += 3;
+                    continue;
+                }
+            }
+            break;
+        case '\n':
+        case '\r':
+            line++;
+            y += (float)o->f40;
+            x = o->f8;
+            CENTER(line)
+            col = 0;
+            if (p[1] == 0xD) p++;
+            p++;
+            draw = 0;
+            break;
+        case ' ':
+            if (ruby) { p++; continue; }
+            col++;
+            if (o->f28 & 0x10) x += 10.0f; else x += (float)o->f3C;
+            p++;
+            draw = 0;
+            break;
+        }
+        if (draw) {
+            int code;
+            if (ruby) { p++; continue; }
+            if (icon != -1) {
+                code = total * tex->base + icon - cols * 2;
+            } else {
+int c = (unsigned char)*p; code = c << 8; if (SJIS(c)) { code |= (unsigned char)p[1]; code = func_088E3EAC(font, code); } else { short k = code; code = func_088E3EAC(font, k); }
+            }
+            if (code != -1) {
+                if (drawn >= o->f20) break;
+                int page = code / total; if (func_088E766C(o->f1C >> 16 << 16 | page)) {
+                    int cell = code % total;
+                    int cx = cell % cols;
+                    int cy = cell / cols;
+                    int u = cx * font->w;
+                    int v = cy * font->h;
+                    o->f4C[i].x = 0.0f;
+                    o->f4C[i].y = (float)-ch;
+                    o->f4C[i].z = 0.0f;
+                    o->f4C[i].x += x;
+                    o->f4C[i].y += y;
+                    o->f4C[i + 1].x = (float)cw;
+                    o->f4C[i + 1].y = (float)-ch;
+                    o->f4C[i + 1].z = 0.0f;
+                    o->f4C[i + 1].x += x;
+                    o->f4C[i + 1].y += y;
+                    o->f4C[i + 2].x = 0.0f;
+                    o->f4C[i + 2].y = (float)ch;
+                    o->f4C[i + 2].y -= 1.0f;
+                    o->f4C[i + 2].z = 0.0f;
+                    o->f4C[i + 2].x += x;
+                    o->f4C[i + 2].y += y;
+                    o->f4C[i + 3].x = (float)cw;
+                    o->f4C[i + 3].y = (float)ch;
+                    o->f4C[i + 3].y -= 1.0f;
+                    o->f4C[i + 3].z = 0.0f;
+                    o->f4C[i + 3].x += x;
+                    o->f4C[i + 3].y += y;
+                    o->f4C[i].u = (float)u;
+                    o->f4C[i].v = (float)v;
+                    o->f4C[i + 1].u = (float)(u + font->w - 1);
+                    o->f4C[i + 1].v = (float)v;
+                    o->f4C[i + 2].u = (float)u;
+                    o->f4C[i + 2].v = (float)(v + font->h - 1);
+                    o->f4C[i + 3].u = (float)(u + font->w - 1);
+                    o->f4C[i + 3].v = (float)(v + font->h - 1);
+                    sceGuDrawArray(4, 0x80019F, 4, 0, &o->f4C[i]);
+                }
+            }
+            drawn++;
+            if (icon != -1) {
+                p += 5;
+                icon = -1;
+                x += (float)o->f3C;
+            } else {
+                int c = (unsigned char)*p;
+                if (SJIS(c)) {
+                    x += (float)o->f3C;
+                    p += 2;
+                } else {
+                    p++;
+                    { int step = 10; if (!(o->f28 & 0x10)) step = o->f3C; x += (float)step; }
+                }
+            }
+            col++;
+            i += 4;
+        }
+        if (o->f24 == col) {
+            line++;
+            y += (float)o->f40;
+            x = o->f8;
+            col = 0;
+            CENTER(line)
+        }
+    }
+    if (o->f10 != 1.0f || o->f14 != 1.0f) sceGuTexFilter(0, 0);
+    return 1;
+}
+}

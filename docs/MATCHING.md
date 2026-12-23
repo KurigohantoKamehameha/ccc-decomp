@@ -841,6 +841,18 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   SNC stops reordering before register allocation: the rest of the block keeps source order. Code that looks like
   `-O2` at the start of a long call sequence and like `-O1` later means the callees return something (the matrix and
   vector helpers return their destination pointer: func_08950F28, func_08952624).
+- An early `break` inside a switch case (`if (x) { p += 5; draw = 0; break; }`) makes the compiler add an
+  extra block for the default entry of the jump table; spill stores for that path then sit in the block
+  instead of before the `jr`. When the target has the stores before the `jr` and the table default points
+  straight at the code after the switch, write the case as one if/else chain with a single `break` at the
+  end (Text_DrawGlyphs).
+- A value computed in both branches of an `if`, stored to two stack slots at different places later, is
+  three variables: the computed base (`bw`), the working copy made right after the branches (`cw = bw`)
+  and the saved copy made before the loop (`w = cw`). Which of them the loop reads decides whether it is
+  taken from the register or reloaded (Text_DrawGlyphs).
+- The position of float parameters in a prototype changes the order of argument setup: `(..., int n, float
+  x, float y, int a, int b)` and `(..., int n, int a, int b, float x, float y)` use the same registers
+  but are scheduled differently at the call (Text_DrawGlyphs).
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
