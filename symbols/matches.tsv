@@ -562,6 +562,7 @@ src/Model_NewTaggedMemoryOrFail.cpp	088FB470	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_ShowShape.c	088FD8D0	SNC 1.2.7503.0	-O3
 src/Money_Add.cpp	08806A64	SNC 1.2.7503.0	-O2 CPP
 src/MoveSelect_LoadAssets.c	088CC63C	SNC 1.2.7503.0	-O2
+src/Movie_ConvertFrame.cpp	0891788C	SNC 1.2.7503.0	-O2 CPP
 src/Movie_DecodeAudio.c	08916FCC	SNC 1.2.7503.0	-O2
 src/Movie_DecodeVideo.c	0891708C	SNC 1.2.7503.0	-O2
 src/Movie_FlushVideo.cpp	08915E88	SNC 1.2.7503.0	-O2 CPP
@@ -918,6 +919,7 @@ src/TexBank_Load.c	088F072C	SNC 1.2.7503.0	-O2
 src/TextBuf_Reserve.cpp	088E7408	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TextField_CalcHeight.c	088BA5CC	SNC 1.2.7503.0	-O2
 src/Text_Draw.c	088E7C28	SNC 1.2.7503.0	-O2
+src/Text_DrawFormatted.c	088EBBD4	SNC 1.2.7503.0	-O2
 src/Text_Expand.cpp	088E9CA8	SNC 1.2.7503.0	-O2 CPP
 src/Text_HasRuby.c	088BA744	SNC 1.2.7503.0	-O2
 src/Text_Measure.cpp	088BA4D8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -973,6 +975,7 @@ src/cri/crifsdecomplayla_Create.c	08976B54	GCC 3.3.3 PSP build (tools/gcc33)	-O2
 src/cri/crifsioutil_RegisterCallbacks.c	08979D40	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/crifsioutil_UnregisterCallbacks.c	08979E58	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0896DDD4.c	0896DDD4	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
+src/cri/func_0896DF80.c	0896DF80	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0896E1CC.c	0896E1CC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0896E498.cpp	0896E498	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0896E4EC.c	0896E4EC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0

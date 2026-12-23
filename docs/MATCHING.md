@@ -801,6 +801,12 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   the other locals, then use both (func_08956374). `char *end = p;` after `used = p - base;` does the same for a pointer.
 - One load a slot or two off near a pointer that is used many times: give the pointer a second name just before
   the loads (`Param *q = p;`) and use that from there on (func_08914F5C).
+- CSE-hoisted expression vs an explicit early local: when an expression used in several later blocks (`(color >> 24) & 0xFF`)
+  is written inline at each use site instead of stored in a local early in the dominating block, SNC hoists it to the end of
+  that block next to branch constants (`-1`), changing both scheduling and LRA register selection (Text_DrawFormatted).
+- Trivially colorable locals in the same block get `$a0`, `$a1`, ... in `TN` creation order regardless of priority (`sncra.py`
+  LR order). In Movie_ConvertFrame, moving `(int)v` inside a `ClampFloatToInt(const float &v, const int &lo, const int &hi)`
+  helper after `int h = hi;` creates `h` before `x`, flipping `$a0`/`$a1` while keeping the `const &` stack temporary.
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
