@@ -1,19 +1,18 @@
 #include "game/vec.h"
-
-struct Act { int f0; char _0[0x92C]; int f930; char _1[0x125C]; int f1B90; };
-struct Unit { Act *f0; char p4[0x14]; int f18; char p1C[0x14]; Vec3WA f30; char p40[0xA4]; int fE4; char pE8[0x105C]; int f1144; char p1148[0x110]; int f1258; char p125C[0x124]; int f1380; char p1384[0xC]; };
+#include "game/actor.h"
+struct Unit { Actor *f0; char p4[0x14]; int f18; char p1C[0x14]; Vec3WA f30; char p40[0xA4]; int fE4; char pE8[0x105C]; int f1144; char p1148[0x110]; int f1258; char p125C[0x124]; int f1380; char p1384[0xC]; };
 struct Ls { Unit *u[4]; Unit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
 struct H { char pad0[0x74]; int f74; };
 struct S { char pad0[0x54]; int f54; bool Has(int m) const { return (f54 & m) != 0; } int f58[4]; int f68[4]; int f78[4]; char pad88[0x10]; int f98[4]; int fA8[4]; int fB8; char padBC[0x10]; int fCC[4]; char padDC[0x18]; Ls fF4; char pad104[0x270]; int f374; char pad378[0x88]; int f400; char pad404[0x34]; int f438; };
 struct Bt { char pad0[0x54]; int f54; };
 struct Gs { char pad0[0x4]; int f4; };
 extern "C" { extern Gs g_GameState; extern Bt *g_Battle; void func_0883CD78(int); void func_0883CDA8(int); H *func_0883CC1C(int); void func_0884AF64(H *, int, bool, bool); void *Mem_New(int); void func_08844AE8(void *, int); void func_08844FB4(Unit *, int, int, int, int, int, int);
-void func_0883CC5C(int *, int); void func_0884EBA8(S *); void func_0884D7F4(S *, int, Vec3WA *); void func_08845964(Unit *); void func_088410B0(Unit *, int); void func_08841114(Unit *, int); void func_08841178(Unit *, int); void func_08827DC8(Act *, int, int); int func_088283DC(Act *, int, int);
+void func_0883CC5C(int *, int); void func_0884EBA8(S *); void func_0884D7F4(S *, int, Vec3WA *); void func_08845964(Unit *); void func_088410B0(Unit *, int); void func_08841114(Unit *, int); void func_08841178(Unit *, int); void func_08827DC8(Actor *, int, int); int func_088283DC(Actor *, int, int);
 int SkillData_Get0E(int); int SkillData_Get12(int); int SkillData_Get10(int); void func_08865C80(Unit *, int, int, int, int, int, int, int, int); void func_088352CC(S *); void func_0884EBB8(S *); int Flag_Get(int); void Flag_Set(int, int); int func_089566C4(int, int); int func_08853F24(S *);
-int Chara_GetMaxHp(Act *); int Chara_GetHp(Act *); void func_08826D0C(Act *, int); void func_088271B0(Act *, int); void func_08841760(Unit *, int); void func_08840E80(Unit *); }
+int Chara_GetMaxHp(Actor *); int Chara_GetHp(Actor *); void func_08826D0C(Actor *, int); void func_088271B0(Actor *, int); void func_08841760(Unit *, int); void func_08840E80(Unit *); }
 struct Un : Unit { Un(int i) { func_08844AE8(this, i); } void *operator new(unsigned n) { return Mem_New(n); } };
 inline int Cl6(int v) { int r = 0; bool n = v < 0; if (!n) { r = 6; if (!(r < v)) r = v; } return r; }
-inline void Heal(Act *a) { func_08826D0C(a, Chara_GetMaxHp(a)); func_088271B0(a, Chara_GetHp(a)); }
+inline void Heal(Actor *a) { func_08826D0C(a, Chara_GetMaxHp(a)); func_088271B0(a, Chara_GetHp(a)); }
 extern "C" int func_088508B8(S *s)
 {
     int res = 0; g_GameState.f4 |= 0x40; bool q = s->Has(0x10), p = (s->f54 & 8) != 0; func_0883CD78(0); func_0883CDA8(0); H *h = func_0883CC1C(0); if (h) func_0884AF64(h, s->fB8, q, p);
@@ -35,8 +34,8 @@ extern "C" int func_088508B8(S *s)
             func_08845964(s->fF4.At(i));
             if (i == 0 || i == 2) { u = s->fF4.At(i); u->fE4 = 1; func_088410B0(u, 1); }
             else { u = s->fF4.At(i); u->fE4 = 0; func_088410B0(u, 0); }
-            if (i == 0) { func_08841114(s->fF4.At(i), 2); if (s->fF4.At(2)) { int a = (int)s->fF4.At(2)->f0; u = s->fF4.At(i); u->f0->f930 = a; } }
-            else if (i == 1) { func_08841114(s->fF4.At(i), 3); if (s->fF4.At(3)) { int a = (int)s->fF4.At(3)->f0; u = s->fF4.At(i); u->f0->f930 = a; } }
+            if (i == 0) { func_08841114(s->fF4.At(i), 2); if (s->fF4.At(2)) { int a = (int)s->fF4.At(2)->f0; u = s->fF4.At(i); u->f0->leader = (Actor *)a; } }
+            else if (i == 1) { func_08841114(s->fF4.At(i), 3); if (s->fF4.At(3)) { int a = (int)s->fF4.At(3)->f0; u = s->fF4.At(i); u->f0->leader = (Actor *)a; } }
             if (i == 2) func_08841178(s->fF4.At(i), 0); else if (i == 3) func_08841178(s->fF4.At(i), 1);
             if (!ok[i]) { u = s->fF4.At(i); func_08827DC8(u->f0, 1, 1); }
             if (i == 0) {
@@ -50,7 +49,7 @@ extern "C" int func_088508B8(S *s)
             }
             if (i == 1) {
                 if ((u = s->fF4.At(i), u->f18) == 0x27 || (u = s->fF4.At(i), u->f18) == 0x28) s->f374 = 1;
-                if ((u = s->fF4.At(i), u->f0)->f1B90 == 0x55 || (u = s->fF4.At(i), u->f0)->f1B90 == 0x56) func_08865C80(s->fF4.At(i), 0x22, 0xFF, 0, 3, 0, 0, 0, 0);
+                if ((u = s->fF4.At(i), u->f0)->charaId == 0x55 || (u = s->fF4.At(i), u->f0)->charaId == 0x56) func_08865C80(s->fF4.At(i), 0x22, 0xFF, 0, 3, 0, 0, 0, 0);
             }
         }
     }
@@ -65,7 +64,7 @@ extern "C" int func_088508B8(S *s)
     }
     s->f400 = func_08853F24(s);
     if (s->f54 & 8) { for (int i = 0; i < 4; i++) { int has = s->fF4.At(i) != 0; if (has) { Unit *u; u = s->fF4.At(i); Heal(u->f0); } } }
-    else if (s->f54 & 0x30000) { if (Flag_Get(0x14B8)) for (int i = 0; i < 4; i++) if (i != 0 && i != 2) { Unit *u = s->fF4.At(i); if (u) { Act *a = u->f0; if (a) Heal(a); } } }
+    else if (s->f54 & 0x30000) { if (Flag_Get(0x14B8)) for (int i = 0; i < 4; i++) if (i != 0 && i != 2) { Unit *u = s->fF4.At(i); if (u) { Actor *a = u->f0; if (a) Heal(a); } } }
     for (int i = 0; i < 4; i++) { int has = s->fF4.At(i) != 0; if (has) { func_08841760(s->fF4.At(i), 0); func_08840E80(s->fF4.At(i)); } }
     return res;
 }

@@ -4,24 +4,6 @@
 #include "game/save.h"
 #include "game/types.h"
 
-typedef struct {
-    char pad00[0x20];
-    int enabled;
-} RenderSettings;
-
-typedef struct {
-    FlagActor base;
-    char pad4C[0x24];
-    int mode;
-    char pad74[0x948 - 0x74];
-    RenderSettings *settings;
-    char pad94C[0x10];
-    unsigned drawFlags;
-    int active;
-    char pad964[0xA24 - 0x964];
-    float y;
-} RenderActor;
-
 extern int func_08996A84(void);
 extern void func_0899699C(int);
 extern void sceGuBlendFunc(int, int, int, int, int);
@@ -50,21 +32,21 @@ void func_08817378(void)
     sceGuSetMatrix(2, &matrix);
     int i;
     for (i = 0; i < 4; ++i) {
-        ActorNode *head = &g_ActorMgr.groups[i].head;
-        ActorNode *node;
+        ActorLink *head = &g_ActorMgr[i].node;
+        ActorLink *node;
         for (node = head->next; node != head; node = node->next) {
-            RenderActor *actor = (RenderActor *)node->actor;
+            Actor *actor = node->actor;
             int draw = 0;
-            if (actor->base.flags[1] & 0x4000) continue;
-            if (actor->base.status & 0x8004) continue;
-            if (actor->mode == 5) continue;
-            if (actor->settings->enabled == 1) draw = 1;
+            if (actor->stateFlags & 0x4000) continue;
+            if (actor->flags & 0x8004) continue;
+            if (actor->f70 == 5) continue;
+            if (actor->settings->f20 == 1) draw = 1;
             else if (Field_HasFlag(0x200)) draw = 1;
-            else if (actor->active) {
+            else if (actor->onGround) {
                 if (g_GameState.area == 156 || g_GameState.area == 157) draw = 0;
-                else draw = (actor->drawFlags & 0x80000000u) != 0;
+                else draw = (actor->groundAttr & 0x80000000u) != 0;
             }
-            if (draw) func_088092C8((int)actor, 0, actor->y);
+            if (draw) func_088092C8((int)actor, 0, actor->position.y);
         }
     }
     sceGuSetAllStatus(saved);

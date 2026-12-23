@@ -18,7 +18,7 @@ extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
 {
     int done = 0;
     for (; *prog != -1; prog++) {
-        int *p = (int *)(s->f144 + *prog);
+        int *p = (int *)((int)s->script.base + *prog);
         int run = 1;
         while (run) {
             Actor *a = s;
@@ -75,7 +75,7 @@ extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
                 int n = p[1];
                 if (!Flag_Get(0x41)) {
                     int *m = p + 2; Random r; int k = r.Next() % n;
-                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)(s->f144 + txt); DungeonHud_PushLog((m + 0)[k * 4], s->f144 + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
+                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)s->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)s->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
                 }
                 p += n * 4 + 2;
                 break;
@@ -84,7 +84,7 @@ extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
                 int n = p[1];
                 if (!Flag_Get(0x41) && !p[2]) {
                     int *m = p + 3; Random r; int k = r.Next() % n;
-                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)(s->f144 + txt); DungeonHud_PushLog((m + 0)[k * 4], s->f144 + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
+                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)s->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)s->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
                     p[2] = 1;
                 }
                 p += n * 4 + 3;
@@ -109,8 +109,8 @@ extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
                 if (!Flag_Get(0x41)) {
                     int *m = p + 2; Random r; int k = r.Next() % n;
                     if (m[k * 8] != -1) {
-                        { int txt = (m + 3)[k * 8]; int *q = (int *)(s->f144 + txt); DungeonHud_PushLog((m + 0)[k * 8], s->f144 + (m + 1)[k * 8], *q, (m + 2)[k * 8], 0); }
-                        if ((m + 4)[k * 8] != -1) { int txt = (m + 7)[k * 8]; int *q = (int *)(s->f144 + txt); DungeonHud_PushLog((m + 4)[k * 8], s->f144 + (m + 5)[k * 8], *q, (m + 6)[k * 8], 0); }
+                        { int txt = (m + 3)[k * 8]; int *q = (int *)((int)s->script.base + txt); DungeonHud_PushLog((m + 0)[k * 8], (int)s->script.base + (m + 1)[k * 8], *q, (m + 2)[k * 8], 0); }
+                        if ((m + 4)[k * 8] != -1) { int txt = (m + 7)[k * 8]; int *q = (int *)((int)s->script.base + txt); DungeonHud_PushLog((m + 4)[k * 8], (int)s->script.base + (m + 5)[k * 8], *q, (m + 6)[k * 8], 0); }
                     }
                 }
                 p += n * 8 + 2;
@@ -121,7 +121,7 @@ extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
                 if (!Flag_Get(0x41) && !p[1]) {
                     int k = 0;
                     switch (g_Save.f24) { case 17: k = 0; break; case 18: k = 1; break; case 19: k = 2; break; default: k = 0; break; }
-                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)(s->f144 + txt); DungeonHud_PushLog((m + 0)[k * 4], s->f144 + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
+                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)s->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)s->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
                     p[1] = 1;
                 }
                 p += 14;
@@ -132,7 +132,7 @@ extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
                 if (!Flag_Get(0x41)) {
                     int k = 0;
                     switch (g_Save.f24) { case 17: k = 0; break; case 18: k = 1; break; case 19: k = 2; break; case 20: k = 3; break; default: k = 0; break; }
-                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)(s->f144 + txt); DungeonHud_PushLog((m + 0)[k * 4], s->f144 + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
+                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)s->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)s->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
                 }
                 p += 13;
                 break;
@@ -141,7 +141,7 @@ extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
                 int n = p[1];
                 if (n >= 200) { a = Foe(s); n -= 200; }
                 run = 1;
-                if (func_0881C4E8(a, n, p[2])) { int o = p[3]; p = (int *)(s->f144 + o); }
+                if (func_0881C4E8(a, n, p[2])) { int o = p[3]; p = (int *)((int)s->script.base + o); }
                 else p += 4;
                 break;
             }
@@ -151,7 +151,7 @@ extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
                 run = func_0881C4E8(a, n, v);
                 if (run && !Flag_Get(0x41) && !once) {
                     int *m = p + 5; Random r; int k = r.Next() % cnt;
-                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)(s->f144 + txt); DungeonHud_PushLog((m + 0)[k * 4], s->f144 + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
+                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)s->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)s->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
                     p[4] = 1;
                 }
                 p += cnt * 4 + 5;
@@ -167,7 +167,7 @@ extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
                 int n = p[1];
                 if (!Flag_Get(0x41) && !p[2]) {
                     int *m = p + 3;
-                    for (int i = 0; i < n; i++) if (m[i * 4] != -1) { int txt = (m + 3)[i * 4]; int *q = (int *)(s->f144 + txt); DungeonHud_PushLog((m + 0)[i * 4], s->f144 + (m + 1)[i * 4], *q, (m + 2)[i * 4], 0); }
+                    for (int i = 0; i < n; i++) if (m[i * 4] != -1) { int txt = (m + 3)[i * 4]; int *q = (int *)((int)s->script.base + txt); DungeonHud_PushLog((m + 0)[i * 4], (int)s->script.base + (m + 1)[i * 4], *q, (m + 2)[i * 4], 0); }
                     p[2] = 1;
                 }
                 p += n * 4 + 3;

@@ -1,2 +1,3 @@
-struct S { char pad[0xE8]; int e; char p[0xF8 - 0xEC]; int n; int d; };
-extern "C" float func_0880A86C(struct S *s){ if (s->e == 0) return 1.0f; if (s->d == 0) return 1.0f; return (float)(s->n / s->d); }
+#include "game/actor.h"
+
+extern "C" float func_0880A86C(struct Actor *s){ if (s->fade.state == 0) return 1.0f; if (s->fade.length == 0) return 1.0f; return (float)(s->fade.time / s->fade.length); }

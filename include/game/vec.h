@@ -61,6 +61,38 @@ typedef struct __attribute__((aligned(16))) Mat4A {
 typedef struct __attribute__((aligned(16))) Mat44A {
     float m[4][4];
 } Mat44A;
+#else
+typedef struct Vec2A {
+    float x, y;
+    int pad[2];
+} Vec2A;
+
+typedef struct Vec3A {
+    float x, y, z;
+    int pad;
+} Vec3A;
+
+typedef struct Vec4A {
+    float x, y, z, w;
+} Vec4A;
+
+typedef struct Vec2WA {
+    float x, y;
+    int z, w;
+} Vec2WA;
+
+typedef struct Vec3WA {
+    float x, y, z;
+    int w;
+} Vec3WA;
+
+typedef struct Mat4A {
+    float m[16];
+} Mat4A;
+
+typedef struct Mat44A {
+    float m[4][4];
+} Mat44A;
 #endif
 
 #endif

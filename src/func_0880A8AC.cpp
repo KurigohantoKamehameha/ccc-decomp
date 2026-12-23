@@ -1,34 +1,35 @@
-union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct Fade {
-    int state; Color from, to, cur; int time, length;
-    void Step() {
-        if (state != 0 && state == 1) {
-            int t = time + 1; time = t; if (t < length) { int n = length * t;
-                if (n > 0) {
-                    float f = n;
-                    cur.r = (int)(from.r + (to.r - from.r) / (float)f);
-                    cur.g = (int)(from.g + (to.g - from.g) / (float)f);
-                    cur.b = (int)(from.b + (to.b - from.b) / (float)f);
-                    cur.a = (int)(from.a + (to.a - from.a) / (float)f);
-                }
-            } else {
-                cur.v = to.v;
+#include "game/actor.h"
+
+inline void StepFade(ActorFade &fade)
+{
+    if (fade.state != 0 && fade.state == 1) {
+        int t = fade.time + 1;
+        fade.time = t;
+        if (t < fade.length) {
+            int n = fade.length * t;
+            if (n > 0) {
+                float f = n;
+                fade.cur.c.r = (int)(fade.from.c.r + (fade.to.c.r - fade.from.c.r) / (float)f);
+                fade.cur.c.g = (int)(fade.from.c.g + (fade.to.c.g - fade.from.c.g) / (float)f);
+                fade.cur.c.b = (int)(fade.from.c.b + (fade.to.c.b - fade.from.c.b) / (float)f);
+                fade.cur.c.a = (int)(fade.from.c.a + (fade.to.c.a - fade.from.c.a) / (float)f);
             }
+        } else {
+            fade.cur.v = fade.to.v;
         }
     }
-};
-struct Actor { char pad00[0x70]; int f70; char pad74[0x74]; Fade fade; char pad100[0x2F0]; int flags; char pad3F4[0x140]; unsigned char alpha; };
-extern "C" {
-void func_0880B6D8(Actor *);
-void func_0880A8AC(Actor *a)
+}
+
+extern "C" void func_0880B6D8(Actor *);
+
+extern "C" void func_0880A8AC(Actor *a)
 {
-    a->fade.Step();
+    StepFade(a->fade);
     if (a->fade.state == 1) {
-        a->alpha = (int)(a->fade.cur.a / 255.0f * (1.0f - a->f70 / 5.0f) * 255.0f);
-        a->flags |= 0x40;
+        a->resource.alpha = (int)(a->fade.cur.c.a / 255.0f * (1.0f - a->f70 / 5.0f) * 255.0f);
+        a->resource.flags |= 0x40;
         if (a->fade.time >= a->fade.length)
             a->fade.state = 0;
     }
     func_0880B6D8(a);
-}
 }

@@ -1,15 +1,5 @@
 #include "game/vec.h"
-
-struct Actor {
-    char pad[0x1C];
-    unsigned flags;
-    char body[0xA80 - 0x20];
-    unsigned motion;
-    float speed, yaw;
-    char gap[0xAD0 - 0xA8C];
-    unsigned char turning;
-    float duration;
-};
+#include "game/actor.h"
 extern "C" void Actor_GetPos(Actor *, Vec3A *);
 extern "C" void Vfpu_Vec3Sub(Vec4A *, const Vec3A *, const Vec3A *);
 extern "C" float sceVfpuScalarAtan2(float, float);
@@ -37,14 +27,14 @@ extern "C" int Actor_TurnTowardPosition(Actor *actor, const Vec3A *target, float
     float direction = sceVfpuScalarAtan2(facing.x, facing.z);
     float angle = func_08919A74(direction, yaw);
     speed *= 0.01745329252f;
-    actor->speed = speed;
-    actor->duration = fabs(angle) / speed;
+    actor->turnSpeed = speed;
+    actor->moveTime = fabs(angle) / speed;
     if (angle < 0.0f)
-        actor->speed = -speed;
-    actor->yaw = angle + yaw;
-    actor->turning = 1;
-    unsigned motion = actor->motion;
-    actor->motion = motion | 2;
+        actor->turnSpeed = -speed;
+    actor->turnYaw = angle + yaw;
+    actor->moving = 1;
+    unsigned motion = actor->fA80;
+    actor->fA80 = motion | 2;
     unsigned flags = actor->flags;
     actor->flags = flags | 0x10;
     if (fabs(angle) >= 0.2617994f) return 1;

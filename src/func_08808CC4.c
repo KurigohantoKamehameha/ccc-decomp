@@ -1,8 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Actor Actor;
-typedef struct Node { Actor *actor; struct Node *next, *prev; } Node;
-struct Actor { char pad[12]; int order; char gap10[8]; int group; unsigned int flags; char gap20[0x8F0]; Node node; };
+#include "game/actor.h"
+typedef struct Node { struct Actor *actor; struct Node *next, *prev; } Node;
+
 typedef struct { Node head; char gap[0x1C04]; } Group;
 typedef struct { char pad[0x910]; Group groups[4]; } Manager;
 extern Manager g_ActorMgr;
@@ -18,14 +18,14 @@ void func_08808CC4(Actor *self)
         self->flags = flags & ~0x20u;
         head = &g_ActorMgr.groups[group].head;
         node = head->next;
-        insert = &self->node;
+        insert = ((Node *)&self->node);
         if (node != head) {
-            int order = self->order;
+            int order = self->kind;
             do {
-                if (order < node->actor->order) {
+                if (order < node->actor->kind) {
                     Node *prev = node->prev;
                     if (prev != head)
-                        DList_InsertAfter(&prev->actor->node, insert);
+                        DList_InsertAfter(((Node *)&prev->actor->node), insert);
                     else
                         func_088E419C(head, insert);
                     return;

@@ -1,6 +1,5 @@
 #include "game/vec.h"
-
-struct Actor { char p0[0x14]; int f14, f18, f1C; char p20[0xC]; int f2C; char p30[0x10]; int f40; char p44[8]; int f4C; char p50[0x2C]; int f7C; char p80[0x58]; int fD8, fDC; char pE0[0x260]; int f340; char p344[0x84]; int f3C8; char p3CC[4]; int f3D0, f3D4; char p3D8[8]; int f3E0, f3E4, f3E8, f3EC; char p3F0[0x4EC]; int *f8DC; char p8E0[0x50]; Actor *f930, *f934; char p938[0xE8]; Vec3WA pos; };
+#include "game/actor.h"
 struct Save { char p0[8]; int f8; char pC[0x18]; int f24; char p28[0x40]; int f68; char p6C[0xC]; int f78; };
 struct State { char p0[0x1C]; int f1C; char p20[8]; int f28; };
 struct Fld { char p0[0x74]; int f74; };
@@ -12,7 +11,7 @@ void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); 
 int func_0882171C(Actor *, int); int func_08805944(void); int func_088C119C(void); int func_0896AF14(int); int func_089682E8(void); int func_0881B9B0(Actor *); int Var_Get(int);
 int func_0896B6E4(void); int func_0896B8A0(void); Fld *Field_Get(void); void func_089682AC(int);
 }
-inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->f18 ^ 1) * 2); }
+inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec4A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" int func_0881C4E8(Actor *s, int op, int v)
 {
@@ -66,10 +65,10 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     case 0x2E: if (!Flag_Get(v)) return 1; break;
     case 0x2F: { Actor *t = Foe(s);
         if (!t) break;
-        int c = func_08918F5C(func_089617B4(), &t->pos, &s->pos);
+        int c = func_08918F5C(func_089617B4(), &t->position, &s->position);
         if (c == -1 || c < 4) {
             Vec3WA d; Vec3WA u;
-            Sub(u, t->pos, s->pos);
+            Sub(u, t->position, s->position);
             d = u;
             if (Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) >= v) return 1;
         } else if (c * 4 >= v) return 1;
@@ -77,10 +76,10 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     }
     case 0x30: { Actor *t = Foe(s);
         if (!t) break;
-        int c = func_08918F5C(func_089617B4(), &t->pos, &s->pos);
+        int c = func_08918F5C(func_089617B4(), &t->position, &s->position);
         if (c == -1 || c < 4) {
             Vec3WA d; Vec3WA u;
-            Sub(u, t->pos, s->pos);
+            Sub(u, t->position, s->position);
             d = u;
             if (Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) <= v) return 1;
         } else if (c * 4 <= v) return 1;
@@ -98,17 +97,17 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     case 0x3A: { Actor *t = Foe(s); if (!t) break; if (s->f3E4 - t->f3E4 == v) return 1; break; }
     case 0x3B: { float d; if (!func_08829A90(s, &d, -1, 0)) break; if (d >= v) return 1; break; }
     case 0x3C: { float d; if (!func_08829A90(s, &d, -1, 0)) break; if (d <= v) return 1; break; }
-    case 0x3D: { float d; if (!func_088DBA64(&s->pos, 0x1000, 0x10020, &d)) break; if (d >= v) return 1; break; }
-    case 0x3E: { float d; if (!func_088DBA64(&s->pos, 0x1000, 0x10020, &d)) break; if (d <= v) return 1; break; }
-    case 0x3F: if (!s->fD8) return 1; break;
+    case 0x3D: { float d; if (!func_088DBA64(&s->position, 0x1000, 0x10020, &d)) break; if (d >= v) return 1; break; }
+    case 0x3E: { float d; if (!func_088DBA64(&s->position, 0x1000, 0x10020, &d)) break; if (d <= v) return 1; break; }
+    case 0x3F: if (!s->firstLock) return 1; break;
     case 0x43: if (s->f4C & v) return 1; break;
-    case 0x44: { Actor *t = s->f934; if (!t) break; if (t->f4C & v) return 1; break; }
+    case 0x44: { Actor *t = s->partner; if (!t) break; if (t->f4C & v) return 1; break; }
     case 0x45: if (s->f7C >= v) return 1; break;
     case 0x46: if (s->f7C <= v) return 1; break;
-    case 0x47: { Actor *t = s->f930; if (!t) break; if (t->f4C & v) return 1; break; }
-    case 0x48: if (s->f40 & v) return 1; break;
-    case 0x49: if (!(s->f40 & v)) return 1; break;
-    case 0x4A: if (!s->fDC) return 1; break;
+    case 0x47: { Actor *t = s->leader; if (!t) break; if (t->f4C & v) return 1; break; }
+    case 0x48: if (s->stateFlags & v) return 1; break;
+    case 0x49: if (!(s->stateFlags & v)) return 1; break;
+    case 0x4A: if (!s->secondLock) return 1; break;
     case 0x4B: if (s->f3C8 >= v) return 1; break;
     case 0x4C: if (s->f3C8 <= v) return 1; break;
     case 0x4D: if (s->f3C8 == v) return 1; break;
@@ -122,7 +121,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     case 0x55: {
         float d;
         Actor *t = func_08829A90(s, &d, 0, 0);
-        if (!t || (t->f40 & 0x4000) || (t->f1C & 0x20)) break;
+        if (!t || (t->stateFlags & 0x4000) || (t->flags & 0x20)) break;
         if (d < 12.0f) {
             if (s->f4C & 0x40000) break;
             s->f4C |= 0x40000;
@@ -131,7 +130,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
         s->f4C &= ~0x40000;
         break;
     }
-    case 0x56: { Actor *t = s->f930; if (!t) break; if (t->f14 == v) return 1; break; }
+    case 0x56: { Actor *t = s->leader; if (!t) break; if (t->id == v) return 1; break; }
     case 0x57: if (s->f3EC == v) return 1; break;
     case 0x58: if (!func_088C119C()) return 1; break;
     case 0x59: if (s->f340 != v) return 1; break;
@@ -162,18 +161,18 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     case 0x6B: if (Var_Get(0) >= v) return 1; break;
     case 0x6C: if (Var_Get(0) <= v) return 1; break;
     case 0x6D: { Actor *t = Actor_FindByName(D_089AF438);
-        if (!t) break; if ((t->f40 & 0x4000) || (t->f1C & 0x20)) break;
-        int c = func_08918F5C(func_089617B4(), &t->pos, &s->pos);
+        if (!t) break; if ((t->stateFlags & 0x4000) || (t->flags & 0x20)) break;
+        int c = func_08918F5C(func_089617B4(), &t->position, &s->position);
         if (c == -1 || c < 4) {
             Vec3WA d; Vec3WA u;
-            Sub(u, t->pos, s->pos);
+            Sub(u, t->position, s->position);
             d = u;
             if (Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) <= v) return 1;
         } else if (c * 4 <= v) return 1;
         break;
     }
     case 0x6E: { Fld *t = Field_Get(); if (!t) break; if (t->f74 == v) return 1; break; }
-    case 0x6F: if (s->f8DC && s->f2C == v && !(*s->f8DC & 2)) return 1; break;
+    case 0x6F: if (((int *)s->model) && s->action == v && !(*((int *)s->model) & 2)) return 1; break;
     case 0x70: if (Var_Get(0x64) == v) return 1; break;
     case 0x71: if (g_GameState.f1C == v) return 1; break;
     case 0x72: if (!Flag_Get(0x11DA)) break; Flag_Set(0x11DA, 0); func_089682AC(0x1000000); return 1;

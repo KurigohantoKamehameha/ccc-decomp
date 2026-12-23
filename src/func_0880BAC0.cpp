@@ -1,2 +1,3 @@
-struct S { char pad[0x1BA8]; int on; int b; int c; int d; float z; float a; };
-extern "C" void func_0880BAC0(struct S *s, int a, int b, int c, int d){ s->on = 1; s->b = b; s->c = c; s->d = d; s->z = 0.0f; s->a = (float)a; }
+#include "game/actor.h"
+
+extern "C" void func_0880BAC0(struct Actor *s, int a, int b, int c, int d){ s->overlayState = 1; s->overlayMode = b; s->overlayFrom = c; s->overlayTo = d; s->overlayTime = 0.0f; s->overlayLength = (float)a; }

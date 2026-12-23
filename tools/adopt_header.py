@@ -21,7 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRIM = {'char': (1, 'i'), 'signed char': (1, 'i'), 'unsigned char': (1, 'u'), 's8': (1, 'i'), 'u8': (1, 'u'),
-        'bool': (1, 'u'),
+        'bool': (1, 'u'), 'ActorColor': (4, 'i'),
         'short': (2, 'i'), 'signed short': (2, 'i'), 'unsigned short': (2, 'u'), 's16': (2, 'i'), 'u16': (2, 'u'),
         'int': (4, 'i'), 'signed int': (4, 'i'), 'unsigned int': (4, 'u'), 'unsigned': (4, 'u'), 's32': (4, 'i'),
         'u32': (4, 'u'), 'long': (4, 'i'), 'unsigned long': (4, 'u'), 'float': (4, 'f'), 'f32': (4, 'f'),
@@ -85,7 +85,7 @@ class Layout:
                 raise KeyError('complex member')
             m = re.match(r'^(.*?)([\w\s\*]*?)$', decl)
             parts = [p.strip() for p in decl.split(',')]
-            first = re.match(r'^((?:unsigned |signed |struct |const )*[\w]+(?: long)?)\s*(.*)$', parts[0])
+            first = re.match(r'^((?:const |struct )*(?:(?:unsigned|signed)(?: (?:char|short|int|long long|long))?|\w+(?: long)?))\b\s*(.*)$', parts[0])
             base = first.group(1)
             items = [first.group(2)] + parts[1:]
             for it in items:

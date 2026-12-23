@@ -1,6 +1,5 @@
 #include "game/vec.h"
-
-struct Actor { char p[0xEC]; int fEC; char q[0x930]; Vec3A pos; };
+#include "game/actor.h"
 struct Shape { char p[0x28]; int f28, f2C; short Id() const { return f28 & 0xFFFF; } };
 struct Obj { int f0; Shape *shape; Actor *f8; Actor *fC; };
 struct Node { Obj *obj; Node *next; };
@@ -47,7 +46,7 @@ void func_0882BB00(Me *s)
         if (!o->shape && !o->f8 && !o->fC)
             continue;
         Shape *sh = o->shape;
-        Vec3A *pos = o->fC ? &o->fC->pos : (Vec3A *)sh;
+        Vec3A *pos = o->fC ? ((Vec3A *)&o->fC->position) : (Vec3A *)sh;
         short id = sh->Id();
         if (id == -1)
             continue;
@@ -55,7 +54,7 @@ void func_0882BB00(Me *s)
             continue;
         if (!(s->f1C & 0x800000) && (sh->f2C & 0x8000))
             continue;
-        if (o->f8 && (o->f8->fEC & 0x10000))
+        if (o->f8 && (o->f8->fade.from.v & 0x10000))
             continue;
         if (!(0x80 & sh->f2C)) {
             if (!func_088F420C(&p, pos, 0.0f, 15.0f))

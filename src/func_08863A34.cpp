@@ -1,8 +1,15 @@
 extern "C" {
 
 #include "game/actor_contributions.h"
-#include "game/actor.h"
-static inline int SumForSlot(Actor *actor, int slotId, int kind)
+
+struct BattleUnit {
+    char pad[0x140];
+    unsigned int flags;
+    char gap[8];
+    int penalty;
+};
+
+static inline int SumForSlot(BattleUnit *actor, int slotId, int kind)
 {
     Contributions group;
     unsigned int sum = 0;
@@ -24,9 +31,9 @@ static inline int SumForSlot(Actor *actor, int slotId, int kind)
     return (int)sum;
 }
 
-float func_08863A34(Actor *actor, int slot)
+float func_08863A34(BattleUnit *actor, int slot)
 {
-    Actor *owner = actor;
+    BattleUnit *owner = actor;
     unsigned int flat = SumForSlot(owner, slot, 0);
     unsigned int bonus = SumForSlot(owner, slot, 1);
     unsigned int extra = SumForSlot(owner, slot, 9);
@@ -34,8 +41,8 @@ float func_08863A34(Actor *actor, int slot)
     int skill25 = SumForSlot(owner, -1, 25);
     int bonus28 = SumForSlot(owner, -1, 28);
     int penalty = 0;
-    if ((unsigned char)((owner->f140 & 0x20) != 0))
-        penalty = owner->f14C;
+    if ((unsigned char)((owner->flags & 0x20) != 0))
+        penalty = owner->penalty;
     int bonus32 = SumForSlot(owner, -1, 32);
     if (bonus32 <= 0)
         bonus32 = (0u - (bonus28 + skill25));

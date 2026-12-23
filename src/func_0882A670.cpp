@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/actor.h"
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
 void Vfpu_Vec3Sub(V *, const V *, const V *);
@@ -14,7 +14,7 @@ inline V operator*(const V &a, float k) { V o; V r; Vfpu_Vec3Scale(&r, &a, k); C
 inline float Len(const V &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 inline void operator+=(V &a, const V &b) { a = a + b; }
 inline void operator*=(V &a, float k) { a = a * k; }
-struct Actor { char p00[0x50]; float f50; char p54[0x2F0]; int f344; char p348[0x28]; V goal; char p380[0x20]; int path, from, to; };
+
 extern "C" {
 const Vec3 *func_089683F0(int, int *);
 void Actor_GetPos(Actor *, V *);
@@ -29,14 +29,14 @@ void func_0882A670(Actor *a)
     V pos, goal, d;
     int count;
     int mask = 0;
-    if (a->path != -1) {
-        const Vec3 *pts = func_089683F0(a->path, &count);
+    if (a->pathId != -1) {
+        const Vec3 *pts = func_089683F0(a->pathId, &count);
         if (pts) {
-            float reach = a->f50 + 0.1f;
-            if (a->to == -1)
-                Set(goal, a->from[pts]);
+            float reach = a->speed + 0.1f;
+            if (a->pathTo == -1)
+                Set(goal, a->pathFrom[pts]);
             else
-                Set(goal, a->to[pts]);
+                Set(goal, a->pathTo[pts]);
             Actor_GetPos(a, &pos);
             d = pos - goal;
             d.y = 0.0f;
@@ -44,16 +44,16 @@ void func_0882A670(Actor *a)
             if (cells >= 4)
                 mask = func_08918E2C(func_089617B4(), &pos, &goal);
             if (Len(d) <= reach || (cells >= 4 && !mask)) {
-                if (a->to != -1)
-                    a->from = a->to;
+                if (a->pathTo != -1)
+                    a->pathFrom = a->pathTo;
                 else
-                    a->to = a->from;
-                a->to++;
-                if (a->to >= count) {
-                    a->to = 0;
-                    a->f344 |= 4;
+                    a->pathTo = a->pathFrom;
+                a->pathTo++;
+                if (a->pathTo >= count) {
+                    a->pathTo = 0;
+                    a->aiFlags |= 4;
                 }
-            } else if (a->to == -1 && cells >= 4 && mask) {
+            } else if (a->pathTo == -1 && cells >= 4 && mask) {
                 V dir, cell;
                 func_08919094(&dir, mask);
                 goal = dir;
@@ -61,7 +61,7 @@ void func_0882A670(Actor *a)
                 func_08919110(func_089617B4(), &pos, &cell);
                 goal += cell;
             }
-            a->goal = goal;
+            *(V *)&a->pathGoal = goal;
         }
     }
 }

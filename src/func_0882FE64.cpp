@@ -1,3 +1,4 @@
+#include "game/actor.h"
 #include "game/vec.h"
 
 extern "C" {
@@ -12,23 +13,21 @@ inline void Add(Vec3A &o, const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Ad
 inline void Mul(Vec3A &o, const Vec3A &a, float k) { Vec3A r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
 inline void Nrm(Vec3A &o, const Vec3A &a) { const Vec3A *q = &a; Vec3A r; Vfpu_Vec3Normalize(&r, q); Copy(o, r); }
 struct Param { int who, kind; float f8, fC, f10, f14, f18, f1C, f20, f24; };
-struct Model { int f0; };
-struct Body { char p[0x3F0]; Model model; };
-struct Actor { Body *body; char p4[0x14]; int id; char p1C[0x14]; float x, y, z; void Put(Vec3A *r) const { r->x = x; r->y = y; r->z = z; } };
+struct Unit { Actor *body; char p4[0x14]; int id; char p1C[0x14]; float x, y, z; void Put(Vec3A *r) const { r->x = x; r->y = y; r->z = z; } };
 struct Pair { Param s[2]; int mode, frames; };
 struct Table { char p00[0x7AC]; Pair a, b; };
-inline Actor *Pick(Actor **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
-struct ActorList { Actor *list[4]; Actor *Get(int i) { return Pick(list, i); } };
-struct Battle { char p00[0xF4]; ActorList actors; char p104[0x25C]; Table *f360; };
+inline Unit *Pick(Unit **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
+struct UnitList { Unit *list[4]; Unit *Get(int i) { return Pick(list, i); } };
+struct Battle { char p00[0xF4]; UnitList actors; char p104[0x25C]; Table *f360; };
 struct Cam { char p00[0x48]; int f48; char p4C[0x2E4]; Vec3A f330, f340; char p350[0xB0]; Vec3A f400; int f410; char p414[0x7C]; Vec3A f490, f4A0, f4B0, f4C0; int f4D0, f4D4, f4D8; 
 void PutAt(Vec3A *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
 extern "C" {
-Battle *Battle_Get(void); void func_0884106C(Actor *, Vec3A *);
+Battle *Battle_Get(void); void func_0884106C(Unit *, Vec3A *);
 }
 struct IMat { int m[16]; };
 struct Rows { float m[12]; float px, py, pz, pw; } __attribute__((aligned(16)));
 union Mat { IMat i; Rows r; };
-extern "C" { extern IMat D_08B64E10; int Chara_GetKind(Body *); void func_088FCF98(Model *, int, Mat *); void func_0884D960(Battle *, Vec3A *, Vec3A *); void func_08919840(Vec3A *, const Vec3A *, float); }
+extern "C" { extern IMat D_08B64E10; int Chara_GetKind(Actor *); void func_088FCF98(ActorModel *, int, Mat *); void func_0884D960(Battle *, Vec3A *, Vec3A *); void func_08919840(Vec3A *, const Vec3A *, float); }
 inline void operator+=(Vec3A &a, const Vec3A &b) { Vec3A n; Vec3A *p = &n; Add(n, a, b); a = n; }
 inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z) { t.x = x; t.y = y; t.z = z; o = t; }
 extern "C" void func_0882FE64(Cam *o, int who, int kind, Vec3A *out, float x, float y, float z)
@@ -36,7 +35,7 @@ extern "C" void func_0882FE64(Cam *o, int who, int kind, Vec3A *out, float x, fl
     Battle *mb = Battle_Get();
     if (!mb)
         return;
-    Actor *a = mb->actors.Get(who);
+    Unit *a = mb->actors.Get(who);
     if (!a)
         return;
     Vec3A dir, n;
@@ -55,9 +54,9 @@ extern "C" void func_0882FE64(Cam *o, int who, int kind, Vec3A *out, float x, fl
         } break;
     case 1:
         { pt = &t;         if (Chara_GetKind(a->body) != 2)
-            func_088FCF98(&a->body->model, 4, &m);
+            func_088FCF98(&a->body->resource, 4, &m);
         else
-            func_088FCF98(&a->body->model, 0x385, &m);
+            func_088FCF98(&a->body->resource, 0x385, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         if (a->id == 0x57 || a->id == 0x58 || a->id == 0x59 || a->id == 0x5A || a->id == 0x5B)
             out->y += 1.0f;
@@ -65,7 +64,7 @@ extern "C" void func_0882FE64(Cam *o, int who, int kind, Vec3A *out, float x, fl
             out->y += 0.5f;
         } break;
     case 2:
-        { pt = &t;         func_088FCF98(&a->body->model, 0, &m);
+        { pt = &t;         func_088FCF98(&a->body->resource, 0, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 3:
@@ -74,38 +73,38 @@ extern "C" void func_0882FE64(Cam *o, int who, int kind, Vec3A *out, float x, fl
         }
         } break;
     case 4:
-        { pt = &t;         func_088FCF98(&a->body->model, 0xcd, &m);
+        { pt = &t;         func_088FCF98(&a->body->resource, 0xcd, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 5:
-        { pt = &t;         func_088FCF98(&a->body->model, 0xce, &m);
+        { pt = &t;         func_088FCF98(&a->body->resource, 0xce, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 6:
-        { pt = &t;         func_088FCF98(&a->body->model, 0xcf, &m);
+        { pt = &t;         func_088FCF98(&a->body->resource, 0xcf, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 7:
-        { pt = &t;         func_088FCF98(&a->body->model, 0xd0, &m);
+        { pt = &t;         func_088FCF98(&a->body->resource, 0xd0, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 8:
-        { pt = &t;         func_088FCF98(&a->body->model, 0xd1, &m);
+        { pt = &t;         func_088FCF98(&a->body->resource, 0xd1, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 9:
-        { pt = &t;         func_088FCF98(&a->body->model, 0xd2, &m);
+        { pt = &t;         func_088FCF98(&a->body->resource, 0xd2, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 10:
-        { pt = &t;         func_088FCF98(&a->body->model, 0xd3, &m);
+        { pt = &t;         func_088FCF98(&a->body->resource, 0xd3, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
         } break;
     case 11:
         { pt = &t;         if (Chara_GetKind(a->body) != 2)
-            func_088FCF98(&a->body->model, 4, &m);
+            func_088FCF98(&a->body->resource, 4, &m);
         else
-            func_088FCF98(&a->body->model, 0x385, &m);
+            func_088FCF98(&a->body->resource, 0x385, &m);
         SetV(*out, t, m.r.px, m.r.py, 0.0f);
         } break;
     }

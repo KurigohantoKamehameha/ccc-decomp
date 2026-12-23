@@ -1,22 +1,17 @@
 extern "C" {
 
-typedef struct T T;
+#include "game/actor.h"
+
 typedef struct H H;
-struct T
-{
-  char pad[0x92C];
-  int a;
-  int b;
-};
 struct H
 {
   char pad[0xC];
-  struct T *t;
+  Actor *t;
   int a;
   int b;
 };
 extern struct H D_08B5D290;
-extern void func_08807764(struct T *t)
+extern void func_08807764(Actor *t)
 {
   if (!t)
   {
@@ -26,8 +21,8 @@ extern void func_08807764(struct T *t)
     return;
   }
   D_08B5D290.t = t;
-  D_08B5D290.a = t->a;
-  D_08B5D290.b = t->b;
+  D_08B5D290.a = (int)t->f92C;
+  D_08B5D290.b = (int)t->leader;
 }
 
 }

@@ -1,7 +1,7 @@
 #ifndef GAME_ACTOR_CONTRIBUTIONS_H
 #define GAME_ACTOR_CONTRIBUTIONS_H
 
-typedef struct Actor Actor;
+typedef struct BattleUnit BattleUnit;
 
 typedef struct {
     int count;
@@ -9,9 +9,9 @@ typedef struct {
     int sources[2];
 } Contributions;
 
-extern int func_088637A4(Actor *, int *, int *, int, int);
+extern int func_088637A4(BattleUnit *, int *, int *, int, int);
 
-static inline int SumContributions(Actor *actor, int kind)
+static inline int SumContributions(BattleUnit *actor, int kind)
 {
     Contributions group;
     unsigned int sum = 0;

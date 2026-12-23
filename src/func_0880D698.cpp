@@ -6,7 +6,6 @@ struct Random {
     Random() : state(rand()) {}
     unsigned short Next() { state = state * 0x343FDu + 0x269EC3u; return (state >> 16) & 0x7FFF; }
 };
-struct Info { int flags; };
 
 extern "C" {
 int func_0880B17C(Actor *);
@@ -15,7 +14,7 @@ void Actor_UpdateHiShape(Actor *, int);
 void func_0880D698(Actor *s)
 {
     int shape = 0;
-    if (((Info *)s->f948)->flags & 0x10000) {
+    if (s->settings->flags & 0x10000) {
         switch ((unsigned int)s->hiMode) {
         case 0:
             switch (s->hiStep) {

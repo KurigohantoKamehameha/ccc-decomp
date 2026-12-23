@@ -1,5 +1,7 @@
 #include "game/actor.h"
 
+extern "C" Actor *Actor_FindByKind(int);
+
 extern "C" {
 
 int func_08826B4C(Actor *);

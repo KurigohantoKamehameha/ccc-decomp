@@ -11,7 +11,7 @@ import multiprocessing as mp
 import os
 import re
 import sys
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import adopt_types
@@ -22,9 +22,20 @@ from adopt_header import Layout
 ROOT = matches.ROOT
 
 
+TEXT = {}
+
+
 def read(path):
-    with open(os.path.join(ROOT, path)) as f:
-        return f.read()
+    if path not in TEXT:
+        with open(os.path.join(ROOT, path)) as f:
+            TEXT[path] = f.read()
+    return TEXT[path]
+
+
+def load_sources(paths):
+    """The sources sit on a slow drive for some of us, so read them in parallel and only once."""
+    with ThreadPoolExecutor(32) as ex:
+        list(ex.map(read, paths))
 
 
 def includers(header):
@@ -36,6 +47,7 @@ def includers(header):
             break
         hit |= more
     rows = matches.load()
+    load_sources(rows)
     return [p for p in sorted(rows) if any('"%s"' % h in read(p) for h in hit)], sorted(hit - {header})
 
 

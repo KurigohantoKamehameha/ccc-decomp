@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/actor.h"
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
 void Vfpu_Vec3Normalize(V *, const V *);
@@ -8,7 +8,7 @@ inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 struct Mat { Vec4A r[4]; };
 struct Cam { char p00[0x50]; char f50[0x2D0]; int f320; char p324[0x90]; float f3B4; int f3B8; };
-struct Actor { char p00[0xC]; int kind; char p10[0x2C]; int f3C, f40; char p44[0xC]; float speed; char p54[4]; float accel; char p5C[0x184]; Mat world; char p220[0x20]; int pad; char p244[0x10]; float sx, sy; };
+
 extern "C" {
 void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998BD4(Vec4A *, Mat *, Vec4A *); float sceVfpuScalarAtan2(float, float);
 float func_08998954(const V *, const V *); void func_08998984(V *, const V *, const V *); float func_0898946C(float); float func_088F2E00(void *);
@@ -25,7 +25,7 @@ extern "C" float func_08822E94(Actor *a, int *out)
     fwd.x = 0.0f;
     fwd.y = 0.0f;
     fwd.z = 1.0f;
-    float base = sceVfpuScalarAtan2(a->world.r[2].x, a->world.r[2].z);
+    float base = sceVfpuScalarAtan2(a->forward.x, a->forward.z);
     Vfpu_Mat4Identity(&m);
     sceVfpuMatrix4RotY(&m, &m, base);
     Apply(fwd, m);
@@ -34,27 +34,27 @@ extern "C" float func_08822E94(Actor *a, int *out)
     in.x = 0.0f;
     in.y = 0.0f;
     in.z = 0.0f;
-    if (a->sx != 0.0f || a->sy != 0.0f) {
-        in.x = a->sx;
-        in.z = -a->sy;
+    if (a->stickX != 0.0f || a->stickY != 0.0f) {
+        in.x = a->stickX;
+        in.z = -a->stickY;
         moved = 1;
     } else {
-        if (a->pad & 2) {
+        if (a->buttons[0] & 2) {
             in.x = -1.0f;
             moved = 1;
-        } else if (a->pad & 1) {
+        } else if (a->buttons[0] & 1) {
             in.x = 1.0f;
             moved = 1;
         }
-        if (a->pad & 4) {
+        if (a->buttons[0] & 4) {
             in.z = -1.0f;
             moved = 1;
-        } else if (a->pad & 8) {
+        } else if (a->buttons[0] & 8) {
             in.z = 1.0f;
             moved = 1;
         }
     }
-    if (!(a->f3C & 4) && (a->speed != 0.0f || a->accel != 0.0f)) {
+    if (!(a->options & 4) && (a->speed != 0.0f || a->f58 != 0.0f)) {
         if (out) {
             *out = 1;
             return 0.0f;

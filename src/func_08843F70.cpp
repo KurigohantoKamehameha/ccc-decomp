@@ -1,5 +1,5 @@
 #include "game/stl.h"
-struct Actor { char p[0x1B94]; void *f1B94; };
+#include "game/actor.h"
 struct File;
 struct S { Actor *actor; char p[0xC]; void *f10; char q[0x1114]; void *f1128; char r[0x24C]; List<File *> files; };
 extern "C" {

@@ -1,6 +1,5 @@
 #include "game/vec.h"
-
-struct Actor { char p[0xEC]; int fEC; char q[0x930]; Vec3A pos; };
+#include "game/actor.h"
 struct Shape { char p[0x28]; int f28, f2C; short Id() const { return f28 & 0xFFFF; } };
 struct Obj { int f0; Shape *shape; Actor *f8; Actor *fC; };
 struct Node { Obj *obj; Node *next; };
@@ -28,7 +27,7 @@ int *func_0895BCA0(void); void func_0895BAAC(Shape *, int); void func_0895BB14(i
 Shape *func_0895BAD4(Vec3A *); Obj *func_088DB374(Shape *); int func_0895BAFC(void); void Script_RunAt(Scr *, int); void func_0895BA90(void);
 int func_0895BB20(void); void *Field_Get(void); void func_08967D0C(void *); void func_0895BB2C(int); int func_0895BB78(void); void func_0895BB6C(int);
 }
-inline int Inside(Obj *o, Shape *s, const Vec3A *p) { const Vec3A *b = o->fC ? &o->fC->pos : (Vec3A *)o->shape; return Shape_ContainsPoint(b, s, p); }
+inline int Inside(Obj *o, Shape *s, const Vec3A *p) { const Vec3A *b = o->fC ? ((Vec3A *)&o->fC->position) : (Vec3A *)o->shape; return Shape_ContainsPoint(b, s, p); }
 inline void Leave() { void *f = Field_Get(); if (f) func_08967D0C(f); }
 inline void Copy(Vec3A &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline Vec3A operator-(const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Vec3A o; Copy(o, r); return o; }
@@ -99,7 +98,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
         if (!o->shape && !o->f8 && !o->fC)
             continue;
         Shape *sh = o->shape;
-        Vec3A *pos = o->fC ? &o->fC->pos : (Vec3A *)sh;
+        Vec3A *pos = o->fC ? ((Vec3A *)&o->fC->position) : (Vec3A *)sh;
         short id = sh->Id();
         if (id == -1)
             continue;
@@ -107,7 +106,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
             continue;
         if (!(s->f1C & 0x800000) && (sh->f2C & 0x8000))
             continue;
-        if (o->f8 && (o->f8->fEC & 0x10000))
+        if (o->f8 && (o->f8->fade.from.v & 0x10000))
             continue;
         if (!(0x80 & sh->f2C))
         {

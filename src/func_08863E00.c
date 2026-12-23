@@ -1,6 +1,6 @@
 #include "game/actor_contributions.h"
 
-float func_08863E00(Actor *actor)
+float func_08863E00(BattleUnit *actor)
 {
     unsigned int base = SumContributions(actor, 2);
     unsigned int reduction = SumContributions(actor, 6);

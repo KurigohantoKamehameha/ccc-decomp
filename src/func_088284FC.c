@@ -12,7 +12,7 @@ int func_088284FC(Actor *actor, unsigned char skipCheck, unsigned char variant)
         case 1: {
 
             const short *table = actor->f1B94;
-            int set = actor->f1B90;
+            int set = actor->charaId;
 
             if (set >= 0x28 && set < 0x42) {
                 skill = func_0882546C(actor->id, set, 5, 0, variant);

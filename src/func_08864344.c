@@ -1,6 +1,6 @@
 #include "game/actor_contributions.h"
 
-float func_08864344(Actor *actor)
+float func_08864344(BattleUnit *actor)
 {
     int first = SumContributions(actor, 3);
     int second = SumContributions(actor, 11);

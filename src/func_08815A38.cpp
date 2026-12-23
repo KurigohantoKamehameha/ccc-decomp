@@ -1,7 +1,7 @@
 #include "game/vec.h"
-
+#include "game/actor.h"
 struct Eq;
-struct Actor { char p00[0x14]; int f14; char p18[4]; int flags; char p20[0x910]; Actor *f930, *f934; char p938[0x20]; int f958; char p95C[0x1230]; Eq *eq; int f1B90; };
+
 struct S { int f0; Actor *actor; char slot[0x40]; int kind; char p[4]; Vec3W pos, rot; char q[0xC]; int f7C; char r[0x2C]; unsigned char fAC, fAD; };
 struct GS { int f0, flags; char p[0x14]; int scene; };
 extern "C" {
@@ -34,8 +34,8 @@ void func_08815A38(S *s)
                     p.x -= func_08988F74(yaw) * 1.5f;
                     p.z -= func_08988E4C(yaw) * 1.5f;
                 }
-                s->actor->f930 = o;
-                o->f934 = s->actor;
+                s->actor->leader = o;
+                o->partner = s->actor;
                 Actor_SetPosVec(s->actor, &p);
                 Actor_SetRotY(s->actor, yaw);
                 s->actor->flags |= 0x10000;
@@ -49,9 +49,9 @@ void func_08815A38(S *s)
             func_08827DC8(s->actor, 1, 0);
         else
             func_08827DC8(s->actor, 0, 0);
-        if (s->actor->f14 == 0x26) {
-            s->actor->f1B90 = 0x40;
-            func_08829348(s->actor, 1, s->actor->eq, 1);
+        if (s->actor->id == 0x26) {
+            s->actor->charaId = 0x40;
+            func_08829348(s->actor, 1, ((Eq *)s->actor->data), 1);
             func_08827D2C(s->actor, 0);
             func_08827DC8(s->actor, 1, 0);
         }
@@ -64,8 +64,8 @@ void func_08815A38(S *s)
                 if (s->kind == 1)
                     o = Actor_FindByKind(0);
                 if (o) {
-                    s->actor->f930 = o;
-                    o->f934 = s->actor;
+                    s->actor->leader = o;
+                    o->partner = s->actor;
                     s->actor->flags |= 0x10000;
                     s->actor->f958 = 4;
                 }

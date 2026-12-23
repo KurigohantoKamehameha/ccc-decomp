@@ -1,13 +1,10 @@
-typedef struct {
-    char pad00[0x144];
-    unsigned char *data;
-} StreamTable;
+#include "game/actor.h"
 
-void func_0881B88C(StreamTable *table, const int *offsets)
+void func_0881B88C(Actor *table, const int *offsets)
 {
     while (*offsets != -1) {
         int running = 1;
-        unsigned char *cursor = table->data + *offsets;
+        unsigned char *cursor = table->script.base + *offsets;
         do {
             unsigned int size;
             switch (((unsigned int *)cursor)[0]) {

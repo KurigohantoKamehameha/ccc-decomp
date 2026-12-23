@@ -1,7 +1,7 @@
 #ifndef GAME_ACTOR_MOTION_H
 #define GAME_ACTOR_MOTION_H
 
-#include "game/types.h"
+#include "game/vec.h"
 
 typedef struct MotionAxis {
     float f0, current, f8, value;

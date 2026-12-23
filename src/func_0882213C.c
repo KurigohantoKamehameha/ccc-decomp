@@ -9,5 +9,5 @@ void func_0882213C(Actor *a, Actor *b, int arg, int mode, float value)
         if (0.0f == func_088F88E0(a->model, -1, mode))
             mode = 3;
     }
-    func_088F83BC(a->model, b->model, arg, mode, b->id, *b->f948 & 0x40, value);
+    func_088F83BC(a->model, b->model, arg, mode, b->id, b->settings->flags & 0x40, value);
 }

@@ -1,6 +1,5 @@
 #include "game/vec.h"
-
-struct Actor { char p[0x18]; int side; int flags; char q[0x20]; int f40, f44, f48; char r[0x9D4]; Vec3WA pos; };
+#include "game/actor.h"
 struct Node { Actor *actor; Node *next; };
 struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 extern "C" {
@@ -17,14 +16,14 @@ extern "C" Actor *func_088210D4(Actor *self, float range)
     float nearest = 99999.9f;
     Vec3WA d;
     for (int i = 0; i < 4; i++) {
-        if (self->side == i)
+        if (self->group == i)
             continue;
         Node *head = &g_ActorMgr[i].head;
         for (Node *n = head->next; n != head; n = n->next) {
             Actor *a = n->actor;
             if (a->f48 & 2)
                 continue;
-            if (a->f40 & 0x400)
+            if (a->stateFlags & 0x400)
                 continue;
             if (a->flags & 0x10000)
                 continue;
@@ -32,7 +31,7 @@ extern "C" Actor *func_088210D4(Actor *self, float range)
                 continue;
             Vec3WA u;
             Vec3WA *pu = &u;
-            SubTo(u, self->pos, a->pos);
+            SubTo(u, self->position, a->position);
             d = u;
             float value = Len(d);
             if (value > range)

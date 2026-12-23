@@ -17,7 +17,7 @@ extern "C" void func_0880B550(Actor *, int, int);
 extern "C" void Actor_SetAccessoryFlags(Actor *, int, int);
 extern "C" void func_08813454(int, Actor *);
 extern "C" void func_08813640(int, Actor *);
-extern "C" void Chara_SetDeathTextures(int, int);
+extern "C" void Chara_SetDeathTextures(void *, int);
 
 extern "C" void func_08808A6C(Actor *actor, int mode, int a, int b, int extra,
                               int first, int second, int x, int y)
@@ -41,5 +41,5 @@ extern "C" void func_08808A6C(Actor *actor, int mode, int a, int b, int extra,
         break;
     }
     if (actor->fA9C >= 2 && actor->fA9C < 4)
-        Chara_SetDeathTextures(actor->f8E8, 0);
+        Chara_SetDeathTextures(actor->textures, 0);
 }

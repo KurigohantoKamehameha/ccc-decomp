@@ -10,11 +10,11 @@ extern "C" int func_0880A468(Actor *actor, float direction, float speed)
     float angle = func_08919A74(direction, yaw);
     speed *= 0.01745329252f;
     actor->turnSpeed = speed;
-    actor->turnTime = fabs(angle) / speed;
+    actor->moveTime = fabs(angle) / speed;
     if (angle < 0.0f)
         actor->turnSpeed = -speed;
     actor->turnYaw = angle + yaw;
-    actor->turning = 1;
+    actor->moving = 1;
     unsigned motion = actor->fA80;
     actor->fA80 = motion | 2;
     unsigned flags = actor->flags;

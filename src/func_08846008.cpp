@@ -1,3 +1,5 @@
+#include "game/actor.h"
+
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
 void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *);
@@ -8,23 +10,23 @@ inline void Mul(V &o, const V &a, float k) { const V *q = &a; V r; Vfpu_Vec3Scal
 inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 struct SB; struct S;
 struct Fl { int w[3]; };
-struct Act { char pad0[0x180]; Fl f180[7]; char pad1D4[0x3DC]; unsigned char f5B0; char pad5B1[0x3]; };
-struct SB { Act* f0; void* f4; SB* f8; char padC[0xC]; int f18; char pad1C[0x14]; V f30; V f40; int f50; int f54; char pad58[0x40]; int f98; char pad9C[0x4]; V fA0; V fB0; int fC0; int fC4; char padC8[0x20]; int fE8; char padEC[0x44]; float f130; int f134; int f138; char pad13C[0x1014]; V f1150; unsigned char f1160; char pad1161[0x77]; int f11D8; int f11DC; int f11E0; char pad11E4[0x4]; int f11E8; int f11EC; int f11F0; int f11F4; int f11F8; int f11FC; int f1200; int f1204; int f1208; int f120C; int f1210; int f1214; int f1218; int f121C; int f1220; int f1224; int f1228; int f122C; int f1230; int f1234; int f1238; int f123C; int f1240; int f1244; char pad1248[0x14]; int f125C; char pad1260[0x40]; int f12A0; char pad12A4[0x5C]; int f1300; char pad1304[0x74]; };
+
+struct SB { Actor* f0; void* f4; SB* f8; char padC[0xC]; int f18; char pad1C[0x14]; V f30; V f40; int f50; int f54; char pad58[0x40]; int f98; char pad9C[0x4]; V fA0; V fB0; int fC0; int fC4; char padC8[0x20]; int fE8; char padEC[0x44]; float f130; int f134; int f138; char pad13C[0x1014]; V f1150; unsigned char f1160; char pad1161[0x77]; int f11D8; int f11DC; int f11E0; char pad11E4[0x4]; int f11E8; int f11EC; int f11F0; int f11F4; int f11F8; int f11FC; int f1200; int f1204; int f1208; int f120C; int f1210; int f1214; int f1218; int f121C; int f1220; int f1224; int f1228; int f122C; int f1230; int f1234; int f1238; int f123C; int f1240; int f1244; char pad1248[0x14]; int f125C; char pad1260[0x40]; int f12A0; char pad12A4[0x5C]; int f1300; char pad1304[0x74]; };
 struct S : SB { void Up() { int *p = &f12A0; *p = *p + 1; } void PutPos(V *r) const { r->x = f30.x; r->y = f30.y; r->z = f30.z; } };
 struct Battle { char pad0[0x324]; int f324; char pad328[0xE0]; int f408[4]; char pad418[0x8]; };
 extern "C" {
 void func_088673F8(S *, int, int, int); void func_088438D4(void *, int); Battle *Battle_Get(void); void func_08841F10(S *, int, int);
-void Layout_PlayMotion(int *, int, int, int); void Actor_SetRotationVec(Act *, V *); void func_08845964(S *); void func_08809A64(Act *, float);
+void Layout_PlayMotion(int *, int, int, int); void Actor_SetRotationVec(Actor *, V *); void func_08845964(S *); void func_08809A64(Actor *, float);
 int func_0883FE08(int); int func_0883FE44(int); void func_0884106C(S *, V *); void func_08841E04(S *, int); void func_08843434(S *, int);
 void func_08842C6C(S *, int, int, int, int, int); int func_088445A4(S *, int); void func_0884151C(S *, int, int); int func_0884BDEC(S *);
-int func_08849080(S *, int); void func_08849554(S *, int, int); void func_0880B0E8(Act *, int); void Flag_Split(int, int *, int *);
+int func_08849080(S *, int); void func_08849554(S *, int, int); void func_0880B0E8(Actor *, int); void Flag_Split(int, int *, int *);
 void List_ClearNoFail_0899EFF8(int *); void List_ClearNoFail_0899FA78(int *); void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0B8(int *); void List_ClearNoFail_0899F118(int *); void List_ClearNoFail_0899F178(int *); void List_ClearNoFail_0899F1D8(int *); void List_ClearNoFail_0899F238(int *); void List_ClearNoFail_0899F298(int *); void List_ClearNoFail_0899F2F8(int *); void List_ClearNoFail_0899F358(int *); void List_ClearNoFail_0899F3B8(int *); void List_ClearNoFail_0899F418(int *); void List_ClearNoFail_0899F478(int *); void List_ClearNoFail_0899F4D8(int *); void List_ClearNoFail_0899F538(int *); void List_ClearNoFail_0899F598(int *); void List_ClearNoFail_0899F5F8(int *); void List_ClearNoFail_0899F658(int *); void List_ClearNoFail_0899F6B8(int *); void List_ClearNoFail_0899F718(int *); void List_ClearNoFail_0899F778(int *); void List_ClearNoFail_0899F7D8(int *); void List_ClearNoFail_0899F838(int *); void List_ClearNoFail_0899F898(int *); void List_ClearNoFail_0899F8F8(int *); void List_ClearNoFail_0899F958(int *); void List_ClearNoFail_0899F9B8(int *); void List_ClearNoFail_0899FA18(int *);
 }
 struct Tb { char p[0x180]; Fl f180[7]; };
 inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
 inline bool Any(Tb *u) { int n = 0; for (int i = 0; i < 7; i++) if (Bt((const int (*)[3])u->f180, i, 0x18)) n++; return n > 0; }
 inline int Cmd(Battle *b, int i) { int *p = b->f408; p += i; return *p; }
-inline void Vis(Act *a, unsigned char v) { a->f5B0 = v; }
+inline void Vis(Actor *a, unsigned char v) { a->resource.f1C0 = v; }
 extern "C" void func_08846008(S *s, int st, int arg)
 {
     if (st < 0 || st >= 0x29) return;

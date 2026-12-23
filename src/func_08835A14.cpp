@@ -27,7 +27,7 @@ extern "C" void func_08835A14(S *s)
         Unit *u = l.At(i);
         if (u) {
             ids[i] = u->f18;
-            x[i] = u->f0->f1B90;
+            x[i] = u->f0->charaId;
             low[i] = func_08826FE4(u->f0) >= 50.0f;
             kd[i] = Chara_GetKind(u->f0);
         }

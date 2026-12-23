@@ -12,7 +12,7 @@ extern void Actor_SetHiShape(Actor *, int);
 
 void Chara_LoadMotion(Actor *actor)
 {
-    if (*actor->f948 & 1) {
+    if (actor->settings->flags & 1) {
         char path[128];
         memset(path, 0, sizeof(path));
         int variant = func_0880BBC8(actor);

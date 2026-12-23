@@ -24,8 +24,8 @@ void func_088145B8(E *e)
         }
         if (e->obj->id == 2)
             e->obj->flags &= ~0x100;
-        if (e->obj->f24 != -1) {
-            l = func_088DB2E4(e->obj->f24);
+        if (e->obj->linkId != -1) {
+            l = func_088DB2E4(e->obj->linkId);
             if (l)
                 l->actor = e->obj;
         }

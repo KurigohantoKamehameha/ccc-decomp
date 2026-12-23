@@ -1,3 +1,5 @@
+#include "game/actor.h"
+
 typedef struct {
     char pad[12];
     int value;
@@ -8,10 +10,7 @@ typedef struct {
     Mesh *mesh;
 } Part;
 
-typedef struct {
-    char pad[0x3F0];
-    char resource[0x4F0];
-} Actor;
+
 
 typedef struct {
     unsigned char red, green, blue, alpha;
@@ -29,7 +28,7 @@ void Actor_SetGlassColor(Actor *actor, const Color *colors, int count)
     if (!colors) {
         return;
     }
-    void *resource = actor->resource;
+    void *resource = ((char *)&actor->resource);
     int index = func_088FD69C(resource, D_089A8080);
     if (index < 0) {
         return;

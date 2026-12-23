@@ -10,7 +10,7 @@ int func_088282AC(Actor *actor, int index, unsigned char skipCheck, unsigned cha
     if (actor->f1B94 && index < 10) {
         switch (Chara_GetKind(actor)) {
         case 1: {
-            int set = actor->f1B90;
+            int set = actor->charaId;
             const short *table = actor->f1B94;
             if (set >= 0x28 && set < 0x42) {
                 skill = func_0882546C(actor->id, set, 0, index, variant);

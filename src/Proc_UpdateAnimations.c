@@ -3,12 +3,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 
-typedef struct {
-    FlagActor base;
-    char pad4C[0x18];
-    int paused;
-} AnimatedActor;
-
 extern unsigned char func_08805724(void);
 extern void func_0881A984(void *);
 
@@ -17,23 +11,23 @@ void Proc_UpdateAnimations(void)
     if (!CharaRes_AllReady()) return;
     int i;
     for (i = 0; i < 4; ++i) {
-        ActorNode *head = &g_ActorMgr.groups[i].head;
-        ActorNode *node;
+        ActorLink *head = &g_ActorMgr[i].node;
+        ActorLink *node;
         for (node = head->next; node != head; node = node->next) {
-            FlagActor *actor = node->actor;
-            if (actor->flags[1] & 0x4000) continue;
-            if (((AnimatedActor *)actor)->paused) continue;
+            Actor *actor = node->actor;
+            if (actor->stateFlags & 0x4000) continue;
+            if (actor->hidden) continue;
             if (!(g_GameState.flags & 0x40)) {
-                if (!(actor->status & 0x1000) && (actor->status & 4) && !func_08805724()) continue;
+                if (!(actor->flags & 0x1000) && (actor->flags & 4) && !func_08805724()) continue;
             } else {
-                if (!(actor->status & 0x1000) && (actor->status & 4)) continue;
+                if (!(actor->flags & 0x1000) && (actor->flags & 4)) continue;
             }
-            if (actor->status & 8) continue;
+            if (actor->flags & 8) continue;
             Actor_UpdateScript(actor);
             func_0881A984(actor);
-            if (actor->status & 0x100000) {
+            if (actor->flags & 0x100000) {
                 Actor_UpdateScript(actor);
-                actor->status &= ~0x100000u;
+                actor->flags &= ~0x100000u;
             }
         }
     }

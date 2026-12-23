@@ -4,13 +4,13 @@ extern "C" { void *Mem_NewArray(int); void *__vec_new(void *, int, int, void *(*
 struct G { int a, b, c, d, e, f, g, h; };
 struct Ev { int a, b, c; int x[6]; int y[6]; G g; int f5C, f60; Ev() { g.a = g.b = g.c = g.d = g.e = g.f = g.g = g.h = 0; a = 0; b = c = 0; f60 = 0; int i; for (i = 0, f5C = 0; i < 6; i++) { x[i] = 0; y[i] = 0; } } };
 struct Hd { int a, b, c, d, e, f, g, h, i; void Set(const Hd *p) { a = p->a; b = p->b; c = p->c; d = p->d; e = p->e; f = p->f; g = p->g; h = p->h; i = p->i; } };
-struct Script { char pad0[0x8]; int f8; char padC[0x38]; int* f44; int f48; int* f4C; char pad50[0x28]; int f78; Script* f7C; int f80; char pad84[0x50]; Script* fD4; char padD8[0x8]; };
-struct Sc : Script { Sc() { Script_Init(this); } void *operator new(unsigned int n) { return Mem_New(n); } };
+struct UnitScript { char pad0[0x8]; int f8; char padC[0x38]; int* f44; int f48; int* f4C; char pad50[0x28]; int f78; UnitScript* f7C; int f80; char pad84[0x50]; UnitScript* fD4; char padD8[0x8]; };
+struct Sc : UnitScript { Sc() { Script_Init(this); } void *operator new(unsigned int n) { return Mem_New(n); } };
 
-struct Unit { Actor* f0; char pad4[0xC]; int f10; int f14; int f18; int f1C; int f20; int f24; char pad28[0x118]; int f140; int f144; int f148; int f14C; int f150; int f154; char pad158[0xFD0]; Script* f1128; int* f112C; int* f1130; int* f1134; int* f1138; char pad113C[0x74]; Hd f11B0; List<Ev> f11D4; char pad11D8[0xC]; bool f11E4; char pad11E5[0x63]; bool f1248; char pad1249[0x12F]; List<int> f1378; char pad137C[0x14]; };
+struct Unit { Actor* f0; char pad4[0xC]; int f10; int f14; int f18; int f1C; int f20; int f24; char pad28[0x118]; int f140; int f144; int f148; int f14C; int f150; int f154; char pad158[0xFD0]; UnitScript* f1128; int* f112C; int* f1130; int* f1134; int* f1138; char pad113C[0x74]; Hd f11B0; List<Ev> f11D4; char pad11D8[0xC]; bool f11E4; char pad11E5[0x63]; bool f1248; char pad1249[0x12F]; List<int> f1378; char pad137C[0x14]; };
 struct Bt { char pad0[0x54]; int f54; };
 struct Bg { char pad0[0x104]; float f104[3]; };
-extern "C" { Actor *Chara_LoadModel(int, int, int, int, int, bool, int, int, int, int, int, bool, bool, bool, bool); void func_08826A68(Actor *); void Chara_LoadMotion(Actor *); int func_0882771C(Actor *); int func_08821F2C(int); int Chara_GetSlot(int); int sprintf(char *, const char *, ...); void Script_LoadFile(Script *, const char *); void func_08841760(Unit *, int); void Script_Update(Script *, int); int Chara_GetKind(Actor *); int func_0883FE94(int); void func_08841F10(Unit *, int, int); void func_0886CDEC(Unit *); void func_0886CE34(Unit *); void func_088448AC(Unit *, int); void List_ClearNoFail_0899FE98(List<int> *); int File_Load(const char *, int, int, int, int, int); void func_089565E8(int, int, int); void Chara_LoadCamBank(Unit *); void Actor_SetPos(Actor *, float, float, float); Bt *Battle_Get(void); Bg *BgField_Get(void); void func_0886C598(Unit *); void func_088412E8(Unit *, float, const char *, const char *); void func_0883DCF8(int, const char *); void func_0883DD60(int, int, int); void func_08842C6C(Unit *, int, int, int, int, int); void Chara_SetDeathTextures(int, int);
+extern "C" { Actor *Chara_LoadModel(int, int, int, int, int, bool, int, int, int, int, int, bool, bool, bool, bool); void func_08826A68(Actor *); void Chara_LoadMotion(Actor *); int func_0882771C(Actor *); int func_08821F2C(int); int Chara_GetSlot(int); int sprintf(char *, const char *, ...); void Script_LoadFile(UnitScript *, const char *); void func_08841760(Unit *, int); void Script_Update(UnitScript *, int); int Chara_GetKind(Actor *); int func_0883FE94(int); void func_08841F10(Unit *, int, int); void func_0886CDEC(Unit *); void func_0886CE34(Unit *); void func_088448AC(Unit *, int); void List_ClearNoFail_0899FE98(List<int> *); int File_Load(const char *, int, int, int, int, int); void func_089565E8(int, int, int); void Chara_LoadCamBank(Unit *); void Actor_SetPos(Actor *, float, float, float); Bt *Battle_Get(void); Bg *BgField_Get(void); void func_0886C598(Unit *); void func_088412E8(Unit *, float, const char *, const char *); void func_0883DCF8(int, const char *); void func_0883DD60(int, int, int); void func_08842C6C(Unit *, int, int, int, int, int); void Chara_SetDeathTextures(void *, int);
 extern const char D_089B0A78[1], D_089B0A98[1], D_089B0AB0[1], D_089B0ACC[1], D_089B0AE4[1]; }
 inline void Mv(Unit *s, int bit, int v) { int k = s->f14; int o = s->f150; func_0886C598(s); s->f150 = o; s->f140 |= bit; s->f144 = 3; s->f148 = -1; s->f14C = v; s->f154 = k; }
 inline const int &Rf(const int &x) { return x; }
@@ -37,7 +37,7 @@ extern "C" void func_08844FB4(Unit *s, int id, int a2, int a3, int a4, int a5, i
         s->f1130 = (int *)((char *)s->f1128->f44 + s->f1128->f44[4]);
         s->f1134 = (int *)((char *)s->f1128->f44 + s->f1128->f44[5]);
         s->f1128->f78 = 2;
-        s->f1128->f7C = (Script *)__vec_new(0, s->f1128->f78, 0xE0, Script_Init);
+        s->f1128->f7C = (UnitScript *)__vec_new(0, s->f1128->f78, 0xE0, Script_Init);
         for (int i = 0; i < s->f1128->f78; i++) { s->f1128->f7C[i].fD4 = s->f1128; s->f1128->f7C[i].f44 = s->f1128->f44; }
         func_08841760(s, 0); Script_Update(s->f1128, 1);
         if (Chara_GetKind(s->f0) == 1 || Chara_GetKind(s->f0) == 2) {
@@ -77,6 +77,6 @@ Bt *bt = Battle_Get();
             }
         }
         if (s->f18 == 0x28) { s->f1248 = 1; func_088412E8(s, 0.1f, D_089B0AB0, D_089B0ACC); func_0883DCF8(s->f10, D_089B0AE4); func_0883DD60(s->f10, 0, 1); func_08842C6C(s, 0x335200F, 999, -1, 4, 0x100); }
-        if (a6 == 2 && s->f18 == 0x18) Chara_SetDeathTextures(m->f8E8, 1);
+        if (a6 == 2 && s->f18 == 0x18) Chara_SetDeathTextures(m->textures, 1);
     }
 }

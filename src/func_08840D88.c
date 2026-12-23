@@ -46,7 +46,7 @@ void func_08840D88(State *s)
     func_0890D438(0x200, 0);
     Actor *actor = s->actor;
     s->active = 0;
-    int *fields = (int *)((char *)actor + 0x3F0);
+    int *fields = (int *)&actor->resource;
     fields[0x20] = 0;
     fields[0x21] = 0;
 }

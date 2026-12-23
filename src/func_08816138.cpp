@@ -1,3 +1,5 @@
+#include "game/actor.h"
+
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
 void Vfpu_Vec3Sub(V *, const V *, const V *);
@@ -13,8 +15,7 @@ inline V operator*(const V &a, float k) { V o; V r; const V *q = &a; Vfpu_Vec3Sc
 inline void operator+=(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
 inline void Sub(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
-struct Chr { char p[0x10]; float radius; };
-struct Actor { char p00[0x1C]; int flags; char p20[0x20]; int f40; char p44[0x2C]; int f70; char p74[0x1A0]; float ground; char p218[0x730]; Chr *chr; };
+
 struct Fobj { char p00[0xEC]; int flags; char pF0[0x80]; V pos; char p180[0x24]; float radius; };
 struct Node { Actor *actor; Node *next; };
 struct FNode { Fobj *obj; FNode *next; };
@@ -44,7 +45,7 @@ void func_08816138(void)
                 Node *head = &g_ActorMgr[j].head;
                 for (Node *k = head->next; k != head; k = k->next) {
                     Actor *a = k->actor;
-                    if (a->f40 & 0x4000)
+                    if (a->stateFlags & 0x4000)
                         continue;
                     if (!(a->flags & 0x1000) && a->f70 == 5)
                         continue;
@@ -58,13 +59,13 @@ void func_08816138(void)
                     q = o->pos;
                     q.y = 0.0f;
                     pos.y = 0.0f;
-                    if (func_088F4128(&pos, &q, a->chr->radius, o->radius, &push)) {
+                    if (func_088F4128(&pos, &q, a->settings->radius, o->radius, &push)) {
                         Sub(n, pos, q);
                         dir = n;
                         Nrm(n, dir);
                         dir = n;
                         pos += dir * push;
-                        pos.y = a->ground;
+                        pos.y = a->pos.y;
                         Actor_SetPosVec(a, &pos);
                     }
                 }

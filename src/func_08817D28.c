@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Actor { char pad[0x930]; struct Actor *first,*second; } Actor;
+#include "game/actor.h"
 typedef struct { char pad[8]; int id, model; char gap10[0xCB6]; short option; } Save;
 extern Save g_Save;
 extern char D_08A282F0[1];
@@ -19,8 +19,8 @@ void func_08817D28(int model)
             Actor_SetRotY(actor, D_08A28300);
             other = Actor_FindByKind(1);
             if (other) {
-                other->first = actor;
-                actor->second = other;
+                other->leader = actor;
+                actor->partner = other;
             }
         }
     }

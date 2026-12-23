@@ -21,7 +21,7 @@ extern "C" void func_088722C4(S *s)
     if (!s->f5C || func_08805724()) return;
     if (!(g_GameState.f4 & 0x10) || g_GameState.f0 != 0) return;
     Actor *a = Actor_FindById(g_Save.f8);
-    if (a && a->f2C == 0x18) return;
+    if (a && a->action == 0x18) return;
 
     int w = TexBank_GetImage(0x1210000)->f4 - 5;
     w += TexBank_GetImage(0x1210001)->f4 * s->f4C;

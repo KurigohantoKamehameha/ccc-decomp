@@ -10,16 +10,16 @@ typedef struct {
 extern int func_0895B2AC(const char *);
 extern NamedEffect *func_0895B2E4(const char *, int);
 extern void func_0895B274(NamedEffect *);
-extern void func_08808DB8(FlagActor *);
-extern void func_08808CC4(FlagActor *);
-extern unsigned int *func_088DB334(FlagActor *);
+extern void func_08808DB8(Actor *);
+extern void func_08808CC4(Actor *);
+extern unsigned int *func_088DB334(Actor *);
 
 void func_088217C8(const char *name, int enabled)
 {
-    FlagActor *actor = Actor_FindByName(name);
+    Actor *actor = Actor_FindByName(name);
     if (!actor) return;
     if (!enabled) {
-        if (actor->status & 0x20) return;
+        if (actor->flags & 0x20) return;
         int count = func_0895B2AC(name);
         int i;
         for (i = 0; i < count; ++i) {
@@ -31,7 +31,7 @@ void func_088217C8(const char *name, int enabled)
         unsigned int *flags = func_088DB334(actor);
         if (flags) *flags |= 1;
     } else {
-        if (!(actor->status & 0x20)) return;
+        if (!(actor->flags & 0x20)) return;
         func_08808CC4(actor);
         unsigned int *flags = func_088DB334(actor);
         if (flags) *flags &= ~1u;

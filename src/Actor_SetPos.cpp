@@ -9,18 +9,18 @@ extern void func_0880970C(void *);
 
 void Actor_SetPos(Actor *b, float x, float y, float z)
 {
-    Vec3 *v;
+    Vec3WA *v;
     b->pos.x = x;
     b->pos.y = y;
     b->pos.z = z;
-    b->target.x = x;
-    b->target.y = y;
-    b->target.z = z;
-    v = &b->target;
+    b->position.x = x;
+    b->position.y = y;
+    b->position.z = z;
+    v = &b->position;
     if (v) {
-        b->startPos.x = v->x;
-        b->startPos.y = v->y;
-        b->startPos.z = v->z;
+        b->resource.position.x = v->x;
+        b->resource.position.y = v->y;
+        b->resource.position.z = v->z;
     }
     func_0880970C(b);
 }

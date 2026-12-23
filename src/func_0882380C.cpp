@@ -1,23 +1,9 @@
 extern "C" {
+#include "game/actor.h"
 #include "game/pad.h"
 void *memset(void *, int, unsigned);
 
-struct Input {
-    unsigned current, previous, pressed, released;
-    int f10;
-    float x, y;
-};
-
-struct Controller {
-    char pad00[0x1C];
-    unsigned flags;
-    char pad20[0x20];
-    unsigned state;
-    char pad44[0x240 - 0x44];
-    Input input;
-};
-
-void func_0882AADC(Controller *);
+void func_0882AADC(Actor *);
 
 static inline unsigned char Active(int button)
 {
@@ -27,34 +13,34 @@ static inline unsigned char Active(int button)
     return active;
 }
 
-void func_0882380C(Controller *controller)
+void func_0882380C(Actor *actor)
 {
     int buttons[9] = {3, 5, 2, 4, 9, 10, 11, 6, 7};
-    if ((controller->flags & 0x80) || (controller->state & 0x800)) {
-        memset(&controller->input, 0, sizeof(Input));
+    if ((actor->flags & 0x80) || (actor->stateFlags & 0x800)) {
+        memset(actor->buttons, 0, 0x1C);
         return;
     }
-    controller->input.previous = controller->input.current;
-    controller->input.current = 0;
-    controller->input.x = 0.0f;
-    controller->input.y = 0.0f;
+    actor->buttons[1] = actor->buttons[0];
+    actor->buttons[0] = 0;
+    actor->stickX = 0.0f;
+    actor->stickY = 0.0f;
     unsigned pressed, released;
-    if (controller->flags & 0x800000) {
-        func_0882AADC(controller);
-        unsigned changed = controller->input.current ^ controller->input.previous;
-        pressed = controller->input.current & changed;
-        released = controller->input.previous & changed;
+    if (actor->flags & 0x800000) {
+        func_0882AADC(actor);
+        unsigned changed = actor->buttons[0] ^ actor->buttons[1];
+        pressed = actor->buttons[0] & changed;
+        released = actor->buttons[1] & changed;
     } else {
         for (int i = 0; i < 9; ++i) {
-            if (Active(buttons[i])) controller->input.current |= 1u << i;
+            if (Active(buttons[i])) actor->buttons[0] |= 1u << i;
         }
-        controller->input.x = g_Pad.stickX;
-        controller->input.y = g_Pad.stickY;
-        unsigned changed = controller->input.current ^ controller->input.previous;
-        pressed = controller->input.current & changed;
-        released = controller->input.previous & changed;
+        actor->stickX = g_Pad.stickX;
+        actor->stickY = g_Pad.stickY;
+        unsigned changed = actor->buttons[0] ^ actor->buttons[1];
+        pressed = actor->buttons[0] & changed;
+        released = actor->buttons[1] & changed;
     }
-    controller->input.pressed = pressed;
-    controller->input.released = released;
+    actor->buttons[2] = pressed;
+    actor->buttons[3] = released;
 }
 }

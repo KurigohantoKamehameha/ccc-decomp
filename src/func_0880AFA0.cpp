@@ -1,4 +1,5 @@
-struct Actor { char p[0x3F0]; char model[4]; };
+#include "game/actor.h"
+
 extern "C" {
 extern int D_08A27478[4], D_08A27488[4];
 int func_088FD814(void *, int);
@@ -14,7 +15,7 @@ template<int *names> inline void Pick(void *model, int k)
 extern "C" void func_0880AFA0(Actor *a, int k)
 {
     if (k >= 0 && k < 4) {
-        Pick<D_08A27478>(a->model, k);
-        Pick<D_08A27488>(a->model, k);
+        Pick<D_08A27478>(((char *)&a->resource), k);
+        Pick<D_08A27488>(((char *)&a->resource), k);
     }
 }

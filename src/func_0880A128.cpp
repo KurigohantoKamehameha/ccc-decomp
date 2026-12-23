@@ -1,6 +1,5 @@
 #include "game/vec.h"
-
-struct Actor { char p[0x1C]; int flags; char q[0xA50]; Vec3WA vel; int fA80; char r[0x2C]; Vec3WA goal; char s[0x10]; unsigned char moving; float time; };
+#include "game/actor.h"
 extern "C" {
 void Actor_GetPos(Actor *, Vec3WA *);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
@@ -22,8 +21,8 @@ extern "C" void func_0880A128(Actor *a, Vec3WA *target, float speed)
     delta = t;
     Norm(dir, delta);
     Scale(t, dir, speed);
-    a->vel = t;
-    a->time = Length(delta) / speed;
+    a->velocity = t;
+    a->moveTime = Length(delta) / speed;
     a->goal = *target;
     a->moving = 1;
     a->fA80 |= 1;

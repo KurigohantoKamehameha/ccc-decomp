@@ -1,3 +1,5 @@
+#include "game/actor.h"
+
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 struct Fade {
     int state; Color from, to, cur; int time, length;
@@ -18,16 +20,16 @@ struct Fade {
     }
 };
 struct Part : Fade { int id; };
-struct Actor { char pad00[0x3F0]; char model[0x514]; Part *parts; int count; };
+
 extern "C" {
 void func_088FDDBC(void *, int, int);
 void func_0880B6D8(Actor *a)
 {
-    if (a->parts) {
-        for (int i = 0; i < a->count; i++) {
-            Part *p = &a->parts[i];
+    if (((Part *)a->partFades)) {
+        for (int i = 0; i < a->partFadeCount; i++) {
+            Part *p = &((Part *)a->partFades)[i];
             p->Step();
-            func_088FDDBC(a->model, p->id, p->cur.a);
+            func_088FDDBC(((char *)&a->resource), p->id, p->cur.a);
         }
     }
 }

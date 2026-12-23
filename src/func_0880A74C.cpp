@@ -1,38 +1,23 @@
 extern "C" {
 #include "game/save.h"
 #include "game/types.h"
-
-struct SoundActor {
-    char pad00[0x14];
-    int kind;
-    int f18;
-    int sound;
-    char pad20[0x20];
-    unsigned int flags;
-    char pad44[0x95C - 0x44];
-    int channel;
-    char pad960[0xC0];
-    Vec3 position;
-    char padA2C[0xAA0 - 0xA20 - sizeof(Vec3)];
-    int mode;
-};
-
+#include "game/actor.h"
 extern int g_Sound;
 void func_0891205C(int, int, Vec3 *, float, float, float, float);
-int Chara_GetKind(SoundActor *);
+int Chara_GetKind(Actor *);
 void func_0880BF08(int, int, int, Vec3 *);
 
-void func_0880A74C(SoundActor *actor, unsigned char enabled)
+void func_0880A74C(Actor *actor, unsigned char enabled)
 {
     if (!enabled) return;
-    if (actor->flags & 0x10000000) return;
-    if (actor->kind == 20 && !actor->mode) {
+    if (actor->stateFlags & 0x10000000) return;
+    if (actor->id == 20 && !actor->variant) {
         int sound = 49;
-        if (actor->flags & 0x800000) sound = 50;
-        func_0891205C(g_Sound, sound, &actor->position, 5.0f, 24.0f, 1.0f, 0.5f);
+        if (actor->stateFlags & 0x800000) sound = 50;
+        func_0891205C(g_Sound, sound, ((Vec3 *)&actor->position), 5.0f, 24.0f, 1.0f, 0.5f);
     } else {
         if ((g_GameState.flags & 0x40) && Chara_GetKind(actor) == 2) return;
-        func_0880BF08(actor->sound, 0, actor->channel, &actor->position);
+        func_0880BF08(actor->flags, 0, actor->groundAttr, ((Vec3 *)&actor->position));
     }
 }
 }

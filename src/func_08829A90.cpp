@@ -1,7 +1,7 @@
 #include "game/vec.h"
-
+#include "game/actor.h"
 extern "C" {
-struct Actor { char p[0xC]; int kind; char q[4]; int f14, f18; char r[0x974]; char name[4]; };
+
 struct N { Actor *data; N *next; };
 struct Mgr { char p[0x2520]; N head; };
 extern Mgr g_ActorMgr;
@@ -25,14 +25,14 @@ extern "C" Actor *func_08829A90(Actor *self, float *out, int team, const char *n
     Actor_GetPos(self, &pos);
     for (N *n = g_ActorMgr.head.next; n != &g_ActorMgr.head; n = n->next) {
         Actor *b_a = n->data;
-        if (self->f18 == 1 && (b_a->kind == 2 || b_a->kind == 3))
+        if (self->group == 1 && (b_a->kind == 2 || b_a->kind == 3))
             continue;
         if (name && strcmp(b_a->name, name))
             continue;
         float dist;
         if (!func_0882171C(b_a, 0))
             continue;
-        if (!func_08821E64(b_a->f14))
+        if (!func_08821E64(b_a->id))
             continue;
         if (team != -1 && func_08822230(self, b_a) != team)
             continue;

@@ -14,11 +14,11 @@ void Actor_SetPosByName(Actor *self, void *name, int flags, float speed)
         Vec3 *position = func_089683F0(id, &scratch);
         Actor_SetPos(self, position->x, position->y, position->z);
 
-        self->f984 = id;
-        self->f988 = 0;
-        self->f98C = speed;
-        self->f980 |= 1;
-        self->f980 &= ~2u;
-        self->f980 |= flags;
+        self->followPath = id;
+        self->followIndex = 0;
+        self->followSpeed = speed;
+        self->followFlags |= 1;
+        self->followFlags &= ~2u;
+        self->followFlags |= flags;
     }
 }

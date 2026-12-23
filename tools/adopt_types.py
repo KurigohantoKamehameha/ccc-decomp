@@ -55,6 +55,13 @@ def read_headers():
     return ''.join(open(os.path.join(d, f)).read() for f in sorted(os.listdir(d)) if f.endswith('.h'))
 
 
+def same_size(a, b, name):
+    try:
+        return a.layout(name)[1] == b.layout(name)[1]
+    except KeyError:
+        return False
+
+
 def shared_fields(lay, tname):
     named, pads = {}, []
     fields, size, _ = lay.layout(tname)
@@ -65,7 +72,7 @@ def shared_fields(lay, tname):
         if fname.startswith('pad') and kind[0] == 'prim' and s == 1:
             pads.append((off, off + n))
     for o, s, kind, p in lay.leaves(tname):
-        if p.split('[')[0].split('.')[0].startswith('pad'):
+        if any(q.startswith('pad') for q in p.split('.')):
             continue
         named[o] = (s, kind_of(kind), p)
     return named, pads, size
@@ -98,11 +105,13 @@ def plan(rest, ptype, tname, lay_file, lay_h):
     top = {off: (fname, s, kind, dims) for fname, off, s, kind, dims in lay_h.layout(tname)[0]
            if not fname.startswith('pad')}
     fields, psize, _ = lay_file.layout(ptype)
-    ren, add = {}, {}
+    ren, add, whole = {}, {}, {}
     for fname, off, s, kind, dims in fields:
         tails = uses(fname, rest)
         if not tails:
             continue
+        if kind[0] == 'p' and not dims:
+            tails = ['']
         count = 1
         for d in dims:
             count *= d
@@ -112,6 +121,17 @@ def plan(rest, ptype, tname, lay_file, lay_h):
             same = kind[1] == hk[1] if kind[0] == 'struct' or hk[0] == 'struct' else kind_of(kind) == kind_of(hk)
             if hs == s and same and bool(hd) == bool(dims) and (len(hd) < 2 or hd == dims):
                 ren[fname] = hn
+                continue
+        if off in top and top[off][2][0] == 'struct' and '' in tails and (dims or kind[0] == 'struct'):
+            hn = top[off][0]
+            if dims and kind_of(kind) == 'i' and kind[0] == 'prim':
+                whole[fname] = '(%s *)&%%s%s' % (kind[1], hn)
+            elif kind[0] == 'struct' and not dims:
+                whole[fname] = '*(%s *)&%%s%s' % (kind[1], hn)
+            else:
+                return None, 'member %s of private type %s' % (fname, kind[1])
+            tails = [t for t in tails if t]
+            if not tails:
                 continue
         if any(a <= off and end <= b for a, b in pads) and end <= tsize:
             if kind[0] == 'struct':
@@ -139,7 +159,7 @@ def plan(rest, ptype, tname, lay_file, lay_h):
                 ren[key] = 'f%X' % hit[0]
             else:
                 return None, 'field %s at 0x%X does not fit' % (key, hit[0])
-    return (ren, add), None
+    return (ren, add, whole), None
 
 
 def insert_fields(text, tname, add):
@@ -157,7 +177,9 @@ def insert_fields(text, tname, add):
         tail = o + d[0] - off - size
         if tail:
             out.append('    char pad%X[0x%X];' % (off + size, tail))
-        text, k = re.subn(r'^[ \t]*char %s\[[^\]]+\];' % n, lambda m: '\n'.join(out), text, count=1, flags=re.M)
+        at, end = Layout(text).bodies[tname][1:]
+        body, k = re.subn(r'^[ \t]*char %s\[[^\]]+\];' % n, lambda m: '\n'.join(out), text[at:end], count=1, flags=re.M)
+        text = text[:at] + body + text[end:]
         if not k:
             raise KeyError('pad %s not on its own line' % n)
     return text
@@ -183,17 +205,30 @@ def adopt(path, flags, tname, header, prefixes, dry, ctx):
         return 'skip: layout %s' % e
     if not res:
         return 'skip: %s' % why
-    ren, add = res
+    ren, add, whole = res
     byval = re.search(r'\b%s\b(?!\s*\*)' % re.escape(ptype), re.sub(r'\bstruct\s+%s\s*;' % re.escape(ptype), '', rest))
     if byval and psize != tsize:
         return 'skip: used by value with size 0x%X != 0x%X' % (psize, tsize)
     new = rest
+    for n in bodies:
+        if n != ptype and n in lay_h.bodies and same_size(lay_file, lay_h, n):
+            dup = Layout(new).bodies.get(n)
+            if dup:
+                new = new[:dup[1]] + new[dup[2]:].lstrip('\n')
+    others = {v for t, v in re.findall(r'\b(\w+)\s*[*&]?\s*\b(\w+)\s*(?=[;,=)\[])', rest) if t in bodies and t != ptype}
+    others -= {v for v in re.findall(r'\b%s\s*[*&]\s*(\w+)' % re.escape(ptype), rest)}
+    for f, cast in whole.items():
+        new = re.sub(r'(&?)\b((?:\w+(?:\([^()]*\))?(?:\[[^\]]*\])?(?:->|\.))+)%s\b(?!\s*[.\[])' % re.escape(f), lambda m: m.group(0) if re.match(r'\w+', m.group(2)).group(0) in others and m.group(2).count('->') + m.group(2).count('.') == 1
+                     else '(%s)' % (cast % m.group(2)) if not m.group(1)
+                     else '(%s)' % (cast % m.group(2)).lstrip('*'), new)
+    mine = set(re.findall(r'\b%s\s*[*&]\s*(\w+)' % re.escape(ptype), text))
+
+    def chained(m):
+        return m.group(1) and m.string[:m.start()].endswith(('->', '.')) and m.group(1) not in mine
     keys = sorted((k for k in ren if ren[k] != k), key=len, reverse=True)
     if keys:
         pat = '|'.join(r'\s*'.join(re.escape(t) for t in re.findall(r'\w+|\W', k)) for k in keys)
-        others = {v for t, v in re.findall(r'\b(\w+)\s*[*&]?\s*\b(\w+)\s*(?=[;,=)\[])', rest) if t in bodies and t != ptype}
-        others -= {v for v in re.findall(r'\b%s\s*[*&]\s*(\w+)' % re.escape(ptype), rest)}
-        new = re.sub(r'(\w*)(\s*(?:->|\.))\s*(%s)(?!\w)' % pat, lambda m: m.group(0) if m.group(1) in others
+        new = re.sub(r'(\w*)(\s*(?:->|\.))\s*(%s)(?!\w)' % pat, lambda m: m.group(0) if m.group(1) in others or chained(m)
                      else m.group(1) + m.group(2) + ren[re.sub(r'\s+', '', m.group(3))], new)
     if ptype != tname:
         new = re.sub(r'\bstruct\s+%s\s*;[ \t]*\n?' % re.escape(ptype), '', new)
@@ -235,7 +270,7 @@ def cast_pointers(text, body, ren, void_fields):
     """Give reads of a shared void pointer the type the private struct had."""
     for t, f in re.findall(r'((?:const\s+)?(?:struct\s+|unsigned\s+)?\w+)\s*\*\s*(\w+)\s*;', body):
         nm = ren.get(f)
-        if nm in void_fields and t != 'void':
+        if nm and re.match(r'[\w.]+$', nm) and t != 'void':
             text = re.sub(r'\b(\w+(?:->\w+)*->%s)\b(?!\s*=[^=])' % nm, r'((%s *)\1)' % t, text)
     return text
 

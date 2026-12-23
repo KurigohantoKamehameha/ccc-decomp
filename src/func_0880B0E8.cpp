@@ -1,3 +1,3 @@
-struct S1;
-struct S1 { char pad0[0x8EC]; int f8EC; int f8F0; int f8F4; int f8F8; int f8FC; int f900; };
-extern "C" void func_0880B0E8(S1* p0, int p1){ p0->f8EC = -1; p0->f8F4 = p1; p0->f8F8 = 0; p0->f8FC = 0; p0->f8F0 = 0; p0->f900 = 0; }
+#include "game/actor.h"
+
+extern "C" void func_0880B0E8(Actor* p0, int p1){ p0->hiShape = -1; p0->hiMode = p1; p0->hiStep = 0; p0->hiWait = 0; p0->hiAgain = 0; p0->f900 = 0; }

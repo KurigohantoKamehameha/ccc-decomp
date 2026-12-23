@@ -1,5 +1,7 @@
 #include "game/actor.h"
 
+extern "C" Actor *Actor_FindByKind(int);
+
 struct Save { char p[0x2C]; int f2C, f30, f34; char q[0x24]; int f5C; char q2[0x4C]; int fAC; char r[0xC16]; short fCC6; char r2[0x1D8]; float fEA0, fEA4, fEA8, fEAC; short fEB0[8]; };
 extern "C" {
 extern Save g_Save;
@@ -33,16 +35,16 @@ extern "C" void func_08807AD8(int mode, int a, int b)
         Actor *p = Actor_FindByKind(0);
         Actor *q = Actor_FindByKind(1);
         if (p) {
-            g_Save.fEA0 = p->target.x;
-            g_Save.fEA4 = p->target.y;
-            g_Save.fEA8 = p->target.z;
+            g_Save.fEA0 = p->position.x;
+            g_Save.fEA4 = p->position.y;
+            g_Save.fEA8 = p->position.z;
             g_Save.fEAC = Actor_GetYaw(p);
             g_Save.f5C |= 1;
         }
         if (q) {
-            D_08B29650 = q->target.x;
-            D_08B29654 = q->target.y;
-            D_08B29658 = q->target.z;
+            D_08B29650 = q->position.x;
+            D_08B29654 = q->position.y;
+            D_08B29658 = q->position.z;
             D_08B2965C = 1;
         }
         break;

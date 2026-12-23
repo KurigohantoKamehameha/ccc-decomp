@@ -1,8 +1,7 @@
 #include "game/vec.h"
-
+#include "game/actor.h"
 extern "C" {
-struct Sh { char p[0x10]; float f10; };
-struct Actor { char p[0x3F0]; char anim[0x144]; unsigned char alpha; char q[0x413]; Sh *sh; };
+
 struct Field { char p[0x50]; int id; };
 int func_0883CCC4(void);
 Field *Field_Get(void);
@@ -55,14 +54,14 @@ void func_088092C8(Actor *a, int state, float y)
         sceGuSetMatrix(2, &m);
         sceGuAmbient(-1);
     }
-    func_088FCF98(a->anim, 0, &m);
+    func_088FCF98(((char *)&a->resource), 0, &m);
     p.x = m.m[12];
     p.y = y;
     p.z = m.m[14];
     p.y += 0.01f;
-    int al = (float)(unsigned int)((color >> 24) & 0xFF) * ((float)a->alpha / 255.0f);
+    int al = (float)(unsigned int)((color >> 24) & 0xFF) * ((float)a->resource.alpha / 255.0f);
     int col = (al & 0xFF) << 24 | ((color >> 16) & 0xFF) << 16 | ((color >> 8) & 0xFF) << 8 | (color & 0xFF);
-    func_088F8FE4(0, a->sh->f10 * 0.5f / D_089A8078, &p, 12, col, 0);
+    func_088F8FE4(0, a->settings->radius * 0.5f / D_089A8078, &p, 12, col, 0);
     if (state)
         sceGuSetAllStatus(st);
 }

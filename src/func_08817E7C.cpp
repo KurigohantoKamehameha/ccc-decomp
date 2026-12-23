@@ -34,7 +34,7 @@ void func_08817E7C(void)
                 Actor *a = (Actor *)n->data;
                 if (r->mode == 0 || (a != r->actor && a != t)) {
                     if (!(a->flags & 0x80))
-                        a->f68 = r->value;
+                        a->nextHidden = r->value;
                 }
             }
         }

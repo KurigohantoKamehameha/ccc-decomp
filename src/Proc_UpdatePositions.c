@@ -18,9 +18,9 @@ void Proc_UpdatePositions(void)
             Node *head = &g_ActorMgr[i].head;
             for (n = head->next; n != head; n = n->next) {
                 Actor *a = n->actor;
-                if (a->f40 & 0x4000)
+                if (a->stateFlags & 0x4000)
                     continue;
-                if (a->f64)
+                if (a->hidden)
                     continue;
                 if (!(g_GameState.flags & 0x40)) {
                     if (!(a->flags & 0x1000) && (a->flags & 4) && !func_08805724())

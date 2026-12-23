@@ -11,16 +11,16 @@ void func_088213E0(int group, int field, unsigned int mask)
         end = group + 1;
     }
     for (; i < end; ++i) {
-        ActorNode *head = &g_ActorMgr.groups[i].head;
-        ActorNode *node;
+        ActorLink *head = &g_ActorMgr[i].node;
+        ActorLink *node;
         for (node = head->next; node != head; node = node->next) {
-            FlagActor *actor = node->actor;
+            Actor *actor = node->actor;
             switch (field) {
-            case 0: actor->flags[0] |= mask; break;
-            case 1: actor->flags[1] |= mask; break;
-            case 2: actor->flags[2] |= mask; break;
-            case 3: actor->flags[3] |= mask; break;
-            case 4: actor->status |= mask; break;
+            case 0: actor->options |= mask; break;
+            case 1: actor->stateFlags |= mask; break;
+            case 2: actor->reactions |= mask; break;
+            case 3: actor->f48 |= mask; break;
+            case 4: actor->flags |= mask; break;
             }
         }
     }
