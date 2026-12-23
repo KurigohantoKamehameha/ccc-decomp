@@ -1,0 +1,61 @@
+extern "C" {
+typedef struct Rec { int id; unsigned int items[4]; unsigned int text[2]; } Rec;
+typedef struct Item { char b[0x30]; } Item;
+typedef struct Out { int n; Item items[128]; char text[64][0x80]; int m; unsigned char f3808, f3809; } Out;
+extern int *D_08A2B578;
+extern int *D_08A2B57C;
+void *memcpy(void *, const void *, unsigned int);
+void *memset(void *, int, unsigned int);
+int strlen(const char *);
+void func_0895CC34(char *, int, int);
+void func_0895D4AC(char *, int, int);
+#define TEXTS(buf) \
+    memset(buf, 0, 0x80); \
+    func_0895CC34(buf, 0x80, j); \
+    if (strlen(buf)) { \
+        if (j == 0 || j == 1 || j == 0x28 || j == 0x29) { memcpy(out->text[m], buf, 0x80); m++; } \
+        else { memcpy(&out->items[n], buf, 0x30); n++; } \
+    } \
+    func_0895D4AC(buf, 0x80, j); \
+    if (j == 0) { if (strlen(buf)) { memcpy(out->text[m], buf, 0x30); m++; } } \
+    else if (strlen(buf)) { memcpy(&out->items[n], buf, 0x30); n++; }
+struct ItemTab { int n; Item v[1]; };
+struct RecTab { int n; Rec v[1]; };
+static inline int HasI(Rec *v, int i, int j) {
+    int on = 0;
+    if (j >= 0 && j < 32) { if (v[i].items[0] & (1 << j)) on = 1; }
+    else if (j >= 32 && j < 64) { if (v[i].items[1] & (1 << (j - 32))) on = 1; }
+    else if (j >= 64 && j < 96) { if (v[i].items[2] & (1 << (j - 64))) on = 1; }
+    else if (j >= 96 && j < 128) { if (v[i].items[3] & (1 << (j - 96))) on = 1; }
+    return on;
+}
+bool func_0895D8AC(int id, Out *out) {
+    if (!D_08A2B578 || !D_08A2B57C) return 0;
+    ItemTab *q = (ItemTab *)D_08A2B57C;
+    int cnt = *D_08A2B57C;
+    RecTab *rl = (RecTab *)D_08A2B578;
+    Item *it = q->v;
+    int rn = *D_08A2B578;
+    Rec *v = rl->v;
+    for (int i = 0; i < rn; i++) {
+        if (v[i].id == id) {
+            int n = 0, m = 0;
+            for (int j = 0; j < cnt; j++) if (HasI(v, i, j)) { memcpy(&out->items[n], &it[j], sizeof(Item)); n++; }
+            m = 0;
+            for (int j = 0; j < 64; j++) {
+                if (j >= 0 && j < 32) {
+                    if (v[i].text[0] & (1 << j)) { char buf[0x80]; TEXTS(buf) }
+                } else if (j >= 32 && j < 64) {
+                    if (v[i].text[1] & (1 << (j - 32))) { char buf[0x80]; TEXTS(buf) }
+                }
+            }
+            out->m = m;
+            out->n = n;
+            out->f3808 = (v[i].text[0] & 1) || (v[i].text[1] & 0x100) || (v[i].text[1] & 0x200);
+            out->f3809 = (v[i].text[0] & 2) != 0;
+            break;
+        }
+    }
+    return 1;
+}
+}

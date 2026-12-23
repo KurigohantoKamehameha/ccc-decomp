@@ -861,6 +861,10 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Reading bitfields inline in every expression (`(s[i] >> 5 & 0x1F) * 0.587f`, again in the next formula)
   instead of through `float g = ...` locals interleaves the conversions with the first products; the
   order in which integer locals are declared (r, b, g) picks their registers (func_088E8C98).
+- `move s6,a1 / lw a1,0(a1) / addiu s6,s6,4` (pointer copied, count read, copy advanced) in front of a loop
+  over a counted table is `Rec *v = tab->v;` indexed as `v[i]` everywhere, including inside inline helpers
+  that take `(Rec *v, int i, ...)`. A helper that takes `&v[i]` or a pointer that is advanced with `r++`
+  folds the copy into `addiu s6,a1,4` (func_0895D8AC).
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
