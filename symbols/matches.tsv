@@ -298,6 +298,7 @@ src/Field_LoadLevelData.cpp	089596D8	SNC 1.2.7503.0	-O2 CPP
 src/Field_LoadLists.cpp	0895CB74	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_LoadMapTextures.cpp	08961500	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_LoadParamList.cpp	08966020	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Field_LoadResident.cpp	089665B4	SNC 1.2.7503.0	-O2 CPP
 src/Field_MakeSubMapPakName.c	08960A70	SNC 1.2.7503.0	-O2
 src/Field_ReleaseLevelPak.cpp	08959360	SNC 1.2.7503.0	-O2 CPP
 src/Field_ReleaseMapPak.c	0895E03C	SNC 1.2.7503.0	-O2
@@ -5446,6 +5447,7 @@ src/func_0895851C.cpp	0895851C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895857C.cpp	0895857C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089585AC.cpp	089585AC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089585EC.cpp	089585EC	SNC 1.2.7503.0	-O2 CPP
+src/func_08958E48.cpp	08958E48	SNC 1.2.7503.0	-O2 CPP
 src/func_089593AC.c	089593AC	SNC 1.2.7503.0	-O2
 src/func_089594B8.c	089594B8	SNC 1.2.7503.0	-O2
 src/func_089596B4.cpp	089596B4	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6354,6 +6356,7 @@ src/libc/fabs.cpp	089887D0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/fabsf.cpp	08988F5C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/fmod.c	0898911C	SNC 1.2.7503.0	-O2
 src/libc/fprintf.c	0898C4C8	SNC 1.2.7503.0	-O2
+src/libc/func_0896DC04.c	0896DC04	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/libc/func_0896DCF4.c	0896DCF4	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/libc/func_08988028.cpp	08988028	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_08988230.cpp	08988230	SNC 1.2.7503.0	-O2 -Xc=cp
