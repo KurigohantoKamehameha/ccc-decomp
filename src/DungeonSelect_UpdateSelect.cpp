@@ -1,19 +1,21 @@
+#include "game/layout.h"
+
 struct PMF { short d; short i; void *f; };
 struct Msg { int a; int b; unsigned char c; Msg(const Msg &o) : a(o.a), b(o.b), c(o.c) {} };
 struct SM { char p[16]; int v; Msg m; };
-struct L { char p[96]; };
+
 struct Ent { char p[96]; int f60, f64, f68, f6C, f70, f74, f78; char q[16]; int f8C; };
-struct C { char p[80]; L a, b; SM sm; char q[0x2F0 - 0x130]; float f2F0, f2F4; char r[20]; int f30C, f310, f314; };
+struct C { char p[80]; Layout a, b; SM sm; char q[0x2F0 - 0x130]; float f2F0, f2F4; char r[20]; int f30C, f310, f314; };
 extern "C" {
 extern const PMF D_089BC770;
 extern const char D_089BCAA0[1];
-int Layout_PlayMotion(L *, int, int, int);
-int Layout_TryPlayMotion(L *, int, int, int);
-int Layout_IsMotionStop(L *);
-int Layout_IsMotionStopAt(L *, int);
-void func_088B6D98(L *);
-void func_088B6D84(L *, int);
-int func_088B7218(L *, const char *, float *);
+int Layout_PlayMotion(Layout *, int, int, int);
+int Layout_TryPlayMotion(Layout *, int, int, int);
+int Layout_IsMotionStop(Layout *);
+int Layout_IsMotionStopAt(Layout *, int);
+void func_088B6D98(Layout *);
+void func_088B6D84(Layout *, int);
+int func_088B7218(Layout *, const char *, float *);
 void DungeonSelect_SetState(SM *, PMF, bool);
 void DungeonSelect_SetPhase(SM *, int);
 void DungeonSelect_SetParam(SM *, const Msg *);

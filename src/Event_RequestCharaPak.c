@@ -63,7 +63,7 @@ void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned
             }
         }
         if (EventRes_HasPakId(a0->res, s4) == 0) {
-            Event_RequestPak(a0->res, buf, s4, a2, a4);
+            EventRes_RequestPak(a0->res, buf, s4, a2, a4);
             a0->busy = 1;
         }
     }

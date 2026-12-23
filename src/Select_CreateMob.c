@@ -1,12 +1,13 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 typedef unsigned char undefined1;
 typedef unsigned int undefined4;
 typedef unsigned int uint;
 extern int g_TaskList;
 void MenuIndicator_Init(undefined4 param_1);
-void func_088B81F8(undefined4 param_1, undefined4 param_2);
-void func_088B8848(int *param_1, undefined4 param_2);
+void func_088B81F8(Layout *param_1, undefined4 param_2);
+void func_088B8848(Layout *param_1, undefined4 param_2);
 void Task_SetPriority(int param_1, int param_2);
 void Task_SetEnabled(int param_1, undefined1 param_2);
 void Select_CreateMob(int param_1)

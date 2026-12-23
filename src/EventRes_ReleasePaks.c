@@ -4,7 +4,7 @@
 extern char D_089BD700[1];
 unsigned int strlen(const char *); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...);
 void Pak_ReleaseByName(char *); void Pak_Release(char *); void EventRes_ClearName(EventRes *, char *); void EventRes_CopyName(EventRes *, char *, char *);
-void Event_ReleasePaks(EventRes *o) {
+void EventRes_ReleasePaks(EventRes *o) {
     char p1[256], p2[256];
     int i, j, k, m;
     for (i = 0; i < 15; i++) EventRes_ClearName(o, o->files3[i].name);

@@ -1,9 +1,10 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct O { char p0[0x50]; char a[0x60]; char b[1]; } O;
+#include "game/layout.h"
+typedef struct O { char p0[0x50]; Layout a; char b[1]; } O;
 extern unsigned int D_08A29338;
-void Layout_TryPlayMotion(void *, int, unsigned char, unsigned char);
-void Layout_Update(void *);
+void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
+void Layout_Update(Layout *);
 void MyRoom_PlayMotion(O *o, int id, unsigned char rev, unsigned char loop)
 {
     int on = 0;
@@ -22,7 +23,7 @@ void MyRoom_PlayMotion(O *o, int id, unsigned char rev, unsigned char loop)
         Layout_Update(o->b);
     } else {
         Layout_SetFlags(o->b, D_08A29338);
-        if (rev) Layout_TryPlayMotion(o->a, id, 1, loop);
-        else Layout_PlayMotion(o->a, id, 1, loop);
+        if (rev) Layout_TryPlayMotion(&o->a, id, 1, loop);
+        else Layout_PlayMotion(&o->a, id, 1, loop);
     }
 }

@@ -1,13 +1,14 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 struct __attribute__((aligned(16))) Pos { float x, y; Pos() { x = 0.0f; y = 0.0f; } };
 union Color { unsigned int v; struct { unsigned char r, g, b, a; } c; };
 struct Cur { int f0, f4, f8, fC, f10, f14; };
-struct Obj { char p0[0x50]; char f50[0x124 - 0x50]; Cur cur; char p1[0x1A0 - 0x13C]; char f1A0[0x10]; int mode; char p2[1509 - 0x1B4]; unsigned char f5E5, f5E6; };
+struct Obj { char p0[0x50]; Layout f50; char padB0[0x74]; Cur cur; char p1[0x1A0 - 0x13C]; char f1A0[0x10]; int mode; char p2[1509 - 0x1B4]; unsigned char f5E5, f5E6; };
 struct Save { char p[8]; int f8; };
 extern "C" {
 extern Pos D_08B64F60; extern Save g_Save; extern const char D_089BD0A8[1]; extern const char *D_08A295B8[12]; extern int D_08A295E8[12];
-Color Layout_GetPartColorNamed(void *, const char *);
-void Layout_DrawText(void *, Pos *, Pos *, void *, unsigned int, int, int);
+Color Layout_GetPartColorNamed(Layout *, const char *);
+void Layout_DrawText(Layout *, Pos *, Pos *, void *, unsigned int, int, int);
 void MyRoom_HighlightPart(Obj *, int, bool); int Actor_FindById(int); int func_0880B5BC(int); int func_0880B5C4(int);
 }
 extern "C" void MyRoom_DrawPage10(Obj *s)
@@ -18,9 +19,9 @@ extern "C" void MyRoom_DrawPage10(Obj *s)
         if (txt) {
             Pos pos;
             Color col;
-            Layout_GetPartPos(s->f50, Layout_FindPart(s->f50, (int)D_08A295B8[i]), &pos);
+            Layout_GetPartPos(&s->f50, Layout_FindPart(&s->f50, (int)D_08A295B8[i]), &pos);
             pos.y += D_08B64F60.y * 0.5f;
-            col = Layout_GetPartColorNamed(s->f50, D_08A295B8[i]);
+            col = Layout_GetPartColorNamed(&s->f50, D_08A295B8[i]);
             int sel = 0;
             if (s->f5E5) sel = c->f8 * 6 + c->fC;
             else if (s->f5E6) sel = c->f10 * 6 + c->f14;
@@ -39,13 +40,13 @@ extern "C" void MyRoom_DrawPage10(Obj *s)
                 if (txt2) {
                     Pos pos2;
                     Color col2;
-                    Layout_GetPartPos(s->f50, Layout_FindPart(s->f50, (int)D_089BD0A8), &pos2);
+                    Layout_GetPartPos(&s->f50, Layout_FindPart(&s->f50, (int)D_089BD0A8), &pos2);
                     pos2.y += D_08B64F60.y * 0.5f;
-                    col2 = Layout_GetPartColorNamed(s->f50, D_089BD0A8);
-                    Layout_DrawText(s->f50, &pos2, &D_08B64F60, txt2, col2.v, 0x10, 3);
+                    col2 = Layout_GetPartColorNamed(&s->f50, D_089BD0A8);
+                    Layout_DrawText(&s->f50, &pos2, &D_08B64F60, txt2, col2.v, 0x10, 3);
                 }
             }
-            Layout_DrawText(s->f50, &pos, &D_08B64F60, txt, col.v, 0x10, 3);
+            Layout_DrawText(&s->f50, &pos, &D_08B64F60, txt, col.v, 0x10, 3);
         }
     }
 }

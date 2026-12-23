@@ -3,7 +3,7 @@ extern "C" {
 #include "game/poem_task.h"
 }
 
-extern "C" void Layout_Draw(void *);
+extern "C" void Layout_Draw(Layout *);
 
 
 extern "C" void PoemTask_Draw(PoemTask* s)

@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
 extern "C" {
 typedef Vec2WA V2; typedef Vec2WA Pt;
@@ -8,7 +9,7 @@ struct Rgba { unsigned char r, g, b, a; };
 union U { Rgba c; unsigned int u; };
 struct Item { char p0[0x88]; int count; };
 struct Obj {
-    char p0[0x50]; char bg[0x60]; char main[0x60]; char state[0x14];
+    char p0[0x50]; Layout bg; Layout main; char state[0x14];
     Sel sel; char p130[0x24]; int n; char p158[0x18]; Vec2WA pos; char p180[0x10]; char popup[0x130]; char anim[1];
 };
 extern PMF D_089BC760, D_089BC768, D_089BC770;
@@ -34,7 +35,7 @@ void Layout_Draw(void *);
 void Layout_SetPartColor(void *, int, unsigned int);
 void MenuIndicator_Draw(void *);
 }
-static inline void Digit(void *l, const char *n, int d) { Layout_SetPartNamed(l, n, 0x1340016 + d); }
+static inline void Digit(Layout *l, const char *n, int d) { Layout_SetPartNamed(l, n, 0x1340016 + d); }
 extern "C" void DungeonSelect_Draw(Obj *o) {
     if (DungeonSelect_IsState(o->state, D_089BC760) || DungeonSelect_IsState(o->state, D_089BC768) || DungeonSelect_IsState(o->state, D_089BC770)) {
         Sel sel; Sel *ps = &sel; sel.a = o->sel.a; sel.b = o->sel.b; sel.c = o->sel.c;
@@ -43,17 +44,17 @@ extern "C" void DungeonSelect_Draw(Obj *o) {
         V2 pos; V2 *pp = &pos;
         pos.x = pos.y = 0.0f;
         pos.y += sel.b * 19.0f;
-        func_088B7218(o->main, D_08A29504, &pos);
+        func_088B7218(&o->main, D_08A29504, &pos);
         unsigned int ca = 0xFFD1DB29, cb = 0xFF4C4C06;
-        func_088B7AE0(o->main, D_08A29508, *(sel.b ? &ca : &cb));
-        func_088B7AE0(o->main, D_08A2950C, *(sel.b == 0 ? &ca : &cb));
+        func_088B7AE0(&o->main, D_08A29508, *(sel.b ? &ca : &cb));
+        func_088B7AE0(&o->main, D_08A2950C, *(sel.b == 0 ? &ca : &cb));
         int on = DungeonSelect_IsFloorCleared(o, sel.a);
-        for (unsigned int i = 0; i < 3; i++) Layout_ShowPartNamed(o->main, D_08A29510[i], on);
+        for (unsigned int i = 0; i < 3; i++) Layout_ShowPartNamed(&o->main, D_08A29510[i], on);
         Item *it = DungeonSelect_GetFloor(o, sel.a);
         if (it) {
             int n = it->count;
             if (n >= 100) n = 99;
-            Digit(o->main, D_089BCA50, n / 10); Digit(o->main, D_089BCA5C, n % 10);
+            Digit(&o->main, D_089BCA50, n / 10); Digit(&o->main, D_089BCA5C, n % 10);
         }
         V2 size; V2 *psz = &size;
         size.x = 15.0f; size.y = 15.0f;
@@ -63,22 +64,22 @@ extern "C" void DungeonSelect_Draw(Obj *o) {
         if (txt) {
             Pt p;
             p.x = 0.0f; p.y = 0.0f;
-            Vec2WA *pp = &p; int id = Layout_FindPart(o->main, D_089BCA68); Layout_GetPartPos(o->main, id, pp);
+            Vec2WA *pp = &p; int id = Layout_FindPart(&o->main, D_089BCA68); Layout_GetPartPos(&o->main, id, pp);
             V2 t; V2 *pt = &t;
             t.x = p.x; t.y = p.y;
             int m = Text_Measure(txt, (int)size.x, -1); t.x -= m; t.x += size.x; t.y += size.y * 0.5f;
-            U k; k.u = Layout_GetPartColorNamed(o->main, D_089BCA68).u; Layout_DrawText(o->main, &t, &size, txt, k.u, 0, 3);
+            U k; k.u = Layout_GetPartColorNamed(&o->main, D_089BCA68).u; Layout_DrawText(&o->main, &t, &size, txt, k.u, 0, 3);
             show = 1;
         }
-        Layout_ShowPartNamed(o->main, D_089BCA74, show);
-        Layout_ShowPartNamed(o->main, D_089BCA68, show);
-        Layout_Draw(o->bg);
-        Layout_Draw(o->main);
-        { int id = Layout_FindPart(o->main, D_089BCA80); Vec2WA q;
+        Layout_ShowPartNamed(&o->main, D_089BCA74, show);
+        Layout_ShowPartNamed(&o->main, D_089BCA68, show);
+        Layout_Draw(&o->bg);
+        Layout_Draw(&o->main);
+        { int id = Layout_FindPart(&o->main, D_089BCA80); Vec2WA q;
         q.x = 0.0f; q.y = 0.0f;
-        Layout_GetPartPos(o->main, id, &q);
+        Layout_GetPartPos(&o->main, id, &q);
         q.y += sel.b * 19.0f;
-        Rgba c = Layout_GetPartColorNamed(o->main, D_08A29504).c;
+        Rgba c = Layout_GetPartColorNamed(&o->main, D_08A29504).c;
         c.b = 0xFF; c.g = 0xFF; c.r = 0xFF;
         o->pos = q;
         Rgba e = c; U d; d.c = e; for (int i = 0; i < o->n; i++) Layout_SetPartColor(o->p130, i, d.u); }

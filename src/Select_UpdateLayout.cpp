@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" {
 
 typedef struct {

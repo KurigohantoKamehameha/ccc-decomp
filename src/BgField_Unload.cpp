@@ -7,7 +7,7 @@ void PaletteList_Clear(Two *);
 void BgField_ClearParts(void *);
 void Collision_Delete(void *);
 void CollisionData_Free(void *);
-void DesignData_DeletePartTable(void *);
+void CollisionData_DeleteSeenFlags(void *);
 void CollisionGroup_Clear(void *);
 void NavGrid_Free(void *);
 int DesignData_GetModelCount(void *);
@@ -63,7 +63,7 @@ extern "C" void BgField_Unload(Obj *o) {
         o->f10 = 0;
     }
     if (o->f18) { CollisionData_Free(o->f18); o->f18 = 0; }
-    if (o->f1C) { DesignData_DeletePartTable(o->f1C); o->f1C = 0; }
+    if (o->f1C) { CollisionData_DeleteSeenFlags(o->f1C); o->f1C = 0; }
     if (o->f168.size()) {
         for (int *p = o->f168.begin, *e = o->f168.end; p != e; ++p) Sound_FreeBank(g_Sound, *p);
         o->f168.clear();

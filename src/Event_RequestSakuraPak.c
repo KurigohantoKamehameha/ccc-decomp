@@ -18,7 +18,7 @@ void Event_RequestSakuraPak(Event *e, int kind)
         else if (kind == 8)
             id = Var_Get(0xD) + 0x5D;
         if (EventRes_HasPakId(e->res, id) == 0) {
-            Event_RequestPak(e->res, name, id, 0, 0);
+            EventRes_RequestPak(e->res, name, id, 0, 0);
             e->busy = 1;
         }
     }

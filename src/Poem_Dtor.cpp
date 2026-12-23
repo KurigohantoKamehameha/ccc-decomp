@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 extern "C" {
 extern char Poem_vtable[1], Poem_ifaceVtable[1], D_08A2D498[1], PoemTask_vtable[1], PoemTask_ifaceVtable[1];
 typedef struct Iface { void *vt; } Iface;
@@ -8,7 +9,7 @@ extern void Poem_Unload(void *);
 extern void Event_ClearCurrentBusy(void);
 extern void func_088BA88C(void *, int);
 
-typedef struct S { char p0[0x44]; void *vt; Iface i; int pad4C; char m50[0xB0 - 0x50]; char mB0[0x110 - 0xB0]; char m110[4]; } S;
+typedef struct S { char p0[0x44]; void *vt; Iface i; int pad4C; Layout m50; Layout mB0; char m110[4]; } S;
 void Poem_Dtor(S *s, unsigned int flags)
 {
     if (s) {
@@ -18,8 +19,8 @@ void Poem_Dtor(S *s, unsigned int flags)
         g_PoemCurrent = 0;
         Event_ClearCurrentBusy();
         func_088BA88C(s->m110, 2);
-        Layout_Delete((int)(s->mB0), 2);
-        Layout_Delete((int)(s->m50), 2);
+        Layout_Delete((int)(&s->mB0), 2);
+        Layout_Delete((int)(&s->m50), 2);
         Iface_Dtor(&s->i);
         List_Release(s, 0);
         if (flags & 1) Mem_Free(s);

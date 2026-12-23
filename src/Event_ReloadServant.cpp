@@ -5,7 +5,7 @@ struct A { char p[12]; int kind; char q[4]; int id; int f18; char r[8]; int f24;
 
 extern "C" { extern Save g_Save; extern const char D_089BD878[]; A *Actor_FindByName(const char *); int func_0880BBD0(A *); int func_08823EF8(int); int func_08829600(A *); Vec3WA *Actor_BackupPos(A *); Vec3WA *func_08809BA8(A *); void Chara_ReleaseResources(A *, unsigned char); int CharaData_Find(int); void func_0881E1C0(int); void Var_Set(int, int); void func_08814B3C(int);
 void func_088147E8(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
-void Actor_SetPosVec(A *, Vec3WA *); void Actor_SetRotationVec(A *, Vec3WA *); int EventRes_HasPakId(void *, int); int EventRes_GetServantPakIndex(void *, int); void EventRes_ReleaseById(void *, int, int); void Event_ReleasePakById(void *, int); void Event_LoadFiles2(void *); void Event_LoadFilesById(void *, int); }
+void Actor_SetPosVec(A *, Vec3WA *); void Actor_SetRotationVec(A *, Vec3WA *); int EventRes_HasPakId(void *, int); int EventRes_GetServantPakIndex(void *, int); void EventRes_ReleaseById(void *, int, int); void EventRes_ReleasePakById(void *, int); void Event_LoadFiles2(void *); void Event_LoadFilesById(void *, int); }
 extern "C" void Event_ReloadServant(Event *o, int kind)
 {
     int who = kind;
@@ -45,7 +45,7 @@ extern "C" void Event_ReloadServant(Event *o, int kind)
                     int id = i + 25;
                     if (EventRes_HasPakId(o->res, id) && EventRes_GetServantPakIndex(o->res, id) != who) {
                         EventRes_ReleaseById(o->res, id, 0);
-                        Event_ReleasePakById(o->res, id);
+                        EventRes_ReleasePakById(o->res, id);
                     }
                 }
                 Event_LoadFiles2(o->res);

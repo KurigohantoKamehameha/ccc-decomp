@@ -1,6 +1,8 @@
+#include "game/layout.h"
+
 struct Pair { int a; int b; };
 struct Ent { int a; int b; int c; };
-struct O { char p0[0x50]; char f50[0x60]; char fB0[0x60]; char f110[0x34]; int f144; void *f148; void *f14C; char p150[8]; int f158; int f15C; char p160[8]; unsigned char f168; unsigned char f169; };
+struct O { char p0[0x50]; Layout f50; Layout fB0; char f110[0x34]; int f144; void *f148; void *f14C; char p150[8]; int f158; int f15C; char p160[8]; unsigned char f168; unsigned char f169; };
 extern void *g_Sound;
 extern void *g_TaskList;
 extern int D_08A29338;
@@ -10,7 +12,7 @@ extern struct Ent D_089BD460[9];
 void func_088BAA6C(void *); void Sound_LoadBank(void *, int); void *File_Load(char *, int, void *, int, void *, int); void EffectSystem_AddPack(void *, int, int); int EffectSystem_IsOpen(void); void EffectSystem_Open(void);
 char *Poem_MakeDatPath(struct O *); char *Poem_MakeMobPath(struct O *); char *Poem_MakeTxbPath(struct O *); int Poem_GetTextId(struct O *);
 int LayoutRes_Load(char *, int, int); int ResTable_Add(char *, int); int TexBank_Load(char *, int, int);
-void Layout_Setup(void *, int, int, int, int, int); void func_088B81F8(void *, int); void Layout_SetPartNamed(void *, int, int); void Layout_SetFlags(void *, int); void Layout_ShowPartNamed(void *, char *, int);
+void Layout_Setup(Layout *, int, int, int, int, int); void func_088B81F8(Layout *, int); void Layout_SetPartNamed(Layout *, int, int); void Layout_SetFlags(Layout *, int); void Layout_ShowPartNamed(Layout *, char *, int);
 void List_PushBack(void *, void *); void Task_SetPriority(void *, int);
 void Poem_LoadAssets(struct O *o)
 {
@@ -39,15 +41,15 @@ void Poem_LoadAssets(struct O *o)
     if (!LayoutRes_Load(D_089BD504, 0x40E, 1) || !LayoutRes_Load(lay, 0x40F, 1) || !ResTable_Add(D_089BD524, 0x418) ||
         !ResTable_Add(anm, 0x419) || !TexBank_Load(tex, texid, 0))
         return;
-    Layout_Setup(o->f50, 0x40E, 0x418, texid, 1, 1);
-    func_088B81F8(o->f50, 1);
+    Layout_Setup(&o->f50, 0x40E, 0x418, texid, 1, 1);
+    func_088B81F8(&o->f50, 1);
     for (i = 0; i < 1; i++)
-        Layout_SetPartNamed(o->f50, D_089BD54C[i].a, D_089BD54C[i].b);
-    Layout_SetFlags(o->f50, D_08A29338);
-    Layout_Setup(o->fB0, 0x40F, 0x419, texid, 1, 1);
-    func_088B81F8(o->fB0, 1);
-    Layout_SetFlags(o->fB0, D_08A29338);
-    Layout_ShowPartNamed(o->fB0, D_089BD554, 0);
+        Layout_SetPartNamed(&o->f50, D_089BD54C[i].a, D_089BD54C[i].b);
+    Layout_SetFlags(&o->f50, D_08A29338);
+    Layout_Setup(&o->fB0, 0x40F, 0x419, texid, 1, 1);
+    func_088B81F8(&o->fB0, 1);
+    Layout_SetFlags(&o->fB0, D_08A29338);
+    Layout_ShowPartNamed(&o->fB0, D_089BD554, 0);
     k = o->f144;
     if (k >= 0 && (unsigned int)k < 9) {
         o->f15C = D_089BD460[k].b;

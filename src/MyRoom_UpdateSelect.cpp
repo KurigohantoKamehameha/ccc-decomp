@@ -1,13 +1,14 @@
 #include "game/save.h"
+#include "game/layout.h"
 struct Actor;
 struct PMF { short d; short i; void *f; };
-struct L { char p0[8]; int motion; char pC[96 - 12]; };
+
 struct Info { int a, b, c, d, e, f; unsigned char g; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };
 struct SM { char p[16]; int v; Info m; };
 struct Item { char p[0x1C]; int cmd; };
 struct C {
     char p[0x50];
-    L a, b;
+    Layout a, b;
     SM sm;
     char p140[0x1B0 - 0x140];
     int f1B0, f1B4, f1B8, f1BC;
@@ -48,11 +49,11 @@ int MyRoom_IsPlayerItem(C *, int);
 int MyRoom_HasAccessory(C *);
 int MyRoom_HasOtherCostume(C *);
 void MyRoom_SetViewerActive(C *, int);
-int Layout_PlayMotion(L *, int, bool, int);
-int Layout_IsMotionStop(L *);
-void Layout_SetPartNamed(L *, const char *, int);
-void func_088B700C(L *, const char *, int, int);
-int func_088B6CEC(L *);
+int Layout_PlayMotion(Layout *, int, bool, int);
+int Layout_IsMotionStop(Layout *);
+void Layout_SetPartNamed(Layout *, const char *, int);
+void func_088B700C(Layout *, const char *, int, int);
+int func_088B6CEC(Layout *);
 void MyRoom_SetPhase(SM *, int);
 void MyRoom_SetParam(SM *, const Info *);
 void MyRoom_SetState(SM *, PMF, bool);

@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/dungeon_menu.h"
+#include "game/layout.h"
 extern "C" char DungeonMenu_vtable[1];
 extern "C" void func_0889C9E0(void *, int);
 extern "C" void Layout_Dtor(void *, int);

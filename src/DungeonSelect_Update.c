@@ -1,9 +1,11 @@
+#include "game/layout.h"
+
 typedef struct Sub { char p[8]; unsigned char on; } Sub;
 typedef struct O { char p[0x124]; Sub s; } O;
 extern void DungeonSelect_CallState(void *, O *);
 extern void func_088BA8B8(void *);
 extern void func_08874300(void *);
-extern void Layout_Update(void *);
+extern void Layout_Update(Layout *);
 extern void MenuIndicator_Update(void *);
 extern void DungeonSelect_Detach(void);
 void DungeonSelect_Update(O *o)

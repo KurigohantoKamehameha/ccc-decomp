@@ -1,8 +1,10 @@
+#include "game/layout.h"
+
 extern "C" {
 typedef struct Eff { char pad00[0x90]; short f90; } Eff;
 typedef struct Step { int motion; int voice; } Step;
 typedef struct Seq { Step *steps; int f04; int delay; } Seq;
-typedef struct Layout { char pad[0x60]; } Layout;
+
 typedef struct Obj {
     char pad00[0x48]; char f48[8]; Layout f50; Layout fB0; char f110[0x30]; int state; int kind; char pad148[8]; Eff *f150; int f154; int step; int count; int voice; int delay;
 } Obj;

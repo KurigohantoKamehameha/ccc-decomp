@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 extern "C" {
 
 struct Item20 {

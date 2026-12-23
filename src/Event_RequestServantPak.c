@@ -1,7 +1,7 @@
 #include "game/save.h"
 #include "game/event.h"
 extern char D_089BD828[1], D_089BD83C[1], D_089BD850[1], D_089BD864[1];
-void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Event_RequestPak(void *, char *, int, int, int);
+void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void EventRes_RequestPak(void *, char *, int, int, int);
 void Event_RequestServantPak(struct Event *o, int k)
 {
     if (k == 2) {
@@ -32,7 +32,7 @@ void Event_RequestServantPak(struct Event *o, int k)
             sprintf(buf, D_089BD864, n, k);
             id = 0x70;
         }
-        Event_RequestPak(o->res, buf, id, 1, 0);
+        EventRes_RequestPak(o->res, buf, id, 1, 0);
         o->busy = 2;
     }
 }

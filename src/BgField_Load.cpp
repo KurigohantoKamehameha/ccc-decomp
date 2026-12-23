@@ -17,7 +17,7 @@ void Path_GetDir(char *, char *);
 char *Path_GetExt(char *);
 void *DesignData_Load(char *);
 void *CollisionData_Load(char *, int);
-void *DesignData_NewPartTable(void *);
+void *CollisionData_NewSeenFlags(void *);
 void CollisionGroup_Init(void *);
 void CollisionGroup_Add(void *, void *, int, void *);
 Set *DungeonMap_Load(char *);
@@ -115,7 +115,7 @@ void BgField_Load(Obj *o, int id)
                 } else if (!strcmp(ext, D_08A200EC)) {
                     if (strstr(name, D_08A200F0)) {
                         o->f18 = CollisionData_Load(file, 0);
-                        o->f1C = DesignData_NewPartTable(o->f18);
+                        o->f1C = CollisionData_NewSeenFlags(o->f18);
                     } else {
                         o->f14 = CollisionData_Load(file, 0);
                         CollisionGroup_Init(o->f20);

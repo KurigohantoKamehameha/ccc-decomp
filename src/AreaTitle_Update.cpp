@@ -1,7 +1,9 @@
+#include "game/layout.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Layout { char p[0x60]; } Layout;
+
 typedef struct Obj { char pad00[0x50]; Layout layout; int state; int idx; char name[0x40]; } Obj;
 extern const char D_089BBF88[1], D_089BBF98[1], D_089BBFAC[1], D_089BBFCC[1];
 int sprintf(char *, const char *, ...);

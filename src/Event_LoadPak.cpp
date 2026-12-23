@@ -14,8 +14,8 @@ void Event_LoadPak(Event *e, void *arg) {
     } else {
         func_088180B8();
         EventRes_ReleaseById(e->res, 0, 0);
-        Event_ReleasePakById(e->res, 0);
-        Event_RequestPak(e->res, arg, 0, 0, 0);
+        EventRes_ReleasePakById(e->res, 0);
+        EventRes_RequestPak(e->res, arg, 0, 0, 0);
     }
     e->busy = 1;
 }

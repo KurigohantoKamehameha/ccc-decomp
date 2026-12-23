@@ -8,7 +8,7 @@ unsigned int strlen(const char *);
 int strcmp(const char *, const char *);
 int sprintf(char *, const char *, ...);
 void EventRes_SetName(void *owner, EventFile *entry, const char *name, unsigned char type, int value);
-void Event_RequestPak(EventRes *m, const char *name, int value, unsigned char type, unsigned char load) {
+void EventRes_RequestPak(EventRes *m, const char *name, int value, unsigned char type, unsigned char load) {
     char buf[256];
     int i, j;
     memset(buf, 0, 0xFF);

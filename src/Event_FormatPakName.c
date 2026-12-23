@@ -29,7 +29,7 @@ void Event_FormatPakName(Event *e, int kind)
                 id = g_Save.fC + 0x15;
         }
         if (EventRes_HasPakId(e->res, id) == 0) {
-            Event_RequestPak(e->res, name, id, 0, 0);
+            EventRes_RequestPak(e->res, name, id, 0, 0);
             e->busy = 1;
         }
     }

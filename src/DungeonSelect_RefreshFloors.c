@@ -1,10 +1,11 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 typedef struct { int a; int b; } Ent;
 extern Ent D_089BC828[1];
 extern int D_08A294CC[7];
 extern char D_089BC9BC[1];
-void func_088B70A8(char *, int);
+void func_088B70A8(Layout *, int);
 int DungeonSelect_GetFloor(char *, int);
 void DungeonSelect_RefreshFloors(char *o, int sel)
 {

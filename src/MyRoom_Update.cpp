@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 struct Off { int a, b, c, d, e, f; unsigned char g; Off(const Off &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };
 struct Item { int f0; const char *name[3]; int f10, f14; float f18; int f1C; };

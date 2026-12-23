@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/mob_layout.h"
 #include "game/choice.h"
+#include "game/layout.h"
 extern "C" {
 
 typedef struct {

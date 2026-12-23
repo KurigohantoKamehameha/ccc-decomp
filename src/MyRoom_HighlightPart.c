@@ -1,5 +1,7 @@
+#include "game/layout.h"
+
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-typedef struct { void *handle; } Layout;
+
 typedef struct { char pad[0x50]; Layout layout; } Obj;
 extern char D_089BD0B0[1];
 extern Color Layout_GetPartColorNamed(Layout *, const char *);

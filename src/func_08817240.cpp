@@ -4,7 +4,7 @@ extern char *g_Camera;
 int *BgField_GetLight(void);
 void func_0882C4F0(void *, int);
 int BgField_GetShadowCollision(void);
-int BgField_GetShadowMesh(void);
+int BgField_GetShadowSeen(void);
 void Shadow_DrawOnGround(void *, int, int, void *, void *, float);
 void func_08817240(S *s)
 {
@@ -17,6 +17,6 @@ void func_08817240(S *s)
     if (c)
         alpha = (unsigned int)(c[12] >> 24 & 0xFF) / 255.0f;
     func_0882C4F0(g_Camera, 0);
-    Shadow_DrawOnGround(self->f90C, BgField_GetShadowCollision(), BgField_GetShadowMesh(), g_Camera + 0x50, self->m1E0, self->f534 / 255.0f * alpha * (v * v));
+    Shadow_DrawOnGround(self->f90C, BgField_GetShadowCollision(), BgField_GetShadowSeen(), g_Camera + 0x50, self->m1E0, self->f534 / 255.0f * alpha * (v * v));
 }
 }

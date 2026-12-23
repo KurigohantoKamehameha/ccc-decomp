@@ -1,4 +1,5 @@
 #include "game/my_room.h"
+#include "game/layout.h"
 
 struct B { char pad[0x34]; char f34; char pad35[0x44 - 0x35]; virtual ~B(); };
 struct P2 { int a; int b; };

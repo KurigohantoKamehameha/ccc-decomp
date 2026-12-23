@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/my_room.h"
+#include "game/layout.h"
 struct __attribute__((aligned(16))) Pos {
     float x;
     float y;

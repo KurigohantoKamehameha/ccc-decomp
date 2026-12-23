@@ -270,7 +270,7 @@ src/BgField_GetModel.cpp	0895F73C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/BgField_GetModels.cpp	089617F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/BgField_GetNavigation.cpp	089617B4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/BgField_GetShadowCollision.cpp	089616C4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/BgField_GetShadowMesh.cpp	08961700	SNC 1.2.7503.0	-O2 -Xc=cp
+src/BgField_GetShadowSeen.cpp	08961700	SNC 1.2.7503.0	-O2 -Xc=cp
 src/BgField_GetWave.cpp	08961C20	SNC 1.2.7503.0	-O2 -Xc=cp
 src/BgField_HasAnimPart.c	08961164	SNC 1.2.7503.0	-O2
 src/BgField_HasPart.cpp	08960FF0	SNC 1.2.7503.0	-O2 CPP
@@ -481,8 +481,10 @@ src/Choice_SetupParts.cpp	088CCD5C	SNC 1.2.7503.0	-O2 CPP
 src/Choice_Update.cpp	088CCA8C	SNC 1.2.7503.0	-O2 CPP
 src/Choice_UpdateInput.cpp	088CD0A8	SNC 1.2.7503.0	-O2 CPP
 src/Chunk_Find.c	08805684	SNC 1.2.7503.0	-O2
+src/CollisionData_DeleteSeenFlags.cpp	088F5ED8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/CollisionData_Free.cpp	088F5E7C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/CollisionData_Load.cpp	088F5D04	SNC 1.2.7503.0	-O2 CPP
+src/CollisionData_NewSeenFlags.cpp	088F5EA0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/CollisionData_RayCast.cpp	088F6ABC	SNC 1.2.7503.0	-O2 CPP
 src/CollisionData_SphereCast.cpp	088F74D0	SNC 1.2.7503.0	-O2 CPP
 src/CollisionGroup_Add.cpp	088F5F60	SNC 1.2.7503.0	-O2 CPP
@@ -600,7 +602,6 @@ src/DemoState_Open.cpp	089578B4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DemoState_Update.cpp	0895792C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DemoState_UpdateClose.cpp	08957950	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DemoState_UpdateOpen.cpp	089578F4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/DesignData_DeletePartTable.cpp	088F5ED8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DesignData_FindMarker.cpp	088F5BC0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DesignData_FindMarkerByData.cpp	088F5CA0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DesignData_FindScriptMarker.cpp	088F5C2C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -615,7 +616,6 @@ src/DesignData_GetModelInstances.cpp	088F5AB0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DesignData_GetPart.cpp	088F5B08	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DesignData_GetPartCount.cpp	088F5A58	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DesignData_Load.cpp	088F59A8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/DesignData_NewPartTable.cpp	088F5EA0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DialogBox_DrawFullScreenArrow.c	0893BA48	SNC 1.2.7503.0	-O2
 src/DialogBox_DrawText.c	0893C26C	SNC 1.2.7503.0	-O2
 src/DialogBox_GetFrameLayer.cpp	0893BE5C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1053,6 +1053,7 @@ src/EventPicture_Dtor.cpp	089A4DF0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EventRes_AddActor.c	088D72FC	SNC 1.2.7503.0	-O2
 src/EventRes_AddCamBank.c	088D7158	SNC 1.2.7503.0	-O2
 src/EventRes_AddEffectFile.c	088D7010	SNC 1.2.7503.0	-O2
+src/EventRes_AddEntry.cpp	088D7A54	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EventRes_AddModel.cpp	088D6D7C	SNC 1.2.7503.0	-O2 CPP
 src/EventRes_AddMotion.c	088D6B38	SNC 1.2.7503.0	-O2
 src/EventRes_AddPak.c	088D6AF0	SNC 1.2.7503.0	-O2
@@ -1079,11 +1080,17 @@ src/EventRes_GetServantPakIndex.cpp	088D773C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EventRes_HasPakId.cpp	088D7638	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EventRes_IsCharaId.cpp	088D72D8	SNC 1.2.7503.0	-O2 CPP
 src/EventRes_LoadPendingMotions.c	088D7500	SNC 1.2.7503.0	-O2
+src/EventRes_RefreshCharaPaks.c	088D7754	SNC 1.2.7503.0	-O2
 src/EventRes_ReleaseActors.cpp	088D68B0	SNC 1.2.7503.0	-O2
 src/EventRes_ReleaseAll.cpp	088DA618	SNC 1.2.7503.0	-O2 CPP
+src/EventRes_ReleaseAllPaks.c	088D6440	SNC 1.2.7503.0	-O2
 src/EventRes_ReleaseById.cpp	088DAA68	SNC 1.2.7503.0	-O2 CPP
+src/EventRes_ReleasePakById.c	088D6548	SNC 1.2.7503.0	-O2
+src/EventRes_ReleasePaks.c	088D6278	SNC 1.2.7503.0	-O2
 src/EventRes_ReleaseServantExPak.c	088D6684	SNC 1.2.7503.0	-O2
 src/EventRes_ReplacePak.c	088D6908	SNC 1.2.7503.0	-O2
+src/EventRes_RequestPak.c	088D6078	SNC 1.2.7503.0	-O2
+src/EventRes_RequestPaks.c	088D61DC	SNC 1.2.7503.0	-O2
 src/EventRes_SetName.c	088D7268	SNC 1.2.7503.0	-O2
 src/EventSoundBank_Ctor.cpp	089A4DA4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EventTexture_Ctor.cpp	089A4D90	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1102,7 +1109,6 @@ src/EventUI_Unload.cpp	08878B34	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EventUI_UpdateLoading.c	0887889C	SNC 1.2.7503.0	-O2
 src/Event_AddActor.cpp	088D90B4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_AddActorRestore.c	088D9104	SNC 1.2.7503.0	-O2
-src/Event_AddEntry.cpp	088D7A54	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_AddHiddenActor.cpp	088D9958	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_AreModelsDone.cpp	088D8F68	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_AttachMotions.cpp	088D90E8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1134,19 +1140,13 @@ src/Event_PlayCamera.cpp	088D8CD8	SNC 1.2.7503.0	-O2 CPP
 src/Event_PlayCameraAt.cpp	088D8DE0	SNC 1.2.7503.0	-O2 CPP
 src/Event_PlayModels.cpp	088D8EE8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_PrepareScript.cpp	088D9388	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Event_RefreshCharaPaks.c	088D7754	SNC 1.2.7503.0	-O2
 src/Event_RefreshCurrentPaks.cpp	088D9BE0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_RefreshPaks.cpp	088D92C0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Event_ReleaseAllPaks.c	088D6440	SNC 1.2.7503.0	-O2
 src/Event_ReleaseModels.cpp	088D9018	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Event_ReleasePakById.c	088D6548	SNC 1.2.7503.0	-O2
-src/Event_ReleasePaks.c	088D6278	SNC 1.2.7503.0	-O2
 src/Event_ReleaseRes.cpp	088D7DCC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_ReloadServant.cpp	088D84B0	SNC 1.2.7503.0	-O2 CPP
 src/Event_ReloadServantEx.cpp	088D87AC	SNC 1.2.7503.0	-O2 CPP
 src/Event_RequestCharaPak.c	088DAF9C	SNC 1.2.7503.0	-O2
-src/Event_RequestPak.c	088D6078	SNC 1.2.7503.0	-O2
-src/Event_RequestPaks.c	088D61DC	SNC 1.2.7503.0	-O2
 src/Event_RequestPlayerPak.c	088D82AC	SNC 1.2.7503.0	-O2
 src/Event_RequestSakuraPak.c	088D8024	SNC 1.2.7503.0	-O2
 src/Event_RequestServantExPak.c	088D8118	SNC 1.2.7503.0	-O2
