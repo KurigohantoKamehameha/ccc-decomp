@@ -10,7 +10,7 @@ struct Pool { int f0[4]; int f10, f14; int f18[5], f2C[5]; };
 
 struct Voc { char p[0x20]; int f20; }; struct Snd { int a; Voc f4; };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170, l1D0; char f230[0x10]; int state; Q q; char r[0x84]; char f2E0[0x30]; char f310[0xAC0]; char fDD0[0x800], f15D0[0x800], f1DD0[0x800], f25D0[0x1060]; int f3630[27]; int f369C; char t[0x40]; int f36E0; unsigned int f36E4; int f36E8, f36EC; };
-extern const char D_089B9D20[1], D_089B9D28[1], D_089B9D30[1], D_089B999C[1], D_089B9D38[1], D_089B9B7C[1], D_089B9D40[1], D_089B9200[1], D_089B9D48[1], D_089B9B3C[1]; extern const char *D_08A29338; extern Pool D_08B65540; extern Snd *g_Sound; extern float D_089BB8B0;
+extern const char D_089B9D20[1], D_089B9D28[1], D_089B9D30[1], D_089B999C[1], D_089B9D38[1], D_089B9B7C[1], D_089B9D40[1], D_089B9200[1], D_089B9D48[1], D_089B9B3C[1]; extern const char *g_LayoutHidden; extern Pool D_08B65540; extern Snd *g_Sound; extern float D_089BB8B0;
 extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100; extern V D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
 int func_0889EA9C(S *); G func_088A3FB4(int); int Flag_Get(int); int func_088A46A4(int); void Layout_ShowPartNamed(Layout *, const char *, int); int Sg_GetSelectedUnlockedIndex(S *); int MenuInput_IsCrossPressed(int); int MenuInput_IsCirclePressed(int); void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); void Se_Play(int); int TextField_CalcHeight(void *, int); void func_0889CAA4(void *, float, float, int, int, float, int, int); void func_0889CD2C(void *, V *); void func_0889CF2C(void *); void MenuInput_SelectUpDownWrap(int *, int, int); int Layout_IsMotionStop(Layout *); void Sg_SetState(void *, const char *, int); void Layout_Release(Layout *); void File_Free(int); void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); const char *Sg_GetCharaPakName(S *, int); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Pak_Release(char *); void Layout_SetFlags(Layout *, const char *); void Layout_ClearFlags(Layout *, const char *); void FadeRect_FadeIn(void *); void FadeRect_FadeOut(void *); void Sound_StopVoice(Snd *, int, int); int func_0889E7AC(S *, int, int); void func_0889ED80(S *, int); void Sound_PlayVoice(Snd *, int, int, bool, int, int); void Sg_SetParam(void *, Q *); void func_088A3D44(G *, int);
 }
@@ -167,7 +167,7 @@ extern "C" void func_088A13BC(S *s)
     case 2:
         if (Layout_IsMotionStop(&s->l50)) {
             s->f36E0 = 0;
-            Layout_SetFlags(&s->l1D0, D_08A29338);
+            Layout_SetFlags(&s->l1D0, g_LayoutHidden);
             Sg_SetPhase(s->f230, 0);
         }
         break;
@@ -177,7 +177,7 @@ extern "C" void func_088A13BC(S *s)
         q.d = 0;
         q.e = -1;
         Layout_PlayMotion(&s->lB0, 0, 1, 0);
-        Layout_ClearFlags(&s->lB0, D_08A29338);
+        Layout_ClearFlags(&s->lB0, g_LayoutHidden);
         FadeRect_FadeIn(s->f2E0);
         Sg_SetPhase(s->f230, 4);
         { Voc *v = &g_Sound->f4; s->f36EC = v->f20; }
@@ -204,7 +204,7 @@ extern "C" void func_088A13BC(S *s)
         break;
     case 7:
 {
-{ Layout *l = &s->lB0; int e = Layout_IsMotionStop(l); if (e) { Layout_SetFlags(l, D_08A29338);
+{ Layout *l = &s->lB0; int e = Layout_IsMotionStop(l); if (e) { Layout_SetFlags(l, g_LayoutHidden);
             Sg_SetPhase(s->f230, 0);
             int v = s->f36EC;
             if (v >= 0) Voice(g_Sound, v, 0, 1, 0x1E, 0x7F);
@@ -214,7 +214,7 @@ extern "C" void func_088A13BC(S *s)
     }
     case 8:
         Layout_PlayMotion(&s->l110, 0, 1, 0);
-        Layout_ClearFlags(&s->l110, D_08A29338);
+        Layout_ClearFlags(&s->l110, g_LayoutHidden);
         FadeRect_FadeIn(s->f2E0);
         q.e = 0;
         Sg_SetPhase(s->f230, 9);
@@ -232,14 +232,14 @@ extern "C" void func_088A13BC(S *s)
         break;
     case 12:
         if (Layout_IsMotionStop(&s->l110)) {
-            Layout_SetFlags(&s->l110, D_08A29338);
+            Layout_SetFlags(&s->l110, g_LayoutHidden);
             q.e = -1;
             Sg_SetPhase(s->f230, 0);
         }
         break;
     case 13:
         Layout_PlayMotion(&s->l110, 0, 1, 0);
-        Layout_ClearFlags(&s->l110, D_08A29338);
+        Layout_ClearFlags(&s->l110, g_LayoutHidden);
         FadeRect_FadeIn(s->f2E0);
         Help(q, 1);
         Sg_SetPhase(s->f230, 14);
@@ -257,14 +257,14 @@ extern "C" void func_088A13BC(S *s)
         break;
     case 17:
         if (Layout_IsMotionStop(&s->l110)) {
-            Layout_SetFlags(&s->l110, D_08A29338);
+            Layout_SetFlags(&s->l110, g_LayoutHidden);
             q.e = -1;
             Sg_SetPhase(s->f230, 0);
         }
         break;
     case 18:
         Layout_PlayMotion(&s->l110, 0, 1, 0);
-        Layout_ClearFlags(&s->l110, D_08A29338);
+        Layout_ClearFlags(&s->l110, g_LayoutHidden);
         FadeRect_FadeIn(s->f2E0);
         Help(q, 2);
         Sg_SetPhase(s->f230, 19);
@@ -282,14 +282,14 @@ extern "C" void func_088A13BC(S *s)
         break;
     case 22:
         if (Layout_IsMotionStop(&s->l110)) {
-            Layout_SetFlags(&s->l110, D_08A29338);
+            Layout_SetFlags(&s->l110, g_LayoutHidden);
             q.e = -1;
             Sg_SetPhase(s->f230, 0);
         }
         break;
     case 23:
         Layout_PlayMotion(&s->l110, 0, 1, 0);
-        Layout_ClearFlags(&s->l110, D_08A29338);
+        Layout_ClearFlags(&s->l110, g_LayoutHidden);
         FadeRect_FadeIn(s->f2E0);
         Help(q, 3);
         Sg_SetPhase(s->f230, 24);
@@ -307,7 +307,7 @@ extern "C" void func_088A13BC(S *s)
         break;
     case 27:
         if (Layout_IsMotionStop(&s->l110)) {
-            Layout_SetFlags(&s->l110, D_08A29338);
+            Layout_SetFlags(&s->l110, g_LayoutHidden);
             q.e = -1;
             Sg_SetPhase(s->f230, 0);
         }

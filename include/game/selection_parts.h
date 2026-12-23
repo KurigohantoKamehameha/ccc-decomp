@@ -4,7 +4,7 @@
 extern int D_08A28F4C[3], D_08A28F58[3];
 extern int Layout_FindPart(void *, int);
 extern void Layout_ResetParts(void *);
-extern void func_088B7804(void *, int, int);
+extern void Layout_BindSwapX(void *, int, int);
 
 typedef struct { int current; } Selection;
 typedef struct {
@@ -18,7 +18,7 @@ static inline void BindPart(SelectScreen *s, const int *ids, int slot, int index
     int id = ids[index];
     int a = Layout_FindPart(s->layout, ids[slot]);
     int b = Layout_FindPart(s->layout, id);
-    func_088B7804(s->layout, a, b);
+    Layout_BindSwapX(s->layout, a, b);
 }
 
 #endif

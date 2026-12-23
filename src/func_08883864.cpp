@@ -22,7 +22,7 @@ struct Screen {
     int changed;
 };
 
-extern int D_08A29338;
+extern int g_LayoutHidden;
 extern const char D_089B6498[1];
 extern void func_08885138(Screen *, int);
 extern int InfoMatrixEx_IsMotionStop(Screen *, int);
@@ -42,8 +42,8 @@ void func_08883864(Screen *screen)
 {
     switch (screen->state.step) {
     case 0:
-        Layout_ClearFlags(&screen->first, D_08A29338);
-        Layout_ClearFlags(&screen->second, D_08A29338);
+        Layout_ClearFlags(&screen->first, g_LayoutHidden);
+        Layout_ClearFlags(&screen->second, g_LayoutHidden);
         func_08885138(screen, 1);
         InfoMatrix_SetPhase(&screen->state, 1);
         break;

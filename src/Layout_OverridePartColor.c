@@ -1,6 +1,6 @@
 #include "game/layout_funcs.h"
 
-extern unsigned int D_08A29358;
+extern unsigned int g_PartOverrideColor;
 void Layout_OverridePartColor(Layout *l, int part, LayoutColor target)
 {
     LayoutPart *p = Layout_GetPartInfo(l, part);
@@ -9,6 +9,6 @@ void Layout_OverridePartColor(Layout *l, int part, LayoutColor target)
         LayoutColor old = Layout_GetPartColor(l, part);
         *(unsigned int *)&p->startColor = old.word;
         *(unsigned int *)&p->targetColor = next;
-        Layout_SetPartFlags(l, part, D_08A29358);
+        Layout_SetPartFlags(l, part, g_PartOverrideColor);
     }
 }

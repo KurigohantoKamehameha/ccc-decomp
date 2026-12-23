@@ -7,7 +7,7 @@ struct Bar { char p[0x98]; };
 struct Sel { int a, b, c; bool d, e; Sel(const Sel &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e) {} };
 struct State { char p[0x10]; int st; Sel sel; char q[0xC]; };
 extern "C" {
-extern int D_08A29338, D_08A2D920, D_08A2D940; extern P2 D_08A2D930, D_08A2D950; extern const float D_089BB8B0; extern const char *D_08A28AE8, *D_08A28AEC; extern const char D_089B6E14[1];
+extern int g_LayoutHidden, D_08A2D920, D_08A2D940; extern P2 D_08A2D930, D_08A2D950; extern const float D_089BB8B0; extern const char *D_08A28AE8, *D_08A28AEC; extern const char D_089B6E14[1];
 void InfoMatrix_SetPhase(State *, int); void InfoMatrix_SetParam(State *, const Sel *); void Layout_ClearFlags(Layout *, int); void Layout_SetFlags(Layout *, int); void Layout_PlayMotion(Layout *, int, bool, int); int Layout_IsMotionStop(Layout *); int Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_OverridePartColor(Layout *, int, Color); void Layout_SetAllPartOffsets(Layout *, const P2 *); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, P2 *); Color Layout_GetPartColorNamed(Layout *, const char *);
 int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(bool); int func_0887BDEC(void *, int, int); int TextField_CalcHeight(int, int); void func_0889CAA4(Bar *, float, float, int, int, float, int, int); void func_0889CD2C(Bar *, const P2 *); void func_0889CF2C(Bar *); void Se_Play(int); int MenuInput_SelectLeftRightShoulder(int *, int, int, int, int); int MenuInput_SelectUpDown(int *, int, int, bool); void Surface_SetResource(void *, int); void func_0887DC5C(void *); void func_0889CCBC(Bar *, int); void func_0889CCF4(Bar *, int);
@@ -26,8 +26,8 @@ extern "C" void func_08883ABC(S *s) {
         if (!h.e) {
             InfoMatrix_SetPhase(t, 2);
         } else {
-            Layout_ClearFlags(&s->lB0, D_08A29338);
-            Layout_ClearFlags(&s->l110, D_08A29338);
+            Layout_ClearFlags(&s->lB0, g_LayoutHidden);
+            Layout_ClearFlags(&s->l110, g_LayoutHidden);
             h.e = false;
             InfoMatrix_SetParam(t, &h);
             func_08885138(s, 0);
@@ -182,7 +182,7 @@ extern "C" void func_08883ABC(S *s) {
         h.b = 0;
         InfoMatrix_SetParam(t, &h);
         Layout *l = &s->l170;
-        Layout_ClearFlags(l, D_08A29338);
+        Layout_ClearFlags(l, g_LayoutHidden);
         Layout_PlayMotion(l, 0, 1, 0);
         int id = 0x13D0005;
         if (h.c == 1) id = 0x13D0006;
@@ -215,7 +215,7 @@ extern "C" void func_08883ABC(S *s) {
         break;
     case 9: {
         if (Layout_IsMotionStop(&s->l170)) {
-            Layout_SetFlags(&s->l170, D_08A29338);
+            Layout_SetFlags(&s->l170, g_LayoutHidden);
             s->f1308 = 0;
             InfoMatrix_SetPhase(&s->st, 2);
         }

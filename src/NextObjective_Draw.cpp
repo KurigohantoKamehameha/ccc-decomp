@@ -3,7 +3,7 @@
 #include "game/layout.h"
 
 extern "C" {
-extern int D_08A29338;
+extern int g_LayoutHidden;
 extern const char D_089B8510[1], D_089B8518[1];
 extern Vec2WA D_08B64F60;
 int Layout_HasFlags(Layout *, int);
@@ -21,7 +21,7 @@ inline Vec2WA Mul2(const Vec2WA &a, float k) { return func_08998730(&a, k); }
 extern "C" void NextObjective_Draw(char *s)
 {
     Layout *lay = (Layout *)(s + 0x50);
-    if (!Layout_HasFlags(lay, D_08A29338)) {
+    if (!Layout_HasFlags(lay, g_LayoutHidden)) {
         int id = g_Save.f84;
         char *text = Chunk_Find(s + 0xB8, id);
         if (text) {

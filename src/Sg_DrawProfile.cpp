@@ -10,7 +10,7 @@ struct Text { char head[0x30]; char body[0x7D0]; };
 struct Ent { int id; char p[0xC]; };
 struct S { char p[0x50]; Lay l0, l1, l2, l3, l4; char seq[0x10]; int state; Info info; char q0[4]; Ind ind; char q1[0x30]; char f2E0[0x30]; char f310[0xA90]; Text texts[4]; char q2[0x800]; Ent f35A0[0xF]; char q3[0xC]; int f369C; char q4[0x40]; int f36E0; char q5[0xC]; unsigned char f36F0; };
 extern const char D_089B91F8[1], D_089B91F0[1], D_089B9200[1], D_089B9BEC[1], D_089B9BF4[1], D_089B9B9C[1], D_089B9BFC[1];
-extern const char *D_08A28EE4, *D_08A28EE8, *D_08A28EEC, *D_08A29338, *D_08A28EF0[9], *D_08A28EBC[10], *D_08A28E30[11], *D_08A28E5C[11], *D_08A28E88[11];
+extern const char *D_08A28EE4, *D_08A28EE8, *D_08A28EEC, *g_LayoutHidden, *D_08A28EF0[9], *D_08A28EBC[10], *D_08A28E30[11], *D_08A28E5C[11], *D_08A28E88[11];
 extern float D_089BB8B0; extern int D_08A2E070, D_08A2E074; extern V D_08A2E080, D_08A2E090;
 int Sg_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); void Layout_SetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, int); void MenuIndicator_Draw(Ind *); void FadeRect_Draw(void *); void Layout_ShowPartNamed(void *, const char *, int); const char *Sg_GetEntryLayout(S *, int); int Text_Measure(const char *, int, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); void Layout_ClearFlags(void *, const char *); void Layout_SetFlags(void *, const char *); void Layout_SetPartColorNamed(void *, const char *, int); V func_089986A8(const V *, const V *); V func_089986D0(const V *, const V *); const char *func_0889E750(S *, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, int); void Gfx_PushScissorRect(float, float, float, float, int, int); void Text_DrawFormattedVec(V *, V *, V *, const char *, int, int, int, int, int); void func_0889CD58(void *, int); void func_0889CC08(void *); void Gfx_PushScreenScissor(int, int); void Layout_Draw(void *); void Sg_PositionProfileIcons(S *);
 }
@@ -88,13 +88,13 @@ extern "C" void Sg_DrawProfile(S *s)
     }
     for (unsigned int i = 0; i < 10; i++)
         Layout_ShowPartNamed(&s->l3, D_08A28EBC[i], 1);
-    Layout_ClearFlags(&s->l4, D_08A29338);
+    Layout_ClearFlags(&s->l4, g_LayoutHidden);
     if (s->f36E0 == 1) {
         Color c = Layout_GetPartColorNamed(&s->l1, D_08A28E30[0]);
         if (c.rgba[3] && !cur.b) {
             for (unsigned int i = 0; i < 10; i++)
                 Layout_ShowPartNamed(&s->l3, D_08A28EBC[i], 0);
-            Layout_SetFlags(&s->l4, D_08A29338);
+            Layout_SetFlags(&s->l4, g_LayoutHidden);
         }
         for (unsigned int i = 0; i < 11; i++) {
             V r;

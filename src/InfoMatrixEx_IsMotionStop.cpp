@@ -6,7 +6,7 @@ bool Layout_IsMotionStop(Layout *);
 void Layout_ClearFlags(Layout *, int);
 void Layout_PlayMotion(Layout *, int, int, int);
 bool Layout_IsMotionStopAt(Layout *, int);
-extern int D_08A29338;
+extern int g_LayoutHidden;
 }
 extern "C" bool InfoMatrixEx_IsMotionStop(S *s, int step)
 {
@@ -15,7 +15,7 @@ extern "C" bool InfoMatrixEx_IsMotionStop(S *s, int step)
     case 0:
         if (Layout_IsMotionStop(&s->l110))
         {
-            Layout_ClearFlags(&s->lB0, D_08A29338);
+            Layout_ClearFlags(&s->lB0, g_LayoutHidden);
             Layout_PlayMotion(&s->lB0, 6, 0, 0);
         }
         if (Layout_IsMotionStopAt(&s->lB0, 6))

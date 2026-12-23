@@ -8,7 +8,7 @@ typedef struct Seq { Step *steps; int f04; int delay; } Seq;
 typedef struct Obj {
     char pad00[0x48]; char f48[8]; Layout f50; Layout fB0; char f110[0x30]; int state; int kind; char pad148[8]; Eff *f150; int f154; int step; int count; int voice; int delay;
 } Obj;
-extern int D_08A29338;
+extern int g_LayoutHidden;
 extern Seq D_089BD460[1];
 extern void *g_Sound;
 Eff *EffectSystem_Create(int, int);
@@ -52,18 +52,18 @@ void Poem_Update(Obj *o) {
         break;
     case 2:
         Layout_PlayMotion(&o->f50, 0, 1, 0);
-        Layout_ClearFlags(&o->f50, D_08A29338);
+        Layout_ClearFlags(&o->f50, g_LayoutHidden);
         o->state++;
         break;
     case 3:
         if (Layout_IsMotionStop(&o->f50)) {
-            Layout_SetFlags(&o->f50, D_08A29338);
+            Layout_SetFlags(&o->f50, g_LayoutHidden);
             o->state++;
         }
         break;
     case 4:
         Layout_PlayMotion(&o->fB0, 0, 1, 0);
-        Layout_ClearFlags(&o->fB0, D_08A29338);
+        Layout_ClearFlags(&o->fB0, g_LayoutHidden);
         EffectFollow_SetTarget(o->f48);
         o->state++;
         break;
@@ -98,7 +98,7 @@ void Poem_Update(Obj *o) {
         break;
     case 7:
         if (Layout_IsMotionStop(&o->fB0)) {
-            Layout_SetFlags(&o->fB0, D_08A29338);
+            Layout_SetFlags(&o->fB0, g_LayoutHidden);
             o->state = 8;
         } else {
             Poem_UpdateLight(o);

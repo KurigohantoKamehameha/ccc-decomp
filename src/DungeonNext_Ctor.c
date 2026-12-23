@@ -8,7 +8,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern int D_089B8530;
 extern char D_089B8540[1];
 extern char D_089B8564[1];
-extern int D_08A29338;
+extern int g_LayoutHidden;
 extern int g_TaskList;
 extern int D_08A2C898;
 int Layout_Setup();
@@ -45,7 +45,7 @@ int DungeonNext_Ctor(int param_1)
     uVar3 = uVar3 + 1;
     ppuVar2 = ppuVar2 + 2;
   } while (uVar3 < 2);
-  Layout_SetFlags(iVar4,D_08A29338);
+  Layout_SetFlags(iVar4,g_LayoutHidden);
   List_PushBack(g_TaskList,param_1);
   Task_SetPriority(param_1,7);
   return param_1;

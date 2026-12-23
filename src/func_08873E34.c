@@ -2,7 +2,7 @@
 
 typedef struct { char p[0x10]; Layout lay; Layout ind; char padD0[0x10]; void *items[6]; int fF8, kind, ready, f104, f108, f10C; float f110; char q[0xD]; unsigned char b121; } S;
 extern int g_GameState;
-extern int D_08A29338;
+extern int g_LayoutHidden;
 extern const char D_089B4E00[1], D_089B4E10[1], D_089B4E20[1], D_089B4E30[1], D_089B4E40[1], D_089B4E50[1], D_089B4DA0[1];
 extern void Layout_Setup(Layout *, int, int, int, int, int);
 extern void Layout_SetPartNamed(Layout *, const char *, int);
@@ -33,8 +33,8 @@ void func_08873E34(S *s, void *item, int index)
                 g_GameState = 1;
         }
         if (s->kind == 3 || s->kind == 4 || s->kind == 5 || s->kind == 6)
-            Layout_ClearFlags(&s->ind, D_08A29338);
+            Layout_ClearFlags(&s->ind, g_LayoutHidden);
         else
-            Layout_SetFlags(&s->ind, D_08A29338);
+            Layout_SetFlags(&s->ind, g_LayoutHidden);
     }
 }

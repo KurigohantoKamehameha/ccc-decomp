@@ -5,7 +5,7 @@ struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct St { int mode, a0, a1, a2, a3, a4, count, b0, b1, b2; signed char list[0x30]; unsigned char c0, c1, c2, c3; Uc c4; };
 struct S { char p[0x210]; char f210[0xC], f21C[0x24]; char f240[0x60], lay[0xA10]; char seq[0x14]; St st; char q[0xC]; char bar[0x90]; const char *fDC0; char q2[0x12]; unsigned char fDD6, fDD7; };
 extern "C" {
-extern const char *D_08A29338, *D_08A28FA8, *D_08A28FAC, *D_08A28F70, *D_08A28F88, *D_08A28F8C;
+extern const char *g_LayoutHidden, *D_08A28FA8, *D_08A28FAC, *D_08A28F70, *D_08A28F88, *D_08A28F8C;
 void Layout_SetFlags(void *, const char *);
 void Layout_ClearFlags(void *, const char *);
 void Layout_PlayMotion(void *, int, bool, int);
@@ -21,8 +21,8 @@ inline void SetBar(S *s, int n) { func_0889CAA4(s->bar, 133.0f, n * 19.0f, 0xFF9
 extern "C" void func_088A71C8(S *s, int motion)
 {
     s->fDD7 = 0;
-    Layout_SetFlags(s->f240, D_08A29338);
-    Layout_ClearFlags(s->lay, D_08A29338);
+    Layout_SetFlags(s->f240, g_LayoutHidden);
+    Layout_ClearFlags(s->lay, g_LayoutHidden);
     Layout_PlayMotion(s->lay, motion, 1, 0);
     int a = 0x130002D, b = 0x130001D;
     St st = s->st;

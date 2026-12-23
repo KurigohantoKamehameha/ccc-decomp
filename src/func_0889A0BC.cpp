@@ -28,7 +28,7 @@ struct SelectionScreen {
 };
 
 extern "C" {
-extern unsigned int D_08A29338;
+extern unsigned int g_LayoutHidden;
 extern int D_08A28D20;
 extern int Layout_IsMotionStop(Layout *);
 extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
@@ -100,7 +100,7 @@ extern "C" void func_0889A0BC(SelectionScreen *screen)
         if (!Layout_IsMotionStop(&screen->front)) {
             break;
         }
-        Layout_SetFlags(&screen->front, D_08A29338);
+        Layout_SetFlags(&screen->front, g_LayoutHidden);
         Osioki_ToggleLayoutFlags(screen, 0);
         TransitionSelection next(screen->property.current);
         next.selection.enabled = 1;

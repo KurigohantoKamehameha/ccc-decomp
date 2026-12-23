@@ -8,7 +8,7 @@ struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) {
 union Color { int word; unsigned char rgba[4]; };
 
 struct S { char p[0x50]; char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60]; char seq[0x10]; int state; Info info; char f25C[4]; Layout ind; char f2C0[0x32E0]; T t; char q[0x44]; int f36E4, f36E8, f36EC; char f36F0; };
-extern int D_08A29338; extern const char D_089B91F0[1], D_089B9218[1];
+extern int g_LayoutHidden; extern const char D_089B91F0[1], D_089B9218[1];
 T func_088A46D8(void); void func_088A3DE8(T *, int); void Layout_Setup(void *, int, int, int, unsigned char, unsigned char); void Layout_SetLayer(void *, int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void func_0889DD4C(S *); void func_088A2680(void *, int, int); void MenuIndicator_Init(Layout *); void Layout_OverridePartColor(void *, int, Color); void Layout_SetAllPartOffsets(void *, V *); void Layout_SetPriority(void *, int); void Layout_PlayMotion(void *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); const char *Sg_GetCharaPakName(S *, int); void Pak_Request(const char *, int, int, int, int); void Layout_SkipToEnd(void *); void Sg_SetParam(void *, Info *); int Layout_IsMotionStop(void *); void Sg_SetState(void *, const char *, int); int Pak_PendingCount(void); bool func_088A219C(S *, int);
 }
 inline void Tint3(S *s, Layout *d, Color c) { for (int i = 0; i < s->ind.partCount; i++) Layout_OverridePartColor(d, i, c); }
@@ -27,11 +27,11 @@ extern "C" void func_088A0B68(S *s)
         Layout *m = (Layout *)s->lB0;
         Layout_Setup(m, 0x42A, 0x42A, 0x258, 0, 1);
         Layout_SetLayer(m, 1);
-        Layout_SetFlags(m, D_08A29338);
+        Layout_SetFlags(m, g_LayoutHidden);
         m = (Layout *)s->l110;
         Layout_Setup(m, 0x42B, 0x42B, 0x258, 0, 1);
         Layout_SetLayer(m, 1);
-        Layout_SetFlags(m, D_08A29338);
+        Layout_SetFlags(m, g_LayoutHidden);
         func_0889DD4C(s);
         Info c = s->info;
         int v = s->t.w[0x24 + c.a];
@@ -72,7 +72,7 @@ extern "C" void func_088A0B68(S *s)
         if (Layout_IsMotionStop(s->l50) && Pak_PendingCount() == 0) {
             if (func_088A219C(s, s->f36E8)) {
                 s->f36F0 = 0;
-                Layout_SetFlags(s->l170, D_08A29338);
+                Layout_SetFlags(s->l170, g_LayoutHidden);
                 Sg_SetPhase(s->seq, 3);
             } else {
                 Sg_SetPhase(s->seq, 10);
@@ -84,7 +84,7 @@ extern "C" void func_088A0B68(S *s)
         break;
     case 4:
         s->f36F0 = 1;
-        Layout_ClearFlags(s->l170, D_08A29338);
+        Layout_ClearFlags(s->l170, g_LayoutHidden);
         Sg_SetState(s->seq, D_089B91F0, 0);
         break;
     case 10:

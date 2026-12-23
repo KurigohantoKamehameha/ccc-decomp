@@ -2,8 +2,8 @@ extern "C" {
 
 #include "game/layout_funcs.h"
 
-extern unsigned int D_08A29340;
-extern unsigned int D_08A29344;
+extern unsigned int g_LayoutFadeActive;
+extern unsigned int g_LayoutFadingOut;
 
 static inline float Clamp(const float &value, const float &minimum, const float &maximum)
 {
@@ -22,8 +22,8 @@ void Layout_StartFadeOut(Layout *layout, float x, float y)
     layout->fade = clampedX;
     float clampedY = Clamp(y, minimum, maximum);
     layout->fadeStep = clampedY;
-    Layout_SetFlags(layout, D_08A29340);
-    Layout_SetFlags(layout, D_08A29344);
+    Layout_SetFlags(layout, g_LayoutFadeActive);
+    Layout_SetFlags(layout, g_LayoutFadingOut);
 }
 
 }

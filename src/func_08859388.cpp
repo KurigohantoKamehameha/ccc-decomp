@@ -13,7 +13,7 @@ LocalColor Layout_GetPartColorNamed(Layout *, const char *);
 LocalColor Layout_GetPartColor(Layout *, int);
 extern const char D_089B17D0[1], D_089B17F4[1], D_089B1780[1], D_089B178C[1], D_089B17D8[1], D_089B17E4[1], D_089B1800[1], D_08A2D734[1];
 extern bool D_08A2868C;
-extern struct Nn { int v; operator int() const { return v; } } D_08A28698; extern int D_08A28690, D_08A28694, D_08A2869C, D_08A29338;
+extern struct Nn { int v; operator int() const { return v; } } D_08A28698; extern int D_08A28690, D_08A28694, D_08A2869C, g_LayoutHidden;
 void *TexBank_GetImage(int);
 int func_088556C8(void);
 void func_08854D48(int, int *);
@@ -111,7 +111,7 @@ extern "C" void func_08859388(void)
     switch (s->msg.f0)
     {
     case 0:
-        Layout_ClearFlags(l480, D_08A29338);
+        Layout_ClearFlags(l480, g_LayoutHidden);
         Layout_PlayMotion(l480, 0x11, 1, 0);
         s->msg.f0++;
         break;
@@ -121,7 +121,7 @@ extern "C" void func_08859388(void)
         break;
     case 2:
         func_08856848(&s->msg);
-        Layout_SetFlags(l480, D_08A29338);
+        Layout_SetFlags(l480, g_LayoutHidden);
         break;
     }
     if (s->msg.f0 >= 0 && s->msg.fC != 2)

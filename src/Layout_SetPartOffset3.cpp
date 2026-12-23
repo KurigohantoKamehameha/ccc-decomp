@@ -1,6 +1,6 @@
 #include "game/layout_funcs.h"
 
-extern "C" unsigned int D_08A29360;
+extern "C" unsigned int g_PartOffset;
 
 extern "C" int Layout_SetPartOffset3(Layout *l, int part, const Vec3W *offset)
 {
@@ -9,6 +9,6 @@ extern "C" int Layout_SetPartOffset3(Layout *l, int part, const Vec3W *offset)
         return 0;
     *(Vec3W *)p = *offset;
     Mob_SetPartOffset(l->mob->layout, part, offset);
-    Layout_SetPartFlags(l, part, D_08A29360);
+    Layout_SetPartFlags(l, part, g_PartOffset);
     return 1;
 }

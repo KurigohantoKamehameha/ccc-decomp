@@ -22,7 +22,7 @@ typedef struct {
     void *firstObject;
 } Screen;
 
-extern unsigned int D_08A29338;
+extern unsigned int g_LayoutHidden;
 extern int D_08A28D20;
 extern int Layout_IsMotionStop(Layout *);
 extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
@@ -74,7 +74,7 @@ void Osioki_UpdateOpen(Screen *screen)
         if (!ready) {
             break;
         }
-        Layout_SetFlags(front, D_08A29338);
+        Layout_SetFlags(front, g_LayoutHidden);
         Osioki_ToggleLayoutFlags(screen, 0);
         local.selection.first = screen->property.current.first;
         local.selection.second = screen->property.current.second;

@@ -18,7 +18,7 @@ void func_0885C038(BattleHud *);
 void func_0885DC4C(BattleHud *);
 void func_08860F5C(BattleHud *);
 void func_08858D4C(BattleHud *);
-extern int D_08A29338;
+extern int g_LayoutHidden;
 void Layout_SetFlags(void *, int);
 void func_08858138(BattleHud *);
 void func_088585DC(BattleHud *);
@@ -91,7 +91,7 @@ extern "C" void func_0885A5BC(BattleHud *s)
             P2 dum;
             func_08854B0C(at.x, at.y, 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1F400A4, 0, 12, true, true);
             func_08858D4C(s);
-            Layout_SetFlags(&s->l480, D_08A29338);
+            Layout_SetFlags(&s->l480, g_LayoutHidden);
         }
         if (vis)
             func_08858138(s);

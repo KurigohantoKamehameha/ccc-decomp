@@ -6,7 +6,7 @@ struct __attribute__((aligned(16))) VZ : Vec2WA { VZ() { x = 0.0f; y = 0.0f; } }
 union Color { int word; unsigned char rgba[4]; };
 struct Msg { int a, b; unsigned char c, d; Msg() {} Msg(const Msg &o) { a = o.a; b = o.b; c = o.c; d = o.d; } };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170, l1D0, l230, l290; char f2F0[0xC]; char seq[0x14]; Msg msg; int f31C, f320, f324, f328, f32C; Vec2WA f330; };
-extern S *D_08B65510; extern const char D_089B8AA0[1], D_089B8A98[1], D_089B8AA8[1], D_089B8BE8[1], D_089B8BF8[1], D_089B8BD4[1]; extern const char *D_08A28D4C, *D_08A28D50, *D_08A28D54, *D_08A28D58; extern int D_08A29338; extern Vec2WA D_08B64F60;
+extern S *D_08B65510; extern const char D_089B8AA0[1], D_089B8A98[1], D_089B8AA8[1], D_089B8BE8[1], D_089B8BF8[1], D_089B8BD4[1]; extern const char *D_08A28D4C, *D_08A28D50, *D_08A28D54, *D_08A28D58; extern int g_LayoutHidden; extern Vec2WA D_08B64F60;
 bool Osioki_IsState(void *, const char *); void Layout_Draw(Layout *); void Layout_ShowPartNamed(Layout *, const char *, bool); bool Layout_HasFlags(Layout *, int); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Vec2WA *); Color Layout_GetPartColorNamed(Layout *, const char *); const char *Chunk_Find(void *, int); void Layout_DrawText(Layout *, Vec2WA *, Vec2WA *, const char *, Color, int, int); void Layout_SetPartColor(Layout *, int, Color);
 }
 extern "C" void func_088994A0(S *s)
@@ -22,7 +22,7 @@ extern "C" void func_088994A0(S *s)
         Layout_ShowPartNamed(l, D_089B8BE8, which == 0);
         Layout_ShowPartNamed(l, D_089B8BF8, which == 1);
         Layout_Draw(l);
-        if (!Layout_HasFlags(l, D_08A29338)) {
+        if (!Layout_HasFlags(l, g_LayoutHidden)) {
             if (s->f31C == 4) {
                 VZ p;
                 Layout_GetPartPos(l, Layout_FindPart(l, D_08A28D4C), &p);

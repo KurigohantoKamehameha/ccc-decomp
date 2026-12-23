@@ -4,7 +4,7 @@ struct Sub { int f0; };
 struct S { char p0[0x50]; Layout l50; Layout lB0; Layout l110; char pad170[0x10B4]; Sub sub; char p1228[0xE4]; int f130C, f1310; };
 extern "C" {
 void Layout_PlayMotion(Layout *, int, int, int);
-extern int D_08A29338;
+extern int g_LayoutHidden;
 void Layout_SetFlags(Layout *, int);
 extern const char D_089B6E1C[1];
 void Layout_SetPartNamed(Layout *, const char *, int);
@@ -19,8 +19,8 @@ extern "C" void func_08885138(S *s, int step)
     switch (step) {
     case 0: {
         Play(&s->l110, 0);
-        Layout_SetFlags(&s->lB0, D_08A29338);
-        Layout_SetFlags(&s->l50, D_08A29338);
+        Layout_SetFlags(&s->lB0, g_LayoutHidden);
+        Layout_SetFlags(&s->l50, g_LayoutHidden);
         Layout_SetPartNamed(&s->l110, D_089B6E1C, 0x134000B);
         Sub *b = &s->sub; int img = -1;
         func_0887D160(s, b->f0, &img);

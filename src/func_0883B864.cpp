@@ -8,7 +8,7 @@ inline int Cc(BattleHud *d, int i) { HudSlot *p = d->f898; return p[i].d; }
 inline int C0(BattleHud *d, int i) { HudSlot *p = d->f898; return p[i].a; }
 
 extern unsigned char D_08A28460;
-extern int D_08A29338;
+extern int g_LayoutHidden;
 extern void *g_Sound;
 void func_0886CBCC(BattleUnit *, void *);
 void func_08841500(BattleUnit *);
@@ -57,7 +57,7 @@ int func_0883B864(Battle *b)
                 d->f898[i].c = 0;
                 d->f898[i].d = -1;
                 d->f898[i].e = 0;
-                Layout_SetFlags(&d->l480, D_08A29338);
+                Layout_SetFlags(&d->l480, g_LayoutHidden);
             } else
                 d->f898[i].e = 0;
         }

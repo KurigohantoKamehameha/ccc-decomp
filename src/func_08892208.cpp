@@ -4,7 +4,7 @@ extern "C" {
 #include "game/name_request.h"
 }
 extern "C" {
-extern int D_08A29338;
+extern int g_LayoutHidden;
 void Layout_PlayMotion(void *, int, unsigned char, unsigned char); int Layout_IsMotionStop(void *); void Layout_SetFlags(void *, int); void NameEntry_SetPhase(void *, int);
 int strlen(const char *); void func_088064D0(int); int func_08823EF8(int); int func_08823C58(void *, int);
 }
@@ -36,7 +36,7 @@ extern "C" void func_08892208(S *s)
         int e = Layout_IsMotionStop(l.p);
         Layout *q = (Layout *)l.p;
         if (e == 1) {
-            Layout_SetFlags(q, D_08A29338);
+            Layout_SetFlags(q, g_LayoutHidden);
             NameEntry_SetPhase(s->seq, 2);
         }
         break;

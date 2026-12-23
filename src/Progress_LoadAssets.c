@@ -15,7 +15,7 @@ typedef struct {
 typedef struct StateHandler StateHandler;
 
 extern int ResTable_Add(const char *, int);
-extern unsigned int D_08A29338;
+extern unsigned int g_LayoutHidden;
 extern void Layout_Setup(Layout *, int, int, int, int, int);
 
 typedef struct {
@@ -55,7 +55,7 @@ void Progress_LoadAssets(Menu *menu)
     case 1: {
         Layout *layout = &menu->layout;
         Layout_Setup(layout, 0x443, 0x443, 0x192, 1, 1);
-        Layout_SetFlags(layout, D_08A29338);
+        Layout_SetFlags(layout, g_LayoutHidden);
         Layout_SetLayer(layout, 1);
         Progress_SetState(&menu->sequence, &D_089B89B8, 0);
         break;

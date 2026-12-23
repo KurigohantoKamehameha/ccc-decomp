@@ -5,7 +5,7 @@ struct Ent { int a; int b; int c; };
 struct O { char p0[0x50]; Layout f50; Layout fB0; char f110[0x34]; int f144; void *f148; void *f14C; char p150[8]; int f158; int f15C; char p160[8]; unsigned char f168; unsigned char f169; };
 extern void *g_Sound;
 extern void *g_TaskList;
-extern int D_08A29338;
+extern int g_LayoutHidden;
 extern char D_089BD4CC[1], D_089BD4E8[1], D_089BD504[1], D_089BD524[1], D_089BD554[1];
 extern struct Pair D_089BD54C[1];
 extern struct Ent D_089BD460[9];
@@ -45,10 +45,10 @@ void Poem_LoadAssets(struct O *o)
     Layout_SetLayer(&o->f50, 1);
     for (i = 0; i < 1; i++)
         Layout_SetPartNamed(&o->f50, D_089BD54C[i].a, D_089BD54C[i].b);
-    Layout_SetFlags(&o->f50, D_08A29338);
+    Layout_SetFlags(&o->f50, g_LayoutHidden);
     Layout_Setup(&o->fB0, 0x40F, 0x419, texid, 1, 1);
     Layout_SetLayer(&o->fB0, 1);
-    Layout_SetFlags(&o->fB0, D_08A29338);
+    Layout_SetFlags(&o->fB0, g_LayoutHidden);
     Layout_ShowPartNamed(&o->fB0, D_089BD554, 0);
     k = o->f144;
     if (k >= 0 && (unsigned int)k < 9) {

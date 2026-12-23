@@ -79,10 +79,14 @@ src/AnimArc_GetEntry.cpp	088E1450	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AnimArc_GetEntryData.cpp	088E1538	SNC 1.2.7503.0	-O2 CPP
 src/AnimArc_ReadEntry.cpp	088E14D0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AnimArc_ReadHeader.cpp	088E13F8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/AreaRoute_Close.cpp	088BD644	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_Ctor.cpp	088BD660	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_Draw.cpp	088BD8C8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_Dtor.cpp	088BD6BC	SNC 1.2.7503.0	-O2 CPP
+src/AreaRoute_Exists.cpp	088BD5FC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/AreaRoute_IsFinished.cpp	088BD60C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_LoadAssets.c	088BD76C	SNC 1.2.7503.0	-O2
+src/AreaRoute_Open.cpp	088BD5BC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_ReleasePack.cpp	088BD868	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_RequestPack.cpp	088BD728	SNC 1.2.7503.0	-O2 CPP
 src/AreaRoute_Update.cpp	088BD904	SNC 1.2.7503.0	-O2 CPP
@@ -785,6 +789,10 @@ src/EffectContext_SetEffect.cpp	08943A70	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EffectContext_UpdateFrustum.c	08943BC8	SNC 1.2.7503.0	-O2
 src/EffectContext_UpdateInverse.cpp	08943A80	SNC 1.2.7503.0	-O2 CPP
 src/EffectContext_UpdateWorldView.cpp	08943AAC	SNC 1.2.7503.0	-O2 CPP
+src/EffectFollow_ClearTarget.cpp	088BBBD8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/EffectFollow_Init.cpp	088BBBE4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/EffectFollow_SetTarget.cpp	088BBBCC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/EffectFollow_Update.cpp	088BBBEC	SNC 1.2.7503.0	-O2 CPP
 src/EffectHandle_Free.cpp	0893F8FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EffectHandle_New.cpp	0893F8C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EffectHeap_Free.c	08947A50	SNC 1.2.7503.0	-O2
@@ -1018,12 +1026,40 @@ src/EquipMenu_IsState.cpp	089A086C	SNC 1.2.7503.0	-O2 CPP
 src/EquipMenu_LoadPack.cpp	08875904	SNC 1.2.7503.0	-O2 CPP
 src/EquipMenu_SetParam.cpp	089A0764	SNC 1.2.7503.0	-O2 CPP
 src/EquipMenu_StateRefEquals.cpp	089A0830	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_ClearSlot0.cpp	088BC34C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_ClearSlot1.cpp	088BC3A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_CountOwned.cpp	08804B88	SNC 1.2.7503.0	-O2 CPP
+src/Equip_CountOwnedAll.cpp	088BCB80	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_CountOwnedValid.c	088BBEF0	SNC 1.2.7503.0	-O2
 src/Equip_Find.cpp	08804688	SNC 1.2.7503.0	-O2 CPP
+src/Equip_FindOwned.c	088BCD88	SNC 1.2.7503.0	-O2
+src/Equip_FormatEffectText.cpp	088BC738	SNC 1.2.7503.0	-O2 CPP
+src/Equip_GetBoostedMp.c	088BC994	SNC 1.2.7503.0	-O2
+src/Equip_GetBoostedMpSlot0.cpp	088BCA34	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_GetBoostedMpSlot1.cpp	088BCA64	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_GetByIndex.cpp	08804744	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_GetEffectIcons.c	088BCA94	SNC 1.2.7503.0	-O2
+src/Equip_GetOwned.cpp	088BCBEC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_GetOwnedCount.c	088BC09C	SNC 1.2.7503.0	-O2
+src/Equip_GetSkillData08.cpp	088BC954	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_GetSkillId.cpp	088BC93C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_GetSkillName.cpp	088BC620	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_GetSkillTexts.cpp	088BC6CC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_GetSlot0.cpp	088BC3FC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_GetSlot1.cpp	088BC424	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_IsEquipped.cpp	088BC524	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_IsNotEquipped.cpp	088BC498	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_IsSame.c	088BC44C	SNC 1.2.7503.0	-O2
+src/Equip_IsSlot0Locked.cpp	088BC5B0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_IsSlot1Locked.cpp	088BC5E8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_ListOwned.cpp	088BBF60	SNC 1.2.7503.0	-O2 CPP
 src/Equip_LoadAssets.c	0887598C	SNC 1.2.7503.0	-O2
 src/Equip_ReleasePack.cpp	088755A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_RequestPack.cpp	0887555C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_SetSlot0.c	088BC20C	SNC 1.2.7503.0	-O2
+src/Equip_SetSlot1.c	088BC2AC	SNC 1.2.7503.0	-O2
+src/Equip_TrySetSlot0.cpp	088BC174	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Equip_TrySetSlot1.cpp	088BC1C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Equip_Unload.cpp	08875AEC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EventActorRestore_Ctor.cpp	089A4E50	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EventActor_Ctor.cpp	089A4CDC	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1162,6 +1198,14 @@ src/Event_ShowPicture.c	088D8B50	SNC 1.2.7503.0	-O2
 src/Event_StartLoad.cpp	088D7E04	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_StartMotions.c	088D9800	SNC 1.2.7503.0	-O2
 src/Event_Update.c	088D7BB0	SNC 1.2.7503.0	-O2
+src/FadeRect_Ctor.cpp	088BA844	SNC 1.2.7503.0	-O2 CPP
+src/FadeRect_Draw.cpp	088BA9B8	SNC 1.2.7503.0	-O2 CPP
+src/FadeRect_Dtor.cpp	088BA88C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FadeRect_FadeIn.cpp	088BAA6C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FadeRect_FadeOut.cpp	088BAA7C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FadeRect_SetDuration.cpp	088BAABC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FadeRect_SetRect.cpp	088BAA88	SNC 1.2.7503.0	-O2 -Xc=cp
+src/FadeRect_Update.cpp	088BA8B8	SNC 1.2.7503.0	-O2 CPP
 src/FieldAsset_AddCollision.cpp	08966004	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldAsset_ApplyPropColors.cpp	08965ED8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldAsset_Clear.cpp	08965C94	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1536,6 +1580,10 @@ src/Gallery_SetStateRef.cpp	089A0C18	SNC 1.2.7503.0	-O2 CPP
 src/Gallery_StateRefEquals.cpp	089A0DD4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gallery_Unload.cpp	08879960	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gallery_UpdateOpen.cpp	088798E0	SNC 1.2.7503.0	-O2 CPP
+src/GameFlagGuard_Ctor.cpp	088B97FC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/GameFlagGuard_Dtor.cpp	088B9808	SNC 1.2.7503.0	-O2 -Xc=cp
+src/GameFlagGuard_Restore.cpp	088B9860	SNC 1.2.7503.0	-O2 -Xc=cp
+src/GameFlagGuard_Set.cpp	088B9834	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GameFlow_CloseLoadState.cpp	089574F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GameFlow_Ctor.cpp	08957514	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GameFlow_Dtor.cpp	08957534	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1636,6 +1684,8 @@ src/Gfx_InitMatrixStack.cpp	088E32A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gfx_OnVblank.cpp	088E2BE0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gfx_PopMatrix.cpp	088E32CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gfx_PushMatrix.cpp	088E3320	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Gfx_PushScissorRect.c	088BA77C	SNC 1.2.7503.0	-O2
+src/Gfx_PushScreenScissor.cpp	088BA7C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gfx_RecolorClut.cpp	088E8C98	SNC 1.2.7503.0	-O3 CPP
 src/Gfx_ResetState.c	088E2F70	SNC 1.2.7503.0	-O2
 src/Gfx_RotatePoint.cpp	088E74FC	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1815,10 +1865,14 @@ src/ItemParam_FindData.cpp	08804578	SNC 1.2.7503.0	-O2 CPP
 src/ItemParam_IndexOf.cpp	0880479C	SNC 1.2.7503.0	-O2 CPP
 src/ItemParam_Load.c	088044EC	SNC 1.2.7503.0	-O2
 src/Item_Count.cpp	08804E38	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Item_CountOwned.cpp	088BCB64	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Item_CountOwnedInCategory.c	088049CC	SNC 1.2.7503.0	-O2
 src/Item_Find.cpp	08804624	SNC 1.2.7503.0	-O2 CPP
+src/Item_FindOwned.c	088BCC3C	SNC 1.2.7503.0	-O2
 src/Item_GetByIndex.cpp	088046EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Item_GetInv.cpp	08804844	SNC 1.2.7503.0	-O2 CPP
+src/Item_GetOwned.cpp	088BCB9C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Item_IsOwned.c	088BD1C8	SNC 1.2.7503.0	-O2
 src/KeyAnim_Advance.c	08944534	SNC 1.2.7503.0	-O2
 src/KeyAnim_AdvanceStep.c	089446B0	SNC 1.2.7503.0	-O2
 src/KeyAnim_CheckKeys.c	08944210	SNC 1.2.7503.0	-O2
@@ -1831,50 +1885,161 @@ src/KeyAnim_IsConstant.cpp	08944870	SNC 1.2.7503.0	-O2 -Xc=cp
 src/KeyAnim_IsFlag2.cpp	08944850	SNC 1.2.7503.0	-O2 -Xc=cp
 src/KeyAnim_IsFlag4.cpp	08944860	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LayoutBind_Ctor.cpp	089A41EC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutMob_Draw.cpp	088B9D30	SNC 1.2.7503.0	-O2 CPP
+src/LayoutMob_FindPart.cpp	088B9E00	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutMob_GetPart.cpp	088B9E60	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutMob_GetPartColorNamed.c	088BA054	SNC 1.2.7503.0	-O2
+src/LayoutMob_GetPartCount.cpp	088B9DB0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutMob_GetPartImage.cpp	088B9CD0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutMob_GetPartNamed.c	088B9F54	SNC 1.2.7503.0	-O2
+src/LayoutMob_GetPartPosNamed.c	088BA104	SNC 1.2.7503.0	-O2
+src/LayoutMob_SetLayer.cpp	088BA2D0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutMob_SetPartColorNamed.cpp	088BA0BC	SNC 1.2.7503.0	-O2 CPP
+src/LayoutMob_SetPartNamed.c	088B9FDC	SNC 1.2.7503.0	-O2
+src/LayoutMob_ShowPart.cpp	088BA1C8	SNC 1.2.7503.0	-O2 CPP
+src/LayoutMob_ShowPartNamed.cpp	088BA188	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LayoutPart_Ctor.cpp	089A41A8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutRes_CenterScripts.c	088B988C	SNC 1.2.7503.0	-O2
 src/LayoutRes_Find.cpp	088E4740	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LayoutRes_FreeSlot.c	088E4630	SNC 1.2.7503.0	-O2
 src/LayoutRes_Get.c	088E4790	SNC 1.2.7503.0	-O2
+src/LayoutRes_GetScript.c	088B9964	SNC 1.2.7503.0	-O2
 src/LayoutRes_InitTable.cpp	088E4398	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LayoutRes_Load.cpp	088E45B0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LayoutRes_LoadScripts.cpp	088E43D8	SNC 1.2.7503.0	-O2 CPP
 src/LayoutRes_ReturnCopy.c	088E4838	SNC 1.2.7503.0	-O2
 src/LayoutRes_Unload.cpp	088E46E4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutScript_FindPart.cpp	088B9E44	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutScript_GetPart.cpp	088B9EDC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutScript_GetPartCount.cpp	088B9DE4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutScript_GetPartPriority.cpp	088BA344	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutScript_GetPartPriorityNamed.cpp	088BA314	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutScript_SetLayer.cpp	088BA304	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutScript_SetPartPriority.cpp	088BA3C8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutScript_SetPartPriorityNamed.cpp	088BA388	SNC 1.2.7503.0	-O2 -Xc=cp
+src/LayoutScript_ShowPart.cpp	088BA26C	SNC 1.2.7503.0	-O2 CPP
+src/LayoutScript_ShowPartNamed.cpp	088BA22C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LayoutSet_Ctor.cpp	0888C988	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LayoutSet_Dtor.cpp	0888C9C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LayoutSet_Release.c	0888CB38	SNC 1.2.7503.0	-O2
+src/Layout_ApplySwapAlpha.c	088B8E50	SNC 1.2.7503.0	-O2
+src/Layout_ApplySwapMatrix.cpp	088B8C40	SNC 1.2.7503.0	-O2 CPP
+src/Layout_ApplySwapX.cpp	088B8AD0	SNC 1.2.7503.0	-O2 CPP
+src/Layout_ApplySwapY.cpp	088B8B88	SNC 1.2.7503.0	-O2 CPP
+src/Layout_BindSwapAlpha.cpp	088B78D0	SNC 1.2.7503.0	-O2 CPP
+src/Layout_BindSwapMatrix.cpp	088B7868	SNC 1.2.7503.0	-O2 CPP
+src/Layout_BindSwapX.c	088B7804	SNC 1.2.7503.0	-O2
+src/Layout_ClearFade.cpp	088B7FF8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_ClearFlags.cpp	088B87F0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_ClearPartColorOverride.cpp	088B7E54	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_ClearPartColorOverrideNamed.cpp	088B7E9C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_ClearPartFlags.c	088B75CC	SNC 1.2.7503.0	-O2
+src/Layout_ClearPartImage.cpp	088B705C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_ClearPartImageNamed.cpp	088B70A8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_CreateMob.cpp	088B9A04	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_CreateMobFromScript.cpp	088B9A70	SNC 1.2.7503.0	-O2 CPP
 src/Layout_Ctor.cpp	0888CD5C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_Delete.cpp	088B6764	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_DeleteMob.cpp	088B9AD8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_Draw.c	088B6B04	SNC 1.2.7503.0	-O2
+src/Layout_DrawFormattedText.c	088B8540	SNC 1.2.7503.0	-O2
 src/Layout_DrawFrame.c	0893CEF4	SNC 1.2.7503.0	-O2
 src/Layout_DrawPart.cpp	0893E8F4	SNC 1.2.7503.0	-O2 CPP
 src/Layout_DrawPartA.cpp	0893D368	SNC 1.2.7503.0	-O2 CPP
 src/Layout_DrawPartB.cpp	0893DE30	SNC 1.2.7503.0	-O2 CPP
 src/Layout_DrawText.c	088B83FC	SNC 1.2.7503.0	-O2
 src/Layout_DrawTextNamed.cpp	088B825C	SNC 1.2.7503.0	-O2 CPP
+src/Layout_DrawWrappedText.c	088B8670	SNC 1.2.7503.0	-O2
 src/Layout_Dtor.cpp	0888CD84	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_FindFreeBind.cpp	088B8A60	SNC 1.2.7503.0	-O2 CPP
 src/Layout_FindPart.cpp	088B894C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Layout_FindPartPtr.c	088B9F54	SNC 1.2.7503.0	-O2
+src/Layout_FindPartIndex.cpp	088B8908	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetFrame.cpp	088B6CEC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetLayer.cpp	088B8228	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetMob.cpp	088B8A1C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetMobFlags.cpp	088B6D18	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_GetPart.cpp	088B89C8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_GetPartColor.c	088B796C	SNC 1.2.7503.0	-O2
 src/Layout_GetPartColorNamed.cpp	088B79C0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetPartImage.cpp	088B7160	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetPartImageNamed.cpp	088B71A4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetPartInfo.cpp	088B8A24	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetPartInfoConst.cpp	088B88CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_GetPartOffset.c	0893D158	SNC 1.2.7503.0	-O2
+src/Layout_GetPartOffsetNamed.cpp	088B7334	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_GetPartPos.c	088B7740	SNC 1.2.7503.0	-O2
+src/Layout_GetPartPos3.cpp	088B7708	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetPartPriority.cpp	088B8188	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetPartPriorityNamed.cpp	088B81C8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetPartRgbOverride.c	088B7CF0	SNC 1.2.7503.0	-O2
+src/Layout_GetScript.cpp	088B8990	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetScriptConst.cpp	088B89AC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_HasFlags.cpp	088B8838	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_HasPartFlags.cpp	088B7680	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_Init.cpp	088B670C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_InitGlobals.c	088BA7F0	SNC 1.2.7503.0	-O2
+src/Layout_IsFadedOut.cpp	088B8044	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_IsMotionStop.cpp	088B6C88	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_IsMotionStopAt.cpp	088B6CB4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_IsPlaying.cpp	088B6C24	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_IsPlayingMotion.cpp	088B6C50	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_MulPartAlpha.c	088B7BC8	SNC 1.2.7503.0	-O2
+src/Layout_NegatePriorities.cpp	088B887C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_OverridePartColor.c	088B7D88	SNC 1.2.7503.0	-O2
+src/Layout_OverridePartColorNamed.cpp	088B7E14	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_OverridePartRgb.c	088B7C64	SNC 1.2.7503.0	-O2
 src/Layout_PlayMotion.c	088B6B50	SNC 1.2.7503.0	-O2
+src/Layout_ReadPartPos3.cpp	088B76D0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_Release.cpp	088B69F4	SNC 1.2.7503.0	-O2 CPP
+src/Layout_ResetPartOffset.c	088B7418	SNC 1.2.7503.0	-O2
+src/Layout_ResetPartOffsetNamed.cpp	088B73E8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_ResetParts.cpp	088B7938	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_ResetStep.cpp	088B6D98	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_RestorePriorities.cpp	088B88A4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_ReturnScript.cpp	088B9B28	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_ReverseMotion.cpp	088B6D5C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetAllPartOffsets.cpp	088B7470	SNC 1.2.7503.0	-O2 CPP
 src/Layout_SetFlags.cpp	088B87AC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetImageBank.cpp	088B6A88	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetLayer.cpp	088B81F8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetMobPart.c	088B9BB0	SNC 1.2.7503.0	-O2
+src/Layout_SetMobPartImage.cpp	088B9D74	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetMobPartSlot.c	088B9C38	SNC 1.2.7503.0	-O2
 src/Layout_SetPart.cpp	088B6F2C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_SetPartAlpha.c	088B7B20	SNC 1.2.7503.0	-O2
+src/Layout_SetPartAlphaNamed.cpp	088B7B88	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_SetPartColor.cpp	088B79F0	SNC 1.2.7503.0	-O2 CPP
+src/Layout_SetPartColorNamed.cpp	088B7A2C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartFlags.c	088B74E4	SNC 1.2.7503.0	-O2
+src/Layout_SetPartFlagsNamed.cpp	088B758C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartImage.cpp	088B70D8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartImageNamed.cpp	088B7120	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_SetPartNamed.cpp	088B6F70	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartOffset.cpp	088B71E4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartOffset3.cpp	088B7278	SNC 1.2.7503.0	-O2 CPP
+src/Layout_SetPartOffsetNamed.cpp	088B7218	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartPos.cpp	088B779C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartPos3.cpp	088B77D0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartPriority.cpp	088B8108	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartPriorityNamed.cpp	088B8148	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartPulseStep.cpp	088B7ECC	SNC 1.2.7503.0	-O2 CPP
+src/Layout_SetPartPulseStepNamed.cpp	088B7F20	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartRgb.c	088B7A6C	SNC 1.2.7503.0	-O2
+src/Layout_SetPartRgbNamed.cpp	088B7AE0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartScale.cpp	088B8064	SNC 1.2.7503.0	-O2 CPP
+src/Layout_SetPartSlot.cpp	088B6FB0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPartSlotNamed.cpp	088B700C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetPriority.cpp	088B8848	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetScriptFrame.cpp	088B9B60	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetStep.cpp	088B6D84	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SetVar.cpp	088B6AA4	SNC 1.2.7503.0	-O2 CPP
 src/Layout_Setup.cpp	088B67B0	SNC 1.2.7503.0	-O2 CPP
 src/Layout_ShowPart.cpp	088B6E88	SNC 1.2.7503.0	-O2 CPP
+src/Layout_ShowPartImage.cpp	088B6DB4	SNC 1.2.7503.0	-O2 CPP
+src/Layout_ShowPartImageNamed.cpp	088B6E48	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_ShowPartNamed.cpp	088B6EEC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_SkipToEnd.cpp	088B6D34	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_StartFadeOut.cpp	088B7F60	SNC 1.2.7503.0	-O2 CPP
 src/Layout_TryPlayMotion.c	088B6BD0	SNC 1.2.7503.0	-O2
 src/Layout_Update.cpp	088B8F00	SNC 1.2.7503.0	-O2 CPP
 src/LensFlare_Build.c	0894DEF0	SNC 1.2.7503.0	-O2
@@ -1882,6 +2047,10 @@ src/LensFlare_BuildKeys.c	0894DD28	SNC 1.2.7503.0	-O2
 src/LensFlare_BuildQuads.cpp	0894EF4C	SNC 1.2.7503.0	-O2 CPP
 src/LensFlare_GetEndPoint.c	0894DC30	SNC 1.2.7503.0	-O2
 src/LevelData_InitGlobal.cpp	08959998	SNC 1.2.7503.0	-O2 -Xc=cp
+src/ListCursor_Ctor.cpp	088BB8C4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/ListCursor_Dtor.cpp	088BB8EC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/ListCursor_Reset.cpp	088BB918	SNC 1.2.7503.0	-O2 -Xc=cp
+src/ListCursor_Update.cpp	088BB928	SNC 1.2.7503.0	-O2 CPP
 src/ListLink_Ctor.cpp	0890E5AC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ListLink_Dtor.cpp	0890E5BC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ListLink_GetNext.cpp	0899FCC4	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2030,6 +2199,32 @@ src/MenuIndicator_Draw.cpp	0888CEA4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MenuIndicator_Init.c	0888CDD4	SNC 1.2.7503.0	-O2
 src/MenuIndicator_Release.cpp	0888CE4C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MenuIndicator_Update.cpp	0888CE88	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsCirclePressed.cpp	088BB204	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsCrossPressed.cpp	088BB250	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsDownPressed.cpp	088BB3E8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsDownRepeat.cpp	088BB5CC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsLHeld.cpp	088BB740	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsLPressed.cpp	088BB4C0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsLeftPressed.cpp	088BB430	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsLeftRepeat.cpp	088BB648	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsLeftRightPressed.cpp	088BB7E8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsLeftRightShoulderPressed.c	088BB838	SNC 1.2.7503.0	-O2
+src/MenuInput_IsRHeld.cpp	088BB76C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsRPressed.cpp	088BB508	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsRightPressed.cpp	088BB478	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsRightRepeat.cpp	088BB6C4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsSelectPressed.cpp	088BB34C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsSquarePressed.cpp	088BB2F8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsTrianglePressed.cpp	088BB2A4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsUpDownPressed.cpp	088BB798	SNC 1.2.7503.0	-O2 CPP
+src/MenuInput_IsUpPressed.cpp	088BB3A0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_IsUpRepeat.cpp	088BB550	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MenuInput_ScrollList.cpp	088BB03C	SNC 1.2.7503.0	-O2 CPP
+src/MenuInput_SelectLeftRight.cpp	088BAAC4	SNC 1.2.7503.0	-O2 CPP
+src/MenuInput_SelectLeftRightRepeat.cpp	088BAE00	SNC 1.2.7503.0	-O2 CPP
+src/MenuInput_SelectLeftRightShoulder.cpp	088BABA0	SNC 1.2.7503.0	-O2 CPP
+src/MenuInput_SelectUpDown.cpp	088BACA4	SNC 1.2.7503.0	-O2 CPP
+src/MenuInput_SelectUpDownWrap.c	088BAF50	SNC 1.2.7503.0	-O2
 src/Menu_UpdateRowIcons.cpp	0889AC90	SNC 1.2.7503.0	-O2 CPP
 src/MinimapFlags_Add.cpp	088C6070	SNC 1.2.7503.0	-O2 CPP
 src/MinimapFlags_Clear.cpp	088C6044	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2367,6 +2562,7 @@ src/MyRoom_CheckMotionStop.c	088CD960	SNC 1.2.7503.0	-O2
 src/MyRoom_ClearChanged.cpp	088CD814	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MyRoom_Close.cpp	088CD784	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MyRoom_CommitParam.c	088CDEEC	SNC 1.2.7503.0	-O2
+src/MyRoom_CountCostumes.c	088BD28C	SNC 1.2.7503.0	-O2
 src/MyRoom_Ctor.cpp	088D0BA8	SNC 1.2.7503.0	-O2 CPP
 src/MyRoom_Detach.cpp	088CD764	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MyRoom_Draw.cpp	088D0504	SNC 1.2.7503.0	-O2 CPP
@@ -2956,6 +3152,7 @@ src/SeVoice_Shutdown.cpp	08910F84	SNC 1.2.7503.0	-O2 CPP
 src/SeVoice_ThreadMain.cpp	089116C8	SNC 1.2.7503.0	-O2 CPP
 src/SeVoice_UnbindBank.cpp	08911074	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SeVoice_UpdateFinished.c	08911638	SNC 1.2.7503.0	-O2
+src/Se_IsPlaying.cpp	088BBBB0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Se_Play.cpp	088BBB48	SNC 1.2.7503.0	-O2 CPP
 src/Segment_ClosestPoint.cpp	08919BB0	SNC 1.2.7503.0	-O2
 src/Select_Close.cpp	088CB7E8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3058,14 +3255,21 @@ src/ShopState_Ctor.cpp	089A39E8	SNC 1.2.7503.0	-O2 CPP
 src/ShopState_Dtor.cpp	089A3A90	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Shop_ApplyTransaction.cpp	088A878C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Shop_CallState.cpp	089A3ABC	SNC 1.2.7503.0	-O2 CPP
+src/Shop_CanBuyEquip.c	088BCF84	SNC 1.2.7503.0	-O2
+src/Shop_CanBuyItem.c	088BCED4	SNC 1.2.7503.0	-O2
+src/Shop_CanSellEquip.c	088BD140	SNC 1.2.7503.0	-O2
+src/Shop_CanSellItem.cpp	088BD124	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Shop_Close.c	088A5984	SNC 1.2.7503.0	-O2
 src/Shop_CountOwnedEquips.c	088A6A84	SNC 1.2.7503.0	-O2
 src/Shop_CountOwnedItems.c	088A69E4	SNC 1.2.7503.0	-O2
 src/Shop_DrawCenteredText.cpp	088A7E28	SNC 1.2.7503.0	-O2 CPP
 src/Shop_DrawCounter.cpp	088A7D70	SNC 1.2.7503.0	-O2 CPP
 src/Shop_GetInstance.cpp	088A59D4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Shop_GetSoldOutFlag.cpp	088BD080	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Shop_IsPrevState.cpp	089A3CF4	SNC 1.2.7503.0	-O2 CPP
+src/Shop_IsSoldOut.cpp	088BD034	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Shop_IsState.cpp	089A3C7C	SNC 1.2.7503.0	-O2 CPP
+src/Shop_IsStockFull.cpp	088BD0EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Shop_LoadAssets.cpp	088A8BE0	SNC 1.2.7503.0	-O3 CPP
 src/Shop_Open.cpp	088A58FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Shop_PlayCategoryVoice.c	088A7828	SNC 1.2.7503.0	-O2
@@ -3079,6 +3283,7 @@ src/Shop_SelectNext.c	088A5E94	SNC 1.2.7503.0	-O2
 src/Shop_SelectPrev.c	088A60E4	SNC 1.2.7503.0	-O2
 src/Shop_SetParam.cpp	089A3BEC	SNC 1.2.7503.0	-O2 CPP
 src/Shop_SetPhase.cpp	089A3BE4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Shop_SetSoldOut.cpp	088BD0BC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Shop_SetState.cpp	089A3BA4	SNC 1.2.7503.0	-O2 CPP
 src/Shop_SetStateRef.cpp	089A3B24	SNC 1.2.7503.0	-O2 CPP
 src/Shop_StateRefEquals.cpp	089A3C40	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3210,7 +3415,12 @@ src/Status_UpdateSetup.cpp	088B08DC	SNC 1.2.7503.0	-O2 CPP
 src/Str_FindLast.cpp	088E1C10	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Str_InList.cpp	088E0DEC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Surface_Ctor.cpp	088B9400	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Surface_CtorWithImage.c	088B947C	SNC 1.2.7503.0	-O2
+src/Surface_Draw.cpp	088B9680	SNC 1.2.7503.0	-O2 CPP
 src/Surface_Dtor.cpp	088B94F8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Surface_FlipLayer.cpp	088B95F0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Surface_NegateLayer.cpp	088B9600	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Surface_RestoreLayer.cpp	088B9640	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Surface_SetResource.c	088B952C	SNC 1.2.7503.0	-O2
 src/SvtSelectState_Ctor.cpp	089A3754	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SvtSelectState_Dtor.cpp	089A3794	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3292,8 +3502,10 @@ src/Text_CopyBytes.cpp	088E7BC4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Text_Draw.c	088E7C28	SNC 1.2.7503.0	-O2
 src/Text_DrawFontGlyphs.cpp	088EC3C8	SNC 1.2.7503.0	-O2 CPP
 src/Text_DrawFormatted.c	088EBBD4	SNC 1.2.7503.0	-O2
+src/Text_DrawFormattedVec.c	088BA6B0	SNC 1.2.7503.0	-O2
 src/Text_DrawGlyphs.cpp	088EC8B8	SNC 1.2.7503.0	-O2 CPP
 src/Text_DrawTwoColor.c	088E7E88	SNC 1.2.7503.0	-O2
+src/Text_DrawVec.cpp	088BA63C	SNC 1.2.7503.0	-O2 CPP
 src/Text_Expand.cpp	088E9CA8	SNC 1.2.7503.0	-O2 CPP
 src/Text_GetNumberVar.cpp	088E7C10	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Text_HasRuby.c	088BA744	SNC 1.2.7503.0	-O2
@@ -3385,6 +3597,7 @@ src/Tutorial_Dtor.cpp	088B6010	SNC 1.2.7503.0	-O2 CPP
 src/Tutorial_LoadAssets.c	088B629C	SNC 1.2.7503.0	-O2
 src/Tutorial_LoadPack.c	088B61FC	SNC 1.2.7503.0	-O2
 src/Tutorial_RequestPack.cpp	088B5F30	SNC 1.2.7503.0	-O2 CPP
+src/Tutorial_Update.cpp	088B6334	SNC 1.2.7503.0	-O2 CPP
 src/Ui_AreAllDone.cpp	088D9C48	SNC 1.2.7503.0	-O2 -Xc=cp
 src/UvAnimData_Ctor.cpp	0890AC1C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/UvAnimData_Dtor.cpp	0890AC48	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -5895,224 +6108,11 @@ src/func_088B607C.c	088B607C	SNC 1.2.7503.0	-O2
 src/func_088B6170.cpp	088B6170	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6190.cpp	088B6190	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B61D4.cpp	088B61D4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6334.cpp	088B6334	SNC 1.2.7503.0	-O2 CPP
-src/func_088B6A88.cpp	088B6A88	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6AA4.cpp	088B6AA4	SNC 1.2.7503.0	-O2 CPP
-src/func_088B6C24.cpp	088B6C24	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6C50.cpp	088B6C50	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6CEC.cpp	088B6CEC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6D18.cpp	088B6D18	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6D34.cpp	088B6D34	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6D5C.cpp	088B6D5C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6D84.cpp	088B6D84	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6D98.cpp	088B6D98	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6DB4.cpp	088B6DB4	SNC 1.2.7503.0	-O2 CPP
-src/func_088B6E48.cpp	088B6E48	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B6FB0.cpp	088B6FB0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B700C.cpp	088B700C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B705C.cpp	088B705C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B70A8.cpp	088B70A8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B70D8.cpp	088B70D8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7120.cpp	088B7120	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7160.cpp	088B7160	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B71A4.cpp	088B71A4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B71E4.cpp	088B71E4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7218.cpp	088B7218	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7278.cpp	088B7278	SNC 1.2.7503.0	-O2 CPP
-src/func_088B7334.cpp	088B7334	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B7374.c	088B7374	SNC 1.2.7503.0	-O2
-src/func_088B73E8.cpp	088B73E8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7418.c	088B7418	SNC 1.2.7503.0	-O2
-src/func_088B7470.cpp	088B7470	SNC 1.2.7503.0	-O2 CPP
-src/func_088B74E4.c	088B74E4	SNC 1.2.7503.0	-O2
-src/func_088B758C.cpp	088B758C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B75CC.c	088B75CC	SNC 1.2.7503.0	-O2
-src/func_088B7680.cpp	088B7680	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B76D0.cpp	088B76D0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7708.cpp	088B7708	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B779C.cpp	088B779C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B77D0.cpp	088B77D0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7804.c	088B7804	SNC 1.2.7503.0	-O2
-src/func_088B7868.cpp	088B7868	SNC 1.2.7503.0	-O2 CPP
-src/func_088B78D0.cpp	088B78D0	SNC 1.2.7503.0	-O2 CPP
-src/func_088B7A2C.cpp	088B7A2C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7A6C.c	088B7A6C	SNC 1.2.7503.0	-O2
-src/func_088B7AE0.cpp	088B7AE0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7B88.cpp	088B7B88	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7BC8.c	088B7BC8	SNC 1.2.7503.0	-O2
-src/func_088B7C64.c	088B7C64	SNC 1.2.7503.0	-O2
-src/func_088B7CF0.c	088B7CF0	SNC 1.2.7503.0	-O2
-src/func_088B7D88.c	088B7D88	SNC 1.2.7503.0	-O2
-src/func_088B7E14.cpp	088B7E14	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7E54.cpp	088B7E54	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7E9C.cpp	088B7E9C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7ECC.cpp	088B7ECC	SNC 1.2.7503.0	-O2 CPP
-src/func_088B7F20.cpp	088B7F20	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7F60.cpp	088B7F60	SNC 1.2.7503.0	-O2 CPP
-src/func_088B7FF8.cpp	088B7FF8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B8044.cpp	088B8044	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B8064.cpp	088B8064	SNC 1.2.7503.0	-O2 CPP
-src/func_088B8108.cpp	088B8108	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B8148.cpp	088B8148	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B8188.cpp	088B8188	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B81C8.cpp	088B81C8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B81F8.cpp	088B81F8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B8228.cpp	088B8228	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B8540.c	088B8540	SNC 1.2.7503.0	-O2
-src/func_088B8670.c	088B8670	SNC 1.2.7503.0	-O2
-src/func_088B8838.cpp	088B8838	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B8848.cpp	088B8848	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B887C.cpp	088B887C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B88A4.cpp	088B88A4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B88CC.cpp	088B88CC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B8908.cpp	088B8908	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B8990.cpp	088B8990	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B89AC.cpp	088B89AC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B8A1C.cpp	088B8A1C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B8A24.cpp	088B8A24	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B8A60.cpp	088B8A60	SNC 1.2.7503.0	-O2 CPP
-src/func_088B8AD0.cpp	088B8AD0	SNC 1.2.7503.0	-O2 CPP
-src/func_088B8B88.cpp	088B8B88	SNC 1.2.7503.0	-O2 CPP
-src/func_088B8C40.cpp	088B8C40	SNC 1.2.7503.0	-O2 CPP
-src/func_088B8E50.c	088B8E50	SNC 1.2.7503.0	-O2
-src/func_088B947C.c	088B947C	SNC 1.2.7503.0	-O2
-src/func_088B95F0.cpp	088B95F0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9600.cpp	088B9600	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9640.cpp	088B9640	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9680.cpp	088B9680	SNC 1.2.7503.0	-O2 CPP
 src/func_088B97E8.cpp	088B97E8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B97FC.cpp	088B97FC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9808.cpp	088B9808	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9834.cpp	088B9834	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9860.cpp	088B9860	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B988C.c	088B988C	SNC 1.2.7503.0	-O2
-src/func_088B9964.c	088B9964	SNC 1.2.7503.0	-O2
-src/func_088B9A04.cpp	088B9A04	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9A70.cpp	088B9A70	SNC 1.2.7503.0	-O2 CPP
-src/func_088B9AD8.cpp	088B9AD8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9B28.cpp	088B9B28	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9B60.cpp	088B9B60	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9BB0.c	088B9BB0	SNC 1.2.7503.0	-O2
-src/func_088B9C38.c	088B9C38	SNC 1.2.7503.0	-O2
-src/func_088B9CD0.cpp	088B9CD0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9D30.cpp	088B9D30	SNC 1.2.7503.0	-O2 CPP
-src/func_088B9D74.cpp	088B9D74	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9DB0.cpp	088B9DB0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9DE4.cpp	088B9DE4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9E00.cpp	088B9E00	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9E44.cpp	088B9E44	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9E60.cpp	088B9E60	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9EDC.cpp	088B9EDC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B9FDC.c	088B9FDC	SNC 1.2.7503.0	-O2
-src/func_088BA054.c	088BA054	SNC 1.2.7503.0	-O2
-src/func_088BA0BC.cpp	088BA0BC	SNC 1.2.7503.0	-O2 CPP
-src/func_088BA104.c	088BA104	SNC 1.2.7503.0	-O2
-src/func_088BA188.cpp	088BA188	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BA1C8.cpp	088BA1C8	SNC 1.2.7503.0	-O2 CPP
-src/func_088BA22C.cpp	088BA22C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BA26C.cpp	088BA26C	SNC 1.2.7503.0	-O2 CPP
-src/func_088BA2D0.cpp	088BA2D0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BA304.cpp	088BA304	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BA314.cpp	088BA314	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BA344.cpp	088BA344	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BA388.cpp	088BA388	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BA3C8.cpp	088BA3C8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BA63C.cpp	088BA63C	SNC 1.2.7503.0	-O2 CPP
-src/func_088BA6B0.c	088BA6B0	SNC 1.2.7503.0	-O2
-src/func_088BA77C.c	088BA77C	SNC 1.2.7503.0	-O2
-src/func_088BA7C0.cpp	088BA7C0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BA7F0.c	088BA7F0	SNC 1.2.7503.0	-O2
-src/func_088BA844.cpp	088BA844	SNC 1.2.7503.0	-O2 CPP
-src/func_088BA88C.cpp	088BA88C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BA8B8.cpp	088BA8B8	SNC 1.2.7503.0	-O2 CPP
-src/func_088BA9B8.cpp	088BA9B8	SNC 1.2.7503.0	-O2 CPP
-src/func_088BAA6C.cpp	088BAA6C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BAA7C.cpp	088BAA7C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BAA88.cpp	088BAA88	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BAABC.cpp	088BAABC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BAAC4.cpp	088BAAC4	SNC 1.2.7503.0	-O2 CPP
-src/func_088BABA0.cpp	088BABA0	SNC 1.2.7503.0	-O2 CPP
-src/func_088BACA4.cpp	088BACA4	SNC 1.2.7503.0	-O2 CPP
-src/func_088BAE00.cpp	088BAE00	SNC 1.2.7503.0	-O2 CPP
-src/func_088BAF50.c	088BAF50	SNC 1.2.7503.0	-O2
-src/func_088BB03C.cpp	088BB03C	SNC 1.2.7503.0	-O2 CPP
-src/func_088BB204.cpp	088BB204	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB250.cpp	088BB250	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB2A4.cpp	088BB2A4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB2F8.cpp	088BB2F8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB34C.cpp	088BB34C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB3A0.cpp	088BB3A0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB3E8.cpp	088BB3E8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB430.cpp	088BB430	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB478.cpp	088BB478	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB4C0.cpp	088BB4C0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB508.cpp	088BB508	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB550.cpp	088BB550	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB5CC.cpp	088BB5CC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB648.cpp	088BB648	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB6C4.cpp	088BB6C4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB740.cpp	088BB740	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB76C.cpp	088BB76C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB798.cpp	088BB798	SNC 1.2.7503.0	-O2 CPP
-src/func_088BB7E8.cpp	088BB7E8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB838.c	088BB838	SNC 1.2.7503.0	-O2
-src/func_088BB8C4.cpp	088BB8C4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB8EC.cpp	088BB8EC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB918.cpp	088BB918	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BB928.cpp	088BB928	SNC 1.2.7503.0	-O2 CPP
-src/func_088BBBB0.cpp	088BBBB0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BBBCC.cpp	088BBBCC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BBBD8.cpp	088BBBD8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BBBE4.cpp	088BBBE4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BBBEC.cpp	088BBBEC	SNC 1.2.7503.0	-O2 CPP
-src/func_088BBEF0.c	088BBEF0	SNC 1.2.7503.0	-O2
-src/func_088BBF60.cpp	088BBF60	SNC 1.2.7503.0	-O2 CPP
-src/func_088BC09C.c	088BC09C	SNC 1.2.7503.0	-O2
-src/func_088BC174.cpp	088BC174	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC1C0.cpp	088BC1C0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC20C.c	088BC20C	SNC 1.2.7503.0	-O2
-src/func_088BC2AC.c	088BC2AC	SNC 1.2.7503.0	-O2
-src/func_088BC34C.cpp	088BC34C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC3A4.cpp	088BC3A4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC3FC.cpp	088BC3FC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC424.cpp	088BC424	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC44C.c	088BC44C	SNC 1.2.7503.0	-O2
-src/func_088BC498.cpp	088BC498	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC524.cpp	088BC524	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC5B0.cpp	088BC5B0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC5E8.cpp	088BC5E8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC620.cpp	088BC620	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC6CC.cpp	088BC6CC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC738.cpp	088BC738	SNC 1.2.7503.0	-O2 CPP
-src/func_088BC93C.cpp	088BC93C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC954.cpp	088BC954	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BC994.c	088BC994	SNC 1.2.7503.0	-O2
-src/func_088BCA34.cpp	088BCA34	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BCA64.cpp	088BCA64	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BCA94.c	088BCA94	SNC 1.2.7503.0	-O2
 src/func_088BCB10.c	088BCB10	SNC 1.2.7503.0	-O2
-src/func_088BCB64.cpp	088BCB64	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BCB80.cpp	088BCB80	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BCB9C.cpp	088BCB9C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BCBEC.cpp	088BCBEC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BCC3C.c	088BCC3C	SNC 1.2.7503.0	-O2
-src/func_088BCD88.c	088BCD88	SNC 1.2.7503.0	-O2
-src/func_088BCED4.c	088BCED4	SNC 1.2.7503.0	-O2
-src/func_088BCF84.c	088BCF84	SNC 1.2.7503.0	-O2
-src/func_088BD034.cpp	088BD034	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BD080.cpp	088BD080	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BD0BC.cpp	088BD0BC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BD0EC.cpp	088BD0EC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BD124.cpp	088BD124	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BD140.c	088BD140	SNC 1.2.7503.0	-O2
-src/func_088BD1C8.c	088BD1C8	SNC 1.2.7503.0	-O2
-src/func_088BD28C.c	088BD28C	SNC 1.2.7503.0	-O2
 src/func_088BD3BC.cpp	088BD3BC	SNC 1.2.7503.0	-O2 CPP
 src/func_088BD49C.c	088BD49C	SNC 1.2.7503.0	-O2
-src/func_088BD5BC.cpp	088BD5BC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BD5FC.cpp	088BD5FC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BD60C.cpp	088BD60C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BD644.cpp	088BD644	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BD8C0.cpp	088BD8C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088C0220.cpp	088C0220	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088C40B8.cpp	088C40B8	SNC 1.2.7503.0	-O2 -Xc=cp

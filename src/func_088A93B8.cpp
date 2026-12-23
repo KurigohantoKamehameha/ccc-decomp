@@ -5,7 +5,7 @@ struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) {
 struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d; Uc e; };
 struct S { char p[0xB0]; char fB0[0x190]; char lay[0x60]; char l2A0[0xA10]; char seq[0x10]; int state; Req req; char q[0x9C]; const char *fDC0; };
-extern const char *D_08A28F90, *D_08A28F7C; extern int D_08A29338; extern const char D_089BA398[1], D_089BA670[1];
+extern const char *D_08A28F90, *D_08A28F7C; extern int g_LayoutHidden; extern const char D_089BA398[1], D_089BA670[1];
 void Layout_SetPartNamed(void *, const char *, int); void Layout_ClearFlags(void *, int); void Layout_SetFlags(void *, int); void Layout_ResetParts(void *); bool Shop_IsPrevState(void *, const char *); void Layout_PlayMotion(void *, int, int, int); void Shop_SetPhase(void *, int); void FadeRect_FadeIn(void *); void FadeRect_FadeOut(void *); void Shop_SetParam(void *, const Req *); void Layout_SetPartOffsetNamed(void *, const char *, V *); int Layout_GetFrame(void *); void Shop_SelectNext(S *); void Shop_SelectPrev(S *); int Layout_IsMotionStop(void *); int MenuInput_SelectUpDownWrap(int *, int, int); int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(int); void Shop_PlayCategoryVoice(S *); void Shop_SetState(void *, const char *, int);
 }
 inline void Leave(S *s)
@@ -19,15 +19,15 @@ extern "C" void func_088A93B8(S *s)
     switch (s->state) {
     case 0:
         Layout_SetPartNamed(s->lay, D_08A28F90, 0x130001C);
-        Layout_ClearFlags(s->lay, D_08A29338);
-        Layout_SetFlags(s->l2A0, D_08A29338);
+        Layout_ClearFlags(s->lay, g_LayoutHidden);
+        Layout_SetFlags(s->l2A0, g_LayoutHidden);
         Layout_ResetParts(s->lay);
         Req r = s->req;
         if (Shop_IsPrevState(s->seq, D_089BA398)) {
             Layout_PlayMotion(s->lay, 3, 1, 0);
             Shop_SetPhase(s->seq, 1);
         } else {
-            Layout_ClearFlags(s->lay, D_08A29338);
+            Layout_ClearFlags(s->lay, g_LayoutHidden);
             Layout_PlayMotion(s->lay, 0, 1, 0);
             r.v0 = 0;
             r.v1 = 0;

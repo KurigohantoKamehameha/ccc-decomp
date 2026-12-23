@@ -6,7 +6,7 @@ struct Req { int a, b; unsigned char c; Uc d; };
 struct Menu { char p[0x48]; char *f48; };
 struct GS { char p[8]; int f8, fC, f10; };
 struct S { char p[0x50]; char lay[0x60], fB0[0x60], f110[0x30]; char f140[0xC]; char seq[0x10]; int state; Req req; char q[4]; char f170[0x104]; int f274; char r[0x28]; int f2A0, f2A4, f2A8; void (*f2AC)(void); int f2B0, f2B4; unsigned char f2B8, f2B9; };
-extern const char D_089B8EE0[1], D_089B8EC8[1]; extern Menu *g_SystemDialog; extern void *g_Sound; extern GS g_GameState; extern int D_08A29338;
+extern const char D_089B8EE0[1], D_089B8EC8[1]; extern Menu *g_SystemDialog; extern void *g_Sound; extern GS g_GameState; extern int g_LayoutHidden;
 void SaveMenu_SetParam(void *, const Req *); void func_0889B5A8(S *); void SaveMenu_SetPhase(void *, int); int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(int); int func_0889B628(S *); void func_0880779C(unsigned char); int func_0889B5F8(S *); void Layout_PlayMotion(void *, int, int, int); void func_08807AD8(int, int, int); void SaveDialogTask_Request(void *, int); void Se_Play(int); void SaveMenu_SetState(void *, const char *, int); int MenuInput_SelectUpDownWrap(int *, int, int); int SystemDialog_IsBusy(Menu *); int Layout_IsMotionStopAt(void *, int); int SaveDialog_GetMode(void *, int); void ScreenFx_StartFade(int, int, int, int); void Sound_FadeOutStreams(void *, int); int Layout_IsMotionStop(void *); int ScreenFx_IsFadeDone(void); void Sound_StopStream(void *); void MainMenu_ResetAndReleaseEquip(void); void func_0880731C(void); void Field_RequestArea(int, int); int func_08889D70(void); void func_08807360(void); void func_08807464(void); const char *Chunk_Find(void *, int); void func_08873E34(void *, const char *, int); int func_088740EC(void *); int Layout_GetLayer(void *); void *GameFlow_Get(void); void GameFlow_RequestNext(void *); int func_08894760(int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); int func_08894860(void); void func_08894808(void); int func_08894850(void); void Layout_ResetParts(void *);
 }
 inline void Play(S *s, int m, int k) { Layout_PlayMotion(s->lay, m, 1, k); }
@@ -166,7 +166,7 @@ extern "C" void func_0889BD1C(S *s)
         break;
     case 14:
         if (func_08894760(Layout_GetLayer(s->lay)) == 1) {
-            Layout_SetFlags(s->fB0, D_08A29338);
+            Layout_SetFlags(s->fB0, g_LayoutHidden);
             Layout_PlayMotion(s->lay, 3, 1, 0);
             SaveMenu_SetPhase(s->seq, 15);
         } else {
@@ -189,7 +189,7 @@ extern "C" void func_0889BD1C(S *s)
         break;
     case 18:
         if (Layout_IsMotionStop(s->lay)) {
-            Layout_ClearFlags(s->fB0, D_08A29338);
+            Layout_ClearFlags(s->fB0, g_LayoutHidden);
             SaveMenu_SetPhase(s->seq, 1);
         }
         break;

@@ -14,7 +14,7 @@ struct Sel { int a, b, c; bool d, e; Sel(const Sel &o) : a(o.a), b(o.b), c(o.c),
 struct State { char p[0x14]; Sel sel; char q[0xC]; };
 extern "C" {
 void Layout_Setup(Layout *, int, int, int, int, bool);
-extern int D_08A29338;
+extern int g_LayoutHidden;
 extern unsigned int D_089BB8A4;
 void Layout_SetFlags(Layout *, int);
 extern const Part D_089B6C50[1], D_089B6C80[4], D_089B6CAC[1], D_089B6D94[16];
@@ -48,21 +48,21 @@ struct S { char p[0x50]; Layout l50, lB0, l110, l170; Surface s1D0[8], s450[8], 
 extern "C" void func_08883168(S *s)
 {
     Layout_Setup(&s->l50, 0x41F, 0x420, 0x13D, 0, true);
-    Layout_SetFlags(&s->l50, D_08A29338);
+    Layout_SetFlags(&s->l50, g_LayoutHidden);
     for (int i = 0; i < sizeof(D_089B6C50) / sizeof(D_089B6C50[0]); i++)
         Layout_SetPartNamed(&s->l50, D_089B6C50[i].name, D_089B6C50[i].id);
     Layout_Setup(&s->lB0, 0x420, 0x421, 0x13D, 0, true);
-    Layout_SetFlags(&s->lB0, D_08A29338);
+    Layout_SetFlags(&s->lB0, g_LayoutHidden);
     for (int i = 0; i < sizeof(D_089B6C80) / sizeof(D_089B6C80[0]); i++)
         Layout_SetPartNamed(&s->lB0, D_089B6C80[i].name, D_089B6C80[i].id);
     for (int i = 0; i < sizeof(D_08A28AD0) / sizeof(D_08A28AD0[0]); i++)
         Layout_ClearPartImageNamed(&s->lB0, D_08A28AD0[i]);
     Layout_Setup(&s->l110, 0x421, 0x422, 0x13D, 0, true);
-    Layout_SetFlags(&s->l110, D_08A29338);
+    Layout_SetFlags(&s->l110, g_LayoutHidden);
     for (int i = 0; i < sizeof(D_089B6CAC) / sizeof(D_089B6CAC[0]); i++)
         Layout_SetPartNamed(&s->l110, D_089B6CAC[i].name, D_089B6CAC[i].id);
     Layout_Setup(&s->l170, 0x422, 0x423, 0x13D, 0, true);
-    Layout_SetFlags(&s->l170, D_08A29338);
+    Layout_SetFlags(&s->l170, g_LayoutHidden);
     Layout_SetLayer(&s->l170, 1);
     for (int i = 0; i < sizeof(D_089B6D94) / sizeof(D_089B6D94[0]); i++)
         Layout_SetPartNamed(&s->l170, D_089B6D94[i].name, D_089B6D94[i].id);

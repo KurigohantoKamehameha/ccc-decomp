@@ -4,7 +4,7 @@ extern "C" {
 
 typedef int s32;
 typedef signed char s8;
-extern s32 D_08A29338;
+extern s32 g_LayoutHidden;
 void func_0888E974(void *arg0)
 {
   s32 temp_a1;
@@ -19,7 +19,7 @@ void func_0888E974(void *arg0)
     ;
     if (new_var != 0xB)
     {
-      Layout_ClearFlags((void *) (new_var2 + 0x50), D_08A29338);
+      Layout_ClearFlags((void *) (new_var2 + 0x50), g_LayoutHidden);
       Layout_PlayMotion((void *) (new_var2 + 0x50), 9, 1, 0);
     }
   }

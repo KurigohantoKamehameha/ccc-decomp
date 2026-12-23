@@ -6,7 +6,7 @@ typedef bool T;
 struct Info { int a, b, c, d, e; unsigned char f, g, h, i; Info(const Info &o) { a = o.a; b = o.b; c = o.c; d = o.d; e = o.e; f = o.f; g = o.g; h = o.h; i = o.i; } };
 struct Files { char p[0x10]; void *f10; int f14; void *text[5]; int size[5]; };
 struct S { char p[0x170]; char l170[0x60]; char l1D0[0x60]; char seq[0x14]; Info info; char q[0x5C4]; char f820[0x580]; char fDA0[0x800]; char f15A0[0x800]; char f1DA0[0x800]; char f25A0[0x800]; char f2DA0[0x940]; int f36E0; };
-extern Files D_08B65540; extern int D_08A29338;
+extern Files D_08B65540; extern int g_LayoutHidden;
 const char *SgChara_MakeDatPath(S *, int); const char *SgChara_MakeMobPath(S *, int); const char *SgChara_MakeTxbPath(S *, int); const char *SgChara_MakeBinPath(S *, int); const char *SgChara_MakeText1Path(S *, int); const char *SgChara_MakeText2Path(S *, int); const char *SgChara_MakeText3Path(S *, int); const char *SgChara_MakeText4Path(S *, int); const char *SgChara_MakeTextExPath(S *, int);
 void File_Free(void *); void *File_Load(const char *, int, int *, int, int, int); int LayoutRes_Load(const char *, int, int); int ResTable_Add(const char *, int); int TexBank_Load(const char *, int, int); int LayoutRes_CenterScripts(int); void Sg_SetParam(void *, Info *);
 void Layout_Setup(void *, int, int, int, T, T); void Layout_PlayMotion(void *, int, T, T); void Layout_SetAllPartOffsets(void *, Vec2A *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void Layout_TryPlayMotion(void *, int, T, T); void func_0889D348(void *); void *memcpy(void *, const void *, unsigned int);
@@ -62,7 +62,7 @@ extern "C" bool func_088A219C(S *s, int id)
         pos.x = -30.0f;
         pos.y = -11.0f;
         Layout_SetAllPartOffsets(l, &pos);
-        Layout_SetFlags(l, D_08A29338);
+        Layout_SetFlags(l, g_LayoutHidden);
         Layout_TryPlayMotion(l, 6, 1, 0);
         func_0889D348(s->f820);
         memcpy(s->f820, d->f10, d->f14);
@@ -73,7 +73,7 @@ extern "C" bool func_088A219C(S *s, int id)
         if (d->text[4] && d->size[4])
             memcpy(s->f2DA0, d->text[4], d->size[4]);
         s->f36E0 = 1;
-        Layout_ClearFlags(l, D_08A29338);
+        Layout_ClearFlags(l, g_LayoutHidden);
         return 1;
     }
     return 0;

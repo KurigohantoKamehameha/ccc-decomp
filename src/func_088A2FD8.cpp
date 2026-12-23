@@ -12,7 +12,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 extern s32 D_089BB8A4;
-extern s32 D_08A29338;
+extern s32 g_LayoutHidden;
 
 void func_088A2FD8(s32 arg0) {
     s32 temp_s1;
@@ -20,7 +20,7 @@ void func_088A2FD8(s32 arg0) {
     void *var_a1;
 
     temp_s1 = arg0 + 0x50;
-    Layout_ClearFlags(temp_s1, D_08A29338);
+    Layout_ClearFlags(temp_s1, g_LayoutHidden);
     Layout_PlayMotion(temp_s1, 0xC, 1, 0);
     var_a2 = 0;
     var_a1 = arg0 + 0xB0;

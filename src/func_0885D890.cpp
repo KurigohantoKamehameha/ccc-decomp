@@ -7,7 +7,7 @@ extern "C" void func_0884E748(Side *, int);
 struct Side { int w[67]; Side() { func_08850520(this); } ~Side() { func_0884E748(this, 2); } };
 extern "C" {
 extern const char D_089B1798[1], D_089B17A4[1], D_089B17B0[1], D_089B1940[1], D_089B17BC[1], D_089B194C[1], D_089B1934[1], D_089B1964[1];
-extern int D_08A29338;
+extern int g_LayoutHidden;
 void func_08858D4C(BattleHud *);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
 void Layout_SetPartNamed(Layout *, const char *, int);
@@ -34,7 +34,7 @@ extern "C" void func_0885D890(BattleHud *s)
     Layout_ShowPartNamed(&s->l480, D_089B194C, true);
     for (int i = 0; i < 2; i++) {
         if (s->f898[i].d != -1) {
-            Layout_ClearFlags(&s->l480, D_08A29338);
+            Layout_ClearFlags(&s->l480, g_LayoutHidden);
             int id = s->f898[i].a + 0x1F4005C;
             if (i == 0)
                 Layout_SetPartNamed(&s->l480, D_089B1934, id);

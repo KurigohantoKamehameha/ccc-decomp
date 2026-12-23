@@ -7,7 +7,7 @@ struct LocalSurface { char p0[0x28]; int f28; char p2C[0xC]; int f38; char p3C[0
 struct BattleHudView : BattleHud { unsigned char *P7() { return f7CC; }     void Cz(int i) { *(i + f7CC) = 0; }     void Cl(int i) { f7CC[i] = 0; }     void Cm(int i) { f7D4[i] = 0.0f; f7CC[i] = 0; } };
 extern "C" { int LayoutRes_Load(const char *, int, int); int ResTable_Add(const char *, int); int TexBank_Load(const char *, int, int); void FileBuf_Load(void *, const char *); void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, int); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_SetPartPriorityNamed(Layout *, const char *, int); void Layout_ShowPartNamed(Layout *, const char *, bool); void Surface_SetResource(LocalSurface *, int); void Layout_SetPriority(Layout *, int); void Layout_PlayMotion(Layout *, int, int, int); void Layout_Update(Layout *); int Layout_FindPartIndex(Layout *, int); int func_088256C0(int, int); void Layout_ShowPart(Layout *, int, bool); void *memset(void *, int, unsigned int); int func_0884BA5C(void); void Layout_SetPart(Layout *, int, int); void MenuIndicator_Init(Layout *); void Layout_SetLayer(Layout *, int);
 extern const char D_089B1714[1], D_089B171C[1], D_089B1728[1], D_089B1734[1], D_089B1780[1], D_089B178C[1], D_089B17F4[1], D_089B18E4[1], D_089B1928[1], D_089B1934[1], D_089B1958[1], D_089B1964[1], D_089B1974[1], D_089B1994[1], D_089B19BC[1], D_089B19DC[1], D_089B19FC[1], D_089B1A1C[1], D_089B1A3C[1], D_089B1A5C[1], D_089B1A80[1], D_089B1AA0[1], D_089B1AC0[1], D_089B1AE0[1], D_089B1B00[1], D_089B1B24[1], D_089B1B44[1], D_089B1B68[1], D_089B1B8C[1], D_089B1B9C[1], D_089B1BA8[1], D_089B1BB4[1], D_089B1BC0[1], D_089B1BD0[1], D_089B1BE0[1], D_089B1BF0[1], D_089B1C00[1], D_089B1C10[1], D_089B1C20[1], D_089B1C2C[1], D_089B1C38[1], D_089B1C44[1], D_089B1C50[1], D_089B1C5C[1], D_089B1C68[1], D_089B1C74[1], D_089B1C84[1], D_089B1C94[1], D_089B1CA4[1], D_089B1CB4[1], D_089B1CC4[1], D_089B1CD4[1], D_089B1CE4[1], D_089B1CF4[1], D_089B1D04[1], D_089B1D14[1], D_089B1D24[1], D_089B1D34[1], D_089B1D44[1], D_089B1D50[1], D_089B1D5C[1], D_089B1D68[1], D_089B1D78[1], D_089B1D84[1], D_089B1D90[1], D_089B1D9C[1], D_089B1DA8[1], D_089B1DB4[1], D_089B1DB8[1], D_089B1DBC[1], D_089B1DCC[1];
-extern int D_08A285E8[5], D_08A2D690[5], D_08A29338, D_08A286A4; }
+extern int D_08A285E8[5], D_08A2D690[5], g_LayoutHidden, D_08A286A4; }
 extern "C" void func_0885B2B8(BattleHudView *s)
 {
     LayoutRes_Load(D_089B1974, 0x7D0, 1);
@@ -39,9 +39,9 @@ extern "C" void func_0885B2B8(BattleHudView *s)
     Layout_Setup(&s->l240[1], 0x7D7, 0x7D0, 0x1F4, 1, 1);
     Layout_Setup(&s->l3C0, 0x7DB, 0x7D0, 0x1F9, 1, 1);
     Layout_Setup(&s->l420, 0x7DC, 0x7D0, 0x1F4, 1, 1);
-    Layout_SetFlags(&s->l420, D_08A29338);
+    Layout_SetFlags(&s->l420, g_LayoutHidden);
     Layout_Setup(&s->l480, 0x7DD, 0x7D0, 0x1F4, 1, 1);
-    Layout_SetFlags(&s->l480, D_08A29338);
+    Layout_SetFlags(&s->l480, g_LayoutHidden);
     Layout_SetPartNamed(&s->l60, D_089B17F4, 0x1340011);
     Layout_SetPartPriorityNamed(&s->l0, D_089B1B8C, 13);
     Layout_SetPartPriorityNamed(&s->l0, D_089B1B9C, 14);

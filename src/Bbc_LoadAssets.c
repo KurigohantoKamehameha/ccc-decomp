@@ -10,7 +10,7 @@ typedef struct {
 typedef struct StateHandler StateHandler;
 
 extern int ResTable_Add(const char *, int);
-extern unsigned int D_08A29338;
+extern unsigned int g_LayoutHidden;
 extern void Layout_Setup(Layout *, int, int, int, int, int);
 
 typedef struct {
@@ -49,7 +49,7 @@ void Bbc_LoadAssets(Menu *menu)
     case 1: {
         Layout *layout = &menu->layout;
         Layout_Setup(layout, 0x444, 0x444, 0x194, 1, 1);
-        Layout_SetFlags(layout, D_08A29338);
+        Layout_SetFlags(layout, g_LayoutHidden);
         Advice_SetState(&menu->sequence, &D_089B2BC0, 0);
         break;
     }

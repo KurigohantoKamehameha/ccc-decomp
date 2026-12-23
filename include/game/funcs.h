@@ -115,7 +115,7 @@ void Layout_ShowPartNamed(void *, int, unsigned char);
 void Layout_GetPartPos(void *, int, void *);
 int Layout_FindPart(void *, int);
 int Layout_GetPart(void *, int);
-int Layout_FindPartPtr(void *, char *);
+int LayoutMob_GetPartNamed(void *, char *);
 int Text_Measure(char *, int, int);
 unsigned char Text_HasRuby(char *);
 int Se_Play(int);

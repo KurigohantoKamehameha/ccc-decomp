@@ -13,13 +13,13 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 extern s32 D_089BB8A4;
-extern s32 D_08A29338;
+extern s32 g_LayoutHidden;
 
 void func_088A30A0(s32 arg0) {
     u32 var_a2;
     void *var_a1;
 
-    Layout_SetFlags((Layout *)(arg0 + 0x50), D_08A29338);
+    Layout_SetFlags((Layout *)(arg0 + 0x50), g_LayoutHidden);
     var_a2 = 0;
     var_a1 = arg0 + 0xB0;
     do {

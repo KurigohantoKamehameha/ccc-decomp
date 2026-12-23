@@ -14,7 +14,7 @@ typedef struct {
 
 } Menu;
 
-extern unsigned int D_08A29338;
+extern unsigned int g_LayoutHidden;
 extern int Layout_IsMotionStop(Layout *);
 extern int Layout_GetFrame(Layout *);
 extern void Advice_SetPhase(AssetSequence *, int);
@@ -27,7 +27,7 @@ void func_08871BF0(Menu *menu)
     case 0: {
         Layout *layout = &menu->layout;
         Layout_PlayMotion(layout, 0, 1, 0);
-        Layout_ClearFlags(layout, D_08A29338);
+        Layout_ClearFlags(layout, g_LayoutHidden);
         Advice_SetPhase(&menu->sequence, 1);
         break;
     }

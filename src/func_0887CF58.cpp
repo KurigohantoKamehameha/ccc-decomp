@@ -7,7 +7,7 @@ void Layout_ShowPartNamed(Layout *, const char *, int);
 }
 extern "C" {
 struct S { char p[0x50]; Layout lay; char padB0[0x1174]; int group; char q[0xE4]; int state; };
-extern int D_08A29338;
+extern int g_LayoutHidden;
 extern const char *D_08A28A88[2], *D_08A28A90[4];
 int func_0887D65C(S *, int);
 int Layout_IsMotionStopAt(Layout *, int);
@@ -20,7 +20,7 @@ void func_0887CF58(S *s)
 {
     int *cur = &s->group;
     if (s->state == 1) {
-        Layout_ClearFlags(&s->lay, D_08A29338);
+        Layout_ClearFlags(&s->lay, g_LayoutHidden);
         Layout_PlayMotion(&s->lay, 2, 0, 0);
         s->state = 2;
         bool on = func_0887D65C(s, *cur) != 0;
@@ -37,7 +37,7 @@ void func_0887CF58(S *s)
         func_0887D7E0(s);
         s->state = 5;
         Layout_PlayMotion(&s->lay, 1, 1, 0);
-        Layout_ClearFlags(&s->lay, D_08A29338);
+        Layout_ClearFlags(&s->lay, g_LayoutHidden);
         bool on = func_0887D65C(s, *cur) != 0;
         for (unsigned int i = 0; i < 4; i++)
             Layout_ShowPartNamed(&s->lay, D_08A28A90[i], on);
