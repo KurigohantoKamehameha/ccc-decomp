@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/particle.h"
 struct Mtx4 {
     float m[3][4];
     float t[4];
@@ -15,10 +15,7 @@ struct Ctx {
     unsigned char f43;
     float f44;
 };
-struct Obj {
-    char pad00[0x23E];
-    short f23E;
-};
+
 struct Ctx *ParticlePool_GetMatrix(short);
 void func_08998788(struct Vec3 *, float, float, float);
 void Vfpu_Mat4Identity(struct Mtx4 *);
@@ -26,9 +23,9 @@ struct Mtx4 *EffectCamera_GetView(struct Mtx4 *);
 void Vfpu_Mat4Mul(struct Mtx4 *, struct Mtx4 *, struct Mtx4 *);
 void Emitter_ApplyDepthFade(struct Sub *, unsigned char *, float);
 int EffectContext_IsOutsideView(float, float, float, float);
-void func_0894893C(struct Obj *, unsigned char *, float, float, float);
-int Particle_CheckVisibleBillboard(struct Obj *a0, struct Sub *a1, struct Mtx4 *a2, float *a3) {
-    struct Ctx *ctx = ParticlePool_GetMatrix(a0->f23E);
+void func_0894893C(struct Particle *, unsigned char *, float, float, float);
+int Particle_CheckVisibleBillboard(struct Particle *a0, struct Sub *a1, struct Mtx4 *a2, float *a3) {
+    struct Ctx *ctx = ParticlePool_GetMatrix(a0->node);
     struct Mtx4 tmp;
     struct Mtx4 m;
     struct Vec3 p;

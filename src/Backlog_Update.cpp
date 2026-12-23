@@ -1,6 +1,8 @@
+#include "game/mob.h"
+
 struct It { unsigned flags; char p[387]; unsigned char f187; char q[88]; };
 struct N1 { char p[136]; It *it; };
-struct Mob { int flags; N1 *l; };
+
 struct Btn { int held; int pressed; };
 struct Pad { int f0, f4; Btn btn[12]; };
 struct O { char p[72]; Mob *f48; char q[4]; char f50[144]; int e0, fE4, fE8, eC; float fF0, fF4, fF8, fFC; };
@@ -42,15 +44,15 @@ extern "C" void Backlog_Update(O *s)
         if (dir) {
             if (s->fFC <= s->fF8) {
                 s->fF8 = s->fFC;
-                if (s->fFC > 9.0f) s->f48->l->it[4].flags |= 4;
+                if (s->fFC > 9.0f) ((N1 *)s->f48->layout)->it[4].flags |= 4;
             } else {
-                if (s->fFC > 9.0f) s->f48->l->it[4].flags &= ~4;
+                if (s->fFC > 9.0f) ((N1 *)s->f48->layout)->it[4].flags &= ~4;
             }
             if (s->fF8 <= 0.0f) {
                 s->fF8 = 0.0f;
-                if (s->fFC > 9.0f) s->f48->l->it[5].flags |= 4;
+                if (s->fFC > 9.0f) ((N1 *)s->f48->layout)->it[5].flags |= 4;
             } else {
-                if (s->fFC > 9.0f) s->f48->l->it[5].flags &= ~4;
+                if (s->fFC > 9.0f) ((N1 *)s->f48->layout)->it[5].flags &= ~4;
             }
             if ((float)old != s->fF8) {
                 if (dir < 0) func_0889CCBC(s->f50, 1);
@@ -71,8 +73,8 @@ extern "C" void Backlog_Update(O *s)
         return;
     }
     Mob_Update(s->f48);
-    Mob_UpdateParts(s->f48->l, 0, 0, 0);
+    Mob_UpdateParts(((N1 *)s->f48->layout), 0, 0, 0);
     func_0889CC00(s->f50);
-    It *it = &s->f48->l->it[3];
+    It *it = &((N1 *)s->f48->layout)->it[3];
     if (it) func_0889CD60(s->f50, it->f187);
 }

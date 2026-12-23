@@ -214,7 +214,8 @@ def rewrite(text, ptype, tname, header, ctx):
     mine = set(re.findall(r'\b%s\s*[*&]\s*(\w+)' % re.escape(ptype), text))
 
     def chained(m):
-        return m.group(1) and m.string[:m.start()].endswith(('->', '.')) and m.group(1) not in mine
+        line = m.string[m.string.rfind('\n', 0, m.start()) + 1:m.start()]
+        return line.lstrip().startswith('#include') or m.group(1) and m.string[:m.start()].endswith(('->', '.')) and m.group(1) not in mine
     keys = sorted((k for k in ren if ren[k] != k), key=len, reverse=True)
     if keys:
         pat = '|'.join(r'\s*'.join(re.escape(t) for t in re.findall(r'\w+|\W', k)) for k in keys)

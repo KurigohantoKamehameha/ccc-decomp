@@ -1,3 +1,4 @@
-struct S { char pad[0x88]; int n88; int a8C[32]; char p2[0x148 - 0x10C]; int f148; char p3[0x1A0 - 0x14C]; int f1A0; char p4[0x1B0 - 0x1A4]; int f1B0; };
+#include "game/model.h"
+
 extern "C" void* memcpy(void*, const void*, unsigned int);
-extern "C" void Model_CopyAnims(S* d, S* s){ memcpy(d->a8C, s->a8C, 0x80); d->n88 = s->n88; d->f148 = s->f148; d->f1A0 = s->f1A0; d->f1B0 = s->f1B0; }
+extern "C" void Model_CopyAnims(Model* d, Model* s){ memcpy(d->motions, s->motions, 0x80); d->motionCount = s->motionCount; d->uvAnim = s->uvAnim; d->colorAnim = s->colorAnim; d->materialAnim = s->materialAnim; }

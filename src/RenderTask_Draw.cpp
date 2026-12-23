@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/mob_layout.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -11,8 +11,8 @@ typedef struct Tex { char p0[8]; Sub *sub; } Tex;
 typedef struct Img { int f0; int tw, th; int w, h; Tex *tex; } Img;
 typedef struct Cam { float zoom; char p4[0xC]; float x, y; } Cam;
 typedef struct Elem { int flags; int icon; int f8, fC, f10; char p14[0xC]; int cb; char p24[0x14]; float x; char p3C[0x1C]; float y; char p5C[0x1C]; float z; char p7C[0x108]; union { int color; unsigned char c[4]; } u; char p188[0x18]; float mat[16]; } Elem;
-typedef struct Ctx { char p0[0xD0]; int fD0; } Ctx;
-extern int (*D_08A2A178[1])(Ctx *, Elem *);
+
+extern int (*D_08A2A178[1])(MobLayout *, Elem *);
 extern Cam *D_08A297A0;
 extern Mat D_08B69B80;
 void *memcpy(void *, const void *, unsigned int);
@@ -21,7 +21,7 @@ Img *TexBank_GetImage(int);
 void func_08998BD4(Vec4A *, void *, Vec4A *);
 void Gfx_DrawTiledImage(Vtx *, int, int, int, int, int, float, float);
 void Gfx_DrawPoly(Vtx *, int, int, int, int, int, float, float);
-void RenderTask_Draw(Ctx *c, Elem *e) {
+void RenderTask_Draw(MobLayout *c, Elem *e) {
     int r = 0;
     if (e->cb != -1) r = D_08A2A178[e->cb & 0xFFFF](c, e);
     if (!r) {
@@ -47,8 +47,8 @@ void RenderTask_Draw(Ctx *c, Elem *e) {
                 vt[1].u = img->tw; vt[1].v = 0.0f;
                 vt[2].u = 0.0f; vt[2].v = img->th;
                 vt[3].u = img->tw; vt[3].v = img->th;
-                if (img->tex && (img->tex->sub->flags & 1)) Gfx_DrawTiledImage(vt, e->f8, e->fC, e->icon, c->fD0, e->f10, 0.0f, 0.0f);
-                else Gfx_DrawPoly(vt, e->f8, e->fC, e->icon, c->fD0, e->f10, 0.0f, 0.0f);
+                if (img->tex && (img->tex->sub->flags & 1)) Gfx_DrawTiledImage(vt, e->f8, e->fC, e->icon, c->layer, e->f10, 0.0f, 0.0f);
+                else Gfx_DrawPoly(vt, e->f8, e->fC, e->icon, c->layer, e->f10, 0.0f, 0.0f);
             }
         }
     }

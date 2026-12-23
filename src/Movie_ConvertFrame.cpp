@@ -1,18 +1,11 @@
+#include "game/movie_video.h"
+
 extern "C" {
 struct AvcCscInfo {
     int x, y, w, h;
     int pad[4];
 };
-struct Conv {
-    int f0, f4, f8;
-    void *buf;
-    int f10, f14, f18, f1C, f20;
-    int fmt;
-    unsigned int f28;
-    int scale;
-    int f30, f34;
-    void *mpeg;
-};
+
 struct Fade {
     bool on;
     int count;
@@ -21,7 +14,7 @@ extern const float D_08A1D348[];
 extern Fade D_08B6C740;
 extern char D_08ADFDC0[];
 extern const short D_08A1D354[];
-int MovieVideo_GetWindow(Conv *, int *, int *);
+int MovieVideo_GetWindow(MovieVideo *, int *, int *);
 int sceMpegAvcCsc(void *, void *, AvcCscInfo *, int, void *);
 void sceGuStart(int, void *, int);
 void guState_08996E08(int);
@@ -54,13 +47,13 @@ static inline int ClampFloatToInt(const float &v, const int &lo, const int &hi) 
     }
     return r;
 }
-extern "C" int Movie_ConvertFrame(Conv *self, void *src) {
+extern "C" int Movie_ConvertFrame(MovieVideo *self, void *src) {
     float scale = D_08A1D348[self->scale];
     const float half = 0.5f;
     int ret;
     AvcCscInfo rect;
     int ox = (int)(240.0f - scale * 480.0f * half);
-    void *buf = self->buf;
+    void *buf = self->frameBuffer;
     float h = 272.0f * scale;
     int oy = (int)(136.0f - half * h);
     rect.x = 0;
@@ -74,7 +67,7 @@ extern "C" int Movie_ConvertFrame(Conv *self, void *src) {
         guState_08996E08(7);
         sceGuEnable(9);
         sceGuDisable(0x15, 0);
-        switch (self->fmt) {
+        switch (self->pixelFormat) {
         case 0:
             func_08997110(0, 0, 0, 0);
             break;

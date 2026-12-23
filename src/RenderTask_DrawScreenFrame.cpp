@@ -1,13 +1,12 @@
+#include "game/mob_layout.h"
+
 extern "C" {
 typedef struct {
     float u, v;
     unsigned int color;
     float x, y, z;
 } Vtx;
-typedef struct {
-    char pad00[0xD0];
-    int fD0;
-} Obj;
+
 typedef struct {
     char pad00[0x8];
     int f08;
@@ -22,7 +21,7 @@ extern int D_08A2A36C;
 extern void Gfx_DrawPoly(float, float, Vtx *, int, int, int, int, int);
 extern void *func_0888E758(void);
 extern void func_0888E7BC(void *);
-int RenderTask_DrawScreenFrame(Obj *a0, Sub *a1) {
+int RenderTask_DrawScreenFrame(MobLayout *a0, Sub *a1) {
     Vtx v[4];
     if (a1->f187 == 0) {
         return 1;
@@ -45,7 +44,7 @@ int RenderTask_DrawScreenFrame(Obj *a0, Sub *a1) {
         brdG = 0x2800;
         brdR = 0xBC;
     }
-    layer = a0->fD0;
+    layer = a0->layer;
     if (D_08A2A36C >= 0) {
         layer = D_08A2A36C;
     }

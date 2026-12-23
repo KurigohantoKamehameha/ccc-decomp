@@ -1,9 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct {
-    unsigned int f00;
-    void *f04;
-} Mob;
+#include "game/mob.h"
 typedef struct {
     char pad00[0x48];
     int f48;
@@ -41,13 +38,13 @@ static inline void play_se(int id, unsigned char bank) {
 void Select_Update(Obj *s) {
     switch (s->f48) {
     case 0:
-        s->f4C->f00 &= ~1;
+        s->f4C->flags &= ~1;
         Mob_Play(s->f4C, -1, 1, 0);
         s->f48 = 1;
         play_se(0, 0);
         break;
     case 1:
-        if (s->f4C->f00 & 2) {
+        if (s->f4C->flags & 2) {
             s->f48 = 0xA;
         }
         break;
@@ -94,7 +91,7 @@ void Select_Update(Obj *s) {
         }
         break;
     case 0x1E:
-        if (s->f4C->f00 & 2) {
+        if (s->f4C->flags & 2) {
             GameState_Set(0);
             FieldUi_Enable();
             Task_SetEnabled(s, 0);
@@ -102,8 +99,8 @@ void Select_Update(Obj *s) {
         break;
     }
     Mob_Update(s->f4C);
-    RenderTask_UpdateAll(s->f4C->f04);
-    Mob_UpdateParts(s->f4C->f04, 0, 0, 0);
+    RenderTask_UpdateAll(s->f4C->layout);
+    Mob_UpdateParts(s->f4C->layout, 0, 0, 0);
     MenuIndicator_Update(s->f50);
     Select_UpdateLayout(s);
 }

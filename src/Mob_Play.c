@@ -1,4 +1,5 @@
-typedef struct Mob { unsigned int flags; } Mob;
+#include "game/mob.h"
+
 int Mob_StartAnim(Mob *, int, int, int);
 void Mob_SetTime(Mob *, int);
 int Mob_Play(Mob *m, int anim, int frame, int loop)

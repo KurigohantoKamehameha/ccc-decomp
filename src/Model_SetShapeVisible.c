@@ -1,3 +1,5 @@
+#include "game/model.h"
+
 typedef struct Patch {
     unsigned int *cmd;
     unsigned int addr;
@@ -12,34 +14,29 @@ typedef struct Data902 {
     int count;
     Entry902 *entries;
 } Data902;
-typedef struct Obj902 {
-    int pad0;
-    Data902 *data;
-    int pad8[0x7F];
-    Patch *patch;
-} Obj902;
+
 int strcmp(const char *, const char *);
 int sceKernelDcacheWritebackRange(const void *, unsigned int);
-void Model_SetShapeVisible(Obj902 *o, const char *name, unsigned char on) {
+void Model_SetShapeVisible(Model *o, const char *name, unsigned char on) {
     int i;
-    for (i = 0; i < o->data->count; i++) {
-        Entry902 *e = &o->data->entries[i];
+    for (i = 0; i < ((Data902 *)o->data)->count; i++) {
+        Entry902 *e = &((Data902 *)o->data)->entries[i];
         if (!name || strcmp(e->name, name) == 0) {
-            unsigned int *cmd = o->patch[i].cmd;
-            unsigned int flags = o->patch[i].flags;
+            unsigned int *cmd = ((Patch *)o->parts)[i].cmd;
+            unsigned int flags = ((Patch *)o->parts)[i].flags;
             if (!on) {
                 if (!(flags & 1)) {
-                    *cmd++ = 0x10000000 | ((o->patch[i].addr >> 24) & 0xF) << 16;
-                    *cmd = 0x08000000 | (o->patch[i].addr & 0xFFFFFF);
-                    sceKernelDcacheWritebackRange(o->patch[i].cmd, 8);
-                    o->patch[i].flags |= 1;
+                    *cmd++ = 0x10000000 | ((((Patch *)o->parts)[i].addr >> 24) & 0xF) << 16;
+                    *cmd = 0x08000000 | (((Patch *)o->parts)[i].addr & 0xFFFFFF);
+                    sceKernelDcacheWritebackRange(((Patch *)o->parts)[i].cmd, 8);
+                    ((Patch *)o->parts)[i].flags |= 1;
                 }
             } else {
                 if (flags & 1) {
                     *cmd++ = 0x10000000 | ((((unsigned int)cmd + 8) >> 24) & 0xF) << 16;
-                    *cmd = 0x08000000 | (((unsigned int)o->patch[i].cmd + 8) & 0xFFFFFF);
-                    sceKernelDcacheWritebackRange(o->patch[i].cmd, 8);
-                    o->patch[i].flags &= ~1;
+                    *cmd = 0x08000000 | (((unsigned int)((Patch *)o->parts)[i].cmd + 8) & 0xFFFFFF);
+                    sceKernelDcacheWritebackRange(((Patch *)o->parts)[i].cmd, 8);
+                    ((Patch *)o->parts)[i].flags &= ~1;
                 }
             }
         }

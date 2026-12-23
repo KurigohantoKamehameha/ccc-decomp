@@ -1,2 +1,3 @@
-struct O { int a, b; int* f8; };
-extern "C" void MotionSet_SetPak(O* o, int i, int v){ o->f8[i] = v; }
+#include "game/motion_set.h"
+
+extern "C" void MotionSet_SetPak(MotionSet* o, int i, int v){ ((int *)o->paks)[i] = v; }

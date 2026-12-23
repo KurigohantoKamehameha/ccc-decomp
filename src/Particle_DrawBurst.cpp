@@ -1,11 +1,11 @@
 #include "game/vec.h"
-
+#include "game/particle.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
 typedef struct Node { float m[4][4]; unsigned char c[4]; } Node;
-typedef struct Eff { char pad0[0xD4]; float fD4; char padD8[0xC]; float fE4, fE8; char padEC[0x14]; Vec3 size; char pad10C[0x28]; float f134, f138, f13C; char pad140[0xFE]; short node; } Eff;
+
 typedef struct Obj { char pad0[0x28]; int blend; char pad2C[0xA8]; signed char flags; } Obj;
 void Vfpu_Mat4Identity(Mat44A *);
 void Vfpu_Mat4Mul(Mat44A *, Mat44A *, Mat44A *);
@@ -29,7 +29,7 @@ void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 static inline void Set(Vec3WA *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; v->w = 0; }
 static inline void Pos(Vtx *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
-void Particle_DrawBurst(Eff *e, Obj *o) {
+void Particle_DrawBurst(Particle *e, Obj *o) {
     Mat44A m0, m1, m2, world;
     Vec3 size, pos, scr, half;
     Vec3WA at, eye, up;
@@ -41,8 +41,8 @@ void Particle_DrawBurst(Eff *e, Obj *o) {
     Mat44A *view = &m2, *look = &m1; int one = 1, two = 2; float scale = 1.0f; int cnt = 10;
     unsigned int cc;
     float P134, P138, P13C;
-    size = e->size; lim = size.z;
-    a = e->fD4; b = e->fE4; d = e->fE8; P134 = e->f134; P138 = e->f138; P13C = e->f13C;
+    size = e->scale; lim = size.z;
+    a = e->textureTime; b = e->fE4; d = e->fE8; P134 = e->rotation.x; P138 = e->rotation.y; P13C = e->rotation.z;
     if (P134 > 0.0f) a = P134 * 57.29578f;
     if (P138 > 0.0f) b = P138 * 57.29578f;
     if (P13C > 0.0f) d = P13C * 57.29578f;

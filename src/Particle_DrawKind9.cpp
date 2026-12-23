@@ -1,12 +1,12 @@
 #include "game/vec.h"
-
+#include "game/particle.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 typedef struct __attribute__((aligned(16))) Mat { float m[12]; float x, y, z, w; } Mat;
 typedef struct Spr { int r, g, b, a; float x, y, z, u, v; } Spr;
 typedef struct Node { char pad0[0x30]; float x, y, z; char pad3C[0x98]; signed char flags; } Node;
-typedef struct Obj { char pad0[0x100]; float v, u; char pad108[0x58]; unsigned char r, g, b, a; char pad164[0xDA]; short id; } Obj;
+
 Node *ParticlePool_GetMatrix(int);
 void Vfpu_Mat4Identity(Mat *);
 Mat *EffectCamera_GetView(Mat *);
@@ -15,11 +15,11 @@ Mat *EffectCamera_GetProjection(Mat *);
 void Mat4_TransformPoint(Vec3 *, Vec3 *, Mat *);
 void Vfpu_Vec3Scale(Vec3 *, Vec3 *, float);
 void EffectScreen_DrawKind9(Spr *);
-void Particle_DrawKind9(Obj *o, Node *n) {
+void Particle_DrawKind9(Particle *o, Node *n) {
     Spr d;
     float x = 0.0f, y = x, z = y;
     if (o && n) {
-        Node *p = ParticlePool_GetMatrix(o->id);
+        Node *p = ParticlePool_GetMatrix(o->node);
         if (!(n->flags & 0x10)) {
             Mat a, m, b;
             Vec3 v;
@@ -38,7 +38,7 @@ void Particle_DrawKind9(Obj *o, Node *n) {
         } else { x = p->x; y = p->y; z = p->z; }
     }
     {
-        { int r = o->r, g = o->g, b = o->b, a = o->a; float v = o->v, u = o->u; d.r = r; d.g = g; d.b = b; d.a = a; d.x = x; d.y = y; d.z = z; d.v = v; d.u = u; }
+        { int r = o->red, g = o->green, b = o->blue, a = o->alpha; float v = o->scale.x, u = o->scale.y; d.r = r; d.g = g; d.b = b; d.a = a; d.x = x; d.y = y; d.z = z; d.v = v; d.u = u; }
         EffectScreen_DrawKind9(&d);
     }
 }

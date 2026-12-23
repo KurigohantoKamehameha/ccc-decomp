@@ -1,3 +1,5 @@
+#include "game/particle.h"
+
 struct Sub {
     void *f00;
     void *f04;
@@ -12,10 +14,7 @@ struct Sub {
     int f24;
     char *f28;
 };
-struct Node {
-    char pad00[0x23D];
-    signed char f23D;
-};
+
 struct Obj {
     int f00;
     int f04;
@@ -45,14 +44,14 @@ int func_089560B4(int);
 int func_08956144(int);
 int func_089561CC(int);
 struct Res *EffectContext_GetEffect(void);
-struct Node *ParticleList_First(char *);
-struct Node *ParticleList_Next(char *);
-void Particle_PrepareDraw(struct Node *);
-void Particle_CheckVisible(struct Node *, struct Obj *, int);
+struct Particle *ParticleList_First(char *);
+struct Particle *ParticleList_Next(char *);
+void Particle_PrepareDraw(struct Particle *);
+void Particle_CheckVisible(struct Particle *, struct Obj *, int);
 static __inline int HasFlag(struct Res *r) { return ((unsigned int)r->f90 & 0x10) >> 4; }
 void Emitter_PrepareDraw(struct Obj *a0, void *a1) {
     struct Sub *s;
-    struct Node *p;
+    struct Particle *p;
     if (a0->fEA == 0) {
         return;
     }
@@ -81,7 +80,7 @@ void Emitter_PrepareDraw(struct Obj *a0, void *a1) {
     while (p) {
         Particle_PrepareDraw(p);
         Particle_CheckVisible(p, a0, 0);
-        if (p->f23D & 8) {
+        if (p->flags & 8) {
             a0->fF0++;
         }
         p = ParticleList_Next(a0->fE0);

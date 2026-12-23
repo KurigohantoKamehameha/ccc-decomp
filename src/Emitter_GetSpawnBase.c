@@ -1,13 +1,12 @@
 #include "game/vec.h"
-
-typedef struct Q { char p[0x9C]; Vec3 v9C, vA8; } Q;
+#include "game/particle.h"
 typedef struct O { char *k0, *k4; char p8[0x9C - 8]; float f9C; char pA0[0xD5 - 0xA0]; signed char d5; char pD6[2]; short d8; } O;
 typedef struct G { char p0[8]; void *f8; char pC[0xF8 - 0xC]; void *fF8; } G;
-    G *EffectContext_GetEffect(void); unsigned func_089560B4(char *); O *EmitterPool_GetParent(short); void Particle_GetAttachPos(Q *, Vec3 *, O *, void *, int); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *); void Vfpu_Vec3Sub(Vec3 *, Vec3 *, Vec3 *);
+    G *EffectContext_GetEffect(void); unsigned func_089560B4(char *); O *EmitterPool_GetParent(short); void Particle_GetAttachPos(Particle *, Vec3 *, O *, void *, int); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *); void Vfpu_Vec3Sub(Vec3 *, Vec3 *, Vec3 *);
     void EffectCamera_GetBasis(Mat4A *); void EffectCamera_GetEye(Vec3 *); void Mat4_TransformDir(Vec3 *, Vec3 *, Mat4A *); void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *); float Math_DegToRad(float); void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float);
     void Model_GetPosition(void *, Vec3 *); int BoneRef_IsValid(void *); void Bone_LoadPositionOrZero(Vec3 *, void *, int);
 static __inline unsigned char Mode(O *o) { return ((unsigned)(o->d5 & 6)) >> 1; }
-void Emitter_GetSpawnBase(O *o, Vec3 *out, Vec3 *d, Q *q, Vec3 *src)
+void Emitter_GetSpawnBase(O *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src)
 {
     G *g = EffectContext_GetEffect();
     unsigned m = func_089560B4(o->k4);
@@ -21,7 +20,7 @@ void Emitter_GetSpawnBase(O *o, Vec3 *out, Vec3 *d, Q *q, Vec3 *src)
             if (Mode(EmitterPool_GetParent(o->d8))) {
                 Particle_GetAttachPos(q, &t, o, g->f8, o->f9C <= 0.0f);
             } else {
-                Vec3 *w = !(o->f9C <= 0.0f) ? &q->v9C : &q->vA8; t = *w;
+                Vec3 *w = !(o->f9C <= 0.0f) ? &q->position : &q->previousPosition; t = *w;
             }
             Vfpu_Vec3Add(out, &t, src);
         } else {

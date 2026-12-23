@@ -1,6 +1,8 @@
+#include "game/model.h"
+
 struct TexEntry { char pad0[0x20]; int f20; char pad24[0xC]; };
 struct ModelData { int f0, f4; int texCount; TexEntry *tex; char pad10[0x38]; int flags; int f4C; int *resources; };
-struct Model { int f0; ModelData *data; char pad8[0x220]; unsigned char tagged; };
+
 extern "C" {
 int *Model_NewTaggedMemoryOrFail(Model *, int);
 int *Model_NewMemoryOrFail(Model *, int);
@@ -22,31 +24,31 @@ inline void *Clear(int *q, unsigned size)
 extern "C" void Model_CreateTextures(Model *s)
 {
     Holder h;
-    ModelData *m = s->data;
+    ModelData *m = ((ModelData *)s->data);
     if (m && !m->resources) {
         int c;
         int *q;
         c = m->texCount * 4;
-        if (s->tagged) {
+        if (s->useTaggedHeap) {
             h.Size(c);
             int *p = Model_NewTaggedMemoryOrFail(s, c);
-            m = s->data;
+            m = ((ModelData *)s->data);
             c = h.size;
             m->resources = p;
-            m = s->data;
+            m = ((ModelData *)s->data);
             q = m->resources;
         } else {
             h.Size(c);
             int *p = Model_NewMemoryOrFail(s, c);
-            m = s->data;
+            m = ((ModelData *)s->data);
             c = h.size;
             m->resources = p;
-            m = s->data;
+            m = ((ModelData *)s->data);
             q = m->resources;
         }
         if (q) {
             Clear(q, c);
-            m = s->data;
+            m = ((ModelData *)s->data);
         }
         int i;
         int b;
@@ -60,10 +62,10 @@ extern "C" void Model_CreateTextures(Model *s)
                 if (r && !*(int *)((char *)m->resources + c)) {
                     h.Loop(i, b, c);
                     int v = TexBank_CreateResource(r);
-                    m = s->data;
+                    m = ((ModelData *)s->data);
                     c = h.c;
                     *(int *)((char *)m->resources + c) = v;
-                    m = s->data;
+                    m = ((ModelData *)s->data);
                     b = h.b;
                     i = h.i;
                 }

@@ -1,3 +1,5 @@
+#include "game/palette_anim.h"
+
 struct Node { char pad[0xC]; Node* fC; };
-struct Obj { int w[256]; int f400; Node* f404; int f408; Node* f40C; unsigned char b410, b411, b412, b413; float f414; float f418; };
-extern "C" Obj* PaletteAnim_Ctor(Obj* o){ int i; o->f400 = -1; o->f404 = 0; o->f408 = 0; o->f40C = 0; o->b410 = 1; o->b411 = 1; o->b412 = 0; o->b413 = 0xF; o->f418 = 0.1f; o->f414 = 0.0f; for (i = 0; i < 256; i++) o->w[i] = 0; return o; }
+
+extern "C" PaletteAnim* PaletteAnim_Ctor(PaletteAnim* o){ int i; o->f400 = -1; o->savedClut = 0; o->f408 = 0; o->texture = 0; o->row = 1; o->start = 1; o->backwards = 0; o->count = 0xF; o->speed = 0.1f; o->time = 0.0f; for (i = 0; i < 256; i++) o->colors[i] = 0; return o; }

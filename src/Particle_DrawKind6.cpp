@@ -1,15 +1,15 @@
 #include "game/vec.h"
-
+#include "game/particle.h"
 struct D { char p[0x30]; Vec3 pos; int w; unsigned char c[4]; };
-struct A { char p[256]; Vec3 size; char t[574 - 268]; short id; };
+
 struct E { Vec3 *z() { return (Vec3 *)f0; } float *f0; char p[36]; int tex; char q[212 - 44]; signed char flags; };
 extern "C" { D *ParticlePool_GetMatrix(short); void Vfpu_Mat4Identity(Mat4A *); Mat4A *EffectCamera_GetView(Mat4A *); Mat4A *EffectCamera_GetProjection(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *); void Mat4_TransformPoint(Vec3 *, Vec3 *, Mat4A *); void Vfpu_Vec3Scale(Vec3 *, Vec3 *, float); int func_08956180(int); void sceGuBlendFunc(int, int, int, int, int); void EffectScreen_DrawDistortion(Vec3 *, Vec3 *, unsigned, int); }
-extern "C" void Particle_DrawKind6(A *o, E *e)
+extern "C" void Particle_DrawKind6(Particle *o, E *e)
 {
-    Vec3 size = o->size;
+    Vec3 size = o->scale;
     Vec3 scr;
     if ((int)size.x == 0) return;
-    D *d = ParticlePool_GetMatrix(o->id);
+    D *d = ParticlePool_GetMatrix(o->node);
     if (!(e->flags & 0x10)) {
         Mat4A m3, m1, m2;
         Vec3 p;

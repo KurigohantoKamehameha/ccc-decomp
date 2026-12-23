@@ -1,9 +1,11 @@
+#include "game/model.h"
+
 typedef struct Item { char name[0xE0]; short id; char padE2[0xF0 - 0xE2]; } Item;
 typedef struct List { int count; Item *items; } List;
-typedef struct Obj { int f0; List *list; } Obj;
-int Model_FindBoneIndex(Obj *o, int id)
+
+int Model_FindBoneIndex(Model *o, int id)
 {
-    List *l = o->list;
+    List *l = o->data;
     Item *items;
     int i;
     if (l == 0)

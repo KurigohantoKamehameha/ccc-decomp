@@ -1,9 +1,5 @@
 #include "game/funcs.h"
-typedef struct {
-    int f00;
-    char pad04[0x1C];
-    int f20;
-} Mob;
+#include "game/mob.h"
 typedef struct {
     char pad00[0x48];
     Mob *f48;
@@ -49,10 +45,10 @@ extern "C" void Choice_UpdateInput(Menu *a0) {
         a0->fB0 = 1;
         break;
     case 1:
-        if (a0->f48->f20 == 0x700) {
+        if (a0->f48->time == 0x700) {
             PlaySeB(0xF, false);
         }
-        if (a0->f48->f20 >= (a0->fBC << 8) + 0xF00 || (a0->f48->f00 & 2)) {
+        if (a0->f48->time >= (a0->fBC << 8) + 0xF00 || (a0->f48->flags & 2)) {
             a0->fB0 = 10;
         }
         break;
@@ -86,7 +82,7 @@ extern "C" void Choice_UpdateInput(Menu *a0) {
         break;
     }
     case 0x14:
-        if (a0->f48->f00 & 2) {
+        if (a0->f48->flags & 2) {
             a0->fB4 |= 1;
             Task_SetEnabled(a0, 0);
             MenuIndicator_Release(&a0->f50);

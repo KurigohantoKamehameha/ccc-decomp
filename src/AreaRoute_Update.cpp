@@ -1,7 +1,5 @@
-struct Mob {
-    unsigned int flags;
-    void *parts;
-};
+#include "game/mob.h"
+
 struct Area {
     char pad0[0x34];
     unsigned char done;
@@ -45,7 +43,7 @@ extern "C" void AreaRoute_Update(Area *a)
             break;
         }
         Mob_Update(a->mob);
-        Mob_UpdateParts(a->mob->parts, 0, 0, 0);
+        Mob_UpdateParts(a->mob->layout, 0, 0, 0);
         if (a->step == 11) func_088BD8C0(a);
         break;
     }

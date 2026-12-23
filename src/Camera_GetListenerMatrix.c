@@ -1,16 +1,9 @@
 #include "game/vec.h"
-
+#include "game/camera.h"
 typedef struct __attribute__((aligned(16))) {
     Vec4A r0, r1, r2, r3;
 } Mat4V;
-typedef struct {
-    char pad00[0x20];
-    float f20, f24, f28, f2C;
-    float f30, f34, f38, f3C;
-    float f40, f44, f48, f4C;
-    char pad50[0xD0];
-    Mat4V f120;
-} Cam;
+
 extern void func_08998A10(Vec4A *, Vec4A *, Vec4A *);
 extern void func_08998A9C(Vec4A *, Vec4A *);
 extern void func_08998A4C(Vec4A *, Vec4A *, Vec4A *);
@@ -42,7 +35,7 @@ static inline void minv(Mat4V *m) {
     Mat4_Inverse(&r, m);
     *m = r;
 }
-void *Camera_GetListenerMatrix(Cam *cam) {
+void *Camera_GetListenerMatrix(Camera *cam) {
     Vec4A t0;
     Vec4A eye;
     Vec4A at;
@@ -50,23 +43,23 @@ void *Camera_GetListenerMatrix(Cam *cam) {
     Vec4A zAxis;
     Mat4V mat;
     Vec4A xTmp;
-    eye.x = cam->f20;
-    eye.y = cam->f24;
-    eye.z = cam->f28;
+    eye.x = cam->eye.x;
+    eye.y = cam->eye.y;
+    eye.z = cam->eye.z;
     eye.w = 1.0f;
-    at.x = cam->f30;
-    at.y = cam->f34;
-    at.z = cam->f38;
+    at.x = cam->target.x;
+    at.y = cam->target.y;
+    at.z = cam->target.z;
     at.w = 1.0f;
-    up.x = cam->f40;
-    up.y = cam->f44;
-    up.z = cam->f48;
+    up.x = cam->up.x;
+    up.y = cam->up.y;
+    up.z = cam->up.z;
     up.w = 1.0f;
     zAxis = vnorm((t0 = vsub(&at, &eye), &t0));
     func_08998A4C(&xTmp, &up, &zAxis);
     build_axes(&mat, &xTmp, &zAxis);
     mat.r3 = eye;
     minv(&mat);
-    memcpy(&cam->f120, &mat, 0x40);
-    return &cam->f120;
+    memcpy(((Mat4V *)&cam->listenerMatrix), &mat, 0x40);
+    return ((Mat4V *)&cam->listenerMatrix);
 }

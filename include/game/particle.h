@@ -1,0 +1,60 @@
+#ifndef GAME_PARTICLE_H
+#define GAME_PARTICLE_H
+
+#include "game/vec.h"
+
+typedef struct Particle {
+    Mat4 matrix;
+    char pad40[0x40];
+    Vec4 quaternion;
+    Vec3 origin;
+    Vec3 position;
+    Vec3 previousPosition;
+    Vec3 velocity;
+    char padC0[0x8];
+    short texture;
+    short previousTexture;
+    char padCC[0x8];
+    float textureTime;
+    float textureStep;
+    char padDC[0x8];
+    float fE4;
+    float fE8;
+    char padEC[0x14];
+    Vec3 scale;
+    char pad10C[0xC];
+    float speed;
+    char pad11C[0x18];
+    Vec3 rotation;
+    char pad140[0x10];
+    float f150;
+    float f154;
+    float f158;
+    char pad15C[0x4];
+    unsigned char red;
+    unsigned char green;
+    unsigned char blue;
+    unsigned char alpha;
+    char pad164[0x14];
+    Vec3 force;
+    float f184;
+    float f188;
+    char pad18C[0x4];
+    char f190[8];
+    Vec3 offset;
+    void *model;
+    int f1A8;
+    float time;
+    float timeScale;
+    float delay;
+    float f1B8;
+    char pad1BC[0x80];
+    signed char state;
+    signed char flags;
+    short node;
+    short next;
+    short parent;
+    char pad244[0xC];
+} Particle;
+
+#endif

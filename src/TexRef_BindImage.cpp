@@ -1,3 +1,5 @@
+#include "game/tex_ref.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -13,17 +15,17 @@ struct TexInfo {
     unsigned int flags;
 };
 struct TexHolder { int f0, f4; struct TexInfo *info; };
-struct Obj { unsigned int flags; char pad[0x10]; struct TexHolder *holder; };
+
 extern int D_08A29758;
 void func_08997110(int, int, int, int);
 void func_0899728C(int, int, int, int, void *);
 int sceGeEdramGetAddr(void);
 void *PrimFilter_GetBuffer(void);
-void TexRef_BindImage(struct Obj *o) {
+void TexRef_BindImage(struct TexRef *o) {
     if (o->flags & 4) {
-        if (!(o->holder->info->flags & 1)) {
-            func_08997110(o->holder->info->f0, 0, 0, o->holder->info->f2);
-            func_0899728C(0, o->holder->info->f4, o->holder->info->f6, o->holder->info->f8, o->holder->info->f10);
+        if (!(((struct TexHolder *)o->texture)->info->flags & 1)) {
+            func_08997110(((struct TexHolder *)o->texture)->info->f0, 0, 0, ((struct TexHolder *)o->texture)->info->f2);
+            func_0899728C(0, ((struct TexHolder *)o->texture)->info->f4, ((struct TexHolder *)o->texture)->info->f6, ((struct TexHolder *)o->texture)->info->f8, ((struct TexHolder *)o->texture)->info->f10);
         }
     } else if (o->flags & 2) {
         int vram = sceGeEdramGetAddr();

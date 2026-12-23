@@ -1,9 +1,5 @@
-typedef struct {
-    int f00;
-    void *f04;
-    char pad08[0x18];
-    int f20;
-} Mob;
+#include "game/mob.h"
+
 typedef struct {
     char pad00[0x34];
     unsigned char f34;
@@ -55,13 +51,13 @@ extern "C" void Beginning_Update(Beginning *a0) {
             break;
         }
         case 11:
-            if (a0->f48->f00 & 2) {
+            if (a0->f48->flags & 2) {
                 Mob_Play(a0->f48, -1, 7, 0);
                 a0->f50 = 12;
             }
             break;
         case 12:
-            if (a0->f48->f00 & 2) {
+            if (a0->f48->flags & 2) {
                 Mob_Play(a0->f48, -1, 9, 0);
                 a0->f50 = 13;
                 PlaySeB(0x1BA, false);
@@ -70,19 +66,19 @@ extern "C" void Beginning_Update(Beginning *a0) {
         case 13: {
             int s1 = Mob_GetLength(a0->f48);
             if (s1 != 0) {
-                int s2 = a0->f48->f20 / 256;
+                int s2 = a0->f48->time / 256;
                 int s3 = Beginning_GetRemainingCount(a0, func_08805944() - 1);
                 int d = Beginning_GetRemainingCount(a0, func_08805944()) - s3;
                 Hud_SetRemainingDigits(a0, (int)((float)s3 + ((float)d / (float)s1) * (float)s2));
             }
-            if (a0->f48->f00 & 2) {
+            if (a0->f48->flags & 2) {
                 Mob_Play(a0->f48, -1, 8, 0);
                 a0->f50 = 14;
             }
             break;
         }
         case 14:
-            if (a0->f48->f00 & 2) {
+            if (a0->f48->flags & 2) {
                 a0->f34 = 1;
                 a0->f4C = 20;
                 return;
@@ -90,7 +86,7 @@ extern "C" void Beginning_Update(Beginning *a0) {
             break;
         }
         Mob_Update(a0->f48);
-        Mob_UpdateParts(a0->f48->f04, 0, 0, 0);
+        Mob_UpdateParts(a0->f48->layout, 0, 0, 0);
         break;
     }
 }

@@ -1,4 +1,5 @@
-typedef struct Mob { int flags; void *model; } Mob;
+#include "game/mob.h"
+
 typedef struct Talk {
     char pad00[0x4C];
     Mob *mob;
@@ -40,7 +41,7 @@ extern "C" void DungeonLog_Update(Talk *s)
         s->state++;
     case 1:
         Mob_Update(s->mob);
-        Mob_UpdateParts(s->mob->model, 0, 0, 0);
+        Mob_UpdateParts(s->mob->layout, 0, 0, 0);
         if (s->mob->flags & 2) {
             s->timer = 0;
             s->state++;
@@ -94,7 +95,7 @@ extern "C" void DungeonLog_Update(Talk *s)
     }
     case 3:
         Mob_Update(s->mob);
-        Mob_UpdateParts(s->mob->model, 0, 0, 0);
+        Mob_UpdateParts(s->mob->layout, 0, 0, 0);
         if (s->mob->flags & 2) {
             s->state = 0;
             s->f13B0 = 0;

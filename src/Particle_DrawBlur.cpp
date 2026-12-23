@@ -1,16 +1,8 @@
 #include "game/vec.h"
-
+#include "game/particle.h"
 extern "C" {
 
-typedef struct {
-    char pad00[0x100];
-    Vec3 f100;
-    char pad10C[0x54];
-    unsigned char f160;
-    unsigned char f161;
-    unsigned char f162;
-    unsigned char f163;
-} Obj0;
+
 typedef struct {
     char pad00[0x20];
     void *f20;
@@ -45,7 +37,7 @@ extern void sceGuBlendFunc(int, int, int, unsigned int, unsigned int);
 extern float func_08956118(void *);
 extern float func_08956120(void *);
 extern void EffectScreen_DrawZoomBlur(Params *);
-void Particle_DrawBlur(Obj0 *a, Obj1 *b) {
+void Particle_DrawBlur(Particle *a, Obj1 *b) {
     if (!b || !a) {
         return;
     }
@@ -63,11 +55,11 @@ void Particle_DrawBlur(Obj0 *a, Obj1 *b) {
     Vec2 *pv2 = &v2;
     int x0 = (int)v2.x;
     int x1 = (int)(v2.y + v2.x);
-    int c0 = a->f160;
-    int c1 = a->f161;
-    int c2 = a->f162;
-    int c3 = a->f163;
-    int id = b->fA0; Vec3 v3 = a->f100;
+    int c0 = a->red;
+    int c1 = a->green;
+    int c2 = a->blue;
+    int c3 = a->alpha;
+    int id = b->fA0; Vec3 v3 = a->scale;
     Vec3 *pv3 = &v3;
     float px = v3.x;
     float py = v3.y;

@@ -1,14 +1,16 @@
+#include "game/model.h"
+
 typedef struct Ent { char pad[0xA0]; int link; char pad2[0x3C]; short id; char pad3[0xE]; } Ent;
 typedef struct List { int n; Ent *ent; } List;
-typedef struct Obj { int pad; List *list; } Obj;
+
 typedef struct Hit { Ent *e; int i; } Hit;
-int Model_FindChildBones(Obj *o, Ent *e, Hit *out, int *cnt)
+int Model_FindChildBones(Model *o, Ent *e, Hit *out, int *cnt)
 {
     List *l;
     Ent *ents;
     int n, i;
     *cnt = 0;
-    l = o->list;
+    l = o->data;
     ents = l->ent;
     n = l->n;
     if (ents == 0) return 0;

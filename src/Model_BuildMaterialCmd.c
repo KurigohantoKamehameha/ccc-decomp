@@ -1,12 +1,14 @@
+#include "game/tex_ref.h"
+
 #define GE(op, v) ((op) << 24 | ((v) & 0xFFFFFF))
 #define GEI(op, v) ((op) << 24 | (v))
 typedef struct Mat { char pad[0x20]; unsigned int diffuse; unsigned int specular; char pad28[4]; int tex; unsigned int flags; char pad34[8]; } Mat;
-typedef struct Tex { char pad[0x18]; } Tex;
+
 typedef struct Model { char pad[0x14]; Mat *mats; } Model;
-typedef struct Obj { unsigned int flags; Model *model; char pad8[0x140 - 8]; Tex *texs; } Obj;
+typedef struct Obj { unsigned int flags; Model *model; char pad8[0x140 - 8]; TexRef *texs; } Obj;
 typedef union GeFloat { float f; unsigned int u; } GeFloat;
-unsigned int *TexRef_WriteImageCmds(Tex *, unsigned int *, int);
-unsigned int *TexRef_WriteClutCmds(Tex *, unsigned int *);
+unsigned int *TexRef_WriteImageCmds(TexRef *, unsigned int *, int);
+unsigned int *TexRef_WriteClutCmds(TexRef *, unsigned int *);
 unsigned int *Model_BuildMaterialCmd(Obj *o, unsigned int *p, int idx)
 {
     Mat *m = &o->model->mats[idx];

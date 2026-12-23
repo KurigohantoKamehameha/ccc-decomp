@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/model.h"
 struct __attribute__((aligned(16))) M2 { float m[2][2]; };
 union Color { int rgba; struct { unsigned char r, g, b, a; }; };
 struct Tween { int mode, time, dur, fC; Vec2WA cur, from, to, step; float afrom, ato, astep, acur; };
@@ -7,7 +7,7 @@ struct ColorTween { int mode, time, dur; Color cur, from, to, step; };
 struct Anim { char pad0[0x10]; Tween move; Vec2 pos; char pad78[8]; ColorTween color; };
 struct Slot { int f0, f4; Anim *anim; int fC; };
 struct Mdl { char pad0[0x10]; int numMats; };
-struct Obj { int flags; Mdl *mdl; char pad8[0x208]; Slot *mats; };
+
 extern "C" {
 Vec2WA func_089986A8(const Vec2WA *, const Vec2WA *);
 Vec2WA func_089986D0(const Vec2WA *, const Vec2WA *);
@@ -15,7 +15,7 @@ Vec2WA func_08998730(const Vec2WA *, float);
 void func_08998ACC(M2 *);
 void sceVfpuMatrix2RotZ(M2 *, const M2 *, float);
 void func_08998AEC(Vec2 *, const M2 *, const Vec2 *);
-void Model_UpdateMaterialTweens(Obj *);
+void Model_UpdateMaterialTweens(Model *);
 }
 inline Vec2WA Add(const Vec2WA &a, const Vec2WA &b) { Vec2WA r = func_089986A8(&a, &b); return r; }
 inline Vec2WA Sub(const Vec2WA &a, const Vec2WA &b) { Vec2WA r = func_089986D0(&a, &b); return r; }
@@ -28,10 +28,10 @@ inline Vec2WA &operator+=(Vec2WA &a, const Vec2WA &b) { a = Add(a, b); return a;
 #define STEP(k) c->cur.k += c->step.k;
 #define WRAPC(k) if (c->cur.k <= c->from.k) c->cur.k += c->to.k - c->from.k; if (c->cur.k > c->to.k) c->cur.k += c->from.k - c->to.k;
 #define WRAPF(v, lo, hi) if (v <= lo) v += hi - lo; if (v > hi) v += lo - hi;
-void Model_UpdateMaterialTweens(Obj *o) {
+void Model_UpdateMaterialTweens(Model *o) {
     if (!(o->flags & 0x400)) return;
-    for (int i = 0; i < o->mdl->numMats; i++) {
-        Anim *anim = o->mats[i].anim;
+    for (int i = 0; i < ((Mdl *)o->data)->numMats; i++) {
+        Anim *anim = ((Slot *)o->materials)[i].anim;
         if (!anim) continue;
         Tween *tw = &anim->move;
         if (tw->mode) {

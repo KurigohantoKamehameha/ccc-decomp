@@ -1,17 +1,17 @@
 #include "game/vec.h"
-
+#include "game/tex_ref.h"
 extern "C" {
 typedef struct Mat { char pad[0x20]; unsigned int diffuse, specular; char pad28[4]; int tex; char pad30[0xC]; } Mat;
-typedef struct Tex { char pad[0x18]; } Tex;
+
 typedef struct Name { char s[0x30]; } Name;
 typedef struct Model { char pad[0xC]; Name *names; int count; Mat *mats; } Model;
 typedef struct Over { char pad[0x70]; float u, v; char pad78[0x14]; union { unsigned int color; unsigned char ch[4]; } c; } Over;
 typedef struct Slot { int f0; int flags; Over *over; int fC; } Slot;
-typedef struct Obj { int flags; Model *model; char pad8[0x140 - 8]; Tex *texs; unsigned char alpha; char p145[3]; int uvAnim; float uvTime; char p150[0x50]; int colAnim; float colTime; char p1A8[8]; int texAnim; float texTime; char p1B8[0x28]; unsigned char r, g, b; char p1E3[0x2D]; Slot *slots; } Obj;
+typedef struct Obj { int flags; Model *model; char pad8[0x140 - 8]; TexRef *texs; unsigned char alpha; char p145[3]; int uvAnim; float uvTime; char p150[0x50]; int colAnim; float colTime; char p1A8[8]; int texAnim; float texTime; char p1B8[0x28]; unsigned char r, g, b; char p1E3[0x2D]; Slot *slots; } Obj;
 typedef union GeFloat { float f; unsigned int u; } GeFloat;
-unsigned int *TexRef_WriteImageCmds(Tex *, unsigned int *, int);
-unsigned int *TexRef_WriteClutCmds(Tex *, unsigned int *);
-void TexRef_SetTexture(Tex *, int);
+unsigned int *TexRef_WriteImageCmds(TexRef *, unsigned int *, int);
+unsigned int *TexRef_WriteClutCmds(TexRef *, unsigned int *);
+void TexRef_SetTexture(TexRef *, int);
 void ColorAnim_WriteColor(int, int, unsigned int *, float);
 int UvAnimData_GetMatrix(int, int, Mat44A *, float);
 int MaterialAnim_GetValue(int, Name *, int *, float);

@@ -1,15 +1,15 @@
 #include "game/vec.h"
-
+#include "game/mob_layout.h"
 extern "C" { void *memcpy(void *, const void *, unsigned); void *memset(void *, int, unsigned); void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *); void func_08998CAC(Mat4A *, Mat4A *, Vec4A *); void sceVfpuMatrix4RotX(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotZ(Mat4A *, Mat4A *, float); }
 struct Row { float a; int b, c, d, e; unsigned f14; };
 struct Tr { float a, b; int p[6]; };
 struct Sc { float a, b; int p[2]; unsigned fl; int q[2]; };
 struct It { unsigned flags; int f4; char p8[12]; int f14; char p18[8]; int f20; int f24, f28, f2C, f30; Tr tr[3]; Sc sc[3]; Sc ro[3]; Row rows[3]; int f184; char p188[24]; Mat4A mat; };
 struct Kf { int f0; float f4, f8, fC, f10, f14, f18, f1C; int f20, f24, f28, f2C, f30; };
-struct Ly { int f0; char p4[76]; Kf *f50; char p54[48]; int n; It *it; char p8c[4]; Mat4A f90; };
+
 inline void Scale(Mat4A *o, Mat4A *a, Vec4A *v) { Mat4A q; Vfpu_Mat4Identity(&q); q.m[0] = v->x; q.m[5] = v->y; q.m[10] = v->z; Vfpu_Mat4Mul(o, a, &q); }
-extern "C" int Layout_GetPartOffset(Ly *, int, It *, float *, float *, float *);
-extern "C" void RenderTask_BuildMatrix(Ly *l, int i, It *it, Mat4A *par)
+extern "C" int Layout_GetPartOffset(MobLayout *, int, It *, float *, float *, float *);
+extern "C" void RenderTask_BuildMatrix(MobLayout *l, int i, It *it, Mat4A *par)
 {
     Vec4A v;
     Mat4A m;
@@ -54,12 +54,12 @@ extern "C" void RenderTask_BuildMatrix(Ly *l, int i, It *it, Mat4A *par)
     }
     if (it->f14 != -1) {
         Mat4A c;
-        It *p = &l->it[it->f14];
+        It *p = &((It *)l->parts)[it->f14];
         memcpy(&c, &p->mat, 0x40);
         Vfpu_Mat4Mul(&m, &c, &m);
-    } else if ((l->f0 & 4) && !(it->flags & 0x40)) {
+    } else if ((l->flags & 4) && !(it->flags & 0x40)) {
         Mat4A c;
-        memcpy(&c, &l->f90, 0x40);
+        memcpy(&c, ((Mat4A *)&l->matrix), 0x40);
         Vfpu_Mat4Mul(&m, &c, &m);
     }
     memcpy(&it->mat, &m, 0x40);

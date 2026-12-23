@@ -1,13 +1,15 @@
+#include "game/mob_layout.h"
+
 typedef struct Item { char p0[0x10]; int pri; char p14[0x173]; unsigned char alpha; char p188[0x48]; float x, y; char p1D8[8]; } Item;
-typedef struct Lay { char p0[0x88]; Item *it; char p8C[0x44]; int layer; } Lay;
-typedef struct Res { int f0; Lay *lay; } Res;
+
+typedef struct Res { int f0; MobLayout *lay; } Res;
 typedef struct Log { int head; int cap; int count; int fC; int font; char *text[1]; } Log;
 typedef struct Bar { char p[0x90]; } Bar;
 typedef struct Backlog { char p0[0x48]; Res *res; int f4C; Bar bar; Log *log; int fE4; int state; char pEC[8]; float scroll, offset; } Backlog;
 typedef struct Rect { int x, y, w, h; } Rect;
 extern "C" {
 int Field_HasFlag(int);
-void Mob_Draw(Lay *, int, float, float);
+void Mob_Draw(MobLayout *, int, float, float);
 int GfxCmd_PushScissor(Rect *, int, int, float, float);
 int Text_Parse(char *, int, int, int, int, int *, int *, int, int, int *, int);
 char *TextBuf_Reserve(int);
@@ -34,9 +36,9 @@ void Backlog_Draw(Backlog *o)
             int state, row, n, i;
             unsigned int color;
             o->res->lay->layer = layer;
-            { int zero = 0; o->res->lay->it->pri = zero; }
+            { int zero = 0; ((Item *)o->res->lay->parts)->pri = zero; }
             Mob_Draw(o->res->lay, 0, 0.0f, 0.0f);
-            item = o->res->lay->it + 3;
+            item = ((Item *)o->res->lay->parts) + 3;
             text = o->log->text;
             name = text + o->log->cap;
             rect.x = 0;

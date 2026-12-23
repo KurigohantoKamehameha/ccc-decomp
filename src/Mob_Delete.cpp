@@ -1,4 +1,4 @@
 #include "game/funcs.h"
-struct O { int flags; int f4; void* f8; int pad[4]; void* f1C; };
+#include "game/mob.h"
 extern "C" void Mem_FreeHeap3(void*);
-extern "C" void Mob_Delete(O* o){ if (o) { if (o->f1C) Mem_FreeHeap3(o->f1C); if (!(o->flags & 0x10) && o->f8) Mem_FreeHeap3(o->f8); Mem_Free(o); } }
+extern "C" void Mob_Delete(Mob* o){ if (o) { if (o->packs) Mem_FreeHeap3(o->packs); if (!(o->flags & 0x10) && o->keys) Mem_FreeHeap3(o->keys); Mem_Free(o); } }

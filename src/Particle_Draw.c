@@ -1,10 +1,12 @@
+#include "game/particle.h"
+
 typedef struct X { char p[0xA8]; int kind; } X;
-typedef struct O { char p[0x23D]; signed char flags; } O;
-void Particle_DrawQuad(O *, X *, int);
-void Particle_DrawPoint(O *, X *, int);
-void Particle_DrawModel(O *, X *, int);
-void Particle_DrawTrail(O *, X *, int);
-void Particle_Draw(O *o, X *x, int a)
+
+void Particle_DrawQuad(Particle *, X *, int);
+void Particle_DrawPoint(Particle *, X *, int);
+void Particle_DrawModel(Particle *, X *, int);
+void Particle_DrawTrail(Particle *, X *, int);
+void Particle_Draw(Particle *o, X *x, int a)
 {
     if (o->flags & 8) {
         switch (x->kind) {

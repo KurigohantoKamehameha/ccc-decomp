@@ -1,19 +1,15 @@
 #include "game/vec.h"
-
+#include "game/mob_layout.h"
 extern "C" {
 
 typedef struct {
     int f00;
     char pad04[0x1DC];
 } Part;
-typedef struct {
-    char pad00[0x84];
-    int f84;
-    Part *f88;
-} Mob;
+
 typedef struct {
     int f00;
-    Mob *f04;
+    MobLayout *f04;
 } Holder;
 typedef struct {
     char pad00[0x48];
@@ -27,8 +23,8 @@ typedef struct {
 } Obj;
 extern const char *D_08A29554[1];
 extern char D_089BCD20[1];
-extern int Mob_FindPart(Mob *, const char *);
-extern void Mob_SetPartOffset(Mob *, int, Vec3A *);
+extern int Mob_FindPart(MobLayout *, const char *);
+extern void Mob_SetPartOffset(MobLayout *, int, Vec3A *);
 extern void Choice_PositionCursor(Obj *);
 extern void Task_SetEnabled(Obj *, int);
 extern void MenuIndicator_Init(void *);
@@ -38,17 +34,17 @@ void Choice_SetupParts(Obj *s0, int s1) {
     for (int zi = 0; zi < s0->fBC; zi++) {
         int idx = Mob_FindPart(s0->f48->f04, D_08A29554[zi]);
         if (idx >= 0) {
-            s0->f48->f04->f88[idx].f00 = s0->f48->f04->f88[idx].f00 & ~4;
+            ((Part *)s0->f48->f04->parts)[idx].f00 = ((Part *)s0->f48->f04->parts)[idx].f00 & ~4;
         }
     }
     for (int zi = s0->fBC; zi < 6; zi++) {
         int idx = Mob_FindPart(s0->f48->f04, D_08A29554[zi]);
         if (idx >= 0) {
-            s0->f48->f04->f88[idx].f00 |= 4;
+            ((Part *)s0->f48->f04->parts)[idx].f00 |= 4;
         }
     }
     int root = Mob_FindPart(s0->f48->f04, D_089BCD20);
-    for (int zi = 0; zi < s0->f48->f04->f84; zi++) {
+    for (int zi = 0; zi < s0->f48->f04->count; zi++) {
         if (root == zi) {
             continue;
         }

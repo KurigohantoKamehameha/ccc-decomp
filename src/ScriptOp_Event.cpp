@@ -1,9 +1,10 @@
 #include "game/vec.h"
 #include "game/script.h"
+#include "game/motion_set.h"
 typedef struct { char p[0x20]; Vec3A pos; } Obj;
 typedef struct { char p[0x14]; int f14; } Anim;
-typedef struct { char p[8]; Anim *f8; } Model;
-typedef struct Actor { char p0[0x14]; int f14; char p18[0x430 - 0x18]; Obj o; char p460[0x8DC - 0x460]; Model *f8DC; char p8E0[0xAA0 - 0x8E0]; int fAA0; } Actor;
+
+typedef struct Actor { char p0[0x14]; int f14; char p18[0x430 - 0x18]; Obj o; char p460[0x8DC - 0x460]; MotionSet *f8DC; char p8E0[0xAA0 - 0x8E0]; int fAA0; } Actor;
 typedef struct Node { struct Item *data; struct Node *next; } Node;
 typedef struct Item { char p[0x20]; unsigned int f20; } Item;
 typedef struct { Node head; char rest[0x1C10 - 8]; } List;
@@ -30,7 +31,7 @@ extern "C" Actor *Actor_FindByName(int *name);
 extern "C" char *Chara_GetSlot(int a);
 extern "C" void CharaData_Find(int a);
 extern "C" int MotionPak_Load(char *b, int a);
-extern "C" void MotionSet_SetPak(Model *m, int a, int b);
+extern "C" void MotionSet_SetPak(MotionSet *m, int a, int b);
 extern "C" void MotionPak_Release(int a);
 extern "C" void Event_ShowPicture(int *e, int a);
 extern "C" void Event_HidePicture(int *e, int a);
@@ -142,10 +143,10 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 9: {
         Actor *a = Actor_FindByName(s->pc + 1);
         if (a) {
-            int x = a->f8DC->f8->f14;
+            int x = ((Anim *)a->f8DC->paks)->f14;
             if (x) {
                 MotionPak_Release(x);
-                a->f8DC->f8->f14 = 0;
+                ((Anim *)a->f8DC->paks)->f14 = 0;
             }
         }
         SKIP_STR1();

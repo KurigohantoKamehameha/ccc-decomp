@@ -1,6 +1,6 @@
 extern "C" {
 #include "game/pad.h"
-struct Mob { int flags; void *f4; };
+#include "game/mob.h"
 struct S { char p[0x48]; Mob *mob; char q[0x68]; int fB4, fB8, fBC, fC0, fC4, fC8, fCC, fD0, fD4; char r[0x10]; int fE8, fEC, fF0, fF4; char t[8]; char f100[4]; };
 struct Shop { char p[0x48]; Mob *mob; };
 extern Shop *D_08A293E8; extern void *g_Sound;

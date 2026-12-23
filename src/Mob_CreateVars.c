@@ -1,17 +1,18 @@
 #include "game/funcs.h"
+#include "game/mob_layout.h"
 typedef struct E { char pad[0x60]; void *f60; char pad2[0x20]; int f84; char pad3[0x58]; } E;
-typedef struct O { int pad; int f4; int pad8; E *fC; int pad10; void *f14; } O;
+
 extern void *memset(void *, int, unsigned int);
-int Mob_CreateVars(O *o)
+int Mob_CreateVars(MobLayout *o)
 {
     int i;
-    if (o->f14) return 1;
-    o->f14 = Mem_NewArray(o->fC->f84 * 4);
-    if (o->f14 == 0) return 0;
-    memset(o->f14, 0, o->fC->f84 * 4);
-    o->fC->f60 = o->f14;
-    for (i = 1; i < o->f4; i++) {
-        o->fC[i].f60 = o->fC[0].f60;
+    if (o->vars) return 1;
+    o->vars = Mem_NewArray(((E *)o->owner)->f84 * 4);
+    if (o->vars == 0) return 0;
+    memset(o->vars, 0, ((E *)o->owner)->f84 * 4);
+    ((E *)o->owner)->f60 = o->vars;
+    for (i = 1; i < o->id; i++) {
+        ((E *)o->owner)[i].f60 = ((E *)o->owner)[0].f60;
     }
     return 1;
 }

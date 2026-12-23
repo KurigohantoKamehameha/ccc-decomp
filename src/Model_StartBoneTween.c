@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/model.h"
 struct Slot {
     int f0;
     int f4;
@@ -16,11 +16,9 @@ struct Entry {
     struct Slot s1;
     struct Slot s2;
 };
-struct Obj {
-    int f0;
-};
-struct Entry *Model_GetBoneTween(struct Obj *, int);
-void Model_StartBoneTween(struct Obj *s, int a1, int idx, int a3, int a4, struct Vec3W *v1, struct Vec3W *v2, struct Vec3W *v3) {
+
+struct Entry *Model_GetBoneTween(struct Model *, int);
+void Model_StartBoneTween(struct Model *s, int a1, int idx, int a3, int a4, struct Vec3W *v1, struct Vec3W *v2, struct Vec3W *v3) {
     struct Slot *slot = 0;
     struct Entry *e;
     if (idx < 0 || idx >= 3) return;
@@ -38,5 +36,5 @@ void Model_StartBoneTween(struct Obj *s, int a1, int idx, int a3, int a4, struct
     slot->v2 = *v2;
     slot->v3 = *v3;
     slot->v4 = slot->v1;
-    s->f0 |= 0x200;
+    s->flags |= 0x200;
 }

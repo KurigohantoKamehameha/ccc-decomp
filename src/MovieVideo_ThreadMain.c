@@ -1,18 +1,19 @@
-typedef struct Strm { int sema; char pad4[0x1C - 4]; int queued; char pad20[0x3C - 0x20]; int thread; } Strm;
-typedef struct Arg { Strm *s; } Arg;
+#include "game/movie_video.h"
+
+typedef struct Arg { MovieVideo *s; } Arg;
 extern int D_08ADFD80;
 extern int D_08ADFD84;
 extern void MovieSync_WaitVideoStart(int);
 extern void func_089967BC(int);
-extern int MovieVideo_IsEnd(Strm *);
-extern int MovieVideo_GetCount(Strm *);
-extern int MovieVideo_IsPaused(Strm *);
+extern int MovieVideo_IsEnd(MovieVideo *);
+extern int MovieVideo_GetCount(MovieVideo *);
+extern int MovieVideo_IsPaused(MovieVideo *);
 extern int sceKernelDelayThread(unsigned int);
-extern void MovieVideo_ClearPause(Strm *);
+extern void MovieVideo_ClearPause(MovieVideo *);
 extern int MovieTime_CompareAv(Arg *);
-extern void MovieVideo_SetMode(Strm *, int);
-extern int MovieVideo_GetMode(Strm *);
-extern void MovieVideo_ShowFrame(Strm *);
+extern void MovieVideo_SetMode(MovieVideo *, int);
+extern int MovieVideo_GetMode(MovieVideo *);
+extern void MovieVideo_ShowFrame(MovieVideo *);
 extern int sceKernelWaitSema(int, int, void *);
 extern int sceKernelSignalSema(int, int);
 extern void MovieSync_WaitVblank(int);
@@ -22,7 +23,7 @@ extern int sceKernelExitThread(int);
 int MovieVideo_ThreadMain(unsigned int argc, Arg **argv)
 {
     Arg *a = *argv;
-    Strm *s = a->s;
+    MovieVideo *s = a->s;
     MovieSync_WaitVideoStart(s->thread);
     func_089967BC(1);
     for (;;) {

@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/camera.h"
 extern "C" { extern int D_08A29758; extern void *D_08A27468; void sceGuStart(int, void *, int); void sceGuDrawBufferList(int, void *, int); void sceGuDepthBuffer(void *, int); void func_0899699C(int); void sceGuTexFilter(int, int); void sceGuTexFunc(int, int); void sceGuScissor(int, int, int, int); void func_08997110(int, int, int, int); void guState_08996E08(int); void sceGuDisable(int, int); void sceGuEnable(int); void func_0899728C(int, int, int, int, void *); void *sceGuGetMemory(int); void func_08996FA8(int); void sceGuDrawArray(int, int, int, void *, void *); void sceGuCopyImage(int, int, int, int, int, int, void *, int, int, int, void *); void sceGuTexSync(void); void func_08997350(void); void sceGuSetAllStatus(int); char *sceGeEdramGetAddr(void); void func_08996DD4(int); void sceGuOffset(int, int); void Gfx_ResetState(void); void func_0882C4F0(void *, int); void sceGuBlendFunc(int, int, int, unsigned, unsigned); int func_08996A84(void); void sceGuDepthMask(int); void sceGuViewport(int, int, int, int); void func_08996744(int); void sceGuCallList(void *); }
 struct Vtx { float u, v; unsigned color; float x, y, z; };
 inline char *Back(void) { int second = 0; if (D_08A29758 & 1) second = 1; char *b = 0; if (second) b = (char *)0x44000; return b; }
@@ -15,10 +15,10 @@ inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec3A r; Vfpu_Vec3Normalize(&r, &a
 inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 inline void operator+=(Vec3WA &a, const Vec3WA &b) { Vec3WA n; Vec3WA *p = &n; Add(n, a, b); a = n; }
 inline void operator*=(Vec3WA &a, float k) { Vec3WA n; Vec3WA *p = &n; Mul(n, a, k); a = n; }
-struct Cam { char p[0x2D0]; };
-struct R { int flags; void *f4; void *f8; int fC; Cam cam; void *f2E0; void *f2E4; };
+
+struct R { int flags; void *f4; void *f8; int fC; Camera cam; void *f2E0; void *f2E4; };
 struct Mx { char p[0x30]; float x, y, z; };
-extern "C" { void Model_GetBoundSphere(void *, Vec3WA *, float *); char *BgField_GetLight(void); void Camera_SetEye(Cam *, Vec3WA *); void Camera_SetTarget(Cam *, Vec3WA *); float func_089895A4(float); void Camera_SetFov(Cam *, float); void Camera_SetNear(Cam *, float); void Camera_SetFar(Cam *, float); void Camera_ApplyViewport(Cam *); void Model_DrawMesh(void *, void *); void func_088F3320(Cam *); }
+extern "C" { void Model_GetBoundSphere(void *, Vec3WA *, float *); char *BgField_GetLight(void); void Camera_SetEye(Camera *, Vec3WA *); void Camera_SetTarget(Camera *, Vec3WA *); float func_089895A4(float); void Camera_SetFov(Camera *, float); void Camera_SetNear(Camera *, float); void Camera_SetFar(Camera *, float); void Camera_ApplyViewport(Camera *); void Model_DrawMesh(void *, void *); void func_088F3320(Camera *); }
 extern "C" void Shadow_RenderModel(R *r, Mx *m, unsigned color)
 {
     Vec3WA t;

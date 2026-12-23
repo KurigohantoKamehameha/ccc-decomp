@@ -1,2 +1,3 @@
-struct S { char pad[0x1C]; int v; };
-extern "C" int MovieVideo_GetCount(S* s){ return s->v; }
+#include "game/movie_video.h"
+
+extern "C" int MovieVideo_GetCount(MovieVideo* s){ return s->queued; }

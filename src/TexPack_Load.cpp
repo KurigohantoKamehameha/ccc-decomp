@@ -1,28 +1,30 @@
+#include "game/tex_ref.h"
+
 extern "C" {
 struct Img;
 struct Pal;
-struct Item { int type; int w, h, hw, hh; Img *img; };
-struct Set { int f0; int count; Item *items; void *data; };
+
+struct Set { int f0; int count; TexRef *items; void *data; };
 struct RecA { short f0, f2; unsigned short w, h; int f8; int size; char *data; int flags; Pal *pal; int f1C; };
 struct RecB { unsigned short fmt, n; int size; int f8; char *data; };
 struct Pal { int a[4]; char *data; };
 struct Img { int na, nb; RecA *a; RecB *b; RecA recs[1]; };
 extern int D_08A2B958;
 void *Heap3_NewArrayTagged(unsigned, int);
-void *func_0898854C(char *, int, int, Item *(*)(Item *), int);
-void *__vec_new(void *, int, int, Item *(*)(Item *));
-Item *TexRef_Ctor(Item *);
+void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
+void *__vec_new(void *, int, int, TexRef *(*)(TexRef *));
+TexRef *TexRef_Ctor(TexRef *);
 void *PackFile_Load(const char *, int, int, int, int, int, unsigned char);
 int PackFile_GetCount(void *);
 Img *PackFile_GetData(void *, int);
 void Palette_ClearKeyColor(void *, int, int, int);
 }
 
-inline Item *NewItems(int n) {
-    Item *r = 0;
+inline TexRef *NewItems(int n) {
+    TexRef *r = 0;
     int s = n;
-    void *p = Heap3_NewArrayTagged(s * sizeof(Item) + D_08A2B958, 1);
-    if (p) r = (Item *)func_0898854C((char *)p + D_08A2B958, s, sizeof(Item), TexRef_Ctor, 0);
+    void *p = Heap3_NewArrayTagged(s * sizeof(TexRef) + D_08A2B958, 1);
+    if (p) r = (TexRef *)func_0898854C((char *)p + D_08A2B958, s, sizeof(TexRef), TexRef_Ctor, 0);
     return r;
 }
 
@@ -34,7 +36,7 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
     if (!buf) return 0;
     n = PackFile_GetCount(buf);
     if (tmp) set->items = NewItems(n);
-    else set->items = (Item *)__vec_new(0, n, sizeof(Item), TexRef_Ctor);
+    else set->items = (TexRef *)__vec_new(0, n, sizeof(TexRef), TexRef_Ctor);
     for (i = 0; i < n; i++) {
         Img *m = PackFile_GetData(buf, i);
         if (m) {
@@ -94,12 +96,12 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
             Palette_ClearKeyColor(b, 0, 0xFF, 0);
             m->a = a;
             m->b = b;
-            set->items[i].w = m->a->w;
-            set->items[i].h = m->a->h;
-            set->items[i].hw = set->items[i].w >> 1;
-            set->items[i].hh = set->items[i].h >> 1;
-            set->items[i].type = 4;
-            set->items[i].img = m;
+            set->items[i].width = m->a->w;
+            set->items[i].height = m->a->h;
+            set->items[i].halfWidth = set->items[i].width >> 1;
+            set->items[i].halfHeight = set->items[i].height >> 1;
+            set->items[i].flags = 4;
+            set->items[i].texture = m;
         }
     }
     set->count = n;

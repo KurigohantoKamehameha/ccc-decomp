@@ -1,12 +1,8 @@
-typedef struct Rotation {
-    char pad[0xD4];
-    float angle;
-    float step;
-} Rotation;
+#include "game/particle.h"
 
-void Particle_UpdateSpin(Rotation *rotation)
+void Particle_UpdateSpin(Particle *rotation)
 {
-    rotation->angle += rotation->step;
-    if (rotation->angle < -360.0f) rotation->angle += 360.0f;
-    if (!(rotation->angle <= 360.0f)) rotation->angle -= 360.0f;
+    rotation->textureTime += rotation->textureStep;
+    if (rotation->textureTime < -360.0f) rotation->textureTime += 360.0f;
+    if (!(rotation->textureTime <= 360.0f)) rotation->textureTime -= 360.0f;
 }

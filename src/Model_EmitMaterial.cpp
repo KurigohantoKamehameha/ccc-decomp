@@ -1,10 +1,11 @@
 #include "game/vec.h"
-
+#include "game/model.h"
+#include "game/tex_ref.h"
 typedef struct Mat { char pad0[0x20]; unsigned int diffuse, ambient; int f28, tex; int flags; char pad34[8]; } Mat;
 typedef struct Tex { char pad0[0x30]; } Tex;
-typedef struct Spr { char pad0[0x18]; } Spr;
+
 typedef struct Mdl { char pad0[0xC]; Tex *tex; int f10; Mat *mat; } Mdl;
-typedef struct Obj { int flags; Mdl *mdl; char pad8[0x138]; Spr *spr; unsigned char alpha; char pad145[3]; void *uvAnim; float uvTime; char pad150[0x50]; void *colAnim; float colTime; char pad1A8[8]; void *texAnim; float texTime; } Obj;
+
 typedef unsigned long Op;
 typedef struct ColorCmd { Op op; int kind; unsigned int color; } ColorCmd;
 typedef struct IntCmd { Op op; int v; } IntCmd;
@@ -18,11 +19,11 @@ extern int **D_08B64DE0;
 void RenderQueue_Select(int);
 void ColorAnim_WriteColor(void *, int, unsigned int *, float);
 bool MaterialAnim_GetValue(void *, Tex *, int *, float);
-void TexRef_SetTexture(Spr *, int);
-void TexRef_QueueImage(Spr *, int);
-void TexRef_QueueClut(Spr *);
+void TexRef_SetTexture(TexRef *, int);
+void TexRef_QueueImage(TexRef *, int);
+void TexRef_QueueClut(TexRef *);
 bool UvAnimData_GetMatrix(void *, int, Mat44 *, float);
-int Model_EmitMaterial(Obj *, int);
+int Model_EmitMaterial(Model *, int);
 }
 template <class T> static inline void Next(T *k) { *D_08B64DE0 = (int *)((char *)*D_08B64DE0 + sizeof(T)); **D_08B64DE0 = 0; }
 static inline void PutColor(int kind, unsigned int color) { ColorCmd *k = (ColorCmd *)*D_08B64DE0; k->op = 0x15; k->color = color; k->kind = kind; Next(k); }
@@ -35,16 +36,16 @@ static inline void PutBlend(int eq, int src, int dst, int fa, unsigned int fb) {
 static inline void PutFilter(int a, int b) { FilterCmd *k = (FilterCmd *)*D_08B64DE0; k->op = 3; k->a = a; k->b = b; Next(k); }
 static inline void PutDepth(int a) { IntCmd *k = (IntCmd *)*D_08B64DE0; k->op = 2; k->v = a; Next(k); }
 #define Alpha(c) (((c) & 0xFF000000) >> 24)
-int Model_EmitMaterial(Obj *o, int idx) {
+int Model_EmitMaterial(Model *o, int idx) {
     Mat44 m; unsigned int col; int tex;
-    unsigned char res = 0; Mat *mat = &o->mdl->mat[idx];
+    unsigned char res = 0; Mat *mat = &((Mdl *)o->data)->mat[idx];
     o->alpha = 0xFF;
     RenderQueue_Select(0);
-    if (o->colAnim) {
+    if (o->colorAnim) {
         col = mat->diffuse;
         if (Alpha(col) < 0xFF) { RenderQueue_Select(1); res = 1; }
         else if (!(mat->flags & 0x100)) RenderQueue_Select(0);
-        ColorAnim_WriteColor(o->colAnim, idx, &col, o->colTime);
+        ColorAnim_WriteColor(o->colorAnim, idx, &col, o->colorTime);
         unsigned char a = col >> 24 & 0xFF;
         col = 0xFF000000 | (col >> 16 & 0xFF) << 16 | (col >> 8 & 0xFF) << 8 | (col & 0xFF);
         PutColor(2, col);
@@ -63,11 +64,11 @@ int Model_EmitMaterial(Obj *o, int idx) {
         res = 1;
     }
     if (mat->tex != -1) {
-        if (o->texAnim) {
-            if (MaterialAnim_GetValue(o->texAnim, &o->mdl->tex[mat->tex], &tex, o->texTime)) TexRef_SetTexture(&o->spr[mat->tex], tex);
+        if (o->materialAnim) {
+            if (MaterialAnim_GetValue(o->materialAnim, &((Mdl *)o->data)->tex[mat->tex], &tex, o->materialTime)) TexRef_SetTexture(&((TexRef *)o->textures)[mat->tex], tex);
         }
-        TexRef_QueueImage(&o->spr[mat->tex], 0);
-        TexRef_QueueClut(&o->spr[mat->tex]);
+        TexRef_QueueImage(&((TexRef *)o->textures)[mat->tex], 0);
+        TexRef_QueueClut(&((TexRef *)o->textures)[mat->tex]);
         int u = 0, v = 0;
         if (mat->flags & 0x400) u = 1;
         if (mat->flags & 0x800) v = 1;

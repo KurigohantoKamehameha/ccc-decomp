@@ -1,8 +1,10 @@
+#include "game/model.h"
+
 extern "C" char D_08A2D050[1];
 struct ObjC { char pad00[8]; int f08; char pad0C[0xC]; void *f18; int f1C; };
 struct Obj8 { int f00; };
-struct Obj4 { int f00; int f04; };
-struct Handle { int f00; struct Obj4 *f04; struct Obj8 *f08; struct ObjC *f0C; };
+
+struct Handle { int f00; struct Model *f04; struct Obj8 *f08; struct ObjC *f0C; };
 extern "C" {
 void UvAnimData_Dtor(void *, int);
 void Motion_Dtor(void *, int);
@@ -28,9 +30,9 @@ void EffectModel_Delete(struct Handle *h) {
             Motion_Dtor(b, 0);
             Heap_FreeOrFail(Heap_Get(3), b);
         }
-        struct Obj4 *a = h->f04;
+        struct Model *a = h->f04;
         if (a) {
-            a->f04 = 0;
+            a->data = 0;
             Model_Dtor(a, 0);
             Heap_FreeOrFail(Heap_Get(3), a);
         }

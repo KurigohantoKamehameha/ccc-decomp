@@ -1,16 +1,16 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
-
+#include "game/mob_layout.h"
 typedef struct It { unsigned int flags; char p[0x1A0 - 4]; Mat4 mat; } It;
-typedef struct L { char p[0x84]; int n; It *it; } L;
+
 void *memcpy(void *, const void *, unsigned int);
-void RenderTask_BuildMatrix(L *, int, It *, int);
-void Mob_UpdateParts(L *l, int u, Mat4 *m, Mat4 *out)
+void RenderTask_BuildMatrix(MobLayout *, int, It *, int);
+void Mob_UpdateParts(MobLayout *l, int u, Mat4 *m, Mat4 *out)
 {
     int i;
-    for (i = 0; i < l->n; i++) {
-        It *it = &l->it[i];
+    for (i = 0; i < l->count; i++) {
+        It *it = &((It *)l->parts)[i];
         if (it->flags & 1) {
             RenderTask_BuildMatrix(l, i, it, 0);
             if (i == 0) {

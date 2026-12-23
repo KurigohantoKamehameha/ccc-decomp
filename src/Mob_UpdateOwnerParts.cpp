@@ -1,3 +1,4 @@
-struct K { int a; void* h; char pad[0x38]; int x[16]; int y[16]; };
+#include "game/mob.h"
+
 extern "C" void Mob_UpdateParts(void*, int, int*, int*);
-extern "C" void Mob_UpdateOwnerParts(K* k){ Mob_UpdateParts(k->h, 0, k->x, k->y); }
+extern "C" void Mob_UpdateOwnerParts(Mob* k){ Mob_UpdateParts(k->layout, 0, ((int *)&k->matrix), k->f80); }

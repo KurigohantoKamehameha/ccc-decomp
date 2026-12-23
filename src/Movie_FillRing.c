@@ -1,26 +1,22 @@
-typedef struct Ring {
-    int total;
-    int f04;
-    void *ring;
-} Ring;
+#include "game/movie_ring.h"
 
 typedef struct Packet {
     char data[0x800];
 } Packet;
 
-void MovieRing_UpdateState(Ring *);
-int MovieRing_GetState(Ring *);
+void MovieRing_UpdateState(MovieRing *);
+int MovieRing_GetState(MovieRing *);
 int sceMpegRingbufferAvailableSize(void *);
 int sceMpegRingbufferPut(void *, int, int);
-void MovieRing_SetState(Ring *, int);
-void MovieRing_SetEndFlags(Ring *);
-void MovieRing_SetReadEnd(Ring *);
+void MovieRing_SetState(MovieRing *, int);
+void MovieRing_SetEndFlags(MovieRing *);
+void MovieRing_SetReadEnd(MovieRing *);
 void sceKernelDelayThread(int);
 void sceKernelExitThread(int);
 
-int Movie_FillRing(int argc, Ring **argp) {
+int Movie_FillRing(int argc, MovieRing **argp) {
     int size = 0;
-    Ring *p = *argp;
+    MovieRing *p = *argp;
     int pos = 0;
     while (1) {
         MovieRing_UpdateState(p);
@@ -34,9 +30,9 @@ int Movie_FillRing(int argc, Ring **argp) {
                 size = 0;
             }
             pos += (int)((Packet *)0 + size);
-            size = p->total;
+            size = p->packetCount;
         } else {
-            size = p->total;
+            size = p->packetCount;
         }
         if (pos == size && MovieRing_GetState(p) == 1) {
             MovieRing_SetState(p, 3);

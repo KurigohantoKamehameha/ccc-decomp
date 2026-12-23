@@ -1,10 +1,12 @@
+#include "game/mob.h"
+
 struct WideKey { int time; char p4[0x30]; };
 struct Key { int time; char p4[0x24]; };
 struct Channel { int count; Key *keys; };
 struct Track { short flags; char p2[0xA]; Channel *channels; };
-struct Anim { char p0[0x2C]; int split; int offset; };
+
 template <class T> static inline T *KeyAt(void *keys, unsigned int i) { return (T *)keys + i; }
-extern "C" void Mob_FindKeys(Anim *s, Track *track, int idx, void **prev, void **next, int time, int *prevOffset, int *nextOffset)
+extern "C" void Mob_FindKeys(Mob *s, Track *track, int idx, void **prev, void **next, int time, int *prevOffset, int *nextOffset)
 {
     int i;
     void *a = 0, *b = 0;
@@ -17,13 +19,13 @@ extern "C" void Mob_FindKeys(Anim *s, Track *track, int idx, void **prev, void *
         for (i = 0; i < n; i++) {
             WideKey *timed = KeyAt<WideKey>(keys, i);
             WideKey *k = &keys[i];
-            if (i >= s->split) {
-                if ((timed->time + s->offset) << 8 >= time) {
+            if (i >= s->f2C) {
+                if ((timed->time + s->extraFrames) << 8 >= time) {
                     b = k;
-                    b0 = s->offset;
+                    b0 = s->extraFrames;
                     break;
                 }
-                a0 = s->offset;
+                a0 = s->extraFrames;
             } else {
                 if (KeyAt<Key>(c->keys, i)->time << 8 >= time) {
                     b = k;
@@ -36,13 +38,13 @@ extern "C" void Mob_FindKeys(Anim *s, Track *track, int idx, void **prev, void *
         for (i = 0; i < n; i++) {
             int t = c->keys[i].time;
             Key *k = &c->keys[i];
-            if (i >= s->split) {
-                if ((t + s->offset) << 8 >= time) {
+            if (i >= s->f2C) {
+                if ((t + s->extraFrames) << 8 >= time) {
                     b = k;
-                    b0 = s->offset;
+                    b0 = s->extraFrames;
                     break;
                 }
-                a0 = s->offset;
+                a0 = s->extraFrames;
             } else {
                 if (t << 8 >= time) {
                     b = k;

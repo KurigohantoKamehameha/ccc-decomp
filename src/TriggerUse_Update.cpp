@@ -1,4 +1,5 @@
-struct Mob { unsigned int flags; void *model; };
+#include "game/mob.h"
+
 struct O { char pad[0x34]; unsigned char done; char pad1[0x48 - 0x35]; Mob *mob; int state; int sub; };
 extern "C" int Pak_PendingCount(void);
 extern "C" void TriggerUse_LoadAssets(O *);
@@ -28,7 +29,7 @@ extern "C" void TriggerUse_Update(O *o)
             break;
         }
         Mob_Update(o->mob);
-        Mob_UpdateParts(o->mob->model, 0, 0, 0);
+        Mob_UpdateParts(o->mob->layout, 0, 0, 0);
         TriggerUse_PlaySe(o);
         break;
     }
