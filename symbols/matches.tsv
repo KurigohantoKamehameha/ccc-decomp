@@ -923,6 +923,7 @@ src/TextBuf_Reserve.cpp	088E7408	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TextField_CalcHeight.c	088BA5CC	SNC 1.2.7503.0	-O2
 src/Text_Draw.c	088E7C28	SNC 1.2.7503.0	-O2
 src/Text_DrawFormatted.c	088EBBD4	SNC 1.2.7503.0	-O2
+src/Text_DrawGlyphs.cpp	088EC8B8	SNC 1.2.7503.0	-O2 CPP
 src/Text_Expand.cpp	088E9CA8	SNC 1.2.7503.0	-O2 CPP
 src/Text_HasRuby.c	088BA744	SNC 1.2.7503.0	-O2
 src/Text_Measure.cpp	088BA4D8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1241,6 +1242,7 @@ src/cri/func_0897B318.c	0897B318	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi
 src/cri/func_0897BF90.c	0897BF90	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0897BFD8.c	0897BFD8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0897C104.c	0897C104	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
+src/cri/func_0897C198.c	0897C198	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0897C1E8.c	0897C1E8	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0897C284.c	0897C284	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0897C2D8.c	0897C2D8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
@@ -1294,6 +1296,7 @@ src/cri/func_0897E1D8.c	0897E1D8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0897E254.c	0897E254	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0897E270.cpp	0897E270	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0897E450.c	0897E450	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
+src/cri/func_0897E534.c	0897E534	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0897E590.c	0897E590	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0897E60C.c	0897E60C	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0897E970.c	0897E970	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
@@ -4176,6 +4179,7 @@ src/func_088E5DB4.cpp	088E5DB4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E5E20.cpp	088E5E20	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E5E48.cpp	088E5E48	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E5E60.cpp	088E5E60	SNC 1.2.7503.0	-O2 CPP
+src/func_088E6288.c	088E6288	SNC 1.2.7503.0	-O2
 src/func_088E6984.cpp	088E6984	SNC 1.2.7503.0	-O2 CPP
 src/func_088E6D64.cpp	088E6D64	SNC 1.2.7503.0	-O2 CPP
 src/func_088E7018.cpp	088E7018	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4204,7 +4208,6 @@ src/func_088E8B8C.cpp	088E8B8C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088E8BA0.c	088E8BA0	SNC 1.2.7503.0	-O2
 src/func_088E8C98.cpp	088E8C98	SNC 1.2.7503.0	-O3 CPP
 src/func_088EC3C8.cpp	088EC3C8	SNC 1.2.7503.0	-O2 CPP
-src/Text_DrawGlyphs.cpp	088EC8B8	SNC 1.2.7503.0	-O2 CPP
 src/func_088EDD60.cpp	088EDD60	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088EDDBC.cpp	088EDDBC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088EDDF8.cpp	088EDDF8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4261,6 +4264,7 @@ src/func_088F0FD8.cpp	088F0FD8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088F1018.cpp	088F1018	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088F107C.cpp	088F107C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088F10E0.cpp	088F10E0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_088F1120.cpp	088F1120	SNC 1.2.7503.0	-O2 CPP
 src/func_088F1588.cpp	088F1588	SNC 1.2.7503.0	-O2 CPP
 src/func_088F1748.cpp	088F1748	SNC 1.2.7503.0	-O2 CPP
 src/func_088F1C70.c	088F1C70	SNC 1.2.7503.0	-O2
@@ -4949,8 +4953,6 @@ src/func_0893F2C0.cpp	0893F2C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893F334.cpp	0893F334	SNC 1.2.7503.0	-O2 CPP
 src/func_0893F510.cpp	0893F510	SNC 1.2.7503.0	-O2 CPP
 src/func_0893F604.cpp	0893F604	SNC 1.2.7503.0	-O2 CPP
-src/func_088F1120.cpp	088F1120	SNC 1.2.7503.0	-O2 CPP
-src/func_0893FFE8.cpp	0893FFE8	SNC 1.2.7503.0	-O2 CPP
 src/func_0893F8C0.cpp	0893F8C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893F8FC.cpp	0893F8FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893F920.c	0893F920	SNC 1.2.7503.0	-O2
@@ -4967,6 +4969,7 @@ src/func_0893FEC8.cpp	0893FEC8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893FED8.cpp	0893FED8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0893FEE8.c	0893FEE8	SNC 1.2.7503.0	-O2
 src/func_0893FF88.c	0893FF88	SNC 1.2.7503.0	-O2
+src/func_0893FFE8.cpp	0893FFE8	SNC 1.2.7503.0	-O2 CPP
 src/func_089403B0.cpp	089403B0	SNC 1.2.7503.0	-O2 CPP
 src/func_08940710.c	08940710	SNC 1.2.7503.0	-O2
 src/func_089407B4.cpp	089407B4	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -5717,7 +5720,6 @@ src/func_089644BC.cpp	089644BC	SNC 1.2.7503.0	-O2 CPP
 src/func_08964858.cpp	08964858	SNC 1.2.7503.0	-O2 CPP
 src/func_08964E6C.cpp	08964E6C	SNC 1.2.7503.0	-O2 CPP
 src/func_089650B4.c	089650B4	SNC 1.2.7503.0	-O2
-src/func_088E6288.c	088E6288	SNC 1.2.7503.0	-O2
 src/func_08965288.cpp	08965288	SNC 1.2.7503.0	-O2 CPP
 src/func_089656F4.c	089656F4	SNC 1.2.7503.0	-O2
 src/func_0896577C.cpp	0896577C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6355,6 +6357,7 @@ src/gu/sceGuTexScale.c	0899663C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-
 src/gu/sceGuTexSync.c	0899726C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/gu/sceGuTexWrap.c	089971B8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libc/Crt_Start.c	0896D6E4	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
+src/libc/__already_marked_for_destruction.c	08987F1C	SNC 1.2.7503.0	-O2
 src/libc/__errno.cpp	0898C338	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/__malloc_lock.cpp	08992034	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/__malloc_unlock.cpp	08992070	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6441,6 +6444,7 @@ src/libc/tanf.c	08989088	SNC 1.2.7503.0	-O5
 src/libc/vfprintf.c	0898E11C	SNC 1.2.7503.0	-O2
 src/libgcc/__cmpdf2.c	08994F18	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fpsp-stack-align16
 src/libgcc/__extendsfdf2.c	0899450C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/libgcc/__make_fp.c	08995478	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/__truncdfsf2.c	08995334	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_08994558.c	08994558	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/libgcc/func_089948A0.c	089948A0	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fpsp-stack-align16
@@ -6454,6 +6458,7 @@ src/libgcc/func_089951E8.c	089951E8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_089952BC.c	089952BC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_08995300.c	08995300	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_08995864.c	08995864	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/libs/_sceSsVoice_getNoteOnCommon.c	0899E230	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/func_08999EF8.c	08999EF8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/func_08999F68.c	08999F68	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/func_0899A054.c	0899A054	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
