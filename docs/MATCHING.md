@@ -865,6 +865,10 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   over a counted table is `Rec *v = tab->v;` indexed as `v[i]` everywhere, including inside inline helpers
   that take `(Rec *v, int i, ...)`. A helper that takes `&v[i]` or a pointer that is advanced with `r++`
   folds the copy into `addiu s6,a1,4` (func_0895D8AC).
+- When the loop guard reads the copy (`move v0,a2 / slt v1,v0,t2`) and an inlined search helper always
+  reads the original (`slt v1,a2,t2`), write the loop directly in the function: parameters and locals of
+  an inlined helper are copy-propagated into the guard, plain locals set by `lo = -r;` and then `i = -r`
+  are not (func_0891919C).
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
