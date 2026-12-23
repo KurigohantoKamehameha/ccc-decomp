@@ -2,8 +2,8 @@ extern "C" {
 #include "game/battle.h"
 #include "game/battle_unit.h"
 int func_08866618(BattleUnit *, int);
-void func_088570F4(int, int, int, int, int, int, int);
-void func_08857C98(int, BattleUnit *);
+void func_088570F4(struct BattleHud *, int, int, int, int, int, int);
+void func_08857C98(struct BattleHud *, BattleUnit *);
 inline bool Busy(int *f) { return (*f & 8) || (*f & 0x10); }
 int func_08869624(BattleUnit *p, int a, int b, int c, int d)
 {

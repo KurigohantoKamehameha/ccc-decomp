@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -18,7 +19,7 @@ void func_088A30A0(s32 arg0) {
     u32 var_a2;
     void *var_a1;
 
-    Layout_SetFlags(arg0 + 0x50, D_08A29338);
+    Layout_SetFlags((Layout *)(arg0 + 0x50), D_08A29338);
     var_a2 = 0;
     var_a1 = arg0 + 0xB0;
     do {

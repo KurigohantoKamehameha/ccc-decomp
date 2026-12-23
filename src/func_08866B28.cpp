@@ -1,9 +1,8 @@
 #include "game/battle.h"
+#include "game/battle_camera.h"
 #include "game/vec.h"
 
 struct __attribute__((aligned(16))) A3 { float x, y, z; A3() {} A3(float a, float b, float c) { x = a; y = b; z = c; } void Set(float a, float b, float c) { x = a; y = b; z = c; } };
-struct Rec { int w[10]; int f28, f2C; int r[9]; };
-struct Table { char p[0x8B4]; Rec rec[1]; };
 extern "C" int CamBank_Find(int, int);
 struct BattleUnitView : BattleUnit {
     int Model() const { return f12EC; }
@@ -55,7 +54,7 @@ extern "C" int func_08866B28(BattleUnitView *u, int id, int pri, int c, int d)
                 BattleView *q = ((BattleView *)Battle_Get());
                 if (q) {
                     if (id != -1) {
-                        Rec rec = ((Table *)q->table)->rec[id];
+                        BattleCameraShot rec = q->camera->shots[id];
                         if (rec.f28 > 0) {
                             q->f34C = rec.f28;
                             q->f348 |= 1;

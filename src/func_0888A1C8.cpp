@@ -1,30 +1,30 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
-struct Layout { char p[0x60]; };
 struct Surface { char p[0x28]; int f28; int f2C, f30, f34, f38; char q[0x14]; };
 struct Text { char p[0x40]; };
 struct PartRef { const char *name; int id; };
 struct S { Layout w[3]; Layout l120, l180; Surface s1E0[3]; Surface s2D0, s320, s370; Text t[3]; char f480[4]; };
 extern "C" {
-void Layout_Setup(void *, int, int, int, bool, bool);
+void Layout_Setup(Layout *, int, int, int, bool, bool);
 int func_08889D80(int, void *);
-void func_088B6AA4(void *, int, int (*)(int, void *));
-void Layout_SetPart(void *, int, int);
+void func_088B6AA4(Layout *, int, int (*)(int, void *));
+void Layout_SetPart(Layout *, int, int);
 extern const char *D_08A2933C, *D_08A29364;
-void Layout_SetFlags(void *, const char *);
+void Layout_SetFlags(Layout *, const char *);
 void func_08878D84(void *, Vec2A *, Vec2A *, const char *, int, int, float);
 void Surface_SetResource(void *, int);
 extern const char *const D_089B7884[3];
 extern int D_089BB8A8;
 extern const PartRef D_089B793C[11];
 void *memcpy(void *, const void *, unsigned int);
-void Layout_SetPartNamed(void *, const char *, int);
-void Layout_ShowPartNamed(void *, const char *, bool);
+void Layout_SetPartNamed(Layout *, const char *, int);
+void Layout_ShowPartNamed(Layout *, const char *, bool);
 void MainMenu_InitWidgets(void *);
 void FileBuf_Load(void *, const char *);
-int Layout_FindPart(void *, const char *);
-int func_088B81C8(void *, const char *);
-void func_088B8108(void *, int, int);
+int Layout_FindPart(Layout *, const char *);
+int func_088B81C8(Layout *, const char *);
+void func_088B8108(Layout *, int, int);
 extern const char D_089B7994[1], D_089B79A4[1], D_089B79B4[1], D_089B79C4[1], D_089B79D4[1], D_089B79F0[1], D_089B79F8[1], D_089B7A04[1], D_089B7A10[1], D_089B7A20[1], D_089B7874[1], D_089B7864[1], D_089B7A30[1], D_089B78A0[1];
 }
 inline void Init(Surface *f, int id) { Surface_SetResource(f, id); f->f28 = 14; f->f38 = 1; }

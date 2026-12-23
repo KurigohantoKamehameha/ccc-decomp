@@ -4,7 +4,7 @@ extern "C" {
 
 
 extern void *g_Camera, *g_Sound, *D_08A286B8;
-void func_0885A5BC(int);
+void func_0885A5BC(struct BattleHud *);
 void func_0884EC6C(Battle *);
 void RenderTask_DrawAll(int);
 void func_0882C4F0(void *, int);

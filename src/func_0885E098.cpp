@@ -17,13 +17,13 @@ struct BattleView : Battle {
     BattleUnitView *Get(int i) const { return (i < 0 || i >= 4) ? 0 : (BattleUnitView *)units[i]; }
 };
 struct Osc { float v, w; float Get() const { const Osc *o = this; return o->v; } int Val(int up, float lo, float hi) const; };
-struct S { char p[0x740]; int f740; char p744[0x88]; bool f7CC, f7CD, f7CE, f7CF, f7D0; Osc f7D4, f7DC, f7E4; int f7EC; int Fade(int a) const { if (a == 0xFF) return f7DC.Val(f7CE, 100.0f, 255.0f); return a; } };
-extern "C" {  void func_08859C30(BattleUnitView *, int, int); int Layout_FindPart(void *, const char *); void func_088B7708(void *, int, Vec4 *); Tint Layout_GetPartColorNamed(void *, const char *); int func_08826B4C(Actor *); void func_08854F78(int, int, int, unsigned int, int, int, int); float func_08826FE4(Actor *); void BattleHud_DrawPercentBar(int, int, unsigned int, int, int, int, int, unsigned int, float, float); int func_088270A0(Actor *); float func_0882757C(Actor *); int BattleUnit_Hp(int); bool func_0884C048(int); int Layout_SetPartNamed(void *, const char *, int); void func_0885EDBC(S *, int); void func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, int, int); void Flag_Split(unsigned int, int *, int *);
+struct S { Layout layout; char p60[0x6E0]; int f740; char p744[0x88]; bool f7CC, f7CD, f7CE, f7CF, f7D0; Osc f7D4, f7DC, f7E4; int f7EC; int Fade(int a) const { if (a == 0xFF) return f7DC.Val(f7CE, 100.0f, 255.0f); return a; } };
+extern "C" {  void func_08859C30(BattleUnitView *, int, int); int Layout_FindPart(Layout *, const char *); void func_088B7708(Layout *, int, Vec4 *); Tint Layout_GetPartColorNamed(Layout *, const char *); int func_08826B4C(Actor *); void func_08854F78(int, int, int, unsigned int, int, int, int); float func_08826FE4(Actor *); void BattleHud_DrawPercentBar(int, int, unsigned int, int, int, int, int, unsigned int, float, float); int func_088270A0(Actor *); float func_0882757C(Actor *); int BattleUnit_Hp(int); bool func_0884C048(int); int Layout_SetPartNamed(Layout *, const char *, int); void func_0885EDBC(S *, int); void func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, int, int); void Flag_Split(unsigned int, int *, int *);
 extern const char D_089B1F9C[12], D_089B1FA8[12], D_089B1D84[12], D_089B1D9C[12], D_089B1FB4[12], D_089B1D90[12], D_089B1FC0[12], D_089B1FCC[12], D_089B1FDC[12], D_089B1FE8[12]; extern float D_08A286A8; }
 inline bool Get(const Flags *f, int q, int r) { return (f->w[q] & (1 << r)) != 0; }
 inline bool K1(const BattleUnitView *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&((Flags *)u->effects)[n], q, r); }
 inline int BattleUnitView::Cnt(int k) const { int n = 0; for (int i = 0; i < 7; i++) if (K1(this, i, k)) n++; return n; }
-inline void Part(void *l, const char *n, Vec4 *p, Tint *c) { func_088B7708(l, Layout_FindPart(l, n), p); *c = Layout_GetPartColorNamed(l, n); }
+inline void Part(Layout *l, const char *n, Vec4 *p, Tint *c) { func_088B7708(l, Layout_FindPart(l, n), p); *c = Layout_GetPartColorNamed(l, n); }
 inline int Osc::Val(int up, float lo, float hi) const { int r; if (up) r = (int)(Get() * (hi - lo) + lo); else r = (int)(Get() * (lo - hi) + hi); return r; }
 inline unsigned int Rgb(int a, unsigned int c) { return (a << 24) | c; }
 inline int PZ(const S *s) { return (s->f7EC & 1) ? 14 : 12; }
@@ -37,8 +37,8 @@ extern "C" void func_0885E098(S *s, int side) {
     Tint c;
     pos.x = 0.0f; pos.y = 0.0f; pos.z = 0.0f;
     c.v = 0;
-    if (side == 0) Part(s, D_089B1F9C, &pos, &c);
-    else if (side == 1) Part(s, D_089B1FA8, &pos, &c);
+    if (side == 0) Part(&s->layout, D_089B1F9C, &pos, &c);
+    else if (side == 1) Part(&s->layout, D_089B1FA8, &pos, &c);
     int val = 0;
     int x = (int)pos.x;
     int y = (int)pos.y;
@@ -48,8 +48,8 @@ extern "C" void func_0885E098(S *s, int side) {
     func_08854F78(val, x, y, col, z, 0x1340016, 12);
     pos.x = pos.y = pos.z = 0.0f;
     c.v = 0;
-    if (side == 0) Part(s, D_089B1D84, &pos, &c);
-    else if (side == 1) Part(s, D_089B1D9C, &pos, &c);
+    if (side == 0) Part(&s->layout, D_089B1D84, &pos, &c);
+    else if (side == 1) Part(&s->layout, D_089B1D9C, &pos, &c);
     int alpha; unsigned int white; float fx = pos.x; float fy = pos.y; alpha = c.a; white = (alpha << 24) | 0xFFFFFF; x = (int)fx; y = (int)fy;
     float pct = act ? func_08826FE4(act) : 0.0f;
     if ((*(Hid *)b->f3FC).At(side) || (side == 1 && (b->flags & 0x400))) pct = 100.0f;
@@ -69,26 +69,26 @@ extern "C" void func_0885E098(S *s, int side) {
     BattleHud_DrawPercentBar(x, y, white, tex, side == 1, side == 1, z, glow, pct, sub);
     if (side == 0) {
 int hp; int m; if (act) { hp = func_088270A0(act); m = func_0882757C(act); } else { hp = 0; m = 0; } int md = s->f740; float mp = m; if (md != 3) hp = BattleUnit_Hp(0); else D_08A286A8 = 0.0f;
-        Part(s, D_089B1FB4, &pos, &c);
+        Part(&s->layout, D_089B1FB4, &pos, &c);
 x = (int)pos.x; y = (int)pos.y; float gz = D_08A286A8; if (gz != 0.0f && b->At(0).f50 > 0) func_08854F78(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12); else func_08854F78(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12);
-        Part(s, D_089B1D90, &pos, &c);
+        Part(&s->layout, D_089B1D90, &pos, &c);
 x = (int)pos.x; y = (int)pos.y; float gm = D_08A286A8; alpha = c.a; if (gm != 0.0f) BattleHud_DrawPercentBar(x, y, Rgb(alpha, 0xFFFFFF), 0x1F40027, side == 1, side == 1, z, Rgb(s->f7D4.Val(s->f7CC, 128.0f, 255.0f) & 0xFF, 0xFF), mp, gm); else BattleHud_DrawPercentBar(x, y, Rgb(alpha, 0xFFFFFF), 0x1F40027, side == 1, side == 1, z, 0, mp, 0.0f);
     }
     if (func_0884C048(side)) {
         if (side == 0) {
-            Layout_SetPartNamed(s, D_089B1FC0, 0x1F40023);
-            Layout_SetPartNamed(s, D_089B1FCC, 0x1F40033);
+            Layout_SetPartNamed(&s->layout, D_089B1FC0, 0x1F40023);
+            Layout_SetPartNamed(&s->layout, D_089B1FCC, 0x1F40033);
         } else if (side == 1) {
-            Layout_SetPartNamed(s, D_089B1FDC, 0x1F40023);
-            Layout_SetPartNamed(s, D_089B1FE8, 0x1F40033);
+            Layout_SetPartNamed(&s->layout, D_089B1FDC, 0x1F40023);
+            Layout_SetPartNamed(&s->layout, D_089B1FE8, 0x1F40033);
         }
     } else {
         if (side == 0) {
-            Layout_SetPartNamed(s, D_089B1FC0, -1);
-            Layout_SetPartNamed(s, D_089B1FCC, -1);
+            Layout_SetPartNamed(&s->layout, D_089B1FC0, -1);
+            Layout_SetPartNamed(&s->layout, D_089B1FCC, -1);
         } else if (side == 1) {
-            Layout_SetPartNamed(s, D_089B1FDC, -1);
-            Layout_SetPartNamed(s, D_089B1FE8, -1);
+            Layout_SetPartNamed(&s->layout, D_089B1FDC, -1);
+            Layout_SetPartNamed(&s->layout, D_089B1FE8, -1);
         }
     }
     func_0885EDBC(s, side);

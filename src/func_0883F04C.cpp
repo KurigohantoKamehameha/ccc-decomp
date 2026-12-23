@@ -4,8 +4,8 @@ struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &
 struct R { int f0; BattleUnit *f4; int f8, fC, f10, f14, f18; V v; unsigned char f30, f31; R(const R &o) : f0(o.f0), f4(o.f4), f8(o.f8), fC(o.fC), f10(o.f10), f14(o.f14), f18(o.f18), v(o.v), f30(o.f30), f31(o.f31) {} R() {} };
 struct Bb { unsigned char f0; int f4, f8, fC, f10, f14, f18, f1C; unsigned char f20; int f24, f28, f2C, f30, f34, f38; float f3C; int f40; int Is20() const { return f20; } };
 
-extern "C" { float func_08864344(BattleUnit *); int func_088644DC(BattleUnit *); unsigned char func_08828D54(int, int, Bb *, int *); int func_0886CE54(BattleUnit *, int, int); void func_088570F4(int *, int, int, int, int, int, int); int func_08865C80(BattleUnit *, int, int, int, int, int, int, int, int); int func_0884BDEC(BattleUnit *); void func_08849554(BattleUnit *, int, int);
-void func_08857678(int *, int, int, int, int, int, int, int); void func_08841D80(BattleUnit *); int func_088251EC(int, Actor *, int); void func_088272C4(Actor *, int); void func_088635E8(BattleUnit *); void func_08842A90(BattleUnit *, R); void Flag_Split(int, int *, int *); }
+extern "C" { float func_08864344(BattleUnit *); int func_088644DC(BattleUnit *); unsigned char func_08828D54(int, int, Bb *, int *); int func_0886CE54(BattleUnit *, int, int); void func_088570F4(struct BattleHud *, int, int, int, int, int, int); int func_08865C80(BattleUnit *, int, int, int, int, int, int, int, int); int func_0884BDEC(BattleUnit *); void func_08849554(BattleUnit *, int, int);
+void func_08857678(struct BattleHud *, int, int, int, int, int, int, int); void func_08841D80(BattleUnit *); int func_088251EC(int, Actor *, int); void func_088272C4(Actor *, int); void func_088635E8(BattleUnit *); void func_08842A90(BattleUnit *, R); void Flag_Split(int, int *, int *); }
 inline void AddC(int &a, int v) { a += v; }
 inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
 inline bool Any(BattleUnit *u, int f) { int n = 0; for (int i = 0; i < 7; i++) if (Bt((const int (*)[3])((int *)&u->effects), i, f)) n++; return n > 0; }
@@ -28,7 +28,7 @@ extern "C" void func_0883F04C(BattleUnit *a, BattleUnit *t, R r, Bb b)
                 side = 1;
             Battle *bt = Battle_Get();
             if (bt)
-                func_088570F4((int *)bt->hud, side, -1, 0xC, 0, 0, 0x4000);
+                func_088570F4(bt->hud, side, -1, 0xC, 0, 0, 0x4000);
         }
         if (t->f1254)
             b.f20 = 1;
@@ -44,7 +44,7 @@ extern "C" void func_0883F04C(BattleUnit *a, BattleUnit *t, R r, Bb b)
                     side = 1;
                 Battle *bt = Battle_Get();
                 if (bt)
-                    func_088570F4((int *)bt->hud, side, -1, 0xC, 0, 0, a->f1254);
+                    func_088570F4(bt->hud, side, -1, 0xC, 0, 0, a->f1254);
             }
         }
         if (!ok)
@@ -66,7 +66,7 @@ extern "C" void func_0883F04C(BattleUnit *a, BattleUnit *t, R r, Bb b)
             int d = Pos(b.f14), e = Pos(b.f18);
             Battle *bt = Battle_Get();
             if (bt)
-                func_08857678((int *)bt->hud, t->side, d, e, 0xC, 0, 0, t->f1254);
+                func_08857678(bt->hud, t->side, d, e, 0xC, 0, 0, t->f1254);
             t->f124C = 0;
             t->f1250 = 0;
             t->f1254 = 0;
@@ -80,7 +80,7 @@ extern "C" void func_0883F04C(BattleUnit *a, BattleUnit *t, R r, Bb b)
                 func_088272C4(t->actor, v);
                 Battle *bt = Battle_Get();
                 if (bt)
-                    func_08857678((int *)bt->hud, t->side, -1, v, 0xC, 0, 0, 0);
+                    func_08857678(bt->hud, t->side, -1, v, 0xC, 0, 0, 0);
                 r.f18 = 8;
                 func_088635E8(t);
                 a->f1254 |= 1;

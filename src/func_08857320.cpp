@@ -1,42 +1,41 @@
 #include "game/save.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/battle_hud.h"
 extern "C" {
 struct Arg { int v[7]; };
 
 
-struct Panel { unsigned char on; char p[0x1F]; };
-struct S { char p[0x744]; unsigned char b744, b745; char q[6]; Panel a[2], b[2]; unsigned char b7CC_[0x40]; char r[8]; unsigned char b814; char t[0x2B]; int v[7]; int f85C, f860, f864, f868; char u[0xC]; int f878, f87C, f880, f884, f888; };
 extern int g_Pad, D_08A286A4, D_08A286B4;
 extern unsigned char D_08A286B1;
 extern void *g_Sound;
-void func_08856B94(S *, int, bool, int, int);
+void func_08856B94(BattleHud *, int, bool, int, int);
 void Pad_Clear(int *);
 int Chara_GetHp(int);
 int Chara_GetMaxHp(int);
 void Sound_ReleaseSe(void *, int, int);
 void func_088BAA6C(void *);
-void func_08857320(S *s, Arg arg)
+void func_08857320(BattleHud *s, Arg arg)
 {
     func_08856B94(s, -1, 1, 0, 1);
-    s->b814 = 0;
-    s->b744 = 0;
-    s->b745 = 1;
+    s->f814 = 0;
+    s->f744 = 0;
+    s->f745 = 1;
     s->f868 = 0;
-    *(Arg *)s->v = arg;
+    *(Arg *)&s->f840 = arg;
     s->f85C = 0;
     s->f864 = 0;
     *((char *)s + 0x7CC) = 0;
     *(float *)((char *)s + 0x7D4) = 0;
     for (int i = 0; i < 2; i++) {
-        s->b[i].on = 0;
-        s->a[i].on = 0;
+        s->f78C[i].on = 0;
+        s->f74C[i].on = 0;
     }
-    g_Save.fCDC += s->v[1];
+    g_Save.fCDC += s->f844;
     Pad_Clear(&g_Pad);
     s->f860 = 0;
-    D_08A286B1 = s->v[2] > 0;
-    s->f878 = s->v[0];
+    D_08A286B1 = s->f848 > 0;
+    s->f878 = s->f840;
     Battle *b = Battle_Get();
     if (!b) {
         BattleUnit **units = b->units;
@@ -46,7 +45,7 @@ void func_08857320(S *s, Arg arg)
     }
     s->f888 = g_Save.fCCC;
     int w = -1;
-    if (s->v[3] != -1 && s->v[4] != -1)
+    if (s->f84C != -1 && s->f850 != -1)
         w = 0;
     D_08A286B4 = w;
     if (D_08A286A4 != -1) {

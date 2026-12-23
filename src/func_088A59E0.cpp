@@ -1,20 +1,17 @@
+#include "game/layout.h"
+
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-struct Layout { void *handle; };
 struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 extern "C" void Layout_SetPartColor(Layout *, int, Color);
 
 struct Menu {
     char pad[0x50];
     Layout icons;
-    char pad54[0x20];
-    int count;
-    char gap[0x38];
     char widget[0x30];
     char list[0x160];
     Layout first;
-    char gap244[0x5C];
     Layout second;
-    char gap2A4[0xCB0 - 0x2A4];
+    char gap300[0x9B0];
     char sequence[0x14];
     struct Control { char pad[0x59]; unsigned char active; } control;
     char gapD1E[0x12];
@@ -22,7 +19,7 @@ struct Menu {
     const char *part;
 
     void tint(Color color) {
-        for (int i = 0; i < count; ++i)
+        for (int i = 0; i < icons.partCount; ++i)
             Layout_SetPartColor(&icons, i, color);
     }
 };

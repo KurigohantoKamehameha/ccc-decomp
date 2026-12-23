@@ -2,22 +2,20 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/layout.h"
+#include "game/battle_hud.h"
 extern "C" {
 struct Info { char pad0[0x14]; int f14; };
 
-struct LocalLayout { char p0[0x40]; Vec2A f40; char p50[0x10]; void Pos(Vec2A p) { f40 = p; } void PosR(const Vec2A &p) { f40 = p; } void PosP(const Vec2A *p) { f40 = *p; } };
-struct Marker { unsigned char f0; char pad1[0x3]; int f4; int f8; int fC; int f10; char pad14[0x4]; int f18; int f1C; };
-struct S { char pad0[0xC0]; LocalLayout l[2]; char pad180[0x5CC]; Marker m[2]; char pad78C[0x74]; };
 extern char D_089B170C[1];
 void Layout_PlayMotion(void *, char *, int, char *);
 int sprintf(char *, const char *, ...);
-Vec2A func_0885796C(S *, Marker *);
-void func_088560B4(LocalLayout *, int, int);
+Vec2A func_0885796C(BattleHud *, HudMarker *);
+void func_088560B4(Layout *, int, int);
 void Layout_ShowPart(void *, int, void *);
-void func_088561FC(LocalLayout *, unsigned int);
+void func_088561FC(Layout *, unsigned int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
-void func_088570F4(S *s, int idx, int value, int x, int y, int z, unsigned int flags)
+void func_088570F4(BattleHud *s, int idx, int value, int x, int y, int z, unsigned int flags)
 {
     Battle *b = 0;
     b = Battle_Get();
@@ -26,19 +24,19 @@ void func_088570F4(S *s, int idx, int value, int x, int y, int z, unsigned int f
         int zn = Clamp(value, 0, 99999);
         int one = 1;
         bool side = idx != 0 && idx != 2;
-        LocalLayout *l = s->l + side;
+        Layout *l = s->lC0 + side;
         Layout_PlayMotion(l, 0, 1, 0);
-        s->m[side].f0 = one;
+        s->f74C[side].on = one;
         BattleUnit *u = At(b->units, idx);
-        s->m[side].f4 = u->f4->side;
-        s->m[side].f8 = x;
-        s->m[side].fC = y;
-        s->m[side].f10 = z;
-        s->m[side].f18 = zn;
+        s->f74C[side].unit = u->f4->side;
+        s->f74C[side].x = x;
+        s->f74C[side].y = y;
+        s->f74C[side].z = z;
+        s->f74C[side].value = zn;
         char buf[0x24];
-        s->m[side].f1C = sprintf(buf, D_089B170C, zn);
-        Vec2A q = func_0885796C(s, side + s->m);
-        l->f40 = q;
+        s->f74C[side].digits = sprintf(buf, D_089B170C, zn);
+        Vec2A q = func_0885796C(s, side + s->f74C);
+        l->pos = q;
         if (show) {
             int c = 0x1090002;
             if (flags & 0x20000)

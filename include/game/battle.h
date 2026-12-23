@@ -93,7 +93,7 @@ typedef TASK_BEGIN(Battle)
     unsigned char f359;
     char pad35A[0x2];
     int f35C;
-    int table;
+    struct BattleCameraData *camera;
     int f364;
     int f368;
     int f36C;
@@ -126,7 +126,7 @@ typedef TASK_BEGIN(Battle)
     unsigned char f3D4[2];
     char pad3D6[0x2];
     int f3D8[2];
-    int hud;
+    struct BattleHud *hud;
     BattleTarget f3E4[2];
     unsigned char f3FC[4];
     int f400;

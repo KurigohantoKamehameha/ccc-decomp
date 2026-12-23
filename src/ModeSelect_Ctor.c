@@ -17,7 +17,7 @@ int ModeSelect_Ctor(int param_1)
 {
   List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2C7F8;
-  Layout_Ctor(param_1 + 0x50);
+  Layout_Ctor((Layout *)(param_1 + 0x50));
   FileBuf_Ctor(param_1 + 0xb0);
   func_08873CE8(param_1 + 0xc0,2,1);
   *(undefined4 *)(param_1 + 0x48) = 0;

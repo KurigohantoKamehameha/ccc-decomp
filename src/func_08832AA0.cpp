@@ -1,13 +1,12 @@
 #include "game/battle.h"
+#include "game/battle_camera.h"
 
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 struct Unit;
-struct Key { int who, part; float f8, fC, f10, f14, f18, f1C, f20, f24; };
-struct Shot { Key a, b; int f50, f54; };
 
 struct BattleView : Battle {
-    char *Tab() const { return (char *)table; }
+    BattleCameraData *Tab() const { return camera; }
 };
 
 struct Cam {
@@ -44,29 +43,29 @@ extern "C" void func_08832AA0(CamN *o)
         func_0882E114(o, 0.0f);
         func_0882E168(o, 0, 0.0f);
         BattleUnit **us = b->units;
-        int r = func_0882BDB4(us[0], us[1]); Shot sh = *(Shot *)(b->Tab() + r * 0x108 + o->f444 * 0x58 + 0x3C);
-        Key k0 = sh.a, k1 = sh.b;
-        if (!At(us, k0.who)) return;
-        V ea, eb, ta, tb, dir; int un; Key e; int *pun = &un;
+        int r = func_0882BDB4(us[0], us[1]); BattleCameraMove sh = b->Tab()->moves[r][o->f444];
+        BattleCameraKey k0 = sh.from, k1 = sh.to;
+        if (!At(us, k0.unit)) return;
+        V ea, eb, ta, tb, dir; int un; BattleCameraKey e; int *pun = &un;
         for (int i = 0; i < 2; i++) {
-            Key *p = i == 0 ? &k0 : &k1;
+            BattleCameraKey *p = i == 0 ? &k0 : &k1;
             e = *p;
-            BattleUnit *u = At(us, e.who);
+            BattleUnit *u = At(us, e.unit);
             if (!u) return;
             V *pa, *pe;
             if (i == 0) { pa = &ea; pe = &eb; } else { pa = &ta; pe = &tb; }
             func_0884106C(u, &dir);
             o->f400 = dir;
-            func_0882FE64(o, e.who, e.part, pe, 0.0f, 0.0f, 0.0f);
+            func_0882FE64(o, e.unit, e.part, pe, 0.0f, 0.0f, 0.0f);
             ClampLo(pe);
             func_0882D65C(o, pa, pe, &o->f400, e.f10, e.f8, e.fC, e.f14);
-            if (e.f18 != 0.0f || e.f1C != 0.0f || e.f20 != 0.0f) func_0882FE64(o, e.who, e.part, pe, e.f18, e.f1C, e.f20);
+            if (e.f18 != 0.0f || e.f1C != 0.0f || e.f20 != 0.0f) func_0882FE64(o, e.unit, e.part, pe, e.f18, e.f1C, e.f20);
         }
         eye = ea; at = eb;
-        if (sh.f54 > 0) {
-            int m = sh.f50 == 0 ? 0 : sh.f50 == 1 ? 1 : 2;
+        if (sh.frames > 0) {
+            int m = sh.mode == 0 ? 0 : sh.mode == 1 ? 1 : 2;
             func_0882FBE0(o, 4, 0);
-            o->S4(m); o->S3(sh.f54); o->Pa(eye); o->Pb(at); o->Pc(ta); o->Pd(tb);
+            o->S4(m); o->S3(sh.frames); o->Pa(eye); o->Pb(at); o->Pc(ta); o->Pd(tb);
             func_0882D30C(o);
         }
         func_0882E114(o, k0.f24);

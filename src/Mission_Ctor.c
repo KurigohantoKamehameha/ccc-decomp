@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -17,7 +18,7 @@ int Mission_Ctor(int param_1,undefined4 param_2)
 {
   List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2C7C8;
-  Layout_Init(param_1 + 0x50);
+  Layout_Init((Layout *)(param_1 + 0x50));
   MissionState_Ctor(param_1 + 0xb0);
   *(undefined4 *)(param_1 + 200) = param_2;
   *(undefined4 *)(param_1 + 0xcc) = 0;

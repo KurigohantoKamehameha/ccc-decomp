@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -25,7 +26,7 @@ void func_0889E3A4(int param_1)
     puVar3 = *ppuVar1;
     local_20 = 0xffffffff;
     IntRing_Get(param_1 + 14000,&local_20,iVar2);
-    Layout_SetPartNamed(param_1 + 0x50,puVar3,local_20);
+    Layout_SetPartNamed((Layout *)(param_1 + 0x50),puVar3,local_20);
     iVar2 = iVar2 + 1;
     ppuVar1 = ppuVar1 + 2;
   } while (iVar2 < 9);

@@ -1,12 +1,11 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
 #include "game/layout.h"
+#include "game/battle_hud.h"
 extern "C" {
 
-struct Ent { int f0, f4, f8, fC, f10; };
-struct Disp { char p0[0x480]; int f480; char p484[0x414]; Ent e[2]; char p8C0[0x40]; Ent *At(int i) { Ent *p = e; p += i; return p; } Ent *At2(int i) { return e + i; } };
-inline int Cc(Disp *d, int i) { Ent *p = d->e; return p[i].fC; }
-inline int C0(Disp *d, int i) { Ent *p = d->e; return p[i].f0; }
+inline int Cc(BattleHud *d, int i) { HudSlot *p = d->f898; return p[i].d; }
+inline int C0(BattleHud *d, int i) { HudSlot *p = d->f898; return p[i].a; }
 
 extern unsigned char D_08A28460;
 extern int D_08A29338;
@@ -14,7 +13,7 @@ extern void *g_Sound;
 void func_0886CBCC(BattleUnit *, void *);
 void func_08841500(BattleUnit *);
 int func_08826B4C(Actor *);
-Disp *func_0884C694(void);
+BattleHud *func_0884C694(void);
 void Layout_SetFlags(void *, int);
 int func_0884F118(Battle *, void *);
 int func_0884BA5C(void);
@@ -50,17 +49,17 @@ int func_0883B864(Battle *b)
             b->side[i].fF4 = func_08826B4C(u->actor);
         } else
             b->side[i].fF4 = 0;
-        Disp *d = func_0884C694();
+        BattleHud *d = func_0884C694();
         if (d) {
             if (next) {
-                d->e[i].f4 = -1;
-                d->e[i].f0 = -1;
-                d->e[i].f8 = 0;
-                d->e[i].fC = -1;
-                d->e[i].f10 = 0;
-                Layout_SetFlags(&d->f480, D_08A29338);
+                d->f898[i].b = -1;
+                d->f898[i].a = -1;
+                d->f898[i].c = 0;
+                d->f898[i].d = -1;
+                d->f898[i].e = 0;
+                Layout_SetFlags(&d->l480, D_08A29338);
             } else
-                d->e[i].f10 = 0;
+                d->f898[i].e = 0;
         }
     }
     if (func_0884F118(b, 0))
@@ -86,11 +85,11 @@ int func_0883B864(Battle *b)
     b->f359 = 0;
     if (next) {
         for (int i = 0; i < 2; i++) {
-            Disp *d = (Disp *)b->hud;
-            if (Cc((Disp *)b->hud, i) != -1 && C0((Disp *)b->hud, i) != -1) {
-                d->e[i].f4 = -1;
-                d->e[i].f8 = 0;
-                d->e[i].fC = 2;
+            BattleHud *d = b->hud;
+            if (Cc((BattleHud *)b->hud, i) != -1 && C0((BattleHud *)b->hud, i) != -1) {
+                d->f898[i].b = -1;
+                d->f898[i].c = 0;
+                d->f898[i].d = 2;
             }
             for (int j = 0; j < 6; j++) {
                 b->side[i].f18[j] = b->side[i].cmd[j];

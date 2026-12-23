@@ -1,24 +1,24 @@
 #include "game/layout.h"
+#include "game/battle_hud.h"
 
 struct Pad { int f[21]; int f54; bool Hit() const { return f54 == 0; } };
-struct S { char p[0x180]; Layout l180; char pad1E0[0x3A0]; char f580[0x24C]; bool f7CC; char p7CD[7]; float f7D4; char p7D8[0x14]; int f7EC; char p7F0[0x50]; int f840, f844, f848; char p84C[0x10]; int f85C, f860, f864, f868; char p86C[0xC]; int f878; char p87C[0x264]; int fAE0; };
 extern "C" {
 extern Pad g_Pad;
 extern void *g_Sound;
 extern unsigned char D_08A286B1;
-void func_0885863C(S *);
+void func_0885863C(BattleHud *);
 bool Layout_IsMotionStop(Layout *);
 void Money_Add(int);
 bool func_088562E8(int *, int *);
-void func_08858F00(S *);
-void func_08858DE4(S *);
+void func_08858F00(BattleHud *);
+void func_08858DE4(BattleHud *);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 void func_088BA8B8(void *);
 void Layout_Update(Layout *);
 void func_08872C28(void);
 }
 inline void Se(int id, bool ch, int vol) { Sound_PlaySeIndex(g_Sound, id, ch, 0, vol, 0x40); }
-extern "C" void func_08860B9C(S *s)
+extern "C" void func_08860B9C(BattleHud *s)
 {
 if (s->f864 == 0) {
 int ok = 0;
@@ -57,7 +57,7 @@ if (Layout_IsMotionStop(&s->l180)) s->f85C = 4;
 }
 func_088BA8B8(s->f580);
 Layout_Update(&s->l180);
-s->f7D4 += 0.05f; if (s->f7D4 > 1.0f) { s->f7CC ^= 1; s->f7D4 = 0.0f; }
+s->f7D4[0] += 0.05f; if (s->f7D4[0] > 1.0f) { *(bool *)&s->f7CC[0] ^= 1; s->f7D4[0] = 0.0f; }
 func_08872C28();
 if (s->f7EC & 4) {
 if (s->fAE0 >= 18) { Se(0x4C, false, 0x7F); s->f7EC &= ~4; s->fAE0 = 0; }

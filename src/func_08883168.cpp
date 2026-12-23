@@ -13,20 +13,20 @@ struct Part { const char *name; int id; };
 struct Sel { int a, b, c; bool d, e; Sel(const Sel &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e) {} };
 struct State { char p[0x14]; Sel sel; char q[0xC]; };
 extern "C" {
-void Layout_Setup(void *, int, int, int, int, bool);
+void Layout_Setup(Layout *, int, int, int, int, bool);
 extern int D_08A29338;
 extern unsigned int D_089BB8A4;
-void Layout_SetFlags(void *, int);
+void Layout_SetFlags(Layout *, int);
 extern const Part D_089B6C50[1], D_089B6C80[4], D_089B6CAC[1], D_089B6D94[16];
 extern const char *D_08A28AD0[6];
 extern const int D_089B6C58[8];
 extern const char D_089B6488[1];
-void Layout_SetPartNamed(void *, const char *, int);
-void func_088B70A8(void *, const char *);
-void func_088B81F8(void *, int);
+void Layout_SetPartNamed(Layout *, const char *, int);
+void func_088B70A8(Layout *, const char *);
+void func_088B81F8(Layout *, int);
 void MenuIndicator_Init(void *);
-void func_088B7D88(void *, int, int);
-void func_088B7470(void *, const P2 *);
+void func_088B7D88(Layout *, int, int);
+void func_088B7470(Layout *, const P2 *);
 void Surface_SetResource(void *, int);
 void func_0887CF58(void *);
 void func_0887CE44(void *, int);
@@ -38,8 +38,8 @@ void InfoMatrix_InitGroups(void *, int, void *);
 void InfoMatrix_SetParam(void *, const Sel *);
 void InfoMatrix_SetState(void *, const char *, int);
 }
-struct Ind { char p[0x24]; int n; char q[0x38];
-    void SetC(Color c) { for (int i = 0; i < n; i++) func_088B7D88(this, i, c.v); }
+struct Ind : Layout {
+    void SetC(Color c) { for (int i = 0; i < partCount; i++) func_088B7D88(this, i, c.v); }
     void Setup(Color c, const P2 &p) { MenuIndicator_Init(this); SetC(c); func_088B7470(this, &p); }
     void SetPos(float x, float y) { P2 p(x, y); func_088B7470(this, &p); }
     void Fill(Color c) { SetC(c); } };

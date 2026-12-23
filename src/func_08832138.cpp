@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/battle_camera.h"
 
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
@@ -26,11 +27,9 @@ inline float LenP(const V &d) { const V *p = &d; return Vfpu_Sqrtf(p->x * p->x +
 inline float LenQ(const V &d) { float x = d.x * d.x, y = d.y * d.y, z = d.z * d.z; return Vfpu_Sqrtf(x + y + z); }
 inline V Dir(const V &a, const V &b) { V d = a - b; return Nrm(d); }
 inline float Len(const V &d) { return Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z); }
-struct E { int f0, f4, kind, fC, f10; float f14; int f18[6]; int lim, st1, mode; float d1; int tot1, st2, pad; float d2; int tot2; };
-struct Bi { char pad0[0x8B4]; E f8B4[8]; char padB54[0x4AC]; };
 
 struct Cam { char p00[0x70]; V f70, f80; char p90[0x2A0]; V f330, f340; char p350[0xA4]; int f3F4; char p3F8[0x18]; int f410; char p414[0xC]; V f420, f430; char p440[8]; int f448[8]; float f468[8]; void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
-extern "C" { int func_0882F9D8(Cam *, V *, V *, E *); }
+extern "C" { int func_0882F9D8(Cam *, V *, V *, BattleCameraShot *); }
 inline void EaseA(float &r, const int &mode, int d, int tot, const float &a, const float &b)
 {
     if (d >= tot) r = a + b;
@@ -72,7 +71,7 @@ extern "C" void func_08832138(Cam *s)
     Battle *b = Battle_Get();
     if (!b) return;
     V t; V *pt = &t;
-    Bi *c = ((Bi *)b->table); int id = s->f3F4; E e = c->f8B4[id];
+    BattleCameraData *c = b->camera; int id = s->f3F4; BattleCameraShot e = c->shots[id];
     V p, q, n;
     V *pn = &n;
     Copy(t, s->f340); p = t; s->PutAt(&t); q = t;
@@ -84,7 +83,7 @@ extern "C" void func_08832138(Cam *s)
         int go = 1;
         if (e.kind == 2 && s->f410 > 0) wp = 0;
         else if (e.kind == 3 && s->f410 > 0) { go = 0; wp = 0; wq = 0; }
-        else if (e.kind == 4 && e.lim < s->f410) { go = 0; wp = 0; wq = 0; }
+        else if (e.kind == 4 && e.f30 < s->f410) { go = 0; wp = 0; wq = 0; }
         if (go && func_0882F9D8(s, &p, &q, &e)) {
             s->f420 = p; s->f430 = q;
             if (e.kind != 0 && e.kind != 2 && e.kind != 4) {
@@ -92,14 +91,14 @@ extern "C" void func_08832138(Cam *s)
             }
         }
     }
-    if (e.st1 > 0) {
-        int d = s->f410 - e.st1;
-        if (d >= 0) { float v = 0.0f; EaseA(v, e.mode, d, e.tot1, e.f14, e.d1); { const V &d = p - q; p = PlusQ(q, Nrm(d) * v); } { V x; V *px = &x; } wp = 1; }
+    if (e.f34 > 0) {
+        int d = s->f410 - e.f34;
+        if (d >= 0) { float v = 0.0f; EaseA(v, e.mode, d, e.f40, e.f14, e.f3C); { const V &d = p - q; p = PlusQ(q, Nrm(d) * v); } { V x; V *px = &x; } wp = 1; }
     }
-    if (e.st2 > 0) {
-        int d = s->f410 - e.st2;
+    if (e.f44 > 0) {
+        int d = s->f410 - e.f44;
         if (d >= 0) {
-            float a = 0.0f; float w = a; EaseB(w, e.mode, d, e.tot2, a, e.d2);
+            float a = 0.0f; float w = a; EaseB(w, e.mode, d, e.f50, a, e.f4C);
             { V df, m, up; V *pf = &df; V *pm = &m; const V *pu = &up; up.x = a; up.y = 1.0f; up.z = a; V dir = NrmQ(p - q); V r; const V *pd = &dir; Sub3(df, p, q); float len = LenB(df); Vec3_RotateAxis(&r, pd, pu, w * 0.017453292f); Mul3(df, r, len); Add3(m, q, df); p = m; }
         }
     }

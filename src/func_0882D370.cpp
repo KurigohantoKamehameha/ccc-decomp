@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/battle.h"
+#include "game/battle_camera.h"
 }
 
 struct ViewMode {
@@ -7,13 +8,6 @@ struct ViewMode {
     float value;
     int mode;
     unsigned char first;
-};
-
-struct ViewSettings {
-    char pad00[0x10];
-    float first;
-    char pad14[8];
-    float second;
 };
 
 static inline int ClampMode(const int &value, const int &low, const int &high)
@@ -33,14 +27,14 @@ extern "C" int func_0882D370(ViewMode *view, int mode, unsigned char force)
     view->mode = ClampMode(mode, 1, 2);
     Battle *battle = Battle_Get();
     if (!battle) return 0;
-    ViewSettings *settings = (ViewSettings *)battle->table;
+    BattleCameraData *settings = battle->camera;
     switch (view->mode) {
     case 1:
-        view->value = settings->first;
+        view->value = settings->f10;
         view->first = 1;
         break;
     case 2:
-        view->value = settings->second;
+        view->value = settings->f1C;
         view->first = 0;
         break;
     default:

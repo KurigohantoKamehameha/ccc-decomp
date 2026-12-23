@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -17,7 +18,7 @@ void StatusMenu_Dtor(int param_1,uint param_2)
     *(undefined **)(param_1 + 0x44) = &D_08A2CB48;
     StatusMenuState_Dtor(param_1 + 0xf8c,2);
     FileBuf_Dtor(param_1 + 0xf80,2);
-    Layout_Dtor(param_1 + 0xf20,2);
+    Layout_Dtor((Layout *)(param_1 + 0xf20),2);
     if (param_1 + 0xb10 != 0) {
       Surface_Dtor(param_1 + 0xed0,2);
       Surface_Dtor(param_1 + 0xe80,2);
@@ -42,7 +43,7 @@ void StatusMenu_Dtor(int param_1,uint param_2)
       Surface_Dtor(param_1 + 0x150,2);
       __vec_delete(param_1 + 0xb0,2,0x50,Surface_Dtor,0,0);
     }
-    Layout_Delete(param_1 + 0x50,2);
+    Layout_Delete((Layout *)(param_1 + 0x50),2);
     List_Release(param_1,0);
     if ((param_2 & 1) != 0) {
       Mem_Free(param_1);

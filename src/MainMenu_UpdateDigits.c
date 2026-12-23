@@ -30,7 +30,7 @@ extern void func_088A2A4C(void);
 void MainMenu_UpdateDigits(unsigned char *screen)
 {
     MainMenu_CallState(screen + 0x4B4, screen);
-    Layout_Update(screen + 0x180);
+    Layout_Update((Layout *)(screen + 0x180));
     MainMenu_UpdateWidgets(screen);
     if (screen[0x49C] == 1) {
         short *stats = g_Save.stats;

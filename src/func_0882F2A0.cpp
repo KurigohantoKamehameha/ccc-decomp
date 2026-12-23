@@ -1,9 +1,8 @@
 #include "game/battle.h"
+#include "game/battle_camera.h"
 
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-struct Param { int who, kind; float f8, fC, f10, f14, f18, f1C, f20, f24; };
-struct Table { char p00[0x66C]; Param list[8]; };
 inline BattleUnit *Pick(BattleUnit **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
 struct UnitList { BattleUnit *list[4]; BattleUnit *Get(int i) { return Pick(list, i); } };
 
@@ -26,14 +25,14 @@ inline void Mul(V &o, const V &a, float k) { V r; Vfpu_Vec3Scale(&r, &a, k); Cop
 inline void Nrm(V &o, const V &a) { const V *q = &a; V r; Vfpu_Vec3Normalize(&r, q); Copy(o, r); }
 inline float Len(const V &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 inline float MaxR(const float &v, const float &lo) { return v < lo ? lo : v; }
-inline void Calc(Cam *o, V *eye, V *at, const Param &c)
+inline void Calc(Cam *o, V *eye, V *at, const BattleCameraKey &c)
 {
-    func_0882FE64(o, c.who, c.kind, at, 0.0f, 0.0f, 0.0f);
+    func_0882FE64(o, c.unit, c.part, at, 0.0f, 0.0f, 0.0f);
     at->y = MaxR(at->y, 0.0f);
     float dist = c.f10, pitch = c.f8, yaw = c.fC, roll = c.f14;
     func_0882D65C(o, eye, at, &o->f400, dist, pitch, yaw, roll);
     if (c.f18 != 0.0f || c.f1C != 0.0f || c.f20 != 0.0f)
-        func_0882FE64(o, c.who, c.kind, at, c.f18, c.f1C, c.f20);
+        func_0882FE64(o, c.unit, c.part, at, c.f18, c.f1C, c.f20);
 }
 extern "C" void func_0882F2A0(Cam *o)
 {
@@ -43,7 +42,7 @@ extern "C" void func_0882F2A0(Cam *o)
     V t;
     V unused;
     V eye, at;
-    Param p;
+    BattleCameraKey p;
     V n, n2, n3;
     V up, dir, rot;
     V *pu = &unused;
@@ -51,8 +50,8 @@ extern "C" void func_0882F2A0(Cam *o)
     eye = t;
     o->PutAt(&t);
     at = t;
-    p = ((Table *)((Battle *)b)->table)->list[7];
-    int who = p.who;
+    p = ((Battle *)b)->camera->f784;
+    int who = p.unit;
     BattleUnit *a = ((UnitList *)((Battle *)b)->units)->Get(who);
     if (!a) return;
     func_0884106C(a, &t);

@@ -1,9 +1,8 @@
 #include "game/battle.h"
+#include "game/battle_camera.h"
 
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-struct Param { int who, kind; float f8, fC, f10, f14, f18, f1C, f20, f24; };
-struct Table { char p00[0x66C]; Param list[8]; };
 inline BattleUnit *Pick(BattleUnit **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
 struct UnitList { BattleUnit *list[4]; BattleUnit *Get(const int &i) { return Pick(list, i); } };
 
@@ -17,14 +16,14 @@ void func_0882E114(Cam *, float);
 void func_0882FBE0(Cam *, int, int);
 }
 inline float MaxR(const float &v, const float &lo) { return v < lo ? lo : v; }
-inline void Calc(Cam *o, V *eye, V *at, const Param &c)
+inline void Calc(Cam *o, V *eye, V *at, const BattleCameraKey &c)
 {
-    func_0882FE64(o, c.who, c.kind, at, 0.0f, 0.0f, 0.0f);
+    func_0882FE64(o, c.unit, c.part, at, 0.0f, 0.0f, 0.0f);
     at->y = MaxR(at->y, 0.0f);
     float dist = c.f10, pitch = c.f8, yaw = c.fC, roll = c.f14;
     func_0882D65C(o, eye, at, &o->f400, dist, pitch, yaw, roll);
     if (c.f18 != 0.0f || c.f1C != 0.0f || c.f20 != 0.0f)
-        func_0882FE64(o, c.who, c.kind, at, c.f18, c.f1C, c.f20);
+        func_0882FE64(o, c.unit, c.part, at, c.f18, c.f1C, c.f20);
 }
 extern "C" void func_0882D8BC(Cam *o, int kind)
 {
@@ -33,17 +32,17 @@ extern "C" void func_0882D8BC(Cam *o, int kind)
         return;
     V t;
     int who;
-    Param p;
+    BattleCameraKey p;
     if (kind == 0x11)
-        p = ((Table *)((Battle *)b)->table)->list[0];
+        p = ((Battle *)b)->camera->keys[0];
     else if (kind == 0x12)
-        p = ((Table *)((Battle *)b)->table)->list[2];
+        p = ((Battle *)b)->camera->keys[2];
     else if (kind == 0x13)
-        p = ((Table *)((Battle *)b)->table)->list[1];
+        p = ((Battle *)b)->camera->keys[1];
     else
-        p = ((Table *)((Battle *)b)->table)->list[0];
+        p = ((Battle *)b)->camera->keys[0];
     V eye, at;
-    who = p.who;
+    who = p.unit;
     func_0882FBE0(o, 5, 0);
     BattleUnit *a = ((UnitList *)((Battle *)b)->units)->Get(who);
     if (!a)

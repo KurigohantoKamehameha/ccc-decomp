@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned int undefined4;
@@ -25,13 +26,13 @@ int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
 {
   List_Init(param_1, 0);
   *((undefined **) (param_1 + 0x44)) = &D_08A2CA18;
-  Layout_Init(param_1 + 0x50);
-  Layout_Init(param_1 + 0xb0);
-  Layout_Init(param_1 + 0x110);
-  Layout_Init(param_1 + 0x170);
-  Layout_Init(param_1 + 0x1d0);
+  Layout_Init((Layout *)(param_1 + 0x50));
+  Layout_Init((Layout *)(param_1 + 0xb0));
+  Layout_Init((Layout *)(param_1 + 0x110));
+  Layout_Init((Layout *)(param_1 + 0x170));
+  Layout_Init((Layout *)(param_1 + 0x1d0));
   SgState_Ctor(param_1 + 0x230);
-  Layout_Ctor(param_1 + 0x260);
+  Layout_Ctor((Layout *)(param_1 + 0x260));
   SgAsset_Init(param_1 + 0x2c0);
   func_088BA844(param_1 + 0x2e0, 0xb4000000, 3, 1, 0);
   func_0889C9AC(param_1 + 0x310);

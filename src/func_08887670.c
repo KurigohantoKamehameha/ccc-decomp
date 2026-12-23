@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -24,10 +25,10 @@ int func_08887670(int param_1)
 {
   List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2C768;
-  Layout_Init(param_1 + 0x50);
+  Layout_Init((Layout *)(param_1 + 0x50));
   __vec_new(param_1 + 0xb0,6,0x140,ItemMenuRow_Ctor);
   __vec_new(param_1 + 0x830,2,0xa0,ItemMenuIcon_Ctor);
-  Layout_Ctor(param_1 + 0x970);
+  Layout_Ctor((Layout *)(param_1 + 0x970));
   func_088BB8C4(param_1 + 0x9d0);
   func_088BB8C4(param_1 + 0x9dc);
   func_0889C9AC(param_1 + 0x9f0);

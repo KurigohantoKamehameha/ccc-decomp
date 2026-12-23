@@ -1,6 +1,6 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-struct Layout { void *handle; };
 struct Point { float x; float y; Point() {} Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 extern "C" Point *func_089986A8(Point *, const Point *, const Point *);
 inline Point operator+(const Point &a, const Point &b)
@@ -18,11 +18,7 @@ inline Point &operator+=(Point &pos, const Point &offset)
 struct Panel {
     char pad[0x10];
     Layout layout;
-    char gap[0x70 - 0x14];
     Layout icons;
-    char gap2[0xB0 - 0x74];
-    Point pos;
-    char gap3[0x10];
     Point offset;
     char gap4[0x1C];
     int mode;
@@ -57,6 +53,6 @@ extern "C" void PopupDialog_PositionIcons(Panel *panel)
         func_088B81F8(&panel->icons, panel->value);
         pos += shift;
         pos += panel->offset;
-        panel->pos = pos;
+        *(Point *)&panel->icons.pos = pos;
     }
 }

@@ -1,13 +1,14 @@
 #include "game/vec.h"
 #include "game/battle.h"
 #include "game/layout.h"
+#include "game/battle_hud.h"
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 extern "C" int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 struct Actor; struct Hand { Actor *a; };
 struct Side { int f0, f4; Hand *f8; };
 
-struct S { char p[0x60]; char l60[0x794]; int f7F4; int f7F8[3]; int f804[3]; int Top() const { return f7F8[f7F4] - f804[f7F4]; } int Sk(int i) const { return f7F8[f7F4] - f804[f7F4] + i; } int Row() const { return f804[f7F4]; } };
+
 union Flags { int v; struct { int k; } b; };
 extern "C" {
 void func_088554BC(void *, int, Vec3A *, LocalColor *);
@@ -26,7 +27,7 @@ int Chara_GetHp(Actor *);
 void func_08854F78(int, int, int, LocalColor, int, int, int);
 void BattleHud_DrawPercentBar(int, int, unsigned int, int, int, int, int, unsigned int, float, float);
 }
-extern "C" void func_088606A4(S *s)
+extern "C" void func_088606A4(BattleHud *s)
 {
     Battle *b = Battle_Get();
     if (!b)
@@ -40,15 +41,15 @@ extern "C" void func_088606A4(S *s)
     v.x = 0.0f;
     v.y = 0.0f;
     v.z = 0.0f;
-    func_088554BC(s->l60, 4, &v, &c);
+    func_088554BC(((char *)&s->l60), 4, &v, &c);
     P2 icon(0.0f, 0.0f);
-    Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1DB8), &icon);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B1DB8), &icon);
     P2 cost(0.0f, 0.0f);
-    Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1728), &cost);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B1728), &cost);
     P2 ic(0.0f, 0.0f);
-    Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1714), &ic);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B1714), &ic);
     P2 name(0.0f, 0.0f);
-    Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B171C), &name);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B171C), &name);
     int top = s->f7F4[s->f7F8] - s->f7F4[s->f804];
     int none = 1;
     for (int i = 0; i < 6; i++) {
@@ -73,7 +74,7 @@ extern "C" void func_088606A4(S *s)
         D_08A28690.v = 0;
         D_08A28690.b.k = 16;
     }
-    func_088554BC(s->l60, 0, &v, &c);
+    func_088554BC(((char *)&s->l60), 0, &v, &c);
     Actor *a = h->a;
     int max = func_088270A0(a);
     int hp = Chara_GetHp(a);
@@ -81,14 +82,14 @@ extern "C" void func_088606A4(S *s)
     if (hp > 0)
         pct = (int)((float)max / (float)hp * 100.0f);
     P2 q(0.0f, 0.0f);
-    Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B2034), &q);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B2034), &q);
     func_08854B0C(q.x, q.y, 1.0f, 1.0f, 0.0f, (c.a << 24) | 0xFFFFFF, 0, 0, 0x1F40074, 0, 14, true, true);
     P2 num(0.0f, 0.0f);
-    Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B203C), &num);
-    c = Layout_GetPartColorNamed(s->l60, D_089B203C);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B203C), &num);
+    c = Layout_GetPartColorNamed(((char *)&s->l60), D_089B203C);
     func_08854F78(max, (int)num.x, (int)num.y, c, 14, 0x1340016, 12);
     P2 bar(0.0f, 0.0f);
-    Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B2028), &bar);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B2028), &bar);
     int bx = (int)bar.x, by = (int)bar.y;
     float fp = (float)pct;
     BattleHud_DrawPercentBar(bx, by, (c.a << 24) | 0xFFFFFF, 0x1F40028, 0, 0, 14, 0, fp, 0.0f);

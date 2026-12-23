@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 typedef struct P
 {
   int a;
@@ -18,7 +19,7 @@ void Sg_RefreshListParts(char *o)
     if (IntRing_Get(o + 0x36C0, &v, i))
     {
       new_var = D_089B9518[i].a;
-      Layout_SetPartNamed(o + 0x50, new_var, v);
+      Layout_SetPartNamed((Layout *)(o + 0x50), new_var, v);
     }
   }
 

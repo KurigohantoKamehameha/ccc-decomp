@@ -1,9 +1,9 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-struct Layout { void *handle; };
 struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 struct State { int step; int kind; };
-struct Panel { char pad[0x170]; Layout layout; char pad2[0x1D0 - 0x174]; Layout icons; char pad3[0x1F4 - 0x1D4]; int iconCount; char pad4[0x210 - 0x1F8]; Point pos; char pad5[0x244 - 0x220]; State state; };
+struct Panel { char pad[0x170]; Layout layout; Layout icons; char pad5[0x14]; State state; };
 extern "C" char D_089B997C[1];
 extern "C" char D_089B9984[1];
 extern "C" char D_089B998C[1];
@@ -36,10 +36,10 @@ extern "C" void Sg_PositionProfileIcons(Panel *panel)
         Point pos(0.0f, 0.0f);
         Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, (int)(part)), &pos);
         Color color = Layout_GetPartColorNamed(&panel->layout, part);
-        int count = panel->iconCount;
+        int count = panel->icons.partCount;
         for (int i = 0; i < count; i++) {
             Layout_SetPartAlpha(&panel->icons, i, color);
         }
-        panel->pos = pos;
+        *(Point *)&panel->icons.pos = pos;
     }
 }

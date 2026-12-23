@@ -39,7 +39,7 @@ Almost everything uses these, so settle them before the packets. Until then, nei
 
 | Type | Owner |
 |---|---|
-| Vectors and matrices (`game/vec.h`, done in both ranges), `Actor` (`game/actor.h`, done in range A), `Battle` (`game/battle.h`, `game/battle_unit.h`, `game/unit_events.h`, done in range A), `Layout` | A |
+| Vectors and matrices (`game/vec.h`, done in both ranges), `Actor` (`game/actor.h`, done in range A), `Battle` (`game/battle.h`, `game/battle_unit.h`, `game/unit_events.h`, done in range A), `Layout` (`game/layout.h`, done in both ranges) | A |
 | `Script` (done; the struct is in `game/script_state.h`, `Actor` contains two; include `game/script.h` to call `Script_*`), `Surface`, camera, `Task`, lists | B |
 
 Vectors: use the types in `include/game/vec.h`. `W` means the last words are integers, and `A` means aligned to 16 bytes, which
@@ -71,8 +71,19 @@ and write shared fields by name: a cast to a private struct at the field's addre
 compiler keep that address in a register and no longer matches.
 
 Still private, because their own unions, operators or constructors decide the match: `func_0883E43C`, `func_0884C44C`,
-`func_0884D960`, `func_0885C038`, `func_088645F0`, `func_0886AE1C`, `func_0886CC24`, `func_0886D178`. `Battle.hud` and
-`Battle.table` are still ints that the sources cast; they get types with `Layout`.
+`func_0884D960`, `func_0885C038`, `func_088645F0`, `func_0886AE1C`, `func_0886CC24`, `func_0886D178`. `Battle.hud`
+is a `BattleHud` (`game/battle_hud.h`, 0xAF0 bytes, built by `BattleHud_Init`), the 2D layouts and counters of the battle screen.
+`Battle.camera` (formerly `table`) is a `BattleCameraData` (`game/battle_camera.h`), the camera data file that
+`Battle_Enter` loads: default views, single keys, two-key moves and the shot list. `func_0885E098` and `func_08859388` only match with a private view of the HUD.
+
+A `Layout` is 0x60 bytes: a `Mob` followed by the parts, the running motion and the position. `game/layout.h` has the struct,
+its `LayoutPart` (0x30) and `LayoutBind`; `game/mob.h` the `Mob` base, whose `layout` member is a `Script` because motions are
+scripts; `game/mob_part.h` the script task seen as a layout part. `game/layout_funcs.h` has the real prototypes of the
+framework. It conflicts with `funcs.h` and `protos.h`, so files that need those include `layout.h` and declare what they call.
+Its three `bool` functions are only declared as such after `#define LAYOUT_BOOL`, since the old C++ dialect has no `bool`.
+The byte at 0x50 is `shared`, not a visibility flag. `tools/adopt_layout.py` converts private copies.
+Still private: `func_08887150` and `func_0885FFC0` (the indicator's position copy needs its own type).
+`Layout_PlayMotion` still needs a `volatile` read of `motion`.
 
 ## Working rules
 

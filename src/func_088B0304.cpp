@@ -39,7 +39,7 @@ char *func_088B0304(char *s)
     Surface_Ctor(s + 0xE30);
     Surface_Ctor(0xE80 + s);
     Surface_Ctor(0xED0 + s);
-    Layout_Ctor(s + 0xF20);
+    Layout_Ctor((Layout *)(s + 0xF20));
     FileBuf_Ctor(0xF80 + s);
     StatusMenuState_Ctor(s + 0xF8C);
     T *t = (T *)s; t->fB8 = 0; t->fA4 = -1; t->fA8 = -1; t->fAC = -1; int x = 0; t->fB0 = x; int y = 0; t->fB4 = y; List_PushBack(g_TaskList, s); Task_SetPriority(s, 7);

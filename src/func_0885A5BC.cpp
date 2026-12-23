@@ -1,12 +1,12 @@
 #include "game/battle.h"
 #include "game/layout.h"
+#include "game/battle_hud.h"
 
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 extern "C" int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 struct Rect { float x, y, w, h; };
 
-struct S { char l0[0x300]; Layout l300; char pad360[0x60]; Layout l3C0; Layout l420; Layout l480; char pad4E0[0xD0]; char l5B0[0x30]; char l5E0[0x150]; const char *f730; int f734, f738, f73C, f740; bool f744, f745; char p[0xA6]; int f7EC; char q[0x24]; bool f814; char r[0x27]; int f83C; char t[0x294]; int fAD4, fAD8; bool fADC; };
 extern "C" {
 extern const char D_089B1854[1], D_089B1860[1], D_089B186C[1], D_089B1878[1];
 extern const int D_089B182C[10];
@@ -14,18 +14,18 @@ void Layout_ShowPartNamed(void *, const char *, bool);
 void Layout_SetPartNamed(void *, const char *, int);
 bool func_0884BFF0(void);
 void Layout_Draw(void *);
-void func_0885C038(S *);
-void func_0885DC4C(S *);
-void func_08860F5C(S *);
-void func_08858D4C(S *);
+void func_0885C038(BattleHud *);
+void func_0885DC4C(BattleHud *);
+void func_08860F5C(BattleHud *);
+void func_08858D4C(BattleHud *);
 extern int D_08A29338;
 void Layout_SetFlags(void *, int);
-void func_08858138(S *);
-void func_088585DC(S *);
-void func_088589BC(S *);
-void func_088587C0(S *);
+void func_08858138(BattleHud *);
+void func_088585DC(BattleHud *);
+void func_088589BC(BattleHud *);
+void func_088587C0(BattleHud *);
 void func_08859388(void);
-void func_0885FFC0(S *);
+void func_0885FFC0(BattleHud *);
 void func_088BAA88(void *, Rect *);
 void func_088BA9B8(void *);
 extern P2 D_08B64F60;
@@ -33,7 +33,7 @@ int Text_Measure(const char *, int, int);
 void Layout_DrawText(void *, P2 *, P2 *, const char *, int, int, int);
 void PopupDialog_Draw(void *);
 }
-extern "C" void func_0885A5BC(S *s)
+extern "C" void func_0885A5BC(BattleHud *s)
 {
     Battle *b = Battle_Get();
     if (b && !b->f48)
@@ -114,14 +114,14 @@ extern "C" void func_0885A5BC(S *s)
             r.y = 240.0f;
             r.w = 480.0f;
             r.h = 272.0f;
-            func_088BAA88(s->l5B0, &r);
-            func_088BA9B8(s->l5B0);
+            func_088BAA88(s->f5B0, &r);
+            func_088BA9B8(s->f5B0);
             P2 pos(240.0f, (r.y + r.h) * 0.5f);
             const char *text = s->f730;
             int w = Text_Measure(text, (int)D_08B64F60.x, -1);
             pos.x -= (float)(w >> 1);
             Layout_DrawText(&s->l480, &pos, &D_08B64F60, text, -1, 0, 3);
         }
-        PopupDialog_Draw(s->l5E0);
+        PopupDialog_Draw(s->f5E0);
     }
 }

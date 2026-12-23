@@ -6,10 +6,9 @@ struct Color { unsigned char r, g, b, a; Color() {} Color(int v) { *(int *)this 
 struct Base { char p[0x44]; virtual void v0(); virtual void v1(); };
 struct Surf : Base { char q[8]; };
 struct Sf { char p[0x34]; int f34; char q[0x18]; };
-struct Lay { char p[0x60]; };
 struct Pic { int f0; char big[16][0x1800]; char small[16][0x44]; };
 struct Sel { int id, f4, slot; };
-struct S { char p00[0x50]; Lay l50, lB0, l110, l170; Surf f1D0[8], f450[8], f6D0[5], f860[8], fAE0[13], fEF0[3], fFE0[3]; char f10D0[0x50]; Surf f1120[3]; char seq[0x14]; Sel sel; char p1230[0x10]; Lay f1240, f12A0; int f1300, f1304, f1308, f130C, f1310; char f1314[0xC]; char f1320[0xE4]; char text[10][0x80]; char p1904[8]; Pic *pics[8]; char f192C[0x810]; };
+struct S { char p00[0x50]; Layout l50, lB0, l110, l170; Surf f1D0[8], f450[8], f6D0[5], f860[8], fAE0[13], fEF0[3], fFE0[3]; char f10D0[0x50]; Surf f1120[3]; char seq[0x14]; Sel sel; char p1230[0x10]; Layout f1240, f12A0; int f1300, f1304, f1308, f130C, f1310; char f1314[0xC]; char f1320[0xE4]; char text[10][0x80]; char p1904[8]; Pic *pics[8]; char f192C[0x810]; };
 extern "C" {
 extern const PMF D_089B6490, D_089B6488, D_089B6498; extern const float D_089BB8B0; extern const int D_089BB8A4;
 extern const char D_089B6AE8[1], D_089B6AF0[1], D_089B6AF8[1], D_089B6B00[1], D_089B6B08[1];

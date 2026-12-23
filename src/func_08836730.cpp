@@ -1,13 +1,13 @@
 #include "game/battle.h"
-
+#include "game/battle_hud.h"
 extern "C" {
 int rand(void);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
-struct Hud { char pad0[0x7EC]; unsigned int f7EC; char pad7F0[0x10]; };
 
 
-struct Pad { char p0[0x44]; int f44; char p48[0xC]; int f54; char p58[0xC]; int f64; };
-extern Pad g_Pad;
+
+struct LocalPad { char p0[0x44]; int f44; char p48[0xC]; int f54; char p58[0xC]; int f64; };
+extern LocalPad g_Pad;
 extern void *g_Sound;
 extern int D_08A28450[1];
 int func_088504DC(Battle *);
@@ -19,9 +19,9 @@ int func_0884B8F4(int);
 int func_0884B8E0(int);
 void func_088504D0(Battle *, void *);
 void func_088504E4(Battle *, int);
-void func_088336E8(int *, Hud *);
-void func_08856E4C(Hud *, int);
-void Pad_Clear(Pad *);
+void func_088336E8(int *, BattleHud *);
+void func_08856E4C(BattleHud *, int);
+void Pad_Clear(LocalPad *);
 int func_088343BC(Battle *, int, int);
 void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
@@ -49,7 +49,7 @@ int func_08836730(Battle *b, int side, int *act, int idx)
             r = 1;
         }
     } else {
-        func_088336E8(&b->side[side].f48, ((Hud *)b->hud));
+        func_088336E8(&b->side[side].f48, ((BattleHud *)b->hud));
         if (Trig(g_Pad.f44)) {
             func_088504D0(b, (void *)1);
             func_088504E4(b, 2);
@@ -62,7 +62,7 @@ int func_08836730(Battle *b, int side, int *act, int idx)
             default: if (*act) r = 1; break;
             }
         } else if (Trig(g_Pad.f64)) {
-            { int v = (((Hud *)b->hud)->f7EC & 1) ^ 1; func_08856E4C(((Hud *)b->hud), v != 0); }
+            { int v = (((BattleHud *)b->hud)->f7EC & 1) ^ 1; func_08856E4C(((BattleHud *)b->hud), v != 0); }
             b->side[side].f48 = 0;
             Pad_Clear(&g_Pad);
             Play(0, true);

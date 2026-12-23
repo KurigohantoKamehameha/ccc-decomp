@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -28,7 +29,7 @@ int EquipMenu_Ctor(int param_1,undefined4 param_2,undefined4 param_3)
 
   List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2C618;
-  Layout_Init(param_1 + 0x50);
+  Layout_Init((Layout *)(param_1 + 0x50));
   __vec_new(param_1 + 0xb0,5,0x50,Surface_Ctor);
   __vec_new(param_1 + 0x240,2,0x50,Surface_Ctor);
   __vec_new(param_1 + 0x2e0,2,0x50,Surface_Ctor);
@@ -36,7 +37,7 @@ int EquipMenu_Ctor(int param_1,undefined4 param_2,undefined4 param_3)
   __vec_new(param_1 + 0x420,6,0x50,Surface_Ctor);
   __vec_new(param_1 + 0x600,6,0x50,Surface_Ctor);
   __vec_new(param_1 + 0x7e0,2,0x50,Surface_Ctor);
-  Layout_Ctor(param_1 + 0x880);
+  Layout_Ctor((Layout *)(param_1 + 0x880));
   func_088BB8C4(param_1 + 0x8e0);
   EquipMenuState_Ctor(param_1 + 0x8ec);
   FileBuf_Ctor(param_1 + 0x91c);

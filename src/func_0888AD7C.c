@@ -1,16 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
-typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
-typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
-typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
-void func_088B7F60(float param_1, float param_2, int * param_3);
+#include "game/layout_funcs.h"
 
-void func_0888AD7C(int param_1)
-
+void func_0888AD7C(Layout *set)
 {
-  Layout_PlayMotion((int *)(param_1 + 0x120),1,'\x01','\0');
-  func_088B7F60(1.0,0.25,(int *)(param_1 + 0x180));
-  return;
+    Layout_PlayMotion(set + 3, 1, 1, 0);
+    func_088B7F60(set + 4, 1.0f, 0.25f);
 }

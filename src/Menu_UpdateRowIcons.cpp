@@ -1,18 +1,12 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-struct Layout { void *handle; };
 struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
 struct Panel {
     char pad[0x50];
     Layout layout;
-    char gap[0xB0 - 0x54];
     Layout icons;
-    char gap2[0xD4 - 0xB4];
-    int iconCount;
-    char gap3[0xF0 - 0xD8];
-    Point pos;
-    char gap4[0x10];
     char widget[0x3C];
     char sequence[0x14];
     int row;
@@ -24,12 +18,12 @@ struct Panel {
 
     void positionAndTint(Color color, Point &point, float y) {
         int i = 0;
-        int count = iconCount;
+        int count = icons.partCount;
         point.y = y;
         if (i < count) do {
             Layout_SetPartAlpha(&icons, i, color);
             ++i;
-        } while (i < iconCount);
+        } while (i < icons.partCount);
     }
 };
 extern "C" char D_089B8F94[1];
@@ -55,7 +49,7 @@ extern "C" void Menu_UpdateRowIcons(Panel *panel)
     Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, (int)(D_08A28D9C)), &pos);
     float y = pos.y + *row * 21.0f;
     panel->positionAndTint(color, pos, y);
-    panel->pos = pos;
+    *(Point *)&panel->icons.pos = pos;
     if (panel->active == 1)
         func_0889ABC8();
 }

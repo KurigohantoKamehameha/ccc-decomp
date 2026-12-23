@@ -2,6 +2,7 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/layout.h"
+#include "game/battle_hud.h"
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
@@ -12,12 +13,12 @@ struct LocalSave { char p[0x70]; int f70; char q[0x14]; char f88[12], f94[0xC38]
 struct Stat { int a, b; Stat() {} Stat(int x, int y) { a = x; b = y; } };
 struct Named;
 extern "C" { Named *Item_Find(int, int); Named *Equip_Find(int, int); }
-struct S { Named *It() const { return Item_Find(f84C, f850); } Named *Eq() const { return Equip_Find(f84C, f850); } char p[0x180]; char l180[0x400]; char f580[0x2C0]; int f840, f844, f848, f84C, f850, f854, f858, f85C, f860, f864, f868, f86C, f870, f874, f878, f87C, f880, f884, f888; int A() const { return f84C; } int B() const { return f850; } bool Has2() const { return A() != -1 && B() != -1; } int F840() const { return f840; } int F878() const { return f878; } bool Has() const { return f84C != -1 && f850 != -1; } };
+struct BattleHudView : BattleHud { Named *It() const { return Item_Find(f84C, f850); }     Named *Eq() const { return Equip_Find(f84C, f850); }     int A() const { return f84C; }     int B() const { return f850; }     bool Has2() const { return A() != -1 && B() != -1; }     int F840() const { return f840; }     int F878() const { return f878; }     bool Has() const { return f84C != -1 && f850 != -1; } };
 inline int Bgr(LocalColor c) { int v = (c.g << 8) | c.r; v |= c.a << 24; v |= c.b << 16; return v; }
 struct Named { char p[8]; char name[1]; };
 extern "C" {
 void func_088BA9B8(void *);
-void func_08858A1C(S *, int, int);
+void func_08858A1C(BattleHudView *, int, int);
 extern int D_08A2D6A4[36];
 extern const char *D_08A285FC[36];
 void func_088B76D0(Layout *, int, P3 *);
@@ -51,21 +52,21 @@ int func_08806764(int);
 void func_088549D0(unsigned int, int, int, int, int, float, float, float, float, float, float);
 int Chara_GetHp(void *);
 int Chara_GetMaxHp(void *);
-void func_08858BE4(S *, Stat *, int);
+void func_08858BE4(BattleHudView *, Stat *, int);
 void Layout_Draw(Layout *);
 }
-inline float Ratio(S *s) { float r = 1.0f; if (g_Save.fCE0 > 0 && s->f85C != 3 && s->f840 < 99) { int need = func_08806764(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; } return r; }
-inline float R0(const S *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = func_08806764(s->f840); int left = need - g_Save.fCE0; if (left <= 0) return 0.0f; return (float)left / (float)need; }
-inline float R1(const S *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = func_08806764(s->f840); int left = need - g_Save.fCE0; return left <= 0 ? 0.0f : (float)left / (float)need; }
-inline float R2(const S *s) { float r = 1.0f; if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return r; int need = func_08806764(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; return r; }
-inline float R3(const S *s) { float r = 1.0f; if (!(g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99)) { int need = func_08806764(s->f840); int left = need - g_Save.fCE0; if (left <= 0) r = 0.0f; else r = (float)left / (float)need; } return r; }
-extern "C" void func_08860F5C(S *s)
+inline float Ratio(BattleHudView *s) { float r = 1.0f; if (g_Save.fCE0 > 0 && s->f85C != 3 && s->f840 < 99) { int need = func_08806764(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; } return r; }
+inline float R0(const BattleHudView *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = func_08806764(s->f840); int left = need - g_Save.fCE0; if (left <= 0) return 0.0f; return (float)left / (float)need; }
+inline float R1(const BattleHudView *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = func_08806764(s->f840); int left = need - g_Save.fCE0; return left <= 0 ? 0.0f : (float)left / (float)need; }
+inline float R2(const BattleHudView *s) { float r = 1.0f; if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return r; int need = func_08806764(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; return r; }
+inline float R3(const BattleHudView *s) { float r = 1.0f; if (!(g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99)) { int need = func_08806764(s->f840); int left = need - g_Save.fCE0; if (left <= 0) r = 0.0f; else r = (float)left / (float)need; } return r; }
+extern "C" void func_08860F5C(BattleHudView *s)
 {
     if (s->f85C <= 0) return;
     func_088BA9B8(s->f580);
     P3 p(0.0f, 0.0f, 0.0f);
     func_08858A1C(s, s->f840, s->f878);
-    Layout *l = (Layout *)s->l180;
+    Layout *l = &s->l180;
     func_088B76D0(l, D_08A2D6A4[4], &p);
     LocalColor c = Layout_GetPartColor(l, D_08A2D6A4[4]);
     char name[0x100];

@@ -12,8 +12,8 @@ struct BattleView : Battle {
 template<class T> inline const T &ClT(const T &v, const T &lo, const T &hi) { return v < lo ? lo : hi < v ? hi : v; }
 struct Sv { char _0[0xCE4]; int fCE4[64]; void Inc(int i) { fCE4[i]++; fCE4[i] = ClT<int>(fCE4[i], 0, 255); } };
 struct Rs { int a, b, c, d, e, f, g; };
-extern "C" { extern Sv g_Save; int rand(void); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); void func_08857ABC(int *, int, int); void ScreenFx_SetFilterOn(int); int func_088283DC(int, int, int); int Chara_GetHp(int); int Chara_GetMaxHp(int); void func_088272C4(int, int); void func_08826DDC(int, int); int func_08829600(int); void func_08825050(int, int *, int *, int);
-int func_08827824(int); int func_08827898(int); int func_088071B8(void); int func_0882790C(int); int func_08827FF4(int); int func_08827AD8(int); int func_08827980(int, int); int func_08827A2C(int, int); void func_08804890(int, int, int); int func_088220EC(int); void Var_AddClamp(int, int, int, int); float func_08826FE4(int); int func_088267CC(int); int Chara_GetKind(int); int func_08821E40(int); void func_08849554(BattleUnitView *, int, int); void func_08857320(int *, Rs *); }
+extern "C" { extern Sv g_Save; int rand(void); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); void func_08857ABC(struct BattleHud *, int, int); void ScreenFx_SetFilterOn(int); int func_088283DC(int, int, int); int Chara_GetHp(int); int Chara_GetMaxHp(int); void func_088272C4(int, int); void func_08826DDC(int, int); int func_08829600(int); void func_08825050(int, int *, int *, int);
+int func_08827824(int); int func_08827898(int); int func_088071B8(void); int func_0882790C(int); int func_08827FF4(int); int func_08827AD8(int); int func_08827980(int, int); int func_08827A2C(int, int); void func_08804890(int, int, int); int func_088220EC(int); void Var_AddClamp(int, int, int, int); float func_08826FE4(int); int func_088267CC(int); int Chara_GetKind(int); int func_08821E40(int); void func_08849554(BattleUnitView *, int, int); void func_08857320(struct BattleHud *, Rs *); }
 struct Rn { unsigned seed; Rn() { seed = rand(); } unsigned short Next() { seed = seed * 0x343FD + 0x269EC3; return (seed >> 16) & 0x7FFF; } int Pct() { return Next() % 100 + 1; } };
 inline int Max(const int &a, const int &b) { return a < b ? b : a; }
 inline int Clv(int v, int lo, int hi) { return v < lo ? lo : hi < v ? hi : v; }
@@ -28,7 +28,7 @@ inline int Kp(BattleView *s, BattleUnitView *u) { return func_08826FE4(((int)u->
 extern "C" void func_08851398(BattleView *s)
 {
     Rs z; int a, b; s->fDC = 8;
-    func_08857ABC(((int *)s->hud), 0, 0); ScreenFx_SetFilterOn(0);
+    func_08857ABC(s->hud, 0, 0); ScreenFx_SetFilterOn(0);
     if (!s->fC0) {
 int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = s->units;
     if (((BattleUnitView *)l.u[0])->Id() == 0x11 || ((BattleUnitView *)l.u[0])->Id() == 0x13 || ((BattleUnitView *)l.u[0])->Id() == 0x12 || ((BattleUnitView *)l.u[0])->Id() == 0x14) {
@@ -91,6 +91,6 @@ int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = s->units;
         if (k == 0) func_08849554((BattleUnitView *)l.u[0], 0x19, 0); else if (k == 1) func_08849554((BattleUnitView *)l.u[0], 0x1A, 0); else if (k == 2) func_08849554((BattleUnitView *)l.u[0], 0x1B, 0);
     }
     z.a = l1; z.b = s->f3AC; z.c = s->f3B4; z.d = s->f3B8; z.e = s->f3BC; z.f = one; z.g = kd;
-    func_08857320(((int *)s->hud), &z);
+    func_08857320(s->hud, &z);
 }
 }

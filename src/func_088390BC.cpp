@@ -1,20 +1,17 @@
 #define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
+#include "game/battle_hud.h"
 
-struct T { int a, b, c; void Set(int x, int y, int z) { a = x; b = y; c = z; } };
-struct E { int a, b, c, d, e; void Hit() { b = -1; c = 0; d = 2; } };
-struct V { int st, b, c; void Set(int s) { st = s; c = 0; b = 0; } };
-struct Vs { V v[2]; int At(int i) const { if (i < 0 || (unsigned int)i >= 2) return 0; return v[i].st; } };
-struct Hud { char pad0[0x88C]; T f88C; E f898[2]; char pad8C0[0x30]; V f8F0[2]; };
-struct Hx : Hud { const E &Ge(int i) const { return f898[i]; } int Gv(int i) const { if (i < 0 || (unsigned int)i >= 2) return 0; const V &p = f8F0[i]; return p.st; } int Gw(int i) const { return ((const Vs *)f8F0)->At(i); } int Gx(int i) const { return i < 0 || (unsigned int)i >= 2 ? 0 : f8F0[i].st; } void St(int i, int s) { f8F0[i].st = s; f8F0[i].c = 0; f8F0[i].b = 0; } void Hit(int i) { f898[i].b = -1; f898[i].c = 0; f898[i].d = 2; } void One(int a, int b, int c) { f88C.a = a; f88C.b = b; f88C.c = c; } };
+struct Turns { HudTurn v[2]; int At(int i) const { if (i < 0 || (unsigned int)i >= 2) return 0; return v[i].id; } };
+struct BattleHudView : BattleHud { const HudSlot &Ge(int i) const { return f898[i]; } int Gv(int i) const { if (i < 0 || (unsigned int)i >= 2) return 0; const HudTurn &p = f8F0[i]; return p.id; } int Gw(int i) const { return ((const Turns *)f8F0)->At(i); } int Gx(int i) const { return i < 0 || (unsigned int)i >= 2 ? 0 : f8F0[i].id; } void St(int i, int s) { f8F0[i].id = s; f8F0[i].state = 0; f8F0[i].time = 0; } void Hit(int i) { f898[i].b = -1; f898[i].c = 0; f898[i].d = 2; } void One(int a, int b, int c) { f88C = a; f890 = b; f894 = c; } };
 
 inline bool Bt(unsigned int v, unsigned int b) { return (v & b) != 0; }
 extern "C" int rand(void);
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" { extern void *g_Camera; extern void *g_Sound; int Sound_PlaySeIndex(void *, int, bool, int, int, int);
 void func_0882FBE0(void *, int, int); void func_0882D8BC(void *, int); int func_088372C0(int, int); void func_0884F62C(Battle *, int, int, int); void func_0884DC30(Battle *, int); void func_08841760(BattleUnit *, int); int func_0884EEBC(Battle *, int, int); int func_0883734C(int); int func_08837360(int); int func_0884DC28(Battle *); void func_088575F0(void *); int func_08837338(int); void func_088414D0(BattleUnit *); int func_0884B8A8(void *); int func_0884B8B4(void *); int func_0884B8C0(void *); int func_0884B8CC(void *); int func_0885204C(Battle *, void **, int, unsigned char *); int func_08851C5C(Battle *, void **); int func_0884EE44(Battle *, int, void *, int); void func_08840E80(BattleUnit *); void func_08845964(BattleUnit *); void func_08837B8C(Battle *); }
-struct Hv { Hx *v[256]; }; struct Hw { Hx *h; };
-inline void St(Battle *s, int i, int v) { Hx *h = ((Hx *)s->hud); h->f8F0[i].st = v; h->f8F0[i].c = 0; h->f8F0[i].b = 0; }
+struct Hv { BattleHudView *v[256]; }; struct Hw { BattleHudView *h; };
+inline void St(Battle *s, int i, int v) { BattleHudView *h = ((BattleHudView *)s->hud); h->f8F0[i].id = v; h->f8F0[i].state = 0; h->f8F0[i].time = 0; }
 inline unsigned char Lk(const BattleSide *q, int i, int t) { return q[i].f3C[t]; }
 inline void SetT(Battle *s, int i, int a, int b, int c) { s->f3E4[i].f0 = a; s->f3E4[i].f4 = b; s->f3E4[i].f8 = c; }
 inline void Se2(int n, bool c) { Sound_PlaySeIndex(g_Sound, n, c, 0, 0x7F, 0x40); }
@@ -23,7 +20,7 @@ inline void Draw(Battle *s) { for (int j = 0; j < 2; j++) { s->f338[j] = 0xF; s-
 inline void Miss(Battle *s) { for (int j = 0; j < 2; j++) { s->f338[j] = 0xF; s->f330[j] |= 0x400; } func_0882FBE0(g_Camera, 0xE, 0); }
 inline int L39(BattleUnitArray &l, int i) { BattleUnit *u = l.At(i); return u->f1138; }
 inline int PI(Battle *s, BattleUnitArray &l, int i) { return func_088372C0(s->side[i].fBC, L39(l, i)); }
-inline void Dn(Battle *s, bool *done, int i, int v) { done[i] = 1; { Hx *h = ((Hv *)s)->v[0xF8]; h->f8F0[i].st = v; h->f8F0[i].c = 0; h->f8F0[i].b = 0; } Se(0x72); }
+inline void Dn(Battle *s, bool *done, int i, int v) { done[i] = 1; { BattleHudView *h = ((Hv *)s)->v[0xF8]; h->f8F0[i].id = v; h->f8F0[i].state = 0; h->f8F0[i].time = 0; } Se(0x72); }
 inline BattleUnit *Gr(BattleUnit **u, int i) { return u[i]; } inline BattleUnit *Gv(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; } inline BattleUnit *Gw(BattleUnitArray &l, int i) { return l.u[i]; } inline BattleUnit *Gx(BattleUnitArray *l, int i) { return l->At(i); }
 extern "C" void func_088390BC(Battle *s)
 {
@@ -34,7 +31,7 @@ extern "C" void func_088390BC(Battle *s)
     if (b20) s->f348 |= 0x20;
     s->f378 = -1; int best = -1;
     if (s->actionIdx == 0 && Gr(s->units.u, 0)) func_0882D8BC(g_Camera, Gr(s->units.u, 0)->kind);
-    if (!b4) { if (s->actionIdx == 0) ((Hx *)s->hud)->One(1, 0, 0); else ((Hx *)s->hud)->One(s->actionIdx + 1, 0, 0); }
+    if (!b4) { if (s->actionIdx == 0) ((BattleHudView *)s->hud)->One(1, 0, 0); else ((BattleHudView *)s->hud)->One(s->actionIdx + 1, 0, 0); }
     for (int i = 0; i < 2; i++) {
         BattleUnit *u = s->units.At(i);
         if (u) { func_088414D0(u); u->f113C = 0; u->f1140 = 0; }
@@ -57,7 +54,7 @@ extern "C" void func_088390BC(Battle *s)
             func_08841760(u, 0);
             if (i == 0 && (s->f384 & 1)) { func_0884DC30(s, 0); s->f384 &= ~1; }
             else if (i == 1 && (s->f384 & 2)) { func_0884DC30(s, 0); s->f384 &= ~2; }
-            if (((Hx *)s->hud)->Ge(i).d != -1 && ((Hx *)s->hud)->Ge(i).a != -1) ((Hx *)s->hud)->Hit(i);
+            if (((BattleHudView *)s->hud)->Ge(i).d != -1 && ((BattleHudView *)s->hud)->Ge(i).a != -1) ((BattleHudView *)s->hud)->Hit(i);
         }
     }
     if (any) {
@@ -102,7 +99,7 @@ extern "C" void func_088390BC(Battle *s)
         else if (r == 2) {
             if (ids[0] == 8 && ids[1] == 8) {
                 for (int j = 0; j < 2; j++) { s->f338[j] = 0xF; s->f330[j] |= 0x20; }
-                func_0882FBE0(g_Camera, 0xE, 0); func_088575F0(((Hx *)s->hud));
+                func_0882FBE0(g_Camera, 0xE, 0); func_088575F0(((BattleHudView *)s->hud));
             }
             if (ids[0] == 8 || ids[1] == 8) { for (int j = 0; j < 2; j++) s->f330[j] |= 8; }
             else {
@@ -158,7 +155,7 @@ extern "C" void func_088390BC(Battle *s)
         int o = i == 0;
         if (best == i && !(s->f330[i] & 0x100)) {
             int n = s->side[i].fD0 % 6 + 1; s->side[i].fD4 = n; int k = n - 1;
-            if (n == 1) { SetT(s, i, 1, n, -1); hit = 1; if (((Hx *)s->hud)->Ge(o).d != -1 && ((Hx *)s->hud)->Ge(o).a != -1) SetT(s, o, 3, -1, -1); }
+            if (n == 1) { SetT(s, i, 1, n, -1); hit = 1; if (((BattleHudView *)s->hud)->Ge(o).d != -1 && ((BattleHudView *)s->hud)->Ge(o).a != -1) SetT(s, o, 3, -1, -1); }
             else if (n >= 2) { s->f3E4[i].f0 = 2; s->f3E4[i].f4 = n; hit = 1; s->f3E4[i].f8 = k; }
             s->side[i].fC1[s->actionIdx] = 1; s->side[i].fD0++;
         } else {bool w = 0; if (best == i) if (s->f330[i] & 0x100) w = 1; s->side[i].fC1[s->actionIdx] = w; s->side[i].fD4 = 0; s->side[i].fD0 = 0;
@@ -169,8 +166,8 @@ extern "C" void func_088390BC(Battle *s)
         }
     }
     if (!hit) for (int i = 0; i < 2; i++) {
-        if (((Hx *)s->hud)->Ge(i).d != -1 && ((Hx *)s->hud)->Ge(i).a != -1) {
-            if ((s->side[0].fBC == 8 && s->side[1].fBC != 0) || (best >= 3 && best < 7)) ((Hx *)s->hud)->Hit(i);
+        if (((BattleHudView *)s->hud)->Ge(i).d != -1 && ((BattleHudView *)s->hud)->Ge(i).a != -1) {
+            if ((s->side[0].fBC == 8 && s->side[1].fBC != 0) || (best >= 3 && best < 7)) ((BattleHudView *)s->hud)->Hit(i);
             else SetT(s, i, 3, -1, -1);
         }
     }

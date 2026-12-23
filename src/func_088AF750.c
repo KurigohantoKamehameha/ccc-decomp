@@ -11,9 +11,9 @@ void func_088AF750(s32 arg0)
 {
   int new_var;
   StaffRoll_CallState(arg0 + 0x110, arg0);
-  Layout_Update(arg0 + 0x50);
+  Layout_Update((Layout *)(arg0 + 0x50));
   new_var = 0x124;
-  Layout_Update(arg0 + 0xB0);
+  Layout_Update((Layout *)(arg0 + 0xB0));
   if ((*((u8 *) (((s8 *) (arg0 + new_var)) + 1))) == 1)
   {
     func_088AF710();

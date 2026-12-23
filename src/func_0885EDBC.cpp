@@ -1,6 +1,7 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/layout.h"
+#include "game/battle_hud.h"
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 struct __attribute__((aligned(16))) LocalVec3 { float x, y, z; int X() const { return (int)x; } int Y() const { return (int)y; } };
 extern "C" void Flag_Split(unsigned int, int *, int *);
@@ -19,7 +20,7 @@ struct BattleView : Battle {
     BattleUnit *Get(int i) { if (i < 0 || i >= 4) return 0; BattleUnit **t = units; return t[i]; }
 };
 
-struct S { char p[0x7EC]; int f7EC; int F() const { return f7EC; } bool B() const { return (f7EC & 1) != 0; } };
+
 extern "C" {
 extern const char D_089B1FF8[1], D_089B2004[1];
 int Layout_FindPart(void *, const char *);
@@ -28,7 +29,7 @@ LocalColor Layout_GetPartColorNamed(void *, const char *);
 int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 extern const int D_089B1670[20];
 }
-extern "C" void func_0885EDBC(S *s, int who)
+extern "C" void func_0885EDBC(BattleHud *s, int who)
 {
     BattleView *b = (BattleView *)Battle_Get();
     if (!b)

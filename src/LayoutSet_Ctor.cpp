@@ -1,3 +1,8 @@
-extern "C" char Layout_Init[];
-extern "C" int __vec_new(int, int, int, void*);
-extern "C" int LayoutSet_Ctor(int p0){ __vec_new(p0, 0x3, 0x60, (&Layout_Init)); return p0; }
+#include "game/layout_funcs.h"
+
+extern "C" void *__vec_new(void *, int, int, void *);
+extern "C" Layout *LayoutSet_Ctor(Layout *set)
+{
+    __vec_new(set, 3, sizeof(Layout), (void *)Layout_Init);
+    return set;
+}

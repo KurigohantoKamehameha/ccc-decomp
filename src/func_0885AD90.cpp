@@ -1,10 +1,10 @@
 #include "game/layout.h"
-
+#include "game/battle_hud.h"
 struct Side;
 extern "C" void func_08850520(Side *);
 extern "C" void func_0884E748(Side *, int);
 struct Side { int w[67]; Side() { func_08850520(this); } ~Side() { func_0884E748(this, 2); } };
-struct S { char p[0x480]; Layout l480; char pad4E0[0x3B0]; };
+
 extern "C" {
 extern const char D_089B1928[1], D_089B1934[1], D_089B1958[1], D_089B1964[1], D_089B17A4[1], D_089B17BC[1], D_089B17B0[1], D_089B1940[1], D_089B194C[1], D_089B1798[1];
 extern int D_08A29338;
@@ -19,7 +19,7 @@ bool func_0884B8C0(int);
 bool func_0884B8CC(int);
 bool func_0884B8E0(int);
 }
-extern "C" void func_0885AD90(S *s, int who, bool hide)
+extern "C" void func_0885AD90(BattleHud *s, int who, bool hide)
 {
     Layout_ClearFlags(&s->l480, D_08A29338);
     int ta = -1, tb = -1;

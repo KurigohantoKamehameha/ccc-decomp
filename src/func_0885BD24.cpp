@@ -1,11 +1,9 @@
 #include "game/battle.h"
 #include "game/layout.h"
-
-struct Timer { bool on; char p[3]; int count; };
-struct S { char p0[0x3C0]; Layout l3C0; char pad420[0x320]; int f740; char p744[0x88]; bool f7CC, f7CD; char p7CE[6]; float f7D4, f7D8; char p7DC[0xC]; int f7E8; int f7EC; bool f7F0; char p7F1[0x27]; int f818, f81C, f820[6]; bool f838; char p839[3]; int f83C; char p840[0x80]; Timer t[6]; char q[0x1E0]; int fAD0; };
+#include "game/battle_hud.h"
 
 extern "C" {
-bool func_08856D9C(S *);
+bool func_08856D9C(BattleHud *);
 bool Layout_IsMotionStop(void *);
 void Layout_PlayMotion(void *, int, int, int);
 extern int D_08A286AC;
@@ -14,30 +12,30 @@ void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 void func_08835A14(Battle *);
 }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
-extern "C" void func_0885BD24(S *s)
+extern "C" void func_0885BD24(BattleHud *s)
 {
     Battle *b = Battle_Get();
     if (b) {
         if (func_08856D9C(s)) {
             if (s->f7E8 != b->actionIdx) {
                 s->f7E8 = b->actionIdx;
-                s->f7CC = false;
-                s->f7D4 = 0.0f;
+                s->f7CC[0] = false;
+                s->f7D4[0] = 0.0f;
             }
-            s->f7D4 += 0.05f;
-            if (s->f7D4 > 1.0f) {
-                s->f7CC ^= 1;
-                s->f7D4 = 0.0f;
+            s->f7D4[0] += 0.05f;
+            if (s->f7D4[0] > 1.0f) {
+                *(bool *)&s->f7CC[0] ^= 1;
+                s->f7D4[0] = 0.0f;
             }
-            s->f7D8 += 0.05f;
-            if (s->f7D8 > 1.0f) {
-                s->f7CD ^= 1;
-                s->f7D8 = 0.0f;
+            s->f7D4[1] += 0.05f;
+            if (s->f7D4[1] > 1.0f) {
+                *(bool *)&s->f7CC[1] ^= 1;
+                s->f7D4[1] = 0.0f;
             }
             for (int i = 0; i < 6; i++) {
-                if (s->t[i].on) {
-                    if (++s->t[i].count > 16)
-                        s->t[i].on = false;
+                if (s->f8C0[i].on) {
+                    if (++s->f8C0[i].time > 16)
+                        s->f8C0[i].on = false;
                 }
             }
         } else if (s->f740 == 0 || s->f740 == 1) {

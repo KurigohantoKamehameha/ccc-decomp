@@ -9,7 +9,7 @@ extern "C" void func_0889CE90(BarData *, const BarData *);
 struct S { char p0[0x60]; Layout l60; char pC0[0x734]; int f7F4, f7F8[3], f804[3], f810; char p814[0x10C]; Layout l920; BarData bar; char p9C0[0x50]; BarData bars[3]; };
 
 struct Item { int f0, f4; };
-extern "C" void func_08856B94(int, int, int, int, int);
+extern "C" void func_08856B94(BattleHud *, int, int, int, int);
 struct BattleView : Battle {
     void Act(int t, int a, int b, int c) { int k = actionIdx; side[0].supportKind = t; side[0].f100 = a; side[0].f104 = b; side[0].supportSkill = c; side[0].supportAction = k; }
     void Add(int v) { side[0].f50 += v; }
@@ -25,7 +25,7 @@ extern unsigned char D_08A2868C; struct G1 { unsigned char on; void Set() { on =
 extern const char D_089B2010[1], D_089B201C[1];
  int Layout_IsMotionStop(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void Pad_Clear(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 void func_088B71E4(Layout *, int, Vec2A *); int func_08855420(int); void func_0889CAA4(BarData *, float, float, int, int, float, int, int); void func_0889CDE4(BarData *, const BarData *);
-int func_088285D0(int, int, int, int); int func_088251EC(int, int, bool); short SkillData_Get04(int); int func_088505FC(int); int func_088343BC(BattleView *, int, int); int func_0884B8E0(int); int BattleUnit_Hp(int); int func_0885605C(int); void func_08856B94(int, int, int, int, int);
+int func_088285D0(int, int, int, int); int func_088251EC(int, int, bool); short SkillData_Get04(int); int func_088505FC(int); int func_088343BC(BattleView *, int, int); int func_0884B8E0(int); int BattleUnit_Hp(int); int func_0885605C(int); void func_08856B94(BattleHud *, int, int, int, int);
 int func_088286D4(int, int, int); int func_08825358(int, int, bool); int func_08806C18(int); int Flag_Get(int); Item *func_08804A78(int, int, int *); void func_08855740(int, int *, int *); int func_08855394(int);
 void func_0889CCB0(BarData *); void func_0889CCF4(BarData *, int); void func_0889CCA4(BarData *); void func_0889CCBC(BarData *, int); void func_08856E4C(S *, bool); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_Update(Layout *); void MenuIndicator_Update(Layout *); void func_0889CC00(BarData *);
 }

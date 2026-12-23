@@ -1,19 +1,21 @@
+#include "game/layout.h"
+
 struct Point { float x; float y; Point() {} void Set(float a, float b) { x = a; y = b; } void SetR(const float &a, const float &b) { x = a; y = b; } void SetYX(float a, float b) { y = b; x = a; } void X(float a) { x = a; } void Y(float a) { y = a; } Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 extern "C" Point *func_089986A8(Point *, const Point *, const Point *);
 inline Point operator+(const Point &a, const Point &b) { Point r; func_089986A8(&r, &a, &b); return r; }
 inline Point &operator+=(Point &pos, const Point &offset) { pos = pos + offset; return pos; }
 struct PointN : Point { PointN(float h) { x = -h; y = 0.0f; } };
 struct Color { unsigned int v; };
-struct Layout { char p[0x24]; int n; char q[0x18]; Point pos; char r[0x10]; void SetC(Color c); void SetPos(const Point &a) { pos = a; } };
+struct LayoutView : Layout { void SetC(Color c); };
 struct Vertex { float u, v; unsigned int c; float x, y, z; };
-struct S { char p[0x10]; Layout l10, l70; Point offset; const char *fE0[6]; int fF8, fFC, f100, f104, f108, f10C; float f110; int f114, f118, f11C; bool f120, f121; };
+struct S { char p[0x10]; LayoutView l10, l70; Point offset; const char *fE0[6]; int fF8, fFC, f100, f104, f108, f10C; float f110; int f114, f118, f11C; bool f120, f121; };
 extern "C" {
 extern int g_GameState; extern const Vertex D_08A287B0[4]; extern const float D_089BB8B0; extern Point D_08B64F60;
 extern const char *D_08A287AC, *D_08A28810, *D_08A28814, *D_08A28818, *D_08A2881C, *D_08A28820, *D_08A28824, *D_08A28828, *D_08A2882C, *D_08A28830;
 void *memcpy(void *, const void *, unsigned int); int Gfx_DrawPoly(Vertex *, int, int, int, int, int, float, float); void func_088B81F8(Layout *, int); void func_088B8848(Layout *, int); void Layout_Draw(Layout *); Color Layout_GetPartColorNamed(Layout *, const char *); void Layout_SetPartColor(Layout *, int, Color); void MenuIndicator_Draw(Layout *);
 int Text_Measure(const char *, int, int); void Layout_DrawTextNamed(Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Point *); int Gfx_DrawSprite(unsigned int, int, int, int, float, float, float, float, float, int, int); void Layout_DrawText(Layout *, const Point *, const Point *, const char *, unsigned int, int, int); const char *Chunk_Find(S *, int);
 }
-inline void Layout::SetC(Color c) { for (int i = 0; i < n; i++) Layout_SetPartColor(this, i, c); }
+inline void LayoutView::SetC(Color c) { for (int i = 0; i < partCount; i++) Layout_SetPartColor(this, i, c); }
 inline void SetP(Point &a, const Point &b) { a = b; }
 struct Two { int a, b; Two() {} Two(unsigned int p, unsigned int q) { a = p; b = q; } };
 inline float Half(const char *t, int line) { return Text_Measure(t, D_089BB8B0, line) >> 1; }
@@ -29,7 +31,7 @@ extern "C" void PopupDialog_Draw(S *s) {
         }
         func_088B81F8(l, s->f114);
         func_088B8848(l, 10);
-        SetP(s->l10.pos, s->offset);
+        SetP(*(Point *)&s->l10.pos, s->offset);
         Layout_Draw(l);
         Color c = Layout_GetPartColorNamed(l, D_08A287AC);
         s->l70.SetC(c);

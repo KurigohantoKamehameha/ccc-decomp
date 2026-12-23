@@ -12,7 +12,7 @@ void MainMenu_Dtor(char *s,int flags)
             __vec_delete(s+0x3C0,3,0x40,func_08878D38,0,0);
             Surface_Dtor(s+0x370,2);Surface_Dtor(s+0x320,2);Surface_Dtor(s+0x2D0,2);
             __vec_delete(s+0x1E0,3,0x50,Surface_Dtor,0,0);
-            Layout_Delete(s+0x180,2);Layout_Delete(base,2);
+            Layout_Delete((Layout *)(s+0x180),2);Layout_Delete(base,2);
         }
         LayoutSet_Dtor(s,2);
         if(flags&1)Mem_Free(s);

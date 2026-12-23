@@ -1,27 +1,25 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-struct Model;
-struct LayoutData { int pad; Model *model; };
-struct Layout { LayoutData *data; };
 extern "C" char D_089B7EDC[1];
 extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
-extern "C" int Mob_FindPart(Model *, const char *);
-extern "C" Color Mob_GetPartColor(Model *, int);
-extern "C" void Mob_GetPartPos(Model *, int, Vec2A *);
+extern "C" int Mob_FindPart(struct Script *, const char *);
+extern "C" Color Mob_GetPartColor(struct Script *, int);
+extern "C" void Mob_GetPartPos(struct Script *, int, Vec2A *);
 extern "C" const char *Chunk_Find(void *, int);
 extern "C" void Text_Draw(float, float, int, int, const char *, int, unsigned int, float, float, int, unsigned int, int, int, int, int);
-struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pad2[0x74 - 0x54]; int iconCount; char pad3[0xB0 - 0x78]; char chunk[0x1F4 - 0xB0]; int textId; void tint(Color c) { for (int i = 0; i < iconCount; i++) { Layout_SetPartAlpha(&layout, i, c); } } };
+struct Card { char pad[0x48]; Mob *frame; char pad4C[4]; Layout layout; char chunk[0x1F4 - 0xB0]; int textId; void tint(Color c) { for (int i = 0; i < layout.partCount; i++) { Layout_SetPartAlpha(&layout, i, c); } } };
 extern "C" void func_0888E058(Card *card)
 {
-    int part = Mob_FindPart(card->frame.data->model, D_089B7EDC);
+    int part = Mob_FindPart(card->frame->layout, D_089B7EDC);
     if (part == -1) {
         return;
     }
-    Color color = Mob_GetPartColor(card->frame.data->model, part);
+    Color color = Mob_GetPartColor(card->frame->layout, part);
     card->tint(color);
     Vec2A pos;
-    Mob_GetPartPos(card->frame.data->model, part, &pos);
+    Mob_GetPartPos(card->frame->layout, part, &pos);
     float x = pos.x;
     float y = pos.y;
     const float scale = 1.0f;

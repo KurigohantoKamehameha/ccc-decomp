@@ -1,6 +1,8 @@
+#include "game/layout.h"
+
 union Color { unsigned int v; struct { unsigned char r, g, b, a; }; };
 struct Point { float x; float y; Point() {} Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
-struct Layout { char p[8]; int f8; char p2[0x18]; int n; char q[0x18]; Point pos; char r[0x10]; void SetC(Color c); void SetPos(const Point &a) { pos = a; } };
+struct LayoutView : Layout { void SetC(Color c); void SetPos(const Point &a) { *(Point *)&pos = a; } };
 struct Surface { Point pos; char p10[0x10]; Color c; int f24, f28; char p2C[8]; unsigned int f34; int f38; char p3C[8];
     virtual void V0(); virtual void Draw(); void Hide(); void Show(); void SetC(unsigned int v) { c.v = v; } };
 struct Args { int page, cur; int c, d; int tab; int f14; unsigned char f18; bool f19; Args(const Args &o) : page(o.page), cur(o.cur), c(o.c), d(o.d), tab(o.tab), f14(o.f14), f18(o.f18), f19(o.f19) {} };
@@ -9,7 +11,7 @@ struct Scroll { char p[0x90]; };
 struct List { int a, b, c; };
 struct Chunk { char p[0x14]; };
 struct Item { char p[8]; char name[0xB0]; int fB8; };
-struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2]; Layout f880; List f8E0; Phase t; Chunk f91C; Scroll f930; char f9C0[0x130]; int fAF0, fAF4, fAF8, fAFC; };
+struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2]; LayoutView f880; List f8E0; Phase t; Chunk f91C; Scroll f930; char f9C0[0x130]; int fAF0, fAF4, fAF8, fAFC; };
 struct Handler { int a, b, c; };
 struct Actor;
 extern "C" {
@@ -17,7 +19,7 @@ extern const Handler D_089B4F30; extern const unsigned int D_089BB8A4; extern co
 extern const char *D_08A288A0, *D_08A28850, *D_08A293D8, *D_08A288A4, *D_08A288A8, *D_08A288AC, *D_08A28854, *D_08A288B8, *D_08A288B0, *D_08A288B4, *D_08A288BC, *D_08A288C0, *D_08A2886C, *D_08A28868, *D_08A28858;
 int EquipMenu_IsState(Phase *, const Handler &); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Point *); Color Layout_GetPartColorNamed(Layout *, const char *); Item *func_088BC3FC(void); Item *func_088BC424(void); int func_088BC524(Item *); void Layout_DrawText(Layout *, const Point *, const Point *, const char *, unsigned int, int, int); int func_088BBF60(Item *, int, int); int func_088BC498(Item *); void func_08894350(const int *, const Point *, const Point *, int, int, int, unsigned int, int, int, int, int); int func_08875D94(S *); int func_08875D70(S *); void func_08878068(S *, Item *); void Layout_DrawTextNamed(Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool); Actor *Actor_FindByKind(int); int Chara_GetHp(Actor *); void func_08875B88(S *, const Point *, int, unsigned int); int func_088BCA34(Item *); int func_088BCA64(Item *); void Layout_Draw(Layout *); void Layout_SetPartAlpha(Layout *, int, Color); void MenuIndicator_Draw(Layout *); void func_0889CD98(Scroll *, unsigned int); void func_0889CC08(Scroll *); void PopupDialog_Draw(void *);
 }
-inline void Layout::SetC(Color c) { for (int i = 0; i < n; i++) Layout_SetPartAlpha(this, i, c); }
+inline void LayoutView::SetC(Color c) { for (int i = 0; i < partCount; i++) Layout_SetPartAlpha(this, i, c); }
 inline void Surface::Hide() { f34 |= D_089BB8A4; }
 inline void Surface::Show() { f34 &= ~D_089BB8A4; }
 inline void Rgb4(Color &c, int r, int g, int b) { c.r = r; c.g = g; c.b = b; }
@@ -117,7 +119,7 @@ extern "C" void func_088764D0(S *s) {
             Args d = s->t.args;
             Point off(-8.0f, 0.0f);
             bool on = false;
-            int m = s->l50.f8;
+            int m = s->l50.motion;
             if (m == 5 || m == 6 || m == 7) on = true;
             Item *e0 = func_088BC3FC();
             const char *n0 = D_08A288B8;

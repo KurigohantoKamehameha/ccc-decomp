@@ -6,7 +6,7 @@ extern void *D_08A286B8;
 extern void *g_Camera;
 extern int g_Sound;
 void func_08858F5C(void *, int);
-void BattleMenu_Dtor(int, int);
+void BattleMenu_Dtor(struct BattleHud *, int);
 void Sound_StopVoice(int, int, int);
 void func_08840294(BattleUnit *, int);
 void Script_Dtor(int, int);
@@ -40,7 +40,7 @@ void Battle_Cleanup(Battle *battle)
         Script_Dtor(battle->script, 3);
         battle->script = 0;
     }
-    File_Free(battle->table);
+    File_Free((int)battle->camera);
     func_0884EBB0(battle);
     func_0884EB68(battle);
     Field_SetBattleParam(&battle->f50);

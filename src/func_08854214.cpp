@@ -1,19 +1,17 @@
 #define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
+#include "game/battle_camera.h"
 #include "game/script.h"
 
 extern "C" { void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0B8(int *); void List_ClearNoFail_0899F178(int *); void List_ClearNoFail_0899F238(int *); void List_ClearNoFail_0899F298(int *); void List_ClearNoFail_0899F2F8(int *); void List_ClearNoFail_0899F358(int *); void List_ClearNoFail_0899F3B8(int *); void List_ClearNoFail_0899F598(int *); void List_ClearNoFail_0899F5F8(int *); void List_ClearNoFail_0899F658(int *); void List_ClearNoFail_0899F6B8(int *); void List_ClearNoFail_0899F7D8(int *); void List_ClearNoFail_0899F898(int *); void List_ClearNoFail_0899F8F8(int *); void List_ClearNoFail_0899F958(int *); void List_ClearNoFail_0899F9B8(int *); void List_ClearNoFail_0899FA18(int *); }
 
 inline void Kill(BattleUnit *u) { List_ClearNoFail_0899F058(&u->cameraEvents); List_ClearNoFail_0899F0B8(&u->events11DC); List_ClearNoFail_0899F178(&u->events11E8); List_ClearNoFail_0899F298(&u->events11F4); List_ClearNoFail_0899F2F8(&u->events11F8); List_ClearNoFail_0899F358(&u->events11FC); List_ClearNoFail_0899F3B8(&u->events1200); List_ClearNoFail_0899F5F8(&u->events1218); List_ClearNoFail_0899F658(&u->events121C); List_ClearNoFail_0899F6B8(&u->events1220); List_ClearNoFail_0899F7D8(&u->events122C); List_ClearNoFail_0899F598(&u->events1214); List_ClearNoFail_0899F238(&u->effectEvents); List_ClearNoFail_0899F898(&u->events1234); List_ClearNoFail_0899F8F8(&u->events1238); List_ClearNoFail_0899F958(&u->events123C); List_ClearNoFail_0899F9B8(&u->textEvents); List_ClearNoFail_0899FA18(&u->events1244); }
-struct Ev { int a, b; };
-struct Evs { Ev e[10]; };
-struct Bi { char pad0[0x6E4]; Evs f6E4; Evs f734; };
 struct Snd; struct Mg; struct Eff;
 
 extern "C" { extern Snd *g_Sound; extern Mg *g_Camera; extern Eff *D_08A286B8;
 void func_0883FAFC(void); void BattleEffect_Open(int *); void func_0883C950(void); void func_0883C97C(void); int func_0883C9A8(void); void func_0883C9E4(void); void Battle_Enter(Battle *); int func_0883CA3C(void); void BattleEffect_UpdateCurrentLoad(void);
-int Sound_IsStreamPlaying(Snd *, int); void Sound_PlayVoice(Snd *, int, int, int, int, int); void func_0885A218(int *); void func_0882FBE0(Mg *, int, int); void func_0882D470(Mg *, int); void func_08838408(Battle *); void func_08858F8C(Eff *); int func_0883CD00(void);
-int Game_IsCatchUpStep(void); int func_0883CC1C(int); void func_0884AC7C(int); void func_0884B664(int); void func_08840E80(BattleUnit *); void func_0885368C(Battle *); void func_0883E3B0(Battle *); void func_08853C54(Battle *); void func_0884F8E4(Battle *); void func_088575F0(int *);
+int Sound_IsStreamPlaying(Snd *, int); void Sound_PlayVoice(Snd *, int, int, int, int, int); void func_0885A218(BattleHud *); void func_0882FBE0(Mg *, int, int); void func_0882D470(Mg *, int); void func_08838408(Battle *); void func_08858F8C(Eff *); int func_0883CD00(void);
+int Game_IsCatchUpStep(void); int func_0883CC1C(int); void func_0884AC7C(int); void func_0884B664(int); void func_08840E80(BattleUnit *); void func_0885368C(Battle *); void func_0883E3B0(Battle *); void func_08853C54(Battle *); void func_0884F8E4(Battle *); void func_088575F0(BattleHud *);
 void func_0882D884(Mg *, int); void func_0882D8A0(Mg *, int); void func_0882E180(Mg *); void func_08869624(BattleUnit *, int, int, int, int); void func_08845964(BattleUnit *); }
 struct Step { BattleUnit *const *p; int i; Step(BattleUnit *const *a, int b) : i(b) { p = a; } };
 inline void KillAll(Battle *s)
@@ -55,7 +53,7 @@ extern "C" void func_08854214(Battle *s)
     case 5: {
         if (!func_0883CA3C()) BattleEffect_UpdateCurrentLoad();
         if (s->trackPending && !Sound_IsStreamPlaying(g_Sound, 0)) { int id = s->track; unsigned char play = 1; Sound_PlayVoice(g_Sound, id, 0, play, 0xF, 0x7F); s->trackPending = 0; }
-        func_0885A218((int *)s->hud);
+        func_0885A218(s->hud);
         if (s->f368 != -1) {
             if (--s->f364 < 0) { func_0882FBE0(g_Camera, 7, 0); s->f370 = s->units.At(s->f36C); func_0882D470(g_Camera, s->f368); s->f368 = -1; s->f36C = 0; }
         }
@@ -79,16 +77,16 @@ extern "C" void func_08854214(Battle *s)
         bool two = false;
         if (s->f3CC & 1) {
             if (s->f3D0 <= 0) {
-                func_088575F0((int *)s->hud); s->f3CC = 0;
-                Evs b = ((Bi *)g_Battle->table)->f6E4; func_0882D884(g_Camera, 0);
-                if (b.e[8].a > 0) { s->f34C = b.e[8].a; s->f348 |= 1; }
+                func_088575F0(s->hud); s->f3CC = 0;
+                BattleCameraView b = g_Battle->camera->f6E4; func_0882D884(g_Camera, 0);
+                if (b.f40 > 0) { s->f34C = b.f40; s->f348 |= 1; }
                 KillAll(s);
             } else s->f3D0--;
         } else if (s->f3CC & 2) {
             if (s->f3D0 <= 0) {
-                func_088575F0((int *)s->hud); s->f3CC = 0;
-                Evs b = ((Bi *)g_Battle->table)->f734; func_0882D8A0(g_Camera, 0);
-                if (b.e[8].a > 0) { s->f34C = b.e[8].a; s->f348 |= 1; }
+                func_088575F0(s->hud); s->f3CC = 0;
+                BattleCameraView b = g_Battle->camera->f734; func_0882D8A0(g_Camera, 0);
+                if (b.f40 > 0) { s->f34C = b.f40; s->f348 |= 1; }
                 {
     int i;
     BattleUnit *w;

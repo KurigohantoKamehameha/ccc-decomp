@@ -1,12 +1,11 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
 #include "game/layout.h"
+#include "game/battle_hud.h"
 extern "C" {
 
 struct In { int v[4]; int Part() const { int r = -1; if (v[1] >= 0 && v[2] >= 0) r = 0x1F400CE; else if (v[3] >= 0) r = 0x1F400CA; return r; } };
-struct Ent { int f0, f4, f8, fC, f10; };
-struct Hud { char p0[0x480]; int f480; char p484[0x29C]; int *Bp() { return &f720; } int f720, f724, f728; char p72C[0x16C]; Ent e[2]; inline int Cc(int i) { Ent *p = e; return p[i].fC; } };
-
+struct BattleHudView : BattleHud { int *Bp() { return &f720; }     inline int Cc(int i) { HudSlot *p = f898; return p[i].d; } };
 extern char D_089B08C8[1], D_089B08D4[1];
 void func_088673F8(BattleUnit *, int, int, void *);
 void func_08850044(Battle *, int);
@@ -61,11 +60,11 @@ void func_0883B434(Battle *b)
                         Var_AddClamp(0x51, 1, 0, 0x98967F);
                     func_0883E2B4(b, id, (In *)&b->side[i].supportKind);
                     if (b->side[i].supportKind == 1 && SkillData_Get1A(b->side[i].supportSkill)) {
-                        Hud *h = ((Hud *)b->hud);
+                        BattleHudView *h = ((BattleHudView *)b->hud);
                         if (h->Cc(other) != -1) {
-                            h->e[other].f4 = (-1);
-                            h->e[other].f8 = 0;
-                            h->e[other].fC = 2;
+                            h->f898[other].b = (-1);
+                            h->f898[other].c = 0;
+                            h->f898[other].d = 2;
                             func_0884DC30(b, 0);
                             b->f384 = 0;
                             b->side[other].fD4 = 0;
@@ -84,7 +83,7 @@ void func_0883B434(Battle *b)
             }
         }
     }
-    Hud *h = ((Hud *)b->hud);
+    BattleHudView *h = ((BattleHudView *)b->hud);
     if (h && h->f720 < 0) {
         if (On(b)) {
             int i = b->f35C;
@@ -98,13 +97,13 @@ void func_0883B434(Battle *b)
                 int kind = 3;
                 func_08856834(&h->f720, kind, i, part);
                 if (i == 0) {
-                    Layout_ShowPartNamed(&((Hud *)b->hud)->f480, D_089B08C8, 1);
-                    Layout_ShowPartNamed(&((Hud *)b->hud)->f480, D_089B08D4, 0);
-                    Layout_SetPartNamed(&((Hud *)b->hud)->f480, D_089B08C8, ((Hud *)b->hud)->f728);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08C8, 1);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08D4, 0);
+                    Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08C8, ((BattleHudView *)b->hud)->f728);
                 } else if (i == 1) {
-                    Layout_ShowPartNamed(&((Hud *)b->hud)->f480, D_089B08D4, 1);
-                    Layout_ShowPartNamed(&((Hud *)b->hud)->f480, D_089B08C8, 0);
-                    Layout_SetPartNamed(&((Hud *)b->hud)->f480, D_089B08D4, ((Hud *)b->hud)->f728);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08D4, 1);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08C8, 0);
+                    Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08D4, ((BattleHudView *)b->hud)->f728);
                 }
             }
         }

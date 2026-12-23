@@ -23,10 +23,10 @@ int func_0887944C(int param_1)
 {
   List_Init(param_1,0);
   *(undefined **)(param_1 + 0x44) = &D_08A2C678;
-  Layout_Init(param_1 + 0x50);
+  Layout_Init((Layout *)(param_1 + 0x50));
   Surface_Ctor(param_1 + 0xb0);
   GalleryState_Ctor(param_1 + 0x100);
-  Layout_Ctor(param_1 + 0x140);
+  Layout_Ctor((Layout *)(param_1 + 0x140));
   *(undefined4 *)(param_1 + 0x1a0) = 0;
   func_08878F40(param_1 + 0x1a4);
   FileBuf_Ctor(param_1 + 0x1c4);

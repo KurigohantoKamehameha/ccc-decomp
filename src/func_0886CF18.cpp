@@ -5,13 +5,13 @@ extern "C" {
 
 
 
-extern "C" void func_088570F4(int, int, int, int, int, int, int);
+extern "C" void func_088570F4(struct BattleHud *, int, int, int, int, int, int);
 extern "C" void func_08841760(void *, int);
-extern "C" void func_08857678(int, int, int, int, int, int, int, int);
+extern "C" void func_08857678(struct BattleHud *, int, int, int, int, int, int, int);
 extern "C" void func_08842C6C(BattleUnit *, int, int, int, int, int);
 
-static inline void A1(const int &c, const int &t, int f) { int a = -1; if (f > 0) a = f; func_08857678(c, t, a, -1, 12, 0, 0, 0); }
-static inline void F(const int &c, const int &t, int s) { int b; if (s > 0) b = s; else b = -1;func_08857678(c, t, -1, b, 12, 0, 0, 0); }
+static inline void A1(struct BattleHud *const &c, const int &t, int f) { int a = -1; if (f > 0) a = f; func_08857678(c, t, a, -1, 12, 0, 0, 0); }
+static inline void F(struct BattleHud *const &c, const int &t, int s) { int b; if (s > 0) b = s; else b = -1;func_08857678(c, t, -1, b, 12, 0, 0, 0); }
 extern "C" void func_0886CF18(BattleUnit *update)
 {
     if (!update->f1364)

@@ -12,7 +12,7 @@ void func_08841760(BattleUnit *, int);
 int func_08804E48(unsigned, int);
 void Script_PrepareSubAt(void *, int, int);
 int func_08804890(int, int, int);
-void func_08857ABC(int, const char *, int);
+void func_08857ABC(struct BattleHud *, const char *, int);
 void func_08849554(BattleUnit *, int, int);
 int strcmp(const char *, const char *);
 

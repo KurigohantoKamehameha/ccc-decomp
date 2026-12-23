@@ -22,7 +22,7 @@ import matches
 from adopt_header import Layout
 
 ROOT = T.ROOT
-HEAD = {'Battle': 'game/battle.h', 'BattleSide': 'game/battle.h', 'BattleUnit': 'game/battle_unit.h'}
+HEAD = {'Battle': 'game/battle.h', 'BattleSide': 'game/battle.h', 'BattleUnit': 'game/battle_unit.h', 'BattleHud': 'game/battle_hud.h'}
 METHOD = re.compile(r'(?:\bconst\s+|\bunsigned\s+|\binline\s+)*\b\w+\s*[*&]?\s*\w+\s*\([^(){}]*\)\s*(?:const\s*)?\{')
 
 
@@ -97,6 +97,9 @@ def private_types(text, known, name):
         for m in re.finditer(r'\b(?:%s)\s*\(\s*(?:const\s+)?(?:struct\s+)?(\w+)\s*\*' % fns, text):
             if m.group(1) in own:
                 found.setdefault(k, m.group(1))
+    for m in re.finditer(r'\(\(?(\w+)\s*\*\)\s*\(?\w+(?:->|\.)hud\b', text):
+        if m.group(1) in own:
+            found.setdefault('BattleHud', m.group(1))
     b = found.get('Battle')
     if b:
         for f, off, s, kind, dims in lay.layout(b)[0]:
@@ -195,7 +198,7 @@ def convert(path, flags, known, dry):
     try:
         for direct in (True, False):
             t, wraps, adds = text, [], []
-            for k in ('BattleSide', 'BattleUnit', 'Battle'):
+            for k in ('BattleSide', 'BattleUnit', 'BattleHud', 'Battle'):
                 p = types.get(k)
                 if not p or p not in Layout(t).bodies:
                     continue

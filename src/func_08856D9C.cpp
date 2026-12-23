@@ -1,19 +1,12 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct Hud {
-    char pad00[0x740];
-    int state;
-    char pad744[0xF4];
-    unsigned char blocked;
-};
-
-
-extern "C" unsigned char func_08856D9C(Hud *hud)
+#include "game/battle_hud.h"
+extern "C" unsigned char func_08856D9C(BattleHud *hud)
 {
-    int status = hud->state;
+    int status = hud->f740;
     if (status == 0 || status == 1) {
         struct {
-            Hud *hud;
+            BattleHud *hud;
             int ready;
         } volatile saved;
         saved.hud = hud;
@@ -22,7 +15,7 @@ extern "C" unsigned char func_08856D9C(Hud *hud)
         int complete = Layout_IsMotionStop(hud);
         hud = saved.hud;
         status = saved.ready;
-        if (complete && !hud->blocked) {
+        if (complete && !hud->f838) {
             status = 1;
         }
         return (unsigned char)status;

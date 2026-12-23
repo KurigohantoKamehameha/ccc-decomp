@@ -1,8 +1,5 @@
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
-typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
-typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
-typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
+#include "game/battle_hud.h"
+
 int FileBuf_Ctor();
 int func_08856818();
 int func_08856860();
@@ -16,37 +13,37 @@ int Surface_Ctor();
 int func_088BA844();
 int __vec_new();
 
-int BattleHud_Init(int param_1)
+struct BattleHud *BattleHud_Init(struct BattleHud *hud)
 
 {
   Layout_Init();
-  Layout_Init(param_1 + 0x60);
-  __vec_new(param_1 + 0xc0,2,0x60,Layout_Init);
-  Layout_Init(param_1 + 0x180);
-  Layout_Init(param_1 + 0x1e0);
-  __vec_new(param_1 + 0x240,2,0x60,Layout_Init);
-  Layout_Init(param_1 + 0x300);
-  Layout_Init(param_1 + 0x360);
-  Layout_Init(param_1 + 0x3c0);
-  Layout_Init(param_1 + 0x420);
-  Layout_Init(param_1 + 0x480);
-  __vec_new(param_1 + 0x4e0,2,0x50,Surface_Ctor);
-  func_088BA844(param_1 + 0x580,0xc0000000,5,0,0);
-  func_088BA844(param_1 + 0x5b0,0xc0000000,2,0,0);
-  func_08873C34(param_1 + 0x5e0);
-  FileBuf_Ctor(param_1 + 0x710);
-  func_08856818(param_1 + 0x720);
-  func_08856860(param_1 + 0x730);
-  *(undefined4 *)(param_1 + 0x858) = 0;
-  *(undefined4 *)(param_1 + 0x854) = 0;
-  *(undefined4 *)(param_1 + 0x848) = 0;
-  *(undefined4 *)(param_1 + 0x844) = 0;
-  *(undefined4 *)(param_1 + 0x840) = 0;
-  *(undefined4 *)(param_1 + 0x850) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x84c) = 0xffffffff;
-  Layout_Ctor(param_1 + 0x920);
-  func_0889C9AC(param_1 + 0x980);
-  __vec_new(param_1 + 0xa10,3,0x40,func_0889C924);
-  func_0885B2B8(param_1);
-  return param_1;
+  Layout_Init(&hud->l60);
+  __vec_new(hud->lC0,2,0x60,Layout_Init);
+  Layout_Init(&hud->l180);
+  Layout_Init(&hud->l1E0);
+  __vec_new(hud->l240,2,0x60,Layout_Init);
+  Layout_Init(&hud->l300);
+  Layout_Init(&hud->l360);
+  Layout_Init(&hud->l3C0);
+  Layout_Init(&hud->l420);
+  Layout_Init(&hud->l480);
+  __vec_new(hud->f4E0,2,0x50,Surface_Ctor);
+  func_088BA844(hud->f580,0xc0000000,5,0,0);
+  func_088BA844(hud->f5B0,0xc0000000,2,0,0);
+  func_08873C34(hud->f5E0);
+  FileBuf_Ctor(hud->f710);
+  func_08856818(&hud->f720);
+  func_08856860(&hud->f730);
+  hud->f858 = 0;
+  hud->f854 = 0;
+  hud->f848 = 0;
+  hud->f844 = 0;
+  hud->f840 = 0;
+  hud->f850 = -1;
+  hud->f84C = -1;
+  Layout_Ctor(&hud->l920);
+  func_0889C9AC(hud->f980);
+  __vec_new(hud->fA10,3,0x40,func_0889C924);
+  func_0885B2B8(hud);
+  return hud;
 }

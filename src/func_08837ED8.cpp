@@ -8,7 +8,7 @@ struct BattleView : Battle {
 };
 
 int func_088423E0(BattleUnit *);
-void func_08857ABC(int, int, int);
+void func_08857ABC(struct BattleHud *, int, int);
 int func_0884F118(BattleView *, int);
 int func_088384D8(BattleView *);
 void func_088384FC(BattleView *);
