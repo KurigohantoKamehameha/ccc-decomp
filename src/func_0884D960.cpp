@@ -1,3 +1,5 @@
+#include "game/vec.h"
+
 extern "C" float Vfpu_Sqrtf(float);
 struct __attribute__((aligned(16))) V { float x, y, z; int w; float Len() const { return Vfpu_Sqrtf(x * x + y * y + z * z); } V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
@@ -5,7 +7,6 @@ void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, 
 }
 struct Fv { float v[3]; };
 inline float LenV(const V &d) { float x = d.x, y = d.y, z = d.z; return Vfpu_Sqrtf(x * x + y * y + z * z); }
-struct P3 { float x, y, z; };
 inline void Zr(V &v) { v.x = v.y = v.z = 0.0f; }
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Add(V &o, const V &a, const V &b) { const V *q = &b; V r; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }

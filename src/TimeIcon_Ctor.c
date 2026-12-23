@@ -1,11 +1,8 @@
 #include "game/layout.h"
-
-typedef struct __attribute__((aligned(16))) {
-    float x, y;
-} Point;
+#include "game/vec.h"
 
 typedef struct {
-    Point pos;
+    Vec2A pos;
     char gap[0x18];
     int layer;
     char gap2[8];
@@ -50,7 +47,7 @@ Menu *TimeIcon_Ctor(Menu *menu)
     unsigned i;
     for (i = 0; i < 3; ++i) {
         Icon *icon = &menu->icons[i];
-        Point origin;
+        Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
         icon->pos = origin;

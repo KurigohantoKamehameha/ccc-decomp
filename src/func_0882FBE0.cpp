@@ -1,5 +1,6 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-struct Cam { char p[0x48]; int f48; char p1[0x2D4]; int f320, f324; char p2[8]; V f330, f340; char p3[0x34]; float f384; char p4[0x30]; int f3B8, f3BC; char p5[0x10]; int f3D0, f3D4, f3D8; char p6[0x14]; int f3F0; char p7[0x1C]; int f410; char p8[0x2C]; int f440, f444; char p9[0x98]; V f4E0, f4F0; char pa[0x24]; unsigned char f524; char pb[0x37]; int f55C; };
+#include "game/vec.h"
+
+struct Cam { char p[0x48]; int f48; char p1[0x2D4]; int f320, f324; char p2[8]; Vec3WA f330, f340; char p3[0x34]; float f384; char p4[0x30]; int f3B8, f3BC; char p5[0x10]; int f3D0, f3D4, f3D8; char p6[0x14]; int f3F0; char p7[0x1C]; int f410; char p8[0x2C]; int f440, f444; char p9[0x98]; Vec3WA f4E0, f4F0; char pa[0x24]; unsigned char f524; char pb[0x37]; int f55C; };
 struct Actor;
 struct Battle;
 extern "C" {
@@ -26,8 +27,8 @@ extern "C" void func_0882FBE0(Cam *s, int mode, bool force)
         func_0882DF44(s);
     else
     {
-        V t;
-        V *pt = &t;
+        Vec3WA t;
+        Vec3WA *pt = &t;
         t.x = s->f340.x;
         t.y = s->f340.y;
         t.z = s->f340.z;

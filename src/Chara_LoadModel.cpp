@@ -1,3 +1,5 @@
+#include "game/vec.h"
+
 struct Script { char p[0x44]; int f44; char p48[0x8C]; void *fD4; char pD8[8]; };
 extern "C" { void Script_Init(Script *); }
 struct Actor;
@@ -5,8 +7,7 @@ struct Node { Actor *a; Node *next; int f8; };
 struct Group { char p[0x910]; Node head; Node tail; char q[0x12E8]; };
 struct GS { int f0, f4; char p8[0x14]; int f1C; };
 struct SaveD { char p[0x10]; int f10, f14, f18; short f1C, f1E, f20, f22; };
-struct __attribute__((aligned(16))) V4 { float x, y, z, w; };
-struct Mat { V4 x, y, z, w; };
+struct Mat { Vec4A x, y, z, w; };
 struct Data { char p[0x10]; int f10; char p14[0x260]; int f274; };
 struct Info { int f0, f4; float f8, fC; char p10[8]; int f18; char p1C[8]; int f24; };
 struct Shp { int f0; };

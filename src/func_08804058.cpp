@@ -1,8 +1,9 @@
-struct Vec { float x, y, z; } __attribute__((aligned(16)));
+#include "game/vec.h"
+
 struct Layout;
 extern "C" {
 void TexBank_Load(const char *, int, int); void LayoutRes_Load(const char *, int, int); Layout *LayoutRes_Get(int, int);
-void func_088E4E24(Layout *, Vec *); void func_088E4CD4(Layout *, int, int); void Mob_SetFrame(Layout *, int);
+void func_088E4E24(Layout *, Vec3A *); void func_088E4CD4(Layout *, int, int); void Mob_SetFrame(Layout *, int);
 int func_088BA314(Layout *, const char *); void func_088BA388(Layout *, const char *, int); void func_088BA22C(Layout *, const char *, int); void func_088E4B74(Layout *, int);
 void ResTable_Add(const char *, int); void ItemParam_Load(void); void MoveSelect_LoadAssets(void); void Select_LoadAssets(void);
 void func_088DD8A4(const char *, int); void *func_088F7EEC(const char *, int); void *File_Load(const char *, int, int, int, int, int); void Sound_LoadBank(void *, int);
@@ -31,9 +32,9 @@ extern const char D_089A787C[1];
 }
 extern "C" void func_08804058(void)
 {
-    Vec zero;
-    Vec v;
-    Vec *pv = &v;
+    Vec3A zero;
+    Vec3A v;
+    Vec3A *pv = &v;
     v.x = 240.0f;
     v.y = 136.0f;
     v.z = 0.0f;

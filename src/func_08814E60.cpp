@@ -1,20 +1,15 @@
+#include "game/vec.h"
+
 extern "C" {
 
-typedef struct V V;
+typedef struct Vec3W Vec3W;
 typedef struct E E;
-struct V
-{
-  float x;
-  float y;
-  float z;
-  int w;
-};
 struct E
 {
   int used;
   void *obj;
   char p0[0x50 - 8];
-  struct V v;
+  struct Vec3W v;
   char p1[0x78 - 0x60];
   int id;
   char p2[0x9C - 0x7C];

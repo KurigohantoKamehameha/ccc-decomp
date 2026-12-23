@@ -39,8 +39,12 @@ Almost everything uses these, so settle them before the packets. Until then, nei
 
 | Type | Owner |
 |---|---|
-| Vectors and matrices (in progress), `Actor`, `Battle`, `Layout` | A |
+| Vectors and matrices (`game/vec.h`, done in range A), `Actor`, `Battle`, `Layout` | A |
 | `Surface`, camera, `Script`, `Task`, lists | B |
+
+Vectors: use the types in `include/game/vec.h`. `W` means the last words are integers, and `A` means aligned to 16 bytes, which
+changes the compiled code, so the two are not interchangeable. The aligned types do not exist in the old C++ dialect
+(`-Xc=cp`). `python3 tools/adopt_vectors.py --from 088BD700 --to 089A67AC` converts range B and checks each file it changes.
 
 ## Working rules
 

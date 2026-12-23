@@ -1,6 +1,7 @@
+#include "game/vec.h"
+
 union Color { struct { unsigned char r, g, b, a; }; unsigned int v; };
-struct P2 { float x, y; };
-struct __attribute__((aligned(16))) A2 : P2 {};
+struct __attribute__((aligned(16))) A2 : Vec2 {};
 struct Ent { int id, time, state; };
 struct S { char p[0x480]; char l480[0x40C]; int f88C, f890, f894; char q[0x58]; Ent ent[2]; };
 extern "C" {
@@ -9,12 +10,12 @@ extern const float D_089B165C[5];
 extern const char D_089B1854[1], D_089B1F64[1], D_089B1F70[1], D_089B1940[1], D_089B17B0[1], D_089B1F7C[1], D_089B1F8C[1], D_089B194C[1], D_089B17BC[1];
 int Layout_FindPart(void *, const char *);
 Color Layout_GetPartColor(void *, int);
-void func_088B8064(void *, int, P2 *);
+void func_088B8064(void *, int, Vec2 *);
 void Layout_SetPartColor(void *, int, Color);
 void Layout_SetPart(void *, int, int);
 int func_0884BA5C(void);
 void Layout_ShowPartNamed(void *, const char *, bool);
-void Layout_GetPartPos(void *, int, P2 *);
+void Layout_GetPartPos(void *, int, Vec2 *);
 int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 }
 extern "C" void func_0885DC4C(S *s)

@@ -1,11 +1,9 @@
-typedef struct {
-    float x, y;
-} __attribute__((aligned(16))) CursorPosition;
+#include "game/vec.h"
 
 typedef struct {
     char pad00[0xC0];
     char panel[0xD0];
-    CursorPosition origin;
+    Vec2A origin;
     char pad1A0[0x104];
     void *table;
     char state[16];
@@ -48,7 +46,7 @@ void func_0888F230(CursorScreen *s)
         void *entry = func_088054B8(s->table, s->index);
         func_0887402C(s->panel, 1);
         func_08873E34(s->panel, entry, 0);
-        CursorPosition origin;
+        Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
         s->origin = origin;

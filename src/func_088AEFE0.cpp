@@ -1,14 +1,15 @@
+#include "game/vec.h"
+
 extern "C" {
-struct __attribute__((aligned(16))) V { float x, y; int z, w; };
-struct __attribute__((aligned(16))) VZ : V { VZ() { x = 0.0f; y = 0.0f; } VZ(float a, float b) { x = a; y = b; } };
-struct __attribute__((aligned(16))) VN : V { VN(float a, float b) { x = a; y = b; } };
+struct __attribute__((aligned(16))) VZ : Vec2WA { VZ() { x = 0.0f; y = 0.0f; } VZ(float a, float b) { x = a; y = b; } };
+struct __attribute__((aligned(16))) VN : Vec2WA { VN(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
-struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
+struct Surf { Vec2WA pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
 struct Entry { int a, b; char name[4]; };
 struct Sel { char p[0xC]; int fC; char q[0xC]; int f1C, f20; };
 struct S { char p[0x2A0]; char lay[0x60]; Surf a, b, c, d, e; char q[0x834]; Sel sel; };
-extern const char *D_08A293D8, *D_08A2909C, *D_08A28F98, *D_08A28F9C, *D_08A290A0, *D_08A290A4, *D_08A290A8, *D_08A290B0, *D_08A290AC; extern V D_08B64F60; extern int D_089BB8A4; extern unsigned int D_089BB8CC, D_089BB8C8;
-Entry *func_088BC3FC(void); Entry *func_088BC424(void); int func_088BC09C(Entry *); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, unsigned char); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void func_088B7E14(void *, const char *, Color); void *Actor_FindByKind(int); int Chara_GetHp(void *); void Shop_DrawCounter(S *, V *, int, Color); int func_088BCD88(int, int, Entry **, int *); int func_088BCA34(Entry *); int func_088BCA64(Entry *); int func_088BC524(Entry *);
+extern const char *D_08A293D8, *D_08A2909C, *D_08A28F98, *D_08A28F9C, *D_08A290A0, *D_08A290A4, *D_08A290A8, *D_08A290B0, *D_08A290AC; extern Vec2WA D_08B64F60; extern int D_089BB8A4; extern unsigned int D_089BB8CC, D_089BB8C8;
+Entry *func_088BC3FC(void); Entry *func_088BC424(void); int func_088BC09C(Entry *); void Layout_DrawTextNamed(void *, const char *, Vec2WA *, const char *, Vec2WA *, int, int, int, unsigned char); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, Vec2WA *); Color Layout_GetPartColorNamed(void *, const char *); void func_088B7E14(void *, const char *, Color); void *Actor_FindByKind(int); int Chara_GetHp(void *); void Shop_DrawCounter(S *, Vec2WA *, int, Color); int func_088BCD88(int, int, Entry **, int *); int func_088BCA34(Entry *); int func_088BCA64(Entry *); int func_088BC524(Entry *);
 }
 inline void SetRgb(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g; c.rgba[2] = b; }
 inline void Rgb(Color &c, unsigned int v) { SetRgb(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF); }

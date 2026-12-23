@@ -1,6 +1,7 @@
-struct __attribute__((aligned(16))) V { float x, y; int z, w; };
-struct Mat { float m[12]; V t; };
-struct Src { virtual void f0(); virtual V Get(); };
+#include "game/vec.h"
+
+struct Mat { float m[12]; Vec2WA t; };
+struct Src { virtual void f0(); virtual Vec2WA Get(); };
 struct Node { char p[0x30]; float x, y, z; };
 struct Unit { char p[0x40]; Mat f40; char q[0x124]; void *f1A4; char r[0x94]; signed char f23C, f23D; short f23E; };
 struct Group { char p[0xE0]; char list[4]; };
@@ -16,7 +17,7 @@ int func_088BBBEC(Eff *e)
     Mat m;
     Vfpu_Mat4Identity(&m);
     if (D_08A293D0) {
-        V pos = D_08A293D0->Get();
+        Vec2WA pos = D_08A293D0->Get();
         pos.x -= 240.0f;
         pos.y -= 136.0f;
         pos.y = -pos.y;

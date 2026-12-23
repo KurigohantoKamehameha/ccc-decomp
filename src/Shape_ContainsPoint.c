@@ -1,15 +1,9 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z, w;
-} Vector;
-
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z;
-} Bound;
+#include "game/vec.h"
 
 typedef struct {
-    Vector rows[4];
+    Vec4A rows[4];
 } Matrix;
 
 typedef struct {
@@ -19,22 +13,22 @@ typedef struct {
     float radius;
     int pad28;
     unsigned flags;
-    Bound minimum, maximum;
+    Vec3A minimum, maximum;
 } Shape;
 
-extern int func_088F420C(const Vector *, const Vector *, float, float);
+extern int func_088F420C(const Vec4A *, const Vec4A *, float, float);
 extern void sceVfpuMatrix4RotY(Matrix *, const Matrix *, float);
-extern void func_08998CAC(Matrix *, const Matrix *, const Vector *);
-extern int func_088F3CD8(const Vector *, const Bound *, const Bound *, const Matrix *);
+extern void func_08998CAC(Matrix *, const Matrix *, const Vec4A *);
+extern int func_088F3CD8(const Vec4A *, const Vec3A *, const Vec3A *, const Matrix *);
 
-int Shape_ContainsPoint(const Vector *origin, const Shape *shape, const Vector *point)
+int Shape_ContainsPoint(const Vec4A *origin, const Shape *shape, const Vec4A *point)
 {
     if (shape->flags & 8) {
         if (!func_088F420C(point, origin, 0.0f, shape->radius)) return 0;
     } else if (shape->flags & 16) {
         Matrix transform;
-        Vector position;
-        Bound minimum;
+        Vec4A position;
+        Vec3A minimum;
         Vfpu_Mat4Identity(&transform);
         sceVfpuMatrix4RotY(&transform, &transform, shape->angle);
         position.x = origin->x;

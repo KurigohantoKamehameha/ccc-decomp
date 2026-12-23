@@ -1,9 +1,10 @@
-struct V4 { float x, y, z; int w; };
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) A3 { float x, y, z; A3() {} A3(float a, float b, float c) { x = a; y = b; z = c; } void Set(float a, float b, float c) { x = a; y = b; z = c; } };
 struct Rec { int w[10]; int f28, f2C; int r[9]; };
 struct Table { char p[0x8B4]; Rec rec[1]; };
 extern "C" int func_088F29CC(int, int);
-struct Unit { char p[0x14]; int side; char q[0x18]; V4 f30; char r[0x12AC]; int f12EC; int Model() const { return f12EC; } int Mot(int k) { return func_088F29CC(f12EC, k); } };
+struct Unit { char p[0x14]; int side; char q[0x18]; Vec3W f30; char r[0x12AC]; int f12EC; int Model() const { return f12EC; } int Mot(int k) { return func_088F29CC(f12EC, k); } };
 struct Battle { char p[0x324]; int f324; char q[0x20]; int f348, f34C; char r[0x10]; Table *f360; int f364, f368, f36C; Unit *f370; char t[0x94]; int f408[2]; void Mark(int a, int b, int c) { f364 = a; f368 = b; f36C = c; } int Kind(int i) { int *p = f408; return p[i]; } };
 struct Camera;
 extern "C" {
@@ -19,8 +20,8 @@ void func_0882D470(Camera *, int);
 void func_0882D370(Camera *, int, int);
 void func_0882D320(Camera *, int);
 }
-struct Camera { char p[0x48]; int f48; char q[0x3F4]; int f440; char r[0x114]; float f558; int f55C; bool f560, f561; char t[0xE]; V4 f570; float f580, f584;
-    void Set(int id, bool a, const V4 &pos, float ang) { func_0882FBE0(this, 12, 0); f55C = id; f558 = 0.0f; f560 = false; f561 = a; f570 = pos; f580 = ang; f584 = 1.0f; f48 |= 0x20; } };
+struct Camera { char p[0x48]; int f48; char q[0x3F4]; int f440; char r[0x114]; float f558; int f55C; bool f560, f561; char t[0xE]; Vec3W f570; float f580, f584;
+    void Set(int id, bool a, const Vec3W &pos, float ang) { func_0882FBE0(this, 12, 0); f55C = id; f558 = 0.0f; f560 = false; f561 = a; f570 = pos; f580 = ang; f584 = 1.0f; f48 |= 0x20; } };
 extern "C" int func_08866B28(Unit *u, int id, int pri, int c, int d)
 {
     Battle *b = Battle_Get();

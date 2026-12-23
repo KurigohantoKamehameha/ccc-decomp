@@ -1,6 +1,4 @@
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z, w;
-} Position;
+#include "game/vec.h"
 
 typedef struct {
     int id;
@@ -19,7 +17,7 @@ typedef struct {
     short id;
 } Part;
 
-extern void func_08999998(void *, Position *, float);
+extern void func_08999998(void *, Vec4A *, float);
 
 void CharaRotationList_UpdatePart(RotationList *list, int index, Part *part, int flags, void *output)
 {
@@ -29,7 +27,7 @@ void CharaRotationList_UpdatePart(RotationList *list, int index, Part *part, int
         if (part->id == list->entries[i].id) {
             Rotation *entry = &list->entries[i];
             list->entries[i].angle += entry->speed;
-            Position axis;
+            Vec4A axis;
             axis.x = 0.0f;
             axis.y = 0.0f;
             axis.z = 0.0f;

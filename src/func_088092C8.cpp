@@ -1,6 +1,6 @@
+#include "game/vec.h"
+
 extern "C" {
-struct __attribute__((aligned(16))) Mat4 { float m[16]; };
-struct __attribute__((aligned(16))) Vec { float x, y, z; int w; };
 struct Sh { char p[0x10]; float f10; };
 struct Actor { char p[0x3F0]; char anim[0x144]; unsigned char alpha; char q[0x413]; Sh *sh; };
 struct Field { char p[0x50]; int id; };
@@ -14,12 +14,12 @@ void sceGuTexFunc(int, int);
 void sceGuDisable(int, int);
 void sceGuEnable(int);
 void sceGuDepthMask(int);
-void Vfpu_Mat4Identity(Mat4 *);
-void sceGuSetMatrix(int, Mat4 *);
+void Vfpu_Mat4Identity(Mat4A *);
+void sceGuSetMatrix(int, Mat4A *);
 void sceGuAmbient(int);
-void func_088FCF98(void *, int, Mat4 *);
+void func_088FCF98(void *, int, Mat4A *);
 extern const double D_089A8078;
-void func_088F8FE4(int, float, Vec *, int, int, int);
+void func_088F8FE4(int, float, Vec3WA *, int, int, int);
 void sceGuSetAllStatus(int);
 void func_088092C8(Actor *a, int state, float y)
 {
@@ -40,8 +40,8 @@ void func_088092C8(Actor *a, int state, float y)
     if (c)
         color = c;
     int st = 0;
-    Vec p;
-    Mat4 m;
+    Vec3WA p;
+    Mat4A m;
     if (state) {
         st = func_08996A84();
         func_0899699C(9);

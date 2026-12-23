@@ -1,19 +1,19 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-struct __attribute__((aligned(16))) Va { float x, y, z, w; };
-struct Actor { char p0[0x14]; int f14, f18, f1C; char p20[0xC]; int f2C; char p30[0x10]; int f40; char p44[8]; int f4C; char p50[0x2C]; int f7C; char p80[0x58]; int fD8, fDC; char pE0[0x260]; int f340; char p344[0x84]; int f3C8; char p3CC[4]; int f3D0, f3D4; char p3D8[8]; int f3E0, f3E4, f3E8, f3EC; char p3F0[0x4EC]; int *f8DC; char p8E0[0x50]; Actor *f930, *f934; char p938[0xE8]; V pos; };
+#include "game/vec.h"
+
+struct Actor { char p0[0x14]; int f14, f18, f1C; char p20[0xC]; int f2C; char p30[0x10]; int f40; char p44[8]; int f4C; char p50[0x2C]; int f7C; char p80[0x58]; int fD8, fDC; char pE0[0x260]; int f340; char p344[0x84]; int f3C8; char p3CC[4]; int f3D0, f3D4; char p3D8[8]; int f3E0, f3E4, f3E8, f3EC; char p3F0[0x4EC]; int *f8DC; char p8E0[0x50]; Actor *f930, *f934; char p938[0xE8]; Vec3WA pos; };
 struct Save { char p0[8]; int f8; char pC[0x18]; int f24; char p28[0x40]; int f68; char p6C[0xC]; int f78; };
 struct State { char p0[0x1C]; int f1C; char p20[8]; int f28; };
 struct Fld { char p0[0x74]; int f74; };
 extern "C" {
 extern Save g_Save; extern State g_GameState; extern const char D_089AF430[1], D_089AF438[1];
 float func_08826FE4(Actor *); float func_0882757C(Actor *); Actor *func_08808DFC(Actor *); int func_08821684(void); int func_088DBC54(int, int);
-int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *func_089617B4(void); int func_08918F5C(void *, const V *, const V *);
-void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *func_08829A90(Actor *, float *, int, const char *); void *func_088DBA64(V *, int, int, float *);
+int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *func_089617B4(void); int func_08918F5C(void *, const Vec3WA *, const Vec3WA *);
+void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *func_08829A90(Actor *, float *, int, const char *); void *func_088DBA64(Vec3WA *, int, int, float *);
 int func_0882171C(Actor *, int); int func_08805944(void); int func_088C119C(void); int func_0896AF14(int); int func_089682E8(void); int func_0881B9B0(Actor *); int Var_Get(int);
 int func_0896B6E4(void); int func_0896B8A0(void); Fld *Field_Get(void); void func_089682AC(int);
 }
 inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->f18 ^ 1) * 2); }
-inline void Sub(V &o, const V &a, const V &b) { Va r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec4A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" int func_0881C4E8(Actor *s, int op, int v)
 {
     switch (op) {
@@ -68,7 +68,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
         if (!t) break;
         int c = func_08918F5C(func_089617B4(), &t->pos, &s->pos);
         if (c == -1 || c < 4) {
-            V d; V u;
+            Vec3WA d; Vec3WA u;
             Sub(u, t->pos, s->pos);
             d = u;
             if (Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) >= v) return 1;
@@ -79,7 +79,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
         if (!t) break;
         int c = func_08918F5C(func_089617B4(), &t->pos, &s->pos);
         if (c == -1 || c < 4) {
-            V d; V u;
+            Vec3WA d; Vec3WA u;
             Sub(u, t->pos, s->pos);
             d = u;
             if (Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) <= v) return 1;
@@ -165,7 +165,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
         if (!t) break; if ((t->f40 & 0x4000) || (t->f1C & 0x20)) break;
         int c = func_08918F5C(func_089617B4(), &t->pos, &s->pos);
         if (c == -1 || c < 4) {
-            V d; V u;
+            Vec3WA d; Vec3WA u;
             Sub(u, t->pos, s->pos);
             d = u;
             if (Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) <= v) return 1;

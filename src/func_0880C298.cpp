@@ -1,9 +1,10 @@
-struct Vec { float x, y, z; int w; };
+#include "game/vec.h"
+
 extern "C" {
-struct Actor { char p[0x20]; int f20, f24, f28, f2C, f30, f34, f38, f3C, f40, f44, f48, f4C; float f50, f54, f58, f5C; int f60, f64, f68, f6C, f70, f74, f78, f7C, f80, f84; int f88[16]; int fC8, fCC, fD0, fD4, fD8, fDC, fE0, fE4; char q[0x258]; int f340; char q2[0x3C]; float f380, f384, f388; char q3[0x54]; int f3E0[4]; char q4[0x4DC]; int f8CC; char q5[0x34]; int f904, f908; char q6[0x4C]; int f958, f95C, f960; char q7[0x1C]; char f980[0x10]; char q8[0x78]; int fA08, fA0C; char q9[8]; unsigned char fA18; char r0[7]; Vec fA20, fA30, fA40, fA50, fA60, fA70; int fA80; char r1[0x4C]; unsigned char fAD0; char r2[0x108F]; int f1B60; char r3[0x10]; int f1B74, f1B78; char r4[8]; int f1B84, f1B88; char r5[0x10]; int f1B9C, f1BA0, f1BA4, f1BA8; char r6[0x18]; int f1BC4, f1BC8, f1BCC, f1BD0; float f1BD4, f1BD8, f1BDC; short f1BE0; };
+struct Actor { char p[0x20]; int f20, f24, f28, f2C, f30, f34, f38, f3C, f40, f44, f48, f4C; float f50, f54, f58, f5C; int f60, f64, f68, f6C, f70, f74, f78, f7C, f80, f84; int f88[16]; int fC8, fCC, fD0, fD4, fD8, fDC, fE0, fE4; char q[0x258]; int f340; char q2[0x3C]; float f380, f384, f388; char q3[0x54]; int f3E0[4]; char q4[0x4DC]; int f8CC; char q5[0x34]; int f904, f908; char q6[0x4C]; int f958, f95C, f960; char q7[0x1C]; char f980[0x10]; char q8[0x78]; int fA08, fA0C; char q9[8]; unsigned char fA18; char r0[7]; Vec3W fA20, fA30, fA40, fA50, fA60, fA70; int fA80; char r1[0x4C]; unsigned char fAD0; char r2[0x108F]; int f1B60; char r3[0x10]; int f1B74, f1B78; char r4[8]; int f1B84, f1B88; char r5[0x10]; int f1B9C, f1BA0, f1BA4, f1BA8; char r6[0x18]; int f1BC4, f1BC8, f1BCC, f1BD0; float f1BD4, f1BD8, f1BDC; short f1BE0; };
 void *memset(void *, int, unsigned int);
 void func_0880BC10(Actor *);
-inline void Set(Vec &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
+inline void Set(Vec3W &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
 void func_0880C298(Actor *s)
 {
     Set(s->fA20, 0, 0, 0);

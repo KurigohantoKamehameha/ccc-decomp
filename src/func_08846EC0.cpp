@@ -1,6 +1,7 @@
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(float a, float b, float c) : x(a), y(b), z(c) {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
-struct V4 { float x, y, z, w; };
-struct __attribute__((aligned(16))) M4 { V4 x, y, z, w; M4() {} M4(const M4 *p) { if (p) { x = p->x; y = p->y; z = p->z; w = p->w; } } };
+struct __attribute__((aligned(16))) M4 { Vec4 x, y, z, w; M4() {} M4(const M4 *p) { if (p) { x = p->x; y = p->y; z = p->z; w = p->w; } } };
 struct Unit { char *f0; Unit *f4; char p8[0x10]; int f18; char *Md() const { return f0 + 0x3F0; } int Id() const { return f18; } char p1C[0x1154]; M4 f1170; };
 extern "C" {
 extern const M4 D_08B64E10; int rand(void); int Chara_GetKind(void *); void func_088FCF98(void *, int, M4 *); void func_0891A0D0(const V *, V *); float func_08919A54(const V *);

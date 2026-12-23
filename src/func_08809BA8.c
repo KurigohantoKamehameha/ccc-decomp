@@ -1,4 +1,5 @@
-typedef struct Vec3 { float x, y, z; } Vec3;
+#include "game/vec.h"
+
 typedef struct A { char p[0x200]; float px; float py; float pz; char p20C[0xA30 - 0x20C]; Vec3 rot; } A;
 extern float sceVfpuScalarAtan2(float, float);
 

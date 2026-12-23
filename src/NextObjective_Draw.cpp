@@ -1,9 +1,10 @@
 #include "game/save.h"
-struct __attribute__((aligned(16))) P2 { float x, y; int z, w; };
+#include "game/vec.h"
+
 extern "C" {
 extern int D_08A29338;
 extern const char D_089B8510[1], D_089B8518[1];
-extern P2 D_08B64F60;
+extern Vec2WA D_08B64F60;
 int func_088B8838(void *, int);
 char *Chunk_Find(void *, int);
 void *BgField_Get(void);
@@ -12,10 +13,10 @@ void Layout_SetPartNamed(void *, const char *, int);
 void Layout_ShowPartNamed(void *, const char *, int);
 int Flag_Get(int);
 void Layout_Draw(void *);
-P2 func_08998730(const P2 *, float);
-void Layout_DrawTextNamed(void *, const char *, const P2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned char);
+Vec2WA func_08998730(const Vec2WA *, float);
+void Layout_DrawTextNamed(void *, const char *, const Vec2WA *, const char *, const Vec2WA *, int, unsigned int, unsigned int, unsigned char);
 }
-inline P2 Mul2(const P2 &a, float k) { return func_08998730(&a, k); }
+inline Vec2WA Mul2(const Vec2WA &a, float k) { return func_08998730(&a, k); }
 extern "C" void NextObjective_Draw(char *s)
 {
     char *lay = s + 0x50;
@@ -38,7 +39,7 @@ extern "C" void NextObjective_Draw(char *s)
             }
             Layout_Draw(lay);
             const char *nm = D_089B8518;
-            P2 at = Mul2(*(&D_08B64F60), 0.5f);
+            Vec2WA at = Mul2(*(&D_08B64F60), 0.5f);
             Layout_DrawTextNamed(lay, nm, &D_08B64F60, text, &at, 0, 3, -1, 0);
         }
     }

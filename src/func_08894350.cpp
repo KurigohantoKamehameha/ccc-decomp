@@ -1,11 +1,12 @@
+#include "game/vec.h"
+
 extern "C" {
-struct __attribute__((aligned(16))) V { float x, y; };
 extern void *D_08A28C80; extern int D_089B8608[7];
 int func_088946E0(int); void Gfx_DrawSprite(int, int, int, int, int, int, float, float, float, float, float);
 }
-inline void Shift(V &p, float h) { p.y += h * 0.5f; }
+inline void Shift(Vec2A &p, float h) { p.y += h * 0.5f; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
-extern "C" void func_08894350(int *dig0, V *size, V *pos, int val, int width, int align, int col, int layer, int prio, bool pad, int col2)
+extern "C" void func_08894350(int *dig0, Vec2A *size, Vec2A *pos, int val, int width, int align, int col, int layer, int prio, bool pad, int col2)
 {
     int *dig = dig0;
     int x = val;
@@ -60,7 +61,7 @@ extern "C" void func_08894350(int *dig0, V *size, V *pos, int val, int width, in
             start = 7 - n;
         }
     }
-    V p;
+    Vec2A p;
     p.x = pos->x;
     p.y = pos->y;
     Shift(p, size->y);

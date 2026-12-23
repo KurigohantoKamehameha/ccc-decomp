@@ -1,5 +1,6 @@
-struct V4 { float x, y, z, w; } __attribute__((aligned(16)));
-struct Mat { V4 a, b, c, d; };
+#include "game/vec.h"
+
+struct Mat { Vec4A a, b, c, d; };
 struct IMat { int m[16]; };
 struct Bone { char p00[4]; void *f4, *f8; float fC; char p10[0x2C]; float f3C; char p40[0x150]; union { Mat world; IMat raw; }; float f1D0, f1D4, f1D8; char p1DC[0x5C]; int flags; unsigned char force; };
 extern "C" {

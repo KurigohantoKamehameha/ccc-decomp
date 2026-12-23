@@ -1,11 +1,12 @@
-typedef struct { float x, y; } __attribute__((aligned(16))) Point;
+#include "game/vec.h"
+
 typedef struct { int a,b,c,d,e,f,g; unsigned char mode, active; } Request;
 typedef struct {
     int a, b;
 } Pair;
 typedef struct {
     char pad[0x50], layout[0x60];
-    Point point;
+    Vec2A point;
     char gap[0x18];
     int type;
     char gapDC[8];
@@ -40,7 +41,7 @@ void func_08879724(State *s)
     switch (s->state) {
     case 0:
         {
-            Point origin;
+            Vec2A origin;
             origin.y = origin.x = 0.0f;
             s->point = origin;
             s->type = 14;

@@ -1,13 +1,13 @@
 extern "C" {
 #include "game/funcs.h"
+#include "game/vec.h"
+
 }
-struct Point { float x, y, z; };
-struct __attribute__((aligned(16))) Vector { float x, y, z; };
-struct PathActor { char pad00[0x380]; Vector position; char pad390[0x10]; int path; };
-extern "C" const Point *func_089683F0(int, int *);
-extern "C" Vector *Actor_GetPos(PathActor *, Vector *);
-extern "C" int func_08964E6C(int, Vector *, const Vector *, const Vector *);
-static inline void SetPoint(Vector &v, const Point *points, int i)
+struct PathActor { char pad00[0x380]; Vec3A position; char pad390[0x10]; int path; };
+extern "C" const Vec3 *func_089683F0(int, int *);
+extern "C" Vec3A *Actor_GetPos(PathActor *, Vec3A *);
+extern "C" int func_08964E6C(int, Vec3A *, const Vec3A *, const Vec3A *);
+static inline void SetPoint(Vec3A &v, const Vec3 *points, int i)
 {
     v.x = points[i].x;
     v.y = points[i].y;
@@ -19,8 +19,8 @@ extern "C" int func_0882A994(PathActor *actor)
     int count = 0;
     if (path == -1)
         return 0;
-    Vector result, start, end;
-    const Point *points = func_089683F0(path, &count);
+    Vec3A result, start, end;
+    const Vec3 *points = func_089683F0(path, &count);
     if (!points)
         return 0;
     Actor_GetPos(actor, &actor->position);

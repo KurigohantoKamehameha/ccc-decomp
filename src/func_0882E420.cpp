@@ -1,45 +1,44 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w;  };
-struct __attribute__((aligned(16))) V3 { float x, y, z; };
+#include "game/vec.h"
+
 extern "C" {
-void Vfpu_Vec3Sub(V3 *, const V *, const V *);
-void Vfpu_Vec3Add(V3 *, const V *, const V *);
-void Vfpu_Vec3Scale(V3 *, const V *, float);
-void Vfpu_Vec3Normalize(V3 *, const V *);
+void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
+void Vfpu_Vec3Add(Vec3A *, const Vec3WA *, const Vec3WA *);
+void Vfpu_Vec3Scale(Vec3A *, const Vec3WA *, float);
+void Vfpu_Vec3Normalize(Vec3A *, const Vec3WA *);
 float Vfpu_Sqrtf(float);
 }
-inline void Copy(V &o, const V3 &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Sub(V &o, const V &a, const V &b) { V3 r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline void Add(V &o, const V &a, const V &b) { V3 r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-inline void Mul(V &o, const V &a, float k) { const V *q = &a; V3 r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
-inline void Nrm(V &o, const V &a) { V3 r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
-inline float Len(const V &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-struct Point { float x, y, z; };
+inline void Copy(Vec3WA &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
+inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { const Vec3WA *q = &a; Vec3A r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
+inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec3A r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
+inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 struct Actor;
-struct Cam { char p00[0x320]; int mode; char p324[0xC]; V f330, f340; char p350[0x10]; V f360, f370; char p380[0x3C]; int kind; V f3C0; int path; };
+struct Cam { char p00[0x320]; int mode; char p324[0xC]; Vec3WA f330, f340; char p350[0x10]; Vec3WA f360, f370; char p380[0x3C]; int kind; Vec3WA f3C0; int path; };
 extern "C" {
-Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, V *); const Point *func_089683F0(int, int *);
-int func_08919BB0(V *, V *, V *, V *); void func_0882E914(Cam *, V *);
+Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); const Vec3 *func_089683F0(int, int *);
+int func_08919BB0(Vec3WA *, Vec3WA *, Vec3WA *, Vec3WA *); void func_0882E914(Cam *, Vec3WA *);
 }
-inline void operator+=(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
+inline void operator+=(Vec3WA &a, const Vec3WA &b) { Vec3WA n; Vec3WA *p = &n; Add(n, a, b); a = n; }
 extern "C" void func_0882E420(Cam *o)
 {
-    V p, d, seg[2], c, eye, at, pos;
+    Vec3WA p, d, seg[2], c, eye, at, pos;
     int count;
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
-    V *pp = &pos;
+    Vec3WA *pp = &pos;
     Actor *a = Actor_FindByKind(o->kind);
     if (!a)
         return;
     Actor_GetPos(a, &p);
-    const Point *q = func_089683F0(o->path, &count);
+    const Vec3 *q = func_089683F0(o->path, &count);
     if (!q)
         return;
     float best = 999999.9f;
     int n = 0;
-    V n1, dv, n2, n3;
-    V *p1 = &n1, *pn = &n2, *pm = &n3;
+    Vec3WA n1, dv, n2, n3;
+    Vec3WA *p1 = &n1, *pn = &n2, *pm = &n3;
     for (int i = 0; i < count; i++, q++) {
         seg[n].x = q->x;
         seg[n].y = q->y;
@@ -66,7 +65,7 @@ extern "C" void func_0882E420(Cam *o)
         at = n2;
         func_0882E914(o, &at);
     } else {
-        V dir;
+        Vec3WA dir;
         Sub(n3, o->f360, o->f370);
         d = n3;
         float len = Len(d);

@@ -1,3 +1,5 @@
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
 void Vfpu_Vec3Sub(V *, const V *, const V *);
@@ -10,18 +12,17 @@ inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b);
 inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
 inline V operator*(const V &a, float k) { V o; V r; const V *q = &a; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); return o; }
 inline void operator+=(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
-struct V4 { float x, y, z, w; } __attribute__((aligned(16)));
-struct Mat { V4 r[4]; };
-extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, V4 *); void func_08998BD4(V4 *, Mat *, V4 *); void *memcpy(void *, const void *, unsigned); double fabs(double); float sceVfpuScalarAtan2(float, float); }
+struct Mat { Vec4A r[4]; };
+extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); void func_08998BD4(Vec4A *, Mat *, Vec4A *); void *memcpy(void *, const void *, unsigned); double fabs(double); float sceVfpuScalarAtan2(float, float); }
 struct Chr { char p[0x14]; float width; };
 struct Actor { char p00[0x1C]; int flags; char p20[0x1C]; int f3C, f40; char p44[0x19C]; Mat world; float &X() { return world.r[3].x; } char p220[0x728]; Chr *chr; char p94C[0x10]; int f95C, f960; char p964[0xC]; V f970; char p980[0xA0]; V pos; char pA30[0x10]; V prev; };
 struct GS { char p[0x1C]; int scene; };
 extern "C" {
 extern GS g_GameState;
 void *func_08961644(void); void *func_0896173C(void); int Field_HasFlag(int); int Event_Get(void);
-int func_088F6ABC(void *, V *, V *, int, int, V4 *, V *, int *, int);
-int func_088F60A0(void *, V *, V *, int, V4 *, V *, int);
-int func_088F65BC(void *, V *, int, int, V4 *, V *, int *, float);
+int func_088F6ABC(void *, V *, V *, int, int, Vec4A *, V *, int *, int);
+int func_088F60A0(void *, V *, V *, int, Vec4A *, V *, int);
+int func_088F65BC(void *, V *, int, int, Vec4A *, V *, int *, float);
 }
 inline void Set(V &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
 inline void operator*=(V &a, float k) { V n; V *p = &n; V r; Vfpu_Vec3Scale(&r, &a, k); Copy(n, r); a = n; }
@@ -38,7 +39,7 @@ extern "C" void func_0882AE64(Actor *a)
     if (!grid)
         return;
     V from, to, n;
-    V4 hit;
+    Vec4A hit;
     int count;
     float yaw = sceVfpuScalarAtan2(a->world.r[2].x, a->world.r[2].z);
     from.x = a->world.r[3].x;
@@ -88,7 +89,7 @@ extern "C" void func_0882AE64(Actor *a)
             break;
     }
     if (moved) {
-        V4 q;
+        Vec4A q;
         q.x = from.x;
         q.y = a->world.r[3].y;
         q.z = from.z;

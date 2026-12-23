@@ -1,17 +1,18 @@
-struct Vec { float x, y, z; int w; };
+#include "game/vec.h"
+
 struct Cfg { int f0, idx, f8; float fC, f10, f14, f18, f1C, f20, f24; int rest[11]; };
 struct Turn { char p[0x14]; int kind; };
 struct Battle { char p[0x370]; Turn *turn; };
-struct Cam { char p[0x400]; Vec f400; };
+struct Cam { char p[0x400]; Vec3W f400; };
 extern "C" {
 Battle *Battle_Get(void);
-void func_0882F6FC(Cam *, int, Vec *, float, float, float);
-void func_0882D65C(Cam *, int, Vec *, Vec *, float, float, float, float);
+void func_0882F6FC(Cam *, int, Vec3W *, float, float, float);
+void func_0882D65C(Cam *, int, Vec3W *, Vec3W *, float, float, float, float);
 }
 inline float MaxR(const float &v, const float &lo) { return v < lo ? lo : v; }
 inline float Mirror(int k, float v) { float r = v; if (k == 1 || k == 3) r = -v; return r; }
 inline float Flip(int k, float v) { if (k == 1 || k == 3) return -v; return v; }
-extern "C" bool func_0882F9D8(Cam *s, int a, Vec *v, Cfg c)
+extern "C" bool func_0882F9D8(Cam *s, int a, Vec3W *v, Cfg c)
 {
     Battle *b = Battle_Get();
     if (b == 0)

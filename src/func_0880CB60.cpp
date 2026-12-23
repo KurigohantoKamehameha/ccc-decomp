@@ -1,20 +1,20 @@
-struct V { float x, y, z; } __attribute__((aligned(16)));
-struct V4 { float x, y, z, w; } __attribute__((aligned(16)));
-struct Mat { V4 x, y, z, w; };
+#include "game/vec.h"
+
+struct Mat { Vec4A x, y, z, w; };
 struct Model { int f0; };
 struct State { int f0, f4; char p8[0x14]; int f1C; };
-struct Actor { char p00[0xC]; int kind; char p10[4]; int f14; char p18[8]; int f20; char p24[0x1C]; int f40; char p44[0x3AC]; Model model; char p3F4[0x564]; int f958; char p95C[4]; int f960; char p964[0xC]; V up; char p980[0xA0]; V foot; };
-extern "C" { extern State g_GameState; void *BgField_Get(void); int func_089601D4(void *); int Chara_GetKind(Actor *); int func_08805724(void); void Actor_GetPos(Actor *, V *); int Field_HasFlag(int); int func_08961A10(V *); void func_088FCF98(Model *, int, Mat *); int Flag_Get(int); void Vfpu_Mat4Identity(Mat *); int func_0880843C(void); float sceVfpuScalarAtan2(float, float); float func_08919A0C(V *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, V4 *); float Actor_GetYaw(Actor *); void Vfpu_Mat4Mul(Mat *, Mat *, Mat *); void func_0880BD10(Actor *, Mat *); extern char D_2002050[], D_200206E[]; }
+struct Actor { char p00[0xC]; int kind; char p10[4]; int f14; char p18[8]; int f20; char p24[0x1C]; int f40; char p44[0x3AC]; Model model; char p3F4[0x564]; int f958; char p95C[4]; int f960; char p964[0xC]; Vec3A up; char p980[0xA0]; Vec3A foot; };
+extern "C" { extern State g_GameState; void *BgField_Get(void); int func_089601D4(void *); int Chara_GetKind(Actor *); int func_08805724(void); void Actor_GetPos(Actor *, Vec3A *); int Field_HasFlag(int); int func_08961A10(Vec3A *); void func_088FCF98(Model *, int, Mat *); int Flag_Get(int); void Vfpu_Mat4Identity(Mat *); int func_0880843C(void); float sceVfpuScalarAtan2(float, float); float func_08919A0C(Vec3A *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); float Actor_GetYaw(Actor *); void Vfpu_Mat4Mul(Mat *, Mat *, Mat *); void func_0880BD10(Actor *, Mat *); extern char D_2002050[], D_200206E[]; }
 inline float Fabs(float v) { return __builtin_allegrex_abs_s(v); }
 inline bool Room(State *s) { return s->f1C != 0x9C && s->f1C != 0x9D; }
 extern "C" void func_0880CB60(Actor *a, int air, bool on)
 {
     bool fld = true, hit = false, chr = true;
-    V pos;
+    Vec3A pos;
     Mat bone;
-    V4 p;
+    Vec4A p;
     Mat m, r;
-    V n;
+    Vec3A n;
     if (!on)
         return;
     if (a->f40 & 0x10000)

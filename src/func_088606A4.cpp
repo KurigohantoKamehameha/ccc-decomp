@@ -1,7 +1,8 @@
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 extern "C" int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
-struct __attribute__((aligned(16))) V { float x, y, z; };
 struct Actor; struct Hand { Actor *a; };
 struct Side { int f0, f4; Hand *f8; };
 struct Battle { char p[0xF4]; Side fF4; };
@@ -9,7 +10,7 @@ struct S { char p[0x60]; char l60[0x794]; int f7F4; int f7F8[3]; int f804[3]; in
 union Flags { int v; struct { int k; } b; };
 extern "C" {
 Battle *Battle_Get(void);
-void func_088554BC(void *, int, V *, Color *);
+void func_088554BC(void *, int, Vec3A *, Color *);
 extern const char D_089B1DB8[1], D_089B1728[1], D_089B1714[1], D_089B171C[1], D_089B2034[1], D_089B203C[1], D_089B2028[1];
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
@@ -34,7 +35,7 @@ extern "C" void func_088606A4(S *s)
     Hand *h = sd->f8;
     if (!h)
         return;
-    V v;
+    Vec3A v;
     Color c;
     v.x = 0.0f;
     v.y = 0.0f;

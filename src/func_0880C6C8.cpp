@@ -1,16 +1,17 @@
-struct Pos { float x, y, z, w; } __attribute__((aligned(16)));
-struct Mat { Pos r[4]; };
+#include "game/vec.h"
+
+struct Mat { Vec4A r[4]; };
 struct Actor { char p00[0x14]; int f14; char p18[0x14]; int f2C; char p30[0x10]; int f40; char p44[0x3AC]; char f3F0[0x80]; void *motion; char p474[0x88]; float frame; char p500[0x3DC]; int *f8DC; char p8E0[0x1B0]; float fA90; char pA94[0x113C]; int f1BD0;
     float Left() const { if (!motion) return 0.0f; if (!(frame < func(motion))) return 0.0f; return func(motion) - frame; } static float func(void *); };
 extern "C" {
-void func_0880BC98(Actor *, int); int BgField_Get(void); int func_089601D4(int); void Actor_GetPos(Actor *, Pos *); int Flag_Get(int); float func_089078A0(void *);
+void func_0880BC98(Actor *, int); int BgField_Get(void); int func_089601D4(int); void Actor_GetPos(Actor *, Vec4A *); int Flag_Get(int); float func_089078A0(void *);
 void func_088FCF98(void *, int, Mat *); void func_0880CB60(Actor *, int, int); void func_0880A74C(Actor *, int);
 }
 inline float Actor::func(void *m) { return func_089078A0(m); }
 extern "C" void func_0880C6C8(Actor *a, int arg)
 {
     int argValue = arg;
-    Pos spos;
+    Vec4A spos;
     Mat m;
     int step = 0;
     func_0880BC98(a, argValue);

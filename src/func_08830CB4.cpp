@@ -1,5 +1,6 @@
-struct V { float x, y, z; } __attribute__((aligned(16)));
-struct Obj { char p0[0x330]; V b, a; char p350[0x190]; V a0, b0; int cnt, total; float ax, ay; int mode; char p514[0x10]; unsigned char loop; };
+#include "game/vec.h"
+
+struct Obj { char p0[0x330]; Vec3A b, a; char p350[0x190]; Vec3A a0, b0; int cnt, total; float ax, ay; int mode; char p514[0x10]; unsigned char loop; };
 extern "C" { float func_08988F74(float); float func_08988E4C(float); int rand(void); int Event_Get(void); extern int D_08A28430; extern float D_08A28434, D_08A28438; }
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline float Lerp(float a, float b, float t) { return a + (b - a) * t; }
@@ -10,10 +11,10 @@ extern "C" void func_08830CB4(Obj *o)
         if (o->total < o->cnt || o->cnt == -1)
             return;
     }
-    V a;
-    V *pa = &a;
-    V b;
-    V *pb = &b;
+    Vec3A a;
+    Vec3A *pa = &a;
+    Vec3A b;
+    Vec3A *pb = &b;
     a.x = o->a0.x;
     a.y = o->a0.y;
     a.z = o->a0.z;
@@ -22,8 +23,8 @@ extern "C" void func_08830CB4(Obj *o)
     b.z = o->b0.z;
     float zero = 0.0f;
     float ax = 0, ay = 0;
-    V d;
-    V *pd = &d;
+    Vec3A d;
+    Vec3A *pd = &d;
     int n;
     int *pn = &n;
     int alt = 1;

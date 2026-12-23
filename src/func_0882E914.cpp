@@ -1,3 +1,5 @@
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
 void Vfpu_Vec3Sub(V *, const V *, const V *);
@@ -14,14 +16,13 @@ inline V operator*(const V &a, float k) { V o; V r; const V *q = &a; Vfpu_Vec3Sc
 inline void Mul(V &o, const V &a, float k) { V r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
 inline void operator+=(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
 inline float Len(const V &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-struct V4 { float x, y, z, w; } __attribute__((aligned(16)));
-struct Mat { V4 r[4]; };
-extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, V4 *); void func_08998BD4(V4 *, Mat *, V4 *); void *memcpy(void *, const void *, unsigned); double fabs(double); float sceVfpuScalarAtan2(float, float); }
+struct Mat { Vec4A r[4]; };
+extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); void func_08998BD4(Vec4A *, Mat *, Vec4A *); void *memcpy(void *, const void *, unsigned); double fabs(double); float sceVfpuScalarAtan2(float, float); }
 inline float WL(float a) { if (a < -3.1415927f) a += 6.2831855f; return a; }
 inline float Wrap(float a) { if (a > 3.1415927f) a -= 6.2831855f; else a = WL(a); return a; }
 struct Cam { char p00[0x340]; V eye; char p350[0x58]; float lo, hi; };
 extern "C" { float func_08919A0C(V *); float func_08919A54(V *); extern const double D_089B0358; }
-inline void Apply(V &v, Mat &m) { V4 r, q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&r, &m, &q); if (r.w != 0.0f) { v.x = r.x / r.w; v.y = r.y / r.w; v.z = r.z / r.w; } else { v.x = r.x; v.y = r.y; v.z = r.z; } }
+inline void Apply(V &v, Mat &m) { Vec4A r, q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&r, &m, &q); if (r.w != 0.0f) { v.x = r.x / r.w; v.y = r.y / r.w; v.z = r.z / r.w; } else { v.x = r.x; v.y = r.y; v.z = r.z; } }
 inline void Sub(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 extern "C" void func_0882E914(Cam *o, V *out)

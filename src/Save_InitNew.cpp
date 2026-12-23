@@ -1,6 +1,7 @@
 #include "game/funcs.h"
+#include "game/vec.h"
+
 extern "C" {
-typedef struct Vec3 { float x, y, z; } Vec3;
 typedef struct Save { char p[8]; int f8; int fC; char p10[0x24 - 0x10]; int f24; int f28; char p2C[0x88 - 0x2C]; char family[0xC]; char given[0xC]; char nick[0xC]; char pAC[0xEB0 - 0xAC]; char servant[4]; } Save;
 typedef struct G2 { int a; unsigned int f; int f8; int fC; } G2;
 extern Save g_Save;

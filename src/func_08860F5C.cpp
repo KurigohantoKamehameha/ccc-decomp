@@ -1,7 +1,8 @@
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct Size { float x, y; };
 struct Unit { void *f0; };
 struct Units { Unit *u[4]; Unit *At(int i) { Unit **p = u; return p[i]; } };
 struct Battle { char p[0xF4]; Units u; };
@@ -42,8 +43,8 @@ int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 const char *ChaData_Text0(int);
-extern const Size D_08B64F60;
-void Layout_DrawTextNamed(void *, const char *, const Size *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
+extern const Vec2 D_08B64F60;
+void Layout_DrawTextNamed(void *, const char *, const Vec2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
 int func_08806764(int);
 void func_088549D0(unsigned int, int, int, int, int, float, float, float, float, float, float);
 Battle *Battle_Get(void);

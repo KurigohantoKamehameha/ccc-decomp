@@ -1,38 +1,39 @@
-struct V { float x, y, z; } __attribute__((aligned(16)));
-struct Actor { char p[0xEC]; int fEC; char q[0x930]; V pos; };
+#include "game/vec.h"
+
+struct Actor { char p[0xEC]; int fEC; char q[0x930]; Vec3A pos; };
 struct Shape { char p[0x28]; int f28, f2C; short Id() const { return f28 & 0xFFFF; } };
 struct Obj { int f0; Shape *shape; Actor *f8; Actor *fC; };
 struct Node { Obj *obj; Node *next; };
 struct Tab { char p[0x44]; int *f44; };
 struct Tab2 { char p[0x1C0]; Tab t; };
 struct Scr { char p[0x44]; int *f44; char q[0x34]; Tab2 *f7C; };
-struct Me { char p[0xC]; int kind; char p10[0xC]; int f1C; char q[0x20]; int f40; char r[0x1CC]; V f210; char p220[0x1C8]; int f3E8; };
+struct Me { char p[0xC]; int kind; char p10[0xC]; int f1C; char q[0x20]; int f40; char r[0x1CC]; Vec3A f210; char p220[0x1C8]; int f3E8; };
 struct State { int f0, f4; };
 struct Pad { char p[0x54]; int f54; int Idle() const { return (unsigned char)(f54 == 0); } };
 extern "C" {
 extern Node D_08B64DF8; extern State g_GameState; extern Pad g_Pad;
-void Vfpu_Vec3Sub(V *, const V *, const V *); float Vfpu_Sqrtf(float);
+void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); float Vfpu_Sqrtf(float);
 Scr *func_0896852C(void);
 int func_08961778(void);
 int func_08805724(void);
 int func_089681BC(void);
 void func_08807764(Me *);
-int func_088F420C(const V *, const V *, float, float);
-int Shape_ContainsPoint(const V *, Shape *, const V *);
+int func_088F420C(const Vec3A *, const Vec3A *, float, float);
+int Shape_ContainsPoint(const Vec3A *, Shape *, const Vec3A *);
 Shape *func_0895BB60(void);
 void func_0895BB44(Shape *);
 void func_0893A8D4(Scr *, int, int);
 void Script_UpdateSub(Scr *, int);
 int *func_0895BCA0(void); void func_0895BAAC(Shape *, int); void func_0895BB14(int);
-Shape *func_0895BAD4(V *); Obj *func_088DB374(Shape *); int func_0895BAFC(void); void Script_RunAt(Scr *, int); void func_0895BA90(void);
+Shape *func_0895BAD4(Vec3A *); Obj *func_088DB374(Shape *); int func_0895BAFC(void); void Script_RunAt(Scr *, int); void func_0895BA90(void);
 int func_0895BB20(void); void *Field_Get(void); void func_08967D0C(void *); void func_0895BB2C(int); int func_0895BB78(void); void func_0895BB6C(int);
 }
-inline int Inside(Obj *o, Shape *s, const V *p) { const V *b = o->fC ? &o->fC->pos : (V *)o->shape; return Shape_ContainsPoint(b, s, p); }
+inline int Inside(Obj *o, Shape *s, const Vec3A *p) { const Vec3A *b = o->fC ? &o->fC->pos : (Vec3A *)o->shape; return Shape_ContainsPoint(b, s, p); }
 inline void Leave() { void *f = Field_Get(); if (f) func_08967D0C(f); }
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline V operator-(const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); V o; Copy(o, r); return o; }
-inline void Sub(V &d, const V &a, const V &b) { V t, r; Vfpu_Vec3Sub(&r, &a, &b); Copy(t, r); d = t; }
-inline float Len(const V &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+inline void Copy(Vec3A &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline Vec3A operator-(const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Vec3A o; Copy(o, r); return o; }
+inline void Sub(Vec3A &d, const Vec3A &a, const Vec3A &b) { Vec3A t, r; Vfpu_Vec3Sub(&r, &a, &b); Copy(t, r); d = t; }
+inline float Len(const Vec3A &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 extern "C" void func_0882B3FC(Me *s, int force)
 {
     Scr *scr = func_0896852C();
@@ -58,7 +59,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
     if (!func_089681BC())
         return;
     func_08807764(s);
-    V tmp, p;
+    Vec3A tmp, p;
     p.x = s->f210.x;
     p.y = s->f210.y;
     p.z = s->f210.z;
@@ -98,7 +99,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
         if (!o->shape && !o->f8 && !o->fC)
             continue;
         Shape *sh = o->shape;
-        V *pos = o->fC ? &o->fC->pos : (V *)sh;
+        Vec3A *pos = o->fC ? &o->fC->pos : (Vec3A *)sh;
         short id = sh->Id();
         if (id == -1)
             continue;
@@ -160,7 +161,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
             if (af == 6 && bf == 4)
                 pri = 1.0f;
         }
-        V d;
+        Vec3A d;
         Sub(d, p, *pos);
         float dist = Len(d);
         do

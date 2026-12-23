@@ -1,17 +1,17 @@
-typedef struct { float x,y,z,w; } Vec;
-typedef struct { float m[4][4]; } Mat;
-typedef struct { char pad[0x1E0]; Mat matrix; char gap[0x810]; float x,y,z; } State;
-extern void Vfpu_Mat4Identity(Mat *);
-extern void func_08998D98(Mat *, Mat *, float);
-extern void func_08998D3C(Mat *, Mat *, float);
-extern void func_08998CE0(Mat *, Mat *, float);
-extern void func_08998CAC(Mat *, Mat *, Vec *);
+#include "game/vec.h"
+
+typedef struct { char pad[0x1E0]; Mat44 matrix; char gap[0x810]; float x,y,z; } State;
+extern void Vfpu_Mat4Identity(Mat44 *);
+extern void func_08998D98(Mat44 *, Mat44 *, float);
+extern void func_08998D3C(Mat44 *, Mat44 *, float);
+extern void func_08998CE0(Mat44 *, Mat44 *, float);
+extern void func_08998CAC(Mat44 *, Mat44 *, Vec4 *);
 extern void *memcpy(void *, const void *, unsigned int);
 extern void func_0880970C(State *);
 void Actor_SetRotY(State *s, float y)
 {
-    Vec pos;
-    Mat matrix;
+    Vec4 pos;
+    Mat44 matrix;
     s->y = y;
     pos.x = s->matrix.m[3][0];
     pos.y = s->matrix.m[3][1];

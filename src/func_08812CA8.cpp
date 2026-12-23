@@ -1,5 +1,6 @@
-struct V4 { float x, y, z, w; };
-struct __attribute__((aligned(16))) Mat { V4 a, b, c, pos; };
+#include "game/vec.h"
+
+struct __attribute__((aligned(16))) Mat { Vec4 a, b, c, pos; };
 struct Obj { int f0; void *model; char pad08[4]; float fC, f10; char pad14[0x28]; float f3C, f40; char pad44[0x18C]; float f1D0, f1D4, f1D8; char pad1DC[0x5C]; int flags; char pad23C[0x3C]; int kind; };
 extern "C" {
 int func_088115F0(Obj *);
@@ -19,7 +20,7 @@ void func_08812CA8(Obj *o)
         int part = 4;
         int bone = func_088FD0A0(o->model, part);
         Mat m;
-        V4 pos;
+        Vec4 pos;
         func_088FCBF0(o->model, bone, &m);
         pos = m.pos;
         Vfpu_Mat4Identity(&m);

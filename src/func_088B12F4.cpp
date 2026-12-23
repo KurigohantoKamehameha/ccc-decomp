@@ -1,8 +1,7 @@
 extern "C" {
 #include "game/panel_surface.h"
-typedef struct __attribute__((aligned(16))) {
-    float x, y;
-} Point;
+#include "game/vec.h"
+
 struct Control {
     char data[0x40];
 };
@@ -16,7 +15,7 @@ struct Panel {
     Control first;
     Control second;
 };
-extern void func_08878D84(void *, Point *, Point *, int, int, int, float);
+extern void func_08878D84(void *, Vec2A *, Vec2A *, int, int, int, float);
 static inline void ShowSurface(Surface *surface, int layer)
 {
     surface->enabled = 1;
@@ -45,7 +44,7 @@ void func_088B12F4(Panel *panel)
     Surface_SetResource(&panel->frame, 0x1340007);
     ShowSurface(&panel->frame, 13);
     Control *first = &panel->first;
-    Point start, end;
+    Vec2A start, end;
     start.x = 86.0f;
     start.y = 5.0f;
     end.x = 0.0f;

@@ -1,4 +1,5 @@
-typedef struct { float x, y, z, w; } P;
+#include "game/vec.h"
+
 typedef struct { int *f0; } R;
 typedef struct { unsigned int flags; char p[0x18]; int *f1C; } Mob;
 typedef struct { char p[0x48]; Mob *mob; int kind, f50, f54, f58; } S;
@@ -9,21 +10,21 @@ extern int TexBank_Load(const char *, int, int);
 extern int LayoutRes_Load(const char *, int, int);
 extern void *LayoutRes_Get(int, int);
 extern int ResTable_Add(const char *, int);
-extern void func_088E4E24(void *, P *);
+extern void func_088E4E24(void *, Vec4 *);
 extern void Mob_SetFrame(void *, int);
 extern void func_088E4C00(void *, int);
 extern Mob *Mob_CreateOrFail(int, void *, int, int, int);
 extern void Mob_Play(Mob *, int, int, int);
 static __inline int G58(S **p) { return (*p)->f58; }
 static __inline void SetK(Mob *m, int k) { *m->f1C = k; }
-static __inline void Setz(P *p, float z, float y, float x) { p->x = x; p->y = y; p->z = z; }
-static __inline void Set(P *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }
-static __inline void Pos(void *l, P *p) { func_088E4E24(l, p); }
+static __inline void Setz(Vec4 *p, float z, float y, float x) { p->x = x; p->y = y; p->z = z; }
+static __inline void Set(Vec4 *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }
+static __inline void Pos(void *l, Vec4 *p) { func_088E4E24(l, p); }
 void IfModel_LoadAssets(S *s)
 {
     char path[0x100];
     float f = 136.0f;
-    P pos;
+    Vec4 pos;
     float z = 0;
     S *t = s;
     S **pt = &t;
@@ -37,7 +38,7 @@ void IfModel_LoadAssets(S *s)
     LayoutRes_Load(path, 0x44, 1);
     sprintf(path, D_089B6464, t->kind[D_08A289B0]);
     ResTable_Add(path, 0x1C);
-    P *q = &pos;
+    Vec4 *q = &pos;
     func_088E4E24(LayoutRes_Get(0x44, 1), q);
     Mob_SetFrame(LayoutRes_Get(0x44, 1), 0x10C);
     func_088E4C00(LayoutRes_Get(0x44, 1), t->f58);

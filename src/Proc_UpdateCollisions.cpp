@@ -1,26 +1,27 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
+#include "game/vec.h"
+
 struct Shp { int f0; float f4; char p8[8]; float f10; };
 struct Model { int f0; char p4[5]; unsigned char f9; char pA[0x13A]; unsigned char f144; };
 struct Eff { int f0; };
 struct Slot { int f[0x108]; };
-struct Actor { char p[0xC]; int kind; int f10, f14; char p18[4]; int f1C; char p20[0xC]; int f2C; char p30[0xC]; int f3C, f40, f44, f48; char p4C[0x18]; int f64, f68, f6C, f70, f74, f78, f7C; char p80[0x54]; int fD4, fD8, fDC, fE0, fE4; char pE8[0xF8]; V f1E0; char p1F0[0x200]; Model model; char p535[0x334]; unsigned char f86C; char p86D[0x6F]; int f8DC; char p8E0[0x2C]; Eff *f90C; char p910[0x38]; Shp *f948; char p94C[0xC]; int f958; char p95C[0xC4]; V fA20; char pA30[0x50]; int fA80; char pA84[0x5C]; Slot fAE0[4]; char p1B60[0x74]; float f1BD4; };
+struct Actor { char p[0xC]; int kind; int f10, f14; char p18[4]; int f1C; char p20[0xC]; int f2C; char p30[0xC]; int f3C, f40, f44, f48; char p4C[0x18]; int f64, f68, f6C, f70, f74, f78, f7C; char p80[0x54]; int fD4, fD8, fDC, fE0, fE4; char pE8[0xF8]; Vec3WA f1E0; char p1F0[0x200]; Model model; char p535[0x334]; unsigned char f86C; char p86D[0x6F]; int f8DC; char p8E0[0x2C]; Eff *f90C; char p910[0x38]; Shp *f948; char p94C[0xC]; int f958; char p95C[0xC4]; Vec3WA fA20; char pA30[0x50]; int fA80; char pA84[0x5C]; Slot fAE0[4]; char p1B60[0x74]; float f1BD4; };
 struct Node { Actor *a; Node *next; };
 struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 struct State { int f0, f4; char p8[0x14]; int f1C; };
-struct Cam { char p[0x330]; V f330, f340; char p350[0x6C]; int f3BC; };
+struct Cam { char p[0x330]; Vec3WA f330, f340; char p350[0x6C]; int f3BC; };
 extern "C" {
 extern Group g_ActorMgr[4]; extern State g_GameState; extern Cam *D_08A27468; extern int D_08A29758; extern const double D_089AF150;
 bool CharaRes_AllReady(void); void func_088DCE14(void); void func_0881644C(void); void func_08816138(void); int func_08805724(void);
 void func_0882AE64(Actor *); void func_088DF6C4(Actor *); void func_088DD20C(void); void func_088DCFEC(void); void func_08817134(void);
-Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, V *); void func_088F9B14(void); void func_088F9B9C(void); void func_0880AA50(Actor *);
+Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void func_088F9B14(void); void func_088F9B9C(void); void func_0880AA50(Actor *);
 int Event_Get(void); float func_0880A86C(Actor *); void func_088F8880(int, int); void func_0880970C(Actor *); void func_0881FE50(Actor *, int);
 int Field_HasFlag(int); void func_0880C6C8(Actor *, int); void func_0880B108(Actor *); void func_088E3C8C(Slot *); int func_089616C4(void);
-void func_088F9F74(Eff *, V *, unsigned int); void func_0882C4F0(Cam *, int); void func_0882B3FC(Actor *, int); int func_0896182C(void); void func_088C5C84(int, V *, int);
-void Vfpu_Vec3Sub(V *, const V *, const V *);
+void func_088F9F74(Eff *, Vec3WA *, unsigned int); void func_0882C4F0(Cam *, int); void func_0882B3FC(Actor *, int); int func_0896182C(void); void func_088C5C84(int, Vec3WA *, int);
+void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
 }
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Sub(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline float Sq(const V &v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
+inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3WA r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline float Sq(const Vec3WA &v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
 inline void SetAlpha(Actor *a, float f) { a->model.f0 |= 0x40; a->model.f144 = (int)(f * 255.0f); }
 extern "C" void Proc_UpdateCollisions(void)
 {
@@ -40,11 +41,11 @@ extern "C" void Proc_UpdateCollisions(void)
         }
     }
     func_088DD20C(); func_088DCFEC(); func_08817134();
-    V t, pos, center, look; V *pt = &t;
+    Vec3WA t, pos, center, look; Vec3WA *pt = &t;
     { t.x = D_08A27468->f340.x; t.y = D_08A27468->f340.y; t.z = D_08A27468->f340.z; look = t; }
     Actor *p = Actor_FindByKind(D_08A27468->f3BC);
     if (p) Actor_GetPos(p, &center);
-    else { V t; V *pt = &t; t.x = D_08A27468->f330.x; t.y = D_08A27468->f330.y; t.z = D_08A27468->f330.z; center = t; }
+    else { Vec3WA t; Vec3WA *pt = &t; t.x = D_08A27468->f330.x; t.y = D_08A27468->f330.y; t.z = D_08A27468->f330.z; center = t; }
     if (!(g_GameState.f4 & 0x40) || (g_GameState.f4 & 0x80)) func_088F9B14();
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].head;
@@ -62,11 +63,11 @@ extern "C" void Proc_UpdateCollisions(void)
             bool hide = false;
             Actor_GetPos(a, &pos);
             pos.y += 1.0f;
-            { V s; V *ps = &s; Sub(s, pos, look); pos = s; }
+            { Vec3WA s; Vec3WA *ps = &s; Sub(s, pos, look); pos = s; }
             bool fade = false;
             if (!Event_Get()) { Shp *sh = a->f948; float r = sh->f10; float d = r / 0.35; if (!(d <= r * 2.0f)) d = r * 2.0f; if (Sq(pos) < d * d) { a->f40 |= 0x40000000; hide = true; } else a->f40 &= ~0x40000000; }
             if (a->kind != 0 && !(g_GameState.f4 & 0x1000000)) {
-                V s; V *ps = &s; Sub(s, a->fA20, center); pos = s;
+                Vec3WA s; Vec3WA *ps = &s; Sub(s, a->fA20, center); pos = s;
                 if (Sq(pos) > a->f1BD4 * a->f1BD4) hide = true;
             }
             if (a->f1C & 0x4000000) hide = false;

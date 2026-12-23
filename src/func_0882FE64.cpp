@@ -1,36 +1,37 @@
-struct V { float x, y, z; } __attribute__((aligned(16)));
+#include "game/vec.h"
+
 extern "C" {
-void Vfpu_Vec3Sub(V *, const V *, const V *);
-void Vfpu_Vec3Add(V *, const V *, const V *);
-void Vfpu_Vec3Scale(V *, const V *, float);
-void Vfpu_Vec3Normalize(V *, const V *);
+void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *);
+void Vfpu_Vec3Add(Vec3A *, const Vec3A *, const Vec3A *);
+void Vfpu_Vec3Scale(Vec3A *, const Vec3A *, float);
+void Vfpu_Vec3Normalize(Vec3A *, const Vec3A *);
 float Vfpu_Sqrtf(float);
 }
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Add(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-inline void Mul(V &o, const V &a, float k) { V r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
-inline void Nrm(V &o, const V &a) { const V *q = &a; V r; Vfpu_Vec3Normalize(&r, q); Copy(o, r); }
+inline void Copy(Vec3A &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Add(Vec3A &o, const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
+inline void Mul(Vec3A &o, const Vec3A &a, float k) { Vec3A r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
+inline void Nrm(Vec3A &o, const Vec3A &a) { const Vec3A *q = &a; Vec3A r; Vfpu_Vec3Normalize(&r, q); Copy(o, r); }
 struct Param { int who, kind; float f8, fC, f10, f14, f18, f1C, f20, f24; };
 struct Model { int f0; };
 struct Body { char p[0x3F0]; Model model; };
-struct Actor { Body *body; char p4[0x14]; int id; char p1C[0x14]; float x, y, z; void Put(V *r) const { r->x = x; r->y = y; r->z = z; } };
+struct Actor { Body *body; char p4[0x14]; int id; char p1C[0x14]; float x, y, z; void Put(Vec3A *r) const { r->x = x; r->y = y; r->z = z; } };
 struct Pair { Param s[2]; int mode, frames; };
 struct Table { char p00[0x7AC]; Pair a, b; };
 inline Actor *Pick(Actor **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
 struct ActorList { Actor *list[4]; Actor *Get(int i) { return Pick(list, i); } };
 struct Battle { char p00[0xF4]; ActorList actors; char p104[0x25C]; Table *f360; };
-struct Cam { char p00[0x48]; int f48; char p4C[0x2E4]; V f330, f340; char p350[0xB0]; V f400; int f410; char p414[0x7C]; V f490, f4A0, f4B0, f4C0; int f4D0, f4D4, f4D8; 
-void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
+struct Cam { char p00[0x48]; int f48; char p4C[0x2E4]; Vec3A f330, f340; char p350[0xB0]; Vec3A f400; int f410; char p414[0x7C]; Vec3A f490, f4A0, f4B0, f4C0; int f4D0, f4D4, f4D8; 
+void PutAt(Vec3A *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
 extern "C" {
-Battle *Battle_Get(void); void func_0884106C(Actor *, V *);
+Battle *Battle_Get(void); void func_0884106C(Actor *, Vec3A *);
 }
 struct IMat { int m[16]; };
 struct Rows { float m[12]; float px, py, pz, pw; } __attribute__((aligned(16)));
 union Mat { IMat i; Rows r; };
-extern "C" { extern IMat D_08B64E10; int Chara_GetKind(Body *); void func_088FCF98(Model *, int, Mat *); void func_0884D960(Battle *, V *, V *); void func_08919840(V *, const V *, float); }
-inline void operator+=(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
-inline void SetV(V &o, V &t, float x, float y, float z) { t.x = x; t.y = y; t.z = z; o = t; }
-extern "C" void func_0882FE64(Cam *o, int who, int kind, V *out, float x, float y, float z)
+extern "C" { extern IMat D_08B64E10; int Chara_GetKind(Body *); void func_088FCF98(Model *, int, Mat *); void func_0884D960(Battle *, Vec3A *, Vec3A *); void func_08919840(Vec3A *, const Vec3A *, float); }
+inline void operator+=(Vec3A &a, const Vec3A &b) { Vec3A n; Vec3A *p = &n; Add(n, a, b); a = n; }
+inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z) { t.x = x; t.y = y; t.z = z; o = t; }
+extern "C" void func_0882FE64(Cam *o, int who, int kind, Vec3A *out, float x, float y, float z)
 {
     Battle *mb = Battle_Get();
     if (!mb)
@@ -38,16 +39,16 @@ extern "C" void func_0882FE64(Cam *o, int who, int kind, V *out, float x, float 
     Actor *a = mb->actors.Get(who);
     if (!a)
         return;
-    V dir, n;
+    Vec3A dir, n;
     Mat m;
-    V t, s;
-    V bside;
+    Vec3A t, s;
+    Vec3A bside;
     func_0884106C(a, &dir);
     Nrm(n, dir);
     m.i = D_08B64E10;
-    V *pn = &n;
+    Vec3A *pn = &n;
     out->x = out->y = out->z = 0.0f;
-    V *pt;     switch (kind)
+    Vec3A *pt;     switch (kind)
     {
     case 0:
         { pt = &t;         a->Put(&t); *out = t;
@@ -110,10 +111,10 @@ extern "C" void func_0882FE64(Cam *o, int who, int kind, V *out, float x, float 
     }
     if (x == 0.0f && y == 0.0f && z == 0.0f)
         return;
-    V *pb = &bside;
+    Vec3A *pb = &bside;
     func_08919840(pb, pn, -1.5707964f);
     Mul(s, *pb, x);
-    V *ps = &s;
+    Vec3A *ps = &s;
     *out += *ps;
     out->y += y;
     Mul(s, *pn, z);

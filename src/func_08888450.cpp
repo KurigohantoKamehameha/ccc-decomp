@@ -1,3 +1,5 @@
+#include "game/vec.h"
+
 extern "C" { extern unsigned int D_089BB8A4; void Surface_SetResource(void *, int); }
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
@@ -9,7 +11,6 @@ struct Surface { P2 pos; char p[0x10]; Color col; int f24, f28, f2C, f30, f34, f
     void Hide() { f34 |= D_089BB8A4; } };
 struct Row { Surface a, b, c, d; };
 struct Data { int a, b, c, d, e, f; bool g; };
-struct Size { float x, y; };
 struct Item { int f0, f4; char name[1]; };
 struct S { char p[0x50]; char l50[0x60]; Row rows[6]; char x[0x270]; Data d; int fABC, fAC0; };
 extern "C" {
@@ -20,8 +21,8 @@ int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
 extern const float D_089B85D8, D_089B85DC;
-extern const Size D_08B64F60;
-void Layout_DrawText(void *, const P2 *, const Size *, const char *, unsigned int, int, int);
+extern const Vec2 D_08B64F60;
+void Layout_DrawText(void *, const P2 *, const Vec2 *, const char *, unsigned int, int, int);
 extern const char D_089A7898[1], D_089B7418[1];
 Item *func_08887B98(S *, int, int *);
 Item *func_08887BB8(S *, int, int *);

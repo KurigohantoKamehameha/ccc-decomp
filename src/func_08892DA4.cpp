@@ -1,12 +1,13 @@
+#include "game/vec.h"
+
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; V() { x = 0.0f; y = 0.0f; } V(float a, float b) { x = a; y = b; } };
 struct P2 { int x, y; P2() { x = 0; y = 0; } };
-struct F2 { float x, y; };
 union Color { int word; unsigned char rgba[4]; };
 struct S { char p[0x60]; char lay[0x22C]; char f28C[0x10]; int f29C; void *f2A0; int f2A4; char q[0x68]; int f310, f314; char r[0x24]; int f33C; };
-extern const char D_089B838C[1], D_089B84E4[1], D_089B836C[1], D_089B837C[1]; extern int D_08A2DA30, D_08A2DA34, D_08A2DA38; extern F2 D_08A2DA40, D_08A2DA50, D_08A2DA60; extern const char *D_08A28C6C;
+extern const char D_089B838C[1], D_089B84E4[1], D_089B836C[1], D_089B837C[1]; extern int D_08A2DA30, D_08A2DA34, D_08A2DA38; extern Vec2 D_08A2DA40, D_08A2DA50, D_08A2DA60; extern const char *D_08A28C6C;
 int Layout_FindPart(void *, const char *); Color Layout_GetPartColor(void *, int); void Layout_GetPartPos(void *, int, V *); int func_0888FBAC(S *, void *, P2 *); int func_089A20B0(void *, int); int func_089A2050(void *, char **, int, int); void *memset(void *, int, unsigned int); void func_088B7218(void *, const char *, V *); void Layout_ShowPartNamed(void *, const char *, int);
-void Layout_DrawText(void *, V *, F2 *, char *, int, int, int);
+void Layout_DrawText(void *, V *, Vec2 *, char *, int, int, int);
 inline int At(S *s) { int x = s->f310; int y = s->f314; return y * 20 + x + s->f29C * 20; }
 inline int Sel(S *s) { int n = -1; if (s->f310 > 0) n = At(s); return n; }
 void func_08892DA4(S *s)

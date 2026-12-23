@@ -1,12 +1,13 @@
-struct V { float x, y, z; } __attribute__((aligned(16)));
-struct Mat { V x, y, z, w; };
+#include "game/vec.h"
+
+struct Mat { Vec3A x, y, z, w; };
 union Cu { struct { unsigned char r, g, b, a; } c; int v; };
-struct Area { int type, color; char p8[8]; V lo, hi, pos; float rot; };
+struct Area { int type, color; char p8[8]; Vec3A lo, hi, pos; float rot; };
 struct Areas { int n; char p4[0xC]; Area l[1]; };
 struct Obj { char p0[0xEC]; int fEC; };
 struct Model { int flags; char q[0x1DC]; int color; void Set(int c) { flags |= 0x80; color = c; } };
-struct Actor { char p00[0x3C]; int f3C; char p40[0xA4]; int fE4; char pE8[0x308]; Model m; char p5D4[0x44C]; V pos; char pA30[0x1130]; int f1B60; };
-extern "C" { int func_089681BC(void); Areas *func_08961BA8(void); void Actor_GetPos(Actor *, V *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, V *); int func_088F3CD8(V *, V *, V *, Mat *); int func_08805724(void); Obj *func_088DBA64(V *, int, int, float *); int func_08961C98(void); }
+struct Actor { char p00[0x3C]; int f3C; char p40[0xA4]; int fE4; char pE8[0x308]; Model m; char p5D4[0x44C]; Vec3A pos; char pA30[0x1130]; int f1B60; };
+extern "C" { int func_089681BC(void); Areas *func_08961BA8(void); void Actor_GetPos(Actor *, Vec3A *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec3A *); int func_088F3CD8(Vec3A *, Vec3A *, Vec3A *, Mat *); int func_08805724(void); Obj *func_088DBA64(Vec3A *, int, int, float *); int func_08961C98(void); }
 extern "C" void func_0882282C(Actor *a)
 {
     bool hit = false;
@@ -14,7 +15,7 @@ extern "C" void func_0882282C(Actor *a)
     int to;
     if (!func_089681BC()) return;
     if (a->f1B60) return;
-    V pos;
+    Vec3A pos;
     float dist;
     int cur = a->m.color, aw = cur;
     if (func_08961BA8()) {

@@ -1,12 +1,10 @@
 #include "game/funcs.h"
-struct Vec4 {
-    float x, y, z;
-    int w;
-};
+#include "game/vec.h"
+
 struct Camera {
     char pad0[0x330];
-    Vec4 near;
-    Vec4 far;
+    Vec3W near;
+    Vec3W far;
 };
 struct Shop {
     char pad0[0x34];
@@ -35,7 +33,7 @@ extern "C" void func_088B4A94(void)
 {
     if (!D_08A291F8) return;
     func_0882FBE0(D_08A27468, 1, 0);
-    Vec4 v;
+    Vec3W v;
     v.x = 0.0f;
     v.y = 100000.0f;
     v.z = 10.0f;

@@ -1,29 +1,27 @@
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z;
-} Vector;
+#include "game/vec.h"
 
 typedef struct {
     char pad00[0x330];
-    Vector center, point;
+    Vec3A center, point;
 } Orbit;
 
-extern void Vfpu_Vec3Scale(Vector *, const Vector *, float);
-extern void Vfpu_Vec3Add(Vector *, const Vector *, const Vector *);
+extern void Vfpu_Vec3Scale(Vec3A *, const Vec3A *, float);
+extern void Vfpu_Vec3Add(Vec3A *, const Vec3A *, const Vec3A *);
 
-static inline void CopyXYZ(Vector *to, const Vector *from)
+static inline void CopyXYZ(Vec3A *to, const Vec3A *from)
 {
     to->x = from->x;
     to->y = from->y;
     to->z = from->z;
 }
 
-void func_0882C6D8(Orbit *orbit, const Vector *direction, float distance)
+void func_0882C6D8(Orbit *orbit, const Vec3A *direction, float distance)
 {
-    Vector position, offset, point, center;
-    Vector pointStep, pointSum, centerStep, centerSum;
+    Vec3A position, offset, point, center;
+    Vec3A pointStep, pointSum, centerStep, centerSum;
     Vfpu_Vec3Scale(&pointStep, direction, distance);
     CopyXYZ(&offset, &pointStep);
-    Vector *offsetPtr = &offset;
+    Vec3A *offsetPtr = &offset;
     Vfpu_Vec3Add(&pointSum, &orbit->point, offsetPtr);
     CopyXYZ(&position, &pointSum);
     point = position;

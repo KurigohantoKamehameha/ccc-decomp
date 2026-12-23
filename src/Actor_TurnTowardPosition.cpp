@@ -1,7 +1,5 @@
-struct __attribute__((aligned(16))) Vec {
-    float x, y, z, w;
-};
-struct __attribute__((aligned(16))) Position { float x, y, z; };
+#include "game/vec.h"
+
 struct Actor {
     char pad[0x1C];
     unsigned flags;
@@ -12,26 +10,26 @@ struct Actor {
     unsigned char turning;
     float duration;
 };
-extern "C" void Actor_GetPos(Actor *, Position *);
-extern "C" void Vfpu_Vec3Sub(Vec *, const Position *, const Position *);
+extern "C" void Actor_GetPos(Actor *, Vec3A *);
+extern "C" void Vfpu_Vec3Sub(Vec4A *, const Vec3A *, const Vec3A *);
 extern "C" float sceVfpuScalarAtan2(float, float);
 extern "C" float Actor_GetYaw(Actor *);
 extern "C" float func_08919A74(float, float);
 extern "C" double fabs(double);
-inline void Sub(Position &o, const Position &a, const Position &b)
+inline void Sub(Vec3A &o, const Vec3A &a, const Vec3A &b)
 {
-    Vec r;
+    Vec4A r;
     Vfpu_Vec3Sub(&r, &a, &b);
     o.x = r.x;
     o.y = r.y;
     o.z = r.z;
 }
 
-extern "C" int Actor_TurnTowardPosition(Actor *actor, const Position *target, float speed)
+extern "C" int Actor_TurnTowardPosition(Actor *actor, const Vec3A *target, float speed)
 {
-    Position delta;
-    Position facing;
-    Position position;
+    Vec3A delta;
+    Vec3A facing;
+    Vec3A position;
     float yaw = Actor_GetYaw(actor);
     Actor_GetPos(actor, &position);
     Sub(delta, *target, position);

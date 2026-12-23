@@ -1,13 +1,14 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
+#include "game/vec.h"
+
 struct Act { int f0; char _0[0x92C]; int f930; char _1[0x125C]; int f1B90; };
-struct Unit { Act *f0; char p4[0x14]; int f18; char p1C[0x14]; V f30; char p40[0xA4]; int fE4; char pE8[0x105C]; int f1144; char p1148[0x110]; int f1258; char p125C[0x124]; int f1380; char p1384[0xC]; };
+struct Unit { Act *f0; char p4[0x14]; int f18; char p1C[0x14]; Vec3WA f30; char p40[0xA4]; int fE4; char pE8[0x105C]; int f1144; char p1148[0x110]; int f1258; char p125C[0x124]; int f1380; char p1384[0xC]; };
 struct Ls { Unit *u[4]; Unit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
 struct H { char pad0[0x74]; int f74; };
 struct S { char pad0[0x54]; int f54; bool Has(int m) const { return (f54 & m) != 0; } int f58[4]; int f68[4]; int f78[4]; char pad88[0x10]; int f98[4]; int fA8[4]; int fB8; char padBC[0x10]; int fCC[4]; char padDC[0x18]; Ls fF4; char pad104[0x270]; int f374; char pad378[0x88]; int f400; char pad404[0x34]; int f438; };
 struct Bt { char pad0[0x54]; int f54; };
 struct Gs { char pad0[0x4]; int f4; };
 extern "C" { extern Gs g_GameState; extern Bt *g_Battle; void func_0883CD78(int); void func_0883CDA8(int); H *func_0883CC1C(int); void func_0884AF64(H *, int, bool, bool); void *Mem_New(int); void func_08844AE8(void *, int); void func_08844FB4(Unit *, int, int, int, int, int, int);
-void func_0883CC5C(int *, int); void func_0884EBA8(S *); void func_0884D7F4(S *, int, V *); void func_08845964(Unit *); void func_088410B0(Unit *, int); void func_08841114(Unit *, int); void func_08841178(Unit *, int); void func_08827DC8(Act *, int, int); int func_088283DC(Act *, int, int);
+void func_0883CC5C(int *, int); void func_0884EBA8(S *); void func_0884D7F4(S *, int, Vec3WA *); void func_08845964(Unit *); void func_088410B0(Unit *, int); void func_08841114(Unit *, int); void func_08841178(Unit *, int); void func_08827DC8(Act *, int, int); int func_088283DC(Act *, int, int);
 int SkillData_Get0E(int); int SkillData_Get12(int); int SkillData_Get10(int); void func_08865C80(Unit *, int, int, int, int, int, int, int, int); void func_088352CC(S *); void func_0884EBB8(S *); int Flag_Get(int); void Flag_Set(int, int); int func_089566C4(int, int); int func_08853F24(S *);
 int Chara_GetMaxHp(Act *); int Chara_GetHp(Act *); void func_08826D0C(Act *, int); void func_088271B0(Act *, int); void func_08841760(Unit *, int); void func_08840E80(Unit *); }
 struct Un : Unit { Un(int i) { func_08844AE8(this, i); } void *operator new(unsigned n) { return Mem_New(n); } };
@@ -16,7 +17,7 @@ inline void Heal(Act *a) { func_08826D0C(a, Chara_GetMaxHp(a)); func_088271B0(a,
 extern "C" int func_088508B8(S *s)
 {
     int res = 0; g_GameState.f4 |= 0x40; bool q = s->Has(0x10), p = (s->f54 & 8) != 0; func_0883CD78(0); func_0883CDA8(0); H *h = func_0883CC1C(0); if (h) func_0884AF64(h, s->fB8, q, p);
-    unsigned char ok[4]; int snd[2]; V pos[4]; snd[0] = -1; snd[1] = -1; int n = 0;
+    unsigned char ok[4]; int snd[2]; Vec3WA pos[4]; snd[0] = -1; snd[1] = -1; int n = 0;
     for (int i = 0; i < 4; i++) {
         if (s->f58[i] != -1) {
             s->fF4.u[i] = new Un(i);

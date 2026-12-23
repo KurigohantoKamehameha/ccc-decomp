@@ -1,12 +1,12 @@
-typedef struct { float x,y,z,w; } Vec;
-typedef struct { float m[16]; } Mat;
-extern void func_088FC820(void *, Vec *, float *);
-extern void func_088FCBF0(void *, void *, Mat *);
-extern void func_088F3584(void *, Vec *, float);
+#include "game/vec.h"
+
+extern void func_088FC820(void *, Vec4 *, float *);
+extern void func_088FCBF0(void *, void *, Mat4 *);
+extern void func_088F3584(void *, Vec4 *, float);
 void func_0882C85C(char *s, void *actor)
 {
-    Vec pos;
-    Mat mat;
+    Vec4 pos;
+    Mat4 mat;
     float scale;
     void *dst = s + 0x50;
     func_088FC820(actor, &pos, &scale);

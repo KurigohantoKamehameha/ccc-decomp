@@ -1,9 +1,6 @@
 extern "C" {
 #include "game/actor.h"
-
-struct __attribute__((aligned(16))) Direction {
-    float x, y, z;
-};
+#include "game/vec.h"
 
 struct TurningUnit {
     Actor *actor;
@@ -13,14 +10,14 @@ struct TurningUnit {
     float step;
 };
 
-int func_0884206C(TurningUnit *, int, Direction *);
-void func_0884106C(TurningUnit *, Direction *);
-const Direction *Actor_BackupPos(Actor *);
-void Vfpu_Vec3Normalize(Direction *, const Direction *);
-void Vfpu_Vec3Sub(Direction *, const Direction *, const Direction *);
-float func_08919B6C(const Direction *, const Direction *);
+int func_0884206C(TurningUnit *, int, Vec3A *);
+void func_0884106C(TurningUnit *, Vec3A *);
+const Vec3A *Actor_BackupPos(Actor *);
+void Vfpu_Vec3Normalize(Vec3A *, const Vec3A *);
+void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *);
+float func_08919B6C(const Vec3A *, const Vec3A *);
 
-static inline void Copy(Direction &out, const Direction &in)
+static inline void Copy(Vec3A &out, const Vec3A &in)
 {
     out.x = in.x;
     out.y = in.y;
@@ -29,8 +26,8 @@ static inline void Copy(Direction &out, const Direction &in)
 
 void func_08841F24(TurningUnit *unit, int target, unsigned char track, int frames)
 {
-    Direction point, facing, normalized, current, desired;
-    Direction first, delta, second;
+    Vec3A point, facing, normalized, current, desired;
+    Vec3A first, delta, second;
     point.x = 0.0f;
     point.y = 0.0f;
     point.z = 0.0f;
@@ -41,7 +38,7 @@ void func_08841F24(TurningUnit *unit, int target, unsigned char track, int frame
     unit->frames = frames;
     func_0884106C(unit, &facing);
     Vfpu_Vec3Normalize(&first, &facing);
-    const Direction *start = &current;
+    const Vec3A *start = &current;
     Copy(current, first);
     Vfpu_Vec3Sub(&delta, &point, Actor_BackupPos(unit->actor));
     Copy(desired, delta);

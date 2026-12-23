@@ -1,14 +1,15 @@
+#include "game/vec.h"
+
 struct SurfB { char p[0x44]; virtual ~SurfB(); virtual void Draw(); };
 struct Surf : SurfB { char q[8]; };
 struct Color { int V() const { return *(const int *)this; } unsigned char r, g, b, a; Color() {} Color(int x) { *(int *)this = x; } Color(const Color &o) { *(int *)this = *(const int *)&o; } };
-struct __attribute__((aligned(16))) Pos { float x, y; };
 struct Size { float w, h; };
 struct Sub { int kind, cur, f8, fC, f10, f14; char p[0x42]; unsigned char f5A; };
 struct S { char p[0x50]; char f50[0x60]; char fB0[0x30]; char fE0[0x160]; char f240[0x60]; char f2A0[0x60]; Surf a[3], b[2], c[7], d[7], e[7], f[2], g[2]; char fC60[0x64]; Sub sub; char gap[0xD30 - 0xCC4 - 0x5C]; char fD30[0x9C]; int fDCC; };
 extern "C" {
 extern const char *D_08A28FE0; extern Size D_08B64F60; extern char D_08A2E220[0x40]; extern const char D_089BA5A8[1];
 void Layout_ShowPart(void *, int, int); int func_088BC3FC(void); int func_088BC424(void); int func_088A6C00(S *, int); void func_088BCBEC(int, int *, int *); int func_088BC620(int); const char *func_088BC954(int);
-int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, Pos *); int Layout_GetPartColorNamed(void *, const char *); void *memset(void *, int, unsigned); int sprintf(char *, const char *, ...); void Layout_DrawText(void *, Pos *, Size *, char *, int, int, int);
+int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, Vec2A *); int Layout_GetPartColorNamed(void *, const char *); void *memset(void *, int, unsigned); int sprintf(char *, const char *, ...); void Layout_DrawText(void *, Vec2A *, Size *, char *, int, int, int);
 void func_088A832C(S *); void func_088A847C(S *); void Shop_DrawCenteredText(S *); void func_088AE730(S *); void func_088A78D8(S *); void func_088A7B24(S *); void func_088AC9C4(S *); void func_088AD59C(S *); void func_088A7FF4(S *);
 void func_088BA9B8(void *); void Layout_Draw(void *); void PopupDialog_Draw(void *); void func_0889CC08(void *); void MenuIndicator_Draw(void *); void func_088B9680(void *);
 void func_088A8824(S *s)
@@ -38,10 +39,10 @@ void func_088A8824(S *s)
             if (func_088BC620(item)) {
                 Layout_ShowPart(l, 0x55, 1);
                 const char *name = func_088BC954(item);
-                Pos pos;
+                Vec2A pos;
                 pos.x = 0.0f;
                 pos.y = 0.0f;
-                Pos *pp = &pos;
+                Vec2A *pp = &pos;
                 Layout_GetPartPos(l, Layout_FindPart(l, D_08A28FE0), pp);
                 pos.x -= D_08B64F60.w * 0.5f;
                 pos.y += D_08B64F60.h * 0.75f;

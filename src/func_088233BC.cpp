@@ -1,3 +1,5 @@
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
 void Vfpu_Vec3Sub(V *, const V *, const V *);
@@ -10,9 +12,8 @@ inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b);
 inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
 inline V operator*(const V &a, float k) { V o; V r; const V *q = &a; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); return o; }
 inline void operator+=(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
-struct V4 { float x, y, z, w; } __attribute__((aligned(16)));
-struct Mat { V4 r[4]; };
-extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, V4 *); void func_08998BD4(V4 *, Mat *, V4 *); void *memcpy(void *, const void *, unsigned); double fabs(double); float sceVfpuScalarAtan2(float, float); }
+struct Mat { Vec4A r[4]; };
+extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); void func_08998BD4(Vec4A *, Mat *, Vec4A *); void *memcpy(void *, const void *, unsigned); double fabs(double); float sceVfpuScalarAtan2(float, float); }
 inline float WL(float a) { if (a < -3.1415927f) a += 6.2831855f; return a; }
 inline float Wrap(float a) { if (a > 3.1415927f) a -= 6.2831855f; else a = WL(a); return a; }
 struct Cam { char p00[0x48]; int f48; char p4C[4]; char f50[0x2D0]; int f320, f324; char p328[0xB0]; int f3D8; };
@@ -76,7 +77,7 @@ extern "C" void func_088233BC(Actor *a)
             float ang = Wrap(turn);
             ang += base;
             ang = Wrap(ang);
-            V4 pos;
+            Vec4A pos;
             V rot;
             Mat m;
             float x = a->world.r[3].x + a->speed * a->rate * func_08988F74(ang) * dt;

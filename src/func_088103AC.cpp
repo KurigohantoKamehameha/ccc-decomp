@@ -1,16 +1,17 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct Matrix { float m[4][4]; };
-struct State { Matrix a, b, c, d, e, f; int id; unsigned char active; };
+#include "game/vec.h"
+
+struct State { Mat44 a, b, c, d, e, f; int id; unsigned char active; };
 extern "C" State *func_088103AC(State *state)
 {
     state->id = -1;
 
-    Matrix *b = &state->b;
-    Matrix *c = &state->c;
-    Matrix *d = &state->d;
-    Matrix *e = &state->e;
-    Matrix *f = &state->f;
+    Mat44 *b = &state->b;
+    Mat44 *c = &state->c;
+    Mat44 *d = &state->d;
+    Mat44 *e = &state->e;
+    Mat44 *f = &state->f;
     state->active = 0;
     Vfpu_Mat4Identity(&state->a);
     Vfpu_Mat4Identity(b);

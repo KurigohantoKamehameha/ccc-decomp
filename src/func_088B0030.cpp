@@ -1,5 +1,6 @@
+#include "game/vec.h"
+
 extern "C" {
-struct __attribute__((aligned(16))) P2 { float x, y; int z, w; };
 struct S { char p[0x50]; char lay[0xF3C]; char seq[0x24]; int fFB0, fFB4; unsigned char bFB8; };
 extern const char D_089BACD0[1], D_089BACC8[1], D_089BACD8[1];
 extern const char *D_08A290D4, *D_08A290D8, *D_08A290DC, *D_08A290E0, *D_08A290E8, *D_08A290EC;
@@ -11,15 +12,15 @@ int func_08872CF8(void);
 void func_08872C28(void);
 void Layout_SetPartNamed(void *, const char *, int);
 void *Layout_FindPart(void *, const char *);
-void Layout_GetPartPos(void *, void *, P2 *);
-void func_089986A8(P2 *, P2 *, P2 *);
-void func_088B7218(void *, const char *, P2 *);
+void Layout_GetPartPos(void *, void *, Vec2WA *);
+void func_089986A8(Vec2WA *, Vec2WA *, Vec2WA *);
+void func_088B7218(void *, const char *, Vec2WA *);
 void Layout_Update(void *);
 void func_088B1C48(S *);
 void func_088B2090(S *);
 void func_088B0BDC(S *);
 void func_088AFF8C(void);
-inline P2 Add(P2 &a, P2 &b) { P2 r; func_089986A8(&r, &a, &b); return r; }
+inline Vec2WA Add(Vec2WA &a, Vec2WA &b) { Vec2WA r; func_089986A8(&r, &a, &b); return r; }
 void func_088B0030(S *s)
 {
     func_089A3FC8(s->seq, s);
@@ -38,11 +39,11 @@ void func_088B0030(S *s)
             hide = s->fFB4 == 5;
         }
         if (!hide) {
-            P2 pos;
+            Vec2WA pos;
             pos.x = 0;
             pos.y = 0;
             Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A290E8), &pos);
-            P2 off;
+            Vec2WA off;
             float x = s->fFB0, y = s->fFB4;
             off.x = x * 217.0f;
             off.y = y * 21.0f;

@@ -1,11 +1,12 @@
-struct V { float x, y, z; int w; } __attribute__((aligned(16)));
+#include "game/vec.h"
+
 struct GS { int f0, flags; char p[0x14]; int scene; };
 extern "C" {
 extern GS g_GameState;
 extern void *g_Sound;
-int func_0880843C(void); int func_08961A10(const V *); void func_0891205C(void *, int, V *, float, float, float, float);
+int func_0880843C(void); int func_08961A10(const Vec3WA *); void func_0891205C(void *, int, Vec3WA *, float, float, float, float);
 }
-extern "C" void func_0880BF08(void *self, int k, int mask, const V *pos)
+extern "C" void func_0880BF08(void *self, int k, int mask, const Vec3WA *pos)
 {
     int id = -1;
     if (g_GameState.flags & 0x80000000) return;
@@ -27,5 +28,5 @@ extern "C" void func_0880BF08(void *self, int k, int mask, const V *pos)
             }
         }
     }
-    if (id != -1) { V p; if (pos) p = *pos; func_0891205C(g_Sound, id, &p, 5.0f, 24.0f, 1.0f, 0.5f); }
+    if (id != -1) { Vec3WA p; if (pos) p = *pos; func_0891205C(g_Sound, id, &p, 5.0f, 24.0f, 1.0f, 0.5f); }
 }

@@ -1,7 +1,8 @@
-typedef struct { float x, y, z; } Vec;
+#include "game/vec.h"
+
 extern float func_0890FCA0(float, float, float);
 extern float func_0890FC7C(float, float, float);
-void func_0881178C(int mode, const Vec *a, const Vec *b, int unused, float *out)
+void func_0881178C(int mode, const Vec3 *a, const Vec3 *b, int unused, float *out)
 {
     switch (mode) {
     case 0:

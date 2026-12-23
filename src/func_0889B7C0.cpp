@@ -1,12 +1,13 @@
+#include "game/vec.h"
+
 struct Color { unsigned char r, g, b, a; Color() {} Color(int x) { *(int *)this = x; } int V() const { return *(const int *)this; } bool Gray() const { return r == 0x96 && g == 0x96 && b == 0x96; } };
-struct __attribute__((aligned(16))) P2 { float x, y; };
 struct S { char p[0x50]; char lay[0x60]; char ind[0x60]; char f110[0x30]; char f140[0x20]; int f160; char q[0xC]; char f170[0x130]; int f2A0; };
 extern "C" {
 extern const char *const D_08A28D74[5], *const D_08A28D88[5];
 extern const char D_089B8F38[1], D_089B9080[1];
 extern void *D_08A29B10;
 extern float D_08B64FA0;
-extern P2 D_08B64F60;
+extern Vec2A D_08B64F60;
 void func_088BA9B8(void *);
 Color Layout_GetPartColorNamed(void *, const char *);
 void func_088B7A2C(void *, const char *, int);
@@ -21,7 +22,7 @@ int Layout_FindPart(void *, const char *);
 Color func_088B7CF0(void *, int);
 int func_0889B788(S *);
 const char *Chunk_Find(void *, int);
-void Layout_DrawTextNamed(void *, const char *, const P2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned char);
+void Layout_DrawTextNamed(void *, const char *, const Vec2A *, const char *, const Vec2A *, int, unsigned int, unsigned int, unsigned char);
 void func_0889B7C0(S *s)
 {
     if (s->f2A0 == 4)
@@ -62,7 +63,7 @@ void func_0889B7C0(S *s)
     MenuIndicator_Draw(s->ind);
     if (D_08A29B10 && !func_08914714()) {
         int k = *sel;
-        P2 p;
+        Vec2A p;
         Color c = func_088B7CF0(s->lay, Layout_FindPart(s->lay, D_089B8F38));
         if (c.r == 0x96 && c.g == 0x96 && c.b == 0x96 && k == 0)
             k = 5;
@@ -71,7 +72,7 @@ void func_0889B7C0(S *s)
         const char *text = Chunk_Find(s->f140, k);
         p.y = 0;
         p.x = -D_08B64FA0;
-        P2 *pPtr = &p;
+        Vec2A *pPtr = &p;
         Layout_DrawTextNamed(s->lay, D_089B9080, &D_08B64F60, text, pPtr, 0, 3, -1, 0);
     }
 }

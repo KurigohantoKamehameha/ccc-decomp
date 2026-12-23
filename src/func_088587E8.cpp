@@ -1,17 +1,18 @@
+#include "game/vec.h"
+
 template<class T> inline T Cl(const T &v, const T &lo, const T &hi) { return v < lo ? lo : hi < v ? hi : v; }
 extern "C" {
-struct __attribute__((aligned(16))) Vec4 { float x, y; int z, w; };
 struct Item { unsigned char on; int id; int f8, fC, f10, f14; char p[8]; };
 struct S { char p[0x240]; char lay[2][0x60]; char q[0x44C]; Item a[2], b[2]; };
-Vec4 func_0885796C(S *, Item *);
-inline void SetPos(char *l, const Vec4 &v) { Vec4 *d = (Vec4 *)(l + 0x40); *d = v; }
+Vec2WA func_0885796C(S *, Item *);
+inline void SetPos(char *l, const Vec2WA &v) { Vec2WA *d = (Vec2WA *)(l + 0x40); *d = v; }
 int Layout_IsMotionStop(void *);
 void Layout_PlayMotion(void *, int, int, int);
 void func_088560B4(void *, int, int);
 void Layout_Update(void *);
 void func_088587E8(S *s)
 {
-    Vec4 pos;
+    Vec2WA pos;
     for (int i = 0; i < 2; i++) {
         if (!s->b[i].on)
             continue;

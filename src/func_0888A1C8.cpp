@@ -1,5 +1,6 @@
+#include "game/vec.h"
+
 struct Layout { char p[0x60]; };
-struct __attribute__((aligned(16))) P2 { float x, y; };
 struct Surface { char p[0x28]; int f28; int f2C, f30, f34, f38; char q[0x14]; };
 struct Text { char p[0x40]; };
 struct PartRef { const char *name; int id; };
@@ -11,7 +12,7 @@ void func_088B6AA4(void *, int, int (*)(int, void *));
 void Layout_SetPart(void *, int, int);
 extern const char *D_08A2933C, *D_08A29364;
 void Layout_SetFlags(void *, const char *);
-void func_08878D84(void *, P2 *, P2 *, const char *, int, int, float);
+void func_08878D84(void *, Vec2A *, Vec2A *, const char *, int, int, float);
 void Surface_SetResource(void *, int);
 extern const char *const D_089B7884[3];
 extern int D_089BB8A8;
@@ -33,12 +34,12 @@ extern "C" void func_0888A1C8(S *s)
     func_088B6AA4(&s->l120, 0, func_08889D80);
     Layout_SetPart(&s->l120, 0, 0x134000B);
     Layout_SetFlags(&s->l120, D_08A2933C);
-    P2 a, b;
+    Vec2A a, b;
     a.x = 86.0f;
     a.y = 5.0f;
     b.x = 0.0f;
     b.y = 0.0f;
-    P2 *pb = &b;
+    Vec2A *pb = &b;
     for (int i = 0; i < 3; i++)
         func_08878D84(&s->t[i], &a, pb, D_089B7884[i], 1, 14, 1.0f);
     Layout_Setup(&s->l180, 0x41D, 0x41D, 0x12C, 1, 1);

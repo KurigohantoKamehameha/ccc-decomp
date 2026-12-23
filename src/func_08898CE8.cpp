@@ -1,8 +1,9 @@
+#include "game/vec.h"
+
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 struct Msg { int a, b; unsigned char c, d; Msg() {} Msg(const Msg &o) { a = o.a; b = o.b; c = o.c; d = o.d; } };
 struct Key { float a, b, c, d, e; int f, g, h; };
-struct Vec4 { float x, y, z, w; };
 struct Part { int flags; char p[0x30]; Key k[3]; char q[0x13C]; Vec4 v; };
 struct Slot { Part part; unsigned char used, done; char p[0xE]; };
 struct S { char p[0x50]; char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60], l230[0x60], l290[0x60]; char f2F0[0xC]; char seq[0x14]; Msg msg; int f31C, f320, f324, f328, f32C; V f330; char f340[4]; int f344, f348, f34C; Slot slot[3]; };

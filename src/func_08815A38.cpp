@@ -1,14 +1,14 @@
-struct Vec { float x, y, z; int w; };
-struct AVec { float x, y, z; int w; } __attribute__((aligned(16)));
+#include "game/vec.h"
+
 struct Eq;
 struct Actor { char p00[0x14]; int f14; char p18[4]; int flags; char p20[0x910]; Actor *f930, *f934; char p938[0x20]; int f958; char p95C[0x1230]; Eq *eq; int f1B90; };
-struct S { int f0; Actor *actor; char slot[0x40]; int kind; char p[4]; Vec pos, rot; char q[0xC]; int f7C; char r[0x2C]; unsigned char fAC, fAD; };
+struct S { int f0; Actor *actor; char slot[0x40]; int kind; char p[4]; Vec3W pos, rot; char q[0xC]; int f7C; char r[0x2C]; unsigned char fAC, fAD; };
 struct GS { int f0, flags; char p[0x14]; int scene; };
 extern "C" {
 extern GS g_GameState;
 extern float D_08B29650, D_08B29654, D_08B29658;
 extern int D_08B2965C;
-void Actor_GetPos(Actor *, AVec *); void Actor_SetPosVec(Actor *, const void *); void Actor_SetRotY(Actor *, float); void Actor_SetRotationVec(Actor *, const void *); float Actor_GetYaw(Actor *);
+void Actor_GetPos(Actor *, Vec3WA *); void Actor_SetPosVec(Actor *, const void *); void Actor_SetRotY(Actor *, float); void Actor_SetRotationVec(Actor *, const void *); float Actor_GetYaw(Actor *);
 void *Chara_GetSlot(int); void *memcpy(void *, const void *, unsigned); Actor *Actor_FindByKind(int); void func_0882A074(Actor *);
 int func_0896B24C(int); float func_08988F74(float); float func_08988E4C(float); void func_08827DC8(Actor *, int, int); void func_08829348(Actor *, int, Eq *, int); void func_08827D2C(Actor *, int); void func_088217C8(void *, int);
 void func_08815A38(S *s)
@@ -21,7 +21,7 @@ void func_08815A38(S *s)
             else if (s->kind == 3)
                 o = Actor_FindByKind(2);
             if (o) {
-                AVec p;
+                Vec3WA p;
                 float yaw = Actor_GetYaw(o);
                 if (s->kind == 1 && (g_GameState.flags & 0x800) && D_08B2965C) {
                     p.x = D_08B29650;

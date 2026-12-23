@@ -1,16 +1,17 @@
+#include "game/vec.h"
+
 extern "C" {
-struct __attribute__((aligned(16))) Pt { float x, y; };
 struct Info { char pad0[0x14]; int f14; };
 struct Unit { char pad0[0x4]; Info* f4; char pad8[0x14]; };
 struct Battle { char pad0[0xF4]; Unit* units[4]; };
-struct Layout { char p0[0x40]; Pt f40; char p50[0x10]; void Pos(Pt p) { f40 = p; } void PosR(const Pt &p) { f40 = p; } void PosP(const Pt *p) { f40 = *p; } };
+struct Layout { char p0[0x40]; Vec2A f40; char p50[0x10]; void Pos(Vec2A p) { f40 = p; } void PosR(const Vec2A &p) { f40 = p; } void PosP(const Vec2A *p) { f40 = *p; } };
 struct Marker { unsigned char f0; char pad1[0x3]; int f4; int f8; int fC; int f10; char pad14[0x4]; int f18; int f1C; };
 struct S { char pad0[0xC0]; Layout l[2]; char pad180[0x5CC]; Marker m[2]; char pad78C[0x74]; };
 extern char D_089B170C[1];
 Battle *Battle_Get(void);
 void Layout_PlayMotion(Layout *, char *, int, char *);
 int sprintf(char *, const char *, ...);
-Pt func_0885796C(S *, Marker *);
+Vec2A func_0885796C(S *, Marker *);
 void func_088560B4(Layout *, int, int);
 void Layout_ShowPart(Layout *, int, void *);
 void func_088561FC(Layout *, unsigned int);
@@ -36,7 +37,7 @@ void func_088570F4(S *s, int idx, int value, int x, int y, int z, unsigned int f
         s->m[side].f18 = zn;
         char buf[0x24];
         s->m[side].f1C = sprintf(buf, D_089B170C, zn);
-        Pt q = func_0885796C(s, side + s->m);
+        Vec2A q = func_0885796C(s, side + s->m);
         l->f40 = q;
         if (show) {
             int c = 0x1090002;

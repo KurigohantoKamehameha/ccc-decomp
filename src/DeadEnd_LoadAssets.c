@@ -1,5 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/vec.h"
+
 typedef struct {
     char pad00[0x10];
     int step;
@@ -7,13 +9,9 @@ typedef struct {
 
 typedef struct StateHandler StateHandler;
 
-typedef struct __attribute__((aligned(16))) {
-    float x;
-    float y;
-} Position;
 
 typedef struct {
-    Position position;
+    Vec2A position;
     char pad10[0x10];
     unsigned int color;
     int visible;
@@ -61,7 +59,7 @@ void DeadEnd_LoadAssets(Menu *menu)
         break;
     }
     case 1: {
-        Position origin;
+        Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
         menu->surface.position = origin;

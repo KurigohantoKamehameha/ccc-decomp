@@ -1,23 +1,21 @@
-struct Vec {
-    float x, y, z;
-    int w;
-};
+#include "game/vec.h"
+
 struct Actor {
     char pad[0x630], data[0x410];
-    Vec a, b;
+    Vec3W a, b;
 };
 struct State {
     Actor *actor;
     char pad[0x2C];
-    Vec a, b;
+    Vec3W a, b;
     char gap[0x11F9];
     unsigned char flag;
 };
-extern "C" void func_08844358(State *), func_088443F0(State *), Actor_SetPosVec(Actor *, Vec *),
-    Actor_SetRotationVec(Actor *, Vec *), func_08810A0C(void *);
+extern "C" void func_08844358(State *), func_088443F0(State *), Actor_SetPosVec(Actor *, Vec3W *),
+    Actor_SetRotationVec(Actor *, Vec3W *), func_08810A0C(void *);
 extern "C" void func_088441B0(State *s)
 {
-    Vec *a = &s->a, *b = &s->b;
+    Vec3W *a = &s->a, *b = &s->b;
     if (!s->flag) {
         s->actor->a = *a;
         s->actor->b = *b;

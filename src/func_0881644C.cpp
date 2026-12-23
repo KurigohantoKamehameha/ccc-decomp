@@ -1,25 +1,26 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-struct __attribute__((aligned(16))) Mat { V x, y, z, w; };
+#include "game/vec.h"
+
+struct __attribute__((aligned(16))) Mat { Vec3WA x, y, z, w; };
 struct Shp { int f0; float f4; char p8[8]; float f10; };
 struct Model { int f0; };
-struct Actor { char p[0xC]; int kind; int f10, f14; char p18[4]; int f1C; char p20[0x20]; int f40, f44, f48; char p4C[0x18]; int f64, f68, f6C, f70; char p74[0x60]; int fD4; char pD8[0x138]; V f210; char p220[0x1D0]; Model model; char p3F4[0x554]; Shp *f948; char p94C[0x1280]; int f1BCC; };
+struct Actor { char p[0xC]; int kind; int f10, f14; char p18[4]; int f1C; char p20[0x20]; int f40, f44, f48; char p4C[0x18]; int f64, f68, f6C, f70; char p74[0x60]; int fD4; char pD8[0x138]; Vec3WA f210; char p220[0x1D0]; Model model; char p3F4[0x554]; Shp *f948; char p94C[0x1280]; int f1BCC; };
 struct Node { Actor *a; Node *next; };
 struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 struct State { int f0, f4; };
 struct Scr { int f0, f4, f8; };
 extern "C" {
 extern Group g_ActorMgr[4]; extern State g_GameState;
-int Field_HasFlag(int); int func_08805724(void); int func_088160FC(Actor *); void func_088FCF98(Model *, int, Mat *); void Actor_GetPos(Actor *, V *);
-int func_088F4128(V *, V *, float, float, float *); int func_0882171C(Actor *, int); int func_08821E64(int); void func_08968714(Actor *, Actor *, int, int, float);
-Scr *func_0896852C(void); void Script_PrepareSub(Scr *, int); void Script_RunAt(Scr *, int); void Actor_SetPosVec(Actor *, V *);
-void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *);
+int Field_HasFlag(int); int func_08805724(void); int func_088160FC(Actor *); void func_088FCF98(Model *, int, Mat *); void Actor_GetPos(Actor *, Vec3WA *);
+int func_088F4128(Vec3WA *, Vec3WA *, float, float, float *); int func_0882171C(Actor *, int); int func_08821E64(int); void func_08968714(Actor *, Actor *, int, int, float);
+Scr *func_0896852C(void); void Script_PrepareSub(Scr *, int); void Script_RunAt(Scr *, int); void Actor_SetPosVec(Actor *, Vec3WA *);
+void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
 }
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Sub(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline void Add(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-inline void Mul(V &o, const V &a, float k) { V r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
-inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
-inline void operator+=(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
+inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3WA r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3WA r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
+inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { Vec3WA r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
+inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec3WA r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
+inline void operator+=(Vec3WA &a, const Vec3WA &b) { Vec3WA n; Vec3WA *p = &n; Add(n, a, b); a = n; }
 extern "C" void func_0881644C(void)
 {
     if (Field_HasFlag(0x10000000))
@@ -64,7 +65,7 @@ extern "C" void func_0881644C(void)
                         continue;
                     if (b->f68)
                         continue;
-                    V pa, pb, dir;
+                    Vec3WA pa, pb, dir;
                     Mat mt;
                     float pen;
                     bool done = false;
@@ -113,16 +114,16 @@ extern "C" void func_0881644C(void)
                     }
                     float wa = a->f948->f4, wb = b->f948->f4;
                     if (!done) {
-                        V t;
-                        V *pt = &t;
+                        Vec3WA t;
+                        Vec3WA *pt = &t;
                         Sub(t, pa, pb);
                         dir = t;
                         Nrm(t, dir);
                         dir = t;
                         if (b->f1C & 0x80000040) {
                             Actor_GetPos(a, &pa);
-                            V u;
-                            V *q = &u;
+                            Vec3WA u;
+                            Vec3WA *q = &u;
                             Mul(u, dir, pen);
                             pa += u;
                             pa.y = a->f210.y;
@@ -131,10 +132,10 @@ extern "C" void func_0881644C(void)
                             float sum = wa + wb;
                             Actor_GetPos(a, &pa);
                             Actor_GetPos(b, &pb);
-                            V u;
+                            Vec3WA u;
                             Mul(u, dir, pen * wb / sum);
                             pa += u;
-                            V q;
+                            Vec3WA q;
                             Mul(q, dir, pen * wa / sum);
                             Mul(u, q, -1.0f);
                             pb += u;
@@ -146,8 +147,8 @@ extern "C" void func_0881644C(void)
                         a->f40 |= 0x1000000;
                         b->f40 |= 0x1000000;
                     } else {
-                        V t;
-                        V *pt = &t;
+                        Vec3WA t;
+                        Vec3WA *pt = &t;
                         Sub(t, pa, pb);
                         dir = t;
                         Nrm(t, dir);

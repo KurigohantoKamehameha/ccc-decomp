@@ -1,6 +1,4 @@
-typedef struct {
-    float x, y, z;
-} Vec3;
+#include "game/vec.h"
 
 extern double fabs(double);
 

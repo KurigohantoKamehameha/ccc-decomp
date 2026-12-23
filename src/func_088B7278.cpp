@@ -1,7 +1,5 @@
-struct Rect {
-    float x, y, z;
-    int w;
-};
+#include "game/vec.h"
+
 struct Res {
     int f0;
     void *group;
@@ -10,13 +8,13 @@ struct Layout {
     Res *res;
 };
 extern "C" int D_08A29360;
-extern "C" Rect *func_088B8A24(Layout *, int);
-extern "C" void func_088E4DD8(void *, int, const Rect *);
+extern "C" Vec3W *func_088B8A24(Layout *, int);
+extern "C" void func_088E4DD8(void *, int, const Vec3W *);
 extern "C" int func_088B74E4(Layout *, int, int);
 
-extern "C" int func_088B7278(Layout *layout, int id, Rect *rect)
+extern "C" int func_088B7278(Layout *layout, int id, Vec3W *rect)
 {
-    Rect *r = func_088B8A24(layout, id);
+    Vec3W *r = func_088B8A24(layout, id);
     if (!r) return 0;
     *r = *rect;
     func_088E4DD8(layout->res->group, id, rect);

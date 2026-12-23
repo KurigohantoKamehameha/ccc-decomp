@@ -1,13 +1,10 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct __attribute__((aligned(16))) {
-    float x;
-    float y;
-} Position;
+#include "game/vec.h"
 
 typedef struct {
     char pad00[0x40];
-    Position offset;
+    Vec2A offset;
     char pad50[0x10];
 } Layout;
 
@@ -23,7 +20,7 @@ void MainMenu_InitWidgets(Layout *widgets)
         Layout_Setup(widget, 0x40B, 0x40B, 0x137, 0, 0);
         Layout_PlayMotion(widget, 0, 1, 0);
         func_088B8848(widget, 8);
-        Position position;
+        Vec2A position;
         position.x = (float)(rand() & -2048) * 2.2305175662041e-07f;
         position.y = (float)(rand() & -2048) * 1.1129304766655e-07f;
         widget->offset = position;

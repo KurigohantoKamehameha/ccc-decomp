@@ -1,4 +1,5 @@
-struct V { float x, y, z; int w; } __attribute__((aligned(16)));
+#include "game/vec.h"
+
 struct CamA { float dist, height, y; char p[0x1C]; float a, b, c, roll, tilt; };
 struct CamB { float dist, height, y, a, b, c, roll, tilt; char p[0x30]; };
 struct CamSet { CamA a; char p[0x6A8]; CamB b, c; };
@@ -6,20 +7,20 @@ struct Battle { char p[0x360]; CamSet *cams; };
 struct Cam { char p[0x3E4]; float fov; };
 extern "C" {
 Battle *Battle_Get(void);
-void func_0884D960(Battle *, V *, V *);
+void func_0884D960(Battle *, Vec3WA *, Vec3WA *);
 float Vfpu_Sqrtf(float);
 int func_0884D778(Battle *, float);
-void func_0882D65C(Cam *, V *, V *, V *, float, float, float, float);
+void func_0882D65C(Cam *, Vec3WA *, Vec3WA *, Vec3WA *, float, float, float, float);
 void func_0882C544(Cam *, float);
 void func_0882E114(Cam *, float);
 }
-inline float Len(const V &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-extern "C" void func_08831E98(Cam *s, V *at, V *eye, int mode)
+inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+extern "C" void func_08831E98(Cam *s, Vec3WA *at, Vec3WA *eye, int mode)
 {
     at->x = at->y = at->z = 0;
     eye->x = eye->y = eye->z = 0;
     Battle*b = Battle_Get();
-    V dir;
+    Vec3WA dir;
     if (b)
     {
         func_0884D960(b, &dir, eye);

@@ -1,22 +1,22 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct { float x,y,z,w; } Vec;
-typedef struct { float m[4][4]; } Mat;
-typedef struct { char pad[0x1E0]; Mat matrix; char gap220[0x1F0]; Vec previous; char gap420[0x610]; Vec angle; } State;
-extern void func_08998D98(Mat *, Mat *, float);
-extern void func_08998D3C(Mat *, Mat *, float);
-extern void func_08998CE0(Mat *, Mat *, float);
-extern void func_08998CAC(Mat *, Mat *, Vec *);
+#include "game/vec.h"
+
+typedef struct { char pad[0x1E0]; Mat44 matrix; char gap220[0x1F0]; Vec4 previous; char gap420[0x610]; Vec4 angle; } State;
+extern void func_08998D98(Mat44 *, Mat44 *, float);
+extern void func_08998D3C(Mat44 *, Mat44 *, float);
+extern void func_08998CE0(Mat44 *, Mat44 *, float);
+extern void func_08998CAC(Mat44 *, Mat44 *, Vec4 *);
 extern void *memcpy(void *, const void *, unsigned int);
 extern void func_0880970C(State *);
-void Actor_SetRotation(State *s, const Vec *angle)
+void Actor_SetRotation(State *s, const Vec4 *angle)
 {
-    Vec pos;
-    Mat matrix;
+    Vec4 pos;
+    Mat44 matrix;
     s->angle.x = angle->x;
     s->angle.y = angle->y;
     s->angle.z = angle->z;
-    Vec *current = &s->angle;
+    Vec4 *current = &s->angle;
     s->previous.x = current->x;
     s->previous.y = current->y;
     s->previous.z = current->z;

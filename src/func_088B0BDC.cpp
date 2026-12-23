@@ -1,15 +1,16 @@
+#include "game/vec.h"
+
 extern "C" {
-struct __attribute__((aligned(16))) P { float x, y; int z, w; };
-struct __attribute__((aligned(16))) V : P { V() { x = 0.0f; y = 0.0f; } };
+struct __attribute__((aligned(16))) V : Vec2WA { V() { x = 0.0f; y = 0.0f; } };
 union Color { int word; unsigned char rgba[4]; };
-struct Surf { P pos; char p[0x10]; int color; char p2[0x10]; int f34; char q[0x18]; };
+struct Surf { Vec2WA pos; char p[0x10]; int color; char p2[0x10]; int f34; char q[0x18]; };
 struct Ind { char p[0x24]; int count; void Tint(Color c); };
 struct S { char p[0x50]; char lay[0xAC0]; Surf a[10]; Surf b, c; char pad[0x50]; Ind ind; char q[0x68]; int fFB0, fFB4; };
 extern const char *D_08A29150, *D_08A29154, *D_08A29158, *D_08A2915C, *D_08A290E4; extern int D_089BB8A4; extern float D_08B64FA0;
 int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_ShowPartNamed(void *, const char *, int); void Layout_SetPartAlpha(void *, int, Color);
-void func_089986A8(P *, P *, P *); void func_088B7470(void *, V *); void MenuIndicator_Update(void *);
+void func_089986A8(Vec2WA *, Vec2WA *, Vec2WA *); void func_088B7470(void *, V *); void MenuIndicator_Update(void *);
 inline void Ind::Tint(Color c) { for (int i = 0; i < count; i++) Layout_SetPartAlpha(this, i, c); }
-inline P Add(P &a, P &b) { P r; func_089986A8(&r, &a, &b); return r; }
+inline Vec2WA Add(Vec2WA &a, Vec2WA &b) { Vec2WA r; func_089986A8(&r, &a, &b); return r; }
 inline void Alpha(Surf *s, int c) { int k = s->color; s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF); s->f34 |= D_089BB8A4; }
 inline void Alpha3(Surf *s, int c) { s->f34 |= D_089BB8A4; s->color = (((c >> 24) & 0xFF) << 24) | (((s->color >> 16) & 0xFF) << 16) | (((s->color >> 8) & 0xFF) << 8) | (s->color & 0xFF); }
 void func_088B0BDC(S *s)
@@ -22,7 +23,7 @@ void func_088B0BDC(S *s)
         Alpha(&s->a[i], c.word);
     Alpha3(&s->b, c.word);
     Alpha3(&s->c, c.word);
-    P p;
+    Vec2WA p;
     p.x = a.x + 36.0f + D_08B64FA0;
     p.y = a.y + 129.0f;
     V q;
@@ -31,11 +32,11 @@ void func_088B0BDC(S *s)
     V r;
     Layout_GetPartPos(l, Layout_FindPart(l, D_08A290E4), &r);
     if (!last) {
-        P off;
+        Vec2WA off;
         float x = s->fFB0, y = s->fFB4;
         off.x = x * 217.0f;
         off.y = y * 21.0f;
-        (P &)r = Add(r, off);
+        (Vec2WA &)r = Add(r, off);
         Layout_ShowPartNamed(l, D_08A29158, 1);
         Layout_ShowPartNamed(l, D_08A2915C, 0);
     } else {

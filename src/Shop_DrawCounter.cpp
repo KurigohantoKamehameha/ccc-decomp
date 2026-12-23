@@ -1,3 +1,5 @@
+#include "game/vec.h"
+
 namespace {
 
 struct __attribute__((aligned(16))) DigitSize {
@@ -5,17 +7,13 @@ struct __attribute__((aligned(16))) DigitSize {
     float height;
 };
 
-struct Position {
-    float x;
-    float y;
-};
 
 }
 
 extern "C" const int D_089BA4B8[10];
 extern "C" const float D_089B85D8;
 extern "C" const float D_089B85DC;
-extern "C" void func_08894350(const int *, const DigitSize *, const Position *,
+extern "C" void func_08894350(const int *, const DigitSize *, const Vec2 *,
                              int, int, int, int, int, int, unsigned char, int);
 
 static inline DigitSize CounterDigitSize()
@@ -26,7 +24,7 @@ static inline DigitSize CounterDigitSize()
     return size;
 }
 
-extern "C" void Shop_DrawCounter(void *, const Position *position, int number, int layer)
+extern "C" void Shop_DrawCounter(void *, const Vec2 *position, int number, int layer)
 {
     if (number >= 0) {
         DigitSize size = CounterDigitSize();

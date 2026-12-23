@@ -1,7 +1,4 @@
-typedef struct {
-    float x;
-    float y;
-} Point;
+#include "game/vec.h"
 
 typedef struct Layout Layout;
 extern int func_088B8188(Layout *, int);
@@ -10,7 +7,7 @@ extern void Text_DrawFormatted(float, float, int, int, int, int, int, int,
                                const char *, int, unsigned int, int,
                                float, float, unsigned int, int, unsigned int, int, int);
 
-void Layout_DrawText(Layout *layout, const Point *origin, const Point *clip,
+void Layout_DrawText(Layout *layout, const Vec2 *origin, const Vec2 *clip,
                    const char *text, unsigned int color, int limit, unsigned int base)
 {
     int style = func_088B8188(layout, 0);

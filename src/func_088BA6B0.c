@@ -1,11 +1,8 @@
-typedef struct {
-    float x;
-    float y;
-} Point;
+#include "game/vec.h"
 
 extern void Text_DrawFormatted(int, int, void *, void *, void *, int, const char *, int, int, void *, unsigned int, int, int, int, int, float, float, float, float);
 
-void func_088BA6B0(const Point *origin, const Point *scale, const Point *clip,
+void func_088BA6B0(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip,
                    const char *format, int align, int color, int font, int style, int limit)
 {
     float left = origin->x;

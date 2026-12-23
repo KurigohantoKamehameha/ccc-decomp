@@ -1,13 +1,14 @@
+#include "game/vec.h"
+
 extern "C" {
-struct __attribute__((aligned(16))) V { float x, y, z; };
-struct S { char pad0[0x14]; int f14; int f18; char pad1C[0x4]; int f20; int f24; char pad28[0x8]; V f30; V f40; int f50; int f54; char pad58[0x40]; int f98; char pad9C[0x4]; V fA0; V fB0; int fC0; int fC4; int fC8; int fCC; V fD0; float fE0; int fE4; char fE8[0x28]; int f110; int f114; int f118; int f11C; int f120; int f124; int f128; char pad12C[0x4]; float f130; int f134; int f138; int f13C; char f140[0xFE4]; int f1124; char pad1128[0x14]; int f113C; int f1140; int f1144; char pad1148[0x8]; V f1150; unsigned char f1160; char pad1161[0x73]; int f11D4[0x1D]; unsigned char f1248; unsigned char f1249; char pad124A[0x2]; int f124C; int f1250; int f1254; int f1258; int f125C; char pad1260[0x40]; int f12A0; char pad12A4[0x48]; int f12EC; char pad12F0[0x70]; unsigned char f1360; char pad1361[0x1B]; int f137C; char pad1380[0x10]; };
+struct S { char pad0[0x14]; int f14; int f18; char pad1C[0x4]; int f20; int f24; char pad28[0x8]; Vec3A f30; Vec3A f40; int f50; int f54; char pad58[0x40]; int f98; char pad9C[0x4]; Vec3A fA0; Vec3A fB0; int fC0; int fC4; int fC8; int fCC; Vec3A fD0; float fE0; int fE4; char fE8[0x28]; int f110; int f114; int f118; int f11C; int f120; int f124; int f128; char pad12C[0x4]; float f130; int f134; int f138; int f13C; char f140[0xFE4]; int f1124; char pad1128[0x14]; int f113C; int f1140; int f1144; char pad1148[0x8]; Vec3A f1150; unsigned char f1160; char pad1161[0x73]; int f11D4[0x1D]; unsigned char f1248; unsigned char f1249; char pad124A[0x2]; int f124C; int f1250; int f1254; int f1258; int f125C; char pad1260[0x40]; int f12A0; char pad12A4[0x48]; int f12EC; char pad12F0[0x70]; unsigned char f1360; char pad1361[0x1B]; int f137C; char pad1380[0x10]; };
 extern int D_08A28490;
 void *memset(void *, int, int);
 void List_ClearNoFail_0899EFF8(void *); void List_ClearNoFail_0899FA78(void *); void List_ClearNoFail_0899FE38(void *); void List_ClearNoFail_0899FEF8(void *);
 void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0B8(int *); void List_ClearNoFail_0899F118(int *); void List_ClearNoFail_0899F178(int *); void List_ClearNoFail_0899F1D8(int *); void List_ClearNoFail_0899F238(int *); void List_ClearNoFail_0899F298(int *); void List_ClearNoFail_0899F2F8(int *); void List_ClearNoFail_0899F358(int *); void List_ClearNoFail_0899F3B8(int *); void List_ClearNoFail_0899F418(int *); void List_ClearNoFail_0899F478(int *); void List_ClearNoFail_0899F4D8(int *); void List_ClearNoFail_0899F538(int *); void List_ClearNoFail_0899F598(int *); void List_ClearNoFail_0899F5F8(int *); void List_ClearNoFail_0899F658(int *); void List_ClearNoFail_0899F6B8(int *); void List_ClearNoFail_0899F718(int *); void List_ClearNoFail_0899F778(int *); void List_ClearNoFail_0899F7D8(int *); void List_ClearNoFail_0899F838(int *); void List_ClearNoFail_0899F898(int *); void List_ClearNoFail_0899F8F8(int *); void List_ClearNoFail_0899F958(int *); void List_ClearNoFail_0899F9B8(int *); void List_ClearNoFail_0899FA18(int *);
 void func_08843C94(S *s, int a)
 {
-    V z;
+    Vec3A z;
     s->f14 = a;
     s->f18 = -1;
     s->f20 = 0;

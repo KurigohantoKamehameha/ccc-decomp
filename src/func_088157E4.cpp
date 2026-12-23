@@ -1,10 +1,10 @@
+#include "game/vec.h"
+
 extern "C" {
-struct Vec { float x, y, z; int w; };
-struct V3 { float x, y, z; };
 struct Blk { int v[8]; };
-struct AVec { float x, y, z; int w; AVec() {} AVec &operator=(const V3 &o) { x = o.x; y = o.y; z = o.z; return *this; } AVec(float a, float b, float c) { x = a; y = b; z = c; } } __attribute__((aligned(16)));
+struct AVec { float x, y, z; int w; AVec() {} AVec &operator=(const Vec3 &o) { x = o.x; y = o.y; z = o.z; return *this; } AVec(float a, float b, float c) { x = a; y = b; z = c; } } __attribute__((aligned(16)));
 struct Actor { char p[0x1C]; int flags; char q[0x910]; Actor *f930, *f934; char r[0x20]; int f958; };
-struct S { int f0; Actor *actor; char slot[0x40]; int kind; char p[4]; Vec pos, rot; char q[0xC]; int f7C; char r[0x14]; int f94; char t[0x14]; unsigned char fAC, fAD; };
+struct S { int f0; Actor *actor; char slot[0x40]; int kind; char p[4]; Vec3W pos, rot; char q[0xC]; int f7C; char r[0x14]; int f94; char t[0x14]; unsigned char fAC, fAD; };
 struct GS { int f0, flags, f8, fC, f10; };
 struct Sv { char p[0xEA0]; float x, y, z, yaw; };
 struct Pt { float x, y, z; int w; int f10; float yaw; };

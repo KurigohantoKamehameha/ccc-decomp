@@ -1,12 +1,8 @@
 #include "game/actor.h"
-typedef struct {
-    float x, y, z;
-} Vec;
-
-
+#include "game/vec.h"
 
 extern int func_08968438(void *name);
-extern Vec *func_089683F0(int id, void *scratch);
+extern Vec3 *func_089683F0(int id, void *scratch);
 extern void Actor_SetPos(Actor *self, float x, float y, float z);
 
 void Actor_SetPosByName(Actor *self, void *name, int flags, float speed)
@@ -15,7 +11,7 @@ void Actor_SetPosByName(Actor *self, void *name, int flags, float speed)
     int scratch;
 
     if (id != -1) {
-        Vec *position = func_089683F0(id, &scratch);
+        Vec3 *position = func_089683F0(id, &scratch);
         Actor_SetPos(self, position->x, position->y, position->z);
 
         self->f984 = id;

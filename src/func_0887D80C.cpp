@@ -1,16 +1,17 @@
-struct P2 { float x, y; };
-struct __attribute__((aligned(16))) A2 : P2 {};
+#include "game/vec.h"
+
+struct __attribute__((aligned(16))) A2 : Vec2 {};
 union Color { struct { unsigned char r, g, b, a; }; int v; int V() const { return v; } };
 struct Sub { int f0; int f4; };
 struct S { char p[0x170]; char layout[0x10B4]; Sub sub; char q[0x6E0]; int f190C; char r[0x61C0 - 0x1910]; char f61C0[4]; };
 extern "C" {
 extern int D_08A2D8B0, D_08A2D8B4, D_08A2D8B8, D_08A2D8BC, D_08A2D8C0;
-extern P2 D_08A2D8D0, D_08A2D8E0, D_08A2D8F0, D_08A2D900, D_08A2D910;
+extern Vec2 D_08A2D8D0, D_08A2D8E0, D_08A2D8F0, D_08A2D900, D_08A2D910;
 extern float D_089BB8B0;
 int Layout_FindPart(void *, const char *);
-void Layout_GetPartPos(void *, int, P2 *);
+void Layout_GetPartPos(void *, int, Vec2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
-void func_088BA6B0(P2 *, P2 *, P2 *, const char *, int, int, int, int, int);
+void func_088BA6B0(Vec2 *, Vec2 *, Vec2 *, const char *, int, int, int, int, int);
 void func_088BA77C(int, int, float, float, float, float);
 void func_0889CD98(void *, int);
 void func_0889CC08(void *);

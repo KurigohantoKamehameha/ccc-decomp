@@ -1,10 +1,10 @@
+#include "game/vec.h"
+
 extern "C" {
-struct V { float x, y; int z, w; } __attribute__((aligned(16)));
 struct P2 { int x, y; };
-struct F2 { float x, y; };
 struct S { char p[0x60]; char lay[0x190]; char f1F0[0x9C]; char f28C[0x10]; int f29C; void *f2A0; char f2A4[4]; char seq[0x68]; P2 f310, f318, f320; char q[0x14]; int f33C; };
-extern const char D_089B7FB8[1], D_089B8364[1]; extern int D_08A2DA14; extern F2 D_08A2DA20;
-int func_089A2444(void *, const char *); int func_088BB204(int); int func_088BB2A4(int); int func_088BB250(int); void func_088B7218(void *, const char *, V *); int Se_Play(int); void func_0889CA0C(void *, float, float, float, int, int);
+extern const char D_089B7FB8[1], D_089B8364[1]; extern int D_08A2DA14; extern Vec2 D_08A2DA20;
+int func_089A2444(void *, const char *); int func_088BB204(int); int func_088BB2A4(int); int func_088BB250(int); void func_088B7218(void *, const char *, Vec2WA *); int Se_Play(int); void func_0889CA0C(void *, float, float, float, int, int);
 void *func_0888FA2C(S *, int); int func_0888FBAC(S *, void *, P2 *); int func_089A20B0(void *, int);
 inline void Show(S *s, float x, float y, float z) { func_0889CA0C(s->f1F0, x, y, z, 0xFFB2E463, 0xFF323800); }
 bool NameEntry_UpdateCursor(S *s)
@@ -15,7 +15,7 @@ bool NameEntry_UpdateCursor(S *s)
                 int y = s->f310.y;
                 if (y >= 0 && y < 3) {
                     s->f33C = y;
-                    V v;
+                    Vec2WA v;
                     v.x = 0.0f;
                     v.y = y * 21.0f;
                     func_088B7218(s->lay, D_089B8364, &v);

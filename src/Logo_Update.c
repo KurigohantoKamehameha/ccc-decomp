@@ -1,8 +1,9 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct __attribute__((aligned(16))) { float x, y; } Point;
+#include "game/vec.h"
+
 typedef struct {
-    Point position;
+    Vec2A position;
     char pad10[16];
     unsigned int color;
     int mode, flags;
@@ -38,7 +39,7 @@ Logo *Logo_Update(Logo *logo)
     logo->fB0 = 0;
     logo->fA4 = 0;
     logo->index = 0;
-    Point origin;
+    Vec2A origin;
     origin.x = origin.y = 0.0f;
     surface->position = origin;
     Surface_SetResource(surface, D_089B7628[logo->index]);

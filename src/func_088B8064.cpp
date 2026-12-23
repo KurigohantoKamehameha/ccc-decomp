@@ -1,9 +1,7 @@
+#include "game/vec.h"
+
 namespace {
 
-struct __attribute__((aligned(16))) Offset {
-    float x;
-    float y;
-};
 
 struct Group;
 struct Surface {
@@ -16,21 +14,21 @@ struct Layout {
 
 }
 
-extern "C" Offset *func_08998730(Offset *, const Offset *, float);
-extern "C" void func_088E52EC(Group *, int, const Offset *);
+extern "C" Vec2A *func_08998730(Vec2A *, const Vec2A *, float);
+extern "C" void func_088E52EC(Group *, int, const Vec2A *);
 
-static inline Offset ScaleOffset(const Offset &source, float factor)
+static inline Vec2A ScaleOffset(const Vec2A &source, float factor)
 {
-    Offset offset;
+    Vec2A offset;
     func_08998730(&offset, &source, factor);
     return offset;
 }
 
-extern "C" void func_088B8064(Layout *layout, int part, const Offset *position)
+extern "C" void func_088B8064(Layout *layout, int part, const Vec2A *position)
 {
     if (layout->surface) {
         Group *group = layout->surface->group;
-        Offset scaled = ScaleOffset(*position, 100.0f);
+        Vec2A scaled = ScaleOffset(*position, 100.0f);
         func_088E52EC(group, part, &scaled);
     }
 }

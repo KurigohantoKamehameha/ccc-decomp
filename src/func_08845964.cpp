@@ -1,7 +1,8 @@
+#include "game/vec.h"
+
 extern "C" {
 struct Model { int f0; char p4[0x140]; unsigned char f144; char p145[0x16C7]; };
 struct Base { char p0[0x3F0]; int m0; char p3F4[0x140]; unsigned char f534; char p535[0x16CF]; virtual void Tick(); };
-struct __attribute__((aligned(16))) Mat { float m[16]; };
 struct __attribute__((aligned(16))) V4 { float x, y, z, w; V4() {} V4(float f) : x(f), y(f), z(f), w(f) {} };
 struct S { Base* f0; char pad4[0xC]; int f10; int f14; int f18; char pad1C[0x34]; int f50; char pad54[0x44]; int f98; char pad9C[0x74]; int f110; int f114; int f118; int f11C; char pad120[0x18]; int f138; char pad13C[0x11C4]; int f1300; };
 struct Battle { char p0[0x3FC]; unsigned char f3FC[4]; };
@@ -14,10 +15,10 @@ int func_0884BE5C(int, void *); int func_0884BF5C(int);
 void func_08842C6C(S *, int, int, int, void *, void *);
 void func_088673F8(S *, int, void *, void *);
 void func_0883E014(void);
-void func_088FCF98(int *, int, Mat *);
-void func_08919E04(Mat *, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
-void Vfpu_Mat4Identity(Mat *); void Vfpu_Mat4Mul(Mat *, Mat *, Mat *);
-void func_0883DE94(int, Mat *);
+void func_088FCF98(int *, int, Mat4A *);
+void func_08919E04(Mat4A *, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
+void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
+void func_0883DE94(int, Mat4A *);
 inline float Lerp(const float &a, const float &b, const float &t) { return a + (b - a) * t; }
 inline int Flag(Battle *b, int i) { unsigned char *p = b->f3FC; p += i; return *p; }
 void func_08845964(S *s)
@@ -94,12 +95,12 @@ void func_08845964(S *s)
     if (s->f10) {
         func_0883E014();
         if (s->f18 == 0x28) {
-            Mat m;
+            Mat4A m;
             func_088FCF98(&s->f0->m0, 0x3E7, &m);
-            Mat o;
+            Mat4A o;
             func_08919E04(&o, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10], m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
             V4 v(10.0f);
-            Mat q;
+            Mat4A q;
             Vfpu_Mat4Identity(&q);
             q.m[0] = v.x;
             q.m[5] = v.y;

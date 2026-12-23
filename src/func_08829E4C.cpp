@@ -1,10 +1,7 @@
 extern "C" {
 #include "game/actor.h"
 #include "game/funcs.h"
-
-struct __attribute__((aligned(16))) Position {
-    float x, y, z;
-};
+#include "game/vec.h"
 
 struct SpawnActor {
     char pad00[0x1C];
@@ -14,16 +11,16 @@ struct SpawnActor {
     char pad7C[0xE4 - 0x7C];
     int counter;
     char padE8[0x350 - 0xE8];
-    Position home;
+    Vec3A home;
     char pad360[0x8DC - 0x360];
     unsigned *status;
 };
 
 extern int g_Sound;
 int func_08805724(int);
-void Vfpu_Vec3Sub(Position *, const Vec3 *, const Position *);
-void func_0891205C(int, int, Position *, float, float, float, float);
-void Actor_SetPosVec(SpawnActor *, Position *);
+void Vfpu_Vec3Sub(Vec3A *, const Vec3 *, const Vec3A *);
+void func_0891205C(int, int, Vec3A *, float, float, float, float);
+void Actor_SetPosVec(SpawnActor *, Vec3A *);
 void func_0882A3C8(SpawnActor *, int);
 void func_08808CC4(SpawnActor *);
 void func_0880BAC0(SpawnActor *, int, int, int, int);
@@ -33,7 +30,7 @@ void func_08826D0C(SpawnActor *, int);
 int Chara_GetHp(SpawnActor *);
 void func_088271B0(SpawnActor *, int);
 
-static inline void PlaySpawnSound(Position &origin, const Position *position)
+static inline void PlaySpawnSound(Vec3A &origin, const Vec3A *position)
 {
     if (position) origin = *position;
     func_0891205C(g_Sound, 63, &origin, 5.0f, 24.0f, 1.0f, 0.0f);
@@ -47,7 +44,7 @@ void func_08829E4C(SpawnActor *actor)
     if (--actor->timer > 0) return;
     Actor *player = Actor_FindByKind(0);
     if (player) {
-        Position delta, origin, diff;
+        Vec3A delta, origin, diff;
         Vfpu_Vec3Sub(&diff, &player->target, &actor->home);
         delta.x = diff.x;
         delta.y = diff.y;

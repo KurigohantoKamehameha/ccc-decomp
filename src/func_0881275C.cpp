@@ -1,6 +1,7 @@
-struct V4 { float x, y, z, w; } __attribute__((aligned(16)));
+#include "game/vec.h"
+
 struct IMat { int m[16]; } __attribute__((aligned(16)));
-struct Rows { V4 x, y, z, w; };
+struct Rows { Vec4A x, y, z, w; };
 union Mat { IMat i; Rows r; };
 struct Bone { char p00[4]; void *f4, *f8; char pC[0x30]; float f3C, f40; char p44[0x20]; int f64; char p68[4]; float f6C, f70; char p74[4]; float f78; char p7C[0x1B0]; int f22C; char p230[8]; int flags; char p23C[0x3C]; int f278; inline void Aim(float cur, float turn, int arg, int free); };
 extern "C" { int func_08810220(float *); void func_0880FA84(float *, int, int, int); int func_088115F0(Bone *); int func_08811674(Bone *); void *func_088FD0A0(void *, int); void func_088FCBF0(void *, void *, Mat *); IMat func_08820760(void *); float func_08811548(Bone *, Mat *); double func_08988808(double); float func_0890FAD4(float, float);
@@ -61,7 +62,7 @@ extern "C" void func_0881275C(Bone *o)
         o->f22C = 0;
     if (o->f22C > 0) {
         float ry = (o->f6C + o->f70) * 0.017453292f;
-        V4 pos = m.r.w;
+        Vec4A pos = m.r.w;
         float rx = func_089194FC(&m);
         float rz = func_08919634(&m);
         Vfpu_Mat4Identity(&m);

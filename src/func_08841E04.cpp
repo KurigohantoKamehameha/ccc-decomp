@@ -1,10 +1,8 @@
-struct Vec {
-    float x, y, z;
-    int w;
-};
+#include "game/vec.h"
+
 struct Unit {
     char pad[0x30];
-    Vec pos;
+    Vec3W pos;
     char gap[0x12AC];
     void *model;
 };
@@ -16,18 +14,18 @@ struct Camera {
     int target;
     unsigned char a, b;
     char gap562[0xE];
-    Vec pos;
+    Vec3W pos;
     float yaw, scale;
 };
 extern "C" Camera *D_08A27468;
 extern "C" int func_088F29CC(void *);
-extern "C" void func_0884106C(Unit *, Vec *), func_0882FBE0(Camera *, int, void *);
-extern "C" float func_08919B6C(Vec *, Vec *);
+extern "C" void func_0884106C(Unit *, Vec3W *), func_0882FBE0(Camera *, int, void *);
+extern "C" float func_08919B6C(Vec3W *, Vec3W *);
 extern "C" void func_08841E04(Unit *u)
 {
     int target = func_088F29CC(u->model);
     if (target) {
-        Vec from, to;
+        Vec3W from, to;
         float zero = 0, one = 1;
         to.x = zero;
         to.y = zero;

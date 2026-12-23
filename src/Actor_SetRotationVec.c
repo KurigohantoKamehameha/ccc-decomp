@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Vec3 { float x, y, z; } Vec3;
+#include "game/vec.h"
+
 typedef struct A { char p[0x410]; Vec3 r0; char p41C[0xA30 - 0x41C]; Vec3 rot; } A;
 void Actor_SetRotationVec(A *a, Vec3 *v)
 {

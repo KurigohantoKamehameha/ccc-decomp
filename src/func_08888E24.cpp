@@ -1,3 +1,5 @@
+#include "game/vec.h"
+
 extern "C" { extern unsigned int D_089BB8A4; void Surface_SetResource(void *, int); }
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
@@ -9,7 +11,6 @@ struct Pair { Surface frame, icon; };
 struct Eq { char p[0x64]; char a[0x30], b[0x30], c[0x30]; };
 struct It { char p[0x58]; char a[0x30], b[0x30]; };
 struct Data { int a, b, c, d, e, f; bool g; };
-struct Size { float x, y; };
 struct S { char p[0x50]; char l50[0x7E0]; Pair pr[2]; char x[0x130]; Data d; int fABC, fAC0; };
 extern "C" {
 void Surface_SetResource(void *, int);
@@ -18,8 +19,8 @@ char *func_08887B98(S *, int, int *);
 void func_088BCB10(char *, int, int *, int *);
 void func_088BCA94(char *, int, int *, int *);
 extern const char *D_08A28B6C, *D_08A28B70, *D_08A28B74, *D_08A28B78;
-extern const Size D_08B64F60;
-void Layout_DrawTextNamed(void *, const char *, const Size *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
+extern const Vec2 D_08B64F60;
+void Layout_DrawTextNamed(void *, const char *, const Vec2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
 const char *Command_FormatBoostMp(char *);
 void func_088BC738(char *, const char **, int *, int *);
 void func_088BC6CC(char *, const char **, int *, int *);
@@ -36,7 +37,7 @@ extern char D_08A2D9D0[0x40];
 extern const char D_089B75F4[1];
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
-void Layout_DrawText(void *, const P2 *, const Size *, const char *, int, int, int);
+void Layout_DrawText(void *, const P2 *, const Vec2 *, const char *, int, int, int);
 void Layout_SetPartNamed(void *, const char *, int);
 }
 inline int Res(int m) { int r = -1; if (m == 0) r = 0x1340011; else if (m == 1) r = 0x1340012; return r; }
