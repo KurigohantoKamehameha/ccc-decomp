@@ -5186,6 +5186,8 @@ src/func_0894E4C8.c	0894E4C8	SNC 1.2.7503.0	-O2
 src/func_0894E5B4.cpp	0894E5B4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0894E624.c	0894E624	SNC 1.2.7503.0	-O2
 src/func_0894E7FC.cpp	0894E7FC	SNC 1.2.7503.0	-O2 CPP
+src/func_0894F140.cpp	0894F140	SNC 1.2.7503.0	-O2 CPP
+src/func_0894F74C.cpp	0894F74C	SNC 1.2.7503.0	-O2 CPP
 src/func_0894FFBC.c	0894FFBC	SNC 1.2.7503.0	-O2
 src/func_089502C4.cpp	089502C4	SNC 1.2.7503.0	-O2 CPP
 src/func_089506D0.cpp	089506D0	SNC 1.2.7503.0	-O2 CPP
@@ -6442,6 +6444,7 @@ src/libs/sceSasSetPitch.c	0899EBCC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frena
 src/libs/sceSasSetSimpleADSR.c	0899ECC4	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/sceSasSetVoice.c	0899EC1C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/sceSasSetVolume.c	0899EB68	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
+src/vfpu/Crt_UserMain.c	0896D804	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/vfpu/Vfpu_Mat4Identity.c	08998B70	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/vfpu/Vfpu_Mat4Mul.c	08998BFC	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/vfpu/Vfpu_Sqrtf.c	08999498	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
@@ -6471,6 +6474,7 @@ src/vfpu/func_089076B0.cpp	089076B0	SNC 1.2.7503.0	-O2 CPP
 src/vfpu/func_08907A00.cpp	08907A00	SNC 1.2.7503.0	-O2 CPP -Xsched=1 -Xdefvol -Xalias=0
 src/vfpu/func_08907E80.cpp	08907E80	SNC 1.2.7503.0	-O2 CPP -Xsched=1 -Xdefvol -Xalias=0
 src/vfpu/func_089084E8.cpp	089084E8	SNC 1.2.7503.0	-O2 CPP -Xsched=1 -Xdefvol -Xalias=0
+src/vfpu/func_0896DB1C.c	0896DB1C	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/vfpu/func_089986A8.c	089986A8	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
 src/vfpu/func_089986D0.c	089986D0	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
 src/vfpu/func_089986F8.c	089986F8	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
@@ -6522,5 +6526,3 @@ src/vfpu/sceVfpuScalarAcos.c	0899920C	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 
 src/vfpu/sceVfpuScalarAtan.c	08999268	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/vfpu/sceVfpuScalarAtan2.c	089992E8	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/vfpu/sceVfpuVector3Hermite.c	0899889C	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
-src/vfpu/Crt_UserMain.c	0896D804	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
-src/vfpu/func_0896DB1C.c	0896DB1C	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float

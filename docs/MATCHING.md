@@ -788,6 +788,13 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   after it is zeroed, a plain int member is forwarded.
 - **Two functions under one symbol**: if the last instructions do not belong to the function and a vtable points at them, add
   the symbol and run `tools/split.sh` (func_088C3E18 after func_088C3CC8).
+- Sprite and fan drawers (func_0894E7FC, func_0894F140, func_0894F74C): build the matrices in the function body,
+  not in an inline helper, so they sit at sp+0 with the other struct locals after them; pack colours as
+  `((a) << 24 | b << 16) | (g << 8 | r)`; write a fading alpha as `a + i * step` in the loop, not as a running
+  variable; give the first segment count its own variable.
+- When one `mul.s`/`div.s` in a run of setup lines is a slot or two off, move the plain field loads
+  (`a = s->a;`) between the float statements too. In func_0894F74C no order of the five float lines matched
+  on its own; the match needed one load placed between them.
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
