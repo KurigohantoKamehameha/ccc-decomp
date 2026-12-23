@@ -1,27 +1,18 @@
 #include "game/character_data.h"
 #include "game/save.h"
-
-typedef struct {
-    char pad00[0x14];
-    int id;
-    char pad18[0x8DC - 0x18];
-    void *model;
-    char pad8E0[0x68];
-    unsigned *settings;
-} MotionActor;
-
+#include "game/actor.h"
 extern char D_089AEF88[1], D_089AEF9C[1];
 extern void *memset(void *, int, unsigned);
 extern int sprintf(char *, const char *, ...);
-extern int func_0880BBC8(MotionActor *);
+extern int func_0880BBC8(Actor *);
 extern void func_0881E9E8(CharacterData *, int, void **, char *, int, int);
 extern void func_088F8384(void *, int, void *);
 extern int func_0884B9C4(int);
-extern void Actor_SetHiShape(MotionActor *, int);
+extern void Actor_SetHiShape(Actor *, int);
 
-void Chara_LoadMotion(MotionActor *actor)
+void Chara_LoadMotion(Actor *actor)
 {
-    if (*actor->settings & 1) {
+    if (*actor->f948 & 1) {
         char path[128];
         memset(path, 0, sizeof(path));
         int variant = func_0880BBC8(actor);

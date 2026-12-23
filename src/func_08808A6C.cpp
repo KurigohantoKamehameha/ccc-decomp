@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/actor.h"
 inline void *operator new(unsigned n) { return Mem_New(n); }
 
 struct Pack;
@@ -8,14 +9,7 @@ struct Pack {
     Pack() { func_08808754(this); }
 };
 
-struct Actor {
-    char pad[0x8E8];
-    int id;
-    char gap[0x9E4 - 0x8EC];
-    Pack *pack;
-    char tail[0xA9C - 0x9E8];
-    int kind;
-};
+
 
 extern "C" void func_0880B4AC(Actor *, int, int);
 extern "C" void func_0880B4F8(Actor *, int, int, int);
@@ -30,7 +24,7 @@ extern "C" void func_08808A6C(Actor *actor, int mode, int a, int b, int extra,
 {
     switch (mode) {
     case 0:
-        actor->pack = new Pack;
+        actor->f9E4 = new Pack;
         func_0880B4AC(actor, a, b);
         func_0880B550(actor, first, second);
         Actor_SetAccessoryFlags(actor, x, y);
@@ -38,7 +32,7 @@ extern "C" void func_08808A6C(Actor *actor, int mode, int a, int b, int extra,
         func_08813640(second, actor);
         break;
     case 1:
-        actor->pack = new Pack;
+        actor->f9E4 = new Pack;
         func_0880B4F8(actor, a, b, extra);
         func_0880B550(actor, first, second);
         Actor_SetAccessoryFlags(actor, x, y);
@@ -46,6 +40,6 @@ extern "C" void func_08808A6C(Actor *actor, int mode, int a, int b, int extra,
         func_08813640(second, actor);
         break;
     }
-    if (actor->kind >= 2 && actor->kind < 4)
-        Chara_SetDeathTextures(actor->id, 0);
+    if (actor->fA9C >= 2 && actor->fA9C < 4)
+        Chara_SetDeathTextures(actor->f8E8, 0);
 }

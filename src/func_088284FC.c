@@ -1,6 +1,5 @@
 #include "game/actor.h"
 
-
 extern int Chara_GetKind(Actor *);
 extern int func_0882546C(int, int, int, int, unsigned char);
 extern int func_08825358(int, void *, unsigned char);
@@ -16,7 +15,7 @@ int func_088284FC(Actor *actor, unsigned char skipCheck, unsigned char variant)
             int set = actor->f1B90;
 
             if (set >= 0x28 && set < 0x42) {
-                skill = func_0882546C(actor->f14, set, 5, 0, variant);
+                skill = func_0882546C(actor->id, set, 5, 0, variant);
             } else {
                 skill = table[28];
             }

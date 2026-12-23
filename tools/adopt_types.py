@@ -7,10 +7,10 @@ definition or a call. It is replaced when every field it has lines up with T's l
 (same offset, size and float/integer kind); fields T does not name yet, but that fall
 in one of T's char pad gaps, are added to the header as fXXX. The source's member
 accesses are renamed to T's fields, the private definition is removed and the header
-included. Callers verify every changed source and every includer of a changed header
-(tools/verify_changed.py) and revert failures.
+included. Fields the source never uses are ignored, and a source is only changed when it still
+compiles to the original code. Run tools/verify_changed.py on the includers of a changed header.
 
-  python3 tools/adopt_types.py [--type Actor] [--dry] [files...]
+  python3 tools/adopt_types.py [--type Actor] [--from 08804000] [--to 088BD700] [--dry] [files...]
 """
 import argparse
 import os
@@ -19,6 +19,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import adopt_vectors
+import lm
+import lmrun
+import matches
 from adopt_header import Layout, PRIM
 
 TYPES = {
@@ -37,7 +41,16 @@ def kind_of(k):
     return 'f' if c == 'f' else 'i'
 
 
+HEADERS = []
+
+
 def header_ctx():
+    if not HEADERS:
+        HEADERS.append(read_headers())
+    return HEADERS[0]
+
+
+def read_headers():
     d = os.path.join(ROOT, 'include', 'game')
     return ''.join(open(os.path.join(d, f)).read() for f in sorted(os.listdir(d)) if f.endswith('.h'))
 
@@ -75,85 +88,164 @@ def candidates(text, prefixes, bodies):
     return found
 
 
-def plan(text, ptype, tname, lay_file, named, pads, tsize):
-    leaves = list(lay_file.leaves(ptype))
+def uses(name, text):
+    return re.findall(r'(?:->|\.)\s*%s\b((?:\s*\.\s*\w+|\s*\[\s*\d+\s*\])*)' % re.escape(name), text)
+
+
+def plan(rest, ptype, tname, lay_file, lay_h):
+    """Map every field the source uses onto the shared type: {private path: shared path}, {offset: new field}."""
+    named, pads, tsize = shared_fields(lay_h, tname)
+    top = {off: (fname, s, kind, dims) for fname, off, s, kind, dims in lay_h.layout(tname)[0]
+           if not fname.startswith('pad')}
     fields, psize, _ = lay_file.layout(ptype)
-    if psize > tsize:
-        return None, 'bigger than %s' % tname
     ren, add = {}, {}
     for fname, off, s, kind, dims in fields:
-        if fname.startswith('pad') and kind[0] == 'prim' and s == 1:
+        tails = uses(fname, rest)
+        if not tails:
             continue
-        if dims or kind[0] == 'struct':
-            return None, 'aggregate member %s' % fname
-        k = kind_of(kind)
-        if off in named:
-            ns, nk, np_ = named[off]
-            if ns != s or nk != k or '[' in np_:
-                return None, 'field %s mismatches %s' % (fname, np_)
-            ren[fname] = np_
-        elif any(a <= off and off + s <= b for a, b in pads):
-            if off % s:
+        count = 1
+        for d in dims:
+            count *= d
+        end = off + s * count
+        if off in top:
+            hn, hs, hk, hd = top[off]
+            same = kind[1] == hk[1] if kind[0] == 'struct' or hk[0] == 'struct' else kind_of(kind) == kind_of(hk)
+            if hs == s and same and bool(hd) == bool(dims) and (len(hd) < 2 or hd == dims):
+                ren[fname] = hn
+                continue
+        if any(a <= off and end <= b for a, b in pads) and end <= tsize:
+            if kind[0] == 'struct':
+                if not re.match(r'(Vec|Mat)\d+W?A?$', kind[1]):
+                    return None, 'member %s of private type %s' % (fname, kind[1])
+                ct = kind[1]
+            else:
+                ct = 'void *' if kind[0] == 'p' else kind[1]
+            if off % lay_file.size_align(ct)[1]:
                 return None, 'unaligned %s' % fname
-            nm = 'f%X' % off
-            ren[fname] = nm
-            add[off] = (s, ('float' if k == 'f' else {1: 'unsigned char', 2: 'short', 4: 'int'}[s]) if kind[0] != 'p' else 'void *', nm)
-        else:
-            return None, 'field %s at 0x%X overlaps %s' % (fname, off, tname)
+            add[off] = (end - off, ct + ' f%X' % off + ''.join('[%d]' % d for d in dims) + ';')
+            ren[fname] = 'f%X' % off
+            continue
+        leaves = {p: (o, ls, kind_of(k)) for o, ls, k, p in lay_file.leaves(ptype) if re.match(r'%s\b' % re.escape(fname), p)}
+        for t in tails:
+            key = fname + re.sub(r'\s+', '', t)
+            hit = leaves.get(key)
+            if not hit:
+                return None, 'use of %s' % key
+            h = named.get(hit[0])
+            if h and h[:2] == hit[1:]:
+                ren[key] = h[2]
+            elif any(a <= hit[0] and hit[0] + hit[1] <= b for a, b in pads):
+                add[hit[0]] = (hit[1], '%s f%X;' % ({'f': 'float'}.get(hit[2]) or {1: 'unsigned char', 2: 'short', 4: 'int'}[hit[1]], hit[0]))
+                ren[key] = 'f%X' % hit[0]
+            else:
+                return None, 'field %s at 0x%X does not fit' % (key, hit[0])
     return (ren, add), None
 
 
-def add_fields(header_path, tname, add):
-    from typemap import fill
-    fields = {off: (s, ct) for off, (s, ct, nm) in add.items()}
-    text = open(header_path).read()
-    if any(re.search(r'\b%s\b' % nm, text) for _, _, nm in add.values()):
-        fields = {o: v for o, v in fields.items() if not re.search(r'\bf%X\b' % o, text)}
-    if fields:
-        fill(header_path, tname, fields)
+def insert_fields(text, tname, add):
+    """Put new fields into the char pad arrays of a header struct; offsets do not move."""
+    vectors = read_headers()
+    for off in sorted(add, reverse=True):
+        size, decl = add[off]
+        fields = Layout(vectors + text).layout(tname)[0]
+        pad = next(((n, o, d) for n, o, s, k, d in fields if n.startswith('pad') and d and o <= off and off + size <= o + d[0]), None)
+        if not pad:
+            raise KeyError('no pad for 0x%X' % off)
+        n, o, d = pad
+        out = ['    char pad%X[0x%X];' % (o, off - o)] if off > o else []
+        out.append('    ' + decl)
+        tail = o + d[0] - off - size
+        if tail:
+            out.append('    char pad%X[0x%X];' % (off + size, tail))
+        text, k = re.subn(r'^[ \t]*char %s\[[^\]]+\];' % n, lambda m: '\n'.join(out), text, count=1, flags=re.M)
+        if not k:
+            raise KeyError('pad %s not on its own line' % n)
+    return text
 
 
-def adopt(path, tname, header, prefixes, dry, ctx):
+def adopt(path, flags, tname, header, prefixes, dry, ctx):
     text = open(path).read()
-    lay_file = Layout(ctx + text)
     bodies = Layout(text).bodies
-    cands = {p: n for p, n in candidates(text, prefixes, bodies).items() if p != tname}
+    cands = candidates(text, prefixes, bodies)
+    if tname in bodies:
+        cands[tname] = 99
     if not cands:
         return 'no candidate'
     ptype = max(cands, key=cands.get)
-    hpath = os.path.join(ROOT, 'include', header)
-    lay_h = Layout(ctx)
+    body, a, b = bodies[ptype]
+    rest = text[:a] + text[b:]
     try:
-        named, pads, tsize = shared_fields(lay_h, tname)
-        res, why = plan(text, ptype, tname, lay_file, named, pads, tsize)
+        lay_file = Layout(ctx + text)
+        lay_h = Layout(ctx)
+        res, why = plan(rest, ptype, tname, lay_file, lay_h)
+        psize, tsize = lay_file.layout(ptype)[1], lay_h.layout(tname)[1]
     except (KeyError, SyntaxError, NameError, ZeroDivisionError) as e:
         return 'skip: layout %s' % e
     if not res:
         return 'skip: %s' % why
     ren, add = res
-    _, psize, _ = lay_file.layout(ptype)
-    rest = text[:bodies[ptype][1]] + text[bodies[ptype][2]:]
     byval = re.search(r'\b%s\b(?!\s*\*)' % re.escape(ptype), re.sub(r'\bstruct\s+%s\s*;' % re.escape(ptype), '', rest))
     if byval and psize != tsize:
         return 'skip: used by value with size 0x%X != 0x%X' % (psize, tsize)
-    others = [b for n, b in bodies.items() if n != ptype]
-    for f in ren:
-        if any(re.search(r'\b%s\b' % re.escape(f), b[0]) for b in others):
-            return 'skip: field name %s shared with another struct' % f
-    body, a, b = bodies[ptype]
-    new = text[:a] + text[b:]
-    for f, nm in ren.items():
-        if f != nm:
-            new = re.sub(r'(->|\.)\s*%s\b' % re.escape(f), r'\g<1>' + nm, new)
-    new = re.sub(r'\bstruct\s+%s\b' % re.escape(ptype), tname, new)
-    new = re.sub(r'\b%s\b' % re.escape(ptype), tname, new)
+    new = rest
+    keys = sorted((k for k in ren if ren[k] != k), key=len, reverse=True)
+    if keys:
+        pat = '|'.join(r'\s*'.join(re.escape(t) for t in re.findall(r'\w+|\W', k)) for k in keys)
+        others = {v for t, v in re.findall(r'\b(\w+)\s*[*&]?\s*\b(\w+)\s*(?=[;,=)\[])', rest) if t in bodies and t != ptype}
+        others -= {v for v in re.findall(r'\b%s\s*[*&]\s*(\w+)' % re.escape(ptype), rest)}
+        new = re.sub(r'(\w*)(\s*(?:->|\.))\s*(%s)(?!\w)' % pat, lambda m: m.group(0) if m.group(1) in others
+                     else m.group(1) + m.group(2) + ren[re.sub(r'\s+', '', m.group(3))], new)
+    if ptype != tname:
+        new = re.sub(r'\bstruct\s+%s\s*;[ \t]*\n?' % re.escape(ptype), '', new)
+        new = re.sub(r'\b%s\b' % re.escape(ptype), tname, new)
+    for fn in re.findall(r'\b(\w+)\([^;{}]*\);', re.sub(r'typedef.*?\n\}[^\n]*', '', open(os.path.join(ROOT, 'include', header)).read(), flags=re.S)):
+        new = re.sub(r'^[ \t]*(?:extern\s+)?(?:"C"\s+)?(?!return\b)[\w ]+[ *]+%s\([^;{}()]*\);[ \t]*\n' % fn, '', new, flags=re.M)
     if '#include "%s"' % header not in new:
-        new = '#include "%s"\n' % header + new
-    if not dry:
+        incs = list(re.finditer(r'^#include .*\n', new, re.M))
+        at = incs[-1].end() if incs else 0
+        new = new[:at] + '#include "%s"\n' % header + ('' if incs else '\n') + new[at:].lstrip('\n')
+    hnames = {f[0] for f in lay_h.layout(tname)[0] if f[3][0] == 'p'}
+    hpath = os.path.join(ROOT, 'include', header)
+    old = open(hpath).read()
+    try:
         if add:
-            add_fields(hpath, tname, add)
+            open(hpath, 'w').write(insert_fields(old, tname, add))
+        name = os.path.splitext(os.path.basename(path))[0]
+        ok, why = compare(name, new, flags)
+        if not ok:
+            cast = cast_pointers(new, body, ren, hnames)
+            if cast != new:
+                ok, why = compare(name, cast, flags)
+                new = cast if ok else new
+    except KeyError as e:
+        ok, why = False, str(e)
+    if not ok or dry:
+        if add:
+            open(hpath, 'w').write(old)
+    elif add:
+        HEADERS.clear()
+    if not ok:
+        return 'skip: %s' % why
+    if not dry:
         open(path, 'w').write(new)
     return 'changed %s->%s (%d fields, %d added to header)' % (ptype, tname, len(ren), len(add))
+
+
+def cast_pointers(text, body, ren, void_fields):
+    """Give reads of a shared void pointer the type the private struct had."""
+    for t, f in re.findall(r'((?:const\s+)?(?:struct\s+|unsigned\s+)?\w+)\s*\*\s*(\w+)\s*;', body):
+        nm = ren.get(f)
+        if nm in void_fields and t != 'void':
+            text = re.sub(r'\b(\w+(?:->\w+)*->%s)\b(?!\s*=[^=])' % nm, r'((%s *)\1)' % t, text)
+    return text
+
+
+def compare(name, text, flags):
+    obj, log = lmrun.compile_src(lm.expand(text), flags, 'p')
+    if not obj:
+        e = re.search(r'error[^\n]*', log)
+        return False, 'compile ' + (e.group(0)[:110] if e else log[-110:].replace('\n', ' '))
+    return (True, '') if adopt_vectors.exact(name, text, flags) else (False, 'code differs')
 
 
 def main():
@@ -161,9 +253,13 @@ def main():
     ap.add_argument('--type', choices=sorted(TYPES))
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('files', nargs='*')
+    ap.add_argument('--from', dest='lo', default='08804000')
+    ap.add_argument('--to', dest='hi', default='089A67AC')
     a = ap.parse_args()
-    files = a.files or [os.path.join('src', f) for f in sorted(os.listdir(os.path.join(ROOT, 'src')))
-                        if f.endswith(('.c', '.cpp'))]
+    adopt_vectors.start()
+    rows = matches.load()
+    files = a.files or [p for p, (x, _, _) in sorted(rows.items())
+                        if p.count('/') == 1 and int(a.lo, 16) <= x < int(a.hi, 16)]
     for tname in ([a.type] if a.type else sorted(TYPES)):
         header, prefixes = TYPES[tname]
         for f in files:
@@ -171,7 +267,7 @@ def main():
             p = os.path.join(ROOT, f)
             if not os.path.isfile(p):
                 continue
-            r = adopt(p, tname, header, prefixes, a.dry, ctx)
+            r = adopt(p, matches.flagset(*rows[f][1:]), tname, header, prefixes, a.dry, ctx)
             if r != 'no candidate':
                 print(f, tname, r)
 

@@ -1,15 +1,17 @@
+#include "game/actor.h"
+
 extern "C" {
-struct Info { char pad0[0x1B94]; short* f1B94; char pad1B98[0x68]; };
-struct Unit { Info* f0; };
-int Chara_GetKind(Info *);
+
+struct Unit { Actor* f0; };
+int Chara_GetKind(Actor *);
 int func_08846B20(Unit *u, int idx)
 {
     int r = -1;
     short *a = 0;
     short *b = 0;
     switch (Chara_GetKind(u->f0)) {
-    case 1: a = u->f0->f1B94; break;
-    case 2: b = u->f0->f1B94; break;
+    case 1: a = (short *)u->f0->f1B94; break;
+    case 2: b = (short *)u->f0->f1B94; break;
     }
     if (!a && !b) return -1;
     switch (idx) {

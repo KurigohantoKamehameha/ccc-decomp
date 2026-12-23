@@ -1,4 +1,5 @@
-typedef struct { char pad[0x990]; char name[1]; } Actor;
+#include "game/actor.h"
+
 typedef struct Node { Actor *actor; struct Node *next; } Node;
 typedef struct { Node head; char gap[0x1C08]; } Group;
 typedef struct { char pad[0x91C]; Group groups[4]; } Manager;

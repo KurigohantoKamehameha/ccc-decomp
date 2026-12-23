@@ -1,10 +1,10 @@
-struct Actor { char p[0xA20]; float x, y, z; };
+#include "game/actor.h"
+
 struct Save { char p[0x2C]; int f2C, f30, f34; char q[0x24]; int f5C; char q2[0x4C]; int fAC; char r[0xC16]; short fCC6; char r2[0x1D8]; float fEA0, fEA4, fEA8, fEAC; short fEB0[8]; };
 extern "C" {
 extern Save g_Save;
 extern float D_08B29650, D_08B29654, D_08B29658;
 extern int D_08B2965C;
-Actor *Actor_FindByKind(int);
 float Actor_GetYaw(Actor *);
 void Flag_Set(int, int);
 int Flag_Get(int);
@@ -33,16 +33,16 @@ extern "C" void func_08807AD8(int mode, int a, int b)
         Actor *p = Actor_FindByKind(0);
         Actor *q = Actor_FindByKind(1);
         if (p) {
-            g_Save.fEA0 = p->x;
-            g_Save.fEA4 = p->y;
-            g_Save.fEA8 = p->z;
+            g_Save.fEA0 = p->target.x;
+            g_Save.fEA4 = p->target.y;
+            g_Save.fEA8 = p->target.z;
             g_Save.fEAC = Actor_GetYaw(p);
             g_Save.f5C |= 1;
         }
         if (q) {
-            D_08B29650 = q->x;
-            D_08B29654 = q->y;
-            D_08B29658 = q->z;
+            D_08B29650 = q->target.x;
+            D_08B29654 = q->target.y;
+            D_08B29658 = q->target.z;
             D_08B2965C = 1;
         }
         break;

@@ -22,7 +22,7 @@ extern "C" int func_08829600(Actor *actor)
             id = ((ActorParams *)actor->data)->baseId;
             break;
         case 1: {
-            if (IsSavedServantKind(actor->f14)) {
+            if (IsSavedServantKind(actor->id)) {
                 id = g_Save.servant;
                 break;
             }

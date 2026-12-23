@@ -1,6 +1,7 @@
+#include "game/actor.h"
+
 extern "C" {
-struct Actor { char p[0x1C]; int flags; };
-Actor *Actor_FindByKind(int);
+
 int func_08826B4C(Actor *);
 inline int Dead(Actor *a) { return a->flags & 0x80; }
 int func_08821E98(void)

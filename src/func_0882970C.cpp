@@ -1,6 +1,8 @@
+#include "game/actor.h"
+
 struct Item { char p[0x28]; int skill1, a1, b1, skill2, a2, b2; };
 struct Eq { char p[0xA]; short a, b, c, d; };
-struct Actor { char p[0x1B8C]; Eq *eq; };
+
 extern "C" {
 int Chara_GetKind(Actor *);
 Item *Equip_Find(int, int);
@@ -9,8 +11,8 @@ int func_0882970C(Actor *actor, int i, int kind)
 {
     int r[4] = { -1, -1, -1, -1 };
     int n = 0;
-    if (actor->eq && !Chara_GetKind(actor)) {
-        Eq *e = actor->eq;
+    if (actor->data && !Chara_GetKind(actor)) {
+        Eq *e = (Eq *)actor->data;
         if (e->a != -1 && e->b != -1) {
             Item *it = Equip_Find(e->a, e->b);
             if (it) {

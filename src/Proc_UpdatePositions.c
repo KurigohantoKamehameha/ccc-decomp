@@ -1,5 +1,5 @@
 #include "game/save.h"
-typedef struct Actor { char p[0x1C]; int flags; char q[0x20]; int f40; char r[0x20]; int f64; } Actor;
+#include "game/actor.h"
 typedef struct Node { Actor *actor; struct Node *next; } Node;
 typedef struct { char p[0x910]; Node head; char q[0x12F8]; } Group;
 extern Group g_ActorMgr[4];

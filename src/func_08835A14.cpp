@@ -1,10 +1,11 @@
-struct Act { char pad0[0x1B90]; int f1B90; char pad1B94[0x6C]; };
-struct Unit { Act *f0; int f4; Unit *f8; char p0C[0xC]; int f18; Unit *Sub() const { return f8; } };
+#include "game/actor.h"
+
+struct Unit { Actor *f0; int f4; Unit *f8; char p0C[0xC]; int f18; Unit *Sub() const { return f8; } };
 struct Ls { Unit *u[4]; Unit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
 struct S { char pad0[0x54]; int f54; char pad58[0x90]; int fE8; char padEC[0x8]; Ls fF4; char pad104[0x224]; int f328; char pad32C[0xD8]; int f404; char pad408[0x38]; };
 struct W4 { int v; };
 struct Bt { char pad0[0xA8]; W4 fA8; char padAC[0x4]; };
-extern "C" { float func_08826FE4(Act *); int Chara_GetKind(Act *); unsigned char func_0884BDB4(void); int rand(void); void Battle_PlayVoice(S *, int, int); int func_0884C23C(void); int func_0884BC48(int); int func_0884C1AC(void); int func_0884C048(int); int func_08822230(Act *, Act *); Bt *Battle_Get(void); int Flag_Get(int); void Sound_PlayVoice(void *, int, int, int, int, int); int func_08821E40(int); int func_08834964(S *, int, int, int); void func_08849554(Unit *, int, int); extern void *g_Sound; }
+extern "C" { float func_08826FE4(Actor *); int Chara_GetKind(Actor *); unsigned char func_0884BDB4(void); int rand(void); void Battle_PlayVoice(S *, int, int); int func_0884C23C(void); int func_0884BC48(int); int func_0884C1AC(void); int func_0884C048(int); int func_08822230(Actor *, Actor *); Bt *Battle_Get(void); int Flag_Get(int); void Sound_PlayVoice(void *, int, int, int, int, int); int func_08821E40(int); int func_08834964(S *, int, int, int); void func_08849554(Unit *, int, int); extern void *g_Sound; }
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline int Is4(int id) { if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14) return 1; return 0; }
 inline unsigned char Is5(int id) { int r = 0; if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14 || id == 0x26) r = 1; return r; }

@@ -1,5 +1,7 @@
+#include "game/actor.h"
+
 struct Image { int f0, f4, f8, fC, f10; };
-struct Actor { char p[0x2C]; int f2C; };
+
 struct S { char p[0x4C]; int f4C; int f50; int f54, f58; const char *f5C; };
 struct GameState { int f0, f4; };
 struct Save { int f0, f4, f8; };

@@ -1,3 +1,5 @@
+#include "game/actor.h"
+
 extern "C" int rand(void);
 
 namespace {
@@ -14,25 +16,18 @@ struct Random {
 
 }
 
-struct Actor {
-    char pad[0xC];
-    int state;
-    char pad10[0xC];
-    unsigned int flags;
-    char pad20[0x914];
-    Actor *parent;
-};
+
 extern "C" int func_08966F90(void);
 extern "C" int func_0882AD94(Actor *actor)
 {
-    if (actor->state) {
+    if (actor->kind) {
         return 0;
     }
     unsigned int flags = actor->flags;
     if (!(flags & 0x14000)) {
         return 0;
     }
-    if ((flags & 0x4000) && !actor->parent) {
+    if ((flags & 0x4000) && !actor->partner) {
         return 0;
     }
     if (func_08966F90() & 0x20) {

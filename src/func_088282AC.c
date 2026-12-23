@@ -13,7 +13,7 @@ int func_088282AC(Actor *actor, int index, unsigned char skipCheck, unsigned cha
             int set = actor->f1B90;
             const short *table = actor->f1B94;
             if (set >= 0x28 && set < 0x42) {
-                skill = func_0882546C(actor->f14, set, 0, index, variant);
+                skill = func_0882546C(actor->id, set, 0, index, variant);
             } else {
                 skill = table[index + 11];
             }

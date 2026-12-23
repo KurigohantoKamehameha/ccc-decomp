@@ -1,11 +1,12 @@
-struct Actor { char pad[0x14]; int kind; };
+#include "game/actor.h"
+
 extern "C" int func_0880B5A4(Actor *);
 extern "C" int func_0880B5AC(Actor *);
 extern "C" int func_08813554(Actor *actor)
 {
     if (!actor)
         return 0;
-    if (actor->kind == 1) {
+    if (actor->id == 1) {
         switch (func_0880B5AC(actor)) {
         case 2:
             break;
@@ -19,7 +20,7 @@ extern "C" int func_08813554(Actor *actor)
             one = 1;
             return one;
         }
-    } else if (actor->kind == 0) {
+    } else if (actor->id == 0) {
         switch (func_0880B5A4(actor)) {
         case 0:
             return 0;

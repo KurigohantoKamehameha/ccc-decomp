@@ -1,6 +1,6 @@
 extern "C" {
 #include "game/save.h"
-typedef struct { char p[0x14]; int kind; int f18; unsigned int flags; int f20; int id; char q[0x968]; char name[0x1234]; int f1BC4, f1BC8; } Actor;
+#include "game/actor.h"
 typedef struct { char p[0xC]; Actor *actor; } Link;
 typedef struct { int f0; Actor *obj; char f8[0x20]; char name[0x28]; char pos[0x10], rot[0x10]; char p70[0xC]; int f7C; char p80[0x1C]; int f9C, fA0; char pA4[8]; unsigned char fAC, fAD; } E;
 extern int func_08821DD8(int);
@@ -19,13 +19,13 @@ void func_088145B8(E *e)
         e->obj->flags |= 0x800140;
         if (g_GameState.flags & 0x40) {
             e->obj->flags &= ~0x100;
-            if (func_08821DD8(e->obj->kind))
+            if (func_08821DD8(e->obj->id))
                 e->obj->flags |= 0x10000000;
         }
-        if (e->obj->kind == 2)
+        if (e->obj->id == 2)
             e->obj->flags &= ~0x100;
-        if (e->obj->id != -1) {
-            l = func_088DB2E4(e->obj->id);
+        if (e->obj->f24 != -1) {
+            l = func_088DB2E4(e->obj->f24);
             if (l)
                 l->actor = e->obj;
         }

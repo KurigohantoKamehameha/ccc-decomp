@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-struct S0 { char pad0[0x1BC0]; int f1BC0; char pad1BC4[0x40]; void *f1C04; };
+#include "game/actor.h"
 extern int D_08A2C498;
 int __vec_delete();
 int func_0880B690();
@@ -12,14 +12,14 @@ int func_088FB1C4();
 int func_0893A76C();
 int func_08954C00();
 
-void Actor_Dtor(struct S0 *param_1,unsigned int param_2)
+void Actor_Dtor(struct Actor *param_1,unsigned int param_2)
 
 {
   if (param_1 != (void *)0x0) {
-    param_1->f1C04 = &D_08A2C498;
-    if (param_1->f1BC0 != (void *)0x0) {
-      func_08954C00(param_1->f1BC0);
-      param_1->f1BC0 = 0;
+    param_1->vtable = &D_08A2C498;
+    if (param_1->fx != (void *)0x0) {
+      func_08954C00(param_1->fx);
+      param_1->fx = 0;
     }
     func_0880B690(param_1);
     __vec_delete((int)param_1 + 0xae0,4,0x420,(int)func_088E3BD8,0, 0);

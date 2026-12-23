@@ -1,15 +1,16 @@
 #include "game/stl.h"
+#include "game/actor.h"
 extern "C" { void *Mem_NewArray(int); void *__vec_new(void *, int, int, void *(*)(void *)); void *Script_Init(void *); }
 struct G { int a, b, c, d, e, f, g, h; };
 struct Ev { int a, b, c; int x[6]; int y[6]; G g; int f5C, f60; Ev() { g.a = g.b = g.c = g.d = g.e = g.f = g.g = g.h = 0; a = 0; b = c = 0; f60 = 0; int i; for (i = 0, f5C = 0; i < 6; i++) { x[i] = 0; y[i] = 0; } } };
 struct Hd { int a, b, c, d, e, f, g, h, i; void Set(const Hd *p) { a = p->a; b = p->b; c = p->c; d = p->d; e = p->e; f = p->f; g = p->g; h = p->h; i = p->i; } };
 struct Script { char pad0[0x8]; int f8; char padC[0x38]; int* f44; int f48; int* f4C; char pad50[0x28]; int f78; Script* f7C; int f80; char pad84[0x50]; Script* fD4; char padD8[0x8]; };
 struct Sc : Script { Sc() { Script_Init(this); } void *operator new(unsigned int n) { return Mem_New(n); } };
-struct Act { char pad0[0x8E8]; int f8E8; char pad8EC[0x314]; };
-struct Unit { Act* f0; char pad4[0xC]; int f10; int f14; int f18; int f1C; int f20; int f24; char pad28[0x118]; int f140; int f144; int f148; int f14C; int f150; int f154; char pad158[0xFD0]; Script* f1128; int* f112C; int* f1130; int* f1134; int* f1138; char pad113C[0x74]; Hd f11B0; List<Ev> f11D4; char pad11D8[0xC]; bool f11E4; char pad11E5[0x63]; bool f1248; char pad1249[0x12F]; List<int> f1378; char pad137C[0x14]; };
+
+struct Unit { Actor* f0; char pad4[0xC]; int f10; int f14; int f18; int f1C; int f20; int f24; char pad28[0x118]; int f140; int f144; int f148; int f14C; int f150; int f154; char pad158[0xFD0]; Script* f1128; int* f112C; int* f1130; int* f1134; int* f1138; char pad113C[0x74]; Hd f11B0; List<Ev> f11D4; char pad11D8[0xC]; bool f11E4; char pad11E5[0x63]; bool f1248; char pad1249[0x12F]; List<int> f1378; char pad137C[0x14]; };
 struct Bt { char pad0[0x54]; int f54; };
 struct Bg { char pad0[0x104]; float f104[3]; };
-extern "C" { Act *Chara_LoadModel(int, int, int, int, int, bool, int, int, int, int, int, bool, bool, bool, bool); void func_08826A68(Act *); void Chara_LoadMotion(Act *); int func_0882771C(Act *); int func_08821F2C(int); int Chara_GetSlot(int); int sprintf(char *, const char *, ...); void Script_LoadFile(Script *, const char *); void func_08841760(Unit *, int); void Script_Update(Script *, int); int Chara_GetKind(Act *); int func_0883FE94(int); void func_08841F10(Unit *, int, int); void func_0886CDEC(Unit *); void func_0886CE34(Unit *); void func_088448AC(Unit *, int); void List_ClearNoFail_0899FE98(List<int> *); int File_Load(const char *, int, int, int, int, int); void func_089565E8(int, int, int); void Chara_LoadCamBank(Unit *); void Actor_SetPos(Act *, float, float, float); Bt *Battle_Get(void); Bg *BgField_Get(void); void func_0886C598(Unit *); void func_088412E8(Unit *, float, const char *, const char *); void func_0883DCF8(int, const char *); void func_0883DD60(int, int, int); void func_08842C6C(Unit *, int, int, int, int, int); void Chara_SetDeathTextures(int, int);
+extern "C" { Actor *Chara_LoadModel(int, int, int, int, int, bool, int, int, int, int, int, bool, bool, bool, bool); void func_08826A68(Actor *); void Chara_LoadMotion(Actor *); int func_0882771C(Actor *); int func_08821F2C(int); int Chara_GetSlot(int); int sprintf(char *, const char *, ...); void Script_LoadFile(Script *, const char *); void func_08841760(Unit *, int); void Script_Update(Script *, int); int Chara_GetKind(Actor *); int func_0883FE94(int); void func_08841F10(Unit *, int, int); void func_0886CDEC(Unit *); void func_0886CE34(Unit *); void func_088448AC(Unit *, int); void List_ClearNoFail_0899FE98(List<int> *); int File_Load(const char *, int, int, int, int, int); void func_089565E8(int, int, int); void Chara_LoadCamBank(Unit *); void Actor_SetPos(Actor *, float, float, float); Bt *Battle_Get(void); Bg *BgField_Get(void); void func_0886C598(Unit *); void func_088412E8(Unit *, float, const char *, const char *); void func_0883DCF8(int, const char *); void func_0883DD60(int, int, int); void func_08842C6C(Unit *, int, int, int, int, int); void Chara_SetDeathTextures(int, int);
 extern const char D_089B0A78[1], D_089B0A98[1], D_089B0AB0[1], D_089B0ACC[1], D_089B0AE4[1]; }
 inline void Mv(Unit *s, int bit, int v) { int k = s->f14; int o = s->f150; func_0886C598(s); s->f150 = o; s->f140 |= bit; s->f144 = 3; s->f148 = -1; s->f14C = v; s->f154 = k; }
 inline const int &Rf(const int &x) { return x; }
@@ -17,7 +18,7 @@ extern "C" void func_08844FB4(Unit *s, int id, int a2, int a3, int a4, int a5, i
 {
     s->f18 = id; s->f1C = a2;
     int kd;
-        if (s->f14 == 0) kd = 0; else if (s->f14 == 1) kd = 2; else if (s->f14 == 2) kd = 1; else if (s->f14 == 3) kd = 3; else kd = 4; Act *m = Chara_LoadModel(0, kd, Rf(s->f18), -1, Rf(s->f1C), 0, a3, a4, 0, a5, a6, 0, 0, 0, 0);
+        if (s->f14 == 0) kd = 0; else if (s->f14 == 1) kd = 2; else if (s->f14 == 2) kd = 1; else if (s->f14 == 3) kd = 3; else kd = 4; Actor *m = Chara_LoadModel(0, kd, Rf(s->f18), -1, Rf(s->f1C), 0, a3, a4, 0, a5, a6, 0, 0, 0, 0);
     if (m) {
         s->f0 = m; func_08826A68(m); Chara_LoadMotion(s->f0);
         if (s->f14 < 2) s->f20 = s->f18 < 0x2F ? 1 : 3; else if (s->f14 < 4) s->f20 = 2;

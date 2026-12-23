@@ -1,3 +1,5 @@
+#include "game/actor.h"
+
 typedef struct {
     char pad[0xC];
     void *animation;
@@ -6,12 +8,7 @@ typedef struct {
     char pad[8];
     Chunk *chunk;
 } Model;
-typedef struct {
-    char pad[0x470];
-    int a, b;
-    char gap[0x464];
-    Model *model;
-} Actor;
+
 typedef struct {
     Actor *actor;
     char pad[0x14];
@@ -28,10 +25,10 @@ extern void Layout_Release(void *), TexBank_Free(int), ResTable_Remove(int), Lay
 extern void *g_Sound;
 void func_08840D88(State *s)
 {
-    if (s->actor->model->chunk->animation) {
-        func_088F80EC(s->actor->model->chunk->animation);
-        func_088F8384(s->actor->model, 3, 0);
-        s->actor->model->chunk->animation = 0;
+    if (((Model *)s->actor->model)->chunk->animation) {
+        func_088F80EC(((Model *)s->actor->model)->chunk->animation);
+        func_088F8384(((Model *)s->actor->model), 3, 0);
+        ((Model *)s->actor->model)->chunk->animation = 0;
     }
     if (s->file) {
         func_08843434(s, 1);

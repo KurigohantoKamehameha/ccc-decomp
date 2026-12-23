@@ -1,4 +1,6 @@
+#include "game/actor.h"
+
 struct P { char pad[0x14]; short h; char p[0x50 - 0x16]; int w50; int w54; };
-struct S { char pad[0x1B8C]; struct P *p; };
-extern "C" int Chara_GetKind(struct S *);
-extern "C" int func_08826B4C(struct S *s){ int r = -1; if (s->p) { switch (Chara_GetKind(s)) { case 1: r = s->p->w50; break; case 2: r = s->p->w50; break; } } return r; }
+
+extern "C" int Chara_GetKind(struct Actor *);
+extern "C" int func_08826B4C(struct Actor *s){ int r = -1; if (s->data) { switch (Chara_GetKind(s)) { case 1: r = ((struct P *)s->data)->w50; break; case 2: r = ((struct P *)s->data)->w50; break; } } return r; }

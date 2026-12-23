@@ -1,5 +1,7 @@
+#include "game/actor.h"
+
 struct Pair { int from, to; };
-struct Actor { char p00[0x14]; int kind; char p18[0x9CC]; void *f9E4; };
+
 extern "C" {
 extern const Pair D_089AB610[1];
 extern const Pair D_089A9B10[1];
@@ -30,7 +32,7 @@ extern "C" bool func_08813640(int id, Actor *a)
         g = 255.0f;
         b = 255.0f;
         if (func_08813274(id, &r, &g, &b)) {
-            if (a->kind == 1) {
+            if (a->id == 1) {
                 int n = id - 1;
                 int c = n;
                 int m = n;
@@ -108,7 +110,7 @@ extern "C" bool func_08813640(int id, Actor *a)
                     }
                     break;
                 }
-            } else if (a->kind == 0) {
+            } else if (a->id == 0) {
                 int n = id - 1;
                 switch (func_0880B5A4(a)) {
                 case 0:

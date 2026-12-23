@@ -39,12 +39,16 @@ Almost everything uses these, so settle them before the packets. Until then, nei
 
 | Type | Owner |
 |---|---|
-| Vectors and matrices (`game/vec.h`, done in range A), `Actor`, `Battle`, `Layout` | A |
+| Vectors and matrices (`game/vec.h`, done in range A), `Actor` (in progress), `Battle`, `Layout` | A |
 | `Surface`, camera, `Script`, `Task`, lists | B |
 
 Vectors: use the types in `include/game/vec.h`. `W` means the last words are integers, and `A` means aligned to 16 bytes, which
 changes the compiled code, so the two are not interchangeable. The aligned types do not exist in the old C++ dialect
 (`-Xc=cp`). `python3 tools/adopt_vectors.py --from 088BD700 --to 089A67AC` converts range B and checks each file it changes.
+
+`Actor` (`include/game/actor.h`) is 0x1C10 bytes, as in the game's own `Mem_New(0x1C10)`. `tools/adopt_types.py --type Actor`
+moves private copies onto it, and `tools/rename_field.py game/actor.h Actor f14=id` renames a field in the header and in
+every source that uses it. Both compile what they change and keep only exact matches. They work for the other shared types too.
 
 ## Working rules
 

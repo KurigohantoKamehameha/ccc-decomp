@@ -1,3 +1,5 @@
+#include "game/actor.h"
+
 extern "C" int rand(void);
 
 namespace {
@@ -14,10 +16,7 @@ struct Random {
 
 }
 
-struct Actor {
-    char pad00[0x14];
-    int soundGroup;
-};
+
 extern "C" int func_08815EF0(int, int, int, int, int);
 
 extern "C" void func_0881AFD4(Actor *actor, int type)
@@ -53,6 +52,6 @@ extern "C" void func_0881AFD4(Actor *actor, int type)
     }
     }
     if (cue != -1) {
-        func_08815EF0(actor->soundGroup, cue, 0, 0x7F, 0x40);
+        func_08815EF0(actor->id, cue, 0, 0x7F, 0x40);
     }
 }

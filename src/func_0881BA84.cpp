@@ -1,17 +1,19 @@
+#include "game/actor.h"
+
 extern "C" int rand(void);
 struct Random {
     unsigned int state;
     Random() : state(rand()) {}
     unsigned short Next() { state = state * 0x343FDu + 0x269EC3u; return (state >> 16) & 0x7FFF; }
 };
-struct Actor { char p[0x18]; int f18; char p1C[0x30]; int f4C; char p50[0xF4]; int f144; char p148[0x1F8]; int f340; char p344[0x8C]; int f3D0, f3D4; char p3D8[0x10]; int f3E8; };
+
 struct Save { char p[0x24]; int f24; };
 extern "C" {
 extern Save g_Save;
 Actor *Actor_FindByKind(int); int func_0881C4E8(Actor *, int, int); int func_08821684(void); int func_088DBC54(int, int); int func_0882171C(Actor *, int);
 void Flag_Set(int, int); int Flag_Get(int); void DungeonHud_PushLog(int, int, int, int, int); void func_088C0FF0(void); int Field_Get(void); void func_08967DF8(int);
 }
-inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->f18 ^ 1) * 2); }
+inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
 extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
 {
     int done = 0;

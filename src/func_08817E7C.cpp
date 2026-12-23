@@ -1,5 +1,7 @@
+#include "game/actor.h"
+
 extern "C" {
-struct Actor { char p[0x1C]; int flags; char q[0x48]; int f68; char r[0x8C4]; Actor *f930, *f934; };
+
 struct Req { Actor *actor; int value; int mode; char node[0xC]; };
 struct N { void *data; N *next; };
 struct Mgr { char p[0x910]; struct { N head; char rest[0x1C10 - 8]; } l[4]; };
@@ -16,11 +18,11 @@ void func_08817E7C(void)
         if (r->mode == 1) {
             Actor *a = r->actor;
             if (a) {
-                Actor *p = a->f934;
+                Actor *p = a->partner;
                 if (p)
                     t = p;
                 else {
-                    p = a->f930;
+                    p = a->leader;
                     if (p)
                         t = p;
                 }

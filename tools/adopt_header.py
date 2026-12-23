@@ -36,18 +36,23 @@ def num(s):
     return int(eval(s, {}, {}))
 
 
+class Body(tuple):
+    align = 1
+
+
 def struct_bodies(text):
     out = {}
-    for m in re.finditer(r'(?:typedef\s+)?struct\s+(\w+)?\s*\{', text):
+    for m in re.finditer(r'(?:typedef\s+)?struct\s+(?:__attribute__\(\(\s*(aligned)\s*\(16\)\s*\)\)\s*)?(\w+)?\s*\{', text):
         i, depth = m.end(), 1
         while depth and i < len(text):
             depth += {'{': 1, '}': -1}.get(text[i], 0)
             i += 1
         body = text[m.end():i - 1]
         tail = re.match(r'\s*(\w+)?\s*;', text[i:])
-        names = [n for n in (m.group(1), tail.group(1) if tail and m.group(0).startswith('typedef') else None) if n]
+        names = [n for n in (m.group(2), tail.group(1) if tail and m.group(0).startswith('typedef') else None) if n]
         for n in names:
-            out[n] = (body, m.start(), i + (tail.end() if tail else 0))
+            out[n] = Body((body, m.start(), i + (tail.end() if tail else 0)))
+            out[n].align = 16 if m.group(1) else 1
     return out
 
 
@@ -74,7 +79,7 @@ class Layout:
             return self.cache[name]
         body = self.bodies[name][0]
         body = re.sub(r'/\*.*?\*/|//[^\n]*', '', body, flags=re.S)
-        fields, off, align = [], 0, 1
+        fields, off, align = [], 0, self.bodies[name].align
         for decl in [d.strip() for d in body.split(';') if d.strip()]:
             if '(' in decl or '{' in decl:
                 raise KeyError('complex member')

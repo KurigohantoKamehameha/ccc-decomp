@@ -1,6 +1,6 @@
-typedef struct { char p[0x1B7C]; int f1B7C, f1B80; } Actor;
+#include "game/actor.h"
+
 typedef struct { int f0, f4; char p[0xC]; int f14, f18; } Arg;
-extern Actor *Actor_FindByKind(int);
 extern void func_088266A0(int *, int *, int *);
 extern void func_08828D54(Actor *, Actor *, Arg *, int *);
 void func_0881F4C4(Arg *arg)
