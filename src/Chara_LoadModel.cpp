@@ -2,7 +2,7 @@
 
 #include "game/script_state.h"
 #include "game/actor.h"
-extern "C" { void Script_Init(Script *); }
+#include "game/script.h"
 struct Actor;
 struct Node { Actor *a; Node *next; int f8; };
 struct Group { char p[0x910]; Node head; Node tail; char q[0x12E8]; };
@@ -43,7 +43,7 @@ extern const char D_089AF2E8[1];
 extern const char D_089AF2FC[1];
 Data *Chara_LoadData(int, int, int, int, int); void *func_088E1A24(int, int); void Actor_Ctor(Actor *); void *Mem_New(int); void DList_InsertAfter(Node *, Node *);
 void func_0880BBC0(Actor *, float); void *memset(void *, int, unsigned); void *memcpy(void *, const void *, unsigned); int sprintf(char *, const char *, ...); void func_0881E900(Data *, void *, char *);
-int func_088E1AAC(char *, int); Script *func_0898854C(void *, int, int, void (*)(Script *), int); Script *__vec_new(void *, int, int, void (*)(Script *)); int func_0896AF14(int);
+int func_088E1AAC(char *, int); Script *func_0898854C(void *, int, int, Script *(*)(Script *), int); Script *__vec_new(void *, int, int, Script *(*)(Script *)); int func_0896AF14(int);
 void func_0881B88C(Actor *, int); void func_08829348(Actor *, int, int, int); void func_0881788C(Actor *); int func_08817568(ActorSettings *, int); void Chara_LoadModelFiles(Data *, int, int, int, unsigned char);
 void func_0881E978(Data *, ActorModel *, char *, int); void func_088FCFEC(ActorModel *, float); void func_08809A18(Actor *, float); void func_088FDA80(ActorModel *, int); Shp *func_088F8278(ActorModel *, int, int);
 void func_0881E9E8(Data *, int, int *, char *, int, int); void func_088F8384(Shp *, int, int); int func_08804000(int); int func_0896B21C(void); void func_088DD8A4(char *, int); void func_0881EA74(Data *, int *, char *, int);
@@ -102,19 +102,19 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     else
         sprintf(path, D_089AEF78, name);
     func_0881E900(data, ((char *)&a->script), path);
-    a->script.childCount = 2;
+    a->script.subCount = 2;
     if (async)
     {
-        a->script.children = Scripts(a->script.childCount);
+        a->script.subs = Scripts(a->script.subCount);
     }
     else
-        a->script.children = __vec_new(0, a->script.childCount, 0xE0, Script_Init);
-    for (int i = 0; i < a->script.childCount; i++)
+        a->script.subs = __vec_new(0, a->script.subCount, 0xE0, Script_Init);
+    for (int i = 0; i < a->script.subCount; i++)
     {
-        a->script.children[i].owner = ((char *)&a->script);
-        a->script.children[i].base = (char *)a->script.base;
+        a->script.subs[i].owner = &a->script;
+        a->script.subs[i].base = (char *)a->script.base;
     }
-    a->script.strs = 0;
+    a->script.exitCode = 0;
     a->actions = (int *)(a->script.base + ((int *)a->script.base)[0]);
     a->f93C = (int)a->script.base + ((int *)a->script.base)[1];
     a->rules = (void *)(a->script.base + ((int *)a->script.base)[2]);

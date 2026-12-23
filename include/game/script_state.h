@@ -1,37 +1,38 @@
 #ifndef GAME_SCRIPT_STATE_H
 #define GAME_SCRIPT_STATE_H
 
-#include "game/vec.h"
+typedef struct Script Script;
 
-typedef struct ScriptFile {
-    int code;
-    int strs;
-} ScriptFile;
-
-typedef struct Script {
-    int state;
-    int stackSize;
-    int *pc;
-    char *strs;
-    int f10;
-    int f14;
-    int f18;
-    char pad1C[0x44 - 0x1C];
+struct Script {
+    unsigned int flags;
+    int speed;
+    union {
+        int *pc;
+        char *str;
+    };
+    int *exitCode;
+    int *f10;
+    int *frameCode;
+    int depth;
+    int *stack[10];
     char *base;
-    int f48;
-    int f4C;
-    int regs[10];
-    int childCount;
-    struct Script *children;
-    ScriptFile *file;
-    int f84;
-    int f88;
+    int varCount;
+    int *vars;
+    int regs[6];
+    int wait;
+    int timer;
+    int res;
+    int res2;
+    int subCount;
+    Script *subs;
+    void *file;
+    int taskCount;
+    void *tasks;
     char pad8C[0x4];
-    Mat4 mtx;
+    float mtx[16];
     int fD0;
-    void *owner;
-    int fD8;
-    int fDC;
-} Script;
+    Script *owner;
+    char padD8[0x8];
+};
 
 #endif

@@ -1,5 +1,5 @@
-typedef struct Script Script;
-struct Script { char p0[8]; int *pc; char pC[0x70 - 0xC]; int res; int res2; };
+#include "game/script.h"
+
 typedef struct Task { char p[0x140]; } Task;
 void ScriptTask_Init(Task *t);
 typedef struct GameState GameState;
@@ -10,8 +10,6 @@ GameState g_GameState;
 Cam *D_08A27468;
 char D_08A1DDA8[1];
 void *Mem_New(int);
-int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 unsigned int strlen(const char *);
 int sprintf(char *, const char *, ...);
 int ScriptTask_LoadFile(Task *, char *);

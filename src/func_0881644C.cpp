@@ -1,16 +1,16 @@
 #include "game/vec.h"
 #include "game/actor.h"
+#include "game/script.h"
 struct __attribute__((aligned(16))) Mat { Vec3WA x, y, z, w; };
 
 struct Node { Actor *a; Node *next; };
 struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 struct State { int f0, f4; };
-struct Scr { int f0, f4, f8; };
 extern "C" {
 extern Group g_ActorMgr[4]; extern State g_GameState;
 int Field_HasFlag(int); int func_08805724(void); int func_088160FC(Actor *); void func_088FCF98(ActorModel *, int, Mat *); void Actor_GetPos(Actor *, Vec3WA *);
 int func_088F4128(Vec3WA *, Vec3WA *, float, float, float *); int func_0882171C(Actor *, int); int func_08821E64(int); void func_08968714(Actor *, Actor *, int, int, float);
-Scr *func_0896852C(void); void Script_PrepareSub(Scr *, int); void Script_RunAt(Scr *, int); void Actor_SetPosVec(Actor *, Vec3WA *);
+Script *func_0896852C(void);   void Actor_SetPosVec(Actor *, Vec3WA *);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
 }
 inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -104,10 +104,10 @@ extern "C" void func_0881644C(void)
                     if (b->f48 & 8)
                         continue;
                     if (b->f1BCC != -1 && a->kind == 0) {
-                        Scr *s = func_0896852C();
+                        Script *s = func_0896852C();
                         if (s) {
                             Script_PrepareSub(s, b->f1BCC);
-                            Script_RunAt(s, s->f8);
+                            Script_RunAt(s, s->pc);
                         }
                     }
                     float wa = a->settings->f4, wb = b->settings->f4;

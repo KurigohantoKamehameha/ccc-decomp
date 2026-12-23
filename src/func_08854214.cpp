@@ -1,3 +1,5 @@
+#include "game/script.h"
+
 extern "C" { void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0B8(int *); void List_ClearNoFail_0899F178(int *); void List_ClearNoFail_0899F238(int *); void List_ClearNoFail_0899F298(int *); void List_ClearNoFail_0899F2F8(int *); void List_ClearNoFail_0899F358(int *); void List_ClearNoFail_0899F3B8(int *); void List_ClearNoFail_0899F598(int *); void List_ClearNoFail_0899F5F8(int *); void List_ClearNoFail_0899F658(int *); void List_ClearNoFail_0899F6B8(int *); void List_ClearNoFail_0899F7D8(int *); void List_ClearNoFail_0899F898(int *); void List_ClearNoFail_0899F8F8(int *); void List_ClearNoFail_0899F958(int *); void List_ClearNoFail_0899F9B8(int *); void List_ClearNoFail_0899FA18(int *); }
 struct Unit { char _0[0x11D8]; int e[28]; };
 inline void Kill(Unit *u) { List_ClearNoFail_0899F058(&u->e[0]); List_ClearNoFail_0899F0B8(&u->e[1]); List_ClearNoFail_0899F178(&u->e[4]); List_ClearNoFail_0899F298(&u->e[7]); List_ClearNoFail_0899F2F8(&u->e[8]); List_ClearNoFail_0899F358(&u->e[9]); List_ClearNoFail_0899F3B8(&u->e[10]); List_ClearNoFail_0899F5F8(&u->e[16]); List_ClearNoFail_0899F658(&u->e[17]); List_ClearNoFail_0899F6B8(&u->e[18]); List_ClearNoFail_0899F7D8(&u->e[21]); List_ClearNoFail_0899F598(&u->e[15]); List_ClearNoFail_0899F238(&u->e[6]); List_ClearNoFail_0899F898(&u->e[23]); List_ClearNoFail_0899F8F8(&u->e[24]); List_ClearNoFail_0899F958(&u->e[25]); List_ClearNoFail_0899F9B8(&u->e[26]); List_ClearNoFail_0899FA18(&u->e[27]); }
@@ -11,7 +13,7 @@ struct S { char pad0[0x34]; unsigned char f34; char pad35[0x1B]; int f50; char p
 extern "C" { extern Bt *g_Battle; extern Snd *g_Sound; extern Mg *D_08A27468; extern Eff *D_08A286B8;
 void func_0883FAFC(void); void BattleEffect_Open(int *); void func_0883C950(void); void func_0883C97C(void); int func_0883C9A8(void); void func_0883C9E4(void); void Battle_Enter(S *); int func_0883CA3C(void); void BattleEffect_UpdateCurrentLoad(void);
 int func_08912D28(Snd *, int); void Sound_PlayVoice(Snd *, int, int, int, int, int); void func_0885A218(int *); void func_0882FBE0(Mg *, int, int); void func_0882D470(Mg *, int); void func_08838408(S *); void func_08858F8C(Eff *); int func_0883CD00(void);
-int func_088E2CBC(void); int func_0883CC1C(int); void func_0884AC7C(int); void Script_Update(int *, int); void func_0884B664(int); void func_08840E80(Unit *); void func_0885368C(S *); void func_0883E3B0(S *); void func_08853C54(S *); void func_0884F8E4(S *); void func_088575F0(int *);
+int func_088E2CBC(void); int func_0883CC1C(int); void func_0884AC7C(int); void func_0884B664(int); void func_08840E80(Unit *); void func_0885368C(S *); void func_0883E3B0(S *); void func_08853C54(S *); void func_0884F8E4(S *); void func_088575F0(int *);
 void func_0882D884(Mg *, int); void func_0882D8A0(Mg *, int); void func_0882E180(Mg *); void func_08869624(Unit *, int, int, int, int); void func_08845964(Unit *); }
 struct Step { Unit *const *p; int i; Step(Unit *const *a, int b) : i(b) { p = a; } };
 inline void KillAll(S *s)
@@ -67,7 +69,7 @@ extern "C" void func_08854214(S *s)
             if (!s->f34 && v != 3 && !func_088E2CBC()) { v = func_0883CC1C(v); if (v) func_0884AC7C(v); }
             return;
         }
-        Script_Update(s->fE0, 1);
+        Script_Update((Script *)s->fE0, 1);
         if (v != 3) { int t = func_0883CC1C(v); if (t) func_0884B664(t); }
         for (int i = 0; i < 4; i++) if (s->fF4.Has(i)) func_08840E80(s->fF4.At(i));
         if (s->fDC == 5) func_0885368C(s);

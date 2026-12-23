@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/script.h"
 #include "game/vec.h"
 
 struct EntryE0 {
@@ -127,7 +128,7 @@ struct Obj8E0 *func_088E0174(struct Obj8E0 *a0, int a1, int a2, struct Vec3W *a3
             o->f7C[i].f10 = 0;
             o->f7C[i].f04 = 0x100;
         }
-        { void *p4c = subs + 2; o->f48 = 8; o->f4C = p4c; } Script_PrepareSub(o, ((void **)(o->f44 + 0xC))[a2]);
+        { void *p4c = subs + 2; o->f48 = 8; o->f4C = p4c; } Script_PrepareSub((Script *)o, (int)((void **)(o->f44 + 0xC))[a2]);
         if (!(t2 & 2)) {
             o->f230 = o;
             DList_InsertAfter(&a0->f230, &o->f230);

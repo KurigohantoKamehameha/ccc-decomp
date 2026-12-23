@@ -1,12 +1,5 @@
-struct Slot {
-    char pad00[0x14];
-    int f14;
-    char pad18[0x38];
-    int f50;
-    char pad54[0x2C];
-    void *f80;
-    char pad84[0x5C];
-};
+#include "game/script.h"
+
 struct FieldObj {
     char pad00[0xEC];
     unsigned int fEC;
@@ -21,10 +14,10 @@ struct GameState {
     unsigned int flags;
 };
 extern struct GameState g_GameState;
-extern struct Slot D_08B65670[0x20];
+extern Script D_08B65670[0x20];
 extern char *g_FieldObjLists[4];
 int func_08968354(int);
-void Script_RunAt(struct Slot *, int);
+
 void func_088DF550(struct FieldObj *);
 void func_088DD670(void) {
     int i, j, k;
@@ -35,10 +28,10 @@ void func_088DD670(void) {
         return;
     }
     for (i = 0; i < 0x20; i++) {
-        struct Slot *s = &D_08B65670[i];
-        if (s->f80) {
-            D_08B65670[i].f50 = 0;
-            Script_RunAt(&D_08B65670[i], D_08B65670[i].f14);
+        Script *s = &D_08B65670[i];
+        if (s->file) {
+            D_08B65670[i].regs[0] = 0;
+            Script_RunAt(&D_08B65670[i], D_08B65670[i].frameCode);
         }
     }
     for (j = 0; j < 4; j++) {
@@ -54,10 +47,10 @@ void func_088DD670(void) {
         }
     }
     for (k = 0; k < 0x20; k++) {
-        struct Slot *s = &D_08B65670[k];
-        if (s->f80) {
-            D_08B65670[k].f50 = 1;
-            Script_RunAt(&D_08B65670[k], D_08B65670[k].f14);
+        Script *s = &D_08B65670[k];
+        if (s->file) {
+            D_08B65670[k].regs[0] = 1;
+            Script_RunAt(&D_08B65670[k], D_08B65670[k].frameCode);
         }
     }
 }

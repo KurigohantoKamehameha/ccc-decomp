@@ -1,6 +1,5 @@
-struct Script { char p0[8]; int *pc; char pC[0x70 - 0xC]; int res; int res2; };
-extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
+#include "game/script.h"
+
 extern "C" int rand(void);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" int *ScriptOp_Memory(Script *s)

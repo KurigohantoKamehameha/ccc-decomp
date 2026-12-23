@@ -1,7 +1,5 @@
 #include "game/vec.h"
-
-typedef struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x70 - 0xC]; int res; int res2; char p78[0xD4 - 0x78]; struct Ctx *ctx; } Script;
-typedef struct Ctx { char p[0x4C]; int *vars; } Ctx;
+#include "game/script.h"
 typedef struct Sub7C { char p[8]; int f8; } Sub7C;
 typedef struct Obj1128 { char p[0x7C]; Sub7C *f7C; } Obj1128;
 typedef struct Unit { int f0; struct Unit *f4; struct Unit *f8; char pC[4]; void *f10; int f14; char p18[0x30 - 0x18]; Vec3WA f30; char p40[0xD0 - 0x40]; Vec3WA fD0; char pE0[0x10C - 0xE0]; unsigned int f10C; char p110[0x1128 - 0x110]; Obj1128 *f1128; } Unit;
@@ -10,10 +8,6 @@ typedef struct Battle { char p[0xF4]; Unit *units[4]; Side sides[2]; } Battle;
 typedef struct { char p[0x14]; int f14; } Actor;
 extern void *D_08A27468;
 extern char D_08A1ED28[1], D_08A1ED3C[1];
-extern "C" int Script_Arg(Script *s, int a);
-extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
-extern "C" int *Script_ReadOperand(Script *s, int *pc, int **a);
 extern "C" unsigned int strlen(const char *s);
 extern "C" void *memset(void *p, int c, unsigned int n);
 extern "C" int sprintf(char *b, const char *f, ...);
@@ -113,7 +107,7 @@ extern "C" int *ScriptOp_14(Script *s)
     int *e;
     int *f;
     int *g;
-    int idx = s->ctx->vars ? *s->ctx->vars : 0;
+    int idx = s->owner->vars ? *s->owner->vars : 0;
     Unit *u = 0;
     Battle *bt = Battle_Get();
     if (bt) u = UnitAt(bt, idx);

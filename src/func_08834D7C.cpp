@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/script.h"
 extern "C" {
 
 typedef struct C C;
@@ -22,7 +23,7 @@ struct S
 extern void func_08834D7C(struct S *s, int i)
 {
   int *new_var;
-  Script_PrepareSub(s->b, (new_var = s->b->c->a)[i]);
+  Script_PrepareSub((Script *)s->b, (new_var = s->b->c->a)[i]);
 }
 
 }

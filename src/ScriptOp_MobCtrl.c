@@ -1,9 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/script.h"
 typedef struct Mob { unsigned int flags; char p4[0x10]; int f14; char p18[4]; int *f1C; char p20[4]; int f24; } Mob;
 typedef struct { char p0[4]; int f4; char p8[0x14]; void *f1C; char p20[4]; Mob *mob; char tail[480 - 0x28]; } Row;
-typedef struct { char p[0x88]; Row *rows; } Ctx;
-typedef struct Script { char p0[8]; int *pc; char pC[0x70 - 0xC]; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; } Script;
 typedef struct { char p[0x84]; int f84; } Res;
 unsigned int strlen(const char *s);
 void func_088E5DB4(Mob *m, int v);
@@ -28,17 +27,17 @@ int *ScriptOp_MobCtrl(Script *s)
     case 2: {
         int i = Script_Arg(s, s->pc[1]);
         int v = Script_Arg(s, s->pc[2]);
-        Res *r = (Res *)s->ctx->rows[i].f1C;
-        s->ctx->rows[i].mob = Mob_CreateOrFail(v, r, r->f84, 0, 0);
+        Res *r = (Res *)((Row *)s->owner->tasks)[i].f1C;
+        ((Row *)s->owner->tasks)[i].mob = Mob_CreateOrFail(v, r, r->f84, 0, 0);
         s->pc += 3;
         break;
     }
     case 3: {
         int i = Script_Arg(s, s->pc[1]);
-        Mob *m = s->ctx->rows[i].mob;
+        Mob *m = ((Row *)s->owner->tasks)[i].mob;
         if (m) {
             Mob_Delete(m);
-            s->ctx->rows[i].mob = 0;
+            ((Row *)s->owner->tasks)[i].mob = 0;
         }
         s->pc += 2;
         break;
@@ -47,7 +46,7 @@ int *ScriptOp_MobCtrl(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int j = Script_Arg(s, s->pc[2]);
         int v = Script_Arg(s, s->pc[3]);
-        s->ctx->rows[i].mob->f1C[j] = v;
+        ((Row *)s->owner->tasks)[i].mob->f1C[j] = v;
         s->pc += 4;
         break;
     }
@@ -55,7 +54,7 @@ int *ScriptOp_MobCtrl(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
         int on = Script_Arg(s, s->pc[3]);
-        Mob *m = s->ctx->rows[i].mob;
+        Mob *m = ((Row *)s->owner->tasks)[i].mob;
         Mob_Play(m, -1, a, 0);
         if (on) m->flags |= 1;
         else m->flags &= ~1;
@@ -64,7 +63,7 @@ int *ScriptOp_MobCtrl(Script *s)
     }
     case 6: {
         int i = Script_Arg(s, s->pc[1]);
-        Row *r = &s->ctx->rows[i];
+        Row *r = &((Row *)s->owner->tasks)[i];
         Mob *m = r->mob;
         if (r->f4 == -1) {
             s->pc += 2;
@@ -77,34 +76,34 @@ int *ScriptOp_MobCtrl(Script *s)
     case 7: {
         int i = Script_Arg(s, s->pc[1]);
         unsigned int v = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].mob->flags |= v;
+        ((Row *)s->owner->tasks)[i].mob->flags |= v;
         s->pc += 3;
         break;
     }
     case 8: {
         int i = Script_Arg(s, s->pc[1]);
         unsigned int v = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].mob->flags &= ~v;
+        ((Row *)s->owner->tasks)[i].mob->flags &= ~v;
         s->pc += 3;
         break;
     }
     case 9: {
         int i = Script_Arg(s, s->pc[1]);
         int v = Script_Arg(s, s->pc[2]);
-        func_088E5DB4(s->ctx->rows[i].mob, v);
+        func_088E5DB4(((Row *)s->owner->tasks)[i].mob, v);
         s->pc += 3;
         break;
     }
     case 10: {
         int i = Script_Arg(s, s->pc[1]);
         int v = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].mob->f24 = v;
+        ((Row *)s->owner->tasks)[i].mob->f24 = v;
         s->pc += 3;
         break;
     }
     case 11: {
         int i = Script_Arg(s, s->pc[1]);
-        Mob *m = s->ctx->rows[i].mob;
+        Mob *m = ((Row *)s->owner->tasks)[i].mob;
         s->res = 1;
         s->res2 = 1;
         if (!(m->flags & 1) && !(m->flags & 2)) {
@@ -118,7 +117,7 @@ int *ScriptOp_MobCtrl(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
         int on = Script_Arg(s, s->pc[3]);
-        Mob *m = s->ctx->rows[i].mob;
+        Mob *m = ((Row *)s->owner->tasks)[i].mob;
         if (m->f14 != a) {
             Mob_Play(m, -1, a, 0);
             if (on) m->flags |= 1;

@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/script.h"
 struct AI { float f0, f4, f8, fC; int f10; int f14; float f18; char p1C[0x28 - 0x1C]; int f28; int f2C; int f30; char p34[0x3C - 0x34]; float f3C; };
 struct Wp { char p[0x14]; float f14; };
 struct Act {
@@ -43,14 +43,11 @@ struct Act {
 };
 struct Obj { char p[0x170]; Vec3WA pos; };
 struct Node { void *data; Node *next; };
-struct Ctx { char p[4]; int dt; };
-struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x68 - 0xC]; int f68; int f6C; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; };
 struct Cam { char p0[0xC]; Act *player; };
 extern "C" Cam D_08B5D290;
 extern "C" char *D_08A27468;
 struct AMgr { char pad[0x2520]; Node list; };
 extern "C" AMgr g_ActorMgr;
-extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
 extern "C" unsigned int strlen(const char *);
 extern "C" int strcmp(const char *, const char *);
 extern "C" int rand(void);
@@ -759,20 +756,20 @@ extern "C" int *ScriptOp_19(Script *s)
         break;
     }
     case 25:
-        if (0 != s->f68) {
-            s->f6C = s->f6C + s->ctx->dt;
-            if (s->f6C < s->f68) {
+        if (0 != s->wait) {
+            s->timer = s->timer + s->owner->speed;
+            if (s->timer < s->wait) {
                 return 0;
             }
-            s->f6C = 0;
-            s->f68 = 0;
+            s->timer = 0;
+            s->wait = 0;
             func_0880BAA8(A, 2, -0xDFDF01, -0x69696A, 0x3C);
             s->pc += 1;
         } else {
-            s->f6C = 0;
-            s->f68 = A->ai->f14 << 8;
+            s->timer = 0;
+            s->wait = A->ai->f14 << 8;
             func_0880BAA8(A, 2, -0x69696A, -0xDFDF01, A->ai->f14 + 1);
-            if (s->f68) {
+            if (s->wait) {
                 return 0;
             }
             s->pc = s->pc + 1;
@@ -883,7 +880,7 @@ extern "C" int *ScriptOp_19(Script *s)
         for (n = g_ActorMgr.list.next; n != &g_ActorMgr.list; n = n->next) {
             void *o = n->data;
             float d;
-            if (strcmp((char *)o + 0x990, s->str + 4) != 0 || !func_0882171C(o, 0)) continue;
+            if (strcmp((char *)o + 0x990, (char *)s->pc + 4) != 0 || !func_0882171C(o, 0)) continue;
             Actor_GetPos(o, &q);
             int k = func_08918F5C(func_089617B4(), &p, &q);
             if (k == -1 || k < 4) { Vec3WA u; Vec3WA *pu = &u; SubTo(u, p, q); t = u; d = Len(t); }
@@ -893,7 +890,7 @@ extern "C" int *ScriptOp_19(Script *s)
         if (best) { Actor_GetPos(best, &pl->tgt); s->res2 = s->res = 1; }
         else { SETFAR(pl->tgt); }
         int n_;
-        s->pc = (int *)((char *)s->pc + (((((n_ = strlen(s->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        s->pc = (int *)((char *)s->pc + (((((n_ = strlen((char *)s->pc + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
         break;
     }
     case 42: {

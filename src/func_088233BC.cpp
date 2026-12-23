@@ -30,7 +30,7 @@ extern "C" void func_088233BC(Actor *a)
     char *view = cam->f50;
     if (a->stateFlags & 0x2000)
         return;
-    float dt = a->script.stackSize * 0.00390625f;
+    float dt = a->script.speed * 0.00390625f;
     if (!a->kind) {
         int use = 1;
         if (cam->f3D8 < 2) {

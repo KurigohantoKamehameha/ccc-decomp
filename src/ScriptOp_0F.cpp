@@ -1,6 +1,5 @@
 #include "game/vec.h"
-
-struct Script { char p0[8]; union { int *pc; char *str; }; };
+#include "game/script.h"
 struct Obj {
     char p0[9]; unsigned char f9; char pA[0x80 - 0xA]; void *f80; char p84[0x10C - 0x84]; float f10C; char p110[0x145 - 0x110]; bool f145; char p146[0x1C0 - 0x146]; unsigned char f1C0, f1C1, f1C2, f1C3;
     void SetF9(bool v) { f9 = v; }
@@ -9,8 +8,6 @@ struct Obj {
     void SetF1C2(bool v) { f1C2 = v; }
     void SetF1C3(bool v) { f1C3 = v; }
 };
-extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 extern "C" unsigned int strlen(const char *s);
 extern "C" void func_088FB1C4(Obj *o, int v);
 extern "C" void func_088FBCA8(Obj *o);

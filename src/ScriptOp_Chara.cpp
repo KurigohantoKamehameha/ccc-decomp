@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/script.h"
 extern "C" float sceVfpuScalarAtan2(float, float);
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3(const V3 &o) : x(o.x), y(o.y), z(o.z) {} } __attribute__((aligned(16)));
 struct Actor { char p0[0xC]; int slot; char p10[4]; int f14; int f18; unsigned int flags; unsigned int f20; int f24; int f28; int f2C; char p30[4]; int f34; char p38[4]; unsigned int f3C; unsigned int f40; char p44[8]; unsigned int f4C; char p50[0x70 - 0x50]; int f70; int f74; int f78; char p7C[0xE4 - 0x7C]; int fE4; char pE8[0x220 - 0xE8]; V3 f220; float f230, f234, f238; char p23C[0x340 - 0x23C]; int f340; char p344[0x350 - 0x344]; float f350, f354, f358; char p35C[4]; float f360; char p364[0x3AC - 0x364]; int f3AC; float f3B0; char p3B4[0x3EC - 0x3B4]; int f3EC; char f3F0[0x8DC - 0x3F0]; unsigned int *f8DC; char p8E0[8]; void *f8E8; char p8EC[0x930 - 0x8EC]; Actor *partner; Actor *owner; char p938[0x958 - 0x938]; int state; char p95C[0xA00 - 0x95C]; int fA00; char pA04[0xA20 - 0xA04]; V3 fA20; char pA2C[0xA80 - 0xA30]; unsigned int fA80; char pA84[0xAD0 - 0xA84]; unsigned char bAD0; char pAD1[0x1BCC - 0xAD1]; int f1BCC; char p1BD0[0x1BD8 - 0x1BD0]; float f1BD8; char p1BDC[0x1BE2 - 0x1BDC]; unsigned char b1BE2; };
@@ -10,11 +10,9 @@ struct ActorMgr { char p[0x910]; AList lists[4]; };
 struct Spawn { float pos[3]; char pC[8]; float rot; };
 struct Save { char p0[8]; int f8; int fC; char p10[0x24 - 0x10]; int charaId; int f28; char p2C[0x38 - 0x2C]; int f38; int f3C; char p40[0xCC4 - 0x40]; union { char fCC4[0xEA0 - 0xCC4]; struct { short hCC4; short hCC6; }; }; float pos[3]; float rot; char fEB0[4]; };
 struct GameState { int f0; unsigned int flags; char p8[8]; int f10; };
-struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x70 - 0xC]; Actor *actor; Actor *actor2; };
 extern "C" {
 extern Save g_Save;
 extern GameState g_GameState;
-int *Script_ReadOperand(Script *, int *, int **);
 int func_08820D2C(int *);
 int func_089250B8(int);
 int func_08823EF8(int);
@@ -206,8 +204,6 @@ Actor *Actor_TurnTowardPosition(Actor *, V3 *, float);
 int func_0880A730(Actor *);
 void Actor_SetRotationVec(Actor *, V3 *);
 void func_0881FCA0(Actor *);
-int *Script_ReadOpOperand(Script *, int *, int **);
-int *Script_ReadOpOperands2(Script *, int *, int **, int **);
 Actor *Actor_FindByKind(int);
 Actor *func_08821A4C(const char *);
 Actor *func_08821B30(const char *);
@@ -229,8 +225,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 0: {
         Actor *act = func_08821A4C((const char *)(pc + 1));
         pc = s->pc;
-        s->actor = act;
-        s->actor2 = act;
+        s->res = (int)act;
+        s->res2 = (int)act;
         int n = strlen((const char *)(pc + 1)) + 1;
         pc += ((n + 3) & ~3) / 4 + 1;
         s->pc = pc;
@@ -239,8 +235,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 1: {
         Actor *act = func_08821B30((const char *)(pc + 1));
         pc = s->pc;
-        s->actor = act;
-        s->actor2 = act;
+        s->res = (int)act;
+        s->res2 = (int)act;
         int n = strlen((const char *)(pc + 1)) + 1;
         pc += ((n + 3) & ~3) / 4 + 1;
         s->pc = pc;
@@ -250,8 +246,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOpOperand(s, pc, &a);
         int ol2626 = *a;
         Actor *act = Actor_FindByKind(ol2626);
-        s->actor = act;
-        s->actor2 = act;
+        s->res = (int)act;
+        s->res2 = (int)act;
         break;
     }
     case 3: {
@@ -326,8 +322,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 14: {
         Actor *act = Actor_FindByName((const char *)(pc + 1));
         pc = s->pc;
-        s->actor = act;
-        s->actor2 = act;
+        s->res = (int)act;
+        s->res2 = (int)act;
         int n = strlen((const char *)(pc + 1)) + 1;
         pc += ((n + 3) & ~3) / 4 + 1;
         s->pc = pc;
@@ -344,14 +340,14 @@ extern "C" int *ScriptOp_Chara(Script *s)
         SKIP_STR(s->pc);
         to = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        s->actor = 0;
-        s->actor2 = 0;
+        s->res = 0;
+        s->res2 = 0;
         if (to && from) {
             Actor_GetPos(to, &pos);
             Actor *r;
             r = Actor_TurnTowardPosition(from, &pos, *zzazd);
-            s->actor = r;
-            s->actor2 = r;
+            s->res = (int)r;
+            s->res2 = (int)r;
         }
         break;
     }
@@ -553,16 +549,16 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOpOperands2(s, pc, &a, (int **)&t);
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        s->actor = 0;
-        s->actor2 = 0;
+        s->res = 0;
+        s->res2 = 0;
         if (!act) break;
         void *spawn = func_08961778();
         if (spawn == 0) break;
         Spawn *sp = func_088F5B60(spawn, *a);
         if (!sp) break;
         Actor *r = func_0880A468(act, sp->rot, *t);
-        s->actor = r;
-        s->actor2 = r;
+        s->res = (int)r;
+        s->res2 = (int)r;
         break;
     }
     case 22:
@@ -654,11 +650,11 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 V3 *pk_pos = &pos;
                 Actor_GetPos(act, &pos);
                 int d = func_08918F5C(func_089617B4(), &pos, e->f4) - *b;
-                s->actor = (Actor *)d;
-                s->actor2 = (Actor *)d;
+                s->res = d;
+                s->res2 = d;
             } else {
-                s->actor = (Actor *)99999;
-                s->actor2 = (Actor *)99999;
+                s->res = 99999;
+                s->res2 = 99999;
             }
         }
         SKIP_STR(s->pc);
@@ -925,13 +921,13 @@ extern "C" int *ScriptOp_Chara(Script *s)
         azazdiff = 0;
         pa = d;
         azazdiff = func_08919A74(sceVfpuScalarAtan2(pa.x, pa.z), tgt->f234);
-        s->actor = 0;
-        s->actor2 = 0;
+        s->res = 0;
+        s->res2 = 0;
         if (fabs(azazdiff) > 1.0471976f) {
             Actor *r;
             r = Actor_TurnTowardPosition(tgt, (V3 *)&pb, *aaat);
-            s->actor = r;
-            s->actor2 = r;
+            s->res = (int)r;
+            s->res2 = (int)r;
         }
         break;
     }
@@ -1124,14 +1120,14 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
         Pt *m = func_088DB2E4(func_0895BB08());
-        s->actor = 0;
-        s->actor2 = 0;
+        s->res = 0;
+        s->res2 = 0;
         if (!m || !act) {
             break;
         }
         Actor *r = Actor_TurnTowardPosition(act, m->pos, *t);
-        s->actor = r;
-        s->actor2 = r;
+        s->res = (int)r;
+        s->res2 = (int)r;
         break;
     }
     case 83: {
@@ -1248,12 +1244,12 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOpOperands2(s, pc, (int **)&t1, (int **)&zt2);
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        s->actor = 0;
-        s->actor2 = 0;
+        s->res = 0;
+        s->res2 = 0;
         if (!act) break;
         Actor *r = func_0880A468(act, *t1 * 0.017453292f, *zt2);
-        s->actor = r;
-        s->actor2 = r;
+        s->res = (int)r;
+        s->res2 = (int)r;
         break;
     }
     case 91: {
@@ -1280,12 +1276,12 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOpOperands2(s, pc, (int **)&t1, (int **)&zt2);
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        s->actor = 0;
-        s->actor2 = 0;
+        s->res = 0;
+        s->res2 = 0;
         if (!act) break;
         Actor *r = func_0880A468(act, Actor_GetYaw(act) + *t1 * 0.017453292f, *zt2);
-        s->actor = r;
-        s->actor2 = r;
+        s->res = (int)r;
+        s->res2 = (int)r;
         break;
     }
     case 93: {
@@ -1296,8 +1292,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
         SKIP_STR(s->pc);
         void *spawn;
         spawn = func_08961778();
-        s->actor = 0;
-        s->actor2 = 0;
+        s->res = 0;
+        s->res2 = 0;
         if (!spawn || !act) {
             break;
         }
@@ -1313,8 +1309,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
         }
         Actor *r;
         r = Actor_TurnTowardPosition(act, (V3 *)sp->pos, *t);
-        s->actor = r;
-        s->actor2 = r;
+        s->res = (int)r;
+        s->res2 = (int)r;
         break;
     }
     case 94: {
@@ -1407,8 +1403,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     case 108: {
         Actor *r = func_08821E98();
-        s->actor = r;
-        s->actor2 = r;
+        s->res = (int)r;
+        s->res2 = (int)r;
         s->pc += 1;
         break;
     }
@@ -2524,8 +2520,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int r = 0;
         Actor *x = (Actor *)Actor_FindById(g_Save.f8);
         if (x && x->f2C == 0x18) r = 1;
-        s->actor = (Actor *)r;
-        s->actor2 = (Actor *)r;
+        s->res = (int)r;
+        s->res2 = (int)r;
         s->pc += 1;
         break;
     }

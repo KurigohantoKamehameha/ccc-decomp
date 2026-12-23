@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/script.h"
 struct __attribute__((aligned(16))) VA { float x, y, z; VA(float a, float b, float c) : x(a), y(b), z(c) {} VA(const VA &o) : x(o.x), y(o.y), z(o.z) {} };
 struct R {
     unsigned int f0;
@@ -60,15 +60,10 @@ struct Ent { short used; short id; char p[0x10]; };
 struct Tb { char p[0x4C]; FO **list; char p50[0xE0 - 0x50]; };
 struct Cm { char p[0x330]; float x, y, z; char p33C[0x3BC - 0x33C]; int kind; };
 struct Cam { char p0[0xC]; FO *player; char p10[8]; FO *obj; unsigned int flags; Vec3WA pos; Vec3WA rot; };
-struct Ctx { char p[0x4C]; R **list; };
-struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x44 - 0xC]; char *base; char p48[0x70 - 0x48]; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; };
 extern "C" Cam D_08B5D290;
 extern "C" Cm *D_08A27468;
 extern "C" Tb D_08B65670[1];
 extern "C" int g_FieldObjLists[1];
-extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
-extern "C" int *Script_ReadOperand(Script *s, int *pc, int **a);
 extern "C" unsigned int strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strstr(const char *, const char *);
@@ -206,19 +201,19 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         Vec3WA *ps = &sc;
         if (func_088DD940(-1, (const char *)(p + 6), &au0, &au1)) {
             o = func_088E0174(g_FieldObjLists[*a], au0, au1, &pos, ps, &rot, 0, 0);
-            strcpy(o->name, s->str + 0x18);
+            strcpy(o->name, (char *)s->pc + 0x18);
         } else if (func_08961778()) {
             int i;
             int n = func_088F5A40(func_08961778());
             for (i = 0; i < n; i++) {
-                if (strstr(func_088F5A88(func_08961778(), i), s->str + 0x18)) break;
+                if (strstr(func_088F5A88(func_08961778(), i), (char *)s->pc + 0x18)) break;
             }
             if (i != n) {
                 void **l = func_0896182C();
                 if (l && *l) {
                     o = func_088E0174(g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0, func_088DE608(((void **)*l)[i]));
                     func_08961680(o, i);
-                    strcpy(o->name, s->str + 0x18);
+                    strcpy(o->name, (char *)s->pc + 0x18);
                     FieldObj_IsBarrier(o);
                 }
             }
@@ -226,7 +221,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         if (o) o->fF4 = *b;
         s->res2 = s->res = (int)o;
         int n;
-        s->pc = (int *)((char *)s->pc + (((((n = strlen(s->str + 0x18) + 1) + 3) & ~3) / 4) * sizeof(int) + 6 * sizeof(int)));
+        s->pc = (int *)((char *)s->pc + (((((n = strlen((char *)s->pc + 0x18) + 1) + 3) & ~3) / 4) * sizeof(int) + 6 * sizeof(int)));
         break;
     }
     case 4: {
@@ -767,7 +762,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         break;
     case 53: {
         R *r = 0;
-        if (s->pc[1] > 1 && s->pc[1] == 3) r = s->ctx->list[s->pc[2]];
+        if (s->pc[1] > 1 && s->pc[1] == 3) r = ((R **)s->owner->vars)[s->pc[2]];
         if (r) {
             float d = 0.0f;
             if (s->pc[3] < 2 && s->pc[3] >= 0) d = ((float *)s->pc)[4];
@@ -878,7 +873,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         }
         s->pc += 3;
         int n;
-        s->pc = (int *)((char *)s->pc + (((((n = strlen(s->str) + 1) + 3) & ~3) / 4) * sizeof(int)));
+        s->pc = (int *)((char *)s->pc + (((((n = strlen((char *)s->pc) + 1) + 3) & ~3) / 4) * sizeof(int)));
         break;
     }
     case 64:

@@ -1,5 +1,5 @@
 #include "game/save.h"
-typedef struct Script { char pad0[8]; int *pc; } Script;
+#include "game/script.h"
 void *func_08957470(void);
 void func_0895748C(void *p);
 int *ScriptOp_0C(Script *s)

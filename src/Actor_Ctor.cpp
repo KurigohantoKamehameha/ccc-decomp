@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/script.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -31,8 +32,8 @@ void *Actor_Ctor(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xF4) = -1;
     M2C_FIELD(arg0, s32 *, 0xF8) = 0;
     M2C_FIELD(arg0, s32 *, 0xFC) = 0;
-    Script_Init(((void *)((s8 *)arg0 + 0x100)));
-    Script_Init(((void *)((s8 *)arg0 + 0x260)));
+    Script_Init((Script *)(((void *)((s8 *)arg0 + 0x100))));
+    Script_Init((Script *)(((void *)((s8 *)arg0 + 0x260))));
     func_088FB184(((void *)((s8 *)arg0 + 0x3F0)));
     func_088130A0(((void *)((s8 *)arg0 + 0x620)));
     func_0881051C(((void *)((s8 *)arg0 + 0x630)));

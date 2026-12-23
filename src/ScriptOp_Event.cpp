@@ -1,10 +1,9 @@
 #include "game/vec.h"
-
+#include "game/script.h"
 typedef struct { char p[0x20]; Vec3A pos; } Obj;
 typedef struct { char p[0x14]; int f14; } Anim;
 typedef struct { char p[8]; Anim *f8; } Model;
 typedef struct Actor { char p0[0x14]; int f14; char p18[0x430 - 0x18]; Obj o; char p460[0x8DC - 0x460]; Model *f8DC; char p8E0[0xAA0 - 0x8E0]; int fAA0; } Actor;
-typedef struct Script { char p0[8]; union { int *pc; char *str; } u; } Script;
 typedef struct Node { struct Item *data; struct Node *next; } Node;
 typedef struct Item { char p[0x20]; unsigned int f20; } Item;
 typedef struct { Node head; char rest[0x1C10 - 8]; } List;
@@ -60,7 +59,7 @@ extern "C" void func_088D9168(int *e, unsigned char a);
 extern "C" void func_088D9208(int *e);
 extern "C" void func_088D9174(int *e);
 extern "C" void func_088D92B4(int *e);
-#define SKIP_STR1() do { int n_; s->u.pc = (int *)((char *)s->u.pc + (((((n_ = strlen(s->u.str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int))); } while (0)
+#define SKIP_STR1() do { int n_; s->pc = (int *)((char *)s->pc + (((((n_ = strlen(s->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int))); } while (0)
 extern "C" int *ScriptOp_Event(Script *s)
 {
     int *e;
@@ -69,24 +68,24 @@ extern "C" int *ScriptOp_Event(Script *s)
     int id;
     int *name;
     char buf[256];
-    switch ((s->u.pc[0] >> 8) & 0xFF) {
+    switch ((s->pc[0] >> 8) & 0xFF) {
     case 0:
-        Event_Setup(s->u.pc[1]);
-        s->u.pc += 2;
+        Event_Setup(s->pc[1]);
+        s->pc += 2;
         break;
     case 1:
         if (Event_Get()) return 0;
-        s->u.pc += 1;
+        s->pc += 1;
         break;
     case 2:
         e = Event_Get();
         if (e) {
-            Event_LoadPak(e, s->u.pc + 1);
+            Event_LoadPak(e, s->pc + 1);
             func_08805710(1);
         }
         {
             int n;
-            s->u.pc = (int *)((char *)s->u.pc + (((((n = strlen(s->u.str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+            s->pc = (int *)((char *)s->pc + (((((n = strlen(s->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
         }
         break;
     case 3:
@@ -97,36 +96,36 @@ extern "C" int *ScriptOp_Event(Script *s)
         case 2:
             return 0;
         case 4:
-            s->u.pc += 1;
+            s->pc += 1;
             break;
         }
         break;
     case 4:
         e = Event_Get();
         if (e) func_088D8EE8(e);
-        s->u.pc += 1;
+        s->pc += 1;
         break;
     case 5:
         e = Event_Get();
         if (e) {
             if (!func_088D8F68(e)) return 0;
         }
-        s->u.pc += 1;
+        s->pc += 1;
         break;
     case 6:
         e = Event_Get();
         if (e) func_088D9018(e);
-        s->u.pc += 1;
+        s->pc += 1;
         break;
     case 7: {
-        v = s->u.pc[2];
+        v = s->pc[2];
         e = Event_Get();
         if (e) func_088D8CD8(e, v);
-        s->u.pc += 3;
+        s->pc += 3;
         break;
     }
     case 8: {
-        Actor *a = Actor_FindByName(s->u.pc + 1);
+        Actor *a = Actor_FindByName(s->pc + 1);
         if (a) {
             memset(buf, 0, 0xFF);
             if (a->fAA0 >= 0) sprintf(buf, D_08A1F270, Chara_GetSlot(a->f14), a->fAA0);
@@ -141,7 +140,7 @@ extern "C" int *ScriptOp_Event(Script *s)
         break;
     }
     case 9: {
-        Actor *a = Actor_FindByName(s->u.pc + 1);
+        Actor *a = Actor_FindByName(s->pc + 1);
         if (a) {
             int x = a->f8DC->f8->f14;
             if (x) {
@@ -153,60 +152,60 @@ extern "C" int *ScriptOp_Event(Script *s)
         break;
     }
     case 10: {
-        v = s->u.pc[2];
+        v = s->pc[2];
         e = Event_Get();
         if (e) func_088D8B50(e, v);
-        s->u.pc += 3;
+        s->pc += 3;
         break;
     }
     case 11: {
-        v = s->u.pc[2];
+        v = s->pc[2];
         e = Event_Get();
         if (e) func_088D8C04(e, v);
-        s->u.pc += 3;
+        s->pc += 3;
         break;
     }
     case 12: {
-        Actor *a = Actor_FindByName(s->u.pc + 1);
+        Actor *a = Actor_FindByName(s->pc + 1);
         if (a) func_0881E6F4(a->f14, 0, a->fAA0);
         SKIP_STR1();
         break;
     }
     case 13: {
-        Actor *a = Actor_FindByName(s->u.pc + 1);
+        Actor *a = Actor_FindByName(s->pc + 1);
         if (a) func_0881E7B0(a->f14);
         SKIP_STR1();
         break;
     }
     case 14:
         Event_Get();
-        s->u.pc += 1;
+        s->pc += 1;
         break;
     case 15: {
-        v = s->u.pc[1];
+        v = s->pc[1];
         e = Event_Get();
         if (e) Event_FormatPakName(e, v);
-        s->u.pc += 2;
+        s->pc += 2;
         break;
     }
     case 16: {
-        v = s->u.pc[1];
+        v = s->pc[1];
         e = Event_Get();
         if (e) Event_RequestCharaPak(e, v, 0, -1, 0);
-        s->u.pc += 2;
+        s->pc += 2;
         break;
     }
     case 17: {
-        v = s->u.pc[1];
+        v = s->pc[1];
         e = Event_Get();
         if (e) Event_RequestSakuraPak(e, v);
-        s->u.pc += 2;
+        s->pc += 2;
         break;
     }
     case 18: {
-        int v = s->u.pc[1];
-        s->u.pc += 2;
-        Actor *a = Actor_FindByName(s->u.pc);
+        int v = s->pc[1];
+        s->pc += 2;
+        Actor *a = Actor_FindByName(s->pc);
         e = Event_Get();
         if (e) {
             if (a) {
@@ -234,7 +233,7 @@ extern "C" int *ScriptOp_Event(Script *s)
     }
     case 19:
         {
-            int *p = s->u.pc;
+            int *p = s->pc;
             int x = p[1];
             int y = p[2];
             int z = p[3];
@@ -242,11 +241,11 @@ extern "C" int *ScriptOp_Event(Script *s)
             g_GameState.f54 = y;
             g_GameState.f58 = z;
         }
-        s->u.pc += 4;
+        s->pc += 4;
         break;
     case 20:
         {
-            int *p = s->u.pc;
+            int *p = s->pc;
             int x = p[1];
             float y = ((float *)p)[2];
             int z = p[3];
@@ -254,11 +253,11 @@ extern "C" int *ScriptOp_Event(Script *s)
             g_GameState.f48 = (int)y;
             g_GameState.f4C = z;
         }
-        s->u.pc += 4;
+        s->pc += 4;
         break;
     case 21:
         {
-            int *p = s->u.pc;
+            int *p = s->pc;
             int x = p[1];
             int y = p[2];
             int z = p[3];
@@ -268,27 +267,27 @@ extern "C" int *ScriptOp_Event(Script *s)
             g_GameState.f3C = z;
             g_GameState.f40 = w;
         }
-        s->u.pc += 5;
+        s->pc += 5;
         break;
     case 22:
         e = Event_Get();
         if (e) func_088D9098(e);
-        s->u.pc += 1;
+        s->pc += 1;
         break;
     case 23: {
-        name = s->u.pc + 1;
+        name = s->pc + 1;
         int n;
-        s->u.pc += (((n = strlen((const char *)name) + 1) + 3) & ~3) / 4;
-        int v = s->u.pc[1];
+        s->pc += (((n = strlen((const char *)name) + 1) + 3) & ~3) / 4;
+        int v = s->pc[1];
         id = func_08820D2C(name);
         e = Event_Get();
         if (e) func_088D90B4(e, id, v);
-        s->u.pc += 2;
+        s->pc += 2;
         break;
     }
     case 24:
         func_08817814();
-        s->u.pc += 1;
+        s->pc += 1;
         break;
     case 25: {
         int ids[3];
@@ -305,7 +304,7 @@ extern "C" int *ScriptOp_Event(Script *s)
                 if (m) m->f90 = (m->f90 & ~0x400) | (on << 10);
             }
         }
-        s->u.pc += 1;
+        s->pc += 1;
         break;
     }
     case 26: {
@@ -323,14 +322,14 @@ extern "C" int *ScriptOp_Event(Script *s)
                 if (m) m->f90 = (m->f90 & ~0x400) | (on << 10);
             }
         }
-        s->u.pc += 1;
+        s->pc += 1;
         break;
     }
     case 27: {
-        v = s->u.pc[1];
+        v = s->pc[1];
         e = Event_Get();
         if (e) func_088D8118(e, v);
-        s->u.pc += 2;
+        s->pc += 2;
         break;
     }
     case 28:
@@ -341,79 +340,79 @@ extern "C" int *ScriptOp_Event(Script *s)
         case 2:
             return 0;
         case 4:
-            s->u.pc += 1;
+            s->pc += 1;
             break;
         }
         break;
     case 29: {
-        v = s->u.pc[1];
+        v = s->pc[1];
         e = Event_Get();
         if (e) func_088D84B0(e, v);
-        s->u.pc += 2;
+        s->pc += 2;
         break;
     }
     case 30: {
-        v = s->u.pc[1];
+        v = s->pc[1];
         e = Event_Get();
         if (e) func_088D87AC(e, v);
-        s->u.pc += 2;
+        s->pc += 2;
         break;
     }
     case 31:
         e = Event_Get();
         if (e) {
             if (!func_088D8AF8(e)) return 0;
-            s->u.pc += 1;
+            s->pc += 1;
         } else {
-            s->u.pc += 1;
+            s->pc += 1;
         }
         break;
     case 32: {
-        v = s->u.pc[2];
+        v = s->pc[2];
         e = Event_Get();
         if (e) func_088D8CAC(e, v);
-        s->u.pc += 3;
+        s->pc += 3;
         break;
     }
     case 33: {
-        v = s->u.pc[1];
+        v = s->pc[1];
         e = Event_Get();
         if (e) func_088D82AC(e, v);
-        s->u.pc += 2;
+        s->pc += 2;
         break;
     }
     case 34: {
-        v = s->u.pc[1];
+        v = s->pc[1];
         e = Event_Get();
         if (e) func_088D8380(e, v);
-        s->u.pc += 2;
+        s->pc += 2;
         break;
     }
     case 35:
         e = Event_Get();
         if (e) func_088D9168(e, 1);
-        s->u.pc += 1;
+        s->pc += 1;
         break;
     case 36: {
-        v = s->u.pc[1];
+        v = s->pc[1];
         if (Event_Get()) D_08A27468->Set561(v != 0);
-        s->u.pc += 2;
+        s->pc += 2;
         break;
     }
     case 37: {
-        v = s->u.pc[1];
+        v = s->pc[1];
         e = Event_Get();
         if (e) {
             if (v == 0) func_088D9208(e);
             else func_088D9174(e);
         }
-        s->u.pc += 2;
+        s->pc += 2;
         break;
     }
     case 38:
         e = Event_Get();
         if (e) func_088D92B4(e);
-        s->u.pc += 1;
+        s->pc += 1;
         break;
     case 39: {
         int i;
@@ -424,9 +423,9 @@ extern "C" int *ScriptOp_Event(Script *s)
                 if (n->data) n->data->f20 |= 8;
             }
         }
-        s->u.pc += 1;
+        s->pc += 1;
         break;
     }
     }
-    return s->u.pc;
+    return s->pc;
 }

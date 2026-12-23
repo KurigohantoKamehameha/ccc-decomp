@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
-typedef struct Sub { char p0[0x78]; int count; } Sub;
+#include "game/script.h"
 typedef struct S {
     int st;
     char p4[0xE0 - 4];
@@ -16,9 +16,8 @@ int Event_IsPakReady(S *);
 void Event_LoadFiles(void *);
 void func_088D9800(S *);
 void func_088D9388(S *);
-Sub *func_0896852C(void);
-void Script_UpdateSub(Sub *, int);
-void func_0891FF2C(Sub *);
+Script *func_0896852C(void);
+void func_0891FF2C(Script *);
 void func_088D68B0(void *);
 void func_0895B23C(void);
 void func_088D93D0(S *);
@@ -43,7 +42,7 @@ void Event_Update(S *s)
         s->st = 4;
         break;
     case 4: {
-        Sub *t;
+        Script *t;
         if (g_GameState.f0) break;
         if (Field_HasFlag(0x80)) break;
         if (g_GameState.flags & 0x20000000) break;
@@ -51,7 +50,7 @@ void Event_Update(S *s)
         t = func_0896852C();
         if (t) {
             int i;
-            for (i = 0; i < t->count; i++) {
+            for (i = 0; i < t->subCount; i++) {
                 if (s->skip && (i == 12 || i == 20)) continue;
                 Script_UpdateSub(t, i);
             }

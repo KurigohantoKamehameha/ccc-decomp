@@ -1,28 +1,6 @@
-struct Script {
-    unsigned int flags;
-    int f4;
-    union { int *pc; char *str; };
-    char *fC;
-    char *f10;
-    char *f14;
-    char p18[0x44 - 0x18];
-    char *base;
-    int nvars;
-    int *vars;
-    char p50[0x68 - 0x50];
-    int wait;
-    int timer;
-    int res;
-    int res2;
-    int nsubs;
-    Script *subs;
-    char p80[0x90 - 0x80];
-    char f90[0x40];
-    int fD0;
-    Script *ctx;
-    char pD8[8];
-    Script();
-};
+#include "game/script.h"
+
+struct NewScript : Script { NewScript(); };
 struct Task { char p[0x50]; unsigned int f50; char p54[0xE0 - 0x54]; char fE0[0x40]; int f120; char p124[0x140 - 0x124]; Task(); };
 extern "C" void *Mem_New(int);
 inline void *operator new(unsigned n) { return Mem_New(n); }
@@ -30,19 +8,12 @@ extern "C" void *Mem_NewArray(int);
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" unsigned int strlen(const char *);
-extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
-extern "C" int *Script_ReadOperand(Script *s, int *pc, int **a);
 extern "C" void Mem_FreeHeap3(void *);
 extern "C" int ScriptTask_LoadFile(Task *, int *);
 extern "C" void *func_0893A60C(int);
 extern "C" void *__vec_new(void *, int, int, void *);
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
-extern "C" void Script_Init(Script *);
 extern "C" void func_0893A76C(Script *, int);
-extern "C" void Script_PrepareSub(Script *, int);
-extern "C" void Script_LoadFile(Script *, int *);
-extern "C" void Script_Update(Script *, int);
 #define SKIP_STR(p) do { int *p_ = (p); int n_ = strlen((const char *)p_) + 1; (p) = p_ + ((n_ + 3) & ~3) / 4; } while (0)
 extern "C" int *ScriptOp_Control(Script *s)
 {
@@ -55,7 +26,7 @@ extern "C" int *ScriptOp_Control(Script *s)
         s->pc = 0;
         break;
     case 1:
-        s->ctx->flags |= 1;
+        s->owner->flags |= 1;
         s->pc = 0;
         break;
     case 2:
@@ -65,7 +36,7 @@ extern "C" int *ScriptOp_Control(Script *s)
             s->wait = *a << 8;
             return 0;
         }
-        s->timer += s->ctx->f4;
+        s->timer += s->owner->speed;
         if (s->timer < s->wait) return 0;
         s->timer = 0;
         s->wait = 0;
@@ -73,14 +44,14 @@ extern "C" int *ScriptOp_Control(Script *s)
         break;
     case 3:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        s->ctx->nvars = *a;
-        s->ctx->vars = (int *)Mem_NewArray(s->ctx->nvars << 2);
-        memset(s->vars, 0, s->ctx->nvars << 2);
+        s->owner->varCount = *a;
+        s->owner->vars = (int *)Mem_NewArray(s->owner->varCount << 2);
+        memset(s->vars, 0, s->owner->varCount << 2);
         break;
     case 4:
-        if (s->ctx->vars) {
-            if (!(s->flags & 0x40)) Mem_FreeHeap3(s->ctx->vars);
-            s->ctx->nvars = 0;
+        if (s->owner->vars) {
+            if (!(s->flags & 0x40)) Mem_FreeHeap3(s->owner->vars);
+            s->owner->varCount = 0;
         }
         s->pc = s->pc + 1;
         break;
@@ -94,7 +65,7 @@ extern "C" int *ScriptOp_Control(Script *s)
         }
         if (s->flags & 4) {
             t->f50 |= 4;
-            memcpy(t->fE0, s->f90, 0x40);
+            memcpy(t->fE0, s->mtx, 0x40);
             t->f120 = s->fD0;
         }
         SKIP_STR(s->pc);
@@ -111,10 +82,10 @@ extern "C" int *ScriptOp_Control(Script *s)
         break;
     case 7:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        s->ctx->f4 = *a;
+        s->owner->speed = *a;
         break;
     case 8: {
-        int v = s->ctx->f4;
+        int v = s->owner->speed;
         s->pc = s->pc + 1;
         s->res = v;
         s->res2 = v;
@@ -128,10 +99,10 @@ extern "C" int *ScriptOp_Control(Script *s)
     case 10: {
         int i;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        s->nsubs = *a;
-        s->subs = (Script *)__vec_new(0, s->nsubs, sizeof(Script), (void *)Script_Init);
-        for (i = 0; i < s->nsubs; i++) {
-            s->subs[i].ctx = s;
+        s->subCount = *a;
+        s->subs = (Script *)__vec_new(0, s->subCount, sizeof(Script), (void *)Script_Init);
+        for (i = 0; i < s->subCount; i++) {
+            s->subs[i].owner = s;
             s->subs[i].base = s->base;
         }
         break;
@@ -140,61 +111,61 @@ extern "C" int *ScriptOp_Control(Script *s)
         if (s->subs) {
             __vec_delete(s->subs, -1, sizeof(Script), (void *)func_0893A76C, 1, 0);
             s->subs = 0;
-            s->nsubs = 0;
+            s->subCount = 0;
         }
         s->pc = s->pc + 1;
         break;
     case 12:
         pc = Script_ReadOpOperand(s, s->pc, &a);
         s->pc = pc;
-        Script_PrepareSub(&s->ctx->subs[*a], *pc);
+        Script_PrepareSub(&s->owner->subs[*a], *pc);
         s->pc += 1;
         break;
     case 13:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        s->ctx->subs[*a].pc = 0;
-        s->ctx->subs[*a].f14 = 0;
-        s->ctx->subs[*a].f10 = 0;
+        s->owner->subs[*a].pc = 0;
+        s->owner->subs[*a].frameCode = 0;
+        s->owner->subs[*a].f10 = 0;
         break;
     case 14:
         pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (s->ctx->subs[*a].pc) return 0;
+        if (s->owner->subs[*a].pc) return 0;
         s->pc = pc;
         break;
     case 15:
         {
             int off = s->pc[1];
-            s->f10 = s->base + off;
+            s->f10 = (int *)(s->base + off);
         }
         s->pc = s->pc + 2;
         break;
     case 16:
         {
             int off = s->pc[1];
-            s->f14 = s->base + off;
+            s->frameCode = (int *)(s->base + off);
         }
         s->pc = s->pc + 2;
         break;
     case 17:
         {
             int off = s->pc[1];
-            s->fC = s->base + off;
+            s->exitCode = (int *)(s->base + off);
         }
         s->pc = s->pc + 2;
         break;
     case 18:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        s->ctx->flags |= *a;
+        s->owner->flags |= *a;
         break;
     case 19:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        s->ctx->flags |= *a;
+        s->owner->flags |= *a;
         break;
     case 20: {
         Script *n;
         s->pc = s->pc + 1;
-        n = new Script;
-        Script_LoadFile(n, s->pc);
+        n = new NewScript;
+        Script_LoadFile(n, s->str);
         s->res = (int)n;
         s->res2 = (int)n;
         SKIP_STR(s->pc);
@@ -212,15 +183,15 @@ extern "C" int *ScriptOp_Control(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
         if (*a != 0) {
-            s->ctx->vars = (int *)*a;
-            s->ctx->nvars = *b;
+            s->owner->vars = (int *)*a;
+            s->owner->varCount = *b;
             s->res = 1;
             s->flags |= 0x40;
             s->res2 = 1;
         } else {
-            s->ctx->nvars = *c;
-            s->ctx->vars = (int *)Mem_NewArray(s->ctx->nvars << 2);
-            memset(s->vars, 0, s->ctx->nvars << 2);
+            s->owner->varCount = *c;
+            s->owner->vars = (int *)Mem_NewArray(s->owner->varCount << 2);
+            memset(s->vars, 0, s->owner->varCount << 2);
             s->res = 0;
             s->res2 = 0;
         }
@@ -228,7 +199,7 @@ extern "C" int *ScriptOp_Control(Script *s)
     case 24: {
         int v;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        v = (int)s->ctx->subs[*a].pc;
+        v = (int)s->owner->subs[*a].pc;
         s->res = v;
         s->res2 = v;
         break;
@@ -236,7 +207,7 @@ extern "C" int *ScriptOp_Control(Script *s)
     case 25: {
         int v;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        v = s->ctx->flags & *a;
+        v = s->owner->flags & *a;
         s->res = v;
         s->res2 = v;
         break;
@@ -246,11 +217,11 @@ extern "C" int *ScriptOp_Control(Script *s)
         s->pc = s->pc + 1;
         break;
     case 27:
-        s->f14 = 0;
+        s->frameCode = 0;
         s->pc = s->pc + 1;
         break;
     case 28:
-        s->fC = 0;
+        s->exitCode = 0;
         s->pc = s->pc + 1;
         break;
     case 50: {

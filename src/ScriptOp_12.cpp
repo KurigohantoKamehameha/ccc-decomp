@@ -1,2 +1,6 @@
-struct S { char pad[0x8]; int v; };
-extern "C" int ScriptOp_12(S* s){ return s->v; }
+#include "game/script.h"
+
+extern "C" int *ScriptOp_12(Script *s)
+{
+    return s->pc;
+}

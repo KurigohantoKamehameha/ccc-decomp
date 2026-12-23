@@ -1,12 +1,8 @@
+#include "game/script.h"
+
 typedef struct { char p0[0x1C]; char *text; char tail[480 - 0x20]; } Row;
-typedef struct { char p[0x88]; Row *rows; } Ctx;
-typedef struct Script { char p0[8]; int *pc; char pC[0x44 - 0xC]; char *base; char p48[0x70 - 0x48]; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; } Script;
 typedef struct { char p[0x1C]; int f1C; } GameState;
 extern GameState g_GameState;
-int Script_Arg(Script *s, int a);
-int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
-int *Script_ReadOperand(Script *s, int *pc, int **a);
 int Advice_IsDone();
 int Advice_Open();
 int Backlog_Clear();
@@ -319,7 +315,7 @@ int *ScriptOp_Game(Script *s)
             if (v == 10) fl = 1;
             p = s->pc;
             int off = p[1];
-            func_08958490(s->base + off, s->ctx->rows[p[2]].text, fl);
+            func_08958490(s->base + off, ((Row *)s->owner->tasks)[p[2]].text, fl);
         }
         s->pc += 4;
         break;

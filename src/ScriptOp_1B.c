@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Script { char pad0[8]; int *pc; char padC[0x70 - 0xC]; int f70; int f74; } Script;
+#include "game/script.h"
 typedef struct G { char pad0[0x18]; int f18; } G;
 extern G D_08B5D290;
 void func_088DB480(int a);
@@ -20,8 +20,8 @@ int *ScriptOp_1B(Script *s)
         int v;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         v = func_088DB59C(*a, *b);
-        s->f70 = v;
-        s->f74 = v;
+        s->res = v;
+        s->res2 = v;
         break;
     }
     case 12:

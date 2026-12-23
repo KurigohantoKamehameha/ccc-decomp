@@ -1,6 +1,5 @@
 #include "game/vec.h"
-
-struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x44 - 0xC]; char *base; char p48[0x70 - 0x48]; int res; int res2; char p78[0xE0 - 0x78]; };
+#include "game/script.h"
 struct GameState { int f0; unsigned int f4; int f8; };
 struct Field { char p[0x80]; Script sub[2]; };
 struct Sub { char p[0x1C0]; unsigned char b0, b1, b2, b3; void Set0(bool v) { b0 = v; } void Set1(bool v) { b1 = v; } void Set2(bool v) { b2 = v; } void Set3(bool v) { b3 = v; } };
@@ -12,9 +11,6 @@ struct Shape { char p[0xC]; int fC; };
 struct Actor { char p[0x2C]; int f2C; char p30[0x990 - 0x30]; char name[1]; };
 struct Pos { char p[0x10]; float x, y, z; char p1C[4]; float f20, f24, f28; char p2C[4]; int f30; };
 extern "C" GameState g_GameState;
-extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
-extern "C" int *Script_ReadOperand(Script *s, int *pc, int **a);
 extern "C" unsigned int strlen(const char *s);
 extern "C" int strcmp(const char *a, const char *b);
 extern "C" void func_08968470(int a);

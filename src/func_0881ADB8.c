@@ -1,6 +1,6 @@
 #include "game/actor.h"
 #include "game/funcs.h"
-
+#include "game/script.h"
 extern void func_08809A38(Actor *, int);
 
 int func_0881ADB8(Actor *actor)

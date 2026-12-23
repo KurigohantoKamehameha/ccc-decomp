@@ -1,10 +1,7 @@
 #include "game/save.h"
-typedef struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x70 - 0xC]; int res; int res2; } Script;
-
+#include "game/script.h"
 extern char D_08A1D950[1];
 extern char D_08A1D95C[1];
-int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 void Pak_Request(int *path, int a, int b, int c, int d);
 int Pak_PendingCount(void);
 void func_0890D438(int a, int b);

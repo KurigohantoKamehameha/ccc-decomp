@@ -1,9 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/script.h"
 typedef struct { char p[0xC]; int fC; int f10; int f14; int f18; } Font;
 typedef struct { char p0[0x1C]; char *text; int f20; Font *font; int f28; int f2C; char tail[480 - 0x30]; } Row;
-typedef struct { char p[0x4C]; int *vars; char p50[0x88 - 0x50]; Row *rows; } Ctx;
-typedef struct Script { char p0[8]; int *pc; char pC[0x44 - 0xC]; char *base; char p48[0x70 - 0x48]; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; } Script;
 int func_0893ADC8(Script *s, int a);
 int func_0893B884(Row *r);
 void func_0893B8B4(Row *r, int a);
@@ -30,17 +29,17 @@ int *ScriptOp_Motion(Script *s)
     case 0: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].f20 = x;
+        ((Row *)s->owner->tasks)[i].f20 = x;
         s->pc += 3;
         break;
     }
     case 1: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].f20 = x;
+        ((Row *)s->owner->tasks)[i].f20 = x;
         {
             int off = s->pc[3];
-            s->ctx->rows[i].text = (s->base + off);
+            ((Row *)s->owner->tasks)[i].text = (s->base + off);
         }
         s->pc += 4;
         break;
@@ -49,8 +48,8 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
         y = Script_Arg(s, s->pc[3]);
-        s->ctx->rows[i].f20 = x;
-        s->ctx->rows[i].font = (Font *)y;
+        ((Row *)s->owner->tasks)[i].f20 = x;
+        ((Row *)s->owner->tasks)[i].font = (Font *)y;
         s->pc += 4;
         break;
     }
@@ -60,30 +59,30 @@ int *ScriptOp_Motion(Script *s)
         x = Script_Arg(s, s->pc[2]);
         y = Script_Arg(s, s->pc[3]);
         v = Script_Arg(s, s->pc[4]);
-        s->ctx->rows[i].f20 = x;
-        s->ctx->rows[i].font = (Font *)y;
-        s->ctx->rows[i].f28 = v;
+        ((Row *)s->owner->tasks)[i].f20 = x;
+        ((Row *)s->owner->tasks)[i].font = (Font *)y;
+        ((Row *)s->owner->tasks)[i].f28 = v;
         s->pc += 5;
         break;
     }
     case 4: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].font = (Font *)x;
+        ((Row *)s->owner->tasks)[i].font = (Font *)x;
         s->pc += 3;
         break;
     }
     case 5: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].f28 = x;
+        ((Row *)s->owner->tasks)[i].f28 = x;
         s->pc += 3;
         break;
     }
     case 6: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].f2C = x;
+        ((Row *)s->owner->tasks)[i].f2C = x;
         s->pc += 3;
         break;
     }
@@ -91,7 +90,7 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         {
             int off = s->pc[2];
-            s->ctx->rows[i].font = (Font *)(s->base + off);
+            ((Row *)s->owner->tasks)[i].font = (Font *)(s->base + off);
         }
         s->pc += 3;
         break;
@@ -100,7 +99,7 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         {
             int off = s->pc[2];
-            s->ctx->rows[i].f28 = (int)(s->base + off);
+            ((Row *)s->owner->tasks)[i].f28 = (int)(s->base + off);
         }
         s->pc += 3;
         break;
@@ -109,7 +108,7 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         {
             int off = s->pc[2];
-            s->ctx->rows[i].f2C = (int)(s->base + off);
+            ((Row *)s->owner->tasks)[i].f2C = (int)(s->base + off);
         }
         s->pc += 3;
         break;
@@ -118,7 +117,7 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         {
             int off = s->pc[2];
-            s->ctx->rows[i].text = (s->base + off);
+            ((Row *)s->owner->tasks)[i].text = (s->base + off);
         }
         s->pc += 3;
         break;
@@ -129,14 +128,14 @@ int *ScriptOp_Motion(Script *s)
         i = Script_Arg(s, *s->pc);
         {
             int off = *a;
-            s->ctx->rows[i].text = s->base + off;
+            ((Row *)s->owner->tasks)[i].text = s->base + off;
         }
         s->pc += 1;
         break;
     }
     case 12: {
         int i = Script_Arg(s, s->pc[1]);
-        s->ctx->rows[i].text = 0;
+        ((Row *)s->owner->tasks)[i].text = 0;
         s->pc += 2;
         break;
     }
@@ -144,19 +143,19 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int n;
         Font *f;
-        s->ctx->rows[i].f20 = 9;
+        ((Row *)s->owner->tasks)[i].f20 = 9;
         {
             int off = s->pc[2];
-            s->ctx->rows[i].text = (s->base + off);
+            ((Row *)s->owner->tasks)[i].text = (s->base + off);
         }
         {
             int off = s->pc[3];
-            s->ctx->rows[i].font = (Font *)(s->base + off);
+            ((Row *)s->owner->tasks)[i].font = (Font *)(s->base + off);
         }
-        f = s->ctx->rows[i].font;
+        f = ((Row *)s->owner->tasks)[i].font;
         n = 0;
         f->fC = 0;
-        Text_Parse(s->ctx->rows[i].text, f->f14, f->f18, f->f10, -1, 0, &n, 0, 0, 0, 10);
+        Text_Parse(((Row *)s->owner->tasks)[i].text, f->f14, f->f18, f->f10, -1, 0, &n, 0, 0, 0, 10);
         s->res = n;
         s->res2 = n;
         s->pc += 4;
@@ -164,7 +163,7 @@ int *ScriptOp_Motion(Script *s)
     }
     case 51: {
         int i = Script_Arg(s, s->pc[1]);
-        int r = func_0893B884(&s->ctx->rows[i]);
+        int r = func_0893B884(&((Row *)s->owner->tasks)[i]);
         s->res = r;
         s->res2 = r;
         s->pc += 2;
@@ -173,28 +172,28 @@ int *ScriptOp_Motion(Script *s)
     case 52: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        func_0893B8B4(&s->ctx->rows[i], x);
+        func_0893B8B4(&((Row *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
     case 53: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        func_0893B8C8(&s->ctx->rows[i], x);
+        func_0893B8C8(&((Row *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
     case 54: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        func_0893B8DC(&s->ctx->rows[i], x);
+        func_0893B8DC(&((Row *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
     case 55: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        func_0893B8F0(&s->ctx->rows[i], x);
+        func_0893B8F0(&((Row *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
@@ -204,12 +203,12 @@ int *ScriptOp_Motion(Script *s)
         Font *f;
         {
             int off = s->pc[2];
-            s->ctx->rows[i].font = (Font *)(s->base + off);
+            ((Row *)s->owner->tasks)[i].font = (Font *)(s->base + off);
         }
-        f = s->ctx->rows[i].font;
+        f = ((Row *)s->owner->tasks)[i].font;
         n = 0;
         f->fC = 0;
-        Text_Parse(s->ctx->rows[i].text, f->f14, f->f18, f->f10, -1, 0, &n, 0, 0, 0, 10);
+        Text_Parse(((Row *)s->owner->tasks)[i].text, f->f14, f->f18, f->f10, -1, 0, &n, 0, 0, 0, 10);
         s->res = n;
         s->res2 = n;
         s->pc += 3;
@@ -231,7 +230,7 @@ int *ScriptOp_Motion(Script *s)
     case 58: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        func_0893B8A0(&s->ctx->rows[i], x);
+        func_0893B8A0(&((Row *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
@@ -256,7 +255,7 @@ int *ScriptOp_Motion(Script *s)
         x = Script_Arg(s, s->pc[2]);
         y = Script_Arg(s, s->pc[3]);
         v = Script_Arg(s, s->pc[4]);
-        func_0893BC84(s, &s->ctx->rows[i], x, y, v);
+        func_0893BC84(s, &((Row *)s->owner->tasks)[i], x, y, v);
         s->pc += 5;
         break;
     }
@@ -264,13 +263,13 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
         y = Script_Arg(s, s->pc[3]);
-        func_0893BCAC(s, s->ctx->rows[i].text, x, y);
+        func_0893BCAC(s, ((Row *)s->owner->tasks)[i].text, x, y);
         s->pc += 4;
         break;
     }
     case 63: {
         int i = Script_Arg(s, s->pc[1]);
-        int r = func_0893BC50(&s->ctx->rows[i]);
+        int r = func_0893BC50(&((Row *)s->owner->tasks)[i]);
         s->res = r;
         s->res2 = r;
         s->pc += 2;
@@ -281,9 +280,9 @@ int *ScriptOp_Motion(Script *s)
         float fx, fy;
         x = func_0893ADC8(s, s->pc[2]);
         y = func_0893ADC8(s, s->pc[3]);
-        DialogBox_DrawFullScreenArrow(s, &s->ctx->rows[i], &fx, &fy);
-        s->ctx->vars[x] = (int)fx;
-        s->ctx->vars[y] = (int)fy;
+        DialogBox_DrawFullScreenArrow(s, &((Row *)s->owner->tasks)[i], &fx, &fy);
+        s->owner->vars[x] = (int)fx;
+        s->owner->vars[y] = (int)fy;
         s->pc += 4;
         break;
     }
@@ -291,7 +290,7 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
         y = Script_Arg(s, s->pc[3]);
-        func_0893B904(&s->ctx->rows[i], x, y);
+        func_0893B904(&((Row *)s->owner->tasks)[i], x, y);
         s->pc += 4;
         break;
     }
@@ -304,21 +303,21 @@ int *ScriptOp_Motion(Script *s)
         break;
     case 67: {
         int i = Script_Arg(s, s->pc[1]);
-        func_0893BC7C(s, &s->ctx->rows[i]);
+        func_0893BC7C(s, &((Row *)s->owner->tasks)[i]);
         s->pc += 2;
         break;
     }
     case 68: {
         int i = Script_Arg(s, s->pc[1]);
         Difficulty_GetRates(&x, &y);
-        func_0893B8B4(&s->ctx->rows[i], x);
+        func_0893B8B4(&((Row *)s->owner->tasks)[i], x);
         s->pc += 2;
         break;
     }
     case 69: {
         int i = Script_Arg(s, s->pc[1]);
         Difficulty_GetRates(&x, &y);
-        func_0893B8C8(&s->ctx->rows[i], y);
+        func_0893B8C8(&((Row *)s->owner->tasks)[i], y);
         s->pc += 2;
         break;
     }
@@ -329,14 +328,14 @@ int *ScriptOp_Motion(Script *s)
         Font *f, *g;
         int *p;
         x = Script_Arg(s, s->pc[2]);
-        rows = s->ctx->rows;
+        rows = ((Row *)s->owner->tasks);
         r = &rows[i];
         f = r->font;
         g = rows[x].font;
         if (f && g) {
             int w1, w2;
             Text_Parse(r->text, f->f14, f->f18, f->f10, -1, &w1, 0, 0, 0, 0, 10);
-            Text_Parse(s->ctx->rows[x].text, g->f14, g->f18, g->f10, -1, &w2, 0, 0, 0, 0, 10);
+            Text_Parse(((Row *)s->owner->tasks)[x].text, g->f14, g->f18, g->f10, -1, &w2, 0, 0, 0, 0, 10);
             int b = w2 < w1;
             p = s->pc + 3;
             s->res2 = b ? (s->res = w1) : (s->res = w2);

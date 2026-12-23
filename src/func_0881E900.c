@@ -1,7 +1,8 @@
+#include "game/script.h"
+
 typedef unsigned int undefined4;
 typedef unsigned int uint;
 undefined4 func_0893A7B8(int param_1, int *param_2);
-undefined4 Script_LoadFile(int param_1, undefined4 param_2);
 undefined4 func_0881E900(int param_1, uint *param_2, undefined4 param_3)
 {
   unsigned char new_var;

@@ -1,12 +1,7 @@
+#include "game/script.h"
+
 extern "C" {
 
-typedef struct {
-    char pad00[0x44];
-    void *f44;
-    char pad48[0x8C];
-    void *fD4;
-    char padD8[0x8];
-} ScriptSlot;
 typedef struct {
     char pad00[0x1E0];
 } RenderTask;
@@ -31,7 +26,7 @@ typedef struct {
     void *fCC;
     char padD0[0x28];
     int fF8;
-    ScriptSlot *fFC;
+    Script *fFC;
     int f100;
     int f104;
     RenderTask *f108;
@@ -76,14 +71,11 @@ extern void func_088EDE0C(int);
 extern void func_088240A4(int);
 extern void func_08824074(void);
 extern void func_08824088(void);
-extern void Script_LoadFile(void *, const char *);
-extern void Script_Init(void);
 extern void *__vec_new(void *, int, int, void *);
 extern void *Mem_NewArray(int);
 extern void *memset(void *, int, unsigned int);
 extern void RenderTask_Clear(RenderTask *);
 extern void func_08961414(int);
-extern int Script_RunAt(void *, int);
 extern void Field_LoadMapTextures(int);
 extern int func_0896AEDC(int);
 extern void func_08806A20(void);
@@ -124,12 +116,12 @@ void FieldScene_Load(Scene *s, int id) {
     func_088240A4(g_Save.fCC6);
     func_08824074();
     func_08824088();
-    Script_LoadFile(&s->f80, buf0);
+    Script_LoadFile((Script *)&s->f80, buf0);
     s->fF8 = 0x20;
-    s->fFC = (ScriptSlot *)__vec_new(0, s->fF8, 0xE0, (void *)Script_Init);
+    s->fFC = (Script *)__vec_new(0, s->fF8, 0xE0, (void *)Script_Init);
     for (int i = 0; i < s->fF8; i++) {
-        s->fFC[i].fD4 = &s->f80;
-        s->fFC[i].f44 = s->fC4;
+        s->fFC[i].owner = (Script *)&s->f80;
+        s->fFC[i].base = (char *)s->fC4;
     }
     s->fC8 = 0x40;
     s->fCC = Mem_NewArray(s->f154->f48 * 4);
@@ -140,7 +132,7 @@ void FieldScene_Load(Scene *s, int id) {
         RenderTask_Clear(&s->f108[i]);
     }
     func_08961414(id);
-    s->f88 = Script_RunAt(&s->f80, s->f88);
+    s->f88 = (int)Script_RunAt((Script *)&s->f80, (int *)s->f88);
     Field_LoadMapTextures(id);
     if (g_GameState.f04 & 0x40) {
         if (!func_0896AEDC(g_GameState.f1C)) {

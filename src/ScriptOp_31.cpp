@@ -1,3 +1,4 @@
-struct S { char pad[8]; int *p; char pc[0x70 - 12]; int f70; int f74; };
+#include "game/script.h"
+
 extern "C" int func_08966F90(void);
-extern "C" int *ScriptOp_31(S *s){ if (((*s->p >> 8) & 0xFF) == 0) { int v = func_08966F90(); s->f70 = v; s->f74 = v; s->p++; } return s->p; }
+extern "C" int *ScriptOp_31(Script *s){ if (((*s->pc >> 8) & 0xFF) == 0) { int v = func_08966F90(); s->res = v; s->res2 = v; s->pc++; } return s->pc; }

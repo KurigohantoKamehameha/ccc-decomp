@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/script.h"
 struct __attribute__((aligned(16))) Vec {
     float x, y, z, w;
     Vec() {}
@@ -69,14 +69,10 @@ struct Pl {
     float f1BDC;
     void Set5B0(bool v) { f5B0 = v; }
 };
-struct Script { char p0[8]; int *pc; char pC[0x70 - 0xC]; int res; int res2; };
 struct FieldCfg { char p[0xC]; Pl *player; };
 struct Hit { char p[0xE8]; void *fE8; };
 struct Sub35 { char p[0x1C]; unsigned int f1C; char p20[0x38 - 0x20]; int f38; };
 extern "C" FieldCfg D_08B5D290;
-extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
-extern "C" int *Script_ReadOperand(Script *s, int *pc, int **a);
 extern "C" void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);
 extern "C" void Vfpu_Vec3Normalize(Vec *, const Vec3WA *);
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }

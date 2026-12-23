@@ -1,12 +1,10 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
-
+#include "game/script.h"
 typedef struct LRow { unsigned int f0; char p4[0x30 - 4]; int f30; char tail[480 - 0x34]; } LRow;
 typedef struct Layout { char p[0x88]; LRow *rows; } Layout;
 typedef struct { char p0[0x1C]; Layout *layout; int f20; int f24; char tail[480 - 0x28]; } Row;
-typedef struct { char p[0x88]; Row *rows; } Ctx;
-typedef struct Script { char p0[8]; int *pc; char pC[0xD4 - 0xC]; Ctx *ctx; } Script;
 typedef struct { char p[0x10]; char *names; } Names;
 typedef struct { char p[0x8C]; Names *f8C; } Field;
 extern Field D_08B5D290;
@@ -43,17 +41,17 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
         int b = Script_Arg(s, s->pc[3]);
-        s->ctx->rows[i].f20 = 10;
-        s->ctx->rows[i].layout = LayoutRes_Get(a, b);
-        s->ctx->rows[i].f24 = 0;
-        if (a == 0x34 || a == 0x35) s->ctx->rows[i].f20 = 0x1D;
+        ((Row *)s->owner->tasks)[i].f20 = 10;
+        ((Row *)s->owner->tasks)[i].layout = LayoutRes_Get(a, b);
+        ((Row *)s->owner->tasks)[i].f24 = 0;
+        if (a == 0x34 || a == 0x35) ((Row *)s->owner->tasks)[i].f20 = 0x1D;
         s->pc += 4;
         break;
     }
     case 3: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        Layout *l = s->ctx->rows[i].layout;
+        Layout *l = ((Row *)s->owner->tasks)[i].layout;
         if (l) func_088E4838(a, l);
         s->pc += 3;
         break;
@@ -61,14 +59,14 @@ int *ScriptOp_ExtData(Script *s)
     case 4: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        Mob_SetFrame(s->ctx->rows[i].layout, a);
+        Mob_SetFrame(((Row *)s->owner->tasks)[i].layout, a);
         s->pc += 3;
         break;
     }
     case 5: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        func_088E4C00(s->ctx->rows[i].layout, a);
+        func_088E4C00(((Row *)s->owner->tasks)[i].layout, a);
         s->pc += 3;
         break;
     }
@@ -76,7 +74,7 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int j = Script_Arg(s, s->pc[2]);
         int a = Script_Arg(s, s->pc[3]);
-        s->ctx->rows[i].layout->rows[j].f30 = a;
+        ((Row *)s->owner->tasks)[i].layout->rows[j].f30 = a;
         s->pc += 4;
         break;
     }
@@ -85,7 +83,7 @@ int *ScriptOp_ExtData(Script *s)
         int x = Script_Arg(s, s->pc[2]);
         int y = Script_Arg(s, s->pc[3]);
         int z = Script_Arg(s, s->pc[4]);
-        Layout *l = s->ctx->rows[i].layout;
+        Layout *l = ((Row *)s->owner->tasks)[i].layout;
         v.x = (float)x;
         v.y = (float)y;
         v.z = (float)z;
@@ -97,7 +95,7 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int j = Script_Arg(s, s->pc[2]);
         Script_Arg(s, s->pc[3]);
-        s->ctx->rows[i].layout->rows[j].f0 |= 0x400;
+        ((Row *)s->owner->tasks)[i].layout->rows[j].f0 |= 0x400;
         s->pc += 4;
         break;
     }
@@ -105,7 +103,7 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int j = Script_Arg(s, s->pc[2]);
         Script_Arg(s, s->pc[3]);
-        s->ctx->rows[i].layout->rows[j].f0 &= ~0x400;
+        ((Row *)s->owner->tasks)[i].layout->rows[j].f0 &= ~0x400;
         s->pc += 4;
         break;
     }
@@ -114,7 +112,7 @@ int *ScriptOp_ExtData(Script *s)
         int a = Script_Arg(s, s->pc[2]);
         int b = Script_Arg(s, s->pc[3]);
         int c = Script_Arg(s, s->pc[4]);
-        func_088E4ED8(s->ctx->rows[i].layout, a, b, c);
+        func_088E4ED8(((Row *)s->owner->tasks)[i].layout, a, b, c);
         s->pc += 5;
         break;
     }
@@ -122,21 +120,21 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
         int b = Script_Arg(s, s->pc[3]);
-        Mob_SetPartFrame(s->ctx->rows[i].layout, a, b);
+        Mob_SetPartFrame(((Row *)s->owner->tasks)[i].layout, a, b);
         s->pc += 4;
         break;
     }
     case 12: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        func_088E4B74(s->ctx->rows[i].layout, a);
+        func_088E4B74(((Row *)s->owner->tasks)[i].layout, a);
         s->pc += 3;
         break;
     }
     case 13: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        func_088E4BB8(s->ctx->rows[i].layout, a);
+        func_088E4BB8(((Row *)s->owner->tasks)[i].layout, a);
         s->pc += 3;
         break;
     }

@@ -1,7 +1,6 @@
 #include "game/funcs.h"
+#include "game/script.h"
 typedef struct { unsigned int f0; char pad[0x184 - 4]; int f184; int f188; int f18C; unsigned int f190; int f194; int f198; char tail[480 - 0x19C]; } Row;
-typedef struct { char p[0x88]; Row *rows; } Ctx;
-typedef struct Script { char p0[8]; int *pc; char pC[0xD4 - 0xC]; Ctx *ctx; } Script;
 int *ScriptOp_RenderAnim(Script *s)
 {
     int *pc = s->pc;
@@ -9,8 +8,8 @@ int *ScriptOp_RenderAnim(Script *s)
     case 0: {
         int i = Script_Arg(s, s->pc[1]);
         int v = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].f184 = v;
-        s->ctx->rows[i].f0 |= 1;
+        ((Row *)s->owner->tasks)[i].f184 = v;
+        ((Row *)s->owner->tasks)[i].f0 |= 1;
         pc = s->pc + 3;
         s->pc = pc;
         break;
@@ -19,13 +18,13 @@ int *ScriptOp_RenderAnim(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
         int b = Script_Arg(s, s->pc[3]);
-        s->ctx->rows[i].f188 = s->ctx->rows[i].f184;
-        s->ctx->rows[i].f18C = a;
-        s->ctx->rows[i].f198 = b;
-        s->ctx->rows[i].f194 = 0;
-        s->ctx->rows[i].f190 &= ~0xF;
-        s->ctx->rows[i].f190 |= 1;
-        s->ctx->rows[i].f0 |= 1;
+        ((Row *)s->owner->tasks)[i].f188 = ((Row *)s->owner->tasks)[i].f184;
+        ((Row *)s->owner->tasks)[i].f18C = a;
+        ((Row *)s->owner->tasks)[i].f198 = b;
+        ((Row *)s->owner->tasks)[i].f194 = 0;
+        ((Row *)s->owner->tasks)[i].f190 &= ~0xF;
+        ((Row *)s->owner->tasks)[i].f190 |= 1;
+        ((Row *)s->owner->tasks)[i].f0 |= 1;
         pc = s->pc + 4;
         s->pc = pc;
         break;
@@ -34,13 +33,13 @@ int *ScriptOp_RenderAnim(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
         int b = Script_Arg(s, s->pc[3]);
-        s->ctx->rows[i].f188 = s->ctx->rows[i].f184;
-        s->ctx->rows[i].f18C = a;
-        s->ctx->rows[i].f198 = b;
-        s->ctx->rows[i].f194 = 0;
-        s->ctx->rows[i].f190 &= ~0xF;
-        s->ctx->rows[i].f190 |= 2;
-        s->ctx->rows[i].f0 |= 1;
+        ((Row *)s->owner->tasks)[i].f188 = ((Row *)s->owner->tasks)[i].f184;
+        ((Row *)s->owner->tasks)[i].f18C = a;
+        ((Row *)s->owner->tasks)[i].f198 = b;
+        ((Row *)s->owner->tasks)[i].f194 = 0;
+        ((Row *)s->owner->tasks)[i].f190 &= ~0xF;
+        ((Row *)s->owner->tasks)[i].f190 |= 2;
+        ((Row *)s->owner->tasks)[i].f0 |= 1;
         pc = s->pc + 4;
         s->pc = pc;
         break;
@@ -49,13 +48,13 @@ int *ScriptOp_RenderAnim(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
         int b = Script_Arg(s, s->pc[3]);
-        s->ctx->rows[i].f188 = s->ctx->rows[i].f184;
-        s->ctx->rows[i].f18C = a;
-        s->ctx->rows[i].f198 = b;
-        s->ctx->rows[i].f194 = 0;
-        s->ctx->rows[i].f190 &= ~0xF;
-        s->ctx->rows[i].f190 |= 8;
-        s->ctx->rows[i].f0 |= 1;
+        ((Row *)s->owner->tasks)[i].f188 = ((Row *)s->owner->tasks)[i].f184;
+        ((Row *)s->owner->tasks)[i].f18C = a;
+        ((Row *)s->owner->tasks)[i].f198 = b;
+        ((Row *)s->owner->tasks)[i].f194 = 0;
+        ((Row *)s->owner->tasks)[i].f190 &= ~0xF;
+        ((Row *)s->owner->tasks)[i].f190 |= 8;
+        ((Row *)s->owner->tasks)[i].f0 |= 1;
         pc = s->pc + 4;
         s->pc = pc;
         break;

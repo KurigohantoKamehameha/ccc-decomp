@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/script.h"
 typedef unsigned int undefined4;
 typedef unsigned int uint;
 undefined4 func_08967A58(int param_1, int param_2)

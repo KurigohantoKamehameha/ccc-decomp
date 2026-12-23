@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/script.h"
 typedef struct O {
     char list[0x44];
     void *vt;

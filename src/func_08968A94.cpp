@@ -1,3 +1,5 @@
+#include "game/script.h"
+
 extern "C" {
 struct Pad {
     char p0[0x14];
@@ -76,7 +78,6 @@ void func_08893A0C(void *);
 void func_0884C75C(void *);
 void func_08969034(Field *, int, int);
 void func_08967CB0(Field *);
-void Script_Update(void *, int);
 void func_0891FF2C(void *);
 void func_08966F20(void);
 void FieldScene_Unload(Field *);
@@ -189,7 +190,7 @@ void func_08968A94(Field *s) {
             if (!(s->f48 & 0x80) && !(f & 0x20000000)) {
                 func_08967CB0(s);
                 if (!Event_Get()) {
-                    if (g_GameState.mode == 0) Script_Update(s->script, 0);
+                    if (g_GameState.mode == 0) Script_Update((Script *)s->script, 0);
                     func_0891FF2C(s->script);
                 }
             }

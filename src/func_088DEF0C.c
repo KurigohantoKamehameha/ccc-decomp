@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
+#include "game/script.h"
 #include "game/vec.h"
 
 struct Sub168 {
@@ -37,7 +38,7 @@ int func_088DEF0C(struct Obj *s) {
     }
     D_08B5D290.f18 = s;
     D_08B5D290.fC = s->f1B8;
-    res = Script_Update(s, 0);
+    res = Script_Update((Script *)s, 0);
     if (s->f160 >= 0) {
         void *p = Actor_FindById();
         if (p) {

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/script.h"
 extern "C" {
 
 typedef int s32;
@@ -19,7 +20,7 @@ void Actor_UpdateScript(void *arg0)
     *((s32 *) (((s8 *) arg0) + 0x2C)) = temp_v0;
   }
   func_0881ADB8(arg0, new_var);
-  Script_Update((int)((void *) (((s8 *) arg0) + 0x100)), 1);
+  Script_Update((Script *)((int)((void *) (((s8 *) arg0) + 0x100))), 1);
 }
 
 }

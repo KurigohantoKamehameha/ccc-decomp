@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
-typedef struct Script { char pad0[8]; int *pc; char padC[0x70 - 0xC]; int f70; int f74; } Script;
+#include "game/script.h"
 int *ScriptOp_Money(Script *s)
 {
     int *val = 0;
@@ -9,11 +9,11 @@ int *ScriptOp_Money(Script *s)
     case 0: {
         int r;
         s->pc = Script_ReadOpOperand(s, s->pc, &val);
-        s->f70 = 0;
-        s->f74 = 0;
+        s->res = 0;
+        s->res2 = 0;
         { int m = g_Save.money; r = *val < m; }
-        s->f70 = r;
-        s->f74 = r;
+        s->res = r;
+        s->res2 = r;
         break;
     }
     case 1:

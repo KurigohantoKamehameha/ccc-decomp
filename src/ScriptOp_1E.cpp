@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/script.h"
 struct __attribute__((aligned(16))) Vec {
     float x, y, z, w;
     Vec() {}
@@ -36,11 +36,7 @@ struct Cam {
 };
 struct Task { char p[0xDC]; void *cb; char pE0[4]; void *arg; };
 struct Mdl { char p[0x90]; short f90; void Set13(bool on) { f90 = (f90 & ~0x2000) | (on << 13); } };
-struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x70 - 0xC]; int res; int res2; };
 extern "C" Cam D_08B5D290;
-extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
-extern "C" int *Script_ReadOperand(Script *s, int *pc, int **a);
 extern "C" unsigned int strlen(const char *s);
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);

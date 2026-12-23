@@ -1,5 +1,5 @@
 #include "game/actor.h"
-
+#include "game/script.h"
 struct Par { char p[0x24]; int f24, f28, f2C, f30; };
 
 struct GS { int f0, f4; };
@@ -11,7 +11,7 @@ void func_08807764(Actor *);
 void func_0882A3C0(Actor *);
 void func_0881BA84(Actor *, int, int);
 int func_08805724(void);
-void Script_Update(void *, int);
+
 void func_0882A4A4(Actor *);
 void func_0882A538(Actor *);
 void func_0880A710(Actor *);
@@ -38,7 +38,7 @@ extern "C" void func_0882AADC(Actor *s)
         return;
     if (s->options & 0x8080)
         return;
-    Script_Update(((char *)&s->script2), 0);
+    Script_Update(&s->script2, 0);
     if (!(s->options & 0x180)) {
         if (s->f3B4 && --s->f3B4 == 0) {
             int r = rand() % 100 + 1;

@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/script.h"
 #include "game/save.h"
-typedef struct Script { char p0[8]; int *pc; char pC[0x44 - 0xC]; char *base; char p48[0x70 - 0x48]; int res; int res2; char p78[0xE0 - 0x78]; } Script;
 
 typedef struct { char p[0xC]; int fC; char p10[0x1C - 0x10]; unsigned int f1C; char p20[0x88 - 0x20]; int f88; } FieldCfg;
 typedef struct { char p[0x48]; unsigned int f48; char p4C[0x70 - 0x4C]; int f70; char p74[0x80 - 0x74]; Script sub; char p160[0x1F1 - 0x160]; unsigned char f1F1; char p1F2[2]; int f1F4; int f1F8; int f1FC; } Field;

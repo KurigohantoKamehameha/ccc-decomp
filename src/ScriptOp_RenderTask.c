@@ -1,8 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/script.h"
 typedef struct { unsigned int f0; int f4; int f8; int fC; int f10; int f14; int f18; char tail[480 - 0x1C]; } Row;
-typedef struct { char p[0x84]; int count; Row *rows; } Ctx;
-typedef struct Script { unsigned int flags; char p4[4]; int *pc; char pC[0x70 - 0xC]; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; } Script;
 unsigned int strlen(const char *s);
 void *__vec_new(void *p, int n, int size, void *ctor);
 void __vec_delete(void *p, int n, int size, void *dtor, int del, int x);
@@ -19,17 +18,17 @@ int *ScriptOp_RenderTask(Script *s)
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0: {
         int i;
-        s->ctx->count = Script_Arg(s, s->pc[1]);
-        s->ctx->rows = (Row *)__vec_new(0, s->ctx->count, sizeof(Row), 0);
-        for (i = 0; i < s->ctx->count; i++) RenderTask_Clear(&s->ctx->rows[i]);
+        s->owner->taskCount = Script_Arg(s, s->pc[1]);
+        s->owner->tasks = (Row *)__vec_new(0, s->owner->taskCount, sizeof(Row), 0);
+        for (i = 0; i < s->owner->taskCount; i++) RenderTask_Clear(&((Row *)s->owner->tasks)[i]);
         s->pc += 2;
         break;
     }
     case 1:
-        if (s->ctx->rows) {
-            if (!(s->flags & 0x20)) __vec_delete(s->ctx->rows, -1, sizeof(Row), 0, 1, 0);
-            s->ctx->rows = 0;
-            s->ctx->count = 0;
+        if ((Row *)s->owner->tasks) {
+            if (!(s->flags & 0x20)) __vec_delete(((Row *)s->owner->tasks), -1, sizeof(Row), 0, 1, 0);
+            s->owner->tasks = 0;
+            s->owner->taskCount = 0;
         }
         s->pc += 1;
         break;
@@ -65,16 +64,16 @@ int *ScriptOp_RenderTask(Script *s)
     case 7:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         if (*a == 0) {
-            s->ctx->rows = (Row *)*a;
-            s->ctx->count = *b;
+            s->owner->tasks = (Row *)*a;
+            s->owner->taskCount = *b;
             s->flags |= 0x20;
             s->res = 1;
             s->res2 = 1;
         } else {
             int i;
-            s->ctx->count = Script_Arg(s, s->pc[1]);
-            s->ctx->rows = (Row *)__vec_new(0, s->ctx->count, sizeof(Row), 0);
-            for (i = 0; i < s->ctx->count; i++) RenderTask_Clear(&s->ctx->rows[i]);
+            s->owner->taskCount = Script_Arg(s, s->pc[1]);
+            s->owner->tasks = (Row *)__vec_new(0, s->owner->taskCount, sizeof(Row), 0);
+            for (i = 0; i < s->owner->taskCount; i++) RenderTask_Clear(&((Row *)s->owner->tasks)[i]);
             s->res = 0;
             s->res2 = 0;
         }
@@ -85,46 +84,46 @@ int *ScriptOp_RenderTask(Script *s)
         int x = Script_Arg(s, s->pc[2]);
         int y = Script_Arg(s, s->pc[3]);
         int z = Script_Arg(s, s->pc[4]);
-        s->ctx->rows[i].f4 = x;
-        s->ctx->rows[i].f8 = y;
-        s->ctx->rows[i].f10 = z;
-        s->ctx->rows[i].f0 |= 1;
+        ((Row *)s->owner->tasks)[i].f4 = x;
+        ((Row *)s->owner->tasks)[i].f8 = y;
+        ((Row *)s->owner->tasks)[i].f10 = z;
+        ((Row *)s->owner->tasks)[i].f0 |= 1;
         s->pc += 5;
         break;
     }
     case 11:
-        { int i = Script_Arg(s, s->pc[1]); RenderTask_Clear(&s->ctx->rows[i]); }
+        { int i = Script_Arg(s, s->pc[1]); RenderTask_Clear(&((Row *)s->owner->tasks)[i]); }
         s->pc += 2;
         break;
     case 12: {
         int i = Script_Arg(s, s->pc[1]);
         int x = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].f4 = x;
-        s->ctx->rows[i].f0 |= 1;
+        ((Row *)s->owner->tasks)[i].f4 = x;
+        ((Row *)s->owner->tasks)[i].f0 |= 1;
         s->pc += 3;
         break;
     }
     case 13: {
         int i = Script_Arg(s, s->pc[1]);
         int x = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].f8 = x;
-        s->ctx->rows[i].f0 |= 1;
+        ((Row *)s->owner->tasks)[i].f8 = x;
+        ((Row *)s->owner->tasks)[i].f0 |= 1;
         s->pc += 3;
         break;
     }
     case 14: {
         int i = Script_Arg(s, s->pc[1]);
         int x = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].f10 = x;
-        s->ctx->rows[i].f0 |= 1;
+        ((Row *)s->owner->tasks)[i].f10 = x;
+        ((Row *)s->owner->tasks)[i].f0 |= 1;
         s->pc += 3;
         break;
     }
     case 15: {
         int i = Script_Arg(s, s->pc[1]);
         int x = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].fC = x;
-        s->ctx->rows[i].f0 |= 1;
+        ((Row *)s->owner->tasks)[i].fC = x;
+        ((Row *)s->owner->tasks)[i].f0 |= 1;
         s->pc += 3;
         break;
     }
@@ -132,16 +131,16 @@ int *ScriptOp_RenderTask(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int x = Script_Arg(s, s->pc[2]);
         int y = Script_Arg(s, s->pc[3]);
-        s->ctx->rows[i].f14 = x;
-        s->ctx->rows[i].f18 = y;
-        s->ctx->rows[i].f0 |= 1;
+        ((Row *)s->owner->tasks)[i].f14 = x;
+        ((Row *)s->owner->tasks)[i].f18 = y;
+        ((Row *)s->owner->tasks)[i].f0 |= 1;
         s->pc += 4;
         break;
     }
     case 17: {
         int i = Script_Arg(s, s->pc[1]);
         unsigned int x = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].f0 |= x;
+        ((Row *)s->owner->tasks)[i].f0 |= x;
         s->pc += 3;
         break;
     }
@@ -152,8 +151,8 @@ int *ScriptOp_RenderTask(Script *s)
     case 19: {
         int i = Script_Arg(s, s->pc[1]);
         unsigned int x = Script_Arg(s, s->pc[2]);
-        s->ctx->rows[i].f4 = ((s->ctx->rows[i].f4 >> 16) << 16) | x;
-        s->ctx->rows[i].f0 |= 1;
+        ((Row *)s->owner->tasks)[i].f4 = ((((Row *)s->owner->tasks)[i].f4 >> 16) << 16) | x;
+        ((Row *)s->owner->tasks)[i].f0 |= 1;
         s->pc += 3;
         break;
     }

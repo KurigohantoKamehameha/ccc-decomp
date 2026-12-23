@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/script.h"
 typedef struct Scr { char pad[0x44]; int owner; char pad2[0xD4 - 0x48]; void *parent; char pad3[0xE0 - 0xD8]; } Scr;
 typedef struct Task { char d[0x1E0]; } Task;
 typedef struct Mgr {

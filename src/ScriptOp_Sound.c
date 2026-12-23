@@ -1,12 +1,10 @@
-typedef struct Script { char p0[8]; int *pc; char pC[0x44 - 0xC]; char *base; char p48[0x70 - 0x48]; int res; int res2; } Script;
+#include "game/script.h"
+
 typedef struct { char p[0x20]; int id; char t[0x40 - 0x24]; } Ch;
 typedef struct { int f0; Ch ch[8]; } Snd;
 extern Snd *g_Sound;
 typedef struct { char p[0x44]; int f44; } Save;
 extern Save g_Save;
-int *Script_ReadOpOperand(Script *s, int *pc, int **a);
-int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
-int *Script_ReadOperand(Script *s, int *pc, int **a);
 int Sound_PlayVoice(Snd *, int, int, unsigned char, int, int);
 int Sound_PlaySe(Snd *, int, int, int, unsigned char, int, int, int);
 int Sound_PlaySeIndex(Snd *, int, unsigned char, int, int, int);
