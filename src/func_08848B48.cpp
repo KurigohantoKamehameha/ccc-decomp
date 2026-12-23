@@ -1,3 +1,4 @@
+#include "game/battle.h"
 #include "game/vec.h"
 
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
@@ -6,17 +7,16 @@ void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, 
 }
 struct __attribute__((aligned(16))) Mat { Vec4A a, b, c, d; };
 typedef Mat Mi;
-struct S { char pad0[0x14]; int f14; int f18; char pad1C[0x34]; int f50; char pad54[0x44]; int f98; };
+
 struct Out { char pad0[0x108]; Vec3 f108; Vec3 f114; };
 extern "C" {
-extern int *g_Sound; int Sound_PlaySeIndex(int *, int, int, int, int, int); Mi func_08846EC0(S *, int, int); void Vfpu_Mat4Identity(Mat *); void Vfpu_Mat4Mul(Mi *, Mi *, Mat *);
-void Effect_SetMatrix(Out *, Mi *); void func_08842908(S *, V *, int, V *); int Battle_Get(void);
-}
+extern int *g_Sound; int Sound_PlaySeIndex(int *, int, int, int, int, int); Mi func_08846EC0(BattleUnit *, int, int); void Vfpu_Mat4Identity(Mat *); void Vfpu_Mat4Mul(Mi *, Mi *, Mat *);
+void Effect_SetMatrix(Out *, Mi *); void func_08842908(BattleUnit *, V *, int, V *); }
 inline void Sc(Mi &m, Vec4A &s) { Mat r; Vfpu_Mat4Identity(&r); r.a.x = s.x; r.b.y = s.y; r.c.z = s.z; Vfpu_Mat4Mul(&m, &m, &r); }
 inline int Se(int id) { int a = 0; return Sound_PlaySeIndex(g_Sound, id, a, 0, 0x7F, 0x40); }
 inline void Pos(Out *o, const Vec3 &p) { if (o) o->f108 = p; }
 inline void Ang(Out *o, const Vec3 &p) { if (o) o->f114 = p; }
-extern "C" int func_08848B48(S *s, Out *o, int st, int snd, int mask)
+extern "C" int func_08848B48(BattleUnit *s, Out *o, int st, int snd, int mask)
 {
     int ret = -1;
     if (st == 0x21) return Se(snd);
@@ -35,12 +35,12 @@ extern "C" int func_08848B48(S *s, Out *o, int st, int snd, int mask)
     } else if (p) {
         V rot, pos; V *pp = &pos, *pr = &rot;
         func_08842908(s, pp, st, pr);
-        if (s->f18 == 0x16 && s->f50 == 0x1F && s->f98 == 0) { V z; V *pz = &z; z.x = 0.0f; z.y = 0.0f; z.z = 0.0f; rot = z; }
-        else if (s->f18 == 0x11 && s->f98 == 0) {
-            if (s->f50 == 0x1F) { V z; V *pz = &z; z.x = 0.0f; z.y = 0.0f; z.z = 0.0f; rot = z; }
-            else if (s->f50 == 0x18 || s->f50 == 0x19 || s->f50 == 0x1A) {
+        if (s->kind == 0x16 && s->state == 0x1F && s->frame == 0) { V z; V *pz = &z; z.x = 0.0f; z.y = 0.0f; z.z = 0.0f; rot = z; }
+        else if (s->kind == 0x11 && s->frame == 0) {
+            if (s->state == 0x1F) { V z; V *pz = &z; z.x = 0.0f; z.y = 0.0f; z.z = 0.0f; rot = z; }
+            else if (s->state == 0x18 || s->state == 0x19 || s->state == 0x1A) {
                 if (!Battle_Get()) { V z; V *pz = &z; z.x = 0.0f; z.y = 0.0f; z.z = 0.0f; rot = z; }
-                else if (s->f14 == 0 || s->f14 == 2) { V z; V *pz = &z; z.x = 0.0f; z.y = 1.5708f; z.z = 0.0f; rot = z; }
+                else if (s->side == 0 || s->side == 2) { V z; V *pz = &z; z.x = 0.0f; z.y = 1.5708f; z.z = 0.0f; rot = z; }
             }
         }
         Vec3 a = *(Vec3 *)pp; Pos(o, a);
