@@ -7,7 +7,7 @@ struct P2 { int x, y; P2() { x = 0; y = 0; } };
 union Color { int word; unsigned char rgba[4]; };
 struct S { char p[0x60]; Layout lay; char padC0[0x1CC]; char f28C[0x10]; int f29C; void *f2A0; int f2A4; char q[0x68]; int f310, f314; char r[0x24]; int f33C; };
 extern const char D_089B838C[1], D_089B84E4[1], D_089B836C[1], D_089B837C[1]; extern int D_08A2DA30, D_08A2DA34, D_08A2DA38; extern Vec2 D_08A2DA40, D_08A2DA50, D_08A2DA60; extern const char *D_08A28C6C;
-int Layout_FindPart(Layout *, const char *); Color Layout_GetPartColor(Layout *, int); void Layout_GetPartPos(Layout *, int, V *); int func_0888FBAC(S *, void *, P2 *); int CharTable_GetRowLength(void *, int); int CharTable_Get(void *, char **, int, int); void *memset(void *, int, unsigned int); void func_088B7218(Layout *, const char *, V *); void Layout_ShowPartNamed(Layout *, const char *, int);
+int Layout_FindPart(Layout *, const char *); Color Layout_GetPartColor(Layout *, int); void Layout_GetPartPos(Layout *, int, V *); int func_0888FBAC(S *, void *, P2 *); int CharTable_GetRowLength(void *, int); int CharTable_Get(void *, char **, int, int); void *memset(void *, int, unsigned int); void Layout_SetPartOffsetNamed(Layout *, const char *, V *); void Layout_ShowPartNamed(Layout *, const char *, int);
 void Layout_DrawText(Layout *, V *, Vec2 *, char *, int, int, int);
 inline int At(S *s) { int x = s->f310; int y = s->f314; return y * 20 + x + s->f29C * 20; }
 inline int Sel(S *s) { int n = -1; if (s->f310 > 0) n = At(s); return n; }
@@ -78,11 +78,11 @@ void func_08892DA4(S *s)
         if (s->f310 == 0) {
             cur.x = s->f310;
             cur.y = s->f314 * 21;
-            func_088B7218(&s->lay, D_089B836C, &cur);
+            Layout_SetPartOffsetNamed(&s->lay, D_089B836C, &cur);
         } else {
             cur.x = s->f310 * 19 + (s->f310 - 1) / 5 * 3 - 19;
             cur.y = s->f314 * 21;
-            func_088B7218(&s->lay, D_089B837C, &cur);
+            Layout_SetPartOffsetNamed(&s->lay, D_089B837C, &cur);
         }
     }
     if (s->f33C == 0)

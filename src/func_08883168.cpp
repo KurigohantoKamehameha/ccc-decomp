@@ -22,11 +22,11 @@ extern const char *D_08A28AD0[6];
 extern const int D_089B6C58[8];
 extern const char D_089B6488[1];
 void Layout_SetPartNamed(Layout *, const char *, int);
-void func_088B70A8(Layout *, const char *);
-void func_088B81F8(Layout *, int);
+void Layout_ClearPartImageNamed(Layout *, const char *);
+void Layout_SetLayer(Layout *, int);
 void MenuIndicator_Init(void *);
-void func_088B7D88(Layout *, int, int);
-void func_088B7470(Layout *, const P2 *);
+void Layout_OverridePartColor(Layout *, int, int);
+void Layout_SetAllPartOffsets(Layout *, const P2 *);
 void Surface_SetResource(void *, int);
 void func_0887CF58(void *);
 void func_0887CE44(void *, int);
@@ -39,9 +39,9 @@ void InfoMatrix_SetParam(void *, const Sel *);
 void InfoMatrix_SetState(void *, const char *, int);
 }
 struct Ind : Layout {
-    void SetC(Color c) { for (int i = 0; i < partCount; i++) func_088B7D88(this, i, c.v); }
-    void Setup(Color c, const P2 &p) { MenuIndicator_Init(this); SetC(c); func_088B7470(this, &p); }
-    void SetPos(float x, float y) { P2 p(x, y); func_088B7470(this, &p); }
+    void SetC(Color c) { for (int i = 0; i < partCount; i++) Layout_OverridePartColor(this, i, c.v); }
+    void Setup(Color c, const P2 &p) { MenuIndicator_Init(this); SetC(c); Layout_SetAllPartOffsets(this, &p); }
+    void SetPos(float x, float y) { P2 p(x, y); Layout_SetAllPartOffsets(this, &p); }
     void Fill(Color c) { SetC(c); } };
 struct Group { char p[0x810]; };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170; Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3]; State st; Ind i1240, i12A0; int f1300; char r[8]; int f130C, f1310; char t[0xE28]; Group g[8]; char w[0x98]; int f6254; };
@@ -56,14 +56,14 @@ extern "C" void func_08883168(S *s)
     for (int i = 0; i < sizeof(D_089B6C80) / sizeof(D_089B6C80[0]); i++)
         Layout_SetPartNamed(&s->lB0, D_089B6C80[i].name, D_089B6C80[i].id);
     for (int i = 0; i < sizeof(D_08A28AD0) / sizeof(D_08A28AD0[0]); i++)
-        func_088B70A8(&s->lB0, D_08A28AD0[i]);
+        Layout_ClearPartImageNamed(&s->lB0, D_08A28AD0[i]);
     Layout_Setup(&s->l110, 0x421, 0x422, 0x13D, 0, true);
     Layout_SetFlags(&s->l110, D_08A29338);
     for (int i = 0; i < sizeof(D_089B6CAC) / sizeof(D_089B6CAC[0]); i++)
         Layout_SetPartNamed(&s->l110, D_089B6CAC[i].name, D_089B6CAC[i].id);
     Layout_Setup(&s->l170, 0x422, 0x423, 0x13D, 0, true);
     Layout_SetFlags(&s->l170, D_08A29338);
-    func_088B81F8(&s->l170, 1);
+    Layout_SetLayer(&s->l170, 1);
     for (int i = 0; i < sizeof(D_089B6D94) / sizeof(D_089B6D94[0]); i++)
         Layout_SetPartNamed(&s->l170, D_089B6D94[i].name, D_089B6D94[i].id);
     P2 p;
@@ -73,12 +73,12 @@ extern "C" void func_08883168(S *s)
     s->i1240.SetC(c);
     p.x = 0.0f;
     p.y = 0.0f;
-    func_088B7470(&s->i1240, &p);
+    Layout_SetAllPartOffsets(&s->i1240, &p);
     MenuIndicator_Init(&s->i12A0);
     s->i12A0.SetC(c);
     p.x = 0.0f;
     p.y = 0.0f;
-    func_088B7470(&s->i12A0, &p);
+    Layout_SetAllPartOffsets(&s->i12A0, &p);
     for (int i = 0; i < 8; i++) {
         s->s1D0[i].Init();
         if (i == 0)

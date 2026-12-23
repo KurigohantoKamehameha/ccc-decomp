@@ -4,8 +4,8 @@ struct Actor { char pad[0x1C04]; virtual void Refresh(); };
 
 
 extern "C" Actor *Actor_FindById(int);
-extern "C" int func_088BB740(void);
-extern "C" int func_088BB76C(void);
+extern "C" int MenuInput_IsLHeld(void);
+extern "C" int MenuInput_IsRHeld(void);
 extern "C" void func_0880B60C(Actor *, int);
 extern "C" void CharaViewer_Update(CharaViewer *u)
 {
@@ -14,8 +14,8 @@ extern "C" void CharaViewer_Update(CharaViewer *u)
         if (id != -1) {
             Actor *a = Actor_FindById(id);
             if (a) {
-                if (func_088BB740()) u->zoom += 0.2f;
-                else if (func_088BB76C()) u->zoom -= 0.2f;
+                if (MenuInput_IsLHeld()) u->zoom += 0.2f;
+                else if (MenuInput_IsRHeld()) u->zoom -= 0.2f;
                 a->Refresh();
                 func_0880B60C(a, 0);
             }

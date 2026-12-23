@@ -30,8 +30,8 @@ struct C {
 extern "C" {
 extern const PMF D_089BCDA8;
 extern const char D_089BCF48[1];
-int func_088BB250(unsigned char);
-int func_088BB204(int);
+int MenuInput_IsCrossPressed(unsigned char);
+int MenuInput_IsCirclePressed(int);
 void MyRoom_StartClose(C *);
 void MyRoom_BackToTop(C *);
 void MyRoom_OpenPage1(C *);
@@ -52,13 +52,13 @@ void MyRoom_SetViewerActive(C *, int);
 int Layout_PlayMotion(Layout *, int, bool, int);
 int Layout_IsMotionStop(Layout *);
 void Layout_SetPartNamed(Layout *, const char *, int);
-void func_088B700C(Layout *, const char *, int, int);
-int func_088B6CEC(Layout *);
+void Layout_SetPartSlotNamed(Layout *, const char *, int, int);
+int Layout_GetFrame(Layout *);
 void MyRoom_SetPhase(SM *, int);
 void MyRoom_SetParam(SM *, const Info *);
 void MyRoom_SetState(SM *, PMF, bool);
-int func_088BAF50(int *, int, int);
-int func_088BAE00(int *, int, int, int);
+int MenuInput_SelectUpDownWrap(int *, int, int);
+int MenuInput_SelectLeftRightRepeat(int *, int, int, int);
 void Se_Play(int);
 void func_08879000(void);
 int func_08879088(void);
@@ -80,7 +80,7 @@ void func_0880B4F8(Actor *, int, int, int);
 #define MOVE() \
     int n = MyRoom_GetItemCount(c); \
     Info t = c->sm.m; \
-    func_088BAF50(&t.a, n, 0); \
+    MenuInput_SelectUpDownWrap(&t.a, n, 0); \
     MyRoom_SetParam(&c->sm, &t)
 #define ENTER() \
     c->f1B0 = c->f1B4; \
@@ -124,14 +124,14 @@ extern "C" void MyRoom_UpdateSelect(C *c)
     c->f1BC = -1;
     switch (c->sm.v) {
     case 0:
-        if (func_088BB250(1)) {
+        if (MenuInput_IsCrossPressed(1)) {
             switch (c->f1B0) {
             case 0: MyRoom_StartClose(c); break;
             case 1: MyRoom_BackToTop(c); break;
             case 2: MyRoom_OpenPage1(c); break;
             case 3: MyRoom_OpenPage1Alt(c); break;
             }
-        } else if (func_088BB204(-1)) {
+        } else if (MenuInput_IsCirclePressed(-1)) {
             MyRoom_GetItemCount(c);
             Info t = c->sm.m;
             switch (c->f1B0) {
@@ -174,7 +174,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                     c->f1B4 = 3;
                     c->f1B8 = 6;
                     PLAY(2, 0);
-                    func_088B700C(&c->a, D_089BCF48, 0x2990000, 2);
+                    Layout_SetPartSlotNamed(&c->a, D_089BCF48, 0x2990000, 2);
                     STATE(1);
                     t.b = c->f5B8[3];
                     MyRoom_SetParam(&c->sm, &t);
@@ -234,7 +234,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 1:
-        if ((c->a.motion == 1 || c->a.motion == 2 || c->a.motion == 3 || c->a.motion == 4) && func_088B6CEC(&c->a) == 5) {
+        if ((c->a.motion == 1 || c->a.motion == 2 || c->a.motion == 3 || c->a.motion == 4) && Layout_GetFrame(&c->a) == 5) {
             Info t = c->sm.m;
             t.a = t.b;
             MyRoom_SetParam(&c->sm, &t);
@@ -319,17 +319,17 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 12:
-        if (func_088B6CEC(&c->a) == 5) { ENTER(); }
+        if (Layout_GetFrame(&c->a) == 5) { ENTER(); }
         if (Layout_IsMotionStop(&c->a)) {
             MyRoom_SetViewerActive(c, 1);
             STATE(0xD);
         }
         break;
     case 13:
-        if (func_088BB250(1)) {
+        if (MenuInput_IsCrossPressed(1)) {
             MyRoom_SetViewerActive(c, 0);
             MyRoom_OpenPage2(c);
-        } else if (func_088BB204(-1)) {
+        } else if (MenuInput_IsCirclePressed(-1)) {
             MyRoom_GetItemCount(c);
             Info t = c->sm.m;
             int cmd = c->f3EC[t.a].cmd;
@@ -360,17 +360,17 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 14:
-        if (func_088B6CEC(&c->a) == 5) { ENTER(); }
+        if (Layout_GetFrame(&c->a) == 5) { ENTER(); }
         if (Layout_IsMotionStop(&c->a)) STATE(0);
         break;
     case 15:
-        if (func_088B6CEC(&c->a) == 5) { ENTER(); }
+        if (Layout_GetFrame(&c->a) == 5) { ENTER(); }
         if (Layout_IsMotionStop(&c->a)) STATE(0x10);
         break;
     case 16:
-        if (func_088BB250(1)) {
+        if (MenuInput_IsCrossPressed(1)) {
             MyRoom_OpenPage4(c);
-        } else if (func_088BB204(-1)) {
+        } else if (MenuInput_IsCirclePressed(-1)) {
             MyRoom_GetItemCount(c);
             Info t = c->sm.m;
             switch (t.a) {
@@ -413,11 +413,11 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 17:
-        if (func_088B6CEC(&c->a) == 5) { ENTER(); }
+        if (Layout_GetFrame(&c->a) == 5) { ENTER(); }
         if (Layout_IsMotionStop(&c->a)) STATE(0xD);
         break;
     case 18:
-        if (func_088B6CEC(&c->a) == 5) {
+        if (Layout_GetFrame(&c->a) == 5) {
             c->f1B0 = c->f1B4;
             Info t = c->sm.m;
             MyRoom_SetParam(&c->sm, &t);
@@ -427,9 +427,9 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         if (Layout_IsMotionStop(&c->a)) STATE(0x13);
         break;
     case 19:
-        if (func_088BB250(1)) {
+        if (MenuInput_IsCrossPressed(1)) {
             MyRoom_OpenPage5(c);
-        } else if (func_088BB204(-1)) {
+        } else if (MenuInput_IsCirclePressed(-1)) {
             const Info &t = c->sm.m;
             int no = t.c * 6 + t.d + 1;
             int ok = 0;
@@ -442,26 +442,26 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         } else {
             int row = 1, col = 5;
             Info t = c->sm.m;
-            func_088BAE00(&t.c, row, 0, 1);
-            func_088BAF50(&t.d, col, 0);
+            MenuInput_SelectLeftRightRepeat(&t.c, row, 0, 1);
+            MenuInput_SelectUpDownWrap(&t.d, col, 0);
             MyRoom_SetParam(&c->sm, &t);
         }
         break;
     case 20:
-        if (func_088B6CEC(&c->a) == 5) { ENTER(); c->f5E5 = 0; }
+        if (Layout_GetFrame(&c->a) == 5) { ENTER(); c->f5E5 = 0; }
         if (Layout_IsMotionStop(&c->a)) STATE(0x10);
         break;
     case 21:
-        if (func_088B6CEC(&c->a) == 5) { ENTER(); }
+        if (Layout_GetFrame(&c->a) == 5) { ENTER(); }
         if (Layout_IsMotionStop(&c->a)) STATE(0x16);
         break;
     case 22:
-        if (func_088BB250(1)) {
+        if (MenuInput_IsCrossPressed(1)) {
             switch (g_Save.f8) {
             case 0: MyRoom_ReturnToPage4(c); break;
             case 1: MyRoom_ReturnToPage4Alt(c); break;
             }
-        } else if (func_088BB204(-1)) {
+        } else if (MenuInput_IsCirclePressed(-1)) {
             Info t = c->sm.m;
             switch (g_Save.f8) {
             case 0:
@@ -506,11 +506,11 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 23:
-        if (func_088B6CEC(&c->a) == 5) { ENTER(); }
+        if (Layout_GetFrame(&c->a) == 5) { ENTER(); }
         if (Layout_IsMotionStop(&c->a)) STATE(0xD);
         break;
     case 24:
-        if (func_088B6CEC(&c->a) == 5) {
+        if (Layout_GetFrame(&c->a) == 5) {
             c->f1B0 = c->f1B4;
             Info t = c->sm.m;
             MyRoom_SetParam(&c->sm, &t);
@@ -520,9 +520,9 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         if (Layout_IsMotionStop(&c->a)) STATE(0x19);
         break;
     case 25:
-        if (func_088BB250(1)) {
+        if (MenuInput_IsCrossPressed(1)) {
             MyRoom_OpenCostumePage(c);
-        } else if (func_088BB204(-1)) {
+        } else if (MenuInput_IsCirclePressed(-1)) {
             const Info &t = c->sm.m;
             int no = t.e * 6 + t.f + 1;
             int ok = 0;
@@ -535,13 +535,13 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         } else {
             int row = 1, col = 5;
             Info t = c->sm.m;
-            func_088BAE00(&t.e, row, 0, 1);
-            func_088BAF50(&t.f, col, 0);
+            MenuInput_SelectLeftRightRepeat(&t.e, row, 0, 1);
+            MenuInput_SelectUpDownWrap(&t.f, col, 0);
             MyRoom_SetParam(&c->sm, &t);
         }
         break;
     case 26:
-        if (func_088B6CEC(&c->a) == 5) { ENTER(); c->f5E6 = 0; }
+        if (Layout_GetFrame(&c->a) == 5) { ENTER(); c->f5E6 = 0; }
         if (Layout_IsMotionStop(&c->a)) STATE(0x16);
         break;
     }

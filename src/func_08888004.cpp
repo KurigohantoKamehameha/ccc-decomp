@@ -9,9 +9,9 @@ struct S { char p[0x50]; char l50[0x980]; Scroll s9D0, s9DC; char p9E8[8]; Bar b
 extern "C" {
 int func_08887B60(S *);
 int func_08887B7C(S *);
-bool func_088BB250(bool);
-bool func_088BB838(int);
-bool func_088BB2F8(int);
+bool MenuInput_IsCrossPressed(bool);
+bool MenuInput_IsLeftRightShoulderPressed(int);
+bool MenuInput_IsSquarePressed(int);
 extern const PMF D_089B73A8;
 void ItemMenu_SetState(void *, const PMF &, bool);
 void ItemMenu_SetParam(void *, const Data *);
@@ -21,13 +21,13 @@ void Layout_SetPartNamed(void *, const char *, int);
 void func_0889CF3C(void *);
 void func_0889CFE4(void *);
 void func_0889CAA4(void *, float, float, int, int, float, bool, int);
-void func_088BB03C(int *, int *, int, int);
-int func_088BB928(Scroll *, int, int, bool *);
+void MenuInput_ScrollList(int *, int *, int, int);
+int ListCursor_Update(Scroll *, int, int, bool *);
 void func_0889CCA4(void *);
 void func_0889CCF4(void *, bool);
 void func_0889CCB0(void *);
 void func_0889CCBC(void *, bool);
-void func_088B7218(void *, const char *, P2 *);
+void Layout_SetPartOffsetNamed(void *, const char *, P2 *);
 }
 inline int Count(S *s) { return s->fABC == 0 ? func_08887B60(s) : func_08887B7C(s); }
 inline int Min(int a, int b) { return a < b ? a : b; }
@@ -35,9 +35,9 @@ extern "C" void func_08888004(S *s)
 {
     int n = Count(s);
     Data t = s->d;
-    if (func_088BB250(true))
+    if (MenuInput_IsCrossPressed(true))
         ItemMenu_SetState(s->fA8C, D_089B73A8, false);
-    else if (func_088BB838(0)) {
+    else if (MenuInput_IsLeftRightShoulderPressed(0)) {
         Se_Play(15);
         s->fABC = s->fABC == 0;
         Layout_SetPartNamed(s->l50, D_08A28B64, s->fABC == 0 ? 0x1350008 : 0x1350009);
@@ -48,7 +48,7 @@ extern "C" void func_08888004(S *s)
             func_0889CAA4(&s->bar, 126.0f, (float)c * 21.0f, 0xFFBA8914, 0xFF211803, (float)c, 1, 14);
         } else
             func_0889CFE4(&s->bar);
-    } else if (func_088BB2F8(0)) {
+    } else if (MenuInput_IsSquarePressed(0)) {
         s->fAC0 = s->fAC0 == 0;
         Se_Play(0x1F);
     } else {
@@ -56,7 +56,7 @@ extern "C" void func_08888004(S *s)
         if (n < 6) {
             int x = s->fABC == 0 ? t.a : t.c;
             int y = s->fABC == 0 ? t.b : t.d;
-            func_088BB03C(&x, &y, n, vis);
+            MenuInput_ScrollList(&x, &y, n, vis);
             if (s->fABC == 0) {
                 t.a = x;
                 t.b = y;
@@ -66,7 +66,7 @@ extern "C" void func_08888004(S *s)
             }
         } else if (s->fABC == 0) {
             bool dir = false;
-            int r = func_088BB928(&s->s9D0, n, vis, &dir);
+            int r = ListCursor_Update(&s->s9D0, n, vis, &dir);
             if (r) {
                 t.a = s->s9D0.pos - s->s9D0.top;
                 t.b = s->s9D0.top;
@@ -84,7 +84,7 @@ extern "C" void func_08888004(S *s)
             }
         } else {
             bool dir = false;
-            int r = func_088BB928(&s->s9DC, n, vis, &dir);
+            int r = ListCursor_Update(&s->s9DC, n, vis, &dir);
             if (r) {
                 t.c = s->s9DC.pos - s->s9DC.top;
                 t.d = s->s9DC.top;
@@ -104,6 +104,6 @@ extern "C" void func_08888004(S *s)
     }
     int row = s->fABC == 0 ? t.b : t.d;
     P2 pos(0.0f, (float)row * 21.0f);
-    func_088B7218(s->l50, D_08A28B60, &pos);
+    Layout_SetPartOffsetNamed(s->l50, D_08A28B60, &pos);
     ItemMenu_SetParam(s->fA8C, &t);
 }

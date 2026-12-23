@@ -12,7 +12,7 @@ typedef struct {
 } State;
 extern char D_089B531C[1], D_089B5324[1], D_089B532C[1], D_089B5334[1], D_089B52B8[1];
 extern void Layout_Setup(Layout *, int, int, int, void *, int);
-extern void func_088B81F8(Layout *, int);
+extern void Layout_SetLayer(Layout *, int);
 extern void func_08878C80(State *);
 extern void EventUI_SetPhase(void *, int);
 extern void EventUI_SetParam(void *, Request *, int);
@@ -32,7 +32,7 @@ void func_08878990(State *s)
     case 0: {
         Layout *layout = &s->layout;
         Layout_Setup(layout, 0x438, 0x438, 0x134, 0, 1);
-        func_088B81F8(layout, s->mode);
+        Layout_SetLayer(layout, s->mode);
         Pair entries[4];
         entries[0].name = D_089B531C;
         entries[0].id = 0x134000C;

@@ -17,7 +17,7 @@ struct Actor;
 extern "C" {
 extern const Handler D_089B4F30; extern const unsigned int D_089BB8A4; extern const Color D_089BB8CC, D_089BB8C8; extern Point D_08B64F60; extern const float D_089B85D8, D_089B85DC; extern const char D_089A7898[8]; extern const int D_089B5004[10];
 extern const char *D_08A288A0, *D_08A28850, *D_08A293D8, *D_08A288A4, *D_08A288A8, *D_08A288AC, *D_08A28854, *D_08A288B8, *D_08A288B0, *D_08A288B4, *D_08A288BC, *D_08A288C0, *D_08A2886C, *D_08A28868, *D_08A28858;
-int EquipMenu_IsState(Phase *, const Handler &); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Point *); Color Layout_GetPartColorNamed(Layout *, const char *); Item *func_088BC3FC(void); Item *func_088BC424(void); int func_088BC524(Item *); void Layout_DrawText(Layout *, const Point *, const Point *, const char *, unsigned int, int, int); int func_088BBF60(Item *, int, int); int func_088BC498(Item *); void func_08894350(const int *, const Point *, const Point *, int, int, int, unsigned int, int, int, int, int); int func_08875D94(S *); int func_08875D70(S *); void func_08878068(S *, Item *); void Layout_DrawTextNamed(Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool); Actor *Actor_FindByKind(int); int Chara_GetHp(Actor *); void func_08875B88(S *, const Point *, int, unsigned int); int func_088BCA34(Item *); int func_088BCA64(Item *); void Layout_Draw(Layout *); void Layout_SetPartAlpha(Layout *, int, Color); void MenuIndicator_Draw(Layout *); void func_0889CD98(Scroll *, unsigned int); void func_0889CC08(Scroll *); void PopupDialog_Draw(void *);
+int EquipMenu_IsState(Phase *, const Handler &); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Point *); Color Layout_GetPartColorNamed(Layout *, const char *); Item *Equip_GetSlot0(void); Item *Equip_GetSlot1(void); int Equip_IsEquipped(Item *); void Layout_DrawText(Layout *, const Point *, const Point *, const char *, unsigned int, int, int); int Equip_ListOwned(Item *, int, int); int Equip_IsNotEquipped(Item *); void func_08894350(const int *, const Point *, const Point *, int, int, int, unsigned int, int, int, int, int); int func_08875D94(S *); int func_08875D70(S *); void func_08878068(S *, Item *); void Layout_DrawTextNamed(Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool); Actor *Actor_FindByKind(int); int Chara_GetHp(Actor *); void func_08875B88(S *, const Point *, int, unsigned int); int Equip_GetBoostedMpSlot0(Item *); int Equip_GetBoostedMpSlot1(Item *); void Layout_Draw(Layout *); void Layout_SetPartAlpha(Layout *, int, Color); void MenuIndicator_Draw(Layout *); void func_0889CD98(Scroll *, unsigned int); void func_0889CC08(Scroll *); void PopupDialog_Draw(void *);
 }
 inline void LayoutView::SetC(Color c) { for (int i = 0; i < partCount; i++) Layout_SetPartAlpha(this, i, c); }
 inline void Surface::Hide() { f34 |= D_089BB8A4; }
@@ -45,22 +45,22 @@ extern "C" void func_088764D0(S *s) {
         Args a = s->t.args;
         if (a.tab == 0) {
             const char *name = D_08A293D8;
-            Item *e = func_088BC3FC();
+            Item *e = Equip_GetSlot0();
             unsigned int c = col.v;
             if (e) {
                 name = e->name;
                 s->s420[0].Show();
-                if (func_088BC524(e)) s->s600[0].Show();
+                if (Equip_IsEquipped(e)) s->s600[0].Show();
             }
             Layout_DrawText(&s->l50, &pos, &D_08B64F60, name, c, 0, 3);
         } else if (a.tab == 1) {
             const char *name = D_08A293D8;
-            Item *e = func_088BC424();
+            Item *e = Equip_GetSlot1();
             unsigned int c = col.v;
             if (e) {
                 name = e->name;
                 s->s420[0].Show();
-                if (func_088BC524(e)) s->s600[0].Show();
+                if (Equip_IsEquipped(e)) s->s600[0].Show();
             }
             Layout_DrawText(&s->l50, &pos, &D_08B64F60, name, c, 0, 3);
         }
@@ -82,7 +82,7 @@ extern "C" void func_088764D0(S *s) {
         p2.y -= 2.0f;
         Color c2 = Layout_GetPartColorNamed(&s->l50, D_08A288AC);
         Item items[5];
-        int n = func_088BBF60(items, 5, b.page);
+        int n = Equip_ListOwned(items, 5, b.page);
         if (n <= 0) {
             Layout_DrawText(&s->l50, &p0, &D_08B64F60, D_089A7898, c0.v, 0, 3);
         } else {
@@ -102,7 +102,7 @@ extern "C" void func_088764D0(S *s) {
                 s->s420[i + 1].SetC(c3.v);
                 s->s600[i + 1].SetC(c3.v);
                 s->s420[i + 1].Show();
-                if (!func_088BC498(&items[i])) s->s600[i + 1].Show();
+                if (!Equip_IsNotEquipped(&items[i])) s->s600[i + 1].Show();
                 p3.y += 21.0f;
                 int num = items[i].fB8;
                 unsigned int k = c2.v; if (i == b.cur) k = ((c2.a << 24) | 0x4C4C06);
@@ -121,11 +121,11 @@ extern "C" void func_088764D0(S *s) {
             bool on = false;
             int m = s->l50.motion;
             if (m == 5 || m == 6 || m == 7) on = true;
-            Item *e0 = func_088BC3FC();
+            Item *e0 = Equip_GetSlot0();
             const char *n0 = D_08A288B8;
             if (e0) n0 = e0->name;
             Layout_DrawTextNamed(&s->l50, D_08A288B0, &D_08B64F60, n0, &off, 0, 3, 0xFF4C4C06, on ? Tab(d, 0) : false);
-            Item *e1 = func_088BC424();
+            Item *e1 = Equip_GetSlot1();
             const char *n1 = D_08A288B8;
             if (e1) n1 = e1->name;
             Layout_DrawTextNamed(&s->l50, D_08A288B4, &D_08B64F60, n1, &off, 0, 3, 0xFF4C4C06, on ? Tab(d, 1) : false);
@@ -144,13 +144,13 @@ extern "C" void func_088764D0(S *s) {
             func_08875B88(s, &q, hp, c.v);
             int v = 0;
             if (cur) {
-                if (d.tab == 0) v = func_088BCA34(cur);
-                else v = func_088BCA64(cur);
+                if (d.tab == 0) v = Equip_GetBoostedMpSlot0(cur);
+                else v = Equip_GetBoostedMpSlot1(cur);
             }
             Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, D_08A288C0), &q);
             q.x -= 12.0f;
             c = Layout_GetPartColorNamed(&s->l50, D_08A288C0);
-            if (!func_088BC524(cur)) {
+            if (!Equip_IsEquipped(cur)) {
                 if (v < hp) Rgb(c, D_089BB8CC.v);
                 else if (hp < v) Rgb(c, D_089BB8C8.v);
             }

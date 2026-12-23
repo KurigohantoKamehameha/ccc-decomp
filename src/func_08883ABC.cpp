@@ -9,11 +9,11 @@ struct State { char p[0x10]; int st; Sel sel; char q[0xC]; };
 extern "C" {
 extern int D_08A29338, D_08A2D920, D_08A2D940; extern P2 D_08A2D930, D_08A2D950; extern const float D_089BB8B0; extern const char *D_08A28AE8, *D_08A28AEC; extern const char D_089B6E14[1];
 void InfoMatrix_SetPhase(State *, int); void InfoMatrix_SetParam(State *, const Sel *); void Layout_ClearFlags(Layout *, int); void Layout_SetFlags(Layout *, int); void Layout_PlayMotion(Layout *, int, bool, int); int Layout_IsMotionStop(Layout *); int Layout_SetPartNamed(Layout *, const char *, int);
-void func_088B7D88(Layout *, int, Color); void func_088B7470(Layout *, const P2 *); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, P2 *); Color Layout_GetPartColorNamed(Layout *, const char *);
-int func_088BB204(int); int func_088BB250(bool); int func_0887BDEC(void *, int, int); int TextField_CalcHeight(int, int); void func_0889CAA4(Bar *, float, float, int, int, float, int, int); void func_0889CD2C(Bar *, const P2 *); void func_0889CF2C(Bar *); void Se_Play(int); int func_088BABA0(int *, int, int, int, int); int func_088BACA4(int *, int, int, bool); void Surface_SetResource(void *, int); void func_0887DC5C(void *); void func_0889CCBC(Bar *, int); void func_0889CCF4(Bar *, int);
+void Layout_OverridePartColor(Layout *, int, Color); void Layout_SetAllPartOffsets(Layout *, const P2 *); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, P2 *); Color Layout_GetPartColorNamed(Layout *, const char *);
+int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(bool); int func_0887BDEC(void *, int, int); int TextField_CalcHeight(int, int); void func_0889CAA4(Bar *, float, float, int, int, float, int, int); void func_0889CD2C(Bar *, const P2 *); void func_0889CF2C(Bar *); void Se_Play(int); int MenuInput_SelectLeftRightShoulder(int *, int, int, int, int); int MenuInput_SelectUpDown(int *, int, int, bool); void Surface_SetResource(void *, int); void func_0887DC5C(void *); void func_0889CCBC(Bar *, int); void func_0889CCF4(Bar *, int);
 }
 struct Ind : Layout {
-    void SetC(Color c) { for (int i = 0; i < partCount; i++) func_088B7D88(this, i, c); } void Fill(Color c) { SetC(c); } };
+    void SetC(Color c) { for (int i = 0; i < partCount; i++) Layout_OverridePartColor(this, i, c); } void Fill(Color c) { SetC(c); } };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170; char p1D0[0x500]; Surface s6D0[5]; char p860[0x9B0]; State st; Ind i1240, i12A0; int f1300, f1304, f1308, f130C, f1310; char p1314[0xC]; char f1320[0x5EC]; char f190C[0x20]; char f192C[0x4894]; Bar f61C0; bool f6258; int Txt(int k, const Sel *t); };
 extern "C" { void func_08885138(S *, int); int InfoMatrixEx_IsMotionStop(S *, int); int func_088846D4(S *, int, int, int); void func_0887CF58(S *); void func_0887D188(S *); void InfoMatrixEx_UpdateIcons(S *); int func_0887D79C(S *); }
 inline int Txt(S *s, int k, const Sel *t) { return func_088846D4(s, k, s->f1304, t->c); }
@@ -55,7 +55,7 @@ extern "C" void func_08883ABC(S *s) {
             else if (s->f1304 == 3) {
                 if (InfoMatrixEx_IsMotionStop(s, 11)) s->f6258 = false;
             }
-        } else if (func_088BB204(-1)) {
+        } else if (MenuInput_IsCirclePressed(-1)) {
             int se = 7;
             void *obj = s->f190C;
             if (obj) {
@@ -101,13 +101,13 @@ extern "C" void func_08883ABC(S *s) {
                 }
             }
         } else {
-            if (func_088BB250(1)) {
+            if (MenuInput_IsCrossPressed(1)) {
             InfoMatrix_SetPhase(&s->st, 3);
         } else {
             func_0887CF58(s);
             if (s->f1308 == 0) {
                 int mv = 0;
-                if (!s->f6258) mv = func_088BABA0(&s->f1304, 3, 0, 1, 0);
+                if (!s->f6258) mv = MenuInput_SelectLeftRightShoulder(&s->f1304, 3, 0, 1, 0);
                 if (mv) {
                     Se_Play(15);
                     Sel h = s->st.sel;
@@ -140,7 +140,7 @@ extern "C" void func_08883ABC(S *s) {
                         cnt = 1;
                     }
                     Sel h = s->st.sel;
-                    if (func_088BACA4(&h.c, cnt, 0, true)) {
+                    if (MenuInput_SelectUpDown(&h.c, cnt, 0, true)) {
                         if (!D_08A2D940) { D_08A2D940 = 1; D_08A2D950.x = D_089BB8B0; D_08A2D950.y = D_089BB8B0 + 12.0f; }
                         int h1 = TextField_CalcHeight(func_088846D4(s, h.a, s->f1304, h.c), 28);
                             func_0889CAA4(&s->f61C0, 177.0f, h1 * D_08A2D950.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
@@ -152,7 +152,7 @@ extern "C" void func_08883ABC(S *s) {
                     s->i12A0.SetC(c);
                     P2 p(0.0f, 0.0f);
                     Layout_GetPartPos(&s->lB0, Layout_FindPart(&s->lB0, nm), &p);
-                    func_088B7470(&s->i12A0, &p);
+                    Layout_SetAllPartOffsets(&s->i12A0, &p);
                     InfoMatrix_SetParam(&s->st, &h);
                 }
             }
@@ -195,13 +195,13 @@ extern "C" void func_08883ABC(S *s) {
         if (Layout_IsMotionStop(&s->l170)) InfoMatrix_SetPhase(&s->st, 7);
         break;
     case 7:
-        if (func_088BB250(1)) {
+        if (MenuInput_IsCrossPressed(1)) {
             InfoMatrix_SetPhase(&s->st, 8);
         } else {
             int m = TextField_CalcHeight(func_0887D79C(s), 28) - 7;
             if (m < 0) m = 0;
             Sel h = s->st.sel;
-            int r = func_088BACA4(&h.b, m, 0, false);
+            int r = MenuInput_SelectUpDown(&h.b, m, 0, false);
             if (r) {
                 InfoMatrix_SetParam(&s->st, &h);
                 if (r == 1) func_0889CCBC(&s->f61C0, 1);

@@ -24,7 +24,7 @@ struct BattleView : Battle {
 extern "C" {
 extern const char D_089B1FF8[1], D_089B2004[1];
 int Layout_FindPart(void *, const char *);
-void func_088B76D0(void *, int, LocalVec3 *);
+void Layout_ReadPartPos3(void *, int, LocalVec3 *);
 LocalColor Layout_GetPartColorNamed(void *, const char *);
 int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 extern const int D_089B1670[20];
@@ -42,14 +42,14 @@ extern "C" void func_0885EDBC(BattleHud *s, int who)
     pos.z = 0.0f;
     int x, y, k;
     if (who == 0) {
-        func_088B76D0(s, Layout_FindPart(s, D_089B1FF8), &pos);
+        Layout_ReadPartPos3(s, Layout_FindPart(s, D_089B1FF8), &pos);
         c = Layout_GetPartColorNamed(s, D_089B1FF8);
         float fx = pos.x, fy = pos.y;
         k = s->f7EC & 1;
         x = (int)fx;
         y = (int)fy;
     } else {
-        func_088B76D0(s, Layout_FindPart(s, D_089B2004), &pos);
+        Layout_ReadPartPos3(s, Layout_FindPart(s, D_089B2004), &pos);
         c = Layout_GetPartColorNamed(s, D_089B2004);
         float fx = pos.x, fy = pos.y;
         k = s->f7EC & 1;

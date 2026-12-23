@@ -3,7 +3,7 @@
 typedef struct { void *left, *right; } Assets;
 extern Assets D_08B64FF0;
 extern const char D_089B7148[1], D_089B7168[1], D_089B7188[1], D_089B71A8[1];
-extern void func_088B988C(int);
+extern void LayoutRes_CenterScripts(int);
 unsigned char InfoMatPop_LoadAssets(void)
 {
     Assets *assets = &D_08B64FF0;
@@ -11,7 +11,7 @@ unsigned char InfoMatPop_LoadAssets(void)
     assets->right = 0;
     if (!LayoutRes_Load(D_089B7148, 0x412, 1))
         return 0;
-    func_088B988C(0x412);
+    LayoutRes_CenterScripts(0x412);
     if (!ResTable_Add(D_089B7168, 0x412))
         return 0;
     if (!TexBank_Load(D_089B7188, 0x139, 0))

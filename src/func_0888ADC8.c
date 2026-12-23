@@ -3,7 +3,7 @@
 typedef struct { char p[0x120]; Layout a; Layout b; char q[0x2AC]; int page; } S;
 extern void Layout_PlayMotion(Layout *, int, int, int);
 extern void Layout_ResetParts(Layout *);
-extern void func_088B7FF8(Layout *);
+extern void Layout_ClearFade(Layout *);
 void func_0888ADC8(S *s)
 {
     int motion = 2;
@@ -26,6 +26,6 @@ void func_0888ADC8(S *s)
     }
     Layout_PlayMotion(&s->a, motion, 1, 0);
     Layout_ResetParts(&s->a);
-    func_088B7FF8(&s->b);
+    Layout_ClearFade(&s->b);
     Layout_PlayMotion(&s->b, 1, 1, 0);
 }

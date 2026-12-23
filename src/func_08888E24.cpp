@@ -18,15 +18,15 @@ void Surface_SetResource(void *, int);
 char *func_08887BB8(S *, int, int *);
 char *func_08887B98(S *, int, int *);
 void func_088BCB10(char *, int, int *, int *);
-void func_088BCA94(char *, int, int *, int *);
+void Equip_GetEffectIcons(char *, int, int *, int *);
 extern const char *D_08A28B6C, *D_08A28B70, *D_08A28B74, *D_08A28B78;
 extern const Vec2 D_08B64F60;
 void Layout_DrawTextNamed(void *, const char *, const Vec2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
 const char *Command_FormatBoostMp(char *);
-void func_088BC738(char *, const char **, int *, int *);
-void func_088BC6CC(char *, const char **, int *, int *);
-const char *func_088BC620(char *);
-int func_088BC954(char *);
+void Equip_FormatEffectText(char *, const char **, int *, int *);
+void Equip_GetSkillTexts(char *, const char **, int *, int *);
+const char *Equip_GetSkillName(char *);
+int Equip_GetSkillData08(char *);
 int func_08887B7C(S *);
 int func_08887B60(S *);
 extern unsigned int D_089BB8A4;
@@ -88,12 +88,12 @@ extern "C" void func_08888E24(S *s)
                 const char *t = Command_FormatBoostMp(h);
                 const char *u = 0;
                 int v = 0, w = 0;
-                func_088BC738(h, &u, &v, &w);
+                Equip_FormatEffectText(h, &u, &v, &w);
                 Layout_DrawTextNamed(s->l50, D_08A28B6C, &D_08B64F60, t, &pos, 16, 3, -1, 0);
                 Layout_DrawTextNamed(s->l50, D_08A28B70, &D_08B64F60, u, &pos, 16, 3, -1, 0);
                 pos.y = 21.0f;
-                t = func_088BC620(h);
-                func_088BC6CC(h, &u, &v, &w);
+                t = Equip_GetSkillName(h);
+                Equip_GetSkillTexts(h, &u, &v, &w);
                 Layout_DrawTextNamed(s->l50, D_08A28B6C, &D_08B64F60, t, &pos, 16, 3, -1, 0);
                 Layout_DrawTextNamed(s->l50, D_08A28B70, &D_08B64F60, u, &pos, 16, 3, -1, 0);
             } else {
@@ -103,7 +103,7 @@ extern "C" void func_08888E24(S *s)
                 Layout_DrawTextNamed(s->l50, D_08A28B6C, &D_08B64F60, t3, &pos, 16, 3, -1, 0);
             }
             if (s->fAC0 == 0)
-                mp = func_088BC954(h);
+                mp = Equip_GetSkillData08(h);
         }
         if (func_08887B7C(s) <= 0)
             mp = -1;
@@ -127,7 +127,7 @@ extern "C" void func_08888E24(S *s)
             int e = 0;
             char *h = func_08887BB8(s, j, &e);
             int a = -1, b = -1;
-            func_088BCA94(h, s->fAC0, &a, &b);
+            Equip_GetEffectIcons(h, s->fAC0, &a, &b);
             if (s->fAC0 == 1) {
                 Surface_SetResource(&s->pr[0].frame, a);
                 Surface_SetResource(&s->pr[1].frame, b);

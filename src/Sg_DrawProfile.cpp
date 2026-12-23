@@ -12,7 +12,7 @@ struct S { char p[0x50]; Lay l0, l1, l2, l3, l4; char seq[0x10]; int state; Info
 extern const char D_089B91F8[1], D_089B91F0[1], D_089B9200[1], D_089B9BEC[1], D_089B9BF4[1], D_089B9B9C[1], D_089B9BFC[1];
 extern const char *D_08A28EE4, *D_08A28EE8, *D_08A28EEC, *D_08A29338, *D_08A28EF0[9], *D_08A28EBC[10], *D_08A28E30[11], *D_08A28E5C[11], *D_08A28E88[11];
 extern float D_089BB8B0; extern int D_08A2E070, D_08A2E074; extern V D_08A2E080, D_08A2E090;
-int Sg_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); void func_088B779C(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, int); void MenuIndicator_Draw(Ind *); void func_088BA9B8(void *); void Layout_ShowPartNamed(void *, const char *, int); const char *Sg_GetEntryLayout(S *, int); int Text_Measure(const char *, int, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); void Layout_ClearFlags(void *, const char *); void Layout_SetFlags(void *, const char *); void func_088B7A2C(void *, const char *, int); V func_089986A8(const V *, const V *); V func_089986D0(const V *, const V *); const char *func_0889E750(S *, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, int); void func_088BA77C(float, float, float, float, int, int); void func_088BA6B0(V *, V *, V *, const char *, int, int, int, int, int); void func_0889CD58(void *, int); void func_0889CC08(void *); void func_088BA7C0(int, int); void Layout_Draw(void *); void Sg_PositionProfileIcons(S *);
+int Sg_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); void Layout_SetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, int); void MenuIndicator_Draw(Ind *); void FadeRect_Draw(void *); void Layout_ShowPartNamed(void *, const char *, int); const char *Sg_GetEntryLayout(S *, int); int Text_Measure(const char *, int, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); void Layout_ClearFlags(void *, const char *); void Layout_SetFlags(void *, const char *); void Layout_SetPartColorNamed(void *, const char *, int); V func_089986A8(const V *, const V *); V func_089986D0(const V *, const V *); const char *func_0889E750(S *, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, int); void Gfx_PushScissorRect(float, float, float, float, int, int); void Text_DrawFormattedVec(V *, V *, V *, const char *, int, int, int, int, int); void func_0889CD58(void *, int); void func_0889CC08(void *); void Gfx_PushScreenScissor(int, int); void Layout_Draw(void *); void Sg_PositionProfileIcons(S *);
 }
 inline V Add(const V &a, const V &b) { V r = func_089986A8(&a, &b); return r; }
 inline V Sub(const V &a, const V &b) { V r = func_089986D0(&a, &b); return r; }
@@ -37,7 +37,7 @@ extern "C" void Sg_DrawProfile(S *s)
         Layout_GetPartPos(&s->l0, Layout_FindPart(&s->l0, D_08A28EE4), &p);
         p.y -= off;
         p.y += cur.a * 21.0f;
-        func_088B779C(&s->l0, Layout_FindPart(&s->l0, D_08A28EE4), &p);
+        Layout_SetPartPos(&s->l0, Layout_FindPart(&s->l0, D_08A28EE4), &p);
     }
     {
         V p(0.0f, 0.0f);
@@ -50,7 +50,7 @@ extern "C" void Sg_DrawProfile(S *s)
         SetCol(&s->ind, c);
         MenuIndicator_Draw(&s->ind);
     }
-    func_088BA9B8(s->f2E0);
+    FadeRect_Draw(s->f2E0);
     V size(D_089BB8B0, D_089BB8B0);
     {
         V p(0.0f, 0.0f);
@@ -79,7 +79,7 @@ extern "C" void Sg_DrawProfile(S *s)
                 Layout_GetPartPos(&s->l0, Layout_FindPart(&s->l0, D_08A28EF0[row]), &r);
                 r.y -= off;
                 r.y += row * 21.0f;
-                func_088B779C(&s->l0, Layout_FindPart(&s->l0, D_08A28EF0[row]), &r);
+                Layout_SetPartPos(&s->l0, Layout_FindPart(&s->l0, D_08A28EF0[row]), &r);
                 Layout_ShowPartNamed(&s->l0, D_08A28EF0[row], 1);
                 p.y += 21.0f;
                 row++;
@@ -105,7 +105,7 @@ extern "C" void Sg_DrawProfile(S *s)
                 k.rgba[1] = 0x46;
                 k.rgba[2] = 0x1E;
                 k.rgba[3] = (int)((k.rgba[3] / 153.0f) * 255.0f);
-                func_088B7A2C(&s->l1, nm, k.word);
+                Layout_SetPartColorNamed(&s->l1, nm, k.word);
                 V a(0.0f, 0.0f);
                 Layout_GetPartPos(&s->l1, Layout_FindPart(&s->l1, D_08A28E88[i]), &a);
                 V b(0.0f, 0.0f);
@@ -113,7 +113,7 @@ extern "C" void Sg_DrawProfile(S *s)
                 V d(0.0f, 0.0f);
                 Layout_GetPartPos(&s->l1, Layout_FindPart(&s->l1, D_08A28E88[0]), &d);
                 r = Sub(Add(a, b), d);
-                func_088B779C(&s->l1, Layout_FindPart(&s->l1, D_089B9BEC), &r);
+                Layout_SetPartPos(&s->l1, Layout_FindPart(&s->l1, D_089B9BEC), &r);
             }
         }
         for (unsigned int i = 0; i < 11; i++) {
@@ -148,60 +148,60 @@ extern "C" void Sg_DrawProfile(S *s)
         switch (cur.e) {
         case 0:
             Layout_DrawTextNamed(&s->l2, n1, &size, s->texts[0].head, &z, 16, 3, -1, 0);
-            func_088BA77C(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
+            Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
             const char *body = s->texts[0].body;
             V p(0.0f, 0.0f);
             Layout_GetPartPos(&s->l2, Layout_FindPart(&s->l2, n2), &p);
             p.y -= in->d * D_08A2E090.y;
             Color k = Layout_GetPartColorNamed(&s->l2, n2);
-            func_088BA6B0(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
+            Text_DrawFormattedVec(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
             func_0889CD58(s->f310, k.word);
             func_0889CC08(s->f310);
-            func_088BA7C0(1, 14);
+            Gfx_PushScreenScissor(1, 14);
             break;
         case 1:
             {
                 Layout_DrawTextNamed(&s->l2, n1, &size, s->texts[1].head, &z, 16, 3, -1, 0);
-                func_088BA77C(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
+                Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
                 const char *body = s->texts[1].body;
                 V p(0.0f, 0.0f);
                 Layout_GetPartPos(&s->l2, Layout_FindPart(&s->l2, n2), &p);
                 p.y -= in->d * D_08A2E090.y;
                 Color k = Layout_GetPartColorNamed(&s->l2, n2);
-                func_088BA6B0(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
+                Text_DrawFormattedVec(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
                 func_0889CD58(s->f310, k.word);
                 func_0889CC08(s->f310);
-                func_088BA7C0(1, 14);
+                Gfx_PushScreenScissor(1, 14);
                 break;
             }
         case 2:
             {
                 Layout_DrawTextNamed(&s->l2, n1, &size, s->texts[2].head, &z, 16, 3, -1, 0);
-                func_088BA77C(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
+                Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
                 const char *body = s->texts[2].body;
                 V p(0.0f, 0.0f);
                 Layout_GetPartPos(&s->l2, Layout_FindPart(&s->l2, n2), &p);
                 p.y -= in->d * D_08A2E090.y;
                 Color k = Layout_GetPartColorNamed(&s->l2, n2);
-                func_088BA6B0(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
+                Text_DrawFormattedVec(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
                 func_0889CD58(s->f310, k.word);
                 func_0889CC08(s->f310);
-                func_088BA7C0(1, 14);
+                Gfx_PushScreenScissor(1, 14);
                 break;
             }
         case 3:
             {
                 Layout_DrawTextNamed(&s->l2, n1, &size, s->texts[3].head, &z, 16, 3, -1, 0);
-                func_088BA77C(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
+                Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
                 const char *body = s->texts[3].body;
                 V p(0.0f, 0.0f);
                 Layout_GetPartPos(&s->l2, Layout_FindPart(&s->l2, n2), &p);
                 p.y -= in->d * D_08A2E090.y;
                 Color k = Layout_GetPartColorNamed(&s->l2, n2);
-                func_088BA6B0(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
+                Text_DrawFormattedVec(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
                 func_0889CD58(s->f310, k.word);
                 func_0889CC08(s->f310);
-                func_088BA7C0(1, 14);
+                Gfx_PushScreenScissor(1, 14);
                 break;
             }
         }

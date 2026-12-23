@@ -12,7 +12,7 @@ struct S { char p[0x50]; char lay[0x150]; Surf s1A0, s1F0, s240, s290; char q[0x
 extern Save g_Save; extern int D_08A2E260, D_08A2E268; extern float D_08A2E264, D_089BB8B0, D_08B64FA0; extern V D_08A2E270, D_08B64F60; extern const float D_089B85D8, D_089B85DC; extern int D_089BB8A4, D_089BB1A8[1], D_089BAD08[1], D_089BB1D0[1];
 extern const char *D_08A29188, *D_08A2918C, *D_08A29190, *D_08A29194, *D_08A29198, *D_08A2919C, *D_08A291A0, *D_08A291A4, *D_08A291A8, *D_08A291AC, *D_08A291B0, *D_08A291B4, *D_08A291B8, *D_08A291BC, *D_08A293D8;
 int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, int); int Text_MeasureExpanded(const char *, int);
-Item *func_088BC3FC(void); Item *func_088BC424(void); int func_088946E0(int); void func_088942EC(V *, int, int, int, int, int, int); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int);
+Item *Equip_GetSlot0(void); Item *Equip_GetSlot1(void); int func_088946E0(int); void func_088942EC(V *, int, int, int, int, int, int); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int);
 int func_088256C0(int, int); int func_08825954(int, int); int ChaData_Text0(int); const char *ChaData_Text2(int); const char *ChaData_Text3(int); int SkillData_Get04(int); int SkillData_Get08(int); int func_08825BF4(int); int Flag_Get(int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *);
 }
 inline V DigitSize() { V r(D_089B85D8, D_089B85DC); return r; }
@@ -56,7 +56,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         s->s240.pos = p;
         SetFade(s->s240, c.word);
     }
-    Item *it = func_088BC3FC();
+    Item *it = Equip_GetSlot0();
     if (it) {
         Layout_DrawTextNamed(s->lay, D_08A2919C, &D_08B64F60, it->name, &V(-8.0f, 0.0f), 16, 3, -1, 0);
         s->s240.f34 &= ~D_089BB8A4;
@@ -74,7 +74,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         SetFade(s->s290, c.word);
     }
     {
-        Item *it = func_088BC424();
+        Item *it = Equip_GetSlot1();
         if (it) {
             Layout_DrawTextNamed(s->lay, D_08A291A4, &D_08B64F60, it->name, &V(-8.0f, 0.0f), 16, 3, -1, 0);
             s->s290.f34 &= ~D_089BB8A4;

@@ -13,7 +13,7 @@ typedef struct {
 typedef struct StateHandler StateHandler;
 
 extern int ResTable_Add(const char *, int);
-extern int func_088B988C(int);
+extern int LayoutRes_CenterScripts(int);
 
 typedef struct {
     AssetBuffer general;
@@ -79,9 +79,9 @@ void Sg_LoadAssets(Menu *menu)
             Sg_SetState(&menu->sequence, &D_089B9218, 0);
             break;
         }
-        if (!func_088B988C(0x429) ||
-            !func_088B988C(0x42A) ||
-            !func_088B988C(0x42B)) {
+        if (!LayoutRes_CenterScripts(0x429) ||
+            !LayoutRes_CenterScripts(0x42A) ||
+            !LayoutRes_CenterScripts(0x42B)) {
             Sg_SetState(&menu->sequence, &D_089B9218, 0);
             return;
         }

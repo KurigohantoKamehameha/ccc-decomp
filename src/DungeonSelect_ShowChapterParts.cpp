@@ -8,7 +8,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK Layout_SetPartNamed(s32, s32, s32);
-M2C_UNK func_088B70A8(s32, s32);
+M2C_UNK Layout_ClearPartImageNamed(s32, s32);
 s32 DungeonSelect_GetMaxChapter(s32);
 extern s32 D_089BC9C8;
 extern s32 D_089BC9E4;
@@ -31,7 +31,7 @@ void DungeonSelect_ShowChapterParts(s32 arg0, s32 arg1) {
         var_s1 = &D_089BC9E4;
         var_s0 = &D_089BC9C8;
         do {
-            func_088B70A8(temp_s3, *var_s2);
+            Layout_ClearPartImageNamed(temp_s3, *var_s2);
             var_a0 = *var_s1;
             if (temp_s5 >= var_s4) {
                 var_a0 = *var_s0;

@@ -9,7 +9,7 @@ int MyRoom_LoadAssets(MyRoom *r);
 int LayoutRes_Load(char *path, int id, int mode);
 int ResTable_Add(char *path, int id);
 int TexBank_Load(char *path, int id, int mode);
-int func_088B988C(int id);
+int LayoutRes_CenterScripts(int id);
 void Sound_LoadBank(void *s, int id);
 void MyRoom_SetState(void *msg, char *text, int a);
 void MyRoom_SetPhase(void *msg, int a);
@@ -30,7 +30,7 @@ void MyRoom_LoadAssets2(MyRoom *r)
             MyRoom_SetState(r->state, D_089BCDB8, 0);
             break;
         }
-        if (func_088B988C(0x442) != 0 && func_088B988C(0x445) != 0) {
+        if (LayoutRes_CenterScripts(0x442) != 0 && LayoutRes_CenterScripts(0x445) != 0) {
             Sound_LoadBank(g_Sound, 4);
             Sound_LoadBank(g_Sound, 0x58);
             MyRoom_SetPhase(r->state, 1);

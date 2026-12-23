@@ -48,9 +48,9 @@ void MyRoom_DrawPage5(Obj *);
 void MyRoom_DrawPage7(Obj *);
 void MyRoom_DrawPage9(Obj *);
 void MyRoom_DrawPage10(Obj *);
-void func_088B887C(void *);
+void Layout_NegatePriorities(void *);
 void Layout_Draw(void *);
-void func_088B88A4(void *);
+void Layout_RestorePriorities(void *);
 void MenuIndicator_Draw(void *);
 }
 static inline void SetColor(Ind *d, Color c)
@@ -137,9 +137,9 @@ extern "C" void MyRoom_Draw(Obj *o)
     }
     Layout_ShowPartNamed(o->layout, D_089BD0B0, o->f5E9);
     if (o->f5E7) {
-        func_088B887C(o->layout);
+        Layout_NegatePriorities(o->layout);
         Layout_Draw(o->layout);
-        func_088B88A4(o->layout);
+        Layout_RestorePriorities(o->layout);
     } else {
         Layout_Draw(o->layout);
     }

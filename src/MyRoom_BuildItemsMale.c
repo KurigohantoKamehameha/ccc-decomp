@@ -22,7 +22,7 @@ struct Obj {
 
 extern const char *D_08A295A0[6];
 extern struct EntryC D_089BCF78[6];
-int func_088BD1C8(int, int);
+int Item_IsOwned(int, int);
 void MyRoom_BuildItemsMale(struct Obj *s) {
     int idx;
     float y;
@@ -33,7 +33,7 @@ void MyRoom_BuildItemsMale(struct Obj *s) {
     id1 = 0x5A;
     id2 = 0x442;
     if (g_Save.f8 == 0) {
-        if (func_088BD1C8(0x1D, 0)) {
+        if (Item_IsOwned(0x1D, 0)) {
             s->items[idx].f10 = id1;
             s->items[idx].f14 = id2;
             s->items[idx].f0 = D_08A295A0[0];
@@ -48,7 +48,7 @@ void MyRoom_BuildItemsMale(struct Obj *s) {
         }
         id1++;
         id2++;
-        if (func_088BD1C8(0x1D, 1)) {
+        if (Item_IsOwned(0x1D, 1)) {
             s->items[idx].f10 = id1;
             s->items[idx].f14 = id2;
             s->items[idx].f0 = D_08A295A0[1];
@@ -63,7 +63,7 @@ void MyRoom_BuildItemsMale(struct Obj *s) {
         }
         id1++;
         id2++;
-        if (func_088BD1C8(0x1D, 2)) {
+        if (Item_IsOwned(0x1D, 2)) {
             s->items[idx].f10 = id1;
             s->items[idx].f14 = id2;
             s->items[idx].f0 = D_08A295A0[2];
@@ -78,7 +78,7 @@ void MyRoom_BuildItemsMale(struct Obj *s) {
         }
         id1++;
         id2++;
-        if (func_088BD1C8(0x1D, 3)) {
+        if (Item_IsOwned(0x1D, 3)) {
             s->items[idx].f10 = id1;
             s->items[idx].f14 = id2;
             s->items[idx].f0 = D_08A295A0[3];
@@ -93,7 +93,7 @@ void MyRoom_BuildItemsMale(struct Obj *s) {
         }
         id1++;
         id2++;
-        if (func_088BD1C8(0x1D, 4)) {
+        if (Item_IsOwned(0x1D, 4)) {
             s->items[idx].f10 = id1;
             s->items[idx].f14 = id2;
             s->items[idx].f0 = D_08A295A0[4];

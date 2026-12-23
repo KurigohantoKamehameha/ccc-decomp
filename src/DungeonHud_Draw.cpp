@@ -5,9 +5,9 @@ struct Layout { int f0; void *f4; };
 
 extern "C" {
 extern char D_089BBD48[];
-int func_088B9E00(Layout *, const char *);
+int LayoutMob_FindPart(Layout *, const char *);
 AssetSelection func_088A3E14(void);
-void func_088BA1C8(Layout *, int, unsigned char);
+void LayoutMob_ShowPart(Layout *, int, unsigned char);
 void Mob_Draw(void *, int, float, float);
 void DungeonHud_DrawCounters(DungeonHud *);
 void func_088A3D44(AssetSelection *, int);
@@ -28,10 +28,10 @@ void DungeonHud_Draw(DungeonHud *m)
     if (m->flags & 0x20)
         return;
     if (!(m->flags & 4)) {
-        int idx = func_088B9E00(((Layout *)m->layout), D_089BBD48);
+        int idx = LayoutMob_FindPart(((Layout *)m->layout), D_089BBD48);
         AssetSelection sel;
         sel = func_088A3E14();
-        func_088BA1C8(((Layout *)m->layout), idx, sel.valid);
+        LayoutMob_ShowPart(((Layout *)m->layout), idx, sel.valid);
         Mob_Draw(((Layout *)m->layout)->f4, 0, 0.0f, 0.0f);
         DungeonHud_DrawCounters(m);
         func_088A3D44(&sel, 2);

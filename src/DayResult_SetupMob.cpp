@@ -22,12 +22,12 @@ extern "C" {
     void DayResult_SetCharaFaces(O *);
     void DayResult_SetNumberDigits(O *);
     Sel func_088A3E14(void);
-    int func_088B9E00(Mob *, const char *);
-    void func_088B9D74(Mob **, int, int);
+    int LayoutMob_FindPart(Mob *, const char *);
+    void Layout_SetMobPartImage(Mob **, int, int);
     void func_088A3D44(void *, int);
 }
 inline Sel::~Sel() { func_088A3D44(this, 2); }
-inline void Set(O *o, const char *n, int v) { func_088B9D74(&o->mob, func_088B9E00(o->mob, n), v); }
+inline void Set(O *o, const char *n, int v) { Layout_SetMobPartImage(&o->mob, LayoutMob_FindPart(o->mob, n), v); }
 extern "C" void DayResult_SetupMob(O *o)
 {
     int i, p;

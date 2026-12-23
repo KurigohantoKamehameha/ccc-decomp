@@ -11,13 +11,13 @@ extern Size D_08B64F60;
 int Shop_IsState(void *, const char *);
 const char *Chunk_Find(void *, int);
 void Layout_DrawTextNamed(Layout *, const char *, const Size *, const char *, const Pos *, int, unsigned int, unsigned int, unsigned char);
-void func_088B7AE0(Layout *, const char *, Color4);
+void Layout_SetPartRgbNamed(Layout *, const char *, Color4);
 inline void Item(Layout *lay, const char *const &name, const Size *size, const char *text, int on, const char *part)
 {
     int color = on ? 0xFF48300D : -1;
     Pos p(0, 0);
     Layout_DrawTextNamed(lay, name, size, text, &p, 0, 3, color, 1);
-    if (on) func_088B7AE0(lay, part, Color4(color));
+    if (on) Layout_SetPartRgbNamed(lay, part, Color4(color));
 }
 void func_088A7B24(S *s)
 {

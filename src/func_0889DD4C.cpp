@@ -7,7 +7,7 @@ struct S { char p[0x50]; Layout lay; char padB0[0x3580]; int f3630[18]; int f367
 extern const Entry D_089B9518[10];
 extern const char D_089B94AC[1];
 void Layout_SetPartNamed(Layout *, const char *, int);
-void func_088B71A4(Layout *, const char *, int *);
+void Layout_GetPartImageNamed(Layout *, const char *, int *);
 void PtrList_NewOrFail(Vec *, int);
 void IntRing_Set(Vec *, int *, int);
 unsigned int IntRing_GetSize(Vec *);
@@ -40,7 +40,7 @@ void func_0889DD4C(S *s)
     PtrList_NewOrFail(&s->a, 10);
     for (unsigned int i = 0; i < 10; i++) {
         int v = -1;
-        func_088B71A4(&s->lay, D_089B9518[i].name, &v);
+        Layout_GetPartImageNamed(&s->lay, D_089B9518[i].name, &v);
         IntRing_Set(&s->a, &v, i);
     }
     PtrList_NewOrFail(&s->b, 9);

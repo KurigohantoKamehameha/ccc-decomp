@@ -7,7 +7,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-int func_088B8838(void *, int);
+int Layout_HasFlags(void *, int);
 M2C_UNK Layout_Update(void *);
 extern s32 D_089BB8A4;
 extern s32 D_08A29338;
@@ -16,7 +16,7 @@ void func_088A30FC(void *arg0)
   u32 var_a0;
   void *temp_s2;
   temp_s2 = (void *) (((s8 *) arg0) + 0x50);
-  if (func_088B8838(temp_s2, D_08A29338) == 0)
+  if (Layout_HasFlags(temp_s2, D_08A29338) == 0)
   {
     if (((((Layout *) (((s8 *) arg0) + 0x50))->motion) == 0xD) && (Layout_IsMotionStop(temp_s2) != 0))
     {

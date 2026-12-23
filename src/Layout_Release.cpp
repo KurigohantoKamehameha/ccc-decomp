@@ -4,7 +4,7 @@ extern "C" void __vec_delete(void *, int, int, void *, int, int);
 int Layout_Release(Layout *l)
 {
     if (!l->shared)
-        func_088B9B28(l, l->resourceId);
+        Layout_ReturnScript(l, l->resourceId);
     l->imageBank = -1;
     l->packId = -1;
     l->resourceId = -1;
@@ -16,5 +16,5 @@ int Layout_Release(Layout *l)
         __vec_delete(l->parts, -1, sizeof(LayoutPart), 0, 1, 0);
         l->parts = 0;
     }
-    return func_088B9AD8(l);
+    return Layout_DeleteMob(l);
 }

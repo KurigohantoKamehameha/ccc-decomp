@@ -25,8 +25,8 @@ void func_08878FB4(Tex *, int, unsigned char);
 int func_08878FEC(Tex *);
 void func_08878F68(Tex *);
 void Surface_SetResource(void *, int);
-bool func_088BB250(int);
-bool func_088BB204(int);
+bool MenuInput_IsCrossPressed(int);
+bool MenuInput_IsCirclePressed(int);
 void Se_Play(int);
 void TexBank_Free(int);
 void *memset(void *, int, unsigned int);
@@ -68,9 +68,9 @@ extern "C" void func_0887A770(S *s)
         }
         break;
     case 2:
-        if (func_088BB250(1))
+        if (MenuInput_IsCrossPressed(1))
             Gallery_SetPhase(s->state, 3);
-        else if (func_088BB204(-1)) {
+        else if (MenuInput_IsCirclePressed(-1)) {
             if (s->tex.n >= 2) {
                 s->tex.Next();
                 Se_Play(6);

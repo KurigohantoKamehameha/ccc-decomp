@@ -15,7 +15,7 @@ int func_0889D3B8();
 int SgAsset_Init();
 int func_088A3D70();
 int Layout_Init();
-int func_088BA844();
+int FadeRect_Ctor();
 int Event_SetCurrentBusy();
 int Task_SetPriority();
 int __vec_new();
@@ -34,7 +34,7 @@ int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
   SgState_Ctor(param_1 + 0x230);
   Layout_Ctor((Layout *)(param_1 + 0x260));
   SgAsset_Init(param_1 + 0x2c0);
-  func_088BA844(param_1 + 0x2e0, 0xb4000000, 3, 1, 0);
+  FadeRect_Ctor(param_1 + 0x2e0, 0xb4000000, 3, 1, 0);
   func_0889C9AC(param_1 + 0x310);
   __vec_new(param_1 + 0x3a0, 0xc, 0x60, func_0889D268);
   func_0889D308(param_1 + 0x820);

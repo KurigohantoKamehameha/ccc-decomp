@@ -21,13 +21,13 @@ struct Panel {
     Gauge left;
     Gauge right;
 };
-extern "C" void func_088B9680(Sprite *);
+extern "C" void Surface_Draw(Sprite *);
 extern "C" void func_08878EB0(Gauge *);
 
 extern "C" void func_088B11F8(Panel *p)
 {
     for (int i = 0; i < 2; i++) p->top[i].draw();
-    func_088B9680(&p->back);
+    Surface_Draw(&p->back);
     for (int i = 0; i < 2; i++) p->mid[i].draw();
     for (int i = 0; i < 2; i++) p->low[i].draw();
     func_08878EB0(&p->left);

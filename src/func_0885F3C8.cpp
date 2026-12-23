@@ -24,7 +24,7 @@ extern void *g_Sound; extern Pad g_Pad; extern float D_08A286A8;
 extern unsigned char D_08A2868C; struct G1 { unsigned char on; void Set() { on = 1; } void SetB(bool b) { on = b; } }; extern G1 D_08A286B0;
 extern const char D_089B2010[1], D_089B201C[1];
  int Layout_IsMotionStop(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void Pad_Clear(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
-void func_088B71E4(Layout *, int, Vec2A *); int func_08855420(int); void func_0889CAA4(BarData *, float, float, int, int, float, int, int); void func_0889CDE4(BarData *, const BarData *);
+void Layout_SetPartOffset(Layout *, int, Vec2A *); int func_08855420(int); void func_0889CAA4(BarData *, float, float, int, int, float, int, int); void func_0889CDE4(BarData *, const BarData *);
 int func_088285D0(int, int, int, int); int func_088251EC(int, int, bool); short SkillData_Get04(int); int func_088505FC(int); int func_088343BC(BattleView *, int, int); int func_0884B8E0(int); int BattleUnit_Hp(int); int func_0885605C(int); void func_08856B94(BattleHud *, int, int, int, int);
 int func_088286D4(int, int, int); int func_08825358(int, int, bool); int func_08806C18(int); int Flag_Get(int); Item *func_08804A78(int, int, int *); void func_08855740(int, int *, int *); int func_08855394(int);
 void func_0889CCB0(BarData *); void func_0889CCF4(BarData *, int); void func_0889CCA4(BarData *); void func_0889CCBC(BarData *, int); void func_08856E4C(S *, bool); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_Update(Layout *); void MenuIndicator_Update(Layout *); void func_0889CC00(BarData *);
@@ -68,7 +68,7 @@ extern "C" void func_0885F3C8(S *s)
                     Vec2A p;
                     p.x = 0.0f;
                     p.y = s->f804[s->f7F4] * 21;
-                    func_088B71E4(&s->l60, 2, &p);
+                    Layout_SetPartOffset(&s->l60, 2, &p);
                     if (!s->bars[s->f7F4].q.b)
                     {
                         BarData t, r;
@@ -265,7 +265,7 @@ extern "C" void func_0885F3C8(S *s)
         Vec2A p;
         p.x = 0.0f;
         p.y = s->f804[s->f7F4] * 21;
-        func_088B71E4(&s->l60, 2, &p);
+        Layout_SetPartOffset(&s->l60, 2, &p);
     }
     int ia = 0x1F40072;
     int ib = 0x1F400BA;

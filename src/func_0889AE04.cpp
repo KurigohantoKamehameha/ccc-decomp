@@ -29,11 +29,11 @@ extern void *g_TaskList;
 extern char D_089B8EB0[1];
 extern char D_089B8EB8[1];
 void Layout_Ctor(Layout *);
-void func_088BA844(void *, unsigned int, int, int, int);
+void FadeRect_Ctor(void *, unsigned int, int, int, int);
 void FileBuf_Ctor(void *);
 void SaveMenuState_Ctor(void *);
 void func_08873C34(void *);
-void func_088B97FC(void *);
+void GameFlagGuard_Ctor(void *);
 void Task_SetPriority(void *, int);
 void func_08874024(void *, int);
 void func_0887402C(void *, int);
@@ -42,7 +42,7 @@ void SaveMenu_SetState(void *, void *, int);
 void Field_RunScript(int);
 void GameState_Set(int);
 int func_0889B788(Screen *);
-void func_088B9834(void *);
+void GameFlagGuard_Set(void *);
 
 Screen *func_0889AE04(Screen *screen, int kind, int first, int second)
 {
@@ -50,7 +50,7 @@ Screen *func_0889AE04(Screen *screen, int kind, int first, int second)
     screen->vtable = D_08A2C9E8;
     Layout_Init(&screen->layout);
     Layout_Ctor(&screen->panel);
-    func_088BA844(screen->member110, 0xC0000000, 6, 0, 0);
+    FadeRect_Ctor(screen->member110, 0xC0000000, 6, 0, 0);
     FileBuf_Ctor(screen->member140);
     SaveMenuState_Ctor(screen->sequence);
     func_08873C34(screen->display);
@@ -62,7 +62,7 @@ Screen *func_0889AE04(Screen *screen, int kind, int first, int second)
     screen->f2B4 = second;
     screen->f2B8 = 0;
     screen->f2B9 = 1;
-    func_088B97FC(screen->member2BA);
+    GameFlagGuard_Ctor(screen->member2BA);
     List_PushBack((int)(g_TaskList), (int)(screen));
     Task_SetPriority(screen, 7);
     func_08874024(screen->display, 1);
@@ -79,7 +79,7 @@ Screen *func_0889AE04(Screen *screen, int kind, int first, int second)
         GameState_Set(1);
     }
     if (func_0889B788(screen)) screen->state = 0;
-    func_088B9834(screen->member2BA);
+    GameFlagGuard_Set(screen->member2BA);
     return screen;
 }
 }

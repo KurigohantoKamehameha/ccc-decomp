@@ -5,14 +5,14 @@ struct Zero { float x, y, z; int w; Zero(float a, float b, float c) : x(a), y(b)
 void Layout_Setup(Layout *l, int id, int packId, int bank, unsigned char reset, unsigned char shared)
 {
     Layout_Release(l);
-    Script *script = func_088B9964(id, bank, reset, shared);
+    Script *script = LayoutRes_GetScript(id, bank, reset, shared);
     if (!script)
         return;
     if (shared == 1) {
-        if (!func_088B9A04(l, id, packId))
+        if (!Layout_CreateMob(l, id, packId))
             return;
     } else {
-        if (!func_088B9A70(l, script, packId))
+        if (!Layout_CreateMobFromScript(l, script, packId))
             return;
     }
     l->resourceId = id;
@@ -31,7 +31,7 @@ void Layout_Setup(Layout *l, int id, int packId, int bank, unsigned char reset, 
             l->parts[i].alphaStep = 0x20;
             Zero z(0.0f, 0.0f, 0.0f);
             *(Zero *)&l->parts[i] = z;
-            l->parts[i].image = Mob_GetPartImage(l->mob->layout, i, func_088B8228(l));
+            l->parts[i].image = Mob_GetPartImage(l->mob->layout, i, Layout_GetLayer(l));
             l->parts[i].flags = 0;
             l->parts[i].maxAlpha = 0xFF;
             l->parts[i].minAlpha = 0;

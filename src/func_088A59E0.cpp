@@ -27,14 +27,14 @@ struct Menu {
 extern "C" const char *D_08A28F78;
 extern "C" const char D_089BA390[1], D_089BA398[1], D_089BA3A0[1], D_089BA3A8[1];
 extern "C" void Shop_CallState(void *, Menu *);
-extern "C" void func_088BA8B8(void *);
+extern "C" void FadeRect_Update(void *);
 extern "C" void Layout_Update(Layout *);
 extern "C" void func_08874300(void *);
 extern "C" void func_0889CD98(void *, unsigned);
 extern "C" void func_0889CD2C(void *, const Point *);
 extern "C" void func_0889CC00(void *);
 extern "C" int Shop_IsState(void *, const char *);
-extern "C" void func_088B7470(Layout *, const Point *);
+extern "C" void Layout_SetAllPartOffsets(Layout *, const Point *);
 extern "C" void MenuIndicator_Update(Layout *);
 extern "C" void Shop_Close();
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
@@ -44,7 +44,7 @@ extern "C" void Layout_GetPartPos(Layout *, int, Point *);
 extern "C" void func_088A59E0(Menu *menu)
 {
     Shop_CallState(menu->sequence, menu);
-    func_088BA8B8(menu->widget);
+    FadeRect_Update(menu->widget);
     Layout_Update(&menu->first);
     Layout_Update(&menu->second);
     func_08874300(menu->list);
@@ -66,7 +66,7 @@ extern "C" void func_088A59E0(Menu *menu)
         pos.x -= 1.0f;
         color = Layout_GetPartColorNamed(&menu->second, menu->part);
     }
-    func_088B7470(&menu->icons, &pos);
+    Layout_SetAllPartOffsets(&menu->icons, &pos);
     MenuIndicator_Update(&menu->icons);
     menu->tint(color);
     Menu::Control *control = &menu->control;

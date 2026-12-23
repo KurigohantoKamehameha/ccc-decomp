@@ -17,7 +17,7 @@ typedef struct {
 extern LoadingScreen *D_08A28C78;
 extern int LoadScreen_Ctor();
 extern int func_088940F0();
-extern int func_088BA2D0();
+extern int LayoutMob_SetLayer();
 extern int Mob_SetPriority();
 extern int Mob_MoveRootParts();
 
@@ -57,5 +57,5 @@ void LoadScreen_LoadAssets(void)
     *D_08A28C78->mob->animation = 0x11;
     D_08A28C78->mob->flags |= 1;
     Mob_Play(D_08A28C78->mob, -1, 0, 0);
-    func_088BA2D0(D_08A28C78->mob, 4);
+    LayoutMob_SetLayer(D_08A28C78->mob, 4);
 }

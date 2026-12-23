@@ -5,7 +5,7 @@
 extern int D_08A289A4;
 extern int func_0887A0A0(Gallery *, int, GalleryPart **, int *);
 extern int Layout_SetPartNamed(Layout *, int, int);
-extern int func_088B7120(Layout *, int, int);
+extern int Layout_SetPartImageNamed(Layout *, int, int);
 
 void func_08879F28(Gallery *gallery, int page)
 {
@@ -25,16 +25,16 @@ void func_08879F28(Gallery *gallery, int page)
             GalleryChoice *choice = &part->choices[j];
             int resource = choice->resource;
             if (choice->flag >= 0 && Flag_Get(choice->flag)) {
-                func_088B7120(layout, name, resource);
+                Layout_SetPartImageNamed(layout, name, resource);
                 found = 1;
                 break;
             }
             if (resource == 0x2EE002B) {
-                func_088B7120(layout, name, resource);
+                Layout_SetPartImageNamed(layout, name, resource);
                 found = 1;
                 break;
             }
         }
-        if (!found) func_088B7120(layout, name, 0x2EE0005);
+        if (!found) Layout_SetPartImageNamed(layout, name, 0x2EE0005);
     }
 }

@@ -8,7 +8,7 @@ struct Lay { char p[0x24]; int count; char q[0x18]; V pos; char r[0x10]; };
 struct Flag { unsigned char a, b; };
 struct S { char p[0x50]; Lay l50, lB0; Surf s110[10], s430[10]; char q[0xA0]; Lay ind; char r[0xC]; char seq[0x14]; Flag f870; char t[0xA]; int f87C, f880, f884, f888, f88C, f890; };
 extern const char *D_08A28C8C[8], *D_08A28CAC, *D_08A28CB0, *D_08A28CB4; extern const char D_089B8870[1], D_089B887C[1]; extern int D_08A29338, D_089BB8A4;
-void OptionMenu_CallState(void *, S *); void Layout_Update(void *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); V func_089986A8(const V *, const V *); void func_088B779C(void *, int, V *); Color Layout_GetPartColor(void *, int); void MenuIndicator_Update(Lay *); void Layout_SetPartAlpha(void *, int, Color); void func_088B7470(void *, V *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, Color); void func_088947E8(void);
+void OptionMenu_CallState(void *, S *); void Layout_Update(void *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); V func_089986A8(const V *, const V *); void Layout_SetPartPos(void *, int, V *); Color Layout_GetPartColor(void *, int); void MenuIndicator_Update(Lay *); void Layout_SetPartAlpha(void *, int, Color); void Layout_SetAllPartOffsets(void *, V *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, Color); void func_088947E8(void);
 }
 inline void Tint(Lay *d, Color c) { for (int i = 0; i < d->count; i++) Layout_SetPartAlpha(d, i, c); }
 inline int Min(int a, int b) { return a < b ? a : b; }
@@ -28,7 +28,7 @@ extern "C" void func_0889518C(S *s)
     V e(0.0f, 0.0f);
     Layout_GetPartPos(l, Layout_FindPart(l, D_08A28CAC), &e);
     e = Add(e, d);
-    func_088B779C(l, Layout_FindPart(l, D_08A28CAC), &e);
+    Layout_SetPartPos(l, Layout_FindPart(l, D_08A28CAC), &e);
     V f(0.0f, 0.0f);
     Layout_GetPartPos(l, Layout_FindPart(l, D_089B8870), &f);
     f.y = b.y + 2.0f;
@@ -40,7 +40,7 @@ extern "C" void func_0889518C(S *s)
     V g(0.0f, 0.0f);
     Layout_GetPartPos(l, Layout_FindPart(l, D_089B887C), &g);
     g.y += row * 21.0f;
-    func_088B7470(&s->lB0, &g);
+    Layout_SetAllPartOffsets(&s->lB0, &g);
     if (s->f890 >= 7)
         Layout_SetFlags(&s->lB0, D_08A29338);
     else

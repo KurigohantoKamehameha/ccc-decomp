@@ -17,7 +17,7 @@ struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], 
 struct Handler { int a, b, c; };
 extern "C" {
 extern const char *D_08A29364, *D_08A2885C, *D_08A288C4[13]; extern const Name D_089B51E4[13]; extern int D_08A2D860; extern const unsigned int D_089BB8A4; extern const Handler D_089B4F40;
-void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, const char *); void func_088B71E4(Layout *, int, const Point *); int Layout_SetPartNamed(Layout *, const char *, int); void func_088B6E48(Layout *, const char *, unsigned char); void MenuIndicator_Init(void *); void Surface_SetResource(Surface *, int); void func_0889CF2C(Scroll *); void func_08875DBC(S *); void Layout_PlayMotion(Layout *, int, int, int); void EquipMenu_SetParam(Phase *, const Args *); void Task_SetPhase(Phase *, int); int Layout_IsMotionStop(Layout *); int func_088BB204(int); void func_088BB918(List *); int func_088BB2A4(int); int func_088BC3FC(void); void func_088BC34C(void); int func_088BC424(void); void func_088BC3A4(void); void Se_Play(int); int func_088BB2F8(int); int func_088BB250(int); int func_088BACA4(int *, int, int, int); void func_08875C20(S *); void Task_SetState(Phase *, const Handler *, int); void func_088B6CEC(Layout *); int Layout_IsMotionStopAt(Layout *, int); void Layout_ResetParts(Layout *); void func_088B6D34(Layout *); void func_08875D3C(S *); int func_088BBEF0(void); void func_0889CAA4(Scroll *, float, float, unsigned int, unsigned int, float, int, int); int func_088740EC(void *); int func_088BBF60(Item *, int, int); int func_088BC524(Item *); int func_088BC5B0(void); void *Chunk_Find(Chunk *, int); void func_08873E34(void *, void *, int); int func_088BC174(Item *); int func_088BC5E8(void); int func_088BC1C0(Item *); int func_088BC44C(Item *, int); void func_088BB03C(int *, int *, int, int); int func_088BB928(List *, int, int, bool *); void func_0889CCA4(Scroll *); void func_0889CCF4(Scroll *, int); void func_0889CCB0(Scroll *); void func_0889CCBC(Scroll *, int);
+void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, const char *); void Layout_SetPartOffset(Layout *, int, const Point *); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_ShowPartImageNamed(Layout *, const char *, unsigned char); void MenuIndicator_Init(void *); void Surface_SetResource(Surface *, int); void func_0889CF2C(Scroll *); void func_08875DBC(S *); void Layout_PlayMotion(Layout *, int, int, int); void EquipMenu_SetParam(Phase *, const Args *); void Task_SetPhase(Phase *, int); int Layout_IsMotionStop(Layout *); int MenuInput_IsCirclePressed(int); void ListCursor_Reset(List *); int MenuInput_IsTrianglePressed(int); int Equip_GetSlot0(void); void Equip_ClearSlot0(void); int Equip_GetSlot1(void); void Equip_ClearSlot1(void); void Se_Play(int); int MenuInput_IsSquarePressed(int); int MenuInput_IsCrossPressed(int); int MenuInput_SelectUpDown(int *, int, int, int); void func_08875C20(S *); void Task_SetState(Phase *, const Handler *, int); void Layout_GetFrame(Layout *); int Layout_IsMotionStopAt(Layout *, int); void Layout_ResetParts(Layout *); void Layout_SkipToEnd(Layout *); void func_08875D3C(S *); int Equip_CountOwnedValid(void); void func_0889CAA4(Scroll *, float, float, unsigned int, unsigned int, float, int, int); int func_088740EC(void *); int Equip_ListOwned(Item *, int, int); int Equip_IsEquipped(Item *); int Equip_IsSlot0Locked(void); void *Chunk_Find(Chunk *, int); void func_08873E34(void *, void *, int); int Equip_TrySetSlot0(Item *); int Equip_IsSlot1Locked(void); int Equip_TrySetSlot1(Item *); int Equip_IsSame(Item *, int); void MenuInput_ScrollList(int *, int *, int, int); int ListCursor_Update(List *, int, int, bool *); void func_0889CCA4(Scroll *); void func_0889CCF4(Scroll *, int); void func_0889CCB0(Scroll *); void func_0889CCBC(Scroll *, int);
 }
 extern "C" void func_08877308(S *s) {
     switch (s->t.phase) {
@@ -29,13 +29,13 @@ extern "C" void func_08877308(S *s) {
             Layout_Setup(&s->l50, 0x413, 0x413, 0x132, 1, 1);
             Layout_SetFlags(&s->l50, D_08A29364);
             Point v(0.0f, -2.0f);
-            func_088B71E4(&s->l50, 0x2A, &v);
+            Layout_SetPartOffset(&s->l50, 0x2A, &v);
             for (unsigned int i = 0; i < 13; i++) Layout_SetPartNamed(&s->l50, D_089B51E4[i].n, D_089B51E4[i].id);
             if (D_08A2D860 == 0) {
                 D_08A2D860 = 1;
                 D_08A288C4[12] = D_08A2885C;
             }
-            for (unsigned int i = 0; i < 13; i++) func_088B6E48(&s->l50, D_08A288C4[i], 0);
+            for (unsigned int i = 0; i < 13; i++) Layout_ShowPartImageNamed(&s->l50, D_08A288C4[i], 0);
             MenuIndicator_Init(s->f880);
             for (int i = 0; i < 5; i++) {
                 Point p0; p0.y = p0.x = 0.0f;
@@ -98,35 +98,35 @@ extern "C" void func_08877308(S *s) {
         if (Layout_IsMotionStop(&s->l50) == 1) Task_SetPhase(&s->t, 2);
         break;
     case 2:
-        if (func_088BB204(3)) {
+        if (MenuInput_IsCirclePressed(3)) {
             Args p = s->t.args;
             p.page = 0;
             p.cur = 0;
             EquipMenu_SetParam(&s->t, &p);
-            func_088BB918(&s->f8E0);
+            ListCursor_Reset(&s->f8E0);
             Task_SetPhase(&s->t, 5);
-        } else if (func_088BB2A4(0)) {
+        } else if (MenuInput_IsTrianglePressed(0)) {
             int se = 7;
             const Args *a = &s->t.args;
-            if (a->tab == 0 && func_088BC3FC()) {
-                func_088BC34C();
+            if (a->tab == 0 && Equip_GetSlot0()) {
+                Equip_ClearSlot0();
                 se = 5;
-            } else if (a->tab == 1 && func_088BC424()) {
-                func_088BC3A4();
+            } else if (a->tab == 1 && Equip_GetSlot1()) {
+                Equip_ClearSlot1();
                 se = 5;
             }
             Se_Play(se);
-        } else if (func_088BB2F8(0)) {
+        } else if (MenuInput_IsSquarePressed(0)) {
             s->fAF0 = s->fAF0 == 0;
             func_08875DBC(s);
             Se_Play(31);
-        } else if (func_088BB250(0) == 1) {
+        } else if (MenuInput_IsCrossPressed(0) == 1) {
             Se_Play(5);
             Task_SetPhase(&s->t, 3);
         } else {
             Args p = s->t.args;
             int tab = p.tab;
-            if (func_088BACA4(&tab, 1, 0, 1) && tab != p.tab) {
+            if (MenuInput_SelectUpDown(&tab, 1, 0, 1) && tab != p.tab) {
                 p.tab = tab;
                 if (p.tab == 0) Layout_PlayMotion(&s->l50, 4, 1, 0);
                 else Layout_PlayMotion(&s->l50, 3, 1, 0);
@@ -156,13 +156,13 @@ extern "C" void func_08877308(S *s) {
         Task_SetPhase(&s->t, 8);
         break;
     case 8:
-        func_088B6CEC(&s->l50);
+        Layout_GetFrame(&s->l50);
         if (Layout_IsMotionStopAt(&s->l50, 5) == 1) {
             Layout_ResetParts(&s->l50);
             Args p = s->t.args;
             if (p.tab == 0) Layout_PlayMotion(&s->l50, 4, 1, 0);
             else Layout_PlayMotion(&s->l50, 3, 1, 0);
-            func_088B6D34(&s->l50);
+            Layout_SkipToEnd(&s->l50);
             Task_SetPhase(&s->t, 2);
         }
         break;
@@ -171,7 +171,7 @@ extern "C" void func_08877308(S *s) {
         Layout_PlayMotion(&s->l50, 1, 1, 0);
         Task_SetPhase(&s->t, 10);
         func_08875D3C(s);
-        float n = func_088BBEF0();
+        float n = Equip_CountOwnedValid();
         func_0889CAA4(&s->f930, 105.0f, n * 23.0f, 0xFFBA8914, 0xFF252117, n, 1, 14);
         break;
     }
@@ -180,27 +180,27 @@ extern "C" void func_08877308(S *s) {
         break;
     case 11:
         if (!func_088740EC(s->f9C0)) {
-            if (func_088BB204(-1) == 1) {
+            if (MenuInput_IsCirclePressed(-1) == 1) {
                 const Args *a = &s->t.args;
                 Item items[5];
-                int n = func_088BBF60(items, 5, a->page);
+                int n = Equip_ListOwned(items, 5, a->page);
                 int se = 7;
                 if (n > 0 && a->cur < n) {
                     Item *it = &items[a->cur];
-                    if (!func_088BC524(it)) {
+                    if (!Equip_IsEquipped(it)) {
                         if (a->tab == 0) {
-                            if (func_088BC5B0()) {
+                            if (Equip_IsSlot0Locked()) {
                                 void *c = Chunk_Find(&s->f91C, 10);
                                 if (c) func_08873E34(s->f9C0, c, 0);
-                            } else if (func_088BC174(it)) {
+                            } else if (Equip_TrySetSlot0(it)) {
                                 se = 24;
                                 Task_SetPhase(&s->t, 12);
                             }
                         } else if (a->tab == 1) {
-                            if (func_088BC5E8()) {
+                            if (Equip_IsSlot1Locked()) {
                                 void *c = Chunk_Find(&s->f91C, 11);
                                 if (c) func_08873E34(s->f9C0, c, 0);
-                            } else if (func_088BC1C0(it)) {
+                            } else if (Equip_TrySetSlot1(it)) {
                                 se = 24;
                                 Task_SetPhase(&s->t, 12);
                             }
@@ -208,41 +208,41 @@ extern "C" void func_08877308(S *s) {
                     }
                 }
                 Se_Play(se);
-            } else if (func_088BB2A4(0)) {
+            } else if (MenuInput_IsTrianglePressed(0)) {
                 int se = 7;
                 const Args *a = &s->t.args;
                 Item items[5];
-                int n = func_088BBF60(items, 5, a->page);
+                int n = Equip_ListOwned(items, 5, a->page);
                 if (n > 0 && a->cur < n) {
                     Item *it = &items[a->cur];
-                    int e0 = func_088BC3FC();
-                    int e1 = func_088BC424();
-                    if (func_088BC44C(it, e0)) {
-                        func_088BC34C();
+                    int e0 = Equip_GetSlot0();
+                    int e1 = Equip_GetSlot1();
+                    if (Equip_IsSame(it, e0)) {
+                        Equip_ClearSlot0();
                         se = 5;
-                    } else if (func_088BC44C(it, e1)) {
-                        func_088BC3A4();
+                    } else if (Equip_IsSame(it, e1)) {
+                        Equip_ClearSlot1();
                         se = 5;
                     }
                 }
                 Se_Play(se);
-            } else if (func_088BB2F8(0)) {
+            } else if (MenuInput_IsSquarePressed(0)) {
                 s->fAF0 = s->fAF0 == 0;
                 func_08875DBC(s);
                 Se_Play(31);
-            } else if (func_088BB250(1) == 1) {
+            } else if (MenuInput_IsCrossPressed(1) == 1) {
                 Task_SetPhase(&s->t, 12);
             }
             {
             Args p = s->t.args;
-            int n = func_088BBEF0();
+            int n = Equip_CountOwnedValid();
             int m = 5;
             if (n < 5) m = n;
             if (m < 5) {
-                func_088BB03C(&p.page, &p.cur, n, m);
+                MenuInput_ScrollList(&p.page, &p.cur, n, m);
             } else {
                 bool wrap = false;
-                int r = func_088BB928(&s->f8E0, n, m, &wrap);
+                int r = ListCursor_Update(&s->f8E0, n, m, &wrap);
                 if (r) {
                     p.page = s->f8E0.a - s->f8E0.b;
                     p.cur = s->f8E0.b;

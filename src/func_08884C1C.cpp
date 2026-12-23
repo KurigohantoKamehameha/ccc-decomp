@@ -12,7 +12,7 @@ extern int D_089BB8A4;
 int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, P2 *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
-void func_088BA6B0(P2 *, P2 *, P2 *, const char *, int, Color, int, int, int);
+void Text_DrawFormattedVec(P2 *, P2 *, P2 *, const char *, int, Color, int, int, int);
 }
 inline void Surface::Show() { f34 &= ~D_089BB8A4; }
 extern "C" P2 func_089986A8(const P2 &, const P2 &);
@@ -77,7 +77,7 @@ extern "C" void func_08884C1C(S *s, const char *text1, const char *text2, const 
             c.g = 240;
             c.b = 240;
         }
-        func_088BA6B0(&pos, &D_08A2D980, &D_08A2D9A0, text1, 28, c, 1, 14, 0);
+        Text_DrawFormattedVec(&pos, &D_08A2D980, &D_08A2D9A0, text1, 28, c, 1, 14, 0);
         if (icon)
         {
             Layout_GetPartPos(&s->lB0, Layout_FindPart(&s->lB0, part3), &pos);
@@ -101,6 +101,6 @@ extern "C" void func_08884C1C(S *s, const char *text1, const char *text2, const 
             c.b = 240;
         }
         if (s->f190C)
-            func_088BA6B0(&pos, &D_08A2D990, &D_08A2D9B0, text2, 16, c, 1, 14, 0);
+            Text_DrawFormattedVec(&pos, &D_08A2D990, &D_08A2D9B0, text2, 16, c, 1, 14, 0);
     }
 }

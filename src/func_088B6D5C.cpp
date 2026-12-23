@@ -1,7 +1,0 @@
-#include "game/layout_funcs.h"
-
-extern "C" void func_088B6D5C(Layout *l)
-{
-    l->mob->flags ^= 0x20;
-    l->mob->flags &= ~2;
-}

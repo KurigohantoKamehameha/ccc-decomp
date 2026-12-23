@@ -26,16 +26,16 @@ extern "C" {
 void EquipMenu_CallState(void *, S *);
 int func_08875D94(S *);
 extern const char *D_08A28864, *D_08A28868, *D_08A28860, *D_08A2886C, *D_08A28844, *D_08A28848, *D_08A2884C, *D_08A2885C, *D_08A2889C, *D_08A28858;
-void func_088B7218(void *, const char *, P2 *);
+void Layout_SetPartOffsetNamed(void *, const char *, P2 *);
 void Layout_Update(void *);
 void MenuIndicator_Update(void *);
 void func_08874300(void *);
-int func_088BBF60(Slot *, int, int);
+int Equip_ListOwned(Slot *, int, int);
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
-int func_088BC3FC(void);
-int func_088BC424(void);
+int Equip_GetSlot0(void);
+int Equip_GetSlot1(void);
 void func_0889CD2C(void *, P2 *);
 void func_0887541C(void);
 }
@@ -46,17 +46,17 @@ extern "C" void func_08875E1C(S *s)
     Slot slots[5];
     if (!func_08875D94(s)) {
         P2 p(0.0f, cur->f10 * 23.0f);
-        func_088B7218(s->l50, D_08A28864, &p);
-        func_088B7218(s->l50, D_08A28868, &p);
+        Layout_SetPartOffsetNamed(s->l50, D_08A28864, &p);
+        Layout_SetPartOffsetNamed(s->l50, D_08A28868, &p);
     } else {
         P2 p(0.0f, (float)cur->f4 * 21.0f);
-        func_088B7218(s->l50, D_08A28860, &p);
-        func_088B7218(s->l50, D_08A2886C, &p);
+        Layout_SetPartOffsetNamed(s->l50, D_08A28860, &p);
+        Layout_SetPartOffsetNamed(s->l50, D_08A2886C, &p);
     }
     Layout_Update(s->l50);
     MenuIndicator_Update(s->l880);
     func_08874300(s->f9C0);
-    func_088BBF60(slots, 5, cur->f0);
+    Equip_ListOwned(slots, 5, cur->f0);
     {
         P2 p(0.0f, 0.0f);
         Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28844), &p);
@@ -64,7 +64,7 @@ extern "C" void func_08875E1C(S *s)
         s->surf[7].pos = p;
         Color c = Layout_GetPartColorNamed(s->l50, D_08A28844);
         s->surf[5].SetAlpha(c);
-        s->surf[7].SetIf(func_088BC3FC(), c);
+        s->surf[7].SetIf(Equip_GetSlot0(), c);
     }
     {
         P2 p(0.0f, 0.0f);
@@ -73,7 +73,7 @@ extern "C" void func_08875E1C(S *s)
         s->surf[8].pos = p;
         Color c = Layout_GetPartColorNamed(s->l50, D_08A28848);
         s->surf[6].SetAlpha(c);
-        s->surf[8].SetIf(func_088BC424(), c);
+        s->surf[8].SetIf(Equip_GetSlot1(), c);
     }
     {
         P2 p(0.0f, 0.0f);

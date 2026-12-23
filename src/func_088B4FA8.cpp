@@ -10,12 +10,12 @@ extern int D_08A29714;
 void Mob_NegatePriorities(int);
 void Mob_Draw(int, float, float, int);
 void Mob_RestorePriorities(int);
-void func_088BA104(Mob *, const char *, Pos *);
-Color func_088BA054(Mob *, const char *);
+void LayoutMob_GetPartPosNamed(Mob *, const char *, Pos *);
+Color LayoutMob_GetPartColorNamed(Mob *, const char *);
 const char *Chunk_Find(void *, int);
 int Text_Measure(const char *, int, int);
 int sprintf(char *, const char *, ...);
-void func_088BA63C(Pos *, Pos *, int *, char *, unsigned int, int, int, int);
+void Text_DrawVec(Pos *, Pos *, int *, char *, unsigned int, int, int, int);
 void func_088B53F4(S *);
 void func_088B4FA8(S *s)
 {
@@ -26,8 +26,8 @@ void func_088B4FA8(S *s)
     Mob_RestorePriorities(s->f64->f4);
     Mob_Draw(s->f60->f4, 0, 0, 0);
     Pos pos(0.0f, 0.0f);
-    func_088BA104(s->f60, D_089BB4C8, &pos);
-    Color color = func_088BA054(s->f60, D_089BB4C8);
+    LayoutMob_GetPartPosNamed(s->f60, D_089BB4C8, &pos);
+    Color color = LayoutMob_GetPartColorNamed(s->f60, D_089BB4C8);
     Pos scale(1.0f, 1.0f);
     for (int i = 0; i < 5; i++) {
         char buf[0x200];
@@ -39,7 +39,7 @@ void func_088B4FA8(S *s)
             else
                 sprintf(buf, t);
             Pos p(pos.x - half, pos.y);
-            func_088BA63C(&p, &scale, &D_08B64F60, buf, color.word, 0, 14, 0);
+            Text_DrawVec(&p, &scale, &D_08B64F60, buf, color.word, 0, 14, 0);
         }
         pos.y += 18.0f;
     }

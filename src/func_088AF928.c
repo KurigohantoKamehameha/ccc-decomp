@@ -4,7 +4,7 @@ typedef struct { char pad[0x50]; Layout a, b; char seq[0x18]; unsigned int step;
 extern char D_089BAB10[1];
 extern int D_089BAB38[3],D_089BAB44[3],D_089BAB50[3];
 extern int Layout_IsMotionStop(Layout *);
-extern void StaffRoll_SetState(void *,char *,void *), Layout_PlayMotion(Layout *, int, int, void *), func_088B6A88(Layout *, int);
+extern void StaffRoll_SetState(void *,char *,void *), Layout_PlayMotion(Layout *, int, int, void *), Layout_SetImageBank(Layout *, int);
 void func_088AF928(State *s)
 {
     unsigned int step;
@@ -18,8 +18,8 @@ void func_088AF928(State *s)
         else {
             Layout_PlayMotion(a, D_089BAB38[step], 1, 0);
             Layout_PlayMotion(b, s->step[D_089BAB44], 1, 0);
-            func_088B6A88(a, D_089BAB50[s->step]);
-            func_088B6A88(b, D_089BAB50[s->step]);
+            Layout_SetImageBank(a, D_089BAB50[s->step]);
+            Layout_SetImageBank(b, D_089BAB50[s->step]);
         }
     }
 }

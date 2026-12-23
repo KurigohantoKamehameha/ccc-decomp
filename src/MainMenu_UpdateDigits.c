@@ -23,7 +23,7 @@ extern const char D_089B7864[1], D_089B7874[1];
 extern void MainMenu_CallState(void *, void *);
 extern void Layout_Update(Layout *);
 extern void MainMenu_UpdateWidgets(void *);
-extern void func_088B7BC8(Layout *, int, Opacity);
+extern void Layout_MulPartAlpha(Layout *, int, Opacity);
 extern void func_0888CF60(void);
 extern void func_088A2A4C(void);
 
@@ -44,11 +44,11 @@ void MainMenu_UpdateDigits(unsigned char *screen)
         if (!tens) {
             Opacity dim;
             dim.channel.alpha = 150;
-            func_088B7BC8(layout, part, dim);
+            Layout_MulPartAlpha(layout, part, dim);
         } else {
             Opacity opaque;
             opaque.channel.alpha = 255;
-            func_088B7BC8(layout, part, opaque);
+            Layout_MulPartAlpha(layout, part, opaque);
         }
         Layout_SetPartNamed(layout, D_089B7874, D_089B783C[value % 10]);
     }

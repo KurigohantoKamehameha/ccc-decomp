@@ -4,7 +4,7 @@
 #include "game/layout.h"
 extern int rand(void);
 extern void Layout_Setup(Layout *, int, int, int, unsigned char, unsigned char);
-extern void func_088B8848(Layout *, unsigned int);
+extern void Layout_SetPriority(Layout *, unsigned int);
 
 void MainMenu_InitWidgets(Layout *widgets)
 {
@@ -13,7 +13,7 @@ void MainMenu_InitWidgets(Layout *widgets)
     do {
         Layout_Setup(widget, 0x40B, 0x40B, 0x137, 0, 0);
         Layout_PlayMotion(widget, 0, 1, 0);
-        func_088B8848(widget, 8);
+        Layout_SetPriority(widget, 8);
         Vec2A position;
         position.x = (float)(rand() & -2048) * 2.2305175662041e-07f;
         position.y = (float)(rand() & -2048) * 1.1129304766655e-07f;

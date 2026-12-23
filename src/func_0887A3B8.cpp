@@ -4,12 +4,12 @@ struct Info { int a, b, c, d, e, f, g; bool h, i; Info(const Info &o) : a(o.a), 
 struct S { char p[0x100]; char state[0x14]; Info info; };
 extern "C" {
 extern const PMF D_089B5360, D_089B5368, D_089B5370, D_089B5378, D_089B5380;
-bool func_088BB250(int);
-bool func_088BB204(int);
-bool func_088BB4C0(int);
-bool func_088BB508(int);
-bool func_088BAE00(int *, int, int, int);
-bool func_088BAF50(int *, int, int);
+bool MenuInput_IsCrossPressed(int);
+bool MenuInput_IsCirclePressed(int);
+bool MenuInput_IsLPressed(int);
+bool MenuInput_IsRPressed(int);
+bool MenuInput_SelectLeftRightRepeat(int *, int, int, int);
+bool MenuInput_SelectUpDownWrap(int *, int, int);
 void Gallery_SetState(void *, const PMF &, bool);
 void Gallery_SetParam(void *, const Info *);
 const char *func_0887A238(S *, int, int);
@@ -19,9 +19,9 @@ void Se_Play(int);
 extern "C" void func_0887A3B8(S *s)
 {
     Info *cur = &s->info;
-    if (func_088BB250(1)) {
+    if (MenuInput_IsCrossPressed(1)) {
         Gallery_SetState(s->state, D_089B5380, false);
-    } else if (func_088BB204(-1)) {
+    } else if (MenuInput_IsCirclePressed(-1)) {
         int e = cur->e, idx = cur->Index();
         if (func_0887A238(s, e, idx)) {
             Se_Play(3);
@@ -41,7 +41,7 @@ extern "C" void func_0887A3B8(S *s)
         bool ch = false;
         Info t = s->info;
         int a = t.a, b = t.b, e = t.e;
-        if (func_088BB4C0(1)) {
+        if (MenuInput_IsLPressed(1)) {
             t.c = 0;
             t.d = 0;
             Gallery_SetState(s->state, D_089B5360, false);
@@ -49,7 +49,7 @@ extern "C" void func_0887A3B8(S *s)
                 t.e = 5;
             Gallery_SetParam(s->state, &t);
             ch = true;
-        } else if (func_088BB508(1)) {
+        } else if (MenuInput_IsRPressed(1)) {
             t.c = 0;
             t.d = 0;
             Gallery_SetState(s->state, D_089B5368, false);
@@ -58,7 +58,7 @@ extern "C" void func_0887A3B8(S *s)
             Gallery_SetParam(s->state, &t);
             ch = true;
         } else {
-            if (func_088BAE00(&t.a, 2, 0, 1)) {
+            if (MenuInput_SelectLeftRightRepeat(&t.a, 2, 0, 1)) {
                 if (a == 0 && t.a == 2) {
                     Gallery_SetState(s->state, D_089B5360, false);
                     if (--t.e < 0)
@@ -72,7 +72,7 @@ extern "C" void func_0887A3B8(S *s)
                 }
                 Gallery_SetParam(s->state, &t);
             }
-            if (func_088BAF50(&t.b, 1, 0))
+            if (MenuInput_SelectUpDownWrap(&t.b, 1, 0))
                 Gallery_SetParam(s->state, &t);
         }
         if (ch) {

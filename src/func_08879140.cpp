@@ -15,14 +15,14 @@ extern const char *D_08A2899C, *D_08A289A0;
 extern float D_08B64FA0;
 extern P2 D_08B64F60;
 bool Gallery_IsState(void *, const PMF &);
-void func_088B7B88(Layout *, const char *, unsigned int);
+void Layout_SetPartAlphaNamed(Layout *, const char *, unsigned int);
 void Layout_Draw(Layout *);
 bool func_0887A298(S *, int, int);
 bool func_0887A35C(S *, int, int);
 const char *Chunk_Find(void *, int);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
 void Layout_DrawTextNamed(Layout *, const char *, const P2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned char);
-void func_088B9680(void *);
+void Surface_Draw(void *);
 }
 extern "C" void func_08879140(S *s)
 {
@@ -37,13 +37,13 @@ extern "C" void func_08879140(S *s)
                 c.a = 0x80;
                 if (i == id)
                     c.a = 0xFF;
-                func_088B7B88(&s->layout, n, c.v);
+                Layout_SetPartAlphaNamed(&s->layout, n, c.v);
             }
         } else {
             for (unsigned int j = 0; j < 6; j++) {
                 Un c;
                 c.a = 0x80;
-                func_088B7B88(&s->layout, D_08A28980[j], c.v);
+                Layout_SetPartAlphaNamed(&s->layout, D_08A28980[j], c.v);
             }
         }
         Layout_Draw(&s->layout);
@@ -57,6 +57,6 @@ extern "C" void func_08879140(S *s)
             Layout_ShowPartNamed(&s->layout, D_08A2899C, true);
             Layout_DrawTextNamed(&s->layout, D_08A289A0, &D_08B64F60, text, &P2(0.0f, D_08B64FA0 + 1.0f), 0, 3, 0xFFFFFFFF, 0);
         } else Layout_ShowPartNamed(&s->layout, D_08A2899C, false);
-        if (Gallery_IsState(s->state, D_089B5370)) func_088B9680(s->fB0);
+        if (Gallery_IsState(s->state, D_089B5370)) Surface_Draw(s->fB0);
     }
 }

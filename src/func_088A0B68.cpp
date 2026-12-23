@@ -9,9 +9,9 @@ union Color { int word; unsigned char rgba[4]; };
 
 struct S { char p[0x50]; char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60]; char seq[0x10]; int state; Info info; char f25C[4]; Layout ind; char f2C0[0x32E0]; T t; char q[0x44]; int f36E4, f36E8, f36EC; char f36F0; };
 extern int D_08A29338; extern const char D_089B91F0[1], D_089B9218[1];
-T func_088A46D8(void); void func_088A3DE8(T *, int); void Layout_Setup(void *, int, int, int, unsigned char, unsigned char); void func_088B81F8(void *, int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void func_0889DD4C(S *); void func_088A2680(void *, int, int); void MenuIndicator_Init(Layout *); void func_088B7D88(void *, int, Color); void func_088B7470(void *, V *); void func_088B8848(void *, int); void Layout_PlayMotion(void *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); const char *Sg_GetCharaPakName(S *, int); void Pak_Request(const char *, int, int, int, int); void func_088B6D34(void *); void Sg_SetParam(void *, Info *); int Layout_IsMotionStop(void *); void Sg_SetState(void *, const char *, int); int Pak_PendingCount(void); bool func_088A219C(S *, int);
+T func_088A46D8(void); void func_088A3DE8(T *, int); void Layout_Setup(void *, int, int, int, unsigned char, unsigned char); void Layout_SetLayer(void *, int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void func_0889DD4C(S *); void func_088A2680(void *, int, int); void MenuIndicator_Init(Layout *); void Layout_OverridePartColor(void *, int, Color); void Layout_SetAllPartOffsets(void *, V *); void Layout_SetPriority(void *, int); void Layout_PlayMotion(void *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); const char *Sg_GetCharaPakName(S *, int); void Pak_Request(const char *, int, int, int, int); void Layout_SkipToEnd(void *); void Sg_SetParam(void *, Info *); int Layout_IsMotionStop(void *); void Sg_SetState(void *, const char *, int); int Pak_PendingCount(void); bool func_088A219C(S *, int);
 }
-inline void Tint3(S *s, Layout *d, Color c) { for (int i = 0; i < s->ind.partCount; i++) func_088B7D88(d, i, c); }
+inline void Tint3(S *s, Layout *d, Color c) { for (int i = 0; i < s->ind.partCount; i++) Layout_OverridePartColor(d, i, c); }
 extern "C" void func_088A0B68(S *s)
 {
     Info info = s->info;
@@ -23,14 +23,14 @@ extern "C" void func_088A0B68(S *s)
         s->t = t;
         func_088A3DE8(&t, 2);
         Layout_Setup(s->l50, 0x429, 0x429, 0x258, 0, 1);
-        func_088B81F8(s->l50, 2);
+        Layout_SetLayer(s->l50, 2);
         Layout *m = (Layout *)s->lB0;
         Layout_Setup(m, 0x42A, 0x42A, 0x258, 0, 1);
-        func_088B81F8(m, 1);
+        Layout_SetLayer(m, 1);
         Layout_SetFlags(m, D_08A29338);
         m = (Layout *)s->l110;
         Layout_Setup(m, 0x42B, 0x42B, 0x258, 0, 1);
-        func_088B81F8(m, 1);
+        Layout_SetLayer(m, 1);
         Layout_SetFlags(m, D_08A29338);
         func_0889DD4C(s);
         Info c = s->info;
@@ -42,9 +42,9 @@ extern "C" void func_088A0B68(S *s)
         Tint3(s, &s->ind, k);
         p.x = 0.0f;
         p.y = 0.0f;
-        func_088B7470(&s->ind, &p);
-        func_088B81F8(&s->ind, 2);
-        func_088B8848(&s->ind, 14);
+        Layout_SetAllPartOffsets(&s->ind, &p);
+        Layout_SetLayer(&s->ind, 2);
+        Layout_SetPriority(&s->ind, 14);
         if (s->f36E4 == 0) {
             Layout_PlayMotion(s->l50, 0, 0, 0);
             Sg_SetPhase(s->seq, 1);
@@ -54,7 +54,7 @@ extern "C" void func_088A0B68(S *s)
             if (name) {
                 Pak_Request(name, 0, -1, 0, 0);
                 Layout_PlayMotion(s->l50, 5, 1, 0);
-                func_088B6D34(s->l50);
+                Layout_SkipToEnd(s->l50);
                 Info b = s->info;
                 b.a = id;
                 Sg_SetParam(s->seq, &b);

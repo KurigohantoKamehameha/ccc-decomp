@@ -10,7 +10,7 @@ typedef struct {
     int mode;
 } SaveMenu;
 extern int Layout_IsMotionStop(Layout *);
-extern void func_088BAA7C(void *);
+extern void FadeRect_FadeOut(void *);
 extern void SaveMenu_SetState(void *, const char *, int);
 extern void SaveMenu_SetPhase(void *, int);
 extern const char D_089B8EC8[1];
@@ -21,7 +21,7 @@ void SaveMenu_UpdateOpen(SaveMenu *menu)
     case 0:
         Layout_PlayMotion(&menu->layout, 3, 1, 0);
         if (menu->mode == 4) {
-            func_088BAA7C(menu->data);
+            FadeRect_FadeOut(menu->data);
         }
         SaveMenu_SetPhase(menu->sequence, 1);
         break;

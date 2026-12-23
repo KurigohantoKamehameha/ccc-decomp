@@ -3,7 +3,7 @@ typedef struct { char p[0x70]; int color; char q[0x2C]; SM sm; unsigned char bus
 extern int D_089B4CD8;
 extern void DeadEnd_SetPhase(SM *, int);
 extern void DeadEnd_SetState(SM *, void *, int);
-extern int func_088BB204(int);
+extern int MenuInput_IsCirclePressed(int);
 extern void func_0887334C(S *);
 void func_088737D8(S *s)
 {
@@ -22,7 +22,7 @@ void func_088737D8(S *s)
         }
         break;
     case 2:
-        if (func_088BB204(-1))
+        if (MenuInput_IsCirclePressed(-1))
             func_0887334C(s);
         busy = &s->busy;
         if (!*busy)

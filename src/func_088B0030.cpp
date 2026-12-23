@@ -15,7 +15,7 @@ void Layout_SetPartNamed(Layout *, const char *, int);
 void *Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, void *, Vec2WA *);
 void func_089986A8(Vec2WA *, Vec2WA *, Vec2WA *);
-void func_088B7218(Layout *, const char *, Vec2WA *);
+void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2WA *);
 void Layout_Update(Layout *);
 void func_088B1C48(S *);
 void func_088B2090(S *);
@@ -49,7 +49,7 @@ void func_088B0030(S *s)
             off.x = x * 217.0f;
             off.y = y * 21.0f;
             pos = Add(pos, off);
-            func_088B7218(&s->lay, D_08A290EC, &off);
+            Layout_SetPartOffsetNamed(&s->lay, D_08A290EC, &off);
         }
         Layout_Update(&s->lay);
         func_088B1C48(s);

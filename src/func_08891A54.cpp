@@ -4,7 +4,7 @@ extern "C" {
 #include "game/pad.h"
 struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; char q[0x34]; float f2F0, f2F4; char r[0x18]; int f310; char t[0x1C]; int f330, f334, f338, f33C; char f340; bool f341; };
 extern const char D_089B7FB8[1], D_089B7FD0[1], D_089B7FA8[1];
-int NameEntry_IsPrevState(void *, const char *); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); int NameEntry_UpdateCursor(S *); int func_088BB204(int);
+int NameEntry_IsPrevState(void *, const char *); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); int NameEntry_UpdateCursor(S *); int MenuInput_IsCirclePressed(int);
 char *func_0888FA2C(S *, int); void NameEntry_WriteNickChar(S *, char *); void func_0889048C(S *); void NameEntry_MoveNickCursor(S *); void func_08890934(S *); int func_0888F3E4(S *, int, int); char *func_0888FD20(S *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline bool Edit(S *s)
@@ -38,7 +38,7 @@ void func_08891A54(S *s)
         if (NameEntry_UpdateCursor(s))
             break;
         if (s->f33C != 3) {
-            if (func_088BB204(-1) && s->f310) {
+            if (MenuInput_IsCirclePressed(-1) && s->f310) {
                 NameEntry_WriteNickChar(s, func_0888FA2C(s, s->f33C));
             } else {
                 Edit(s);

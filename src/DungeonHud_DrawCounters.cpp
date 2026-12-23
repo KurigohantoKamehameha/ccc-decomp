@@ -11,8 +11,8 @@ extern Save g_Save;
 extern const char D_089BBDBC[1], D_089BBDCC[1], D_089BBE40[1], D_089BBE4C[1], D_089BBE58[1], D_089BBDDC[1], D_089BBDEC[1], D_089BBDFC[1], D_089BBE64[1], D_089BBE70[1], D_089BBE7C[1], D_089BBE0C[1], D_089BBE18[1], D_089BBE88[1];
 extern const double D_089BBE38;
 extern const char *D_08A29418[3];
-void func_088BA188(Layout *, const char *, int);
-Part *Layout_FindPartPtr(Layout *, const char *);
+void LayoutMob_ShowPartNamed(Layout *, const char *, int);
+Part *LayoutMob_GetPartNamed(Layout *, const char *);
 void Gfx_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int);
 double fabs(double);
 void *memset(void *, int, unsigned int);
@@ -31,19 +31,19 @@ static inline float Clamp01(float x)
 static inline float Ratio(float x, float n) { return fabs(x - D_089BBE38) / n; }
 struct Col { signed char r, g, b, a; };
 #define SHOW(v) \
-    func_088BA188(((Layout *)o->layout), D_089BBDBC, v); \
-    func_088BA188(((Layout *)o->layout), D_089BBDCC, v); \
-    func_088BA188(((Layout *)o->layout), D_089BBE40, v); \
-    func_088BA188(((Layout *)o->layout), D_089BBE4C, v); \
-    func_088BA188(((Layout *)o->layout), D_089BBE58, v); \
-    func_088BA188(((Layout *)o->layout), D_089BBDDC, v); \
-    func_088BA188(((Layout *)o->layout), D_089BBDEC, v); \
-    func_088BA188(((Layout *)o->layout), D_089BBDFC, v); \
-    func_088BA188(((Layout *)o->layout), D_089BBE64, v); \
-    func_088BA188(((Layout *)o->layout), D_089BBE70, v); \
-    func_088BA188(((Layout *)o->layout), D_089BBE7C, v); \
-    func_088BA188(((Layout *)o->layout), D_089BBE0C, v); \
-    func_088BA188(((Layout *)o->layout), D_089BBE18, v);
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBDBC, v); \
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBDCC, v); \
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBE40, v); \
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBE4C, v); \
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBE58, v); \
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBDDC, v); \
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBDEC, v); \
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBDFC, v); \
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBE64, v); \
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBE70, v); \
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBE7C, v); \
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBE0C, v); \
+    LayoutMob_ShowPartNamed(((Layout *)o->layout), D_089BBE18, v);
 extern "C" void DungeonHud_DrawCounters(DungeonHud *o)
 {
     if (!o->visible) {
@@ -85,7 +85,7 @@ extern "C" void DungeonHud_DrawCounters(DungeonHud *o)
             int d = buf[i] - '0';
             unsigned int color = 0;
             if (d) any = 1;
-            const char *nm = D_08A29418[k]; Part *t = Layout_FindPartPtr(((Layout *)o->layout), nm);
+            const char *nm = D_08A29418[k]; Part *t = LayoutMob_GetPartNamed(((Layout *)o->layout), nm);
             if (t) {
                 if (!(any | d) && i != 3) {
                     Col c;

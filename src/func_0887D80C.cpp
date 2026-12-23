@@ -12,11 +12,11 @@ extern float D_089BB8B0;
 int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, Vec2 *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
-void func_088BA6B0(Vec2 *, Vec2 *, Vec2 *, const char *, int, int, int, int, int);
-void func_088BA77C(int, int, float, float, float, float);
+void Text_DrawFormattedVec(Vec2 *, Vec2 *, Vec2 *, const char *, int, int, int, int, int);
+void Gfx_PushScissorRect(int, int, float, float, float, float);
 void func_0889CD98(void *, int);
 void func_0889CC08(void *);
-void func_088BA7C0(int, int);
+void Gfx_PushScreenScissor(int, int);
 }
 extern "C" void func_0887D80C(S *s, const char *t0, const char *t1, const char *n0, const char *n1)
 {
@@ -54,9 +54,9 @@ extern "C" void func_0887D80C(S *s, const char *t0, const char *t1, const char *
         pos.x -= D_08A2D8F0.x * 0.5f;
         Color c, d;
         c = Layout_GetPartColorNamed(&s->layout, n0);
-        func_088BA6B0(&pos, &D_08A2D8D0, &D_08A2D8F0, t0, 0x1C, c.V(), 1, 0xE, 0);
+        Text_DrawFormattedVec(&pos, &D_08A2D8D0, &D_08A2D8F0, t0, 0x1C, c.V(), 1, 0xE, 0);
         Sub *sub = &s->sub;
-        func_088BA77C(1, 0xE, 15.0f, 47.0f, 190.0f, 429.0f);
+        Gfx_PushScissorRect(1, 0xE, 15.0f, 47.0f, 190.0f, 429.0f);
         Layout_GetPartPos(&s->layout, Layout_FindPart(&s->layout, n1), &pos);
         pos.x -= D_08A2D910.x * 0.5f;
         pos.y -= sub->f4 * D_08A2D910.y;
@@ -64,9 +64,9 @@ extern "C" void func_0887D80C(S *s, const char *t0, const char *t1, const char *
         c.r = 0x3F;
         c.g = 0xDE;
         c.b = 0xBD;
-        func_088BA6B0(&pos, &D_08A2D8D0, &D_08A2D910, t1, 0x1C, c.v, 1, 0xE, 0);
+        Text_DrawFormattedVec(&pos, &D_08A2D8D0, &D_08A2D910, t1, 0x1C, c.v, 1, 0xE, 0);
         func_0889CD98(s->f61C0, c.V());
         func_0889CC08(s->f61C0);
-        func_088BA7C0(1, 0xE);
+        Gfx_PushScreenScissor(1, 0xE);
     }
 }

@@ -8,7 +8,7 @@ struct S { Layout w[3]; Layout l120, l180; Surface s1E0[3]; Surface s2D0, s320, 
 extern "C" {
 void Layout_Setup(Layout *, int, int, int, bool, bool);
 int func_08889D80(int, void *);
-void func_088B6AA4(Layout *, int, int (*)(int, void *));
+void Layout_SetVar(Layout *, int, int (*)(int, void *));
 void Layout_SetPart(Layout *, int, int);
 extern const char *D_08A2933C, *D_08A29364;
 void Layout_SetFlags(Layout *, const char *);
@@ -23,15 +23,15 @@ void Layout_ShowPartNamed(Layout *, const char *, bool);
 void MainMenu_InitWidgets(void *);
 void FileBuf_Load(void *, const char *);
 int Layout_FindPart(Layout *, const char *);
-int func_088B81C8(Layout *, const char *);
-void func_088B8108(Layout *, int, int);
+int Layout_GetPartPriorityNamed(Layout *, const char *);
+void Layout_SetPartPriority(Layout *, int, int);
 extern const char D_089B7994[1], D_089B79A4[1], D_089B79B4[1], D_089B79C4[1], D_089B79D4[1], D_089B79F0[1], D_089B79F8[1], D_089B7A04[1], D_089B7A10[1], D_089B7A20[1], D_089B7874[1], D_089B7864[1], D_089B7A30[1], D_089B78A0[1];
 }
 inline void Init(Surface *f, int id) { Surface_SetResource(f, id); f->f28 = 14; f->f38 = 1; }
 extern "C" void func_0888A1C8(S *s)
 {
     Layout_Setup(&s->l120, 0x41C, 0x41C, 0x12C, 1, 1);
-    func_088B6AA4(&s->l120, 0, func_08889D80);
+    Layout_SetVar(&s->l120, 0, func_08889D80);
     Layout_SetPart(&s->l120, 0, 0x134000B);
     Layout_SetFlags(&s->l120, D_08A2933C);
     Vec2A a, b;
@@ -62,6 +62,6 @@ extern "C" void func_0888A1C8(S *s)
     const char *names[10] = { D_089B79F0, D_089B79F8, D_089B7A04, D_089B7A10, D_089B7A20, D_089B7874, D_089B7864, D_089B7A30, D_089B7994, D_089B78A0 };
     for (unsigned int i = 0; i < 10; i++) {
         const char *n = names[i];
-        func_088B8108(&s->l120, Layout_FindPart(&s->l120, n), func_088B81C8(&s->l120, n) + 1);
+        Layout_SetPartPriority(&s->l120, Layout_FindPart(&s->l120, n), Layout_GetPartPriorityNamed(&s->l120, n) + 1);
     }
 }

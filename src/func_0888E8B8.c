@@ -5,7 +5,7 @@ typedef struct { char pad[0x50]; Layout layout; char padB0[0x18]; unsigned int f
 extern int Ui_AreAllDone(void);
 extern int func_0880772C(void);
 extern int func_08807748(void);
-extern void func_088B81F8(Layout *, int);
+extern void Layout_SetLayer(Layout *, int);
 void func_0888E8B8(State *s)
 {
     int update = 0;
@@ -18,11 +18,11 @@ void func_0888E8B8(State *s)
         int second = func_08807748();
         Layout *layout = &s->layout;
         if ((first & second) < 0) {
-            func_088B81F8(layout, 0);
+            Layout_SetLayer(layout, 0);
         } else {
             if (second >= first)
                 first = second;
-            func_088B81F8(layout, first);
+            Layout_SetLayer(layout, first);
         }
         Layout_Draw(layout);
     }

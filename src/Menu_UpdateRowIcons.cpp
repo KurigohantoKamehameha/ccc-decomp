@@ -29,7 +29,7 @@ struct Panel {
 extern "C" char D_089B8F94[1];
 extern "C" const char *D_08A28D9C;
 extern "C" void SaveMenu_CallState(void *, Panel *);
-extern "C" void func_088BA8B8(void *);
+extern "C" void FadeRect_Update(void *);
 extern "C" void Layout_Update(Layout *);
 extern "C" void func_08874300(void *);
 extern "C" void MenuIndicator_Update(Layout *);
@@ -39,7 +39,7 @@ extern "C" void Menu_UpdateRowIcons(Panel *panel)
 {
     SaveMenu_CallState(panel->sequence, panel);
     if (panel->mode == 4)
-        func_088BA8B8(panel->widget);
+        FadeRect_Update(panel->widget);
     Layout_Update(&panel->layout);
     func_08874300(panel->list);
     MenuIndicator_Update(&panel->icons);

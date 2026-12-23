@@ -9,10 +9,10 @@ extern int D_08A29338;
 extern char D_089BD4CC[1], D_089BD4E8[1], D_089BD504[1], D_089BD524[1], D_089BD554[1];
 extern struct Pair D_089BD54C[1];
 extern struct Ent D_089BD460[9];
-void func_088BAA6C(void *); void Sound_LoadBank(void *, int); void *File_Load(char *, int, void *, int, void *, int); void EffectSystem_AddPack(void *, int, int); int EffectSystem_IsOpen(void); void EffectSystem_Open(void);
+void FadeRect_FadeIn(void *); void Sound_LoadBank(void *, int); void *File_Load(char *, int, void *, int, void *, int); void EffectSystem_AddPack(void *, int, int); int EffectSystem_IsOpen(void); void EffectSystem_Open(void);
 char *Poem_MakeDatPath(struct O *); char *Poem_MakeMobPath(struct O *); char *Poem_MakeTxbPath(struct O *); int Poem_GetTextId(struct O *);
 int LayoutRes_Load(char *, int, int); int ResTable_Add(char *, int); int TexBank_Load(char *, int, int);
-void Layout_Setup(Layout *, int, int, int, int, int); void func_088B81F8(Layout *, int); void Layout_SetPartNamed(Layout *, int, int); void Layout_SetFlags(Layout *, int); void Layout_ShowPartNamed(Layout *, char *, int);
+void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetLayer(Layout *, int); void Layout_SetPartNamed(Layout *, int, int); void Layout_SetFlags(Layout *, int); void Layout_ShowPartNamed(Layout *, char *, int);
 void List_PushBack(void *, void *); void Task_SetPriority(void *, int);
 void Poem_LoadAssets(struct O *o)
 {
@@ -23,7 +23,7 @@ void Poem_LoadAssets(struct O *o)
     unsigned int i;
     int k;
     int on;
-    func_088BAA6C(o->f110);
+    FadeRect_FadeIn(o->f110);
     Sound_LoadBank(g_Sound, 0xB);
     o->f148 = File_Load(D_089BD4CC, 0, 0, -1, 0, 0);
     on = 1;
@@ -42,12 +42,12 @@ void Poem_LoadAssets(struct O *o)
         !ResTable_Add(anm, 0x419) || !TexBank_Load(tex, texid, 0))
         return;
     Layout_Setup(&o->f50, 0x40E, 0x418, texid, 1, 1);
-    func_088B81F8(&o->f50, 1);
+    Layout_SetLayer(&o->f50, 1);
     for (i = 0; i < 1; i++)
         Layout_SetPartNamed(&o->f50, D_089BD54C[i].a, D_089BD54C[i].b);
     Layout_SetFlags(&o->f50, D_08A29338);
     Layout_Setup(&o->fB0, 0x40F, 0x419, texid, 1, 1);
-    func_088B81F8(&o->fB0, 1);
+    Layout_SetLayer(&o->fB0, 1);
     Layout_SetFlags(&o->fB0, D_08A29338);
     Layout_ShowPartNamed(&o->fB0, D_089BD554, 0);
     k = o->f144;

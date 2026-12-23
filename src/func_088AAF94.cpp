@@ -10,7 +10,7 @@ struct Scroll { int a, b, c; };
 struct Save { char p[0x70]; int f70; };
 struct S { char p[0xE0]; char fE0[0x100]; int f1E0; char q0[0x2C]; char q1[0xC]; Scroll f21C; char f228[0x78]; char lay[0x60]; Surf a300[3], a3F0[2]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x10]; int state; Req req; char fD24[0xC]; char fD30[0x90]; const char *fDC0; int fDC4, fDC8, fDCC, fDD0; char r2[2]; unsigned char fDD6, fDD7, fDD8, fDD9; };
 extern int D_089BB8A4; extern Save g_Save; extern const char *D_08A28F70, *D_08A28F84, *D_08A28F98, *D_08A28F9C, *D_08A28F74, *D_08A28F80, *D_08A28F7C, *D_08A29028, *D_08A2902C; extern const char D_089BA398[1];
-void func_088A71C8(S *, int); void func_088B7E9C(void *, const char *); Item *func_088A6C00(S *, int); int func_088BCF84(Item *, int, int *); void func_088BCD88(int, int, Item **, int *); int Shop_CountOwnedEquips(S *); int func_088BCBEC(int, Item **, int *); int func_088BD140(Item *); int func_088BCB80(void); int func_088BC524(Item *); int func_088BB798(void); int Layout_IsMotionStopAt(void *, int); void func_088AEFE0(S *); int func_088BC498(Item *); int func_088BC20C(int, int); int func_088BC2AC(int, int); void Shop_SetPhase(void *, int); void Shop_ApplyTransaction(void *); int Layout_IsMotionStop(void *); int func_088BB204(int); Item *func_088A6B24(S *, int); int func_088A6E4C(S *, Item *); void Se_Play(int); int func_088BCED4(Item *, int, int *); void func_088BCC3C(int, int, Item **, int *); int func_088BD0EC(int, int); int func_088BD034(int, int); void Shop_PlayCharacterVoice(S *); int func_088BB250(unsigned char); int func_088BB2F8(unsigned char); void func_088A86F8(S *); int Shop_CountOwnedItems(S *); void func_088BB03C(int *, int *, int, int); unsigned int func_088BB928(void *, int, int, unsigned char *); void func_0889CCA4(void *); void func_0889CCF4(void *, bool); void func_0889CCB0(void *); void func_0889CCBC(void *, bool); void Shop_SetParam(void *, Req *); void func_088B7218(void *, const char *, V *); int func_088BCB9C(int, Item **, int *); int func_088BD124(Item *); int func_088BCB64(void); void Layout_PlayMotion(void *, int, unsigned char, int); void Shop_SetState(void *, const char *, int); void func_08874024(void *, int); void func_088740C8(void *, int); void func_0887402C(void *, int); const char *Chunk_Find(void *, int); void func_08873E34(void *, const char *, int); void Shop_PlayRandomVoice3(S *); void Shop_PlayRandomVoice5(S *); void func_088BD0BC(int, int); void ShopSlot_Set(void *, int, int, int, int); void func_088A7474(S *, int, int, int, int);
+void func_088A71C8(S *, int); void Layout_ClearPartColorOverrideNamed(void *, const char *); Item *func_088A6C00(S *, int); int Shop_CanBuyEquip(Item *, int, int *); void Equip_FindOwned(int, int, Item **, int *); int Shop_CountOwnedEquips(S *); int Equip_GetOwned(int, Item **, int *); int Shop_CanSellEquip(Item *); int Equip_CountOwnedAll(void); int Equip_IsEquipped(Item *); int MenuInput_IsUpDownPressed(void); int Layout_IsMotionStopAt(void *, int); void func_088AEFE0(S *); int Equip_IsNotEquipped(Item *); int Equip_SetSlot0(int, int); int Equip_SetSlot1(int, int); void Shop_SetPhase(void *, int); void Shop_ApplyTransaction(void *); int Layout_IsMotionStop(void *); int MenuInput_IsCirclePressed(int); Item *func_088A6B24(S *, int); int func_088A6E4C(S *, Item *); void Se_Play(int); int Shop_CanBuyItem(Item *, int, int *); void Item_FindOwned(int, int, Item **, int *); int Shop_IsStockFull(int, int); int Shop_IsSoldOut(int, int); void Shop_PlayCharacterVoice(S *); int MenuInput_IsCrossPressed(unsigned char); int MenuInput_IsSquarePressed(unsigned char); void func_088A86F8(S *); int Shop_CountOwnedItems(S *); void MenuInput_ScrollList(int *, int *, int, int); unsigned int ListCursor_Update(void *, int, int, unsigned char *); void func_0889CCA4(void *); void func_0889CCF4(void *, bool); void func_0889CCB0(void *); void func_0889CCBC(void *, bool); void Shop_SetParam(void *, Req *); void Layout_SetPartOffsetNamed(void *, const char *, V *); int Item_GetOwned(int, Item **, int *); int Shop_CanSellItem(Item *); int Item_CountOwned(void); void Layout_PlayMotion(void *, int, unsigned char, int); void Shop_SetState(void *, const char *, int); void func_08874024(void *, int); void func_088740C8(void *, int); void func_0887402C(void *, int); const char *Chunk_Find(void *, int); void func_08873E34(void *, const char *, int); void Shop_PlayRandomVoice3(S *); void Shop_PlayRandomVoice5(S *); void Shop_SetSoldOut(int, int); void ShopSlot_Set(void *, int, int, int, int); void func_088A7474(S *, int, int, int, int);
 }
 inline void Off(Surf *p) { p->f34 |= D_089BB8A4; }
 extern "C" void func_088AAF94(S *s)
@@ -22,8 +22,8 @@ extern "C" void func_088AAF94(S *s)
     }
     for (int i = 0; i < 3; i++) Off(&s->a300[i]);
     for (int i = 0; i < 2; i++) Off(&s->a3F0[i]);
-    func_088B7E9C(s->lay, D_08A28F98);
-    func_088B7E9C(s->lay, D_08A28F9C);
+    Layout_ClearPartColorOverrideNamed(s->lay, D_08A28F98);
+    Layout_ClearPartColorOverrideNamed(s->lay, D_08A28F9C);
     s->fDD7 = 0;
     s->fDD8 = 0;
     switch (s->state) {
@@ -47,13 +47,13 @@ extern "C" void func_088AAF94(S *s)
     case 3: {
         s->fDD7 = 1;
         Req r = s->req;
-        if (func_088BB204(-1)) {
+        if (MenuInput_IsCirclePressed(-1)) {
             Item *it = func_088A6C00(s, r.v4 + r.v5);
             if (it) {
-                if (func_088BCF84(it, r.v6, 0) == 1) {
+                if (Shop_CanBuyEquip(it, r.v6, 0) == 1) {
                     Item *e = 0;
                     int n = 0;
-                    func_088BCD88(it->a, it->b, &e, &n);
+                    Equip_FindOwned(it->a, it->b, &e, &n);
                     if (n < 99) {
                         r.v7 = it->a;
                         r.v8 = it->b;
@@ -62,15 +62,15 @@ extern "C" void func_088AAF94(S *s)
                         Shop_SetPhase(s->seq, 6);
                     }
                 } else {
-                    if (!func_088BD0EC(it->a, it->b) && !func_088BD034(it->a, it->b)) Shop_PlayCharacterVoice(s);
+                    if (!Shop_IsStockFull(it->a, it->b) && !Shop_IsSoldOut(it->a, it->b)) Shop_PlayCharacterVoice(s);
                     Se_Play(7);
                 }
             }
-        } else if (func_088BB250(1)) {
+        } else if (MenuInput_IsCrossPressed(1)) {
             Shop_SetPhase(s->seq, 5);
             r.v7 = -1;
             r.v8 = -1;
-        } else if (func_088BB2F8(1)) {
+        } else if (MenuInput_IsSquarePressed(1)) {
             s->fDCC = !s->fDCC;
             func_088A86F8(s);
         } else {
@@ -78,10 +78,10 @@ extern "C" void func_088AAF94(S *s)
             int m = n;
             if (m >= 8) m = 7;
             if (n < 7) {
-                func_088BB03C(&r.v4, &r.v5, n, m);
+                MenuInput_ScrollList(&r.v4, &r.v5, n, m);
             } else {
                 unsigned char hit = 0;
-                unsigned int k = func_088BB928(&s->f21C, n, m, &hit);
+                unsigned int k = ListCursor_Update(&s->f21C, n, m, &hit);
                 if (k) {
                     r.v4 = s->f21C.a - s->f21C.b;
                     r.v5 = s->f21C.b;
@@ -97,18 +97,18 @@ extern "C" void func_088AAF94(S *s)
         }
         Shop_SetParam(s->seq, &r);
         V p(0.0f, r.v5 * 19.0f);
-        func_088B7218(s->lay, D_08A28F70, &p);
-        func_088B7218(s->lay, s->fDC0, &p);
+        Layout_SetPartOffsetNamed(s->lay, D_08A28F70, &p);
+        Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
         break;
     }
     case 4: {
         s->fDD7 = 1;
         Req r = s->req;
-        if (func_088BB204(-1)) {
+        if (MenuInput_IsCirclePressed(-1)) {
             Item *it = 0;
             int n = 0;
-            if (func_088BCBEC(r.v4 + r.v5, &it, &n)) {
-                if (func_088BD140(it)) {
+            if (Equip_GetOwned(r.v4 + r.v5, &it, &n)) {
+                if (Shop_CanSellEquip(it)) {
                     r.v7 = it->a;
                     r.v8 = it->b;
                     r.v6 = 1;
@@ -118,23 +118,23 @@ extern "C" void func_088AAF94(S *s)
                     Se_Play(7);
                 }
             }
-        } else if (func_088BB250(1)) {
+        } else if (MenuInput_IsCrossPressed(1)) {
             Shop_SetPhase(s->seq, 5);
             r.v7 = -1;
             r.v8 = -1;
             r.v6 = 1;
-        } else if (func_088BB2F8(1)) {
+        } else if (MenuInput_IsSquarePressed(1)) {
             s->fDCC = !s->fDCC;
             func_088A86F8(s);
         } else {
-            int n = func_088BCB80();
+            int n = Equip_CountOwnedAll();
             int m = n;
             if (m >= 8) m = 7;
             if (n < 7) {
-                func_088BB03C(&r.v4, &r.v5, n, m);
+                MenuInput_ScrollList(&r.v4, &r.v5, n, m);
             } else {
                 unsigned char hit = 0;
-                unsigned int k = func_088BB928(&s->f21C, n, m, &hit);
+                unsigned int k = ListCursor_Update(&s->f21C, n, m, &hit);
                 if (k) {
                     r.v4 = s->f21C.a - s->f21C.b;
                     r.v5 = s->f21C.b;
@@ -150,8 +150,8 @@ extern "C" void func_088AAF94(S *s)
         }
         Shop_SetParam(s->seq, &r);
         V p(0.0f, r.v5 * 19.0f);
-        func_088B7218(s->lay, D_08A28F70, &p);
-        func_088B7218(s->lay, s->fDC0, &p);
+        Layout_SetPartOffsetNamed(s->lay, D_08A28F70, &p);
+        Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
         break;
     }
     case 5:
@@ -192,21 +192,21 @@ extern "C" void func_088AAF94(S *s)
         Req r = s->req;
         Item *e = 0;
         int n = 0;
-        func_088BCD88(r.v7, r.v8, &e, &n);
+        Equip_FindOwned(r.v7, r.v8, &e, &n);
         bool done = false;
         bool cancel = false;
         if (e) {
-            if (func_088BB204(-1)) {
+            if (MenuInput_IsCirclePressed(-1)) {
                 int cost;
                 done = true;
                 cost = 0;
-                if (func_088BCF84(e, r.v6, &cost) == 1) {
+                if (Shop_CanBuyEquip(e, r.v6, &cost) == 1) {
                     Se_Play(0x1BC);
                     Shop_PlayRandomVoice3(s);
-                    func_088BD0BC(r.v7, r.v8);
+                    Shop_SetSoldOut(r.v7, r.v8);
                     ShopSlot_Set(s->f228, cost, r.v7, r.v8, r.v6);
                 }
-            } else if (func_088BB250(1)) {
+            } else if (MenuInput_IsCrossPressed(1)) {
                 done = true;
                 cancel = true;
             } else {
@@ -234,12 +234,12 @@ extern "C" void func_088AAF94(S *s)
         Item *e = 0;
         Req *q = &s->req;
         int n = 0;
-        func_088BCD88(q->v7, q->v8, &e, &n);
-        if (func_088BC524(e)) n--;
+        Equip_FindOwned(q->v7, q->v8, &e, &n);
+        if (Equip_IsEquipped(e)) n--;
         bool done = false;
         bool cancel = false;
         if (e) {
-            if (func_088BB204(3)) {
+            if (MenuInput_IsCirclePressed(3)) {
                 done = true;
                 Se_Play(0x1BC);
                 Shop_PlayRandomVoice5(s);
@@ -249,7 +249,7 @@ extern "C" void func_088AAF94(S *s)
                 Save *g = &g_Save;
                 c = g->f70 + c;
                 ShopSlot_Set(s->f228, c, q->v7, q->v8, -k);
-            } else if (func_088BB250(1)) {
+            } else if (MenuInput_IsCrossPressed(1)) {
                 done = true;
                 cancel = true;
             } else {
@@ -296,9 +296,9 @@ extern "C" void func_088AAF94(S *s)
         r.v2 = 0;
         Shop_SetParam(s->seq, &r);
         V p(0.0f, r.v2 * 19.0f);
-        func_088B7218(s->lay, D_08A28F74, &p);
+        Layout_SetPartOffsetNamed(s->lay, D_08A28F74, &p);
         s->fDC0 = D_08A28F80;
-        func_088B7218(s->lay, s->fDC0, &p);
+        Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
         Layout_PlayMotion(s->lay, 2, 1, 0);
         Shop_SetPhase(s->seq, 15);
         break;
@@ -308,18 +308,18 @@ extern "C" void func_088AAF94(S *s)
         break;
     case 16: {
         Req r = s->req;
-        if (func_088BB204(3)) {
+        if (MenuInput_IsCirclePressed(3)) {
             if (r.v2 == 0) Shop_SetPhase(s->seq, 17);
             else Shop_SetPhase(s->seq, 18);
-        } else if (func_088BB250(1)) {
+        } else if (MenuInput_IsCrossPressed(1)) {
             r.v2 = 1;
-        } else if (func_088BB798()) {
+        } else if (MenuInput_IsUpDownPressed()) {
             r.v2 = !r.v2;
         }
         Shop_SetParam(s->seq, &r);
         V p(0.0f, r.v2 * 19.0f);
-        func_088B7218(s->lay, D_08A28F74, &p);
-        func_088B7218(s->lay, s->fDC0, &p);
+        Layout_SetPartOffsetNamed(s->lay, D_08A28F74, &p);
+        Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
         break;
     }
     case 17:
@@ -347,8 +347,8 @@ extern "C" void func_088AAF94(S *s)
         Shop_SetParam(s->seq, &r);
         s->fDC0 = D_08A28F7C;
         V p(0.0f, r.v3 * 23.0f);
-        func_088B7218(s->lay, D_08A29028, &p);
-        func_088B7218(s->lay, s->fDC0, &p);
+        Layout_SetPartOffsetNamed(s->lay, D_08A29028, &p);
+        Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
         Layout_PlayMotion(s->lay, 3, 1, 0);
         Shop_SetPhase(s->seq, 22);
         break;
@@ -358,24 +358,24 @@ extern "C" void func_088AAF94(S *s)
         if (Layout_IsMotionStop(s->lay)) Shop_SetPhase(s->seq, 23);
         break;
     case 23:
-        if (func_088BB204(-1)) {
+        if (MenuInput_IsCirclePressed(-1)) {
             Req *q = &s->req;
             int sel = q->v3;
             Item *e = 0;
             int n = 0;
-            func_088BCD88(q->v7, q->v8, &e, &n);
+            Equip_FindOwned(q->v7, q->v8, &e, &n);
             int se = 0x18;
             if (e) {
                 if (sel == 0) {
-                    if (func_088BC498(e)) {
-                        if (func_088BC20C(q->v7, q->v8)) Shop_SetPhase(s->seq, 24);
+                    if (Equip_IsNotEquipped(e)) {
+                        if (Equip_SetSlot0(q->v7, q->v8)) Shop_SetPhase(s->seq, 24);
                         else se = 7;
                     } else {
                         se = 7;
                     }
                 } else if (sel == 1) {
-                    if (func_088BC498(e)) {
-                        if (func_088BC2AC(q->v7, q->v8)) Shop_SetPhase(s->seq, 24);
+                    if (Equip_IsNotEquipped(e)) {
+                        if (Equip_SetSlot1(q->v7, q->v8)) Shop_SetPhase(s->seq, 24);
                         else se = 7;
                     } else {
                         se = 7;
@@ -383,19 +383,19 @@ extern "C" void func_088AAF94(S *s)
                 }
             }
             Se_Play(se);
-        } else if (func_088BB250(1)) {
+        } else if (MenuInput_IsCrossPressed(1)) {
             Shop_SetPhase(s->seq, 24);
-        } else if (func_088BB2F8(1)) {
+        } else if (MenuInput_IsSquarePressed(1)) {
             s->fDCC = !s->fDCC;
             func_088A86F8(s);
         } else {
             Req r = s->req;
-            if (func_088BB798()) r.v3 = !r.v3;
+            if (MenuInput_IsUpDownPressed()) r.v3 = !r.v3;
             Shop_SetParam(s->seq, &r);
             Req *q = &s->req;
             V p(0.0f, q->v3 * 23.0f);
-            func_088B7218(s->lay, D_08A2902C, &p);
-            func_088B7218(s->lay, s->fDC0, &p);
+            Layout_SetPartOffsetNamed(s->lay, D_08A2902C, &p);
+            Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
         }
         func_088AEFE0(s);
         break;

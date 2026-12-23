@@ -19,7 +19,7 @@ void Layout_PlayMotion(void *, int, int, int);
 void Surface_SetResource(void *, int);
 extern int D_089BB8A8;
 void MenuIndicator_Init(void *);
-void func_088B8848(void *, int);
+void Layout_SetPriority(void *, int);
 int func_08887B60(S *);
 int func_08887B7C(S *);
 void func_0889CAA4(void *, float, float, int, int, float, int, int);
@@ -60,7 +60,7 @@ extern "C" void func_08887BD8(S *s)
             I14(&s->pair[i].b, 0x134000E);
         }
         MenuIndicator_Init(s->f970);
-        func_088B8848(s->f970, 14);
+        Layout_SetPriority(s->f970, 14);
         int n = Count(s);
         float h = (float)n;
         func_0889CAA4(s->f9F0, 126.0f, h * 21.0f, 0xFFBA8914, 0xFF293E00, h, 1, 14);

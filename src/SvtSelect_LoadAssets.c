@@ -22,7 +22,7 @@ extern char D_089BA290[1];
 extern char D_089BA2B4[1];
 extern void SvtSelect_SetState(void *, char *, int);
 extern void SvtSelect_SetPhase(void *, int);
-extern int func_088B988C(int);
+extern int LayoutRes_CenterScripts(int);
 
 void SvtSelect_LoadAssets(Menu *menu)
 {
@@ -36,7 +36,7 @@ void SvtSelect_LoadAssets(Menu *menu)
             !TexBank_Load(D_089BA2B4, 0x296, 0)) {
             SvtSelect_SetState(menu->sequence, D_089BA250, 0);
         } else {
-            if (!func_088B988C(0x402)) {
+            if (!LayoutRes_CenterScripts(0x402)) {
                 SvtSelect_SetState(menu->sequence, D_089BA250, 0);
                 return;
             }

@@ -8,7 +8,7 @@ void Layout_PlayMotion(Layout *l, int motion, unsigned char restart, unsigned ch
         if (restart || l->motion != motion) {
             l->motion = motion;
             if (motion >= 0) {
-                int count = func_088B6D18(l);
+                int count = Layout_GetMobFlags(l);
                 Mob *current = l->mob;
                 l->motionFrames = count;
                 Mob_Play(current, -1, ((volatile Layout *)l)->motion, loop != 0);

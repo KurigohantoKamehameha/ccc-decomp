@@ -29,7 +29,7 @@ Item *func_08887B98(S *, int, int *);
 Item *func_08887BB8(S *, int, int *);
 int func_088050FC(int, int);
 void func_08894350(const char *, const P2 *, const P2 *, int, int, int, unsigned int, int, int, int, int);
-int func_088BC524(Item *);
+int Equip_IsEquipped(Item *);
 }
 inline int Count(S *s) { return s->fABC == 0 ? func_08887B60(s) : func_08887B7C(s); }
 inline P2 Scale() { P2 r(D_089B85D8, D_089B85DC); return r; }
@@ -125,7 +125,7 @@ extern "C" void func_08888450(S *s)
             s->rows[i].b.pos = p4;
             s->rows[i].b.SetAlpha(c4);
             s->rows[i].b.Show();
-            if (func_088BC524(h)) {
+            if (Equip_IsEquipped(h)) {
                 s->rows[i].c.Show();
                 s->rows[i].c.pos = p4;
                 s->rows[i].c.SetAlpha(c4);

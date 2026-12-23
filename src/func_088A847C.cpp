@@ -14,10 +14,10 @@ extern const int D_089BA4B8[10];
 int Shop_IsState(void *, const char *);
 Item *func_088A6B24(S *, int);
 Item *func_088A6C00(S *, int);
-void func_088BCC3C(int, int, Item **, int *);
-void func_088BCD88(int, int, Item **, int *);
-void func_088BCB9C(int, Item **, int *);
-void func_088BCBEC(int, Item **, int *);
+void Item_FindOwned(int, int, Item **, int *);
+void Equip_FindOwned(int, int, Item **, int *);
+void Item_GetOwned(int, Item **, int *);
+void Equip_GetOwned(int, Item **, int *);
 void *Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, void *, Pos *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
@@ -39,7 +39,7 @@ void func_088A847C(S *s)
                 id = it->id;
                 kind = it->kind;
             }
-            func_088BCC3C(id, kind, &it, &number);
+            Item_FindOwned(id, kind, &it, &number);
         } else if (b) {
             Item *it = func_088A6C00(s, idx);
             int id = -1, kind = -1;
@@ -47,15 +47,15 @@ void func_088A847C(S *s)
                 id = it->id;
                 kind = it->kind;
             }
-            func_088BCD88(id, kind, &it, &number);
+            Equip_FindOwned(id, kind, &it, &number);
         }
     } else if (st->mode == 1) {
         if (a) {
             Item *it = 0;
-            func_088BCB9C(idx, &it, &number);
+            Item_GetOwned(idx, &it, &number);
         } else if (b) {
             Item *it = 0;
-            func_088BCBEC(idx, &it, &number);
+            Equip_GetOwned(idx, &it, &number);
         }
     }
     Layout *lay = &s->lay;

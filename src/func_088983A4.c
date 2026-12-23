@@ -5,7 +5,7 @@ typedef struct {
     char pad[0x1D0]; Layout layout; char pad230[0xCC]; char seq[0x10];
     int mode,a,b; unsigned char other,flag;
 } State;
-extern int Layout_IsMotionStop(Layout *),func_088BB204(int);
+extern int Layout_IsMotionStop(Layout *),MenuInput_IsCirclePressed(int);
 extern void Osioki_SetParam(void *,Request *),Osioki_SetPhase(void *,int);
 void func_088983A4(State *s)
 {
@@ -23,7 +23,7 @@ void func_088983A4(State *s)
         }
         break;
     case 1:
-        if (func_088BB204(-1)) {
+        if (MenuInput_IsCirclePressed(-1)) {
             Request r;
             r.a = s->a;
             r.b = s->b;

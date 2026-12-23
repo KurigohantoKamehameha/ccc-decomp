@@ -12,7 +12,7 @@ struct S { char p[0x10]; LayoutView l10, l70; Point offset; const char *fE0[6]; 
 extern "C" {
 extern int g_GameState; extern const Vertex D_08A287B0[4]; extern const float D_089BB8B0; extern Point D_08B64F60;
 extern const char *D_08A287AC, *D_08A28810, *D_08A28814, *D_08A28818, *D_08A2881C, *D_08A28820, *D_08A28824, *D_08A28828, *D_08A2882C, *D_08A28830;
-void *memcpy(void *, const void *, unsigned int); int Gfx_DrawPoly(Vertex *, int, int, int, int, int, float, float); void func_088B81F8(Layout *, int); void func_088B8848(Layout *, int); void Layout_Draw(Layout *); Color Layout_GetPartColorNamed(Layout *, const char *); void Layout_SetPartColor(Layout *, int, Color); void MenuIndicator_Draw(Layout *);
+void *memcpy(void *, const void *, unsigned int); int Gfx_DrawPoly(Vertex *, int, int, int, int, int, float, float); void Layout_SetLayer(Layout *, int); void Layout_SetPriority(Layout *, int); void Layout_Draw(Layout *); Color Layout_GetPartColorNamed(Layout *, const char *); void Layout_SetPartColor(Layout *, int, Color); void MenuIndicator_Draw(Layout *);
 int Text_Measure(const char *, int, int); void Layout_DrawTextNamed(Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Point *); int Gfx_DrawSprite(unsigned int, int, int, int, float, float, float, float, float, int, int); void Layout_DrawText(Layout *, const Point *, const Point *, const char *, unsigned int, int, int); const char *Chunk_Find(S *, int);
 }
 inline void LayoutView::SetC(Color c) { for (int i = 0; i < partCount; i++) Layout_SetPartColor(this, i, c); }
@@ -29,8 +29,8 @@ extern "C" void PopupDialog_Draw(S *s) {
             for (int i = 0; i < 4; i++) { unsigned char al = a; v[i].c = al << 24; }
             Gfx_DrawPoly(v, 0, 0, -1, s->f114, 9, 0.0f, 0.0f);
         }
-        func_088B81F8(l, s->f114);
-        func_088B8848(l, 10);
+        Layout_SetLayer(l, s->f114);
+        Layout_SetPriority(l, 10);
         SetP(*(Point *)&s->l10.pos, s->offset);
         Layout_Draw(l);
         Color c = Layout_GetPartColorNamed(l, D_08A287AC);

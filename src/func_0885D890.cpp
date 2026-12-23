@@ -14,7 +14,7 @@ void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_ClearFlags(Layout *, int);
 void Layout_PlayMotion(Layout *, int, int, int);
 bool Layout_IsMotionStop(Layout *);
-bool func_088B6C50(Layout *, int);
+bool Layout_IsPlayingMotion(Layout *, int);
 int func_0884C410(void);
 Side func_0884C44C(int);
 }
@@ -47,11 +47,11 @@ extern "C" void func_0885D890(BattleHud *s)
                 Layout_PlayMotion(&s->l480, 0x10, 1, 0);
                 s->f898[i].d = 4;
             } else if (s->f898[i].d == 1) {
-                if (!func_088B6C50(&s->l480, 0x11))
+                if (!Layout_IsPlayingMotion(&s->l480, 0x11))
                     Layout_PlayMotion(&s->l480, 0x10, 1, 0);
                 s->f898[i].d = 4;
             } else if (s->f898[i].d == 2) {
-                if (!func_088B6C50(&s->l480, 0x11))
+                if (!Layout_IsPlayingMotion(&s->l480, 0x11))
                     Layout_PlayMotion(&s->l480, 0x10, 1, 1);
                 s->f898[i].d = 5;
             } else if (s->f898[i].d == 3) {

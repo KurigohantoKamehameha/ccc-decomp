@@ -1,5 +1,0 @@
-#include "game/save.h"
-struct S1;
-struct S1 { char pad0[0xCCE]; short fCCE; short fCD0; };
-extern "C" int Equip_Find(int, int);
-extern "C" int func_088BC3FC(void){ int r0 = Equip_Find(g_Save.fCCE, g_Save.fCD0); return r0; }

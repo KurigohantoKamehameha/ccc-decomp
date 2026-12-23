@@ -4,7 +4,7 @@
 struct Str3 { int a, b, c; };
 extern int D_08A295A0[6];
 extern struct Str3 D_089BCF78[6];
-int func_088BD1C8(int, int);
+int Item_IsOwned(int, int);
 void MyRoom_BuildServantCostumes(struct MyRoom *o) {
     int kind, id1, id2;
     float y;
@@ -37,7 +37,7 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
     }
     y = 0.0f;
     n = 0;
-    if (func_088BD1C8(kind, 0)) {
+    if (Item_IsOwned(kind, 0)) {
         o->servantCostumes[n].f10 = id1;
         o->servantCostumes[n].f14 = id2;
         o->servantCostumes[n].name = D_08A295A0[0];
@@ -52,7 +52,7 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
     }
     id1++;
     id2++;
-    if (func_088BD1C8(kind, 1) && g_Save.f24 != 0x14) {
+    if (Item_IsOwned(kind, 1) && g_Save.f24 != 0x14) {
         o->servantCostumes[n].f10 = id1;
         o->servantCostumes[n].f14 = id2;
         o->servantCostumes[n].name = D_08A295A0[1];
@@ -67,7 +67,7 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
     }
     id1++;
     id2++;
-    if (func_088BD1C8(kind, 2)) {
+    if (Item_IsOwned(kind, 2)) {
         o->servantCostumes[n].f10 = id1;
         o->servantCostumes[n].f14 = id2;
         o->servantCostumes[n].name = D_08A295A0[2];
@@ -82,7 +82,7 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
     }
     id1++;
     id2++;
-    if (func_088BD1C8(kind, 3)) {
+    if (Item_IsOwned(kind, 3)) {
         o->servantCostumes[n].f10 = id1;
         o->servantCostumes[n].f14 = id2;
         o->servantCostumes[n].name = D_08A295A0[3];
@@ -97,7 +97,7 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
     }
     id1++;
     id2++;
-    if (func_088BD1C8(kind, 4)) {
+    if (Item_IsOwned(kind, 4)) {
         o->servantCostumes[n].f10 = id1;
         o->servantCostumes[n].f14 = id2;
         o->servantCostumes[n].name = D_08A295A0[4];

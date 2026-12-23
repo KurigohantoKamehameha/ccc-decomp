@@ -5,7 +5,7 @@ struct Dlg { char p[0x48]; void *f48; };
 struct S { char p[0x50]; char lay[0xFC]; char seq[0x10]; unsigned int state; Info info; char q[0x134]; int f2A0, f2A4, f2A8, f2AC, f2B0, f2B4; };
 extern "C" {
 extern const char D_089B8EE0[1], D_089B8EC8[1]; extern Dlg *g_SystemDialog;
-void SaveMenu_SetParam(void *, Info *); void SaveMenu_SetPhase(void *, int); void SaveMenu_SetState(void *, const char *, int); void func_0889B5A8(S *); int func_0889B5F8(S *); int func_088BB204(int); int func_088BB250(int); int func_088BAF50(Info *, int, int);
+void SaveMenu_SetParam(void *, Info *); void SaveMenu_SetPhase(void *, int); void SaveMenu_SetState(void *, const char *, int); void func_0889B5A8(S *); int func_0889B5F8(S *); int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(int); int MenuInput_SelectUpDownWrap(Info *, int, int);
 void Layout_PlayMotion(void *, int, bool, bool); int Layout_IsMotionStop(void *); void Layout_ResetParts(void *); void SaveDialogTask_Request(void *, int); int SystemDialog_IsBusy(Dlg *); int Se_Play(int); void func_0880779C(int); void func_08807AD8(int, int, int); int Layout_IsMotionStopAt(void *, int);
 void func_0889C55C(S *s)
 {
@@ -24,7 +24,7 @@ void func_0889C55C(S *s)
     case 1:
         {
             Info i = s->info;
-            if (func_088BB204(-1))
+            if (MenuInput_IsCirclePressed(-1))
             {
                 switch (i.a)
                 {
@@ -61,14 +61,14 @@ void func_0889C55C(S *s)
                 }
             }
             else
-                if (func_088BB250(0))
+                if (MenuInput_IsCrossPressed(0))
                 {
                     i.c = 0;
                     SaveMenu_SetState(s->seq, D_089B8EE0, 0);
                     Se_Play(5);
                 }
                 else
-                    if (func_088BAF50(&i, s->f2A8, 0))
+                    if (MenuInput_SelectUpDownWrap(&i, s->f2A8, 0))
                     {
                         if (0 == i.a)
                         {

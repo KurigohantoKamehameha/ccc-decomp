@@ -4,7 +4,7 @@ extern "C" {
 int MyRoom_HasFlag4A(MyRoom *);
 int MyRoom_HasFlag4B(MyRoom *);
 int MyRoom_HasFlag7D(MyRoom *);
-int func_088BD28C(int);
+int MyRoom_CountCostumes(int);
 int func_088BD49C(int);
 int func_088BD3BC(int);
 }
@@ -12,13 +12,13 @@ static inline int GetCase2(void) {
     int r = 0;
     switch (g_Save.f8) {
     case 0:
-        r = func_088BD28C(0);
+        r = MyRoom_CountCostumes(0);
         if (func_088BD49C(0) | func_088BD3BC(0)) {
             r++;
         }
         break;
     case 1:
-        r = func_088BD28C(1);
+        r = MyRoom_CountCostumes(1);
         if (func_088BD49C(1) | func_088BD3BC(1)) {
             r++;
         }
@@ -32,16 +32,16 @@ static inline int GetCase3(void) {
     int r = 0;
     switch (g_Save.f24) {
     case 0x11:
-        r = func_088BD28C(0x11);
+        r = MyRoom_CountCostumes(0x11);
         break;
     case 0x12:
-        r = func_088BD28C(0x12);
+        r = MyRoom_CountCostumes(0x12);
         break;
     case 0x13:
-        r = func_088BD28C(0x13);
+        r = MyRoom_CountCostumes(0x13);
         break;
     case 0x14:
-        r = func_088BD28C(0x14);
+        r = MyRoom_CountCostumes(0x14);
         break;
     default:
         break;

@@ -7,7 +7,7 @@ extern const char D_089B7FA8[1], D_089B7FB0[1], D_089B7FB8[1], D_089B8364[1], D_
 int NameEntry_IsState(void *, const char *);
 void func_08893210(S *, int, void *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
-void func_088B7A2C(Layout *, const char *, Color);
+void Layout_SetPartColorNamed(Layout *, const char *, Color);
 const char *NameEntry_GetTabPart(S *, int);
 void Layout_Draw(Layout *);
 void PopupDialog_Draw(void *);
@@ -21,7 +21,7 @@ inline void Tint(S *s, const char *part) {
         c.rgba[0] = 0xD;
         c.rgba[1] = 0x30;
         c.rgba[2] = 0x48;
-        func_088B7A2C(&s->lay, part, c);
+        Layout_SetPartColorNamed(&s->lay, part, c);
 }
 void func_0888ED64(S *s)
 {
@@ -34,18 +34,18 @@ void func_0888ED64(S *s)
         Color a;
         a.word = -1;
         a.rgba[3] = base.rgba[3];
-        func_088B7A2C(&s->lay, D_089B836C, a);
+        Layout_SetPartColorNamed(&s->lay, D_089B836C, a);
         Color b;
         b.word = 0;
-        func_088B7A2C(&s->lay, D_089B837C, b);
+        Layout_SetPartColorNamed(&s->lay, D_089B837C, b);
     } else {
         Color b;
         b.word = 0;
-        func_088B7A2C(&s->lay, D_089B836C, b);
+        Layout_SetPartColorNamed(&s->lay, D_089B836C, b);
         Color a;
         a.word = -1;
         a.rgba[3] = base.rgba[3];
-        func_088B7A2C(&s->lay, D_089B837C, a);
+        Layout_SetPartColorNamed(&s->lay, D_089B837C, a);
     }
     const char *p1 = 0;
     if (s->mode == 0)

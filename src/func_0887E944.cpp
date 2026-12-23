@@ -3,7 +3,7 @@
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 struct PMF { int off; void *fn; };
-extern "C" { extern int D_089BB8A4; void Surface_SetResource(void *, int); void func_088B7D88(Layout *, int, int); }
+extern "C" { extern int D_089BB8A4; void Surface_SetResource(void *, int); void Layout_OverridePartColor(Layout *, int, int); }
 struct Surface { P2 pos; char p10[0x10]; Color col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
     void Show() { f34 &= ~D_089BB8A4; }
     void Hide() { f34 |= D_089BB8A4; }
@@ -12,7 +12,7 @@ struct Surface { P2 pos; char p10[0x10]; Color col; int f24, f28, f2C, f30, f34,
 
 struct Sel { int id, f4, slot; bool fC, fD; Sel(const Sel &o) : id(o.id), f4(o.f4), slot(o.slot), fC(o.fC), fD(o.fD) {} };
 struct Ind : Layout {
-    void Fill(Color c) { for (int i = 0; i < partCount; i++) func_088B7D88(this, i, c.v); } };
+    void Fill(Color c) { for (int i = 0; i < partCount; i++) Layout_OverridePartColor(this, i, c.v); } };
 struct Matrix { char p[0x214]; float pulse; char q[0x5F8]; };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170; Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3]; char seq[0x14]; Sel sel; char p1234[0xC]; Ind i1240, i12A0; int f1300, f1304, f1308, f130C, f1310; char f1314[0xC]; char f1320[0x64]; char head[4][0x20]; char text[10][0x80]; char p1904[0x28]; Matrix f192C; Matrix f213C[8]; };
 extern "C" {
@@ -22,12 +22,12 @@ extern const int D_089B6AB0[8];
 extern const char *D_08A28AA8, *D_08A28AB0, *D_08A28AAC, *D_08A28AB4, *D_08A289E0, *D_08A28AB8, *D_08A28ABC, *D_08A28AC0, *D_08A28AC4, *D_08A28AC8, *D_08A28ACC, *D_08A28A7C, *D_08A28A80, *D_08A289E4, *D_08A28A84;
 extern P2 D_08A289D0;
 void InfoMatrix_CallState(void *, S *); bool InfoMatrix_IsState(void *, const PMF &);
-void func_088B7218(Layout *, const char *, const P2 *); void Layout_Update(Layout *); void InfoMatrix_UpdatePulse(void *);
+void Layout_SetPartOffsetNamed(Layout *, const char *, const P2 *); void Layout_Update(Layout *); void InfoMatrix_UpdatePulse(void *);
 int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, P2 *); Color Layout_GetPartColor(Layout *, int); Color Layout_GetPartColorNamed(Layout *, const char *);
-void func_088B7470(Layout *, const P2 *); bool func_0887E1DC(void *, int); const char *func_0887D65C(S *, int); const char *Chunk_Find(void *, int);
+void Layout_SetAllPartOffsets(Layout *, const P2 *); bool func_0887E1DC(void *, int); const char *func_0887D65C(S *, int); const char *Chunk_Find(void *, int);
 void Layout_DrawText(Layout *, const P2 *, const P2 *, const char *, int, int, int);
 void Layout_DrawTextNamed(Layout *, const char *, const P2 *, const char *, const P2 *, int, int, int, bool);
-bool func_0887BDEC(void *, int, int); bool Text_HasRuby(const char *); void func_088B8540(Layout *, const P2 *, const P2 *, const char *, int, int, int, int);
+bool func_0887BDEC(void *, int, int); bool Text_HasRuby(const char *); void Layout_DrawFormattedText(Layout *, const P2 *, const P2 *, const char *, int, int, int, int);
 int func_0887D59C(S *, int); bool InfoMatrixEx_SelectAvailableGroup(void *, int, int); P2 func_089986A8(const P2 &, const P2 &);
 int func_0887D730(S *, int); bool func_0887C3D8(S *, int, int *, int *);
 void func_088857FC(void *, int, int, const char **, bool *, const char **, bool *, const char **, bool *); void MenuIndicator_Update(void *); void func_0887C13C(void);
@@ -39,16 +39,16 @@ inline int CurId(S *s) { const Sel &r = s->sel; return r.id; }
 extern "C" void func_0887E944(S *s)
 {
     InfoMatrix_CallState(s->seq, s);
-    { P2 p(0.0f, CurId(s) * 21.0f); func_088B7218(&s->lB0, D_089B6A34, &p); }
+    { P2 p(0.0f, CurId(s) * 21.0f); Layout_SetPartOffsetNamed(&s->lB0, D_089B6A34, &p); }
     if (s->f1300 == 2 && s->f1304 != 0) {
         Sel t = s->sel;
         float h = 55.0f;
         if (s->f1304 == 3) h = 71.0f;
         P2 p(0.0f, h * t.slot);
-        func_088B7218(&s->lB0, D_08A28AA8, &p);
-        func_088B7218(&s->lB0, D_08A28AB0, &p);
-        func_088B7218(&s->lB0, D_08A28AAC, &p);
-        func_088B7218(&s->lB0, D_08A28AB4, &p);
+        Layout_SetPartOffsetNamed(&s->lB0, D_08A28AA8, &p);
+        Layout_SetPartOffsetNamed(&s->lB0, D_08A28AB0, &p);
+        Layout_SetPartOffsetNamed(&s->lB0, D_08A28AAC, &p);
+        Layout_SetPartOffsetNamed(&s->lB0, D_08A28AB4, &p);
     }
     Layout_Update(&s->l110);
     Layout_Update(&s->l50);
@@ -62,7 +62,7 @@ extern "C" void func_0887E944(S *s)
         P2 p(0.0f, 0.0f);
         Layout_GetPartPos(&s->lB0, part, &p);
         p.y += y;
-        func_088B7470(&s->i1240, &p);
+        Layout_SetAllPartOffsets(&s->i1240, &p);
         Color c = Layout_GetPartColor(&s->lB0, part);
         s->i1240.Fill(c);
     }
@@ -117,7 +117,7 @@ extern "C" void func_0887E944(S *s)
                 if (ruby) p.y += -2.0f;
                 Color c = Layout_GetPartColorNamed(&s->lB0, nm);
                 c.r = c.g = c.b = 0xF0;
-                func_088B8540(&s->lB0, &p, &D_08A289D0, t, 0x100, c.v, 0, 3);
+                Layout_DrawFormattedText(&s->lB0, &p, &D_08A289D0, t, 0x100, c.v, 0, 3);
             } else if (func_0887BDEC(s->f1320, 7, id)) {
                 const char *t = s->text[1];
                 bool ruby = Text_HasRuby(t);
@@ -128,7 +128,7 @@ extern "C" void func_0887E944(S *s)
                 if (ruby) p.y += -2.0f;
                 Color c = Layout_GetPartColorNamed(&s->lB0, nm);
                 c.r = c.g = c.b = 0xF0;
-                func_088B8540(&s->lB0, &p, &D_08A289D0, t, 0x100, c.v, 0, 3);
+                Layout_DrawFormattedText(&s->lB0, &p, &D_08A289D0, t, 0x100, c.v, 0, 3);
             }
             { Color c3 = Layout_GetPartColorNamed(&s->lB0, D_08A28AC8);
             c3.r = c3.g = c3.b = 0xF0;

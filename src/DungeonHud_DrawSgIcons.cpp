@@ -8,8 +8,8 @@ extern "C" {
 extern const char *D_08A29414;
 R func_088A3E14(void);
 void func_088A3D44(R *, int);
-void func_088BA104(void *, const char *, Pos *);
-Color func_088BA054(void *, const char *);
+void LayoutMob_GetPartPosNamed(void *, const char *, Pos *);
+Color LayoutMob_GetPartColorNamed(void *, const char *);
 void Surface_SetResource(Surf *, int);
 }
 extern "C" void DungeonHud_DrawSgIcons(Obj *o) {
@@ -19,8 +19,8 @@ extern "C" void DungeonHud_DrawSgIcons(Obj *o) {
     if (s.busy) { func_088A3D44(&s, 2); return; }
     int n = s.n;
     Pos p(0.0f, 0.0f);
-    func_088BA104(o->f48, D_08A29414, &p);
-    Color c = func_088BA054(o->f48, D_08A29414);
+    LayoutMob_GetPartPosNamed(o->f48, D_08A29414, &p);
+    Color c = LayoutMob_GetPartColorNamed(o->f48, D_08A29414);
 
     for (int i = 0; i < sizeof(o->items) / sizeof(o->items[0]); i++) {
         if (i < n) Surface_SetResource(&o->items[i], 0x100015);

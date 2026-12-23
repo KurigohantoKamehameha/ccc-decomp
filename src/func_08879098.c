@@ -4,7 +4,7 @@ typedef struct { int x,y; char pad[0x15]; unsigned char active; } Data;
 typedef struct { char pad00[0x50]; Layout layout; char padB0[0x50]; char parser[0x14]; Data data; } State;
 extern void Gallery_CallState(void *, State *);
 extern void Layout_Update(Layout *);
-extern void func_088B7218(Layout *, int, float *);
+extern void Layout_SetPartOffsetNamed(Layout *, int, float *);
 extern void func_08879068(void);
 extern int D_08A28998;
 void func_08879098(State *s)
@@ -22,7 +22,7 @@ void func_08879098(State *s)
     position[0] = px;
     position[1] = py;
 
-    func_088B7218(layout, D_08A28998, position);
+    Layout_SetPartOffsetNamed(layout, D_08A28998, position);
     if (data->active == 1)
         func_08879068();
 }

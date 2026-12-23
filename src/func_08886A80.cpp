@@ -18,18 +18,18 @@ bool InfoMatPop_LoadAssets(void);
 void Layout_Setup(Layout *, int, int, int, bool, bool);
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_SetPart(Layout *, int, int);
-void func_088B6E48(Layout *, const char *, bool);
-void func_088B6DB4(Layout *, int, bool);
+void Layout_ShowPartImageNamed(Layout *, const char *, bool);
+void Layout_ShowPartImage(Layout *, int, bool);
 void Layout_PlayMotion(Layout *, int, int, int);
 int func_0887C224(void);
 void Surface_SetResource(void *, int);
 void FileRef_Set(void *, int, int);
 void GameState_Set(int);
-int func_088B6CEC(Layout *);
+int Layout_GetFrame(Layout *);
 void Se_Play(int);
 int Layout_IsMotionStop(Layout *);
 void Layout_TryPlayMotion(Layout *, int, int, int);
-bool func_088BB204(int);
+bool MenuInput_IsCirclePressed(int);
 void Layout_Release(Layout *);
 void InfoMatPop_Unload(void);
 void Pak_Release(const char *);
@@ -65,10 +65,10 @@ if (s->f220 == 0)
 Layout_SetPart(&s->l50, 9, 0x1390010);
 else
 Layout_SetPart(&s->l50, 9, 0x139000E);
-func_088B6E48(&s->l50, D_089B71E8, false);
-func_088B6DB4(&s->l50, 13, false);
-func_088B6E48(&s->l50, D_089B71C8, false);
-func_088B6E48(&s->l50, D_089B728C, false);
+Layout_ShowPartImageNamed(&s->l50, D_089B71E8, false);
+Layout_ShowPartImage(&s->l50, 13, false);
+Layout_ShowPartImageNamed(&s->l50, D_089B71C8, false);
+Layout_ShowPartImageNamed(&s->l50, D_089B728C, false);
 Layout_PlayMotion(&s->l50, 0, 1, 0);
 int k = 0; int n;
 n = s->f220 == 1 ? s->f214 : func_0887C224();
@@ -101,7 +101,7 @@ InfoMatPop_SetPhase(&s->st, 3);
 break;
 }
 case 3:
-if (func_088B6CEC(&s->l50) == 0x24)
+if (Layout_GetFrame(&s->l50) == 0x24)
 Se_Play(0x19);
 if (Layout_IsMotionStop(&s->l50) == 1)
 {
@@ -113,9 +113,9 @@ if (s->f218 > 0)
 {
 s->f218--;
 if (s->f218 <= 0)
-func_088B6DB4(&s->l50, 13, true);
+Layout_ShowPartImage(&s->l50, 13, true);
 }
-if (func_088BB204(-1))
+if (MenuInput_IsCirclePressed(-1))
 {
 if (s->f218 <= 0)
 {

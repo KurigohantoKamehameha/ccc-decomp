@@ -10,7 +10,7 @@ int func_0889C924();
 int func_0889C9AC();
 int Layout_Init();
 int Surface_Ctor();
-int func_088BA844();
+int FadeRect_Ctor();
 int __vec_new();
 
 struct BattleHud *BattleHud_Init(struct BattleHud *hud)
@@ -28,8 +28,8 @@ struct BattleHud *BattleHud_Init(struct BattleHud *hud)
   Layout_Init(&hud->l420);
   Layout_Init(&hud->l480);
   __vec_new(hud->f4E0,2,0x50,Surface_Ctor);
-  func_088BA844(hud->f580,0xc0000000,5,0,0);
-  func_088BA844(hud->f5B0,0xc0000000,2,0,0);
+  FadeRect_Ctor(hud->f580,0xc0000000,5,0,0);
+  FadeRect_Ctor(hud->f5B0,0xc0000000,2,0,0);
   func_08873C34(hud->f5E0);
   FileBuf_Ctor(hud->f710);
   func_08856818(&hud->f720);

@@ -9,19 +9,19 @@ struct Part { int flags; char p[0x30]; Key k[3]; char q[0x13C]; Vec4 v; };
 struct Slot { Part part; unsigned char used, done; char p[0xE]; };
 struct S { char p[0x50]; char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60], l230[0x60], l290[0x60]; char f2F0[0xC]; char seq[0x14]; Msg msg; int f31C, f320, f324, f328, f32C; V f330; char f340[4]; int f344, f348, f34C; Slot slot[3]; };
 extern const char D_089B8B98[1], D_089B8BA4[1], D_089B8BD4[1], D_089B8BE0[1]; extern const char *D_08A28D40, *D_08A28D44, *D_08A28D48; extern V D_08B65520;
-int Backlog_IsOpen(void); void Osioki_CallState(void *, S *); void Layout_Update(void *); void *func_088B8A1C(void *); Part *Layout_FindPartPtr(void *, const char *); int printf(const char *, ...); int Layout_IsMotionStop(void *); void func_088B9FDC(void *, const char *, Slot *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); void func_088B7218(void *, const char *, V *);
+int Backlog_IsOpen(void); void Osioki_CallState(void *, S *); void Layout_Update(void *); void *Layout_GetMob(void *); Part *LayoutMob_GetPartNamed(void *, const char *); int printf(const char *, ...); int Layout_IsMotionStop(void *); void LayoutMob_SetPartNamed(void *, const char *, Slot *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); void Layout_SetPartOffsetNamed(void *, const char *, V *);
 }
 inline void Apply(void *h, Slot *t, const char *&name)
 {
     if (t->used) {
-        Part *q = Layout_FindPartPtr(h, name);
+        Part *q = LayoutMob_GetPartNamed(h, name);
         if (q) {
             t->part.flags &= ~4;
             t->part.k[0] = q->k[0];
             t->part.k[1] = q->k[1];
             t->part.k[2] = q->k[2];
             t->part.v = q->v;
-            func_088B9FDC(h, name, t);
+            LayoutMob_SetPartNamed(h, name, t);
         }
     }
 }
@@ -37,9 +37,9 @@ extern "C" void func_08898CE8(S *s)
     Layout_Update(s->l50);
     Layout_Update(s->l290);
     if (s->f344 == 0) {
-        void *h = func_088B8A1C(s->l290);
+        void *h = Layout_GetMob(s->l290);
         if (h) {
-            Part *q = Layout_FindPartPtr(h, D_089B8B98);
+            Part *q = LayoutMob_GetPartNamed(h, D_089B8B98);
             if (q) {
                 int n = 0;
                 unsigned int i = 0;
@@ -65,7 +65,7 @@ extern "C" void func_08898CE8(S *s)
             }
         }
     }
-    void *h = func_088B8A1C(s->l290);
+    void *h = Layout_GetMob(s->l290);
     if (h) {
         Apply(h, &s->slot[0], D_08A28D40);
         Apply(h, &s->slot[1], D_08A28D44);
@@ -78,7 +78,7 @@ extern "C" void func_08898CE8(S *s)
         Layout_GetPartPos(l, Layout_FindPart(l, D_089B8BD4), &p);
         p.y += cur.a * 21.0f;
         V d(0.0f, cur.a * 21.0f);
-        func_088B7218(l, D_089B8BE0, &d);
+        Layout_SetPartOffsetNamed(l, D_089B8BE0, &d);
         p.x -= D_08B65520.x;
         p.y -= D_08B65520.y;
         s->f330 = p;

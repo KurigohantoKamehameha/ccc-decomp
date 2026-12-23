@@ -9,11 +9,11 @@ extern const char *D_08A29338, *D_08A28FA8, *D_08A28FAC, *D_08A28F70, *D_08A28F8
 void Layout_SetFlags(void *, const char *);
 void Layout_ClearFlags(void *, const char *);
 void Layout_PlayMotion(void *, int, bool, int);
-void func_088BB918(void *);
+void ListCursor_Reset(void *);
 void Layout_SetPartNamed(void *, const char *, int);
-void func_088B7218(void *, const char *, Vec2A *);
+void Layout_SetPartOffsetNamed(void *, const char *, Vec2A *);
 int Shop_CountOwnedEquips(S *);
-int func_088BCB80(void);
+int Equip_CountOwnedAll(void);
 void func_0889CAA4(void *, float, float, int, int, float, int, int);
 void Shop_SetParam(void *, St *);
 }
@@ -26,7 +26,7 @@ extern "C" void func_088A71C8(S *s, int motion)
     Layout_PlayMotion(s->lay, motion, 1, 0);
     int a = 0x130002D, b = 0x130001D;
     St st = s->st;
-    func_088BB918(s->f21C);
+    ListCursor_Reset(s->f21C);
     st.a3 = 0;
     st.a4 = 0;
     if (*(int *)&st == 1) {
@@ -39,14 +39,14 @@ extern "C" void func_088A71C8(S *s, int motion)
     p.y = st.a4 * 19.0f;
     p.x = 0;
     Vec2A *w = &p;
-    func_088B7218(s->lay, D_08A28F70, w);
+    Layout_SetPartOffsetNamed(s->lay, D_08A28F70, w);
     s->fDC0 = D_08A28F88;
-    func_088B7218(s->lay, D_08A28F88, &p);
+    Layout_SetPartOffsetNamed(s->lay, D_08A28F88, &p);
     if (*(int *)&st == 0) {
         SetBar(s, Shop_CountOwnedEquips(s));
         Layout_SetPartNamed(s->lay, D_08A28F8C, 0x1300027);
     } else if (*(int *)&st == 1) {
-        SetBar(s, func_088BCB80());
+        SetBar(s, Equip_CountOwnedAll());
         Layout_SetPartNamed(s->lay, D_08A28F8C, 0x130002A);
     }
     Shop_SetParam(s->seq, &st);

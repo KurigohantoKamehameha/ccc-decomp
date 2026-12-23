@@ -18,22 +18,22 @@ struct Obj {
 extern int D_08A294C4;
 int func_088A2AE0(Obj *);
 int func_088A2B1C(void);
-void func_088BA104(Sub *, int, Vec2W *);
-Color func_088BA054(Sub *, int);
-void func_088B9680(Inner *);
+void LayoutMob_GetPartPosNamed(Sub *, int, Vec2W *);
+Color LayoutMob_GetPartColorNamed(Sub *, int);
+void Surface_Draw(Inner *);
 void Mob_Draw(void *, int, float, float);
 void DayResult_DrawStats(Obj *);
 void DayResult_Draw(Obj *o) {
     if (func_088A2AE0(o)) {
         Surface_SetResource(&o->f50, func_088A2B1C());
         Vec2W v;
-        func_088BA104(o->f48, D_08A294C4, &v);
+        LayoutMob_GetPartPosNamed(o->f48, D_08A294C4, &v);
         v.x -= 136.0f;
         o->f50.pos = v;
-        Color c = func_088BA054(o->f48, D_08A294C4);
+        Color c = LayoutMob_GetPartColorNamed(o->f48, D_08A294C4);
         int cur = o->f50.color;
         o->f50.color = (((c.c >> 24) & 0xFF) << 24) | (((cur >> 16) & 0xFF) << 16) | (((cur >> 8) & 0xFF) << 8) | (cur & 0xFF);
-        func_088B9680(&o->f50);
+        Surface_Draw(&o->f50);
     }
     Mob_Draw(o->f48->f4, 0, 0.0f, 0.0f);
     if (o->fA4 > 0 && o->fA4 < 2) {

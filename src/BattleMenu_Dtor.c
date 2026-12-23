@@ -7,7 +7,7 @@ extern int BattleMenu_Unload();
 extern int PopupDialog_Dtor();
 extern int Layout_Dtor();
 extern int func_0889C9E0();
-extern int func_088BA88C();
+extern int FadeRect_Dtor();
 
 void BattleMenu_Dtor(struct BattleHud *screen, unsigned int flags)
 {
@@ -18,8 +18,8 @@ void BattleMenu_Dtor(struct BattleHud *screen, unsigned int flags)
         Layout_Dtor(&screen->l920, 2);
         FileBuf_Dtor(screen->f710, 2);
         PopupDialog_Dtor(screen->f5E0, 2);
-        func_088BA88C(screen->f5B0, 2);
-        func_088BA88C(screen->f580, 2);
+        FadeRect_Dtor(screen->f5B0, 2);
+        FadeRect_Dtor(screen->f580, 2);
         __vec_delete(screen->f4E0, 2, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(&screen->l480, 2);
         Layout_Delete(&screen->l420, 2);

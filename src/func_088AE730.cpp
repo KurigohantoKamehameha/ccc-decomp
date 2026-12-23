@@ -7,7 +7,7 @@ struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d, e; };
 struct S { char p[0x2A0]; char lay[0x880]; Surf aB20[2], aBC0[2]; char q[0x50]; char seq[0x14]; Req req; char r[0xA8]; int fDCC; };
 extern const char D_089BA3A0[1], D_089BA3A8[1]; extern const char *D_08A2908C, *D_08A29090, *D_08A29094, *D_08A29098; extern V D_08B64F60;
-bool Shop_IsState(void *, const char *); char *func_088A6B24(S *, int); char *func_088A6C00(S *, int); int func_088BCB9C(int, char **, int *); int func_088BCBEC(int, char **, int *); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColorNamed(Layout *, const char *); void Surface_SetResource(Surf *, int); void Layout_DrawTextNamed(Layout *, const char *, V *, const char *, V *, int, int, int, unsigned char); char *func_088BC3FC(void); char *func_088BC424(void); void func_088BCA94(char *, int, int *, int *); void func_088BCB10(char *, int, int *, int *); const char *Command_FormatBoostMp(char *); void func_088BC738(char *, const char **, const char **, const char **); void func_088BC6CC(char *, const char **, const char **, const char **); const char *func_088BC620(char *);
+bool Shop_IsState(void *, const char *); char *func_088A6B24(S *, int); char *func_088A6C00(S *, int); int Item_GetOwned(int, char **, int *); int Equip_GetOwned(int, char **, int *); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColorNamed(Layout *, const char *); void Surface_SetResource(Surf *, int); void Layout_DrawTextNamed(Layout *, const char *, V *, const char *, V *, int, int, int, unsigned char); char *Equip_GetSlot0(void); char *Equip_GetSlot1(void); void Equip_GetEffectIcons(char *, int, int *, int *); void func_088BCB10(char *, int, int *, int *); const char *Command_FormatBoostMp(char *); void Equip_FormatEffectText(char *, const char **, const char **, const char **); void Equip_GetSkillTexts(char *, const char **, const char **, const char **); const char *Equip_GetSkillName(char *);
 }
 inline int NoAlpha(int c) { return ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
 inline int Fade(int c, int k) { return ((k >> 24) & 0xFF) << 24 | ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
@@ -31,7 +31,7 @@ extern "C" void func_088AE730(S *s)
             e = func_088A6B24(s, idx);
         } else if (r->v0 == 1) {
             n = 0;
-            func_088BCB9C(r->v4 + r->v5, &e, &n);
+            Item_GetOwned(r->v4 + r->v5, &e, &n);
         }
         if (!e)
             return;
@@ -65,20 +65,20 @@ extern "C" void func_088AE730(S *s)
         int n;
         if (r->c) {
             if (r->v3 == 0)
-                e = func_088BC3FC();
+                e = Equip_GetSlot0();
             else if (r->v3 == 1)
-                e = func_088BC424();
+                e = Equip_GetSlot1();
         } else if (r->v0 == 0) {
             e = func_088A6C00(s, idx);
         } else if (r->v0 == 1) {
             n = 0;
-            func_088BCBEC(r->v4 + r->v5, &e, &n);
+            Equip_GetOwned(r->v4 + r->v5, &e, &n);
         }
         if (!e)
             return;
         int a = -1;
         int b = -1;
-        func_088BCA94(e, s->fDCC, &a, &b);
+        Equip_GetEffectIcons(e, s->fDCC, &a, &b);
         if (s->fDCC == 1) {
             Surface_SetResource(&s->aB20[0], a);
             Surface_SetResource(&s->aB20[1], b);
@@ -96,13 +96,13 @@ extern "C" void func_088AE730(S *s)
             const char *x = 0;
             const char *y = 0;
             const char *z = 0;
-            func_088BC738(e, &x, &y, &z);
+            Equip_FormatEffectText(e, &x, &y, &z);
             Layout *l = (Layout *)s->lay;
             Layout_DrawTextNamed(l, D_08A29094, &D_08B64F60, t, &o, 16, 3, -1, 0);
             Layout_DrawTextNamed(l, D_08A29098, &D_08B64F60, x, &o, 16, 3, -1, 0);
             o.y = 20.0f;
-            t = func_088BC620(e);
-            func_088BC6CC(e, &x, &y, &z);
+            t = Equip_GetSkillName(e);
+            Equip_GetSkillTexts(e, &x, &y, &z);
             Layout_DrawTextNamed(l, D_08A29094, &D_08B64F60, t, &o, 16, 3, -1, 0);
             Layout_DrawTextNamed(l, D_08A29098, &D_08B64F60, x, &o, 16, 3, -1, 0);
             V p(0.0f, 0.0f);

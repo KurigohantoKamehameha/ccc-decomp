@@ -24,9 +24,9 @@ void func_08858778(BattleHud *);
 void func_0885F3C8(BattleHud *);
 float func_0882757C(Actor *);
 float BattleUnit_HpPercent(int);
-void func_088BAA6C(void *);
-void func_088BAA7C(void *);
-void func_088BA8B8(void *);
+void FadeRect_FadeIn(void *);
+void FadeRect_FadeOut(void *);
+void FadeRect_Update(void *);
 void func_08874300(void *);
 }
 inline void Se(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
@@ -97,19 +97,19 @@ extern "C" void func_0885A218(BattleHud *s)
     Layout_Update(&s->l420);
     switch (s->f738) {
     case 0:
-        func_088BAA6C(s->f5B0);
+        FadeRect_FadeIn(s->f5B0);
         s->f738++;
         break;
     case 1:
         if (--s->f73C <= 0) {
             s->f738++;
-            func_088BAA7C(s->f5B0);
+            FadeRect_FadeOut(s->f5B0);
         }
         break;
     case 2:
         s->f738 = -1;
         break;
     }
-    func_088BA8B8(s->f5B0);
+    FadeRect_Update(s->f5B0);
     func_08874300(s->f5E0);
 }

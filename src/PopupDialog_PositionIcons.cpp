@@ -30,10 +30,10 @@ struct Panel {
 
 extern "C" const char *D_08A287AC;
 extern "C" const char D_089B4E20[1];
-extern "C" void func_088B7218(Layout *, const char *, Point *);
+extern "C" void Layout_SetPartOffsetNamed(Layout *, const char *, Point *);
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
-extern "C" void func_088B8848(Layout *, int);
-extern "C" void func_088B81F8(Layout *, int);
+extern "C" void Layout_SetPriority(Layout *, int);
+extern "C" void Layout_SetLayer(Layout *, int);
 
 inline Color GetPartColor(Layout *layout, const char *part)
 {
@@ -47,10 +47,10 @@ extern "C" void PopupDialog_PositionIcons(Panel *panel)
         Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, (int)(D_08A287AC)), &pos);
         Point shift(0.0f, 0.0f);
         if (panel->shifted == 1) shift.y = 20.0f;
-        func_088B7218(&panel->layout, D_089B4E20, &shift);
+        Layout_SetPartOffsetNamed(&panel->layout, D_089B4E20, &shift);
         GetPartColor(&panel->layout, D_08A287AC);
-        func_088B8848(&panel->icons, 14);
-        func_088B81F8(&panel->icons, panel->value);
+        Layout_SetPriority(&panel->icons, 14);
+        Layout_SetLayer(&panel->icons, panel->value);
         pos += shift;
         pos += panel->offset;
         *(Point *)&panel->icons.pos = pos;

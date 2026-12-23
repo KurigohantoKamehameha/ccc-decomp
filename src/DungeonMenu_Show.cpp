@@ -12,8 +12,8 @@ struct Shop {
 extern "C" Shop *g_DungeonMenu;
 extern "C" int Task_SetEnabled(Shop *, int);
 extern "C" void MenuIndicator_Init(void *);
-extern "C" void func_088B8848(Layout *, int);
-extern "C" void func_088B81F8(Layout *, int);
+extern "C" void Layout_SetPriority(Layout *, int);
+extern "C" void Layout_SetLayer(Layout *, int);
 
 extern "C" int DungeonMenu_Show(void)
 {
@@ -24,7 +24,7 @@ extern "C" int DungeonMenu_Show(void)
     g_DungeonMenu->fC0 = g_DungeonMenu->fBC = r;
     g_DungeonMenu->fC4 = 0;
     MenuIndicator_Init(&g_DungeonMenu->widget);
-    func_088B8848(&g_DungeonMenu->widget, 0xB);
-    func_088B81F8(&g_DungeonMenu->widget, 1);
+    Layout_SetPriority(&g_DungeonMenu->widget, 0xB);
+    Layout_SetLayer(&g_DungeonMenu->widget, 1);
     return r;
 }

@@ -20,7 +20,7 @@ typedef struct {
 
 extern unsigned int D_08A29338;
 extern int Layout_IsMotionStop(Layout *);
-extern int func_088B6CEC(Layout *);
+extern int Layout_GetFrame(Layout *);
 extern void Progress_SetPhase(AssetSequence *, int);
 extern void Progress_SetState(AssetSequence *, const StateHandler *, unsigned char);
 extern const StateHandler D_089B89C8;
@@ -58,7 +58,7 @@ void func_08897244(Menu *menu)
     case 3: {
         Layout *layout = &menu->layout;
         if (menu->mode == 3) {
-            int frame = func_088B6CEC(layout);
+            int frame = Layout_GetFrame(layout);
             if (frame == 1 || frame == 0x1A) {
                 Se_Play(0x16);
             }

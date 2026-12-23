@@ -10,20 +10,20 @@ struct Texts { const char *a, *b, *c; Texts() { a = 0; b = 0; c = 0; } };
 struct Cur { int id; int Id() const { const Cur *t = this; return t->id; } Cur Cp() const { return *this; } };
 struct S { char p[0x50]; char l50[0x330]; Surface s380[2]; char q[0x3C0]; Surface s7E0[2]; char r[0x80]; Cur f900[1]; char t[0x1EC]; int fAF0; int CurId() { Cur *t = f900; int k = 0; return t[k].id; } Cur &Cu() { return f900[0]; } Surface *P(int i) { Surface *q = s380; return q + i; } };
 extern "C" {
-int func_088BBF60(Slot *, int, int);
-const char *func_088BC620(Item *);
+int Equip_ListOwned(Slot *, int, int);
+const char *Equip_GetSkillName(Item *);
 const char *Command_FormatBoostMp(Item *);
 void func_088BCB10(Item *, int, int *, int *);
-void func_088BCA94(Item *, int, int *, int *);
+void Equip_GetEffectIcons(Item *, int, int *, int *);
 void Surface_SetResource(void *, int);
 extern int D_089BB8A4;
 extern P2 D_08B64F60;
 extern const char *D_08A288FC, *D_08A28900, *D_08A288F8;
-void func_088BC738(Item *, const char **, const char **, const char **);
-void func_088BC6CC(Item *, const char **, const char **, const char **);
+void Equip_FormatEffectText(Item *, const char **, const char **, const char **);
+void Equip_GetSkillTexts(Item *, const char **, const char **, const char **);
 void Layout_DrawTextNamed(void *, const char *, P2 *, const char *, P2 *, int, int, int, bool);
 void Layout_ShowPart(void *, int, bool);
-int func_088BC954(Item *);
+int Equip_GetSkillData08(Item *);
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
@@ -40,8 +40,8 @@ extern "C" void func_08878068(S *s, Item *it)
     if (!it)
         ok = 0;
     Slot slots[5];
-    int n = func_088BBF60(slots, 5, s->f900[0].Id());
-    const char *text = func_088BC620(it);
+    int n = Equip_ListOwned(slots, 5, s->f900[0].Id());
+    const char *text = Equip_GetSkillName(it);
     const char *mp = Command_FormatBoostMp(it);
     if (n <= 0 || (!text && !mp && s->fAF0 == 0))
         ok = 0;
@@ -55,20 +55,20 @@ extern "C" void func_08878068(S *s, Item *it)
             p->f34 &= ~D_089BB8A4;
         }
         int c = -1, d = -1;
-        func_088BCA94(it, s->fAF0, &c, &d);
+        Equip_GetEffectIcons(it, s->fAF0, &c, &d);
         Surface_SetResource(&s->s380[0], c);
         Surface_SetResource(&s->s380[1], d);
         if (s->fAF0 == 0) {
             int e = -1, f = -1;
-            func_088BCA94(it, s->fAF0, &e, &f);
+            Equip_GetEffectIcons(it, s->fAF0, &e, &f);
             P2 pos(-8.0f, 0.0f);
             Texts t;
-            func_088BC738(it, &t.a, &t.b, &t.c);
+            Equip_FormatEffectText(it, &t.a, &t.b, &t.c);
             Layout_DrawTextNamed(s->l50, D_08A288FC, &D_08B64F60, mp, &pos, 16, 3, -1, false);
             Layout_DrawTextNamed(s->l50, D_08A28900, &D_08B64F60, t.a, &pos, 16, 3, -1, false);
             Surface_SetResource(&s->s380[0], f);
             pos.y = 21.0f;
-            func_088BC6CC(it, &t.a, &t.b, &t.c);
+            Equip_GetSkillTexts(it, &t.a, &t.b, &t.c);
             Layout_DrawTextNamed(s->l50, D_08A288FC, &D_08B64F60, text, &pos, 16, 3, -1, false);
             Layout_DrawTextNamed(s->l50, D_08A28900, &D_08B64F60, t.a, &pos, 16, 3, -1, false);
             Surface_SetResource(&s->s380[1], e);
@@ -81,7 +81,7 @@ extern "C" void func_08878068(S *s, Item *it)
         }
         if (s->fAF0 == 0 && text) {
             Layout_ShowPart(s->l50, 0x2A, true);
-            int v = func_088BC954(it);
+            int v = Equip_GetSkillData08(it);
             P2 pos(0.0f, 0.0f);
             Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A288F8), &pos);
             pos.x -= D_08B64F60.x * 0.5f;

@@ -30,8 +30,8 @@ extern void Mob_SetPriority(void *, int);
 extern void Mob_SetPartFlags(void *, int);
 extern Display *Mob_CreateOrFail(int, void *, int, int, int);
 extern void MenuIndicator_Init(void *);
-extern void func_088B8848(Layout *, int);
-extern void func_088B81F8(Layout *, int);
+extern void Layout_SetPriority(Layout *, int);
+extern void Layout_SetLayer(Layout *, int);
 extern int Mob_FindPart(void *, const char *);
 extern void Mob_SetPartFrame(void *, int, int);
 extern void Mob_SetPartImage(void *, int, int, int);
@@ -59,8 +59,8 @@ void ModeSelect_LoadAssets(Menu *menu)
 
     Layout *scene = &menu->scene;
     MenuIndicator_Init(scene);
-    func_088B8848(scene, 0xB);
-    func_088B81F8(scene, 0);
+    Layout_SetPriority(scene, 0xB);
+    Layout_SetLayer(scene, 0);
 
     int part = Mob_FindPart(menu->display->mob, D_089B7E58);
     if (part != -1) {

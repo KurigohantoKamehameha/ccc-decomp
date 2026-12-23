@@ -15,9 +15,9 @@ extern Names D_089BCF78[6];
 int Backlog_IsOpen(void);
 void MyRoom_CallState(void *, Obj *);
 int MyRoom_IsState(void *, const char *);
-void func_088B7218(void *, const char *, const V *);
+void Layout_SetPartOffsetNamed(void *, const char *, const V *);
 void Layout_ShowPartNamed(void *, const char *, int);
-void func_088B73E8(void *, const char *);
+void Layout_ResetPartOffsetNamed(void *, const char *);
 void Layout_Update(void *);
 void MenuIndicator_Update(void *);
 void MyRoom_Detach(void);
@@ -30,16 +30,16 @@ inline void HideAll(Obj *o) {
         Layout_ShowPartNamed(o->layout, D_089BCF78[i].n[2], 0);
     }
 }
-inline void Show(Obj *o, const char *n, const V &p) { Layout_ShowPartNamed(o->layout, n, 1); func_088B7218(o->layout, n, &p); }
+inline void Show(Obj *o, const char *n, const V &p) { Layout_ShowPartNamed(o->layout, n, 1); Layout_SetPartOffsetNamed(o->layout, n, &p); }
 template <int N> inline void ShowList(Obj *o, List<N> &l) {
     Item *b = l.items; for (int i = 0; i < l.count; i++) { Item *it = &b[i];
         V p(0.0f, it->f18);
         Layout_ShowPartNamed(o->layout, it->name[0], 1);
-        func_088B7218(o->layout, it->name[0], &p);
+        Layout_SetPartOffsetNamed(o->layout, it->name[0], &p);
         Layout_ShowPartNamed(o->layout, it->name[1], 1);
-        func_088B7218(o->layout, it->name[1], &p);
+        Layout_SetPartOffsetNamed(o->layout, it->name[1], &p);
         Layout_ShowPartNamed(o->layout, it->name[2], 1);
-        func_088B7218(o->layout, it->name[2], &p);
+        Layout_SetPartOffsetNamed(o->layout, it->name[2], &p);
     }
 }
 void MyRoom_Update(Obj *o)
@@ -49,21 +49,21 @@ void MyRoom_Update(Obj *o)
     if (MyRoom_IsState(o->seq, D_089BCD98) || MyRoom_IsState(o->seq, D_089BCDA0) || MyRoom_IsState(o->seq, D_089BCDA8)) {
         if (o->f5E5 == 1) {
             V p(off.c * 145.0f, off.d * 21.0f);
-            func_088B7218(o->layout, D_089BD0C8, &p);
+            Layout_SetPartOffsetNamed(o->layout, D_089BD0C8, &p);
         } else if (o->f5E6 == 1) {
             V p(off.e * 145.0f, off.f * 21.0f);
-            func_088B7218(o->layout, D_089BD0C8, &p);
+            Layout_SetPartOffsetNamed(o->layout, D_089BD0C8, &p);
         } else {
             V p(0.0f, off.a * 21.0f);
-            func_088B7218(o->layout, D_089BD0C8, &p);
+            Layout_SetPartOffsetNamed(o->layout, D_089BD0C8, &p);
         }
         for (unsigned int i = 0; i < 6; i++) {
             Layout_ShowPartNamed(o->layout, D_089BCF78[i].n[0], 1);
-            func_088B73E8(o->layout, D_089BCF78[i].n[0]);
+            Layout_ResetPartOffsetNamed(o->layout, D_089BCF78[i].n[0]);
             Layout_ShowPartNamed(o->layout, D_089BCF78[i].n[1], 1);
-            func_088B73E8(o->layout, D_089BCF78[i].n[1]);
+            Layout_ResetPartOffsetNamed(o->layout, D_089BCF78[i].n[1]);
             Layout_ShowPartNamed(o->layout, D_089BCF78[i].n[2], 1);
-            func_088B73E8(o->layout, D_089BCF78[i].n[2]);
+            Layout_ResetPartOffsetNamed(o->layout, D_089BCF78[i].n[2]);
         }
         switch (o->mode) {
         case 0: HideAll(o); ShowList(o, o->l0); break;

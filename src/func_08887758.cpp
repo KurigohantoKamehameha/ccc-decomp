@@ -6,11 +6,11 @@ extern "C" void FileBuf_Dtor(void *, int);
 extern "C" void Layout_Dtor(void *, int);
 extern "C" void func_0889C9E0(void *, int);
 extern "C" void Layout_Delete(void *, int);
-extern "C" void func_088BB8EC(void *, int);
+extern "C" void ListCursor_Dtor(void *, int);
 extern "C" void List_Release(void *, int);
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 extern "C" void ItemMenuState_Dtor(void *, int);
 extern "C" void ItemMenuRow_Dtor(void);
 extern "C" void ItemMenuIcon_Dtor(void);
 extern "C" void Mem_Free(void *);
-extern "C" void func_08887758(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2C768; ItemMenuState_Dtor(((char *)t + 0xA8C), 2); FileBuf_Dtor(((char *)t + 0xA80), 2); func_0889C9E0(((char *)t + 0x9F0), 2); func_088BB8EC(((char *)t + 0x9DC), 2); func_088BB8EC(((char *)t + 0x9D0), 2); Layout_Dtor(((char *)t + 0x970), 2); __vec_delete(((char *)t + 0x830), 2, 0xA0, ItemMenuIcon_Dtor, 0, 0); __vec_delete(((char *)t + 0xB0), 6, 0x140, ItemMenuRow_Dtor, 0, 0); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void func_08887758(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2C768; ItemMenuState_Dtor(((char *)t + 0xA8C), 2); FileBuf_Dtor(((char *)t + 0xA80), 2); func_0889C9E0(((char *)t + 0x9F0), 2); ListCursor_Dtor(((char *)t + 0x9DC), 2); ListCursor_Dtor(((char *)t + 0x9D0), 2); Layout_Dtor(((char *)t + 0x970), 2); __vec_delete(((char *)t + 0x830), 2, 0xA0, ItemMenuIcon_Dtor, 0, 0); __vec_delete(((char *)t + 0xB0), 6, 0x140, ItemMenuRow_Dtor, 0, 0); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }

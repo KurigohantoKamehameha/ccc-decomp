@@ -7,7 +7,7 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int Poem_vtable;
 extern int Poem_ifaceVtable;
-int func_088BA844();
+int FadeRect_Ctor();
 int Poem_LoadAssets();
 int Event_SetCurrentBusy();
 
@@ -22,7 +22,7 @@ int Poem_Ctor(int param_1,undefined4 param_2)
   *(undefined **)(param_1 + 0x48) = &Poem_ifaceVtable;
   Layout_Init(param_1 + 0x50);
   Layout_Init(param_1 + 0xb0);
-  func_088BA844(param_1 + 0x110,0xff000000,1,0,0);
+  FadeRect_Ctor(param_1 + 0x110,0xff000000,1,0,0);
   *(undefined4 *)(param_1 + 0x140) = 0;
   *(undefined4 *)(param_1 + 0x144) = param_2;
   *(undefined4 *)(param_1 + 0x150) = 0;

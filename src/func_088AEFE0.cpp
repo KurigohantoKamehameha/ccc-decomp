@@ -10,19 +10,19 @@ struct Entry { int a, b; char name[4]; };
 struct Sel { char p[0xC]; int fC; char q[0xC]; int f1C, f20; };
 struct S { char p[0x2A0]; Layout lay; Surf a, b, c, d, e; char q[0x834]; Sel sel; };
 extern const char *D_08A293D8, *D_08A2909C, *D_08A28F98, *D_08A28F9C, *D_08A290A0, *D_08A290A4, *D_08A290A8, *D_08A290B0, *D_08A290AC; extern Vec2WA D_08B64F60; extern int D_089BB8A4; extern unsigned int D_089BB8CC, D_089BB8C8;
-Entry *func_088BC3FC(void); Entry *func_088BC424(void); int func_088BC09C(Entry *); void Layout_DrawTextNamed(Layout *, const char *, Vec2WA *, const char *, Vec2WA *, int, int, int, unsigned char); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Vec2WA *); Color Layout_GetPartColorNamed(Layout *, const char *); void func_088B7E14(Layout *, const char *, Color); void *Actor_FindByKind(int); int Chara_GetHp(void *); void Shop_DrawCounter(S *, Vec2WA *, int, Color); int func_088BCD88(int, int, Entry **, int *); int func_088BCA34(Entry *); int func_088BCA64(Entry *); int func_088BC524(Entry *);
+Entry *Equip_GetSlot0(void); Entry *Equip_GetSlot1(void); int Equip_GetOwnedCount(Entry *); void Layout_DrawTextNamed(Layout *, const char *, Vec2WA *, const char *, Vec2WA *, int, int, int, unsigned char); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Vec2WA *); Color Layout_GetPartColorNamed(Layout *, const char *); void Layout_OverridePartColorNamed(Layout *, const char *, Color); void *Actor_FindByKind(int); int Chara_GetHp(void *); void Shop_DrawCounter(S *, Vec2WA *, int, Color); int Equip_FindOwned(int, int, Entry **, int *); int Equip_GetBoostedMpSlot0(Entry *); int Equip_GetBoostedMpSlot1(Entry *); int Equip_IsEquipped(Entry *);
 }
 inline void SetRgb(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g; c.rgba[2] = b; }
 inline void Rgb(Color &c, unsigned int v) { SetRgb(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF); }
 extern "C" void func_088AEFE0(S *s)
 {
     Sel *sel = &s->sel;
-    Entry *e1 = func_088BC3FC();
-    Entry *e2 = func_088BC424();
+    Entry *e1 = Equip_GetSlot0();
+    Entry *e2 = Equip_GetSlot1();
     const char *n1 = e1 ? e1->name : D_08A293D8;
     const char *n2 = e2 ? e2->name : D_08A293D8;
-    func_088BC09C(e1);
-    func_088BC09C(e2);
+    Equip_GetOwnedCount(e1);
+    Equip_GetOwnedCount(e2);
     int cur = sel->fC;
     bool first = cur == 0;
     bool second = cur == 1;
@@ -36,7 +36,7 @@ extern "C" void func_088AEFE0(S *s)
         c.rgba[1] = 48;
         c.rgba[2] = 72;
         c.rgba[3] = 255;
-        func_088B7E14(&s->lay, D_08A28F98, c);
+        Layout_OverridePartColorNamed(&s->lay, D_08A28F98, c);
     }
     if (second) {
         Color c = Layout_GetPartColorNamed(&s->lay, D_08A28F9C);
@@ -44,7 +44,7 @@ extern "C" void func_088AEFE0(S *s)
         c.rgba[1] = 48;
         c.rgba[2] = 72;
         c.rgba[3] = 255;
-        func_088B7E14(&s->lay, D_08A28F9C, c);
+        Layout_OverridePartColorNamed(&s->lay, D_08A28F9C, c);
     }
     VZ q;
     Layout_GetPartPos(&s->lay, Layout_FindPart(&s->lay, D_08A290A0), &q);
@@ -54,7 +54,7 @@ extern "C" void func_088AEFE0(S *s)
     s->a.f34 &= ~D_089BB8A4;
     s->d.pos = q;
     s->d.color = cq.word;
-    if (func_088BC3FC())
+    if (Equip_GetSlot0())
         s->d.f34 &= ~D_089BB8A4;
     q.y += 23.0f;
     s->b.pos = q;
@@ -62,7 +62,7 @@ extern "C" void func_088AEFE0(S *s)
     s->b.f34 &= ~D_089BB8A4;
     s->e.pos = q;
     s->e.color = cq.word;
-    if (func_088BC424())
+    if (Equip_GetSlot1())
         s->e.f34 &= ~D_089BB8A4;
     int hp = 0;
     void *actor = Actor_FindByKind(0);
@@ -82,14 +82,14 @@ extern "C" void func_088AEFE0(S *s)
     Color ct = Layout_GetPartColorNamed(&s->lay, D_08A290A8);
     Entry *e = 0;
     int qty = 0;
-    func_088BCD88(sel->f1C, sel->f20, &e, &qty);
+    Equip_FindOwned(sel->f1C, sel->f20, &e, &qty);
     if (e) {
         int n;
         if (sel->fC == 0)
-            n = func_088BCA34(e);
+            n = Equip_GetBoostedMpSlot0(e);
         else
-            n = func_088BCA64(e);
-        if (!func_088BC524(e)) {
+            n = Equip_GetBoostedMpSlot1(e);
+        if (!Equip_IsEquipped(e)) {
             if (n < hp)
                 Rgb(ct, D_089BB8CC);
             else if (hp < n)
@@ -100,7 +100,7 @@ extern "C" void func_088AEFE0(S *s)
     {
         Entry *f = 0;
         int qty2 = 0;
-        if (func_088BCD88(sel->f1C, sel->f20, &f, &qty2)) {
+        if (Equip_FindOwned(sel->f1C, sel->f20, &f, &qty2)) {
             VN u(-8.0f, 0.0f);
             Layout_DrawTextNamed(&s->lay, D_08A290B0, &D_08B64F60, f->name, &u, 0, 3, -1, 0);
             VZ w;

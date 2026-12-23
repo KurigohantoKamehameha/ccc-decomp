@@ -14,10 +14,10 @@ LayoutRes *LayoutRes_Get(int, int);
 void *func_0888E758(void);
 void func_0888E7AC(void *);
 int NamePlate_FindIconId(const char *);
-void func_088B947C(Sprite *, Vec2W *, int, int, int, int);
+void Surface_CtorWithImage(Sprite *, Vec2W *, int, int, int, int);
 void __record_needed_destruction(void *);
 void Surface_SetResource(Sprite *, int);
-void func_088B9680(Sprite *);
+void Surface_Draw(Sprite *);
 int RenderTask_DrawNameIcon(LayoutRes *, Slot *);
 }
 static inline void SetPrio(Sprite *s, int p) { s->prio = p; }
@@ -37,14 +37,14 @@ int RenderTask_DrawNameIcon(LayoutRes *res, Slot *s) {
             float x = p->x, y = p->y; pos.x = x; pos.y = y;
             if (!D_08AEFE10) {
                 D_08AEFE10 = r;
-                func_088B947C(&D_08AEFE20, &pos, D_08A2A388, p->color, p->f10 + 1, true);
+                Surface_CtorWithImage(&D_08AEFE20, &pos, D_08A2A388, p->color, p->f10 + 1, true);
                 __record_needed_destruction(D_08A2A37C);
             }
             D_08AEFE20.pos = pos;
             Surface_SetResource(&D_08AEFE20, D_08A2A388);
             D_08AEFE20.color = p->color;
             if (g_NamePlateLayer < 0) SetPrio(&D_08AEFE20, 0); else SetPrio(&D_08AEFE20, g_NamePlateLayer);
-            func_088B9680(&D_08AEFE20);
+            Surface_Draw(&D_08AEFE20);
         }
     }
     return r;

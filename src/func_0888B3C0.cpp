@@ -19,10 +19,10 @@ extern Save g_Save;
 extern const char *D_08A28B90, *D_08A28B94, *D_08A28B98, *D_08A28B9C, *D_08A28BA0, *D_08A28BA4, *D_08A28BA8, *D_08A28BAC, *D_08A28BB0, *D_08A28BB4, *D_08A28BB8, *D_08A28BBC, *D_08A28BC0, *D_08A28BC4;
 extern const char D_089B7A84[1], D_089B7A90[1], D_089B7AA0[1], D_089B7AAC[1], D_089B7AB8[1], D_089B7AC4[1], D_089B7AD0[1];
 extern int D_089B7B00[1], D_089B7B30[1];
-void Layout_ShowPartNamed(Layout *, const char *, bool); int func_088B81C8(Layout *, const char *); void func_088B8148(Layout *, const char *, int); void Layout_SetPartNamed(Layout *, const char *, int);
+void Layout_ShowPartNamed(Layout *, const char *, bool); int Layout_GetPartPriorityNamed(Layout *, const char *); void Layout_SetPartPriorityNamed(Layout *, const char *, int); void Layout_SetPartNamed(Layout *, const char *, int);
 void MainMenu_DrawTextAtPart(S *, int, int, const char *); int Layout_FindPart(Layout *, const char *); Color Layout_GetPartColor(Layout *, int); void Layout_SetPartColor(Layout *, int, Color); int Flag_Get(int); void Layout_Draw(Layout *);
-int func_088A2AE0(void); int func_088A2B1C(void); void Surface_SetResource(Surf *, int); void Layout_GetPartPos(Layout *, int, Pos *); Color Layout_GetPartColorNamed(Layout *, const char *); void func_088B9680(Surf *);
-int func_0888D020(void); int func_0888D05C(void); int func_0888D098(void); int func_088946E0(int); void func_088B7218(Layout *, const char *, Pos *); const char *Chunk_Find(void *, int); void Layout_DrawText(Layout *, Pos *, Pos *, const char *, int, int, int);
+int func_088A2AE0(void); int func_088A2B1C(void); void Surface_SetResource(Surf *, int); void Layout_GetPartPos(Layout *, int, Pos *); Color Layout_GetPartColorNamed(Layout *, const char *); void Surface_Draw(Surf *);
+int func_0888D020(void); int func_0888D05C(void); int func_0888D098(void); int func_088946E0(int); void Layout_SetPartOffsetNamed(Layout *, const char *, Pos *); const char *Chunk_Find(void *, int); void Layout_DrawText(Layout *, Pos *, Pos *, const char *, int, int, int);
 void func_08894350(int *, Pos *, Pos *, int, int, int, int, int, int, bool, int);
 void func_08878E78(Gauge *, float); void func_08878E44(Gauge *, Pos *); void func_08878E70(Gauge *, int); void func_08878EB0(Gauge *); void func_0888CF8C(void);
 }
@@ -42,10 +42,10 @@ extern "C" void func_0888B3C0(S *s)
         int ok = st.ok, busy = st.busy;
         Layout *l2 = &s->l120;
         if (ok == 1 && !busy) {
-            int d = func_088B81C8(lay, D_08A28B90) + 1;
-            func_088B8148(lay, D_089B7A84, d);
-            func_088B8148(lay, D_089B7A90, d);
-            func_088B8148(lay, D_089B7AA0, d);
+            int d = Layout_GetPartPriorityNamed(lay, D_08A28B90) + 1;
+            Layout_SetPartPriorityNamed(lay, D_089B7A84, d);
+            Layout_SetPartPriorityNamed(lay, D_089B7A90, d);
+            Layout_SetPartPriorityNamed(lay, D_089B7AA0, d);
             Layout_ShowPartNamed(lay, D_089B7A90, true);
             Layout_ShowPartNamed(lay, D_089B7AA0, true);
             int n = st.n;
@@ -120,10 +120,10 @@ extern "C" void func_0888B3C0(S *s)
                 p.x -= (float)(w >> 1);
                 p.y -= (float)(h >> 1);
                 s->s370.pos = p;
-                s->s370.f28 = func_088B81C8(lay, D_08A28B90);
+                s->s370.f28 = Layout_GetPartPriorityNamed(lay, D_08A28B90);
                 Color c = Layout_GetPartColorNamed(lay, D_08A28B90);
                 SetFade(s->s370, c.word);
-                func_088B9680(&s->s370);
+                Surface_Draw(&s->s370);
             }
         }
         if (func_0888D020()) {
@@ -131,19 +131,19 @@ extern "C" void func_0888B3C0(S *s)
             Layout_GetPartPos(l2, Layout_FindPart(l2, D_08A28B94), &p);
             Surface_SetResource(&s->s2D0, func_0888D05C());
             s->s2D0.pos = p;
-            s->s2D0.f28 = func_088B81C8(l2, D_08A28B94);
+            s->s2D0.f28 = Layout_GetPartPriorityNamed(l2, D_08A28B94);
             Color c = Layout_GetPartColorNamed(l2, D_08A28B98);
             s->s2D0.color = c.word;
-            func_088B9680(&s->s2D0);
+            Surface_Draw(&s->s2D0);
             {
                 Pos p;
                 Layout_GetPartPos(l2, Layout_FindPart(l2, D_08A28B9C), &p);
                 Surface_SetResource(&s->s320, func_0888D098());
                 s->s320.pos = p;
-                s->s320.f28 = func_088B81C8(l2, D_08A28B9C);
+                s->s320.f28 = Layout_GetPartPriorityNamed(l2, D_08A28B9C);
                 Color c = Layout_GetPartColorNamed(l2, D_08A28BA0);
                 s->s320.color = c.word;
-                func_088B9680(&s->s320);
+                Surface_Draw(&s->s320);
             }
         }
         {
@@ -156,7 +156,7 @@ extern "C" void func_0888B3C0(S *s)
             p.x -= (float)n * size.x - size.y;
             func_08894350(D_089B7B00, &size, &p, val, n - 1, 0, c.word, 1, 15, false, 0);
             Pos q((float) - n * 11.0f + 6.0f, 0.0f);
-            func_088B7218(l2, D_08A28BA8, &q);
+            Layout_SetPartOffsetNamed(l2, D_08A28BA8, &q);
         }
         {
             Color c = Layout_GetPartColorNamed(l2, D_08A28BAC);

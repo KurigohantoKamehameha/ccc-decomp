@@ -4,8 +4,8 @@ extern "C" {
 struct Pad2 { char p[0x14]; int f14; bool Off() { return f14 == 0; } };
 extern Pad2 g_Pad;
 struct S { char p[0x60]; Layout lay; char padC0[0x250]; int mode, tab; char q[0x1C]; int err; };
-int func_088BB250(bool);
-int func_088BB204(int);
+int MenuInput_IsCrossPressed(bool);
+int MenuInput_IsCirclePressed(int);
 int Se_Play(int);
 int func_0888F670(S *);
 int func_0888F6A0(S *);
@@ -13,7 +13,7 @@ int func_0888F6D0(S *);
 void Layout_PlayMotion(Layout *, int, int, int);
 int func_0888F3E4(S *s, int locked, int se)
 {
-    if (func_088BB250(1)) {
+    if (MenuInput_IsCrossPressed(1)) {
         if (s->mode != 0 || s->tab != 3) {
             s->mode = 0;
             s->tab = 3;
@@ -26,7 +26,7 @@ int func_0888F3E4(S *s, int locked, int se)
         Se_Play(se);
     }
     s->err = 0;
-    if (func_088BB204(-1) && s->mode == 0) {
+    if (MenuInput_IsCirclePressed(-1) && s->mode == 0) {
         if (s->tab == 4) {
             if (!locked) {
                 int err = -1;

@@ -46,9 +46,9 @@ extern void func_0889C9E0(void *, int);
 extern void FileBuf_Dtor(void *, int);
 extern void ShopState_Dtor(void *, int);
 extern void Surface_Dtor(void *, int);
-extern void func_088BB8EC(void *, int);
+extern void ListCursor_Dtor(void *, int);
 extern void PopupDialog_Dtor(void *, int);
-extern void func_088BA88C(void *, int);
+extern void FadeRect_Dtor(void *, int);
 extern void Layout_Dtor(Layout *, int);
 
 void ShopScreen_Dtor(PanelScreen *screen, int flags)
@@ -84,10 +84,10 @@ void ShopScreen_Dtor(PanelScreen *screen, int flags)
     __vec_delete(screen->row300, 3, sizeof(Panel), Surface_Dtor, 0, 0);
     Layout_Delete(&screen->foreground, 2);
     Layout_Delete(&screen->background, 2);
-    func_088BB8EC(screen->member21C, 2);
-    func_088BB8EC(screen->member210, 2);
+    ListCursor_Dtor(screen->member21C, 2);
+    ListCursor_Dtor(screen->member210, 2);
     PopupDialog_Dtor(screen->memberE0, 2);
-    func_088BA88C(screen->memberB0, 2);
+    FadeRect_Dtor(screen->memberB0, 2);
     Layout_Dtor(&screen->control, 2);
     List_Release(screen, 0);
     if (flags & 1) Mem_Free(screen);

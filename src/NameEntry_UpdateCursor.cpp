@@ -5,13 +5,13 @@ extern "C" {
 struct P2 { int x, y; };
 struct S { char p[0x60]; Layout lay; char padC0[0x130]; char f1F0[0x9C]; char f28C[0x10]; int f29C; void *f2A0; char f2A4[4]; char seq[0x68]; P2 f310, f318, f320; char q[0x14]; int f33C; };
 extern const char D_089B7FB8[1], D_089B8364[1]; extern int D_08A2DA14; extern Vec2 D_08A2DA20;
-int NameEntry_IsState(void *, const char *); int func_088BB204(int); int func_088BB2A4(int); int func_088BB250(int); void func_088B7218(Layout *, const char *, Vec2WA *); int Se_Play(int); void func_0889CA0C(void *, float, float, float, int, int);
+int NameEntry_IsState(void *, const char *); int MenuInput_IsCirclePressed(int); int MenuInput_IsTrianglePressed(int); int MenuInput_IsCrossPressed(int); void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2WA *); int Se_Play(int); void func_0889CA0C(void *, float, float, float, int, int);
 void *func_0888FA2C(S *, int); int func_0888FBAC(S *, void *, P2 *); int CharTable_GetRowLength(void *, int);
 inline void Show(S *s, float x, float y, float z) { func_0889CA0C(s->f1F0, x, y, z, 0xFFB2E463, 0xFF323800); }
 bool NameEntry_UpdateCursor(S *s)
 {
     if (!NameEntry_IsState(s->seq, D_089B7FB8)) {
-        if (func_088BB204(-1)) {
+        if (MenuInput_IsCirclePressed(-1)) {
             if (s->f310.x == 0) {
                 int y = s->f310.y;
                 if (y >= 0 && y < 3) {
@@ -19,14 +19,14 @@ bool NameEntry_UpdateCursor(S *s)
                     Vec2WA v;
                     v.x = 0.0f;
                     v.y = y * 21.0f;
-                    func_088B7218(&s->lay, D_089B8364, &v);
+                    Layout_SetPartOffsetNamed(&s->lay, D_089B8364, &v);
                     s->f318 = s->f310;
                     Se_Play(3);
                     Show(s, 101.0f, 0.0f, 0.0f);
                     return true;
                 }
             }
-        } else if (func_088BB2A4(0)) {
+        } else if (MenuInput_IsTrianglePressed(0)) {
             if (s->f33C == 3) {
                 s->f33C = 0;
                 s->f310 = s->f320;
@@ -62,7 +62,7 @@ bool NameEntry_UpdateCursor(S *s)
                 }
                 Se_Play(7);
             }
-        } else if (func_088BB250(0)) {
+        } else if (MenuInput_IsCrossPressed(0)) {
             if (s->f33C == 3) {
                 s->f33C = 0;
                 s->f310 = s->f320;

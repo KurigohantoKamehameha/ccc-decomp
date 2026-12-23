@@ -5,7 +5,7 @@ struct Info { int a; unsigned char b; };
 struct S { char p[0x50]; Layout lay; char seq[0x10]; int state; Info info; char fCC[0x14]; char fE0[0x100]; int f1E0, f1E4, f1E8; };
 extern const char D_089BA240[1];
 void Layout_PlayMotion(Layout *, int, int, int); void SvtSelect_SetPhase(void *, int); void SvtSelect_SetState(void *, const char *, int); void SvtSelect_SetParam(void *, Info *);
-int func_088BB204(int); int func_088BAF50(int *, int, int); void Var_Set(int, int); void func_0887402C(void *, int); void func_08874024(void *, int); void func_088740C8(void *, int); void func_08873E34(void *, void *, int); void *Chunk_Find(void *, int);
+int MenuInput_IsCirclePressed(int); int MenuInput_SelectUpDownWrap(int *, int, int); void Var_Set(int, int); void func_0887402C(void *, int); void func_08874024(void *, int); void func_088740C8(void *, int); void func_08873E34(void *, void *, int); void *Chunk_Find(void *, int);
 inline void Serv(int v) { g_Save.f24 = v; g_Save.f38 = v; }
 void func_088A5150(S *s)
 {
@@ -16,7 +16,7 @@ void func_088A5150(S *s)
         info.a = prev;
         info.b = s->info.b;
         int cur = prev;
-        if (func_088BB204(3)) {
+        if (MenuInput_IsCirclePressed(3)) {
             switch (cur) {
             case 0:
                 Serv(0x11);
@@ -44,7 +44,7 @@ void func_088A5150(S *s)
             func_08873E34(s->fE0, Chunk_Find(s->fCC, id), 0);
             SvtSelect_SetPhase(s->seq, 1);
         } else {
-            int r = func_088BAF50(&cur, 3, 0);
+            int r = MenuInput_SelectUpDownWrap(&cur, 3, 0);
             if (r == 2) {
                 info.a = cur;
                 SvtSelect_SetParam(s->seq, &info);

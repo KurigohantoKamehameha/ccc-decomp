@@ -11,7 +11,7 @@ struct LocalList { Node *head; Node *Head() { return head; } };
 extern "C" {
 void func_08859198(unsigned int, int, int, int, float, float, float, float);
 void func_088554BC(void *, int, P3 *, LocalColor *);
-void func_088B8848(void *, int);
+void Layout_SetPriority(void *, int);
 void Layout_ShowPartNamed(void *, const char *, bool);
 extern const char D_089B18E4[1], D_089B2028[1], D_089B2034[1], D_089B203C[1], D_089B1DB8[1], D_089B1728[1], D_089B1714[1], D_089B171C[1], D_089A7898[1], D_089B1DB4[1], D_089B1DBC[1];
 int func_08855394(int);
@@ -46,7 +46,7 @@ extern "C" void func_0885FFC0(S *s)
     P3 v(0.0f, 0.0f, 0.0f);
     LocalColor c;
     func_088554BC(s->l60, 4, &v, &c);
-    func_088B8848(s->l60, 14);
+    Layout_SetPriority(s->l60, 14);
     Layout_ShowPartNamed(s->l60, D_089B18E4, false);
     Layout_ShowPartNamed(s->l60, D_089B2028, false);
     Layout_ShowPartNamed(s->l60, D_089B2034, false);

@@ -7,14 +7,14 @@ struct ShopItem {
     int buyPrice, sellPrice;
 };
 
-extern "C" void func_088BCC3C(int, int, ShopItem **, int *);
+extern "C" void Item_FindOwned(int, int, ShopItem **, int *);
 
 extern "C" void func_088A8080(ShopMenu *menu)
 {
     ShopRequest request = menu->request;
     ShopItem *entry = 0;
     int count = 0;
-    func_088BCC3C(request.item, request.kind, &entry, &count);
+    Item_FindOwned(request.item, request.kind, &entry, &count);
     if (entry) {
         int total = 0;
         int balance = 0;

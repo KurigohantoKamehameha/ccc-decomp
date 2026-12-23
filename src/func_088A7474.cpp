@@ -4,11 +4,11 @@ struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct St { int mode, a0, a1, a2, a3, a4, count, b0, b1, b2; signed char list[0x30]; unsigned char c0, c1, c2, c3; Uc c4; };
 struct S { char p[0xCB0]; char seq[0x14]; St st; char q[0xB5]; unsigned char fDD9; };
 extern "C" {
-int func_088BD080(int, int);
-int func_088BB550(int);
-int func_088BB648(int);
-int func_088BB5CC(int);
-int func_088BB6C4(int);
+int Shop_GetSoldOutFlag(int, int);
+int MenuInput_IsUpRepeat(int);
+int MenuInput_IsLeftRepeat(int);
+int MenuInput_IsDownRepeat(int);
+int MenuInput_IsRightRepeat(int);
 int Se_Play(int);
 void Shop_SetParam(void *, St *);
 void func_088A7474(S *s, int have, int price, int x, int y)
@@ -17,19 +17,19 @@ void func_088A7474(S *s, int have, int price, int x, int y)
     int max = 1;
     if (st.mode == 0) {
         max = 99 - have;
-        if (func_088BD080(x, y) >= 0)
+        if (Shop_GetSoldOutFlag(x, y) >= 0)
             max = 1;
     } else if (st.mode == 1)
         max = have;
     if (max != 1) {
         int d = 0;
-        if (func_088BB550(0))
+        if (MenuInput_IsUpRepeat(0))
             d = 1;
-        else if (func_088BB648(0))
+        else if (MenuInput_IsLeftRepeat(0))
             d = 10;
-        else if (func_088BB5CC(0))
+        else if (MenuInput_IsDownRepeat(0))
             d = -1;
-        else if (func_088BB6C4(0))
+        else if (MenuInput_IsRightRepeat(0))
             d = -10;
         if (d > 0) {
             int n = st.count + d;

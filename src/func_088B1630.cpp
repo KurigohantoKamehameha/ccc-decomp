@@ -23,7 +23,7 @@ struct Board {
     Gauge left;
     Gauge right;
 };
-extern "C" void func_088B9680(Sprite *);
+extern "C" void Surface_Draw(Sprite *);
 extern "C" void func_08878EB0(Gauge *);
 
 extern "C" void func_088B1630(Board *p)
@@ -35,7 +35,7 @@ extern "C" void func_088B1630(Board *p)
         p->d[i].draw();
     }
     for (int i = 0; i < 2; i++) p->e[i].draw();
-    func_088B9680(&p->back);
+    Surface_Draw(&p->back);
     func_08878EB0(&p->left);
     func_08878EB0(&p->right);
 }

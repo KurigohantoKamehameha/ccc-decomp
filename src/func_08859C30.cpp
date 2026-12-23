@@ -12,7 +12,7 @@ struct BattleUnitView : BattleUnit {
 extern "C" {
 extern const char D_089B1814[1], D_089B1820[1];
 int Layout_FindPart(Layout *, const char *);
-void func_088B76D0(Layout *, int, PartPos *);
+void Layout_ReadPartPos3(Layout *, int, PartPos *);
 LocalColor Layout_GetPartColorNamed(Layout *, const char *);
 int Chara_GetKind(Actor *);
 int func_088549D0(unsigned int, int, int, int, int, float, float, float, float, float, float);
@@ -26,12 +26,12 @@ extern "C" void func_08859C30(BattleUnitView *a, int which, int pri)
     if (b) {
         if (which == 0) {
             Layout *l = (Layout *)b->hud;
-            func_088B76D0(l, Layout_FindPart(l, D_089B1814), &pos);
+            Layout_ReadPartPos3(l, Layout_FindPart(l, D_089B1814), &pos);
             c = Layout_GetPartColorNamed((Layout *)b->hud, D_089B1814);
             u = 0; v = 0x30;
         } else if (which == 1) {
             Layout *l = (Layout *)b->hud;
-            func_088B76D0(l, Layout_FindPart(l, D_089B1820), &pos);
+            Layout_ReadPartPos3(l, Layout_FindPart(l, D_089B1820), &pos);
             c = Layout_GetPartColorNamed((Layout *)b->hud, D_089B1820);
             u = 0; v = 0x40;
         }

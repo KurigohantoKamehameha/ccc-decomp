@@ -91,9 +91,9 @@ bool func_08856D9C(void *);
 bool func_0884B8CC(int);
 bool func_0884B8E0(int);
 int func_08851C5C(Battle *, int *);
-int func_088B81C8(void *, const char *);
+int Layout_GetPartPriorityNamed(void *, const char *);
 Color func_08861938(void *, int, int);
-void func_088B7A2C(void *, const char *, Color);
+void Layout_SetPartColorNamed(void *, const char *, Color);
 }
 inline int IH(const Side *p, int k, int i) { return p[k].hand[i]; }
 inline bool II(const Side *p, int k, int i) { return p[k].f30[i]; }
@@ -280,7 +280,7 @@ extern "C" void func_0885C038(S *s)
                     p.y += n * 32.0f;
                     Color t; t = Layout_GetPartColorNamed(s, D_089B1C68);
                     c.a = t.a;
-                    if (D_08A28758 == 0) D_08A28758 = func_088B81C8(s, D_089B1C68);
+                    if (D_08A28758 == 0) D_08A28758 = Layout_GetPartPriorityNamed(s, D_089B1C68);
                     func_08854B0C(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, tex, 0, D_08A28758, true, true);
                 }
             }
@@ -288,13 +288,13 @@ extern "C" void func_0885C038(S *s)
                 if (j == 1) {
                     Color c; c = Layout_GetPartColorNamed(s, D_08A28734[n]);
                     c = func_08861938(s, 7, c.a);
-                    func_088B7A2C(s, D_08A28734[n], c);
+                    Layout_SetPartColorNamed(s, D_08A28734[n], c);
                     Layout_SetPartNamed(s, D_08A28704[n], 0x1F40032);
                     Layout_SetPartNamed(s, D_08A2871C[n], 0x1F40019);
                 } else if (j == 0) {
                     Color c; c = Layout_GetPartColorNamed(s, D_08A286EC[n]);
                     c = func_08861938(s, 7, c.a);
-                    func_088B7A2C(s, D_08A286EC[n], c);
+                    Layout_SetPartColorNamed(s, D_08A286EC[n], c);
                     Layout_SetPartNamed(s, D_08A286BC[n], 0x1F40032);
                     Layout_SetPartNamed(s, D_08A286D4[n], 0x1F40019);
                 }
@@ -302,13 +302,13 @@ extern "C" void func_0885C038(S *s)
                 if (j == 1) {
                     Color c; c = Layout_GetPartColorNamed(s, D_08A28734[n]);
                     c = func_08861938(s, 6, c.a);
-                    func_088B7A2C(s, D_08A28734[n], c);
+                    Layout_SetPartColorNamed(s, D_08A28734[n], c);
                     Layout_SetPartNamed(s, D_08A28704[n], 0x1F40032);
                     Layout_SetPartNamed(s, D_08A2871C[n], 0x1F40018);
                 } else if (j == 0) {
                     Color c; c = Layout_GetPartColorNamed(s, D_08A286EC[n]);
                     c = func_08861938(s, 6, c.a);
-                    func_088B7A2C(s, D_08A286EC[n], c);
+                    Layout_SetPartColorNamed(s, D_08A286EC[n], c);
                     Layout_SetPartNamed(s, D_08A286BC[n], 0x1F40032);
                     Layout_SetPartNamed(s, D_08A286D4[n], 0x1F40018);
                 }
@@ -319,7 +319,7 @@ extern "C" void func_0885C038(S *s)
                     else if (res == 1) c = func_08861938(s, 1, c.a);
                     else if (res == 2) c = func_08861938(s, 3, c.a);
                     else c = func_08861938(s, 4, c.a);
-                    func_088B7A2C(s, D_08A28734[n], c);
+                    Layout_SetPartColorNamed(s, D_08A28734[n], c);
                     if (hid[1]) {
                         Layout_SetPartNamed(s, D_08A28704[n], 0x1F40045);
                         Layout_SetPartNamed(s, D_08A2871C[n], 0x1F400BB);
@@ -349,7 +349,7 @@ extern "C" void func_0885C038(S *s)
                     else if (res == 1) c = func_08861938(s, 2, c.a);
                     else if (res == 2) c = func_08861938(s, 3, c.a);
                     else c = func_08861938(s, 4, c.a);
-                    func_088B7A2C(s, D_08A286EC[n], c);
+                    Layout_SetPartColorNamed(s, D_08A286EC[n], c);
                     if (hid[0]) {
                         Layout_SetPartNamed(s, D_08A286BC[n], 0x1F40045);
                         Layout_SetPartNamed(s, D_08A286D4[n], 0x1F400BB);
@@ -378,12 +378,12 @@ extern "C" void func_0885C038(S *s)
                 if (j == 1) {
                     Color c; c = Layout_GetPartColorNamed(s, D_08A28734[n]);
                     c = func_08861938(s, 8, c.a);
-                    func_088B7A2C(s, D_08A28734[n], c);
+                    Layout_SetPartColorNamed(s, D_08A28734[n], c);
                     Layout_SetPartNamed(s, D_08A28704[n], mark);
                 } else if (j == 0) {
                     Color c; c = Layout_GetPartColorNamed(s, D_08A286EC[n]);
                     c = func_08861938(s, 8, c.a);
-                    func_088B7A2C(s, D_08A286EC[n], c);
+                    Layout_SetPartColorNamed(s, D_08A286EC[n], c);
                     Layout_SetPartNamed(s, D_08A286BC[n], mark);
                 }
             }

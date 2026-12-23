@@ -3,7 +3,7 @@
 typedef struct Sub { char p[8]; unsigned char on; } Sub;
 typedef struct O { char p[0x124]; Sub s; } O;
 extern void DungeonSelect_CallState(void *, O *);
-extern void func_088BA8B8(void *);
+extern void FadeRect_Update(void *);
 extern void func_08874300(void *);
 extern void Layout_Update(Layout *);
 extern void MenuIndicator_Update(void *);
@@ -12,7 +12,7 @@ void DungeonSelect_Update(O *o)
 {
     Sub *s;
     DungeonSelect_CallState((char *)o + 0x110, o);
-    func_088BA8B8((char *)o + 0x2C0);
+    FadeRect_Update((char *)o + 0x2C0);
     func_08874300((char *)o + 0x190);
     Layout_Update((char *)o + 0x50);
     Layout_Update((char *)o + 0xB0);

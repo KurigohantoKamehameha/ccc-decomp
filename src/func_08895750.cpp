@@ -8,7 +8,7 @@ struct S { char p[0x50]; char lay[0x60], layB[0x60]; Surf s110[10], s430[10], s7
 extern const float D_089B85D8, D_089B85DC; extern float D_089BB8B0; extern int D_089BB8A4, D_089B8710[1];
 extern const char D_089B8630[1], D_089B8628[1], D_089B8638[1], D_089B88CC[1], D_089B88D4[1];
 extern const char *D_08A28CB0, *D_08A28CB4, *D_08A28CB8, *D_08A28CBC, *D_08A28CC0, *D_08A28CC4, *D_08A28CC8, *D_08A28CCC, *D_08A28CD0, *D_08A28CD4, *D_08A28CD8, *D_08A28CDC, *D_08A28CE0, *D_08A28CE4, *D_08A28CE8, *D_08A28CEC, *D_08A28CF0, *D_08A28CF4, *D_08A28CF8, *D_08A28CFC, *D_08A28D00;
-int OptionMenu_IsState(void *, const char *); int func_088946E0(int); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void func_088B7A2C(void *, const char *, Color); V func_089986A8(const V *, const V *); V func_08998730(const V *, float); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int); const char *Chunk_Find(void *, int); void func_088B8670(void *, V *, V *, const char *, int, int, int, int, int, int, int); void Layout_ShowPartNamed(void *, const char *, int); void Layout_Draw(void *); void MenuIndicator_Draw(void *);
+int OptionMenu_IsState(void *, const char *); int func_088946E0(int); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColorNamed(void *, const char *, Color); V func_089986A8(const V *, const V *); V func_08998730(const V *, float); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int); const char *Chunk_Find(void *, int); void Layout_DrawWrappedText(void *, V *, V *, const char *, int, int, int, int, int, int, int); void Layout_ShowPartNamed(void *, const char *, int); void Layout_Draw(void *); void MenuIndicator_Draw(void *);
 }
 inline V DigitSize() { V r(D_089B85D8, D_089B85DC); return r; }
 inline V Add(const V &a, const V &b) { V r = func_089986A8(&a, &b); return r; }
@@ -100,7 +100,7 @@ extern "C" void func_08895750(S *s)
         const char *text = Chunk_Find(s->f850, s->f890);
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_089B88CC), &pt);
         pt.x -= 8.0f;
-        func_088B8670(s->lay, &pt, &sz, text, a, b, s->f894, 0x50, -1, 0, 3);
+        Layout_DrawWrappedText(s->lay, &pt, &sz, text, a, b, s->f894, 0x50, -1, 0, 3);
         int &fr = s->f894;
         fr++;
         const char *nm = D_089B88D4;
@@ -112,86 +112,86 @@ extern "C" void func_08895750(S *s)
         Color c = Layout_GetPartColorNamed(s->lay, D_08A28CB0);
         int k = c.rgba[3] << 24 | 0x71F7FF;
         c.word = k;
-        func_088B7A2C(s->lay, D_08A28CB0, c);
+        Layout_SetPartColorNamed(s->lay, D_08A28CB0, c);
         PaintA(s, c);
     }
     if (s->f890 != 3) {
         Color c = Layout_GetPartColorNamed(s->lay, D_08A28CB4);
         int k = c.rgba[3] << 24 | 0x71F7FF;
         c.word = k;
-        func_088B7A2C(s->lay, D_08A28CB4, c);
+        Layout_SetPartColorNamed(s->lay, D_08A28CB4, c);
         PaintB(s, c);
     }
     switch (s->f890) {
     case 0: {
         Color c0 = Layout_GetPartColorNamed(s->lay, D_08A28CC8);
         Dark(c0);
-        func_088B7A2C(s->lay, D_08A28CC8, c0);
+        Layout_SetPartColorNamed(s->lay, D_08A28CC8, c0);
         Color c1 = Layout_GetPartColorNamed(s->lay, D_08A28CCC);
         Dark(c1);
-        func_088B7A2C(s->lay, D_08A28CCC, c1);
+        Layout_SetPartColorNamed(s->lay, D_08A28CCC, c1);
         break;
     }
     case 1: {
         Color c0 = Layout_GetPartColorNamed(s->lay, D_08A28CD0);
         Dark(c0);
-        func_088B7A2C(s->lay, D_08A28CD0, c0);
+        Layout_SetPartColorNamed(s->lay, D_08A28CD0, c0);
         Color c1 = Layout_GetPartColorNamed(s->lay, D_08A28CD4);
         Dark(c1);
-        func_088B7A2C(s->lay, D_08A28CD4, c1);
+        Layout_SetPartColorNamed(s->lay, D_08A28CD4, c1);
         break;
     }
     case 2: {
         Color c0 = Layout_GetPartColorNamed(s->lay, D_08A28CD8);
         Dark(c0);
-        func_088B7A2C(s->lay, D_08A28CD8, c0);
+        Layout_SetPartColorNamed(s->lay, D_08A28CD8, c0);
         Color c1 = Layout_GetPartColorNamed(s->lay, D_08A28CDC);
         Dark(c1);
-        func_088B7A2C(s->lay, D_08A28CDC, c1);
+        Layout_SetPartColorNamed(s->lay, D_08A28CDC, c1);
         PaintA(s, c0);
         break;
     }
     case 3: {
         Color c0 = Layout_GetPartColorNamed(s->lay, D_08A28CE0);
         Dark(c0);
-        func_088B7A2C(s->lay, D_08A28CE0, c0);
+        Layout_SetPartColorNamed(s->lay, D_08A28CE0, c0);
         Color c1 = Layout_GetPartColorNamed(s->lay, D_08A28CE4);
         Dark(c1);
-        func_088B7A2C(s->lay, D_08A28CE4, c1);
+        Layout_SetPartColorNamed(s->lay, D_08A28CE4, c1);
         PaintB(s, c0);
         break;
     }
     case 4: {
         Color c0 = Layout_GetPartColorNamed(s->lay, D_08A28CE8);
         Dark(c0);
-        func_088B7A2C(s->lay, D_08A28CE8, c0);
+        Layout_SetPartColorNamed(s->lay, D_08A28CE8, c0);
         Color c1 = Layout_GetPartColorNamed(s->lay, D_08A28CEC);
         Dark(c1);
-        func_088B7A2C(s->lay, D_08A28CEC, c1);
+        Layout_SetPartColorNamed(s->lay, D_08A28CEC, c1);
         break;
     }
     case 5: {
         Color c0 = Layout_GetPartColorNamed(s->lay, D_08A28CF0);
         Dark(c0);
-        func_088B7A2C(s->lay, D_08A28CF0, c0);
+        Layout_SetPartColorNamed(s->lay, D_08A28CF0, c0);
         Color c1 = Layout_GetPartColorNamed(s->lay, D_08A28CF4);
         Dark(c1);
-        func_088B7A2C(s->lay, D_08A28CF4, c1);
+        Layout_SetPartColorNamed(s->lay, D_08A28CF4, c1);
         break;
     }
     case 6: {
         Color c0 = Layout_GetPartColorNamed(s->lay, D_08A28CF8);
         Dark(c0);
-        func_088B7A2C(s->lay, D_08A28CF8, c0);
+        Layout_SetPartColorNamed(s->lay, D_08A28CF8, c0);
         Color c1 = Layout_GetPartColorNamed(s->lay, D_08A28CFC);
         Dark(c1);
-        func_088B7A2C(s->lay, D_08A28CFC, c1);
+        Layout_SetPartColorNamed(s->lay, D_08A28CFC, c1);
         break;
     }
     case 7: {
         Color c0 = Layout_GetPartColorNamed(s->lay, D_08A28D00);
         Dark(c0);
-        func_088B7A2C(s->lay, D_08A28D00, c0);
+        Layout_SetPartColorNamed(s->lay, D_08A28D00, c0);
         break;
     }
     }

@@ -6,7 +6,7 @@ struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d; Uc e; };
 struct S { char p[0xB0]; char fB0[0x190]; char lay[8]; int f248; char lay2[0x54]; char l2A0[0xA10]; char seq[0x10]; int state; Req req; char q[0x9C]; const char *fDC0; };
 extern const char *D_08A28F90, *D_08A28F7C, *D_08A28F94; extern int D_08A29338; extern const char D_089BA390[1], D_089BA3A0[1], D_089BA3A8[1], D_089BA670[1];
-void Layout_SetPartNamed(void *, const char *, int); void Layout_ClearFlags(void *, int); void Layout_SetFlags(void *, int); void Layout_ResetParts(void *); bool Shop_IsPrevState(void *, const char *); void Layout_PlayMotion(void *, int, int, int); void Shop_SetPhase(void *, int); void func_088BAA6C(void *); void func_088BAA7C(void *); void Shop_SetParam(void *, const Req *); void func_088B7218(void *, const char *, V *); int func_088B6CEC(void *); void func_088A6330(S *); void ShopPanel_SelectPrev(S *); int Layout_IsMotionStop(void *); int func_088BAF50(int *, int, int); int func_088BB204(int); int func_088BB250(int); void Shop_PlayCategoryVoice(S *); void Shop_SetState(void *, const char *, int);
+void Layout_SetPartNamed(void *, const char *, int); void Layout_ClearFlags(void *, int); void Layout_SetFlags(void *, int); void Layout_ResetParts(void *); bool Shop_IsPrevState(void *, const char *); void Layout_PlayMotion(void *, int, int, int); void Shop_SetPhase(void *, int); void FadeRect_FadeIn(void *); void FadeRect_FadeOut(void *); void Shop_SetParam(void *, const Req *); void Layout_SetPartOffsetNamed(void *, const char *, V *); int Layout_GetFrame(void *); void func_088A6330(S *); void ShopPanel_SelectPrev(S *); int Layout_IsMotionStop(void *); int MenuInput_SelectUpDownWrap(int *, int, int); int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(int); void Shop_PlayCategoryVoice(S *); void Shop_SetState(void *, const char *, int);
 }
 inline void Leave(S *s, int m)
 {
@@ -29,14 +29,14 @@ extern "C" void func_088A9A38(S *s)
         Layout_ResetParts(s->lay);
         Layout_PlayMotion(s->lay, m, 1, 0);
         V p(0.0f, r.v1 * 21.0f);
-        func_088B7218(s->lay, D_089BA670, &p);
+        Layout_SetPartOffsetNamed(s->lay, D_089BA670, &p);
         s->fDC0 = D_08A28F7C;
-        func_088B7218(s->lay, s->fDC0, &p);
+        Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
         Shop_SetPhase(s->seq, 1);
         break;
     case 1:
         {
-            int m = func_088B6CEC(s->lay);
+            int m = Layout_GetFrame(s->lay);
             int st = s->f248;
             if (m == 11 && st == 2)
                 func_088A6330(s);
@@ -48,7 +48,7 @@ extern "C" void func_088A9A38(S *s)
         {
             Req r = s->req;
             int cur = r.v1;
-            int k = func_088BAF50(&cur, 2, 0);
+            int k = MenuInput_SelectUpDownWrap(&cur, 2, 0);
             if (k == 1) {
                 ShopPanel_SelectPrev(s);
                 r.v1 = cur;
@@ -59,12 +59,12 @@ extern "C" void func_088A9A38(S *s)
                 Layout_PlayMotion(s->lay, 6, 1, 0);
             }
             V p(0.0f, cur * 21.0f);
-            func_088B7218(s->lay, D_089BA670, &p);
-            func_088B7218(s->lay, s->fDC0, &p);
+            Layout_SetPartOffsetNamed(s->lay, D_089BA670, &p);
+            Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
             bool ok = false, back = false;
-            if (func_088BB204(3)) {
+            if (MenuInput_IsCirclePressed(3)) {
                 ok = true;
-            } else if (func_088BB250(1)) {
+            } else if (MenuInput_IsCrossPressed(1)) {
                 back = true;
                 r.e.v = 1;
             }

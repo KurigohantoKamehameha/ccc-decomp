@@ -16,7 +16,7 @@ extern const char *D_08A28A48, *D_08A28A4C, *D_08A28A50, *D_08A28A54, *D_08A28A5
 bool InfoMatrix_IsState(void *, PMF); int func_0887BDEC(void *, int, int); int Text_HasRuby(char *); int InfoMatrixEx_SelectAvailableGroup(void *, int, int);
 void func_08884C1C(S *, char *, char *, const char *, const char *, const char *, const V &, const V &, const V &, int, Surf *, int, bool);
 void func_0887D80C(S *, char *, char *, const char *, const char *); int func_0887D730(S *, int); char *Chunk_Find(void *, int);
-int Layout_GetPartColorNamed(void *, const char *); void func_088B7A2C(void *, const char *, int); void Layout_Draw(void *); void MenuIndicator_Draw(void *); void func_088B9680(void *);
+int Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColorNamed(void *, const char *, int); void Layout_Draw(void *); void MenuIndicator_Draw(void *); void Surface_Draw(void *);
 }
 inline void GetCol4(Color &c, void *lay, const char *name) { c = Layout_GetPartColorNamed(lay, name); }
 extern "C" void InfoMatrix_Draw(S *s)
@@ -131,7 +131,7 @@ extern "C" void InfoMatrix_Draw(S *s)
                     c.r = 13;
                     c.g = 0x30;
                     c.b = 0x48;
-                    func_088B7A2C(&s->lB0, name, c.V());
+                    Layout_SetPartColorNamed(&s->lB0, name, c.V());
                 }
             } else if (s->f1304 == 3) {
                 int id = sel->id;
@@ -203,7 +203,7 @@ extern "C" void InfoMatrix_Draw(S *s)
                     c.r = 13;
                     c.g = 0x30;
                     c.b = 0x48;
-                    func_088B7A2C(&s->lB0, name, c.V());
+                    Layout_SetPartColorNamed(&s->lB0, name, c.V());
                 }
             } else if (s->f1304 == 2) {
                 int id = sel->id;
@@ -312,7 +312,7 @@ extern "C" void InfoMatrix_Draw(S *s)
                     c.r = 13;
                     c.g = 0x30;
                     c.b = 0x48;
-                    func_088B7A2C(&s->lB0, name, c.V());
+                    Layout_SetPartColorNamed(&s->lB0, name, c.V());
                 }
             }
         }
@@ -336,7 +336,7 @@ extern "C" void InfoMatrix_Draw(S *s)
             s->fEF0[i].v1();
         for (int i = 0; i < 3; i++)
             s->fFE0[i].v1();
-        func_088B9680(s->f10D0);
+        Surface_Draw(s->f10D0);
         for (int i = 0; i < 3; i++)
             s->f1120[i].v1();
     }

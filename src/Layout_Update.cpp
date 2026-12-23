@@ -15,32 +15,32 @@ void Layout_Update(Layout *l)
         MobKey *key = (MobKey *)data;
         for (i = 0; i < l->partCount; i++, key++) {
             if (key->flags & 0x10000)
-                func_088B74E4(l, i, D_08A2935C);
+                Layout_SetPartFlags(l, i, D_08A2935C);
             else {
-                func_088B75CC(l, i, D_08A2935C);
-                if (func_088B7680(l, i, D_08A29360) == 1)
+                Layout_ClearPartFlags(l, i, D_08A2935C);
+                if (Layout_HasPartFlags(l, i, D_08A29360) == 1)
                     key->flags |= 0x10000;
             }
         }
     }
     Mob_UpdateOwnerParts(l->mob);
     for (int i = 0; i < l->partCount; i++) {
-        LayoutPart *a = func_088B8A24(l, i);
+        LayoutPart *a = Layout_GetPartInfo(l, i);
         if (a) {
-            if (func_088B7680(l, i, D_08A2934C) == 1)
+            if (Layout_HasPartFlags(l, i, D_08A2934C) == 1)
                 Mob_ResetPartMatrix(l->mob->layout, i);
-            if (func_088B7680(l, i, D_08A29358) == 1) {
+            if (Layout_HasPartFlags(l, i, D_08A29358) == 1) {
                 LayoutColor c = Layout_GetPartColor(l, i);
                 c = a->targetColor;
                 Layout_SetPartColor(l, i, c);
-            } else if (func_088B7680(l, i, D_08A29354) == 1) {
+            } else if (Layout_HasPartFlags(l, i, D_08A29354) == 1) {
                 LayoutColor c = Layout_GetPartColor(l, i);
                 c.rgba[0] = a->targetColor.rgba[0];
                 c.rgba[1] = a->targetColor.rgba[1];
                 c.rgba[2] = a->targetColor.rgba[2];
                 Layout_SetPartColor(l, i, c);
             }
-            if (func_088B7680(l, i, D_08A29350) == 1) {
+            if (Layout_HasPartFlags(l, i, D_08A29350) == 1) {
                 LayoutColor c = Layout_GetPartColor(l, i);
                 if (c.rgba[3] >= 0xFF) {
                     unsigned int v = a->color.rgba[3];
@@ -66,15 +66,15 @@ void Layout_Update(Layout *l)
     for (int i = 0; i < l->partCount; i++) {
         LayoutBind *s = &l->binds[i];
         if (s->kind == 0)
-            func_088B8AD0(l, s);
+            Layout_ApplySwapX(l, s);
         else if (s->kind == 1)
-            func_088B8B88(l, s);
+            Layout_ApplySwapY(l, s);
         else if (s->kind == 2)
-            func_088B8C40(l, s);
+            Layout_ApplySwapMatrix(l, s);
         else if (s->kind == 3)
-            func_088B8E50(l, s);
+            Layout_ApplySwapAlpha(l, s);
     }
-    if (func_088B8838(l, D_08A29344)) {
+    if (Layout_HasFlags(l, D_08A29344)) {
         l->fade -= l->fadeStep;
         if (l->fade < 0.0f) {
             l->fade = 0.0f;
@@ -87,7 +87,7 @@ void Layout_Update(Layout *l)
             c.rgba[3] = (int)(l->fade * (c.rgba[3] / 255.0f) * 255.0f);
             Layout_SetPartAlpha(l, i, c);
         }
-    } else if (func_088B8838(l, D_08A29340)) {
+    } else if (Layout_HasFlags(l, D_08A29340)) {
         for (int i = 0; i < l->partCount; i++) {
             LayoutColor c = Layout_GetPartColor(l, i);
             c.rgba[3] = (int)((float)l->f2C * (c.rgba[3] / 255.0f) * 255.0f);

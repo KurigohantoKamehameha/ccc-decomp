@@ -13,7 +13,7 @@ typedef struct {
 typedef struct StateHandler StateHandler;
 
 extern int ResTable_Add(const char *, int);
-extern int func_088B988C(int);
+extern int LayoutRes_CenterScripts(int);
 
 struct InfoMatrixCache {
     AssetBuffer records;
@@ -67,8 +67,8 @@ void InfoMatrix_LoadAssets(InfoMatrixMenu *menu)
             InfoMatrix_SetState(&menu->sequence, &D_089B64B0, 0);
             break;
         }
-        if (!func_088B988C(0x41F) || !func_088B988C(0x420) ||
-            !func_088B988C(0x421) || !func_088B988C(0x422)) {
+        if (!LayoutRes_CenterScripts(0x41F) || !LayoutRes_CenterScripts(0x420) ||
+            !LayoutRes_CenterScripts(0x421) || !LayoutRes_CenterScripts(0x422)) {
             InfoMatrix_SetState(&menu->sequence, &D_089B64B0, 0);
             return;
         }

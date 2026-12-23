@@ -10,7 +10,7 @@ extern const float D_089B165C[5];
 extern const char D_089B1854[1], D_089B1F64[1], D_089B1F70[1], D_089B1940[1], D_089B17B0[1], D_089B1F7C[1], D_089B1F8C[1], D_089B194C[1], D_089B17BC[1];
 int Layout_FindPart(void *, const char *);
 Color Layout_GetPartColor(void *, int);
-void func_088B8064(void *, int, Vec2 *);
+void Layout_SetPartScale(void *, int, Vec2 *);
 void Layout_SetPartColor(void *, int, Color);
 void Layout_SetPart(void *, int, int);
 int func_0884BA5C(void);
@@ -33,7 +33,7 @@ extern "C" void func_0885DC4C(BattleHud *s)
             c = Layout_GetPartColor(s, p);
             c.a = alpha;
             sc.x = k; sc.y = k;
-            func_088B8064(s, p, &sc);
+            Layout_SetPartScale(s, p, &sc);
             Layout_SetPartColor(s, p, c);
             Layout_SetPart(s, p, tex);
         } else Layout_SetPart(s, p, 0x1F4003E);

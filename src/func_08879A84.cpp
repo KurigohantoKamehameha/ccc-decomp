@@ -32,7 +32,7 @@ struct Gallery {
 extern "C" {
 extern const StateHandler D_089B5358;
 extern int Layout_IsMotionStop(Layout *);
-extern int func_088B6CEC(Layout *);
+extern int Layout_GetFrame(Layout *);
 extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
 extern void func_08879F28(Gallery *, int);
 extern void Gallery_SetParam(Sequence *, const GallerySelection *);
@@ -82,7 +82,7 @@ extern "C" void func_08879A84(Gallery *gallery)
     }
     case 1: {
         Layout *layout = &gallery->layout;
-        if (func_088B6CEC(layout) == 4) {
+        if (Layout_GetFrame(layout) == 4) {
             GallerySelection selection;
             selection.image = gallery->sequence.selection.image;
             selection.motion = gallery->sequence.selection.motion;

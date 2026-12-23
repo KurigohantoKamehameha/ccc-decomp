@@ -5,8 +5,8 @@ extern int D_08A29528[5];
 extern int D_08A2953C[5];
 extern void *D_08A29520;
 extern unsigned int Select_GetItemColor(Menu *, int);
-extern Color func_088BA054(Handle *, int);
-extern void func_088BA0BC(Handle *, int, Color);
+extern Color LayoutMob_GetPartColorNamed(Handle *, int);
+extern void LayoutMob_SetPartColorNamed(Handle *, int, Color);
 extern void Mob_Draw(void *, int, float, float);
 extern int func_08805488(void *, int);
 extern void Select_DrawTextAtPart(Menu *, Handle *, int, int, int, int, unsigned int);
@@ -21,14 +21,14 @@ void Select_UpdateItemColors(Menu *m)
         Color c;
         Color t;
         c.word = col[j];
-        t = func_088BA054(m->lay, D_08A29528[j]);
+        t = LayoutMob_GetPartColorNamed(m->lay, D_08A29528[j]);
         c.rgba[3] = t.rgba[3];
         if (c.rgba[0] == 0xFF && c.rgba[1] == 0xFF && c.rgba[2] == 0xFF) {
             c.rgba[0] = t.rgba[0];
             c.rgba[1] = t.rgba[1];
             c.rgba[2] = t.rgba[2];
         }
-        func_088BA0BC(m->lay, D_08A29528[j], c);
+        LayoutMob_SetPartColorNamed(m->lay, D_08A29528[j], c);
     }
     Mob_Draw(m->lay->mob, 0, 0.0f, 0.0f);
     for (k = 0; k < 5; k++)

@@ -16,7 +16,7 @@ typedef struct {
 
 extern unsigned int D_08A29338;
 extern int Layout_IsMotionStop(Layout *);
-extern int func_088B6CEC(Layout *);
+extern int Layout_GetFrame(Layout *);
 extern void Advice_SetPhase(AssetSequence *, int);
 extern void Advice_SetState(AssetSequence *, const StateHandler *, unsigned char);
 extern const StateHandler D_089B2BD0;
@@ -33,7 +33,7 @@ void func_08871BF0(Menu *menu)
     }
     case 1: {
         Layout *layout = &menu->layout;
-        func_088B6CEC(layout);
+        Layout_GetFrame(layout);
         if (Layout_IsMotionStop(layout)) {
             Advice_SetPhase(&menu->sequence, 2);
         }

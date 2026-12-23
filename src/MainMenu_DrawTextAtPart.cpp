@@ -9,7 +9,7 @@ extern "C" Size D_08B64F60;
 extern "C" float D_089BB8B0;
 extern "C" const char *D_08A28B90;
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
-extern "C" int func_088B81C8(Layout *, const char *);
+extern "C" int Layout_GetPartPriorityNamed(Layout *, const char *);
 extern "C" void Layout_DrawText(Layout *, const Point *, const Size *, const char *, Color, int, unsigned int);
 extern "C" void MainMenu_DrawTextAtPart(Hud *hud, int id, int fallback, const char *part)
 {
@@ -33,6 +33,6 @@ extern "C" void MainMenu_DrawTextAtPart(Hud *hud, int id, int fallback, const ch
     if (!lit) {
         color.rgba[3] = color.rgba[3] >> 1;
     }
-    int depth = func_088B81C8(layout, D_08A28B90) + 1;
+    int depth = Layout_GetPartPriorityNamed(layout, D_08A28B90) + 1;
     Layout_DrawText(layout, &pos, &D_08B64F60, text, color, 0, depth + 1);
 }

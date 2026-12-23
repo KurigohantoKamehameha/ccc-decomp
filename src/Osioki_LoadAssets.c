@@ -29,7 +29,7 @@ void EffectSystem_Open(void);
 int LayoutRes_Load(char *path, int id, int mode);
 int ResTable_Add(char *path, int id);
 int TexBank_Load(char *path, int id, int mode);
-int func_088B988C(int id);
+int LayoutRes_CenterScripts(int id);
 void Sound_LoadBank(void *s, int id);
 void Osioki_SetState(void *msg, char *text, int a);
 void Osioki_SetPhase(void *msg, int a);
@@ -56,10 +56,10 @@ void Osioki_LoadAssets(Screen *s)
             Osioki_SetState(s->msg, D_089B8AC0, 0);
             break;
         }
-        if (!func_088B988C(0x432) || !func_088B988C(0x433) ||
-            !func_088B988C(0x434) || !func_088B988C(0x435) ||
-            !func_088B988C(0x437) || !func_088B988C(0x436) ||
-            !func_088B988C(0x42C)) {
+        if (!LayoutRes_CenterScripts(0x432) || !LayoutRes_CenterScripts(0x433) ||
+            !LayoutRes_CenterScripts(0x434) || !LayoutRes_CenterScripts(0x435) ||
+            !LayoutRes_CenterScripts(0x437) || !LayoutRes_CenterScripts(0x436) ||
+            !LayoutRes_CenterScripts(0x42C)) {
             Osioki_SetState(s->msg, D_089B8AC0, 0);
             return;
         }

@@ -25,7 +25,7 @@ typedef struct {
 } Menu;
 
 extern AssetBuffer D_08B65508;
-extern void func_088B81F8(Layout *, int);
+extern void Layout_SetLayer(Layout *, int);
 extern const char D_089B89E8[1];
 extern const char D_089B8A08[1];
 extern const char D_089B8A28[1];
@@ -56,7 +56,7 @@ void Progress_LoadAssets(Menu *menu)
         Layout *layout = &menu->layout;
         Layout_Setup(layout, 0x443, 0x443, 0x192, 1, 1);
         Layout_SetFlags(layout, D_08A29338);
-        func_088B81F8(layout, 1);
+        Layout_SetLayer(layout, 1);
         Progress_SetState(&menu->sequence, &D_089B89B8, 0);
         break;
     }

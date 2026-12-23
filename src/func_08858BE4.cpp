@@ -4,7 +4,7 @@ struct P { float x, y, z, w; P() {} P(float a, float b, float c) { x = a; y = b;
 struct Color { unsigned char b[4]; Color() {} Color(int v) { *(int *)this = v; } unsigned int Value() { unsigned int v = b[1] << 8 | b[0]; v |= b[3] << 24; v |= b[2] << 16; return v; } };
 extern "C" {
 extern int D_08A2D6A4[1];
-void func_088B76D0(Layout *, int, P *);
+void Layout_ReadPartPos3(Layout *, int, P *);
 int Layout_GetPartColor(Layout *, int);
 void func_08856420(int, int, int, unsigned int, int);
 void func_08858BE4(char *s, int *values, int kind)
@@ -27,7 +27,7 @@ void func_08858BE4(char *s, int *values, int kind)
         part[1] = D_08A2D6A4[30];
     }
     for (i = 0; i < 2; i++) {
-        func_088B76D0((Layout *)(s + 0x180), part[i], &p);
+        Layout_ReadPartPos3((Layout *)(s + 0x180), part[i], &p);
         d = Color(Layout_GetPartColor((Layout *)(s + 0x180), part[i]));
         func_08856420(values[i], (int)p.x, (int)p.y, d.Value(), 0);
     }

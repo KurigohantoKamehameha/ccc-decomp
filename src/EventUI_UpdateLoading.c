@@ -12,7 +12,7 @@ void EventUI_UpdateLoading(State *s)
             EventUI_SetState(seq,D_089B52C8,0);
             break;
         }
-        if(func_088B988C(0x438)) {
+        if(LayoutRes_CenterScripts(0x438)) {
             EventUI_SetPhase(seq,1);
             break;
         }

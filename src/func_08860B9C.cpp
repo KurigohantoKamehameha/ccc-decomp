@@ -13,7 +13,7 @@ bool func_088562E8(int *, int *);
 void func_08858F00(BattleHud *);
 void func_08858DE4(BattleHud *);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-void func_088BA8B8(void *);
+void FadeRect_Update(void *);
 void Layout_Update(Layout *);
 void func_08872C28(void);
 }
@@ -55,7 +55,7 @@ if (snd) { D_08A286B1 = 0; Se(0xB, true, 0x40); }
 } else if (s->f864 == 1) {
 if (Layout_IsMotionStop(&s->l180)) s->f85C = 4;
 }
-func_088BA8B8(s->f580);
+FadeRect_Update(s->f580);
 Layout_Update(&s->l180);
 s->f7D4[0] += 0.05f; if (s->f7D4[0] > 1.0f) { *(bool *)&s->f7CC[0] ^= 1; s->f7D4[0] = 0.0f; }
 func_08872C28();

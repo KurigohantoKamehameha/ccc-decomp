@@ -1,6 +1,6 @@
 #include "game/layout_funcs.h"
 #include "game/dungeon_select.h"
-extern void func_088BAA7C(void *);
+extern void FadeRect_FadeOut(void *);
 extern void DungeonSelect_SetState(void *, const char *, int);
 extern void DungeonSelect_SetPhase(void *, int);
 extern const char D_089BC788[1];
@@ -10,12 +10,12 @@ void DungeonSelect_UpdateOpen(DungeonSelect *menu)
     switch (menu->step) {
     case 0:
         Layout_PlayMotion(&menu->background, 2, 0, 0);
-        func_088B6D98(&menu->background);
+        Layout_ResetStep(&menu->background);
         if (menu->cursor >= 0)
             Layout_PlayMotion(&menu->main, 6, 0, 0);
         else
             Layout_PlayMotion(&menu->main, 7, 0, 0);
-        func_088BAA7C(menu->surface);
+        FadeRect_FadeOut(menu->surface);
         DungeonSelect_SetPhase(menu->state, 1);
         break;
     case 1:

@@ -28,7 +28,7 @@ extern int Layout_IsMotionStop(Layout *);
 extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
 extern void Osioki_SetPhase(Property *, int);
 extern void Osioki_SetParam(Property *, const Selection *);
-extern int func_088BB204(int);
+extern int MenuInput_IsCirclePressed(int);
 extern void func_08897A30(void *);
 extern void Osioki_ToggleLayoutFlags(Screen *, int);
 
@@ -57,7 +57,7 @@ void Osioki_UpdateOpen(Screen *screen)
         break;
     }
     case 1: {
-        if (!func_088BB204(0x223)) {
+        if (!MenuInput_IsCirclePressed(0x223)) {
             break;
         }
         Layout_PlayMotion(&screen->front, 4, 0, 0);

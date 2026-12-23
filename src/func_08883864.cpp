@@ -29,14 +29,14 @@ extern int InfoMatrixEx_IsMotionStop(Screen *, int);
 extern void InfoMatrix_SetPhase(MenuState *, int);
 extern void InfoMatrix_SetParam(MenuState *, AssetSelection *);
 extern void InfoMatrix_SetState(MenuState *, const char *, int);
-extern int func_088BB204(int);
-extern int func_088BB250(int);
+extern int MenuInput_IsCirclePressed(int);
+extern int MenuInput_IsCrossPressed(int);
 extern int func_0887D59C(Screen *, int);
 extern void func_0887CE44(Screen *, int);
 extern void func_0887CF58(Screen *);
 extern void func_0887D188(Screen *);
 extern void InfoMatrixEx_UpdateIcons(Screen *);
-extern int func_088BACA4(int *, int, int, int);
+extern int MenuInput_SelectUpDown(int *, int, int, int);
 
 void func_08883864(Screen *screen)
 {
@@ -53,7 +53,7 @@ void func_08883864(Screen *screen)
     case 2: {
         AssetSelection *selection = &screen->state.selection;
         int group = selection->group;
-        if (func_088BB204(-1)) {
+        if (MenuInput_IsCirclePressed(-1)) {
             if (func_0887D59C(screen, group) == 1) {
                 Se_Play(3);
                 func_0887CE44(screen, group);
@@ -61,7 +61,7 @@ void func_08883864(Screen *screen)
             } else {
                 Se_Play(7);
             }
-        } else if (func_088BB250(0)) {
+        } else if (MenuInput_IsCrossPressed(0)) {
             InfoMatrix_SetPhase(&screen->state, 5);
             Se_Play(5);
         } else {
@@ -73,7 +73,7 @@ void func_08883864(Screen *screen)
             next.used = screen->state.selection.used;
             int choice = next.group;
             int groupCount = 7;
-            if (func_088BACA4(&choice, groupCount, 0, 1) && choice != next.group) {
+            if (MenuInput_SelectUpDown(&choice, groupCount, 0, 1) && choice != next.group) {
                 next.group = choice;
                 screen->changed = 1;
             }

@@ -6,9 +6,9 @@ struct S { char p[0x10]; char l10[0x60]; char l70[0x70]; int fE0[6]; int fF8, fF
 extern "C" {
 void Layout_PlayMotion(void *, int, int, int);
 int Layout_IsMotionStopAt(void *, int);
-bool func_088BB798(void);
-bool func_088BB250(int);
-bool func_088BB204(int);
+bool MenuInput_IsUpDownPressed(void);
+bool MenuInput_IsCrossPressed(int);
+bool MenuInput_IsCirclePressed(int);
 void Se_Play(int);
 int Layout_IsMotionStop(void *);
 extern GameState g_GameState;
@@ -18,7 +18,7 @@ void PopupDialog_PositionIcons(S *);
 void Layout_Update(void *);
 void MenuIndicator_Update(void *);
 }
-inline int Pressed(int n) { int r = func_088BB204(n); return r; }
+inline int Pressed(int n) { int r = MenuInput_IsCirclePressed(n); return r; }
 extern "C" void func_08874300(S *s)
 {
     if (s->fFC != -1) {
@@ -42,12 +42,12 @@ extern "C" void func_08874300(S *s)
             break;
         case 2:
             if (s->fFC == 3 || s->fFC == 4 || s->fFC == 5 || s->fFC == 6) {
-                if (func_088BB798()) s->f104 = s->f104 == 0;
-                else if (func_088BB250(1)) s->f104 = 1;
+                if (MenuInput_IsUpDownPressed()) s->f104 = s->f104 == 0;
+                else if (MenuInput_IsCrossPressed(1)) s->f104 = 1;
             }
             if (s->fFC != 0) {
                 int hit;
-                if (s->fFC == 3 || s->fFC == 4 || s->fFC == 5 || s->fFC == 6) hit = Pressed(-1); else hit = func_088BB204(-1);
+                if (s->fFC == 3 || s->fFC == 4 || s->fFC == 5 || s->fFC == 6) hit = Pressed(-1); else hit = MenuInput_IsCirclePressed(-1);
                 if (hit) {
                     if (s->fFC == 3 || s->fFC == 4 || s->fFC == 5 || s->fFC == 6) Se_Play(s->Se()); else Se_Play(3);
                     s->f121 = false;

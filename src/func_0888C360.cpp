@@ -11,21 +11,21 @@ void Layout_ResetParts(void *);
 void Layout_PlayMotion(void *, int, int, int);
 extern const char *D_08A28BC8[4];
 void Layout_ShowPartNamed(void *, const char *, bool);
-void func_088B7FF8(void *);
+void Layout_ClearFade(void *);
 int func_0888AEC0(S *);
 void MainMenu_SetParam(void *, const Pair *);
 void MainMenu_SetPhase(void *, int);
 void Se_Play(int);
 void MainMenu_ResetAndReleaseEquip(void);
 int Layout_IsMotionStop(void *);
-bool func_088BB204(int);
+bool MenuInput_IsCirclePressed(int);
 bool Flag_Get(int);
 void MainMenu_SetState(void *, const PMF &, bool);
 extern const PMF D_089B76C0, D_089B76C8, D_089B76D0, D_089B76D8, D_089B76E0;
-bool func_088BB250(int);
-void func_088B7F60(void *, float, float);
-int func_088BAF50(int *, int, int);
-int func_088B8044(void *);
+bool MenuInput_IsCrossPressed(int);
+void Layout_StartFadeOut(void *, float, float);
+int MenuInput_SelectUpDownWrap(int *, int, int);
+int Layout_IsFadedOut(void *);
 void func_0888B300(void *);
 void func_08889FA0(void);
 void GameState_Set(int);
@@ -49,7 +49,7 @@ extern "C" void func_0888C360(S *s)
                 for (unsigned int i = 0; i < 4; i++)
                     Layout_ShowPartNamed(s->l180, D_08A28BC8[i], true);
                 Layout_PlayMotion(s->l180, 0, 1, 0);
-                func_088B7FF8(s->l180);
+                Layout_ClearFade(s->l180);
                 switch (func_0888AEC0(s)) {
                 case 0:
                     Layout_ShowPartNamed(s->l180, D_08A28BC8[1], true);
@@ -95,7 +95,7 @@ extern "C" void func_0888C360(S *s)
             MainMenu_SetPhase(&s->st, 3);
         break;
     case 3:
-        bool ok = func_088BB204(-1);
+        bool ok = MenuInput_IsCirclePressed(-1);
         if (ok) {
             int unit = 1;
             if (s->f48C == unit && Flag_Get(0x43))
@@ -123,15 +123,15 @@ extern "C" void func_0888C360(S *s)
                 MainMenu_SetState(&s->st, D_089B76E0, false);
                 break;
             }
-        } else if (func_088BB250(1)) {
+        } else if (MenuInput_IsCrossPressed(1)) {
             s->st.f1D = 0;
-            func_088B7F60(s->l120, 1.0f, 0.25f);
-            func_088B7F60(s->l180, 1.0f, 0.25f);
+            Layout_StartFadeOut(s->l120, 1.0f, 0.25f);
+            Layout_StartFadeOut(s->l180, 1.0f, 0.25f);
             MainMenu_SetPhase(&s->st, 4);
             Se_Play(5);
         } else {
             int sel = s->f48C;
-            int r = func_088BAF50(&sel, 4, 0);
+            int r = MenuInput_SelectUpDownWrap(&sel, 4, 0);
             if (sel != s->f48C) {
                 unsigned int limit = 1;
                 int dir = -1, m = -1;
@@ -164,11 +164,11 @@ extern "C" void func_0888C360(S *s)
         }
         break;
     case 4:
-        if (func_088B8044(s->l120) == 1) {
+        if (Layout_IsFadedOut(s->l120) == 1) {
             s->f49C = false;
             MainMenu_SetPhase(&s->st, 0);
-            func_088B7FF8(s->l120);
-            func_088B7FF8(s->l180);
+            Layout_ClearFade(s->l120);
+            Layout_ClearFade(s->l180);
             Pair t = s->st.f14;
             t.a = -1;
             MainMenu_SetParam(&s->st, &t);

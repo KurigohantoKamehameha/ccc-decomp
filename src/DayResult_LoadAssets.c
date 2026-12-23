@@ -12,7 +12,7 @@ extern int g_DayResult;
 int func_08805944();
 int func_08893FE4();
 int func_088A2A78();
-int func_088BA304();
+int LayoutScript_SetLayer();
 int DayResult_Ctor();
 int DayResult_SetupMob();
 int Mob_SetPriority();
@@ -40,7 +40,7 @@ void DayResult_LoadAssets(void)
   pvVar2 = (void *)LayoutRes_Get(0x36,1);
   Mob_SetPriority(pvVar2,0);
   pvVar2 = (void *)LayoutRes_Get(0x36,1);
-  func_088BA304(pvVar2,1);
+  LayoutScript_SetLayer(pvVar2,1);
   pvVar2 = (void *)0x0;
   p0 = Mem_New(0xd0);
   if (p0 != (void *)0x0) {

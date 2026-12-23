@@ -7,7 +7,7 @@ inline void Iface_Dtor(Iface *i) { if (i) i->vt = D_08A2D498; }
 extern int g_PoemCurrent;
 extern void Poem_Unload(void *);
 extern void Event_ClearCurrentBusy(void);
-extern void func_088BA88C(void *, int);
+extern void FadeRect_Dtor(void *, int);
 
 typedef struct S { char p0[0x44]; void *vt; Iface i; int pad4C; Layout m50; Layout mB0; char m110[4]; } S;
 void Poem_Dtor(S *s, unsigned int flags)
@@ -18,7 +18,7 @@ void Poem_Dtor(S *s, unsigned int flags)
         Poem_Unload(s);
         g_PoemCurrent = 0;
         Event_ClearCurrentBusy();
-        func_088BA88C(s->m110, 2);
+        FadeRect_Dtor(s->m110, 2);
         Layout_Delete((int)(&s->mB0), 2);
         Layout_Delete((int)(&s->m50), 2);
         Iface_Dtor(&s->i);

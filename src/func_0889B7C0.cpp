@@ -9,25 +9,25 @@ extern const char D_089B8F38[1], D_089B9080[1];
 extern void *g_SystemDialog;
 extern float D_08B64FA0;
 extern Vec2A D_08B64F60;
-void func_088BA9B8(void *);
+void FadeRect_Draw(void *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
-void func_088B7A2C(Layout *, const char *, int);
+void Layout_SetPartColorNamed(Layout *, const char *, int);
 void Layout_Draw(Layout *);
 void PopupDialog_Draw(void *);
-void func_088B8848(Layout *, int);
-int func_088B8228(Layout *);
-void func_088B81F8(Layout *, int);
+void Layout_SetPriority(Layout *, int);
+int Layout_GetLayer(Layout *);
+void Layout_SetLayer(Layout *, int);
 void MenuIndicator_Draw(void *);
 int SystemDialog_IsBusy(void);
 int Layout_FindPart(Layout *, const char *);
-Color func_088B7CF0(Layout *, int);
+Color Layout_GetPartRgbOverride(Layout *, int);
 int func_0889B788(S *);
 const char *Chunk_Find(void *, int);
 void Layout_DrawTextNamed(Layout *, const char *, const Vec2A *, const char *, const Vec2A *, int, unsigned int, unsigned int, unsigned char);
 void func_0889B7C0(S *s)
 {
     if (s->f2A0 == 4)
-        func_088BA9B8(s->f110);
+        FadeRect_Draw(s->f110);
     int *sel = &s->f160;
     unsigned int i = 0;
     while (i <= 4) {
@@ -38,7 +38,7 @@ void func_0889B7C0(S *s)
                 c.r = 0xD;
                 c.g = 0x30;
                 c.b = 0x48;
-                func_088B7A2C(&s->lay, name, c.V());
+                Layout_SetPartColorNamed(&s->lay, name, c.V());
             }
             break;
         }
@@ -52,20 +52,20 @@ void func_0889B7C0(S *s)
                 c.r = 0xD;
                 c.g = 0x30;
                 c.b = 0x48;
-                func_088B7A2C(&s->lay, name, c.V());
+                Layout_SetPartColorNamed(&s->lay, name, c.V());
             }
             break;
         }
     }
     Layout_Draw(&s->lay);
     PopupDialog_Draw(s->f170);
-    func_088B8848(&s->ind, 0xE);
-    func_088B81F8(&s->ind, func_088B8228(&s->lay));
+    Layout_SetPriority(&s->ind, 0xE);
+    Layout_SetLayer(&s->ind, Layout_GetLayer(&s->lay));
     MenuIndicator_Draw(&s->ind);
     if (g_SystemDialog && !SystemDialog_IsBusy()) {
         int k = *sel;
         Vec2A p;
-        Color c = func_088B7CF0(&s->lay, Layout_FindPart(&s->lay, D_089B8F38));
+        Color c = Layout_GetPartRgbOverride(&s->lay, Layout_FindPart(&s->lay, D_089B8F38));
         if (c.r == 0x96 && c.g == 0x96 && c.b == 0x96 && k == 0)
             k = 5;
         if (func_0889B788(s) && k == 1)

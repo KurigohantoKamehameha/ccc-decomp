@@ -21,8 +21,8 @@ extern void Mob_SetPartOffset(MobLayout *, int, Vec3A *);
 extern void Choice_PositionCursor(Choice *);
 extern void Task_SetEnabled(Choice *, int);
 extern void MenuIndicator_Init(void *);
-extern void func_088B8848(void *, int);
-extern void func_088B81F8(void *, int);
+extern void Layout_SetPriority(void *, int);
+extern void Layout_SetLayer(void *, int);
 void Choice_SetupParts(Choice *s0, int s1) {
     for (int zi = 0; zi < s0->rowCount; zi++) {
         int idx = Mob_FindPart(((Holder *)s0->mob)->f04, D_08A29554[zi]);
@@ -54,8 +54,8 @@ void Choice_SetupParts(Choice *s0, int s1) {
     s0->fB4 &= ~1;
     Task_SetEnabled(s0, 1);
     MenuIndicator_Init(s0->surface);
-    func_088B8848(s0->surface, 0xC);
-    func_088B81F8(s0->surface, 0);
+    Layout_SetPriority(s0->surface, 0xC);
+    Layout_SetLayer(s0->surface, 0);
 }
 
 }

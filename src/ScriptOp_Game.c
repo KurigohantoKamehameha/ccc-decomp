@@ -106,14 +106,14 @@ int func_088B5EA4();
 int func_088B5EB4();
 int func_088B5EF4();
 int Tutorial_RequestPack();
-int func_088BC34C();
-int func_088BC3A4();
-int func_088BC3FC();
-int func_088BC424();
-int func_088BD5BC();
-int func_088BD5FC();
-int func_088BD60C();
-int func_088BD644();
+int Equip_ClearSlot0();
+int Equip_ClearSlot1();
+int Equip_GetSlot0();
+int Equip_GetSlot1();
+int AreaRoute_Open();
+int AreaRoute_Exists();
+int AreaRoute_IsFinished();
+int AreaRoute_Close();
 int DungeonMenu_SetArea();
 int DungeonHud_Show();
 int DungeonHud_Hide();
@@ -808,8 +808,8 @@ int *ScriptOp_Game(Script *s)
         {
             int v;
             int x = 0;
-            if (s->pc[1] == 0) x = func_088BC3FC();
-            else if (s->pc[1] == 1) x = func_088BC424();
+            if (s->pc[1] == 0) x = Equip_GetSlot0();
+            else if (s->pc[1] == 1) x = Equip_GetSlot1();
             v = x != 0;
             s->res = v;
             s->res2 = v;
@@ -817,8 +817,8 @@ int *ScriptOp_Game(Script *s)
         s->pc += 2;
         break;
     case 177:
-        if (s->pc[1] == 0) func_088BC34C();
-        else if (s->pc[1] == 1) func_088BC3A4();
+        if (s->pc[1] == 0) Equip_ClearSlot0();
+        else if (s->pc[1] == 1) Equip_ClearSlot1();
         s->pc += 2;
         break;
     case 180:
@@ -1009,19 +1009,19 @@ int *ScriptOp_Game(Script *s)
         Hunting_RequestPack(*a);
         break;
     case 240:
-        func_088BD5BC();
+        AreaRoute_Open();
         s->pc += 1;
         break;
     case 241:
-        if (func_088BD5FC()) return 0;
+        if (AreaRoute_Exists()) return 0;
         s->pc += 1;
         break;
     case 242:
-        if (!func_088BD60C()) return 0;
+        if (!AreaRoute_IsFinished()) return 0;
         s->pc += 1;
         break;
     case 243:
-        func_088BD644();
+        AreaRoute_Close();
         s->pc += 1;
         break;
     case 244:

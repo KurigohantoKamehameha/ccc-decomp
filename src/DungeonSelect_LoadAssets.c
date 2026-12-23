@@ -6,7 +6,7 @@ extern void *g_Sound;
 int LayoutRes_Load(char *path, int id, int mode);
 int ResTable_Add(char *path, int id);
 int TexBank_Load(char *path, int id, int mode);
-int func_088B988C(int id);
+int LayoutRes_CenterScripts(int id);
 void Sound_LoadBank(void *s, int id);
 void DungeonSelect_SetState(void *msg, char *text, int a);
 void DungeonSelect_SetPhase(void *msg, int a);
@@ -20,7 +20,7 @@ void DungeonSelect_LoadAssets(DungeonSelect *s)
             DungeonSelect_SetState(s->state, D_089BC788, 0);
             break;
         }
-        if (func_088B988C(0x42E) != 0 && func_088B988C(0x42F) != 0) {
+        if (LayoutRes_CenterScripts(0x42E) != 0 && LayoutRes_CenterScripts(0x42F) != 0) {
             Sound_LoadBank(g_Sound, 0xA);
             DungeonSelect_SetPhase(s->state, 1);
             break;

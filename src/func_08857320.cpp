@@ -14,7 +14,7 @@ void Pad_Clear(int *);
 int Chara_GetHp(int);
 int Chara_GetMaxHp(int);
 void Sound_ReleaseSe(void *, int, int);
-void func_088BAA6C(void *);
+void FadeRect_FadeIn(void *);
 void func_08857320(BattleHud *s, Arg arg)
 {
     func_08856B94(s, -1, 1, 0, 1);
@@ -52,6 +52,6 @@ void func_08857320(BattleHud *s, Arg arg)
         Sound_ReleaseSe(g_Sound, D_08A286A4, 5);
         D_08A286A4 = -1;
     }
-    func_088BAA6C((char *)s + 0x580);
+    FadeRect_FadeIn((char *)s + 0x580);
 }
 }

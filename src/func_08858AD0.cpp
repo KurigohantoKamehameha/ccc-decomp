@@ -5,7 +5,7 @@ typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 struct Counter { char pad[0x180]; Layout layout; };
 extern "C" char D_1340038[];
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
-extern "C" void func_088B7A2C(Layout *, const char *, Color);
+extern "C" void Layout_SetPartColorNamed(Layout *, const char *, Color);
 extern "C" void Layout_SetPartNamed(Layout *, const char *, const char *);
 extern "C" void func_08858AD0(Counter *counter, int value, const char *tens, const char *ones)
 {
@@ -17,12 +17,12 @@ extern "C" void func_08858AD0(Counter *counter, int value, const char *tens, con
     if (high == 0) {
         highColor = Layout_GetPartColorNamed(layout, tens);
     }
-    func_088B7A2C(layout, tens, highColor);
+    Layout_SetPartColorNamed(layout, tens, highColor);
     int low = value % 10;
     Layout_SetPartNamed(layout, ones, D_1340038 + low);
     Color lowColor = color;
     if (low == 0) {
         lowColor = Layout_GetPartColorNamed(layout, ones);
     }
-    func_088B7A2C(layout, ones, lowColor);
+    Layout_SetPartColorNamed(layout, ones, lowColor);
 }

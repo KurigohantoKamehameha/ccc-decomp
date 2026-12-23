@@ -12,7 +12,7 @@ Color Mob_GetPartColor(void *, int);
 void Mob_GetPartPos(void *, int, Vec2A *);
 int Mob_GetPartPriority(void *, int);
 Img *TexBank_GetImage(int);
-void func_088BA104(Mob *, const char *, Vec2A *);
+void LayoutMob_GetPartPosNamed(Mob *, const char *, Vec2A *);
 void *Actor_FindByKind(int);
 int func_088286D4(void *, int, int);
 int func_088251EC(int, void *, int);
@@ -49,7 +49,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
         Vec2A off;
         off.x = 0.0f;
         off.y = 0.0f;
-        func_088BA104(((Mob *)s->mob), D_089BBAE0, &off);
+        LayoutMob_GetPartPosNamed(((Mob *)s->mob), D_089BBAE0, &off);
         for (int i = 0; i < n; i++) {
             int col, col2;
             int idx = first + i;

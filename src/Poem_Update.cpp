@@ -19,13 +19,13 @@ void Layout_ClearFlags(Layout *, int);
 int Layout_IsMotionStop(Layout *);
 void Layout_SetFlags(Layout *, int);
 void Layout_Update(Layout *);
-void func_088BBBCC(void *);
+void EffectFollow_SetTarget(void *);
 void Sound_PlayVoice(void *, int, int, unsigned char, int, int);
 void Poem_UpdateLight(Obj *);
 int Sound_IsStreamPlaying(void *, int);
-void func_088BBBD8(void);
+void EffectFollow_ClearTarget(void);
 void Poem_Detach(void);
-void func_088BA8B8(void *);
+void FadeRect_Update(void *);
 static inline void PlayVoice(int id) {
     int z = 0;
     Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
@@ -64,7 +64,7 @@ void Poem_Update(Obj *o) {
     case 4:
         Layout_PlayMotion(&o->fB0, 0, 1, 0);
         Layout_ClearFlags(&o->fB0, D_08A29338);
-        func_088BBBCC(o->f48);
+        EffectFollow_SetTarget(o->f48);
         o->state++;
         break;
     case 5: {
@@ -105,11 +105,11 @@ void Poem_Update(Obj *o) {
         }
         break;
     case 8:
-        func_088BBBD8();
+        EffectFollow_ClearTarget();
         Poem_Detach();
         return;
     }
-    func_088BA8B8(o->f110);
+    FadeRect_Update(o->f110);
     Layout_Update(&o->f50);
     Layout_Update(&o->fB0);
 }

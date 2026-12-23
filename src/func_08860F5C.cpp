@@ -17,11 +17,11 @@ struct BattleHudView : BattleHud { Named *It() const { return Item_Find(f84C, f8
 inline int Bgr(LocalColor c) { int v = (c.g << 8) | c.r; v |= c.a << 24; v |= c.b << 16; return v; }
 struct Named { char p[8]; char name[1]; };
 extern "C" {
-void func_088BA9B8(void *);
+void FadeRect_Draw(void *);
 void func_08858A1C(BattleHudView *, int, int);
 extern int D_08A2D6A4[36];
 extern const char *D_08A285FC[36];
-void func_088B76D0(Layout *, int, P3 *);
+void Layout_ReadPartPos3(Layout *, int, P3 *);
 LocalColor Layout_GetPartColor(Layout *, int);
 LocalColor Layout_GetPartColorNamed(Layout *, const char *);
 extern LocalSave g_Save;
@@ -63,11 +63,11 @@ inline float R3(const BattleHudView *s) { float r = 1.0f; if (!(g_Save.fCE0 <= 0
 extern "C" void func_08860F5C(BattleHudView *s)
 {
     if (s->f85C <= 0) return;
-    func_088BA9B8(s->f580);
+    FadeRect_Draw(s->f580);
     P3 p(0.0f, 0.0f, 0.0f);
     func_08858A1C(s, s->f840, s->f878);
     Layout *l = &s->l180;
-    func_088B76D0(l, D_08A2D6A4[4], &p);
+    Layout_ReadPartPos3(l, D_08A2D6A4[4], &p);
     LocalColor c = Layout_GetPartColor(l, D_08A2D6A4[4]);
     char name[0x100];
     sprintf(name, D_089B2044, g_Save.f88, g_Save.f94);
@@ -84,16 +84,16 @@ extern "C" void func_08860F5C(BattleHudView *s)
         if (s->f85C == 3) { Layout_SetPartNamed(l, D_08A285FC[3], r); Layout_ShowPartNamed(l, D_08A285FC[3], true); }
         else Layout_ShowPartNamed(l, D_08A285FC[3], false);
     } else Layout_ShowPart(l, D_08A2D6A4[3], false);
-    func_088B76D0(l, D_08A2D6A4[9], &p);
+    Layout_ReadPartPos3(l, D_08A2D6A4[9], &p);
     c = Layout_GetPartColor(l, D_08A2D6A4[9]);
     func_08856420(g_Save.fCE0, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 0);
-    func_088B76D0(l, D_08A2D6A4[10], &p);
+    Layout_ReadPartPos3(l, D_08A2D6A4[10], &p);
     c = Layout_GetPartColor(l, D_08A2D6A4[10]);
     func_08856420(s->f844, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 1);
-    func_088B76D0(l, D_08A2D6A4[7], &p);
+    Layout_ReadPartPos3(l, D_08A2D6A4[7], &p);
     c = Layout_GetPartColor(l, D_08A2D6A4[7]);
     func_08856614(g_Save.f70, (int)p.x, (int)p.y, (c.a << 24) | (c.b << 16) | (c.g << 8) | c.r, 0);
-    func_088B76D0(l, D_08A2D6A4[8], &p);
+    Layout_ReadPartPos3(l, D_08A2D6A4[8], &p);
     c = Layout_GetPartColor(l, D_08A2D6A4[8]);
     func_08856614(s->f848, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 1);
     if (s->f84C != -1 && s->f850 != -1) {
@@ -105,7 +105,7 @@ extern "C" void func_08860F5C(BattleHudView *s)
         Layout_ShowPart(l, 0x18, true);
         Layout_ShowPart(l, 0x19, true);
         Layout_SetPart(l, D_08A2D6A4[11], tex);
-        func_088B76D0(l, D_08A2D6A4[12], &p);
+        Layout_ReadPartPos3(l, D_08A2D6A4[12], &p);
         c = Layout_GetPartColor(l, D_08A2D6A4[12]);
         Text_Draw(p.x, p.y + 8.0f, 1.0f, 1.0f, 15, 15, buf, 0, (c.a << 24) | 0xFFFFFF, 0, 0x200000, 0, 13, 0, 0);
         if (D_08A286B4 == 0 && c.a >= 255) { int pp = 1; Sound_PlaySeIndex(g_Sound, 0x17, pp, 0, 0x7F, 0x40); D_08A286B4 = -1; }
@@ -146,7 +146,7 @@ extern "C" void func_08860F5C(BattleHudView *s)
         Layout_ShowPartNamed(l, D_08A285FC[35], false);
     }
     Layout_ShowPart(l, D_08A2D6A4[14], false);
-    func_088B76D0(l, D_08A2D6A4[14], &p);
+    Layout_ReadPartPos3(l, D_08A2D6A4[14], &p);
     c = Layout_GetPartColor(l, D_08A2D6A4[14]);
 float rate = R1(s) * 86.0f;
     func_088549D0((c.a << 24) | 0xFFF9C0, -1, 0, 0, 13, p.x, p.y, rate, 5.0f, 0.0f, 0.0f);
@@ -166,7 +166,7 @@ float rate = R1(s) * 86.0f;
         func_08858BE4(s, &st, 3);
     }
     if (s->f85C == 4 || s->f85C == 5) {
-        func_088B76D0(l, D_08A2D6A4[13], &p);
+        Layout_ReadPartPos3(l, D_08A2D6A4[13], &p);
         c = Layout_GetPartColor(l, D_08A2D6A4[13]);
     }
     Layout_Draw(l);

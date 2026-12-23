@@ -4,7 +4,7 @@ struct Layout;
 extern "C" {
 void TexBank_Load(const char *, int, int); void LayoutRes_Load(const char *, int, int); Layout *LayoutRes_Get(int, int);
 void Mob_MoveRootParts(Layout *, Vec3A *); void Mob_SetPartPriority(Layout *, int, int); void Mob_SetFrame(Layout *, int);
-int func_088BA314(Layout *, const char *); void func_088BA388(Layout *, const char *, int); void func_088BA22C(Layout *, const char *, int); void Mob_SetPartFlags(Layout *, int);
+int LayoutScript_GetPartPriorityNamed(Layout *, const char *); void LayoutScript_SetPartPriorityNamed(Layout *, const char *, int); void LayoutScript_ShowPartNamed(Layout *, const char *, int); void Mob_SetPartFlags(Layout *, int);
 void ResTable_Add(const char *, int); void ItemParam_Load(void); void MoveSelect_LoadAssets(void); void Select_LoadAssets(void);
 void FieldObj_LoadScript(const char *, int); void *MotionPak_Load(const char *, int); void *File_Load(const char *, int, int, int, int, int); void Sound_LoadBank(void *, int);
 extern void *D_08AF5E00[2]; extern int D_08AF5E08[1]; extern void *g_Sound;
@@ -65,9 +65,9 @@ extern "C" void func_08804058(void)
     Mob_SetFrame(LayoutRes_Get(0x35, 1), 0x120);
     Mob_SetFrame(LayoutRes_Get(0x25, 1), 0x10D);
     Layout *l = LayoutRes_Get(0x20, 1);
-    int frame = func_088BA314(l, D_089A76A0);
-    func_088BA388(LayoutRes_Get(0x20, 1), D_089A76A0, frame + 1);
-    func_088BA22C(LayoutRes_Get(0x20, 1), D_089A76A0, 0);
+    int frame = LayoutScript_GetPartPriorityNamed(l, D_089A76A0);
+    LayoutScript_SetPartPriorityNamed(LayoutRes_Get(0x20, 1), D_089A76A0, frame + 1);
+    LayoutScript_ShowPartNamed(LayoutRes_Get(0x20, 1), D_089A76A0, 0);
     l = LayoutRes_Get(0x34, 1);
     zero.x = 0.0f;
     zero.y = 0.0f;
