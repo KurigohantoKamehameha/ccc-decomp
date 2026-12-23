@@ -5,9 +5,9 @@ struct State { char p0[0x1C]; int f1C; char p20[8]; int f28; };
 struct Fld { char p0[0x74]; int f74; };
 extern "C" {
 extern Save g_Save; extern State g_GameState; extern const char D_089AF430[1], D_089AF438[1];
-float func_08826FE4(Actor *); float func_0882757C(Actor *); Actor *func_08808DFC(Actor *); int func_08821684(void); int func_088DBC54(int, int);
+float func_08826FE4(Actor *); float func_0882757C(Actor *); Actor *func_08808DFC(Actor *); int func_08821684(void); int FieldObj_CountByFlags(int, int);
 int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *func_089617B4(void); int func_08918F5C(void *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *func_08829A90(Actor *, float *, int, const char *); void *func_088DBA64(Vec3WA *, int, int, float *);
+void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *func_08829A90(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
 int func_0882171C(Actor *, int); int func_08805944(void); int func_088C119C(void); int func_0896AF14(int); int func_089682E8(void); int func_0881B9B0(Actor *); int Var_Get(int);
 int func_0896B6E4(void); int func_0896B8A0(void); Fld *Field_Get(void); void func_089682AC(int);
 }
@@ -56,11 +56,11 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     case 0x25: if (func_08821684() >= v) return 1; break;
     case 0x26: if (func_08821684() <= v) return 1; break;
     case 0x27: if (func_08821684() == v) return 1; break;
-    case 0x28: if (func_088DBC54(0x1000, 0x10020) > v) return 1; break;
-    case 0x29: if (func_088DBC54(0x1000, 0x10020) < v) return 1; break;
-    case 0x2A: if (func_088DBC54(0x1000, 0x10020) >= v) return 1; break;
-    case 0x2B: if (func_088DBC54(0x1000, 0x10020) <= v) return 1; break;
-    case 0x2C: if (func_088DBC54(0x1000, 0x10020) == v) return 1; break;
+    case 0x28: if (FieldObj_CountByFlags(0x1000, 0x10020) > v) return 1; break;
+    case 0x29: if (FieldObj_CountByFlags(0x1000, 0x10020) < v) return 1; break;
+    case 0x2A: if (FieldObj_CountByFlags(0x1000, 0x10020) >= v) return 1; break;
+    case 0x2B: if (FieldObj_CountByFlags(0x1000, 0x10020) <= v) return 1; break;
+    case 0x2C: if (FieldObj_CountByFlags(0x1000, 0x10020) == v) return 1; break;
     case 0x2D: if (Flag_Get(v)) return 1; break;
     case 0x2E: if (!Flag_Get(v)) return 1; break;
     case 0x2F: { Actor *t = Foe(s);
@@ -97,8 +97,8 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     case 0x3A: { Actor *t = Foe(s); if (!t) break; if (s->f3E4 - t->f3E4 == v) return 1; break; }
     case 0x3B: { float d; if (!func_08829A90(s, &d, -1, 0)) break; if (d >= v) return 1; break; }
     case 0x3C: { float d; if (!func_08829A90(s, &d, -1, 0)) break; if (d <= v) return 1; break; }
-    case 0x3D: { float d; if (!func_088DBA64(&s->position, 0x1000, 0x10020, &d)) break; if (d >= v) return 1; break; }
-    case 0x3E: { float d; if (!func_088DBA64(&s->position, 0x1000, 0x10020, &d)) break; if (d <= v) return 1; break; }
+    case 0x3D: { float d; if (!FieldObj_FindNearest(&s->position, 0x1000, 0x10020, &d)) break; if (d >= v) return 1; break; }
+    case 0x3E: { float d; if (!FieldObj_FindNearest(&s->position, 0x1000, 0x10020, &d)) break; if (d <= v) return 1; break; }
     case 0x3F: if (!s->firstLock) return 1; break;
     case 0x43: if (s->f4C & v) return 1; break;
     case 0x44: { Actor *t = s->partner; if (!t) break; if (t->f4C & v) return 1; break; }
@@ -116,7 +116,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     case 0x50: break;
     case 0x51: if (func_08805944() == v) return 1; break;
     case 0x52: if (g_Save.f68 == v) return 1; break;
-    case 0x53: if (func_088DBC54(0x1000, 0x1010020) == v) return 1; break;
+    case 0x53: if (FieldObj_CountByFlags(0x1000, 0x1010020) == v) return 1; break;
     case 0x54: if (g_Save.f78 == v) return 1; break;
     case 0x55: {
         float d;

@@ -8,7 +8,7 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088D9304(s32, s32);
+s32 Event_HasEffectFile(s32, s32);
 
 s32 func_0895A574(void *arg0) {
     s32 temp_v0;
@@ -19,7 +19,7 @@ s32 func_0895A574(void *arg0) {
     var_v0 = 0;
     if (temp_v0 != 0) {
         var_s0 = 0;
-        if (func_088D9304(temp_v0, *M2C_FIELD(arg0, s32 **, 8)) != 0) {
+        if (Event_HasEffectFile(temp_v0, *M2C_FIELD(arg0, s32 **, 8)) != 0) {
             var_s0 = 1;
         }
         var_v0 = var_s0;

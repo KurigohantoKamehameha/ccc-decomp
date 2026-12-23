@@ -16,7 +16,7 @@ extern void func_08808C24(Actor *, int);
 extern void func_088E3C5C(void *);
 extern void func_08813044(void *);
 extern void func_0880F730(void *);
-extern AssetOwner *func_088DB2E4(int);
+extern AssetOwner *AreaShape_FindById(int);
 extern void func_08808EE8(Actor *);
 extern void func_08808F14(Actor *);
 extern void func_08808D8C(Actor *);
@@ -31,7 +31,7 @@ extern void func_088F8384(CharacterModel *, int, void *);
 extern void func_0881EB14(CharacterData *, void *, int);
 extern void func_088F8344(CharacterModel *);
 extern void func_0881EB30(CharacterData *, void *);
-extern void func_088DD8A4(int, int);
+extern void FieldObj_LoadScript(int, int);
 extern void Script_Release(void *);
 extern void Actor_Dtor(Actor *, int);
 
@@ -55,7 +55,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
         func_0880F730(actor->f8D0);
     }
     if (actor->linkId != -1) {
-        AssetOwner *link = func_088DB2E4(actor->linkId);
+        AssetOwner *link = AreaShape_FindById(actor->linkId);
         if (link) link->owner = 0;
     }
     if (!actor->kind) func_08808EE8(actor);
@@ -92,7 +92,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     if (actor->attachment) func_0881EB30(entry, actor->attachment);
     if ((actor->settings->flags & 2) && full) {
         int channel = actor->f10 + 10;
-        if (channel < 32) func_088DD8A4(0, channel);
+        if (channel < 32) FieldObj_LoadScript(0, channel);
     }
     Script_Release(((char *)&actor->script));
     Actor_Dtor(actor, 3);

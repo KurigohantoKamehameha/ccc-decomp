@@ -14,7 +14,7 @@ void *memcpy(void *, const void *, unsigned int);
 unsigned int strlen(const char *);
 int strcmp(const char *, const char *);
 int sprintf(char *, const char *, ...);
-void func_088D7268(void *owner, EventName *entry, const char *name, unsigned char type, int value);
+void EventRes_SetName(void *owner, EventName *entry, const char *name, unsigned char type, int value);
 void Event_RequestPak(Mgr *m, const char *name, int value, unsigned char type, unsigned char load) {
     char buf[256];
     int i, j;
@@ -26,7 +26,7 @@ void Event_RequestPak(Mgr *m, const char *name, int value, unsigned char type, u
     }
     for (j = 0; j < 15; j++) {
         if (strlen(m->a[j].name) == 0) {
-            func_088D7268(m, &m->a[j], buf, type, value);
+            EventRes_SetName(m, &m->a[j], buf, type, value);
             if (load) Pak_Request(m->a[j].name, 4, -1, 0, 0); else Pak_Request(m->a[j].name, 0, -1, 0, 0);
             return;
         }

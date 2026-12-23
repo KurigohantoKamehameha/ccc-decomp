@@ -3,8 +3,8 @@ extern "C" char D_11F4004[];
 extern "C" char D_11F4005[];
 struct T;
 extern "C" struct T *g_Event;
-extern "C" void func_088D9988(struct T *, int);
+extern "C" void Event_Ctor(struct T *, int);
 extern "C" void func_088180B8(void);
 extern "C" void func_0895B1E8(void *);
 extern "C" void func_0895B1E8(void *);
-extern "C" void Event_Open(int a){ func_088180B8(); func_0895B1E8(D_11F4004); func_0895B1E8(D_11F4005); if (!g_Event) { struct T *r = 0; struct T *p = (struct T *)Mem_New(0x1D0); if (p) { func_088D9988(p, a); r = p; } g_Event = r;  } }
+extern "C" void Event_Open(int a){ func_088180B8(); func_0895B1E8(D_11F4004); func_0895B1E8(D_11F4005); if (!g_Event) { struct T *r = 0; struct T *p = (struct T *)Mem_New(0x1D0); if (p) { Event_Ctor(p, a); r = p; } g_Event = r;  } }

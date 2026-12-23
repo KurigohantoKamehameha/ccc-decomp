@@ -12,7 +12,7 @@ extern NamedEffect *func_0895B2E4(const char *, int);
 extern void func_0895B274(NamedEffect *);
 extern void func_08808DB8(Actor *);
 extern void func_08808CC4(Actor *);
-extern unsigned int *func_088DB334(Actor *);
+extern unsigned int *AreaShape_FindByActor(Actor *);
 
 void func_088217C8(const char *name, int enabled)
 {
@@ -28,12 +28,12 @@ void func_088217C8(const char *name, int enabled)
                 func_0895B274(effect);
         }
         func_08808DB8(actor);
-        unsigned int *flags = func_088DB334(actor);
+        unsigned int *flags = AreaShape_FindByActor(actor);
         if (flags) *flags |= 1;
     } else {
         if (!(actor->flags & 0x20)) return;
         func_08808CC4(actor);
-        unsigned int *flags = func_088DB334(actor);
+        unsigned int *flags = AreaShape_FindByActor(actor);
         if (flags) *flags &= ~1u;
     }
 }

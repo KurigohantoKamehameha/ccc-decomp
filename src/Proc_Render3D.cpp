@@ -16,7 +16,7 @@ void func_08817208(void *); void func_08817240(void *); void func_08817224(void 
 int func_08966F90(void); int func_08805724(void); void func_0880E1F0(Actor *); void func_0882282C(Actor *); void func_0880BB30(Actor *);
 int func_08826B4C(Actor *); int Chara_GetMaxHp(Actor *); int func_088270A0(Actor *); int Chara_GetHp(Actor *); int func_08829600(Actor *);
 void func_088C11D0(Vec4 *, float, int, int, int, int, int, int);
-void func_08961AC0(void); void func_088DD514(void); void func_088DD670(void); void func_08961A90(void); void func_088DD7D4(void); void func_08961A60(void);
+void func_08961AC0(void); void FieldObj_DrawFirst(void); void FieldObj_DrawNormal(void); void func_08961A90(void); void FieldObj_DrawLast(void); void func_08961A60(void);
 }
 inline void Callback(void (*fn)(void *), void *arg) { func_088E3674(1); Cmd *c = D_08B64DE0->cur; c->op = 0x1B; c->fn = (void *)fn; c->arg = arg; D_08B64DE0->cur++; D_08B64DE0->cur->op = 0; }
 extern "C" void Proc_Render3D(void)
@@ -80,9 +80,9 @@ extern "C" void Proc_Render3D(void)
         }
     }
     func_08961AC0();
-    func_088DD514();
-    func_088DD670();
+    FieldObj_DrawFirst();
+    FieldObj_DrawNormal();
     func_08961A90();
-    func_088DD7D4();
+    FieldObj_DrawLast();
     func_08961A60();
 }

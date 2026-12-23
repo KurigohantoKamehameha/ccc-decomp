@@ -37,12 +37,12 @@ int func_088E8A48(void (*)(void), int, int);
 void func_088EE3E4(void);
 void func_088EE404(void);
 float Actor_GetYaw(Actor *);
-int func_088DDECC(int);
+int FieldObj_IsEnabledId(int);
 int func_08805DB4(int);
-FieldObject *func_088DB8BC(unsigned, int);
+FieldObject *FieldObj_FindByFlags(unsigned, int);
 int func_08805D50(int);
 int func_08805EC8(int);
-int func_088DDCE8(int);
+int FieldObj_IsReliefId(int);
 int FieldObj_IsShinjiWallOrRoadblock(int);
 Actor *Actor_FindByKind(int);
 extern const char D_089BC348[1];
@@ -236,7 +236,7 @@ extern "C" void func_088C65FC(Map *map, Marks *marks, Vec3 *c, int field, int ra
     }
     if (marks) {
         for (i = 0; i < marks->n; i++) {
-            if (!func_088DDECC(marks->e[i].obj)) continue;
+            if (!FieldObj_IsEnabledId(marks->e[i].obj)) continue;
             Mark *e = &marks->e[i];
             float dx = (e->x - ox) * cell;
             float dy = (e->z - oz) * cell;
@@ -245,7 +245,7 @@ extern "C" void func_088C65FC(Map *map, Marks *marks, Vec3 *c, int field, int ra
             case 0: {
                 int state = func_08805DB4(e->id);
                 if (show || state) {
-                    FieldObject *obj = func_088DB8BC(0x1000, marks->e[i].obj);
+                    FieldObject *obj = FieldObj_FindByFlags(0x1000, marks->e[i].obj);
                     if (obj && !(obj->flags & 0x10000)) {
                         dx = SX(dx);
                         dy = SY(dy);
@@ -258,7 +258,7 @@ extern "C" void func_088C65FC(Map *map, Marks *marks, Vec3 *c, int field, int ra
             case 1: {
                 int state = func_08805D50(e->id);
                 if (show || state) {
-                    FieldObject *obj = func_088DB8BC(0x1000, marks->e[i].obj);
+                    FieldObject *obj = FieldObj_FindByFlags(0x1000, marks->e[i].obj);
                     if (obj && !(obj->flags & 0x10000)) {
                         float sx = SX(dx);
                         float sy = SY(dy);
@@ -297,7 +297,7 @@ extern "C" void func_088C65FC(Map *map, Marks *marks, Vec3 *c, int field, int ra
                 if (SaveBit_Get(area, gx, gz) && !func_08805EC8(marks->e[i].id)) {
                     dx = SX(dx);
                     dy = SY(dy);
-                    if (func_088DDCE8(marks->e[i].obj)) {
+                    if (FieldObj_IsReliefId(marks->e[i].obj)) {
                         int ang = (int)(marks->e[i].angle * 57.29578f);
                         for (int k = -2; k < 3; k++) {
                             if (ang == 0 || ang == 180) MARK(D_089BC38C, dx + (float)(k * tile), dy, marks->e[i].angle);

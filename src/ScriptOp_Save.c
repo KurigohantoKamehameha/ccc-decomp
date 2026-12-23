@@ -67,7 +67,7 @@ int func_0880747C();
 int func_08807AD8();
 int func_0881F828();
 int IfModel_ReleaseAllPacks();
-int func_088DB9D0();
+int FieldObj_DeleteByFlags();
 int func_0890D438();
 int *ScriptOp_Save(Script *s)
 {
@@ -77,7 +77,7 @@ int *ScriptOp_Save(Script *s)
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0:
         func_08805710(1);
-        func_088DB9D0(0x20000000);
+        FieldObj_DeleteByFlags(0x20000000);
         s->pc += 1;
         break;
     case 1:

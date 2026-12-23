@@ -71,7 +71,7 @@ int func_088BDB94(void);
 int func_088CB838(void);
 void func_0896A648(void);
 void func_0895857C(void);
-void func_088DB9D0(int);
+void FieldObj_DeleteByFlags(int);
 void func_088C0FF0(void);
 void *func_088939A8(void);
 void func_08893A0C(void *);
@@ -180,7 +180,7 @@ void func_08968A94(Field *s) {
                 g_GameState.flags = f & ~4;
                 v = 0;
                 if (s->f68 == 2 || s->f68 == 3) v = 0x20000000;
-                func_088DB9D0(v);
+                FieldObj_DeleteByFlags(v);
                 func_088C0FF0();
                 func_08893A0C(func_088939A8());
                 func_0884C75C(s->f160);

@@ -24,8 +24,8 @@ typedef struct Menu {
 } Menu;
 extern int D_08A27468;
 void func_08872004(void);
-void func_088DB264(void);
-void func_088DB688(void);
+void AreaShape_DeleteAll(void);
+void FieldObj_DeleteAll(void);
 void func_08965C94(void);
 void DungeonMenu_Unload(void);
 void func_088C4058(void);
@@ -41,7 +41,7 @@ void func_08961344(void);
 void func_08965CE8(void);
 void func_08965D20(void);
 void Script_Release(void *p);
-void func_088D93D0(void *e);
+void Event_RestoreActors(void *e);
 void func_08817F70(void);
 void func_08816E0C(void);
 void func_0881E170(void);
@@ -54,8 +54,8 @@ void FieldScene_Unload(Menu *m)
     void *e;
     int i;
     func_08872004();
-    func_088DB264();
-    func_088DB688();
+    AreaShape_DeleteAll();
+    FieldObj_DeleteAll();
     func_08965C94();
     DungeonMenu_Unload();
     func_088C4058();
@@ -74,7 +74,7 @@ void FieldScene_Unload(Menu *m)
     Script_Release(m->sub80);
     e = Event_Get();
     if (e != 0)
-        func_088D93D0(e);
+        Event_RestoreActors(e);
     func_08817F70();
     func_08816E0C();
     func_0881E170();

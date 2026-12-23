@@ -3,7 +3,7 @@
 typedef struct Ev { int busy; char pad4[0x1C0 - 4]; void *res; } Ev;
 extern char D_089BD79C[1];
 int sprintf(char *buf, const char *fmt, ...);
-int func_088D7638(void *res, int id);
+int EventRes_HasPakId(void *res, int id);
 void Event_RequestSakuraPak(Ev *e, int kind)
 {
     int id = -1;
@@ -17,7 +17,7 @@ void Event_RequestSakuraPak(Ev *e, int kind)
             id = Var_Get(0xD) + 0x59;
         else if (kind == 8)
             id = Var_Get(0xD) + 0x5D;
-        if (func_088D7638(e->res, id) == 0) {
+        if (EventRes_HasPakId(e->res, id) == 0) {
             Event_RequestPak(e->res, name, id, 0, 0);
             e->busy = 1;
         }

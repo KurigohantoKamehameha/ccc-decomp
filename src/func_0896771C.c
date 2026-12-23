@@ -3,7 +3,7 @@
 typedef unsigned int undefined4;
 undefined4 MainMenu_GetInstance(void);
 void func_0888B3C0(int param_1);
-void func_088D7D54(undefined4 param_1);
+void Event_Draw(undefined4 param_1);
 void RenderTask_DrawAll(int param_1);
 void func_089615D8(void);
 void func_0896771C(int param_1)
@@ -23,7 +23,7 @@ void func_0896771C(int param_1)
     else
     {
       uVar2 = Event_Get();
-      func_088D7D54(uVar2);
+      Event_Draw(uVar2);
       iVar1 = *((int *) (param_1 + 0x4c));
     }
     new_var = iVar1;

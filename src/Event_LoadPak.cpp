@@ -9,16 +9,16 @@ typedef struct EventMgr {
     char padDD[0x1C0 - 0xDD];
     void *f1C0;
 } EventMgr;
-void func_088D6908(void *, void *);
+void EventRes_ReplacePak(void *, void *);
 void func_088180B8(void);
-void func_088DAA68(void *, int, int);
+void EventRes_ReleaseById(void *, int, int);
 void Event_LoadPak(EventMgr *e, void *arg) {
     if (e->fDC != 0) {
-        func_088D6908(e->f1C0, arg);
+        EventRes_ReplacePak(e->f1C0, arg);
         e->fDC = 0;
     } else {
         func_088180B8();
-        func_088DAA68(e->f1C0, 0, 0);
+        EventRes_ReleaseById(e->f1C0, 0, 0);
         Event_ReleasePakById(e->f1C0, 0);
         Event_RequestPak(e->f1C0, arg, 0, 0, 0);
     }

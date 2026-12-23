@@ -24,7 +24,7 @@ void func_0895BB44(Shape *);
 void Script_PrepareSubAt(Scr *, int, int);
 void Script_UpdateSub(Scr *, int);
 int *func_0895BCA0(void); void func_0895BAAC(Shape *, int); void func_0895BB14(int);
-Shape *func_0895BAD4(Vec3A *); Obj *func_088DB374(Shape *); int func_0895BAFC(void); void Script_RunAt(Scr *, int); void func_0895BA90(void);
+Shape *func_0895BAD4(Vec3A *); Obj *AreaShape_FindByShape(Shape *); int func_0895BAFC(void); void Script_RunAt(Scr *, int); void func_0895BA90(void);
 int func_0895BB20(void); void *Field_Get(void); void func_08967D0C(void *); void func_0895BB2C(int); int func_0895BB78(void); void func_0895BB6C(int);
 }
 inline int Inside(Obj *o, Shape *s, const Vec3A *p) { const Vec3A *b = o->fC ? ((Vec3A *)&o->fC->position) : (Vec3A *)o->shape; return Shape_ContainsPoint(b, s, p); }
@@ -80,7 +80,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
         Shape *ar = func_0895BAD4(&tmp);
         if (ar)
         {
-            Obj *o = func_088DB374(ar);
+            Obj *o = AreaShape_FindByShape(ar);
             if (!o || !Inside(o, ar, &p))
             {
                 int e = func_0895BAFC();
@@ -198,7 +198,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
     Shape *ar = func_0895BB60();
     if (!ar)
         return;
-    Obj *o = func_088DB374(ar);
+    Obj *o = AreaShape_FindByShape(ar);
     if (o && Inside(o, ar, &p))
         return;
     int e = func_0895BB78();

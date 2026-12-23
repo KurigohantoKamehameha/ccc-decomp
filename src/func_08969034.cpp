@@ -31,7 +31,7 @@ int func_08822230(Actor *, Actor *);
 void func_088178F0(Actor *, int, int);
 int func_088337EC(int, int);
 int Event_Get(void);
-void func_088D7E04(int);
+void Event_StartLoad(int);
 void func_0882E114(Light *, float);
 void func_0882C544(Light *, float);
 void func_0882DF44(Light *);
@@ -193,7 +193,7 @@ void func_08969034(Self *self, unsigned char mode, int skip)
         g_GameState.flags |= 0x10;
         ev = Event_Get();
         if (ev) {
-            func_088D7E04(ev);
+            Event_StartLoad(ev);
             func_0895C238(0xFF000000, 0xFF000000, 1, 0);
         }
     } else {

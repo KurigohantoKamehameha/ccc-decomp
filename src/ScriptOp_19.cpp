@@ -71,7 +71,7 @@ extern "C" int func_088F65BC(void *, Vec3WA *, float, int, int, Vec3WA *, Vec3WA
 extern "C" int func_088F60A0(void *, Vec3WA *, Vec3WA *, int, Vec3WA *, Vec3WA *, int);
 extern "C" void *func_08961644(void);
 extern "C" int func_088F6ABC(void *, Vec3WA *, Vec3WA *, int, int, Vec3WA *, int, int, int);
-extern "C" Obj *func_088DBA64(Vec3WA *, int, int, int);
+extern "C" Obj *FieldObj_FindNearest(Vec3WA *, int, int, int);
 extern "C" void *func_08961778(void);
 extern "C" Vec3WA *func_088F5B60(void *, int);
 extern "C" void *func_089617B4(void);
@@ -405,7 +405,7 @@ extern "C" int *ScriptOp_19(Script *s)
         }
         case 10: {
             Obj *o;
-            o = func_088DBA64(&A->pos, 0x1000, 0x10020, 0);
+            o = FieldObj_FindNearest(&A->pos, 0x1000, 0x10020, 0);
             if (0 != o) {
                 pl->tgt = o->pos;
                 s->res2 = s->res = 1;
@@ -416,7 +416,7 @@ extern "C" int *ScriptOp_19(Script *s)
         }
         case 11: {
             Obj *o;
-            o = func_088DBA64(&A->pos, 0x8000000, 0, 0);
+            o = FieldObj_FindNearest(&A->pos, 0x8000000, 0, 0);
             if (o != 0) {
                 pl->tgt = o->pos;
                 s->res2 = s->res = 1;
@@ -529,7 +529,7 @@ extern "C" int *ScriptOp_19(Script *s)
         case 15: {
             Obj *o;
             o = 0;
-            o = func_088DBA64(&A->pos, 0x10000000, 0, 0);
+            o = FieldObj_FindNearest(&A->pos, 0x10000000, 0, 0);
             if (o != 0) {
                 pl->tgt = o->pos;
                 s->res2 = s->res = 1;

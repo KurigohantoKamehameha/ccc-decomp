@@ -22,7 +22,7 @@ void *func_08961778(void);
 void func_0880A128(Actor *, V3 *, float);
 Actor *func_0880A468(Actor *, float, float);
 void func_0882AE64(Actor *);
-void ScriptOp_SetActorLookTarget(Script *, int, int, int);
+void ScriptOp_PlayMotionOf(Script *, int, int, int);
 Spawn *func_088F5B60(void *, int);
 void Actor_SetRotY(Actor *, float);
 void func_0899FAD8(V3 *, float, float, float);
@@ -38,7 +38,7 @@ void Actor_SetHands(Actor *, int, int, int);
 void func_0880A838(Actor *, int, int, int);
 int func_089617B4(void);
 struct Ent { int f0; int f4; };
-Ent *func_088DB4C8(int);
+Ent *AreaShape_FindByGroup(int);
 int func_08918F5C(int, V3 *, int);
 void func_08814E60(int, int *);
 void func_0881FA14(Actor *, int);
@@ -48,7 +48,7 @@ void func_0880AFA0(Actor *, int);
 extern ActorMgr g_ActorMgr;
 void *func_088F5CA0(void *, int);
 struct Marker { char p[0xC]; Actor *actor; };
-Marker *func_088DB374(void *);
+Marker *AreaShape_FindByShape(void *);
 void Actor_ShowWeapon(Actor *, int, int);
 ANode *func_0899FCC4(void *);
 void func_0881B110(Actor *, float);
@@ -71,7 +71,7 @@ void func_088214DC(int, int, int);
 void func_08807764(Actor *);
 void *func_0895BB08(void);
 struct Pt { int f0; V3 *pos; };
-Pt *func_088DB2E4(void *);
+Pt *AreaShape_FindById(void *);
 void func_088269D0(Actor *, int);
 void func_0881F9C0(Actor *);
 void func_0880BA80(Actor *);
@@ -127,8 +127,8 @@ void Var_Set(int, int);
 void *Event_Get(void);
 void CharaPack_ResetBySecondaryId(int);
 void func_089A4CB8(Actor *, int);
-void func_088D9104(void *, int, int, int);
-void func_088D90E8(void *, Actor *);
+void Event_AddActorRestore(void *, int, int, int);
+void Event_AttachMotions(void *, Actor *);
 extern char D_08A1DD78[1];
 extern char D_08A1DD80[1];
 void func_0899FC80(V3 *, V3 *);
@@ -146,9 +146,9 @@ void Field_ReleaseMapResources(void);
 void Field_ReleaseSubMapPak(void);
 void *func_08961608(void);
 void Field_RequestSubMapPak(void *, int, int);
-void func_088D9BE0(int);
+void Event_RefreshCurrentPaks(int);
 int Field_IsSubMapPakReady(void);
-int func_088D9C18(void);
+int Event_IsCurrentNotLoading(void);
 void Field_LoadMapTextures(void *);
 void MyRoom_LoadAssets(void *);
 extern int D_08B2964C;
@@ -169,7 +169,7 @@ void func_088150FC(int, int);
 void func_0880BBC0(Actor *, float);
 void func_0882213C(Actor *, Actor *, int, int, float);
 struct Mark { char p[0x170]; V3 pos; };
-Mark *func_088DB760(int *, int);
+Mark *FieldObj_FindByName(int *, int);
 void Actor_SetRotation(Actor *, V3 *);
 extern char D_08A1DD88[1];
 extern char D_08A1DD90[1];
@@ -562,10 +562,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 22:
-        ScriptOp_SetActorLookTarget(s, 0, 1, 0);
+        ScriptOp_PlayMotionOf(s, 0, 1, 0);
         break;
     case 23:
-        ScriptOp_SetActorLookTarget(s, 1, 1, 0);
+        ScriptOp_PlayMotionOf(s, 1, 1, 0);
         break;
     case 24: {
         Actor *act = Actor_FindByName((const char *)(pc + 1));
@@ -644,7 +644,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         Actor *act = Actor_FindByName((const char *)s->pc);
         if (func_089617B4() && act) {
-            Ent *e = func_088DB4C8(*a);
+            Ent *e = AreaShape_FindByGroup(*a);
             if (e) {
                 V3 pos;
                 V3 *pk_pos = &pos;
@@ -798,7 +798,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             break;
         }
         Marker *m;
-        m = func_088DB374(p);
+        m = AreaShape_FindByShape(p);
         if (m) m->actor = act;
         Actor_GetPos(act, (V3 *)p);
         break;
@@ -1024,10 +1024,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 68:
-        ScriptOp_SetActorLookTarget(s, 0, 0, 0);
+        ScriptOp_PlayMotionOf(s, 0, 0, 0);
         break;
     case 69:
-        ScriptOp_SetActorLookTarget(s, 1, 0, 0);
+        ScriptOp_PlayMotionOf(s, 1, 0, 0);
         break;
     case 70: {
         s->pc = Script_ReadOpOperand(s, pc, &a);
@@ -1119,7 +1119,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOpOperand(s, pc, (int **)&t);
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        Pt *m = func_088DB2E4(func_0895BB08());
+        Pt *m = AreaShape_FindById(func_0895BB08());
         s->res = 0;
         s->res2 = 0;
         if (!m || !act) {
@@ -1339,16 +1339,16 @@ extern "C" int *ScriptOp_Chara(Script *s)
         func_0881F828(*a);
         break;
     case 98:
-        ScriptOp_SetActorLookTarget(s, 0, 1, 1);
+        ScriptOp_PlayMotionOf(s, 0, 1, 1);
         break;
     case 99:
-        ScriptOp_SetActorLookTarget(s, 1, 1, 1);
+        ScriptOp_PlayMotionOf(s, 1, 1, 1);
         break;
     case 100:
-        ScriptOp_SetActorLookTarget(s, 0, 0, 1);
+        ScriptOp_PlayMotionOf(s, 0, 0, 1);
         break;
     case 101:
-        ScriptOp_SetActorLookTarget(s, 1, 0, 1);
+        ScriptOp_PlayMotionOf(s, 1, 0, 1);
         break;
     case 102:
         func_08822284();
@@ -1918,8 +1918,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 func_089A4CB8(na, f1BCC);
                 evp = Event_Get();
                 if (evp) {
-                    if (e == 0) func_088D9104(evp, aid, zbx, by);
-                    func_088D90E8(evp, na);
+                    if (e == 0) Event_AddActorRestore(evp, aid, zbx, by);
+                    Event_AttachMotions(evp, na);
                 }
             }
         }
@@ -2008,12 +2008,12 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Field_ReleaseMapResources();
         Field_ReleaseSubMapPak();
         Field_RequestSubMapPak(func_08961608(), -1, zzzfld);
-        func_088D9BE0(zzzfld);
+        Event_RefreshCurrentPaks(zzzfld);
         break;
     }
     case 138:
         if (!Field_IsSubMapPakReady()) return 0;
-        if (!func_088D9C18()) return 0;
+        if (!Event_IsCurrentNotLoading()) return 0;
         s->pc += 1;
         break;
     case 139: {
@@ -2222,7 +2222,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int v = s->pc[1];
         float f = ((float *)s->pc)[2];
         s->pc += 3;
-        Mark *mk = func_088DB760(name2, v);
+        Mark *mk = FieldObj_FindByName(name2, v);
         if (act && mk) Actor_TurnTowardPosition(act, &mk->pos, f);
         break;
     }

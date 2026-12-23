@@ -46,7 +46,7 @@ void func_0880BBC0(Actor *, float); void *memset(void *, int, unsigned); void *m
 int func_088E1AAC(char *, int); Script *func_0898854C(void *, int, int, Script *(*)(Script *), int); Script *__vec_new(void *, int, int, Script *(*)(Script *)); int func_0896AF14(int);
 void func_0881B88C(Actor *, int); void func_08829348(Actor *, int, int, int); void func_0881788C(Actor *); int func_08817568(ActorSettings *, int); void Chara_LoadModelFiles(Data *, int, int, int, unsigned char);
 void func_0881E978(Data *, ActorModel *, char *, int); void func_088FCFEC(ActorModel *, float); void func_08809A18(Actor *, float); void func_088FDA80(ActorModel *, int); Shp *func_088F8278(ActorModel *, int, int);
-void func_0881E9E8(Data *, int, int *, char *, int, int); void func_088F8384(Shp *, int, int); int func_08804000(int); int func_0896B21C(void); void func_088DD8A4(char *, int); void func_0881EA74(Data *, int *, char *, int);
+void func_0881E9E8(Data *, int, int *, char *, int, int); void func_088F8384(Shp *, int, int); int func_08804000(int); int func_0896B21C(void); void FieldObj_LoadScript(char *, int); void func_0881EA74(Data *, int *, char *, int);
 void func_088F8398(Shp *, int); int Chara_LoadTextures(int, int, int, ActorModel *, int); int Shadow_Create(ActorModel *); void Vfpu_Mat4Identity(Mat *); void func_088FBCA8(ActorModel *); void func_088237E8(Actor *); void func_0881FCBC(Actor *, Actor *);
 int func_08821E40(int); void func_08808EB4(Actor *); int func_08815DF8(int); void func_08808E2C(Actor *, int); void Actor_SetHands(Actor *, int, int, int); void Model_ShowShape(ActorModel *, const char *, int); void Actor_ShowWeapon(Actor *, int, int);
 void Actor_ShowGlasses(Actor *, int); void func_0880AFA0(Actor *, int); void func_0880B0E8(Actor *, int); void func_088FCF98(ActorModel *, int, Mat *); void Actor_ShowCheek(Actor *, int); void func_0880B878(Actor *, int); int func_0896B0EC(void); void func_088FDAA4(ActorModel *, void *);
@@ -209,7 +209,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
             sprintf(path, D_089AF208, name);
         else
             sprintf(path, D_089AF21C, name);
-        func_088DD8A4(path, a->f10 + 10);
+        FieldObj_LoadScript(path, a->f10 + 10);
     }
     if (a->settings->flags & 4)
     {

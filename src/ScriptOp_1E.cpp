@@ -77,7 +77,7 @@ extern "C" int func_088F6ABC(void *a, Vec3WA *b, Vec3WA *c, int d, int e, Vec3WA
 extern "C" float Actor_GetYaw(Pl *p);
 extern "C" float func_08988F74(float f);
 extern "C" float func_08988E4C(float f);
-extern "C" Obj *func_088DB760(int *pc, int a);
+extern "C" Obj *FieldObj_FindByName(int *pc, int a);
 extern "C" Mdl *func_0895B300(int a);
 extern "C" Mdl *func_0895B31C(int a);
 extern "C" void func_08954C44(Mdl *m);
@@ -560,7 +560,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         int *p;
         int n;
         s->pc = Script_ReadOpOperand(s, pc, &a);
-        o = func_088DB760(s->pc, *a);
+        o = FieldObj_FindByName(s->pc, *a);
         pc = s->pc;
         n = strlen((const char *)pc) + 1;
         s->pc = pc + ((n + 3) & ~3) / 4;

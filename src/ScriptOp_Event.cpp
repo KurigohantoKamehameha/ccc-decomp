@@ -22,18 +22,18 @@ extern "C" void Event_Setup(int a);
 extern "C" int *Event_Get(void);
 extern "C" void Event_LoadPak(int *e, int *name);
 extern "C" void func_08805710(int a);
-extern "C" void func_088D8EE8(int *e);
-extern "C" int func_088D8F68(int *e);
-extern "C" void func_088D9018(int *e);
-extern "C" void func_088D8CD8(int *e, int a);
+extern "C" void Event_PlayModels(int *e);
+extern "C" int Event_AreModelsDone(int *e);
+extern "C" void Event_ReleaseModels(int *e);
+extern "C" void Event_PlayCamera(int *e, int a);
 extern "C" Actor *Actor_FindByName(int *name);
 extern "C" char *Chara_GetSlot(int a);
 extern "C" void CharaData_Find(int a);
 extern "C" int func_088F7EEC(char *b, int a);
 extern "C" void func_088F8384(Model *m, int a, int b);
 extern "C" void func_088F80EC(int a);
-extern "C" void func_088D8B50(int *e, int a);
-extern "C" void func_088D8C04(int *e, int a);
+extern "C" void Event_ShowPicture(int *e, int a);
+extern "C" void Event_HidePicture(int *e, int a);
 extern "C" void func_0881E6F4(int a, int b, int c);
 extern "C" void func_0881E7B0(int a);
 extern "C" void Event_FormatPakName(int *e, int a);
@@ -41,23 +41,23 @@ extern "C" void Event_RequestCharaPak(int *e, int a, int b, int c, int d);
 extern "C" void Event_RequestSakuraPak(int *e, int a);
 extern "C" void Actor_GetPos(Actor *a, Vec3A *p);
 extern "C" float func_08919B6C(Vec3A *a, Vec3A *b);
-extern "C" void func_088D8DE0(int *e, int a, Vec3A *p, float f);
-extern "C" void func_088D9098(int *e);
+extern "C" void Event_PlayCameraAt(int *e, int a, Vec3A *p, float f);
+extern "C" void Event_DisableActors(int *e);
 extern "C" int func_08820D2C(int *name);
-extern "C" void func_088D90B4(int *e, int a, int b);
+extern "C" void Event_AddActor(int *e, int a, int b);
 extern "C" void func_08817814(void);
 extern "C" int func_0895B290(int id);
 extern "C" Mdl *func_0895B2C8(int id, int i);
-extern "C" void func_088D8118(int *e, int a);
-extern "C" void func_088D84B0(int *e, int a);
-extern "C" void func_088D87AC(int *e, int a);
-extern "C" int func_088D8AF8(int *e);
-extern "C" void func_088D8CAC(int *e, int a);
-extern "C" void func_088D82AC(int *e, int a);
-extern "C" void func_088D8380(int *e, int a);
-extern "C" void func_088D9168(int *e, unsigned char a);
-extern "C" void func_088D9208(int *e);
-extern "C" void func_088D9174(int *e);
+extern "C" void Event_RequestServantExPak(int *e, int a);
+extern "C" void Event_ReloadServant(int *e, int a);
+extern "C" void Event_ReloadServantEx(int *e, int a);
+extern "C" int Event_LoadMapTextures(int *e);
+extern "C" void Event_SetPictureBlend(int *e, int a);
+extern "C" void Event_RequestPlayerPak(int *e, int a);
+extern "C" void Event_RequestServantPak(int *e, int a);
+extern "C" void Event_SetSkipSubs(int *e, unsigned char a);
+extern "C" void Event_ShowActors(int *e);
+extern "C" void Event_HideActors(int *e);
 extern "C" void func_088D92B4(int *e);
 #define SKIP_STR1() do { int n_; s->pc = (int *)((char *)s->pc + (((((n_ = strlen(s->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int))); } while (0)
 extern "C" int *ScriptOp_Event(Script *s)
@@ -102,25 +102,25 @@ extern "C" int *ScriptOp_Event(Script *s)
         break;
     case 4:
         e = Event_Get();
-        if (e) func_088D8EE8(e);
+        if (e) Event_PlayModels(e);
         s->pc += 1;
         break;
     case 5:
         e = Event_Get();
         if (e) {
-            if (!func_088D8F68(e)) return 0;
+            if (!Event_AreModelsDone(e)) return 0;
         }
         s->pc += 1;
         break;
     case 6:
         e = Event_Get();
-        if (e) func_088D9018(e);
+        if (e) Event_ReleaseModels(e);
         s->pc += 1;
         break;
     case 7: {
         v = s->pc[2];
         e = Event_Get();
-        if (e) func_088D8CD8(e, v);
+        if (e) Event_PlayCamera(e, v);
         s->pc += 3;
         break;
     }
@@ -154,14 +154,14 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 10: {
         v = s->pc[2];
         e = Event_Get();
-        if (e) func_088D8B50(e, v);
+        if (e) Event_ShowPicture(e, v);
         s->pc += 3;
         break;
     }
     case 11: {
         v = s->pc[2];
         e = Event_Get();
-        if (e) func_088D8C04(e, v);
+        if (e) Event_HidePicture(e, v);
         s->pc += 3;
         break;
     }
@@ -225,7 +225,7 @@ extern "C" int *ScriptOp_Event(Script *s)
                 fwd.x = 0.0f;
                 fwd.y = 0.0f;
                 fwd.z = 1.0f;
-                func_088D8DE0(e, v, &pos, func_08919B6C(&fwd, &dir));
+                Event_PlayCameraAt(e, v, &pos, func_08919B6C(&fwd, &dir));
             }
         }
         SKIP_STR1();
@@ -271,7 +271,7 @@ extern "C" int *ScriptOp_Event(Script *s)
         break;
     case 22:
         e = Event_Get();
-        if (e) func_088D9098(e);
+        if (e) Event_DisableActors(e);
         s->pc += 1;
         break;
     case 23: {
@@ -281,7 +281,7 @@ extern "C" int *ScriptOp_Event(Script *s)
         int v = s->pc[1];
         id = func_08820D2C(name);
         e = Event_Get();
-        if (e) func_088D90B4(e, id, v);
+        if (e) Event_AddActor(e, id, v);
         s->pc += 2;
         break;
     }
@@ -328,7 +328,7 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 27: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) func_088D8118(e, v);
+        if (e) Event_RequestServantExPak(e, v);
         s->pc += 2;
         break;
     }
@@ -347,21 +347,21 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 29: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) func_088D84B0(e, v);
+        if (e) Event_ReloadServant(e, v);
         s->pc += 2;
         break;
     }
     case 30: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) func_088D87AC(e, v);
+        if (e) Event_ReloadServantEx(e, v);
         s->pc += 2;
         break;
     }
     case 31:
         e = Event_Get();
         if (e) {
-            if (!func_088D8AF8(e)) return 0;
+            if (!Event_LoadMapTextures(e)) return 0;
             s->pc += 1;
         } else {
             s->pc += 1;
@@ -370,27 +370,27 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 32: {
         v = s->pc[2];
         e = Event_Get();
-        if (e) func_088D8CAC(e, v);
+        if (e) Event_SetPictureBlend(e, v);
         s->pc += 3;
         break;
     }
     case 33: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) func_088D82AC(e, v);
+        if (e) Event_RequestPlayerPak(e, v);
         s->pc += 2;
         break;
     }
     case 34: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) func_088D8380(e, v);
+        if (e) Event_RequestServantPak(e, v);
         s->pc += 2;
         break;
     }
     case 35:
         e = Event_Get();
-        if (e) func_088D9168(e, 1);
+        if (e) Event_SetSkipSubs(e, 1);
         s->pc += 1;
         break;
     case 36: {
@@ -403,8 +403,8 @@ extern "C" int *ScriptOp_Event(Script *s)
         v = s->pc[1];
         e = Event_Get();
         if (e) {
-            if (v == 0) func_088D9208(e);
-            else func_088D9174(e);
+            if (v == 0) Event_ShowActors(e);
+            else Event_HideActors(e);
         }
         s->pc += 2;
         break;

@@ -20,7 +20,7 @@ void func_0882BB00(void *a);
 void func_08967AF0(Field *f);
 void func_08965C08(int a);
 void func_08965CB0(void);
-int func_088DFB5C(int *name, int a, int b, int c, float f);
+int FieldModel_New(int *name, int a, int b, int c, float f);
 void func_08965C24(int a, int b);
 int func_088F5D04(int *name, int a);
 void func_08965C5C(int a, int b);
@@ -131,7 +131,7 @@ int *ScriptOp_Field(Script *s)
         int y = s->pc[2];
         int z = s->pc[6];
         s->pc += 7;
-        func_08965C24(func_088DFB5C(s->pc, y, (short)x, 0, 1.0f), z);
+        func_08965C24(FieldModel_New(s->pc, y, (short)x, 0, 1.0f), z);
         SKIP();
         break;
     }

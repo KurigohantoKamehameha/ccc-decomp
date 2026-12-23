@@ -120,8 +120,8 @@ extern "C" void func_08817E04(Pl *p, int a, int b);
 extern "C" void *func_0896173C(float f);
 extern "C" int func_088F60A0(void *a, Vec3WA *b, Vec3WA *c, int d, Vec3WA *e, Vec3WA *f, int g);
 extern "C" int func_08829CB8(Pl *p);
-extern "C" Hit *func_088DBA64(Vec3WA *p, int a, int b, int c);
-extern "C" int func_088DB59C(void *a, int b);
+extern "C" Hit *FieldObj_FindNearest(Vec3WA *p, int a, int b, int c);
+extern "C" int AreaShape_RemoveGroup(void *a, int b);
 extern "C" void func_0881BA84(Pl *p, int a, int b);
 extern "C" void func_0881BA5C(Pl *p);
 extern "C" void DungeonDamage_Show(Vec3WA *p, int a, int b, int c, int d);
@@ -606,9 +606,9 @@ extern "C" int *ScriptOp_Proc(Script *s)
         break;
     case 101:
         if (PL) {
-            Hit *h = func_088DBA64(&PL->pos, 0x1000, 0x10020, 0);
+            Hit *h = FieldObj_FindNearest(&PL->pos, 0x1000, 0x10020, 0);
             if (h) {
-                r = func_088DB59C(h->fE8, 1);
+                r = AreaShape_RemoveGroup(h->fE8, 1);
                 s->res = r;
                 s->res2 = r;
                 if (r) {

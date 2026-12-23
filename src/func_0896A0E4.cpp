@@ -43,7 +43,7 @@ struct Item {
 extern "C" {
 extern TreasureEntry *D_08A2B628;
 extern void *g_Sound;
-Obj *func_088DB2E4(int);
+Obj *AreaShape_FindById(int);
 void Money_Add(int);
 int func_08804890(int, int, int);
 int func_08969E98(int, int, int);
@@ -52,7 +52,7 @@ void func_08805CC0(int);
 void func_08805D0C(int);
 void Var_AddClamp(int, int, int, int);
 void func_08969DC4(int, int, int);
-void func_088DB2B4(Obj *);
+void AreaShape_Delete(Obj *);
 Actor *Actor_FindByKind(int);
 Equip *Equip_Find(int, int);
 Item *Item_Find(int, int);
@@ -66,7 +66,7 @@ inline void PlaySe(int id, bool flag = false) {
 extern "C" int func_0896A0E4(int unused, int a1) {
     Equip *eq = 0;
     TreasureEntry *tbl = D_08A2B628;
-    Obj *obj = func_088DB2E4(a1);
+    Obj *obj = AreaShape_FindById(a1);
     if (!tbl) return 0;
     int idx = obj->f04->f28 >> 16;
     if (idx == -1) return 0;
@@ -90,7 +90,7 @@ extern "C" int func_0896A0E4(int unused, int a1) {
     }
     func_08969DC4(e->f08, e->f0C, e->f10);
     obj->f08->fEC |= 0x40020;
-    func_088DB2B4(obj);
+    AreaShape_Delete(obj);
     Actor *act = Actor_FindByKind(0);
     eq = Equip_Find(e->f08, e->f0C);
     if (!e->f00) {

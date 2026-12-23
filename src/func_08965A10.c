@@ -2,7 +2,7 @@
 #include "game/protos.h"
 extern int D_08A2B5F8;
 extern int D_08A2B604;
-int func_088DE510();
+int FieldModel_Delete();
 void func_08965A10(void)
 {
   int iVar1;
@@ -18,7 +18,7 @@ void func_08965A10(void)
     {
       do
       {
-        func_088DE510(*((int **) (((int) D_08A2B5F8) + iVar1)));
+        FieldModel_Delete(*((int **) (((int) D_08A2B5F8) + iVar1)));
         iVar2 = iVar2 + 1;
         iVar1 = iVar1 + 4;
       }

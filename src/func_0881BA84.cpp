@@ -10,7 +10,7 @@ struct Random {
 struct Save { char p[0x24]; int f24; };
 extern "C" {
 extern Save g_Save;
-Actor *Actor_FindByKind(int); int func_0881C4E8(Actor *, int, int); int func_08821684(void); int func_088DBC54(int, int); int func_0882171C(Actor *, int);
+Actor *Actor_FindByKind(int); int func_0881C4E8(Actor *, int, int); int func_08821684(void); int FieldObj_CountByFlags(int, int); int func_0882171C(Actor *, int);
 void Flag_Set(int, int); int Flag_Get(int); void DungeonHud_PushLog(int, int, int, int, int); void func_088C0FF0(void); int Field_Get(void); void func_08967DF8(int);
 }
 inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
@@ -38,7 +38,7 @@ extern "C" void func_0881BA84(Actor *s, int *prog, int hold)
                         if (func_08821684()) { s->f340 = p[2]; done = 1; } else run = 0;
                         break;
                     case 1:
-                        if (func_088DBC54(0x1000, 0x10020)) { s->f340 = p[2]; done = 1; } else run = 0;
+                        if (FieldObj_CountByFlags(0x1000, 0x10020)) { s->f340 = p[2]; done = 1; } else run = 0;
                         break;
                     case 2: case 3: case 4: case 5: case 6: case 7:
                         if (func_0882171C(Foe(s), 0)) { s->f340 = p[2]; done = 1; } else run = 0;

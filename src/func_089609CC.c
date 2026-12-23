@@ -2,7 +2,7 @@ typedef struct X { char p[0x28]; int f28; unsigned int f2C; } X;
 typedef struct O { char p[0x80]; void *f80; } O;
 int func_088F5A70(void *);
 X *func_088F5B34(void *, int);
-void func_088DB238(X *);
+void AreaShape_Add(X *);
 void func_089609CC(O *o)
 {
     int n = func_088F5A70(o->f80);
@@ -11,6 +11,6 @@ void func_089609CC(O *o)
         X *x = func_088F5B34(o->f80, i);
         if (x->f2C & 0x840) continue;
         if ((short)(x->f28 & 0xFFFF) == -1) continue;
-        func_088DB238(x);
+        AreaShape_Add(x);
     }
 }

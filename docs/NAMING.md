@@ -21,7 +21,7 @@ code is on each side. "Unnamed fields" counts names such as `f1C`, once per file
 | Packet | Range (end not included) | Contents | Unnamed functions | Files with their own structs | Unnamed fields | Status |
 |---|---|---|---|---|---|---|
 | B1 | 088BD700-088D5C00 | Dungeon UI | 234 | 239 | 682 | |
-| B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | |
+| B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | in progress |
 | B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | |
 | B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | |
 | B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | in progress |

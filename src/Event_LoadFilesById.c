@@ -20,15 +20,15 @@ void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 int sprintf(char *, const char *, ...);
 void func_088E430C(char *, char *);
-void func_088D6AF0(Mgr *, File *, int);
-void func_088D6D7C(Mgr *, char *, int);
-void func_088D6E70(Mgr *, char *, int);
-void func_088D6F68(Mgr *, char *, int);
-void func_088D6B38(Mgr *, char *, int);
-void func_088D7010(Mgr *, char *, int);
-void func_088D70AC(Mgr *, char *, int);
-void func_088D7158(Mgr *, char *, int);
-void func_088D72FC(Mgr *, int, int, int);
+void EventRes_AddPak(Mgr *, File *, int);
+void EventRes_AddModel(Mgr *, char *, int);
+void EventRes_AddPicture(Mgr *, char *, int);
+void EventRes_AddTexture(Mgr *, char *, int);
+void EventRes_AddMotion(Mgr *, char *, int);
+void EventRes_AddEffectFile(Mgr *, char *, int);
+void EventRes_AddSoundBank(Mgr *, char *, int);
+void EventRes_AddCamBank(Mgr *, char *, int);
+void EventRes_AddActor(Mgr *, int, int, int);
 void Event_LoadFilesById(Mgr *m, int id)
 {
     char name[128];
@@ -51,34 +51,34 @@ void Event_LoadFilesById(Mgr *m, int id)
         key = m->b[i].f84;
         f = File_Load(path, 0, 0, -1, 0, 0);
         if (!f) continue;
-        func_088D6AF0(m, f, key);
+        EventRes_AddPak(m, f, key);
         c = f->cmds;
         for (j = 0; j < f->count; j++, c++) {
             if (!c) continue;
             switch (c->type) {
             case 0:
-                func_088D6D7C(m, c->data, key);
+                EventRes_AddModel(m, c->data, key);
                 break;
             case 2:
-                func_088D6E70(m, c->data, key);
+                EventRes_AddPicture(m, c->data, key);
                 break;
             case 1:
-                func_088D6F68(m, c->data, key);
+                EventRes_AddTexture(m, c->data, key);
                 break;
             case 3:
-                func_088D6B38(m, c->data, key);
+                EventRes_AddMotion(m, c->data, key);
                 break;
             case 4:
-                func_088D7010(m, c->data, key);
+                EventRes_AddEffectFile(m, c->data, key);
                 break;
             case 5:
-                if (g_Sound) func_088D70AC(m, c->data, key);
+                if (g_Sound) EventRes_AddSoundBank(m, c->data, key);
                 break;
             case 6:
-                func_088D7158(m, c->data, key);
+                EventRes_AddCamBank(m, c->data, key);
                 break;
             case 7:
-                if (m->ready) func_088D72FC(m, c->f40, c->f44, key);
+                if (m->ready) EventRes_AddActor(m, c->f40, c->f44, key);
                 break;
             }
         }

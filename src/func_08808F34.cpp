@@ -10,7 +10,7 @@ void Vfpu_Vec3Add(Vec3WA *, const void *, const void *);
 void Actor_SetPosVec(Actor *, const void *);
 float Actor_GetYaw(Actor *);
 void Actor_SetRotationVec(Actor *, const void *);
-N1 *func_088DB334(Actor *);
+N1 *AreaShape_FindByActor(Actor *);
 void func_08810EE0(void *);
 void func_08810ED4(void *);
 void func_08810E9C(void *);
@@ -57,7 +57,7 @@ void func_08808F34(Actor *s)
         }
     }
     float h = 3.0f;
-    N1 *q = func_088DB334(s);
+    N1 *q = AreaShape_FindByActor(s);
     if (q && q->n)
         h = q->n->h;
     if (((s->options & 1) && (s->options & ~1) == 0) || s->motion.f23C == 1)

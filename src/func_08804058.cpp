@@ -6,7 +6,7 @@ void TexBank_Load(const char *, int, int); void LayoutRes_Load(const char *, int
 void func_088E4E24(Layout *, Vec3A *); void func_088E4CD4(Layout *, int, int); void Mob_SetFrame(Layout *, int);
 int func_088BA314(Layout *, const char *); void func_088BA388(Layout *, const char *, int); void func_088BA22C(Layout *, const char *, int); void func_088E4B74(Layout *, int);
 void ResTable_Add(const char *, int); void ItemParam_Load(void); void MoveSelect_LoadAssets(void); void Select_LoadAssets(void);
-void func_088DD8A4(const char *, int); void *func_088F7EEC(const char *, int); void *File_Load(const char *, int, int, int, int, int); void Sound_LoadBank(void *, int);
+void FieldObj_LoadScript(const char *, int); void *func_088F7EEC(const char *, int); void *File_Load(const char *, int, int, int, int, int); void Sound_LoadBank(void *, int);
 extern void *D_08AF5E00[2]; extern int D_08AF5E08[1]; extern void *g_Sound;
 extern const char D_089A76A0[1];
 extern const char D_089A76A8[1];
@@ -85,7 +85,7 @@ extern "C" void func_08804058(void)
     ItemParam_Load();
     MoveSelect_LoadAssets();
     Select_LoadAssets();
-    func_088DD8A4(D_089A7814, 0);
+    FieldObj_LoadScript(D_089A7814, 0);
     for (int i = 0; i < 1; i++)
         D_08AF5E08[i] = 0;
     D_08AF5E00[0] = func_088F7EEC(D_089A7828, 0);

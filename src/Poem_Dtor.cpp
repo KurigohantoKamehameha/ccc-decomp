@@ -5,7 +5,7 @@ typedef struct Iface { void *vt; } Iface;
 inline void Iface_Dtor(Iface *i) { if (i) i->vt = D_08A2D498; }
 extern int D_08A29620;
 extern void Poem_Unload(void *);
-extern void func_088D9D70(void);
+extern void Event_ClearCurrentBusy(void);
 extern void func_088BA88C(void *, int);
 
 typedef struct S { char p0[0x44]; void *vt; Iface i; int pad4C; char m50[0xB0 - 0x50]; char mB0[0x110 - 0xB0]; char m110[4]; } S;
@@ -16,7 +16,7 @@ void Poem_Dtor(S *s, unsigned int flags)
         s->i.vt = D_08A2CF58;
         Poem_Unload(s);
         D_08A29620 = 0;
-        func_088D9D70();
+        Event_ClearCurrentBusy();
         func_088BA88C(s->m110, 2);
         Layout_Delete((int)(s->mB0), 2);
         Layout_Delete((int)(s->m50), 2);

@@ -10,11 +10,11 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088D9C48();
+s32 Ui_AreAllDone();
 M2C_UNK func_08967D0C(void *);
 
 void func_08967CB0(void *arg0) {
-    if (func_088D9C48() != 0) {
+    if (Ui_AreAllDone() != 0) {
         if ((g_Pad.btn[1].pressed == 0) & 0xFF) {
             M2C_FIELD(arg0, u8 *, 0x1F1) = (u8) (M2C_FIELD(arg0, u8 *, 0x1F1) == 0);
         }

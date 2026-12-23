@@ -11,7 +11,7 @@ void func_088F5ED8(void *);
 void func_088F5F18(void *);
 void func_08918E10(void *);
 int func_088F5A40(void *);
-void func_088DE510(void *);
+void FieldModel_Delete(void *);
 void Mem_FreeHeap3(void *);
 void File_Free(void *);
 void func_088F5A1C(void *);
@@ -73,7 +73,7 @@ extern "C" void func_08962110(Obj *o) {
     if (o->f84) { func_08918E10(o->f84); o->f84 = 0; }
     if (o->fC) {
         int n = func_088F5A40(o->fC->f8);
-        if (n > 0 && o->fC->items) for (int i = 0; i < n; i++) func_088DE510(o->fC->items[i]);
+        if (n > 0 && o->fC->items) for (int i = 0; i < n; i++) FieldModel_Delete(o->fC->items[i]);
         if (o->fC->items) { Mem_FreeHeap3(o->fC->items); o->fC->items = 0; }
         File_Free(o->fC);
         o->fC = 0;

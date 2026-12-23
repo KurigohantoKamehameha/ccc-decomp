@@ -45,17 +45,17 @@ extern "C" void func_08965D3C(int *pc, int a, int b, int c);
 extern "C" Field *Field_Get(void);
 extern "C" void func_08965D58(int *pc, int a, int b);
 extern "C" void *func_08965E10(int i);
-extern "C" void func_088DE38C(void *a, int b, int c);
+extern "C" void FieldModel_PlayAnim(void *a, int b, int c);
 extern "C" Pos *func_08961B3C(void);
 extern "C" Ent *func_089617F0(void);
 extern "C" Copy4 *func_088F5CA0(void *a, int b);
-extern "C" Shape *func_088DB374(Copy4 *a);
+extern "C" Shape *AreaShape_FindByShape(Copy4 *a);
 extern "C" void func_089685F4(int a);
 extern "C" void func_089681F8(void);
 extern "C" int func_0896A0E4(Script *s, int a);
 extern "C" ObjList *func_0896182C(void);
 extern "C" int func_088F5A40(void *a);
-extern "C" void func_088DE3F0(Named *o, int a, int b, int c, int d, int e, float f);
+extern "C" void FieldModel_SetMaterialColor(Named *o, int a, int b, int c, int d, int e, float f);
 extern "C" int func_08965E04(void);
 extern "C" void func_08965D7C(int i, int a, int b, int c, int d, int e, float f);
 extern "C" void func_08965D60(int i, int a);
@@ -282,7 +282,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 30:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        func_088DE38C(func_08965E10(*a), *b, *c);
+        FieldModel_PlayAnim(func_08965E10(*a), *b, *c);
         break;
     case 31: {
         Pos *p = func_08961B3C();
@@ -367,7 +367,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         if (d && (src = (Copy4 *)func_088F5B60(l, *b)) != 0) {
             Shape *sh;
             *d = *src;
-            sh = func_088DB374(d);
+            sh = AreaShape_FindByShape(d);
             if (sh) sh->fC = 0;
         }
         break;
@@ -419,7 +419,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
             for (j = 0; j < n; j++) {
                 if (lst[j] && lst[j]->f0 && strcmp(lst[j]->name, (const char *)(s->pc + 7)) == 0) {
                     int *p = s->pc;
-                    func_088DE3F0(lst[j], p[1], p[2], p[3], p[4], p[5], ((float *)p)[6]);
+                    FieldModel_SetMaterialColor(lst[j], p[1], p[2], p[3], p[4], p[5], ((float *)p)[6]);
                     break;
                 }
             }

@@ -18,7 +18,7 @@ extern Sv g_Save;
 float func_0890FB48(float, float);
 int func_089681BC(void);
 Ev *func_0895BAC8(void);
-Eo *func_088DB2E4(short);
+Eo *AreaShape_FindById(short);
 A *Actor_FindById(int);
 void func_0882025C(A *, V *);
 void func_0881182C(V *, const V *, const V *);
@@ -48,7 +48,7 @@ extern "C" void func_088123FC(O *o, const V *pos, const V *rot)
             Ev *e = func_0895BAC8();
             if (!e)
                 break;
-            Eo *q = func_088DB2E4(e->Id());
+            Eo *q = AreaShape_FindById(e->Id());
             if (!q)
                 break;
             if (!q->actor)

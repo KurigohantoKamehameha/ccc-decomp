@@ -8,12 +8,12 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 s32 atoi(s32);
-s32 func_088DEC34();
+s32 FieldObj_IsEnemyFlagObj();
 s32 strlen(M2C_UNK *);
 extern M2C_UNK D_089BDB7C;
 
 s32 FieldObj_IsEnemyFlag(s32 arg0) {
-    if (func_088DEC34() == 0) {
+    if (FieldObj_IsEnemyFlagObj() == 0) {
         return -1;
     }
     return atoi(arg0 + strlen(&D_089BDB7C) + 0x140);

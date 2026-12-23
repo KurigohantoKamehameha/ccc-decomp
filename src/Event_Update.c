@@ -14,13 +14,13 @@ typedef struct S {
 
 int Event_IsPakReady(S *);
 void Event_LoadFiles(void *);
-void func_088D9800(S *);
-void func_088D9388(S *);
+void Event_StartMotions(S *);
+void Event_PrepareScript(S *);
 Script *func_0896852C(void);
 void RenderTask_UpdateAll(Script *);
-void func_088D68B0(void *);
+void EventRes_ReleaseActors(void *);
 void func_0895B23C(void);
-void func_088D93D0(S *);
+void Event_RestoreActors(S *);
 void Event_Close(void);
 void Event_Update(S *s)
 {
@@ -33,12 +33,12 @@ void Event_Update(S *s)
     case 2:
         if (Event_IsPakReady(s)) {
             Event_LoadFiles(s->obj);
-            func_088D9800(s);
+            Event_StartMotions(s);
             s->st = 4;
         }
         break;
     case 3:
-        func_088D9388(s);
+        Event_PrepareScript(s);
         s->st = 4;
         break;
     case 4: {
@@ -62,9 +62,9 @@ void Event_Update(S *s)
     case 5:
         break;
     case 6:
-        func_088D68B0(s->obj);
+        EventRes_ReleaseActors(s->obj);
         func_0895B23C();
-        func_088D93D0(s);
+        Event_RestoreActors(s);
         Event_Close();
         break;
     }

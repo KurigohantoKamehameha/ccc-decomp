@@ -3,7 +3,7 @@ typedef unsigned int undefined4;
 extern int D_08A2B5F0;
 extern int D_08A2B5F4;
 extern int D_08A2B5FC;
-int func_088DE510();
+int FieldModel_Delete();
 void func_08965834(void)
 {
   int iVar1;
@@ -21,7 +21,7 @@ void func_08965834(void)
       }
       if ((*((int **) (D_08A2B5F0 + iVar1))) != ((int *) 0x0))
       {
-        func_088DE510(*((int **) (D_08A2B5F0 + iVar1)));
+        FieldModel_Delete(*((int **) (D_08A2B5F0 + iVar1)));
         *((undefined4 *) (D_08A2B5F0 + iVar1)) = 0;
       }
       iVar2 = iVar2 + 1;

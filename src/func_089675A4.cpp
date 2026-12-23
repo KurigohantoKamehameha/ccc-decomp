@@ -5,7 +5,7 @@ extern "C" int func_0893B0C4(void *);
 extern "C" void func_08816D48(void);
 extern "C" void func_0895843C(void);
 extern "C" void func_08959F04(void);
-extern "C" void func_088D9BC4(void);
+extern "C" void Event_CloseCurrent(void);
 extern "C" void func_089596B4(void);
 extern "C" void func_08966590(void);
 extern "C" void func_08961328(void);
@@ -24,7 +24,7 @@ extern "C" void func_089675A4(void)
         func_08816D48();
         func_0895843C();
         func_08959F04();
-        func_088D9BC4();
+        Event_CloseCurrent();
         func_089596B4();
         func_08966590();
         func_08961328();

@@ -4,7 +4,7 @@ extern "C" {
 typedef struct { char p[0xC]; Actor *actor; } Link;
 typedef struct { int f0; Actor *obj; char f8[0x20]; char name[0x28]; char pos[0x10], rot[0x10]; char p70[0xC]; int f7C; char p80[0x1C]; int f9C, fA0; char pA4[8]; unsigned char fAC, fAD; } E;
 extern int func_08821DD8(int);
-extern Link *func_088DB2E4(int);
+extern Link *AreaShape_FindById(int);
 extern void *Chara_GetSlot(int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned int strlen(const char *);
@@ -25,7 +25,7 @@ void func_088145B8(E *e)
         if (e->obj->id == 2)
             e->obj->flags &= ~0x100;
         if (e->obj->linkId != -1) {
-            l = func_088DB2E4(e->obj->linkId);
+            l = AreaShape_FindById(e->obj->linkId);
             if (l)
                 l->actor = e->obj;
         }

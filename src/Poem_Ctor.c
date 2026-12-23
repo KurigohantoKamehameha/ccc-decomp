@@ -9,7 +9,7 @@ extern int D_08A2CF20;
 extern int D_08A2CF58;
 int func_088BA844();
 int Poem_LoadAssets();
-int func_088D9D40();
+int Event_SetCurrentBusy();
 
 int Poem_Ctor(int param_1,undefined4 param_2)
 
@@ -32,7 +32,7 @@ int Poem_Ctor(int param_1,undefined4 param_2)
   *(undefined4 *)(param_1 + 0x164) = 0xffffffff;
   *(undefined1 *)(param_1 + 0x168) = 0;
   *(undefined1 *)(param_1 + 0x169) = 0;
-  func_088D9D40();
+  Event_SetCurrentBusy();
   uVar2 = 0;
   iVar1 = param_1;
   do {

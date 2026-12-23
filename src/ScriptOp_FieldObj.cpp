@@ -68,21 +68,21 @@ extern "C" unsigned int strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strstr(const char *, const char *);
 extern "C" void *memcpy(void *, const void *, unsigned int);
-extern "C" int func_088DD940(int, const char *, int *, int *);
+extern "C" int FieldObj_FindScriptEntry(int, const char *, int *, int *);
 extern "C" void *func_08961778(void);
 extern "C" int func_088F5A40(void *);
 extern "C" char *func_088F5A88(void *, int);
 extern "C" void **func_0896182C(void);
-extern "C" int func_088DE608(void *);
+extern "C" int FieldModel_AcquireInstance(void *);
 extern "C" FO *func_088E0174(int, int, int, Vec3WA *, Vec3WA *, Vec3WA *, int, int);
 extern "C" void func_08961680(FO *, int);
 extern "C" void FieldObj_IsBarrier(FO *);
 extern "C" void *func_08965E10(int);
-extern "C" void func_088DDA44(int *, int);
-extern "C" void func_088DDAF8(int *, int);
-extern "C" int func_088DFB5C(int *, int, int, int, float);
-extern "C" void func_088DE510(FO *);
-extern "C" void func_088DE764(FO *, int);
+extern "C" void FieldObj_SetFlagsByName(int *, int);
+extern "C" void FieldObj_ClearFlagsByName(int *, int);
+extern "C" int FieldModel_New(int *, int, int, int, float);
+extern "C" void FieldModel_Delete(FO *);
+extern "C" void FieldModel_ReleaseInstance(FO *, int);
 extern "C" void func_088FCFEC(R *, float);
 extern "C" void *Actor_FindByKind(int);
 extern "C" void Actor_GetPos(void *, Vec3WA *);
@@ -101,7 +101,7 @@ extern "C" void sceVfpuMatrix4RotY(Mat4A *, float, Mat4A *);
 extern "C" void func_088FBC30(R *);
 extern "C" void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 extern "C" Task *func_089566C4(int, int);
-extern "C" void *func_088DB3B4(FO *);
+extern "C" void *AreaShape_FindByFieldObj(FO *);
 extern "C" Ent *func_08969E8C(void);
 extern "C" int func_08805D50(int);
 extern "C" int func_08805DB4(int);
@@ -118,48 +118,48 @@ extern "C" float func_08988E4C(float);
 extern "C" void *Mem_New(int);
 extern "C" void func_088F91A8(void *, Vec3WA *, int, int, float);
 extern "C" void *func_08965C40(int);
-extern "C" int func_088DE69C(void *);
-extern "C" void func_088DE3F0(void *, int, int, int, int, int, float);
+extern "C" int FieldModel_NewInstance(void *);
+extern "C" void FieldModel_SetMaterialColor(void *, int, int, int, int, int, float);
 extern "C" void func_088E3C8C(void *);
 extern "C" void func_088E3D3C(void *);
 extern "C" void func_088E3D6C(void *);
-extern "C" void func_088DCE14(void);
-extern "C" void func_088DCF04(void);
+extern "C" void FieldObj_UpdateAll(void);
+extern "C" void FieldObj_UpdateManual(void);
 extern "C" void func_088DB928(int *, float);
 extern "C" void func_088DF5EC(FO *);
-extern "C" void func_088DF5F4(FO *);
+extern "C" void FieldObj_SetTakenFlag(FO *);
 extern "C" void func_0896173C(void);
 extern "C" int func_08965C78(int);
 extern "C" int func_08966004(int, int, Mat4A *);
 extern "C" void FieldObj_SetDoor(int, int);
 extern "C" void FieldObj_SetSwitch(int, int);
 extern "C" int FieldObj_IsRareTreasure(FO *);
-extern "C" void func_088DBCBC(int *, int, int);
+extern "C" void FieldObj_SetDisabled(int *, int, int);
 extern "C" void *BgField_Get(void);
 extern "C" void func_0896009C(void *);
-extern "C" void func_088DFED4(FO *);
-extern "C" FO *func_088DB760(int *, int);
-extern "C" void func_088DB844(int *, int, int);
+extern "C" void FieldObj_UpdateSinking(FO *);
+extern "C" FO *FieldObj_FindByName(int *, int);
+extern "C" void FieldObj_SetHidden(int *, int, int);
 extern "C" void FieldObj_ToggleChocolate(int, int);
 extern "C" void FieldObj_ToggleShieldLv1(int, int);
 extern "C" void FieldObj_ToggleShieldLv2(int, int);
 extern "C" void FieldObj_ToggleShieldLv3(int, int);
 extern "C" void FieldObj_ToggleRaniDoor(int, int);
 extern "C" void FieldObj_ToggleJinakoDoor(int, int);
-extern "C" void func_088DC8BC(int, int);
+extern "C" void FieldObj_SetHiddenById(int, int);
 extern "C" Task *func_08956708(int, int, void (*)(void));
 extern "C" void func_0895B1CC(void);
-extern "C" void func_088DC7EC(int, int);
+extern "C" void FieldObj_SetCheckpointActive(int, int);
 extern "C" float func_089078A0(void *);
 extern "C" void FieldObj_ToggleShield(int, int);
-extern "C" void func_088DF0B8(FO *);
-extern "C" void func_088DC9E8(void);
-extern "C" void func_088DC93C(void);
-extern "C" void func_088DE8A4(int *, int, int, int);
-extern "C" void func_088DE8E8(int *, int);
-extern "C" void func_088DCA94(int *, int, VA, int);
-extern "C" void func_088DCBA0(int *, int, VA);
-extern "C" FO *func_088DB704(int);
+extern "C" void FieldObj_UpdateFade(FO *);
+extern "C" void FieldObj_RestoreColorAll(void);
+extern "C" void FieldObj_DarkenAll(void);
+extern "C" void FieldObj_AttachToActor(int *, int, int, int);
+extern "C" void FieldObj_DetachFromActor(int *, int);
+extern "C" void FieldObj_MoveByName(int *, int, VA, int);
+extern "C" void FieldObj_SetPosByName(int *, int, VA);
+extern "C" FO *FieldObj_FindById(int);
 inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
 inline Vec4A Dir(const Vec4A &v) { Vec4A r; func_08998A9C(&r, &v); r.w = 0.0f; return r; }
 inline Vec4A Scaled(const Vec4A &v, float f) { Vec4A r; func_08998A2C(&r, &v, f); return r; }
@@ -199,7 +199,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         rot.z = p[5] * 0.017453292f;
         FO *o = 0;
         Vec3WA *ps = &sc;
-        if (func_088DD940(-1, (const char *)(p + 6), &au0, &au1)) {
+        if (FieldObj_FindScriptEntry(-1, (const char *)(p + 6), &au0, &au1)) {
             o = func_088E0174(g_FieldObjLists[*a], au0, au1, &pos, ps, &rot, 0, 0);
             strcpy(o->name, (char *)s->pc + 0x18);
         } else if (func_08961778()) {
@@ -211,7 +211,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             if (i != n) {
                 void **l = func_0896182C();
                 if (l && *l) {
-                    o = func_088E0174(g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0, func_088DE608(((void **)*l)[i]));
+                    o = func_088E0174(g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0, FieldModel_AcquireInstance(((void **)*l)[i]));
                     func_08961680(o, i);
                     strcpy(o->name, (char *)s->pc + 0x18);
                     FieldObj_IsBarrier(o);
@@ -254,8 +254,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         u0 = 0;
         void *e = func_08965E10(*b);
         if (e) {
-            func_088DD940(-1, (const char *)e + 4, &u0, &u1);
-            FO *f = func_088E0174(g_FieldObjLists[*a], u0, u1, &pos, ps, &rot, 0, func_088DE608(e));
+            FieldObj_FindScriptEntry(-1, (const char *)e + 4, &u0, &u1);
+            FO *f = func_088E0174(g_FieldObjLists[*a], u0, u1, &pos, ps, &rot, 0, FieldModel_AcquireInstance(e));
             if (f) strcpy(f->name, (const char *)e + 4);
             o = f;
         }
@@ -271,12 +271,12 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 7:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_088DDA44(s->pc, *a);
+        FieldObj_SetFlagsByName(s->pc, *a);
         SKIPSTR();
         break;
     case 8:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_088DDAF8(s->pc, *a);
+        FieldObj_ClearFlagsByName(s->pc, *a);
         SKIPSTR();
         break;
     case 9: {
@@ -287,25 +287,25 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 10: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        int r = func_088DFB5C(s->pc, *a, (short)*b, 0, 1.0f);
+        int r = FieldModel_New(s->pc, *a, (short)*b, 0, 1.0f);
         s->res2 = s->res = r;
         SKIPSTR();
         break;
     }
     case 11:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_088DE510(D_08B65670[G->fE4].list[*a]);
+        FieldModel_Delete(D_08B65670[G->fE4].list[*a]);
         break;
     case 12: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        int r = func_088DE608(D_08B65670[G->fE4].list[*a]);
+        int r = FieldModel_AcquireInstance(D_08B65670[G->fE4].list[*a]);
         s->res = r;
         s->res2 = r;
         break;
     }
     case 13:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_088DE764(D_08B65670[G->fE4].list[*a], *b);
+        FieldModel_ReleaseInstance(D_08B65670[G->fE4].list[*a], *b);
         break;
     case 14: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
@@ -416,7 +416,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 21: {
         s->res2 = s->res = 0;
-        void *e = func_088DB3B4(G);
+        void *e = AreaShape_FindByFieldObj(G);
         if (e) {
             Ent *t = func_08969E8C();
             if (t) {
@@ -589,7 +589,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 28: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        int r = func_088DE69C(func_08965C40(*a));
+        int r = FieldModel_NewInstance(func_08965C40(*a));
         s->res2 = s->res = r;
         break;
     }
@@ -597,7 +597,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         void *e = func_08965C40(*a);
         int *p = s->pc;
-        func_088DE3F0(e, p[0], p[1], p[2], p[3], p[4], ((float *)p)[5]);
+        FieldModel_SetMaterialColor(e, p[0], p[1], p[2], p[3], p[4], ((float *)p)[5]);
         s->pc += 6;
         break;
     }
@@ -616,8 +616,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         }
         break;
     case 33:
-        func_088DCE14();
-        func_088DCF04();
+        FieldObj_UpdateAll();
+        FieldObj_UpdateManual();
         s->pc += 1;
         break;
     case 34: {
@@ -632,7 +632,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         s->pc += 1;
         break;
     case 36:
-        func_088DF5F4(G);
+        FieldObj_SetTakenFlag(G);
         s->pc += 1;
         break;
     case 37: {
@@ -700,7 +700,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         break;
     case 44: {
         s->res2 = s->res = 0;
-        void *e = func_088DB3B4(G);
+        void *e = AreaShape_FindByFieldObj(G);
         int rare = FieldObj_IsRareTreasure(G);
         if (e) {
             Ent *t = func_08969E8C();
@@ -717,19 +717,19 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 45: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_088DBCBC(s->pc, *a, *b);
+        FieldObj_SetDisabled(s->pc, *a, *b);
         void *bg = BgField_Get();
         if (bg != 0) func_0896009C(bg);
         SKIPSTR();
         break;
     }
     case 46:
-        func_088DFED4(G);
+        FieldObj_UpdateSinking(G);
         s->pc += 1;
         break;
     case 47: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        FO *f = func_088DB760(s->pc, *a);
+        FO *f = FieldObj_FindByName(s->pc, *a);
         s->res2 = s->res = 0;
         if (f && (f->fEC & *b)) {
             s->res = 1;
@@ -741,7 +741,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 48:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_088DB844(s->pc, *a, *b);
+        FieldObj_SetHidden(s->pc, *a, *b);
         SKIPSTR();
         break;
     case 49:
@@ -803,7 +803,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         break;
     case 58:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_088DC8BC(*a, *b);
+        FieldObj_SetHiddenById(*a, *b);
         break;
     case 59: {
         int id = s->pc[2];
@@ -827,14 +827,14 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         break;
     }
     case 60:
-        func_088DC7EC(-1, s->pc[2]);
+        FieldObj_SetCheckpointActive(-1, s->pc[2]);
         s->pc += 3;
         break;
     case 61: {
         int id = s->pc[1];
         int on = s->pc[2];
         s->pc = s->pc + 3;
-        FO *f = func_088DB760(s->pc, id);
+        FO *f = FieldObj_FindByName(s->pc, id);
         if (f && f->f4C) {
             R *r = *f->f4C;
             if (r) {
@@ -849,7 +849,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int id = s->pc[1];
         float v = ((float *)s->pc)[2];
         s->pc = s->pc + 3;
-        FO *f = func_088DB760(s->pc, id);
+        FO *f = FieldObj_FindByName(s->pc, id);
         if (f && f->f4C) {
             R *r = *f->f4C;
             if (r) {
@@ -866,7 +866,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     case 63: {
         int id = s->pc[1];
         int on = s->pc[2];
-        FO *f = func_088DB760(s->pc + 3, id);
+        FO *f = FieldObj_FindByName(s->pc + 3, id);
         if (f) {
             if (on) f->fF0 &= ~1;
             else f->fF0 |= 1;
@@ -886,7 +886,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         float v1 = ((float *)s->pc)[3];
         float v2 = ((float *)s->pc)[4];
         int *name = s->pc + 5;
-        FO *f = func_088DB760(name, id);
+        FO *f = FieldObj_FindByName(name, id);
         if (f) {
             f->f1D0 = 0;
             f->f1D4 = n1;
@@ -904,13 +904,13 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 66:
         if (G) {
-            func_088DF0B8(G);
+            FieldObj_UpdateFade(G);
         }
         s->pc = s->pc + 1;
         break;
     case 67:
-        if (s->pc[1]) func_088DC93C();
-        else func_088DC9E8();
+        if (s->pc[1]) FieldObj_DarkenAll();
+        else FieldObj_RestoreColorAll();
         s->pc += 2;
         break;
     case 68: {
@@ -935,7 +935,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int y = q[2];
         int z = q[3];
         s->pc += 4;
-        func_088DE8A4((int *)name, x, y, z);
+        FieldObj_AttachToActor((int *)name, x, y, z);
         break;
     }
     case 70: {
@@ -945,7 +945,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int *q = s->pc;
         int x = q[1];
         s->pc += 2;
-        func_088DE8E8((int *)name, x);
+        FieldObj_DetachFromActor((int *)name, x);
         break;
     }
     case 71: {
@@ -959,7 +959,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         float z = ((float *)q)[4];
         int e = q[5];
         VA v(x, y, z);
-        func_088DCA94((int *)name, k, v, e);
+        FieldObj_MoveByName((int *)name, k, v, e);
         s->pc += 6;
         break;
     }
@@ -970,7 +970,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int *q = s->pc;
         int k = q[1];
         VA v(((float *)q)[2], ((float *)q)[3], ((float *)q)[4]);
-        func_088DCBA0((int *)name, k, v);
+        FieldObj_SetPosByName((int *)name, k, v);
         s->pc += 5;
         break;
     }
@@ -994,7 +994,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 74: {
         int id = s->pc[2];
-        FO *f = func_088DB704(s->pc[1]);
+        FO *f = FieldObj_FindById(s->pc[1]);
         if (f) {
             Task *t = func_08956708(id, 1, func_0895B1CC);
             if (t) {

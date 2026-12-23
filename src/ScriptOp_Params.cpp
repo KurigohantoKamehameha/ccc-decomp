@@ -75,7 +75,7 @@ extern "C" float Actor_GetYaw(void *a);
 extern "C" void func_088FCF98(void *a, int b, Mtx *m);
 extern "C" float func_08988F74(float f);
 extern "C" float func_08988E4C(float f);
-extern "C" Obj *func_088DB760(int *name, int a);
+extern "C" Obj *FieldObj_FindByName(int *name, int a);
 extern "C" void func_0882E1F0(Cam *c, float f);
 extern "C" void func_0882E20C(Cam *c, float f);
 extern "C" float *Actor_BackupPos(void *a);
@@ -427,7 +427,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         Obj *o;
         int *p;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        o = func_088DB760(s->pc + 2, *a);
+        o = FieldObj_FindByName(s->pc + 2, *a);
         if (o) {
             float ang = o->ang;
             Vec3WA v;
@@ -449,7 +449,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         Obj *o;
         int *p;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        o = func_088DB760(s->pc + 2, *a);
+        o = FieldObj_FindByName(s->pc + 2, *a);
         if (o) {
             float ang = o->ang;
             Vec3WA v;

@@ -46,7 +46,7 @@ struct Target {
 
 extern ActorMgr g_ActorMgr;
 extern FieldList *g_FieldObjLists[4];
-Target *func_088DB2E4(int);
+Target *AreaShape_FindById(int);
 
 void func_0895BB84(void) {
     Node *it;
@@ -54,7 +54,7 @@ void func_0895BB84(void) {
         for (it = g_ActorMgr.lists[i].Begin(); it != g_ActorMgr.lists[i].End(); it = it->next) {
             Actor *a = (Actor *)it->data;
             if (a->f24 != -1) {
-                Target *t = func_088DB2E4(a->f24);
+                Target *t = AreaShape_FindById(a->f24);
                 if (t) t->f0C = a;
             }
         }
@@ -63,7 +63,7 @@ void func_0895BB84(void) {
         for (it = g_FieldObjLists[j]->list.Begin(); it != g_FieldObjLists[j]->list.End(); it = it->next) {
             FieldObj *o = (FieldObj *)it->data;
             if (o->fF4 != -1) {
-                Target *t = func_088DB2E4(o->fF4);
+                Target *t = AreaShape_FindById(o->fF4);
                 if (t) t->f08 = o;
             }
         }

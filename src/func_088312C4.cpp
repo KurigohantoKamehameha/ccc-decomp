@@ -8,7 +8,7 @@ struct Sv { char pad0[0x50]; int f50; };
 struct Pd { char pad0[0x3C]; int f3C; char pad40[0x4]; int f44; };
 struct Tm { char pad0[0xC]; float fC; };
 extern "C" { void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *); float Vfpu_Sqrtf(float);
-Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, V *); float Actor_GetYaw(Actor *); float *func_089683F0(int, int *); int func_08919BB0(V *, V *, V *, V *); int func_08805724(void); float func_08919A74(float, float); float func_08999470(float); float func_08999448(float); void *func_08961644(void); void *func_0896173C(void); int func_088F6ABC(void *, V *, V *, int, int, V *, int, int, int); int func_088F60A0(void *, V *, V *, int, V *, V *, int); int func_088DDBAC(V *, V *, V *, V *); void func_088FCF98(int *, int, Mat4A *); double fabs(double);
+Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, V *); float Actor_GetYaw(Actor *); float *func_089683F0(int, int *); int func_08919BB0(V *, V *, V *, V *); int func_08805724(void); float func_08919A74(float, float); float func_08999470(float); float func_08999448(float); void *func_08961644(void); void *func_0896173C(void); int func_088F6ABC(void *, V *, V *, int, int, V *, int, int, int); int func_088F60A0(void *, V *, V *, int, V *, V *, int); int FieldObj_RayCast(V *, V *, V *, V *); void func_088FCF98(int *, int, Mat4A *); double fabs(double);
 extern Gs g_GameState; extern Sv g_Save; extern Pd g_Pad; extern Tm *D_08B64370; extern const double D_089B0360, D_089B0368; }
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
@@ -156,7 +156,7 @@ extern "C" void func_088312C4(Cam *s)
         eye = n;
         if (func_08961644() && (g_GameState.f4 & 0x40)) {
             V o2, o1;
-            if (func_088F60A0(func_0896173C(), &at, &eye, 4, &o1, &o2, 0) || func_088DDBAC(&at, &eye, &o1, &o2)) {
+            if (func_088F60A0(func_0896173C(), &at, &eye, 4, &o1, &o2, 0) || FieldObj_RayCast(&at, &eye, &o1, &o2)) {
                 Copy(eye, o1);
                 k = 1.0f;
                 V df = eye - at;

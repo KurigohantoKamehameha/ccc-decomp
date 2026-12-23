@@ -62,7 +62,7 @@ def apply(pairs):
         if t != s:
             open(full, 'w').write(t)
     matches.save(rows)
-    extra = [os.path.join(ROOT, 'symbols', 'modules.tsv'), os.path.join(ROOT, 'symbols', 'jp.txt')]
+    extra = [os.path.join(ROOT, 'symbols', 'modules.tsv'), os.path.join(ROOT, 'symbols', 'merged_funcs.txt'), os.path.join(ROOT, 'symbols', 'jp.txt')]
     for d, _, fs in os.walk(os.path.join(ROOT, 'include')):
         extra += [os.path.join(d, f) for f in fs if f.endswith(('.h', '.hpp'))]
     for full in extra:

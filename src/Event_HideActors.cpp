@@ -1,0 +1,41 @@
+#define NULL 0
+typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
+typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
+typedef long long s64; typedef unsigned long long u64;
+
+typedef s32 M2C_UNK;
+
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *func_08820C68(s32);
+s32 func_088215DC(M2C_UNK);
+s32 func_08821E64(s32);
+M2C_UNK Event_AddHiddenActor(s32, void *);
+
+void Event_HideActors(s32 arg0) {
+    s32 temp_a0;
+    s32 var_s2;
+    void *temp_v0;
+
+    var_s2 = 0;
+loop_1:
+    if (var_s2 < func_088215DC(-1)) {
+        temp_v0 = func_08820C68(var_s2);
+        if ((temp_v0 != NULL) && (func_08821E64(M2C_FIELD(temp_v0, s32 *, 0x14)) != 0)) {
+            temp_a0 = M2C_FIELD(temp_v0, s32 *, 0x40);
+            if (!(temp_a0 & 0x4000)) {
+                M2C_FIELD(temp_v0, s32 *, 0x40) = (s32) (temp_a0 | 0x4000);
+                Event_AddHiddenActor(arg0, temp_v0);
+            }
+        }
+        var_s2 += 1;
+        goto loop_1;
+    }
+}
+
+#ifdef __cplusplus
+}
+#endif

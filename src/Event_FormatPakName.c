@@ -4,7 +4,7 @@
 typedef struct Ev { int busy; char pad4[0x1C0 - 4]; void *res; } Ev;
 extern char D_089BD774[1], D_089BD788[1];
 int sprintf(char *buf, const char *fmt, ...);
-int func_088D7638(void *res, int id);
+int EventRes_HasPakId(void *res, int id);
 void Event_FormatPakName(Ev *e, int kind)
 {
     int id = -1;
@@ -28,7 +28,7 @@ void Event_FormatPakName(Ev *e, int kind)
             else if (kind == 8)
                 id = g_Save.fC + 0x15;
         }
-        if (func_088D7638(e->res, id) == 0) {
+        if (EventRes_HasPakId(e->res, id) == 0) {
             Event_RequestPak(e->res, name, id, 0, 0);
             e->busy = 1;
         }

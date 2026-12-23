@@ -4,10 +4,10 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 extern int g_Event;
-void func_088D6014(int param_1,uint param_2);
+void EventRes_Dtor(int param_1,uint param_2);
 void Event_ReleaseAllPaks(char *param_1);
-void func_088D9A74(int param_1,uint param_2);
-void func_088DA618(int param_1,char param_2);
+void Event_Dtor(int param_1,uint param_2);
+void EventRes_ReleaseAll(int param_1,char param_2);
 void Script_Release(uint *param_1);
 void func_0895B23C(void);
 
@@ -16,14 +16,14 @@ void Event_Close(void)
 {
   if (g_Event != 0) {
     func_0895B23C();
-    func_088DA618(*(undefined4 *)(g_Event + 0x1c0),0);
+    EventRes_ReleaseAll(*(undefined4 *)(g_Event + 0x1c0),0);
     Event_ReleaseAllPaks(*(undefined4 *)(g_Event + 0x1c0));
     if (*(int *)(g_Event + 0x1c0) != 0) {
-      func_088D6014(*(int *)(g_Event + 0x1c0),3);
+      EventRes_Dtor(*(int *)(g_Event + 0x1c0),3);
       *(undefined4 *)(g_Event + 0x1c0) = 0;
     }
     Script_Release(g_Event + 0xe0);
-    func_088D9A74(g_Event,3);
+    Event_Dtor(g_Event,3);
     g_Event = 0;
   }
   return;

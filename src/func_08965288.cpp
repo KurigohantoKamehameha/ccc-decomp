@@ -4,7 +4,7 @@ struct Mdl { int f0; char p[320]; unsigned char f144; };
 struct Obj { Mdl *f0; char name[1164]; int f490, f494, f498; };
 struct Map { Obj **objs; void *grid; void *res; };
 struct Fld { int f0, f4, f8; Map *map; void *f10; void *f14; char p[416 - 24]; int f1A0; };
-extern "C" { extern const char D_08A2018C[], D_08A20194[], D_08A201A8[], D_08A201B0[], D_08A201C0[], D_08A201C8[], D_08A201D8[]; int func_088F5A40(void *); void *Mem_NewArray(unsigned); char *func_088F5A88(void *, int); int func_088F5AB0(void *, int); short func_088F5ADC(void *, int); void Path_StripExt(const char *, char *); int sprintf(char *, const char *, ...); char *strstr(const char *, const char *); Obj *func_088DFB5C(char *, int, short, unsigned, float); void func_089066AC(Mdl *); char *strcpy(char *, const char *); int atoi(const char *); void *__vec_new(int, int, int, void (*)(void)); void func_089A5B0C(void); void func_0895EBD4(Fld *); void func_08963640(Fld *, Vec3WA *, float); }
+extern "C" { extern const char D_08A2018C[], D_08A20194[], D_08A201A8[], D_08A201B0[], D_08A201C0[], D_08A201C8[], D_08A201D8[]; int func_088F5A40(void *); void *Mem_NewArray(unsigned); char *func_088F5A88(void *, int); int func_088F5AB0(void *, int); short func_088F5ADC(void *, int); void Path_StripExt(const char *, char *); int sprintf(char *, const char *, ...); char *strstr(const char *, const char *); Obj *FieldModel_New(char *, int, short, unsigned, float); void func_089066AC(Mdl *); char *strcpy(char *, const char *); int atoi(const char *); void *__vec_new(int, int, int, void (*)(void)); void func_089A5B0C(void); void func_0895EBD4(Fld *); void func_08963640(Fld *, Vec3WA *, float); }
 inline void Setup(Mdl *m, int v) { m->f144 = v; m->f0 |= 0x40; }
 extern "C" void func_08965288(Fld *o, const char *dir)
 {
@@ -28,7 +28,7 @@ extern "C" void func_08965288(Fld *o, const char *dir)
             if (strstr(nm, D_08A201C0)) {
                 int add = 0;
                 if (strstr(nm, D_08A201C8)) { fl |= 2; add = 2; }
-                objs[i] = func_088DFB5C(path, cnt, fl, 0x110, 0.1f);
+                objs[i] = FieldModel_New(path, cnt, fl, 0x110, 0.1f);
                 Setup((objs[i])->f0, 0x19);
                 func_089066AC((objs[i])->f0);
                 (objs[i])->f498 |= add;
@@ -53,13 +53,13 @@ extern "C" void func_08965288(Fld *o, const char *dir)
                     }
                 }
             } else if (strstr(nm, D_08A201D8)) {
-                objs[i] = func_088DFB5C(path, cnt, fl, 0x10, 0.1f);
+                objs[i] = FieldModel_New(path, cnt, fl, 0x10, 0.1f);
                 Setup((objs[i])->f0, 0xFF);
                 (objs[i])->f498 |= 1;
                 (objs[i])->f490 = 2;
                 strcpy((objs[i])->name, nm);
             } else {
-                objs[i] = func_088DFB5C(path, cnt, fl, 0, 0.1f);
+                objs[i] = FieldModel_New(path, cnt, fl, 0, 0.1f);
                 strcpy((objs[i])->name, nm);
             }
             Obj *b = objs[i];

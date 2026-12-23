@@ -7,8 +7,8 @@ struct State { int f0, f4; char p8[0x14]; int f1C; };
 struct Cam { char p[0x330]; Vec3WA f330, f340; char p350[0x6C]; int f3BC; };
 extern "C" {
 extern Group g_ActorMgr[4]; extern State g_GameState; extern Cam *D_08A27468; extern int D_08A29758; extern const double D_089AF150;
-bool CharaRes_AllReady(void); void func_088DCE14(void); void func_0881644C(void); void func_08816138(void); int func_08805724(void);
-void func_0882AE64(Actor *); void func_088DF6C4(Actor *); void func_088DD20C(void); void func_088DCFEC(void); void func_08817134(void);
+bool CharaRes_AllReady(void); void FieldObj_UpdateAll(void); void func_0881644C(void); void func_08816138(void); int func_08805724(void);
+void func_0882AE64(Actor *); void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void); void func_08817134(void);
 Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void func_088F9B14(void); void func_088F9B9C(void); void func_0880AA50(Actor *);
 int Event_Get(void); float func_0880A86C(Actor *); void func_088F8880(void *, int); void func_0880970C(Actor *); void func_0881FE50(Actor *, int);
 int Field_HasFlag(int); void func_0880C6C8(Actor *, int); void func_0880B108(Actor *); void func_088E3C8C(ActorSlot *); int func_089616C4(void);
@@ -24,7 +24,7 @@ extern "C" void Proc_UpdateCollisions(void)
     if (!CharaRes_AllReady()) return;
     int i; Node *h, *n;
     Actor *a;
-    func_088DCE14(); func_0881644C(); func_08816138();
+    FieldObj_UpdateAll(); func_0881644C(); func_08816138();
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].head;
         for (n = h->next; n != h; n = n->next) {
@@ -33,10 +33,10 @@ extern "C" void Proc_UpdateCollisions(void)
             if (!(g_GameState.f4 & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !func_08805724()) continue; }
             else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
             if (!(a->flags & 0x1000) && a->f70 == 5) continue;
-            func_0882AE64(a); func_088DF6C4(a);
+            func_0882AE64(a); FieldObj_CollideActor(a);
         }
     }
-    func_088DD20C(); func_088DCFEC(); func_08817134();
+    FieldObj_CollidePairs(); FieldObj_CollideActors(); func_08817134();
     Vec3WA t, pos, center, look; Vec3WA *pt = &t;
     { t.x = D_08A27468->f340.x; t.y = D_08A27468->f340.y; t.z = D_08A27468->f340.z; look = t; }
     Actor *p = Actor_FindByKind(D_08A27468->f3BC);
