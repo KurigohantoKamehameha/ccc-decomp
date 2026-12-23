@@ -945,3 +945,8 @@ Functions that are a few instructions off are good jobs for the permuter: see to
   when they go through the same pointer, and every struct copy makes its own.
 - Allocator priority of a pointer inside a loop counts its uses after copy propagation: reading a field through a pointer and
   copying the struct through the same pointer are two uses, four field reads through one reference are one.
+- Library near misses: `_pure_error_` needs `-g` (SNC keeps the unreachable epilogue after an endless loop only with debug info).
+  In GCC code a `long long` return tested against 0 gives `or v0, v0, v1`; reading two fields into locals before a compound condition
+  changes the load order (func_0899E7B0); reusing one variable for every step changes the saved registers (func_08974D40).
+  func_08984B14 only matches with `-fforce-addr`. func_0897C868 is still open: with `-O2 -mtune=r4000` and a likely call branch only the
+  order of `li`/`sb` and the stack saves differs (3 instructions).
