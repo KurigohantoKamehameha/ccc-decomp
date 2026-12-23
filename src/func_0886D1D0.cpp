@@ -21,7 +21,7 @@ void func_088272C4(Chara *, int);
 void Sound_StopVoice(Snd *, int, int);
 }
 struct Chan { char p[0x20]; int f20; };
-inline void FadeBgm(Battle *b, int n) { Snd *snd = g_Sound; Chan *c = (Chan *)((char *)snd + 4); if (c->f20 != b->f320) { Sound_StopVoice(snd, 0, n); b->f420 = true; b->f424 = n; } }
+inline void FadeBgm(Battle *b, int n) { Snd *snd = g_Sound; Chan *c = (Chan *)((char *)snd + 4); if (c->f20 != b->track) { Sound_StopVoice(snd, 0, n); b->trackPending = true; b->f424 = n; } }
 inline bool HasAt(EffectGroup *g, int i, int j) { int word, bit; Flag_Split(j, &word, &bit); return (g[i].flags[word] & (1 << bit)) != 0; }
 extern "C" void func_0886D1D0(BattleUnitView *u, bool side)
 {

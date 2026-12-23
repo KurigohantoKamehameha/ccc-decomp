@@ -2,7 +2,7 @@
 #include "game/battle.h"
 struct BattleUnitView : BattleUnit {
     bool Has(unsigned int m) const { return (f140 & m) != 0; }
-    void Fold() { int d = f13C; f13C = 0; f120 += d; }
+    void Fold() { int d = turnDamage; turnDamage = 0; totalDamage += d; }
 };
 extern "C" { int func_08826B4C(Actor *); void *memset(void *, int, int); int rand(void); void func_0884E00C(Battle *, int); }
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } bool Roll(int p) { return Next() % 100 <= p; } };
@@ -33,11 +33,11 @@ extern "C" void func_088352CC(Battle *b)
         b->side[i].f4C = 6;
         b->side[i].f50 = 0;
         b->side[i].fB8 = 0;
-        b->side[i].fFC = -1;
+        b->side[i].supportKind = -1;
         b->side[i].f100 = -1;
         b->side[i].f104 = -1;
-        b->side[i].f108 = -1;
-        b->side[i].fF8 = -1;
+        b->side[i].supportSkill = -1;
+        b->side[i].supportAction = -1;
     }
     for (int i = 0; i < 4; i++) {
         BattleUnitView *u = (BattleUnitView *)l.At(i);

@@ -1,7 +1,7 @@
 #define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 struct BattleUnitView : BattleUnit {
-    void Ad(int n) { f120 += n; }
+    void Ad(int n) { totalDamage += n; }
     bool Sv() const { return Id() == 0x11 || Id() == 0x13 || Id() == 0x12 || Id() == 0x14; }
     int Id() const { return kind; }
     bool Is(int k) const { return kind == k; }
@@ -80,13 +80,13 @@ int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = s->units;
     } }
     int m1 = func_088220EC(l.u[1]->kind);
     if (m1 != -1) { g_Save.fCE4[m1]++; g_Save.fCE4[m1] = Clamp(g_Save.fCE4[m1], 0, 255); }
-    for (int i = 0; i < 4; i++) { BattleUnitView *u = (BattleUnitView *)l.At(i); if (u) u->Ad(u->f13C); }
+    for (int i = 0; i < 4; i++) { BattleUnitView *u = (BattleUnitView *)l.At(i); if (u) u->Ad(u->turnDamage); }
     int k;
     if (s->fC8 & 1) { if (l.u[1]->kind != 0x2F) Var_AddClamp(0x25, 1, 0, 9999999); k = 0; }
     else { if (func_08826FE4(((int)l.u[0]->actor)) <= 30.0f) k = 2; else k = 1; }
     if (func_088267CC(((BattleUnitView *)l.u[1])->Id())) Var_AddClamp(0x26, 1, 0, 9999999);
     if (m1 != -1) Var_AddClamp(0x2A, 1, 0, 9999999);
-    Var_AddClamp(0x28, l.u[0]->f120, 0, 9999999); Var_AddClamp(0x2E, l.u[1]->f120, 0, 9999999);
+    Var_AddClamp(0x28, l.u[0]->totalDamage, 0, 9999999); Var_AddClamp(0x2E, l.u[1]->totalDamage, 0, 9999999);
     if (Chara_GetKind(((int)l.u[1]->actor)) != 1 || func_08821E40(l.u[1]->kind)) {
         if (k == 0) func_08849554((BattleUnitView *)l.u[0], 0x19, 0); else if (k == 1) func_08849554((BattleUnitView *)l.u[0], 0x1A, 0); else if (k == 2) func_08849554((BattleUnitView *)l.u[0], 0x1B, 0);
     }

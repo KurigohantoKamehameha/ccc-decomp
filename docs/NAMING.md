@@ -39,7 +39,7 @@ Almost everything uses these, so settle them before the packets. Until then, nei
 
 | Type | Owner |
 |---|---|
-| Vectors and matrices (`game/vec.h`, done in both ranges), `Actor` (`game/actor.h`, done in range A), `Battle` (`game/battle.h`, `game/battle_unit.h`, in progress), `Layout` | A |
+| Vectors and matrices (`game/vec.h`, done in both ranges), `Actor` (`game/actor.h`, done in range A), `Battle` (`game/battle.h`, `game/battle_unit.h`, `game/unit_events.h`, done in range A), `Layout` | A |
 | `Script` (done; the struct is in `game/script_state.h`, `Actor` contains two; include `game/script.h` to call `Script_*`), `Surface`, camera, `Task`, lists | B |
 
 Vectors: use the types in `include/game/vec.h`. `W` means the last words are integers, and `A` means aligned to 16 bytes, which
@@ -61,8 +61,18 @@ callers pass.
 
 `Battle` is 0x45C bytes (built by `func_08853334`), a `BattleUnit` 0x1390 (`func_08844AE8`) and a `BattleSide` 0x10C
 (`func_08850520`). `tools/adopt_battle.py` converts the three together, because they point to each other. A private struct whose inline
-methods are part of the match becomes a view, `struct BattleView : Battle { ... }`, that adds methods and no fields. Still private:
-the sources that walk the unit's event lists (`List<Ev>`, 0x11D4-0x125C), which need one shared event type per list.
+methods are part of the match becomes a view, `struct BattleView : Battle { ... }`, that adds methods and no fields.
+
+The unit's lists (0xE8, 0x11D4-0x1244, 0x125C, 0x1378, 0x137C) have one event struct each in `game/unit_events.h`; the
+constructor allocates every list's first node, and those sizes confirm all 32 structs. Include `unit_events.h` before
+`battle.h` to get the lists typed; with `battle_unit.h` alone they are plain ints. `#define BATTLE_UNIT_ARRAY` before
+`battle.h` turns `Battle.units` into a small array class with `At()` and `Has()`, which some functions need to match. Read
+and write shared fields by name: a cast to a private struct at the field's address (`(*(T *)&s->f3E4).a`) often makes the
+compiler keep that address in a register and no longer matches.
+
+Still private, because their own unions, operators or constructors decide the match: `func_0883E43C`, `func_0884C44C`,
+`func_0884D960`, `func_0885C038`, `func_088645F0`, `func_0886AE1C`, `func_0886CC24`, `func_0886D178`. `Battle.hud` and
+`Battle.table` are still ints that the sources cast; they get types with `Layout`.
 
 ## Working rules
 

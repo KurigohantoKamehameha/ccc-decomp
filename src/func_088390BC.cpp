@@ -85,7 +85,7 @@ extern "C" void func_088390BC(Battle *s)
         for (int i = 0; i < 2; i++) {
             int r = func_0884DC28(s);
             BattleUnit *u = s->units.At(i);
-            if (q) { s->fEC = 0; r = s->fEC; int x = -1; if (u) x = u->f50; if (x != 4 && x != 0xC && x != 0xD) r = 1; }
+            if (q) { s->fEC = 0; r = s->fEC; int x = -1; if (u) x = u->state; if (x != 4 && x != 0xC && x != 0xD) r = 1; }
             ids[i] = s->side[i].fBC = func_0884EE44(s, i, (void *)s->side[i].cmd[s->actionIdx], r);
             if (!func_0884EEBC(s, i, s->actionIdx)) { s->f330[i] |= 2; if (ok) ok = 0; }
         }

@@ -17,7 +17,7 @@ extern "C" void func_08857C98(void *self, BattleUnit *unit)
         kind = unit->side; value = unit->f1250;
         if (b) D_08A28694 = 0x1F40098;
         else {
-            int id = unit->f50;
+            int id = unit->state;
             if (id == 0x1F || id == 0x20) D_08A28694 = 0x1F40097;
             else switch (id) {
             case 0xC: case 0xD: case 0xE: D_08A28694 = 0x1F40093; break;

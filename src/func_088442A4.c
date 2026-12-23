@@ -5,13 +5,13 @@ extern int func_0883FE44(int);
 int func_088442A4(BattleUnit *u)
 {
     int result = 0;
-    switch (u->f50) {
+    switch (u->state) {
     case 1:
-        if (!func_0883FE08(u->kind) && u->fC4 >= u->fC0)
+        if (!func_0883FE08(u->kind) && u->moveLength >= u->moveTime)
             result = 1;
         break;
     case 2:
-        if (!func_0883FE44(u->kind) && u->fC4 >= u->fC0)
+        if (!func_0883FE44(u->kind) && u->moveLength >= u->moveTime)
             result = 1;
         break;
     }

@@ -31,7 +31,7 @@ extern "C" void func_088711A4(BattleUnitView *s, bool side)
                     loss = func_08826B4C(s->actor) - 1;
                 mp = loss;
             } else if (s->Has(2)) {
-                loss = (int)((float)(s->f13C * s->f14C) / 100.0f);
+                loss = (int)((float)(s->turnDamage * s->f14C) / 100.0f);
                 if (func_08826B4C(s->actor) - loss <= 0)
                     loss = func_08826B4C(s->actor) - 1;
             } else if (s->Has(4) || s->Has(0x20)) {

@@ -36,13 +36,13 @@ int func_0884EEFC(Battle *b, int i, unsigned char quick)
     if (func_08841D30(u) && !locked) {
         if (quick)
             r = 1;
-        else if (u->f50 != 6 && HasEffect(u, 0x14)) {
+        else if (u->state != 6 && HasEffect(u, 0x14)) {
             b->f3D4[i] = 1;
             int n = u->Value(0x14);
             b->f3D8[i] = n < 1 ? 1 : n;
             u->Clear(0x14);
         } else {
-            if (u->f50 != 6)
+            if (u->state != 6)
                 func_08841760(u, 6);
             r = 1;
         }

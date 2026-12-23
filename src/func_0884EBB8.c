@@ -38,5 +38,5 @@ void func_0884EBB8(Battle *battle)
     } else {
         battle->f31C = -1;
     }
-    battle->f320 = track;
+    battle->track = track;
 }

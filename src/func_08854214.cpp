@@ -54,7 +54,7 @@ extern "C" void func_08854214(Battle *s)
     case 4: Battle_Enter(s); s->fE4 = 5; break;
     case 5: {
         if (!func_0883CA3C()) BattleEffect_UpdateCurrentLoad();
-        if (s->f420 && !Sound_IsStreamPlaying(g_Sound, 0)) { int id = s->f320; unsigned char play = 1; Sound_PlayVoice(g_Sound, id, 0, play, 0xF, 0x7F); s->f420 = 0; }
+        if (s->trackPending && !Sound_IsStreamPlaying(g_Sound, 0)) { int id = s->track; unsigned char play = 1; Sound_PlayVoice(g_Sound, id, 0, play, 0xF, 0x7F); s->trackPending = 0; }
         func_0885A218((int *)s->hud);
         if (s->f368 != -1) {
             if (--s->f364 < 0) { func_0882FBE0(D_08A27468, 7, 0); s->f370 = s->units.At(s->f36C); func_0882D470(D_08A27468, s->f368); s->f368 = -1; s->f36C = 0; }

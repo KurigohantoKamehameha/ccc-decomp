@@ -8,12 +8,12 @@ inline bool Busy(int *f) { return (*f & 8) || (*f & 0x10); }
 int func_08869624(BattleUnit *p, int a, int b, int c, int d)
 {
     if (a >= 0 && func_08866618(p, d)) {
-        if (!((p->kind == 0x17 || p->kind == 0x19 || p->kind == 0x16) && p->f50 == 0x1F)
-            && !((p->kind == 0x24 || p->kind == 0x25 || p->kind == 0x26) && p->f50 == 0x1B)
-            && !(p->kind == 0x17 && p->f50 == 0x1F)
-            && !(p->kind == 0x11 && (p->f50 == 0x1A || p->f50 == 0x1B))
-            && !(p->kind == 0x14 && p->f50 == 0x19)
-            && !(p->kind == 0x27 && p->f50 == 0x1F)) {
+        if (!((p->kind == 0x17 || p->kind == 0x19 || p->kind == 0x16) && p->state == 0x1F)
+            && !((p->kind == 0x24 || p->kind == 0x25 || p->kind == 0x26) && p->state == 0x1B)
+            && !(p->kind == 0x17 && p->state == 0x1F)
+            && !(p->kind == 0x11 && (p->state == 0x1A || p->state == 0x1B))
+            && !(p->kind == 0x14 && p->state == 0x19)
+            && !(p->kind == 0x27 && p->state == 0x1F)) {
             Battle *battle = Battle_Get();
             if (battle)
                 func_088570F4(battle->hud, p->side, p->f1250, a, b, c, p->f1254);

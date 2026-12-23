@@ -81,9 +81,9 @@ void func_08845964(BattleUnit *s)
             }
         }
     }
-    if ((s->kind == 0x12 || s->kind == 0x21) && s->f50 == 0x1F)
+    if ((s->kind == 0x12 || s->kind == 0x21) && s->state == 0x1F)
         Layout_Update((int *)s->layout);
-    if (s->kind == 0x12 && s->f50 == 0x1C) {
+    if (s->kind == 0x12 && s->state == 0x1C) {
         if (s->frame == 0x89 || s->frame == 0x8B || s->frame == 0x8D) {
             if (func_0884BE5C(s->side, 0) || func_0884BF5C(s->side))
                 func_08842C6C(s, 0x1002000, 0x19, -1, 0, 0);

@@ -73,7 +73,7 @@ extern "C" int func_08865C80(BattleUnit *u, int kind, int power, int cmd, int a4
             pct = Clamp(pct, 0, 100);
             int rate = pct;
             if (stat) {
-                if (u->f50 == 8) rate = (int)((float)pct * 0.5f);
+                if (u->state == 8) rate = (int)((float)pct * 0.5f);
                 if (AnyAt(((Group *)u->effects), 0x16) || AnyAt(((Group *)u->effects), 0x17)) { float k = (256.0f - (float)func_088644DC(u)) / 256.0f; rate = (int)((float)rate * k); }
             }
             if (t->kind == 0x12) { float f = (float)rate; float k = Boost(t->f1144); rate = (int)(f * k); };

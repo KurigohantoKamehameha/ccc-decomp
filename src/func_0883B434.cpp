@@ -24,9 +24,9 @@ struct Act { int v[4]; int Part() const { if (v[1] >= 0 && v[2] >= 0) return 0x1
 inline int Part(Act a) { Act *p = &a; int r = -1; if (p->v[1] >= 0 && p->v[2] >= 0) r = 0x1F400CE; else if (p->v[3] >= 0) r = 0x1F400CA; return r; }
 inline In Id(In a) { return a; }
 struct A { int k; int v1, v2, v3; };
-inline A GA(Battle *b, int i) { return *(A *)(In *)&b->side[i].fFC; }
+inline A GA(Battle *b, int i) { return *(A *)(In *)&b->side[i].supportKind; }
 inline bool On(Battle *b) { return (b->f32C & 8) != 0; }
-inline Act Get(Battle *b, int i) { Act a = *(Act *)(In *)&b->side[i].fFC; return a; }
+inline Act Get(Battle *b, int i) { Act a = *(Act *)(In *)&b->side[i].supportKind; return a; }
 void func_0883B434(Battle *b)
 {
     for (int i = 0; i < 4; i++) {
@@ -48,18 +48,18 @@ void func_0883B434(Battle *b)
         if (n) {
             int id = n->side;
             int other = i == 0;
-            if (b->side[i].fF8 == b->actionIdx) {
+            if (b->side[i].supportAction == b->actionIdx) {
                 int done = 0;
                 if (i == 1)
                     func_0884E0B4(b, b->actionIdx);
-                int c = b->side[i].fFC;
+                int c = b->side[i].supportKind;
                 if (c >= 0 && c < 2) {
                     if (c == 0 && i == 0)
                         func_08806AC8(1);
                     else if (c == 1 && i == 0)
                         Var_AddClamp(0x51, 1, 0, 0x98967F);
-                    func_0883E2B4(b, id, (In *)&b->side[i].fFC);
-                    if (b->side[i].fFC == 1 && SkillData_Get1A(b->side[i].f108)) {
+                    func_0883E2B4(b, id, (In *)&b->side[i].supportKind);
+                    if (b->side[i].supportKind == 1 && SkillData_Get1A(b->side[i].supportSkill)) {
                         Hud *h = ((Hud *)b->hud);
                         if (h->Cc(other) != -1) {
                             h->e[other].f4 = (-1);
@@ -73,7 +73,7 @@ void func_0883B434(Battle *b)
                         }
                     }
                     done = 1;
-                    b->side[i].fFC = -1;
+                    b->side[i].supportKind = -1;
                 }
                 if (done) {
                     func_0886A2D0(At(b->units, id), -1, 3, 0);

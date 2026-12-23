@@ -11,7 +11,7 @@ void List_ClearNoFail_0899EFF8(int *); void List_ClearNoFail_0899F058(int *); vo
 extern "C" int func_0884F3B0(Battle *b, int i, int kind, bool effect, bool now, bool mark)
 {
     bool ok = true; BattleUnitView *u = (BattleUnitView *)Battle_UnitAt(b->units, i); int r = 0;
-    if (func_0884C734(u->f50, kind)) ok = false;
+    if (func_0884C734(u->state, kind)) ok = false;
     if (ok) { func_08841760(u, kind); func_08840E80(u); }
     if (mark) b->f330[i] |= 1;
     if (effect) { if (now) r = 1; else if (!(b->f330[i] & 8)) List_ClearNoFail_0899EFF8(&u->pendingEntries); }

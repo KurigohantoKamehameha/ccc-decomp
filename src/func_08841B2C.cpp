@@ -17,7 +17,7 @@ inline int Busy(BattleUnit *u) { return Busy1(((char *)u->actor)); }
 int func_08841B2C(BattleUnit *u)
 {
     int r = 1;
-    switch (u->f50) {
+    switch (u->state) {
     case 1:
         if (func_0883FE08(u->kind)) {
             int a = Busy(u);

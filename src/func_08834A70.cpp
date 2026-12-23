@@ -60,9 +60,9 @@ void func_08834A70(Battle *b, int idx)
                 slot = func_0882970C(((int)t->actor), cmd - 1, 2);
         }
         if (slot != -1) {
-            b->side[idx].fFC = 1;
-            b->side[idx].f108 = slot;
-            b->side[idx].fF8 = v1;
+            b->side[idx].supportKind = 1;
+            b->side[idx].supportSkill = slot;
+            b->side[idx].supportAction = v1;
         }
     }
     func_08835554(b, idx);

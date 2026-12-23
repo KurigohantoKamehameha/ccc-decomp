@@ -35,7 +35,7 @@ int func_08838744(Battle *b)
             bool has = At(b->units, i) != 0;
             if (has) {
                 BattleUnit *u = At(b->units, i);
-                if (u->f50 == 6 && b->f3D4[i]) {
+                if (u->state == 6 && b->f3D4[i]) {
                     if (func_088423E0(u)) {
                         func_08841760(u, 7);
                         int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * b->f3D8[i]) / 100.0f);
@@ -49,7 +49,7 @@ int func_08838744(Battle *b)
                         hit.f10 = 0x103401E;
                         func_08842A90(u, hit);
                     }
-                } else if (u->f50 != 7)
+                } else if (u->state != 7)
                     n++;
             } else
                 n++;

@@ -9,7 +9,7 @@ int func_088423E0(BattleUnit *unit)
     if (unit->f10C) {
         result = (unit->f10C & 4) != 0;
     } else {
-        switch (unit->f50) {
+        switch (unit->state) {
         case 6: {
             int allowed = 0;
             if (func_08840100(unit->f9C)) {

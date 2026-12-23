@@ -60,7 +60,7 @@ extern "C" void func_0883F04C(BattleUnit *a, BattleUnit *t, R r, Bb b)
         else
             a->f1250 += b.f14;
         if (!((Bv *)&b)->v[0x20])
-            AddC(a->f13C, b.f14);
+            AddC(a->turnDamage, b.f14);
         if (((Bv *)&b)->v[0x20])
         {
             int d = Pos(b.f14), e = Pos(b.f18);

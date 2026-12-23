@@ -73,7 +73,7 @@ extern "C" int func_08836AF4(Battle *s)
     if (ok && Pad_IsFastRepeat(&g_Pad, 0xA) && !((M *)s->hud)->On()) {
         if (*c < 6) {
             if (*c == 0 && ((Iv *)&((Iv *)s)->v[*c])->v[0x41] == 0) {
-                if (s->side[0].fF8 == *c && ((Iv *)s)->v[0x7F] != -1)
+                if (s->side[0].supportAction == *c && ((Iv *)s)->v[0x7F] != -1)
                     Se(5);
             } else
                 Se(5);
@@ -86,7 +86,7 @@ extern "C" int func_08836AF4(Battle *s)
             if (b)
                 Ad(b->side[0].f50, -v);
             s->side[0].cmd[*c] = 0;
-            if (s->side[0].fF8 == *c)
+            if (s->side[0].supportAction == *c)
                 ((Iv *)s)->v[0x7F] = -1;
             ((M *)s->hud)->Clr(*c);
         }

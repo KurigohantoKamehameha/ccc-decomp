@@ -21,7 +21,7 @@ int func_0884CAE4(Battle *battle)
             if (func_08841D30(unit)) {
                 ++total;
                 unit = i < 0 || i >= 4 ? 0 : *slot;
-                if (unit->f50 == mode && func_088423E0(i < 0 || i >= 4 ? 0 : *slot)) {
+                if (unit->state == mode && func_088423E0(i < 0 || i >= 4 ? 0 : *slot)) {
                     ++ready;
                 }
             }

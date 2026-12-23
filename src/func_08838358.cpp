@@ -43,12 +43,12 @@ extern "C" void func_08838358(Battle *battle)
 
     Sound *sound = g_Sound;
     SoundTrack *stream = &sound->stream;
-    if (stream->track != battle->f320) {
+    if (stream->track != battle->track) {
         BattleReference saved(battle);
         int fadeTicks = 15;
         Sound_StopVoice(sound, 0, 15);
         Battle *current = saved.pointer;
-        current->f420 = 1;
+        current->trackPending = 1;
         current->f424 = fadeTicks;
     }
 }

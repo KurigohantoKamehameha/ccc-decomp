@@ -9,7 +9,9 @@ struct R { int f0; BattleUnit *f4; int f8, fC, f10, f14, f18; V v; unsigned char
 struct A { unsigned char f0; int f4, f8, fC, f10, f14; float f18, f1C, f20, f24, f28, f2C, f30; int f34, f38; };
 struct Bb { unsigned char f0; int v[16]; };
 
-struct BattleUnitView : BattleUnit { void Rd(R *a) const { a->f0 = f1260; a->f4 = (BattleUnit *)f1264; a->f8 = f1268; a->fC = f126C; a->f10 = f1270; a->f14 = f1274; a->f18 = f1278; a->v.x = f1280.x; a->v.y = f1280.y; a->v.z = f1280.z; a->f30 = f1290; a->f31 = f1291; } };
+struct BattleUnitView : BattleUnit {
+    void Rd(R *a) const { a->f0 = f1260; a->f4 = (BattleUnit *)f1264; a->f8 = f1268; a->fC = f126C; a->f10 = f1270; a->f14 = f1274; a->f18 = f1278; a->v.x = f1280.x; a->v.y = f1280.y; a->v.z = f1280.z; a->f30 = f1290; a->f31 = f1291; }
+};
 struct Rq { A a; Bb b; Rq() {} Rq(A x, Bb y) : a(x), b(y) {} };
 extern "C" { int SkillData_Get0A(int); int SkillData_Get0C(int); void func_088266A0(int *, int *, int *); BattleUnit *func_0883E198(BattleUnit *, int); void Flag_Split(int, int *, int *);
 void func_0883E43C(BattleUnit *, BattleUnit *, R, A *); void func_0883F04C(BattleUnit *, BattleUnit *, R, Bb *); }

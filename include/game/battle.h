@@ -37,11 +37,11 @@ typedef struct BattleSide {
     int fD8;
     int fDC[6];
     int fF4;
-    int fF8;
-    int fFC;
+    int supportAction;
+    int supportKind;
     int f100;
     int f104;
-    int f108;
+    int supportSkill;
 } BattleSide;
 
 typedef struct BattleTarget {
@@ -77,7 +77,7 @@ typedef TASK_BEGIN(Battle)
     BATTLE_UNITS;
     BattleSide side[2];
     int f31C;
-    int f320;
+    int track;
     int actionIdx;
     int f328;
     int f32C;
@@ -132,7 +132,7 @@ typedef TASK_BEGIN(Battle)
     int f400;
     int f404;
     int actions[6];
-    unsigned char f420;
+    unsigned char trackPending;
     char pad421[0x3];
     int f424;
     int f428;
