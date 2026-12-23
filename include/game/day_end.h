@@ -6,7 +6,9 @@
 #include "game/layout.h"
 
 typedef struct DayEnd {
-    char pad0[0x44];
+    char pad0[0x10];
+    int f10;
+    char pad14[0x30];
     void *vtable;
     char pad48[0x8];
     Layout layout;

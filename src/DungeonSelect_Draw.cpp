@@ -7,7 +7,6 @@ struct PMF { short d; short i; void *f; };
 struct Rgba { unsigned char r, g, b, a; };
 union U { Rgba c; unsigned int u; };
 struct Item { char p0[0x88]; int count; };
-struct Ind { char p0[0x24]; int n; };
 struct Obj {
     char p0[0x50]; char bg[0x60]; char main[0x60]; char state[0x14];
     Sel sel; char p130[0x24]; int n; char p158[0x18]; Vec2WA pos; char p180[0x10]; char popup[0x130]; char anim[1];

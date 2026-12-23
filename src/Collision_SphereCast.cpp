@@ -1,8 +1,6 @@
 #include "game/vec.h"
 
 struct Shape { void *f0; int flags; int f8; void *fC; int f10; };
-struct Node { Shape *data; Node *next; };
-struct Grp { char p[0x50]; Node head; };
 extern "C" void *CollisionData_SphereCast(void *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, int *, float);
 extern "C" void *Collision_SphereCast(Shape *s, Vec3WA *a, int m, int zz, Vec4A *out, Vec3WA *on, int id, float rad)
 {

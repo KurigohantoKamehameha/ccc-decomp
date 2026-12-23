@@ -1,5 +1,4 @@
 struct E { int len; int w[31]; };
-struct PakFile { char hdr[0x20]; E ent[1]; };
 struct Hdr { int f0; int count; };
 extern "C" E *AnimArcEntry_Ctor(E *);
 extern "C" int AnimArc_ReadEntry(char *, Hdr *, E *, int);

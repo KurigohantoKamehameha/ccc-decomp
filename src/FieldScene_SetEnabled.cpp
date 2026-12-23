@@ -1,3 +1,5 @@
+#include "game/field_scene.h"
+
 extern "C" {
 typedef unsigned int u32;
 typedef struct Actor { char p0[0x14]; int f14; char p18[4]; u32 f1C; u32 f20; char p24[0x10]; int f34; char p38[8]; u32 f40; char p44[8]; u32 f4C; char p50[0x84]; int fD4; char pD8[0xC]; int fE4; char pE8[0x2E4]; int f3CC; char p3D0[0x10]; int f3E0; char p3E4[0x550]; struct Actor *f934; char p938[0x20]; int f958; char p95C[0x34]; char name[0x1200]; int f1B90; } Actor;
@@ -10,7 +12,7 @@ struct Iter {
     Iter &operator++() { n = n->next; return *this; }
     bool operator!=(const Iter &b) const { return n != b.n; }
 };
-typedef struct Self { int f0; Node *list; char p8[0x5C]; int f64; int f68; char p6C[8]; int f74; char p78[0xEC]; u32 f164; char p168[0x68]; int f1D0; } Self;
+
 typedef struct State { int f0; u32 flags; } State;
 typedef struct Sv { char p[0xF00]; int fF00; } Sv;
 typedef struct Light { char p[0x48]; u32 f48; char p4C[0x2D4]; int f320, f324; char p328[0xAC]; int f3D4; } Light;
@@ -40,11 +42,11 @@ int FieldTrap_IsPoisonOn(void);
 int FieldTrap_IsZoneOn(void);
 int BgField_Get(void);
 void BgField_DeleteGroundEffect(int);
-void FieldScene_SetEnabled(Self *self, unsigned char mode, int skip)
+void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
 {
     Task_SetEnabled(self, mode);
     Iter it;
-    for (it = Iter(self->list->next); it != Iter(self->list); ++it) {
+    for (it = Iter(((Node *)self->f4)->next); it != Iter(((Node *)self->f4)); ++it) {
         if (it->obj) Task_SetEnabled(it->obj, mode);
     }
     func_08816DDC(mode);

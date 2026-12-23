@@ -9,15 +9,15 @@ struct Map { char pad0[0x88]; MapData *data; };
 struct Holder { int f0; Map *map; };
 
 extern DungeonHud *g_DungeonHud;
-struct Hud { char pad0[0x48]; Model *a; Model *b; char pad50[0x15C - 0x50]; unsigned int flags; };
+
 bool func_08805724();
 void Mob_Update(Model *m);
-void DungeonLog_Update(Hud *h);
-void DungeonHud_UpdateMessage(Hud *h);
-void DungeonHud_UpdateGauges(Hud *h);
+void DungeonLog_Update(DungeonHud *h);
+void DungeonHud_UpdateMessage(DungeonHud *h);
+void DungeonHud_UpdateGauges(DungeonHud *h);
 void Mob_UpdateParts(int handle, int a, int b, int c);
 static inline bool Pad_NoPress() { return g_Pad.btn[0].pressed == 0; }
-void DungeonHud_Update(Hud *h)
+void DungeonHud_Update(DungeonHud *h)
 {
     if ((g_GameState.flags & 0x10) == 0)
         return;
@@ -26,18 +26,18 @@ void DungeonHud_Update(Hud *h)
     if (g_GameState.f0 == 0) {
         if (!func_08805724() && Pad_NoPress()) {
             h->flags ^= 8;
-            ((Holder *)g_DungeonHud->layout)->map->data->flags ^= 4;
+            ((Holder *)((Model *)g_DungeonHud->layout))->map->data->flags ^= 4;
         }
-        Mob_Update(h->b);
+        Mob_Update(((Model *)h->mob));
         DungeonLog_Update(h);
         DungeonHud_UpdateMessage(h);
     }
     if ((h->flags & 4) == 0) {
-        Mob_Update(h->a);
+        Mob_Update(((Model *)h->layout));
         DungeonHud_UpdateGauges(h);
-        Mob_UpdateParts(h->a->handle, 0, 0, 0);
+        Mob_UpdateParts(((Model *)h->layout)->handle, 0, 0, 0);
     }
-    Mob_UpdateParts(h->b->handle, 0, 0, 0);
+    Mob_UpdateParts(((Model *)h->mob)->handle, 0, 0, 0);
 }
 
 }

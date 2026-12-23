@@ -1,6 +1,4 @@
 #include "game/save.h"
-struct S1;
-struct S1 { char pad0[0x4]; int f4; };
 extern "C" int func_08874024(int, int);
 extern "C" int func_0887402C(int, int);
 extern "C" int func_08873E34(int, int, int);

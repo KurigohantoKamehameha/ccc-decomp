@@ -3,47 +3,7 @@
 extern "C" {
 
 typedef unsigned char u8;
-typedef struct Ent
-{
-  int f0;
-  int f4;
-  int f8;
-  int fC;
-  int f10;
-  int f14;
-  int f18;
-  int f1C;
-  int f20;
-  int f24;
-  u8 f28;
-  u8 pad[3];
-} Ent;
-typedef struct Cam
-{
-  char pad[0x2B0];
-  Vec4 v;
-} Cam;
-typedef struct Obj
-{
-  char pad[0x160];
-  int f160;
-} Obj;
-typedef struct Slot
-{
-  int f0;
-  Obj *f4;
-  int f8;
-  int fC;
-} Slot;
 void Mob_Draw(int a, int b, float x, float y);
-typedef struct S5
-{
-  char pad[0x28];
-  int f28;
-  char pad2[0x5D8 - 0x2C];
-  int f5D8;
-} S5;
-
 int RenderTask_DrawMob(int a, RenderTask *s)
 {
   int r = 1;

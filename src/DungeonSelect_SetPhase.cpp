@@ -1,2 +1,3 @@
-struct S { char pad[0x10]; int v; };
-extern "C" void DungeonSelect_SetPhase(S* s, int x){ s->v = x; }
+#include "game/dungeon_select.h"
+
+extern "C" void DungeonSelect_SetPhase(DungeonSelect* s, int x){ s->f10 = x; }

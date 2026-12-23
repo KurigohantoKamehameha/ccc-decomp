@@ -6,7 +6,9 @@
 #include "game/script_state.h"
 
 typedef struct FieldScene {
-    char pad0[0x34];
+    char pad0[0x4];
+    void * f4;
+    char pad8[0x2C];
     unsigned char done;
     char pad35[0xF];
     void *vtable;

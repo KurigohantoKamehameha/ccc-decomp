@@ -1,7 +1,6 @@
 #include "game/vec.h"
 
 typedef struct M4 M4;
-typedef struct S14 { char p[0x14]; } S14;
 typedef struct O { char p0[4]; int k4, k8, kC, k10; char p14[0x38 - 0x14]; Vec3 last; char s44[8]; char s4C[0xC]; char s58[8]; Vec3 v60; char s6C[0xC]; char s78[8]; Vec3 v80; float f8C, f90; char s94[8]; float f9C; unsigned short nA0; char pA2[0xC8 - 0xA2]; float fC8, fCC, fD0; signed char d4, d5; char pD6[6]; unsigned char dc; char pDD[3]; char sE0[8]; } O;
 typedef struct Arg { O *o; Vec3 a; Vec3 b; Vec3 c; float t; short id; unsigned char dc; } Arg;
 void EmitterPosAnim_Update(void *, int); void EmitterDirAnim_Update(void *, int); void EmitterShapeAnim_Update(void *, int); void EmitterRateAnim_Update(void *, int);

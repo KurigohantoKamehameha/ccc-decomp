@@ -1,2 +1,3 @@
-struct S { char pad[0x10]; int v; };
-extern "C" void DayEnd_SetPhase(S* s, int x){ s->v = x; }
+#include "game/day_end.h"
+
+extern "C" void DayEnd_SetPhase(DayEnd* s, int x){ s->f10 = x; }

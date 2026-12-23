@@ -5,8 +5,6 @@ struct Row { float a; int b, c, d, e; unsigned f14; };
 struct Tr { float a, b; int p[6]; };
 struct Sc { float a, b; int p[2]; unsigned fl; int q[2]; };
 struct It { unsigned flags; int f4; char p8[12]; int f14; char p18[8]; int f20; int f24, f28, f2C, f30; Tr tr[3]; Sc sc[3]; Sc ro[3]; Row rows[3]; int f184; char p188[24]; Mat4A mat; };
-struct Kf { int f0; float f4, f8, fC, f10, f14, f18, f1C; int f20, f24, f28, f2C, f30; };
-
 inline void Scale(Mat4A *o, Mat4A *a, Vec4A *v) { Mat4A q; Vfpu_Mat4Identity(&q); q.m[0] = v->x; q.m[5] = v->y; q.m[10] = v->z; Vfpu_Mat4Mul(o, a, &q); }
 extern "C" int Layout_GetPartOffset(MobLayout *, int, It *, float *, float *, float *);
 extern "C" void RenderTask_BuildMatrix(MobLayout *l, int i, It *it, Mat4A *par)

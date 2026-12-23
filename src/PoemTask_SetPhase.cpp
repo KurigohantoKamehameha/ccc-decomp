@@ -1,2 +1,3 @@
-struct S { char pad[0x10]; int v; };
-extern "C" void PoemTask_SetPhase(S* s, int x){ s->v = x; }
+#include "game/poem_task.h"
+
+extern "C" void PoemTask_SetPhase(PoemTask* s, int x){ s->f10 = x; }

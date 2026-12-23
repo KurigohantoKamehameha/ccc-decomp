@@ -1,7 +1,6 @@
 #include "game/vec.h"
 
 struct Mat4V { Vec4 v[4]; };
-struct MeshData { int f0; };
 extern "C" {
 void *EffectHeap_New(int);
 void *Heap_Get(int);

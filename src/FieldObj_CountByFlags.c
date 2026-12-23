@@ -1,4 +1,3 @@
-struct Obj { char p[0x120]; char name[0xC8]; int fE8x; };
 struct FO { char p[0xE8]; int fE8; int fEC; int fF0; char q[0x120 - 0xF4]; char name[0x84]; float f1A4; };
 struct Node { struct FO *o; struct Node *next; };
 #define HEAD(l) ((struct Node *)(*(l) + 0x230))

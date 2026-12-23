@@ -1,2 +1,3 @@
-struct S { char pad[0x10]; int v; };
-extern "C" void MyRoom_SetPhase(S* s, int x){ s->v = x; }
+#include "game/my_room.h"
+
+extern "C" void MyRoom_SetPhase(MyRoom* s, int x){ s->f10 = x; }

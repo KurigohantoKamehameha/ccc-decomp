@@ -1,6 +1,6 @@
 #include "game/funcs.h"
-struct T { char pad[0x44]; void *vt; char p[0xA0 - 0x98]; char a[0xB0]; char b[4]; };
+#include "game/dungeon_menu.h"
 extern "C" char D_08A2CC20[1];
 extern "C" void func_0889C9E0(void *, int);
 extern "C" void Layout_Dtor(void *, int);
-extern "C" void DungeonMenu_Dtor(struct T *t, int f){ if (t) { t->vt = D_08A2CC20; func_0889C9E0(t->b, 2); Layout_Dtor(t->a, 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void DungeonMenu_Dtor(struct DungeonMenu *t, int f){ if (t) { t->vtable = D_08A2CC20; func_0889C9E0(t->f100, 2); Layout_Dtor(t->f50, 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }

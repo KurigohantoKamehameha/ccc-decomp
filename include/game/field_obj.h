@@ -44,11 +44,16 @@ typedef struct FieldObj {
     Vec3WA scale;
     Vec3WA rotation;
     void *shape;
-    char pad1A4[0x14];
+    char pad1A4[0x8];
+    float f1AC;
+    float f1B0;
+    float f1B4;
     int f1B8;
     char pad1BC[0x4];
     Vec3WA moveTarget;
-    char pad1D0[0x14];
+    int f1D0;
+    int f1D4;
+    char pad1D8[0xC];
     int f1E4;
     int f1E8;
     int f1EC;
