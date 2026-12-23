@@ -1160,6 +1160,10 @@ Game functions with inline VFPU code: 22 matched, 17 of them from the partner. T
 where inline assembly is allowed, and each file carries its own copy of the matrix helpers so that no assembly ends up in
 `include/`. Save such matches with `SAVE_DIR=src/vfpu python3 tools/collect.py DIR`. tools/guard.py looks for `asm (` and
 does not see SNC's `_asm { }` blocks, so check by hand that these stay in `src/vfpu/`.
+
+Two startup functions also live in `src/vfpu/`, because each has one instruction that C cannot express: Crt_UserMain
+(`sw rX,4(k0)`, newlib's `_REENT_INIT_PTR` as a macro, everything else plain C) and func_0896DB1C (`break`). The functions
+they call through address 0 are weak symbols without a definition; their `user_*` names are descriptive.
 - SNC reuses one address register when loads, multiply and stores are separate `_asm { }` blocks. Without the split the
   address is computed again.
 - `vmmul.q E000, E200, E100` and `vmmul.q M000, M200, M100` are two different helpers; take the form from the target.
