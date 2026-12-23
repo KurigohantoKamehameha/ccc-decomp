@@ -9,7 +9,7 @@ struct Item { int a, b; char name[0x48]; int f50, f54, f58, f5C, f60; };
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d, e; };
 struct S { char p[0x2A0]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x14]; Req req; char r[0xB2]; unsigned char fDD6, fDD7; };
 extern const char D_089BA3A8[1], D_089A7898[1]; extern const char *D_08A29050, *D_08A29054, *D_08A2905C, *D_08A29060, *D_08A29058, *D_08A29068, *D_08A2906C, *D_08A29064; extern V D_08B64F60; extern float D_08B654F0; extern const float D_089B85D8, D_089B85DC; extern int D_089BA4B8[1], D_089BB8A4; extern unsigned int D_089BB8D0;
-bool Shop_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_GetPartOffsetNamed(void *, const char *, V3 *); int Shop_CountOwnedEquips(S *); int Equip_CountOwnedAll(void); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); Item *func_088A6C00(S *, int); int Equip_GetOwned(int, Item **, int *); int Shop_CanBuyEquip(Item *, int, int); int Shop_CanSellEquip(Item *); int func_088A6E4C(S *, Item *); int func_088050FC(int, int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int);
+bool Shop_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_GetPartOffset3Named(void *, const char *, V3 *); int Shop_CountOwnedEquips(S *); int Equip_CountOwnedAll(void); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); Item *func_088A6C00(S *, int); int Equip_GetOwned(int, Item **, int *); int Shop_CanBuyEquip(Item *, int, int); int Shop_CanSellEquip(Item *); int func_088A6E4C(S *, Item *); int func_088050FC(int, int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int);
 }
 inline void Col(Surf *p, int c) { p->color = c; }
 inline void Pos(Surf *p, const V &v) { p->pos = v; }
@@ -42,7 +42,7 @@ extern "C" void func_088AD59C(S *s)
         V fr(0.0f, 0.0f);
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A29060), &fr);
         V3 z;
-        Layout_GetPartOffsetNamed(s->lay, D_08A29060, &z);
+        Layout_GetPartOffset3Named(s->lay, D_08A29060, &z);
         fr.x -= z.x;
         fr.y -= z.y;
         int n = Shop_CountOwnedEquips(s);
@@ -116,7 +116,7 @@ extern "C" void func_088AD59C(S *s)
         V fr(0.0f, 0.0f);
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A2906C), &fr);
         V3 z;
-        Layout_GetPartOffsetNamed(s->lay, D_08A2906C, &z);
+        Layout_GetPartOffset3Named(s->lay, D_08A2906C, &z);
         fr.x -= z.x;
         fr.y -= z.y;
         int n = Equip_CountOwnedAll();

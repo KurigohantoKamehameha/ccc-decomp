@@ -1966,7 +1966,8 @@ src/Layout_GetPartImageNamed.cpp	088B71A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_GetPartInfo.cpp	088B8A24	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_GetPartInfoConst.cpp	088B88CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_GetPartOffset.c	0893D158	SNC 1.2.7503.0	-O2
-src/Layout_GetPartOffsetNamed.cpp	088B7334	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Layout_GetPartOffset3.c	088B7374	SNC 1.2.7503.0	-O2
+src/Layout_GetPartOffset3Named.cpp	088B7334	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_GetPartPos.c	088B7740	SNC 1.2.7503.0	-O2
 src/Layout_GetPartPos3.cpp	088B7708	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Layout_GetPartPriority.cpp	088B8188	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6108,7 +6109,6 @@ src/func_088B607C.c	088B607C	SNC 1.2.7503.0	-O2
 src/func_088B6170.cpp	088B6170	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B6190.cpp	088B6190	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B61D4.cpp	088B61D4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088B7374.c	088B7374	SNC 1.2.7503.0	-O2
 src/func_088B97E8.cpp	088B97E8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BCB10.c	088BCB10	SNC 1.2.7503.0	-O2
 src/func_088BD3BC.cpp	088BD3BC	SNC 1.2.7503.0	-O2 CPP

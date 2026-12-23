@@ -1,6 +1,6 @@
 #include "game/layout_funcs.h"
 
-int func_088B7374(Layout *l, int part, Vec3W *offset)
+int Layout_GetPartOffset3(Layout *l, int part, Vec3W *offset)
 {
     LayoutPart *p = Layout_GetPartInfo(l, part);
     if (p) {

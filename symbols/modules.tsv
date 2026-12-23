@@ -2423,8 +2423,8 @@
 088B71E4	Layout_SetPartOffset	?
 088B7218	Layout_SetPartOffsetNamed	?
 088B7278	Layout_SetPartOffset3	?
-088B7334	Layout_GetPartOffsetNamed	?
-088B7374	func_088B7374	?
+088B7334	Layout_GetPartOffset3Named	?
+088B7374	Layout_GetPartOffset3	?
 088B73E8	Layout_ResetPartOffsetNamed	?
 088B7418	Layout_ResetPartOffset	?
 088B7470	Layout_SetAllPartOffsets	?
