@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="1000" height="240">
+<rect width="1000" height="240" fill="#0d1117"/>
+<text x="8" y="26" font-size="17" font-family="sans-serif" fill="#ffffff">Libraries: 44.13% of code (808 / 1,063 functions)</text>
+<g><title>CRI middleware: 500 / 648 functions, 41.01% of code</title>
+<clipPath id="c0"><rect x="1.00" y="41.00" width="486.28" height="198.00"/></clipPath>
+<rect x="1.00" y="41.00" width="490.28" height="198.00" fill="#6e7681"/>
+<rect x="1.00" y="41.00" width="490.28" height="81.20" fill="#2ea043"/>
+<text x="8.00" y="60.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c0)">CRI middleware</text>
+<text x="8.00" y="76.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c0)">41.01%</text>
+</g>
+<g><title>libc, libm, libgcc: 134 / 179 functions, 48.00% of code</title>
+<clipPath id="c1"><rect x="493.28" y="41.00" width="317.86" height="198.00"/></clipPath>
+<rect x="493.28" y="41.00" width="321.86" height="198.00" fill="#6e7681"/>
+<rect x="493.28" y="41.00" width="321.86" height="95.04" fill="#2ea043"/>
+<text x="500.28" y="60.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c1)">libc, libm, libgcc</text>
+<text x="500.28" y="76.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c1)">48%</text>
+</g>
+<g><title>libsas and other SDK: 62 / 114 functions, 28.60% of code</title>
+<clipPath id="c2"><rect x="817.14" y="41.00" width="177.86" height="129.89"/></clipPath>
+<rect x="817.14" y="41.00" width="181.86" height="129.89" fill="#6e7681"/>
+<rect x="817.14" y="41.00" width="181.86" height="37.16" fill="#2ea043"/>
+<text x="824.14" y="60.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c2)">libsas and other SDK</text>
+<text x="824.14" y="76.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c2)">28.60%</text>
+</g>
+<g><title>libgu: 112 / 122 functions, 78.71% of code</title>
+<clipPath id="c3"><rect x="817.14" y="172.89" width="177.86" height="66.11"/></clipPath>
+<rect x="817.14" y="172.89" width="181.86" height="66.11" fill="#6e7681"/>
+<rect x="817.14" y="172.89" width="181.86" height="52.03" fill="#2ea043"/>
+<text x="824.14" y="191.89" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c3)">libgu</text>
+<text x="824.14" y="207.89" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c3)">78.71%</text>
+</g>
+</svg>

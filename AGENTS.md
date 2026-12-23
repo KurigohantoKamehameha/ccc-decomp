@@ -21,7 +21,7 @@ docs/NOTES.md (findings per session) before the first function.
 
 ## Setup
 Needs Python 3, `mips-linux-gnu` binutils, wibo, the SNC compiler (not distributed here) and your own
-decrypted JP EBOOT. Follow the Setup section of README.md, copy tools/sncenv.example.sh to your own
+decrypted JP EBOOT. Follow the Setup section of docs/TOOLS.md, copy tools/sncenv.example.sh to your own
 file, fill in the paths and point `CCC_SNCENV` at it. `python3 tools/build.py` must print OK before you
 start.
 
@@ -37,7 +37,7 @@ loops only match with `-O3`, and every `-O2` match tested also matches with `-O3
 - Claim an address range (or a list of functions) with the owner before starting, so two people never
   draft the same function. Use your own `BT_ID` and your own accumulation folder.
 - Hand in matches as commits or pull requests that contain only the new `src/` files, the
-  symbols/matches.tsv lines and any new headers. Regenerate README progress and docs/REMAINING.md
+  symbols/matches.tsv lines and any new headers. Regenerate the progress pictures and docs/REMAINING.md
   (`python3 tools/progress.py --readme`, `python3 tools/remaining.py`) or leave them to the owner.
 - Report near misses (function, diff count, what is left) instead of committing them; they are good
   permuter jobs.
@@ -53,7 +53,7 @@ loops only match with `-O3`, and every `-O2` match tested also matches with `-O3
    `//== NAME CPP` or `//== NAME XC`; `<<<a|||b>>>` expands to variants.
 4. Near misses: `tools/pipeline/climb.py FILE` (rewrites only the cases that still differ, using the
    patterns below, and keeps whatever scores better), `tools/pipeline/variants.py`,
-   `tools/sdiff.py NAME FILE C|CPP --all`, the permuter (`tools/snperm.py`, see README).
+   `tools/sdiff.py NAME FILE C|CPP --all`, the permuter (`tools/snperm.py`, see docs/TOOLS.md).
    For register or spill differences, `tools/pipeline/sncra.py NAME FILE CPP` prints the allocator's own
    priorities and choices for our build.
 5. Save and verify: `python3 tools/collect.py <dir>`, then `python3 tools/build.py` (must print OK).
