@@ -944,6 +944,7 @@ src/Tutorial_Dtor.cpp	088B6010	SNC 1.2.7503.0	-O2 CPP
 src/Tutorial_LoadAssets.c	088B629C	SNC 1.2.7503.0	-O2
 src/Tutorial_LoadPack.c	088B61FC	SNC 1.2.7503.0	-O2
 src/Tutorial_RequestPack.cpp	088B5F30	SNC 1.2.7503.0	-O2 CPP
+src/Var_AddClamp.cpp	0880581C	SNC 1.2.7503.0	-O2 CPP
 src/Var_Get.c	08805808	SNC 1.2.7503.0	-O2
 src/Var_Set.c	088057F4	SNC 1.2.7503.0	-O2
 src/cri/criCheap_Allocate.c	08983D88	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
@@ -2508,6 +2509,7 @@ src/func_088504E4.cpp	088504E4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088504F0.cpp	088504F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08850520.c	08850520	SNC 1.2.7503.0	-O2
 src/func_088505FC.cpp	088505FC	SNC 1.2.7503.0	-O3 CPP
+src/func_088508B8.cpp	088508B8	SNC 1.2.7503.0	-O2 CPP
 src/func_08851398.cpp	08851398	SNC 1.2.7503.0	-O3 CPP
 src/func_08851C5C.cpp	08851C5C	SNC 1.2.7503.0	-O2 CPP
 src/func_0885204C.cpp	0885204C	SNC 1.2.7503.0	-O2 CPP
