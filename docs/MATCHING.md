@@ -831,6 +831,11 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   equal cases gave `lhu; blez; lw`. When two look-alike loops resist, try writing them differently from each other.
 - `slt` in front of a loop that reads the source of a copy instead of the copy (`slt v1,a2,t2` before `move v0,a2`) is the
   scheduler moving the compare over the copy, not copy propagation: change the order or priority of the copies.
+- Memory that is reloaded after every store but whose first element is kept apart from other pointers comes from a struct
+  with an inline `float &operator[](int i) { return (&x)[i]; }` (func_08945E10). Reading the other object through a cast of
+  the whole object (`((float *)m)[4 + i]`) keeps its loads behind those stores, while a named field lets SNC hoist them.
+- A clamp whose low case sits after the high case (`bc1t` to a block with `mov.s f13,zero`) is
+  `v >= lo ? (v <= hi ? v : hi) : lo`; with `v < lo` first the branch is `bc1f`.
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
