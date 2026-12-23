@@ -21,7 +21,7 @@ typedef struct Effect {
     int fE4;
     int fE8;
     int bone;
-    void *model;
+    void *target;
     short fF4;
     short fF6;
     int skeleton;

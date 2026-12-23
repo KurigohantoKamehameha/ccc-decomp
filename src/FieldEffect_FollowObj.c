@@ -1,14 +1,6 @@
 #include "game/vec.h"
+#include "game/effect.h"
 
-typedef struct Color4 { float r, g, b, a; } Color4;
-typedef struct Dst {
-    char pad00[0xE0];
-    int (*update)(void);
-    char padE4[0x24];
-    Vec3 pos1, pos2;
-    char pad120[0x10];
-    Color4 color;
-} Dst;
 typedef struct Src {
     char pad00[0xEC];
     int flags;
@@ -20,24 +12,24 @@ typedef struct Src {
     float alpha;
 } Src;
 int FieldEffect_IsVisible(void);
-static inline void SetWhite(Color4 *out, const Src *s)
+static inline void SetWhite(Vec4 *out, const Src *s)
 {
-    Color4 c;
-    c.r = 1.0f;
-    c.g = 1.0f;
-    c.b = 1.0f;
-    c.a = s->alpha;
+    Vec4 c;
+    c.x = 1.0f;
+    c.y = 1.0f;
+    c.z = 1.0f;
+    c.w = s->alpha;
     *out = c;
 }
-int FieldEffect_FollowObj(Dst *d, Src *s)
+int FieldEffect_FollowObj(Effect *d, Src *s)
 {
-    d->pos1 = s->pos1;
-    d->pos2 = s->pos2;
+    d->position = s->pos1;
+    d->scale = s->pos2;
     SetWhite(&d->color, s);
     if (s->flags & 0x10000) {
-        d->update = FieldEffect_IsVisible;
+        d->callback = FieldEffect_IsVisible;
         return 0;
     }
-    d->update = 0;
+    d->callback = 0;
     return 1;
 }

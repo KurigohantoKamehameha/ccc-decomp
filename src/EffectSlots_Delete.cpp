@@ -1,19 +1,14 @@
-struct Slot {
-    int id;
-    void *o;
-    float f;
-    int x;
-    Slot() : id(-1), o(0), f(-1.0f), x(-1) {}
-};
-extern "C" Slot g_EffectSlots[1];
+#include "game/effect_slot.h"
+
+extern "C" EffectSlot g_EffectSlots[1];
 extern "C" void Effect_Delete(void *);
 extern "C" void EffectSlots_Delete(void *o) {
     int i;
-    Slot *e;
+    EffectSlot *e;
     for (i = 0, e = g_EffectSlots; i < 36; i++, e++) {
-        if (e->o && e->o == o) {
-            Effect_Delete(e->o);
-            *e = Slot();
+        if (e->effect && e->effect == o) {
+            Effect_Delete(e->effect);
+            *e = EffectSlot();
             break;
         }
     }

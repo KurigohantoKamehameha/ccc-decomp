@@ -1,13 +1,12 @@
 #include "game/vec.h"
-
-struct Chan { const char *name; int f4; int f8; int ch; int f10; int f14; int volume; unsigned char kind; int id; int f24; int times[2]; int index; int f34[3]; };
+#include "game/atrac.h"
 struct Fade { int mode; float value; float step; int target; };
-struct Sound { int f0; struct Chan ch[2]; struct Fade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[8]; struct Mat44A view; unsigned char v0; unsigned char v1; };
+struct Sound { int f0; struct Atrac ch[2]; struct Fade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[8]; struct Mat44A view; unsigned char v0; unsigned char v1; };
 extern "C" {
 extern struct Mat44A g_IdentityMatrix;
 extern unsigned char g_SoundChannelStarted[1];
 extern int g_NextVoiceIds[1];
-extern struct Chan g_NextStreams[1];
+extern struct Atrac g_NextStreams[1];
 extern struct Fade g_NextFades[1];
 extern char *g_Camera;
 struct Mat44A *Camera_GetListenerMatrix(void *);
@@ -17,7 +16,7 @@ int At3_IsFinished(int);
 void At3_UpdateDelay(int);
 void At3_SetVolume(int, int);
 void Sound_StopAt3(int);
-int Sound_PlayAt3(struct Chan *);
+int Sound_PlayAt3(struct Atrac *);
 void Sound_UpdateQueuedSe(struct Sound *);
 void SeVoice_UpdateFinished(void);
 }
@@ -50,7 +49,7 @@ extern "C" void Sound_Update(struct Sound *s) {
                     if (vol <= 0) {
                         s->fade[ch].mode = 2;
                         Sound_StopAt3(ch);
-                        s->ch[ch].id = -1;
+                        s->ch[ch].f20 = -1;
                     }
                 } else if (s->fade[ch].mode == 3) {
                     int vol = Lerp(s->ch[ch].volume, s->fade[ch].target, s->fade[ch].value);

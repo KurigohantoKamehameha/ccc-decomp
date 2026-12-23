@@ -12,7 +12,8 @@ typedef struct Atrac {
     int atracId;
     int volume;
     unsigned char f1C;
-    char pad1D[0x7];
+    char pad1D[0x3];
+    int f20;
     unsigned char needsData;
     char pad25[0x3];
     int loopFiles[2];

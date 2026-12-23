@@ -1,3 +1,4 @@
-struct KE { int x; int k; int a; int b; };
-extern "C" struct KE g_EffectSlots[1];
-extern "C" struct KE *EffectSlots_Find(int k){ struct KE *e = g_EffectSlots; for (int i = 0; i < 36; i++, e++) { if (e->k == 0) continue; if (e->k == k) return e; } return 0; }
+#include "game/effect_slot.h"
+
+extern "C" EffectSlot g_EffectSlots[1];
+extern "C" EffectSlot *EffectSlots_Find(int k){ EffectSlot *e = g_EffectSlots; for (int i = 0; i < 36; i++, e++) { if ((int)e->effect == 0) continue; if ((int)e->effect == k) return e; } return 0; }

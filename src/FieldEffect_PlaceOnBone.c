@@ -13,7 +13,7 @@ int FieldEffect_PlaceOnBone(Effect *o)
     Vfpu_Mat4Identity(&m);
     if (o) {
         Mat4 r;
-        Model_GetWorldMatrixById(((char *)o->model) + 0x3F0, o->bone, &m);
+        Model_GetWorldMatrixById(((char *)o->target) + 0x3F0, o->bone, &m);
         Mat4_Set(r.m, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7],
                       m.m[8], m.m[9], m.m[10], m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
         Mat4_NormalizeAxes(&r);

@@ -3,6 +3,7 @@
 
 #include "game/effect.h"
 
+#ifdef __cplusplus
 struct EffectSlot {
     int id;
     Effect *effect;
@@ -10,5 +11,13 @@ struct EffectSlot {
     int f0C;
     EffectSlot() : id(-1), effect(0), time(-1.0f), f0C(-1) {}
 };
+#else
+typedef struct EffectSlot {
+    int id;
+    Effect *effect;
+    float time;
+    int f0C;
+} EffectSlot;
+#endif
 
 #endif

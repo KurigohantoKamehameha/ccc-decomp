@@ -1,3 +1,5 @@
+#include "game/effect_slot.h"
+
 struct Task {
     char pad0[0xDC];
     void *fDC;
@@ -9,11 +11,7 @@ struct Task {
     unsigned short fF4;
     unsigned short fF6;
 };
-struct Sub {
-    int f00;
-    int f04;
-    float f08;
-};
+
 extern unsigned short D_08A1FA48;
 void func_0883BEE4(void);
 void FieldEffect_Add(void);
@@ -23,10 +21,10 @@ void FieldEffect_UpdateMode5(void);
 void FieldEffect_UpdateMode6(void);
 void FieldEffect_UpdateMode7(void);
 struct Task *EffectSystem_CreateWithCallback(int, int, void (*)(void));
-struct Sub *EffectSlots_Find(struct Task *);
+struct EffectSlot *EffectSlots_Find(struct Task *);
 struct Task *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0) {
     struct Task *t;
-    struct Sub *sub;
+    struct EffectSlot *sub;
     if (p1 == -1) {
         return 0;
     }
@@ -35,7 +33,7 @@ struct Task *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0) {
     if (t) {
         if (f0 >= 0.0f) {
             sub = EffectSlots_Find(t);
-            sub->f08 = f0;
+            sub->time = f0;
         }
         t->fEC = p2;
         t->fF0 = p0;
@@ -46,24 +44,24 @@ struct Task *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0) {
             t->fE4 = 0;
             break;
         case 3:
-            if (sub) { t->fDC = (void *)FieldEffect_UpdateMode3; t->fE4 = &sub->f08; }
+            if (sub) { t->fDC = (void *)FieldEffect_UpdateMode3; t->fE4 = &sub->time; }
             else { t->fDC = (void *)FieldEffect_UpdateMode3; t->fE4 = 0; }
             break;
         case 4:
-            if (sub) { t->fDC = (void *)FieldEffect_UpdateMode4; t->fE4 = &sub->f08; }
+            if (sub) { t->fDC = (void *)FieldEffect_UpdateMode4; t->fE4 = &sub->time; }
             else { t->fDC = (void *)FieldEffect_UpdateMode4; t->fE4 = 0; }
             break;
         case 5:
-            if (sub) { t->fDC = (void *)FieldEffect_UpdateMode5; t->fE4 = &sub->f08; }
+            if (sub) { t->fDC = (void *)FieldEffect_UpdateMode5; t->fE4 = &sub->time; }
             else { t->fDC = (void *)FieldEffect_UpdateMode5; t->fE4 = 0; }
             break;
         case 6:
-            if (sub) { t->fDC = (void *)FieldEffect_UpdateMode6; t->fE4 = &sub->f08; }
+            if (sub) { t->fDC = (void *)FieldEffect_UpdateMode6; t->fE4 = &sub->time; }
             else { t->fDC = (void *)FieldEffect_UpdateMode6; t->fE4 = 0; }
             break;
         case 7:
             t->fF6 |= D_08A1FA48;
-            if (sub) { t->fDC = (void *)FieldEffect_UpdateMode7; t->fE4 = &sub->f08; }
+            if (sub) { t->fDC = (void *)FieldEffect_UpdateMode7; t->fE4 = &sub->time; }
             else { t->fDC = (void *)FieldEffect_UpdateMode7; t->fE4 = 0; }
             break;
         }
