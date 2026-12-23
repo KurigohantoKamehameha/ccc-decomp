@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct S { char p[0x1E0]; char layout[0x568]; int moving; };
 extern "C" int Layout_IsMotionStop(void *);
 extern "C" void Layout_Update(void *);
@@ -8,7 +10,7 @@ extern "C" void func_08858778(S *s)
         H saved(s);
         int end = Layout_IsMotionStop(saved.l);
         s = saved.s;
-        void *m = saved.l;
+        Layout *m = (Layout *)saved.l;
         if (end)
             s->moving = 0;
         Layout_Update(m);

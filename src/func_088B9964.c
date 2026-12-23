@@ -1,13 +1,12 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-extern void func_088B988C(int);
-void *func_088B9964(int id, void *ptr, unsigned char reset, unsigned char load)
+#include "game/layout_funcs.h"
+
+Script *func_088B9964(int id, int bank, unsigned char reset, unsigned char copy)
 {
-    void *res = LayoutRes_Get(id, load != 0);
-    if (!res)
+    Script *script = LayoutRes_Get(id, copy != 0);
+    if (!script)
         return 0;
     if (reset == 1)
         func_088B988C(id);
-    Mob_SetFrame(res, ptr);
-    return res;
+    Mob_SetFrame(script, bank);
+    return script;
 }

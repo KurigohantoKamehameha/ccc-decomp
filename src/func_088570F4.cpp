@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/layout.h"
 extern "C" {
 struct Info { char pad0[0x14]; int f14; };
 
@@ -8,11 +9,11 @@ struct LocalLayout { char p0[0x40]; Vec2A f40; char p50[0x10]; void Pos(Vec2A p)
 struct Marker { unsigned char f0; char pad1[0x3]; int f4; int f8; int fC; int f10; char pad14[0x4]; int f18; int f1C; };
 struct S { char pad0[0xC0]; LocalLayout l[2]; char pad180[0x5CC]; Marker m[2]; char pad78C[0x74]; };
 extern char D_089B170C[1];
-void Layout_PlayMotion(LocalLayout *, char *, int, char *);
+void Layout_PlayMotion(void *, char *, int, char *);
 int sprintf(char *, const char *, ...);
 Vec2A func_0885796C(S *, Marker *);
 void func_088560B4(LocalLayout *, int, int);
-void Layout_ShowPart(LocalLayout *, int, void *);
+void Layout_ShowPart(void *, int, void *);
 void func_088561FC(LocalLayout *, unsigned int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }

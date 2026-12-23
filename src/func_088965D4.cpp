@@ -1,7 +1,9 @@
+#include "game/layout.h"
+
 extern "C" {
 #include "game/panel_surface.h"
 struct Named { const char *name; int id; };
-struct S { char p[0x50]; char l0[0x60]; char l1[0x24]; int fD4; char q[0x38]; Surface a[10], b[10], c[2]; char f7F0[0x6C]; char seq[0x10]; int state; unsigned char f870; char r[0x47]; int f8B8; };
+struct S { char p[0x50]; Layout l0; char l1[0x24]; int fD4; char q[0x38]; Surface a[10], b[10], c[2]; char f7F0[0x6C]; char seq[0x10]; int state; unsigned char f870; char r[0x47]; int f8B8; };
 extern const char D_089B8958[1], D_089B86E8[1], D_089B8968[1], D_089B8870[1], D_089B889C[1], D_089B888C[1], D_089B88BC[1], D_089B88AC[1], D_089B887C[1], D_089B8628[1];
 extern const char *D_08A28CB0, *D_08A28CB4; extern int D_08A2933C;
 void OptionMenu_SetPhase(void *, int); void OptionMenu_SetState(void *, const char *, int); void func_08894A9C(S *); void Layout_Setup(void *, int, int, int, bool, bool); void Layout_SetFlags(void *, int); void func_088B81F8(void *, int); void MenuIndicator_Init(void *);
@@ -16,11 +18,11 @@ void func_088965D4(S *s)
         break;
     case 1:
         func_08894A9C(s);
-        char *l = s->l0;
+        Layout *l = &s->l0;
         Layout_Setup(l, 0x415, 0x415, 0x13B, 1, 1);
         Layout_SetFlags(l, D_08A2933C);
         func_088B81F8(l, s->f8B8);
-        char *m = s->l1;
+        Layout *m = (Layout *)s->l1;
         Layout_Setup(m, 0x416, 0x416, 0x13B, 1, 1);
         MenuIndicator_Init(s->f7F0);
         Named names[3] = { { D_089B8958, 0x134000C }, { D_089B86E8, 0x134000C }, { D_089B8968, 0x1340011 } };
@@ -43,7 +45,7 @@ void func_088965D4(S *s)
         break;
     case 2:
         OptionMenu_SetStageParts(s);
-        if (Layout_IsMotionStop(s->l0) == 1) {
+        if (Layout_IsMotionStop(&s->l0) == 1) {
             for (int i = 0; i < s->fD4; i++)
                 Layout_ShowPart(s->l1, i, 1);
             OptionMenu_SetState(s->seq, D_089B8628, 0);

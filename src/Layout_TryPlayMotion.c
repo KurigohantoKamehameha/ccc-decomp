@@ -1,17 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
-typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
-typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
-typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
+#include "game/layout_funcs.h"
 
-void Layout_TryPlayMotion(int *param_1,undefined4 param_2,undefined1 param_3,undefined1 param_4)
-
+void Layout_TryPlayMotion(Layout *l, int motion, unsigned char restart, unsigned char loop)
 {
-  if (*param_1 != 0) {
-    Layout_PlayMotion(param_1,param_2,param_3,param_4);
-    *(uint *)*param_1 = *(uint *)*param_1 | 1;
-  }
-  return;
+    if (l->mob) {
+        Layout_PlayMotion(l, motion, restart, loop);
+        l->mob->flags |= 1;
+    }
 }

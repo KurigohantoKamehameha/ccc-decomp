@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 inline int Pack(int r, int g, int b, int a) { return (a << 24) | (r << 16) | (g << 8) | b; }

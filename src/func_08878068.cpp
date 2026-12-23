@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct __attribute__((aligned(16))) P2 { float x, y; void Down(float d) { y -= d; } P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 struct Surface { P2 pos; char p[0x10]; int col; int f24, f28, f2C, f30, f34, f38; char q[0x14];

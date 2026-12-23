@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" { extern unsigned int D_089BB8A4; void Surface_SetResource(void *, int); }
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; Color() {} Color(int c) { v = c; } };
@@ -6,7 +8,7 @@ struct Surface { char p[0x20]; Color col; int f24, f28, f2C, f30, f34, f38; char
     void SetFirst(int i) { if (i == 0) Surface_SetResource(this, 0x13D006F); else Surface_SetResource(this, 0x13D0070); }
     void Init() { f28 = 14; f38 = 1; f34 |= D_089BB8A4; }
     void SetAlphaI(int a) { int v = col.v; col.v = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); } };
-struct Layout { char p[0x60]; };
+
 struct Part { const char *name; int id; };
 struct Sel { int a, b, c; bool d, e; Sel(const Sel &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e) {} };
 struct State { char p[0x14]; Sel sel; char q[0xC]; };

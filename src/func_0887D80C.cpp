@@ -1,16 +1,17 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
 struct __attribute__((aligned(16))) A2 : Vec2 {};
 union Color { struct { unsigned char r, g, b, a; }; int v; int V() const { return v; } };
 struct Sub { int f0; int f4; };
-struct S { char p[0x170]; char layout[0x10B4]; Sub sub; char q[0x6E0]; int f190C; char r[0x61C0 - 0x1910]; char f61C0[4]; };
+struct S { char p[0x170]; Layout layout; char pad1D0[0x1054]; Sub sub; char q[0x6E0]; int f190C; char r[0x61C0 - 0x1910]; char f61C0[4]; };
 extern "C" {
 extern int D_08A2D8B0, D_08A2D8B4, D_08A2D8B8, D_08A2D8BC, D_08A2D8C0;
 extern Vec2 D_08A2D8D0, D_08A2D8E0, D_08A2D8F0, D_08A2D900, D_08A2D910;
 extern float D_089BB8B0;
-int Layout_FindPart(void *, const char *);
-void Layout_GetPartPos(void *, int, Vec2 *);
-Color Layout_GetPartColorNamed(void *, const char *);
+int Layout_FindPart(Layout *, const char *);
+void Layout_GetPartPos(Layout *, int, Vec2 *);
+Color Layout_GetPartColorNamed(Layout *, const char *);
 void func_088BA6B0(Vec2 *, Vec2 *, Vec2 *, const char *, int, int, int, int, int);
 void func_088BA77C(int, int, float, float, float, float);
 void func_0889CD98(void *, int);
@@ -49,17 +50,17 @@ extern "C" void func_0887D80C(S *s, const char *t0, const char *t1, const char *
         A2 pos;
         pos.x = 0.0f;
         pos.y = 0.0f;
-        Layout_GetPartPos(s->layout, Layout_FindPart(s->layout, n0), &pos);
+        Layout_GetPartPos(&s->layout, Layout_FindPart(&s->layout, n0), &pos);
         pos.x -= D_08A2D8F0.x * 0.5f;
         Color c, d;
-        c = Layout_GetPartColorNamed(s->layout, n0);
+        c = Layout_GetPartColorNamed(&s->layout, n0);
         func_088BA6B0(&pos, &D_08A2D8D0, &D_08A2D8F0, t0, 0x1C, c.V(), 1, 0xE, 0);
         Sub *sub = &s->sub;
         func_088BA77C(1, 0xE, 15.0f, 47.0f, 190.0f, 429.0f);
-        Layout_GetPartPos(s->layout, Layout_FindPart(s->layout, n1), &pos);
+        Layout_GetPartPos(&s->layout, Layout_FindPart(&s->layout, n1), &pos);
         pos.x -= D_08A2D910.x * 0.5f;
         pos.y -= sub->f4 * D_08A2D910.y;
-        c = Layout_GetPartColorNamed(s->layout, n1);
+        c = Layout_GetPartColorNamed(&s->layout, n1);
         c.r = 0x3F;
         c.g = 0xDE;
         c.b = 0xBD;

@@ -1,5 +1,6 @@
 #include "game/actor.h"
 #include "game/battle_unit.h"
+#include "game/layout.h"
 typedef struct {
     char pad[0xC];
     void *animation;
@@ -12,7 +13,7 @@ typedef struct {
 
 extern void MotionPak_Release(void *), MotionSet_SetPak(Model *, int, void *), func_08843434(BattleUnit *, int),
     EffectSystem_RemovePack(void *), File_Free(void *);
-extern void Layout_Release(void *), TexBank_Free(int), ResTable_Remove(int), LayoutRes_Unload(int),
+extern void Layout_Release(Layout *), TexBank_Free(int), ResTable_Remove(int), LayoutRes_Unload(int),
     Sound_StopVoice(void *, int, void *), ObjFile_ReleaseByFlags(int, void *);
 extern void *g_Sound;
 void func_08840D88(BattleUnit *s)

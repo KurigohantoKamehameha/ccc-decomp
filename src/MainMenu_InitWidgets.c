@@ -1,13 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
-
-typedef struct {
-    char pad00[0x40];
-    Vec2A offset;
-    char pad50[0x10];
-} Layout;
-
+#include "game/layout.h"
 extern int rand(void);
 extern void Layout_Setup(Layout *, int, int, int, unsigned char, unsigned char);
 extern void func_088B8848(Layout *, unsigned int);
@@ -23,7 +17,7 @@ void MainMenu_InitWidgets(Layout *widgets)
         Vec2A position;
         position.x = (float)(rand() & -2048) * 2.2305175662041e-07f;
         position.y = (float)(rand() & -2048) * 1.1129304766655e-07f;
-        widget->offset = position;
+        widget->pos = position;
         ++index;
         ++widget;
     } while (index < 3);

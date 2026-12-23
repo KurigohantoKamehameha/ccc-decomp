@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 extern "C" {
 
 typedef int s32;

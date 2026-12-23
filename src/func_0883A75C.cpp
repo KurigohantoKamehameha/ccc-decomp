@@ -1,5 +1,6 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
+#include "game/layout.h"
 extern "C" void func_08856834(int *, int, int, int);
 extern "C" {
 
@@ -16,7 +17,7 @@ void func_0883E224(BattleView *, int, int); int func_0884BE5C(int, int);
 char *ChaData_Text0(int); char *ChaData_Text1(int); int strcmp(const char *, const char *);
 void func_08857ABC(Hud *, char *, bool); int func_088372C0(int, int);
 int func_0884F3B0(BattleView *, int, int, int, bool, bool);
-void Layout_ShowPartNamed(int *, char *, int); void Layout_SetPartNamed(int *, char *, int);
+void Layout_ShowPartNamed(void *, char *, int); void Layout_SetPartNamed(void *, char *, int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline bool Fl(BattleUnit *u, int m) { return (u->f1140 & m) != 0; }
 int func_0883A75C(BattleView *b, int idx, int arg)

@@ -1,10 +1,10 @@
-#include "game/funcs.h"
-typedef struct P { int d[0x1E0 / 4]; } P;
-void func_088B9FDC(void *l, char *name, P *src)
+#include "game/layout_funcs.h"
+
+void func_088B9FDC(Mob *mob, const char *name, const MobPart *task)
 {
-    if (src) {
-        P *p = Layout_FindPartPtr(l, name);
+    if (task) {
+        MobPart *p = Layout_FindPartPtr(mob, name);
         if (p)
-            *p = *src;
+            *p = *task;
     }
 }

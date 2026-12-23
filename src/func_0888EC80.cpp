@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" {
 struct F { char p[0x29]; unsigned char done; bool Done() { return done; } };
 struct S { char p0[0x60]; char a[8]; int cur; char p6c[0x54]; char c0[0x130]; char f1F0[0xB8]; char f2A8[0x14]; F f2BC; };

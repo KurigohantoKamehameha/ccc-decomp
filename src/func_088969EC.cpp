@@ -1,18 +1,19 @@
 #include "game/save.h"
+#include "game/layout.h"
 extern "C" {
 typedef unsigned char T;
 struct Opt { int f0; unsigned char f4; char p5[3]; int f8; int fC; unsigned char f10; char p11[3]; int f14; unsigned char f18; };
-struct S { char p[0xB0]; char l1[0x7AC]; char seq[0x18]; Opt opt; int f890, f894; char q[0x24]; SaveConfig def; SaveConfig cur; };
+struct S { char p[0xB0]; Layout l1; char pad110[0x74C]; char seq[0x18]; Opt opt; int f890, f894; char q[0x24]; SaveConfig def; SaveConfig cur; };
 extern const char D_089B8638[1];
-int func_088BB250(unsigned char); int func_088BB2F8(unsigned char); void OptionMenu_SetState(void *, const char *, int); void func_08895094(S *, SaveConfig *); void func_08895118(Opt *, int, int, int, int, int, int, int); SaveConfig func_08895144(Opt *); int func_088BACA4(int *, int, int, T); int func_088BAAC4(int *, int, int, T, T); int func_088BAE00(int *, int, int, T); int func_088BB430(unsigned char); int func_088BB478(unsigned char); int func_088BB204(int); void Layout_PlayMotion(void *, int, int, int); void Se_Play(int); void OptionMenu_SetStageParts(S *);
+int func_088BB250(unsigned char); int func_088BB2F8(unsigned char); void OptionMenu_SetState(void *, const char *, int); void func_08895094(S *, SaveConfig *); void func_08895118(Opt *, int, int, int, int, int, int, int); SaveConfig func_08895144(Opt *); int func_088BACA4(int *, int, int, T); int func_088BAAC4(int *, int, int, T, T); int func_088BAE00(int *, int, int, T); int func_088BB430(unsigned char); int func_088BB478(unsigned char); int func_088BB204(int); void Layout_PlayMotion(Layout *, int, int, int); void Se_Play(int); void OptionMenu_SetStageParts(S *);
 }
 inline void Toggle(S *s, unsigned char &v)
 {
     if (func_088BB430(1)) {
-        Layout_PlayMotion(s->l1, 0, 1, 0);
+        Layout_PlayMotion(&s->l1, 0, 1, 0);
         v = !v;
     } else if (func_088BB478(1)) {
-        Layout_PlayMotion(s->l1, 1, 1, 0);
+        Layout_PlayMotion(&s->l1, 1, 1, 0);
         v = !v;
     }
 }
@@ -20,10 +21,10 @@ inline void Pick(S *s, int *v, int n)
 {
     int r = func_088BAAC4(v, n, 0, 1, 1);
     if (r == 3) {
-        Layout_PlayMotion(s->l1, 0, 1, 0);
+        Layout_PlayMotion(&s->l1, 0, 1, 0);
         s->f894 = 0;
     } else if (r == 4) {
-        Layout_PlayMotion(s->l1, 1, 1, 0);
+        Layout_PlayMotion(&s->l1, 1, 1, 0);
         s->f894 = 0;
     }
 }
@@ -58,10 +59,10 @@ extern "C" void func_088969EC(S *s)
             if (prev != s->opt.f8) {
                 if (r == 3) {
                     Se_Play(10);
-                    Layout_PlayMotion(s->l1, 0, 1, 0);
+                    Layout_PlayMotion(&s->l1, 0, 1, 0);
                 } else if (r == 4) {
                     Se_Play(9);
-                    Layout_PlayMotion(s->l1, 1, 1, 0);
+                    Layout_PlayMotion(&s->l1, 1, 1, 0);
                 }
                 {
             SaveConfig c;
@@ -78,10 +79,10 @@ extern "C" void func_088969EC(S *s)
                 int up = 0, down = 0;
                 if (r == 3) {
                     down = 1;
-                    Layout_PlayMotion(s->l1, 0, 1, 0);
+                    Layout_PlayMotion(&s->l1, 0, 1, 0);
                 } else if (r == 4) {
                     up = 1;
-                    Layout_PlayMotion(s->l1, 1, 1, 0);
+                    Layout_PlayMotion(&s->l1, 1, 1, 0);
                 }
                 {
             SaveConfig c;

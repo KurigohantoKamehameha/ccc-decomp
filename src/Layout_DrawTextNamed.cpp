@@ -1,6 +1,7 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-struct Layout { void *handle; };
+
 struct Point { float x; float y; Point() {} Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 struct Size { float w; float h; };
 extern "C" Point *func_089986A8(Point *, const Point *, const Point *);

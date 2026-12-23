@@ -1,4 +1,4 @@
-#include "game/layout.h"
+#include "game/layout_funcs.h"
 
 typedef struct {
     char pad00[0x10];

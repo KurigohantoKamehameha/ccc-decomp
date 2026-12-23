@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct B0 { char p[0x44]; virtual void v0(); virtual void v1(); };
 struct B : B0 { char q[0x50 - 0x48]; };
 struct C { float a; float b; } __attribute__((aligned(16)));

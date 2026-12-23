@@ -1,10 +1,12 @@
+#include "game/layout.h"
+
 extern "C" {
 #include "game/funcs.h"
 #include "game/protos.h"
 
 void func_08854D48(int, int *);
 
-void func_088560B4(void *display, int value, int base)
+void func_088560B4(Layout *display, int value, int base)
 {
     int digits[5];
     unsigned char visible[5];

@@ -1,13 +1,15 @@
+#include "game/layout.h"
+
 union Color { int word; unsigned char rgba[4]; };
 extern "C" {
-struct S { char p[0x60]; char lay[0x60]; char popup[0x130]; char field[0xB8]; char seq[0x48]; char f2F0[0x20]; int mode, tab, f318, cur; char q[0x21]; unsigned char f341; };
+struct S { char p[0x60]; Layout lay; char popup[0x130]; char field[0xB8]; char seq[0x48]; char f2F0[0x20]; int mode, tab, f318, cur; char q[0x21]; unsigned char f341; };
 extern const char D_089B7FA8[1], D_089B7FB0[1], D_089B7FB8[1], D_089B8364[1], D_089B836C[1], D_089B837C[1], D_089B838C[1];
 int NameEntry_IsState(void *, const char *);
 void func_08893210(S *, int, void *);
-Color Layout_GetPartColorNamed(void *, const char *);
-void func_088B7A2C(void *, const char *, Color);
+Color Layout_GetPartColorNamed(Layout *, const char *);
+void func_088B7A2C(Layout *, const char *, Color);
 const char *NameEntry_GetTabPart(S *, int);
-void Layout_Draw(void *);
+void Layout_Draw(Layout *);
 void PopupDialog_Draw(void *);
 void func_0889CD98(void *, int);
 void func_0889CC08(void *);
@@ -15,11 +17,11 @@ void func_0888F934(S *);
 void func_0888F700(S *);
 void func_0888F868(S *);
 inline void Tint(S *s, const char *part) {
-        Color c = Layout_GetPartColorNamed(s->lay, part);
+        Color c = Layout_GetPartColorNamed(&s->lay, part);
         c.rgba[0] = 0xD;
         c.rgba[1] = 0x30;
         c.rgba[2] = 0x48;
-        func_088B7A2C(s->lay, part, c);
+        func_088B7A2C(&s->lay, part, c);
 }
 void func_0888ED64(S *s)
 {
@@ -27,23 +29,23 @@ void func_0888ED64(S *s)
         func_08893210(s, s->f341, s->f2F0);
     Color un;
     un.word = 0;
-    Color base = Layout_GetPartColorNamed(s->lay, D_089B8364);
+    Color base = Layout_GetPartColorNamed(&s->lay, D_089B8364);
     if (s->mode == 0) {
         Color a;
         a.word = -1;
         a.rgba[3] = base.rgba[3];
-        func_088B7A2C(s->lay, D_089B836C, a);
+        func_088B7A2C(&s->lay, D_089B836C, a);
         Color b;
         b.word = 0;
-        func_088B7A2C(s->lay, D_089B837C, b);
+        func_088B7A2C(&s->lay, D_089B837C, b);
     } else {
         Color b;
         b.word = 0;
-        func_088B7A2C(s->lay, D_089B836C, b);
+        func_088B7A2C(&s->lay, D_089B836C, b);
         Color a;
         a.word = -1;
         a.rgba[3] = base.rgba[3];
-        func_088B7A2C(s->lay, D_089B837C, a);
+        func_088B7A2C(&s->lay, D_089B837C, a);
     }
     const char *p1 = 0;
     if (s->mode == 0)
@@ -53,9 +55,9 @@ void func_0888ED64(S *s)
     const char *part = NameEntry_GetTabPart(s, s->cur);
     if (part)
         Tint(s, part);
-    Layout_Draw(s->lay);
+    Layout_Draw(&s->lay);
     PopupDialog_Draw(s->popup);
-    int cw = Layout_GetPartColorNamed(s->lay, D_089B838C).word;
+    int cw = Layout_GetPartColorNamed(&s->lay, D_089B838C).word;
     func_0889CD98(s->field, cw);
     func_0889CC08(s->field);
     func_0888F934(s);

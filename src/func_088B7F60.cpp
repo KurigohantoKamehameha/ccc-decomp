@@ -1,6 +1,6 @@
 extern "C" {
 
-#include "game/layout.h"
+#include "game/layout_funcs.h"
 
 extern unsigned int D_08A29340;
 extern unsigned int D_08A29344;
@@ -19,9 +19,9 @@ void func_088B7F60(Layout *layout, float x, float y)
     float minimum = 0.0f;
     float maximum = 1.0f;
     float clampedX = Clamp(x, minimum, maximum);
-    layout->f30 = clampedX;
+    layout->fade = clampedX;
     float clampedY = Clamp(y, minimum, maximum);
-    layout->f34 = clampedY;
+    layout->fadeStep = clampedY;
     Layout_SetFlags(layout, D_08A29340);
     Layout_SetFlags(layout, D_08A29344);
 }

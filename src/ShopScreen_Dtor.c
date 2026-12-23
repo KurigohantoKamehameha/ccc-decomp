@@ -9,7 +9,7 @@ typedef struct {
     char pad00[0x44];
     void *vtable;
     char pad48[8];
-    char control[0x60];
+    Layout control;
     char memberB0[0x30];
     char memberE0[0x130];
     char member210[0xC];
@@ -49,13 +49,13 @@ extern void Surface_Dtor(void *, int);
 extern void func_088BB8EC(void *, int);
 extern void PopupDialog_Dtor(void *, int);
 extern void func_088BA88C(void *, int);
-extern void Layout_Dtor(void *, int);
+extern void Layout_Dtor(Layout *, int);
 
 void ShopScreen_Dtor(PanelScreen *screen, int flags)
 {
     if (!screen) return;
     screen->vtable = D_08A2CAE8;
-    MenuIndicator_Release(screen->control);
+    MenuIndicator_Release(&screen->control);
     func_0889CBF8(screen->memberD30);
     Layout_Release(&screen->foreground);
     Layout_Release(&screen->background);
@@ -88,7 +88,7 @@ void ShopScreen_Dtor(PanelScreen *screen, int flags)
     func_088BB8EC(screen->member210, 2);
     PopupDialog_Dtor(screen->memberE0, 2);
     func_088BA88C(screen->memberB0, 2);
-    Layout_Dtor(screen->control, 2);
+    Layout_Dtor(&screen->control, 2);
     List_Release(screen, 0);
     if (flags & 1) Mem_Free(screen);
 }

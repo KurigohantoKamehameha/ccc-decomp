@@ -1,18 +1,16 @@
-struct S { char p[0xC]; void *mob; };
-extern "C" void *LayoutRes_Find(void *);
-extern "C" int Mob_CreateVars(void *);
-extern "C" void Mob_SetVar(void *, int, int);
+#include "game/layout_funcs.h"
+
 template<class T> struct R { T *p; R(T *q) : p(q) {} };
-extern "C" void func_088B6AA4(S *s, int id, int v)
+extern "C" void func_088B6AA4(Layout *l, int var, int value)
 {
-    if (id >= 0) {
-        void *m = LayoutRes_Find(s->mob);
-        if (m) {
-            R<void> saved(m);
-            int ok = Mob_CreateVars(m);
-            m = saved.p;
+    if (var >= 0) {
+        LayoutRes *res = LayoutRes_Find(l->resourceId);
+        if (res) {
+            R<LayoutRes> saved(res);
+            int ok = Mob_CreateVars(res);
+            res = saved.p;
             if (ok)
-                Mob_SetVar(m, id, v);
+                Mob_SetVar(res, var, value);
         }
     }
 }

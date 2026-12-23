@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
 struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct St { int mode, a0, a1, a2, a3, a4, count, b0, b1, b2; signed char list[0x30]; unsigned char c0, c1, c2, c3; Uc c4; };

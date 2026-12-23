@@ -1,11 +1,12 @@
 #include "game/battle.h"
+#include "game/layout.h"
 
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 extern "C" int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 struct Rect { float x, y, w, h; };
 
-struct S { char l0[0x300]; char l300[0xC0]; char l3C0[0x60]; char l420[0x60]; char l480[0x130]; char l5B0[0x30]; char l5E0[0x150]; const char *f730; int f734, f738, f73C, f740; bool f744, f745; char p[0xA6]; int f7EC; char q[0x24]; bool f814; char r[0x27]; int f83C; char t[0x294]; int fAD4, fAD8; bool fADC; };
+struct S { char l0[0x300]; Layout l300; char pad360[0x60]; Layout l3C0; Layout l420; Layout l480; char pad4E0[0xD0]; char l5B0[0x30]; char l5E0[0x150]; const char *f730; int f734, f738, f73C, f740; bool f744, f745; char p[0xA6]; int f7EC; char q[0x24]; bool f814; char r[0x27]; int f83C; char t[0x294]; int fAD4, fAD8; bool fADC; };
 extern "C" {
 extern const char D_089B1854[1], D_089B1860[1], D_089B186C[1], D_089B1878[1];
 extern const int D_089B182C[10];
@@ -73,7 +74,7 @@ extern "C" void func_0885A5BC(S *s)
         vis = 0;
     else {
         if (func_0884BFF0() && s->f83C == 0)
-            Layout_Draw(s->l300);
+            Layout_Draw(&s->l300);
         func_0885C038(s);
         func_0885DC4C(s);
     }
@@ -90,7 +91,7 @@ extern "C" void func_0885A5BC(S *s)
             P2 dum;
             func_08854B0C(at.x, at.y, 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1F400A4, 0, 12, true, true);
             func_08858D4C(s);
-            Layout_SetFlags(s->l480, D_08A29338);
+            Layout_SetFlags(&s->l480, D_08A29338);
         }
         if (vis)
             func_08858138(s);
@@ -104,9 +105,9 @@ extern "C" void func_0885A5BC(S *s)
         if (s->f7EC & 1)
             func_0885FFC0(s);
         if (s->f83C & 2)
-            Layout_Draw(s->l3C0);
-        Layout_Draw(s->l420);
-        Layout_Draw(s->l480);
+            Layout_Draw(&s->l3C0);
+        Layout_Draw(&s->l420);
+        Layout_Draw(&s->l480);
         if (s->f738 >= 0) {
             Rect r;
             r.x = 0.0f;
@@ -119,7 +120,7 @@ extern "C" void func_0885A5BC(S *s)
             const char *text = s->f730;
             int w = Text_Measure(text, (int)D_08B64F60.x, -1);
             pos.x -= (float)(w >> 1);
-            Layout_DrawText(s->l480, &pos, &D_08B64F60, text, -1, 0, 3);
+            Layout_DrawText(&s->l480, &pos, &D_08B64F60, text, -1, 0, 3);
         }
         PopupDialog_Draw(s->l5E0);
     }

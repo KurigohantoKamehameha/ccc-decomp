@@ -1,5 +1,6 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/layout.h"
 extern "C" {
 struct Hud;
 void func_0883E224(Battle *, bool, int);

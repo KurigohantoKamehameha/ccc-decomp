@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
 extern "C" {
 struct __attribute__((aligned(16))) V : Vec2WA { V() { x = 0.0f; y = 0.0f; } };
@@ -15,7 +16,7 @@ inline void Alpha(Surf *s, int c) { int k = s->color; s->color = (((c >> 24) & 0
 inline void Alpha3(Surf *s, int c) { s->f34 |= D_089BB8A4; s->color = (((c >> 24) & 0xFF) << 24) | (((s->color >> 16) & 0xFF) << 16) | (((s->color >> 8) & 0xFF) << 8) | (s->color & 0xFF); }
 void func_088B0BDC(S *s)
 {
-    char *l = s->lay;
+    Layout *l = (Layout *)s->lay;
     V a;
     Layout_GetPartPos(l, Layout_FindPart(l, D_08A29150), &a);
     Color c = Layout_GetPartColorNamed(l, D_08A29150);

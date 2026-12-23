@@ -1,5 +1,6 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/layout.h"
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 struct __attribute__((aligned(16))) LocalVec3 { float x, y, z; int X() const { return (int)x; } int Y() const { return (int)y; } };
 extern "C" void Flag_Split(unsigned int, int *, int *);

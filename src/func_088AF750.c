@@ -1,10 +1,12 @@
+#include "game/layout.h"
+
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
 void func_088AF710(void);
 void StaffRoll_CallState(void *, int);
-M2C_UNK Layout_Update(s32);
+M2C_UNK Layout_Update(Layout *);
 void func_088AF750(s32 arg0)
 {
   int new_var;

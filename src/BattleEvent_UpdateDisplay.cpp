@@ -1,4 +1,5 @@
 #include "game/battle_events.h"
+#include "game/layout.h"
 
 struct EventActor {
     char pad00[0x1C04];

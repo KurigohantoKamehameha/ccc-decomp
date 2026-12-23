@@ -1,6 +1,7 @@
 #include "game/actor.h"
 #include "game/battle.h"
 #include "game/battle_unit.h"
+#include "game/layout.h"
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
 void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *);
@@ -18,7 +19,7 @@ struct BattleUnitView : BattleUnit {
 
 extern "C" {
 void func_088673F8(BattleUnitView *, int, int, int); void func_088438D4(void *, int); void func_08841F10(BattleUnitView *, int, int);
-void Layout_PlayMotion(int *, int, int, int); void Actor_SetRotationVec(Actor *, V *); void func_08845964(BattleUnitView *); void func_08809A64(Actor *, float);
+void Layout_PlayMotion(void *, int, int, int); void Actor_SetRotationVec(Actor *, V *); void func_08845964(BattleUnitView *); void func_08809A64(Actor *, float);
 int func_0883FE08(int); int func_0883FE44(int); void func_0884106C(BattleUnitView *, V *); void func_08841E04(BattleUnitView *, int); void func_08843434(BattleUnitView *, int);
 void func_08842C6C(BattleUnitView *, int, int, int, int, int); int func_088445A4(BattleUnitView *, int); void func_0884151C(BattleUnitView *, int, int); int func_0884BDEC(BattleUnitView *);
 int func_08849080(BattleUnitView *, int); void func_08849554(BattleUnitView *, int, int); void func_0880B0E8(Actor *, int); void Flag_Split(int, int *, int *);

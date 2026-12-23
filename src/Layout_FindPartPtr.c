@@ -1,12 +1,11 @@
-int func_088B9DB0();
-int Mob_FindPart();
-int Layout_FindPartPtr(void *param_1, char *param_2)
+#include "game/layout_funcs.h"
+
+MobPart *Layout_FindPartPtr(Mob *mob, const char *name)
 {
-  int iVar1;
-  iVar1 = func_088B9DB0(param_1);
-  if (((iVar1 <= (1 - 1)) || ((*((int *) (((int) param_1) + 4))) == 0)) || ((iVar1 = Mob_FindPart(*((int *) (((int) param_1) + 4)), param_2), iVar1 < 0)))
-  {
-    return 0;
-  }
-  return (*((int *) ((*((int *) (((int) param_1) + 4))) + 0x88))) + (iVar1 * 0x1e0);
+    int part;
+    part = func_088B9DB0(mob);
+    if (part <= 0 || !mob->layout || (part = Mob_FindPart(mob->layout, name), part < 0)) {
+        return 0;
+    }
+    return (MobPart *)mob->layout->tasks + part;
 }

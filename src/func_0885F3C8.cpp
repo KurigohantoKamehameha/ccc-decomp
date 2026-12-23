@@ -1,11 +1,11 @@
 #include "game/battle.h"
 #include "game/vec.h"
-
+#include "game/layout.h"
 struct Color4 { unsigned char a, b, c, d; };
 struct BarData { int a, b, c, d; float e, f, g, h, i, j; int k, l, m, n, o; union { int p; Color4 q; }; };
 extern "C" void func_0889C980(void *, int);
 extern "C" void func_0889CE90(BarData *, const BarData *);
-struct Layout { char p[8]; int f8; char pC[0x54]; };
+
 struct S { char p0[0x60]; Layout l60; char pC0[0x734]; int f7F4, f7F8[3], f804[3], f810; char p814[0x10C]; Layout l920; BarData bar; char p9C0[0x50]; BarData bars[3]; };
 
 struct Item { int f0, f4; };
@@ -38,7 +38,7 @@ extern "C" void func_0885F3C8(S *s)
 {
     D_08A286A8 = 0.0f;
     int n = s->f7F4;
-    if (s->l60.f8 == 6)
+    if (s->l60.motion == 6)
     {
         if (Layout_IsMotionStop(&s->l60))
         {
@@ -251,7 +251,7 @@ extern "C" void func_0885F3C8(S *s)
         }
     }
     else
-        if (s->l60.f8 == 7)
+        if (s->l60.motion == 7)
         {
             if (Layout_IsMotionStop(&s->l60))
             {

@@ -1,5 +1,6 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
+#include "game/layout.h"
 extern "C" {
 
 struct In { int v[4]; int Part() const { int r = -1; if (v[1] >= 0 && v[2] >= 0) r = 0x1F400CE; else if (v[3] >= 0) r = 0x1F400CA; return r; } };
@@ -17,8 +18,8 @@ int SkillData_Get1A(int);
 void func_0884DC30(Battle *, void *);
 void func_0886A2D0(BattleUnit *, int, int, void *);
 void func_08856834(int *, int, int, int);
-void Layout_ShowPartNamed(int *, char *, bool);
-void Layout_SetPartNamed(int *, char *, int);
+void Layout_ShowPartNamed(void *, char *, bool);
+void Layout_SetPartNamed(void *, char *, int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 struct Act { int v[4]; int Part() const { if (v[1] >= 0 && v[2] >= 0) return 0x1F400CE; if (v[3] >= 0) return 0x1F400CA; return -1; } int Part2() { Act *p = this; int r = -1; if (p->v[1] >= 0 && p->v[2] >= 0) r = 0x1F400CE; else if (p->v[3] >= 0) r = 0x1F400CA; return r; } };
 inline int Part(Act a) { Act *p = &a; int r = -1; if (p->v[1] >= 0 && p->v[2] >= 0) r = 0x1F400CE; else if (p->v[3] >= 0) r = 0x1F400CA; return r; }

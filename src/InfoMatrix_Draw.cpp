@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct PMF { short d; short i; void *f; };
 struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) { x = a; y = b; } };
 struct Color { unsigned char r, g, b, a; Color() {} Color(int v) { *(int *)this = v; } void Set(int x, int y, int z) { r = x; g = y; b = z; } int V() const { return *(const int *)this; } };

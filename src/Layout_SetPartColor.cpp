@@ -1,26 +1,8 @@
-extern "C" {
+#include "game/layout_funcs.h"
 
-typedef struct T T;
-typedef struct S S;
-struct T
+extern "C" void Layout_SetPartColor(Layout *l, int part, LayoutColor color)
 {
-  int x;
-  void *p;
-};
-struct S
-{
-  struct T *t;
-};
-extern void Mob_SetPartColor(void *, int, int);
-extern void Layout_SetPartColor(struct S *s, int a, int b)
-{
-  int *new_var;
-  struct T *t = s->t;
-  if (t)
-  {
-    new_var = &b;
-    Mob_SetPartColor(t->p, a, *new_var);
-  }
-}
-
+    Mob *mob = l->mob;
+    if (mob)
+        Mob_SetPartColor(mob->layout, part, color);
 }

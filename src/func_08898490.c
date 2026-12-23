@@ -1,5 +1,6 @@
 #include "game/osioki_screen.h"
-extern int Layout_IsMotionStop(void *);
+#include "game/layout.h"
+extern int Layout_IsMotionStop(Layout *);
 
 extern void Osioki_SetParam(OsiokiProperty *property, const OsiokiValue *value);
 

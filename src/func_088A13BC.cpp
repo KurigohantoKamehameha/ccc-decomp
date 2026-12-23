@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" {
 enum E4 { E40, E41 };
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
@@ -5,12 +7,12 @@ struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct Q { int a, b, c, d, e; unsigned char f, g, h; Uc i; };
 struct Fl { unsigned char d, e; }; struct G { int a, b, c; Fl f; };
 struct Pool { int f0[4]; int f10, f14; int f18[5], f2C[5]; };
-struct Lay { char p[0x60]; };
+
 struct Voc { char p[0x20]; int f20; }; struct Snd { int a; Voc f4; };
-struct S { char p[0x50]; Lay l50, lB0, l110, l170, l1D0; char f230[0x10]; int state; Q q; char r[0x84]; char f2E0[0x30]; char f310[0xAC0]; char fDD0[0x800], f15D0[0x800], f1DD0[0x800], f25D0[0x1060]; int f3630[27]; int f369C; char t[0x40]; int f36E0; unsigned int f36E4; int f36E8, f36EC; };
+struct S { char p[0x50]; Layout l50, lB0, l110, l170, l1D0; char f230[0x10]; int state; Q q; char r[0x84]; char f2E0[0x30]; char f310[0xAC0]; char fDD0[0x800], f15D0[0x800], f1DD0[0x800], f25D0[0x1060]; int f3630[27]; int f369C; char t[0x40]; int f36E0; unsigned int f36E4; int f36E8, f36EC; };
 extern const char D_089B9D20[1], D_089B9D28[1], D_089B9D30[1], D_089B999C[1], D_089B9D38[1], D_089B9B7C[1], D_089B9D40[1], D_089B9200[1], D_089B9D48[1], D_089B9B3C[1]; extern const char *D_08A29338; extern Pool D_08B65540; extern Snd *g_Sound; extern float D_089BB8B0;
 extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100; extern V D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
-int func_0889EA9C(S *); G func_088A3FB4(int); int Flag_Get(int); int func_088A46A4(int); void Layout_ShowPartNamed(void *, const char *, int); int Sg_GetSelectedUnlockedIndex(S *); int func_088BB250(int); int func_088BB204(int); void Layout_PlayMotion(void *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); void Se_Play(int); int TextField_CalcHeight(void *, int); void func_0889CAA4(void *, float, float, int, int, float, int, int); void func_0889CD2C(void *, V *); void func_0889CF2C(void *); void func_088BAF50(int *, int, int); int Layout_IsMotionStop(void *); void Sg_SetState(void *, const char *, int); void Layout_Release(void *); void File_Free(int); void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); const char *Sg_GetCharaPakName(S *, int); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Pak_Release(char *); void Layout_SetFlags(void *, const char *); void Layout_ClearFlags(void *, const char *); void func_088BAA6C(void *); void func_088BAA7C(void *); void Sound_StopVoice(Snd *, int, int); int func_0889E7AC(S *, int, int); void func_0889ED80(S *, int); void Sound_PlayVoice(Snd *, int, int, bool, int, int); void Sg_SetParam(void *, Q *); void func_088A3D44(G *, int);
+int func_0889EA9C(S *); G func_088A3FB4(int); int Flag_Get(int); int func_088A46A4(int); void Layout_ShowPartNamed(Layout *, const char *, int); int Sg_GetSelectedUnlockedIndex(S *); int func_088BB250(int); int func_088BB204(int); void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); void Se_Play(int); int TextField_CalcHeight(void *, int); void func_0889CAA4(void *, float, float, int, int, float, int, int); void func_0889CD2C(void *, V *); void func_0889CF2C(void *); void func_088BAF50(int *, int, int); int Layout_IsMotionStop(Layout *); void Sg_SetState(void *, const char *, int); void Layout_Release(Layout *); void File_Free(int); void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); const char *Sg_GetCharaPakName(S *, int); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Pak_Release(char *); void Layout_SetFlags(Layout *, const char *); void Layout_ClearFlags(Layout *, const char *); void func_088BAA6C(void *); void func_088BAA7C(void *); void Sound_StopVoice(Snd *, int, int); int func_0889E7AC(S *, int, int); void func_0889ED80(S *, int); void Sound_PlayVoice(Snd *, int, int, bool, int, int); void Sg_SetParam(void *, Q *); void func_088A3D44(G *, int);
 }
 inline int Current(S *s) { int r = 9; Q *q = &s->q; int i = q->a; if (i >= 0 && i < s->f369C) r = s->f3630[i]; return r; }
 inline void FreePool(Pool *p) { for (int i = 4; i >= 0; i--) { File_Free(p->f18[i]); p->f18[i] = 0; p->f2C[i] = 0; } if (p->f10) { File_Free(p->f10); p->f10 = 0; p->f14 = 0; } }
@@ -43,7 +45,7 @@ extern "C" void func_088A13BC(S *s)
         if (lv >= 2) Layout_ShowPartNamed(&s->l170, D_089B9D28, 0);
         if (lv > 0) Layout_ShowPartNamed(&s->l170, D_089B9D20, 0);
     }
-    Lay *l;
+    Layout *l;
     switch (s->state) {
     case 0:
         if (func_088BB250(1)) {
@@ -202,7 +204,7 @@ extern "C" void func_088A13BC(S *s)
         break;
     case 7:
 {
-{ Lay *l = &s->lB0; int e = Layout_IsMotionStop(l); if (e) { Layout_SetFlags(l, D_08A29338);
+{ Layout *l = &s->lB0; int e = Layout_IsMotionStop(l); if (e) { Layout_SetFlags(l, D_08A29338);
             Sg_SetPhase(s->f230, 0);
             int v = s->f36EC;
             if (v >= 0) Voice(g_Sound, v, 0, 1, 0x1E, 0x7F);

@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct PMF { int off; void *fn; };
 struct Pair { int a; float b; };
 struct St { char p[0x10]; int f10; Pair f14; bool f1C, f1D; };

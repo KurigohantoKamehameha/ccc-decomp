@@ -1,3 +1,6 @@
-struct S { void* v; };
-extern "C" void Mob_GetFlags(void*);
-extern "C" void func_088B6D18(S* s){ Mob_GetFlags(s->v); }
+#include "game/layout_funcs.h"
+
+extern "C" int func_088B6D18(Layout *l)
+{
+    return Mob_GetFlags(l->mob);
+}

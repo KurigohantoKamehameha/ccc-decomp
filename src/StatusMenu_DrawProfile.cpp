@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };

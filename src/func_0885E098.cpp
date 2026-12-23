@@ -1,5 +1,6 @@
 #include "game/battle.h"
 #include "game/vec.h"
+#include "game/layout.h"
 
 union Tint { unsigned int v; unsigned int Get() const { return v; } struct { unsigned char r, g, b, a; }; };
 struct Flags { unsigned int w[3]; };

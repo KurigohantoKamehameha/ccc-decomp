@@ -1,10 +1,11 @@
 #include "game/gallery.h"
 #include "game/funcs.h"
+#include "game/layout.h"
 
 extern int D_08A289A4;
 extern int func_0887A0A0(Gallery *, int, GalleryPart **, int *);
-extern int Layout_SetPartNamed(void *, int, int);
-extern int func_088B7120(void *, int, int);
+extern int Layout_SetPartNamed(Layout *, int, int);
+extern int func_088B7120(Layout *, int, int);
 
 void func_08879F28(Gallery *gallery, int page)
 {

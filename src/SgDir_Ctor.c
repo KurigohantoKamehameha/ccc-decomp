@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+Layout *Layout_Init(Layout *);
 
 typedef struct Icon {
     char fields[0x50];

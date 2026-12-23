@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/layout.h"
 
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };

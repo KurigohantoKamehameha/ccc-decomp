@@ -1,5 +1,7 @@
 #include "game/layout.h"
 #include "game/vec.h"
+Layout *Layout_Init(Layout *);
+void Layout_SetFlags(Layout *, unsigned int);
 
 typedef struct {
     Vec2A pos;

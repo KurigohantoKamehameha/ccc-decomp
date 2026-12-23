@@ -1,6 +1,6 @@
 extern "C" {
 #include "game/battle.h"
-#include "game/layout.h"
+#include "game/layout_funcs.h"
 typedef struct Hud { char p[0x180]; Layout lay; char p1E0[0x7EC - 0x1E0]; unsigned int f7EC; char p7F0[0x85C - 0x7F0]; int mode; char p860[0x870 - 0x860]; int last; int count; char p878[0xAE0 - 0x878]; int fAE0; } Hud;
 extern void *g_Sound;
 extern int Sound_PlaySeIndex(void *, int, unsigned char, int, int, int);

@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct PMF { int off; void *fn; };
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 struct Data { int a, b, c, d, e, f; bool g; Data(const Data &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };

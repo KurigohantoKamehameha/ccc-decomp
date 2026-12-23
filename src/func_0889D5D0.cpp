@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" {
 void Layout_Update(void *);
 }

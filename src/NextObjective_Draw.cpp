@@ -1,25 +1,26 @@
 #include "game/save.h"
 #include "game/vec.h"
+#include "game/layout.h"
 
 extern "C" {
 extern int D_08A29338;
 extern const char D_089B8510[1], D_089B8518[1];
 extern Vec2WA D_08B64F60;
-int func_088B8838(void *, int);
+int func_088B8838(Layout *, int);
 char *Chunk_Find(void *, int);
 void *BgField_Get(void);
 int BgField_IsDungeon(void *);
-void Layout_SetPartNamed(void *, const char *, int);
-void Layout_ShowPartNamed(void *, const char *, int);
+void Layout_SetPartNamed(Layout *, const char *, int);
+void Layout_ShowPartNamed(Layout *, const char *, int);
 int Flag_Get(int);
-void Layout_Draw(void *);
+void Layout_Draw(Layout *);
 Vec2WA func_08998730(const Vec2WA *, float);
-void Layout_DrawTextNamed(void *, const char *, const Vec2WA *, const char *, const Vec2WA *, int, unsigned int, unsigned int, unsigned char);
+void Layout_DrawTextNamed(Layout *, const char *, const Vec2WA *, const char *, const Vec2WA *, int, unsigned int, unsigned int, unsigned char);
 }
 inline Vec2WA Mul2(const Vec2WA &a, float k) { return func_08998730(&a, k); }
 extern "C" void NextObjective_Draw(char *s)
 {
-    char *lay = s + 0x50;
+    Layout *lay = (Layout *)(s + 0x50);
     if (!func_088B8838(lay, D_08A29338)) {
         int id = g_Save.f84;
         char *text = Chunk_Find(s + 0xB8, id);

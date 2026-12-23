@@ -1,13 +1,14 @@
 #include "game/funcs.h"
 extern "C" {
 #include "game/layout.h"
+extern "C" Layout *Layout_Init(Layout *);
 
 struct Screen {
     char pad00[0x44];
     void *vtable;
     char pad48[8];
     Layout layout;
-    char panel[0x60];
+    Layout panel;
     char member110[0x30];
     char member140[0xC];
     char sequence[0x24];
@@ -27,7 +28,7 @@ extern char D_08A2C9E8[1];
 extern void *D_08A29A48;
 extern char D_089B8EB0[1];
 extern char D_089B8EB8[1];
-void Layout_Ctor(void *);
+void Layout_Ctor(Layout *);
 void func_088BA844(void *, unsigned int, int, int, int);
 void FileBuf_Ctor(void *);
 void SaveMenuState_Ctor(void *);
@@ -48,7 +49,7 @@ Screen *func_0889AE04(Screen *screen, int kind, int first, int second)
     List_Init(screen, 0);
     screen->vtable = D_08A2C9E8;
     Layout_Init(&screen->layout);
-    Layout_Ctor(screen->panel);
+    Layout_Ctor(&screen->panel);
     func_088BA844(screen->member110, 0xC0000000, 6, 0, 0);
     FileBuf_Ctor(screen->member140);
     SaveMenuState_Ctor(screen->sequence);

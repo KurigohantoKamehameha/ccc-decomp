@@ -1,4 +1,5 @@
 #include "game/battle_unit.h"
+#include "game/layout.h"
 
 struct A { char p[0x8DC]; int f8DC; };
 

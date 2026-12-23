@@ -1,3 +1,6 @@
-#include "game/funcs.h"
-extern "C" int func_088B7ECC(void*, int, int);
-extern "C" int func_088B7F20(void* a, int b, int c){ return func_088B7ECC(a, Layout_FindPart(a, b), c); }
+#include "game/layout_funcs.h"
+
+extern "C" void func_088B7F20(Layout *l, const char *name, int step)
+{
+    func_088B7ECC(l, Layout_FindPart(l, name), step);
+}

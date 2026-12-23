@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 struct PMF { int off; void *fn; };
@@ -7,7 +9,7 @@ struct Surface { P2 pos; char p10[0x10]; Color col; int f24, f28, f2C, f30, f34,
     void Hide() { f34 |= D_089BB8A4; }
     void SetCol(int c) { col.v = c; }
     void SetAlpha(const Color &c) { col.v = (((c.v >> 24) & 0xFF) << 24) | (((col.v >> 16) & 0xFF) << 16) | (((col.v >> 8) & 0xFF) << 8) | (col.v & 0xFF); } };
-struct Layout { char p[0x60]; };
+
 struct Sel { int id, f4, slot; bool fC, fD; Sel(const Sel &o) : id(o.id), f4(o.f4), slot(o.slot), fC(o.fC), fD(o.fD) {} };
 struct Ind { char p[0x24]; int n; char q[0x38];
     void Fill(Color c) { for (int i = 0; i < n; i++) func_088B7D88(this, i, c.v); } };

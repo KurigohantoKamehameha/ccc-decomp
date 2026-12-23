@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct GameState { int f0, f4; };
 struct S { char p[0x10]; char l10[0x60]; char l70[0x70]; int fE0[6]; int fF8, fFC, f100, f104, f108, f10C; float f110; char q[0xD]; bool f121;
        int Se() const { return f104 == 0 ? (f108 >= 0 ? f108 : 3) : (f10C >= 0 ? f10C : 3); } };

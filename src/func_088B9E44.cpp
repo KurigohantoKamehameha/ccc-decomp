@@ -1,2 +1,6 @@
-extern "C" int Mob_FindPart(int, int, int, int);
-extern "C" int func_088B9E44(int a, int b, int c, int d){ return Mob_FindPart(a, b, c, d); }
+#include "game/layout_funcs.h"
+
+extern "C" int func_088B9E44(Script *script, const char *name)
+{
+    return Mob_FindPart(script, name);
+}

@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct T { char p0[0x44]; void *f44; };
 extern "C" char D_08A2C9B8[1];
 extern "C" void Layout_Delete(void *, int);

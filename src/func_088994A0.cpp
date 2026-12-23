@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
 extern "C" {
 struct __attribute__((aligned(16))) VZ : Vec2WA { VZ() { x = 0.0f; y = 0.0f; } };
@@ -7,7 +8,7 @@ struct Msg { int a, b; unsigned char c, d; Msg() {} Msg(const Msg &o) { a = o.a;
 struct Lay { char p[0x24]; int count; char q[0x18]; Vec2WA pos; char r[0x10]; };
 struct S { char p[0x50]; Lay l50, lB0, l110, l170, l1D0, l230, l290; char f2F0[0xC]; char seq[0x14]; Msg msg; int f31C, f320, f324, f328, f32C; Vec2WA f330; };
 extern S *D_08B65510; extern const char D_089B8AA0[1], D_089B8A98[1], D_089B8AA8[1], D_089B8BE8[1], D_089B8BF8[1], D_089B8BD4[1]; extern const char *D_08A28D4C, *D_08A28D50, *D_08A28D54, *D_08A28D58; extern int D_08A29338; extern Vec2WA D_08B64F60;
-bool Osioki_IsState(void *, const char *); void Layout_Draw(Lay *); void Layout_ShowPartNamed(Lay *, const char *, bool); bool func_088B8838(Lay *, int); int Layout_FindPart(Lay *, const char *); void Layout_GetPartPos(Lay *, int, Vec2WA *); Color Layout_GetPartColorNamed(Lay *, const char *); const char *Chunk_Find(void *, int); void Layout_DrawText(Lay *, Vec2WA *, Vec2WA *, const char *, Color, int, int); void Layout_SetPartColor(Lay *, int, Color);
+bool Osioki_IsState(void *, const char *); void Layout_Draw(void *); void Layout_ShowPartNamed(void *, const char *, bool); bool func_088B8838(void *, int); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, Vec2WA *); Color Layout_GetPartColorNamed(void *, const char *); const char *Chunk_Find(void *, int); void Layout_DrawText(void *, Vec2WA *, Vec2WA *, const char *, Color, int, int); void Layout_SetPartColor(void *, int, Color);
 }
 extern "C" void func_088994A0(S *s)
 {

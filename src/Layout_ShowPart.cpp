@@ -1,3 +1,14 @@
-struct U { unsigned f; };
-extern "C" struct U *Layout_GetPart(void *, void *);
-extern "C" bool Layout_ShowPart(void *a, void *b, bool on){ struct U *u = Layout_GetPart(a, b); if (!u) return false; if (on == true) u->f &= ~4; else u->f |= 4; return true; }
+#define LAYOUT_BOOL
+#include "game/layout_funcs.h"
+
+extern "C" bool Layout_ShowPart(Layout *l, int part, bool show)
+{
+    MobPart *task = Layout_GetPart(l, part);
+    if (!task)
+        return false;
+    if (show == true)
+        task->flags &= ~4;
+    else
+        task->flags |= 4;
+    return true;
+}

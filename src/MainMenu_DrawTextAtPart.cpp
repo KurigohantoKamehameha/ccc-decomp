@@ -1,9 +1,10 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-struct Layout { void *handle; };
+
 struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 struct Size { float w; float h; };
-struct Hud { char pad[0x180]; Layout layout; char pad2[0x480 - 0x184]; char chunk[1]; };
+struct Hud { char pad[0x180]; Layout layout; char pad2[0x2A0]; char chunk[1]; };
 extern "C" Size D_08B64F60;
 extern "C" float D_089BB8B0;
 extern "C" const char *D_08A28B90;

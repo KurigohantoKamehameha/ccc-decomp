@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 extern "C" {
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
@@ -11,9 +12,9 @@ extern char D_089B697C[1];
 void InfoMatrixEx_SetCharacterImage(int param_1,int param_2)
 
 {
-  void *p0;
+  Layout *p0;
 
-  p0 = (void *)(param_1 + 0x50);
+  p0 = (Layout *)((void *)(param_1 + 0x50));
   if (param_2 < 0) {
     Layout_ShowPartNamed(p0,(int)D_089B697C,'\0');
   }

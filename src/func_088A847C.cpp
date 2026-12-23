@@ -1,9 +1,11 @@
+#include "game/layout.h"
+
 union Color { int word; unsigned char rgba[4]; };
 extern "C" {
 struct __attribute__((aligned(16))) Pos { float x, y; int z, w; Pos() {} Pos(float a, float b) { x = a; y = b; } };
 struct St { int mode; int a[3]; int row, top; };
 struct Item { int id, kind; };
-struct S { char p[0x2A0]; char lay[0xA10]; char seq[0x14]; St st; };
+struct S { char p[0x2A0]; Layout lay; char pad300[0x9B0]; char seq[0x14]; St st; };
 extern const char D_089BA3A0[1], D_089BA3A8[1];
 extern const char *D_08A28FD8;
 extern const float D_08B654F0;
@@ -16,9 +18,9 @@ void func_088BCC3C(int, int, Item **, int *);
 void func_088BCD88(int, int, Item **, int *);
 void func_088BCB9C(int, Item **, int *);
 void func_088BCBEC(int, Item **, int *);
-void *Layout_FindPart(void *, const char *);
-void Layout_GetPartPos(void *, void *, Pos *);
-Color Layout_GetPartColorNamed(void *, const char *);
+void *Layout_FindPart(Layout *, const char *);
+void Layout_GetPartPos(Layout *, void *, Pos *);
+Color Layout_GetPartColorNamed(Layout *, const char *);
 void func_08894350(const int *, const Pos *, const Pos *, int, int, int, int, int, int, unsigned char, int);
 inline Pos Size() { Pos r(D_089B85D8, D_089B85DC); return r; }
 void func_088A847C(S *s)
@@ -56,7 +58,7 @@ void func_088A847C(S *s)
             func_088BCBEC(idx, &it, &number);
         }
     }
-    char *lay = s->lay;
+    Layout *lay = &s->lay;
     Pos pos(0.0f, 0.0f);
     Layout_GetPartPos(lay, Layout_FindPart(lay, D_08A28FD8), &pos);
     pos.x += D_08B654F0;

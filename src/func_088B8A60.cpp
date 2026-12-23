@@ -1,11 +1,14 @@
-struct S { short a; short b; int c; };
-struct O { char p[0x20]; S *arr; int n; };
-extern "C" S *func_088B8A60(O *o)
+#include "game/layout_funcs.h"
+
+extern "C" LayoutBind *func_088B8A60(Layout *l)
 {
-    if (!o->arr) return 0;
-    for (int i = 0; i < o->n; i++) {
-        S *e = &o->arr[i];
-        if (e->b < 0 && e->a < 0 && e->c == -1) return e;
+    int i;
+    if (!l->binds)
+        return 0;
+    for (i = 0; i < l->partCount; i++) {
+        LayoutBind *b = &l->binds[i];
+        if (b->second < 0 && b->first < 0 && b->kind == -1)
+            return b;
     }
     return 0;
 }

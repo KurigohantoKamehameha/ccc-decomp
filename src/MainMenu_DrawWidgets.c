@@ -1,6 +1,6 @@
 #include "game/layout.h"
 
-extern void Layout_Draw(void *);
+extern void Layout_Draw(Layout *);
 void MainMenu_DrawWidgets(Layout *widgets)
 {
     int i;

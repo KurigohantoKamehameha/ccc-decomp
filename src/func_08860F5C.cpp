@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/layout.h"
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
@@ -19,19 +20,19 @@ void func_088BA9B8(void *);
 void func_08858A1C(S *, int, int);
 extern int D_08A2D6A4[36];
 extern const char *D_08A285FC[36];
-void func_088B76D0(void *, int, P3 *);
-LocalColor Layout_GetPartColor(void *, int);
-LocalColor Layout_GetPartColorNamed(void *, const char *);
+void func_088B76D0(Layout *, int, P3 *);
+LocalColor Layout_GetPartColor(Layout *, int);
+LocalColor Layout_GetPartColorNamed(Layout *, const char *);
 extern LocalSave g_Save;
 int sprintf(char *, const char *, ...);
 extern const char D_089B2044[1], D_089B16C0[1], D_089B204C[1];
 void Text_Draw(float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
 int func_08872D34(void);
 int func_08872CF8(void);
-void Layout_SetPartNamed(void *, const char *, int);
-void Layout_ShowPartNamed(void *, const char *, bool);
-void Layout_ShowPart(void *, int, bool);
-void Layout_SetPart(void *, int, int);
+void Layout_SetPartNamed(Layout *, const char *, int);
+void Layout_ShowPartNamed(Layout *, const char *, bool);
+void Layout_ShowPart(Layout *, int, bool);
+void Layout_SetPart(Layout *, int, int);
 void func_08856420(int, int, int, unsigned int, int);
 void func_08856614(int, int, int, unsigned int, int);
 Named *Item_Find(int, int);
@@ -40,18 +41,18 @@ extern int D_08A286B4;
 extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, int, int, int, int);
 int func_08825BF4(int);
-int Layout_FindPart(void *, const char *);
-void Layout_GetPartPos(void *, int, P2 *);
+int Layout_FindPart(Layout *, const char *);
+void Layout_GetPartPos(Layout *, int, P2 *);
 int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 const char *ChaData_Text0(int);
 extern const Vec2 D_08B64F60;
-void Layout_DrawTextNamed(void *, const char *, const Vec2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
+void Layout_DrawTextNamed(Layout *, const char *, const Vec2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
 int func_08806764(int);
 void func_088549D0(unsigned int, int, int, int, int, float, float, float, float, float, float);
 int Chara_GetHp(void *);
 int Chara_GetMaxHp(void *);
 void func_08858BE4(S *, Stat *, int);
-void Layout_Draw(void *);
+void Layout_Draw(Layout *);
 }
 inline float Ratio(S *s) { float r = 1.0f; if (g_Save.fCE0 > 0 && s->f85C != 3 && s->f840 < 99) { int need = func_08806764(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; } return r; }
 inline float R0(const S *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = func_08806764(s->f840); int left = need - g_Save.fCE0; if (left <= 0) return 0.0f; return (float)left / (float)need; }
@@ -64,7 +65,7 @@ extern "C" void func_08860F5C(S *s)
     func_088BA9B8(s->f580);
     P3 p(0.0f, 0.0f, 0.0f);
     func_08858A1C(s, s->f840, s->f878);
-    void *l = s->l180;
+    Layout *l = (Layout *)s->l180;
     func_088B76D0(l, D_08A2D6A4[4], &p);
     LocalColor c = Layout_GetPartColor(l, D_08A2D6A4[4]);
     char name[0x100];

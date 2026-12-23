@@ -1,14 +1,14 @@
-typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-typedef struct { int f0; void *mob; } Handle;
-extern int func_088B9E00(Handle *, int);
-extern Color Mob_GetPartColor(void *, int);
-Color func_088BA054(Handle *h, int arg)
+#include "game/layout_funcs.h"
+
+LayoutColor func_088BA054(Mob *mob, const char *name)
 {
-    Color c;
-    int idx;
-    c.word = 0;
-    idx = func_088B9E00(h, arg);
-    if (idx < 0) return c;
-    if (h) c = Mob_GetPartColor(h->mob, idx);
-    return c;
+    LayoutColor color;
+    int part;
+    color.word = 0;
+    part = func_088B9E00(mob, name);
+    if (part < 0)
+        return color;
+    if (mob)
+        color = Mob_GetPartColor(mob->layout, part);
+    return color;
 }

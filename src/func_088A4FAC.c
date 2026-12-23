@@ -1,21 +1,23 @@
+#include "game/layout.h"
+
 typedef struct {
     int a, b;
 } Pair;
 typedef struct {
-    char pad[0x50], layout[0x60], seq[0x10];
+    char pad[0x50]; Layout layout; char seq[0x10];
     int state;
 } State;
 extern Pair D_089BA344[7];
 extern char D_089BA238[1];
-extern void Layout_Setup(void *, int, int, int, void *, int), Layout_SetPartNamed(void *, int, int),
+extern void Layout_Setup(Layout *, int, int, int, void *, int), Layout_SetPartNamed(void *, int, int),
     Layout_PlayMotion(void *, int, int, void *), SvtSelect_SetPhase(void *, int),
     SvtSelect_SetState(void *, char *, void *);
-extern int Layout_IsMotionStop(void *);
+extern int Layout_IsMotionStop(Layout *);
 void func_088A4FAC(State *s)
 {
     switch (s->state) {
     case 0: {
-        void *layout = s->layout;
+        Layout *layout = &s->layout;
         Layout_Setup(layout, 0x402, 0x400, 0x296, 0, 1);
         unsigned int i = 0;
         Pair *entry = D_089BA344;
@@ -29,7 +31,7 @@ void func_088A4FAC(State *s)
         break;
     }
     case 1:
-        if (Layout_IsMotionStop(s->layout))
+        if (Layout_IsMotionStop(&s->layout))
             SvtSelect_SetState(s->seq, D_089BA238, 0);
         break;
     }

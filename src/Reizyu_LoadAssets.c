@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -23,7 +25,7 @@ undefined4 * Reizyu_LoadAssets(undefined4 *param_1,int param_2)
 {
   void *pvVar1;
   int iVar2;
-  int *p0;
+  Layout *p0;
 
   List_Init(param_1,0);
   p0 = param_1 + 0x14;

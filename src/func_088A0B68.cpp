@@ -1,15 +1,17 @@
+#include "game/layout.h"
+
 extern "C" {
 struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct Info { int a, b, c, d, e; unsigned char f, g, h; Uc i; };
 struct T { int w[0x40]; };
 struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
-struct Ind { char p[0x24]; int count; char q[0x38]; };
-struct S { char p[0x50]; char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60]; char seq[0x10]; int state; Info info; char f25C[4]; Ind ind; char f2C0[0x32E0]; T t; char q[0x44]; int f36E4, f36E8, f36EC; char f36F0; };
+
+struct S { char p[0x50]; char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60]; char seq[0x10]; int state; Info info; char f25C[4]; Layout ind; char f2C0[0x32E0]; T t; char q[0x44]; int f36E4, f36E8, f36EC; char f36F0; };
 extern int D_08A29338; extern const char D_089B91F0[1], D_089B9218[1];
-T func_088A46D8(void); void func_088A3DE8(T *, int); void Layout_Setup(void *, int, int, int, unsigned char, unsigned char); void func_088B81F8(void *, int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void func_0889DD4C(S *); void func_088A2680(void *, int, int); void MenuIndicator_Init(Ind *); void func_088B7D88(Ind *, int, Color); void func_088B7470(Ind *, V *); void func_088B8848(Ind *, int); void Layout_PlayMotion(void *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); const char *Sg_GetCharaPakName(S *, int); void Pak_Request(const char *, int, int, int, int); void func_088B6D34(void *); void Sg_SetParam(void *, Info *); int Layout_IsMotionStop(void *); void Sg_SetState(void *, const char *, int); int Pak_PendingCount(void); bool func_088A219C(S *, int);
+T func_088A46D8(void); void func_088A3DE8(T *, int); void Layout_Setup(void *, int, int, int, unsigned char, unsigned char); void func_088B81F8(void *, int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void func_0889DD4C(S *); void func_088A2680(void *, int, int); void MenuIndicator_Init(Layout *); void func_088B7D88(void *, int, Color); void func_088B7470(void *, V *); void func_088B8848(void *, int); void Layout_PlayMotion(void *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); const char *Sg_GetCharaPakName(S *, int); void Pak_Request(const char *, int, int, int, int); void func_088B6D34(void *); void Sg_SetParam(void *, Info *); int Layout_IsMotionStop(void *); void Sg_SetState(void *, const char *, int); int Pak_PendingCount(void); bool func_088A219C(S *, int);
 }
-inline void Tint3(S *s, Ind *d, Color c) { for (int i = 0; i < s->ind.count; i++) func_088B7D88(d, i, c); }
+inline void Tint3(S *s, Layout *d, Color c) { for (int i = 0; i < s->ind.partCount; i++) func_088B7D88(d, i, c); }
 extern "C" void func_088A0B68(S *s)
 {
     Info info = s->info;
@@ -22,11 +24,11 @@ extern "C" void func_088A0B68(S *s)
         func_088A3DE8(&t, 2);
         Layout_Setup(s->l50, 0x429, 0x429, 0x258, 0, 1);
         func_088B81F8(s->l50, 2);
-        char *m = s->lB0;
+        Layout *m = (Layout *)s->lB0;
         Layout_Setup(m, 0x42A, 0x42A, 0x258, 0, 1);
         func_088B81F8(m, 1);
         Layout_SetFlags(m, D_08A29338);
-        m = s->l110;
+        m = (Layout *)s->l110;
         Layout_Setup(m, 0x42B, 0x42B, 0x258, 0, 1);
         func_088B81F8(m, 1);
         Layout_SetFlags(m, D_08A29338);

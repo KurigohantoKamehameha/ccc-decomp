@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/battle.h"
+#include "game/layout.h"
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 extern "C" int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);

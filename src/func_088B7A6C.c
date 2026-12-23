@@ -1,14 +1,12 @@
-typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-typedef struct { void *handle; } Layout;
-extern Color Layout_GetPartColor(Layout *, int);
-extern void Layout_SetPartColor(Layout *, int, Color);
-void func_088B7A6C(Layout *layout, int index, Color rgb)
+#include "game/layout_funcs.h"
+
+void func_088B7A6C(Layout *l, int part, LayoutColor rgb)
 {
-    if (index >= 0) {
-        Color color = Layout_GetPartColor(layout, index);
+    if (part >= 0) {
+        LayoutColor color = Layout_GetPartColor(l, part);
         color.rgba[0] = rgb.rgba[0];
         color.rgba[1] = rgb.rgba[1];
         color.rgba[2] = rgb.rgba[2];
-        Layout_SetPartColor(layout, index, color);
+        Layout_SetPartColor(l, part, color);
     }
 }

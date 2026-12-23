@@ -1,9 +1,11 @@
+#include "game/layout.h"
+
 struct Surface { char p[0x28]; int f28, f2C, f30, f34, f38; char q[0x14]; };
 struct State { char p[0x10]; int f10; char q[4]; };
 struct PartRef { const char *name; int id; };
 struct Assets { int a, b; };
 struct GameState { int f0, f4; void On(int f) { f4 |= f; } void Off(int f) { f4 &= ~f; } };
-struct S { char p[0x50]; char l50[0x60]; Surface sB0[4]; State st; char f208[0xC]; int f214, f218, f21C, f220; };
+struct S { char p[0x50]; Layout l50; Surface sB0[4]; State st; char f208[0xC]; int f214, f218, f21C, f220; };
 extern "C" {
 extern const char D_089B7200[1], D_089B71E8[1], D_089B71C8[1], D_089B728C[1], D_089B72A0[1], D_089B71DC[1], D_089B72AC[1];
 extern const PartRef D_089B7264[5];
@@ -13,22 +15,22 @@ void Pak_Request(const char *, int, int, int, int);
 void InfoMatPop_SetPhase(void *, int);
 int Pak_PendingCount(void);
 bool InfoMatPop_LoadAssets(void);
-void Layout_Setup(void *, int, int, int, bool, bool);
-void Layout_SetPartNamed(void *, const char *, int);
-void Layout_SetPart(void *, int, int);
-void func_088B6E48(void *, const char *, bool);
-void func_088B6DB4(void *, int, bool);
-void Layout_PlayMotion(void *, int, int, int);
+void Layout_Setup(Layout *, int, int, int, bool, bool);
+void Layout_SetPartNamed(Layout *, const char *, int);
+void Layout_SetPart(Layout *, int, int);
+void func_088B6E48(Layout *, const char *, bool);
+void func_088B6DB4(Layout *, int, bool);
+void Layout_PlayMotion(Layout *, int, int, int);
 int func_0887C224(void);
 void Surface_SetResource(void *, int);
 void FileRef_Set(void *, int, int);
 void GameState_Set(int);
-int func_088B6CEC(void *);
+int func_088B6CEC(Layout *);
 void Se_Play(int);
-int Layout_IsMotionStop(void *);
-void Layout_TryPlayMotion(void *, int, int, int);
+int Layout_IsMotionStop(Layout *);
+void Layout_TryPlayMotion(Layout *, int, int, int);
 bool func_088BB204(int);
-void Layout_Release(void *);
+void Layout_Release(Layout *);
 void InfoMatPop_Unload(void);
 void Pak_Release(const char *);
 void InfoMatPop_Close(void);
@@ -56,37 +58,37 @@ InfoMatPop_SetPhase(&s->st, 6);
 break;
 case 2:
 {
-Layout_Setup(s->l50, 0x412, 0x412, 0x139, false, true);
+Layout_Setup(&s->l50, 0x412, 0x412, 0x139, false, true);
 for (unsigned int i = 0; i < 5; i++)
-Layout_SetPartNamed(s->l50, D_089B7264[i].name, D_089B7264[i].id);
+Layout_SetPartNamed(&s->l50, D_089B7264[i].name, D_089B7264[i].id);
 if (s->f220 == 0)
-Layout_SetPart(s->l50, 9, 0x1390010);
+Layout_SetPart(&s->l50, 9, 0x1390010);
 else
-Layout_SetPart(s->l50, 9, 0x139000E);
-func_088B6E48(s->l50, D_089B71E8, false);
-func_088B6DB4(s->l50, 13, false);
-func_088B6E48(s->l50, D_089B71C8, false);
-func_088B6E48(s->l50, D_089B728C, false);
-Layout_PlayMotion(s->l50, 0, 1, 0);
+Layout_SetPart(&s->l50, 9, 0x139000E);
+func_088B6E48(&s->l50, D_089B71E8, false);
+func_088B6DB4(&s->l50, 13, false);
+func_088B6E48(&s->l50, D_089B71C8, false);
+func_088B6E48(&s->l50, D_089B728C, false);
+Layout_PlayMotion(&s->l50, 0, 1, 0);
 int k = 0; int n;
 n = s->f220 == 1 ? s->f214 : func_0887C224();
 switch (n)
 {
 case 1:
-Layout_SetPartNamed(s->l50, D_089B72A0, 0x1390001);
-Layout_SetPartNamed(s->l50, D_089B71DC, 0x1390002);
+Layout_SetPartNamed(&s->l50, D_089B72A0, 0x1390001);
+Layout_SetPartNamed(&s->l50, D_089B71DC, 0x1390002);
 break;
 case 2:
-Layout_SetPartNamed(s->l50, D_089B72A0, 0x1390002);
-Layout_SetPartNamed(s->l50, D_089B71DC, 0x1390003);
+Layout_SetPartNamed(&s->l50, D_089B72A0, 0x1390002);
+Layout_SetPartNamed(&s->l50, D_089B71DC, 0x1390003);
 break;
 case 3:
-Layout_SetPartNamed(s->l50, D_089B72A0, 0x1390003);
-Layout_SetPartNamed(s->l50, D_089B71DC, 0x1390004);
+Layout_SetPartNamed(&s->l50, D_089B72A0, 0x1390003);
+Layout_SetPartNamed(&s->l50, D_089B71DC, 0x1390004);
 break;
 case 4:
-Layout_SetPartNamed(s->l50, D_089B72A0, 0x1390004);
-Layout_SetPartNamed(s->l50, D_089B71DC, 0x1390005);
+Layout_SetPartNamed(&s->l50, D_089B72A0, 0x1390004);
+Layout_SetPartNamed(&s->l50, D_089B71DC, 0x1390005);
 break;
 }
 for (int i = 0; i < 4; i++)
@@ -99,11 +101,11 @@ InfoMatPop_SetPhase(&s->st, 3);
 break;
 }
 case 3:
-if (func_088B6CEC(s->l50) == 0x24)
+if (func_088B6CEC(&s->l50) == 0x24)
 Se_Play(0x19);
-if (Layout_IsMotionStop(s->l50) == 1)
+if (Layout_IsMotionStop(&s->l50) == 1)
 {
-Layout_TryPlayMotion(s->l50, 1, 1, 0);
+Layout_TryPlayMotion(&s->l50, 1, 1, 0);
 InfoMatPop_SetPhase(&s->st, 4);
 }
 case 4:
@@ -111,24 +113,24 @@ if (s->f218 > 0)
 {
 s->f218--;
 if (s->f218 <= 0)
-func_088B6DB4(s->l50, 13, true);
+func_088B6DB4(&s->l50, 13, true);
 }
 if (func_088BB204(-1))
 {
 if (s->f218 <= 0)
 {
-Layout_PlayMotion(s->l50, 2, 1, 0);
+Layout_PlayMotion(&s->l50, 2, 1, 0);
 InfoMatPop_SetPhase(&s->st, 5);
 Se_Play(3);
 }
 }
 break;
 case 5:
-if (Layout_IsMotionStop(s->l50) == 1)
+if (Layout_IsMotionStop(&s->l50) == 1)
 {
 g_GameState.Off(0x20000000);
 GameState_Set(0);
-Layout_Release(s->l50);
+Layout_Release(&s->l50);
 InfoMatPop_SetPhase(&s->st, 6);
 }
 break;

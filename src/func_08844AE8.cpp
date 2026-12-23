@@ -1,9 +1,10 @@
 #include "game/battle.h"
 #include "game/vec.h"
+#include "game/layout.h"
 
 extern "C" {
 
-int *Mem_New(int); void Layout_Init(int *); void func_08843C94(BattleUnit *, int);
+int *Mem_New(int); void Layout_Init(void *); void func_08843C94(BattleUnit *, int);
 struct Al { };
 inline int *Nw(const Al &, int n) { return Mem_New(n); }
 inline void Li2(int *p, int n, const Al &a) { *p = 0; int k = n; int *q = Nw(Al(), k); q[0] = (int)q; q[1] = (int)q; *p = (int)q; }

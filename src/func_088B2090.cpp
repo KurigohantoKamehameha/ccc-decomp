@@ -1,16 +1,17 @@
 #include "game/save.h"
+#include "game/layout.h"
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() { x = 0.0f; y = 0.0f; } void Set(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x2C]; };
 struct S { char p[0x50]; char lay[0x310]; Surf a[5], b[5], c[5], d[5]; };
 extern const char D_089BB16C[1]; extern const char *D_08A29174, *D_08A29178, *D_08A2917C, *D_08A29180, *D_08A29184;
-void Layout_SetPartNamed(void *, const char *, int); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *);
+void Layout_SetPartNamed(Layout *, const char *, int); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColorNamed(Layout *, const char *);
 inline void Alpha(Surf *s, int c) { int k = s->color; s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF); }
 void func_088B2090(S *s)
 {
     int id = -1;
-    char *l = s->lay;
+    Layout *l = (Layout *)s->lay;
     switch (g_Save.f24) {
     case 0x11: id = 0x136001C; break;
     case 0x12: id = 0x136001D; break;

@@ -3,10 +3,27 @@
 
 #include "game/vec.h"
 
+typedef union LayoutColor {
+    unsigned int word;
+    unsigned char rgba[4];
+} LayoutColor;
+
+typedef struct MobKey {
+    int time;
+    float x, y;
+    float scaleX, scaleY;
+    float rotX, rotY, rotZ;
+    int f20;
+    int f24;
+    LayoutColor color;
+    int f2C;
+    int flags;
+} MobKey;
+
 typedef struct Mob {
     unsigned int flags;
-    void *layout;
-    void *keys;
+    struct Script *layout;
+    MobKey *keys;
     void *anim;
     int packIndex;
     int animIndex;

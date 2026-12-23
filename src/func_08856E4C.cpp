@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/layout.h"
 
 struct BarData { int a, b, c, d; float e, f, g, h, i, j; int k, l, m, n, o, p; };
 struct Bar;
@@ -6,12 +7,12 @@ extern "C" void func_0889C980(void *, int);
 extern "C" void func_0889CE90(BarData *, const BarData *);
 struct Bar : BarData { ~Bar() { func_0889C980(this, 2); } Bar() {} void Set(const BarData *p) { BarData r; func_0889CE90(&r, p); *(BarData *)this = r; } Bar(const BarData &o) { *(BarData *)this = o; } };
 struct Mark { unsigned char on; int v; };
-struct S { char p[0x60]; char lay[0x76C]; unsigned char f7CC; char p1[7]; float f7D4; char p2[0x14]; int f7EC; char p3[4]; int f7F4, f7F8[3], f804[3], f810; char p4[0xAC]; Mark f8C0[2]; char p5[0xB0]; BarData bar; char p6[0x50]; BarData bars[3]; };
+struct S { char p[0x60]; Layout lay; char padC0[0x70C]; unsigned char f7CC; char p1[7]; float f7D4; char p2[0x14]; int f7EC; char p3[4]; int f7F4, f7F8[3], f804[3], f810; char p4[0xAC]; Mark f8C0[2]; char p5[0xB0]; BarData bar; char p6[0x50]; BarData bars[3]; };
 
 extern "C" {
 extern void *g_Sound;
 extern unsigned char D_08A2868C, D_08A286B0;
-void Layout_PlayMotion(void *, int, int, int);
+void Layout_PlayMotion(Layout *, int, int, int);
 void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 int func_08855420(void *);
 void func_0889CAA4(BarData *, float, float, int, int, float, int, int);
@@ -20,7 +21,7 @@ inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 
 void func_08856E4C(S *s, bool on)
 {
     if (on) {
-        Layout_PlayMotion(s->lay, 6, 1, 0);
+        Layout_PlayMotion(&s->lay, 6, 1, 0);
         s->f7EC |= 1;
         Play(0x1E, 1);
         int n = func_08855420(0);

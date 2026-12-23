@@ -1,27 +1,8 @@
-extern "C" {
+#include "game/layout_funcs.h"
 
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1;
-struct S2;
-struct S1
+extern "C" int func_088B6CEC(Layout *l)
 {
-  S2 *f0;
-};
-struct S2
-{
-  char pad0[0x20];
-  int f20;
-};
-extern int func_088B6CEC(S1 *p0)
-{
-  short new_var;
-  if (p0->f0 == 0)
-  {
-    return 0;
-  }
-  new_var = ((unsigned int) (p0->f0->f20 >> 8)) >> 24;
-  return (p0->f0->f20 + new_var) >> 8;
-}
-
+    if (!l->mob)
+        return 0;
+    return l->mob->time / 256;
 }

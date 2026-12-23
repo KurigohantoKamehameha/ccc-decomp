@@ -1,6 +1,8 @@
-struct S0 { char pad0[0x44]; void *f44; char pad48[0x8]; char f50[0x60]; char fB0[0x60]; char f110[0x60]; char f170[0x60]; char f1D0[0x280]; char f450[0x280]; char f6D0[0x190]; char f860[0x280]; char fAE0[0x410]; char fEF0[0xF0]; char fFE0[0xF0]; char f10D0[0x50]; char f1120[0xF0]; char f1210[0x30]; char f1240[0x60]; char f12A0[0x60]; int f1300; int f1304; int f1308; int f130C; int f1310; char f1314[0xC]; char f1320[0x60C]; char f192C[0x810]; char f213C[0x4084]; char f61C0[0x90]; int f6250; int f6254; signed char f6258; };
+#include "game/layout.h"
+
+struct S0 { char pad0[0x44]; void *f44; char pad48[0x8]; Layout f50; Layout fB0; Layout f110; Layout f170; char f1D0[0x280]; char f450[0x280]; char f6D0[0x190]; char f860[0x280]; char fAE0[0x410]; char fEF0[0xF0]; char fFE0[0xF0]; char f10D0[0x50]; char f1120[0xF0]; char f1210[0x30]; Layout f1240; Layout f12A0; int f1300; int f1304; int f1308; int f130C; int f1310; char f1314[0xC]; char f1320[0x60C]; char f192C[0x810]; char f213C[0x4084]; char f61C0[0x90]; int f6250; int f6254; signed char f6258; };
 struct S1 { char pad0[0x190C]; int f190C; };
-int Layout_Init(void *);
+int Layout_Init(Layout *);
 int List_Init(void *, int);
 int List_PushBack(int, void *, int);
 int __vec_new(void *, int, int, int (*)(void *));
@@ -8,7 +10,7 @@ int FileBuf_Ctor(void *);
 int GameState_Set(int);
 int func_0887BD88(void *);
 int func_0887C678(void *);
-int Layout_Ctor(void *);
+int Layout_Ctor(Layout *);
 int func_08893FE4(int);
 int func_0889C9AC(void *);
 int Surface_Ctor(void *);
@@ -27,10 +29,10 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
 
     List_Init(arg0, 0);
     arg0->f44 = &D_08A2C708;
-    Layout_Init(arg0->f50);
-    Layout_Init(arg0->fB0);
-    Layout_Init(arg0->f110);
-    Layout_Init(arg0->f170);
+    Layout_Init(&arg0->f50);
+    Layout_Init(&arg0->fB0);
+    Layout_Init(&arg0->f110);
+    Layout_Init(&arg0->f170);
     __vec_new(arg0->f1D0, 8, 0x50, Surface_Ctor);
     __vec_new(arg0->f450, 8, 0x50, Surface_Ctor);
     __vec_new(arg0->f6D0, 5, 0x50, Surface_Ctor);
@@ -42,8 +44,8 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
     __vec_new(arg0->f1120, 3, 0x50, Surface_Ctor);
     temp_s2 = arg0->f1210;
     InfoMatrixState_Ctor(temp_s2);
-    Layout_Ctor(arg0->f1240);
-    Layout_Ctor(arg0->f12A0);
+    Layout_Ctor(&arg0->f1240);
+    Layout_Ctor(&arg0->f12A0);
     arg0->f1300 = 0;
     arg0->f1304 = 0;
     arg0->f1308 = 0;

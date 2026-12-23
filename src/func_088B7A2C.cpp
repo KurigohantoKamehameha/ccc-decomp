@@ -1,3 +1,6 @@
-#include "game/funcs.h"
-extern "C" int Layout_SetPartColor(void*, int, int);
-extern "C" int func_088B7A2C(void* a, int b, int c){ return Layout_SetPartColor(a, Layout_FindPart(a, b), c); }
+#include "game/layout_funcs.h"
+
+extern "C" void func_088B7A2C(Layout *l, const char *name, LayoutColor color)
+{
+    Layout_SetPartColor(l, Layout_FindPart(l, name), color);
+}

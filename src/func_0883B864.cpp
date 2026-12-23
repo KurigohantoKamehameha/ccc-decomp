@@ -1,5 +1,6 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
+#include "game/layout.h"
 extern "C" {
 
 struct Ent { int f0, f4, f8, fC, f10; };

@@ -1,25 +1,19 @@
-extern "C" {
+#include "game/layout_funcs.h"
 
-typedef int s32;
-typedef signed char s8;
-typedef float f32;
-void *LayoutPart_Ctor(void *arg0)
+extern "C" LayoutPart *LayoutPart_Ctor(LayoutPart *p)
 {
-  int new_var;
-  *((f32 *) (((s8 *) arg0) + 0)) = 0.0f;
-  *((f32 *) (((s8 *) arg0) + 4)) = 0.0f;
-  *((f32 *) (((s8 *) arg0) + 8)) = 0.0f;
-  *((s32 *) (((s8 *) arg0) + 0x10)) = -1;
-  new_var = 0xFF;
-  *((s32 *) (((s8 *) arg0) + 0x20)) = 0;
-  *((s32 *) (((s8 *) arg0) + 0x24)) = -1;
-  *((s32 *) (((s8 *) arg0) + 0x28)) = 0;
-  *((s32 *) (((s8 *) arg0) + 0x14)) = -1;
-  *((s32 *) (((s8 *) arg0) + 0x18)) = -1;
-  *((s32 *) (((s8 *) arg0) + 0x1C)) = -1;
-  *((s8 *) (((s8 *) arg0) + 0x2C)) = new_var;
-  *((s8 *) (((s8 *) arg0) + 0x2D)) = 0;
-  return arg0;
-}
-
+    int none = -1;
+    p->x = 0.0f;
+    p->y = 0.0f;
+    p->z = 0.0f;
+    p->image = none;
+    p->flags = 0;
+    p->f24 = none;
+    p->alphaStep = 0;
+    p->startColor.word = none;
+    p->color.word = none;
+    p->targetColor.word = none;
+    p->maxAlpha = 0xFF;
+    p->minAlpha = 0;
+    return p;
 }

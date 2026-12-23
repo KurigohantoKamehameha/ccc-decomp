@@ -1,4 +1,5 @@
 #include "game/save.h"
+#include "game/layout.h"
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() { x = 0.0f; y = 0.0f; } void Set(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
@@ -6,7 +7,7 @@ struct Surf { V pos; char p[0x10]; int color; char q[0x2C]; };
 struct S { char p[0x50]; char lay[0x60]; Surf a, b, c; char r[0x140]; char g1[0x40], g2[0x40]; };
 struct Stat { short f0, lv, f4, f6, f8, fA, fC, fE, f10, max, cur; };
 extern const char D_089BB150[1], D_089BAFDC[1]; extern const char *D_08A29160, *D_08A29164, *D_08A29168, *D_08A2916C, *D_08A29170; extern int D_089BB128[10];
-int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *);
+int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColorNamed(Layout *, const char *);
 void func_08878E44(void *, V *); void func_08878E70(void *, int); void func_08878E78(void *, float); int func_08806764(int); void Surface_SetResource(Surf *, int);
 inline void Alpha(Surf *s, int c) { int k = s->color; s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF); }
 void func_088B1C48(S *s)
@@ -15,7 +16,7 @@ void func_088B1C48(S *s)
     int max = st->max;
     int cur = st->cur;
     V a;
-    char *l = s->lay;
+    Layout *l = (Layout *)s->lay;
     Layout_GetPartPos(l, Layout_FindPart(l, D_089BB150), &a);
     a.y += 12.0f;
     Color ca = Layout_GetPartColorNamed(l, D_08A29160);

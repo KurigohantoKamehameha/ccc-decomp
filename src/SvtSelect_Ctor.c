@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
+#include "game/layout.h"
 
 extern int D_089BA248;
 extern void *D_08A29A48;
@@ -9,5 +10,5 @@ extern void SvtSelectState_Ctor(void *);
 extern void func_08873C34(void *);
 extern void Task_SetPriority(void *, int);
 extern void SvtSelect_SetState(void *, void *, int);
-typedef struct S { char p0[0x44]; void *vt; char p48[0x50 - 0x48]; char m50[0xB0 - 0x50]; char mB0[0xCC - 0xB0]; char mCC[0xE0 - 0xCC]; char mE0[4]; } S;
-S *SvtSelect_Ctor(S *s){ List_Init(s, 0); s->vt = &D_08A2CAB8; Layout_Init(s->m50); SvtSelectState_Ctor(s->mB0); FileBuf_Ctor(s->mCC); func_08873C34(s->mE0); List_PushBack(D_08A29A48, s); Task_SetPriority(s, 7); SvtSelect_SetState(s->mB0, &D_089BA248, 0); g_GameState.flags |= 0x100000; return s; }
+typedef struct S { char p0[0x44]; void *vt; char p48[0x50 - 0x48]; Layout m50; char mB0[0xCC - 0xB0]; char mCC[0xE0 - 0xCC]; char mE0[4]; } S;
+S *SvtSelect_Ctor(S *s){ List_Init(s, 0); s->vt = &D_08A2CAB8; Layout_Init(&s->m50); SvtSelectState_Ctor(s->mB0); FileBuf_Ctor(s->mCC); func_08873C34(s->mE0); List_PushBack(D_08A29A48, s); Task_SetPriority(s, 7); SvtSelect_SetState(s->mB0, &D_089BA248, 0); g_GameState.flags |= 0x100000; return s; }

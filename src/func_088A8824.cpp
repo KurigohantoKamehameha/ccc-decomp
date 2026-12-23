@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
 struct SurfB { char p[0x44]; virtual ~SurfB(); virtual void Draw(); };
 struct Surf : SurfB { char q[8]; };
@@ -14,7 +15,7 @@ void func_088A832C(S *); void func_088A847C(S *); void Shop_DrawCenteredText(S *
 void func_088BA9B8(void *); void Layout_Draw(void *); void PopupDialog_Draw(void *); void func_0889CC08(void *); void MenuIndicator_Draw(void *); void func_088B9680(void *);
 void func_088A8824(S *s)
 {
-    char *l = s->f2A0;
+    Layout *l = (Layout *)s->f2A0;
     Layout_ShowPart(l, 0x55, 0);
     if (!s->fDCC) {
         int item = 0;

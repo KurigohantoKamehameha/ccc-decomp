@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" {
 #include "game/name_request.h"
 struct V { float x, y; int z, w; V() {} V(float a, float b) : x(a), y(b) {} } __attribute__((aligned(16)));
@@ -9,7 +11,7 @@ void func_08891EA8(S *s)
 {
     switch (s->state) {
     case 0:
-        char *l = s->lay;
+        Layout *l = (Layout *)s->lay;
         Layout_ShowPartNamed(l, D_089B8354, 0);
         void *t = func_088054B8(s->f2A4, -1);
         char *w = s->fC0;

@@ -1,5 +1,8 @@
-struct S1;
-struct S2;
-struct S1 { S2* f0; };
-struct S2 { char pad0[0x4]; int f4; };
-extern "C" int func_088B89AC(S1* p0){ if (p0->f0 == 0) { return 0; } return p0->f0->f4; }
+#include "game/layout_funcs.h"
+
+extern "C" Script *func_088B89AC(Layout *l)
+{
+    if (!l->mob)
+        return 0;
+    return l->mob->layout;
+}

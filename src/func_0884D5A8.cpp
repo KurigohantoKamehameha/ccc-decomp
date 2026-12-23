@@ -1,5 +1,6 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/layout.h"
 extern "C" {
 
 struct Hud { char p[0x480]; char lay[0x2A0]; int f720, f724, f728; void Show(bool on, int kind, int part); bool Neg() const { return f720 < 0; } };

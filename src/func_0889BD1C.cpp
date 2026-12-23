@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" {
 struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct Req { int a, b; unsigned char c; Uc d; };

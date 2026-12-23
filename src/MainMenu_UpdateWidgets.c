@@ -1,13 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
-
-typedef struct {
-    char pad00[0x40];
-    Vec2A offset;
-    char pad50[0x10];
-} Layout;
-
+#include "game/layout.h"
 extern int rand(void);
 extern void Layout_Update(Layout *);
 
@@ -25,7 +19,7 @@ void MainMenu_UpdateWidgets(Layout *widgets)
             position.x = x;
             position.y = y;
             unsigned char loop = 0;
-            widget->offset = position;
+            widget->pos = position;
             if (!(point->y < 120.0f)) loop = 1;
             Layout_PlayMotion(widget, 0, 1, loop);
         }

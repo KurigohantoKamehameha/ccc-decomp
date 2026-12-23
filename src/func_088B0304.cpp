@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" {
 struct List;
 extern char D_08A2CB48[1], D_089BACE0[1];

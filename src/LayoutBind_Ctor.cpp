@@ -1,3 +1,9 @@
-struct S1;
-struct S1 { short f0; short f2; int f4; };
-extern "C" S1* LayoutBind_Ctor(S1* p0){ p0->f0 = -1; p0->f2 = -1; p0->f4 = -1; return p0; }
+#include "game/layout_funcs.h"
+
+extern "C" LayoutBind *LayoutBind_Ctor(LayoutBind *b)
+{
+    b->first = -1;
+    b->second = -1;
+    b->kind = -1;
+    return b;
+}

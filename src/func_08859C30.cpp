@@ -1,5 +1,6 @@
 #include "game/actor.h"
 #include "game/battle.h"
+#include "game/layout.h"
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 struct __attribute__((aligned(16))) PartPos { float x, y, z; float X() const { return x; } float Y() const { return y; } };
 

@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/layout.h"
 
 extern "C" { void Layout_PlayMotion(void *, int, int, int); void Layout_Update(void *); }
 

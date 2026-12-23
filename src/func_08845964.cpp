@@ -1,5 +1,6 @@
 #include "game/battle.h"
 #include "game/vec.h"
+#include "game/layout.h"
 
 extern "C" {
 struct Model { int f0; char p4[0x140]; unsigned char f144; char p145[0x16C7]; };
@@ -9,7 +10,7 @@ struct __attribute__((aligned(16))) V4 { float x, y, z, w; V4() {} V4(float f) :
 extern char D_089B0AFC[1], D_089B0B04[1];
 void func_08844504(BattleUnit *); void func_088441B0(BattleUnit *); void func_08842AEC(BattleUnit *);
 void Model_SetShapeAlphaByName(int *, char *, unsigned char);
-void Layout_Update(int *);
+void Layout_Update(void *);
 int func_0884BE5C(int, void *); int func_0884BF5C(int);
 void func_08842C6C(BattleUnit *, int, int, int, void *, void *);
 void func_088673F8(BattleUnit *, int, void *, void *);

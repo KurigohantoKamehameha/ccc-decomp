@@ -1,4 +1,4 @@
-#include "game/layout.h"
+#include "game/layout_funcs.h"
 typedef struct O { char pad[0x50]; Layout l; char pad2[0xF8C - 0x50 - sizeof(Layout)]; char fF8C[0x10]; int fF9C; int fFA0; int fFA4; } O;
 int Layout_IsMotionStop(Layout *);
 void StatusMenu_SetState(void *, void *, int);

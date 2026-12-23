@@ -1,7 +1,5 @@
-#include "game/layout.h"
+#include "game/layout_funcs.h"
 #include "game/dungeon_select.h"
-extern int Layout_IsMotionStop(Layout *);
-extern void func_088B6D98(Layout *);
 extern void func_088BAA7C(void *);
 extern void DungeonSelect_SetState(void *, const char *, int);
 extern void DungeonSelect_SetPhase(void *, int);

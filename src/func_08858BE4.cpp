@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct P { float x, y, z, w; P() {} P(float a, float b, float c) { x = a; y = b; z = c; } };
 struct Color { unsigned char b[4]; Color() {} Color(int v) { *(int *)this = v; } unsigned int Value() { unsigned int v = b[1] << 8 | b[0]; v |= b[3] << 24; v |= b[2] << 16; return v; } };
 extern "C" {

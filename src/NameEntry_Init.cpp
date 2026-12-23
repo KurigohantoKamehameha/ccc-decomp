@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" {
 #include "game/name_request.h"
 struct F2 { float x, y; void Set(float a, float b) { x = a; y = b; } };

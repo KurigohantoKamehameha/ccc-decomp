@@ -1,7 +1,9 @@
-typedef struct { char p[0x120]; char a[0x60], b[0x60]; char q[0x2AC]; int page; } S;
-extern void Layout_PlayMotion(void *, int, int, int);
-extern void Layout_ResetParts(void *);
-extern void func_088B7FF8(void *);
+#include "game/layout.h"
+
+typedef struct { char p[0x120]; Layout a; Layout b; char q[0x2AC]; int page; } S;
+extern void Layout_PlayMotion(Layout *, int, int, int);
+extern void Layout_ResetParts(Layout *);
+extern void func_088B7FF8(Layout *);
 void func_0888ADC8(S *s)
 {
     int motion = 2;
@@ -22,8 +24,8 @@ void func_0888ADC8(S *s)
         motion = 6;
         break;
     }
-    Layout_PlayMotion(s->a, motion, 1, 0);
-    Layout_ResetParts(s->a);
-    func_088B7FF8(s->b);
-    Layout_PlayMotion(s->b, 1, 1, 0);
+    Layout_PlayMotion(&s->a, motion, 1, 0);
+    Layout_ResetParts(&s->a);
+    func_088B7FF8(&s->b);
+    Layout_PlayMotion(&s->b, 1, 1, 0);
 }

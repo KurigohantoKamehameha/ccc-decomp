@@ -1,11 +1,13 @@
+#include "game/layout.h"
+
 struct Info { int a, b, c, d, e; unsigned char f, g, h; unsigned char i; void Reset() { b = 0; } void Mark() { i = 1; } Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), i(o.i) {} };
-struct Lay { char p[8]; int motion; char q[0x54]; };
-struct S { char p[0x50]; Lay lay; char q[0x180]; char seq[0x10]; int state; Info info; char r[0x64]; char f2C0[0x14]; int f2D4; char t[0x3630 - 0x2D8]; int f3630[27]; int f369C; };
+
+struct S { char p[0x50]; Layout lay; char q[0x180]; char seq[0x10]; int state; Info info; char r[0x64]; char f2C0[0x14]; int f2D4; char t[0x3630 - 0x2D8]; int f3630[27]; int f369C; };
 extern "C" {
 extern const char D_089B9200[1], D_089B9D18[1];
 int func_088BB250(unsigned int); int func_088BB204(int); void Sg_SetState(void *, const char *, int); void Sg_SetPhase(void *, int); void Sg_SetParam(void *, Info *); char *Sg_GetCharaPakName(S *, int); void Pak_Request(char *, int, int, int, int);
-void Layout_PlayMotion(void *, int, bool, bool); int Layout_IsMotionStop(void *); int func_088BAF50(Info *, int, int); void func_088A2680(void *, int, int); int Sg_IsAllUnlocked(S *); void func_0889E2FC(S *); void func_0889E3A4(S *);
-int func_088B6CEC(void *); void Sg_RefreshListParts(S *); void Sg_RefreshUnlockedList(S *); int Pak_PendingCount(void); void func_088A219C(S *, int); int SgAsset_IsLoaded(void *); void Layout_SetPartNamed(void *, const char *, int);
+void Layout_PlayMotion(Layout *, int, bool, bool); int Layout_IsMotionStop(Layout *); int func_088BAF50(Info *, int, int); void func_088A2680(void *, int, int); int Sg_IsAllUnlocked(S *); void func_0889E2FC(S *); void func_0889E3A4(S *);
+int func_088B6CEC(Layout *); void Sg_RefreshListParts(S *); void Sg_RefreshUnlockedList(S *); int Pak_PendingCount(void); void func_088A219C(S *, int); int SgAsset_IsLoaded(void *); void Layout_SetPartNamed(Layout *, const char *, int);
 inline void Finish(S *s, Info *cur, void *asset) {
     if (SgAsset_IsLoaded(s->f2C0)) {
         if (!cur->i) {
@@ -63,7 +65,7 @@ void func_088A100C(S *s)
         }
         break;
     case 1: {
-        Lay *l = &s->lay;
+        Layout *l = &s->lay;
         int m = s->lay.motion;
         if (func_088B6CEC(l) == 5) {
             switch (m) {

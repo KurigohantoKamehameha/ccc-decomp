@@ -1,4 +1,5 @@
 #include "game/save.h"
+#include "game/layout.h"
 extern "C" {
 #include "game/name_request.h"
 }
@@ -8,8 +9,8 @@ void Layout_PlayMotion(void *, int, unsigned char, unsigned char); int Layout_Is
 int strlen(const char *); void func_088064D0(int); int func_08823EF8(int); int func_08823C58(void *, int);
 }
 struct Names { char a[12], b[12], c[12]; };
-struct H { void *p; H() {} H(void *q) : p(q) {} };
-struct S { char p[0x60]; char lay[0x248]; char seq[0x10]; int state; NameRequest req; };
+struct H { void *p; H() {} H(Layout *q) : p(q) {} };
+struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; NameRequest req; };
 inline void Trim(char *s)
 {
     int i = strlen(s) - 2;
@@ -26,14 +27,14 @@ extern "C" void func_08892208(S *s)
     NameRequest r;
     switch (s->state) {
     case 0:
-        Layout_PlayMotion(s->lay, 6, 0, 0);
+        Layout_PlayMotion(&s->lay, 6, 0, 0);
         NameEntry_SetPhase(s->seq, 1);
         break;
     case 1:
         H l;
-        l.p = s->lay;
+        l.p = &s->lay;
         int e = Layout_IsMotionStop(l.p);
-        void *q = l.p;
+        Layout *q = (Layout *)l.p;
         if (e == 1) {
             Layout_SetFlags(q, D_08A29338);
             NameEntry_SetPhase(s->seq, 2);

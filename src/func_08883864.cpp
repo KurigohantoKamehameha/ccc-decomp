@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 extern "C" {
 
 #include "game/asset_selection.h"
@@ -12,7 +13,7 @@ struct MenuState {
 
 struct Screen {
     char pad00[0xB0];
-    char first[0x60], second[0x60];
+    Layout first; Layout second;
     char pad170[0x1210 - 0x170];
     MenuState state;
     char pad1234[0x1300 - 0x1234];
@@ -41,8 +42,8 @@ void func_08883864(Screen *screen)
 {
     switch (screen->state.step) {
     case 0:
-        Layout_ClearFlags(screen->first, D_08A29338);
-        Layout_ClearFlags(screen->second, D_08A29338);
+        Layout_ClearFlags(&screen->first, D_08A29338);
+        Layout_ClearFlags(&screen->second, D_08A29338);
         func_08885138(screen, 1);
         InfoMatrix_SetPhase(&screen->state, 1);
         break;

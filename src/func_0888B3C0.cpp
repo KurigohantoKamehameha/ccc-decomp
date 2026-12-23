@@ -1,10 +1,12 @@
+#include "game/layout.h"
+
 struct __attribute__((aligned(16))) Pos { float x, y; int z, w; Pos() {} Pos(float a, float b) { x = a; y = b; } Pos(const Pos &o) { x = o.x; y = o.y; } void Set(float a, float b) { x = a; y = b; } void Copy(const Pos &o) { x = o.x; y = o.y; } };
 union Color { int word; unsigned char rgba[4]; };
 struct Surf0 { Pos pos; char p[0x10]; int color; int f24, f28; char q[0x10]; int f3C, f40; virtual void v0(); virtual void v1(); void SetPos(const Pos &p) { pos = p; } void Put(const Pos &p, int c) { pos = p; color = c; v1(); } };
 struct Surf : Surf0 { };
-struct Lay { char p[0x60]; };
+
 struct Gauge { char p[0x40]; };
-struct S { char p[0x120]; Lay l120, l180; Surf s1E0, s230, s280, s2D0, s320, s370; Gauge g3C0, g400, g440; char chunk[0xC]; int f48C; char q[0xC]; unsigned char f49C; };
+struct S { char p[0x120]; Layout l120, l180; Surf s1E0, s230, s280, s2D0, s320, s370; Gauge g3C0, g400, g440; char chunk[0xC]; int f48C; char q[0xC]; unsigned char f49C; };
 struct R { int a, n, c; unsigned char ok, busy, x, y; };
 struct Info;
 struct Stat { char p[0x48]; int f48, f4C, f50, f54; };
@@ -17,10 +19,10 @@ extern Save g_Save;
 extern const char *D_08A28B90, *D_08A28B94, *D_08A28B98, *D_08A28B9C, *D_08A28BA0, *D_08A28BA4, *D_08A28BA8, *D_08A28BAC, *D_08A28BB0, *D_08A28BB4, *D_08A28BB8, *D_08A28BBC, *D_08A28BC0, *D_08A28BC4;
 extern const char D_089B7A84[1], D_089B7A90[1], D_089B7AA0[1], D_089B7AAC[1], D_089B7AB8[1], D_089B7AC4[1], D_089B7AD0[1];
 extern int D_089B7B00[1], D_089B7B30[1];
-void Layout_ShowPartNamed(Lay *, const char *, bool); int func_088B81C8(Lay *, const char *); void func_088B8148(Lay *, const char *, int); void Layout_SetPartNamed(Lay *, const char *, int);
-void MainMenu_DrawTextAtPart(S *, int, int, const char *); int Layout_FindPart(Lay *, const char *); Color Layout_GetPartColor(Lay *, int); void Layout_SetPartColor(Lay *, int, Color); int Flag_Get(int); void Layout_Draw(Lay *);
-int func_088A2AE0(void); int func_088A2B1C(void); void Surface_SetResource(Surf *, int); void Layout_GetPartPos(Lay *, int, Pos *); Color Layout_GetPartColorNamed(Lay *, const char *); void func_088B9680(Surf *);
-int func_0888D020(void); int func_0888D05C(void); int func_0888D098(void); int func_088946E0(int); void func_088B7218(Lay *, const char *, Pos *); const char *Chunk_Find(void *, int); void Layout_DrawText(Lay *, Pos *, Pos *, const char *, int, int, int);
+void Layout_ShowPartNamed(Layout *, const char *, bool); int func_088B81C8(Layout *, const char *); void func_088B8148(Layout *, const char *, int); void Layout_SetPartNamed(Layout *, const char *, int);
+void MainMenu_DrawTextAtPart(S *, int, int, const char *); int Layout_FindPart(Layout *, const char *); Color Layout_GetPartColor(Layout *, int); void Layout_SetPartColor(Layout *, int, Color); int Flag_Get(int); void Layout_Draw(Layout *);
+int func_088A2AE0(void); int func_088A2B1C(void); void Surface_SetResource(Surf *, int); void Layout_GetPartPos(Layout *, int, Pos *); Color Layout_GetPartColorNamed(Layout *, const char *); void func_088B9680(Surf *);
+int func_0888D020(void); int func_0888D05C(void); int func_0888D098(void); int func_088946E0(int); void func_088B7218(Layout *, const char *, Pos *); const char *Chunk_Find(void *, int); void Layout_DrawText(Layout *, Pos *, Pos *, const char *, int, int, int);
 void func_08894350(int *, Pos *, Pos *, int, int, int, int, int, int, bool, int);
 void func_08878E78(Gauge *, float); void func_08878E44(Gauge *, Pos *); void func_08878E70(Gauge *, int); void func_08878EB0(Gauge *); void func_0888CF8C(void);
 }
@@ -33,12 +35,12 @@ extern "C" void func_0888B3C0(S *s)
     if (s->f49C == 1) {
         Info st;
         *(R *)&st = func_088A3E14();
-        Lay *lay = &s->l180;
+        Layout *lay = &s->l180;
         Layout_ShowPartNamed(lay, D_089B7A84, false);
         Layout_ShowPartNamed(lay, D_089B7A90, false);
         Layout_ShowPartNamed(lay, D_089B7AA0, false);
         int ok = st.ok, busy = st.busy;
-        Lay *l2 = &s->l120;
+        Layout *l2 = &s->l120;
         if (ok == 1 && !busy) {
             int d = func_088B81C8(lay, D_08A28B90) + 1;
             func_088B8148(lay, D_089B7A84, d);

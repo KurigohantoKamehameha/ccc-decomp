@@ -1,4 +1,5 @@
 #include "game/layout.h"
+void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
 
 typedef struct {
     char pad00[0x10];

@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
 extern "C" {
 typedef bool T;
@@ -56,7 +57,7 @@ extern "C" bool func_088A219C(S *s, int id)
         Sg_SetParam(s->seq, &m);
         Layout_Setup(s->l170, 0x42C, 0x42C, 0x265, 0, 1);
         Layout_PlayMotion(s->l170, 0, 1, 0);
-        char *l = s->l1D0;
+        Layout *l = (Layout *)s->l1D0;
         Layout_Setup(l, 0x42D, 0x42D, 0x265, 0, 1);
         pos.x = -30.0f;
         pos.y = -11.0f;

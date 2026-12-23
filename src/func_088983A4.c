@@ -1,15 +1,17 @@
+#include "game/layout.h"
+
 typedef struct {int a,b;unsigned char c,d;} Request;
 typedef struct {
-    char pad[0x1D0], layout[0x12C], seq[0x10];
+    char pad[0x1D0]; Layout layout; char pad230[0xCC]; char seq[0x10];
     int mode,a,b; unsigned char other,flag;
 } State;
-extern int Layout_IsMotionStop(void *),func_088BB204(int);
+extern int Layout_IsMotionStop(Layout *),func_088BB204(int);
 extern void Osioki_SetParam(void *,Request *),Osioki_SetPhase(void *,int);
 void func_088983A4(State *s)
 {
     switch (s->mode) {
     case 0:
-        if (Layout_IsMotionStop(s->layout)) {
+        if (Layout_IsMotionStop(&s->layout)) {
             Request r;
             r.a = s->a;
             r.d = s->flag;

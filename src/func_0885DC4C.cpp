@@ -1,9 +1,10 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
 union Color { struct { unsigned char r, g, b, a; }; unsigned int v; };
 struct __attribute__((aligned(16))) A2 : Vec2 {};
 struct Ent { int id, time, state; };
-struct S { char p[0x480]; char l480[0x40C]; int f88C, f890, f894; char q[0x58]; Ent ent[2]; };
+struct S { char p[0x480]; Layout l480; char pad4E0[0x3AC]; int f88C, f890, f894; char q[0x58]; Ent ent[2]; };
 extern "C" {
 extern const int D_089B1648[5];
 extern const float D_089B165C[5];
@@ -52,25 +53,25 @@ extern "C" void func_0885DC4C(S *s)
             p0.x = 0.0f; p0.y = 0.0f; p1.x = 0.0f; p1.y = 0.0f;
             int a, b, c, d; bool on = true;
             if (i == 0) {
-                a = Layout_FindPart(s->l480, D_089B1F64);
-                b = Layout_FindPart(s->l480, D_089B1F70);
-                c = Layout_FindPart(s->l480, D_089B1940);
-                d = Layout_FindPart(s->l480, D_089B1940);
-                Layout_ShowPartNamed(s->l480, D_089B17B0, false);
-                Layout_ShowPartNamed(s->l480, D_089B1940, false);
+                a = Layout_FindPart(&s->l480, D_089B1F64);
+                b = Layout_FindPart(&s->l480, D_089B1F70);
+                c = Layout_FindPart(&s->l480, D_089B1940);
+                d = Layout_FindPart(&s->l480, D_089B1940);
+                Layout_ShowPartNamed(&s->l480, D_089B17B0, false);
+                Layout_ShowPartNamed(&s->l480, D_089B1940, false);
             } else {
-                a = Layout_FindPart(s->l480, D_089B1F7C);
-                b = Layout_FindPart(s->l480, D_089B1F8C);
-                c = Layout_FindPart(s->l480, D_089B194C);
-                d = Layout_FindPart(s->l480, D_089B194C);
-                Layout_ShowPartNamed(s->l480, D_089B17BC, false);
-                Layout_ShowPartNamed(s->l480, D_089B194C, false);
+                a = Layout_FindPart(&s->l480, D_089B1F7C);
+                b = Layout_FindPart(&s->l480, D_089B1F8C);
+                c = Layout_FindPart(&s->l480, D_089B194C);
+                d = Layout_FindPart(&s->l480, D_089B194C);
+                Layout_ShowPartNamed(&s->l480, D_089B17BC, false);
+                Layout_ShowPartNamed(&s->l480, D_089B194C, false);
                 on = false;
             }
-            Layout_GetPartPos(s->l480, a, &p0);
-            Layout_GetPartPos(s->l480, b, &p1);
-            c0 = Layout_GetPartColor(s->l480, c);
-            c1 = Layout_GetPartColor(s->l480, d);
+            Layout_GetPartPos(&s->l480, a, &p0);
+            Layout_GetPartPos(&s->l480, b, &p1);
+            c0 = Layout_GetPartColor(&s->l480, c);
+            c1 = Layout_GetPartColor(&s->l480, d);
             func_08854B0C(p1.x, p1.y, 1.0f, 1.0f, ang, c1.v, 0, 0, tl, 0, 12, 1, true);
             func_08854B0C(p0.x, p0.y, 1.0f, 1.0f, ang, c0.v, 0, 0, tr, 0, 12, on, true);
         }

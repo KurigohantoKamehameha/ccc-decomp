@@ -1,6 +1,8 @@
-typedef struct { char p[0x290]; char layout[0xB4]; int f344, left, shown; } S;
+#include "game/layout.h"
+
+typedef struct { char p[0x290]; Layout layout; char pad2F0[0x54]; int f344, left, shown; } S;
 extern int D_08A28D24;
-extern void Layout_PlayMotion(void *, int, int, int);
+extern void Layout_PlayMotion(Layout *, int, int, int);
 void func_08898828(S *s, int n)
 {
     if (s->left > 0) {
@@ -14,6 +16,6 @@ void func_08898828(S *s, int n)
             s->shown = n;
         }
         D_08A28D24 = s->left;
-        Layout_PlayMotion(s->layout, 13, 1, 0);
+        Layout_PlayMotion(&s->layout, 13, 1, 0);
     }
 }

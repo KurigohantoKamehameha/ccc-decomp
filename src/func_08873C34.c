@@ -1,5 +1,7 @@
+#include "game/layout.h"
+
 typedef struct {
-    char task[0x10], layout[0x60], extra[0x60];
+    char task[0x10]; Layout layout; Layout extra;
     float x, y;
     char padD8[8];
     int values[6];
@@ -9,8 +11,8 @@ typedef struct {
     unsigned char f120, f121;
 } State;
 extern void FileBuf_Ctor(State *);
-extern void Layout_Init(void *);
-extern void Layout_Ctor(void *);
+extern void Layout_Init(Layout *);
+extern void Layout_Ctor(Layout *);
 extern void FileRef_Set(State *, int, int);
 extern int D_08A287A0, D_08A287A4;
 State *func_08873C34(State *self)
@@ -18,8 +20,8 @@ State *func_08873C34(State *self)
     int i;
     State *p;
     FileBuf_Ctor(self);
-    Layout_Init(self->layout);
-    Layout_Ctor(self->extra);
+    Layout_Init(&self->layout);
+    Layout_Ctor(&self->extra);
     self->x = 0;
     self->y = 0;
     self->fF8 = 0;

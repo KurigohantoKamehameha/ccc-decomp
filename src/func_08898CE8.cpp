@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
@@ -72,7 +73,7 @@ extern "C" void func_08898CE8(S *s)
     }
     Msg cur(s->msg);
     if (s->f31C == 4 || s->f31C == 5 || s->f31C == 6 || s->f31C == 7 || s->f31C == 8 || s->f31C == 13 || s->f31C == 14) {
-        char *l = s->lB0;
+        Layout *l = (Layout *)s->lB0;
         V p(0.0f, 0.0f);
         Layout_GetPartPos(l, Layout_FindPart(l, D_089B8BD4), &p);
         p.y += cur.a * 21.0f;

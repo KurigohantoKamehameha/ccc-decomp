@@ -1,5 +1,5 @@
 extern "C" {
-#include "game/layout.h"
+#include "game/layout_funcs.h"
 }
 
 struct GallerySelection {

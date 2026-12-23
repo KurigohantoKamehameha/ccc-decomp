@@ -1,8 +1,10 @@
+#include "game/layout.h"
+
 extern "C" {
 #include "game/pad.h"
-struct S { char p[0x60]; char lay[0x248]; char seq[0x10]; int state; char q[0x34]; float f2F0, f2F4; char r[0x18]; int f310; char t[0x1C]; int f330, f334, f338, f33C; char f340; bool f341; };
+struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; char q[0x34]; float f2F0, f2F4; char r[0x18]; int f310; char t[0x1C]; int f330, f334, f338, f33C; char f340; bool f341; };
 extern const char D_089B7FB8[1], D_089B7FD0[1], D_089B7FA8[1];
-int NameEntry_IsPrevState(void *, const char *); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); int NameEntry_UpdateCursor(S *); int func_088BB204(int);
+int NameEntry_IsPrevState(void *, const char *); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); int NameEntry_UpdateCursor(S *); int func_088BB204(int);
 char *func_0888FA2C(S *, int); void NameEntry_WriteNickChar(S *, char *); void func_0889048C(S *); void NameEntry_MoveNickCursor(S *); void func_08890934(S *); int func_0888F3E4(S *, int, int); char *func_0888FD20(S *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline bool Edit(S *s)
@@ -13,8 +15,8 @@ inline bool Edit(S *s)
     { int k = func_0888F3E4(s, 1, 3); if (k) {
         if (k > 0) {
             if (s->f334 < 0) { NameEntry_SetPhase(s->seq, 4); }
-            else { Layout_PlayMotion(s->lay, 12, 1, 0); NameEntry_SetPhase(s->seq, 5); }
-        } else { Layout_PlayMotion(s->lay, 14, 1, 1); NameEntry_SetPhase(s->seq, 3); } return true; } return false; }
+            else { Layout_PlayMotion(&s->lay, 12, 1, 0); NameEntry_SetPhase(s->seq, 5); }
+        } else { Layout_PlayMotion(&s->lay, 14, 1, 1); NameEntry_SetPhase(s->seq, 3); } return true; } return false; }
 }
 void func_08891A54(S *s)
 {
@@ -24,12 +26,12 @@ void func_08891A54(S *s)
         if (NameEntry_IsPrevState(s->seq, D_089B7FB8) == 1 || NameEntry_IsPrevState(s->seq, D_089B7FD0) == 1) {
             NameEntry_SetPhase(s->seq, 2);
         } else {
-            Layout_PlayMotion(s->lay, 14, 1, 0);
+            Layout_PlayMotion(&s->lay, 14, 1, 0);
             NameEntry_SetPhase(s->seq, 1);
         }
         break;
     case 1:
-        if (Layout_IsMotionStop(s->lay) == 1)
+        if (Layout_IsMotionStop(&s->lay) == 1)
             NameEntry_SetPhase(s->seq, 2);
         break;
     case 2:
@@ -51,14 +53,14 @@ void func_08891A54(S *s)
         }
         break;
     case 3:
-        if (Layout_IsMotionStop(s->lay) == 1)
+        if (Layout_IsMotionStop(&s->lay) == 1)
             NameEntry_SetState(s->seq, D_089B7FA8, 0);
         break;
     case 4:
         NameEntry_SetState(s->seq, D_089B7FB8, 0);
         break;
     case 5:
-        if (Layout_IsMotionStop(s->lay) == 1)
+        if (Layout_IsMotionStop(&s->lay) == 1)
             NameEntry_SetState(s->seq, D_089B7FD0, 0);
         break;
     }

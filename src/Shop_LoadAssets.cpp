@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" {
 struct Surf { char p[0x20]; int color; char q[4]; int f28; char r[8]; int f34, f38; char t[0x14]; void Or(int f) { f34 |= f; } void SetL(int l) { f28 = l; } void SetF(int l) { f38 = l; } };
 struct Bind { const char *name; int id; };

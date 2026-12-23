@@ -1,11 +1,12 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
 typedef struct { int a,b,c,d,e,f,g; unsigned char mode, active; } Request;
 typedef struct {
     int a, b;
 } Pair;
 typedef struct {
-    char pad[0x50], layout[0x60];
+    char pad[0x50]; Layout layout;
     Vec2A point;
     char gap[0x18];
     int type;
@@ -17,14 +18,14 @@ typedef struct {
 } State;
 extern Pair D_089B6240[5];
 extern char D_089B5358[1];
-extern void Layout_Setup(void *, int, int, int, int, int), Layout_SetPartNamed(void *, int, int),
+extern void Layout_Setup(Layout *, int, int, int, int, int), Layout_SetPartNamed(void *, int, int),
     Layout_PlayMotion(void *, int, int, void *), Gallery_SetPhase(void *, int),
     Gallery_SetState(void *, char *, void *);
-extern int Layout_IsMotionStop(void *);
+extern int Layout_IsMotionStop(Layout *);
 extern int D_089BB8A4;
 extern void Surface_SetResource(void *, int);
 extern void func_08879F28(State *, int);
-extern void Layout_TryPlayMotion(void *, int, int, int);
+extern void Layout_TryPlayMotion(Layout *, int, int, int);
 void func_08879724(State *s)
 {
     Request request;
@@ -48,22 +49,22 @@ void func_08879724(State *s)
             Surface_SetResource(&s->point, -1);
             s->active = 1;
             s->flags |= D_089BB8A4;
-            Layout_Setup(s->layout, 0x448, 0x447, 0x2EE, 1, 1);
+            Layout_Setup(&s->layout, 0x448, 0x447, 0x2EE, 1, 1);
             unsigned int i = 0;
             Pair *entry = D_089B6240;
             do {
-                Layout_SetPartNamed(s->layout, entry->a, entry->b);
+                Layout_SetPartNamed(&s->layout, entry->a, entry->b);
                 i++;
                 ++entry;
             } while (i < 5);
             func_08879F28(s, 0);
-            Layout_PlayMotion(s->layout, 0, 1, 0);
+            Layout_PlayMotion(&s->layout, 0, 1, 0);
             Gallery_SetPhase(s->seq, 1);
             break;
         }
     case 1:
-        if (Layout_IsMotionStop(s->layout)) {
-            Layout_TryPlayMotion(s->layout, 1, 1, 0);
+        if (Layout_IsMotionStop(&s->layout)) {
+            Layout_TryPlayMotion(&s->layout, 1, 1, 0);
             Gallery_SetState(s->seq, D_089B5358, 0);
         }
         break;

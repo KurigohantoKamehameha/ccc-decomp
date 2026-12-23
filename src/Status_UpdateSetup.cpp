@@ -1,11 +1,12 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 struct PartFlag {
     int part;
     int flag;
 };
 struct Status {
     char pad0[0x50];
-    char layout[0x60];
+    Layout layout;
     char fB0[0x2B0];
     char f360[0x7B0];
     char fB10[0x410];
@@ -21,10 +22,10 @@ struct Status {
 extern "C" PartFlag D_089BAF1C[18];
 extern "C" const char *D_08A290F0[24];
 extern "C" char D_089BACC8[1];
-extern "C" void Layout_Setup(void *, int, int, int, int, int);
-extern "C" void Layout_SetPartNamed(void *, int, int);
-extern "C" void Layout_PlayMotion(void *, int, int, int);
-extern "C" int Layout_IsMotionStop(void *);
+extern "C" void Layout_Setup(Layout *, int, int, int, int, int);
+extern "C" void Layout_SetPartNamed(Layout *, int, int);
+extern "C" void Layout_PlayMotion(Layout *, int, int, int);
+extern "C" int Layout_IsMotionStop(Layout *);
 extern "C" void StatusMenu_SetPhase(void *, int);
 extern "C" void StatusMenu_SetState(void *, void *, int);
 extern "C" void StatusMenu_SetupSurfaces(void *);
@@ -40,7 +41,7 @@ extern "C" void Status_UpdateSetup(Status *s)
         if (*ready == 1) StatusMenu_SetPhase(s->task, 1);
         break;
     case 1: {
-        void *layout = s->layout;
+        Layout *layout = &s->layout;
         Layout_Setup(layout, 0x407, 0x407, 0x136, 1, 1);
         for (unsigned int i = 0; i < 18; i++) Layout_SetPartNamed(layout, D_089BAF1C[i].part, D_089BAF1C[i].flag);
         for (unsigned int i = 0; i < 24; i++) Layout_ShowPartNamed(layout, (int)(D_08A290F0[i]), 0);
@@ -53,7 +54,7 @@ extern "C" void Status_UpdateSetup(Status *s)
         break;
     }
     case 2:
-        if (Layout_IsMotionStop(s->layout) == 1) {
+        if (Layout_IsMotionStop(&s->layout) == 1) {
             s->fFA4 = 0;
             s->fFA8 = 0;
             s->fFAC = 0;

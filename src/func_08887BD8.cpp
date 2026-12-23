@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct Surface { char p[0x20]; int f20; int f24, f28, f2C, f30, f34, f38; char q[0x14];
     void Dark() { int c = f20; f20 = (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF); } };
 struct PMF { int off; void *fn; };

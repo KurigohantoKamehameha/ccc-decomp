@@ -1,3 +1,6 @@
-#include "game/funcs.h"
-extern "C" int Layout_SetPart(void*, int, int);
-extern "C" int Layout_SetPartNamed(void* a, int b, int c){ return Layout_SetPart(a, Layout_FindPart(a, b), c); }
+#include "game/layout_funcs.h"
+
+extern "C" int Layout_SetPartNamed(Layout *l, const char *name, int image)
+{
+    return Layout_SetPart(l, Layout_FindPart(l, name), image);
+}

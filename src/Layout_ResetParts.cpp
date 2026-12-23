@@ -1,5 +1,10 @@
-#include "game/layout.h"
-Layout;
+#include "game/layout_funcs.h"
 
-extern "C" int memset(int, int, int);
-extern "C" void Layout_ResetParts(Layout* p0){ if (p0->f20 == 0) { return; } memset(p0->f20, -1, (p0->f24 << 3)); return; }
+extern "C" void *memset(void *, int, unsigned int);
+
+extern "C" void Layout_ResetParts(Layout *l)
+{
+    if (!l->binds)
+        return;
+    memset(l->binds, -1, l->partCount * sizeof(LayoutBind));
+}

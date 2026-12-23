@@ -1,7 +1,8 @@
 #include "game/battle.h"
+#include "game/layout.h"
 
 struct Timer { bool on; char p[3]; int count; };
-struct S { char p0[0x3C0]; char l3C0[0x380]; int f740; char p744[0x88]; bool f7CC, f7CD; char p7CE[6]; float f7D4, f7D8; char p7DC[0xC]; int f7E8; int f7EC; bool f7F0; char p7F1[0x27]; int f818, f81C, f820[6]; bool f838; char p839[3]; int f83C; char p840[0x80]; Timer t[6]; char q[0x1E0]; int fAD0; };
+struct S { char p0[0x3C0]; Layout l3C0; char pad420[0x320]; int f740; char p744[0x88]; bool f7CC, f7CD; char p7CE[6]; float f7D4, f7D8; char p7DC[0xC]; int f7E8; int f7EC; bool f7F0; char p7F1[0x27]; int f818, f81C, f820[6]; bool f838; char p839[3]; int f83C; char p840[0x80]; Timer t[6]; char q[0x1E0]; int fAD0; };
 
 extern "C" {
 bool func_08856D9C(S *);
@@ -57,14 +58,14 @@ extern "C" void func_0885BD24(S *s)
                         break;
                     }
                     if (m >= 0) {
-                        Layout_PlayMotion(s->l3C0, m, 1, 0);
+                        Layout_PlayMotion(&s->l3C0, m, 1, 0);
                         D_08A286AC = 0;
                     } else
                         s->f83C = 0;
                 } else if (s->f83C & 2) {
                     if (D_08A286AC == 0x62)
                         Play(0x77, false);
-                    if (Layout_IsMotionStop(s->l3C0))
+                    if (Layout_IsMotionStop(&s->l3C0))
                         s->f83C = 0;
                     D_08A286AC++;
                 } else {

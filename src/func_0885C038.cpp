@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 union Color
 {
     struct { unsigned char r, g, b, a; };

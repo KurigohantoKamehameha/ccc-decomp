@@ -1,29 +1,18 @@
-typedef union {
-    unsigned int word;
-    unsigned char channels[4];
-} Color;
+#include "game/layout_funcs.h"
 
-typedef struct {
-    int field0;
-    void *handle;
-} Resource;
-
-extern Color Mob_GetPartColor(void *, int);
-extern void Mob_SetPartColor(void *, int, Color);
-void func_088B8E50(Resource **resource, const signed short *ids)
+void func_088B8E50(Layout *l, LayoutBind *bind)
 {
-    int firstId = ids[0];
-    int secondId = ids[1];
-    if ((firstId | secondId) < 0) {
+    int first = bind->first;
+    int second = bind->second;
+    if ((first | second) < 0)
         return;
-    }
     {
-        Color first = Mob_GetPartColor((*resource)->handle, firstId);
-        Color second = Mob_GetPartColor((*resource)->handle, secondId);
-        unsigned char alpha = first.channels[3];
-        first.channels[3] = second.channels[3];
-        second.channels[3] = alpha;
-        Mob_SetPartColor((*resource)->handle, firstId, first);
-        Mob_SetPartColor((*resource)->handle, secondId, second);
+        LayoutColor a = Mob_GetPartColor(l->mob->layout, first);
+        LayoutColor b = Mob_GetPartColor(l->mob->layout, second);
+        unsigned char alpha = a.rgba[3];
+        a.rgba[3] = b.rgba[3];
+        b.rgba[3] = alpha;
+        Mob_SetPartColor(l->mob->layout, first, a);
+        Mob_SetPartColor(l->mob->layout, second, b);
     }
 }

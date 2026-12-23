@@ -1,17 +1,18 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 typedef struct { unsigned char index, active; } Request;
 typedef struct { char *name; int id; } Pair;
 typedef struct {
-    char pad[0x50], layout[0x60], seq[0x10];
+    char pad[0x50]; Layout layout; char seq[0x10];
     int state;
     Request request;
     char gap[10];
     int mode;
 } State;
 extern char D_089B531C[1], D_089B5324[1], D_089B532C[1], D_089B5334[1], D_089B52B8[1];
-extern void Layout_Setup(void *, int, int, int, void *, int);
-extern void func_088B81F8(void *, int);
+extern void Layout_Setup(Layout *, int, int, int, void *, int);
+extern void func_088B81F8(Layout *, int);
 extern void func_08878C80(State *);
 extern void EventUI_SetPhase(void *, int);
 extern void EventUI_SetParam(void *, Request *, int);
@@ -29,7 +30,7 @@ void func_08878990(State *s)
     Request request;
     switch (ReadStep(s, &request)) {
     case 0: {
-        void *layout = s->layout;
+        Layout *layout = &s->layout;
         Layout_Setup(layout, 0x438, 0x438, 0x134, 0, 1);
         func_088B81F8(layout, s->mode);
         Pair entries[4];
@@ -51,7 +52,7 @@ void func_08878990(State *s)
         break;
     }
     case 1:
-        if (Layout_IsMotionStop(s->layout)) {
+        if (Layout_IsMotionStop(&s->layout)) {
             Request next;
             next.index = s->request.index;
             int active = 1;

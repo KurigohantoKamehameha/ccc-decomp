@@ -1,11 +1,13 @@
+#include "game/layout.h"
+
 extern "C" {
 struct Entry { const char *name; int x; };
 struct Vec { int p[4]; };
-struct S { char p[0x50]; char lay[0x35E0]; int f3630[18]; int f3678[9]; int n; char q[0x20]; Vec a, b; };
+struct S { char p[0x50]; Layout lay; char padB0[0x3580]; int f3630[18]; int f3678[9]; int n; char q[0x20]; Vec a, b; };
 extern const Entry D_089B9518[10];
 extern const char D_089B94AC[1];
-void Layout_SetPartNamed(void *, const char *, int);
-void func_088B71A4(void *, const char *, int *);
+void Layout_SetPartNamed(Layout *, const char *, int);
+void func_088B71A4(Layout *, const char *, int *);
 void PtrList_NewOrFail(Vec *, int);
 void IntRing_Set(Vec *, int *, int);
 unsigned int IntRing_GetSize(Vec *);
@@ -18,7 +20,7 @@ inline int ItemU(S *s, unsigned int j) { return s->f3678[j]; }
 void func_0889DD4C(S *s)
 {
     const int last = 8;
-    for (unsigned int i = 0; i < 10; i++) Layout_SetPartNamed(s->lay, D_089B9518[i].name, 0x2580001);
+    for (unsigned int i = 0; i < 10; i++) Layout_SetPartNamed(&s->lay, D_089B9518[i].name, 0x2580001);
     {
         int k = 0;
         int j = 0;
@@ -28,7 +30,7 @@ void func_0889DD4C(S *s)
             if (j < s->n) {
                 int q = j; int v = s->f3678[q];
                 if (v != 0x2580018) {
-                    Layout_SetPartNamed(s->lay, D_089B9518[last - k].name, v);
+                    Layout_SetPartNamed(&s->lay, D_089B9518[last - k].name, v);
                     k++;
                 }
                 j++;
@@ -38,7 +40,7 @@ void func_0889DD4C(S *s)
     PtrList_NewOrFail(&s->a, 10);
     for (unsigned int i = 0; i < 10; i++) {
         int v = -1;
-        func_088B71A4(s->lay, D_089B9518[i].name, &v);
+        func_088B71A4(&s->lay, D_089B9518[i].name, &v);
         IntRing_Set(&s->a, &v, i);
     }
     PtrList_NewOrFail(&s->b, 9);
@@ -52,6 +54,6 @@ void func_0889DD4C(S *s)
         IntRing_Set(&s->b, &v, last - i);
     }
     func_0889E138(s);
-    if (Sg_IsAllUnlocked(s)) Layout_SetPartNamed(s->lay, D_089B94AC, 0x258000C);
+    if (Sg_IsAllUnlocked(s)) Layout_SetPartNamed(&s->lay, D_089B94AC, 0x258000C);
 }
 }

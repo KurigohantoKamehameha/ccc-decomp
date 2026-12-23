@@ -1,10 +1,11 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct { char pad[0x50]; char layout[0x78]; unsigned int flags; } State;
+#include "game/layout.h"
+typedef struct { char pad[0x50]; Layout layout; char padB0[0x18]; unsigned int flags; } State;
 extern int Ui_AreAllDone(void);
 extern int func_0880772C(void);
 extern int func_08807748(void);
-extern void func_088B81F8(void *, int);
+extern void func_088B81F8(Layout *, int);
 void func_0888E8B8(State *s)
 {
     int update = 0;
@@ -15,7 +16,7 @@ void func_0888E8B8(State *s)
     if (update) {
         int first = func_0880772C();
         int second = func_08807748();
-        void *layout = s->layout;
+        Layout *layout = &s->layout;
         if ((first & second) < 0) {
             func_088B81F8(layout, 0);
         } else {

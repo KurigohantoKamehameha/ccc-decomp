@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/layout.h"
 
 extern "C" {
 
@@ -14,7 +15,7 @@ int func_0884BAA8(void);
 int func_088332E4(int, int);
 void func_0884D0E4(BattleView *);
 void func_08856B94(Hud *, int, int, int, int);
-int Layout_IsMotionStop(Hud *);
+int Layout_IsMotionStop(void *);
 void func_0885A218(Hud *);
 void func_0880B0E8(Actor *, int);
 void func_0884FA20(BattleView *, int);

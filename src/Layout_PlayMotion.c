@@ -1,20 +1,17 @@
-#include "game/funcs.h"
-#include "game/layout.h"
+#include "game/layout_funcs.h"
 
-struct Mob { unsigned int flags; };
-int func_088B6D18(Layout *);
-void Layout_PlayMotion(Layout *layout, int motion, unsigned char restart, unsigned char loop)
+void Layout_PlayMotion(Layout *l, int motion, unsigned char restart, unsigned char loop)
 {
-    Mob *mob = layout->mob;
+    Mob *mob = l->mob;
     if (mob) {
         mob->flags &= ~1u;
-        if (restart || layout->motion != motion) {
-            layout->motion = motion;
+        if (restart || l->motion != motion) {
+            l->motion = motion;
             if (motion >= 0) {
-                int count = func_088B6D18(layout);
-                Mob *current = layout->mob;
-                layout->motionFrames = count;
-                Mob_Play(current, -1, ((volatile Layout *)layout)->motion, loop != 0);
+                int count = func_088B6D18(l);
+                Mob *current = l->mob;
+                l->motionFrames = count;
+                Mob_Play(current, -1, ((volatile Layout *)l)->motion, loop != 0);
             }
         }
     }

@@ -1,17 +1,19 @@
+#include "game/layout.h"
+
 typedef struct { int x,y; char pad[0x15]; unsigned char active; } Data;
-typedef struct { char pad00[0x50]; char layout[0xB0]; char parser[0x14]; Data data; } State;
+typedef struct { char pad00[0x50]; Layout layout; char padB0[0x50]; char parser[0x14]; Data data; } State;
 extern void Gallery_CallState(void *, State *);
-extern void Layout_Update(void *);
-extern void func_088B7218(void *, int, float *);
+extern void Layout_Update(Layout *);
+extern void func_088B7218(Layout *, int, float *);
 extern void func_08879068(void);
 extern int D_08A28998;
 void func_08879098(State *s)
 {
     float position[4];
-    void *layout;
+    Layout *layout;
     Data *data;
     Gallery_CallState(s->parser, s);
-    layout = s->layout;
+    layout = &s->layout;
     Layout_Update(layout);
     data = &s->data;
     float x = (float)data->x;

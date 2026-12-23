@@ -1,8 +1,9 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 typedef struct {
     char pad[0x50];
-    char layout[0x36A0 - 0x50];
+    Layout layout; char padB0[0x35F0];
     char first[0x10];
     char second[0x20];
     char queue[1];
@@ -38,7 +39,7 @@ void Sg_RefreshUnlockedList(Screen *screen)
         if (IntRing_Get(screen->queue, &id, i + 1)) {
             const char *part = D_089B9518[i + 1][0];
             int value = Sg_GetEntryImage(screen, id);
-            Layout_SetPartNamed(screen->layout, part, value);
+            Layout_SetPartNamed(&screen->layout, part, value);
         }
     }
 }

@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct Info { int a, b; unsigned char c, d; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d) {} };
 struct Dlg { char p[0x48]; void *f48; };
 struct S { char p[0x50]; char lay[0xFC]; char seq[0x10]; unsigned int state; Info info; char q[0x134]; int f2A0, f2A4, f2A8, f2AC, f2B0, f2B4; };

@@ -1,14 +1,16 @@
+#include "game/layout.h"
+
 extern "C" {
 struct Pad2 { char p[0x14]; int f14; bool Off() { return f14 == 0; } };
 extern Pad2 g_Pad;
-struct S { char p[0x60]; char lay[0x2B0]; int mode, tab; char q[0x1C]; int err; };
+struct S { char p[0x60]; Layout lay; char padC0[0x250]; int mode, tab; char q[0x1C]; int err; };
 int func_088BB250(bool);
 int func_088BB204(int);
 int Se_Play(int);
 int func_0888F670(S *);
 int func_0888F6A0(S *);
 int func_0888F6D0(S *);
-void Layout_PlayMotion(void *, int, int, int);
+void Layout_PlayMotion(Layout *, int, int, int);
 int func_0888F3E4(S *s, int locked, int se)
 {
     if (func_088BB250(1)) {
@@ -58,14 +60,14 @@ int func_0888F3E4(S *s, int locked, int se)
     }
     if (!locked) {
         if (s->mode)
-            Layout_PlayMotion(s->lay, 7, 0, 0);
+            Layout_PlayMotion(&s->lay, 7, 0, 0);
         else
-            Layout_PlayMotion(s->lay, 8, 0, 0);
+            Layout_PlayMotion(&s->lay, 8, 0, 0);
     } else {
         if (s->mode)
-            Layout_PlayMotion(s->lay, 9, 0, 0);
+            Layout_PlayMotion(&s->lay, 9, 0, 0);
         else
-            Layout_PlayMotion(s->lay, 10, 0, 0);
+            Layout_PlayMotion(&s->lay, 10, 0, 0);
     }
     return 0;
 }

@@ -1,9 +1,11 @@
+#include "game/layout.h"
+
 extern int D_08A28880[6], Layout_FindPart(void *, int);
-extern void Layout_ResetParts(void *), func_088B7804(void *, int, int), func_088B7868(void *, int, int),
+extern void Layout_ResetParts(Layout *), func_088B7804(void *, int, int), func_088B7868(void *, int, int),
     func_088B78D0(void *, int, int);
 void func_08875C20(char *s)
 {
-    void *l = s + 0x50;
+    Layout *l = s + 0x50;
     Layout_ResetParts(l);
     char *control = s + 0x900;
     if (((int *)control)[4] == 1) {

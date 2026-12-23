@@ -1,4 +1,13 @@
-struct E { short x; short y; int t; };
-struct L { void *f0; };
-extern "C" E *func_088B8A60(L *);
-extern "C" void func_088B7868(L *l, int a, int b){ if (l->f0 && a >= 0 && b >= 0) { E *e = func_088B8A60(l); if (e) { e->x = a; e->y = b; e->t = 2; } } }
+#include "game/layout_funcs.h"
+
+extern "C" void func_088B7868(Layout *l, int first, int second)
+{
+    if (l->mob && first >= 0 && second >= 0) {
+        LayoutBind *b = func_088B8A60(l);
+        if (b) {
+            b->first = first;
+            b->second = second;
+            b->kind = 2;
+        }
+    }
+}

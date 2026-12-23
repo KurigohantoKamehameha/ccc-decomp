@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/layout.h"
 
 template<class T> inline T Cl(const T &v, const T &lo, const T &hi) { return v < lo ? lo : hi < v ? hi : v; }
 extern "C" {

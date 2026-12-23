@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/layout.h"
 
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
@@ -8,8 +9,8 @@ struct Msg { int f0, f4, f8, fC; };
 struct Hud { void *L60() { return l60; } char p[0x60]; char l60[0x420]; char l480[0x60]; LocalSurface surf[7]; char q[0x10]; Msg msg; };
 
 extern "C" {
-LocalColor Layout_GetPartColorNamed(void *, const char *);
-LocalColor Layout_GetPartColor(void *, int);
+LocalColor Layout_GetPartColorNamed(Layout *, const char *);
+LocalColor Layout_GetPartColor(Layout *, int);
 extern const char D_089B17D0[1], D_089B17F4[1], D_089B1780[1], D_089B178C[1], D_089B17D8[1], D_089B17E4[1], D_089B1800[1], D_08A2D734[1];
 extern bool D_08A2868C;
 extern struct Nn { int v; operator int() const { return v; } } D_08A28698; extern int D_08A28690, D_08A28694, D_08A2869C, D_08A29338;
@@ -17,16 +18,16 @@ void *TexBank_GetImage(int);
 int func_088556C8(void);
 void func_08854D48(int, int *);
 int func_08854B0C(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
-void Layout_ClearFlags(void *, int);
-void Layout_SetFlags(void *, int);
-void Layout_PlayMotion(void *, int, int, int);
-bool Layout_IsMotionStop(void *);
+void Layout_ClearFlags(Layout *, int);
+void Layout_SetFlags(Layout *, int);
+void Layout_PlayMotion(Layout *, int, int, int);
+bool Layout_IsMotionStop(Layout *);
 void func_08856848(Msg *);
-int Layout_FindPart(void *, const char *);
-void Layout_GetPartPos(void *, int, P2 *);
+int Layout_FindPart(Layout *, const char *);
+void Layout_GetPartPos(Layout *, int, P2 *);
 int Text_Measure(const char *, int, int);
 void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, const char *, int, int, int, int, int, int, int, int);
-void Layout_ShowPartNamed(void *, const char *, bool);
+void Layout_ShowPartNamed(Layout *, const char *, bool);
 }
 inline int Digits(int n) { return n >= 10000 ? 5 : n >= 1000 ? 4 : n >= 100 ? 3 : n >= 10 ? 2 : 1; }
 extern "C" void func_08859388(void)
@@ -38,13 +39,13 @@ extern "C" void func_08859388(void)
     Hud *s = ((Hud *)b->hud);
     if (!s)
         return;
-    char *l480 = s->l480;
+    Layout *l480 = (Layout *)s->l480;
     LocalColor c = Layout_GetPartColorNamed(l480, D_089B17D0);
     P3 at(240.0f, 248.0f, 0.0f);
-    void *l60;
+    Layout *l60;
     const char *nm;
     bool on = D_08A2868C;
-    l60 = s->l60;
+    l60 = (Layout *)s->l60;
     nm = D_089B17F4;
     if (D_08A2868C && !(D_08A28690 & 2) && (D_08A28690 & 8))
     {

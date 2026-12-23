@@ -1,10 +1,11 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 extern "C" const char *func_088054B8(void *, int);
-struct Layout { void *handle; };
+
 struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 struct Label { int count; char pad[0x18]; char text[1]; };
-struct Menu { char pad[0x60]; Layout layout; char pad2[0x2A4 - 0x64]; void *strings; char pad3[0x2BC - 0x2A8]; Label label; const char *text(int id) { return func_088054B8(strings, id); } };
+struct Menu { char pad[0x60]; Layout layout; char pad2[0x1E4]; void *strings; char pad3[0x2BC - 0x2A8]; Label label; const char *text(int id) { return func_088054B8(strings, id); } };
 extern "C" const char *D_08A28C68;
 extern "C" float D_08B64FA0;
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);

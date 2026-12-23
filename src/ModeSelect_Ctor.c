@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/layout.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -9,7 +10,7 @@ extern int D_08A29A48;
 extern int D_08A2C7F8;
 undefined4 * FileBuf_Ctor(undefined4 *param_1);
 int func_08873CE8(int param_1,undefined4 param_2,undefined4 param_3);
-undefined4 Layout_Ctor(undefined4 param_1);
+undefined4 Layout_Ctor(Layout *param_1);
 
 int ModeSelect_Ctor(int param_1)
 

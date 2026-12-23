@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+void Layout_SetFlags(Layout *, unsigned int);
 
 typedef struct {
     void *data;

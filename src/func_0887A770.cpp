@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 struct PMF { int off; void *fn; };
 struct Info { int a, b, c, d, e, f, g; bool h, i; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), i(o.i) {}
     int Index() const { return a * 2 + b; } };

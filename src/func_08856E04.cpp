@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" {
 
 typedef struct S1 S1;
@@ -7,7 +9,7 @@ struct S1
   char pad0[0x740];
   int f740;
 };
-extern int Layout_IsMotionStop(S1 *, int, int);
+extern int Layout_IsMotionStop(void *, int, int);
 inline int inline_fn(S1 *arg0)
 {
   return arg0->f740;

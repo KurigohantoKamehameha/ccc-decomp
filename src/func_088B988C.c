@@ -1,37 +1,24 @@
-#include "game/vec.h"
+#include "game/layout_funcs.h"
 
-typedef struct {
-    char contents[0xE0];
-} LayoutEntry;
-
-typedef struct {
-    int id;
-    int count;
-    char pad08[4];
-    LayoutEntry *entries;
-} LayoutResource;
-
-extern LayoutResource *LayoutRes_Find(int id);
-extern void Mob_MoveRootParts(LayoutEntry *entry, const Vec3A *position);
 extern Vec3A D_08B65520;
-
 int func_088B988C(int id)
 {
-    LayoutResource *resource = LayoutRes_Find(id);
-    if (resource) {
-        int index = 0;
-        if (index < resource->count) {
+    LayoutRes *res = LayoutRes_Find(id);
+    if (res) {
+        int i = 0;
+        if (i < res->count) {
             do {
-                LayoutEntry *entry = &resource->entries[index];
-                if (entry) {
-                    Vec3A position;
-                    position.x = D_08B65520.x;
-                    position.y = D_08B65520.y;
-                    position.z = D_08B65520.z;
-                    Mob_MoveRootParts(entry, &position);
+                Script *script = &res->scripts[i];
+                if (script) {
+                    Vec3A v;
+                    v.x = D_08B65520.x;
+                    v.y = D_08B65520.y;
+                    v.z = D_08B65520.z;
+                    Mob_MoveRootParts(script, &v);
                 }
-                ++index;
-            } while (index < resource->count);
+                ++i;
+            }
+            while (i < res->count);
         }
         return 1;
     }

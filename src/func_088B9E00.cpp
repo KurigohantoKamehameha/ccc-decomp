@@ -1,4 +1,8 @@
-#include "game/funcs.h"
-struct S1;
-struct S1 { char pad0[0x4]; int f4; };
-extern "C" int func_088B9E00(S1* p0, int p1){ if (!(p0 != 0)) { return -1; } int r0 = Mob_FindPart(p0->f4, p1, p0->f4); return r0; }
+#include "game/layout_funcs.h"
+
+extern "C" int func_088B9E00(Mob *mob, const char *name)
+{
+    if (!mob)
+        return -1;
+    return Mob_FindPart(mob->layout, name);
+}

@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 typedef struct {
     int field0;
     void *mob;
@@ -9,7 +11,7 @@ typedef struct {
     char pad[0x48];
     Display *display;
     char pad4C[4];
-    char scene[0x60];
+    Layout scene;
     char file[0xC];
     char padBC[0x134];
     int field1F0;
@@ -28,8 +30,8 @@ extern void Mob_SetPriority(void *, int);
 extern void Mob_SetPartFlags(void *, int);
 extern Display *Mob_CreateOrFail(int, void *, int, int, int);
 extern void MenuIndicator_Init(void *);
-extern void func_088B8848(void *, int);
-extern void func_088B81F8(void *, int);
+extern void func_088B8848(Layout *, int);
+extern void func_088B81F8(Layout *, int);
 extern int Mob_FindPart(void *, const char *);
 extern void Mob_SetPartFrame(void *, int, int);
 extern void Mob_SetPartImage(void *, int, int, int);
@@ -55,7 +57,7 @@ void ModeSelect_LoadAssets(Menu *menu)
     menu->display = Mob_CreateOrFail(1, layout, -1, 0, 0);
     *menu->display->motion = motion;
 
-    void *scene = menu->scene;
+    Layout *scene = &menu->scene;
     MenuIndicator_Init(scene);
     func_088B8848(scene, 0xB);
     func_088B81F8(scene, 0);

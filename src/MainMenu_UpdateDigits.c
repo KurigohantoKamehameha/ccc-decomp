@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 typedef struct {
     char pad[0xCC4];
     short stats[2];
@@ -20,9 +21,9 @@ typedef union {
 extern const char *D_089B783C[10];
 extern const char D_089B7864[1], D_089B7874[1];
 extern void MainMenu_CallState(void *, void *);
-extern void Layout_Update(void *);
+extern void Layout_Update(Layout *);
 extern void MainMenu_UpdateWidgets(void *);
-extern void func_088B7BC8(void *, int, Opacity);
+extern void func_088B7BC8(Layout *, int, Opacity);
 extern void func_0888CF60(void);
 extern void func_088A2A4C(void);
 
@@ -34,7 +35,7 @@ void MainMenu_UpdateDigits(unsigned char *screen)
     if (screen[0x49C] == 1) {
         short *stats = g_Save.stats;
         int value = stats[1];
-        void *layout = screen + 0x120;
+        Layout *layout = screen + 0x120;
         int part = Layout_FindPart(layout, D_089B7864);
         int tens = value / 10;
         if (tens < 0) tens = 0;

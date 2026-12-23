@@ -1,8 +1,9 @@
+#include "game/layout.h"
+
 struct Point { float x; float y; Point() {} Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 struct V2 { float x, y; V2(float a, float b) : x(a), y(b) {} };
-struct Color { unsigned int v; };
 inline unsigned int Rgba(int r, int g, int b, int a) { return (a << 24) | (b << 16) | (g << 8) | r; }
-struct Layout { char p[0x60]; };
+
 struct Surface { Point pos; char p10[0x10]; int c; int f24, f28; char p2C[8]; unsigned int f34; int f38; char p3C[0x14];
     void SetPos(const Point &p) { pos = p; } void SetF28(int a) { f28 = a; } void On() { f38 = 1; } void Or(unsigned int m) { f34 |= m; } void Alpha(int a) { c = (a << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF); } };
 struct Args { int page, cur; int c, d; int tab; int f14; unsigned char f18; bool f19; Args(const Args &o) : page(o.page), cur(o.cur), c(o.c), d(o.d), tab(o.tab), f14(o.f14), f18(o.f18), f19(o.f19) {} };

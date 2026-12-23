@@ -1,3 +1,6 @@
-extern "C" int Layout_FindPart(void*, int, int, int);
-extern "C" int Layout_GetPartColor(void*, int);
-extern "C" int Layout_GetPartColorNamed(void* a, int b, int c, int d){ return Layout_GetPartColor(a, Layout_FindPart(a, b, c, d)); }
+#include "game/layout_funcs.h"
+
+extern "C" LayoutColor Layout_GetPartColorNamed(Layout *l, const char *name)
+{
+    return Layout_GetPartColor(l, Layout_FindPart(l, name));
+}

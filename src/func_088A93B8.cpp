@@ -1,3 +1,5 @@
+#include "game/layout.h"
+
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) { x = a; y = b; } V(int n) { x = 0.0f; y = n * 21.0f; } };
 struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };

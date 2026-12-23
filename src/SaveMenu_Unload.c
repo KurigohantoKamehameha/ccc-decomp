@@ -1,7 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/layout.h"
 typedef struct { int a, b; unsigned char c, d; } Request;
-typedef struct { char pad[0x50]; char layout[0x60]; char extra[0x9C]; char job[0x14]; int a,b; char gap168[0x138]; int mode; char gap2A4[0x15]; unsigned char enabled; } State;
+typedef struct { char pad[0x50]; Layout layout; char extra[0x9C]; char job[0x14]; int a,b; char gap168[0x138]; int mode; char gap2A4[0x15]; unsigned char enabled; } State;
 extern char D_08B65530[1];
 extern const char D_089B8ED0[1];
 extern void Field_RunScript(void *);
@@ -24,7 +25,7 @@ void SaveMenu_Unload(State *s)
     job = s->job;
     SaveMenu_SetParam(job, &request);
     MenuIndicator_Release(s->extra);
-    Layout_Release(s->layout);
+    Layout_Release(&s->layout);
     FileRef_Free(D_08B65530);
     TexBank_Free(0x133);
     ResTable_Remove(0x405);

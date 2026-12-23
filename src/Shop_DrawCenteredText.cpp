@@ -1,9 +1,9 @@
 #include "game/funcs.h"
-struct Layout { void *handle; };
+#include "game/layout.h"
 struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 struct Size { float w; float h; };
 struct Pick { int pad[2]; int side; };
-struct Shop { char pad[0x2A0]; Layout layout; char pad2[0xCC4 - 0x2A4]; Pick pick; char pad3[0xD24 - 0xCD0]; char chunk[1]; };
+struct Shop { char pad[0x2A0]; Layout layout; char pad2[0x9C4]; Pick pick; char pad3[0xD24 - 0xCD0]; char chunk[1]; };
 extern "C" const char *D_08A28FC8;
 extern "C" const char *D_08A28FCC;
 extern "C" const char *D_08A28FD0;
