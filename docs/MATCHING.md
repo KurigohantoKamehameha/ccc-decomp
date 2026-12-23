@@ -807,6 +807,14 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Trivially colorable locals in the same block get `$a0`, `$a1`, ... in `TN` creation order regardless of priority (`sncra.py`
   LR order). In Movie_ConvertFrame, moving `(int)v` inside a `ClampFloatToInt(const float &v, const int &lo, const int &hi)`
   helper after `int h = hi;` creates `h` before `x`, flipping `$a0`/`$a1` while keeping the `const &` stack temporary.
+- Float register ties and post-call copy propagation (`func_0890AE6C`): declaring `float z = 0.0f;` before `float step = tr->step;`
+  and `float rot = z;` creates `TN(0.0f)` before `TN(step)` (they tie at `pr=1.000`), fixing `$f22`/`$f24`. Storing a call result
+  into a fresh local (`float u = f(...); if (u != 0.0f) u /= step;`) instead of reusing a parameter stops `<cgr>` copy propagation
+  from folding `$f0` into `c.eq.s`.
+- File-static global pointer hoisting (`func_089116C8`): declaring a TU-private global pointer as `static SndSys *D_08A29A98;`
+  lets SNC prove pointer stores cannot alias it, hoisting its load out of a loop while still reloading it after calls.
+- Repeated guard conditions in `if / else if` chains (`func_08968A94`): writing `if (!(flags & 2) && A()) ... else if (!(flags & 2) && B()) ... else if (!(flags & 2) && C()) ...`
+  lets jump threading fold the redundant `flags & 2` checks while keeping `&g_Pad` shared only across `A()`/`B()` and reloaded at `C()`.
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
