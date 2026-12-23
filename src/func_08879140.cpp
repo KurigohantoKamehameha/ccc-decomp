@@ -26,10 +26,27 @@ extern "C" void func_08879140(S *s)
 {
     Info info(D_08B64F94->info);
     if (func_089A0E10(s->state, D_089B5350) || func_089A0E10(s->state, D_089B5358) || func_089A0E10(s->state, D_089B5360) || func_089A0E10(s->state, D_089B5368) || func_089A0E10(s->state, D_089B5370) || func_089A0E10(s->state, D_089B5378) || func_089A0E10(s->state, D_089B5380)) {
-int id, i, e, idx; if (info.h) { id = info.a * 2 + info.b; for (i = 0; (unsigned int)i < 6; i++) { const char *n = D_08A28980[i]; Un c; c.a = 0x80; if (i == id) c.a = 0xFF; func_088B7B88(s->layout, n, c.v); } } else { int j = 0; Un c; c.a = 0x80; const char *const *q = D_08A28980; do { func_088B7B88(s->layout, *q, c.v); j++; q++;  } while ((unsigned int)j < 6); }
+        int id;
+        if (info.h) {
+            id = info.Index();
+            for (unsigned int i = 0; i < 6; i++) {
+                const char *n = D_08A28980[i];
+                Un c;
+                c.a = 0x80;
+                if (i == id)
+                    c.a = 0xFF;
+                func_088B7B88(s->layout, n, c.v);
+            }
+        } else {
+            for (unsigned int j = 0; j < 6; j++) {
+                Un c;
+                c.a = 0x80;
+                func_088B7B88(s->layout, D_08A28980[j], c.v);
+            }
+        }
         Layout_Draw(s->layout);
-        e = info.e;
-        idx = info.Index();
+        int e = info.e;
+        int idx = info.Index();
         id = 100;
         if (func_0887A298(s, e, idx)) id = info.e * 6 + info.a * 2 + info.b;
         else if (func_0887A35C(s, e, idx)) id = 0x65;

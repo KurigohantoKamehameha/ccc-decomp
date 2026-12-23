@@ -4,7 +4,7 @@ struct Param { int who, kind; float f8, fC, f10, f14, f18, f1C, f20, f24; };
 struct Actor;
 struct Table { char p00[0x66C]; Param list[8]; };
 inline Actor *Pick(Actor **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
-struct ActorList { Actor *list[4]; Actor *Get(int i) { return Pick(list, i); } };
+struct ActorList { Actor *list[4]; Actor *Get(const int &i) { return Pick(list, i); } };
 struct Battle { char p00[0xF4]; ActorList actors; char p104[0x25C]; Table *f360; };
 struct Cam { char p00[0x330]; V f330, f340; char p350[0xB0]; V f400; int f410;
     void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
@@ -32,8 +32,7 @@ extern "C" void func_0882D8BC(Cam *o, int kind)
     if (!b)
         return;
     V t;
-    int gap;
-    int *pg = &gap;
+    int who;
     Param p;
     if (kind == 0x11)
         p = ((Battle *)b)->f360->list[0];
@@ -44,7 +43,7 @@ extern "C" void func_0882D8BC(Cam *o, int kind)
     else
         p = ((Battle *)b)->f360->list[0];
     V eye, at;
-    int who = p.who;
+    who = p.who;
     func_0882FBE0(o, 5, 0);
     Actor *a = ((Battle *)b)->actors.Get(who);
     if (!a)
