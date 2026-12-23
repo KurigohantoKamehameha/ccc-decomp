@@ -294,6 +294,7 @@ src/Field_IsMapPakReady.cpp	089613B4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_IsServantName.c	0895E5B8	SNC 1.2.7503.0	-O2
 src/Field_IsSubMapPakReady.cpp	089614D0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_LoadFld.cpp	0895E92C	SNC 1.2.7503.0	-O2 CPP
+src/Field_LoadLevelData.cpp	089596D8	SNC 1.2.7503.0	-O2 CPP
 src/Field_LoadLists.cpp	0895CB74	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_LoadMapTextures.cpp	08961500	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Field_LoadParamList.cpp	08966020	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -565,6 +566,7 @@ src/MoveSelect_LoadAssets.c	088CC63C	SNC 1.2.7503.0	-O2
 src/Movie_ConvertFrame.cpp	0891788C	SNC 1.2.7503.0	-O2 CPP
 src/Movie_DecodeAudio.c	08916FCC	SNC 1.2.7503.0	-O2
 src/Movie_DecodeVideo.c	0891708C	SNC 1.2.7503.0	-O2
+src/Movie_FillRing.c	08918160	SNC 1.2.7503.0	-O2
 src/Movie_FlushVideo.cpp	08915E88	SNC 1.2.7503.0	-O2 CPP
 src/Movie_InitFrameBuffer.cpp	08917C80	SNC 1.2.7503.0	-O2 CPP
 src/Movie_QueryStream.cpp	089160D4	SNC 1.2.7503.0	-O2
@@ -4487,6 +4489,7 @@ src/func_08907810.cpp	08907810	SNC 1.2.7503.0	-O2 -Xc=cp -Xsched=1
 src/func_08907858.cpp	08907858	SNC 1.2.7503.0	-O2 -Xc=cp -Xsched=1
 src/func_089078A0.cpp	089078A0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089078BC.cpp	089078BC	SNC 1.2.7503.0	-O2 CPP
+src/func_08907910.cpp	08907910	SNC 1.2.7503.0	-O2 CPP -Xsched=1 -Xdefvol -Xalias=0
 src/func_08908C34.c	08908C34	SNC 1.2.7503.0	-O2
 src/func_08908CB8.cpp	08908CB8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08908D18.cpp	08908D18	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -5540,6 +5543,7 @@ src/func_0895BB44.cpp	0895BB44	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895BB60.cpp	0895BB60	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895BB6C.cpp	0895BB6C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895BB78.cpp	0895BB78	SNC 1.2.7503.0	-O2 -Xc=cp
+src/func_0895BB84.cpp	0895BB84	SNC 1.2.7503.0	-O2 CPP
 src/func_0895BCA0.cpp	0895BCA0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895BCAC.cpp	0895BCAC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0895BCFC.cpp	0895BCFC	SNC 1.2.7503.0	-O2 -Xc=cp

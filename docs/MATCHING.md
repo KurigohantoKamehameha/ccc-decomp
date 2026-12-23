@@ -815,6 +815,10 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   lets SNC prove pointer stores cannot alias it, hoisting its load out of a loop while still reloading it after calls.
 - Repeated guard conditions in `if / else if` chains (`func_08968A94`): writing `if (!(flags & 2) && A()) ... else if (!(flags & 2) && B()) ... else if (!(flags & 2) && C()) ...`
   lets jump threading fold the redundant `flags & 2` checks while keeping `&g_Pad` shared only across `A()`/`B()` and reloaded at `C()`.
+- Shared-pointer web splitting across two loops (`func_0895BB84`, `Field_LoadLevelData`): declaring one pointer variable (`Node *it;` or `Entry *e;`)
+  and reusing it across two consecutive loops causes SNC's web splitter to give the first loop's web a high LR number (after the second loop's
+  globals), moving it to the end of the Briggs simplify/color order (`$s5` in `func_0895BB84`, `$t2` in `Field_LoadLevelData`). Resetting `e = entries;`
+  before intermediate calls (`Field_LoadLevelData`) keeps `entries` call-free (`#avail=26`) so it coalesces with `$s2` and shifts the remaining loop temps.
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
