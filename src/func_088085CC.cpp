@@ -2,14 +2,14 @@
 
 extern "C" {
 struct Obj { char p[0xDC]; void (*fn)(void); int fE0; void *owner; };
-Obj *func_089566C4(int, int);
+Obj *EffectSystem_Create(int, int);
 void func_088FCF98(void *, int, Mat44 *);
 void Vfpu_Mat4Identity(Mat44 *);
-void func_08954C50(Obj *, Mat44 *);
+void Effect_SetMatrix(Obj *, Mat44 *);
 void FieldEffect_FollowActor(void);
 void func_088085CC(char *s)
 {
-    Obj *o = func_089566C4(0x22C5000, 1);
+    Obj *o = EffectSystem_Create(0x22C5000, 1);
     if (o) {
         Mat44 a, b;
         func_088FCF98(s + 0x3F0, 0, &b);
@@ -17,7 +17,7 @@ void func_088085CC(char *s)
         a.m[3][0] -= b.m[3][0];
         a.m[3][1] -= b.m[3][1];
         a.m[3][2] -= b.m[3][2];
-        func_08954C50(o, &a);
+        Effect_SetMatrix(o, &a);
         o->fn = FieldEffect_FollowActor;
         o->owner = s;
     }

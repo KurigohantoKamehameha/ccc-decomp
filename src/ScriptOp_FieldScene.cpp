@@ -59,7 +59,7 @@ extern "C" void FieldModel_SetMaterialColor(Named *o, int a, int b, int c, int d
 extern "C" int FieldAsset_GetPropCount(void);
 extern "C" void FieldAsset_SetPropColor(int i, int a, int b, int c, int d, int e, float f);
 extern "C" void func_08965D60(int i, int a);
-extern "C" void func_0893CB94(char *p);
+extern "C" void ScreenFilter_Set(char *p);
 extern "C" void BgField_StartCurrentMaterialColor(int a, int *name, int b, int c, int d, int e, float f);
 extern "C" void BgField_StartCurrentModelFade(int a, int b, float c, float d);
 extern "C" int ObjFile_FindDataByName(int *pc, int a, int b);
@@ -450,7 +450,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 48:
         {
             int off = s->pc[1];
-            func_0893CB94(s->base + off);
+            ScreenFilter_Set(s->base + off);
         }
         s->pc += 2;
         break;

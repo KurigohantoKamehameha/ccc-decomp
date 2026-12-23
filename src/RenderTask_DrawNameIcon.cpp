@@ -1,0 +1,51 @@
+#include "game/vec.h"
+
+struct Part { int f00, f04, f08, f0C, f10; char pad14[0x170]; union { int color; unsigned char c[4]; }; char pad188[0x48]; float x, y; char pad1D8[8]; };
+struct LayoutRes { char pad00[0x88]; Part *parts; };
+struct Slot { char pad00[0x1C]; const char *name; int f20, part, iconPart; };
+struct Sprite { Vec2W pos; int f10[4]; int color; int prio; };
+extern "C" {
+extern int D_08AEFE10;
+extern Sprite D_08AEFE20;
+extern int D_08A2A388;
+extern int D_08A2A37C[1];
+extern int D_08A2A378;
+LayoutRes *LayoutRes_Get(int, int);
+void *func_0888E758(void);
+void func_0888E7AC(void *);
+int NamePlate_FindIconId(const char *);
+void func_088B947C(Sprite *, Vec2W *, int, int, int, int);
+void __record_needed_destruction(void *);
+void Surface_SetResource(Sprite *, int);
+void func_088B9680(Sprite *);
+int RenderTask_DrawNameIcon(LayoutRes *, Slot *);
+}
+static inline void SetPrio(Sprite *s, int p) { s->prio = p; }
+int RenderTask_DrawNameIcon(LayoutRes *res, Slot *s) {
+    const char *name = s->name;
+    int r = 1;
+    if (!name || res->parts[s->part].f04 == -1) return r;
+    {
+        Part *p = &LayoutRes_Get(0x20, 1)->parts[s->iconPart];
+        if (!p->c[3]) return r;
+        {
+            void *q = func_0888E758();
+            if (q) func_0888E7AC(q);
+            int id = NamePlate_FindIconId(name);
+            if (id != -1) D_08A2A388 = id;
+            Vec2W pos;
+            float x = p->x, y = p->y; pos.x = x; pos.y = y;
+            if (!D_08AEFE10) {
+                D_08AEFE10 = r;
+                func_088B947C(&D_08AEFE20, &pos, D_08A2A388, p->color, p->f10 + 1, true);
+                __record_needed_destruction(D_08A2A37C);
+            }
+            D_08AEFE20.pos = pos;
+            Surface_SetResource(&D_08AEFE20, D_08A2A388);
+            D_08AEFE20.color = p->color;
+            if (D_08A2A378 < 0) SetPrio(&D_08AEFE20, 0); else SetPrio(&D_08AEFE20, D_08A2A378);
+            func_088B9680(&D_08AEFE20);
+        }
+    }
+    return r;
+}

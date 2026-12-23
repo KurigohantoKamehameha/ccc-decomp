@@ -1,7 +1,7 @@
 typedef struct { char p[0x90]; short flags; } M;
 typedef struct { char p[0x92C]; M *model; } A;
 extern void func_088989D4(A *);
-extern M *func_089566C4(int, int);
+extern M *EffectSystem_Create(int, int);
 void func_088988F8(A *a, int kind)
 {
     int id = -1;
@@ -27,7 +27,7 @@ void func_088988F8(A *a, int kind)
     }
     if (id != -1) {
         func_088989D4(a);
-        m = func_089566C4(id, 1);
+        m = EffectSystem_Create(id, 1);
         if (m) {
             m->flags |= 0x4000;
             if (id == 4)

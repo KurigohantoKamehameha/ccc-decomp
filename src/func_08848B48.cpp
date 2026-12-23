@@ -10,7 +10,7 @@ struct S { char pad0[0x14]; int f14; int f18; char pad1C[0x34]; int f50; char pa
 struct Out { char pad0[0x108]; Vec3 f108; Vec3 f114; };
 extern "C" {
 extern int *g_Sound; int Sound_PlaySeIndex(int *, int, int, int, int, int); Mi func_08846EC0(S *, int, int); void Vfpu_Mat4Identity(Mat *); void Vfpu_Mat4Mul(Mi *, Mi *, Mat *);
-void func_08954C50(Out *, Mi *); void func_08842908(S *, V *, int, V *); int Battle_Get(void);
+void Effect_SetMatrix(Out *, Mi *); void func_08842908(S *, V *, int, V *); int Battle_Get(void);
 }
 inline void Sc(Mi &m, Vec4A &s) { Mat r; Vfpu_Mat4Identity(&r); r.a.x = s.x; r.b.y = s.y; r.c.z = s.z; Vfpu_Mat4Mul(&m, &m, &r); }
 inline int Se(int id) { int a = 0; return Sound_PlaySeIndex(g_Sound, id, a, 0, 0x7F, 0x40); }
@@ -31,7 +31,7 @@ extern "C" int func_08848B48(S *s, Out *o, int st, int snd, int mask)
         Sc(t, sc);
         t.d = pos;
         Mi c = t;
-        if (o) func_08954C50(o, &c);
+        if (o) Effect_SetMatrix(o, &c);
     } else if (p) {
         V rot, pos; V *pp = &pos, *pr = &rot;
         func_08842908(s, pp, st, pr);

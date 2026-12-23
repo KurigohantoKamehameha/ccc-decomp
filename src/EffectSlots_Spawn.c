@@ -1,10 +1,10 @@
 typedef struct Slot { void *value; void *key; int f8, fC; } Slot;
 extern Slot D_08B6CB00[1];
-void *func_089566C4(void *, int);
+void *EffectSystem_Create(void *, int);
 void *EffectSlots_IsEventEffect(void *);
 int EffectSlots_Spawn(void *arg)
 {
-    void *key = func_089566C4(arg, 1);
+    void *key = EffectSystem_Create(arg, 1);
     int result = -1;
     int i;
     Slot *slot;

@@ -52,6 +52,6 @@ struct EventState {
     List<BattleEvent> events;
 };
 
-extern "C" int func_08956840(BattleObject *);
+extern "C" int EffectSystem_IsAlive(BattleObject *);
 
 #endif

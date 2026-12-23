@@ -1,7 +1,7 @@
 typedef struct { char pad[0x2FC]; char sequence[0x10]; int mode; char gap[0x61C]; int handle; } State;
 extern const char D_089B8AC0[1];
-extern void func_08954C44(int);
-extern int func_08956840(int);
+extern void Effect_RequestEnd(int);
+extern int EffectSystem_IsAlive(int);
 extern void Osioki_SetPhase(void *, int);
 extern void Osioki_SetState(void *, const char *, void *);
 void func_08897EA8(State *s)
@@ -9,12 +9,12 @@ void func_08897EA8(State *s)
     switch (s->mode) {
     case 0:
         if (s->handle)
-            func_08954C44(s->handle);
+            Effect_RequestEnd(s->handle);
         Osioki_SetPhase(s->sequence, 1);
         break;
     case 1:
         if (s->handle) {
-            if (!func_08956840(s->handle)) {
+            if (!EffectSystem_IsAlive(s->handle)) {
                 s->handle = 0;
                 Osioki_SetState(s->sequence, D_089B8AC0, 0);
             }

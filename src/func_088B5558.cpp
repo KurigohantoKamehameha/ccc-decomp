@@ -4,7 +4,7 @@ struct Eff { char p[0x90]; short flags; };
 struct Mob { int flags; void *f4; };
 struct S { char p[0x48]; int f48, f4C, f50, f54, f58, f5C; Mob *f60, *f64; char q[0x24]; Eff *f8C; int f90, f94, f98, f9C; };
 extern void *g_Sound; extern int D_08A291FC;
-int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void Sound_PlayVoice(void *, int, int, int, int, int); Eff *func_089566C4(int, int);
+int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void Sound_PlayVoice(void *, int, int, int, int, int); Eff *EffectSystem_Create(int, int);
 void Save_InitNew(void); void func_088B53E0(S *, int, int, int); void Sound_StopVoiceById(void *, int, int); void func_08912388(void *, int, int); int func_0890E9E8(void *, int); void func_088B51B8(S *, int, int);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
@@ -18,7 +18,7 @@ void func_088B5558(S *s)
         int z = 0;
         s->f4C = 1;
         Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
-        Eff *e = s->f8C = func_089566C4(0x2032348, 1);
+        Eff *e = s->f8C = EffectSystem_Create(0x2032348, 1);
         if (e) e->flags |= 0x8000;
         break;
     }

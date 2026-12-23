@@ -8,7 +8,7 @@ struct It { unsigned flags; int f4; char p8[12]; int f14; char p18[8]; int f20; 
 struct Kf { int f0; float f4, f8, fC, f10, f14, f18, f1C; int f20, f24, f28, f2C, f30; };
 struct Ly { int f0; char p4[76]; Kf *f50; char p54[48]; int n; It *it; char p8c[4]; Mat4A f90; };
 inline void Scale(Mat4A *o, Mat4A *a, Vec4A *v) { Mat4A q; Vfpu_Mat4Identity(&q); q.m[0] = v->x; q.m[5] = v->y; q.m[10] = v->z; Vfpu_Mat4Mul(o, a, &q); }
-extern "C" int func_0893D158(Ly *, int, It *, float *, float *, float *);
+extern "C" int Layout_GetPartOffset(Ly *, int, It *, float *, float *, float *);
 extern "C" void RenderTask_BuildMatrix(Ly *l, int i, It *it, Mat4A *par)
 {
     Vec4A v;
@@ -23,7 +23,7 @@ extern "C" void RenderTask_BuildMatrix(Ly *l, int i, It *it, Mat4A *par)
     }
     if ((it->f20 & 0xFFFF) == 8) {
         it->flags &= ~0x100;
-        if (!func_0893D158(l, i, it, r, s, t)) return;
+        if (!Layout_GetPartOffset(l, i, it, r, s, t)) return;
         it->flags |= 0x100;
     }
     for (k = 0; k < 3; k++) {

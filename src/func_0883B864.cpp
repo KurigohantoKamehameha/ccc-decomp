@@ -17,7 +17,7 @@ void Layout_SetFlags(void *, int);
 int func_0884F118(Battle *, void *);
 int func_0884BA5C(void);
 int func_0884BAA8(void);
-void *func_089566C4(int, int);
+void *EffectSystem_Create(int, int);
 void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
 int func_08838020(Battle *);
 void func_0883B434(Battle *);
@@ -68,7 +68,7 @@ int func_0883B864(Battle *b)
             b->fF0 |= 2;
         else {
             b->fF0 |= 2;
-            func_089566C4(0x22C3000, 1);
+            EffectSystem_Create(0x22C3000, 1);
             Play(0x35, 0);
         }
     }

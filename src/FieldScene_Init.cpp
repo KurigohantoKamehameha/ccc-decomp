@@ -11,7 +11,7 @@ extern "C" void FieldAsset_InitCollisions(void);
 extern "C" void FieldAsset_DestroyProps(void);
 extern "C" void Treasure_Init(void);
 extern "C" void Dialog_Create(void);
-extern "C" void func_08958420(void);
+extern "C" void Backlog_Create(void);
 extern "C" void ScreenFx_Reset(void);
 extern "C" void *func_0890F454(Obj *, int);
 extern "C" void func_0890F1EC(void *, unsigned char);
@@ -30,7 +30,7 @@ extern "C" void FieldScene_Init(Obj *o)
     FieldAsset_DestroyProps();
     Treasure_Init();
     Dialog_Create();
-    func_08958420();
+    Backlog_Create();
     ScreenFx_Reset();
     Chara_InitCommon();
     for (int i = 0; i < (int)o->l.size(); i++)

@@ -4,22 +4,22 @@
 typedef struct { char p[0xC]; int fC; int f10; int f14; int f18; } Font;
 typedef struct { char p0[0x1C]; char *text; int f20; Font *font; int f28; int f2C; char tail[480 - 0x30]; } Row;
 int Script_VarIndex(Script *s, int a);
-int func_0893B884(Row *r);
-void func_0893B8B4(Row *r, int a);
-void func_0893B8C8(Row *r, int a);
-void func_0893B8DC(Row *r, int a);
-void func_0893B8F0(Row *r, int a);
-void func_0893B8A0(Row *r, int a);
+int TextTask_GetPos(Row *r);
+void TextTask_SetF4(Row *r, int a);
+void TextTask_SetF8(Row *r, int a);
+void TextTask_SetPos(Row *r, int a);
+void TextTask_SetWrap(Row *r, int a);
+void TextTask_SetF0(Row *r, int a);
 void func_0893BBE8(char *a, char *b);
 int func_0893BBF0(char *p);
 void func_0893BC84(Script *s, Row *r, int a, int b, int c);
 void func_0893BCAC(Script *s, char *t, int a, int b);
-int func_0893BC50(Row *r);
+int RenderTask_GetMobId(Row *r);
 void DialogBox_DrawFullScreenArrow(Script *s, Row *r, float *x, float *y);
-void func_0893B904(Row *r, int a, int b);
-void func_0893CB94(char *p);
+void TextTask_SetSize(Row *r, int a, int b);
+void ScreenFilter_Set(char *p);
 void func_0893BC7C(Script *s, Row *r);
-void func_0893BC00(int a);
+void DialogBox_SetOutline(int a);
 int *ScriptOp_Motion(Script *s)
 {
     int x;
@@ -163,7 +163,7 @@ int *ScriptOp_Motion(Script *s)
     }
     case 51: {
         int i = Script_Arg(s, s->pc[1]);
-        int r = func_0893B884(&((Row *)s->owner->tasks)[i]);
+        int r = TextTask_GetPos(&((Row *)s->owner->tasks)[i]);
         s->res = r;
         s->res2 = r;
         s->pc += 2;
@@ -172,28 +172,28 @@ int *ScriptOp_Motion(Script *s)
     case 52: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        func_0893B8B4(&((Row *)s->owner->tasks)[i], x);
+        TextTask_SetF4(&((Row *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
     case 53: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        func_0893B8C8(&((Row *)s->owner->tasks)[i], x);
+        TextTask_SetF8(&((Row *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
     case 54: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        func_0893B8DC(&((Row *)s->owner->tasks)[i], x);
+        TextTask_SetPos(&((Row *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
     case 55: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        func_0893B8F0(&((Row *)s->owner->tasks)[i], x);
+        TextTask_SetWrap(&((Row *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
@@ -230,7 +230,7 @@ int *ScriptOp_Motion(Script *s)
     case 58: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        func_0893B8A0(&((Row *)s->owner->tasks)[i], x);
+        TextTask_SetF0(&((Row *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
@@ -269,7 +269,7 @@ int *ScriptOp_Motion(Script *s)
     }
     case 63: {
         int i = Script_Arg(s, s->pc[1]);
-        int r = func_0893BC50(&((Row *)s->owner->tasks)[i]);
+        int r = RenderTask_GetMobId(&((Row *)s->owner->tasks)[i]);
         s->res = r;
         s->res2 = r;
         s->pc += 2;
@@ -290,14 +290,14 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
         y = Script_Arg(s, s->pc[3]);
-        func_0893B904(&((Row *)s->owner->tasks)[i], x, y);
+        TextTask_SetSize(&((Row *)s->owner->tasks)[i], x, y);
         s->pc += 4;
         break;
     }
     case 66:
         {
             int off = s->pc[1];
-            func_0893CB94(s->base + off);
+            ScreenFilter_Set(s->base + off);
         }
         s->pc += 2;
         break;
@@ -310,14 +310,14 @@ int *ScriptOp_Motion(Script *s)
     case 68: {
         int i = Script_Arg(s, s->pc[1]);
         Difficulty_GetRates(&x, &y);
-        func_0893B8B4(&((Row *)s->owner->tasks)[i], x);
+        TextTask_SetF4(&((Row *)s->owner->tasks)[i], x);
         s->pc += 2;
         break;
     }
     case 69: {
         int i = Script_Arg(s, s->pc[1]);
         Difficulty_GetRates(&x, &y);
-        func_0893B8C8(&((Row *)s->owner->tasks)[i], y);
+        TextTask_SetF8(&((Row *)s->owner->tasks)[i], y);
         s->pc += 2;
         break;
     }
@@ -349,7 +349,7 @@ int *ScriptOp_Motion(Script *s)
     }
     case 71: {
         int i = Script_Arg(s, s->pc[1]);
-        func_0893BC00(i);
+        DialogBox_SetOutline(i);
         s->pc += 2;
         break;
     }

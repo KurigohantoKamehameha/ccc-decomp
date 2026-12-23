@@ -29,7 +29,7 @@ extern FieldList *g_FieldObjLists[4];
 extern void *g_Sound;
 extern int Field_HasFlag(int);
 extern int FieldObj_IsTouching(FieldObj *, FieldObj *);
-extern Effect *func_089566C4(int, int);
+extern Effect *EffectSystem_Create(int, int);
 extern void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *);
 extern void Vfpu_Vec3Scale(Vec3A *, const Vec3A *, float);
 extern void Vfpu_Vec3Add(Vec3A *, const Vec3A *, const Vec3A *);
@@ -78,7 +78,7 @@ void FieldObj_CollidePairs(void) {
                         continue;
                     }
                     if (FieldObj_IsTouching(s3, s1)) {
-                        Effect *s0 = func_089566C4(0x1008000, 1);
+                        Effect *s0 = EffectSystem_Create(0x1008000, 1);
                         if (s0) {
                             Vec3A p, s, d;
                             Sub(d, s1->f170, s3->f170);

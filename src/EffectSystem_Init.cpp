@@ -1,0 +1,38 @@
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct Flags { unsigned int b0 : 1, b1 : 3, b4 : 1, rest : 27; } Flags;
+extern char *D_08A27470;
+extern Flags D_08AF0CE0;
+char *EffectPackPool_Init(char *, int);
+char *EffectTrackPool_Init(char *, int);
+char *EmitterPool_Init(char *, int);
+char *ParticlePool_Init(char *, int);
+int Random_Init(void);
+int EffectContext_Init(void);
+void EffectHeap_Init(char *, int);
+int func_08947B3C(void);
+int EffectScreen_Init(void);
+char *EffectSystem_Init(void) {
+    unsigned int limit = 0x80000;
+    char *base = D_08A27470;
+    char *p = EffectPackPool_Init(base, 0x20);
+    p = EffectTrackPool_Init(p, 0x80);
+    p = EmitterPool_Init(p, 0x80);
+    p = ParticlePool_Init(p, 0x100);
+    unsigned int used = p - base;
+    char *end = p;
+    unsigned int size = limit;
+    if (used > limit) return 0;
+    Random_Init();
+    EffectContext_Init();
+    D_08AF0CE0.b0 = 1;
+    D_08AF0CE0.b4 = 1;
+    EffectHeap_Init(end, size - used);
+    func_08947B3C();
+    EffectScreen_Init();
+    return end;
+}
+#ifdef __cplusplus
+}
+#endif

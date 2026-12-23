@@ -21,9 +21,9 @@ extern "C" int D_08A29200;
 extern "C" int D_08A29204;
 extern "C" void func_0882FBE0(Camera *, int, int);
 extern "C" void Sound_StopStream(void *);
-extern "C" int func_089564A4(void);
-extern "C" void func_089564D0(void);
-extern "C" void func_0895668C(void);
+extern "C" int EffectSystem_IsOpen(void);
+extern "C" void EffectSystem_Close(void);
+extern "C" void EffectSystem_RemovePack(void);
 extern "C" void FileRef_Free(int *);
 extern "C" void ResTable_Remove(int);
 extern "C" void Mob_Delete(int);
@@ -43,9 +43,9 @@ extern "C" void func_088B4A94(void)
     v.z = 0.0f;
     D_08A27468->near = v;
     Sound_StopStream(g_Sound);
-    if (func_089564A4()) func_089564D0();
+    if (EffectSystem_IsOpen()) EffectSystem_Close();
     if (D_08A29208) {
-        func_0895668C();
+        EffectSystem_RemovePack();
         File_Free(D_08A29208);
         D_08A29208 = 0;
     }

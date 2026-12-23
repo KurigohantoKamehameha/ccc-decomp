@@ -9,9 +9,9 @@ struct Ent { char p[8]; short f8[1]; char q[0x41]; unsigned char f4B; };
 struct Eff { char p[0x92]; short f92[32]; };
 extern "C" {
 extern Src *D_08A293D0;
-void Vfpu_Mat4Identity(Mat *); void func_08943BC8(void); void func_08943B78(Eff *); Ent *func_089556BC(int); Group *func_089439E8(int);
-Unit *func_0894D2C0(void *); Unit *func_0894D320(void *); void func_08998B90(Mat *, Mat *); Node *func_0894D86C(int);
-void func_089482FC(void *, float, float, float); void func_08948334(void *, Node *); void func_089483A8(void *); void func_08941524(Group *);
+void Vfpu_Mat4Identity(Mat *); void EffectContext_UpdateFrustum(void); void EffectContext_BeginUpdate(Eff *); Ent *EffectTrackPool_Get(int); Group *EmitterPool_Get(int);
+Unit *ParticleList_First(void *); Unit *ParticleList_Next(void *); void func_08998B90(Mat *, Mat *); Node *ParticlePool_GetMatrix(int);
+void EffectModel_SetScale(void *, float, float, float); void EffectModel_SetRotation(void *, Node *); void EffectModel_UpdateMatrix(void *); void Emitter_BuildQuads(Group *);
 int func_088BBBEC(Eff *e)
 {
     Mat m;
@@ -24,18 +24,18 @@ int func_088BBBEC(Eff *e)
         m.t.x = pos.x;
         m.t.y = pos.y;
     }
-    func_08943BC8();
-    func_08943B78(e);
+    EffectContext_UpdateFrustum();
+    EffectContext_BeginUpdate(e);
     for (int i = 0; i < 32; i++) {
-        Ent *ent = func_089556BC(e->f92[i]);
+        Ent *ent = EffectTrackPool_Get(e->f92[i]);
         if (!ent)
             continue;
         for (int j = 0; j < ent->f4B; j++) {
-            Group *g = func_089439E8(ent->f8[j]);
+            Group *g = EmitterPool_Get(ent->f8[j]);
             if (!g)
                 continue;
             int n = 0;
-            for (Unit *u = func_0894D2C0(g->list); u; u = func_0894D320(g->list)) {
+            for (Unit *u = ParticleList_First(g->list); u; u = ParticleList_Next(g->list)) {
                 if (u->f23C & 2)
                     continue;
                 if (u->f23D & 0x10) {
@@ -46,21 +46,21 @@ int func_088BBBEC(Eff *e)
                     continue;
                 Mat t;
                 func_08998B90(&t, &u->f40);
-                Node *q = func_0894D86C(u->f23E);
+                Node *q = ParticlePool_GetMatrix(u->f23E);
                 if (q) {
                     q->x += t.t.x;
                     q->y += t.t.y;
                     q->z += *(float *)&t.t.z;
                     if (u->f1A4) {
-                        func_089482FC(u->f1A4, q->x, q->y, q->z);
-                        func_08948334(u->f1A4, q);
-                        func_089483A8(u->f1A4);
+                        EffectModel_SetScale(u->f1A4, q->x, q->y, q->z);
+                        EffectModel_SetRotation(u->f1A4, q);
+                        EffectModel_UpdateMatrix(u->f1A4);
                     }
                 }
                 n++;
             }
             if (n)
-                func_08941524(g);
+                Emitter_BuildQuads(g);
         }
     }
     return 1;

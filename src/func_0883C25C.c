@@ -4,7 +4,7 @@
 
 extern BoneRotation *func_08809BA8(struct Actor *);
 extern void sceVfpuMatrix4Rot(Mat4 *, Mat4 *, Vec4 *);
-extern void func_08954C50(BoneModel *, Mat4 *);
+extern void Effect_SetMatrix(BoneModel *, Mat4 *);
 
 int func_0883C25C(BoneModel *model)
 {
@@ -37,7 +37,7 @@ int func_0883C25C(BoneModel *model)
         }
 
         transform.parts.position = position;
-        func_08954C50(model, &transform.matrix);
+        Effect_SetMatrix(model, &transform.matrix);
     }
     return result;
 }

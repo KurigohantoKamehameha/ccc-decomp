@@ -1,3 +1,3 @@
-extern "C" void* func_089580C8(void);
-extern "C" void func_089581E0(void*);
-extern "C" void Backlog_Clear(void){ void* p = func_089580C8(); if (p) func_089581E0(p); }
+extern "C" void* Backlog_Get(void);
+extern "C" void Backlog_ClearFlag(void*);
+extern "C" void Backlog_Clear(void){ void* p = Backlog_Get(); if (p) Backlog_ClearFlag(p); }

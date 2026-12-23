@@ -22,7 +22,7 @@ void FieldEffect_UpdateMode4(void);
 void FieldEffect_UpdateMode5(void);
 void FieldEffect_UpdateMode6(void);
 void FieldEffect_UpdateMode7(void);
-struct Task *func_08956708(int, int, void (*)(void));
+struct Task *EffectSystem_CreateWithCallback(int, int, void (*)(void));
 struct Sub *EffectSlots_Find(struct Task *);
 struct Task *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0) {
     struct Task *t;
@@ -30,7 +30,7 @@ struct Task *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0) {
     if (p1 == -1) {
         return 0;
     }
-    t = func_08956708(p1, 1, FieldEffect_Add);
+    t = EffectSystem_CreateWithCallback(p1, 1, FieldEffect_Add);
     sub = 0;
     if (t) {
         if (f0 >= 0.0f) {

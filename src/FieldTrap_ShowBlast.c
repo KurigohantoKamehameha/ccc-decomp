@@ -5,12 +5,12 @@
 typedef struct T { char p[0x108]; Vec3 pos; char p114[0xC]; Vec3 scale; } T;
 extern void *g_Sound;
 extern int D_08A27468;
-T *func_089566C4(int, int);
+T *EffectSystem_Create(int, int);
 void func_088FCF98(void *, int, float *);
 void func_0882DED4(int, int, int, float, float, float, float, float, float);
 void FieldTrap_ShowBlast(char *o)
 {
-    T *t = func_089566C4(0x1001001, 1);
+    T *t = EffectSystem_Create(0x1001001, 1);
     unsigned char z;
     if (t) {
         float m[16];

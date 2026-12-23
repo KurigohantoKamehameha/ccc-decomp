@@ -8,9 +8,9 @@ int rand(void);
 void func_088B5558(S *);
 void func_088B4E40(S *);
 void Title_CheckInstall(S *);
-Eff *func_089566C4(int, bool);
-void func_08954C44(Eff *);
-void func_08954C00(Eff *);
+Eff *EffectSystem_Create(int, bool);
+void Effect_RequestEnd(Eff *);
+void Effect_Delete(Eff *);
 void func_088E6D64(Obj *);
 void func_088E48E4(void *, int, int, int);
 void func_088B5278(S *);
@@ -31,10 +31,10 @@ extern "C" void func_088B5C08(S *s)
     }
     if (s->f48 == 0) {
         if (s->fAC == 0)
-            func_089566C4(0x203234E, 1);
+            EffectSystem_Create(0x203234E, 1);
         for (unsigned int i = 0; i < 6; i++) {
             if (s->fAC == D_089BB3A4[i].start && !s->f74[i]) {
-                s->f74[i] = func_089566C4(D_089BB3A4[i].id, 1);
+                s->f74[i] = EffectSystem_Create(D_089BB3A4[i].id, 1);
                 if (i == 5)
                     s->f74[i]->flags |= 0x4000;
                 break;
@@ -43,10 +43,10 @@ extern "C" void func_088B5C08(S *s)
         for (unsigned int i = 0; i < 6; i++) {
             if (s->fAC == D_089BB3A4[i].end && s->f74[i]) {
                 if (D_089BB3A4[i].stop) {
-                    func_08954C44(s->f74[i]);
+                    Effect_RequestEnd(s->f74[i]);
                     s->f74[i] = 0;
                 } else {
-                    func_08954C00(s->f74[i]);
+                    Effect_Delete(s->f74[i]);
                     s->f74[i] = 0;
                 }
             }

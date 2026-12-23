@@ -9,7 +9,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_089439C0(s16);
+M2C_UNK EmitterPool_Free(s16);
 M2C_UNK sceVfpuMemset(void *, M2C_UNK, M2C_UNK);
 
 void Slot_ClearNoFail_08955060(void *arg0) {
@@ -25,7 +25,7 @@ void Slot_ClearNoFail_08955060(void *arg0) {
     var_s2 = 0;
     var_s1 = arg0;
     do {
-        func_089439C0(M2C_FIELD(var_s1, s16 *, 8));
+        EmitterPool_Free(M2C_FIELD(var_s1, s16 *, 8));
         var_s2 += 1;
         var_s1 = (void *)((s8 *)var_s1 + 2);
     } while (var_s2 < 0x20);

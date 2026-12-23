@@ -5,8 +5,8 @@ extern char D_08A21108[1];
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 void func_089158C4(char *);
-int func_08957470(void);
-void func_0895748C(int);
+int GameFlow_Get(void);
+void GameFlow_RequestNext(int);
 void Movie_StartDemo(O *o)
 {
     if (!o->done) {
@@ -15,7 +15,7 @@ void Movie_StartDemo(O *o)
         memset(buf, 0, sizeof(buf));
         sprintf(buf, D_08A21108, v);
         func_089158C4(buf);
-        func_0895748C(func_08957470());
+        GameFlow_RequestNext(GameFlow_Get());
         o->done = 1;
     }
 }

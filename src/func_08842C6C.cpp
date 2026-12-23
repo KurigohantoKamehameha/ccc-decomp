@@ -2,8 +2,8 @@
 
 extern "C" {
 #include "game/battle.h"
-void func_08954C00(BattleObject *);
-BattleObject *func_089566C4(int, int);
+void Effect_Delete(BattleObject *);
+BattleObject *EffectSystem_Create(int, int);
 
 int func_08848B48(EventState *, BattleObject *, int, int, int);
 extern unsigned short D_08A1FA48;
@@ -17,11 +17,11 @@ void func_08842C6C(EventState *state, int id, int slot, int target, int mode, in
     if (state->events.size() >= 20 && id != -1) {
         List<BattleEvent>::iterator it = state->events.begin();
         BattleEvent oldest = *it;
-        func_08954C00(oldest.object);
+        Effect_Delete(oldest.object);
         state->events.erase(it);
     }
     BattleObject *object = 0;
-    if (id != -1) object = func_089566C4(id, 1);
+    if (id != -1) object = EffectSystem_Create(id, 1);
     if (object) {
         object->fEC = slot;
         object->fF0 = state->id;

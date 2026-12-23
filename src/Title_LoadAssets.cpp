@@ -6,8 +6,8 @@ extern void *D_08A291F8; extern int D_08A29200, D_08A29204; extern void *D_08A29
 extern char D_089BB41C[1], D_089BB43C[1], D_089BB45C[1], D_089BB478[1], D_089BB494[1], D_089BB4AC[1];
 int LayoutRes_Load(void *, int, int); int TexBank_Load(void *, int, int); int ResTable_Add(void *, int); void *LayoutRes_Get(int, int);
 void func_088E4E24(void *, V *); void Mob_SetFrame(void *, int); void func_088E4C00(void *, int); void FileRef_Load(void *, void *, void *);
-void *File_Load(void *, int, int, int, int, int); void func_089565E8(void *, int, int); void func_0882FBE0(Cam *, int, int); void func_0882C544(Cam *, float); void func_0882E114(Cam *, float);
-int func_089564A4(void); void func_0895644C(void); void *Mem_New(unsigned); void Title_Ctor(void *); void func_088B4D98(void *); void Save_Reset(void);
+void *File_Load(void *, int, int, int, int, int); void EffectSystem_AddPack(void *, int, int); void func_0882FBE0(Cam *, int, int); void func_0882C544(Cam *, float); void func_0882E114(Cam *, float);
+int EffectSystem_IsOpen(void); void EffectSystem_Open(void); void *Mem_New(unsigned); void Title_Ctor(void *); void func_088B4D98(void *); void Save_Reset(void);
 void func_08912FF4(void *, unsigned char); void func_08913094(void *, unsigned char); void func_0896C324(int);
 inline unsigned char Se() { return g_Save.config.f48; }
 inline unsigned char Bg() { return g_Save.config.f4C; }
@@ -32,7 +32,7 @@ void Title_LoadAssets(void)
         func_088E4C00(LayoutRes_Get(0x42, 1), 0);
         FileRef_Load(D_089BB494, &D_08A29200, &D_08A29204);
         D_08A29208 = File_Load(D_089BB4AC, 0, 0, -1, 0, 0);
-        func_089565E8(D_08A29208, 1, 0);
+        EffectSystem_AddPack(D_08A29208, 1, 0);
         if (D_08A27468) {
             func_0882FBE0(D_08A27468, 5, 0);
             V a;
@@ -47,8 +47,8 @@ void Title_LoadAssets(void)
             D_08A27468->f380 = c;
             func_0882E114(D_08A27468, 0.0f);
         }
-        if (!func_089564A4())
-            func_0895644C();
+        if (!EffectSystem_IsOpen())
+            EffectSystem_Open();
         void *r = 0;
         void *p = Mem_New(0xB0);
         if (p) {

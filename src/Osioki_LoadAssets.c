@@ -23,9 +23,9 @@ char *Osioki_MakeTxbPath(Screen *, int);
 char *Sg_MakeTxbPath(Screen *, int);
 void FileRef_Load(char *, void **, unsigned int *);
 void FileRef_Set(void *, void *, unsigned int);
-void func_089565E8(void *, int, int);
-int func_089564A4(void);
-void func_0895644C(void);
+void EffectSystem_AddPack(void *, int, int);
+int EffectSystem_IsOpen(void);
+void EffectSystem_Open(void);
 int LayoutRes_Load(char *path, int id, int mode);
 int ResTable_Add(char *path, int id);
 int TexBank_Load(char *path, int id, int mode);
@@ -70,9 +70,9 @@ void Osioki_LoadAssets(Screen *s)
         FileRef_Set(s->records, D_08B65518.data, D_08B65518.size);
         Sound_LoadBank(g_Sound, 14);
         s->file = File_Load(D_089B8D38, 0, 0, -1, 0, 0);
-        func_089565E8(s->file, 1, 0);
-        if (!func_089564A4()) {
-            func_0895644C();
+        EffectSystem_AddPack(s->file, 1, 0);
+        if (!EffectSystem_IsOpen()) {
+            EffectSystem_Open();
             s->started = 1;
         }
         Osioki_SetState(s->msg, D_089B8AA0, 0);

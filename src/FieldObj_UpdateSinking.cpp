@@ -2,7 +2,7 @@
 
 struct Eff { char p[0x108]; Vec3 pos; };
 struct Obj { char p[0x54]; int state; char q[0x88]; int kind; char r[0x84]; void *model; char s[8]; float y; };
-extern "C" { int Field_HasFlag(int); void Vfpu_Mat4Identity(Mat44A *); void func_088FCBF0(void *, int, Mat44A *); Eff *func_089566C4(int, int); }
+extern "C" { int Field_HasFlag(int); void Vfpu_Mat4Identity(Mat44A *); void func_088FCBF0(void *, int, Mat44A *); Eff *EffectSystem_Create(int, int); }
 extern "C" void FieldObj_UpdateSinking(Obj *o)
 {
     Mat44A m;
@@ -36,7 +36,7 @@ extern "C" void FieldObj_UpdateSinking(Obj *o)
                 o->state = 1;
                 if (o->kind == 0x18) {
                     for (int i = 0; i < n; i++) {
-                Eff *e = func_089566C4(id, 1);
+                Eff *e = EffectSystem_Create(id, 1);
                 if (e) {
                     func_088FCBF0(mdl, p[i], &m);
                     a.x = m.m[3][0];
@@ -52,7 +52,7 @@ extern "C" void FieldObj_UpdateSinking(Obj *o)
             if (m.m[3][1] - o->y < 0.0f) {
                 o->state = 0;
                 for (int i = 0; i < n; i++) {
-                Eff *e = func_089566C4(id, 1);
+                Eff *e = EffectSystem_Create(id, 1);
                 if (e) {
                     func_088FCBF0(mdl, p[i], &m);
                     b.x = m.m[3][0];

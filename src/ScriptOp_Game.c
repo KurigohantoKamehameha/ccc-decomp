@@ -169,10 +169,10 @@ void MyRoom_PlayMotion(void *o, int a, unsigned char b, unsigned char c);
 int MyRoom_CheckMotionStop();
 int Poem_Start();
 int Poem_IsOpen();
-void func_08958458(char *a);
-void func_08958490(char *a, char *b, unsigned char c);
-int func_089584E4();
-int func_0895851C();
+void Backlog_SetCurrentBuffer(char *a);
+void Backlog_Add(char *a, char *b, unsigned char c);
+int Backlog_EndBlock();
+int Backlog_ClearCurrent();
 int BgField_GetMap();
 int *ScriptOp_Game(Script *s)
 {
@@ -303,7 +303,7 @@ int *ScriptOp_Game(Script *s)
     case 20:
         {
             int off = s->pc[1];
-            func_08958458(s->base + off);
+            Backlog_SetCurrentBuffer(s->base + off);
         }
         s->pc += 2;
         break;
@@ -315,7 +315,7 @@ int *ScriptOp_Game(Script *s)
             if (v == 10) fl = 1;
             p = s->pc;
             int off = p[1];
-            func_08958490(s->base + off, ((Row *)s->owner->tasks)[p[2]].text, fl);
+            Backlog_Add(s->base + off, ((Row *)s->owner->tasks)[p[2]].text, fl);
         }
         s->pc += 4;
         break;
@@ -324,15 +324,15 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 23:
-        func_0895851C();
+        Backlog_ClearCurrent();
         s->pc += 1;
         break;
     case 24:
-        func_089584E4(0);
+        Backlog_EndBlock(0);
         s->pc += 1;
         break;
     case 25:
-        func_089584E4(1);
+        Backlog_EndBlock(1);
         s->pc += 1;
         break;
     case 26:

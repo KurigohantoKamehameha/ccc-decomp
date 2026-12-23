@@ -13,7 +13,7 @@ extern struct Arr2 D_08B6CE30;
 extern void *g_Sound;
 extern void *D_08A2B610;
 extern unsigned char D_08A2B614;
-void func_0895668C(void *);
+void EffectSystem_RemovePack(void *);
 void Field_ReleaseResidentData(void) {
     if (D_08B6CE38.count > 0 && D_08B6CE38.data) {
         int i;
@@ -40,7 +40,7 @@ void Field_ReleaseResidentData(void) {
         for (i = 0; i < D_08B6CE30.count; i++) {
             if (D_08B6CE30.data[i]) {
                 if (D_08B6CE30.data[i]->f4) {
-                    func_0895668C(D_08B6CE30.data[i]->f4);
+                    EffectSystem_RemovePack(D_08B6CE30.data[i]->f4);
                     File_Free(D_08B6CE30.data[i]->f4);
                     D_08B6CE30.data[i]->f4 = 0;
                 }

@@ -11,7 +11,7 @@ void func_0882C4F0(void *, int);
 int func_0883CD00(void);
 void ScreenFx_SetFilterOn(bool);
 void BattleEvent_UpdateDisplay(BattleUnit *, int);
-void func_0894E438(void);
+void ScreenBreak_FadeOut(void);
 void Sound_PlaySeIndex(void *, int, int, int, int, int);
 void func_08859150(void *);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
@@ -36,7 +36,7 @@ void func_08850208(Battle *b)
             }
         }
         if (!b->f3C8 && !(b->flags & 0x2000)) {
-            func_0894E438();
+            ScreenBreak_FadeOut();
             b->f3C8 = 1;
             Sound_PlaySeIndex(g_Sound, 0x34, z, 0, 0x7F, 0x40);
         }

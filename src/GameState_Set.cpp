@@ -5,16 +5,16 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_089568C0(int);
+void EffectSystem_SetPaused(int);
 extern s32 g_GameState;
 
 void GameState_Set(s32 arg0) {
     g_GameState = arg0;
     if (arg0 != 0) {
-        func_089568C0(1);
+        EffectSystem_SetPaused(1);
         return;
     }
-    func_089568C0(0);
+    EffectSystem_SetPaused(0);
 }
 
 #ifdef __cplusplus

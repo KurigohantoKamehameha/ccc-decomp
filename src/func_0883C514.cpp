@@ -10,7 +10,7 @@ struct Target {
 };
 
 extern "C" void func_0883BD54(Matrix *matrix, Target *target);
-extern "C" void func_08954C50(Target *target, Matrix *matrix);
+extern "C" void Effect_SetMatrix(Target *target, Matrix *matrix);
 
 extern "C" int func_0883C514(Target *target)
 {
@@ -20,7 +20,7 @@ extern "C" int func_0883C514(Target *target)
         Matrix result;
         func_0883BD54(&result, target);
         copy = result;
-        func_08954C50(target, &copy);
+        Effect_SetMatrix(target, &copy);
 
         short state = target->state;
         target->state = state | 0x40;

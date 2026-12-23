@@ -1,9 +1,9 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 extern "C" char D_08A21124[1];
-extern "C" void func_08957A04(void *);
+extern "C" void TitleState_Ctor(void *);
 inline void *operator new(unsigned, void *p){ return p; }
-struct A { A(){ func_08957A04(this); } int x[4]; };
+struct A { A(){ TitleState_Ctor(this); } int x[4]; };
 struct P { A *p; };
 struct Q { A *p; Q() : p(0) {} };
 struct R { A *p; R(A *q) : p(q) {} };

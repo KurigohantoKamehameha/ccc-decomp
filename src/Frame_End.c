@@ -4,9 +4,9 @@ typedef struct Fx { int d[6]; } Fx;
 extern unsigned char D_08A2B65A;
 extern unsigned char D_08A2B658;
 extern void *D_08A29B10;
-extern void func_089568F8(void);
-extern void func_08956948(void);
-extern void func_08956998(void);
+extern void EffectSystem_DrawFront(void);
+extern void EffectSystem_DrawBack(void);
+extern void EffectSystem_DrawOverlay(void);
 extern void BgField_DrawCurrentModelShadows(void);
 extern void func_088E257C(Fx *);
 extern void func_088E25A8(Fx *);
@@ -14,9 +14,9 @@ extern void func_088E2840(Fx *, int, int, int);
 extern void func_088E2708(Fx *, int, float);
 extern void func_088E2A00(Fx *, int, int);
 extern void func_088E26C4(Fx *);
-extern void func_0893CBD0(int);
+extern void ScreenFilter_Draw(int);
 extern void func_088EE6C0(void);
-extern void func_0894E5B4(void);
+extern void ScreenBreak_Draw(void);
 extern void func_088E3178(void);
 extern void func_0883FCB0(void);
 extern void func_089146E4(void *);
@@ -26,10 +26,10 @@ extern void func_088E2CD4(void);
 void Frame_End(void)
 {
     Gfx_FlushDisplayLists();
-    func_089568F8();
+    EffectSystem_DrawFront();
     if (D_08A2B65A) {
-        func_08956948();
-        func_08956998();
+        EffectSystem_DrawBack();
+        EffectSystem_DrawOverlay();
     }
     BgField_DrawCurrentModelShadows();
     if (g_GameState.ev[0] | g_GameState.ev[4] | g_GameState.ev[7]) {
@@ -44,11 +44,11 @@ void Frame_End(void)
             func_088E2A00(&fx, g_GameState.ev[8], g_GameState.ev[9]);
         func_088E26C4(&fx);
     }
-    func_0893CBD0(0);
+    ScreenFilter_Draw(0);
     func_088EE6C0();
     if (!D_08A2B65A)
-        func_08956948();
-    func_0894E5B4();
+        EffectSystem_DrawBack();
+    ScreenBreak_Draw();
     func_088E3178();
     func_0883FCB0();
     Gfx_WaitVblank(D_08A2B658);

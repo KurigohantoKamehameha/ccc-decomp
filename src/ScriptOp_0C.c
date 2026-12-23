@@ -1,7 +1,7 @@
 #include "game/save.h"
 #include "game/script.h"
-void *func_08957470(void);
-void func_0895748C(void *p);
+void *GameFlow_Get(void);
+void GameFlow_RequestNext(void *p);
 int *ScriptOp_0C(Script *s)
 {
     int *pc = s->pc;
@@ -16,7 +16,7 @@ int *ScriptOp_0C(Script *s)
         g_GameState.f8 = b;
         g_GameState.f10 = c;
         }
-        func_0895748C(func_08957470());
+        GameFlow_RequestNext(GameFlow_Get());
         s->pc += 4;
         break;
     case 1:

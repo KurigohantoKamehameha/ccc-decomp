@@ -100,7 +100,7 @@ extern "C" Mat4A *func_0882E0F8(Cm *);
 extern "C" void sceVfpuMatrix4RotY(Mat4A *, float, Mat4A *);
 extern "C" void func_088FBC30(R *);
 extern "C" void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
-extern "C" Task *func_089566C4(int, int);
+extern "C" Task *EffectSystem_Create(int, int);
 extern "C" void *AreaShape_FindByFieldObj(FO *);
 extern "C" Ent *Treasure_GetTable(void);
 extern "C" int func_08805D50(int);
@@ -147,7 +147,7 @@ extern "C" void FieldObj_ToggleShieldLv3(int, int);
 extern "C" void FieldObj_ToggleRaniDoor(int, int);
 extern "C" void FieldObj_ToggleJinakoDoor(int, int);
 extern "C" void FieldObj_SetHiddenById(int, int);
-extern "C" Task *func_08956708(int, int, void (*)(void));
+extern "C" Task *EffectSystem_CreateWithCallback(int, int, void (*)(void));
 extern "C" void FieldEffect_Add(void);
 extern "C" void FieldObj_SetCheckpointActive(int, int);
 extern "C" float func_089078A0(void *);
@@ -402,7 +402,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     case 20: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        Task *t = func_089566C4(*a << 24 | *b << 12 | *c, 1);
+        Task *t = EffectSystem_Create(*a << 24 | *b << 12 | *c, 1);
         if (t) {
             Vec3 v;
             v.x = G->pos.x + F(0);
@@ -809,7 +809,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int id = s->pc[2];
         FO *g = G;
         if (g) {
-            Task *t = func_08956708(id, 1, FieldEffect_Add);
+            Task *t = EffectSystem_CreateWithCallback(id, 1, FieldEffect_Add);
             if (t) {
                 Vec3 p;
                 Vec3 r;
@@ -996,7 +996,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int id = s->pc[2];
         FO *f = FieldObj_FindById(s->pc[1]);
         if (f) {
-            Task *t = func_08956708(id, 1, FieldEffect_Add);
+            Task *t = EffectSystem_CreateWithCallback(id, 1, FieldEffect_Add);
             if (t) {
                 Vec3 p;
                 Vec3 r;

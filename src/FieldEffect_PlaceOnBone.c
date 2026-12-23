@@ -7,7 +7,7 @@ extern void func_088FCF98(void *, int, Mat4 *);
 extern float *func_08919E04(float *, float, float, float, float, float, float, float, float,
                             float, float, float, float, float, float, float, float);
 extern void func_089196B0(Mat4 *);
-extern void func_08954C50(Mdl *, Mat4 *);
+extern void Effect_SetMatrix(Mdl *, Mat4 *);
 int FieldEffect_PlaceOnBone(Mdl *o)
 {
     Mat4 m;
@@ -23,6 +23,6 @@ int FieldEffect_PlaceOnBone(Mdl *o)
             m = *q;
         }
     }
-    func_08954C50(o, &m);
+    Effect_SetMatrix(o, &m);
     return 1;
 }

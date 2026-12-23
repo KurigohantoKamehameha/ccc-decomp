@@ -41,7 +41,7 @@ int sprintf(char *, const char *, ...);
 void *File_Load(const char *, int, int, int, int, int);
 void *Mem_NewArray(unsigned int);
 void *Mem_New(unsigned int);
-void func_089565E8(void *, int, int);
+void EffectSystem_AddPack(void *, int, int);
 
 extern char D_08A1FBF8[];
 extern char D_08A1FC20[];
@@ -109,7 +109,7 @@ extern "C" void Field_LoadLevelData(void) {
         case 0:
             D_08B6CA28.arr[idx] = new Item8;
             D_08B6CA28.arr[idx]->f04 = File_Load(e->name, 0, 0, -1, 0, 0);
-            func_089565E8(D_08B6CA28.arr[idx]->f04, 1, 0);
+            EffectSystem_AddPack(D_08B6CA28.arr[idx]->f04, 1, 0);
             idx++;
             break;
         case 1:

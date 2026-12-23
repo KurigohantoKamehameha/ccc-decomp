@@ -3,8 +3,8 @@
 extern void *g_Sound;
 extern char D_089B8AC8[1];
 extern int D_08B65518[2];
-extern int func_089564D0();
-extern int func_0895668C();
+extern int EffectSystem_Close();
+extern int EffectSystem_RemovePack();
 extern int Osioki_SetState();
 
 void Osioki_Unload(int screen)
@@ -19,12 +19,12 @@ void Osioki_Unload(int screen)
     Layout_Release((void *)(screen + 0x230));
     Layout_Release((void *)(screen + 0x290));
     if (*(void **)(screen + 0x920)) {
-        func_0895668C(*(void **)(screen + 0x920));
+        EffectSystem_RemovePack(*(void **)(screen + 0x920));
         File_Free(*(void **)(screen + 0x920));
         *(void **)(screen + 0x920) = 0;
     }
     if (*(unsigned char *)(screen + 0x930))
-        func_089564D0();
+        EffectSystem_Close();
     Sound_FreeBank(g_Sound, 0xe);
     FileBuf_Release((void *)(screen + 0x2f0));
     FileRef_Free(D_08B65518);

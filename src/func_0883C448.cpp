@@ -1,6 +1,6 @@
 struct Mat { int m[16]; };
 extern "C" void func_0883BB84(Mat *,void *);
-extern "C" void func_08954C50(void *,Mat *);
+extern "C" void Effect_SetMatrix(void *,Mat *);
 extern "C" int func_0883C448(void *target)
 {
     int one = 1;
@@ -9,7 +9,7 @@ extern "C" int func_0883C448(void *target)
         Mat result;
         func_0883BB84(&result, target);
         copy = result;
-        func_08954C50(target, &copy);
+        Effect_SetMatrix(target, &copy);
     }
     return one;
 }

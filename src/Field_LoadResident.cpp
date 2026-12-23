@@ -61,7 +61,7 @@ void *Mem_New(unsigned int);
 void *Mem_NewArray(unsigned int);
 int strcmp(const char *, const char *);
 void Sound_LoadBank(void *, int);
-void func_089565E8(void *, int, int);
+void EffectSystem_AddPack(void *, int, int);
 }
 
 inline void *operator new(unsigned int n) {
@@ -144,7 +144,7 @@ extern "C" void Field_LoadResident(void) {
         case 0:
             D_08B6CE30.items[ia] = new Res;
             D_08B6CE30.items[ia]->data = File_Load(r->name, 0, 0, -1, 0, 0);
-            func_089565E8(D_08B6CE30.items[ia]->data, 1, 0);
+            EffectSystem_AddPack(D_08B6CE30.items[ia]->data, 1, 0);
             ia++;
             break;
         }

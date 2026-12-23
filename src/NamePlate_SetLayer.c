@@ -1,0 +1,29 @@
+#include "game/funcs.h"
+typedef unsigned int undefined4;
+extern int D_08A2A378;
+void NamePlate_SetLayer(int param_1)
+{
+  int iVar1;
+  D_08A2A378 = param_1;
+  if (param_1 <= (1 - 1))
+  {
+    iVar1 = LayoutRes_Get(0x20, 1);
+    *((undefined4 *) (iVar1 + 0xd0)) = 0;
+    iVar1 = LayoutRes_Get(0x23, 0);
+    if (iVar1 != 0)
+    {
+      *((undefined4 *) (iVar1 + 0xd0)) = 0;
+    }
+  }
+  else
+  {
+    iVar1 = LayoutRes_Get(0x20, 1);
+    *((int *) (iVar1 + 0xd0)) = param_1;
+    iVar1 = LayoutRes_Get(0x23, 1);
+    if (iVar1 != 0)
+    {
+      *((int *) (iVar1 + 0xd0)) = param_1;
+    }
+  }
+  return;
+}

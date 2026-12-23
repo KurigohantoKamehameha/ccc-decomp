@@ -60,7 +60,7 @@ int func_08857B30();
 int func_08857BD8();
 int func_08857C08();
 int func_0885AA60();
-int func_0894E45C();
+int ScreenBreak_IsDone();
 void func_0884DC48(Battle *b, int x, int y, float f, float g, float h);
 void func_0884DC60(Battle *b, float f, float g, float h, float i);
 #define SKIP_STR(p) do { int *p_ = (p); int n_ = strlen((const char *)p_) + 1; (p) = p_ + ((n_ + 3) & ~3) / 4; } while (0)
@@ -385,7 +385,7 @@ int *ScriptOp_Battle(Script *s)
         }
         break;
     case 113:
-        if (func_0894E45C() == 0) return 0;
+        if (ScreenBreak_IsDone() == 0) return 0;
         s->pc += 1;
         break;
     case 114:

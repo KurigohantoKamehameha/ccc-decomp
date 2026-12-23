@@ -18,7 +18,7 @@ extern const char D_089AFC1C[1];
 extern const char D_089AFC2C[1];
 extern const char D_089AFC48[1];
 int sprintf(char *, const char *, ...); void func_088FB358(void *, const char *, int, int); void *func_088F83A0(void *); void *func_088F8C7C(void *); void *func_088F7EEC(const char *, int); void *func_088F89AC(const char *, int);
-void *func_088E1A24(int, int); void *Mem_New(int); void func_088F1120(const char *, void *, int); void *File_Load(const char *, int, int, int, int, int); void func_089565E8(void *, int, int); int func_0881E5D8(int, int, int, int, int);
+void *func_088E1A24(int, int); void *Mem_New(int); void func_088F1120(const char *, void *, int); void *File_Load(const char *, int, int, int, int, int); void EffectSystem_AddPack(void *, int, int); int func_0881E5D8(int, int, int, int, int);
 }
 extern "C" void Chara_LoadModelFiles(Model *o, int flags, int unused, int motion, unsigned char async)
 {
@@ -71,8 +71,8 @@ extern "C" void Chara_LoadModelFiles(Model *o, int flags, int unused, int motion
                 if (o->flags & 0x1000) sprintf(path, D_089AFC2C, base);
                 else sprintf(path, D_089AFC48, base);
                 o->f1C = File_Load(path, 0, 0, -1, 0, 0);
-                if (async) func_089565E8(o->f1C, 1, 1);
-                else func_089565E8(o->f1C, 1, 0);
+                if (async) EffectSystem_AddPack(o->f1C, 1, 1);
+                else EffectSystem_AddPack(o->f1C, 1, 0);
             }
         }
         if (motion) {

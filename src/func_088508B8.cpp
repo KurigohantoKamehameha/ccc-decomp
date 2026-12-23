@@ -8,7 +8,7 @@ struct Bt { char pad0[0x54]; int f54; };
 struct Gs { char pad0[0x4]; int f4; };
 extern "C" { extern Gs g_GameState; extern Bt *g_Battle; void func_0883CD78(int); void func_0883CDA8(int); H *func_0883CC1C(int); void func_0884AF64(H *, int, bool, bool); void *Mem_New(int); void func_08844AE8(void *, int); void func_08844FB4(Unit *, int, int, int, int, int, int);
 void func_0883CC5C(int *, int); void func_0884EBA8(S *); void func_0884D7F4(S *, int, Vec3WA *); void func_08845964(Unit *); void func_088410B0(Unit *, int); void func_08841114(Unit *, int); void func_08841178(Unit *, int); void func_08827DC8(Actor *, int, int); int func_088283DC(Actor *, int, int);
-int SkillData_Get0E(int); int SkillData_Get12(int); int SkillData_Get10(int); void func_08865C80(Unit *, int, int, int, int, int, int, int, int); void func_088352CC(S *); void func_0884EBB8(S *); int Flag_Get(int); void Flag_Set(int, int); int func_089566C4(int, int); int func_08853F24(S *);
+int SkillData_Get0E(int); int SkillData_Get12(int); int SkillData_Get10(int); void func_08865C80(Unit *, int, int, int, int, int, int, int, int); void func_088352CC(S *); void func_0884EBB8(S *); int Flag_Get(int); void Flag_Set(int, int); int EffectSystem_Create(int, int); int func_08853F24(S *);
 int Chara_GetMaxHp(Actor *); int Chara_GetHp(Actor *); void func_08826D0C(Actor *, int); void func_088271B0(Actor *, int); void func_08841760(Unit *, int); void func_08840E80(Unit *); }
 struct Un : Unit { Un(int i) { func_08844AE8(this, i); } void *operator new(unsigned n) { return Mem_New(n); } };
 inline int Cl6(int v) { int r = 0; bool n = v < 0; if (!n) { r = 6; if (!(r < v)) r = v; } return r; }
@@ -55,7 +55,7 @@ extern "C" int func_088508B8(S *s)
     }
     func_088352CC(s); func_0884EBB8(s);
     if (Flag_Get(0x14BA)) s->f54 |= 0x1000;
-    if (g_Battle->f54 & 0x100000) s->f438 = func_089566C4(0x22C300B, 1);
+    if (g_Battle->f54 & 0x100000) s->f438 = EffectSystem_Create(0x22C300B, 1);
     if (s->f54 & 0x200) func_08865C80(s->fF4.At(1), 9, 0xFF, 0, 1, 1, 0, 0, 0);
     if (s->f54 & 0x4000) func_08865C80(s->fF4.At(1), 9, 0xFF, 0, 1, 2, 0, 0, 0);
     if (s->f54 & 0x2000) {

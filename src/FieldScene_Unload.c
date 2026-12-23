@@ -30,7 +30,7 @@ void FieldAsset_Clear(void);
 void DungeonMenu_Unload(void);
 void HuntingHud_Close(void);
 void DungeonDamage_Close(void);
-void func_08958458(int a);
+void Backlog_SetCurrentBuffer(int a);
 void FieldStatus_Exit(void);
 void Treasure_Release(void);
 void FieldTrigger_Reset(void);
@@ -46,8 +46,8 @@ void func_08817F70(void);
 void func_08816E0C(void);
 void func_0881E170(void);
 void func_08814948(void);
-void func_0893CB6C(void);
-void func_089564D0(void);
+void ScreenFilter_Clear(void);
+void EffectSystem_Close(void);
 void func_0882BF14(int a);
 void FieldScene_Unload(Menu *m)
 {
@@ -61,7 +61,7 @@ void FieldScene_Unload(Menu *m)
     HuntingHud_Close();
     DungeonDamage_Close();
     TexBank_Free(0x109);
-    func_08958458(0);
+    Backlog_SetCurrentBuffer(0);
     FieldStatus_Exit();
     Treasure_Release();
     FieldTrigger_Reset();
@@ -79,8 +79,8 @@ void FieldScene_Unload(Menu *m)
     func_08816E0C();
     func_0881E170();
     func_08814948();
-    func_0893CB6C();
-    func_089564D0();
+    ScreenFilter_Clear();
+    EffectSystem_Close();
     GameState_Set(0);
     func_0882BF14(D_08A27468);
     m->f48 = 0;

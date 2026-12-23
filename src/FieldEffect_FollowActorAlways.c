@@ -26,7 +26,7 @@ struct Obj1 {
 };
 int func_08805724(void);
 void *memcpy(void *, const void *, unsigned int);
-void func_08954C50(struct Obj0 *, struct Mat44A *);
+void Effect_SetMatrix(struct Obj0 *, struct Mat44A *);
 void FieldEffect_IsVisible(void);
 static inline int check_flags(struct Obj1 *p1) {
     int flag = 1;
@@ -52,7 +52,7 @@ int FieldEffect_FollowActorAlways(struct Obj0 *a0, struct Obj1 *a1) {
         m.m[3][0] += a0->f108;
         m.m[3][1] += a0->f10C;
         m.m[3][2] += a0->f110;
-        func_08954C50(a0, &m);
+        Effect_SetMatrix(a0, &m);
     }
     if (!flag || p1->f70 == 5) {
         a0->fE0 = FieldEffect_IsVisible;

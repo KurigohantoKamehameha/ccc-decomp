@@ -17,7 +17,7 @@ typedef struct Info {
 typedef struct X { int on; int f4; char data[0x30]; } X;
 typedef struct O { char pad[0xA4]; int on; char pad1[8]; Vec3 a; char pad2[4]; Vec3 b; char pad3[4]; int fD0; char pad4[0x104 - 0xD4]; Vec3 c; } O;
 int Field_FindParam(int, Info *);
-X *func_0893CB60(void);
+X *ScreenFilter_Get(void);
 void *memcpy(void *, const void *, unsigned int);
 void BgField_ApplyParam(O *o, int id)
 {
@@ -30,7 +30,7 @@ void BgField_ApplyParam(O *o, int id)
         g_GameState.ev[2] = info.f8;
         g_GameState.ev[3] = info.fC;
     }
-    if (info.on1 && (x = func_0893CB60()) != 0) {
+    if (info.on1 && (x = ScreenFilter_Get()) != 0) {
         x->on = info.on1;
         x->f4 = info.f44;
         memcpy(x->data, info.data, sizeof(x->data));

@@ -10,7 +10,7 @@ int func_088130C4();
 int func_088E3BD8();
 int func_088FB1C4();
 int Script_Dtor();
-int func_08954C00();
+int Effect_Delete();
 
 void Actor_Dtor(struct Actor *param_1,unsigned int param_2)
 
@@ -18,7 +18,7 @@ void Actor_Dtor(struct Actor *param_1,unsigned int param_2)
   if (param_1 != (void *)0x0) {
     param_1->vtable = &D_08A2C498;
     if (param_1->fx != (void *)0x0) {
-      func_08954C00(param_1->fx);
+      Effect_Delete(param_1->fx);
       param_1->fx = 0;
     }
     func_0880B690(param_1);

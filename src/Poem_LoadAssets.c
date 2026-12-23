@@ -7,7 +7,7 @@ extern int D_08A29338;
 extern char D_089BD4CC[1], D_089BD4E8[1], D_089BD504[1], D_089BD524[1], D_089BD554[1];
 extern struct Pair D_089BD54C[1];
 extern struct Ent D_089BD460[9];
-void func_088BAA6C(void *); void Sound_LoadBank(void *, int); void *File_Load(char *, int, void *, int, void *, int); void func_089565E8(void *, int, int); int func_089564A4(void); void func_0895644C(void);
+void func_088BAA6C(void *); void Sound_LoadBank(void *, int); void *File_Load(char *, int, void *, int, void *, int); void EffectSystem_AddPack(void *, int, int); int EffectSystem_IsOpen(void); void EffectSystem_Open(void);
 char *Poem_MakeDatPath(struct O *); char *Poem_MakeMobPath(struct O *); char *Poem_MakeTxbPath(struct O *); int Poem_GetTextId(struct O *);
 int LayoutRes_Load(char *, int, int); int ResTable_Add(char *, int); int TexBank_Load(char *, int, int);
 void Layout_Setup(void *, int, int, int, int, int); void func_088B81F8(void *, int); void Layout_SetPartNamed(void *, int, int); void Layout_SetFlags(void *, int); void Layout_ShowPartNamed(void *, char *, int);
@@ -25,11 +25,11 @@ void Poem_LoadAssets(struct O *o)
     Sound_LoadBank(g_Sound, 0xB);
     o->f148 = File_Load(D_089BD4CC, 0, 0, -1, 0, 0);
     on = 1;
-    func_089565E8(o->f148, 1, 0);
+    EffectSystem_AddPack(o->f148, 1, 0);
     o->f14C = File_Load(D_089BD4E8, 0, 0, -1, 0, 0);
-    func_089565E8(o->f14C, 1, 0);
-    if (!func_089564A4()) {
-        func_0895644C();
+    EffectSystem_AddPack(o->f14C, 1, 0);
+    if (!EffectSystem_IsOpen()) {
+        EffectSystem_Open();
         o->f169 = on;
     }
     lay = Poem_MakeDatPath(o);

@@ -10,13 +10,13 @@ typedef struct Bk {
 } Bk;
 extern Bk D_08B6CD78;
 extern A D_08B6CD40;
-A *func_0893CB60(void);
+A *ScreenFilter_Get(void);
 B *BgField_GetWave(void);
 C *BgField_GetFog(void);
 void *memcpy(void *, const void *, unsigned int);
 void FieldScreen_SaveOrRestore(unsigned char restore)
 {
-    A *a = func_0893CB60();
+    A *a = ScreenFilter_Get();
     B *b = BgField_GetWave();
     C *c = BgField_GetFog();
     if (!restore) {

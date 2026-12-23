@@ -6,7 +6,7 @@ extern "C" {
 void func_08840D88(S *);
 void func_08844188(S *);
 void func_0884294C(S *);
-void func_0895668C(File *);
+void EffectSystem_RemovePack(File *);
 void File_Free(File *);
 void List_ClearNoFail_0899FE98(List<File *> *);
 void Actor_ShowWeapon(Actor *, int, int);
@@ -25,7 +25,7 @@ extern "C" void func_08843F70(S *s)
     it = s->files.begin();
     while (it != s->files.end()) {
         File *file = *it;
-        func_0895668C(file);
+        EffectSystem_RemovePack(file);
         File_Free(file);
         it = s->files.erase(it);
     }

@@ -11,7 +11,7 @@ typedef struct {
 
 
 extern void func_088F80EC(void *), func_088F8384(Model *, int, void *), func_08843434(BattleUnit *, int),
-    func_0895668C(void *), File_Free(void *);
+    EffectSystem_RemovePack(void *), File_Free(void *);
 extern void Layout_Release(void *), TexBank_Free(int), ResTable_Remove(int), LayoutRes_Unload(int),
     Sound_StopVoice(void *, int, void *), func_0890D438(int, void *);
 extern void *g_Sound;
@@ -24,7 +24,7 @@ void func_08840D88(BattleUnit *s)
     }
     if (s->f12F0) {
         func_08843434(s, 1);
-        func_0895668C(s->f12F0);
+        EffectSystem_RemovePack(s->f12F0);
         File_Free(s->f12F0);
         s->f12F0 = 0;
     }

@@ -3,13 +3,13 @@
 extern "C" {
 int func_0880843C(void);
 int *BgField_Get(void);
-ActorEffect *func_089566C4(int, int);
-void func_08954C50(ActorEffect *, void *);
-float func_08954C9C(ActorEffect *);
-void func_08954C00(ActorEffect *);
+ActorEffect *EffectSystem_Create(int, int);
+void Effect_SetMatrix(ActorEffect *, void *);
+float Effect_GetMaxLife(ActorEffect *);
+void Effect_Delete(ActorEffect *);
 inline bool Live(ActorEffect *t) { return t->f0 && t->f4 && t->f8; }
 inline bool Live7(ActorEffect *u) { if (!u) return false; return u->f0 && u->f4 && u->f8; }
-inline float Time5(ActorEffect *t) { float f = 0.0f; ActorEffect *u = t; bool r = u->f0 && u->f4 && u->f8; if (r) f = func_08954C9C(t); return f; }
+inline float Time5(ActorEffect *t) { float f = 0.0f; ActorEffect *u = t; bool r = u->f0 && u->f4 && u->f8; if (r) f = Effect_GetMaxLife(t); return f; }
 void func_0880BD10(Actor *s, void *mat)
 {
     int id = func_0880843C();
@@ -26,9 +26,9 @@ void func_0880BD10(Actor *s, void *mat)
             ActorEffect *t = s->effects[i];
             if (!t) {
                 done = true;
-                t = s->effects[i] = func_089566C4(id, 1);
+                t = s->effects[i] = EffectSystem_Create(id, 1);
                 if (t)
-                    func_08954C50(t, mat);
+                    Effect_SetMatrix(t, mat);
                 break;
             }
             float age = Time5(t);
@@ -39,10 +39,10 @@ void func_0880BD10(Actor *s, void *mat)
         }
         if (!done) {
             if (Live7(s->effects[pick]))
-                func_08954C00(s->effects[pick]);
-            ActorEffect *t = s->effects[pick] = func_089566C4(id, 1);
+                Effect_Delete(s->effects[pick]);
+            ActorEffect *t = s->effects[pick] = EffectSystem_Create(id, 1);
             if (t)
-                func_08954C50(t, mat);
+                Effect_SetMatrix(t, mat);
         }
     }
 }

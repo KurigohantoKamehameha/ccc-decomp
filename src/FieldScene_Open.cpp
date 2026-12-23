@@ -3,11 +3,11 @@
 
 extern "C" char D_08A20338[];
 struct T;
-extern "C" void func_0893AE60(T *, int, int, int);
+extern "C" void ScriptTask_Ctor(T *, int, int, int);
 extern "C" void ScriptTask_LoadFile(T *, char *);
 struct T {
     char pad[0x140];
-    T(int a, int b, int c) { func_0893AE60(this, a, b, c); }
+    T(int a, int b, int c) { ScriptTask_Ctor(this, a, b, c); }
     static void *operator new(unsigned int n) { return Mem_New(n); }
 };
 struct O { char pad[0x78]; T *f78; };

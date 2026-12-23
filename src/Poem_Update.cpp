@@ -9,9 +9,9 @@ typedef struct Obj {
 extern int D_08A29338;
 extern Seq D_089BD460[1];
 extern void *g_Sound;
-Eff *func_089566C4(int, int);
+Eff *EffectSystem_Create(int, int);
 void Se_Play(int);
-int func_08956840(Eff *);
+int EffectSystem_IsAlive(Eff *);
 int Layout_PlayMotion(Layout *, int, int, int);
 void Layout_ClearFlags(Layout *, int);
 int Layout_IsMotionStop(Layout *);
@@ -31,7 +31,7 @@ static inline void PlayVoice(int id) {
 void Poem_Update(Obj *o) {
     switch (o->state) {
     case 0:
-        o->f150 = func_089566C4(0x203203C, 1);
+        o->f150 = EffectSystem_Create(0x203203C, 1);
         if (o->f150) {
             o->f150->f90 |= 0x4000;
         }
@@ -40,7 +40,7 @@ void Poem_Update(Obj *o) {
         break;
     case 1:
         if (o->f150) {
-            if (!func_08956840(o->f150)) {
+            if (!EffectSystem_IsAlive(o->f150)) {
                 o->f150 = 0;
                 o->state++;
             }

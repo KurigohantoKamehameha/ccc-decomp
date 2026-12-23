@@ -8,9 +8,9 @@ struct Layer { int f0; int step; char p8[0x7C]; int num; Item *items; };
 extern "C" {
 void RenderTask_Clear(Item *);
 float func_08988F74(float);
-void func_0893B920(Layer *, Item *);
+void TextTask_Update(Layer *, Item *);
 void RenderTask_BuildMatrix(Layer *, int, Item *, void *);
-void func_0893C494(Layer *, Item *);
+void MobTask_Update(Layer *, Item *);
 void RenderTask_UpdateAll(Layer *);
 }
 #define LERPC(k, A, B) c->cur.k = c->A.k + (c->B.k - c->A.k) / (float)total * c->time;
@@ -149,7 +149,7 @@ void RenderTask_UpdateAll(Layer *o) {
         switch (e->type & 0xFFFF) {
         case 9:
         case 0x1B:
-            func_0893B920(o, e);
+            TextTask_Update(o, e);
             break;
         case 8:
             e->flags |= 2;
@@ -165,7 +165,7 @@ void RenderTask_UpdateAll(Layer *o) {
         case 18:
         case 21:
         case 29:
-            func_0893C494(o, e);
+            MobTask_Update(o, e);
             break;
         }
     }

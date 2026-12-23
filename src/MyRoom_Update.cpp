@@ -10,7 +10,7 @@ struct Names { const char *n[3]; };
 extern "C" {
 extern const char D_089BCD98[1], D_089BCDA0[1], D_089BCDA8[1], D_089BD0C8[1];
 extern Names D_089BCF78[6];
-int func_089585AC(void);
+int Backlog_IsOpen(void);
 void MyRoom_CallState(void *, Obj *);
 int MyRoom_IsState(void *, const char *);
 void func_088B7218(void *, const char *, const V *);
@@ -42,7 +42,7 @@ template <int N> inline void ShowList(Obj *o, List<N> &l) {
 }
 void MyRoom_Update(Obj *o)
 {
-    if (!func_089585AC()) MyRoom_CallState(o->seq, o);
+    if (!Backlog_IsOpen()) MyRoom_CallState(o->seq, o);
     Off off = o->off;
     if (MyRoom_IsState(o->seq, D_089BCD98) || MyRoom_IsState(o->seq, D_089BCDA0) || MyRoom_IsState(o->seq, D_089BCDA8)) {
         if (o->f5E5 == 1) {

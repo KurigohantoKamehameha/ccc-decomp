@@ -12,7 +12,7 @@ int sprintf(char *, const char *, ...);
 int func_088F7EEC(const char *, int);
 void func_088F8384(int, int, int);
 void *ObjFile_FindDataByName(const char *, int, int);
-void func_089565E8(void *, int, int);
+void EffectSystem_AddPack(void *, int, int);
 void LayoutRes_Load(const char *, int, bool);
 void ResTable_Add(const char *, int);
 void TexBank_Load(const char *, int, int);
@@ -46,7 +46,7 @@ int func_08840AE0(Battle *b)
         sprintf(buf, D_089B09EC, Chara_GetSlot(id));
         void *p = b->f12F0 = ObjFile_FindDataByName(buf, 0, 0);
         if (p)
-            func_089565E8(p, 0, 0);
+            EffectSystem_AddPack(p, 0, 0);
         if (b->f18 == 0x12 || b->f18 == 0x21) {
             sprintf(buf, D_089B0A08, Chara_GetSlot(id));
             LayoutRes_Load(buf, 0x7D9, 1);

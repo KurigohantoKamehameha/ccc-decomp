@@ -12,8 +12,8 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 s32 Poem_GetTextId(void *);
-M2C_UNK func_089564D0(u8);
-M2C_UNK func_0895668C(s32);
+M2C_UNK EffectSystem_Close(u8);
+M2C_UNK EffectSystem_RemovePack(s32);
 extern s32 g_Sound;
 
 void Poem_Unload(void *arg0) {
@@ -31,12 +31,12 @@ void Poem_Unload(void *arg0) {
     temp_a0 = M2C_FIELD(arg0, u8 *, 0x169);
     var_s1 = 1;
     if (temp_a0 != 0) {
-        func_089564D0(temp_a0);
+        EffectSystem_Close(temp_a0);
         var_s1 = 1;
     }
     var_s0 = ((void *)((s8 *)arg0 + 4));
     do {
-        func_0895668C(M2C_FIELD(var_s0, s32 *, 0x148));
+        EffectSystem_RemovePack(M2C_FIELD(var_s0, s32 *, 0x148));
         File_Free(M2C_FIELD(var_s0, s32 *, 0x148));
         M2C_FIELD(var_s0, s32 *, 0x148) = 0;
         var_s1 -= 1;

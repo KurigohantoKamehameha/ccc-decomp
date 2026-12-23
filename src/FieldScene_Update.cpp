@@ -70,7 +70,7 @@ void GameState_Set(int);
 int DungeonMenu_Show(void);
 int Select_Show(void);
 void Field_ShowObjective(void);
-void func_0895857C(void);
+void Backlog_OpenCurrent(void);
 void FieldObj_DeleteByFlags(int);
 void DungeonHud_ClearLog(void);
 void *func_088939A8(void);
@@ -169,7 +169,7 @@ void FieldScene_Update(Field *s) {
             if (g_GameState.mode) return;
             if (g_Pad.B() & !s->Is80()) {
                 unsigned int f = g_GameState.flags;
-                if (!(f & 0x100000) && !(f & 0x40200)) func_0895857C();
+                if (!(f & 0x100000) && !(f & 0x40200)) Backlog_OpenCurrent();
             }
         }
         {

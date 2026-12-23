@@ -25,7 +25,7 @@ struct Obj211 {
     int f164;
 };
 extern struct Global211 D_08B5D290;
-void func_08954C50(struct Obj211 *, struct Mtx4 *);
+void Effect_SetMatrix(struct Obj211 *, struct Mtx4 *);
 void FieldObj_ApplySpawnParams(struct Obj211 *a0) {
     struct Vec3W z;
     struct Mtx4 m;
@@ -35,7 +35,7 @@ void FieldObj_ApplySpawnParams(struct Obj211 *a0) {
         D_08B5D290.f30 = z;
         D_08B5D290.f1C &= ~1;
     } else if (D_08B5D290.f1C & 2) {
-        func_08954C50(a0, &D_08B5D290.f40);
+        Effect_SetMatrix(a0, &D_08B5D290.f40);
         D_08B5D290.f40 = m;
         D_08B5D290.f1C &= ~2;
     }

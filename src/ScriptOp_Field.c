@@ -13,8 +13,8 @@ unsigned int strlen(const char *s);
 void *Actor_FindByKind(int k);
 void Field_SetArea(int a);
 void Field_RequestArea(int a, int b);
-void *func_08957470(void);
-void func_0895748C(void *a);
+void *GameFlow_Get(void);
+void GameFlow_RequestNext(void *a);
 void BgField_CheckTraps(int a);
 void func_0882BB00(void *a);
 void FieldScene_ResetCamera(Field *f);
@@ -55,7 +55,7 @@ void BgField_SetTrapsEnabled(BgField *b, unsigned char a);
 void BgField_StartBrighten(BgField *b, int a);
 void BgField_StartDarken(BgField *b, int a);
 void Field_ClearFlag(int a);
-void *func_089566C4(int a, int b);
+void *EffectSystem_Create(int a, int b);
 void FieldEffect_Add(void *a);
 void Area_SpawnEffect(int a);
 void Field_ReleaseMapResources(void);
@@ -99,7 +99,7 @@ int *ScriptOp_Field(Script *s)
         s->pc += 1;
         break;
     case 4:
-        func_0895748C(func_08957470());
+        GameFlow_RequestNext(GameFlow_Get());
         s->pc += 2;
         break;
     case 5:
@@ -381,7 +381,7 @@ int *ScriptOp_Field(Script *s)
         break;
     }
     case 48:
-        FieldEffect_Add(func_089566C4(0x22C300B, 1));
+        FieldEffect_Add(EffectSystem_Create(0x22C300B, 1));
         s->pc += 1;
         break;
     case 49:

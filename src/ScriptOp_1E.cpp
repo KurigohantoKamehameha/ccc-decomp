@@ -50,20 +50,20 @@ inline void Normalize(Vec3WA &o, const Vec3WA &v) { Vec r; Vfpu_Vec3Normalize(&r
 inline void Scale3(Vec3WA &o, const Vec3WA &v, float f) { Vec r; Vfpu_Vec3Scale(&r, &v, f); o.x = r.x; o.y = r.y; o.z = r.z; }
 inline Vec3WA Scaled(const Vec3WA &v, float f) { Vec r; Vfpu_Vec3Scale(&r, &v, f); Vec3WA o; o.x = r.x; o.y = r.y; o.z = r.z; return o; }
 inline void Add3(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; const Vec3WA *pb = &b; Vfpu_Vec3Add(&r, &a, pb); o.x = r.x; o.y = r.y; o.z = r.z; }
-extern "C" void func_0895680C(void);
-extern "C" void func_089568C0(unsigned char a);
+extern "C" void EffectSystem_ResetEffects(void);
+extern "C" void EffectSystem_SetPaused(unsigned char a);
 extern "C" void FieldEffect_Add(void);
-extern "C" Task *func_08956708(int id, int a, void (*cb)(void));
+extern "C" Task *EffectSystem_CreateWithCallback(int id, int a, void (*cb)(void));
 extern "C" void FieldObj_ApplySpawnParams(Task *t);
 extern "C" int FieldObj_CreateWithTarget(int a, int b, int *pc);
-extern "C" void func_089502C4(int a);
+extern "C" void ScreenBreak_Start(int a);
 extern "C" void *Actor_FindByName(int *name);
 extern "C" void FieldEffect_FollowActorAlways(void);
 extern "C" void FieldEffect_FollowActor(void);
 extern "C" void FieldEffect_FollowObj(void);
 extern "C" void func_0896D128(void);
-extern "C" void func_0894E438(void);
-extern "C" void func_08954C00(void *a);
+extern "C" void ScreenBreak_FadeOut(void);
+extern "C" void Effect_Delete(void *a);
 extern "C" void FieldEffect_DeleteById(int a);
 extern "C" void FieldEffect_DeleteFirstById(int a);
 extern "C" void func_0896D2BC(int a, float f);
@@ -80,8 +80,8 @@ extern "C" float func_08988E4C(float f);
 extern "C" Obj *FieldObj_FindByName(int *pc, int a);
 extern "C" Mdl *func_0895B300(int a);
 extern "C" Mdl *func_0895B31C(int a);
-extern "C" void func_08954C44(Mdl *m);
-extern "C" void func_08954BE4(Mdl *m);
+extern "C" void Effect_RequestEnd(Mdl *m);
+extern "C" void Effect_ClearTracksOf(Mdl *m);
 extern "C" void FieldEffect_DeleteFirstByActor(int *name, int a);
 #define C D_08B5D290
 #define F(k) (((float *)s->pc)[k])
@@ -95,18 +95,18 @@ extern "C" int *ScriptOp_1E(Script *s)
     int *pc = s->pc;
     switch ((pc[0] >> 8) & 0xFF) {
     case 2:
-        func_0895680C();
+        EffectSystem_ResetEffects();
         s->pc += 1;
         break;
     case 3:
         s->pc = Script_ReadOpOperand(s, pc, &a);
-        func_089568C0(*a != 0);
+        EffectSystem_SetPaused(*a != 0);
         break;
     case 4: {
         Task *t;
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        t = func_08956708(*a << 24 | *b << 12 | *c, 1, FieldEffect_Add);
+        t = EffectSystem_CreateWithCallback(*a << 24 | *b << 12 | *c, 1, FieldEffect_Add);
         if (t) {
             FieldObj_ApplySpawnParams(t);
         }
@@ -125,7 +125,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         break;
     }
     case 6:
-        func_089502C4(0);
+        ScreenBreak_Start(0);
         s->pc += 1;
         break;
     case 7: {
@@ -137,7 +137,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res2 = 0;
         ac = Actor_FindByName(s->pc);
         if (ac) {
-            Task *t = func_08956708(*a, 1, FieldEffect_Add);
+            Task *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
                 FieldObj_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
@@ -166,7 +166,7 @@ extern "C" int *ScriptOp_1E(Script *s)
             if (C.player) ac = C.player->f934;
         } else ac = C.player;
         if (ac) {
-            Task *t = func_08956708(*a, 1, FieldEffect_Add);
+            Task *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
                 FieldObj_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
@@ -193,7 +193,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         break;
     }
     case 10:
-        func_0894E438();
+        ScreenBreak_FadeOut();
         s->pc += 1;
         break;
     case 11:
@@ -201,7 +201,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (C.obj) {
-            Task *t = func_08956708(*a, 1, FieldEffect_Add);
+            Task *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
                 Obj *o;
                 FieldObj_ApplySpawnParams(t);
@@ -215,12 +215,12 @@ extern "C" int *ScriptOp_1E(Script *s)
         break;
     case 12:
         s->pc = Script_ReadOpOperand(s, pc, &a);
-        if ((void *)*a) func_08954C00((void *)*a);
+        if ((void *)*a) Effect_Delete((void *)*a);
         break;
     case 13: {
         Task *t;
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        t = func_08956708(*a, 1, FieldEffect_Add);
+        t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
         if (t) {
             FieldObj_ApplySpawnParams(t);
             int *x = b;
@@ -236,7 +236,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (C.player) {
-            Task *t = func_08956708(*a, 1, FieldEffect_Add);
+            Task *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
                 FieldObj_ApplySpawnParams(t);
             }
@@ -585,7 +585,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         } else {
             m = func_0895B300(id);
         }
-        if (m) func_08954C44(m);
+        if (m) Effect_RequestEnd(m);
         s->pc += 3;
         break;
     }
@@ -650,7 +650,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         } else {
             m = func_0895B300(id);
         }
-        if (m) func_08954BE4(m);
+        if (m) Effect_ClearTracksOf(m);
         s->pc += 2;
         break;
     }
