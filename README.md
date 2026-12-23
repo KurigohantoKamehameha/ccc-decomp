@@ -106,6 +106,8 @@ the translation, and reading the code. `docs/ENGINE.md` describes what the names
 Avoid "alloc" in names: SNC gives any function whose name contains it allocator semantics, which
 changes its callers' code.
 
+`docs/NAMING.md` splits the remaining naming and shared-type work into ranges.
+
 ## Running the permuter (Linux, or WSL on Windows)
 
 ```

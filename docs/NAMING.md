@@ -1,0 +1,70 @@
+# Naming and shared types: who does what
+
+The game code is split at 0x088BD700, where the 2D layout framework ends and the dungeon UI begins. Half of the
+code is on each side. "Unnamed fields" counts names such as `f1C`, once per file that uses them.
+
+## Range A: 0x08804000-0x088BD700 (KurigohantoKamehameha)
+
+| Packet | Range (end not included) | Contents | Unnamed functions | Files with their own structs | Unnamed fields | Status |
+|---|---|---|---|---|---|---|
+| A1 | 08804000-08820C00 | Characters and models | 421 | 268 | 759 | |
+| A2 | 08820C00-08838D00 | Character and parameter tables, battle rules | 301 | 160 | 558 | |
+| A3 | 08838D00-08858000 | Battle | 380 | 204 | 1075 | |
+| A4 | 08858000-08871600 | Battle HUD and battle units | 176 | 132 | 380 | |
+| A5 | 08871600-0888D75C | Menu screens: advice to main menu | 281 | 180 | 454 | |
+| A6 | 0888D75C-088B6300 | Menu screens: mission to status menu | 373 | 272 | 657 | |
+| A7 | 088B6300-088BD700 | 2D layout framework | 218 | 122 | 182 | |
+| | | **Total** | **2150** | **1338** | **4065** | |
+
+## Range B: 0x088BD700-0x089A67AC (lepoissonauchocolat)
+
+| Packet | Range (end not included) | Contents | Unnamed functions | Files with their own structs | Unnamed fields | Status |
+|---|---|---|---|---|---|---|
+| B1 | 088BD700-088D5C00 | Dungeon UI | 234 | 239 | 682 | |
+| B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | |
+| B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | |
+| B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | |
+| B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | |
+| B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | |
+| B7 | 08959000-0896DDD4 | Field and dungeon runtime, game flow | 479 | 208 | 558 | |
+| B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | |
+| | | **Total** | **2646** | **1842** | **3992** | |
+
+Range B skips the libraries (0896DDD4-0899EFF8). B8 is mostly copies of a few templates. The line between B3 and B4 is
+approximate: finish the file you are in.
+
+## Shared types first
+
+Almost everything uses these, so settle them before the packets. Until then, neither side adds new copies.
+
+| Type | Owner |
+|---|---|
+| Vectors and matrices (in progress), `Actor`, `Battle`, `Layout` | A |
+| `Surface`, camera, `Script`, `Task`, lists | B |
+
+## Working rules
+
+1. Write "in progress" in the Status column and push that before starting a packet; write "done" at the end.
+2. The owner of the address names the function, even when the callers are in the other range. If you find out what
+   a function in the other range does, tell its owner.
+3. Pull before every rename batch, keep batches small (about 50 names) and push them the same day. A rename also
+   changes callers in the other range, so long-lived local changes will conflict.
+4. A shared struct belongs to whoever owns the code that creates it. Say so before changing a header the other person
+   uses.
+5. Name only what the code or data proves (strings, asset paths, callers). Leave the rest as `func_...` or `f1C`.
+6. Function names are `Module_Verb`, for example `MainMenu_Release`; fields are camelCase, for example `partCount`.
+
+## Order inside a packet
+
+1. `python3 tools/name_evidence.py --out DIR --module NAME` collects the evidence.
+2. Name the functions: a list of `ADDRESS NAME` lines, then `tools/rename.py LIST` and `tools/split.sh`.
+3. Replace private copies of a struct with one header in `include/game/`, then name its fields.
+4. Name the globals (`D_...`).
+
+## Checks before every push
+
+- `python3 tools/verify_changed.py`, then `python3 tools/build.py` (must print OK). build.py alone does not compile the C.
+- After changing a header, pass every file that includes it, directly or through another header, to `verify_changed.py`.
+- A name can change the compiled code: callee names containing stop, exit, abort, error, fatal, fail or alloc are
+  treated as cold paths, and "alloc" is not allowed at all. The order of local names can matter too. If a match
+  breaks after a rename, pick another name.
