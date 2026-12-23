@@ -40,7 +40,7 @@ Almost everything uses these, so settle them before the packets. Until then, nei
 | Type | Owner |
 |---|---|
 | Vectors and matrices (`game/vec.h`, done in both ranges), `Actor` (in progress), `Battle`, `Layout` | A |
-| `Surface`, camera, `Script`, `Task`, lists | B |
+| `Script` (in progress), `Surface`, camera, `Task`, lists | B |
 
 Vectors: use the types in `include/game/vec.h`. `W` means the last words are integers, and `A` means aligned to 16 bytes, which
 changes the compiled code, so the two are not interchangeable. The aligned types do not exist in the old C++ dialect
