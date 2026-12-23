@@ -3,7 +3,7 @@
 #include "game/script.h"
 typedef struct { char p[0xC]; int fC; int f10; int f14; int f18; } Font;
 typedef struct { char p0[0x1C]; char *text; int f20; Font *font; int f28; int f2C; char tail[480 - 0x30]; } Row;
-int func_0893ADC8(Script *s, int a);
+int Script_VarIndex(Script *s, int a);
 int func_0893B884(Row *r);
 void func_0893B8B4(Row *r, int a);
 void func_0893B8C8(Row *r, int a);
@@ -278,8 +278,8 @@ int *ScriptOp_Motion(Script *s)
     case 64: {
         int i = Script_Arg(s, s->pc[1]);
         float fx, fy;
-        x = func_0893ADC8(s, s->pc[2]);
-        y = func_0893ADC8(s, s->pc[3]);
+        x = Script_VarIndex(s, s->pc[2]);
+        y = Script_VarIndex(s, s->pc[3]);
         DialogBox_DrawFullScreenArrow(s, &((Row *)s->owner->tasks)[i], &fx, &fy);
         s->owner->vars[x] = (int)fx;
         s->owner->vars[y] = (int)fy;

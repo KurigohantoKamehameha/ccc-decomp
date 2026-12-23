@@ -51,9 +51,9 @@ extern "C" AMgr g_ActorMgr;
 extern "C" unsigned int strlen(const char *);
 extern "C" int strcmp(const char *, const char *);
 extern "C" int rand(void);
-extern "C" float func_08934500(Act *, float);
+extern "C" float Actor_GetPathDistance(Act *, float);
 extern "C" int Actor_IsWithinFacingArc(Act *, float);
-extern "C" int func_08934274(Act *, float);
+extern "C" int Actor_IsTargetInView(Act *, float);
 extern "C" void *Actor_FindByKind(int);
 extern "C" void Actor_GetPos(void *, Vec3WA *);
 extern "C" void func_0882A3C8(void *, int);
@@ -127,7 +127,7 @@ extern "C" int *ScriptOp_19(Script *s)
         float *f0;
         float zr;
         s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f0);
-        zr = func_08934500(A, *f0);
+        zr = Actor_GetPathDistance(A, *f0);
         s->res2 = s->res = (int)(100.0f * zr);
         break;
     }
@@ -198,7 +198,7 @@ extern "C" int *ScriptOp_19(Script *s)
         float zr;
         float *f9;
         s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f9);
-        zr = func_08934500(o, *f9);
+        zr = Actor_GetPathDistance(o, *f9);
         s->res = (int)(zr * 100.0f);
         s->res2 = (int)(zr * 100.0f);
         break;
@@ -666,7 +666,7 @@ extern "C" int *ScriptOp_19(Script *s)
     case 14: {
         int zr;
         s->pc = Script_ReadOpOperand(s, s->pc, (int **)&fa);
-        zr = func_08934274(A, *fa);
+        zr = Actor_IsTargetInView(A, *fa);
         s->res2 = s->res = zr;
         break;
     }
@@ -735,7 +735,7 @@ extern "C" int *ScriptOp_19(Script *s)
         break;
     }
     case 22: {
-        float zr = func_08934500(A, A->ai->f4);
+        float zr = Actor_GetPathDistance(A, A->ai->f4);
         s->pc += 1;
         s->res = (int)(100.0f * zr);
         s->res2 = (int)(zr * 100.0f);
@@ -749,7 +749,7 @@ extern "C" int *ScriptOp_19(Script *s)
         break;
     }
     case 24: {
-        float zr = func_08934500(A, A->ai->fC);
+        float zr = Actor_GetPathDistance(A, A->ai->fC);
         s->pc = s->pc + 1;
         s->res = (int)(zr * 100.0f);
         s->res2 = (int)(100.0f * zr);
@@ -777,13 +777,13 @@ extern "C" int *ScriptOp_19(Script *s)
         break;
     case 26: {
         float zr;
-        zr = func_08934500(A, A->ai->f18);
+        zr = Actor_GetPathDistance(A, A->ai->f18);
         s->pc += 1;
         s->res2 = s->res = (int)(zr * 100.0f);
         break;
     }
     case 27:
-        s->res2 = (func_08934500(A, A->f50 + 0.1f) < A->f50 + 0.1f) ? (s->res = 1) : (s->res = 0);
+        s->res2 = (Actor_GetPathDistance(A, A->f50 + 0.1f) < A->f50 + 0.1f) ? (s->res = 1) : (s->res = 0);
         s->pc = s->pc + 1;
         break;
     case 28:
@@ -863,7 +863,7 @@ extern "C" int *ScriptOp_19(Script *s)
     case 40: {
         float v;
         v = A->ai->f3C;
-        s->res2 = (v != 0.0f && func_08934500(A, v) < A->ai->f3C) ? (s->res = 1) : (s->res = 0);
+        s->res2 = (v != 0.0f && Actor_GetPathDistance(A, v) < A->ai->f3C) ? (s->res = 1) : (s->res = 0);
         s->pc += 1;
         break;
     }

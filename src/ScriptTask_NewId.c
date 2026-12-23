@@ -1,0 +1,14 @@
+extern int D_08A2A250;
+int ScriptTask_FindById(int);
+int ScriptTask_NewId(void)
+{
+    int id;
+    while (ScriptTask_FindById(D_08A2A250)) {
+        D_08A2A250++;
+        if (D_08A2A250 == 0x100) D_08A2A250 = 0;
+    }
+    id = D_08A2A250;
+    D_08A2A250++;
+    if (D_08A2A250 == 0x100) D_08A2A250 = 0;
+    return id;
+}

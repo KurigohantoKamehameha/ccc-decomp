@@ -78,7 +78,7 @@ void func_08893A0C(void *);
 void func_0884C75C(void *);
 void func_08969034(Field *, int, int);
 void func_08967CB0(Field *);
-void func_0891FF2C(void *);
+void RenderTask_UpdateAll(void *);
 void func_08966F20(void);
 void FieldScene_Unload(Field *);
 void Field_ReleaseSubMapPak(void);
@@ -191,7 +191,7 @@ void func_08968A94(Field *s) {
                 func_08967CB0(s);
                 if (!Event_Get()) {
                     if (g_GameState.mode == 0) Script_Update((Script *)s->script, 0);
-                    func_0891FF2C(s->script);
+                    RenderTask_UpdateAll(s->script);
                 }
             }
         }

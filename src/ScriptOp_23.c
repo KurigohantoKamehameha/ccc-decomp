@@ -2,7 +2,7 @@
 #include "game/script.h"
 typedef struct { float a; float b0; float b; float b1; unsigned int flags; char q[8]; } Cell;
 typedef struct { unsigned int f0; char pad[0xE8 - 4]; Cell c[8]; char tail[480 - 0xE8 - 8 * 28]; } Row;
-void func_0891BF8C(Script *s, int a, int b, int c, int d, int mode);
+void RenderTask_AnimateRot(Script *s, int a, int b, int c, int d, int mode);
 int *ScriptOp_23(Script *s)
 {
     int *pc = s->pc;
@@ -36,7 +36,7 @@ int *ScriptOp_23(Script *s)
         int b = Script_Arg(s, s->pc[2]);
         int c = Script_Arg(s, s->pc[3]);
         int d = Script_Arg(s, s->pc[4]);
-        func_0891BF8C(s, a, b, c, d, 1);
+        RenderTask_AnimateRot(s, a, b, c, d, 1);
         pc = s->pc + 5;
         s->pc = pc;
         break;
@@ -46,7 +46,7 @@ int *ScriptOp_23(Script *s)
         int b = Script_Arg(s, s->pc[2]);
         int c = Script_Arg(s, s->pc[3]);
         int d = Script_Arg(s, s->pc[4]);
-        func_0891BF8C(s, a, b, c, d, 2);
+        RenderTask_AnimateRot(s, a, b, c, d, 2);
         pc = s->pc + 5;
         s->pc = pc;
         break;
@@ -56,7 +56,7 @@ int *ScriptOp_23(Script *s)
         int b = Script_Arg(s, s->pc[2]);
         int c = Script_Arg(s, s->pc[3]);
         int d = Script_Arg(s, s->pc[4]);
-        func_0891BF8C(s, a, b, c, d, 3);
+        RenderTask_AnimateRot(s, a, b, c, d, 3);
         pc = s->pc + 5;
         s->pc = pc;
         break;

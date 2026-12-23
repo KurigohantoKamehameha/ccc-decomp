@@ -19,7 +19,7 @@ typedef struct {
 } Track;
 extern Track *func_088FABD4(Obj *, int, Key **, Key **);
 extern float func_089991EC(float);
-extern void func_0891A0B0(float *, float, float, float);
+extern void Math_Lerp(float *, float, float, float);
 void func_088FACA0(Obj *a0, int a1, unsigned int *dst, float time) {
     float rgba[4];
     Key *k0;
@@ -40,17 +40,17 @@ void func_088FACA0(Obj *a0, int a1, unsigned int *dst, float time) {
     }
     if (tr->f28) {
         if (k0->f04 != k1->f04) {
-            func_0891A0B0(&rgba[1], k0->f04, k1->f04, t);
+            Math_Lerp(&rgba[1], k0->f04, k1->f04, t);
         } else {
             rgba[1] = k0->f04;
         }
         if (k0->f08 != k1->f08) {
-            func_0891A0B0(&rgba[2], k0->f08, k1->f08, t);
+            Math_Lerp(&rgba[2], k0->f08, k1->f08, t);
         } else {
             rgba[2] = k0->f08;
         }
         if (k0->f0C != k1->f0C) {
-            func_0891A0B0(&rgba[3], k0->f0C, k1->f0C, t);
+            Math_Lerp(&rgba[3], k0->f0C, k1->f0C, t);
         } else {
             rgba[3] = k0->f0C;
         }
@@ -61,7 +61,7 @@ void func_088FACA0(Obj *a0, int a1, unsigned int *dst, float time) {
     }
     if (tr->f29) {
         if (k0->f10 != k1->f10) {
-            func_0891A0B0(&rgba[0], k0->f10, k1->f10, t);
+            Math_Lerp(&rgba[0], k0->f10, k1->f10, t);
         } else {
             rgba[0] = k0->f10;
         }

@@ -17,7 +17,7 @@ void Event_LoadFiles(void *);
 void func_088D9800(S *);
 void func_088D9388(S *);
 Script *func_0896852C(void);
-void func_0891FF2C(Script *);
+void RenderTask_UpdateAll(Script *);
 void func_088D68B0(void *);
 void func_0895B23C(void);
 void func_088D93D0(S *);
@@ -54,7 +54,7 @@ void Event_Update(S *s)
                 if (s->skip && (i == 12 || i == 20)) continue;
                 Script_UpdateSub(t, i);
             }
-            func_0891FF2C(t);
+            RenderTask_UpdateAll(t);
         }
         if (!s->pc) s->st = 6;
         break;

@@ -1,10 +1,10 @@
 #include "game/funcs.h"
 #include "game/script.h"
-int func_0893ADC8(Script *s, int a);
+int Script_VarIndex(Script *s, int a);
 int *ScriptOp_Vars(Script *s)
 {
     int v = Script_Arg(s, s->pc[1]);
-    int idx = func_0893ADC8(s, s->pc[2]);
+    int idx = Script_VarIndex(s, s->pc[2]);
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0:
         s->owner->vars[idx] = v;

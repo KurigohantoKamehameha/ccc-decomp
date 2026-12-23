@@ -2,7 +2,7 @@
 #include "game/script.h"
 typedef struct { float f; char p[12]; unsigned int flags; char q[8]; } Cell;
 typedef struct { unsigned int f0; char pad[0x90]; Cell c[11]; char tail[480 - 0x94 - 11 * 28]; } Row;
-void func_0891BEAC(Script *s, int a, int b, int c, int d, int e, int mode);
+void RenderTask_AnimateScale(Script *s, int a, int b, int c, int d, int e, int mode);
 int *ScriptOp_22(Script *s)
 {
     int *pc = s->pc;
@@ -25,7 +25,7 @@ int *ScriptOp_22(Script *s)
         int c = Script_Arg(s, s->pc[3]);
         int d = Script_Arg(s, s->pc[4]);
         int e = Script_Arg(s, s->pc[5]);
-        func_0891BEAC(s, a, b, c, d, e, 0);
+        RenderTask_AnimateScale(s, a, b, c, d, e, 0);
         pc = s->pc + 6;
         s->pc = pc;
         break;
@@ -36,7 +36,7 @@ int *ScriptOp_22(Script *s)
         int c = Script_Arg(s, s->pc[3]);
         int d = Script_Arg(s, s->pc[4]);
         int e = Script_Arg(s, s->pc[5]);
-        func_0891BEAC(s, a, b, c, d, e, 1);
+        RenderTask_AnimateScale(s, a, b, c, d, e, 1);
         pc = s->pc + 6;
         s->pc = pc;
         break;
@@ -47,7 +47,7 @@ int *ScriptOp_22(Script *s)
         int c = Script_Arg(s, s->pc[3]);
         int d = Script_Arg(s, s->pc[4]);
         int e = Script_Arg(s, s->pc[5]);
-        func_0891BEAC(s, a, b, c, d, e, 2);
+        RenderTask_AnimateScale(s, a, b, c, d, e, 2);
         pc = s->pc + 6;
         s->pc = pc;
         break;

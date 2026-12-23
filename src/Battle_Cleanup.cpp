@@ -9,7 +9,7 @@ void func_08858F5C(void *, int);
 void BattleMenu_Dtor(int, int);
 void Sound_StopVoice(int, int, int);
 void func_08840294(BattleUnit *, int);
-void func_0893A76C(int, int);
+void Script_Dtor(int, int);
 void func_0884EBB0(Battle *);
 void func_0884EB68(Battle *);
 void func_089688B0(void *);
@@ -37,7 +37,7 @@ void Battle_Cleanup(Battle *battle)
         }
     }
     if (battle->fE0) {
-        func_0893A76C(battle->fE0, 3);
+        Script_Dtor(battle->fE0, 3);
         battle->fE0 = 0;
     }
     File_Free(battle->f360);

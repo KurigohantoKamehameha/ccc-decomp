@@ -32,7 +32,7 @@ extern void func_0881EB14(CharacterData *, void *, int);
 extern void func_088F8344(CharacterModel *);
 extern void func_0881EB30(CharacterData *, void *);
 extern void func_088DD8A4(int, int);
-extern void func_0893A9B0(void *);
+extern void Script_Release(void *);
 extern void Actor_Dtor(Actor *, int);
 
 static inline void ReleaseChannels(Actor *actor)
@@ -94,6 +94,6 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
         int channel = actor->f10 + 10;
         if (channel < 32) func_088DD8A4(0, channel);
     }
-    func_0893A9B0(((char *)&actor->script));
+    Script_Release(((char *)&actor->script));
     Actor_Dtor(actor, 3);
 }

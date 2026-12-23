@@ -9,7 +9,7 @@ int func_08813004();
 int func_088130C4();
 int func_088E3BD8();
 int func_088FB1C4();
-int func_0893A76C();
+int Script_Dtor();
 int func_08954C00();
 
 void Actor_Dtor(struct Actor *param_1,unsigned int param_2)
@@ -29,9 +29,9 @@ void Actor_Dtor(struct Actor *param_1,unsigned int param_2)
     func_088130C4((void *)((int)param_1 + 0x620),2);
     func_088FB1C4((void *)((int)param_1 + 0x3f0),2);
     if ((int)param_1 + 0x260 != 0) {
-      func_0893A76C((int)param_1 + 0x260,2);
+      Script_Dtor((int)param_1 + 0x260,2);
     }
-    func_0893A76C((int)param_1 + 0x100,2);
+    Script_Dtor((int)param_1 + 0x100,2);
     if ((param_2 & 1) != 0) {
       Mem_Free(param_1);
     }

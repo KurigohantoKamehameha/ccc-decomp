@@ -11,7 +11,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_0891C164(void *);
+void RenderTask_DrawAll(void *);
 
 void ScriptTask_RunAt(void *arg0) {
     s32 temp_a0;
@@ -21,7 +21,7 @@ void ScriptTask_RunAt(void *arg0) {
     void *temp_s1;
 
     temp_s1 = ((void *)((s8 *)arg0 + 0x50));
-    func_0891C164(temp_s1);
+    RenderTask_DrawAll(temp_s1);
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x60);
     if (temp_a0 != 0) {
         Script_RunAt(temp_s1, temp_a0);

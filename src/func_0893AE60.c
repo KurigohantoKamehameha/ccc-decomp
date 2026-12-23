@@ -21,7 +21,7 @@ typedef struct Mgr {
     char sub[1];
 } Mgr;
 extern char D_08A2D178[];
-extern void func_0893ADE4(void *);
+extern void ListLink_Init(void *);
 extern void *__vec_new(void *, int, int, void *);
 extern void *memset(void *, int, unsigned int);
 Mgr *func_0893AE60(Mgr *m, int count, int nscr, int ntask)
@@ -31,7 +31,7 @@ Mgr *func_0893AE60(Mgr *m, int count, int nscr, int ntask)
     List_Init(m, 0);
     m->vt = D_08A2D178;
     Script_Init(m->script);
-    func_0893ADE4(m->sub);
+    ListLink_Init(m->sub);
     m->cap = 0x100;
     m->nscr = nscr;
     m->scr = __vec_new(0, nscr, sizeof(Scr), Script_Init);

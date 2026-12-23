@@ -8,7 +8,7 @@ void func_088D6014(int param_1,uint param_2);
 void Event_ReleaseAllPaks(char *param_1);
 void func_088D9A74(int param_1,uint param_2);
 void func_088DA618(int param_1,char param_2);
-void func_0893A9B0(uint *param_1);
+void Script_Release(uint *param_1);
 void func_0895B23C(void);
 
 void Event_Close(void)
@@ -22,7 +22,7 @@ void Event_Close(void)
       func_088D6014(*(int *)(g_Event + 0x1c0),3);
       *(undefined4 *)(g_Event + 0x1c0) = 0;
     }
-    func_0893A9B0(g_Event + 0xe0);
+    Script_Release(g_Event + 0xe0);
     func_088D9A74(g_Event,3);
     g_Event = 0;
   }

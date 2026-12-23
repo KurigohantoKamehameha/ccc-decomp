@@ -6,7 +6,7 @@ extern "C" {
 extern int D_089BE7A8[16];
 int sceCtrlReadBufferPositive(Ctrl *, int);
 void func_0890E89C(Pad *);
-void func_0891A150(V *, const V *);
+void Vec3_GetNormalizedXZ(V *, const V *);
 void func_08998A2C(V *, const V *, float);
 }
 static inline bool IsDown(Pad *p, int i) { return p->e[i].state == 0 || p->e[i].state == 1; }
@@ -52,7 +52,7 @@ extern "C" void Pad_Update(Pad *p)
             in.y = 0.0f;
             in.z = fy;
             in.w = 0.0f;
-            func_0891A150(out, &in);
+            Vec3_GetNormalizedXZ(out, &in);
             dir = r;
         } else {
             dir = V(0.0f, 0.0f, 1.0f, 0.0f);

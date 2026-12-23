@@ -7,7 +7,7 @@ struct Layout { LayoutData *data; };
 extern "C" void *g_GameState;
 extern "C" char D_089BCD18[1];
 extern "C" void func_088E6D64(LayoutData *);
-extern "C" void func_0891FF2C(Model *);
+extern "C" void RenderTask_UpdateAll(Model *);
 extern "C" void func_088E48E4(Model *, int, int *, int *);
 extern "C" void MenuIndicator_Update(Layout *);
 extern "C" int Mob_FindPart(Model *, const char *);
@@ -26,7 +26,7 @@ extern "C" void func_088CCA8C(Card *card)
     }
     func_088CD0A8(card);
     func_088E6D64(card->frame.data);
-    func_0891FF2C(card->frame.data->model);
+    RenderTask_UpdateAll(card->frame.data->model);
     func_088E48E4(card->frame.data->model, 0, 0, 0);
     MenuIndicator_Update(&card->layout);
     int part = Mob_FindPart(card->frame.data->model, D_089BCD18);

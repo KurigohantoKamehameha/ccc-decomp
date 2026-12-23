@@ -2,8 +2,8 @@
 #include "game/script.h"
 typedef struct { float a; float b; float x; float y; float z; unsigned int flags; char p[8]; } Cell;
 typedef struct { unsigned int f0; char pad[0x34 - 4]; Cell c[13]; char tail[480 - 0x34 - 13 * 32]; } Row;
-int func_0893ADC8(Script *s, int a);
-void func_0891BDD8(Script *s, int a, int b, int c, int d, int mode);
+int Script_VarIndex(Script *s, int a);
+void RenderTask_AnimatePos(Script *s, int a, int b, int c, int d, int mode);
 int *ScriptOp_21(Script *s)
 {
     switch ((s->pc[0] >> 8) & 0xFF) {
@@ -22,7 +22,7 @@ int *ScriptOp_21(Script *s)
         int b = Script_Arg(s, s->pc[2]);
         int c = Script_Arg(s, s->pc[3]);
         int d = Script_Arg(s, s->pc[4]);
-        func_0891BDD8(s, a, b, c, d, 0);
+        RenderTask_AnimatePos(s, a, b, c, d, 0);
         s->pc += 5;
         break;
     }
@@ -31,7 +31,7 @@ int *ScriptOp_21(Script *s)
         int b = Script_Arg(s, s->pc[2]);
         int c = Script_Arg(s, s->pc[3]);
         int d = Script_Arg(s, s->pc[4]);
-        func_0891BDD8(s, a, b, c, d, 1);
+        RenderTask_AnimatePos(s, a, b, c, d, 1);
         s->pc += 5;
         break;
     }
@@ -40,7 +40,7 @@ int *ScriptOp_21(Script *s)
         int b = Script_Arg(s, s->pc[2]);
         int c = Script_Arg(s, s->pc[3]);
         int d = Script_Arg(s, s->pc[4]);
-        func_0891BDD8(s, a, b, c, d, 2);
+        RenderTask_AnimatePos(s, a, b, c, d, 2);
         s->pc += 5;
         break;
     }
@@ -88,7 +88,7 @@ int *ScriptOp_21(Script *s)
     case 50: {
         int i = Script_Arg(s, s->pc[1]);
         int j = Script_Arg(s, s->pc[2]);
-        int k = func_0893ADC8(s, s->pc[3]);
+        int k = Script_VarIndex(s, s->pc[3]);
         s->owner->vars[k] = (int)((Row *)s->owner->tasks)[i].c[j].b;
         s->pc += 4;
         break;

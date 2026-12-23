@@ -4,7 +4,7 @@ typedef unsigned int undefined4;
 undefined4 MainMenu_GetInstance(void);
 void func_0888B3C0(int param_1);
 void func_088D7D54(undefined4 param_1);
-void func_0891C164(int param_1);
+void RenderTask_DrawAll(int param_1);
 void func_089615D8(void);
 void func_0896771C(int param_1)
 {
@@ -17,7 +17,7 @@ void func_0896771C(int param_1)
     iVar1 = Event_Get();
     if (iVar1 == 0)
     {
-      func_0891C164(param_1 + 0x80);
+      RenderTask_DrawAll(param_1 + 0x80);
       iVar1 = *((int *) (param_1 + 0x4c));
     }
     else

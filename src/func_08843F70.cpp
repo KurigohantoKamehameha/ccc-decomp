@@ -10,7 +10,7 @@ void func_0895668C(File *);
 void File_Free(File *);
 void List_ClearNoFail_0899FE98(List<File *> *);
 void Actor_ShowWeapon(Actor *, int, int);
-void func_0893A76C(void *, int);
+void Script_Dtor(void *, int);
 void func_08841408(S *);
 void func_0883DB0C(void *, int);
 void func_088177A0(Actor *);
@@ -38,7 +38,7 @@ extern "C" void func_08843F70(S *s)
     Actor_ShowWeapon(s->actor, 5, 0);
     Actor_ShowWeapon(s->actor, 6, 0);
     if (s->f1128) {
-        func_0893A76C(s->f1128, 3);
+        Script_Dtor(s->f1128, 3);
         s->f1128 = 0;
     }
     func_08841408(s);

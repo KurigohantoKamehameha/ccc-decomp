@@ -31,7 +31,7 @@ extern void func_088CB924(Obj *);
 extern void func_0890F1EC(Obj *, int);
 extern void func_0896A7FC(void);
 extern void func_088E6D64(Mob *);
-extern void func_0891FF2C(void *);
+extern void RenderTask_UpdateAll(void *);
 extern void func_088E48E4(void *, int, int, int);
 extern void MenuIndicator_Update(void *);
 extern void func_088CC39C(Obj *);
@@ -102,7 +102,7 @@ void Select_Update(Obj *s) {
         break;
     }
     func_088E6D64(s->f4C);
-    func_0891FF2C(s->f4C->f04);
+    RenderTask_UpdateAll(s->f4C->f04);
     func_088E48E4(s->f4C->f04, 0, 0, 0);
     MenuIndicator_Update(s->f50);
     func_088CC39C(s);

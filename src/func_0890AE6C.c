@@ -29,7 +29,7 @@ typedef struct Mat2 {
 void func_0890ADAC(Obj *, int, Key **, Key **, float);
 void Vfpu_Mat4Identity(Mat *);
 float func_089991EC(float);
-void func_0891A0B0(float *, float, float, float);
+void Math_Lerp(float *, float, float, float);
 void func_08998ACC(Mat2 *);
 void sceVfpuMatrix2RotZ(Mat2 *, float, Mat2 *);
 void func_08998AEC(Vec2 *, Mat2 *, Vec2 *);
@@ -57,9 +57,9 @@ int func_0890AE6C(Obj *o, int id, Mat *m, float t) {
             p.y = 0.0f;
             p.z = 0.0f;
             p.w = 1.0f;
-            if (a->rot != 0.0f || b->rot != 0.0f) func_0891A0B0(&rot, a->rot, b->rot, u);
-            if (a->x != 0.0f || b->x != 0.0f) func_0891A0B0(&p.x, a->x, b->x, u);
-            if (a->y != 0.0f || b->y != 0.0f) func_0891A0B0(&p.y, a->y, b->y, u);
+            if (a->rot != 0.0f || b->rot != 0.0f) Math_Lerp(&rot, a->rot, b->rot, u);
+            if (a->x != 0.0f || b->x != 0.0f) Math_Lerp(&p.x, a->x, b->x, u);
+            if (a->y != 0.0f || b->y != 0.0f) Math_Lerp(&p.y, a->y, b->y, u);
             func_08998ACC(&r);
             sceVfpuMatrix2RotZ(&r, rot, &r);
             s.x = p.x;

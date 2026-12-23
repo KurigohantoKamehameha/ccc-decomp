@@ -1,5 +1,5 @@
 #include "game/funcs.h"
 struct T { char p0[0x44]; void *f44; };
 extern "C" char D_08A2D3A0[1];
-extern "C" void func_0893A76C(void *, int);
-extern "C" void FieldScene_Dtor(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2D3A0; func_0893A76C(((char *)t + 0x80), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void Script_Dtor(void *, int);
+extern "C" void FieldScene_Dtor(struct T *t, int f){ if (t) { t->f44 = (void *)D_08A2D3A0; Script_Dtor(((char *)t + 0x80), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }

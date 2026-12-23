@@ -40,7 +40,7 @@ void Field_ReleaseMapResources(void);
 void func_08961344(void);
 void func_08965CE8(void);
 void func_08965D20(void);
-void func_0893A9B0(void *p);
+void Script_Release(void *p);
 void func_088D93D0(void *e);
 void func_08817F70(void);
 void func_08816E0C(void);
@@ -71,7 +71,7 @@ void FieldScene_Unload(Menu *m)
     func_08961344();
     func_08965CE8();
     func_08965D20();
-    func_0893A9B0(m->sub80);
+    Script_Release(m->sub80);
     e = Event_Get();
     if (e != 0)
         func_088D93D0(e);

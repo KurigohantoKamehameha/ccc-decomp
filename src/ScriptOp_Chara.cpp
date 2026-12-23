@@ -14,7 +14,7 @@ extern "C" {
 extern Save g_Save;
 extern GameState g_GameState;
 int func_08820D2C(int *);
-int func_089250B8(int);
+int CharaId_IsServant(int);
 int func_08823EF8(int);
 int func_08821DD8(int);
 Actor *Chara_LoadModel(int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int);
@@ -22,7 +22,7 @@ void *func_08961778(void);
 void func_0880A128(Actor *, V3 *, float);
 Actor *func_0880A468(Actor *, float, float);
 void func_0882AE64(Actor *);
-void func_089250EC(Script *, int, int, int);
+void ScriptOp_SetActorLookTarget(Script *, int, int, int);
 Spawn *func_088F5B60(void *, int);
 void Actor_SetRotY(Actor *, float);
 void func_0899FAD8(V3 *, float, float, float);
@@ -132,9 +132,9 @@ void func_088D90E8(void *, Actor *);
 extern char D_08A1DD78[1];
 extern char D_08A1DD80[1];
 void func_0899FC80(V3 *, V3 *);
-void func_08924FD8(Mat4 *);
-void func_08924FF4(Mat4 *, float);
-void func_08925010(V3 *, Mat4 *, V3 *);
+void Mat4_Identity(Mat4 *);
+void Mat4_RotateY(Mat4 *, float);
+void Vec3_Transform(V3 *, Mat4 *, V3 *);
 void func_0899FB48(V3 *, V3 *, float);
 void func_0899FB8C(V3 *, V3 *, V3 *);
 void func_08807580(int, int, int);
@@ -158,7 +158,7 @@ int func_0880B5B4(Actor *);
 void func_088222E0(void);
 void func_08822360(void);
 void ServantParam_Copy(void *, int, int);
-void func_08925734(int, V3 *, float, float, float, float);
+void Sound_PlaySeAt(int, V3 *, float, float, float, float);
 void func_0882A3C8(Actor *, int);
 void func_08808CC4(Actor *);
 int Chara_GetMaxHp(Actor *);
@@ -182,7 +182,7 @@ void Actor_ShowShape(Actor *, int *, int);
 int func_088270A0(Actor *);
 void func_0881F8C0(void);
 void func_0881F940(void);
-int *func_089250AC(Script *, int);
+int *Script_GetCodeAddr(Script *, int);
 int func_08821E64(int);
 void func_0880B878(Actor *, int);
 void Actor_ShowCheek(Actor *, int);
@@ -294,7 +294,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
         azid = func_08820D2C(s->pc);
-        if (func_089250B8(azid) && g_Save.charaId != azid) {
+        if (CharaId_IsServant(azid) && g_Save.charaId != azid) {
             aaaok = 0;
         }
         if (0 != aaaok) {
@@ -562,10 +562,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 22:
-        func_089250EC(s, 0, 1, 0);
+        ScriptOp_SetActorLookTarget(s, 0, 1, 0);
         break;
     case 23:
-        func_089250EC(s, 1, 1, 0);
+        ScriptOp_SetActorLookTarget(s, 1, 1, 0);
         break;
     case 24: {
         Actor *act = Actor_FindByName((const char *)(pc + 1));
@@ -1024,10 +1024,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 68:
-        func_089250EC(s, 0, 0, 0);
+        ScriptOp_SetActorLookTarget(s, 0, 0, 0);
         break;
     case 69:
-        func_089250EC(s, 1, 0, 0);
+        ScriptOp_SetActorLookTarget(s, 1, 0, 0);
         break;
     case 70: {
         s->pc = Script_ReadOpOperand(s, pc, &a);
@@ -1339,16 +1339,16 @@ extern "C" int *ScriptOp_Chara(Script *s)
         func_0881F828(*a);
         break;
     case 98:
-        func_089250EC(s, 0, 1, 1);
+        ScriptOp_SetActorLookTarget(s, 0, 1, 1);
         break;
     case 99:
-        func_089250EC(s, 1, 1, 1);
+        ScriptOp_SetActorLookTarget(s, 1, 1, 1);
         break;
     case 100:
-        func_089250EC(s, 0, 0, 1);
+        ScriptOp_SetActorLookTarget(s, 0, 0, 1);
         break;
     case 101:
-        func_089250EC(s, 1, 0, 1);
+        ScriptOp_SetActorLookTarget(s, 1, 0, 1);
         break;
     case 102:
         func_08822284();
@@ -1457,7 +1457,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int zzid;
         zzid = func_08820D2C(s->pc);
         int zok = 1;
-        if (func_089250B8(zzid) && g_Save.charaId != zzid) {
+        if (CharaId_IsServant(zzid) && g_Save.charaId != zzid) {
             zok = 0;
         }
         int n = zm;
@@ -1805,7 +1805,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int id = func_08820D2C(s->pc);
         if (!Actor_FindByKind(kind)) {
             int ok = 1;
-            if (func_089250B8(id) && g_Save.charaId != id) ok = 0;
+            if (CharaId_IsServant(id) && g_Save.charaId != id) ok = 0;
             if (ok) {
                 if (m == -1) m = 1;
                 if (q < 1) {
@@ -1942,10 +1942,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
             func_0899FB0C(&rot, func_08809BA8(a1));
             func_0899FAD8(&up, 0.0f, 0.0f, 1.0f);
             func_0899FC80(&up, &tmp);
-            func_08924FD8(&m);
-            func_08924FF4(&m, rot.y);
-            func_08924FF4(&m, (float)zaaaaaang * 3.1415927f / 180.0f);
-            func_08925010(&up, &m, &up);
+            Mat4_Identity(&m);
+            Mat4_RotateY(&m, rot.y);
+            Mat4_RotateY(&m, (float)zaaaaaang * 3.1415927f / 180.0f);
+            Vec3_Transform(&up, &m, &up);
             float distance = 0.84f;
             V3 *result = &res;
             func_0899FB48(&up, &t, -1.0f);
@@ -2114,7 +2114,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             act->f74 = 0;
             V3 tmp;
             V3 *pk_tmp = &tmp;
-            func_08925734(0x3F, func_0899FB0C(&tmp, (V3 *)&act->f350), 5.0f, 24.0f, 1.0f, 0.0f);
+            Sound_PlaySeAt(0x3F, func_0899FB0C(&tmp, (V3 *)&act->f350), 5.0f, 24.0f, 1.0f, 0.0f);
             Actor_SetPosVec(act, (V3 *)&act->f350);
             func_0882A3C8(act, 0);
             func_08808CC4(act);
@@ -2484,7 +2484,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         p += ((n + 3) & ~3) / 4;
         s->pc = p;
         if (actor) {
-            if (!(actor->flags & 0x20)) s->pc = func_089250AC(s, s->pc[1]);
+            if (!(actor->flags & 0x20)) s->pc = Script_GetCodeAddr(s, s->pc[1]);
             else s->pc = s->pc + 2;
         } else {
             s->pc = s->pc + 2;
@@ -2500,7 +2500,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         p += ((n + 3) & ~3) / 4;
         s->pc = p;
         if (actor) {
-            if ((actor->flags & 0x20) != 0) s->pc = func_089250AC(s, s->pc[1]);
+            if ((actor->flags & 0x20) != 0) s->pc = Script_GetCodeAddr(s, s->pc[1]);
             else s->pc = s->pc + 2;
         } else {
             s->pc = s->pc + 2;

@@ -17,7 +17,7 @@ int func_088F420C(const Vec3A *, const Vec3A *, float, float);
 int Shape_ContainsPoint(const Vec3A *, Shape *, const Vec3A *);
 Shape *func_0895BB60(void);
 void func_0895BB44(Shape *);
-void func_0893A8D4(Scr *, int, int);
+void Script_PrepareSubAt(Scr *, int, int);
 void Script_UpdateSub(Scr *, int);
 void func_0882BB00(Me *s)
 {
@@ -74,7 +74,7 @@ void func_0882BB00(Me *s)
                     continue;
                 }
             }
-            func_0893A8D4(scr, 2, q[2]);
+            Script_PrepareSubAt(scr, 2, q[2]);
             Script_UpdateSub(scr, 2);
             func_0895BB44(sh);
         }

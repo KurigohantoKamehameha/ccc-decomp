@@ -1,6 +1,6 @@
 typedef struct { unsigned int flags; char pad[0xC]; char data[0x6B0]; } Entry;
 typedef struct { Entry *entries; void *context; unsigned char initialized; char gap09[0x57]; int id; char gap64[12]; int value; } State;
-extern void func_0891FF2C(void *);
+extern void RenderTask_UpdateAll(void *);
 extern void func_08961D44(void);
 extern void func_088FBEE0(void *);
 extern void func_0895C1C8(void);
@@ -9,7 +9,7 @@ void func_0884AC7C(State *s)
 {
     if (s->context) {
         int i, offset;
-        func_0891FF2C(s->context);
+        RenderTask_UpdateAll(s->context);
         if (!s->initialized)
             func_08961D44();
         i = 0;

@@ -4,7 +4,7 @@ struct Battle { char p[0x54]; int flags; char q[0x88]; int fE0, fE4; char r[0xC]
 extern void *D_08A27468, *g_Sound, *D_08A286B8;
 void func_0885A5BC(int);
 void func_0884EC6C(Battle *);
-void func_0891C164(int);
+void RenderTask_DrawAll(int);
 void func_0882C4F0(void *, int);
 int func_0883CD00(void);
 void func_0895C2A8(bool);
@@ -19,7 +19,7 @@ void func_08850208(Battle *b)
     if (b->fE4 == 5) {
         func_0885A5BC(b->f3E0);
         func_0884EC6C(b);
-        func_0891C164(b->fE0);
+        RenderTask_DrawAll(b->fE0);
         func_0882C4F0(D_08A27468, 0);
         func_0895C2A8(func_0883CD00() == 0);
         int i = 0;

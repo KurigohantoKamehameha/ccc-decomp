@@ -11,14 +11,14 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void * func_0893ADE4(void *);
+void * ListLink_Init(void *);
 extern M2C_UNK D_08A2D178;
 
 void *ScriptTask_Init(void *arg0) {
     List_Init(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2D178;
     Script_Init((Script *)(((void *)((s8 *)arg0 + 0x50))));
-    func_0893ADE4(((void *)((s8 *)arg0 + 0x130)));
+    ListLink_Init(((void *)((s8 *)arg0 + 0x130)));
     M2C_FIELD(arg0, s32 *, 0x48) = 0x100;
     return arg0;
 }

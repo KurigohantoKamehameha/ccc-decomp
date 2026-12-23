@@ -54,8 +54,8 @@ extern "C" void func_0895680C(void);
 extern "C" void func_089568C0(unsigned char a);
 extern "C" void func_0895B1CC(void);
 extern "C" Task *func_08956708(int id, int a, void (*cb)(void));
-extern "C" void func_089211B4(Task *t);
-extern "C" int func_089213E0(int a, int b, int *pc);
+extern "C" void FieldObj_ApplySpawnParams(Task *t);
+extern "C" int FieldObj_CreateWithTarget(int a, int b, int *pc);
 extern "C" void func_089502C4(int a);
 extern "C" void *Actor_FindByName(int *name);
 extern "C" void func_0896CC58(void);
@@ -108,7 +108,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->pc = Script_ReadOperand(s, s->pc, &c);
         t = func_08956708(*a << 24 | *b << 12 | *c, 1, func_0895B1CC);
         if (t) {
-            func_089211B4(t);
+            FieldObj_ApplySpawnParams(t);
         }
         s->res = (int)t;
         s->res2 = (int)t;
@@ -118,7 +118,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         int *p = Script_ReadOpOperand(s, pc, &a);
         int r;
         s->pc = p;
-        r = func_089213E0(*a, 0, p);
+        r = FieldObj_CreateWithTarget(*a, 0, p);
         s->res = r;
         s->res2 = r;
         s->pc += 2;
@@ -139,7 +139,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         if (ac) {
             Task *t = func_08956708(*a, 1, func_0895B1CC);
             if (t) {
-                func_089211B4(t);
+                FieldObj_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
                     t->cb = (void *)func_0896CC58;
                     t->arg = ac;
@@ -168,7 +168,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         if (ac) {
             Task *t = func_08956708(*a, 1, func_0895B1CC);
             if (t) {
-                func_089211B4(t);
+                FieldObj_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
                     t->cb = (void *)func_0896CC58;
                     t->arg = ac;
@@ -186,7 +186,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         int *p = Script_ReadOpOperand(s, pc, &a);
         int r;
         s->pc = p;
-        r = func_089213E0(*a, 1, p);
+        r = FieldObj_CreateWithTarget(*a, 1, p);
         s->res = r;
         s->res2 = r;
         s->pc += 2;
@@ -204,7 +204,7 @@ extern "C" int *ScriptOp_1E(Script *s)
             Task *t = func_08956708(*a, 1, func_0895B1CC);
             if (t) {
                 Obj *o;
-                func_089211B4(t);
+                FieldObj_ApplySpawnParams(t);
                 o = C.obj;
                 t->cb = (void *)func_0896D050;
                 t->arg = o;
@@ -222,7 +222,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         t = func_08956708(*a, 1, func_0895B1CC);
         if (t) {
-            func_089211B4(t);
+            FieldObj_ApplySpawnParams(t);
             int *x = b;
             t->cb = (void *)func_0896D128;
             t->arg = x;
@@ -238,7 +238,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         if (C.player) {
             Task *t = func_08956708(*a, 1, func_0895B1CC);
             if (t) {
-                func_089211B4(t);
+                FieldObj_ApplySpawnParams(t);
             }
             s->res = (int)t;
             s->res2 = (int)t;
@@ -275,7 +275,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         if (C.player) {
             Task *t = func_0895B194(C.player, x, y, z, -1.0f);
             if (t) {
-                func_089211B4(t);
+                FieldObj_ApplySpawnParams(t);
             }
             s->res = (int)t;
             s->res2 = (int)t;

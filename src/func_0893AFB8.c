@@ -7,7 +7,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern int D_08A2D178;
 int func_0890E5BC();
 int func_0890E5E8();
-int func_0893A76C();
+int Script_Dtor();
 
 void func_0893AFB8(int param_1,uint param_2)
 
@@ -23,7 +23,7 @@ void func_0893AFB8(int param_1,uint param_2)
     if (iVar1 != 0) {
       func_0890E5BC(iVar1,0);
     }
-    func_0893A76C(param_1 + 0x50,2);
+    Script_Dtor(param_1 + 0x50,2);
     List_Release(param_1,0);
     if ((param_2 & 1) != 0) {
       Mem_Free(param_1);

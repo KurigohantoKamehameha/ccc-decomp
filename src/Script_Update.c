@@ -2,7 +2,7 @@
 
 typedef int (*OpFn)(Script *);
 extern OpFn g_ScriptOpGroups[256];
-void func_0891FF2C(Script *);
+void RenderTask_UpdateAll(Script *);
 int Script_Update(Script *s, int flag) {
     int i;
     if (s->frameCode) Script_RunAt(s, s->frameCode);
@@ -16,6 +16,6 @@ int Script_Update(Script *s, int flag) {
             if (!g_ScriptOpGroups[*s->subs[i].pc & 0xFF](&s->subs[i])) break;
         }
     }
-    if (flag) func_0891FF2C(s);
+    if (flag) RenderTask_UpdateAll(s);
     return 1;
 }

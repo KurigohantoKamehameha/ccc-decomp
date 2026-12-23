@@ -10,10 +10,10 @@ extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" unsigned int strlen(const char *);
 extern "C" void Mem_FreeHeap3(void *);
 extern "C" int ScriptTask_LoadFile(Task *, int *);
-extern "C" void *func_0893A60C(int);
+extern "C" void *ScriptTask_FindById(int);
 extern "C" void *__vec_new(void *, int, int, void *);
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
-extern "C" void func_0893A76C(Script *, int);
+extern "C" void Script_Dtor(Script *, int);
 #define SKIP_STR(p) do { int *p_ = (p); int n_ = strlen((const char *)p_) + 1; (p) = p_ + ((n_ + 3) & ~3) / 4; } while (0)
 extern "C" int *ScriptOp_Control(Script *s)
 {
@@ -93,7 +93,7 @@ extern "C" int *ScriptOp_Control(Script *s)
     }
     case 9:
         Script_ReadOpOperand(s, s->pc, &a);
-        if (func_0893A60C(*a)) return 0;
+        if (ScriptTask_FindById(*a)) return 0;
         s->pc += 3;
         break;
     case 10: {
@@ -109,7 +109,7 @@ extern "C" int *ScriptOp_Control(Script *s)
     }
     case 11:
         if (s->subs) {
-            __vec_delete(s->subs, -1, sizeof(Script), (void *)func_0893A76C, 1, 0);
+            __vec_delete(s->subs, -1, sizeof(Script), (void *)Script_Dtor, 1, 0);
             s->subs = 0;
             s->subCount = 0;
         }
@@ -173,7 +173,7 @@ extern "C" int *ScriptOp_Control(Script *s)
     }
     case 21:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_0893A76C((Script *)*a, 3);
+        Script_Dtor((Script *)*a, 3);
         break;
     case 22:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);

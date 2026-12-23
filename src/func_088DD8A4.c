@@ -1,7 +1,7 @@
 #include "game/script.h"
 
 extern Script D_08B65670[];
-void func_0893A9B0(Script *);
+void Script_Release(Script *);
 
 void func_088DD8A4(const char *path, int i)
 {
@@ -10,7 +10,7 @@ void func_088DD8A4(const char *path, int i)
         if (!s->file) return;
         Script_PrepareSub(s, ((int *)s->base)[1]);
         Script_Update(s, 0);
-        func_0893A9B0(s);
+        Script_Release(s);
     } else {
         Script_LoadFile(s, path);
         s->exitCode = 0;

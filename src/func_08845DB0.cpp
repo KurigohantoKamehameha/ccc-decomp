@@ -19,7 +19,7 @@ struct ActionUnit {
 
 void func_08841760(SkillUnit *, int);
 int func_08804E48(unsigned, int);
-void func_0893A8D4(void *, int, int);
+void Script_PrepareSubAt(void *, int, int);
 int func_08804890(int, int, int);
 void func_08857ABC(int, const char *, int);
 void func_08849554(BattleUnit *, int, int);
@@ -37,7 +37,7 @@ void func_08845DB0(ActionUnit *unit, Action action)
         int kind = action.kind;
         int item = action.item;
         int index = func_08804E48(kind, item);
-        if (index != -1) func_0893A8D4(unit->script, 0, unit->items[index]);
+        if (index != -1) Script_PrepareSubAt(unit->script, 0, unit->items[index]);
         func_08804890(kind, item, -1);
         char *entry = (char *)Item_Find(kind, item);
         if (entry) {

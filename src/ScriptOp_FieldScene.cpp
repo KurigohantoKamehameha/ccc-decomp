@@ -38,7 +38,7 @@ extern "C" void func_08961B78(char *p);
 extern "C" int func_08961E00(int a);
 extern "C" Actor *Actor_FindByKind(int k);
 extern "C" Actor *Actor_FindByName(int *name);
-extern "C" void func_089253A8(Actor *a, Actor *b, int c, int d, int e, int f, float g);
+extern "C" void Battle_StartFromField(Actor *a, Actor *b, int c, int d, int e, int f, float g);
 extern "C" void Actor_GetPos(Actor *a, Vec3A *p);
 extern "C" void func_08965D04(int a);
 extern "C" void func_08965D3C(int *pc, int a, int b, int c);
@@ -223,7 +223,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         int y = s->pc[4];
         int z = s->pc[5];
         s->pc += 6;
-        func_089253A8(Actor_FindByKind(0), Actor_FindByKind(k), x, 1, y, z, w);
+        Battle_StartFromField(Actor_FindByKind(0), Actor_FindByKind(k), x, 1, y, z, w);
         return 0;
     }
     case 25: {
@@ -402,7 +402,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         Actor *p0;
         s->pc = name;
         p0 = Actor_FindByKind(0);
-        func_089253A8(p0, Actor_FindByName(name), x, 1, y, z, w);
+        Battle_StartFromField(p0, Actor_FindByName(name), x, 1, y, z, w);
         {
             int *p = s->pc;
             int n = strlen((const char *)name) + 1;
@@ -605,7 +605,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         }
         v = s->pc[1];
         s->pc += 1;
-        func_089253A8(a1, a2, 0, 1, 3, v, 0.0f);
+        Battle_StartFromField(a1, a2, 0, 1, 3, v, 0.0f);
         return 0;
     }
     case 88:

@@ -21,7 +21,7 @@ int func_088F420C(const Vec3A *, const Vec3A *, float, float);
 int Shape_ContainsPoint(const Vec3A *, Shape *, const Vec3A *);
 Shape *func_0895BB60(void);
 void func_0895BB44(Shape *);
-void func_0893A8D4(Scr *, int, int);
+void Script_PrepareSubAt(Scr *, int, int);
 void Script_UpdateSub(Scr *, int);
 int *func_0895BCA0(void); void func_0895BAAC(Shape *, int); void func_0895BB14(int);
 Shape *func_0895BAD4(Vec3A *); Obj *func_088DB374(Shape *); int func_0895BAFC(void); void Script_RunAt(Scr *, int); void func_0895BA90(void);
@@ -65,7 +65,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
     if (s->f3E8 != -1 && !force)
     {
         int *r = func_0895BCA0();
-        func_0893A8D4(scr, 1, r[s->f3E8]);
+        Script_PrepareSubAt(scr, 1, r[s->f3E8]);
         Script_UpdateSub(scr, 1);
         s->f3E8 = -1;
         if (func_08805724())
@@ -130,7 +130,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
                     continue;
                 }
             }
-            func_0893A8D4(scr, 2, q[2]);
+            Script_PrepareSubAt(scr, 2, q[2]);
             Script_UpdateSub(scr, 2);
             func_0895BB44(sh);
             continue;
@@ -184,7 +184,7 @@ extern "C" void func_0882B3FC(Me *s, int force)
         {
             Leave();
             func_0895BAAC(best, id);
-            func_0893A8D4(scr, 1, scr->f44[id + 2]);
+            Script_PrepareSubAt(scr, 1, scr->f44[id + 2]);
             Script_UpdateSub(scr, 1);
             if (func_08805724())
             {

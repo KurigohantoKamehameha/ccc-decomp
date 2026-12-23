@@ -21,7 +21,7 @@ struct TurnState {
 extern "C" {
 int func_0884206C(TurnState *, int, Position *);
 void Vfpu_Vec3Sub(Position *, const Position *, const Position *);
-void func_0891A0D0(const Position *, Position *);
+void Vec3_NormalizeXZ(const Position *, Position *);
 float func_08919A54(const Position *);
 
 void func_088443F0(TurnState *state)
@@ -40,7 +40,7 @@ void func_088443F0(TurnState *state)
             delta.x = difference.x;
             delta.y = difference.y;
             delta.z = difference.z;
-            func_0891A0D0(&delta, &direction);
+            Vec3_NormalizeXZ(&delta, &direction);
             state->angle = func_08919A54(&direction);
         }
         if (!state->mode)
