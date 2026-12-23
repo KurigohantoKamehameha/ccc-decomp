@@ -20,7 +20,7 @@ extern "C" void FieldScene_Destroy(void)
     if (D_08A2B620) {
         FieldScene_Unload(D_08A2B620);
         if (D_08A2B620->f78) ScriptTask_Release(D_08A2B620->f78);
-        D_08A2B620->task[52] = 1;
+        D_08A2B620->done = 1;
         D_08A2B620 = 0;
         func_08816D48();
         Backlog_Destroy();
