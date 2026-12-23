@@ -1,8 +1,8 @@
 struct S { float f0, f4, f8, fC; char p[0x1C]; int f2C; };
 extern "C" {
-float func_0890FAD4(float, float);
-float func_0890FBC4(float);
-float func_0890FB48(float, float);
+float Angle_Diff(float, float);
+float Angle_Wrap360(float);
+float Angle_AbsDiff(float, float);
 void func_0880FA18(S *);
 double fabs(double);
 void func_0880FDB0(S *s, int dir, bool wrap, bool keep)
@@ -14,15 +14,15 @@ void func_0880FDB0(S *s, int dir, bool wrap, bool keep)
             if (s->f4 > 0)
                 s->f4 = 0;
         } else {
-            float d = func_0890FAD4(s->fC, s->f0);
+            float d = Angle_Diff(s->fC, s->f0);
             float lim = 60.0f;
             if (d > lim) {
                 if (keep == 1)
                     func_0880FA18(s);
                 else {
-                    float t = func_0890FBC4(s->f0 + s->f4);
+                    float t = Angle_Wrap360(s->f0 + s->f4);
                     float r;
-                    if (func_0890FB48(s->fC, t) < 5.0f)
+                    if (Angle_AbsDiff(s->fC, t) < 5.0f)
                         r = lim;
                     else {
                         r = s->f4;
@@ -32,7 +32,7 @@ void func_0880FDB0(S *s, int dir, bool wrap, bool keep)
                 }
             } else if (wrap) {
                 s->f4 += 5.0f;
-                float r = func_0890FB48(s->fC, s->f0);
+                float r = Angle_AbsDiff(s->fC, s->f0);
                 if (r < fabs(s->f4))
                     s->f4 = r;
             } else
@@ -44,15 +44,15 @@ void func_0880FDB0(S *s, int dir, bool wrap, bool keep)
             if (s->f4 < 0)
                 s->f4 = 0;
         } else {
-            float d = func_0890FAD4(s->fC, s->f0);
+            float d = Angle_Diff(s->fC, s->f0);
             float lim = -60.0f;
             if (d < lim) {
                 if (keep == 1)
                     func_0880FA18(s);
                 else {
-                    float t = func_0890FBC4(s->f0 + s->f4);
+                    float t = Angle_Wrap360(s->f0 + s->f4);
                     float r;
-                    if (func_0890FB48(s->fC, t) < 5.0f)
+                    if (Angle_AbsDiff(s->fC, t) < 5.0f)
                         r = lim;
                     else {
                         r = s->f4;
@@ -62,7 +62,7 @@ void func_0880FDB0(S *s, int dir, bool wrap, bool keep)
                 }
             } else if (wrap) {
                 s->f4 -= 5.0f;
-                float r = func_0890FB48(s->fC, s->f0);
+                float r = Angle_AbsDiff(s->fC, s->f0);
                 if (r < fabs(s->f4))
                     s->f4 = -r;
             } else

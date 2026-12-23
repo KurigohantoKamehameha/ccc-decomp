@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 extern "C" {
 #include "game/pad.h"
-unsigned char func_0890E978(Pad *, int);
+unsigned char Pad_IsFastRepeat(Pad *, int);
 }
 struct Cursor { int cur, top; unsigned char repeat; };
 inline bool Held(Pad *p, int i) { return p->btn[i].pressed == 0 || p->btn[i].pressed == 1; }
@@ -14,7 +14,7 @@ extern "C" int func_088BB928(Cursor *s, int count, int rows, unsigned char *wrap
         int old = s->cur;
         if (!Held(&g_Pad, 2) && !Held(&g_Pad, 4))
             s->repeat = 0;
-        if (func_0890E978(&g_Pad, 2)) {
+        if (Pad_IsFastRepeat(&g_Pad, 2)) {
             s->cur--;
             if (s->cur < 0) {
                 if (s->repeat == 1) {
@@ -37,7 +37,7 @@ extern "C" int func_088BB928(Cursor *s, int count, int rows, unsigned char *wrap
             }
             s->repeat = 1;
             r = 1;
-        } else if (func_0890E978(&g_Pad, 4)) {
+        } else if (Pad_IsFastRepeat(&g_Pad, 4)) {
             s->cur++;
             if (s->cur >= count) {
                 if (s->repeat) {

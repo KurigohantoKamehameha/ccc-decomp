@@ -1,19 +1,19 @@
 extern unsigned char D_08A2B65B;
 extern void *g_Sound;
-void func_08912F08(void *);
-int func_08912D28(void *, int);
+void Sound_SilenceStreams(void *);
+int Sound_IsStreamPlaying(void *, int);
 int sceKernelDelayThread(int);
-void func_0890DA00(void);
+void FileTask_CloseLoader(void);
 int criFs_FinalizeLibrary(void);
 int sceKernelExitGame(void);
 int Game_Exit(void)
 {
     if (D_08A2B65B) {
-        if (g_Sound) func_08912F08(g_Sound);
-        if (func_08912D28(g_Sound, 0) || func_08912D28(g_Sound, 1)) {
-            while (func_08912D28(g_Sound, 0) || func_08912D28(g_Sound, 1)) sceKernelDelayThread(10000);
+        if (g_Sound) Sound_SilenceStreams(g_Sound);
+        if (Sound_IsStreamPlaying(g_Sound, 0) || Sound_IsStreamPlaying(g_Sound, 1)) {
+            while (Sound_IsStreamPlaying(g_Sound, 0) || Sound_IsStreamPlaying(g_Sound, 1)) sceKernelDelayThread(10000);
         }
-        func_0890DA00();
+        FileTask_CloseLoader();
         criFs_FinalizeLibrary();
     }
     sceKernelExitGame();

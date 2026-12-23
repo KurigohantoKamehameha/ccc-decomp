@@ -15,7 +15,7 @@ inline void Mul(V &o, const V &a, float k) { V r; Vfpu_Vec3Scale(&r, &a, k); Cop
 inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 inline float Len(const V &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 
-extern "C" { const Vec3 *Field_GetPoint(int, int *); void Actor_SetPos(Actor *, float, float, float); void Actor_SetRotY(Actor *, float); float Actor_GetYaw(Actor *); float sceVfpuScalarAtan2(float, float); float func_08919A74(float, float); double fabs(double); extern const double D_089A8340; }
+extern "C" { const Vec3 *Field_GetPoint(int, int *); void Actor_SetPos(Actor *, float, float, float); void Actor_SetRotY(Actor *, float); float Actor_GetYaw(Actor *); float sceVfpuScalarAtan2(float, float); float Angle_AbsDiffRad(float, float); double fabs(double); extern const double D_089A8340; }
 extern "C" void func_0880DAB8(Actor *a)
 {
     V p0, p1, dir, d;
@@ -81,7 +81,7 @@ extern "C" void func_0880DAB8(Actor *a)
     if (a->followFlags & 8) {
         float want = sceVfpuScalarAtan2(dir.x, dir.z);
         float yaw = Actor_GetYaw(a);
-        float diff = func_08919A74(want, yaw);
+        float diff = Angle_AbsDiffRad(want, yaw);
         if (fabs(diff) > D_089A8340) {
             if (diff < 0.0f)
                 yaw -= 0.08726646f;

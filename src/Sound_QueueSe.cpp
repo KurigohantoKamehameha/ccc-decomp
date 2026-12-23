@@ -1,0 +1,2 @@
+struct Snd { char pad[0x19C61]; unsigned char b61; char p62[6]; int f68; int f6C; unsigned char b70; char p71[3]; int f74; int f78; int f7C; };
+extern "C" void Sound_QueueSe(Snd* s, int a, int b, unsigned char c, int d, int e, int f){ s->f6C = a; s->f68 = b; s->b70 = c; s->f74 = d; s->f78 = e; s->f7C = f; }

@@ -37,11 +37,11 @@ void sceGuDepthMask(int);
 void sceGuTexFilter(int, int);
 void sceGuTexOffset(float, float);
 void sceGuTexWrap(int, int);
-void func_089065A4(void);
+void ModelClip_UpdatePlanes(void);
 Entry *BgField_PartsBegin(Obj *);
 Entry *BgField_PartsEnd(Obj *);
 void sceGuAmbient(unsigned int);
-void func_08901714(Mdl *);
+void Model_DrawLists(Mdl *);
 void sceGuSetAllStatus(int);
 static inline unsigned int MakeColor(unsigned char a) {
     return ((unsigned int)a << 24) | 0x9B9B9B;
@@ -61,7 +61,7 @@ void BgField_DrawOpaquePartList(Obj *o) {
     sceGuTexOffset(0.0f, 0.0f);
     sceGuTexWrap(0, 0);
     sceGuDisable(0x15, 1);
-    func_089065A4();
+    ModelClip_UpdatePlanes();
     Entry *it = BgField_PartsBegin(o);
     Entry *end = BgField_PartsEnd(o);
     while (it != end) {
@@ -73,7 +73,7 @@ void BgField_DrawOpaquePartList(Obj *o) {
                 h->mdl->setRotY(it->rotY);
                 if (it->alpha < 1.0f) { it++; continue; }
                 sceGuAmbient(MakeColor((unsigned char)(it->alpha * 255.0f)));
-                func_08901714(h->mdl);
+                Model_DrawLists(h->mdl);
             }
         }
         it++;

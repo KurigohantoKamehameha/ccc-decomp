@@ -21,7 +21,7 @@ extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *
 inline float WL(float a) { if (a < -3.1415927f) a += 6.2831855f; return a; }
 inline float Wrap(float a) { if (a > 3.1415927f) a -= 6.2831855f; else a = WL(a); return a; }
 struct Cam { char p00[0x340]; V eye; char p350[0x58]; float lo, hi; };
-extern "C" { float func_08919A0C(V *); float func_08919A54(V *); extern const double D_089B0358; }
+extern "C" { float Vec3_GetPitch(V *); float Vec3_GetYaw(V *); extern const double D_089B0358; }
 inline void Apply(V &v, Mat &m) { Vec4A r, q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&r, &m, &q); if (r.w != 0.0f) { v.x = r.x / r.w; v.y = r.y / r.w; v.z = r.z / r.w; } else { v.x = r.x; v.y = r.y; v.z = r.z; } }
 inline void Sub(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
@@ -44,8 +44,8 @@ extern "C" void func_0882E914(Cam *o, V *out)
     float len = Len(d);
     Nrm(t, d);
     d = t;
-    float rx = func_08919A0C((&d));
-    float a_ry = func_08919A54(&d);
+    float rx = Vec3_GetPitch((&d));
+    float a_ry = Vec3_GetYaw(&d);
     if (a_ry < 0.0f)
         a_ry = D_089B0358 - fabs(a_ry);
     if (a_ry >= hi2)

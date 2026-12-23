@@ -5,13 +5,13 @@ struct Mat { Vec4A x, y, z, w; };
 struct Turn { float f0, f4; int f8; float fC; int limit, frame; float f18, f1C, f20; char p24[8]; };
 struct O { int f0, f4, f8; Turn yaw; char p38[4]; Turn pitch; char p68[0x38]; Vec3WA pos, rot; char pC0[0x110]; float f1D0, f1D4; char p1D8[8]; Vec3WA f1E0; char p1F0[0x20]; float f210, f214; char p218[8]; int mode; char p224[0xC]; float f230; char p234[4]; int flags; unsigned char f23C, f23D; char p23E[3]; unsigned char f241; char p242[0x36]; int kind; };
 extern "C" {
-IMat func_08820760(int); void func_088FCF98(int, int, IMat *); float func_089194FC(IMat *); float func_089195BC(IMat *);
+IMat func_08820760(int); void func_088FCF98(int, int, IMat *); float Mat4_GetPitch(IMat *); float Mat4_GetYaw(IMat *);
 void func_088123FC(O *, const Vec3WA *, const Vec3WA *); void func_08810CDC(O *, float); void Vfpu_Mat4Identity(Mat *);
 void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998BD4(Vec4A *, Mat *, Vec4A *);
 void func_0881178C(int, const Vec3WA *, const Vec3WA *, const Vec3WA *, float *);
-float func_0890FB48(float, float); float func_0890FBC4(float); int func_08810220(Turn *); bool func_0890FBA4(float, float, float);
-float func_0890FAD4(float, float); double fabs(double); extern const double D_089A8560; void func_0880FDB0(Turn *, int, bool, bool); void func_08810150(Turn *, int, bool);
-Vec3 func_0890FD6C(const Vec3 *, float); void func_08810080(Turn *, int, bool); void func_0880FA84(Turn *, int, bool, bool);
+float Angle_AbsDiff(float, float); float Angle_Wrap360(float); int func_08810220(Turn *); bool Angle_IsFar(float, float, float);
+float Angle_Diff(float, float); double fabs(double); extern const double D_089A8560; void func_0880FDB0(Turn *, int, bool, bool); void func_08810150(Turn *, int, bool);
+Vec3 Angle_RotateY(const Vec3 *, float); void func_08810080(Turn *, int, bool); void func_0880FA84(Turn *, int, bool, bool);
 }
 inline float Sq(const Vec3WA &v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
 inline void Fwd(Vec3WA &v) { v.x = 0.0f; v.y = 0.0f; v.z = 1.0f; }
@@ -39,8 +39,8 @@ extern "C" void func_08811D54(O *o, const Vec3WA *pos, const Vec3WA *rot, float 
             m = q;
         } else
             func_088FCF98(o->f4, 2, &m);
-        ang.x = func_089194FC(&m);
-        ang.y = func_089195BC(&m);
+        ang.x = Mat4_GetPitch(&m);
+        ang.y = Mat4_GetYaw(&m);
     }
     func_088123FC(o, pos, &ang);
     func_08810CDC(o, spd);
@@ -67,7 +67,7 @@ extern "C" void func_08811D54(O *o, const Vec3WA *pos, const Vec3WA *rot, float 
         func_0881178C(0, &o->f1E0, pos, rot, &yaw);
     bool en = false, en2;
     if (o->mode != 3) {
-        if (func_0890FB48(o->f1D0, yaw) < 60.0f)
+        if (Angle_AbsDiff(o->f1D0, yaw) < 60.0f)
             en = true;
         else if (o->flags & 4)
             en = true;
@@ -79,7 +79,7 @@ extern "C" void func_08811D54(O *o, const Vec3WA *pos, const Vec3WA *rot, float 
         pitch = o->f1D4 + o->f214;
     else {
         func_0881178C(1, &o->f1E0, pos, rot, &pitch);
-        pitch = func_0890FBC4(pitch);
+        pitch = Angle_Wrap360(pitch);
     }
     if (o->mode != 3) {
         Vec3WA d;
@@ -99,12 +99,12 @@ extern "C" void func_08811D54(O *o, const Vec3WA *pos, const Vec3WA *rot, float 
         }
     }
     if (o->mode != 3) {
-        if (func_0890FBA4(o->yaw.fC, yaw, 1.0f) && en)
+        if (Angle_IsFar(o->yaw.fC, yaw, 1.0f) && en)
             o->yaw.fC = yaw;
     } else
         o->yaw.fC = yaw;
     bool keep = !(o->flags & 4);
-    float dd = func_0890FAD4(func_0890FBC4(o->yaw.f0 + o->yaw.f4), o->yaw.fC);
+    float dd = Angle_Diff(Angle_Wrap360(o->yaw.f0 + o->yaw.f4), o->yaw.fC);
     if (o->mode != 3) {
         if (fabs(dd) > D_089A8560 || !en) {
             bool neg = dd < 0.0f;
@@ -121,10 +121,10 @@ extern "C" void func_08811D54(O *o, const Vec3WA *pos, const Vec3WA *rot, float 
         a.y = 0.0f;
         a.z = -1.0f;
         if (o->mode == 3) {
-            a = func_0890FD6C(&a, o->pitch.f20);
-            b = func_0890FD6C(&a, func_0890FAD4(o->pitch.fC, o->pitch.f20));
+            a = Angle_RotateY(&a, o->pitch.f20);
+            b = Angle_RotateY(&a, Angle_Diff(o->pitch.fC, o->pitch.f20));
         } else {
-            a = func_0890FD6C(&a, o->rot.y);
+            a = Angle_RotateY(&a, o->rot.y);
             b.x = o->f1E0.x - o->pos.x;
             b.y = o->f1E0.y - o->pos.y;
             b.z = o->f1E0.z - o->pos.z;

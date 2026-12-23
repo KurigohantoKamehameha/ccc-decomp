@@ -4,7 +4,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
-int func_0890F1EC();
+int Task_SetEnabled();
 
 void func_08872168(int param_1,undefined4 param_2,undefined4 param_3)
 
@@ -18,6 +18,6 @@ void func_08872168(int param_1,undefined4 param_2,undefined4 param_3)
   *(undefined4 *)(param_1 + 0x58) = param_3;
   uVar1 = Text_Parse(param_2,0xffffffff,0xffffffff,0xffffffff,0xffffffff,0,0,0,0,0,10);
   *(undefined4 *)(param_1 + 0x4c) = uVar1;
-  func_0890F1EC(param_1,1);
+  Task_SetEnabled(param_1,1);
   return;
 }

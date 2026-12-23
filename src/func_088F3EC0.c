@@ -1,6 +1,6 @@
 #include "game/vec.h"
 
-void func_08919E88(Mat4 *, void *);
+void Mat4_Inverse(Mat4 *, void *);
 void func_08998BD4(Vec4 *, Mat4 *, Vec4 *);
 void *memcpy(void *, const void *, unsigned int);
 double sqrt(double);
@@ -14,7 +14,7 @@ float func_088F3EC0(Vec4 *pos, Vec4 *mn, Vec4 *mx, void *obj)
         Mat4 t;
         Vec4 o;
         Vec4 v;
-        func_08919E88(&t, obj);
+        Mat4_Inverse(&t, obj);
         m = t;
         v.x = pos->x;
         v.y = pos->y;

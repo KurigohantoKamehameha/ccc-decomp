@@ -1,12 +1,12 @@
 #include "game/funcs.h"
 extern char g_Pad[1];
-extern int func_0890E9E8(void *, int);
+extern int Pad_IsMenuRepeat(void *, int);
 int func_088BAF50(int *position, int max, int min)
 {
     int result = 0;
     int old = *position;
-    int next = func_0890E9E8(g_Pad, 4);
-    int prev = func_0890E9E8(g_Pad, 2);
+    int next = Pad_IsMenuRepeat(g_Pad, 4);
+    int prev = Pad_IsMenuRepeat(g_Pad, 2);
     if (next) {
         ++*position;
         if (*position > max)

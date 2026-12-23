@@ -4,9 +4,9 @@ struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(float a, 
 struct __attribute__((aligned(16))) M4 { Vec4 x, y, z, w; M4() {} M4(const M4 *p) { if (p) { x = p->x; y = p->y; z = p->z; w = p->w; } } };
 struct Unit { char *f0; Unit *f4; char p8[0x10]; int f18; char *Md() const { return f0 + 0x3F0; } int Id() const { return f18; } char p1C[0x1154]; M4 f1170; };
 extern "C" {
-extern const M4 D_08B64E10; int rand(void); int Chara_GetKind(void *); void func_088FCF98(void *, int, M4 *); void Vec3_NormalizeXZ(const V *, V *); float func_08919A54(const V *);
+extern const M4 D_08B64E10; int rand(void); int Chara_GetKind(void *); void func_088FCF98(void *, int, M4 *); void Vec3_NormalizeXZ(const V *, V *); float Vec3_GetYaw(const V *);
 M4 *sceVfpuMatrix4RotY(M4 *, const M4 *, float); M4 *sceVfpuMatrix4RotX(M4 *, const M4 *, float);
-void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *); float Vfpu_Sqrtf(float); void func_089198DC(V *, const V *, const V *, float);
+void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *); float Vfpu_Sqrtf(float); void Vec3_RotateAxis(V *, const V *, const V *, float);
 }
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } float F() { return (float)Next() * (1.0f / 32768.0f); } };
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -25,7 +25,7 @@ inline void Wx(V &d, const M4 &m) { float x = m.w.x, y = m.w.y, z = m.w.z; d.x =
 inline void PutL(M4 &m, const V &d) { float x = d.x, y = d.y, z = d.z; m.w.x = x; m.w.y = y; m.w.z = z; }
 inline void Put(M4 &m, const V &d) { m.w.x = d.x; m.w.y = d.y; m.w.z = d.z; }
 inline int Bn(int n) { return n + 0xCD; }
-inline void Rp(V *o, const V &a, const V &ax, float g) { func_089198DC(o, &a, &ax, g); }
+inline void Rp(V *o, const V &a, const V &ax, float g) { Vec3_RotateAxis(o, &a, &ax, g); }
 inline void Bone(Unit *u, int b, M4 *m) { func_088FCF98(u->f0 + 0x3F0, b, m); }
 inline void Mh2(V &o, const V &a, float k) { V r; const V *q = &a; k = k * 0.5f; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
 extern "C" M4 func_08846EC0(Unit *u, int kind, V *out)
@@ -40,7 +40,7 @@ if (out) { V z(0.0f, 0.0f, 0.0f); *out = z; }
     case 3: Bone(u, 0x258, &m); fl = 1; break;
     case 4: case 0xB: case 0xC: {
         V t, n, d, p, r;
-        Bone(u, 0, &m); Zx(d, m); V *dp = &d; if (out) { V e; Vec3_NormalizeXZ(&d, &e); out->y = func_08919A54(&e); }
+        Bone(u, 0, &m); Zx(d, m); V *dp = &d; if (out) { V e; Vec3_NormalizeXZ(&d, &e); out->y = Vec3_GetYaw(&e); }
         if (Chara_GetKind(u->f0) != 2) Bone(u, 2, &m); else Bone(u, 0x384, &m);
         int k = u->Id();
         if (k == 0x57 || k == 0x58 || k == 0x59 || k == 0x5A || k == 0x5B) m.w.y += 0.5f;
@@ -77,7 +77,7 @@ if (out) { V z(0.0f, 0.0f, 0.0f); *out = z; }
         break;
     case 7: {
         V t, n, d;
-        Bone(u, 0, &m); Zx(d, m); V *dp = &d; if (out) { V e; Vec3_NormalizeXZ(dp, &e); out->y = func_08919A54(&e); }
+        Bone(u, 0, &m); Zx(d, m); V *dp = &d; if (out) { V e; Vec3_NormalizeXZ(dp, &e); out->y = Vec3_GetYaw(&e); }
         if (Chara_GetKind(u->f0) != 2) Bone(u, 2, &m); else Bone(u, 0x384, &m);
         if (u->Id() == 0x57 || u->Id() == 0x58 || u->Id() == 0x59 || u->Id() == 0x5A || u->Id() == 0x5B) m.w.y += 0.5f;
         float len = u->Id() == 0x72 ? 2.0f : 1.0f;
@@ -95,13 +95,13 @@ if (out) { V z(0.0f, 0.0f, 0.0f); *out = z; }
         float len = Len(d);
         NrmTo(q, d); Mh2(f, q, len); Add(c, b, f); a = c;
         m.w.x = a.x; m.w.y = 0.0f; m.w.z = a.z;
-        if (out) { V e, h; Sub(h, b, a); Vec3_NormalizeXZ(&h, &e); out->y = func_08919A54(&e); }
+        if (out) { V e, h; Sub(h, b, a); Vec3_NormalizeXZ(&h, &e); out->y = Vec3_GetYaw(&e); }
         break; }
     case 9: Bone(u, 8, &m); fl = 1; break;
     case 0xA: Bone(u, 0xC, &m); fl = 1; break;
     case 0xD: case 0xE: case 0xF: case 0x10: {
         V t, n, d;
-        m = u->f1170; Zx(d, m); if (out) { V e; Vec3_NormalizeXZ(&d, &e); out->y = func_08919A54(&e); }
+        m = u->f1170; Zx(d, m); if (out) { V e; Vec3_NormalizeXZ(&d, &e); out->y = Vec3_GetYaw(&e); }
         V p(m.w.x, m.w.y, m.w.z);
         float len = kind == 0xD || kind == 0x10 ? -0.717859983f : -0.752210021f;
         float h = kind == 0xD || kind == 0x10 ? 1.27844f : 1.63084996f;
@@ -116,7 +116,7 @@ if (out) { V z(0.0f, 0.0f, 0.0f); *out = z; }
         break; }
     case 0x11: case 0x12: case 0x13: {
         V t, n, d;
-        m = u->f1170; Zx(d, m); if (out) { V e; Vec3_NormalizeXZ(&d, &e); out->y = func_08919A54(&e); }
+        m = u->f1170; Zx(d, m); if (out) { V e; Vec3_NormalizeXZ(&d, &e); out->y = Vec3_GetYaw(&e); }
         V p(m.w.x, m.w.y, m.w.z);
         float len = 0.0f, h = 0.0f, w = 0.0f;
         if (kind == 0x11) { w = 1.31355f; h = 1.75331998f; len = 28.7700195f; }
@@ -136,7 +136,7 @@ if (out) { V z(0.0f, 0.0f, 0.0f); *out = z; }
     case 0x18: Bone(u, 0x131, &m); fl = 1; break;
     case 0x19: {
         V t, n, q, d;
-        Bone(u, 0, &m); Zx(d, m); if (out) { V e; Vec3_NormalizeXZ(&d, &e); out->y = func_08919A54(&e); }
+        Bone(u, 0, &m); Zx(d, m); if (out) { V e; Vec3_NormalizeXZ(&d, &e); out->y = Vec3_GetYaw(&e); }
         Bone(u, 8, &m); V p(m.w.x, m.w.y, m.w.z);
         Vec3_NormalizeXZ(&d, &n); Mul(t, n, 1.5f); V r = p + t; V *rp = &r;
         Rn g; float a = g.F() * 2.4f + -1.2f; float b = g.F() * 1.7f + -0.5f;
@@ -154,7 +154,7 @@ if (out) { V z(0.0f, 0.0f, 0.0f); *out = z; }
         break; }
     case 0x22: {
         V t, n, d;
-        Bone(u, 0, &m); Zx(d, m); V *dp = &d; if (out) { V e; Vec3_NormalizeXZ(dp, &e); out->y = func_08919A54(&e); }
+        Bone(u, 0, &m); Zx(d, m); V *dp = &d; if (out) { V e; Vec3_NormalizeXZ(dp, &e); out->y = Vec3_GetYaw(&e); }
         if (Chara_GetKind(u->f0) != 2) Bone(u, 2, &m); else Bone(u, 0x384, &m);
         V p(m.w.x, 0.0f, m.w.z);
         Vec3_NormalizeXZ(dp, &n); Mul(t, n, -1.0f); V r = p + t;
@@ -162,6 +162,6 @@ if (out) { V z(0.0f, 0.0f, 0.0f); *out = z; }
         break; }
     case 0x21: break;
     }
-    if (out && fl) { V e, h; Zx(h, m); Vec3_NormalizeXZ(&h, &e); out->y = func_08919A54(&e); }
+    if (out && fl) { V e, h; Zx(h, m); Vec3_NormalizeXZ(&h, &e); out->y = Vec3_GetYaw(&e); }
     return m;
 }

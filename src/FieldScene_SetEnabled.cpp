@@ -18,7 +18,7 @@ extern State g_GameState;
 extern Sv g_Save;
 extern Light *D_08A27468;
 extern char D_08A20358[1], D_08A20364[1], D_08A20370[1], D_08A2037C[1];
-void func_0890F1EC(void *, int);
+void Task_SetEnabled(void *, int);
 void func_08816DDC(int);
 void ScreenFx_SaveOrRestore(int);
 void func_08805710(int);
@@ -42,10 +42,10 @@ int BgField_Get(void);
 void BgField_DeleteGroundEffect(int);
 void FieldScene_SetEnabled(Self *self, unsigned char mode, int skip)
 {
-    func_0890F1EC(self, mode);
+    Task_SetEnabled(self, mode);
     Iter it;
     for (it = Iter(self->list->next); it != Iter(self->list); ++it) {
-        if (it->obj) func_0890F1EC(it->obj, mode);
+        if (it->obj) Task_SetEnabled(it->obj, mode);
     }
     func_08816DDC(mode);
     ScreenFx_SaveOrRestore(mode);

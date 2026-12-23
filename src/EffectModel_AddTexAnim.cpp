@@ -1,11 +1,11 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 extern "C" char D_08A1F760[1];
-extern "C" void func_0890AC1C(void *);
-extern "C" void func_0890B068(void *);
+extern "C" void UvAnimData_Ctor(void *);
+extern "C" void UvAnimData_Relocate(void *);
 extern "C" void func_088FB5A0(void *, void *);
 inline void *operator new(unsigned, void *p){ return p; }
-struct T { T(){ func_0890AC1C(this); } char p[0x1C]; int f1C; int f20; char q[0xC]; };
+struct T { T(){ UvAnimData_Ctor(this); } char p[0x1C]; int f1C; int f20; char q[0xC]; };
 template<class X> struct R { X *p; R() {} R(X *q) : p(q) {} };
 struct S { char p[4]; void *f4; char q[4]; T *fC; };
 extern "C" bool EffectModel_AddTexAnim(S *s, int id, int unused, int *out, bool hi)
@@ -29,7 +29,7 @@ extern "C" bool EffectModel_AddTexAnim(S *s, int id, int unused, int *out, bool 
     }
     if (s->fC && id) {
         s->fC->f1C = id;
-        func_0890B068(s->fC);
+        UvAnimData_Relocate(s->fC);
         s->fC->f20 = 1;
         func_088FB5A0(s->f4, s->fC);
         if (out) *out = s->fC->f20;

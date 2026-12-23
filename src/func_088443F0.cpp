@@ -22,7 +22,7 @@ extern "C" {
 int func_0884206C(TurnState *, int, Position *);
 void Vfpu_Vec3Sub(Position *, const Position *, const Position *);
 void Vec3_NormalizeXZ(const Position *, Position *);
-float func_08919A54(const Position *);
+float Vec3_GetYaw(const Position *);
 
 void func_088443F0(TurnState *state)
 {
@@ -41,7 +41,7 @@ void func_088443F0(TurnState *state)
             delta.y = difference.y;
             delta.z = difference.z;
             Vec3_NormalizeXZ(&delta, &direction);
-            state->angle = func_08919A54(&direction);
+            state->angle = Vec3_GetYaw(&direction);
         }
         if (!state->mode)
             state->target = 0;

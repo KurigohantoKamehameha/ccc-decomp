@@ -6,7 +6,7 @@ struct Fld { char p0[0x74]; int f74; };
 extern "C" {
 extern Save g_Save; extern State g_GameState; extern const char D_089AF430[1], D_089AF438[1];
 float func_08826FE4(Actor *); float func_0882757C(Actor *); Actor *func_08808DFC(Actor *); int func_08821684(void); int FieldObj_CountByFlags(int, int);
-int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *BgField_GetNavigation(void); int func_08918F5C(void *, const Vec3WA *, const Vec3WA *);
+int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *BgField_GetNavigation(void); int NavGrid_GetDistance(void *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *func_08829A90(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
 int func_0882171C(Actor *, int); int func_08805944(void); int DungeonHud_IsTalking(void); int Area_GetFloor(int); int Field_GetFlags(void); int func_0881B9B0(Actor *); int Var_Get(int);
 int func_0896B6E4(void); int func_0896B8A0(void); Fld *Field_Get(void); void Field_SetFlag(int);
@@ -65,7 +65,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     case 0x2E: if (!Flag_Get(v)) return 1; break;
     case 0x2F: { Actor *t = Foe(s);
         if (!t) break;
-        int c = func_08918F5C(BgField_GetNavigation(), &t->position, &s->position);
+        int c = NavGrid_GetDistance(BgField_GetNavigation(), &t->position, &s->position);
         if (c == -1 || c < 4) {
             Vec3WA d; Vec3WA u;
             Sub(u, t->position, s->position);
@@ -76,7 +76,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     }
     case 0x30: { Actor *t = Foe(s);
         if (!t) break;
-        int c = func_08918F5C(BgField_GetNavigation(), &t->position, &s->position);
+        int c = NavGrid_GetDistance(BgField_GetNavigation(), &t->position, &s->position);
         if (c == -1 || c < 4) {
             Vec3WA d; Vec3WA u;
             Sub(u, t->position, s->position);
@@ -162,7 +162,7 @@ extern "C" int func_0881C4E8(Actor *s, int op, int v)
     case 0x6C: if (Var_Get(0) <= v) return 1; break;
     case 0x6D: { Actor *t = Actor_FindByName(D_089AF438);
         if (!t) break; if ((t->stateFlags & 0x4000) || (t->flags & 0x20)) break;
-        int c = func_08918F5C(BgField_GetNavigation(), &t->position, &s->position);
+        int c = NavGrid_GetDistance(BgField_GetNavigation(), &t->position, &s->position);
         if (c == -1 || c < 4) {
             Vec3WA d; Vec3WA u;
             Sub(u, t->position, s->position);

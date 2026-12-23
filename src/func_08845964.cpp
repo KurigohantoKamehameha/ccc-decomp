@@ -16,7 +16,7 @@ void func_08842C6C(S *, int, int, int, void *, void *);
 void func_088673F8(S *, int, void *, void *);
 void func_0883E014(void);
 void func_088FCF98(int *, int, Mat4A *);
-void func_08919E04(Mat4A *, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
+void Mat4_Set(Mat4A *, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
 void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 void func_0883DE94(int, Mat4A *);
 inline float Lerp(const float &a, const float &b, const float &t) { return a + (b - a) * t; }
@@ -98,7 +98,7 @@ void func_08845964(S *s)
             Mat4A m;
             func_088FCF98(&s->f0->m0, 0x3E7, &m);
             Mat4A o;
-            func_08919E04(&o, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10], m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
+            Mat4_Set(&o, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10], m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
             V4 v(10.0f);
             Mat4A q;
             Vfpu_Mat4Identity(&q);

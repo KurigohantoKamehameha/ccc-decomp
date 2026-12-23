@@ -7,7 +7,7 @@ struct M { char _0[0x740]; int f740; char _1[0xA8]; int f7EC; char _2[0xD0]; E8 
 
 struct S { char pad0[0xF0]; int fF0; char padF4[0x10]; int f104[7]; char pad120[0x2C]; int f14C; char pad150[0x6C]; int f1BC; char pad1C0[0x3C]; union { int f1FC; unsigned int u1FC; }; char pad200[0x10]; int f210; char pad214[0x110]; int f324; char pad328[0xB8]; M* f3E0; char pad3E4[0x44]; int f428; int At1(int i) const { return f104[i]; } int At2(int i) const { const int *p = f104; return p[i]; } bool Cu(int i) const { return f1FC == i; } bool Ok() const { return f1FC != -1; } };
 extern "C" { extern Pd g_Pad; extern Snd *g_Sound; int func_08856E04(M *); int func_0884C310(void); void func_08857E9C(M *); int func_08857F2C(M *); void func_0884DF74(S *); void Sound_PlaySeIndex(Snd *, int, bool, void *, int, int);
-void func_08856B94(M *, int, int, int, int); void func_08837088(S *, int *, int *, int); int func_08834DC8(S *, int, int *, int); int func_0890E978(Pd *, int); int func_0884B8E0(int); int func_088343BC(S *, int, int); }
+void func_08856B94(M *, int, int, int, int); void func_08837088(S *, int *, int *, int); int func_08834DC8(S *, int, int *, int); int Pad_IsFastRepeat(Pd *, int); int func_0884B8E0(int); int func_088343BC(S *, int, int); }
 inline bool P3C(const Pd &p) { return p.f3C == 0; }
 inline bool P54(const Pd &p) { return p.f54 == 0; }
 inline void Se(int n, bool c = true) { Sound_PlaySeIndex(g_Sound, n, c, 0, 0x7F, 0x40); }
@@ -71,7 +71,7 @@ extern "C" int func_08836AF4(S *s)
             func_08856B94(s->f3E0, 2, 1, 0, 1);
         }
     }
-    if (ok && func_0890E978(&g_Pad, 0xA) && !s->f3E0->On()) {
+    if (ok && Pad_IsFastRepeat(&g_Pad, 0xA) && !s->f3E0->On()) {
         if (*c < 6) {
             if (*c == 0 && ((Iv *)&((Iv *)s)->v[*c])->v[0x41] == 0) {
                 if (s->f1FC == *c && ((Iv *)s)->v[0x7F] != -1)

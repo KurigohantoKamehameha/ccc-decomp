@@ -3,7 +3,7 @@
 struct __attribute__((aligned(16))) Mtx4 {
     int m[16];
 };
-void func_08919E88(struct Mtx4 *, void *);
+void Mat4_Inverse(struct Mtx4 *, void *);
 void func_08998BD4(struct Vec4A *, struct Mtx4 *, struct Vec4A *);
 int func_088F3CD8(struct Vec3 *a0, struct Vec3 *a1, struct Vec3 *a2, void *a3) {
     struct Mtx4 m2;
@@ -11,7 +11,7 @@ int func_088F3CD8(struct Vec3 *a0, struct Vec3 *a1, struct Vec3 *a2, void *a3) {
     struct Mtx4 m1;
     struct Vec4A r;
     struct Vec4A v;
-    func_08919E88(&m1, a3);
+    Mat4_Inverse(&m1, a3);
     m2 = m1;
     v.x = a0->x;
     v.y = a0->y;

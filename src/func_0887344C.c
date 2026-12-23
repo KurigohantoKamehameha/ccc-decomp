@@ -4,7 +4,7 @@ typedef unsigned int undefined4;
 extern int D_089B4CC8;
 extern int D_08A29A48;
 extern int D_08A2C5E8;
-int func_0890F160();
+int Task_SetPriority();
 int DeadEndState_Ctor();
 int DeadEnd_SetState();
 undefined4 *func_0887344C(undefined4 *param_1, undefined4 param_2, undefined4 param_3)
@@ -24,7 +24,7 @@ undefined4 *func_0887344C(undefined4 *param_1, undefined4 param_2, undefined4 pa
   param_1[0x30] = param_3;
   new_var = D_08A29A48;
   List_PushBack(new_var, (int) param_1);
-  func_0890F160((int) param_1, 7);
+  Task_SetPriority((int) param_1, 7);
   DeadEnd_SetState(param_1 + 0x28, (undefined4 *) (&D_089B4CC8), '\0');
   if (((int) param_1[0x2f]) <= (1 - 1))
   {

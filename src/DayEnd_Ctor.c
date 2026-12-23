@@ -8,7 +8,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 extern int D_089BBBD8;
 extern int D_08A29A48;
 extern int D_08A2CC50;
-void func_0890F160(int param_1,int param_2);
+void Task_SetPriority(int param_1,int param_2);
 undefined4 * DayEndState_Ctor(undefined4 *param_1);
 void DayEnd_SetState(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
@@ -22,7 +22,7 @@ int DayEnd_Ctor(int param_1)
   *(undefined4 *)(param_1 + 200) = 0;
   *(undefined1 *)(param_1 + 0xcc) = 0;
   List_PushBack(D_08A29A48,param_1);
-  func_0890F160(param_1,7);
+  Task_SetPriority(param_1,7);
   DayEnd_SetState(param_1 + 0xb0,&D_089BBBD8,0);
   return param_1;
 }

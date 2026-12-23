@@ -7,8 +7,8 @@ extern int D_08A29A48;
 void MenuIndicator_Init(undefined4 param_1);
 void func_088B81F8(undefined4 param_1, undefined4 param_2);
 void func_088B8848(int *param_1, undefined4 param_2);
-void func_0890F160(int param_1, int param_2);
-void func_0890F1EC(int param_1, undefined1 param_2);
+void Task_SetPriority(int param_1, int param_2);
+void Task_SetEnabled(int param_1, undefined1 param_2);
 void Select_CreateMob(int param_1)
 {
   undefined4 uVar1;
@@ -24,7 +24,7 @@ void Select_CreateMob(int param_1)
   func_088B8848(iVar2, *((undefined4 *) ((*((int *) ((*((int *) ((*((int *) (param_1 + 0x4c))) + 4))) + 0x88))) + 0x10)));
   func_088B81F8(iVar2, *((undefined4 *) ((*((int *) ((*((int *) (param_1 + 0x4c))) + 4))) + 0xd0)));
   List_PushBack(D_08A29A48, param_1);
-  func_0890F160(param_1, 4);
-  func_0890F1EC(param_1, 0);
+  Task_SetPriority(param_1, 4);
+  Task_SetEnabled(param_1, 0);
   return;
 }

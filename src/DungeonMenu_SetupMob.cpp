@@ -11,8 +11,8 @@ void Mob_SetPartFrame(int, int, int);
 void func_088E4ED8(int, int, int, int);
 void func_088BA188(Mob *, const char *, int);
 void List_PushBack(void *, S *);
-void func_0890F160(S *, int);
-void func_0890F1EC(S *, int);
+void Task_SetPriority(S *, int);
+void Task_SetEnabled(S *, int);
 void DungeonMenu_SetupMob(S *s)
 {
     s->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x31, 1), -1, 0, 0);
@@ -31,7 +31,7 @@ void DungeonMenu_SetupMob(S *s)
     func_088BA188(s->mob, D_089BBA8C, 0);
     func_088BA188(s->mob, D_089BBAD4, 0);
     List_PushBack(D_08A29A48, s);
-    func_0890F160(s, 7);
-    func_0890F1EC(s, 0);
+    Task_SetPriority(s, 7);
+    Task_SetEnabled(s, 0);
 }
 }

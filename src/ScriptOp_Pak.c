@@ -4,7 +4,7 @@ extern char D_08A1D950[1];
 extern char D_08A1D95C[1];
 void Pak_Request(int *path, int a, int b, int c, int d);
 int Pak_PendingCount(void);
-void func_0890D438(int a, int b);
+void ObjFile_ReleaseByFlags(int a, int b);
 int func_08805944(void);
 int sprintf(char *buf, const char *fmt, ...);
 void criFs_BeginGroup(char *name, int a);
@@ -39,7 +39,7 @@ int *ScriptOp_Pak(Script *s)
     case 2:
         pc = Script_ReadOpOperands2(s, pc, &a, &b);
         s->pc = pc;
-        func_0890D438(*a, *b);
+        ObjFile_ReleaseByFlags(*a, *b);
         pc = s->pc;
         break;
     case 3:

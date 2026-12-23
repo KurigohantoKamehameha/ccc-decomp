@@ -12,13 +12,13 @@ typedef struct Mgr5F {
     char pad0[8];
     Ent6C0 *arr;
 } Mgr5F;
-float func_089078A0(void *);
+float Motion_GetLength(void *);
 void BgField_SetModelFrame(Mgr5F *m, int idx, int val) {
     Ent6C0 *e = &m->arr[idx];
     if (e != 0 && (e->f0 & 1)) {
         float f = (float)val;
-        if (f >= func_089078A0(e->f90)) {
-            f = func_089078A0(e->f90);
+        if (f >= Motion_GetLength(e->f90)) {
+            f = Motion_GetLength(e->f90);
         }
         e->f11C = f;
     }

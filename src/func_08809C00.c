@@ -23,8 +23,8 @@ typedef struct {
 
 
 extern int func_088FD684(void *);
-extern void func_088FE860(void *,int),func_0890992C(int,int,int);
-extern int func_08908C34(Mesh *),func_08908CB8(Mesh *);
+extern void func_088FE860(void *,int),Palette_ToGray(int,int,int);
+extern int Palette_GetKind(Mesh *),Palette_GetFormat(Mesh *);
 void func_08809C00(Actor *a)
 {
     void *resource = ((char *)&a->resource);
@@ -43,9 +43,9 @@ void func_08809C00(Actor *a)
             Part *part = ((Entry *)((char *)((Model *)a->f8E0)->entries + offset))->part;
             if (part && part->mesh) {
                 Mesh *mesh = part->mesh;
-                int first = func_08908C34(mesh);
-                int second = func_08908CB8(part->mesh);
-                func_0890992C(first, second, part->mesh->value);
+                int first = Palette_GetKind(mesh);
+                int second = Palette_GetFormat(part->mesh);
+                Palette_ToGray(first, second, part->mesh->value);
             }
             ++j;
             offset += sizeof(Entry);

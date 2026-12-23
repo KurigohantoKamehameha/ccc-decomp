@@ -12,8 +12,8 @@ typedef struct {
 
 extern unsigned int D_089BE5A8;
 extern void *func_0880F794(void *owner, int id);
-extern void func_0890AAE8(void *motion, unsigned int mask);
-extern void func_0890AAD8(void *motion, unsigned int mask);
+extern void MaterialAnim_ClearFlag(void *motion, unsigned int mask);
+extern void MaterialAnim_SetFlag(void *motion, unsigned int mask);
 extern void func_088FB5B0(Anim *anim, void *motion);
 extern void func_088FB5B8(Anim *anim);
 
@@ -31,9 +31,9 @@ void func_0880838C(char *owner, Anim *anim, Request *request)
         clearMask = anim->clearMask != 0;
         mask = D_089BE5A8;
         if (clearMask & 0xFF) {
-            func_0890AAE8(motion, mask);
+            MaterialAnim_ClearFlag(motion, mask);
         } else {
-            func_0890AAD8(motion, mask);
+            MaterialAnim_SetFlag(motion, mask);
         }
         func_088FB5B0(anim, motion);
         anim->time = 0.0f;

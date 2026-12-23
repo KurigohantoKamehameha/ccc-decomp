@@ -2,11 +2,11 @@
 
 struct Cam { char p[0x3D8]; int f3D8; };
 struct Pad { char p[0x5C]; int f5C; bool Off() const { return f5C == 0; } };
-extern "C" { extern Pad g_Pad; extern Cam *D_08A27468; extern void *g_Sound; int func_08805724(void); int Flag_Get(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); float func_089078A0(void *); double fabs(double); extern const double D_089AF428; }
+extern "C" { extern Pad g_Pad; extern Cam *D_08A27468; extern void *g_Sound; int func_08805724(void); int Flag_Get(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); float Motion_GetLength(void *); double fabs(double); extern const double D_089AF428; }
 struct V2 { float x, y; float Sq() const { return x * x + y * y; } } __attribute__((aligned(16)));
 
 extern "C" float func_08822E94(Actor *, int *);
-inline float Left(const Actor *a) { if (!a->resource.motion) return 0.0f; if (!(a->resource.frame < func_089078A0(a->resource.motion))) return 0.0f; return func_089078A0(a->resource.motion) - a->resource.frame; }
+inline float Left(const Actor *a) { if (!a->resource.motion) return 0.0f; if (!(a->resource.frame < Motion_GetLength(a->resource.motion))) return 0.0f; return Motion_GetLength(a->resource.motion) - a->resource.frame; }
 inline void PlaySe(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 inline int Step(Actor *a) { V2 d; d.x = a->stickX; d.y = a->stickY; int r = 1; if ((a->buttons[0] & 0xF) || !(d.x * d.x + d.y * d.y < 0.9f * 0.9f)) r = 2; return r; }
 extern "C" int func_0881B30C(Actor *a)

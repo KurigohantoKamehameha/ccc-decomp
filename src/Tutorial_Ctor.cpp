@@ -11,7 +11,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 void func_088B6190(void *, int);
-void func_0890F160(void *, int);
+void Task_SetPriority(void *, int);
 extern void *D_08A29210;
 extern s32 D_08A29A48;
 extern M2C_UNK D_08A2CBA8;
@@ -26,7 +26,7 @@ void *Tutorial_Ctor(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
     D_08A29210 = arg0;
     List_PushBack(D_08A29A48, (int)(arg0));
-    func_0890F160(arg0, 0);
+    Task_SetPriority(arg0, 0);
     func_088B6190(arg0, arg1);
     return arg0;
 }

@@ -21,7 +21,7 @@ void func_088504D0(Battle *, void *);
 void func_088504E4(Battle *, int);
 void func_088336E8(int *, Hud *);
 void func_08856E4C(Hud *, int);
-void func_0890E89C(Pad *);
+void Pad_Clear(Pad *);
 int func_088343BC(Battle *, int, int);
 void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
@@ -64,7 +64,7 @@ int func_08836730(Battle *b, int side, int *act, int idx)
         } else if (Trig(g_Pad.f64)) {
             { int v = (((Hud *)b->hud)->f7EC & 1) ^ 1; func_08856E4C(((Hud *)b->hud), v != 0); }
             b->side[side].f48 = 0;
-            func_0890E89C(&g_Pad);
+            Pad_Clear(&g_Pad);
             Play(0, true);
         }
     }

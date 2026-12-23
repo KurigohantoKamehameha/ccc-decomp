@@ -22,11 +22,11 @@ extern int D_08ADFC3C;
 extern int D_08ADFC40;
 extern void sceKernelWaitThreadEnd(int, void *);
 extern void sceKernelDeleteThread(int);
-extern void func_0891800C(void *);
-extern void func_08916B04(void *);
-extern void func_08918290(void *);
-extern void func_089172BC(void *);
-extern void func_08916D8C(void *);
+extern void MovieRing_Release(void *);
+extern void MovieTime_Release(void *);
+extern void MovieAudio_Release(void *);
+extern void MovieVideo_Release(void *);
+extern void MovieSync_Release(void *);
 extern void *Heap_Get(int);
 extern void Heap_FreeOrFail(void *, void *);
 extern void sceMpegFreeAvcEsBuf(void *, void *);
@@ -35,7 +35,7 @@ extern void func_0897EA4C(int);
 extern void sceMpegDelete(void *);
 extern void sceMpegRingbufferDestruct(void *);
 extern void sceMpegFinish(void);
-extern void func_08915CBC(void);
+extern void Movie_UnloadModules(void);
 int Movie_Shutdown(void) {
     if (D_08A2A118 == 1) {
         sceKernelWaitThreadEnd(D_08A2A128, 0);
@@ -48,27 +48,27 @@ int Movie_Shutdown(void) {
     sceKernelDeleteThread(D_08A2A120);
     sceKernelDeleteThread(D_08A2A124);
     if (D_08A2A138) {
-        func_0891800C(D_08A2A138);
+        MovieRing_Release(D_08A2A138);
         Heap_FreeOrFail(Heap_Get(3), D_08A2A138);
         D_08A2A138 = 0;
     }
     if (D_08A2A140) {
-        func_08916B04(D_08A2A140);
+        MovieTime_Release(D_08A2A140);
         Heap_FreeOrFail(Heap_Get(3), D_08A2A140);
         D_08A2A140 = 0;
     }
     if (D_08A2A13C) {
-        func_08918290(D_08A2A13C);
+        MovieAudio_Release(D_08A2A13C);
         Heap_FreeOrFail(Heap_Get(3), D_08A2A13C);
         D_08A2A13C = 0;
     }
     if (D_08A2A134) {
-        func_089172BC(D_08A2A134);
+        MovieVideo_Release(D_08A2A134);
         Heap_FreeOrFail(Heap_Get(3), D_08A2A134);
         D_08A2A134 = 0;
     }
     if (D_08A2A144) {
-        func_08916D8C(D_08A2A144);
+        MovieSync_Release(D_08A2A144);
         Heap_FreeOrFail(Heap_Get(3), D_08A2A144);
         D_08A2A144 = 0;
     }
@@ -111,7 +111,7 @@ int Movie_Shutdown(void) {
         Heap_FreeOrFail(Heap_Get(3), D_08A2A150);
         D_08A2A150 = 0;
     }
-    func_08915CBC();
+    Movie_UnloadModules();
     return 0;
 }
 

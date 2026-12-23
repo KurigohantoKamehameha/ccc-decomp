@@ -11,10 +11,10 @@ extern int g_Pad, D_08A286A4, D_08A286B4;
 extern unsigned char D_08A286B1;
 extern void *g_Sound;
 void func_08856B94(S *, int, bool, int, int);
-void func_0890E89C(int *);
+void Pad_Clear(int *);
 int Chara_GetHp(int);
 int Chara_GetMaxHp(int);
-void func_08912388(void *, int, int);
+void Sound_ReleaseSe(void *, int, int);
 void func_088BAA6C(void *);
 void func_08857320(S *s, Arg arg)
 {
@@ -33,7 +33,7 @@ void func_08857320(S *s, Arg arg)
         s->a[i].on = 0;
     }
     g_Save.fCDC += s->v[1];
-    func_0890E89C(&g_Pad);
+    Pad_Clear(&g_Pad);
     s->f860 = 0;
     D_08A286B1 = s->v[2] > 0;
     s->f878 = s->v[0];
@@ -50,7 +50,7 @@ void func_08857320(S *s, Arg arg)
         w = 0;
     D_08A286B4 = w;
     if (D_08A286A4 != -1) {
-        func_08912388(g_Sound, D_08A286A4, 5);
+        Sound_ReleaseSe(g_Sound, D_08A286A4, 5);
         D_08A286A4 = -1;
     }
     func_088BAA6C((char *)s + 0x580);

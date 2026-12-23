@@ -39,7 +39,7 @@ void func_0880A838(Actor *, int, int, int);
 int BgField_GetNavigation(void);
 struct Ent { int f0; int f4; };
 Ent *AreaShape_FindByGroup(int);
-int func_08918F5C(int, V3 *, int);
+int NavGrid_GetDistance(int, V3 *, int);
 void func_08814E60(int, int *);
 void func_0881FA14(Actor *, int);
 void func_0881FB08(Actor *, float);
@@ -59,7 +59,7 @@ void Vec3_Copy(V3 *, V3 *);
 void func_0881FA8C(Actor *, V3 *, int);
 void func_0881FAAC(Actor *, V3 *, int);
 void Vec3_Sub(V3 *, Vec3WA *, V3 *);
-float func_08919A74(float, float);
+float Angle_AbsDiffRad(float, float);
 double fabs(double);
 void func_0881FBC0(Actor *);
 void func_0881FBDC(Actor *);
@@ -649,7 +649,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 V3 pos;
                 V3 *pk_pos = &pos;
                 Actor_GetPos(act, &pos);
-                int d = func_08918F5C(BgField_GetNavigation(), &pos, e->f4) - *b;
+                int d = NavGrid_GetDistance(BgField_GetNavigation(), &pos, e->f4) - *b;
                 s->res = d;
                 s->res2 = d;
             } else {
@@ -920,7 +920,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Vec3_Sub((V3 *)&pb, &d, (V3 *)&pa);
         azazdiff = 0;
         pa = d;
-        azazdiff = func_08919A74(sceVfpuScalarAtan2(pa.x, pa.z), tgt->f234);
+        azazdiff = Angle_AbsDiffRad(sceVfpuScalarAtan2(pa.x, pa.z), tgt->f234);
         s->res = 0;
         s->res2 = 0;
         if (fabs(azazdiff) > 1.0471976f) {

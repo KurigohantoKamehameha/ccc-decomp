@@ -17,8 +17,8 @@ extern "C" void func_0883CBC0(void);
 extern "C" void func_0883CB94(void);
 extern "C" const char *func_0883C894(void *);
 extern "C" void Pak_Release(const char *);
-extern "C" int func_0890D438(unsigned int, unsigned int);
-extern "C" void func_0890D56C(void);
+extern "C" int ObjFile_ReleaseByFlags(unsigned int, unsigned int);
+extern "C" void ObjFile_ReleaseFlag10(void);
 extern "C" void Mem_Free(void *);
 
 extern "C" void BattleEffect_Dtor(BattleEffects *effects, int flags)
@@ -43,8 +43,8 @@ extern "C" void BattleEffect_Dtor(BattleEffects *effects, int flags)
     func_0883CBC0();
     func_0883CB94();
     Pak_Release(func_0883C894(effects->pak));
-    func_0890D438(0x40000u, 0);
-    func_0890D56C();
+    ObjFile_ReleaseByFlags(0x40000u, 0);
+    ObjFile_ReleaseFlag10();
     if (flags & 1)
         Mem_Free(effects);
 }

@@ -7,15 +7,15 @@ int sceUmdCheckMedium(void);
 int sceUmdWaitDriveStatCB(int, int);
 int sceUmdActivate(int, const char *);
 int scePowerRegisterCallback(int, int);
-void func_0890D6E0(void);
+void File_DecodeText(void);
 void func_089848B0(void *);
 void *memset(void *, int, unsigned int);
 int func_0896DDD4(FsConfig *, int *);
 int func_0896DF80(FsConfig *, void *, int);
 int func_08979D34(void);
 void Binder_Init(void);
-void func_0890B758(int);
-void func_0890B31C(void);
+void Binder_UseSavedData(int);
+void Binder_WaitSwitch(void);
 int func_0897AA14(int *);
 void FileSys_Init(void)
 {
@@ -25,7 +25,7 @@ void FileSys_Init(void)
         sceUmdWaitDriveStatCB(2, 0);
     sceUmdActivate(1, D_089BE6B0);
     sceUmdWaitDriveStatCB(0x20, 0);
-    func_089848B0(func_0890D6E0);
+    func_089848B0(File_DecodeText);
     memset(&cfg, 0, sizeof(cfg));
     cfg.f0 = 0;
     cfg.f4 = 2;
@@ -40,8 +40,8 @@ void FileSys_Init(void)
     func_0896DF80(&cfg, D_08B6C450, size);
     D_08B6C458 = scePowerRegisterCallback(-1, func_08979D34());
     Binder_Init();
-    func_0890B758(1);
-    func_0890B31C();
-    func_0890B758(0);
+    Binder_UseSavedData(1);
+    Binder_WaitSwitch();
+    Binder_UseSavedData(0);
     func_0897AA14(&D_08B6C454);
 }

@@ -10,7 +10,7 @@ extern "C" Actor *Actor_FindByKind(int);
 extern int g_Sound;
 int func_08805724(int);
 void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3A *);
-void func_0891205C(int, int, Vec3A *, float, float, float, float);
+void Sound_PlaySeAtPos(int, int, Vec3A *, float, float, float, float);
 void Actor_SetPosVec(Actor *, Vec3A *);
 void func_0882A3C8(Actor *, int);
 void func_08808CC4(Actor *);
@@ -24,7 +24,7 @@ void func_088271B0(Actor *, int);
 static inline void PlaySpawnSound(Vec3A &origin, const Vec3A *position)
 {
     if (position) origin = *position;
-    func_0891205C(g_Sound, 63, &origin, 5.0f, 24.0f, 1.0f, 0.0f);
+    Sound_PlaySeAtPos(g_Sound, 63, &origin, 5.0f, 24.0f, 1.0f, 0.0f);
 }
 
 void func_08829E4C(Actor *actor)

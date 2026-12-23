@@ -18,7 +18,7 @@ struct GS { char p[0x10]; int door; };
 extern "C" {
 extern GS g_GameState;
 void Actor_GetPos(Actor *, V *); float Actor_GetYaw(Actor *); float func_08988F74(float); float func_08988E4C(float);
-void *BgField_GetDesign(void); V *func_088F5B60(void *, int); void func_088FCF98(void *, int, Mat *); Actor *Actor_FindByKind(int); void *BgField_GetNavigation(void); int func_0891919C(void *, V *, int, V *);
+void *BgField_GetDesign(void); V *func_088F5B60(void *, int); void func_088FCF98(void *, int, Mat *); Actor *Actor_FindByKind(int); void *BgField_GetNavigation(void); int NavGrid_FindNearbyCell(void *, V *, int, V *);
 inline int Id2(const int &side) { int id = 0; switch (side) { case 0: id = g_GameState.door; break; case 1: id = 1; break; } return id; }
 V *func_088223E0(Actor *a, int kind, V *out, float x, float y, float z)
 {
@@ -70,7 +70,7 @@ V *func_088223E0(Actor *a, int kind, V *out, float x, float y, float z)
         int ok = 0;
         Actor *b = Actor_FindByKind((a->group ^ 1) * 2);
         if (b) {
-            if (func_0891919C(BgField_GetNavigation(), (V *)&b->position, 2, &found)) {
+            if (NavGrid_FindNearbyCell(BgField_GetNavigation(), (V *)&b->position, 2, &found)) {
                 Copy(*out, found);
                 ok = 1;
             }

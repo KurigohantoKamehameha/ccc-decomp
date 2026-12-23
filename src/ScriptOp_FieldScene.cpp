@@ -33,7 +33,7 @@ extern "C" void func_08961AF0(int a, int b);
 extern "C" void *BgField_GetDesign(void);
 extern "C" void *func_088F5B60(void *a, int b);
 extern "C" void *BgField_GetNavigation(void);
-extern "C" int func_08918F5C(void *a, void *b, void *c);
+extern "C" int NavGrid_GetDistance(void *a, void *b, void *c);
 extern "C" void BgField_SetLightBox(char *p);
 extern "C" int BgField_GetCurrentModel(int a);
 extern "C" Actor *Actor_FindByKind(int k);
@@ -197,7 +197,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         p1 = func_088F5B60(BgField_GetDesign(), *a);
         p2 = func_088F5B60(BgField_GetDesign(), *b);
         if (p1 && p2) {
-            r = func_08918F5C(BgField_GetNavigation(), p1, p2);
+            r = NavGrid_GetDistance(BgField_GetNavigation(), p1, p2);
             s->res = r;
             s->res2 = r;
         }

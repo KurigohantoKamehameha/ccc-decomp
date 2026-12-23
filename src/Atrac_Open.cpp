@@ -18,7 +18,7 @@ extern "C" void *D_08A29A70[];
 extern "C" int D_08ADFB88[];
 extern "C" int MemFile_Read(int, int, void *, unsigned int, unsigned int);
 extern "C" int func_0897AA14(int *);
-extern "C" int func_0890D6FC(int, int, void *, int, unsigned int, int);
+extern "C" int File_ReadAsync(int, int, void *, int, unsigned int, int);
 extern "C" int sceAtracSetDataAndGetID(void *, int);
 extern "C" int sceAtracGetLoopStatus(int, int *, unsigned int *);
 extern "C" int sceAtracSetLoopNum(int, int);
@@ -34,7 +34,7 @@ extern "C" int Atrac_Open(A *a)
         n = MemFile_Read(a->f38, a->f3C, a->f4, 0, a->f8);
     } else {
         if (func_0897AA14(&a->f34)) ok = 0;
-        n = func_0890D6FC(a->f34, a->f0, a->f4, 0, a->f8, 1);
+        n = File_ReadAsync(a->f34, a->f0, a->f4, 0, a->f8, 1);
     }
     a->f14 = -1;
     if (ok) {

@@ -70,7 +70,7 @@ extern void MyRoom_BuildServantCostumes(Menu *);
 extern void MyRoom_BuildItems3(Menu *);
 extern void MyRoom_BuildItemsMale(Menu *);
 extern void MyRoom_BuildItemsFemale(Menu *);
-extern void func_0890F160(Menu *, int);
+extern void Task_SetPriority(Menu *, int);
 extern void MyRoom_SetState(void *, const char *, int);
 #define CLEAR_ITEMS(arr, n) \
     for (unsigned int i = 0; i < (n); i++) { \
@@ -124,7 +124,7 @@ Menu *MyRoom_Ctor(Menu *s) {
     MyRoom_BuildItemsMale(s);
     MyRoom_BuildItemsFemale(s);
     List_PushBack((int)(D_08A29A48), (int)(s));
-    func_0890F160(s, 2);
+    Task_SetPriority(s, 2);
     MyRoom_SetState(p110, D_089BCDB0, 0);
     return s;
 }

@@ -10,7 +10,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_0890F160(void *, int);
+void Task_SetPriority(void *, int);
 extern s32 D_08A29A48;
 extern M2C_UNK D_08A2D310;
 
@@ -19,7 +19,7 @@ void *TitleScene_Ctor(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2D310;
     M2C_FIELD(arg0, s32 *, 0x48) = -1;
     List_PushBack(D_08A29A48, (int)(arg0));
-    func_0890F160(arg0, 7);
+    Task_SetPriority(arg0, 7);
     return arg0;
 }
 

@@ -20,7 +20,7 @@ void Layout_Update(Layout *);
 void func_088BBBCC(void *);
 void Sound_PlayVoice(void *, int, int, unsigned char, int, int);
 void Poem_UpdateLight(Obj *);
-int func_08912D28(void *, int);
+int Sound_IsStreamPlaying(void *, int);
 void func_088BBBD8(void);
 void Poem_Detach(void);
 void func_088BA8B8(void *);
@@ -89,7 +89,7 @@ void Poem_Update(Obj *o) {
         if (--o->delay == 0) {
             o->delay = -1;
             PlayVoice(o->voice);
-        } else if (!func_08912D28(g_Sound, 1) && Layout_IsMotionStop(&o->fB0)) {
+        } else if (!Sound_IsStreamPlaying(g_Sound, 1) && Layout_IsMotionStop(&o->fB0)) {
             o->state = 5;
         }
         Poem_UpdateLight(o);

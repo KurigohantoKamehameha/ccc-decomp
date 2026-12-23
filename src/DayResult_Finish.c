@@ -5,13 +5,13 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 extern int g_DayResult;
 void DayResult_SetState(int param_1,undefined4 param_2);
-void func_0890F1EC(int param_1,undefined1 param_2);
+void Task_SetEnabled(int param_1,undefined1 param_2);
 
 void DayResult_Finish(void)
 
 {
   if (g_DayResult != 0) {
-    func_0890F1EC(g_DayResult,1);
+    Task_SetEnabled(g_DayResult,1);
     DayResult_SetState(g_DayResult,1);
     *(uint *)(g_DayResult + 0xa0) = *(uint *)(g_DayResult + 0xa0) & 0xfffffffc;
   }

@@ -24,7 +24,7 @@ extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern void SgDirState_Ctor(void *);
 extern void FileBuf_Ctor(void *);
-extern void func_0890F160(void *, int);
+extern void Task_SetPriority(void *, int);
 extern void SgDir_SetState(void *, const char *, int);
 
 Menu *SgDir_Ctor(Menu *menu, int selection)
@@ -46,7 +46,7 @@ Menu *SgDir_Ctor(Menu *menu, int selection)
     }
 
     List_PushBack(D_08A29A48, menu);
-    func_0890F160(menu, 7);
+    Task_SetPriority(menu, 7);
     SgDir_SetState(sequence, D_089B9F30, 0);
     return menu;
 }

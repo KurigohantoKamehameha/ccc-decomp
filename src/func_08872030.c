@@ -1,6 +1,6 @@
 typedef unsigned char uchar;
 extern int g_Bpt;
-int func_0890F210();
+int Task_IsEnabled();
 uchar func_08872030(void)
 {
   uchar uVar1;
@@ -9,5 +9,5 @@ uchar func_08872030(void)
     return '\0';
     return uVar1;
   }
-  uVar1 = func_0890F210(g_Bpt);
+  uVar1 = Task_IsEnabled(g_Bpt);
 }

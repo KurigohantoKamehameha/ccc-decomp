@@ -3,7 +3,7 @@ struct Pad { int f[0x20]; };
 struct Pos { int row, col; };
 struct S { char p[0x60]; char lay[0x190]; char bar[0x9C]; char f28C[0x10]; int f29C, f2A0, f2A4; char seq[0x48]; char f2F0[0x20]; Pos cur, prev; char q[0x18]; int f338, f33C; unsigned char f340; unsigned char f341; unsigned char f342; };
 extern Pad g_Pad; extern const char D_089B7FB8[1], D_089B8364[1], D_089B8354[1];
-int NameEntry_IsState(void *, const char *); int func_0890E9E8(Pad *, int); void Se_Play(int); int func_0888FBAC(S *, int, int *); void func_0889CCF4(void *, int); void func_0889CCBC(void *, int); void func_0889CCA4(void *); void func_0889CCB0(void *); int CharTable_GetRowLength(void *, int); int func_08890978(S *); void Layout_ShowPartNamed(void *, const char *, int); void func_088B7218(void *, const char *, void *);
+int NameEntry_IsState(void *, const char *); int Pad_IsMenuRepeat(Pad *, int); void Se_Play(int); int func_0888FBAC(S *, int, int *); void func_0889CCF4(void *, int); void func_0889CCBC(void *, int); void func_0889CCA4(void *); void func_0889CCB0(void *); int CharTable_GetRowLength(void *, int); int func_08890978(S *); void Layout_ShowPartNamed(void *, const char *, int); void func_088B7218(void *, const char *, void *);
 }
 inline int Abs(int x) { int r = x; if ((float)r < 0.0f) r = -x; return r; }
 inline bool Same(const Pos &a, const Pos &b) { return a.row == b.row && a.col == b.col; }
@@ -16,9 +16,9 @@ extern "C" void func_088928D4(S *s)
     if (s->f341 != 1)
         return;
     int up = g_Pad.f[9] == 0;
-    int upR = func_0890E9E8(&g_Pad, 3);
+    int upR = Pad_IsMenuRepeat(&g_Pad, 3);
     int dn = g_Pad.f[13] == 0;
-    int dnR = func_0890E9E8(&g_Pad, 5);
+    int dnR = Pad_IsMenuRepeat(&g_Pad, 5);
     int old = s->cur.row;
     if (up | upR) {
         int v = old + 1;
@@ -34,9 +34,9 @@ extern "C" void func_088928D4(S *s)
     if (old != s->cur.row)
         Se_Play(2);
     int right = g_Pad.f[11] == 0;
-    int rightR = func_0890E9E8(&g_Pad, 4);
+    int rightR = Pad_IsMenuRepeat(&g_Pad, 4);
     int left = g_Pad.f[7] == 0;
-    int leftR = func_0890E9E8(&g_Pad, 2);
+    int leftR = Pad_IsMenuRepeat(&g_Pad, 2);
     int col = s->cur.col;
     int moved = 0;
     if (right | rightR) {

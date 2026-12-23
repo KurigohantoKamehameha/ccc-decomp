@@ -3,7 +3,7 @@ extern "C" {
 struct O { int f0; int a[4]; int f14; int p18[3]; unsigned char b24; char p[15]; int f34; int f38; int f3C; };
 int sceAtracGetStreamDataInfo(int, unsigned char **, unsigned int *, unsigned int *);
 int MemFile_Read(int, int, unsigned char *, unsigned int, unsigned int);
-int func_0890D6FC(int, int, unsigned char *, unsigned int, unsigned int, int);
+int File_ReadAsync(int, int, unsigned char *, unsigned int, unsigned int, int);
 void Atrac_GetStreamInfo(O *o)
 {
     unsigned char *buf;
@@ -18,7 +18,7 @@ void Atrac_GetStreamInfo(O *o)
     if (o->f38) {
         MemFile_Read(o->f38, o->f3C, buf, pos, size);
     } else {
-        if (func_0890D6FC(o->f34, o->f0, buf, pos, size, 0) == -1) return;
+        if (File_ReadAsync(o->f34, o->f0, buf, pos, size, 0) == -1) return;
         o->b24 = 1;
     }
 }

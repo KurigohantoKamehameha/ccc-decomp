@@ -15,7 +15,7 @@ void func_0884106C(TurningUnit *, Vec3A *);
 const Vec3A *Actor_BackupPos(Actor *);
 void Vfpu_Vec3Normalize(Vec3A *, const Vec3A *);
 void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *);
-float func_08919B6C(const Vec3A *, const Vec3A *);
+float Vec3_YawDiff(const Vec3A *, const Vec3A *);
 
 static inline void Copy(Vec3A &out, const Vec3A &in)
 {
@@ -45,6 +45,6 @@ void func_08841F24(TurningUnit *unit, int target, unsigned char track, int frame
     Vfpu_Vec3Normalize(&second, &desired);
     Copy(normalized, second);
     desired = normalized;
-    unit->step = func_08919B6C(&desired, start) / frames;
+    unit->step = Vec3_YawDiff(&desired, start) / frames;
 }
 }

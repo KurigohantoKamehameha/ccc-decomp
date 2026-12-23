@@ -5,8 +5,8 @@ typedef int s32;
 typedef signed char s8;
 typedef s32 M2C_UNK;
 M2C_UNK ObjFile_FreeBuffers(void *);
-M2C_UNK func_0890E5BC(void *, M2C_UNK);
-M2C_UNK func_0890E5E8(void *);
+M2C_UNK ListLink_Dtor(void *, M2C_UNK);
+M2C_UNK ListLink_Remove(void *);
 s32 strcmp(void *, s32);
 extern M2C_UNK D_08B6C3E0;
 void Pak_Release(s32 arg0)
@@ -21,8 +21,8 @@ void Pak_Release(s32 arg0)
     if (!(strcmp(var_a0, arg0) != 0))
     {
       ObjFile_FreeBuffers(var_s1);
-      func_0890E5E8(var_s1);
-      func_0890E5BC(var_s1, 0);
+      ListLink_Remove(var_s1);
+      ListLink_Dtor(var_s1, 0);
       Heap_FreeOrFail(Heap_Get(3), var_s1);
     }
     else

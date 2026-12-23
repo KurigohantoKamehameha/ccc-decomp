@@ -16,7 +16,7 @@ int func_088A3D70();
 int Layout_Init();
 int func_088BA844();
 int Event_SetCurrentBusy();
-int func_0890F160();
+int Task_SetPriority();
 int __vec_new();
 int SgState_Ctor();
 int Sg_SetState();
@@ -51,7 +51,7 @@ int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
   *((undefined1 *) (param_1 + 0x36f0)) = 1;
   Event_SetCurrentBusy();
   List_PushBack(D_08A29A48, param_1);
-  func_0890F160(param_1, 7);
+  Task_SetPriority(param_1, 7);
   Sg_SetState(param_1 + 0x230, &D_089B9208, 0);
   func_08893FE4(0);
   return param_1;

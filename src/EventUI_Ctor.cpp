@@ -11,7 +11,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 void * Layout_Init(void *);
-void func_0890F160(void *, int);
+void Task_SetPriority(void *, int);
 void * EventUIState_Ctor(void *);
 extern s32 D_08A29A48;
 extern M2C_UNK D_08A2C648;
@@ -26,7 +26,7 @@ void *EventUI_Ctor(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xD0) = 0;
     M2C_FIELD(arg0, s8 *, 0xD4) = 0;
     List_PushBack(D_08A29A48, (int)(arg0));
-    func_0890F160(arg0, 7);
+    Task_SetPriority(arg0, 7);
     return arg0;
 }
 

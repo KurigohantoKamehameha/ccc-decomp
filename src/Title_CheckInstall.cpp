@@ -5,9 +5,9 @@ struct S { char p[0x48]; int f48, f4C, f50; char q[0xC]; Mob *f60; };
 struct Dlg { char p[0x48]; void *f48; };
 struct Buf { int a[4]; };
 extern Dlg *D_08A29B10; extern void *g_Sound; extern int D_08A296FC, D_08A29700, D_08A29708, D_08A2970C, D_08A29710; extern char D_089BB4E4[1];
-int Mob_Play(Mob *, int, int, int); int Se_Play(int); void func_089147F8(Buf *, void *, int); void func_08914870(Buf *, int);
-int func_08913D44(int, int, int, int, int, int, int, unsigned short); void *func_08913E38(void); void func_08913E7C(void *); int func_08913E98(void *); int func_08913EB4(void *);
-void Sound_StopVoiceById(void *, int, int); void func_08914454(void *, int); int func_08914714(Dlg *); void func_08913E1C(void); int Install_SetMessage(int, unsigned char); int Dialog_GetError(void);
+int Mob_Play(Mob *, int, int, int); int Se_Play(int); void InstallEntry_Ctor(Buf *, void *, int); void InstallEntry_Dtor(Buf *, int);
+int InstallTask_Create(int, int, int, int, int, int, int, unsigned short); void *InstallTask_Get(void); void InstallTask_Start(void *); int InstallTask_IsInstalled(void *); int InstallTask_GetPhase(void *);
+void Sound_StopVoiceById(void *, int, int); void SaveDialogTask_Request(void *, int); int SystemDialog_IsBusy(Dlg *); void InstallTask_Destroy(void); int Install_SetMessage(int, unsigned char); int Dialog_GetError(void);
 void Sound_PlayVoice(void *, int, int, int, int, int);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 void Title_CheckInstall(S *s)
@@ -34,36 +34,36 @@ else
 if (Hit(9))
 {
 Buf b;
-func_089147F8(&b, D_089BB4E4, 1);
-func_08913D44(0, 0, D_08A296FC, D_08A29700, D_08A29708, D_08A2970C, D_08A29710, 8);
+InstallEntry_Ctor(&b, D_089BB4E4, 1);
+InstallTask_Create(0, 0, D_08A296FC, D_08A29700, D_08A29708, D_08A2970C, D_08A29710, 8);
 void *p;
-p = func_08913E38();
+p = InstallTask_Get();
 if (p)
-func_08913E7C(p);
+InstallTask_Start(p);
 self->f50 = 11;
 Sound_StopVoiceById(g_Sound, 0, 30);
 Se_Play(3);
-func_08914870(&b, 2);
+InstallEntry_Dtor(&b, 2);
 }
 else
 if (Hit(11))
 {
-func_08914454(D_08A29B10->f48, 2);
+SaveDialogTask_Request(D_08A29B10->f48, 2);
 Se_Play(3);
 self->f50 = 80;
 }
 break;
 case 11:
 {
-void *p = func_08913E38();
+void *p = InstallTask_Get();
 if (!p)
 {
 self->f50 = 10;
 }
 else
-if (func_08913E98(p))
+if (InstallTask_IsInstalled(p))
 {
-int r = func_08913EB4(p);
+int r = InstallTask_GetPhase(p);
 if (r == 2)
 {
 self->f50 = 30;
@@ -75,7 +75,7 @@ if (r == 1)
 Se_Play(5);
 }
 if (30 == self->f50 || self->f50 == 40)
-func_08913E1C();
+InstallTask_Destroy();
 }
 break;
 }
@@ -95,7 +95,7 @@ self->f50 = 50;
 break;
 }
 case 80:
-if (!func_08914714(D_08A29B10))
+if (!SystemDialog_IsBusy(D_08A29B10))
 self->f50 = 10;
 break;
 case 50:

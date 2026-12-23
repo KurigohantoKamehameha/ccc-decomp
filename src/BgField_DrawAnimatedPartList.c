@@ -11,7 +11,7 @@ extern void func_088FD4DC(Mdl *, int *, int, int);
 extern void func_088FD518(Mdl *, int *);
 extern void func_088FCFEC(Mdl *, float);
 extern void func_088FBBAC(Mdl *, float);
-extern void func_08901714(Mdl *);
+extern void Model_DrawLists(Mdl *);
 void BgField_DrawAnimatedPartList(Mgr *m)
 {
     Ent *e;
@@ -44,7 +44,7 @@ void BgField_DrawAnimatedPartList(Mgr *m)
                 e->alpha8 = (int)(e->alpha * 255.0f);
                 e->mdl.flags |= 0x40;
                 func_088FBBAC(d, e->size);
-                func_08901714(d);
+                Model_DrawLists(d);
             }
         }
     }

@@ -31,7 +31,7 @@ extern int LayoutRes_Load(const char *, int, int);
 extern void Layout_Setup(Layout *, int, int, int, int, int);
 extern void Layout_ShowPartNamed(Layout *, const char *, int);
 extern void Surface_SetResource(Icon *, int);
-extern void func_0890F160(Menu *, int);
+extern void Task_SetPriority(Menu *, int);
 
 Menu *TimeIcon_Ctor(Menu *menu)
 {
@@ -57,6 +57,6 @@ Menu *TimeIcon_Ctor(Menu *menu)
         icon->enabled = 1;
     }
     List_PushBack(D_08A29A48, menu);
-    func_0890F160(menu, 7);
+    Task_SetPriority(menu, 7);
     return menu;
 }

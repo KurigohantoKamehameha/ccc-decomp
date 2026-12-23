@@ -12,14 +12,14 @@ extern "C" int D_08ADFB7C[];
 extern "C" int D_08ADFB88[];
 extern "C" int D_08A29A80[];
 extern "C" char D_089BE864[];
-extern "C" int func_0891022C(int);
+extern "C" int At3_IsValidChannel(int);
 extern "C" int ObjFile_FindDataByName(int, int, int *);
 extern "C" int Atrac_Decode(unsigned int, void *);
 extern "C" int sceKernelCreateThread(const char *, int (*)(unsigned int, void *), int, int, unsigned int, void *);
 extern "C" int sceKernelStartThread(int, unsigned int, void *);
 extern "C" int Sound_PlayAt3(A *a)
 {
-    if (!func_0891022C(a->fC)) return -1;
+    if (!At3_IsValidChannel(a->fC)) return -1;
     if (D_08ADFB70[a->fC] == 1 || D_08ADFB72[a->fC] == 1) return -1;
     if (!a->f0) return -1;
     D_08ADFB70[a->fC] = 1;

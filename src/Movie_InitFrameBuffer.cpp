@@ -11,7 +11,7 @@ void Heap_FreeOrFail(void *, void *);
 int sceMpegAvcQueryYCbCrSize(void *, int, int, int, int *);
 int sceMpegAvcInitYCbCr(void *, int, int, int, void *);
 void *sceGeEdramGetAddr(void);
-int func_08917238(struct FrameBuf *);
+int MovieVideo_ClearWindow(struct FrameBuf *);
 int Movie_InitFrameBuffer(struct FrameBuf *fb, void *mpeg, int count, int format, int e) {
     int ret = 0, i, size;
     char *base;
@@ -35,7 +35,7 @@ int Movie_InitFrameBuffer(struct FrameBuf *fb, void *mpeg, int count, int format
     if (!fb->f10) { ret = -1; goto fail; }
     base = (char *)sceGeEdramGetAddr();
     fb->format = format;
-    if (func_08917238(fb)) { ret = -1; goto fail; }
+    if (MovieVideo_ClearWindow(fb)) { ret = -1; goto fail; }
     if (fb->format == 3) base += 0x154000;
     else base += 0xCC000;
     fb->base = base;

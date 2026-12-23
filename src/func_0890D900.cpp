@@ -1,3 +1,0 @@
-typedef int (*Fn)(int);
-extern "C" Fn D_08A29A08;
-extern "C" int func_0890D900(int a, int b){ if (a == -1) { a = 3; if (D_08A29A08) a = D_08A29A08(b); } return a; }

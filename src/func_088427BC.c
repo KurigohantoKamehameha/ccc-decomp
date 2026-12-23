@@ -9,23 +9,23 @@ typedef struct {
     char pad1C[0x12D0];
     void *resource;
 } Owner;
-extern void func_08900EC0(void *);
+extern void Model_Relocate(void *);
 extern void func_088F81C4(void *);
 extern void func_088F28C0(void *);
-extern void func_0890B068(void *);
+extern void UvAnimData_Relocate(void *);
 void func_088427BC(Owner *s)
 {
     if (s->unit) {
-        func_08900EC0(&s->unit->state);
+        Model_Relocate(&s->unit->state);
         if (s->unit->holder->record->resource)
             func_088F81C4(s->unit->holder->record->resource);
     }
     if (s->resource)
         func_088F28C0(s->resource);
     if (s->record) {
-        func_08900EC0(*(void **)s->record->f0);
+        Model_Relocate(*(void **)s->record->f0);
         if (s->mode == 0x28)
-            func_0890B068((char *)s->record->f0 + 0x24);
+            UvAnimData_Relocate((char *)s->record->f0 + 0x24);
         Record *r = s->record;
         if (*(unsigned int *)((char *)r + 4))
             func_088F81C4(r->resource);

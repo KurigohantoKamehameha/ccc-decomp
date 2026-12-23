@@ -4,7 +4,7 @@ extern "C" void Actor_GetPos(Actor *, Vec3A *);
 extern "C" void Vfpu_Vec3Sub(Vec4A *, const Vec3A *, const Vec3A *);
 extern "C" float sceVfpuScalarAtan2(float, float);
 extern "C" float Actor_GetYaw(Actor *);
-extern "C" float func_08919A74(float, float);
+extern "C" float Angle_AbsDiffRad(float, float);
 extern "C" double fabs(double);
 inline void Sub(Vec3A &o, const Vec3A &a, const Vec3A &b)
 {
@@ -25,7 +25,7 @@ extern "C" int Actor_TurnTowardPosition(Actor *actor, const Vec3A *target, float
     Sub(delta, *target, position);
     facing = delta;
     float direction = sceVfpuScalarAtan2(facing.x, facing.z);
-    float angle = func_08919A74(direction, yaw);
+    float angle = Angle_AbsDiffRad(direction, yaw);
     speed *= 0.01745329252f;
     actor->turnSpeed = speed;
     actor->moveTime = fabs(angle) / speed;

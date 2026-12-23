@@ -2,11 +2,11 @@ extern "C" {
 #include "game/save.h"
 extern void *g_Sound;
 void func_088077D4(void);
-void func_08912FF4(void *, unsigned char);
-void func_08913094(void *, unsigned char);
-inline void SetA(void *s, int v) { func_08912FF4(s, v); }
-inline void SetB(void *s, unsigned char v) { func_08913094(s, v); }
-void func_0890B758(bool);
+void Sound_SetBgmLevel(void *, unsigned char);
+void Sound_SetVoiceLevel(void *, unsigned char);
+inline void SetA(void *s, int v) { Sound_SetBgmLevel(s, v); }
+inline void SetB(void *s, unsigned char v) { Sound_SetVoiceLevel(s, v); }
+void Binder_UseSavedData(bool);
 void func_088071C8(void)
 {
     g_GameState.flags = 0;
@@ -25,6 +25,6 @@ void func_088071C8(void)
     if (g_Save.f5C & 1)
         g_GameState.flags |= 0x800;
     g_Save.f5C &= ~3;
-    func_0890B758(g_Save.config.f58 != 0);
+    Binder_UseSavedData(g_Save.config.f58 != 0);
 }
 }

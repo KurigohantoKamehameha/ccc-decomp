@@ -10,7 +10,7 @@ typedef struct {
 } Actor;
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
 extern void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
-extern float func_08919B28(Vec3WA *, Vec3WA *);
+extern float Vec3_PitchDiff(Vec3WA *, Vec3WA *);
 static inline void vsub(Vec3WA *dst, Vec3WA *a, Vec3WA *b, Vec3WA *t) {
     Vec3WA r;
     Vfpu_Vec3Sub(&r, a, b);
@@ -61,7 +61,7 @@ int Actor_IsTargetInView(Actor *a, float fov) {
     sceVfpuMatrix4RotY(&m, &m, Actor_GetYaw(a));
     xform(&v50, &m);
     vnorm(&v50, &v50, &t0);
-    float ang = func_08919B28(&v50, &v60);
+    float ang = Vec3_PitchDiff(&v50, &v60);
     float half = fov * 0.5f;
     if (ang * 57.29578f < half) {
         return 1;

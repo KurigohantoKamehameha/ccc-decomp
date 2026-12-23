@@ -10,18 +10,18 @@ int Sound_PlaySe(Snd *, int, int, int, unsigned char, int, int, int);
 int Sound_PlaySeIndex(Snd *, int, unsigned char, int, int, int);
 int Sound_LoadBank(Snd *, int);
 int Sound_FreeBank(Snd *, int);
-void func_08912D88(Snd *, int, int);
+void Sound_ApplyStreamVolume(Snd *, int, int);
 void Sound_StopVoice(Snd *, int, int);
-int func_08912D28(Snd *, int);
-void func_08912388(Snd *, int, int);
-int func_08911384(int);
-void func_08912F08(Snd *);
-int func_08912F38(Snd *);
-void func_08912C04(Snd *, int, int, int);
+int Sound_IsStreamPlaying(Snd *, int);
+void Sound_ReleaseSe(Snd *, int, int);
+int SeVoice_IsPlaying(int);
+void Sound_SilenceStreams(Snd *);
+int Sound_ReleaseAllBanks(Snd *);
+void Sound_SetStreamVolume(Snd *, int, int, int);
 int func_088160E0(int);
 void Sound_StopStream(Snd *);
-void func_08911F14(Snd *, int, int, unsigned char, int, int, int);
-void func_08912428(Snd *, int, int, int);
+void Sound_QueueSe(Snd *, int, int, unsigned char, int, int, int);
+void Sound_FadeSeVolume(Snd *, int, int, int);
 int func_08806AF4(int);
 int Pak_PendingCount(void);
 inline void PlayVoice(Snd *g, int id, int ch, unsigned char z, int x, int y) { Sound_PlayVoice(g, id, ch, z, x, y); }
@@ -38,7 +38,7 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOperand(s, s->pc, &c);
         s->pc = Script_ReadOperand(s, s->pc, &d);
         int ch = *a; Ch *arr = g_Sound->ch;
-        if (arr[ch].id != *b) { PlayVoice(g_Sound, *b, ch, 0, *c, *d); } else { int v = *d; func_08912D88(g_Sound, *b, v); }
+        if (arr[ch].id != *b) { PlayVoice(g_Sound, *b, ch, 0, *c, *d); } else { int v = *d; Sound_ApplyStreamVolume(g_Sound, *b, v); }
         break;
     }
     case 1: {
@@ -53,7 +53,7 @@ int *ScriptOp_Sound(Script *s)
         int x;
         int *pc = Script_ReadOpOperand(s, s->pc, &a);
         x = *a;
-        if (func_08912D28(g_Sound, x) == 1) return 0;
+        if (Sound_IsStreamPlaying(g_Sound, x) == 1) return 0;
         s->pc = pc;
         break;
     }
@@ -61,7 +61,7 @@ int *ScriptOp_Sound(Script *s)
         int x;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         x = *a;
-        r = func_08912D28(g_Sound, x);
+        r = Sound_IsStreamPlaying(g_Sound, x);
         s->res = r;
         s->res2 = r;
         break;
@@ -118,7 +118,7 @@ int *ScriptOp_Sound(Script *s)
         int x;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         x = *a;
-        func_08912388(g_Sound, x, 0);
+        Sound_ReleaseSe(g_Sound, x, 0);
         break;
     }
     case 24: {
@@ -138,14 +138,14 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         x = *a;
         y = *b;
-        func_08912388(g_Sound, x, y);
+        Sound_ReleaseSe(g_Sound, x, y);
         break;
     }
     case 26: {
         int x;
         int *pc = Script_ReadOpOperand(s, s->pc, &a);
         x = *a;
-        if (func_08911384(x) == 1) return 0;
+        if (SeVoice_IsPlaying(x) == 1) return 0;
         s->pc = pc;
         break;
     }
@@ -159,11 +159,11 @@ int *ScriptOp_Sound(Script *s)
         break;
     }
     case 30:
-        if (g_Sound) func_08912F08(g_Sound);
+        if (g_Sound) Sound_SilenceStreams(g_Sound);
         s->pc += 1;
         break;
     case 31:
-        func_08912F38(g_Sound);
+        Sound_ReleaseAllBanks(g_Sound);
         s->pc += 1;
         break;
     case 32: {
@@ -171,7 +171,7 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         x = *a;
         y = *b;
-        func_08912D88(g_Sound, x, y);
+        Sound_ApplyStreamVolume(g_Sound, x, y);
         break;
     }
     case 33: {
@@ -181,7 +181,7 @@ int *ScriptOp_Sound(Script *s)
         x = *a;
         y = *b;
         z = *c;
-        func_08912C04(g_Sound, x, y, z);
+        Sound_SetStreamVolume(g_Sound, x, y, z);
         break;
     }
     case 34: {
@@ -222,7 +222,7 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         x = *a;
         y = *b;
-        { unsigned char q = 0; func_08911F14(g_Sound, x, y, q, 0, 0x7F, 0x40); }
+        { unsigned char q = 0; Sound_QueueSe(g_Sound, x, y, q, 0, 0x7F, 0x40); }
         break;
     }
     case 39: {
@@ -233,7 +233,7 @@ int *ScriptOp_Sound(Script *s)
         x = *a;
         y = *b;
         z = *e;
-        func_08912428(g_Sound, x, y, z);
+        Sound_FadeSeVolume(g_Sound, x, y, z);
         break;
     }
     case 40: {

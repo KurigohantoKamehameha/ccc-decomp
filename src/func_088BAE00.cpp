@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 extern "C" {
 #include "game/pad.h"
-unsigned char func_0890E9E8(Pad *, int);
+unsigned char Pad_IsMenuRepeat(Pad *, int);
 }
 
 static inline unsigned char Released(Pad *pad, int i) { return pad->btn[i].pressed == 0; }
@@ -11,9 +11,9 @@ extern "C" int func_088BAE00(int *cur, int max, int min, unsigned char sound)
     int r = 0;
     Pad *pad = &g_Pad;
     unsigned char down = Released(pad, 3);
-    unsigned char downRepeat = func_0890E9E8(pad, 3);
+    unsigned char downRepeat = Pad_IsMenuRepeat(pad, 3);
     unsigned char up = Released(pad, 5);
-    unsigned char upRepeat = func_0890E9E8(pad, 5);
+    unsigned char upRepeat = Pad_IsMenuRepeat(pad, 5);
     if (down | downRepeat) {
         int old = *cur;
         if (++*cur >= max + 1) *cur = down ? min : max;

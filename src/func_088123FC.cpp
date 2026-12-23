@@ -15,7 +15,7 @@ struct Ev { char p[0x28]; int f28; short Id() const { return f28 & 0xFFFF; } };
 struct Eo { char p[0xC]; A *actor; };
 extern "C" {
 extern Sv g_Save;
-float func_0890FB48(float, float);
+float Angle_AbsDiff(float, float);
 int Field_IsActive(void);
 Ev *FieldTrigger_GetCurrent(void);
 Eo *AreaShape_FindById(short);
@@ -25,7 +25,7 @@ void func_0881182C(V *, const V *, const V *);
 void func_088113E8(O *);
 }
 inline void Near2(float &v, const float &t) { if (!(__builtin_allegrex_abs_s(v - t) < 0.1f)) v = t; }
-inline void NearA(float &v, const float &t) { if (!(func_0890FB48(v, t) < 2.0f)) v = t; }
+inline void NearA(float &v, const float &t) { if (!(Angle_AbsDiff(v, t) < 2.0f)) v = t; }
 extern "C" void func_088123FC(O *o, const V *pos, const V *rot)
 {
     Near2(o->pos.x, pos->x);

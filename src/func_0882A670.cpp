@@ -19,10 +19,10 @@ extern "C" {
 const Vec3 *Field_GetPoint(int, int *);
 void Actor_GetPos(Actor *, V *);
 void *BgField_GetNavigation(void);
-int func_08918F5C(void *, const V *, const V *);
-int func_08918E2C(void *, const V *, const V *);
-void func_08919094(V *, int);
-void func_08919110(void *, const V *, V *);
+int NavGrid_GetDistance(void *, const V *, const V *);
+int NavGrid_GetDirection(void *, const V *, const V *);
+void NavGrid_DirToVec(V *, int);
+void NavGrid_GetCellCenter(void *, const V *, V *);
 inline void Set(V &v, const Vec3 &p) { v.x = p.x; v.y = p.y; v.z = p.z; }
 void func_0882A670(Actor *a)
 {
@@ -40,9 +40,9 @@ void func_0882A670(Actor *a)
             Actor_GetPos(a, &pos);
             d = pos - goal;
             d.y = 0.0f;
-            int cells = func_08918F5C(BgField_GetNavigation(), &pos, &goal);
+            int cells = NavGrid_GetDistance(BgField_GetNavigation(), &pos, &goal);
             if (cells >= 4)
-                mask = func_08918E2C(BgField_GetNavigation(), &pos, &goal);
+                mask = NavGrid_GetDirection(BgField_GetNavigation(), &pos, &goal);
             if (Len(d) <= reach || (cells >= 4 && !mask)) {
                 if (a->pathTo != -1)
                     a->pathFrom = a->pathTo;
@@ -55,10 +55,10 @@ void func_0882A670(Actor *a)
                 }
             } else if (a->pathTo == -1 && cells >= 4 && mask) {
                 V dir, cell;
-                func_08919094(&dir, mask);
+                NavGrid_DirToVec(&dir, mask);
                 goal = dir;
                 goal *= 4.0f;
-                func_08919110(BgField_GetNavigation(), &pos, &cell);
+                NavGrid_GetCellCenter(BgField_GetNavigation(), &pos, &cell);
                 goal += cell;
             }
             *(V *)&a->pathGoal = goal;

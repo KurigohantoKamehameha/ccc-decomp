@@ -2,7 +2,7 @@
 
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
-void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *); float Vfpu_Sqrtf(float); void func_089198DC(V *, const V *, const V *, float);
+void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *); float Vfpu_Sqrtf(float); void Vec3_RotateAxis(V *, const V *, const V *, float);
 }
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
@@ -61,12 +61,12 @@ inline float LenD(const V &a, const V &b) { return Len(a - b); }
 inline void Sub3(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline void Mul3(V &o, const V &a, float k) { V r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
 inline float Rad(float w) { return w * 0.017453292f; }
-inline void Rot2(V *r, const V *a, const V *u, float w) { func_089198DC(r, a, u, w * 0.017453292f); }
-inline void Rot3(V &r, const V &a, const V &u, float w) { V *pr = &r; const V *pa = &a, *pu = &u; w = w * 0.017453292f; func_089198DC(pr, pa, pu, w); }
-inline void Rot4(V &r, const V &a, const V &u, const float &w) { func_089198DC(&r, &a, &u, w * 0.017453292f); }
-inline V Rot5(const V &a, const V &u, float w) { V r; func_089198DC(&r, &a, &u, w * 0.017453292f); return r; }
-inline void Rot6(V *r, const V &a, const V &u, float w) { func_089198DC(r, &a, &u, w * 0.017453292f); }
-inline void Rot(V &r, const V &a, const V &u, float w) { func_089198DC(&r, &a, &u, w * 0.017453292f); }
+inline void Rot2(V *r, const V *a, const V *u, float w) { Vec3_RotateAxis(r, a, u, w * 0.017453292f); }
+inline void Rot3(V &r, const V &a, const V &u, float w) { V *pr = &r; const V *pa = &a, *pu = &u; w = w * 0.017453292f; Vec3_RotateAxis(pr, pa, pu, w); }
+inline void Rot4(V &r, const V &a, const V &u, const float &w) { Vec3_RotateAxis(&r, &a, &u, w * 0.017453292f); }
+inline V Rot5(const V &a, const V &u, float w) { V r; Vec3_RotateAxis(&r, &a, &u, w * 0.017453292f); return r; }
+inline void Rot6(V *r, const V &a, const V &u, float w) { Vec3_RotateAxis(r, &a, &u, w * 0.017453292f); }
+inline void Rot(V &r, const V &a, const V &u, float w) { Vec3_RotateAxis(&r, &a, &u, w * 0.017453292f); }
 extern "C" void func_08832138(Cam *s)
 {
     Battle *b = Battle_Get();
@@ -100,7 +100,7 @@ extern "C" void func_08832138(Cam *s)
         int d = s->f410 - e.st2;
         if (d >= 0) {
             float a = 0.0f; float w = a; EaseB(w, e.mode, d, e.tot2, a, e.d2);
-            { V df, m, up; V *pf = &df; V *pm = &m; const V *pu = &up; up.x = a; up.y = 1.0f; up.z = a; V dir = NrmQ(p - q); V r; const V *pd = &dir; Sub3(df, p, q); float len = LenB(df); func_089198DC(&r, pd, pu, w * 0.017453292f); Mul3(df, r, len); Add3(m, q, df); p = m; }
+            { V df, m, up; V *pf = &df; V *pm = &m; const V *pu = &up; up.x = a; up.y = 1.0f; up.z = a; V dir = NrmQ(p - q); V r; const V *pd = &dir; Sub3(df, p, q); float len = LenB(df); Vec3_RotateAxis(&r, pd, pu, w * 0.017453292f); Mul3(df, r, len); Add3(m, q, df); p = m; }
         }
     }
     if (wp) s->f340 = p;

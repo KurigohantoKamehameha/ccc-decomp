@@ -8,7 +8,7 @@ extern void *g_Sound;
 extern int D_08A289AC;
 extern const char D_089B6368[1];
 void Mob_Play(Mob *, int, int, int);
-int func_08912CCC(void *, int);
+int Sound_IsVoicePlaying(void *, int);
 int Sound_PlayVoice(void *, int, int, unsigned char, int, int);
 int Mob_FindPart(void *, const char *);
 void func_088E4ED8(void *, int, int, int);
@@ -17,7 +17,7 @@ const char *Chunk_Find(void *, int);
 void func_08873E34(void *, const char *, int);
 void func_0887402C(void *, int);
 void func_08874300(void *);
-bool func_0890E9E8(Pad *, int);
+bool Pad_IsMenuRepeat(Pad *, int);
 int func_088E5E20(Mob *);
 void Sound_StopVoice(void *, int, int);
 }
@@ -29,7 +29,7 @@ extern "C" void func_0887B408(S *s)
     switch (s->f54) {
     case 0:
         Mob_Play(s->f48, -1, 2, 0);
-        if (!func_08912CCC(g_Sound, 0x2E)) { unsigned char z = 0; Sound_PlayVoice(g_Sound, 0x2E, 0, z, 0, 0x7F); }
+        if (!Sound_IsVoicePlaying(g_Sound, 0x2E)) { unsigned char z = 0; Sound_PlayVoice(g_Sound, 0x2E, 0, z, 0, 0x7F); }
         s->f54 = 1;
         break;
     case 1:
@@ -60,10 +60,10 @@ extern "C" void func_0887B408(S *s)
                 D_08A289AC = s->f58;
                 break;
             }
-        } else if (func_0890E9E8(pad, 2)) {
+        } else if (Pad_IsMenuRepeat(pad, 2)) {
             if (--s->f58 < 0) s->f58 = 1;
             ch = 1;
-        } else if (func_0890E9E8(pad, 4)) {
+        } else if (Pad_IsMenuRepeat(pad, 4)) {
             if (++s->f58 >= 2) s->f58 = 0;
             ch = 1;
         }

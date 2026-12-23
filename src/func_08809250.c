@@ -1,7 +1,7 @@
 typedef int s32;
 void func_088E3D3C(void *);
 void func_088E3D6C(void *);
-void func_08901354(void *);
+void Model_DrawSorted(void *);
 void func_08809250(s32 arg0)
 {
   s32 var_s1_2;
@@ -18,7 +18,7 @@ void func_08809250(s32 arg0)
     var_s1 += 0x420;
   }
   while (var_s2 < 4);
-  func_08901354(arg0 + 0x3F0);
+  Model_DrawSorted(arg0 + 0x3F0);
   var_s1_2 = 0;
   var_s0 = arg0 + 0xAE0;
   do

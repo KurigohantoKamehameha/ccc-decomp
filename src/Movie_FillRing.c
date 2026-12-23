@@ -8,13 +8,13 @@ typedef struct Packet {
     char data[0x800];
 } Packet;
 
-void func_08918114(Ring *);
-int func_08918014(Ring *);
+void MovieRing_UpdateState(Ring *);
+int MovieRing_GetState(Ring *);
 int sceMpegRingbufferAvailableSize(void *);
 int sceMpegRingbufferPut(void *, int, int);
-void func_0891801C(Ring *, int);
-void func_089180CC(Ring *);
-void func_089180F0(Ring *);
+void MovieRing_SetState(Ring *, int);
+void MovieRing_SetEndFlags(Ring *);
+void MovieRing_SetReadEnd(Ring *);
 void sceKernelDelayThread(int);
 void sceKernelExitThread(int);
 
@@ -23,14 +23,14 @@ int Movie_FillRing(int argc, Ring **argp) {
     Ring *p = *argp;
     int pos = 0;
     while (1) {
-        func_08918114(p);
-        if (func_08918014(p) == 3) break;
+        MovieRing_UpdateState(p);
+        if (MovieRing_GetState(p) == 3) break;
         size = sceMpegRingbufferAvailableSize(p->ring);
-        if (func_08918014(p) == 1) {
+        if (MovieRing_GetState(p) == 1) {
             size = sceMpegRingbufferPut(p->ring, 0x20, size);
             if (size < 0) {
-                func_0891801C(p, 2);
-                func_089180CC(p);
+                MovieRing_SetState(p, 2);
+                MovieRing_SetEndFlags(p);
                 size = 0;
             }
             pos += (int)((Packet *)0 + size);
@@ -38,9 +38,9 @@ int Movie_FillRing(int argc, Ring **argp) {
         } else {
             size = p->total;
         }
-        if (pos == size && func_08918014(p) == 1) {
-            func_0891801C(p, 3);
-            func_089180F0(p);
+        if (pos == size && MovieRing_GetState(p) == 1) {
+            MovieRing_SetState(p, 3);
+            MovieRing_SetReadEnd(p);
             break;
         }
         sceKernelDelayThread(100);

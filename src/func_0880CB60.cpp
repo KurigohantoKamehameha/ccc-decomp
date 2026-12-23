@@ -3,7 +3,7 @@
 struct Mat { Vec4A x, y, z, w; };
 struct State { int f0, f4; char p8[0x14]; int f1C; };
 
-extern "C" { extern State g_GameState; void *BgField_Get(void); int BgField_IsHidden(void *); int Chara_GetKind(Actor *); int func_08805724(void); void Actor_GetPos(Actor *, Vec3A *); int Field_HasFlag(int); int BgField_CheckCurrentWalkable(Vec3A *); void func_088FCF98(ActorModel *, int, Mat *); int Flag_Get(int); void Vfpu_Mat4Identity(Mat *); int func_0880843C(void); float sceVfpuScalarAtan2(float, float); float func_08919A0C(Vec3A *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); float Actor_GetYaw(Actor *); void Vfpu_Mat4Mul(Mat *, Mat *, Mat *); void func_0880BD10(Actor *, Mat *); extern char D_2002050[], D_200206E[]; }
+extern "C" { extern State g_GameState; void *BgField_Get(void); int BgField_IsHidden(void *); int Chara_GetKind(Actor *); int func_08805724(void); void Actor_GetPos(Actor *, Vec3A *); int Field_HasFlag(int); int BgField_CheckCurrentWalkable(Vec3A *); void func_088FCF98(ActorModel *, int, Mat *); int Flag_Get(int); void Vfpu_Mat4Identity(Mat *); int func_0880843C(void); float sceVfpuScalarAtan2(float, float); float Vec3_GetPitch(Vec3A *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); float Actor_GetYaw(Actor *); void Vfpu_Mat4Mul(Mat *, Mat *, Mat *); void func_0880BD10(Actor *, Mat *); extern char D_2002050[], D_200206E[]; }
 inline float Fabs(float v) { return __builtin_allegrex_abs_s(v); }
 inline bool Room(State *s) { return s->f1C != 0x9C && s->f1C != 0x9D; }
 extern "C" void func_0880CB60(Actor *a, int air, bool on)
@@ -76,7 +76,7 @@ extern "C" void func_0880CB60(Actor *a, int air, bool on)
                             if (!ok && (n.y >= 0.9995f && n.y <= 1.0005f))
                                 n.x = n.z = 0.0f;
                             float yaw = sceVfpuScalarAtan2(n.x, n.z);
-                            sceVfpuMatrix4RotX(&m, &m, func_08919A0C(&n) + 1.5707964f);
+                            sceVfpuMatrix4RotX(&m, &m, Vec3_GetPitch(&n) + 1.5707964f);
                             sceVfpuMatrix4RotY(&m, &m, yaw);
                         }
                         p.x = bone.w.x;

@@ -6,7 +6,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 extern int D_08A29A48;
-void func_0890F160(int param_1,int param_2);
+void Task_SetPriority(int param_1,int param_2);
 
 void func_088B4D98(int param_1)
 
@@ -23,6 +23,6 @@ void func_088B4D98(int param_1)
   *(int *)(param_1 + 100) = iVar2;
   **(undefined4 **)(iVar2 + 0x1c) = 0x1b;
   List_PushBack(D_08A29A48,param_1);
-  func_0890F160(param_1,2);
+  Task_SetPriority(param_1,2);
   return;
 }

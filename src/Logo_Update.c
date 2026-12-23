@@ -23,7 +23,7 @@ typedef struct {
 extern void *D_08A29A48;
 extern char D_08A2C798[1];
 extern int D_089B7628[1];
-void func_0890F160(void *, int);
+void Task_SetPriority(void *, int);
 
 Logo *Logo_Update(Logo *logo)
 {
@@ -49,6 +49,6 @@ Logo *Logo_Update(Logo *logo)
     logo->surface.flags = 0;
     logo->surface.active = 1;
     List_PushBack(D_08A29A48, logo);
-    func_0890F160(logo, 7);
+    Task_SetPriority(logo, 7);
     return logo;
 }

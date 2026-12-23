@@ -8,10 +8,10 @@ extern unsigned char D_08ADFB90[1];
 extern int D_08ADFB94[1];
 extern struct Chan D_08ADFB9C[1];
 extern struct Fade D_08ADFC1C[1];
-int func_0891022C(int);
-int func_08912D28(struct Sound *, int);
+int At3_IsValidChannel(int);
+int Sound_IsStreamPlaying(struct Sound *, int);
 int Sound_PlayAt3(struct Chan *);
-void func_0891052C(int, int);
+void At3_SetVolume(int, int);
 void Sound_StopAt3(int);
 }
 extern "C" int Sound_PlayVoice(struct Sound *s, int id, int ch, unsigned char resume, int fade, int vol) {
@@ -19,7 +19,7 @@ extern "C" int Sound_PlayVoice(struct Sound *s, int id, int ch, unsigned char re
     if (ch == 0) vol = (int)((float)vol * ((float)s->v0 / 10.0f));
     else vol = (int)((float)vol * ((float)s->v1 / 10.0f));
     struct Entry e = D_08A027DC[id];
-    if (ch == -1 || !func_0891022C(ch)) goto fail;
+    if (ch == -1 || !At3_IsValidChannel(ch)) goto fail;
     struct Chan c;
     c.name = e.name;
     c.ch = ch;
@@ -44,7 +44,7 @@ extern "C" int Sound_PlayVoice(struct Sound *s, int id, int ch, unsigned char re
     } else {
         f.mode = 2;
     }
-    if (!func_08912D28(s, ch)) {
+    if (!Sound_IsStreamPlaying(s, ch)) {
         s->ch[ch] = c;
         s->fade[ch] = f;
         if (Sound_PlayAt3(&s->ch[ch]) < 0) goto fail;
@@ -62,7 +62,7 @@ extern "C" int Sound_PlayVoice(struct Sound *s, int id, int ch, unsigned char re
         return ch;
     }
 start:
-    func_0891052C(ch, 0);
+    At3_SetVolume(ch, 0);
 done:
     return ch;
 }

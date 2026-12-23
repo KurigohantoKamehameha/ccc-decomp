@@ -12,7 +12,7 @@ int Layout_Ctor(void *);
 int func_08893FE4(int);
 int func_0889C9AC(void *);
 int Surface_Ctor(void *);
-int func_0890F160(void *, int);
+int Task_SetPriority(void *, int);
 int InfoMatrixState_Ctor(void *);
 int InfoMatrix_SetState(void *, int *, int);
 extern int D_089B64A0;
@@ -66,7 +66,7 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
         var_a0 = (void *)((signed char *)var_a0 + 4);
     } while (temp_a2 != 0);
     List_PushBack(D_08A29A48, arg0, temp_a2);
-    func_0890F160(arg0, 7);
+    Task_SetPriority(arg0, 7);
     InfoMatrix_SetState(temp_s2, &D_089B64A0, 0);
     func_08893FE4(0);
     if (arg0->f1310 == 1) {

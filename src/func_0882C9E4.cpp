@@ -13,7 +13,7 @@ struct Orbit {
 extern "C" void Vfpu_Vec3Sub(OrbitVector *, const OrbitVector *, const OrbitVector *);
 extern "C" void Vfpu_Vec3Add(OrbitVector *, const OrbitVector *, const OrbitVector *);
 
-extern "C" void func_089197A4(OrbitVector *, const OrbitVector *, float);
+extern "C" void Vec3_RotateX(OrbitVector *, const OrbitVector *, float);
 
 extern "C" void func_0882C9E4(Orbit *orbit, float angle)
 {
@@ -26,7 +26,7 @@ extern "C" void func_0882C9E4(Orbit *orbit, float angle)
     OrbitVector *result = &sum;
     offset.y = delta.y;
     offset.z = delta.z;
-    func_089197A4(out, &offset, angle);
+    Vec3_RotateX(out, &offset, angle);
     center.x = orbitValue->center.x;
     center.y = orbitValue->center.y;
     center.z = orbitValue->center.z;

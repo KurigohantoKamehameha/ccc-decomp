@@ -6,17 +6,17 @@ void sceKernelRegisterExitCallback(int);
 void sceImposeSetLanguageMode(int, int);
 void func_0890E804(void);
 void Power_RegisterCallback(void);
-void func_0890E5A0(void (*)(void));
+void Debug_SetPrintHook(void (*)(void));
 void func_088072CC(void);
 void FileSys_Init(void);
-void func_0890C508(int (*)(void *));
+void File_SetHeapPicker(int (*)(void *));
 int func_088E0E7C(void *);
-void func_0890D9AC(void);
+void FileTask_InitQueue(void);
 void Gfx_SetClock(void);
-void func_08911BB0(void *);
+void Sound_Ctor(void *);
 void func_088E7048(int, int, int);
 void func_088E4398(void);
-void func_08914598(void *);
+void SystemDialog_Ctor(void *);
 void func_088E116C(void);
 void func_0882BE18(void *);
 void AreaShape_InitList(void);
@@ -40,9 +40,9 @@ extern void *D_08A29B10;
 extern void *D_08A27468;
 extern char D_08A2B65B;
 }
-struct S1 { char pad[0x19C90]; S1() { func_08911BB0(this); } };
+struct S1 { char pad[0x19C90]; S1() { Sound_Ctor(this); } };
 struct S2 { char pad[0x48]; S2() { List_Init(this, 0); } };
-struct S3 { char pad[0x50]; S3() { func_08914598(this); } };
+struct S3 { char pad[0x50]; S3() { SystemDialog_Ctor(this); } };
 struct S4 { char pad[0x590]; S4() { func_0882BE18(this); } };
 static inline void *operator new(unsigned int sz) { return Mem_New(sz); }
 extern "C" void Game_InitSystem(void) {
@@ -53,10 +53,10 @@ extern "C" void Game_InitSystem(void) {
     Mem_InitHeaps();
     func_0890E804();
     Power_RegisterCallback();
-    func_0890E5A0(func_088072CC);
+    Debug_SetPrintHook(func_088072CC);
     FileSys_Init();
-    func_0890C508(func_088E0E7C);
-    func_0890D9AC();
+    File_SetHeapPicker(func_088E0E7C);
+    FileTask_InitQueue();
     Gfx_SetClock();
     new S1;
     D_08A29A48 = new S2;

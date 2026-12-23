@@ -2,25 +2,25 @@ struct Task { char name[0x40]; int flags; unsigned state; long long size; void *
 struct ListNode { struct Task *task; struct ListNode *next; };
 struct SaveState { char p0[0x58]; int f58; };
 extern "C" {
-void func_0890B980(void);
-int func_0890B2F0(void);
-int func_0890B4D8(void);
-void func_0890B774(void);
+void Binder_UpdateSwitch(void);
+int Binder_IsSwitching(void);
+int Binder_CheckLoader(void);
+void Binder_FallBackToDisc(void);
 char *strcpy(char *, const char *);
-int func_0890B368(char *, long long *);
+int Binder_GetFileSize(char *, long long *);
 void *Heap_Get(int);
 void *Heap_NewOrFail(void *, int, int, int, const char *, int);
 void *Heap_NewTaggedOrFail(void *, int, int, int, const char *, int);
-int func_0890B3C0(int, char *, long long, long long, void *, long long);
+int Binder_LoadFile(int, char *, long long, long long, void *, long long);
 int func_0897C300(int, int *);
-int func_0890B490(void);
+int Binder_IsDiscReady(void);
 void ObjFile_CreateEntry(struct Task *, void *, int, int, int);
-void func_0890CE9C(struct Task *, void *, int, int, int);
+void ObjFile_CreateBufferEntry(struct Task *, void *, int, int, int);
 void ObjFile_CreatePackEntry(struct Task *, void *, int, int, int, int, int);
 void DList_Remove(void *);
 void func_088E416C(int, void *);
 void func_0897C1E8(int);
-void func_0890DA58(struct Task *);
+void FileTask_Remove(struct Task *);
 void func_0896E640(void);
 extern struct ListNode D_08B6C460;
 extern struct SaveState g_Save;
@@ -28,10 +28,10 @@ extern int D_08B6C46C, D_08B6C470;
 extern const long long D_089BE708;
 extern const char D_089BE720[1];
 void FileTask_Update(void) {
-    func_0890B980();
-    if (func_0890B2F0()) return;
-    if (func_0890B4D8()) {
-        func_0890B774();
+    Binder_UpdateSwitch();
+    if (Binder_IsSwitching()) return;
+    if (Binder_CheckLoader()) {
+        Binder_FallBackToDisc();
         g_Save.f58 = 0;
         return;
     }
@@ -43,14 +43,14 @@ void FileTask_Update(void) {
         strcpy(path, t->name);
         switch ((int)t->state) {
         case 0:
-            func_0890B368(path, &t->size);
+            Binder_GetFileSize(path, &t->size);
             if (t->flags & 0x10) t->data = Heap_NewTaggedOrFail(Heap_Get(t->heap), (int)t->size, 3, 0x10, D_089BE720, 0xF7);
             else if (t->flags & 4) t->data = Heap_NewTaggedOrFail(Heap_Get(t->heap), (int)t->size, 3, 0x10, D_089BE720, 0xFE);
             else t->data = Heap_NewOrFail(Heap_Get(t->heap), (int)t->size, 3, 0x10, D_089BE720, 0x104);
             if (!t->data) break;
             t->state = 0xA;
         case 0xA:
-            if (func_0890B3C0(D_08B6C470, path, D_089BE708, t->size, t->data, t->size)) break;
+            if (Binder_LoadFile(D_08B6C470, path, D_089BE708, t->size, t->data, t->size)) break;
             t->state = 0x14;
         case 0x14:
             func_0897C300(D_08B6C470, &st);
@@ -58,11 +58,11 @@ void FileTask_Update(void) {
             else if (st == 3) t->state = 0xA;
             if ((int)t->state != 0x1E) break;
         case 0x1E:
-            if (!func_0890B490()) break;
+            if (!Binder_IsDiscReady()) break;
             t->state = 0x28;
         case 0x28: {
             if (t->flags & 0x40) ObjFile_CreateEntry(t, t->data, t->flags, (int)t->size, t->heap);
-            else if (t->flags & 0x10) func_0890CE9C(t, t->data, t->flags, (int)t->size, t->heap);
+            else if (t->flags & 0x10) ObjFile_CreateBufferEntry(t, t->data, t->flags, (int)t->size, t->heap);
             else ObjFile_CreatePackEntry(t, t->data, t->flags, (int)t->size, t->heap, t->f58, t->f5C);
             DList_Remove(&t->node);
             func_088E416C(D_08B6C46C, t);
@@ -74,7 +74,7 @@ void FileTask_Update(void) {
         case 0x33:
             func_0897C300(D_08B6C470, &st2);
             if (st2) break;
-            func_0890DA58(t);
+            FileTask_Remove(t);
             break;
         }
     }

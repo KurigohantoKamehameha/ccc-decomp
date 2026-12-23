@@ -1,2 +1,2 @@
-extern "C" int func_08911384(int, int, int, int);
-extern "C" int func_088BBBB0(int a, int b, int c, int d){ return func_08911384(a, b, c, d); }
+extern "C" int SeVoice_IsPlaying(int, int, int, int);
+extern "C" int func_088BBBB0(int a, int b, int c, int d){ return SeVoice_IsPlaying(a, b, c, d); }

@@ -21,7 +21,7 @@ extern int func_088FD69C(void *, const char *);
 extern Part *func_088FD5D4(void *, int);
 extern int func_088FE7E0(void *, int);
 extern int func_088FE820(void *, int);
-extern void func_08909E30(int, int, int, int, int, int, int, int);
+extern void Palette_SetColor(int, int, int, int, int, int, int, int);
 
 void Actor_SetGlassColor(Actor *actor, const Color *colors, int count)
 {
@@ -41,7 +41,7 @@ void Actor_SetGlassColor(Actor *actor, const Color *colors, int count)
     int second = func_088FE820(resource, index);
     int colorIndex = 0;
     if (colorIndex < count) do {
-        func_08909E30(first, second, part->mesh->value, colorIndex,
+        Palette_SetColor(first, second, part->mesh->value, colorIndex,
                       colors[colorIndex].red, colors[colorIndex].green,
                       colors[colorIndex].blue, colors[colorIndex].alpha);
         ++colorIndex;

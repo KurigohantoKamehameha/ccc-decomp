@@ -13,8 +13,8 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK OptionMenu_SetStageParts(void *);
-s32 func_0890B2F0();
-M2C_UNK func_0890B758(s32);
+s32 Binder_IsSwitching();
+M2C_UNK Binder_UseSavedData(s32);
 M2C_UNK OptionMenu_SetState(void *, M2C_UNK *, M2C_UNK);
 M2C_UNK OptionMenu_SetPhase(void *, M2C_UNK);
 extern M2C_UNK D_089B8650;
@@ -27,10 +27,10 @@ void OptionMenu_UpdateOpen(void *arg0) {
     case 0:
         Layout_PlayMotion(((void *)((s8 *)arg0 + 0x50)), 1, 1, 0);
         OptionMenu_SetPhase(((void *)((s8 *)arg0 + 0x85C)), 1);
-        func_0890B758((g_Save.config.f58 != 0) & 0xFF);
+        Binder_UseSavedData((g_Save.config.f58 != 0) & 0xFF);
         break;
     case 1:
-        if ((Layout_IsMotionStop(((void *)((s8 *)arg0 + 0x50))) != 0) && (func_0890B2F0() == 0)) {
+        if ((Layout_IsMotionStop(((void *)((s8 *)arg0 + 0x50))) != 0) && (Binder_IsSwitching() == 0)) {
             OptionMenu_SetState(((void *)((s8 *)arg0 + 0x85C)), &D_089B8650, 0);
         }
         break;

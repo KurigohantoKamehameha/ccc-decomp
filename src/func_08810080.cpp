@@ -10,7 +10,7 @@ struct AngleInterpolation {
     int secondMode;
 };
 
-extern "C" float func_0890FAD4(float, float);
+extern "C" float Angle_Diff(float, float);
 extern "C" float func_08810280(AngleInterpolation *);
 
 static inline int NextFrame(const int &current, const int &limit)
@@ -28,7 +28,7 @@ extern "C" void func_08810080(AngleInterpolation *object, int mode, unsigned cha
 {
     if (enabled && object->frame < object->limit) {
         object->firstMode = mode;
-        float sample = func_0890FAD4(object->targetAngle, object->originAngle);
+        float sample = Angle_Diff(object->targetAngle, object->originAngle);
         if (mode == 1) {
             float bound = func_08810280(object);
             object->value = bound;

@@ -106,8 +106,8 @@ extern "C" Ent *Treasure_GetTable(void);
 extern "C" int func_08805D50(int);
 extern "C" int func_08805DB4(int);
 extern "C" float sceVfpuScalarAtan2(float, float);
-extern "C" float func_08919A0C(Vec3WA *);
-extern "C" float func_08919A74(float, float);
+extern "C" float Vec3_GetPitch(Vec3WA *);
+extern "C" float Angle_AbsDiffRad(float, float);
 extern "C" void sceVfpuMatrix4RotX(Mat4A *, float, Mat4A *);
 extern "C" void func_08998BD4(Vec4A *, Mat4A *, Vec4A *);
 extern "C" void func_08998A9C(Vec4A *, const Vec4A *);
@@ -150,7 +150,7 @@ extern "C" void FieldObj_SetHiddenById(int, int);
 extern "C" Task *EffectSystem_CreateWithCallback(int, int, void (*)(void));
 extern "C" void FieldEffect_Add(void);
 extern "C" void FieldObj_SetCheckpointActive(int, int);
-extern "C" float func_089078A0(void *);
+extern "C" float Motion_GetLength(void *);
 extern "C" void FieldObj_ToggleShield(int, int);
 extern "C" void FieldObj_UpdateFade(FO *);
 extern "C" void FieldObj_RestoreColorAll(void);
@@ -456,8 +456,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         SubTo(st, tmp, G->pos);
         tmp = st;
         yaw = sceVfpuScalarAtan2(tmp.x, tmp.z);
-        apitch = func_08919A0C(&tmp);
-        diff = func_08919A74(yaw, G->ry);
+        apitch = Vec3_GetPitch(&tmp);
+        diff = Angle_AbsDiffRad(yaw, G->ry);
         lim = *aafb * 0.017453292f;
         if (lim < diff) {
             yaw = G->ry + lim;
@@ -465,7 +465,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         if (diff < -0.017453292f * *aafb) {
             yaw = G->ry - lim;
         }
-        diff = func_08919A74(apitch, G->rx);
+        diff = Angle_AbsDiffRad(apitch, G->rx);
         lim = *fc * 0.017453292f;
         if (lim < diff) {
             apitch = G->rx + lim;
@@ -853,7 +853,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         if (f && f->f4C) {
             R *r = *f->f4C;
             if (r) {
-                if (!(v < func_089078A0(r->f80))) v = func_089078A0(r->f80);
+                if (!(v < Motion_GetLength(r->f80))) v = Motion_GetLength(r->f80);
                 r->f10C = v;
                 SetHide(r, false);
                 func_088FBD38(r);

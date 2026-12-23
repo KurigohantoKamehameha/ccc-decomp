@@ -11,18 +11,18 @@ extern struct Chan D_08ADFB9C[1];
 extern struct Fade D_08ADFC1C[1];
 extern char *D_08A27468;
 struct Mat44A *func_088F2F2C(void *);
-int func_08910440(int);
+int At3_IsPlaying(int);
 int Sound_GetStopTimeAt3(int);
-int func_08910A00(int);
-void func_08910A14(int);
-void func_0891052C(int, int);
+int At3_IsFinished(int);
+void At3_UpdateDelay(int);
+void At3_SetVolume(int, int);
 void Sound_StopAt3(int);
 int Sound_PlayAt3(struct Chan *);
-void func_08913574(struct Sound *);
-void func_08911638(void);
+void Sound_UpdateQueuedSe(struct Sound *);
+void SeVoice_UpdateFinished(void);
 }
 inline unsigned char BaseVolume(struct Sound *s, int ch) { return ch == 0 ? s->v0 : s->v1; }
-inline void SetVolume(struct Sound *s, int ch, int vol) { func_0891052C(ch, (int)((float)vol * ((float)BaseVolume(s, ch) / 10.0f))); }
+inline void SetVolume(struct Sound *s, int ch, int vol) { At3_SetVolume(ch, (int)((float)vol * ((float)BaseVolume(s, ch) / 10.0f))); }
 inline int Lerp(const int &a, const int &b, const float &t) { return (int)((float)a + (float)(b - a) * t); }
 extern "C" void Sound_Update(struct Sound *s) {
     struct Mat44A view = D_08B64E10;
@@ -32,12 +32,12 @@ extern "C" void Sound_Update(struct Sound *s) {
     for (int i = 0; i < 0x32F6; i++) {
         int ch = s->ids[i];
         if (ch != -1) {
-            if (!func_08910440(ch)) {
+            if (!At3_IsPlaying(ch)) {
                 s->times[i] = Sound_GetStopTimeAt3(s->ids[i]);
                 s->ids[i] = -1;
             } else {
                 if (s->fade[ch].mode == 0) {
-                    if (func_08910A00(ch)) {
+                    if (At3_IsFinished(ch)) {
                         int vol = Lerp(0, s->ch[ch].volume, s->fade[ch].value);
                         SetVolume(s, ch, vol);
                         s->fade[ch].value += s->fade[ch].step;
@@ -65,22 +65,22 @@ extern "C" void Sound_Update(struct Sound *s) {
                     SetVolume(s, ch, s->ch[ch].volume);
                 }
             }
-            func_08910A14(ch);
+            At3_UpdateDelay(ch);
             n++;
         }
         if (n >= 2) break;
     }
     for (int i = 0; i < 2; i++) {
-        if (D_08ADFB90[i] && !func_08910440(i)) {
+        if (D_08ADFB90[i] && !At3_IsPlaying(i)) {
             s->ch[i] = D_08ADFB9C[i];
             s->fade[i] = D_08ADFC1C[i];
             D_08ADFB90[i] = 0;
             if (Sound_PlayAt3(&s->ch[i]) >= 0) {
-                if (s->fade[i].mode == 0) func_0891052C(i, 0);
+                if (s->fade[i].mode == 0) At3_SetVolume(i, 0);
                 s->ids[D_08ADFB94[i]] = i;
             }
         }
     }
-    func_08913574(s);
-    func_08911638();
+    Sound_UpdateQueuedSe(s);
+    SeVoice_UpdateFinished();
 }

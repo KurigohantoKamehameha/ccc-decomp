@@ -11,7 +11,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 void * Layout_Init(void *);
-void func_0890F160(void *, int);
+void Task_SetPriority(void *, int);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern s32 D_08A29A48;
 extern M2C_UNK D_08A2CCE0;
@@ -24,7 +24,7 @@ void *AreaTitle_Ctor(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xB4) = arg1;
     memset(((void *)((s8 *)arg0 + 0xB8)), 0, 0x40);
     List_PushBack(D_08A29A48, (int)(arg0));
-    func_0890F160(arg0, 7);
+    Task_SetPriority(arg0, 7);
     return arg0;
 }
 

@@ -17,7 +17,7 @@ void BgField_Unload(Obj *);
 void Field_ReleaseMapPak(Obj *);
 void __vec_delete(void *, int, int, void *, int, int);
 void FieldModelSlot_Dtor(void *, int);
-void func_08909234(void *, int);
+void PaletteList_Dtor(void *, int);
 void func_088FB21C(void *);
 void func_088FB1C4(void *, int);
 void Mem_Free(void *);
@@ -66,7 +66,7 @@ extern "C" void BgField_Dtor(Obj *o, int flags)
         FREE_VECTOR(o->blocks);
         FREE_VECTOR(o->f144);
         FREE_VECTOR(o->f138);
-        __vec_delete(o->slots, 5, 8, (void *)func_08909234, 0, 0);
+        __vec_delete(o->slots, 5, 8, (void *)PaletteList_Dtor, 0, 0);
         if (flags & 1) Mem_Free(o);
     }
 }

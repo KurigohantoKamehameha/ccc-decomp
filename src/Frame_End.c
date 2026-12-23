@@ -19,9 +19,9 @@ extern void func_088EE6C0(void);
 extern void ScreenBreak_Draw(void);
 extern void func_088E3178(void);
 extern void func_0883FCB0(void);
-extern void func_089146E4(void *);
-extern void *func_08913E38(void);
-extern void func_08913E44(void *);
+extern void SystemDialog_UpdateDialogs(void *);
+extern void *InstallTask_Get(void);
+extern void InstallTask_UpdateDialog(void *);
 extern void func_088E2CD4(void);
 void Frame_End(void)
 {
@@ -52,11 +52,11 @@ void Frame_End(void)
     func_088E3178();
     func_0883FCB0();
     Gfx_WaitVblank(D_08A2B658);
-    func_089146E4(D_08A29B10);
+    SystemDialog_UpdateDialogs(D_08A29B10);
     {
-        void *p = func_08913E38();
+        void *p = InstallTask_Get();
         if (p)
-            func_08913E44(p);
+            InstallTask_UpdateDialog(p);
     }
     func_088E2CD4();
 }

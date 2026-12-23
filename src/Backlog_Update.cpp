@@ -4,7 +4,7 @@ struct Mob { int flags; N1 *l; };
 struct Btn { int held; int pressed; };
 struct Pad { int f0, f4; Btn btn[12]; };
 struct O { char p[72]; Mob *f48; char q[4]; char f50[144]; int e0, fE4, fE8, eC; float fF0, fF4, fF8, fFC; };
-extern "C" { extern Pad g_Pad; extern int g_GameState; extern void *g_Sound; int Field_HasFlag(int); void Field_ClearFlag(int); void func_0896C324(unsigned char); int Mob_Play(Mob *, int, int, int); unsigned char func_0890E978(Pad *, int); void func_0889CCBC(void *, int); void func_0889CCF4(void *, int); void func_0889CC00(void *); void func_0889CD60(void *, unsigned char); void func_088E6D64(Mob *); void func_088E48E4(N1 *, int, int, int); void EffectSystem_SetPaused(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); }
+extern "C" { extern Pad g_Pad; extern int g_GameState; extern void *g_Sound; int Field_HasFlag(int); void Field_ClearFlag(int); void func_0896C324(unsigned char); int Mob_Play(Mob *, int, int, int); unsigned char Pad_IsFastRepeat(Pad *, int); void func_0889CCBC(void *, int); void func_0889CCF4(void *, int); void func_0889CC00(void *); void func_0889CD60(void *, unsigned char); void func_088E6D64(Mob *); void func_088E48E4(N1 *, int, int, int); void EffectSystem_SetPaused(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); }
 inline void PlaySe(int id, bool b, int c, int d, int e) { Sound_PlaySeIndex(g_Sound, id, b, c, d, e); }
 inline unsigned char Released(Pad *pad, int i) { return pad->btn[i].pressed == 0; }
 extern "C" void Backlog_Update(O *s)
@@ -32,10 +32,10 @@ extern "C" void Backlog_Update(O *s)
             s->f48->flags &= ~1;
             Mob_Play(s->f48, -1, 1, 0);
             PlaySe(5, 0, 0, 0x7F, 0x40);
-        } else if (func_0890E978(pad, 2)) {
+        } else if (Pad_IsFastRepeat(pad, 2)) {
             dir = -1;
             s->fF8 += 24.0f;
-        } else if (func_0890E978(pad, 4)) {
+        } else if (Pad_IsFastRepeat(pad, 4)) {
             dir = 1;
             s->fF8 -= 24.0f;
         }

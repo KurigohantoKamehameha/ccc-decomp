@@ -3,9 +3,9 @@
 #include "game/obj_file.h"
 extern char D_089BE6B8[1];
 extern ObjFileList D_08B6C3E0;
-extern void func_0890D93C(void *);
+extern void ObjFileEntry_Ctor(void *);
 extern char *strcpy(char *, const char *);
-extern void func_0890E618(ObjFileList *, ObjFileEntry *);
+extern void ListLink_InsertAfter(ObjFileList *, ObjFileEntry *);
 ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags, int heap, int owner)
 {
     ObjFileEntry *e = 0;
@@ -15,7 +15,7 @@ ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags
     {
         void *n = m;
         if (n) {
-            func_0890D93C(n);
+            ObjFileEntry_Ctor(n);
             e = n;
         }
     }
@@ -25,6 +25,6 @@ ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags
     e->info.heap = heap;
     e->heap = owner;
     strcpy(e->name, name);
-    func_0890E618(&D_08B6C3E0, e);
+    ListLink_InsertAfter(&D_08B6C3E0, e);
     return e;
 }

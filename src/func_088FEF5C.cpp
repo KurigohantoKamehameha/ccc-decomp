@@ -16,7 +16,7 @@ void *__vec_new(void *, int, int, void *(*)(void *));
 void *func_088F0594(void *);
 void func_088F10E0(struct Track *, void *);
 void func_088FD100(struct Model *);
-void func_0890380C(struct Model *);
+void Model_BuildDrawLists(struct Model *);
 }
 inline struct Track *NewPool(int m) { struct Track *r = 0; int n; int p = (int)func_088E1AAC((n = m) * sizeof(struct Track) + D_08A2B958, 1); if (p) { int zd = D_08A2B958; r = (struct Track *)func_0898854C((char *)(p + zd), n, sizeof(struct Track), func_088F0594, 0); } return r; }
 extern "C" void func_088FEF5C(struct Model *m, unsigned char tagged) {
@@ -58,5 +58,5 @@ extern "C" void func_088FEF5C(struct Model *m, unsigned char tagged) {
         }
     }
     func_088FD100(m);
-    if (m->data->flags & 1) func_0890380C(m);
+    if (m->data->flags & 1) Model_BuildDrawLists(m);
 }

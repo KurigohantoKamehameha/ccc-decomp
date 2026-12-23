@@ -17,7 +17,7 @@ void func_088B8848(void *, int);
 int func_088B8228(void *);
 void func_088B81F8(void *, int);
 void MenuIndicator_Draw(void *);
-int func_08914714(void);
+int SystemDialog_IsBusy(void);
 int Layout_FindPart(void *, const char *);
 Color func_088B7CF0(void *, int);
 int func_0889B788(S *);
@@ -61,7 +61,7 @@ void func_0889B7C0(S *s)
     func_088B8848(s->ind, 0xE);
     func_088B81F8(s->ind, func_088B8228(s->lay));
     MenuIndicator_Draw(s->ind);
-    if (D_08A29B10 && !func_08914714()) {
+    if (D_08A29B10 && !SystemDialog_IsBusy()) {
         int k = *sel;
         Vec2A p;
         Color c = func_088B7CF0(s->lay, Layout_FindPart(s->lay, D_089B8F38));

@@ -12,7 +12,7 @@ extern int D_08A29338;
 extern int D_08A29A48;
 extern int D_08A2C898;
 int Layout_Setup();
-int func_0890F160();
+int Task_SetPriority();
 
 int DungeonNext_Ctor(int param_1)
 
@@ -47,6 +47,6 @@ int DungeonNext_Ctor(int param_1)
   } while (uVar3 < 2);
   Layout_SetFlags(iVar4,D_08A29338);
   List_PushBack(D_08A29A48,param_1);
-  func_0890F160(param_1,7);
+  Task_SetPriority(param_1,7);
   return param_1;
 }

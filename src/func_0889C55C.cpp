@@ -4,7 +4,7 @@ struct S { char p[0x50]; char lay[0xFC]; char seq[0x10]; unsigned int state; Inf
 extern "C" {
 extern const char D_089B8EE0[1], D_089B8EC8[1]; extern Dlg *D_08A29B10;
 void SaveMenu_SetParam(void *, Info *); void SaveMenu_SetPhase(void *, int); void SaveMenu_SetState(void *, const char *, int); void func_0889B5A8(S *); int func_0889B5F8(S *); int func_088BB204(int); int func_088BB250(int); int func_088BAF50(Info *, int, int);
-void Layout_PlayMotion(void *, int, bool, bool); int Layout_IsMotionStop(void *); void Layout_ResetParts(void *); void func_08914454(void *, int); int func_08914714(Dlg *); int Se_Play(int); void func_0880779C(int); void func_08807AD8(int, int, int); int Layout_IsMotionStopAt(void *, int);
+void Layout_PlayMotion(void *, int, bool, bool); int Layout_IsMotionStop(void *); void Layout_ResetParts(void *); void SaveDialogTask_Request(void *, int); int SystemDialog_IsBusy(Dlg *); int Se_Play(int); void func_0880779C(int); void func_08807AD8(int, int, int); int Layout_IsMotionStopAt(void *, int);
 void func_0889C55C(S *s)
 {
     int m9 = 0;
@@ -30,7 +30,7 @@ void func_0889C55C(S *s)
                     int m1 = func_0889B5F8(s);
                     Layout_PlayMotion(s->lay, m1, 1, 0);
                     SaveMenu_SetPhase(s->seq, 4);
-                    func_08914454(D_08A29B10->f48, 2);
+                    SaveDialogTask_Request(D_08A29B10->f48, 2);
                     Se_Play(3);
                     break;
                 case 0:
@@ -52,7 +52,7 @@ void func_0889C55C(S *s)
                         Layout_PlayMotion(s->lay, m2, 1, 0);
                         Se_Play(3);
                         func_08807AD8(m, s->f2B0, s->f2B4);
-                        func_08914454(D_08A29B10->f48, 0);
+                        SaveDialogTask_Request(D_08A29B10->f48, 0);
                         func_0880779C(0);
                         break;
                     }
@@ -85,7 +85,7 @@ void func_0889C55C(S *s)
             break;
         }
     case 2:
-        if (!func_08914714(D_08A29B10))
+        if (!SystemDialog_IsBusy(D_08A29B10))
         {
             int z_m3 = func_0889B5F8(s);
             Layout_PlayMotion(s->lay, z_m3, 1, 1);
@@ -100,7 +100,7 @@ void func_0889C55C(S *s)
         }
         break;
     case 4:
-        if (!func_08914714(D_08A29B10))
+        if (!SystemDialog_IsBusy(D_08A29B10))
         {
             int m4 = func_0889B5F8(s);
             Layout_PlayMotion(s->lay, m4, 1, 1);

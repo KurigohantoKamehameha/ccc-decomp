@@ -34,7 +34,7 @@ struct Obj {
 };
 extern "C" {
 void *__vec_new(void *, int, int, void (*)(void *));
-void func_08909224(void *);
+void PaletteList_Ctor(void *);
 void *memset(void *, int, int);
 void FieldModelSlot_Ctor(void *);
 void BgField_ResetState(void *);
@@ -81,7 +81,7 @@ extern "C" Obj *BgField_Ctor(Obj *o) {
     o->f104 = 0.0f;
     o->f108 = 0.0f;
     o->f10C = 0.0f;
-    __vec_new(o->slots, 5, 8, func_08909224);
+    __vec_new(o->slots, 5, 8, PaletteList_Ctor);
     o->f138[0] = 0;
     o->f138[1] = 0;
     o->f138[2] = 0;

@@ -1,5 +1,0 @@
-struct K { float f0; float f4; };
-struct C { char pad[0x18]; void* vt; K* f1C; };
-extern "C" K* File_Load(void*, int, int, int, int, int);
-extern "C" void func_0890B068(C*);
-extern "C" void func_0890ACF0(C* c, void* src){ c->f1C = File_Load(src, 0, 0, -1, 0, 0); func_0890B068(c); }

@@ -1,4 +1,4 @@
 extern "C" {
-int func_0890C2E0(int, int);
-int Size_Align16OrFail(int a){ return func_0890C2E0(a, 0x10); }
+int BlockHeap_GetBlockSize(int, int);
+int Size_Align16OrFail(int a){ return BlockHeap_GetBlockSize(a, 0x10); }
 }

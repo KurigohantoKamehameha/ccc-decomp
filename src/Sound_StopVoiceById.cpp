@@ -8,9 +8,9 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 void Sound_StopVoice(int, int, int);
-int func_08912CCC(void *, int);
+int Sound_IsVoicePlaying(void *, int);
 void Sound_StopVoiceById(s32 arg0, s32 arg1, s32 arg2) {
-    if (func_08912CCC((void *) arg0, arg1) != 0) {
+    if (Sound_IsVoicePlaying((void *) arg0, arg1) != 0) {
         Sound_StopVoice(arg0, M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x468), arg2);
     }
 }

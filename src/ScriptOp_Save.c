@@ -68,7 +68,7 @@ int func_08807AD8();
 int func_0881F828();
 int IfModel_ReleaseAllPacks();
 int FieldObj_DeleteByFlags();
-int func_0890D438();
+int ObjFile_ReleaseByFlags();
 int *ScriptOp_Save(Script *s)
 {
     int *a;
@@ -180,7 +180,7 @@ int *ScriptOp_Save(Script *s)
         s->pc += 1;
         break;
     case 17:
-        func_0890D438(0x100, 0);
+        ObjFile_ReleaseByFlags(0x100, 0);
         s->pc += 1;
         break;
     case 18:

@@ -7,7 +7,7 @@ struct S { Md* f0; Script* f4; unsigned char f8; char pad9[0x4B]; int f54[8]; in
 extern "C" { extern const char D_089B10FC[1]; extern const char D_089B110C[1]; extern const char D_089B1124[1]; extern const char D_089B113C[1]; extern const char D_089B1144[1]; extern const char D_089B1148[1]; extern const char D_089B1158[1]; extern const char D_089B115C[1]; extern const char D_089B1164[1]; extern const char D_089B116C[1]; extern const char D_089B1174[1]; extern const char D_089B1178[1]; extern const char D_089B118C[1]; extern const char D_089B11A4[1]; extern const char D_089B11B4[1]; extern const char D_089B11C4[1]; extern const char D_089B11D8[1]; extern const char D_089B11E8[1];
 int sprintf(char *, const char *, ...); void *Mem_New(int); int func_0896B24C(int); void FieldDirectory_Ctor(Dir *); void FieldDirectory_Dtor(Dir *, int); int BgField_GetId(void); Md *BgField_GetModels(void);
 void func_088FD4DC(Mo *, Mo *, int, int); void func_088FD518(Mo *, Mo *); void func_088FCFEC(Mo *, float); void func_088FB654(Mo *, float, int, int, int, int); int FieldDirectory_Find(int, Dir *); void func_088E4284(char *, char *); char *func_088E1BEC(char *); void *memset(void *, int, unsigned); int strcmp(const char *, const char *);
-void func_088FB358(Mo *, char *, int, int); void Model_ShowShape(Mo *, const char *, int); void func_08907858(int *, char *); void func_088FB4EC(Mo *, int *); void func_0890AD38(int *, char *); void func_088FB5A0(Mo *, int *); void func_0890A7F8(int *, char *); void func_088FB5B0(Mo *, int *); void func_088FAB60(int *, char *); void func_088FB5A8(Mo *, int *);
+void func_088FB358(Mo *, char *, int, int); void Model_ShowShape(Mo *, const char *, int); void Motion_LoadFileMode4(int *, char *); void func_088FB4EC(Mo *, int *); void UvAnimData_LoadFileMode4(int *, char *); void func_088FB5A0(Mo *, int *); void MaterialAnim_LoadFileMode4(int *, char *); void func_088FB5B0(Mo *, int *); void func_088FAB60(int *, char *); void func_088FB5A8(Mo *, int *);
 int File_Load(char *, int, int, int, int, int); void BgField_ApplyCurrentParam(int); void func_0884B664(S *); void func_0884ADE4(S *); }
 inline Script *NewScript() { Script *r = 0; void *p = Mem_New(0xE0); if (p) { Script_Init((Script *)p); r = (Script *)p; } return r; }
 extern "C" void func_0884AF64(S *s, int id)
@@ -68,7 +68,7 @@ extern "C" void func_0884AF64(S *s, int id)
                 } else if (!strcmp(ext, D_089B1158)) {
                     if (n2 <= mx) {
                         Md *d = &s->f0[nm - 1];
-                        func_08907858(&d->f26C, b3);
+                        Motion_LoadFileMode4(&d->f26C, b3);
                         d->f270 = 0;
                         func_088FB4EC(&d->f10, &d->f26C);
                         func_088FB654(&d->f10, 0.0f, 0, 0, 1, 0);
@@ -77,14 +77,14 @@ extern "C" void func_0884AF64(S *s, int id)
                 } else if (!strcmp(ext, D_089B115C)) {
                     if (n1 <= mx) {
                         Md *d = &s->f0[nm - 1];
-                        func_0890AD38(&d->f240, b3);
+                        UvAnimData_LoadFileMode4(&d->f240, b3);
                         func_088FB5A0(&d->f10, &d->f240);
                         n1++;
                     }
                 } else if (!strcmp(ext, D_089B1164)) {
                     if (n3 <= mx) {
                         Md *d = &s->f0[nm - 1];
-                        func_0890A7F8(&d->f274, b3);
+                        MaterialAnim_LoadFileMode4(&d->f274, b3);
                         func_088FB5B0(&d->f10, &d->f274);
                         n3++;
                     }

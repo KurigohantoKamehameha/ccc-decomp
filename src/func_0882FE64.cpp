@@ -27,7 +27,7 @@ Battle *Battle_Get(void); void func_0884106C(Unit *, Vec3A *);
 struct IMat { int m[16]; };
 struct Rows { float m[12]; float px, py, pz, pw; } __attribute__((aligned(16)));
 union Mat { IMat i; Rows r; };
-extern "C" { extern IMat D_08B64E10; int Chara_GetKind(Actor *); void func_088FCF98(ActorModel *, int, Mat *); void func_0884D960(Battle *, Vec3A *, Vec3A *); void func_08919840(Vec3A *, const Vec3A *, float); }
+extern "C" { extern IMat D_08B64E10; int Chara_GetKind(Actor *); void func_088FCF98(ActorModel *, int, Mat *); void func_0884D960(Battle *, Vec3A *, Vec3A *); void Vec3_RotateY(Vec3A *, const Vec3A *, float); }
 inline void operator+=(Vec3A &a, const Vec3A &b) { Vec3A n; Vec3A *p = &n; Add(n, a, b); a = n; }
 inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z) { t.x = x; t.y = y; t.z = z; o = t; }
 extern "C" void func_0882FE64(Cam *o, int who, int kind, Vec3A *out, float x, float y, float z)
@@ -111,7 +111,7 @@ extern "C" void func_0882FE64(Cam *o, int who, int kind, Vec3A *out, float x, fl
     if (x == 0.0f && y == 0.0f && z == 0.0f)
         return;
     Vec3A *pb = &bside;
-    func_08919840(pb, pn, -1.5707964f);
+    Vec3_RotateY(pb, pn, -1.5707964f);
     Mul(s, *pb, x);
     Vec3A *ps = &s;
     *out += *ps;

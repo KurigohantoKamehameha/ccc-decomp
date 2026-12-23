@@ -11,7 +11,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 void * func_08873C34(void *);
-void func_0890F160(void *, int);
+void Task_SetPriority(void *, int);
 extern s32 D_08A29A48;
 extern M2C_UNK D_08A2D370;
 
@@ -20,7 +20,7 @@ void *FieldDialog_Ctor(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2D370;
     func_08873C34(((void *)((s8 *)arg0 + 0x50)));
     List_PushBack(D_08A29A48, (int)(arg0));
-    func_0890F160(arg0, 4);
+    Task_SetPriority(arg0, 4);
     return arg0;
 }
 

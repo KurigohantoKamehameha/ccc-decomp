@@ -13,7 +13,7 @@ typedef struct {
 extern void func_088F80EC(void *), func_088F8384(Model *, int, void *), func_08843434(BattleUnit *, int),
     EffectSystem_RemovePack(void *), File_Free(void *);
 extern void Layout_Release(void *), TexBank_Free(int), ResTable_Remove(int), LayoutRes_Unload(int),
-    Sound_StopVoice(void *, int, void *), func_0890D438(int, void *);
+    Sound_StopVoice(void *, int, void *), ObjFile_ReleaseByFlags(int, void *);
 extern void *g_Sound;
 void func_08840D88(BattleUnit *s)
 {
@@ -35,7 +35,7 @@ void func_08840D88(BattleUnit *s)
         LayoutRes_Unload(0x7D9);
         Sound_StopVoice(g_Sound, 1, 0);
     }
-    func_0890D438(0x200, 0);
+    ObjFile_ReleaseByFlags(0x200, 0);
     Actor *actor = s->actor;
     s->active = 0;
     int *fields = (int *)&actor->resource;

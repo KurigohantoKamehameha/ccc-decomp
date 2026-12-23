@@ -11,7 +11,7 @@ void func_088BAA6C(void *); void Sound_LoadBank(void *, int); void *File_Load(ch
 char *Poem_MakeDatPath(struct O *); char *Poem_MakeMobPath(struct O *); char *Poem_MakeTxbPath(struct O *); int Poem_GetTextId(struct O *);
 int LayoutRes_Load(char *, int, int); int ResTable_Add(char *, int); int TexBank_Load(char *, int, int);
 void Layout_Setup(void *, int, int, int, int, int); void func_088B81F8(void *, int); void Layout_SetPartNamed(void *, int, int); void Layout_SetFlags(void *, int); void Layout_ShowPartNamed(void *, char *, int);
-void List_PushBack(void *, void *); void func_0890F160(void *, int);
+void List_PushBack(void *, void *); void Task_SetPriority(void *, int);
 void Poem_LoadAssets(struct O *o)
 {
     char *lay;
@@ -57,5 +57,5 @@ void Poem_LoadAssets(struct O *o)
         o->f168 = on;
     }
     List_PushBack(D_08A29A48, o);
-    func_0890F160(o, 7);
+    Task_SetPriority(o, 7);
 }

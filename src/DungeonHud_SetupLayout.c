@@ -31,8 +31,8 @@ extern int Mob_FindPart(void *, const char *);
 extern void Mob_SetPartFrame(void *, int, int);
 extern void func_088E4ED8(void *, int, int, int);
 extern void List_PushBack(void *, Obj *);
-extern void func_0890F160(Obj *, int);
-extern void func_0890F1EC(Obj *, int);
+extern void Task_SetPriority(Obj *, int);
+extern void Task_SetEnabled(Obj *, int);
 void DungeonHud_SetupLayout(Obj *s) {
     int p;
     int texId;
@@ -103,6 +103,6 @@ void DungeonHud_SetupLayout(Obj *s) {
         func_088E4ED8(s->f4C->f04, p, 0, 0x134000C);
     }
     List_PushBack(D_08A29A48, s);
-    func_0890F160(s, 7);
-    func_0890F1EC(s, 0);
+    Task_SetPriority(s, 7);
+    Task_SetEnabled(s, 0);
 }

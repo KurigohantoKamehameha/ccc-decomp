@@ -4,9 +4,9 @@ extern "C" {
 void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float);
 void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
-void func_089197A4(Vec3WA *, const Vec3WA *, float);
+void Vec3_RotateX(Vec3WA *, const Vec3WA *, float);
 void Vec3_NormalizeXZ(const Vec3WA *, Vec3WA *);
-void func_08919840(Vec3WA *, const Vec3WA *, float);
+void Vec3_RotateY(Vec3WA *, const Vec3WA *, float);
 void func_0882C544(void *, float);
 }
 inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -26,11 +26,11 @@ extern "C" void func_0882D65C(void *cam, Vec3WA *out, const Vec3WA *at, const Ve
     const Vec3WA &gr = g;
     Vec3WA *w = &h;
     Sub(d, gr, *at);
-    func_089197A4(w, &d, pitch * 0.0174532924f);
+    Vec3_RotateX(w, &d, pitch * 0.0174532924f);
     AddTo(h, *at);
     w = &f;
     Vec3_NormalizeXZ(dir, &a);
-    func_08919840(w, &a, yaw * 0.0174532924f);
+    Vec3_RotateY(w, &a, yaw * 0.0174532924f);
     Scale(d, *w, dist);
     Add(e, *at, d);
     *out = e;

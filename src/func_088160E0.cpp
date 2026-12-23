@@ -1,2 +1,2 @@
-extern "C" int func_089109E8(int, int, int, int);
-extern "C" int func_088160E0(int a, int b, int c, int d){ return func_089109E8(a, b, c, d); }
+extern "C" int At3_GetState(int, int, int, int);
+extern "C" int func_088160E0(int a, int b, int c, int d){ return At3_GetState(a, b, c, d); }

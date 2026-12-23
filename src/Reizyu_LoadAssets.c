@@ -15,7 +15,7 @@ int LayoutRes_Load();
 int ResTable_Add();
 int TexBank_Load();
 int List_Init();
-int func_0890F160();
+int Task_SetPriority();
 int List_PushBack();
 
 undefined4 * Reizyu_LoadAssets(undefined4 *param_1,int param_2)
@@ -41,6 +41,6 @@ undefined4 * Reizyu_LoadAssets(undefined4 *param_1,int param_2)
   }
   Layout_PlayMotion(p0,param_2,'\x01','\0');
   List_PushBack(D_08A29A48,(int)param_1);
-  func_0890F160((int)param_1,7);
+  Task_SetPriority((int)param_1,7);
   return param_1;
 }

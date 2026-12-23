@@ -23,12 +23,12 @@ extern void *g_Sound;
 extern Pad g_Pad;
 extern int Select_GetSelectedAreaId(Obj *);
 extern void ScreenFx_StartFade(int, unsigned int, int, int);
-extern void func_08912C04(void *, int, int, int);
-extern int func_0890E9E8(Pad *, int);
+extern void Sound_SetStreamVolume(void *, int, int, int);
+extern int Pad_IsMenuRepeat(Pad *, int);
 extern void Select_PositionCursor(Obj *, int);
 extern int ScreenFx_IsFadeDone(void);
 extern void Select_JumpToArea(Obj *);
-extern void func_0890F1EC(Obj *, int);
+extern void Task_SetEnabled(Obj *, int);
 extern void FieldUi_Enable(void);
 extern void func_088E6D64(Mob *);
 extern void RenderTask_UpdateAll(void *);
@@ -58,7 +58,7 @@ void Select_Update(Obj *s) {
             if (s->fB0 != s->fB4 && r >= 0) {
                 s->f48 = 0x14;
                 ScreenFx_StartFade(0, 0xFF000000U, 0x10, 0);
-                func_08912C04(g_Sound, 0, 0x10, 0x2A);
+                Sound_SetStreamVolume(g_Sound, 0, 0x10, 0x2A);
                 play_se(3, 0);
             } else {
                 play_se(7, 1);
@@ -67,11 +67,11 @@ void Select_Update(Obj *s) {
             play_se(5, 0);
             Mob_Play(s->f4C, -1, 2, 0);
             s->f48 = 0x1E;
-        } else if (func_0890E9E8(&g_Pad, 2)) {
+        } else if (Pad_IsMenuRepeat(&g_Pad, 2)) {
             s->fB8 = s->fB4;
             s->fB4--;
             moved = 1;
-        } else if (func_0890E9E8(&g_Pad, 4)) {
+        } else if (Pad_IsMenuRepeat(&g_Pad, 4)) {
             s->fB8 = s->fB4;
             s->fB4++;
             moved = 1;
@@ -90,14 +90,14 @@ void Select_Update(Obj *s) {
     case 0x14:
         if (ScreenFx_IsFadeDone()) {
             Select_JumpToArea(s);
-            func_0890F1EC(s, 0);
+            Task_SetEnabled(s, 0);
         }
         break;
     case 0x1E:
         if (s->f4C->f00 & 2) {
             GameState_Set(0);
             FieldUi_Enable();
-            func_0890F1EC(s, 0);
+            Task_SetEnabled(s, 0);
         }
         break;
     }

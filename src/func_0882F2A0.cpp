@@ -13,7 +13,7 @@ Battle *Battle_Get(void);
 void func_0884106C(Actor *, V *);
 void func_0882FE64(Cam *, int, int, V *, float, float, float);
 void func_0882D65C(Cam *, V *, V *, V *, float, float, float, float);
-void func_089198DC(V *, const V *, const V *, float);
+void Vec3_RotateAxis(V *, const V *, const V *, float);
 void Vfpu_Vec3Sub(V *, const V *, const V *);
 void Vfpu_Vec3Add(V *, const V *, const V *);
 void Vfpu_Vec3Scale(V *, const V *, float);
@@ -68,7 +68,7 @@ extern "C" void func_0882F2A0(Cam *o)
     Sub(n2, eye, at);
     V *pn2 = &n2;
     float len = Len(n2);
-    func_089198DC(&rot, &dir, &up, p.f24 * o->f410 * 0.017453292f);
+    Vec3_RotateAxis(&rot, &dir, &up, p.f24 * o->f410 * 0.017453292f);
     Mul(n2, rot, len);
     V *p3 = &n3;
     Add(n3, at, n2);

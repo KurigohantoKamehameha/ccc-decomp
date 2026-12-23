@@ -2,7 +2,7 @@ typedef struct S { char p[0x48]; void *f48; char p4C[0xB0 - 0x4C]; void *fB0; in
 extern void *D_08A29524;
 extern void FieldUi_Disable(int);
 extern void Field_RunScript(int);
-extern void func_0890F1EC(void *, unsigned char);
+extern void Task_SetEnabled(void *, unsigned char);
 extern void *Select_GetCurrentArea(void *);
 extern void Select_PositionCursor(void *, int);
 int Select_Show(void)
@@ -10,7 +10,7 @@ int Select_Show(void)
     if (!D_08A29524) return 0;
     FieldUi_Disable(0);
     Field_RunScript(2);
-    func_0890F1EC(D_08A29524, 1);
+    Task_SetEnabled(D_08A29524, 1);
     ((S *)D_08A29524)->f48 = 0;
     ((S *)D_08A29524)->fB0 = Select_GetCurrentArea(D_08A29524);
     ((S *)D_08A29524)->fB4 = 0;

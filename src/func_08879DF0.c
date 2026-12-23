@@ -16,7 +16,7 @@ extern const char D_089B627C[1], D_089B5358[1];
 extern void Gallery_SetPhase(GallerySequence *, int);
 extern void Gallery_SetState(GallerySequence *, const void *, int);
 extern void Sound_StopVoice(GallerySound *, int, int);
-extern void func_089158C4(char *);
+extern void Movie_Play(char *);
 extern void *memset(void *, int, unsigned);
 extern int sprintf(char *, const char *, ...);
 
@@ -41,7 +41,7 @@ void func_08879DF0(Gallery *gallery)
         int voice = selection->voice;
         memset(path, 0, sizeof(path));
         sprintf(path, D_089B627C, voice);
-        func_089158C4(path);
+        Movie_Play(path);
         Gallery_SetPhase(&gallery->sequence, 3);
         break;
     }

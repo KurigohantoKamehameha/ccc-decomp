@@ -5,7 +5,7 @@ struct Pad { unsigned char enabled; int buttons; int masked; Btn e[16]; int f8C;
 extern "C" {
 extern int D_089BE7A8[16];
 int sceCtrlReadBufferPositive(Ctrl *, int);
-void func_0890E89C(Pad *);
+void Pad_Clear(Pad *);
 void Vec3_GetNormalizedXZ(V *, const V *);
 void func_08998A2C(V *, const V *, float);
 }
@@ -25,7 +25,7 @@ extern "C" void Pad_Update(Pad *p)
     p->prev = p->cur;
     sceCtrlReadBufferPositive(&p->cur, 1);
     if ((p->cur.buttons & 0x20000) || (p->cur.buttons & 0x10000)) {
-        func_0890E89C(p);
+        Pad_Clear(p);
         p->x = 0.0f;
         p->y = 0.0f;
         p->stick.x = 0.0f;

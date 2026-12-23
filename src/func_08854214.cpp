@@ -12,7 +12,7 @@ struct Snd; struct Mg; struct Eff;
 struct S { char pad0[0x34]; unsigned char f34; char pad35[0x1B]; int f50; char pad54[0x88]; int fDC; int* fE0; int fE4; char padE8[0xC]; Ls fF4; char pad104[0x21C]; int f320; char pad324[0x8]; int f32C; char pad330[0x18]; int f348; int f34C; int f350; int f354; unsigned char f358; char pad359[0xB]; int f364; int f368; int f36C; Unit* f370; char pad374[0x58]; int f3CC; int f3D0; char pad3D4[0xC]; int* f3E0; char pad3E4[0x3C]; unsigned char f420; char pad421[0x3]; };
 extern "C" { extern Bt *g_Battle; extern Snd *g_Sound; extern Mg *D_08A27468; extern Eff *D_08A286B8;
 void func_0883FAFC(void); void BattleEffect_Open(int *); void func_0883C950(void); void func_0883C97C(void); int func_0883C9A8(void); void func_0883C9E4(void); void Battle_Enter(S *); int func_0883CA3C(void); void BattleEffect_UpdateCurrentLoad(void);
-int func_08912D28(Snd *, int); void Sound_PlayVoice(Snd *, int, int, int, int, int); void func_0885A218(int *); void func_0882FBE0(Mg *, int, int); void func_0882D470(Mg *, int); void func_08838408(S *); void func_08858F8C(Eff *); int func_0883CD00(void);
+int Sound_IsStreamPlaying(Snd *, int); void Sound_PlayVoice(Snd *, int, int, int, int, int); void func_0885A218(int *); void func_0882FBE0(Mg *, int, int); void func_0882D470(Mg *, int); void func_08838408(S *); void func_08858F8C(Eff *); int func_0883CD00(void);
 int func_088E2CBC(void); int func_0883CC1C(int); void func_0884AC7C(int); void func_0884B664(int); void func_08840E80(Unit *); void func_0885368C(S *); void func_0883E3B0(S *); void func_08853C54(S *); void func_0884F8E4(S *); void func_088575F0(int *);
 void func_0882D884(Mg *, int); void func_0882D8A0(Mg *, int); void func_0882E180(Mg *); void func_08869624(Unit *, int, int, int, int); void func_08845964(Unit *); }
 struct Step { Unit *const *p; int i; Step(Unit *const *a, int b) : i(b) { p = a; } };
@@ -54,7 +54,7 @@ extern "C" void func_08854214(S *s)
     case 4: Battle_Enter(s); s->fE4 = 5; break;
     case 5: {
         if (!func_0883CA3C()) BattleEffect_UpdateCurrentLoad();
-        if (s->f420 && !func_08912D28(g_Sound, 0)) { int id = s->f320; unsigned char play = 1; Sound_PlayVoice(g_Sound, id, 0, play, 0xF, 0x7F); s->f420 = 0; }
+        if (s->f420 && !Sound_IsStreamPlaying(g_Sound, 0)) { int id = s->f320; unsigned char play = 1; Sound_PlayVoice(g_Sound, id, 0, play, 0xF, 0x7F); s->f420 = 0; }
         func_0885A218(s->f3E0);
         if (s->f368 != -1) {
             if (--s->f364 < 0) { func_0882FBE0(D_08A27468, 7, 0); s->f370 = s->fF4.At(s->f36C); func_0882D470(D_08A27468, s->f368); s->f368 = -1; s->f36C = 0; }

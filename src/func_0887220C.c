@@ -6,7 +6,7 @@ typedef struct {
     int frame;
 } Fade;
 
-extern void func_0890F1EC(Fade *, int);
+extern void Task_SetEnabled(Fade *, int);
 
 void func_0887220C(Fade *fade)
 {
@@ -27,7 +27,7 @@ void func_0887220C(Fade *fade)
         int opacity = frame * 255 / 6;
         fade->alpha = opacity;
         if (frame <= 0) {
-            func_0890F1EC(fade, 0);
+            Task_SetEnabled(fade, 0);
         }
         break;
     }

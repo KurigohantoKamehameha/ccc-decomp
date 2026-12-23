@@ -75,10 +75,10 @@ extern "C" Obj *FieldObj_FindNearest(Vec3WA *, int, int, int);
 extern "C" void *BgField_GetDesign(void);
 extern "C" Vec3WA *func_088F5B60(void *, int);
 extern "C" void *BgField_GetNavigation(void);
-extern "C" int func_08918F5C(void *, Vec3WA *, Vec3WA *);
-extern "C" int func_08918E2C(void *, Vec3WA *, Vec3WA *);
-extern "C" void func_08919110(void *, Vec3WA *, Vec3WA *);
-extern "C" void func_08919094(Vec3WA *, unsigned char);
+extern "C" int NavGrid_GetDistance(void *, Vec3WA *, Vec3WA *);
+extern "C" int NavGrid_GetDirection(void *, Vec3WA *, Vec3WA *);
+extern "C" void NavGrid_GetCellCenter(void *, Vec3WA *, Vec3WA *);
+extern "C" void NavGrid_DirToVec(Vec3WA *, unsigned char);
 extern "C" float Vfpu_Sqrtf(float);
 extern "C" float func_08988F74(float);
 extern "C" float func_08988E4C(float);
@@ -393,7 +393,7 @@ extern "C" int *ScriptOp_19(Script *s)
                 if (*(int *)((char *)o + 0xC) == 2) continue;
                 if (*(int *)((char *)o + 0xC) == 3 || !func_0882171C(o, 0)) continue;
                 Actor_GetPos(o, &q);
-                int k = func_08918F5C(BgField_GetNavigation(), &p, &q);
+                int k = NavGrid_GetDistance(BgField_GetNavigation(), &p, &q);
                 if (-1 == k || k < 4) { Vec3WA u; Vec3WA *pu = &u; SubTo(u, p, q); t = u; d = Len(t); }
                 else d = (float)(k << 2);
                 if (d > bd) continue;
@@ -462,7 +462,7 @@ extern "C" int *ScriptOp_19(Script *s)
                 q = func_088F5B60(w, idx + 100);
                 if (q) {
                     int cells;
-                    cells = func_08918F5C(BgField_GetNavigation(), q, op);
+                    cells = NavGrid_GetDistance(BgField_GetNavigation(), q, op);
                     float dist;
                     if (cells == -1 || cells < 4) {
                         Vec3WA u;
@@ -506,7 +506,7 @@ extern "C" int *ScriptOp_19(Script *s)
                 if (q != 0) {
                     int cells;
                     Vec3WA u;
-                    cells = func_08918F5C(BgField_GetNavigation(), q, op);
+                    cells = NavGrid_GetDistance(BgField_GetNavigation(), q, op);
                     if (-1 == cells || cells < 4) {
                         Vec3WA *pk_u;
                         Vec3WA *pu;
@@ -608,7 +608,7 @@ extern "C" int *ScriptOp_19(Script *s)
         Vec3WA t;
         Actor_GetPos(A, &p);
         t = A->tgt;
-        aak = func_08918E2C(BgField_GetNavigation(), &p, &t);
+        aak = NavGrid_GetDirection(BgField_GetNavigation(), &p, &t);
         if (0 != aak) {
             Vec3WA c;
             int zar;
@@ -621,7 +621,7 @@ extern "C" int *ScriptOp_19(Script *s)
             zar = 0;
             okFlag = 0;
             zar = 0;
-            zar = func_08918F5C(BgField_GetNavigation(), &p, &t);
+            zar = NavGrid_GetDistance(BgField_GetNavigation(), &p, &t);
             if (zar < 2) {
                 okFlag = 1;
             }
@@ -642,8 +642,8 @@ extern "C" int *ScriptOp_19(Script *s)
                 A->mv = t;
             } else {
                 Vec3WA dir;
-                func_08919110(BgField_GetNavigation(), &p, &c);
-                func_08919094(&dir, aak);
+                NavGrid_GetCellCenter(BgField_GetNavigation(), &p, &c);
+                NavGrid_DirToVec(&dir, aak);
                 t = dir;
                 ScaleP(t, t, 4.0f);
                 AddTo(dir, t, c);
@@ -712,7 +712,7 @@ extern "C" int *ScriptOp_19(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         Actor_GetPos(A, &p);
         t = A->tgt;
-        zr = func_08918F5C(BgField_GetNavigation(), &p, &t) - *a;
+        zr = NavGrid_GetDistance(BgField_GetNavigation(), &p, &t) - *a;
         s->res2 = s->res = zr;
         break;
     }
@@ -882,7 +882,7 @@ extern "C" int *ScriptOp_19(Script *s)
             float d;
             if (strcmp((char *)o + 0x990, (char *)s->pc + 4) != 0 || !func_0882171C(o, 0)) continue;
             Actor_GetPos(o, &q);
-            int k = func_08918F5C(BgField_GetNavigation(), &p, &q);
+            int k = NavGrid_GetDistance(BgField_GetNavigation(), &p, &q);
             if (k == -1 || k < 4) { Vec3WA u; Vec3WA *pu = &u; SubTo(u, p, q); t = u; d = Len(t); }
             else d = (float)(k << 2);
             if (d > bd) continue; bd = d; best = o;

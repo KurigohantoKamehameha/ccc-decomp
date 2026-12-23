@@ -14,7 +14,7 @@ typedef struct {
 extern void func_08998A10(Vec4A *, Vec4A *, Vec4A *);
 extern void func_08998A9C(Vec4A *, Vec4A *);
 extern void func_08998A4C(Vec4A *, Vec4A *, Vec4A *);
-extern void func_08919E88(Mat4V *, Mat4V *);
+extern void Mat4_Inverse(Mat4V *, Mat4V *);
 extern void *memcpy(void *, const void *, unsigned int);
 static inline Vec4A vsub(Vec4A *a, Vec4A *b) {
     Vec4A r;
@@ -39,7 +39,7 @@ static inline void build_axes(Mat4V *m, Vec4A *xTmp, Vec4A *zAxis) {
 }
 static inline void minv(Mat4V *m) {
     Mat4V r;
-    func_08919E88(&r, m);
+    Mat4_Inverse(&r, m);
     *m = r;
 }
 void *func_088F2F2C(Cam *cam) {

@@ -22,15 +22,15 @@ void func_088F5EFC(void *);
 void func_088F5F60(void *, void *, int, void *);
 Set *DungeonMap_Load(char *);
 int Field_HasFlag(int);
-void *func_08918CF4(char *);
+void *NavGrid_Load(char *);
 void func_088FB358(Mo *, char *, int, int);
 void func_088FCFEC(Mo *, float);
-void func_08907810(int *, char *);
+void Motion_LoadFile(int *, char *);
 void func_088FB4EC(Mo *, int *);
 void func_088FB654(Mo *, float, int, int, int, int);
-void func_0890ACF0(int *, char *);
+void UvAnimData_LoadFile(int *, char *);
 void func_088FB5A0(Mo *, int *);
-void func_0890A7B0(int *, char *);
+void MaterialAnim_LoadFile(int *, char *);
 void func_088FB5B0(Mo *, int *);
 void func_088FAB18(int *, char *);
 void func_088FB5A8(Mo *, int *);
@@ -128,7 +128,7 @@ void BgField_Load(Obj *o, int id)
                     else o->fC->fC |= 2;
                     o->f4 |= 1;
                 } else if (!strcmp(ext, D_08A20100)) {
-                    o->f84 = func_08918CF4(file);
+                    o->f84 = NavGrid_Load(file);
                 } else if (!strcmp(ext, D_08A20104) && strstr(name, D_08A20108)) {
                     if (nm <= mx) {
                         Md *d = &o->f8[nm];
@@ -142,7 +142,7 @@ void BgField_Load(Obj *o, int id)
                 } else if (!strcmp(ext, D_08A20110) && strstr(name, D_08A20108)) {
                     if (n2 <= mx) {
                         Md *d = &o->f8[nm - 1];
-                        func_08907810(&d->f26C, file);
+                        Motion_LoadFile(&d->f26C, file);
                         d->f270 = 0;
                         func_088FB4EC(&d->f10, &d->f26C);
                         func_088FB654(&d->f10, 0.0f, 0, 0, 1, 0);
@@ -151,14 +151,14 @@ void BgField_Load(Obj *o, int id)
                 } else if (!strcmp(ext, D_08A20114) && strstr(name, D_08A20108)) {
                     if (n1 <= mx) {
                         Md *d = &o->f8[nm - 1];
-                        func_0890ACF0(&d->f240, file);
+                        UvAnimData_LoadFile(&d->f240, file);
                         func_088FB5A0(&d->f10, &d->f240);
                         n1++;
                     }
                 } else if (!strcmp(ext, D_08A2011C) && strstr(name, D_08A20108)) {
                     if (n3 <= mx) {
                         Md *d = &o->f8[nm - 1];
-                        func_0890A7B0(&d->f274, file);
+                        MaterialAnim_LoadFile(&d->f274, file);
                         func_088FB5B0(&d->f10, &d->f274);
                         n3++;
                     }

@@ -8,7 +8,7 @@ void *Heap_Get(int);
 void *Heap_NewOrFail(void *, int, int, int, const char *, int);
 void *Heap_NewTaggedOrFail(void *, int, int, int, const char *, int);
 void *func_088FB184(void *);
-void func_08900EC0(void *);
+void Model_Relocate(void *);
 void func_088FEF5C(void *, unsigned char);
 int sceKernelDcacheWritebackRange(const void *, unsigned);
 extern const char D_08A1F760[1];
@@ -34,7 +34,7 @@ extern "C" Handle *EffectModel_New(Handle *h, void *data, int size, unsigned cha
     if (m) {
         m->flags |= 0x800;
         m->data = data;
-        func_08900EC0(m);
+        Model_Relocate(m);
         func_088FEF5C(m, tagged);
         m->size = size;
         sceKernelDcacheWritebackRange(m->data, size);

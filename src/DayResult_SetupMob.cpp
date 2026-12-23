@@ -13,7 +13,7 @@ extern "C" {
     void *LayoutRes_Get(int, int);
     Mob *Mob_CreateOrFail(int, void *, int, int, int);
     void List_PushBack(int, void *);
-    void func_0890F160(void *, int);
+    void Task_SetPriority(void *, int);
     int Mob_FindPart(void *, const char *);
     void Mob_SetPartFrame(void *, int, int);
     void func_088E4ED8(void *, int, int, int);
@@ -33,7 +33,7 @@ extern "C" void DayResult_SetupMob(O *o)
     o->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0);
     o->mob->f1C->kind = 0x17;
     List_PushBack(D_08A29A48, o);
-    func_0890F160(o, 7);
+    Task_SetPriority(o, 7);
     p = Mob_FindPart(o->mob->parts, D_089BC608);
     if (p != -1) {
         Mob_SetPartFrame(o->mob->parts, p, 0x134);

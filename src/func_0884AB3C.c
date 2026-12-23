@@ -6,11 +6,11 @@ extern void func_088FAAE0(void *);
 extern void func_088FB21C(void *);
 extern void func_088FB404(void *);
 extern void func_088FEE00(void *);
-extern void func_089077D8(void *);
-extern void func_0890A778(void *);
-extern void func_0890ACB8(void *);
+extern void Motion_Release(void *);
+extern void MaterialAnim_Release(void *);
+extern void UvAnimData_Release(void *);
 extern void Script_Dtor(void *, int);
 extern int BgField_GetId(void);
 void func_0884AB3C(P *p){ int i; if (p->f74) File_Free(p->f74);
  if (BgField_GetId() == p->f78) { for (i = 0; i < 5; i++) { E *e = &p->e[i]; func_088FB21C(e->m10); func_088FEE00(e->m10); func_088FB404(e->m10); e->f0 = 0; } if (p->f4) { Script_Dtor(p->f4, 3); p->f4 = 0; } }
- else { for (i = 0; i < 5; i++) { E *e = &p->e[i]; func_0890ACB8(e->m240); func_0890A778(e->m274); func_089077D8(e->m26C); func_088FAAE0(e->m264); func_088FB21C(e->m10); func_088FEE00(e->m10); func_088FB404(e->m10); e->f0 = 0; } if (p->f4) { Script_Dtor(p->f4, 3); p->f4 = 0; } FieldMap_ReleasePak(p); } }
+ else { for (i = 0; i < 5; i++) { E *e = &p->e[i]; UvAnimData_Release(e->m240); MaterialAnim_Release(e->m274); Motion_Release(e->m26C); func_088FAAE0(e->m264); func_088FB21C(e->m10); func_088FEE00(e->m10); func_088FB404(e->m10); e->f0 = 0; } if (p->f4) { Script_Dtor(p->f4, 3); p->f4 = 0; } FieldMap_ReleasePak(p); } }

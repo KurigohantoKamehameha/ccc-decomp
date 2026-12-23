@@ -13,7 +13,7 @@ extern Camera *D_08A27468;
 bool func_08866618(Unit *, int);
 int func_088F29CC(int, int);
 void func_0884106C(Unit *, A3 *);
-float func_08919B6C(const A3 *, const A3 *);
+float Vec3_YawDiff(const A3 *, const A3 *);
 void func_0882FBE0(Camera *, int, void *);
 void func_08841F10(Unit *, int, int);
 void func_0882D470(Camera *, int);
@@ -41,7 +41,7 @@ extern "C" int func_08866B28(Unit *u, int id, int pri, int c, int d)
                 Camera *cam = D_08A27468;
                 int n = func_088F29CC(u->f12EC, id);
                 func_0884106C(u, &dir);
-                cam->Set(n, false, u->f30, func_08919B6C(&v, &dir));
+                cam->Set(n, false, u->f30, Vec3_YawDiff(&v, &dir));
                 if (u->side >= 2)
                     func_08841F10(u, 0, 0);
             } else {

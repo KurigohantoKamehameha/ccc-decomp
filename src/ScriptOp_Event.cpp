@@ -40,7 +40,7 @@ extern "C" void Event_FormatPakName(int *e, int a);
 extern "C" void Event_RequestCharaPak(int *e, int a, int b, int c, int d);
 extern "C" void Event_RequestSakuraPak(int *e, int a);
 extern "C" void Actor_GetPos(Actor *a, Vec3A *p);
-extern "C" float func_08919B6C(Vec3A *a, Vec3A *b);
+extern "C" float Vec3_YawDiff(Vec3A *a, Vec3A *b);
 extern "C" void Event_PlayCameraAt(int *e, int a, Vec3A *p, float f);
 extern "C" void Event_DisableActors(int *e);
 extern "C" int func_08820D2C(int *name);
@@ -225,7 +225,7 @@ extern "C" int *ScriptOp_Event(Script *s)
                 fwd.x = 0.0f;
                 fwd.y = 0.0f;
                 fwd.z = 1.0f;
-                Event_PlayCameraAt(e, v, &pos, func_08919B6C(&fwd, &dir));
+                Event_PlayCameraAt(e, v, &pos, Vec3_YawDiff(&fwd, &dir));
             }
         }
         SKIP_STR1();

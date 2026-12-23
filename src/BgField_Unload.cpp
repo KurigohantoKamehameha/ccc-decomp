@@ -3,22 +3,22 @@ struct Two { int a, b; };
 struct Trip { int f0; void *a, *b; };
 struct Set { void **items; int f4; void *f8; };
 struct Ent { int f0; char p4[0xC]; char f10[0x230]; char f240[0x24]; char f264[8]; char f26C[8]; char f274[0xC]; char f280[0x420]; int f6A0; char p6A4[0x1C]; };
-void func_08908F7C(Two *);
+void PaletteList_Clear(Two *);
 void BgField_ClearParts(void *);
 void func_088F6070(void *);
 void func_088F5E7C(void *);
 void func_088F5ED8(void *);
 void func_088F5F18(void *);
-void func_08918E10(void *);
+void NavGrid_Free(void *);
 int func_088F5A40(void *);
 void FieldModel_Delete(void *);
 void Mem_FreeHeap3(void *);
 void File_Free(void *);
 void func_088F5A1C(void *);
 void func_088FAAE0(void *);
-void func_089077D8(void *);
-void func_0890A778(void *);
-void func_0890ACB8(void *);
+void Motion_Release(void *);
+void MaterialAnim_Release(void *);
+void UvAnimData_Release(void *);
 void func_088E3DBC(void *);
 void func_088FB21C(void *);
 void func_088FEE00(void *);
@@ -51,7 +51,7 @@ struct Vec { int *begin, *end, *cap;
 struct Obj { int f0, f4; Ent *f8; Set *fC; Trip *f10; void *f14, *f18, *f1C; char f20[0x60]; void *f80, *f84; char p88[0x18]; void *fA0; char pA4[0x6C]; Two f110[5]; Vec f138, f144, f150, f15C, f168; int f174, f178, f17C, f180; char f184; char p185[0x1B]; int f1A0; };
 extern "C" void BgField_Unload(Obj *o) {
     if (o->f0 == -1) return;
-    for (int i = 0; i < 5; i++) func_08908F7C(&o->f110[i]);
+    for (int i = 0; i < 5; i++) PaletteList_Clear(&o->f110[i]);
     o->f174 = -1; o->f178 = -1; o->f17C = 0; o->f180 = 0; o->f184 = 0;
     BgField_ClearParts(o);
     if (o->f10) {
@@ -70,7 +70,7 @@ extern "C" void BgField_Unload(Obj *o) {
     }
     if (o->fA0) { File_Free(o->fA0); o->fA0 = 0; }
     func_088F5F18(o->f20);
-    if (o->f84) { func_08918E10(o->f84); o->f84 = 0; }
+    if (o->f84) { NavGrid_Free(o->f84); o->f84 = 0; }
     if (o->fC) {
         int n = func_088F5A40(o->fC->f8);
         if (n > 0 && o->fC->items) for (int i = 0; i < n; i++) FieldModel_Delete(o->fC->items[i]);
@@ -84,7 +84,7 @@ extern "C" void BgField_Unload(Obj *o) {
     for (int i = 0; i < 5; i++) {
         Ent *p = &o->f8[i];
         if (p) {
-            func_088FAAE0(p->f264); func_089077D8(p->f26C); func_0890A778(p->f274); func_0890ACB8(p->f240); func_088E3DBC(p->f280);
+            func_088FAAE0(p->f264); Motion_Release(p->f26C); MaterialAnim_Release(p->f274); UvAnimData_Release(p->f240); func_088E3DBC(p->f280);
             func_088FB21C(p->f10); func_088FEE00(p->f10); func_088FB404(p->f10);
             p->f6A0 = 0; p->f0 = 0;
         }

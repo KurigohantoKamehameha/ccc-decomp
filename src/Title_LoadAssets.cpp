@@ -8,10 +8,10 @@ int LayoutRes_Load(void *, int, int); int TexBank_Load(void *, int, int); int Re
 void func_088E4E24(void *, V *); void Mob_SetFrame(void *, int); void func_088E4C00(void *, int); void FileRef_Load(void *, void *, void *);
 void *File_Load(void *, int, int, int, int, int); void EffectSystem_AddPack(void *, int, int); void func_0882FBE0(Cam *, int, int); void func_0882C544(Cam *, float); void func_0882E114(Cam *, float);
 int EffectSystem_IsOpen(void); void EffectSystem_Open(void); void *Mem_New(unsigned); void Title_Ctor(void *); void func_088B4D98(void *); void Save_Reset(void);
-void func_08912FF4(void *, unsigned char); void func_08913094(void *, unsigned char); void func_0896C324(int);
+void Sound_SetBgmLevel(void *, unsigned char); void Sound_SetVoiceLevel(void *, unsigned char); void func_0896C324(int);
 inline unsigned char Se() { return g_Save.config.f48; }
 inline unsigned char Bg() { return g_Save.config.f4C; }
-struct Snd { void Se(unsigned char v) { func_08912FF4(this, v); } void Bg(unsigned char v) { func_08913094(this, v); } };
+struct Snd { void Se(unsigned char v) { Sound_SetBgmLevel(this, v); } void Bg(unsigned char v) { Sound_SetVoiceLevel(this, v); } };
 inline Snd *g_Snd() { return (Snd *)g_Sound; }
 void Title_LoadAssets(void)
 {

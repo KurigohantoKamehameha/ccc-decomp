@@ -1,4 +1,4 @@
 struct T { unsigned int f0; };
-extern "C" void func_08904584(T*);
-extern "C" void func_08905040(T*);
-extern "C" void func_088FBE10(T* t){ if (t->f0 & 0x20) { func_08904584(t); func_08905040(t); } }
+extern "C" void Model_UpdateBoneTweens(T*);
+extern "C" void Model_UpdateMaterialTweens(T*);
+extern "C" void func_088FBE10(T* t){ if (t->f0 & 0x20) { Model_UpdateBoneTweens(t); Model_UpdateMaterialTweens(t); } }

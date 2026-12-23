@@ -12,7 +12,7 @@ int Layout_Ctor();
 int func_0889C9AC();
 int Layout_Init();
 int func_088BB8C4();
-int func_0890F160();
+int Task_SetPriority();
 int __vec_new();
 int ItemMenuIcon_Ctor();
 int ItemMenuRow_Ctor();
@@ -37,7 +37,7 @@ int func_08887670(int param_1)
   *(undefined4 *)(param_1 + 0xac0) = 0;
   *(undefined1 *)(param_1 + 0xac4) = 0;
   List_PushBack(D_08A29A48,param_1);
-  func_0890F160(param_1,7);
+  Task_SetPriority(param_1,7);
   ItemMenu_SetState(param_1 + 0xa8c,&D_089B73B0,0);
   return param_1;
 }

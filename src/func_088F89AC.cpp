@@ -9,17 +9,17 @@ void *Heap_Get(int);
 void *Heap_NewOrFail(void *, int, int, int, const char *, int);
 void *func_0898854C(char *, int, int, void *(*)(void *), int);
 void *func_089884F8(int, int, void *(*)(void *), int, void *(*)(unsigned), int, int);
-void *func_0890AC1C(void *);
+void *UvAnimData_Ctor(void *);
 void *CharaModelPak_ArrayNew(unsigned);
 void *func_088F0138(void *, int);
-void func_0890B068(void *);
+void UvAnimData_Relocate(void *);
 const char *func_088F0230(void *, int);
 int atoi(const char *);
 }
 struct Elem { char p0[0x1C]; void *data; int id; };
 struct Res { void *file; Elem *e; int n; int f0C; static void *operator new(unsigned n) { return Mem_New(n); } static void *operator new(unsigned n, int k) { return func_088E1A24(n, k); } };
 inline void *New(unsigned size) { unsigned n = size; return Heap_NewOrFail(Heap_Get(3), n, 0x25, 0x10, D_089BE4A0, 0x9D); }
-inline Elem *NewPool(int c) { Elem *r = 0; int n; int p = (int)New((n = c) * sizeof(Elem) + D_08A2B958); if (p) { int zd = D_08A2B958; r = (Elem *)func_0898854C((char *)(p + zd), n, sizeof(Elem), func_0890AC1C, 0); } return r; }
+inline Elem *NewPool(int c) { Elem *r = 0; int n; int p = (int)New((n = c) * sizeof(Elem) + D_08A2B958); if (p) { int zd = D_08A2B958; r = (Elem *)func_0898854C((char *)(p + zd), n, sizeof(Elem), UvAnimData_Ctor, 0); } return r; }
 extern "C" Res *func_088F89AC(void *name, unsigned char pooled) {
     Res *r;
     if (pooled) {
@@ -31,12 +31,12 @@ extern "C" Res *func_088F89AC(void *name, unsigned char pooled) {
         r = new Res;
         r->file = func_088EFFC0(name, 0, 0, -1, 0, 0, 0);
         r->n = func_088F00D8(r->file);
-        r->e = (Elem *)func_089884F8(r->n, sizeof(Elem), func_0890AC1C, 0, CharaModelPak_ArrayNew, 0, 0);
+        r->e = (Elem *)func_089884F8(r->n, sizeof(Elem), UvAnimData_Ctor, 0, CharaModelPak_ArrayNew, 0, 0);
     }
     for (int i = 0; i < r->n; i++) {
         Elem *d = &r->e[i];
         d->data = func_088F0138(r->file, i);
-        func_0890B068(&r->e[i]);
+        UvAnimData_Relocate(&r->e[i]);
         Elem *e = &r->e[i];
         e->id = atoi(func_088F0230(r->file, i));
     }

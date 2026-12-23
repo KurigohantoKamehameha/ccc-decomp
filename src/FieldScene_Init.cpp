@@ -13,9 +13,9 @@ extern "C" void Treasure_Init(void);
 extern "C" void Dialog_Create(void);
 extern "C" void Backlog_Create(void);
 extern "C" void ScreenFx_Reset(void);
-extern "C" void *func_0890F454(Obj *, int);
-extern "C" void func_0890F1EC(void *, unsigned char);
-extern "C" void func_0890F160(void *, int);
+extern "C" void *Task_GetChild(Obj *, int);
+extern "C" void Task_SetEnabled(void *, unsigned char);
+extern "C" void Task_SetPriority(void *, int);
 extern "C" void *D_08A29A48;
 extern "C" void FieldScene_Init(Obj *o)
 {
@@ -34,8 +34,8 @@ extern "C" void FieldScene_Init(Obj *o)
     ScreenFx_Reset();
     Chara_InitCommon();
     for (int i = 0; i < (int)o->l.size(); i++)
-        func_0890F1EC(func_0890F454(o, i), 0);
+        Task_SetEnabled(Task_GetChild(o, i), 0);
     o->f1EC = 0;
     List_PushBack((int)(D_08A29A48), (int)(o));
-    func_0890F160(o, 3);
+    Task_SetPriority(o, 3);
 }

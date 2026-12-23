@@ -7,8 +7,8 @@ void sceGuEnable(int);
 void sceGuDepthMask(int);
 void sceGuTexOffset(float, float);
 void sceGuTexFilter(int, int);
-int func_0890AE6C(int, int, float *, float);
-void func_08901714(Y *);
+int UvAnimData_GetMatrix(int, int, float *, float);
+void Model_DrawLists(Y *);
 void EffectModel_Draw(X *x)
 {
     if (x->on) {
@@ -23,13 +23,13 @@ void EffectModel_Draw(X *x)
         func_0899699C(7);
         sceGuEnable(10);
         if (y->tex) {
-            if (func_0890AE6C(y->tex, 0, m, y->t)) sceGuTexOffset(-m[12], m[13]);
+            if (UvAnimData_GetMatrix(y->tex, 0, m, y->t)) sceGuTexOffset(-m[12], m[13]);
             else sceGuTexOffset(0.0f, 0.0f);
         } else {
             sceGuTexOffset(0.0f, 0.0f);
         }
         sceGuTexFilter(1, 1);
-        func_08901714(y);
+        Model_DrawLists(y);
         func_0899699C(10);
         sceGuSetAllStatus(st);
         sceGuDepthMask(1);

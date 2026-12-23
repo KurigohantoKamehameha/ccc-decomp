@@ -4,8 +4,8 @@ struct IMat { int m[16]; } __attribute__((aligned(16)));
 struct Rows { Vec4A x, y, z, w; };
 union Mat { IMat i; Rows r; };
 struct Bone { char p00[4]; void *f4, *f8; char pC[0x30]; float f3C, f40; char p44[0x20]; int f64; char p68[4]; float f6C, f70; char p74[4]; float f78; char p7C[0x1B0]; int f22C; char p230[8]; int flags; char p23C[0x3C]; int f278; inline void Aim(float cur, float turn, int arg, int free); };
-extern "C" { int func_08810220(float *); void func_0880FA84(float *, int, int, int); int func_088115F0(Bone *); int func_08811674(Bone *); void *func_088FD0A0(void *, int); void func_088FCBF0(void *, void *, Mat *); IMat func_08820760(void *); float func_08811548(Bone *, Mat *); double func_08988808(double); float func_0890FAD4(float, float);
-float func_089195BC(Mat *); int func_08810220(float *); void func_0880FA84(float *, int, int, int); float func_089194FC(Mat *); float func_08919634(Mat *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void sceVfpuMatrix4RotZ(Mat *, Mat *, float); void func_08998C3C(Mat *, Mat *, float); void func_088FCC88(void *, void *, Mat *); void func_088FE1F0(void *, int, const void *, int);
+extern "C" { int func_08810220(float *); void func_0880FA84(float *, int, int, int); int func_088115F0(Bone *); int func_08811674(Bone *); void *func_088FD0A0(void *, int); void func_088FCBF0(void *, void *, Mat *); IMat func_08820760(void *); float func_08811548(Bone *, Mat *); double func_08988808(double); float Angle_Diff(float, float);
+float Mat4_GetYaw(Mat *); int func_08810220(float *); void func_0880FA84(float *, int, int, int); float Mat4_GetPitch(Mat *); float Mat4_GetRoll(Mat *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void sceVfpuMatrix4RotZ(Mat *, Mat *, float); void func_08998C3C(Mat *, Mat *, float); void func_088FCC88(void *, void *, Mat *); void func_088FE1F0(void *, int, const void *, int);
 extern const char D_089A8568[1], D_089A8580[1]; }
 inline float Round(float v) { return func_08988808(v + 0.5f); }
 inline float Fabs(float v) { return __builtin_allegrex_abs_s(v); }
@@ -30,14 +30,14 @@ extern "C" void func_0881275C(Bone *o)
     float cur = func_08811548(o, &m);
     float Aturn;
     bool free;
-    if (Fabs(func_0890FAD4(Round(o->f3C + o->f40), Round(cur))) - 30.0f <= 0.0f) {
+    if (Fabs(Angle_Diff(Round(o->f3C + o->f40), Round(cur))) - 30.0f <= 0.0f) {
         Aturn = 0.0f;
         free = !(o->flags & 4);
     } else {
         Mat w;
         func_088FCBF0(o->f4, node, &w);
-        float ang = 57.29578f * func_089195BC(&w);
-        Aturn = func_0890FAD4(Round(o->f3C + o->f40), Round(ang));
+        float ang = 57.29578f * Mat4_GetYaw(&w);
+        Aturn = Angle_Diff(Round(o->f3C + o->f40), Round(ang));
         float ab = Fabs(Aturn), lim = 30.0f, top = 60.0f;
         free = !(o->flags & 4);
         if (ab - lim <= 0.0f)
@@ -63,8 +63,8 @@ extern "C" void func_0881275C(Bone *o)
     if (o->f22C > 0) {
         float ry = (o->f6C + o->f70) * 0.017453292f;
         Vec4A pos = m.r.w;
-        float rx = func_089194FC(&m);
-        float rz = func_08919634(&m);
+        float rx = Mat4_GetPitch(&m);
+        float rz = Mat4_GetRoll(&m);
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotZ(&m, &m, rz);
         sceVfpuMatrix4RotX(&m, &m, rx);

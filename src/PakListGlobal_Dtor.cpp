@@ -8,11 +8,11 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_0890E5BC(s32, M2C_UNK);
+M2C_UNK ListLink_Dtor(s32, M2C_UNK);
 
 void PakListGlobal_Dtor(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
-        func_0890E5BC(arg0, 0);
+        ListLink_Dtor(arg0, 0);
         if (arg1 & 1) {
             Heap_FreeOrFail(Heap_Get(3), (void *)(arg0));
         }

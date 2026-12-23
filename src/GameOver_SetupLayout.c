@@ -15,7 +15,7 @@ int func_088E4CD4();
 int func_088E4ED8();
 int Mob_FindPart();
 int Mob_CreateOrFail();
-int func_0890F160();
+int Task_SetPriority();
 int List_PushBack();
 
 void GameOver_SetupLayout(int param_1)
@@ -46,6 +46,6 @@ void GameOver_SetupLayout(int param_1)
     func_088E4ED8(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0,0x134000f);
   }
   List_PushBack(D_08A29A48,param_1);
-  func_0890F160(param_1,7);
+  Task_SetPriority(param_1,7);
   return;
 }

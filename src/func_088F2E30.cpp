@@ -3,7 +3,7 @@
 
 struct Camera { unsigned int dirty; int f4, f8; int width; int height; float fov; float znear; float zfar;
   Vec4 eye; Vec4 at; Vec4 up; float roll; int pad[3]; float proj[16]; float view[16]; Mat4 rot; };
-extern "C" void func_08919E88(Mat4 *, Mat4 *);
+extern "C" void Mat4_Inverse(Mat4 *, Mat4 *);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" Mat4 *func_088F2E30(Camera *c)
 {
@@ -14,7 +14,7 @@ extern "C" Mat4 *func_088F2E30(Camera *c)
         c->rot.m[12] = 0.0f;
         c->rot.m[13] = 0.0f;
         c->rot.m[14] = 0.0f;
-        func_08919E88(&t, &c->rot);
+        Mat4_Inverse(&t, &c->rot);
         c->rot = t;
         c->dirty &= ~4;
     }

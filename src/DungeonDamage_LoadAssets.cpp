@@ -8,7 +8,7 @@ void *LayoutRes_Get(int, int);
 struct Prop *Mob_CreateOrFail(int, void *, int, int, int);
 void func_088E4C00(void *, int);
 void List_PushBack(void *, void *);
-void func_0890F160(void *, int);
+void Task_SetPriority(void *, int);
 extern void *D_08A29A48;
 void DungeonDamage_LoadAssets(struct S *s) {
     int i;
@@ -20,7 +20,7 @@ void DungeonDamage_LoadAssets(struct S *s) {
         func_088E4C00(s->e[i].mob->layout, 0);
     }
     List_PushBack(D_08A29A48, s);
-    func_0890F160(s, 7);
+    Task_SetPriority(s, 7);
 }
 #ifdef __cplusplus
 }

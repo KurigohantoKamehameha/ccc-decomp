@@ -122,14 +122,14 @@ struct AnimatedModel {
 };
 
 extern "C" void *memcpy(void *, const void *, unsigned);
-extern "C" void func_08919FFC(float *, float, float, float);
+extern "C" void Mat4_SetScale(float *, float, float, float);
 extern "C" int func_088FCAD0(AnimatedModel *, int);
 extern "C" AnimatedBone *func_088FDAC0(AnimatedModel *, int);
 extern "C" void func_088FB8F8(AnimatedModel *);
 extern "C" void func_088FE068(AnimatedModel *);
 extern "C" void func_088FEA54(AnimatedModel *);
 extern "C" void func_088FF8A4(AnimatedModel *);
-extern "C" bool func_08907A00(Motion *, int, float, Vec4 *, Vec4 *, Vec4 *, AnimatedBone *);
+extern "C" bool Motion_GetTransform(Motion *, int, float, Vec4 *, Vec4 *, Vec4 *, AnimatedBone *);
 
 static inline void MultiplyMatrix(Mat4 *out, const Mat4 *matrix, const Mat4 *factor)
 {
@@ -178,12 +178,12 @@ extern "C" void func_088FF220(AnimatedModel *model)
         scale.w = 1.0f;
         for (int i = 0; i < model->skeleton->count; ++i, ++bone) {
             AnimatedBone *other = func_088FDAC0(model, bone->id);
-            if (func_08907A00(model->motion, i, model->time, &position, &quaternion, &scale, bone)) {
+            if (Motion_GetTransform(model->motion, i, model->time, &position, &quaternion, &scale, bone)) {
                 if (model->boneListener)
                     model->boneListener->Adjust(model->skeleton->bones, bone, &position, &quaternion, &scale, model);
                 Mat4 scaling;
                 QuaternionMatrix(&rotation, &quaternion);
-                func_08919FFC(scaling.m, scale.x, scale.y, scale.z);
+                Mat4_SetScale(scaling.m, scale.x, scale.y, scale.z);
                 MultiplyAttachment(&rotation, &scaling, &rotation);
                 if (i == first || i == second) {
                     position.x *= model->rootScale.x;
@@ -222,7 +222,7 @@ extern "C" void func_088FF220(AnimatedModel *model)
                 if (model->boneListener)
                     model->boneListener->Adjust(model->skeleton->bones, bone, &position, &quaternion, &scale, model);
                 QuaternionMatrix(&rotation, &quaternion);
-                func_08919FFC(scaling.m, scale.x, scale.y, scale.z);
+                Mat4_SetScale(scaling.m, scale.x, scale.y, scale.z);
                 TranslateMatrix(&bone->local, &scaling, &position);
                 MultiplyAttachment(&bone->local, &rotation, &bone->local);
                 if (other) {

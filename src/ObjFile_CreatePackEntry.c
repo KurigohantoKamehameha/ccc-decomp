@@ -3,8 +3,8 @@
 #include "game/obj_file.h"
 extern ObjFileList D_08B6C3E0;
 extern char D_089BE6B8[];
-void func_0890D93C(ObjFileEntry *);
-void func_0890E618(ObjFileList *, ObjFileEntry *);
+void ObjFileEntry_Ctor(ObjFileEntry *);
+void ListLink_InsertAfter(ObjFileList *, ObjFileEntry *);
 int func_088F00D8(ObjFilePack *);
 void *memset(void *, int, unsigned int);
 char *strcpy(char *, const char *);
@@ -18,7 +18,7 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
     {
         ObjFileEntry *t = n;
         if (t) {
-            func_0890D93C(t);
+            ObjFileEntry_Ctor(t);
             r = t;
         }
     }
@@ -38,6 +38,6 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
     else n->packRefs = Heap_NewOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x284);
     memset(n->packRefs, 0, bytes);
     strcpy(n->name, name);
-    func_0890E618(&D_08B6C3E0, n);
+    ListLink_InsertAfter(&D_08B6C3E0, n);
     return r;
 }

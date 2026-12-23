@@ -33,7 +33,7 @@ void FileBuf_Ctor(void *);
 void SaveMenuState_Ctor(void *);
 void func_08873C34(void *);
 void func_088B97FC(void *);
-void func_0890F160(void *, int);
+void Task_SetPriority(void *, int);
 void func_08874024(void *, int);
 void func_0887402C(void *, int);
 void func_088740C8(void *, int);
@@ -63,7 +63,7 @@ Screen *func_0889AE04(Screen *screen, int kind, int first, int second)
     screen->f2B9 = 1;
     func_088B97FC(screen->member2BA);
     List_PushBack((int)(D_08A29A48), (int)(screen));
-    func_0890F160(screen, 7);
+    Task_SetPriority(screen, 7);
     func_08874024(screen->display, 1);
     func_0887402C(screen->display, 4);
     func_088740C8(screen->display, 0);

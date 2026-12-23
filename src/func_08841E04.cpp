@@ -20,7 +20,7 @@ struct Camera {
 extern "C" Camera *D_08A27468;
 extern "C" int func_088F29CC(void *);
 extern "C" void func_0884106C(Unit *, Vec3W *), func_0882FBE0(Camera *, int, void *);
-extern "C" float func_08919B6C(Vec3W *, Vec3W *);
+extern "C" float Vec3_YawDiff(Vec3W *, Vec3W *);
 extern "C" void func_08841E04(Unit *u)
 {
     int target = func_088F29CC(u->model);
@@ -31,7 +31,7 @@ extern "C" void func_08841E04(Unit *u)
         to.y = zero;
         to.z = one;
         func_0884106C(u, &from);
-        float yaw = func_08919B6C(&to, &from);
+        float yaw = Vec3_YawDiff(&to, &from);
         Camera *c = D_08A27468;
         int flag = 0;
         func_0882FBE0(c, 12, 0);

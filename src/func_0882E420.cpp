@@ -17,7 +17,7 @@ struct Actor;
 struct Cam { char p00[0x320]; int mode; char p324[0xC]; Vec3WA f330, f340; char p350[0x10]; Vec3WA f360, f370; char p380[0x3C]; int kind; Vec3WA f3C0; int path; };
 extern "C" {
 Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); const Vec3 *Field_GetPoint(int, int *);
-int func_08919BB0(Vec3WA *, Vec3WA *, Vec3WA *, Vec3WA *); void func_0882E914(Cam *, Vec3WA *);
+int Segment_ClosestPoint(Vec3WA *, Vec3WA *, Vec3WA *, Vec3WA *); void func_0882E914(Cam *, Vec3WA *);
 }
 inline void operator+=(Vec3WA &a, const Vec3WA &b) { Vec3WA n; Vec3WA *p = &n; Add(n, a, b); a = n; }
 extern "C" void func_0882E420(Cam *o)
@@ -45,7 +45,7 @@ extern "C" void func_0882E420(Cam *o)
         seg[n].z = q->z;
         n++;
         if (n == 2) {
-            if (func_08919BB0(&c, &seg[0], &seg[1], &p)) {
+            if (Segment_ClosestPoint(&c, &seg[0], &seg[1], &p)) {
                 Sub(n1, c, p);
                 dv = n1;
                 float len = Len(dv);

@@ -1,13 +1,13 @@
 #include "game/actor.h"
 
 extern "C" float Actor_GetYaw(Actor *);
-extern "C" float func_08919A74(float, float);
+extern "C" float Angle_AbsDiffRad(float, float);
 extern "C" double fabs(double);
 
 extern "C" int func_0880A468(Actor *actor, float direction, float speed)
 {
     float yaw = Actor_GetYaw(actor);
-    float angle = func_08919A74(direction, yaw);
+    float angle = Angle_AbsDiffRad(direction, yaw);
     speed *= 0.01745329252f;
     actor->turnSpeed = speed;
     actor->moveTime = fabs(angle) / speed;

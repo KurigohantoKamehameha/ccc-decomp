@@ -6,18 +6,18 @@ typedef struct G { char p[0x4C]; void *f4C; } G;
 typedef struct X { char p[0x29]; unsigned char f29; } X;
 extern G *D_08A29B10;
 extern char D_089BE620[], D_089BE61C[];
-X *func_0890B188(void);
-int func_08914714(G *);
+X *Binder_Get(void);
+int SystemDialog_IsBusy(G *);
 int sprintf(char *, const char *, ...);
-void func_08914148(void *, P *);
+void MsgDialogTask_Request(void *, P *);
 void *func_088E11BC(void);
 void func_088E1298(void *, int);
 int Install_SetMessage(int name, unsigned char off)
 {
-    X *x = func_0890B188();
+    X *x = Binder_Get();
     G *g = D_08A29B10;
     int r = 0;
-    if (!func_08914714(g)) {
+    if (!SystemDialog_IsBusy(g)) {
         x->f29 = off;
         r = 1;
         if (!off) {
@@ -37,7 +37,7 @@ int Install_SetMessage(int name, unsigned char off)
                 FileBuf_Load(&c, D_089BE620);
                 int *s = Chunk_Find(&c, name);
                 sprintf(p.buf, D_089BE61C, s);
-                func_08914148(t, &p);
+                MsgDialogTask_Request(t, &p);
                 FileBuf_Release(&c);
             }
             FileBuf_Dtor(&c, 2);

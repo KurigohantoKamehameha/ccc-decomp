@@ -83,7 +83,7 @@ struct Mesh {
 extern "C" int **D_08B64DE0;
 extern "C" void func_088E3674(int);
 extern "C" void func_088E3728();
-extern "C" int func_0890059C(ModelTransform *, int);
+extern "C" int Model_EmitMaterial(ModelTransform *, int);
 extern "C" void func_088FBA24(ModelTransform *, int, int, int);
 extern "C" int func_088FDE48(ModelTransform *, int, int);
 extern "C" Mat4 *func_088FC894(ModelTransform *, int);
@@ -150,7 +150,7 @@ extern "C" void func_088FC394(ModelTransform *model, Mesh *mesh)
     for (int i = 0; i < mesh->count; ++i) {
         MeshGroup *group = &mesh->groups[i];
         if (group->material != -1)
-            queued = func_0890059C(model, group->material);
+            queued = Model_EmitMaterial(model, group->material);
         for (int j = 0; j < group->count; ++j) {
             MeshBatch *batch = &group->batches[j];
             if (batch->type && batch->type != 3 && batch->format)

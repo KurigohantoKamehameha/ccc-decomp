@@ -2,9 +2,9 @@ typedef struct Ent { char pad[0x10]; int f10; int f14; } Ent;
 extern char D_089BE718[];
 extern char D_089BE710[];
 extern int sprintf(char *, const char *, ...);
-extern Ent *func_0890D3C4(const char *);
-extern int func_0890BB48(int, int, int *, int, int);
-extern int func_0890D900(int, const char *);
+extern Ent *ObjFile_FindEntry(const char *);
+extern int Lz_Decode(int, int, int *, int, int);
+extern int File_PickHeap(int, const char *);
 extern void ObjFile_ResetPackRefs(Ent *, const char *, int, unsigned int, int, int, int, int);
 extern void ObjFile_CreatePackEntry(const char *, int, unsigned int, int, int, int, int);
 int Pak_Open(const char *name, unsigned int flags, int mode, int a, int b)
@@ -15,15 +15,15 @@ int Pak_Open(const char *name, unsigned int flags, int mode, int a, int b)
     int r;
     int m;
     sprintf(path, D_089BE718, name);
-    e = func_0890D3C4(path);
+    e = ObjFile_FindEntry(path);
     if (e) {
         size = 0;
-        r = func_0890BB48(e->f10, e->f14, &size, a, b);
+        r = Lz_Decode(e->f10, e->f14, &size, a, b);
         sprintf(path, D_089BE710, name);
         if (a && b)
             flags |= 0x20000;
-        e = func_0890D3C4(path);
-        m = func_0890D900(mode, path);
+        e = ObjFile_FindEntry(path);
+        m = File_PickHeap(mode, path);
         if (e)
             ObjFile_ResetPackRefs(e, path, r, flags, size, m, a, b);
         else

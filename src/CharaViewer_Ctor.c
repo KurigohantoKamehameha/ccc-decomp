@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-void func_0890F160(void *, int);
+void Task_SetPriority(void *, int);
 extern void *D_08A29A48;
 extern char D_08A2CEC0[1];
 typedef struct O { char pad[0x44]; void *vt; char p48[8]; float f50, f54, f58, f5C, f60, f64, f68, f6C, f70; unsigned char f74; } O;
@@ -18,6 +18,6 @@ O *CharaViewer_Ctor(O *o)
     o->f70 = 0.0f;
     o->f74 = 0;
     List_PushBack(D_08A29A48, o);
-    func_0890F160(o, 5);
+    Task_SetPriority(o, 5);
     return o;
 }

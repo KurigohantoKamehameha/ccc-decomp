@@ -9,7 +9,7 @@ extern int D_089BD5D0;
 extern int D_08A29A48;
 extern int D_08A2CF70;
 extern int D_08A2CFA8;
-void func_0890F160(int param_1,int param_2);
+void Task_SetPriority(int param_1,int param_2);
 undefined4 * PoemTaskState_Ctor(undefined4 *param_1);
 void PoemTask_SetState(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
@@ -26,7 +26,7 @@ int PoemTask_Ctor(int param_1)
   *(undefined1 *)(param_1 + 0xcd) = 0;
   *(undefined4 *)(param_1 + 0xd0) = 0;
   List_PushBack(D_08A29A48,param_1);
-  func_0890F160(param_1,7);
+  Task_SetPriority(param_1,7);
   PoemTask_SetState(param_1 + 0xb0,&D_089BD5D0,0);
   return param_1;
 }

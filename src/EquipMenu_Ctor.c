@@ -17,7 +17,7 @@ int func_0889C9AC();
 int Layout_Init();
 int Surface_Ctor();
 int func_088BB8C4();
-int func_0890F160();
+int Task_SetPriority();
 int __vec_new();
 int EquipMenuState_Ctor();
 
@@ -50,7 +50,7 @@ int EquipMenu_Ctor(int param_1,undefined4 param_2,undefined4 param_3)
   *(undefined1 *)(param_1 + 0xb00) = 0;
   *(undefined4 *)(param_1 + 0xb04) = 0;
   List_PushBack(D_08A29A48,param_1);
-  func_0890F160(param_1,7);
+  Task_SetPriority(param_1,7);
   func_08874024(iVar1,1);
   func_0887402C(iVar1,1);
   func_088740C8(iVar1,1);

@@ -23,7 +23,7 @@ void Mob_Play(Mob *, int, int, int);
 void func_088E6D64(Mob *);
 void func_088E48E4(void *, int, int, int);
 int func_088160E0(int);
-int func_08912D60(void *, int);
+int Sound_IsChannelStarted(void *, int);
 }
 static inline void PlayVoice(int id, bool k)
 {
@@ -51,9 +51,9 @@ extern "C" void DungeonLog_Update(Talk *s)
         int playing = func_088160E0(1);
         if (s->limit == -3 || s->limit == -2 || s->limit == -1 || s->timer >= s->limit) {
             if (s->wait == -1) {
-                if (s->limit == -1 && func_08912D60(g_Sound, 1)) break;
-                if (s->limit == -2 && (playing || func_08912D60(g_Sound, 1))) break;
-                if (s->limit == -3 && (playing || func_08912D60(g_Sound, 1))) break;
+                if (s->limit == -1 && Sound_IsChannelStarted(g_Sound, 1)) break;
+                if (s->limit == -2 && (playing || Sound_IsChannelStarted(g_Sound, 1))) break;
+                if (s->limit == -3 && (playing || Sound_IsChannelStarted(g_Sound, 1))) break;
                 if (s->limit == -2) {
                     s->timer = 0;
                     s->limit = 15;
@@ -80,7 +80,7 @@ extern "C" void DungeonLog_Update(Talk *s)
             if (s->voice != -1) {
                 switch (playing) {
                 case 0:
-                    if (func_08912D60(g_Sound, 1)) break;
+                    if (Sound_IsChannelStarted(g_Sound, 1)) break;
                 case 3:
                     done = 1;
                     break;

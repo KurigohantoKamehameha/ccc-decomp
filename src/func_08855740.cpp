@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 extern "C" {
 #include "game/pad.h"
-unsigned char func_0890E978(Pad *, int);
+unsigned char Pad_IsFastRepeat(Pad *, int);
 extern int D_08A286A0;
 extern unsigned char D_08A2868C;
 extern void *g_Sound;
@@ -20,7 +20,7 @@ extern "C" void func_08855740(void *s, int *cur, int *top)
         int old = *cur;
         if (!Held(&g_Pad, 2) && !Held(&g_Pad, 4))
             D_08A286A0 &= ~1;
-        if (func_0890E978(&g_Pad, 2)) {
+        if (Pad_IsFastRepeat(&g_Pad, 2)) {
             --*cur;
             if (*cur < 0) {
                 if (D_08A286A0 & 1) {
@@ -39,7 +39,7 @@ extern "C" void func_08855740(void *s, int *cur, int *top)
                     *top = *top < 1 ? 1 : *top;
             }
             Touch();
-        } else if (func_0890E978(&g_Pad, 4)) {
+        } else if (Pad_IsFastRepeat(&g_Pad, 4)) {
             ++*cur;
             if (*cur >= n) {
                 if (D_08A286A0 & 1) {

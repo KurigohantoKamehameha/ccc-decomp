@@ -1,15 +1,15 @@
 #include "game/vec.h"
 
-extern float func_0890FCA0(float, float, float);
-extern float func_0890FC7C(float, float, float);
+extern float Angle_GetPitch(float, float, float);
+extern float Angle_FromXZ(float, float, float);
 void func_0881178C(int mode, const Vec3 *a, const Vec3 *b, int unused, float *out)
 {
     switch (mode) {
     case 0:
-        *out = func_0890FCA0(a->x - b->x, a->y - b->y, a->z - b->z);
+        *out = Angle_GetPitch(a->x - b->x, a->y - b->y, a->z - b->z);
         break;
     case 1:
-        *out = func_0890FC7C(a->x - b->x, a->y - b->y, a->z - b->z);
+        *out = Angle_FromXZ(a->x - b->x, a->y - b->y, a->z - b->z);
         break;
     }
 }

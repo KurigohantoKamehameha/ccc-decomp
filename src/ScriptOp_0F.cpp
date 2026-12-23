@@ -11,13 +11,13 @@ struct Obj {
 extern "C" unsigned int strlen(const char *s);
 extern "C" void func_088FB1C4(Obj *o, int v);
 extern "C" void func_088FBCA8(Obj *o);
-extern "C" void func_08901714(Obj *o);
-extern "C" void func_08902D40(int o, int *name, int a, int b, int c, Vec3A *p, Vec3A *q, Vec3A *r);
-extern "C" void func_0890311C(int o, int *name, int a, int b, Vec2A *p, Vec2A *q, Vec2A *r, float x, float y, float z);
-extern "C" void func_0890326C(int o, int *name, int a, int b, int c, int d, int e);
+extern "C" void Model_DrawLists(Obj *o);
+extern "C" void Model_StartBoneTween(int o, int *name, int a, int b, int c, Vec3A *p, Vec3A *q, Vec3A *r);
+extern "C" void Model_StartUvTween(int o, int *name, int a, int b, Vec2A *p, Vec2A *q, Vec2A *r, float x, float y, float z);
+extern "C" void Model_StartColorTween(int o, int *name, int a, int b, int c, int d, int e);
 extern "C" void Model_ShowShape(Obj *o, int *name, bool on);
-extern "C" float func_089078A0(void *p);
-extern "C" void func_089032E8(Obj *o, int *name);
+extern "C" float Motion_GetLength(void *p);
+extern "C" void Model_EnableMaterialTween(Obj *o, int *name);
 #define SKIP_STR(p) do { int *p_ = (p); int n_ = strlen(s->str) + 1; (p) = p_ + ((n_ + 3) & ~3) / 4; } while (0)
 extern "C" int *ScriptOp_0F(Script *s)
 {
@@ -38,7 +38,7 @@ extern "C" int *ScriptOp_0F(Script *s)
         break;
     case 3:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_08901714((Obj *)*a);
+        Model_DrawLists((Obj *)*a);
         break;
     case 4:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -62,7 +62,7 @@ extern "C" int *ScriptOp_0F(Script *s)
         v3.x = ((float *)p)[9];
         v3.y = ((float *)p)[10];
         v3.z = ((float *)p)[11];
-        func_08902D40(o, name, p[0], p[1], p[2], &v1, &v2, &v3);
+        Model_StartBoneTween(o, name, p[0], p[1], p[2], &v1, &v2, &v3);
         s->pc += 12;
         break;
     }
@@ -81,7 +81,7 @@ extern "C" int *ScriptOp_0F(Script *s)
         u2.y = ((float *)p)[5];
         u3.x = ((float *)p)[6];
         u3.y = ((float *)p)[7];
-        func_0890311C(o, name, p[0], p[1], &u1, &u2, &u3, ((float *)p)[8] * 0.017453292f, ((float *)p)[9] * 0.017453292f, ((float *)p)[10] * 0.017453292f);
+        Model_StartUvTween(o, name, p[0], p[1], &u1, &u2, &u3, ((float *)p)[8] * 0.017453292f, ((float *)p)[9] * 0.017453292f, ((float *)p)[10] * 0.017453292f);
         s->pc += 11;
         break;
     }
@@ -94,7 +94,7 @@ extern "C" int *ScriptOp_0F(Script *s)
         name = s->pc;
         SKIP_STR(s->pc);
         p = s->pc;
-        func_0890326C(o, name, p[0], p[1], p[2], p[3], p[4]);
+        Model_StartColorTween(o, name, p[0], p[1], p[2], p[3], p[4]);
         s->pc += 5;
         break;
     }
@@ -131,8 +131,8 @@ extern "C" int *ScriptOp_0F(Script *s)
         v = *b;
         {
             float fv = (float)v;
-            if (fv < func_089078A0(o->f80)) o->f10C = fv;
-            else o->f10C = func_089078A0(o->f80);
+            if (fv < Motion_GetLength(o->f80)) o->f10C = fv;
+            else o->f10C = Motion_GetLength(o->f80);
         }
         break;
     }
@@ -151,7 +151,7 @@ extern "C" int *ScriptOp_0F(Script *s)
         int n;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         p = s->pc;
-        func_089032E8((Obj *)*a, p);
+        Model_EnableMaterialTween((Obj *)*a, p);
         q = s->pc;
         n = strlen((const char *)p) + 1;
         s->pc = q + ((n + 3) & ~3) / 4;

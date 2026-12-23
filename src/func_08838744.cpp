@@ -7,7 +7,7 @@ struct Hud;
 
 
 extern void *g_Sound;
-int func_08912D28(void *, int);
+int Sound_IsStreamPlaying(void *, int);
 int func_088423E0(BattleUnit *);
 int Chara_GetMaxHp(int);
 void func_08857678(Hud *, int, int, int, int, int, int, int);
@@ -28,7 +28,7 @@ int func_08838744(Battle *b)
     int res = 0;
     int n = 0;
     if (b->f3D4[0] && b->f3D4[1]) {
-        if (!func_08912D28(g_Sound, 1))
+        if (!Sound_IsStreamPlaying(g_Sound, 1))
             n = 4;
     } else {
         for (int i = 0; i < 4; i++) {

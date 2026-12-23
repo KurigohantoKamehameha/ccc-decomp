@@ -12,7 +12,7 @@ extern "C" void Vfpu_Vec3Sub(Vec *, const Vec3W *, const Vec3W *);
 extern "C" void Vfpu_Vec3Normalize(Vec *, const Vec3W *);
 extern "C" float sceVfpuScalarAtan2(float, float);
 extern "C" float Actor_GetYaw(A *);
-extern "C" float func_08919A74(float, float);
+extern "C" float Angle_AbsDiffRad(float, float);
 extern "C" double fabs(double);
 inline void Sub(Vec3W &o, const Vec3W &a, const Vec3W &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Normalize(Vec3W &o, const Vec3W &v) { Vec r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -27,7 +27,7 @@ extern "C" int Actor_IsWithinFacingArc(A *a, float arc)
     Normalize(t, p);
     p = t;
     float dir = sceVfpuScalarAtan2(p.x, p.z);
-    float d = func_08919A74(Actor_GetYaw(a), dir);
+    float d = Angle_AbsDiffRad(Actor_GetYaw(a), dir);
     float h = arc * 0.5f;
     if (fabs(d * 57.29578f) < h) return 1;
     return 0;

@@ -18,10 +18,10 @@ extern void *D_08B6C46C;
 extern Link D_08B6C460;
 int sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
-int func_0890DAC8(const char *);
-Node *func_0890D3C4(const char *);
-void *func_0890BB48(void *, int, int *, void *(*)(int, int), void (*)(void *));
-int func_0890D900(int, const char *);
+int FileTask_FindByBaseName(const char *);
+Node *ObjFile_FindEntry(const char *);
+void *Lz_Decode(void *, int, int *, void *(*)(int, int), void (*)(void *));
+int File_PickHeap(int, const char *);
 void *ObjFile_CreatePackEntry(const char *, void *, unsigned int, int, int, void *(*)(int, int), void (*)(void *));
 Req *func_088E4118(void *);
 void DList_Init(Link *);
@@ -32,19 +32,19 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
     int size;
     Node *n;
     Req *r;
-    if (func_0890DAC8(name)) return 1;
+    if (FileTask_FindByBaseName(name)) return 1;
     sprintf(path, D_089BE710, name);
-    if (func_0890D3C4(path)) return 2;
+    if (ObjFile_FindEntry(path)) return 2;
     sprintf(path, D_089BE718, name);
-    n = func_0890D3C4(path);
+    n = ObjFile_FindEntry(path);
     if (n) {
         void *buf;
         int h;
         size = 0;
-        buf = func_0890BB48(n->data, n->size, &size, create, release);
+        buf = Lz_Decode(n->data, n->size, &size, create, release);
         sprintf(path, D_089BE710, name);
         if (create && release) flags |= 0x20000;
-        h = func_0890D900(heap, path);
+        h = File_PickHeap(heap, path);
         ObjFile_CreatePackEntry(path, buf, flags, size, h, create, release);
         return 1;
     }
@@ -75,7 +75,7 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
             sprintf(r->name, D_089BE710, name);
             r->flags |= 0x80;
         }
-        r->heap = func_0890D900(heap, r->name);
+        r->heap = File_PickHeap(heap, r->name);
         DList_InsertAfter(&D_08B6C460, &r->link);
         return 1;
     }

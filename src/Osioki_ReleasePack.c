@@ -7,7 +7,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern int D_089B8AD0;
 extern char D_089B8B00[1];
 int Osioki_MakePakPath();
-int func_0890D3C4();
+int ObjFile_FindEntry();
 int Osioki_SetState();
 
 void Osioki_ReleasePack(int param_1)
@@ -18,7 +18,7 @@ void Osioki_ReleasePack(int param_1)
 
   Pak_Release(D_089B8B00);
   uVar1 = Osioki_MakePakPath(param_1,*(undefined4 *)(param_1 + 0x324),1);
-  iVar2 = func_0890D3C4(uVar1);
+  iVar2 = ObjFile_FindEntry(uVar1);
   if (iVar2 != 0) {
     Pak_Release(uVar1);
   }

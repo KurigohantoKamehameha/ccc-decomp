@@ -6,8 +6,8 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 extern int D_08A29A48;
-void func_0890F160(int param_1,int param_2);
-void func_0890F1EC(int param_1,undefined1 param_2);
+void Task_SetPriority(int param_1,int param_2);
+void Task_SetEnabled(int param_1,undefined1 param_2);
 
 void Choice_LoadAssets(int param_1)
 
@@ -20,7 +20,7 @@ void Choice_LoadAssets(int param_1)
   *(int *)(param_1 + 0x48) = iVar2;
   **(undefined4 **)(iVar2 + 0x1c) = 0x18;
   List_PushBack(D_08A29A48,param_1);
-  func_0890F160(param_1,4);
-  func_0890F1EC(param_1,0);
+  Task_SetPriority(param_1,4);
+  Task_SetEnabled(param_1,0);
   return;
 }

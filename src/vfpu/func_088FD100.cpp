@@ -146,7 +146,7 @@ static inline void QuaternionMatrix(Mat4 *out, const Vec4 *rotation)
     }
 }
 
-extern "C" void func_08919FFC(float *, float, float, float);
+extern "C" void Mat4_SetScale(float *, float, float, float);
 extern "C" void sceVfpuMemcpy(void *, const void *, int);
 extern "C" void sceVfpuMatrix4Inverse2(Mat4 *, float *, Mat4 *);
 extern "C" void *memcpy(void *, const void *, unsigned);
@@ -171,7 +171,7 @@ extern "C" void func_088FD100(ModelTransform *model)
         position.w = 1.0f;
         scale.w = 1.0f;
         QuaternionMatrix(&rotation, &quaternion);
-        func_08919FFC(scaling.m, scale.x, scale.y, scale.z);
+        Mat4_SetScale(scaling.m, scale.x, scale.y, scale.z);
         TranslateMatrix(&bone->local, &scaling, &position);
         MultiplyAttachment(&bone->local, &rotation, &bone->local);
     }

@@ -8,7 +8,7 @@ extern "C" {
 void func_088F1D30(Vec3WA *, Track *, float);
 void func_088F1EA0(Vec3WA *, Track *, float);
 float func_088F1FF8(Track *, float);
-void func_089198DC(Vec3WA *, Vec3WA *, Vec3WA *, float);
+void Vec3_RotateAxis(Vec3WA *, Vec3WA *, Vec3WA *, float);
 void Vfpu_Vec3Add(Vec *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Scale(Vec *, const Vec3WA *, float);
@@ -51,7 +51,7 @@ void func_088F2104(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, floa
     c->pos = p;
     Sub(d, c->pos, *origin);
     rel = d;
-    func_089198DC(&d, &rel, &up, angle);
+    Vec3_RotateAxis(&d, &rel, &up, angle);
     dir = d;
     Nrm(n, dir);
     Vec3WA *pn = &n; Mul(s, *pn, Len(rel));
@@ -71,7 +71,7 @@ void func_088F2104(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, floa
         f.w = 0.0f;
         Vec4A *pf = &f; func_08998BD4(&r, &m, pf);
         float x = r.x, y = r.y, z = r.z; v.x = x; v.y = y; v.z = z;
-        Vec3WA *pv = &v; func_089198DC(&q, pv, &up, angle);
+        Vec3WA *pv = &v; Vec3_RotateAxis(&q, pv, &up, angle);
         dir = q;
         Nrm(u, dir);
         Vec3WA *pu = &u; Add(q, c->pos, *pu);
@@ -85,7 +85,7 @@ void func_088F2104(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, floa
         c->look = q;
         Sub(v, c->look, *origin);
         rel = v;
-        func_089198DC(&v, &rel, &up, angle);
+        Vec3_RotateAxis(&v, &rel, &up, angle);
         dir = v;
         Nrm(w, dir);
         Vec3WA *pw = &w; Mul(u, *pw, Len(rel));

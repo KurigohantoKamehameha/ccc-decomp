@@ -16,8 +16,8 @@ void BgField_ApplyFog(Field *);
 int func_089620A8(void);
 void func_088E3D3C(void *);
 void func_088E3D6C(void *);
-void func_08901354(Part *);
-void func_08901714(Part *);
+void Model_DrawSorted(Part *);
+void Model_DrawLists(Part *);
 void FieldAsset_ApplyPropColors(Map *);
 void FieldAsset_RestorePropColors(void);
 int func_088F5A40(void *);
@@ -63,7 +63,7 @@ void BgField_DrawDungeon(Field *o) {
             if (!(fl & 1) || (fl & 0x20)) { it = next; continue; }
             func_088E3D3C(a->prof);
             a = *it; p = &a->part; m = p->mdl;
-            if (m) { if (m->flags & 1) func_08901354(p); else func_08901714(p); a = *it; }
+            if (m) { if (m->flags & 1) Model_DrawSorted(p); else Model_DrawLists(p); a = *it; }
             func_088E3D6C(a->prof);
             it = next;
         }

@@ -7,7 +7,7 @@ bool func_08866618(Unit *, int);
 void func_08845964(Unit *);
 void func_0884106C(Unit *, Vec *);
 void Vfpu_Vec3Normalize(Vec *, const Vec *);
-void func_08919840(Vec *, const Vec *, float);
+void Vec3_RotateY(Vec *, const Vec *, float);
 void Vfpu_Vec3Scale(Vec *, const Vec *, float);
 void Vfpu_Vec3Add(Vec *, const Vec *, const Vec *);
 void func_0884E400(Battle *, int, Vec *, Vec *);
@@ -42,7 +42,7 @@ extern "C" int func_0886AE1C(Unit *s, int mode, int kind, int id, float x, float
             pos.z = s->pos.z;
             Vec *pp = &pos, *ps = &side;
             Norm(n, *pf);
-            func_08919840(ps, &n, 1.5707964f);
+            Vec3_RotateY(ps, &n, 1.5707964f);
             Scale(off, *ps, x);
             Add(pos, *pp, off);
             Scale(n, *pf, z);
@@ -72,7 +72,7 @@ extern "C" int func_0886AE1C(Unit *s, int mode, int kind, int id, float x, float
             pos.z = s->pos.z;
             Vec *pp = &pos, *ps = &side;
             Norm(n, *pf);
-            func_08919840(ps, &n, 1.5707964f);
+            Vec3_RotateY(ps, &n, 1.5707964f);
             Scale(off, *ps, x);
             Add(pos, *pp, off);
             Scale(n, *pf, z);

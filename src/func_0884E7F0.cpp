@@ -8,7 +8,7 @@ extern void *D_08A29A48;
 extern void *D_08A27468;
 void Field_SetEnabled(int, int);
 void List_PushBack(void *, Battle *);
-void func_0890F160(Battle *, int);
+void Task_SetPriority(Battle *, int);
 void func_0882C544(void *, float);
 void func_0882E114(void *, float);
 void func_0882DF44(void *);
@@ -19,7 +19,7 @@ void func_0884E7F0(Battle *b, Arg *arg)
 {
     Field_SetEnabled(0, 1);
     List_PushBack(D_08A29A48, b);
-    func_0890F160(b, 2);
+    Task_SetPriority(b, 2);
     func_0882C544(D_08A27468, 0.785398185f);
     func_0882E114(D_08A27468, 0.0f);
     func_0882DF44(D_08A27468);

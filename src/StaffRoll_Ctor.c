@@ -8,7 +8,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 extern int D_089BAB08;
 extern int D_08A29A48;
 extern int D_08A2CB18;
-void func_0890F160(int param_1,int param_2);
+void Task_SetPriority(int param_1,int param_2);
 undefined4 * StaffRollState_Ctor(undefined4 *param_1);
 void StaffRoll_SetState(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
@@ -34,7 +34,7 @@ int StaffRoll_Ctor(int param_1)
     iVar1 = iVar1 + 4;
   } while (uVar2 < 7);
   List_PushBack(D_08A29A48,param_1);
-  func_0890F160(param_1,2);
+  Task_SetPriority(param_1,2);
   StaffRoll_SetState(param_1 + 0x110,&D_089BAB08,0);
   return param_1;
 }

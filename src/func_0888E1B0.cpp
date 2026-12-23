@@ -8,7 +8,7 @@ struct Mob { int flags; void *f4; };
 struct Ind { char p[0x24]; int count; char q[0x18]; V2 pos; void Tint(Color c); };
 struct S { char p[0x34]; unsigned char f34; char q[0x13]; Mob *mob; int f4C; Ind ind; char fA0[0x10]; char fB0[0x10]; char fC0[0x130]; int f1F0, f1F4; };
 extern void *g_Sound; extern const char D_089B7EE4[1], D_089B7E58[1];
-void Mob_Play(Mob *, int, int, int); void func_0887402C(void *, int); void *Chunk_Find(void *, int); void func_08873E34(void *, void *, int); void func_08807198(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); bool func_0890E9E8(Pad *, int); int func_088740EC(void *); void func_088E6D64(Mob *); void func_088E48E4(void *, int, int, int);
+void Mob_Play(Mob *, int, int, int); void func_0887402C(void *, int); void *Chunk_Find(void *, int); void func_08873E34(void *, void *, int); void func_08807198(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); bool Pad_IsMenuRepeat(Pad *, int); int func_088740EC(void *); void func_088E6D64(Mob *); void func_088E48E4(void *, int, int, int);
 int Mob_FindPart(void *, const char *); void func_088E4D58(void *, int, V *); void func_088E4D88(void *, int, V *); void Vfpu_Vec3Add(V *, V *, V *); void MenuIndicator_Update(void *); void func_08874300(void *); Color Mob_GetPartColor(void *, int); void Layout_SetPartAlpha(void *, int, Color);
 }
 inline void Ind::Tint(Color c) { for (int i = 0; i < count; i++) Layout_SetPartAlpha(this, i, c); }
@@ -39,10 +39,10 @@ extern "C" void func_0888E1B0(S *s)
             Mob_Play(s->mob, -1, 0, 0);
             s->f1F0 = 12;
             Play(3, false);
-        } else if (func_0890E9E8(&g_Pad, 2)) {
+        } else if (Pad_IsMenuRepeat(&g_Pad, 2)) {
             if (--s->f1F4 < 0) s->f1F4 = 2;
             moved = 1;
-        } else if (func_0890E9E8(&g_Pad, 4)) {
+        } else if (Pad_IsMenuRepeat(&g_Pad, 4)) {
             if (++s->f1F4 >= 3) s->f1F4 = 0;
             moved = 1;
         }

@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 extern "C" {
 #include "game/pad.h"
-unsigned char func_0890E978(Pad *, int);
+unsigned char Pad_IsFastRepeat(Pad *, int);
 }
 
 static inline unsigned char Released(Pad *pad, int i) { return pad->btn[i].pressed == 0; }
@@ -12,9 +12,9 @@ extern "C" int func_088BB03C(int *top, int *cursor, int count, int rows)
     if (count <= 0 || rows <= 0) return result;
     Pad *pad = &g_Pad;
     unsigned char up = Released(pad, 2);
-    unsigned char upRepeat = func_0890E978(pad, 2);
+    unsigned char upRepeat = Pad_IsFastRepeat(pad, 2);
     unsigned char down = Released(pad, 4);
-    unsigned char downRepeat = func_0890E978(pad, 4);
+    unsigned char downRepeat = Pad_IsFastRepeat(pad, 4);
     if (up | upRepeat) {
         int old = *cursor;
         if (--*cursor < 0) {

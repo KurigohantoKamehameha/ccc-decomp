@@ -33,7 +33,7 @@ void BgField_SetCurrentModelScroll(int a, float f);
 void Field_ShowObjectiveBriefly(void);
 void Field_HideObjective(void);
 int func_08806AF4(int a);
-int func_08912CCC(void *s, int a);
+int Sound_IsVoicePlaying(void *s, int a);
 void BgField_PlayAllCurrentModels(unsigned char a);
 void BgField_PlayCurrentModel(int a, unsigned char b);
 void BgField_SetCurrentModelsVisible(unsigned char a);
@@ -200,7 +200,7 @@ int *ScriptOp_Field(Script *s)
         {
             int off = s->pc[2];
             int id = func_08806AF4(*(int *)(s->base + off));
-            if (func_08912CCC(g_Sound, id)) return 0;
+            if (Sound_IsVoicePlaying(g_Sound, id)) return 0;
         }
         s->pc += 3;
         break;
@@ -208,7 +208,7 @@ int *ScriptOp_Field(Script *s)
         {
             int off = s->pc[2];
             int id = func_08806AF4(*(int *)(s->base + off));
-            if (!func_08912CCC(g_Sound, id)) return 0;
+            if (!Sound_IsVoicePlaying(g_Sound, id)) return 0;
         }
         s->pc += 3;
         break;

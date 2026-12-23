@@ -11,7 +11,7 @@ void *func_08878CFC(void *);
 void *FileBuf_Ctor(void *);
 void *StatusMenuState_Ctor(void *);
 void List_PushBack(void *, void *);
-void func_0890F160(void *, int);
+void Task_SetPriority(void *, int);
 void StatusMenu_SetState(void *, const void *, int);
 struct T { char l[0x44]; void *v44; char p48[8]; char m[0xF54]; int fA4, fA8, fAC, fB0, fB4; unsigned char fB8; };
 char *func_088B0304(char *s)
@@ -40,7 +40,7 @@ char *func_088B0304(char *s)
     Layout_Ctor(s + 0xF20);
     FileBuf_Ctor(0xF80 + s);
     StatusMenuState_Ctor(s + 0xF8C);
-    T *t = (T *)s; t->fB8 = 0; t->fA4 = -1; t->fA8 = -1; t->fAC = -1; int x = 0; t->fB0 = x; int y = 0; t->fB4 = y; List_PushBack(D_08A29A48, s); func_0890F160(s, 7);
+    T *t = (T *)s; t->fB8 = 0; t->fA4 = -1; t->fA8 = -1; t->fAC = -1; int x = 0; t->fB0 = x; int y = 0; t->fB4 = y; List_PushBack(D_08A29A48, s); Task_SetPriority(s, 7);
     StatusMenu_SetState(0xF8C + s, D_089BACE0, 0);
     return s;
 }

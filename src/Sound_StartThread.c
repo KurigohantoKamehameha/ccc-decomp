@@ -6,7 +6,7 @@ struct Th
 extern unsigned char D_08A29A9C;
 extern struct Th *D_08A29A98;
 extern char D_089BE8AC[1];
-extern char func_089116C8[];
+extern char SeVoice_ThreadMain[];
 int sceKernelCreateThread(char *, void *, int, int, int, void *);
 int sceKernelStartThread(int, int, void *);
 int Sound_StartThread(void)
@@ -15,7 +15,7 @@ int Sound_StartThread(void)
   int id;
   struct Th *t;
   D_08A29A9C = 1;
-  created = sceKernelCreateThread(D_089BE8AC, func_089116C8, 0x11, 0x1000, 0, 0);
+  created = sceKernelCreateThread(D_089BE8AC, SeVoice_ThreadMain, 0x11, 0x1000, 0, 0);
   t = D_08A29A98;
   t->id = created;
   if (t->id < 0)

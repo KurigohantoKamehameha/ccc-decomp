@@ -23,7 +23,7 @@ extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern void InfoMatPopState_Ctor(void *);
 extern void FileBuf_Ctor(void *);
-extern void func_0890F160(void *, int);
+extern void Task_SetPriority(void *, int);
 extern void InfoMatPop_SetState(void *, const char *, int);
 
 extern int InfoMatPop_GetIndex(int);
@@ -56,7 +56,7 @@ Menu *InfoMatPop_Ctor(Menu *menu, int kind, int selection, int arg)
     }
 
     List_PushBack(D_08A29A48, menu);
-    func_0890F160(menu, 7);
+    Task_SetPriority(menu, 7);
     InfoMatPop_SetState(sequence, D_089B7140, 0);
     return menu;
 }

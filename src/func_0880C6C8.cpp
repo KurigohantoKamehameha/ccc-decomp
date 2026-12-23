@@ -3,10 +3,10 @@
 struct Mat { Vec4A r[4]; };
 
 extern "C" {
-void func_0880BC98(Actor *, int); int BgField_Get(void); int BgField_IsHidden(int); void Actor_GetPos(Actor *, Vec4A *); int Flag_Get(int); float func_089078A0(void *);
+void func_0880BC98(Actor *, int); int BgField_Get(void); int BgField_IsHidden(int); void Actor_GetPos(Actor *, Vec4A *); int Flag_Get(int); float Motion_GetLength(void *);
 void func_088FCF98(void *, int, Mat *); void func_0880CB60(Actor *, int, int); void func_0880A74C(Actor *, int);
 }
-inline float Length(void *m) { return func_089078A0(m); }
+inline float Length(void *m) { return Motion_GetLength(m); }
 inline float Left(const Actor *a) { if (!a->resource.motion) return 0.0f; if (!(a->resource.frame < Length(a->resource.motion))) return 0.0f; return Length(a->resource.motion) - a->resource.frame; }
 extern "C" void func_0880C6C8(Actor *a, int arg)
 {

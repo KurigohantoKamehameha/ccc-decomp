@@ -17,7 +17,7 @@ int DayResult_Ctor();
 int DayResult_SetupMob();
 int func_088E4C00();
 void func_088E4E24(int param_1, float * param_2);
-int func_0890F1EC();
+int Task_SetEnabled();
 
 void DayResult_LoadAssets(void)
 
@@ -49,7 +49,7 @@ void DayResult_LoadAssets(void)
   }
   g_DayResult = pvVar2;
   DayResult_SetupMob((int)pvVar2);
-  func_0890F1EC(g_DayResult,'\0');
+  Task_SetEnabled(g_DayResult,'\0');
   iVar1 = func_08805944();
   if (iVar1 != -1) {
     func_08893FE4(0);

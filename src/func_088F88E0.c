@@ -1,7 +1,7 @@
 typedef struct Item { int pad; int id; } Item;
 typedef struct Grp { int pad; Item *items; int n; } Grp;
 typedef struct Obj { int pad; int n; Grp **grp; } Obj;
-float func_089078A0(Item *);
+float Motion_GetLength(Item *);
 float func_088F88E0(Obj *o, int idx, int id)
 {
     Item *found = 0;
@@ -25,7 +25,7 @@ float func_088F88E0(Obj *o, int idx, int id)
         }
     }
     if (found == 0) goto none;
-    return func_089078A0(found);
+    return Motion_GetLength(found);
 none:
     return 0.0f;
 }

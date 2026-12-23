@@ -11,7 +11,7 @@ extern char D_089B8E84[1];
 extern int D_08A29A48;
 extern int D_08A2C9B8;
 int Layout_Setup();
-int func_0890F160();
+int Task_SetPriority();
 
 int ReizyuLeo_LoadAssets(int param_1)
 
@@ -30,7 +30,7 @@ int ReizyuLeo_LoadAssets(int param_1)
     Layout_Setup(iVar2,0x447,0x446,0x146,1,1);
     Layout_PlayMotion(iVar2,0,1,0);
     List_PushBack(D_08A29A48,param_1);
-    func_0890F160(param_1,7);
+    Task_SetPriority(param_1,7);
   }
   return param_1;
 }

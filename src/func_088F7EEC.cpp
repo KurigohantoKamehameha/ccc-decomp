@@ -9,17 +9,17 @@ void *Heap_Get(int);
 void *Heap_NewTaggedOrFail(void *, int, int, int, const char *, int);
 void *func_0898854C(char *, int, int, void *(*)(void *), int);
 void *func_089884F8(int, int, void *(*)(void *), int, void *(*)(unsigned), int, int);
-void *func_0890776C(void *);
+void *Motion_Ctor(void *);
 void *MotionPak_ArrayNew(unsigned);
 void *func_088F0138(void *, int);
-int func_08907910(void *);
+int Motion_Relocate(void *);
 const char *func_088F0230(void *, int);
 int atoi(const char *);
 }
 struct Elem { void *data; int id; };
 struct Res { void *file; Elem *e; int n; int f0C; static void *operator new(unsigned n) { return Mem_New(n); } static void *operator new(unsigned n, int k) { return func_088E1A24(n, k); } };
 inline void *New(unsigned size) { unsigned n = size; return Heap_NewTaggedOrFail(Heap_Get(3), n, 0x24, 0x10, D_089BE4A0, 0x9E); }
-inline Elem *NewPool(int c) { Elem *r = 0; int n; int p = (int)New((n = c) * sizeof(Elem) + D_08A2B958); if (p) { int zd = D_08A2B958; r = (Elem *)func_0898854C((char *)(p + zd), n, sizeof(Elem), func_0890776C, 0); } return r; }
+inline Elem *NewPool(int c) { Elem *r = 0; int n; int p = (int)New((n = c) * sizeof(Elem) + D_08A2B958); if (p) { int zd = D_08A2B958; r = (Elem *)func_0898854C((char *)(p + zd), n, sizeof(Elem), Motion_Ctor, 0); } return r; }
 extern "C" Res *func_088F7EEC(void *name, unsigned char pooled) {
     Res *r;
     if (pooled) {
@@ -31,12 +31,12 @@ extern "C" Res *func_088F7EEC(void *name, unsigned char pooled) {
     }
     r->n = func_088F00D8(r->file);
     if (pooled) r->e = NewPool(r->n);
-    else r->e = (Elem *)func_089884F8(r->n, sizeof(Elem), func_0890776C, 0, MotionPak_ArrayNew, 0, 0);
+    else r->e = (Elem *)func_089884F8(r->n, sizeof(Elem), Motion_Ctor, 0, MotionPak_ArrayNew, 0, 0);
     for (int i = 0; i < r->n; i++) {
         void *p = func_088F0138(r->file, i);
         if (p) {
             r->e[i].data = p;
-            func_08907910(&r->e[i]);
+            Motion_Relocate(&r->e[i]);
             Elem *e = &r->e[i];
             e->id = atoi(func_088F0230(r->file, i));
         }

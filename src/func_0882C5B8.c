@@ -14,7 +14,7 @@ typedef struct {
 
 extern unsigned char func_08805724(void);
 extern float func_088F2E00(void *);
-extern float func_08919A74(float, float);
+extern float Angle_AbsDiffRad(float, float);
 
 void func_0882C5B8(Motion *motion)
 {
@@ -32,7 +32,7 @@ void func_0882C5B8(Motion *motion)
         }
         if (motion->frame < 30) {
             float current = motion->current;
-            float delta = func_08919A74(target, current);
+            float delta = Angle_AbsDiffRad(target, current);
             motion->current = motion->output = current + delta * 0.05f;
             if (++motion->frame == 30) {
                 motion->current = motion->output = target;

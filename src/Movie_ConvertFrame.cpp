@@ -21,7 +21,7 @@ extern const float D_08A1D348[];
 extern Fade D_08B6C740;
 extern char D_08ADFDC0[];
 extern const short D_08A1D354[];
-int func_08917468(Conv *, int *, int *);
+int MovieVideo_GetWindow(Conv *, int *, int *);
 int sceMpegAvcCsc(void *, void *, AvcCscInfo *, int, void *);
 void sceGuStart(int, void *, int);
 void guState_08996E08(int);
@@ -65,7 +65,7 @@ extern "C" int Movie_ConvertFrame(Conv *self, void *src) {
     int oy = (int)(136.0f - half * h);
     rect.x = 0;
     rect.y = 0;
-    func_08917468(self, &rect.w, &rect.h);
+    MovieVideo_GetWindow(self, &rect.w, &rect.h);
     ret = sceMpegAvcCsc(self->mpeg, src, &rect, 0x200, buf);
     if (ret != 0) {
         ret = -1;

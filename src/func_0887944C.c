@@ -13,7 +13,7 @@ undefined4 Layout_Ctor(undefined4 param_1);
 void func_08893FE4(int param_1);
 undefined4 * Layout_Init(undefined4 *param_1);
 undefined4 * Surface_Ctor(undefined4 *param_1);
-void func_0890F160(int param_1,int param_2);
+void Task_SetPriority(int param_1,int param_2);
 undefined4 * GalleryState_Ctor(undefined4 *param_1);
 void Gallery_SetState(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
@@ -32,7 +32,7 @@ int func_0887944C(int param_1)
   *(undefined4 *)(param_1 + 0x1d0) = 0xffffffff;
   *(undefined4 *)(param_1 + 0x1d4) = 0;
   List_PushBack(D_08A29A48,param_1);
-  func_0890F160(param_1,7);
+  Task_SetPriority(param_1,7);
   Gallery_SetState(param_1 + 0x100,&D_089B5388,0);
   func_08893FE4(1);
   return param_1;
