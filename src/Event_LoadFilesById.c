@@ -1,16 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct EventName {
-    char name[128];
-    unsigned char f80;
-    int f84;
-} EventName;
-typedef struct Mgr {
-    EventName a[15];
-    EventName b[15];
-    char pFF0[0x2CF8 - 0xFF0];
-    unsigned char ready;
-} Mgr;
+#include "game/event_res.h"
+
 typedef struct Cmd { int type; char data[0x3C]; int f40; int f44; } Cmd;
 typedef struct File { int count; char p4[0xC]; Cmd cmds[1]; } File;
 extern void *g_Sound;
@@ -20,16 +11,16 @@ void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 int sprintf(char *, const char *, ...);
 void Path_GetFileName(char *, char *);
-void EventRes_AddPak(Mgr *, File *, int);
-void EventRes_AddModel(Mgr *, char *, int);
-void EventRes_AddPicture(Mgr *, char *, int);
-void EventRes_AddTexture(Mgr *, char *, int);
-void EventRes_AddMotion(Mgr *, char *, int);
-void EventRes_AddEffectFile(Mgr *, char *, int);
-void EventRes_AddSoundBank(Mgr *, char *, int);
-void EventRes_AddCamBank(Mgr *, char *, int);
-void EventRes_AddActor(Mgr *, int, int, int);
-void Event_LoadFilesById(Mgr *m, int id)
+void EventRes_AddPak(EventRes *, File *, int);
+void EventRes_AddModel(EventRes *, char *, int);
+void EventRes_AddPicture(EventRes *, char *, int);
+void EventRes_AddTexture(EventRes *, char *, int);
+void EventRes_AddMotion(EventRes *, char *, int);
+void EventRes_AddEffectFile(EventRes *, char *, int);
+void EventRes_AddSoundBank(EventRes *, char *, int);
+void EventRes_AddCamBank(EventRes *, char *, int);
+void EventRes_AddActor(EventRes *, int, int, int);
+void Event_LoadFilesById(EventRes *m, int id)
 {
     char name[128];
     char base[128];
@@ -39,16 +30,16 @@ void Event_LoadFilesById(Mgr *m, int id)
         int key, j;
         Cmd *c;
         File *f;
-        if (!strlen(m->b[i].name)) continue;
-        if (m->b[i].f84 != id) continue;
+        if (!strlen(m->files2[i].name)) continue;
+        if (m->files2[i].id != id) continue;
         memset(name, 0, sizeof(name));
         memset(base, 0, sizeof(base));
         memset(path, 0, sizeof(path));
-        memcpy(name, m->b[i].name, strlen(m->b[i].name) + 1);
+        memcpy(name, m->files2[i].name, strlen(m->files2[i].name) + 1);
         Path_GetFileName(name, base);
         Path_StripExt(base, base);
         sprintf(path, D_089BD888, base);
-        key = m->b[i].f84;
+        key = m->files2[i].id;
         f = File_Load(path, 0, 0, -1, 0, 0);
         if (!f) continue;
         EventRes_AddPak(m, f, key);

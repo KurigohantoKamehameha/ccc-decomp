@@ -1,2 +1,3 @@
-struct H { int a, b; void* h; };
-extern "C" void* GlyphMap_GetTable(H* h){ return h->h; }
+#include "game/glyph_map.h"
+
+extern "C" void* GlyphMap_GetTable(GlyphMap* h){ return ((void *)h->cellHeight); }

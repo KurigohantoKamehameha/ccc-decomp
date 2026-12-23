@@ -1,3 +1,3 @@
-struct S1;
-struct S1 { int f0; };
-extern "C" int Event_IsNotLoading(S1* p0){  return ((p0->f0 ^ 0x2) != 0); }
+#include "game/event.h"
+
+extern "C" int Event_IsNotLoading(Event* p0){  return ((p0->busy ^ 0x2) != 0); }

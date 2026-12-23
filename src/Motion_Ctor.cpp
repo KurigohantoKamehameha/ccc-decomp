@@ -1,2 +1,3 @@
-struct A { int a; int b; };
-extern "C" struct A *Motion_Ctor(struct A *s){ s->a = 0; s->b = -1; return s; }
+#include "game/motion.h"
+
+extern "C" struct Motion *Motion_Ctor(struct Motion *s){ s->data = 0; s->id = -1; return s; }

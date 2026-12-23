@@ -1,69 +1,69 @@
 #include "game/mob.h"
-
+#include "game/backlog.h"
 struct It { unsigned flags; char p[387]; unsigned char f187; char q[88]; };
 struct N1 { char p[136]; It *it; };
 
 struct Btn { int held; int pressed; };
 struct Pad { int f0, f4; Btn btn[12]; };
-struct O { char p[72]; Mob *f48; char q[4]; char f50[144]; int e0, fE4, fE8, eC; float fF0, fF4, fF8, fFC; };
+
 extern "C" { extern Pad g_Pad; extern int g_GameState; extern void *g_Sound; int Field_HasFlag(int); void Field_ClearFlag(int); void func_0896C324(unsigned char); int Mob_Play(Mob *, int, int, int); unsigned char Pad_IsFastRepeat(Pad *, int); void func_0889CCBC(void *, int); void func_0889CCF4(void *, int); void func_0889CC00(void *); void func_0889CD60(void *, unsigned char); void Mob_Update(Mob *); void Mob_UpdateParts(N1 *, int, int, int); void EffectSystem_SetPaused(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); }
 inline void PlaySe(int id, bool b, int c, int d, int e) { Sound_PlaySeIndex(g_Sound, id, b, c, d, e); }
 inline unsigned char Released(Pad *pad, int i) { return pad->btn[i].pressed == 0; }
-extern "C" void Backlog_Update(O *s)
+extern "C" void Backlog_Update(Backlog *s)
 {
     if (!Field_HasFlag(0x80)) return;
     switch (s->fE4) {
     case 10:
         func_0896C324(1);
         s->fE4 = 11;
-        Mob_Play(s->f48, -1, 2, 0);
+        Mob_Play(((Mob *)s->mob), -1, 2, 0);
         break;
     case 11:
-        if (s->f48->flags & 2) {
-            s->f48->flags |= 1;
-            Mob_Play(s->f48, -1, 0, 0);
+        if (((Mob *)s->mob)->flags & 2) {
+            ((Mob *)s->mob)->flags |= 1;
+            Mob_Play(((Mob *)s->mob), -1, 0, 0);
             s->fE4 = 20;
         }
         break;
     case 20: {
         int dir = 0;
-        int old = (int)s->fF8;
+        int old = (int)s->scrollOffset;
         Pad *pad = &g_Pad;
         if (Released(pad, 11) || Released(pad, 10)) {
             s->fE4 = 30;
-            s->f48->flags &= ~1;
-            Mob_Play(s->f48, -1, 1, 0);
+            ((Mob *)s->mob)->flags &= ~1;
+            Mob_Play(((Mob *)s->mob), -1, 1, 0);
             PlaySe(5, 0, 0, 0x7F, 0x40);
         } else if (Pad_IsFastRepeat(pad, 2)) {
             dir = -1;
-            s->fF8 += 24.0f;
+            s->scrollOffset += 24.0f;
         } else if (Pad_IsFastRepeat(pad, 4)) {
             dir = 1;
-            s->fF8 -= 24.0f;
+            s->scrollOffset -= 24.0f;
         }
         if (dir) {
-            if (s->fFC <= s->fF8) {
-                s->fF8 = s->fFC;
-                if (s->fFC > 9.0f) ((N1 *)s->f48->layout)->it[4].flags |= 4;
+            if (s->fFC <= s->scrollOffset) {
+                s->scrollOffset = s->fFC;
+                if (s->fFC > 9.0f) ((N1 *)((Mob *)s->mob)->layout)->it[4].flags |= 4;
             } else {
-                if (s->fFC > 9.0f) ((N1 *)s->f48->layout)->it[4].flags &= ~4;
+                if (s->fFC > 9.0f) ((N1 *)((Mob *)s->mob)->layout)->it[4].flags &= ~4;
             }
-            if (s->fF8 <= 0.0f) {
-                s->fF8 = 0.0f;
-                if (s->fFC > 9.0f) ((N1 *)s->f48->layout)->it[5].flags |= 4;
+            if (s->scrollOffset <= 0.0f) {
+                s->scrollOffset = 0.0f;
+                if (s->fFC > 9.0f) ((N1 *)((Mob *)s->mob)->layout)->it[5].flags |= 4;
             } else {
-                if (s->fFC > 9.0f) ((N1 *)s->f48->layout)->it[5].flags &= ~4;
+                if (s->fFC > 9.0f) ((N1 *)((Mob *)s->mob)->layout)->it[5].flags &= ~4;
             }
-            if ((float)old != s->fF8) {
-                if (dir < 0) func_0889CCBC(s->f50, 1);
-                else func_0889CCF4(s->f50, 1);
+            if ((float)old != s->scrollOffset) {
+                if (dir < 0) func_0889CCBC(s->bar, 1);
+                else func_0889CCF4(s->bar, 1);
                 PlaySe(2, 1, 0, 0x7F, 0x40);
             }
         }
         break;
     }
     case 30:
-        if (s->f48->flags & 2) s->fE4 = 31;
+        if (((Mob *)s->mob)->flags & 2) s->fE4 = 31;
         break;
     case 31:
         Field_ClearFlag(0x80);
@@ -72,9 +72,9 @@ extern "C" void Backlog_Update(O *s)
         func_0896C324(0);
         return;
     }
-    Mob_Update(s->f48);
-    Mob_UpdateParts(((N1 *)s->f48->layout), 0, 0, 0);
-    func_0889CC00(s->f50);
-    It *it = &((N1 *)s->f48->layout)->it[3];
-    if (it) func_0889CD60(s->f50, it->f187);
+    Mob_Update(((Mob *)s->mob));
+    Mob_UpdateParts(((N1 *)((Mob *)s->mob)->layout), 0, 0, 0);
+    func_0889CC00(s->bar);
+    It *it = &((N1 *)((Mob *)s->mob)->layout)->it[3];
+    if (it) func_0889CD60(s->bar, it->f187);
 }

@@ -3,21 +3,12 @@
 #include "game/save.h"
 #include "game/script.h"
 #include "game/vec.h"
-
+#include "game/field_obj.h"
 struct Sub168 {
     char pad[0x40];
     struct Mat44A mat;
 };
-struct Obj {
-    char pad0[0xEC];
-    int fEC;
-    char pad1[0x160 - 0xF0];
-    int f160;
-    int f164;
-    struct Sub168 *f168;
-    char pad2[0x1B8 - 0x16C];
-    int f1B8;
-};
+
 struct GlobalD {
     int f0;
     int f4;
@@ -25,15 +16,15 @@ struct GlobalD {
     int fC;
     int f10;
     int f14;
-    struct Obj *f18;
+    struct FieldObj *f18;
 };
 
 extern struct GlobalD D_08B5D290;
 void *Actor_FindById(void);
 int func_0880A0E8(void *, int, struct Mat44A *);
-int FieldObj_Update(struct Obj *s) {
+int FieldObj_Update(struct FieldObj *s) {
     int res;
-    if ((s->fEC & 0x10) && !(g_GameState.flags & 0x10)) {
+    if ((s->flags & 0x10) && !(g_GameState.flags & 0x10)) {
         return 1;
     }
     D_08B5D290.f18 = s;
@@ -44,7 +35,7 @@ int FieldObj_Update(struct Obj *s) {
         if (p) {
             struct Mat44A mat;
             if (func_0880A0E8(p, s->f164, &mat)) {
-                struct Sub168 *sub = s->f168;
+                struct Sub168 *sub = s->model;
                 if (sub) {
                     struct Vec4A sc;
                     struct Mat44A m2;

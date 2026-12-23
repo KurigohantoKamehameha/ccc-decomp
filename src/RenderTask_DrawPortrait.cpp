@@ -1,3 +1,5 @@
+#include "game/render_task.h"
+
 struct Entry88 {
     char pad0[0xC];
     int f0C;
@@ -20,13 +22,7 @@ struct LayoutRes {
     Entry88 *f88;
 };
 
-struct Info93F {
-    int f00;
-    int f04;
-    int f08;
-    char pad0C[0x18];
-    int f24;
-};
+
 
 struct TexInfo {
     char pad0[0xC];
@@ -41,13 +37,13 @@ TexInfo *TexBank_GetImage(int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
 }
 
-extern "C" int RenderTask_DrawPortrait(void *a0, Info93F *info) {
-    if (info->f04 != -1) {
+extern "C" int RenderTask_DrawPortrait(void *a0, RenderTask *info) {
+    if (info->frame != -1) {
         LayoutRes *res = LayoutRes_Get(0x20, 1);
-        Entry88 *e = &res->f88[info->f24];
+        Entry88 *e = &res->f88[((int)info->font)];
         if (e->u.c.a) {
-            int hi = info->f04 >> 16;
-            int lo = info->f04 & 0xFFFF;
+            int hi = info->frame >> 16;
+            int lo = info->frame & 0xFFFF;
             int bg = hi;
             switch (hi) {
             case 0x87: bg = 0x5A; break;
@@ -67,16 +63,16 @@ extern "C" int RenderTask_DrawPortrait(void *a0, Info93F *info) {
             TexInfo *img = TexBank_GetImage(bg << 16);
             if (img) {
                 if (D_08A2A378 < 0)
-                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f08, e->f0C, bg << 16, 0, e->f10 + 5);
+                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, bg << 16, 0, e->f10 + 5);
                 else
-                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f08, e->f0C, bg << 16, D_08A2A378, e->f10 + 5);
+                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, bg << 16, D_08A2A378, e->f10 + 5);
             }
             img = TexBank_GetImage((hi << 16) | lo);
             if (img) {
                 if (D_08A2A378 < 0)
-                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f08, e->f0C, (hi << 16) | lo, 0, e->f10 + 5);
+                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, (hi << 16) | lo, 0, e->f10 + 5);
                 else
-                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f08, e->f0C, (hi << 16) | lo, D_08A2A378, e->f10 + 5);
+                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, (hi << 16) | lo, D_08A2A378, e->f10 + 5);
             }
         }
     }

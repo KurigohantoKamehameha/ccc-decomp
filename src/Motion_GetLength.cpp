@@ -1,3 +1,5 @@
+#include "game/motion.h"
+
 struct K { int a, b, c, d, e; float f14; };
-struct R { K* f0; };
-extern "C" float Motion_GetLength(R* r){ if (!r->f0) return 0.0f; return r->f0->f14; }
+
+extern "C" float Motion_GetLength(Motion* r){ if (!((K *)r->data)) return 0.0f; return ((K *)r->data)->f14; }

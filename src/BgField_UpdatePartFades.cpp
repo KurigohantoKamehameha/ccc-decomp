@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/bg_field.h"
 extern "C" { void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *); float Vfpu_Sqrtf(float); float func_089991EC(float); }
 inline void Copy(Vec3WA &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
@@ -8,16 +8,16 @@ struct Ent { int f0; unsigned char on; char p[3]; float a; char q[0xC]; Vec3WA *
 struct Cell { int n; int idx[6]; };
 struct Grid { char p[0x24]; short w, h; float ox, oz; };
 struct Map { int f0; Grid *grid; void *res; int fC, f10; Ent *ents; int f18, f1C; Cell *cells; };
-struct Fld { int f0, f4, f8; Map *map; };
+
 struct GS { int f0, flags; };
-extern "C" { extern GS g_GameState; int Field_HasFlag(int); int DesignData_GetPartCount(void *); void BgField_ClearPartFades(Fld *); }
-extern "C" void BgField_UpdatePartFades(Fld *o, Vec3WA *pos, float size)
+extern "C" { extern GS g_GameState; int Field_HasFlag(int); int DesignData_GetPartCount(void *); void BgField_ClearPartFades(BgField *); }
+extern "C" void BgField_UpdatePartFades(BgField *o, Vec3WA *pos, float size)
 {
     Vec3WA d;
     Vec3WA t;
     Vec3WA *pt = &t;
-    if ((g_GameState.flags & 0x40) && pos && o->map && o->map->res) {
-        Grid *g = o->map->grid;
+    if ((g_GameState.flags & 0x40) && pos && ((Map *)o->map) && ((Map *)o->map)->res) {
+        Grid *g = ((Map *)o->map)->grid;
         int cx = (int)((pos->x - g->ox) / size);
         float oz = g->oz; int cz = (int)((pos->z - oz) / size);
         int w = g->w;
@@ -25,7 +25,7 @@ extern "C" void BgField_UpdatePartFades(Fld *o, Vec3WA *pos, float size)
         int r = 8;
         int x0, x1, z0, z1;
         if (Field_HasFlag(0x80000)) r = 16;
-        int cnt = DesignData_GetPartCount(o->map->res);
+        int cnt = DesignData_GetPartCount(((Map *)o->map)->res);
         BgField_ClearPartFades(o);
         if (cnt >= 11) {
             x0 = cx - r;
@@ -43,10 +43,10 @@ extern "C" void BgField_UpdatePartFades(Fld *o, Vec3WA *pos, float size)
             z0 = 0;
             z1 = 1;
         }
-        Cell *cells = o->map->cells;
-        Ent *ents = o->map->ents;
+        Cell *cells = ((Map *)o->map)->cells;
+        Ent *ents = ((Map *)o->map)->ents;
         if (cells && ents) {
-            int n = DesignData_GetPartCount(o->map->res);
+            int n = DesignData_GetPartCount(((Map *)o->map)->res);
             float zero = 0.0f;
             float dist = 15.0f;
             if (Field_HasFlag(0x80000)) dist = 30.0f;

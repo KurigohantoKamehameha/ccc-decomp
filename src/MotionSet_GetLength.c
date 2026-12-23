@@ -1,12 +1,11 @@
 #include "game/motion_set.h"
+#include "game/motion.h"
+typedef struct Grp { int pad; Motion *items; int n; } Grp;
 
-typedef struct Item { int pad; int id; } Item;
-typedef struct Grp { int pad; Item *items; int n; } Grp;
-
-float Motion_GetLength(Item *);
+float Motion_GetLength(Motion *);
 float MotionSet_GetLength(MotionSet *o, int idx, int id)
 {
-    Item *found = 0;
+    Motion *found = 0;
     int i, j, end;
     if (idx == -1) {
         i = 0;
@@ -19,7 +18,7 @@ float MotionSet_GetLength(MotionSet *o, int idx, int id)
         Grp *g = o->paks[i];
         if (g == 0) continue;
         for (j = 0; j < g->n; j++) {
-            Item *it = &g->items[j];
+            Motion *it = &g->items[j];
             if (it->id == id) {
                 found = it;
                 break;

@@ -1,13 +1,14 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/system_dialog.h"
 typedef struct P { int a; int b; char buf[0x200]; int c; unsigned char d; int e; unsigned char f; int g; char pad[0x80]; } P;
 typedef struct C { int p[3]; } C;
-typedef struct G { char p[0x4C]; void *f4C; } G;
+
 typedef struct X { char p[0x29]; unsigned char f29; } X;
-extern G *D_08A29B10;
+extern SystemDialog *D_08A29B10;
 extern char D_089BE620[], D_089BE61C[];
 X *Binder_Get(void);
-int SystemDialog_IsBusy(G *);
+int SystemDialog_IsBusy(SystemDialog *);
 int sprintf(char *, const char *, ...);
 void MsgDialogTask_Request(void *, P *);
 void *InstallNotice_Get(void);
@@ -15,7 +16,7 @@ void InstallNotice_Open(void *, int);
 int Install_SetMessage(int name, unsigned char off)
 {
     X *x = Binder_Get();
-    G *g = D_08A29B10;
+    SystemDialog *g = D_08A29B10;
     int r = 0;
     if (!SystemDialog_IsBusy(g)) {
         x->f29 = off;
@@ -25,7 +26,7 @@ int Install_SetMessage(int name, unsigned char off)
             C c;
             void *t;
             FileBuf_Ctor(&c);
-            t = g->f4C;
+            t = g->msgDialog;
             p.a = 1;
             p.b = 0;
             p.d = 1;

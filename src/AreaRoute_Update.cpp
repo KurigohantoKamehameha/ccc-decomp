@@ -1,21 +1,13 @@
 #include "game/mob.h"
-
-struct Area {
-    char pad0[0x34];
-    unsigned char done;
-    char pad35[0x13];
-    Mob *mob;
-    int state;
-    int step;
-};
+#include "game/area_route.h"
 extern "C" int Pak_PendingCount(void);
-extern "C" void AreaRoute_LoadAssets(Area *);
+extern "C" void AreaRoute_LoadAssets(AreaRoute *);
 extern "C" void Mob_Play(Mob *, int, int, int);
 extern "C" void Mob_Update(Mob *);
 extern "C" void Mob_UpdateParts(void *, int, int, int);
-extern "C" void func_088BD8C0(Area *);
+extern "C" void func_088BD8C0(AreaRoute *);
 
-extern "C" void AreaRoute_Update(Area *a)
+extern "C" void AreaRoute_Update(AreaRoute *a)
 {
     switch (a->state) {
     case 0:
@@ -25,25 +17,25 @@ extern "C" void AreaRoute_Update(Area *a)
     case 10:
         switch (a->step) {
         case 10:
-            Mob_Play(a->mob, -1, 0, 0);
+            Mob_Play(((Mob *)a->mob), -1, 0, 0);
             a->step = 11;
             break;
         case 11:
             break;
         case 12:
-            Mob_Play(a->mob, -1, 1, 0);
+            Mob_Play(((Mob *)a->mob), -1, 1, 0);
             a->step = 13;
             break;
         case 13:
-            if (a->mob->flags & 2) {
+            if (((Mob *)a->mob)->flags & 2) {
                 a->done = 1;
                 a->state = 20;
                 return;
             }
             break;
         }
-        Mob_Update(a->mob);
-        Mob_UpdateParts(a->mob->layout, 0, 0, 0);
+        Mob_Update(((Mob *)a->mob));
+        Mob_UpdateParts(((Mob *)a->mob)->layout, 0, 0, 0);
         if (a->step == 11) func_088BD8C0(a);
         break;
     }

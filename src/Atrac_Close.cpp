@@ -1,11 +1,8 @@
+#include "game/atrac.h"
+
 extern "C" {
 
-typedef struct Atrac {
-    char pad0[0xC];
-    int fC;
-    int f10;
-    int f14;
-} Atrac;
+
 extern unsigned char D_08ADFB70[1];
 extern unsigned char D_08ADFB72[1];
 extern int D_08ADFB88[1];
@@ -20,9 +17,9 @@ void Atrac_Close(Atrac *a) {
         a->f10 = -1;
     }
     Atrac_CloseFile(a);
-    D_08ADFB70[a->fC] = 0;
-    D_08ADFB72[a->fC] = 0;
-    D_08ADFB88[a->fC] = 0;
+    D_08ADFB70[a->channel] = 0;
+    D_08ADFB72[a->channel] = 0;
+    D_08ADFB88[a->channel] = 0;
 }
 
 }

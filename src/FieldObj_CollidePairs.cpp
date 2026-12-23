@@ -1,15 +1,8 @@
 #include "game/vec.h"
-
+#include "game/field_obj.h"
 extern "C" {
 
-typedef struct {
-    char pad00[0xEC];
-    int fEC;
-    char padF0[0x80];
-    Vec3A f170;
-    char pad180[0x14];
-    float f194;
-} FieldObj;
+
 struct Node {
     FieldObj *val;
     Node *next;
@@ -65,7 +58,7 @@ void FieldObj_CollidePairs(void) {
     for (int i = 0; i < 4; i++) {
         for (Node *it1 = g_FieldObjLists[i]->list.begin(); it1 != g_FieldObjLists[i]->list.end(); it1 = it1->next) {
             FieldObj *s3 = it1->val;
-            if ((s3->fEC & 0x410200) || !(s3->fEC & 0x100)) {
+            if ((s3->flags & 0x410200) || !(s3->flags & 0x100)) {
                 continue;
             }
             for (int j = 0; j < 4; j++) {
@@ -74,31 +67,31 @@ void FieldObj_CollidePairs(void) {
                 }
                 for (Node *it2 = g_FieldObjLists[j]->list.begin(); it2 != g_FieldObjLists[j]->list.end(); it2 = it2->next) {
                     FieldObj *s1 = it2->val;
-                    if ((s1->fEC & 0x410200) || !(s1->fEC & 0x100)) {
+                    if ((s1->flags & 0x410200) || !(s1->flags & 0x100)) {
                         continue;
                     }
                     if (FieldObj_IsTouching(s3, s1)) {
                         Effect *s0 = EffectSystem_Create(0x1008000, 1);
                         if (s0) {
                             Vec3A p, s, d;
-                            Sub(d, s1->f170, s3->f170);
+                            Sub(d, (*(Vec3A *)&s1->position), (*(Vec3A *)&s3->position));
                             Scale(s, d, 0.5f);
-                            Add(p, s3->f170, s);
+                            Add(p, (*(Vec3A *)&s3->position), s);
                             Vec3 pos = *(Vec3 *)&p;
                             Vec3 *ppos = &pos;
                             pos.y -= 0.75f;
                             Vec3 rot;
                             Vec3 *prot = &rot;
                             rot.x = 0.0f;
-                            rot.y = s3->f194;
+                            rot.y = s3->rotation.y;
                             rot.z = 0.0f;
                             s0->f108 = pos;
                             s0->f114 = rot;
                         }
                         bool b = false;
                         Sound_PlaySeIndex(g_Sound, 0x60, b, 0, 0x7F, 0x40);
-                        s3->fEC |= 0x200;
-                        s1->fEC |= 0x200;
+                        s3->flags |= 0x200;
+                        s1->flags |= 0x200;
                     }
                 }
             }

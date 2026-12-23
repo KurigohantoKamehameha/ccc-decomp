@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/effect.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -12,21 +12,14 @@ typedef struct Global {
     int f3BC;
 } Global;
 typedef struct FadeRange { float distance; float radius; } FadeRange;
-typedef struct Obj {
-    char pad0[0xE0];
-    void *callback;
-    char padE4[0x24];
-    Vec3 pos;
-    char pad114[0x1C];
-    Vec4A color;
-} Obj;
+
 extern Global *D_08A27468;
 void *Actor_FindByKind(int);
 void Actor_GetPos(void *, Vec3WA *);
 float Vfpu_Sqrtf(float);
 int Camera_TestSphere(void *, Vec3 *, float);
 void FieldEffect_IsVisible(void);
-int FieldEffect_UpdateFadeRange(Obj *o, void *arg)
+int FieldEffect_UpdateFadeRange(Effect *o, void *arg)
 {
     FadeRange *range = (FadeRange *)arg;
     Vec4A col;
@@ -46,9 +39,9 @@ int FieldEffect_UpdateFadeRange(Obj *o, void *arg)
         tmp.z = D_08A27468->f330.z;
         pos = tmp;
     }
-    pos.x -= o->pos.x;
-    pos.y -= o->pos.y;
-    pos.z -= o->pos.z;
+    pos.x -= o->position.x;
+    pos.y -= o->position.y;
+    pos.z -= o->position.z;
     alpha = (range->distance - Vfpu_Sqrtf(pos.x * pos.x + pos.y * pos.y + pos.z * pos.z)) / 5.0f;
     if (alpha > 1.0f) alpha = 1.0f;
     else if (alpha <= 0.0f) alpha = 0.0f;
@@ -56,8 +49,8 @@ int FieldEffect_UpdateFadeRange(Obj *o, void *arg)
     col.y = 1.0f;
     col.z = 1.0f;
     col.w = alpha;
-    o->color = col;
-    if (alpha == 0.0f || !Camera_TestSphere(&D_08A27468->f50, &o->pos, range->radius)) {
+    (*(Vec4A *)&o->color) = col;
+    if (alpha == 0.0f || !Camera_TestSphere(&D_08A27468->f50, &o->position, range->radius)) {
         o->callback = (void *)FieldEffect_IsVisible;
         ret = 0;
     } else {

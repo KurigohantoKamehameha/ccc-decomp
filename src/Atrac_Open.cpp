@@ -1,19 +1,5 @@
-typedef struct A {
-    int f0;
-    void *f4;
-    int f8;
-    int fC;
-    int f10;
-    int f14;
-    char p18[4];
-    unsigned char f1C;
-    char p1D[0x28 - 0x1D];
-    int f28[2];
-    int f30;
-    int f34;
-    int f38;
-    int f3C;
-} A;
+#include "game/atrac.h"
+
 extern "C" void *D_08A29A70[];
 extern "C" int D_08ADFB88[];
 extern "C" int MemFile_Read(int, int, void *, unsigned int, unsigned int);
@@ -22,12 +8,12 @@ extern "C" int File_ReadAsync(int, int, void *, int, unsigned int, int);
 extern "C" int sceAtracSetDataAndGetID(void *, int);
 extern "C" int sceAtracGetLoopStatus(int, int *, unsigned int *);
 extern "C" int sceAtracSetLoopNum(int, int);
-extern "C" int Atrac_Rewind(A *, int *, int, int);
-extern "C" void Atrac_Close(A *);
-extern "C" int Atrac_Open(A *a)
+extern "C" int Atrac_Rewind(Atrac *, int *, int, int);
+extern "C" void Atrac_Close(Atrac *);
+extern "C" int Atrac_Open(Atrac *a)
 {
     int ok, n;
-    a->f4 = D_08A29A70[a->fC];
+    a->f4 = D_08A29A70[a->channel];
     a->f8 = 0x20000;
     ok = 1;
     if (a->f38) {
@@ -52,6 +38,6 @@ extern "C" int Atrac_Open(A *a)
         Atrac_Close(a);
         return -1;
     }
-    D_08ADFB88[a->fC] = 2;
+    D_08ADFB88[a->channel] = 2;
     return 0;
 }

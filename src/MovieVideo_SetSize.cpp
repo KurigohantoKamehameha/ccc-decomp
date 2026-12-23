@@ -1,3 +1,3 @@
-struct S1;
-struct S1 { int f0; int f4; int f8; int fC; };
-extern "C" int MovieVideo_SetSize(S1* p0, int p1, int p2, int p3, int p4){ p0->f0 = p1; p0->f8 = p3; p0->f4 = p2; p0->fC = p4; return 0; }
+#include "game/movie_video.h"
+
+extern "C" int MovieVideo_SetSize(MovieVideo* p0, int p1, int p2, int p3, int p4){ p0->sema = p1; p0->frames = (void *)(p3); p0->event = p2; p0->frameBuffer = (void *)(p4); return 0; }

@@ -1,10 +1,10 @@
 #include "game/vec.h"
-
+#include "game/shadow.h"
 typedef struct Cell { int n; int *idx; } Cell;
 typedef struct Tri { int a, b, c, d, e; } Tri;
 typedef struct Off { int x, z; } Off;
 typedef struct Grid { char p0[0x14]; Cell *cells; Tri *tris; Vec3WA *pts; char p20[4]; short w, h; float ox, oz; } Grid;
-typedef struct Map { char p0[0x10]; char cam[0x2D4]; void *tex; } Map;
+
 typedef struct Act { char p0[0x30]; float x, y, z; } Act;
 typedef struct Sys { char p0[0x30]; int color; } Sys;
 extern "C" {
@@ -19,7 +19,7 @@ Sys *BgField_GetLight(void);
 void Shadow_DrawTriangle(Vec3WA *, int, unsigned int);
 }
 extern "C"
-void Shadow_DrawOnGround(Map *o, Grid *g, int *seen, int unused, Act *a, float alpha)
+void Shadow_DrawOnGround(Shadow *o, Grid *g, int *seen, int unused, Act *a, float alpha)
 {
     Vec3WA v[3];
     Mat4A m;
@@ -27,20 +27,20 @@ void Shadow_DrawOnGround(Map *o, Grid *g, int *seen, int unused, Act *a, float a
     Vec3WA *pts = g->pts;
     int gx, gz;
     int i, k;
-    if (o->tex) {
+    if (o->texture) {
         Mat4A *proj;
         Vfpu_Mat4Identity(&bias);
         bias.m[0] = 0.5f;
         bias.m[5] = -0.5f;
         bias.m[8] = 0.5f;
         bias.m[9] = 0.5f;
-        proj = Camera_GetProjection(o->cam);
-        Mat4A *view = Camera_GetView(o->cam); Vfpu_Mat4Mul(&m, proj, view);
+        proj = Camera_GetProjection(((char *)&o->camera));
+        Mat4A *view = Camera_GetView(((char *)&o->camera)); Vfpu_Mat4Mul(&m, proj, view);
         Vfpu_Mat4Mul(&m, &bias, &m);
         sceGuSetMatrix(3, &m);
         Vfpu_Mat4Identity(&m);
         sceGuSetMatrix(2, &m);
-        func_0899728C(0, 0x40, 0x20, 0x40, o->tex);
+        func_0899728C(0, 0x40, 0x20, 0x40, o->texture);
         int px = (int)a->x;
         int pz = (int)a->z;
         gx = (int)((float)px - g->ox);

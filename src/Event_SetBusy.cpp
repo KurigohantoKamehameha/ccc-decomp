@@ -1,2 +1,3 @@
-struct S { char pad[0x1C4]; unsigned char v; };
-extern "C" void Event_SetBusy(S* s){ s->v = 1; }
+#include "game/event.h"
+
+extern "C" void Event_SetBusy(Event* s){ s->skip = 1; }

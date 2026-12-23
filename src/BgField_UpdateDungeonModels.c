@@ -1,4 +1,5 @@
 #include "game/save.h"
+#include "game/bg_field.h"
 typedef struct Sub { unsigned int flags; char p4[0x144 - 4]; unsigned char alpha; } Sub;
 typedef struct E {
     unsigned int flags;
@@ -14,20 +15,20 @@ typedef struct E {
 } E;
 typedef struct Z { unsigned int *f0; char p4[0x6C]; char f70[4]; } Z;
 typedef struct X { Z **list; char p4[4]; int f8; } X;
-typedef struct S { char p0[8]; E *e; X *x; char p10[0xEC - 0x10]; int fEC; int fF0; } S;
+
 
 void FieldAsset_UpdatePropColors(void);
 int DesignData_GetModelCount(int);
 void PaletteAnim_Update(void *);
 void Model_Update(Sub *);
-void BgField_UpdateDungeonModels(S *s)
+void BgField_UpdateDungeonModels(BgField *s)
 {
     int i;
     if (g_GameState.f0) return;
     FieldAsset_UpdatePropColors();
-    if (s->x) {
-        int n = DesignData_GetModelCount(s->x->f8);
-        Z **list = s->x->list;
+    if (((X *)s->map)) {
+        int n = DesignData_GetModelCount(((X *)s->map)->f8);
+        Z **list = ((X *)s->map)->list;
         int j;
         for (j = 0; j < n; j++) {
             Z *z = list[j];
@@ -35,19 +36,19 @@ void BgField_UpdateDungeonModels(S *s)
         }
     }
     for (i = 0; i < 5; i++) {
-        if (!(s->e[i].flags & 1) || (s->e[i].flags & 0x20)) continue;
-        if (s->e[i].active) {
+        if (!(((E *)s->models)[i].flags & 1) || (((E *)s->models)[i].flags & 0x20)) continue;
+        if (((E *)s->models)[i].active) {
             float v;
-            s->e[i].cnt++;
-            if (s->e[i].cnt < s->e[i].max) v = s->e[i].a + (s->e[i].b - s->e[i].a) / s->e[i].max * s->e[i].cnt;
-            else v = s->e[i].b;
+            ((E *)s->models)[i].cnt++;
+            if (((E *)s->models)[i].cnt < ((E *)s->models)[i].max) v = ((E *)s->models)[i].a + (((E *)s->models)[i].b - ((E *)s->models)[i].a) / ((E *)s->models)[i].max * ((E *)s->models)[i].cnt;
+            else v = ((E *)s->models)[i].b;
             {
-                Sub *sub = &s->e[i].sub;
+                Sub *sub = &((E *)s->models)[i].sub;
                 sub->flags |= 0x40;
                 sub->alpha = v * 255.0f;
             }
         }
-        Model_Update(&s->e[i].sub);
+        Model_Update(&((E *)s->models)[i].sub);
     }
     if (!g_GameState.f0) s->fEC += s->fF0;
 }

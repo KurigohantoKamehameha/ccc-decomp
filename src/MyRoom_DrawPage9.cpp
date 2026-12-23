@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/my_room.h"
 struct __attribute__((aligned(16))) Pos {
     float x;
     float y;
@@ -8,48 +9,31 @@ union Color {
     unsigned int v;
     struct { unsigned char r, g, b, a; } c;
 };
-struct Item {
-    const char *f0;
-    int f4;
-    int f8;
-    int fC;
-    int f10;
-    int f14;
-    int f18;
-    int f1C;
-};
-struct Obj {
-    char pad0[0x50];
-    char f50[0x124 - 0x50];
-    int f124;
-    char pad1[0x1A0 - 0x128];
-    char f1A0[0x4F4 - 0x1A0];
-    struct Item items[6];
-    int count;
-};
+
+
 extern "C" {
 extern struct Pos D_08B64F60;
 extern const char D_089BD0A8[1];
 union Color Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, struct Pos *, struct Pos *, void *, unsigned int, int, int);
-void MyRoom_HighlightPart(struct Obj *, int, bool);
-int MyRoom_IsPlayerItem(struct Obj *, int);
-int MyRoom_HasOtherCostume(struct Obj *);
-void MyRoom_DrawPage9(struct Obj *);
+void MyRoom_HighlightPart(struct MyRoom *, int, bool);
+int MyRoom_IsPlayerItem(struct MyRoom *, int);
+int MyRoom_HasOtherCostume(struct MyRoom *);
+void MyRoom_DrawPage9(struct MyRoom *);
 }
-void MyRoom_DrawPage9(struct Obj *s) {
+void MyRoom_DrawPage9(struct MyRoom *s) {
     int i;
-    int *p124 = &s->f124;
-    struct Item *it = s->items;
-    for (i = 0; i < s->count; i++, it++) {
-        void *txt = Chunk_Find((int *)(s->f1A0), it->f10);
-        const char *name = it->f0;
+    int *p124 = &s->f124[0];
+    struct MyRoomItem *it = s->femaleItems;
+    for (i = 0; i < s->femaleItemCount; i++, it++) {
+        void *txt = Chunk_Find((int *)(s->file), it->f10);
+        const char *name = it->name;
         if (txt && name) {
             Pos pos;
             union Color col;
-            Layout_GetPartPos(s->f50, Layout_FindPart(s->f50, (int)(name)), &pos);
+            Layout_GetPartPos(((char *)&s->background), Layout_FindPart(((char *)&s->background), (int)(name)), &pos);
             pos.y += D_08B64F60.y * 0.5f;
-            col = Layout_GetPartColorNamed(s->f50, name);
+            col = Layout_GetPartColorNamed(((char *)&s->background), name);
             if (MyRoom_IsPlayerItem(s, it->f1C)) {
                 col.c.r = 0x96;
                 col.c.g = 0x96;
@@ -60,23 +44,23 @@ void MyRoom_DrawPage9(struct Obj *s) {
                 col.c.b = 0x48;
                 MyRoom_HighlightPart(s, it->f4, false);
             }
-            if (!MyRoom_HasOtherCostume(s) && i == s->count - 1) {
+            if (!MyRoom_HasOtherCostume(s) && i == s->femaleItemCount - 1) {
                 col.c.r = 0x96;
                 col.c.g = 0x96;
                 col.c.b = 0x96;
             }
             if (*p124 == i) {
-                void *txt2 = Chunk_Find((int *)(s->f1A0), it->f14);
+                void *txt2 = Chunk_Find((int *)(s->file), it->f14);
                 if (txt2) {
                     Pos pos2;
                     union Color col2;
-                    Layout_GetPartPos(s->f50, Layout_FindPart(s->f50, (int)(D_089BD0A8)), &pos2);
+                    Layout_GetPartPos(((char *)&s->background), Layout_FindPart(((char *)&s->background), (int)(D_089BD0A8)), &pos2);
                     pos2.y += D_08B64F60.y * 0.5f;
-                    col2 = Layout_GetPartColorNamed(s->f50, D_089BD0A8);
-                    Layout_DrawText(s->f50, &pos2, &D_08B64F60, txt2, col2.v, 0x10, 3);
+                    col2 = Layout_GetPartColorNamed(((char *)&s->background), D_089BD0A8);
+                    Layout_DrawText(((char *)&s->background), &pos2, &D_08B64F60, txt2, col2.v, 0x10, 3);
                 }
             }
-            Layout_DrawText(s->f50, &pos, &D_08B64F60, txt, col.v, 0x10, 3);
+            Layout_DrawText(((char *)&s->background), &pos, &D_08B64F60, txt, col.v, 0x10, 3);
         }
     }
 }

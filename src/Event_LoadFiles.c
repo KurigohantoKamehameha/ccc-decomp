@@ -1,16 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct EventName {
-    char name[128];
-    unsigned char f80;
-    int f84;
-} EventName;
-typedef struct Mgr {
-    EventName a[15];
-    EventName b[15];
-    char pFF0[0x2CF8 - 0xFF0];
-    unsigned char ready;
-} Mgr;
+#include "game/event_res.h"
+
 typedef struct Cmd { int type; char data[0x3C]; int f40; int f44; } Cmd;
 typedef struct File { int count; char p4[0xC]; Cmd cmds[1]; } File;
 extern void *g_Sound;
@@ -20,18 +11,18 @@ void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 int sprintf(char *, const char *, ...);
 void Path_GetFileName(char *, char *);
-void EventRes_AddPak(Mgr *, File *, int);
-void EventRes_AddModel(Mgr *, char *, int);
-void EventRes_AddPicture(Mgr *, char *, int);
-void EventRes_AddTexture(Mgr *, char *, int);
-void EventRes_AddMotion(Mgr *, char *, int);
-void EventRes_AddEffectFile(Mgr *, char *, int);
-void EventRes_AddSoundBank(Mgr *, char *, int);
-void EventRes_AddCamBank(Mgr *, char *, int);
-void EventRes_AddActor(Mgr *, int, int, int);
-void EventRes_CopyName(Mgr *, EventName *, EventName *);
-void EventRes_ClearName(Mgr *, EventName *);
-void Event_LoadFiles(Mgr *m)
+void EventRes_AddPak(EventRes *, File *, int);
+void EventRes_AddModel(EventRes *, char *, int);
+void EventRes_AddPicture(EventRes *, char *, int);
+void EventRes_AddTexture(EventRes *, char *, int);
+void EventRes_AddMotion(EventRes *, char *, int);
+void EventRes_AddEffectFile(EventRes *, char *, int);
+void EventRes_AddSoundBank(EventRes *, char *, int);
+void EventRes_AddCamBank(EventRes *, char *, int);
+void EventRes_AddActor(EventRes *, int, int, int);
+void EventRes_CopyName(EventRes *, EventFile *, EventFile *);
+void EventRes_ClearName(EventRes *, EventFile *);
+void Event_LoadFiles(EventRes *m)
 {
     char name[256];
     char base[256];
@@ -41,25 +32,25 @@ void Event_LoadFiles(Mgr *m)
         int key, j;
         Cmd *c;
         File *f;
-        if (!strlen(m->a[i].name)) continue;
-        if (m->a[i].f80 == 1) {
+        if (!strlen(m->files[i].name)) continue;
+        if (m->files[i].f80 == 1) {
             for (j = 0; j < 15; j++) {
-                if (!strlen(m->b[j].name)) {
-                    EventRes_CopyName(m, &m->b[j], &m->a[i]);
+                if (!strlen(m->files2[j].name)) {
+                    EventRes_CopyName(m, &m->files2[j], &m->files[i]);
                     break;
                 }
             }
-            EventRes_ClearName(m, &m->a[i]);
+            EventRes_ClearName(m, &m->files[i]);
             continue;
         }
         memset(name, 0, 0xFF);
         memset(base, 0, 0xFF);
         memset(path, 0, 0xFF);
-        memcpy(name, m->a[i].name, strlen(m->a[i].name) + 1);
+        memcpy(name, m->files[i].name, strlen(m->files[i].name) + 1);
         Path_GetFileName(name, base);
         Path_StripExt(base, base);
         sprintf(path, D_089BD888, base);
-        key = m->a[i].f84;
+        key = m->files[i].id;
         f = File_Load(path, 0, 0, -1, 0, 0);
         if (!f) continue;
         EventRes_AddPak(m, f, key);
@@ -94,11 +85,11 @@ void Event_LoadFiles(Mgr *m)
             }
         }
         for (j = 0; j < 15; j++) {
-            if (!strlen(m->b[j].name)) {
-                EventRes_CopyName(m, &m->b[j], &m->a[i]);
+            if (!strlen(m->files2[j].name)) {
+                EventRes_CopyName(m, &m->files2[j], &m->files[i]);
                 break;
             }
         }
-        EventRes_ClearName(m, &m->a[i]);
+        EventRes_ClearName(m, &m->files[i]);
     }
 }

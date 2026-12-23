@@ -1,2 +1,3 @@
-struct S { char pad[0x5E4]; unsigned char v; };
-extern "C" unsigned char MyRoom_IsChanged(S* s){ return s->v; }
+#include "game/my_room.h"
+
+extern "C" unsigned char MyRoom_IsChanged(MyRoom* s){ return s->f5E4; }

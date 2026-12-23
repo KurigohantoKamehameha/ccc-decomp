@@ -1,3 +1,4 @@
-struct S { char pad[0x4]; void* v; };
+#include "game/movie_sync.h"
+
 extern "C" void MovieFlags_Set(void*);
-extern "C" void MovieSync_SetFlag(S* s){ MovieFlags_Set(s->v); }
+extern "C" void MovieSync_SetFlag(MovieSync* s){ MovieFlags_Set(s->buffer); }

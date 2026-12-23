@@ -1,7 +1,6 @@
 #include "game/script.h"
-
-typedef struct Task { char p[0x140]; } Task;
-void ScriptTask_Init(Task *t);
+#include "game/script_task.h"
+void ScriptTask_Init(ScriptTask *t);
 typedef struct GameState GameState;
 struct GameState { int f0; unsigned int f4; };
 typedef struct Cam Cam;
@@ -12,7 +11,7 @@ char D_08A1DDA8[1];
 void *Mem_New(int);
 unsigned int strlen(const char *);
 int sprintf(char *, const char *, ...);
-int ScriptTask_LoadFile(Task *, char *);
+int ScriptTask_LoadFile(ScriptTask *, char *);
 int Flag_Get();
 int Flag_Set();
 int Flag_SetFloorObject();
@@ -104,12 +103,12 @@ int *ScriptOp_Save(Script *s)
     case 4:
         {
             char buf[32];
-            Task *t;
-            Task *m;
+            ScriptTask *t;
+            ScriptTask *m;
             GameState *gs;
             gs = 0;
             t = 0;
-            m = (Task *)Mem_New(0x140);
+            m = (ScriptTask *)Mem_New(0x140);
             gs = &g_GameState;
             if (m) {
                 ScriptTask_Init(m);

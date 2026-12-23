@@ -1,2 +1,3 @@
-struct F { int a, b; unsigned int f8; };
-extern "C" int MaterialAnim_HasFlag(F* f, unsigned int m){ return (f->f8 & m) != 0; }
+#include "game/material_anim.h"
+
+extern "C" int MaterialAnim_HasFlag(MaterialAnim* f, unsigned int m){ return (f->flags & m) != 0; }

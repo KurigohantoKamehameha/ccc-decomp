@@ -1,4 +1,4 @@
 #include "game/funcs.h"
-struct R { void* f0; };
-extern "C" void ColorAnim_Unload(R*);
-extern "C" void ColorAnim_Dtor(R* r, int flag){ if (r) { ColorAnim_Unload(r); if (flag & 1) Heap_FreeOrFail(Heap_Get(3), r); } }
+#include "game/color_anim.h"
+extern "C" void ColorAnim_Unload(ColorAnim*);
+extern "C" void ColorAnim_Dtor(ColorAnim* r, int flag){ if (r) { ColorAnim_Unload(r); if (flag & 1) Heap_FreeOrFail(Heap_Get(3), r); } }

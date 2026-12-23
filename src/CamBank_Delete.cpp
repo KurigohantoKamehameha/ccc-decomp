@@ -1,5 +1,6 @@
 #include "game/funcs.h"
+#include "game/cam_bank.h"
 struct In { void* r; };
-struct O { In* f0; void* f4; };
+
 extern "C" void Mem_FreeHeap3(void*);
-extern "C" void CamBank_Delete(O* o){ if (o) { if (o->f4) Mem_FreeHeap3(o->f4); if (o->f0) { File_Free((int)(o->f0->r)); Mem_Free(o->f0); } Mem_Free(o); } }
+extern "C" void CamBank_Delete(CamBank* o){ if (o) { if (o->items) Mem_FreeHeap3(o->items); if (((In *)o->file)) { File_Free((int)(((In *)o->file)->r)); Mem_Free(((In *)o->file)); } Mem_Free(o); } }

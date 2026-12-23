@@ -1,3 +1,5 @@
+#include "game/bg_field.h"
+
 typedef struct FieldEntry {
     char pad0[0x10];
     unsigned int flags;
@@ -12,14 +14,11 @@ typedef struct FieldEntry {
     char pad6B4[0x6C0 - 0x6B4];
 } FieldEntry;
 
-typedef struct FieldGroup {
-    char pad0[8];
-    FieldEntry *entries;
-} FieldGroup;
 
-void BgField_StartModelFade(FieldGroup *group, int index, int duration, float start, float end)
+
+void BgField_StartModelFade(BgField *group, int index, int duration, float start, float end)
 {
-    FieldEntry *entry = &group->entries[index];
+    FieldEntry *entry = &((FieldEntry *)group->models)[index];
     if (entry) {
         entry->active = 1;
         entry->start = start; entry->end = end; entry->elapsed = 0; entry->duration = duration;

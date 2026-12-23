@@ -1,20 +1,22 @@
+#include "game/color_anim.h"
+
 typedef struct Ent { char pad[0x2C]; int off; } Ent;
 typedef struct Hdr { char pad[8]; int count; int ents; unsigned int flags; } Hdr;
-typedef struct Obj { Hdr *h; } Obj;
-void ColorAnim_Relocate(Obj *o)
+
+void ColorAnim_Relocate(ColorAnim *o)
 {
-    if (!(o->h->flags & 1)) {
+    if (!(((Hdr *)o->data)->flags & 1)) {
         Ent *e;
         int i;
         int p = 0;
-        if (o->h->ents) p = o->h->ents + (int)&o->h->ents;
-        o->h->ents = p;
-        e = (Ent *)o->h->ents;
-        for (i = 0; i < o->h->count; i++) {
+        if (((Hdr *)o->data)->ents) p = ((Hdr *)o->data)->ents + (int)&((Hdr *)o->data)->ents;
+        ((Hdr *)o->data)->ents = p;
+        e = (Ent *)((Hdr *)o->data)->ents;
+        for (i = 0; i < ((Hdr *)o->data)->count; i++) {
             int q = 0;
             if (e[i].off) q = e[i].off + (int)&e[i].off;
             e[i].off = q;
         }
-        o->h->flags |= 1;
+        ((Hdr *)o->data)->flags |= 1;
     }
 }

@@ -1,6 +1,6 @@
 #include "game/save.h"
 #include "game/vec.h"
-
+#include "game/bg_field.h"
 typedef struct Info {
     int f0; int f4; int f8; int fC;
     unsigned char on0; char pad0[3];
@@ -15,11 +15,11 @@ typedef struct Info {
 } Info;
 
 typedef struct X { int on; int f4; char data[0x30]; } X;
-typedef struct O { char pad[0xA4]; int on; char pad1[8]; Vec3 a; char pad2[4]; Vec3 b; char pad3[4]; int fD0; char pad4[0x104 - 0xD4]; Vec3 c; } O;
+
 int Field_FindParam(int, Info *);
 X *ScreenFilter_Get(void);
 void *memcpy(void *, const void *, unsigned int);
-void BgField_ApplyParam(O *o, int id)
+void BgField_ApplyParam(BgField *o, int id)
 {
     Info info;
     X *x;
@@ -36,18 +36,18 @@ void BgField_ApplyParam(O *o, int id)
         memcpy(x->data, info.data, sizeof(x->data));
     }
     if (info.on2) {
-        o->on = info.on2;
-        o->a.x = info.a.x;
-        o->a.y = info.a.y;
-        o->a.z = info.a.z;
-        o->b.x = info.b.x;
-        o->b.y = info.b.y;
-        o->b.z = info.b.z;
+        o->fA4 = info.on2;
+        o->fB0.x = info.a.x;
+        o->fB0.y = info.a.y;
+        o->fB0.z = info.a.z;
+        o->fC0.x = info.b.x;
+        o->fC0.y = info.b.y;
+        o->fC0.z = info.b.z;
         o->fD0 = info.f4C;
     }
     if (info.on3) {
-        o->c.x = info.c.x;
-        o->c.y = info.c.y;
-        o->c.z = info.c.z;
+        o->f104.x = info.c.x;
+        o->f104.y = info.c.y;
+        o->f104.z = info.c.z;
     }
 }

@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/dungeon_hud.h"
 extern "C" {
 struct Rect {
     int x0, y0, x1, y1;
@@ -23,10 +23,7 @@ struct Sub48 {
     int f0;
     struct Sub4 *f4;
 };
-struct Obj {
-    char pad[0x48];
-    struct Sub48 *f48;
-};
+
 struct GameState {
     char pad[0x1C];
     int f1C;
@@ -42,10 +39,10 @@ void *Actor_FindByKind(int);
 void Actor_GetPos(void *, struct Vec3A *);
 void GfxCmd_PushScissor(float x, float y, struct Rect *r, int a, int b);
 void Minimap_Draw(void *map, void *marks, float x, float y, struct Vec3A *c, int field, float scale, int radius, int alpha, int pri, int mode);
-void DungeonHud_DrawMinimap(struct Obj *o) {
+void DungeonHud_DrawMinimap(struct DungeonHud *o) {
     if (BgField_GetMap()) {
         void *actor = Actor_FindByKind(0);
-        struct Sub14A0 *sub = &o->f48->f4->f88->f14A0;
+        struct Sub14A0 *sub = &((struct Sub48 *)o->layout)->f4->f88->f14A0;
         struct Vec3A pos;
         struct Rect r;
         pos.x = 0.0f;

@@ -1,2 +1,3 @@
-struct S { char pad[0xCC]; unsigned char v; };
-extern "C" void DayEnd_SetDone(S* s){ s->v = 1; }
+#include "game/day_end.h"
+
+extern "C" void DayEnd_SetDone(DayEnd* s){ s->fCC = 1; }

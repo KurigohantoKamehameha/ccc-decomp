@@ -1,18 +1,18 @@
 #include "game/mob_layout.h"
-
+#include "game/render_task.h"
 typedef struct It { char p[0x10]; int state; char q[0x1E0 - 0x14]; } It;
 
-typedef struct E { int a; int id; char p[0x14]; MobLayout *l; } E;
+
 int DialogBox_GetTextLayer(void);
 int DialogBox_GetFrameLayer();
 void Mob_Draw(MobLayout *, int, float, float);
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
-int RenderTask_DrawDialogMob(void *o, E *e)
+int RenderTask_DrawDialogMob(void *o, RenderTask *e)
 {
-    MobLayout *l = e->l;
+    MobLayout *l = e->text;
     int r = 1;
     int i; int w; int a, b;
-    if (e->id == -1) return r;
+    if (e->frame == -1) return r;
     w = 0;
     a = DialogBox_GetTextLayer();
     b = DialogBox_GetFrameLayer();

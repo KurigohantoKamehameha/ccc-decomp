@@ -1,24 +1,10 @@
 #include "game/mob.h"
-
-typedef struct Talk {
-    char pad00[0x4C];
-    Mob *mob;
-    char pad50[0x1344];
-    int timer;
-    int f1398;
-    int limit;
-    int wait;
-    int state;
-    char pad13A8[8];
-    int f13B0;
-    int f13B4;
-    int voice;
-} Talk;
+#include "game/dungeon_hud.h"
 typedef struct Save { char pad00[0x44]; int f44; } Save;
 extern "C" {
 extern Save g_Save;
 extern void *g_Sound;
-int DungeonLog_Pop(Talk *);
+int DungeonLog_Pop(DungeonHud *);
 void Sound_PlayVoice(void *, int, int, int, int, int);
 void Mob_Play(Mob *, int, int, int);
 void Mob_Update(Mob *);
@@ -30,55 +16,55 @@ static inline void PlayVoice(int id, bool k)
 {
     Sound_PlayVoice(g_Sound, id, 1, k, 0, 0x7F);
 }
-extern "C" void DungeonLog_Update(Talk *s)
+extern "C" void DungeonLog_Update(DungeonHud *s)
 {
-    switch (s->state) {
+    switch (s->f13A4) {
     case 0:
         if (!DungeonLog_Pop(s)) break;
-        if (s->voice != -1 && g_Save.f44) PlayVoice(s->voice, 0);
-        if (!g_Save.f44 && s->limit < 0) s->wait = 90;
-        Mob_Play(s->mob, -1, 4, 0);
-        s->state++;
+        if (s->f13B8 != -1 && g_Save.f44) PlayVoice(s->f13B8, 0);
+        if (!g_Save.f44 && s->f139C < 0) s->f13A0 = 90;
+        Mob_Play(((Mob *)s->mob), -1, 4, 0);
+        s->f13A4++;
     case 1:
-        Mob_Update(s->mob);
-        Mob_UpdateParts(s->mob->layout, 0, 0, 0);
-        if (s->mob->flags & 2) {
-            s->timer = 0;
-            s->state++;
+        Mob_Update(((Mob *)s->mob));
+        Mob_UpdateParts(((Mob *)s->mob)->layout, 0, 0, 0);
+        if (((Mob *)s->mob)->flags & 2) {
+            s->f1394 = 0;
+            s->f13A4++;
         }
         break;
     case 2: {
         bool waiting = false;
         int playing = func_088160E0(1);
-        if (s->limit == -3 || s->limit == -2 || s->limit == -1 || s->timer >= s->limit) {
-            if (s->wait == -1) {
-                if (s->limit == -1 && Sound_IsChannelStarted(g_Sound, 1)) break;
-                if (s->limit == -2 && (playing || Sound_IsChannelStarted(g_Sound, 1))) break;
-                if (s->limit == -3 && (playing || Sound_IsChannelStarted(g_Sound, 1))) break;
-                if (s->limit == -2) {
-                    s->timer = 0;
-                    s->limit = 15;
+        if (s->f139C == -3 || s->f139C == -2 || s->f139C == -1 || s->f1394 >= s->f139C) {
+            if (s->f13A0 == -1) {
+                if (s->f139C == -1 && Sound_IsChannelStarted(g_Sound, 1)) break;
+                if (s->f139C == -2 && (playing || Sound_IsChannelStarted(g_Sound, 1))) break;
+                if (s->f139C == -3 && (playing || Sound_IsChannelStarted(g_Sound, 1))) break;
+                if (s->f139C == -2) {
+                    s->f1394 = 0;
+                    s->f139C = 15;
                     break;
                 }
-            } else if (s->wait) {
-                s->wait--;
-                if (s->limit == -2 || s->limit == -3) break;
+            } else if (s->f13A0) {
+                s->f13A0--;
+                if (s->f139C == -2 || s->f139C == -3) break;
                 waiting = true;
             }
             if (DungeonLog_Pop(s)) {
-                s->timer = 0;
-                if (s->voice != -1 && g_Save.f44) PlayVoice(s->voice, 0);
-                if (!g_Save.f44 && s->limit < 0) s->wait = 90;
+                s->f1394 = 0;
+                if (s->f13B8 != -1 && g_Save.f44) PlayVoice(s->f13B8, 0);
+                if (!g_Save.f44 && s->f139C < 0) s->f13A0 = 90;
                 break;
             }
             int held = 1;
             if (waiting == held) break;
             if (playing) break;
-            Mob_Play(s->mob, -1, 5, 0);
-            s->state++;
+            Mob_Play(((Mob *)s->mob), -1, 5, 0);
+            s->f13A4++;
         } else {
             int done = 0;
-            if (s->voice != -1) {
+            if (s->f13B8 != -1) {
                 switch (playing) {
                 case 0:
                     if (Sound_IsChannelStarted(g_Sound, 1)) break;
@@ -89,15 +75,15 @@ extern "C" void DungeonLog_Update(Talk *s)
             } else {
                 done = 1;
             }
-            if (done) s->timer++;
+            if (done) s->f1394++;
         }
         break;
     }
     case 3:
-        Mob_Update(s->mob);
-        Mob_UpdateParts(s->mob->layout, 0, 0, 0);
-        if (s->mob->flags & 2) {
-            s->state = 0;
+        Mob_Update(((Mob *)s->mob));
+        Mob_UpdateParts(((Mob *)s->mob)->layout, 0, 0, 0);
+        if (((Mob *)s->mob)->flags & 2) {
+            s->f13A4 = 0;
             s->f13B0 = 0;
             s->f13B4 = 0;
         }

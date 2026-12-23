@@ -1,2 +1,3 @@
-struct S { char pad[0x4]; int v; };
-extern "C" int IntRing_GetSize(S* s){ return s->v; }
+#include "game/int_ring.h"
+
+extern "C" int IntRing_GetSize(IntRing* s){ return s->size; }

@@ -1,5 +1,5 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct Obj { char pad[0x34]; unsigned char f34; char pad2[0x44 - 0x35]; void* vtbl; char pad3[0x50 - 0x48]; char sub[1]; };
+#include "game/install_notice.h"
 extern "C" char D_08A2CFF0[];
-extern "C" void InstallNotice_Dtor(Obj* o, int flag){ if (o) { o->vtbl = D_08A2CFF0; o->f34 = 1; Surface_Dtor(o->sub, 2); List_Release(o, 0); if (flag & 1) Mem_Free(o); } }
+extern "C" void InstallNotice_Dtor(InstallNotice* o, int flag){ if (o) { o->vtable = D_08A2CFF0; o->done = 1; Surface_Dtor(((char *)&o->surface), 2); List_Release(o, 0); if (flag & 1) Mem_Free(o); } }

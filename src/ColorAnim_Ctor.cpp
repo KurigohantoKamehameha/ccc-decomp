@@ -1,2 +1,3 @@
-struct R { void* f0; };
-extern "C" R* ColorAnim_Ctor(R* r){ r->f0 = 0; return r; }
+#include "game/color_anim.h"
+
+extern "C" ColorAnim* ColorAnim_Ctor(ColorAnim* r){ r->data = 0; return r; }

@@ -1,2 +1,3 @@
-struct S { char pad[0x1C]; int v; };
-extern "C" int Install_GetPhase(S* s){ return s->v; }
+#include "game/install.h"
+
+extern "C" int Install_GetPhase(Install* s){ return s->f1C; }

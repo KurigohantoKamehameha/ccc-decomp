@@ -1,10 +1,10 @@
+#include "game/color_anim.h"
+
 typedef struct {
     int f00;
     float f04;
 } Info;
-typedef struct {
-    Info *f00;
-} Obj;
+
 typedef struct {
     int f00;
     float f04;
@@ -17,17 +17,17 @@ typedef struct {
     unsigned char f28;
     unsigned char f29;
 } Track;
-extern Track *ColorAnim_FindKeys(Obj *, int, Key **, Key **);
+extern Track *ColorAnim_FindKeys(ColorAnim *, int, Key **, Key **);
 extern float func_089991EC(float);
 extern void Math_Lerp(float *, float, float, float);
-void ColorAnim_WriteColor(Obj *a0, int a1, unsigned int *dst, float time) {
+void ColorAnim_WriteColor(ColorAnim *a0, int a1, unsigned int *dst, float time) {
     float rgba[4];
     Key *k0;
     Key *k1;
     float step;
     Track *tr;
     float t;
-    float z = 0.0f; step = a0->f00->f04; rgba[0] = z; rgba[1] = z; rgba[2] = z; rgba[3] = z;
+    float z = 0.0f; step = ((Info *)a0->data)->f04; rgba[0] = z; rgba[1] = z; rgba[2] = z; rgba[3] = z;
     k0 = 0;
     k1 = 0;
     tr = ColorAnim_FindKeys(a0, a1, &k0, &k1);

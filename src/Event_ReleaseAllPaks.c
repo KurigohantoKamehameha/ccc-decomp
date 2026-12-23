@@ -1,25 +1,26 @@
-typedef struct { char name[0x84]; int id; } Ent;
-typedef struct { Ent a[15]; Ent b[15]; } O;
+#include "game/event_res.h"
+
+
 extern char D_089BD700[1];
 unsigned int strlen(const char *); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...);
-void Pak_ReleaseByName(char *); void Pak_Release(char *); void EventRes_ClearName(O *, char *);
-void Event_ReleaseAllPaks(O *o) {
+void Pak_ReleaseByName(char *); void Pak_Release(char *); void EventRes_ClearName(EventRes *, char *);
+void Event_ReleaseAllPaks(EventRes *o) {
     char p1[256], p2[256];
     int i;
     for (i = 0; i < 15; i++) {
-        if (strlen(o->b[i].name)) {
+        if (strlen(o->files2[i].name)) {
             memset(p1, 0, 0xFF);
-            sprintf(p1, D_089BD700, o->b[i].name);
+            sprintf(p1, D_089BD700, o->files2[i].name);
             Pak_ReleaseByName(p1);
             Pak_Release(p1);
-            EventRes_ClearName(o, o->b[i].name);
+            EventRes_ClearName(o, o->files2[i].name);
         }
-        if (strlen(o->a[i].name)) {
+        if (strlen(o->files[i].name)) {
             memset(p2, 0, 0xFF);
-            sprintf(p2, D_089BD700, o->a[i].name);
+            sprintf(p2, D_089BD700, o->files[i].name);
             Pak_ReleaseByName(p2);
             Pak_Release(p2);
-            EventRes_ClearName(o, o->a[i].name);
+            EventRes_ClearName(o, o->files[i].name);
         }
     }
 }

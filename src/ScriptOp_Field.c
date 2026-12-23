@@ -2,10 +2,11 @@
 #include "game/protos.h"
 #include "game/script.h"
 #include "game/save.h"
-
+#include "game/field_scene.h"
+#include "game/bg_field.h"
 typedef struct { char p[0xC]; int fC; char p10[0x1C - 0x10]; unsigned int f1C; char p20[0x88 - 0x20]; int f88; } FieldCfg;
-typedef struct { char p[0x48]; unsigned int f48; char p4C[0x70 - 0x4C]; int f70; char p74[0x80 - 0x74]; Script sub; char p160[0x1F1 - 0x160]; unsigned char f1F1; char p1F2[2]; int f1F4; int f1F8; int f1FC; } Field;
-typedef struct { char p[0x1B4]; int f1B4; int f1B8; int *f1BC; } BgField;
+
+
 typedef struct { char p[0xC]; float fC; } Obj;
 extern FieldCfg D_08B5D290;
 extern void *g_Sound;
@@ -17,7 +18,7 @@ void *GameFlow_Get(void);
 void GameFlow_RequestNext(void *a);
 void BgField_CheckTraps(int a);
 void func_0882BB00(void *a);
-void FieldScene_ResetCamera(Field *f);
+void FieldScene_ResetCamera(FieldScene *f);
 void FieldAsset_Create(int a);
 void FieldAsset_Destroy(void);
 int FieldModel_New(int *name, int a, int b, int c, float f);
@@ -50,7 +51,7 @@ void FieldUi_Enable(void);
 void FieldUi_Disable(int a);
 void BgField_SetVisible(BgField *b, int a);
 void BgField_SetTrapEnterSub(BgField *b, int a);
-void func_08967D0C(Field *f);
+void func_08967D0C(FieldScene *f);
 void BgField_SetTrapsEnabled(BgField *b, unsigned char a);
 void BgField_StartBrighten(BgField *b, int a);
 void BgField_StartDarken(BgField *b, int a);
@@ -113,7 +114,7 @@ int *ScriptOp_Field(Script *s)
         break;
     }
     case 7: {
-        Field *f = Field_Get();
+        FieldScene *f = Field_Get();
         if (f) FieldScene_ResetCamera(f);
         s->pc += 1;
         break;
@@ -296,7 +297,7 @@ int *ScriptOp_Field(Script *s)
         break;
     }
     case 39: {
-        Field *f = Field_Get();
+        FieldScene *f = Field_Get();
         if (f) {
             r = f->f1F1;
             s->res = r;
@@ -313,10 +314,10 @@ int *ScriptOp_Field(Script *s)
         break;
     }
     case 41: {
-        Field *f = Field_Get();
+        FieldScene *f = Field_Get();
         BgField *bg = BgField_Get();
         if (f && bg) {
-            Script *sc = &f->sub;
+            Script *sc = &f->script;
             if (sc) {
                 int id = bg->f1B4;
                 if (id != -1) {
@@ -330,7 +331,7 @@ int *ScriptOp_Field(Script *s)
         break;
     }
     case 42: {
-        Field *f = Field_Get();
+        FieldScene *f = Field_Get();
         if (f) func_08967D0C(f);
         s->pc += 1;
         break;
@@ -344,7 +345,7 @@ int *ScriptOp_Field(Script *s)
     }
     case 44: {
         int v = s->pc[1];
-        Field *f = Field_Get();
+        FieldScene *f = Field_Get();
         if (f) {
             if (v) f->f48 |= 0x4000000;
             else *(unsigned int *)((char *)f + 0x48) = f->f48 & ~0x4000000;
@@ -389,7 +390,7 @@ int *ScriptOp_Field(Script *s)
         s->pc += 1;
         break;
     case 50: {
-        Field *f;
+        FieldScene *f;
         int *p1;
         int *p2;
         int *p3;
@@ -449,7 +450,7 @@ int *ScriptOp_Field(Script *s)
         s->pc += 1;
         break;
     case 60: {
-        Field *f = Field_Get();
+        FieldScene *f = Field_Get();
         if (f) f->f70 = s->pc[1];
         s->pc += 2;
         break;
@@ -461,10 +462,10 @@ int *ScriptOp_Field(Script *s)
         break;
     }
     case 62: {
-        Field *f = Field_Get();
+        FieldScene *f = Field_Get();
         BgField *bg = BgField_Get();
         if (f && bg) {
-            Script *sc = &f->sub;
+            Script *sc = &f->script;
             if (sc) {
                 int id = bg->f1B8;
                 if (id != -1) {
@@ -478,9 +479,9 @@ int *ScriptOp_Field(Script *s)
         break;
     }
     case 63: {
-        Field *f = Field_Get();
+        FieldScene *f = Field_Get();
         Script *sc;
-        if (f && (sc = &f->sub) != 0) {
+        if (f && (sc = &f->script) != 0) {
             BgField *bg;
             if (sc->pc) {
                 s->res = 0;

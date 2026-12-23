@@ -1,2 +1,3 @@
-struct S { char pad[0xE8]; int v; };
-extern "C" void Backlog_ClearFlag(S* s){ s->v = 0; }
+#include "game/backlog.h"
+
+extern "C" void Backlog_ClearFlag(Backlog* s){ s->state = 0; }

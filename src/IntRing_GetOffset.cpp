@@ -1,2 +1,3 @@
-struct S { char pad[0x8]; int v; };
-extern "C" int IntRing_GetOffset(S* s){ return s->v; }
+#include "game/int_ring.h"
+
+extern "C" int IntRing_GetOffset(IntRing* s){ return s->index; }

@@ -1,5 +1,5 @@
-struct S1;
-struct S1 { char pad0[0x48]; int f48; };
+#include "game/trigger_use.h"
+
 extern "C" int g_Sound;
 extern "C" char D_089BC310[];
 extern "C" int Sound_StopStream(int);
@@ -9,4 +9,4 @@ extern "C" int ResTable_Remove(int);
 extern "C" int Sound_FreeBank(int, int);
 extern "C" int Mob_Delete(int);
 extern "C" int Pak_Release(void*);
-extern "C" int TriggerUse_ReleasePack(S1* p0){ Sound_StopStream(g_Sound); LayoutRes_Unload(0x48); TexBank_Free(0x107); ResTable_Remove(0x20); Sound_FreeBank(g_Sound, 0xD4); if (!(p0->f48 == 0)) { Mob_Delete(p0->f48); } int r6 = Pak_Release((&D_089BC310)); return r6; }
+extern "C" int TriggerUse_ReleasePack(TriggerUse* p0){ Sound_StopStream(g_Sound); LayoutRes_Unload(0x48); TexBank_Free(0x107); ResTable_Remove(0x20); Sound_FreeBank(g_Sound, 0xD4); if (!(((int)p0->mob) == 0)) { Mob_Delete(((int)p0->mob)); } int r6 = Pak_Release((&D_089BC310)); return r6; }

@@ -1,3 +1,3 @@
-struct S1;
-struct S1 { int f0; int f4; int f8; int fC; int f10; int f14; };
-extern "C" S1* GameFlow_Ctor(S1* p0){ p0->f0 = 0; p0->f4 = 0; p0->f8 = 0; p0->fC = 0; p0->f10 = 0; p0->f14 = 0; return p0; }
+#include "game/game_flow.h"
+
+extern "C" GameFlow* GameFlow_Ctor(GameFlow* p0){ p0->scene = 0; p0->phase = 0; p0->sceneFactory = 0; p0->phaseFactory = 0; p0->loadScene = 0; p0->loadPhase = 0; return p0; }

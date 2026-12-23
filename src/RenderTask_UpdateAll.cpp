@@ -1,54 +1,54 @@
 #include "game/mob_layout.h"
-
+#include "game/render_task.h"
 union Color { int rgba; struct { unsigned char r, g, b, a; }; };
 struct ColorTrack { Color cur, from, to; int flags, time, dur; };
-struct PosTrack { float cur, f4, from, to, speed; int flags, time, dur; };
-struct Track { float cur, f4, from, to; int flags, time, dur; };
-struct Wave { float cur, angle, speed, amp, damp; int flags; };
-struct Item { int flags; char p4[0x10]; int link; char p18[8]; int type; char p24[0x10]; PosTrack pos[3]; Track scale[3]; Track rot[3]; Wave wave[3]; ColorTrack color; char p19C[0x44]; };
+
+
+
+
 
 extern "C" {
-void RenderTask_Clear(Item *);
+void RenderTask_Clear(RenderTask *);
 float func_08988F74(float);
-void TextTask_Update(MobLayout *, Item *);
-void RenderTask_BuildMatrix(MobLayout *, int, Item *, void *);
-void MobTask_Update(MobLayout *, Item *);
+void TextTask_Update(MobLayout *, RenderTask *);
+void RenderTask_BuildMatrix(MobLayout *, int, RenderTask *, void *);
+void MobTask_Update(MobLayout *, RenderTask *);
 void RenderTask_UpdateAll(MobLayout *);
 }
 #define LERPC(k, A, B) c->cur.k = c->A.k + (c->B.k - c->A.k) / (float)total * c->time;
 #define LERP4(A, B) LERPC(r, A, B) LERPC(g, A, B) LERPC(b, A, B) LERPC(a, A, B)
 #define LINEAR(t, bit) { \
     t->time += o->id; \
-    int total = t->dur << 8; \
-    if (t->time >= total) { t->cur = t->to; t->flags &= ~(bit); } \
-    else t->cur = t->from + (t->to - t->from) / (float)total * (float)t->time; \
+    int total = t->duration << 8; \
+    if (t->time >= total) { t->current = t->to; t->flags &= ~(bit); } \
+    else t->current = t->from + (t->to - t->from) / (float)total * (float)t->time; \
     e->flags |= 2; }
 #define EASEIN(t, bit) { \
     t->time += o->id; \
-    int time = t->time, total = t->dur << 8; \
-    if (time >= total) { t->cur = t->to; t->flags &= ~(bit); } \
+    int time = t->time, total = t->duration << 8; \
+    if (time >= total) { t->current = t->to; t->flags &= ~(bit); } \
     else { \
         time *= time; total *= total; \
         while (time > 0x40000) { time /= 2; total /= 2; } \
-        t->cur = t->from + (t->to - t->from) * (float)time / (float)total; } \
+        t->current = t->from + (t->to - t->from) * (float)time / (float)total; } \
     e->flags |= 2; }
 #define EASEOUT(t, bit) { \
     t->time += o->id; \
-    int time = t->time, total = t->dur << 8; \
-    if (time >= total) { t->cur = t->to; t->flags &= ~(bit); } \
+    int time = t->time, total = t->duration << 8; \
+    if (time >= total) { t->current = t->to; t->flags &= ~(bit); } \
     else { \
         time = total - time; time *= time; total *= total; \
         while (time > 0x40000) { time /= 2; total /= 2; } \
-        t->cur = t->to + (t->from - t->to) * (float)time / (float)total; } \
+        t->current = t->to + (t->from - t->to) * (float)time / (float)total; } \
     e->flags |= 2; }
 static inline float Wrap(float a) { return a > 180.0f ? a - 360.0f : a < -180.0f ? a + 360.0f : a; }
 static inline float Fix(int step) { return (float)step / 256.0f; }
 void RenderTask_UpdateAll(MobLayout *o) {
     for (int i = 0; i < o->count; i++) {
-        Item *e = &((Item *)o->parts)[i];
+        RenderTask *e = &((RenderTask *)o->parts)[i];
         if (!(e->flags & 1)) continue;
         int j, k, bits;
-        ColorTrack *c = &e->color;
+        ColorTrack *c = ((ColorTrack *)&e->color);
         bits = c->flags;
         for (j = 0; j < 4; j++) {
             if (bits & 1) switch (j) {
@@ -79,7 +79,7 @@ void RenderTask_UpdateAll(MobLayout *o) {
             bits >>= 1;
         }
         for (k = 0; k < 3; k++) {
-            PosTrack *t = &e->pos[k];
+            TaskPosTrack *t = &e->position[k];
             bits = t->flags;
             for (j = 0; j < 6; j++) {
                 if (bits & 1) switch (j) {
@@ -87,13 +87,13 @@ void RenderTask_UpdateAll(MobLayout *o) {
                 case 1: EASEIN(t, 2) break;
                 case 2: EASEOUT(t, 4) break;
                 case 3:
-                    t->cur += t->speed * Fix(o->id);
-                    if (t->cur <= t->from) t->cur += t->to - t->from;
-                    if (t->cur > t->to) t->cur += t->from - t->to;
+                    t->current += t->offset * Fix(o->id);
+                    if (t->current <= t->from) t->current += t->to - t->from;
+                    if (t->current > t->to) t->current += t->from - t->to;
                     e->flags |= 2;
                     break;
                 case 5:
-                    t->cur += t->speed * Fix(o->id);
+                    t->current += t->offset * Fix(o->id);
                     e->flags |= 2;
                     break;
                 }
@@ -101,7 +101,7 @@ void RenderTask_UpdateAll(MobLayout *o) {
             }
         }
         for (k = 0; k < 3; k++) {
-            Track *t = &e->scale[k];
+            TaskTrack *t = &e->scale[k];
             bits = t->flags;
             for (j = 0; j < 3; j++) {
                 if (bits & 1) switch (j) {
@@ -113,13 +113,13 @@ void RenderTask_UpdateAll(MobLayout *o) {
             }
         }
         for (k = 0; k < 3; k++) {
-            Track *t = &e->rot[k];
+            TaskTrack *t = &e->rotation[k];
             bits = t->flags;
             for (j = 0; j < 4; j++) {
                 if (bits & 1) switch (j) {
                 case 0:
-                    t->cur += t->from * Fix(o->id);
-                    t->cur = Wrap(t->cur);
+                    t->current += t->from * Fix(o->id);
+                    t->current = Wrap(t->current);
                     e->flags |= 2;
                     break;
                 case 1: LINEAR(t, 2) break;
@@ -130,7 +130,7 @@ void RenderTask_UpdateAll(MobLayout *o) {
             }
         }
         for (k = 0; k < 3; k++) {
-            Wave *w = &e->wave[k];
+            TaskWave *w = &e->wave[k];
             bits = w->flags;
             for (j = 0; j < 3; j++) {
                 if (bits & 1) switch (j) {
@@ -138,9 +138,9 @@ void RenderTask_UpdateAll(MobLayout *o) {
                 case 1:
                 case 2: {
                     float dt = (float)o->id / 256.0f;
-                    w->cur = w->amp * func_08988F74(w->angle * 0.017453292f);
+                    w->current = w->amplitude * func_08988F74(w->angle * 0.017453292f);
                     w->angle += w->speed * dt;
-                    w->amp -= dt * (w->amp - w->amp * w->damp);
+                    w->amplitude -= dt * (w->amplitude - w->amplitude * w->damping);
                     e->flags |= 2;
                     break;
                 }
@@ -157,7 +157,7 @@ void RenderTask_UpdateAll(MobLayout *o) {
             e->flags |= 2;
             break;
         }
-        if (e->link != -1) e->flags |= 2;
+        if (e->parent != -1) e->flags |= 2;
         if (e->flags & 2) {
             RenderTask_BuildMatrix(o, i, e, 0);
             e->flags &= ~2;

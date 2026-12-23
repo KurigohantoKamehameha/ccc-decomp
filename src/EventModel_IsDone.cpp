@@ -1,5 +1,6 @@
-struct S1;
+#include "game/event_model.h"
+
 struct S2;
-struct S1 { char pad0[0x48]; S2* f48; int f4C; };
+
 struct S2 { int f0; };
-extern "C" int EventModel_IsDone(S1* p0){ if (p0->f4C != 0x3) { return 0; } if ((p0->f48->f0 & 0x2) == 0) { return 0; } return 0x1; }
+extern "C" int EventModel_IsDone(EventModel* p0){ if (p0->state != 0x3) { return 0; } if ((((S2 *)p0->obj)->f0 & 0x2) == 0) { return 0; } return 0x1; }

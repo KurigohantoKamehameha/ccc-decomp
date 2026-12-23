@@ -1,3 +1,3 @@
-struct S1;
-struct S1 { char pad0[0x4]; int f4; };
-extern "C" int BgField_IsHidden(S1* p0){  return ((p0->f4 & 0x2) != 0); }
+#include "game/bg_field.h"
+
+extern "C" int BgField_IsHidden(BgField* p0){  return ((p0->flags & 0x2) != 0); }

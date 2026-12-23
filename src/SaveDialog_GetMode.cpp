@@ -1,11 +1,12 @@
-struct A { char p[0x28]; int mode; char q[0x5D8 - 0x2C]; int alt; };
-extern "C" int SaveDialog_GetMode(A *a, bool raw)
+#include "game/save_dialog.h"
+
+extern "C" int SaveDialog_GetMode(SaveDialog *a, bool raw)
 {
     int m;
     if (raw) {
-        m = a->mode;
+        m = a->utilityMode;
     } else {
-        m = a->mode == 2 ? a->alt : a->mode;
+        m = a->utilityMode == 2 ? a->f5D8 : a->utilityMode;
     }
     return m;
 }

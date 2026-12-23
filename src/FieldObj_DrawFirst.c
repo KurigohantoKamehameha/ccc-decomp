@@ -1,10 +1,5 @@
 #include "game/script.h"
-
-struct FieldObj {
-    char pad00[0xEC];
-    unsigned int fEC;
-    unsigned int fF0;
-};
+#include "game/field_obj.h"
 struct Node {
     struct FieldObj *obj;
     struct Node *next;
@@ -39,8 +34,8 @@ void FieldObj_DrawFirst(void) {
         struct Node *n;
         for (n = head->next; n != (struct Node *)(g_FieldObjLists[j] + 0x230); n = n->next) {
             struct FieldObj *o = n->obj;
-            if ((o->fEC & 0x10000) == 0) {
-                if ((o->fF0 & 1) == 0 && (o->fF0 & 4) != 0) {
+            if ((o->flags & 0x10000) == 0) {
+                if ((o->f0F0 & 1) == 0 && (o->f0F0 & 4) != 0) {
                     FieldObj_Draw(o);
                 }
             }

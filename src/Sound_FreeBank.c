@@ -1,4 +1,5 @@
-typedef struct Sound { char pad00[0xA4]; int banks[0xF1]; } Sound;
+#include "game/sound.h"
+
 void Sound_StopBank(Sound *, int);
 int Sound_UnloadBank(Sound *, int);
 int Sound_FreeBank(Sound *s, int i)

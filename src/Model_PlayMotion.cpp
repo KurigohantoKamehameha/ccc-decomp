@@ -1,4 +1,5 @@
-struct Motion { int f0; int key; };
+#include "game/motion.h"
+
 struct Model;
 struct Listener { virtual void OnMotion(Model *, Motion *, int, int); };
 struct Model { int flags; char p4[0x7C]; Motion *cur; Motion *prev; int count; Motion *motions[32]; float time; float f110; float f114, f118; float f11C; float blend; float speed; float t0, t1; char p130[0x15]; unsigned char loop; char p146[0xAA]; Listener *listener; };
@@ -12,7 +13,7 @@ extern "C" void Model_PlayMotion(Model *o, int kind, int key, unsigned char loop
     } else if (kind == 1) {
         for (int i = 0; i < o->count; i++) {
             Motion *a = o->motions[i];
-            if (a && a->key == key) { m = a; idx = i; break; }
+            if (a && a->id == key) { m = a; idx = i; break; }
         }
     }
     if (m) {

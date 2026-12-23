@@ -1,2 +1,3 @@
-struct S { char pad[0x2CF8]; unsigned char v; };
-extern "C" void EventRes_DisableActors(S* s){ s->v = 0; }
+#include "game/event_res.h"
+
+extern "C" void EventRes_DisableActors(EventRes* s){ s->ready = 0; }

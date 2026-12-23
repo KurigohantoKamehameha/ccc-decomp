@@ -1,4 +1,4 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct O { char p[0x19C68]; int cnt; int se; unsigned char f70; char q[3]; int f74; int f78; int f7C; };
-void Sound_UpdateQueuedSe(struct O *o){ if (o->cnt > 0) o->cnt--; else if (o->cnt == 0) { if (o->se >= 0) Sound_PlaySeIndex(o, o->se, o->f70, o->f74, o->f78, o->f7C); o->cnt = -1; } }
+#include "game/sound.h"
+void Sound_UpdateQueuedSe(struct Sound *o){ if (o->f19C68 > 0) o->f19C68--; else if (o->f19C68 == 0) { if (o->f19C6C >= 0) Sound_PlaySeIndex(o, o->f19C6C, o->f19C70, o->f19C74, o->f19C78, o->f19C7C); o->f19C68 = -1; } }

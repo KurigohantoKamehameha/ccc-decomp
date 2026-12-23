@@ -1,14 +1,12 @@
 extern "C" {
 #include "game/layout.h"
+#include "game/poem_task.h"
 }
 
 extern "C" void Layout_Draw(void *);
-struct S {
-    char pad[0x50];
-    Layout layout;
-};
 
-extern "C" void PoemTask_Draw(S* s)
+
+extern "C" void PoemTask_Draw(PoemTask* s)
 {
     Layout_Draw(&s->layout);
 }

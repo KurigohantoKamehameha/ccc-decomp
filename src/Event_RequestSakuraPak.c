@@ -1,10 +1,10 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Ev { int busy; char pad4[0x1C0 - 4]; void *res; } Ev;
+#include "game/event.h"
 extern char D_089BD79C[1];
 int sprintf(char *buf, const char *fmt, ...);
 int EventRes_HasPakId(void *res, int id);
-void Event_RequestSakuraPak(Ev *e, int kind)
+void Event_RequestSakuraPak(Event *e, int kind)
 {
     int id = -1;
     int k = kind;

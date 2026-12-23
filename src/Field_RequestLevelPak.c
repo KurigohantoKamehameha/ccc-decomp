@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-typedef struct BgField { char pad0[0x1A4]; int lvlA; int lvlB; } BgField;
+#include "game/bg_field.h"
 extern char D_08A1FBC0[1], D_08A1FBD8[1];
 extern char D_08B6CA30[0x40];
 extern unsigned char D_08A2B544;
@@ -16,13 +16,13 @@ int Field_RequestLevelPak(int id)
     if (Area_IsDungeon(id) != 0 || func_0896B24C(id) != 0) {
         bg = BgField_Get();
         if (bg != 0) {
-            bg->lvlB = -1;
-            if (bg->lvlA == Area_GetChapter(id))
+            bg->f1A8 = -1;
+            if (bg->f1A4 == Area_GetChapter(id))
                 return 0;
             lvl = Area_GetChapter(id);
             if (lvl == -1)
                 return 0;
-            bg->lvlA = lvl;
+            bg->f1A4 = lvl;
             memset(D_08B6CA30, 0, 0x40);
             sprintf(D_08B6CA30, D_08A1FBC0, lvl);
             Pak_Request(D_08B6CA30, 0, -1, 0, 0);
@@ -30,11 +30,11 @@ int Field_RequestLevelPak(int id)
     } else {
         bg = BgField_Get();
         if (bg != 0) {
-            bg->lvlA = -1;
-            if (bg->lvlB == Area_GetPakKind(id))
+            bg->f1A4 = -1;
+            if (bg->f1A8 == Area_GetPakKind(id))
                 return 0;
             lvl = Area_GetPakKind(id);
-            bg->lvlB = lvl;
+            bg->f1A8 = lvl;
             if (lvl == -1)
                 return 0;
             memset(D_08B6CA30, 0, 0x40);

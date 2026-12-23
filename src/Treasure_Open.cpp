@@ -1,3 +1,5 @@
+#include "game/field_obj.h"
+
 struct TreasureEntry {
     short f00;
     short f02;
@@ -12,10 +14,7 @@ struct ObjSub4 {
     int f28;
 };
 
-struct FieldObj {
-    char pad0[0xEC];
-    int fEC;
-};
+
 
 struct Obj {
     int f00;
@@ -89,7 +88,7 @@ extern "C" int Treasure_Open(int unused, int a1) {
         func_08805D0C(e->f02);
     }
     Treasure_SetTextVars(e->f08, e->f0C, e->f10);
-    obj->f08->fEC |= 0x40020;
+    obj->f08->flags |= 0x40020;
     AreaShape_Delete(obj);
     Actor *act = Actor_FindByKind(0);
     eq = Equip_Find(e->f08, e->f0C);

@@ -1,4 +1,5 @@
-struct O { void *f0; int f4; unsigned char f8, f9; char p[0x60C - 0xA]; int f60C[8]; char q[0x640 - 0x62C]; int f640; };
+#include "game/save_dialog.h"
+
 extern char D_08A1D050[1];
 void *Heap_Get(int); void *Heap_NewOrFail(void *, int, int, int, char *, int); void *memset(void *, int, unsigned int);
-struct O *SaveDialog_Ctor(struct O *o){ o->f0 = Heap_NewOrFail(Heap_Get(3), 0x67418, 2, 4, D_08A1D050, 0x9D); memset(o->f0, 0, 0x67418); o->f4 = -1; o->f8 = 0; o->f9 = 0; o->f60C[0] = 0; o->f60C[1] = 0; o->f60C[2] = 0; o->f60C[3] = 0; o->f60C[4] = 0; o->f60C[5] = 0; o->f60C[6] = 0; o->f60C[7] = 0; o->f640 = 0; return o; }
+struct SaveDialog *SaveDialog_Ctor(struct SaveDialog *o){ o->info = Heap_NewOrFail(Heap_Get(3), 0x67418, 2, 4, D_08A1D050, 0x9D); memset(o->info, 0, 0x67418); o->mode = -1; o->active = 0; o->done = 0; o->icon0Buffer = 0; o->icon0Size = 0; o->icon1Buffer = 0; o->icon1Size = 0; o->pictureBuffer = 0; o->pictureSize = 0; o->soundBuffer = 0; o->soundSize = 0; o->dataSize = 0; return o; }

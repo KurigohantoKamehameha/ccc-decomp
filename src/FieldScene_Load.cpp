@@ -1,10 +1,8 @@
 #include "game/script.h"
-
+#include "game/render_task.h"
 extern "C" {
 
-typedef struct {
-    char pad00[0x1E0];
-} RenderTask;
+
 typedef struct {
     char pad00[0x48];
     int f48;

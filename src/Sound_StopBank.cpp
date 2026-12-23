@@ -1,3 +1,4 @@
-struct O { char pad[0xA4]; int ids[0xF1]; };
+#include "game/sound.h"
+
 extern "C" void SeVoice_ReleaseBankNotes(int);
-extern "C" void Sound_StopBank(O* o, int i){ if (i < 0 || i > 0xF0) return; if (o->ids[i] == -1) return; SeVoice_ReleaseBankNotes(o->ids[i]); }
+extern "C" void Sound_StopBank(Sound* o, int i){ if (i < 0 || i > 0xF0) return; if (o->banks[i] == -1) return; SeVoice_ReleaseBankNotes(o->banks[i]); }

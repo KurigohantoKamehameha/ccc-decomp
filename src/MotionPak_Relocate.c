@@ -1,21 +1,21 @@
-typedef struct It { int key; int val; } It;
-typedef struct S { void *f0; It *f4; int f8; } S;
+#include "game/motion.h"
+#include "game/motion_pak.h"
 int PackFile_GetData(void *, int);
-void Motion_Relocate(It *);
+void Motion_Relocate(Motion *);
 const char *PackFile_GetName(void *, int);
 int atoi(const char *);
-void MotionPak_Relocate(S *s)
+void MotionPak_Relocate(MotionPak *s)
 {
     int i;
     if (s == 0) return;
-    for (i = 0; i < s->f8; i++) {
-        int k = PackFile_GetData(s->f0, i);
+    for (i = 0; i < s->count; i++) {
+        int k = PackFile_GetData(s->file, i);
         if (k) {
-            It *e;
-            s->f4[i].key = k;
-            Motion_Relocate(&s->f4[i]);
-            e = &s->f4[i];
-            e->val = atoi(PackFile_GetName(s->f0, i));
+            Motion *e;
+            ((Motion *)s->motions)[i].data = k;
+            Motion_Relocate(&((Motion *)s->motions)[i]);
+            e = &((Motion *)s->motions)[i];
+            e->id = atoi(PackFile_GetName(s->file, i));
         }
     }
 }

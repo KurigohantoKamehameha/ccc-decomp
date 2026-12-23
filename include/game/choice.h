@@ -1,0 +1,20 @@
+#ifndef GAME_CHOICE_H
+#define GAME_CHOICE_H
+
+#include "game/vec.h"
+
+typedef struct Choice {
+    char pad0[0x44];
+    void *vtable;
+    void *mob;
+    char pad4C[0x4];
+    char surface[0x60];
+    int fB0;
+    int fB4;
+    int row;
+    int rowCount;
+    char text[7][64];
+    char pad280[0x8];
+} Choice;
+
+#endif

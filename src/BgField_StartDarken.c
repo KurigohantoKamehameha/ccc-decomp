@@ -1,18 +1,20 @@
+#include "game/bg_field.h"
+
 typedef struct Key { char p[0x1E0]; int v; char q[0x6A4 - 0x1E4]; } Key;
 typedef struct Own { char p[0x10]; Key k[1]; } Own;
-typedef struct P { char p0[8]; Own *o; char pC[0x188 - 0xC]; int cur; int end; int idx; int n; } P;
-extern void BgField_SetModelsColor(P *, int);
-void BgField_StartDarken(P *p, int n)
+
+extern void BgField_SetModelsColor(BgField *, int);
+void BgField_StartDarken(BgField *p, int n)
 {
-    Own *o = p->o;
+    Own *o = p->models;
     if (o) {
         if (n == 0) {
             BgField_SetModelsColor(p, 0xFF282828);
             return;
         }
-        p->idx = 0;
-        p->n = n;
-        { Key *k = o->k; p->cur = k->v; }
-        p->end = 0xFF282828;
+        p->colorTime = 0;
+        p->colorDuration = n;
+        { Key *k = o->k; p->colorFrom = k->v; }
+        p->colorTo = 0xFF282828;
     }
 }

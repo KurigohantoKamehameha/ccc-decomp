@@ -1,9 +1,8 @@
 #include "game/script.h"
-
-struct Obj { char pad0[4]; int f4; char pad8[0xD8]; Script script; };
+#include "game/event.h"
 extern "C" Script *Field_GetScript(void);
 
-extern "C" void Event_PrepareScript(Obj *o)
+extern "C" void Event_PrepareScript(Event *o)
 {
     Script *s = Field_GetScript();
     o->script.base = s->base;

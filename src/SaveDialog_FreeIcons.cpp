@@ -1,4 +1,3 @@
 #include "game/funcs.h"
-struct S1;
-struct S1 { char pad0[0x60C]; int f60C; char pad610[0x4]; int f614; char pad618[0x4]; int f61C; char pad620[0x4]; int f624; char pad628[0x4]; int f62C; };
-extern "C" void SaveDialog_FreeIcons(S1* p0){ if (!(p0->f62C == 0)) { File_Free(p0->f62C); p0->f62C = 0; } if (!(p0->f60C == 0)) { File_Free(p0->f60C); p0->f60C = 0; } if (!(p0->f614 == 0)) { File_Free(p0->f614); p0->f614 = 0; } if (!(p0->f61C == 0)) { File_Free(p0->f61C); p0->f61C = 0; } if (!(p0->f624 == 0)) { File_Free(p0->f624); p0->f624 = 0; } return; }
+#include "game/save_dialog.h"
+extern "C" void SaveDialog_FreeIcons(SaveDialog* p0){ if (!(p0->dataBuffer == 0)) { File_Free(p0->dataBuffer); p0->dataBuffer = 0; } if (!(p0->icon0Buffer == 0)) { File_Free(p0->icon0Buffer); p0->icon0Buffer = 0; } if (!(p0->icon1Buffer == 0)) { File_Free(p0->icon1Buffer); p0->icon1Buffer = 0; } if (!(p0->pictureBuffer == 0)) { File_Free(p0->pictureBuffer); p0->pictureBuffer = 0; } if (!(p0->soundBuffer == 0)) { File_Free(p0->soundBuffer); p0->soundBuffer = 0; } return; }

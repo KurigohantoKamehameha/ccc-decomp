@@ -1,3 +1,3 @@
-struct S1;
-struct S1 { char pad0[0xC]; signed char fC; };
-extern "C" void Trail_MarkDirty(S1* p0){ p0->fC = (p0->fC | 0x1); }
+#include "game/trail.h"
+
+extern "C" void Trail_MarkDirty(Trail* p0){ p0->flags = (p0->flags | 0x1); }

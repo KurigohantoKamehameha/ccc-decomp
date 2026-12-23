@@ -1,8 +1,10 @@
+#include "game/msg_dialog.h"
+
 typedef struct Params { int w[0x29C / 4]; } Params;
-typedef struct Dlg { unsigned char active; char pad1[3]; char params[0x244 - 4]; int f244; } Dlg;
-void MsgDialog_SetupParams(Dlg *d, void *params, Params p);
+
+void MsgDialog_SetupParams(MsgDialog *d, void *params, Params p);
 int sceUtilityMsgDialogInitStart(void *params);
-int MsgDialog_Start(Dlg *d, Params p)
+int MsgDialog_Start(MsgDialog *d, Params p)
 {
     d->f244 = 0;
     if (d->active)

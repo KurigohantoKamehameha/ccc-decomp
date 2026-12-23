@@ -1,17 +1,17 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct O { unsigned int flags; char p4[0xC]; char m10[0x2E0 - 0x10]; void *a; void *b; } O;
+#include "game/shadow.h"
 extern void Edram_Delete(void *);
 extern void Camera_Dtor(void *, int);
-void Shadow_Delete(O *o)
+void Shadow_Delete(Shadow *o)
 {
-    if (o->b) {
-        if (o->flags & 2) Edram_Delete(o->b);
-        else Mem_FreeHeap3(o->b);
+    if (o->texture) {
+        if (o->flags & 2) Edram_Delete(o->texture);
+        else Mem_FreeHeap3(o->texture);
     }
-    if (o->a) Mem_FreeHeap3(o->a);
+    if (o->copyList) Mem_FreeHeap3(o->copyList);
     if (o) {
-        Camera_Dtor(o->m10, 2);
+        Camera_Dtor(((char *)&o->camera), 2);
         Mem_Free(o);
     }
 }

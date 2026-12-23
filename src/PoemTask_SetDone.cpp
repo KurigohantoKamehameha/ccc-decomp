@@ -1,2 +1,3 @@
-struct S { char pad[0xCC]; unsigned char v; };
-extern "C" void PoemTask_SetDone(S* s){ s->v = 1; }
+#include "game/poem_task.h"
+
+extern "C" void PoemTask_SetDone(PoemTask* s){ s->fCC = 1; }

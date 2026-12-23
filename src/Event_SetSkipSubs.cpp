@@ -1,2 +1,3 @@
-struct S { char pad[0x84]; unsigned char v; };
-extern "C" void Event_SetSkipSubs(S* s, unsigned char x){ s->v = x; }
+#include "game/event.h"
+
+extern "C" void Event_SetSkipSubs(Event* s, unsigned char x){ s->skipSubs = x; }

@@ -2,11 +2,12 @@ extern "C" {
 
 #include "game/save.h"
 #include "game/pad.h"
+#include "game/dungeon_hud.h"
 struct Model { int f0; int handle; };
 struct MapData { char pad0[0x14A0]; unsigned int flags; };
 struct Map { char pad0[0x88]; MapData *data; };
 struct Holder { int f0; Map *map; };
-struct DungeonHud { char pad0[0x48]; Holder *holder; };
+
 extern DungeonHud *g_DungeonHud;
 struct Hud { char pad0[0x48]; Model *a; Model *b; char pad50[0x15C - 0x50]; unsigned int flags; };
 bool func_08805724();
@@ -25,7 +26,7 @@ void DungeonHud_Update(Hud *h)
     if (g_GameState.f0 == 0) {
         if (!func_08805724() && Pad_NoPress()) {
             h->flags ^= 8;
-            g_DungeonHud->holder->map->data->flags ^= 4;
+            ((Holder *)g_DungeonHud->layout)->map->data->flags ^= 4;
         }
         Mob_Update(h->b);
         DungeonLog_Update(h);

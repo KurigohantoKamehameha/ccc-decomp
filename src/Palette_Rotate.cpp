@@ -1,7 +1,9 @@
+#include "game/palette.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned char u8;
-struct Palette { u16 format; u16 f02; int f04; int f08; void *colors; };
+
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #define ROTATE(T) { \
     T saved; \

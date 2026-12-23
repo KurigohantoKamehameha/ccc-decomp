@@ -1,0 +1,20 @@
+#ifndef GAME_DAY_END_H
+#define GAME_DAY_END_H
+
+#include "game/vec.h"
+
+#include "game/layout.h"
+
+typedef struct DayEnd {
+    char pad0[0x44];
+    void *vtable;
+    char pad48[0x8];
+    Layout layout;
+    char state[0x10];
+    int step;
+    char padC4[0x8];
+    unsigned char fCC;
+    char padCD[0x3];
+} DayEnd;
+
+#endif

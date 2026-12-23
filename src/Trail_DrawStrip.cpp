@@ -1,6 +1,5 @@
 #include "game/vec.h"
-
-struct Trail { void *seg; int n; };
+#include "game/trail.h"
 struct Vtx { Vec3 pos; float u, v; unsigned char a; };
 struct G16 { unsigned c; Vec3 pos; };
 struct G24 { float u, v; unsigned c; Vec3 pos; };
@@ -13,7 +12,7 @@ extern "C" void Trail_DrawStrip(Trail *o, unsigned char type, unsigned char n, u
     int i;
     G24 *g;
     if (Trail_CountActive(o) < 2 || n <= 0 || c[3] == 0) return;
-    Vtx *v = EffectHeap_New(o->n * 48);
+    Vtx *v = EffectHeap_New(o->count * 48);
     if (v) {
         func_0899699C(5);
         Vfpu_Mat4Identity(&m);

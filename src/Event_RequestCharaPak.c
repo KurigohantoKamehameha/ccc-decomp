@@ -1,19 +1,14 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
-
-typedef struct {
-    int f00;
-    char pad04[0x1BC];
-    void *f1C0;
-} Obj;
+#include "game/event.h"
 extern char D_089BD724[1];
 extern char D_089BD738[1];
 extern char D_089BD74C[1];
 extern char D_089BD760[1];
 int sprintf(char *, const char *, ...);
 int EventRes_HasPakId(void *, int);
-void Event_RequestCharaPak(Obj *a0, int a1, unsigned char a2, int a3, unsigned char a4) {
+void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned char a4) {
     char buf[0x80];
     int s4 = -1;
     int s5 = a3;
@@ -67,9 +62,9 @@ void Event_RequestCharaPak(Obj *a0, int a1, unsigned char a2, int a3, unsigned c
                 s4 = s5 + 0x50;
             }
         }
-        if (EventRes_HasPakId(a0->f1C0, s4) == 0) {
-            Event_RequestPak(a0->f1C0, buf, s4, a2, a4);
-            a0->f00 = 1;
+        if (EventRes_HasPakId(a0->res, s4) == 0) {
+            Event_RequestPak(a0->res, buf, s4, a2, a4);
+            a0->busy = 1;
         }
     }
 }

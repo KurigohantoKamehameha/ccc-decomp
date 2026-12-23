@@ -1,2 +1,3 @@
-struct H { int a, b; void* h; };
-extern "C" H* GlyphMap_Ctor(H* h){ h->h = 0; return h; }
+#include "game/glyph_map.h"
+
+extern "C" GlyphMap* GlyphMap_Ctor(GlyphMap* h){ h->cellHeight = 0; return h; }

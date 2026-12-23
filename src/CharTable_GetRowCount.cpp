@@ -1,2 +1,3 @@
-struct S { char pad[0x4]; int v; };
-extern "C" int CharTable_GetRowCount(S* s){ return s->v; }
+#include "game/char_table.h"
+
+extern "C" int CharTable_GetRowCount(CharTable* s){ return s->count; }

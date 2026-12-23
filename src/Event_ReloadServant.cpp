@@ -1,12 +1,12 @@
 #include "game/vec.h"
-
+#include "game/event.h"
 struct Save { char p0[8]; int f8; char pC[0x30]; int f3C; char p40[3760 - 0x40]; char fEB0[1]; };
 struct A { char p[12]; int kind; char q[4]; int id; int f18; char r[8]; int f24; };
-struct O { char p[448]; void *list; };
+
 extern "C" { extern Save g_Save; extern const char D_089BD878[]; A *Actor_FindByName(const char *); int func_0880BBD0(A *); int func_08823EF8(int); int func_08829600(A *); Vec3WA *Actor_BackupPos(A *); Vec3WA *func_08809BA8(A *); void Chara_ReleaseResources(A *, unsigned char); int CharaData_Find(int); void func_0881E1C0(int); void Var_Set(int, int); void func_08814B3C(int);
 void func_088147E8(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 void Actor_SetPosVec(A *, Vec3WA *); void Actor_SetRotationVec(A *, Vec3WA *); int EventRes_HasPakId(void *, int); int EventRes_GetServantPakIndex(void *, int); void EventRes_ReleaseById(void *, int, int); void Event_ReleasePakById(void *, int); void Event_LoadFiles2(void *); void Event_LoadFilesById(void *, int); }
-extern "C" void Event_ReloadServant(O *o, int kind)
+extern "C" void Event_ReloadServant(Event *o, int kind)
 {
     int who = kind;
     int old = g_Save.f3C;
@@ -43,18 +43,18 @@ extern "C" void Event_ReloadServant(O *o, int kind)
             if (kind != old) {
                 for (int i = 0; i < 60; i++) {
                     int id = i + 25;
-                    if (EventRes_HasPakId(o->list, id) && EventRes_GetServantPakIndex(o->list, id) != who) {
-                        EventRes_ReleaseById(o->list, id, 0);
-                        Event_ReleasePakById(o->list, id);
+                    if (EventRes_HasPakId(o->res, id) && EventRes_GetServantPakIndex(o->res, id) != who) {
+                        EventRes_ReleaseById(o->res, id, 0);
+                        Event_ReleasePakById(o->res, id);
                     }
                 }
-                Event_LoadFiles2(o->list);
+                Event_LoadFiles2(o->res);
             } else {
                 for (int i = 0; i < 60; i++) {
                     int id = i + 25;
-                    if (EventRes_HasPakId(o->list, id) && EventRes_GetServantPakIndex(o->list, id) == who) {
-                        EventRes_ReleaseById(o->list, id, 0);
-                        Event_LoadFilesById(o->list, id);
+                    if (EventRes_HasPakId(o->res, id) && EventRes_GetServantPakIndex(o->res, id) == who) {
+                        EventRes_ReleaseById(o->res, id, 0);
+                        Event_LoadFilesById(o->res, id);
                     }
                 }
             }

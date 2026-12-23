@@ -1,0 +1,16 @@
+#ifndef GAME_MSG_DIALOG_H
+#define GAME_MSG_DIALOG_H
+
+#include "game/vec.h"
+
+typedef struct MsgDialog {
+    unsigned char active;
+    unsigned char f1;
+    char pad2[0x2];
+    char params[576];
+    int f244;
+    char pad248[0x80];
+    void *vtable;
+} MsgDialog;
+
+#endif

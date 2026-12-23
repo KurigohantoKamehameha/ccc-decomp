@@ -1,3 +1,3 @@
-struct S1;
-struct S1 { char pad0[0x130]; int f130; };
-extern "C" int Model_GetSkinMatrix(S1* p0, int p1){ if (p1 < 0) { return 0; } return (p0->f130 + (p1 << 6)); }
+#include "game/model.h"
+
+extern "C" int Model_GetSkinMatrix(Model* p0, int p1){ if (p1 < 0) { return 0; } return (((int)p0->skinMatrices) + (p1 << 6)); }

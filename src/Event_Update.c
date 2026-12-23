@@ -2,51 +2,42 @@
 #include "game/protos.h"
 #include "game/save.h"
 #include "game/script.h"
-typedef struct S {
-    int st;
-    char p4[0xE0 - 4];
-    char script[8];
-    unsigned int *pc;
-    char pEC[0x1C0 - 0xEC];
-    void *obj;
-    unsigned char skip;
-} S;
-
-int Event_IsPakReady(S *);
+#include "game/event.h"
+int Event_IsPakReady(Event *);
 void Event_LoadFiles(void *);
-void Event_StartMotions(S *);
-void Event_PrepareScript(S *);
+void Event_StartMotions(Event *);
+void Event_PrepareScript(Event *);
 Script *Field_GetScript(void);
 void RenderTask_UpdateAll(Script *);
 void EventRes_ReleaseActors(void *);
 void FieldEffect_DeleteEventEffects(void);
-void Event_RestoreActors(S *);
+void Event_RestoreActors(Event *);
 void Event_Close(void);
-void Event_Update(S *s)
+void Event_Update(Event *s)
 {
-    switch (s->st) {
+    switch (s->busy) {
     case 0:
         break;
     case 1:
-        s->st = 2;
+        s->busy = 2;
         break;
     case 2:
         if (Event_IsPakReady(s)) {
-            Event_LoadFiles(s->obj);
+            Event_LoadFiles(s->res);
             Event_StartMotions(s);
-            s->st = 4;
+            s->busy = 4;
         }
         break;
     case 3:
         Event_PrepareScript(s);
-        s->st = 4;
+        s->busy = 4;
         break;
     case 4: {
         Script *t;
         if (g_GameState.f0) break;
         if (Field_HasFlag(0x80)) break;
         if (g_GameState.flags & 0x20000000) break;
-        s->pc = Script_RunAt(s->script, s->pc);
+        s->script.pc = Script_RunAt(((char *)&s->script), s->script.pc);
         t = Field_GetScript();
         if (t) {
             int i;
@@ -56,13 +47,13 @@ void Event_Update(S *s)
             }
             RenderTask_UpdateAll(t);
         }
-        if (!s->pc) s->st = 6;
+        if (!s->script.pc) s->busy = 6;
         break;
     }
     case 5:
         break;
     case 6:
-        EventRes_ReleaseActors(s->obj);
+        EventRes_ReleaseActors(s->res);
         FieldEffect_DeleteEventEffects();
         Event_RestoreActors(s);
         Event_Close();

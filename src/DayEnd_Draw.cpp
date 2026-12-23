@@ -1,4 +1,4 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct S { char pad[0x50]; char v[4]; };
-extern "C" void DayEnd_Draw(S* s){ Layout_Draw(s->v); }
+#include "game/day_end.h"
+extern "C" void DayEnd_Draw(DayEnd* s){ Layout_Draw(((char *)&s->layout)); }

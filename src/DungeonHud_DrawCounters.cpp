@@ -1,9 +1,11 @@
+#include "game/dungeon_hud.h"
+
 extern "C" {
 struct Rgba { unsigned char r, g, b, a; };
 struct Part { int f0; char p4[0xC]; int f10; char p14[0x170]; union { Rgba color; unsigned int rgba; }; char p188[0x24]; float f1AC; char p1B0[0x20]; float x, y; char p1D8[8]; };
 struct Mdl { char p0[0x50]; Part *f50; char p54[0x34]; Part *parts; };
 struct Layout { int f0; Mdl *mdl; char p8[0xC]; int f14; };
-struct Obj { char p0[0x48]; Layout *layout; char p4C[0x2738 - 0x4C]; unsigned char visible; };
+
 struct Save { char p0[0xCD8]; short fCD8; char pCDA[0x226]; int fF00, fF04; };
 extern Save g_Save;
 extern const char D_089BBDBC[1], D_089BBDCC[1], D_089BBE40[1], D_089BBE4C[1], D_089BBE58[1], D_089BBDDC[1], D_089BBDEC[1], D_089BBDFC[1], D_089BBE64[1], D_089BBE70[1], D_089BBE7C[1], D_089BBE0C[1], D_089BBE18[1], D_089BBE88[1];
@@ -29,27 +31,27 @@ static inline float Clamp01(float x)
 static inline float Ratio(float x, float n) { return fabs(x - D_089BBE38) / n; }
 struct Col { signed char r, g, b, a; };
 #define SHOW(v) \
-    func_088BA188(o->layout, D_089BBDBC, v); \
-    func_088BA188(o->layout, D_089BBDCC, v); \
-    func_088BA188(o->layout, D_089BBE40, v); \
-    func_088BA188(o->layout, D_089BBE4C, v); \
-    func_088BA188(o->layout, D_089BBE58, v); \
-    func_088BA188(o->layout, D_089BBDDC, v); \
-    func_088BA188(o->layout, D_089BBDEC, v); \
-    func_088BA188(o->layout, D_089BBDFC, v); \
-    func_088BA188(o->layout, D_089BBE64, v); \
-    func_088BA188(o->layout, D_089BBE70, v); \
-    func_088BA188(o->layout, D_089BBE7C, v); \
-    func_088BA188(o->layout, D_089BBE0C, v); \
-    func_088BA188(o->layout, D_089BBE18, v);
-extern "C" void DungeonHud_DrawCounters(Obj *o)
+    func_088BA188(((Layout *)o->layout), D_089BBDBC, v); \
+    func_088BA188(((Layout *)o->layout), D_089BBDCC, v); \
+    func_088BA188(((Layout *)o->layout), D_089BBE40, v); \
+    func_088BA188(((Layout *)o->layout), D_089BBE4C, v); \
+    func_088BA188(((Layout *)o->layout), D_089BBE58, v); \
+    func_088BA188(((Layout *)o->layout), D_089BBDDC, v); \
+    func_088BA188(((Layout *)o->layout), D_089BBDEC, v); \
+    func_088BA188(((Layout *)o->layout), D_089BBDFC, v); \
+    func_088BA188(((Layout *)o->layout), D_089BBE64, v); \
+    func_088BA188(((Layout *)o->layout), D_089BBE70, v); \
+    func_088BA188(((Layout *)o->layout), D_089BBE7C, v); \
+    func_088BA188(((Layout *)o->layout), D_089BBE0C, v); \
+    func_088BA188(((Layout *)o->layout), D_089BBE18, v);
+extern "C" void DungeonHud_DrawCounters(DungeonHud *o)
 {
     if (!o->visible) {
         SHOW(0)
         return;
     }
     SHOW(1)
-    Part *e = o->layout->mdl->f50;
+    Part *e = ((Layout *)o->layout)->mdl->f50;
     int parts[3], ids[11], vals[3];
     char buf[0x28];
     float scale;
@@ -67,7 +69,7 @@ extern "C" void DungeonHud_DrawCounters(Obj *o)
     ids[8] = 0x134001E;
     ids[9] = 0x134001F;
     scale = 1.0f;
-    if (o->layout->f14 == 2 && !(o->layout->f0 & 2)) {
+    if (((Layout *)o->layout)->f14 == 2 && !(((Layout *)o->layout)->f0 & 2)) {
         float n = 16.0f;
         scale = Clamp01(Ratio(e->f1AC, n));
     }
@@ -76,14 +78,14 @@ extern "C" void DungeonHud_DrawCounters(Obj *o)
     vals[2] = (int)(g_Save.fCD8 * scale);
     memset(buf, 0, 0x20);
     for (unsigned int k = 0; k < 3; k++) {
-        Part *p = &o->layout->mdl->parts[parts[k]];
+        Part *p = &((Layout *)o->layout)->mdl->parts[parts[k]];
         int any = 0;
         int v = vals[k]; sprintf(buf, D_089BBE88, v);
         for (int i = 0; i < 4; i++) {
             int d = buf[i] - '0';
             unsigned int color = 0;
             if (d) any = 1;
-            const char *nm = D_08A29418[k]; Part *t = Layout_FindPartPtr(o->layout, nm);
+            const char *nm = D_08A29418[k]; Part *t = Layout_FindPartPtr(((Layout *)o->layout), nm);
             if (t) {
                 if (!(any | d) && i != 3) {
                     Col c;

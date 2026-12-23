@@ -1,3 +1,5 @@
+#include "game/bg_field.h"
+
 extern "C" {
 
 struct Unit {
@@ -8,11 +10,11 @@ struct Unit {
     bool Active() const { return flags & 1; }
     void SetVisible(int v) { visible = v; }
 };
-struct Units { char pad0[8]; Unit *list; };
-void BgField_SetModelsVisible(Units *o, bool visible)
+
+void BgField_SetModelsVisible(BgField *o, bool visible)
 {
     for (int i = 0; i < 5; i++) {
-        Unit *u = &o->list[i];
+        Unit *u = &((Unit *)o->models)[i];
         if (u && u->Active()) u->SetVisible(visible);
     }
 }

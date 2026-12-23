@@ -1,2 +1,3 @@
-struct S { char pad[0x1B4]; int v; };
-extern "C" void BgField_SetTrapEnterSub(S* s, int x){ s->v = x; }
+#include "game/bg_field.h"
+
+extern "C" void BgField_SetTrapEnterSub(BgField* s, int x){ s->f1B4 = x; }

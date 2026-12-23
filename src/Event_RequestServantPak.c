@@ -1,8 +1,8 @@
 #include "game/save.h"
-struct O { int f0; char p[0x1C0 - 4]; void *f1C0; };
+#include "game/event.h"
 extern char D_089BD828[1], D_089BD83C[1], D_089BD850[1], D_089BD864[1];
 void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Event_RequestPak(void *, char *, int, int, int);
-void Event_RequestServantPak(struct O *o, int k)
+void Event_RequestServantPak(struct Event *o, int k)
 {
     if (k == 2) {
         char buf[128];
@@ -32,7 +32,7 @@ void Event_RequestServantPak(struct O *o, int k)
             sprintf(buf, D_089BD864, n, k);
             id = 0x70;
         }
-        Event_RequestPak(o->f1C0, buf, id, 1, 0);
-        o->f0 = 2;
+        Event_RequestPak(o->res, buf, id, 1, 0);
+        o->busy = 2;
     }
 }

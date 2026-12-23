@@ -1,18 +1,19 @@
 #include "game/funcs.h"
+#include "game/char_table.h"
 typedef struct Pair { int a; int b; } Pair;
-typedef struct Arr { Pair *p; unsigned int n; } Arr;
-void CharTable_Clear(Arr *);
+
+void CharTable_Clear(CharTable *);
 extern void *memset(void *, int, unsigned int);
-int CharTable_Init(Arr *a, unsigned int n)
+int CharTable_Init(CharTable *a, unsigned int n)
 {
     unsigned int i;
     CharTable_Clear(a);
-    a->p = Mem_NewArray(n * 8);
-    if (a->p == 0) return 0;
+    a->entries = Mem_NewArray(n * 8);
+    if (((Pair *)a->entries) == 0) return 0;
     for (i = 0; i < n; i++) {
-        memset(&a->p[i], 0, 4);
-        a->p[i].b = 0;
+        memset(&((Pair *)a->entries)[i], 0, 4);
+        ((Pair *)a->entries)[i].b = 0;
     }
-    a->n = n;
+    a->count = n;
     return 1;
 }

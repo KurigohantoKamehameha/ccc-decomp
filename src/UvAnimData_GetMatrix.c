@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/uv_anim_data.h"
 typedef struct Key {
     int frame;
     float x, y, rot;
@@ -10,10 +10,7 @@ typedef struct Track {
     float step;
 } Track;
 
-typedef struct Obj {
-    char pad0[0x1C];
-    Track *track;
-} Obj;
+
 
 typedef struct Mat {
     float m[12];
@@ -26,7 +23,7 @@ typedef struct Mat2 {
 
 
 
-void UvAnimData_FindKeys(Obj *, int, Key **, Key **, float);
+void UvAnimData_FindKeys(UvAnimData *, int, Key **, Key **, float);
 void Vfpu_Mat4Identity(Mat *);
 float func_089991EC(float);
 void Math_Lerp(float *, float, float, float);
@@ -34,8 +31,8 @@ void func_08998ACC(Mat2 *);
 void sceVfpuMatrix2RotZ(Mat2 *, float, Mat2 *);
 void func_08998AEC(Vec2 *, Mat2 *, Vec2 *);
 
-int UvAnimData_GetMatrix(Obj *o, int id, Mat *m, float t) {
-    Track *tr = o->track;
+int UvAnimData_GetMatrix(UvAnimData *o, int id, Mat *m, float t) {
+    Track *tr = o->data;
     if (!tr) return 0;
     {
         float z = 0.0f;

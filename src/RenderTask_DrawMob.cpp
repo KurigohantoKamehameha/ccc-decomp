@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/render_task.h"
 extern "C" {
 
 typedef unsigned char u8;
@@ -43,19 +43,13 @@ typedef struct S5
   char pad2[0x5D8 - 0x2C];
   int f5D8;
 } S5;
-typedef struct Sc
-{
-  int f0;
-  int f4;
-  char pad[0x14];
-  int f1C;
-} Sc;
-int RenderTask_DrawMob(int a, Sc *s)
+
+int RenderTask_DrawMob(int a, RenderTask *s)
 {
   int r = 1;
   unsigned long new_var;
-  new_var = s->f1C;
-  if (s->f4 != (-1))
+  new_var = ((int)s->text);
+  if (s->frame != (-1))
   {
     if (1)
     {

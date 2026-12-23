@@ -1,5 +1,4 @@
 #include "game/funcs.h"
-struct S1;
-struct S1 { char pad0[0x598]; int f598; };
+#include "game/install.h"
 extern "C" int Mem_FreeHeap3(int);
-extern "C" void Install_Dtor(S1* p0, int p1){ if (!(p0 == 0)) { if (!(p0->f598 == 0)) { Mem_FreeHeap3(p0->f598); p0->f598 = 0; } if (!((p1 & 0x1) == 0)) { Mem_Free(p0); } } return; }
+extern "C" void Install_Dtor(Install* p0, int p1){ if (!(p0 == 0)) { if (!(((int)p0->entries) == 0)) { Mem_FreeHeap3(((int)p0->entries)); p0->entries = (void *)(0); } if (!((p1 & 0x1) == 0)) { Mem_Free(p0); } } return; }

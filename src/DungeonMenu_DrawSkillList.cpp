@@ -1,10 +1,10 @@
 #include "game/vec.h"
-
+#include "game/dungeon_menu.h"
 extern "C" {
 union Color { int value; unsigned char rgba[4]; };
 struct Mob { int flags; void *f4; };
 struct Img { int f0, f4, f8, w, h; };
-struct S { char p[0x48]; Mob *mob; char q[0x9C]; int fE8, fEC, fF0, fF4; };
+
 extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089BBAE0[1], D_089A7898[1];
 int Mob_FindPart(void *, const char *);
 Color Mob_GetPartColor(void *, int);
@@ -15,40 +15,40 @@ void func_088BA104(Mob *, const char *, Vec2A *);
 void *Actor_FindByKind(int);
 int func_088286D4(void *, int, int);
 int func_088251EC(int, void *, int);
-int DungeonMenu_CanUseSkill(S *, int);
+int DungeonMenu_CanUseSkill(DungeonMenu *, int);
 int func_088270A0(void *);
 const char *ChaData_Text0(int);
 int func_08825BF4(int);
-void DungeonMenu_DrawTextAtPart(S *, Mob *, float, float, int, int, const char *, int, int);
+void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, float, float, int, int, const char *, int, int);
 void func_088942EC(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
-void DungeonMenu_DrawSkillList(S *s)
+void DungeonMenu_DrawSkillList(DungeonMenu *s)
 {
     Color c;
     Vec2A t, p, q;
     int part, text;
     void *act = Actor_FindByKind(0);
-    int first = s->fF0 - s->fF4;
+    int first = s->chara - s->fF4;
     if (s->fE8 != 0) {
         int n = s->fE8 < 7 ? s->fE8 : 7;
-        part = Mob_FindPart(s->mob->f4, D_089BBAD4);
+        part = Mob_FindPart(((Mob *)s->mob)->f4, D_089BBAD4);
         if (part == -1) return;
-        text = Mob_FindPart(s->mob->f4, D_089BBB04);
+        text = Mob_FindPart(((Mob *)s->mob)->f4, D_089BBB04);
         if (text == -1) return;
-        c = Mob_GetPartColor(s->mob->f4, text);
-        Mob_GetPartPos(s->mob->f4, text, &t);
+        c = Mob_GetPartColor(((Mob *)s->mob)->f4, text);
+        Mob_GetPartPos(((Mob *)s->mob)->f4, text, &t);
         q.x = t.x;
         q.y = t.y;
-        int layer = Mob_GetPartPriority(s->mob->f4, text);
-        text = Mob_FindPart(s->mob->f4, D_089BBB0C);
+        int layer = Mob_GetPartPriority(((Mob *)s->mob)->f4, text);
+        text = Mob_FindPart(((Mob *)s->mob)->f4, D_089BBB0C);
         if (text == -1) return;
-        Mob_GetPartPos(s->mob->f4, part, &t);
+        Mob_GetPartPos(((Mob *)s->mob)->f4, part, &t);
         p.x = t.x + 8.0f;
         p.y = t.y - 2.0f;
         Vec2A off;
         off.x = 0.0f;
         off.y = 0.0f;
-        func_088BA104(s->mob, D_089BBAE0, &off);
+        func_088BA104(((Mob *)s->mob), D_089BBAE0, &off);
         for (int i = 0; i < n; i++) {
             int col, col2;
             int idx = first + i;
@@ -66,7 +66,7 @@ void DungeonMenu_DrawSkillList(S *s)
                 col2 = c.value;
                 if (i == s->fF4) col = (c.rgba[3] << 24) | 0x48300D;
             }
-            DungeonMenu_DrawTextAtPart(s, s->mob, 0.0f, dy, 15, text, ChaData_Text0(id), col, 16);
+            DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 0.0f, dy, 15, text, ChaData_Text0(id), col, 16);
             func_088942EC(&p, cost, 1, 1, col, 1, 15);
             int res = 0x1090020;
             Img *img = TexBank_GetImage(res);
@@ -85,8 +85,8 @@ void DungeonMenu_DrawSkillList(S *s)
             p.y += 21.0f;
         }
     } else {
-        int e = Mob_FindPart(s->mob->f4, D_089BBB0C);
-        if (e != -1) DungeonMenu_DrawTextAtPart(s, s->mob, 0.0f, 0.0f, 15, e, D_089A7898, 0xFFF0F0F0, 16);
+        int e = Mob_FindPart(((Mob *)s->mob)->f4, D_089BBB0C);
+        if (e != -1) DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 0.0f, 0.0f, 15, e, D_089A7898, 0xFFF0F0F0, 16);
     }
 }
 }

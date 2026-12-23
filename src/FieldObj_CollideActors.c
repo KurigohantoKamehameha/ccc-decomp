@@ -1,6 +1,7 @@
 #include "game/save.h"
-typedef struct Node { struct Obj *obj; struct Node *next; } Node;
-typedef struct Obj { char pad[0xEC]; unsigned int flags; } Obj;
+#include "game/field_obj.h"
+typedef struct Node { struct FieldObj *obj; struct Node *next; } Node;
+
 struct A { char p0[0xC]; int c; char p1[0x18 - 0x10]; int x18; int x1C; char p2[0x40 - 0x20]; int x40; char p3[0x70 - 0x44]; int x70; };
 struct ANode { struct A *a; struct ANode *next; };
 struct L { struct ANode head; char p[0x1C10 - 8]; };
@@ -9,8 +10,8 @@ struct M { char p[0x910]; struct L l[4]; };
 extern struct M g_ActorMgr;
 extern char *g_FieldObjLists[1];
 int func_08805724(void);
-int FieldObj_IsActorInside(Obj *, struct A *);
-void FieldObj_HitActor(Obj *, struct A *);
+int FieldObj_IsActorInside(FieldObj *, struct A *);
+void FieldObj_HitActor(FieldObj *, struct A *);
 void FieldObj_CollideActors(void) {
     int i, j;
     if (g_GameState.flags & 2) return;
@@ -25,7 +26,7 @@ void FieldObj_CollideActors(void) {
                 Node *n;
                 if (i == j) continue;
                 for (n = ((Node *)(g_FieldObjLists[j] + 0x230))->next; n != (Node *)(g_FieldObjLists[j] + 0x230); n = n->next) {
-                    Obj *o = n->obj;
+                    FieldObj *o = n->obj;
                     if (o->flags & 0x10200) continue;
                     if (o->flags & 0x80000000) {
                         if (a->c) continue;

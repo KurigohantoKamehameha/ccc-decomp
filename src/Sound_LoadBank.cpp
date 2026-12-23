@@ -1,8 +1,9 @@
-struct Snd { char pad[0xA4]; int banks[0xF1]; };
+#include "game/sound.h"
+
 extern "C" char *g_SoundBankFiles[0xF1];
-extern "C" int Sound_LoadPbd(Snd *, char *);
+extern "C" int Sound_LoadPbd(Sound *, char *);
 template<class T> struct R { T *p; R(T *q) : p(q) {} };
-extern "C" int Sound_LoadBank(Snd *s, int id) {
+extern "C" int Sound_LoadBank(Sound *s, int id) {
     if (id < 0 || id >= 0xF1) return 0;
     R<char> name(g_SoundBankFiles[id]);
     int r = 0;

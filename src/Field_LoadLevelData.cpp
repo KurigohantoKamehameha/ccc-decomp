@@ -1,9 +1,7 @@
+#include "game/bg_field.h"
+
 extern "C" {
-struct BgField {
-    char pad00[0x1A4];
-    int f1A4;
-    int f1A8;
-};
+
 
 struct Field {
     char pad00[0x50];

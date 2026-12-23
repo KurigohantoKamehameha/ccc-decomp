@@ -1,34 +1,34 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct { char name[0x84]; int id; } Ent;
-typedef struct { Ent a[15]; Ent b[15]; Ent c[15]; } O;
-int EventRes_IsCharaId(O *, int);
-void EventRes_ReleaseById(O *, int, int);
-void EventRes_CopyName(O *, char *, char *);
-void EventRes_ClearName(O *, char *);
-void EventRes_ReplacePak(O *o, const char *name) {
+#include "game/event_res.h"
+
+int EventRes_IsCharaId(EventRes *, int);
+void EventRes_ReleaseById(EventRes *, int, int);
+void EventRes_CopyName(EventRes *, char *, char *);
+void EventRes_ClearName(EventRes *, char *);
+void EventRes_ReplacePak(EventRes *o, const char *name) {
     int i, k, m;
     int found = 0;
     for (i = 0; i < 15; i++) {
-        if (o->b[i].id == 0) { found = 1; break; }
+        if (o->files2[i].id == 0) { found = 1; break; }
     }
     if (!found) {
         Event_RequestPak(o, name, 0, 0, 0);
         return;
     }
     for (k = 0; k < 15; k++) {
-        if (o->b[k].id != -1 && EventRes_IsCharaId(o, o->b[k].id)) {
-            if (o->b[k].id) EventRes_ReleaseById(o, o->b[k].id, 1);
-            else EventRes_ReleaseById(o, o->b[k].id, 1);
-            EventRes_CopyName(o, o->c[k].name, o->b[k].name);
-            Event_ReleasePakById(o, o->b[k].id);
+        if (o->files2[k].id != -1 && EventRes_IsCharaId(o, o->files2[k].id)) {
+            if (o->files2[k].id) EventRes_ReleaseById(o, o->files2[k].id, 1);
+            else EventRes_ReleaseById(o, o->files2[k].id, 1);
+            EventRes_CopyName(o, o->files3[k].name, o->files2[k].name);
+            Event_ReleasePakById(o, o->files2[k].id);
         }
     }
     Event_RequestPak(o, name, 0, 0, 0);
     for (m = 0; m < 15; m++) {
-        if (o->c[m].id != -1) {
-            if (EventRes_IsCharaId(o, o->c[m].id) && o->c[m].id) Event_RequestPak(o, o->c[m].name + 5, o->c[m].id, 0, 0);
-            EventRes_ClearName(o, o->c[m].name);
+        if (o->files3[m].id != -1) {
+            if (EventRes_IsCharaId(o, o->files3[m].id) && o->files3[m].id) Event_RequestPak(o, o->files3[m].name + 5, o->files3[m].id, 0, 0);
+            EventRes_ClearName(o, o->files3[m].name);
         }
     }
 }

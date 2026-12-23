@@ -1,6 +1,6 @@
 #include "game/save.h"
 #include "game/vec.h"
-
+#include "game/bg_field.h"
 extern "C" {
 
 
@@ -29,7 +29,7 @@ struct Entry {
     Vec3 pos;
     int f2C;
 };
-struct Obj { int f0; unsigned int flags; int f8; int fC; };
+
 int func_08996A84(void);
 void sceGuBlendFunc(int, int, int, int, int);
 void sceGuDisable(int, int);
@@ -38,18 +38,18 @@ void sceGuTexFilter(int, int);
 void sceGuTexOffset(float, float);
 void sceGuTexWrap(int, int);
 void ModelClip_UpdatePlanes(void);
-Entry *BgField_PartsBegin(Obj *);
-Entry *BgField_PartsEnd(Obj *);
+Entry *BgField_PartsBegin(BgField *);
+Entry *BgField_PartsEnd(BgField *);
 void sceGuAmbient(unsigned int);
 void Model_DrawLists(Mdl *);
 void sceGuSetAllStatus(int);
 static inline unsigned int MakeColor(unsigned char a) {
     return ((unsigned int)a << 24) | 0x9B9B9B;
 }
-void BgField_DrawFadedPartList(Obj *o) {
+void BgField_DrawFadedPartList(BgField *o) {
     if (!(g_GameState.flags & 0x40)) return;
     if (o->flags & 2) return;
-    if (!o->fC) return;
+    if (!o->map) return;
     int st = func_08996A84();
     sceGuBlendFunc(0, 2, 10, 0, -1);
     sceGuDisable(5, 0);

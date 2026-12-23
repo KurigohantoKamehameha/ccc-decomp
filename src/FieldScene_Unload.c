@@ -1,27 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Menu {
-    char pad0[0x48];
-    int f48;
-    char pad4C[0x74 - 0x4C];
-    int f74;
-    char pad78[0x80 - 0x78];
-    char sub80[0x160 - 0x80];
-    int f160;
-    int f164;
-    int a168[4];
-    int a178[4];
-    int a188[4];
-    int a198[4];
-    int a1A8[4];
-    int a1B8[4];
-    int f1C8;
-    int f1CC;
-    int f1D0;
-    int f1D4;
-    int f1D8;
-    int a1DC[4];
-} Menu;
+#include "game/field_scene.h"
 extern int D_08A27468;
 void func_08872004(void);
 void AreaShape_DeleteAll(void);
@@ -49,7 +28,7 @@ void func_08814948(void);
 void ScreenFilter_Clear(void);
 void EffectSystem_Close(void);
 void func_0882BF14(int a);
-void FieldScene_Unload(Menu *m)
+void FieldScene_Unload(FieldScene *m)
 {
     void *e;
     int i;
@@ -71,7 +50,7 @@ void FieldScene_Unload(Menu *m)
     BgField_Close();
     FieldAsset_ClearCollisions();
     FieldAsset_DestroyProps();
-    Script_Release(m->sub80);
+    Script_Release(((char *)&m->script));
     e = Event_Get();
     if (e != 0)
         Event_RestoreActors(e);
@@ -88,13 +67,13 @@ void FieldScene_Unload(Menu *m)
     m->f160 = -1;
     m->f164 = 0;
     for (i = 0; i < 4; i++) {
-        m->a168[i] = -1;
-        m->a178[i] = -1;
-        m->a1DC[i] = 0;
-        m->a198[i] = -1;
-        m->a1A8[i] = 1;
-        m->a1B8[i] = -1;
-        m->a188[i] = 0;
+        m->f168[i] = -1;
+        m->f178[i] = -1;
+        m->f1DC[i] = 0;
+        m->f198[i] = -1;
+        m->f1A8[i] = 1;
+        m->f1B8[i] = -1;
+        m->f188[i] = 0;
     }
     m->f1C8 = 0x82;
     m->f1CC = 0;

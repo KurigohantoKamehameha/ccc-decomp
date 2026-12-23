@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/minimap.h"
 #define PO(v, a, b, c, l, p, x, y) v, x, y, a, b, c, l, p
 extern "C" {
 struct Vtx { float u, v; int color; float x, y, z; };
@@ -12,7 +12,7 @@ struct Cell { int n; int idx[6]; };
 struct Tile { char p0[0x18]; struct Part *part; };
 struct Part { char p0[0x14]; float angle; char p18[8]; int file; };
 struct File { int f0; char name[0x48C]; int tex; };
-struct Map { File **files; Grid *grid; void *res; int fC, f10; Tile *tiles; int f18, f1C; Cell *cells; };
+
 struct Mark { int type; int id; char p8[8]; float x, z; char p18[8]; float angle; int obj; char p28[4]; unsigned char on; char p2D[3]; };
 struct Marks { int n; Mark *e; struct Arr *ofs; };
 struct Image { int f0; int u, v, w, h; };
@@ -61,18 +61,18 @@ static inline void SetColor(Vtx *q, int color) { for (int i = 0; i < 4; i++) q[i
 #define SX(v) ((v) - px + X - fx)
 #define SY(v) ((v) - pz + Y - fz)
 #define MARK(tbl, x, y, ang) PUSH(col, 0, 0, tbl[mode], 0, pri, x, y, 1.0f, 1.0f, ang)
-extern "C" void Minimap_Draw(Map *map, Marks *marks, Vec3 *c, int field, int radius, int alpha, int pri, int mode, float X, float Y, float scale)
+extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, int alpha, int pri, int mode, float X, float Y, float scale)
 {
     if (!map) return;
-    Grid *grid = map->grid;
-    Cell *cells = map->cells;
+    Grid *grid = ((Grid *)map->grid);
+    Cell *cells = ((Cell *)map->cells);
     float ox = grid->ox, oz = grid->oz;
     int w = grid->w, h = grid->h;
     int cx = (int)((c->x - ox) / scale);
     int cz = (int)((c->z - oz) / scale);
     int area = Area_GetSaveIndex(field);
     if (area == -1) return;
-    DesignData_GetPartCount(map->res);
+    DesignData_GetPartCount(((void *)map->resources));
     int colA = alpha << 24 | 0xFFFFFF;
     int colB = (alpha >> 1) << 24 | 0xFFFFFF;
     int x0 = cx - radius;
@@ -85,8 +85,8 @@ extern "C" void Minimap_Draw(Map *map, Marks *marks, Vec3 *c, int field, int rad
     if (y1 >= h) y1 = h;
     int tile = 3;
     if (mode == 0) tile = 8;
-    Tile *tiles = map->tiles;
-    File **files = map->files;
+    Tile *tiles = ((Tile *)map->tiles);
+    File **files = ((File **)map->files);
     int flags = FieldStatus_GetFlags();
     Vtx qa[4], qb[4];
     memset(qa, 0, sizeof(qa));

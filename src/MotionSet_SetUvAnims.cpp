@@ -1,2 +1,3 @@
-struct O { int a, b, c; int fC; };
-extern "C" void MotionSet_SetUvAnims(O* o, int v){ o->fC = v; }
+#include "game/motion_set.h"
+
+extern "C" void MotionSet_SetUvAnims(MotionSet* o, int v){ o->uvAnims = (void *)(v); }

@@ -1,30 +1,16 @@
 #include "game/save.h"
+#include "game/my_room.h"
 
-struct Item {
-    int f00;
-    int f04;
-    int f08;
-    int f0C;
-    int f10;
-    int f14;
-    float f18;
-    int f1C;
-};
-struct Obj {
-    char pad0[0x264];
-    struct Item items[6];
-    int f324;
-};
 struct Str3 { int a, b, c; };
 extern int D_08A295A0[6];
 extern struct Str3 D_089BCF78[6];
 int func_088BD1C8(int, int);
 int func_088BD49C(int);
-void MyRoom_BuildPlayerCostumes(struct Obj *o) {
+void MyRoom_BuildPlayerCostumes(struct MyRoom *o) {
     int kind, id1, id2;
     float y;
     int n;
-    if (o->f324 > 0) return;
+    if (o->playerCostumeCount > 0) return;
     kind = -1;
     id1 = -1;
     id2 = -1;
@@ -43,14 +29,14 @@ void MyRoom_BuildPlayerCostumes(struct Obj *o) {
     y = 0.0f;
     n = 0;
     if (func_088BD1C8(kind, 0)) {
-        o->items[n].f10 = id1;
-        o->items[n].f14 = id2;
-        o->items[n].f00 = D_08A295A0[0];
-        o->items[n].f04 = D_089BCF78[0].a;
-        o->items[n].f08 = D_089BCF78[0].b;
-        o->items[n].f0C = D_089BCF78[0].c;
-        o->items[n].f18 = y;
-        o->items[n].f1C = 8;
+        o->playerCostumes[n].f10 = id1;
+        o->playerCostumes[n].f14 = id2;
+        o->playerCostumes[n].name = D_08A295A0[0];
+        o->playerCostumes[n].f4 = D_089BCF78[0].a;
+        o->playerCostumes[n].f8 = D_089BCF78[0].b;
+        o->playerCostumes[n].fC = D_089BCF78[0].c;
+        o->playerCostumes[n].f18 = y;
+        o->playerCostumes[n].f1C = 8;
         n++;
     } else {
         y -= 21.0f;
@@ -58,14 +44,14 @@ void MyRoom_BuildPlayerCostumes(struct Obj *o) {
     id1++;
     id2++;
     if (func_088BD1C8(kind, 1)) {
-        o->items[n].f10 = id1;
-        o->items[n].f14 = id2;
-        o->items[n].f00 = D_08A295A0[1];
-        o->items[n].f04 = D_089BCF78[1].a;
-        o->items[n].f08 = D_089BCF78[1].b;
-        o->items[n].f0C = D_089BCF78[1].c;
-        o->items[n].f18 = y;
-        o->items[n].f1C = 9;
+        o->playerCostumes[n].f10 = id1;
+        o->playerCostumes[n].f14 = id2;
+        o->playerCostumes[n].name = D_08A295A0[1];
+        o->playerCostumes[n].f4 = D_089BCF78[1].a;
+        o->playerCostumes[n].f8 = D_089BCF78[1].b;
+        o->playerCostumes[n].fC = D_089BCF78[1].c;
+        o->playerCostumes[n].f18 = y;
+        o->playerCostumes[n].f1C = 9;
         n++;
     } else {
         y -= 21.0f;
@@ -73,14 +59,14 @@ void MyRoom_BuildPlayerCostumes(struct Obj *o) {
     id1++;
     id2++;
     if (func_088BD1C8(kind, 2)) {
-        o->items[n].f10 = id1;
-        o->items[n].f14 = id2;
-        o->items[n].f00 = D_08A295A0[2];
-        o->items[n].f04 = D_089BCF78[2].a;
-        o->items[n].f08 = D_089BCF78[2].b;
-        o->items[n].f0C = D_089BCF78[2].c;
-        o->items[n].f18 = y;
-        o->items[n].f1C = 0xA;
+        o->playerCostumes[n].f10 = id1;
+        o->playerCostumes[n].f14 = id2;
+        o->playerCostumes[n].name = D_08A295A0[2];
+        o->playerCostumes[n].f4 = D_089BCF78[2].a;
+        o->playerCostumes[n].f8 = D_089BCF78[2].b;
+        o->playerCostumes[n].fC = D_089BCF78[2].c;
+        o->playerCostumes[n].f18 = y;
+        o->playerCostumes[n].f1C = 0xA;
         n++;
     } else {
         y -= 21.0f;
@@ -88,14 +74,14 @@ void MyRoom_BuildPlayerCostumes(struct Obj *o) {
     id1++;
     id2++;
     if (func_088BD1C8(kind, 3)) {
-        o->items[n].f10 = id1;
-        o->items[n].f14 = id2;
-        o->items[n].f00 = D_08A295A0[3];
-        o->items[n].f04 = D_089BCF78[3].a;
-        o->items[n].f08 = D_089BCF78[3].b;
-        o->items[n].f0C = D_089BCF78[3].c;
-        o->items[n].f18 = y;
-        o->items[n].f1C = 0xB;
+        o->playerCostumes[n].f10 = id1;
+        o->playerCostumes[n].f14 = id2;
+        o->playerCostumes[n].name = D_08A295A0[3];
+        o->playerCostumes[n].f4 = D_089BCF78[3].a;
+        o->playerCostumes[n].f8 = D_089BCF78[3].b;
+        o->playerCostumes[n].fC = D_089BCF78[3].c;
+        o->playerCostumes[n].f18 = y;
+        o->playerCostumes[n].f1C = 0xB;
         n++;
     } else {
         y -= 21.0f;
@@ -105,14 +91,14 @@ void MyRoom_BuildPlayerCostumes(struct Obj *o) {
     switch (g_Save.f8) {
     case 0:
         if (func_088BD49C(g_Save.f8) > 0) {
-            o->items[n].f10 = id1;
-            o->items[n].f14 = id2;
-            o->items[n].f00 = D_08A295A0[4];
-            o->items[n].f04 = D_089BCF78[4].a;
-            o->items[n].f08 = D_089BCF78[4].b;
-            o->items[n].f0C = D_089BCF78[4].c;
-            o->items[n].f18 = y;
-            o->items[n].f1C = 0xC;
+            o->playerCostumes[n].f10 = id1;
+            o->playerCostumes[n].f14 = id2;
+            o->playerCostumes[n].name = D_08A295A0[4];
+            o->playerCostumes[n].f4 = D_089BCF78[4].a;
+            o->playerCostumes[n].f8 = D_089BCF78[4].b;
+            o->playerCostumes[n].fC = D_089BCF78[4].c;
+            o->playerCostumes[n].f18 = y;
+            o->playerCostumes[n].f1C = 0xC;
             n++;
         } else {
             y -= 21.0f;
@@ -122,14 +108,14 @@ void MyRoom_BuildPlayerCostumes(struct Obj *o) {
         break;
     case 1:
         if (func_088BD49C(g_Save.f8) > 0) {
-            o->items[n].f10 = id1;
-            o->items[n].f14 = id2;
-            o->items[n].f00 = D_08A295A0[4];
-            o->items[n].f04 = D_089BCF78[4].a;
-            o->items[n].f08 = D_089BCF78[4].b;
-            o->items[n].f0C = D_089BCF78[4].c;
-            o->items[n].f18 = y;
-            o->items[n].f1C = 0xC;
+            o->playerCostumes[n].f10 = id1;
+            o->playerCostumes[n].f14 = id2;
+            o->playerCostumes[n].name = D_08A295A0[4];
+            o->playerCostumes[n].f4 = D_089BCF78[4].a;
+            o->playerCostumes[n].f8 = D_089BCF78[4].b;
+            o->playerCostumes[n].fC = D_089BCF78[4].c;
+            o->playerCostumes[n].f18 = y;
+            o->playerCostumes[n].f1C = 0xC;
             n++;
         } else {
             y -= 21.0f;
@@ -138,14 +124,14 @@ void MyRoom_BuildPlayerCostumes(struct Obj *o) {
         id2++;
         break;
     }
-    o->items[n].f10 = id1;
-    o->items[n].f14 = id2;
-    o->items[n].f00 = D_08A295A0[5];
-    o->items[n].f04 = D_089BCF78[5].a;
-    o->items[n].f08 = D_089BCF78[5].b;
-    o->items[n].f0C = D_089BCF78[5].c;
-    o->items[n].f18 = y;
-    o->items[n].f1C = 0xD;
+    o->playerCostumes[n].f10 = id1;
+    o->playerCostumes[n].f14 = id2;
+    o->playerCostumes[n].name = D_08A295A0[5];
+    o->playerCostumes[n].f4 = D_089BCF78[5].a;
+    o->playerCostumes[n].f8 = D_089BCF78[5].b;
+    o->playerCostumes[n].fC = D_089BCF78[5].c;
+    o->playerCostumes[n].f18 = y;
+    o->playerCostumes[n].f1C = 0xD;
     n++;
-    o->f324 = n;
+    o->playerCostumeCount = n;
 }

@@ -1,0 +1,43 @@
+#ifndef GAME_EFFECT_H
+#define GAME_EFFECT_H
+
+#include "game/vec.h"
+
+typedef struct Effect {
+    void *data;
+    void *list;
+    void *tracks;
+    float time;
+    Mat4 world;
+    Mat4 local;
+    unsigned short flags;
+    short trackIds[32];
+    unsigned char trackCount;
+    char padD3[0x1];
+    int fD4;
+    void *camera;
+    int fDC;
+    void *callback;
+    int fE4;
+    int fE8;
+    int bone;
+    void *model;
+    short fF4;
+    short fF6;
+    int fF8;
+    int fFC;
+    int f100;
+    char pad104[0x4];
+    Vec3 position;
+    Vec3 scale;
+    Vec3 rotation;
+    char pad12C[0x4];
+    Vec4 color;
+    unsigned char f140;
+    char pad141[0x1F];
+    int key;
+    int key2;
+    char pad168[0x8];
+} Effect;
+
+#endif

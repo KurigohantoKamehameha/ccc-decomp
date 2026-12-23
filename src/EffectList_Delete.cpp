@@ -1,8 +1,10 @@
+#include "game/effect.h"
+
 template<class T> struct R { T *p; R(T *q) : p(q) {} };
-struct E { char pad[0x170]; };
-struct O { E *arr; int n; int used; };
-extern "C" void Effect_Release(E *);
-extern "C" void EffectList_Delete(O *o, E *e)
+
+struct O { Effect *arr; int n; int used; };
+extern "C" void Effect_Release(Effect *);
+extern "C" void EffectList_Delete(O *o, Effect *e)
 {
     int i;
     if (o == 0 || o->arr == 0 || e == 0) return;

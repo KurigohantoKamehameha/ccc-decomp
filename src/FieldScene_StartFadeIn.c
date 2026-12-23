@@ -1,10 +1,11 @@
-typedef struct O { char p[0x1F8]; int fade; int white; } O;
+#include "game/field_scene.h"
+
 extern void ScreenFx_StartFieldFade(unsigned int, unsigned int, int);
-void FieldScene_StartFadeIn(O *o)
+void FieldScene_StartFadeIn(FieldScene *o)
 {
-    int t = o->fade;
+    int t = o->f1F8;
     if (t > 0) {
-        if (!o->white) {
+        if (!o->f1FC) {
             ScreenFx_StartFieldFade(0xFF000000, 0, t);
             return;
             return;

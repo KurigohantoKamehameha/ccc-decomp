@@ -1,13 +1,14 @@
-struct E { int key; char p[0x20]; };
-struct T { E *e; int n; };
+#include "game/effect_pack.h"
+
+struct T { EffectPack *e; int n; };
 extern "C" T D_08A2B500;
-extern "C" int EffectPack_FindEffect(E *, int);
-extern "C" int EffectPackPool_FindEffect(E **out, int *res, int k)
+extern "C" int EffectPack_FindEffect(EffectPack *, int);
+extern "C" int EffectPackPool_FindEffect(EffectPack **out, int *res, int k)
 {
     if (!out || !res) return 0;
     for (int i = 0; i < D_08A2B500.n; i++) {
-        E *e = &D_08A2B500.e[i];
-        bool used = e->key != 0;
+        EffectPack *e = &D_08A2B500.e[i];
+        bool used = e->id != 0;
         if (used) {
             *res = EffectPack_FindEffect(e, k);
             if (*res) {

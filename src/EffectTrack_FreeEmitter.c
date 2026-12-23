@@ -1,25 +1,27 @@
+#include "game/effect_track.h"
+
 typedef struct E { char p[0xDA]; short grp; char q[0xEA - 0xDC]; unsigned short busy; } E;
-typedef struct O { char p[8]; short h[32]; short pad48; unsigned char n; } O;
+
 extern E *EmitterPool_Get(int);
 extern void EmitterPool_Free(int);
 
-void EffectTrack_FreeEmitter(O *o, int idx)
+void EffectTrack_FreeEmitter(EffectTrack *o, int idx)
 {
     int last = 1;
     int i;
     for (i = 0; i < 32; i++) {
-        E *e = EmitterPool_Get(o->h[i]);
-        if (e && e->grp == o->h[idx]) {
+        E *e = EmitterPool_Get(o->emitterIds[i]);
+        if (e && e->grp == o->emitterIds[idx]) {
             if (!e->busy) {
-                EmitterPool_Free(o->h[i]);
-                o->h[i] = -1;
-                o->n--;
+                EmitterPool_Free(o->emitterIds[i]);
+                o->emitterIds[i] = -1;
+                o->f4A--;
             } else last = 0;
         }
     }
     if (last) {
-        EmitterPool_Free(o->h[idx]);
-        o->h[idx] = -1;
-        if (o->n > 0) o->n--;
+        EmitterPool_Free(o->emitterIds[idx]);
+        o->emitterIds[idx] = -1;
+        if (o->f4A > 0) o->f4A--;
     }
 }

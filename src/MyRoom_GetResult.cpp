@@ -1,2 +1,3 @@
-struct S { char pad[0x1BC]; int v; };
-extern "C" int MyRoom_GetResult(S* s){ return s->v; }
+#include "game/my_room.h"
+
+extern "C" int MyRoom_GetResult(MyRoom* s){ return s->f1BC; }

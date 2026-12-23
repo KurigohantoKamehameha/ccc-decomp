@@ -1,2 +1,3 @@
-struct S { char pad[0x2CF4]; int v; };
-extern "C" int EventRes_GetMotionStartCount(S* s){ return s->v; }
+#include "game/event_res.h"
+
+extern "C" int EventRes_GetMotionStartCount(EventRes* s){ return s->f2CF4; }

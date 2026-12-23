@@ -1,4 +1,6 @@
+#include "game/event_model.h"
+
 struct B { int x; void *p; };
-struct S { char pad[0x48]; struct B *b; int st; };
+
 extern "C" void Mob_Draw(void *, float, float, int);
-extern "C" void EventModel_Draw(struct S *s){ if (s->st == 3) Mob_Draw(s->b->p, 0.0f, 0.0f, 0); }
+extern "C" void EventModel_Draw(struct EventModel *s){ if (s->state == 3) Mob_Draw(((struct B *)s->obj)->p, 0.0f, 0.0f, 0); }

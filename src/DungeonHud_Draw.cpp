@@ -1,24 +1,25 @@
 #include "game/asset_selection.h"
 #include "game/save.h"
+#include "game/dungeon_hud.h"
 struct Layout { int f0; void *f4; };
-struct Menu { char pad[0x48]; Layout *layout; char pad4C[0x15C - 0x4C]; unsigned int flags; };
+
 extern "C" {
 extern char D_089BBD48[];
 int func_088B9E00(Layout *, const char *);
 AssetSelection func_088A3E14(void);
 void func_088BA1C8(Layout *, int, unsigned char);
 void Mob_Draw(void *, int, float, float);
-void DungeonHud_DrawCounters(Menu *);
+void DungeonHud_DrawCounters(DungeonHud *);
 void func_088A3D44(AssetSelection *, int);
-void DungeonLog_Draw(Menu *);
-void DungeonHud_DrawMessage(Menu *);
+void DungeonLog_Draw(DungeonHud *);
+void DungeonHud_DrawMessage(DungeonHud *);
 bool func_08805724();
-void DungeonHud_DrawOverlay(Menu *);
-void DungeonHud_DrawMinimap(Menu *);
-void DungeonHud_DrawFloorNumber(Menu *);
-void DungeonHud_DrawSgIcons(Menu *);
+void DungeonHud_DrawOverlay(DungeonHud *);
+void DungeonHud_DrawMinimap(DungeonHud *);
+void DungeonHud_DrawFloorNumber(DungeonHud *);
+void DungeonHud_DrawSgIcons(DungeonHud *);
 
-void DungeonHud_Draw(Menu *m)
+void DungeonHud_Draw(DungeonHud *m)
 {
     if (!(g_GameState.flags & 0x10))
         return;
@@ -27,11 +28,11 @@ void DungeonHud_Draw(Menu *m)
     if (m->flags & 0x20)
         return;
     if (!(m->flags & 4)) {
-        int idx = func_088B9E00(m->layout, D_089BBD48);
+        int idx = func_088B9E00(((Layout *)m->layout), D_089BBD48);
         AssetSelection sel;
         sel = func_088A3E14();
-        func_088BA1C8(m->layout, idx, sel.valid);
-        Mob_Draw(m->layout->f4, 0, 0.0f, 0.0f);
+        func_088BA1C8(((Layout *)m->layout), idx, sel.valid);
+        Mob_Draw(((Layout *)m->layout)->f4, 0, 0.0f, 0.0f);
         DungeonHud_DrawCounters(m);
         func_088A3D44(&sel, 2);
     }

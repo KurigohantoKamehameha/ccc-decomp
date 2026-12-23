@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-typedef struct BgField { char pad0[0x1AC]; int res; } BgField;
+#include "game/bg_field.h"
 extern char D_08A20220[1], D_08A20238[1];
 extern unsigned char D_08A2B614;
 int Area_IsDungeon(int id);
@@ -14,9 +14,9 @@ int Field_RequestResidentPak(int id)
         bg = BgField_Get();
         if (bg != 0) {
             k = 1;
-            if (bg->res == k)
+            if (bg->f1AC == k)
                 return 0;
-            bg->res = k;
+            bg->f1AC = k;
             sprintf(a, D_08A20220);
             Pak_Request(a, 0, -1, 0, 0);
         }
@@ -24,9 +24,9 @@ int Field_RequestResidentPak(int id)
         bg = BgField_Get();
         if (bg != 0) {
             k = 2;
-            if (bg->res == k)
+            if (bg->f1AC == k)
                 return 0;
-            bg->res = k;
+            bg->f1AC = k;
             sprintf(b, D_08A20238);
             Pak_Request(b, 0, -1, 0, 0);
         }

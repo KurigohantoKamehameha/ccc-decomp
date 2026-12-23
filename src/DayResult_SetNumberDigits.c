@@ -1,5 +1,7 @@
+#include "game/day_result.h"
+
 typedef struct Mob { int f0; void *parts; } Mob;
-typedef struct O { char p[0x48]; Mob *mob; } O;
+
 typedef struct E { int a; int b; } E;
 typedef struct T { char p[0x2C]; E e[8]; } T;
 extern T *D_08B64370;
@@ -9,7 +11,7 @@ int sprintf(char *, const char *, ...);
 int Mob_FindPart(void *, const char *);
 void Mob_SetPartFrame(void *, int, int);
 void Mob_SetPartImage(void *, int, int, int);
-void DayResult_SetNumberDigits(O *o)
+void DayResult_SetNumberDigits(DayResult *o)
 {
     char buf[16];
     int n = func_08805944();
@@ -20,14 +22,14 @@ void DayResult_SetNumberDigits(O *o)
         if (7 < i) i = 7;
     }
     sprintf(&buf[8], D_089BC5BC, D_08B64370->e[i].a);
-    i = Mob_FindPart(o->mob->parts, D_089BC5C4);
+    i = Mob_FindPart(((Mob *)o->mob)->parts, D_089BC5C4);
     if (i != -1) {
-        Mob_SetPartFrame(o->mob->parts, i, 0x134);
-        Mob_SetPartImage(o->mob->parts, i, 0, buf[8] + 0x133FFFE);
+        Mob_SetPartFrame(((Mob *)o->mob)->parts, i, 0x134);
+        Mob_SetPartImage(((Mob *)o->mob)->parts, i, 0, buf[8] + 0x133FFFE);
     }
-    i = Mob_FindPart(o->mob->parts, D_089BC5D4);
+    i = Mob_FindPart(((Mob *)o->mob)->parts, D_089BC5D4);
     if (i != -1) {
-        Mob_SetPartFrame(o->mob->parts, i, 0x134);
-        Mob_SetPartImage(o->mob->parts, i, 0, buf[9] + 0x133FFFE);
+        Mob_SetPartFrame(((Mob *)o->mob)->parts, i, 0x134);
+        Mob_SetPartImage(((Mob *)o->mob)->parts, i, 0, buf[9] + 0x133FFFE);
     }
 }

@@ -1,10 +1,12 @@
+#include "game/uv_anim_data.h"
+
 typedef struct Key { int t; int pad[3]; } Key;
 typedef struct Track { char pad[0x40]; int id; int n; Key *keys; } Track;
 typedef struct Anim { int pad; float rate; int n; Track *tracks; } Anim;
-typedef struct Obj { char pad[0x1C]; Anim *anim; } Obj;
-void UvAnimData_FindKeys(Obj *o, int id, Key **prev, Key **next, float t)
+
+void UvAnimData_FindKeys(UvAnimData *o, int id, Key **prev, Key **next, float t)
 {
-    Anim *a = o->anim;
+    Anim *a = o->data;
     Track *tr = 0;
     float rate = a->rate;
     Key *k;

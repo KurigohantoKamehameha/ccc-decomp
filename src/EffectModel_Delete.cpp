@@ -1,10 +1,12 @@
 #include "game/model.h"
-
+#include "game/effect_model.h"
+#include "game/uv_anim_data.h"
+#include "game/motion.h"
 extern "C" char D_08A2D050[1];
-struct ObjC { char pad00[8]; int f08; char pad0C[0xC]; void *f18; int f1C; };
-struct Obj8 { int f00; };
 
-struct Handle { int f00; struct Model *f04; struct Obj8 *f08; struct ObjC *f0C; };
+
+
+
 extern "C" {
 void UvAnimData_Dtor(void *, int);
 void Motion_Dtor(void *, int);
@@ -12,25 +14,25 @@ void Model_Dtor(void *, int);
 void *Heap_Get(int);
 void Heap_FreeOrFail(void *, void *);
 void EffectHeap_Free(void *);
-void EffectModel_Delete(struct Handle *h) {
+void EffectModel_Delete(struct EffectModel *h) {
     if (h) {
-        if (h->f0C) {
-            struct ObjC *c = h->f0C;
-            c->f18 = D_08A2D050;
-            if (c->f1C) {
-                c->f1C = 0;
-                c->f08 = 0;
+        if (((struct UvAnimData *)h->motion)) {
+            struct UvAnimData *c = ((struct UvAnimData *)h->motion);
+            c->vtable = D_08A2D050;
+            if (c->data) {
+                c->data = 0;
+                c->f8 = 0;
             }
             UvAnimData_Dtor(c, 0);
             Heap_FreeOrFail(Heap_Get(3), c);
         }
-        if (h->f08) {
-            struct Obj8 *b = h->f08;
-            if (b->f00) b->f00 = 0;
+        if (((struct Motion *)h->uvAnim)) {
+            struct Motion *b = ((struct Motion *)h->uvAnim);
+            if (b->data) b->data = 0;
             Motion_Dtor(b, 0);
             Heap_FreeOrFail(Heap_Get(3), b);
         }
-        struct Model *a = h->f04;
+        struct Model *a = ((struct Model *)h->model);
         if (a) {
             a->data = 0;
             Model_Dtor(a, 0);

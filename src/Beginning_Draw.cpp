@@ -1,4 +1,6 @@
+#include "game/beginning.h"
+
 struct B { int x; void *p; };
-struct S { char pad[0x48]; struct B *b; int st; };
+
 extern "C" void Mob_Draw(void *, float, float, int);
-extern "C" void Beginning_Draw(struct S *s){ if (s->st == 10) Mob_Draw(s->b->p, 0.0f, 0.0f, 0); }
+extern "C" void Beginning_Draw(struct Beginning *s){ if (s->state == 10) Mob_Draw(((struct B *)s->mob)->p, 0.0f, 0.0f, 0); }

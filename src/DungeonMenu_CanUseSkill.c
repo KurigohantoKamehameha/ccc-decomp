@@ -1,13 +1,13 @@
 #include "game/funcs.h"
-typedef struct { char pad[0xF0]; int selected; } State;
+#include "game/dungeon_menu.h"
 extern void *Actor_FindByKind(int);
 extern void *func_088286D4(void *, int, int);
-extern int DungeonMenu_IsSkillBlocked(State *, void *);
-extern int DungeonMenu_CanApplyEffect(State *, int, int);
-int DungeonMenu_CanUseSkill(State *s, int id)
+extern int DungeonMenu_IsSkillBlocked(DungeonMenu *, void *);
+extern int DungeonMenu_CanApplyEffect(DungeonMenu *, int, int);
+int DungeonMenu_CanUseSkill(DungeonMenu *s, int id)
 {
     void *actor = Actor_FindByKind(0);
-    int selected = s->selected;
+    int selected = s->chara;
     void *skill;
     int first, second;
     if (id >= 0)

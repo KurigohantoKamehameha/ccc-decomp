@@ -1,7 +1,8 @@
-typedef struct { char pad[0x50]; int f50; } O;
-int HuntingGet_GetMotion(O *o, int k)
+#include "game/hunting_get.h"
+
+int HuntingGet_GetMotion(HuntingGet *o, int k)
 {
-    switch (o->f50) {
+    switch (o->state) {
     case 0:
         switch (k) {
         case 0:

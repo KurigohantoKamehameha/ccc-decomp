@@ -1,17 +1,9 @@
 #include "game/save.h"
-typedef struct {
-    char pad00[0x1B0];
-    unsigned int f1B0;
-    char pad1B4[0x33C];
-    int f4F0;
-    char pad4F4[0xC0];
-    int f5B4;
-} Menu;
-
+#include "game/my_room.h"
 extern "C" {
-int MyRoom_HasFlag4A(Menu *);
-int MyRoom_HasFlag4B(Menu *);
-int MyRoom_HasFlag7D(Menu *);
+int MyRoom_HasFlag4A(MyRoom *);
+int MyRoom_HasFlag4B(MyRoom *);
+int MyRoom_HasFlag7D(MyRoom *);
 int func_088BD28C(int);
 int func_088BD49C(int);
 int func_088BD3BC(int);
@@ -56,9 +48,9 @@ static inline int GetCase3(void) {
     }
     return r;
 }
-extern "C" int MyRoom_GetItemCount(Menu *a0) {
+extern "C" int MyRoom_GetItemCount(MyRoom *a0) {
     int r = 0;
-    switch (a0->f1B0) {
+    switch (a0->mode) {
     case 0:
         r = 1;
         if (MyRoom_HasFlag4A(a0)) {
@@ -109,13 +101,13 @@ extern "C" int MyRoom_GetItemCount(Menu *a0) {
         r = 11;
         break;
     case 7:
-        r = a0->f4F0 - 1;
+        r = a0->maleItemCount - 1;
         break;
     case 8:
         r = 11;
         break;
     case 9:
-        r = a0->f5B4 - 1;
+        r = a0->femaleItemCount - 1;
         break;
     case 10:
         r = 11;

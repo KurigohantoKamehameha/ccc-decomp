@@ -1,21 +1,16 @@
 #include "game/funcs.h"
 #include "game/save.h"
-typedef struct Slot { int kind; int x; } Slot;
-typedef struct M {
-    char p0[0x2B90];
-    Slot slot[10];
-    char p2BE0[0x2CF0 - 0x2BE0];
-    int count;
-} M;
+#include "game/event_res.h"
+
 
 int func_08823EF8(int);
 void func_088147E8(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, unsigned char, int, int, unsigned char);
-void EventRes_AddActor(M *m, int kind, int a2, int a3)
+void EventRes_AddActor(EventRes *m, int kind, int a2, int a3)
 {
     int val;
     int id;
     int i;
-    if (m->count >= 10) return;
+    if (m->actorCount >= 10) return;
     switch (kind) {
     case 0x98:
         val = Var_Get(0xD);
@@ -46,14 +41,14 @@ void EventRes_AddActor(M *m, int kind, int a2, int a3)
         val = -1;
         break;
     }
-    id = m->count + 100;
+    id = m->actorCount + 100;
     for (i = 0; i < 10; i++) {
-        if (m->slot[i].kind < 0) {
-            m->slot[i].kind = kind;
-            m->slot[i].x = a3;
+        if (m->actors[i].handle < 0) {
+            m->actors[i].handle = kind;
+            m->actors[i].id = a3;
             break;
         }
     }
     func_088147E8(1, id, kind, 4, -1, func_08823EF8(kind), 1, 0, 1, 0, val, a2, -1, 0, 0, 1, 0, 0, 1);
-    m->count++;
+    m->actorCount++;
 }

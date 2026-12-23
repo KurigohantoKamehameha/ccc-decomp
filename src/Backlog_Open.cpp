@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/backlog.h"
 extern "C" {
 
 struct Log {
@@ -25,17 +25,7 @@ struct Lo {
     Lay *lay;
 };
 
-struct Obj {
-    char pad00[0x48];
-    Lo *lo;
-    int f4C;
-    char bar[0x90];
-    Log *log;
-    int fE4;
-    int mode;
-    int fEC;
-    float f0, f4, f8, fC;
-};
+
 
 extern int g_GameState;
 extern void *g_Sound;
@@ -56,10 +46,10 @@ static inline void PlaySe(int id, bool ch) {
     Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
-extern "C" void Backlog_Open(Obj *s) {
-    if (!s->log) return;
-    int n = s->log->count;
-    switch (s->mode) {
+extern "C" void Backlog_Open(Backlog *s) {
+    if (!((Log *)s->log)) return;
+    int n = ((Log *)s->log)->count;
+    switch (s->state) {
     case 1:
         if (n - 1 <= 0) return;
         break;
@@ -74,11 +64,11 @@ extern "C" void Backlog_Open(Obj *s) {
     g_GameState = 1;
     EffectSystem_SetPaused(1);
     s->fE4 = 10;
-    s->fC = 0.0f;
-    Log *log = s->log;
+    s->fFC = 0.0f;
+    Log *log = ((Log *)s->log);
     const char **lines = log->lines;
     int idx, cnt;
-    switch (s->mode) {
+    switch (s->state) {
     case 1: {
         int v = log->count;
         idx = log->total - 2;
@@ -95,29 +85,29 @@ extern "C" void Backlog_Open(Obj *s) {
         break;
     }
     for (int i = 0; i < cnt; i++, idx--) {
-        const char **p = &lines[idx & (s->log->cap - 1)];
+        const char **p = &lines[idx & (((Log *)s->log)->cap - 1)];
         if (*p) {
             int lc = 0;
             int len;
             len = Text_Parse(*p, -1, -1, -1, -1, 0, &lc, 0, 0, &len, 10);
             Text_Expand(*p, TextBuf_Reserve(len + 1), len + 1);
-            s->fC += lc;
+            s->fFC += lc;
         } else {
-            s->fC += 1.0f;
+            s->fFC += 1.0f;
         }
     }
     float u = 0.0f, h, z;
-    float t = s->fC;
+    float t = s->fFC;
     if (t <= 9.0f) {
         z = 0.0f;
         u = z + 1.0f;
-        s->fC = z;
+        s->fFC = z;
         h = t;
         h *= 24.0f;
     } else {
         z = t - 9.0f;
         u = z + 1.0f;
-        s->fC = z;
+        s->fFC = z;
         h = 9.0f;
         h *= 24.0f;
     }
@@ -129,15 +119,15 @@ extern "C" void Backlog_Open(Obj *s) {
     func_0889CDDC(s->bar, 0xD);
     func_0889CD2C(s->bar, pp);
     func_0889CCB0(s->bar);
-    s->fC *= 24.0f;
-    s->f4 = h;
-    s->f0 = 16.0f;
-    s->f8 = 0.0f;
-    if (s->fC <= 9.0f) {
-        s->lo->lay->res->f780 |= 4;
+    s->fFC *= 24.0f;
+    s->scroll = h;
+    s->fF0 = 16.0f;
+    s->scrollOffset = 0.0f;
+    if (s->fFC <= 9.0f) {
+        ((Lo *)s->mob)->lay->res->f780 |= 4;
     } else {
-        s->lo->lay->res->f780 &= ~4;
+        ((Lo *)s->mob)->lay->res->f780 &= ~4;
     }
-    s->lo->lay->res->f960 |= 4;
+    ((Lo *)s->mob)->lay->res->f960 |= 4;
     PlaySe(0, false);
 }
