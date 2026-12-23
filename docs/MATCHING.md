@@ -901,6 +901,11 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   and the pointer derived from it twice (`Sub *s = 0; s = f();`). Then a load written after the stores can still be
   scheduled before them (`func_08949918`).
 
+- Naming a hoisted constant (`scaleU = 1.0f / 480.0f;`) gives it the instruction number of that assignment, usually
+  without changing the code. The first scheduling pass adds about 2 points per instruction number, so two such
+  constants placed between two statements delay the second one. In `func_08951758` that let the hoisted `-spd` be
+  scheduled first and take `f12`, which put `-8.0f` in `f13` as in the target. `-tt19,2048` traces the scores.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
