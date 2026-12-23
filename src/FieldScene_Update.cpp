@@ -75,7 +75,7 @@ void FieldObj_DeleteByFlags(int);
 void DungeonHud_ClearLog(void);
 void *func_088939A8(void);
 void func_08893A0C(void *);
-void func_0884C75C(void *);
+void Battle_New(void *);
 void FieldScene_SetEnabled(Field *, int, int);
 void func_08967CB0(Field *);
 void RenderTask_UpdateAll(void *);
@@ -183,7 +183,7 @@ void FieldScene_Update(Field *s) {
                 FieldObj_DeleteByFlags(v);
                 DungeonHud_ClearLog();
                 func_08893A0C(func_088939A8());
-                func_0884C75C(s->f160);
+                Battle_New(s->f160);
                 FieldScene_SetEnabled(s, 0, 1);
                 return;
             }

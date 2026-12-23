@@ -13,7 +13,7 @@ struct Task {
 };
 
 extern unsigned short D_08A1FA48;
-void func_0883BEE4(void);
+void EffectBone_MoveParticles(void);
 void FieldEffect_Add(void);
 void FieldEffect_UpdateMode3(void);
 void FieldEffect_UpdateMode4(void);
@@ -40,7 +40,7 @@ struct Task *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0) {
         switch (p3) {
         case 2:
             t->fF6 |= D_08A1FA48;
-            t->fDC = (void *)func_0883BEE4;
+            t->fDC = (void *)EffectBone_MoveParticles;
             t->fE4 = 0;
             break;
         case 3:

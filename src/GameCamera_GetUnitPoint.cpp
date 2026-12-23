@@ -27,12 +27,12 @@ struct UnitList { BattleUnit *list[4]; BattleUnit *Get(int i) { return Pick((Bat
 struct Cam { char p00[0x48]; int f48; char p4C[0x2E4]; Vec3A f330, f340; char p350[0xB0]; Vec3A f400; int f410; char p414[0x7C]; Vec3A f490, f4A0, f4B0, f4C0; int f4D0, f4D4, f4D8; 
 void PutAt(Vec3A *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
 extern "C" {
-void func_0884106C(BattleUnitView *, Vec3A *);
+void BattleUnit_GetForward(BattleUnitView *, Vec3A *);
 }
 struct IMat { int m[16]; };
 struct Rows { float m[12]; float px, py, pz, pw; } __attribute__((aligned(16)));
 union Mat { IMat i; Rows r; };
-extern "C" { extern IMat g_IdentityMatrix; int Chara_GetKind(Actor *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void func_0884D960(Battle *, Vec3A *, Vec3A *); void Vec3_RotateY(Vec3A *, const Vec3A *, float); }
+extern "C" { extern IMat g_IdentityMatrix; int Chara_GetKind(Actor *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void Battle_GetAxis(Battle *, Vec3A *, Vec3A *); void Vec3_RotateY(Vec3A *, const Vec3A *, float); }
 inline void operator+=(Vec3A &a, const Vec3A &b) { Vec3A n; Vec3A *p = &n; Add(n, a, b); a = n; }
 inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z) { t.x = x; t.y = y; t.z = z; o = t; }
 extern "C" void GameCamera_GetUnitPoint(Cam *o, int who, int kind, Vec3A *out, float x, float y, float z)
@@ -47,7 +47,7 @@ extern "C" void GameCamera_GetUnitPoint(Cam *o, int who, int kind, Vec3A *out, f
     Mat m;
     Vec3A t, s;
     Vec3A bside;
-    func_0884106C(a, &dir);
+    BattleUnit_GetForward(a, &dir);
     Nrm(n, dir);
     m.i = g_IdentityMatrix;
     Vec3A *pn = &n;
@@ -74,7 +74,7 @@ extern "C" void GameCamera_GetUnitPoint(Cam *o, int who, int kind, Vec3A *out, f
         } break;
     case 3:
         { pt = &t;         {
-            func_0884D960(mb, pt, out); n = t;
+            Battle_GetAxis(mb, pt, out); n = t;
         }
         } break;
     case 4:

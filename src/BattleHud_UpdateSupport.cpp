@@ -1,0 +1,288 @@
+#include "game/battle.h"
+#include "game/vec.h"
+#include "game/layout.h"
+struct Color4 { unsigned char a, b, c, d; };
+struct BarData { int a, b, c, d; float e, f, g, h, i, j; int k, l, m, n, o; union { int p; Color4 q; }; };
+extern "C" void func_0889C980(void *, int);
+extern "C" void func_0889CE90(BarData *, const BarData *);
+
+struct S { char p0[0x60]; Layout l60; char pC0[0x734]; int f7F4, f7F8[3], f804[3], f810; char p814[0x10C]; Layout l920; BarData bar; char p9C0[0x50]; BarData bars[3]; };
+
+struct Item { int f0, f4; };
+extern "C" void BattleHud_OpenCmdPanel(BattleHud *, int, int, int, int);
+struct BattleView : Battle {
+    void Act(int t, int a, int b, int c) { int k = actionIdx; side[0].supportKind = t; side[0].f100 = a; side[0].f104 = b; side[0].supportSkill = c; side[0].supportAction = k; }
+    void Add(int v) { side[0].f50 += v; }
+    void SetF(int i, bool v) { side[0].f42[i] = v; }
+    void SetG(unsigned int i, bool v) { side[0].f42[i] = v; }
+    void Push(int kind, bool over) { ((unsigned char *)this)[actionIdx + 0x146] = over; side[0].cmd[actionIdx] = kind; if (++actionIdx >= 6) { actionIdx = 6; side[0].f48 = 0; BattleHud_OpenCmdPanel(hud, 2, 1, 0, 1); } }
+};
+struct Btn { int state, pressed; };
+struct Pad { char p0[0x10]; Btn btn[16]; };
+extern "C" {
+extern void *g_Sound; extern Pad g_Pad; extern float D_08A286A8;
+extern unsigned char D_08A2868C; struct G1 { unsigned char on; void Set() { on = 1; } void SetB(bool b) { on = b; } }; extern G1 D_08A286B0;
+extern const char D_089B2010[1], D_089B201C[1];
+ int Layout_IsMotionStop(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void Pad_Clear(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
+void Layout_SetPartOffset(Layout *, int, Vec2A *); int BattleHud_CountSupport(int); void func_0889CAA4(BarData *, float, float, int, int, float, int, int); void func_0889CDE4(BarData *, const BarData *);
+int Chara_GetSkill(int, int, int, int); int Skill_GetMpCost(int, int, bool); short SkillData_Get04(int); int Battle_CanUseHougu(int); int Battle_GetCmdMpCost(BattleView *, int, int); int BattleCmd_IsHougu(int); int BattleUnit_Mp(int); int func_0885605C(int); void BattleHud_OpenCmdPanel(BattleHud *, int, int, int, int);
+int Master_GetEquipSkill(int, int, int); int Skill_TryPayMp(int, int, bool); int Skill_IsBlocked(int); int Flag_Get(int); Item *Item_GetOwnedInCategory(int, int, int *); void BattleHud_UpdateListCursor(int, int *, int *); int Battle_CountUnitSkills(int);
+void func_0889CCB0(BarData *); void func_0889CCF4(BarData *, int); void func_0889CCA4(BarData *); void func_0889CCBC(BarData *, int); void BattleHud_OpenSupport(S *, bool); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_Update(Layout *); void MenuIndicator_Update(Layout *); void func_0889CC00(BarData *);
+}
+inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
+inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
+inline BattleUnit *At(BattleUnit **p, int i) { return p[i]; }
+inline int AtI(int *p, int i) { return p[i]; }
+inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
+extern "C" void BattleHud_UpdateSupport(S *s)
+{
+    D_08A286A8 = 0.0f;
+    int n = s->f7F4;
+    if (s->l60.motion == 6)
+    {
+        if (Layout_IsMotionStop(&s->l60))
+        {
+            if (Hit(9))
+            {
+                Layout_PlayMotion(&s->l60, 7, 1, 0);
+                Pad_Clear(&g_Pad);
+                Play(5, true);
+            }
+            else
+                if (Hit(5) || Hit(6) || Hit(4) || Hit(2))
+                {
+                    BarData *old = &s->bars[n];
+                    if (Hit(5) || Hit(4))
+                    {
+                        if (--s->f7F4 < 0)
+                            s->f7F4 = 2;
+                    }
+                    else
+                        if (Hit(6) || Hit(2))
+                        {
+                            if (++s->f7F4 >= 3)
+                                s->f7F4 = 0;
+                        }
+                    D_08A2868C = 0;
+                    Play(15, false);
+                    Vec2A p;
+                    p.x = 0.0f;
+                    p.y = s->f804[s->f7F4] * 21;
+                    Layout_SetPartOffset(&s->l60, 2, &p);
+                    if (!s->bars[s->f7F4].q.b)
+                    {
+                        BarData t, r;
+                        func_0889CE90(&r, &s->bar);
+                        t = r;
+                        *old = t;
+                        func_0889C980(&t, 2);
+                        int c = BattleHud_CountSupport(s->f7F4);
+                        func_0889CAA4(&s->bar, 126.0f, c * 21, 0xFF92C928, 0xFF293E00, c, 0, 14);
+                    }
+                    else
+                    {
+                        BarData t, r;
+                        func_0889CE90(&r, &s->bar);
+                        t = r;
+                        *old = t;
+                        func_0889C980(&t, 2);
+                        func_0889CDE4(&s->bar, &s->bars[s->f7F4]);
+                    }
+                }
+                else
+                    if (Hit(8))
+                    {
+                        bool err = false, ok = false;
+                        if (BattleHud_CountSupport(s->f7F4) > 0)
+                        {
+                            bool done = false;
+                            if (s->f7F4 == 0)
+                            {
+                                BattleView *b = ((BattleView *)Battle_Get());
+                                if (b)
+                                {
+                                    BattleUnit *u = At(b->units, 0);
+                                    int id = Chara_GetSkill((int)u->actor, s->f810, 1, 0);
+                                    if (s->f7F8[s->f7F4] != -1 && id != -1)
+                                    {
+                                        bool over = false;
+                                        int cost = Skill_GetMpCost(id, (int)u->actor, false);
+                                        int can = 1;
+                                        if (SkillData_Get04(id) == 3)
+                                            can = Battle_CanUseHougu(0);
+                                        if (can)
+                                        {
+                                            b->Add(-Battle_GetCmdMpCost(b, 0, b->actionIdx));
+                                            if (BattleCmd_IsHougu(AtI(b->side[0].cmd, b->actionIdx)) && b->side[0].fB8 > 0)
+                                                b->side[0].fB8--;
+                                        }
+                                        if (BattleUnit_Mp(0) - cost < 0)
+                                        {
+                                            cost = 0;
+                                            over = true;
+                                        }
+                                        if (can)
+                                        {
+                                            int kind = 0x20;
+                                            if (SkillData_Get04(id) != 3)
+                                                kind = func_0885605C(s->f810);
+                                            b->Push(kind, over);
+                                            done = true;
+                                            b->Add(cost);
+                                            D_08A286B0.on = 1;
+                                            ok = true;
+                                            if (SkillData_Get04(id) == 3)
+                                                b->side[0].fB8++;
+                                        }
+                                        else
+                                        {
+                                            err = true;
+                                        }
+                                    }
+                                }
+                            }
+                            else
+                                if (s->f7F4 == 1)
+                                {
+                                    BattleView *b = ((BattleView *)Battle_Get());
+                                    if (b)
+                                    {
+                                        BattleUnit *u = At(b->units, 2);
+                                        if (u)
+                                        {
+                                            int id = Master_GetEquipSkill((int)u->actor, s->f7F8[s->f7F4], 0);
+                                            if (id != -1 && Skill_TryPayMp(id, (int)u->actor, false) && !Skill_IsBlocked(id))
+                                            {
+                                                b->Act(1, -1, -1, id);
+                                                done = true;
+                                                ok = true;
+                                            }
+                                            else
+                                            {
+                                                err = true;
+                                            }
+                                        }
+                                    }
+                                }
+                                else
+                                    if (s->f7F4 == 2)
+                                    {
+                                        if (Flag_Get(0x42))
+                                        {
+                                            err = true;
+                                        }
+                                        else
+                                        {
+                                            Item *it = Item_GetOwnedInCategory(s->f7F8[s->f7F4], 0, 0);
+                                            if (it)
+                                            {
+                                                BattleView *b = ((BattleView *)Battle_Get());
+                                                if (b)
+                                                    b->Act(0, it->f0, it->f4, -1);
+                                                done = true;
+                                                ok = true;
+                                            }
+                                        }
+                                    }
+                            if (done)
+                            {
+                                Layout_PlayMotion(&s->l60, 7, 1, 0);
+                                Pad_Clear(&g_Pad);
+                            }
+                        }
+                        else
+                        {
+                            err = true;
+                        }
+                        if (ok)
+                            Play(3, true);
+                        else
+                            if (err)
+                                Play(7, true);
+                    }
+                    else
+                    {
+                        int old = s->f7F8[s->f7F4];
+                        BattleHud_UpdateListCursor(s->f7F4, &s->f7F8[s->f7F4], &s->f804[s->f7F4]);
+                        if (s->f7F4 == 0)
+                        {
+                            int rows = Clamp(Battle_CountUnitSkills(0), 0, 6);
+                            unsigned int bj = 0;
+                            BattleUnit *u = 0;
+                            BattleView *b = ((BattleView *)Battle_Get());
+                            if (b)
+                                u = At(b->units, 0);
+                            const int act = u ? (int)u->actor : 0;
+                            for (int i = 0; i < rows; bj++)
+                            {
+                                int top = s->f7F8[s->f7F4] - s->f804[s->f7F4];
+                                int id = -1;
+                                if (act)
+                                    id = Chara_GetSkill(act, top + bj, 1, 0);
+                                if (id != -1)
+                                {
+                                    if (s->f804[s->f7F4] == i)
+                                    {
+                                        s->f810 = top + bj;
+                                        break;
+                                    }
+                                    i += 1;
+                                }
+                            }
+                        }
+                        int last = BattleHud_CountSupport(s->f7F4) - 1;
+                        int cur = s->f7F8[s->f7F4];
+                        if (cur != old)
+                        {
+                            if (old < cur)
+                            {
+                                if (cur == last)
+                                    func_0889CCB0(&s->bar);
+                                else
+                                    func_0889CCF4(&s->bar, 1);
+                            }
+                            else
+                                if (cur == 0)
+                                    func_0889CCA4(&s->bar);
+                                else
+                                    func_0889CCBC(&s->bar, 1);
+                        }
+                    }
+        }
+    }
+    else
+        if (s->l60.motion == 7)
+        {
+            if (Layout_IsMotionStop(&s->l60))
+            {
+                BattleHud_OpenSupport(s, false);
+                for (int i = 0; i < 3; i++)
+                    s->bars[i].q.b = 0;
+            }
+        }
+    if (BattleHud_CountSupport(s->f7F4) > 0)
+    {
+        Vec2A p;
+        p.x = 0.0f;
+        p.y = s->f804[s->f7F4] * 21;
+        Layout_SetPartOffset(&s->l60, 2, &p);
+    }
+    int ia = 0x1F40072;
+    int ib = 0x1F400BA;
+    if (s->f7F4 == 0)
+    {
+        ia = 0x1F40070;
+        ib = 0x1F400B8;
+    }
+    else
+        if (s->f7F4 == 1)
+        {
+            ia = 0x1F40071;
+            ib = 0x1F400B9;
+        }
+    Layout_SetPartNamed(&s->l60, D_089B2010, ia);
+    Layout_SetPartNamed(&s->l60, D_089B201C, ib);
+    Layout_Update(&s->l60);
+    MenuIndicator_Update(&s->l920);
+    func_0889CC00(&s->bar);
+}

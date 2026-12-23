@@ -1,3 +1,0 @@
-#include "game/unit_events.h"
-
-extern "C" void func_088697D8(BattleUnit *s, int a, int b, int c){ if (a < 0) return; UnitEvent1218 it; it.frame = a; it.b = b; it.cond = c; s->events1218.push_back(it); }

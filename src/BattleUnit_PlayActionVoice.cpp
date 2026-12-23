@@ -1,0 +1,51 @@
+#include "game/battle.h"
+
+extern "C" int rand(void);
+struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
+extern "C" {
+
+int Story_IsEarly(void); int Flag_Get(int); int Chara_GetHp(struct Actor *); int Chara_GetMaxHp(struct Actor *);
+float BattleUnit_GetHpPercent(const float &, const float &); int CharaSound_PlaySe(int, int, int, int, int);
+inline BattleSide *Sd(Battle *b, int i) { BattleSide *p = b->side; return &p[i]; }
+int BattleUnit_PlayActionVoice(BattleUnit *u, int mode)
+{
+    int k = u->kind;
+    int res = -1, id = res; bool sv = k == 0x11 || k == 0x12 || k == 0x13 || k == 0x14;
+    int alt = Story_IsEarly();
+    if (sv && Flag_Get(0x41)) return res;
+    Rng r;
+    switch (mode) {
+    case 0: if (sv) { int t[3] = { 0, 1, 2 }; int n = 3; id = t[r.next() % n]; } else id = 0; break;
+    case 1: id = 3; break;
+    case 2: id = 4; break;
+    case 3: if (sv) id = alt ? 5 : 6; else id = 5; break;
+    case 12: if (sv) id = alt ? 0x27 : 0x28; break;
+    case 4: if (sv) { int t[2] = { 7, 8 }; int n = 2; id = t[r.next() % n]; } else id = 7; break;
+    case 13: if (sv) id = 9; break;
+    case 5: if (sv) { int t[5] = { 0, 1, 2, 10, 11 }; int n = 5; id = t[r.next() % n]; } else { int t[2] = { 10, 0 }; int n = 2; id = t[r.next() % n]; } break;
+    case 14: if (sv) id = 0xC; break;
+    case 6: if (sv) { int t[3] = { 13, 14, 15 }; int n = 3; id = t[r.next() % n]; } else id = 13; break;
+    case 7: {
+        bool low = false;
+        Battle *b = Battle_Get();
+        if (b && u->side < 2) {
+            if (u->side < 2) {
+                int hp = Sd(b, u->side)->fF4;
+                int cur = Chara_GetHp(u->actor);
+                if (cur < hp) {
+                    int max = Chara_GetMaxHp(u->actor);
+                    float p = BattleUnit_GetHpPercent((float)(hp - cur), (float)max);
+                    if (sv && p >= 25.0f) low = true; else if (!sv && p >= 5.0f) low = true;
+                }
+            } else low = false;
+        }
+        if (low) id = 0x13;
+        else if (sv) { int t[3] = { 16, 17, 18 }; int n = 3; id = t[r.next() % n]; }
+        else { int t[2] = { 16, 17 }; int n = 2; id = t[r.next() % n]; }
+        break;
+    }
+    }
+    if (id != -1) res = CharaSound_PlaySe(u->kind, id, 0, 0x7F, 0x40);
+    return res;
+}
+}

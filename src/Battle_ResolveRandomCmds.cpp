@@ -6,7 +6,7 @@ extern "C" {
 
 
 
-int BattleCmd_PickRandom(int, int); int func_0884B8CC(int); int Chara_PickSkillCmd(int, int);
+int BattleCmd_PickRandom(int, int); int BattleCmd_IsSkill(int); int Chara_PickSkillCmd(int, int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 void Battle_ResolveRandomCmds(Battle *b, int idx)
 {
@@ -30,7 +30,7 @@ void Battle_ResolveRandomCmds(Battle *b, int idx)
             b->side[idx].cmd[i] = BattleCmd_PickRandom(0, 0);
         else if (c == 0x14) {
             int r;
-            if (i == 0 || func_0884B8CC(b->side[idx].cmd[i - 1]))
+            if (i == 0 || BattleCmd_IsSkill(b->side[idx].cmd[i - 1]))
                 r = BattleCmd_PickRandom(0, 0);
             else
                 r = BattleCmd_PickRandom(1, b->side[idx].cmd[i - 1]);
@@ -55,7 +55,7 @@ void Battle_ResolveRandomCmds(Battle *b, int idx)
                 r = true;
             else if (p == 6 || p == 9 || p == 0xF || p == 0x12 || p == 0xC)
                 r = true;
-            else if (func_0884B8CC(p))
+            else if (BattleCmd_IsSkill(p))
                 r = true;
             else {
                 r = false;

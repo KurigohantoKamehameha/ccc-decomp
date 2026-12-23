@@ -3,7 +3,7 @@
 extern "C" {
 
 struct Field { char p[0x50]; int id; };
-int func_0883CCC4(void);
+int BattleEffect_GetFieldId(void);
 Field *Field_Get(void);
 int Area_GetColor(int);
 int func_08996A84(void);
@@ -24,7 +24,7 @@ void Actor_DrawBlobShadow(Actor *a, int state, float y)
 {
     int color = 0xFF502800;
     int id = -1;
-    int x = func_0883CCC4();
+    int x = BattleEffect_GetFieldId();
     if (x >= 0)
         id = x;
     else {

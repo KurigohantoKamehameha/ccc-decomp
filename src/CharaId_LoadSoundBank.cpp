@@ -1,0 +1,4 @@
+#include "game/funcs.h"
+extern "C" int g_Sound;
+extern "C" int CharaId_GetSoundBank();
+extern "C" int CharaId_LoadSoundBank(void){ int ret = 0x0; int r0 = CharaId_GetSoundBank(); if (!(r0 == -1)) { Sound_LoadBank(g_Sound, r0, g_Sound); ret = 0x1; } return ret; }

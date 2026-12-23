@@ -1,9 +1,9 @@
 #include "game/battle_hud.h"
 
 int FileBuf_Ctor();
-int func_08856818();
-int func_08856860();
-int func_0885B2B8();
+int HudHelp_Ctor();
+int HudText_Ctor();
+int BattleHud_LoadFiles();
 int func_08873C34();
 int Layout_Ctor();
 int func_0889C924();
@@ -32,8 +32,8 @@ struct BattleHud *BattleHud_Init(struct BattleHud *hud)
   FadeRect_Ctor(hud->f5B0,0xc0000000,2,0,0);
   func_08873C34(hud->f5E0);
   FileBuf_Ctor(hud->f710);
-  func_08856818(&hud->f720);
-  func_08856860(&hud->f730);
+  HudHelp_Ctor(&hud->f720);
+  HudText_Ctor(&hud->f730);
   hud->f858 = 0;
   hud->f854 = 0;
   hud->f848 = 0;
@@ -44,6 +44,6 @@ struct BattleHud *BattleHud_Init(struct BattleHud *hud)
   Layout_Ctor(&hud->l920);
   func_0889C9AC(hud->f980);
   __vec_new(hud->fA10,3,0x40,func_0889C924);
-  func_0885B2B8(hud);
+  BattleHud_LoadFiles(hud);
   return hud;
 }

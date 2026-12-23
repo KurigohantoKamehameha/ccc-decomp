@@ -8,20 +8,20 @@ struct Hud;
 
 extern void *g_Sound;
 int Sound_IsStreamPlaying(void *, int);
-int func_088423E0(BattleUnit *);
+int BattleUnit_IsActionDone(BattleUnit *);
 int Chara_GetMaxHp(int);
-void func_08857678(Hud *, int, int, int, int, int, int, int);
+void BattleHud_ShowRecovery(Hud *, int, int, int, int, int, int, int);
 void Chara_SetHp(int, int);
-void func_08841760(BattleUnit *, int);
-void func_08842A90(BattleUnit *, Hit);
+void BattleUnit_StartAction(BattleUnit *, int);
+void BattleUnit_StartHitEffect(BattleUnit *, Hit);
 int Battle_HasSupportAction(Battle *);
-void func_0883B434(Battle *);
+void Battle_StartSupportAction(Battle *);
 void func_08837CE0(Battle *);
 int func_08838AF4(Battle *);
 void func_08838AFC(Battle *);
 int func_08838304(Battle *);
 void func_08838358(Battle *);
-int func_0883B864(Battle *);
+int Battle_NextAction(Battle *);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 int Battle_UpdateRevive(Battle *b)
 {
@@ -36,10 +36,10 @@ int Battle_UpdateRevive(Battle *b)
             if (has) {
                 BattleUnit *u = At(b->units, i);
                 if (u->state == 6 && b->f3D4[i]) {
-                    if (func_088423E0(u)) {
-                        func_08841760(u, 7);
+                    if (BattleUnit_IsActionDone(u)) {
+                        BattleUnit_StartAction(u, 7);
                         int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * b->f3D8[i]) / 100.0f);
-                        func_08857678(((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
+                        BattleHud_ShowRecovery(((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
                         Chara_SetHp(((int)u->actor), dmg);
                         Hit hit;
                         int act = 0;
@@ -47,7 +47,7 @@ int Battle_UpdateRevive(Battle *b)
                             act = 4;
                         hit.fC = act;
                         hit.f10 = 0x103401E;
-                        func_08842A90(u, hit);
+                        BattleUnit_StartHitEffect(u, hit);
                     }
                 } else if (u->state != 7)
                     n++;
@@ -61,7 +61,7 @@ int Battle_UpdateRevive(Battle *b)
         b->f3D4[0] = 0;
         if (Battle_HasSupportAction(b)) {
             b->f32C |= 8;
-            func_0883B434(b);
+            Battle_StartSupportAction(b);
         } else if (b->f378 != -1)
             func_08837CE0(b);
         else if (func_08838AF4(b)) {
@@ -74,7 +74,7 @@ int Battle_UpdateRevive(Battle *b)
             b->f32C &= ~0x100;
             b->f32C |= 1;
         } else
-            res = func_0883B864(b);
+            res = Battle_NextAction(b);
     }
     return res;
 }

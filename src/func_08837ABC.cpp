@@ -1,7 +1,7 @@
 #include "game/battle.h"
 
 extern "C" int D_08A28464;
-extern "C" void func_0886CF18(BattleUnit *);
+extern "C" void BattleUnit_ShowTickResult(BattleUnit *);
 
 extern "C" int func_08837ABC(Battle *battle)
 {
@@ -11,7 +11,7 @@ extern "C" int func_08837ABC(Battle *battle)
         BattleUnit **slots = battle->units;
         do {
             if (index < 0 || !inRange ? 0 : *slots) {
-                func_0886CF18(index < 0 || !inRange ? 0 : *slots);
+                BattleUnit_ShowTickResult(index < 0 || !inRange ? 0 : *slots);
             }
             ++index;
             ++slots;

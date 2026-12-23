@@ -10,17 +10,17 @@ struct LocalPad { char p0[0x44]; int f44; char p48[0xC]; int f54; char p58[0xC];
 extern LocalPad g_Pad;
 extern void *g_Sound;
 extern int D_08A28450[1];
-int func_088504DC(Battle *);
-int func_088504F0(Battle *);
-int func_0884B8B4(int);
-int func_0884B8A8(int);
-int func_0884B8C0(int);
-int func_0884B8F4(int);
-int func_0884B8E0(int);
-void func_088504D0(Battle *, void *);
-void func_088504E4(Battle *, int);
+int Battle_IsCmdRolling(Battle *);
+int Battle_StepCmdRollTimer(Battle *);
+int BattleCmd_IsBreak(int);
+int BattleCmd_IsAttack(int);
+int BattleCmd_IsGuard(int);
+int BattleCmd_IsNone(int);
+int BattleCmd_IsHougu(int);
+void Battle_SetCmdRolling(Battle *, void *);
+void Battle_StartCmdRollTimer(Battle *, int);
 void BattleCmd_ChangeByInput(int *, BattleHud *);
-void func_08856E4C(BattleHud *, int);
+void BattleHud_OpenSupport(BattleHud *, int);
 void Pad_Clear(LocalPad *);
 int Battle_GetCmdMpCost(Battle *, int, int);
 void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
@@ -32,27 +32,27 @@ int func_08836730(Battle *b, int side, int *act, int idx)
     int r = 0;
     int used = 0;
     int back = 0;
-    if (func_088504DC(b)) {
-        if (func_088504F0(b)) {
+    if (Battle_IsCmdRolling(b)) {
+        if (Battle_StepCmdRollTimer(b)) {
             int o = side == 0;
             int pick = 0;
             if (!b->side[o].used[idx]) {
                 int c = b->side[o].cmd[idx];
-                if (func_0884B8B4(c)) { used = 1; *act = 1; }
-                else if (func_0884B8A8(c)) { used = 1; *act = 3; }
-                else if (func_0884B8C0(c)) { used = 1; *act = 2; }
-                else if (func_0884B8F4(c)) { used = 1; *act = 2; }
+                if (BattleCmd_IsBreak(c)) { used = 1; *act = 1; }
+                else if (BattleCmd_IsAttack(c)) { used = 1; *act = 3; }
+                else if (BattleCmd_IsGuard(c)) { used = 1; *act = 2; }
+                else if (BattleCmd_IsNone(c)) { used = 1; *act = 2; }
                 else pick = 1;
             } else { pick = 1; used = pick; }
             if (pick) { Rng g; unsigned short k = g.next() % 3u; *act = D_08A28450[k]; }
-            if (idx == 5) func_088504D0(b, 0);
+            if (idx == 5) Battle_SetCmdRolling(b, 0);
             r = 1;
         }
     } else {
         BattleCmd_ChangeByInput(&b->side[side].f48, ((BattleHud *)b->hud));
         if (Trig(g_Pad.f44)) {
-            func_088504D0(b, (void *)1);
-            func_088504E4(b, 2);
+            Battle_SetCmdRolling(b, (void *)1);
+            Battle_StartCmdRollTimer(b, 2);
             back = 1;
         } else if (Trig(g_Pad.f54)) {
             switch (b->side[side].f48) {
@@ -62,7 +62,7 @@ int func_08836730(Battle *b, int side, int *act, int idx)
             default: if (*act) r = 1; break;
             }
         } else if (Trig(g_Pad.f64)) {
-            { int v = (((BattleHud *)b->hud)->f7EC & 1) ^ 1; func_08856E4C(((BattleHud *)b->hud), v != 0); }
+            { int v = (((BattleHud *)b->hud)->f7EC & 1) ^ 1; BattleHud_OpenSupport(((BattleHud *)b->hud), v != 0); }
             b->side[side].f48 = 0;
             Pad_Clear(&g_Pad);
             Play(0, true);
@@ -73,7 +73,7 @@ int func_08836730(Battle *b, int side, int *act, int idx)
     if (used) {
         int v = Battle_GetCmdMpCost(b, side, idx);
         AddMp(g_Battle, side, -v);
-        if (func_0884B8E0(b->side[side].cmd[idx])) {
+        if (BattleCmd_IsHougu(b->side[side].cmd[idx])) {
             if (b->side[0].fB8 > 0) b->side[0].fB8--;
         }
     }

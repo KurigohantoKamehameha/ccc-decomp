@@ -7,7 +7,7 @@ struct BattleUnitView : BattleUnit {
 };
 struct W4 { int v; };
 struct Bt { char pad0[0xA8]; W4 fA8; char padAC[0x4]; };
-extern "C" { float Chara_GetHpPercent(Actor *); int Chara_GetKind(Actor *); unsigned char func_0884BDB4(void); int rand(void); void Battle_PlayVoice(Battle *, int, int); int func_0884C23C(void); int func_0884BC48(int); int func_0884C1AC(void); int func_0884C048(int); int Actor_CompareLevel(Actor *, Actor *);  int Flag_Get(int); void Sound_PlayVoice(void *, int, int, int, int, int); int func_08821E40(int); int Battle_GetInfoRank(Battle *, int, int, int); void func_08849554(BattleUnitView *, int, int); extern void *g_Sound; }
+extern "C" { float Chara_GetHpPercent(Actor *); int Chara_GetKind(Actor *); unsigned char Story_IsEarly(void); int rand(void); void Battle_PlayVoice(Battle *, int, int); int Battle_IsHouguComing(void); int Battle_HadHouguCmd(int); int Battle_IsHouguForeseen(void); int Battle_CanUnitUseHougu(int); int Actor_CompareLevel(Actor *, Actor *);  int Flag_Get(int); void Sound_PlayVoice(void *, int, int, int, int, int); int func_08821E40(int); int Battle_GetInfoRank(Battle *, int, int, int); void BattleUnit_PlayVoice(BattleUnitView *, int, int); extern void *g_Sound; }
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline int Is4(int id) { if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14) return 1; return 0; }
 inline unsigned char Is5(int id) { int r = 0; if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14 || id == 0x26) r = 1; return r; }
@@ -35,7 +35,7 @@ extern "C" void func_08835A14(Battle *s)
         }
     }
     unsigned char pl = Is5(ids[0]);
-    unsigned char bd = func_0884BDB4();
+    unsigned char bd = Story_IsEarly();
     bool has = l.u[1]->f8 != 0;
     int half = 0;
     Rn g;
@@ -64,18 +64,18 @@ extern "C" void func_08835A14(Battle *s)
     } else if (half) {
         who = (BattleUnitView *)l.u[0];
         v = 0x33;
-    } else if (func_0884C23C()) {
+    } else if (Battle_IsHouguComing()) {
         who = (BattleUnitView *)l.u[1];
         v = 0x20;
-    } else if (func_0884BC48(1)) {
+    } else if (Battle_HadHouguCmd(1)) {
         who = (BattleUnitView *)l.u[1];
         v = 0x1F;
         s->f328 |= 0x10;
-    } else if (func_0884C1AC() && !(s->f328 & 4)) {
+    } else if (Battle_IsHouguForeseen() && !(s->f328 & 4)) {
         who = (BattleUnitView *)l.u[0];
         v = 0x10;
         s->f328 |= 4;
-    } else if (func_0884C048(0) && !(s->f328 & 8)) {
+    } else if (Battle_CanUnitUseHougu(0) && !(s->f328 & 8)) {
         who = (BattleUnitView *)l.u[0];
         v = 0x11;
         s->f328 |= 8;
@@ -365,6 +365,6 @@ extern "C" void func_08835A14(Battle *s)
     if (who && v != -1) {
         if (Is4(who->kind) && Flag_Get(0x41))
             return;
-        func_08849554(who, v, arg);
+        BattleUnit_PlayVoice(who, v, arg);
     }
 }

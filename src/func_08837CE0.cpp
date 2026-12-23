@@ -6,9 +6,9 @@ extern "C" {
 
 struct BattleHudView : BattleHud { void Set(int i, int v) { f898[i].a = v; f898[i].b = -1; f898[i].c = 0; f898[i].d = 2; } };
 extern void *g_Sound;
-int func_0884F3B0(Battle *, int, int, bool, bool, int);
-void func_0884F5B0(Battle *, int, int, int);
-void func_08857634(BattleHudView *);
+int Battle_SetUnitAction(Battle *, int, int, bool, bool, int);
+void Battle_PrepareUnitHit(Battle *, int, int, int);
+void BattleHud_ShowExtraAttack(BattleHudView *);
 void Sound_PlaySeIndex(void *, int, int, int, int, int);
 void func_088373F8(int, int, BattleUnit *, int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
@@ -22,14 +22,14 @@ void func_08837CE0(Battle *b)
     int n = ++b->side[b->f378].fD8;
     if (n == 1) {
         b->f32C |= 4;
-        if (func_0884F3B0(b, b->f378, 0x12, 1, 1, 0))
-            func_0884F5B0(b, b->f378, 0, 0);
+        if (Battle_SetUnitAction(b, b->f378, 0x12, 1, 1, 0))
+            Battle_PrepareUnitHit(b, b->f378, 0, 0);
     } else if (n == 2) {
         b->f32C |= 0x80;
-        if (func_0884F3B0(b, b->f378, 0x13, 1, 1, 0))
-            func_0884F5B0(b, b->f378, 0, 0);
+        if (Battle_SetUnitAction(b, b->f378, 0x13, 1, 1, 0))
+            Battle_PrepareUnitHit(b, b->f378, 0, 0);
     }
-    func_08857634(((BattleHudView *)b->hud));
+    BattleHud_ShowExtraAttack(((BattleHudView *)b->hud));
     int z = 0;
     Sound_PlaySeIndex(g_Sound, 0x22, z, 0, 0x7F, 0x40);
     BattleHudView *h = ((BattleHudView *)b->hud);

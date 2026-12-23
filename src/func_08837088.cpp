@@ -5,12 +5,12 @@ int func_088333E0(int);
 int func_0883344C(int);
 int func_08833404(int);
 int func_08833428(int);
-int func_0884B8CC(int);
+int BattleCmd_IsSkill(int);
 int BattleCmd_PickRandom(int, int);
 int BattleCmd_GetMatchup(int, int);
-inline int Pick(int id, int other) { if (func_0884B8CC(id)) return 1; return other; }
+inline int Pick(int id, int other) { if (BattleCmd_IsSkill(id)) return 1; return other; }
 inline Cmds *At(int i, Cmds *c) { return (Cmds *)(i + (int)c); }
-inline int Pick3(int id, Cmds *c, int i) { if (func_0884B8CC(id)) return 1; if (At(i, c)->strong[0]) return 2; return 4; }
+inline int Pick3(int id, Cmds *c, int i) { if (BattleCmd_IsSkill(id)) return 1; if (At(i, c)->strong[0]) return 2; return 4; }
 void func_08837088(void *, int *foe, Cmds *c, int i)
 {
     if (At(i, c)->used[0]) {
@@ -25,7 +25,7 @@ void func_08837088(void *, int *foe, Cmds *c, int i)
         } else if (func_08833404(c->cmd[i])) {
             again = 1;
         } else if (func_08833428(c->cmd[i])) {
-            if (i == 0 || func_0884B8CC(c->cmd[i - 1]))
+            if (i == 0 || BattleCmd_IsSkill(c->cmd[i - 1]))
                 again = 1;
             else
                 c->cmd[i] = BattleCmd_PickRandom(1, c->cmd[i - 1]);

@@ -12,8 +12,8 @@ ScriptContext_GetVarPtr: func_08808244 func_08808254 func_08808264 func_08808274
 InfoMatrixEx_IsMotionStop: func_08885784 func_0888579C func_088857B4 func_088857CC func_088857E4
 # Unreachable 'b .; nop' tails that splat split into their own 8-byte function.
 BattleEffect_Dtor: func_0883D0FC
-func_08840294: func_088408DC
-func_08849080: func_0884954C
+BattleUnit_Dtor: func_088408DC
+BattleUnit_PlayActionVoice: func_0884954C
 func_0887B7A4: func_0887B7F0
 MyRoom_Unload: func_088CDEE4
 EventRes_ReleaseAll: func_088DAA60

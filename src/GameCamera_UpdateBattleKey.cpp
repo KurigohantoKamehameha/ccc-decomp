@@ -9,7 +9,7 @@ struct UnitList { BattleUnit *list[4]; BattleUnit *Get(int i) { return Pick(list
 struct Cam { char p00[0x330]; V f330, f340; char p350[0xB0]; V f400; int f410;
     void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
 extern "C" {
-void func_0884106C(BattleUnit *, V *);
+void BattleUnit_GetForward(BattleUnit *, V *);
 void GameCamera_GetUnitPoint(Cam *, int, int, V *, float, float, float);
 void GameCamera_PlaceAround(Cam *, V *, V *, V *, float, float, float, float);
 void Vec3_RotateAxis(V *, const V *, const V *, float);
@@ -54,7 +54,7 @@ extern "C" void GameCamera_UpdateBattleKey(Cam *o)
     int who = p.unit;
     BattleUnit *a = ((UnitList *)((Battle *)b)->units)->Get(who);
     if (!a) return;
-    func_0884106C(a, &t);
+    BattleUnit_GetForward(a, &t);
     o->f400 = t;
     Calc(o, &eye, &at, p);
     V *pw = &up;

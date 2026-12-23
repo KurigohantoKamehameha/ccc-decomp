@@ -7,7 +7,7 @@ extern int sprintf(char *, const char *, ...);
 extern int Actor_GetVariant(Actor *);
 extern void CharaData_GetMotionPak(CharacterData *, int, void **, char *, int, int);
 extern void MotionSet_SetPak(void *, int, void *);
-extern int func_0884B9C4(int);
+extern int CharaId_LoadSoundBank(int);
 extern void Actor_SetHiShape(Actor *, int);
 
 void Chara_LoadMotion(Actor *actor)
@@ -29,7 +29,7 @@ void Chara_LoadMotion(Actor *actor)
     }
     if (g_GameState.flags & 0x40) {
         CharacterData *entry = CharaData_Find(actor->id);
-        if (entry && (entry->flags & 0x200) && func_0884B9C4(entry->id))
+        if (entry && (entry->flags & 0x200) && CharaId_LoadSoundBank(entry->id))
             entry->flags |= 0x40;
     }
     if (actor) {

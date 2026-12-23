@@ -9,7 +9,7 @@ struct UnitList { BattleUnit *list[4]; BattleUnit *Get(const int &i) { return Pi
 struct Cam { char p00[0x330]; V f330, f340; char p350[0xB0]; V f400; int f410;
     void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
 extern "C" {
-void func_0884106C(BattleUnit *, V *);
+void BattleUnit_GetForward(BattleUnit *, V *);
 void GameCamera_GetUnitPoint(Cam *, int, int, V *, float, float, float);
 void GameCamera_PlaceAround(Cam *, V *, V *, V *, float, float, float, float);
 void GameCamera_SetRoll(Cam *, float);
@@ -51,7 +51,7 @@ extern "C" void GameCamera_StartKeyShot(Cam *o, int kind)
     eye = t;
     o->PutAt(&t);
     at = t;
-    func_0884106C(a, &t);
+    BattleUnit_GetForward(a, &t);
     o->f400 = t;
     Calc(o, &eye, &at, p);
     o->f340 = eye;

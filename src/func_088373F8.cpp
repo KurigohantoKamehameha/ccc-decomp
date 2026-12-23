@@ -6,8 +6,8 @@ struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s 
 
 int Chara_GetKind(struct Actor *);
 int func_08821E40(int);
-int func_0884BDEC(BattleUnit *);
-void func_08849554(BattleUnit *, int, void *);
+int BattleUnit_IsServant(BattleUnit *);
+void BattleUnit_PlayVoice(BattleUnit *, int, void *);
 struct T { int kind[2]; int type[2]; };
 void func_088373F8(int act, int who, BattleUnit *self, BattleUnit *other)
 {
@@ -29,12 +29,12 @@ void func_088373F8(int act, int who, BattleUnit *self, BattleUnit *other)
                     if (act == 2 && er.next() % 2 == 0)
                         sel = 0;
                     else if (other->f8) {
-                        if (func_0884BDEC(other))
+                        if (BattleUnit_IsServant(other))
                             sel = er.next() % 2 + 1;
                         else {
                             sel = 1;
                         }
-                    } else if (func_0884BDEC(other))
+                    } else if (BattleUnit_IsServant(other))
                         sel = 2;
                 } else if (z_t.kind[1] == 0x65 && other->f8) {
                     int x = 0;
@@ -56,7 +56,7 @@ void func_088373F8(int act, int who, BattleUnit *self, BattleUnit *other)
                 int sel;
                 if (z_t.type[1] == 1) {
                     if (self->f8) {
-                        sel = (func_0884BDEC(self)) ? er.next() % 2 : 0;
+                        sel = (BattleUnit_IsServant(self)) ? er.next() % 2 : 0;
                     } else {
                         sel = 0;
                     }
@@ -75,7 +75,7 @@ void func_088373F8(int act, int who, BattleUnit *self, BattleUnit *other)
             }
         }
         if (tgt && msg != -1)
-            func_08849554(tgt, msg, 0);
+            BattleUnit_PlayVoice(tgt, msg, 0);
     }
 }
 }

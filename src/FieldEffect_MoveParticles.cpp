@@ -6,7 +6,7 @@ struct Mdl { char p0[0x40]; float x, y, z; char p4C[0x90 - 0x4C]; short flags; s
 
 struct Node { char p0[0x40]; Mat44A m; char p80[0x1A4 - 0x80]; void *link; char p1A8[0x23C - 0x1A8]; signed char f23C, f23D; short id; };
 extern "C" {
-Mat44A func_0883BD54(Mdl *);
+Mat44A EffectBone_GetTranslation(Mdl *);
 void EffectContext_UpdateFrustum(void);
 void EffectContext_BeginUpdate(Mdl *);
 EffectTrack *EffectTrackPool_Get(int);
@@ -21,7 +21,7 @@ void EffectModel_UpdateMatrix(void *);
 void Emitter_BuildQuads(Emitter *);
 int FieldEffect_MoveParticles(Mdl *mdl) {
     if (!mdl) return 1;
-    Mat44A a = func_0883BD54(mdl);
+    Mat44A a = EffectBone_GetTranslation(mdl);
     EffectContext_UpdateFrustum();
     EffectContext_BeginUpdate(mdl);
     int changed = 0;

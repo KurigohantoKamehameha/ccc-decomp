@@ -7,8 +7,8 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_0883CA3C(void);
-int func_08856D9C(void *);
+int BattleEffect_IsCommonLoaded(void);
+int BattleHud_IsCmdPanelReady(void *);
 s32 Battle_UpdateCmdSelect(void *);
 
 s32 Battle_UpdateCmdInput(void *arg0) {
@@ -16,9 +16,9 @@ s32 Battle_UpdateCmdInput(void *arg0) {
 
     M2C_FIELD(arg0, s32 *, 0xDC) = 4;
     var_s1 = 0;
-    if (func_08856D9C(M2C_FIELD(arg0, void **, 0x3E0)) != 0) {
+    if (BattleHud_IsCmdPanelReady(M2C_FIELD(arg0, void **, 0x3E0)) != 0) {
         var_s1 = Battle_UpdateCmdSelect(arg0);
-        if ((var_s1 != 0) && (func_0883CA3C() == 0)) {
+        if ((var_s1 != 0) && (BattleEffect_IsCommonLoaded() == 0)) {
             var_s1 = 0;
         }
     }

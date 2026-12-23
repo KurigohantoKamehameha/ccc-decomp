@@ -3,8 +3,8 @@
 extern "C" int rand(void);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" {
-BattlePattern func_08861D18(BattleUnit *, BattleSide *, int *, int *, int *, int *);
-int func_0884BA5C(void);
+BattlePattern BattleUnit_PickPattern(BattleUnit *, BattleSide *, int *, int *, int *, int *);
+int Battle_IsAutoBattle(void);
 void Battle_RollHiddenCmds(Battle *, int);
 int Master_GetEquipSkillAt(int, int, int);
 void Battle_ResolveRandomCmds(Battle *, int);
@@ -22,12 +22,12 @@ void Battle_PickCmds(Battle *b, int idx)
 {
     int cmd = 0, v1 = -1, rate = 0, v3 = -1;
     BattleUnit **us;
-    b->side[idx].pattern = func_08861D18(At(us = b->units, idx), &b->side[idx], &cmd, &v1, &rate, &v3);
+    b->side[idx].pattern = BattleUnit_PickPattern(At(us = b->units, idx), &b->side[idx], &cmd, &v1, &rate, &v3);
     b->side[idx].f4C = 6;
     BattleUnit *u = At(us, idx);
     if (u)
         u->f1384 = v3;
-    if (!func_0884BA5C())
+    if (!Battle_IsAutoBattle())
         Battle_RollHiddenCmds(b, idx);
     BattleUnit *t = idx == 0 ? us[2] : us[3];
     if (cmd && t) {

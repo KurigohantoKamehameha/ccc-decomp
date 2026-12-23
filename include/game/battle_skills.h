@@ -11,7 +11,7 @@ extern void Chara_AddMp(Actor *, int);
 
 struct Effects { EffectGroup groups[7]; };
 
-extern "C" int func_088419E8(BattleUnit *, int);
+extern "C" int BattleUnit_RunSkillScript(BattleUnit *, int);
 
 static inline bool HasFlag(EffectGroup *group, int word, int bit)
 {

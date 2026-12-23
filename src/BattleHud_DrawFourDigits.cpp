@@ -1,7 +1,7 @@
 #include "game/battle_digits.h"
 
 extern "C" {
-void func_08854C9C(int, int *);
+void Digits_Split4(int, int *);
 
 void BattleHud_DrawFourDigits(int value, int origin, int y, unsigned color, int priority)
 {
@@ -12,7 +12,7 @@ void BattleHud_DrawFourDigits(int value, int origin, int y, unsigned color, int 
         digits[i] = 0;
         visible[i] = 0;
     }
-    func_08854C9C(value, digits);
+    Digits_Split4(value, digits);
     int base = 0x1340016;
     int x = origin - 33;
     for (int i = 0; i < 4; ++i) {
@@ -26,7 +26,7 @@ void BattleHud_DrawFourDigits(int value, int origin, int y, unsigned color, int 
             show = 1;
         }
         int sprite = base + digit;
-        if (show) func_08854B0C(x, y, 1.0f, 1.0f, 0.0f, color, 0, 0, sprite, 0, priority, 1, 1);
+        if (show) BattleHud_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, color, 0, 0, sprite, 0, priority, 1, 1);
         visible[i] = show;
         x += 11;
     }

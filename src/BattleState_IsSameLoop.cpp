@@ -1,0 +1,1 @@
+extern "C" int BattleState_IsSameLoop(int p0, int p1){ if (p0 != 0x8) { return 0; } if (p1 != 0x8) { return 0; } return 0x1; }

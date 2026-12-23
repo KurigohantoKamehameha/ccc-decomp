@@ -18,7 +18,7 @@ extern void ScreenFilter_Draw(int);
 extern void GfxCmd_FlushFront(void);
 extern void ScreenBreak_Draw(void);
 extern void Gfx_FinishList(void);
-extern void func_0883FCB0(void);
+extern void Battle_HandleSuspend(void);
 extern void SystemDialog_UpdateDialogs(void *);
 extern void *InstallTask_Get(void);
 extern void InstallTask_UpdateDialog(void *);
@@ -50,7 +50,7 @@ void Frame_End(void)
         EffectSystem_DrawBack();
     ScreenBreak_Draw();
     Gfx_FinishList();
-    func_0883FCB0();
+    Battle_HandleSuspend();
     Gfx_WaitVblank(g_FrameInterval);
     SystemDialog_UpdateDialogs(g_SystemDialog);
     {

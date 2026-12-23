@@ -4,9 +4,9 @@
 
 struct Cam { char p[0x3E4]; float fov; };
 extern "C" {
-void func_0884D960(Battle *, Vec3WA *, Vec3WA *);
+void Battle_GetAxis(Battle *, Vec3WA *, Vec3WA *);
 float Vfpu_Sqrtf(float);
-int func_0884D778(Battle *, float);
+int Battle_GetDistanceBand(Battle *, float);
 void GameCamera_PlaceAround(Cam *, Vec3WA *, Vec3WA *, Vec3WA *, float, float, float, float);
 void GameCamera_SetFov(Cam *, float);
 void GameCamera_SetRoll(Cam *, float);
@@ -20,7 +20,7 @@ extern "C" void GameCamera_GetBattleView(Cam *s, Vec3WA *at, Vec3WA *eye, int mo
     Vec3WA dir;
     if (b)
     {
-        func_0884D960(b, &dir, eye);
+        Battle_GetAxis(b, &dir, eye);
         float len = Len(dir);
 float dist = 0, angle = 0, lo = 0, hi = 0, da = 0, db = 0, dc = 0, y = 0, tilt = 0; float roll;
         BattleCameraData *st = b->camera; BattleCameraData *a = st; BattleCameraView *b1 = &st->f6E4, *b2 = &st->f734;
@@ -30,7 +30,7 @@ float dist = 0, angle = 0, lo = 0, hi = 0, da = 0, db = 0, dc = 0, y = 0, tilt =
         case 1: lo = b1->minDist; hi = b1->maxDist; da = b1->angles[0]; db = b1->angles[1]; dc = b1->angles[2]; y = b1->y; tilt = b1->tilt; roll = b1->roll; s->fov = 90.0f; break;
         case 2: lo = b2->minDist; hi = b2->maxDist; da = b2->angles[0]; db = b2->angles[1]; dc = b2->angles[2]; y = b2->y; tilt = b2->tilt; roll = b2->roll; s->fov = 90.0f; break;
         }
-        switch (func_0884D778(b, len))
+        switch (Battle_GetDistanceBand(b, len))
         {
         case 0:
             dist = lo;

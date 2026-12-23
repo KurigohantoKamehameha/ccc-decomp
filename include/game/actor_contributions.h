@@ -9,7 +9,7 @@ typedef struct {
     int sources[2];
 } Contributions;
 
-extern int func_088637A4(BattleUnit *, int *, int *, int, int);
+extern int BattleUnit_GetEffects(BattleUnit *, int *, int *, int, int);
 
 static inline int SumContributions(BattleUnit *actor, int kind)
 {
@@ -22,7 +22,7 @@ static inline int SumContributions(BattleUnit *actor, int kind)
         group.values[slot] = 0;
         ++slot;
     } while (slot < 2);
-    group.count = func_088637A4(actor, group.values, group.sources, 0, kind);
+    group.count = BattleUnit_GetEffects(actor, group.values, group.sources, 0, kind);
     int index = 0;
     if (index < group.count) {
         do {

@@ -11,7 +11,7 @@ struct __attribute__((aligned(16))) UnitPosition {
 };
 
 extern UnitPosition D_08A2D670[2];
-int func_088673F8(BattleUnit *, unsigned char, int, int);
+int BattleUnit_Show(BattleUnit *, unsigned char, int, int);
 
 static inline UnitPosition &Unit_Position(BattleUnit *unit) { return *(UnitPosition *)&unit->position; }
 }

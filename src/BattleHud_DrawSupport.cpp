@@ -1,0 +1,148 @@
+#include "game/battle.h"
+#include "game/layout.h"
+
+struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
+struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };
+union LocalColor { struct { unsigned char r, g, b, a; }; int v; LocalColor() {} };
+struct Actor;
+struct Node { Actor *a; };
+struct LocalList { Node *head; Node *Head() { return head; } };
+
+extern "C" {
+void BattleHud_FillRect(unsigned int, int, int, int, float, float, float, float);
+void Layout_ReadPartPosColor(void *, int, P3 *, LocalColor *);
+void Layout_SetPriority(void *, int);
+void Layout_ShowPartNamed(void *, const char *, bool);
+extern const char D_089B18E4[1], D_089B2028[1], D_089B2034[1], D_089B203C[1], D_089B1DB8[1], D_089B1728[1], D_089B1714[1], D_089B171C[1], D_089A7898[1], D_089B1DB4[1], D_089B1DBC[1];
+int Battle_CountUnitSkills(int);
+int Layout_FindPart(void *, const char *);
+void Layout_GetPartPos(void *, int, P2 *);
+int Chara_GetSkill(Actor *, int, int, int);
+int BattleUnit_Mp(int);
+int Skill_GetMpCost(int, Actor *, bool);
+short SkillData_Get04(int);
+bool Battle_CanUseHougu(int);
+int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
+void BattleHud_DrawSkillRow(int, int, int, int, int, int, int, int, int, Actor *, bool, int);
+extern bool D_08A2868C;
+extern int D_08A28690;
+int BattleHud_CountSupport(int);
+void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, const char *, int, int, int, int, int, int, int, int);
+void Layout_SetPartAlpha(void *, int, LocalColor);
+void MenuIndicator_Draw(void *);
+void func_0889CD60(void *, int);
+void func_0889CD2C(void *, const P2 *);
+void func_0889CC08(void *);
+void Layout_Draw(void *);
+}
+struct Ind { char p[0x24]; int n; char q[0x18]; P2 pos; char r[0x10];
+    void SetC(LocalColor c) { for (int i = 0; i < n; i++) Layout_SetPartAlpha(this, i, c); } };
+struct S { char p[0x60]; char l60[0x794]; int f7F4; int f7F8[3]; int f804[3]; char q[0x110]; Ind ind; char f980[0x40]; };
+extern "C" { void BattleHud_DrawSkillList(S *); void BattleHud_DrawItemList(S *); }
+inline int Clamp(int v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
+extern "C" void BattleHud_DrawSupport(S *s)
+{
+    BattleHud_FillRect(0xC8000000, -1, 0, 13, 0.0f, 0.0f, 480.0f, 272.0f);
+    P3 v(0.0f, 0.0f, 0.0f);
+    LocalColor c;
+    Layout_ReadPartPosColor(s->l60, 4, &v, &c);
+    Layout_SetPriority(s->l60, 14);
+    Layout_ShowPartNamed(s->l60, D_089B18E4, false);
+    Layout_ShowPartNamed(s->l60, D_089B2028, false);
+    Layout_ShowPartNamed(s->l60, D_089B2034, false);
+    Layout_ShowPartNamed(s->l60, D_089B203C, false);
+    if (0 == s->f7F4)
+    {
+        Node *nd = 0;
+        Battle*b = 0;
+        b = Battle_Get();
+        if (b)
+        {
+            LocalList *l = ((LocalList *)b->units);
+            nd = l->Head();
+        }
+        Actor *a = 0;
+        if (nd)
+            a = nd->a;
+        Actor *me = a;
+        P2 size(15.0f, 15.0f);
+        P2 *ps = &size;
+        P2 dum;
+        int n = Clamp(Battle_CountUnitSkills(0), 0, 6);
+        int z = 0;
+        bool empty = true;
+        P2 p60(0.0f, 0.0f);
+        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1DB8), &p60);
+        P2 p70(0.0f, 0.0f);
+        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1728), &p70);
+        P2 p80(0.0f, 0.0f);
+        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1714), &p80);
+        P2 p90(0.0f, 0.0f);
+        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B171C), &p90);
+        for (int i = 0; n > i; z++)
+        {
+            int top = s->f7F8[s->f7F4] - s->f804[s->f7F4];
+            int id = -1;
+            if (a)
+                id = Chara_GetSkill(me, top + z, 1, 0);
+            if (id == -1)
+                continue;
+            int col = (c.a << 24) | 0xF0F0F0, col2 = (c.a << 24) | 0xFFFFFF;
+            int hp = BattleUnit_Mp(0);
+            int cost = Skill_GetMpCost(id, me, false);
+            if (s->f804[s->f7F4] == i)
+                col = (c.a << 24) | 0x48300D;
+            if (hp - cost < 0)
+                col = (c.a << 24) | 0x6464E1;
+            else
+                if (SkillData_Get04(id) == 3 && !Battle_CanUseHougu(0))
+                {
+                    col2 = (c.a << 24) | 0x969696;
+                    col = col2;
+                }
+            BattleHud_DrawSprite(p60.x, p60.y + (float)(i * 21), 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1090020, 0, 15, true, true);
+            BattleHud_DrawSkillRow((int)p80.x, (int)p80.y, (int)p90.x, (int)p90.y, (int)p70.x, (int)p70.y, id, col, i, me, s->f804[s->f7F4] == i, col2);
+            i++;
+            empty = false;
+        }
+        if (empty)
+        {
+            D_08A2868C = true;
+            D_08A28690 = 0;
+            D_08A28690 |= 0x10;
+        }
+    }
+    else
+        if (s->f7F4 == 1)
+            BattleHud_DrawSkillList(s);
+        else
+            BattleHud_DrawItemList(s);
+    if (BattleHud_CountSupport(s->f7F4) <= 0)
+    {
+        P3 w(0.0f, 0.0f, 0.0f);
+        LocalColor d;
+        Layout_ReadPartPosColor(s->l60, 4, &w, &d);
+        unsigned int k = (d.a << 24) | 0xFFFFFF;
+        Text_DrawFormatted(w.x + 60.0f, w.y + 4.0f + 8.0f, 1.0f, 1.0f, 15, 15, 4, 2, -1, 0x63, D_089A7898, 16, k, 0, 0x200000, 0, 14, 0, 0);
+    }
+    {
+        P2 cur(0.0f, 0.0f);
+        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1DB4), &cur);
+        cur.y += (float)(s->f804[s->f7F4] * 21);
+        s->ind.SetC(c);
+        s->ind.pos = cur;
+    }
+    MenuIndicator_Draw(&s->ind);
+    if ((s->f7F4 == 0 || s->f7F4 == 2) && BattleHud_CountSupport(s->f7F4) >= 1)
+    {
+        P3 w(0.0f, 0.0f, 0.0f);
+        LocalColor d;
+        Layout_ReadPartPosColor(s->l60, 4, &w, &d);
+        func_0889CD60(s->f980, d.a);
+        P2 q(0.0f, 0.0f);
+        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1DBC), &q);
+        func_0889CD2C(s->f980, &q);
+        func_0889CC08(s->f980);
+    }
+    Layout_Draw(s->l60);
+}

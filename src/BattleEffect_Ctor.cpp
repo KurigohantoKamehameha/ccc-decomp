@@ -2,11 +2,11 @@
 inline void *operator new(unsigned size) { return Mem_New(size); }
 
 struct Item;
-extern "C" void func_0884A9DC(Item *);
+extern "C" void FieldMap_Ctor(Item *);
 
 struct Item {
     char data[0x80];
-    Item() { func_0884A9DC(this); }
+    Item() { FieldMap_Ctor(this); }
 };
 
 struct Triple { int x, y, z; };

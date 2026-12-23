@@ -1,0 +1,94 @@
+#include "game/layout.h"
+#include "game/battle_hud.h"
+struct Side;
+extern "C" void BattleSide_Ctor(Side *);
+extern "C" void func_0884E748(Side *, int);
+struct Side { int w[67]; Side() { BattleSide_Ctor(this); } ~Side() { func_0884E748(this, 2); } };
+
+extern "C" {
+extern const char D_089B1928[1], D_089B1934[1], D_089B1958[1], D_089B1964[1], D_089B17A4[1], D_089B17BC[1], D_089B17B0[1], D_089B1940[1], D_089B194C[1], D_089B1798[1];
+extern int g_LayoutHidden;
+void Layout_ClearFlags(Layout *, int);
+void Layout_ShowPartNamed(Layout *, const char *, bool);
+void Layout_SetPartNamed(Layout *, const char *, int);
+int Battle_GetActionIdx(void);
+Side Battle_GetSide(int);
+bool BattleCmd_IsAttack(int);
+bool BattleCmd_IsBreak(int);
+bool BattleCmd_IsGuard(int);
+bool BattleCmd_IsSkill(int);
+bool BattleCmd_IsHougu(int);
+}
+extern "C" void BattleHud_SetLog(BattleHud *s, int who, bool hide)
+{
+    Layout_ClearFlags(&s->l480, g_LayoutHidden);
+    int ta = -1, tb = -1;
+    if (hide) {
+        if (who == 0) {
+            Layout_ShowPartNamed(&s->l480, D_089B17A4, false);
+            Layout_ShowPartNamed(&s->l480, D_089B17BC, false);
+            Layout_ShowPartNamed(&s->l480, D_089B1928, false);
+            Layout_ShowPartNamed(&s->l480, D_089B1934, false);
+            Layout_SetPartNamed(&s->l480, D_089B17B0, 0x1F400C6);
+            Layout_SetPartNamed(&s->l480, D_089B17BC, -1);
+            Layout_SetPartNamed(&s->l480, D_089B1940, 0x1F40098);
+            Layout_SetPartNamed(&s->l480, D_089B194C, -1);
+        } else if (who == 1) {
+            Layout_ShowPartNamed(&s->l480, D_089B1798, false);
+            Layout_ShowPartNamed(&s->l480, D_089B17B0, false);
+            Layout_ShowPartNamed(&s->l480, D_089B1958, false);
+            Layout_ShowPartNamed(&s->l480, D_089B1964, false);
+            Layout_SetPartNamed(&s->l480, D_089B17B0, -1);
+            Layout_SetPartNamed(&s->l480, D_089B17BC, 0x1F400C7);
+            Layout_SetPartNamed(&s->l480, D_089B1940, -1);
+            Layout_SetPartNamed(&s->l480, D_089B194C, 0x1F40098);
+        }
+        Layout_ShowPartNamed(&s->l480, D_089B1928, false);
+        Layout_ShowPartNamed(&s->l480, D_089B1934, false);
+        Layout_ShowPartNamed(&s->l480, D_089B1934, false);
+        Layout_ShowPartNamed(&s->l480, D_089B1958, false);
+        Layout_ShowPartNamed(&s->l480, D_089B1964, false);
+        Layout_ShowPartNamed(&s->l480, D_089B1964, false);
+    } else {
+        Layout_SetPartNamed(&s->l480, D_089B17B0, 0x1F400C6);
+        Layout_SetPartNamed(&s->l480, D_089B17BC, 0x1F400C7);
+        int turn = Battle_GetActionIdx();
+        Side a = Battle_GetSide(0);
+        int id = a.w[turn];
+        if (BattleCmd_IsAttack(id))
+            ta = 0x1F40099;
+        else if (BattleCmd_IsBreak(id))
+            ta = 0x1F40093;
+        else if (BattleCmd_IsGuard(id))
+            ta = 0x1F40094;
+        else if (BattleCmd_IsSkill(id))
+            ta = 0x1F400A5;
+        else if (BattleCmd_IsHougu(id))
+            ta = 0x1F40097;
+        Layout_SetPartNamed(&s->l480, D_089B1940, ta);
+        Side b = Battle_GetSide(1);
+        int id2 = b.w[turn];
+        if (BattleCmd_IsAttack(id2))
+            tb = 0x1F40099;
+        else if (BattleCmd_IsBreak(id2))
+            tb = 0x1F40093;
+        else if (BattleCmd_IsGuard(id2))
+            tb = 0x1F40094;
+        else if (BattleCmd_IsSkill(id2))
+            tb = 0x1F400A5;
+        else if (BattleCmd_IsHougu(id2))
+            tb = 0x1F40097;
+        Layout_SetPartNamed(&s->l480, D_089B194C, tb);
+        if (who == 0) {
+            Layout_ShowPartNamed(&s->l480, D_089B1928, true);
+            Layout_ShowPartNamed(&s->l480, D_089B1934, true);
+            Layout_ShowPartNamed(&s->l480, D_089B1958, false);
+            Layout_ShowPartNamed(&s->l480, D_089B1964, false);
+        } else if (who == 1) {
+            Layout_ShowPartNamed(&s->l480, D_089B1958, true);
+            Layout_ShowPartNamed(&s->l480, D_089B1964, true);
+            Layout_ShowPartNamed(&s->l480, D_089B1928, false);
+            Layout_ShowPartNamed(&s->l480, D_089B1934, false);
+        }
+    }
+}

@@ -7,25 +7,25 @@ struct BattleView : Battle {
     void Clear(unsigned int m) { f32C &= ~m; }
 };
 
-int func_088423E0(BattleUnit *);
-void func_08857ABC(struct BattleHud *, int, int);
-int func_0884F118(BattleView *, int);
+int BattleUnit_IsActionDone(BattleUnit *);
+void BattleHud_SetHelpText(struct BattleHud *, int, int);
+int Battle_CheckDown(BattleView *, int);
 int Battle_HasRevive(BattleView *);
 void Battle_StartRevive(BattleView *);
 int func_08838AF4(BattleView *);
 void func_08838AFC(BattleView *);
 int func_08838304(BattleView *);
 void func_08838358(BattleView *);
-int func_0883B864(BattleView *);
+int Battle_NextAction(BattleView *);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 int func_08837ED8(BattleView *b)
 {
     int r = 0;
     BattleUnit *unit = At(b->units, b->f378);
-    if (unit && func_088423E0(unit)) {
+    if (unit && BattleUnit_IsActionDone(unit)) {
         b->f378 = -1;
-        func_08857ABC(b->hud, 0, 0);
-        if (!func_0884F118(b, 0)) {
+        BattleHud_SetHelpText(b->hud, 0, 0);
+        if (!Battle_CheckDown(b, 0)) {
             b->Clear(4);
             b->Clear(0x80);
             if (Battle_HasRevive(b)) {
@@ -38,7 +38,7 @@ int func_08837ED8(BattleView *b)
                 b->f32C |= 0x10;
                 func_08838358(b);
             } else
-                r = func_0883B864(b);
+                r = Battle_NextAction(b);
         }
     }
     return r;

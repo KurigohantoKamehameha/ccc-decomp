@@ -109,7 +109,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   the inner one has an `else` (or a second `return`) that can never run: SNC drops the dead arm and leaves an empty
   loop at the end of the function. A virtual `delete p` inside `if (p)` does it, and so does an inline accessor:
   `inline E *Data(S *s) { if (s->data) return s->data; return 0; }` used as `if (s->data) { delete[] Data(s); ... }`
-  (CharaAnimPaks_Release, func_08840294). A repeated `if (u->f14 < 2)` works too (func_08849080). Other code between the two
+  (CharaAnimPaks_Release, BattleUnit_Dtor). A repeated `if (u->f14 < 2)` works too (BattleUnit_PlayActionVoice). Other code between the two
   tests, or `? :` instead of if/else, did not give the tail in small tests.
 - %lo folded into a load (lw x, %lo(sym)(reg)) vs separate addiu depends on how the global is accessed
   (array index vs pointer); try both.
@@ -207,9 +207,9 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   e.g. Battle_Enter. A discarded `new T;` gives the same call without the store.
 - Battle_UnitAt in loops: `BattleUnit *u = Battle_UnitAt(b->units, i); if (u) f(u);` calls the inline once;
   `bool has = Battle_UnitAt(...) != 0; if (has) f(Battle_UnitAt(...));` gives the `sltu` form. Check which one
-  the asm has (func_088503B0 vs func_08837A2C).
+  the asm has (Battle_UpdateResume vs func_08837A2C).
 - Big switch tables that return constants: a result variable with `break`s (one shared return) matched where
-  `return` in every case did not (func_088445A4).
+  `return` in every case did not (BattleUnit_PlayStateMotion).
 
 - `p = Alloc(...); x = 0; if (p) { Ctor(p); x = p; } o->f = x;` with a game allocator other than Mem_New (e.g.
   func_088E1A24) is placement new: `inline void *operator new(unsigned, void *p) { return p; }` and
@@ -220,20 +220,20 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   passed by value: `A a; f(o, a);` with an inline A() constructor (body order = store order). A 16-byte
   vector member copied as x,y,z only (no w, no padding) is a VFPU-style vector with its own copy
   constructor and `__attribute__((aligned(16)))`; its w is copied as an int by the default assignment
-  (func_088635E8).
+  (BattleUnit_PlayHitEffect).
 - Wrong Ghidra signatures with floats: SNC passes floats in $f12.. independently of the int registers, so a
   draft like `f(float, float, int o, ...)` can really be `f(O *o, float, float, ...)`; read the a0 use.
 
 - `jal rand` followed by `sw v0, 0(sp)` and later `sw state, 0(sp)` is a small C++ RNG object with its state
   in a stack slot: `struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s *
   0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };` (BattleCmd_PickRandom). C++ `bool` results show as
-  `sltu; andi 0xFF` (func_08866618).
+  `sltu; andi 0xFF` (BattleUnit_CheckCond).
 
 - STL containers: the game uses STLport (ProDG's C++ library). include/game/stl.h has our own minimal
   `List<T>` with the same shapes: `size()` is `distance(begin(), end())` through const iterators (begin/end
   temporaries copied once, the iterator copied into a local, an empty bidirectional_iterator_tag byte at
   sp+N), `erase()` unlinks and frees, `back()` is `*(--end())`. Signs in the asm: `sb zero, N(sp)` plus a
-  counting loop of `xor; sltu; andi 0xFF` (func_0886BF7C, func_0890F374; about 45 functions use it).
+  counting loop of `xor; sltu; andi 0xFF` (BattleUnit_RunPropShowEvents, func_0890F374; about 45 functions use it).
 
 - Close drafts (Ghidra or m2c): fix the draft itself first until it matches (a cast type, a missing call
   argument, a byte offset m2c scaled), then write the clean version in the draft's statement order and with
@@ -466,7 +466,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
     `b .; nop` before it (func_08877300 and func_08877308). A function pointer or jump table in rodata shows
     where the function really starts.
   - A value stored to the stack before a call and reloaded after it, where ours uses a saved register: a small
-    holder object does it (func_08858778): `struct H { S *s; void *l; H(S *a) : s(a), l(a->layout) {} };`,
+    holder object does it (BattleHud_UpdateEven): `struct H { S *s; void *l; H(S *a) : s(a), l(a->layout) {} };`,
     then `H saved(s); ... s = saved.s;`. `S *t = s; S **pt = &t;` also keeps `s` in a stack slot.
   - Sources that only match with -O3: a vector's y/z/w in saved float registers across a loop, usually
     `V u; V *pu = &u; SubTo(u, a, b); d = u;` with `d` declared outside the loop.
@@ -582,13 +582,13 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   unused pointer (`State unused; State *pu = &unused; State local = *s;`, MasterParam_CalcMaxMp).
 - `ori rX, zero, HI; slt rY, rX, v` in a clamp (constant in a register instead of `slti`) is
   `template<class T> T Clamp(const T &v, const T &lo, const T &hi)`; the float form gives `mov.s; mtc1; c.le.s`
-  (func_08856064, func_08878E78).
+  (BattleHud_ClampPos, func_08878E78).
 - Random rolls use a small class (`Random() : state(rand()) {}`, `unsigned short Next()`); it explains the
   extra `andi 0xFFFF` and the store of the state to the stack (Blink_ShouldRepeat, Random_Range).
 - Unit lookups are `Battle_UnitAt(battle->units, i)` from game/battle.h, called once per use, with the test held
   in an int (`int has = Battle_UnitAt(...) != 0;`).
 - A value reloaded after a compare (`lw; blez; lw; addiu -1`) was read through a second type (int and unsigned
-  members of a union, func_0886D178).
+  members of a union, BattleUnit_TickStun).
 - Operands of commutative operations are ordered by variable name, so renaming a local can break a match.
   Verify again after every rename.
 - Objects opened and closed around early returns (the same `jal close; ori a1, zero, 2` before every exit) are
@@ -605,15 +605,15 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Vector helpers: `addiu a1` before `addiu a0` in the call means the operand's address was taken first
   (`const Vec *p = &a; Vec r; Vfpu_Vec3Scale(&r, p, k);`, Actor_MoveTo).
 - Colors read from the layout are a 4-byte class built from an int (`Color(int v)`), and packed by a member that
-  ORs one channel per statement (func_08858BE4).
+  ORs one channel per statement (BattleHud_DrawResultRow).
 - A struct with a memberwise copy constructor (`T(const T &o) { a = o.a; ... }`) copies field by field, with
   `lbu/sb` for the byte members (func_0889D5D0).
 - Wrapping a field read and the call that uses it in an inline helper stops the read from being shared with
-  neighbouring code and forces a reload (func_088408E4, func_08841B2C).
+  neighbouring code and forces a reload (BattleUnit_RequestHougu, BattleUnit_IsStateDone).
 - `inline int Min3(const int &a, const int &b)` (reference parameters) fixes the saved-register order when a
   parameter is clamped on entry (func_088BB928).
 - An unused `int pad[2]; int *w = pad;` at function scope reserves an 8-byte hole at the bottom of the frame
-  (func_0884EEFC).
+  (Battle_CheckUnitDown).
 - `addu rX, index, struct` followed by `lbu N(rX)` for a byte array inside a struct is an inline that offsets the
   whole struct pointer by the index (func_08837088).
 - A vector helper that returns the callee's output local by value gives the extra int-wise copy before the
@@ -621,7 +621,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - `ori v0, zero, 0` as the default result of a table lookup is a pointer variable (`const int *r = 0;`) that
   one case assigns (func_088A481C).
 - List loops that store the iterator to the stack twice use game/stl.h with the iterator declared first and
-  assigned afterwards (`iterator it; it = list.begin();`, func_08843F70).
+  assigned afterwards (`iterator it; it = list.begin();`, BattleUnit_Release).
 - Array helpers: `addu rX, index, base` (index first) needs the array itself in the expression, so make the
   table a template argument or index the global directly; an `int *table` parameter gives base first
   (Actor_SelectFace).
@@ -906,7 +906,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   constants placed between two statements delay the second one. In `func_08951758` that let the hoisted `-spd` be
   scheduled first and take `f12`, which put `-8.0f` in `f13` as in the target. `-tt19,2048` traces the scores.
 
-- From finishing func_0885C038 (`-O3 CPP`, 1558 instructions):
+- From finishing BattleHud_DrawCmdPanel (`-O3 CPP`, 1558 instructions):
   - At -O3 a direct field read through a pointer variable (`unit->f158`, `*p` on a local pointer) can switch
     loop promotion off for the whole function; the same read through an inline accessor does not. If the
     target loads struct locals before a loop and stores them after it, but our build does not, look for one.
@@ -942,8 +942,8 @@ Functions that are a few instructions off are good jobs for the permuter: see to
     `sp` before a call and are read back after it, `lui` of the same global is repeated after the call, no s-registers in a
     function that keeps values over a call. All matched callers of each were compiled again before the rename.
   - The 32 identical list clears from 0x0899EFF8 to 0x0899FEF8 are List_ClearNoFail_<address>. Their real names are probably
-    those of STL list members, which carry the banned word in a template argument. They are what func_0885368C and
-    func_08844FB4 needed.
+    those of STL list members, which carry the banned word in a template argument. They are what Battle_UpdateHits and
+    BattleUnit_Load needed.
 - Colour blends with an odd conversion order (Actor_ApplyOverlay, Actor_UpdateLightTint): the `cvt.s.w` of the unsigned channel comes before
   that of a difference whose `mtc1` is earlier, and the other channels' `subu/mtc1/cvt` sit before the first `bgez`. SNC hoists an
   expression out of a later block only when the same expression with the same variables occurs elsewhere in the function. Write

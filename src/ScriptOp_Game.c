@@ -49,8 +49,8 @@ int GameUi_SetNamePlateLayer();
 int GameUi_SetDialogTextLayer();
 int GameUi_SetDialogFrameLayer();
 void func_088077B8(unsigned char a);
-int func_088714CC();
-int func_0887150C();
+int TitleAdvice_Open();
+int TitleAdvice_IsOpen();
 void func_08871F9C(char *a, int b);
 int func_08872030();
 int func_08873254();
@@ -859,11 +859,11 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 192:
-        func_088714CC();
+        TitleAdvice_Open();
         s->pc += 1;
         break;
     case 193:
-        if (func_0887150C()) return 0;
+        if (TitleAdvice_IsOpen()) return 0;
         s->pc += 1;
         break;
     case 195:

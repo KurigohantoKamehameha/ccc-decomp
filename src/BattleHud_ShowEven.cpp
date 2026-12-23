@@ -1,0 +1,6 @@
+#include "game/funcs.h"
+#include "game/protos.h"
+#include "game/layout.h"
+#include "game/battle_hud.h"
+extern "C" int Layout_Update(void *);
+extern "C" int BattleHud_ShowEven(BattleHud* p0){ p0->f748 = 0x1; Layout_PlayMotion(((char*)p0 + 480), 0x1, 0x1, 0); int r1 = Layout_Update(((char*)p0 + 480)); return r1; }

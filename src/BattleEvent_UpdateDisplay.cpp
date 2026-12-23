@@ -15,31 +15,31 @@ struct DrawCommand {
 
 extern "C" {
 #include "game/battle.h"
-void func_0884368C(EventState *, int, int);
-int func_088400DC(int, int);
+void BattleUnit_ShowEffects(EventState *, int, int);
+int BattleUnit_HasShadow(int, int);
 void RenderQueue_Select(int);
-void func_088400B4(int);
+void BattleUnit_DrawShadow(int);
 void Layout_Draw(void *);
-void func_0883E108(void *);
+void BattleProp_Draw(void *);
 extern int *g_RenderQueue;
 
 void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
 {
     if (state->id && state->active) {
-        func_0884368C(state, 4, 1);
+        BattleUnit_ShowEffects(state, 4, 1);
         ((EventActor *)state->id)->Draw();
-        if (submit && func_088400DC(state->kind, state->unitKind)) {
+        if (submit && BattleUnit_HasShadow(state->kind, state->unitKind)) {
             RenderQueue_Select(1);
             int actor = state->id;
             DrawCommand *cmd = (DrawCommand *)*g_RenderQueue;
             cmd->op = 27;
-            cmd->callback = func_088400B4;
+            cmd->callback = BattleUnit_DrawShadow;
             cmd->actor = actor;
             *g_RenderQueue += sizeof(DrawCommand);
             *(int *)*g_RenderQueue = 0;
         }
     } else if (!state->active) {
-        func_0884368C(state, 4, 0);
+        BattleUnit_ShowEffects(state, 4, 0);
     }
     if ((state->unitKind == 18 || state->unitKind == 33) && state->kind == 31) {
         Battle *battle = Battle_Get();
@@ -49,10 +49,10 @@ void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
         int enabled = 1;
         if (state->unitKind == 40 && (!state->active || !state->secondaryActive)) enabled = 0;
         if (enabled) {
-            func_0884368C(state, 0x100, 1);
-            func_0883E108(state->secondary);
+            BattleUnit_ShowEffects(state, 0x100, 1);
+            BattleProp_Draw(state->secondary);
         } else {
-            func_0884368C(state, 0x100, 0);
+            BattleUnit_ShowEffects(state, 0x100, 0);
         }
     }
 }

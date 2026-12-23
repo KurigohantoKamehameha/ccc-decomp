@@ -13,9 +13,9 @@ struct BattleEffects {
 extern "C" const char D_089B0918[25];
 extern "C" void *ObjFile_FindDataByName(const char *, int, void *);
 extern "C" void EffectSystem_RemovePack(void *);
-extern "C" void func_0883CBC0(void);
-extern "C" void func_0883CB94(void);
-extern "C" const char *func_0883C894(void *);
+extern "C" void BattleEffect_ReleaseHouguFields(void);
+extern "C" void BattleEffect_ReleaseField(void);
+extern "C" const char *BattleEffectPaths_GetCommonPak(void *);
 extern "C" void Pak_Release(const char *);
 extern "C" int ObjFile_ReleaseByFlags(unsigned int, unsigned int);
 extern "C" void ObjFile_ReleaseFlag10(void);
@@ -40,9 +40,9 @@ extern "C" void BattleEffect_Dtor(BattleEffects *effects, int flags)
     if (data)
         EffectSystem_RemovePack(data);
 
-    func_0883CBC0();
-    func_0883CB94();
-    Pak_Release(func_0883C894(effects->pak));
+    BattleEffect_ReleaseHouguFields();
+    BattleEffect_ReleaseField();
+    Pak_Release(BattleEffectPaths_GetCommonPak(effects->pak));
     ObjFile_ReleaseByFlags(0x40000u, 0);
     ObjFile_ReleaseFlag10();
     if (flags & 1)

@@ -10,7 +10,7 @@ extern void Pad_Update(Pad *);
 extern void Frame_Begin(void);
 extern void GfxCmd_FlushFront(void);
 extern void Gfx_FinishList(void);
-extern void func_0883FCB0(void);
+extern void Battle_HandleSuspend(void);
 extern void Gfx_SwapBuffers(void);
 
 void Frame_Run(void)
@@ -24,7 +24,7 @@ void Frame_Run(void)
         GfxCmd_FlushFront();
         Gfx_FlushDisplayLists();
         Gfx_FinishList();
-        func_0883FCB0();
+        Battle_HandleSuspend();
         Gfx_SwapBuffers();
     } else {
         Battle *b = Battle_Get();
@@ -32,7 +32,7 @@ void Frame_Run(void)
             b->Update();
             b->Draw();
         }
-        func_0883FCB0();
+        Battle_HandleSuspend();
     }
     Gfx_WaitVblank(g_FrameInterval);
 }

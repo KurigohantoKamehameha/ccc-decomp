@@ -10,8 +10,8 @@ extern void func_0888DACC(void);
 extern int GameFlow_Get(void);
 extern void GameFlow_RequestNext(int);
 extern int func_0888DB0C(void);
-extern void func_088714CC(void);
-extern int func_0887150C(void);
+extern void TitleAdvice_Open(void);
+extern int TitleAdvice_IsOpen(void);
 void TitleScene_Update(TitleScene *b)
 {
     switch (b->step) {
@@ -43,12 +43,12 @@ void TitleScene_Update(TitleScene *b)
         break;
     case 4:
         if (!func_0888DB0C()) {
-            func_088714CC();
+            TitleAdvice_Open();
             b->step++;
         }
         break;
     case 5:
-        if (!func_0887150C()) {
+        if (!TitleAdvice_IsOpen()) {
             GameFlow_RequestNext(GameFlow_Get());
             b->step = -1;
         }

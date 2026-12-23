@@ -10,7 +10,7 @@ typedef struct {
 
 extern void Gfx_DrawSprite(float x, float y, float scaleX, float scaleY, float rotation,
                          unsigned int color, void *, void *, int id, void *, int);
-extern void func_08859198(int color, int, void *, int, float x, float y, float width, float height);
+extern void BattleHud_FillRect(int color, int, void *, int, float x, float y, float width, float height);
 
 void func_088B607C(State *state)
 {
@@ -35,7 +35,7 @@ void func_088B607C(State *state)
             mode = state->mode;
         }
         if (mode == overlay) {
-            func_08859198(state->color, -1, 0, 15, 0.0f, 0.0f, 480.0f, 272.0f);
+            BattleHud_FillRect(state->color, -1, 0, 15, 0.0f, 0.0f, 480.0f, 272.0f);
         }
     }
 }

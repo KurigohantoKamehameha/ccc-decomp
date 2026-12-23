@@ -10,7 +10,7 @@ Actor *Actor_FindByKind(int);
 float Actor_GetYaw(Actor *);
 void GameCamera_SetBattleMode(Cam *, int);
 Battle *Battle_Get(void);
-int func_0884E60C(Battle *);
+int Battle_TakeNextShot(Battle *);
 }
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" void GameCamera_SetMode(Cam *s, int mode, bool force)
@@ -78,7 +78,7 @@ extern "C" void GameCamera_SetMode(Cam *s, int mode, bool force)
             int r = -1;
             Battle *b = Battle_Get();
             if (b)
-                r = func_0884E60C(b);
+                r = Battle_TakeNextShot(b);
             if (r != -1)
                 s->f444 = r;
             else

@@ -7,13 +7,13 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_0883CD00();
+s32 BattleEffect_GetFieldSlot();
 
 s32 func_08838304(void *arg0) {
     s32 temp_v0;
     s32 var_a0;
 
-    temp_v0 = func_0883CD00();
+    temp_v0 = BattleEffect_GetFieldSlot();
     var_a0 = 0;
     if (((temp_v0 == 1) || (temp_v0 == 2)) && (M2C_FIELD(arg0, s32 *, 0x4C) <= 0)) {
         var_a0 = 1;

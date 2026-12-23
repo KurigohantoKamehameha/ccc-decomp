@@ -1,0 +1,112 @@
+#include "game/battle.h"
+#include "game/battle_unit.h"
+#include "game/layout.h"
+#include "game/battle_hud.h"
+extern "C" {
+
+struct In { int v[4]; int Part() const { int r = -1; if (v[1] >= 0 && v[2] >= 0) r = 0x1F400CE; else if (v[3] >= 0) r = 0x1F400CA; return r; } };
+struct BattleHudView : BattleHud { int *Bp() { return &f720; }     inline int Cc(int i) { HudSlot *p = f898; return p[i].d; } };
+extern char D_089B08C8[1], D_089B08D4[1];
+void BattleUnit_Show(BattleUnit *, int, int, void *);
+void Battle_PlaceSupportUnit(Battle *, int);
+void Battle_ClearExtraSkillAt(Battle *, int);
+void func_08806AC8(int);
+void Var_AddClamp(int, int, void *, int);
+void Battle_StartSupport(Battle *, int, In *);
+int SkillData_Get1A(int);
+void Battle_SetChain(Battle *, void *);
+void BattleUnit_Hold(BattleUnit *, int, int, void *);
+void HudHelp_Set(int *, int, int, int);
+void Layout_ShowPartNamed(void *, char *, bool);
+void Layout_SetPartNamed(void *, char *, int);
+inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+struct Act { int v[4]; int Part() const { if (v[1] >= 0 && v[2] >= 0) return 0x1F400CE; if (v[3] >= 0) return 0x1F400CA; return -1; } int Part2() { Act *p = this; int r = -1; if (p->v[1] >= 0 && p->v[2] >= 0) r = 0x1F400CE; else if (p->v[3] >= 0) r = 0x1F400CA; return r; } };
+inline int Part(Act a) { Act *p = &a; int r = -1; if (p->v[1] >= 0 && p->v[2] >= 0) r = 0x1F400CE; else if (p->v[3] >= 0) r = 0x1F400CA; return r; }
+inline In Id(In a) { return a; }
+struct A { int k; int v1, v2, v3; };
+inline A GA(Battle *b, int i) { return *(A *)(In *)&b->side[i].supportKind; }
+inline bool On(Battle *b) { return (b->f32C & 8) != 0; }
+inline Act Get(Battle *b, int i) { Act a = *(Act *)(In *)&b->side[i].supportKind; return a; }
+void Battle_StartSupportAction(Battle *b)
+{
+    for (int i = 0; i < 4; i++) {
+        BattleUnit *u = At(b->units, i);
+        if (u) {
+            if (i == 0)
+                BattleUnit_Show(u, 1, 4, 0);
+            if (i >= 2 && i < 4)
+                Battle_PlaceSupportUnit(b, i);
+            u->f124C = 0;
+            u->f1250 = 0;
+            u->f1254 = 0;
+        }
+    }
+    BattleUnit *m, *n2;
+    for (int i = 0; i < 2; i++) {
+        m = At(b->units, i);
+        BattleUnit *n = m->f8;
+        if (n) {
+            int id = n->side;
+            int other = i == 0;
+            if (b->side[i].supportAction == b->actionIdx) {
+                int done = 0;
+                if (i == 1)
+                    Battle_ClearExtraSkillAt(b, b->actionIdx);
+                int c = b->side[i].supportKind;
+                if (c >= 0 && c < 2) {
+                    if (c == 0 && i == 0)
+                        func_08806AC8(1);
+                    else if (c == 1 && i == 0)
+                        Var_AddClamp(0x51, 1, 0, 0x98967F);
+                    Battle_StartSupport(b, id, (In *)&b->side[i].supportKind);
+                    if (b->side[i].supportKind == 1 && SkillData_Get1A(b->side[i].supportSkill)) {
+                        BattleHudView *h = ((BattleHudView *)b->hud);
+                        if (h->Cc(other) != -1) {
+                            h->f898[other].b = (-1);
+                            h->f898[other].c = 0;
+                            h->f898[other].d = 2;
+                            Battle_SetChain(b, 0);
+                            b->f384 = 0;
+                            b->side[other].fD4 = 0;
+                            b->side[other].fD0 = 0;
+                            b->f380 = -1;
+                        }
+                    }
+                    done = 1;
+                    b->side[i].supportKind = -1;
+                }
+                if (done) {
+                    BattleUnit_Hold(At(b->units, id), -1, 3, 0);
+                    b->f35C = i;
+                    break;
+                }
+            }
+        }
+    }
+    BattleHudView *h = ((BattleHudView *)b->hud);
+    if (h && h->f720 < 0) {
+        if (On(b)) {
+            int i = b->f35C;
+            int part = -1;
+            const A &q = GA(b, i);
+            if (q.v1 >= 0 && q.v2 >= 0)
+                part = 0x1F400CE;
+            else if (q.v3 >= 0)
+                part = 0x1F400CA;
+            if (i != -1 && part != -1) {
+                int kind = 3;
+                HudHelp_Set(&h->f720, kind, i, part);
+                if (i == 0) {
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08C8, 1);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08D4, 0);
+                    Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08C8, ((BattleHudView *)b->hud)->f728);
+                } else if (i == 1) {
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08D4, 1);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08C8, 0);
+                    Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08D4, ((BattleHudView *)b->hud)->f728);
+                }
+            }
+        }
+    }
+}
+}

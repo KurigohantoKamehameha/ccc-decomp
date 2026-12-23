@@ -14,55 +14,55 @@ int Battle_StartAction();
 int Battle_HasDeadUnit();
 int func_08837A2C();
 int func_08837ABC();
-int func_0883CC1C();
-int func_0883CD00();
-int func_08841760();
-int func_0884A8DC(int, int *, unsigned char);
-int func_0884A95C(int, int *, unsigned char);
-int func_0884BA5C();
-int func_0884CA70();
-int func_0884CA8C();
-int func_0884CAA8();
-int func_0884CAB8(Battle *, unsigned char);
-int func_0884CAD4();
-int func_0884CAE4();
-int func_0884CBF4();
-int func_0884CC04();
-int func_0884CC54();
-int func_0884CCF4();
-int func_0884CD58();
-int func_0884CDBC();
-int func_0884CDF0();
-int func_0884CE48();
-int func_0884D038();
-int func_0884D0E4();
-int func_0884D2A4();
-int func_0884D380();
-int func_0884D440();
-int func_0884D4AC();
-int func_0884D544();
-int func_0884D5A8();
+int BattleEffect_GetField();
+int BattleEffect_GetFieldSlot();
+int BattleUnit_StartAction();
+int BattleField_ShowShape(int, int *, unsigned char);
+int HouguField_ShowShape(int, int *, unsigned char);
+int Battle_IsAutoBattle();
+int Battle_StartEffectLoad();
+int Battle_IsEffectLoadDone();
+int Battle_BeginVsPhase();
+int Battle_BeginPhase2(Battle *, unsigned char);
+int Battle_BeginPhase3();
+int Battle_UpdateDownPhase();
+int Battle_BeginPhase7();
+int Battle_UpdateResultPhase();
+int Battle_IsMainPair();
+int Battle_IsPlayerHouguDone();
+int Battle_PlayerCanUseHougu();
+int Battle_IsKind27LastTurn();
+int Battle_UpdateFoeAction();
+int Battle_StartApproach();
+int Battle_ResetToStart();
+int Battle_PlaceForTurn();
+int Battle_FinishApproach();
+int Battle_StartReturn();
+int Battle_SetReturnSpeed();
+int Battle_UpdateReturn();
+int Battle_StartPlayerHougu();
+int Battle_StartFoeHougu();
 int func_0884D76C();
-int func_0884DC74();
-int func_0884DDA4();
-int func_0884DEF4();
+int Battle_PlaceCamera();
+int Battle_PlaceNextCamera();
+int Battle_ShowUnits();
 int Battle_PlayVoice();
-int func_0884E140();
-int func_0884E32C();
+int Battle_IsVoicePlaying();
+int Battle_IsStartVoicePlaying();
 int Battle_StopVoice();
-int func_0884E6C0();
-int func_0884E704();
-int func_088508B8();
-int func_08851398();
-int func_08852F14();
-int func_08857B14();
-int func_08857B30();
-int func_08857BD8();
-int func_08857C08();
-int func_0885AA60();
+int Battle_SaveClip();
+int Battle_RestoreClip();
+int Battle_Load();
+int Battle_StartResult();
+int Battle_PlayStartVoice();
+int BattleHud_RequestVs();
+int BattleHud_ReleaseVs();
+int BattleHud_IsVsDone();
+int BattleHud_PlayVs();
+int BattleHud_LoadVs();
 int ScreenBreak_IsDone();
-void func_0884DC48(Battle *b, int x, int y, float f, float g, float h);
-void func_0884DC60(Battle *b, float f, float g, float h, float i);
+void Battle_SetCameraPoint(Battle *b, int x, int y, float f, float g, float h);
+void Battle_SetCameraAngles(Battle *b, float f, float g, float h, float i);
 #define SKIP_STR(p) do { int *p_ = (p); int n_ = strlen((const char *)p_) + 1; (p) = p_ + ((n_ + 3) & ~3) / 4; } while (0)
 int *ScriptOp_Battle(Script *s)
 {
@@ -74,13 +74,13 @@ int *ScriptOp_Battle(Script *s)
     if (!b) return s->pc;
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0:
-        r = func_088508B8(b);
+        r = Battle_Load(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 1:
-        r = func_0884CAA8(b);
+        r = Battle_BeginVsPhase(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
@@ -98,19 +98,19 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 5:
-        r = func_0884CAE4(b);
+        r = Battle_UpdateDownPhase(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 6:
-        r = func_0884CBF4(b);
+        r = Battle_BeginPhase7(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 7:
-        r = func_0884CC04(b);
+        r = Battle_UpdateResultPhase(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
@@ -124,17 +124,17 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 14:
-        func_08851398(b);
+        Battle_StartResult(b);
         s->pc += 1;
         break;
     case 15:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_0884CAB8(b, *a != 0);
+        r = Battle_BeginPhase2(b, *a != 0);
         s->res = r;
         s->res2 = r;
         break;
     case 16:
-        r = func_0884CAD4(b);
+        r = Battle_BeginPhase3(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
@@ -150,39 +150,39 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 19:
-        func_0884CE48(b);
+        Battle_StartApproach(b);
         s->pc += 1;
         break;
     case 20:
-        func_0884D038(b);
+        Battle_ResetToStart(b);
         s->pc += 1;
         break;
     case 21:
-        func_0884D0E4(b);
+        Battle_PlaceForTurn(b);
         s->pc += 1;
         break;
     case 22:
-        func_0884D2A4(b);
+        Battle_FinishApproach(b);
         s->pc += 1;
         break;
     case 23:
-        func_0884D380(b);
+        Battle_StartReturn(b);
         s->pc += 1;
         break;
     case 24:
-        r = func_0884D440(b);
+        r = Battle_SetReturnSpeed(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 25:
-        r = func_0884D4AC(b);
+        r = Battle_UpdateReturn(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 26:
-        r = func_0884CC54(b);
+        r = Battle_IsMainPair(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
@@ -202,23 +202,23 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 30:
-        func_08857B14(b->f3E0);
+        BattleHud_RequestVs(b->f3E0);
         s->pc += 1;
         break;
     case 31:
-        if (func_0885AA60(b->f3E0) == 0) return 0;
+        if (BattleHud_LoadVs(b->f3E0) == 0) return 0;
         s->pc += 1;
         break;
     case 32:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_08857C08(b->f3E0, *a);
+        BattleHud_PlayVs(b->f3E0, *a);
         break;
     case 33:
-        if (func_08857BD8(b->f3E0) == 0) return 0;
+        if (BattleHud_IsVsDone(b->f3E0) == 0) return 0;
         s->pc += 1;
         break;
     case 34:
-        func_08857B30(b->f3E0);
+        BattleHud_ReleaseVs(b->f3E0);
         s->pc += 1;
         break;
     case 35:
@@ -237,23 +237,23 @@ int *ScriptOp_Battle(Script *s)
         Battle_PlayVoice(b, *a, *c);
         break;
     case 38:
-        if (func_0884E140(b) != 0) return 0;
+        if (Battle_IsVoicePlaying(b) != 0) return 0;
         s->pc += 1;
         break;
     case 39:
-        r = func_0884CCF4(b);
+        r = Battle_IsPlayerHouguDone(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 40:
-        r = func_0884CD58(b);
+        r = Battle_PlayerCanUseHougu(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 41:
-        func_0884D544(b);
+        Battle_StartPlayerHougu(b);
         s->pc += 1;
         break;
     case 42:
@@ -280,27 +280,27 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 47:
-        r = func_0884CDBC(b);
+        r = Battle_IsKind27LastTurn(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 48:
-        func_0884D5A8(b);
+        Battle_StartFoeHougu(b);
         s->pc += 1;
         break;
     case 49:
-        r = func_0884CDF0(b);
+        r = Battle_UpdateFoeAction(b);
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 50:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_08852F14(b, *a);
+        Battle_PlayStartVoice(b, *a);
         break;
     case 51:
-        if (func_0884E32C(b) != 0) return 0;
+        if (Battle_IsStartVoicePlaying(b) != 0) return 0;
         s->pc += 1;
         break;
     case 52:
@@ -308,11 +308,11 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 60:
-        func_0884CA70(b);
+        Battle_StartEffectLoad(b);
         s->pc += 1;
         break;
     case 61:
-        if (func_0884CA8C(b) != 1) return 0;
+        if (Battle_IsEffectLoadDone(b) != 1) return 0;
         s->pc += 1;
         break;
     case 90:
@@ -334,27 +334,27 @@ int *ScriptOp_Battle(Script *s)
         }
         break;
     case 100:
-        func_0884DC48(b, s->pc[1], s->pc[2], ((float *)s->pc)[3], ((float *)s->pc)[4], (float)s->pc[5]);
+        Battle_SetCameraPoint(b, s->pc[1], s->pc[2], ((float *)s->pc)[3], ((float *)s->pc)[4], (float)s->pc[5]);
         s->pc += 6;
         break;
     case 101:
-        func_0884DC60(b, ((float *)s->pc)[1], ((float *)s->pc)[2], ((float *)s->pc)[3], ((float *)s->pc)[4]);
+        Battle_SetCameraAngles(b, ((float *)s->pc)[1], ((float *)s->pc)[2], ((float *)s->pc)[3], ((float *)s->pc)[4]);
         s->pc += 5;
         break;
     case 102:
-        func_0884DC74(b);
+        Battle_PlaceCamera(b);
         s->pc += 1;
         break;
     case 103:
-        func_0884DC48(b, s->pc[1], s->pc[2], ((float *)s->pc)[3], ((float *)s->pc)[4], (float)s->pc[5]);
+        Battle_SetCameraPoint(b, s->pc[1], s->pc[2], ((float *)s->pc)[3], ((float *)s->pc)[4], (float)s->pc[5]);
         s->pc += 6;
         break;
     case 104:
-        func_0884DC60(b, ((float *)s->pc)[1], ((float *)s->pc)[2], ((float *)s->pc)[3], ((float *)s->pc)[4]);
+        Battle_SetCameraAngles(b, ((float *)s->pc)[1], ((float *)s->pc)[2], ((float *)s->pc)[3], ((float *)s->pc)[4]);
         s->pc += 5;
         break;
     case 105:
-        func_0884DDA4(b);
+        Battle_PlaceNextCamera(b);
         s->pc += 1;
         break;
     case 106:
@@ -365,7 +365,7 @@ int *ScriptOp_Battle(Script *s)
                 p++;
                 flags[i] = *p != 0;
             }
-            func_0884DEF4(b, flags);
+            Battle_ShowUnits(b, flags);
             s->pc += 5;
         }
         break;
@@ -380,7 +380,7 @@ int *ScriptOp_Battle(Script *s)
                 t += i;
                 u = *t;
             }
-            if (u) func_08841760(u, arg);
+            if (u) BattleUnit_StartAction(u, arg);
             s->pc += 3;
         }
         break;
@@ -392,7 +392,7 @@ int *ScriptOp_Battle(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         break;
     case 115:
-        r = func_0884BA5C();
+        r = Battle_IsAutoBattle();
         s->res = r;
         s->res2 = r;
         s->pc += 1;
@@ -413,24 +413,24 @@ int *ScriptOp_Battle(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         break;
     case 120:
-        func_0884E6C0(b);
+        Battle_SaveClip(b);
         s->pc += 1;
         break;
     case 121:
-        func_0884E704(b);
+        Battle_RestoreClip(b);
         s->pc += 1;
         break;
     case 150:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &c);
         {
-            int **t = (int **)func_0883CC1C(func_0883CD00());
+            int **t = (int **)BattleEffect_GetField(BattleEffect_GetFieldSlot());
             if (t) *(int *)((char *)*t + *a * 0x6C0) = *c;
         }
         break;
     case 151:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &c);
         {
-            int **t = (int **)func_0883CC1C(func_0883CD00());
+            int **t = (int **)BattleEffect_GetField(BattleEffect_GetFieldSlot());
             if (t) *(int *)((char *)*t + *a * 0x6C0) |= *c;
         }
         break;
@@ -440,12 +440,12 @@ int *ScriptOp_Battle(Script *s)
         break;
     case 154:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &c);
-        func_0884A8DC(*a, s->pc, *c != 0);
+        BattleField_ShowShape(*a, s->pc, *c != 0);
         SKIP_STR(s->pc);
         break;
     case 155:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &c);
-        func_0884A95C(*a, s->pc, *c != 0);
+        HouguField_ShowShape(*a, s->pc, *c != 0);
         SKIP_STR(s->pc);
         break;
     }

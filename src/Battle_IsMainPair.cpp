@@ -1,0 +1,41 @@
+#include "game/battle.h"
+
+static inline int IsFoeKind(int kind)
+{
+    if (kind == 0 || kind == 1) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline int IsPlayerKind(int kind)
+{
+    if (kind == 0x11 || kind == 0x12 || kind == 0x13 || kind == 0x14 || kind == 0x26) {
+        return 1;
+    }
+    return 0;
+}
+
+extern "C" int Battle_IsMainPair(Battle *battle)
+{
+    if (battle->fC0 != 0) {
+        return 0;
+    }
+    if (battle->fF0 & 2) {
+        return 0;
+    }
+
+    BattleUnit **units = battle->units;
+    BattleUnit *foe = units[2];
+    BattleUnit *player = units[0];
+    if (!foe || !player) {
+        return 0;
+    }
+
+    int foeKind = foe->kind;
+    int playerKind = player->kind;
+    if (IsFoeKind(foeKind) && IsPlayerKind(playerKind)) {
+        return 1;
+    }
+    return 0;
+}

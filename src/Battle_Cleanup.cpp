@@ -5,13 +5,13 @@ extern "C" {
 extern void *D_08A286B8;
 extern void *g_Camera;
 extern int g_Sound;
-void func_08858F5C(void *, int);
+void BattleFade_Dtor(void *, int);
 void BattleMenu_Dtor(struct BattleHud *, int);
 void Sound_StopVoice(int, int, int);
-void func_08840294(BattleUnit *, int);
+void BattleUnit_Dtor(BattleUnit *, int);
 void Script_Dtor(int, int);
 void func_0884EBB0(Battle *);
-void func_0884EB68(Battle *);
+void Battle_CloseEffects(Battle *);
 void Field_SetBattleParam(void *);
 void func_089688E8(void *);
 void Field_SetEnabled(int, int);
@@ -22,7 +22,7 @@ void CharaData_FreeAll(void);
 void Battle_Cleanup(Battle *battle)
 {
     if (D_08A286B8) {
-        func_08858F5C(D_08A286B8, 3);
+        BattleFade_Dtor(D_08A286B8, 3);
         D_08A286B8 = 0;
     }
     if (battle->hud) {
@@ -32,7 +32,7 @@ void Battle_Cleanup(Battle *battle)
     if (battle->f31C != -1) Sound_StopVoice(g_Sound, 0, 0);
     for (int i = 0; i < 4; ++i) {
         if (battle->units[i]) {
-            func_08840294(battle->units[i], 3);
+            BattleUnit_Dtor(battle->units[i], 3);
             battle->units[i] = 0;
         }
     }
@@ -42,7 +42,7 @@ void Battle_Cleanup(Battle *battle)
     }
     File_Free((int)battle->camera);
     func_0884EBB0(battle);
-    func_0884EB68(battle);
+    Battle_CloseEffects(battle);
     Field_SetBattleParam(&battle->f50);
     func_089688E8(&battle->fC0);
     Field_SetEnabled(1, 0);

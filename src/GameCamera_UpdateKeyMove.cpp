@@ -25,7 +25,7 @@ extern "C" {
 void GameCamera_SetRoll(CamM *, float);
 void GameCamera_StartRollStep(CamM *, int, float);
 int func_0882BDB4(BattleUnit *, BattleUnit *);
-void func_0884106C(BattleUnit *, V *);
+void BattleUnit_GetForward(BattleUnit *, V *);
 void GameCamera_GetUnitPoint(CamM *, int, int, V *, float, float, float);
 void GameCamera_PlaceAround(CamM *, V *, V *, V *, float, float, float, float);
 void GameCamera_SetMode(CamM *, int, int);
@@ -54,7 +54,7 @@ extern "C" void GameCamera_UpdateKeyMove(CamN *o)
             if (!u) return;
             V *pa, *pe;
             if (i == 0) { pa = &ea; pe = &eb; } else { pa = &ta; pe = &tb; }
-            func_0884106C(u, &dir);
+            BattleUnit_GetForward(u, &dir);
             o->f400 = dir;
             GameCamera_GetUnitPoint(o, e.unit, e.part, pe, 0.0f, 0.0f, 0.0f);
             ClampLo(pe);

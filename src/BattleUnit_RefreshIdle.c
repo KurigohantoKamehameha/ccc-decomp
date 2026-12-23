@@ -1,0 +1,14 @@
+#include "game/battle_unit.h"
+
+int BattleUnit_IsHealthy(BattleUnit *);
+void BattleUnit_StartAction(BattleUnit *, int);
+void BattleUnit_RefreshIdle(BattleUnit *o)
+{
+    int r = 0;
+    if (o->f9C == 1001 && BattleUnit_IsHealthy(o) == 0)
+        r = 1;
+    else if (o->f9C == 1002 && BattleUnit_IsHealthy(o) != 0)
+        r = 1;
+    if (r)
+        BattleUnit_StartAction(o, 0);
+}
