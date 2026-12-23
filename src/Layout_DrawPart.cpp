@@ -1,6 +1,6 @@
+#include "game/gfx_vertex.h"
 #include "game/vec.h"
 
-struct Vtx { float u, v; int color; float x, y, z; };
 struct Frame { int id; float x, y; };
 struct Ext { int f0, f4, f8; float sx, sy; int f14[6]; int tint; int flags; };
 struct Entry { unsigned int flags; int tex; int a, b; int pri; int parent; int f18; int *anim; int f20; int f24; int frame; int f2C[3]; float vx; int p3C[7]; float vy; int p5C[7]; float vz; char p7C[0x1A0 - 0x7C]; Mat44A mtx; };
@@ -23,8 +23,8 @@ void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
 Img *TexBank_GetImage(int);
 int GfxCmd_PushCallback(void (*)(void), int, int);
 int GfxCmd_PushRecolor(int, int, int);
-int Gfx_DrawTiledImage(float, float, Vtx *, int, int, int, int, int);
-int Gfx_DrawPoly(float, float, Vtx *, int, int, int, int, int);
+int Gfx_DrawTiledImage(float, float, TexColorVertex *, int, int, int, int, int);
+int Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
 void Gfx_SetRecolorMode3(void);
 void Gfx_SetRecolorMode2(void);
 void Gfx_ClearRecolorMode(void);
@@ -47,7 +47,7 @@ inline Vec2WA ToCam(float x, float y) {
         E->vy = M.m[3][1]; \
         E->vz = M.m[3][2]; \
     }
-inline void DrawQuad(Vtx *v, Img *img, int id, Obj *o, Entry *e, int a, float x, float y) { if (img->b->c->flags & 1) Gfx_DrawTiledImage(x, y, v, a, e->b, id, o->layer, e->pri); else Gfx_DrawPoly(x, y, v, a, e->b, id, o->layer, e->pri); }
+inline void DrawQuad(TexColorVertex *v, Img *img, int id, Obj *o, Entry *e, int a, float x, float y) { if (img->b->c->flags & 1) Gfx_DrawTiledImage(x, y, v, a, e->b, id, o->layer, e->pri); else Gfx_DrawPoly(x, y, v, a, e->b, id, o->layer, e->pri); }
 #define DRAW_COLORED(COLOR, TEX_A) \
     for (i = 0; i < 4; i++) v[i].color = COLOR; \
     DrawQuad(v, img, id, o, e, TEX_A, x, y);
@@ -83,7 +83,7 @@ int Layout_DrawPart(Obj *o, Entry *e, int color, int no, float x, float y)
             }
             Vec4A p;
             Vec4A c[4];
-            Vtx v[4];
+            TexColorVertex v[4];
             p.x = fr->x + dx;
             p.y = fr->y + dy;
             p.z = 0.0f;

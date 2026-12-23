@@ -23,7 +23,10 @@ typedef struct DungeonMenu {
     int fF4;
     char padF8[0x8];
     char f100[4];
-    char pad104[0x9C];
+    char pad104[0x8C];
+    int f190;
+    int f194;
+    char pad198[0x8];
 } DungeonMenu;
 
 #endif

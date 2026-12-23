@@ -1,3 +1,4 @@
+#include "game/gfx_vertex.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -7,7 +8,6 @@ typedef struct Act { int flags; char p4[0xC]; Part part; char p18[0x268]; char p
 typedef struct Ent { int *info; char p4[0x6C]; char prof[4]; } Ent;
 typedef struct Map { Ent **items; int f4; void *f8; } Map;
 typedef struct Field { char p0[0xC]; Map *map; char p10[0x128]; Act **begin, **end; } Field;
-typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
 typedef struct CmdBuf { int *cur; } CmdBuf;
 extern CmdBuf *g_RenderQueue;
 extern int g_Camera;
@@ -42,10 +42,10 @@ void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 void sceGuSetAllStatus(int);
 static inline void Call(void (*f)(void), int arg) { int *p = g_RenderQueue->cur; p[0] = 0x1B; p[1] = (int)f; p[2] = arg; g_RenderQueue->cur += 3; *g_RenderQueue->cur = 0; }
-static inline void Pos(Vtx *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
-static inline void Uv(Vtx *v, float a, float b) { v->v = b; v->u = a; }
+static inline void Pos(TexColorVertex *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
+static inline void Uv(TexColorVertex *v, float a, float b) { v->v = b; v->u = a; }
 static inline void Bar(float y0, float y1, int c0, int c1) {
-    Vtx *v = (Vtx *)sceGuGetMemory(sizeof(Vtx) * 4);
+    TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(sizeof(TexColorVertex) * 4);
     Pos(&v[0], 0.0f, y0, 0.0f); Pos(&v[1], 480.0f, y0, 0.0f); Pos(&v[2], 0.0f, y1, 0.0f); Pos(&v[3], 480.0f, y1, 0.0f);
     v[0].color = c0; v[1].color = c0; v[2].color = c1; v[3].color = c1;
     Uv(&v[0], 0.0f, 0.0f); Uv(&v[1], 0.0f, 0.0f); Uv(&v[2], 0.0f, 0.0f); Uv(&v[3], 0.0f, 0.0f);

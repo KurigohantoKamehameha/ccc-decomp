@@ -1,6 +1,6 @@
-typedef struct { float u, v; unsigned int color; float x, y, z; } Vtx;
+#include "game/gfx_vertex.h"
 typedef struct O { char p[8]; float f8, fC, f10, f14, f18; int f1C; int f20; int f24; unsigned int f28; unsigned int f2C; } O;
-Vtx *sceGuGetMemory(int);
+TexColorVertex *sceGuGetMemory(int);
 int Gfx_UseTexture(int);
 void Gfx_BindTexture(int, int, int);
 void func_0899699C(int);
@@ -9,11 +9,11 @@ void sceGuEnable(int);
 float func_08988E4C(float);
 float func_08988F74(float);
 int GfxCmd_RunCircle(O *o) {
-    Vtx *v = sceGuGetMemory((o->f1C + 2) * sizeof(Vtx));
+    TexColorVertex *v = sceGuGetMemory((o->f1C + 2) * sizeof(TexColorVertex));
     int t;
     float da, theta;
     int i;
-    Vtx *p;
+    TexColorVertex *p;
     v[0].color = o->f28;
     t = Gfx_UseTexture(o->f20);
     Gfx_BindTexture(t, o->f24, o->f20);

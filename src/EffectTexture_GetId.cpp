@@ -1,2 +1,3 @@
-struct S { char pad[0x4]; signed char v; };
-extern "C" signed char EffectTexture_GetId(S* s){ return s->v; }
+#include "game/effect_texture.h"
+
+extern "C" signed char EffectTexture_GetId(EffectTexture* s){ return s->id; }

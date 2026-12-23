@@ -1,12 +1,13 @@
-struct Item { char pad[0xDD]; signed char fDD; };
+#include "game/emitter.h"
+
 struct S { int f0; short f4; unsigned short f6; short f8[33]; unsigned char f4A; };
 void EffectTrack_CreateEmitters(struct S *, int);
-struct Item *EmitterPool_Get(short);
+struct Emitter *EmitterPool_Get(short);
 int EffectTrack_UpdateEmitters(struct S *, float);
 int EffectTrack_Update(struct S *s, unsigned int a1, int v, float c) {
     if (a1 >= s->f6) {
         if (!(s->f4 & 1)) {
-            int j = 0; int i; int best; int lo; struct Item *it;
+            int j = 0; int i; int best; int lo; struct Emitter *it;
             short t;
             EffectTrack_CreateEmitters(s, v);
             for (i = 0; i < s->f4A - 1; i++) {
@@ -15,7 +16,7 @@ int EffectTrack_Update(struct S *s, unsigned int a1, int v, float c) {
                     lo = it->fDD;
                     best = i;
                     for (j = i + 1; j < s->f4A; j++) {
-                        struct Item *it = EmitterPool_Get(s->f8[j]);
+                        struct Emitter *it = EmitterPool_Get(s->f8[j]);
                         if (it && it->fDD < lo) {
                             lo = it->fDD;
                             best = j;

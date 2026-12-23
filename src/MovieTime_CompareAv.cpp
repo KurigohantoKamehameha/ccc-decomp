@@ -1,4 +1,5 @@
-struct S { void *a; void *b; };
+#include "game/movie_time.h"
+
 extern "C" {
 int MovieAudio_GetCount(void *);
 int MovieVideo_GetCount(void *);
@@ -13,13 +14,13 @@ inline int GetRange(int d) {
     else r = 4;
     return r;
 }
-extern "C" int MovieTime_CompareAv(struct S *s) {
+extern "C" int MovieTime_CompareAv(struct MovieTime *s) {
     int x, y, r;
-    if (!s->b) r = 1;
-    else if (!MovieAudio_GetCount(s->b) || !MovieVideo_GetCount(s->a)) r = 1;
+    if (!((void *)s->f4)) r = 1;
+    else if (!MovieAudio_GetCount(((void *)s->f4)) || !MovieVideo_GetCount(((void *)s->f0))) r = 1;
     else {
-        MovieAudio_GetTime(s->b, &x);
-        MovieVideo_GetTime(s->a, &y);
+        MovieAudio_GetTime(((void *)s->f4), &x);
+        MovieVideo_GetTime(((void *)s->f0), &y);
         r = GetRange(x - y);
     }
     return r;

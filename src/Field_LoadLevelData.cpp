@@ -1,12 +1,9 @@
 #include "game/bg_field.h"
-
+#include "game/field_scene.h"
 extern "C" {
 
 
-struct Field {
-    char pad00[0x50];
-    int f50;
-};
+
 
 struct Entry {
     int type;
@@ -31,7 +28,7 @@ struct List8 {
 };
 
 BgField *BgField_Get(void);
-Field *Field_Get(void);
+FieldScene *Field_Get(void);
 int Area_IsDungeon(int);
 int func_0896B24C(int);
 void *memset(void *, int, unsigned int);

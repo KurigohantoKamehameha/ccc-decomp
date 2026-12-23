@@ -1,2 +1,3 @@
-struct Q { int a; unsigned char b; unsigned char c; char p[2]; };
-extern "C" void MinimapFlags_Clear(struct Q *q){ for (int i = 0; i < 16; i++, q++) { q->a = -1; q->b = 0; q->c = 0; } }
+#include "game/enemy_flag.h"
+
+extern "C" void MinimapFlags_Clear(struct EnemyFlag *q){ for (int i = 0; i < 16; i++, q++) { q->id = -1; q->value = 0; q->used = 0; } }

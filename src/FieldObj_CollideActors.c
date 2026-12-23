@@ -1,6 +1,6 @@
+#include "game/field_obj_list.h"
 #include "game/save.h"
 #include "game/field_obj.h"
-typedef struct Node { struct FieldObj *obj; struct Node *next; } Node;
 
 struct A { char p0[0xC]; int c; char p1[0x18 - 0x10]; int x18; int x1C; char p2[0x40 - 0x20]; int x40; char p3[0x70 - 0x44]; int x70; };
 struct ANode { struct A *a; struct ANode *next; };
@@ -23,9 +23,9 @@ void FieldObj_CollideActors(void) {
             if (a->x40 & 0x4000) continue;
             if (!(a->x1C & 0x1000) && a->x70 == 5) continue;
             for (j = 0; j < 4; j++) {
-                Node *n;
+                FieldObjNode *n;
                 if (i == j) continue;
-                for (n = ((Node *)(g_FieldObjLists[j] + 0x230))->next; n != (Node *)(g_FieldObjLists[j] + 0x230); n = n->next) {
+                for (n = ((FieldObjNode *)(g_FieldObjLists[j] + 0x230))->next; n != (FieldObjNode *)(g_FieldObjLists[j] + 0x230); n = n->next) {
                     FieldObj *o = n->obj;
                     if (o->flags & 0x10200) continue;
                     if (o->flags & 0x80000000) {

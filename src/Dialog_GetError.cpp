@@ -1,9 +1,11 @@
+#include "game/binder.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Entry { char pad00[0x29]; unsigned char f29; } Entry;
+
 extern void *g_SystemDialog;
-Entry *Binder_Get(void);
+Binder *Binder_Get(void);
 int SystemDialog_IsBusy(void *);
 void *InstallNotice_Get(void);
 int InstallNotice_IsOpen(void *);

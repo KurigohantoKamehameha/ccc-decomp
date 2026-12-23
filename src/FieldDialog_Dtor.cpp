@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-struct Obj { char pad[0x34]; unsigned char f34; char pad2[0x44 - 0x35]; void* vtbl; char pad3[0x50 - 0x48]; char sub[1]; };
+#include "game/field_dialog.h"
 extern "C" char FieldDialog_vtable[1];
 extern "C" void PopupDialog_Dtor(void*, int);
-extern "C" void FieldDialog_Dtor(Obj* o, int flag){ if (o) { o->vtbl = FieldDialog_vtable; o->f34 = 1; PopupDialog_Dtor(o->sub, 2); List_Release(o, 0); if (flag & 1) Mem_Free(o); } }
+extern "C" void FieldDialog_Dtor(FieldDialog* o, int flag){ if (o) { o->vtable = FieldDialog_vtable; o->done = 1; PopupDialog_Dtor(o->popup, 2); List_Release(o, 0); if (flag & 1) Mem_Free(o); } }

@@ -1,3 +1,4 @@
+#include "game/color.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/trail.h"
@@ -16,11 +17,8 @@ struct Vtx {
     unsigned char a;
     char pad[3];
 };
-struct Col {
-    unsigned char r, g, b, a;
-};
 void sceVfpuMemcpy(void *, void *, int);
-int Trail_BuildTexVertices(struct Trail *s, struct Vtx *out, struct Col *col) {
+int Trail_BuildTexVertices(struct Trail *s, struct Vtx *out, struct Rgba *col) {
     float inv8 = 1.0f / s->length;
     float inv18 = 0.0f;
     unsigned int i;

@@ -1,9 +1,10 @@
-struct Key { unsigned short frame; char f2; char curve; };
-struct Anim { float time; char flags; unsigned char idx; };
-struct Key *KeyAnim_GetKey(void *, unsigned char, int);
-float KeyAnim_GetRatio(struct Anim *a, void *p1, unsigned char p2) {
-    struct Key *k0 = KeyAnim_GetKey(p1, p2, a->idx);
-    struct Key *k1 = KeyAnim_GetKey(p1, p2, a->idx + 1);
+#include "game/key_anim.h"
+
+
+struct AnimKey *KeyAnim_GetKey(void *, unsigned char, int);
+float KeyAnim_GetRatio(struct KeyAnim *a, void *p1, unsigned char p2) {
+    struct AnimKey *k0 = KeyAnim_GetKey(p1, p2, a->key);
+    struct AnimKey *k1 = KeyAnim_GetKey(p1, p2, a->key + 1);
     float r = 0.0f;
     if (k1->frame != 0x4000) {
         float span = (float)(k1->frame - k0->frame);

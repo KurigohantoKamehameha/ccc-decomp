@@ -1,12 +1,13 @@
+#include "game/gfx_vertex.h"
 #include "game/vec.h"
 #include "game/particle.h"
+#include "game/emitter.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
 typedef struct Node { float m[4][4]; unsigned char c[4]; } Node;
 
-typedef struct Obj { char pad0[0x28]; int blend; char pad2C[0xA8]; signed char flags; } Obj;
+
 void Vfpu_Mat4Identity(Mat44A *);
 void Vfpu_Mat4Mul(Mat44A *, Mat44A *, Mat44A *);
 void Vfpu_Vec3Scale(Vec3 *, Vec3 *, float);
@@ -28,13 +29,13 @@ void sceGuBlendFunc(int, int, int, int, int);
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 static inline void Set(Vec3WA *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; v->w = 0; }
-static inline void Pos(Vtx *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
-void Particle_DrawBurst(Particle *e, Obj *o) {
+static inline void Pos(TexColorVertex *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
+void Particle_DrawBurst(Particle *e, Emitter *o) {
     Mat44A m0, m1, m2, world;
     Vec3 size, pos, scr, half;
     Vec3WA at, eye, up;
     Node *n;
-    Vtx *v, *q;
+    TexColorVertex *v, *q;
     unsigned char *c;
     float lim, rx, ry, a, b, d, ang;
     int i, iw, ih, blend;
@@ -80,7 +81,7 @@ void Particle_DrawBurst(Particle *e, Obj *o) {
     float iu = 1.0f / 480.0f, iv = 1.0f / 272.0f;
     if (rx > lim) rx = lim;
     if (ry > lim) ry = lim;
-    ang = 0.0f; v = (Vtx *)sceGuGetMemory(0xF0);
+    ang = 0.0f; v = (TexColorVertex *)sceGuGetMemory(0xF0);
     i = 0; q = v;
     for (i = 0, q = v; i < cnt; i++, q++) {
         if (i == 0) {
@@ -114,7 +115,7 @@ void Particle_DrawBurst(Particle *e, Obj *o) {
     sceGuSetMatrix(1, &m1);
     Vfpu_Mat4Identity(&world);
     sceGuSetMatrix(2, &world);
-    blend = func_08956180(o->blend);
+    blend = func_08956180(((int)o->f28));
     if (blend == 0) sceGuBlendFunc(0, 2, 3, 0, 0);
     else if (blend == one) sceGuBlendFunc(0, 2, 10, 0, -1);
     else if (blend == two) sceGuBlendFunc(2, 2, 10, 0, -1);

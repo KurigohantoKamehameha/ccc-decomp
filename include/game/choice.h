@@ -4,7 +4,9 @@
 #include "game/vec.h"
 
 typedef struct Choice {
-    char pad0[0x44];
+    char pad0[0x34];
+    unsigned char f34;
+    char pad35[0xF];
     void *vtable;
     void *mob;
     char pad4C[0x4];

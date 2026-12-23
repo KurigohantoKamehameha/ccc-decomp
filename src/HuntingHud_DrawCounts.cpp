@@ -1,4 +1,5 @@
-struct O { char p[0x48]; int flags; };
+#include "game/hunting_hud.h"
+
 struct Img { char p[0xC]; int x, y; };
 struct GS { int f0, f4; char p8[0x14]; int f1C; };
 struct A { char p[0x3E4]; int hp; };
@@ -34,7 +35,7 @@ static inline void Digits(Img *im, char *buf, int x, int y, int color, int n)
 static inline int Num0() { if (Kind() == 2) return func_08821CA4(D_089BC01C); return FieldObj_CountByFlags(0x1000, 0x1010020); }
 static inline int Num1() { if (Kind() == 2) return 0; return Hp(0); }
 static inline int Num2() { if (Kind() == 2) return Var_Get(0x31); return Hp(2); }
-extern "C" void HuntingHud_DrawCounts(O *o)
+extern "C" void HuntingHud_DrawCounts(HuntingHud *o)
 {
     if (!(o->flags & 2)) return;
     if (o->flags & 4) return;

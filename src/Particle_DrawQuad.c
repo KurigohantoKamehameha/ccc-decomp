@@ -1,3 +1,5 @@
+#include "game/emitter.h"
+
 typedef struct T0
 {
   signed char pad0[0xC8];
@@ -6,7 +8,7 @@ typedef struct T0
   signed char padCC[0x172];
   short f23E;
 } T0;
-typedef struct T1 { char pad[0xF4]; int fF4; } T1;
+
 extern unsigned char D_08AF08AC;
 extern int D_08AF08B0;
 void EffectPack_BindTexture(void *, int, int, int);
@@ -14,7 +16,7 @@ int KeyAnim_IsFlag4(void *);
 void EffectRender_SetDepthTest(T0 *, int);
 int ParticlePool_GetMatrix(int);
 void Particle_DrawShape(T0 *, int, int, int);
-void Particle_DrawQuad(T0 *p0, T1 *p1, void *p2)
+void Particle_DrawQuad(T0 *p0, Emitter *p1, void *p2)
 {
   unsigned int n = 0;
   int m = 0;

@@ -1,12 +1,9 @@
+#include "game/emitter.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-struct Obj {
-    char pad00[0x28];
-    int f28;
-    char pad2C[0x7C];
-    int fA8;
-};
+
 extern int D_08AEFE70;
 extern unsigned int D_08AEFE74;
 void EffectRender_ResetColor(void);
@@ -15,14 +12,14 @@ void sceGuBlendFunc(int, int, int, int, int);
 void EffectRender_ResetDepth(void);
 void EffectRender_ResetTexCount(void);
 void sceGuDepthMask(int);
-void Emitter_SetBlend(struct Obj *a) {
+void Emitter_SetBlend(struct Emitter *a) {
     int one = 1;
     int c;
-    if (D_08AEFE70 != a->fA8) {
-        if (!a->fA8) {
+    if (D_08AEFE70 != a->timeKind) {
+        if (!a->timeKind) {
             EffectRender_ResetColor();
         }
-        D_08AEFE70 = a->fA8;
+        D_08AEFE70 = a->timeKind;
     }
     c = func_08956180(a->f28);
     if (c != D_08AEFE74) {

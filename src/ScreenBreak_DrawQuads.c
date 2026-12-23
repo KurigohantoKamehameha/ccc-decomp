@@ -1,18 +1,10 @@
+#include "game/gfx_vertex.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
 
-struct QuadVtx {
-    float u, v;
-    unsigned int color;
-    float x, y, z;
-};
 struct Quad {
-    struct QuadVtx v[4];
-};
-struct LineVtx {
-    unsigned int color;
-    float x, y, z;
+    struct TexColorVertex v[4];
 };
 struct Data {
     char pad0[0x4EC0];
@@ -86,10 +78,10 @@ void ScreenBreak_DrawQuads(void) {
     sceGuDisable(0x15, 1);
     sceGuBlendFunc(0, 6, 0xA, 0, -1);
     if (!(g_ScreenBreak.flags & 8)) {
-        struct LineVtx *v = (struct LineVtx *)sceGuGetMemory(0x2760);
+        struct ColorVertex *v = (struct ColorVertex *)sceGuGetMemory(0x2760);
         int count = 0;
         int i;
-        struct LineVtx *p;
+        struct ColorVertex *p;
         int idx = 0;
         for (i = 0; i < 0x7E; i++) {
             v[idx].x = g_ScreenBreak.data->quads[i].v[0].x;

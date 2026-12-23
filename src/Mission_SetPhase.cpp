@@ -1,2 +1,2 @@
-struct S { char pad[0x10]; int v; };
-extern "C" void Mission_SetPhase(S* s, int x){ s->v = x; }
+#include "game/screen_state.h"
+extern "C" void Mission_SetPhase(ScreenState* s, int x){ s->phase = x; }

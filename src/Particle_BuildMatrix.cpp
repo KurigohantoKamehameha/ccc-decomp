@@ -1,9 +1,10 @@
 #include "game/vec.h"
 #include "game/particle.h"
+#include "game/effect_texture.h"
 struct Bones;
 struct Model;
-struct Img { char p0[0x10]; int w, h; };
-struct Key { char p0[0xC]; Img **imgs; char p10[0x1F - 0x10]; unsigned char count; char p20[0xD4 - 0x20]; signed char flags; };
+
+struct Key { char p0[0xC]; EffectTexture **imgs; char p10[0x1F - 0x10]; unsigned char count; char p20[0xD4 - 0x20]; signed char flags; };
 struct Cfg { Key *key; Key *tex; int mode; int kind; int space; unsigned char follow; int noScale; int ofsScale; int useScale; };
 struct Sys { char p0[0x10]; Mat44A view; Mat44A world; short flags; char p92[0xF8 - 0x92]; Bones *bones; char pFC[0x120 - 0xFC]; Vec3 scale; };
 struct Node { Mat44A mat; unsigned char c[4]; };
@@ -32,8 +33,8 @@ void Model_GetPosition(Bones *, Vec4A *);
 void Model_GetRotation(Bones *, Mat44A *);
 void Bone_LoadPositionOrZero(Vec4A *, Bones *, int);
 void Bone_LoadRotation(Mat44A *, Bones *, int);
-signed char EffectTexture_GetId(Img *);
-void EffectTexture_GetSize(Img *, int *, int *);
+signed char EffectTexture_GetId(EffectTexture *);
+void EffectTexture_GetSize(EffectTexture *, int *, int *);
 void func_08998CAC(Mat44A *, const Mat44A *, const void *);
 void func_08998BD4(void *, const Mat44A *, const void *);
 Mat44A *EffectContext_GetInverseView(void);

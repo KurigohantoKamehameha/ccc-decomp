@@ -1,5 +1,5 @@
-typedef struct Color { unsigned char r, g, b, a; } Color;
-typedef struct Palette { short f00; unsigned short count; int f04, f08; Color *colors; } Palette;
+#include "game/color.h"
+typedef struct Palette { short f00; unsigned short count; int f04, f08; Rgba *colors; } Palette;
 typedef struct Res { int f00, f04, f08; Palette *palette; } Res;
 typedef struct Group { int f00, f04, count; } Group;
 typedef struct Slot { char pad00[0x18]; } Slot;
@@ -28,7 +28,7 @@ void BgField_UpdatePaletteFade(Fade *p)
                 for (j = 0; j < group->count; j++) {
                     Res *r = TexRef_GetTexture(&slots[j]);
                     if (r && r->f04) {
-                        Color *c = r->palette->colors;
+                        Rgba *c = r->palette->colors;
                         for (k = 0; k < r->palette->count; k++) {
                             c[k].a = (int)((float)(unsigned int)Alpha(from) + (float)(Alpha(to) - Alpha(from)) / (float)p->length * (float)p->time) & 0xFF;
                         }

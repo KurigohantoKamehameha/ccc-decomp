@@ -1,6 +1,5 @@
 #include "game/movie_video.h"
-
-typedef struct Arg { MovieVideo *s; } Arg;
+#include "game/movie_time.h"
 extern int D_08ADFD80;
 extern int D_08ADFD84;
 extern void MovieSync_WaitVideoStart(int);
@@ -10,7 +9,7 @@ extern int MovieVideo_GetCount(MovieVideo *);
 extern int MovieVideo_IsPaused(MovieVideo *);
 extern int sceKernelDelayThread(unsigned int);
 extern void MovieVideo_ClearPause(MovieVideo *);
-extern int MovieTime_CompareAv(Arg *);
+extern int MovieTime_CompareAv(MovieTime *);
 extern void MovieVideo_SetMode(MovieVideo *, int);
 extern int MovieVideo_GetMode(MovieVideo *);
 extern void MovieVideo_ShowFrame(MovieVideo *);
@@ -20,10 +19,10 @@ extern void MovieSync_WaitVblank(int);
 extern void Gfx_SwapBuffers(void);
 extern void MovieSync_SetFlag(int, int);
 extern int sceKernelExitThread(int);
-int MovieVideo_ThreadMain(unsigned int argc, Arg **argv)
+int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv)
 {
-    Arg *a = *argv;
-    MovieVideo *s = a->s;
+    MovieTime *a = *argv;
+    MovieVideo *s = a->f0;
     MovieSync_WaitVideoStart(s->thread);
     func_089967BC(1);
     for (;;) {

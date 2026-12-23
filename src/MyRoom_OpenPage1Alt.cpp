@@ -1,8 +1,8 @@
+#include "game/my_room_param.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/my_room.h"
-struct R { int a; int b; int c; int d; int e; int f; unsigned char g; };
 
-extern "C" void MyRoom_SetParam(void *, struct R *);
+extern "C" void MyRoom_SetParam(void *, struct MyRoomParam *);
 extern "C" void MyRoom_SetPhase(void *, int);
-extern "C" void MyRoom_OpenPage1Alt(struct MyRoom *s){ struct R r; r.a = s->f124[0]; r.c = s->f124[2]; r.d = s->f124[3]; r.e = s->f124[4]; r.f = s->f124[5]; r.g = s->f13C; r.b = s->params[1]; MyRoom_SetParam(s->state, &r); s->f1B4 = 1; Layout_PlayMotion(((char *)&s->background), 3, 1, 0); MyRoom_SetPhase(s->state, 1); }
+extern "C" void MyRoom_OpenPage1Alt(struct MyRoom *s){ struct MyRoomParam r; r.page = s->f124[0]; r.f8 = s->f124[2]; r.fC = s->f124[3]; r.f10 = s->f124[4]; r.f14 = s->f124[5]; r.f18 = s->f13C; r.f4 = s->params[1]; MyRoom_SetParam(s->state, &r); s->f1B4 = 1; Layout_PlayMotion(((char *)&s->background), 3, 1, 0); MyRoom_SetPhase(s->state, 1); }

@@ -1,8 +1,8 @@
+#include "game/gfx_vertex.h"
 #include "game/vec.h"
 #include "game/minimap.h"
 #define PO(v, a, b, c, l, p, x, y) v, x, y, a, b, c, l, p
 extern "C" {
-struct Vtx { float u, v; int color; float x, y, z; };
 struct Actor { char p0[0xC]; int kind; char p10[4]; int id; char p18[0x40 - 0x18]; int flags; };
 struct Node { Actor *obj; Node *next; };
 struct Group { Node head; char pad[0x1C10 - 8]; };
@@ -24,7 +24,7 @@ int FieldStatus_GetFlags(void);
 void *memset(void *, int, unsigned);
 signed char *func_088E1704(struct Arr *, int);
 int SaveBit_Get(int, int, int);
-int Gfx_DrawPoly(PO(Vtx *, int, int, int, int, int, float, float));
+int Gfx_DrawPoly(PO(TexColorVertex *, int, int, int, int, int, float, float));
 char *strstr(const char *, const char *);
 Image *Gfx_UseTexture(unsigned);
 void Gfx_RotatePoint(float *, float *, float);
@@ -50,9 +50,9 @@ extern const int D_089BC354[2], D_089BC35C[2], D_089BC364[2], D_089BC36C[2], D_0
 }
 static inline void Sub(Vec3WA &r, const Vec3 &a, const Vec3WA &b) { Vec3WA t; Vfpu_Vec3Sub(&t, &a, &b); r.x = t.x; r.y = t.y; r.z = t.z; }
 static inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-static inline void SetPos(Vtx *q, float x, float y, float z) { q->x = x; q->y = y; q->z = z; }
-static inline void SetUv(Vtx *q, float u, float v) { q->u = u; q->v = v; }
-static inline void SetColor(Vtx *q, int color) { for (int i = 0; i < 4; i++) q[i].color = color; }
+static inline void SetPos(TexColorVertex *q, float x, float y, float z) { q->x = x; q->y = y; q->z = z; }
+static inline void SetUv(TexColorVertex *q, float u, float v) { q->u = u; q->v = v; }
+static inline void SetColor(TexColorVertex *q, int color) { for (int i = 0; i < 4; i++) q[i].color = color; }
 #define QUAD(q) \
     SetPos(&q[0], 0.0f, 0.0f, 0.0f); SetPos(&q[1], ftile, 0.0f, 0.0f); SetPos(&q[2], 0.0f, ftile, 0.0f); SetPos(&q[3], ftile, ftile, 0.0f); \
     SetUv(&q[0], 0.0f, 0.0f); SetUv(&q[1], ftile, 0.0f); SetUv(&q[2], 0.0f, ftile); SetUv(&q[3], ftile, ftile)
@@ -88,7 +88,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
     Tile *tiles = ((Tile *)map->tiles);
     File **files = ((File **)map->files);
     int flags = FieldStatus_GetFlags();
-    Vtx qa[4], qb[4];
+    TexColorVertex qa[4], qb[4];
     memset(qa, 0, sizeof(qa));
     float ftile = (float)tile;
     QUAD(qa);
@@ -157,7 +157,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                                 int id = 0x1160001;
                                 Image *im = Gfx_UseTexture(id);
                                 if (im) {
-                                    Vtx q[4];
+                                    TexColorVertex q[4];
                                     float size = 1.0f;
                                     float iw = (float)im->w * size;
                                     float ih = (float)im->h * size;

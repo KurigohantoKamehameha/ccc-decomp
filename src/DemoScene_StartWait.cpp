@@ -1,2 +1,3 @@
-struct S { char pad[0x48]; int v; };
-extern "C" void DemoScene_StartWait(S* s){ s->v = 10; }
+#include "game/scenes.h"
+
+extern "C" void DemoScene_StartWait(DemoScene* s){ s->step = 10; }

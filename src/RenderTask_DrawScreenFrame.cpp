@@ -1,11 +1,7 @@
+#include "game/gfx_vertex.h"
 #include "game/mob_layout.h"
 
 extern "C" {
-typedef struct {
-    float u, v;
-    unsigned int color;
-    float x, y, z;
-} Vtx;
 
 typedef struct {
     char pad00[0x8];
@@ -18,11 +14,11 @@ typedef struct {
     unsigned char f187;
 } Sub;
 extern int g_DialogWindowLayer;
-extern void Gfx_DrawPoly(float, float, Vtx *, int, int, int, int, int);
+extern void Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
 extern void *func_0888E758(void);
 extern void func_0888E7BC(void *);
 int RenderTask_DrawScreenFrame(MobLayout *a0, Sub *a1) {
-    Vtx v[4];
+    TexColorVertex v[4];
     if (a1->f187 == 0) {
         return 1;
     }

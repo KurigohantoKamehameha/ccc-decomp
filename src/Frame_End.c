@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 #include "game/save.h"
-typedef struct Fx { int d[6]; } Fx;
+#include "game/screen_buffers.h"
 extern unsigned char g_EffectsBeforeUi;
 extern unsigned char g_FrameInterval;
 extern void *g_SystemDialog;
@@ -8,12 +8,12 @@ extern void EffectSystem_DrawFront(void);
 extern void EffectSystem_DrawBack(void);
 extern void EffectSystem_DrawOverlay(void);
 extern void BgField_DrawCurrentModelShadows(void);
-extern void ScreenFx_Ctor(Fx *);
-extern void ScreenFx_Begin(Fx *);
-extern void ScreenFx_DrawBloom(Fx *, int, int, int);
-extern void ScreenFx_DrawZoom(Fx *, int, float);
-extern void ScreenFx_DrawShifted(Fx *, int, int);
-extern void ScreenFx_End(Fx *);
+extern void ScreenFx_Ctor(ScreenBuffers *);
+extern void ScreenFx_Begin(ScreenBuffers *);
+extern void ScreenFx_DrawBloom(ScreenBuffers *, int, int, int);
+extern void ScreenFx_DrawZoom(ScreenBuffers *, int, float);
+extern void ScreenFx_DrawShifted(ScreenBuffers *, int, int);
+extern void ScreenFx_End(ScreenBuffers *);
 extern void ScreenFilter_Draw(int);
 extern void GfxCmd_FlushFront(void);
 extern void ScreenBreak_Draw(void);
@@ -33,7 +33,7 @@ void Frame_End(void)
     }
     BgField_DrawCurrentModelShadows();
     if (g_GameState.ev[0] | g_GameState.ev[4] | g_GameState.ev[7]) {
-        Fx fx;
+        ScreenBuffers fx;
         ScreenFx_Ctor(&fx);
         ScreenFx_Begin(&fx);
         if (g_GameState.ev[0])

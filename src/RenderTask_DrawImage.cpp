@@ -1,6 +1,6 @@
+#include "game/gfx_vertex.h"
 #include "game/vec.h"
 #include "game/mob_layout.h"
-typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
 typedef struct Item { int f0; int tex; int a; int b; int pri; char p14[0x10]; int w; int h; char p2C[0x158]; union { int color; unsigned char c[4]; } k; char p188[0x18]; Mat4A m; } Item;
 
 extern "C" {
@@ -8,9 +8,9 @@ extern int g_DialogTextLayer;
 void *memcpy(void *, const void *, unsigned int);
 void RenderTask_ApplyCamera(Mat4A *, Item *);
 void func_08998BD4(Vec4A *, Mat4A *, Vec4A *);
-int Gfx_DrawPoly(Vtx *, int, int, int, int, int, float, float);
+int Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
 }
-static __inline void Draw(MobLayout *o, Item *e, Vtx *v)
+static __inline void Draw(MobLayout *o, Item *e, TexColorVertex *v)
 {
     if (g_DialogTextLayer < 0) Gfx_DrawPoly(v, e->a, e->b, e->tex, o->layer, e->pri, 0.0f, 0.0f);
     else Gfx_DrawPoly(v, e->a, e->b, e->tex, g_DialogTextLayer, e->pri, 0.0f, 0.0f);
@@ -20,7 +20,7 @@ int RenderTask_DrawImage(MobLayout *o, Item *e)
 {
     Vec4A p;
     Mat4A m;
-    Vtx vt[4];
+    TexColorVertex vt[4];
     int r = 1;
     int i, j;
     if (e->k.c[3]) {

@@ -1,7 +1,7 @@
+#include "game/gfx_vertex.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
 typedef struct Wave { int on; float amp, speed; int phase; int _mz; int color; int flash; float fade; float steps; } Wave;
 extern int g_FrameIndex;
 extern int g_Camera;
@@ -29,9 +29,9 @@ void sceGuBlendFunc(int, int, int, int, int);
 void sceGuDepthMask(int);
 void sceGuSetAllStatus(int);
 float func_08999470(float);
-static inline void Pos(Vtx *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
-static inline void Uv(Vtx *v, float s, float t) { v->u = s; v->v = t; }
-static inline void Rect(Vtx *v, float x0, float y0, float x1, float y1) { Pos(&v[0], x0, y0, 0.0f); Pos(&v[1], x1, y0, 0.0f); Pos(&v[2], x0, y1, 0.0f); Pos(&v[3], x1, y1, 0.0f); }
+static inline void Pos(TexColorVertex *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
+static inline void Uv(TexColorVertex *v, float s, float t) { v->u = s; v->v = t; }
+static inline void Rect(TexColorVertex *v, float x0, float y0, float x1, float y1) { Pos(&v[0], x0, y0, 0.0f); Pos(&v[1], x1, y0, 0.0f); Pos(&v[2], x0, y1, 0.0f); Pos(&v[3], x1, y1, 0.0f); }
 static inline int Index(void) { int i = 0; if (g_FrameIndex & 1) i = 1; return i; }
 static inline int Off(int i) { int o = 0; if (i) o = 0x44000; return o; }
 static inline int Back(void) { return Off(Index()); }
@@ -56,7 +56,7 @@ void FieldScreen_DrawWave(void) {
     int back = Back();
     func_0899728C(0, 0x200, 0x200, 0x200, back + vram);
     {
-    Vtx *v = (Vtx *)sceGuGetMemory(0x60); Rect(v, 0.0f, 0.0f, 256.0f, 256.0f);
+    TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(0x60); Rect(v, 0.0f, 0.0f, 256.0f, 256.0f);
     for (int i = 0; i < 4; i++) v[i].color = -1;
     Uv(&v[0], 0.0f, 0.0f); Uv(&v[1], 480.0f, 0.0f); Uv(&v[2], 0.0f, 272.0f); Uv(&v[3], 480.0f, 272.0f);
     sceGuDrawArray(4, 0x80019F, 4, 0, v);
@@ -84,17 +84,17 @@ void FieldScreen_DrawWave(void) {
     sceGuDepthMask(1);
     phase = w->phase;
     scroll = 0;
-    Vtx *mem = (Vtx *)sceGuGetMemory(0x1B00);
+    TexColorVertex *mem = (TexColorVertex *)sceGuGetMemory(0x1B00);
     a_step = w->amp / w->steps;
     y = 0.0f; prev = cur = a_step; base = phase;
     for (int row = 0; row < 9; row++) {
-        Vtx *v = mem + row * 32;
+        TexColorVertex *v = mem + row * 32;
         float x = 0.0f;
         int i = 0;
         float a = (phase + scroll) * 0.017453292f;
         float t = 30.117647f;
         t *= row;
-        for (Vtx *q = v; i < 32; i += 2, q += 2) {
+        for (TexColorVertex *q = v; i < 32; i += 2, q += 2) {
             Pos(&q[0], x, y, 0.0f);
             Pos(&q[1], x, q[0].y + 32.0f, 0.0f);
             { int c = w->color; q[0].color = c; q[1].color = c; }
@@ -120,7 +120,7 @@ void FieldScreen_DrawWave(void) {
     if (w->flash) {
         func_0899699C(9);
         sceGuBlendFunc(1, 2, 0, 0, 0);
-        Vtx *v = (Vtx *)sceGuGetMemory(0x60);
+        TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(0x60);
         Rect(v, 0.0f, 0.0f, 480.0f, 272.0f);
         for (int i = 0; i < 4; i++) { v[i].u = 0.0f; v[i].v = 0.0f; v[i].color = -1; }
         sceGuDrawArray(4, 0x80019F, 4, 0, v);

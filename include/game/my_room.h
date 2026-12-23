@@ -19,7 +19,9 @@ typedef struct MyRoomItem {
 typedef struct MyRoom {
     char pad0[0x10];
     int f10;
-    char pad14[0x30];
+    char pad14[0x20];
+    unsigned char f34;
+    char pad35[0xF];
     void *vtable;
     char pad48[0x8];
     Layout background;

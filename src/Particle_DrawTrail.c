@@ -1,6 +1,6 @@
 #include "game/vec.h"
 #include "game/particle.h"
-typedef struct Ctx { char pad[0xF4]; int fF4; int fF8; } Ctx;
+#include "game/emitter.h"
 typedef struct Cam { char pad[0x90]; short flags; char pad92[0x120 - 0x92]; float sx, sy; } Cam;
 typedef struct Img { char pad[0x40]; int f40; } Img;
 extern unsigned char D_08AF08AC;
@@ -10,7 +10,7 @@ extern void EffectRender_SetDepthTest(Particle *, int);
 extern Img *ParticlePool_GetMatrix(int);
 extern Cam *EffectContext_GetEffect(void);
 extern void Trail_Draw(int, unsigned char, Img *, int, void *, float, float);
-void Particle_DrawTrail(Particle *s, Ctx *c, void *dst)
+void Particle_DrawTrail(Particle *s, Emitter *c, void *dst)
 {
     unsigned int n = 0;
     Vec3 v;

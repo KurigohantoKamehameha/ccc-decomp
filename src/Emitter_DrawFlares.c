@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
-
+#include "game/emitter.h"
 typedef struct {
     char pad00[0x50];
 } Strip;
@@ -16,14 +16,7 @@ typedef struct {
     int f398;
     signed char f39C;
 } Global;
-typedef struct {
-    char pad00[0xC];
-    void *f0C;
-    int f10;
-    void *f14;
-    char pad18[0xDC];
-    void *fF4;
-} Obj0;
+
 extern Global g_EffectWorkBuffer;
 extern void *sceGeEdramGetAddr(void);
 extern void *KeyAnim_GetKey(void *, int, int);
@@ -36,10 +29,10 @@ extern void func_0899699C(int);
 extern void EffectPack_BindTexture(void *, int, int, void *);
 extern void func_08996FA8(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
-void Emitter_DrawFlares(Obj0 *s0, void *s1) {
+void Emitter_DrawFlares(Emitter *s0, void *s1) {
     unsigned int edram = (unsigned int)sceGeEdramGetAddr();
     int v = (edram + (int)g_EffectWorkBuffer.f394 + (int)g_EffectWorkBuffer.f390 + 0x883C0) & 0xFFFF;
-    unsigned short *p = (unsigned short *)KeyAnim_GetKey(s0->f0C, 0x1C, 0);
+    unsigned short *p = (unsigned short *)KeyAnim_GetKey(s0->shapeKeys, 0x1C, 0);
     if (*p != 0 && v >= *p) {
         g_EffectWorkBuffer.f39C &= ~1;
     }

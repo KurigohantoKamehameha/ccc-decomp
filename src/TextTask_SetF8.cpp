@@ -1,5 +1,3 @@
-struct S1;
-struct S2;
-struct S1 { char pad0[0x24]; S2* f24; };
-struct S2 { char pad0[0x8]; int f8; };
-extern "C" void TextTask_SetF8(S1* p0, int p1){ if (p0->f24 != 0) { p0->f24->f8 = p1; } else {  } return; }
+#include "game/render_task.h"
+#include "game/text_scroll.h"
+extern "C" void TextTask_SetF8(RenderTask* p0, int p1){ if (((TextScroll *)p0->font) != 0) { ((TextScroll *)p0->font)->f8 = p1; } else {  } return; }

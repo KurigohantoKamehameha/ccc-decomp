@@ -1,9 +1,5 @@
+#include "game/gfx_vertex.h"
 extern "C" {
-struct Vtx {
-    float u, v;
-    unsigned int color;
-    float x, y, z;
-};
 struct Font {
     int w, h;
 };
@@ -36,7 +32,7 @@ struct TextObj {
     int f40;
     int *f44;
     char *f48;
-    struct Vtx *f4C;
+    struct TexColorVertex *f4C;
     struct Font *f50;
     struct Font *f54;
 };

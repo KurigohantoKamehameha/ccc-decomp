@@ -1,15 +1,13 @@
 #include "game/particle.h"
-
-typedef struct X { char p[0xA8]; int kind; } X;
-
-void Particle_DrawQuad(Particle *, X *, int);
-void Particle_DrawPoint(Particle *, X *, int);
-void Particle_DrawModel(Particle *, X *, int);
-void Particle_DrawTrail(Particle *, X *, int);
-void Particle_Draw(Particle *o, X *x, int a)
+#include "game/emitter.h"
+void Particle_DrawQuad(Particle *, Emitter *, int);
+void Particle_DrawPoint(Particle *, Emitter *, int);
+void Particle_DrawModel(Particle *, Emitter *, int);
+void Particle_DrawTrail(Particle *, Emitter *, int);
+void Particle_Draw(Particle *o, Emitter *x, int a)
 {
     if (o->flags & 8) {
-        switch (x->kind) {
+        switch (x->timeKind) {
         case 0: Particle_DrawQuad(o, x, a); break;
         case 1: Particle_DrawPoint(o, x, a); break;
         case 2: Particle_DrawModel(o, x, a); break;

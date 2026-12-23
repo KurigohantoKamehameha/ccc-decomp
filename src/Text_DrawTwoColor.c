@@ -1,10 +1,6 @@
+#include "game/gfx_vertex.h"
 #include "game/funcs.h"
 #include "game/protos.h"
-struct Vtx {
-    float u, v;
-    unsigned int color;
-    float x, y, z;
-};
 struct TextObj {
     int f0;
     int f4;
@@ -25,11 +21,11 @@ struct TextObj {
     int f40;
     int f44;
     void *f48;
-    struct Vtx *f4C;
+    struct TexColorVertex *f4C;
     int f50;
     int f54;
 };
-struct Vtx *sceGuGetMemory(int);
+struct TexColorVertex *sceGuGetMemory(int);
 int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2, float sx, float sy, int f18, unsigned int f1C, int s7, int s6, int s5, int s4) {
     struct TextObj *o = GfxCmd_New(0x58);
     if (o) {

@@ -1,16 +1,16 @@
 #ifndef GAME_DESIGN_DATA_H
 #define GAME_DESIGN_DATA_H
 
-#include "game/vec.h"
+#include "game/design_parts.h"
 
 typedef struct DesignData {
     int f0;
     int modelCount;
     int partCount;
     int markerCount;
-    void *models;
-    void *parts;
-    void *markers;
+    DesignModel *models;
+    DesignPart *parts;
+    DesignMarker *markers;
 } DesignData;
 
 #endif

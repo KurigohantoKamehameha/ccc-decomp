@@ -1,6 +1,8 @@
+#include "game/movie_time.h"
+
 typedef struct Au { int f0; int f4; } Au;
 typedef struct Stream { void *f0; Au *au; } Stream;
-typedef struct Ctx { void *buf; } Ctx;
+
 typedef struct Detail { int f0; int f4; int w; int h; int f10[12]; } Detail;
 extern int D_08ADFD58;
 int MovieVideo_GetFreeCount(void *b);
@@ -9,11 +11,11 @@ void MovieVideo_GetWriteBuffer(void *b, int *out);
 int sceMpegAvcDecodeYCbCr(void *mpeg, Au *au, int *buf, int *init);
 int sceMpegAvcDecodeDetail(void *mpeg, Detail *d);
 void MovieVideo_SetWindow(void *b, int w, int h);
-void MovieTime_Push(Ctx *c, int pts);
-void MovieTime_Pop(Ctx *c, int *out);
+void MovieTime_Push(MovieTime *c, int pts);
+void MovieTime_Pop(MovieTime *c, int *out);
 void MovieVideo_SetTime(void *b, int v);
 void MovieVideo_Push(void *b);
-int Movie_DecodeVideo(void *mpeg, Stream *st, Ctx *c)
+int Movie_DecodeVideo(void *mpeg, Stream *st, MovieTime *c)
 {
     int buf;
     int x;
@@ -21,10 +23,10 @@ int Movie_DecodeVideo(void *mpeg, Stream *st, Ctx *c)
     int attr;
     Detail d;
     int r;
-    if (MovieVideo_GetFreeCount(c->buf) == 0) {
+    if (MovieVideo_GetFreeCount(c->f0) == 0) {
         r = 1;
     } else if ((r = sceMpegGetAvcAu(mpeg, st->f0, st->au, &attr)) == 0) {
-        MovieVideo_GetWriteBuffer(c->buf, &buf);
+        MovieVideo_GetWriteBuffer(c->f0, &buf);
         D_08ADFD58 = buf;
         r = sceMpegAvcDecodeYCbCr(mpeg, st->au, &D_08ADFD58, &init);
         if (r == 0) {
@@ -33,13 +35,13 @@ int Movie_DecodeVideo(void *mpeg, Stream *st, Ctx *c)
                 if (r != 0)
                     goto end;
             }
-            MovieVideo_SetWindow(c->buf, d.w, d.h);
+            MovieVideo_SetWindow(c->f0, d.w, d.h);
             MovieTime_Push(c, st->au->f4);
             r = 0;
             if (init == 1) {
                 MovieTime_Pop(c, &x);
-                MovieVideo_SetTime(c->buf, x);
-                MovieVideo_Push(c->buf);
+                MovieVideo_SetTime(c->f0, x);
+                MovieVideo_Push(c->f0);
                 r = 0;
             }
         }

@@ -6,7 +6,9 @@
 #include "game/layout.h"
 
 typedef struct Poem {
-    char pad0[0x44];
+    char pad0[0x34];
+    unsigned char f34;
+    char pad35[0xF];
     void *vtable;
     char pad48[0x8];
     Layout layout;

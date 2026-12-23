@@ -1,2 +1,3 @@
-struct O { int a, b, f8; };
-extern "C" int BlockHeap_GetFreeSize(O* o){ return o->f8; }
+#include "game/block_heap.h"
+
+extern "C" int BlockHeap_GetFreeSize(BlockHeap* o){ return o->freeSize; }

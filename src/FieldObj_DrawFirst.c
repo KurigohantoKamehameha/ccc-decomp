@@ -1,9 +1,6 @@
+#include "game/field_obj_list.h"
 #include "game/script.h"
 #include "game/field_obj.h"
-struct Node {
-    struct FieldObj *obj;
-    struct Node *next;
-};
 struct GameState {
     int f00;
     unsigned int flags;
@@ -30,9 +27,9 @@ void FieldObj_DrawFirst(void) {
         }
     }
     for (j = 0; j < 4; j++) {
-        struct Node *head = (struct Node *)(g_FieldObjLists[j] + 0x230);
-        struct Node *n;
-        for (n = head->next; n != (struct Node *)(g_FieldObjLists[j] + 0x230); n = n->next) {
+        struct FieldObjNode *head = (struct FieldObjNode *)(g_FieldObjLists[j] + 0x230);
+        struct FieldObjNode *n;
+        for (n = head->next; n != (struct FieldObjNode *)(g_FieldObjLists[j] + 0x230); n = n->next) {
             struct FieldObj *o = n->obj;
             if ((o->flags & 0x10000) == 0) {
                 if ((o->f0F0 & 1) == 0 && (o->f0F0 & 4) != 0) {

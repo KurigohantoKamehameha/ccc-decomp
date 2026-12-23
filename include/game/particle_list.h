@@ -3,13 +3,13 @@
 
 #include "game/vec.h"
 
-typedef struct ParticleListNode {
+typedef struct ParticleList {
     short current;
     short previous;
     short f4;
     short f6;
     short next;
-    short wait;
-} ParticleListNode;
+    short count;
+} ParticleList;
 
 #endif

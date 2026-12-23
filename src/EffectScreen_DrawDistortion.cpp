@@ -1,7 +1,7 @@
+#include "game/gfx_vertex.h"
 #include "game/vec.h"
 
 extern "C" {
-typedef struct Vtx { float u, v, x, y, z; } Vtx;
 void Vfpu_Mat4Identity(Mat44A *);
 void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
 void sceGuSetMatrix(int, Mat44A *);
@@ -35,14 +35,14 @@ static inline void Setup(void) {
 void EffectScreen_DrawDistortion(Vec3 pp, Vec3 ps, int col) {
     float px, py, wx, wy, w, h, cx, cy, xs, ys, t, r, u, tv, x, y;
     int ny, n;
-    Vtx *v, *q;
+    TexVertex *v, *q;
     Setup();
     sceGuTexOffset(0.0f, 0.0f);
     w = 512.0f; h = w;
     wx = ps.x; wy = ps.y; cx = w * 0.5f; t = h / wx; px = pp.x; cy = h * 0.5f; xs = h * wx / h; py = pp.y; ys = h * wy / h;
     n = Ceil(t) * 2 + 2;
     ny = Ceil(w / xs);
-    v = (Vtx *)sceGuGetMemory((n + ny * 2) * sizeof(Vtx));
+    v = (TexVertex *)sceGuGetMemory((n + ny * 2) * sizeof(TexVertex));
     v->u = px / w; v->v = py / w; v->x = px; v->y = py; v->z = 0.0f;
     n = 1;
     q = v + 1;

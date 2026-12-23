@@ -1,4 +1,5 @@
-struct G { int f0; int f4; int f8; int fC; int f10; int f14; int f18; int f1C; unsigned char b20; char p[3]; int f24; unsigned char b28; unsigned char b29; };
-extern "C" G* Binder_Get(void);
-extern "C" G g_Binder;
-extern "C" G* Binder_Get(void){ return &g_Binder; }
+#include "game/binder.h"
+
+extern "C" Binder* Binder_Get(void);
+extern "C" Binder g_Binder;
+extern "C" Binder* Binder_Get(void){ return &g_Binder; }

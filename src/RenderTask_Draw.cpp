@@ -1,3 +1,4 @@
+#include "game/gfx_vertex.h"
 #include "game/vec.h"
 #include "game/mob_layout.h"
 #ifdef __cplusplus
@@ -5,7 +6,6 @@ extern "C" {
 #endif
 typedef struct __attribute__((aligned(16))) Mat { float m[12]; Vec2W t; } Mat;
 typedef struct FMat { float m[12]; float x, y, z, w; } FMat;
-typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
 typedef struct Sub { char p0[0x14]; int flags; } Sub;
 typedef struct Tex { char p0[8]; Sub *sub; } Tex;
 typedef struct Img { int f0; int tw, th; int w, h; Tex *tex; } Img;
@@ -19,15 +19,15 @@ void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Mul(void *, const void *, const void *);
 Img *TexBank_GetImage(int);
 void func_08998BD4(Vec4A *, void *, Vec4A *);
-void Gfx_DrawTiledImage(Vtx *, int, int, int, int, int, float, float);
-void Gfx_DrawPoly(Vtx *, int, int, int, int, int, float, float);
+void Gfx_DrawTiledImage(TexColorVertex *, int, int, int, int, int, float, float);
+void Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
 void RenderTask_Draw(MobLayout *c, Elem *e) {
     int r = 0;
     if (e->cb != -1) r = D_08A2A178[e->cb & 0xFFFF](c, e);
     if (!r) {
         Vec4A v;
         Mat m;
-        Vtx vt[4];
+        TexColorVertex vt[4];
         memcpy(&m, e->mat, 0x40);
         if (e->flags & 0x20) {
             Vec2W a, b, d, q; d.x = m.t.x - g_LayoutCamera->x; d.y = m.t.y - g_LayoutCamera->y; b = d; a = b; m.t.x = a.x; m.t.y = a.y;

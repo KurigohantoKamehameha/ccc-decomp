@@ -1,11 +1,10 @@
 #include "game/vec.h"
-
-typedef struct Part { char p0[0x30]; void *k30; char p34[0xA4 - 0x34]; float fA4; char pA8[0xD4 - 0xA8]; signed char d4; } Part;
+#include "game/emitter.h"
 typedef struct O { char p0[0x9C]; Vec3 pos; Vec3 old; Vec3 vel; char pC0[0x118 - 0xC0]; float f118; char p11C[0x170 - 0x11C]; char s170[0x14]; float f184; char p188[0x1AC - 0x188]; float f1AC; char p1B0[8]; float f1B8; char p1BC[0x23C - 0x1BC]; signed char f23C, f23D; } O;
 float EffectTime_GetParticleStep(void); int KeyAnim_IsFlag4(void *); void Vfpu_Vec3Scale(Vec3 *, const Vec3 *, float); void sceVfpuMemset(void *, int, int); unsigned short func_089561B4(void *);
 void Particle_GetForceWorld(O *, Vec3 *, float); void Particle_GetForceLocal(O *, Vec3 *, float); void Particle_GetForceRotated(O *, Vec3 *, float); void Vfpu_Vec3Add(Vec3 *, const Vec3 *, const Vec3 *); double fabs(double); double func_08994908(double, double);
-static __inline int Flip(Part *p) { return ((unsigned)(p->d4 & 0x10)) >> 4; }
-void Particle_UpdateMove(O *o, Part *p)
+static __inline int Flip(Emitter *p) { return ((unsigned)(p->flags & 0x10)) >> 4; }
+void Particle_UpdateMove(O *o, Emitter *p)
 {
     Vec3 v;
     Vec3 d;
@@ -26,7 +25,7 @@ void Particle_UpdateMove(O *o, Part *p)
         else
         sceVfpuMemset(&v, 0, sizeof(Vec3));
         if (r != 0.0f) {
-            switch (func_089561B4(p->k30)) {
+            switch (func_089561B4(p->f30)) {
                 case 0:
                 Particle_GetForceWorld(o, &d, r);
                 break;

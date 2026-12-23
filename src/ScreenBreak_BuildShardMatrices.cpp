@@ -1,7 +1,7 @@
+#include "game/gfx_vertex.h"
 #include "game/vec.h"
 
-struct Vtx { float u, v; unsigned int color; float x, y, z; };
-struct Shard { Vtx v[8]; };
+struct Shard { TexColorVertex v[8]; };
 struct Pool {
     Shard shards[0x69];
     char pad4EC0[0x2F40];

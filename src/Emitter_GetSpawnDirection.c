@@ -1,7 +1,7 @@
 #include "game/vec.h"
-
+#include "game/emitter.h"
 typedef struct Cam { char pad[0xF8]; void *skel; } Cam;
-typedef struct O { char p0[0xC]; void *key; char p10[0xD4 - 0x10]; signed char d4, d5; } O;
+
 Cam *EffectContext_GetEffect(void);
 unsigned short func_089560EC(void *);
 int func_089560E0(void *);
@@ -23,12 +23,12 @@ float Math_DegToRad(float);
 extern const Vec3 D_08A1F678;
 extern const Vec3 D_08A1F684;
 extern float D_08A1F750;
-void Emitter_GetSpawnDirection(O *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a, Vec3 *b, float ang, float rnd)
+void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a, Vec3 *b, float ang, float rnd)
 {
     Mat4A t;
     Cam *c = EffectContext_GetEffect();
-    int kind = func_089560EC(o->key);
-    int mode = func_089560E0(o->key);
+    int kind = func_089560EC(o->shapeKeys);
+    int mode = func_089560E0(o->shapeKeys);
     Vfpu_Mat4Identity(&t);
     switch (kind) {
         case 0:
@@ -37,7 +37,7 @@ void Emitter_GetSpawnDirection(O *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a, Vec3
         *out = *v;
         break;
         case 6:
-        if (m && (o->d5 & 6) == 4) {
+        if (m && (o->flags2 & 6) == 4) {
             Mat4_TransformDir(out, v, m);
         } else {
             *out = *v;
@@ -46,7 +46,7 @@ void Emitter_GetSpawnDirection(O *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a, Vec3
         case 21:
         case 22: {
             void *sk = c->skel;
-            if (sk && (o->d5 & 6) != 4) {
+            if (sk && (o->flags2 & 6) != 4) {
                 Mat4A u;
                 Model_GetRotation(sk, &u);
                 Mat4_TransformDir(out, v, &u);
@@ -66,7 +66,7 @@ void Emitter_GetSpawnDirection(O *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a, Vec3
         default:
         if ((unsigned int)kind >= 0x1A && (unsigned int)kind < 0x402) {
             void *sk = c->skel;
-            if (sk && (o->d5 & 6) != 4) {
+            if (sk && (o->flags2 & 6) != 4) {
                 Mat4A u;
                 Bone_LoadRotation(&u, sk, kind - 0x1A);
                 Mat4_TransformDir(out, v, &u);

@@ -1,6 +1,5 @@
 #include "game/vec.h"
-
-typedef struct Node { char pad[4]; void *bone; void *key; } Node;
+#include "game/emitter.h"
 typedef struct Joint { char pad[0x134]; Vec3 rot; } Joint;
 typedef struct Cam { char pad[0xF8]; void *skel; } Cam;
 Cam *EffectContext_GetEffect(void);
@@ -15,11 +14,11 @@ void Random_VecInSphere(Mat4A *, float *);
 void sceVfpuMatrix4Rot(Mat4A *, Mat4A *, Vec3 *);
 void Mat4_TransformDir(Mat4A *, Mat4A *, Mat4A *);
 void Bone_LoadRotation(Mat4A *, void *, int);
-void Emitter_GetSpawnOffset(Node *n, Mat4A *out, Joint *j, float *val, Mat4A *m)
+void Emitter_GetSpawnOffset(Emitter *n, Mat4A *out, Joint *j, float *val, Mat4A *m)
 {
     Cam *c = EffectContext_GetEffect();
     int id;
-    switch (func_089560C8(n->key)) {
+    switch (func_089560C8(n->directionKeys)) {
     case 0:
         Random_VecOnSphere(out, Random_Float01() * *val);
         break;
@@ -36,8 +35,8 @@ void Emitter_GetSpawnOffset(Node *n, Mat4A *out, Joint *j, float *val, Mat4A *m)
         Random_VecInSphere(out, val);
         break;
     }
-    if (func_089560D4(n->key)) {
-        id = func_089560B4(n->bone);
+    if (func_089560D4(n->directionKeys)) {
+        id = func_089560B4(n->positionKeys);
         switch (id) {
         case 6:
             if (j) {

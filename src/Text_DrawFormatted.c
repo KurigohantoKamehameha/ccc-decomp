@@ -1,8 +1,4 @@
-struct Vtx {
-    float u, v;
-    int color;
-    float x, y, z;
-};
+#include "game/gfx_vertex.h"
 struct TextObj {
     int f0;
     int f4;
@@ -23,13 +19,13 @@ struct TextObj {
     int f40;
     int *f44;
     char *f48;
-    struct Vtx *f4C;
+    struct TexColorVertex *f4C;
     int f50;
     int f54;
 };
 int *GfxCmd_New(int);
 int GfxCmd_Push(struct TextObj *, int, int);
-struct Vtx *sceGuGetMemory(int);
+struct TexColorVertex *sceGuGetMemory(int);
 int Text_Parse(const char *, int, int, int, int, int *, int *, int, int *, int *, int);
 char *Text_Expand(const char *, char *, int);
 int atoi(const char *);

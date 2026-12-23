@@ -1,19 +1,19 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct E { int file; int f4; int f8; int fC; } E;
-extern E g_ResTable[];
+#include "game/res_table.h"
+extern ResTableEntry g_ResTable[];
 
 void ResTable_FreeSlot(int i)
 {
-    E *e = &g_ResTable[i];
-    if (e->fC) {
-        Mem_FreeHeap3(e->fC);
-        if (e->file) {
-            E *f = e;
-            File_Free(f->file);
+    ResTableEntry *e = &g_ResTable[i];
+    if (e->resource) {
+        Mem_FreeHeap3(e->resource);
+        if (e->data) {
+            ResTableEntry *f = e;
+            File_Free(f->data);
         }
-        e->fC = 0;
-        e->f4 = -1;
+        e->resource = 0;
+        e->id = -1;
         e->f8 = 0;
     }
 }

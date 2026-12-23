@@ -1,4 +1,4 @@
-typedef struct Rect { int x; int y; int w; int h; } Rect;
+#include "game/rect.h"
 typedef struct Buffers { int a; int b; } Buffers;
 void sceGuDisable(int state, int on);
 void sceGuBlendFunc(int op, int src, int dst, int srcfix, int dstfix);

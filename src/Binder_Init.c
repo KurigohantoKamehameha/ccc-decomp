@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Binder { int f0; void *data; unsigned int size; } Binder;
+#include "game/binder.h"
 extern char D_089BE5C0[];
 extern char D_089BE5E0[];
 extern char D_089BE5E8[];
@@ -28,7 +28,7 @@ void Binder_Init(void)
     }
     Heap_FreeOrFail(Heap_Get(3), work);
     size = need;
-    b->data = Heap_NewOrFail(Heap_Get(6), size, 3, 0x10, D_089BE5E8, 0xC7);
-    b->size = size;
+    b->f4 = Heap_NewOrFail(Heap_Get(6), size, 3, 0x10, D_089BE5E8, 0xC7);
+    b->f8 = size;
     func_0896F974(b, size);
 }

@@ -1,5 +1,5 @@
+#include "game/color.h"
 union Color { int value; unsigned char c[4]; };
-struct Rgba { unsigned char r, g, b, a; };
 struct Mat;
 struct V4;
 struct Sub { char pad00[0x40]; Rgba col; float f44; };

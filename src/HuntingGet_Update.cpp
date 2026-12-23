@@ -1,9 +1,9 @@
 #include "game/pad.h"
 #include "game/mob.h"
 #include "game/hunting_get.h"
-struct Ctl { char pad[0x4C]; unsigned int flags; };
 
-extern "C" Ctl *g_HuntingGet;
+
+extern "C" HuntingGet *g_HuntingGet;
 inline bool Idle() { return g_Pad.btn[9].pressed == 0; }
 extern "C" int Pak_PendingCount(void);
 extern "C" void Hunting_LoadAssets2(HuntingGet *);

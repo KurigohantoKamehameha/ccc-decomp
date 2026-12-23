@@ -1,8 +1,8 @@
+#include "game/gfx_vertex.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
 extern "C" {
-struct Vertex { float u, v; unsigned int color; float x, y, z; };
 
 extern void *memset(void *, int, unsigned int);
 extern void *Actor_FindByKind(int);
@@ -12,7 +12,7 @@ void DungeonHud_DrawOverlay(char *o)
 {
     char *a = (char *)Actor_FindByKind(0);
     if (a) {
-        Vertex v[4];
+        TexColorVertex v[4];
         memset(v, 0, sizeof(v));
         v[0].x = 0.0f;
         v[0].y = 0.0f;

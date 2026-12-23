@@ -1,11 +1,7 @@
+#include "game/gfx_vertex.h"
 #include "game/funcs.h"
 extern "C" {
 
-typedef struct {
-    float u, v;
-    int color;
-    float x, y, z;
-} Vtx;
 extern void *sceGeEdramGetAddr(void);
 extern unsigned int *Shadow_WriteAddress(unsigned int *, int, int, unsigned short, unsigned int);
 extern void sceKernelDcacheWritebackRange(void *, unsigned int);
@@ -17,7 +13,7 @@ void *Shadow_BuildCopyList(void) {
     unsigned int size = 0xA8;
     unsigned int *buf = (unsigned int *)Mem_NewArray(size);
     unsigned int *p = buf;
-    Vtx *vtx = (Vtx *)((char *)buf + 0x48);
+    TexColorVertex *vtx = (TexColorVertex *)((char *)buf + 0x48);
     *p++ = 0xD2000001;
     p = Shadow_WriteAddress(p, 0x9D, 0x9C, 0x40, 0xD4000);
     *p++ = 0x1D000000;

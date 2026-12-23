@@ -1,26 +1,27 @@
-typedef struct S { int a, b, c; int h; int d; int mode; int e[3]; int st; } S;
-S *Binder_Get(void);
+#include "game/binder.h"
+
+Binder *Binder_Get(void);
 int func_089717E4(int, int *);
 int func_08973B44(int, int *);
 int func_08971000(int, int *);
 int Binder_CheckLoader(void)
 {
-    S *s = Binder_Get();
+    Binder *s = Binder_Get();
     int r = 0; int v; int st; int busy;
-    s->st = 0;
-    func_089717E4(s->h, &st);
-    if (st == 6) s->st = 2;
-    else if (s->mode == 2) {
-        func_08973B44(s->h, &busy);
+    s->errorKind = 0;
+    func_089717E4(s->fC, &st);
+    if (st == 6) s->errorKind = 2;
+    else if (s->f14 == 2) {
+        func_08973B44(s->fC, &busy);
         if (busy == 0) {
-            func_08971000(s->h, &v);
+            func_08971000(s->fC, &v);
             switch (v) {
-            case 0: s->st = 1; break;
-            case 1: s->st = 1; break;
-            case 2: case 3: s->st = 2; break;
+            case 0: s->errorKind = 1; break;
+            case 1: s->errorKind = 1; break;
+            case 2: case 3: s->errorKind = 2; break;
             }
         }
     }
-    if (s->st) r = 1;
+    if (s->errorKind) r = 1;
     return r;
 }

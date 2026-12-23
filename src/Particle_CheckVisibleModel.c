@@ -2,14 +2,14 @@
 #include "game/protos.h"
 #include "game/vec.h"
 #include "game/particle.h"
-typedef struct E { char p[0xD4]; signed char flags; } E;
+#include "game/emitter.h"
 typedef struct D { unsigned char c[4]; } D;
 
 D *ParticlePool_GetColor(short);
 Mat4 *EffectCamera_GetView(Mat4 *);
-void Emitter_ApplyDepthFade(E *, float, unsigned char *);
+void Emitter_ApplyDepthFade(Emitter *, float, unsigned char *);
 void EffectModel_SetVisible(void *, unsigned char);
-int Particle_CheckVisibleModel(Particle *o, E *e, Mat4 *m)
+int Particle_CheckVisibleModel(Particle *o, Emitter *e, Mat4 *m)
 {
     if ((e->flags & 0x40) || (e->flags & 0x80)) {
         D *d = ParticlePool_GetColor(o->node);

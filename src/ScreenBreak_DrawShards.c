@@ -1,18 +1,10 @@
+#include "game/gfx_vertex.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
 
-struct HexVtx {
-    float u, v;
-    unsigned int color;
-    float x, y, z;
-};
 struct Hex {
-    struct HexVtx v[8];
-};
-struct LineVtx {
-    unsigned int color;
-    float x, y, z;
+    struct TexColorVertex v[8];
 };
 struct Data {
     struct Hex hexes[0x69];
@@ -88,7 +80,7 @@ void ScreenBreak_DrawShards(void) {
     sceGuDisable(0x15, 1);
     sceGuBlendFunc(0, 6, 0xA, 0, -1);
     if (!(g_ScreenBreak.flags & 8)) {
-        struct LineVtx *v = (struct LineVtx *)sceGuGetMemory(0x2DF0);
+        struct ColorVertex *v = (struct ColorVertex *)sceGuGetMemory(0x2DF0);
         int count = 0;
         int i;
         int idx = 0;

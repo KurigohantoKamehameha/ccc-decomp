@@ -1,11 +1,11 @@
-typedef struct { float u, v; unsigned int color; float x, y, z; } Vtx;
+#include "game/gfx_vertex.h"
 typedef struct Text { char p0[0x1C]; int image; int visible; int f24; int flags; int color; int fade; int f34; int time; int f3C; int f40; int *start; } Text;
 typedef struct Font { int w, h; } Font;
 extern "C" {
 extern int D_08A29790;
 extern int D_08A29798;
 int GlyphMap_FindIndex(Font *, short);
-Vtx *sceGuGetMemory(int);
+TexColorVertex *sceGuGetMemory(int);
 void Gfx_UseTexture(int);
 void sceKernelDcacheWritebackRange(void *, int);
 void sceGuDrawArray(int, int, int, void *, void *);
@@ -52,7 +52,7 @@ int Text_DrawFontGlyphs(Text *o, Font *font, int perRow, int unused, int perPage
         if (g != -1) {
             unsigned int color;
             int index, col, row, u, w;
-            Vtx *v = sceGuGetMemory(4 * sizeof(Vtx));
+            TexColorVertex *v = sceGuGetMemory(4 * sizeof(TexColorVertex));
             if (!v) break;
             Gfx_UseTexture(((o->image >> 16) + 1) << 16 | g / perPage);
             index = g % perPage;
@@ -69,7 +69,7 @@ int Text_DrawFontGlyphs(Text *o, Font *font, int perRow, int unused, int perPage
             v[1].u = (float)(u + font->w - 1); v[1].v = (float)w;
             v[2].u = (float)u; v[2].v = (float)(w + font->h - 1);
             v[3].u = (float)(u + font->w - 1); v[3].v = (float)(w + font->h - 1);
-            sceKernelDcacheWritebackRange(v, 4 * sizeof(Vtx));
+            sceKernelDcacheWritebackRange(v, 4 * sizeof(TexColorVertex));
             sceGuDrawArray(4, 0x80019F, 4, 0, v);
         }
         x += (float)step;

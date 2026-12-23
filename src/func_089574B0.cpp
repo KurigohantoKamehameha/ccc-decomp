@@ -1,2 +1,2 @@
-struct S { char pad[0x10]; int v; };
-extern "C" void func_089574B0(struct S *s, int (*fn)(void)){ if (s->v == 0 && fn) s->v = fn(); }
+#include "game/screen_state.h"
+extern "C" void func_089574B0(struct ScreenState *s, int (*fn)(void)){ if (s->phase == 0 && fn) s->phase = fn(); }

@@ -1,7 +1,7 @@
+#include "game/color.h"
 extern "C" {
 typedef struct Clut { unsigned short mode; unsigned short count; int f4, f8; void *data; } Clut;
 typedef struct Tex { int pad0[3]; Clut *clut; } Tex;
-typedef struct Rgba { unsigned char r, g, b, a; } Rgba;
 extern int g_RecolorMode;
 extern Rgba g_RecolorColor;
 #define LUM(r, g, b) ((r) * 0.299f + (g) * 0.587f + (b) * 0.114f)

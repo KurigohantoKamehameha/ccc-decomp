@@ -1,26 +1,26 @@
 #include "game/vec.h"
 #include "game/particle.h"
-typedef struct O { char *k0, *k4; char p8[0x9C - 8]; float f9C; char pA0[0xD5 - 0xA0]; signed char d5; char pD6[2]; short d8; } O;
+#include "game/emitter.h"
 typedef struct G { char p0[8]; void *f8; char pC[0xF8 - 0xC]; void *fF8; } G;
-    G *EffectContext_GetEffect(void); unsigned func_089560B4(char *); O *EmitterPool_GetParent(short); void Particle_GetAttachPos(Particle *, Vec3 *, O *, void *, int); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *); void Vfpu_Vec3Sub(Vec3 *, Vec3 *, Vec3 *);
+    G *EffectContext_GetEffect(void); unsigned func_089560B4(char *); Emitter *EmitterPool_GetParent(short); void Particle_GetAttachPos(Particle *, Vec3 *, Emitter *, void *, int); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *); void Vfpu_Vec3Sub(Vec3 *, Vec3 *, Vec3 *);
     void EffectCamera_GetBasis(Mat4A *); void EffectCamera_GetEye(Vec3 *); void Mat4_TransformDir(Vec3 *, Vec3 *, Mat4A *); void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *); float Math_DegToRad(float); void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float);
     void Model_GetPosition(void *, Vec3 *); int BoneRef_IsValid(void *); void Bone_LoadPositionOrZero(Vec3 *, void *, int);
-static __inline unsigned char Mode(O *o) { return ((unsigned)(o->d5 & 6)) >> 1; }
-void Emitter_GetSpawnBase(O *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src)
+static __inline unsigned char Mode(Emitter *o) { return ((unsigned)(o->flags2 & 6)) >> 1; }
+void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src)
 {
     G *g = EffectContext_GetEffect();
-    unsigned m = func_089560B4(o->k4);
+    unsigned m = func_089560B4(o->positionKeys);
     switch (m) {
         case 0: case 12:
         *out = *src;
         break;
         case 6:
-        if (q && !(o->d5 & 6)) {
+        if (q && !(o->flags2 & 6)) {
             Vec3 t;
-            if (Mode(EmitterPool_GetParent(o->d8))) {
-                Particle_GetAttachPos(q, &t, o, g->f8, o->f9C <= 0.0f);
+            if (Mode(EmitterPool_GetParent(o->parentId))) {
+                Particle_GetAttachPos(q, &t, o, g->f8, o->rate.speed <= 0.0f);
             } else {
-                Vec3 *w = !(o->f9C <= 0.0f) ? &q->position : &q->previousPosition; t = *w;
+                Vec3 *w = !(o->rate.speed <= 0.0f) ? &q->position : &q->previousPosition; t = *w;
             }
             Vfpu_Vec3Add(out, &t, src);
         } else {
@@ -47,7 +47,7 @@ void Emitter_GetSpawnBase(O *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src)
             break;
         }
         case 17: case 18:
-        { int k = o->d5 & 6; if (k == 0) {
+        { int k = o->flags2 & 6; if (k == 0) {
                 Mat4A a, b, c;
                 Vec3 v;
                 Vfpu_Mat4Identity(&b);
@@ -71,7 +71,7 @@ void Emitter_GetSpawnBase(O *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src)
             } }
         break;
         case 21:
-        if (g->fF8 && !(o->d5 & 6)) {
+        if (g->fF8 && !(o->flags2 & 6)) {
             Vec3 t;
             Model_GetPosition(g->fF8, &t);
             Vfpu_Vec3Add(out, &t, src);
@@ -80,7 +80,7 @@ void Emitter_GetSpawnBase(O *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src)
         }
         break;
         case 22:
-        if (g->fF8 && !(o->d5 & 6)) {
+        if (g->fF8 && !(o->flags2 & 6)) {
             Vec3 t;
             Model_GetPosition(g->fF8, &t);
             out->x = src->x + t.x;
@@ -92,7 +92,7 @@ void Emitter_GetSpawnBase(O *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src)
         break;
         default:
         if (m >= 0x1A && m < 0x402) {
-            if (BoneRef_IsValid(g->fF8) && !(o->d5 & 6)) {
+            if (BoneRef_IsValid(g->fF8) && !(o->flags2 & 6)) {
                 Vec3 t;
                 Bone_LoadPositionOrZero(&t, g->fF8, m - 0x1A);
                 Vfpu_Vec3Add(out, &t, src);

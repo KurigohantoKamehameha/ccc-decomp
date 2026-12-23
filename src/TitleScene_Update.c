@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-typedef struct Boot { char pad[0x48]; int step; } Boot;
+#include "game/scenes.h"
 extern int func_08889600(void);
 extern void func_088895B8(void);
 extern void Title_LoadAssets(void);
@@ -12,7 +12,7 @@ extern void GameFlow_RequestNext(int);
 extern int func_0888DB0C(void);
 extern void func_088714CC(void);
 extern int func_0887150C(void);
-void TitleScene_Update(Boot *b)
+void TitleScene_Update(TitleScene *b)
 {
     switch (b->step) {
     case 0:

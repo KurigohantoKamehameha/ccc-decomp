@@ -1,4 +1,5 @@
-struct S { int f0; int f4; int f8; int fC; void *f10; void *f14; };
+#include "game/screen_buffers.h"
+
 struct Vtx { unsigned short x, y, z; };
 extern int g_FrameIndex;
 extern int g_GuPixelFormat;
@@ -12,12 +13,12 @@ void sceGuSetAllStatus(int);
 void sceGuLogicalOp(int);
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, void *, void *);
-void ScreenFx_Begin(struct S *s) {
+void ScreenFx_Begin(struct ScreenBuffers *s) {
     int f = (g_FrameIndex & 1) ? 1 : 0;
     struct Vtx *v;
-    s->f14 = func_08996A84();
+    s->allStatus = func_08996A84();
     s->f0 = f ? 0 : 0x44000;
-    s->f4 = f ? 0x44000 : 0;
+    s->frame = f ? 0x44000 : 0;
     sceGuTexFilter(1, 1);
     sceGuTexFunc(0, 0);
     func_08997110(g_GuPixelFormat, 0, 0, 0);

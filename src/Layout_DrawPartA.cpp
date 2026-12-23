@@ -1,6 +1,6 @@
+#include "game/gfx_vertex.h"
 #include "game/vec.h"
 
-struct Vtx { float u, v; int color; float x, y, z; };
 struct Frame { int id; float x, y; };
 struct Ext { int f0, f4, f8; float sx, sy; int f14[6]; int tint; unsigned int flags; };
 struct Entry { unsigned int flags; int tex; int a, b; int pri; int parent; int f18; int *anim; int f20; int f24; int frame; int f2C[3]; float vx; int p3C[7]; float vy; int p5C[7]; float vz; char p7C[0x1A0 - 0x7C]; Mat44A mtx; };
@@ -19,8 +19,8 @@ void Vfpu_Mat4Identity(Mat44A *);
 void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
 void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
 Img *TexBank_GetImage(int);
-int Gfx_DrawPoly(float, float, Vtx *, int, int, int, int, int);
-int Gfx_DrawTriangle(float, float, Vtx *, int, int, int, int, int);
+int Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
+int Gfx_DrawTriangle(float, float, TexColorVertex *, int, int, int, int, int);
 }
 inline Vec2WA ToCam(float x, float y) { Vec2WA r; r.x = x - g_LayoutCamera->x; r.y = y - g_LayoutCamera->y; return r; }
 #define TOVIEW(E, M) \
@@ -62,7 +62,7 @@ int Layout_DrawPartA(Obj *o, Entry *e, int color, int no, float x, float y)
             Vec4A pos[11];
             Vec4A out[11];
             Vec4A p, t;
-            Vtx v[4];
+            TexColorVertex v[4];
             int i;
             Vfpu_Mat4Identity(&r);
             t.x = 0.0f;

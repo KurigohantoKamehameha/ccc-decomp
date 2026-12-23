@@ -1,9 +1,5 @@
+#include "game/gfx_vertex.h"
 #include "game/funcs.h"
-struct Vtx {
-    float u, v;
-    unsigned int color;
-    float x, y, z;
-};
 struct TextObj {
     int f0;
     int f4;
@@ -24,13 +20,13 @@ struct TextObj {
     int f40;
     int f44;
     void *f48;
-    struct Vtx *f4C;
+    struct TexColorVertex *f4C;
     int f50;
     int f54;
 };
 struct TextObj *GfxCmd_New(int);
 void GfxCmd_Push(struct TextObj *, int, int);
-struct Vtx *sceGuGetMemory(int);
+struct TexColorVertex *sceGuGetMemory(int);
 int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsigned int color, float sx, float sy, int f18, unsigned int f1C, int a7, int s5, int s4, int s3) {
     if (str) {
         struct TextObj *o = GfxCmd_New(0x58);

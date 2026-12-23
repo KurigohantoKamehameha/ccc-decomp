@@ -1,13 +1,14 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/system_dialog.h"
+#include "game/binder.h"
 typedef struct P { int a; int b; char buf[0x200]; int c; unsigned char d; int e; unsigned char f; int g; char pad[0x80]; } P;
 typedef struct C { int p[3]; } C;
 
-typedef struct X { char p[0x29]; unsigned char f29; } X;
+
 extern SystemDialog *g_SystemDialog;
 extern char D_089BE620[], D_089BE61C[];
-X *Binder_Get(void);
+Binder *Binder_Get(void);
 int SystemDialog_IsBusy(SystemDialog *);
 int sprintf(char *, const char *, ...);
 void MsgDialogTask_Request(void *, P *);
@@ -15,7 +16,7 @@ void *InstallNotice_Get(void);
 void InstallNotice_Open(void *, int);
 int Install_SetMessage(int name, unsigned char off)
 {
-    X *x = Binder_Get();
+    Binder *x = Binder_Get();
     SystemDialog *g = g_SystemDialog;
     int r = 0;
     if (!SystemDialog_IsBusy(g)) {

@@ -1,4 +1,4 @@
-struct Rgba { unsigned char r, g, b, a; };
+#include "game/color.h"
 extern "C" Rgba Color8888_ToSepia(Rgba c)
 {
     if (c.r == 0 && c.g == 0xFF && c.b == 0) {

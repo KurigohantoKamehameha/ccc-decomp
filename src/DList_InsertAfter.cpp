@@ -1,2 +1,3 @@
-struct L { int n; L* prev; L* next; };
-extern "C" void DList_InsertAfter(L* l, L* node){ node->prev = l; node->next = l->next; l->next->prev = node; l->next = node; }
+#include "game/dlist.h"
+
+extern "C" void DList_InsertAfter(DListNode* l, DListNode* node){ node->prev = l; node->next = l->next; l->next->prev = node; l->next = node; }

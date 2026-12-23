@@ -1,25 +1,25 @@
+#include "game/color.h"
+#include "game/screen_state.h"
 #include "game/vec.h"
 #include "game/layout.h"
 
 extern "C" {
 typedef Vec2WA V2; typedef Vec2WA Pt;
 struct Sel { int a, b; unsigned char c; };
-struct PMF { short d; short i; void *f; };
-struct Rgba { unsigned char r, g, b, a; };
 union U { Rgba c; unsigned int u; };
 struct Item { char p0[0x88]; int count; };
 struct Obj {
     char p0[0x50]; Layout bg; Layout main; char state[0x14];
     Sel sel; char p130[0x24]; int n; char p158[0x18]; Vec2WA pos; char p180[0x10]; char popup[0x130]; char anim[1];
 };
-extern PMF D_089BC760, D_089BC768, D_089BC770;
+extern MethodPtr D_089BC760, D_089BC768, D_089BC770;
 extern const char D_089BCA50[1], D_089BCA5C[1], D_089BCA68[1], D_089BCA74[1], D_089BCA80[1];
 extern const char *D_08A29504, *D_08A29508, *D_08A2950C, *D_08A29510[3];
-bool DungeonSelect_IsState(void *, PMF);
-void FadeRect_Draw(void *);
+bool DungeonSelect_IsState(void *, MethodPtr);
+void func_088BA9B8(void *);
 void PopupDialog_Draw(void *);
-void Layout_SetPartOffsetNamed(void *, const char *, void *);
-void Layout_SetPartRgbNamed(void *, const char *, unsigned int);
+void func_088B7218(void *, const char *, void *);
+void func_088B7AE0(void *, const char *, unsigned int);
 int DungeonSelect_IsFloorCleared(Obj *, int);
 Item *DungeonSelect_GetFloor(Obj *, int);
 const char *DungeonSelect_GetFloorName(Obj *, int);
@@ -39,15 +39,15 @@ static inline void Digit(Layout *l, const char *n, int d) { Layout_SetPartNamed(
 extern "C" void DungeonSelect_Draw(Obj *o) {
     if (DungeonSelect_IsState(o->state, D_089BC760) || DungeonSelect_IsState(o->state, D_089BC768) || DungeonSelect_IsState(o->state, D_089BC770)) {
         Sel sel; Sel *ps = &sel; sel.a = o->sel.a; sel.b = o->sel.b; sel.c = o->sel.c;
-        FadeRect_Draw(o->anim);
+        func_088BA9B8(o->anim);
         PopupDialog_Draw(o->popup);
         V2 pos; V2 *pp = &pos;
         pos.x = pos.y = 0.0f;
         pos.y += sel.b * 19.0f;
-        Layout_SetPartOffsetNamed(&o->main, D_08A29504, &pos);
+        func_088B7218(&o->main, D_08A29504, &pos);
         unsigned int ca = 0xFFD1DB29, cb = 0xFF4C4C06;
-        Layout_SetPartRgbNamed(&o->main, D_08A29508, *(sel.b ? &ca : &cb));
-        Layout_SetPartRgbNamed(&o->main, D_08A2950C, *(sel.b == 0 ? &ca : &cb));
+        func_088B7AE0(&o->main, D_08A29508, *(sel.b ? &ca : &cb));
+        func_088B7AE0(&o->main, D_08A2950C, *(sel.b == 0 ? &ca : &cb));
         int on = DungeonSelect_IsFloorCleared(o, sel.a);
         for (unsigned int i = 0; i < 3; i++) Layout_ShowPartNamed(&o->main, D_08A29510[i], on);
         Item *it = DungeonSelect_GetFloor(o, sel.a);

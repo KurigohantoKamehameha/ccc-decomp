@@ -1,3 +1,4 @@
+#include "game/gfx_vertex.h"
 #include "game/vec.h"
 
 extern "C" {
@@ -20,11 +21,8 @@ struct Obj4EF {
     char pad0C[0x1C];
     void *f28;
 };
-struct Vert20 {
-    float u, v, x, y, z;
-};
 struct Quad {
-    struct Vert20 v[4];
+    struct TexVertex v[4];
 };
 struct Global4EF {
     char pad0[0x38C];

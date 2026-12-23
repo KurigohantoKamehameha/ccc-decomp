@@ -1,12 +1,8 @@
+#include "game/gfx_vertex.h"
 #include "game/vec.h"
 
 extern "C" {
 
-typedef struct {
-    float u, v;
-    unsigned int color;
-    float x, y, z;
-} Vtx;
 typedef struct {
     int f00;
     int f04;
@@ -74,7 +70,7 @@ void ScreenFilter_Draw(Obj *a0) {
     sceGuDisable(0x15, 0);
     func_0899699C(9);
     for (int i = 0; i < 6; i++) {
-        Vtx *v = (Vtx *)sceGuGetMemory(0x60);
+        TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(0x60);
         v[0].x = pts[i].x;
         v[0].y = pts[i].y;
         v[0].z = 0.0f;

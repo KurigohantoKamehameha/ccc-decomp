@@ -1,3 +1,5 @@
+#include "game/screen_buffers.h"
+
 extern "C" char D_88000[]; extern "C" char D_AA000[]; extern "C" char D_CD000[];
-struct Bufs { int a, b; void* p8; void* pC; void* p10; };
-extern "C" Bufs* ScreenFx_Ctor(Bufs* b){ b->p8 = D_88000; b->pC = D_AA000; b->p10 = D_CD000; return b; }
+
+extern "C" ScreenBuffers* ScreenFx_Ctor(ScreenBuffers* b){ b->f8 = (int)(D_88000); b->fC = (int)(D_AA000); b->f10 = (int)(D_CD000); return b; }

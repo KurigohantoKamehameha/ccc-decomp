@@ -1,3 +1,4 @@
+#include "game/rect.h"
 #include "game/mob_layout.h"
 
 typedef struct Item { char p0[0x10]; int pri; char p14[0x173]; unsigned char alpha; char p188[0x48]; float x, y; char p1D8[8]; } Item;
@@ -6,7 +7,6 @@ typedef struct Res { int f0; MobLayout *lay; } Res;
 typedef struct Log { int head; int cap; int count; int fC; int font; char *text[1]; } Log;
 typedef struct Bar { char p[0x90]; } Bar;
 typedef struct Backlog { char p0[0x48]; Res *res; int f4C; Bar bar; Log *log; int fE4; int state; char pEC[8]; float scroll, offset; } Backlog;
-typedef struct Rect { int x, y, w, h; } Rect;
 extern "C" {
 int Field_HasFlag(int);
 void Mob_Draw(MobLayout *, int, float, float);

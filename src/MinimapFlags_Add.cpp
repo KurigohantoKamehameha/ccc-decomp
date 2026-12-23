@@ -1,22 +1,18 @@
+#include "game/enemy_flag.h"
+
 extern "C" {
 
-typedef struct Q Q;
-struct Q
-{
-  int a;
-  unsigned char b;
-  unsigned char c;
-  char p[2];
-};
-extern void MinimapFlags_Add(struct Q *q, int v, unsigned char b)
+typedef struct EnemyFlag EnemyFlag;
+
+extern void MinimapFlags_Add(struct EnemyFlag *q, int v, unsigned char b)
 {
   for (int i = 0; i < 16; i++, q++)
   {
-    if (!q->c)
+    if (!q->used)
     {
-      q->a = v;
-      q->b = b;
-      q->c = 1;
+      q->id = v;
+      q->value = b;
+      q->used = 1;
  do { } while (0);
       return;
     }

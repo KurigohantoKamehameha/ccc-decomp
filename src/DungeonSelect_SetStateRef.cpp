@@ -1,4 +1,3 @@
-struct O;
-typedef void (O::*Fn)();
-struct H { Fn cur; Fn prev; int x; };
-extern "C" void DungeonSelect_SetStateRef(struct H *h, const Fn *f, bool force){ bool eq = h->cur == *f; bool ch = !eq; if (force) ch = true; if (ch) { h->prev = h->cur; h->cur = *f; h->x = 0; } }
+#include "game/screen_state.h"
+
+extern "C" void DungeonSelect_SetStateRef(ScreenStateRef *h, const ScreenStateFunc *f, bool force){ bool eq = h->current == *f; bool ch = !eq; if (force) ch = true; if (ch) { h->previous = h->current; h->current = *f; h->phase = 0; } }

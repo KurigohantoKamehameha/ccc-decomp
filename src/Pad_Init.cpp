@@ -1,7 +1,8 @@
-struct Btn { int fC; unsigned int f10; };
-struct Pad { unsigned char b0; char p[3]; int f4; int f8; Btn e[16]; };
+#include "game/pad_repeat.h"
+
+
 extern "C" int sceCtrlSetSamplingMode(int);
 extern "C" int sceCtrlSetSamplingCycle(int);
-extern "C" void Pad_Clear(Pad*);
-extern "C" void Pad_SetEnabled(Pad*, unsigned char, unsigned char);
-extern "C" Pad* Pad_Init(Pad* p){ unsigned char on = 1; sceCtrlSetSamplingMode(1); sceCtrlSetSamplingCycle(0); p->b0 = on; p->f4 = 0; p->f8 = 0; Pad_Clear(p); Pad_SetEnabled(p, 1, 0); return p; }
+extern "C" void Pad_Clear(PadRepeat*);
+extern "C" void Pad_SetEnabled(PadRepeat*, unsigned char, unsigned char);
+extern "C" PadRepeat* Pad_Init(PadRepeat* p){ unsigned char on = 1; sceCtrlSetSamplingMode(1); sceCtrlSetSamplingCycle(0); p->enabled = on; p->f4 = 0; p->f8 = 0; Pad_Clear(p); Pad_SetEnabled(p, 1, 0); return p; }

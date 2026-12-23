@@ -1,7 +1,7 @@
+#include "game/color.h"
 #include "game/dungeon_hud.h"
 
 extern "C" {
-struct Rgba { unsigned char r, g, b, a; };
 struct Part { int f0; char p4[0xC]; int f10; char p14[0x170]; union { Rgba color; unsigned int rgba; }; char p188[0x24]; float f1AC; char p1B0[0x20]; float x, y; char p1D8[8]; };
 struct Mdl { char p0[0x50]; Part *f50; char p54[0x34]; Part *parts; };
 struct Layout { int f0; Mdl *mdl; char p8[0xC]; int f14; };
