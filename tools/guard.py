@@ -5,6 +5,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASM_OK = ('src/vfpu/', 'src/gu/guSetMatrix_internal.c')
 LIB = ('src/libc/', 'src/cri/', 'src/gu/', 'src/libm/', 'src/sas/', 'src/sdk/', 'src/vfpu/', 'src/libgcc/', 'src/libs/')
+SDK_NAMES = re.compile(r'\bsceMpegMallocAvcEsBuf\b')
 RULES = (
     (re.compile(r'\.(?:word|long|byte|half|hword|4byte|incbin)\b'), 'raw data directive (fake match)'),
     (re.compile(r'\b(?:__)?asm(?:__)?\s*(?:volatile\s*|__volatile__\s*)?\('), 'inline assembly outside the allowed list'),
@@ -24,6 +25,8 @@ def problems(path, text=None):
         src = strings if why.startswith('raw') else code
         if why.startswith('the word') and rel.startswith(LIB):
             continue
+        if why.startswith('the word'):
+            src = SDK_NAMES.sub('', src)
         if why.startswith('inline') and rel.startswith(ASM_OK):
             continue
         m = rx.search(src)

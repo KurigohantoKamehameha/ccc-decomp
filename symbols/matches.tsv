@@ -569,6 +569,7 @@ src/Movie_DecodeAudio.c	08916FCC	SNC 1.2.7503.0	-O2
 src/Movie_DecodeVideo.c	0891708C	SNC 1.2.7503.0	-O2
 src/Movie_FillRing.c	08918160	SNC 1.2.7503.0	-O2
 src/Movie_FlushVideo.cpp	08915E88	SNC 1.2.7503.0	-O2 CPP
+src/Movie_Init.cpp	089162C0	SNC 1.2.7503.0	-O2 CPP
 src/Movie_InitFrameBuffer.cpp	08917C80	SNC 1.2.7503.0	-O2 CPP
 src/Movie_QueryStream.cpp	089160D4	SNC 1.2.7503.0	-O2
 src/Movie_ReadPad.c	0891623C	SNC 1.2.7503.0	-O2

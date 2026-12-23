@@ -8,7 +8,7 @@ docs/NOTES.md (findings per session) before the first function.
 ## Rules
 - No comments in C/C++ code, ever. tools/guard.py enforces this, and also rejects inline asm outside
   src/vfpu/, raw `.word`/`.byte` data and the word "alloc" in game-code names (allocators are
-  Mem_New / Heap_NewOrFail). A function that only matches with any of these is not a match.
+  Mem_New / Heap_NewOrFail; the one exception is Sony's own sceMpegMallocAvcEsBuf). A function that only matches with any of these is not a match.
 - Never commit game data, ISOs, EBOOTs, generated asm, compilers, Sony SDK files, SN Systems docs or
   anything copied from other decomp repos. Licence is GPL-3.0. Ideas from other projects are fine,
   copied code is not. Exception: tools (not game code) under CC0 or another GPL-compatible licence may

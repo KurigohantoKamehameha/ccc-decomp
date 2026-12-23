@@ -8,7 +8,7 @@ Goal: write C/C++ that compiles to exactly the original instructions for functio
 - Matches go to your own folder through the batch tester (BT_ACC); save them into src/ with
   `python3 tools/collect.py FOLDER` (dedupes, saves, verifies) or `python3 tools/save.py FOLDER`, check with `python3 tools/verify_changed.py`, then commit.
 - No comments in the C code at all (no // and no /* */). Sleek code.
-- Never use the word "alloc" in any name. Allocators are Mem_New / Heap_NewOrFail.
+- Never use the word "alloc" in any name. Allocators are Mem_New / Heap_NewOrFail. The one exception is Sony's own sceMpegMallocAvcEsBuf.
 - If several people or assistants work at once, give each a separate address range and BT_ID.
 - Prefer real struct types with named fields (fXXX by offset when unknown) over pointer casts, but casts are
   fine when they match.
