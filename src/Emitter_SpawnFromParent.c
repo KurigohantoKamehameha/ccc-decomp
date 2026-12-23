@@ -1,15 +1,15 @@
 #include "game/vec.h"
-
+#include "game/particle.h"
 typedef struct M4 M4;
 typedef struct O { char p0[4]; int k4, k8, kC, k10; char p14[0x38 - 0x14]; Vec3 last; char s44[8]; char s4C[0xC]; char s58[8]; Vec3 v60; char s6C[0xC]; char s78[8]; Vec3 v80; float f8C, f90; char s94[8]; float f9C; unsigned short nA0; char pA2[0xC4 - 0xA2]; float fC4, fC8, fCC, fD0; signed char d4, d5; char pD6[2]; short d8; short dA; unsigned char dc; char pDD[3]; char sE0[8]; } O;
-typedef struct Q { char p0[0x1BC]; float last[16]; char p1FC[0x23C - 0x1FC]; signed char f23C, f23D; short id; } Q;
+
 typedef struct Arg { O *o; Vec3 a; Vec3 b; Vec3 c; float t; short id; unsigned char dc; } Arg;
-void sceVfpuMemset(void *, int, int); O *EmitterPool_GetParent(short); float EffectTime_GetStep(void); M4 *Emitter_BuildRotation(O *, void *); Q *ParticleList_First(void *); Q *ParticleList_Next(void *);
+void sceVfpuMemset(void *, int, int); O *EmitterPool_GetParent(short); float EffectTime_GetStep(void); M4 *Emitter_BuildRotation(O *, void *); Particle *ParticleList_First(void *); Particle *ParticleList_Next(void *);
 void Emitter_GetSpawnBase(O *, Vec3 *, Vec3 *, void *, void *);
-void Emitter_GetSpawnOffset(O *, Vec3 *, Q *, Vec3 *, M4 *); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
+void Emitter_GetSpawnOffset(O *, Vec3 *, Particle *, Vec3 *, M4 *); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
 void Emitter_GetSpawnDirection(O *, Vec3 *, void *, Vec3 *, Vec3 *, Vec3 *, float, float); void ParticleList_Spawn(void *, Arg *);
-static __inline float Get(Q *q, unsigned char i) { return q->last[i]; }
-static __inline void Set(Q *q, unsigned char i, float v) { q->last[i] = v; }
+static __inline float Get(Particle *q, unsigned char i) { return q->f1BC[i]; }
+static __inline void Set(Particle *q, unsigned char i, float v) { q->f1BC[i] = v; }
 void Emitter_SpawnFromParent(O *o)
 {
     O *sa;
@@ -23,7 +23,7 @@ void Emitter_SpawnFromParent(O *o)
     float step, gap;
     sceVfpuMemset(&arg, 0, sizeof(Arg));
     float ja;
-    Q *q;
+    Particle *q;
     zn = 0;
     sa = EmitterPool_GetParent(o->d8);
     r2 = sa->sE0;
@@ -53,7 +53,7 @@ void Emitter_SpawnFromParent(O *o)
             if (s < step) ta = 1;
             ja = va - d2;
             if (!ta && ja < o->f9C) continue;
-            arg.id = q->id;
+            arg.id = q->node;
             Emitter_GetSpawnBase(o, &pos, &arg.a, q, o->s4C);
             for (ax = 0.0f; ax < step; ax += gap) {
                 if (!(o->d4 & 2) && !(o->fCC + ax < o->fC8) && ax != 0.0f) {
@@ -73,8 +73,8 @@ void Emitter_SpawnFromParent(O *o)
             }
             Set(q, o->dc, va);
         }
-        else if (0x40 & q->f23C) {
-            arg.id = q->id;
+        else if (0x40 & q->state) {
+            arg.id = q->node;
             Vec3 pos;
             Emitter_GetSpawnBase(o, &pos, &arg.a, q, o->s4C);
             Vec3 rel;

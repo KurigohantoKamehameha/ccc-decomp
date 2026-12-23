@@ -1,33 +1,33 @@
 #include "game/vec.h"
-
+#include "game/actor.h"
 struct Save { char p0[3268]; char fCC4[492]; char fEB0[1]; };
-struct A { char p[12]; int kind; char q[4]; int id; int f18; char r[8]; int f24; char s[7116 - 40]; int f1BCC; char t[7138 - 7120]; unsigned char f1BE2; };
+
 struct E { int id, lv, who; E() {} E(int a, int b, int c) : id(a), lv(b), who(c) {} };
 struct Q { char p[8]; E e[10]; int n; unsigned char f84; };
 struct Pack { char p[136]; int f88, f8C; };
-extern "C" { extern Save g_Save; A *Actor_FindById(int); int func_08823EF8(int); int func_08829600(A *); Vec3WA *Actor_BackupPos(A *); Vec3WA *func_08809BA8(A *); void Chara_ReleaseResources(A *, unsigned char); int CharaData_Find(int); void func_0881E1C0(int); void Var_Set(int, int); unsigned char func_088150AC(int); void CharaPack_ResetBySecondaryId(int);
+extern "C" { extern Save g_Save; Actor *Actor_FindById(int); int func_08823EF8(int); int func_08829600(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *func_08809BA8(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void func_0881E1C0(int); void Var_Set(int, int); unsigned char func_088150AC(int); void CharaPack_ResetBySecondaryId(int);
 void func_088147E8(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
-void Actor_SetPosVec(A *, Vec3WA *); void Actor_SetRotationVec(A *, Vec3WA *); const char *Chara_GetSlot(int); void func_088217C8(const char *, int); Pack *func_088151D0(int); void func_088149F4(int); }
+void Actor_SetPosVec(Actor *, Vec3WA *); void Actor_SetRotationVec(Actor *, Vec3WA *); const char *Chara_GetSlot(int); void func_088217C8(const char *, int); Pack *func_088151D0(int); void func_088149F4(int); }
 extern "C" void Event_RestoreActors(Q *q)
 {
     for (int i = 0; i < q->n; i++) {
         int who = q->e[i].who;
         int lv = q->e[i].lv;
-        A *a = Actor_FindById(q->e[i].id);
+        Actor *a = Actor_FindById(q->e[i].id);
         if (a) {
             Vec3WA pos, rot;
             int s = a->f1BCC;
-            int f18 = a->f18;
+            int f18 = a->group;
             int k = a->kind;
             int id = a->id;
-            int f24 = a->f24;
+            int f24 = a->linkId;
             int n = func_08823EF8(id);
             int m = func_08829600(a);
             Vec3WA *p = Actor_BackupPos(a);
             if (p) pos = *p;
             Vec3WA *r = func_08809BA8(a);
             if (r) rot = *r;
-            unsigned char b = a->f1BE2;
+            unsigned char b = a->async;
             int x = -1;
             char *w = 0;
             Chara_ReleaseResources(a, 1);

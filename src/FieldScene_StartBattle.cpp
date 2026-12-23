@@ -45,7 +45,7 @@ extern void Event_ReleaseRes(void *);
 extern int func_088337EC(int, int);
 }
 extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int a3, int a4) {
-    if (a0->f48 & 0x400) {
+    if (a0->flags & 0x400) {
         return;
     }
     Sound_StopStream(g_Sound);
@@ -54,24 +54,24 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
         FieldEffect_Delete();
         a2->f1BC0 = 0;
     }
-    a0->f164 &= ~0x4200;
+    a0->trapFlags &= ~0x4200;
     a0->f1CC = 0;
-    a0->f164 = a3 | a0->f164;
+    a0->trapFlags = a3 | a0->trapFlags;
     g_GameState.f04 &= ~0x2002;
-    a0->f164 &= ~0x30000;
+    a0->trapFlags &= ~0x30000;
     if (!a4) {
         g_GameState.f04 |= 2;
-        a0->f164 |= 0x10000;
+        a0->trapFlags |= 0x10000;
     } else {
         g_GameState.f04 |= 0x2000;
-        a0->f164 |= 0x20000;
+        a0->trapFlags |= 0x20000;
     }
     func_08967D0C(a0);
     if (a2->fE4) {
         if (a2->f44 & 0x40) {
-            a0->f164 |= 0x4000;
+            a0->trapFlags |= 0x4000;
         } else {
-            a0->f164 |= 0x200;
+            a0->trapFlags |= 0x200;
         }
     }
     a0->f160 = -1;

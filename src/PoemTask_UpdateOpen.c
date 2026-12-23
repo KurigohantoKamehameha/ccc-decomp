@@ -1,31 +1,32 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/layout.h"
+#include "game/poem_task.h"
 extern char D_089BD5D8[1];
 void Layout_Setup(Layout *, int, int, int, int, int);
 void EffectFollow_SetTarget(void *);
 void EffectFollow_ClearTarget(void);
-typedef struct O { char p[0x48]; char f48[8]; Layout lay; char fB0[0x10]; int state; } O;
-void PoemTask_SpawnLight(O *);
+
+void PoemTask_SpawnLight(PoemTask *);
 void PoemTask_SetPhase(void *, int);
 void PoemTask_SetState(void *, const char *, int);
-void PoemTask_UpdateOpen(O *o)
+void PoemTask_UpdateOpen(PoemTask *o)
 {
-    switch (o->state) {
+    switch (o->step) {
     case 0:
-        Layout_Setup(&o->lay, 0x410, 0x41A, 0x18F, 1, 1);
-        Layout_PlayMotion(&o->lay, 0, 1, 0);
+        Layout_Setup(&o->layout, 0x410, 0x41A, 0x18F, 1, 1);
+        Layout_PlayMotion(&o->layout, 0, 1, 0);
         EffectFollow_SetTarget(o->f48);
-        PoemTask_SetPhase(o->fB0, 1);
+        PoemTask_SetPhase(o->state, 1);
         break;
     case 1:
         PoemTask_SpawnLight(o);
-        if (Layout_IsMotionStop(&o->lay) == 1)
-            PoemTask_SetPhase(o->fB0, 2);
+        if (Layout_IsMotionStop(&o->layout) == 1)
+            PoemTask_SetPhase(o->state, 2);
         break;
     case 2:
         EffectFollow_ClearTarget();
-        PoemTask_SetState(o->fB0, D_089BD5D8, 0);
+        PoemTask_SetState(o->state, D_089BD5D8, 0);
         break;
     }
 }

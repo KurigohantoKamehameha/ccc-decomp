@@ -1,10 +1,10 @@
 #include "game/rect.h"
-typedef struct Buffers { int a; int b; } Buffers;
+#include "game/screen_buffers.h"
 void sceGuDisable(int state, int on);
 void sceGuBlendFunc(int op, int src, int dst, int srcfix, int dstfix);
 void func_08996FA8(int color);
 void ScreenFx_DrawRect(int dst, int dstw, int src, int srcw, Rect *to, Rect *from);
-void ScreenFx_DrawZoom(Buffers *b, int alpha, float scale)
+void ScreenFx_DrawZoom(ScreenBuffers *b, int alpha, float scale)
 {
     Rect from;
     Rect to;
@@ -26,7 +26,7 @@ void ScreenFx_DrawZoom(Buffers *b, int alpha, float scale)
     to.y = 136.0f - hh;
     to.w = hw + 240.0f;
     to.h = hh + 136.0f;
-    ScreenFx_DrawRect(b->b, 0x200, b->a, 0x200, &to, &from);
+    ScreenFx_DrawRect(b->frame, 0x200, b->f0, 0x200, &to, &from);
     sceGuDisable(9, 0);
     sceGuDisable(4, 0);
 }

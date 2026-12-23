@@ -1,22 +1,21 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
-
-struct A { char p[0x380]; Vec3W pos; };
-extern "C" void Actor_GetPos(A *, Vec3W *);
+#include "game/actor.h"
+extern "C" void Actor_GetPos(Actor *, Vec3W *);
 extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3W *, const Vec3W *);
 extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3W *);
 extern "C" float sceVfpuScalarAtan2(float, float);
-extern "C" float Actor_GetYaw(A *);
+extern "C" float Actor_GetYaw(Actor *);
 extern "C" float Angle_AbsDiffRad(float, float);
 extern "C" double fabs(double);
 inline void Sub(Vec3W &o, const Vec3W &a, const Vec3W &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Normalize(Vec3W &o, const Vec3W &v) { Vec3Copy r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
-extern "C" int Actor_IsWithinFacingArc(A *a, float arc)
+extern "C" int Actor_IsWithinFacingArc(Actor *a, float arc)
 {
     Vec3W t;
     Vec3W p;
     Actor_GetPos(a, &p);
-    Vec3W q = a->pos;
+    Vec3W q = (*(Vec3W *)&a->f380);
     Sub(t, q, p);
     p = t;
     Normalize(t, p);

@@ -1,6 +1,7 @@
-typedef struct Vtx { float u, v; char pad[0x10]; } Vtx;
+#include "game/gfx_vertex.h"
+
 #define SWAP(a, b) { float tu = (a).u, tv = (a).v; (a).u = (b).u; (a).v = (b).v; (b).u = tu; (b).v = tv; }
-void Gfx_FlipQuad(Vtx *q, int mode)
+void Gfx_FlipQuad(TexColorVertex *q, int mode)
 {
     switch (mode) {
     case 1:

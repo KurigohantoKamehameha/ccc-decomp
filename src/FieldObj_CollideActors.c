@@ -1,17 +1,16 @@
 #include "game/field_obj_list.h"
 #include "game/save.h"
 #include "game/field_obj.h"
-
-struct A { char p0[0xC]; int c; char p1[0x18 - 0x10]; int x18; int x1C; char p2[0x40 - 0x20]; int x40; char p3[0x70 - 0x44]; int x70; };
-struct ANode { struct A *a; struct ANode *next; };
+#include "game/actor.h"
+struct ANode { struct Actor *a; struct ANode *next; };
 struct L { struct ANode head; char p[0x1C10 - 8]; };
 struct M { char p[0x910]; struct L l[4]; };
 
 extern struct M g_ActorMgr;
 extern char *g_FieldObjLists[1];
 int func_08805724(void);
-int FieldObj_IsActorInside(FieldObj *, struct A *);
-void FieldObj_HitActor(FieldObj *, struct A *);
+int FieldObj_IsActorInside(FieldObj *, struct Actor *);
+void FieldObj_HitActor(FieldObj *, struct Actor *);
 void FieldObj_CollideActors(void) {
     int i, j;
     if (g_GameState.flags & 2) return;
@@ -19,9 +18,9 @@ void FieldObj_CollideActors(void) {
         struct ANode *h = &g_ActorMgr.l[i].head;
         struct ANode *an;
         for (an = h->next; an != h; an = an->next) {
-            struct A *a = an->a;
-            if (a->x40 & 0x4000) continue;
-            if (!(a->x1C & 0x1000) && a->x70 == 5) continue;
+            struct Actor *a = an->a;
+            if (a->stateFlags & 0x4000) continue;
+            if (!(a->flags & 0x1000) && a->f70 == 5) continue;
             for (j = 0; j < 4; j++) {
                 FieldObjNode *n;
                 if (i == j) continue;
@@ -29,12 +28,12 @@ void FieldObj_CollideActors(void) {
                     FieldObj *o = n->obj;
                     if (o->flags & 0x10200) continue;
                     if (o->flags & 0x80000000) {
-                        if (a->c) continue;
+                        if (a->kind) continue;
                     } else if (func_08805724()) continue;
-                    if ((o->flags & 0x400000) && !(a->x1C & 0x4000)) continue;
+                    if ((o->flags & 0x400000) && !(a->flags & 0x4000)) continue;
                     if (!(o->flags & 0x140)) continue;
                     if (!FieldObj_IsActorInside(o, a)) continue;
-                    if (!a->x18) o->flags |= 0x400; else o->flags |= 0x800;
+                    if (!a->group) o->flags |= 0x400; else o->flags |= 0x800;
                     if (o->flags & 0x40) o->flags |= 0x80;
                     if (o->flags & 0x100) FieldObj_HitActor(o, a);
                 }

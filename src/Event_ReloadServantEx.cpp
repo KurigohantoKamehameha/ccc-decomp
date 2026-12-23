@@ -1,21 +1,22 @@
 #include "game/vec.h"
 #include "game/event.h"
+#include "game/actor.h"
 struct Save { char p0[8]; int f8; char pC[0x30]; int f3C; char p40[3760 - 0x40]; char fEB0[1]; };
-struct A { char p[12]; int kind; char q[4]; int id; int f18; char r[4]; int f20, f24; };
 
-extern "C" { extern Save g_Save; extern const char D_089BD878[]; A *Actor_FindByName(const char *); int func_0880BBD0(A *); int func_08823EF8(int); int func_08829600(A *); Vec3WA *Actor_BackupPos(A *); Vec3WA *func_08809BA8(A *); void Chara_ReleaseResources(A *, unsigned char); int CharaData_Find(int); void func_0881E1C0(int); void Var_Set(int, int); void func_08814B3C(int);
+
+extern "C" { extern Save g_Save; extern const char D_089BD878[]; Actor *Actor_FindByName(const char *); int func_0880BBD0(Actor *); int func_08823EF8(int); int func_08829600(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *func_08809BA8(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void func_0881E1C0(int); void Var_Set(int, int); void func_08814B3C(int);
 void func_088147E8(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
-void Actor_SetPosVec(A *, Vec3WA *); void Actor_SetRotationVec(A *, Vec3WA *); int EventRes_HasPakId(void *, int); int EventRes_GetServantPakIndex(void *, int); void EventRes_ReleaseById(void *, int, int); void EventRes_ReleasePakById(void *, int); void Event_LoadFiles2(void *); void Event_LoadFilesById(void *, int); }
+void Actor_SetPosVec(Actor *, Vec3WA *); void Actor_SetRotationVec(Actor *, Vec3WA *); int EventRes_HasPakId(void *, int); int EventRes_GetServantPakIndex(void *, int); void EventRes_ReleaseById(void *, int, int); void EventRes_ReleasePakById(void *, int); void Event_LoadFiles2(void *); void Event_LoadFilesById(void *, int); }
 extern "C" { int BgField_IsCurrentServantName(void); void Field_ReleaseMapResources(void); void Field_ReleaseSubMapPak(void); int BgField_GetId(void); void Field_RequestSubMapPak(int, int, int); void EventRes_ReleaseServantExPak(void *); void CharaPack_ResetBySecondaryId(int); void CharaPack_SetPosition(int, Vec3WA *); void CharaPack_SetRotation(int, Vec3WA *); int EventRes_GetServantPakGroup(void *, int); void Event_RequestCharaPak(Event *, int, int, int, int); }
 extern "C" void Event_ReloadServantEx(Event *o, int kind)
 {
-    A *a = Actor_FindByName(D_089BD878);
+    Actor *a = Actor_FindByName(D_089BD878);
     if (a) {
         Vec3WA pos, rot;
-        int f18 = a->f18;
+        int f18 = a->group;
         int k = a->kind;
         int id = a->id;
-        int f24 = a->f24;
+        int f24 = a->linkId;
         int n = func_0880BBD0(a);
         int n2 = func_08823EF8(id);
         int m = func_08829600(a);

@@ -1,3 +1,5 @@
+#include "game/obj_file.h"
+
 struct FileNode {
     int f0;
     struct FileNode *next;
@@ -10,15 +12,15 @@ struct FileNode {
     int count;
     int heap_id;
 };
-struct FileList { int f0; struct FileNode *head; };
-extern struct FileList g_ObjFileList;
+
+extern struct ObjFileList g_ObjFileList;
 void *PackFile_GetData(void *, int);
 void *Heap_Get(int);
 void Heap_FreeOrFail(void *, void *);
 void ListLink_Remove(struct FileNode *);
 void ListLink_Dtor(struct FileNode *, int);
 int File_Free(void *ptr) {
-    struct FileNode *n = g_ObjFileList.head;
+    struct FileNode *n = g_ObjFileList.first;
     while (n) {
         if (n->flags & 1) {
             int i;

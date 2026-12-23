@@ -10,7 +10,7 @@ typedef struct PoemTask {
     int f10;
     char pad14[0x30];
     void *vtable;
-    char pad48[0x8];
+    char f48[8];
     Layout layout;
     char state[0x10];
     int step;

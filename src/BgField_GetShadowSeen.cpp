@@ -1,3 +1,4 @@
-struct S { char pad[0x1C]; int v; };
-extern "C" S* BgField_Get(int, int, int, int);
-extern "C" int BgField_GetShadowSeen(int a, int b, int c, int d){ S* p = BgField_Get(a, b, c, d); if (!p) return 0; return p->v; }
+#include "game/bg_field.h"
+
+extern "C" BgField* BgField_Get(int, int, int, int);
+extern "C" int BgField_GetShadowSeen(int a, int b, int c, int d){ BgField* p = BgField_Get(a, b, c, d); if (!p) return 0; return ((int)p->shadowSeen); }

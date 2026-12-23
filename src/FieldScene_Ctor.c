@@ -7,7 +7,7 @@ FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
     int i;
     List_Init(o, 0);
     o->vtable = FieldScene_vtable;
-    o->f48 = 0;
+    o->flags = 0;
     o->f4C = 0;
     o->f50 = -1;
     o->f54 = 0;
@@ -21,7 +21,7 @@ FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
     o->f1D4 = 0;
     o->f1D8 = 0;
     o->f160 = -1;
-    o->f164 = 0;
+    o->trapFlags = 0;
     for (i = 0; i < 4; i++) {
         o->f168[i] = -1;
         o->f178[i] = -1;

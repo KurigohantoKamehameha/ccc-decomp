@@ -8,7 +8,15 @@ extern void Layout_BindSwapX(void *, int, int);
 
 typedef struct { int current; } Selection;
 typedef struct {
-    char pad[0x240];
+    char pad0[0x48];
+    void * f48;
+    char pad4C[0x70];
+    int fBC;
+    char padC0[0x8];
+    int fC8;
+    char padCC[0x1C];
+    int fE8;
+    char padEC[0x154];
     char layout[0xCC4 - 0x240];
     Selection selection;
 } SelectScreen;

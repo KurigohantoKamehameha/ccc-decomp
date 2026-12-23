@@ -1,8 +1,7 @@
 #include "game/vec.h"
 #include "game/emitter.h"
-typedef struct Cam { char pad[0xF8]; void *skel; } Cam;
-
-Cam *EffectContext_GetEffect(void);
+#include "game/effect.h"
+Effect *EffectContext_GetEffect(void);
 unsigned short func_089560EC(void *);
 int func_089560E0(void *);
 Mat4A *Vfpu_Mat4Identity(Mat4A *);
@@ -26,7 +25,7 @@ extern float D_08A1F750;
 void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a, Vec3 *b, float ang, float rnd)
 {
     Mat4A t;
-    Cam *c = EffectContext_GetEffect();
+    Effect *c = EffectContext_GetEffect();
     int kind = func_089560EC(o->shapeKeys);
     int mode = func_089560E0(o->shapeKeys);
     Vfpu_Mat4Identity(&t);
@@ -45,7 +44,7 @@ void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a
         break;
         case 21:
         case 22: {
-            void *sk = c->skel;
+            void *sk = c->fF8;
             if (sk && (o->flags2 & 6) != 4) {
                 Mat4A u;
                 Model_GetRotation(sk, &u);
@@ -65,7 +64,7 @@ void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a
         }
         default:
         if ((unsigned int)kind >= 0x1A && (unsigned int)kind < 0x402) {
-            void *sk = c->skel;
+            void *sk = c->fF8;
             if (sk && (o->flags2 & 6) != 4) {
                 Mat4A u;
                 Bone_LoadRotation(&u, sk, kind - 0x1A);

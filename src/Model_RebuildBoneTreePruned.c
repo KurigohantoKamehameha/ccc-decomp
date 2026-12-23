@@ -1,11 +1,12 @@
-struct Node { char pad0[0xA4]; void *child; char pad1[0xE0 - 0xA8]; short id; short fE2; void *sibling; };
-struct Node *Model_GetBoneById(void *, int);
+#include "game/model_data.h"
+
+struct ModelBone *Model_GetBoneById(void *, int);
 void Model_RebuildBone(void *, int);
-struct Node *Model_GetBone(void *, void *);
+struct ModelBone *Model_GetBone(void *, void *);
 void Model_RebuildBoneTreePruned(void *m, int id, int *arr, int count) {
     unsigned short skip, skip2;
-    struct Node *c, *s;
-    struct Node *n = Model_GetBoneById(m, id);
+    struct ModelBone *c, *s;
+    struct ModelBone *n = Model_GetBoneById(m, id);
     if (!n) return;
     Model_RebuildBone(m, n->id);
     skip = 0;
@@ -19,7 +20,7 @@ void Model_RebuildBoneTreePruned(void *m, int id, int *arr, int count) {
     }
     if (!skip) Model_RebuildBoneTreePruned(m, c->id, arr, count);
     skip2 = 0;
-    s = Model_GetBone(m, n->sibling);
+    s = Model_GetBone(m, n->fE4);
     if (!s) skip2 = 1;
     if (arr && count && !skip2) {
         int i;

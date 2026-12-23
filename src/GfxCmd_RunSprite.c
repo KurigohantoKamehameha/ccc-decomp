@@ -1,3 +1,5 @@
+#include "game/tex_ref.h"
+
 typedef struct {
     unsigned short u;
     unsigned short v;
@@ -5,13 +7,7 @@ typedef struct {
     float y;
     float z;
 } Vtx;
-typedef struct {
-    int f00;
-    int f04;
-    int f08;
-    int f0C;
-    int f10;
-} Tex;
+
 typedef struct {
     int f00;
     int f04;
@@ -26,21 +22,21 @@ typedef struct {
     int f28;
 } Sprite;
 extern void *sceGuGetMemory(int);
-extern Tex *Gfx_UseTexture(int);
-extern void Gfx_BindTexture(Tex *, int, int);
+extern TexRef *Gfx_UseTexture(int);
+extern void Gfx_BindTexture(TexRef *, int, int);
 extern void Gfx_RotatePoint(float *, float *, float);
 extern void func_08996FA8(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
 int GfxCmd_RunSprite(Sprite *s) {
     Vtx *v = (Vtx *)sceGuGetMemory(0x40);
-    Tex *tex = Gfx_UseTexture(s->f20);
+    TexRef *tex = Gfx_UseTexture(s->f20);
     float w, h;
     if (!tex) {
         return 1;
     }
     Gfx_BindTexture(tex, s->f24, s->f20);
-    w = (float)tex->f0C * s->f10;
-    h = (float)tex->f10 * s->f14;
+    w = (float)tex->halfWidth * s->f10;
+    h = (float)tex->halfHeight * s->f14;
     v[0].x = -w;
     v[0].y = -h;
     v[0].z = 0.0f;
@@ -69,12 +65,12 @@ int GfxCmd_RunSprite(Sprite *s) {
     v[3].y += s->f0C;
     v[0].u = 0;
     v[0].v = 0;
-    v[1].u = tex->f04;
+    v[1].u = tex->width;
     v[1].v = 0;
     v[2].u = 0;
-    v[2].v = tex->f08;
-    v[3].u = tex->f04;
-    v[3].v = tex->f08;
+    v[2].v = tex->height;
+    v[3].u = tex->width;
+    v[3].v = tex->height;
     switch (s->f1C) {
     case 1: {
         float u0 = v[0].u;

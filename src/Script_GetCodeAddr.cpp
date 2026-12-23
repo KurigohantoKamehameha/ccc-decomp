@@ -1,3 +1,3 @@
-struct S1;
-struct S1 { char pad0[0x44]; int f44; };
-extern "C" int Script_GetCodeAddr(S1* p0, int p1){  return (p0->f44 + p1); }
+#include "game/script_state.h"
+
+extern "C" int Script_GetCodeAddr(Script* p0, int p1){  return (((int)p0->base) + p1); }

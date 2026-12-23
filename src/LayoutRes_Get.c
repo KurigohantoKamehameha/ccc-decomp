@@ -1,13 +1,14 @@
-typedef struct Res { int id; int count; int *used; char *base; int f10; int f14; } Res;
-extern Res g_LayoutRes[0x100];
+#include "game/layout_res.h"
+
+extern LayoutResEntry g_LayoutRes[0x100];
 void *LayoutRes_Get(int id, int mode)
 {
     int i;
-    Res *r;
+    LayoutResEntry *r;
     i = 0;
     r = g_LayoutRes;
     do {
-        if (r->id == id && r->base != 0)
+        if (r->id == id && r->fC != 0)
             break;
         i++;
         r++;
@@ -15,19 +16,19 @@ void *LayoutRes_Get(int id, int mode)
     if (i == 0x100)
         return 0;
     if (mode == 1)
-        return r->base;
+        return r->fC;
     {
         int j = 0;
-        if (j < r->count) {
-            int *u = r->used;
+        if (j < r->f4) {
+            int *u = r->f8;
             do {
                 if (*u == 0) {
                     *u = 1;
-                    return r->base + j * 0xE0;
+                    return r->fC + j * 0xE0;
                 }
                 j++;
                 u++;
-            } while (j < r->count);
+            } while (j < r->f4);
         }
     }
     return 0;

@@ -1,14 +1,14 @@
 #include "game/vec.h"
-
+#include "game/tex_ref.h"
 struct Vtx { short u, v; float x, y, z; };
 struct Map { int w, h; short count, size; int fC; short *tiles; };
 struct Tex { unsigned short fmt, order; int f4, f8, fC; char *data; int f14; Map *map; };
 struct Res { int f0, f4; Tex *tex; };
-struct Spr { int f0, w, h, fC, f10; Res *res; };
+
 struct Layer { char pad0[8]; float ox, oy; int flags; int id, pal; char pad1C[8]; unsigned int color; Vec3 a; char pad34[0xC]; Vec3 b; char pad4C[0xC]; Vec3 c; };
 extern "C" {
-    Spr *Gfx_UseTexture(int);
-    void Gfx_BindTexture(Spr *, int, int);
+    TexRef *Gfx_UseTexture(int);
+    void Gfx_BindTexture(TexRef *, int, int);
     void *sceGuGetMemory(int);
     float Vfpu_Sqrtf(float);
     void func_08998750(Vec2WA *, const Vec2WA *);
@@ -24,24 +24,24 @@ inline void Nrm(Vec2WA &o, const Vec2WA &v) { R2 r; func_08998750(&r.a, &v); o =
 #define NRM(t) Vec2WA t; Nrm(t, v); v = t;
 int GfxCmd_RunTiledImage(Layer *s) {
     Vec2 d; Vec2WA v; float sx; float sy; float fx; float fy; float mw; float mh; float ax; float ay; float ux; float uy; float vx; float dy; float y; int j; int n;
-    Spr *spr = Gfx_UseTexture(s->id);
+    TexRef *spr = Gfx_UseTexture(s->id);
     if (!spr) return 0;
-    Map *map = spr->res->tex->map;
-    char *data = spr->res->tex->data;
+    Map *map = ((Res *)spr->texture)->tex->map;
+    char *data = ((Res *)spr->texture)->tex->data;
     Vtx *verts = (Vtx *)sceGuGetMemory(map->count * 64);
     int bytes; int sz = map->size;
-    switch (spr->res->tex->fmt) {
+    switch (((Res *)spr->texture)->tex->fmt) {
         case 4: bytes = (sz >> 1) * sz; break;
         case 5: bytes = sz * sz; break;
         default: bytes = sz * sz * 4; break;
     }
     Gfx_BindTexture(spr, s->pal, s->id);
     d.x = s->b.x - s->a.x; d.y = s->b.y - s->a.y;
-    sx = Vfpu_Sqrtf(d.x * d.x + d.y * d.y) / (float)spr->w;
+    sx = Vfpu_Sqrtf(d.x * d.x + d.y * d.y) / (float)spr->width;
     d.x = s->c.x - s->a.x; d.y = s->c.y - s->a.y;
-    sy = Vfpu_Sqrtf(d.x * d.x + d.y * d.y) / (float)spr->h;
-    fx = 1.0f - (float)(map->size * map->w - spr->w) / (float)map->size;
-    fy = 1.0f - (float)(map->size * map->h - spr->h) / (float)map->size;
+    sy = Vfpu_Sqrtf(d.x * d.x + d.y * d.y) / (float)spr->height;
+    fx = 1.0f - (float)(map->size * map->w - spr->width) / (float)map->size;
+    fy = 1.0f - (float)(map->size * map->h - spr->height) / (float)map->size;
     mw = map->w; mh = map->h;
     v.x = s->b.x - s->a.x; v.y = s->b.y - s->a.y;
     NRM(t)
@@ -54,7 +54,7 @@ int GfxCmd_RunTiledImage(Layer *s) {
     ux = ax / map->w;
     n = 0;
     func_08997350();
-    func_08997110(spr->res->tex->fmt, 0, 0, spr->res->tex->order);
+    func_08997110(((Res *)spr->texture)->tex->fmt, 0, 0, ((Res *)spr->texture)->tex->order);
     func_08996FA8(s->color);
     int flags = s->flags;
     if ((flags & 3) == 3) {

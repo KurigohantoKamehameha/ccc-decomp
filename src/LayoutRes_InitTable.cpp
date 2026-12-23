@@ -1,3 +1,4 @@
-struct S { int id; int a, b, c, d, e; };
-extern "C" S g_LayoutRes[256];
-extern "C" int LayoutRes_InitTable(void){ int i; for (i = 0; i < 256; i++) { g_LayoutRes[i].id = -1; g_LayoutRes[i].a = 0; g_LayoutRes[i].b = 0; g_LayoutRes[i].c = 0; g_LayoutRes[i].d = 0; g_LayoutRes[i].e = 0; } return 1; }
+#include "game/layout_res.h"
+
+extern "C" LayoutResEntry g_LayoutRes[256];
+extern "C" int LayoutRes_InitTable(void){ int i; for (i = 0; i < 256; i++) { g_LayoutRes[i].id = -1; g_LayoutRes[i].f4 = 0; g_LayoutRes[i].f8 = 0; g_LayoutRes[i].fC = 0; g_LayoutRes[i].f10 = 0; g_LayoutRes[i].f14 = 0; } return 1; }

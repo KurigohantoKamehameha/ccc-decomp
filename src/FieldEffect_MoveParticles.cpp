@@ -1,14 +1,15 @@
 #include "game/vec.h"
 #include "game/emitter.h"
+#include "game/effect_track.h"
 struct Mdl { char p0[0x40]; float x, y, z; char p4C[0x90 - 0x4C]; short flags; short ids[32]; };
-struct Grp { char p0[8]; short ids[0x21]; unsigned char f4A, n; };
+
 
 struct Node { char p0[0x40]; Mat44A m; char p80[0x1A4 - 0x80]; void *link; char p1A8[0x23C - 0x1A8]; signed char f23C, f23D; short id; };
 extern "C" {
 Mat44A func_0883BD54(Mdl *);
 void EffectContext_UpdateFrustum(void);
 void EffectContext_BeginUpdate(Mdl *);
-Grp *EffectTrackPool_Get(int);
+EffectTrack *EffectTrackPool_Get(int);
 Emitter *EmitterPool_Get(int);
 Node *ParticleList_First(void *);
 Node *ParticleList_Next(void *);
@@ -25,10 +26,10 @@ int FieldEffect_MoveParticles(Mdl *mdl) {
     EffectContext_BeginUpdate(mdl);
     int changed = 0;
     for (int i = 0; i < 32; i++) {
-        Grp *g = EffectTrackPool_Get(mdl->ids[i]);
+        EffectTrack *g = EffectTrackPool_Get(mdl->ids[i]);
         if (!g) continue;
-        for (int j = 0; j < g->n; j++) {
-            Emitter *o = EmitterPool_Get(g->ids[j]);
+        for (int j = 0; j < g->f4B; j++) {
+            Emitter *o = EmitterPool_Get(g->emitterIds[j]);
             if (!o) continue;
             for (Node *q = ParticleList_First(((char *)&o->particles)); q; q = ParticleList_Next(((char *)&o->particles))) {
                 Mat44A b;

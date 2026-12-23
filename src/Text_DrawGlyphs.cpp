@@ -1,4 +1,5 @@
 #include "game/gfx_vertex.h"
+#include "game/tex_bank.h"
 extern "C" {
 struct Font {
     int w, h;
@@ -8,10 +9,7 @@ struct Img {
     int w;
     int h;
 };
-struct Tex {
-    int f0;
-    int base;
-};
+
 struct TextObj {
     int f0;
     int f4;
@@ -43,7 +41,7 @@ extern struct Font g_GlyphMap0;
 extern struct Font g_GlyphMap1;
 extern struct Font g_GlyphMap2;
 struct Img *TexBank_GetImage(int);
-struct Tex *TexBank_Get(int);
+struct TexBankEntry *TexBank_Get(int);
 void Gfx_BindTexture(struct Img *, int, int);
 int Text_Parse(const char *, int, int, int, int, int *, int *, int, int *, int *, int);
 void sceGuTexFilter(int, int);
@@ -64,7 +62,7 @@ int Text_DrawGlyphs(struct TextObj *o) {
     const char *ruby = 0;
     float rx = 0.0f, ry = 0.0f;
     struct Img *img;
-    struct Tex *tex;
+    struct TexBankEntry *tex;
     struct Font *font, *rfont;
     const char *p;
     int line;
@@ -255,7 +253,7 @@ w = cw; h = ch;
             int code;
             if (ruby) { p++; continue; }
             if (icon != -1) {
-                code = total * tex->base + icon - cols * 2;
+                code = total * tex->count + icon - cols * 2;
             } else {
 int c = (unsigned char)*p; code = c << 8; if (SJIS(c)) { code |= (unsigned char)p[1]; code = GlyphMap_FindIndex(font, code); } else { short k = code; code = GlyphMap_FindIndex(font, k); }
             }

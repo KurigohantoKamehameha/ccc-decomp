@@ -1,5 +1,6 @@
-struct S1;
+#include "game/mob_layout.h"
+
 struct S2;
-struct S1 { char pad0[0x1C]; S2* f1C; };
+
 struct S2 { int f0; };
-extern "C" int RenderTask_GetMobId(S1* p0){  return p0->f1C->f0; }
+extern "C" int RenderTask_GetMobId(MobLayout* p0){  return ((S2 *)p0->f1C)->f0; }

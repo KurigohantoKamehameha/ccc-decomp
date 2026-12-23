@@ -9,11 +9,11 @@ struct SM { char p[16]; int v; Msg m; };
 struct L { char p[96]; };
 struct Ent { char p[132]; int f84; };
 struct Ind;
-extern "C" { extern int D_08A2933C; extern const MethodPtr D_089BC768; extern const char D_089BCA10[], D_089BCA20[], D_089BCA40[], D_089BCA90[], D_089BCAA0[]; void Layout_Setup(void *, int, int, int, int, bool); void Layout_SetFlags(void *, int); int Layout_PlayMotion(void *, int, int, int); int Layout_TryPlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); void Layout_SetPartNamed(void *, const char *, int); int func_088B81C8(void *, const char *); void func_088B8148(void *, const char *, int); void func_088BAA6C(void *); int func_088B7218(void *, const char *, float *); void MenuIndicator_Init(Ind *); void func_088B7D88(void *, int, Color); void func_088B7470(void *, Vec2A *); void func_088B81F8(void *, int); void func_088B8848(void *, int); void DungeonSelect_SetState(SM *, MethodPtr, bool); void DungeonSelect_SetPhase(SM *, int); void DungeonSelect_SetParam(SM *, const Msg *); void func_08874024(void *, int); void func_0887402C(void *, int); void func_088740C8(void *, int); void func_08873E34(void *, void *, int); void Se_Play(int); void Flag_Set(int, int); }
-struct Ind { char p[0x24]; int n; char q[0x38]; void SetC(Color c) { for (int i = 0; i < n; i++) func_088B7D88(this, i, c); } void Fill(Color c) { SetC(c); } };
+extern "C" { extern int D_08A2933C; extern const MethodPtr D_089BC768; extern const char D_089BCA10[], D_089BCA20[], D_089BCA40[], D_089BCA90[], D_089BCAA0[]; void Layout_Setup(void *, int, int, int, int, bool); void Layout_SetFlags(void *, int); int Layout_PlayMotion(void *, int, int, int); int Layout_TryPlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); void Layout_SetPartNamed(void *, const char *, int); int Layout_GetPartPriorityNamed(void *, const char *); void Layout_SetPartPriorityNamed(void *, const char *, int); void FadeRect_FadeIn(void *); int Layout_SetPartOffsetNamed(void *, const char *, float *); void MenuIndicator_Init(Ind *); void Layout_OverridePartColor(void *, int, Color); void Layout_SetAllPartOffsets(void *, Vec2A *); void Layout_SetLayer(void *, int); void Layout_SetPriority(void *, int); void DungeonSelect_SetState(SM *, MethodPtr, bool); void DungeonSelect_SetPhase(SM *, int); void DungeonSelect_SetParam(SM *, const Msg *); void func_08874024(void *, int); void func_0887402C(void *, int); void func_088740C8(void *, int); void func_08873E34(void *, void *, int); void Se_Play(int); void Flag_Set(int, int); }
+struct Ind { char p[0x24]; int n; char q[0x38]; void SetC(Color c) { for (int i = 0; i < n; i++) Layout_OverridePartColor(this, i, c); } void Fill(Color c) { SetC(c); } };
 struct C { char p[80]; L a, b; SM sm; Ind ind; char d190[256]; int f290; char q[0x2C0 - 0x294]; char f2C0[0x30]; float f2F0, f2F4; char r[20]; int f30C, f310, f314; };
 extern "C" { void DungeonSelect_RefreshFloors(C *, int); void DungeonSelect_ShowChapterParts(C *, int); int DungeonSelect_CountOpenFloors(C *); Ent *DungeonSelect_GetFloor(C *, int); int DungeonSelect_GetMaxChapter(C *); void *DungeonSelect_GetNewFloorChapter(C *); Ent *DungeonSelect_FindNewFloor(C *); }
-inline void Bump(L *l, const char *n, int d) { func_088B8148(l, n, func_088B81C8(l, n) + d); }
+inline void Bump(L *l, const char *n, int d) { Layout_SetPartPriorityNamed(l, n, Layout_GetPartPriorityNamed(l, n) + d); }
 extern "C" void DungeonSelect_UpdateIntro(C *c)
 {
     switch (c->sm.v) {
@@ -34,7 +34,7 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
         int n = 0;
         DungeonSelect_ShowChapterParts(c, n);
         c->f314 = n;
-        func_088BAA6C(c->f2C0);
+        FadeRect_FadeIn(c->f2C0);
         Color k;
         int m = DungeonSelect_CountOpenFloors(c) - 1;
         if (m >= 0) {
@@ -47,7 +47,7 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
                 DungeonSelect_ShowChapterParts(c, r);
                 c->f314 = r;
                 c->f2F4 = r * -40.0f;
-                func_088B7218(&c->a, D_089BCAA0, &c->f2F0);
+                Layout_SetPartOffsetNamed(&c->a, D_089BCAA0, &c->f2F0);
             }
         }
         MenuIndicator_Init(&c->ind);
@@ -55,9 +55,9 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
         c->ind.SetC(k);
         p.x = 0.0f;
         p.y = 0.0f;
-        func_088B7470(&c->ind, &p);
-        func_088B81F8(&c->ind, 1);
-        func_088B8848(&c->ind, 0xE);
+        Layout_SetAllPartOffsets(&c->ind, &p);
+        Layout_SetLayer(&c->ind, 1);
+        Layout_SetPriority(&c->ind, 0xE);
         DungeonSelect_SetPhase(&c->sm, 1);
         break;
     }

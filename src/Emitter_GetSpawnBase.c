@@ -1,14 +1,14 @@
 #include "game/vec.h"
 #include "game/particle.h"
 #include "game/emitter.h"
-typedef struct G { char p0[8]; void *f8; char pC[0xF8 - 0xC]; void *fF8; } G;
-    G *EffectContext_GetEffect(void); unsigned func_089560B4(char *); Emitter *EmitterPool_GetParent(short); void Particle_GetAttachPos(Particle *, Vec3 *, Emitter *, void *, int); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *); void Vfpu_Vec3Sub(Vec3 *, Vec3 *, Vec3 *);
+#include "game/effect.h"
+    Effect *EffectContext_GetEffect(void); unsigned func_089560B4(char *); Emitter *EmitterPool_GetParent(short); void Particle_GetAttachPos(Particle *, Vec3 *, Emitter *, void *, int); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *); void Vfpu_Vec3Sub(Vec3 *, Vec3 *, Vec3 *);
     void EffectCamera_GetBasis(Mat4A *); void EffectCamera_GetEye(Vec3 *); void Mat4_TransformDir(Vec3 *, Vec3 *, Mat4A *); void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *); float Math_DegToRad(float); void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float);
     void Model_GetPosition(void *, Vec3 *); int BoneRef_IsValid(void *); void Bone_LoadPositionOrZero(Vec3 *, void *, int);
 static __inline unsigned char Mode(Emitter *o) { return ((unsigned)(o->flags2 & 6)) >> 1; }
 void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src)
 {
-    G *g = EffectContext_GetEffect();
+    Effect *g = EffectContext_GetEffect();
     unsigned m = func_089560B4(o->positionKeys);
     switch (m) {
         case 0: case 12:
@@ -18,7 +18,7 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
         if (q && !(o->flags2 & 6)) {
             Vec3 t;
             if (Mode(EmitterPool_GetParent(o->parentId))) {
-                Particle_GetAttachPos(q, &t, o, g->f8, o->rate.speed <= 0.0f);
+                Particle_GetAttachPos(q, &t, o, g->tracks, o->rate.speed <= 0.0f);
             } else {
                 Vec3 *w = !(o->rate.speed <= 0.0f) ? &q->position : &q->previousPosition; t = *w;
             }

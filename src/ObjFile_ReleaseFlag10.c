@@ -1,3 +1,5 @@
+#include "game/obj_file.h"
+
 typedef struct Entry {
     int f0;
     struct Entry *next;
@@ -13,8 +15,8 @@ typedef struct Entry {
     void *(*newFn)(int, int);
     void (*freeFn)(void *);
 } Entry;
-typedef struct EntryList { int f0; Entry *first; } EntryList;
-extern EntryList g_ObjFileList;
+
+extern ObjFileList g_ObjFileList;
 void *Heap_Get(int);
 void Heap_FreeOrFail(void *, void *);
 void ListLink_Remove(Entry *);

@@ -16,7 +16,8 @@ typedef struct DayEnd {
     Layout layout;
     char state[0x10];
     int step;
-    char padC4[0x8];
+    char padC4[0x4];
+    int fC8;
     unsigned char fCC;
     char padCD[0x3];
 } DayEnd;

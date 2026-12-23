@@ -1,8 +1,8 @@
 #include "game/hunting_hud.h"
-
+#include "game/actor.h"
 struct Img { char p[0xC]; int x, y; };
 struct GS { int f0, f4; char p8[0x14]; int f1C; };
-struct A { char p[0x3E4]; int hp; };
+
 extern "C" {
 extern GS g_GameState;
 extern const int D_089BBFF0[1], D_089BBFF4[1];
@@ -16,7 +16,7 @@ int GfxCmd_PushType1(PT(int, int, int, int, int, int, float, float, float, float
 int func_08821CA4(const char *);
 int FieldObj_CountByFlags(int, int);
 int sprintf(char *, const char *, ...);
-A *Actor_FindByKind(int);
+Actor *Actor_FindByKind(int);
 int Var_Get(int);
 }
 static inline int Kind()
@@ -25,7 +25,7 @@ static inline int Kind()
     for (unsigned int k = 0; k < 1; k++) if (D_089BBFF4[k] != -1 && D_089BBFF4[k] == g_GameState.f1C) return 2;
     return 0;
 }
-static inline int Hp(int kind) { A *a = Actor_FindByKind(kind); int hp = 0; if (a) hp = a->hp; return hp; }
+static inline int Hp(int kind) { Actor *a = Actor_FindByKind(kind); int hp = 0; if (a) hp = a->f3E4; return hp; }
 static inline void Digits(Img *im, char *buf, int x, int y, int color, int n)
 {
     sprintf(buf, D_089BC024, n);

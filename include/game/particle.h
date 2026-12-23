@@ -11,7 +11,8 @@ typedef struct Particle {
     Vec3 position;
     Vec3 previousPosition;
     Vec3 velocity;
-    char padC0[0x8];
+    int fC0;
+    char padC4[0x4];
     short texture;
     short previousTexture;
     char padCC[0x8];
@@ -48,7 +49,8 @@ typedef struct Particle {
     float timeScale;
     float delay;
     float f1B8;
-    char pad1BC[0x80];
+    float f1BC[16];
+    char pad1FC[0x40];
     signed char state;
     signed char flags;
     short node;

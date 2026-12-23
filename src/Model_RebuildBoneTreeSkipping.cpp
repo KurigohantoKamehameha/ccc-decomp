@@ -1,7 +1,9 @@
+#include "game/model_data.h"
+
 extern "C" {
-struct Bone { char pad00[0xA4]; int child; char padA8[0x38]; short id; short padE2; int next; };
-Bone *Model_GetBoneById(void *, int);
-Bone *Model_GetBone(void *, int);
+
+ModelBone *Model_GetBoneById(void *, int);
+ModelBone *Model_GetBone(void *, int);
 void Model_RebuildBone(void *, int);
 #define VISIT(BONE, I) \
     id = BONE->id; \
@@ -18,20 +20,20 @@ void Model_RebuildBone(void *, int);
     else \
         Model_RebuildBoneTreeSkipping(m, id, list, n, 1);
 void Model_RebuildBoneTreeSkipping(void *m, int root, int *list, int n, unsigned char skip) {
-    Bone *b = Model_GetBoneById(m, root);
+    ModelBone *b = Model_GetBoneById(m, root);
     if (b) {
         int id;
         int i, j;
         bool found = false;
         if (!skip) {
             Model_RebuildBone(m, b->id);
-            Bone *c = Model_GetBone(m, b->child);
+            ModelBone *c = Model_GetBone(m, b->child);
             if (c) {
                 VISIT(c, i)
             }
         }
         found = false;
-        b = Model_GetBone(m, b->next);
+        b = Model_GetBone(m, ((int)b->fE4));
         if (b) {
             VISIT(b, j)
         }

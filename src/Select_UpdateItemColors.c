@@ -1,15 +1,15 @@
 #include "game/mob.h"
-typedef struct Handle { int f0; void *mob; } Handle;
-typedef struct Menu { char pad[0x4C]; Handle *lay; char tabs[1]; } Menu;
+
+typedef struct Menu { char pad[0x4C]; Mob *lay; char tabs[1]; } Menu;
 extern int D_08A29528[5];
 extern int D_08A2953C[5];
 extern void *D_08A29520;
 extern unsigned int Select_GetItemColor(Menu *, int);
-extern LayoutColor func_088BA054(Handle *, int);
-extern void func_088BA0BC(Handle *, int, LayoutColor);
+extern LayoutColor LayoutMob_GetPartColorNamed(Mob *, int);
+extern void LayoutMob_SetPartColorNamed(Mob *, int, LayoutColor);
 extern void Mob_Draw(void *, int, float, float);
 extern int func_08805488(void *, int);
-extern void Select_DrawTextAtPart(Menu *, Handle *, int, int, int, int, unsigned int);
+extern void Select_DrawTextAtPart(Menu *, Mob *, int, int, int, int, unsigned int);
 extern void MenuIndicator_Draw(void *);
 void Select_UpdateItemColors(Menu *m)
 {
@@ -21,16 +21,16 @@ void Select_UpdateItemColors(Menu *m)
         LayoutColor c;
         LayoutColor t;
         c.word = col[j];
-        t = func_088BA054(m->lay, D_08A29528[j]);
+        t = LayoutMob_GetPartColorNamed(m->lay, D_08A29528[j]);
         c.rgba[3] = t.rgba[3];
         if (c.rgba[0] == 0xFF && c.rgba[1] == 0xFF && c.rgba[2] == 0xFF) {
             c.rgba[0] = t.rgba[0];
             c.rgba[1] = t.rgba[1];
             c.rgba[2] = t.rgba[2];
         }
-        func_088BA0BC(m->lay, D_08A29528[j], c);
+        LayoutMob_SetPartColorNamed(m->lay, D_08A29528[j], c);
     }
-    Mob_Draw(m->lay->mob, 0, 0.0f, 0.0f);
+    Mob_Draw(m->lay->layout, 0, 0.0f, 0.0f);
     for (k = 0; k < 5; k++)
         Select_DrawTextAtPart(m, m->lay, 0, 0, D_08A2953C[k], func_08805488(D_08A29520, k), col[k]);
     MenuIndicator_Draw((char *)m + 0x50);

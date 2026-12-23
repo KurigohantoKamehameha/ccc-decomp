@@ -12,7 +12,7 @@ typedef struct FieldScene {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    unsigned int f48;
+    unsigned int flags;
     int f4C;
     int f50;
     int f54;
@@ -28,7 +28,7 @@ typedef struct FieldScene {
     char pad7C[0x4];
     Script script;
     int f160;
-    int f164;
+    int trapFlags;
     int f168[4];
     int f178[4];
     int f188[4];

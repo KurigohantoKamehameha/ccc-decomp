@@ -4,10 +4,11 @@
 #include "game/save.h"
 #include "game/field_scene.h"
 #include "game/bg_field.h"
+#include "game/field_obj.h"
 typedef struct { char p[0xC]; int fC; char p10[0x1C - 0x10]; unsigned int f1C; char p20[0x88 - 0x20]; int f88; } FieldCfg;
 
 
-typedef struct { char p[0xC]; float fC; } Obj;
+
 extern FieldCfg g_ScriptContext;
 extern void *g_Sound;
 unsigned int strlen(const char *s);
@@ -29,7 +30,7 @@ char *FieldAsset_GetModel(int a);
 void PaletteAnim_Update(char *p);
 void PaletteAnim_Apply(char *p);
 void PaletteAnim_Restore(char *p);
-Obj *FieldEffect_Attach(void *a, int b, int c, int d, float f);
+FieldObj *FieldEffect_Attach(void *a, int b, int c, int d, float f);
 void BgField_SetCurrentModelScroll(int a, float f);
 void Field_ShowObjectiveBriefly(void);
 void Field_HideObjective(void);
@@ -168,7 +169,7 @@ int *ScriptOp_Field(Script *s)
         int y = s->pc[4];
         int z = s->pc[6];
         void *act;
-        Obj *o;
+        FieldObj *o;
         s->pc += 7;
         act = Actor_FindByName(s->pc);
         o = 0;
@@ -347,8 +348,8 @@ int *ScriptOp_Field(Script *s)
         int v = s->pc[1];
         FieldScene *f = Field_Get();
         if (f) {
-            if (v) f->f48 |= 0x4000000;
-            else *(unsigned int *)((char *)f + 0x48) = f->f48 & ~0x4000000;
+            if (v) f->flags |= 0x4000000;
+            else *(unsigned int *)((char *)f + 0x48) = f->flags & ~0x4000000;
         }
         s->pc += 2;
         break;

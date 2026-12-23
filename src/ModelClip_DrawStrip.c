@@ -1,8 +1,9 @@
-typedef struct Vtx { char b[0x18]; } Vtx;
+#include "game/gfx_vertex.h"
+
 void *Model_GetVertexFormat(void *ctx, int a, int b);
-int ModelClip_ClipTriangle(void *ctx, void *a, int b, Vtx *v);
+int ModelClip_ClipTriangle(void *ctx, void *a, int b, TexColorVertex *v);
 void sceGuDrawArray(int prim, void *vtype, int count, void *idx, void *verts);
-int ModelClip_DrawStrip(void *ctx, void *a, int b, int c, Vtx *v, unsigned int n)
+int ModelClip_DrawStrip(void *ctx, void *a, int b, int c, TexColorVertex *v, unsigned int n)
 {
     void *vt = Model_GetVertexFormat(ctx, 0, c);
     unsigned int i;

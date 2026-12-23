@@ -10,7 +10,9 @@ typedef struct MobLayout {
     void *owner;
     char pad10[0x4];
     void *vars;
-    char pad18[0x38];
+    char pad18[0x4];
+    void * f1C;
+    char pad20[0x30];
     void * f50;
     char pad54[0x10];
     void *f64;
@@ -20,7 +22,8 @@ typedef struct MobLayout {
     char pad8C[0x4];
     Mat4 matrix;
     int layer;
-    char padD4[0xC];
+    void * fD4;
+    char padD8[0x8];
 } MobLayout;
 
 #endif

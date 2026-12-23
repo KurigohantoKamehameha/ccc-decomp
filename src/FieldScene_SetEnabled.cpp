@@ -116,15 +116,15 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                             hit = 1;
                         }
                         if (!hit) {
-                            if (self->f164 & 0x8000) {
-                                self->f164 &= ~0x8000;
+                            if (self->trapFlags & 0x8000) {
+                                self->trapFlags &= ~0x8000;
                                 me->f4C |= 0x4000000;
                             } else {
                                 if (!func_08822230(t, o)) me->f4C |= 4;
                                 else me->f4C |= 1;
                             }
-                            if (self->f164 & 0x200000) {
-                                self->f164 &= ~0x200000;
+                            if (self->trapFlags & 0x200000) {
+                                self->trapFlags &= ~0x200000;
                                 me->f4C |= 0x8000000;
                             }
                         }

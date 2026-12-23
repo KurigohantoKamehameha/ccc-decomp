@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/motion_set.h"
+#include "game/save.h"
 typedef struct { char p[0x20]; Vec3A pos; } Obj;
 typedef struct { char p[0x14]; int f14; } Anim;
 
@@ -13,8 +14,8 @@ typedef struct { char p[0x90]; short f90; } Mdl;
 struct Cam { char p[0x561]; unsigned char f561; void Set561(bool v) { f561 = v; } };
 extern "C" ActorMgr g_ActorMgr;
 extern "C" Cam *g_Camera;
-typedef struct { char p[0x34]; int f34, f38, f3C, f40; int f44, f48, f4C; int f50, f54, f58; } EvCfg;
-extern "C" EvCfg g_GameState;
+
+extern "C" GameState g_GameState;
 extern "C" char D_08A1F270[1], D_08A1F284[1];
 extern "C" unsigned int strlen(const char *s);
 extern "C" void *memset(void *p, int c, unsigned int n);
@@ -238,9 +239,9 @@ extern "C" int *ScriptOp_Event(Script *s)
             int x = p[1];
             int y = p[2];
             int z = p[3];
-            g_GameState.f50 = x;
-            g_GameState.f54 = y;
-            g_GameState.f58 = z;
+            g_GameState.ev[7] = x;
+            g_GameState.ev[8] = y;
+            g_GameState.ev[9] = z;
         }
         s->pc += 4;
         break;
@@ -250,9 +251,9 @@ extern "C" int *ScriptOp_Event(Script *s)
             int x = p[1];
             float y = ((float *)p)[2];
             int z = p[3];
-            g_GameState.f44 = x;
-            g_GameState.f48 = (int)y;
-            g_GameState.f4C = z;
+            g_GameState.ev[4] = x;
+            g_GameState.ev[5] = (int)y;
+            g_GameState.ev[6] = z;
         }
         s->pc += 4;
         break;
@@ -263,10 +264,10 @@ extern "C" int *ScriptOp_Event(Script *s)
             int y = p[2];
             int z = p[3];
             int w = p[4];
-            g_GameState.f34 = x;
-            g_GameState.f38 = y;
-            g_GameState.f3C = z;
-            g_GameState.f40 = w;
+            g_GameState.ev[0] = x;
+            g_GameState.ev[1] = y;
+            g_GameState.ev[2] = z;
+            g_GameState.ev[3] = w;
         }
         s->pc += 5;
         break;

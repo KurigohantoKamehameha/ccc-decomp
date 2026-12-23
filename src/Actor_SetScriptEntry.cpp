@@ -1,2 +1,3 @@
-struct S { char pad[0x1BCC]; int v; };
-extern "C" void Actor_SetScriptEntry(S* s, int x){ s->v = x; }
+#include "game/actor.h"
+
+extern "C" void Actor_SetScriptEntry(Actor* s, int x){ s->f1BCC = x; }

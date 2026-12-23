@@ -1,8 +1,9 @@
 #include "game/vec.h"
 #include "game/emitter.h"
+#include "game/effect.h"
 typedef struct Joint { char pad[0x134]; Vec3 rot; } Joint;
-typedef struct Cam { char pad[0xF8]; void *skel; } Cam;
-Cam *EffectContext_GetEffect(void);
+
+Effect *EffectContext_GetEffect(void);
 int func_089560C8(void *);
 int func_089560D4(void *);
 int func_089560B4(void *);
@@ -16,7 +17,7 @@ void Mat4_TransformDir(Mat4A *, Mat4A *, Mat4A *);
 void Bone_LoadRotation(Mat4A *, void *, int);
 void Emitter_GetSpawnOffset(Emitter *n, Mat4A *out, Joint *j, float *val, Mat4A *m)
 {
-    Cam *c = EffectContext_GetEffect();
+    Effect *c = EffectContext_GetEffect();
     int id;
     switch (func_089560C8(n->directionKeys)) {
     case 0:
@@ -46,13 +47,13 @@ void Emitter_GetSpawnOffset(Emitter *n, Mat4A *out, Joint *j, float *val, Mat4A 
             break;
         case 0x15:
         case 0x16:
-            if (c->skel)
+            if (c->fF8)
                 Mat4_TransformDir(out, out, m);
             break;
         default:
-            if ((unsigned int)id >= 0x1A && (unsigned int)id < 0x402 && c->skel) {
+            if ((unsigned int)id >= 0x1A && (unsigned int)id < 0x402 && c->fF8) {
                 Mat4A t;
-                Bone_LoadRotation(&t, c->skel, id - 0x1A);
+                Bone_LoadRotation(&t, c->fF8, id - 0x1A);
                 Mat4_TransformDir(out, out, &t);
             }
             break;

@@ -24,7 +24,8 @@ typedef struct BgField {
     unsigned int fogColor;
     float fogNear;
     float fogFar;
-    char pad98[0xC];
+    char pad98[0x8];
+    char fA0[4];
     int fA4;
     char padA8[0x8];
     Vec3 fB0;
@@ -32,7 +33,9 @@ typedef struct BgField {
     Vec3 fC0;
     char padCC[0x4];
     int fD0;
-    char padD4[0x18];
+    char padD4[0xC];
+    char fE0[4];
+    char padE4[0x8];
     int fEC;
     int fF0;
     char padF4[0x10];
@@ -60,7 +63,9 @@ typedef struct BgField {
     int colorTo;
     int colorTime;
     int colorDuration;
-    char pad198[0xC];
+    char pad198[0x4];
+    int f19C;
+    char pad1A0[0x4];
     int f1A4;
     int f1A8;
     int f1AC;

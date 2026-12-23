@@ -62,10 +62,10 @@ void FieldScene_Unload(FieldScene *m)
     EffectSystem_Close();
     GameState_Set(0);
     func_0882BF14(g_Camera);
-    m->f48 = 0;
+    m->flags = 0;
     m->f74 = 0;
     m->f160 = -1;
-    m->f164 = 0;
+    m->trapFlags = 0;
     for (i = 0; i < 4; i++) {
         m->f168[i] = -1;
         m->f178[i] = -1;

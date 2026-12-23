@@ -1,4 +1,5 @@
 #include "game/named_id.h"
+#include "game/bg_field.h"
 extern "C" {
 struct Rec {
     int type;
@@ -36,10 +37,7 @@ struct SVec {
 };
 
 
-struct Bg {
-    char pad00[0x1AC];
-    int kind;
-};
+
 
 extern Pak *D_08A2B610;
 extern RVec D_08B6CE30;
@@ -50,7 +48,7 @@ extern const char D_08A202AC[];
 extern const char D_08A202D0[];
 extern const char D_08A202E0[];
 
-Bg *BgField_Get(void);
+BgField *BgField_Get(void);
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 void *File_Load(const char *, int, int, int, int, int);
@@ -91,10 +89,10 @@ inline int FindBank(const char *name) {
 }
 
 extern "C" void Field_LoadResident(void) {
-    Bg *f = BgField_Get();
+    BgField *f = BgField_Get();
     if (!f) return;
     char path[0x100];
-    int kind = f->kind;
+    int kind = f->f1AC;
     memset(path, 0, 0xFF);
     if (kind == 1) {
         sprintf(path, D_08A20288);
