@@ -4,7 +4,7 @@ int func_089115C0(int);
 int sceSsNoteOff(int, int, int);
 int func_0899B6F8(int);
 #define CH(o) ((Ch *)(D_08A29A98 + (o)))
-void func_08911090(int id, int n)
+void Sound_StopNote(int id, int n)
 {
     int i = func_089115C0(id);
     Ch *c;

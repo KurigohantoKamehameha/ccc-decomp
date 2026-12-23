@@ -30,11 +30,11 @@ s32 func_08910164(void) {
             sceKernelWaitThreadEnd(temp_a0, 0);
         }
         if (*var_s1 != 0) {
-            Heap_Free(Heap_Get(0), (void *)(*var_s1));
+            Heap_FreeOrFail(Heap_Get(0), (void *)(*var_s1));
             *var_s1 = 0;
         }
         if (*var_s0 != 0) {
-            Heap_Free(Heap_Get(0), (void *)(*var_s0));
+            Heap_FreeOrFail(Heap_Get(0), (void *)(*var_s0));
             *var_s0 = 0;
         }
         var_s3 += 1;

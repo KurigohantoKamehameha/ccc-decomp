@@ -12,7 +12,7 @@ extern "C" {
 M2C_UNK func_089439C0(s16);
 M2C_UNK sceVfpuMemset(void *, M2C_UNK, M2C_UNK);
 
-void func_08955060(void *arg0) {
+void Slot_ClearNoFail_08955060(void *arg0) {
     s32 var_s2;
     void *var_s1;
 

@@ -4,7 +4,7 @@ void func_08947A50(void *);
 void func_08956D24(void *);
 void func_08947D80(void *);
 void func_0895315C(O *);
-void func_08953D5C(O *);
+void Slot_StopById(O *);
 void func_089531F8(O *o)
 {
     int i;
@@ -23,5 +23,5 @@ void func_089531F8(O *o)
     func_08947A50(o->objs);
     o->objs = 0;
     func_0895315C(o);
-    func_08953D5C(o);
+    Slot_StopById(o);
 }

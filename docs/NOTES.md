@@ -981,7 +981,7 @@
   holders and an iterator struct do not reproduce it). bt.py does not wrap a section in extern "C" when it
   contains `template`: declare the function and its callees extern "C" yourself.
 - func_08916D8C (CPP holder pattern): `void *buf = s->buf; if (buf) { R<Sync> h(s); func_08918B5C(buf);
-  Heap_Free(Heap_Get(3), h.p->buf); s = h.p; s->buf = 0; } sceKernelDeleteEventFlag(s->flag); return r;`
+  Heap_FreeOrFail(Heap_Get(3), h.p->buf); s = h.p; s->buf = 0; } sceKernelDeleteEventFlag(s->flag); return r;`
   with `int r = 0` (the original keeps the 0 in s0 across the calls). Load-once locals plus `s = h.p`
   after the calls were the missing pieces. Near misses from the same batch: func_0894D620 (9, holder
   R<Pool> on a global, a2/a3 swapped), func_0895FA50 (19), func_0895AB08 (18, nth match of the
@@ -1046,12 +1046,12 @@
   Open: func_088DC7EC, func_088DC8BC, func_088DC93C, func_088DC9E8, func_088DCA94, func_088DCBA0
   (FieldObj list walks: the list pointer and index want the low s-registers, every form gives them the
   high ones; func_088DCBA0 needs the by-value V, 26 off), func_088DB4C8 (6, temp registers),
-  func_08911090 (16, s2/s3 swap), func_0890D438 (43, holder spills: right slots, wrong store order),
+  Sound_StopNote (16, s2/s3 swap), func_0890D438 (43, holder spills: right slots, wrong store order),
   func_0893FDE0 (28, holders stored twice, once per call group), func_088EE8A8 (1: `add.s f22, f20, f22`
   wants step + angle), Sound_FreeBank (43, holder of `o + 4*i` with the
   bank at +0xA4; the target re-materialises -1 after the call).
   Permuter (~/ccc/jobs7, 20 min each, run with /usr/bin/python3) found nothing usable for func_088EE8A8,
-  func_088DB4C8 or func_08911090: the better scores all changed behaviour.
+  func_088DB4C8 or Sound_StopNote: the better scores all changed behaviour.
 - ScriptOp_Chara (24008 bytes, 185-case switch) is in progress outside the repo in
   /mnt/d/CCC/claude-wip/chara (README there): all cases written, exact alignment 92.2% (loose 96.8%).
   Findings: the name skip must be a statement macro measuring through the `s->str` alias (an inline function

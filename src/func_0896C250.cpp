@@ -7,4 +7,4 @@ struct A { A(){ func_08957A04(this); } int x[4]; };
 struct P { A *p; };
 struct Q { A *p; Q() : p(0) {} };
 struct R { A *p; R(A *q) : p(q) {} };
-extern "C" A *func_0896C250(void){ A *z = 0; R r(z); void *m = Heap_NewTagged(Heap_Get(3), 4, 2, 16, D_08A21124, 0x9E); A *res = r.p; if (m) res = new (m) A; return res; }
+extern "C" A *func_0896C250(void){ A *z = 0; R r(z); void *m = Heap_NewTaggedOrFail(Heap_Get(3), 4, 2, 16, D_08A21124, 0x9E); A *res = r.p; if (m) res = new (m) A; return res; }

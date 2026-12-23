@@ -193,7 +193,7 @@ void Pak_PendingCount(void);
 void Pak_Request(char *, int, int, int, int);
 int Heap_Create(int, int, int);
 void *Heap_NewOrFail(void *, unsigned int, int, int, char *, int);
-void Heap_Free(void *, void *);
+void Heap_FreeOrFail(void *, void *);
 void *Pad_Init(void *);
 void *List_Init(void *, int);
 void List_Release(void *, int);

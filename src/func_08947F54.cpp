@@ -15,7 +15,7 @@ extern "C" bool func_08947F54(S *s, int id, int unused, int *out, bool hi)
     if (hi) {
         T *z = 0;
         rb.p = z;
-        void *m = Heap_NewTagged(Heap_Get(3), 0x30, 0x25, 16, D_08A1F760, 0x9E);
+        void *m = Heap_NewTaggedOrFail(Heap_Get(3), 0x30, 0x25, 16, D_08A1F760, 0x9E);
         T *res = rb.p;
         if (m) res = new (m) T;
         s->fC = res;

@@ -5,7 +5,7 @@ extern char D_08A1D300[1];
 extern char D_08A1D334[1];
 void *Heap_Get(int);
 void *Heap_NewOrFail(void *, int, int, int, const char *, int);
-void Heap_Free(void *, void *);
+void Heap_FreeOrFail(void *, void *);
 int Mutex_Init(Mutex *);
 void func_08918B5C(Mutex *);
 int sceKernelCreateEventFlag(const char *, int, int, int);
@@ -28,7 +28,7 @@ int func_08916CBC(Obj *o) {
     sceKernelDeleteEventFlag(o->ev);
     if (o->buf) {
         func_08918B5C(o->buf);
-        Heap_Free(Heap_Get(3), o->buf);
+        Heap_FreeOrFail(Heap_Get(3), o->buf);
         o->buf = 0;
     }
 done:

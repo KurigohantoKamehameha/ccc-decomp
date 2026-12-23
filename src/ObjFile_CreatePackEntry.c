@@ -13,7 +13,7 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
     ObjFileEntry *r = 0;
     ObjFileEntry *n;
     int bytes;
-    if (flags & 4) n = Heap_NewTagged(Heap_Get(3), sizeof(ObjFileEntry), 2, 16, D_089BE6B8, 0x25D);
+    if (flags & 4) n = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 16, D_089BE6B8, 0x25D);
     else n = Heap_NewOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 16, D_089BE6B8, 0x25D);
     {
         ObjFileEntry *t = n;
@@ -34,7 +34,7 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
     n->pack.count = func_088F00D8(&n->pack);
     bytes = n->pack.count * 4;
     if ((flags & 0x20000) && create && release) n->packRefs = create(bytes, 16);
-    else if (flags & 4) n->packRefs = Heap_NewTagged(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x27C);
+    else if (flags & 4) n->packRefs = Heap_NewTaggedOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x27C);
     else n->packRefs = Heap_NewOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x284);
     memset(n->packRefs, 0, bytes);
     strcpy(n->name, name);

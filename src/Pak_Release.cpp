@@ -23,7 +23,7 @@ void Pak_Release(s32 arg0)
       ObjFile_FreeBuffers(var_s1);
       func_0890E5E8(var_s1);
       func_0890E5BC(var_s1, 0);
-      Heap_Free(Heap_Get(3), var_s1);
+      Heap_FreeOrFail(Heap_Get(3), var_s1);
     }
     else
     {

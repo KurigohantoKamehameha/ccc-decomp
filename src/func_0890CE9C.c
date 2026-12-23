@@ -10,7 +10,7 @@ ObjFileEntry *func_0890CE9C(const char *name, int mode, unsigned int flags, int 
 {
     ObjFileEntry *e = 0;
     void *m;
-    if (flags & 4) m = Heap_NewTagged(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x23C);
+    if (flags & 4) m = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x23C);
     else m = Heap_NewOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x23C);
     {
         void *n = m;

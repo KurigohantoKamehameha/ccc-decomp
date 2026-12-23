@@ -7,7 +7,7 @@ extern Mgr D_08A2B500;
 int func_08956BB0(void);
 void func_089531F8(Slot *);
 static inline void Release(Slot *s) { func_089531F8(s); if (D_08A2B500.count > 0) D_08A2B500.count--; }
-void func_08953D5C(int id) {
+void Slot_StopById(int id) {
     Slot *s = 0; unsigned int t = func_08956BB0(); int all = id == 0; int i;
     for (i = 0; i < D_08A2B500.cap; i++) {
         s = &D_08A2B500.slots[i];

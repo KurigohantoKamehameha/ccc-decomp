@@ -15,7 +15,7 @@ template<class T> inline T *Make(R<T> &r)
 {
     T *z = 0;
     r.p = z;
-    void *m = Heap_NewTagged(Heap_Get(3), sizeof(T), 2, 16, D_08A1FA58, 0x9E);
+    void *m = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(T), 2, 16, D_08A1FA58, 0x9E);
     T *res = r.p;
     if (m) res = new (m) T;
     return res;

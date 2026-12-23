@@ -14,7 +14,7 @@ void func_089A50C8(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         func_0890E5BC(arg0, 0);
         if (arg1 & 1) {
-            Heap_Free(Heap_Get(3), (void *)(arg0));
+            Heap_FreeOrFail(Heap_Get(3), (void *)(arg0));
         }
     }
 }

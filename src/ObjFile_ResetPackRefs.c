@@ -10,7 +10,7 @@ ObjFileEntry *ObjFile_ResetPackRefs(ObjFileEntry *n, int u, void *data, unsigned
     if (!n) return 0;
     if (n->packRefs) {
         if (n->freeFn) n->freeFn(n->packRefs);
-        else Heap_Free(Heap_Get(n->heap), n->packRefs);
+        else Heap_FreeOrFail(Heap_Get(n->heap), n->packRefs);
     }
     n->source.data = data;
     n->flags = flags | 1;
@@ -22,7 +22,7 @@ ObjFileEntry *ObjFile_ResetPackRefs(ObjFileEntry *n, int u, void *data, unsigned
     n->pack.count = func_088F00D8(&n->pack);
     bytes = n->pack.count * 4;
     if ((flags & 0x20000) && create && release) n->packRefs = create(bytes, 16);
-    else if (flags & 4) n->packRefs = Heap_NewTagged(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x2B6);
+    else if (flags & 4) n->packRefs = Heap_NewTaggedOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x2B6);
     else n->packRefs = Heap_NewOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x2BE);
     memset(n->packRefs, 0, bytes);
     return n;

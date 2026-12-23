@@ -14,7 +14,7 @@ struct FileList { int f0; struct FileNode *head; };
 extern struct FileList D_08B6C3E0;
 void *func_088F0138(void *, int);
 void *Heap_Get(int);
-void Heap_Free(void *, void *);
+void Heap_FreeOrFail(void *, void *);
 void func_0890E5E8(struct FileNode *);
 void func_0890E5BC(struct FileNode *, int);
 int File_Free(void *ptr) {
@@ -32,10 +32,10 @@ int File_Free(void *ptr) {
         } else if (ptr == n->data) {
             n->ref--;
             if (n->ref == 0) {
-                Heap_Free(Heap_Get(n->heap_id), ptr);
+                Heap_FreeOrFail(Heap_Get(n->heap_id), ptr);
                 func_0890E5E8(n);
                 func_0890E5BC(n, 0);
-                Heap_Free(Heap_Get(3), n);
+                Heap_FreeOrFail(Heap_Get(3), n);
             ret0:
                 return 0;
             }

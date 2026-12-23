@@ -10,7 +10,7 @@ extern "C" int func_08916D8C(Sync *s)
     if (buf != 0) {
         R<Sync> h(s);
         func_08918B5C(buf);
-        Heap_Free(Heap_Get(3), h.p->buf);
+        Heap_FreeOrFail(Heap_Get(3), h.p->buf);
         s = h.p;
         s->buf = 0;
     }

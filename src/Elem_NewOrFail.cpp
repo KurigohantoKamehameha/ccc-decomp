@@ -6,7 +6,7 @@ typedef struct Mgr { Elem *elems; int max; int count; int cursor; } Mgr;
 extern Mgr D_08AEFEC0;
 void func_089415D0(Elem *);
 static inline void SetId(Elem *e, short id) { e->id = id; }
-Elem *func_08943750(void) {
+Elem *Elem_NewOrFail(void) {
     if (D_08AEFEC0.count < D_08AEFEC0.max) {
         int start = D_08AEFEC0.cursor; int i = start;
         for (;;) {

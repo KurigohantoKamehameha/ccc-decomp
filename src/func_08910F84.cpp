@@ -1,6 +1,6 @@
 extern "C" {
 void *Heap_Get(int);
-void Heap_Free(void *, void *);
+void Heap_FreeOrFail(void *, void *);
 void Mem_Free(void *);
 int func_0891152C(void);
 int func_0899ADCC(void);
@@ -26,7 +26,7 @@ extern "C" int func_08910F84(void)
     do {
         if (*p) {
             Holder h(i);
-            Heap_Free(Heap_Get(0), *p);
+            Heap_FreeOrFail(Heap_Get(0), *p);
             *p = 0;
             i = h.i;
         }

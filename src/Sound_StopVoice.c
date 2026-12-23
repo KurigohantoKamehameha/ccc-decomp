@@ -2,12 +2,12 @@ typedef struct Ch { int state; float t; float rate; int pad; } Ch;
 typedef struct Bank { int pad[9]; int id; int pad2[6]; } Bank;
 typedef union Snd { Bank bank[8]; struct { char pad[0x84]; Ch ch[8]; } c; } Snd;
 int func_08912D28(void *, int);
-void func_089104DC(int);
+void Sound_StopAt3(int);
 void Sound_StopVoice(Snd *s, int i, int n)
 {
     if (func_08912D28(s, i)) {
         if (n == 0) {
-            func_089104DC(i);
+            Sound_StopAt3(i);
             s->bank[i].id = -1;
         } else {
             s->c.ch[i].state = 1;

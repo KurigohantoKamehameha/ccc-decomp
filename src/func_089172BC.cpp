@@ -1,6 +1,6 @@
 extern "C" {
 void *Heap_Get(int);
-void Heap_Free(void *, void *);
+void Heap_FreeOrFail(void *, void *);
 int sceKernelDeleteSema(int);
 int sceKernelDeleteEventFlag(int);
 }
@@ -31,7 +31,7 @@ extern "C" int func_089172BC(Stream *s)
             do {
                 if (At(s->bufs, off)) {
                     Holder h(off, i);
-                    Heap_Free(Heap_Get(3), At(s->bufs, h.off));
+                    Heap_FreeOrFail(Heap_Get(3), At(s->bufs, h.off));
                     void **t = s->bufs;
                     int o = h.off;
                     i = h.i;
@@ -42,11 +42,11 @@ extern "C" int func_089172BC(Stream *s)
                 off += 4;
             } while (i < s->count);
         }
-        Heap_Free(Heap_Get(3), s->bufs);
+        Heap_FreeOrFail(Heap_Get(3), s->bufs);
         s->bufs = 0;
     }
     if (s->work) {
-        Heap_Free(Heap_Get(3), s->work);
+        Heap_FreeOrFail(Heap_Get(3), s->work);
         s->work = 0;
     }
     return 0;

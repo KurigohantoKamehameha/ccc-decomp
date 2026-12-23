@@ -700,7 +700,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   (func_088E0E7C). Renaming a local can flip the operand order of a commutative operation (func_088EF0C0).
 - Findings of 2026-12-23 (third batch):
   - A dead `T *s = 0;` or `int t = 0;` at function scope moves that variable to an earlier register even when it is
-    only assigned inside the loop (func_08953D5C, func_08953C60).
+    only assigned inside the loop (Slot_StopById, func_08953C60).
   - STL `reserve` for ints: the tag objects are real locals. Two empty structs plus one struct with a zeroing
     constructor per level give the single `sb zero` at sp+2 and sp+5 (func_089A6670, func_089A616C).
   - A one-argument clamp that ends in `bc1tl end; mov.s f, zero` is a nested ternary
@@ -789,6 +789,10 @@ Functions that are a few instructions off are good jobs for the permuter: see to
   - Named this way: Sound_StopStream, Sound_StopVoice, Sound_StopVoiceById, Script_StopSub, Layout_IsMotionStop,
     Layout_IsMotionStopAt, InfoMatrixEx_IsMotionStop, Dialog_GetError, Heap_NewOrFail, PtrList_NewOrFail, Table_NewRowOrFail.
     The words are certain, the rest of each name is descriptive; Dialog_GetError is a guess.
+  - Above 0x088C0000: Heap_FreeOrFail, Heap_NewTaggedOrFail, Sound_StopNote, Sound_StopBank, Sound_StopAt3, Slot_StopById,
+    Elem_NewOrFail, Elem_ClearNoFail, Slot_ClearNoFail_08955060, Slot_ClearNoFail_089498A8. Signs in the target: values go to
+    `sp` before a call and are read back after it, `lui` of the same global is repeated after the call, no s-registers in a
+    function that keeps values over a call. All matched callers of each were compiled again before the rename.
   - The 32 identical list clears from 0x0899EFF8 to 0x0899FEF8 are List_ClearNoFail_<address>. Their real names are probably
     those of STL list members, which carry the banned word in a template argument. They are what func_0885368C and
     func_08844FB4 needed.

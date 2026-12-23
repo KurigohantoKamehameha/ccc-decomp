@@ -6,7 +6,7 @@ extern "C" int func_08916B04(O *o)
 {
     if (o->buf) {
         R<O> r(o);
-        Heap_Free(Heap_Get(3), r.p->buf);
+        Heap_FreeOrFail(Heap_Get(3), r.p->buf);
         r.p->buf = 0;
     }
     return 0;

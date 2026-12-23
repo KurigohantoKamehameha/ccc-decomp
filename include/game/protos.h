@@ -36,7 +36,7 @@ void *GfxCmd_New(int);
 int GfxCmd_Push(void *, int, int);
 int Gfx_DrawPoly(void *, int, int, int, int, int, float, float);
 int Gfx_DrawSprite(int, int, int, int, int, int, float, float, float, float, float);
-void *Heap_NewTagged(void *, unsigned int, int, int, void *, int);
+void *Heap_NewTaggedOrFail(void *, unsigned int, int, int, void *, int);
 int InfoMatPop_IdToIndex(int);
 void Layout_ClearFlags(void *, int);
 void *Layout_Ctor(void *, int, int, int);

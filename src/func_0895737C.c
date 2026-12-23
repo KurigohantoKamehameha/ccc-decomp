@@ -21,7 +21,7 @@ void func_0895737C(undefined4 *param_1,uint param_2)
     *param_1 = &D_08A2D4E0;
     if ((param_2 & 1) != 0) {
       uVar1 = Heap_Get(3);
-      Heap_Free(uVar1,param_1);
+      Heap_FreeOrFail(uVar1,param_1);
     }
   }
   return;
