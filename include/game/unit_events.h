@@ -207,14 +207,14 @@ struct UnitEvent1244 {
     int cond;
 };
 
-struct UnitRequest {
+struct PendingEntry {
     int id;
     BattleUnit *owner;
     int first[2];
     int second[2];
     int third[2];
     int extra;
-    UnitRequest()
+    PendingEntry()
     {
         extra = -1;
         id = -1;
@@ -235,17 +235,18 @@ struct UnitPatternCondition {
 struct UnitPattern {
     int f0, f4, f8;
     int commands[6];
-    int f24[6];
+    int rates[6];
     UnitPatternCondition cond;
     int weight, priority;
     UnitPattern()
     {
         f0 = 0;
         f4 = f8 = 0;
-        weight = priority = 0;
-        for (int i = 0; i < 6; i++) {
+        priority = 0;
+        int i;
+        for (i = 0, weight = 0; i < 6; i++) {
             commands[i] = 0;
-            f24[i] = 0;
+            rates[i] = 0;
         }
     }
 };

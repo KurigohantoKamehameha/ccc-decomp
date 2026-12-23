@@ -1,13 +1,18 @@
-struct Actor;
-struct Flags { unsigned int w[3]; };
+#include "game/battle.h"
+
 extern "C" { int Chara_GetKind(Actor *); void Flag_Split(unsigned int, int *, int *); }
-struct Unit { Actor *act; char p4[0x13C]; unsigned int f140; char p144[0x14]; unsigned int f158; char p15C[0x20]; int f17C; Flags fl[7]; int Cnt(int k) const; bool AnyF(int k) const { return Cnt(k) > 0; } bool A(int m) const { return (f140 & m) != 0; } bool B(int i) const { return (f158 & (1 << i)) != 0; } };
-inline bool Get(const Flags *f, int q, int r) { return (f->w[q] & (1 << r)) != 0; }
-inline bool K1(const Unit *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&u->fl[n], q, r); }
-inline int Unit::Cnt(int k) const { int n = 0; for (int i = 0; i < 7; i++) if (K1(this, i, k)) n++; return n; }
-extern "C" bool func_088701D4(Unit *u, int kind) {
+struct BattleUnitView : BattleUnit {
+    bool AnyF(int k) const { return Cnt(k) > 0; }
+    bool A(int m) const { return (f140 & m) != 0; }
+    bool B(int i) const { return (statusMask & (1 << i)) != 0; }
+    int Cnt(int k) const;
+};
+inline bool Get(const EffectGroup *f, int q, int r) { return (f->flags[q] & (1 << r)) != 0; }
+inline bool K1(const BattleUnitView *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&u->effects[n], q, r); }
+inline int BattleUnitView::Cnt(int k) const { int n = 0; for (int i = 0; i < 7; i++) if (K1(this, i, k)) n++; return n; }
+extern "C" bool func_088701D4(BattleUnitView *u, int kind) {
     bool r = 0;
-    if (!(kind > 0 || kind < 58) || !Chara_GetKind(u->act)) return 0;
+    if (!(kind > 0 || kind < 58) || !Chara_GetKind(u->actor)) return 0;
     switch (kind) {
     case 1: r = u->A(1); break;
     case 2: r = u->A(2); break;

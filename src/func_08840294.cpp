@@ -74,7 +74,7 @@ extern "C" void func_08840294(BattleUnit *s, int f)
     DF0B8(&s->events11DC);
     DF058(&s->cameraEvents);
     if (&s->f11B0) DFE38(&s->patterns);
-    DEFF8(&s->requests);
+    DEFF8(&s->pendingEntries);
     if (f & 1) delete (Bk *)s;
 
 }

@@ -1,22 +1,25 @@
+#include "game/battle_unit.h"
 struct Act { char pad0[0x1B90]; int f1B90; char pad1B94[0x6C]; };
-struct Unit { Act *f0; Unit *f4; Unit *f8; char p0C[0xC]; int f18; Unit *Sub() const { return f8; } };
+struct BattleUnitView : BattleUnit {
+    BattleUnitView *Sub() const { return (BattleUnitView *)f8; }
+};
 extern "C" { int func_0884BDB4(void); int Flag_Get(int); int rand(void); int func_08815FFC(int, int, int, int); extern int D_08A28490; }
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 
 inline int Cn(Rn &g, int a, int b) { int i = g.Next() % 2; int r; if (i == 0) r = a; else r = b; return r; }
 inline int Is4(int id) { if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14) return 1; return 0; }
-inline int Fv(Unit *u) { int v = 0x48; Unit *t; if (u->f18 == 0x1F && (t = u->f4) && t->f8 && t->Sub()->f18 == 1) v = 0x49; return v; }
-extern "C" int func_08849554(Unit *u, int kind, int x)
+inline int Fv(BattleUnitView *u) { int v = 0x48; BattleUnitView *t; if (u->kind == 0x1F && (t = (BattleUnitView *)u->f4) && t->f8 && t->Sub()->kind == 1) v = 0x49; return v; }
+extern "C" int func_08849554(BattleUnitView *u, int kind, int x)
 {
-    int r = -1; int v = r; int id = u->f18;
+    int r = -1; int v = r; int id = u->kind;
     int p = Is4(id);
     int bd = func_0884BDB4(); int n;
     if (p && Flag_Get(0x41)) {
         switch (kind) {
         case 0: v = 0xA8; break; case 1: v = 0xA9; break; case 2: v = 0xAA; break; case 3: v = 0xAB; break; case 4: v = 0xAC; break; case 5: v = 0xAD; break; case 6: v = 0xAE; break; case 0x2D: v = 0xAF; break; case 0x2E: v = 0xB0; break;
-        case 7: v = u->f18 == 0x13 ? 0x32 : 0x31; break;
+        case 7: v = u->kind == 0x13 ? 0x32 : 0x31; break;
         }
-        if (v != -1) r = func_08815FFC(u->f18, v, 0, 0x7F);
+        if (v != -1) r = func_08815FFC(u->kind, v, 0, 0x7F);
     } else {
     Rn g;
     switch (kind) {
@@ -29,7 +32,7 @@ extern "C" int func_08849554(Unit *u, int kind, int x)
     case 0x6: v = g.Next() % 100 < 50 ? 0x2D : 0x2E; break;
     case 0x2D: v = g.Next() % 100 < 50 ? 0x96 : 0x97; break;
     case 0x2E: v = g.Next() % 100 < 50 ? 0x98 : 0x99; break;
-    case 7: if (u->f18 == 0x12 || u->f18 == 0x21) v = 0x2F; else v = g.Next() % 100 < 50 ? 0x2F : 0x30; break;
+    case 7: if (u->kind == 0x12 || u->kind == 0x21) v = 0x2F; else v = g.Next() % 100 < 50 ? 0x2F : 0x30; break;
     case 8: v = 0x37; break;
     case 9: if (p) v = bd ? 0x38 : 0x39; else v = 0x38; break;
     case 0xA: if (p) v = Cn(g, 0x3A, 0x3B); break;
@@ -43,32 +46,32 @@ extern "C" int func_08849554(Unit *u, int kind, int x)
     case 0x33: v = 0x5B; break;
     case 0x34: v = 0x6A; break;
     case 0xE:
-        if (p) { if (bd) { int a[3]; a[0] = 0x48; a[1] = 0x49; a[2] = 0x4A; n = 3; v = a[g.Next() % n]; } else if (u->f18 == 0x12 && u->f8 && u->f8->f18 == 1) { int a[3]; a[0] = 0x4B; a[1] = 0x4C; a[2] = 0xBE; n = 3; v = a[g.Next() % n]; } else { int a[3]; a[0] = 0x4B; a[1] = 0x4C; a[2] = 0x4D; n = 3; v = a[g.Next() % n]; } }
+        if (p) { if (bd) { int a[3]; a[0] = 0x48; a[1] = 0x49; a[2] = 0x4A; n = 3; v = a[g.Next() % n]; } else if (u->kind == 0x12 && u->f8 && u->f8->kind == 1) { int a[3]; a[0] = 0x4B; a[1] = 0x4C; a[2] = 0xBE; n = 3; v = a[g.Next() % n]; } else { int a[3]; a[0] = 0x4B; a[1] = 0x4C; a[2] = 0x4D; n = 3; v = a[g.Next() % n]; } }
         else { v = Fv(u); }
         break;
     case 0xF:
-        if (p) { if (bd) { if (u->f18 == 0x12 && u->f8 && u->f8->f18 == 1) { int a[3]; a[0] = 0x4E; a[1] = 0x4F; a[2] = 0xBF; n = 3; v = a[g.Next() % n]; } else { int a[3]; a[0] = 0x4E; a[1] = 0x4F; a[2] = 0x50; n = 3; v = a[g.Next() % n]; } } else { int a[3]; a[0] = 0x51; a[1] = 0x52; a[2] = 0x53; n = 3; v = a[g.Next() % n]; } }
-        else if (u->f0->f1B90 == 0x67) {
+        if (p) { if (bd) { if (u->kind == 0x12 && u->f8 && u->f8->kind == 1) { int a[3]; a[0] = 0x4E; a[1] = 0x4F; a[2] = 0xBF; n = 3; v = a[g.Next() % n]; } else { int a[3]; a[0] = 0x4E; a[1] = 0x4F; a[2] = 0x50; n = 3; v = a[g.Next() % n]; } } else { int a[3]; a[0] = 0x51; a[1] = 0x52; a[2] = 0x53; n = 3; v = a[g.Next() % n]; } }
+        else if (((Act *)u->actor)->f1B90 == 0x67) {
             if (!D_08A28490) { int a[2]; a[0] = 0x57; a[1] = 0x58; n = 2; int i = g.Next() % n; v = a[i]; if (i == 0) D_08A28490 |= 1; else D_08A28490 |= 2; }
             else if (!(D_08A28490 & 1)) { v = 0x57; D_08A28490 |= 1; }
             else if (!(D_08A28490 & 2)) { v = 0x58; D_08A28490 |= 2; }
         } else v = 0x4E;
         break;
-    case 0x1D: v = u->f0->f1B90 == 0x44 ? 0x9A : 0x60; break;
-    case 0x1E: v = u->f0->f1B90 == 0x44 ? 0x9B : 0x61; break;
+    case 0x1D: v = ((Act *)u->actor)->f1B90 == 0x44 ? 0x9A : 0x60; break;
+    case 0x1E: v = ((Act *)u->actor)->f1B90 == 0x44 ? 0x9B : 0x61; break;
     case 0x10: v = 0x54; break;
     case 0x11: v = g.Next() % 2 == 0 ? 0x55 : 0x56; break;
-    case 0x1F: v = u->f0->f1B90 == 0x44 ? 0x9D : 0x63; break;
-    case 0x20: v = u->f0->f1B90 == 0x44 ? 0x9C : 0x62; break;
+    case 0x1F: v = ((Act *)u->actor)->f1B90 == 0x44 ? 0x9D : 0x63; break;
+    case 0x20: v = ((Act *)u->actor)->f1B90 == 0x44 ? 0x9C : 0x62; break;
     case 0x13: if (p) { if (bd) { int a[4]; a[0] = 0x14; a[1] = 0x17; a[2] = 0x16; a[3] = 0x19; n = 4; v = a[g.Next() % n]; } else { int a[4]; a[0] = 0x15; a[1] = 0x18; a[2] = 0x16; a[3] = 0x19; n = 4; v = a[g.Next() % n]; } } else v = Cn(g, 0x14, 0x15); break;
     case 0x14: if (p) { v = bd ? 0x1A : 0x1B; } else { if (id == 0x24) { v = Cn(g, 0x1A, 0xB5); break; } v = 0x1A; } break;
     case 0x15: v = 0x20; break;
     case 0x16: if (p) { if (bd) { int a[2]; a[0] = 0x1C; a[1] = 0x1E; n = 2; v = a[g.Next() % n]; } else { int a[2]; a[0] = 0x1D; a[1] = 0x1F; n = 2; v = a[g.Next() % n]; } } else { if (id == 0x26) { v = Cn(g, 0x1C, 0x1D); break; } v = 0x1C; } break;
-    case 0x19: if (u->f18 == 0x26) v = 0x40; else if (bd) { int a[2]; a[0] = 0x40; a[1] = 0x42; n = 2; v = a[g.Next() % n]; } else if (u->f18 == 0x11 && u->f8 && u->f8->f18 == 1) { int a[2]; a[0] = 0x41; a[1] = 0x44; n = 2; v = a[g.Next() % n]; } else { int a[2]; a[0] = 0x41; a[1] = 0x43; n = 2; v = a[g.Next() % n]; } break;
-    case 0x1A: if (u->f18 == 0x26) { int a[4]; a[0] = 0xB6; a[1] = 0xB7; a[2] = 0xB8; a[3] = 0xB9; n = 4; v = a[g.Next() % n]; } else if (bd) { int a[2]; a[0] = 0xB6; a[1] = 0xB7; n = 2; v = a[g.Next() % n]; } else { int a[2]; a[0] = 0xB8; a[1] = 0xB9; n = 2; v = a[g.Next() % n]; } break;
-    case 0x1B: if (u->f18 == 0x26) { int a[2]; a[0] = 0xBA; a[1] = 0xBB; n = 2; v = a[g.Next() % n]; } else v = bd ? 0xBA : 0xBB; break;
+    case 0x19: if (u->kind == 0x26) v = 0x40; else if (bd) { int a[2]; a[0] = 0x40; a[1] = 0x42; n = 2; v = a[g.Next() % n]; } else if (u->kind == 0x11 && u->f8 && u->f8->kind == 1) { int a[2]; a[0] = 0x41; a[1] = 0x44; n = 2; v = a[g.Next() % n]; } else { int a[2]; a[0] = 0x41; a[1] = 0x43; n = 2; v = a[g.Next() % n]; } break;
+    case 0x1A: if (u->kind == 0x26) { int a[4]; a[0] = 0xB6; a[1] = 0xB7; a[2] = 0xB8; a[3] = 0xB9; n = 4; v = a[g.Next() % n]; } else if (bd) { int a[2]; a[0] = 0xB6; a[1] = 0xB7; n = 2; v = a[g.Next() % n]; } else { int a[2]; a[0] = 0xB8; a[1] = 0xB9; n = 2; v = a[g.Next() % n]; } break;
+    case 0x1B: if (u->kind == 0x26) { int a[2]; a[0] = 0xBA; a[1] = 0xBB; n = 2; v = a[g.Next() % n]; } else v = bd ? 0xBA : 0xBB; break;
     }
-    if (v != -1) r = func_08815FFC(u->f18, v, 0, 0x7F);
+    if (v != -1) r = func_08815FFC(u->kind, v, 0, 0x7F);
     }
     return r;
 }

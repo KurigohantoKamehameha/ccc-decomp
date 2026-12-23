@@ -46,8 +46,8 @@ extern "C" void func_0885368C(Battle *s)
                             if (i == 0)
                             {
                                 func_08842C6C(u, 0x1008000, 8, 0x60, 0, 0);
-                                List_ClearNoFail_0899EFF8(&u->requests);
-                                List_ClearNoFail_0899EFF8(&t->requests);
+                                List_ClearNoFail_0899EFF8(&u->pendingEntries);
+                                List_ClearNoFail_0899EFF8(&t->pendingEntries);
                                 s->f330[0] |= 0x40; s->f330[1] |= 0x40; s->f338[1] = 2; s->f338[0] = 2;
                             }
                     }
@@ -62,7 +62,7 @@ extern "C" void func_0885368C(Battle *s)
                 if (Has(u->f1140, 0x80) && !m)
                 {
                     id[i] = -1;
-                    List_ClearNoFail_0899EFF8(&u->requests);
+                    List_ClearNoFail_0899EFF8(&u->pendingEntries);
                     b[i] = 0;
                 }
                 if ((s->f330[i] & 8) && !m)

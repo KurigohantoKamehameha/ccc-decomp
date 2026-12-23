@@ -1,14 +1,14 @@
-#include "game/pending_list.h"
+#include "game/unit_events.h"
 
-extern "C" int func_088633A8(PendingList *owner, PendingEntry *best)
+extern "C" int func_088633A8(BattleUnit *owner, PendingEntry *best)
 {
     int found = 0;
-    if (!owner->entries.size()) {
+    if (!owner->pendingEntries.size()) {
         return 0;
     }
     List<PendingEntry>::iterator it;
-    it = owner->entries.begin();
-    while (it != owner->entries.end()) {
+    it = owner->pendingEntries.begin();
+    while (it != owner->pendingEntries.end()) {
         if (best->id == -1 || (*it).id < best->id) {
             *best = *it;
             found = 1;

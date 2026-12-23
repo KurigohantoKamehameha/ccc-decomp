@@ -1,18 +1,18 @@
-#include "game/pending_list.h"
+#include "game/unit_events.h"
 extern "C" {
 #include "game/battle.h"
 }
 
-extern "C" int func_0886325C(PendingList *owner)
+extern "C" int func_0886325C(BattleUnit *owner)
 {
-    if (owner->entries.size()) {
+    if (owner->pendingEntries.size()) {
         Battle *battle = Battle_Get();
         List<PendingEntry>::iterator it;
-        it = owner->entries.begin();
-        while (it != owner->entries.end()) {
-            if ((*it).id == owner->current) {
+        it = owner->pendingEntries.begin();
+        while (it != owner->pendingEntries.end()) {
+            if ((*it).id == owner->frame) {
                 if (battle) {
-                    it = owner->entries.erase(it);
+                    it = owner->pendingEntries.erase(it);
                 }
                 return 1;
             }

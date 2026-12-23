@@ -1,14 +1,18 @@
-struct Flags { unsigned int w[3]; };
+#include "game/battle.h"
+
 extern "C" { void func_0886C598(void *); void func_08843434(void *, int); void Flag_Split(unsigned int, int *, int *); }
-struct Unit { char p0[0x140]; unsigned int f140; char p144[0x14]; unsigned int f158; int f15C[4], f16C[4]; int f17C; Flags fl[7]; int a[7][35], b[7][35], c[7][35], d[7][35];
-int St(int i) const { const int *p = f15C; return p[i]; } unsigned int Any() const { return f158; } bool Has4(int i) const { return (f158 & (1 << i)) != 0; }
-void Clear4(int i) { f158 &= ~(1 << i); f16C[i] = 0; f15C[i] = 0; }
-void Clear(int j, int k) { int q, r; Flag_Split(k, &q, &r); fl[j].w[q] &= ~(1 << r); d[j][k] = 0; c[j][k] = 0; b[j][k] = 0; a[j][k] = 0; } };
-inline bool Get(const Flags *f, int q, int r) { return (f->w[q] & (1 << r)) != 0; }
+struct BattleUnitView : BattleUnit {
+    int St(int i) const { const int *p = statusTypes; return p[i]; }
+    unsigned int Any() const { return statusMask; }
+    bool Has4(int i) const { return (statusMask & (1 << i)) != 0; }
+    void Clear4(int i) { statusMask &= ~(1 << i); statusValues[i] = 0; statusTypes[i] = 0; }
+    void Clear(int j, int k) { int q, r; Flag_Split(k, &q, &r); effects[j].flags[q] &= ~(1 << r); effectTurns[j][k] = 0; effectAmounts[j][k] = 0; effectTypes[j][k] = 0; effectIds[j][k] = 0; }
+};
+inline bool Get(const EffectGroup *f, int q, int r) { return (f->flags[q] & (1 << r)) != 0; }
 inline int GetI(const int *p, int k) { return p[k]; }
-inline bool K1(const Unit *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&u->fl[n], q, r); }
-inline int T1(const Unit *u, int n, int k) { return GetI(u->b[n], k); }
-extern "C" bool func_0886D508(Unit *u, int kind)
+inline bool K1(const BattleUnitView *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&u->effects[n], q, r); }
+inline int T1(const BattleUnitView *u, int n, int k) { return GetI(u->effectTypes[n], k); }
+extern "C" bool func_0886D508(BattleUnitView *u, int kind)
 {
     bool r = false;
     int i, j;
@@ -22,7 +26,7 @@ extern "C" bool func_0886D508(Unit *u, int kind)
         u->f17C = 0;
         func_08843434(u, 4);
         if (kind == 1) {
-            for (int i = 0, *st = u->f15C; i < 4; i++) {
+            for (int i = 0, *st = u->statusTypes; i < 4; i++) {
                 if (u->Has4(i) && st[i] != 3) {
                     if (!r && u->Any())
                         r = true;
@@ -67,12 +71,12 @@ extern "C" bool func_0886D508(Unit *u, int kind)
                 }
             }
         } else if (kind == 2) {
-            if (!r && u->f158 != 0)
+            if (!r && u->statusMask != 0)
                 r = true;
-            u->f158 = 0;
+            u->statusMask = 0;
             for (i = 0; i < 4; i++) {
-                u->f16C[i] = 0;
-                u->f15C[i] = 0;
+                u->statusValues[i] = 0;
+                u->statusTypes[i] = 0;
             }
             for (j = 0; j < 7; j++) {
                 if (!r && K1(u, j, 5))

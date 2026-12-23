@@ -66,7 +66,7 @@ def compile_gcc(src, flags, tag):
     p = subprocess.run([cc1, '-quiet'] + rest.split() + [c, '-o', s],
                        capture_output=True, text=True, timeout=60)
     if p.returncode != 0 or not os.path.exists(s):
-        return None, (p.stdout + p.stderr)[-600:]
+        return None, p.stdout + p.stderr
     fix_lwlr(s)
     q = subprocess.run([os.path.join(GCC_DIR, '1.3.1/bin/psp-as'), s, '-o', o],
                        capture_output=True, text=True, timeout=60)
@@ -87,7 +87,7 @@ def compile_src(src, flags, tag):
     p = subprocess.run([WIBO, SNC] + flags.split() + ['-c', c, '-o', o],
                        capture_output=True, text=True, timeout=60, cwd=WORK, env=dict(os.environ, TMPDIR=WORK, TMP=WORK, TEMP=WORK))
     if not os.path.exists(o):
-        return None, (p.stdout + p.stderr)[-600:]
+        return None, p.stdout + p.stderr
     return o, p.stdout + p.stderr
 
 def words_of(obj, fname, addrs, vram):

@@ -1,7 +1,7 @@
 #include "game/unit_events.h"
 extern "C" void func_088630F0(BattleUnit *owner, int id, int a0, int b0, int c0, int a1, int b1, int c1, int extra)
 {
-    UnitRequest item;
+    PendingEntry item;
     item.owner = owner;
     item.id = id;
     item.first[0] = a0;
@@ -11,5 +11,5 @@ extern "C" void func_088630F0(BattleUnit *owner, int id, int a0, int b0, int c0,
     item.second[1] = b1;
     item.third[1] = c1;
     item.extra = extra;
-    owner->requests.push_back(item);
+    owner->pendingEntries.push_back(item);
 }

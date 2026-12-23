@@ -3,7 +3,10 @@
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 struct __attribute__((aligned(16))) PartPos { float x, y, z; float X() const { return x; } float Y() const { return y; } };
 
-struct Unit { Actor *f0; char p[0x14]; int f18; int Id() const { return f18; } Actor *Act() const { return f0; } };
+struct BattleUnitView : BattleUnit {
+    int Id() const { return kind; }
+    Actor *Act() const { return actor; }
+};
 
 extern "C" {
 extern const char D_089B1814[1], D_089B1820[1];
@@ -13,7 +16,7 @@ LocalColor Layout_GetPartColorNamed(void *, const char *);
 int Chara_GetKind(Actor *);
 int func_088549D0(unsigned int, int, int, int, int, float, float, float, float, float, float);
 }
-extern "C" void func_08859C30(Unit *a, int which, int pri)
+extern "C" void func_08859C30(BattleUnitView *a, int which, int pri)
 {
     PartPos pos; LocalColor c;
     pos.x = 0.0f; pos.y = 0.0f; pos.z = 0.0f; c.v = 0;
@@ -32,7 +35,7 @@ extern "C" void func_08859C30(Unit *a, int which, int pri)
             u = 0; v = 0x40;
         }
     }
-    Actor *act = a->f0; int id = a->f18;
+    Actor *act = a->actor; int id = a->kind;
     int tex;
 
     if (Chara_GetKind(act) == 2) {

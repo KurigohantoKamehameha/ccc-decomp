@@ -3,15 +3,13 @@
 extern "C" int rand(void);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" {
-struct Unit { int f0; char pad4[0x10]; int f14; int f18; };
 
-
-int func_0884BDB4(void); int Flag_Get(int); int func_08826B4C(int); int Chara_GetMaxHp(int);
+int func_0884BDB4(void); int Flag_Get(int); int func_08826B4C(struct Actor *); int Chara_GetMaxHp(struct Actor *);
 float BattleUnit_GetHpPercent(const float &, const float &); int func_08815EF0(int, int, int, int, int);
 inline BattleSide *Sd(Battle *b, int i) { BattleSide *p = b->side; return &p[i]; }
-int func_08849080(Unit *u, int mode)
+int func_08849080(BattleUnit *u, int mode)
 {
-    int k = u->f18;
+    int k = u->kind;
     int res = -1, id = res; bool sv = k == 0x11 || k == 0x12 || k == 0x13 || k == 0x14;
     int alt = func_0884BDB4();
     if (sv && Flag_Get(0x41)) return res;
@@ -30,12 +28,12 @@ int func_08849080(Unit *u, int mode)
     case 7: {
         bool low = false;
         Battle *b = Battle_Get();
-        if (b && u->f14 < 2) {
-            if (u->f14 < 2) {
-                int hp = Sd(b, u->f14)->fF4;
-                int cur = func_08826B4C(u->f0);
+        if (b && u->side < 2) {
+            if (u->side < 2) {
+                int hp = Sd(b, u->side)->fF4;
+                int cur = func_08826B4C(u->actor);
                 if (cur < hp) {
-                    int max = Chara_GetMaxHp(u->f0);
+                    int max = Chara_GetMaxHp(u->actor);
                     float p = BattleUnit_GetHpPercent((float)(hp - cur), (float)max);
                     if (sv && p >= 25.0f) low = true; else if (!sv && p >= 5.0f) low = true;
                 }
@@ -47,7 +45,7 @@ int func_08849080(Unit *u, int mode)
         break;
     }
     }
-    if (id != -1) res = func_08815EF0(u->f18, id, 0, 0x7F, 0x40);
+    if (id != -1) res = func_08815EF0(u->kind, id, 0, 0x7F, 0x40);
     return res;
 }
 }

@@ -1,3 +1,4 @@
+#include "game/battle.h"
 #include "game/vec.h"
 
 struct Color4 { unsigned char a, b, c, d; };
@@ -6,26 +7,31 @@ extern "C" void func_0889C980(void *, int);
 extern "C" void func_0889CE90(BarData *, const BarData *);
 struct Layout { char p[8]; int f8; char pC[0x54]; };
 struct S { char p0[0x60]; Layout l60; char pC0[0x734]; int f7F4, f7F8[3], f804[3], f810; char p814[0x10C]; Layout l920; BarData bar; char p9C0[0x50]; BarData bars[3]; };
-struct Unit { int f0; };
+
 struct Item { int f0, f4; };
 extern "C" void func_08856B94(int, int, int, int, int);
-struct Battle { char p0[0xF4]; Unit *units[4]; int f104[6]; char p11C[0x2A]; unsigned char f146[6]; int f14C; char p150[4]; int f154; char p158[0x64]; int f1BC; char p1C0[0x3C]; int f1FC, f200, f204, f208, f20C; char p210[0x114]; int f324; char p328[0xB8]; int f3E0;
-void Act(int t, int a, int b, int c) { int k = f324; f200 = t; f204 = a; f208 = b; f20C = c; f1FC = k; } void Add(int v) { f154 += v; } void SetF(int i, bool v) { f146[i] = v; } void SetG(unsigned int i, bool v) { f146[i] = v; } void Push(int kind, bool over) { ((unsigned char *)this)[f324 + 0x146] = over; f104[f324] = kind; if (++f324 >= 6) { f324 = 6; f14C = 0; func_08856B94(f3E0, 2, 1, 0, 1); } } };
+struct BattleView : Battle {
+    void Act(int t, int a, int b, int c) { int k = actionIdx; side[0].fFC = t; side[0].f100 = a; side[0].f104 = b; side[0].f108 = c; side[0].fF8 = k; }
+    void Add(int v) { side[0].f50 += v; }
+    void SetF(int i, bool v) { side[0].f42[i] = v; }
+    void SetG(unsigned int i, bool v) { side[0].f42[i] = v; }
+    void Push(int kind, bool over) { ((unsigned char *)this)[actionIdx + 0x146] = over; side[0].cmd[actionIdx] = kind; if (++actionIdx >= 6) { actionIdx = 6; side[0].f48 = 0; func_08856B94(hud, 2, 1, 0, 1); } }
+};
 struct Btn { int state, pressed; };
 struct Pad { char p0[0x10]; Btn btn[16]; };
 extern "C" {
 extern void *g_Sound; extern Pad g_Pad; extern float D_08A286A8;
 extern unsigned char D_08A2868C; struct G1 { unsigned char on; void Set() { on = 1; } void SetB(bool b) { on = b; } }; extern G1 D_08A286B0;
 extern const char D_089B2010[1], D_089B201C[1];
-Battle *Battle_Get(void); int Layout_IsMotionStop(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void Pad_Clear(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
+ int Layout_IsMotionStop(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void Pad_Clear(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 void func_088B71E4(Layout *, int, Vec2A *); int func_08855420(int); void func_0889CAA4(BarData *, float, float, int, int, float, int, int); void func_0889CDE4(BarData *, const BarData *);
-int func_088285D0(int, int, int, int); int func_088251EC(int, int, bool); short SkillData_Get04(int); int func_088505FC(int); int func_088343BC(Battle *, int, int); int func_0884B8E0(int); int BattleUnit_Hp(int); int func_0885605C(int); void func_08856B94(int, int, int, int, int);
+int func_088285D0(int, int, int, int); int func_088251EC(int, int, bool); short SkillData_Get04(int); int func_088505FC(int); int func_088343BC(BattleView *, int, int); int func_0884B8E0(int); int BattleUnit_Hp(int); int func_0885605C(int); void func_08856B94(int, int, int, int, int);
 int func_088286D4(int, int, int); int func_08825358(int, int, bool); int func_08806C18(int); int Flag_Get(int); Item *func_08804A78(int, int, int *); void func_08855740(int, int *, int *); int func_08855394(int);
 void func_0889CCB0(BarData *); void func_0889CCF4(BarData *, int); void func_0889CCA4(BarData *); void func_0889CCBC(BarData *, int); void func_08856E4C(S *, bool); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_Update(Layout *); void MenuIndicator_Update(Layout *); void func_0889CC00(BarData *);
 }
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
-inline Unit *At(Unit **p, int i) { return p[i]; }
+inline BattleUnit *At(BattleUnit **p, int i) { return p[i]; }
 inline int AtI(int *p, int i) { return p[i]; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 extern "C" void func_0885F3C8(S *s)
@@ -92,23 +98,23 @@ extern "C" void func_0885F3C8(S *s)
                             bool done = false;
                             if (s->f7F4 == 0)
                             {
-                                Battle *b = Battle_Get();
+                                BattleView *b = ((BattleView *)Battle_Get());
                                 if (b)
                                 {
-                                    Unit *u = At(b->units, 0);
-                                    int id = func_088285D0(u->f0, s->f810, 1, 0);
+                                    BattleUnit *u = At(b->units, 0);
+                                    int id = func_088285D0((int)u->actor, s->f810, 1, 0);
                                     if (s->f7F8[s->f7F4] != -1 && id != -1)
                                     {
                                         bool over = false;
-                                        int cost = func_088251EC(id, u->f0, false);
+                                        int cost = func_088251EC(id, (int)u->actor, false);
                                         int can = 1;
                                         if (SkillData_Get04(id) == 3)
                                             can = func_088505FC(0);
                                         if (can)
                                         {
-                                            b->Add(-func_088343BC(b, 0, b->f324));
-                                            if (func_0884B8E0(AtI(b->f104, b->f324)) && b->f1BC > 0)
-                                                b->f1BC--;
+                                            b->Add(-func_088343BC(b, 0, b->actionIdx));
+                                            if (func_0884B8E0(AtI(b->side[0].cmd, b->actionIdx)) && b->side[0].fB8 > 0)
+                                                b->side[0].fB8--;
                                         }
                                         if (BattleUnit_Hp(0) - cost < 0)
                                         {
@@ -126,7 +132,7 @@ extern "C" void func_0885F3C8(S *s)
                                             D_08A286B0.on = 1;
                                             ok = true;
                                             if (SkillData_Get04(id) == 3)
-                                                b->f1BC++;
+                                                b->side[0].fB8++;
                                         }
                                         else
                                         {
@@ -138,14 +144,14 @@ extern "C" void func_0885F3C8(S *s)
                             else
                                 if (s->f7F4 == 1)
                                 {
-                                    Battle *b = Battle_Get();
+                                    BattleView *b = ((BattleView *)Battle_Get());
                                     if (b)
                                     {
-                                        Unit *u = At(b->units, 2);
+                                        BattleUnit *u = At(b->units, 2);
                                         if (u)
                                         {
-                                            int id = func_088286D4(u->f0, s->f7F8[s->f7F4], 0);
-                                            if (id != -1 && func_08825358(id, u->f0, false) && !func_08806C18(id))
+                                            int id = func_088286D4((int)u->actor, s->f7F8[s->f7F4], 0);
+                                            if (id != -1 && func_08825358(id, (int)u->actor, false) && !func_08806C18(id))
                                             {
                                                 b->Act(1, -1, -1, id);
                                                 done = true;
@@ -170,7 +176,7 @@ extern "C" void func_0885F3C8(S *s)
                                             Item *it = func_08804A78(s->f7F8[s->f7F4], 0, 0);
                                             if (it)
                                             {
-                                                Battle *b = Battle_Get();
+                                                BattleView *b = ((BattleView *)Battle_Get());
                                                 if (b)
                                                     b->Act(0, it->f0, it->f4, -1);
                                                 done = true;
@@ -202,11 +208,11 @@ extern "C" void func_0885F3C8(S *s)
                         {
                             int rows = Clamp(func_08855394(0), 0, 6);
                             unsigned int bj = 0;
-                            Unit *u = 0;
-                            Battle *b = Battle_Get();
+                            BattleUnit *u = 0;
+                            BattleView *b = ((BattleView *)Battle_Get());
                             if (b)
                                 u = At(b->units, 0);
-                            const int act = u ? u->f0 : 0;
+                            const int act = u ? (int)u->actor : 0;
                             for (int i = 0; i < rows; bj++)
                             {
                                 int top = s->f7F8[s->f7F4] - s->f804[s->f7F4];
