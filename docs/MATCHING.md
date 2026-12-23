@@ -733,6 +733,23 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
     `p = p ? p + (int)&p : 0` with array indexing in the loop.
   - Two STL-like `clear()` calls in a row load both `begin` pointers before clearing (func_08962110).
 
+- **Local names break ties**: when two float operands are otherwise equal, SNC picks the operand order from the
+  alphabetical order of the local names. func_08906848 is 2 instructions off with 200 different names and matches
+  with any name that sorts after `z` (`zw`, `zero`). If only the order of a commutative operand pair is left,
+  rename the local so it sorts before or after the other one.
+- **Command buffers and pooled constants**: constants with the same value are pooled per signedness, so the `op`
+  field of a render command must be `unsigned` while the other fields stay `int` (func_0890059C).
+  `int a = 1; if (x) a = 0;` gives the `bnel` with `ori rX, zero, 0` in the slot.
+- **Colours**: pack them with a macro instead of an inline function, and compute float coordinates into locals
+  before the call (func_088C3678). In one flat `|` chain the last term is evaluated first, then the first, second
+  and third (func_08907024). An extra `case 3: break;` gives the balanced compare tree there.
+- **Loops**: dead initialisers in the target's register order before the loop place its short-lived locals
+  (func_08964070). An int used directly in a float expression inside the loop (`s * iw`) gives the hoisted
+  conversion with the right operand order (func_0894C6D0). One function-scope counter shared by two loops shares
+  its spill slot, and `P *pc = &cr;` keeps a temporary in memory (func_088F74D0).
+- **`beql` delay slots** are nullified when the branch is not taken: the instruction there belongs to the target
+  block, not to the fall-through.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
