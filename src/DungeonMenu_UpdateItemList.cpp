@@ -4,7 +4,7 @@ struct Item { int a, b; };
 struct Actor { char p[0x8DC]; void *f8DC; char q[0x1294]; int f1B74, f1B78; };
 struct S { char p[0x48]; int *mob; char q[0x64]; int fB0, fB4, fB8; char r[0xC]; int fC8, fCC, fD0, fD4; char t[0x28]; char f100[4]; };
 extern void *g_Sound;
-void Sound_PlaySeIndex(void *, int, bool, int, int, int); bool Pad_IsFastRepeat(Pad *, int); int DungeonMenu_CanUseItem(S *); void func_0889CCB0(void *); void func_0889CCBC(void *, int); void func_0889CCA4(void *); void func_0889CCF4(void *, int); void DungeonMenu_ScrollList(S *, int);
+void Sound_PlaySeIndex(void *, int, bool, int, int, int); bool Pad_IsFastRepeat(Pad *, int); int DungeonMenu_CanUseItem(S *); void ScrollBar_ToEnd(void *); void ScrollBar_ScrollUp(void *, int); void ScrollBar_ToTop(void *); void ScrollBar_ScrollDown(void *, int); void DungeonMenu_ScrollList(S *, int);
 Item *Item_GetOwnedInCategory(int, int, int *); Actor *Actor_FindByKind(int); float MotionSet_GetLength(void *, int, int); int Actor_SetAction(Actor *, int, int); void ActorMgr_RequestHidden(Actor *, int, int); int Field_GetFlags(void); void Inventory_Add(int, int, int); void func_08806AC8(int); void DungeonMenu_Close(S *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline bool Held(int i) { return g_Pad.btn[i].pressed == 0 || g_Pad.btn[i].pressed == 1; }
@@ -12,11 +12,11 @@ inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 
 inline void Blink(S *s, int dir)
 {
 if (dir < 0) {
-if (s->fD0 == s->fC8 - 1) func_0889CCB0(s->f100);
-else func_0889CCBC(s->f100, 1);
+if (s->fD0 == s->fC8 - 1) ScrollBar_ToEnd(s->f100);
+else ScrollBar_ScrollUp(s->f100, 1);
 } else {
-if (s->fD0 == 0) func_0889CCA4(s->f100);
-else func_0889CCF4(s->f100, 1);
+if (s->fD0 == 0) ScrollBar_ToTop(s->f100);
+else ScrollBar_ScrollDown(s->f100, 1);
 }
 }
 void DungeonMenu_UpdateItemList(S *s)

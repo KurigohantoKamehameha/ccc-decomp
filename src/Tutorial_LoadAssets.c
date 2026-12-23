@@ -7,7 +7,7 @@ extern int sprintf(char *, const char *, ...);
 extern void TexBank_Load(char *, int, void *);
 extern Bank *TexBank_Get(int);
 extern void *PackFile_GetCount(void *);
-extern void func_08893FE4(void *);
+extern void LoadScreen_SetMode(void *);
 int Tutorial_LoadAssets(Tutorial *self)
 {
     char path[256];
@@ -15,7 +15,7 @@ int Tutorial_LoadAssets(Tutorial *self)
         sprintf(path, D_089BB86C, D_08A29214[self->index]);
         TexBank_Load(path, 0x13A, 0);
         self->assets = PackFile_GetCount(TexBank_Get(0x13A)->data);
-        func_08893FE4(0);
+        LoadScreen_SetMode(0);
         return 1;
     }
     return 0;

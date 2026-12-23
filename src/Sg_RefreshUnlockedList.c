@@ -10,7 +10,7 @@ typedef struct {
 } Screen;
 
 extern const char *D_089B9518[9][2];
-extern void func_0889E138(Screen *);
+extern void Sg_BuildRings(Screen *);
 extern int Sg_CountUnlocked(Screen *);
 extern void IntRing_RotateBack(void *);
 extern int IntRing_GetOffset(void *);
@@ -20,7 +20,7 @@ extern int Sg_GetEntryImage(Screen *, int);
 
 void Sg_RefreshUnlockedList(Screen *screen)
 {
-    func_0889E138(screen);
+    Sg_BuildRings(screen);
     int count = Sg_CountUnlocked(screen) - 1;
     int j;
     for (j = 0; j < count; ++j) {

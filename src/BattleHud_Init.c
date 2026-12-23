@@ -4,10 +4,10 @@ int FileBuf_Ctor();
 int HudHelp_Ctor();
 int HudText_Ctor();
 int BattleHud_LoadFiles();
-int func_08873C34();
+int PopupDialog_Ctor();
 int Layout_Ctor();
-int func_0889C924();
-int func_0889C9AC();
+int ScrollBarState_Init();
+int ScrollBar_Ctor();
 int Layout_Init();
 int Surface_Ctor();
 int FadeRect_Ctor();
@@ -30,7 +30,7 @@ struct BattleHud *BattleHud_Init(struct BattleHud *hud)
   __vec_new(hud->f4E0,2,0x50,Surface_Ctor);
   FadeRect_Ctor(hud->f580,0xc0000000,5,0,0);
   FadeRect_Ctor(hud->f5B0,0xc0000000,2,0,0);
-  func_08873C34(hud->f5E0);
+  PopupDialog_Ctor(hud->f5E0);
   FileBuf_Ctor(hud->f710);
   HudHelp_Ctor(&hud->f720);
   HudText_Ctor(&hud->f730);
@@ -42,8 +42,8 @@ struct BattleHud *BattleHud_Init(struct BattleHud *hud)
   hud->f850 = -1;
   hud->f84C = -1;
   Layout_Ctor(&hud->l920);
-  func_0889C9AC(hud->f980);
-  __vec_new(hud->fA10,3,0x40,func_0889C924);
+  ScrollBar_Ctor(hud->f980);
+  __vec_new(hud->fA10,3,0x40,ScrollBarState_Init);
   BattleHud_LoadFiles(hud);
   return hud;
 }

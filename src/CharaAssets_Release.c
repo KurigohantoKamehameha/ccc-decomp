@@ -13,7 +13,7 @@ typedef struct {
 } CharacterAssets;
 
 extern const char D_089B4C20[1], D_089B4C40[1];
-extern void func_08872C90(void);
+extern void CharaAssets_Free(void);
 extern int sprintf(char *, const char *, ...);
 
 int CharaAssets_Release(CharacterAssets *assets)
@@ -24,7 +24,7 @@ int CharaAssets_Release(CharacterAssets *assets)
         Pak_ReleaseByName(assets->playerPack);
         Pak_Release(assets->playerPack);
     }
-    func_08872C90();
+    CharaAssets_Free();
     int player = g_Save.f8 != 0;
     int outfit = g_Save.fC;
     sprintf(assets->playerPack, D_089B4C20, player, outfit);

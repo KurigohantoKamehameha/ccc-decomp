@@ -21,6 +21,6 @@ struct ShopMenu {
     ShopRequest request;
 };
 
-extern "C" void func_088AE14C(ShopMenu *, int, int, int, int, int, const char *);
+extern "C" void Shop_DrawConfirmText(ShopMenu *, int, int, int, int, int, const char *);
 
 #endif

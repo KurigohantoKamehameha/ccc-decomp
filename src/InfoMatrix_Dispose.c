@@ -7,9 +7,9 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int D_08A2C708;
-int func_0887BDC0();
-int func_0887C93C();
-int func_0889C9E0();
+int InfoMatrixRules_Dtor();
+int InfoMatrixGroups_Dtor();
+int ScrollBar_Dtor();
 int __vec_delete();
 int InfoMatrixState_Dtor();
 
@@ -18,10 +18,10 @@ void InfoMatrix_Dispose(int param_1,uint param_2)
 {
   if (param_1 != 0) {
     *(undefined **)(param_1 + 0x44) = &D_08A2C708;
-    func_0889C9E0(param_1 + 0x61c0,2);
-    __vec_delete(param_1 + 0x213c,8,0x810,func_0887C93C,0,0);
-    func_0887C93C(param_1 + 0x192c,2);
-    func_0887BDC0(param_1 + 0x1320,2);
+    ScrollBar_Dtor(param_1 + 0x61c0,2);
+    __vec_delete(param_1 + 0x213c,8,0x810,InfoMatrixGroups_Dtor,0,0);
+    InfoMatrixGroups_Dtor(param_1 + 0x192c,2);
+    InfoMatrixRules_Dtor(param_1 + 0x1320,2);
     FileBuf_Dtor(param_1 + 0x1314,2);
     Layout_Dtor((Layout *)(param_1 + 0x12a0),2);
     Layout_Dtor((Layout *)(param_1 + 0x1240),2);

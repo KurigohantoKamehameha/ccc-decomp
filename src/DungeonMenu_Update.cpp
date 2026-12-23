@@ -25,9 +25,9 @@ struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pa
     char label[4];
     void tint(LayoutColor c) { for (int i = 0; i < iconCount; i++) { Layout_SetPartAlpha(&layout, i, c); } } };
 extern "C" char D_089BBABC[1];
-extern "C" void func_0889CC00(void *);
-extern "C" void func_0889CD60(void *, unsigned char);
-extern "C" void func_0889CD2C(void *, const Vec2A *);
+extern "C" void ScrollBar_Update(void *);
+extern "C" void ScrollBar_SetAlpha(void *, unsigned char);
+extern "C" void ScrollBar_SetPos(void *, const Vec2A *);
 
 extern "C" void DungeonMenu_Update(Card *card)
 {
@@ -54,15 +54,15 @@ extern "C" void DungeonMenu_Update(Card *card)
     }
     Mob_Update(card->frame.data);
     Mob_UpdateParts(card->frame.data->model, 0, 0, 0);
-    func_0889CC00(card->label);
+    ScrollBar_Update(card->label);
     part = Mob_FindPart(card->frame.data->model, D_089BBABC);
     if (part != -1) {
         Vec2A pos, at;
         LayoutColor labelColor = Mob_GetPartColor(card->frame.data->model, part);
         Mob_GetPartPos(card->frame.data->model, part, &pos);
-        func_0889CD60(card->label, labelColor.rgba[3]);
+        ScrollBar_SetAlpha(card->label, labelColor.rgba[3]);
         at.x = pos.x + 353.0f;
         at.y = pos.y + 1.0f;
-        func_0889CD2C(card->label, &at);
+        ScrollBar_SetPos(card->label, &at);
     }
 }

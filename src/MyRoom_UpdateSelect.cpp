@@ -60,8 +60,8 @@ void MyRoom_SetState(SM *, PMF, bool);
 int MenuInput_SelectUpDownWrap(int *, int, int);
 int MenuInput_SelectLeftRightRepeat(int *, int, int, int);
 void Se_Play(int);
-void func_08879000(void);
-int func_08879088(void);
+void Gallery_Open(void);
+int Gallery_IsDone(void);
 int NpcPack_Request(int);
 int Pak_IsIdle(void);
 void Player_LoadModel(int);
@@ -261,11 +261,11 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 5:
-        func_08879000();
+        Gallery_Open();
         STATE(6);
         break;
     case 6:
-        if (func_08879088()) {
+        if (Gallery_IsDone()) {
             PLAY(0, 0);
             STATE(1);
         }

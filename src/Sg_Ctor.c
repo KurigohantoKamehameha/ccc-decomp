@@ -7,13 +7,13 @@ extern int D_089B9208;
 extern int g_TaskList;
 extern int D_08A2CA18;
 int Layout_Ctor();
-int func_08893FE4();
-int func_0889C9AC();
+int LoadScreen_SetMode();
+int ScrollBar_Ctor();
 int func_0889D268();
 int func_0889D308();
 int func_0889D3B8();
 int SgAsset_Init();
-int func_088A3D70();
+int SgList_Ctor();
 int Layout_Init();
 int FadeRect_Ctor();
 int Event_SetCurrentBusy();
@@ -35,11 +35,11 @@ int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
   Layout_Ctor((Layout *)(param_1 + 0x260));
   SgAsset_Init(param_1 + 0x2c0);
   FadeRect_Ctor(param_1 + 0x2e0, 0xb4000000, 3, 1, 0);
-  func_0889C9AC(param_1 + 0x310);
+  ScrollBar_Ctor(param_1 + 0x310);
   __vec_new(param_1 + 0x3a0, 0xc, 0x60, func_0889D268);
   func_0889D308(param_1 + 0x820);
   __vec_new(param_1 + 0xda0, 5, 0x800, func_0889D3B8);
-  func_088A3D70(param_1 + 0x35a0);
+  SgList_Ctor(param_1 + 0x35a0);
   IntRing_Ctor(param_1 + 0x36a0);
   IntRing_Ctor(param_1 + 14000);
   g_TaskList = g_TaskList;
@@ -54,6 +54,6 @@ int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
   List_PushBack(g_TaskList, param_1);
   Task_SetPriority(param_1, 7);
   Sg_SetState(param_1 + 0x230, &D_089B9208, 0);
-  func_08893FE4(0);
+  LoadScreen_SetMode(0);
   return param_1;
 }

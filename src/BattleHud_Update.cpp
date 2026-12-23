@@ -27,7 +27,7 @@ float BattleUnit_MpPercent(int);
 void FadeRect_FadeIn(void *);
 void FadeRect_FadeOut(void *);
 void FadeRect_Update(void *);
-void func_08874300(void *);
+void PopupDialog_Update(void *);
 }
 inline void Se(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 extern "C" void BattleHud_Update(BattleHud *s)
@@ -111,5 +111,5 @@ extern "C" void BattleHud_Update(BattleHud *s)
         break;
     }
     FadeRect_Update(s->f5B0);
-    func_08874300(s->f5E0);
+    PopupDialog_Update(s->f5E0);
 }

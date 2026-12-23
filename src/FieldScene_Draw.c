@@ -2,7 +2,7 @@
 #include "game/protos.h"
 typedef unsigned int undefined4;
 undefined4 MainMenu_GetInstance(void);
-void func_0888B3C0(int param_1);
+void MainMenu_Draw(int param_1);
 void Event_Draw(undefined4 param_1);
 void RenderTask_DrawAll(int param_1);
 void BgField_DrawCurrent(void);
@@ -41,7 +41,7 @@ void FieldScene_Draw(int param_1)
     }
     BgField_DrawCurrent();
     uVar2 = MainMenu_GetInstance();
-    func_0888B3C0(uVar2);
+    MainMenu_Draw(uVar2);
   }
   return;
 }

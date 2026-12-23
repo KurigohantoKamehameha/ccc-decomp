@@ -8,12 +8,12 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_0888CFB8(void);
-int func_088A2A78(void);
+int MainMenuPacks_Request(void);
+int SgPack_Request(void);
 void MainMenu_RequestEquip(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x49C) == 0) {
-        func_0888CFB8();
-        func_088A2A78();
+        MainMenuPacks_Request();
+        SgPack_Request();
         Equip_RequestPack();
         M2C_FIELD(arg0, u8 *, 0x49C) = 1U;
     }

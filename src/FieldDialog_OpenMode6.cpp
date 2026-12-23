@@ -1,5 +1,5 @@
 #include "game/save.h"
 extern "C" int func_08874024(int, int);
-extern "C" int func_0887402C(int, int);
-extern "C" int func_08873E34(int, int, int);
-extern "C" int FieldDialog_OpenMode6(int p0, int p1, int p2){ func_08874024((p0 + 80), 0); func_0887402C((p0 + 80), 0x6); func_08873E34((p0 + 80), p1, 0); int r3 = func_08873E34((p0 + 80), p2, 0x1); g_GameState.flags = (g_GameState.flags | 0x100000); return r3; }
+extern "C" int PopupDialog_SetMode(int, int);
+extern "C" int PopupDialog_SetText(int, int, int);
+extern "C" int FieldDialog_OpenMode6(int p0, int p1, int p2){ func_08874024((p0 + 80), 0); PopupDialog_SetMode((p0 + 80), 0x6); PopupDialog_SetText((p0 + 80), p1, 0); int r3 = PopupDialog_SetText((p0 + 80), p2, 0x1); g_GameState.flags = (g_GameState.flags | 0x100000); return r3; }

@@ -35,10 +35,10 @@ void EffectSystem_SetPaused(int);
 int Text_Parse(const char *, int, int, int, int, int, int *, int, int, int *, int);
 char *TextBuf_Reserve(int);
 void Text_Expand(const char *, char *, int);
-void func_0889CA0C(void *, float, float, float, unsigned int, unsigned int);
-void func_0889CDDC(void *, int);
-void func_0889CD2C(void *, Vec4 *);
-void func_0889CCB0(void *);
+void ScrollBar_Setup(void *, float, float, float, unsigned int, unsigned int);
+void ScrollBar_SetPriority(void *, int);
+void ScrollBar_SetPos(void *, Vec4 *);
+void ScrollBar_ToEnd(void *);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 }
 
@@ -114,11 +114,11 @@ extern "C" void Backlog_Open(Backlog *s) {
     Vec4 p;
     p.x = 468.0f;
     p.y = 28.0f;
-    func_0889CA0C(s->bar, 216.0f, t * 24.0f, u, 0xFF7BA100, 0xFF2C3312);
+    ScrollBar_Setup(s->bar, 216.0f, t * 24.0f, u, 0xFF7BA100, 0xFF2C3312);
     Vec4 *pp = &p;
-    func_0889CDDC(s->bar, 0xD);
-    func_0889CD2C(s->bar, pp);
-    func_0889CCB0(s->bar);
+    ScrollBar_SetPriority(s->bar, 0xD);
+    ScrollBar_SetPos(s->bar, pp);
+    ScrollBar_ToEnd(s->bar);
     s->scrollMax *= 24.0f;
     s->scroll = h;
     s->lineHeight = 16.0f;

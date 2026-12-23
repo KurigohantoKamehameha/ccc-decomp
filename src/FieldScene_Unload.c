@@ -2,7 +2,7 @@
 #include "game/protos.h"
 #include "game/field_scene.h"
 extern int g_Camera;
-void func_08872004(void);
+void Bpt_Disable(void);
 void AreaShape_DeleteAll(void);
 void FieldObj_DeleteAll(void);
 void FieldAsset_Clear(void);
@@ -32,7 +32,7 @@ void FieldScene_Unload(FieldScene *m)
 {
     void *e;
     int i;
-    func_08872004();
+    Bpt_Disable();
     AreaShape_DeleteAll();
     FieldObj_DeleteAll();
     FieldAsset_Clear();

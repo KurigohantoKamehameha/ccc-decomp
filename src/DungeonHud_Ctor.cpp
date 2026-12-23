@@ -60,7 +60,7 @@ extern char DungeonHud_vtable[1];
 void __vec_new(void *, int, int, void (*)(void *));
 void Surface_Ctor(void *);
 void FileBuf_Ctor(void *);
-void func_08873CE8(void *, int, int);
+void PopupDialog_CtorEx(void *, int, int);
 void *memset(void *, int, int);
 void Surface_SetResource(void *, int);
 }
@@ -70,7 +70,7 @@ extern "C" Obj *DungeonHud_Ctor(Obj *o) {
     o->vptr = DungeonHud_vtable;
     __vec_new(o->items, 3, 0x50, Surface_Ctor);
     FileBuf_Ctor(o->f164);
-    func_08873CE8(o->f14C0, 0, 1);
+    PopupDialog_CtorEx(o->f14C0, 0, 1);
     memset(o->f150, 0, 0xC);
     o->f50 = 0;
     memset(o->f170, -1, 0x1020);

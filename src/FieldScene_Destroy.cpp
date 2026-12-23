@@ -13,7 +13,7 @@ extern "C" void BgField_Destroy(void);
 extern "C" void Select_Close(void);
 extern "C" void Choice_Close(void);
 extern "C" void FieldAsset_Clear(void);
-extern "C" void func_08871F7C(void);
+extern "C" void Bpt_Delete(void);
 extern "C" void func_0890DA30(void);
 extern "C" void FieldScene_Destroy(void)
 {
@@ -32,7 +32,7 @@ extern "C" void FieldScene_Destroy(void)
         Select_Close();
         Choice_Close();
         FieldAsset_Clear();
-        func_08871F7C();
+        Bpt_Delete();
         func_0890DA30();
     }
 }

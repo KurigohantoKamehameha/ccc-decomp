@@ -7,11 +7,11 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_08893FE4(int);
+void LoadScreen_SetMode(int);
 void TitleAdvice_Start(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = 0xA;
-    func_08893FE4(1);
+    LoadScreen_SetMode(1);
 }
 
 #ifdef __cplusplus

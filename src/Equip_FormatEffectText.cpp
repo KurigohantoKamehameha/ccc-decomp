@@ -7,7 +7,7 @@ extern const char D_089BB8FC[1], D_089BB904[1], D_089BB90C[1];
 extern short *D_08A293DC;
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
-int func_088946E0(int);
+int Number_CountDigits(int);
 void func_0898CFF8(char *, const short *, unsigned int);
 const char *ChaData_Text3(int);
 const char *ChaData_Text4(int);
@@ -18,7 +18,7 @@ void Equip_FormatEffectText(Item *it, char **number, const char **a, const char 
         memset(D_08A2E3A0, 0, 0x100);
         memset(D_08A2E4A0, 0, 8);
         memset(D_08A2E4A8, 0, 8);
-        if (func_088946E0(n) == 2) {
+        if (Number_CountDigits(n) == 2) {
             sprintf(D_08A2E4A0, D_089BB8FC, n);
             D_08A2E4A0[0] -= '0';
             D_08A2E4A0[1] -= '0';

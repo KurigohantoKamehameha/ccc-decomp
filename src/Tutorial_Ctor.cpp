@@ -10,7 +10,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_088B6190(void *, int);
+void Tutorial_SetPage(void *, int);
 void Task_SetPriority(void *, int);
 extern void *D_08A29210;
 extern s32 g_TaskList;
@@ -27,7 +27,7 @@ void *Tutorial_Ctor(void *arg0, s32 arg1) {
     D_08A29210 = arg0;
     List_PushBack(g_TaskList, (int)(arg0));
     Task_SetPriority(arg0, 0);
-    func_088B6190(arg0, arg1);
+    Tutorial_SetPage(arg0, arg1);
     return arg0;
 }
 

@@ -1,43 +1,56 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-#include "game/save.h"
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+#include "game/layout.h"
 
-typedef s32 M2C_UNK;
-
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-
-#ifdef __cplusplus
 extern "C" {
-#endif
-M2C_UNK OptionMenu_SetStageParts(void *);
-s32 Binder_IsSwitching();
-M2C_UNK Binder_UseSavedData(s32);
-M2C_UNK OptionMenu_SetState(void *, M2C_UNK *, M2C_UNK);
-M2C_UNK OptionMenu_SetPhase(void *, M2C_UNK);
-extern M2C_UNK D_089B8650;
-
-void OptionMenu_UpdateOpen(void *arg0) {
-    s32 temp_a0;
-
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x86C);
-    switch (temp_a0) {
+#include "game/panel_surface.h"
+struct Named { const char *name; int id; };
+struct S { char p[0x50]; Layout l0; char l1[0x24]; int fD4; char q[0x38]; Surface a[10], b[10], c[2]; char f7F0[0x6C]; char seq[0x10]; int state; unsigned char f870; char r[0x47]; int f8B8; };
+extern const char D_089B8958[1], D_089B86E8[1], D_089B8968[1], D_089B8870[1], D_089B889C[1], D_089B888C[1], D_089B88BC[1], D_089B88AC[1], D_089B887C[1], D_089B8628[1];
+extern const char *D_08A28CB0, *D_08A28CB4; extern int D_08A2933C;
+void OptionMenu_SetPhase(void *, int); void OptionMenu_SetState(void *, const char *, int); void OptionMenu_LoadConfig(S *); void Layout_Setup(void *, int, int, int, bool, bool); void Layout_SetFlags(void *, int); void Layout_SetLayer(void *, int); void MenuIndicator_Init(void *);
+int Layout_FindPart(void *, const char *); int Layout_SetPart(void *, int, int); void Layout_ShowPartImageNamed(void *, const char *, int); void Layout_PlayMotion(void *, int, bool, int); void Layout_ShowPart(void *, int, int); void OptionMenu_SetStageParts(S *); int Layout_IsMotionStop(void *);
+void OptionMenu_UpdateOpen(S *s)
+{
+    switch (s->state) {
     case 0:
-        Layout_PlayMotion(((void *)((s8 *)arg0 + 0x50)), 1, 1, 0);
-        OptionMenu_SetPhase(((void *)((s8 *)arg0 + 0x85C)), 1);
-        Binder_UseSavedData((g_Save.config.f58 != 0) & 0xFF);
+        unsigned char *ready = &s->f870;
+        if (*ready == 1)
+            OptionMenu_SetPhase(s->seq, 1);
         break;
     case 1:
-        if ((Layout_IsMotionStop(((void *)((s8 *)arg0 + 0x50))) != 0) && (Binder_IsSwitching() == 0)) {
-            OptionMenu_SetState(((void *)((s8 *)arg0 + 0x85C)), &D_089B8650, 0);
+        OptionMenu_LoadConfig(s);
+        Layout *l = &s->l0;
+        Layout_Setup(l, 0x415, 0x415, 0x13B, 1, 1);
+        Layout_SetFlags(l, D_08A2933C);
+        Layout_SetLayer(l, s->f8B8);
+        Layout *m = (Layout *)s->l1;
+        Layout_Setup(m, 0x416, 0x416, 0x13B, 1, 1);
+        MenuIndicator_Init(s->f7F0);
+        Named names[3] = { { D_089B8958, 0x134000C }, { D_089B86E8, 0x134000C }, { D_089B8968, 0x1340011 } };
+        for (unsigned int i = 0; i < 3; i++)
+            Layout_SetPart(l, Layout_FindPart(l, names[i].name), names[i].id);
+        const char *hide[8] = { D_089B8870, D_089B889C, D_089B888C, D_089B88BC, D_089B88AC, D_089B887C, D_08A28CB0, D_08A28CB4 };
+        for (unsigned int i = 0; i < 8; i++)
+            Layout_ShowPartImageNamed(l, hide[i], 0);
+        for (int i = 0; i < 10; i++) {
+            SetupSurface(&s->a[i], 0x13B000C, 13);
+            SetupSurface(&s->b[i], 0x13B000C, 13);
+        }
+        for (int i = 0; i < 2; i++)
+            SetupSurface(&s->c[i], 0x13B001B, 13);
+        Layout_PlayMotion(l, 0, 1, 0);
+        Layout_PlayMotion(m, 0, 1, 0);
+        for (int i = 0; i < s->fD4; i++)
+            Layout_ShowPart(m, i, 0);
+        OptionMenu_SetPhase(s->seq, 2);
+        break;
+    case 2:
+        OptionMenu_SetStageParts(s);
+        if (Layout_IsMotionStop(&s->l0) == 1) {
+            for (int i = 0; i < s->fD4; i++)
+                Layout_ShowPart(s->l1, i, 1);
+            OptionMenu_SetState(s->seq, D_089B8628, 0);
         }
         break;
     }
-    OptionMenu_SetStageParts(arg0);
 }
-
-#ifdef __cplusplus
 }
-#endif

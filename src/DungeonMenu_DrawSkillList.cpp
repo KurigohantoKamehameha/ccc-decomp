@@ -19,7 +19,7 @@ int Chara_GetMp(void *);
 const char *ChaData_Text0(int);
 int Skill_GetIcon(int);
 void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, float, float, int, int, const char *, int, int);
-void func_088942EC(Vec2A *, int, int, int, int, int, int);
+void Number_Draw(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
 void DungeonMenu_DrawSkillList(DungeonMenu *s)
 {
@@ -66,7 +66,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
                 if (i == s->skillCursor) col = (c.rgba[3] << 24) | 0x48300D;
             }
             DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 0.0f, dy, 15, text, ChaData_Text0(id), col, 16);
-            func_088942EC(&p, cost, 1, 1, col, 1, 15);
+            Number_Draw(&p, cost, 1, 1, col, 1, 15);
             int res = 0x1090020;
             TexRef *img = TexBank_GetImage(res);
             if (img) {

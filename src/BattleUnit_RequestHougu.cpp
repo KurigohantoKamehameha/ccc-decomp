@@ -8,7 +8,7 @@ void BattleUnit_ReleaseHougu(BattleUnit *);
 int Actor_GetVariant(int);
 int Chara_GetSlot(int);
 int sprintf(char *, const char *, ...);
-void func_08893FE4(int);
+void LoadScreen_SetMode(int);
 int Pak_Request(const char *, int, int, int, int);
 int Sound_PlayVoice(void *, int, int, unsigned char, int, int);
 inline void PlayVoice(int id, int ch, unsigned char z, int x, int y) { Sound_PlayVoice(g_Sound, id, ch, z, x, y); }
@@ -31,7 +31,7 @@ void BattleUnit_RequestHougu(BattleUnit *s)
     } else {
         sprintf(path, D_089B099C, Slot(s), n);
     }
-    func_08893FE4(0);
+    LoadScreen_SetMode(0);
     Pak_Request(path, 0x200, -1, 0, 0);
     s->active = 0;
     if (s->kind == 0x11)

@@ -10,8 +10,8 @@ extern char D_089BC530[1];
 extern char D_089BC554[1];
 extern int g_DayResult;
 int Day_GetRound();
-int func_08893FE4();
-int func_088A2A78();
+int LoadScreen_SetMode();
+int SgPack_Request();
 int LayoutScript_SetLayer();
 int DayResult_Ctor();
 int DayResult_SetupMob();
@@ -52,8 +52,8 @@ void DayResult_LoadAssets(void)
   Task_SetEnabled(g_DayResult,'\0');
   iVar1 = Day_GetRound();
   if (iVar1 != -1) {
-    func_08893FE4(0);
-    func_088A2A78();
+    LoadScreen_SetMode(0);
+    SgPack_Request();
   }
   return;
 }

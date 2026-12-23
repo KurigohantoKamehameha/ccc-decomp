@@ -8,9 +8,9 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088A2FCC();
-M2C_UNK func_088A2FD8(s32);
-M2C_UNK func_088A3058(s32);
+s32 TimeIcon_Get();
+M2C_UNK TimeIcon_Show(s32);
+M2C_UNK TimeIcon_Hide(s32);
 M2C_UNK DungeonHud_Show();
 M2C_UNK DungeonHud_Hide();
 M2C_UNK DungeonHud_PlayMotion2();
@@ -22,17 +22,17 @@ void FieldUi_Show(void) {
 
     temp_v0 = BgField_Get();
     if (temp_v0 != 0) {
-        temp_s0 = func_088A2FCC();
+        temp_s0 = TimeIcon_Get();
         if (BgField_IsDungeon(temp_v0) != 0) {
             DungeonHud_Show();
             DungeonHud_PlayMotion2();
             if (temp_s0 != 0) {
-                func_088A3058(temp_s0);
+                TimeIcon_Hide(temp_s0);
             }
         } else {
             DungeonHud_Hide();
             if (temp_s0 != 0) {
-                func_088A2FD8(temp_s0);
+                TimeIcon_Show(temp_s0);
             }
         }
     }

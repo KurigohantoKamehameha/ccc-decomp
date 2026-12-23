@@ -8,11 +8,11 @@ int List_PushBack(int, void *, int);
 int __vec_new(void *, int, int, int (*)(void *));
 int FileBuf_Ctor(void *);
 int GameState_Set(int);
-int func_0887BD88(void *);
-int func_0887C678(void *);
+int InfoMatrixRules_Ctor(void *);
+int InfoMatrixGroups_Ctor(void *);
 int Layout_Ctor(Layout *);
-int func_08893FE4(int);
-int func_0889C9AC(void *);
+int LoadScreen_SetMode(int);
+int ScrollBar_Ctor(void *);
 int Surface_Ctor(void *);
 int Task_SetPriority(void *, int);
 int InfoMatrixState_Ctor(void *);
@@ -52,10 +52,10 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
     arg0->f130C = 0;
     arg0->f1310 = arg1;
     FileBuf_Ctor(arg0->f1314);
-    func_0887BD88(arg0->f1320);
-    func_0887C678(arg0->f192C);
-    __vec_new(arg0->f213C, 8, 0x810, func_0887C678);
-    func_0889C9AC(arg0->f61C0);
+    InfoMatrixRules_Ctor(arg0->f1320);
+    InfoMatrixGroups_Ctor(arg0->f192C);
+    __vec_new(arg0->f213C, 8, 0x810, InfoMatrixGroups_Ctor);
+    ScrollBar_Ctor(arg0->f61C0);
     arg0->f6250 = 0;
     arg0->f6254 = arg2;
     arg0->f6258 = 0;
@@ -70,7 +70,7 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
     List_PushBack(g_TaskList, arg0, temp_a2);
     Task_SetPriority(arg0, 7);
     InfoMatrix_SetState(temp_s2, &D_089B64A0, 0);
-    func_08893FE4(0);
+    LoadScreen_SetMode(0);
     if (arg0->f1310 == 1) {
         GameState_Set(1);
     }

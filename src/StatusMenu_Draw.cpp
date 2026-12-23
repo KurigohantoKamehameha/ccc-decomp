@@ -9,12 +9,12 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_088B11F8(s32);
-M2C_UNK func_088B1630(s32);
-M2C_UNK func_088B18F0(s32);
+M2C_UNK StatusMenu_DrawPlayerPanel(s32);
+M2C_UNK StatusMenu_DrawServantPanel(s32);
+M2C_UNK StatusMenu_DrawExtraPanel(s32);
 M2C_UNK StatusMenu_DrawProfile(s32);
-M2C_UNK func_088B3518(s32);
-M2C_UNK func_088B40AC(s32);
+M2C_UNK StatusMenu_DrawServantProfile(s32);
+M2C_UNK StatusMenu_DrawExtraProfile(s32);
 M2C_UNK Layout_Draw(Layout *);
 s32 StatusMenu_IsState(s32, M2C_UNK *);
 extern M2C_UNK D_089BACC8;
@@ -28,11 +28,11 @@ void StatusMenu_Draw(s32 arg0) {
     temp_s1 = arg0 + 0xF8C;
     if ((StatusMenu_IsState(temp_s1, &D_089BACD0) != 0) || (StatusMenu_IsState(temp_s1, &D_089BACC8) != 0) || (StatusMenu_IsState(temp_s1, &D_089BACD8) != 0)) {
         StatusMenu_DrawProfile(arg0);
-        func_088B3518(arg0);
-        func_088B40AC(arg0);
-        func_088B11F8(arg0 + 0xB0);
-        func_088B1630(arg0 + 0x360);
-        func_088B18F0(arg0 + 0xB10);
+        StatusMenu_DrawServantProfile(arg0);
+        StatusMenu_DrawExtraProfile(arg0);
+        StatusMenu_DrawPlayerPanel(arg0 + 0xB0);
+        StatusMenu_DrawServantPanel(arg0 + 0x360);
+        StatusMenu_DrawExtraPanel(arg0 + 0xB10);
     }
 }
 

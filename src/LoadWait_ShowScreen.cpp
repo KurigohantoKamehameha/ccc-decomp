@@ -1,2 +1,2 @@
-extern "C" int func_08893FE4(int);
-extern "C" int LoadWait_ShowScreen(void){ return func_08893FE4(1); }
+extern "C" int LoadScreen_SetMode(int);
+extern "C" int LoadWait_ShowScreen(void){ return LoadScreen_SetMode(1); }

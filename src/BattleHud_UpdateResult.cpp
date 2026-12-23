@@ -15,7 +15,7 @@ void BattleHud_EndLevelUp(BattleHud *);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 void FadeRect_Update(void *);
 void Layout_Update(Layout *);
-void func_08872C28(void);
+void CharaAssets_Update(void);
 }
 inline void Se(int id, bool ch, int vol) { Sound_PlaySeIndex(g_Sound, id, ch, 0, vol, 0x40); }
 extern "C" void BattleHud_UpdateResult(BattleHud *s)
@@ -58,7 +58,7 @@ if (Layout_IsMotionStop(&s->l180)) s->f85C = 4;
 FadeRect_Update(s->f580);
 Layout_Update(&s->l180);
 s->f7D4[0] += 0.05f; if (s->f7D4[0] > 1.0f) { *(bool *)&s->f7CC[0] ^= 1; s->f7D4[0] = 0.0f; }
-func_08872C28();
+CharaAssets_Update();
 if (s->f7EC & 4) {
 if (s->fAE0 >= 18) { Se(0x4C, false, 0x7F); s->f7EC &= ~4; s->fAE0 = 0; }
 else s->fAE0++;

@@ -13,9 +13,9 @@ extern "C" {
 extern const PMF D_089B6490, D_089B6488, D_089B6498; extern const float D_089BB8B0; extern const int D_089BB8A4;
 extern const char D_089B6AE8[1], D_089B6AF0[1], D_089B6AF8[1], D_089B6B00[1], D_089B6B08[1];
 extern const char *D_08A28A48, *D_08A28A4C, *D_08A28A50, *D_08A28A54, *D_08A28A58, *D_08A28A5C, *D_08A28A60, *D_08A28A64, *D_08A28A68, *D_08A28A6C, *D_08A28A70, *D_08A28A74, *D_08A28A78;
-bool InfoMatrix_IsState(void *, PMF); int func_0887BDEC(void *, int, int); int Text_HasRuby(char *); int InfoMatrixEx_SelectAvailableGroup(void *, int, int);
-void func_08884C1C(S *, char *, char *, const char *, const char *, const char *, const V &, const V &, const V &, int, Surf *, int, bool);
-void func_0887D80C(S *, char *, char *, const char *, const char *); int func_0887D730(S *, int); char *Chunk_Find(void *, int);
+bool InfoMatrix_IsState(void *, PMF); int InfoMatrix_CheckRule(void *, int, int); int Text_HasRuby(char *); int InfoMatrixEx_SelectAvailableGroup(void *, int, int);
+void InfoMatrix_DrawEntry(S *, char *, char *, const char *, const char *, const char *, const V &, const V &, const V &, int, Surf *, int, bool);
+void InfoMatrix_DrawHeader(S *, char *, char *, const char *, const char *); int InfoMatrix_GetEntryState(S *, int); char *Chunk_Find(void *, int);
 int Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColorNamed(void *, const char *, int); void Layout_Draw(void *); void MenuIndicator_Draw(void *); void Surface_Draw(void *);
 }
 inline void GetCol4(Color &c, void *lay, const char *name) { c = Layout_GetPartColorNamed(lay, name); }
@@ -36,17 +36,17 @@ extern "C" void InfoMatrix_Draw(S *s)
             if (s->f1304 == 1) {
                 int id = sel->id;
                 Sel &q = s->sel;
-                int h6 = func_0887BDEC(s->f1320, 6, id);
-                int h7 = func_0887BDEC(s->f1320, 7, id);
+                int h6 = InfoMatrix_CheckRule(s->f1320, 6, id);
+                int h7 = InfoMatrix_CheckRule(s->f1320, 7, id);
                 if (h6) {
                     if (s->f1308 == 0) {
                         char *t = s->text[0];
                         const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
-                        func_08884C1C(s, t, s->pics[id]->small[4], n0, D_08A28A5C, D_08A28A70, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 6, q.id), slot == 0);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[4], n0, D_08A28A5C, D_08A28A70, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 6, q.id), slot == 0);
                     } else if (s->f1308 == 1) {
                         if (q.slot == 0) {
                             if (s->pics) {
-                                func_0887D80C(s, s->text[0], s->pics[id]->big[4], D_08A28A60, D_08A28A64);
+                                InfoMatrix_DrawHeader(s, s->text[0], s->pics[id]->big[4], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
@@ -54,61 +54,61 @@ extern "C" void InfoMatrix_Draw(S *s)
                     if (s->f1308 == 0) {
                         char *t = s->text[1];
                         const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
-                        func_08884C1C(s, t, s->pics[id]->small[5], n0, D_08A28A5C, D_08A28A70, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 7, q.id), slot == 0);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[5], n0, D_08A28A5C, D_08A28A70, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 7, q.id), slot == 0);
                     } else if (s->f1308 == 1) {
                         if (q.slot == 0) {
                             if (s->pics) {
-                                func_0887D80C(s, s->text[1], s->pics[id]->big[5], D_08A28A60, D_08A28A64);
+                                InfoMatrix_DrawHeader(s, s->text[1], s->pics[id]->big[5], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
                 }
-                if (func_0887BDEC(s->f1320, 8, q.id)) {
+                if (InfoMatrix_CheckRule(s->f1320, 8, q.id)) {
                     if (s->f1308 == 0) {
                         char *t = s->text[2];
                         const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
-                        func_08884C1C(s, t, s->pics[id]->small[0], n0, D_08A28A5C, D_08A28A74, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 8, q.id), slot == 1);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[0], n0, D_08A28A5C, D_08A28A74, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 8, q.id), slot == 1);
                     } else if (s->f1308 == 1) {
                         if (q.slot == 1) {
                             if (s->pics) {
-                                func_0887D80C(s, s->text[2], s->pics[id]->big[0], D_08A28A60, D_08A28A64);
+                                InfoMatrix_DrawHeader(s, s->text[2], s->pics[id]->big[0], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
-                } else if (func_0887BDEC(s->f1320, 9, q.id)) {
+                } else if (InfoMatrix_CheckRule(s->f1320, 9, q.id)) {
                     if (s->f1308 == 0) {
                         char *t = s->text[3];
                         const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
-                        func_08884C1C(s, t, s->pics[id]->small[1], n0, D_08A28A5C, D_08A28A74, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 9, q.id), slot == 1);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[1], n0, D_08A28A5C, D_08A28A74, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 9, q.id), slot == 1);
                     } else if (s->f1308 == 1) {
                         if (q.slot == 1) {
                             if (s->pics) {
-                                func_0887D80C(s, s->text[3], s->pics[id]->big[1], D_08A28A60, D_08A28A64);
+                                InfoMatrix_DrawHeader(s, s->text[3], s->pics[id]->big[1], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
                 }
-                if (func_0887BDEC(s->f1320, 10, q.id)) {
+                if (InfoMatrix_CheckRule(s->f1320, 10, q.id)) {
                     if (s->f1308 == 0) {
                         char *t = s->text[4];
                         const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
-                        func_08884C1C(s, t, s->pics[id]->small[2], n0, D_08A28A5C, D_08A28A78, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 10, q.id), slot == 2);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[2], n0, D_08A28A5C, D_08A28A78, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 10, q.id), slot == 2);
                     } else if (s->f1308 == 1) {
                         if (q.slot == 2) {
                             if (s->pics) {
-                                func_0887D80C(s, s->text[4], s->pics[id]->big[2], D_08A28A60, D_08A28A64);
+                                InfoMatrix_DrawHeader(s, s->text[4], s->pics[id]->big[2], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
-                } else if (func_0887BDEC(s->f1320, 11, q.id)) {
+                } else if (InfoMatrix_CheckRule(s->f1320, 11, q.id)) {
                     if (s->f1308 == 0) {
                         char *t = s->text[5];
                         const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
-                        func_08884C1C(s, t, s->pics[id]->small[3], n0, D_08A28A5C, D_08A28A78, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 11, q.id), slot == 2);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[3], n0, D_08A28A5C, D_08A28A78, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 11, q.id), slot == 2);
                     } else if (s->f1308 == 1) {
                         if (q.slot == 2) {
                             if (s->pics) {
-                                func_0887D80C(s, s->text[5], s->pics[id]->big[3], D_08A28A60, D_08A28A64);
+                                InfoMatrix_DrawHeader(s, s->text[5], s->pics[id]->big[3], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
@@ -135,55 +135,55 @@ extern "C" void InfoMatrix_Draw(S *s)
                 }
             } else if (s->f1304 == 3) {
                 int id = sel->id;
-                if (func_0887BDEC(s->f1320, 12, sel->id)) {
+                if (InfoMatrix_CheckRule(s->f1320, 12, sel->id)) {
                     if (s->f1308 == 0) {
                         char *t = s->text[6];
                         const char *n0 = Text_HasRuby(t) ? D_08A28A48 : D_08A28A4C;
-                        func_08884C1C(s, t, s->pics[id]->small[12], n0, D_08A28A50, D_08A28A68, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 12, sel->id), slot == 0);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[12], n0, D_08A28A50, D_08A28A68, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 12, sel->id), slot == 0);
                     } else if (s->f1308 == 1) {
                         if (sel->slot == 0) {
                             if (s->pics) {
-                                func_0887D80C(s, s->text[6], s->pics[id]->big[12], D_08A28A60, D_08A28A64);
+                                InfoMatrix_DrawHeader(s, s->text[6], s->pics[id]->big[12], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
-                } else if (func_0887BDEC(s->f1320, 13, sel->id)) {
+                } else if (InfoMatrix_CheckRule(s->f1320, 13, sel->id)) {
                     int id = sel->id;
                     if (s->f1308 == 0) {
                         char *t = s->text[7];
                         const char *n0 = Text_HasRuby(t) ? D_08A28A48 : D_08A28A4C;
-                        func_08884C1C(s, t, s->pics[id]->small[13], n0, D_08A28A50, D_08A28A68, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 13, sel->id), slot == 0);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[13], n0, D_08A28A50, D_08A28A68, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 13, sel->id), slot == 0);
                     } else if (s->f1308 == 1) {
                         if (sel->slot == 0) {
                             if (s->pics) {
-                                func_0887D80C(s, s->text[7], s->pics[id]->big[13], D_08A28A60, D_08A28A64);
+                                InfoMatrix_DrawHeader(s, s->text[7], s->pics[id]->big[13], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
                 }
-                if (func_0887BDEC(s->f1320, 14, sel->id)) {
+                if (InfoMatrix_CheckRule(s->f1320, 14, sel->id)) {
                     int id = sel->id;
                     if (s->f1308 == 0) {
                         char *t = s->text[8];
                         const char *n0 = Text_HasRuby(t) ? D_08A28A48 : D_08A28A4C;
-                        func_08884C1C(s, t, s->pics[id]->small[14], n0, D_08A28A50, D_08A28A6C, V(0.0f, 71.0f), V(0.0f, 71.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 14, sel->id), slot == 1);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[14], n0, D_08A28A50, D_08A28A6C, V(0.0f, 71.0f), V(0.0f, 71.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 14, sel->id), slot == 1);
                     } else if (s->f1308 == 1) {
                         if (sel->slot == 1) {
                             if (s->pics) {
-                                func_0887D80C(s, s->text[8], s->pics[id]->big[14], D_08A28A60, D_08A28A64);
+                                InfoMatrix_DrawHeader(s, s->text[8], s->pics[id]->big[14], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
-                } else if (func_0887BDEC(s->f1320, 15, sel->id)) {
+                } else if (InfoMatrix_CheckRule(s->f1320, 15, sel->id)) {
                     int id = sel->id;
                     if (s->f1308 == 0) {
                         char *t = s->text[9];
                         const char *n0 = Text_HasRuby(t) ? D_08A28A48 : D_08A28A4C;
-                        func_08884C1C(s, t, s->pics[id]->small[15], n0, D_08A28A50, D_08A28A6C, V(0.0f, 71.0f), V(0.0f, 71.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 15, sel->id), slot == 1);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[15], n0, D_08A28A50, D_08A28A6C, V(0.0f, 71.0f), V(0.0f, 71.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 15, sel->id), slot == 1);
                     } else if (s->f1308 == 1) {
                         if (sel->slot == 1) {
                             if (s->pics) {
-                                func_0887D80C(s, s->text[9], s->pics[id]->big[15], D_08A28A60, D_08A28A64);
+                                InfoMatrix_DrawHeader(s, s->text[9], s->pics[id]->big[15], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
@@ -207,89 +207,89 @@ extern "C" void InfoMatrix_Draw(S *s)
                 }
             } else if (s->f1304 == 2) {
                 int id = sel->id;
-                if (func_0887BDEC(s->f1320, 21, sel->id)) {
+                if (InfoMatrix_CheckRule(s->f1320, 21, sel->id)) {
                     if (s->f1308 == 0) {
-                        int h = func_0887D730(s, 0);
+                        int h = InfoMatrix_GetEntryState(s, 0);
                         char *t = Chunk_Find(s->f1314, h + 1000);
                         const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
-                        func_08884C1C(s, t, s->pics[id]->small[6], n0, D_08A28A5C, D_08A28A70, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 21, sel->id), slot == 0);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[6], n0, D_08A28A5C, D_08A28A70, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 21, sel->id), slot == 0);
                     } else if (s->f1308 == 1) {
                         if (sel->slot == 0) {
                             if (s->pics) {
-                                int h = func_0887D730(s, 0);
-                                func_0887D80C(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[6], D_08A28A60, D_08A28A64);
+                                int h = InfoMatrix_GetEntryState(s, 0);
+                                InfoMatrix_DrawHeader(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[6], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
-                } else if (func_0887BDEC(s->f1320, 22, sel->id)) {
+                } else if (InfoMatrix_CheckRule(s->f1320, 22, sel->id)) {
                     if (s->f1308 == 0) {
-                        int h = func_0887D730(s, 0);
+                        int h = InfoMatrix_GetEntryState(s, 0);
                         char *t = Chunk_Find(s->f1314, h + 1000);
                         const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
-                        func_08884C1C(s, t, s->pics[id]->small[7], n0, D_08A28A5C, D_08A28A70, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 22, sel->id), slot == 0);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[7], n0, D_08A28A5C, D_08A28A70, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 22, sel->id), slot == 0);
                     } else if (s->f1308 == 1) {
                         if (sel->slot == 0) {
                             if (s->pics) {
-                                int h = func_0887D730(s, 0);
-                                func_0887D80C(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[7], D_08A28A60, D_08A28A64);
+                                int h = InfoMatrix_GetEntryState(s, 0);
+                                InfoMatrix_DrawHeader(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[7], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
                 }
-                if (func_0887BDEC(s->f1320, 23, sel->id)) {
+                if (InfoMatrix_CheckRule(s->f1320, 23, sel->id)) {
                     if (s->f1308 == 0) {
-                        int h = func_0887D730(s, 1);
+                        int h = InfoMatrix_GetEntryState(s, 1);
                         char *t = Chunk_Find(s->f1314, h + 1000);
                         const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
-                        func_08884C1C(s, t, s->pics[id]->small[8], n0, D_08A28A5C, D_08A28A74, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 23, sel->id), slot == 1);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[8], n0, D_08A28A5C, D_08A28A74, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 23, sel->id), slot == 1);
                     } else if (s->f1308 == 1) {
                         if (sel->slot == 1) {
                             if (s->pics) {
-                                int h = func_0887D730(s, 1);
-                                func_0887D80C(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[8], D_08A28A60, D_08A28A64);
+                                int h = InfoMatrix_GetEntryState(s, 1);
+                                InfoMatrix_DrawHeader(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[8], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
-                } else if (func_0887BDEC(s->f1320, 24, sel->id)) {
+                } else if (InfoMatrix_CheckRule(s->f1320, 24, sel->id)) {
                     if (s->f1308 == 0) {
-                        int h = func_0887D730(s, 1);
+                        int h = InfoMatrix_GetEntryState(s, 1);
                         char *t = Chunk_Find(s->f1314, h + 1000);
                         const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
-                        func_08884C1C(s, t, s->pics[id]->small[9], n0, D_08A28A5C, D_08A28A74, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 24, sel->id), slot == 1);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[9], n0, D_08A28A5C, D_08A28A74, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 24, sel->id), slot == 1);
                     } else if (s->f1308 == 1) {
                         if (sel->slot == 1) {
                             if (s->pics) {
-                                int h = func_0887D730(s, 1);
-                                func_0887D80C(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[9], D_08A28A60, D_08A28A64);
+                                int h = InfoMatrix_GetEntryState(s, 1);
+                                InfoMatrix_DrawHeader(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[9], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
                 }
-                if (func_0887BDEC(s->f1320, 25, sel->id)) {
+                if (InfoMatrix_CheckRule(s->f1320, 25, sel->id)) {
                     if (s->f1308 == 0) {
-                        int h = func_0887D730(s, 2);
+                        int h = InfoMatrix_GetEntryState(s, 2);
                         char *t = Chunk_Find(s->f1314, h + 1000);
                         const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
-                        func_08884C1C(s, t, s->pics[id]->small[10], n0, D_08A28A5C, D_08A28A78, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 25, sel->id), slot == 2);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[10], n0, D_08A28A5C, D_08A28A78, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 25, sel->id), slot == 2);
                     } else if (s->f1308 == 1) {
                         if (sel->slot == 2) {
                             if (s->pics) {
-                                int h = func_0887D730(s, 2);
-                                func_0887D80C(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[10], D_08A28A60, D_08A28A64);
+                                int h = InfoMatrix_GetEntryState(s, 2);
+                                InfoMatrix_DrawHeader(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[10], D_08A28A60, D_08A28A64);
                             }
                         }
                     }
-                } else if (func_0887BDEC(s->f1320, 26, sel->id)) {
+                } else if (InfoMatrix_CheckRule(s->f1320, 26, sel->id)) {
                     if (s->f1308 == 0) {
-                        int h = func_0887D730(s, 2);
+                        int h = InfoMatrix_GetEntryState(s, 2);
                         char *t = Chunk_Find(s->f1314, h + 1000);
                         const char *n0 = Text_HasRuby(t) ? D_08A28A54 : D_08A28A58;
-                        func_08884C1C(s, t, s->pics[id]->small[11], n0, D_08A28A5C, D_08A28A78, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 26, sel->id), slot == 2);
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[11], n0, D_08A28A5C, D_08A28A78, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 26, sel->id), slot == 2);
                     } else if (s->f1308 == 1) {
                         if (sel->slot == 2) {
                             if (s->pics) {
-                                int h = func_0887D730(s, 2);
-                                func_0887D80C(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[11], D_08A28A60, D_08A28A64);
+                                int h = InfoMatrix_GetEntryState(s, 2);
+                                InfoMatrix_DrawHeader(s, Chunk_Find(s->f1314, h + 1000), s->pics[id]->big[11], D_08A28A60, D_08A28A64);
                             }
                         }
                     }

@@ -1,0 +1,185 @@
+#include "game/layout.h"
+
+struct PMF { int off; void *fn; };
+struct Pair { int a; float b; };
+struct St { char p[0x10]; int f10; Pair f14; bool f1C, f1D; };
+struct S { char p[0x120]; char l120[0x60]; char l180[0x30C]; int f48C, f490, f494, f498; bool f49C; bool Is(int k) const { return f48C == k; } char q[0x17]; St st; };
+extern "C" {
+void MainMenu_DisableFieldUi(void);
+void func_0888B2F0(void *);
+void Layout_ResetParts(void *);
+void Layout_PlayMotion(void *, int, int, int);
+extern const char *D_08A28BC8[4];
+void Layout_ShowPartNamed(void *, const char *, bool);
+void Layout_ClearFade(void *);
+int MainMenu_CountRoundTriggers(S *);
+void MainMenu_SetParam(void *, const Pair *);
+void MainMenu_SetPhase(void *, int);
+void Se_Play(int);
+void MainMenu_ResetAndReleaseEquip(void);
+int Layout_IsMotionStop(void *);
+bool MenuInput_IsCirclePressed(int);
+bool Flag_Get(int);
+void MainMenu_SetState(void *, const PMF &, bool);
+extern const PMF D_089B76C0, D_089B76C8, D_089B76D0, D_089B76D8, D_089B76E0;
+bool MenuInput_IsCrossPressed(int);
+void Layout_StartFadeOut(void *, float, float);
+int MenuInput_SelectUpDownWrap(int *, int, int);
+int Layout_IsFadedOut(void *);
+void func_0888B300(void *);
+void MainMenu_EnableFieldUi(void);
+void GameState_Set(int);
+void SgPack_Release(void);
+void MainMenuPacks_Release(void);
+void Equip_ReleasePack(void);
+void MainMenu_UpdateLayout(void *);
+}
+extern "C" void MainMenu_UpdateMain(S *s)
+{
+    switch (s->st.f10) {
+    case 0:
+        int one = 1;
+        if (s->f49C == one) {
+            MainMenu_DisableFieldUi();
+            Pair t = s->st.f14;
+            if (t.a == -1) {
+                func_0888B2F0(s->l120);
+                Layout_ResetParts(s->l120);
+                Layout_PlayMotion(s->l120, 0, 1, 0);
+                for (unsigned int i = 0; i < 4; i++)
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[i], true);
+                Layout_PlayMotion(s->l180, 0, 1, 0);
+                Layout_ClearFade(s->l180);
+                switch (MainMenu_CountRoundTriggers(s)) {
+                case 0:
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[1], true);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[3], true);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[0], false);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[2], false);
+                    break;
+                case 1:
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[0], true);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[3], true);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[1], false);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[2], false);
+                    break;
+                case 2:
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[0], true);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[2], true);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[1], false);
+                    Layout_ShowPartNamed(s->l180, D_08A28BC8[3], false);
+                    break;
+                }
+                t.a = 0;
+                MainMenu_SetParam(&s->st, &t);
+                MainMenu_SetPhase(&s->st, 1);
+                Se_Play(0);
+            } else if (s->st.f1C == one)
+                MainMenu_ResetAndReleaseEquip();
+            else {
+                t.a = 0;
+                MainMenu_SetParam(&s->st, &t);
+                MainMenu_SetPhase(&s->st, 3);
+            }
+        }
+        break;
+    case 1:
+        if (Layout_IsMotionStop(s->l120) == 1) {
+            s->st.f1D = 1;
+            Layout_PlayMotion(s->l120, 2, 1, 0);
+            MainMenu_SetPhase(&s->st, 2);
+        }
+        break;
+    case 2:
+        if (Layout_IsMotionStop(s->l120) == 1)
+            MainMenu_SetPhase(&s->st, 3);
+        break;
+    case 3:
+        bool ok = MenuInput_IsCirclePressed(-1);
+        if (ok) {
+            int unit = 1;
+            if (s->f48C == unit && Flag_Get(0x43))
+                ok = false;
+            if (ok)
+                Se_Play(3);
+            else
+                Se_Play(7);
+        }
+        if (ok) {
+            switch (s->f48C) {
+            case 0:
+                MainMenu_SetState(&s->st, D_089B76C0, false);
+                break;
+            case 1:
+                MainMenu_SetState(&s->st, D_089B76C8, false);
+                break;
+            case 2:
+                MainMenu_SetState(&s->st, D_089B76D0, false);
+                break;
+            case 3:
+                MainMenu_SetState(&s->st, D_089B76D8, false);
+                break;
+            case 4:
+                MainMenu_SetState(&s->st, D_089B76E0, false);
+                break;
+            }
+        } else if (MenuInput_IsCrossPressed(1)) {
+            s->st.f1D = 0;
+            Layout_StartFadeOut(s->l120, 1.0f, 0.25f);
+            Layout_StartFadeOut(s->l180, 1.0f, 0.25f);
+            MainMenu_SetPhase(&s->st, 4);
+            Se_Play(5);
+        } else {
+            int sel = s->f48C;
+            int r = MenuInput_SelectUpDownWrap(&sel, 4, 0);
+            if (sel != s->f48C) {
+                unsigned int limit = 1;
+                int dir = -1, m = -1;
+                if (r == limit)
+                    dir = 0;
+                else if (r == 2)
+                    dir = 1;
+                int now = sel;
+                switch (now) {
+                case 0:
+                    m = 2;
+                    break;
+                case 1:
+                    m = 3;
+                    break;
+                case 2:
+                    m = 4;
+                    break;
+                case 3:
+                    m = 5;
+                    break;
+                case 4:
+                    m = 6;
+                    break;
+                }
+                s->f48C = now;
+                Layout_PlayMotion(s->l120, m, 1, 0);
+                s->f494 = dir;
+            }
+        }
+        break;
+    case 4:
+        if (Layout_IsFadedOut(s->l120) == 1) {
+            s->f49C = false;
+            MainMenu_SetPhase(&s->st, 0);
+            Layout_ClearFade(s->l120);
+            Layout_ClearFade(s->l180);
+            Pair t = s->st.f14;
+            t.a = -1;
+            MainMenu_SetParam(&s->st, &t);
+            func_0888B300(s->l120);
+            MainMenu_EnableFieldUi();
+            GameState_Set(0);
+            SgPack_Release();
+            MainMenuPacks_Release();
+            Equip_ReleasePack();
+        }
+        break;
+    }
+    MainMenu_UpdateLayout(s->l120);
+}

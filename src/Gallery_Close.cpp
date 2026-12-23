@@ -1,0 +1,3 @@
+struct S { char pad[0x34]; unsigned char v; };
+extern "C" S* D_08B64F94;
+extern "C" void Gallery_Close(void){ if (D_08B64F94) { D_08B64F94->v = 1; D_08B64F94 = 0; } }

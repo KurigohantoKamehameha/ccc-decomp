@@ -7,7 +7,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int D_08A2CB48;
-int func_08878D38();
+int Gauge_Dtor();
 int __vec_delete();
 int StatusMenuState_Dtor();
 
@@ -26,8 +26,8 @@ void StatusMenu_Dtor(int param_1,uint param_2)
       __vec_delete(param_1 + 0xb10,10,0x50,Surface_Dtor,0,0);
     }
     if (param_1 + 0x360 != 0) {
-      func_08878D38(param_1 + 0xad0,2);
-      func_08878D38(param_1 + 0xa90,2);
+      Gauge_Dtor(param_1 + 0xad0,2);
+      Gauge_Dtor(param_1 + 0xa90,2);
       Surface_Dtor(param_1 + 0xa40,2);
       __vec_delete(param_1 + 0x9a0,2,0x50,Surface_Dtor,0,0);
       __vec_delete(param_1 + 0x810,5,0x50,Surface_Dtor,0,0);
@@ -36,8 +36,8 @@ void StatusMenu_Dtor(int param_1,uint param_2)
       __vec_delete(param_1 + 0x360,5,0x50,Surface_Dtor,0,0);
     }
     if (param_1 + 0xb0 != 0) {
-      func_08878D38(param_1 + 800,2);
-      func_08878D38(param_1 + 0x2e0,2);
+      Gauge_Dtor(param_1 + 800,2);
+      Gauge_Dtor(param_1 + 0x2e0,2);
       __vec_delete(param_1 + 0x240,2,0x50,Surface_Dtor,0,0);
       __vec_delete(param_1 + 0x1a0,2,0x50,Surface_Dtor,0,0);
       Surface_Dtor(param_1 + 0x150,2);

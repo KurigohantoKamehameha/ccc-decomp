@@ -24,8 +24,8 @@ extern void MainMenu_CallState(void *, void *);
 extern void Layout_Update(Layout *);
 extern void MainMenu_UpdateWidgets(void *);
 extern void Layout_MulPartAlpha(Layout *, int, Opacity);
-extern void func_0888CF60(void);
-extern void func_088A2A4C(void);
+extern void MainMenuPacks_Update(void);
+extern void SgPack_Update(void);
 
 void MainMenu_UpdateDigits(unsigned char *screen)
 {
@@ -52,6 +52,6 @@ void MainMenu_UpdateDigits(unsigned char *screen)
         }
         Layout_SetPartNamed(layout, D_089B7874, D_089B783C[value % 10]);
     }
-    func_0888CF60();
-    func_088A2A4C();
+    MainMenuPacks_Update();
+    SgPack_Update();
 }

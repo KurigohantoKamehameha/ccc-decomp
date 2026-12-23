@@ -37,9 +37,9 @@ void Model_SetColorAnim(Mo *, int *);
 int Treasure_Load(char *);
 void *File_Load(char *, int, int, int, int, int);
 int Sound_LoadBank(void *, int);
-int func_08872770(char *);
-int func_08872804(char *);
-int func_08872A98(char *);
+int FieldTex_FindId(char *);
+int FieldTex_FindIdByPath(char *);
+int FieldModel_FindIdByPath(char *);
 int Var_Get(int);
 int TexBank_Load(char *, int, int);
 extern void *g_Sound;
@@ -189,9 +189,9 @@ void BgField_Load(Obj *o, int id)
                 } else if (!strcmp(ext, D_08A1FE54)) {
                     if (strstr(name, D_08A1FE24)) {
                         int load = 1;
-                        int tex = func_08872770(name);
+                        int tex = FieldTex_FindId(name);
                         if (tex == 0x50 || tex == 0x51 || tex == 0x52 || tex == 0x58) {
-                            int idx = func_08872804(name);
+                            int idx = FieldTex_FindIdByPath(name);
                             int var = -1;
                             switch (tex) {
                             case 0x50: var = Var_Get(0xE); break;
@@ -203,7 +203,7 @@ void BgField_Load(Obj *o, int id)
                         }
                         if (tex >= 0 && load) TexBank_Load(name, tex, 0);
                     } else if (strstr(name, D_08A1FE34)) {
-                        int tex = func_08872A98(name);
+                        int tex = FieldModel_FindIdByPath(name);
                         if (tex >= 0) TexBank_Load(name, tex, 0);
                     }
                 }

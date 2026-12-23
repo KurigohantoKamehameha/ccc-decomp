@@ -29,7 +29,7 @@ extern "C" int Layout_IsMotionStop(Layout *);
 extern "C" void StatusMenu_SetPhase(void *, int);
 extern "C" void StatusMenu_SetState(void *, void *, int);
 extern "C" void StatusMenu_SetupSurfaces(void *);
-extern "C" void func_088B12F4(void *);
+extern "C" void StatusMenu_SetupServantSurfaces(void *);
 extern "C" void StatusMenu_SetupExtraSurfaces(void *);
 extern "C" void MenuIndicator_Init(void *);
 
@@ -46,7 +46,7 @@ extern "C" void Status_UpdateSetup(Status *s)
         for (unsigned int i = 0; i < 18; i++) Layout_SetPartNamed(layout, D_089BAF1C[i].part, D_089BAF1C[i].flag);
         for (unsigned int i = 0; i < 24; i++) Layout_ShowPartNamed(layout, (int)(D_08A290F0[i]), 0);
         StatusMenu_SetupSurfaces(s->fB0);
-        func_088B12F4(s->f360);
+        StatusMenu_SetupServantSurfaces(s->f360);
         StatusMenu_SetupExtraSurfaces(s->fB10);
         MenuIndicator_Init(s->fF20);
         Layout_PlayMotion(layout, 4, 0, 0);

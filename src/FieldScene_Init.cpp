@@ -4,7 +4,7 @@ struct Item;
 struct Obj { int f0; List<Item *> l; char p8[0x54 - 8]; int f54; int f58; char p5C[0x1EC - 0x5C]; int f1EC; };
 extern "C" void Choice_Open(void);
 extern "C" void Select_Open(void);
-extern "C" void func_08871F14(void);
+extern "C" void Bpt_Create(void);
 extern "C" void BgField_Create(void);
 extern "C" void FieldTrigger_Init(void);
 extern "C" void FieldAsset_InitCollisions(void);
@@ -21,7 +21,7 @@ extern "C" void FieldScene_Init(Obj *o)
 {
     Choice_Open();
     Select_Open();
-    func_08871F14();
+    Bpt_Create();
     o->f54 = 0;
     o->f58 = 0;
     BgField_Create();

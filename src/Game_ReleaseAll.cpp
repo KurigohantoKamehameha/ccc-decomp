@@ -11,7 +11,7 @@ extern "C" {
 M2C_UNK BattleBgm_FreeTable();
 M2C_UNK Dialog_Unload();
 M2C_UNK MainMenu_Unload();
-M2C_UNK func_088942AC();
+M2C_UNK Number_Delete();
 M2C_UNK func_088E1624();
 M2C_UNK Field_ReleaseLists();
 M2C_UNK Field_ReleaseParamList();
@@ -20,7 +20,7 @@ extern s32 D_08B64370;
 void Game_ReleaseAll(void) {
     func_088E1624();
     Dialog_Unload();
-    func_088942AC();
+    Number_Delete();
     MainMenu_Unload();
     File_Free(D_08B64370);
     ParamTables_Free();

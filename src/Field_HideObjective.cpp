@@ -5,8 +5,8 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_088939A8(void);
-int func_08893A0C(void *);
+int DungeonNext_Get(void);
+int DungeonNext_Hide(void *);
 extern s32 g_ObjectiveTimerState;
 extern s32 g_ObjectiveTimerCount;
 extern s32 g_ObjectiveTimerLimit;
@@ -15,7 +15,7 @@ void Field_HideObjective(void) {
     g_ObjectiveTimerCount = 0;
     g_ObjectiveTimerLimit = 0;
     g_ObjectiveTimerState = 0;
-    func_08893A0C(func_088939A8());
+    DungeonNext_Hide(DungeonNext_Get());
 }
 
 #ifdef __cplusplus

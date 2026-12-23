@@ -9,7 +9,7 @@ typedef struct {
     struct Control second;
 } Panel;
 
-extern void func_08878D84(void *, Vec2A *, Vec2A *, int, int, int, float);
+extern void Gauge_Setup(void *, Vec2A *, Vec2A *, int, int, int, float);
 
 void StatusMenu_SetupSurfaces(Panel *panel)
 {
@@ -28,13 +28,13 @@ void StatusMenu_SetupSurfaces(Panel *panel)
     start.y = 5.0f;
     end.x = 0.0f;
     end.y = 0.0f;
-    func_08878D84(first, &start, &end, 0x1360028, 1, 8, 1.0f);
+    Gauge_Setup(first, &start, &end, 0x1360028, 1, 8, 1.0f);
     Panel::Control *second = &panel->second;
     end.x = 86.0f;
     end.y = 5.0f;
     start.x = 0.0f;
     start.y = 0.0f;
-    func_08878D84(second, &end, &start, 0x1360048, 1, 8, 1.0f);
+    Gauge_Setup(second, &end, &start, 0x1360048, 1, 8, 1.0f);
 }
 
 }

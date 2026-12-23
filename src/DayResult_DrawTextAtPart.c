@@ -4,7 +4,7 @@ typedef struct It { char p[0x10]; int f10; char q[0x38 - 0x14]; float x; char r[
 
 typedef struct O { int a; MobLayout *mdl; } O;
 int Mob_FindPart(MobLayout *, const char *);
-void func_088942EC(Vec4 *, int, int, int, unsigned int, int, int);
+void Number_Draw(Vec4 *, int, int, int, unsigned int, int, int);
 void DayResult_DrawTextAtPart(void *u, O *o, int x, int y, const char *name, int s, int c)
 {
     int i = Mob_FindPart(o->mdl, name);
@@ -14,5 +14,5 @@ void DayResult_DrawTextAtPart(void *u, O *o, int x, int y, const char *name, int
     it = &((It *)o->mdl->parts)[i];
     p.x = it->x + x + 8.0f;
     p.y = it->y + y - 2.0f;
-    func_088942EC(&p, s, 1, 1, (it->a << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF), 0, it->f10);
+    Number_Draw(&p, s, 1, 1, (it->a << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF), 0, it->f10);
 }

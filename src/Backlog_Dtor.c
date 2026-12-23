@@ -5,7 +5,7 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int Backlog_vtable;
-int func_0889C9E0();
+int ScrollBar_Dtor();
 int Mob_Delete();
 
 void Backlog_Dtor(int param_1,uint param_2)
@@ -17,7 +17,7 @@ void Backlog_Dtor(int param_1,uint param_2)
     if (*(int *)(param_1 + 0x48) != 0) {
       Mob_Delete();
     }
-    func_0889C9E0(param_1 + 0x50,2);
+    ScrollBar_Dtor(param_1 + 0x50,2);
     List_Release(param_1,0);
     if ((param_2 & 1) != 0) {
       Mem_Free(param_1);

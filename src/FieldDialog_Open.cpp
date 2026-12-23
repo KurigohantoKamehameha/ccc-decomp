@@ -1,6 +1,6 @@
 #include "game/save.h"
 #include "game/field_dialog.h"
 extern "C" int func_08874024(void*, int);
-extern "C" int func_0887402C(void*, int);
-extern "C" int func_08873E34(void*, int, int);
-extern "C" int FieldDialog_Open(FieldDialog* p0, int p1, int p2, int p3){ func_08874024(((char*)p0 + 80), p2); func_0887402C(((char*)p0 + 80), p3); int r2 = func_08873E34(((char*)p0 + 80), p1, 0); p0->f168 = -1; p0->f16C = -1; g_GameState.flags = (g_GameState.flags | 0x100000); return r2; }
+extern "C" int PopupDialog_SetMode(void*, int);
+extern "C" int PopupDialog_SetText(void*, int, int);
+extern "C" int FieldDialog_Open(FieldDialog* p0, int p1, int p2, int p3){ func_08874024(((char*)p0 + 80), p2); PopupDialog_SetMode(((char*)p0 + 80), p3); int r2 = PopupDialog_SetText(((char*)p0 + 80), p1, 0); p0->f168 = -1; p0->f16C = -1; g_GameState.flags = (g_GameState.flags | 0x100000); return r2; }

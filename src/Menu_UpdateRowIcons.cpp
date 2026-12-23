@@ -31,9 +31,9 @@ extern "C" const char *D_08A28D9C;
 extern "C" void SaveMenu_CallState(void *, Panel *);
 extern "C" void FadeRect_Update(void *);
 extern "C" void Layout_Update(Layout *);
-extern "C" void func_08874300(void *);
+extern "C" void PopupDialog_Update(void *);
 extern "C" void MenuIndicator_Update(Layout *);
-extern "C" void func_0889ABC8();
+extern "C" void SaveMenu_Close();
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Menu_UpdateRowIcons(Panel *panel)
 {
@@ -41,7 +41,7 @@ extern "C" void Menu_UpdateRowIcons(Panel *panel)
     if (panel->mode == 4)
         FadeRect_Update(panel->widget);
     Layout_Update(&panel->layout);
-    func_08874300(panel->list);
+    PopupDialog_Update(panel->list);
     MenuIndicator_Update(&panel->icons);
     int *row = &panel->row;
     Color color = Layout_GetPartColorNamed(&panel->layout, D_089B8F94);
@@ -51,5 +51,5 @@ extern "C" void Menu_UpdateRowIcons(Panel *panel)
     panel->positionAndTint(color, pos, y);
     *(Point *)&panel->icons.pos = pos;
     if (panel->active == 1)
-        func_0889ABC8();
+        SaveMenu_Close();
 }

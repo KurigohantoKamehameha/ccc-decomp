@@ -58,7 +58,7 @@ void Field_UpdateObjectiveTimer(void);
 Actor *Actor_FindByKind(int);
 int Flag_Get(int);
 void Field_HideObjective(void);
-void func_0889AB20(int, int, int);
+void SaveMenu_Open(int, int, int);
 void *MainMenu_GetInstance(void);
 void MainMenu_RequestEquip(void *);
 void MainMenu_UpdateDigits(void *);
@@ -69,8 +69,8 @@ void Field_ShowObjective(void);
 void Backlog_OpenCurrent(void);
 void FieldObj_DeleteByFlags(int);
 void DungeonHud_ClearLog(void);
-void *func_088939A8(void);
-void func_08893A0C(void *);
+void *DungeonNext_Get(void);
+void DungeonNext_Hide(void *);
 void Battle_New(void *);
 void FieldScene_SetEnabled(Field *, int, int);
 void func_08967CB0(Field *);
@@ -134,7 +134,7 @@ void FieldScene_Update(Field *s) {
                         if (a && !(a->f40 & 2)) {
                             if (Flag_Get(0x1E)) {
                                 Field_HideObjective();
-                                func_0889AB20(4, -1, -1);
+                                SaveMenu_Open(4, -1, -1);
                             } else if (!Flag_Get(0x3A)) {
                                 Field_HideObjective();
                                 MainMenu_RequestEquip(MainMenu_GetInstance());
@@ -178,7 +178,7 @@ void FieldScene_Update(Field *s) {
                 if (s->f68 == 2 || s->f68 == 3) v = 0x20000000;
                 FieldObj_DeleteByFlags(v);
                 DungeonHud_ClearLog();
-                func_08893A0C(func_088939A8());
+                DungeonNext_Hide(DungeonNext_Get());
                 Battle_New(s->f160);
                 FieldScene_SetEnabled(s, 0, 1);
                 return;

@@ -9,7 +9,7 @@ extern int D_08A28C10;
 extern int g_TaskList;
 extern int D_08A2C7F8;
 undefined4 * FileBuf_Ctor(undefined4 *param_1);
-int func_08873CE8(int param_1,undefined4 param_2,undefined4 param_3);
+int PopupDialog_CtorEx(int param_1,undefined4 param_2,undefined4 param_3);
 undefined4 Layout_Ctor(Layout *param_1);
 
 int ModeSelect_Ctor(int param_1)
@@ -19,7 +19,7 @@ int ModeSelect_Ctor(int param_1)
   *(undefined **)(param_1 + 0x44) = &D_08A2C7F8;
   Layout_Ctor((Layout *)(param_1 + 0x50));
   FileBuf_Ctor(param_1 + 0xb0);
-  func_08873CE8(param_1 + 0xc0,2,1);
+  PopupDialog_CtorEx(param_1 + 0xc0,2,1);
   *(undefined4 *)(param_1 + 0x48) = 0;
   *(undefined4 *)(param_1 + 500) = 1;
   List_PushBack(g_TaskList,param_1);

@@ -51,60 +51,60 @@ int GameUi_SetDialogFrameLayer();
 void func_088077B8(unsigned char a);
 int TitleAdvice_Open();
 int TitleAdvice_IsOpen();
-void func_08871F9C(char *a, int b);
-int func_08872030();
-int func_08873254();
-int func_0887332C();
-int func_088785E0();
-int func_0887861C();
-int func_08878648();
-int func_08878684();
-void *func_088786C0(void);
-void func_08878774(void *o, int a, unsigned char b);
-int func_08878798();
+void Bpt_Open(char *a, int b);
+int Bpt_IsShown();
+int DeadEnd_Open();
+int DeadEnd_IsDone();
+int EventUI_Open();
+int EventUI_Close();
+int EventUI_IsShown();
+int EventUI_IsReady();
+void *EventUI_Get(void);
+void EventUI_SetMotion(void *o, int a, unsigned char b);
+int EventUI_IsMotionDone();
 int GameOver_Unload();
 int GameOver_IsDone();
-int func_0887B740();
-int func_0887B7A4();
-int func_0887B7F8();
-int func_0887B808();
-int func_0887B83C();
+int IfModel_Open();
+int IfModel_Close();
+int IfModel_IsOpen();
+int IfModel_IsLoaded();
+int IfModel_IsMotionDone();
 int IfModel_RequestPack();
-int func_0887C0B8();
-int func_0887C15C();
-int func_0887C304();
+int InfoMatrix_Open();
+int InfoMatrix_Get();
+int InfoMatrix_GetIconState();
 int InfoMatPop_OpenEx();
 int InfoMatPop_Open();
 int InfoMatPop_IsOpen();
-int func_0888DACC();
-int func_0888DB0C();
-void *func_0888E758(void);
+int ModeSelect_Open();
+int ModeSelect_IsOpen();
+void *SkillIcon_Get(void);
 int func_0888E764();
 int func_0888E774();
-int func_088976E8();
-int func_08897798();
-int func_088977C4();
-int func_08897800();
-int func_08897840();
-int func_088978E8();
-int func_088978F4();
-int func_08897900();
-int func_0889792C();
-int func_08897958();
-int func_08897994();
-int func_088979C4();
-void func_08897A00(unsigned char a);
-int func_08897A60();
-int func_0889AB20();
-int func_0889AC40();
-int func_0889D550();
+int Osioki_Open();
+int Osioki_Start();
+int Osioki_IsModeDone();
+int Osioki_IsReady();
+int Osioki_SetMode();
+int Osioki_GetChoice();
+int Osioki_GetHp();
+int Osioki_StartMotion12();
+int Osioki_StartMotion14();
+int Osioki_IsMotionDone();
+int Osioki_Damage();
+int Osioki_IsDamageDone();
+void Osioki_ShowLayouts(unsigned char a);
+int Osioki_EndEffect();
+int SaveMenu_Open();
+int SaveMenu_IsDone();
+int Sg_Start();
 int Shop_Open();
 int Shop_GetInstance();
-int func_088B4A94();
-int func_088B4BF4();
-int func_088B5EA4();
-int func_088B5EB4();
-int func_088B5EF4();
+int Title_Close();
+int Title_IsDone();
+int Tutorial_IsOpen();
+int Tutorial_IsLoaded();
+int Tutorial_Open();
 int Tutorial_RequestPack();
 int Equip_ClearSlot0();
 int Equip_ClearSlot1();
@@ -189,7 +189,7 @@ int *ScriptOp_Game(Script *s)
             int *p = Script_ReadOpOperand(s, s->pc, &a);
             s->pc = p;
             int off = *p;
-            func_08871F9C(s->base + off, *a);
+            Bpt_Open(s->base + off, *a);
             s->pc += 1;
         }
         break;
@@ -336,19 +336,19 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 26:
-        func_08873254(s->pc[1],0);
+        DeadEnd_Open(s->pc[1],0);
         s->pc += 2;
         break;
     case 27:
-        if (!func_0887332C()) return 0;
+        if (!DeadEnd_IsDone()) return 0;
         s->pc += 1;
         break;
     case 28:
-        func_08873254(s->pc[1],1);
+        DeadEnd_Open(s->pc[1],1);
         s->pc += 2;
         break;
     case 29:
-        func_08873254(s->pc[1],2);
+        DeadEnd_Open(s->pc[1],2);
         s->pc += 2;
         break;
     case 30:
@@ -377,7 +377,7 @@ int *ScriptOp_Game(Script *s)
             int v = s->pc[1];
             if (v >= 0 && v < 9) {
                 Sg_Open(1, v);
-                func_0889D550();
+                Sg_Start();
             }
         }
         s->pc += 2;
@@ -472,24 +472,24 @@ int *ScriptOp_Game(Script *s)
         break;
     case 50:
         {
-            void *o = func_0888E758();
+            void *o = SkillIcon_Get();
             if (o) func_0888E764(o);
         }
         s->pc += 1;
         break;
     case 51:
         {
-            void *o = func_0888E758();
+            void *o = SkillIcon_Get();
             if (o) func_0888E774(o);
         }
         s->pc += 1;
         break;
     case 52:
-        func_08873254(s->pc[1],3);
+        DeadEnd_Open(s->pc[1],3);
         s->pc += 2;
         break;
     case 53:
-        func_08873254(s->pc[1],4);
+        DeadEnd_Open(s->pc[1],4);
         s->pc += 2;
         break;
     case 54:
@@ -697,7 +697,7 @@ int *ScriptOp_Game(Script *s)
         {
             int v;
             s->pc = Script_ReadOpOperand(s, s->pc, &a);
-            v = func_0887C304(*a);
+            v = InfoMatrix_GetIconState(*a);
             s->res = 0;
             s->res2 = 0;
             switch (v) {
@@ -721,11 +721,11 @@ int *ScriptOp_Game(Script *s)
         InfoMatPop_Open(*a,*b);
         break;
     case 124:
-        func_0887C0B8(0,s->pc[1]);
+        InfoMatrix_Open(0,s->pc[1]);
         s->pc += 2;
         break;
     case 125:
-        if (func_0887C15C()) return 0;
+        if (InfoMatrix_Get()) return 0;
         s->pc += 1;
         break;
     case 130:
@@ -744,14 +744,14 @@ int *ScriptOp_Game(Script *s)
         break;
     case 140:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_088B5EF4(*a);
+        Tutorial_Open(*a);
         break;
     case 141:
-        if (func_088B5EA4()) return 0;
+        if (Tutorial_IsOpen()) return 0;
         s->pc += 1;
         break;
     case 142:
-        if (!func_088B5EB4()) return 0;
+        if (!Tutorial_IsLoaded()) return 0;
         s->pc += 1;
         break;
     case 143:
@@ -767,41 +767,41 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 161:
-        func_088B4A94();
+        Title_Close();
         s->pc += 1;
         break;
     case 162:
-        r = func_088B4BF4();
+        r = Title_IsDone();
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 169:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_0889AB20(2,*a,*b);
+        SaveMenu_Open(2,*a,*b);
         break;
     case 170:
-        func_0889AB20(1,-1,-1);
+        SaveMenu_Open(1,-1,-1);
         s->pc += 1;
         break;
     case 171:
-        if (!func_0889AC40()) return 0;
+        if (!SaveMenu_IsDone()) return 0;
         s->pc += 1;
         break;
     case 172:
-        func_0889AB20(2,-1,-1);
+        SaveMenu_Open(2,-1,-1);
         s->pc += 1;
         break;
     case 173:
-        func_0889AB20(3,-1,-1);
+        SaveMenu_Open(3,-1,-1);
         s->pc += 1;
         break;
     case 174:
-        func_0889AB20(2,s->pc[1],s->pc[2]);
+        SaveMenu_Open(2,s->pc[1],s->pc[2]);
         s->pc += 3;
         break;
     case 175:
-        func_0889AB20(5,-1,-1);
+        SaveMenu_Open(5,-1,-1);
         s->pc += 1;
         break;
     case 176:
@@ -823,10 +823,10 @@ int *ScriptOp_Game(Script *s)
         break;
     case 180:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_0887B740(*a,*b,0);
+        IfModel_Open(*a,*b,0);
         break;
     case 181:
-        if (func_0887B7F8()) return 0;
+        if (IfModel_IsOpen()) return 0;
         s->pc += 1;
         break;
     case 182:
@@ -834,21 +834,21 @@ int *ScriptOp_Game(Script *s)
         IfModel_RequestPack(*a);
         break;
     case 183:
-        func_0887B7A4();
+        IfModel_Close();
         s->pc += 1;
         break;
     case 184:
-        if (func_0887B808()) return 0;
+        if (IfModel_IsLoaded()) return 0;
         s->pc += 1;
         break;
     case 185:
-        if (!func_0887B83C()) return 0;
+        if (!IfModel_IsMotionDone()) return 0;
         s->pc += 1;
         break;
     case 186:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        func_0887B740(*a, *b, *c);
+        IfModel_Open(*a, *b, *c);
         break;
     case 190:
         Beginning_Open();
@@ -891,23 +891,23 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 205:
-        func_088785E0(s->pc[1],0);
+        EventUI_Open(s->pc[1],0);
         s->pc += 2;
         break;
     case 206:
-        if (!func_08878684()) return 0;
+        if (!EventUI_IsReady()) return 0;
         s->pc += 1;
         break;
     case 207:
-        func_0887861C();
+        EventUI_Close();
         s->pc += 1;
         break;
     case 208:
         {
             int x = s->pc[1];
             int y = s->pc[2];
-            void *o = func_088786C0();
-            if (o) func_08878774(o, x, y != 0);
+            void *o = EventUI_Get();
+            if (o) EventUI_SetMotion(o, x, y != 0);
         }
         s->pc += 3;
         break;
@@ -915,77 +915,77 @@ int *ScriptOp_Game(Script *s)
         {
             void *o;
             int v = 0;
-            o = func_088786C0();
-            if (o) v = func_08878798(o) != 0;
+            o = EventUI_Get();
+            if (o) v = EventUI_IsMotionDone(o) != 0;
             s->res = v;
             s->res2 = v;
         }
         s->pc += 1;
         break;
     case 210:
-        func_0888DACC();
+        ModeSelect_Open();
         s->pc += 1;
         break;
     case 211:
-        if (func_0888DB0C()) return 0;
+        if (ModeSelect_IsOpen()) return 0;
         s->pc += 1;
         break;
     case 215:
-        func_088976E8(s->pc[1]);
+        Osioki_Open(s->pc[1]);
         s->pc += 2;
         break;
     case 216:
-        func_08897798();
+        Osioki_Start();
         s->pc += 1;
         break;
     case 217:
-        if (!func_08897800()) return 0;
+        if (!Osioki_IsReady()) return 0;
         s->pc += 1;
         break;
     case 218:
-        func_08897840(s->pc[1],s->pc[2],s->pc[3],s->pc[4]);
+        Osioki_SetMode(s->pc[1],s->pc[2],s->pc[3],s->pc[4]);
         s->pc += 5;
         break;
     case 219:
-        if (!func_088977C4()) return 0;
+        if (!Osioki_IsModeDone()) return 0;
         s->pc += 1;
         break;
     case 220:
-        r = func_088978E8();
+        r = Osioki_GetChoice();
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 221:
-        r = func_088978F4();
+        r = Osioki_GetHp();
         s->res = r;
         s->res2 = r;
         s->pc += 1;
         break;
     case 222:
-        if (s->pc[1] == 0) func_08897900();
-        else func_0889792C();
+        if (s->pc[1] == 0) Osioki_StartMotion12();
+        else Osioki_StartMotion14();
         s->pc += 2;
         break;
     case 223:
-        if (!func_08897958()) return 0;
+        if (!Osioki_IsMotionDone()) return 0;
         s->pc += 1;
         break;
     case 224:
-        func_08897994(s->pc[1]);
+        Osioki_Damage(s->pc[1]);
         s->pc += 2;
         break;
     case 225:
-        if (!func_088979C4()) return 0;
+        if (!Osioki_IsDamageDone()) return 0;
         s->pc += 1;
         break;
     case 226:
-        if (s->pc[1] == 0) func_08897A00(0);
-        else func_08897A00(1);
+        if (s->pc[1] == 0) Osioki_ShowLayouts(0);
+        else Osioki_ShowLayouts(1);
         s->pc += 2;
         break;
     case 227:
-        func_08897A60();
+        Osioki_EndEffect();
         s->pc += 1;
         break;
     case 230:
@@ -1033,11 +1033,11 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 246:
-        if (!func_08878648()) return 0;
+        if (!EventUI_IsShown()) return 0;
         s->pc += 1;
         break;
     case 247:
-        func_0889AB20(6,-1,-1);
+        SaveMenu_Open(6,-1,-1);
         s->pc += 1;
         break;
     case 248:
@@ -1049,7 +1049,7 @@ int *ScriptOp_Game(Script *s)
         s->pc += 2;
         break;
     case 250:
-        r = func_08872030();
+        r = Bpt_IsShown();
         s->res = r;
         s->res2 = r;
         s->pc += 1;

@@ -11,9 +11,9 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 s32 func_088050FC(s32, s32);
-M2C_UNK func_08873E34(s32, M2C_UNK, M2C_UNK);
+M2C_UNK PopupDialog_SetText(s32, M2C_UNK, M2C_UNK);
 M2C_UNK func_08874024(s32, M2C_UNK);
-M2C_UNK func_0887402C(s32, M2C_UNK);
+M2C_UNK PopupDialog_SetMode(s32, M2C_UNK);
 s32 Text_GetNumberVar(M2C_UNK);
 
 void FieldDialog_OpenItem(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
@@ -22,8 +22,8 @@ void FieldDialog_OpenItem(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) 
 
     temp_s3 = ((void *)((s8 *)arg0 + 0x50));
     func_08874024(temp_s3, arg2);
-    func_0887402C(temp_s3, arg3);
-    func_08873E34(temp_s3, arg1, 0);
+    PopupDialog_SetMode(temp_s3, arg3);
+    PopupDialog_SetText(temp_s3, arg1, 0);
     temp_s1 = Text_GetNumberVar(0);
     M2C_FIELD(arg0, s32 *, 0x168) = func_088050FC(temp_s1, Text_GetNumberVar(1));
     M2C_FIELD(arg0, s32 *, 0x16C) = -1;

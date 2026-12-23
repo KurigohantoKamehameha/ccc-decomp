@@ -6,11 +6,11 @@ struct Layout { int f0; void *f4; };
 extern "C" {
 extern char D_089BBD48[];
 int LayoutMob_FindPart(Layout *, const char *);
-AssetSelection func_088A3E14(void);
+AssetSelection SgList_GetCurrent(void);
 void LayoutMob_ShowPart(Layout *, int, unsigned char);
 void Mob_Draw(void *, int, float, float);
 void DungeonHud_DrawCounters(DungeonHud *);
-void func_088A3D44(AssetSelection *, int);
+void SgEntry_Dtor(AssetSelection *, int);
 void DungeonLog_Draw(DungeonHud *);
 void DungeonHud_DrawMessage(DungeonHud *);
 bool Event_IsActive();
@@ -30,11 +30,11 @@ void DungeonHud_Draw(DungeonHud *m)
     if (!(m->flags & 4)) {
         int idx = LayoutMob_FindPart(((Layout *)m->layout), D_089BBD48);
         AssetSelection sel;
-        sel = func_088A3E14();
+        sel = SgList_GetCurrent();
         LayoutMob_ShowPart(((Layout *)m->layout), idx, sel.valid);
         Mob_Draw(((Layout *)m->layout)->f4, 0, 0.0f, 0.0f);
         DungeonHud_DrawCounters(m);
-        func_088A3D44(&sel, 2);
+        SgEntry_Dtor(&sel, 2);
     }
     if (!(m->flags & 0x10)) {
         DungeonLog_Draw(m);

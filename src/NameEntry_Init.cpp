@@ -7,9 +7,9 @@ struct P2 { int x, y; };
 struct Ent { int a, b, id; };
 struct S { char p[0x44]; void *vt; int f48[6]; char lay[0x60]; char fC0[0x130]; char f1F0[0x90]; char f280[0xC]; char f28C[0xC]; int f298, f29C, f2A0, f2A4; char seq[0x14]; NameRequest req; int pad2E8[2]; F2 f2F0; int f2F8[2]; F2 f300; int f308[2]; P2 f310, f318, f320; int f328, f32C, f330, f334, f338, f33C; unsigned char f340, f341, f342; };
 extern char D_08A2C858[1]; extern void *g_TaskList; extern int g_PartPulse; extern const char D_089B8354[1], D_089B7FC0[1]; extern const Ent D_089B7FE0[70]; extern const char *D_08A28C44; extern const char D_08A28C50[1];
-void List_Init(void *, int); void func_08890BA4(void *); void Layout_Init(void *); void func_08873C34(void *); void func_0889C9AC(void *); void FileBuf_Ctor(void *); void CharTable_Ctor(void *); void NameEntryState_Ctor(void *); void NameEntry_LoadAssets(S *); void List_PushBack(void *, S *); void Task_SetPriority(S *, int);
+void List_Init(void *, int); void func_08890BA4(void *); void Layout_Init(void *); void PopupDialog_Ctor(void *); void ScrollBar_Ctor(void *); void FileBuf_Ctor(void *); void CharTable_Ctor(void *); void NameEntryState_Ctor(void *); void NameEntry_LoadAssets(S *); void List_PushBack(void *, S *); void Task_SetPriority(S *, int);
 void Layout_Setup(void *, int, int, int, int, int); void Layout_SetPartFlagsNamed(void *, const char *, int); void Layout_SetPartPulseStepNamed(void *, const char *, int); void FileRef_Set(void *, int, int); void CharTable_Init(void *, int); char *Chunk_Find(void *, int); unsigned int strlen(const char *); int Table_NewRowOrFail(void *, int, int); void CharTable_Set(void *, char **, int, int); void *memcpy(void *, const void *, unsigned int);
-void func_0889CAA4(void *, float, float, int, float, int, int, int); void func_0889CD2C(void *, const char *); void func_0889CF2C(void *); void NameEntry_SetState(void *, const char *, int);
+void ScrollBar_SetupEx(void *, float, float, int, float, int, int, int); void ScrollBar_SetPos(void *, const char *); void func_0889CF2C(void *); void NameEntry_SetState(void *, const char *, int);
 }
 inline int Len(char ch) { int n = 1; unsigned char c = ch; if ((c > 0x80 && c < 0xA0) || (c >= 0xE0 && c < 0xFD)) n = 2; return n; }
 enum { ONE = 1 };
@@ -20,8 +20,8 @@ extern "C" S *NameEntry_Init(S *s)
     s->vt = D_08A2C858;
     func_08890BA4(s->f48);
     Layout_Init(s->lay);
-    func_08873C34(s->fC0);
-    func_0889C9AC(s->f1F0);
+    PopupDialog_Ctor(s->fC0);
+    ScrollBar_Ctor(s->f1F0);
     FileBuf_Ctor(s->f280);
     CharTable_Ctor(s->f28C);
     s->f298 = -1;
@@ -83,8 +83,8 @@ if (Table_NewRowOrFail(s->f28C, i, count) == 1) {
         memcpy(&r.nick[i * 2], D_08A28C44, 2);
     }
     NameEntry_SetParam(s->seq, &r);
-    func_0889CAA4(s->f1F0, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
-    func_0889CD2C(s->f1F0, D_08A28C50);
+    ScrollBar_SetupEx(s->f1F0, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
+    ScrollBar_SetPos(s->f1F0, D_08A28C50);
     func_0889CF2C(s->f1F0);
     NameEntry_SetState(s->seq, D_089B7FC0, 0);
     return s;

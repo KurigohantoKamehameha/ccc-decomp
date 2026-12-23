@@ -1,20 +1,20 @@
 #include "game/funcs.h"
 #include "game/battle_hud.h"
 extern void __vec_delete(void *, int, int, void (*)(void), int, int);
-extern void func_0889C980(void), Surface_Dtor(void), Layout_Delete();
+extern void ScrollBarState_Dtor(void), Surface_Dtor(void), Layout_Delete();
 extern int FileBuf_Dtor();
 extern int BattleMenu_Unload();
 extern int PopupDialog_Dtor();
 extern int Layout_Dtor();
-extern int func_0889C9E0();
+extern int ScrollBar_Dtor();
 extern int FadeRect_Dtor();
 
 void BattleMenu_Dtor(struct BattleHud *screen, unsigned int flags)
 {
     if (screen != (void *)0x0) {
         BattleMenu_Unload(screen);
-        __vec_delete(screen->fA10, 3, 0x40, func_0889C980, 0, 0);
-        func_0889C9E0(screen->f980, 2);
+        __vec_delete(screen->fA10, 3, 0x40, ScrollBarState_Dtor, 0, 0);
+        ScrollBar_Dtor(screen->f980, 2);
         Layout_Dtor(&screen->l920, 2);
         FileBuf_Dtor(screen->f710, 2);
         PopupDialog_Dtor(screen->f5E0, 2);

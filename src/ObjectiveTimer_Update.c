@@ -3,8 +3,8 @@ extern int g_ObjectiveTimerCount;
 extern int g_ObjectiveTimerLimit;
 int ObjectiveTimer_IsPlayerMoving(void);
 void Field_ShowObjective(void);
-int func_088939A8(void);
-void func_08893A0C(int);
+int DungeonNext_Get(void);
+void DungeonNext_Hide(int);
 void ObjectiveTimer_Update(void) {
     switch (g_ObjectiveTimerState) {
     case 0:
@@ -28,7 +28,7 @@ void ObjectiveTimer_Update(void) {
         break;
     case 3:
         if (ObjectiveTimer_IsPlayerMoving()) {
-            func_08893A0C(func_088939A8());
+            DungeonNext_Hide(DungeonNext_Get());
             g_ObjectiveTimerCount = 0;
             g_ObjectiveTimerLimit = 0x1E;
             g_ObjectiveTimerState = 4;
@@ -57,9 +57,9 @@ void ObjectiveTimer_Update(void) {
             break;
         }
         {
-            int x = func_088939A8();
+            int x = DungeonNext_Get();
             if (x) {
-                func_08893A0C(x);
+                DungeonNext_Hide(x);
             }
             g_ObjectiveTimerCount = 0;
             g_ObjectiveTimerLimit = 0;

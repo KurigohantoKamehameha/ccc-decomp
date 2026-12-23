@@ -16,7 +16,7 @@ typedef struct {
 
 extern LoadingScreen *D_08A28C78;
 extern int LoadScreen_Ctor();
-extern int func_088940F0();
+extern int LoadScreen_AddTask();
 extern int LayoutMob_SetLayer();
 extern int Mob_SetPriority();
 extern int Mob_MoveRootParts();
@@ -50,7 +50,7 @@ void LoadScreen_LoadAssets(void)
         resource = memory;
     }
     D_08A28C78 = resource;
-    func_088940F0((int)resource);
+    LoadScreen_AddTask((int)resource);
     layoutIdForMob = LayoutRes_Get(0x26, 1);
     mob = Mob_CreateOrFail(1, layoutIdForMob, -1, 0, 0);
     D_08A28C78->mob = mob;

@@ -1,4 +1,0 @@
-struct B { int x; void *p; };
-struct S { char pad[0x48]; struct B *b; int st; };
-extern "C" void Mob_Draw(void *, float, float, int);
-extern "C" void func_08871758(struct S *s){ if (s->st == 10) Mob_Draw(s->b->p, 0.0f, 0.0f, 0); }

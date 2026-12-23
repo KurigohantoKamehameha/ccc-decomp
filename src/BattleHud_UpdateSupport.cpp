@@ -3,7 +3,7 @@
 #include "game/layout.h"
 struct Color4 { unsigned char a, b, c, d; };
 struct BarData { int a, b, c, d; float e, f, g, h, i, j; int k, l, m, n, o; union { int p; Color4 q; }; };
-extern "C" void func_0889C980(void *, int);
+extern "C" void ScrollBarState_Dtor(void *, int);
 extern "C" void func_0889CE90(BarData *, const BarData *);
 
 struct S { char p0[0x60]; Layout l60; char pC0[0x734]; int f7F4, f7F8[3], f804[3], f810; char p814[0x10C]; Layout l920; BarData bar; char p9C0[0x50]; BarData bars[3]; };
@@ -24,10 +24,10 @@ extern void *g_Sound; extern Pad g_Pad; extern float D_08A286A8;
 extern unsigned char D_08A2868C; struct G1 { unsigned char on; void Set() { on = 1; } void SetB(bool b) { on = b; } }; extern G1 D_08A286B0;
 extern const char D_089B2010[1], D_089B201C[1];
  int Layout_IsMotionStop(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void Pad_Clear(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
-void Layout_SetPartOffset(Layout *, int, Vec2A *); int BattleHud_CountSupport(int); void func_0889CAA4(BarData *, float, float, int, int, float, int, int); void func_0889CDE4(BarData *, const BarData *);
+void Layout_SetPartOffset(Layout *, int, Vec2A *); int BattleHud_CountSupport(int); void ScrollBar_SetupEx(BarData *, float, float, int, int, float, int, int); void ScrollBarState_Copy(BarData *, const BarData *);
 int Chara_GetSkill(int, int, int, int); int Skill_GetMpCost(int, int, bool); short SkillData_Get04(int); int Battle_CanUseHougu(int); int Battle_GetCmdMpCost(BattleView *, int, int); int BattleCmd_IsHougu(int); int BattleUnit_Mp(int); int func_0885605C(int); void BattleHud_OpenCmdPanel(BattleHud *, int, int, int, int);
 int Master_GetEquipSkill(int, int, int); int Skill_TryPayMp(int, int, bool); int Skill_IsBlocked(int); int Flag_Get(int); Item *Item_GetOwnedInCategory(int, int, int *); void BattleHud_UpdateListCursor(int, int *, int *); int Battle_CountUnitSkills(int);
-void func_0889CCB0(BarData *); void func_0889CCF4(BarData *, int); void func_0889CCA4(BarData *); void func_0889CCBC(BarData *, int); void BattleHud_OpenSupport(S *, bool); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_Update(Layout *); void MenuIndicator_Update(Layout *); void func_0889CC00(BarData *);
+void ScrollBar_ToEnd(BarData *); void ScrollBar_ScrollDown(BarData *, int); void ScrollBar_ToTop(BarData *); void ScrollBar_ScrollUp(BarData *, int); void BattleHud_OpenSupport(S *, bool); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_Update(Layout *); void MenuIndicator_Update(Layout *); void ScrollBar_Update(BarData *);
 }
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
@@ -75,9 +75,9 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                         func_0889CE90(&r, &s->bar);
                         t = r;
                         *old = t;
-                        func_0889C980(&t, 2);
+                        ScrollBarState_Dtor(&t, 2);
                         int c = BattleHud_CountSupport(s->f7F4);
-                        func_0889CAA4(&s->bar, 126.0f, c * 21, 0xFF92C928, 0xFF293E00, c, 0, 14);
+                        ScrollBar_SetupEx(&s->bar, 126.0f, c * 21, 0xFF92C928, 0xFF293E00, c, 0, 14);
                     }
                     else
                     {
@@ -85,8 +85,8 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                         func_0889CE90(&r, &s->bar);
                         t = r;
                         *old = t;
-                        func_0889C980(&t, 2);
-                        func_0889CDE4(&s->bar, &s->bars[s->f7F4]);
+                        ScrollBarState_Dtor(&t, 2);
+                        ScrollBarState_Copy(&s->bar, &s->bars[s->f7F4]);
                     }
                 }
                 else
@@ -237,15 +237,15 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                             if (old < cur)
                             {
                                 if (cur == last)
-                                    func_0889CCB0(&s->bar);
+                                    ScrollBar_ToEnd(&s->bar);
                                 else
-                                    func_0889CCF4(&s->bar, 1);
+                                    ScrollBar_ScrollDown(&s->bar, 1);
                             }
                             else
                                 if (cur == 0)
-                                    func_0889CCA4(&s->bar);
+                                    ScrollBar_ToTop(&s->bar);
                                 else
-                                    func_0889CCBC(&s->bar, 1);
+                                    ScrollBar_ScrollUp(&s->bar, 1);
                         }
                     }
         }
@@ -284,5 +284,5 @@ extern "C" void BattleHud_UpdateSupport(S *s)
     Layout_SetPartNamed(&s->l60, D_089B201C, ib);
     Layout_Update(&s->l60);
     MenuIndicator_Update(&s->l920);
-    func_0889CC00(&s->bar);
+    ScrollBar_Update(&s->bar);
 }

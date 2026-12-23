@@ -4,7 +4,7 @@
 int Day_GetRound(void);
 void Task_SetEnabled(DayResult *, int);
 void DayResult_SetState(DayResult *, int);
-void func_088A2A4C(void);
+void SgPack_Update(void);
 void DayResult_UpdateAnimation(DayResult *o)
 {
     int id;
@@ -32,5 +32,5 @@ void DayResult_UpdateAnimation(DayResult *o)
     case 21:
         break;
     }
-    func_088A2A4C();
+    SgPack_Update();
 }

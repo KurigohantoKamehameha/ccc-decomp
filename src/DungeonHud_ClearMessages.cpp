@@ -7,7 +7,7 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_088740F8(void *);
+int PopupDialog_Close(void *);
 void DungeonHud_ClearMessages(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2694) = 0;
     M2C_FIELD(arg0, s32 *, 0x2698) = 0;
@@ -16,7 +16,7 @@ void DungeonHud_ClearMessages(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x26A8) = 0;
     M2C_FIELD(arg0, s32 *, 0x26AC) = 0;
     M2C_FIELD(arg0, s32 *, 0x2690) = -1;
-    func_088740F8(((void *)((s8 *)arg0 + 0x14C0)));
+    PopupDialog_Close(((void *)((s8 *)arg0 + 0x14C0)));
 }
 
 #ifdef __cplusplus

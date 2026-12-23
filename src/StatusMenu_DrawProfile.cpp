@@ -12,7 +12,7 @@ struct S { char p[0x50]; char lay[0x150]; Surf s1A0, s1F0, s240, s290; char q[0x
 extern Save g_Save; extern int D_08A2E260, D_08A2E268; extern float D_08A2E264, D_089BB8B0, D_08B64FA0; extern V D_08A2E270, g_LayoutTextScale; extern const float D_089B85D8, D_089B85DC; extern int D_089BB8A4, D_089BB1A8[1], D_089BAD08[1], D_089BB1D0[1];
 extern const char *D_08A29188, *D_08A2918C, *D_08A29190, *D_08A29194, *D_08A29198, *D_08A2919C, *D_08A291A0, *D_08A291A4, *D_08A291A8, *D_08A291AC, *D_08A291B0, *D_08A291B4, *D_08A291B8, *D_08A291BC, *D_08A293D8;
 int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, int); int Text_MeasureExpanded(const char *, int);
-Item *Equip_GetSlot0(void); Item *Equip_GetSlot1(void); int func_088946E0(int); void func_088942EC(V *, int, int, int, int, int, int); void func_08894350(int *, V *, V *, int, int, int, int, int, int, bool, int);
+Item *Equip_GetSlot0(void); Item *Equip_GetSlot1(void); int Number_CountDigits(int); void Number_Draw(V *, int, int, int, int, int, int); void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int);
 int ServantSkill_Count(int, int); int ServantSkill_GetNth(int, int); int ChaData_Text0(int); const char *ChaData_Text2(int); const char *ChaData_Text3(int); int SkillData_Get04(int); int SkillData_Get08(int); int Skill_GetIcon(int); int Flag_Get(int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *);
 }
 inline V DigitSize() { V r(D_089B85D8, D_089B85DC); return r; }
@@ -89,28 +89,28 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A291A8), &p1);
         Color c1 = Layout_GetPartColorNamed(s->lay, D_08A291A8);
         int n1 = t->f8;
-        p1.x -= (func_088946E0(n1) - 1) * D_089B85D8;
+        p1.x -= (Number_CountDigits(n1) - 1) * D_089B85D8;
         p1.x += 8.0f;
         p1.y -= 2.0f;
-        func_088942EC(&p1, n1, 2, 0, c1.word, 1, 15);
+        Number_Draw(&p1, n1, 2, 0, c1.word, 1, 15);
         V p2(0.0f, 0.0f);
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A291AC), &p2);
         Color c2 = Layout_GetPartColorNamed(s->lay, D_08A291AC);
         int n2 = t->f18;
-        p2.x -= (func_088946E0(n2) - 1) * D_089B85D8;
+        p2.x -= (Number_CountDigits(n2) - 1) * D_089B85D8;
         p2.x += 8.0f;
         p2.y -= 2.0f;
         z = DigitSize();
-        func_08894350(D_089BB1A8, &z, &p2, n2, 6, 0, c2.word, 1, 15, 0, 0);
+        Number_DrawEx(D_089BB1A8, &z, &p2, n2, 6, 0, c2.word, 1, 15, 0, 0);
         V p3(0.0f, 0.0f);
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A291B0), &p3);
         Color c3 = Layout_GetPartColorNamed(s->lay, D_08A291B0);
         int n3 = t->f1C;
-        p3.x -= (func_088946E0(n3) - 1) * D_089B85D8;
+        p3.x -= (Number_CountDigits(n3) - 1) * D_089B85D8;
         p3.x += 8.0f;
         p3.y -= 2.0f;
         z = DigitSize();
-        func_08894350(D_089BB1A8, &z, &p3, n3, 4, 0, c3.word, 1, 15, 0, 0);
+        Number_DrawEx(D_089BB1A8, &z, &p3, n3, 4, 0, c3.word, 1, 15, 0, 0);
     }
     {
         if (!D_08A2E268) {
@@ -129,7 +129,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         Color c = Layout_GetPartColorNamed(s->lay, D_08A291B4);
         z.x = 12.0f;
         z.y = 12.0f;
-        func_08894350(D_089BAD08, &z, &p, n, 3, 0, c.word, 1, 15, 1, Shade(c));
+        Number_DrawEx(D_089BAD08, &z, &p, n, 3, 0, c.word, 1, 15, 1, Shade(c));
         {
             V z;
             V p(0.0f, 0.0f);
@@ -140,7 +140,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
             Color c = Layout_GetPartColorNamed(s->lay, D_08A291B8);
             z.x = 12.0f;
             z.y = 12.0f;
-            func_08894350(D_089BAD08, &z, &p, m, 3, 1, c.word, 1, 15, 1, Shade(c));
+            Number_DrawEx(D_089BAD08, &z, &p, m, 3, 1, c.word, 1, 15, 1, Shade(c));
         }
     }
     int col;
@@ -229,7 +229,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         z.x = 13.0f;
         z.y = D_089B85DC;
         int cc = c.word;
-        func_08894350(D_089BB1D0, &z, &p, v, 1, 1, cc, 1, 15, 0, 0);
+        Number_DrawEx(D_089BB1D0, &z, &p, v, 1, 1, cc, 1, 15, 0, 0);
     } else {
         s->sED0.f34 |= D_089BB8A4;
     }

@@ -3,10 +3,10 @@ extern char D_08A2DAB0[64];
 extern const char D_089B8B10[1], D_089B8B20[1];
 extern void *memset(void *, int, unsigned int);
 extern int sprintf(char *, const char *, ...);
-extern const char *func_08898CCC(State *, int);
+extern const char *Osioki_GetCharaCode(State *, int);
 char *Osioki_MakePakPath(State *s, int unused, unsigned char alternate)
 {
-    const char *name = func_08898CCC(s, s->id);
+    const char *name = Osioki_GetCharaCode(s, s->id);
     char *buf;
     if (!name)
         return 0;

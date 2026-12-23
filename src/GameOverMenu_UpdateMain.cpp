@@ -1,0 +1,83 @@
+struct Mob { int flags; void *f4; };
+struct Btn { int held, count; };
+struct Pad { int f[21]; int f54; bool Hit() const { return f54 == 0; } };
+struct S { char p[0x48]; Mob *f48, *f4C; int f50, f54, f58, f5C, f60; char p64[0xC]; char f70[0x130]; char f1A0[4]; };
+extern "C" {
+extern Pad g_Pad;
+extern void *g_Sound;
+extern int D_08A289AC;
+extern const char D_089B6368[1];
+void Mob_Play(Mob *, int, int, int);
+int Sound_IsVoicePlaying(void *, int);
+int Sound_PlayVoice(void *, int, int, unsigned char, int, int);
+int Mob_FindPart(void *, const char *);
+void Mob_SetPartImage(void *, int, int, int);
+void Sound_PlaySeIndex(void *, int, bool, int, int, int);
+const char *Chunk_Find(void *, int);
+void PopupDialog_SetText(void *, const char *, int);
+void PopupDialog_SetMode(void *, int);
+void PopupDialog_Update(void *);
+bool Pad_IsMenuRepeat(Pad *, int);
+int Mob_GetLength(Mob *);
+void Sound_StopVoice(void *, int, int);
+}
+inline void Voice(int id, bool lp) { Sound_PlayVoice(g_Sound, id, 0, lp, 0, 0x7F); }
+inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
+inline void Start(Mob *m, int k) { m->flags |= 1; Mob_Play(m, -1, k, 0); }
+extern "C" void GameOverMenu_UpdateMain(S *s)
+{
+    switch (s->f54) {
+    case 0:
+        Mob_Play(s->f48, -1, 2, 0);
+        if (!Sound_IsVoicePlaying(g_Sound, 0x2E)) { unsigned char z = 0; Sound_PlayVoice(g_Sound, 0x2E, 0, z, 0, 0x7F); }
+        s->f54 = 1;
+        break;
+    case 1:
+        if (s->f48->flags & 2) {
+            int p = Mob_FindPart(s->f48->f4, D_089B6368);
+            if (p != -1) Mob_SetPartImage(s->f48->f4, p, 0, -1);
+            s->f48->flags |= 1; Mob_Play(s->f48, -1, 0, 0);
+            s->f4C->flags |= 1; Mob_Play(s->f4C, -1, 3, 0);
+            s->f54 = 10;
+        }
+        break;
+    case 10: {
+        int ch = 0; int old = s->f58; Pad *pad = &g_Pad;
+
+        if (pad->Hit()) {
+            switch (old) {
+            case 0:
+                s->f60 = 0; s->f5C = 1;
+                Play(3, false);
+                D_08A289AC = s->f58;
+                break;
+            case 1:
+                PopupDialog_SetText(s->f70, Chunk_Find(s->f1A0, 0), 0);
+                PopupDialog_SetMode(s->f70, 4);
+                s->f5C = 2;
+                PopupDialog_Update(s->f70);
+                Play(3, false);
+                D_08A289AC = s->f58;
+                break;
+            }
+        } else if (Pad_IsMenuRepeat(pad, 2)) {
+            if (--s->f58 < 0) s->f58 = 1;
+            ch = 1;
+        } else if (Pad_IsMenuRepeat(pad, 4)) {
+            if (++s->f58 >= 2) s->f58 = 0;
+            ch = 1;
+        }
+        if (ch && s->f58 != old) Play(2, true);
+        break;
+    }
+    case 20:
+        s->f54 = 0x15;
+        s->f48->flags &= ~1;
+        Mob_Play(s->f48, -1, 1, 0);
+        int n = Mob_GetLength(s->f48); Sound_StopVoice(g_Sound, 0, n);
+        break;
+    case 21:
+        if (s->f48->flags & 2) s->f50 |= 1;
+        break;
+    }
+}

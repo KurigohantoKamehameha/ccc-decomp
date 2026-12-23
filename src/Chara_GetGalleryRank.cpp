@@ -10,8 +10,8 @@ struct GalleryGroup {
     GroupFlags flags;
 };
 
-extern "C" GalleryGroup func_088A3FB4(int);
-extern "C" void func_088A3D44(GalleryGroup *, int);
+extern "C" GalleryGroup SgEntry_Get(int);
+extern "C" void SgEntry_Dtor(GalleryGroup *, int);
 
 extern "C" int Chara_GetGalleryRank(int kind)
 {
@@ -50,9 +50,9 @@ extern "C" int Chara_GetGalleryRank(int kind)
         group = 8;
         break;
     }
-    GalleryGroup entry = func_088A3FB4(group);
+    GalleryGroup entry = SgEntry_Get(group);
     if (entry.flags.available)
         result = entry.unlockedCount;
-    func_088A3D44(&entry, 2);
+    SgEntry_Dtor(&entry, 2);
     return result;
 }

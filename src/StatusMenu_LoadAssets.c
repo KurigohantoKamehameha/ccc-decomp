@@ -22,7 +22,7 @@ extern char D_089BADC0[1];
 extern char D_089BADDC[1];
 extern void StatusMenu_SetState(void *, char *, int);
 extern void StatusMenu_SetPhase(void *, int);
-extern void func_08872C54(void);
+extern void CharaAssets_Request(void);
 
 void StatusMenu_LoadAssets(Menu *menu)
 {
@@ -31,7 +31,7 @@ void StatusMenu_LoadAssets(Menu *menu)
     case 0:
         D_08B655B8.data = 0;
         D_08B655B8.size = 0;
-        func_08872C54();
+        CharaAssets_Request();
         if (!LayoutRes_Load(D_089BADA4, 0x407, (void *)1) ||
             !ResTable_Add(D_089BADC0, 0x407) ||
             !TexBank_Load(D_089BADDC, 0x136, 0)) {

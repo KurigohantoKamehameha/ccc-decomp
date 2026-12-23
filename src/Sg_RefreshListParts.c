@@ -8,7 +8,7 @@ typedef struct P
 } P;
 extern P D_089B9518[1];
 int IntRing_Get(void *, int *, unsigned int);
-void func_0889E138(void *);
+void Sg_BuildRings(void *);
 void Sg_RefreshListParts(char *o)
 {
   int new_var;
@@ -23,5 +23,5 @@ void Sg_RefreshListParts(char *o)
     }
   }
 
-  func_0889E138(o);
+  Sg_BuildRings(o);
 }

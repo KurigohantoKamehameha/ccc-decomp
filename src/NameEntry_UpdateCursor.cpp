@@ -5,9 +5,9 @@ extern "C" {
 struct P2 { int x, y; };
 struct S { char p[0x60]; Layout lay; char padC0[0x130]; char f1F0[0x9C]; char f28C[0x10]; int f29C; void *f2A0; char f2A4[4]; char seq[0x68]; P2 f310, f318, f320; char q[0x14]; int f33C; };
 extern const char D_089B7FB8[1], D_089B8364[1]; extern int D_08A2DA14; extern Vec2 D_08A2DA20;
-int NameEntry_IsState(void *, const char *); int MenuInput_IsCirclePressed(int); int MenuInput_IsTrianglePressed(int); int MenuInput_IsCrossPressed(int); void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2WA *); int Se_Play(int); void func_0889CA0C(void *, float, float, float, int, int);
-void *func_0888FA2C(S *, int); int func_0888FBAC(S *, void *, P2 *); int CharTable_GetRowLength(void *, int);
-inline void Show(S *s, float x, float y, float z) { func_0889CA0C(s->f1F0, x, y, z, 0xFFB2E463, 0xFF323800); }
+int NameEntry_IsState(void *, const char *); int MenuInput_IsCirclePressed(int); int MenuInput_IsTrianglePressed(int); int MenuInput_IsCrossPressed(int); void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2WA *); int Se_Play(int); void ScrollBar_Setup(void *, float, float, float, int, int);
+void *NameEntry_GetTableChar(S *, int); int NameEntry_FindKanjiRow(S *, void *, P2 *); int CharTable_GetRowLength(void *, int);
+inline void Show(S *s, float x, float y, float z) { ScrollBar_Setup(s->f1F0, x, y, z, 0xFFB2E463, 0xFF323800); }
 bool NameEntry_UpdateCursor(S *s)
 {
     if (!NameEntry_IsState(s->seq, D_089B7FB8)) {
@@ -34,12 +34,12 @@ bool NameEntry_UpdateCursor(S *s)
                 Se_Play(6);
                 return true;
             } else if (s->f33C == 0) {
-                void *t = s->f2A0 = func_0888FA2C(s, 0);
+                void *t = s->f2A0 = NameEntry_GetTableChar(s, 0);
                 if (t) {
                     P2 at;
                     at.x = 0;
                     at.y = 0;
-                    if (func_0888FBAC(s, t, &at) == 1) {
+                    if (NameEntry_FindKanjiRow(s, t, &at) == 1) {
                         if (!D_08A2DA14) {
                             D_08A2DA14 = 1;
                             D_08A2DA20.x = 19.0f;

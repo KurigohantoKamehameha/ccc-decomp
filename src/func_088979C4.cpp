@@ -1,3 +1,0 @@
-extern "C" int D_08B65510;
-extern "C" int func_08898888(int);
-extern "C" int func_088979C4(void){ if (!(D_08B65510 != 0)) { return 0x1; } int r0 = func_08898888(D_08B65510); return r0; }

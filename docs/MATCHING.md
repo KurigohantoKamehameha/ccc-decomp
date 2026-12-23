@@ -194,13 +194,13 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 
 - EDG puts a class's vptr after that class's own data members. For objects with the vptr at +0x44 and more
   fields after it, put the 0x44 bytes and the virtuals in a base class and the extra fields in a derived class
-  (func_088B18F0: `o->items[i].Update()` over an array of 0x50-byte objects, vtable +0x10).
+  (StatusMenu_DrawExtraPanel: `o->items[i].Update()` over an array of 0x50-byte objects, vtable +0x10).
 - A local struct copied field by field and then partly overwritten (`p = o->sub; p.on = 1;`) is written as
-  explicit field copies, not a struct assignment (func_0887543C, func_0889D550).
+  explicit field copies, not a struct assignment (EquipMenu_Start, Sg_Start).
 
 - Braces matter: `if (c) { return 0; }` and `if (c) return 0;` compile to different block layouts (the braced
   return gets its own block further down). When only branch targets and an epilogue's position differ, try
-  the other form (func_0887A15C, func_0891149C).
+  the other form (Gallery_GetEntry, func_0891149C).
 
 - `p = Mem_New(n); if (p) Ctor(p);` with the result kept in one temporary across several such allocations is
   C++ `x = new T;` (T with a constructor; define `inline void *operator new(unsigned n) { return Mem_New(n); }`),
@@ -435,7 +435,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   - Prototypes: a `bool` parameter (Sound_PlaySeIndex, Layout_PlayMotion) keeps the literal 1 from being
     shared or hoisted and fixes the argument order. A callee declared `int` instead of `void` also changes
     argument scheduling.
-  - Compare the meaning with the asm before permuting. func_0889BD1C was two differences away because the
+  - Compare the meaning with the asm before permuting. SaveMenu_UpdateMain was two differences away because the
     draft made a call in every branch and the target makes it in one; no search finds that.
   - Operands of commutative operations and compares can depend on variable names. When only a `mul.s`, `add.s`
     or `c.lt` operand order differs, rename the locals.
@@ -463,7 +463,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   - A score of one difference with nothing visible is an unresolved jump table, an unnamed runtime function
     (`__subdf3`, `__muldf3`) or one wrong branch target. Check which before working on it.
   - splat splits some functions at jump-table targets, and can also join a real function to an 8-byte
-    `b .; nop` before it (func_08877300 and func_08877308). A function pointer or jump table in rodata shows
+    `b .; nop` before it (func_08877300 and EquipMenu_UpdateMain). A function pointer or jump table in rodata shows
     where the function really starts.
   - A value stored to the stack before a call and reloaded after it, where ours uses a saved register: a small
     holder object does it (BattleHud_UpdateEven): `struct H { S *s; void *l; H(S *a) : s(a), l(a->layout) {} };`,
@@ -577,12 +577,12 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Values kept on the stack around a call instead of in a saved register (`sw a0, 0(sp); jal; lw a0, 0(sp)`):
   a holder with a constructor, read back into a plain local right after the call
   (`R<T> saved(p); int ok = f(p); p = saved.p; if (ok) g(p);`, func_088B6AA4), or a struct local that also
-  holds an aggregate passed by address (func_08898134). A plain struct of scalars is optimised away.
+  holds an aggregate passed by address (Osioki_UpdateMode0). A plain struct of scalars is optimised away.
 - Struct locals that start above an untouched part of the frame: another struct declared first and kept by an
   unused pointer (`State unused; State *pu = &unused; State local = *s;`, MasterParam_CalcMaxMp).
 - `ori rX, zero, HI; slt rY, rX, v` in a clamp (constant in a register instead of `slti`) is
   `template<class T> T Clamp(const T &v, const T &lo, const T &hi)`; the float form gives `mov.s; mtc1; c.le.s`
-  (BattleHud_ClampPos, func_08878E78).
+  (BattleHud_ClampPos, Gauge_SetRate).
 - Random rolls use a small class (`Random() : state(rand()) {}`, `unsigned short Next()`); it explains the
   extra `andi 0xFFFF` and the store of the state to the stack (Blink_ShouldRepeat, Random_Range).
 - Unit lookups are `Battle_UnitAt(battle->units, i)` from game/battle.h, called once per use, with the test held
@@ -594,7 +594,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Objects opened and closed around early returns (the same `jal close; ori a1, zero, 2` before every exit) are
   locals with a destructor: `Dir st; ... return &rows[i];` (CharaAnimPaks_Find). Write the class, not the calls.
 - State machines with an extra `slti rX, state, N+1` test have an empty case for the last state
-  (`case 4: break;`, func_0888D174). `bnel v0, zero` to the increment means `if (!ok) reset; else state++;`.
+  (`case 4: break;`, MainMenuPacks_UpdateLoad). `bnel v0, zero` to the increment means `if (!ok) reset; else state++;`.
 - A base pointer and a field loaded from it sharing one register (`lw s0, 0x18(s0)`) is an inline member
   function called on the pointer (`actor->Index()`, Actor_ResolveTurnAngle).
 - `return f(...)` to the function itself becomes a loop. A real recursive `jal` needs an inline wrapper around
@@ -607,7 +607,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Colors read from the layout are a 4-byte class built from an int (`Color(int v)`), and packed by a member that
   ORs one channel per statement (BattleHud_DrawResultRow).
 - A struct with a memberwise copy constructor (`T(const T &o) { a = o.a; ... }`) copies field by field, with
-  `lbu/sb` for the byte members (func_0889D5D0).
+  `lbu/sb` for the byte members (Sg_Update).
 - Wrapping a field read and the call that uses it in an inline helper stops the read from being shared with
   neighbouring code and forces a reload (BattleUnit_RequestHougu, BattleUnit_IsStateDone).
 - `inline int Min3(const int &a, const int &b)` (reference parameters) fixes the saved-register order when a
@@ -617,9 +617,9 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - `addu rX, index, struct` followed by `lbu N(rX)` for a byte array inside a struct is an inline that offsets the
   whole struct pointer by the index (func_08837088).
 - A vector helper that returns the callee's output local by value gives the extra int-wise copy before the
-  assignment (`pos = Add(pos, off);`, func_088B0030).
+  assignment (`pos = Add(pos, off);`, StatusMenu_Update).
 - `ori v0, zero, 0` as the default result of a table lookup is a pointer variable (`const int *r = 0;`) that
-  one case assigns (func_088A481C).
+  one case assigns (SgEntry_GetLevelFlags).
 - List loops that store the iterator to the stack twice use game/stl.h with the iterator declared first and
   assigned afterwards (`iterator it; it = list.begin();`, BattleUnit_Release).
 - Array helpers: `addu rX, index, base` (index first) needs the array itself in the expression, so make the
@@ -953,7 +953,7 @@ Functions that are a few instructions off are good jobs for the permuter: see to
 - `far = near + 255.0f; from = c ? -1 : 0xFFFFFF;` and the same two statements the other way round differ in registers
   (Actor_ApplyOverlay); in a branch that sets a factor and a colour, the factor comes first (Actor_UpdateLightTint).
 - A struct that is copied and then tested: a member-wise constructor or copy constructor lets SNC reuse the loaded first word
-  (func_088764D0, func_088D1330), while a plain struct copy reloads it from the stack. A plain copy of four words uses only three
+  (EquipMenu_Draw, func_088D1330), while a plain struct copy reloads it from the stack. A plain copy of four words uses only three
   temporaries and the fourth word overwrites the first, which is why only the first field is reloaded. Loads are merged only
   when they go through the same pointer, and every struct copy makes its own.
 - Allocator priority of a pointer inside a loop counts its uses after copy propagation: reading a field through a pointer and

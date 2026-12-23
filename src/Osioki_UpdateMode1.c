@@ -1,0 +1,26 @@
+#include "game/osioki_screen.h"
+#include "game/layout.h"
+extern int Layout_IsMotionStop(Layout *);
+
+extern void Osioki_SetParam(OsiokiProperty *property, const OsiokiValue *value);
+
+void Osioki_UpdateMode1(OsiokiScreen *screen)
+{
+    struct {
+        OsiokiValue next;
+        OsiokiScreen *owner;
+    } local;
+    local.owner = screen;
+    int ready = Layout_IsMotionStop(&screen->layout230);
+    OsiokiScreen *owner = local.owner;
+    if (ready) {
+        int second = owner->property.current.fields.second;
+        int first = owner->property.current.fields.first;
+        local.next.fields.first = first;
+        unsigned char kind = owner->property.current.kind;
+        local.next.fields.second = second;
+        local.next.kind = kind;
+        local.next.enabled = 1;
+        Osioki_SetParam(&owner->property, &local.next);
+    }
+}

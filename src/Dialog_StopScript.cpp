@@ -5,7 +5,7 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088740EC(s32);
+s32 PopupDialog_IsOpen(s32);
 s32 FieldDialog_Get();
 
 s32 Dialog_StopScript(void) {
@@ -15,7 +15,7 @@ s32 Dialog_StopScript(void) {
     temp_v0 = FieldDialog_Get();
     var_v0 = 0;
     if (temp_v0 != 0) {
-        var_v0 = func_088740EC(temp_v0 + 0x50);
+        var_v0 = PopupDialog_IsOpen(temp_v0 + 0x50);
     }
     return var_v0;
 }

@@ -3,7 +3,7 @@ typedef struct { char pad[0x48]; int current, pending, f50, f54, visible, f5C, f
 extern const char *D_08A29214[1];
 extern const char D_089BB858[1];
 extern int sprintf(char *, const char *, ...);
-extern void func_08893FE4(int);
+extern void LoadScreen_SetMode(int);
 void Tutorial_LoadPack(Tutorial *s, int id)
 {
     char path[256];
@@ -19,5 +19,5 @@ void Tutorial_LoadPack(Tutorial *s, int id)
     s->f60 = 0;
     s->f64 = missing;
     if (s->current != 0x1F)
-        func_08893FE4(1);
+        LoadScreen_SetMode(1);
 }

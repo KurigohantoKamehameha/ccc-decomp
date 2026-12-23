@@ -3,14 +3,14 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
-int func_0887A15C();
+int Gallery_GetEntry();
 
 undefined4 func_0887A35C(void)
 
 {
   int iVar1;
 
-  iVar1 = func_0887A15C();
+  iVar1 = Gallery_GetEntry();
   if (((iVar1 == 0) || (*(int *)(iVar1 + 8) == 0)) ||
      (*(int *)(*(int *)(iVar1 + 8) + 4) != 0x2ee002b)) {
     return 0;

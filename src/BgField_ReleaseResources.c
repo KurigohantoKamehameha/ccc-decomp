@@ -9,8 +9,8 @@ extern char D_08A1FE24[1], D_08A1FE34[1], D_08A1FE48[1], D_08A1FE4C[1], D_08A1FE
 char *Path_GetExt(char *name);
 char *strstr(const char *s, const char *t);
 int strcmp(const char *a, const char *b);
-int func_08872770(char *name);
-int func_08872A98(char *name);
+int FieldTex_FindId(char *name);
+int FieldModel_FindIdByPath(char *name);
 void BgField_ReleaseResources(int *path)
 {
     FieldDirectory d;
@@ -24,11 +24,11 @@ void BgField_ReleaseResources(int *path)
             if (strcmp(ext, D_08A1FE48) == 0) {
                 Actor_FindByName(D_08A1FE4C);
             } else if (strcmp(ext, D_08A1FE54) == 0 && strstr(name, D_08A1FE24) != 0) {
-                id = func_08872770(name);
+                id = FieldTex_FindId(name);
                 if (id >= 0)
                     TexBank_Free(id);
             } else if (strcmp(ext, D_08A1FE54) == 0 && strstr(name, D_08A1FE34) != 0) {
-                id = func_08872A98(name);
+                id = FieldModel_FindIdByPath(name);
                 if (id >= 0)
                     TexBank_Free(id);
             }

@@ -1,11 +1,11 @@
 #include "game/menu_icons.h"
 
-extern int func_0887BDEC(void *, int, int);
+extern int InfoMatrix_CheckRule(void *, int, int);
 
 int InfoMatrixEx_GetResourceId(IconMenu *menu, int index)
 {
-    int first = func_0887BDEC(menu->records, 4, index);
-    int second = func_0887BDEC(menu->records, 5, index);
+    int first = InfoMatrix_CheckRule(menu->records, 4, index);
+    int second = InfoMatrix_CheckRule(menu->records, 5, index);
     int image = 0x13D0019;
     if (first || second) {
         switch (index) {

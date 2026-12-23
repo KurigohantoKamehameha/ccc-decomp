@@ -1,6 +1,0 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-#include "game/layout.h"
-struct O { char p[0x50]; Layout f50; char padB0[0xA40]; int fAF0; };
-extern int D_08A28898;
-void func_08875DBC(struct O *o){ if (o->fAF0 == 0) Layout_SetPartNamed(&o->f50, D_08A28898, 0x1320008); else if (o->fAF0 == 1) Layout_SetPartNamed(&o->f50, D_08A28898, 0x1320009); }

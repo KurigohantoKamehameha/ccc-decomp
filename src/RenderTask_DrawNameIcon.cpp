@@ -11,7 +11,7 @@ extern int D_08A2A388;
 extern int D_08A2A37C[1];
 extern int g_NamePlateLayer;
 LayoutRes *LayoutRes_Get(int, int);
-void *func_0888E758(void);
+void *SkillIcon_Get(void);
 void func_0888E7AC(void *);
 int NamePlate_FindIconId(const char *);
 void Surface_CtorWithImage(Sprite *, Vec2W *, int, int, int, int);
@@ -29,7 +29,7 @@ int RenderTask_DrawNameIcon(LayoutRes *res, Slot *s) {
         Part *p = &LayoutRes_Get(0x20, 1)->parts[s->iconPart];
         if (!p->c[3]) return r;
         {
-            void *q = func_0888E758();
+            void *q = SkillIcon_Get();
             if (q) func_0888E7AC(q);
             int id = NamePlate_FindIconId(name);
             if (id != -1) D_08A2A388 = id;

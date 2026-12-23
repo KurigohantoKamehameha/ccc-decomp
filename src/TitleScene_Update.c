@@ -1,15 +1,15 @@
 #include "game/funcs.h"
 #include "game/scenes.h"
-extern int func_08889600(void);
-extern void func_088895B8(void);
+extern int Logo_IsDone(void);
+extern void Logo_Close(void);
 extern void Title_LoadAssets(void);
-extern int func_088B4BF4(void);
-extern void func_088B4A94(void);
-extern int func_088B4C18(void);
-extern void func_0888DACC(void);
+extern int Title_IsDone(void);
+extern void Title_Close(void);
+extern int Title_GetResult(void);
+extern void ModeSelect_Open(void);
 extern int GameFlow_Get(void);
 extern void GameFlow_RequestNext(int);
-extern int func_0888DB0C(void);
+extern int ModeSelect_IsOpen(void);
 extern void TitleAdvice_Open(void);
 extern int TitleAdvice_IsOpen(void);
 void TitleScene_Update(TitleScene *b)
@@ -20,8 +20,8 @@ void TitleScene_Update(TitleScene *b)
         b->step++;
         break;
     case 1:
-        if (func_08889600()) {
-            func_088895B8();
+        if (Logo_IsDone()) {
+            Logo_Close();
             b->step++;
         }
         break;
@@ -30,11 +30,11 @@ void TitleScene_Update(TitleScene *b)
         b->step++;
         break;
     case 3:
-        if (func_088B4BF4()) {
-            func_088B4A94();
-            if (!func_088B4C18()) {
+        if (Title_IsDone()) {
+            Title_Close();
+            if (!Title_GetResult()) {
                 b->step++;
-                func_0888DACC();
+                ModeSelect_Open();
             } else {
                 GameFlow_RequestNext(GameFlow_Get());
                 b->step = -1;
@@ -42,7 +42,7 @@ void TitleScene_Update(TitleScene *b)
         }
         break;
     case 4:
-        if (!func_0888DB0C()) {
+        if (!ModeSelect_IsOpen()) {
             TitleAdvice_Open();
             b->step++;
         }

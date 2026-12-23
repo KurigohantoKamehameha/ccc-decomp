@@ -19,12 +19,12 @@ extern "C" {
     void Mob_SetPartImage(void *, int, int, int);
     void DayResult_SetCharaFaces(DayResult *);
     void DayResult_SetNumberDigits(DayResult *);
-    Sel func_088A3E14(void);
+    Sel SgList_GetCurrent(void);
     int LayoutMob_FindPart(Mob *, const char *);
     void Layout_SetMobPartImage(Mob **, int, int);
-    void func_088A3D44(void *, int);
+    void SgEntry_Dtor(void *, int);
 }
-inline Sel::~Sel() { func_088A3D44(this, 2); }
+inline Sel::~Sel() { SgEntry_Dtor(this, 2); }
 inline void Set(DayResult *o, const char *n, int v) { Layout_SetMobPartImage(((Mob * *)&o->mob), LayoutMob_FindPart(((Mob *)o->mob), n), v); }
 extern "C" void DayResult_SetupMob(DayResult *o)
 {
@@ -45,7 +45,7 @@ extern "C" void DayResult_SetupMob(DayResult *o)
     }
     DayResult_SetCharaFaces(o);
     DayResult_SetNumberDigits(o);
-    Sel s = func_088A3E14();
+    Sel s = SgList_GetCurrent();
     int a = -1, b = -1, c = -1, d = -1;
     switch (s.f8) {
         case -1: a = 0x11B0001;

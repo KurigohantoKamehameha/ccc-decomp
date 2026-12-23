@@ -28,8 +28,8 @@ extern LocalSave g_Save;
 int sprintf(char *, const char *, ...);
 extern const char D_089B2044[1], D_089B16C0[1], D_089B204C[1];
 void Text_Draw(float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
-int func_08872D34(void);
-int func_08872CF8(void);
+int CharaAssets_GetPlayerImage(void);
+int CharaAssets_GetPartnerImage(void);
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
 void Layout_ShowPart(Layout *, int, bool);
@@ -72,13 +72,13 @@ extern "C" void BattleHud_DrawResult(BattleHudView *s)
     char name[0x100];
     sprintf(name, D_089B2044, g_Save.f88, g_Save.f94);
     Text_Draw(p.x - 8.0f, p.y, 1.0f, 1.0f, 15, 15, name, 0, (c.a << 24) | 0xFFFFFF, 0, 0x200000, 0, 13, 0, 0);
-    int r = func_08872D34();
+    int r = CharaAssets_GetPlayerImage();
     if (r != -1) {
         Layout_SetPartNamed(l, D_08A285FC[0], r);
         if (s->f85C == 3) { Layout_SetPartNamed(l, D_08A285FC[1], r); Layout_ShowPartNamed(l, D_08A285FC[1], true); }
         else Layout_ShowPartNamed(l, D_08A285FC[1], false);
     } else Layout_ShowPartNamed(l, D_08A285FC[1], false);
-    r = func_08872CF8();
+    r = CharaAssets_GetPartnerImage();
     if (r != -1) {
         Layout_SetPartNamed(l, D_08A285FC[2], r);
         if (s->f85C == 3) { Layout_SetPartNamed(l, D_08A285FC[3], r); Layout_ShowPartNamed(l, D_08A285FC[3], true); }

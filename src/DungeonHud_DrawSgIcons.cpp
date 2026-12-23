@@ -6,17 +6,17 @@ struct R { int a, n, c; unsigned char ok, busy, x, y; };
 struct Obj { char pad00[0x48]; void *f48; char pad4C[0x14]; Surf items[3]; };
 extern "C" {
 extern const char *D_08A29414;
-R func_088A3E14(void);
-void func_088A3D44(R *, int);
+R SgList_GetCurrent(void);
+void SgEntry_Dtor(R *, int);
 void LayoutMob_GetPartPosNamed(void *, const char *, Pos *);
 Color LayoutMob_GetPartColorNamed(void *, const char *);
 void Surface_SetResource(Surf *, int);
 }
 extern "C" void DungeonHud_DrawSgIcons(Obj *o) {
     R s;
-    s = func_088A3E14();
-    if (!s.ok) { func_088A3D44(&s, 2); return; }
-    if (s.busy) { func_088A3D44(&s, 2); return; }
+    s = SgList_GetCurrent();
+    if (!s.ok) { SgEntry_Dtor(&s, 2); return; }
+    if (s.busy) { SgEntry_Dtor(&s, 2); return; }
     int n = s.n;
     Pos p(0.0f, 0.0f);
     LayoutMob_GetPartPosNamed(o->f48, D_08A29414, &p);
@@ -28,5 +28,5 @@ extern "C" void DungeonHud_DrawSgIcons(Obj *o) {
         o->items[i].SetPos(p); o->items[i].SetColor(c.word); o->items[i].v1();
         p.x += 13.0f;
     }
-    func_088A3D44(&s, 2);
+    SgEntry_Dtor(&s, 2);
 }

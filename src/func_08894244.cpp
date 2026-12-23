@@ -1,5 +1,0 @@
-#include "game/funcs.h"
-struct T { char b[0x1]; };
-extern "C" struct T *D_08A28C80;
-extern "C" void func_08894708(struct T *);
-extern "C" bool func_08894244(void){ if (!D_08A28C80) { struct T *r = 0; struct T *p = (struct T *)Mem_New(0x1); if (p) { func_08894708(p); r = p; } D_08A28C80 = r; } return D_08A28C80 != 0; }

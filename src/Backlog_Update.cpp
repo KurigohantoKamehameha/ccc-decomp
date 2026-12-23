@@ -6,7 +6,7 @@ struct It { unsigned flags; char p[387]; unsigned char f187; char q[88]; };
 struct Btn { int held; int pressed; };
 struct Pad { int f0, f4; Btn btn[12]; };
 
-extern "C" { extern Pad g_Pad; extern int g_GameState; extern void *g_Sound; int Field_HasFlag(int); void Field_ClearFlag(int); void func_0896C324(unsigned char); int Mob_Play(Mob *, int, int, int); unsigned char Pad_IsFastRepeat(Pad *, int); void func_0889CCBC(void *, int); void func_0889CCF4(void *, int); void func_0889CC00(void *); void func_0889CD60(void *, unsigned char); void Mob_Update(Mob *); void Mob_UpdateParts(MobLayout *, int, int, int); void EffectSystem_SetPaused(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); }
+extern "C" { extern Pad g_Pad; extern int g_GameState; extern void *g_Sound; int Field_HasFlag(int); void Field_ClearFlag(int); void func_0896C324(unsigned char); int Mob_Play(Mob *, int, int, int); unsigned char Pad_IsFastRepeat(Pad *, int); void ScrollBar_ScrollUp(void *, int); void ScrollBar_ScrollDown(void *, int); void ScrollBar_Update(void *); void ScrollBar_SetAlpha(void *, unsigned char); void Mob_Update(Mob *); void Mob_UpdateParts(MobLayout *, int, int, int); void EffectSystem_SetPaused(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); }
 inline void PlaySe(int id, bool b, int c, int d, int e) { Sound_PlaySeIndex(g_Sound, id, b, c, d, e); }
 inline unsigned char Released(Pad *pad, int i) { return pad->btn[i].pressed == 0; }
 extern "C" void Backlog_Update(Backlog *s)
@@ -55,8 +55,8 @@ extern "C" void Backlog_Update(Backlog *s)
                 if (s->scrollMax > 9.0f) ((It *)((MobLayout *)((Mob *)s->mob)->layout)->parts)[5].flags &= ~4;
             }
             if ((float)old != s->scrollOffset) {
-                if (dir < 0) func_0889CCBC(s->bar, 1);
-                else func_0889CCF4(s->bar, 1);
+                if (dir < 0) ScrollBar_ScrollUp(s->bar, 1);
+                else ScrollBar_ScrollDown(s->bar, 1);
                 PlaySe(2, 1, 0, 0x7F, 0x40);
             }
         }
@@ -74,7 +74,7 @@ extern "C" void Backlog_Update(Backlog *s)
     }
     Mob_Update((Mob *)s->mob);
     Mob_UpdateParts(((MobLayout *)((Mob *)s->mob)->layout), 0, 0, 0);
-    func_0889CC00(s->bar);
+    ScrollBar_Update(s->bar);
     It *it = &((It *)((MobLayout *)((Mob *)s->mob)->layout)->parts)[3];
-    if (it) func_0889CD60(s->bar, it->f187);
+    if (it) ScrollBar_SetAlpha(s->bar, it->f187);
 }

@@ -16,16 +16,16 @@ struct Obj {
     int fA4;
 };
 extern int D_08A294C4;
-int func_088A2AE0(Obj *);
-int func_088A2B1C(void);
+int SgPack_IsLoaded(Obj *);
+int SgPack_GetImage(void);
 void LayoutMob_GetPartPosNamed(Mob *, int, Vec2W *);
 Color LayoutMob_GetPartColorNamed(Mob *, int);
 void Surface_Draw(Inner *);
 void Mob_Draw(void *, int, float, float);
 void DayResult_DrawStats(Obj *);
 void DayResult_Draw(Obj *o) {
-    if (func_088A2AE0(o)) {
-        Surface_SetResource(&o->f50, func_088A2B1C());
+    if (SgPack_IsLoaded(o)) {
+        Surface_SetResource(&o->f50, SgPack_GetImage());
         Vec2W v;
         LayoutMob_GetPartPosNamed(o->f48, D_08A294C4, &v);
         v.x -= 136.0f;

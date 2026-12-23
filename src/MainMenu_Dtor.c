@@ -1,6 +1,6 @@
 #include "game/layout.h"
 
-extern void MainMenuState_Dtor(void *,int),FileBuf_Dtor(void *,int),func_08878D38(void *,int),Surface_Dtor(void *,int),Layout_Delete(void *,int),LayoutSet_Dtor(void *,int),Mem_Free(void *);
+extern void MainMenuState_Dtor(void *,int),FileBuf_Dtor(void *,int),Gauge_Dtor(void *,int),Surface_Dtor(void *,int),Layout_Delete(void *,int),LayoutSet_Dtor(void *,int),Mem_Free(void *);
 extern void __vec_delete(void *,int,int,void (*)(void *,int),int,int);
 void MainMenu_Dtor(char *s,int flags)
 {
@@ -9,7 +9,7 @@ void MainMenu_Dtor(char *s,int flags)
         Layout *base=s+0x120;
         if(base) {
             FileBuf_Dtor(s+0x480,2);
-            __vec_delete(s+0x3C0,3,0x40,func_08878D38,0,0);
+            __vec_delete(s+0x3C0,3,0x40,Gauge_Dtor,0,0);
             Surface_Dtor(s+0x370,2);Surface_Dtor(s+0x320,2);Surface_Dtor(s+0x2D0,2);
             __vec_delete(s+0x1E0,3,0x50,Surface_Dtor,0,0);
             Layout_Delete((Layout *)(s+0x180),2);Layout_Delete(base,2);

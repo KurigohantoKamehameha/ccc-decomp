@@ -1,0 +1,6 @@
+#include "game/layout.h"
+
+struct O { char p[0x44]; void *vt; char q[0x50 - 0x48]; Layout f50; Layout fB0; char f110[0x320]; char f430[0x320]; char f750[0xA0]; Layout f7F0; char f850[0xC]; char f85C[0x18]; char f874[0x1C]; int f890; int f894; char r[0x8B8 - 0x898]; int f8B8; };
+extern char D_08A2C8F8[1], D_089B8640[1], Surface_Ctor[]; extern void *g_TaskList;
+void List_Init(struct O *, int); void Layout_Init(Layout *); void __vec_new(void *, int, int, void *); void Layout_Ctor(Layout *); void FileBuf_Ctor(void *); void OptionMenuState_Ctor(void *); void OptionConfig_Ctor(void *); void List_PushBack(void *, struct O *); void Task_SetPriority(struct O *, int); void OptionMenu_SetState(void *, char *, void *);
+struct O *OptionMenu_Ctor(struct O *o, int k){ List_Init(o, 0); o->vt = D_08A2C8F8; Layout_Init(&o->f50); Layout_Init(&o->fB0); __vec_new(o->f110, 10, 0x50, Surface_Ctor); __vec_new(o->f430, 10, 0x50, Surface_Ctor); __vec_new(o->f750, 2, 0x50, Surface_Ctor); Layout_Ctor(&o->f7F0); FileBuf_Ctor(o->f850); OptionMenuState_Ctor(o->f85C); OptionConfig_Ctor(o->f874); o->f890 = 0; o->f894 = 0; o->f8B8 = k; List_PushBack(g_TaskList, o); Task_SetPriority(o, 7); OptionMenu_SetState(o->f85C, D_089B8640, 0); return o; }

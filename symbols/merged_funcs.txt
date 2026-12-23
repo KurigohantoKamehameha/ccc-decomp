@@ -7,14 +7,14 @@ func_08986900: func_08986A50 func_08986A80 func_08986B44 func_08986B84 func_0898
 func_08995ED0: func_08995FF0 func_08996044
 func_08996750: func_08996798 func_089967B0
 func_0899829C: func_0899835C
-func_088975E0: func_08897610 func_08897618 func_08897620 func_08897628 func_08897630 func_08897638 func_08897640
+Progress_GetInMotion: func_08897610 func_08897618 func_08897620 func_08897628 func_08897630 func_08897638 func_08897640
 ScriptContext_GetVarPtr: func_08808244 func_08808254 func_08808264 func_08808274 func_08808284 func_08808294 func_088082A4 func_088082B4 func_088082C4 func_088082D4 func_088082E4 func_088082F4 func_08808308 func_0880831C func_08808330
 InfoMatrixEx_IsMotionStop: func_08885784 func_0888579C func_088857B4 func_088857CC func_088857E4
 # Unreachable 'b .; nop' tails that splat split into their own 8-byte function.
 BattleEffect_Dtor: func_0883D0FC
 BattleUnit_Dtor: func_088408DC
 BattleUnit_PlayActionVoice: func_0884954C
-func_0887B7A4: func_0887B7F0
+IfModel_Close: func_0887B7F0
 MyRoom_Unload: func_088CDEE4
 EventRes_ReleaseAll: func_088DAA60
 EventRes_ReleaseById: func_088DAF94
@@ -27,4 +27,4 @@ GameOver_Destroy: func_0896B9F0
 LoadWait_Destroy: func_0896BD08
 DemoScene_Destroy: func_0896BF40
 CharaAnimPaks_Release: func_0880F784
-func_088942AC: func_088942E4
+Number_Delete: Number_Trap

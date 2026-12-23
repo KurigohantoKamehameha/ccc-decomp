@@ -1,0 +1,74 @@
+#include "game/layout.h"
+
+extern "C" {
+#include "game/pad.h"
+struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; char q[0x34]; float f2F0, f2F4; char r[0x18]; int f310; char t[0x1C]; int f330, f334, f338, f33C; char f340; bool f341; };
+extern const char D_089B7FB8[1], D_089B7FD0[1], D_089B7FA8[1];
+int NameEntry_IsPrevState(void *, const char *); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); int NameEntry_UpdateCursor(S *); int MenuInput_IsCirclePressed(int);
+char *NameEntry_GetTableChar(S *, int); void NameEntry_WriteNickChar(S *, char *); void NameEntry_DeleteNickChar(S *); void NameEntry_MoveNickCursorRight(S *); void NameEntry_MoveNickCursorLeft(S *); int NameEntry_UpdateButtons(S *, int, int); char *NameEntry_GetPressedKanji(S *);
+inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
+inline bool Edit(S *s)
+{
+    if (Hit(11) == true) { NameEntry_DeleteNickChar(s); return true; }
+    if (Hit(7) == true) { NameEntry_MoveNickCursorRight(s); return true; }
+    if (Hit(6) == true) { NameEntry_MoveNickCursorLeft(s); return true; }
+    { int k = NameEntry_UpdateButtons(s, 1, 3); if (k) {
+        if (k > 0) {
+            if (s->f334 < 0) { NameEntry_SetPhase(s->seq, 4); }
+            else { Layout_PlayMotion(&s->lay, 12, 1, 0); NameEntry_SetPhase(s->seq, 5); }
+        } else { Layout_PlayMotion(&s->lay, 14, 1, 1); NameEntry_SetPhase(s->seq, 3); } return true; } return false; }
+}
+void NameEntry_UpdateNick(S *s)
+{
+    int estate = s->state;
+    switch (estate) {
+    case 0:
+        if (NameEntry_IsPrevState(s->seq, D_089B7FB8) == 1 || NameEntry_IsPrevState(s->seq, D_089B7FD0) == 1) {
+            NameEntry_SetPhase(s->seq, 2);
+        } else {
+            Layout_PlayMotion(&s->lay, 14, 1, 0);
+            NameEntry_SetPhase(s->seq, 1);
+        }
+        break;
+    case 1:
+        if (Layout_IsMotionStop(&s->lay) == 1)
+            NameEntry_SetPhase(s->seq, 2);
+        break;
+    case 2:
+        if (NameEntry_UpdateCursor(s))
+            break;
+        if (s->f33C != 3) {
+            if (MenuInput_IsCirclePressed(-1) && s->f310) {
+                NameEntry_WriteNickChar(s, NameEntry_GetTableChar(s, s->f33C));
+            } else {
+                Edit(s);
+            }
+        } else {
+            char *t = NameEntry_GetPressedKanji(s);
+            if (t) {
+                NameEntry_WriteNickChar(s, t);
+            } else {
+                Edit(s);
+            }
+        }
+        break;
+    case 3:
+        if (Layout_IsMotionStop(&s->lay) == 1)
+            NameEntry_SetState(s->seq, D_089B7FA8, 0);
+        break;
+    case 4:
+        NameEntry_SetState(s->seq, D_089B7FB8, 0);
+        break;
+    case 5:
+        if (Layout_IsMotionStop(&s->lay) == 1)
+            NameEntry_SetState(s->seq, D_089B7FD0, 0);
+        break;
+    }
+    int n = s->f330;
+    if (n >= 4)
+        n = 3;
+    s->f2F0 = n * 18.0f;
+    s->f2F4 = 0.0f;
+    s->f341 = (estate >= 0) & (estate < 5);
+}
+}

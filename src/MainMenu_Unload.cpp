@@ -9,15 +9,15 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK func_08872BF0();
+M2C_UNK CharaAssets_Delete();
 M2C_UNK MainMenu_Release(M2C_UNK *);
 M2C_UNK MainMenuPacks_Delete();
-M2C_UNK func_088A2A14();
+M2C_UNK SgPack_Delete();
 extern M2C_UNK D_08B65000;
 
 void MainMenu_Unload(void) {
-    func_088A2A14();
-    func_08872BF0();
+    SgPack_Delete();
+    CharaAssets_Delete();
     MainMenuPacks_Delete();
     MainMenu_Release(&D_08B65000);
     ResTable_Remove(0x40B);

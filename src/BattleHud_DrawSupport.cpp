@@ -30,9 +30,9 @@ int BattleHud_CountSupport(int);
 void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, const char *, int, int, int, int, int, int, int, int);
 void Layout_SetPartAlpha(void *, int, LocalColor);
 void MenuIndicator_Draw(void *);
-void func_0889CD60(void *, int);
-void func_0889CD2C(void *, const P2 *);
-void func_0889CC08(void *);
+void ScrollBar_SetAlpha(void *, int);
+void ScrollBar_SetPos(void *, const P2 *);
+void ScrollBar_Draw(void *);
 void Layout_Draw(void *);
 }
 struct Ind { char p[0x24]; int n; char q[0x18]; P2 pos; char r[0x10];
@@ -138,11 +138,11 @@ extern "C" void BattleHud_DrawSupport(S *s)
         P3 w(0.0f, 0.0f, 0.0f);
         LocalColor d;
         Layout_ReadPartPosColor(s->l60, 4, &w, &d);
-        func_0889CD60(s->f980, d.a);
+        ScrollBar_SetAlpha(s->f980, d.a);
         P2 q(0.0f, 0.0f);
         Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1DBC), &q);
-        func_0889CD2C(s->f980, &q);
-        func_0889CC08(s->f980);
+        ScrollBar_SetPos(s->f980, &q);
+        ScrollBar_Draw(s->f980);
     }
     Layout_Draw(s->l60);
 }

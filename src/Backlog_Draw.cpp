@@ -15,9 +15,9 @@ int Text_Parse(char *, int, int, int, int, int *, int *, int, int, int *, int);
 char *TextBuf_Reserve(int);
 void Text_Expand(char *, char *, int);
 void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, char *, int, unsigned int, int, int, int, int, int, int);
-void func_0889CDD4(Bar *, int);
-void func_0889CDDC(Bar *, int);
-void func_0889CC08(Bar *);
+void ScrollBar_SetLayer(Bar *, int);
+void ScrollBar_SetPriority(Bar *, int);
+void ScrollBar_Draw(Bar *);
 }
 extern "C"
 void Backlog_Draw(Backlog *o)
@@ -87,9 +87,9 @@ void Backlog_Draw(Backlog *o)
             rect.w = 480;
             rect.h = 272;
             GfxCmd_PushScissor(&rect, layer, pri, 0.0f, 0.0f);
-            func_0889CDD4(&o->bar, layer);
-            func_0889CDDC(&o->bar, pri);
+            ScrollBar_SetLayer(&o->bar, layer);
+            ScrollBar_SetPriority(&o->bar, pri);
         }
-        func_0889CC08(&o->bar);
+        ScrollBar_Draw(&o->bar);
     }
 }

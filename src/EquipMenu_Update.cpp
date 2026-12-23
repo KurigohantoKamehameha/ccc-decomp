@@ -1,0 +1,114 @@
+#include "game/layout.h"
+
+struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
+union Color { struct { unsigned char r, g, b, a; }; int v; };
+inline int Pack(int r, int g, int b, int a) { return (a << 24) | (r << 16) | (g << 8) | b; }
+struct Surface { P2 pos; char p[0x10]; Color col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
+    void SetAlpha(const Color &c) { int v = col.v; col.v = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
+    void SetA(int a) { col.v = Pack((col.v >> 16) & 0xFF, (col.v >> 8) & 0xFF, col.v & 0xFF, a); }
+    void SetIf(int on, const Color &c) { int v = col.v; int r = ((v >> 16) & 0xFF) << 16, g = ((v >> 8) & 0xFF) << 8, b = v & 0xFF; if (on) { int a = ((c.v >> 24) & 0xFF) << 24; a |= r; a |= g; a |= b; col.v = a; } else { int a = 0; a |= r; a |= g; a |= b; col.v = a; } }
+    void SetIf2(bool on, const Color &c) { int v = col.v; int a = 0; if (on) a = (c.v >> 24) & 0xFF; col.v = (a << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
+    void SetB(int c) { int v = col.v; int a = ((c >> 24) & 0xFF) << 24; a |= ((v >> 16) & 0xFF) << 16; a |= ((v >> 8) & 0xFF) << 8; a |= v & 0xFF; col.v = a; }
+    void SetC(Color c) { int v = col.v; int a = ((c.v >> 24) & 0xFF) << 24; a |= ((v >> 16) & 0xFF) << 16; a |= ((v >> 8) & 0xFF) << 8; a |= v & 0xFF; col.v = a; }
+    void D1(const Color &c) { int a = (c.v >> 24) & 0xFF; int v = col.v; col.v = (a << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
+    void D2(Color c) { int v = col.v; col.v = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
+    void D3(int c) { int v = col.v; col.v = (((c >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
+    void D4(int a) { int v = col.v; int r = ((a & 0xFF) << 24); r |= ((v >> 16) & 0xFF) << 16; r |= ((v >> 8) & 0xFF) << 8; r |= v & 0xFF; col.v = r; }
+    void D5(int a) { col.v = ((a & 0xFF) << 24) | (((col.v >> 16) & 0xFF) << 16) | (((col.v >> 8) & 0xFF) << 8) | (col.v & 0xFF); }
+    void D6(const Color &c) { D4(c.v >> 24); }
+    void D7(const Color &c) { D5(c.v >> 24); }
+    void D8(const Color &c) { int v = col.v; Color t = c; col.v = (((t.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
+    void SetAlphaI(int a) { int v = col.v; col.v = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); } };
+struct Slot { char p[0xBC]; };
+struct Cur { int f0, f4, f8, fC, f10; };
+struct S { char p[0x50]; char l50[0x60]; Surface surf[25]; char l880[0x6C]; char f8EC[0x14]; Cur cur; char q[0x1C]; char f930[0x90]; char f9C0[0x140]; bool fB00; };
+extern "C" {
+void EquipMenu_CallState(void *, S *);
+int EquipMenu_IsSecondListSelected(S *);
+extern const char *D_08A28864, *D_08A28868, *D_08A28860, *D_08A2886C, *D_08A28844, *D_08A28848, *D_08A2884C, *D_08A2885C, *D_08A2889C, *D_08A28858;
+void Layout_SetPartOffsetNamed(void *, const char *, P2 *);
+void Layout_Update(void *);
+void MenuIndicator_Update(void *);
+void PopupDialog_Update(void *);
+int Equip_ListOwned(Slot *, int, int);
+int Layout_FindPart(void *, const char *);
+void Layout_GetPartPos(void *, int, P2 *);
+Color Layout_GetPartColorNamed(void *, const char *);
+int Equip_GetSlot0(void);
+int Equip_GetSlot1(void);
+void ScrollBar_SetPos(void *, P2 *);
+void EquipMenu_Close(void);
+}
+extern "C" void EquipMenu_Update(S *s)
+{
+    EquipMenu_CallState(s->f8EC, s);
+    Cur *cur = &s->cur;
+    Slot slots[5];
+    if (!EquipMenu_IsSecondListSelected(s)) {
+        P2 p(0.0f, cur->f10 * 23.0f);
+        Layout_SetPartOffsetNamed(s->l50, D_08A28864, &p);
+        Layout_SetPartOffsetNamed(s->l50, D_08A28868, &p);
+    } else {
+        P2 p(0.0f, (float)cur->f4 * 21.0f);
+        Layout_SetPartOffsetNamed(s->l50, D_08A28860, &p);
+        Layout_SetPartOffsetNamed(s->l50, D_08A2886C, &p);
+    }
+    Layout_Update(s->l50);
+    MenuIndicator_Update(s->l880);
+    PopupDialog_Update(s->f9C0);
+    Equip_ListOwned(slots, 5, cur->f0);
+    {
+        P2 p(0.0f, 0.0f);
+        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28844), &p);
+        s->surf[5].pos = p;
+        s->surf[7].pos = p;
+        Color c = Layout_GetPartColorNamed(s->l50, D_08A28844);
+        s->surf[5].SetAlpha(c);
+        s->surf[7].SetIf(Equip_GetSlot0(), c);
+    }
+    {
+        P2 p(0.0f, 0.0f);
+        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28848), &p);
+        s->surf[6].pos = p;
+        s->surf[8].pos = p;
+        Color c = Layout_GetPartColorNamed(s->l50, D_08A28848);
+        s->surf[6].SetAlpha(c);
+        s->surf[8].SetIf(Equip_GetSlot1(), c);
+    }
+    {
+        P2 p(0.0f, 0.0f);
+        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A2884C), &p);
+        s->surf[9].pos = p;
+        Color c = Layout_GetPartColorNamed(s->l50, D_08A2884C);
+        s->surf[9].SetAlpha(c);
+        P2 q(p.x, p.y + 20.0f);
+        s->surf[10].pos = q;
+        Color d = c;
+        s->surf[10].SetAlpha(d);
+    }
+    {
+        Color c = Layout_GetPartColorNamed(s->l50, D_08A2885C);
+        s->surf[23].SetB(c.v);
+        s->surf[24].D5(c.v >> 24);
+        P2 p(0.0f, 0.0f);
+        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A2885C), &p);
+        s->surf[23].pos = p;
+        p.y += 23.0f;
+        s->surf[24].pos = p;
+    }
+    {
+        Color c = Layout_GetPartColorNamed(s->l50, D_08A2889C);
+        int i = 0;
+        while (i <= 4) {
+            s->surf[i].SetAlpha(c);
+            i++;
+        }
+    }
+    {
+        P2 p(0.0f, 0.0f);
+        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28858), &p);
+        ScrollBar_SetPos(s->f930, &p);
+    }
+    if (s->fB00 == 1)
+        EquipMenu_Close();
+}
