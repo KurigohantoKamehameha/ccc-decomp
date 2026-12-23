@@ -1,12 +1,13 @@
 #include "game/vec.h"
 #include "game/model.h"
+#include "game/model_data.h"
 struct __attribute__((aligned(16))) M2 { float m[2][2]; };
 union Color { int rgba; struct { unsigned char r, g, b, a; }; };
 struct Tween { int mode, time, dur, fC; Vec2WA cur, from, to, step; float afrom, ato, astep, acur; };
 struct ColorTween { int mode, time, dur; Color cur, from, to, step; };
 struct Anim { char pad0[0x10]; Tween move; Vec2 pos; char pad78[8]; ColorTween color; };
 struct Slot { int f0, f4; Anim *anim; int fC; };
-struct Mdl { char pad0[0x10]; int numMats; };
+
 
 extern "C" {
 Vec2WA func_089986A8(const Vec2WA *, const Vec2WA *);
@@ -30,7 +31,7 @@ inline Vec2WA &operator+=(Vec2WA &a, const Vec2WA &b) { a = Add(a, b); return a;
 #define WRAPF(v, lo, hi) if (v <= lo) v += hi - lo; if (v > hi) v += lo - hi;
 void Model_UpdateMaterialTweens(Model *o) {
     if (!(o->flags & 0x400)) return;
-    for (int i = 0; i < ((Mdl *)o->data)->numMats; i++) {
+    for (int i = 0; i < ((ModelData *)o->data)->shapeCount; i++) {
         Anim *anim = ((Slot *)o->materials)[i].anim;
         if (!anim) continue;
         Tween *tw = &anim->move;

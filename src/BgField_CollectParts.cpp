@@ -1,6 +1,5 @@
 #include "game/vec.h"
-
-struct Grid { char p[0x24]; short w, h; float ox, oz; };
+#include "game/dungeon_map.h"
 struct Cell { int n; int idx[6]; };
 struct GS { int f0, flags; };
 extern "C" { extern GS g_GameState; }
@@ -12,7 +11,7 @@ struct Ref { Vec3WA pos; int f10; float f14; int f18, f1C, idx, f24; };
 struct Ent { int f0; char on, f5; char p[2]; float a; char q[0xC]; Ref *ref; void Set(char v) { on = v; } };
 inline Ent *Use(Ent *t, int i, char v) { t[i].on = v; return &t[i]; }
 struct Obj { int f0; char p[0x494]; int f498; };
-struct Map { Obj **objs; Grid *grid; void *res; int fC, f10; Ent *ents; int f18, f1C; Cell *cells; };
+struct Map { Obj **objs; DungeonMapGrid *grid; void *res; int fC, f10; Ent *ents; int f18, f1C; Cell *cells; };
 struct Fld { int f0, flags, f8; Map *map; };
 struct __attribute__((aligned(16))) A { int v[140]; A() { Model_Ctor(this); } ~A() { Model_Unload(this); Model_Dtor(this, 2); } };
 struct E1 { Obj *a; int b, c; float d, e; int p14[3]; Vec3WA pos; E1() { a = 0; b = -1; c = 0; d = 0.0f; e = 0.0f; Vec3WA z; z.z = z.y = z.x = 0.0f; pos.x = z.x; pos.y = z.y; pos.z = z.z; } };
@@ -24,13 +23,13 @@ extern "C" void BgField_CollectParts(Fld *o, Vec3WA *pos, float size)
     Vec3WA t;
     Vec3WA *pt = &t;
     if ((g_GameState.flags & 0x40) && !(o->flags & 2) && o->map) {
-        Grid *g = o->map->grid;
+        DungeonMapGrid *g = o->map->grid;
         if (!g) return;
-        float ox = g->ox, oz = g->oz;
+        float ox = g->originX, oz = g->originZ;
         int cx = (int)((pos->x - ox) / size);
         int cz = (int)((pos->z - oz) / size);
-        int w = g->w;
-        int h = g->h;
+        int w = g->width;
+        int h = g->height;
         int r = 8;
         int x0, x1, z0, z1;
         int big = Field_HasFlag(0x80000);

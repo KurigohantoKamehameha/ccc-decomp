@@ -1,0 +1,27 @@
+#ifndef GAME_BG_FIELD_MODEL_H
+#define GAME_BG_FIELD_MODEL_H
+
+#include "game/vec.h"
+
+#include "game/model.h"
+
+typedef struct BgFieldModel {
+    unsigned int flags;
+    char pad4[0xC];
+    Model model;
+    char pad240[0x2C];
+    void *motion;
+    int motionId;
+    char pad274[0xC];
+    char paletteAnim[0x41C];
+    char pad69C[0x4];
+    int fadeActive;
+    int fadeDuration;
+    int fadeTime;
+    float fadeFrom;
+    float fadeTo;
+    int color;
+    char pad6B8[0x8];
+} BgFieldModel;
+
+#endif

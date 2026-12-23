@@ -1,8 +1,9 @@
 #include "game/vec.h"
 #include "game/dungeon_menu.h"
+#include "game/mob.h"
 extern "C" {
 union Color { int value; unsigned char rgba[4]; };
-struct Mob { int flags; void *f4; };
+
 struct Img { int f0, f4, f8, w, h; };
 
 extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089BBAE0[1], D_089A7898[1];
@@ -31,18 +32,18 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
     int first = s->chara - s->fF4;
     if (s->fE8 != 0) {
         int n = s->fE8 < 7 ? s->fE8 : 7;
-        part = Mob_FindPart(((Mob *)s->mob)->f4, D_089BBAD4);
+        part = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBAD4);
         if (part == -1) return;
-        text = Mob_FindPart(((Mob *)s->mob)->f4, D_089BBB04);
+        text = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB04);
         if (text == -1) return;
-        c = Mob_GetPartColor(((Mob *)s->mob)->f4, text);
-        Mob_GetPartPos(((Mob *)s->mob)->f4, text, &t);
+        c = Mob_GetPartColor(((Mob *)s->mob)->layout, text);
+        Mob_GetPartPos(((Mob *)s->mob)->layout, text, &t);
         q.x = t.x;
         q.y = t.y;
-        int layer = Mob_GetPartPriority(((Mob *)s->mob)->f4, text);
-        text = Mob_FindPart(((Mob *)s->mob)->f4, D_089BBB0C);
+        int layer = Mob_GetPartPriority(((Mob *)s->mob)->layout, text);
+        text = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB0C);
         if (text == -1) return;
-        Mob_GetPartPos(((Mob *)s->mob)->f4, part, &t);
+        Mob_GetPartPos(((Mob *)s->mob)->layout, part, &t);
         p.x = t.x + 8.0f;
         p.y = t.y - 2.0f;
         Vec2A off;
@@ -85,7 +86,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
             p.y += 21.0f;
         }
     } else {
-        int e = Mob_FindPart(((Mob *)s->mob)->f4, D_089BBB0C);
+        int e = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB0C);
         if (e != -1) DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 0.0f, 0.0f, 15, e, D_089A7898, 0xFFF0F0F0, 16);
     }
 }

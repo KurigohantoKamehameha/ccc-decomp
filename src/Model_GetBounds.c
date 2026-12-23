@@ -1,16 +1,15 @@
 #include "game/vec.h"
 #include "game/model.h"
-typedef struct Box { char pad[0x20]; Vec3 lo; Vec3 hi; } Box;
-
+#include "game/model_data.h"
 void Model_GetBounds(Model *o, Vec4 *hi, Vec4 *lo)
 {
     Vec4 b, a;
-    a.x = ((Box *)o->data)->lo.x * o->scale;
-    a.y = ((Box *)o->data)->lo.y * o->scale;
-    a.z = ((Box *)o->data)->lo.z * o->scale;
-    b.x = ((Box *)o->data)->hi.x * o->scale;
-    b.y = ((Box *)o->data)->hi.y * o->scale;
-    b.z = ((Box *)o->data)->hi.z * o->scale;
+    a.x = ((ModelData *)o->data)->boundsMin.x * o->scale;
+    a.y = ((ModelData *)o->data)->boundsMin.y * o->scale;
+    a.z = ((ModelData *)o->data)->boundsMin.z * o->scale;
+    b.x = ((ModelData *)o->data)->boundsMax.x * o->scale;
+    b.y = ((ModelData *)o->data)->boundsMax.y * o->scale;
+    b.z = ((ModelData *)o->data)->boundsMax.z * o->scale;
     if (hi) { hi->x = b.x; hi->y = b.y; hi->z = b.z; }
     if (lo) { lo->x = a.x; lo->y = a.y; lo->z = a.z; }
 }

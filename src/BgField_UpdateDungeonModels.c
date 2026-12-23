@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/bg_field.h"
+#include "game/dungeon_map.h"
 typedef struct Sub { unsigned int flags; char p4[0x144 - 4]; unsigned char alpha; } Sub;
 typedef struct E {
     unsigned int flags;
@@ -14,7 +15,7 @@ typedef struct E {
     char p6B4[0x6C0 - 0x6B4];
 } E;
 typedef struct Z { unsigned int *f0; char p4[0x6C]; char f70[4]; } Z;
-typedef struct X { Z **list; char p4[4]; int f8; } X;
+
 
 
 void FieldAsset_UpdatePropColors(void);
@@ -26,9 +27,9 @@ void BgField_UpdateDungeonModels(BgField *s)
     int i;
     if (g_GameState.f0) return;
     FieldAsset_UpdatePropColors();
-    if (((X *)s->map)) {
-        int n = DesignData_GetModelCount(((X *)s->map)->f8);
-        Z **list = ((X *)s->map)->list;
+    if (((DungeonMap *)s->map)) {
+        int n = DesignData_GetModelCount(((DungeonMap *)s->map)->design);
+        Z **list = ((DungeonMap *)s->map)->models;
         int j;
         for (j = 0; j < n; j++) {
             Z *z = list[j];

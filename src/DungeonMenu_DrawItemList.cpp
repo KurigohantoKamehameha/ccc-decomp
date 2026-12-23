@@ -1,8 +1,9 @@
 #include "game/vec.h"
 #include "game/dungeon_menu.h"
+#include "game/mob.h"
 extern "C" {
 union Color { int value; unsigned char rgba[4]; };
-struct Mob { int flags; void *f4; };
+
 struct Img { int f0, f4, f8, w, h; };
 struct Item { int a, b; char name[4]; };
 
@@ -16,22 +17,22 @@ void DungeonMenu_DrawItemList(DungeonMenu *s)
     int part;
     int first = s->fD0 - s->fD4;
     if (s->fC8 != 0) {
-        part = Mob_FindPart((((Mob *)s->mob)->f4), D_089BBAD4);
+        part = Mob_FindPart((((Mob *)s->mob)->layout), D_089BBAD4);
         if (part == -1) return;
-        c = Mob_GetPartColor(((Mob *)s->mob)->f4, part);
-        Mob_GetPartPos(((Mob *)s->mob)->f4, part, &t);
+        c = Mob_GetPartColor(((Mob *)s->mob)->layout, part);
+        Mob_GetPartPos(((Mob *)s->mob)->layout, part, &t);
         p.x = t.x + 8.0f;
         p.y = t.y - 2.0f;
-        part = Mob_FindPart(((Mob *)s->mob)->f4, D_089BBB04);
+        part = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB04);
         if (part == -1) return;
-        c2 = Mob_GetPartColor(((Mob *)s->mob)->f4, part);
-        Mob_GetPartPos(((Mob *)s->mob)->f4, part, &t);
+        c2 = Mob_GetPartColor(((Mob *)s->mob)->layout, part);
+        Mob_GetPartPos(((Mob *)s->mob)->layout, part, &t);
         q.x = t.x;
         q.y = t.y;
-        int layer = Mob_GetPartPriority(((Mob *)s->mob)->f4, part);
+        int layer = Mob_GetPartPriority(((Mob *)s->mob)->layout, part);
         Img *img1 = TexBank_GetImage(0x1340006);
         Img *img2 = TexBank_GetImage(0x1340044);
-        part = Mob_FindPart(((Mob *)s->mob)->f4, D_089BBB0C);
+        part = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB0C);
         if (part != -1) {
 int normal = (c.rgba[3] << 24) | 0xF0F0F0; int sel = (c.rgba[3] << 24) | 0x48300D; int dis = (c.rgba[3] << 24) | 0x808080;
             for (int i = 0; i < 6; i++) {
@@ -49,7 +50,7 @@ if (img2) Gfx_DrawSprite(q.x - 240.0f + 136.0f + 240.0f + 123.0f + (float)img2->
             }
         }
     } else {
-        part = Mob_FindPart((((Mob *)s->mob)->f4), D_089BBB0C);
+        part = Mob_FindPart((((Mob *)s->mob)->layout), D_089BBB0C);
         if (part != -1) DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 15, part, 0.0f, 0.0f, D_089A7898, 0xFFF0F0F0, 16);
     }
     if (s->fC8) func_0889CC08(s->f100);

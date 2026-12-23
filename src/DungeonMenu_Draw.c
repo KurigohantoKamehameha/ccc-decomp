@@ -1,7 +1,5 @@
 #include "game/dungeon_menu.h"
-
-typedef struct L { int a; void *h; } L;
-
+#include "game/mob.h"
 extern void Mob_Draw(void *, float, float, int);
 extern void DungeonMenu_DrawItemList(DungeonMenu *);
 extern void DungeonMenu_DrawSkillList(DungeonMenu *);
@@ -10,7 +8,7 @@ extern void DungeonMenu_DrawHelp(DungeonMenu *);
 void DungeonMenu_Draw(DungeonMenu *t)
 {
     int m;
-    Mob_Draw(((L *)t->mob)->h, 0.0f, 0.0f, 0);
+    Mob_Draw(((Mob *)t->mob)->layout, 0.0f, 0.0f, 0);
     m = t->fBC;
     if (m < 2) {
         if (m > 0) DungeonMenu_DrawItemList(t);

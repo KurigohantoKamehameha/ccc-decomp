@@ -1,14 +1,13 @@
 #include "game/vec.h"
 #include "game/model.h"
-struct Sub { char pad[0x38]; struct Vec3 pos; float w; };
-
+#include "game/model_data.h"
 void Model_GetBoundSphere(struct Model *o, struct Vec3 *outPos, float *outW) {
     struct Vec3 pos;
     float w;
-    pos.x = ((struct Sub *)o->data)->pos.x;
-    pos.y = ((struct Sub *)o->data)->pos.y;
-    pos.z = ((struct Sub *)o->data)->pos.z;
-    w = ((struct Sub *)o->data)->w;
+    pos.x = ((struct ModelData *)o->data)->center.x;
+    pos.y = ((struct ModelData *)o->data)->center.y;
+    pos.z = ((struct ModelData *)o->data)->center.z;
+    w = ((struct ModelData *)o->data)->radius;
     if (outPos) {
         outPos->x = pos.x;
         outPos->y = pos.y;

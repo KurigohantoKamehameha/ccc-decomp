@@ -1,7 +1,5 @@
-struct Mob {
-    int f0;
-    void *parts;
-};
+#include "game/mob.h"
+
 struct Shop {
     char pad0[0x48];
     Mob *mob;
@@ -35,13 +33,13 @@ extern "C" void Shop_UpdateTabAndHelpIcons(Shop *shop)
         isNew = shop->charaNew;
         break;
     }
-    int part = Mob_FindPart(shop->mob->parts, D_089BBAF8);
-    if (part != -1) Mob_SetPartImage(shop->mob->parts, part, 0, icon);
-    part = Mob_FindPart(shop->mob->parts, D_089BBAFC);
-    if (part != -1) Mob_SetPartImage(shop->mob->parts, part, 0, frame);
-    part = Mob_FindPart(shop->mob->parts, D_089BBAB0);
+    int part = Mob_FindPart(shop->mob->layout, D_089BBAF8);
+    if (part != -1) Mob_SetPartImage(shop->mob->layout, part, 0, icon);
+    part = Mob_FindPart(shop->mob->layout, D_089BBAFC);
+    if (part != -1) Mob_SetPartImage(shop->mob->layout, part, 0, frame);
+    part = Mob_FindPart(shop->mob->layout, D_089BBAB0);
     if (part != -1) {
-        if (isNew) Mob_SetPartImage(shop->mob->parts, part, 0, 0x1340011);
-        else Mob_SetPartImage(shop->mob->parts, part, 0, -1);
+        if (isNew) Mob_SetPartImage(shop->mob->layout, part, 0, 0x1340011);
+        else Mob_SetPartImage(shop->mob->layout, part, 0, -1);
     }
 }

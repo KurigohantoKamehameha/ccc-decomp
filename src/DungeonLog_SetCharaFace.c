@@ -2,8 +2,7 @@
 #include "game/protos.h"
 #include "game/save.h"
 #include "game/dungeon_hud.h"
-struct Sub4C { int f00; void *f04; };
-
+#include "game/mob.h"
 void Mob_SetPartImage(void *, int, int, int);
 void DungeonLog_SetCharaFace(struct DungeonHud *a0, int a1) {
     int s2 = -1;
@@ -82,9 +81,9 @@ void DungeonLog_SetCharaFace(struct DungeonHud *a0, int a1) {
     }
     if (s2 != -1) {
         int packed = (s2 << 16) | s1;
-        Mob_SetPartFrame(((struct Sub4C *)a0->mob)->f04, 1, packed >> 16);
-        Mob_SetPartFrame(((struct Sub4C *)a0->mob)->f04, 2, packed >> 16);
-        Mob_SetPartImage(((struct Sub4C *)a0->mob)->f04, 1, 0, packed);
-        Mob_SetPartImage(((struct Sub4C *)a0->mob)->f04, 2, 0, packed);
+        Mob_SetPartFrame(((struct Mob *)a0->mob)->layout, 1, packed >> 16);
+        Mob_SetPartFrame(((struct Mob *)a0->mob)->layout, 2, packed >> 16);
+        Mob_SetPartImage(((struct Mob *)a0->mob)->layout, 1, 0, packed);
+        Mob_SetPartImage(((struct Mob *)a0->mob)->layout, 2, 0, packed);
     }
 }

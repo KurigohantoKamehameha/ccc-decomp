@@ -1,6 +1,6 @@
 extern "C" {
 #include "game/pad.h"
-struct Mob { int flags; void *f4; };
+#include "game/mob.h"
 struct Actor { char p[0x8DC]; void *f8DC; char q[0x54]; Actor *f934; char r[0x1B84 - 0x938]; void *f1B84; int f1B88; void SetSk(void *k, int c) { f1B88 = c; f1B84 = k; } void Set(void *k) { f1B84 = k; if (f934) f934->f1B84 = k; } void SetC(int c, void *k) { f1B88 = c; f1B84 = k; if (f934) f934->f1B84 = k; } };
 struct S { char p[0x48]; Mob *mob; char q[0x68]; int fB4, fB8, fBC, fC0, fC4, fC8, fCC, fD0, fD4; char r[0x10]; int fE8, fEC, fF0, fF4; };
 extern void *g_Sound;

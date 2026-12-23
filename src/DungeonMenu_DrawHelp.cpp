@@ -1,13 +1,10 @@
 #include "game/dungeon_menu.h"
-
+#include "game/mob.h"
 struct Item {
     char pad0[0x64];
     char name[1];
 };
-struct Mob {
-    int f0;
-    void *parts;
-};
+
 
 extern "C" char D_089BBAEC[1];
 extern "C" int Mob_FindPart(void *, const char *);
@@ -19,7 +16,7 @@ extern "C" void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, int, int, float
 
 extern "C" void DungeonMenu_DrawHelp(DungeonMenu *shop)
 {
-    int part = Mob_FindPart(((Mob *)shop->mob)->parts, D_089BBAEC);
+    int part = Mob_FindPart(((Mob *)shop->mob)->layout, D_089BBAEC);
     if (part == -1) return;
     switch (shop->fC0) {
     case 1: {

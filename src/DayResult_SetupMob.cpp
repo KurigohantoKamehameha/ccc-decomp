@@ -1,5 +1,7 @@
-struct Part { int kind; };
-struct Mob { int f0; void *parts; char p8[0x14]; Part *f1C; };
+#include "game/mob.h"
+
+
+
 struct O { char p0[0x48]; Mob *mob; char p4C[0x6C]; int file; };
 struct Sel {
     int f0, f4, f8, fC;
@@ -31,17 +33,17 @@ extern "C" void DayResult_SetupMob(O *o)
     int i, p;
     FileBuf_Load(&o->file, D_089BC5E4);
     o->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0);
-    o->mob->f1C->kind = 0x17;
+    ((Mob *)o->mob->packs)->flags = 0x17;
     List_PushBack(D_08A29A48, o);
     Task_SetPriority(o, 7);
-    p = Mob_FindPart(o->mob->parts, D_089BC608);
+    p = Mob_FindPart(o->mob->layout, D_089BC608);
     if (p != -1) {
-        Mob_SetPartFrame(o->mob->parts, p, 0x134);
-        Mob_SetPartImage(o->mob->parts, p, 0, 0x134000C);
+        Mob_SetPartFrame(o->mob->layout, p, 0x134);
+        Mob_SetPartImage(o->mob->layout, p, 0, 0x134000C);
     }
     for (i = 0; i < 2; i++) {
-        p = Mob_FindPart(o->mob->parts, D_08A294BC[i]);
-        if (p != -1) Mob_SetPartImage(o->mob->parts, p, 0, -1);
+        p = Mob_FindPart(o->mob->layout, D_08A294BC[i]);
+        if (p != -1) Mob_SetPartImage(o->mob->layout, p, 0, -1);
     }
     DayResult_SetCharaFaces(o);
     DayResult_SetNumberDigits(o);
