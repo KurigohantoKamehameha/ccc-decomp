@@ -825,6 +825,13 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   With the copy declared first, one load and store of the vector swap places; with no copy at all, the order is right but the
   pointer takes the s-register of the next local. One `int i` shared by all loops of the function fixed its other registers.
 
+- Loads shared by two switch cases and hoisted above the branch (func_088F1120): their order follows the variables, not the
+  statements. Function-level `int k = 0; short *c = 0; int e = 0;` in front of the switch, with one case looping on `e`
+  (`e = b->n` before and in the increment) and the other on `b->n` directly, gave `lw data; blez; lhu n` where any two
+  equal cases gave `lhu; blez; lw`. When two look-alike loops resist, try writing them differently from each other.
+- `slt` in front of a loop that reads the source of a copy instead of the copy (`slt v1,a2,t2` before `move v0,a2`) is the
+  scheduler moving the compare over the copy, not copy propagation: change the order or priority of the copies.
+
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
 files into a new decomp.me scratch (PlayStation Portable, SN Systems SNC). A match found there still goes
