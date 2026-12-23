@@ -1,15 +1,16 @@
+#include "game/vec.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Vec { float x, y, z; } Vec;
 typedef struct Obj { char p0[0x100]; float f100; char p104[0x4C]; float r, g, b, f15C; unsigned char cr, cg, cb; } Obj;
-void func_0894883C(Obj *, Vec *);
+void func_0894883C(Obj *, Vec3 *);
 void *func_08944184(void);
-void func_08954B58(void *, Vec *, Vec *, float);
+void func_08954B58(void *, Vec3 *, Vec3 *, float);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 void func_08949650(Obj *o) {
-    Vec v, c;
+    Vec3 v, c;
     float s = o->f100;
     if (o->f100 != 0.0f) {
         int r = o->cr * o->r;

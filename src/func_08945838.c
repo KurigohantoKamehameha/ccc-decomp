@@ -1,10 +1,11 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct V { float x, y, z; };
-struct O { int a; signed char flags; char p5[3]; float scale; struct V fC; struct V f18; };
+#include "game/vec.h"
+
+struct O { int a; signed char flags; char p5[3]; float scale; struct Vec3 fC; struct Vec3 f18; };
 extern float D_08AEFED4;
 void *func_08944534(struct O *, int, int, float); float func_08944270(struct O *, int, int);
-void func_0894577C(struct O *, struct V *, int, int, void *, float);
+void func_0894577C(struct O *, struct Vec3 *, int, int, void *, float);
 void func_08945838(struct O *o, int k)
 {
     void *e = func_08944534(o, k, 0x14, D_08AEFED4);

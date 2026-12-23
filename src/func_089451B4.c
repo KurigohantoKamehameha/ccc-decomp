@@ -1,8 +1,9 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct V3 { float x, y, z; } V3;
-typedef struct O { char p0[4]; signed char flags; char p5[3]; V3 scl; V3 pos; } O;
-typedef struct K { char p0[8]; V3 pos; } K;
+#include "game/vec.h"
+
+typedef struct O { char p0[4]; signed char flags; char p5[3]; Vec3 scl; Vec3 pos; } O;
+typedef struct K { char p0[8]; Vec3 pos; } K;
 void func_089441E8(O *);
 K *func_089441FC(int, int, void *);
 void func_08944210(O *, int, int);
@@ -11,7 +12,7 @@ float func_08956110(int);
 float func_08956118(int);
 float func_08956120(int);
 float func_08956128(int);
-void func_08998824(V3 *, V3 *, V3 *);
+void func_08998824(Vec3 *, Vec3 *, Vec3 *);
 void func_089451B4(O *o, int e, int each)
 {
     K *k;

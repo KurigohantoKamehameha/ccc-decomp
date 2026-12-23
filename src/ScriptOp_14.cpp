@@ -1,9 +1,10 @@
-struct __attribute__((aligned(16))) V4 { float x, y, z; int w; };
+#include "game/vec.h"
+
 typedef struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x70 - 0xC]; int res; int res2; char p78[0xD4 - 0x78]; struct Ctx *ctx; } Script;
 typedef struct Ctx { char p[0x4C]; int *vars; } Ctx;
 typedef struct Sub7C { char p[8]; int f8; } Sub7C;
 typedef struct Obj1128 { char p[0x7C]; Sub7C *f7C; } Obj1128;
-typedef struct Unit { int f0; struct Unit *f4; struct Unit *f8; char pC[4]; void *f10; int f14; char p18[0x30 - 0x18]; V4 f30; char p40[0xD0 - 0x40]; V4 fD0; char pE0[0x10C - 0xE0]; unsigned int f10C; char p110[0x1128 - 0x110]; Obj1128 *f1128; } Unit;
+typedef struct Unit { int f0; struct Unit *f4; struct Unit *f8; char pC[4]; void *f10; int f14; char p18[0x30 - 0x18]; Vec3WA f30; char p40[0xD0 - 0x40]; Vec3WA fD0; char pE0[0x10C - 0xE0]; unsigned int f10C; char p110[0x1128 - 0x110]; Obj1128 *f1128; } Unit;
 typedef struct Side { char p[0xD0]; int fD0; char rest[0x10C - 0xD4]; } Side;
 typedef struct Battle { char p[0xF4]; Unit *units[4]; Side sides[2]; } Battle;
 typedef struct { char p[0x14]; int f14; } Actor;
@@ -118,7 +119,7 @@ extern "C" int *ScriptOp_14(Script *s)
     if (bt) u = UnitAt(bt, idx);
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0: {
-        V4 v;
+        Vec3WA v;
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
@@ -146,7 +147,7 @@ extern "C" int *ScriptOp_14(Script *s)
         break;
     }
     case 5: {
-        V4 v;
+        Vec3WA v;
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];

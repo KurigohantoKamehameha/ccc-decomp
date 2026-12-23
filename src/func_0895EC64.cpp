@@ -1,11 +1,12 @@
 #include "game/save.h"
+#include "game/vec.h"
+
 extern "C" {
 
 
-struct V3 { float x, y, z; };
 struct Mdl {
     char pad0[0x10];
-    V3 pos;
+    Vec3 pos;
     char pad1[0x24 - 0x1C];
     float rotY;
     void setPos(const float *p) {
@@ -25,7 +26,7 @@ struct Entry {
     float alpha;
     float rotY;
     char pad[0x20 - 0x14];
-    V3 pos;
+    Vec3 pos;
     int f2C;
 };
 struct Obj { int f0; unsigned int flags; int f8; int fC; };

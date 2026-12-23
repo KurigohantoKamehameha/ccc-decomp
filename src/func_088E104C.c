@@ -1,13 +1,14 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/vec.h"
+
 void func_0890F160(void *, int);
 extern void *D_08A29A48;
 extern char D_08A2CFF0[1];
-typedef struct { float x, y; int z, w; } V4;
-typedef struct O { char pad[0x44]; void *vt; char p48[8]; V4 v50; char p60[0x10]; union { int f70; struct { int id; } k; }; int f74, f78; char p7C[0xC]; int f88; } O;
+typedef struct O { char pad[0x44]; void *vt; char p48[8]; Vec2W v50; char p60[0x10]; union { int f70; struct { int id; } k; }; int f74, f78; char p7C[0xC]; int f88; } O;
 O *func_088E104C(O *o)
 {
-    V4 t;
+    Vec2W t;
     List_Init(o, 0);
     o->vt = D_08A2CFF0;
     Surface_Ctor(&o->v50);

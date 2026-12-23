@@ -1,8 +1,9 @@
 #include "game/save.h"
-typedef struct V3 { float x, y, z; } V3;
+#include "game/vec.h"
+
 typedef struct Res { int *data; } Res;
-typedef struct Mdl { unsigned int flags; int loaded; char pad[0x10 - 8]; V3 pos; char pad1C[8]; float scale; } Mdl;
-typedef struct Ent { Res *res; char pad4[8]; float alpha; float size; char pad14[0xC]; V3 pos; char pad2C[4]; Mdl mdl; char pad58[0x174 - 0x58]; unsigned char alpha8; char pad175[0x260 - 0x175]; } Ent;
+typedef struct Mdl { unsigned int flags; int loaded; char pad[0x10 - 8]; Vec3 pos; char pad1C[8]; float scale; } Mdl;
+typedef struct Ent { Res *res; char pad4[8]; float alpha; float size; char pad14[0xC]; Vec3 pos; char pad2C[4]; Mdl mdl; char pad58[0x174 - 0x58]; unsigned char alpha8; char pad175[0x260 - 0x175]; } Ent;
 typedef struct Mgr { int f0; unsigned int flags; int f8; int count; } Mgr;
 extern Ent *func_08960D50(Mgr *);
 extern Ent *func_08960D80(Mgr *);
@@ -28,7 +29,7 @@ void func_0895F0B4(Mgr *m)
             Res *r = e->res;
             if (r) {
                 Mdl *d = &e->mdl;
-                V3 *p = &e->pos;
+                Vec3 *p = &e->pos;
                 if (!e->mdl.loaded) {
                     func_088FD4DC(d, r->data, *r->data, 0);
                     func_088FD518(d, r->data);

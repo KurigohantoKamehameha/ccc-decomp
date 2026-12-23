@@ -1,10 +1,11 @@
-typedef struct M { float m[16]; } M;
-typedef struct C { char pad[0xB0]; M m; } C;
+#include "game/vec.h"
+
+typedef struct C { char pad[0xB0]; Mat4 m; } C;
 extern C *D_08A27468;
-M *func_08940710(M *out)
+Mat4 *func_08940710(Mat4 *out)
 {
     if (out && D_08A27468) {
-        M *s = &D_08A27468->m;
+        Mat4 *s = &D_08A27468->m;
         out->m[0] = s->m[0];
         out->m[1] = s->m[1];
         out->m[2] = s->m[2];

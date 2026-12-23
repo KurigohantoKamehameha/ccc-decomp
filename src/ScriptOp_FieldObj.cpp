@@ -1,8 +1,5 @@
-struct __attribute__((aligned(16))) P { float x, y, z; int w; };
-struct __attribute__((aligned(16))) V3 { float x, y, z; };
-struct __attribute__((aligned(16))) Mat { float m[16]; };
-struct __attribute__((aligned(16))) F4 { float x, y, z, w; };
-struct U3 { float x, y, z; };
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) VA { float x, y, z; VA(float a, float b, float c) : x(a), y(b), z(c) {} VA(const VA &o) : x(o.x), y(o.y), z(o.z) {} };
 struct R {
     unsigned int f0;
@@ -11,7 +8,7 @@ struct R {
     char p1C[4];
     float rx, ry, rz;
     char p2C[0x40 - 0x2C];
-    Mat m40;
+    Mat4A m40;
     void *f80;
     char p84[0x10C - 0x84];
     float f10C;
@@ -22,7 +19,7 @@ struct R {
     char p1C1[0x1E0 - 0x1C1];
     int f1E0;
 };
-struct Act { char p[0x92C]; Act *f92C; char p930[0xA20 - 0x930]; P pos; };
+struct Act { char p[0x92C]; Act *f92C; char p930[0xA20 - 0x930]; Vec3WA pos; };
 struct FO {
     char p0[0x4C];
     R **f4C;
@@ -36,7 +33,7 @@ struct FO {
     char name[0x20];
     char name2[0x20];
     char p160[0x170 - 0x160];
-    P pos;
+    Vec3WA pos;
     float f180;
     char p184[0x190 - 0x184];
     float rx, ry, rz;
@@ -49,7 +46,7 @@ struct FO {
     float f1B4;
     Act *f1B8;
     char p1BC[4];
-    P tgt;
+    Vec3WA tgt;
     int f1D0;
     int f1D4;
     char p1D8[4];
@@ -58,11 +55,11 @@ struct FO {
     char p1E4[0x1F4 - 0x1E4];
     int f1F4;
 };
-struct Task { char p[0x108]; U3 pos; U3 rot; };
+struct Task { char p[0x108]; Vec3 pos; Vec3 rot; };
 struct Ent { short used; short id; char p[0x10]; };
 struct Tb { char p[0x4C]; FO **list; char p50[0xE0 - 0x50]; };
 struct Cm { char p[0x330]; float x, y, z; char p33C[0x3BC - 0x33C]; int kind; };
-struct Cam { char p0[0xC]; FO *player; char p10[8]; FO *obj; unsigned int flags; P pos; P rot; };
+struct Cam { char p0[0xC]; FO *player; char p10[8]; FO *obj; unsigned int flags; Vec3WA pos; Vec3WA rot; };
 struct Ctx { char p[0x4C]; R **list; };
 struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x44 - 0xC]; char *base; char p48[0x70 - 0x48]; int res; int res2; char p78[0xD4 - 0x78]; Ctx *ctx; };
 extern "C" Cam D_08B5D290;
@@ -82,7 +79,7 @@ extern "C" int func_088F5A40(void *);
 extern "C" char *func_088F5A88(void *, int);
 extern "C" void **func_0896182C(void);
 extern "C" int func_088DE608(void *);
-extern "C" FO *func_088E0174(int, int, int, P *, P *, P *, int, int);
+extern "C" FO *func_088E0174(int, int, int, Vec3WA *, Vec3WA *, Vec3WA *, int, int);
 extern "C" void func_08961680(FO *, int);
 extern "C" void FieldObj_IsBarrier(FO *);
 extern "C" void *func_08965E10(int);
@@ -93,38 +90,38 @@ extern "C" void func_088DE510(FO *);
 extern "C" void func_088DE764(FO *, int);
 extern "C" void func_088FCFEC(R *, float);
 extern "C" void *Actor_FindByKind(int);
-extern "C" void Actor_GetPos(void *, P *);
-extern "C" void Vfpu_Vec3Sub(V3 *, const P *, const P *);
+extern "C" void Actor_GetPos(void *, Vec3WA *);
+extern "C" void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
 extern "C" float Vfpu_Sqrtf(float);
-extern "C" void func_088FCBF0(R *, int, Mat *);
-extern "C" void func_088FC788(R *, U3 *, U3 *);
-extern "C" void Vfpu_Mat4Identity(Mat *);
-extern "C" void func_08998CAC(Mat *, Mat *, F4 *);
-extern "C" float func_088F3EC0(P *, U3 *, U3 *, Mat *);
+extern "C" void func_088FCBF0(R *, int, Mat4A *);
+extern "C" void func_088FC788(R *, Vec3 *, Vec3 *);
+extern "C" void Vfpu_Mat4Identity(Mat4A *);
+extern "C" void func_08998CAC(Mat4A *, Mat4A *, Vec4A *);
+extern "C" float func_088F3EC0(Vec3WA *, Vec3 *, Vec3 *, Mat4A *);
 extern "C" void func_088FBD38(R *);
 extern "C" void func_088FBE10(R *);
 extern "C" float func_0882E0DC(Cm *);
-extern "C" Mat *func_0882E0F8(Cm *);
-extern "C" void sceVfpuMatrix4RotY(Mat *, float, Mat *);
+extern "C" Mat4A *func_0882E0F8(Cm *);
+extern "C" void sceVfpuMatrix4RotY(Mat4A *, float, Mat4A *);
 extern "C" void func_088FBC30(R *);
-extern "C" void Vfpu_Mat4Mul(Mat *, Mat *, Mat *);
+extern "C" void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 extern "C" Task *func_089566C4(int, int);
 extern "C" void *func_088DB3B4(FO *);
 extern "C" Ent *func_08969E8C(void);
 extern "C" int func_08805D50(int);
 extern "C" int func_08805DB4(int);
 extern "C" float sceVfpuScalarAtan2(float, float);
-extern "C" float func_08919A0C(P *);
+extern "C" float func_08919A0C(Vec3WA *);
 extern "C" float func_08919A74(float, float);
-extern "C" void sceVfpuMatrix4RotX(Mat *, float, Mat *);
-extern "C" void func_08998BD4(F4 *, Mat *, F4 *);
-extern "C" void func_08998A9C(F4 *, const F4 *);
-extern "C" void func_08998A2C(F4 *, const F4 *, float);
+extern "C" void sceVfpuMatrix4RotX(Mat4A *, float, Mat4A *);
+extern "C" void func_08998BD4(Vec4A *, Mat4A *, Vec4A *);
+extern "C" void func_08998A9C(Vec4A *, const Vec4A *);
+extern "C" void func_08998A2C(Vec4A *, const Vec4A *, float);
 extern "C" float Actor_GetYaw(void *);
 extern "C" float func_08988F74(float);
 extern "C" float func_08988E4C(float);
 extern "C" void *Mem_New(int);
-extern "C" void func_088F91A8(void *, P *, int, int, float);
+extern "C" void func_088F91A8(void *, Vec3WA *, int, int, float);
 extern "C" void *func_08965C40(int);
 extern "C" int func_088DE69C(void *);
 extern "C" void func_088DE3F0(void *, int, int, int, int, int, float);
@@ -138,7 +135,7 @@ extern "C" void func_088DF5EC(FO *);
 extern "C" void func_088DF5F4(FO *);
 extern "C" void func_0896173C(void);
 extern "C" int func_08965C78(int);
-extern "C" int func_08966004(int, int, Mat *);
+extern "C" int func_08966004(int, int, Mat4A *);
 extern "C" void FieldObj_SetDoor(int, int);
 extern "C" void FieldObj_SetSwitch(int, int);
 extern "C" int FieldObj_IsRareTreasure(FO *);
@@ -168,10 +165,10 @@ extern "C" void func_088DE8E8(int *, int);
 extern "C" void func_088DCA94(int *, int, VA, int);
 extern "C" void func_088DCBA0(int *, int, VA);
 extern "C" FO *func_088DB704(int);
-inline void SubTo(P &o, const P &a, const P &b) { V3 r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline F4 Dir(const F4 &v) { F4 r; func_08998A9C(&r, &v); r.w = 0.0f; return r; }
-inline F4 Scaled(const F4 &v, float f) { F4 r; func_08998A2C(&r, &v, f); return r; }
-inline void SetPos(R *r, const P *p) { if (p) { r->x = p->x; r->y = p->y; r->z = p->z; } }
+inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline Vec4A Dir(const Vec4A &v) { Vec4A r; func_08998A9C(&r, &v); r.w = 0.0f; return r; }
+inline Vec4A Scaled(const Vec4A &v, float f) { Vec4A r; func_08998A2C(&r, &v, f); return r; }
+inline void SetPos(R *r, const Vec3WA *p) { if (p) { r->x = p->x; r->y = p->y; r->z = p->z; } }
 inline void SetRot(R *r, const float *v) { r->rx = v[0]; r->ry = v[1]; r->rz = v[2]; }
 inline void SetAlpha(R *r, float a) { r->f0 |= 0x40; r->a144 = (int)(a * 255.0f); }
 inline void SetHide(R *r, bool v) { r->f1C0 = v; }
@@ -189,9 +186,9 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     case 1:
         break;
     case 2: {
-        P pos;
-        P sc;
-        P rot;
+        Vec3WA pos;
+        Vec3WA sc;
+        Vec3WA rot;
         int au0;
         int au1;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -206,7 +203,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         rot.y = p[4] * 0.017453292f;
         rot.z = p[5] * 0.017453292f;
         FO *o = 0;
-        P *ps = &sc;
+        Vec3WA *ps = &sc;
         if (func_088DD940(-1, (const char *)(p + 6), &au0, &au1)) {
             o = func_088E0174(g_FieldObjLists[*a], au0, au1, &pos, ps, &rot, 0, 0);
             strcpy(o->name, s->str + 0x18);
@@ -240,9 +237,9 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         break;
     }
     case 5: {
-        P pos;
-        P sc;
-        P rot;
+        Vec3WA pos;
+        Vec3WA sc;
+        Vec3WA rot;
         int u0;
         int u1;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -254,7 +251,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         pos.x = p[0];
         pos.y = p[1];
         pos.z = p[2];
-        P *ps = &sc;
+        Vec3WA *ps = &sc;
         rot.x = p[3] * 0.017453292f;
         rot.y = p[4] * 0.017453292f;
         rot.z = p[5] * 0.017453292f;
@@ -327,11 +324,11 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         break;
     }
     case 15: {
-        P cp;
-        U3 v0;
-        U3 av1;
-        F4 tt;
-        Mat m;
+        Vec3WA cp;
+        Vec3 v0;
+        Vec3 av1;
+        Vec4A tt;
+        Mat4A m;
         float d;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
@@ -340,8 +337,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         if (ac) {
             Actor_GetPos(ac, &cp);
         } else {
-            P q;
-            P *pq = &q;
+            Vec3WA q;
+            Vec3WA *pq = &q;
             q.x = D_08A27468->x;
             q.y = D_08A27468->y;
             q.z = D_08A27468->z;
@@ -358,7 +355,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             func_08998CAC(&m, &m, &tt);
             d = func_088F3EC0(&cp, &v0, &av1, &m);
         } else {
-            P st;
+            Vec3WA st;
             SubTo(st, G->pos, cp);
             cp = st;
             d = Vfpu_Sqrtf(cp.x * cp.x + cp.y * cp.y + cp.z * cp.z);
@@ -384,18 +381,18 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         break;
     }
     case 18: {
-        Mat m;
+        Mat4A m;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         R *r = (R *)*a;
         func_088FBD38(r);
         func_088FBE10(r);
         if (G->fEC & 0x2000) {
-            Mat *dst = &r->m40;
-            Mat *cam = func_0882E0F8(D_08A27468);
+            Mat4A *dst = &r->m40;
+            Mat4A *cam = func_0882E0F8(D_08A27468);
             func_088FBC30(r);
             Vfpu_Mat4Mul(dst, dst, cam);
         } else if (G->fEC & 0x4000) {
-            Mat *dst = &r->m40;
+            Mat4A *dst = &r->m40;
             Vfpu_Mat4Identity(&m);
             sceVfpuMatrix4RotY(&m, -func_0882E0DC(D_08A27468), &m);
             func_088FBC30(r);
@@ -412,7 +409,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         s->pc = Script_ReadOperand(s, s->pc, &c);
         Task *t = func_089566C4(*a << 24 | *b << 12 | *c, 1);
         if (t) {
-            U3 v;
+            Vec3 v;
             v.x = G->pos.x + F(0);
             v.y = G->pos.y + F(1);
             v.z = G->pos.z + F(2);
@@ -440,15 +437,15 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         break;
     }
     case 22: {
-        P st;
-        F4 dir;
+        Vec3WA st;
+        Vec4A dir;
         float *fa;
         float *aafb;
         float *fc;
-        P tmp;
-        F4 q;
+        Vec3WA tmp;
+        Vec4A q;
         float yaw;
-        Mat m;
+        Mat4A m;
         float apitch;
         float lim;
         float diff;
@@ -458,7 +455,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         q.y = 0.0f;
         q.z = 1.0f;
         q.w = 1.0f;
-        F4 *pq;
+        Vec4A *pq;
         pq = &q;
         tmp = G->tgt;
         SubTo(st, tmp, G->pos);
@@ -492,15 +489,15 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         break;
     }
     case 23: {
-        P pos;
-        P sc;
-        P rot;
+        Vec3WA pos;
+        Vec3WA sc;
+        Vec3WA rot;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (D_08B5D290.player) {
             sc.x = 1.0f;
             sc.y = 1.0f;
             sc.z = 1.0f;
-            P *ps = &sc;
+            Vec3WA *ps = &sc;
             pos.x = D_08B5D290.pos.x;
             pos.y = D_08B5D290.pos.y;
             pos.z = D_08B5D290.pos.z;
@@ -584,8 +581,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         break;
     }
     case 27: {
-        P d0;
-        P d1;
+        Vec3WA d0;
+        Vec3WA d1;
         float *fa;
         float d;
         s->pc = Script_ReadOpOperand(s, s->pc, (int **)&fa);
@@ -644,8 +641,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         s->pc += 1;
         break;
     case 37: {
-        Mat m;
-        F4 t;
+        Mat4A m;
+        Vec4A t;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotY(&m, G->ry, &m);
@@ -819,8 +816,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         if (g) {
             Task *t = func_08956708(id, 1, func_0895B1CC);
             if (t) {
-                U3 p;
-                U3 r;
+                Vec3 p;
+                Vec3 r;
                 p.x = g->pos.x;
                 p.y = g->pos.y;
                 p.z = g->pos.z;
@@ -1006,8 +1003,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         if (f) {
             Task *t = func_08956708(id, 1, func_0895B1CC);
             if (t) {
-                U3 p;
-                U3 r;
+                Vec3 p;
+                Vec3 r;
                 p.x = f->pos.x;
                 p.y = f->pos.y;
                 p.z = f->pos.z;

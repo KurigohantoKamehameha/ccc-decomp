@@ -1,25 +1,26 @@
-struct V3 { float x, y, z; };
-struct Seg { V3 pos; V3 dir; float len; unsigned char active; char p[3]; };
-struct Trail { Seg *seg; int n; float length; signed char flags; char pD[3]; V3 axis; };
+#include "game/vec.h"
+
+struct Seg { Vec3 pos; Vec3 dir; float len; unsigned char active; char p[3]; };
+struct Trail { Seg *seg; int n; float length; signed char flags; char pD[3]; Vec3 axis; };
 extern "C" {
 int func_0893FA78(Trail *);
-float func_08946E54(V3 *, V3 *);
-float func_08946E30(V3 *, V3 *);
-void func_08946F6C(V3 *, V3 *, float *);
+float func_08946E54(Vec3 *, Vec3 *);
+float func_08946E30(Vec3 *, Vec3 *);
+void func_08946F6C(Vec3 *, Vec3 *, float *);
 void sceVfpuMemset(void *, int, int);
 float Vfpu_Sqrtf(float);
-void Vfpu_Vec3Normalize(V3 *, V3 *);
-void Vfpu_Vec3Scale(V3 *, V3 *, float);
-void Vfpu_Vec3Sub(V3 *, V3 *, V3 *);
-void Vfpu_Vec3Add(V3 *, V3 *, V3 *);
+void Vfpu_Vec3Normalize(Vec3 *, Vec3 *);
+void Vfpu_Vec3Scale(Vec3 *, Vec3 *, float);
+void Vfpu_Vec3Sub(Vec3 *, Vec3 *, Vec3 *);
+void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
 }
 extern "C" void func_0893FFE8(Trail *o, float *m, float width, float maxLen) {
     float dist = 0.0f;
-    V3 dir = { 0.0f, 1.0f, 0.0f };
+    Vec3 dir = { 0.0f, 1.0f, 0.0f };
     int last = 0;
     int i;
     if (o->flags & 1) {
-        V3 pos;
+        Vec3 pos;
         pos.x = m[12];
         pos.y = m[13];
         pos.z = m[14];
@@ -65,7 +66,7 @@ extern "C" void func_0893FFE8(Trail *o, float *m, float width, float maxLen) {
         for (;;) {
             if (seg->len + dist > maxLen) {
                 float over = seg->len + dist - maxLen;
-                V3 d;
+                Vec3 d;
                 Vfpu_Vec3Sub(&d, &seg[1].pos, &seg->pos);
                 Vfpu_Vec3Normalize(&d, &d);
                 Vfpu_Vec3Scale(&d, &d, over);

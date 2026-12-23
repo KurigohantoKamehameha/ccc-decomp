@@ -1,11 +1,7 @@
+#include "game/vec.h"
+
 extern "C" {
 
-typedef struct {
-    float x, y, z;
-} Vec3;
-struct __attribute__((aligned(16))) Vec3A {
-    float x, y, z;
-};
 typedef struct {
     char pad00[0xEC];
     int fEC;

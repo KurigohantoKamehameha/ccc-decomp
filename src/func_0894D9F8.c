@@ -1,12 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct __attribute__((aligned(16))) {
-    float m[4][4];
-} Mat4;
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z;
-    int w;
-} Vec3W;
+#include "game/vec.h"
+
 typedef struct {
     char pad00[0x50];
 } Strip;
@@ -32,9 +27,9 @@ typedef struct {
 extern Global D_08AF08FC;
 extern void *sceGeEdramGetAddr(void);
 extern void *func_089441FC(void *, int, int);
-extern void sceVfpuOrthoMatrix(Mat4 *, float, float, float, float, float, float);
-extern void sceGuSetMatrix(int, Mat4 *);
-extern void func_089994E4(Mat4 *, Vec3W *, Vec3W *, Vec3W *);
+extern void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
+extern void sceGuSetMatrix(int, Mat44A *);
+extern void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 extern void sceGuEnable(int);
 extern void sceGuDepthMask(int);
 extern void func_0899699C(int);
@@ -49,11 +44,11 @@ void func_0894D9F8(Obj0 *s0, void *s1) {
         D_08AF08FC.f39C &= ~1;
     }
     if (D_08AF08FC.f39C & 1) {
-        Mat4 proj;
-        Mat4 view;
-        Vec3W at;
-        Vec3W eye;
-        Vec3W up;
+        Mat44A proj;
+        Mat44A view;
+        Vec3WA at;
+        Vec3WA eye;
+        Vec3WA up;
         int vtype = 0x183;
         int i;
         at.x = 0.0f;

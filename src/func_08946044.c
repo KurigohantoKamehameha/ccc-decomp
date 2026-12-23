@@ -1,6 +1,5 @@
-struct Vec3 {
-    float x, y, z;
-};
+#include "game/vec.h"
+
 struct Data {
     int f0;
     int f4;

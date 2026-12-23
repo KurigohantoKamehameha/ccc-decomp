@@ -1,4 +1,6 @@
 #include "game/funcs.h"
+#include "game/vec.h"
+
 struct Slot {
     void *f0;
     int f4;
@@ -15,15 +17,14 @@ struct Slot {
 };
 struct Obj { char pad[0x50]; struct Slot slots[5]; };
 struct Cam { char pad[0x50]; char f50[4]; };
-struct V4 { float x, y, z, w; };
 extern struct Cam *D_08A27468;
-void func_088F3328(void *, struct V4 *, void *);
+void func_088F3328(void *, struct Vec4 *, void *);
 int DungeonDamage_Add(struct Obj *o, void *p1, int p2, int p3, int p4, int p5) {
     int i;
     for (i = 0; i < 5; i++) {
         if (!(o->slots[i].f4 & 1)) {
             void *cam = D_08A27468->f50;
-            struct V4 v;
+            struct Vec4 v;
             if (p2 < 0) {
                 Mob_Play(o->slots[i].f0, -1, 0, 0);
             } else {

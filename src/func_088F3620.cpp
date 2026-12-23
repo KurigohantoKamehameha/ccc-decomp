@@ -1,18 +1,17 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-struct __attribute__((aligned(16))) V4 { float x, y, z, w; };
-struct __attribute__((aligned(16))) M { float m[16]; };
-struct Cam { int f0; char p[0x15C]; V v[8]; V pl[6]; };
-extern "C" { M *Camera_GetProjection(Cam *); M *Camera_GetView(Cam *); void Vfpu_Mat4Mul(M *, M *, M *); M func_08919E88(M *); void func_08998BD4(V4 *, M *, V4 *); void func_088F3B94(V *, V *, V *, V *); }
-inline void Set(V &t, float x, float y, float z) { t.x = x; t.y = y; t.z = z; }
-inline void Xf(V &o, M *m, const V &a) { V4 r, i; i.x = a.x; i.y = a.y; i.z = a.z; i.w = 1.0f; func_08998BD4(&r, m, &i); if (r.w != 0.0f) { o.x = r.x / r.w; o.y = r.y / r.w; o.z = r.z / r.w; } else { o.x = r.x; o.y = r.y; o.z = r.z; } }
+#include "game/vec.h"
+
+struct Cam { int f0; char p[0x15C]; Vec3WA v[8]; Vec3WA pl[6]; };
+extern "C" { Mat4A *Camera_GetProjection(Cam *); Mat4A *Camera_GetView(Cam *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *); Mat4A func_08919E88(Mat4A *); void func_08998BD4(Vec4A *, Mat4A *, Vec4A *); void func_088F3B94(Vec3WA *, Vec3WA *, Vec3WA *, Vec3WA *); }
+inline void Set(Vec3WA &t, float x, float y, float z) { t.x = x; t.y = y; t.z = z; }
+inline void Xf(Vec3WA &o, Mat4A *m, const Vec3WA &a) { Vec4A r, i; i.x = a.x; i.y = a.y; i.z = a.z; i.w = 1.0f; func_08998BD4(&r, m, &i); if (r.w != 0.0f) { o.x = r.x / r.w; o.y = r.y / r.w; o.z = r.z / r.w; } else { o.x = r.x; o.y = r.y; o.z = r.z; } }
 extern "C" void func_088F3620(Cam *c)
 {
     if (!(c->f0 & 0x40)) return;
-    M m;
-    V t;
-    V *pt = &t;
-    M pr = *Camera_GetProjection(c);
-    M vw = *Camera_GetView(c);
+    Mat4A m;
+    Vec3WA t;
+    Vec3WA *pt = &t;
+    Mat4A pr = *Camera_GetProjection(c);
+    Mat4A vw = *Camera_GetView(c);
     Vfpu_Mat4Mul(&m, &pr, &vw);
     m = func_08919E88(&m);
     Set(t, -1.0f, -1.0f, 0.0f); c->v[0] = t;

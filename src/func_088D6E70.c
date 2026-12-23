@@ -1,8 +1,9 @@
 #include "game/funcs.h"
+#include "game/vec.h"
+
 extern char D_FFFFFF[];
 extern unsigned int D_089BB8A4;
-typedef struct Vec { float x, y; } __attribute__((aligned(16))) Vec;
-typedef struct Spr { Vec pos; char pad[0x10]; union { int color; struct { int c; } k; } u; int pad1; int f28; char pad2[8]; unsigned int flags; int f38; char pad3[0x14]; } Spr;
+typedef struct Spr { Vec2A pos; char pad[0x10]; union { int color; struct { int c; } k; } u; int pad1; int f28; char pad2[8]; unsigned int flags; int f38; char pad3[0x14]; } Spr;
 typedef struct Slot { int id; char pad[0xC]; Spr spr; int x; char pad1[0xC]; } Slot;
 typedef struct O { char pad[0x2140]; Slot slots[10]; char pad2[0x2CDC - 0x2140 - 10 * 0x70]; int count; } O;
 void func_088D6E70(O *o, char *path, int x)
@@ -11,7 +12,7 @@ void func_088D6E70(O *o, char *path, int x)
         int i, j = 0;
         int id;
         Spr *s;
-        Vec v;
+        Vec2A v;
         for (i = 0; i < 10; i++) {
             if (o->slots[i].id < 0) break;
             j++;

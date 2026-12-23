@@ -1,11 +1,11 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-struct __attribute__((aligned(16))) V4 { float x, y, z, w; };
+#include "game/vec.h"
+
 struct Shape { void *f0; int flags; int f8; void *fC; int f10; };
-extern "C" void *func_088F6ABC(void *, V *, V *, int, void *, V4 *, V *, int, int *);
-extern "C" void *func_088F6320(Shape *s, V *a, V *b, int m, V4 *out, V *on, int id)
+extern "C" void *func_088F6ABC(void *, Vec3WA *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, int *);
+extern "C" void *func_088F6320(Shape *s, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
 {
-    V n; V4 hit;
-    V4 best;
+    Vec3WA n; Vec4A hit;
+    Vec4A best;
     void *ret = 0; void *r = 0;
     best.w = -999999.9f;
     Shape *shape = s;

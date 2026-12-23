@@ -1,5 +1,6 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-struct Actor { char p[0x40]; int f40, f44; char q[0x9C]; int fE4; char r[0x938]; V pos; };
+#include "game/vec.h"
+
+struct Actor { char p[0x40]; int f40, f44; char q[0x9C]; int fE4; char r[0x938]; Vec3WA pos; };
 struct Grid { char p[0x24]; short w, h; float ox, oz; };
 struct Cell { int n; int idx[6]; };
 struct Ref { char p[0x24]; int f24; };
@@ -8,7 +9,7 @@ struct Map { void **objs; Grid *grid; void *res; int fC, f10; Ent *ents; int f18
 struct Fld { int f0, flags, f8; Map *map; };
 struct GS { int f0, flags; };
 struct Pt { int z, x, w; };
-extern "C" { extern GS g_GameState; extern void *g_Sound; char *Field_Get(void); int func_088F5A58(void *); bool func_0896B468(void); bool func_0896B53C(void); bool func_0896B610(void); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void func_0895B178(int, V *); void func_08966CB4(int, int, int, int); void FieldTrap_SpawnPoison(Actor *); void func_0896B4B8(void); void FieldTrap_SpawnStanTrap(Actor *); void func_0896B58C(void); void func_08960318(Fld *); void func_0896B660(void); void func_0896B6A0(void); void func_08960354(Fld *); }
+extern "C" { extern GS g_GameState; extern void *g_Sound; char *Field_Get(void); int func_088F5A58(void *); bool func_0896B468(void); bool func_0896B53C(void); bool func_0896B610(void); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void func_0895B178(int, Vec3WA *); void func_08966CB4(int, int, int, int); void FieldTrap_SpawnPoison(Actor *); void func_0896B4B8(void); void FieldTrap_SpawnStanTrap(Actor *); void func_0896B58C(void); void func_08960318(Fld *); void func_0896B660(void); void func_0896B6A0(void); void func_08960354(Fld *); }
 inline void Se(int id, bool f = false) { Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40); }
 extern "C" void func_089644BC(Fld *o, Actor *a, float size)
 {

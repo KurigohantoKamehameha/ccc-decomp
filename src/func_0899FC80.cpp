@@ -1,26 +1,15 @@
+#include "game/vec.h"
+
 extern "C" {
 
-typedef struct V3 V3;
-typedef struct V4 V4;
-struct V3
+typedef struct Vec3 Vec3;
+typedef struct Vec4 Vec4;
+extern void Vfpu_Vec3Normalize(struct Vec4 *, int);
+extern void func_0899FC80(int a, struct Vec3 *o)
 {
-  float x;
-  float y;
-  float z;
-};
-struct V4
-{
-  float x;
-  float y;
-  float z;
-  float w;
-};
-extern void Vfpu_Vec3Normalize(struct V4 *, int);
-extern void func_0899FC80(int a, struct V3 *o)
-{
-  struct V4 t;
-  struct V3 *new_var;
-  struct V4 *new_var2;
+  struct Vec4 t;
+  struct Vec3 *new_var;
+  struct Vec4 *new_var2;
   Vfpu_Vec3Normalize(&t, a);
   new_var2 = &t;
   new_var = o;

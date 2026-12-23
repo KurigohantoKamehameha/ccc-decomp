@@ -1,8 +1,8 @@
+#include "game/vec.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Vec { float x, y, z; } Vec;
-typedef struct Vec4 { float x, y, z; } Vec4;
 typedef struct __attribute__((aligned(16))) Mat { float m[12]; float x, y, z, w; } Mat;
 typedef struct Spr { int r, g, b, a; float x, y, z, u, v; } Spr;
 typedef struct Node { char pad0[0x30]; float x, y, z; char pad3C[0x98]; signed char flags; } Node;
@@ -12,8 +12,8 @@ void Vfpu_Mat4Identity(Mat *);
 Mat *func_089407B4(Mat *);
 void Vfpu_Mat4Mul(Mat *, Mat *, Mat *);
 Mat *func_08940710(Mat *);
-void func_08946EA0(Vec4 *, Vec4 *, Mat *);
-void Vfpu_Vec3Scale(Vec4 *, Vec4 *, float);
+void func_08946EA0(Vec3 *, Vec3 *, Mat *);
+void Vfpu_Vec3Scale(Vec3 *, Vec3 *, float);
 void func_0894F74C(Spr *);
 void func_0894A2F8(Obj *o, Node *n) {
     Spr d;
@@ -22,7 +22,7 @@ void func_0894A2F8(Obj *o, Node *n) {
         Node *p = func_0894D86C(o->id);
         if (!(n->flags & 0x10)) {
             Mat a, m, b;
-            Vec4 v;
+            Vec3 v;
             float s;
             Vfpu_Mat4Identity(&m);
             m.x = p->x; m.y = p->y; m.z = p->z;

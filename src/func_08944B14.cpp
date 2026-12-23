@@ -1,6 +1,7 @@
-struct V3 { float x, y, z; };
-struct K { char pad[3]; char flags; int pad4; V3 a0; V3 a1; char pad20[8]; V3 b0; V3 b1; };
-struct E { int pad[2]; V3 v0; V3 v1; };
+#include "game/vec.h"
+
+struct K { char pad[3]; char flags; int pad4; Vec3 a0; Vec3 a1; char pad20[8]; Vec3 b0; Vec3 b1; };
+struct E { int pad[2]; Vec3 v0; Vec3 v1; };
 extern "C" void func_08998858(void *, void *, void *, float);
 extern "C" void func_08944400(void *, void *, unsigned char, E **, E **, E **, E **);
 extern "C" void sceVfpuVector3Hermite(void *, void *, void *, void *, void *, float);

@@ -1,5 +1,6 @@
+#include "game/vec.h"
+
 struct PMF { short d; short i; void *f; };
-struct __attribute__((aligned(16))) P2 { float x, y; };
 struct Color { int v; };
 struct Msg { int a; int b; unsigned char c; Msg(const Msg &o) : a(o.a), b(o.b), c(o.c) {} };
 struct SM { char p[16]; int v; Msg m; };
@@ -7,7 +8,7 @@ struct L { char p[96]; };
 struct Part { const char *name; int id; };
 struct Ent { char p[132]; int f84; };
 struct Ind;
-extern "C" { extern int D_08A2933C; extern const PMF D_089BC768; extern const char D_089BCA10[], D_089BCA20[], D_089BCA40[], D_089BCA90[], D_089BCAA0[]; void Layout_Setup(L *, int, int, int, int, bool); void Layout_SetFlags(L *, int); int Layout_PlayMotion(L *, int, int, int); int Layout_TryPlayMotion(L *, int, int, int); int Layout_IsMotionStop(L *); void Layout_SetPartNamed(L *, const char *, int); int func_088B81C8(L *, const char *); void func_088B8148(L *, const char *, int); void func_088BAA6C(void *); int func_088B7218(L *, const char *, float *); void MenuIndicator_Init(Ind *); void func_088B7D88(Ind *, int, Color); void func_088B7470(Ind *, P2 *); void func_088B81F8(Ind *, int); void func_088B8848(Ind *, int); void func_089A4594(SM *, PMF, bool); void func_089A45D4(SM *, int); void func_089A45DC(SM *, const Msg *); void func_08874024(void *, int); void func_0887402C(void *, int); void func_088740C8(void *, int); void func_08873E34(void *, void *, int); void Se_Play(int); void Flag_Set(int, int); }
+extern "C" { extern int D_08A2933C; extern const PMF D_089BC768; extern const char D_089BCA10[], D_089BCA20[], D_089BCA40[], D_089BCA90[], D_089BCAA0[]; void Layout_Setup(L *, int, int, int, int, bool); void Layout_SetFlags(L *, int); int Layout_PlayMotion(L *, int, int, int); int Layout_TryPlayMotion(L *, int, int, int); int Layout_IsMotionStop(L *); void Layout_SetPartNamed(L *, const char *, int); int func_088B81C8(L *, const char *); void func_088B8148(L *, const char *, int); void func_088BAA6C(void *); int func_088B7218(L *, const char *, float *); void MenuIndicator_Init(Ind *); void func_088B7D88(Ind *, int, Color); void func_088B7470(Ind *, Vec2A *); void func_088B81F8(Ind *, int); void func_088B8848(Ind *, int); void func_089A4594(SM *, PMF, bool); void func_089A45D4(SM *, int); void func_089A45DC(SM *, const Msg *); void func_08874024(void *, int); void func_0887402C(void *, int); void func_088740C8(void *, int); void func_08873E34(void *, void *, int); void Se_Play(int); void Flag_Set(int, int); }
 struct Ind { char p[0x24]; int n; char q[0x38]; void SetC(Color c) { for (int i = 0; i < n; i++) func_088B7D88(this, i, c); } void Fill(Color c) { SetC(c); } };
 struct C { char p[80]; L a, b; SM sm; Ind ind; char d190[256]; int f290; char q[0x2C0 - 0x294]; char f2C0[0x30]; float f2F0, f2F4; char r[20]; int f30C, f310, f314; };
 extern "C" { void func_088CA514(C *, int); void func_088CA65C(C *, int); int func_088CA724(C *); Ent *func_088CA794(C *, int); int func_088CA8D0(C *); void *func_088CAA14(C *); Ent *func_088CA968(C *); }
@@ -16,7 +17,7 @@ extern "C" void func_088CAECC(C *c)
 {
     switch (c->sm.v) {
     case 0: {
-        P2 p;
+        Vec2A p;
         Layout_Setup(&c->a, 0x42E, 0x42E, 0x26C, 0, true);
         Layout_SetFlags(&c->a, D_08A2933C);
         Layout_PlayMotion(&c->a, 0, 0, 0);

@@ -1,5 +1,5 @@
-struct V3 { float x, y, z; } __attribute__((aligned(16)));
-struct V2 { float x, y; } __attribute__((aligned(16)));
+#include "game/vec.h"
+
 struct Script { char p0[8]; union { int *pc; char *str; }; };
 struct Obj {
     char p0[9]; unsigned char f9; char pA[0x80 - 0xA]; void *f80; char p84[0x10C - 0x84]; float f10C; char p110[0x145 - 0x110]; bool f145; char p146[0x1C0 - 0x146]; unsigned char f1C0, f1C1, f1C2, f1C3;
@@ -15,8 +15,8 @@ extern "C" unsigned int strlen(const char *s);
 extern "C" void func_088FB1C4(Obj *o, int v);
 extern "C" void func_088FBCA8(Obj *o);
 extern "C" void func_08901714(Obj *o);
-extern "C" void func_08902D40(int o, int *name, int a, int b, int c, V3 *p, V3 *q, V3 *r);
-extern "C" void func_0890311C(int o, int *name, int a, int b, V2 *p, V2 *q, V2 *r, float x, float y, float z);
+extern "C" void func_08902D40(int o, int *name, int a, int b, int c, Vec3A *p, Vec3A *q, Vec3A *r);
+extern "C" void func_0890311C(int o, int *name, int a, int b, Vec2A *p, Vec2A *q, Vec2A *r, float x, float y, float z);
 extern "C" void func_0890326C(int o, int *name, int a, int b, int c, int d, int e);
 extern "C" void Model_ShowShape(Obj *o, int *name, bool on);
 extern "C" float func_089078A0(void *p);
@@ -26,8 +26,8 @@ extern "C" int *ScriptOp_0F(Script *s)
 {
     int *a;
     int *b;
-    V3 v1, v2, v3;
-    V2 u1, u2, u3;
+    Vec3A v1, v2, v3;
+    Vec2A u1, u2, u3;
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0:
         break;

@@ -1,15 +1,15 @@
-struct __attribute__((aligned(16))) M { float m[16]; };
-struct V3 { float x, y, z; };
+#include "game/vec.h"
+
 struct Trail { void *seg; int n; };
-struct Vtx { V3 pos; float u, v; unsigned char a; };
-struct G16 { unsigned c; V3 pos; };
-struct G24 { float u, v; unsigned c; V3 pos; };
-extern "C" { int func_0893FA78(Trail *); Vtx *func_089479AC(unsigned); void func_08947A50(void *); void func_0899699C(int); void Vfpu_Mat4Identity(M *); void sceGuSetMatrix(int, M *); int func_0893FAB4(Trail *, Vtx *, unsigned char *, int); int func_0893FC30(Trail *, Vtx *, unsigned char *, int); void *sceGuGetMemory(int); void sceGuDrawArray(int, int, int, void *, void *); }
+struct Vtx { Vec3 pos; float u, v; unsigned char a; };
+struct G16 { unsigned c; Vec3 pos; };
+struct G24 { float u, v; unsigned c; Vec3 pos; };
+extern "C" { int func_0893FA78(Trail *); Vtx *func_089479AC(unsigned); void func_08947A50(void *); void func_0899699C(int); void Vfpu_Mat4Identity(Mat4A *); void sceGuSetMatrix(int, Mat4A *); int func_0893FAB4(Trail *, Vtx *, unsigned char *, int); int func_0893FC30(Trail *, Vtx *, unsigned char *, int); void *sceGuGetMemory(int); void sceGuDrawArray(int, int, int, void *, void *); }
 inline unsigned Col(unsigned char *c) { unsigned r = c[1] << 8 | c[0]; r |= c[3] << 24; r |= c[2] << 16; return r; }
 inline unsigned Col2(unsigned char *c) { unsigned r = c[1] << 16 | c[0]; r |= c[3] << 24; r |= c[2] << 16; return r; }
 extern "C" void func_089403B0(Trail *o, unsigned char type, unsigned char n, unsigned char *c)
 {
-    M m;
+    Mat4A m;
     int i;
     G24 *g;
     if (func_0893FA78(o) < 2 || n <= 0 || c[3] == 0) return;

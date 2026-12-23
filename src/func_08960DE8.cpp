@@ -1,7 +1,7 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-struct __attribute__((aligned(16))) V3 { float x, y, z; };
+#include "game/vec.h"
+
 extern "C" { void *func_088FB184(void *); void func_088FB21C(void *); void func_088FB1C4(void *, int); }
-struct E1 { int a, b, c; float d, e; int p14[3]; V pos; };
+struct E1 { int a, b, c; float d, e; int p14[3]; Vec3WA pos; };
 struct P2 { int x, y; };
 struct E2 { P2 v[76]; };
 struct TagA {}; struct TagB {}; struct TagC {};

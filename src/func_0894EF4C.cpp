@@ -1,3 +1,5 @@
+#include "game/vec.h"
+
 extern "C" {
 struct Sub10 {
     char pad0[0xA];
@@ -24,20 +26,14 @@ struct Vert20 {
 struct Quad {
     struct Vert20 v[4];
 };
-struct Vec3 {
-    float x, y, z;
-};
 struct Global4EF {
     char pad0[0x38C];
     float f38C;
 };
-struct Mtx4 {
-    float m[16];
-};
 extern struct Global4EF D_08AF08FC;
 void *func_089441FC(void *, int, int);
-void Vfpu_Mat4Identity(struct Mtx4 *);
-void sceVfpuMatrix4RotZ(struct Mtx4 *, struct Mtx4 *, float);
+void Vfpu_Mat4Identity(struct Mat4 *);
+void sceVfpuMatrix4RotZ(struct Mat4 *, struct Mat4 *, float);
 void sceKernelDcacheWritebackRange(void *, int);
 void func_0894EF4C(struct Quad *a0, unsigned int *a1, int a2, struct Vec3 *a3, struct Obj4EF *t0) {
     int i;
@@ -53,7 +49,7 @@ void func_0894EF4C(struct Quad *a0, unsigned int *a1, int a2, struct Vec3 *a3, s
             struct Sub20 *p20 = (struct Sub20 *)func_089441FC(t0->f08, 0x20, i);
             float hw = half * p20->w;
             float hh = half * p20->h;
-            struct Mtx4 m;
+            struct Mat4 m;
             unsigned int col;
             Vfpu_Mat4Identity(&m);
             sceVfpuMatrix4RotZ(&m, &m, d->f38C);

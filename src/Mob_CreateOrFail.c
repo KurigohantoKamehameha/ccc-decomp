@@ -1,5 +1,6 @@
 #include "game/funcs.h"
-typedef struct Mat4 { float m[16]; } Mat4;
+#include "game/vec.h"
+
 typedef struct Owner { char pad[0x50]; void *buf; char pad54[0x84 - 0x54]; int cap; } Owner;
 typedef struct Src { int f0; int f4; void *buf; } Src;
 typedef struct Pool {

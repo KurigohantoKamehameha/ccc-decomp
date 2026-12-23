@@ -1,8 +1,9 @@
-struct Mat4 { float m[4][4]; };
+#include "game/vec.h"
+
 struct Track { char p[0x18]; };
 struct Node { char p0[0x20]; void *track; char p24[0xC]; };
 struct Data { int bones; int f4; int nodes; struct Node *node; char p10[0x38]; int flags; int f4C; void **names; };
-struct Model { int flags; struct Data *data; char p8[0x128]; struct Mat4 *local; struct Mat4 *world; char p138[8]; struct Track *track; char p144[0xE4]; unsigned char tagged; };
+struct Model { int flags; struct Data *data; char p8[0x128]; struct Mat44 *local; struct Mat44 *world; char p138[8]; struct Track *track; char p144[0xE4]; unsigned char tagged; };
 extern "C" {
 extern int D_08A2B958;
 void func_088FB4B8(struct Model *, void *);
@@ -28,13 +29,13 @@ extern "C" void func_088FEF5C(struct Model *m, unsigned char tagged) {
         func_088FB4B8(m, m->world);
         m->world = 0;
     }
-    int size = m->data->bones * sizeof(struct Mat4);
+    int size = m->data->bones * sizeof(struct Mat44);
     if (tagged) {
-        m->local = (struct Mat4 *)Model_NewTaggedMemoryOrFail(m, size);
-        m->world = (struct Mat4 *)Model_NewTaggedMemoryOrFail(m, size);
+        m->local = (struct Mat44 *)Model_NewTaggedMemoryOrFail(m, size);
+        m->world = (struct Mat44 *)Model_NewTaggedMemoryOrFail(m, size);
     } else {
-        m->local = (struct Mat4 *)Model_NewMemoryOrFail(m, size);
-        m->world = (struct Mat4 *)Model_NewMemoryOrFail(m, size);
+        m->local = (struct Mat44 *)Model_NewMemoryOrFail(m, size);
+        m->world = (struct Mat44 *)Model_NewMemoryOrFail(m, size);
     }
     for (int i = 0; i < m->data->bones; i++) {
         Vfpu_Mat4Identity(&m->local[i]);

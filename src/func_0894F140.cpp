@@ -1,15 +1,16 @@
+#include "game/vec.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 typedef struct __attribute__((aligned(16))) V { float x, y, z; unsigned int w; } V;
-typedef struct __attribute__((aligned(16))) M { float m[4][4]; } M;
 typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
 typedef struct Zoom { int count; int a0, a1; int r, g, b; int alpha; float sx, sy; float tex; float mx, my, ox, oy; } Zoom;
 int func_08996A84(void);
-void Vfpu_Mat4Identity(M *);
-void sceVfpuOrthoMatrix(M *, float, float, float, float, float, float);
-void sceGuSetMatrix(int, M *);
-void func_089994E4(M *, V *, V *, V *);
+void Vfpu_Mat4Identity(Mat44A *);
+void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
+void sceGuSetMatrix(int, Mat44A *);
+void func_089994E4(Mat44A *, V *, V *, V *);
 void sceGuEnable(int);
 void func_0899699C(int);
 void sceGuTexScale(float, float);
@@ -30,7 +31,7 @@ static inline void Pos(Vtx *v, float x, float y, float z) { v->x = x; v->y = y; 
 static inline void Uv(Vtx *v, float a, float b) { v->u = a; v->v = b; }
 #define COL ((alpha << 24 | b << 16) | (g << 8 | r))
 void func_0894F140(Zoom *s) {
-    M proj, view, world;
+    Mat44A proj, view, world;
     V at, eye, up;
     int st = func_08996A84();
     int i, j, n, cnt, step;

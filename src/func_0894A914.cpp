@@ -1,24 +1,24 @@
+#include "game/vec.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct __attribute__((aligned(16))) M4 { float m[4][4]; } M4;
-typedef struct __attribute__((aligned(16))) V4 { float x, y, z, w; } V4;
-typedef struct Obj { M4 mat; char p40[0x5C]; float a[3], b[3]; char pB4[0x134 - 0xB4]; float rx, ry, rz; char p140[0x50]; char sub[0xAC]; signed char f23C, f23D; } Obj;
-extern V4 D_08A1F7BC, D_08A1F7B0;
-void Vfpu_Mat4Identity(M4 *);
-void Vfpu_Mat4Mul(M4 *, const M4 *, const M4 *);
-void Vfpu_Vec3Sub(V4 *, const float *, const float *);
-void Vfpu_Vec3Normalize(V4 *, const V4 *);
-float func_08998954(const V4 *, const V4 *);
-void func_08998984(V4 *, const V4 *, const V4 *);
+typedef struct Obj { Mat44A mat; char p40[0x5C]; float a[3], b[3]; char pB4[0x134 - 0xB4]; float rx, ry, rz; char p140[0x50]; char sub[0xAC]; signed char f23C, f23D; } Obj;
+extern Vec4A D_08A1F7BC, D_08A1F7B0;
+void Vfpu_Mat4Identity(Mat44A *);
+void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
+void Vfpu_Vec3Sub(Vec4A *, const float *, const float *);
+void Vfpu_Vec3Normalize(Vec4A *, const Vec4A *);
+float func_08998954(const Vec4A *, const Vec4A *);
+void func_08998984(Vec4A *, const Vec4A *, const Vec4A *);
 float sceVfpuScalarAcos(float);
-void func_08947020(M4 *, const M4 *, const V4 *, float);
-void func_08947140(M4 *, const M4 *, float, float, float);
+void func_08947020(Mat44A *, const Mat44A *, const Vec4A *, float);
+void func_08947140(Mat44A *, const Mat44A *, float, float, float);
 int func_08944860(void *);
-void sceVfpuMatrix4RotX(M4 *, const M4 *, float);
-void sceVfpuMatrix4RotY(M4 *, const M4 *, float);
-void sceVfpuMatrix4RotZ(M4 *, const M4 *, float);
-static inline void Align(M4 *a, const V4 *ref, const V4 *d, V4 *ax, float *flip) {
+void sceVfpuMatrix4RotX(Mat44A *, const Mat44A *, float);
+void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
+void sceVfpuMatrix4RotZ(Mat44A *, const Mat44A *, float);
+static inline void Align(Mat44A *a, const Vec4A *ref, const Vec4A *d, Vec4A *ax, float *flip) {
     float dot = func_08998954(ref, d);
     if (dot >= 0.999999f) { Vfpu_Mat4Identity(a); return; }
     if (dot <= -0.999999f) { Vfpu_Mat4Identity(a); *flip = -1.0f; return; }
@@ -31,7 +31,7 @@ static inline void Rot3(Obj *o, float x, float y, float z) {
             else if (x == 0.0f && y == 0.0f && z != 0.0f) sceVfpuMatrix4RotZ(&o->mat, &o->mat, z);
             else func_08947140(&o->mat, &o->mat, x, y, z);
 }
-static inline void Sw(Obj *o, M4 *pc, M4 *pd, int mode) {
+static inline void Sw(Obj *o, Mat44A *pc, Mat44A *pd, int mode) {
         switch (mode) {
         case 0: case 1:
             if (func_08944860(o->sub)) func_08947140(&o->mat, &o->mat, o->rx, o->ry, o->rz);
@@ -49,7 +49,7 @@ static inline void Sw(Obj *o, M4 *pc, M4 *pd, int mode) {
         }
 }
 static inline void Rot(Obj *o, int mode) {
-        M4 c, d;
+        Mat44A c, d;
         Vfpu_Mat4Identity(&c);
         Vfpu_Mat4Identity(&d);
         Vfpu_Mat4Identity(&o->mat);
@@ -58,7 +58,7 @@ static inline void Rot(Obj *o, int mode) {
 void func_0894A914(Obj *o, int mode) {
     if (o->f23D & 0x20) return;
     if (mode == 7) {
-        V4 d, ax; M4 a, b;
+        Vec4A d, ax; Mat44A a, b;
         d.x = 0.0f; d.y = 0.0f; d.z = 0.0f;
         ax.x = 0.0f; ax.y = 0.0f; ax.z = 0.0f; ax.w = 1.0f;
         Vfpu_Mat4Identity(&a);

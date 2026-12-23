@@ -1,9 +1,5 @@
-struct Vec3 {
-    float x, y, z;
-};
-struct __attribute__((aligned(16))) Vec4 {
-    float x, y, z, w;
-};
+#include "game/vec.h"
+
 struct Vert24 {
     float u, v;
     unsigned int col;
@@ -12,7 +8,7 @@ struct Vert24 {
 void *sceGuGetMemory(int);
 float func_08988E4C(float);
 float func_08988F74(float);
-void func_08998BD4(struct Vec4 *, void *, struct Vec4 *);
+void func_08998BD4(struct Vec4A *, void *, struct Vec4A *);
 void sceGuDrawArray(int, int, int, void *, void *);
 void func_088F8FE4(void *a0, struct Vec3 *a1, int segs, unsigned int centerCol, unsigned int edgeCol, float radius) {
     float theta = 0.0f;
@@ -27,7 +23,7 @@ void func_088F8FE4(void *a0, struct Vec3 *a1, int segs, unsigned int centerCol, 
     v[0].z = a1->z;
     da = 360.0f / (float)segs;
     for (i = segs + 1; i > 0; i--) {
-        struct Vec4 pt;
+        struct Vec4A pt;
         float rad = theta * 0.017453292f;
         pt.x = func_08988E4C(rad) * radius;
         pt.y = 0.0f;

@@ -1,5 +1,6 @@
+#include "game/vec.h"
+
 extern "C" {
-struct __attribute__((aligned(16))) V { float x, y; };
 union Color { int value; unsigned char rgba[4]; };
 struct Mob { int flags; void *f4; };
 struct Img { int f0, f4, f8, w, h; };
@@ -7,10 +8,10 @@ struct S { char p[0x48]; Mob *mob; char q[0x9C]; int fE8, fEC, fF0, fF4; };
 extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089BBAE0[1], D_089A7898[1];
 int Mob_FindPart(void *, const char *);
 Color Mob_GetPartColor(void *, int);
-void func_088E4D58(void *, int, V *);
+void func_088E4D58(void *, int, Vec2A *);
 int func_088E4D08(void *, int);
 Img *TexBank_GetImage(int);
-void func_088BA104(Mob *, const char *, V *);
+void func_088BA104(Mob *, const char *, Vec2A *);
 void *Actor_FindByKind(int);
 int func_088286D4(void *, int, int);
 int func_088251EC(int, void *, int);
@@ -19,12 +20,12 @@ int func_088270A0(void *);
 const char *ChaData_Text0(int);
 int func_08825BF4(int);
 void func_088BE3F8(S *, Mob *, float, float, int, int, const char *, int, int);
-void func_088942EC(V *, int, int, int, int, int, int);
+void func_088942EC(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
 void func_088BF34C(S *s)
 {
     Color c;
-    V t, p, q;
+    Vec2A t, p, q;
     int part, text;
     void *act = Actor_FindByKind(0);
     int first = s->fF0 - s->fF4;
@@ -44,7 +45,7 @@ void func_088BF34C(S *s)
         func_088E4D58(s->mob->f4, part, &t);
         p.x = t.x + 8.0f;
         p.y = t.y - 2.0f;
-        V off;
+        Vec2A off;
         off.x = 0.0f;
         off.y = 0.0f;
         func_088BA104(s->mob, D_089BBAE0, &off);

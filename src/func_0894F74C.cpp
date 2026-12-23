@@ -1,13 +1,12 @@
+#include "game/vec.h"
+
 extern "C" {
-typedef struct __attribute__((aligned(16))) V { float x, y, z; int w; } V;
-typedef struct __attribute__((aligned(16))) M { float m[4][4]; } M;
 typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
-typedef struct V3 { float x, y, z; } V3;
-typedef struct Arg { int r, g, b, a; V3 pos; float zoom; float amount; } Arg;
-void Vfpu_Mat4Identity(M *);
-void sceVfpuOrthoMatrix(M *, float, float, float, float, float, float);
-void sceGuSetMatrix(int, M *);
-void func_089994E4(M *, V *, V *, V *);
+typedef struct Arg { int r, g, b, a; Vec3 pos; float zoom; float amount; } Arg;
+void Vfpu_Mat4Identity(Mat44A *);
+void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
+void sceGuSetMatrix(int, Mat44A *);
+void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 void sceGuEnable(int);
 void sceGuTexOffset(float, float);
 void *sceGuGetMemory(int);
@@ -22,7 +21,7 @@ void sceGuDepthMask(int);
 int func_0894E374(void);
 void sceGuSetAllStatus(int);
 void sceGuTexScale(float, float);
-static inline void Set(V *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; v->w = 0; }
+static inline void Set(Vec3WA *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; v->w = 0; }
 void sceGuTexWrap(int, int);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -30,7 +29,7 @@ static inline int Ceil(float f) { if (f - (float)(int)f != 0.0f) f += 1.0f; retu
 #define COLOR(a) (((a) << 24 | b << 16) | (g << 8 | r))
 #define VTX(q, a_, b_, c, d) a_ = MIN(MAX(a_, 0.0f), 1.0f); b_ = MIN(MAX(b_, 0.0f), 1.0f); (q)->u = a_; (q)->v = b_; (q)->x = c; (q)->y = d; (q)->z = 0.0f; (q)->color = COLOR(a); n++; q++
 void func_0894F74C(Arg *s) {
-    M proj, view, world; V at, eye, up;
+    Mat44A proj, view, world; Vec3WA at, eye, up;
     int st = func_08996A84();
     int n, ny, r, g, b, a;
     float w, h, sp, wx, zoom, wy, hx, hy, zx, zy, t, u, tv, x, y;
@@ -58,7 +57,7 @@ void func_0894F74C(Arg *s) {
     func_0894E374();
     w = 512.0f; h = w; wx = 3.0f;
     zoom = s->zoom;
-    V3 pos; pos.x = s->pos.x; pos.y = s->pos.y; pos.z = s->pos.z;
+    Vec3 pos; pos.x = s->pos.x; pos.y = s->pos.y; pos.z = s->pos.z;
     r = s->r; g = s->g; b = s->b; hx = w * 0.5f; hy = h * 0.5f; wy = h * wx / w; a = s->a; t = w / wx; zy = w * zoom / h;
     int nx = Ceil(t) * 2 + 2; ny = Ceil(h / wy); v = (Vtx *)sceGuGetMemory((nx + ny * 2) * sizeof(Vtx));
     v->u = pos.x / w; v->v = pos.y / h; v->x = pos.x; v->y = pos.y; v->z = 0.0f; v->color = b << 16 | g << 8 | r;

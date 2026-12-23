@@ -1,5 +1,6 @@
+#include "game/vec.h"
+
 struct Script { char p0[8]; union { int *pc; char *str; }; char pC[0x44 - 0xC]; char *base; char p48[0x70 - 0x48]; int res; int res2; char p78[0xE0 - 0x78]; };
-struct __attribute__((aligned(16))) V3 { float x, y, z; };
 struct GameState { int f0; unsigned int f4; int f8; };
 struct Field { char p[0x80]; Script sub[2]; };
 struct Sub { char p[0x1C0]; unsigned char b0, b1, b2, b3; void Set0(bool v) { b0 = v; } void Set1(bool v) { b1 = v; } void Set2(bool v) { b2 = v; } void Set3(bool v) { b3 = v; } };
@@ -24,7 +25,7 @@ extern "C" void func_0895BB6C(char *p);
 extern "C" int func_089681BC(void);
 extern "C" int func_0895BB08(void);
 extern "C" void func_0895BB84(void);
-extern "C" void func_08961920(V3 *p);
+extern "C" void func_08961920(Vec3A *p);
 extern "C" void func_089684E8(unsigned char a, int b);
 extern "C" void func_08968558(Script *s);
 extern "C" void func_08968390(char *p);
@@ -42,7 +43,7 @@ extern "C" int func_08961E00(int a);
 extern "C" Actor *Actor_FindByKind(int k);
 extern "C" Actor *Actor_FindByName(int *name);
 extern "C" void func_089253A8(Actor *a, Actor *b, int c, int d, int e, int f, float g);
-extern "C" void Actor_GetPos(Actor *a, V3 *p);
+extern "C" void Actor_GetPos(Actor *a, Vec3A *p);
 extern "C" void func_08965D04(int a);
 extern "C" void func_08965D3C(int *pc, int a, int b, int c);
 extern "C" Field *Field_Get(void);
@@ -141,7 +142,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->pc += 1;
         break;
     case 8: {
-        V3 v;
+        Vec3A v;
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
@@ -231,7 +232,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     }
     case 25: {
         Actor *ac;
-        V3 pos;
+        Vec3A pos;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         ac = Actor_FindByKind(*a);
         if (ac) {

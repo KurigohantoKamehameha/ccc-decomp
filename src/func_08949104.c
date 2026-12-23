@@ -1,5 +1,6 @@
-typedef struct V3 { float x, y, z; } V3;
-typedef struct Spr { char pad[0xC8]; short a; short b; char padCC[0x100 - 0xCC]; V3 pos; char pad10C[0x1A4 - 0x10C]; int layer; char pad1A8[0x23E - 0x1A8]; short id; } Spr;
+#include "game/vec.h"
+
+typedef struct Spr { char pad[0xC8]; short a; short b; char padCC[0x100 - 0xCC]; Vec3 pos; char pad10C[0x1A4 - 0x10C]; int layer; char pad1A8[0x23E - 0x1A8]; short id; } Spr;
 typedef struct Ctx { char pad[0xF4]; int fF4; int fF8; } Ctx;
 typedef struct Cam { char pad[0x90]; short flags; char pad92[0x120 - 0x92]; float sx, sy; } Cam;
 typedef struct Img { char pad[0x40]; int f40; } Img;
@@ -13,7 +14,7 @@ extern void func_0893FF88(int, unsigned char, Img *, int, void *, float, float);
 void func_08949104(Spr *s, Ctx *c, void *dst)
 {
     unsigned int n = 0;
-    V3 v;
+    Vec3 v;
     Img *img;
     if (s->a >= 0) {
         func_08953420(dst, s->a, 0, c->fF4);

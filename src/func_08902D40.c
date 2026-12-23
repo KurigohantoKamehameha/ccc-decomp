@@ -1,16 +1,14 @@
-struct Vec4 {
-    float x, y, z;
-    int w;
-};
+#include "game/vec.h"
+
 struct Slot {
     int f0;
     int f4;
     int f8;
     int fC;
-    struct Vec4 v1;
-    struct Vec4 v2;
-    struct Vec4 v3;
-    struct Vec4 v4;
+    struct Vec3W v1;
+    struct Vec3W v2;
+    struct Vec3W v3;
+    struct Vec3W v4;
 };
 struct Entry {
     char pad[0x10];
@@ -22,7 +20,7 @@ struct Obj {
     int f0;
 };
 struct Entry *func_08902ADC(struct Obj *, int);
-void func_08902D40(struct Obj *s, int a1, int idx, int a3, int a4, struct Vec4 *v1, struct Vec4 *v2, struct Vec4 *v3) {
+void func_08902D40(struct Obj *s, int a1, int idx, int a3, int a4, struct Vec3W *v1, struct Vec3W *v2, struct Vec3W *v3) {
     struct Slot *slot = 0;
     struct Entry *e;
     if (idx < 0 || idx >= 3) return;

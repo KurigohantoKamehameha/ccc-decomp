@@ -1,19 +1,15 @@
-struct Vec3 {
-    float x, y, z;
-};
-struct __attribute__((aligned(16))) Vec4 {
-    float x, y, z, w;
-};
+#include "game/vec.h"
+
 struct Plane {
     float a, b, c, d;
 };
-void func_088F5258(struct Vec4 *, void *, int);
-int func_088F4E08(struct Vec4 *, struct Vec3 *, struct Vec4 *, struct Vec4 *, int, float);
+void func_088F5258(struct Vec4A *, void *, int);
+int func_088F4E08(struct Vec4A *, struct Vec3 *, struct Vec4A *, struct Vec4A *, int, float);
 int func_088F5740(struct Vec3 *a0, struct Plane *a1, void *a2, int a3, float f0) {
     float dists[6];
-    struct Vec4 normal;
-    struct Vec4 verts[4];
-    struct Vec4 hit;
+    struct Vec4A normal;
+    struct Vec4A verts[4];
+    struct Vec4A hit;
     int i, cnt;
     cnt = 0;
     if (a3) {

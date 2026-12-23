@@ -1,6 +1,7 @@
+#include "game/vec.h"
+
 extern "C" {
-struct __attribute__((aligned(16))) V4 { float x, y; int z, w; };
-typedef V4 V2; typedef V4 Pt;
+typedef Vec2WA V2; typedef Vec2WA Pt;
 struct Sel { int a, b; unsigned char c; };
 struct PMF { short d; short i; void *f; };
 struct Rgba { unsigned char r, g, b, a; };
@@ -9,7 +10,7 @@ struct Item { char p0[0x88]; int count; };
 struct Ind { char p0[0x24]; int n; };
 struct Obj {
     char p0[0x50]; char bg[0x60]; char main[0x60]; char state[0x14];
-    Sel sel; char p130[0x24]; int n; char p158[0x18]; V4 pos; char p180[0x10]; char popup[0x130]; char anim[1];
+    Sel sel; char p130[0x24]; int n; char p158[0x18]; Vec2WA pos; char p180[0x10]; char popup[0x130]; char anim[1];
 };
 extern PMF D_089BC760, D_089BC768, D_089BC770;
 extern const char D_089BCA50[1], D_089BCA5C[1], D_089BCA68[1], D_089BCA74[1], D_089BCA80[1];
@@ -63,7 +64,7 @@ extern "C" void func_088CAA50(Obj *o) {
         if (txt) {
             Pt p;
             p.x = 0.0f; p.y = 0.0f;
-            V4 *pp = &p; int id = Layout_FindPart(o->main, D_089BCA68); Layout_GetPartPos(o->main, id, pp);
+            Vec2WA *pp = &p; int id = Layout_FindPart(o->main, D_089BCA68); Layout_GetPartPos(o->main, id, pp);
             V2 t; V2 *pt = &t;
             t.x = p.x; t.y = p.y;
             int m = Text_Measure(txt, (int)size.x, -1); t.x -= m; t.x += size.x; t.y += size.y * 0.5f;
@@ -74,7 +75,7 @@ extern "C" void func_088CAA50(Obj *o) {
         Layout_ShowPartNamed(o->main, D_089BCA68, show);
         Layout_Draw(o->bg);
         Layout_Draw(o->main);
-        { int id = Layout_FindPart(o->main, D_089BCA80); V4 q;
+        { int id = Layout_FindPart(o->main, D_089BCA80); Vec2WA q;
         q.x = 0.0f; q.y = 0.0f;
         Layout_GetPartPos(o->main, id, &q);
         q.y += sel.b * 19.0f;

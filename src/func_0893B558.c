@@ -1,19 +1,20 @@
-typedef struct M { float m[16]; } M;
+#include "game/vec.h"
+
 typedef union K { int i; struct { unsigned char r, g, b, a; } c; } K;
 typedef struct C { float f0; int f4; K f8; K fC; } C;
-typedef struct B { char p0[4]; int f4; int f8; char pC[4]; int f10; char p14[8]; C *f1C; char p20[0x78]; float f98; char p9C[0x18]; float fB4; char pB8[0xCC]; union { int i; struct { char p[3]; unsigned char on; } b; } f184; char p188[0x18]; M m1A0; } B;
+typedef struct B { char p0[4]; int f4; int f8; char pC[4]; int f10; char p14[8]; C *f1C; char p20[0x78]; float f98; char p9C[0x18]; float fB4; char pB8[0xCC]; union { int i; struct { char p[3]; unsigned char on; } b; } f184; char p188[0x18]; Mat4 m1A0; } B;
 typedef struct A { char p[0xD0]; int fD0; } A;
 void *memcpy(void *, const void *, unsigned int);
-void func_0893B238(M *, B *);
+void func_0893B238(Mat4 *, B *);
 int func_088E8244(float, float, float, float, float, int, int, int, int, int, int, int);
 int func_0893B558(A *a, B *b)
 {
     C *c = b->f1C;
     int r = 1;
     if (b->f184.b.on) {
-        M m;
+        Mat4 m;
         K k0, k1;
-        memcpy(&m, &b->m1A0, sizeof(M));
+        memcpy(&m, &b->m1A0, sizeof(Mat4));
         func_0893B238(&m, b);
         k0.i = c->f8.i;
         k1.i = c->fC.i;

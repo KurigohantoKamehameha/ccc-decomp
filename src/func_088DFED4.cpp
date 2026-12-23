@@ -1,15 +1,15 @@
-struct __attribute__((aligned(16))) Mat { float m[4][4]; };
-struct P3 { float x, y, z; };
-struct Eff { char p[0x108]; P3 pos; };
+#include "game/vec.h"
+
+struct Eff { char p[0x108]; Vec3 pos; };
 struct Obj { char p[0x54]; int state; char q[0x88]; int kind; char r[0x84]; void *model; char s[8]; float y; };
-extern "C" { int func_08968354(int); void Vfpu_Mat4Identity(Mat *); void func_088FCBF0(void *, int, Mat *); Eff *func_089566C4(int, int); }
+extern "C" { int func_08968354(int); void Vfpu_Mat4Identity(Mat44A *); void func_088FCBF0(void *, int, Mat44A *); Eff *func_089566C4(int, int); }
 extern "C" void func_088DFED4(Obj *o)
 {
-    Mat m;
+    Mat44A m;
     void *mdl = o->model;
     int ids[3] = { 5, 6, 7 };
     int one[1] = { 9 };
-    P3 a, b;
+    Vec3 a, b;
     int id, n;
     int *p;
     if (mdl && !func_08968354(0x100)) {

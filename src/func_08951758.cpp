@@ -1,25 +1,24 @@
+#include "game/vec.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct V3 { float x, y, z; } V3;
-typedef struct __attribute__((aligned(16))) V4 { float x, y, z, w; } V4;
-typedef struct __attribute__((aligned(16))) M4 { float m[4][4]; } M4;
-typedef struct Vtx { float u, v; int color; V3 pos; } Vtx;
+typedef struct Vtx { float u, v; int color; Vec3 pos; } Vtx;
 typedef struct Hex { Vtx v[8]; } Hex;
-typedef struct Work { Hex hex[126]; M4 m0[126]; M4 mat[126]; V3 pos[126]; V3 dir[126]; V3 rot[126]; V3 spin[126]; V3 scale[126]; unsigned char alpha[4][126]; unsigned char wait[126]; } Work;
+typedef struct Work { Hex hex[126]; Mat44A m0[126]; Mat44A mat[126]; Vec3 pos[126]; Vec3 dir[126]; Vec3 rot[126]; Vec3 spin[126]; Vec3 scale[126]; unsigned char alpha[4][126]; unsigned char wait[126]; } Work;
 typedef struct Shatter { Work *w; int f4, f8; unsigned char fC, fD, fE, fF, f10, f11; } Shatter;
-typedef struct Corner { V3 v[6]; } Corner;
+typedef struct Corner { Vec3 v[6]; } Corner;
 extern Shatter D_08B6C970;
 extern Corner D_08A2B460;
 void *memcpy(void *, const void *, unsigned int);
-void Vfpu_Vec3Add(V3 *, const V3 *, const V3 *);
-void Vfpu_Vec3Sub(V3 *, const V3 *, const V3 *);
-void func_0899879C(V3 *, const V3 *);
+void Vfpu_Vec3Add(Vec3 *, const Vec3 *, const Vec3 *);
+void Vfpu_Vec3Sub(Vec3 *, const Vec3 *, const Vec3 *);
+void func_0899879C(Vec3 *, const Vec3 *);
 float func_08946C30(void);
 float func_08946C70(void);
-void Vfpu_Mat4Identity(M4 *);
-void func_089989F8(V4 *, float, float, float, float);
-void func_08998CAC(M4 *, M4 *, V4 *);
+void Vfpu_Mat4Identity(Mat44A *);
+void func_089989F8(Vec4A *, float, float, float, float);
+void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
 int func_08946A84(void);
 static inline unsigned char Mod(unsigned int a, unsigned char m) { return a & m; }
 #define Rand7() Mod(func_08946A84(), 7)
@@ -30,7 +29,7 @@ static inline unsigned char Mod(unsigned int a, unsigned char m) { return a & m;
 #define NEXT_A pos.x += 48.0f; n++;
 #define NEXT_B pos.x += 48.0f; n++;
 #define INIT_HEX(X) { \
-    V3 d; unsigned char r; \
+    Vec3 d; unsigned char r; \
     func_0899879C(&D_08B6C970.w->hex[n].v[0].pos, &pos); \
     Vfpu_Vec3Add(&D_08B6C970.w->hex[n].v[1].pos, &pos, &c.v[0]); \
     Vfpu_Vec3Add(&D_08B6C970.w->hex[n].v[2].pos, &pos, &c.v[1]); \
@@ -74,8 +73,8 @@ void func_08951758(void)
     float spd = 2.0f;
     int count[8] = {0};
     Corner c;
-    V3 pos, center;
-    V4 t;
+    Vec3 pos, center;
+    Vec4A t;
     float scaleU, scaleV;
     int row, i, n, j;
     memcpy(&c, &D_08A2B460, sizeof(c));

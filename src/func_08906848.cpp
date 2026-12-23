@@ -1,9 +1,10 @@
+#include "game/vec.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct V4 { float x, y, z, w; } V4;
 float sqrtf(float);
-void func_08906848(V4 *out, V4 *plane, V4 *m) {
+void func_08906848(Vec4 *out, Vec4 *plane, Vec4 *m) {
     float depth;
     depth = plane->z;
     float len = plane->w;

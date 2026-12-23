@@ -1,26 +1,26 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct M { float m[16]; } __attribute__((aligned(16))) M;
-typedef struct V { float x, y, z; int w; } V;
-void func_08940710(M *);
-M *func_089407B4(M *);
-void sceGuSetMatrix(int, M *);
+#include "game/vec.h"
+
+void func_08940710(Mat4A *);
+Mat4A *func_089407B4(Mat4A *);
+void sceGuSetMatrix(int, Mat4A *);
 void func_08940928(float *);
 void func_08940948(float *);
-void sceVfpuOrthoMatrix(M *, float, float, float, float, float, float);
-void func_089994E4(M *, V *, V *, V *);
+void sceVfpuOrthoMatrix(Mat4A *, float, float, float, float, float, float);
+void func_089994E4(Mat4A *, Vec3W *, Vec3W *, Vec3W *);
 void func_08956238(int mode)
 {
     if (mode == 0) {
-        M m, v;
+        Mat4A m, v;
         func_08940710(&m);
         sceGuSetMatrix(0, &m);
         sceGuSetMatrix(1, func_089407B4(&v));
     } else if (mode == 1) {
-        M p;
+        Mat4A p;
         float n = 0.0f, f = 0.0f;
-        M v;
-        V eye, at, up;
+        Mat4A v;
+        Vec3W eye, at, up;
         Vfpu_Mat4Identity(&p);
         func_08940928(&n);
         func_08940948(&f);

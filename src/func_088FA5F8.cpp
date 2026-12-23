@@ -1,41 +1,41 @@
-typedef struct __attribute__((aligned(16))) V4 { float x, y, z; int w; } V4;
-typedef struct __attribute__((aligned(16))) M { float m[16]; } M;
+#include "game/vec.h"
+
 typedef struct Cell { int n; int *idx; } Cell;
 typedef struct Tri { int a, b, c, d, e; } Tri;
 typedef struct Off { int x, z; } Off;
-typedef struct Grid { char p0[0x14]; Cell *cells; Tri *tris; V4 *pts; char p20[4]; short w, h; float ox, oz; } Grid;
+typedef struct Grid { char p0[0x14]; Cell *cells; Tri *tris; Vec3WA *pts; char p20[4]; short w, h; float ox, oz; } Grid;
 typedef struct Map { char p0[0x10]; char cam[0x2D4]; void *tex; } Map;
 typedef struct Act { char p0[0x30]; float x, y, z; } Act;
 typedef struct Sys { char p0[0x30]; int color; } Sys;
 extern "C" {
 extern Off D_08A29888[21];
-void Vfpu_Mat4Identity(M *);
-M *Camera_GetProjection(void *);
-M *Camera_GetView(void *);
-void Vfpu_Mat4Mul(M *, M *, M *);
-void sceGuSetMatrix(int, M *);
+void Vfpu_Mat4Identity(Mat4A *);
+Mat4A *Camera_GetProjection(void *);
+Mat4A *Camera_GetView(void *);
+void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
+void sceGuSetMatrix(int, Mat4A *);
 void func_0899728C(int, int, int, int, void *);
 Sys *func_08961B3C(void);
-void func_088F8F34(V4 *, int, unsigned int);
+void func_088F8F34(Vec3WA *, int, unsigned int);
 }
 extern "C"
 void func_088FA5F8(Map *o, Grid *g, int *seen, int unused, Act *a, float alpha)
 {
-    V4 v[3];
-    M m;
-    M bias;
-    V4 *pts = g->pts;
+    Vec3WA v[3];
+    Mat4A m;
+    Mat4A bias;
+    Vec3WA *pts = g->pts;
     int gx, gz;
     int i, k;
     if (o->tex) {
-        M *proj;
+        Mat4A *proj;
         Vfpu_Mat4Identity(&bias);
         bias.m[0] = 0.5f;
         bias.m[5] = -0.5f;
         bias.m[8] = 0.5f;
         bias.m[9] = 0.5f;
         proj = Camera_GetProjection(o->cam);
-        M *view = Camera_GetView(o->cam); Vfpu_Mat4Mul(&m, proj, view);
+        Mat4A *view = Camera_GetView(o->cam); Vfpu_Mat4Mul(&m, proj, view);
         Vfpu_Mat4Mul(&m, &bias, &m);
         sceGuSetMatrix(3, &m);
         Vfpu_Mat4Identity(&m);

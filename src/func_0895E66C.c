@@ -1,10 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
-struct __attribute__((aligned(16))) Vec4 {
-    float x, y, z;
-    int w;
-};
+#include "game/vec.h"
+
 struct GlobalA {
     char pad0[0x330];
     float f330;
@@ -32,7 +30,7 @@ struct Obj {
 
 extern struct GlobalA *D_08A27468;
 void *Actor_FindByKind(int);
-void func_08963A2C(struct Obj *, struct Vec4 *, float);
+void func_08963A2C(struct Obj *, struct Vec3WA *, float);
 int func_088F5A40(void *);
 void func_088FBE50(void *);
 void func_08965FD8(void);
@@ -42,14 +40,14 @@ void func_0895FC54(struct Obj *);
 void func_089650B4(struct Obj *);
 void func_0895E66C(struct Obj *s) {
     if (s->fC) {
-        struct Vec4 pos;
+        struct Vec3WA pos;
         void *act = Actor_FindByKind(D_08A27468->f3BC);
         int n, i;
         if (act) {
             Actor_GetPos(act, &pos);
         } else {
-            struct Vec4 tmp;
-            struct Vec4 *pt = &tmp;
+            struct Vec3WA tmp;
+            struct Vec3WA *pt = &tmp;
             tmp.x = D_08A27468->f330;
             tmp.y = D_08A27468->f334;
             tmp.z = D_08A27468->f338;

@@ -1,3 +1,4 @@
-struct Vec4 { float x, y, z; int w; };
-struct Camera { unsigned int dirty; int f4, f8; int fC; int f10; float fov; float f18; float f1C; Vec4 eye; Vec4 at; Vec4 up; };
-extern "C" void func_088F2CA4(Camera* c, const Vec4* v){ c->up = *v; c->dirty |= 2; }
+#include "game/vec.h"
+
+struct Camera { unsigned int dirty; int f4, f8; int fC; int f10; float fov; float f18; float f1C; Vec3W eye; Vec3W at; Vec3W up; };
+extern "C" void func_088F2CA4(Camera* c, const Vec3W* v){ c->up = *v; c->dirty |= 2; }

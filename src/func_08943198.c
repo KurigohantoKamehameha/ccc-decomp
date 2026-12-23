@@ -1,7 +1,8 @@
+#include "game/vec.h"
+
 typedef struct Rec { unsigned short f0, f2, f4; char p6; signed char f7, f8, f9; unsigned short fA; signed char fC, fD; } Rec;
 typedef struct Em { unsigned short f0, f2; float f4; unsigned short f8, fA, fC, fE, f10, f12, f14, f16, f18, f1A, f1C, f1E; } Em;
-typedef struct F4 { float x, y, z, w; } F4;
-typedef struct O { F4 *k0; char *k4, *k8, *kC, *k10, *k14, *k18, *k1C, *k20, *k24, *k28, *k2C, *k30, *k34; char p38[0xC]; char s44[0x14]; char s58[0x20]; char s78[0x1C]; char s94[0x10]; float fA4; int fA8; int fAC; float fB0, fB4, fB8, fBC, fC0, fC4, fC8, fCC, fD0; unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; unsigned char c0 : 1, c1 : 2, c3 : 2, c5 : 3; short d6; short d8; short dA; unsigned char dc; signed char dd; char de; char pdf[0xF4 - 0xDF]; int f4, f8; } O;
+typedef struct O { Vec4 *k0; char *k4, *k8, *kC, *k10, *k14, *k18, *k1C, *k20, *k24, *k28, *k2C, *k30, *k34; char p38[0xC]; char s44[0x14]; char s58[0x20]; char s78[0x1C]; char s94[0x10]; float fA4; int fA8; int fAC; float fB0, fB4, fB8, fBC, fC0, fC4, fC8, fCC, fD0; unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; unsigned char c0 : 1, c1 : 2, c3 : 2, c5 : 3; short d6; short d8; short dA; unsigned char dc; signed char dd; char de; char pdf[0xF4 - 0xDF]; int f4, f8; } O;
 typedef struct G { char p[0xD8]; int fD8; } G;
     G *func_08944184(void); int func_089560F8(char *); int func_08956100(char *); int func_08956108(char *); int func_089560BC(char *); unsigned func_089560B4(char *);
     void func_08944880(void *, char *); void func_08944A50(void *, char *); void func_08944CB8(void *, char *); void func_08944EB0(void *, char *);
@@ -55,7 +56,7 @@ int func_08943198(O *o, char *base, Rec *r, short id, unsigned char c, int fl)
             func_08944A50(o->s58, o->k8);
             func_08944CB8(o->s78, o->kC);
             func_08944EB0(o->s94, o->k10);
-            o->k0 = (F4 *)(r->fA ? base + r->fA : 0);
+            o->k0 = (Vec4 *)(r->fA ? base + r->fA : 0);
             if (o->k0 && o->fA8 != 6) {
                 o->fB0 = o->k0->x;
                 o->fB4 = o->k0->y;

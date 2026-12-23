@@ -1,25 +1,24 @@
-struct Vec3 { float x, y, z; };
-struct __attribute__((aligned(16))) Vec4 { float x, y, z, w; };
-struct __attribute__((aligned(16))) Mat4 { float m[4][4]; };
-struct Mgr { char p0[0x19C20]; Mat4 view; };
+#include "game/vec.h"
+
+struct Mgr { char p0[0x19C20]; Mat44A view; };
 extern "C" {
 void *memcpy(void *, const void *, unsigned);
-void func_08998BD4(Vec4 *, const Mat4 *, const Vec4 *);
+void func_08998BD4(Vec4A *, const Mat44A *, const Vec4A *);
 float Vfpu_Sqrtf(float);
-void func_08998A9C(Vec4 *, const Vec4 *);
+void func_08998A9C(Vec4A *, const Vec4A *);
 void func_089123AC(Mgr *, int, int);
 void func_089124B0(Mgr *, int, int);
 }
 template<class T> inline T Min(const T &v, const T &hi) { T r = v; if (hi < r) r = hi; return r; }
 template<class T> inline T Clamp(T v, const T &lo, const T &hi) { T r = lo; if (r <= v) r = Min(v, hi); return r; }
-inline Vec4 Normalize(const Vec4 &v) { Vec4 r; func_08998A9C(&r, &v); r.w = 0.0f; return r; }
-inline void Set(Vec4 &v, float x, float y, float z, float w) { v.x = x; v.y = y; v.z = z; v.w = w; }
+inline Vec4A Normalize(const Vec4A &v) { Vec4A r; func_08998A9C(&r, &v); r.w = 0.0f; return r; }
+inline void Set(Vec4A &v, float x, float y, float z, float w) { v.x = x; v.y = y; v.z = z; v.w = w; }
 extern "C" void func_08912100(Mgr *mgr, int h, const Vec3 *pos, float near, float far, float volNear, float volFar) {
     if (!h) return;
-    Vec4 d;
-    Vec4 in;
-    Vec4 *pin = &in;
-    Mat4 m;
+    Vec4A d;
+    Vec4A in;
+    Vec4A *pin = &in;
+    Mat44A m;
     Set(in, pos->x, pos->y, pos->z, 1.0f);
     memcpy(&m, &mgr->view, sizeof(m));
     func_08998BD4(&d, &m, pin);

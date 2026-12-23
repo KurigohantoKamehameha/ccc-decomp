@@ -1,6 +1,5 @@
-typedef struct Vec3 {
-    float x, y, z;
-} Vec3;
+#include "game/vec.h"
+
 typedef struct Grid {
     char pad0[0x10];
     float ox;

@@ -1,5 +1,6 @@
-typedef struct { float x, y, z; } __attribute__((aligned(16))) V3;
-typedef struct { char p[0x20]; V3 pos; } Obj;
+#include "game/vec.h"
+
+typedef struct { char p[0x20]; Vec3A pos; } Obj;
 typedef struct { char p[0x14]; int f14; } Anim;
 typedef struct { char p[8]; Anim *f8; } Model;
 typedef struct Actor { char p0[0x14]; int f14; char p18[0x430 - 0x18]; Obj o; char p460[0x8DC - 0x460]; Model *f8DC; char p8E0[0xAA0 - 0x8E0]; int fAA0; } Actor;
@@ -39,9 +40,9 @@ extern "C" void func_0881E7B0(int a);
 extern "C" void Event_FormatPakName(int *e, int a);
 extern "C" void Event_RequestCharaPak(int *e, int a, int b, int c, int d);
 extern "C" void Event_RequestSakuraPak(int *e, int a);
-extern "C" void Actor_GetPos(Actor *a, V3 *p);
-extern "C" float func_08919B6C(V3 *a, V3 *b);
-extern "C" void func_088D8DE0(int *e, int a, V3 *p, float f);
+extern "C" void Actor_GetPos(Actor *a, Vec3A *p);
+extern "C" float func_08919B6C(Vec3A *a, Vec3A *b);
+extern "C" void func_088D8DE0(int *e, int a, Vec3A *p, float f);
 extern "C" void func_088D9098(int *e);
 extern "C" int func_08820D2C(int *name);
 extern "C" void func_088D90B4(int *e, int a, int b);
@@ -209,9 +210,9 @@ extern "C" int *ScriptOp_Event(Script *s)
         e = Event_Get();
         if (e) {
             if (a) {
-                V3 pos;
-                V3 dir;
-                V3 fwd;
+                Vec3A pos;
+                Vec3A dir;
+                Vec3A fwd;
                 Actor_GetPos(a, &pos);
                 {
                     Obj *o = &a->o;

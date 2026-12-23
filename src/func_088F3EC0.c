@@ -1,19 +1,19 @@
-typedef struct V4 { float x, y, z, w; } V4;
-typedef struct M { float m[16]; } M;
-void func_08919E88(M *, void *);
-void func_08998BD4(V4 *, M *, V4 *);
+#include "game/vec.h"
+
+void func_08919E88(Mat4 *, void *);
+void func_08998BD4(Vec4 *, Mat4 *, Vec4 *);
 void *memcpy(void *, const void *, unsigned int);
 double sqrt(double);
-float func_088F3EC0(V4 *pos, V4 *mn, V4 *mx, void *obj)
+float func_088F3EC0(Vec4 *pos, Vec4 *mn, Vec4 *mx, void *obj)
 {
     float d = 0.0f;
-    M m;
-    V4 p;
-    V4 *pp = &p;
+    Mat4 m;
+    Vec4 p;
+    Vec4 *pp = &p;
     if (obj) {
-        M t;
-        V4 o;
-        V4 v;
+        Mat4 t;
+        Vec4 o;
+        Vec4 v;
         func_08919E88(&t, obj);
         m = t;
         v.x = pos->x;
@@ -31,7 +31,7 @@ float func_088F3EC0(V4 *pos, V4 *mn, V4 *mx, void *obj)
             p.z = o.z;
         }
     } else {
-        memcpy(pp, pos, sizeof(V4));
+        memcpy(pp, pos, sizeof(Vec4));
     }
     if (p.x < mn->x) d += (p.x - mn->x) * (p.x - mn->x);
     if (p.x > mx->x) d += (p.x - mx->x) * (p.x - mx->x);

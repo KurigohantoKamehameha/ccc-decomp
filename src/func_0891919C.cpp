@@ -1,5 +1,6 @@
+#include "game/vec.h"
+
 extern "C" {
-typedef struct Vec { float x, y, z; } Vec;
 typedef struct Grid { int p0, p4, w, h; float ox, oz; int *cells; short **dist; } Grid;
 int rand(void);
 static inline unsigned short Next(unsigned int *a) {
@@ -8,7 +9,7 @@ static inline unsigned short Next(unsigned int *a) {
     *a = *a * 0x343FD + p;
     return (*a >> 16) & 0x7FFF;
 }
-int func_0891919C(Grid *g, Vec *pos, int r, Vec *out) {
+int func_0891919C(Grid *g, Vec3 *pos, int r, Vec3 *out) {
     int list[25];
     unsigned int seed;
     unsigned int *ps = &seed;

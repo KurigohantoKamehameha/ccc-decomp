@@ -1,27 +1,27 @@
-struct __attribute__((aligned(16))) V { float x, y; int z, w; };
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) M2 { float m[2][2]; };
-struct V2 { float x, y; };
 union Color { int rgba; struct { unsigned char r, g, b, a; }; };
-struct Tween { int mode, time, dur, fC; V cur, from, to, step; float afrom, ato, astep, acur; };
+struct Tween { int mode, time, dur, fC; Vec2WA cur, from, to, step; float afrom, ato, astep, acur; };
 struct ColorTween { int mode, time, dur; Color cur, from, to, step; };
-struct Anim { char pad0[0x10]; Tween move; V2 pos; char pad78[8]; ColorTween color; };
+struct Anim { char pad0[0x10]; Tween move; Vec2 pos; char pad78[8]; ColorTween color; };
 struct Slot { int f0, f4; Anim *anim; int fC; };
 struct Mdl { char pad0[0x10]; int numMats; };
 struct Obj { int flags; Mdl *mdl; char pad8[0x208]; Slot *mats; };
 extern "C" {
-V func_089986A8(const V *, const V *);
-V func_089986D0(const V *, const V *);
-V func_08998730(const V *, float);
+Vec2WA func_089986A8(const Vec2WA *, const Vec2WA *);
+Vec2WA func_089986D0(const Vec2WA *, const Vec2WA *);
+Vec2WA func_08998730(const Vec2WA *, float);
 void func_08998ACC(M2 *);
 void sceVfpuMatrix2RotZ(M2 *, const M2 *, float);
-void func_08998AEC(V2 *, const M2 *, const V2 *);
+void func_08998AEC(Vec2 *, const M2 *, const Vec2 *);
 void func_08905040(Obj *);
 }
-inline V Add(const V &a, const V &b) { V r = func_089986A8(&a, &b); return r; }
-inline V Sub(const V &a, const V &b) { V r = func_089986D0(&a, &b); return r; }
-inline V Scale(const V &a, float k) { V r = func_08998730(&a, k); return r; }
-inline V Div(const V &a, float k) { V r = Scale(a, 1.0f / k); return r; }
-inline V &operator+=(V &a, const V &b) { a = Add(a, b); return a; }
+inline Vec2WA Add(const Vec2WA &a, const Vec2WA &b) { Vec2WA r = func_089986A8(&a, &b); return r; }
+inline Vec2WA Sub(const Vec2WA &a, const Vec2WA &b) { Vec2WA r = func_089986D0(&a, &b); return r; }
+inline Vec2WA Scale(const Vec2WA &a, float k) { Vec2WA r = func_08998730(&a, k); return r; }
+inline Vec2WA Div(const Vec2WA &a, float k) { Vec2WA r = Scale(a, 1.0f / k); return r; }
+inline Vec2WA &operator+=(Vec2WA &a, const Vec2WA &b) { a = Add(a, b); return a; }
 #define EACH(M) M(r) M(g) M(b) M(a)
 #define LERP(A, B) c->cur.r = c->A.r + (c->B.r - c->A.r) / (float)c->dur * c->time; c->cur.g = c->A.g + (c->B.g - c->A.g) / (float)c->dur * c->time; c->cur.b = c->A.b + (c->B.b - c->A.b) / (float)c->dur * c->time; c->cur.a = c->A.a + (c->B.a - c->A.a) / (float)c->dur * c->time;
 #define EASE(A, B) c->cur.r = c->A.r + (c->B.r - c->A.r) * (float)t / (float)d; c->cur.g = c->A.g + (c->B.g - c->A.g) * (float)t / (float)d; c->cur.b = c->A.b + (c->B.b - c->A.b) * (float)t / (float)d; c->cur.a = c->A.a + (c->B.a - c->A.a) * (float)t / (float)d;
@@ -86,7 +86,7 @@ void func_08905040(Obj *o) {
             }
             if (active) {
                 M2 m;
-                V2 out, v;
+                Vec2 out, v;
                 func_08998ACC(&m);
                 sceVfpuMatrix2RotZ(&m, &m, tw->acur);
                 v.x = tw->cur.x;

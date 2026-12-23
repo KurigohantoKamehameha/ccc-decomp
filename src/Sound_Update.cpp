@@ -1,15 +1,16 @@
-struct __attribute__((aligned(16))) Mat4 { float m[4][4]; };
+#include "game/vec.h"
+
 struct Chan { const char *name; int f4; int f8; int ch; int f10; int f14; int volume; unsigned char kind; int id; int f24; int times[2]; int index; int f34[3]; };
 struct Fade { int mode; float value; float step; int target; };
-struct Sound { int f0; struct Chan ch[2]; struct Fade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[8]; struct Mat4 view; unsigned char v0; unsigned char v1; };
+struct Sound { int f0; struct Chan ch[2]; struct Fade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[8]; struct Mat44A view; unsigned char v0; unsigned char v1; };
 extern "C" {
-extern struct Mat4 D_08B64E10;
+extern struct Mat44A D_08B64E10;
 extern unsigned char D_08ADFB90[1];
 extern int D_08ADFB94[1];
 extern struct Chan D_08ADFB9C[1];
 extern struct Fade D_08ADFC1C[1];
 extern char *D_08A27468;
-struct Mat4 *func_088F2F2C(void *);
+struct Mat44A *func_088F2F2C(void *);
 int func_08910440(int);
 int Sound_GetStopTimeAt3(int);
 int func_08910A00(int);
@@ -24,7 +25,7 @@ inline unsigned char BaseVolume(struct Sound *s, int ch) { return ch == 0 ? s->v
 inline void SetVolume(struct Sound *s, int ch, int vol) { func_0891052C(ch, (int)((float)vol * ((float)BaseVolume(s, ch) / 10.0f))); }
 inline int Lerp(const int &a, const int &b, const float &t) { return (int)((float)a + (float)(b - a) * t); }
 extern "C" void Sound_Update(struct Sound *s) {
-    struct Mat4 view = D_08B64E10;
+    struct Mat44A view = D_08B64E10;
     if (D_08A27468) view = *func_088F2F2C(D_08A27468 + 0x50);
     s->view = view;
     int n = 0;

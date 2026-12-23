@@ -1,24 +1,23 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct __attribute__((aligned(16))) Vec { float x, y, z, w; };
-struct V3 { float x, y, z; };
-struct M { float m[16]; };
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) M3 { float m[12]; };
-extern "C" M *func_089407B4(M *);
-extern "C" M *func_08940710(M *);
-extern "C" void func_08946EA0(V3 *, V3 *, M *);
-extern "C" V3 *func_08940A28(V3 *out, V3 *in)
+extern "C" Mat4 *func_089407B4(Mat4 *);
+extern "C" Mat4 *func_08940710(Mat4 *);
+extern "C" void func_08946EA0(Vec3 *, Vec3 *, Mat4 *);
+extern "C" Vec3 *func_08940A28(Vec3 *out, Vec3 *in)
 {
-    M proj;
-    M cam;
+    Mat4 proj;
+    Mat4 cam;
     M3 view;
-    Vfpu_Mat4Identity((M *)&view);
-    Vec p;
+    Vfpu_Mat4Identity((Mat4 *)&view);
+    Vec4A p;
     p.x = in->x;
     p.y = in->y;
     p.z = in->z;
-    Vfpu_Mat4Mul((M *)&view, func_089407B4(&proj), (M *)&view);
-    V3 q;
+    Vfpu_Mat4Mul((Mat4 *)&view, func_089407B4(&proj), (Mat4 *)&view);
+    Vec3 q;
     q.x = p.x;
     q.y = p.y;
     q.z = p.z;

@@ -1,10 +1,11 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct V { float x, y, z; } V;
-void func_0894DC30(V *out, const V *p)
+#include "game/vec.h"
+
+void func_0894DC30(Vec3 *out, const Vec3 *p)
 {
-    V d;
-    V c;
+    Vec3 d;
+    Vec3 c;
     c.x = 240.0f;
     c.y = 136.0f;
     c.z = 0.0f;

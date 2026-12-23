@@ -1,4 +1,5 @@
-struct Vec3 { float x, y, z; };
+#include "game/vec.h"
+
 struct Mtx3 {
     Vec3 a;
     float pad0C;

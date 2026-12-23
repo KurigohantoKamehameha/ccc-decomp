@@ -1,5 +1,5 @@
-typedef struct Vec4 { float x, y, z, w; } Vec4;
-typedef struct Mat4 { float m[16]; } Mat4;
+#include "game/vec.h"
+
 extern Mat4 D_08B64E10;
 extern float func_08919E6C(Mat4 *);
 extern void sceVfpuMatrix4Inverse2(Mat4 *, float *, Mat4 *);

@@ -1,30 +1,30 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct V3 { float x, y, z; } V3;
-typedef struct __attribute__((aligned(16))) V4 { float x, y, z, w; } V4;
-typedef struct __attribute__((aligned(16))) M4 { V4 r[4]; } M4;
-typedef struct View { M4 view; M4 rot; char pad80[0x190 - 0x80]; float dist; float depth; V3 corner[4]; } View;
+#include "game/vec.h"
+
+typedef struct __attribute__((aligned(16))) M4 { Vec4A r[4]; } M4;
+typedef struct View { M4 view; M4 rot; char pad80[0x190 - 0x80]; float dist; float depth; Vec3 corner[4]; } View;
 extern View D_08B6C790;
 extern float D_08A1F750;
 void func_089407B4(M4 *);
 void func_08998C74(M4 *, M4 *);
-void func_08940968(V3 *);
-void func_089409C8(V3 *);
+void func_08940968(Vec3 *);
+void func_089409C8(Vec3 *);
 float sceVfpuScalarAtan(float);
 void sceVfpuMatrix4RotY(M4 *, M4 *, float);
 float func_08940908(void);
-void func_08940888(V4 *);
+void func_08940888(Vec4A *);
 float func_089408CC(void);
 float func_089994B8(float);
-void func_08998788(V3 *, float, float, float);
+void func_08998788(Vec3 *, float, float, float);
 void func_08943BC8(void)
 {
     M4 m;
-    V3 eye;
-    V3 at;
-    V3 dir;
-    V4 vp;
-    V3 c[4];
+    Vec3 eye;
+    Vec3 at;
+    Vec3 dir;
+    Vec4A vp;
+    Vec3 c[4];
     float aspect;
     float h;
     float w;

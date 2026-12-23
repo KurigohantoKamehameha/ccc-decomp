@@ -1,6 +1,7 @@
-struct Vec { float x, y, z; int w; };
-struct Camera { char pad[0x48]; unsigned int flags; char gap[0x50C]; float t; int target; unsigned char a, b; char gap562[0xE]; Vec pos; float yaw, scale; };
-struct V : Vec { V(float a, float b, float c) { x = a; y = b; z = c; } };
+#include "game/vec.h"
+
+struct Camera { char pad[0x48]; unsigned int flags; char gap[0x50C]; float t; int target; unsigned char a, b; char gap562[0xE]; Vec3W pos; float yaw, scale; };
+struct V : Vec3W { V(float a, float b, float c) { x = a; y = b; z = c; } };
 struct O { char pad[0x1C0]; void *list; };
 extern "C" Camera *D_08A27468;
 extern "C" int func_088F29CC(void *, int);

@@ -1,11 +1,12 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct V3 { float x, y, z; } V3;
-typedef struct Trail { V3 p[16]; } Trail;
+#include "game/vec.h"
+
+typedef struct Trail { Vec3 p[16]; } Trail;
 typedef struct Pool {
     Trail trail[105];
     char pad4EC0[0xA368 - 0x4EC0];
-    V3 vel[105];
+    Vec3 vel[105];
     char padA854[0xBB08 - 0xA854];
     unsigned char life[126];
     unsigned char r[126];

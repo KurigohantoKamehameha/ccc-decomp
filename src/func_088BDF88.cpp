@@ -1,19 +1,20 @@
+#include "game/vec.h"
+
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 struct Model;
 struct LayoutData { int pad; Model *model; };
 struct Layout { LayoutData *data; };
-struct Vec { float x; float y; } __attribute__((aligned(16)));
 extern "C" char D_089BBAE8[1];
 extern "C" void func_088E6D64(LayoutData *);
 extern "C" void func_088E48E4(Model *, int, int *, int *);
 extern "C" void MenuIndicator_Update(Layout *);
 extern "C" int Mob_FindPart(Model *, const char *);
 extern "C" Color Mob_GetPartColor(Model *, int);
-extern "C" void func_088E4D58(Model *, int, Vec *);
+extern "C" void func_088E4D58(Model *, int, Vec2A *);
 extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
 struct Card;
 extern "C" void func_088BE7DC(Card *);
-struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pad2[0x74 - 0x54]; int iconCount; char pad3[0x90 - 0x78]; Vec pos;
+struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pad2[0x74 - 0x54]; int iconCount; char pad3[0x90 - 0x78]; Vec2A pos;
     char gap[0x1C];
     int mode;
     char gap2[0x14];
@@ -26,7 +27,7 @@ struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pa
 extern "C" char D_089BBABC[1];
 extern "C" void func_0889CC00(void *);
 extern "C" void func_0889CD60(void *, unsigned char);
-extern "C" void func_0889CD2C(void *, const Vec *);
+extern "C" void func_0889CD2C(void *, const Vec2A *);
 
 extern "C" void func_088BDF88(Card *card)
 {
@@ -45,7 +46,7 @@ extern "C" void func_088BDF88(Card *card)
         }
         Color color = Mob_GetPartColor(card->frame.data->model, part);
         card->tint(color);
-        Vec pos, at;
+        Vec2A pos, at;
         func_088E4D58(card->frame.data->model, part, &pos);
         at.x = pos.x;
         at.y = pos.y + 21 * row;
@@ -56,7 +57,7 @@ extern "C" void func_088BDF88(Card *card)
     func_0889CC00(card->label);
     part = Mob_FindPart(card->frame.data->model, D_089BBABC);
     if (part != -1) {
-        Vec pos, at;
+        Vec2A pos, at;
         Color labelColor = Mob_GetPartColor(card->frame.data->model, part);
         func_088E4D58(card->frame.data->model, part, &pos);
         func_0889CD60(card->label, labelColor.rgba[3]);

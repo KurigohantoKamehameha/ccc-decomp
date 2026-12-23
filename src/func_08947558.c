@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Mat4 { float m[16]; } Mat4;
+#include "game/vec.h"
+
 void sceVfpuMatrix4RotX(Mat4 *, float, Mat4 *);
 void sceVfpuMatrix4RotY(Mat4 *, float, Mat4 *);
 void sceVfpuMatrix4RotZ(Mat4 *, float, Mat4 *);

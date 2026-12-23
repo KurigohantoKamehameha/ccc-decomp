@@ -1,13 +1,9 @@
 #include "game/funcs.h"
-typedef struct PartPos {
-    float x;
-    float y;
-    int z;
-    int w;
-} PartPos;
+#include "game/vec.h"
+
 extern const char D_089BD5E8[1];
-void PoemTask_GetLightPos(PartPos *out, char *obj) {
-    PartPos pos;
+void PoemTask_GetLightPos(Vec2W *out, char *obj) {
+    Vec2W pos;
     void *l = obj + 0x50;
     pos.x = 0.0f;
     pos.y = 0.0f;

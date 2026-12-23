@@ -1,12 +1,13 @@
-typedef struct V3 { float x, y, z; } V3;
+#include "game/vec.h"
+
 typedef struct M4 M4;
-typedef struct O { char p0[4]; int k4, k8, kC, k10; char p14[0x38 - 0x14]; V3 last; char s44[8]; char s4C[0xC]; char s58[8]; V3 v60; char s6C[0xC]; char s78[8]; V3 v80; float f8C, f90; char s94[8]; float f9C; unsigned short nA0; char pA2[0xC4 - 0xA2]; float fC4, fC8, fCC, fD0; signed char d4, d5; char pD6[2]; short d8; short dA; unsigned char dc; char pDD[3]; char sE0[8]; } O;
+typedef struct O { char p0[4]; int k4, k8, kC, k10; char p14[0x38 - 0x14]; Vec3 last; char s44[8]; char s4C[0xC]; char s58[8]; Vec3 v60; char s6C[0xC]; char s78[8]; Vec3 v80; float f8C, f90; char s94[8]; float f9C; unsigned short nA0; char pA2[0xC4 - 0xA2]; float fC4, fC8, fCC, fD0; signed char d4, d5; char pD6[2]; short d8; short dA; unsigned char dc; char pDD[3]; char sE0[8]; } O;
 typedef struct Q { char p0[0x1BC]; float last[16]; char p1FC[0x23C - 0x1FC]; signed char f23C, f23D; short id; } Q;
-typedef struct Arg { O *o; V3 a; V3 b; V3 c; float t; short id; unsigned char dc; } Arg;
+typedef struct Arg { O *o; Vec3 a; Vec3 b; Vec3 c; float t; short id; unsigned char dc; } Arg;
 void sceVfpuMemset(void *, int, int); O *func_08943A2C(short); float func_089441A0(void); M4 *func_08941040(O *, void *); Q *func_0894D2C0(void *); Q *func_0894D320(void *);
-void func_08941E10(O *, V3 *, V3 *, void *, void *);
-void func_08942378(O *, V3 *, Q *, V3 *, M4 *); void Vfpu_Vec3Add(V3 *, V3 *, V3 *);
-void func_08942560(O *, V3 *, void *, V3 *, V3 *, V3 *, float, float); void func_0894D1B0(void *, Arg *);
+void func_08941E10(O *, Vec3 *, Vec3 *, void *, void *);
+void func_08942378(O *, Vec3 *, Q *, Vec3 *, M4 *); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
+void func_08942560(O *, Vec3 *, void *, Vec3 *, Vec3 *, Vec3 *, float, float); void func_0894D1B0(void *, Arg *);
 static __inline float Get(Q *q, unsigned char i) { return q->last[i]; }
 static __inline void Set(Q *q, unsigned char i, float v) { q->last[i] = v; }
 void func_08942D8C(O *o)
@@ -42,9 +43,9 @@ void func_08942D8C(O *o)
             if (c2 < o->fC4 || (o->d5 & 0x20)) continue;
         }
         if (o->f9C > 0.0f) {
-            V3 pos;
+            Vec3 pos;
             float ax;
-            V3 rel;
+            Vec3 rel;
             ta = 0;
             float prev = Get(q, o->dc);
             s = c2 - o->fC4;
@@ -74,9 +75,9 @@ void func_08942D8C(O *o)
         }
         else if (0x40 & q->f23C) {
             arg.id = q->id;
-            V3 pos;
+            Vec3 pos;
             func_08941E10(o, &pos, &arg.a, q, o->s4C);
-            V3 rel;
+            Vec3 rel;
             for (zn = 0; o->nA0 > zn; ++zn) {
                 func_08942378(o, &rel, q, &o->v60, en);
                 Vfpu_Vec3Add(&arg.b, &pos, &rel);

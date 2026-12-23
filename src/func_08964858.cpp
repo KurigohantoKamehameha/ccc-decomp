@@ -1,7 +1,8 @@
-typedef struct Vec { float x, y, z; } Vec;
+#include "game/vec.h"
+
 typedef struct Res { int active; char name[0x494]; unsigned int flags; } Res;
-typedef struct Prop { Res *res; int f4; int flags; int fC; Vec rot; int f1C; Vec pos; int f2C; } Prop;
-typedef struct Door { Res *res; int f4; int flags; int fC; float angle; int f14[3]; Vec pos; char p2C[0x234]; } Door;
+typedef struct Prop { Res *res; int f4; int flags; int fC; Vec3 rot; int f1C; Vec3 pos; int f2C; } Prop;
+typedef struct Door { Res *res; int f4; int flags; int fC; float angle; int f14[3]; Vec3 pos; char p2C[0x234]; } Door;
 typedef struct Self { int f0, f4, f8; void *map; } Self;
 typedef struct State { int f0; int flags; } State;
 #ifdef __cplusplus
@@ -14,7 +15,7 @@ Prop *func_08960D20(Self *);
 Door *func_08960D50(Self *);
 Door *func_08960D80(Self *);
 char *strstr(const char *, const char *);
-int func_08964858(Self *self, Vec *pos, float radius)
+int func_08964858(Self *self, Vec3 *pos, float radius)
 {
     float minX, minZ, maxX, maxZ;
     if (!(g_GameState.flags & 0x40)) return -1;

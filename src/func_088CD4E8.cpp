@@ -1,18 +1,13 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
+#include "game/vec.h"
+
 extern "C" {
 
-typedef struct __attribute__((aligned(16))) {
-    float m[4][4];
-} Mat4;
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z;
-    int w;
-} Vec3W;
 struct Actor {
     char pad00[0x430];
-    Mat4 f430;
+    Mat44A f430;
     char pad470[0x1794];
     virtual void v0();
     virtual void v1();
@@ -23,17 +18,17 @@ typedef struct {
     float f54;
     float f58;
     float f5C;
-    Vec3W f60;
+    Vec3WA f60;
     float f70;
     unsigned char f74;
 } Obj;
 
 extern Actor *Actor_FindById(int);
-extern void sceVfpuOrthoMatrix(Mat4 *, float, float, float, float, float, float);
-extern void sceGuSetMatrix(int, Mat4 *);
-extern void func_089994E4(Mat4 *, Vec3W *, Vec3W *, Vec3W *);
-extern void sceVfpuMatrix4RotY(Mat4 *, Mat4 *, float);
-extern void func_08998CAC(Mat4 *, Mat4 *, Vec3W *);
+extern void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
+extern void sceGuSetMatrix(int, Mat44A *);
+extern void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
+extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
+extern void func_08998CAC(Mat44A *, Mat44A *, Vec3WA *);
 void func_088CD4E8(Obj *s) {
     if (!s->f74) {
         return;
@@ -46,13 +41,13 @@ void func_088CD4E8(Obj *s) {
     if (!a) {
         return;
     }
-    Mat4 world;
-    Mat4 proj;
-    Mat4 view;
-    Vec3W at;
-    Vec3W eye;
-    Vec3W up;
-    Mat4 scale;
+    Mat44A world;
+    Mat44A proj;
+    Mat44A view;
+    Vec3WA at;
+    Vec3WA eye;
+    Vec3WA up;
+    Mat44A scale;
     at.w = 0;
     at.x = 0.0f;
     at.y = 0.0f;

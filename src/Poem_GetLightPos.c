@@ -1,4 +1,5 @@
-struct Q { float x, y; int z, w; };
+#include "game/vec.h"
+
 extern char D_089BD554[1];
-void Poem_GetPartPos(struct Q *, int, char *);
-void Poem_GetLightPos(struct Q *out, int a){ struct Q q; Poem_GetPartPos(&q, a, D_089BD554); *out = q; }
+void Poem_GetPartPos(struct Vec2W *, int, char *);
+void Poem_GetLightPos(struct Vec2W *out, int a){ struct Vec2W q; Poem_GetPartPos(&q, a, D_089BD554); *out = q; }

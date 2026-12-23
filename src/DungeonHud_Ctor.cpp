@@ -1,7 +1,8 @@
 #include "game/funcs.h"
-struct Pos { float x, y; int z, w; };
+#include "game/vec.h"
+
 struct Item {
-    Pos pos;
+    Vec2W pos;
     char pad10[0x18];
     int f28;
     char pad2C[0xC];
@@ -102,7 +103,7 @@ extern "C" Obj *DungeonHud_Ctor(Obj *o) {
     o->f2738 = true;
     for (i = 0; i < 3; i++) {
         Item *it = &o->items[i];
-        Pos p;
+        Vec2W p;
         p.x = 0.0f;
         p.y = 0.0f;
         it->pos = p;

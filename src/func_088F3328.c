@@ -1,14 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct __attribute__((aligned(16))) {
-    float m[4][4];
-} Mat4;
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z, w;
-} Vec4;
-typedef struct {
-    float x, y, z;
-} Vec3;
+#include "game/vec.h"
+
 typedef struct {
     int f00;
     int x;
@@ -17,9 +10,9 @@ typedef struct {
     int h;
 } Cam;
 extern void *memcpy(void *, const void *, unsigned int);
-extern void func_08998BD4(Vec4 *, Mat4 *, Vec4 *);
-static inline void xform(Vec3 *v, Mat4 *m) {
-    Vec4 out, in;
+extern void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
+static inline void xform(Vec3 *v, Mat44A *m) {
+    Vec4A out, in;
     in.x = v->x;
     in.y = v->y;
     in.z = v->z;
@@ -36,7 +29,7 @@ static inline void xform(Vec3 *v, Mat4 *m) {
     }
 }
 Vec3 *func_088F3328(Cam *cam, Vec3 *dst, Vec3 *src) {
-    Mat4 m;
+    Mat44A m;
     Vec3 v;
     Vec3 *pv = &v;
     v.x = src->x;

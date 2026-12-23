@@ -1,18 +1,18 @@
-struct V3 { float x, y, z; };
-struct __attribute__((aligned(16))) M { float m[16]; };
-struct D { char p[0x30]; V3 pos; int w; unsigned char c[4]; };
-struct A { char p[256]; V3 size; char t[574 - 268]; short id; };
-struct E { V3 *z() { return (V3 *)f0; } float *f0; char p[36]; int tex; char q[212 - 44]; signed char flags; };
-extern "C" { D *func_0894D86C(short); void Vfpu_Mat4Identity(M *); M *func_089407B4(M *); M *func_08940710(M *); void Vfpu_Mat4Mul(M *, M *, M *); void func_08946EA0(V3 *, V3 *, M *); void Vfpu_Vec3Scale(V3 *, V3 *, float); int func_08956180(int); void sceGuBlendFunc(int, int, int, int, int); void func_0894E7FC(V3 *, V3 *, unsigned, int); }
+#include "game/vec.h"
+
+struct D { char p[0x30]; Vec3 pos; int w; unsigned char c[4]; };
+struct A { char p[256]; Vec3 size; char t[574 - 268]; short id; };
+struct E { Vec3 *z() { return (Vec3 *)f0; } float *f0; char p[36]; int tex; char q[212 - 44]; signed char flags; };
+extern "C" { D *func_0894D86C(short); void Vfpu_Mat4Identity(Mat4A *); Mat4A *func_089407B4(Mat4A *); Mat4A *func_08940710(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *); void func_08946EA0(Vec3 *, Vec3 *, Mat4A *); void Vfpu_Vec3Scale(Vec3 *, Vec3 *, float); int func_08956180(int); void sceGuBlendFunc(int, int, int, int, int); void func_0894E7FC(Vec3 *, Vec3 *, unsigned, int); }
 extern "C" void func_0894CE3C(A *o, E *e)
 {
-    V3 size = o->size;
-    V3 scr;
+    Vec3 size = o->size;
+    Vec3 scr;
     if ((int)size.x == 0) return;
     D *d = func_0894D86C(o->id);
     if (!(e->flags & 0x10)) {
-        M m3, m1, m2;
-        V3 p;
+        Mat4A m3, m1, m2;
+        Vec3 p;
         Vfpu_Mat4Identity(&m1);
         m1.m[12] = d->pos.x; m1.m[13] = d->pos.y; m1.m[14] = d->pos.z;
         Vfpu_Mat4Mul(&m1, func_089407B4(&m2), &m1);

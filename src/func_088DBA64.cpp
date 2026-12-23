@@ -1,19 +1,18 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-struct __attribute__((aligned(16))) V4 { float x, y, z, w; };
-struct __attribute__((aligned(16))) V3 { float x, y, z; };
-extern "C" { void Vfpu_Vec3Sub(V3 *, const V *, const V *); float func_08999498(float); float func_089991EC(float); }
-inline void Copy(V &o, const V3 &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Sub(V &o, const V &a, const V &b) { V3 r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline float Len(const V &v) { return func_08999498(v.x * v.x + v.y * v.y + v.z * v.z); }
-struct Obj { char p[0xEC]; int flags; char q[0x80]; V pos; };
+#include "game/vec.h"
+
+extern "C" { void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *); float func_08999498(float); float func_089991EC(float); }
+inline void Copy(Vec3WA &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline float Len(const Vec3WA &v) { return func_08999498(v.x * v.x + v.y * v.y + v.z * v.z); }
+struct Obj { char p[0xEC]; int flags; char q[0x80]; Vec3WA pos; };
 struct Node { Obj *data; Node *next; };
 struct List { char p[0x230]; Node head; };
-extern "C" { extern List *g_FieldObjLists[4]; void *func_089617B4(void); int func_08918F5C(void *, const V *, const V *); }
-extern "C" Obj *func_088DBA64(V *pos, int mask, int excl, float *dist)
+extern "C" { extern List *g_FieldObjLists[4]; void *func_089617B4(void); int func_08918F5C(void *, const Vec3WA *, const Vec3WA *); }
+extern "C" Obj *func_088DBA64(Vec3WA *pos, int mask, int excl, float *dist)
 {
-    V d;
-    V n;
-    V *pn = &n;
+    Vec3WA d;
+    Vec3WA n;
+    Vec3WA *pn = &n;
     float best = 99999.0f;
     Obj *ret = 0;
     for (int i = 0; i < 4; i++) {

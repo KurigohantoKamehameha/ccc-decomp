@@ -1,12 +1,12 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-struct __attribute__((aligned(16))) V3 { float x, y, z; };
-struct Actor { char p[0x40]; int f40, f44; char q[0x9C]; int fE4; char r[0x938]; V pos; };
+#include "game/vec.h"
+
+struct Actor { char p[0x40]; int f40, f44; char q[0x9C]; int fE4; char r[0x938]; Vec3WA pos; };
 struct Task { int kind; int f4; int count; int fC; int timer; };
 struct Node { Task *data; Node *next; };
 extern "C" { extern int D_08A2B618; extern Node D_08B6CE40; extern void *g_Sound; extern double D_08A202F8;
-Actor *Actor_FindByKind(int); float *func_08961C5C(void); int func_08827128(Actor *); void func_088272C4(Actor *, int); void func_088C049C(V *, int, int, int, int);
+Actor *Actor_FindByKind(int); float *func_08961C5C(void); int func_08827128(Actor *); void func_088272C4(Actor *, int); void func_088C049C(Vec3WA *, int, int, int, int);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int); void func_0880BAA8(Actor *, int, int, int, int); void func_08826DDC(Actor *, int); int func_08826B4C(Actor *); void func_08826D0C(Actor *, int);
-void func_0896B4F8(void); void func_0896B5CC(void); void func_089669F4(Task *); void func_0895B178(int, V *); void func_088C116C(int); }
+void func_0896B4F8(void); void func_0896B5CC(void); void func_089669F4(Task *); void func_0895B178(int, Vec3WA *); void func_088C116C(int); }
 inline void Se(int id, bool f = false) { Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40); }
 inline void HitB(int dmg, int col)
 {
@@ -21,7 +21,7 @@ inline void HitB(int dmg, int col)
 inline void HitA(Actor *a, int dmg, int col)
 {
     func_088272C4(a, -dmg);
-    V p = a->pos;
+    Vec3WA p = a->pos;
     p.y += 0.35;
     func_088C049C(&a->pos, -dmg, -1, 0, 0);
     Se(0x50);
@@ -80,7 +80,7 @@ extern "C" void func_08966FC8(void)
                 if (a) {
                     int id = 0x22C3000;
                     Se(0x210);
-                    V *q = &a->pos;
+                    Vec3WA *q = &a->pos;
                     func_0895B178(id, q);
                     func_0895B178(0x200005A, q);
                     a->fE4 = 0x3C;

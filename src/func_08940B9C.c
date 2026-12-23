@@ -1,14 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct Vec3 {
-    float x, y, z;
-};
-struct __attribute__((aligned(16))) Vec4 {
-    float x, y, z, w;
-};
-struct Mtx4 {
-    float m[4][4];
-};
+#include "game/vec.h"
+
 struct Cam {
     char pad0[0x330];
     struct Vec3 pos;
@@ -19,15 +12,15 @@ struct Cam {
 };
 extern struct Cam *D_08A27468;
 void func_08998984(struct Vec3 *, void *, void *);
-struct Mtx4 *func_08940B9C(struct Mtx4 *a0) {
+struct Mat44 *func_08940B9C(struct Mat44 *a0) {
     struct Vec3 tmp;
-    struct Vec4 target;
-    struct Vec4 pos;
-    struct Vec4 up;
+    struct Vec4A target;
+    struct Vec4A pos;
+    struct Vec4A up;
     struct Vec3 zaxis;
     struct Vec3 yaxis;
     struct Vec3 xaxis;
-    struct Vec4 diff;
+    struct Vec4A diff;
     struct Cam *cam;
     if (!a0) return 0;
     cam = D_08A27468;

@@ -1,7 +1,8 @@
-typedef struct V4 { float x, y, z, w; } V4;
-typedef struct O { char p[0x1E0]; V4 tbl[6]; } O;
+#include "game/vec.h"
+
+typedef struct O { char p[0x1E0]; Vec4 tbl[6]; } O;
 typedef struct G { char p[0x50]; O o; } G;
-typedef struct D { V4 v; float f10; char p[0xC]; } D;
+typedef struct D { Vec4 v; float f10; char p[0xC]; } D;
 extern G *D_08A27468;
 extern D D_08ADFAD0[5];
 void func_088F3620(O *);

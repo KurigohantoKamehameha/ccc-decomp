@@ -1,12 +1,12 @@
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) Vec {
     float x, y, z, w;
     Vec() {}
     Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {}
     Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-struct __attribute__((aligned(16))) P { float x, y, z; int w; };
-struct __attribute__((aligned(16))) F4 { float x, y, z, w; };
-struct __attribute__((aligned(16))) Mat { union { float m[16]; struct { F4 r0, r1, r2, r3; }; }; };
+struct __attribute__((aligned(16))) Mat { union { float m[16]; struct { Vec4A r0, r1, r2, r3; }; }; };
 struct __attribute__((aligned(16))) Mtx { char p[0x30]; float x, y, z, w; };
 struct Pl {
     char p0[0x1E0];
@@ -18,7 +18,7 @@ struct Pl {
     char p930[4];
     Pl *f934;
     char p938[0xA20 - 0x938];
-    P pos;
+    Vec3WA pos;
 };
 struct Obj { char p[0x170]; float x, y, z; char p17C[0x190 - 0x17C]; float rx, ry, rz; };
 struct Cam {
@@ -27,8 +27,8 @@ struct Cam {
     char p10[8];
     Obj *obj;
     unsigned int flags;
-    P pos;
-    P rot;
+    Vec3WA pos;
+    Vec3WA rot;
     Mat mat;
     unsigned int f80;
     int f84;
@@ -43,17 +43,17 @@ extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 extern "C" int *Script_ReadOperand(Script *s, int *pc, int **a);
 extern "C" unsigned int strlen(const char *s);
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
-extern "C" void Vfpu_Vec3Sub(Vec *, const P *, const P *);
-extern "C" void Vfpu_Vec3Add(Vec *, const P *, const P *);
-extern "C" void Vfpu_Vec3Normalize(Vec *, const P *);
-extern "C" void Vfpu_Vec3Scale(Vec *, const P *, float);
+extern "C" void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);
+extern "C" void Vfpu_Vec3Add(Vec *, const Vec3WA *, const Vec3WA *);
+extern "C" void Vfpu_Vec3Normalize(Vec *, const Vec3WA *);
+extern "C" void Vfpu_Vec3Scale(Vec *, const Vec3WA *, float);
 extern "C" void Vfpu_Mat4Identity(Mat *);
 extern "C" void Vfpu_Mat4Mul(Mat *, Mat *, Mat *);
-inline void Sub(P &o, const P &a, const P &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Normalize(P &o, const P &v) { Vec r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Scale3(P &o, const P &v, float f) { Vec r; Vfpu_Vec3Scale(&r, &v, f); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline P Scaled(const P &v, float f) { Vec r; Vfpu_Vec3Scale(&r, &v, f); P o; o.x = r.x; o.y = r.y; o.z = r.z; return o; }
-inline void Add3(P &o, const P &a, const P &b) { Vec r; const P *pb = &b; Vfpu_Vec3Add(&r, &a, pb); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Normalize(Vec3WA &o, const Vec3WA &v) { Vec r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Scale3(Vec3WA &o, const Vec3WA &v, float f) { Vec r; Vfpu_Vec3Scale(&r, &v, f); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline Vec3WA Scaled(const Vec3WA &v, float f) { Vec r; Vfpu_Vec3Scale(&r, &v, f); Vec3WA o; o.x = r.x; o.y = r.y; o.z = r.z; return o; }
+inline void Add3(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; const Vec3WA *pb = &b; Vfpu_Vec3Add(&r, &a, pb); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" void func_0895680C(void);
 extern "C" void func_089568C0(unsigned char a);
 extern "C" void func_0895B1CC(void);
@@ -74,10 +74,10 @@ extern "C" void func_0896D2BC(int a, float f);
 extern "C" void func_0896D304(int a, float f);
 extern "C" void func_0896D4A0(int a);
 extern "C" Task *func_0895B194(Pl *p, int a, int b, int c, float f);
-extern "C" void Actor_GetPos(Pl *p, P *o);
+extern "C" void Actor_GetPos(Pl *p, Vec3WA *o);
 extern "C" void func_088FCF98(void *a, int b, Mtx *m);
 extern "C" void *func_08961644(void);
-extern "C" int func_088F6ABC(void *a, P *b, P *c, int d, int e, P *f, int g, int h, int i);
+extern "C" int func_088F6ABC(void *a, Vec3WA *b, Vec3WA *c, int d, int e, Vec3WA *f, int g, int h, int i);
 extern "C" float Actor_GetYaw(Pl *p);
 extern "C" float func_08988F74(float f);
 extern "C" float func_08988E4C(float f);
@@ -89,7 +89,7 @@ extern "C" void func_08954BE4(Mdl *m);
 extern "C" void func_0895B220(int *name, int a);
 #define C D_08B5D290
 #define F(k) (((float *)s->pc)[k])
-inline void Scale(Mat *m, const F4 *v) { Mat sm; Vfpu_Mat4Identity(&sm); sm.m[0] = v->x; sm.m[5] = v->y; sm.m[10] = v->z; Vfpu_Mat4Mul(m, m, &sm); }
+inline void Scale(Mat *m, const Vec4A *v) { Mat sm; Vfpu_Mat4Identity(&sm); sm.m[0] = v->x; sm.m[5] = v->y; sm.m[10] = v->z; Vfpu_Mat4Mul(m, m, &sm); }
 extern "C" int *ScriptOp_1E(Script *s)
 {
     int *a;
@@ -299,13 +299,13 @@ extern "C" int *ScriptOp_1E(Script *s)
             break;
         case 1:
             if (C.player) {
-                P q;
+                Vec3WA q;
                 Actor_GetPos(C.player, &q);
                 C.pos.x = q.x + F(0);
                 C.pos.y = q.y + F(1);
                 C.pos.z = q.z + F(2);
             } else {
-                P z;
+                Vec3WA z;
                 z.x = 0.0f;
                 z.y = 0.0f;
                 z.z = 0.0f;
@@ -319,7 +319,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 C.pos.y = C.obj->y + F(1);
                 C.pos.z = C.obj->z + F(2);
             } else {
-                P z;
+                Vec3WA z;
                 z.x = 0.0f;
                 z.y = 0.0f;
                 z.z = 0.0f;
@@ -335,7 +335,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 C.pos.y = m.y;
                 C.pos.z = m.z;
             } else {
-                P z;
+                Vec3WA z;
                 z.x = 0.0f;
                 z.y = 0.0f;
                 z.z = 0.0f;
@@ -345,9 +345,9 @@ extern "C" int *ScriptOp_1E(Script *s)
             break;
         case 4:
             if (C.obj) {
-                P top;
-                P bot;
-                P out;
+                Vec3WA top;
+                Vec3WA bot;
+                Vec3WA out;
                 C.pos.x = C.obj->x + F(0);
                 C.pos.y = C.obj->y + F(1);
                 C.pos.z = C.obj->z + F(2);
@@ -360,7 +360,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 int hit = func_088F6ABC(func_08961644(), &top, &bot, 1, 1, &out, 0, 0, 0);
                 if (hit) C.pos.y = out.y;
             } else {
-                P z;
+                Vec3WA z;
                 z.x = 0.0f;
                 z.y = 0.0f;
                 z.z = 0.0f;
@@ -370,9 +370,9 @@ extern "C" int *ScriptOp_1E(Script *s)
             break;
         case 5:
             if (C.player) {
-                F4 t;
-                F4 sc;
-                F4 *psc = &sc;
+                Vec4A t;
+                Vec4A sc;
+                Vec4A *psc = &sc;
                 func_088FCF98(C.player->f3F0, *b, (Mtx *)&C.mat);
                 t = C.mat.r3;
                 sc.x = 100.0f;
@@ -388,7 +388,7 @@ extern "C" int *ScriptOp_1E(Script *s)
             break;
         case 6:
             if (C.player->f934) {
-                P q;
+                Vec3WA q;
                 Actor_GetPos(C.player->f934, &q);
                 C.pos.x = q.x + F(0);
                 C.pos.y = q.y + F(1);
@@ -408,7 +408,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 C.pos.y = m.y;
                 C.pos.z = m.z;
             } else {
-                P z;
+                Vec3WA z;
                 z.x = 0.0f;
                 z.y = 0.0f;
                 z.z = 0.0f;
@@ -476,16 +476,16 @@ extern "C" int *ScriptOp_1E(Script *s)
             break;
         case 12:
             if (C.player && C.player->f92C) {
-                P p;
-                P t;
-                P sc;
-                P *pt = &t;
+                Vec3WA p;
+                Vec3WA t;
+                Vec3WA sc;
+                Vec3WA *pt = &t;
                 Sub(t, C.player->f92C->pos, C.player->pos);
                 p = t;
                 Normalize(t, p);
                 p = t;
                 {
-                    P *pos = &C.player->pos;
+                    Vec3WA *pos = &C.player->pos;
                     Scale3(sc, p, F(0));
                     Add3(t, *pos, sc);
                 }
@@ -523,7 +523,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 C.rot.y = F(1) * 0.017453292f + ang;
                 C.rot.z = F(2) * 0.017453292f;
             } else {
-                P z;
+                Vec3WA z;
                 z.x = 0.0f;
                 z.y = 0.0f;
                 z.z = 0.0f;

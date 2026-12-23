@@ -1,13 +1,13 @@
-struct V3 { float x, y, z; };
-struct __attribute__((aligned(16))) M { float m[16]; };
+#include "game/vec.h"
+
 struct E { char p[20]; int f14; char q[8]; int f20, f24, f28; char *f2C; int f30, f34; char r[168 - 56]; int kind; char s[192 - 172]; float fC0; char t[213 - 196]; signed char fD5; unsigned short fD6; char u[222 - 216]; unsigned char fDE; };
-struct P { E *e; V3 a, b, c; float f28; short f2C; unsigned char f2E; };
-struct A { char p[128]; float q80[4]; V3 f90, f9C; char r[12]; V3 fB4; int fC0[11], fEC[8], f10C[4], f11C[9], f140[12], f170[8], f190[7]; float f1AC, f1B0, f1B4, f1B8; float f1BC[32]; union { struct { signed char f23C, f23D; }; short both; }; char s[4]; short f242; int f244; };
-extern "C" { float func_08946C70(void); void sceVfpuMemset(void *, int, int); void func_08944FD4(void *, int); void func_089451B4(void *, int, int); void func_0894558C(void *, int); void func_08945908(void *, int); void func_08946044(void *, int); void func_089467BC(void *, char *); void func_08946540(void *, int); void func_0894948C(A *, E *); void func_08949504(A *, E *); void func_0894955C(A *, E *); void Vfpu_Mat4Identity(M *); void sceVfpuMatrix4RotX(M *, M *, float); void sceVfpuMatrix4RotY(M *, M *, float); void sceVfpuMatrix4RotZ(M *, M *, float); void sceVfpuQuaternionFromMatrix(void *, M *); unsigned short func_08956144(char *); int func_08956138(char *); void func_0894A914(A *, int, int); }
+struct P { E *e; Vec3 a, b, c; float f28; short f2C; unsigned char f2E; };
+struct A { char p[128]; float q80[4]; Vec3 f90, f9C; char r[12]; Vec3 fB4; int fC0[11], fEC[8], f10C[4], f11C[9], f140[12], f170[8], f190[7]; float f1AC, f1B0, f1B4, f1B8; float f1BC[32]; union { struct { signed char f23C, f23D; }; short both; }; char s[4]; short f242; int f244; };
+extern "C" { float func_08946C70(void); void sceVfpuMemset(void *, int, int); void func_08944FD4(void *, int); void func_089451B4(void *, int, int); void func_0894558C(void *, int); void func_08945908(void *, int); void func_08946044(void *, int); void func_089467BC(void *, char *); void func_08946540(void *, int); void func_0894948C(A *, E *); void func_08949504(A *, E *); void func_0894955C(A *, E *); void Vfpu_Mat4Identity(Mat4A *); void sceVfpuMatrix4RotX(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotZ(Mat4A *, Mat4A *, float); void sceVfpuQuaternionFromMatrix(void *, Mat4A *); unsigned short func_08956144(char *); int func_08956138(char *); void func_0894A914(A *, int, int); }
 extern "C" bool func_0894BEAC(A *o, P *p)
 {
     E *e = p->e;
-    M m;
+    Mat4A m;
     o->f1AC = 0.0f;
     o->both = 0;
     if (e->fD6) {

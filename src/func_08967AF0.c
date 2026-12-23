@@ -1,12 +1,10 @@
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z;
-    int w;
-} Vec967;
+#include "game/vec.h"
+
 typedef struct {
     int pad0[0x12];
     int f48;
     int pad4C[0xCD];
-    Vec967 f380;
+    Vec3WA f380;
     float f390;
     float f394;
     float f398;
@@ -40,7 +38,7 @@ void *Actor_FindByKind(int);
 float func_08809580(void *);
 void func_0882E114(Cam967 *, float);
 void func_08967AF0(int *obj) {
-    Vec967 rot;
+    Vec3WA rot;
     void *actor;
     rot.x = 0.0f;
     rot.y = 0.0f;

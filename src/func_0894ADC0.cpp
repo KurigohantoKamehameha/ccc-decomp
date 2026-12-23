@@ -1,49 +1,48 @@
-struct V3 { float x, y, z; };
-struct __attribute__((aligned(16))) V4 { float x, y, z, w; };
-struct __attribute__((aligned(16))) M4 { float m[4][4]; };
+#include "game/vec.h"
+
 struct Bones;
 struct Model;
 struct Img { char p0[0x10]; int w, h; };
 struct Key { char p0[0xC]; Img **imgs; char p10[0x1F - 0x10]; unsigned char count; char p20[0xD4 - 0x20]; signed char flags; };
 struct Cfg { Key *key; Key *tex; int mode; int kind; int space; unsigned char follow; int noScale; int ofsScale; int useScale; };
-struct Sys { char p0[0x10]; M4 view; M4 world; short flags; char p92[0xF8 - 0x92]; Bones *bones; char pFC[0x120 - 0xFC]; V3 scale; };
-struct Node { M4 mat; unsigned char c[4]; };
-struct Obj { M4 mat; char p40[0x50]; V3 org, pos; char pA8[0xC8 - 0xA8]; short tex; char pCA[0x100 - 0xCA]; V3 scale; char p10C[0x190 - 0x10C]; char sub[8]; V3 ofs; Model *model; int f1A8; char p1AC[0x23D - 0x1AC]; signed char flags; short id, f240, link; };
+struct Sys { char p0[0x10]; Mat44A view; Mat44A world; short flags; char p92[0xF8 - 0x92]; Bones *bones; char pFC[0x120 - 0xFC]; Vec3 scale; };
+struct Node { Mat44A mat; unsigned char c[4]; };
+struct Obj { Mat44A mat; char p40[0x50]; Vec3 org, pos; char pA8[0xC8 - 0xA8]; short tex; char pCA[0x100 - 0xCA]; Vec3 scale; char p10C[0x190 - 0x10C]; char sub[8]; Vec3 ofs; Model *model; int f1A8; char p1AC[0x23D - 0x1AC]; signed char flags; short id, f240, link; };
 extern "C" {
 extern Cfg D_08AF08BC;
 int func_08944860(void *);
 Sys *func_08944184(void);
-V3 *func_08998788(V3 *, float, float, float);
-V4 *func_089989F8(V4 *, float, float, float, float);
-void func_08998824(V3 *, const V3 *, const V3 *);
-void Vfpu_Mat4Identity(M4 *);
-void Vfpu_Mat4Mul(M4 *, const M4 *, const M4 *);
-void Vfpu_Vec3Add(V3 *, const V3 *, const V3 *);
-void Vfpu_Vec3Sub(V3 *, const V3 *, const V3 *);
+Vec3 *func_08998788(Vec3 *, float, float, float);
+Vec4A *func_089989F8(Vec4A *, float, float, float, float);
+void func_08998824(Vec3 *, const Vec3 *, const Vec3 *);
+void Vfpu_Mat4Identity(Mat44A *);
+void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
+void Vfpu_Vec3Add(Vec3 *, const Vec3 *, const Vec3 *);
+void Vfpu_Vec3Sub(Vec3 *, const Vec3 *, const Vec3 *);
 Obj *func_0894D820(int);
 Node *func_0894D8B0(int);
 Node *func_0894D86C(int);
-void func_08998B90(M4 *, const M4 *);
-void func_08999198(M4 *, const M4 *);
-void func_08940968(V3 *);
-void func_08940B9C(M4 *);
-void func_08946EA0(V3 *, const V3 *, const M4 *);
-void func_08946F6C(V3 *, const V3 *, const M4 *);
-void func_0893F9D4(Bones *, V4 *);
-void func_0893F978(Bones *, M4 *);
-void func_089440D4(V4 *, Bones *, int);
-void func_08944084(M4 *, Bones *, int);
+void func_08998B90(Mat44A *, const Mat44A *);
+void func_08999198(Mat44A *, const Mat44A *);
+void func_08940968(Vec3 *);
+void func_08940B9C(Mat44A *);
+void func_08946EA0(Vec3 *, const Vec3 *, const Mat44A *);
+void func_08946F6C(Vec3 *, const Vec3 *, const Mat44A *);
+void func_0893F9D4(Bones *, Vec4A *);
+void func_0893F978(Bones *, Mat44A *);
+void func_089440D4(Vec4A *, Bones *, int);
+void func_08944084(Mat44A *, Bones *, int);
 signed char func_08956E54(Img *);
 void func_08956E24(Img *, int *, int *);
-void func_08998CAC(M4 *, const M4 *, const void *);
-void func_08998BD4(void *, const M4 *, const void *);
-M4 *func_08944148(void);
-M4 *func_08944154(void);
-M4 *func_08944164(void);
-M4 *func_08944174(void);
-void func_089478A0(M4 *, const M4 *, float);
-void func_089478D8(M4 *, const M4 *, float);
-void func_08947910(M4 *, const M4 *, float);
+void func_08998CAC(Mat44A *, const Mat44A *, const void *);
+void func_08998BD4(void *, const Mat44A *, const void *);
+Mat44A *func_08944148(void);
+Mat44A *func_08944154(void);
+Mat44A *func_08944164(void);
+Mat44A *func_08944174(void);
+void func_089478A0(Mat44A *, const Mat44A *, float);
+void func_089478D8(Mat44A *, const Mat44A *, float);
+void func_08947910(Mat44A *, const Mat44A *, float);
 int func_089568E4(void);
 void func_08948668(Model *, unsigned char);
 void func_089485A8(Model *, float);
@@ -52,13 +51,13 @@ void func_089482FC(Model *, float, float, float);
 void func_08948334(Model *, Node *);
 float func_089441A0(void);
 void func_08948578(Model *, int, float);
-void func_08948310(Model *, V3 *);
+void func_08948310(Model *, Vec3 *);
 void func_089483A8(Model *);
 }
 #define SCALE() func_089478A0(&m, &m, scl.x); func_089478D8(&m, &m, scl.y); func_08947910(&m, &m, scl.z)
 #define MOVING() ((sys->flags & 1) || (sys->flags & 2) || (sys->flags & 4) || (sys->flags & 0x20))
 #define APPLY(M) if (cam) func_08998BD4(out->m[3], M, out->m[3]); else Vfpu_Mat4Mul(out, M, out)
-#define PLACE() { M4 u[3]; V4 uv[3]; } if (par) { par->m[3][0] = 0.0f; par->m[3][1] = 0.0f; par->m[3][2] = 0.0f; Vfpu_Mat4Mul(out, par, out); } \
+#define PLACE() { Mat44A u[3]; Vec4A uv[3]; } if (par) { par->m[3][0] = 0.0f; par->m[3][1] = 0.0f; par->m[3][2] = 0.0f; Vfpu_Mat4Mul(out, par, out); } \
     out->m[3][0] += pos.x; out->m[3][1] += pos.y; out->m[3][2] += pos.z; \
     if (D_08AF08BC.kind != 11 && MOVING() && !linked && !D_08AF08BC.noScale) { \
         if (rel) { APPLY(&sys->world); } \
@@ -69,7 +68,7 @@ static inline void TexSize(Key *k, signed char id, int *w, int *h)
     for (int i = 0; i < k->count; i++)
         if (func_08956E54(k->imgs[i]) == id) func_08956E24(k->imgs[i], w, h);
 }
-static inline M4 *CopyMat(M4 *d, const M4 *src)
+static inline Mat44A *CopyMat(Mat44A *d, const Mat44A *src)
 {
     if (d) {
         *d = *src;
@@ -77,17 +76,17 @@ static inline M4 *CopyMat(M4 *d, const M4 *src)
     }
     return 0;
 }
-extern "C" float func_0894ADC0(Obj *o, M4 *out)
+extern "C" float func_0894ADC0(Obj *o, Mat44A *out)
 {
     float r = 0.0f;
     if (!(o->flags & 0x20)) {
-        M4 m, n;
-        V3 pos, scl, ofs;
-        M4 a;
+        Mat44A m, n;
+        Vec3 pos, scl, ofs;
+        Mat44A a;
         int w, h;
-        M4 *cam = 0;
-        M4 *post = 0;
-        M4 *par = 0;
+        Mat44A *cam = 0;
+        Mat44A *post = 0;
+        Mat44A *par = 0;
         int space = D_08AF08BC.space;
         int hasOfs = func_08944860(o->sub);
         int ofsScale = (hasOfs != 0) & (D_08AF08BC.ofsScale != 0);
@@ -97,8 +96,8 @@ extern "C" float func_0894ADC0(Obj *o, M4 *out)
         func_08998788(&scl, 1.0f, 1.0f, 1.0f);
         func_08998788(&ofs, 1.0f, 1.0f, 1.0f);
         Sys *sys = func_08944184();
-        V3 *scale = &o->scale;
-        V3 *oofs = &o->ofs;
+        Vec3 *scale = &o->scale;
+        Vec3 *oofs = &o->ofs;
         Vfpu_Mat4Identity(&m);
         Vfpu_Mat4Identity(&n);
         Vfpu_Mat4Identity(out);
@@ -113,7 +112,7 @@ extern "C" float func_0894ADC0(Obj *o, M4 *out)
                     int id = q->id;
                     if (id >= 0) {
                         Node *p = func_0894D8B0(id);
-                        V3 t;
+                        Vec3 t;
                         float x = p->mat.m[3][0], y = p->mat.m[3][1], z = p->mat.m[3][2];
                         func_08998788(&t, x, y, z);
                         Vfpu_Vec3Add(&pos, &pos, &t);
@@ -129,33 +128,33 @@ extern "C" float func_0894ADC0(Obj *o, M4 *out)
             }
             case 17:
             case 18:
-                if (D_08AF08BC.follow == 1) { V3 t; func_08940968(&t); Vfpu_Vec3Add(&pos, &t, &pos); }
-                else if (D_08AF08BC.follow == 2) { M4 t; func_08940B9C(&t); func_08946EA0(&pos, &pos, &t); func_08998B90(&a, &t); par = &a; }
+                if (D_08AF08BC.follow == 1) { Vec3 t; func_08940968(&t); Vfpu_Vec3Add(&pos, &t, &pos); }
+                else if (D_08AF08BC.follow == 2) { Mat44A t; func_08940B9C(&t); func_08946EA0(&pos, &pos, &t); func_08998B90(&a, &t); par = &a; }
                 break;
             case 21:
                 if (sys->bones) {
-                    if (D_08AF08BC.follow == 1) { V4 t; func_0893F9D4(sys->bones, &t); Vfpu_Vec3Add(&pos, (V3 *)&t, &pos); }
-                    else if (D_08AF08BC.follow == 2) { M4 t; func_0893F978(sys->bones, &t); func_08946EA0(&pos, &pos, &t); func_08998B90(&a, &t); par = &a; }
+                    if (D_08AF08BC.follow == 1) { Vec4A t; func_0893F9D4(sys->bones, &t); Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos); }
+                    else if (D_08AF08BC.follow == 2) { Mat44A t; func_0893F978(sys->bones, &t); func_08946EA0(&pos, &pos, &t); func_08998B90(&a, &t); par = &a; }
                 }
                 break;
             case 22:
                 if (sys->bones) {
-                    if (D_08AF08BC.follow == 1) { V4 t; func_0893F9D4(sys->bones, &t); pos.x += t.x; pos.z += t.z; }
-                    else if (D_08AF08BC.follow == 2) { M4 t; func_0893F978(sys->bones, &t); func_08998B90(&a, &t); par = &a; a.m[3][1] = 0.0f; func_08946EA0(&pos, &pos, &a); }
+                    if (D_08AF08BC.follow == 1) { Vec4A t; func_0893F9D4(sys->bones, &t); pos.x += t.x; pos.z += t.z; }
+                    else if (D_08AF08BC.follow == 2) { Mat44A t; func_0893F978(sys->bones, &t); func_08998B90(&a, &t); par = &a; a.m[3][1] = 0.0f; func_08946EA0(&pos, &pos, &a); }
                 }
                 break;
             default:
                 if ((unsigned)D_08AF08BC.kind >= 26 && (unsigned)D_08AF08BC.kind < 1026) {
                     if (sys->bones) {
-                        if (D_08AF08BC.follow == 1) { V4 t; func_089440D4(&t, sys->bones, D_08AF08BC.kind - 26); Vfpu_Vec3Add(&pos, (V3 *)&t, &pos); }
-                        else if (D_08AF08BC.follow == 2) { M4 t; func_08944084(&t, sys->bones, D_08AF08BC.kind - 26); func_08946EA0(&pos, &pos, &t); func_08998B90(&a, &t); par = &a; }
+                        if (D_08AF08BC.follow == 1) { Vec4A t; func_089440D4(&t, sys->bones, D_08AF08BC.kind - 26); Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos); }
+                        else if (D_08AF08BC.follow == 2) { Mat44A t; func_08944084(&t, sys->bones, D_08AF08BC.kind - 26); func_08946EA0(&pos, &pos, &t); func_08998B90(&a, &t); par = &a; }
                     }
                 }
                 break;
             }
         } else if (D_08AF08BC.kind) {
-            V3 t;
-            V3 *org = &o->org;
+            Vec3 t;
+            Vec3 *org = &o->org;
             rel = 1;
             Vfpu_Vec3Sub(&t, &pos, org);
             if (!D_08AF08BC.noScale) func_08998824(&t, &t, &sys->scale);
@@ -223,7 +222,7 @@ extern "C" float func_0894ADC0(Obj *o, M4 *out)
                 if ((sys->flags & 4) && !rel && !D_08AF08BC.noScale) func_08998824(&pos, &pos, &sys->scale);
                 if (hasOfs) {
                     if (ofsScale) {
-                        V3 t;
+                        Vec3 t;
                         t.x = scale->x; t.y = scale->y; t.z = scale->z;
                         func_08998824(&ofs, oofs, &t);
                         func_08946F6C(&ofs, &ofs, &o->mat);
@@ -242,7 +241,7 @@ extern "C" float func_0894ADC0(Obj *o, M4 *out)
             } else {
                 if (hasOfs) {
                     if (ofsScale) {
-                        V3 t;
+                        Vec3 t;
                         t.x = scale->x; t.y = scale->y; t.z = scale->z;
                         func_08998824(&ofs, oofs, &t);
                         func_08946F6C(&ofs, &ofs, &o->mat);
@@ -259,9 +258,9 @@ extern "C" float func_0894ADC0(Obj *o, M4 *out)
         } else {
             if (hasOfs) {
                 if (ofsScale) {
-                    V3 v;
-                    V4 q;
-                    V3 t;
+                    Vec3 v;
+                    Vec4A q;
+                    Vec3 t;
                     t.x = scale->x; t.y = scale->y; t.z = scale->z;
                     func_08998824(&v, oofs, &t);
                     float x = v.x, y = v.y, z = v.z; func_089989F8(&q, x, y, z, 1.0f);
@@ -271,7 +270,7 @@ extern "C" float func_0894ADC0(Obj *o, M4 *out)
                     SCALE();
                     Vfpu_Mat4Mul(out, &n, &m);
                 } else {
-                    V4 q;
+                    Vec4A q;
                     func_089989F8(&q, oofs->x, oofs->y, oofs->z, 1.0f);
                     SCALE();
                     func_08998CAC(&n, &m, &q);
@@ -298,7 +297,7 @@ extern "C" float func_0894ADC0(Obj *o, M4 *out)
     if (o->model && D_08AF08BC.mode == 2) {
         if ((func_08944184()->flags & 0x2000) || func_089568E4()) func_08948668(o->model, 1);
         else func_08948668(o->model, 0);
-        M4 work[14]; V3 last;
+        Mat44A work[14]; Vec3 last;
         Node *p = func_0894D86C(o->id);
         func_089485A8(o->model, p->c[3] / 255.0f);
         unsigned int cc;

@@ -1,3 +1,5 @@
+#include "game/vec.h"
+
 extern "C" {
 
 typedef unsigned char u8;
@@ -16,17 +18,10 @@ typedef struct Ent
   u8 f28;
   u8 pad[3];
 } Ent;
-typedef struct V4
-{
-  float x;
-  float y;
-  float z;
-  float w;
-} V4;
 typedef struct Cam
 {
   char pad[0x2B0];
-  V4 v;
+  Vec4 v;
 } Cam;
 typedef struct Obj
 {

@@ -1,7 +1,6 @@
+#include "game/vec.h"
+
 extern "C" {
-struct __attribute__((aligned(16))) Vec3 {
-    float x, y, z;
-};
 struct Rect {
     int x0, y0, x1, y1;
 };
@@ -40,14 +39,14 @@ extern struct GameState g_GameState;
 extern struct Hud *g_DungeonHud;
 void *func_0896182C(void);
 void *Actor_FindByKind(int);
-void Actor_GetPos(void *, struct Vec3 *);
+void Actor_GetPos(void *, struct Vec3A *);
 void func_088E7A68(float x, float y, struct Rect *r, int a, int b);
-void func_088C65FC(void *map, void *marks, float x, float y, struct Vec3 *c, int field, float scale, int radius, int alpha, int pri, int mode);
+void func_088C65FC(void *map, void *marks, float x, float y, struct Vec3A *c, int field, float scale, int radius, int alpha, int pri, int mode);
 void func_088C1E50(struct Obj *o) {
     if (func_0896182C()) {
         void *actor = Actor_FindByKind(0);
         struct Sub14A0 *sub = &o->f48->f4->f88->f14A0;
-        struct Vec3 pos;
+        struct Vec3A pos;
         struct Rect r;
         pos.x = 0.0f;
         pos.y = 0.0f;

@@ -1,8 +1,7 @@
+#include "game/vec.h"
+
 extern "C" {
 
-typedef struct Vec3 {
-    float x, y, z;
-} Vec3;
 typedef struct Ent28 {
     Vec3 v0;
     Vec3 v1;

@@ -1,10 +1,11 @@
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) Vec {
     float x, y, z, w;
     Vec() {}
     Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {}
     Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-struct __attribute__((aligned(16))) P { float x, y, z; int w; };
 struct S3F0 { char p[0x10C]; float f10C; float Get() { return f10C; } };
 struct Pl {
     char pad0[0x14];
@@ -49,7 +50,7 @@ struct Pl {
     char pad11[0x18];
     int f950;
     char pad12[0xCC];
-    P pos;
+    Vec3WA pos;
     char pad13[0x1144];
     int f1B74;
     int f1B78;
@@ -76,10 +77,10 @@ extern "C" FieldCfg D_08B5D290;
 extern "C" int *Script_ReadOpOperand(Script *s, int *pc, int **a);
 extern "C" int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b);
 extern "C" int *Script_ReadOperand(Script *s, int *pc, int **a);
-extern "C" void Vfpu_Vec3Sub(Vec *, const P *, const P *);
-extern "C" void Vfpu_Vec3Normalize(Vec *, const P *);
-inline void Sub(P &o, const P &a, const P &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Normalize(P &o, const P &v) { Vec r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
+extern "C" void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);
+extern "C" void Vfpu_Vec3Normalize(Vec *, const Vec3WA *);
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Normalize(Vec3WA &o, const Vec3WA &v) { Vec r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" void Chara_InitCommon(void);
 extern "C" void Proc_UpdateInput(void);
 extern "C" void Proc_UpdateAnimations(void);
@@ -105,36 +106,36 @@ extern "C" void func_0881F5D4(int a, int b);
 extern "C" void func_0881F6C4(int a, int b);
 extern "C" void func_0882220C(Pl *p, int a, int b, float f);
 extern "C" Sub35 *func_08821070(Pl *p);
-extern "C" void Actor_GetPos(Pl *p, P *o);
+extern "C" void Actor_GetPos(Pl *p, Vec3WA *o);
 extern "C" float sceVfpuScalarAtan2(float a, float b);
 extern "C" void Actor_SetRotY(Pl *p, float f);
-extern "C" void Actor_TurnTowardPosition(Pl *p, P *o, float f);
+extern "C" void Actor_TurnTowardPosition(Pl *p, Vec3WA *o, float f);
 extern "C" float func_08822E94(Pl *p, int a);
 extern "C" float Actor_GetYaw(Pl *p);
 extern "C" void func_0880A5B8(Pl *p, float a, float b);
 extern "C" int func_0880A730(Pl *p);
 extern "C" void Actor_SetHands(Pl *p, int a, int b, int c);
-extern "C" void func_088223E0(Pl *p, int a, P *o, float x, float y, float z);
-extern "C" void Actor_SetPosVec(Pl *p, P *o);
+extern "C" void func_088223E0(Pl *p, int a, Vec3WA *o, float x, float y, float z);
+extern "C" void Actor_SetPosVec(Pl *p, Vec3WA *o);
 extern "C" float func_0882129C(Pl *p, int a, float f);
 extern "C" void Actor_ShowWeapon(Pl *p, int a, int b);
 extern "C" short SkillData_Get18(int a);
 extern "C" void func_08817E04(Pl *p, int a, int b);
 extern "C" void *func_0896173C(float f);
-extern "C" int func_088F60A0(void *a, P *b, P *c, int d, P *e, P *f, int g);
+extern "C" int func_088F60A0(void *a, Vec3WA *b, Vec3WA *c, int d, Vec3WA *e, Vec3WA *f, int g);
 extern "C" int func_08829CB8(Pl *p);
-extern "C" Hit *func_088DBA64(P *p, int a, int b, int c);
+extern "C" Hit *func_088DBA64(Vec3WA *p, int a, int b, int c);
 extern "C" int func_088DB59C(void *a, int b);
 extern "C" void func_0881BA84(Pl *p, int a, int b);
 extern "C" void func_0881BA5C(Pl *p);
-extern "C" void DungeonDamage_Show(P *p, int a, int b, int c, int d);
+extern "C" void DungeonDamage_Show(Vec3WA *p, int a, int b, int c, int d);
 extern "C" int func_08822230(Pl *p, Pl *q);
 extern "C" int func_08821F2C(int a);
 extern "C" int func_0895B194(Pl *p, int a, int b, int c, float f);
 extern "C" void func_08816DDC(unsigned char a);
 #define PL (D_08B5D290.player)
 inline int PickId(int k) { int id = 0x11F4004; if (k == 0x61 || k == 0x70) id = 0x11F4005; return id; }
-inline void GetNodeR(Pl *t, int k, P &o, float a, float b, float c) { func_088223E0(t, k, &o, a, b, c); }
+inline void GetNodeR(Pl *t, int k, Vec3WA &o, float a, float b, float c) { func_088223E0(t, k, &o, a, b, c); }
 inline float Arg(Script *s, int k) { return ((float *)s->pc)[k]; }
 extern "C" int *ScriptOp_Proc(Script *s)
 {
@@ -360,10 +361,10 @@ extern "C" int *ScriptOp_Proc(Script *s)
             case 1:
                 {
                     if (PL->f92C) {
-                        P t;
-                        P *pt = &t;
-                        P p;
-                        P q;
+                        Vec3WA t;
+                        Vec3WA *pt = &t;
+                        Vec3WA p;
+                        Vec3WA q;
                         Actor_GetPos(PL, &p);
                         Actor_GetPos(PL->f92C, &q);
                         Sub(t, q, p);
@@ -380,7 +381,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
             case 2:
                 {
                     if (PL->f1BA0) {
-                        P q;
+                        Vec3WA q;
                         Actor_GetPos(PL->f1BA0, &q);
                         Actor_TurnTowardPosition(PL, &q, *fb);
                         s->res = 1;
@@ -392,10 +393,10 @@ extern "C" int *ScriptOp_Proc(Script *s)
                 {
                     Pl *o = PL->f930;
                     if (o && o->f92C) {
-                        P t;
-                        P *pt = &t;
-                        P p;
-                        P q;
+                        Vec3WA t;
+                        Vec3WA *pt = &t;
+                        Vec3WA p;
+                        Vec3WA q;
                         Actor_GetPos(PL, &p);
                         Actor_GetPos(o->f92C, &q);
                         Sub(t, q, p);
@@ -412,10 +413,10 @@ extern "C" int *ScriptOp_Proc(Script *s)
             case 4:
                 {
                     if (PL->f930) {
-                        P t;
-                        P *pt = &t;
-                        P p;
-                        P q;
+                        Vec3WA t;
+                        Vec3WA *pt = &t;
+                        Vec3WA p;
+                        Vec3WA q;
                         Actor_GetPos(PL, &p);
                         Actor_GetPos(PL->f930, &q);
                         Sub(t, q, p);
@@ -432,7 +433,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
             case 5:
                 {
                     if (PL->f934) {
-                        P q;
+                        Vec3WA q;
                         Actor_GetPos(PL->f934, &q);
                         Actor_TurnTowardPosition(PL, &q, *fb);
                         s->res = 1;
@@ -457,7 +458,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         float *pf = (float *)s->pc;
         if (PL) {
-            P o;
+            Vec3WA o;
             func_088223E0(PL, *a, &o, pf[0], pf[1], pf[2]);
             Actor_SetPosVec(PL, &o);
             pf = (float *)s->pc;
@@ -581,10 +582,10 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 96:
         if (PL) {
             if (PL->f934) {
-                P pa;
-                P pb;
-                P pf;
-                P pe;
+                Vec3WA pa;
+                Vec3WA pb;
+                Vec3WA pf;
+                Vec3WA pe;
                 Actor_GetPos(PL, &pa);
                   GetNodeR(PL->f934, 3, pb, Arg(s, 1), 0.0f, 0.0f);
                 pa.y += 0.5f;
@@ -653,7 +654,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
                 break;
             }
             if (id != -1) {
-                P v = t->pos;
+                Vec3WA v = t->pos;
                 v.y += 0.35f;
                 DungeonDamage_Show(&v, id, -1, 0, *b);
             }

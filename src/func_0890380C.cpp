@@ -1,5 +1,6 @@
+#include "game/vec.h"
+
 typedef unsigned int u32;
-struct __attribute__((aligned(16))) M4 { float m[4][4]; };
 struct Mat { char pad0[0x30]; int flags; char pad34[8]; };
 struct Prim { int f0, type, numBones; int *bones; int f10; };
 struct Sub { int f0, mat, numPrims; Prim *prims; };
@@ -20,7 +21,7 @@ u32 *func_08901858(Obj *, u32 *, int);
 void *func_088E1AAC(int, int);
 void *Mem_NewArray(int);
 void sceKernelDcacheWritebackRange(void *, int);
-void Vfpu_Mat4Identity(M4 *);
+void Vfpu_Mat4Identity(Mat44A *);
 int func_0890380C(Obj *);
 }
 union Bits { float f; u32 u; };
@@ -74,7 +75,7 @@ int func_0890380C(Obj *o) {
         o->boneSize += (o->mdl->numParts * 15 - o->mdl->numParts) * 4;
     }
     if (o->numBones) {
-        M4 m;
+        Mat44A m;
         Vfpu_Mat4Identity(&m);
         if (o->useHeap) {
             o->bones = (BoneCmd *)func_088E1AAC(o->numBones * sizeof(BoneCmd), 1);

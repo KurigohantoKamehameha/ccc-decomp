@@ -1,45 +1,44 @@
+#include "game/vec.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct __attribute__((aligned(16))) V { float x, y, z; int w; } V;
-typedef struct __attribute__((aligned(16))) M { float m[4][4]; } M;
 typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
-typedef struct V3 { float x, y, z; } V3;
 typedef struct Node { float m[4][4]; unsigned char c[4]; } Node;
-typedef struct Eff { char pad0[0xD4]; float fD4; char padD8[0xC]; float fE4, fE8; char padEC[0x14]; V3 size; char pad10C[0x28]; float f134, f138, f13C; char pad140[0xFE]; short node; } Eff;
+typedef struct Eff { char pad0[0xD4]; float fD4; char padD8[0xC]; float fE4, fE8; char padEC[0x14]; Vec3 size; char pad10C[0x28]; float f134, f138, f13C; char pad140[0xFE]; short node; } Eff;
 typedef struct Obj { char pad0[0x28]; int blend; char pad2C[0xA8]; signed char flags; } Obj;
-void Vfpu_Mat4Identity(M *);
-void Vfpu_Mat4Mul(M *, M *, M *);
-void Vfpu_Vec3Scale(V3 *, V3 *, float);
-M *func_089407B4(M *);
-M *func_08940710(M *);
-void func_08946EA0(V3 *, V3 *, M *);
+void Vfpu_Mat4Identity(Mat44A *);
+void Vfpu_Mat4Mul(Mat44A *, Mat44A *, Mat44A *);
+void Vfpu_Vec3Scale(Vec3 *, Vec3 *, float);
+Mat44A *func_089407B4(Mat44A *);
+Mat44A *func_08940710(Mat44A *);
+void func_08946EA0(Vec3 *, Vec3 *, Mat44A *);
 Node *func_0894D86C(short);
 float func_089469F0(float);
 float func_08999470(float);
 float func_08999448(float);
 int func_08956180(int);
-void sceVfpuOrthoMatrix(M *, float, float, float, float, float, float);
-void sceGuSetMatrix(int, M *);
-void func_089994E4(M *, V *, V *, V *);
+void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
+void sceGuSetMatrix(int, Mat44A *);
+void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 void sceGuEnable(int);
 void sceGuTexOffset(float, float);
 void sceGuTexWrap(int, int);
 void sceGuBlendFunc(int, int, int, int, int);
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
-static inline void Set(V *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; v->w = 0; }
+static inline void Set(Vec3WA *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; v->w = 0; }
 static inline void Pos(Vtx *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 void func_0894C6D0(Eff *e, Obj *o) {
-    M m0, m1, m2, world;
-    V3 size, pos, scr, half;
-    V at, eye, up;
+    Mat44A m0, m1, m2, world;
+    Vec3 size, pos, scr, half;
+    Vec3WA at, eye, up;
     Node *n;
     Vtx *v, *q;
     unsigned char *c;
     float lim, rx, ry, a, b, d, ang;
     int i, iw, ih, blend;
-    M *view = &m2, *look = &m1; int one = 1, two = 2; float scale = 1.0f; int cnt = 10;
+    Mat44A *view = &m2, *look = &m1; int one = 1, two = 2; float scale = 1.0f; int cnt = 10;
     unsigned int cc;
     float P134, P138, P13C;
     size = e->size; lim = size.z;

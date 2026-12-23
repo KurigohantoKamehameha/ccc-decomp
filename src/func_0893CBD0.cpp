@@ -1,8 +1,7 @@
+#include "game/vec.h"
+
 extern "C" {
 
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z, w;
-} Vec4;
 typedef struct {
     float u, v;
     unsigned int color;
@@ -28,7 +27,7 @@ extern void *sceGuGetMemory(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
 extern void sceGuSetAllStatus(int);
 void func_0893CBD0(Obj *a0) {
-    Vec4 pts[6];
+    Vec4A pts[6];
     pts[0].x = 0.0f;
     pts[0].y = 0.0f;
     pts[1].x = 160.0f;

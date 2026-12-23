@@ -1,18 +1,17 @@
-struct V3 { float x, y, z; };
-struct V2 { float x, y; };
-struct __attribute__((aligned(16))) P { float x, y; int z, w; };
+#include "game/vec.h"
+
 struct Vtx { short u, v; float x, y, z; };
 struct Map { int w, h; short count, size; int fC; short *tiles; };
 struct Tex { unsigned short fmt, order; int f4, f8, fC; char *data; int f14; Map *map; };
 struct Res { int f0, f4; Tex *tex; };
 struct Spr { int f0, w, h, fC, f10; Res *res; };
-struct Layer { char pad0[8]; float ox, oy; int flags; int id, pal; char pad1C[8]; unsigned int color; V3 a; char pad34[0xC]; V3 b; char pad4C[0xC]; V3 c; };
+struct Layer { char pad0[8]; float ox, oy; int flags; int id, pal; char pad1C[8]; unsigned int color; Vec3 a; char pad34[0xC]; Vec3 b; char pad4C[0xC]; Vec3 c; };
 extern "C" {
     Spr *func_088E766C(int);
     void func_088EE444(Spr *, int, int);
     void *sceGuGetMemory(int);
     float Vfpu_Sqrtf(float);
-    void func_08998750(P *, const P *);
+    void func_08998750(Vec2WA *, const Vec2WA *);
     void func_08997350(void);
     void func_08997110(int, int, int, int);
     void func_08996FA8(unsigned int);
@@ -20,11 +19,11 @@ extern "C" {
     void sceGuDrawArray(int, int, int, const void *, const void *);
     int func_088EF394(Layer *s);
 }
-struct R2 { P a, b; };
-inline void Nrm(P &o, const P &v) { R2 r; func_08998750(&r.a, &v); o = r.a; }
-#define NRM(t) P t; Nrm(t, v); v = t;
+struct R2 { Vec2WA a, b; };
+inline void Nrm(Vec2WA &o, const Vec2WA &v) { R2 r; func_08998750(&r.a, &v); o = r.a; }
+#define NRM(t) Vec2WA t; Nrm(t, v); v = t;
 int func_088EF394(Layer *s) {
-    V2 d; P v; float sx; float sy; float fx; float fy; float mw; float mh; float ax; float ay; float ux; float uy; float vx; float dy; float y; int j; int n;
+    Vec2 d; Vec2WA v; float sx; float sy; float fx; float fy; float mw; float mh; float ax; float ay; float ux; float uy; float vx; float dy; float y; int j; int n;
     Spr *spr = func_088E766C(s->id);
     if (!spr) return 0;
     Map *map = spr->res->tex->map;

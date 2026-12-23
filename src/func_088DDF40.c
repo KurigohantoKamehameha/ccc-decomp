@@ -1,7 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Vec { float x, y, z; } Vec;
-typedef struct T { char p[0x108]; Vec pos; char p114[0xC]; Vec scale; } T;
+#include "game/vec.h"
+
+typedef struct T { char p[0x108]; Vec3 pos; char p114[0xC]; Vec3 scale; } T;
 extern void *g_Sound;
 extern int D_08A27468;
 T *func_089566C4(int, int);
@@ -13,7 +14,7 @@ void func_088DDF40(char *o)
     unsigned char z;
     if (t) {
         float m[16];
-        Vec p, s;
+        Vec3 p, s;
         func_088FCF98(o + 0x3F0, 0, m);
         p.x = m[12];
         p.z = m[14];

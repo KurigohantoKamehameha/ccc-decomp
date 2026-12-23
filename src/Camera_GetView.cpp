@@ -1,4 +1,5 @@
-struct Vec4 { float x, y, z, w; };
+#include "game/vec.h"
+
 struct Camera { unsigned int dirty; int f4, f8; int width; int height; float fov; float znear; float zfar;
   Vec4 eye; Vec4 at; Vec4 up; float roll; int pad[3]; float proj[16]; float view[16]; };
 extern "C" void func_088F2D34(Camera*);

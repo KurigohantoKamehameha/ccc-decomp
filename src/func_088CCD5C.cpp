@@ -1,8 +1,7 @@
+#include "game/vec.h"
+
 extern "C" {
 
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z;
-} Vec3;
 typedef struct {
     int f00;
     char pad04[0x1DC];
@@ -29,7 +28,7 @@ typedef struct {
 extern const char *D_08A29554[1];
 extern char D_089BCD20[1];
 extern int Mob_FindPart(Mob *, const char *);
-extern void func_088E4DD8(Mob *, int, Vec3 *);
+extern void func_088E4DD8(Mob *, int, Vec3A *);
 extern void Choice_PositionCursor(Obj *);
 extern void func_0890F1EC(Obj *, int);
 extern void MenuIndicator_Init(void *);
@@ -53,9 +52,9 @@ void func_088CCD5C(Obj *s0, int s1) {
         if (root == zi) {
             continue;
         }
-        Vec3 v;
+        Vec3A v;
         v.x = 0.0f;
-        Vec3 *pk_v = &v;
+        Vec3A *pk_v = &v;
         v.y = (float)(s0->fBC * -21 / 2);
         v.z = 0.0f;
         func_088E4DD8(s0->f48->f04, zi, &v);

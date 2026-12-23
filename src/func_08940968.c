@@ -1,10 +1,11 @@
-typedef struct V3 { float x, y, z; } V3;
+#include "game/vec.h"
+
 typedef struct S { char pad[0x340]; float x, y, z; } S;
 extern S *D_08A27468;
-V3 *func_08940968(V3 *out) {
+Vec3 *func_08940968(Vec3 *out) {
     if (out && D_08A27468) {
-        V3 v;
-        V3 *pv = &v;
+        Vec3 v;
+        Vec3 *pv = &v;
         v.x = D_08A27468->x;
         v.y = D_08A27468->y;
         v.z = D_08A27468->z;

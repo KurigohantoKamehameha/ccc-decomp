@@ -1,7 +1,7 @@
+#include "game/vec.h"
+
 #define PO(v, a, b, c, l, p, x, y) v, x, y, a, b, c, l, p
 extern "C" {
-struct V3 { float x, y, z; };
-struct __attribute__((aligned(16))) V4 { float x, y, z; int w; };
 struct Vtx { float u, v; int color; float x, y, z; };
 struct Actor { char p0[0xC]; int kind; char p10[4]; int id; char p18[0x40 - 0x18]; int flags; };
 struct Node { Actor *obj; Node *next; };
@@ -29,7 +29,7 @@ char *strstr(const char *, const char *);
 Image *func_088E766C(unsigned);
 void func_088E74FC(float *, float *, float);
 int GfxCmd_PushType1(float, float, float, float, float, int, int, int, int, int, int);
-void Actor_GetPos(Actor *, V4 *);
+void Actor_GetPos(Actor *, Vec3WA *);
 void Vfpu_Vec3Sub(void *, const void *, const void *);
 float Vfpu_Sqrtf(float);
 int func_08821E64(int);
@@ -48,8 +48,8 @@ Actor *Actor_FindByKind(int);
 extern const char D_089BC348[1];
 extern const int D_089BC354[2], D_089BC35C[2], D_089BC364[2], D_089BC36C[2], D_089BC374[2], D_089BC37C[2], D_089BC384[2], D_089BC38C[2], D_089BC394[2], D_089BC39C[2], D_089BC3A4[2], D_089BC3AC[2];
 }
-static inline void Sub(V4 &r, const V3 &a, const V4 &b) { V4 t; Vfpu_Vec3Sub(&t, &a, &b); r.x = t.x; r.y = t.y; r.z = t.z; }
-static inline float Len(const V4 &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+static inline void Sub(Vec3WA &r, const Vec3 &a, const Vec3WA &b) { Vec3WA t; Vfpu_Vec3Sub(&t, &a, &b); r.x = t.x; r.y = t.y; r.z = t.z; }
+static inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 static inline void SetPos(Vtx *q, float x, float y, float z) { q->x = x; q->y = y; q->z = z; }
 static inline void SetUv(Vtx *q, float u, float v) { q->u = u; q->v = v; }
 static inline void SetColor(Vtx *q, int color) { for (int i = 0; i < 4; i++) q[i].color = color; }
@@ -61,7 +61,7 @@ static inline void SetColor(Vtx *q, int color) { for (int i = 0; i < 4; i++) q[i
 #define SX(v) ((v) - px + X - fx)
 #define SY(v) ((v) - pz + Y - fz)
 #define MARK(tbl, x, y, ang) PUSH(col, 0, 0, tbl[mode], 0, pri, x, y, 1.0f, 1.0f, ang)
-extern "C" void func_088C65FC(Map *map, Marks *marks, V3 *c, int field, int radius, int alpha, int pri, int mode, float X, float Y, float scale)
+extern "C" void func_088C65FC(Map *map, Marks *marks, Vec3 *c, int field, int radius, int alpha, int pri, int mode, float X, float Y, float scale)
 {
     if (!map) return;
     Grid *grid = map->grid;
@@ -203,9 +203,9 @@ extern "C" void func_088C65FC(Map *map, Marks *marks, V3 *c, int field, int radi
             if (a->flags & 0x4000) continue;
             if (a->flags & 0x10000) continue;
             int col = colA;
-            V4 u, p, d;
-            V4 *pu = &u;
-            V4 *pp = &p;
+            Vec3WA u, p, d;
+            Vec3WA *pu = &u;
+            Vec3WA *pp = &p;
             Actor_GetPos(a, pp);
             Sub(u, *c, *pp);
             d = u;

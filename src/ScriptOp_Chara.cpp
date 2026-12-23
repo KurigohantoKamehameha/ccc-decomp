@@ -1,8 +1,9 @@
+#include "game/vec.h"
+
 extern "C" float sceVfpuScalarAtan2(float, float);
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3(const V3 &o) : x(o.x), y(o.y), z(o.z) {} } __attribute__((aligned(16)));
 struct Actor { char p0[0xC]; int slot; char p10[4]; int f14; int f18; unsigned int flags; unsigned int f20; int f24; int f28; int f2C; char p30[4]; int f34; char p38[4]; unsigned int f3C; unsigned int f40; char p44[8]; unsigned int f4C; char p50[0x70 - 0x50]; int f70; int f74; int f78; char p7C[0xE4 - 0x7C]; int fE4; char pE8[0x220 - 0xE8]; V3 f220; float f230, f234, f238; char p23C[0x340 - 0x23C]; int f340; char p344[0x350 - 0x344]; float f350, f354, f358; char p35C[4]; float f360; char p364[0x3AC - 0x364]; int f3AC; float f3B0; char p3B4[0x3EC - 0x3B4]; int f3EC; char f3F0[0x8DC - 0x3F0]; unsigned int *f8DC; char p8E0[8]; void *f8E8; char p8EC[0x930 - 0x8EC]; Actor *partner; Actor *owner; char p938[0x958 - 0x938]; int state; char p95C[0xA00 - 0x95C]; int fA00; char pA04[0xA20 - 0xA04]; V3 fA20; char pA2C[0xA80 - 0xA30]; unsigned int fA80; char pA84[0xAD0 - 0xA84]; unsigned char bAD0; char pAD1[0x1BCC - 0xAD1]; int f1BCC; char p1BD0[0x1BD8 - 0x1BD0]; float f1BD8; char p1BDC[0x1BE2 - 0x1BDC]; unsigned char b1BE2; };
-struct V4 { float x, y, z; int w; } __attribute__((aligned(16)));
-inline float Yaw(V4 v) { return sceVfpuScalarAtan2(v.x, v.z); }
+inline float Yaw(Vec3WA v) { return sceVfpuScalarAtan2(v.x, v.z); }
 struct ANode { Actor *actor; };
 struct AList { char p[0x1C10]; };
 struct ActorMgr { char p[0x910]; AList lists[4]; };
@@ -59,7 +60,7 @@ void func_0882025C(Actor *, V3 *);
 void func_0899FAEC(V3 *, V3 *);
 void func_0881FA8C(Actor *, V3 *, int);
 void func_0881FAAC(Actor *, V3 *, int);
-void func_0899FBD0(V3 *, V4 *, V3 *);
+void func_0899FBD0(V3 *, Vec3WA *, V3 *);
 float func_08919A74(float, float);
 double fabs(double);
 void func_0881FBC0(Actor *);
@@ -130,13 +131,12 @@ void CharaPack_ResetBySecondaryId(int);
 void func_089A4CB8(Actor *, int);
 void func_088D9104(void *, int, int, int);
 void func_088D90E8(void *, Actor *);
-struct Mtx { float m[16]; };
 extern char D_08A1DD78[1];
 extern char D_08A1DD80[1];
 void func_0899FC80(V3 *, V3 *);
-void func_08924FD8(Mtx *);
-void func_08924FF4(Mtx *, float);
-void func_08925010(V3 *, Mtx *, V3 *);
+void func_08924FD8(Mat4 *);
+void func_08924FF4(Mat4 *, float);
+void func_08925010(V3 *, Mat4 *, V3 *);
 void func_0899FB48(V3 *, V3 *, float);
 void func_0899FB8C(V3 *, V3 *, V3 *);
 void func_08807580(int, int, int);
@@ -916,8 +916,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (!who || !tgt) {
             break;
         }
-        V4 d;
-        V4 pa, pb;
+        Vec3WA d;
+        Vec3WA pa, pb;
         Actor_GetPos(tgt, (V3 *)&pa);
         Actor_GetPos(who, (V3 *)&pb);
         float azazdiff;
@@ -1940,7 +1940,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         zaaaaaang = s->pc[1];
         if (a1 && a2) {
             V3 tmp, u, t, pos, rot, up;
-            Mtx m;
+            Mat4 m;
             V3 res;
             func_0899FB0C(&pos, Actor_BackupPos(a1));
             func_0899FB0C(&rot, func_08809BA8(a1));

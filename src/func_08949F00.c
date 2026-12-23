@@ -1,15 +1,16 @@
-typedef struct V4 { float x, y, z, w; } V4;
+#include "game/vec.h"
+
 typedef struct Vtx { float u, v; unsigned int color; float x, y, z; } Vtx;
 typedef struct Img { char pad[0x40]; unsigned char c[4]; } Img;
 typedef struct Spr { char pad[0x23E]; short id; } Spr;
 typedef struct Mesh { char pad[0xEC]; Vtx *v; } Mesh;
-extern V4 D_08A2A3C0[4];
+extern Vec4 D_08A2A3C0[4];
 void *memcpy(void *, const void *, unsigned int);
 extern Img *func_0894D86C(int);
-void func_08998BD4(V4 *, void *, V4 *);
+void func_08998BD4(Vec4 *, void *, Vec4 *);
 void func_08949F00(Spr *s, Mesh *m, unsigned int idx)
 {
-    V4 q[4];
+    Vec4 q[4];
     Img *img;
     unsigned int i = 0;
     memcpy(q, D_08A2A3C0, sizeof(q));

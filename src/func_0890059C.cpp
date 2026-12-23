@@ -1,4 +1,5 @@
-typedef struct M44 { float m[4][4]; } M44;
+#include "game/vec.h"
+
 typedef struct Mat { char pad0[0x20]; unsigned int diffuse, ambient; int f28, tex; int flags; char pad34[8]; } Mat;
 typedef struct Tex { char pad0[0x30]; } Tex;
 typedef struct Spr { char pad0[0x18]; } Spr;
@@ -20,7 +21,7 @@ bool func_0890A918(void *, Tex *, int *, float);
 void func_088F10E0(Spr *, int);
 void func_088F0B60(Spr *, int);
 void func_088F0A64(Spr *);
-bool func_0890AE6C(void *, int, M44 *, float);
+bool func_0890AE6C(void *, int, Mat44 *, float);
 int func_0890059C(Obj *, int);
 }
 template <class T> static inline void Next(T *k) { *D_08B64DE0 = (int *)((char *)*D_08B64DE0 + sizeof(T)); **D_08B64DE0 = 0; }
@@ -35,7 +36,7 @@ static inline void PutFilter(int a, int b) { FilterCmd *k = (FilterCmd *)*D_08B6
 static inline void PutDepth(int a) { IntCmd *k = (IntCmd *)*D_08B64DE0; k->op = 2; k->v = a; Next(k); }
 #define Alpha(c) (((c) & 0xFF000000) >> 24)
 int func_0890059C(Obj *o, int idx) {
-    M44 m; unsigned int col; int tex;
+    Mat44 m; unsigned int col; int tex;
     unsigned char res = 0; Mat *mat = &o->mdl->mat[idx];
     o->alpha = 0xFF;
     func_088E3674(0);

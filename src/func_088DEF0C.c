@@ -1,15 +1,11 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
-struct __attribute__((aligned(16))) Vec4 {
-    float x, y, z, w;
-};
-struct __attribute__((aligned(16))) Mat4 {
-    float m[4][4];
-};
+#include "game/vec.h"
+
 struct Sub168 {
     char pad[0x40];
-    struct Mat4 mat;
+    struct Mat44A mat;
 };
 struct Obj {
     char pad0[0xEC];
@@ -33,7 +29,7 @@ struct GlobalD {
 
 extern struct GlobalD D_08B5D290;
 void *Actor_FindById(void);
-int func_0880A0E8(void *, int, struct Mat4 *);
+int func_0880A0E8(void *, int, struct Mat44A *);
 int func_088DEF0C(struct Obj *s) {
     int res;
     if ((s->fEC & 0x10) && !(g_GameState.flags & 0x10)) {
@@ -45,13 +41,13 @@ int func_088DEF0C(struct Obj *s) {
     if (s->f160 >= 0) {
         void *p = Actor_FindById();
         if (p) {
-            struct Mat4 mat;
+            struct Mat44A mat;
             if (func_0880A0E8(p, s->f164, &mat)) {
                 struct Sub168 *sub = s->f168;
                 if (sub) {
-                    struct Vec4 sc;
-                    struct Mat4 m2;
-                    struct Vec4 *psc = &sc;
+                    struct Vec4A sc;
+                    struct Mat44A m2;
+                    struct Vec4A *psc = &sc;
                     sc.x = 10.0f;
                     sc.y = 10.0f;
                     sc.z = 10.0f;

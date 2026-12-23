@@ -1,4 +1,5 @@
-typedef struct Vec3 { float x, y, z; } Vec3;
+#include "game/vec.h"
+
 typedef struct Color4 { float r, g, b, a; } Color4;
 typedef struct Dst {
     char pad00[0xE0];

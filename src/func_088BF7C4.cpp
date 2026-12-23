@@ -1,17 +1,18 @@
+#include "game/vec.h"
+
 extern "C" {
-struct __attribute__((aligned(16))) V { float x, y;  };
 union Color { int value; unsigned char rgba[4]; };
 struct Mob { int flags; void *f4; };
 struct Img { int f0, f4, f8, w, h; };
 struct Item { int a, b; char name[4]; };
 struct S { char p[0x48]; Mob *mob; char q[0x7C]; int fC8, fCC, fD0, fD4; char r[0x28]; char f100[4]; };
 extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089A7898[1];
-int Mob_FindPart(void *, const char *); Color Mob_GetPartColor(void *, int); void func_088E4D58(void *, int, V *); int func_088E4D08(void *, int); Img *TexBank_GetImage(int); Item *func_08804A78(int, int, int *); int func_088BE758(S *, int, int);
-void func_088BE3F8(S *, Mob *, int, int, float, float, const char *, int, int); void func_088942EC(V *, int, int, int, int, int, int);
+int Mob_FindPart(void *, const char *); Color Mob_GetPartColor(void *, int); void func_088E4D58(void *, int, Vec2A *); int func_088E4D08(void *, int); Img *TexBank_GetImage(int); Item *func_08804A78(int, int, int *); int func_088BE758(S *, int, int);
+void func_088BE3F8(S *, Mob *, int, int, float, float, const char *, int, int); void func_088942EC(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int); void func_0889CC08(void *);
 void func_088BF7C4(S *s)
 {
-    Color c, c2; int n; V t, p, q;
+    Color c, c2; int n; Vec2A t, p, q;
     int part;
     int first = s->fD0 - s->fD4;
     if (s->fC8 != 0) {

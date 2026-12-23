@@ -1,8 +1,9 @@
-struct Pos { float x, y; int z, w; };
+#include "game/vec.h"
+
 struct Part { int f00, f04, f08, f0C, f10; char pad14[0x170]; union { int color; unsigned char c[4]; }; char pad188[0x48]; float x, y; char pad1D8[8]; };
 struct LayoutRes { char pad00[0x88]; Part *parts; };
 struct Slot { char pad00[0x1C]; const char *name; int f20, part, iconPart; };
-struct Sprite { Pos pos; int f10[4]; int color; int prio; };
+struct Sprite { Vec2W pos; int f10[4]; int color; int prio; };
 extern "C" {
 extern int D_08AEFE10;
 extern Sprite D_08AEFE20;
@@ -13,7 +14,7 @@ LayoutRes *LayoutRes_Get(int, int);
 void *func_0888E758(void);
 void func_0888E7AC(void *);
 int func_0893F2C0(const char *);
-void func_088B947C(Sprite *, Pos *, int, int, int, int);
+void func_088B947C(Sprite *, Vec2W *, int, int, int, int);
 void __record_needed_destruction(void *);
 void Surface_SetResource(Sprite *, int);
 void func_088B9680(Sprite *);
@@ -32,7 +33,7 @@ int func_0893F334(LayoutRes *res, Slot *s) {
             if (q) func_0888E7AC(q);
             int id = func_0893F2C0(name);
             if (id != -1) D_08A2A388 = id;
-            Pos pos;
+            Vec2W pos;
             float x = p->x, y = p->y; pos.x = x; pos.y = y;
             if (!D_08AEFE10) {
                 D_08AEFE10 = r;

@@ -1,3 +1,5 @@
+#include "game/vec.h"
+
 extern "C" {
 typedef struct Mat { char pad[0x20]; unsigned int diffuse, specular; char pad28[4]; int tex; char pad30[0xC]; } Mat;
 typedef struct Tex { char pad[0x18]; } Tex;
@@ -7,12 +9,11 @@ typedef struct Over { char pad[0x70]; float u, v; char pad78[0x14]; union { unsi
 typedef struct Slot { int f0; int flags; Over *over; int fC; } Slot;
 typedef struct Obj { int flags; Model *model; char pad8[0x140 - 8]; Tex *texs; unsigned char alpha; char p145[3]; int uvAnim; float uvTime; char p150[0x50]; int colAnim; float colTime; char p1A8[8]; int texAnim; float texTime; char p1B8[0x28]; unsigned char r, g, b; char p1E3[0x2D]; Slot *slots; } Obj;
 typedef union GeFloat { float f; unsigned int u; } GeFloat;
-typedef struct __attribute__((aligned(16))) M4 { float m[4][4]; } M4;
 unsigned int *func_088F0E1C(Tex *, unsigned int *, int);
 unsigned int *func_088F0F04(Tex *, unsigned int *);
 void func_088F10E0(Tex *, int);
 void func_088FACA0(int, int, unsigned int *, float);
-int func_0890AE6C(int, int, M4 *, float);
+int func_0890AE6C(int, int, Mat44A *, float);
 int func_0890A918(int, Name *, int *, float);
 static inline unsigned int Fix(float f) { GeFloat x; x.f = f; return x.u >> 8; }
 #define GE(op, v) ((v) & 0xFFFFFF | (op) << 24)
@@ -78,7 +79,7 @@ int func_08901A4C(Obj *o, unsigned int *p, int idx, unsigned char *fade) {
             p += 5;
         }
         if (o->uvAnim) {
-            M4 mt;
+            Mat44A mt;
             if (func_0890AE6C(o->uvAnim, idx, &mt, o->uvTime)) {
                 *p++ = GEI(0x4A, Fix(-mt.m[3][0]));
                 *p++ = GEI(0x4B, Fix(mt.m[3][1]));

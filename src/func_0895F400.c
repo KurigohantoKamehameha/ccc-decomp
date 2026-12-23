@@ -1,5 +1,6 @@
 #include "game/save.h"
-typedef struct V3 { float x, y, z; } V3;
+#include "game/vec.h"
+
 typedef struct Info {
     int f0; int f4; int f8; int fC;
     unsigned char on0; char pad0[3];
@@ -7,14 +8,14 @@ typedef struct Info {
     int f44;
     unsigned char on1; char pad1[3];
     int f4C;
-    V3 a; V3 b;
+    Vec3 a; Vec3 b;
     unsigned char on2; char pad2[3];
-    V3 c;
+    Vec3 c;
     int on3;
 } Info;
 
 typedef struct X { int on; int f4; char data[0x30]; } X;
-typedef struct O { char pad[0xA4]; int on; char pad1[8]; V3 a; char pad2[4]; V3 b; char pad3[4]; int fD0; char pad4[0x104 - 0xD4]; V3 c; } O;
+typedef struct O { char pad[0xA4]; int on; char pad1[8]; Vec3 a; char pad2[4]; Vec3 b; char pad3[4]; int fD0; char pad4[0x104 - 0xD4]; Vec3 c; } O;
 int func_08966098(int, Info *);
 X *func_0893CB60(void);
 void *memcpy(void *, const void *, unsigned int);

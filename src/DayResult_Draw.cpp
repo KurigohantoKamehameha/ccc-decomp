@@ -1,11 +1,12 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/vec.h"
+
 extern "C" {
 
-struct V4 { float x, y; int z, w; };
 struct Sub { int f0; void *f4; };
 struct Color { int c; };
-struct Inner { V4 pos; char pad[0x20 - 0x10]; int color; };
+struct Inner { Vec2W pos; char pad[0x20 - 0x10]; int color; };
 struct Obj {
     char pad0[0x48];
     Sub *f48;
@@ -17,7 +18,7 @@ struct Obj {
 extern int D_08A294C4;
 int func_088A2AE0(Obj *);
 int func_088A2B1C(void);
-void func_088BA104(Sub *, int, V4 *);
+void func_088BA104(Sub *, int, Vec2W *);
 Color func_088BA054(Sub *, int);
 void func_088B9680(Inner *);
 void func_088E4AC0(void *, int, float, float);
@@ -25,7 +26,7 @@ void DayResult_DrawStats(Obj *);
 void DayResult_Draw(Obj *o) {
     if (func_088A2AE0(o)) {
         Surface_SetResource(&o->f50, func_088A2B1C());
-        V4 v;
+        Vec2W v;
         func_088BA104(o->f48, D_08A294C4, &v);
         v.x -= 136.0f;
         o->f50.pos = v;

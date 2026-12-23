@@ -1,18 +1,17 @@
-struct Vec3 { float x, y, z; };
-struct __attribute__((aligned(16))) Vec4 { float x, y, z, w; };
-struct __attribute__((aligned(16))) Mat4 { float m[4][4]; };
+#include "game/vec.h"
+
 struct Shape { int type; Vec3 pts[8]; };
 struct Obj { char pad0[0x170]; Vec3 pos; char pad17C[0x18]; float yaw; char pad198[8]; Shape *shape; };
 struct ActorSub { char pad0[0x10]; float radius; };
 struct Actor { char pad0[0x948]; ActorSub *sub; };
 extern "C" {
-void Actor_GetPos(Actor *, Vec4 *);
-void Vfpu_Mat4Identity(Mat4 *);
-void func_088E3204(Mat4 *);
-void sceVfpuMatrix4RotY(Mat4 *, const Mat4 *, float);
-void func_08998CAC(Mat4 *, const Mat4 *, const Vec4 *);
-int func_088F3CD8(Vec4 *, Vec4 *, Vec4 *, Mat4 *);
-int func_088F420C(Vec4 *, Vec3 *, float, float);
+void Actor_GetPos(Actor *, Vec4A *);
+void Vfpu_Mat4Identity(Mat44A *);
+void func_088E3204(Mat44A *);
+void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
+void func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
+int func_088F3CD8(Vec4A *, Vec4A *, Vec4A *, Mat44A *);
+int func_088F420C(Vec4A *, Vec3 *, float, float);
 }
 #define SET_VEC(v, p) v.x = p.x; v.y = p.y; v.z = p.z;
 #define DEG2RAD(d) ((d) * 0.017453292f)
@@ -25,14 +24,14 @@ int func_088F420C(Vec4 *, Vec3 *, float, float);
     }
 extern "C" int func_088E043C(Obj *o, Actor *actor)
 {
-    Vec4 pos;
+    Vec4A pos;
     Actor_GetPos(actor, &pos);
     if (o->shape) {
         switch (o->shape->type) {
         case 0: {
             Shape *s = o->shape;
-            Vec4 a, b, t;
-            Mat4 m;
+            Vec4A a, b, t;
+            Mat44A m;
             Vfpu_Mat4Identity(&m);
             sceVfpuMatrix4RotY(&m, &m, DEG2RAD(o->yaw));
             SET_VEC(t, o->pos)
@@ -46,8 +45,8 @@ extern "C" int func_088E043C(Obj *o, Actor *actor)
         }
         case 1: {
             Shape *s = o->shape;
-            Mat4 m;
-            Vec4 a, b, t;
+            Mat44A m;
+            Vec4A a, b, t;
             Vfpu_Mat4Identity(&m);
             func_088E3204(&m);
             sceVfpuMatrix4RotY(&m, &m, DEG2RAD(o->yaw));
@@ -66,8 +65,8 @@ extern "C" int func_088E043C(Obj *o, Actor *actor)
         }
         case 3: {
             Shape *s = o->shape;
-            Mat4 m;
-            Vec4 a, b, t;
+            Mat44A m;
+            Vec4A a, b, t;
             Vfpu_Mat4Identity(&m);
             func_088E3204(&m);
             sceVfpuMatrix4RotY(&m, &m, DEG2RAD(o->yaw));

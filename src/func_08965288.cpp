@@ -1,9 +1,10 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
+#include "game/vec.h"
+
 struct Mdl { int f0; char p[320]; unsigned char f144; };
 struct Obj { Mdl *f0; char name[1164]; int f490, f494, f498; };
 struct Map { Obj **objs; void *grid; void *res; };
 struct Fld { int f0, f4, f8; Map *map; void *f10; void *f14; char p[416 - 24]; int f1A0; };
-extern "C" { extern const char D_08A2018C[], D_08A20194[], D_08A201A8[], D_08A201B0[], D_08A201C0[], D_08A201C8[], D_08A201D8[]; int func_088F5A40(void *); void *Mem_NewArray(unsigned); char *func_088F5A88(void *, int); int func_088F5AB0(void *, int); short func_088F5ADC(void *, int); void Path_StripExt(const char *, char *); int sprintf(char *, const char *, ...); char *strstr(const char *, const char *); Obj *func_088DFB5C(char *, int, short, unsigned, float); void func_089066AC(Mdl *); char *strcpy(char *, const char *); int atoi(const char *); void *__vec_new(int, int, int, void (*)(void)); void func_089A5B0C(void); void func_0895EBD4(Fld *); void func_08963640(Fld *, V *, float); }
+extern "C" { extern const char D_08A2018C[], D_08A20194[], D_08A201A8[], D_08A201B0[], D_08A201C0[], D_08A201C8[], D_08A201D8[]; int func_088F5A40(void *); void *Mem_NewArray(unsigned); char *func_088F5A88(void *, int); int func_088F5AB0(void *, int); short func_088F5ADC(void *, int); void Path_StripExt(const char *, char *); int sprintf(char *, const char *, ...); char *strstr(const char *, const char *); Obj *func_088DFB5C(char *, int, short, unsigned, float); void func_089066AC(Mdl *); char *strcpy(char *, const char *); int atoi(const char *); void *__vec_new(int, int, int, void (*)(void)); void func_089A5B0C(void); void func_0895EBD4(Fld *); void func_08963640(Fld *, Vec3WA *, float); }
 inline void Setup(Mdl *m, int v) { m->f144 = v; m->f0 |= 0x40; }
 extern "C" void func_08965288(Fld *o, const char *dir)
 {
@@ -70,7 +71,7 @@ extern "C" void func_08965288(Fld *o, const char *dir)
     if (o->f1A0) o->f10 = __vec_new(0, o->f1A0, 12, func_089A5B0C);
     o->map->grid = o->f14;
     func_0895EBD4(o);
-    V pos;
+    Vec3WA pos;
     pos.x = 0.0f; pos.y = 0.0f; pos.z = 0.0f;
     func_08963640(o, &pos, 4.0f);
 }

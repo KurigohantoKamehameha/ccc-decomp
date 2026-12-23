@@ -1,12 +1,13 @@
 #include "game/funcs.h"
 #include "game/stl.h"
+#include "game/vec.h"
+
 extern "C" {
-struct Vec3 { float x, y, z, w; };
 struct Emit { int f0; int f4; int f8; };
 void func_088F2A14(Emit *);
 void func_088F2AFC(Emit *, int);
 void func_088F2B10(Emit *, int);
-void func_088F2CA4(Emit *, Vec3 *);
+void func_088F2CA4(Emit *, Vec4 *);
 }
 struct Fx {
     unsigned int flags;
@@ -31,7 +32,7 @@ void *func_088E3518(int, const char *, int);
 
 Fx *Shadow_Create(int owner)
 {
-    Vec3 up;
+    Vec4 up;
     up.x = 0.0f;
     up.y = 1.0f;
     up.z = 0.0f;

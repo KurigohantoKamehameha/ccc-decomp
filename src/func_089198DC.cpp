@@ -1,24 +1,24 @@
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) Vec {
     float x, y, z, w;
     Vec() {}
     Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {}
     Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-struct P { float x, y, z; int w; };
-struct Q { float x, y, z, w; };
-extern "C" void func_08999998(Q *, Q *, float);
-extern "C" void func_08999980(Q *, Q *);
-extern "C" void func_089998B8(Q *, Q *, Q *);
-extern "C" void Vfpu_Vec3Normalize(Vec *, const P *);
+extern "C" void func_08999998(Vec4 *, Vec4 *, float);
+extern "C" void func_08999980(Vec4 *, Vec4 *);
+extern "C" void func_089998B8(Vec4 *, Vec4 *, Vec4 *);
+extern "C" void Vfpu_Vec3Normalize(Vec *, const Vec3W *);
 extern "C" float Vfpu_Sqrtf(float);
-inline void Normalize(P &o, const P &v) { Vec r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
-extern "C" void func_089198DC(P *out, P *v, P *axis, float angle)
+inline void Normalize(Vec3W &o, const Vec3W &v) { Vec r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
+extern "C" void func_089198DC(Vec3W *out, Vec3W *v, Vec3W *axis, float angle)
 {
-    Q a;
-    Q rot;
-    Q inv;
-    Q t;
-    P n;
+    Vec4 a;
+    Vec4 rot;
+    Vec4 inv;
+    Vec4 t;
+    Vec3W n;
     float len;
     a.w = 0.0f;
     a.x = axis->x;

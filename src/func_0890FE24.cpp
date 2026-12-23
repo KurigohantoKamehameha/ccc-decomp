@@ -1,13 +1,9 @@
+#include "game/vec.h"
+
 extern "C" {
 
-typedef struct V V;
-struct V
-{
-  float x;
-  float y;
-  float z;
-};
-extern struct V D_08B6C478;
+typedef struct Vec3 Vec3;
+extern struct Vec3 D_08B6C478;
 extern char D_08A29A60[1];
 extern void __record_needed_destruction(void *);
 extern void func_0890FE24(void)

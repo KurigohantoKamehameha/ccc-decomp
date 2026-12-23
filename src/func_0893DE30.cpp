@@ -1,10 +1,9 @@
-struct __attribute__((aligned(16))) V2 { float x, y; int z, w; };
-struct __attribute__((aligned(16))) V4 { float x, y, z, w; };
-struct __attribute__((aligned(16))) M4 { float m[4][4]; };
+#include "game/vec.h"
+
 struct Vtx { float u, v; int color; float x, y, z; };
 struct Frame { int id; float x, y; };
 struct Ext { int f0, f4, f8; float sx, sy; int f14[6]; int tint; unsigned int flags; };
-struct Entry { unsigned int flags; int tex; int a, b; int pri; int parent; int f18; int *anim; int f20; int f24; int frame; int f2C[3]; float vx; int p3C[7]; float vy; int p5C[7]; float vz; char p7C[0x1A0 - 0x7C]; M4 mtx; };
+struct Entry { unsigned int flags; int tex; int a, b; int pri; int parent; int f18; int *anim; int f20; int f24; int frame; int f2C[3]; float vx; int p3C[7]; float vy; int p5C[7]; float vz; char p7C[0x1A0 - 0x7C]; Mat44A mtx; };
 struct Obj { char p0[0x50]; Ext *ext; char p54[0x34]; Entry *list; char p8C[0x44]; int layer; };
 struct Cam { float scale; float f4[3]; float x, y; };
 struct ImgC { char p[0x14]; unsigned int flags; };
@@ -12,21 +11,21 @@ struct ImgB { char p[8]; ImgC *c; };
 struct Img { int f0; int w, h; int cx, cy; ImgB *b; };
 extern "C" {
 extern Cam *D_08A297A0;
-extern M4 D_08B69B80;
+extern Mat44A D_08B69B80;
 int func_0893DE30(Obj *, Entry *, int, int, float, float);
 void *memcpy(void *, const void *, unsigned int);
-void Vfpu_Mat4Mul(M4 *, const M4 *, const M4 *);
-void Vfpu_Mat4Identity(M4 *);
-void func_08998CAC(M4 *, M4 *, V4 *);
-void func_08998BD4(V4 *, M4 *, V4 *);
+void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
+void Vfpu_Mat4Identity(Mat44A *);
+void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
+void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
 Img *TexBank_GetImage(int);
 int Gfx_DrawPoly(float, float, Vtx *, int, int, int, int, int);
 int func_088E859C(float, float, Vtx *, int, int, int, int, int);
 }
-inline V2 ToCam(float x, float y) { V2 r; r.x = x - D_08A297A0->x; r.y = y - D_08A297A0->y; return r; }
+inline Vec2WA ToCam(float x, float y) { Vec2WA r; r.x = x - D_08A297A0->x; r.y = y - D_08A297A0->y; return r; }
 #define TOVIEW(E, M) \
     if (E->flags & 0x20) { \
-        V2 d; \
+        Vec2WA d; \
         d = ToCam(M.m[3][0], M.m[3][1]); \
         M.m[3][0] = d.x; \
         M.m[3][1] = d.y; \
@@ -40,29 +39,29 @@ inline V2 ToCam(float x, float y) { V2 r; r.x = x - D_08A297A0->x; r.y = y - D_0
 #define PT(i, X, Y, U, V) pos[i].x = X; pos[i].y = Y; pos[i].z = 0.0f; uv[i].x = U; uv[i].y = V;
 int func_0893DE30(Obj *o, Entry *e, int color, int no, float x, float y)
 {
-    M4 m, w, pm, r, q;
+    Mat44A m, w, pm, r, q;
     if (e->parent == -1) return 1;
     int *anim = e->anim;
     int k = e->frame * 3; k += 2;
     Frame *fr = (Frame *)&anim[k];
     int id = anim[k];
-    memcpy(&m, &e->mtx, sizeof(M4));
+    memcpy(&m, &e->mtx, sizeof(Mat44A));
     TOVIEW(e, m)
     Entry *par = &o->list[e->parent];
     if (par) {
-        memcpy(&pm, &par->mtx, sizeof(M4));
+        memcpy(&pm, &par->mtx, sizeof(Mat44A));
         TOVIEW(par, pm)
     } else {
-        memcpy(&pm, &e->mtx, sizeof(M4));
+        memcpy(&pm, &e->mtx, sizeof(Mat44A));
     }
     if (id != -1) {
         id = e->tex >> 16 << 16 | (id & 0xFFFF);
         Img *img = TexBank_GetImage(id);
         if (img) {
-            V4 uv[11];
-            V4 pos[11];
-            V4 out[11];
-            V4 p, t;
+            Vec4A uv[11];
+            Vec4A pos[11];
+            Vec4A out[11];
+            Vec4A p, t;
             Vtx v[4];
             int i;
             Vfpu_Mat4Identity(&r);
@@ -72,7 +71,7 @@ int func_0893DE30(Obj *o, Entry *e, int color, int no, float x, float y)
             t.w = 1.0f;
             func_08998CAC(&r, &r, &t);
             Vfpu_Mat4Mul(&pm, &pm, &r);
-            memcpy(&q, &par->mtx, sizeof(M4));
+            memcpy(&q, &par->mtx, sizeof(Mat44A));
             if (D_08A297A0->scale != 1.0f) Vfpu_Mat4Mul(&q, &D_08B69B80, &q);
             q.m[3][0] = 0.0f;
             q.m[3][1] = 0.0f;

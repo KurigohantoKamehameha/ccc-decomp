@@ -1,7 +1,6 @@
+#include "game/vec.h"
+
 extern "C" {
-struct Pos {
-    float x, y, z, w;
-};
 
 struct Log {
     int total, cap, count;
@@ -48,7 +47,7 @@ char *TextBuf_Reserve(int);
 void Text_Expand(const char *, char *, int);
 void func_0889CA0C(void *, float, float, float, unsigned int, unsigned int);
 void func_0889CDDC(void *, int);
-void func_0889CD2C(void *, Pos *);
+void func_0889CD2C(void *, Vec4 *);
 void func_0889CCB0(void *);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 }
@@ -122,11 +121,11 @@ extern "C" void func_08958E48(Obj *s) {
         h = 9.0f;
         h *= 24.0f;
     }
-    Pos p;
+    Vec4 p;
     p.x = 468.0f;
     p.y = 28.0f;
     func_0889CA0C(s->bar, 216.0f, t * 24.0f, u, 0xFF7BA100, 0xFF2C3312);
-    Pos *pp = &p;
+    Vec4 *pp = &p;
     func_0889CDDC(s->bar, 0xD);
     func_0889CD2C(s->bar, pp);
     func_0889CCB0(s->bar);

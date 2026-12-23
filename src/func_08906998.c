@@ -1,7 +1,6 @@
-struct Mtx4 {
-    float m[4][4];
-};
-void func_08906998(struct Mtx4 *dst, const struct Mtx4 *src) {
+#include "game/vec.h"
+
+void func_08906998(struct Mat44 *dst, const struct Mat44 *src) {
     float c00 = src->m[1][1] * src->m[2][2] - src->m[2][1] * src->m[1][2];
     float c01 = src->m[2][1] * src->m[0][2] - src->m[0][1] * src->m[2][2];
     float c02 = src->m[0][1] * src->m[1][2] - src->m[1][1] * src->m[0][2];

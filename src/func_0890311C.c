@@ -1,7 +1,8 @@
-typedef struct V { float x, y; int z, w; } V;
-typedef struct O { char p0[0x10]; int a; int b; int c; char p1c[4]; V d; V e; V f; V g; float s; float t; float u; float v; } O;
+#include "game/vec.h"
+
+typedef struct O { char p0[0x10]; int a; int b; int c; char p1c[4]; Vec2W d; Vec2W e; Vec2W f; Vec2W g; float s; float t; float u; float v; } O;
 extern O *func_08902EEC(int, int);
-void func_0890311C(int p, int q, int a, int c, V *e, V *f, V *g, float s, float t, float u)
+void func_0890311C(int p, int q, int a, int c, Vec2W *e, Vec2W *f, Vec2W *g, float s, float t, float u)
 {
     O *o = func_08902EEC(p, q);
     if (o) {

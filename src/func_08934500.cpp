@@ -1,23 +1,24 @@
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) Vec {
     float x, y, z, w;
     Vec() {}
     Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {}
     Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-struct P { float x, y, z; int w; };
-struct A { char p[0x380]; P pos; };
+struct A { char p[0x380]; Vec3W pos; };
 extern "C" void Vfpu_Vec3Sub(Vec *, const void *, const void *);
 extern "C" void Actor_GetPos(A *, Vec *);
 extern "C" void *func_089617B4(void);
-extern "C" int func_08918F5C(void *, const Vec *, const P *);
+extern "C" int func_08918F5C(void *, const Vec *, const Vec3W *);
 extern "C" float Vfpu_Sqrtf(float);
-inline void Sub(P &o, const void *a, const void *b) { Vec r; Vfpu_Vec3Sub(&r, a, b); o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(Vec3W &o, const void *a, const void *b) { Vec r; Vfpu_Vec3Sub(&r, a, b); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" float func_08934500(A *a, float r)
 {
-    P h;
+    Vec3W h;
     Vec p;
-    P q;
-    P d;
+    Vec3W q;
+    Vec3W d;
     int k;
     float l;
     Actor_GetPos(a, &p);

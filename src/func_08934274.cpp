@@ -1,42 +1,34 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/vec.h"
+
 extern "C" {
 
-typedef struct __attribute__((aligned(16))) {
-    float m[4][4];
-} Mat4;
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z, w;
-} Vec4;
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z;
-    int w;
-} Vec3W;
 typedef struct {
     char pad00[0x380];
-    Vec3W f380;
+    Vec3WA f380;
 } Actor;
-extern void sceVfpuMatrix4RotY(Mat4 *, Mat4 *, float);
-extern void func_08998BD4(Vec4 *, Mat4 *, Vec4 *);
-extern float func_08919B28(Vec3W *, Vec3W *);
-static inline void vsub(Vec3W *dst, Vec3W *a, Vec3W *b, Vec3W *t) {
-    Vec3W r;
+extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
+extern void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
+extern float func_08919B28(Vec3WA *, Vec3WA *);
+static inline void vsub(Vec3WA *dst, Vec3WA *a, Vec3WA *b, Vec3WA *t) {
+    Vec3WA r;
     Vfpu_Vec3Sub(&r, a, b);
     t->x = r.x;
     t->y = r.y;
     t->z = r.z;
     *dst = *t;
 }
-static inline void vnorm(Vec3W *dst, Vec3W *a, Vec3W *t) {
-    Vec3W r;
+static inline void vnorm(Vec3WA *dst, Vec3WA *a, Vec3WA *t) {
+    Vec3WA r;
     Vfpu_Vec3Normalize(&r, a);
     t->x = r.x;
     t->y = r.y;
     t->z = r.z;
     *dst = *t;
 }
-static inline void xform(Vec3W *v, Mat4 *m) {
-    Vec4 out, in;
+static inline void xform(Vec3WA *v, Mat44A *m) {
+    Vec4A out, in;
     in.x = v->x;
     in.y = v->y;
     in.z = v->z;
@@ -53,10 +45,10 @@ static inline void xform(Vec3W *v, Mat4 *m) {
     }
 }
 int func_08934274(Actor *a, float fov) {
-    Vec3W t0;
-    Mat4 m;
-    Vec3W v50;
-    Vec3W v60;
+    Vec3WA t0;
+    Mat44A m;
+    Vec3WA v50;
+    Vec3WA v60;
     Actor_GetPos(a, &v50);
     v60 = a->f380;
     v60.y += 2.0f;

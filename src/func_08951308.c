@@ -1,12 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct __attribute__((aligned(16))) Mat4 {
-    float m[4][4];
-};
-struct __attribute__((aligned(16))) Vec4 {
-    float x, y, z;
-    int w;
-};
+#include "game/vec.h"
+
 struct QuadVtx {
     float u, v;
     unsigned int color;
@@ -34,9 +29,9 @@ struct Global970 {
 extern struct Global970 D_08B6C970;
 int func_08996A84(void);
 void sceGuSetAllStatus(int);
-void sceGuSetMatrix(int, struct Mat4 *);
-void sceVfpuOrthoMatrix(struct Mat4 *, float, float, float, float, float, float);
-void func_089994E4(struct Mat4 *, struct Vec4 *, struct Vec4 *, struct Vec4 *);
+void sceGuSetMatrix(int, struct Mat44A *);
+void sceVfpuOrthoMatrix(struct Mat44A *, float, float, float, float, float, float);
+void func_089994E4(struct Mat44A *, struct Vec3WA *, struct Vec3WA *, struct Vec3WA *);
 void sceGuEnable(int);
 void sceGuBlendFunc(int, int, int, int, int);
 void sceGuTexOffset(float, float);
@@ -51,14 +46,14 @@ void sceGuDrawArrayN(int, int, int, int, void *, void *);
 void func_0899699C(int);
 void sceGuDisable(int, int);
 void *sceGuGetMemory(int);
-void func_08940710(struct Mat4 *);
-struct Mat4 *func_089407B4(struct Mat4 *);
+void func_08940710(struct Mat44A *);
+struct Mat44A *func_089407B4(struct Mat44A *);
 void func_08951308(void) {
     unsigned int rgb = 0x00FFFF00;
     int st;
-    struct Mat4 m0, m1, m2;
-    struct Vec4 at, eye, up;
-    struct Mat4 m3, m4;
+    struct Mat44A m0, m1, m2;
+    struct Vec3WA at, eye, up;
+    struct Mat44A m3, m4;
     if (!(D_08B6C970.flags & 1) || !(D_08B6C970.flags & 2) || !D_08B6C970.data) return;
     st = func_08996A84();
     sceGuSetAllStatus(0);

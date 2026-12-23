@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct { float x, y, z; } __attribute__((aligned(16))) V3;
+#include "game/vec.h"
+
 typedef struct LRow { unsigned int f0; char p4[0x30 - 4]; int f30; char tail[480 - 0x34]; } LRow;
 typedef struct Layout { char p[0x88]; LRow *rows; } Layout;
 typedef struct { char p0[0x1C]; Layout *layout; int f20; int f24; char tail[480 - 0x28]; } Row;
@@ -14,14 +15,14 @@ char *strcpy(char *d, const char *s);
 void *memset(void *p, int c, unsigned int n);
 void func_088E4838(int a, Layout *l);
 void func_088E4C00(Layout *l, int a);
-void func_088E4E24(Layout *l, V3 *v);
+void func_088E4E24(Layout *l, Vec3A *v);
 void func_088E4ED8(Layout *l, int a, int b, int c);
 void func_088E4B74(Layout *l, int a);
 void func_088E4BB8(Layout *l, int a);
 int *ScriptOp_ExtData(Script *s)
 {
     int *pc;
-    V3 v;
+    Vec3A v;
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0: {
         int n;

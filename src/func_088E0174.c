@@ -1,9 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct Vec3i {
-    float x, y, z;
-    int w;
-};
+#include "game/vec.h"
+
 struct EntryE0 {
     int f00;
     int f04;
@@ -50,9 +48,9 @@ struct Obj8E0 {
     int f164;
     int f168;
     int f16C;
-    struct Vec3i f170;
-    struct Vec3i f180;
-    struct Vec3i f190;
+    struct Vec3W f170;
+    struct Vec3W f180;
+    struct Vec3W f190;
     int f1A0;
     float f1A4;
     float f1A8;
@@ -75,7 +73,7 @@ extern struct EntryE0 D_08B65670[1];
 struct Obj8E0 *func_088E4118(void *);
 void *memset(void *, int, unsigned int);
 int func_08805B2C(void);
-struct Obj8E0 *func_088E0174(struct Obj8E0 *a0, int a1, int a2, struct Vec3i *a3, struct Vec3i *t0, struct Vec3i *t1, int t2, int t3) {
+struct Obj8E0 *func_088E0174(struct Obj8E0 *a0, int a1, int a2, struct Vec3W *a3, struct Vec3W *t0, struct Vec3W *t1, int t2, int t3) {
     struct Obj8E0 *o = func_088E4118(D_08B65668);
     struct EntryE0 *subs;
     int i;

@@ -1,14 +1,10 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
+#include "game/vec.h"
+
 extern "C" {
 
-typedef struct __attribute__((aligned(16))) {
-    float m[4][4];
-} Mat4;
-typedef struct __attribute__((aligned(16))) {
-    float x, y, z, w;
-} Vec4;
 typedef struct {
     char pad00[0x14];
     void *f14;
@@ -48,16 +44,16 @@ extern const char *func_088F5A88(void *, int);
 extern char *strstr(const char *, const char *);
 extern int sprintf(char *, const char *, ...);
 extern void *func_088F5D04(const char *, int);
-extern void sceVfpuMatrix4RotY(Mat4 *, Mat4 *, float);
-extern void func_08998CAC(Mat4 *, Mat4 *, Vec4 *);
-extern void *func_08966004(void *, int, Mat4 *);
+extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
+extern void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
+extern void *func_08966004(void *, int, Mat44A *);
 void Field_LoadFld(Mgr *s, Actor *a, int id) {
     const char *tbl[0x1A];
     char buf0[0x100];
     char buf1[0x100];
     char buf2[0x100];
-    Mat4 m;
-    Vec4 pos;
+    Mat44A m;
+    Vec4A pos;
     const char *name;
     char *hit;
     int idx;

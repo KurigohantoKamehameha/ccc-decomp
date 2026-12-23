@@ -1,5 +1,6 @@
-struct Vec4 { float x, y, z, w; }; struct Mat4 { Vec4 v[4]; }; struct Vec3 { float x, y, z; };
-extern "C" {
+#include "game/vec.h"
+
+struct Mat4V { Vec4 v[4]; };extern "C" {
 void *func_089479AC(int);
 void *Heap_Get(int);
 void *Heap_NewOrFail(void *, int, int, int, const char *, int);
@@ -10,7 +11,7 @@ int sceKernelDcacheWritebackRange(const void *, unsigned);
 extern const char D_08A1F760[1];
 }
 struct ModelBase { unsigned flags; void *data; char pad08[0x228]; ModelBase() { func_088FB184(this); } };
-struct Model : ModelBase { Vec4 v230; Mat4 m240; Vec3 v280; int size; Model() : v230(), m240(), v280() { flags |= 0x800; } };
+struct Model : ModelBase { Vec4 v230; Mat4V m240; Vec3 v280; int size; Model() : v230(), m240(), v280() { flags |= 0x800; } };
 struct Anim { void *f0; int f4; int p[2]; Anim() { func_0890776C(this); } };
 struct Mot { char p0[0x1C]; void *f1C; int f20; char p24[0xC]; Mot() { func_0890AC1C(this); } };
 struct Handle { unsigned char f0; Model *model; Anim *anim; Mot *mot; unsigned char f10; };

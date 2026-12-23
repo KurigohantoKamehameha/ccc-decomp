@@ -1,19 +1,19 @@
-typedef struct P { float x, y, z; int w; } P;
-typedef struct V { float x, y, z, w; } V;
+#include "game/vec.h"
+
 typedef struct O { char p[0x1B8]; void *owner; } O;
-typedef struct X { char p[0x3C]; unsigned int flags; char q[0xA20 - 0x40]; P pos; } X;
+typedef struct X { char p[0x3C]; unsigned int flags; char q[0xA20 - 0x40]; Vec3W pos; } X;
 extern char *g_FieldObjLists[4];
 extern char D_08A211BC[];
 int func_088DD940(int, const char *, int *, int *);
-O *func_088E0174(char *, int, int, P *, V *, V *, int, int);
+O *func_088E0174(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
 void FieldTrap_SpawnStanTrap(X *x)
 {
     O *o;
     o = 0;
     if (!(x->flags & 0x8000)) {
-        P pos = x->pos;
-        V scale;
-        V rot;
+        Vec3W pos = x->pos;
+        Vec4 scale;
+        Vec4 rot;
         int a, b;
         scale.x = 1.0f; scale.y = 1.0f; scale.z = 1.0f;
         rot.x = 0.0f; rot.y = 0.0f; rot.z = 0.0f;

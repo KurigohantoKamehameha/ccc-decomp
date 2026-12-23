@@ -1,12 +1,11 @@
-struct Vec3 { float x, y, z; };
-struct __attribute__((aligned(16))) Vec4 { float x, y, z, w; };
-struct __attribute__((aligned(16))) Mat4 { float m[4][4]; };
+#include "game/vec.h"
+
 struct Vtx { float u, v; unsigned int color; float x, y, z; };
 struct Quad { Vtx v[4]; };
 struct Pool {
     char pad00[0x4EC0];
     Quad quads[0x7E];
-    Mat4 mats[0x7E];
+    Mat44A mats[0x7E];
     Vec3 pos[0x7E];
     char padA368[0x5E8];
     Vec3 scale[0x7E];
@@ -18,20 +17,20 @@ extern Pool *D_08B6C970;
 extern Vec3 D_08A2B430[4];
 extern "C" {
 void *memcpy(void *, const void *, unsigned int);
-Mat4 *Vfpu_Mat4Identity(Mat4 *);
-Mat4 *Vfpu_Mat4Mul(Mat4 *, const Mat4 *, const Mat4 *);
-Mat4 *func_089478A0(Mat4 *, const Mat4 *, float);
-Mat4 *func_089478D8(Mat4 *, const Mat4 *, float);
-Mat4 *func_08947910(Mat4 *, const Mat4 *, float);
-Mat4 *func_08947140(Mat4 *, const Mat4 *, float, float, float);
-Vec4 *func_089989F8(Vec4 *, float, float, float, float);
-Mat4 *func_08998CAC(Mat4 *, const Mat4 *, const Vec4 *);
+Mat44A *Vfpu_Mat4Identity(Mat44A *);
+Mat44A *Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
+Mat44A *func_089478A0(Mat44A *, const Mat44A *, float);
+Mat44A *func_089478D8(Mat44A *, const Mat44A *, float);
+Mat44A *func_08947910(Mat44A *, const Mat44A *, float);
+Mat44A *func_08947140(Mat44A *, const Mat44A *, float, float, float);
+Vec4A *func_089989F8(Vec4A *, float, float, float, float);
+Mat44A *func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
 }
 extern "C" void func_08950F28()
 {
-    Vec4 center;
+    Vec4A center;
     Vec3 pts[4];
-    Mat4 m;
+    Mat44A m;
     int i = 0;
     memcpy(pts, D_08A2B430, sizeof(pts));
     for (; i < 0x7E; i++) {

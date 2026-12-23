@@ -1,6 +1,7 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-inline void Set(V *d, const V &a, const V &b, const V &c, const V &e) { d[0] = a; d[1] = b; d[2] = c; d[3] = e; }
-extern "C" V *func_088F5258(V *d, V *s, int k)
+#include "game/vec.h"
+
+inline void Set(Vec3WA *d, const Vec3WA &a, const Vec3WA &b, const Vec3WA &c, const Vec3WA &e) { d[0] = a; d[1] = b; d[2] = c; d[3] = e; }
+extern "C" Vec3WA *func_088F5258(Vec3WA *d, Vec3WA *s, int k)
 {
     switch (k) {
     case 0: d[0] = s[0]; d[1] = s[2]; d[2] = s[3]; d[3] = s[1]; break;

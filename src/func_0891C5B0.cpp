@@ -1,9 +1,9 @@
+#include "game/vec.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Vec4 { float x, y; int z, w; } Vec4;
-typedef struct __attribute__((aligned(16))) FVec { float x, y, z, w; } FVec;
-typedef struct __attribute__((aligned(16))) Mat { float m[12]; Vec4 t; } Mat;
+typedef struct __attribute__((aligned(16))) Mat { float m[12]; Vec2W t; } Mat;
 typedef struct FMat { float m[12]; float x, y, z, w; } FMat;
 typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
 typedef struct Sub { char p0[0x14]; int flags; } Sub;
@@ -18,19 +18,19 @@ extern Mat D_08B69B80;
 void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Mul(void *, const void *, const void *);
 Img *TexBank_GetImage(int);
-void func_08998BD4(FVec *, void *, FVec *);
+void func_08998BD4(Vec4A *, void *, Vec4A *);
 void func_088E890C(Vtx *, int, int, int, int, int, float, float);
 void Gfx_DrawPoly(Vtx *, int, int, int, int, int, float, float);
 void func_0891C5B0(Ctx *c, Elem *e) {
     int r = 0;
     if (e->cb != -1) r = D_08A2A178[e->cb & 0xFFFF](c, e);
     if (!r) {
-        FVec v;
+        Vec4A v;
         Mat m;
         Vtx vt[4];
         memcpy(&m, e->mat, 0x40);
         if (e->flags & 0x20) {
-            Vec4 a, b, d, q; d.x = m.t.x - D_08A297A0->x; d.y = m.t.y - D_08A297A0->y; b = d; a = b; m.t.x = a.x; m.t.y = a.y;
+            Vec2W a, b, d, q; d.x = m.t.x - D_08A297A0->x; d.y = m.t.y - D_08A297A0->y; b = d; a = b; m.t.x = a.x; m.t.y = a.y;
             if (D_08A297A0->zoom != 1.0f) Vfpu_Mat4Mul(&m, &D_08B69B80, &m);
             e->x = m.t.x; e->y = m.t.y; e->z = ((FMat *)&m)->z;
         }

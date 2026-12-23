@@ -1,40 +1,39 @@
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) Vec { float x, y, z, w; Vec() {} Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {} Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; } };
-struct __attribute__((aligned(16))) P { float x, y, z; int w; };
-struct __attribute__((aligned(16))) V4 { float x, y, z, w; };
-struct __attribute__((aligned(16))) M4 { float m[4][4]; };
 struct Track { int end; int n; void *keys; };
 struct Anim { Track pos[3]; Track look[3]; Track rot[3]; Track fov; Track roll; int len; int flags; };
-struct Cam { int flags; int p4[4]; float fov; int p18[2]; P pos; P look; int p40[4]; float roll; };
+struct Cam { int flags; int p4[4]; float fov; int p18[2]; Vec3WA pos; Vec3WA look; int p40[4]; float roll; };
 extern "C" {
-void func_088F1D30(P *, Track *, float);
-void func_088F1EA0(P *, Track *, float);
+void func_088F1D30(Vec3WA *, Track *, float);
+void func_088F1EA0(Vec3WA *, Track *, float);
 float func_088F1FF8(Track *, float);
-void func_089198DC(P *, P *, P *, float);
-void Vfpu_Vec3Add(Vec *, const P *, const P *);
-void Vfpu_Vec3Sub(Vec *, const P *, const P *);
-void Vfpu_Vec3Scale(Vec *, const P *, float);
-void Vfpu_Vec3Normalize(Vec *, const P *);
+void func_089198DC(Vec3WA *, Vec3WA *, Vec3WA *, float);
+void Vfpu_Vec3Add(Vec *, const Vec3WA *, const Vec3WA *);
+void Vfpu_Vec3Sub(Vec *, const Vec3WA *, const Vec3WA *);
+void Vfpu_Vec3Scale(Vec *, const Vec3WA *, float);
+void Vfpu_Vec3Normalize(Vec *, const Vec3WA *);
 float Vfpu_Sqrtf(float);
-void Vfpu_Mat4Identity(M4 *);
-void sceVfpuMatrix4RotX(M4 *, M4 *, float);
-void sceVfpuMatrix4RotY(M4 *, M4 *, float);
-void sceVfpuMatrix4RotZ(M4 *, M4 *, float);
-void func_08998BD4(V4 *, M4 *, V4 *);
+void Vfpu_Mat4Identity(Mat44A *);
+void sceVfpuMatrix4RotX(Mat44A *, Mat44A *, float);
+void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
+void sceVfpuMatrix4RotZ(Mat44A *, Mat44A *, float);
+void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
 float atanf(float);
 float tanf(float);
-void func_088F2104(Anim *a, Cam *c, float *time, P *origin, bool loop, float angle);
+void func_088F2104(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, float angle);
 }
-inline void Copy(P &o, const Vec &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Add(P &o, const P &a, const P &b) { Vec r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-inline void Sub(P &o, const P &a, const P &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline void Mul(P &o, const P &a, float k) { Vec r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
-inline void Nrm(P &o, const P &a) { Vec r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
-inline float Len(const P &a) { return Vfpu_Sqrtf(a.x * a.x + a.y * a.y + a.z * a.z); }
+inline void Copy(Vec3WA &o, const Vec &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { Vec r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
+inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
+inline float Len(const Vec3WA &a) { return Vfpu_Sqrtf(a.x * a.x + a.y * a.y + a.z * a.z); }
 inline float Fov(float f, float k) { f = atanf(35.991871f / (f * 2.0f)) * 2.0f; return atanf(tanf(f * 0.5f) / k) * 2.0f; }
-void func_088F2104(Anim *a, Cam *c, float *time, P *origin, bool loop, float angle)
+void func_088F2104(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, float angle)
 {
-    P p, s, d, n, base, up, dir, rel;
-    P *pup = &up;
+    Vec3WA p, s, d, n, base, up, dir, rel;
+    Vec3WA *pup = &up;
     float len = (float)a->len;
     if (loop) {
         if (len < *time) *time = 0.0f;
@@ -55,14 +54,14 @@ void func_088F2104(Anim *a, Cam *c, float *time, P *origin, bool loop, float ang
     func_089198DC(&d, &rel, &up, angle);
     dir = d;
     Nrm(n, dir);
-    P *pn = &n; Mul(s, *pn, Len(rel));
+    Vec3WA *pn = &n; Mul(s, *pn, Len(rel));
     Add(d, *origin, s);
     c->pos = d;
     if (a->flags & 2) {
-        P q, u, ang;
-        M4 m;
-        V4 r, f;
-        P v;
+        Vec3WA q, u, ang;
+        Mat44A m;
+        Vec4A r, f;
+        Vec3WA v;
         func_088F1EA0(&ang, a->rot, *time);
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotX(&m, &m, ang.x * 0.017453292f);
@@ -70,16 +69,16 @@ void func_088F2104(Anim *a, Cam *c, float *time, P *origin, bool loop, float ang
         sceVfpuMatrix4RotZ(&m, &m, ang.z * 0.017453292f);
         float l = -Len(rel); f.x = 0.0f; f.y = 0.0f; f.z = l;
         f.w = 0.0f;
-        V4 *pf = &f; func_08998BD4(&r, &m, pf);
+        Vec4A *pf = &f; func_08998BD4(&r, &m, pf);
         float x = r.x, y = r.y, z = r.z; v.x = x; v.y = y; v.z = z;
-        P *pv = &v; func_089198DC(&q, pv, &up, angle);
+        Vec3WA *pv = &v; func_089198DC(&q, pv, &up, angle);
         dir = q;
         Nrm(u, dir);
-        P *pu = &u; Add(q, c->pos, *pu);
+        Vec3WA *pu = &u; Add(q, c->pos, *pu);
         c->look = q;
     } else {
-        P q, u, v, w;
-        P *pq = &q;
+        Vec3WA q, u, v, w;
+        Vec3WA *pq = &q;
         func_088F1D30(&v, a->rot, *time);
         Add(u, v, *origin);
         Add(q, u, base);
@@ -89,7 +88,7 @@ void func_088F2104(Anim *a, Cam *c, float *time, P *origin, bool loop, float ang
         func_089198DC(&v, &rel, &up, angle);
         dir = v;
         Nrm(w, dir);
-        P *pw = &w; Mul(u, *pw, Len(rel));
+        Vec3WA *pw = &w; Mul(u, *pw, Len(rel));
         Add(v, *origin, u);
         c->look = v;
     }
@@ -100,7 +99,7 @@ void func_088F2104(Anim *a, Cam *c, float *time, P *origin, bool loop, float ang
         c->fov = atanf(tanf(f * 0.5f) / k) * 2.0f;
     }
     if (a->flags & 2) {
-        P ang;
+        Vec3WA ang;
         func_088F1EA0(&ang, a->rot, *time);
         c->roll = -ang.z;
     } else {

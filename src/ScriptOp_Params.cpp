@@ -1,10 +1,11 @@
+#include "game/vec.h"
+
 struct __attribute__((aligned(16))) Vec {
     float x, y, z, w;
     Vec() {}
     Vec(const Vec &o) : x(o.x), y(o.y), z(o.z) {}
     Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-struct __attribute__((aligned(16))) V4 { float x, y, z; int w; };
 struct Flags { unsigned int v; void Set(unsigned int m) { v |= m; } };
 struct Target { char p[0x84]; int f84; };
 struct Cam {
@@ -16,26 +17,26 @@ struct Cam {
     int f320;
     int f324;
     char p328[8];
-    V4 f330;
-    V4 f340;
+    Vec3WA f330;
+    Vec3WA f340;
     char p350[0x10];
-    V4 f360;
-    V4 f370;
-    V4 f380;
+    Vec3WA f360;
+    Vec3WA f370;
+    Vec3WA f380;
     char p390[0x3A8 - 0x390];
     float f3A8;
     float f3AC;
     char p3B0[8];
     int f3B8;
     int f3BC;
-    V4 f3C0;
+    Vec3WA f3C0;
     int f3D0;
     int f3D4;
     char p3D8[0x490 - 0x3D8];
-    V4 f490;
-    V4 f4A0;
-    V4 f4B0;
-    V4 f4C0;
+    Vec3WA f490;
+    Vec3WA f4A0;
+    Vec3WA f4B0;
+    Vec3WA f4C0;
     char p4D0[4];
     int f4D4;
     int f4D8;
@@ -91,11 +92,11 @@ extern "C" void func_0882E31C(Cam *c);
 inline bool Check() { Target *tg = D_08A27468->f55C; if (tg) return (float)tg->f84 <= D_08A27468->f558; return true; }
 extern "C" int *ScriptOp_Params(Script *s)
 {
-    V4 t;
-    V4 *pt = &t;
+    Vec3WA t;
+    Vec3WA *pt = &t;
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0: {
-        V4 v;
+        Vec3WA v;
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
@@ -105,7 +106,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 1: {
-        V4 v;
+        Vec3WA v;
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
@@ -130,7 +131,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 5: {
-        V4 v;
+        Vec3WA v;
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
@@ -140,7 +141,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 6: {
-        V4 v;
+        Vec3WA v;
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
@@ -150,7 +151,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 7: {
-        V4 v;
+        Vec3WA v;
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
@@ -160,7 +161,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 8: {
-        V4 v;
+        Vec3WA v;
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
@@ -207,7 +208,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 15: {
-        V4 v;
+        Vec3WA v;
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
@@ -234,7 +235,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         s->pc += 1;
         break;
     case 19: {
-        V4 v;
+        Vec3WA v;
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
@@ -243,7 +244,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 20: {
-        V4 v;
+        Vec3WA v;
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
@@ -375,7 +376,7 @@ extern "C" int *ScriptOp_Params(Script *s)
             s->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
         }
         if (act) {
-            V4 v;
+            Vec3WA v;
             Mtx m;
             float ang = Actor_GetYaw(act);
             func_088FCF98((char *)act + 0x3F0, 2, &m);
@@ -396,7 +397,7 @@ extern "C" int *ScriptOp_Params(Script *s)
             s->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
         }
         if (act) {
-            V4 v;
+            Vec3WA v;
             Mtx m;
             float ang = Actor_GetYaw(act);
             func_088FCF98((char *)act + 0x3F0, 2, &m);
@@ -410,7 +411,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 39: {
-        V4 v;
+        Vec3WA v;
         v.x = ((float *)s->pc)[1] * 0.017453292f;
         v.y = ((float *)s->pc)[2] * 0.017453292f;
         v.z = ((float *)s->pc)[3] * 0.017453292f;
@@ -432,7 +433,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         o = func_088DB760(s->pc + 2, *a);
         if (o) {
             float ang = o->ang;
-            V4 v;
+            Vec3WA v;
             v.x = o->x + func_08988F74(ang) * ((float *)s->pc)[0];
             v.y = o->y + ((float *)s->pc)[1];
             v.z = o->z + func_08988E4C(ang) * ((float *)s->pc)[0];
@@ -454,7 +455,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         o = func_088DB760(s->pc + 2, *a);
         if (o) {
             float ang = o->ang;
-            V4 v;
+            Vec3WA v;
             v.x = o->x + func_08988F74(ang) * ((float *)s->pc)[0];
             v.y = o->y + ((float *)s->pc)[1];
             v.z = o->z + func_08988E4C(ang) * ((float *)s->pc)[0];
@@ -500,7 +501,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         float z = ((float *)s->pc)[3];
         void *act = Actor_FindByName(s->pc + 4);
         if (act) {
-            V4 v;
+            Vec3WA v;
             v.x = Actor_BackupPos(act)[0] + x;
             v.y = Actor_BackupPos(act)[1] + y;
             v.z = Actor_BackupPos(act)[2] + z;
@@ -522,7 +523,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         float z = ((float *)s->pc)[3];
         void *act = Actor_FindByName(s->pc + 4);
         if (act) {
-            V4 v;
+            Vec3WA v;
             v.x = Actor_BackupPos(act)[0] + x;
             v.y = Actor_BackupPos(act)[1] + y;
             v.z = Actor_BackupPos(act)[2] + z;

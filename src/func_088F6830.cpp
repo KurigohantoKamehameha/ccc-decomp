@@ -1,17 +1,16 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-struct __attribute__((aligned(16))) V4 { float x, y, z, w; };
-struct __attribute__((aligned(16))) V3 { float x, y, z; };
+#include "game/vec.h"
+
 struct Shape { void *f0; int flags; int f8; void *fC; int f10; };
 struct Node { Shape *data; Node *next; };
 struct Grp { char p[0x50]; Node head; };
-extern "C" void *func_088F74D0(void *, V *, int, void *, V4 *, V *, int, int *, float);
-extern "C" void *func_088F6830(Shape *s, V *a, int m, int zz, V4 *out, V *on, int id, float rad)
+extern "C" void *func_088F74D0(void *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, int *, float);
+extern "C" void *func_088F6830(Shape *s, Vec3WA *a, int m, int zz, Vec4A *out, Vec3WA *on, int id, float rad)
 {
-    V k1;
-    V4 q;
+    Vec3WA k1;
+    Vec4A q;
     void *s2 = 0;
     void *res = 0;
-    V4 i1;
+    Vec4A i1;
     i1.w = -999999.9f;
     Shape * shape = s;
     if (!shape || !(shape->flags & 2)) return 0;

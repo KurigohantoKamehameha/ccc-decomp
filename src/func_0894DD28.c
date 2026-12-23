@@ -1,17 +1,18 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct V3 { float x, y, z; } V3;
+#include "game/vec.h"
+
 typedef struct Key { unsigned short t; char pad[0xE]; float f; } Key;
 typedef struct Trail { char pad[8]; void *keys; char padC[0xC8 - 0xC]; float limit; } Trail;
 typedef struct Cam { char pad[0x38C]; float shift; } Cam;
 extern Cam D_08AF08FC;
 extern float D_08A1F750;
-void func_0894DC30(V3 *, V3 *);
+void func_0894DC30(Vec3 *, Vec3 *);
 Key *func_089441FC(void *, int, int);
-int func_0894DD28(V3 *out, int n, Trail *tr, V3 *from, V3 *to)
+int func_0894DD28(Vec3 *out, int n, Trail *tr, Vec3 *from, Vec3 *to)
 {
-    V3 d;
-    V3 s;
+    Vec3 d;
+    Vec3 s;
     float x;
     float k;
     int i;

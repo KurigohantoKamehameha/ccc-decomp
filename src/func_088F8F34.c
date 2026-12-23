@@ -1,8 +1,9 @@
-typedef struct V4 { float x, y, z, w; } V4;
+#include "game/vec.h"
+
 typedef struct Vt { float u, v; unsigned int c; float x, y, z; } Vt;
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
-void func_088F8F34(V4 *p, int a, unsigned int color)
+void func_088F8F34(Vec4 *p, int a, unsigned int color)
 {
     Vt *v = sceGuGetMemory(sizeof(Vt) * 3);
     int i;

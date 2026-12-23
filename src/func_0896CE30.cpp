@@ -1,9 +1,8 @@
+#include "game/vec.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct __attribute__((aligned(16))) Vec4 { float x, y, z, w; } Vec4;
-typedef struct __attribute__((aligned(16))) Vec3i { float x, y, z; int w; } Vec3i;
-typedef struct Vec3 { float x, y, z; } Vec3;
 typedef struct Global {
     char pad0[0x50];
     int f50;
@@ -19,22 +18,22 @@ typedef struct Obj {
     char padE4[0x24];
     Vec3 pos;
     char pad114[0x1C];
-    Vec4 color;
+    Vec4A color;
 } Obj;
 extern Global *D_08A27468;
 void *Actor_FindByKind(int);
-void Actor_GetPos(void *, Vec3i *);
+void Actor_GetPos(void *, Vec3WA *);
 float Vfpu_Sqrtf(float);
 int func_088F3584(void *, Vec3 *, float);
 void func_0896CA44(void);
 int func_0896CE30(Obj *o, void *arg)
 {
     FadeRange *range = (FadeRange *)arg;
-    Vec4 col;
-    Vec3i pos;
-    Vec3i tmp;
-    Vec4 *pc = &col;
-    Vec3i *pt = &tmp;
+    Vec4A col;
+    Vec3WA pos;
+    Vec3WA tmp;
+    Vec4A *pc = &col;
+    Vec3WA *pt = &tmp;
     void *actor;
     float alpha;
     int ret = 1;

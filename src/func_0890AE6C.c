@@ -1,3 +1,5 @@
+#include "game/vec.h"
+
 typedef struct Key {
     int frame;
     float x, y, rot;
@@ -22,13 +24,7 @@ typedef struct Mat2 {
     float m[4];
 } Mat2;
 
-typedef struct Vec2 {
-    float x, y;
-} Vec2;
 
-typedef struct Pos {
-    float x, y, z, w;
-} Pos;
 
 void func_0890ADAC(Obj *, int, Key **, Key **, float);
 void Vfpu_Mat4Identity(Mat *);
@@ -44,7 +40,7 @@ int func_0890AE6C(Obj *o, int id, Mat *m, float t) {
     {
         float z = 0.0f;
         float step = tr->step;
-        Pos p;
+        Vec4 p;
         float rot = z;
         Key *a = 0;
         Key *b = 0;

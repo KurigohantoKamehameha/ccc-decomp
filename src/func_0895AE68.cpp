@@ -1,21 +1,21 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-struct __attribute__((aligned(16))) V3 { float x, y, z; };
+#include "game/vec.h"
+
 struct C { float r, g, b, a; };
 struct G { char p[816]; float x, y, z; char q[956 - 828]; int kind; };
-struct O { char p[0x40]; V3 pos; char q[224 - 0x50]; void (*cb)(void); char r[12]; void *act; char s[304 - 244]; C col; };
-extern "C" { extern G *D_08A27468; void *Actor_FindByKind(int); V *func_08809AB4(void *); void Actor_GetPos(void *, V *); float func_08999498(float); void func_0896CA44(void); }
-inline V Pos(void *a) { V r; V *p = func_08809AB4(a); if (p) r = *p; return r; }
-inline V GPos(G *g) { V r; r.x = g->x; r.y = g->y; r.z = g->z; return r; }
+struct O { char p[0x40]; Vec3A pos; char q[224 - 0x50]; void (*cb)(void); char r[12]; void *act; char s[304 - 244]; C col; };
+extern "C" { extern G *D_08A27468; void *Actor_FindByKind(int); Vec3WA *func_08809AB4(void *); void Actor_GetPos(void *, Vec3WA *); float func_08999498(float); void func_0896CA44(void); }
+inline Vec3WA Pos(void *a) { Vec3WA r; Vec3WA *p = func_08809AB4(a); if (p) r = *p; return r; }
+inline Vec3WA GPos(G *g) { Vec3WA r; r.x = g->x; r.y = g->y; r.z = g->z; return r; }
 extern "C" int func_0895AE68(O *o, int kind, float dist)
 {
-    C c; V d; V pos; V t; V u; V *pu = &u;
+    C c; Vec3WA d; Vec3WA pos; Vec3WA t; Vec3WA u; Vec3WA *pu = &u;
     void *act;
     int ret = 1;
     void *a = Actor_FindByKind(D_08A27468->kind);
     act = o->act;
     if (dist < 0.0f || !act) return 0;
     switch (kind) {
-    case 3: case 4: case 6: case 7: { V *p = func_08809AB4(act); if (p) t = *p; pos = t; } break;
+    case 3: case 4: case 6: case 7: { Vec3WA *p = func_08809AB4(act); if (p) t = *p; pos = t; } break;
     case 5: pos.x = o->pos.x; pos.y = o->pos.y; pos.z = o->pos.z; break;
     }
     float x = pos.x, y = pos.y, z = pos.z;

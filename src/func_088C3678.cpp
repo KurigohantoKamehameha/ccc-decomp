@@ -1,6 +1,6 @@
+#include "game/vec.h"
+
 extern "C" {
-struct __attribute__((aligned(16))) V { float x, y, z; int w; };
-struct __attribute__((aligned(16))) F4 { float x, y, z, w; };
 struct Cam { int a[4]; };
 struct Img { int f0, f4, f8; int w, h; };
 struct Game { char pad[0x50]; Cam cam; };
@@ -8,27 +8,27 @@ struct Save { char pad[0xEB4]; short level; };
 extern Game *D_08A27468;
 extern Save g_Save;
 extern const char D_089BBE90[1];
-F4 *Camera_GetView(Cam *);
-void func_08998BD4(F4 *, F4 *, F4 *);
+Vec4A *Camera_GetView(Cam *);
+void func_08998BD4(Vec4A *, Vec4A *, Vec4A *);
 float func_088F2E00(Cam *);
-void func_08919840(V *, V *, float);
-void func_088F3328(Cam *, V *, V *);
+void func_08919840(Vec3WA *, Vec3WA *, float);
+void func_088F3328(Cam *, Vec3WA *, Vec3WA *);
 Img *TexBank_GetImage(int);
 int Gfx_DrawSprite(int, int, int, int, int, int, float, float, float, float, float);
 int sprintf(char *, const char *, ...);
 #define Mix(a, c) ((a) << 24 | ((c) >> 16 & 0xFF) << 16 | ((c) >> 8 & 0xFF) << 8 | ((c) & 0xFF))
-void func_088C3678(int a, V *pos, int c, int d, int e, int f, int num, int alpha, float range) {
-    V tmp, p, v;
+void func_088C3678(int a, Vec3WA *pos, int c, int d, int e, int f, int num, int alpha, float range) {
+    Vec3WA tmp, p, v;
     int back[3];
     int fore[3];
     char buf[4];
     int dig[10];
-    V scr;
-    F4 out, in;
+    Vec3WA scr;
+    Vec4A out, in;
     back[0] = 0xFF2D00E9; back[1] = 0xFF00E1E9; back[2] = 0xFFE9A000;
     Cam *cam = &D_08A27468->cam;
     fore[0] = 0xFF3E008B; fore[1] = 0xFF004659; fore[2] = 0xFF3E008B;
-    F4 *view = Camera_GetView(cam);
+    Vec4A *view = Camera_GetView(cam);
     in.x = pos->x; in.y = pos->y; in.z = pos->z; in.w = 1.0f;
     func_08998BD4(&out, view, &in);
     if (out.w != 0.0f) { scr.x = out.x / out.w; scr.y = out.y / out.w; scr.z = out.z / out.w; }

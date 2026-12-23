@@ -1,7 +1,8 @@
-typedef struct V3 { float x, y, z; } V3;
+#include "game/vec.h"
+
 typedef struct Key { int t; float v; } Key;
 typedef struct Track { int end; int n; Key *keys; } Track;
-void func_088F1EA0(V3 *out, Track *tr, float t)
+void func_088F1EA0(Vec3 *out, Track *tr, float t)
 {
     float v[3];
     Key *next = 0;

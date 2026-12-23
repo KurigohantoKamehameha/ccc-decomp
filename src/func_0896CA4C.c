@@ -1,10 +1,6 @@
 #include "game/save.h"
-struct __attribute__((aligned(16))) Vec4 {
-    float x, y, z, w;
-};
-struct __attribute__((aligned(16))) Mat4 {
-    float m[4][4];
-};
+#include "game/vec.h"
+
 struct Obj0 {
     char pad0[0x90];
     short f90;
@@ -15,7 +11,7 @@ struct Obj0 {
     float f10C;
     float f110;
     char pad3[0x130 - 0x114];
-    struct Vec4 f130;
+    struct Vec4A f130;
     char pad4[0x160 - 0x140];
     int f160;
 };
@@ -29,12 +25,12 @@ struct Obj1 {
     char pad3[0x70 - 0x68];
     int f70;
     char pad4[0x1E0 - 0x74];
-    struct Mat4 f1E0;
+    struct Mat44A f1E0;
 };
 
 int func_08805724(void);
 void *memcpy(void *, const void *, unsigned int);
-void func_08954C50(struct Obj0 *, struct Mat4 *);
+void func_08954C50(struct Obj0 *, struct Mat44A *);
 void func_0896CA44(void);
 static inline int check_flags(struct Obj0 *a0, struct Obj1 *p1) {
     int flag = 1;
@@ -50,15 +46,15 @@ static inline int check_flags(struct Obj0 *a0, struct Obj1 *p1) {
 int func_0896CA4C(struct Obj0 *a0, struct Obj1 *a1) {
     struct Obj1 *p1 = a1;
     int flag = check_flags(a0, p1);
-    struct Vec4 col;
-    struct Vec4 *pc = &col;
+    struct Vec4A col;
+    struct Vec4A *pc = &col;
     col.x = 1.0f;
     col.y = 1.0f;
     col.z = 1.0f;
     col.w = 1.0f - (float)p1->f70 / 5.0f;
     a0->f130 = col;
     if (a0->f90 & 0x20) {
-        struct Mat4 m;
+        struct Mat44A m;
         memcpy(&m, &p1->f1E0, 0x40);
         m.m[3][0] += a0->f108;
         m.m[3][1] += a0->f10C;
