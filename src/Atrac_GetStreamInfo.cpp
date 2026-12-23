@@ -10,17 +10,17 @@ void Atrac_GetStreamInfo(Atrac *o)
     unsigned char *buf;
     unsigned int size, pos;
     int r;
-    if (o->f24) {
+    if (o->needsData) {
         Atrac_AddData(o);
         return;
     }
-    r = sceAtracGetStreamDataInfo(o->f14, &buf, &size, &pos);
+    r = sceAtracGetStreamDataInfo(o->atracId, &buf, &size, &pos);
     if (size == 0 || r < 0) return;
-    if (o->f38) {
-        MemFile_Read(o->f38, o->f3C, buf, pos, size);
+    if (o->memFile) {
+        MemFile_Read(o->memFile, o->memFileSize, buf, pos, size);
     } else {
-        if (File_ReadAsync(o->f34, o->f0, buf, pos, size, 0) == -1) return;
-        o->f24 = 1;
+        if (File_ReadAsync(o->binder, o->name, buf, pos, size, 0) == -1) return;
+        o->needsData = 1;
     }
 }
 

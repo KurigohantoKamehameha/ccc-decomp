@@ -57,14 +57,14 @@ extern "C" void Field_LoadLevelData(void) {
     char buf[0x100];
     BgField *bg = BgField_Get();
     if (!bg) return;
-    int lvl = Field_Get()->f50;
+    int lvl = Field_Get()->areaId;
     int isSub = 0;
     int id;
     if (Area_IsDungeon(lvl) || func_0896B24C(lvl)) {
-        id = bg->f1A4;
+        id = bg->dungeonLevel;
         isSub = 1;
     } else {
-        id = bg->f1A8;
+        id = bg->fieldLevel;
     }
     if (id == -1) return;
     memset(buf, 0, 0xFF);

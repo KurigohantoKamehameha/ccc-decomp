@@ -15,7 +15,7 @@ void Sound_Dtor(Sound *s, int flag)
         g_Sound = 0;
         Sound_Shutdown(s);
         List_ClearNoFail_089A51C0(s);
-        if (s->list) Mem_Free(s->list);
+        if (s->streamName) Mem_Free(s->streamName);
         if (flag & 1) Mem_Free(s);
     }
 }

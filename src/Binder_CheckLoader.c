@@ -9,12 +9,12 @@ int Binder_CheckLoader(void)
     Binder *s = Binder_Get();
     int r = 0; int v; int st; int busy;
     s->errorKind = 0;
-    func_089717E4(s->fC, &st);
+    func_089717E4(s->bindId, &st);
     if (st == 6) s->errorKind = 2;
-    else if (s->f14 == 2) {
-        func_08973B44(s->fC, &busy);
+    else if (s->bindState == 2) {
+        func_08973B44(s->bindId, &busy);
         if (busy == 0) {
-            func_08971000(s->fC, &v);
+            func_08971000(s->bindId, &v);
             switch (v) {
             case 0: s->errorKind = 1; break;
             case 1: s->errorKind = 1; break;

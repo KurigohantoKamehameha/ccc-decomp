@@ -15,7 +15,7 @@ ScriptTask *ScriptTask_Ctor(ScriptTask *m, int count, int nscr, int ntask)
     List_Init(m, 0);
     m->vtable = ScriptTask_vtable;
     Script_Init(m->f50);
-    ListLink_Init(m->f130);
+    ListLink_Init(m->link);
     m->f48 = 0x100;
     m->scriptCount = nscr;
     m->scripts = __vec_new(0, nscr, sizeof(Scr), Script_Init);
@@ -23,9 +23,9 @@ ScriptTask *ScriptTask_Ctor(ScriptTask *m, int count, int nscr, int ntask)
         ((Scr *)m->scripts)[i].parent = m->f50;
         ((Scr *)m->scripts)[i].owner = m->owner;
     }
-    m->f98 = count;
-    m->f9C = Mem_NewArray(m->f98 * 4);
-    memset(m->f9C, 0, m->f98 * 4);
+    m->varCount = count;
+    m->vars = Mem_NewArray(m->varCount * 4);
+    memset(m->vars, 0, m->varCount * 4);
     m->taskCount = ntask;
     m->tasks = __vec_new(0, ntask, sizeof(Task), 0);
     for (j = 0; j < m->taskCount; j++)

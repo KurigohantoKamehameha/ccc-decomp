@@ -8,7 +8,7 @@ Install *Install_Init(Install *t, Ent *src, int n)
     int i;
     t->entries = 0;
     t->entryCount = 0;
-    t->f5A0 = -1;
+    t->status = -1;
     if (n > 0 && (t->entries = Mem_NewArray(n * sizeof(Ent))) != 0) {
         t->entryCount = n;
         for (i = 0; i < n; i++)
@@ -25,7 +25,7 @@ Install *Install_Init(Install *t, Ent *src, int n)
     t->f10 = 0x14;
     t->f14 = 0x13;
     t->f18 = 0x11;
-    t->f30 = 1;
+    t->active = 1;
     t->currentFile = ((Ent *)t->entries);
     t->currentIndex = t->entryCount;
     return t;

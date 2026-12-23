@@ -9,13 +9,13 @@ FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
     o->vtable = FieldScene_vtable;
     o->flags = 0;
     o->f4C = 0;
-    o->f50 = -1;
-    o->f54 = 0;
-    o->f58 = 0;
-    o->f5C = 0;
-    o->f70 = -1;
+    o->areaId = -1;
+    o->pointTable = 0;
+    o->pointNames = 0;
+    o->scriptTable = 0;
+    o->subScript = -1;
     o->f74 = 0;
-    o->f78 = 0;
+    o->screenTask = 0;
     Script_Init(((char *)&o->script));
     o->f1D0 = 0;
     o->f1D4 = 0;
@@ -23,7 +23,7 @@ FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
     o->f160 = -1;
     o->trapFlags = 0;
     for (i = 0; i < 4; i++) {
-        o->f168[i] = -1;
+        o->enemyIds[i] = -1;
         o->f178[i] = -1;
         o->f1DC[i] = 0;
         o->f198[i] = -1;
@@ -36,8 +36,8 @@ FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
     o->f1EC = 0;
     o->f1F0 = k;
     o->f1F1 = 0;
-    o->f1F4 = 0;
-    o->f1F8 = 0;
+    o->fadeState = 0;
+    o->fadeTime = 0;
     o->f1FC = 0;
     o->f200 = 0;
     return o;

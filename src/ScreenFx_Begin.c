@@ -17,13 +17,13 @@ void ScreenFx_Begin(struct ScreenBuffers *s) {
     int f = (g_FrameIndex & 1) ? 1 : 0;
     struct Vtx *v;
     s->allStatus = func_08996A84();
-    s->f0 = f ? 0 : 0x44000;
+    s->shownOffset = f ? 0 : 0x44000;
     s->frame = f ? 0x44000 : 0;
     sceGuTexFilter(1, 1);
     sceGuTexFunc(0, 0);
     func_08997110(g_GuPixelFormat, 0, 0, 0);
     sceGuTexWrap(1, 1);
-    sceGuDrawBufferList(g_GuPixelFormat, s->f10, 0x100);
+    sceGuDrawBufferList(g_GuPixelFormat, s->work2, 0x100);
     sceGuSetAllStatus(0x40000);
     sceGuLogicalOp(0);
     v = (struct Vtx *)sceGuGetMemory(sizeof(struct Vtx) * 2);

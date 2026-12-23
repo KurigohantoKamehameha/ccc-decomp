@@ -5,10 +5,10 @@ int sceKernelPowerTick(int);
 void Install_GetStatus(Install *in)
 {
     int st;
-    if (in->f5A0 < 0) return;
+    if (in->status < 0) return;
     st = sceUtilityGamedataInstallGetStatus();
     sceKernelPowerTick(6);
-    if (in->f30 == 0) return;
+    if (in->active == 0) return;
     switch (st) {
     case 1:
         break;

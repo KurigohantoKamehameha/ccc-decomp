@@ -44,7 +44,7 @@ void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a
         break;
         case 21:
         case 22: {
-            void *sk = c->fF8;
+            void *sk = c->skeleton;
             if (sk && (o->flags2 & 6) != 4) {
                 Mat4A u;
                 Model_GetRotation(sk, &u);
@@ -64,7 +64,7 @@ void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a
         }
         default:
         if ((unsigned int)kind >= 0x1A && (unsigned int)kind < 0x402) {
-            void *sk = c->fF8;
+            void *sk = c->skeleton;
             if (sk && (o->flags2 & 6) != 4) {
                 Mat4A u;
                 Bone_LoadRotation(&u, sk, kind - 0x1A);

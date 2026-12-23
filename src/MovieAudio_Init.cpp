@@ -16,7 +16,7 @@ int MovieAudio_Init(struct MovieAudio *a, int size, int count, int x) {
     a->work = (void *)(0);
     a->bufferSize = size;
     a->bufferCount = count;
-    a->f20 = x;
+    a->sync = x;
     D_08AEFDCC[0] = 0;
     D_08AEFDCC[1] = 0;
     ret = 0;

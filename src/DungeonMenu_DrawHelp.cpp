@@ -20,7 +20,7 @@ extern "C" void DungeonMenu_DrawHelp(DungeonMenu *shop)
     if (part == -1) return;
     switch (shop->fC0) {
     case 1: {
-        Item *item = func_08804A78(shop->fD0, 1, 0);
+        Item *item = func_08804A78(shop->itemRow, 1, 0);
         if (!item) return;
         DungeonMenu_DrawTextAtPart(shop, ((Mob *)shop->mob), -1, part, 0.0f, 0.0f, item->name, -1, 0);
         break;

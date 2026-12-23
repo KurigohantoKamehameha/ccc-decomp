@@ -320,9 +320,9 @@ int *ScriptOp_Field(Script *s)
         if (f && bg) {
             Script *sc = &f->script;
             if (sc) {
-                int id = bg->f1B4;
+                int id = bg->trapEnterSub;
                 if (id != -1) {
-                    bg->f1BC = sc->pc;
+                    bg->scriptCode = sc->pc;
                     Script_PrepareSub(sc, id);
                     sc->pc = Script_RunAt(sc, sc->pc);
                 }
@@ -404,8 +404,8 @@ int *ScriptOp_Field(Script *s)
         Field_RequestArea(*p1, *p2);
         f = Field_Get();
         if (f) {
-            f->f1F4 = *p4;
-            f->f1F8 = *p5;
+            f->fadeState = *p4;
+            f->fadeTime = *p5;
             f->f1FC = *p3;
         }
         break;
@@ -452,7 +452,7 @@ int *ScriptOp_Field(Script *s)
         break;
     case 60: {
         FieldScene *f = Field_Get();
-        if (f) f->f70 = s->pc[1];
+        if (f) f->subScript = s->pc[1];
         s->pc += 2;
         break;
     }
@@ -468,9 +468,9 @@ int *ScriptOp_Field(Script *s)
         if (f && bg) {
             Script *sc = &f->script;
             if (sc) {
-                int id = bg->f1B8;
+                int id = bg->trapLeaveSub;
                 if (id != -1) {
-                    bg->f1BC = sc->pc;
+                    bg->scriptCode = sc->pc;
                     Script_PrepareSub(sc, id);
                     Script_RunAt(sc, sc->pc);
                 }
@@ -490,7 +490,7 @@ int *ScriptOp_Field(Script *s)
                 return 0;
             }
             bg = BgField_Get();
-            if (bg) sc->pc = bg->f1BC;
+            if (bg) sc->pc = bg->scriptCode;
             s->res = 1;
             s->res2 = 1;
             s->pc += 1;

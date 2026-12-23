@@ -32,7 +32,7 @@ extern "C" int Minimap_Load(Minimap *m)
                 ok = 1;
             } else if (FieldObj_IsTreasure(o)) {
                 if (tb) {
-                    Spawn *s = DesignData_FindMarker(BgField_GetDesign(), o->fF4);
+                    Spawn *s = DesignData_FindMarker(BgField_GetDesign(), o->markerId);
                     if (!s) continue;
                     int id = s->f28 >> 16;
                     ((Ent *)m->grid)[k].kind = 0;
@@ -41,7 +41,7 @@ extern "C" int Minimap_Load(Minimap *m)
                 }
             } else if (FieldObj_IsRareTreasure(o)) {
                 if (tb) {
-                    Spawn *s = DesignData_FindMarker(BgField_GetDesign(), o->fF4);
+                    Spawn *s = DesignData_FindMarker(BgField_GetDesign(), o->markerId);
                     if (!s) continue;
                     int id = s->f28 >> 16;
                     ((Ent *)m->grid)[k].kind = 1;

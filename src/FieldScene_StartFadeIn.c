@@ -3,7 +3,7 @@
 extern void ScreenFx_StartFieldFade(unsigned int, unsigned int, int);
 void FieldScene_StartFadeIn(FieldScene *o)
 {
-    int t = o->f1F8;
+    int t = o->fadeTime;
     if (t > 0) {
         if (!o->f1FC) {
             ScreenFx_StartFieldFade(0xFF000000, 0, t);

@@ -4,11 +4,11 @@
 #include "game/vec.h"
 
 typedef struct ScreenBuffers {
-    int f0;
+    int shownOffset;
     void *frame;
-    int f8;
-    int fC;
-    int f10;
+    int work0;
+    int work1;
+    int work2;
     void *allStatus;
 } ScreenBuffers;
 

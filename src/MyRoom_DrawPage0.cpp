@@ -15,10 +15,10 @@ void MyRoom_DrawPage0(struct MyRoom *);
 }
 void MyRoom_DrawPage0(struct MyRoom *s) {
     int i;
-    int *p124 = &s->f124[0];
+    int *p124 = &s->param[0];
     struct MyRoomItem *it = s->topItems;
     for (i = 0; i < s->topCount; i++, it++) {
-        void *txt = Chunk_Find((int *)(s->file), it->f10);
+        void *txt = Chunk_Find((int *)(s->file), it->textId);
         const char *name = it->name;
         if (txt && name) {
             Vec2Zero pos;
@@ -30,7 +30,7 @@ void MyRoom_DrawPage0(struct MyRoom *s) {
                 col.c.r = 0xD;
                 col.c.g = 0x30;
                 col.c.b = 0x48;
-                void *txt2 = Chunk_Find((int *)(s->file), it->f14);
+                void *txt2 = Chunk_Find((int *)(s->file), it->helpTextId);
                 if (txt2) {
                     Vec2Zero pos2;
                     ColorValue col2;
@@ -39,7 +39,7 @@ void MyRoom_DrawPage0(struct MyRoom *s) {
                     col2 = Layout_GetPartColorNamed(((char *)&s->background), D_089BD0A8);
                     Layout_DrawText(((char *)&s->background), &pos2, &D_08B64F60, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(s, it->f4, i == 0);
+                MyRoom_HighlightPart(s, it->part, i == 0);
             }
             Layout_DrawText(((char *)&s->background), &pos, &D_08B64F60, txt, col.word, 0x10, 3);
         }

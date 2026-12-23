@@ -4,13 +4,13 @@
 #include "game/vec.h"
 
 typedef struct EffectTrack {
-    int f0;
-    short f4;
+    int data;
+    short flags;
     short f6;
     short emitterIds[32];
-    short f48;
-    unsigned char f4A;
-    unsigned char f4B;
+    short id;
+    unsigned char liveCount;
+    unsigned char emitterCount;
 } EffectTrack;
 
 #endif

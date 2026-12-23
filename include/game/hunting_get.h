@@ -11,7 +11,7 @@ typedef struct HuntingGet {
     void *mob;
     unsigned int flags;
     int state;
-    int f54;
+    int phase;
     int step;
 } HuntingGet;
 

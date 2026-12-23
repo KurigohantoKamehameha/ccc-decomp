@@ -18,16 +18,15 @@ typedef struct SoundFade {
 } SoundFade;
 
 typedef struct Sound {
-    void *list;
+    void *streamName;
     char pad4[0x8];
     int fC;
     char pad10[0xC];
-    int f1C;
+    int bgmLevel;
     char pad20[0x18];
-    int f38;
-    int f3C;
+    char pad38[0x8];
     char pad40[0x1C];
-    int f5C;
+    int voiceLevel;
     char pad60[0x24];
     SoundFade fades[2];
     int banks[241];
@@ -39,13 +38,13 @@ typedef struct Sound {
     unsigned char seVolume;
     char pad19C62[0x2];
     int index;
-    int f19C68;
-    int f19C6C;
+    int queueDelay;
+    int queuedSe;
     unsigned char f19C70;
     char pad19C71[0x3];
     int f19C74;
-    int f19C78;
-    int f19C7C;
+    int queuedVolume;
+    int queuedPan;
     void *vtable;
 } Sound;
 

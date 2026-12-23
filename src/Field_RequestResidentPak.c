@@ -14,9 +14,9 @@ int Field_RequestResidentPak(int id)
         bg = BgField_Get();
         if (bg != 0) {
             k = 1;
-            if (bg->f1AC == k)
+            if (bg->residentKind == k)
                 return 0;
-            bg->f1AC = k;
+            bg->residentKind = k;
             sprintf(a, D_08A20220);
             Pak_Request(a, 0, -1, 0, 0);
         }
@@ -24,9 +24,9 @@ int Field_RequestResidentPak(int id)
         bg = BgField_Get();
         if (bg != 0) {
             k = 2;
-            if (bg->f1AC == k)
+            if (bg->residentKind == k)
                 return 0;
-            bg->f1AC = k;
+            bg->residentKind = k;
             sprintf(b, D_08A20238);
             Pak_Request(b, 0, -1, 0, 0);
         }

@@ -3,4 +3,4 @@
 struct S2;
 
 struct S2 { int f0[1]; };
-extern "C" int MovieVideo_SetTime(MovieVideo* p0, int p1){ int ret = 0x0; ((S2 *)p0->work)->f0[p0->f14] = p1; return ret; }
+extern "C" int MovieVideo_SetTime(MovieVideo* p0, int p1){ int ret = 0x0; ((S2 *)p0->work)->f0[p0->writeIndex] = p1; return ret; }

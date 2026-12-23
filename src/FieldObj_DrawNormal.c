@@ -32,7 +32,7 @@ void FieldObj_DrawNormal(void) {
         for (n = head->next; n != (struct FieldObjNode *)(g_FieldObjLists[j] + 0x230); n = n->next) {
             struct FieldObj *o = n->obj;
             if ((o->flags & 0x10000) == 0) {
-                if ((o->f0F0 & 1) == 0 && (o->f0F0 & 4) == 0 && (o->f0F0 & 8) == 0) {
+                if ((o->drawFlags & 1) == 0 && (o->drawFlags & 4) == 0 && (o->drawFlags & 8) == 0) {
                     FieldObj_Draw(o);
                 }
             }

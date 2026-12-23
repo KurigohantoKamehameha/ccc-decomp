@@ -15,6 +15,6 @@ extern "C" void FieldScene_Open(FieldScene *o)
 {
     g_GameState.f18 = g_GameState.f8 != -1 ? g_GameState.f8 : 0x47;
     T *t = new T(0x20, 1, 1);
-    o->f78 = t;
+    o->screenTask = t;
     if (t) ScriptTask_LoadFile(t, D_08A20338);
 }

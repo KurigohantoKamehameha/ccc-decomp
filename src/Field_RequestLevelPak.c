@@ -16,13 +16,13 @@ int Field_RequestLevelPak(int id)
     if (Area_IsDungeon(id) != 0 || func_0896B24C(id) != 0) {
         bg = BgField_Get();
         if (bg != 0) {
-            bg->f1A8 = -1;
-            if (bg->f1A4 == Area_GetChapter(id))
+            bg->fieldLevel = -1;
+            if (bg->dungeonLevel == Area_GetChapter(id))
                 return 0;
             lvl = Area_GetChapter(id);
             if (lvl == -1)
                 return 0;
-            bg->f1A4 = lvl;
+            bg->dungeonLevel = lvl;
             memset(D_08B6CA30, 0, 0x40);
             sprintf(D_08B6CA30, D_08A1FBC0, lvl);
             Pak_Request(D_08B6CA30, 0, -1, 0, 0);
@@ -30,11 +30,11 @@ int Field_RequestLevelPak(int id)
     } else {
         bg = BgField_Get();
         if (bg != 0) {
-            bg->f1A4 = -1;
-            if (bg->f1A8 == Area_GetPakKind(id))
+            bg->dungeonLevel = -1;
+            if (bg->fieldLevel == Area_GetPakKind(id))
                 return 0;
             lvl = Area_GetPakKind(id);
-            bg->f1A8 = lvl;
+            bg->fieldLevel = lvl;
             if (lvl == -1)
                 return 0;
             memset(D_08B6CA30, 0, 0x40);

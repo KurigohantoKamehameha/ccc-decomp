@@ -15,13 +15,13 @@ void EffectTrack_FreeEmitter(EffectTrack *o, int idx)
             if (!e->busy) {
                 EmitterPool_Free(o->emitterIds[i]);
                 o->emitterIds[i] = -1;
-                o->f4A--;
+                o->liveCount--;
             } else last = 0;
         }
     }
     if (last) {
         EmitterPool_Free(o->emitterIds[idx]);
         o->emitterIds[idx] = -1;
-        if (o->f4A > 0) o->f4A--;
+        if (o->liveCount > 0) o->liveCount--;
     }
 }

@@ -6,8 +6,8 @@ extern "C" { extern const char *D_08A294B4[2]; extern const char *D_08A294BC; ex
 extern "C" void DayResult_Update(DayResult *s)
 {
     if (s->step) { s->step--; return; }
-    if (s->fA8 != -1) { s->fA4 = s->fA8; s->fA8 = -1; }
-    switch (s->fA4) {
+    if (s->nextState != -1) { s->activeState = s->nextState; s->nextState = -1; }
+    switch (s->activeState) {
     case 1: DayResult_UpdateAnimation(s); break;
     case 2: DayResult_UpdateClose(s); break;
     }

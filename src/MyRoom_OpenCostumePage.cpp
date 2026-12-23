@@ -9,21 +9,21 @@ extern "C" void MyRoom_SetPhase(void *, int);
 extern "C" void MyRoom_OpenCostumePage(struct MyRoom *s)
 {
     struct MyRoomParam r;
-    r.page = s->f124[0];
-    r.f4 = s->f124[1];
-    r.f8 = s->f124[2];
-    r.fC = s->f124[3];
-    r.f10 = s->f124[4];
-    r.f14 = s->f124[5];
+    r.page = s->param[0];
+    r.f4 = s->param[1];
+    r.f8 = s->param[2];
+    r.fC = s->param[3];
+    r.f10 = s->param[4];
+    r.f14 = s->param[5];
     r.f18 = s->f13C;
     switch (g_Save.f8) {
     case 0:
         r.f4 = s->params[7];
-        s->f1B4 = 7;
+        s->page = 7;
         break;
     case 1:
         r.f4 = s->params[9];
-        s->f1B4 = 9;
+        s->page = 9;
         break;
     }
     MyRoom_SetParam(s->state, &r);

@@ -4,8 +4,8 @@
 #include "game/vec.h"
 
 typedef struct MovieTime {
-    int f0;
-    int f4;
+    int video;
+    int audio;
     int *buffer;
     int writeIndex;
     int readIndex;

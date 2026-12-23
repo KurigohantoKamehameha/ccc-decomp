@@ -11,7 +11,7 @@ void FieldObj_SetHiddenById(int id, int on) {
     for (i = 0; i < 4; i++) {
         n = &g_FieldObjLists[i]->head; for (n = n->next; n != &g_FieldObjLists[i]->head; n = n->next) {
             o = n->obj;
-            if (o && id == o->id) { if (on) o->f0F0 |= 1; else o->f0F0 &= ~1; }
+            if (o && id == o->id) { if (on) o->drawFlags |= 1; else o->drawFlags &= ~1; }
         }
     }
 }

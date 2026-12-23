@@ -14,7 +14,7 @@ typedef struct Effect {
     short trackIds[32];
     unsigned char trackCount;
     char padD3[0x1];
-    int fD4;
+    int tag;
     void *camera;
     int fDC;
     void *callback;
@@ -24,7 +24,7 @@ typedef struct Effect {
     void *model;
     short fF4;
     short fF6;
-    int fF8;
+    int skeleton;
     int fFC;
     int f100;
     char pad104[0x4];

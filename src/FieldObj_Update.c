@@ -30,11 +30,11 @@ int FieldObj_Update(struct FieldObj *s) {
     g_ScriptContext.f18 = s;
     g_ScriptContext.fC = s->f1B8;
     res = Script_Update((Script *)s, 0);
-    if (s->f160 >= 0) {
+    if (s->attachActorId >= 0) {
         void *p = Actor_FindById();
         if (p) {
             struct Mat44A mat;
-            if (func_0880A0E8(p, s->f164, &mat)) {
+            if (func_0880A0E8(p, s->attachBone, &mat)) {
                 struct Sub168 *sub = s->model;
                 if (sub) {
                     struct Vec4A sc;

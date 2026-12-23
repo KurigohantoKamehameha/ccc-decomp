@@ -57,7 +57,7 @@ void Particle_Update(Q *q, Emitter *o)
         EffectTime_SetParticleStep(EffectTime_GetStep() * q->f1B0);
         if (EffectTime_GetTag() && KeyAnim_IsConstant(q->s140) && !q->b163) q->f23C &= ~1;
         if (o->flags2 & 6 && func_089560B4(o->positionKeys) == 6) {
-            void *p = EmitterPool_Get(o->fDA);
+            void *p = EmitterPool_Get(o->parentEmitter);
             if (!p || !Emitter_HasParticle(p, q->h242)) {
                 q->f23C &= ~1;
                 q->f1B4 = 0.0f;
@@ -74,15 +74,15 @@ void Particle_Update(Q *q, Emitter *o)
                 goto end;
             }
         }
-        if (KeyAnim_IsActive(q->sC0)) TextureAnim_Update(q->sC0, o->f14);
-        if (KeyAnim_IsActive(q->sCC)) UvAnim_Update(q->sCC, o->f18);
-        if (KeyAnim_IsActive(q->sDC)) UvAnim_Update(q->sDC, o->f1C);
-        if (KeyAnim_IsActive(q->sEC)) ScaleAnim_Update(q->sEC, o->f20);
-        if (KeyAnim_IsActive(q->s10C)) SpeedAnim_Update(q->s10C, o->f24);
-        if (KeyAnim_IsActive(q->s11C)) RotAnim_Update(q->s11C, o->f2C);
-        if (KeyAnim_IsActive(q->s140)) ColorAnim_Update(q->s140, o->f28);
-        if (KeyAnim_IsActive(q->s170) || KeyAnim_IsFlag4(q->s170)) ForceAnim_Update(q->s170, o->f30);
-        if (KeyAnim_IsActive(q->s190)) OffsetAnim_Update(q->s190, o->f34);
+        if (KeyAnim_IsActive(q->sC0)) TextureAnim_Update(q->sC0, o->textureKeys);
+        if (KeyAnim_IsActive(q->sCC)) UvAnim_Update(q->sCC, o->uvKeys);
+        if (KeyAnim_IsActive(q->sDC)) UvAnim_Update(q->sDC, o->uvKeys2);
+        if (KeyAnim_IsActive(q->sEC)) ScaleAnim_Update(q->sEC, o->scaleKeys);
+        if (KeyAnim_IsActive(q->s10C)) SpeedAnim_Update(q->s10C, o->speedKeys);
+        if (KeyAnim_IsActive(q->s11C)) RotAnim_Update(q->s11C, o->rotationKeys);
+        if (KeyAnim_IsActive(q->s140)) ColorAnim_Update(q->s140, o->colorKeys);
+        if (KeyAnim_IsActive(q->s170) || KeyAnim_IsFlag4(q->s170)) ForceAnim_Update(q->s170, o->forceKeys);
+        if (KeyAnim_IsActive(q->s190)) OffsetAnim_Update(q->s190, o->offsetKeys);
         Particle_UpdateMove(q, o);
         {
             int k = kind;
@@ -90,9 +90,9 @@ void Particle_Update(Q *q, Emitter *o)
         }
         int n = 4;
         int k, m;
-        if (o->timeKind != 1) n = func_08956144(o->f2C);
+        if (o->timeKind != 1) n = func_08956144(o->rotationKeys);
         k = n;
-        m = func_08956138(o->f2C);
+        m = func_08956138(o->rotationKeys);
         if (q->f1AC == 0.0f) {
             Particle_UpdateRotation(q, k, m);
         }

@@ -11,7 +11,7 @@ void EffectTrack_UpdateEmitters(EffectTrack *o, float t)
     for (i = 0; i < 32; i++) {
         X *x = EmitterPool_Get(o->emitterIds[i]);
         if (x == 0) continue;
-        if ((o->f4 & 4) && x->fDA < 0) {
+        if ((o->flags & 4) && x->fDA < 0) {
             x->b1 = 0;
             x->fC8 = x->fCC;
             x->b0 = 0;

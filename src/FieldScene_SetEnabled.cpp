@@ -84,13 +84,13 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                 Actor *o;
                 me->fD4 = 150;
                 if (!(g_GameState.flags & 0x2000)) me->f4C |= 0x40000000;
-                o = Actor_FindByKind(self->f68);
+                o = Actor_FindByKind(self->enemyKind);
                 if (o) {
                     o->fD4 = 150;
                     func_0882A4A4(o);
                 }
             } else {
-                int kind = self->f68;
+                int kind = self->enemyKind;
                 if (kind != 2 && kind != 3) {
                     Actor *o = Actor_FindByKind(kind);
                     if (o) {
@@ -145,7 +145,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         }
     }
     {
-        int kind = self->f68;
+        int kind = self->enemyKind;
         if (kind == 2 || kind == 3) {
             int anim = 0;
             int hp = 0;

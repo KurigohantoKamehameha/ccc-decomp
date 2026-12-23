@@ -26,7 +26,7 @@ void ScreenFx_DrawZoom(ScreenBuffers *b, int alpha, float scale)
     to.y = 136.0f - hh;
     to.w = hw + 240.0f;
     to.h = hh + 136.0f;
-    ScreenFx_DrawRect(b->frame, 0x200, b->f0, 0x200, &to, &from);
+    ScreenFx_DrawRect(b->frame, 0x200, b->shownOffset, 0x200, &to, &from);
     sceGuDisable(9, 0);
     sceGuDisable(4, 0);
 }

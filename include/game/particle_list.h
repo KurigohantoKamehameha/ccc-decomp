@@ -6,8 +6,8 @@
 typedef struct ParticleList {
     short current;
     short previous;
-    short f4;
-    short f6;
+    short nextIndex;
+    short first;
     short next;
     short count;
 } ParticleList;

@@ -21,7 +21,7 @@ void Emitter_SetBlend(struct Emitter *a) {
         }
         D_08AEFE70 = a->timeKind;
     }
-    c = func_08956180(a->f28);
+    c = func_08956180(a->colorKeys);
     if (c != D_08AEFE74) {
         if (c == 0) {
             sceGuBlendFunc(0, 2, 3, 0, 0);

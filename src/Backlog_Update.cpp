@@ -12,17 +12,17 @@ inline unsigned char Released(Pad *pad, int i) { return pad->btn[i].pressed == 0
 extern "C" void Backlog_Update(Backlog *s)
 {
     if (!Field_HasFlag(0x80)) return;
-    switch (s->fE4) {
+    switch (s->step) {
     case 10:
         func_0896C324(1);
-        s->fE4 = 11;
+        s->step = 11;
         Mob_Play(((Mob *)s->mob), -1, 2, 0);
         break;
     case 11:
         if (((Mob *)s->mob)->flags & 2) {
             ((Mob *)s->mob)->flags |= 1;
             Mob_Play(((Mob *)s->mob), -1, 0, 0);
-            s->fE4 = 20;
+            s->step = 20;
         }
         break;
     case 20: {
@@ -30,7 +30,7 @@ extern "C" void Backlog_Update(Backlog *s)
         int old = (int)s->scrollOffset;
         Pad *pad = &g_Pad;
         if (Released(pad, 11) || Released(pad, 10)) {
-            s->fE4 = 30;
+            s->step = 30;
             ((Mob *)s->mob)->flags &= ~1;
             Mob_Play(((Mob *)s->mob), -1, 1, 0);
             PlaySe(5, 0, 0, 0x7F, 0x40);
@@ -42,17 +42,17 @@ extern "C" void Backlog_Update(Backlog *s)
             s->scrollOffset -= 24.0f;
         }
         if (dir) {
-            if (s->fFC <= s->scrollOffset) {
-                s->scrollOffset = s->fFC;
-                if (s->fFC > 9.0f) ((N1 *)((Mob *)s->mob)->layout)->it[4].flags |= 4;
+            if (s->scrollMax <= s->scrollOffset) {
+                s->scrollOffset = s->scrollMax;
+                if (s->scrollMax > 9.0f) ((N1 *)((Mob *)s->mob)->layout)->it[4].flags |= 4;
             } else {
-                if (s->fFC > 9.0f) ((N1 *)((Mob *)s->mob)->layout)->it[4].flags &= ~4;
+                if (s->scrollMax > 9.0f) ((N1 *)((Mob *)s->mob)->layout)->it[4].flags &= ~4;
             }
             if (s->scrollOffset <= 0.0f) {
                 s->scrollOffset = 0.0f;
-                if (s->fFC > 9.0f) ((N1 *)((Mob *)s->mob)->layout)->it[5].flags |= 4;
+                if (s->scrollMax > 9.0f) ((N1 *)((Mob *)s->mob)->layout)->it[5].flags |= 4;
             } else {
-                if (s->fFC > 9.0f) ((N1 *)((Mob *)s->mob)->layout)->it[5].flags &= ~4;
+                if (s->scrollMax > 9.0f) ((N1 *)((Mob *)s->mob)->layout)->it[5].flags &= ~4;
             }
             if ((float)old != s->scrollOffset) {
                 if (dir < 0) func_0889CCBC(s->bar, 1);
@@ -63,7 +63,7 @@ extern "C" void Backlog_Update(Backlog *s)
         break;
     }
     case 30:
-        if (((Mob *)s->mob)->flags & 2) s->fE4 = 31;
+        if (((Mob *)s->mob)->flags & 2) s->step = 31;
         break;
     case 31:
         Field_ClearFlag(0x80);

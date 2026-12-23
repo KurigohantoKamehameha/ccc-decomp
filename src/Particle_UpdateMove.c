@@ -25,7 +25,7 @@ void Particle_UpdateMove(O *o, Emitter *p)
         else
         sceVfpuMemset(&v, 0, sizeof(Vec3));
         if (r != 0.0f) {
-            switch (func_089561B4(p->f30)) {
+            switch (func_089561B4(p->forceKeys)) {
                 case 0:
                 Particle_GetForceWorld(o, &d, r);
                 break;

@@ -23,10 +23,10 @@ int Movie_DecodeVideo(void *mpeg, Stream *st, MovieTime *c)
     int attr;
     Detail d;
     int r;
-    if (MovieVideo_GetFreeCount(c->f0) == 0) {
+    if (MovieVideo_GetFreeCount(c->video) == 0) {
         r = 1;
     } else if ((r = sceMpegGetAvcAu(mpeg, st->f0, st->au, &attr)) == 0) {
-        MovieVideo_GetWriteBuffer(c->f0, &buf);
+        MovieVideo_GetWriteBuffer(c->video, &buf);
         D_08ADFD58 = buf;
         r = sceMpegAvcDecodeYCbCr(mpeg, st->au, &D_08ADFD58, &init);
         if (r == 0) {
@@ -35,13 +35,13 @@ int Movie_DecodeVideo(void *mpeg, Stream *st, MovieTime *c)
                 if (r != 0)
                     goto end;
             }
-            MovieVideo_SetWindow(c->f0, d.w, d.h);
+            MovieVideo_SetWindow(c->video, d.w, d.h);
             MovieTime_Push(c, st->au->f4);
             r = 0;
             if (init == 1) {
                 MovieTime_Pop(c, &x);
-                MovieVideo_SetTime(c->f0, x);
-                MovieVideo_Push(c->f0);
+                MovieVideo_SetTime(c->video, x);
+                MovieVideo_Push(c->video);
                 r = 0;
             }
         }

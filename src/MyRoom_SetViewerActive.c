@@ -9,7 +9,7 @@ void FieldObj_PopDrawFlags(void);
 void CharaViewer_SetActive(void *view, unsigned char on);
 void MyRoom_SetViewerActive(MyRoom *p, unsigned char on)
 {
-    unsigned char prev = p->f5E7;
+    unsigned char prev = p->viewerActive;
     Actor *a;
     if (on == 1) {
         ScreenFilter_SetEnabled(0);
@@ -19,8 +19,8 @@ void MyRoom_SetViewerActive(MyRoom *p, unsigned char on)
         a = Actor_FindById(g_Save.f24);
         if (a != 0)
             a->flags |= 0x54000;
-        p->f5E7 = 1;
-        if (prev != p->f5E7)
+        p->viewerActive = 1;
+        if (prev != p->viewerActive)
             FieldObj_PushDrawFlags(1);
     } else {
         ScreenFilter_SetEnabled(1);
@@ -30,10 +30,10 @@ void MyRoom_SetViewerActive(MyRoom *p, unsigned char on)
         a = Actor_FindById(g_Save.f24);
         if (a != 0)
             a->flags &= ~0x54000;
-        p->f5E7 = 0;
-        if (prev != p->f5E7)
+        p->viewerActive = 0;
+        if (prev != p->viewerActive)
             FieldObj_PopDrawFlags();
     }
     if (p->view != 0)
-        CharaViewer_SetActive(p->view, p->f5E7);
+        CharaViewer_SetActive(p->view, p->viewerActive);
 }

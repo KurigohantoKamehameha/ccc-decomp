@@ -13,26 +13,26 @@ extern "C" void Atrac_Close(Atrac *);
 extern "C" int Atrac_Open(Atrac *a)
 {
     int ok, n;
-    a->f4 = D_08A29A70[a->channel];
-    a->f8 = 0x20000;
+    a->heapBuffer = D_08A29A70[a->channel];
+    a->bufferSize = 0x20000;
     ok = 1;
-    if (a->f38) {
-        n = MemFile_Read(a->f38, a->f3C, a->f4, 0, a->f8);
+    if (a->memFile) {
+        n = MemFile_Read(a->memFile, a->memFileSize, a->heapBuffer, 0, a->bufferSize);
     } else {
-        if (func_0897AA14(&a->f34)) ok = 0;
-        n = File_ReadAsync(a->f34, a->f0, a->f4, 0, a->f8, 1);
+        if (func_0897AA14(&a->binder)) ok = 0;
+        n = File_ReadAsync(a->binder, a->name, a->heapBuffer, 0, a->bufferSize, 1);
     }
-    a->f14 = -1;
+    a->atracId = -1;
     if (ok) {
-        a->f14 = sceAtracSetDataAndGetID(a->f4, n);
-        if (a->f14 < 0) ok = 0;
-        else Atrac_Rewind(a, &a->f10, a->f14, a->f28[a->f30]);
+        a->atracId = sceAtracSetDataAndGetID(a->heapBuffer, n);
+        if (a->atracId < 0) ok = 0;
+        else Atrac_Rewind(a, &a->f10, a->atracId, a->loopFiles[a->loopIndex]);
     }
     if (ok && a->f1C) {
         int st = 0;
         unsigned int lp = 0;
-        sceAtracGetLoopStatus(a->f14, &st, &lp);
-        int num = 0; if (a->f1C == 1) num = -1; sceAtracSetLoopNum(a->f14, num);
+        sceAtracGetLoopStatus(a->atracId, &st, &lp);
+        int num = 0; if (a->f1C == 1) num = -1; sceAtracSetLoopNum(a->atracId, num);
     }
     if (!ok) {
         Atrac_Close(a);

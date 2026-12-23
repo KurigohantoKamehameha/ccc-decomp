@@ -11,17 +11,17 @@ typedef struct Install {
     int f10;
     int f14;
     int f18;
-    int f1C;
+    int phase;
     char pad20[0x10];
-    int f30;
+    int active;
     char pad34[0x524];
-    unsigned char f558;
+    unsigned char parentalLevel;
     char pad559[0x37];
     void *currentFile;
     int currentIndex;
     void *entries;
     int entryCount;
-    int f5A0;
+    int status;
 } Install;
 
 #endif

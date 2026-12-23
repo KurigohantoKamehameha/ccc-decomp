@@ -4,15 +4,15 @@
 #include "game/vec.h"
 
 typedef struct Binder {
-    int f0;
-    int f4;
-    int f8;
-    int fC;
+    int binder;
+    int work;
+    int workSize;
+    int bindId;
     int f10;
-    int f14;
+    int bindState;
     int switching;
-    int f1C;
-    unsigned char f20;
+    int switchState;
+    unsigned char usesSaved;
     char pad21[0x3];
     int errorKind;
     unsigned char f28;

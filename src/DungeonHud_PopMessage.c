@@ -5,13 +5,13 @@ char *strcpy(char *, const char *);
 int DungeonHud_PopMessage(DungeonHud *o)
 {
     int k;
-    if (o->f269C == 0)
+    if (o->messageCount == 0)
         return 0;
-    k = (o->f2694 - o->f269C) & 0x1F;
-    strcpy(o->f26B0, o->message[k]);
-    o->f2690 = o->messageIds[k];
-    o->f26AC = (o->f26AC + 1) & 1;
-    o->f26A0 = 90;
-    o->f269C--;
+    k = (o->messageWrite - o->messageCount) & 0x1F;
+    strcpy(o->currentMessage, o->message[k]);
+    o->currentMessageId = o->messageIds[k];
+    o->messageSide = (o->messageSide + 1) & 1;
+    o->messageTime = 90;
+    o->messageCount--;
     return 1;
 }

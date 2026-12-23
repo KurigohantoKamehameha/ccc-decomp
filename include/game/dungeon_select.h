@@ -7,9 +7,9 @@
 
 typedef struct DungeonSelect {
     char pad0[0x10];
-    int f10;
+    int phase;
     char pad14[0x20];
-    unsigned char f34;
+    unsigned char done;
     char pad35[0xF];
     void *vtable;
     char pad48[0x8];
@@ -31,7 +31,7 @@ typedef struct DungeonSelect {
     void *entries;
     int entryCount;
     int cursor;
-    int f310;
+    int requestFloor;
     int f314;
     char pad318[0x8];
 } DungeonSelect;

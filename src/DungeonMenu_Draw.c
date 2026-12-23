@@ -15,6 +15,6 @@ void DungeonMenu_Draw(DungeonMenu *t)
     } else if (m < 3) {
         DungeonMenu_DrawSkillList(t);
     }
-    MenuIndicator_Draw(t->f50);
+    MenuIndicator_Draw(t->indicator);
     DungeonMenu_DrawHelp(t);
 }

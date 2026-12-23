@@ -67,7 +67,7 @@ void FieldScene_Unload(FieldScene *m)
     m->f160 = -1;
     m->trapFlags = 0;
     for (i = 0; i < 4; i++) {
-        m->f168[i] = -1;
+        m->enemyIds[i] = -1;
         m->f178[i] = -1;
         m->f1DC[i] = 0;
         m->f198[i] = -1;

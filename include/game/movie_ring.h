@@ -5,9 +5,9 @@
 
 typedef struct MovieRing {
     int packetCount;
-    int f4;
+    int state;
     void *ring;
-    int fC;
+    int sync;
 } MovieRing;
 
 #endif

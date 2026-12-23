@@ -14,8 +14,8 @@ void DungeonMenu_DrawItemList(DungeonMenu *s)
 {
     LayoutColor c, c2; int n; Vec2A t, p, q;
     int part;
-    int first = s->fD0 - s->fD4;
-    if (s->fC8 != 0) {
+    int first = s->itemRow - s->itemCursor;
+    if (s->itemCount != 0) {
         part = Mob_FindPart((((Mob *)s->mob)->layout), D_089BBAD4);
         if (part == -1) return;
         c = Mob_GetPartColor(((Mob *)s->mob)->layout, part);
@@ -38,7 +38,7 @@ int normal = (c.rgba[3] << 24) | 0xF0F0F0; int sel = (c.rgba[3] << 24) | 0x48300
                 Item *e = func_08804A78(first + i, 1, &n);
                 if (e) {
                     int col = normal; float dy = (float)(21 * i);
-                    if (i == s->fD4) col = sel;
+                    if (i == s->itemCursor) col = sel;
                     if (DungeonMenu_IsItemBlocked(s, e->a, e->b)) col = dis;
                     DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 15, part, 0.0f, dy, e->name, col, 0);
                     func_088942EC(&p, n, 1, 1, col, 1, 15);
@@ -52,6 +52,6 @@ if (img2) Gfx_DrawSprite(q.x - 240.0f + 136.0f + 240.0f + 123.0f + (float)img2->
         part = Mob_FindPart((((Mob *)s->mob)->layout), D_089BBB0C);
         if (part != -1) DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 15, part, 0.0f, 0.0f, D_089A7898, 0xFFF0F0F0, 16);
     }
-    if (s->fC8) func_0889CC08(s->f100);
+    if (s->itemCount) func_0889CC08(s->f100);
 }
 }

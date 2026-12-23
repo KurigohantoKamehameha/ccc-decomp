@@ -50,8 +50,8 @@ void Choice_SetupParts(Choice *s0, int s1) {
     }
     s0->row = s1;
     Choice_PositionCursor(s0);
-    s0->fB0 = 0;
-    s0->fB4 &= ~1;
+    s0->step = 0;
+    s0->flags &= ~1;
     Task_SetEnabled(s0, 1);
     MenuIndicator_Init(s0->surface);
     Layout_SetPriority(s0->surface, 0xC);

@@ -28,24 +28,24 @@ static inline void play_se(int id, unsigned char bank) {
     Sound_PlaySeIndex(g_Sound, id, bank, 0, 0x7F, 0x40);
 }
 void Select_Update(Select *s) {
-    switch (s->f48) {
+    switch (s->step) {
     case 0:
         ((Mob *)s->mob)->flags &= ~1;
         Mob_Play(((Mob *)s->mob), -1, 1, 0);
-        s->f48 = 1;
+        s->step = 1;
         play_se(0, 0);
         break;
     case 1:
         if (((Mob *)s->mob)->flags & 2) {
-            s->f48 = 0xA;
+            s->step = 0xA;
         }
         break;
     case 0xA: {
         int moved = 0;
         if ((unsigned char)(g_Pad.f54 == 0)) {
             int r = Select_GetSelectedAreaId(s);
-            if (s->fB0 != s->row && r >= 0) {
-                s->f48 = 0x14;
+            if (s->targetRow != s->row && r >= 0) {
+                s->step = 0x14;
                 ScreenFx_StartFade(0, 0xFF000000U, 0x10, 0);
                 Sound_SetStreamVolume(g_Sound, 0, 0x10, 0x2A);
                 play_se(3, 0);
@@ -55,13 +55,13 @@ void Select_Update(Select *s) {
         } else if ((unsigned char)(g_Pad.f5C == 0)) {
             play_se(5, 0);
             Mob_Play(((Mob *)s->mob), -1, 2, 0);
-            s->f48 = 0x1E;
+            s->step = 0x1E;
         } else if (Pad_IsMenuRepeat(&g_Pad, 2)) {
-            s->fB8 = s->row;
+            s->previousRow = s->row;
             s->row--;
             moved = 1;
         } else if (Pad_IsMenuRepeat(&g_Pad, 4)) {
-            s->fB8 = s->row;
+            s->previousRow = s->row;
             s->row++;
             moved = 1;
         }
@@ -93,6 +93,6 @@ void Select_Update(Select *s) {
     Mob_Update(((Mob *)s->mob));
     RenderTask_UpdateAll(((Mob *)s->mob)->layout);
     Mob_UpdateParts(((Mob *)s->mob)->layout, 0, 0, 0);
-    MenuIndicator_Update(s->f50);
+    MenuIndicator_Update(s->indicator);
     Select_UpdateLayout(s);
 }

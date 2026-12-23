@@ -47,7 +47,7 @@ void Effect_Update(struct Obj *o, float dt) {
             struct EffectTrack *c = EffectTrackPool_Get(o->f92[i]);
             if (c) {
                 if (o->f90 & 0x200) {
-                    c->f4 |= 4;
+                    c->flags |= 4;
                 }
                 if (EffectTrack_Update(c, (unsigned int)o->f0C, o->f00, dt)) {
                     active++;

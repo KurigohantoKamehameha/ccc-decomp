@@ -115,7 +115,7 @@ void Particle_DrawBurst(Particle *e, Emitter *o) {
     sceGuSetMatrix(1, &m1);
     Vfpu_Mat4Identity(&world);
     sceGuSetMatrix(2, &world);
-    blend = func_08956180(((int)o->f28));
+    blend = func_08956180(((int)o->colorKeys));
     if (blend == 0) sceGuBlendFunc(0, 2, 3, 0, 0);
     else if (blend == one) sceGuBlendFunc(0, 2, 10, 0, -1);
     else if (blend == two) sceGuBlendFunc(2, 2, 10, 0, -1);

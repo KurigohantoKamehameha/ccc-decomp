@@ -12,8 +12,8 @@ typedef struct ScriptTask {
     char pad4C[0x4];
     char f50[68];
     int owner;
-    int f98;
-    void * f9C;
+    int varCount;
+    void * vars;
     char padA0[0x28];
     int scriptCount;
     void *scripts;
@@ -21,7 +21,7 @@ typedef struct ScriptTask {
     int taskCount;
     void *tasks;
     char padDC[0x54];
-    char f130[1];
+    char link[1];
     char pad131[0x7];
     void * f138;
     char pad13C[0x4];

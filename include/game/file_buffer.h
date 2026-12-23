@@ -10,8 +10,8 @@ typedef struct FileBuffer {
     unsigned char fC;
     unsigned char fD;
     char padE[0x2];
-    int f10;
-    int f14;
+    int alignment;
+    int heapId;
     void *vtable;
 } FileBuffer;
 

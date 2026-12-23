@@ -66,7 +66,7 @@ void Emitter_DrawFlares(Emitter *s0, void *s1) {
         sceGuDepthMask(1);
         func_0899699C(1);
         for (i = 0; i < g_EffectWorkBuffer.f40; i++) {
-            short *q = (short *)KeyAnim_GetKey(s0->f14, 0xC, i);
+            short *q = (short *)KeyAnim_GetKey(s0->textureKeys, 0xC, i);
             EffectPack_BindTexture(s1, q[4], 0, s0->fF4);
             func_08996FA8(g_EffectWorkBuffer.f364[i]);
             sceGuDrawArray(4, vtype, 4, 0, &g_EffectWorkBuffer.f44[i]);

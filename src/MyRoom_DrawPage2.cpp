@@ -16,10 +16,10 @@ void MyRoom_DrawPage2(struct MyRoom *);
 }
 void MyRoom_DrawPage2(struct MyRoom *s) {
     int i;
-    int *p124 = &s->f124[0];
+    int *p124 = &s->param[0];
     struct MyRoomItem *it = s->playerCostumes;
     for (i = 0; i < s->playerCostumeCount; i++, it++) {
-        void *txt = Chunk_Find((int *)(s->file), it->f10);
+        void *txt = Chunk_Find((int *)(s->file), it->textId);
         const char *name = it->name;
         if (txt && name) {
             Vec2Zero pos;
@@ -27,7 +27,7 @@ void MyRoom_DrawPage2(struct MyRoom *s) {
             Layout_GetPartPos(((char *)&s->background), Layout_FindPart(((char *)&s->background), (int)(name)), &pos);
             pos.y += D_08B64F60.y * 0.5f;
             col = Layout_GetPartColorNamed(((char *)&s->background), name);
-            if (MyRoom_IsPlayerCostume(s, it->f1C)) {
+            if (MyRoom_IsPlayerCostume(s, it->costumeId)) {
                 col.c.r = 0x96;
                 col.c.g = 0x96;
                 col.c.b = 0x96;
@@ -38,7 +38,7 @@ void MyRoom_DrawPage2(struct MyRoom *s) {
             }
             Layout_DrawText(((char *)&s->background), &pos, &D_08B64F60, txt, col.word, 0x10, 3);
             if (*p124 == i) {
-                void *txt2 = Chunk_Find((int *)(s->file), it->f14);
+                void *txt2 = Chunk_Find((int *)(s->file), it->helpTextId);
                 if (txt2) {
                     Vec2Zero pos2;
                     ColorValue col2;
@@ -47,7 +47,7 @@ void MyRoom_DrawPage2(struct MyRoom *s) {
                     col2 = Layout_GetPartColorNamed(((char *)&s->background), D_089BD0A8);
                     Layout_DrawText(((char *)&s->background), &pos2, &D_08B64F60, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(s, it->f4, false);
+                MyRoom_HighlightPart(s, it->part, false);
             }
         }
     }

@@ -5,22 +5,22 @@
 
 typedef struct MyRoomItem {
     const char *name;
-    int f4;
+    int part;
     int f8;
     int fC;
-    int f10;
-    int f14;
+    int textId;
+    int helpTextId;
     float f18;
-    int f1C;
+    int costumeId;
 } MyRoomItem;
 
 #include "game/layout.h"
 
 typedef struct MyRoom {
     char pad0[0x10];
-    int f10;
+    int phase;
     char pad14[0x20];
-    unsigned char f34;
+    unsigned char done;
     char pad35[0xF];
     void *vtable;
     char pad48[0x8];
@@ -28,16 +28,16 @@ typedef struct MyRoom {
     Layout main;
     char state[0x10];
     int step;
-    int f124[6];
+    int param[6];
     unsigned char f13C;
     char pad13D[0x3];
     Layout popup;
     char file[0xC];
     void *view;
     int mode;
-    int f1B4;
+    int page;
     int f1B8;
-    int f1BC;
+    int result;
     MyRoomItem topItems[5];
     int topCount;
     MyRoomItem playerCostumes[6];
@@ -51,11 +51,11 @@ typedef struct MyRoom {
     MyRoomItem femaleItems[6];
     int femaleItemCount;
     int params[11];
-    unsigned char f5E4;
+    unsigned char changed;
     unsigned char f5E5;
     unsigned char f5E6;
-    unsigned char f5E7;
-    unsigned char f5E8;
+    unsigned char viewerActive;
+    unsigned char ready;
     unsigned char f5E9;
     char pad5EA[0x2];
 } MyRoom;

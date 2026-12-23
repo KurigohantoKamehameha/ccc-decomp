@@ -4,22 +4,22 @@
 #include "game/vec.h"
 
 typedef struct Atrac {
-    int f0;
-    void * f4;
-    int f8;
+    int name;
+    void * heapBuffer;
+    int bufferSize;
     int channel;
     int f10;
-    int f14;
+    int atracId;
     int volume;
     unsigned char f1C;
     char pad1D[0x7];
-    unsigned char f24;
+    unsigned char needsData;
     char pad25[0x3];
-    int f28[2];
-    int f30;
-    int f34;
-    int f38;
-    int f3C;
+    int loopFiles[2];
+    int loopIndex;
+    int binder;
+    int memFile;
+    int memFileSize;
 } Atrac;
 
 #endif

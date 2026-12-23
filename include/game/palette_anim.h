@@ -5,9 +5,9 @@
 
 typedef struct PaletteAnim {
     int colors[256];
-    int f400;
+    int index;
     void *savedClut;
-    void *f408;
+    void *originalPalette;
     void *texture;
     unsigned char row;
     unsigned char start;

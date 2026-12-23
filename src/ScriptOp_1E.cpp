@@ -137,10 +137,10 @@ extern "C" int *ScriptOp_1E(Script *s)
             if (t) {
                 FieldObj_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
-                    t->fDC = (void *)FieldEffect_FollowActorAlways;
+                    t->follow = (void *)FieldEffect_FollowActorAlways;
                     t->scriptId = (int)(ac);
                 } else {
-                    t->fDC = (void *)FieldEffect_FollowActor;
+                    t->follow = (void *)FieldEffect_FollowActor;
                     t->scriptId = (int)(ac);
                 }
             }
@@ -166,10 +166,10 @@ extern "C" int *ScriptOp_1E(Script *s)
             if (t) {
                 FieldObj_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
-                    t->fDC = (void *)FieldEffect_FollowActorAlways;
+                    t->follow = (void *)FieldEffect_FollowActorAlways;
                     t->scriptId = (int)(ac);
                 } else {
-                    t->fDC = (void *)FieldEffect_FollowActor;
+                    t->follow = (void *)FieldEffect_FollowActor;
                     t->scriptId = (int)(ac);
                 }
             }
@@ -202,7 +202,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 Obj *o;
                 FieldObj_ApplySpawnParams(t);
                 o = C.obj;
-                t->fDC = (void *)FieldEffect_FollowObj;
+                t->follow = (void *)FieldEffect_FollowObj;
                 t->scriptId = (int)(o);
             }
             s->res = (int)t;
@@ -220,7 +220,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         if (t) {
             FieldObj_ApplySpawnParams(t);
             int *x = b;
-            t->fDC = (void *)func_0896D128;
+            t->follow = (void *)func_0896D128;
             t->scriptId = (int)(x);
         }
         s->res = (int)t;

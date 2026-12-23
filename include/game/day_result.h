@@ -11,9 +11,9 @@ typedef struct DayResult {
     void *mob;
     char pad4C[0x4];
     Surface surface;
-    int fA0;
-    int fA4;
-    int fA8;
+    int animFlags;
+    int activeState;
+    int nextState;
     int state;
     int step;
     char padB4[0x4];

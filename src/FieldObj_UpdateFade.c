@@ -2,4 +2,4 @@
 
 struct X { int f0; char p[0x140]; unsigned char f144; };
 
-void FieldObj_UpdateFade(struct FieldObj *o){ float lo, step, v; struct X *x; if (o->f1D4 <= 0 || o->f1D0 >= o->f1D4) return; lo = o->f1B0; step = (o->f1B4 - lo) / (float)o->f1D4; o->f1D0++; o->f1AC = lo + step * (float)o->f1D0; if (!((struct X **)o->f4C)) return; x = *((struct X **)o->f4C); if (!x) return; v = o->f1AC * 255.0f; x->f0 |= 0x40; x->f144 = (int)v; }
+void FieldObj_UpdateFade(struct FieldObj *o){ float lo, step, v; struct X *x; if (o->fadeFrames <= 0 || o->fadeFrame >= o->fadeFrames) return; lo = o->alphaFrom; step = (o->alphaTo - lo) / (float)o->fadeFrames; o->fadeFrame++; o->alpha = lo + step * (float)o->fadeFrame; if (!((struct X **)o->modelInstance)) return; x = *((struct X **)o->modelInstance); if (!x) return; v = o->alpha * 255.0f; x->f0 |= 0x40; x->f144 = (int)v; }

@@ -47,13 +47,13 @@ void Emitter_GetSpawnOffset(Emitter *n, Mat4A *out, Joint *j, float *val, Mat4A 
             break;
         case 0x15:
         case 0x16:
-            if (c->fF8)
+            if (c->skeleton)
                 Mat4_TransformDir(out, out, m);
             break;
         default:
-            if ((unsigned int)id >= 0x1A && (unsigned int)id < 0x402 && c->fF8) {
+            if ((unsigned int)id >= 0x1A && (unsigned int)id < 0x402 && c->skeleton) {
                 Mat4A t;
-                Bone_LoadRotation(&t, c->fF8, id - 0x1A);
+                Bone_LoadRotation(&t, c->skeleton, id - 0x1A);
                 Mat4_TransformDir(out, out, &t);
             }
             break;

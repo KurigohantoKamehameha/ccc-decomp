@@ -13,8 +13,8 @@ extern "C" int Atrac_Rewind(Atrac *o, int u, int id, int sample)
         BufInfo bi;
         sceAtracGetBufferInfoForResetting(id, sample, &bi);
         if (bi.minWriteByte) {
-            if (o->f38) n = MemFile_Read(o->f38, o->f3C, bi.writePos, bi.filePos, bi.writableByte);
-            else n = File_ReadAsync(o->f34, o->f0, bi.writePos, bi.filePos, bi.writableByte, 1);
+            if (o->memFile) n = MemFile_Read(o->memFile, o->memFileSize, bi.writePos, bi.filePos, bi.writableByte);
+            else n = File_ReadAsync(o->binder, o->name, bi.writePos, bi.filePos, bi.writableByte, 1);
             if (n < 0) return r;
         }
         r = sceAtracResetPlayPosition(id, sample, n, 0);

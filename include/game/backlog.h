@@ -10,13 +10,13 @@ typedef struct Backlog {
     char pad4C[0x4];
     char bar[0x90];
     void *log;
-    int fE4;
+    int step;
     int state;
     int fEC;
-    float fF0;
+    float lineHeight;
     float scroll;
     float scrollOffset;
-    float fFC;
+    float scrollMax;
 } Backlog;
 
 #endif

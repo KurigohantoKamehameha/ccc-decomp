@@ -8,7 +8,7 @@ void *LayoutRes_Get(int id, int mode)
     i = 0;
     r = g_LayoutRes;
     do {
-        if (r->id == id && r->fC != 0)
+        if (r->id == id && r->data != 0)
             break;
         i++;
         r++;
@@ -16,19 +16,19 @@ void *LayoutRes_Get(int id, int mode)
     if (i == 0x100)
         return 0;
     if (mode == 1)
-        return r->fC;
+        return r->data;
     {
         int j = 0;
-        if (j < r->f4) {
-            int *u = r->f8;
+        if (j < r->count) {
+            int *u = r->offsets;
             do {
                 if (*u == 0) {
                     *u = 1;
-                    return r->fC + j * 0xE0;
+                    return r->data + j * 0xE0;
                 }
                 j++;
                 u++;
-            } while (j < r->f4);
+            } while (j < r->count);
         }
     }
     return 0;

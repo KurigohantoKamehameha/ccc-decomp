@@ -12,19 +12,19 @@ typedef struct Mob { int f0; MobLayout *res; } Mob;
 
 void Mob_Draw(MobLayout *, float, float, int);
 void DungeonLog_Draw(DungeonHud *o) {
-    if ((g_GameState.f4 & 0x10) && o->f13A4) {
+    if ((g_GameState.f4 & 0x10) && o->lineVisible) {
         int i, n;
         Part *p;
         Mob_Draw(((Mob *)o->mob)->res, 0.0f, 0.0f, 0);
         p = ((Part *)((Mob *)o->mob)->res->parts);
         p[3].f04 = -1;
         p += 3;
-        n = o->f13A8 != -1 ? 1 : 2;
+        n = o->lineSpeaker != -1 ? 1 : 2;
         for (i = 0; i < n; i++) {
             int j = i;
-            if (o->f13B4 == 3) j = (o->f13B0 - i) & 1;
-            if (o->f13BC[j][0]) {
-                Text_Draw(p->f1D0, p->f1D4 + (float)(i * 17) + 8.0f, p->f98, p->fB4, 0xF, 0x16, (const char *)o->f13BC[j], 0, p->f184, p->f08, 0x200000, ((Mob *)o->mob)->res->layer, p->f10, 0, 0);
+            if (o->lineCount == 3) j = (o->lineIndex - i) & 1;
+            if (o->lines[j][0]) {
+                Text_Draw(p->f1D0, p->f1D4 + (float)(i * 17) + 8.0f, p->f98, p->fB4, 0xF, 0x16, (const char *)o->lines[j], 0, p->f184, p->f08, 0x200000, ((Mob *)o->mob)->res->layer, p->f10, 0, 0);
             }
         }
     }

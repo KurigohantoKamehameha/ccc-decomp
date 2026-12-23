@@ -1,4 +1,4 @@
 #include "game/effect_pack.h"
 
 extern "C" int EffectTexture_ClearCurrent();
-extern "C" int EffectPack_Clear(EffectPack* p0){ p0->id = 0; p0->f4 = 0; p0->textures = 0; p0->files = 0; p0->models = 0; p0->f14 = 0; p0->f1C = 0; p0->textureCount = 0; p0->fileCount = 0; p0->modelCount = 0; int r0 = EffectTexture_ClearCurrent(); return r0; }
+extern "C" int EffectPack_Clear(EffectPack* p0){ p0->id = 0; p0->f4 = 0; p0->textures = 0; p0->files = 0; p0->models = 0; p0->f14 = 0; p0->refCount = 0; p0->textureCount = 0; p0->fileCount = 0; p0->modelCount = 0; int r0 = EffectTexture_ClearCurrent(); return r0; }

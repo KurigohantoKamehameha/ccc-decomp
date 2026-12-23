@@ -28,9 +28,9 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
     Vec2A t, p, q;
     int part, text;
     void *act = Actor_FindByKind(0);
-    int first = s->chara - s->fF4;
-    if (s->fE8 != 0) {
-        int n = s->fE8 < 7 ? s->fE8 : 7;
+    int first = s->chara - s->skillCursor;
+    if (s->skillCount != 0) {
+        int n = s->skillCount < 7 ? s->skillCount : 7;
         part = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBAD4);
         if (part == -1) return;
         text = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB04);
@@ -64,7 +64,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
             } else {
                 col = (c.rgba[3] << 24) | 0xF0F0F0;
                 col2 = c.word;
-                if (i == s->fF4) col = (c.rgba[3] << 24) | 0x48300D;
+                if (i == s->skillCursor) col = (c.rgba[3] << 24) | 0x48300D;
             }
             DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 0.0f, dy, 15, text, ChaData_Text0(id), col, 16);
             func_088942EC(&p, cost, 1, 1, col, 1, 15);

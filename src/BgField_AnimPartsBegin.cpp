@@ -1,3 +1,3 @@
 #include "game/bg_field.h"
 
-extern "C" int BgField_AnimPartsBegin(BgField* p0){ if (((p0->f160 - p0->f15C) / 0x260) != 0) { return p0->f15C; } return 0; }
+extern "C" int BgField_AnimPartsBegin(BgField* p0){ if (((p0->animPartListEnd - p0->animPartList) / 0x260) != 0) { return p0->animPartList; } return 0; }

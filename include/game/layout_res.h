@@ -5,9 +5,9 @@
 
 typedef struct LayoutResEntry {
     int id;
-    int f4;
-    int f8;
-    int fC;
+    int count;
+    int offsets;
+    int data;
     int f10;
     int f14;
 } LayoutResEntry;

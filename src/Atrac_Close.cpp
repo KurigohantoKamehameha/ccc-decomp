@@ -9,9 +9,9 @@ extern int D_08ADFB88[1];
 int sceAtracReleaseAtracID(int);
 void Atrac_CloseFile(Atrac *);
 void Atrac_Close(Atrac *a) {
-    if (a->f14 >= 0) {
-        sceAtracReleaseAtracID(a->f14);
-        a->f14 = -1;
+    if (a->atracId >= 0) {
+        sceAtracReleaseAtracID(a->atracId);
+        a->atracId = -1;
     }
     if (a->f10 >= 0) {
         a->f10 = -1;

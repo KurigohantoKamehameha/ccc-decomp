@@ -6,12 +6,12 @@
 typedef struct Select {
     char pad0[0x44];
     void *vtable;
-    int f48;
+    int step;
     void *mob;
-    char f50[96];
-    int fB0;
+    char indicator[96];
+    int targetRow;
     int row;
-    int fB8;
+    int previousRow;
 } Select;
 
 #endif

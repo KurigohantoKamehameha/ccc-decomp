@@ -13,7 +13,7 @@ extern "C" int EffectTrackPool_New(int a, int b)
     a = ha.v;
     if (e) {
         EffectTrack_Setup(e, a, b);
-        return e->f48;
+        return e->id;
     }
     return -1;
 }

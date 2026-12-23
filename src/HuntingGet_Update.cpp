@@ -15,11 +15,11 @@ extern "C" void HuntingGet_PlaySe(HuntingGet *);
 
 extern "C" void HuntingGet_Update(HuntingGet *a)
 {
-    switch (a->f54) {
+    switch (a->phase) {
     case 0:
         if (Pak_PendingCount()) return;
         Hunting_LoadAssets2(a);
-        a->f54 = 10;
+        a->phase = 10;
     case 10:
         switch (a->step) {
         case 10:
@@ -42,7 +42,7 @@ extern "C" void HuntingGet_Update(HuntingGet *a)
         case 13:
             if (((Mob *)a->mob)->flags & 2) {
                 a->done = 1;
-                a->f54 = 20;
+                a->phase = 20;
                 return;
             }
             break;

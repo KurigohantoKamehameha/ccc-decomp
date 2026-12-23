@@ -21,7 +21,7 @@ void DayResult_UpdateAnimation(DayResult *o)
     case 20:
         if (((Mob *)o->mob)->flags & 2) {
             if (func_08805944() == -1) {
-                o->fA0 |= 2;
+                o->animFlags |= 2;
                 Task_SetEnabled(o, 0);
                 o->state = 21;
             } else {

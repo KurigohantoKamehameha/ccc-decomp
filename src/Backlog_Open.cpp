@@ -63,8 +63,8 @@ extern "C" void Backlog_Open(Backlog *s) {
     Field_SetFlag(0x80);
     g_GameState = 1;
     EffectSystem_SetPaused(1);
-    s->fE4 = 10;
-    s->fFC = 0.0f;
+    s->step = 10;
+    s->scrollMax = 0.0f;
     Log *log = ((Log *)s->log);
     const char **lines = log->lines;
     int idx, cnt;
@@ -91,23 +91,23 @@ extern "C" void Backlog_Open(Backlog *s) {
             int len;
             len = Text_Parse(*p, -1, -1, -1, -1, 0, &lc, 0, 0, &len, 10);
             Text_Expand(*p, TextBuf_Reserve(len + 1), len + 1);
-            s->fFC += lc;
+            s->scrollMax += lc;
         } else {
-            s->fFC += 1.0f;
+            s->scrollMax += 1.0f;
         }
     }
     float u = 0.0f, h, z;
-    float t = s->fFC;
+    float t = s->scrollMax;
     if (t <= 9.0f) {
         z = 0.0f;
         u = z + 1.0f;
-        s->fFC = z;
+        s->scrollMax = z;
         h = t;
         h *= 24.0f;
     } else {
         z = t - 9.0f;
         u = z + 1.0f;
-        s->fFC = z;
+        s->scrollMax = z;
         h = 9.0f;
         h *= 24.0f;
     }
@@ -119,11 +119,11 @@ extern "C" void Backlog_Open(Backlog *s) {
     func_0889CDDC(s->bar, 0xD);
     func_0889CD2C(s->bar, pp);
     func_0889CCB0(s->bar);
-    s->fFC *= 24.0f;
+    s->scrollMax *= 24.0f;
     s->scroll = h;
-    s->fF0 = 16.0f;
+    s->lineHeight = 16.0f;
     s->scrollOffset = 0.0f;
-    if (s->fFC <= 9.0f) {
+    if (s->scrollMax <= 9.0f) {
         ((Lo *)s->mob)->lay->res->f780 |= 4;
     } else {
         ((Lo *)s->mob)->lay->res->f780 &= ~4;

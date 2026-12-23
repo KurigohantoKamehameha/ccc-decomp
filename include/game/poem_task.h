@@ -7,7 +7,7 @@
 
 typedef struct PoemTask {
     char pad0[0x10];
-    int f10;
+    int phase;
     char pad14[0x30];
     void *vtable;
     char f48[8];
@@ -15,10 +15,10 @@ typedef struct PoemTask {
     char state[0x10];
     int step;
     char padC4[0x8];
-    unsigned char fCC;
-    unsigned char fCD;
+    unsigned char done;
+    unsigned char effect;
     char padCE[0x2];
-    int fD0;
+    int effectPack;
     char padD4[0xC];
 } PoemTask;
 

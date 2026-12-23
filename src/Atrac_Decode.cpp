@@ -33,7 +33,7 @@ int Atrac_Decode(int size, Atrac *s) {
         sceKernelExitDeleteThread(0);
         return -1;
     }
-    { int *pr = &remain; *pr = 0; sceAtracGetRemainFrame(s->f14, pr); }
+    { int *pr = &remain; *pr = 0; sceAtracGetRemainFrame(s->atracId, pr); }
     half = Half(remain);
     if (half < 1) half = 1;
     buf = (int *)((D_08A29A78[ch] + 0x3C) & ~0x3F);
@@ -43,7 +43,7 @@ int Atrac_Decode(int size, Atrac *s) {
     on = 1;
     do {
         int avail;
-        if (sceAtracDecodeData(s->f14, buf + wr, &n, &end, &remain) < 0) sceAtracGetInternalErrorInfo(s->f14, &err);
+        if (sceAtracDecodeData(s->atracId, buf + wr, &n, &end, &remain) < 0) sceAtracGetInternalErrorInfo(s->atracId, &err);
         gain = D_08ADFB74[ch] * 256.0f * (1.0f / 32768.0f);
         wr = (int)((unsigned int)wr + n); avail = wr - rd;
         if (avail >= 0x800) {
@@ -60,7 +60,7 @@ int Atrac_Decode(int size, Atrac *s) {
         if (D_08ADFB72[ch]) { vol = 0; end = on; }
         sceKernelDelayThread(10000);
     } while (!end);
-    sceAtracGetNextDecodePosition(s->f14, &D_08ADFB7C[ch]);
+    sceAtracGetNextDecodePosition(s->atracId, &D_08ADFB7C[ch]);
     if (vol && rd < wr) {
         int v, left = wr - rd; left = 0x800 - left; memset(buf + wr, 0, left * 4);
         func_08999EF8(s->channel, 0x800);

@@ -17,14 +17,14 @@ int sceKernelExitThread(int);
 int MovieAudio_ThreadMain(unsigned int argc, X **argp)
 {
     MovieAudio *c = (*argp)->c;
-    MovieSync_WaitAudioStart(c->f20);
-    MovieSync_WaitVblank(c->f20);
+    MovieSync_WaitAudioStart(c->sync);
+    MovieSync_WaitVblank(c->sync);
     for (;;) {
         if (MovieAudio_IsEnd(c) && !MovieAudio_GetCount(c)) break;
         if (MovieAudio_GetCount(c) > 0) {
             MovieAudio_OutputCurrent(c);
             sceKernelWaitSema(c->sema, 1, 0);
-            c->f14--;
+            c->filledCount--;
             sceKernelSignalSema(c->sema, 1);
             D_08AEFDC0++;
         } else {
@@ -33,7 +33,7 @@ int MovieAudio_ThreadMain(unsigned int argc, X **argp)
         }
     }
     while (func_0899A090(0)) sceKernelDelayThread(1000);
-    MovieSync_SetFlag(c->f20, 0x80);
+    MovieSync_SetFlag(c->sync, 0x80);
     sceKernelExitThread(0);
     return 0;
 }

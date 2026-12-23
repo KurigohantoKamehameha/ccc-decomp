@@ -1,3 +1,3 @@
 #include "game/dungeon_hud.h"
 
-extern "C" void DungeonLog_Clear(DungeonHud* p0){ p0->f1390 = 0; p0->f1394 = 0; p0->f13A4 = 0; p0->f1398 = 0; p0->f13A8 = 0; p0->f13B0 = 0; p0->f13B4 = 0; p0->f139C = -1; p0->f13A0 = -1; }
+extern "C" void DungeonLog_Clear(DungeonHud* p0){ p0->logWrite = 0; p0->f1394 = 0; p0->lineVisible = 0; p0->logCount = 0; p0->lineSpeaker = 0; p0->lineIndex = 0; p0->lineCount = 0; p0->lineTime = -1; p0->lineTimer = -1; }

@@ -1,3 +1,3 @@
 #include "game/bg_field.h"
 
-extern "C" void BgField_SetTrapLeaveSub(BgField* s, int x){ s->f1B8 = x; }
+extern "C" void BgField_SetTrapLeaveSub(BgField* s, int x){ s->trapLeaveSub = x; }

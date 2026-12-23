@@ -22,7 +22,7 @@ void MyRoom_DrawPage5(struct MyRoom *);
 }
 void MyRoom_DrawPage5(struct MyRoom *s) {
     int i;
-    int *p124 = &s->f124[0];
+    int *p124 = &s->param[0];
     for (i = 0; i < 3; i++) {
         void *txt = Chunk_Find((int *)(s->file), i + 0x50);
         if (txt) {

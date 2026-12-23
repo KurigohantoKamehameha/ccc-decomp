@@ -51,5 +51,5 @@ void BgField_UpdateDungeonModels(BgField *s)
         }
         Model_Update(&((E *)s->models)[i].sub);
     }
-    if (!g_GameState.f0) s->fEC += s->fF0;
+    if (!g_GameState.f0) s->dungeonAnimTime += s->dungeonAnimStep;
 }

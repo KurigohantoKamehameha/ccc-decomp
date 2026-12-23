@@ -13,8 +13,8 @@ typedef struct Event {
     char pad8[0x7C];
     unsigned char skipSubs;
     char pad85[0x3];
-    int f88[20];
-    int fD8;
+    int hiddenActors[20];
+    int hiddenActorCount;
     unsigned char fDC;
     char padDD[0x3];
     Script script;

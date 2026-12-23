@@ -17,10 +17,10 @@ void MyRoom_DrawPage7(struct MyRoom *);
 }
 void MyRoom_DrawPage7(struct MyRoom *s) {
     int i;
-    int *p124 = &s->f124[0];
+    int *p124 = &s->param[0];
     struct MyRoomItem *it = s->maleItems;
     for (i = 0; i < s->maleItemCount; i++, it++) {
-        void *txt = Chunk_Find((int *)(s->file), it->f10);
+        void *txt = Chunk_Find((int *)(s->file), it->textId);
         const char *name = it->name;
         if (txt && name) {
             Vec2Zero pos;
@@ -28,7 +28,7 @@ void MyRoom_DrawPage7(struct MyRoom *s) {
             Layout_GetPartPos(((char *)&s->background), Layout_FindPart(((char *)&s->background), (int)(name)), &pos);
             pos.y += D_08B64F60.y * 0.5f;
             col = Layout_GetPartColorNamed(((char *)&s->background), name);
-            if (MyRoom_IsPlayerItem(s, it->f1C)) {
+            if (MyRoom_IsPlayerItem(s, it->costumeId)) {
                 col.c.r = 0x96;
                 col.c.g = 0x96;
                 col.c.b = 0x96;
@@ -36,7 +36,7 @@ void MyRoom_DrawPage7(struct MyRoom *s) {
                 col.c.r = 0xD;
                 col.c.g = 0x30;
                 col.c.b = 0x48;
-                MyRoom_HighlightPart(s, it->f4, false);
+                MyRoom_HighlightPart(s, it->part, false);
             }
             if (!MyRoom_HasOtherCostume(s) && i == s->maleItemCount - 1) {
                 col.c.r = 0x96;
@@ -44,7 +44,7 @@ void MyRoom_DrawPage7(struct MyRoom *s) {
                 col.c.b = 0x96;
             }
             if (*p124 == i) {
-                void *txt2 = Chunk_Find((int *)(s->file), it->f14);
+                void *txt2 = Chunk_Find((int *)(s->file), it->helpTextId);
                 if (txt2) {
                     Vec2Zero pos2;
                     ColorValue col2;

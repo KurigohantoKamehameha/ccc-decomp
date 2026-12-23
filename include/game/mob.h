@@ -36,7 +36,7 @@ typedef struct Mob {
     int extraFrames;
     char pad34[0xC];
     Mat4 matrix;
-    int f80[16];
+    int color[16];
     void *f0C0;
     char padC4[0xC];
 } Mob;

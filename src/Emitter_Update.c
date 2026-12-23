@@ -18,7 +18,7 @@ void Emitter_Update(O *o, float dt)
             x = EffectContext_GetEffect();
             EffectTime_SetStep(dt);
             EffectTime_SetKind(o->fA8);
-            EffectTime_SetTag(x->fD4);
+            EffectTime_SetTag(x->tag);
             if (o->fDA >= 0 || (o->fD4 & 2) || (o->fD4 & 1) || o->t < o->lim || !(o->fD5 & 0x20)) {
                 Emitter_UpdateSpawn(o);
                 Emitter_UpdateParticles(o);

@@ -10,8 +10,8 @@ typedef struct EffectPack {
     void *files;
     void *models;
     int f14;
-    int f18;
-    unsigned short f1C;
+    int flags;
+    unsigned short refCount;
     unsigned char textureCount;
     unsigned char fileCount;
     unsigned char modelCount;

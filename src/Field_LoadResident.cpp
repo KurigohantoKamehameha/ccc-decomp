@@ -92,7 +92,7 @@ extern "C" void Field_LoadResident(void) {
     BgField *f = BgField_Get();
     if (!f) return;
     char path[0x100];
-    int kind = f->f1AC;
+    int kind = f->residentKind;
     memset(path, 0, 0xFF);
     if (kind == 1) {
         sprintf(path, D_08A20288);

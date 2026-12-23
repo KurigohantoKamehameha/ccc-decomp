@@ -28,7 +28,7 @@ int FieldEffect_MoveParticles(Mdl *mdl) {
     for (int i = 0; i < 32; i++) {
         EffectTrack *g = EffectTrackPool_Get(mdl->ids[i]);
         if (!g) continue;
-        for (int j = 0; j < g->f4B; j++) {
+        for (int j = 0; j < g->emitterCount; j++) {
             Emitter *o = EmitterPool_Get(g->emitterIds[j]);
             if (!o) continue;
             for (Node *q = ParticleList_First(((char *)&o->particles)); q; q = ParticleList_Next(((char *)&o->particles))) {

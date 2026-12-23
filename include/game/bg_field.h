@@ -25,7 +25,7 @@ typedef struct BgField {
     float fogNear;
     float fogFar;
     char pad98[0x8];
-    char fA0[4];
+    char light[4];
     int fA4;
     char padA8[0x8];
     Vec3 fB0;
@@ -34,10 +34,10 @@ typedef struct BgField {
     char padCC[0x4];
     int fD0;
     char padD4[0xC];
-    char fE0[4];
+    char wave[4];
     char padE4[0x8];
-    int fEC;
-    int fF0;
+    int dungeonAnimTime;
+    int dungeonAnimStep;
     char padF4[0x10];
     Vec3 f104;
     BgFieldPalette palettes[5];
@@ -47,11 +47,11 @@ typedef struct BgField {
     void *animPartsBegin;
     void *animPartsEnd;
     char pad14C[0x4];
-    int f150;
-    int f154;
+    int partList;
+    int partListEnd;
     char pad158[0x4];
-    int f15C;
-    int f160;
+    int animPartList;
+    int animPartListEnd;
     char pad164[0x10];
     int paletteFrom;
     int paletteTo;
@@ -66,13 +66,13 @@ typedef struct BgField {
     char pad198[0x4];
     int f19C;
     char pad1A0[0x4];
-    int f1A4;
-    int f1A8;
-    int f1AC;
+    int dungeonLevel;
+    int fieldLevel;
+    int residentKind;
     char pad1B0[0x4];
-    int f1B4;
-    int f1B8;
-    void * f1BC;
+    int trapEnterSub;
+    int trapLeaveSub;
+    void * scriptCode;
     char pad1C0[0x4];
 } BgField;
 

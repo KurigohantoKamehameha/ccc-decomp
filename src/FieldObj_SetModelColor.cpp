@@ -3,4 +3,4 @@
 struct FU { unsigned f; char pad[0x1DC]; int v; };
 struct FT { struct FU *u; };
 
-extern "C" void FieldObj_SetModelColor(struct FieldObj *s, int v){ struct FT *t = ((struct FT *)s->f4C); if (t) { struct FU *u = t->u; if (u) { u->v = v; u->f |= 0x80; } } }
+extern "C" void FieldObj_SetModelColor(struct FieldObj *s, int v){ struct FT *t = ((struct FT *)s->modelInstance); if (t) { struct FU *u = t->u; if (u) { u->v = v; u->f |= 0x80; } } }

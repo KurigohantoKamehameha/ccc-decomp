@@ -22,7 +22,7 @@ extern int sceKernelExitThread(int);
 int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv)
 {
     MovieTime *a = *argv;
-    MovieVideo *s = a->f0;
+    MovieVideo *s = a->video;
     MovieSync_WaitVideoStart(s->thread);
     func_089967BC(1);
     for (;;) {

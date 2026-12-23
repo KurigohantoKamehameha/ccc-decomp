@@ -28,7 +28,7 @@ void Binder_Init(void)
     }
     Heap_FreeOrFail(Heap_Get(3), work);
     size = need;
-    b->f4 = Heap_NewOrFail(Heap_Get(6), size, 3, 0x10, D_089BE5E8, 0xC7);
-    b->f8 = size;
+    b->work = Heap_NewOrFail(Heap_Get(6), size, 3, 0x10, D_089BE5E8, 0xC7);
+    b->workSize = size;
     func_0896F974(b, size);
 }

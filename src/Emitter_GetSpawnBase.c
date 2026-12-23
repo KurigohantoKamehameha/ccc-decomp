@@ -71,18 +71,18 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
             } }
         break;
         case 21:
-        if (g->fF8 && !(o->flags2 & 6)) {
+        if (g->skeleton && !(o->flags2 & 6)) {
             Vec3 t;
-            Model_GetPosition(g->fF8, &t);
+            Model_GetPosition(g->skeleton, &t);
             Vfpu_Vec3Add(out, &t, src);
         } else {
             *out = *src;
         }
         break;
         case 22:
-        if (g->fF8 && !(o->flags2 & 6)) {
+        if (g->skeleton && !(o->flags2 & 6)) {
             Vec3 t;
-            Model_GetPosition(g->fF8, &t);
+            Model_GetPosition(g->skeleton, &t);
             out->x = src->x + t.x;
             out->y = src->y;
             out->z = src->z + t.z;
@@ -92,9 +92,9 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
         break;
         default:
         if (m >= 0x1A && m < 0x402) {
-            if (BoneRef_IsValid(g->fF8) && !(o->flags2 & 6)) {
+            if (BoneRef_IsValid(g->skeleton) && !(o->flags2 & 6)) {
                 Vec3 t;
-                Bone_LoadPositionOrZero(&t, g->fF8, m - 0x1A);
+                Bone_LoadPositionOrZero(&t, g->skeleton, m - 0x1A);
                 Vfpu_Vec3Add(out, &t, src);
             } else {
                 *out = *src;

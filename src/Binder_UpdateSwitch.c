@@ -11,7 +11,7 @@ void func_08973B44(void *, int *);
 void Binder_UpdateSwitch(void) {
     struct Binder *s = Binder_Get();
     if (!s->switching) return;
-    switch (s->f1C) {
+    switch (s->switchState) {
     case 0:
         break;
     case 1:
@@ -21,33 +21,33 @@ void Binder_UpdateSwitch(void) {
             else r = Install_OpenSavedDns();
             if (r == 0) {
                 s->f28 = 0;
-                s->f1C = 3;
+                s->switchState = 3;
             }
         }
         break;
     case 2:
-        if (s->switching != 2) func_08970EB4(s->fC, 2);
-        else func_08970BF0(s->fC);
+        if (s->switching != 2) func_08970EB4(s->bindId, 2);
+        else func_08970BF0(s->bindId);
         s->f28 = 0;
-        s->f1C = 3;
+        s->switchState = 3;
         break;
     case 3:
-        if (s->f14 == 0) {
+        if (s->bindState == 0) {
             int st;
-            func_089717E4(s->fC, &st);
+            func_089717E4(s->bindId, &st);
             if (st == 2) {
                 if (s->switching == 1) {
-                    s->f14 = 1;
+                    s->bindState = 1;
                 } else if (s->switching == 2) {
                     int tmp;
-                    func_08973B44(s->fC, &tmp);
-                    s->f14 = 2;
-                    s->f1C = 0;
+                    func_08973B44(s->bindId, &tmp);
+                    s->bindState = 2;
+                    s->switchState = 0;
                 }
                 s->switching = 0;
-                s->f20 = 1;
+                s->usesSaved = 1;
             } else if (st == 6) {
-                s->f1C = !s->f20 ? 1 : 2;
+                s->switchState = !s->usesSaved ? 1 : 2;
             }
         }
         break;

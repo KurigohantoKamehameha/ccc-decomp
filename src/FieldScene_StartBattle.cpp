@@ -80,7 +80,7 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
         a0->f178[0] = a1->f934->f1B90;
         a0->f1A8[0] = a1->f934->fA9C;
         a0->f1B8[0] = a1->f934->fAA0;
-        a0->f168[0] = a1->f934->f14;
+        a0->enemyIds[0] = a1->f934->f14;
     }
     if (a2->f934) {
         a0->f1DC[1] = a2->f934->f1B8C;
@@ -98,10 +98,10 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
             int m = a2->f1B8C;
             a0->f178[1] = r;
             a0->f1DC[1] = m;
-            a0->f168[1] = a2->f1BC4;
+            a0->enemyIds[1] = a2->f1BC4;
         } else {
             a0->f178[1] = a2->f1B90;
-            a0->f168[1] = a2->f14;
+            a0->enemyIds[1] = a2->f14;
         }
     }
     if (a1->f930) {
@@ -144,7 +144,7 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
     }
     a0->f160 = -1;
     a0->f64 = func_088337EC(a2->f1B90, a2->f14);
-    a0->f68 = a2->f0C;
+    a0->enemyKind = a2->f0C;
     if (a1->f0C == 0 || a1->f0C == 1) {
         g_Save.f78++;
         g_Save.f78 = g_Save.f78 > 999999 ? 999999 : g_Save.f78;

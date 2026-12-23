@@ -7,27 +7,27 @@ extern int func_08806AF4(int);
 int DungeonLog_Pop(DungeonHud *m)
 {
     int i;
-    if (!m->f1398)
+    if (!m->logCount)
         return 0;
-    i = (m->f1390 - m->f1398) & 31;
-    if (m->f1290[i] == -3 && func_08805724())
+    i = (m->logWrite - m->logCount) & 31;
+    if (m->logTimes[i] == -3 && func_08805724())
         return 0;
-    if (m->f1190[i] == -1) {
-        strcpy(m->f13BC[m->f13B0], m->f170[i]);
-        m->f13B0 = (m->f13B0 + 1) & 1;
-        m->f13B4++;
-        m->f13B4 = m->f13B4 < 4 ? m->f13B4 : 3;
+    if (m->logSpeakers[i] == -1) {
+        strcpy(m->lines[m->lineIndex], m->logText[i]);
+        m->lineIndex = (m->lineIndex + 1) & 1;
+        m->lineCount++;
+        m->lineCount = m->lineCount < 4 ? m->lineCount : 3;
     } else {
-        m->f13B0 = 0;
-        m->f13B4 = 1;
-        strcpy(m->f13BC[0], m->f170[i]);
+        m->lineIndex = 0;
+        m->lineCount = 1;
+        strcpy(m->lines[0], m->logText[i]);
     }
-    m->f13A8 = m->f1190[i];
-    m->f13AC = m->f1210[i];
-    DungeonLog_SetCharaFace(m, m->f13A8, m->f13AC);
-    m->f139C = m->f1290[i];
-    m->f13A0 = -1;
-    m->f13B8 = func_08806AF4(m->f1310[i]);
-    m->f1398--;
+    m->lineSpeaker = m->logSpeakers[i];
+    m->lineFace = m->logFaces[i];
+    DungeonLog_SetCharaFace(m, m->lineSpeaker, m->lineFace);
+    m->lineTime = m->logTimes[i];
+    m->lineTimer = -1;
+    m->lineVoice = func_08806AF4(m->logVoices[i]);
+    m->logCount--;
     return 1;
 }
