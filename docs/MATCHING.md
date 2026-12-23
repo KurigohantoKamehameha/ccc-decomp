@@ -836,6 +836,11 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   the whole object (`((float *)m)[4 + i]`) keeps its loads behind those stores, while a named field lets SNC hoist them.
 - A clamp whose low case sits after the high case (`bc1t` to a block with `mov.s f13,zero`) is
   `v >= lo ? (v <= hi ? v : hi) : lo`; with `v < lo` first the branch is `bc1f`.
+- **Prototypes that return a value change the scheduling even when the result is ignored.** Each call to a non-void
+  function adds an unused result to the register pressure of its block, and after about eleven such calls in one block
+  SNC stops reordering before register allocation: the rest of the block keeps source order. Code that looks like
+  `-O2` at the start of a long call sequence and like `-O1` later means the callees return something (the matrix and
+  vector helpers return their destination pointer: func_08950F28, func_08952624).
 
 ## Near misses
 To share one or work on it in a browser: `python3 tools/decompme.py FUNC best_source.c` and paste the two
