@@ -1253,3 +1253,19 @@ difference between the compilers. **Rebuild cc1 (tools/gcc33/build.sh) after pul
   argument the draft leaves out. Compare the prototype with the other calls through the same pointer.
 - func_0898C344 is SNC, not GCC (its neighbours are the libc files). It reads an uninitialised local: SNC uses `$zero`
   for it, which gives `b` over the dead branch and `lw v0, 4(zero)`. Check the compiler of the neighbours first.
+
+## Session 47: the 64-bit divisions, and a second timing fix in the PSP GCC build
+
+**Rebuild cc1 after pulling.** `tools/gcc33/build.sh` does not re-apply a changed patch to an existing `~/g33/gcc`: undo the old
+patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one), or start from an empty folder.
+
+- `__divdi3`, `__udivdi3` and `__umoddi3` are GCC 3.3.3's own `libgcc2.c` (`__udivmoddi4`, GPL-2.0-or-later with the libgcc exception).
+  libgcc's makefile builds the division functions with `-fexceptions -fnon-call-exceptions`; that keeps a repeated `divu` whose
+  result is not used, because it can trap. A dead division in the target means this flag.
+- They live in `src/vfpu/` because GCC's source takes the 32x32 to 64 bit product with a `multu` asm macro. Plain C is 5 to 15
+  instructions off.
+- Two changes to the build: the pass after reload no longer deletes a repeated division when `-fnon-call-exceptions` is on, and a
+  division keeps the divide unit busy for 36 cycles, not 3 (read from Sony's own `-fsched-verbose=5 -dS` dump). All other library
+  matches stay.
+- Sony's shipped compilers cannot make `__umoddi3`: the game's libgcc has `xori v0, v0, 0` before `movn`, which their later version
+  drops. Our build keeps it, as long as `-fpsp-simplify` is off.

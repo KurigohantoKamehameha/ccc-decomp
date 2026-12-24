@@ -286,7 +286,7 @@ index 0de8bbf..5b0cb0f 100644
  /* If defined, modifies the length assigned to instruction INSN as a
     function of the context in which it is used.  LENGTH is an lvalue
 diff --git a/gcc/config/mips/mips.md b/gcc/config/mips/mips.md
-index f90722e..8da1fd3 100644
+index f90722e..4c9d920 100644
 --- a/gcc/config/mips/mips.md
 +++ b/gcc/config/mips/mips.md
 @@ -47,7 +47,9 @@
@@ -647,7 +647,7 @@ index f90722e..8da1fd3 100644
 +(define_function_unit "memory" 1 0 (eq_attr "type" "store") 3 3)
 +(define_function_unit "memory" 1 0 (eq_attr "type" "xfer") 3 0)
 +(define_function_unit "imuldiv" 1 0 (eq_attr "type" "imul,imulhi,imadd") 5 5)
-+(define_function_unit "imuldiv" 1 0 (eq_attr "type" "idiv") 36 3)
++(define_function_unit "imuldiv" 1 0 (eq_attr "type" "idiv") 36 36)
 +(define_function_unit "imuldiv" 1 0 (eq_attr "type" "hilo") 1 0)
 +(define_function_unit "faddmul" 1 0 (eq_attr "type" "fadd,fmul,fmadd,fabs,fneg,fcvt,fcmp") 4 0)
 +(define_function_unit "faddmul" 1 0 (eq_attr "type" "fdiv,fsqrt,frsqrt") 30 28)
@@ -1098,6 +1098,21 @@ index 9b7dfd6..cb56fdc 100644
  
  	  if (rtl_dump_file)
  	    fprintf (rtl_dump_file, ", renamed as %s\n", reg_names[best_new_reg]);
+diff --git a/gcc/reload1.c b/gcc/reload1.c
+index 9624e16..45b2866 100644
+--- a/gcc/reload1.c
++++ b/gcc/reload1.c
+@@ -8094,7 +8094,9 @@ reload_cse_simplify (insn, testreg)
+ 	    break;
+ 	}
+ 
+-      if (i < 0)
++      /* PSP: a repeated division can trap, so -fnon-call-exceptions keeps it
++	 (Sony's libgcc has the dead divu).  */
++      if (i < 0 && ! (flag_non_call_exceptions && may_trap_p (body)))
+ 	{
+ 	  delete_insn_and_edges (insn);
+ 	  /* We're done with this insn.  */
 diff --git a/gcc/sched-deps.c b/gcc/sched-deps.c
 index e261608..b388a0e 100644
 --- a/gcc/sched-deps.c
