@@ -1,7 +1,7 @@
 #include "game/cha_data_funcs.h"
+#include "game/cha_data_globals.h"
 
 extern "C" {
-extern char *g_ChaDataText;
 
 char *ChaData_Text0(int index)
 {

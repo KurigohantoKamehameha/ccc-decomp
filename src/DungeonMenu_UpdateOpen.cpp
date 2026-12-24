@@ -10,9 +10,8 @@ extern "C" {
 #include "game/shop_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/layout_funcs.h"
-
-extern DungeonMenu *g_DungeonMenu;
-extern void *g_Sound;
+#include "game/dungeon_menu_globals.h"
+#include "game/sound_globals.h"
 
 inline bool Hit(int i)
 {

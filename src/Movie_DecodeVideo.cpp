@@ -2,6 +2,7 @@
 #include "game/movie_funcs.h"
 #include "game/movie_time_funcs.h"
 #include "game/movie_video_funcs.h"
+#include "game/movie_globals.h"
 
 extern "C" {
 typedef struct Au {
@@ -22,7 +23,6 @@ typedef struct Detail {
     int f10[12];
 } Detail;
 
-extern int g_MovieDecodeTarget;
 int sceMpegGetAvcAu(void *mpeg, void *a, Au *au, int *attr);
 int sceMpegAvcDecodeYCbCr(void *mpeg, Au *au, int *buf, int *init);
 int sceMpegAvcDecodeDetail(void *mpeg, Detail *d);

@@ -5,10 +5,10 @@
 #include "game/battle_hud_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 extern int D_08A286AC;
-extern void *g_Sound;
 }
 
 inline void Play(int id, bool ch)

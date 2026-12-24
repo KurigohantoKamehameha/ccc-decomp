@@ -1,16 +1,9 @@
 #include "game/bust_tex_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/path_funcs.h"
+#include "game/bust_tex_globals.h"
 
 extern "C" {
-typedef struct Entry
-{
-    int f0;
-    const char *name;
-    int id;
-} Entry;
-
-extern const Entry g_BustNames[1];
 
 int BustTex_FindVariantByPath(const char *name)
 {
@@ -21,12 +14,12 @@ int BustTex_FindVariantByPath(const char *name)
     Path_StripExt(name, buf);
     Path_GetFileName(buf, buf);
     i = 0;
-    const Entry *entry = g_BustNames;
+    const BustName *entry = g_BustNames;
     do {
         int different = strcmp(buf, entry->name);
         ++i;
         if (!different) {
-            result = entry->id;
+            result = entry->x;
             break;
         }
         ++entry;

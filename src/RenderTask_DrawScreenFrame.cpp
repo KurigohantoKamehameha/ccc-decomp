@@ -3,9 +3,9 @@
 #include "game/mob_layout.h"
 #include "game/render_task_funcs.h"
 #include "game/skill_icon_funcs.h"
+#include "game/dialog_globals.h"
 
 extern "C" {
-extern int g_DialogWindowLayer;
 extern void Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
 
 int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)

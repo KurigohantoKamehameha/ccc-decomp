@@ -4,11 +4,11 @@
 #include "game/part_id.h"
 #include "game/layout_funcs.h"
 #include "game/osioki_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
 extern const char s_os_hp_00[1], s_sg_bg[1], s_bg_00[1];
 extern const ScreenStateFunc Osioki_UpdateMain_method;
-extern const char *g_LayoutHidden;
 
 void Osioki_UpdateOpen(Osioki *osioki)
 {

@@ -7,6 +7,7 @@
 #include "game/install_notice_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/system_dialog_funcs.h"
+#include "game/system_dialog_globals.h"
 
 extern "C" {
 typedef struct P {
@@ -25,7 +26,6 @@ typedef struct C {
     int p[3];
 } C;
 
-extern SystemDialog *g_SystemDialog;
 extern char D_089BE620[], D_089BE61C[];
 void MsgDialogTask_Request(void *, P *);
 

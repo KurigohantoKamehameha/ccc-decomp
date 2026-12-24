@@ -1,9 +1,7 @@
 #include "game/field_screen_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/screen_filter_funcs.h"
-
-extern "C" char g_SavedScreenFilter[];
-extern "C" char g_SavedFieldState[];
+#include "game/field_screen_globals.h"
 
 void FieldScreen_ResetState(void)
 {

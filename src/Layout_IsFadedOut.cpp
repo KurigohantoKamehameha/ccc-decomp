@@ -1,6 +1,5 @@
 #include "game/layout_funcs.h"
-
-extern "C" unsigned int g_LayoutFadedOut;
+#include "game/layout_globals.h"
 
 extern "C" int Layout_IsFadedOut(Layout *layout)
 {

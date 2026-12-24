@@ -1,5 +1,7 @@
 #include "game/equip_funcs.h"
 #include "game/item_funcs.h"
+#include "game/equip_globals.h"
+#include "game/item_param.h"
 
 extern "C" {
 typedef struct EquipEnt {
@@ -7,11 +9,6 @@ typedef struct EquipEnt {
     int id;
     char p[0xB8 - 8];
 } EquipEnt;
-
-typedef struct EquipTbl {
-    int n;
-    EquipEnt *e;
-} EquipTbl;
 
 typedef struct Inv {
     unsigned int flags;
@@ -23,13 +20,12 @@ typedef struct Save {
     Inv inv[1];
 } Save;
 
-extern EquipTbl *g_EquipTable;
 extern Save g_Save;
 
 int Equip_CountOwned(void)
 {
     int base = Item_Count();
-    int end = base + g_EquipTable->n;
+    int end = base + g_EquipTable->count;
     int k = 0;
     int i;
     for (i = base; i < end; i++) {

@@ -18,6 +18,8 @@
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/model_funcs.h"
+#include "game/camera_globals.h"
+#include "game/sound_globals.h"
 
 struct A {
     char p0[0x14];
@@ -30,11 +32,6 @@ struct A {
     char p536[0x3A6];
     MotionSet *motionSet;
 };
-
-extern "C" {
-extern GameCamera *g_Camera;
-extern int g_Sound;
-}
 
 inline int Mid(A *a)
 {

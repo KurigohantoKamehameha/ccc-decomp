@@ -3,9 +3,9 @@
 #include "game/layout_funcs.h"
 #include "game/my_room_funcs.h"
 #include "game/se_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
-extern unsigned int g_LayoutHidden;
 
 void MyRoom_PlayMotion(MyRoom *myRoom, int id, unsigned char rev, unsigned char loop)
 {

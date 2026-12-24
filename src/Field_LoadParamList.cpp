@@ -1,8 +1,8 @@
 #include "game/field_funcs.h"
 #include "game/file_funcs.h"
+#include "game/field_globals.h"
 
 extern "C" char D_08A20200[];
-extern "C" int g_FieldParamTable;
 
 int Field_LoadParamList(void)
 {

@@ -3,9 +3,9 @@
 #include "game/movie_ring_funcs.h"
 #include "game/movie_sync_funcs.h"
 #include "game/movie_video_funcs.h"
+#include "game/movie_globals.h"
 
 extern "C" {
-extern int g_MovieHasAudio;
 
 int Movie_CheckBuffered(int *a, int b, int c)
 {

@@ -1,7 +1,7 @@
 #include "game/layout_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
-extern unsigned int g_PartOverrideColor;
 
 void Layout_OverridePartColor(Layout *layout, int part, LayoutColor target)
 {

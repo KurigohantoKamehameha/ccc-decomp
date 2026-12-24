@@ -3,10 +3,10 @@
 #include "game/layout_funcs.h"
 #include "game/mode_select_funcs.h"
 #include "game/task_funcs.h"
+#include "game/mode_select_globals.h"
+#include "game/task_globals.h"
 
 extern "C" {
-extern int g_ModeSelect;
-extern int g_RootTask;
 extern int ModeSelect_vtable;
 int PopupDialog_CtorEx(int param_1, unsigned int param_2, unsigned int param_3);
 
@@ -21,7 +21,7 @@ int ModeSelect_Ctor(int menu)
     *(unsigned int *)(menu + 500) = 1;
     Task_AddChild((Task *)g_RootTask, (Task *)menu);
     ModeSelect_LoadAssets((ModeSelect *)menu);
-    g_ModeSelect = menu;
+    g_ModeSelect = (ModeSelect *)menu;
     return menu;
 }
 }

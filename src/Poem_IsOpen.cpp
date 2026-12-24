@@ -1,6 +1,5 @@
 #include "game/poem_funcs.h"
-
-extern "C" int g_PoemCurrent;
+#include "game/poem_globals.h"
 
 int Poem_IsOpen(void)
 {

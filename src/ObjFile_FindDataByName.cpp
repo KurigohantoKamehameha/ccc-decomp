@@ -2,9 +2,9 @@
 #include "game/libc_funcs.h"
 #include "game/obj_file_funcs.h"
 #include "game/pack_file_funcs.h"
+#include "game/obj_file_globals.h"
 
 extern "C" {
-extern ObjFileList g_ObjFileList;
 
 void *ObjFile_FindDataByName(const char *name, int ref, int *size)
 {

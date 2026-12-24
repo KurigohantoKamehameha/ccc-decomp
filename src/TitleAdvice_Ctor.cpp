@@ -1,12 +1,12 @@
 #include "game/title_advice.h"
 #include "game/title_advice_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
+#include "game/title_advice_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_TitleAdvice;
-extern int g_RootTask;
 extern int TitleAdvice_vtable;
 
 void *TitleAdvice_Ctor(TitleAdvice *advice)

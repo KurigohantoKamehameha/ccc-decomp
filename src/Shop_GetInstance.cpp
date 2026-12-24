@@ -1,8 +1,7 @@
 #include "game/shop_funcs.h"
-
-extern "C" int g_Shop;
+#include "game/shop_globals.h"
 
 int Shop_GetInstance(void)
 {
-    return g_Shop;
+    return (int)g_Shop;
 }

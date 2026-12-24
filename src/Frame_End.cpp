@@ -10,11 +10,10 @@
 #include "game/screen_break_funcs.h"
 #include "game/screen_fx_funcs.h"
 #include "game/system_dialog_funcs.h"
+#include "game/frame_globals.h"
+#include "game/system_dialog_globals.h"
 
 extern "C" {
-extern unsigned char g_EffectsBeforeUi;
-extern unsigned char g_FrameInterval;
-extern void *g_SystemDialog;
 extern void ScreenFilter_Draw(int);
 
 void Frame_End(void)

@@ -24,6 +24,7 @@
 #include "game/motion_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/angle_funcs.h"
+#include "game/camera_globals.h"
 
 struct __attribute__((aligned(16))) VA {
     float x, y, z;
@@ -101,7 +102,6 @@ struct Cam {
 };
 
 extern "C" Cam g_ScriptContext;
-extern "C" GameCamera *g_Camera;
 extern "C" Script g_FieldObjScripts[1];
 extern "C" int g_FieldObjLists[1];
 extern "C" int FieldObj_FindScriptEntry(int, const char *, int *, int *);

@@ -1,6 +1,5 @@
 #include "game/tutorial_funcs.h"
-
-extern "C" int g_Tutorial;
+#include "game/tutorial_globals.h"
 
 int Tutorial_IsOpen(void)
 {

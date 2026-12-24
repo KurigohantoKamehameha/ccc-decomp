@@ -1,6 +1,5 @@
 #include "game/bpt_funcs.h"
-
-extern "C" int g_Bpt;
+#include "game/bpt_globals.h"
 
 void Bpt_Open(int p0, int p1)
 {

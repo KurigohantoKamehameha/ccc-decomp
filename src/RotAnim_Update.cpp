@@ -3,9 +3,9 @@
 #include "game/key_anim_funcs.h"
 #include "game/rot_anim_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/particle_globals.h"
 
 extern "C" {
-extern float g_ParticleStep;
 
 void RotAnim_Update(RotKeyAnim *rotKeyAnim, int k)
 {

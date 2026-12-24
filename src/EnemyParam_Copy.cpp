@@ -1,8 +1,8 @@
 #include "game/enemy_param_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/enemy_param_globals.h"
 
 extern "C" {
-extern int g_EnemyParamTbl;
 
 int EnemyParam_Copy(EnemyParam *enemyParam, int arg1, int arg2)
 {

@@ -1,8 +1,7 @@
 #include "game/dungeon_select_funcs.h"
-
-extern "C" int g_DungeonSelect;
+#include "game/dungeon_select_globals.h"
 
 int DungeonSelect_Get(void)
 {
-    return g_DungeonSelect;
+    return (int)g_DungeonSelect;
 }

@@ -1,14 +1,7 @@
 #include "game/bust_tex_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/path_funcs.h"
-
-struct N {
-    int id;
-    const char *name;
-    int x;
-};
-
-extern "C" N g_BustNames[1];
+#include "game/bust_tex_globals.h"
 
 int BustTex_FindIdByPath(const char *s)
 {

@@ -5,6 +5,7 @@
 #include "game/my_room_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/menu_indicator_funcs.h"
+#include "game/my_room_globals.h"
 
 struct Item {
     int kind;
@@ -44,8 +45,7 @@ struct MyRoomView {
 };
 
 extern "C" {
-extern const char D_089BD0B0[1], D_089BD0DC[1];
-extern const ScreenStateFunc D_089BCD98;
+extern const char D_089BD0DC[1];
 extern const ScreenStateFunc MyRoom_UpdateSelect_method;
 extern const ScreenStateFunc MyRoom_StartOpen_method;
 extern const char *D_08A29618;

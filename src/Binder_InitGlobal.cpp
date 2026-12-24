@@ -1,7 +1,6 @@
 #include "game/binder.h"
 #include "game/binder_funcs.h"
-
-extern "C" Binder g_Binder;
+#include "game/binder_globals.h"
 
 void Binder_InitGlobal(void)
 {

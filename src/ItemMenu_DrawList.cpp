@@ -6,10 +6,11 @@
 #include "game/surface_funcs.h"
 #include "game/item_funcs.h"
 #include "game/item_menu_funcs.h"
-
-extern "C" {
-extern unsigned int g_SurfaceHidden;
-}
+#include "game/dungeon_menu_globals.h"
+#include "game/layout_globals.h"
+#include "game/shop_globals.h"
+#include "game/surface_globals.h"
+#include "game/text_globals.h"
 
 union Color {
     struct {
@@ -69,10 +70,8 @@ extern const char *g_ItemMenuFont00Part, *g_ItemMenuListSharCsr00Part, *g_ItemMe
     *g_ItemMenuItemIcon00Part;
 void Layout_GetPartPos(void *, int, Pos2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
-extern const float g_SmallDigitWidth, D_089B85DC;
-extern const Vec2 g_LayoutTextScale;
 void Layout_DrawText(void *, const Pos2 *, const Vec2 *, const char *, unsigned int, int, int);
-extern const char D_089A7898[1], g_ItemDigitImages[1];
+extern const char g_ItemDigitImages[1];
 }
 
 inline int Count(S *s)

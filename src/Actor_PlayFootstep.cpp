@@ -6,7 +6,7 @@ extern "C" {
 #include "game/chara_funcs.h"
 #include "game/footstep_funcs.h"
 #include "game/sound_funcs.h"
-extern int g_Sound;
+#include "game/sound_globals.h"
 
 void Actor_PlayFootstep(Actor *actor, int stepped)
 {
@@ -18,7 +18,7 @@ void Actor_PlayFootstep(Actor *actor, int stepped)
         int sound = 49;
         if (actor->stateFlags & ACTOR_STATE_SECOND_FOOT_RAISED)
             sound = 50;
-        Sound_PlaySeAtPos(g_Sound, sound, (Vec3 *)&actor->position, 5.0f, 24.0f, 1.0f, 0.5f);
+        Sound_PlaySeAtPos((int)g_Sound, sound, (Vec3 *)&actor->position, 5.0f, 24.0f, 1.0f, 0.5f);
     } else {
         if ((g_GameState.flags & GAME_DUNGEON) && Chara_GetKind(actor) == 2)
             return;

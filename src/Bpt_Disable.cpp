@@ -1,6 +1,5 @@
 #include "game/bpt_funcs.h"
-
-extern "C" void *g_Bpt;
+#include "game/bpt_globals.h"
 
 void Bpt_Disable(void)
 {

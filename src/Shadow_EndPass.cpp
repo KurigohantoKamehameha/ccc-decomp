@@ -1,10 +1,10 @@
 #include "game/gfx_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/shadow_funcs.h"
+#include "game/frame_globals.h"
+#include "game/shadow_globals.h"
 
 extern "C" {
-extern unsigned int g_FrameIndex;
-extern int g_ShadowSavedState;
 
 void Shadow_EndPass(void)
 {

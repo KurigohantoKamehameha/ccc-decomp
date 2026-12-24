@@ -1,6 +1,5 @@
 #include "game/osioki_funcs.h"
-
-extern "C" int g_OsiokiChoice;
+#include "game/osioki_globals.h"
 
 int Osioki_GetChoice(void)
 {

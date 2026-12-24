@@ -5,6 +5,7 @@
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dungeon_hud_globals.h"
 
 extern "C" {
 extern char D_089BBC88[1];
@@ -13,7 +14,6 @@ extern char D_089BBCC4[1];
 extern char D_089BBCE4[1];
 extern char D_089BBD08[1];
 extern char D_089BBD2C[1];
-extern void *g_DungeonHud;
 
 void DungeonHud_Open(void)
 {
@@ -53,7 +53,7 @@ void DungeonHud_Open(void)
         DungeonHud_Ctor(memory);
         hud = memory;
     }
-    g_DungeonHud = hud;
+    g_DungeonHud = (DungeonHud *)hud;
     DungeonHud_SetupLayout(hud);
 }
 }

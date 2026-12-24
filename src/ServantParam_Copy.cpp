@@ -1,8 +1,8 @@
 #include "game/libc_funcs.h"
 #include "game/servant_param_funcs.h"
+#include "game/servant_param_globals.h"
 
 extern "C" {
-extern int g_ServantParamTbl;
 
 unsigned int ServantParam_Copy(ServantParam *servantParam, unsigned int param_2, unsigned int level)
 {

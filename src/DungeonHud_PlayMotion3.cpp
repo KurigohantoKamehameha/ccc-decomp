@@ -2,7 +2,7 @@
 #include "game/dungeon_hud_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/layout_funcs.h"
-extern "C" DungeonHud *g_DungeonHud;
+#include "game/dungeon_hud_globals.h"
 
 void DungeonHud_PlayMotion3(void)
 {

@@ -11,6 +11,13 @@
 #include "game/layout_funcs.h"
 #include "game/menu_indicator_funcs.h"
 #include "game/popup_dialog_funcs.h"
+#include "game/dungeon_menu_globals.h"
+#include "game/equip_globals.h"
+#include "game/equip_menu_globals.h"
+#include "game/layout_globals.h"
+#include "game/shop_globals.h"
+#include "game/surface_globals.h"
+#include "game/text_globals.h"
 
 struct LayoutView : Layout {
     void SetC(LayoutColor c);
@@ -87,16 +94,9 @@ struct Handler {
 
 extern "C" {
 extern const ScreenStateFunc EquipMenu_UpdateMain_method;
-extern const unsigned int g_SurfaceHidden;
-extern const LayoutColor g_StatUpColor, g_StatDownColor;
-extern Pos2 g_LayoutTextScale;
-extern const float g_SmallDigitWidth, D_089B85DC;
-extern const char D_089A7898[8];
-extern const int g_EquipDigitImages[10];
-extern const char *g_EquipMenuFont00Part, *g_EquipMenuEquioIcon00Part, *g_EquipSlotEmptyText, *g_EquipMenuFont03Part,
+extern const char *g_EquipMenuFont00Part, *g_EquipMenuEquioIcon00Part, *g_EquipMenuFont03Part,
     *g_EquipMenuSharX00Part2, *g_EquipMenuSharNo0100Part, *g_EquipMenuEquipIcon03Part, *g_EquipEmptyText,
-    *g_EquipMenuFont01Part, *g_EquipMenuFont02Part, *g_EquipMenuSharNo0600Part, *g_EquipMenuSharNo0601Part,
-    *g_EquipMenuSharCsr00Part, *g_EquipMenuCsl01Part, *g_EquipMenuScrollbarPart;
+    *g_EquipMenuFont01Part, *g_EquipMenuFont02Part, *g_EquipMenuSharNo0600Part, *g_EquipMenuSharNo0601Part;
 void Layout_DrawTextNamed(
     Layout *, const char *, const Pos2 *, const char *, const Pos2 *, int, int, unsigned int, bool);
 }
@@ -251,13 +251,13 @@ void EquipMenu_Draw(EquipMenuView *menu)
             const char *n0 = g_EquipEmptyText;
             if (e0)
                 n0 = ((char *)&e0->param.name);
-            Layout_DrawTextNamed(&menu->l50, g_EquipMenuFont01Part, &g_LayoutTextScale, n0, &off, 0, 3, 0xFF4C4C06,
+            Layout_DrawTextNamed(&menu->l50, g_EquipMenuFont01Part, (const Pos2 *)&g_LayoutTextScale, n0, &off, 0, 3, 0xFF4C4C06,
                 on ? Tab(d, 0) : false);
             EquipEntry *e1 = (EquipEntry *)Equip_GetSlot1();
             const char *n1 = g_EquipEmptyText;
             if (e1)
                 n1 = ((char *)&e1->param.name);
-            Layout_DrawTextNamed(&menu->l50, g_EquipMenuFont02Part, &g_LayoutTextScale, n1, &off, 0, 3, 0xFF4C4C06,
+            Layout_DrawTextNamed(&menu->l50, g_EquipMenuFont02Part, (const Pos2 *)&g_LayoutTextScale, n1, &off, 0, 3, 0xFF4C4C06,
                 on ? Tab(d, 1) : false);
             if (d.tab == 0)
                 EquipMenu_DrawDetail((EquipMenu *)menu, (EquipParam *)e0);

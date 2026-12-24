@@ -5,6 +5,7 @@
 #include "game/game_flags.h"
 #include "game/event_funcs.h"
 #include "game/field_obj_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
 struct ANode {
@@ -23,7 +24,6 @@ struct M {
 };
 
 extern struct M g_ActorMgr;
-extern char *g_FieldObjLists[1];
 int FieldObj_IsActorInside(FieldObj *, struct Actor *);
 
 void FieldObj_CollideActors(void)
@@ -44,8 +44,8 @@ void FieldObj_CollideActors(void)
                 FieldObjNode *n;
                 if (i == j)
                     continue;
-                for (n = ((FieldObjNode *)(g_FieldObjLists[j] + 0x230))->next;
-                    n != (FieldObjNode *)(g_FieldObjLists[j] + 0x230); n = n->next) {
+                for (n = ((FieldObjNode *)(((char * *)g_FieldObjLists)[j] + 0x230))->next;
+                    n != (FieldObjNode *)(((char * *)g_FieldObjLists)[j] + 0x230); n = n->next) {
                     FieldObj *o = n->obj;
                     if (o->flags & 0x10200)
                         continue;

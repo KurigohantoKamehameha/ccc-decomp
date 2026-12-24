@@ -6,6 +6,7 @@
 #include "game/flag_funcs.h"
 #include "game/item_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/battle_hud_globals.h"
 
 struct __attribute__((aligned(16))) P2 {
     float x, y;
@@ -19,8 +20,6 @@ struct __attribute__((aligned(16))) P2 {
 
 extern "C" {
 extern const char s_icon[1], s_list_font[1], s_list_no_00[1], s_stock[1];
-extern unsigned char g_BattleHelpVisible;
-extern int g_BattleHelpMode;
 void Layout_ReadPartPosColor(void *, int, Pos3W *, Color *);
 
 void BattleHud_DrawItemList(BattleHud *hud)

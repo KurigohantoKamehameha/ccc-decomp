@@ -2,11 +2,11 @@
 #include "game/field_obj.h"
 #include "game/vec.h"
 #include "game/field_obj_funcs.h"
+#include "game/field_obj_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern FieldObjList *g_FieldObjLists[];
 
 void FieldObj_SetHiddenById(int id, int on)
 {

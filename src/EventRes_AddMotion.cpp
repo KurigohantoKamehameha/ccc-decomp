@@ -3,12 +3,12 @@
 #include "game/actor_funcs.h"
 #include "game/motion_set_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/event_res_globals.h"
 
 extern "C" {
 extern char D_089BD708[];
 extern char D_089BD710[];
 extern char D_089BD718[];
-extern char D_089BD720[];
 void *CharaData_Find(int);
 void CharaData_GetMotionPak(void *, int, int *, const char *, int, int);
 

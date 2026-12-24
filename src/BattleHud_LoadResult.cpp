@@ -4,10 +4,10 @@
 #include "game/layout_funcs.h"
 #include "game/layout_res_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/battle_hud_globals.h"
 
 extern "C" {
 extern const char s_battle_interface_result_00_txb[1], s_battle_interface_result_all_00_dat[1];
-extern int g_ResultPartNames[36], g_ResultParts[36];
 
 void BattleHud_LoadResult(BattleHud *hud)
 {

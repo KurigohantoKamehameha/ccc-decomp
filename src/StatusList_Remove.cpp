@@ -1,7 +1,7 @@
 #include "game/d_list_funcs.h"
 #include "game/status_list_funcs.h"
+#include "game/status_menu_globals.h"
 
-extern "C" int g_StatusPool;
 extern "C" int FixedPool_Return(int, int);
 
 void StatusList_Remove(int p0)

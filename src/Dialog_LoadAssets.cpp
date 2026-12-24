@@ -3,13 +3,12 @@
 #include "game/layout_res_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dialog_globals.h"
 
 extern "C" int g_DialogMotionCount;
 extern "C" char s_interface_dialog_0000_dat[];
 extern "C" char s_interface_dialog_0000_mob[];
 extern "C" char s_interface_cmn_dialog_bin[];
-extern "C" char g_DialogText[];
-extern "C" char g_DialogTextSize[];
 
 int Dialog_LoadAssets(void)
 {

@@ -1,6 +1,7 @@
 #include "game/panel_surface.h"
 #include "game/surface_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/surface_globals.h"
 
 extern "C" {
 typedef struct Tile
@@ -23,8 +24,6 @@ typedef struct Resource
     char padC[8];
     Image *image;
 } Resource;
-
-extern unsigned int g_SurfaceFlagsAlways;
 
 void Surface_SetResource(Surface *surface, int id)
 {

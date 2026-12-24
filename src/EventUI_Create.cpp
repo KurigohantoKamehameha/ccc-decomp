@@ -1,7 +1,7 @@
 #include "game/event_ui.h"
 #include "game/event_ui_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" struct EventUI *g_EventUI;
+#include "game/event_ui_globals.h"
 
 bool EventUI_Create(void)
 {

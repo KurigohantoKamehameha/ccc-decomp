@@ -4,7 +4,7 @@
 #include "game/game_camera_funcs.h"
 #include "game/event_funcs.h"
 #include "game/cam_bank_funcs.h"
-extern "C" GameCamera *g_Camera;
+#include "game/camera_globals.h"
 extern "C" int EventRes_GetCount(void *, int);
 extern "C" void **EventRes_GetCamBank(void *, int);
 

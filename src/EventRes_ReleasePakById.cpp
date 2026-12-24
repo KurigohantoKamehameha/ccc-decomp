@@ -2,9 +2,9 @@
 #include "game/event_res_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/event_res_globals.h"
 
 extern "C" {
-extern char D_089BD700[1];
 
 void EventRes_ReleasePakById(EventRes *eventRes, int id)
 {

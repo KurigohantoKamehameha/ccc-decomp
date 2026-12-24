@@ -11,8 +11,7 @@ extern "C" {
 #include "game/skill_data_funcs.h"
 #include "game/skill_funcs.h"
 #include "game/sound_funcs.h"
-
-extern void *g_Sound;
+#include "game/sound_globals.h"
 
 inline bool Hit(int i)
 {

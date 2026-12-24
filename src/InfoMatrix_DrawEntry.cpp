@@ -2,6 +2,8 @@
 #include "game/vec_copy.h"
 #include "game/selection_parts.h"
 #include "game/info_matrix_funcs.h"
+#include "game/surface_globals.h"
+#include "game/text_globals.h"
 
 struct Surface {
     Pos2 pos;
@@ -41,8 +43,6 @@ struct S {
 extern "C" {
 extern int D_08A2D960, D_08A2D964, D_08A2D968, D_08A2D96C, D_08A2D970;
 extern Pos2 D_08A2D980, D_08A2D990, D_08A2D9A0, D_08A2D9B0, D_08A2D9C0;
-extern float g_DefaultTextSize;
-extern int g_SurfaceHidden;
 void Layout_GetPartPos(Layout *, int, Pos2 *);
 LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 void Text_DrawFormattedVec(Pos2 *, Pos2 *, Pos2 *, const char *, int, LayoutColor, int, int, int);

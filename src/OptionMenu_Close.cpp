@@ -1,7 +1,6 @@
 #include "game/option_menu.h"
 #include "game/option_menu_funcs.h"
-
-extern "C" OptionMenu *g_OptionMenu;
+#include "game/option_menu_globals.h"
 
 void OptionMenu_Close(void)
 {

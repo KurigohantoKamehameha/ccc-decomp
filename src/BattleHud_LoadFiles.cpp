@@ -12,6 +12,8 @@
 #include "game/layout_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/battle_hud_globals.h"
+#include "game/layout_globals.h"
 extern "C" {
 int LayoutRes_Load(const char *, int, int);
 extern const char s_icon[1], s_list_font[1], s_list_no_00[1], s_stock[1], s_damage_pc[1], s_damage_enm[1],
@@ -30,7 +32,7 @@ extern const char s_icon[1], s_list_font[1], s_list_no_00[1], s_stock[1], s_dama
     s_btl_cgrbg_01_06[1], s_btl_csr_00[1], s_cdc_icon_pc[1], s_cdc_bg_pc[1], s_cdc_icon_enm[1], s_cdc_bg_enm[1],
     s_hp_gage_pc[1], s_mp_gage_pc[1], s_hp_gage_enm[1], s_skl_bg[1], s_csr[1], s_mp[1], s_shar_32x32_02[1],
     s_btl_spt_bg[1];
-extern int g_BattleHudCmdPartNames[5], g_BattleHudCmdParts[5], g_LayoutHidden, g_ResultSe;
+extern int g_BattleHudCmdPartNames[5];
 }
 
 void BattleHud_LoadFiles(BattleHud *hud)

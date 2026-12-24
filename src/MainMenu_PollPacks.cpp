@@ -1,6 +1,6 @@
 #include "game/main_menu_funcs.h"
+#include "game/main_menu_packs_globals.h"
 
-extern "C" void *g_MainMenuPacks;
 extern "C" void MainMenuPacks_Poll(void *);
 
 void MainMenu_PollPacks(void)

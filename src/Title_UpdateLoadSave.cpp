@@ -7,6 +7,7 @@
 #include "game/system_dialog_funcs.h"
 #include "game/title_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/sound_globals.h"
 
 struct SaveSlot {
     char pad0[0x48];
@@ -19,7 +20,6 @@ struct SaveMenu {
 };
 
 extern "C" SaveMenu *g_SystemDialog;
-extern "C" void *g_Sound;
 
 void Title_UpdateLoadSave(Title *shop)
 {

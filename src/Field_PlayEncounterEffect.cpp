@@ -3,6 +3,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/field_obj_funcs.h"
 #include "game/field_funcs.h"
+#include "game/camera_globals.h"
+#include "game/field_obj_globals.h"
 
 inline void Sub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b)
 {
@@ -37,9 +39,7 @@ struct X {
     Vec3Copy pos;
 };
 
-extern "C" char *g_FieldObjLists[4];
 extern "C" char D_08A21198[];
-extern "C" void *g_Camera;
 extern "C" void GameCamera_StartShakeEx(void *, int, int, float, float, float, float, float, float);
 
 void Field_PlayEncounterEffect(Actor *actor, Actor *actor2)

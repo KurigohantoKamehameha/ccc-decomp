@@ -1,8 +1,7 @@
 #include "game/field_funcs.h"
-
-extern "C" int g_FieldScene;
+#include "game/field_scene_globals.h"
 
 int Field_Get(void)
 {
-    return g_FieldScene;
+    return (int)g_FieldScene;
 }

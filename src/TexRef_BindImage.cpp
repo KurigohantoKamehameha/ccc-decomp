@@ -3,11 +3,11 @@
 #include "game/prim_filter_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/tex_ref_funcs.h"
+#include "game/frame_globals.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern int g_FrameIndex;
 int sceGeEdramGetAddr(void);
 
 void TexRef_BindImage(TexRef *texRef, int arg1)
@@ -22,7 +22,7 @@ void TexRef_BindImage(TexRef *texRef, int arg1)
         }
     } else if (texRef->flags & 2) {
         int vram = sceGeEdramGetAddr();
-        int off = ((g_FrameIndex % 2) ^ 1) * 0x44000;
+        int off = (((*(int *)&g_FrameIndex) % 2) ^ 1) * 0x44000;
         int ptr = vram + off;
         sceGuTexMode(1, 0, 0, 0);
         sceGuTexImage(0, 0x200, 0x200, 0x200, (void *)ptr);

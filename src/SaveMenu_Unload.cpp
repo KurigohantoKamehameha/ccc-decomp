@@ -10,6 +10,7 @@
 #include "game/res_table_funcs.h"
 #include "game/save_menu_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/save_menu_globals.h"
 
 extern "C" {
 typedef struct Request {
@@ -17,7 +18,6 @@ typedef struct Request {
     unsigned char c, d;
 } Request;
 
-extern char g_SaveMenuText[1];
 extern const ScreenStateFunc SaveMenu_ReleasePack_method;
 
 void SaveMenu_Unload(SaveMenu *menu)
@@ -37,7 +37,7 @@ void SaveMenu_Unload(SaveMenu *menu)
     SaveMenu_SetParam(job, (const SaveMenuParams *)&request);
     MenuIndicator_Release(&menu->indicator);
     Layout_Release(&menu->layout);
-    FileRef_Free((FileRef *)g_SaveMenuText);
+    FileRef_Free((FileRef *)((char *)&g_SaveMenuText));
     TexBank_Free(0x133);
     ResTable_Remove(0x405);
     LayoutRes_Unload(0x405);

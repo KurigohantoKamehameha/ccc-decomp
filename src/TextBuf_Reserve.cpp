@@ -1,8 +1,5 @@
 #include "game/text_buf_funcs.h"
-
-extern "C" char *g_GfxCmdBuffer;
-extern "C" int g_GfxCmdBufferUsed;
-extern "C" int g_GfxCmdBufferSize;
+#include "game/gfx_cmd_globals.h"
 
 char *TextBuf_Reserve(int n)
 {

@@ -1,6 +1,5 @@
 #include "game/tex_bank_funcs.h"
-
-extern "C" unsigned char g_UseEdramTextures;
+#include "game/tex_bank_globals.h"
 
 void TexBank_SetUseEdram(unsigned char v)
 {

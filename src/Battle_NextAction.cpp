@@ -7,6 +7,9 @@
 #include "game/battle_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/chara_funcs.h"
+#include "game/battle_globals.h"
+#include "game/layout_globals.h"
+#include "game/sound_globals.h"
 extern "C" {
 inline int Cc(BattleHud *d, int i)
 {
@@ -20,9 +23,6 @@ inline int C0(BattleHud *d, int i)
     return p[i].a;
 }
 
-extern unsigned char g_FoeSkill10Used;
-extern int g_LayoutHidden;
-extern void *g_Sound;
 void BattleUnit_TickEffects(BattleUnit *, void *);
 void BattleUnit_EndTurn(BattleUnit *);
 

@@ -3,6 +3,7 @@
 #include "game/battle_bgm_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 typedef struct SoundTrack
@@ -11,17 +12,9 @@ typedef struct SoundTrack
     int track;
 } SoundTrack;
 
-typedef struct Sound
-{
-    int field0;
-    SoundTrack stream;
-} Sound;
-
-extern Sound *g_Sound;
-
 void Battle_StartBgm(Battle *battle)
 {
-    SoundTrack *stream = &g_Sound->stream;
+    SoundTrack *stream = &(*(SoundTrack *)&g_Sound->channels);
     battle->savedTrack = stream->track;
 
     BattleUnit **units = battle->units;

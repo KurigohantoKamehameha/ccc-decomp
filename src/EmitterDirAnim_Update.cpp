@@ -2,6 +2,7 @@
 #include "game/emitter_dir_anim_funcs.h"
 #include "game/key_anim_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/effect_globals.h"
 
 extern "C" {
 struct O {
@@ -9,8 +10,6 @@ struct O {
     struct Vec3 direction;
     struct Vec3 spread;
 };
-
-extern float g_EffectStep;
 
 void EmitterDirAnim_Update(void *o, int k)
 {

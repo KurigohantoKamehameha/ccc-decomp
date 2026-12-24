@@ -1,12 +1,11 @@
 #include "game/effect_track.h"
 #include "game/effect_track_funcs.h"
 #include "game/effect_track_pool_funcs.h"
+#include "game/effect_track_pool_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-extern EffectTrackPool g_EffectTrackPool;
 
 static inline void SetId(EffectTrack *e, short id)
 {

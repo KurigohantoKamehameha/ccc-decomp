@@ -1,8 +1,8 @@
 #include "game/info_matrix_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/info_matrix_globals.h"
 
 struct T;
-extern "C" struct T *g_InfoMatrix;
 
 bool InfoMatrix_Open(int a, int b)
 {
@@ -13,7 +13,7 @@ bool InfoMatrix_Open(int a, int b)
             InfoMatrix_Init((InfoMatrix *)p, a, b);
             r = p;
         }
-        g_InfoMatrix = r;
+        g_InfoMatrix = (InfoMatrix *)r;
     }
     return g_InfoMatrix != 0;
 }

@@ -1,6 +1,6 @@
 #include "game/angle_funcs.h"
+#include "game/angle_globals.h"
 
-extern "C" float D_08A29A58;
 extern "C" float __builtin_allegrex_abs_s(float);
 
 float Angle_Diff(float a0, float a1)

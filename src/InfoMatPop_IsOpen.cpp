@@ -1,6 +1,5 @@
 #include "game/info_mat_pop_funcs.h"
-
-extern "C" int g_InfoMatPop;
+#include "game/info_mat_pop_globals.h"
 
 int InfoMatPop_IsOpen(void)
 {

@@ -1,7 +1,6 @@
 #include "game/bpt.h"
 #include "game/bpt_funcs.h"
-
-extern "C" Bpt *g_Bpt;
+#include "game/bpt_globals.h"
 
 void Bpt_Delete(void)
 {

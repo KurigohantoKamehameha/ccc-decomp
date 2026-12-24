@@ -1,8 +1,7 @@
 #include "game/screen_filter_funcs.h"
-
-extern "C" char g_ScreenFilter[];
+#include "game/screen_filter_globals.h"
 
 void *ScreenFilter_Get(void)
 {
-    return g_ScreenFilter;
+    return ((char *)&g_ScreenFilter);
 }

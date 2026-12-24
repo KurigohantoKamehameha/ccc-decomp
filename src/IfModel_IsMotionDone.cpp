@@ -1,11 +1,10 @@
 #include "game/if_model.h"
 #include "game/if_model_funcs.h"
+#include "game/if_model_globals.h"
 
 struct S2 {
     int flags;
 };
-
-extern "C" IfModel *g_IfModel;
 
 int IfModel_IsMotionDone(void)
 {

@@ -1,8 +1,7 @@
 #include "game/effect_lists_funcs.h"
 #include "game/effect_system_funcs.h"
-
-extern "C" char g_FieldEffectList[];
-extern "C" char g_BattleEffectList[];
+#include "game/battle_effect_globals.h"
+#include "game/field_effect_globals.h"
 
 void *EffectLists_GetCurrent(void)
 {

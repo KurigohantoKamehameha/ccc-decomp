@@ -2,8 +2,7 @@
 #include "game/layout_res_funcs.h"
 #include "game/name_plate_funcs.h"
 #include "game/layout_funcs.h"
-
-extern "C" int g_NamePlateLayer;
+#include "game/name_plate_globals.h"
 
 int NamePlate_GetLayer(void)
 {

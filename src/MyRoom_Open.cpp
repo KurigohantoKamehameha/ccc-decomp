@@ -1,7 +1,7 @@
 #include "game/my_room.h"
 #include "game/mem_funcs.h"
 #include "game/my_room_funcs.h"
-extern "C" struct MyRoom *g_MyRoom;
+#include "game/my_room_globals.h"
 
 bool MyRoom_Open(void)
 {

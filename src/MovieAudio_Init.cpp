@@ -1,13 +1,12 @@
 #include "game/movie_audio.h"
 #include "game/heap_funcs.h"
 #include "game/movie_audio_funcs.h"
+#include "game/movie_audio_globals.h"
 
 extern "C" {
 int func_08999EF8(int, int);
 int sceKernelCreateSema(const char *, int, int, int, void *);
 extern const char D_08A1D3B8[1], D_08A1D3C8[1];
-extern void *g_MovieAudioOutput[2];
-extern int g_MovieAudioTicks;
 
 int MovieAudio_Init(MovieAudio *movieAudio, int size, int count, int x)
 {

@@ -1,7 +1,6 @@
 #include "game/dungeon_menu.h"
 #include "game/dungeon_menu_funcs.h"
-
-extern "C" DungeonMenu *g_DungeonMenu;
+#include "game/dungeon_menu_globals.h"
 
 void DungeonMenu_SetArea(int p0, int p1)
 {

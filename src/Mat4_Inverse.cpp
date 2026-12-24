@@ -1,8 +1,8 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#include "game/mat4_globals.h"
 
 extern "C" {
-extern Mat4 g_IdentityMatrix;
 extern float Mat4_Determinant(Mat4 *);
 
 Mat4 Mat4_Inverse(Mat4 *m)

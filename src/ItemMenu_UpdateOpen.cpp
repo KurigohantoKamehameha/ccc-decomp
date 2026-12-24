@@ -7,6 +7,7 @@
 #include "game/menu_indicator_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/item_menu_funcs.h"
+#include "game/day_result_globals.h"
 
 struct Surface {
     char p[0x20];
@@ -50,7 +51,6 @@ struct S {
 extern "C" {
 extern const PartId D_089B757C[7];
 extern const char *g_ItemMenuOpenParts[4];
-extern int D_089BB8A8;
 extern const ScreenStateFunc ItemMenu_UpdateMain_method;
 }
 

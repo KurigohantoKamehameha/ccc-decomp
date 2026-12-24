@@ -1,11 +1,10 @@
 #include "game/number_funcs.h"
+#include "game/number_globals.h"
 
 struct Number {
     char data;
     ~Number();
 };
-
-extern "C" Number *g_Number;
 
 inline Number *Number_Get(void)
 {

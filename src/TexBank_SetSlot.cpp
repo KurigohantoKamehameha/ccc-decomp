@@ -1,6 +1,5 @@
 #include "game/tex_bank_funcs.h"
-
-extern "C" int g_TexBankSlots[];
+#include "game/tex_bank_globals.h"
 
 void TexBank_SetSlot(int i, int v)
 {

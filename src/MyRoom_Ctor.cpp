@@ -6,6 +6,8 @@
 #include "game/my_room_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
+#include "game/my_room_task_globals.h"
+#include "game/task_globals.h"
 
 struct MyRoomItemView : MyRoomItem {
     void clear()
@@ -57,8 +59,6 @@ typedef struct Menu {
     unsigned char iconVisible;
 } Menu;
 
-extern char D_08A2CEF0[1];
-extern void *g_RootTask;
 extern const ScreenStateFunc D_089BCDB0;
 extern void MyRoomState_Ctor(void *);
 extern void *__vec_new(void *, int, int, void *);

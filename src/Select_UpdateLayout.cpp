@@ -3,6 +3,7 @@
 #include "game/mob_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/select_funcs.h"
+#include "game/select_globals.h"
 extern "C" {
 typedef struct Rect {
     float x, y;
@@ -24,7 +25,6 @@ typedef struct Select {
 extern char D_089BCB6C[1];
 extern char D_089BCAE0[1];
 extern char D_089BCB1C[1];
-extern char D_089BCB64[1];
 
 void Select_UpdateLayout(Select *select)
 {

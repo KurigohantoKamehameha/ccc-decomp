@@ -8,6 +8,8 @@
 #include "game/menu_indicator_funcs.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/se_funcs.h"
+#include "game/game_globals.h"
+#include "game/layout_globals.h"
 
 struct Color {
     int v;
@@ -33,9 +35,8 @@ struct Ent {
 };
 struct Ind;
 extern "C" {
-extern int D_08A2933C;
 extern const ScreenStateFunc DungeonSelect_UpdateSelect_method;
-extern const char D_089BCA10[], D_089BCA20[], D_089BCA40[], D_089BCA90[], D_089BCAA0[];
+extern const char D_089BCA10[], D_089BCA20[], D_089BCA40[], D_089BCA90[];
 void Layout_Setup(void *, int, int, int, int, bool);
 void Layout_SetFlags(void *, int);
 int Layout_PlayMotion(void *, int, int, int);

@@ -1,11 +1,11 @@
 #include "game/hunting_get_funcs.h"
 #include "game/task_funcs.h"
+#include "game/hunting_get_globals.h"
+#include "game/task_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_HuntingGet;
-extern int g_RootTask;
 extern int HuntingGet_vtable;
 
 void *HuntingGet_Ctor(void *arg0, int arg1)
@@ -17,7 +17,7 @@ void *HuntingGet_Ctor(void *arg0, int arg1)
     (*(int *)((char *)arg0 + 0x48)) = 0;
     Task_AddChild((Task *)g_RootTask, (Task *)arg0);
     HuntingGet_RequestPack((HuntingGet *)arg0);
-    g_HuntingGet = arg0;
+    g_HuntingGet = (HuntingGet *)arg0;
     return arg0;
 }
 

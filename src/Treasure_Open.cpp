@@ -12,6 +12,8 @@
 #include "game/sound_funcs.h"
 #include "game/treasure_funcs.h"
 #include "game/var_funcs.h"
+#include "game/sound_globals.h"
+#include "game/treasure_globals.h"
 
 struct TreasureEntry {
     short silent;
@@ -26,11 +28,6 @@ struct ObjSub4 {
     char pad0[0x28];
     int id;
 };
-
-extern "C" {
-extern TreasureEntry *g_TreasureTable;
-extern void *g_Sound;
-}
 
 inline void PlaySe(int id, bool flag = false)
 {

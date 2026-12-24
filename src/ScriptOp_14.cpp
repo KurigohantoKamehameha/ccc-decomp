@@ -10,13 +10,13 @@
 #include "game/game_camera_funcs.h"
 #include "game/script_op_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/camera_globals.h"
 
 typedef struct Obj1128 {
     char p[0x7C];
     Script *subs;
 } Obj1128;
 
-extern void *g_Camera;
 extern char D_08A1ED28[1], D_08A1ED3C[1];
 extern "C" void BattleUnit_SetState(BattleUnit *u, int a, int b);
 extern "C" int BattleUnit_IsStateDone(BattleUnit *u);

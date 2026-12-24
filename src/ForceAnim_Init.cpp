@@ -4,6 +4,7 @@
 #include "game/force_keys_funcs.h"
 #include "game/key_anim_funcs.h"
 #include "game/random_funcs.h"
+#include "game/force_anim_globals.h"
 
 extern "C" {
 struct Obj {
@@ -15,8 +16,6 @@ struct Obj {
     float angle;
     float strengthScale;
 };
-
-extern float D_08A1F750;
 
 void ForceAnim_Init(void *s, void *a1)
 {

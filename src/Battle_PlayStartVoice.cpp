@@ -7,8 +7,8 @@
 #include "game/flag_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/story_funcs.h"
+#include "game/sound_globals.h"
 extern "C" {
-extern void *g_Sound;
 extern int g_BattleStartVoices[1][2];
 int func_08821E40(int);
 

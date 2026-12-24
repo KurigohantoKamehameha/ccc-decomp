@@ -2,11 +2,9 @@
 #include "game/field_obj.h"
 #include "game/field_obj_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
-extern FieldObjList *g_FieldObjLists[];
-extern char D_089BDAC4[];
-extern char D_089BDAD0[];
 
 int FieldObj_IsShinjiWallOrRoadblock(int id)
 {

@@ -5,12 +5,12 @@
 #include "game/res_table_funcs.h"
 #include "game/svt_select_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/svt_select_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern const ScreenStateFunc SvtSelect_Finish_method;
-extern int g_SvtSelectText;
 
 void SvtSelect_Unload(int arg0)
 {

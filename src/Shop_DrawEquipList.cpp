@@ -8,6 +8,11 @@
 #include "game/shop_funcs.h"
 #include "game/item_funcs.h"
 #include "game/selection_parts.h"
+#include "game/dungeon_menu_globals.h"
+#include "game/layout_globals.h"
+#include "game/shop_globals.h"
+#include "game/surface_globals.h"
+#include "game/text_globals.h"
 extern "C" {
 struct __attribute__((aligned(16))) V3 {
     float x, y, z;
@@ -26,16 +31,10 @@ struct Item {
     int buyPrice, sellPrice, f58, f5C, f60;
 };
 
-extern const char D_089A7898[1];
 extern const ScreenStateFunc Shop_UpdateEquipList_method;
 extern const char *g_ShopEquipListSharPpt03Part, *g_ShopEquipListItemIcon03Part, *g_ShopEquipListSharNo0108Part,
     *g_ShopEquipListSharCsr03Part, *g_ShopEquipListFont06Part, *g_ShopEquipListSharNo0108Part2,
     *g_ShopEquipListSharCsr03Part2, *g_ShopEquipListFont06Part2;
-extern Pos2W g_LayoutTextScale;
-extern float g_DigitWidth;
-extern const float g_SmallDigitWidth, D_089B85DC;
-extern int g_ShopDigitImages[1], g_SurfaceHidden;
-extern unsigned int g_ShopDisabledColor;
 void Layout_GetPartPos(void *, int, Pos2W *);
 LayoutColor Layout_GetPartColorNamed(void *, const char *);
 void Layout_GetPartOffset3Named(void *, const char *, V3 *);
@@ -131,7 +130,7 @@ void Shop_DrawEquipList(Shop *shop)
             Layout_GetPartPos(((char *)&shop->listLayout),
                 Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopEquipListFont06Part), &e);
             LayoutColor ec = Layout_GetPartColorNamed(((char *)&shop->listLayout), g_ShopEquipListFont06Part);
-            Layout_DrawText(((char *)&shop->listLayout), &e, &g_LayoutTextScale, D_089A7898, ec.word, 16, 3);
+            Layout_DrawText(((char *)&shop->listLayout), &e, (Pos2W *)&g_LayoutTextScale, D_089A7898, ec.word, 16, 3);
         } else {
             for (int i = 0; i < n; i++) {
                 Item *it = (Item *)Shop_GetEquipAt(shop, q->scroll + i);
@@ -171,7 +170,7 @@ void Shop_DrawEquipList(Shop *shop)
                     Pos(&shop->rowBacks[i], fr);
                     fr.y += 19.0f;
                     to = Add(tp, step);
-                    Layout_DrawText(((char *)&shop->listLayout), &to, &g_LayoutTextScale, it->name, c.word, 0, 3);
+                    Layout_DrawText(((char *)&shop->listLayout), &to, (Pos2W *)&g_LayoutTextScale, it->name, c.word, 0, 3);
                     step.y += 19.0f;
                     Pos2W np;
                     np.x = num.x;
@@ -210,7 +209,7 @@ void Shop_DrawEquipList(Shop *shop)
             Layout_GetPartPos(((char *)&shop->listLayout),
                 Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopEquipListFont06Part2), &e);
             LayoutColor ec = Layout_GetPartColorNamed(((char *)&shop->listLayout), g_ShopEquipListFont06Part2);
-            Layout_DrawText(((char *)&shop->listLayout), &e, &g_LayoutTextScale, D_089A7898, ec.word, 16, 3);
+            Layout_DrawText(((char *)&shop->listLayout), &e, (Pos2W *)&g_LayoutTextScale, D_089A7898, ec.word, 16, 3);
         } else {
             for (int i = 0; i < n; i++) {
                 Item *it = 0;
@@ -251,7 +250,7 @@ void Shop_DrawEquipList(Shop *shop)
                     Pos(&shop->rowBacks[i], fr);
                     fr.y += 19.0f;
                     to = Add(tp, step);
-                    Layout_DrawText(((char *)&shop->listLayout), &to, &g_LayoutTextScale, it->name, c.word, 0, 3);
+                    Layout_DrawText(((char *)&shop->listLayout), &to, (Pos2W *)&g_LayoutTextScale, it->name, c.word, 0, 3);
                     step.y += 19.0f;
                     Pos2W np;
                     np.x = num.x;

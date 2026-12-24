@@ -1,10 +1,10 @@
 #include "game/psp_funcs.h"
 #include "game/shadow_funcs.h"
+#include "game/shadow_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_ShadowSavedState;
 
 void Shadow_BeginPass(void)
 {

@@ -4,13 +4,10 @@
 #include "game/sound_funcs.h"
 #include "game/se_voice_funcs.h"
 #include "game/at3_funcs.h"
+#include "game/camera_globals.h"
+#include "game/sound_globals.h"
 extern "C" {
 extern struct Mat44A g_IdentityMatrix;
-extern unsigned char g_SoundChannelStarted[1];
-extern int g_NextVoiceIds[1];
-extern struct Atrac g_NextStreams[1];
-extern struct SoundFade g_NextFades[1];
-extern char *g_Camera;
 struct Mat44A *Camera_GetListenerMatrix(void *);
 }
 
@@ -32,8 +29,8 @@ inline int Lerp(const int &a, const int &b, const float &t)
 void Sound_Update(Sound *s)
 {
     struct Mat44A view = g_IdentityMatrix;
-    if (g_Camera)
-        view = *Camera_GetListenerMatrix(g_Camera + 0x50);
+    if (((char *)g_Camera))
+        view = *Camera_GetListenerMatrix(((char *)g_Camera) + 0x50);
     s->listenerMatrix = view;
     int n = 0;
     for (int i = 0; i < 0x32F6; i++) {

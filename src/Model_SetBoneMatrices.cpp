@@ -1,14 +1,13 @@
 #include "game/model_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/render_queue_globals.h"
 
 extern "C" {
 struct O {
     char p[0x130];
     float (*bones)[16];
 };
-
-extern int *g_RenderQueue;
 
 void Model_SetBoneMatrices(void *o, unsigned char rec, int *idx, int n)
 {

@@ -8,11 +8,11 @@
 #include "game/libc_funcs.h"
 #include "game/main_menu_funcs.h"
 #include "game/surface_funcs.h"
+#include "game/day_result_globals.h"
+#include "game/layout_globals.h"
 
 extern "C" {
-extern const char *D_08A2933C, *D_08A29364;
 extern const char *const g_MainMenuGaugeImages[3];
-extern int D_089BB8A8;
 extern const PartId D_089B793C[11];
 extern const char s_shar_no_01_00[1], s_shar_no_00_00[1], s_shar_no_00_02[1], s_shar_no_00_01[1],
     s_interface_mainmenu_help_bin[1], s_main_hp[1], s_main_mp_00[1], s_main_mp_01[1], s_main_hp_gate[1],

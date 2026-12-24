@@ -3,12 +3,12 @@
 #include "game/dialog_funcs.h"
 #include "game/install_notice_funcs.h"
 #include "game/system_dialog_funcs.h"
+#include "game/system_dialog_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern void *g_SystemDialog;
 extern "C++" {
 struct Obj1 {
     int a;

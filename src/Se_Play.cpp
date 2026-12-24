@@ -1,5 +1,6 @@
 #include "game/se_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 typedef struct SeEnt {
@@ -9,7 +10,6 @@ typedef struct SeEnt {
 } SeEnt;
 
 extern SeEnt g_SeTable[];
-extern void *g_Sound;
 
 int Se_Play(int se)
 {

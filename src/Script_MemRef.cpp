@@ -1,9 +1,9 @@
 #include "game/script.h"
 #include "game/script_funcs.h"
+#include "game/script_globals.h"
 
 extern "C" {
 typedef void *(*MemRefHook)(void *, int, int);
-extern MemRefHook g_ScriptMemRefHandler;
 
 void *Script_MemRef(Script *s, int type, int off)
 {
@@ -16,8 +16,8 @@ void *Script_MemRef(Script *s, int type, int off)
         base = ((char *)s->owner) + 0x50;
         break;
     default:
-        if (g_ScriptMemRefHandler != 0) {
-            return g_ScriptMemRefHandler(s, type, off);
+        if ((*(MemRefHook *)&g_ScriptMemRefHandler) != 0) {
+            return (*(MemRefHook *)&g_ScriptMemRefHandler)(s, type, off);
         }
         break;
     }

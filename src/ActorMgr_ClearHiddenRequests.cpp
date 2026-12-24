@@ -2,11 +2,11 @@
 #include "game/actor_funcs.h"
 #include "game/d_list_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/actor_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern HiddenRequestLink g_HiddenRequests;
 
 void ActorMgr_ClearHiddenRequests(void)
 {

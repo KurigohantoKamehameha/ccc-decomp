@@ -1,7 +1,6 @@
 #include "game/hunting_get.h"
 #include "game/hunting_get_funcs.h"
-
-extern "C" HuntingGet *g_HuntingGet;
+#include "game/hunting_get_globals.h"
 
 void HuntingGet_SetFlag2(void)
 {

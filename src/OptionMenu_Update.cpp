@@ -2,6 +2,9 @@
 #include "game/vec_copy.h"
 #include "game/selection_parts.h"
 #include "game/option_menu_funcs.h"
+#include "game/layout_globals.h"
+#include "game/option_menu_globals.h"
+#include "game/surface_globals.h"
 
 extern "C" {
 struct Surf {
@@ -38,10 +41,8 @@ struct OptionMenu {
     int bgmVolume, voiceVolume, f884, f888, f88C, cursor;
 };
 
-extern const char *g_OptionBgParts[8], *g_OptionMenuShar32x3201Part, *g_OptionMenuOptCsr01Part,
-    *g_OptionMenuOptCsr02Part;
+extern const char *g_OptionBgParts[8], *g_OptionMenuShar32x3201Part;
 extern const char s_shar_csr_00_3[1], s_opt_csr_l[1];
-extern int g_LayoutHidden, g_SurfaceHidden;
 void Layout_Update(void *);
 void Layout_GetPartPos(void *, int, Pos2W *);
 Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);

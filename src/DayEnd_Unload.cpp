@@ -5,8 +5,8 @@
 #include "game/res_table_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/sound_globals.h"
 
-extern "C" int g_Sound;
 extern "C" const ScreenStateFunc D_089BBBE8;
 
 void DayEnd_Unload(int p0)

@@ -1,8 +1,7 @@
 #include "game/field_model_funcs.h"
 #include "game/heap_funcs.h"
 #include "game/model_funcs.h"
-
-extern "C" char D_089BDAE0[1];
+#include "game/field_model_globals.h"
 
 inline void *operator new(unsigned, void *p)
 {

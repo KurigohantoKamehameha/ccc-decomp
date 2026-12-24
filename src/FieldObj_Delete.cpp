@@ -3,11 +3,11 @@
 #include "game/field_obj_funcs.h"
 #include "game/fixed_pool_funcs.h"
 #include "game/script_funcs.h"
+#include "game/script_context_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_ScriptContext;
 extern int g_FieldObjPool;
 
 void FieldObj_Delete(FieldObj *fieldObj)

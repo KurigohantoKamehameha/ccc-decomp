@@ -1,8 +1,6 @@
 #include "game/at3_funcs.h"
 #include "game/sound_funcs.h"
-
-extern "C" unsigned char g_At3Stopping[];
-extern "C" int g_At3States[];
+#include "game/at3_globals.h"
 
 void Sound_StopAt3(int i)
 {

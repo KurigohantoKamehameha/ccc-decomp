@@ -14,8 +14,8 @@
 #include "game/palette_anim_funcs.h"
 #include "game/proc_funcs.h"
 #include "game/shadow_funcs.h"
-
-extern "C" GameCamera *g_Camera;
+#include "game/camera_globals.h"
+#include "game/frame_globals.h"
 
 struct Eff {
     int flags;
@@ -23,7 +23,6 @@ struct Eff {
 
 extern "C" {
 extern Actor g_ActorMgr[4];
-extern int g_FrameIndex;
 extern const double D_089AF150;
 }
 
@@ -204,7 +203,7 @@ void Proc_UpdateCollisions(void)
             bool draw = false;
             if (a->kind == 0)
                 draw = true;
-            else if ((g_FrameIndex + a->kind) % 10 == 0 || !(((Eff *)a->effect)->flags & 1))
+            else if (((*(int *)&g_FrameIndex) + a->kind) % 10 == 0 || !(((Eff *)a->effect)->flags & 1))
                 draw = true;
             else if ((a->moveFlags & (ACTOR_MOVE_POSITION | ACTOR_MOVE_TURN)) ||
                      (a->flags & ACTOR_PLAYING_FIXED_MOTION) || a->action)

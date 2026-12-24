@@ -1,9 +1,7 @@
 #include "game/field_model_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/prop_table_funcs.h"
-
-extern int g_PropModels;
-extern int g_PropCount;
+#include "game/prop_table_globals.h"
 
 void PropTable_Destroy(void)
 {

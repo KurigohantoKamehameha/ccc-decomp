@@ -1,6 +1,5 @@
 #include "game/bg_field_funcs.h"
-
-extern "C" int g_BgField;
+#include "game/bg_field_globals.h"
 
 void BgField_DestroyInstance(void)
 {

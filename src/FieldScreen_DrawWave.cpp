@@ -6,12 +6,12 @@
 #include "game/gfx_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/camera_globals.h"
+#include "game/frame_globals.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern int g_FrameIndex;
-extern int g_Camera;
 char *sceGeEdramGetAddr(void);
 
 static inline void Pos(TexColorVertex *v, float x, float y, float z)

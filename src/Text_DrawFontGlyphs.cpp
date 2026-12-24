@@ -4,14 +4,13 @@
 #include "game/glyph_map_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/text_funcs.h"
+#include "game/text_globals.h"
 
 typedef struct Font {
     int w, h;
 } Font;
 
 extern "C" {
-extern int g_TextCharIndex;
-extern int D_08A29798;
 void sceKernelDcacheWritebackRange(void *, int);
 }
 

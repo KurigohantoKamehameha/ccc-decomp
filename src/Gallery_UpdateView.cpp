@@ -11,6 +11,7 @@
 #include "game/layout_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/surface_globals.h"
 
 struct Info {
     int a, b, c, d, e, f, g;
@@ -69,7 +70,6 @@ struct S {
 
 extern "C" {
 extern const ScreenStateFunc Gallery_UpdateSelect_method;
-extern int g_SurfaceHidden;
 extern const char s_s_pak[1];
 }
 

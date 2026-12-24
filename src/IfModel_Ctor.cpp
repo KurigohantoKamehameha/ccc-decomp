@@ -1,12 +1,12 @@
 #include "game/if_model.h"
 #include "game/if_model_funcs.h"
 #include "game/task_funcs.h"
+#include "game/if_model_globals.h"
+#include "game/task_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_IfModel;
-extern int g_RootTask;
 extern int IfModel_vtable;
 
 void *IfModel_Ctor(IfModel *model, int index, int arg2, int arg3)

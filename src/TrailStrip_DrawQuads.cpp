@@ -4,16 +4,13 @@
 #include "game/psp_funcs.h"
 #include "game/trail_strip_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/camera_globals.h"
 
 struct Vtx {
     float u, v;
     int col;
     Vec3 p;
 };
-
-extern "C" {
-extern GameCamera *g_Camera;
-}
 
 inline void Copy(Vec3WA &o, const Vec3Copy &r)
 {

@@ -2,11 +2,11 @@
 #include "game/layout_funcs.h"
 #include "game/advice.h"
 #include "game/advice_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
 typedef struct StateHandler StateHandler;
 
-extern unsigned int g_LayoutHidden;
 extern const ScreenStateFunc Bbc_Unload_method;
 
 void Advice_UpdateMotion(Advice *menu)

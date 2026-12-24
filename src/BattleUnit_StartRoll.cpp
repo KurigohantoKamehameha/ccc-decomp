@@ -1,9 +1,9 @@
 #include "game/battle_funcs.h"
 #include "game/battle_unit_funcs.h"
 #include "game/game_camera_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
-extern int g_Camera;
 
 int BattleUnit_StartRoll(float roll, BattleUnit *unit, int rollFrames, int param_4)
 {

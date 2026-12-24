@@ -5,10 +5,9 @@
 #include "game/movie_time_funcs.h"
 #include "game/movie_video_funcs.h"
 #include "game/psp_funcs.h"
+#include "game/movie_globals.h"
 
 extern "C" {
-extern int g_MovieShownFrames;
-extern int g_MovieMissedFrames;
 extern int sceKernelDelayThread(unsigned int);
 extern int sceKernelWaitSema(int, int, void *);
 extern int sceKernelSignalSema(int, int);

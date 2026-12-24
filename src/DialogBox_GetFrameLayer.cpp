@@ -1,6 +1,5 @@
 #include "game/dialog_box_funcs.h"
-
-extern "C" int g_DialogWindowLayer;
+#include "game/dialog_globals.h"
 
 int DialogBox_GetFrameLayer(void)
 {

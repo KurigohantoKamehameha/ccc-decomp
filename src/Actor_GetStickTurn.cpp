@@ -4,12 +4,11 @@
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/actor_globals.h"
+#include "game/camera_globals.h"
 
-extern "C" GameCamera *g_Camera;
 extern "C" {
 float Camera_GetYaw(Camera *);
-extern int g_StickSteerFlags;
-extern float g_StickSteerYaw;
 }
 
 inline void Transform(Pos3W &v, Mat4Axes &matrix)

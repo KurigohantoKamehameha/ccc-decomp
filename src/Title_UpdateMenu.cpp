@@ -8,6 +8,8 @@ extern "C" {
 #include "game/sound_funcs.h"
 #include "game/title_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/sound_globals.h"
+#include "game/title_globals.h"
 
 struct S {
     char p[0x48];
@@ -17,9 +19,6 @@ struct S {
     Effect *startEffect;
     int cursor, stateFrame, fadeFrame, fadeFrames;
 };
-
-extern void *g_Sound;
-extern int g_TitleResult;
 
 inline bool Hit(int i)
 {

@@ -1,6 +1,5 @@
 #include "game/title_scene_funcs.h"
-
-extern "C" void *g_TitleScene;
+#include "game/title_scene_globals.h"
 
 int TitleScene_UpdateClose(void)
 {

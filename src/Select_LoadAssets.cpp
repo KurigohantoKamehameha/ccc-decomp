@@ -1,11 +1,11 @@
 #include "game/select_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/layout_res_funcs.h"
+#include "game/select_globals.h"
 
 extern "C" {
 extern char D_089BCAA8[1];
 extern char D_089BCAC4[1];
-extern int D_08A29520;
 extern int StringList_Load(char *path);
 
 void Select_LoadAssets(void)

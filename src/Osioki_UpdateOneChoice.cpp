@@ -1,6 +1,8 @@
 #include "game/layout_funcs.h"
 #include "game/menu_input_funcs.h"
 #include "game/osioki_funcs.h"
+#include "game/layout_globals.h"
+#include "game/osioki_globals.h"
 
 extern "C" {
 typedef struct Selection
@@ -29,9 +31,6 @@ typedef struct Screen
     char pad31C[0x608];
     void *firstObject;
 } Screen;
-
-extern unsigned int g_LayoutHidden;
-extern int g_OsiokiChoice;
 
 void Osioki_UpdateOneChoice(Screen *screen)
 {

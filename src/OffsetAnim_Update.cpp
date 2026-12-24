@@ -1,5 +1,6 @@
 #include "game/key_anim_funcs.h"
 #include "game/offset_anim_funcs.h"
+#include "game/particle_globals.h"
 
 extern "C" {
 struct O {
@@ -11,8 +12,6 @@ struct O {
     float y;
     float z;
 };
-
-extern float g_ParticleStep;
 
 void OffsetAnim_Update(void *o, int k)
 {

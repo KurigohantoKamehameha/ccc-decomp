@@ -1,7 +1,6 @@
 #include "game/tex_bank.h"
 #include "game/tex_bank_funcs.h"
-
-extern "C" TexBankEntry g_TexBankEntries[128];
+#include "game/tex_bank_globals.h"
 
 TexBankEntry *TexBank_FindFree(int *out)
 {

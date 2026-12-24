@@ -1,6 +1,5 @@
 #include "game/area_route_funcs.h"
-
-extern "C" int g_AreaRoute;
+#include "game/area_route_globals.h"
 
 int AreaRoute_Exists(void)
 {

@@ -8,8 +8,7 @@
 #include "game/field_funcs.h"
 #include "game/model_funcs.h"
 #include "game/event_funcs.h"
-
-extern "C" GameCamera *g_Camera;
+#include "game/camera_globals.h"
 
 struct V4 {
     float x, y, z, r;

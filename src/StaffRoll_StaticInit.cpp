@@ -1,6 +1,6 @@
 #include "game/staff_roll_funcs.h"
+#include "game/staff_roll_globals.h"
 
-extern "C" int g_StaffRollEffectPack;
 extern "C" char g_StaffRollGlobalDtorNode[];
 extern "C" int __record_needed_destruction(void *);
 

@@ -4,8 +4,9 @@
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/actor_globals.h"
+#include "game/camera_globals.h"
 
-extern "C" GameCamera *g_Camera;
 inline float WrapLow(float angle)
 {
     if (angle < -3.1415927f)
@@ -23,8 +24,6 @@ inline float WrapAngle(float angle)
 }
 
 extern "C" {
-extern int g_StickSteerFlags;
-extern float g_StickSteerYaw;
 float Camera_GetYaw(Camera *);
 }
 

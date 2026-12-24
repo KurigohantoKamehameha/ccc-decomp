@@ -1,8 +1,8 @@
 #include "game/field_obj.h"
 #include "game/field_obj_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/field_obj_globals.h"
 
-extern "C" char D_089BDAD0[];
 extern "C" char D_089BDB98[];
 
 void FieldObj_IsBarrier(FieldObj *fieldObj)

@@ -7,9 +7,9 @@
 #include "game/layout_funcs.h"
 #include "game/menu_input_funcs.h"
 #include "game/shop_funcs.h"
+#include "game/layout_globals.h"
+#include "game/shop_globals.h"
 extern "C" {
-extern const char *g_ShopShopCgr02Part, *g_ShopSharCsr00Part;
-extern int g_LayoutHidden;
 extern const char s_shar_32x32_00_6[1];
 extern const ScreenStateFunc Shop_UpdateCategoryMenu_method;
 }

@@ -5,10 +5,9 @@
 #include "game/obj_file_entry_funcs.h"
 #include "game/obj_file_funcs.h"
 #include "game/pack_file_funcs.h"
+#include "game/obj_file_globals.h"
 
 extern "C" {
-extern ObjFileList g_ObjFileList;
-extern char D_089BE6B8[];
 
 ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int flags, int size, int heap, void *(*create)(int, int), void (*release)(void *))
 {

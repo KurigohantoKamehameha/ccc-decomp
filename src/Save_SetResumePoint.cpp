@@ -3,11 +3,8 @@
 #include "game/flag_funcs.h"
 #include "game/save_funcs.h"
 #include "game/var_funcs.h"
-
-extern "C" {
-extern float g_ResumePosX, D_08B29654, g_ResumePosZ;
-extern int g_HasResumePoint;
-}
+#include "game/chara_pack_entry_globals.h"
+#include "game/save_globals.h"
 
 inline int Fix(int v)
 {

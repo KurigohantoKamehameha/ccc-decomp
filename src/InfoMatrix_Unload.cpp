@@ -11,15 +11,10 @@
 #include "game/res_table_funcs.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/info_matrix_globals.h"
 
 extern "C" {
-struct G {
-    int a, b;
-    void *rules[8];
-    void *images[8];
-};
 
-extern struct G g_InfoMatrixFiles;
 extern const ScreenStateFunc InfoMatrix_ReleasePack_method;
 
 void InfoMatrix_Unload(InfoMatrix *matrix)
@@ -46,8 +41,8 @@ void InfoMatrix_Unload(InfoMatrix *matrix)
     LayoutRes_Unload(0x420);
     LayoutRes_Unload(0x41F);
     for (j = 7; j >= 0; j--) {
-        File_Free(g_InfoMatrixFiles.rules[j]);
-        g_InfoMatrixFiles.rules[j] = 0;
+        File_Free(g_InfoMatrixFiles.models[j]);
+        g_InfoMatrixFiles.models[j] = 0;
         File_Free(g_InfoMatrixFiles.images[j]);
         g_InfoMatrixFiles.images[j] = 0;
     }

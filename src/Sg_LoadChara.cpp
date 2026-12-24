@@ -9,33 +9,25 @@
 #include "game/sg_chara_funcs.h"
 #include "game/sg_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/layout_globals.h"
+#include "game/sg_globals.h"
 extern "C" {
 typedef bool T;
 
-struct Files {
-    char p[0x10];
-    void *lines;
-    int linesSize;
-    void *text[5];
-    int size[5];
-};
-
-extern Files g_SgFiles;
-extern int g_LayoutHidden;
 void SgLines_Clear(void *);
 }
 
-inline void Clear(Files *d)
+inline void Clear(SgFiles *d)
 {
     for (int i = 4; i >= 0; i--) {
         File_Free(d->text[i]);
         d->text[i] = 0;
         d->size[i] = 0;
     }
-    if (d->lines) {
-        File_Free(d->lines);
-        d->lines = 0;
-        d->linesSize = 0;
+    if (d->lines.data) {
+        File_Free(d->lines.data);
+        d->lines.data = 0;
+        d->lines.size = 0;
     }
 }
 
@@ -52,9 +44,9 @@ bool Sg_LoadChara(Sg *sg, int id)
     const char *ex = (const char *)SgChara_MakeTextExPath(sg, id);
     if (!dat || !mob || !txb || !bin || !t1 || !t2 || !t3 || !t4)
         return 0;
-    Files *d = &g_SgFiles;
+    SgFiles *d = &g_SgFiles;
     Clear(d);
-    d->lines = File_Load(bin, 0, &d->linesSize, -1, 0, 0);
+    d->lines.data = File_Load(bin, 0, &d->lines.size, -1, 0, 0);
     d->text[0] = File_Load(t1, 0, &d->size[0], -1, 0, 0);
     d->text[1] = File_Load(t2, 0, &d->size[1], -1, 0, 0);
     d->text[2] = File_Load(t3, 0, &d->size[2], -1, 0, 0);
@@ -65,8 +57,8 @@ bool Sg_LoadChara(Sg *sg, int id)
         d->text[4] = 0;
         d->size[4] = 0;
     }
-    if (LayoutRes_Load(dat, 0x42C, (void *)1) && ResTable_Add(mob, 0x42C) && TexBank_Load((char *)txb, 0x265, 0) && d->lines &&
-        d->linesSize == 0x580 && d->text[0] && d->size[0] == 0x800 && d->text[1] && d->size[1] == 0x800 && d->text[2] &&
+    if (LayoutRes_Load(dat, 0x42C, (void *)1) && ResTable_Add(mob, 0x42C) && TexBank_Load((char *)txb, 0x265, 0) && d->lines.data &&
+        d->lines.size == 0x580 && d->text[0] && d->size[0] == 0x800 && d->text[1] && d->size[1] == 0x800 && d->text[2] &&
         d->size[2] == 0x800 && d->text[3] && d->size[3] == 0x800 && LayoutRes_CenterScripts(0x42C)) {
         Vec2A pos;
         SgParams m(sg->params);
@@ -82,7 +74,7 @@ bool Sg_LoadChara(Sg *sg, int id)
         Layout_SetFlags(l, g_LayoutHidden);
         Layout_TryPlayMotion(l, 6, 1, 0);
         SgLines_Clear(((char *)&sg->lines));
-        memcpy(((char *)&sg->lines), d->lines, d->linesSize);
+        memcpy(((char *)&sg->lines), d->lines.data, d->lines.size);
         memcpy(((char *)&sg->texts), d->text[0], d->size[0]);
         memcpy(((char *)&sg->texts[1]), d->text[1], d->size[1]);
         memcpy(((char *)&sg->texts[2]), d->text[2], d->size[2]);

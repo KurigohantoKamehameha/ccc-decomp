@@ -2,9 +2,8 @@
 #include "game/libc_funcs.h"
 #include "game/movie_funcs.h"
 #include "game/sound_funcs.h"
-
-extern "C" int g_Sound;
-extern "C" char g_MoviePlayback[];
+#include "game/movie_globals.h"
+#include "game/sound_globals.h"
 
 int Movie_Play(int p0)
 {

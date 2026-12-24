@@ -12,12 +12,11 @@ extern "C" {
 #include "game/scroll_bar_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/var_funcs.h"
+#include "game/sound_globals.h"
 
 struct Item {
     int a, b;
 };
-
-extern void *g_Sound;
 
 inline bool Hit(int i)
 {

@@ -10,6 +10,8 @@
 #include "game/layout_funcs.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/hud_globals.h"
+#include "game/sound_globals.h"
 struct Chara;
 
 struct BattleView : Battle {
@@ -19,11 +21,6 @@ struct BattleView : Battle {
         return s + i;
     }
 };
-
-extern "C" {
-extern float g_HudMpDrain;
-extern void *g_Sound;
-}
 
 inline void Se(int id, bool ch)
 {

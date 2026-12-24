@@ -1,6 +1,6 @@
 #include "game/gfx_funcs.h"
+#include "game/frame_globals.h"
 
-extern "C" int g_FrameVblanks;
 extern "C" int sceKernelDelayThread(unsigned int);
 extern "C" int sceKernelDelayThreadCB(unsigned int);
 extern "C" int sceDisplayWaitVblankStartCB(void);

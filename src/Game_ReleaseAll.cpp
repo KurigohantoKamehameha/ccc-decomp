@@ -6,11 +6,11 @@
 #include "game/main_menu_funcs.h"
 #include "game/number_funcs.h"
 #include "game/param_tables_funcs.h"
+#include "game/camera_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_CameraParams;
 
 void Game_ReleaseAll(void)
 {

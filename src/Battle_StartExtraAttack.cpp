@@ -4,6 +4,7 @@
 #include "game/battle_funcs.h"
 #include "game/battle_hud_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 extern "C" {
 struct BattleHudView : BattleHud {
     void Set(int i, int v)
@@ -14,8 +15,6 @@ struct BattleHudView : BattleHud {
         logSlots[i].d = 2;
     }
 };
-
-extern void *g_Sound;
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {

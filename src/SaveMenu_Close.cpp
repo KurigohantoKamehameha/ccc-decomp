@@ -1,7 +1,6 @@
 #include "game/save_menu.h"
 #include "game/save_menu_funcs.h"
-
-extern "C" SaveMenu *g_SaveMenu;
+#include "game/save_menu_globals.h"
 
 void SaveMenu_Close(void)
 {

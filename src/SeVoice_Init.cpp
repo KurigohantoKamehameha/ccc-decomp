@@ -3,6 +3,8 @@
 #include "game/psp_funcs.h"
 #include "game/se_voice_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/se_globals.h"
+#include "game/se_voice_globals.h"
 
 struct EffectParam {
     int mask;
@@ -20,8 +22,6 @@ int func_0899A054(int, int);
 int func_08999EF8(int, int);
 int func_0899B548(int);
 extern const char D_089BE878[1];
-extern void *g_SeVoiceBuffers[2];
-extern void *g_SeVoices;
 }
 
 inline void *New(unsigned size, int align)
@@ -56,7 +56,7 @@ int SeVoice_Init(void)
     r = sceSsSetEffectParam(&p);
     if (r < 0)
         return r;
-    g_SeVoices = Mem_New(0x588);
+    g_SeVoices = (SeVoices *)Mem_New(0x588);
     SeVoice_Clear();
     r = Sound_StartThread();
     if (r < 0)

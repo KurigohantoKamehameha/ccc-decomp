@@ -1,8 +1,8 @@
 #include "game/vec.h"
 #include "game/poem_funcs.h"
+#include "game/poem_globals.h"
 
 extern "C" {
-extern char D_089BD554[1];
 
 void Poem_GetLightPos(Vec2W *out, int a)
 {

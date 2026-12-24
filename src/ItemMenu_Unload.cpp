@@ -8,7 +8,7 @@
 #include "game/res_table_funcs.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/tex_bank_funcs.h"
-extern "C" char g_ItemMenuText[];
+#include "game/item_menu_globals.h"
 extern "C" const ScreenStateFunc ItemMenu_ReleasePack_method;
 
 void ItemMenu_Unload(ItemMenu *menu)

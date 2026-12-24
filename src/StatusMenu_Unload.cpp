@@ -7,12 +7,12 @@
 #include "game/res_table_funcs.h"
 #include "game/status_menu_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/status_menu_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern const ScreenStateFunc StatusMenu_ReleasePack_method;
-extern int g_StatusMenuText;
 
 void StatusMenu_Unload(int arg0)
 {

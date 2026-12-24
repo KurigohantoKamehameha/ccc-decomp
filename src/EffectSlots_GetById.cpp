@@ -1,8 +1,8 @@
 #include "game/effect_slot.h"
 #include "game/effect_slots_funcs.h"
+#include "game/effect_slots_globals.h"
 
 extern "C" {
-extern EffectSlot g_EffectSlots[0x24];
 
 Effect *EffectSlots_GetById(int key, int n)
 {

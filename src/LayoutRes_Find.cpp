@@ -1,6 +1,6 @@
 #include "game/layout_res.h"
+#include "game/layout_res_globals.h"
 struct LayoutRes;
-extern "C" LayoutResEntry g_LayoutRes[256];
 
 extern "C" LayoutRes *LayoutRes_Find(int id)
 {

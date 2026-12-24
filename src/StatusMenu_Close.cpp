@@ -1,7 +1,6 @@
 #include "game/status_menu.h"
 #include "game/status_menu_funcs.h"
-
-extern "C" StatusMenu *g_StatusMenu;
+#include "game/status_menu_globals.h"
 
 void StatusMenu_Close(void)
 {

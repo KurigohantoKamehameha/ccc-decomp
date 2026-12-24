@@ -2,8 +2,7 @@
 #include "game/osioki.h"
 #include "game/layout_funcs.h"
 #include "game/osioki_funcs.h"
-
-extern "C" int g_LayoutHidden;
+#include "game/layout_globals.h"
 
 void Osioki_PlayMotion12(Osioki *osioki)
 {

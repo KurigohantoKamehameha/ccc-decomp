@@ -7,10 +7,10 @@
 #include "game/tex_bank_funcs.h"
 #include "game/trigger_use_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 extern char D_089BC280[1], D_089BC2A8[1], D_089BC2D0[1], D_089BC2F0[1], D_089BC300[1];
-extern int g_Sound;
 
 void TriggerUse_LoadAssets(TriggerUse *triggerUse)
 {

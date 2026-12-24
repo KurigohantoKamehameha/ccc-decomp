@@ -1,10 +1,10 @@
 #include "game/load_wait_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_RootTask;
 extern int LoadWait_vtable;
 
 void *LoadWait_Ctor(LoadWait *loadWait)

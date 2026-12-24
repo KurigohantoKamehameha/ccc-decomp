@@ -1,8 +1,7 @@
 #include "game/reizyu_leo_funcs.h"
-
-extern "C" int g_ReizyuLeo;
+#include "game/reizyu_leo_globals.h"
 
 int ReizyuLeo_IsDone(void)
 {
-    return g_ReizyuLeo;
+    return (int)g_ReizyuLeo;
 }

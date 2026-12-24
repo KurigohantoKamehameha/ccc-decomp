@@ -1,8 +1,6 @@
 #include "game/tex_bank.h"
 #include "game/tex_bank_funcs.h"
-
-extern "C" int g_TexBankSlots[0x400];
-extern "C" TexBankEntry g_TexBankEntries[128];
+#include "game/tex_bank_globals.h"
 
 TexBankEntry *TexBank_Get(int id)
 {

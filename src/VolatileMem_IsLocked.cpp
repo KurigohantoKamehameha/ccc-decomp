@@ -1,6 +1,5 @@
 #include "game/volatile_mem_funcs.h"
-
-extern "C" int g_VolatileMemBase;
+#include "game/volatile_mem_globals.h"
 
 int VolatileMem_IsLocked(void)
 {

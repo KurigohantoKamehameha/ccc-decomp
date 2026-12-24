@@ -5,6 +5,8 @@
 #include "game/osioki_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/osioki_paths_funcs.h"
+#include "game/osioki_globals.h"
+#include "game/task_globals.h"
 
 extern "C" {
 struct O {
@@ -35,8 +37,6 @@ struct O {
 
 extern char Osioki_vtable[1];
 extern const ScreenStateFunc Osioki_LoadPack_method;
-extern void *g_RootTask;
-extern int g_OsiokiHp;
 void __vec_new(void *, int, int, void *);
 void OsiokiState_Ctor(void *);
 

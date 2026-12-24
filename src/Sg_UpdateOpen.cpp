@@ -5,6 +5,7 @@
 #include "game/sg_asset_funcs.h"
 #include "game/menu_indicator_funcs.h"
 #include "game/sg_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
 struct Info {
@@ -32,7 +33,6 @@ struct SgView {
     char profileReady;
 };
 
-extern int g_LayoutHidden;
 extern const ScreenStateFunc Sg_UpdateMain_method;
 extern const ScreenStateFunc Sg_Unload_method;
 T SgList_Get(void);

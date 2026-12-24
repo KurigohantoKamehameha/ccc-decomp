@@ -4,11 +4,11 @@
 #include "game/field_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/field_globals.h"
+#include "game/level_globals.h"
 
 extern "C" {
 extern char D_08A1FBC0[1], D_08A1FBD8[1];
-extern char D_08B6CA30[0x40];
-extern unsigned char g_LevelRequested;
 
 int Field_RequestLevelPak(int id)
 {

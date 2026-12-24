@@ -1,8 +1,7 @@
 #include "game/screen_buffers.h"
 #include "game/psp_funcs.h"
 #include "game/screen_fx_funcs.h"
-
-extern "C" int g_GuPixelFormat;
+#include "game/screen_fx_globals.h"
 
 void ScreenFx_End(ScreenBuffers *screenBuffers)
 {

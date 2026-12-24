@@ -1,6 +1,5 @@
 #include "game/prim_filter_funcs.h"
-
-extern "C" unsigned int g_PrimFilterFlags;
+#include "game/prim_filter_globals.h"
 
 void PrimFilter_SetFlags(unsigned int m)
 {

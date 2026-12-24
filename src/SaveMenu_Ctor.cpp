@@ -11,9 +11,9 @@ extern "C" {
 #include "game/layout_funcs.h"
 #include "game/save_menu_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern char SaveMenu_vtable[1];
-extern void *g_RootTask;
 extern const ScreenStateFunc SaveMenu_Update_method;
 extern const ScreenStateFunc SaveMenu_LoadPack_method;
 void SaveMenuState_Ctor(void *);

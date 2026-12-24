@@ -3,6 +3,8 @@
 #include "game/random_funcs.h"
 #include "game/screen_break_funcs.h"
 #include "game/screen_fx_funcs.h"
+#include "game/frame_globals.h"
+#include "game/screen_break_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -28,9 +30,7 @@ typedef struct Vtx {
     short u, v, x, y, z;
 } Vtx;
 
-extern Snap g_ScreenBreak;
 extern void *g_EffectWorkBuffer;
-extern int g_FrameIndex;
 char *sceGeEdramGetAddr(void);
 
 static inline void Put(Vtx *p, int u, int v, int x, int y, int z)
@@ -56,7 +56,7 @@ static inline void Step(int kind)
 
 void ScreenBreak_Start(int kind)
 {
-    Snap *s = &g_ScreenBreak;
+    Snap *s = (Snap *)&g_ScreenBreak;
     if ((s->flags & 1) || !g_EffectWorkBuffer)
         return;
     ScreenFx_Stop();

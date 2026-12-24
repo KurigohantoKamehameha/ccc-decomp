@@ -2,11 +2,11 @@
 #include "game/file_buf_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
+#include "game/day_result_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int D_089BB8A8;
 extern int DayResult_vtable;
 
 void *DayResult_Ctor(void *arg0)

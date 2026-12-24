@@ -1,5 +1,6 @@
 #include "game/psp_funcs.h"
 #include "game/screen_fx_funcs.h"
+#include "game/screen_fx_globals.h"
 
 extern "C" {
 typedef struct Vtx {
@@ -7,7 +8,6 @@ typedef struct Vtx {
     short x, y, z;
 } Vtx;
 
-extern int g_GuPixelFormat;
 char *sceGeEdramGetAddr(void);
 }
 

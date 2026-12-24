@@ -1,8 +1,7 @@
 #include "game/save_menu_funcs.h"
-
-extern "C" unsigned int g_SaveMenu;
+#include "game/save_menu_globals.h"
 
 int SaveMenu_IsDone(void)
 {
-    return g_SaveMenu < 1;
+    return (*(unsigned int *)&g_SaveMenu) < 1;
 }

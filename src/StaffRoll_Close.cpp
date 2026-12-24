@@ -1,7 +1,6 @@
 #include "game/staff_roll.h"
 #include "game/staff_roll_funcs.h"
-
-extern "C" StaffRoll *g_StaffRoll;
+#include "game/staff_roll_globals.h"
 
 void StaffRoll_Close(void)
 {

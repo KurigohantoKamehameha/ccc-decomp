@@ -1,6 +1,7 @@
 #include "game/field_asset_funcs.h"
 #include "game/palette_anim_funcs.h"
 #include "game/prop_table_funcs.h"
+#include "game/prop_table_globals.h"
 
 struct FL {
     unsigned f;
@@ -11,8 +12,6 @@ struct T {
     char pad[0x6C];
     char m[4];
 };
-
-extern "C" int g_PropCount;
 
 void FieldAsset_UpdatePropColors(void)
 {

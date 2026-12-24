@@ -16,6 +16,8 @@
 #include "game/battle_cmd_funcs.h"
 #include "game/master_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/hud_globals.h"
+#include "game/sound_globals.h"
 
 struct Color4 {
     unsigned char a, b, c, d;
@@ -83,9 +85,7 @@ struct Pad {
 };
 
 extern "C" {
-extern void *g_Sound;
 extern Pad g_Pad;
-extern float g_HudMpDrain;
 extern unsigned char g_BattleHelpVisible;
 
 struct G1 {

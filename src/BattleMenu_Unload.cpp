@@ -13,14 +13,13 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/battle_hud_globals.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 typedef struct L {
     char d[0x60];
 } L;
-
-extern int g_ResultSe;
-extern void *g_Sound;
 
 void BattleMenu_Unload(BattleHud *hud)
 {

@@ -7,10 +7,11 @@
 #include "game/list_cursor_funcs.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/shop_funcs.h"
+#include "game/layout_globals.h"
+#include "game/shop_globals.h"
 
 extern "C" {
-extern const char *g_LayoutHidden, *g_ShopItemListShopTtl01Part, *g_ShopItemListShopCgr03Part, *g_ShopShar32x3212Part,
-    *g_ShopItemListSharCsr03Part, *g_ShopShopHelp00Part;
+extern const char *g_ShopItemListShopTtl01Part, *g_ShopItemListShopCgr03Part;
 }
 
 inline void SetBar(Shop *s, int n)

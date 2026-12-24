@@ -3,12 +3,8 @@
 #include "game/atrac_funcs.h"
 #include "game/obj_file_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/at3_globals.h"
 
-extern "C" unsigned char g_At3Playing[];
-extern "C" unsigned char g_At3Stopping[];
-extern "C" int g_At3Positions[];
-extern "C" int g_At3States[];
-extern "C" int g_At3Threads[];
 extern "C" char D_089BE864[];
 extern "C" int sceKernelCreateThread(const char *, int (*)(unsigned int, void *), int, int, unsigned int, void *);
 extern "C" int sceKernelStartThread(int, unsigned int, void *);

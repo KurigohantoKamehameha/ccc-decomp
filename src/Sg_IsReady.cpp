@@ -1,5 +1,6 @@
 #include "game/screen_state.h"
 #include "game/sg_funcs.h"
+#include "game/sg_globals.h"
 
 extern "C" {
 typedef struct Q Q;
@@ -17,12 +18,11 @@ struct T {
     Q q;
 };
 
-extern T *g_Sg;
 extern const ScreenStateFunc Sg_UpdateOpen_method;
 
 extern unsigned char Sg_IsReady(void)
 {
-    T *t = g_Sg;
+    T *t = (T *)g_Sg;
     if (!t)
         return 0;
     Q *q = &t->q;

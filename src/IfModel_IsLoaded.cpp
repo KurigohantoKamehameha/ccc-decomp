@@ -1,7 +1,6 @@
 #include "game/if_model.h"
 #include "game/if_model_funcs.h"
-
-extern "C" struct IfModel *g_IfModel;
+#include "game/if_model_globals.h"
 
 int IfModel_IsLoaded(void)
 {

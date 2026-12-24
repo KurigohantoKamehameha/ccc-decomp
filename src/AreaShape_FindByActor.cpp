@@ -1,7 +1,6 @@
 #include "game/area_shape.h"
 #include "game/area_shape_funcs.h"
-
-extern "C" DListNode g_AreaShapeList;
+#include "game/area_shape_globals.h"
 
 AreaShape *AreaShape_FindByActor(Actor *owner)
 {

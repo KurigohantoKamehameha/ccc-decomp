@@ -1,6 +1,5 @@
 #include "game/effect_render_funcs.h"
-
-extern "C" unsigned char g_EffectTexCount;
+#include "game/effect_globals.h"
 
 void EffectRender_ResetTexCount(void)
 {

@@ -3,6 +3,7 @@
 #include "game/load_screen_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/pack_file_funcs.h"
+#include "game/tutorial_globals.h"
 
 extern "C" {
 typedef struct Bank
@@ -12,7 +13,6 @@ typedef struct Bank
 } Bank;
 
 extern int Pak_PendingCount(void);
-extern const char *g_TutorialNames[1];
 extern const char s_interface_tutorial_tutorial_s_txb[1];
 extern void TexBank_Load(char *, int, void *);
 extern Bank *TexBank_Get(int);

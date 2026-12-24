@@ -6,12 +6,12 @@
 #include "game/res_table_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/sound_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern const ScreenStateFunc D_089BC790;
-extern int g_Sound;
 
 void DungeonSelect_Unload(void *arg0)
 {

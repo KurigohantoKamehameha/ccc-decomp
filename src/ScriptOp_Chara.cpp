@@ -36,6 +36,7 @@
 #include "game/var_funcs.h"
 #include "game/list_link_funcs.h"
 #include "game/chara_param_funcs.h"
+#include "game/script_context_globals.h"
 
 struct V3 {
     float x, y, z;
@@ -125,7 +126,6 @@ struct Pt {
 
 void CharaPack_ReleaseByCharaId(int);
 
-extern ScriptContext g_ScriptContext;
 extern int D_08A2A248;
 extern int D_08A2A24C;
 void CharaPack_SetPosition(int, V3 *);

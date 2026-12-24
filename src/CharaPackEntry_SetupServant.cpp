@@ -6,6 +6,8 @@
 #include "game/chara_funcs.h"
 #include "game/chara_pack_entry_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/chara_pack_entry_globals.h"
+#include "game/save_globals.h"
 struct Eq;
 
 struct GS {
@@ -16,8 +18,6 @@ struct GS {
 
 extern "C" {
 extern GS g_GameState;
-extern float g_ResumePosX, D_08B29654, g_ResumePosZ;
-extern int g_HasResumePoint;
 
 void CharaPackEntry_SetupServant(CharaPackInfo *info)
 {

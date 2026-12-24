@@ -10,13 +10,13 @@
 #include "game/script_funcs.h"
 #include "game/shape_funcs.h"
 #include "game/sphere_funcs.h"
+#include "game/area_shape_globals.h"
 
 struct TriggerZone : DesignMarker {
     short Id() const { return id & 0xFFFF; }
 };
 
 extern "C" {
-extern AreaShapeNode g_AreaShapeList;
 
 void Actor_EnterTriggerZone(Actor *actor)
 {
@@ -37,7 +37,7 @@ void Actor_EnterTriggerZone(Actor *actor)
     position.x = actor->pos.x;
     position.y = actor->pos.y;
     position.z = actor->pos.z;
-    for (AreaShapeNode *node = g_AreaShapeList.next; node != &g_AreaShapeList; node = node->next) {
+    for (AreaShapeNode *node = (*(AreaShapeNode *)&g_AreaShapeList).next; node != ((AreaShapeNode *)&g_AreaShapeList); node = node->next) {
         AreaShape *area = node->shape;
         if (area->flags & 1)
             continue;

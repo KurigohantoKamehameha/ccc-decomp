@@ -1,10 +1,10 @@
 #include "game/effect_screen_funcs.h"
 #include "game/effect_system_funcs.h"
+#include "game/effect_system_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_EffectSystem;
 
 void EffectSystem_SetWorkBuffer(int arg0)
 {

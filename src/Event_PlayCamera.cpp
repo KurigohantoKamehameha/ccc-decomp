@@ -4,6 +4,7 @@
 #include "game/game_camera_funcs.h"
 #include "game/event_funcs.h"
 #include "game/cam_bank_funcs.h"
+#include "game/camera_globals.h"
 
 struct Vec3WView : Vec3W {
     Vec3WView(float a, float b, float c)
@@ -14,7 +15,6 @@ struct Vec3WView : Vec3W {
     }
 };
 
-extern "C" GameCamera *g_Camera;
 extern "C" int EventRes_GetCount(void *, int);
 extern "C" void **EventRes_GetCamBank(void *, int);
 

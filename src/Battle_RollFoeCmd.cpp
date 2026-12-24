@@ -5,6 +5,7 @@
 #include "game/pad_funcs.h"
 #include "game/battle_cmd_funcs.h"
 #include "game/battle_funcs.h"
+#include "game/sound_globals.h"
 extern "C" {
 struct LocalPad {
     char p0[0x44];
@@ -16,7 +17,6 @@ struct LocalPad {
 };
 
 extern LocalPad g_Pad;
-extern void *g_Sound;
 extern int g_RollCmdActions[1];
 void BattleHud_OpenSupport(BattleHud *, int);
 

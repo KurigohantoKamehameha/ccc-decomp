@@ -2,12 +2,9 @@
 #include "game/event_res.h"
 #include "game/event_res_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/event_res_globals.h"
 
 extern "C" {
-extern char D_089BD724[];
-extern char D_089BD738[];
-extern char D_089BD74C[];
-extern char D_089BD760[];
 
 int EventRes_RefreshCharaPaks(EventRes *eventRes, int arg)
 {

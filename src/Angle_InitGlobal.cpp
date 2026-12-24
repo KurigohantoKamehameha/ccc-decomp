@@ -1,6 +1,5 @@
 #include "game/angle_funcs.h"
-
-extern "C" float D_08A29A58;
+#include "game/angle_globals.h"
 
 void Angle_InitGlobal(void)
 {

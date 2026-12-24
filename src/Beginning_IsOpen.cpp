@@ -1,6 +1,5 @@
 #include "game/beginning_funcs.h"
-
-extern "C" int g_Beginning;
+#include "game/beginning_globals.h"
 
 int Beginning_IsOpen(void)
 {

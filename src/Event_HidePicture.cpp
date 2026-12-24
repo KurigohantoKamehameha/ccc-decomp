@@ -1,5 +1,6 @@
 #include "game/event.h"
 #include "game/event_funcs.h"
+#include "game/surface_globals.h"
 
 extern "C" {
 typedef struct Slot {
@@ -8,7 +9,6 @@ typedef struct Slot {
     unsigned int flags;
 } Slot;
 
-extern unsigned int g_SurfaceHidden;
 int EventRes_GetCount(void *res, int a);
 Slot *EventRes_GetPicture(void *res, int i);
 

@@ -1,12 +1,11 @@
 #include "game/particle.h"
 #include "game/particle_funcs.h"
 #include "game/particle_pool_funcs.h"
+#include "game/particle_pool_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-extern ParticlePool g_ParticlePool;
 
 static inline void SetId(Particle *e, short id)
 {

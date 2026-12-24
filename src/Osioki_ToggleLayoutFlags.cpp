@@ -1,8 +1,8 @@
 #include "game/layout.h"
 #include "game/osioki.h"
 #include "game/osioki_funcs.h"
+#include "game/layout_globals.h"
 
-extern "C" int g_LayoutHidden;
 extern "C" int Layout_SetFlags(Layout *, int, int);
 extern "C" int Layout_ClearFlags(Layout *, int, int);
 

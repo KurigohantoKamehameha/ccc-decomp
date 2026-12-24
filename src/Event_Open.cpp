@@ -2,8 +2,8 @@
 #include "game/event_funcs.h"
 #include "game/field_effect_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/event_globals.h"
 struct T;
-extern "C" struct T *g_Event;
 
 void Event_Open(int a)
 {
@@ -17,6 +17,6 @@ void Event_Open(int a)
             Event_Ctor(p, a);
             r = p;
         }
-        g_Event = r;
+        g_Event = (Event *)r;
     }
 }

@@ -1,6 +1,7 @@
 #include "game/movie_audio.h"
 #include "game/movie_audio_funcs.h"
 #include "game/movie_sync_funcs.h"
+#include "game/movie_audio_globals.h"
 
 extern "C" {
 typedef struct X {
@@ -8,8 +9,6 @@ typedef struct X {
     MovieAudio *c;
 } X;
 
-extern int g_MovieAudioPlayed;
-extern int g_MovieAudioMissed;
 int sceKernelWaitSema(int, int, void *);
 int sceKernelSignalSema(int, int);
 int sceKernelDelayThread(unsigned int);

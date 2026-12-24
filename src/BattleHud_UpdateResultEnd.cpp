@@ -4,6 +4,7 @@ extern "C" {
 #include "game/battle_funcs.h"
 #include "game/battle_hud_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 typedef struct G64 {
     char p[0x54];
@@ -18,8 +19,6 @@ inline bool IsZero(int v)
 {
     return v == 0;
 }
-
-extern void *g_Sound;
 
 int BattleHud_UpdateResultEnd(BattleHud *hud)
 {

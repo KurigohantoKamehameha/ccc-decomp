@@ -4,11 +4,11 @@
 #include "game/layout_funcs.h"
 #include "game/progress_funcs.h"
 #include "game/se_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
 typedef struct StateHandler StateHandler;
 
-extern unsigned int g_LayoutHidden;
 extern const ScreenStateFunc Progress_Unload_method;
 
 void Progress_UpdateMain(Progress *menu)

@@ -1,11 +1,11 @@
 #include "game/heap_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/se_voice_funcs.h"
+#include "game/se_globals.h"
+#include "game/se_voice_globals.h"
 
 extern "C" {
 int func_0899ADCC(void);
-extern void *g_SeVoices;
-extern void *g_SeVoiceBuffers[2];
 }
 
 struct Holder {

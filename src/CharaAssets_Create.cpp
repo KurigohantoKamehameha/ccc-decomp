@@ -1,7 +1,7 @@
 #include "game/character_assets.h"
 #include "game/chara_assets_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" struct CharacterAssets *g_CharaAssets;
+#include "game/chara_assets_globals.h"
 
 bool CharaAssets_Create(void)
 {

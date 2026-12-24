@@ -1,12 +1,12 @@
 #include "game/logo_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/logo_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern int s_interface_logo_0000_txb;
-extern int g_Logo;
 
 void Logo_LoadAssets(void)
 {
@@ -21,7 +21,7 @@ void Logo_LoadAssets(void)
             Logo_Update((Logo *)temp_v0);
             var_s1 = temp_v0;
         }
-        g_Logo = var_s1;
+        g_Logo = (Logo *)var_s1;
     }
 }
 

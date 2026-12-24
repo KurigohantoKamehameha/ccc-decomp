@@ -1,9 +1,9 @@
 #include "game/dialog_box_funcs.h"
 #include "game/layout_res_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dialog_globals.h"
 
 extern "C" {
-extern int g_DialogWindowLayer;
 
 void DialogBox_SetFrameLayer(int param_1)
 {

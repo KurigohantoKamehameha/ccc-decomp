@@ -2,8 +2,7 @@
 #include "game/save.h"
 #include "game/game_flags.h"
 #include "game/dead_end_funcs.h"
-
-extern "C" struct DeadEnd *g_DeadEnd;
+#include "game/dead_end_globals.h"
 
 void DeadEnd_Close(void)
 {

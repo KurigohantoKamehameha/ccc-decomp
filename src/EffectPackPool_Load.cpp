@@ -2,9 +2,9 @@
 #include "game/effect_pack_funcs.h"
 #include "game/effect_pack_pool_funcs.h"
 #include "game/effect_system_funcs.h"
+#include "game/effect_pack_pool_globals.h"
 
 extern "C" {
-extern EffectPackPool g_EffectPackPool;
 
 static inline int Start(EffectPack *s, int t, int a, int b, int c)
 {

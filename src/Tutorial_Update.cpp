@@ -5,7 +5,7 @@ extern "C" {
 #include "game/screen_fx_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tutorial_funcs.h"
-extern void *g_Sound;
+#include "game/sound_globals.h"
 
 inline bool Hit(int i)
 {

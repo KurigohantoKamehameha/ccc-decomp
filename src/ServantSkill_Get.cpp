@@ -2,6 +2,7 @@
 extern "C" {
 #include "game/servant_skill_funcs.h"
 #include "game/flag_funcs.h"
+#include "game/servant_skill_globals.h"
 }
 
 struct SkillEntry {
@@ -15,7 +16,6 @@ struct SkillTable {
     short special;
 };
 
-extern "C" SkillTable *g_ServantSkillTables[26];
 extern "C" int SkillEntry_GetIfUnlocked(const SkillEntry *, int, unsigned char);
 
 int ServantSkill_Get(int character, int set, int group, int index, unsigned char unlock)

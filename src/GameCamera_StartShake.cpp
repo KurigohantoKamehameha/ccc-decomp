@@ -1,4 +1,5 @@
 #include "game/vec_copy.h"
+#include "game/camera_globals.h"
 
 typedef struct GameCamera
 {
@@ -16,8 +17,6 @@ typedef struct GameCamera
 } GameCamera;
 
 extern "C" {
-extern int g_CameraShakeFrame;
-extern float g_CameraShakePhaseX, g_CameraShakePhaseY;
 
 void GameCamera_StartShake(GameCamera *state, int mode, int duration, float first, float second)
 {

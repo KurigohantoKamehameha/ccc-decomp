@@ -6,10 +6,9 @@
 #include "game/layout_res_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/layout_globals.h"
 
 typedef struct StateHandler StateHandler;
-
-extern unsigned int g_LayoutHidden;
 
 extern const char s_interface_bbc_bbc_dat[1];
 extern const char s_interface_bbc_bbc_mot_mob[1];

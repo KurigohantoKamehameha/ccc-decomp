@@ -2,12 +2,7 @@
 #include "game/psp_funcs.h"
 #include "game/se_voice_funcs.h"
 #include "game/sound_funcs.h"
-
-struct Mgr {
-    int thread;
-    int serial;
-    struct SeVoice ch[32];
-};
+#include "game/se_globals.h"
 
 struct Tone {
     unsigned char volL;
@@ -17,7 +12,7 @@ struct Tone {
     int f4;
 };
 
-inline void Chan_Start(struct SeVoice *c, struct Mgr *m, unsigned char on)
+inline void Chan_Start(struct SeVoice *c, SeVoices *m, unsigned char on)
 {
     m->serial++;
     c->used = on;
@@ -26,7 +21,6 @@ inline void Chan_Start(struct SeVoice *c, struct Mgr *m, unsigned char on)
 }
 
 extern "C" {
-extern struct Mgr *g_SeVoices;
 
 int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsigned char single)
 {
@@ -34,18 +28,18 @@ int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsig
     bool found = false;
     if (single) {
         for (int i = 0; i < 32; i++) {
-            if (g_SeVoices->ch[i].used && g_SeVoices->ch[i].bank == bank && g_SeVoices->ch[i].program == prog &&
-                g_SeVoices->ch[i].tone == tone) {
-                Sound_StopNote(g_SeVoices->ch[i].serial, 0);
+            if (g_SeVoices->voices[i].used && g_SeVoices->voices[i].bank == bank && g_SeVoices->voices[i].program == prog &&
+                g_SeVoices->voices[i].tone == tone) {
+                Sound_StopNote(g_SeVoices->voices[i].serial, 0);
                 found = true;
-                c = &g_SeVoices->ch[i];
+                c = &g_SeVoices->voices[i];
             }
         }
     }
     if (!found) {
         for (int i = 0; i < 32; i++) {
-            if (!g_SeVoices->ch[i].used) {
-                c = &g_SeVoices->ch[i];
+            if (!g_SeVoices->voices[i].used) {
+                c = &g_SeVoices->voices[i];
                 found = true;
                 break;
             }
@@ -56,7 +50,7 @@ int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsig
     struct Tone t;
     t.volL = fade > 0 ? 0 : (unsigned char)vol;
     t.panL = pan;
-    struct Mgr *m = g_SeVoices;
+    SeVoices *m = g_SeVoices;
     t.volR = fade > 0 ? 0 : (unsigned char)vol;
     t.panR = pan;
     t.f4 = 0;

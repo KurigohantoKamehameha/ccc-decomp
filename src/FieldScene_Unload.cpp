@@ -25,9 +25,9 @@
 #include "game/script_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/treasure_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
-extern int g_Camera;
 
 void FieldScene_Unload(FieldScene *fieldScene)
 {

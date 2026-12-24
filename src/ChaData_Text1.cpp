@@ -1,6 +1,5 @@
 #include "game/cha_data_funcs.h"
-
-extern "C" char *g_ChaDataText;
+#include "game/cha_data_globals.h"
 
 char *ChaData_Text1(int i)
 {

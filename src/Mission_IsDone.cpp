@@ -1,8 +1,7 @@
 #include "game/mission_funcs.h"
-
-extern "C" unsigned int g_Mission;
+#include "game/mission_globals.h"
 
 int Mission_IsDone(void)
 {
-    return g_Mission < 1;
+    return (*(unsigned int *)&g_Mission) < 1;
 }

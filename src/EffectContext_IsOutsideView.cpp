@@ -2,7 +2,7 @@
 #include "game/effect_view.h"
 #include "game/effect_context_funcs.h"
 #include "game/vfpu_funcs.h"
-extern "C" EffectView g_EffectContext;
+#include "game/effect_context_globals.h"
 
 bool EffectContext_IsOutsideView(float x, float y, float z, float r)
 {

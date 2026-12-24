@@ -3,9 +3,9 @@
 #include "game/layout_funcs.h"
 #include "game/poem_funcs.h"
 #include "game/task_funcs.h"
+#include "game/poem_globals.h"
 
 extern int Poem_vtable;
-extern int Poem_ifaceVtable;
 
 int Poem_Ctor(int param_1, unsigned int param_2)
 

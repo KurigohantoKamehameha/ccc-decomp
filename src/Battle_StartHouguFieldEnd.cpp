@@ -1,6 +1,8 @@
 #include "game/battle.h"
 #include "game/battle_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/battle_fade_globals.h"
+#include "game/sound_globals.h"
 
 struct Effect {
     int mode;
@@ -15,14 +17,6 @@ struct SoundTrack {
     char pad[0x20];
     int track;
 };
-
-struct Sound {
-    int field0;
-    SoundTrack stream;
-};
-
-extern "C" Effect *g_BattleFadeEffect;
-extern "C" Sound *g_Sound;
 
 struct BattleReference {
     Battle *pointer;
@@ -41,7 +35,7 @@ void Battle_StartHouguFieldEnd(Battle *battle)
     g_BattleFadeEffect->last = -1;
 
     Sound *sound = g_Sound;
-    SoundTrack *stream = &sound->stream;
+    SoundTrack *stream = &(*(SoundTrack *)&sound->channels);
     if (stream->track != battle->track) {
         BattleReference saved(battle);
         int fadeTicks = 15;

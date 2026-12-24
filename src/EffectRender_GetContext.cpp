@@ -1,8 +1,7 @@
 #include "game/effect_render_funcs.h"
-
-extern "C" char g_EffectRenderContext[];
+#include "game/effect_render_globals.h"
 
 void *EffectRender_GetContext(void)
 {
-    return g_EffectRenderContext;
+    return ((char *)&g_EffectRenderContext);
 }

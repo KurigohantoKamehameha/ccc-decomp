@@ -1,11 +1,5 @@
 #include "game/area_trigger_funcs.h"
-
-extern "C" int g_TriggerCurrent;
-extern "C" int g_TriggerLeaveScript;
-extern "C" int g_TriggerCurrentId;
-extern "C" int g_TriggerLastId;
-extern "C" int g_TriggerScriptValue;
-extern "C" int g_TriggerScripts;
+#include "game/field_trigger_globals.h"
 
 void AreaTrigger_ClearCurrent(void)
 {

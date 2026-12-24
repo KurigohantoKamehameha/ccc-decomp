@@ -1,6 +1,5 @@
 #include "game/effect_time_funcs.h"
-
-extern "C" float g_EffectStep;
+#include "game/effect_globals.h"
 
 void EffectTime_SetStep(float x)
 {

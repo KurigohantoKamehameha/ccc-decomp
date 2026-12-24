@@ -1,7 +1,6 @@
 #include "game/game_camera_funcs.h"
 #include "game/task_funcs.h"
-
-extern "C" int g_RootTask;
+#include "game/task_globals.h"
 
 void GameCamera_Register(int p0)
 {

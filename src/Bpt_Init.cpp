@@ -1,7 +1,7 @@
 #include "game/bpt.h"
 #include "game/bpt_funcs.h"
 #include "game/task_funcs.h"
-extern "C" int g_RootTask;
+#include "game/task_globals.h"
 
 void Bpt_Init(Bpt *bpt)
 {

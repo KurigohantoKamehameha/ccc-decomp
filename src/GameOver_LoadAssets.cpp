@@ -5,14 +5,13 @@
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/game_over_globals.h"
 
 extern "C" {
 extern char s_interface_gameover_gov_00_txb[1];
 extern char s_interface_gameover_gov_00_dat[1];
 extern char s_interface_gameover_gov_loop_00_dat[1];
 extern char s_interface_gameover_gov_mot_mob[1];
-extern void *g_GameOverScreen;
-extern int g_GameOverResult;
 
 void GameOver_LoadAssets(void)
 {
@@ -50,7 +49,7 @@ void GameOver_LoadAssets(void)
         GameOver_Ctor((GameOver *)memory);
         state = memory;
     }
-    g_GameOverScreen = state;
+    g_GameOverScreen = (GameOver *)state;
     GameOver_SetupLayout((int)state);
     g_GameOverResult = 1;
 }

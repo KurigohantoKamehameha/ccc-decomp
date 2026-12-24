@@ -8,6 +8,7 @@
 #include "game/layout_funcs.h"
 #include "game/text_funcs.h"
 #include "game/popup_dialog_funcs.h"
+#include "game/layout_globals.h"
 
 struct Rect {
     float x, y, w, h;
@@ -16,8 +17,6 @@ struct Rect {
 extern "C" {
 extern const char s_act_no_00[1], s_turn_no_00[1], s_turn_no_01[1], s_turn_name[1];
 extern const int g_BattleHudDigitImages[10];
-extern int g_LayoutHidden;
-extern Pos2 g_LayoutTextScale;
 }
 
 void BattleHud_Draw(BattleHud *hud)

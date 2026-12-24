@@ -3,9 +3,9 @@
 #include "game/field_obj_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
-extern char *g_FieldObjLists[1];
 extern char D_089BDA6C[1];
 
 void FieldObj_ToggleJinakoDoor(int n0, int zz22)
@@ -14,8 +14,8 @@ void FieldObj_ToggleJinakoDoor(int n0, int zz22)
     FieldObj *o = 0;
     int i;
     for (i = 0; i < 4; i++) {
-        head = (FieldObjNode *)(g_FieldObjLists[i] + 0x230);
-        for (head = head->next; head != (FieldObjNode *)(g_FieldObjLists[i] + 0x230); head = head->next) {
+        head = (FieldObjNode *)(((char * *)g_FieldObjLists)[i] + 0x230);
+        for (head = head->next; head != (FieldObjNode *)(((char * *)g_FieldObjLists)[i] + 0x230); head = head->next) {
             o = head->obj;
             if (strcmp(o->name, D_089BDA6C) == 0 && n0 == o->id) {
                 if (zz22) {

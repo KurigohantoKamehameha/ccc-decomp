@@ -4,6 +4,7 @@
 #include "game/libc_funcs.h"
 #include "game/movie_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 typedef struct VoiceBank {
@@ -11,12 +12,6 @@ typedef struct VoiceBank {
     int id;
 } VoiceBank;
 
-typedef struct GallerySound {
-    int f0;
-    VoiceBank bank;
-} GallerySound;
-
-extern GallerySound *g_Sound;
 extern const char s_movie_demo_02d_pmf[1];
 extern const ScreenStateFunc Gallery_UpdateSelect_method;
 
@@ -29,7 +24,7 @@ void Gallery_UpdateMovie(Gallery *gallery)
         break;
     case 1:
         if (--gallery->delay <= 0) {
-            VoiceBank *bank = &g_Sound->bank;
+            VoiceBank *bank = &(*(VoiceBank *)&g_Sound->channels);
             gallery->voiceId = bank->id;
             Sound_StopVoice((Sound *)g_Sound, 0, 0);
             Gallery_SetPhase((ScreenState *)&gallery->sequence, 2);

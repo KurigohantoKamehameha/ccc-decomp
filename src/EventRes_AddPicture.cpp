@@ -1,9 +1,9 @@
 #include "game/vec.h"
 #include "game/event_res_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/surface_globals.h"
 
 extern "C" {
-extern unsigned int g_SurfaceHidden;
 
 typedef struct Spr {
     Vec2A pos;

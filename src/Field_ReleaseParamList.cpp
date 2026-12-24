@@ -1,7 +1,6 @@
 #include "game/field_funcs.h"
 #include "game/file_funcs.h"
-
-extern "C" int g_FieldParamTable;
+#include "game/field_globals.h"
 
 void Field_ReleaseParamList(void)
 {

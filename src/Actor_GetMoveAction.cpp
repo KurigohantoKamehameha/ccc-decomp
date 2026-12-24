@@ -8,11 +8,10 @@
 #include "game/libc_funcs.h"
 #include "game/motion_funcs.h"
 #include "game/sound_funcs.h"
-
-extern "C" GameCamera *g_Camera;
+#include "game/camera_globals.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern void *g_Sound;
 extern const double D_089AF428;
 }
 

@@ -10,11 +10,11 @@
 #include "game/load_screen_funcs.h"
 #include "game/play_time_funcs.h"
 #include "game/skill_icon_funcs.h"
+#include "game/game_globals.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 extern const char D_08A2117C[];
-extern unsigned char g_GameSuspended;
-extern void *g_Sound;
 void func_08988230(void);
 int Pak_Request(const char *, unsigned, int, void *(*)(int, int), void (*)(void *));
 int Pak_PendingCount(void);

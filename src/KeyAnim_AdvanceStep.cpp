@@ -1,9 +1,9 @@
 #include "game/key_anim.h"
 #include "game/value_anims.h"
 #include "game/key_anim_funcs.h"
+#include "game/effect_globals.h"
 
 extern "C" {
-extern int g_EffectTag;
 
 FloatKey *KeyAnim_AdvanceStep(KeyAnim *keyAnim, void *p1, unsigned char p2, float dt)
 {

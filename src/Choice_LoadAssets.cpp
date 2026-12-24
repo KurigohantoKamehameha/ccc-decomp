@@ -1,9 +1,9 @@
 #include "game/choice_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
-extern int g_RootTask;
 
 void Choice_LoadAssets(int param_1)
 {

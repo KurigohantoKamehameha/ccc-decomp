@@ -8,11 +8,11 @@
 #include "game/layout_funcs.h"
 #include "game/sg_dir_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
 extern const char SgDir_vtable[1];
 extern const ScreenStateFunc SgDir_LoadAssets_method;
-extern void *g_RootTask;
 extern void __vec_new(Surface *, int, unsigned int, void (*)(Surface *));
 
 SgDir *SgDir_Ctor(SgDir *menu, int selection)

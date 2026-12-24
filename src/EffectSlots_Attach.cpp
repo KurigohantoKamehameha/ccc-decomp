@@ -4,9 +4,9 @@
 #include "game/effect_slots_funcs.h"
 #include "game/effect_system_funcs.h"
 #include "game/field_effect_funcs.h"
+#include "game/effect_globals.h"
 
 extern "C" {
-extern unsigned short g_EffectCallbackAfterFlag;
 
 Effect *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0)
 {

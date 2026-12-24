@@ -1,6 +1,6 @@
 #include "game/number_funcs.h"
+#include "game/text_globals.h"
 
-extern "C" float g_DigitWidth;
 extern "C" float g_DigitHeight;
 
 void Number_StaticInit(void)

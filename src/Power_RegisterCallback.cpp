@@ -1,12 +1,12 @@
 #include "game/debug_funcs.h"
 #include "game/power_funcs.h"
+#include "game/debug_globals.h"
 
 extern "C" char D_089BE758[];
 extern "C" int sceKernelCreateCallback(const char *, int (*)(int, int, void *), void *);
 extern "C" int scePowerRegisterCallback(int, int);
 extern "C" int D_08A29A18;
 extern "C" int D_08A29A1C;
-extern "C" void *g_DebugPrintHook;
 
 int Power_RegisterCallback(void)
 {

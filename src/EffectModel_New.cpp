@@ -4,6 +4,7 @@
 #include "game/effect_model_funcs.h"
 #include "game/heap_funcs.h"
 #include "game/model_funcs.h"
+#include "game/effect_model_globals.h"
 
 struct Mat4V {
     Vec4 v[4];
@@ -11,7 +12,6 @@ struct Mat4V {
 
 extern "C" {
 int sceKernelDcacheWritebackRange(const void *, unsigned);
-extern const char D_08A1F760[1];
 }
 
 struct ModelBase {

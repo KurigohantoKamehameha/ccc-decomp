@@ -3,6 +3,8 @@
 #include "game/file_sys_funcs.h"
 #include "game/heap_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/file_globals.h"
+#include "game/obj_file_globals.h"
 
 extern "C" {
 typedef struct FsConfig {
@@ -10,9 +12,9 @@ typedef struct FsConfig {
         maxPath;
 } FsConfig;
 
-extern char D_089BE6B0[1], D_089BE6B8[1];
+extern char D_089BE6B0[1];
 extern void *D_08B6C450;
-extern int g_FileLoader, D_08B6C458;
+extern int D_08B6C458;
 int sceUmdCheckMedium(void);
 int sceUmdWaitDriveStatCB(int, int);
 int sceUmdActivate(int, const char *);

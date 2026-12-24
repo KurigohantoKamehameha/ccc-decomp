@@ -5,7 +5,7 @@
 #include "game/cam_bank_funcs.h"
 #include "game/game_camera_funcs.h"
 #include "game/vec3_funcs.h"
-extern "C" GameCamera *g_Camera;
+#include "game/camera_globals.h"
 
 void BattleUnit_StartMotionCamera(BattleUnit *unit, int arg1)
 {

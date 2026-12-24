@@ -1,8 +1,7 @@
 #include "game/game_flow_funcs.h"
-
-extern "C" char g_GameFlow[];
+#include "game/game_flow_globals.h"
 
 void GameFlow_UpdateCurrent(void)
 {
-    GameFlow_Update((SceneMgr *)g_GameFlow);
+    GameFlow_Update((SceneMgr *)((char *)&g_GameFlow));
 }

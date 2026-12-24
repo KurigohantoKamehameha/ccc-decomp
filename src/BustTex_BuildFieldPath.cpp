@@ -2,10 +2,11 @@
 #include "game/bust_tex_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/var_funcs.h"
+#include "game/bust_tex_globals.h"
 
 extern "C" {
 extern Save g_Save;
-extern const char D_08A1FC90[1], D_08A1FC94[1], D_08A1FCAC[1], D_08A1FCB0[1], D_08A1FCB4[1], D_08A1FCB8[1];
+extern const char D_08A1FC94[1], D_08A1FCAC[1], D_08A1FCB0[1], D_08A1FCB4[1], D_08A1FCB8[1];
 
 static inline void GetFloor(int *mode, int *sub)
 {

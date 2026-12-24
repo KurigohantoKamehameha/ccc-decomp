@@ -1,8 +1,6 @@
 #include "game/effect_render_funcs.h"
 #include "game/vfpu_funcs.h"
-
-extern "C" char D_08AF08B8[];
-extern "C" int D_08AF08B0;
+#include "game/effect_render_globals.h"
 
 int EffectRender_ResetDepth(void)
 {

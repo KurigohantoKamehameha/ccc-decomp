@@ -7,8 +7,8 @@
 #include "game/fade_rect_funcs.h"
 #include "game/sg_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/sg_globals.h"
 extern "C" {
-extern Sg *g_Sg;
 void MenuIndicator_Update(void *);
 
 void Sg_Update(Sg *sg)

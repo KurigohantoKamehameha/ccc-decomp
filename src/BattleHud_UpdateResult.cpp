@@ -7,6 +7,8 @@
 #include "game/money_funcs.h"
 #include "game/save_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/battle_hud_globals.h"
+#include "game/sound_globals.h"
 
 struct Pad {
     int f[21];
@@ -17,8 +19,6 @@ struct Pad {
 
 extern "C" {
 extern Pad g_Pad;
-extern void *g_Sound;
-extern unsigned char g_ResultHasMoney;
 }
 
 inline void Se(int id, bool ch, int vol)

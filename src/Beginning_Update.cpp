@@ -7,10 +7,7 @@
 #include "game/beginning_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/pak_funcs.h"
-extern "C" {
-extern void *g_Sound;
-}
-
+#include "game/sound_globals.h"
 static inline void PlaySeB(int id, bool b)
 {
     Sound_PlaySeIndex((Sound *)g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);

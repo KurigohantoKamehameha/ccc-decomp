@@ -1,8 +1,7 @@
 #include "game/battle.h"
 #include "game/battle_funcs.h"
 #include "game/sound_funcs.h"
-
-extern "C" int g_Sound;
+#include "game/sound_globals.h"
 
 int Battle_IsVoicePlaying(Battle *battle)
 {

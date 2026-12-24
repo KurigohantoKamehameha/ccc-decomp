@@ -5,6 +5,7 @@
 #include "game/script_funcs.h"
 #include "game/script_op_funcs.h"
 #include "game/save_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 typedef struct Ch
@@ -14,16 +15,9 @@ typedef struct Ch
     char t[0x40 - 0x24];
 } Ch;
 
-typedef struct Snd
-{
-    int f0;
-    Ch ch[8];
-} Snd;
-
-extern Snd *g_Sound;
 int Pak_PendingCount(void);
 
-inline void PlayVoice(Snd *g, int id, int ch, unsigned char z, int x, int y)
+inline void PlayVoice(Sound *g, int id, int ch, unsigned char z, int x, int y)
 {
     Sound_PlayVoice((SoundView *)g, id, ch, z, x, y);
 }
@@ -41,7 +35,7 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOperand(s, s->pc, &c);
         s->pc = Script_ReadOperand(s, s->pc, &d);
         int ch = *a;
-        Ch *arr = g_Sound->ch;
+        Ch *arr = ((Ch *)&g_Sound->channels);
         if (arr[ch].id != *b) {
             PlayVoice(g_Sound, *b, ch, 0, *c, *d);
         } else {

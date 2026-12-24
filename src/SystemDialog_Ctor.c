@@ -1,6 +1,8 @@
 #include "game/msg_dialog_task.h"
 #include "game/system_dialog.h"
 #include "game/task.h"
+#include "game/system_dialog_globals.h"
+#include "game/task_globals.h"
 
 typedef struct S_List_Init_p0 {
     int f0;
@@ -24,8 +26,6 @@ typedef struct S_List_Init_p0 {
     int f44;
 } S_List_Init_p0;
 
-extern Task *g_RootTask;
-extern SystemDialog *g_SystemDialog;
 extern int SystemDialog_vtable;
 
 int SystemDialog_Ctor(SystemDialog *p0)

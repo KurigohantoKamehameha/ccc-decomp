@@ -4,8 +4,8 @@
 #include "game/battle_hud_funcs.h"
 #include "game/battle_unit_funcs.h"
 #include "game/game_camera_funcs.h"
+#include "game/camera_globals.h"
 extern "C" {
-extern void *g_Camera;
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {

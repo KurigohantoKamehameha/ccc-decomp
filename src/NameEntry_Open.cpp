@@ -1,11 +1,11 @@
 #include "game/save.h"
 #include "game/mem_funcs.h"
 #include "game/name_entry_funcs.h"
+#include "game/name_entry_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_NameEntry;
 
 int NameEntry_Open(void)
 {
@@ -22,7 +22,7 @@ int NameEntry_Open(void)
             NameEntry_Init((NameEntryView *)temp_v0);
             var_s1 = temp_v0;
         }
-        g_NameEntry = var_s1;
+        g_NameEntry = (NameEntry *)var_s1;
     }
     return g_NameEntry != 0;
 }

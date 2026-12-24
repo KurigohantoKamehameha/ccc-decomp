@@ -4,10 +4,10 @@
 #include "game/mem_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dungeon_menu_globals.h"
 
 extern "C" {
 extern const char D_089BBA68[1];
-extern DungeonMenu *g_DungeonMenu;
 
 void DungeonMenu_Open(void)
 {

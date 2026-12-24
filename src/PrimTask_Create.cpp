@@ -1,14 +1,14 @@
 #include "game/mem_funcs.h"
 #include "game/prim_task_funcs.h"
 #include "game/task_funcs.h"
+#include "game/prim_task_globals.h"
+#include "game/task_globals.h"
 
 struct C {
     char pad[0x44];
     void *vt;
 };
 
-extern "C" char D_08A2D4B0[];
-extern "C" void *g_RootTask;
 extern "C" C *g_PrimTask;
 
 void PrimTask_Create(void)

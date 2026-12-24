@@ -16,6 +16,10 @@
 #include "game/layout_res_funcs.h"
 #include "game/file_funcs.h"
 #include "game/sg_funcs.h"
+#include "game/layout_globals.h"
+#include "game/sg_globals.h"
+#include "game/sound_globals.h"
+#include "game/text_globals.h"
 
 extern "C" {
 enum E4 {
@@ -49,11 +53,6 @@ struct Voc {
     int voice;
 };
 
-struct Snd {
-    int a;
-    Voc stream;
-};
-
 struct Sg {
     char p[0x50];
     Layout layout, layoutB0, layout110, profileLayout, profileBarLayout;
@@ -75,10 +74,6 @@ struct Sg {
 extern const char s_sg01_b[1], s_sg02_b[1], s_sg03_b[1], s_sg04_a[1], s_sg04_b[1], s_point4[1], s_help[1],
     s_fmt_s_s_3[1], s_pak_2[1];
 extern const ScreenStateFunc Sg_UpdateClose_method;
-extern const char *g_LayoutHidden;
-extern Pool g_SgFiles;
-extern Snd *g_Sound;
-extern float g_DefaultTextSize;
 extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100;
 extern Pos2W D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
 G SgEntry_Get(int);
@@ -116,7 +111,7 @@ inline void FreePool(Pool *p)
     }
 }
 
-inline void Voice(Snd *p, int v, int a, bool b, int c, int d)
+inline void Voice(Sound *p, int v, int a, bool b, int c, int d)
 {
     Sound_PlayVoice((SoundView *)p, v, a, b, c, d);
 }
@@ -269,7 +264,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
             }
             Layout_Release(&sg->profileBarLayout);
             Layout_Release(&sg->profileLayout);
-            FreePool(&g_SgFiles);
+            FreePool((Pool *)&g_SgFiles);
             TexBank_Free(0x265);
             ResTable_Remove(0x42C);
             LayoutRes_Unload(0x42C);
@@ -283,7 +278,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
     case 2:
         if (Layout_IsMotionStop(&sg->layout)) {
             sg->mode = 0;
-            Layout_SetFlags(&sg->profileBarLayout, g_LayoutHidden);
+            Layout_SetFlags(&sg->profileBarLayout, (const char *)g_LayoutHidden);
             Sg_SetPhase((ScreenState *)sg->seq, 0);
         }
         break;
@@ -293,11 +288,11 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         q.d = 0;
         q.e = -1;
         Layout_PlayMotion(&sg->layoutB0, 0, 1, 0);
-        Layout_ClearFlags(&sg->layoutB0, g_LayoutHidden);
+        Layout_ClearFlags(&sg->layoutB0, (const char *)g_LayoutHidden);
         FadeRect_FadeIn((FadeRect *)sg->fade);
         Sg_SetPhase((ScreenState *)sg->seq, 4);
         {
-            Voc *v = &g_Sound->stream;
+            Voc *v = &(*(Voc *)&g_Sound->channels);
             sg->savedVoice = v->voice;
         }
         Sound_StopVoice((Sound *)g_Sound, 0, 0x1E);
@@ -329,7 +324,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
             Layout *l = &sg->layoutB0;
             int e = Layout_IsMotionStop(l);
             if (e) {
-                Layout_SetFlags(l, g_LayoutHidden);
+                Layout_SetFlags(l, (const char *)g_LayoutHidden);
                 Sg_SetPhase((ScreenState *)sg->seq, 0);
                 int v = sg->savedVoice;
                 if (v >= 0)
@@ -340,7 +335,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
     }
     case 8:
         Layout_PlayMotion(&sg->layout110, 0, 1, 0);
-        Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
+        Layout_ClearFlags(&sg->layout110, (const char *)g_LayoutHidden);
         FadeRect_FadeIn((FadeRect *)sg->fade);
         q.e = 0;
         Sg_SetPhase((ScreenState *)sg->seq, 9);
@@ -360,14 +355,14 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         break;
     case 12:
         if (Layout_IsMotionStop(&sg->layout110)) {
-            Layout_SetFlags(&sg->layout110, g_LayoutHidden);
+            Layout_SetFlags(&sg->layout110, (const char *)g_LayoutHidden);
             q.e = -1;
             Sg_SetPhase((ScreenState *)sg->seq, 0);
         }
         break;
     case 13:
         Layout_PlayMotion(&sg->layout110, 0, 1, 0);
-        Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
+        Layout_ClearFlags(&sg->layout110, (const char *)g_LayoutHidden);
         FadeRect_FadeIn((FadeRect *)sg->fade);
         Help(q, 1);
         Sg_SetPhase((ScreenState *)sg->seq, 14);
@@ -387,14 +382,14 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         break;
     case 17:
         if (Layout_IsMotionStop(&sg->layout110)) {
-            Layout_SetFlags(&sg->layout110, g_LayoutHidden);
+            Layout_SetFlags(&sg->layout110, (const char *)g_LayoutHidden);
             q.e = -1;
             Sg_SetPhase((ScreenState *)sg->seq, 0);
         }
         break;
     case 18:
         Layout_PlayMotion(&sg->layout110, 0, 1, 0);
-        Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
+        Layout_ClearFlags(&sg->layout110, (const char *)g_LayoutHidden);
         FadeRect_FadeIn((FadeRect *)sg->fade);
         Help(q, 2);
         Sg_SetPhase((ScreenState *)sg->seq, 19);
@@ -414,14 +409,14 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         break;
     case 22:
         if (Layout_IsMotionStop(&sg->layout110)) {
-            Layout_SetFlags(&sg->layout110, g_LayoutHidden);
+            Layout_SetFlags(&sg->layout110, (const char *)g_LayoutHidden);
             q.e = -1;
             Sg_SetPhase((ScreenState *)sg->seq, 0);
         }
         break;
     case 23:
         Layout_PlayMotion(&sg->layout110, 0, 1, 0);
-        Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
+        Layout_ClearFlags(&sg->layout110, (const char *)g_LayoutHidden);
         FadeRect_FadeIn((FadeRect *)sg->fade);
         Help(q, 3);
         Sg_SetPhase((ScreenState *)sg->seq, 24);
@@ -441,7 +436,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
         break;
     case 27:
         if (Layout_IsMotionStop(&sg->layout110)) {
-            Layout_SetFlags(&sg->layout110, g_LayoutHidden);
+            Layout_SetFlags(&sg->layout110, (const char *)g_LayoutHidden);
             q.e = -1;
             Sg_SetPhase((ScreenState *)sg->seq, 0);
         }

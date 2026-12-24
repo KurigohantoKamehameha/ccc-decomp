@@ -2,10 +2,10 @@
 #include "game/backlog_funcs.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
 extern char Backlog_vtable[1];
-extern void *g_RootTask;
 
 Backlog *Backlog_Ctor(Backlog *o)
 {

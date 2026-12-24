@@ -10,9 +10,9 @@
 #include "game/design_data_funcs.h"
 #include "game/field_obj_funcs.h"
 #include "game/model_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
-extern struct GameCamera *g_Camera;
 
 void BgField_Update(BgField *bgField)
 {

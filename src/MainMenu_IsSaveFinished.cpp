@@ -1,11 +1,5 @@
 #include "game/main_menu_funcs.h"
-
-struct S1 {
-    char pad0[0x4D0];
-    unsigned char saveFinished;
-};
-
-extern "C" S1 g_MainMenu;
+#include "game/main_menu_globals.h"
 
 unsigned char MainMenu_IsSaveFinished(void)
 {

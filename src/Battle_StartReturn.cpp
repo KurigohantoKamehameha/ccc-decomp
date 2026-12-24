@@ -2,9 +2,8 @@
 #include "game/battle_funcs.h"
 #include "game/battle_unit_funcs.h"
 #include "game/game_camera_funcs.h"
-
-extern "C" void *g_Camera;
-extern "C" int g_BattleReturnFrames;
+#include "game/battle_globals.h"
+#include "game/camera_globals.h"
 
 void Battle_StartReturn(Battle *battle)
 {

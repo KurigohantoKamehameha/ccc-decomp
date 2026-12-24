@@ -3,6 +3,7 @@
 #include "game/file_buf_funcs.h"
 #include "game/file_ref_funcs.h"
 #include "game/task_funcs.h"
+#include "game/title_globals.h"
 
 typedef struct State {
     char pad[0x44];
@@ -14,8 +15,6 @@ typedef struct State {
 } State;
 
 extern "C" const char Title_vtable[1];
-extern "C" void *g_TitleText;
-extern "C" unsigned int g_TitleTextSize;
 
 namespace {
 

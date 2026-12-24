@@ -1,8 +1,8 @@
 #include "game/screen_state.h"
 #include "game/save_menu.h"
 #include "game/save_menu_funcs.h"
+#include "game/save_menu_globals.h"
 
-extern "C" SaveMenu *g_SaveMenu;
 extern "C" const ScreenStateFunc SaveMenu_UpdateOpen_method;
 
 void SaveMenu_Start(void)

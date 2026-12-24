@@ -3,9 +3,9 @@
 #include "game/day_result_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/day_result_globals.h"
 
 extern "C" {
-extern const char *D_08A294BC[];
 
 void DayResult_SetCharaFaces(DayResult *dayResult)
 {

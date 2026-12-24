@@ -11,6 +11,7 @@
 #include "game/pad_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/task_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 typedef struct Pad {
@@ -20,7 +21,6 @@ typedef struct Pad {
     int crossPressed;
 } Pad;
 
-extern void *g_Sound;
 extern Pad g_Pad;
 
 static inline void play_se(int id, unsigned char bank)

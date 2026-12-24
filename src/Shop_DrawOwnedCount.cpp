@@ -7,6 +7,8 @@
 #include "game/shop_funcs.h"
 #include "game/item_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/shop_globals.h"
+#include "game/text_globals.h"
 
 extern "C" {
 struct St {
@@ -22,9 +24,6 @@ struct Item {
 extern const ScreenStateFunc Shop_UpdateItemList_method;
 extern const ScreenStateFunc Shop_UpdateEquipList_method;
 extern const char *g_ShopSharNo0106Part;
-extern const float g_DigitWidth;
-extern const float g_SmallDigitWidth, D_089B85DC;
-extern const int g_ShopDigitImages[10];
 
 inline Pos2W Size()
 {

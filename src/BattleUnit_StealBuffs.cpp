@@ -1,6 +1,7 @@
 #include "game/battle.h"
 #include "game/battle_unit_funcs.h"
 #include "game/flag_funcs.h"
+#include "game/battle_unit_globals.h"
 
 struct BattleUnitView : BattleUnit {
     void Clear(int i, int j)
@@ -28,7 +29,7 @@ inline int Get(int (*t)[35], int i, int j)
 }
 
 extern "C" {
-extern const int g_BuffEffects[21], g_StolenBuffEffects[21];
+extern const int g_StolenBuffEffects[21];
 
 bool BattleUnit_StealBuffs(BattleUnitView *unit, void *arg)
 {

@@ -7,12 +7,12 @@
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 extern char D_089BD00C[1], D_089BD02C[1], D_089BD050[1], D_089BD070[1], D_089BD08C[1];
 extern const ScreenStateFunc D_089BCDB8;
 extern const ScreenStateFunc D_089BCD98;
-extern void *g_Sound;
 
 typedef struct Pos {
     int a;

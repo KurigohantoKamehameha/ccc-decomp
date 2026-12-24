@@ -1,6 +1,5 @@
 #include "game/title_funcs.h"
-
-extern "C" int g_TitleResult;
+#include "game/title_globals.h"
 
 int Title_GetResult(void)
 {

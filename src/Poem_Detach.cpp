@@ -1,7 +1,6 @@
 #include "game/poem.h"
 #include "game/poem_funcs.h"
-
-extern "C" Poem *g_PoemCurrent;
+#include "game/poem_globals.h"
 
 void Poem_Detach(void)
 {

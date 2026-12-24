@@ -1,10 +1,10 @@
 #include "game/battle_unit_funcs.h"
 #include "game/cam_bank_funcs.h"
+#include "game/camera_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_Camera;
 
 void BattleUnit_FreeCamBank(BattleUnit *battleUnit)
 {

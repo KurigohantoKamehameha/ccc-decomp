@@ -6,8 +6,7 @@
 #include "game/hunting_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/pak_funcs.h"
-
-extern "C" HuntingGet *g_HuntingGet;
+#include "game/hunting_get_globals.h"
 
 inline bool Idle()
 {

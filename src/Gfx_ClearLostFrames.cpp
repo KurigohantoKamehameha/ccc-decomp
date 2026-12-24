@@ -1,6 +1,5 @@
 #include "game/gfx_funcs.h"
-
-extern "C" int g_LostFrames;
+#include "game/gfx_globals.h"
 
 void Gfx_ClearLostFrames(void)
 {

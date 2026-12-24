@@ -1,9 +1,9 @@
 #include "game/chara_viewer.h"
 #include "game/chara_viewer_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
-extern void *g_RootTask;
 extern char CharaViewer_vtable[1];
 
 CharaViewer *CharaViewer_Ctor(CharaViewer *charaViewer)

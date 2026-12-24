@@ -1,11 +1,11 @@
 #include "game/chara_data_funcs.h"
+#include "game/chara_data_globals.h"
 
 #define NULL 0
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_CharaDataList;
 
 void *CharaData_FindExact(int arg0, int arg1, int arg2)
 {

@@ -1,11 +1,11 @@
 #include "game/libc_funcs.h"
 #include "game/save_funcs.h"
 #include "game/servant_skill_funcs.h"
+#include "game/save_globals.h"
 
 extern "C" {
 extern char g_Save;
 extern int g_SnapshotMasterParams;
-extern int g_SnapshotServantParam;
 extern int g_SnapshotAbilities;
 extern int g_SnapshotSkills;
 

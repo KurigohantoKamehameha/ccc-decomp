@@ -1,9 +1,9 @@
 #include "game/shop_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern SoundView *g_Sound;
 extern int g_ShopVoices3[1];
 
 inline unsigned short rnd()
@@ -16,6 +16,6 @@ void Shop_PlayRandomVoice3(Shop *shop)
 {
     unsigned int i = rnd() % 3u;
     int resume = 0;
-    Sound_PlayVoice(g_Sound, g_ShopVoices3[i], 1, resume, 0, 0x7F);
+    Sound_PlayVoice((SoundView *)g_Sound, g_ShopVoices3[i], 1, resume, 0, 0x7F);
 }
 }

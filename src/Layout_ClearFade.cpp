@@ -1,7 +1,5 @@
 #include "game/layout_funcs.h"
-
-extern "C" unsigned int g_LayoutFadeActive;
-extern "C" unsigned int g_LayoutFadingOut;
+#include "game/layout_globals.h"
 
 extern "C" void Layout_ClearFade(Layout *layout)
 {

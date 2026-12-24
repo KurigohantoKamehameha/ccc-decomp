@@ -5,13 +5,12 @@ extern "C" {
 #include "game/layout_funcs.h"
 #include "game/poem_funcs.h"
 #include "game/poem_task_funcs.h"
+#include "game/poem_task_globals.h"
 }
 
 struct M {
     int x;
 };
-
-extern "C" const ScreenStateFunc D_089BD5C8;
 
 void PoemTask_Update(PoemTask *poemTask)
 {

@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/field_obj_funcs.h"
 #include "game/field_trap_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
 typedef struct O {
@@ -15,7 +16,6 @@ typedef struct X {
     Vec3W pos;
 } X;
 
-extern char *g_FieldObjLists[4];
 extern char D_08A211BC[];
 
 void FieldTrap_SpawnStanTrap(Actor *actor)

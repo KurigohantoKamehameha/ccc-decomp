@@ -8,8 +8,10 @@
 #include "game/battle_effect_funcs.h"
 #include "game/game_camera_funcs.h"
 #include "game/battle_fade_funcs.h"
+#include "game/battle_fade_globals.h"
+#include "game/camera_globals.h"
+#include "game/sound_globals.h"
 extern "C" {
-extern void *g_Camera, *g_Sound, *g_BattleFadeEffect;
 void ScreenFx_SetFilterOn(bool);
 void BattleEvent_UpdateDisplay(BattleUnit *, int);
 

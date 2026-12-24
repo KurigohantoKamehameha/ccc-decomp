@@ -1,7 +1,6 @@
 #include "game/choice.h"
 #include "game/choice_funcs.h"
-
-extern "C" Choice *g_Choice;
+#include "game/choice_globals.h"
 
 int Choice_IsDone(void)
 {

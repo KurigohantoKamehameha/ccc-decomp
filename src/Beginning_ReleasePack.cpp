@@ -7,8 +7,8 @@
 #include "game/layout_res_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/sound_globals.h"
 
-extern "C" int g_Sound;
 extern "C" char D_089BC468[];
 
 void Beginning_ReleasePack(Beginning *p0)

@@ -1,7 +1,7 @@
 #include "game/equip_menu.h"
 #include "game/equip_menu_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" struct EquipMenu *g_EquipMenu;
+#include "game/equip_menu_globals.h"
 
 bool EquipMenu_Open(int a, int b)
 {

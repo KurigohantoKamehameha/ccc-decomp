@@ -8,10 +8,10 @@
 #include "game/chunk_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/layout_globals.h"
+#include "game/text_globals.h"
 extern "C" {
 extern const char s_font[1];
-extern const float g_DefaultTextSize;
-extern int g_LayoutTextScale;
 extern int g_TitleInstallSizeText;
 
 void Title_Draw(Title *title)

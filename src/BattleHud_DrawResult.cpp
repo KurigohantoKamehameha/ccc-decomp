@@ -18,6 +18,9 @@
 #include "game/equip_funcs.h"
 #include "game/item_funcs.h"
 #include "game/level_funcs.h"
+#include "game/battle_hud_globals.h"
+#include "game/layout_globals.h"
+#include "game/sound_globals.h"
 
 struct Units {
     BattleUnit *u[4];
@@ -56,8 +59,6 @@ struct Named {
 };
 
 extern "C" {
-extern int g_ResultParts[36];
-extern const char *g_ResultPartNames[36];
 void Layout_ReadPartPos3(Layout *, int, Pos3 *);
 LayoutColor Layout_GetPartColor(Layout *, int);
 LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
@@ -68,10 +69,7 @@ void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
 void Layout_ShowPart(Layout *, int, bool);
 void Layout_SetPart(Layout *, int, int);
-extern int g_ResultPhase;
-extern void *g_Sound;
 void Layout_GetPartPos(Layout *, int, Pos2 *);
-extern const Vec2 g_LayoutTextScale;
 void Layout_DrawTextNamed(
     Layout *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
 void Layout_Draw(Layout *);

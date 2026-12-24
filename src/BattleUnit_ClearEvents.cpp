@@ -6,6 +6,8 @@
 #include "game/game_camera_funcs.h"
 #include "game/list_funcs.h"
 #include "game/script_funcs.h"
+#include "game/battle_fade_globals.h"
+#include "game/camera_globals.h"
 
 extern "C" {
 typedef struct Display {
@@ -18,9 +20,6 @@ typedef struct BattleOwner {
     char pad00[0x3F0];
     Display display;
 } BattleOwner;
-
-extern Camera *g_Camera;
-extern int *g_BattleFadeEffect;
 
 void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
 {
@@ -68,7 +67,7 @@ void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
         BattleUnit_ChangeField(action, -1, 0);
     }
 
-    g_BattleFadeEffect[1] = g_BattleFadeEffect[0] = -1;
+    ((int *)g_BattleFadeEffect)[1] = ((int *)g_BattleFadeEffect)[0] = -1;
 
     BattleUnit_Hold(action, 0, 0, 0);
     BattleUnit_Hold(action, 0, 1, 0);

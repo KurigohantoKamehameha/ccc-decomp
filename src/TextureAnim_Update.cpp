@@ -1,8 +1,7 @@
 #include "game/value_anims.h"
 #include "game/key_anim_funcs.h"
 #include "game/texture_anim_funcs.h"
-
-extern "C" float g_ParticleStep;
+#include "game/particle_globals.h"
 
 void TextureAnim_Update(TextureKeyAnim *textureKeyAnim, int p1)
 {

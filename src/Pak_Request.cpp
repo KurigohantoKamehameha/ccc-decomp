@@ -7,6 +7,8 @@
 #include "game/lz_funcs.h"
 #include "game/obj_file_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/file_task_globals.h"
+#include "game/pak_globals.h"
 
 extern "C" {
 typedef struct Node {
@@ -15,11 +17,7 @@ typedef struct Node {
     int size;
 } Node;
 
-extern char D_089BE710[];
-extern char D_089BE718[];
 extern long long D_089BE708;
-extern void *g_FileTaskPool;
-extern DListNode g_FileTaskList;
 
 int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(int, int), void (*release)(void *))
 {

@@ -7,6 +7,7 @@
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 extern "C" {
 struct Pak {
     int count;
@@ -44,7 +45,6 @@ struct SVec {
 extern Pak *g_ResidentFile;
 extern RVec g_ResidentEffects;
 extern SVec g_ResidentSoundBanks;
-extern void *g_Sound;
 extern const char D_08A20288[];
 extern const char D_08A202AC[];
 extern const char D_08A202D0[];

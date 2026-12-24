@@ -4,10 +4,10 @@
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
 #include "game/trigger_use_funcs.h"
+#include "game/trigger_use_globals.h"
 
 extern "C" {
 extern char TriggerUse_vtable[1];
-extern int g_TriggerUse;
 
 void TriggerUse_Dtor(TriggerUse *triggerUse, int f)
 {

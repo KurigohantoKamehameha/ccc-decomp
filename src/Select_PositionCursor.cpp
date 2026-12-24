@@ -4,9 +4,10 @@
 #include "game/mob_funcs.h"
 #include "game/select_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/select_globals.h"
 
 extern "C" {
-extern char D_089BCB58[1], D_089BCB64[1];
+extern char D_089BCB58[1];
 
 void Select_PositionCursor(Select *screen, int play)
 {

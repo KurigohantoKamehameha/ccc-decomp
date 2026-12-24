@@ -1,6 +1,5 @@
 #include "game/field_asset_funcs.h"
-
-extern "C" int g_PropCount;
+#include "game/prop_table_globals.h"
 
 int FieldAsset_GetPropCount(void)
 {

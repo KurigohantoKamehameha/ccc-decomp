@@ -23,6 +23,10 @@
 #include "game/sound_funcs.h"
 #include "game/system_dialog_funcs.h"
 #include "game/task_funcs.h"
+#include "game/camera_globals.h"
+#include "game/game_globals.h"
+#include "game/system_dialog_globals.h"
+#include "game/task_globals.h"
 extern "C" {
 void sceKernelChangeCurrentThreadAttr(int, int);
 int sceKernelCreateCallback(const char *, void (*)(void), void *);
@@ -31,10 +35,6 @@ void sceImposeSetLanguageMode(int, int);
 void sceRtcGetCurrentClockLocalTime(void *);
 extern char D_08A21158[1];
 extern char D_08A21160[1];
-extern void *g_RootTask;
-extern void *g_SystemDialog;
-extern void *g_Camera;
-extern char g_GameRunning;
 }
 
 struct S1 {
@@ -81,12 +81,12 @@ void Game_InitSystem(void)
     FileTask_InitQueue();
     Gfx_Init();
     new S1;
-    g_RootTask = new S2;
+    g_RootTask = (Task *)(new S2);
     GfxCmd_Init(0x40000, 5, 0x10);
     LayoutRes_InitTable();
-    g_SystemDialog = new S3;
+    g_SystemDialog = (SystemDialog *)(new S3);
     InstallNotice_Create();
-    g_Camera = new S4;
+    g_Camera = (GameCamera *)(new S4);
     AreaShape_InitList();
     Chara_InitDataList();
     CharaPack_CreateEntries();
@@ -98,6 +98,6 @@ void Game_InitSystem(void)
     sceRtcGetCurrentClockLocalTime(tm);
     srand(tm[3]);
     ScreenFilter_Clear();
-    g_GameRunning = 1;
+    (*(char *)&g_GameRunning) = 1;
     GameFlow_Init();
 }

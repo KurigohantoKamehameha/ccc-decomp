@@ -3,7 +3,7 @@
 #include "game/heap_funcs.h"
 #include "game/model_funcs.h"
 #include "game/uv_anim_data_funcs.h"
-extern "C" char D_08A1F760[1];
+#include "game/effect_model_globals.h"
 
 inline void *operator new(unsigned, void *p)
 {

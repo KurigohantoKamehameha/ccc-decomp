@@ -3,12 +3,12 @@
 #include "game/mem_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dungeon_damage_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern int D_089BBC60;
-extern int g_DungeonDamage;
 
 void DungeonDamage_Open(void)
 {
@@ -23,7 +23,7 @@ void DungeonDamage_Open(void)
         DungeonDamage_Ctor((void *)temp_v0);
         var_s1 = temp_v0;
     }
-    g_DungeonDamage = var_s1;
+    g_DungeonDamage = (DungeonDamage *)var_s1;
     DungeonDamage_LoadAssets((DungeonDamage *)var_s1);
     Mob_SetPartImage(LayoutRes_Get(0x3F, 1), 0, 0, -1);
     Mob_SetPartImage(LayoutRes_Get(0x3F, 1), 1, 0, -1);

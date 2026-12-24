@@ -1,5 +1,7 @@
 #include "game/effect_screen_funcs.h"
 #include "game/psp_funcs.h"
+#include "game/effect_globals.h"
+#include "game/frame_globals.h"
 
 extern "C" {
 typedef struct Vtx
@@ -11,14 +13,11 @@ typedef struct Vtx
     short z;
 } Vtx;
 
-extern void *g_EffectWorkBuffer;
-extern int g_FrameIndex;
-
 void EffectScreen_CopyToWork(int a0)
 {
     void *tex = EffectScreen_GetShownBuffer();
     int state = (int)sceGuGetAllStatus();
-    void *fb = g_EffectWorkBuffer;
+    void *fb = (*(void * *)g_EffectWorkBuffer);
     if (fb) {
         Vtx *v;
         sceGuDrawBufferList((void *)1, (int *)fb, 0x100);

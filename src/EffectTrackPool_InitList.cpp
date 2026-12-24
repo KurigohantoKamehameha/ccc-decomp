@@ -1,9 +1,9 @@
 #include "game/effect_track.h"
 #include "game/effect_track_funcs.h"
 #include "game/effect_track_pool_funcs.h"
+#include "game/effect_track_pool_globals.h"
 
 extern "C" {
-extern struct EffectTrackPool g_EffectTrackPool;
 
 char *EffectTrackPool_InitList(char *base, int n)
 {

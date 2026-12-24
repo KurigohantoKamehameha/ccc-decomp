@@ -1,10 +1,9 @@
 #include "game/game_flow_funcs.h"
-
-extern "C" int g_GameFlow;
+#include "game/game_flow_globals.h"
 
 int GameFlow_SetState(int (*fn)(void))
 {
     if (fn)
-        g_GameFlow = fn();
+        (*(int *)&g_GameFlow) = fn();
     return 1;
 }

@@ -1,5 +1,6 @@
 #include "game/equip_funcs.h"
 #include "game/shop_funcs.h"
+#include "game/shop_globals.h"
 
 extern "C" {
 typedef struct E
@@ -8,19 +9,10 @@ typedef struct E
     char p[0x14];
 } E;
 
-typedef struct L
-{
-    char p[0xC];
-    E *list;
-    int count;
-} L;
-
-extern L g_ShopFiles;
-
 void *Shop_GetEquipAt(Shop *cat, int n)
 {
-    int count = g_ShopFiles.count;
-    E *e = g_ShopFiles.list;
+    int count = g_ShopFiles.stockCount;
+    E *e = (E *)g_ShopFiles.stock;
     int i, k = 0;
     for (i = 0; i < count; i++) {
         if (Shop_IsEntryAvailable(cat, i)) {

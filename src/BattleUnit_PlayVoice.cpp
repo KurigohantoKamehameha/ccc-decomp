@@ -5,6 +5,7 @@
 #include "game/flag_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/story_funcs.h"
+#include "game/battle_unit_globals.h"
 
 struct Act {
     char pad0[0x1B90];
@@ -15,10 +16,6 @@ struct Act {
 struct BattleUnitView : BattleUnit {
     BattleUnitView *Sub() const { return (BattleUnitView *)master; }
 };
-
-extern "C" {
-extern int g_UnitVoicesPlayed;
-}
 
 inline int Cn(Rng &g, int a, int b)
 {

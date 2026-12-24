@@ -3,6 +3,8 @@
 #include "game/gfx_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/tex_ref_funcs.h"
+#include "game/gfx_globals.h"
+#include "game/gfx_cmd_globals.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -12,8 +14,6 @@ typedef struct Tex {
     Palette *clut;
 } Tex;
 
-extern int g_CurrentBlend;
-extern int g_RecolorMode;
 extern int D_08A29810[1];
 void *func_089966EC(int, int);
 

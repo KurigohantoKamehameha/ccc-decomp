@@ -1,7 +1,7 @@
 #include "game/minimap.h"
 #include "game/file_funcs.h"
 #include "game/minimap_funcs.h"
-extern "C" unsigned char g_MinimapLoaded;
+#include "game/minimap_globals.h"
 extern "C" int __vec_delete(int, int, int, int, int, int);
 
 void Minimap_Release(MinimapMarks *minimapMarks)

@@ -1,4 +1,5 @@
 #include "game/info_matrix_funcs.h"
+#include "game/text_globals.h"
 
 extern "C" {
 struct A {
@@ -9,7 +10,6 @@ struct A {
 };
 extern struct A g_InfoMatrixFiles;
 extern float g_InfoMatrixTextSize[2];
-extern float g_DefaultTextSize;
 
 void InfoMatrix_StaticInit(void)
 {

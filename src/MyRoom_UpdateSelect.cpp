@@ -9,6 +9,7 @@
 #include "game/player_funcs.h"
 #include "game/pak_funcs.h"
 #include "game/my_room_funcs.h"
+#include "game/game_globals.h"
 
 struct PMF {
     short d;
@@ -58,7 +59,6 @@ struct C {
 
 extern "C" {
 extern const ScreenStateFunc MyRoom_StartOpen_method;
-extern const char D_089BCF48[1];
 int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDownWrap(int *, int, int);

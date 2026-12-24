@@ -6,6 +6,8 @@
 #include "game/mob_funcs.h"
 #include "game/task_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dungeon_hud_globals.h"
+#include "game/task_globals.h"
 
 extern "C" {
 typedef struct Obj {
@@ -16,16 +18,7 @@ typedef struct Obj {
     char file[0x10];
 } Obj;
 
-extern void *g_RootTask;
 extern char D_089BBD98[1];
-extern char D_089BBDBC[1];
-extern char D_089BBDCC[1];
-extern char D_089BBDDC[1];
-extern char D_089BBDEC[1];
-extern char D_089BBDFC[1];
-extern char D_089BBD48[1];
-extern char D_089BBE0C[1];
-extern char D_089BBE18[1];
 extern char D_089BBE24[1];
 
 void DungeonHud_SetupLayout(void *s)

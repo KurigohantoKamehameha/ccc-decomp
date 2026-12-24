@@ -11,6 +11,8 @@
 #include "game/minimap_flags_funcs.h"
 #include "game/minimap_funcs.h"
 #include "game/treasure_funcs.h"
+#include "game/field_obj_globals.h"
+#include "game/minimap_globals.h"
 
 struct Node {
     FieldObj *o;
@@ -25,9 +27,6 @@ struct Tb {
 };
 
 extern "C" {
-extern FieldObjList *g_FieldObjLists[4];
-extern EnemyFlag g_EnemyFlags;
-extern unsigned char g_MinimapLoaded;
 extern const char D_089BC328[];
 void *__vec_new(void *, int, int, void *);
 }

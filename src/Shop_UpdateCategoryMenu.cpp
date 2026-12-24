@@ -8,9 +8,10 @@
 #include "game/menu_input_funcs.h"
 #include "game/shop_funcs.h"
 #include "game/shop_panel_funcs.h"
+#include "game/layout_globals.h"
+#include "game/shop_globals.h"
 extern "C" {
-extern const char *g_ShopShopCgr02Part, *g_ShopSharCsr00Part, *g_ShopShopTtl00Part;
-extern int g_LayoutHidden;
+extern const char *g_ShopShopTtl00Part;
 extern const char s_shar_32x32_00_6[1];
 extern const ScreenStateFunc Shop_UpdateTopMenu_method;
 extern const ScreenStateFunc Shop_UpdateItemList_method;

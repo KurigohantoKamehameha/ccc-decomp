@@ -2,6 +2,7 @@
 #include "game/key_anim_funcs.h"
 #include "game/lens_flare_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/force_anim_globals.h"
 
 extern "C" {
 typedef struct Key {
@@ -23,7 +24,6 @@ typedef struct Cam {
 } Cam;
 
 extern Cam g_EffectWorkBuffer;
-extern float D_08A1F750;
 
 int LensFlare_BuildKeys(Vec3 *out, int n, Trail *trail, Vec3 *from, Vec3 *to)
 {

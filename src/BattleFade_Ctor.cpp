@@ -1,10 +1,10 @@
 #include "game/battle_fade.h"
 #include "game/battle_fade_funcs.h"
+#include "game/battle_fade_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_BattleFadeEffect;
 
 void *BattleFade_Ctor(BattleFade *fade)
 {
@@ -13,7 +13,7 @@ void *BattleFade_Ctor(BattleFade *fade)
     fade->from = 0;
     fade->to = 0;
     fade->color = 0;
-    g_BattleFadeEffect = fade;
+    g_BattleFadeEffect = (Effect *)fade;
     return fade;
 }
 

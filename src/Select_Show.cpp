@@ -3,9 +3,9 @@
 #include "game/field_ui_funcs.h"
 #include "game/select_funcs.h"
 #include "game/task_funcs.h"
+#include "game/select_globals.h"
 
 extern "C" {
-extern void *D_08A29524;
 
 int Select_Show(void)
 {

@@ -3,7 +3,7 @@
 #include "game/battle_hud_funcs.h"
 #include "game/battle_unit_funcs.h"
 #include "game/camera_funcs.h"
-extern "C" GameCamera *g_Camera;
+#include "game/camera_globals.h"
 
 void BattleHud_ProjectBone(int unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out)
 {

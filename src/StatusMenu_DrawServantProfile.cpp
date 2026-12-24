@@ -7,6 +7,8 @@
 #include "game/surface_funcs.h"
 #include "game/selection_parts.h"
 #include "game/chunk_funcs.h"
+#include "game/layout_globals.h"
+#include "game/status_menu_globals.h"
 
 extern "C" {
 struct Surf {
@@ -36,8 +38,8 @@ struct S {
 };
 
 extern int D_08A2E280;
-extern Pos2W D_08A2E290, g_LayoutTextScale;
-extern int g_RankImages[9], g_StatusDigitImages[1], g_ServantClassImages[1];
+extern Pos2W D_08A2E290;
+extern int g_RankImages[9], g_ServantClassImages[1];
 extern const char *g_StatusMenuStHpGage00Part, *g_StatusMenuSharNo0001Part, *g_StatusMenuSharNo0010Part,
     *g_StatusMenuSharNo0000Part, *g_StatusMenuStMpGage00Part, *g_StatusMenuSharNo0011Part, *g_StatusMenuSharNo0003Part,
     *g_StatusMenuSharNo0002Part, *g_StatusMenuStNo00Part, *g_StatusMenuIcon03Part, *g_StatusMenuFont03Part;
@@ -260,6 +262,6 @@ void StatusMenu_DrawServantProfile(void *menu)
         }
         const char *text = (const char *)Chunk_Find(o->text, id);
         if (text)
-            Layout_DrawText(o->lay, &p, &g_LayoutTextScale, text, c.word, 16, 3);
+            Layout_DrawText(o->lay, &p, (Pos2W *)&g_LayoutTextScale, text, c.word, 16, 3);
     }
 }

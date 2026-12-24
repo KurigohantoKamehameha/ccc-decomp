@@ -1,7 +1,6 @@
 #include "game/day_result.h"
 #include "game/day_result_funcs.h"
-
-extern "C" DayResult *g_DayResult;
+#include "game/day_result_globals.h"
 
 int DayResult_GetState(void)
 {

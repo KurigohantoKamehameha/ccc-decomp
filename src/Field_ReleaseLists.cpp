@@ -1,8 +1,6 @@
 #include "game/field_funcs.h"
 #include "game/file_funcs.h"
-
-extern "C" int g_FieldFileList;
-extern "C" int g_FieldDirList;
+#include "game/field_globals.h"
 
 void Field_ReleaseLists(void)
 {

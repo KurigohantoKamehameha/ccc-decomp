@@ -7,10 +7,10 @@
 #include "game/field_status_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
 extern const char D_089BDBCC[1];
-extern int g_Camera;
 void GameCamera_StartShakeEx(int, float, int, int, float, float, float, float, float);
 void FieldTrap_SpawnStan(Actor *);
 
@@ -97,7 +97,7 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *a)
             }
         }
         if (fieldObj->flags & 0x400000) {
-            GameCamera_StartShakeEx(g_Camera, 0.0f, 4, 0x1E, 1.25f, 0.75f, 0.75f, 100.0f, 100.0f);
+            GameCamera_StartShakeEx((int)g_Camera, 0.0f, 4, 0x1E, 1.25f, 0.75f, 0.75f, 100.0f, 100.0f);
         } else if (a->kind) {
             Actor *p = Actor_FindByKind(0);
             if (p) {

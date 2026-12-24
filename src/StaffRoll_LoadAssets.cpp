@@ -9,13 +9,12 @@
 #include "game/screen_fx_funcs.h"
 #include "game/staff_roll_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/staff_roll_globals.h"
 extern "C" {
 struct Ent {
     int id, frame, c;
 };
 
-extern void *g_StaffRollEffectPack;
-extern int g_StaffRollMotionsA[3], g_StaffRollMotionsB[3];
 extern Ent g_StaffRollEffects[7];
 extern char s_interface_staffroll_staffroll_dat[1], s_interface_staffroll_staffroll_font_dat[1],
     s_interface_staffroll_staffroll_mob[1], s_interface_staffroll_staffroll_01_txb[1],
@@ -44,7 +43,7 @@ void StaffRoll_LoadAssets(StaffRoll *roll)
             StaffRoll_SetState(&roll->state, StaffRoll_Unload_method, 0);
             return;
         }
-        g_StaffRollEffectPack = File_Load(s_effect_field_ef_staffroll_efp, 0, 0, -1, 0, 0);
+        g_StaffRollEffectPack = (int)File_Load(s_effect_field_ef_staffroll_efp, 0, 0, -1, 0, 0);
         if (g_StaffRollEffectPack)
             EffectSystem_AddPack((int)g_StaffRollEffectPack, 1, 0);
         if (!EffectSystem_IsOpen())

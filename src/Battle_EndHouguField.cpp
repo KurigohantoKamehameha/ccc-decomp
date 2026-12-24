@@ -1,9 +1,9 @@
 #include "game/battle.h"
 #include "game/battle_effect_funcs.h"
 #include "game/battle_funcs.h"
+#include "game/battle_fade_globals.h"
 
 extern "C" {
-extern void *g_BattleFadeEffect;
 
 void Battle_EndHouguField(Battle *battle)
 {

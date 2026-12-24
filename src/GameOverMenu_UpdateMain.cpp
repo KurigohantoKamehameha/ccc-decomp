@@ -7,6 +7,8 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/game_over_globals.h"
+#include "game/sound_globals.h"
 
 struct Pad {
     int f[21];
@@ -17,8 +19,6 @@ struct Pad {
 
 extern "C" {
 extern Pad g_Pad;
-extern void *g_Sound;
-extern int g_GameOverResult;
 extern const char s_csr_01[1];
 }
 

@@ -2,9 +2,9 @@
 #include "game/movie_playback.h"
 #include "game/libc_funcs.h"
 #include "game/movie_audio_funcs.h"
-extern "C" MoviePlayback g_MoviePlayback;
+#include "game/movie_globals.h"
+#include "game/movie_audio_globals.h"
 extern "C" int D_08A2A170;
-extern "C" void *g_MovieAudioOutput[2];
 extern "C" int func_08999F68(int, int, int, void *);
 
 template <class T> static inline T Clamp(const T &v, const T &lo, const T &hi)

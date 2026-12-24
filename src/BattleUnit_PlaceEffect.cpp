@@ -6,6 +6,7 @@
 #include "game/effect_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/sound_globals.h"
 
 struct __attribute__((aligned(16))) Mat {
     Vec4A a, b, c, d;
@@ -20,7 +21,6 @@ struct Out {
 };
 
 extern "C" {
-extern int *g_Sound;
 Mi BattleUnit_GetEffectMatrix(BattleUnit *, int, int);
 }
 

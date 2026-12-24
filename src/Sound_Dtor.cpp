@@ -1,10 +1,10 @@
 #include "game/sound.h"
 #include "game/list_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 extern void *Sound_vtable[];
-extern Sound *g_Sound;
 void Sound_ReleaseAllBanks(Sound *);
 void Sound_CloseStreams(Sound *);
 void Sound_Shutdown(Sound *);

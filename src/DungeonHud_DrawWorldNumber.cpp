@@ -8,13 +8,13 @@
 #include "game/gfx_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/camera_globals.h"
 extern "C" {
 struct Save {
     char pad[0xEB4];
     short level;
 };
 
-extern GameCamera *g_Camera;
 extern Save g_Save;
 extern const char D_089BBE90[1];
 Vec4A *Camera_GetView(Camera *);

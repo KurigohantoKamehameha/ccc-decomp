@@ -1,10 +1,7 @@
 #include "game/render_queue_funcs.h"
+#include "game/render_queue_globals.h"
 
-extern "C" char *g_MainDrawQueue;
-extern "C" char *g_OverlayDrawQueue;
-extern "C" char **g_RenderQueue;
 extern "C" char D_08ABF17F[], D_08ADF17F[];
-extern "C" char *D_08B672D4;
 
 void RenderQueue_Select(int which)
 {

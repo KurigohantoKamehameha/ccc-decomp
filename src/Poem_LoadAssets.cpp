@@ -10,6 +10,9 @@
 #include "game/sound_funcs.h"
 #include "game/task_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/layout_globals.h"
+#include "game/sound_globals.h"
+#include "game/task_globals.h"
 
 extern "C" {
 struct Pair {
@@ -23,9 +26,6 @@ struct Ent {
     int c;
 };
 
-extern void *g_Sound;
-extern void *g_RootTask;
-extern int g_LayoutHidden;
 extern char D_089BD4CC[1], D_089BD4E8[1], D_089BD504[1], D_089BD524[1], D_089BD554[1];
 extern struct Pair D_089BD54C[1];
 extern struct Ent D_089BD460[9];

@@ -7,6 +7,7 @@
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/load_screen_globals.h"
 
 extern "C" {
 extern char s_interface_cmn_i_load_txb[1];
@@ -18,8 +19,6 @@ typedef struct LoadingMob {
     char pad04[0x18];
     unsigned int *animation;
 } LoadingMob;
-
-extern LoadScreen *g_LoadScreen;
 
 void LoadScreen_LoadAssets(void)
 {

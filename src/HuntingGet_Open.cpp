@@ -1,8 +1,8 @@
 #include "game/hunting_get_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/hunting_get_globals.h"
 
 struct T;
-extern "C" struct T *g_HuntingGet;
 
 void HuntingGet_Open(int a)
 {

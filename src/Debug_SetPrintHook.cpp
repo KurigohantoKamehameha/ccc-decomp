@@ -1,6 +1,5 @@
 #include "game/debug_funcs.h"
-
-extern "C" void *g_DebugPrintHook;
+#include "game/debug_globals.h"
 
 void Debug_SetPrintHook(void *f)
 {

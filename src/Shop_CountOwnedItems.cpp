@@ -1,5 +1,6 @@
 #include "game/item_funcs.h"
 #include "game/shop_funcs.h"
+#include "game/shop_globals.h"
 
 extern "C" {
 struct R {
@@ -7,17 +8,10 @@ struct R {
     int e[3];
 };
 
-struct G {
-    char p[0xC];
-    struct R *list;
-    int n;
-};
-extern struct G g_ShopFiles;
-
 int Shop_CountOwnedItems(Shop *shop)
 {
-    struct R *list = g_ShopFiles.list;
-    int n = g_ShopFiles.n;
+    struct R *list = (R *)g_ShopFiles.stock;
+    int n = g_ShopFiles.stockCount;
     int i;
     int c = 0;
     for (i = 0; i < n; i++) {

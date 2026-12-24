@@ -1,8 +1,7 @@
 #include "game/event_funcs.h"
-
-extern "C" int g_Event;
+#include "game/event_globals.h"
 
 int Event_Get(void)
 {
-    return g_Event;
+    return (int)g_Event;
 }

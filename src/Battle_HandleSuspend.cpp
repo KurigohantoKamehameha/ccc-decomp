@@ -1,10 +1,9 @@
 #include "game/battle_funcs.h"
+#include "game/battle_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern unsigned char g_BattleSuspendRequested, g_BattleResumeRequested;
-extern int g_BattleSuspended;
 
 void Battle_HandleSuspend(void)
 {

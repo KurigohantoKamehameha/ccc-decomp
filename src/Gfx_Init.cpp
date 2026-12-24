@@ -4,12 +4,9 @@
 #include "game/psp_funcs.h"
 #include "game/render_queue_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/gfx_globals.h"
 
 extern "C" {
-extern char g_GuDisplayList[1];
-extern float D_08A29734;
-extern float g_FarPlane;
-extern char g_ViewMatrix[1];
 extern void func_0899E8F4(int, void (*)(void), int);
 extern void scePowerSetClockFrequency630(int, int, int);
 

@@ -1,11 +1,11 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/field_dialog_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_RootTask;
 extern int FieldDialog_vtable;
 
 void *FieldDialog_Ctor(FieldDialog *fieldDialog)

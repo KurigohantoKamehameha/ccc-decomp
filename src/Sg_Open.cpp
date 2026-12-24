@@ -1,8 +1,8 @@
 #include "game/mem_funcs.h"
 #include "game/sg_funcs.h"
+#include "game/sg_globals.h"
 
 struct T;
-extern "C" struct T *g_Sg;
 
 bool Sg_Open(int a, int b)
 {
@@ -13,7 +13,7 @@ bool Sg_Open(int a, int b)
             Sg_Ctor((Sg *)p, a, b);
             r = p;
         }
-        g_Sg = r;
+        g_Sg = (Sg *)r;
     }
     return g_Sg != 0;
 }

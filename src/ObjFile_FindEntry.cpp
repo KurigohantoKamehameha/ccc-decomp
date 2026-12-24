@@ -1,5 +1,6 @@
 #include "game/obj_file.h"
 #include "game/libc_funcs.h"
+#include "game/obj_file_globals.h"
 
 struct N {
     int a;
@@ -7,8 +8,6 @@ struct N {
     int p[4];
     char name[1];
 };
-
-extern "C" ObjFileList g_ObjFileList;
 
 extern "C" void *ObjFile_FindEntry(const char *s)
 {

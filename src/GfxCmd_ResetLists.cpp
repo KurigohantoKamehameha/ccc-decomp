@@ -1,4 +1,5 @@
 #include "game/gfx_cmd_funcs.h"
+#include "game/gfx_cmd_globals.h"
 
 extern "C" {
 struct E {
@@ -11,7 +12,7 @@ struct P {
     struct E **p;
 };
 
-extern int g_GfxLayerCount, g_GfxPriorityCount, g_GfxCmdBufferUsed;
+extern int g_GfxLayerCount, g_GfxPriorityCount;
 extern struct P *g_GfxBackLists, *g_GfxLists;
 
 void GfxCmd_ResetLists(void)

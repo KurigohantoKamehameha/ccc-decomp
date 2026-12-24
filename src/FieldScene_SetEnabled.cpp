@@ -15,6 +15,7 @@
 #include "game/libc_funcs.h"
 #include "game/screen_fx_funcs.h"
 #include "game/task_funcs.h"
+#include "game/camera_globals.h"
 extern "C" {
 typedef unsigned int u32;
 
@@ -42,7 +43,6 @@ struct Iter {
     bool operator!=(const Iter &b) const { return n != b.n; }
 };
 
-extern GameCamera *g_Camera;
 extern char s_shab_pay_01[1], s_E_RED_01[1], s_E_RED_02[1], D_08A2037C[1];
 
 void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)

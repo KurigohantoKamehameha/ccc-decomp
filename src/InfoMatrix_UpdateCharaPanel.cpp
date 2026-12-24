@@ -4,8 +4,8 @@
 #include "game/info_matrix_ex_funcs.h"
 #include "game/info_matrix_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/layout_globals.h"
 extern "C" {
-extern int g_LayoutHidden;
 extern const char *g_InfoMatrixPanelParts[2], *g_InfoMatrixPanelLevelParts[4];
 
 void InfoMatrix_UpdateCharaPanel(InfoMatrix *matrix)

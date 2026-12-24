@@ -1,6 +1,5 @@
 #include "game/equip_menu_funcs.h"
-
-extern "C" int g_EquipMenu;
+#include "game/equip_menu_globals.h"
 
 int EquipMenu_IsDone(void)
 {

@@ -1,6 +1,5 @@
 #include "game/battle_effect_funcs.h"
-
-extern "C" int g_BattleEffectLoader;
+#include "game/battle_effect_loader_globals.h"
 
 void BattleEffect_Close(void)
 {

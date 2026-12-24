@@ -1,7 +1,7 @@
 #include "game/equip_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/equip_globals.h"
 
-extern "C" int g_EquipPackRequested;
 extern "C" char s_pack_equip[];
 
 void Equip_RequestPack(void)

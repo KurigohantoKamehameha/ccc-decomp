@@ -4,10 +4,10 @@
 #include "game/day_end_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/se_funcs.h"
+#include "game/day_end_globals.h"
 
 extern "C" {
 extern char D_089BBC48[1];
-extern const ScreenStateFunc D_089BBBD0;
 
 void DayEnd_UpdateOpen(DayEnd *dayEnd)
 {

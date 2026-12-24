@@ -1,6 +1,5 @@
 #include "game/surface_funcs.h"
-
-extern "C" int g_SurfaceFlagsAlways;
+#include "game/surface_globals.h"
 
 void Surface_AddAlwaysFlag1(void)
 {

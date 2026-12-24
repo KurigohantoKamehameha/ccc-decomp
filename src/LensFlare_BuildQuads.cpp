@@ -3,6 +3,7 @@
 #include "game/key_anim_funcs.h"
 #include "game/lens_flare_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/effect_globals.h"
 
 extern "C" {
 struct Sub10 {
@@ -35,7 +36,6 @@ struct Global4EF {
     char pad0[0x38C];
     float rotation;
 };
-extern struct Global4EF g_EffectWorkBuffer;
 void sceKernelDcacheWritebackRange(void *, int);
 
 void LensFlare_BuildQuads(LensFlareQuad *a0, unsigned int *a1, int a2, Vec3 *a3, Obj4EF *t0)
@@ -44,7 +44,7 @@ void LensFlare_BuildQuads(LensFlareQuad *a0, unsigned int *a1, int a2, Vec3 *a3,
     float half = 0.5f;
     i = 0;
     if (i < a2) {
-        struct Global4EF *d = &g_EffectWorkBuffer;
+        struct Global4EF *d = (Global4EF *)&g_EffectWorkBuffer;
         unsigned int *c = a1;
         struct LensFlareQuad *q = a0;
         struct Vec3 *w = a3;

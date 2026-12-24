@@ -3,14 +3,13 @@
 #include "game/dungeon_menu_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dungeon_menu_globals.h"
 
 extern "C" {
 typedef struct LayoutSlot {
     int f0;
     void *mob;
 } LayoutSlot;
-
-extern char D_089BBAC8[1];
 
 void DungeonMenu_ScrollList(DungeonMenu *screen, int index)
 {

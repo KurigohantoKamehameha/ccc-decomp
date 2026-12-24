@@ -1,8 +1,8 @@
 #include "game/heap3_funcs.h"
 #include "game/heap_funcs.h"
+#include "game/heap3_globals.h"
 
 extern "C" {
-extern const char D_089BE000[1];
 
 static inline void *New(int size, const char *file, int tagged)
 {

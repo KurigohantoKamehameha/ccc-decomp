@@ -8,6 +8,7 @@
 #include "game/field_obj_funcs.h"
 #include "game/collision_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/field_obj_globals.h"
 
 inline void Copy(Vec3A &o, const Vec3A &r)
 {
@@ -29,7 +30,6 @@ struct List {
 };
 
 extern "C" {
-extern FieldObjList *g_FieldObjLists[4];
 int CollisionData_RayCast(void *, Vec3A *, Vec3A *, int, int, Vec4A *, Vec3A *, int *, int);
 }
 

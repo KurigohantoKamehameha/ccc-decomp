@@ -3,6 +3,9 @@
 #include "game/layout.h"
 #include "game/effect_system_funcs.h"
 #include "game/poem_funcs.h"
+#include "game/effect_globals.h"
+#include "game/poem_globals.h"
+#include "game/poem_task_globals.h"
 
 extern "C" {
 struct R {
@@ -10,9 +13,6 @@ struct R {
     unsigned char ok;
 };
 
-extern char D_089BD554[1];
-extern unsigned short g_EffectCallbackAfterFlag;
-extern char EffectFollow_Update[], EffectFollow_Init[];
 int Layout_GetFrame(Layout *);
 struct R Layout_GetPartColorNamed(Layout *, char *);
 

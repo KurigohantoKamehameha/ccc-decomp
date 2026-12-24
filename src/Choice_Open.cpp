@@ -1,8 +1,8 @@
 #include "game/choice_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/choice_globals.h"
 
 struct T;
-extern "C" T *g_Choice;
 
 void Choice_Open(void)
 {
@@ -13,7 +13,7 @@ void Choice_Open(void)
             Choice_Ctor((int)p);
             r = p;
         }
-        g_Choice = r;
+        g_Choice = (Choice *)r;
         Choice_LoadAssets((int)r);
     }
 }

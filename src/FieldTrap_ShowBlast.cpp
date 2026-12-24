@@ -5,10 +5,10 @@
 #include "game/game_camera_funcs.h"
 #include "game/model_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/camera_globals.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern void *g_Sound;
-extern int g_Camera;
 
 void FieldTrap_ShowBlast(Actor *actor)
 {

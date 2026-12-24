@@ -12,18 +12,14 @@ extern "C" {
 #include "game/save_dialog_task_funcs.h"
 #include "game/install_task_funcs.h"
 #include "game/layout_funcs.h"
-
-struct Dlg {
-    char p[0x48];
-    void *saveDialog;
-};
+#include "game/sound_globals.h"
+#include "game/system_dialog.h"
+#include "game/system_dialog_globals.h"
 
 struct Buf {
     int a[4];
 };
 
-extern Dlg *g_SystemDialog;
-extern void *g_Sound;
 extern int g_TitleGameId, g_TitleUserIdKey, g_TitleGameName, D_08A2970C, D_08A29710;
 extern char s_GAME_DNS[1];
 

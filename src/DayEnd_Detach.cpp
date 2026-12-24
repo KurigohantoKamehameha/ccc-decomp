@@ -1,7 +1,6 @@
 #include "game/day_end.h"
 #include "game/day_end_funcs.h"
-
-extern "C" DayEnd *g_DayEnd;
+#include "game/day_end_globals.h"
 
 void DayEnd_Detach(void)
 {

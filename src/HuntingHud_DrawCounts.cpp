@@ -8,10 +8,10 @@
 #include "game/tex_bank_funcs.h"
 #include "game/hunting_hud_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/hunting_hud_globals.h"
 
 extern "C" {
 extern GameState g_GameState;
-extern const int D_089BBFF0[1], D_089BBFF4[1];
 extern const char D_089BC01C[1], D_089BC024[1];
 #define SP(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
 void Gfx_DrawSprite(SP(int, int, int, int, int, int, float, float, float, float, float));

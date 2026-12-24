@@ -1,7 +1,6 @@
 #include "game/at3_funcs.h"
 #include "game/sound_funcs.h"
-
-extern "C" int g_At3Positions[];
+#include "game/at3_globals.h"
 
 int Sound_GetStopTimeAt3(int i)
 {

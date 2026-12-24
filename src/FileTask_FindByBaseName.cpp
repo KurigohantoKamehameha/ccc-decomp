@@ -2,9 +2,9 @@
 #include "game/file_task_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/path_funcs.h"
+#include "game/file_task_globals.h"
 
 extern "C" {
-extern DListNode g_FileTaskList;
 
 FileTask *FileTask_FindByBaseName(const char *name)
 {

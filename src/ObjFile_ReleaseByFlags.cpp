@@ -2,6 +2,7 @@
 #include "game/heap_funcs.h"
 #include "game/list_link_funcs.h"
 #include "game/obj_file_funcs.h"
+#include "game/obj_file_globals.h"
 
 struct F {
     int a;
@@ -12,7 +13,6 @@ struct F {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct ObjFileList g_ObjFileList;
 
 int ObjFile_ReleaseByFlags(int mask, int skip)
 {

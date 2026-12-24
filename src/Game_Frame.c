@@ -1,6 +1,6 @@
 #include "game/pad.h"
-extern void *g_RootTask;
-extern void *g_Camera;
+#include "game/camera_globals.h"
+#include "game/task_globals.h"
 void Frame_Begin(void);
 void GameFlow_UpdateCurrent(void);
 int Gfx_GetLostFrames(void);

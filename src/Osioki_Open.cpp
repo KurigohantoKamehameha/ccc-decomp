@@ -1,9 +1,8 @@
 #include "game/mem_funcs.h"
 #include "game/osioki_funcs.h"
+#include "game/osioki_globals.h"
 
 struct T;
-extern "C" T *g_Osioki;
-extern "C" int g_OsiokiChoice;
 
 bool Osioki_Open(int a)
 {
@@ -14,7 +13,7 @@ bool Osioki_Open(int a)
             Osioki_Ctor(p, a);
             r = p;
         }
-        g_Osioki = r;
+        g_Osioki = (Osioki *)r;
         g_OsiokiChoice = -1;
     }
     return g_Osioki != 0;

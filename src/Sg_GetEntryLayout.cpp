@@ -3,13 +3,13 @@
 #include "game/layout.h"
 #include "game/sg.h"
 #include "game/sg_funcs.h"
+#include "game/sg_globals.h"
 
 extern "C" {
-extern int g_SgFiles[];
 
 Layout *Sg_GetEntryLayout(Sg *screen, int kind)
 {
-    if (!g_SgFiles[2])
+    if (!((int *)&g_SgFiles)[2])
         return 0;
     if (kind == 6) {
         switch (g_Save.chosenServantId) {

@@ -10,6 +10,7 @@
 #include "game/res_table_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/sound_globals.h"
 
 struct B {
     char pad[0x34];
@@ -24,7 +25,6 @@ struct P2 {
 };
 
 extern "C" P2 g_MyRoomPos;
-extern "C" void *g_Sound;
 extern "C" const ScreenStateFunc D_089BCDC0;
 
 void MyRoom_Unload(MyRoom *myRoom)

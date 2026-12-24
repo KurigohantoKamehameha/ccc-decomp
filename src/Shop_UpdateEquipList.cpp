@@ -14,6 +14,8 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/se_funcs.h"
 #include "game/chunk_funcs.h"
+#include "game/shop_globals.h"
+#include "game/surface_globals.h"
 extern "C" {
 struct Item {
     int a, b;
@@ -21,9 +23,8 @@ struct Item {
     int buyPrice, sellPrice;
 };
 
-extern int g_SurfaceHidden;
-extern const char *g_ShopShar32x3212Part, *g_ShopSharCsr02Part, *g_ShopSlot01Part, *g_ShopSlot02Part,
-    *g_ShopShar32x3203Part, *g_ShopSharCsr01Part, *g_ShopSharCsr00Part, *g_ShopEquipListShar32x3200Part,
+extern const char
+    *g_ShopShar32x3203Part, *g_ShopSharCsr01Part, *g_ShopEquipListShar32x3200Part,
     *g_ShopEquipListShar32x3200Part2;
 extern const ScreenStateFunc Shop_UpdateCategoryMenu_method;
 int MenuInput_IsUpDownPressed(void);

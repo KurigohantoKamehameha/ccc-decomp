@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/chara_id_funcs.h"
 #include "game/field_obj_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
 typedef struct O {
@@ -17,7 +18,6 @@ typedef struct Actor {
     Vec3W pos;
 } Actor;
 
-extern char *g_FieldObjLists[4];
 extern char D_08A211A4[];
 extern char D_08A211AC[];
 

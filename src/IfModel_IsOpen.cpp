@@ -1,6 +1,5 @@
 #include "game/if_model_funcs.h"
-
-extern "C" int g_IfModel;
+#include "game/if_model_globals.h"
 
 int IfModel_IsOpen(void)
 {

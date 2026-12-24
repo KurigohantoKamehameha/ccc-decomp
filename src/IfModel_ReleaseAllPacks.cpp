@@ -1,10 +1,10 @@
 #include "game/if_model_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/if_model_globals.h"
 
 extern "C" {
 extern char s_pack_s_pak[1];
-extern int g_IfModelNames;
 
 void IfModel_ReleaseAllPacks(void)
 {

@@ -9,11 +9,11 @@
 #include "game/flag_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
 extern const char InfoMatPop_vtable[1];
 extern const ScreenStateFunc InfoMatPop_UpdateOpen_method;
-extern void *g_RootTask;
 extern void __vec_new(Surface *, int, unsigned int, void (*)(Surface *));
 
 InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg)

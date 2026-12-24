@@ -1,4 +1,5 @@
 #include "game/equip_menu_funcs.h"
+#include "game/surface_globals.h"
 
 extern "C" {
 typedef struct V2 V2;
@@ -14,8 +15,6 @@ struct V {
     char pad[0xB0];
     struct V2 e[5];
 };
-
-extern int g_SurfaceHidden;
 
 extern void EquipMenu_HideIcons(void *sArg)
 {

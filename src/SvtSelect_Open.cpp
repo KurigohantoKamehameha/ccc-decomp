@@ -1,8 +1,7 @@
 #include "game/svt_select.h"
 #include "game/mem_funcs.h"
 #include "game/svt_select_funcs.h"
-
-extern "C" struct SvtSelect *g_SvtSelect;
+#include "game/svt_select_globals.h"
 
 bool SvtSelect_Open(void)
 {

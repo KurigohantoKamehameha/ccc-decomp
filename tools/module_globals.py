@@ -13,6 +13,7 @@ modules chosen by hand (NAME<tab>TYPE<tab>MODULE, either may be empty); they win
 """
 import argparse
 import collections
+import itertools
 import json
 import os
 import re
@@ -31,6 +32,8 @@ QUAL = r'(?:const |unsigned |signed |struct |union )*'
 DECL = re.compile(r'(?m)^([ \t]*)(extern\s+(?:"C"\s+)?)(%s\w+)\b([^;(){}=]+);[ \t]*\n?' % QUAL)
 PART = re.compile(r'\s*((?:\*|const\b|\s)*)([A-Za-z_]\w*)\s*((?:\[[^\]]*\])*)\s*(__attribute__.*)?$', re.S)
 PRIM = {'void', 'char', 'short', 'int', 'long', 'float', 'double', 'unsigned', 'bool'}
+
+TYPES = {}
 
 
 def parts(rest):
@@ -111,8 +114,15 @@ def scan():
     mods = {f[:-len('_funcs.h')] for f in os.listdir(M.INC) if f.endswith('_funcs.h')}
     st = json.load(open(M.STATE))['where']
     out = {}
+    for h in sorted(os.listdir(M.INC)):
+        if h.endswith('_globals.h'):
+            for n, (t, d) in declared(open(M.INC + h).read()).items():
+                ht, hm = by_hand.get(n, ('', ''))
+                m = re.match(r'(.*?)\s*((?:\[.*\])?)$', ht)
+                out[n] = {'type': m[1] or t, 'dims': m[2] if ht else d, 'mod': hm or h[:-len('_globals.h')],
+                          'uses': [u[0] for u in use.get(n, [])], 'seen': {}}
     for n, us in use.items():
-        if n in fixed or n.startswith('s_') or n.endswith(('_method', '_vtable')) or '_vtable' in n or (len(us) < 2 and n not in by_hand):
+        if n in out or n in fixed or n.startswith('s_') or n.endswith(('_method', '_vtable')) or '_vtable' in n or (len(us) < 2 and n not in by_hand):
             continue
         votes = collections.Counter()
         for p, t, d in us:
@@ -243,7 +253,15 @@ def attempt(text, name, headers, choice, gl, seen, ctx, flags):
             x = by_offset(x, g, mine, real, ctx)
         elif how == 'cast':
             x = with_cast(x, g, old, dims, want['type'], want['dims'])
-    return M.settle(name, tidy(include(x, headers)), flags)
+    need = list(headers)
+    for _ in range(4):
+        ok, new, why = M.settle(name, tidy(include(x, need)), flags)
+        m = re.search(r'incomplete (?:class|type)[^"]*"(\w+)"', why) or re.search(r'pointer to a complete object type', why)
+        more = {TYPES[struct_name(gl[g]['type'])] for g in seen if struct_name(gl[g]['type']) in TYPES} - set(need) if m else set()
+        if ok or not more:
+            break
+        need += sorted(more)
+    return ok, new, why
 
 
 def adopt_job(job):
@@ -264,11 +282,10 @@ def adopt_job(job):
                 w.append('cast')
             ways[g] = w
         tries = [{g: w[0] for g, w in ways.items()}, {g: w[-1] for g, w in ways.items()}]
-        for g in ways:
-            for w in ways[g][1:]:
-                tries.append({**tries[0], g: w})
+        tries += [{**tries[0], g: w} for g in ways for w in ways[g][1:]] + [{**tries[1], g: w} for g in ways for w in ways[g][:-1]]
+        tries += [dict(zip(ways, c)) for c in itertools.islice(itertools.product(*ways.values()), 32)]
         got = None
-        for c in [dict(t) for t in dict.fromkeys(tuple(t.items()) for t in tries)][:14]:
+        for c in [dict(t) for t in dict.fromkeys(tuple(t.items()) for t in tries)][:48]:
             try:
                 ok, new, w = attempt(text, name, [h + '_globals.h'], c, gl, seen, ctx, flags)
             except (KeyError, AttributeError, IndexError, SyntaxError, NameError, ZeroDivisionError, ValueError) as e:
@@ -276,7 +293,8 @@ def adopt_job(job):
             if ok:
                 got = new
                 break
-            why = why or w
+            if not why or w.startswith('code'):
+                why = w
         if got:
             text, done = got, done + 1
         else:
@@ -298,6 +316,7 @@ def main():
         print('write: %d globals in %d headers' % (len(gl), write(gl)))
     if 'adopt' in a.steps:
         rows, ctx = matches.load(), adopt_types.read_headers()
+        TYPES.update(known_types())
         homes = collections.defaultdict(set)
         for g in gl:
             homes[gl[g]['mod']].add(g)

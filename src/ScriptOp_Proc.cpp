@@ -21,8 +21,7 @@
 #include "game/chara_funcs.h"
 #include "game/player_funcs.h"
 #include "game/field_effect_funcs.h"
-
-extern "C" ScriptContext g_ScriptContext;
+#include "game/script_context_globals.h"
 
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
 {

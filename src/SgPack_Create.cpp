@@ -1,7 +1,7 @@
 #include "game/sg_pack.h"
 #include "game/mem_funcs.h"
 #include "game/sg_pack_funcs.h"
-extern "C" struct SgPack *g_SgPack;
+#include "game/sg_pack_globals.h"
 
 bool SgPack_Create(void)
 {

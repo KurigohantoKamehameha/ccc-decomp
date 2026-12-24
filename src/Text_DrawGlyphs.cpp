@@ -7,17 +7,14 @@
 #include "game/tex_bank_funcs.h"
 #include "game/glyph_map_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/font_globals.h"
+#include "game/text_globals.h"
 extern "C" {
 struct Font {
     int w, h;
 };
 
-extern int g_TextCharIndex;
 extern int D_08A29794;
-extern int D_08A29798;
-extern struct Font g_GlyphMap0;
-extern struct Font g_GlyphMap1;
-extern struct Font g_GlyphMap2;
 int Text_Parse(const char *, int, int, int, int, int *, int *, int, int *, int *, int);
 int Text_DrawFontGlyphs(
     struct GfxTextCmd *, struct Font *, int, int, int, const char *, const char *, int, float, float, int, int);
@@ -57,7 +54,7 @@ int Text_DrawGlyphs(GfxTextCmd *o)
     line = 0;
     bank = o->image >> 16;
     if (bank == 0) {
-        font = &g_GlyphMap0;
+        font = (Font *)&g_GlyphMap0;
         cols = img->width / font->w;
         total = img->height / font->h * cols;
         bw = (int)((float)(font->w - 1) * o->scaleX);
@@ -65,7 +62,7 @@ int Text_DrawGlyphs(GfxTextCmd *o)
     } else {
         font = o->font;
         if (!font)
-            font = &g_GlyphMap1;
+            font = (Font *)&g_GlyphMap1;
         cols = img->width / font->w;
         total = img->height / font->h * cols;
         bw = (int)((float)(font->w - 1) * o->scaleX);
@@ -75,7 +72,7 @@ int Text_DrawGlyphs(GfxTextCmd *o)
     ch = bh;
     rfont = o->rubyFont;
     if (!rfont)
-        rfont = &g_GlyphMap2;
+        rfont = (Font *)&g_GlyphMap2;
     img = TexBank_GetImage((bank + 1) << 16);
     if (!img)
         return 0;

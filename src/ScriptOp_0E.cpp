@@ -7,9 +7,9 @@
 #include "game/libc_funcs.h"
 #include "game/script_funcs.h"
 #include "game/script_op_funcs.h"
+#include "game/script_context_globals.h"
 
 extern "C" {
-extern ScriptContext g_ScriptContext;
 extern Script g_FieldObjScripts[1];
 
 int *ScriptOp_0E(Script *s)

@@ -1,10 +1,10 @@
 #include "game/effect_camera_funcs.h"
 #include "game/game_camera_funcs.h"
+#include "game/camera_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_Camera;
 
 float EffectCamera_GetFov(void)
 {

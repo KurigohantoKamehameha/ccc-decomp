@@ -1,8 +1,8 @@
 #include "game/info_mat_pop_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/info_mat_pop_globals.h"
 
 struct T;
-extern "C" T *g_InfoMatPop;
 
 void InfoMatPop_OpenEx(int kind, int selection)
 {
@@ -13,6 +13,6 @@ void InfoMatPop_OpenEx(int kind, int selection)
             InfoMatPop_Ctor((InfoMatPop *)p, kind, selection, 1);
             r = p;
         }
-        g_InfoMatPop = r;
+        g_InfoMatPop = (InfoMatPop *)r;
     }
 }

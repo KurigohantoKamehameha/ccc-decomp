@@ -1,13 +1,12 @@
 #include "game/emitter.h"
 #include "game/elem_funcs.h"
 #include "game/emitter_pool_funcs.h"
+#include "game/emitter_pool_globals.h"
 
 extern "C" {
 typedef struct Item {
     int f[0x3F];
 } Item;
-
-extern EmitterPool g_EmitterPool;
 
 void EmitterPool_FreeIndex(int i)
 {

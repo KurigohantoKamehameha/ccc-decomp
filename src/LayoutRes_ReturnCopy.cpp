@@ -1,3 +1,5 @@
+#include "game/layout_res_globals.h"
+
 struct Script;
 extern "C" {
 typedef struct El {
@@ -16,14 +18,12 @@ typedef struct Res {
     int vars;
 } Res;
 
-extern Res g_LayoutRes[0x100];
-
 int LayoutRes_ReturnCopy(int id, Script *copy)
 {
     int i;
     Res *r;
     i = 0;
-    r = g_LayoutRes;
+    r = (Res *)g_LayoutRes;
     do {
         if (r->id == id && r->scripts != 0)
             break;

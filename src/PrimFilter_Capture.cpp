@@ -4,10 +4,11 @@
 #include "game/gfx_funcs.h"
 #include "game/prim_filter_funcs.h"
 #include "game/psp_funcs.h"
+#include "game/camera_globals.h"
+#include "game/frame_globals.h"
+#include "game/prim_filter_globals.h"
 
 extern "C" {
-extern int g_FrameIndex;
-extern void *g_Camera;
 char *sceGeEdramGetAddr(void);
 }
 
@@ -54,11 +55,6 @@ inline void Col(TexColorVertex *v, unsigned c)
 {
     for (int i = 0; i < 4; i++)
         v[i].color = c;
-}
-
-extern "C" {
-extern int g_PrimFilterFlags;
-extern void *g_PrimFilterBuffer;
 }
 
 void PrimFilter_Capture(void)

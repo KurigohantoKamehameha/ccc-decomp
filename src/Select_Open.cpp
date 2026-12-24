@@ -1,10 +1,10 @@
 #include "game/mem_funcs.h"
 #include "game/select_funcs.h"
+#include "game/select_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int D_08A29524;
 
 void Select_Open(void)
 {
@@ -17,7 +17,7 @@ void Select_Open(void)
         Select_Ctor(temp_v0);
         var_s1 = temp_v0;
     }
-    D_08A29524 = var_s1;
+    D_08A29524 = (void *)var_s1;
     Select_CreateMob(var_s1);
 }
 

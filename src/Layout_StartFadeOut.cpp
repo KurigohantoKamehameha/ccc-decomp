@@ -1,9 +1,7 @@
 extern "C" {
 
 #include "game/layout_funcs.h"
-
-extern unsigned int g_LayoutFadeActive;
-extern unsigned int g_LayoutFadingOut;
+#include "game/layout_globals.h"
 
 static inline float Clamp(const float &value, const float &minimum, const float &maximum)
 {

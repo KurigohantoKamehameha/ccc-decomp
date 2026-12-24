@@ -4,7 +4,7 @@
 #include "game/effect_slots_funcs.h"
 #include "game/effect_system_funcs.h"
 #include "game/file_funcs.h"
-extern "C" EffectSlot g_EffectSlots[1];
+#include "game/effect_slots_globals.h"
 extern "C" int D_08B6CA70[1];
 extern "C" int D_08A2B550;
 

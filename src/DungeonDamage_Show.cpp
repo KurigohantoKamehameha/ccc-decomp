@@ -1,6 +1,5 @@
 #include "game/dungeon_damage_funcs.h"
-
-extern "C" int g_DungeonDamage;
+#include "game/dungeon_damage_globals.h"
 
 void DungeonDamage_Show(Vec3WA *p0, int p1, int p2, int p3, int p4)
 {

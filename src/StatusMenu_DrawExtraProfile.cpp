@@ -9,6 +9,9 @@
 #include "game/layout_funcs.h"
 #include "game/menu_indicator_funcs.h"
 #include "game/status_menu_funcs.h"
+#include "game/layout_globals.h"
+#include "game/status_menu_globals.h"
+#include "game/surface_globals.h"
 
 extern "C" {
 struct Surf {
@@ -38,11 +41,7 @@ struct StatusMenu {
     int column, row;
 };
 
-extern const char *g_StatusMenuExtraProfileShar32x3200Part, *g_StatusMenuExtraProfileShar32x3202Part,
-    *g_StatusMenuPositionSurfacesSharCsr00Part;
-extern float g_LayoutTextOffsetY;
-extern int g_SurfaceHidden;
-extern Pos2W g_LayoutTextScale;
+extern const char *g_StatusMenuExtraProfileShar32x3200Part, *g_StatusMenuExtraProfileShar32x3202Part;
 }
 
 inline void Tint2(StatusMenu *s, LayoutColor c)

@@ -1,12 +1,8 @@
 #include "game/render_queue_funcs.h"
+#include "game/gfx_globals.h"
+#include "game/render_queue_globals.h"
 
 extern "C" {
-extern int g_RenderQueue;
-extern int D_08B672D4;
-extern char g_MainDrawBuffer[];
-extern char g_OverlayDrawBuffer[];
-extern char *g_MainDrawQueue;
-extern char *g_OverlayDrawQueue;
 
 void RenderQueue_Init(void)
 {

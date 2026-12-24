@@ -2,7 +2,7 @@
 #include "game/battle_hud.h"
 #include "game/battle_hud_funcs.h"
 #include "game/layout_funcs.h"
-extern "C" int g_LayoutHidden;
+#include "game/layout_globals.h"
 
 void BattleHud_HideLog(BattleHud *hud)
 {

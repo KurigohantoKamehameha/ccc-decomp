@@ -2,6 +2,7 @@
 #include "game/effect_camera_funcs.h"
 #include "game/effect_context_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/force_anim_globals.h"
 
 extern "C" {
 typedef struct __attribute__((aligned(16))) M4 {
@@ -18,7 +19,6 @@ typedef struct View {
 } View;
 
 extern View g_EffectContext;
-extern float D_08A1F750;
 
 void EffectContext_UpdateFrustum(void)
 {

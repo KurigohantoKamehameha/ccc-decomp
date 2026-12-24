@@ -9,8 +9,8 @@
 #include "game/event_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dungeon_hud_globals.h"
 extern "C" {
-extern char D_089BBD48[];
 AssetSelection SgList_GetCurrent(void);
 void LayoutMob_ShowPart(Mob *, int, unsigned char);
 

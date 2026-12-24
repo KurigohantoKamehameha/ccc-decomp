@@ -7,10 +7,8 @@ extern "C" {
 #include "game/libc_funcs.h"
 #include "game/skill_funcs.h"
 #include "game/text_funcs.h"
+#include "game/battle_hud_globals.h"
 
-extern unsigned char g_BattleHelpVisible;
-extern int g_BattleHelpMode;
-extern char g_BattleHelpText[1];
 extern char s_fmt_s_2[1];
 
 void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int costX, int costY, int skill, unsigned int color, int row, Actor *actor, unsigned char selected, unsigned int iconColor)

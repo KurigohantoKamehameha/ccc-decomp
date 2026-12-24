@@ -2,6 +2,7 @@
 #include "game/effect_pack_funcs.h"
 #include "game/effect_texture_funcs.h"
 #include "game/psp_funcs.h"
+#include "game/effect_pack_globals.h"
 
 extern "C" {
 typedef struct C {
@@ -10,15 +11,13 @@ typedef struct C {
     int wrap;
 } C;
 
-extern C D_08AF0C9C;
-
 void EffectPack_BindTexture(EffectPack *effectPack, int id, int unused, int wrap)
 {
     int i;
     C *c;
     if (effectPack == 0)
         return;
-    c = &D_08AF0C9C;
+    c = (C *)&D_08AF0C9C;
     if (c->t == effectPack && c->id == id && c->wrap == wrap)
         return;
     for (i = 0; i < effectPack->textureCount; i++) {

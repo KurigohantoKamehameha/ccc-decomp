@@ -4,10 +4,10 @@
 #include "game/field_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/field_globals.h"
 
 extern "C" {
 extern char D_08A20220[1], D_08A20238[1];
-extern unsigned char g_ResidentRequested;
 
 int Field_RequestResidentPak(int id)
 {

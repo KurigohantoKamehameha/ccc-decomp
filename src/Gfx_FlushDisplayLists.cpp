@@ -1,19 +1,17 @@
 #include "game/gfx_funcs.h"
 #include "game/render_queue_funcs.h"
-
-extern "C" int g_MainDrawBuffer[], g_OverlayDrawBuffer[];
-extern "C" int *g_MainDrawQueue;
-extern "C" int *g_OverlayDrawQueue;
+#include "game/gfx_globals.h"
+#include "game/render_queue_globals.h"
 
 void Gfx_FlushDisplayLists(void)
 {
-    int *a = g_MainDrawBuffer;
+    int *a = (int *)g_MainDrawBuffer;
     int *b;
     RenderQueue_Run(a);
-    b = g_OverlayDrawBuffer;
+    b = (int *)g_OverlayDrawBuffer;
     RenderQueue_Run(b);
-    g_MainDrawQueue = a;
+    g_MainDrawQueue = (char *)a;
     a[0] = 0;
-    g_OverlayDrawQueue = b;
+    g_OverlayDrawQueue = (char *)b;
     b[0] = 0;
 }

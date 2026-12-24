@@ -1,12 +1,12 @@
 #include "game/file_task_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/file_task_globals.h"
 
 #define NULL 0
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_FileTaskList;
 
 void *FileTask_Find(int arg0)
 {

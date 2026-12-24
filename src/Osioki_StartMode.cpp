@@ -3,9 +3,9 @@
 #include "game/layout_funcs.h"
 #include "game/osioki_funcs.h"
 #include "game/se_funcs.h"
+#include "game/layout_globals.h"
 extern "C" {
 extern const char s_bg_00[1];
-extern const char *g_LayoutHidden;
 
 void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int arg5, int arg6)
 {

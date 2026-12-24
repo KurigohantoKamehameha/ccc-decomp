@@ -2,9 +2,9 @@
 #include "game/dead_end_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern int DeadEnd_LoadPack_method;
-extern int g_RootTask;
 extern int DeadEnd_vtable;
 int DeadEndState_Ctor();
 

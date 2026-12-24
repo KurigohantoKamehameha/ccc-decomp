@@ -1,9 +1,9 @@
 #include "game/save_dialog_task.h"
 #include "game/save_dialog_task_funcs.h"
 #include "game/system_dialog_funcs.h"
+#include "game/system_dialog_globals.h"
 
 extern "C" {
-extern void *g_SystemDialog;
 
 void SaveDialogTask_Request(SaveDialogTask *saveDialogTask, int mode)
 {

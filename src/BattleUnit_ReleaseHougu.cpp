@@ -13,9 +13,9 @@
 #include "game/res_table_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern void *g_Sound;
 
 void BattleUnit_ReleaseHougu(BattleUnit *unit)
 {

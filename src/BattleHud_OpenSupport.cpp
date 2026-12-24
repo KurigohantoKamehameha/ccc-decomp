@@ -7,6 +7,8 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/scroll_bar_state_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/battle_hud_globals.h"
+#include "game/sound_globals.h"
 
 struct BarData {
     int a, b, c, d;
@@ -31,8 +33,6 @@ struct Bar : BarData {
 };
 
 extern "C" {
-extern void *g_Sound;
-extern unsigned char g_BattleHelpVisible, g_SupportOpenHeld;
 
 inline void Play(int id, bool ch)
 {

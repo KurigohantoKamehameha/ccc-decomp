@@ -3,9 +3,9 @@
 #include "game/libc_funcs.h"
 #include "game/load_screen_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/if_model_globals.h"
 
 extern "C" {
-extern const char *g_IfModelNames[1];
 extern const char s_pack_s[1];
 
 void IfModel_BeginLoad(IfModel *menu, int index)

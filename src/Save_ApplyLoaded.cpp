@@ -4,7 +4,7 @@ extern "C" {
 #include "game/binder_funcs.h"
 #include "game/save_funcs.h"
 #include "game/sound_funcs.h"
-extern void *g_Sound;
+#include "game/sound_globals.h"
 
 inline void SetA(void *s, int v)
 {

@@ -1,6 +1,5 @@
 #include "game/dead_end_funcs.h"
-
-extern "C" int g_DeadEnd;
+#include "game/dead_end_globals.h"
 
 int DeadEnd_IsDone(void)
 {

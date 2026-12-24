@@ -8,6 +8,8 @@
 #include "game/text_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/battle_hud_globals.h"
+#include "game/layout_globals.h"
 
 struct LocalSurface {
     Pos2 pos;
@@ -38,8 +40,7 @@ struct Hud {
 
 extern "C" {
 extern const char s_dmg_no[1], s_help_icon[1], s_damage_pc[1], s_damage_enm[1], s_skl_font_pc[1], s_skl_font_enm[1],
-    s_help_font[1], g_BattleHelpText[1];
-extern bool g_BattleHelpVisible;
+    s_help_font[1];
 
 extern struct Nn {
     int v;
@@ -47,7 +48,6 @@ extern struct Nn {
     operator int() const { return v; }
 } g_BattleHelpValue;
 
-extern int g_BattleHelpMode, g_BattleHelpImage, g_BattleHelpSide, g_LayoutHidden;
 }
 
 inline int Digits(int n)

@@ -1,6 +1,5 @@
 #include "game/title_advice_funcs.h"
-
-extern "C" int g_TitleAdvice;
+#include "game/title_advice_globals.h"
 
 int TitleAdvice_IsOpen(void)
 {

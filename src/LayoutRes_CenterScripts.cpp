@@ -1,9 +1,9 @@
 #include "game/layout_funcs.h"
 #include "game/layout_res_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
-extern Vec3A g_ScreenCenter;
 
 int LayoutRes_CenterScripts(int id)
 {

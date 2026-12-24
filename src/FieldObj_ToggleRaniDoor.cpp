@@ -3,9 +3,9 @@
 #include "game/field_obj_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
-extern char *g_FieldObjLists[1];
 extern char D_089BDA60[1];
 
 void FieldObj_ToggleRaniDoor(int id, int on)
@@ -14,8 +14,8 @@ void FieldObj_ToggleRaniDoor(int id, int on)
     FieldObj *o = 0;
     int i;
     for (i = 0; i < 4; i++) {
-        n = (FieldObjNode *)(g_FieldObjLists[i] + 0x230);
-        for (n = n->next; n != (FieldObjNode *)(g_FieldObjLists[i] + 0x230); n = n->next) {
+        n = (FieldObjNode *)(((char * *)g_FieldObjLists)[i] + 0x230);
+        for (n = n->next; n != (FieldObjNode *)(((char * *)g_FieldObjLists)[i] + 0x230); n = n->next) {
             o = n->obj;
             if (strcmp(o->name, D_089BDA60) == 0 && id == o->id) {
                 if (on) {

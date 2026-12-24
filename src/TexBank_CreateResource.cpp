@@ -2,6 +2,7 @@
 #include "game/edram_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/tex_bank_globals.h"
 
 extern "C" {
 typedef struct SubB
@@ -12,7 +13,6 @@ typedef struct SubB
     void *colors;
 } SubB;
 
-extern unsigned char g_UseEdramTextures;
 extern char D_089BE460[1];
 
 Texture *TexBank_CreateResource(Texture *a0)

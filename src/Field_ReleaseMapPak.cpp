@@ -4,6 +4,7 @@
 #include "game/field_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/bg_field_globals.h"
 
 extern "C" {
 struct O {
@@ -11,7 +12,7 @@ struct O {
     char name[0x40];
 };
 
-extern char D_08A1FE04[1], D_08A1FE1C[1];
+extern char D_08A1FE04[1];
 
 void Field_ReleaseMapPak(void *oArg)
 {

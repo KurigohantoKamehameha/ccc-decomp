@@ -5,6 +5,7 @@
 #include "game/libc_funcs.h"
 #include "game/render_task_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/dialog_globals.h"
 
 typedef struct Item {
     int f0;
@@ -27,7 +28,6 @@ typedef struct Item {
 } Item;
 
 extern "C" {
-extern int g_DialogTextLayer;
 void RenderTask_ApplyCamera(Mat4A *, Item *);
 }
 

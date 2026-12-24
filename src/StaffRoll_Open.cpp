@@ -1,8 +1,7 @@
 #include "game/staff_roll.h"
 #include "game/mem_funcs.h"
 #include "game/staff_roll_funcs.h"
-
-extern "C" struct StaffRoll *g_StaffRoll;
+#include "game/staff_roll_globals.h"
 
 bool StaffRoll_Open(void)
 {

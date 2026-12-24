@@ -2,9 +2,9 @@
 #include "game/chunk_funcs.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern int g_Sound;
 
 void BattleHud_OpenDialog(int dialog)
 {

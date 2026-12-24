@@ -5,18 +5,18 @@
 #include "game/res_table_funcs.h"
 #include "game/sg_pack_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/main_menu_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_MainMenu;
 
 void MainMenu_Unload(void)
 {
     SgPack_Delete();
     CharaAssets_Delete();
     MainMenuPacks_Delete();
-    MainMenu_Release(&g_MainMenu);
+    MainMenu_Release((int *)&g_MainMenu);
     ResTable_Remove(0x40B);
     ResTable_Remove(0x40A);
     ResTable_Remove(0x41D);

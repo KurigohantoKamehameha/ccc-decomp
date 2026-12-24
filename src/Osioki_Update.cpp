@@ -5,6 +5,7 @@
 #include "game/layout_funcs.h"
 #include "game/layout_mob_funcs.h"
 #include "game/osioki_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
 struct Msg {
@@ -56,7 +57,6 @@ struct Osioki {
 
 extern const char s_os_hp_00[1], s_index_d[1], s_cursor00[1], s_answer[1];
 extern const char *g_OsiokiOsHp01Part, *g_OsiokiOsHp02Part, *g_OsiokiOsHp03Part;
-extern Pos2W g_ScreenCenter;
 int printf(const char *, ...);
 }
 

@@ -2,9 +2,9 @@
 #include "game/money_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/treasure_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern int g_Sound;
 
 unsigned int Treasure_GiveItem(unsigned int param_1, unsigned int param_2, unsigned int param_3)
 {

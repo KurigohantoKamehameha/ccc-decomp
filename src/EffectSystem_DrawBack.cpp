@@ -1,11 +1,11 @@
 #include "game/effect_lists_funcs.h"
 #include "game/effect_render_funcs.h"
 #include "game/effect_system_funcs.h"
+#include "game/effect_system_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_EffectSystem;
 
 void EffectSystem_DrawBack(void)
 {

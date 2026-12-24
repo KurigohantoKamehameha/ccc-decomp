@@ -1,6 +1,9 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/selection_parts.h"
+#include "game/layout_globals.h"
+#include "game/status_menu_globals.h"
+#include "game/surface_globals.h"
 
 extern "C" {
 struct __attribute__((aligned(16))) V : Vec2WA {
@@ -36,10 +39,7 @@ struct StatusMenu {
 };
 
 extern const char *g_StatusMenuPositionSurfacesShar32x3200Part, *g_StatusMenuPositionSurfacesStBg01Part,
-    *g_StatusMenuPositionSurfacesShar32x3201Part, *g_StatusMenuPositionSurfacesShar32x3202Part,
-    *g_StatusMenuPositionSurfacesSharCsr00Part;
-extern int g_SurfaceHidden;
-extern float g_LayoutTextOffsetY;
+    *g_StatusMenuPositionSurfacesShar32x3201Part, *g_StatusMenuPositionSurfacesShar32x3202Part;
 void Layout_GetPartPos(Layout *, int, V *);
 LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_ShowPartNamed(Layout *, const char *, int);

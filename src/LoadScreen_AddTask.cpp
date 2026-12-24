@@ -1,6 +1,6 @@
 #include "game/load_screen_funcs.h"
 #include "game/task_funcs.h"
-extern "C" int g_RootTask;
+#include "game/task_globals.h"
 
 void LoadScreen_AddTask(int p0)
 {

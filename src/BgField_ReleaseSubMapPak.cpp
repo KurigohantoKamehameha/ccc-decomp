@@ -5,9 +5,9 @@
 #include "game/field_directory_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/bg_field_globals.h"
 
 extern "C" {
-extern char D_08A1FE1C[1];
 
 void BgField_ReleaseSubMapPak(FieldMapPack *fieldMapPack)
 {

@@ -1,7 +1,6 @@
 #include "game/advice.h"
 #include "game/advice_funcs.h"
-
-extern "C" Advice *g_Advice;
+#include "game/advice_globals.h"
 
 void Advice_Close(void)
 {

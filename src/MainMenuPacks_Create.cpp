@@ -1,7 +1,7 @@
 #include "game/character_assets.h"
 #include "game/main_menu_packs_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" struct CharacterAssets *g_MainMenuPacks;
+#include "game/main_menu_packs_globals.h"
 
 bool MainMenuPacks_Create(void)
 {

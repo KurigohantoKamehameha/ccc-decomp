@@ -1,8 +1,8 @@
 #include "game/mem_funcs.h"
 #include "game/reizyu_funcs.h"
+#include "game/reizyu_globals.h"
 
 struct T;
-extern "C" struct T *g_Reizyu;
 
 bool Reizyu_Open(int a)
 {
@@ -13,7 +13,7 @@ bool Reizyu_Open(int a)
             Reizyu_LoadAssets((Reizyu *)p, a);
             r = p;
         }
-        g_Reizyu = r;
+        g_Reizyu = (Reizyu *)r;
     }
     return g_Reizyu != 0;
 }

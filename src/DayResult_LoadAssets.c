@@ -8,11 +8,11 @@
 #include "game/sg_pack_funcs.h"
 #include "game/task_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/day_result_globals.h"
 
 extern char D_089BC508[1];
 extern char D_089BC530[1];
 extern char D_089BC554[1];
-extern int g_DayResult;
 int LayoutScript_SetLayer();
 
 void DayResult_LoadAssets(void)

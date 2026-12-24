@@ -1,6 +1,5 @@
 #include "game/demo_scene_funcs.h"
-
-extern "C" void *g_DemoScene;
+#include "game/demo_scene_globals.h"
 
 int DemoScene_UpdateOpen(int arg0, int arg1, int arg2, int arg3)
 {

@@ -6,12 +6,12 @@
 #include "game/option_menu_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/option_menu_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern const ScreenStateFunc OptionMenu_ReleasePack_method;
-extern int g_OptionMenuText;
 
 void OptionMenu_Unload(int arg0)
 {

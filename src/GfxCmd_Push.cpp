@@ -1,9 +1,7 @@
 #include "game/gfx_cmd.h"
 #include "game/gfx_cmd_funcs.h"
 #include "game/libc_funcs.h"
-
-extern "C" GfxCmdList *g_GfxBackLists;
-extern "C" GfxCmdList *g_GfxLists;
+#include "game/gfx_globals.h"
 
 int GfxCmd_Push(GfxCmd *gfxCmd, int layer, int pri)
 {

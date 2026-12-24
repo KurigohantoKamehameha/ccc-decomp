@@ -2,6 +2,7 @@
 #include "game/effect_pack_funcs.h"
 #include "game/effect_system_funcs.h"
 #include "game/slot_funcs.h"
+#include "game/effect_pack_pool_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -12,8 +13,6 @@ typedef struct Slot {
     unsigned int b0 : 1, b1 : 1, b2 : 1, rest : 29;
     char pad1C[8];
 } Slot;
-
-extern EffectPackPool g_EffectPackPool;
 
 static inline void Release(Slot *s)
 {

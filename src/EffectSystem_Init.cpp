@@ -6,6 +6,7 @@
 #include "game/effect_track_pool_funcs.h"
 #include "game/emitter_pool_funcs.h"
 #include "game/random_funcs.h"
+#include "game/heap_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -14,7 +15,6 @@ typedef struct Flags {
     unsigned int b0 : 1, b1 : 3, b4 : 1, rest : 27;
 } Flags;
 
-extern char *g_HeapsReady;
 extern Flags g_EffectSystem;
 char *ParticlePool_Init(char *, int);
 

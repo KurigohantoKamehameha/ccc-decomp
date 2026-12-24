@@ -1,11 +1,9 @@
 #include "game/gfx_cmd_funcs.h"
 #include "game/gfx_funcs.h"
 #include "game/psp_funcs.h"
+#include "game/gfx_cmd_globals.h"
 
 extern "C" {
-extern int g_CurrentBlend;
-extern int g_CurrentTextureId;
-extern int g_CurrentTexture;
 
 void GfxCmd_BeginState(void)
 {

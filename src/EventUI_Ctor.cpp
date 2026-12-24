@@ -3,12 +3,12 @@
 #include "game/event_ui_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void *EventUIState_Ctor(void *);
-extern int g_RootTask;
 extern int EventUI_vtable;
 
 void *EventUI_Ctor(EventUI *event)

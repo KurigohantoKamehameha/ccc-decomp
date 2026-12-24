@@ -1,7 +1,6 @@
 #include "game/field_obj_funcs.h"
 #include "game/libc_funcs.h"
-
-extern "C" char D_089BDA78[];
+#include "game/field_obj_globals.h"
 
 int FieldObj_IsCheckpoint(int p0)
 {

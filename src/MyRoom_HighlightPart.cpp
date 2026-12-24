@@ -3,9 +3,9 @@
 #include "game/my_room.h"
 #include "game/layout_funcs.h"
 #include "game/my_room_funcs.h"
+#include "game/my_room_globals.h"
 
 extern "C" {
-extern char D_089BD0B0[1];
 
 void MyRoom_HighlightPart(MyRoom *myRoom, const char *name, unsigned char both)
 {

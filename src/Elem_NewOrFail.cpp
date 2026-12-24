@@ -1,12 +1,11 @@
 #include "game/emitter.h"
 #include "game/elem_funcs.h"
 #include "game/emitter_funcs.h"
+#include "game/emitter_pool_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-extern EmitterPool g_EmitterPool;
 
 static inline void SetId(Emitter *e, short id)
 {

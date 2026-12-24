@@ -4,9 +4,9 @@
 #include "game/advice_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern const ScreenStateFunc Advice_LoadPack_method;
-extern int g_RootTask;
 extern int Advice_vtable;
 unsigned int *AdviceState_Ctor(unsigned int *param_1);
 

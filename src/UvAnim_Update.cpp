@@ -1,6 +1,7 @@
 #include "game/key_anim_funcs.h"
 #include "game/uv_anim_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/particle_globals.h"
 
 extern "C" {
 struct O {
@@ -11,8 +12,6 @@ struct O {
     float u;
     float v;
 };
-
-extern float g_ParticleStep;
 
 void UvAnim_Update(void *o, int k)
 {

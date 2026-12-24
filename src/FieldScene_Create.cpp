@@ -1,9 +1,9 @@
 #include "game/field_funcs.h"
 #include "game/field_scene_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/field_scene_globals.h"
 
 struct T;
-extern "C" struct T *g_FieldScene;
 
 bool FieldScene_Create(unsigned char a)
 {
@@ -14,7 +14,7 @@ bool FieldScene_Create(unsigned char a)
             FieldScene_Ctor((FieldScene *)p, a);
             r = p;
         }
-        g_FieldScene = r;
+        g_FieldScene = (FieldScene *)r;
         FieldScene_Init((FieldScene *)g_FieldScene);
         Field_SetSkipNext(a);
     }

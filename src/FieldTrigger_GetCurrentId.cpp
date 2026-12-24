@@ -1,6 +1,5 @@
 #include "game/field_trigger_funcs.h"
-
-extern "C" int g_TriggerCurrentId;
+#include "game/field_trigger_globals.h"
 
 int FieldTrigger_GetCurrentId(void)
 {

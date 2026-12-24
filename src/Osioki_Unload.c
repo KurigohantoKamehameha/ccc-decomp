@@ -10,9 +10,9 @@
 #include "game/res_table_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
-extern void *g_Sound;
+#include "game/osioki_globals.h"
+#include "game/sound_globals.h"
 extern const ScreenStateFunc Osioki_ReleasePack_method;
-extern int g_OsiokiText[2];
 
 void Osioki_Unload(Osioki *screen)
 
@@ -33,7 +33,7 @@ void Osioki_Unload(Osioki *screen)
         EffectSystem_Close();
     Sound_FreeBank(g_Sound, 0xe);
     FileBuf_Release((void *)((char *)&screen->text));
-    FileRef_Free(g_OsiokiText);
+    FileRef_Free(((int *)&g_OsiokiText));
     TexBank_Free(0x265);
     TexBank_Free(0x295);
     TexBank_Free(0x294);
@@ -46,7 +46,7 @@ void Osioki_Unload(Osioki *screen)
     LayoutRes_Unload(0x434);
     LayoutRes_Unload(0x433);
     LayoutRes_Unload(0x432);
-    g_OsiokiText[0] = 0;
-    g_OsiokiText[1] = 0;
+    ((int *)&g_OsiokiText)[0] = 0;
+    ((int *)&g_OsiokiText)[1] = 0;
     Osioki_SetState((void *)((char *)&screen->state), Osioki_ReleasePack_method, '\0');
 }

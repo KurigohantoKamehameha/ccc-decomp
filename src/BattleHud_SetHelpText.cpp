@@ -1,9 +1,7 @@
 #include "game/battle_hud_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/battle_hud_globals.h"
 
-extern "C" unsigned char g_BattleHelpVisible;
-extern "C" int g_BattleHelpMode;
-extern "C" char g_BattleHelpText[];
 extern "C" char s_fmt_s_2[];
 
 void BattleHud_SetHelpText(BattleHud *battleHud, int p1, void *arg2)

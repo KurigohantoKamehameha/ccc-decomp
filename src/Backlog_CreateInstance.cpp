@@ -1,8 +1,8 @@
 #include "game/backlog_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/backlog_globals.h"
 
 struct T;
-extern "C" T *g_Backlog;
 
 bool Backlog_CreateInstance(void)
 {
@@ -13,7 +13,7 @@ bool Backlog_CreateInstance(void)
             Backlog_Ctor((Backlog *)p);
             r = p;
         }
-        g_Backlog = r;
+        g_Backlog = (Task *)r;
         Backlog_LoadMob((Backlog *)r);
     }
     return g_Backlog != 0;

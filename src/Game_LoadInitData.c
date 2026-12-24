@@ -12,6 +12,8 @@
 #include "game/save_funcs.h"
 #include "game/script_context_funcs.h"
 #include "game/script_funcs.h"
+#include "game/camera_globals.h"
+#include "game/script_context_globals.h"
 
 typedef struct Init {
     void *persistent, *save, *state;
@@ -22,9 +24,7 @@ typedef struct Init {
     unsigned char f94;
 } Init;
 
-extern Init g_ScriptContext;
 extern const char s_cmn_init_dat[1];
-extern void *g_CameraParams;
 
 void Game_LoadInitData(void)
 {

@@ -2,9 +2,9 @@
 #include "game/actor_funcs.h"
 #include "game/d_list_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/actor_globals.h"
 
 extern "C" {
-extern HiddenRequestLink g_HiddenRequests;
 
 void ActorMgr_RequestHidden(Actor *actor, int hidden, int othersOnly)
 {

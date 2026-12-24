@@ -3,9 +3,9 @@
 #include "game/select_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
-extern int g_RootTask;
 
 void Select_CreateMob(int param_1)
 {

@@ -7,8 +7,8 @@
 #include "game/chara_funcs.h"
 #include "game/event_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 extern "C" {
-extern void *g_Sound;
 extern void FieldEffect_Delete(void);
 extern int CharaParam_FindIndex(void);
 }

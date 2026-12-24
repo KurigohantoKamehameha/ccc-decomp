@@ -1,7 +1,6 @@
 #include "game/my_room.h"
 #include "game/my_room_funcs.h"
-
-extern "C" MyRoom *g_MyRoom;
+#include "game/my_room_globals.h"
 
 int MyRoom_IsReady(void)
 {

@@ -1,7 +1,6 @@
 #include "game/sg.h"
 #include "game/sg_funcs.h"
-
-extern "C" Sg *g_Sg;
+#include "game/sg_globals.h"
 
 void Sg_Close(void)
 {

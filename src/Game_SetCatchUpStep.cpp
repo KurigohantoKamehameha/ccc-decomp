@@ -1,6 +1,5 @@
 #include "game/game_funcs.h"
-
-extern "C" int g_CatchUpStep;
+#include "game/game_globals.h"
 
 void Game_SetCatchUpStep(int v)
 {

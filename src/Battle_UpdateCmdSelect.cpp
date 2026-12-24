@@ -5,6 +5,7 @@
 #include "game/battle_hud_funcs.h"
 #include "game/pad_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 struct Pd {
     char _0[0x3C];
@@ -51,7 +52,6 @@ struct BattleHudView : BattleHud {
 
 extern "C" {
 extern Pd g_Pad;
-extern Snd *g_Sound;
 }
 
 inline bool P3C(const Pd &p)

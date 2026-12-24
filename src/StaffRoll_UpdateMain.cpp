@@ -3,10 +3,11 @@
 #include "game/staff_roll.h"
 #include "game/layout_funcs.h"
 #include "game/staff_roll_funcs.h"
+#include "game/staff_roll_globals.h"
 
 extern "C" {
 extern const ScreenStateFunc StaffRoll_Unload_method;
-extern int g_StaffRollMotionsA[3], g_StaffRollMotionsB[3], g_StaffRollTexBanks[3];
+extern int g_StaffRollTexBanks[3];
 
 void StaffRoll_UpdateMain(StaffRoll *roll)
 {

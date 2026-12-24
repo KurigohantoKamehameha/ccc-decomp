@@ -2,6 +2,7 @@
 #include "game/field_obj.h"
 #include "game/area_shape.h"
 #include "game/area_shape_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
 typedef struct Sub2 {
@@ -9,16 +10,14 @@ typedef struct Sub2 {
     int id;
 } Sub2;
 
-extern char *g_FieldObjLists[4];
-
 AreaShape *AreaShape_FindByGroup(int id)
 {
     int i;
     AreaShape *s = 0;
     for (i = 0; i < 4; i++) {
-        FieldObjNode *n = (FieldObjNode *)(g_FieldObjLists[i] + 0x230);
+        FieldObjNode *n = (FieldObjNode *)(((char * *)g_FieldObjLists)[i] + 0x230);
         n = n->next;
-        while (n != (FieldObjNode *)(g_FieldObjLists[i] + 0x230)) {
+        while (n != (FieldObjNode *)(((char * *)g_FieldObjLists)[i] + 0x230)) {
             FieldObj *o = n->obj;
             n = n->next;
             if (o->flags & 0x1000) {

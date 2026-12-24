@@ -5,6 +5,7 @@
 #include "game/dungeon_menu_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/menu_indicator_funcs.h"
+#include "game/dungeon_menu_globals.h"
 
 struct Model;
 
@@ -44,8 +45,6 @@ struct Card {
         }
     }
 };
-
-extern "C" char D_089BBABC[1];
 
 void DungeonMenu_Update(Card *card)
 {

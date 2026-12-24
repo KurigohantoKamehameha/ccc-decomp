@@ -1,8 +1,8 @@
 #include "game/edram_funcs.h"
+#include "game/edram_globals.h"
 
 extern "C" {
 extern char D_EC000[];
-extern char *g_EdramHeapBase;
 unsigned int sceGeEdramGetAddr(void);
 
 void Edram_Init(void)

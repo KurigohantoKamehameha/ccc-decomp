@@ -1,8 +1,8 @@
 #include "game/mem_funcs.h"
 #include "game/progress_funcs.h"
+#include "game/progress_globals.h"
 
 struct T;
-extern "C" struct T *g_Progress;
 
 bool Progress_Open(int a)
 {
@@ -13,7 +13,7 @@ bool Progress_Open(int a)
             Progress_Ctor((Progress *)p, a);
             r = p;
         }
-        g_Progress = r;
+        g_Progress = (Progress *)r;
     }
     return g_Progress != 0;
 }

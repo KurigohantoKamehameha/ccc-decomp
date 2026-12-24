@@ -1,8 +1,7 @@
 #include "game/info_matrix_funcs.h"
-
-extern "C" int g_InfoMatrix;
+#include "game/info_matrix_globals.h"
 
 int InfoMatrix_Get(void)
 {
-    return g_InfoMatrix;
+    return (int)g_InfoMatrix;
 }

@@ -1,8 +1,7 @@
 #include "game/sg_funcs.h"
-
-extern "C" unsigned int g_Sg;
+#include "game/sg_globals.h"
 
 int Sg_IsDone(void)
 {
-    return g_Sg < 1;
+    return (*(unsigned int *)&g_Sg) < 1;
 }

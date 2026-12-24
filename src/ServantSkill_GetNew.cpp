@@ -1,6 +1,7 @@
 #include "game/skill_set.h"
 #include "game/chara_param_funcs.h"
 #include "game/servant_skill_funcs.h"
+#include "game/servant_skill_globals.h"
 
 struct SkillEntry {
     short id, requirement, first, second, third;
@@ -12,8 +13,6 @@ struct SkillTable {
     int reserved;
     short special;
 };
-
-extern "C" SkillTable *g_ServantSkillTables[26];
 
 int ServantSkill_GetNew(void)
 {

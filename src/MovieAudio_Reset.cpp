@@ -1,8 +1,6 @@
 #include "game/movie_audio.h"
 #include "game/movie_audio_funcs.h"
-
-extern "C" int g_MovieAudioPlayed;
-extern "C" int g_MovieAudioMissed;
+#include "game/movie_audio_globals.h"
 
 int MovieAudio_Reset(MovieAudio *movieAudio)
 {

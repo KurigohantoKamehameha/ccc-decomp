@@ -10,6 +10,7 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/sound_globals.h"
 
 struct It {
     unsigned flags;
@@ -31,7 +32,6 @@ struct Pad {
 extern "C" {
 extern Pad g_Pad;
 extern int g_GameState;
-extern void *g_Sound;
 }
 
 inline void PlaySe(int id, bool b, int c, int d, int e)

@@ -2,9 +2,9 @@
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/poem_task_funcs.h"
+#include "game/poem_task_globals.h"
 
 extern "C" {
-extern const char D_089BD5E8[1];
 
 void PoemTask_GetLightPos(Vec2W *out, char *obj)
 {

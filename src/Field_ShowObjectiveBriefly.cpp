@@ -1,12 +1,10 @@
 #include "game/dungeon_next_funcs.h"
 #include "game/field_funcs.h"
+#include "game/objective_timer_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_ObjectiveTimerState;
-extern int g_ObjectiveTimerCount;
-extern int g_ObjectiveTimerLimit;
 
 void Field_ShowObjectiveBriefly(void)
 {

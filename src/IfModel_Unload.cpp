@@ -7,9 +7,9 @@
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/if_model_globals.h"
 
 extern "C" {
-extern char *g_IfModelNames[1];
 extern char s_pack_s_pak[1];
 
 void IfModel_Unload(IfModel *model)

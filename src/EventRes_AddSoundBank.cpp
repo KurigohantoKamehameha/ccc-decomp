@@ -2,9 +2,9 @@
 #include "game/event_res_funcs.h"
 #include "game/sound_bank_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern void *g_Sound;
 
 void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag)
 {

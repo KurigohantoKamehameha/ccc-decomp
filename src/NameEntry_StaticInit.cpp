@@ -1,9 +1,9 @@
 #include "game/name_entry_funcs.h"
+#include "game/name_entry_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_NameEntryScrollBarPos;
 
 void NameEntry_StaticInit(void)
 {

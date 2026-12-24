@@ -5,10 +5,7 @@
 #include "game/mob_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/layout_funcs.h"
-extern "C" {
-extern void *g_Sound;
-}
-
+#include "game/sound_globals.h"
 static inline void PlayVoice(int id, bool k)
 {
     Sound_PlayVoice((SoundView *)g_Sound, id, 1, k, 0, 0x7F);

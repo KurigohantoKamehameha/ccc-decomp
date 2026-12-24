@@ -1,8 +1,8 @@
 #include "game/servant_param_funcs.h"
+#include "game/save_globals.h"
 
 extern "C" {
 extern unsigned char g_Save;
-extern int g_SnapshotServantParam;
 extern int D_08B2A6A0;
 extern int D_08B5C724;
 

@@ -1,7 +1,8 @@
+#include "game/field_obj_globals.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_FieldObjLists;
 
 void FieldObj_PopDrawFlags(void)
 {

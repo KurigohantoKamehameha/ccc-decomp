@@ -4,10 +4,10 @@
 #include "game/main_menu_funcs.h"
 #include "game/chunk_funcs.h"
 #include "game/text_funcs.h"
+#include "game/layout_globals.h"
+#include "game/main_menu_globals.h"
+#include "game/text_globals.h"
 
-extern "C" Size2 g_LayoutTextScale;
-extern "C" float g_DefaultTextSize;
-extern "C" const char *g_MainMenuMainTrigger00Part;
 extern "C" LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" int Layout_GetPartPriorityNamed(Layout *, const char *);
 extern "C" void Layout_DrawText(Layout *, const Pos2 *, const Size2 *, const char *, LayoutColor, int, unsigned int);
@@ -28,8 +28,8 @@ void MainMenu_DrawTextAtPart(MainMenu *hud, int id, int fallback, const char *pa
     float width = Text_Measure((char *)(text), (int)g_DefaultTextSize, 0);
     Pos2 pos(0.0f, 0.0f);
     Layout_GetPartPos(layout, Layout_FindPart(layout, part), (Vec2 *)&pos);
-    pos.x = pos.x - width + g_LayoutTextScale.w;
-    pos.y = pos.y - g_LayoutTextScale.h * 0.5f + g_LayoutTextScale.h;
+    pos.x = pos.x - width + (*(Size2 *)&g_LayoutTextScale).w;
+    pos.y = pos.y - (*(Size2 *)&g_LayoutTextScale).h * 0.5f + (*(Size2 *)&g_LayoutTextScale).h;
     LayoutColor color = Layout_GetPartColorNamed(layout, part);
     color.rgba[0] = 0xF0;
     color.rgba[1] = 0xF0;
@@ -38,5 +38,5 @@ void MainMenu_DrawTextAtPart(MainMenu *hud, int id, int fallback, const char *pa
         color.rgba[3] = color.rgba[3] >> 1;
     }
     int depth = Layout_GetPartPriorityNamed(layout, g_MainMenuMainTrigger00Part) + 1;
-    Layout_DrawText(layout, &pos, &g_LayoutTextScale, text, color, 0, depth + 1);
+    Layout_DrawText(layout, &pos, ((Size2 *)&g_LayoutTextScale), text, color, 0, depth + 1);
 }

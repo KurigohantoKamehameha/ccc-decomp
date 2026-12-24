@@ -1,7 +1,7 @@
 #include "game/scenes.h"
 #include "game/demo_scene_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" struct DemoScene *g_DemoScene;
+#include "game/demo_scene_globals.h"
 
 bool DemoScene_Create(void)
 {

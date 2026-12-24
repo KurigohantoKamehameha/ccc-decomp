@@ -1,7 +1,6 @@
 #include "game/info_matrix.h"
 #include "game/info_matrix_funcs.h"
-
-extern "C" InfoMatrix *g_InfoMatrix;
+#include "game/info_matrix_globals.h"
 
 void InfoMatrix_Close(void)
 {

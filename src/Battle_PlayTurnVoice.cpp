@@ -8,6 +8,7 @@
 #include "game/libc_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
+#include "game/sound_globals.h"
 
 struct BattleUnitView : BattleUnit {
     BattleUnitView *Sub() const { return (BattleUnitView *)master; }
@@ -26,7 +27,6 @@ struct Bt {
 extern "C" {
 unsigned char Story_IsEarly(void);
 int func_08821E40(int);
-extern void *g_Sound;
 }
 
 inline int Is4(int id)

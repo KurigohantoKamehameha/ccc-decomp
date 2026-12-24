@@ -4,6 +4,7 @@
 #include "game/model_funcs.h"
 #include "game/tex_ref_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/mem_globals.h"
 
 struct Node {
     char p0[0x20];
@@ -35,7 +36,6 @@ struct Model {
 };
 
 extern "C" {
-extern int g_ArrayHeaderSize;
 void *func_0898854C(char *, int, int, void *(*)(void *), int);
 void *__vec_new(void *, int, int, void *(*)(void *));
 }

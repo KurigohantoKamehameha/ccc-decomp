@@ -1,11 +1,11 @@
 #include "game/script.h"
 #include "game/field_obj_funcs.h"
 #include "game/script_funcs.h"
+#include "game/script_context_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_ScriptContext;
 
 void FieldObj_Draw(FieldObj *fieldObj)
 {

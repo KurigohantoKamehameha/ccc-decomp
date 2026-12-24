@@ -1,5 +1,6 @@
 #include "game/movie_playback.h"
 #include "game/movie_funcs.h"
+#include "game/movie_globals.h"
 
 extern "C" {
 typedef struct SceCtrlData {
@@ -12,7 +13,6 @@ typedef struct SceCtrlData {
 
 extern unsigned int D_08A2A168;
 extern unsigned int D_08A2A16C;
-extern MoviePlayback g_MoviePlayback;
 int sceCtrlReadBufferPositive(SceCtrlData *, int);
 
 int Movie_ReadPad(void)

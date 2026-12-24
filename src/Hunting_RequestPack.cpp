@@ -1,8 +1,6 @@
 #include "game/hunting_funcs.h"
 #include "game/pak_funcs.h"
-
-extern "C" char D_089BC044[];
-extern "C" char D_089BC030[];
+#include "game/hunting_get_globals.h"
 
 void Hunting_RequestPack(int p0)
 {

@@ -1,7 +1,6 @@
 #include "game/heap_funcs.h"
 #include "game/mem_funcs.h"
-
-extern "C" const char D_089BE000[];
+#include "game/heap3_globals.h"
 
 void *Mem_NewArray(unsigned int size)
 {

@@ -1,7 +1,7 @@
 #include "game/field_dialog.h"
 #include "game/field_dialog_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" struct FieldDialog *g_FieldDialog;
+#include "game/field_dialog_globals.h"
 
 bool FieldDialog_Create(void)
 {

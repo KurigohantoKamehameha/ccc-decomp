@@ -2,7 +2,7 @@
 #include "game/name_entry.h"
 #include "game/game_flags.h"
 #include "game/name_entry_funcs.h"
-extern "C" NameEntry *g_NameEntry;
+#include "game/name_entry_globals.h"
 
 void NameEntry_Close(void)
 {

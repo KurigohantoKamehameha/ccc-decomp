@@ -1,9 +1,9 @@
 #include "game/install_task_funcs.h"
 #include "game/install_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
-extern int g_RootTask;
 extern int InstallTask_vtable;
 unsigned int *Install_Init(unsigned int *param_1, unsigned char *param_2, int param_3);
 

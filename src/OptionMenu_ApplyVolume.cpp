@@ -1,13 +1,12 @@
 #include "game/option_menu_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 struct S1 {
     char pad0[0x8];
     int bgmVolume;
     int voiceVolume;
 };
-
-extern "C" int g_Sound;
 
 void OptionMenu_ApplyVolume(OptionMenu *optionMenu, SaveConfig *saveConfig)
 {

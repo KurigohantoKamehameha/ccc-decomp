@@ -1,11 +1,11 @@
 #include "game/task.h"
 #include "game/load_wait_funcs.h"
-extern "C" Task *g_LoadWait;
+#include "game/load_wait_globals.h"
 
 void LoadWait_Destroy(void)
 {
-    if (g_LoadWait) {
-        delete g_LoadWait;
+    if (((Task *)g_LoadWait)) {
+        delete ((Task *)g_LoadWait);
         g_LoadWait = 0;
     }
 }

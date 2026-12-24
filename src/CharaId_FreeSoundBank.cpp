@@ -1,7 +1,6 @@
 #include "game/chara_id_funcs.h"
 #include "game/sound_funcs.h"
-
-extern "C" int g_Sound;
+#include "game/sound_globals.h"
 
 int CharaId_FreeSoundBank(int arg0)
 {

@@ -1,6 +1,8 @@
 #include "game/vec.h"
 #include "game/number_funcs.h"
 #include "game/shop_funcs.h"
+#include "game/shop_globals.h"
+#include "game/text_globals.h"
 
 namespace {
 
@@ -10,10 +12,6 @@ struct __attribute__((aligned(16))) DigitSize {
 };
 
 } // namespace
-
-extern "C" const int g_ShopDigitImages[10];
-extern "C" const float g_SmallDigitWidth;
-extern "C" const float D_089B85DC;
 
 static inline DigitSize CounterDigitSize()
 {

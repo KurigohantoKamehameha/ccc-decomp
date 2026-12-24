@@ -3,9 +3,9 @@
 #include "game/bg_field_funcs.h"
 #include "game/motion_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/bg_field_globals.h"
 
 extern "C" {
-extern char D_08A1FFE4[1];
 void Model_AddMotion(void *, void *);
 void Model_PlayMotion(float, void *, int, int, int, int);
 

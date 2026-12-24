@@ -5,10 +5,10 @@
 #include "game/event_funcs.h"
 #include "game/game_camera_funcs.h"
 #include "game/proc_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
 extern Actor g_ActorMgr[4];
-extern void *g_Camera;
 
 void Proc_UpdatePositions(void)
 {

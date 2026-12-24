@@ -4,6 +4,7 @@
 #include "game/file_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 struct Arr1 {
@@ -15,7 +16,6 @@ struct Arr1 {
 };
 extern struct Arr1 g_ResidentSoundBanks;
 extern FieldPackList g_ResidentEffects;
-extern void *g_Sound;
 extern void *g_ResidentFile;
 extern unsigned char g_ResidentRequested;
 

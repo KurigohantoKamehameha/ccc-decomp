@@ -12,6 +12,7 @@
 #include "game/bpt_funcs.h"
 #include "game/field_scene_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 struct Item;
 
 struct FieldScene {
@@ -23,8 +24,6 @@ struct FieldScene {
     char p5C[0x1EC - 0x5C];
     int f1EC;
 };
-
-extern "C" void *g_RootTask;
 
 void FieldScene_Init(FieldScene *fieldScene)
 {

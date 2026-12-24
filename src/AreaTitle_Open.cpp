@@ -1,8 +1,8 @@
 #include "game/area_title_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/area_title_globals.h"
 
 struct T;
-extern "C" T *g_AreaTitle;
 
 bool AreaTitle_Open(int a)
 {
@@ -13,7 +13,7 @@ bool AreaTitle_Open(int a)
             AreaTitle_Ctor(p, a);
             r = p;
         }
-        g_AreaTitle = r;
+        g_AreaTitle = (AreaTitle *)r;
     }
     return g_AreaTitle != 0;
 }

@@ -1,6 +1,6 @@
 #include "game/camera_funcs.h"
+#include "game/camera_globals.h"
 
-extern "C" int g_Camera;
 extern "C" int BattleUnit_CheckCond();
 
 extern "C" int BattleUnit_SetFar(float x0, int arg1, float arg2)

@@ -1,5 +1,7 @@
 #include "game/chara_sound_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/se_globals.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 typedef struct Group
@@ -16,17 +18,8 @@ typedef struct Cue
     short cue;
 } Cue;
 
-typedef struct SoundEffect
-{
-    int bank;
-    int cue;
-    int priority;
-} SoundEffect;
-
 extern const Group g_CharaSeGroups[31];
 extern const Cue g_CharaSeCues[417];
-extern const SoundEffect g_SeTable[849];
-extern void *g_Sound;
 
 int CharaSound_PlaySe(int groupId, int id, int position, int volume, int pan)
 {

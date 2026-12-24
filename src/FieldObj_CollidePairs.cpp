@@ -6,6 +6,7 @@
 #include "game/field_obj_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/sound_globals.h"
 extern "C" {
 struct Node {
     FieldObj *val;
@@ -23,7 +24,6 @@ typedef struct FieldList
 } FieldList;
 
 extern FieldList *g_FieldObjLists[4];
-extern void *g_Sound;
 
 static inline Vec3A &Sub(Vec3A &o, const Vec3A &a, const Vec3A &b)
 {

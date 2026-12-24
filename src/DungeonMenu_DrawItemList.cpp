@@ -9,13 +9,13 @@
 #include "game/item_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dungeon_menu_globals.h"
 extern "C" {
 struct Item {
     int a, b;
     char name[4];
 };
 
-extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089A7898[1];
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
 
 void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu)

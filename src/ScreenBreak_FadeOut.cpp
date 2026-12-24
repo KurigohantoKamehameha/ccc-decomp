@@ -1,7 +1,6 @@
 #include "game/screen_break.h"
 #include "game/screen_break_funcs.h"
-
-extern "C" ScreenBreak g_ScreenBreak;
+#include "game/screen_break_globals.h"
 
 void ScreenBreak_FadeOut(void)
 {

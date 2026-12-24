@@ -4,10 +4,9 @@
 #include "game/list_link_funcs.h"
 #include "game/obj_file_entry_funcs.h"
 #include "game/obj_file_funcs.h"
+#include "game/obj_file_globals.h"
 
 extern "C" {
-extern char D_089BE6B8[1];
-extern ObjFileList g_ObjFileList;
 
 ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags, int heap, int owner)
 {

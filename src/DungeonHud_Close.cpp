@@ -5,6 +5,7 @@
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/chara_globals.h"
 
 struct C : Task {
     int statusMob;
@@ -17,7 +18,6 @@ struct C : Task {
     } e[5];
 };
 
-extern "C" char g_CommonModelB[1], g_CommonModelA[1];
 extern "C" C *g_DungeonHud;
 
 void DungeonHud_Close(void)

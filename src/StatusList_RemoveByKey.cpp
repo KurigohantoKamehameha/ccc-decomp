@@ -1,10 +1,10 @@
 #include "game/status_list_funcs.h"
+#include "game/status_list_globals.h"
+#include "game/status_menu_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_StatusPool;
-extern int g_StatusList;
 
 void StatusList_RemoveByKey(int arg0)
 {

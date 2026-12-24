@@ -3,8 +3,8 @@
 #include "game/mat4_funcs.h"
 #include "game/screen_break_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/screen_break_globals.h"
 
-extern ScreenBreak g_ScreenBreak;
 extern Vec3 D_08A2B4A8[6];
 extern "C" {
 Mat44A *Vfpu_Mat4Identity(Mat44A *);

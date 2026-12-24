@@ -1,9 +1,8 @@
 #include "game/d_list_funcs.h"
 #include "game/fixed_pool_funcs.h"
 #include "game/status_list_funcs.h"
-
-extern "C" int g_StatusPool;
-extern "C" char g_StatusList[];
+#include "game/status_list_globals.h"
+#include "game/status_menu_globals.h"
 
 void StatusList_Create(void)
 {

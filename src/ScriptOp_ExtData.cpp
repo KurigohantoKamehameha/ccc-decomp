@@ -9,6 +9,7 @@
 #include "game/script_funcs.h"
 #include "game/script_op_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/script_context_globals.h"
 
 extern "C" {
 typedef struct RowLayout {
@@ -28,8 +29,6 @@ typedef struct Names {
     char p[0x10];
     char *names;
 } Names;
-
-extern ScriptContext g_ScriptContext;
 
 int *ScriptOp_ExtData(Script *s)
 {

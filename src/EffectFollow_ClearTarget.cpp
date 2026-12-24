@@ -1,6 +1,5 @@
 #include "game/effect_follow_funcs.h"
-
-extern "C" int g_EffectFollowTarget;
+#include "game/effect_follow_globals.h"
 
 void EffectFollow_ClearTarget(void)
 {

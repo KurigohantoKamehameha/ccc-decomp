@@ -20,6 +20,9 @@
 #include "game/var_funcs.h"
 #include "game/collision_group_funcs.h"
 #include "game/motion_funcs.h"
+#include "game/bg_field_globals.h"
+#include "game/sound_globals.h"
+#include "game/sound_bank_globals.h"
 
 extern "C" {
 struct Mo {
@@ -63,12 +66,9 @@ void Model_PlayMotion(Mo *, float, int, int, int, int);
 void Model_SetUvAnim(Mo *, int *);
 void Model_SetMaterialAnim(Mo *, int *);
 void Model_SetColorAnim(Mo *, int *);
-extern void *g_Sound;
-extern char *g_SoundBankFiles[0xF1];
 extern const char D_08A200C8[1], D_08A200E0[1], D_08A200E8[1], D_08A200EC[1], D_08A200F0[1], D_08A200FC[1],
     D_08A20100[1], D_08A20104[1], D_08A20108[1], D_08A20110[1], D_08A20114[1], D_08A2011C[1], D_08A20124[1],
-    D_08A2012C[1], D_08A20130[1], D_08A2013C[1], D_08A20154[1], D_08A20160[1], D_08A20164[1], D_08A1FE54[1],
-    D_08A1FE24[1], D_08A1FE34[1], D_08A20168[1], D_08A20170[1];
+    D_08A2012C[1], D_08A20130[1], D_08A2013C[1], D_08A20154[1], D_08A20160[1], D_08A20164[1], D_08A20168[1], D_08A20170[1];
 }
 
 struct TrueType {};

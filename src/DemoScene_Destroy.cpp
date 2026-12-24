@@ -1,11 +1,11 @@
 #include "game/task.h"
 #include "game/demo_scene_funcs.h"
-extern "C" Task *g_DemoScene;
+#include "game/demo_scene_globals.h"
 
 void DemoScene_Destroy(void)
 {
-    if (g_DemoScene) {
-        delete g_DemoScene;
+    if (((Task *)g_DemoScene)) {
+        delete ((Task *)g_DemoScene);
         g_DemoScene = 0;
     }
 }

@@ -1,9 +1,9 @@
 #include "game/save.h"
 #include "game/shop_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern void *g_Sound;
 
 void Shop_PlayCharacterVoice(Shop *shop)
 {

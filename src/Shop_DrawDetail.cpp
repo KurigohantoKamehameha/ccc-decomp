@@ -8,11 +8,11 @@
 #include "game/item_funcs.h"
 #include "game/shop_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/layout_globals.h"
 extern "C" {
 extern const ScreenStateFunc Shop_UpdateItemList_method;
 extern const ScreenStateFunc Shop_UpdateEquipList_method;
 extern const char *g_ShopItemIcon04Part, *g_ShopEqpColonPart, *g_ShopFont08Part, *g_ShopFont09Part;
-extern Pos2W g_LayoutTextScale;
 void Layout_DrawTextNamed(Layout *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, unsigned char);
 }
 
@@ -68,13 +68,13 @@ void Shop_DrawDetail(Shop *shop)
             p.y += 19.0f;
         }
         if (shop->helpTab == 0) {
-            Layout_DrawTextNamed(l, g_ShopFont08Part, &g_LayoutTextScale, e + 0x64, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, e + 0x64, &o, 16, 3, -1, 0);
         } else if (shop->helpTab == 1) {
             const char *a = e + 0x94;
             const char *b = e + 0xC4;
-            Layout_DrawTextNamed(l, g_ShopFont08Part, &g_LayoutTextScale, a, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, a, &o, 16, 3, -1, 0);
             o.y += 20.0f;
-            Layout_DrawTextNamed(l, g_ShopFont08Part, &g_LayoutTextScale, b, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, b, &o, 16, 3, -1, 0);
         }
     } else if (r->menuRow == 1) {
         char *e = 0;
@@ -114,13 +114,13 @@ void Shop_DrawDetail(Shop *shop)
             const char *z = 0;
             Equip_FormatEffectText((EquipParam *)e, (char **)&x, &y, &z);
             Layout *l = (Layout *)((char *)&shop->listLayout);
-            Layout_DrawTextNamed(l, g_ShopFont08Part, &g_LayoutTextScale, t, &o, 16, 3, -1, 0);
-            Layout_DrawTextNamed(l, g_ShopFont09Part, &g_LayoutTextScale, x, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, t, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(l, g_ShopFont09Part, (Pos2W *)&g_LayoutTextScale, x, &o, 16, 3, -1, 0);
             o.y = 20.0f;
             t = (const char *)Equip_GetSkillName((EquipParam *)e);
             Equip_GetSkillTexts((EquipParam *)e, &x, &y, &z);
-            Layout_DrawTextNamed(l, g_ShopFont08Part, &g_LayoutTextScale, t, &o, 16, 3, -1, 0);
-            Layout_DrawTextNamed(l, g_ShopFont09Part, &g_LayoutTextScale, x, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, t, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(l, g_ShopFont09Part, (Pos2W *)&g_LayoutTextScale, x, &o, 16, 3, -1, 0);
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon04Part), (Vec2 *)&p);
             LayoutColor c1 = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
@@ -141,9 +141,9 @@ void Shop_DrawDetail(Shop *shop)
             const char *a = e + 0x58;
             const char *b = e + 0x88;
             Layout *l = (Layout *)((char *)&shop->listLayout);
-            Layout_DrawTextNamed(l, g_ShopFont08Part, &g_LayoutTextScale, a, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, a, &o, 16, 3, -1, 0);
             o.y += 20.0f;
-            Layout_DrawTextNamed(l, g_ShopFont08Part, &g_LayoutTextScale, b, &o, 16, 3, -1, 0);
+            Layout_DrawTextNamed(l, g_ShopFont08Part, (Pos2W *)&g_LayoutTextScale, b, &o, 16, 3, -1, 0);
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon04Part), (Vec2 *)&p);
             LayoutColor c1 = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);

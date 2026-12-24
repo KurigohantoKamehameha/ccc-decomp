@@ -3,9 +3,9 @@
 #include "game/area_shape_funcs.h"
 #include "game/script_funcs.h"
 #include "game/script_op_funcs.h"
+#include "game/script_context_globals.h"
 
 extern "C" {
-extern ScriptContext g_ScriptContext;
 
 int *ScriptOp_1B(Script *s)
 {

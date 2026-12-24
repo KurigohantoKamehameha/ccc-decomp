@@ -4,6 +4,7 @@
 #include "game/save_data_funcs.h"
 #include "game/var_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/font_globals.h"
 
 typedef unsigned long long u64;
 
@@ -11,7 +12,6 @@ extern "C" {
 extern char D_08A1D0A8[1], D_08A1D0E8[1], D_08A1D110[1], D_08A1D12C[1], D_08A1D130[1], D_08A1D134[1], D_08A1D140[1],
     D_08A1D14C[1], D_08A1D158[1], D_08A1D168[1];
 extern const u64 D_08A1D178, D_08A1D180, D_08A1D188, D_08A1D218, D_08A1D220, D_08A1D228;
-extern char g_GlyphMap1[1];
 }
 
 static inline u64 Clamp(u64 v, u64 lo, u64 hi)
@@ -81,7 +81,7 @@ void SaveData_FormatDetail(void *self, char *out, Save *o)
             *d++ = c;
             c = *++s;
         } else {
-            GlyphMap_GetUtf8((int)g_GlyphMap1, (unsigned char)c << 8 | (unsigned char)s[1], d, &len);
+            GlyphMap_GetUtf8((int)((char *)&g_GlyphMap1), (unsigned char)c << 8 | (unsigned char)s[1], d, &len);
             if (len == 1)
                 s++;
             else

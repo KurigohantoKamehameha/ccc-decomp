@@ -6,6 +6,7 @@
 #include "game/chara_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 struct Group {
     unsigned int flags[3];
@@ -45,10 +46,6 @@ struct Units {
         return t->u[i];
     }
 };
-
-extern "C" {
-extern void *g_Sound;
-}
 
 inline bool HasAt(Group *g, int i, int j)
 {

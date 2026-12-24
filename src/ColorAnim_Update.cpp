@@ -1,14 +1,13 @@
 #include "game/value_anims.h"
 #include "game/color_anim_funcs.h"
 #include "game/key_anim_funcs.h"
+#include "game/particle_globals.h"
 
 extern "C" {
 typedef struct Obj {
     char pad00[0x20];
     unsigned char r, g, b, a;
 } Obj;
-
-extern float g_ParticleStep;
 
 static inline float Lerp(float a, float b, float t)
 {

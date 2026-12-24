@@ -3,9 +3,9 @@
 #include "game/dungeon_select.h"
 #include "game/dungeon_select_funcs.h"
 #include "game/fade_rect_funcs.h"
+#include "game/dungeon_select_globals.h"
 
 extern "C" {
-extern const ScreenStateFunc D_089BC788;
 
 void DungeonSelect_UpdateOpen(DungeonSelect *menu)
 {

@@ -1,9 +1,9 @@
 #include "game/tex_ref.h"
 #include "game/texture.h"
 #include "game/tex_ref_funcs.h"
+#include "game/render_queue_globals.h"
 
 extern "C" {
-extern int *g_RenderQueue;
 
 void TexRef_QueueClut(TexRef *texRef)
 {

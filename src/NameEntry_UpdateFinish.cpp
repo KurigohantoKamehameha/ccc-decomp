@@ -8,11 +8,8 @@ extern "C" {
 #include "game/master_param_funcs.h"
 #include "game/name_entry_funcs.h"
 #include "game/save_funcs.h"
+#include "game/layout_globals.h"
 }
-extern "C" {
-extern int g_LayoutHidden;
-}
-
 struct Names {
     char a[12], b[12], c[12];
 };

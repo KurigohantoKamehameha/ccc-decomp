@@ -6,9 +6,9 @@
 #include "game/libc_funcs.h"
 #include "game/path_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/bg_field_globals.h"
 
 extern "C" {
-extern char D_08A1FE24[1], D_08A1FE34[1];
 
 void BgField_LoadTextures(int a, int path)
 {

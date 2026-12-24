@@ -1,7 +1,6 @@
 #include "game/mem_funcs.h"
 #include "game/mode_select_funcs.h"
-
-extern "C" int g_ModeSelect;
+#include "game/mode_select_globals.h"
 
 void ModeSelect_Open(void)
 {

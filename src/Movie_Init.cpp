@@ -6,19 +6,19 @@
 #include "game/movie_sync_funcs.h"
 #include "game/movie_time_funcs.h"
 #include "game/movie_video_funcs.h"
+#include "game/movie_globals.h"
+#include "game/movie_audio_globals.h"
+#include "game/movie_ring_globals.h"
+#include "game/movie_sync_globals.h"
+#include "game/movie_time_globals.h"
+#include "game/movie_video_globals.h"
 
 extern "C" {
 struct Mode {
     int f0, pixelMode;
 };
 
-extern int g_MovieHasAudio, g_MovieInitFlags, g_MovieVideoThread, g_MovieReadThread, g_MovieAudioThread,
-    g_MovieAudioFirst, D_08A2A160;
-extern void *g_MovieStreams[2];
-extern void *g_MovieVideo, *g_MovieRing, *g_MovieAudio, *g_MovieTime, *g_MovieSync, *g_MovieAccessUnits,
-    *g_MovieAvcEsBuffer, *g_MovieRingBuffer, *g_MovieMpegWork, *g_MovieAtracEsBuffer;
-extern int g_MovieFile;
-extern int g_MovieMpeg, g_MovieMpegRing, D_08ADFCC0, D_08ADFD00, D_08ADFD40;
+extern int D_08ADFCC0, D_08ADFD00, D_08ADFD40;
 extern Mode D_08ADFD44;
 extern const long long D_08A1D230;
 extern const char D_08A1D240[1], D_08A1D274[1], D_08A1D278[1], D_08A1D280[1], D_08A1D298[1], D_08A1D29C[1],
@@ -109,28 +109,28 @@ int Movie_Init(const char *name)
     if (!auset)
         goto fail;
     MovieVideo_SetSize((MovieVideo *)auset, (int)g_MovieStreams[0], (int)&D_08ADFCC0, (int)g_MovieStreams[1], (int)&D_08ADFD00);
-    state = g_MovieSync = Heap_NewOrFail(Heap_Get(3), 8, 2, 0x10, D_08A1D240, 0x9D);
+    state = g_MovieSync = (MovieSync *)Heap_NewOrFail(Heap_Get(3), 8, 2, 0x10, D_08A1D240, 0x9D);
     if (!state)
         goto fail;
     MovieSync_Init((MovieSync *)state);
-    frames = g_MovieVideo = Heap_NewOrFail(Heap_Get(3), 0x40, 2, 0x10, D_08A1D240, 0x9D);
+    frames = g_MovieVideo = (MovieVideo *)Heap_NewOrFail(Heap_Get(3), 0x40, 2, 0x10, D_08A1D240, 0x9D);
     if (!frames)
         goto fail;
     if (Movie_InitFrameBuffer((MovieVideo *)frames, &g_MovieMpeg, 4, D_08ADFD44.pixelMode, (int)g_MovieSync) < 0)
         goto fail;
     if (g_MovieHasAudio == 1) {
-        audio = g_MovieAudio = Heap_NewOrFail(Heap_Get(3), 0x28, 2, 0x10, D_08A1D240, 0x9D);
+        audio = g_MovieAudio = (MovieAudio *)Heap_NewOrFail(Heap_Get(3), 0x28, 2, 0x10, D_08A1D240, 0x9D);
         if (!audio)
             goto fail;
         if (MovieAudio_Init((MovieAudio *)audio, outSize, 4, (int)g_MovieSync) < 0)
             goto fail;
     }
-    file = g_MovieRing = Heap_NewOrFail(Heap_Get(3), 0x10, 2, 0x10, D_08A1D240, 0x9D);
+    file = g_MovieRing = (MovieRing *)Heap_NewOrFail(Heap_Get(3), 0x10, 2, 0x10, D_08A1D240, 0x9D);
     if (!file)
         goto fail;
     if (MovieRing_Setup((MovieRing *)file, (int)&g_MovieMpegRing, (int)g_MovieSync) < 0)
         goto fail;
-    video = g_MovieTime = Heap_NewOrFail(Heap_Get(3), 0x20, 2, 0x10, D_08A1D240, 0x9D);
+    video = g_MovieTime = (MovieTime *)Heap_NewOrFail(Heap_Get(3), 0x20, 2, 0x10, D_08A1D240, 0x9D);
     if (!video)
         goto fail;
     if (MovieTime_Init((MovieTime *)video, (int)g_MovieVideo, (int)g_MovieAudio, 6) < 0)

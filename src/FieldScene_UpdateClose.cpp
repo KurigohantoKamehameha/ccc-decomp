@@ -1,9 +1,8 @@
 #include "game/field_scene_funcs.h"
-
-extern "C" int g_FieldScene;
+#include "game/field_scene_globals.h"
 
 int FieldScene_UpdateClose(int arg0, int arg1, int arg2, int arg3)
 {
-    int r0 = FieldScene_IsClosed(g_FieldScene);
+    int r0 = FieldScene_IsClosed((int)g_FieldScene);
     return r0;
 }

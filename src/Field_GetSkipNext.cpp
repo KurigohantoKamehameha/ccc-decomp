@@ -1,6 +1,5 @@
 #include "game/field_funcs.h"
-
-extern "C" unsigned char g_FieldSkipNext;
+#include "game/field_globals.h"
 
 unsigned char Field_GetSkipNext(void)
 {

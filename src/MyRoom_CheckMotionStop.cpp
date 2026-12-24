@@ -1,9 +1,9 @@
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/my_room_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
-extern int g_LayoutHidden;
 
 void MyRoom_CheckMotionStop(int arg0)
 {

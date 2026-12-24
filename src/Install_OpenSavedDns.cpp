@@ -1,8 +1,8 @@
 #include "game/binder.h"
 #include "game/binder_funcs.h"
 #include "game/install_funcs.h"
+#include "game/install_globals.h"
 
-extern "C" char D_089BE5C0[1];
 extern "C" char D_089BE63C[1];
 extern "C" int func_08970A00(int, int, const char *, int, const char *, int, int, int *);
 

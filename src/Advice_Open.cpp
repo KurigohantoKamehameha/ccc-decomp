@@ -1,8 +1,7 @@
 #include "game/advice.h"
 #include "game/advice_funcs.h"
 #include "game/mem_funcs.h"
-
-extern "C" struct Advice *g_Advice;
+#include "game/advice_globals.h"
 
 bool Advice_Open(void)
 {

@@ -2,9 +2,9 @@
 #include "game/heap_funcs.h"
 #include "game/list_link_funcs.h"
 #include "game/obj_file_funcs.h"
+#include "game/obj_file_globals.h"
 
 extern "C" {
-extern ObjFileList g_ObjFileList;
 
 static inline void FreeBuffers(ObjFileEntry *e)
 {

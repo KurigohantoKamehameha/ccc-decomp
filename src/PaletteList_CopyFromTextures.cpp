@@ -8,8 +8,8 @@
 #include "game/palette_funcs.h"
 #include "game/palette_list_funcs.h"
 #include "game/palette_slot_funcs.h"
+#include "game/mem_globals.h"
 extern "C" {
-extern int g_ArrayHeaderSize;
 void *func_0898854C(char *, int, int, void (*)(void), int);
 void *__vec_new(int, int, int, void (*)(void));
 }

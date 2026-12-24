@@ -5,22 +5,19 @@
 #include "game/main_menu_save_page_funcs.h"
 #include "game/save_menu_funcs.h"
 #include "game/main_menu_funcs.h"
+#include "game/system_dialog.h"
+#include "game/system_dialog_globals.h"
 
 extern "C" {
-struct G {
-    char p[0x48];
-    int saveDialog;
-};
 
 extern const ScreenStateFunc MainMenu_UpdateMain_method;
-extern struct G *g_SystemDialog;
 
 void MainMenu_UpdateSave(MainMenu *menu)
 {
     MainMenuParams p;
     if (!g_SystemDialog)
         MainMenu_SetPhase(&menu->state, 6);
-    else if (!g_SystemDialog->saveDialog)
+    else if (!(*(int *)&g_SystemDialog->saveDialog))
         MainMenu_SetPhase(&menu->state, 6);
     switch (menu->state.phase) {
     case 0:

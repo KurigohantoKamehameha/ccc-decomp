@@ -1,6 +1,5 @@
 #include "game/field_trigger_funcs.h"
-
-extern "C" int g_TriggerScriptValue;
+#include "game/field_trigger_globals.h"
 
 void FieldTrigger_SetScriptValue(int x)
 {

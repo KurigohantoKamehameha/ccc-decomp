@@ -3,6 +3,7 @@
 #include "game/camera.h"
 #include "game/camera_funcs.h"
 #include "game/model_clip_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
 typedef struct D {
@@ -11,7 +12,6 @@ typedef struct D {
     char p[0xC];
 } D;
 
-extern GameCamera *g_Camera;
 extern D D_08ADFAD0[5];
 
 int ModelClip_UpdatePlanes(void)

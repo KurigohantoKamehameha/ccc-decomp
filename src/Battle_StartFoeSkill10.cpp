@@ -7,8 +7,8 @@
 #include "game/libc_funcs.h"
 #include "game/battle_unit_funcs.h"
 #include "game/battle_funcs.h"
+#include "game/battle_globals.h"
 extern "C" {
-extern unsigned char g_FoeSkill10Used;
 int Chara_GetSkill(struct Actor *, int, int, int);
 }
 

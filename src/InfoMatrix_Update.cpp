@@ -8,6 +8,8 @@
 #include "game/selection_parts.h"
 #include "game/info_matrix_funcs.h"
 #include "game/menu_indicator_funcs.h"
+#include "game/info_matrix_globals.h"
+#include "game/surface_globals.h"
 
 union Color {
     struct {
@@ -18,7 +20,6 @@ union Color {
 };
 
 extern "C" {
-extern int g_SurfaceHidden;
 void Layout_OverridePartColor(Layout *, int, int);
 }
 
@@ -91,7 +92,6 @@ extern const char *g_InfoMatrixSharCsr01Part, *g_InfoMatrixShar32x3201Part, *g_I
     *g_InfoMatrixShar32x3202Part, *g_InfoMatrixMtxWiseup00Part, *g_InfoMatrixFont01Part2, *g_InfoMatrixFont02Part,
     *g_InfoMatrixFont06Part, *g_InfoMatrixFont03Part, *g_InfoMatrixFont04Part, *g_InfoMatrixFont05Part,
     *g_InfoMatrixMtxRank00Part, *g_InfoMatrixMtxCls00Part, *g_InfoMatrixMtxWiseup01Part, *g_InfoMatrixMtxSkill00Part;
-extern Pos2 g_InfoMatrixTextSize;
 void Layout_SetPartOffsetNamed(Layout *, const char *, const Pos2 *);
 void Layout_Update(Layout *);
 void Layout_GetPartPos(Layout *, int, Pos2 *);

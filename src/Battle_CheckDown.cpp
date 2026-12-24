@@ -6,6 +6,7 @@
 #include "game/chara_funcs.h"
 #include "game/enemy_id_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 struct Units {
     BattleUnit *u[4];
@@ -17,10 +18,6 @@ struct Units {
         return u[i];
     }
 };
-
-extern "C" {
-extern void *g_Sound;
-}
 
 inline void Se(int id, bool ch)
 {

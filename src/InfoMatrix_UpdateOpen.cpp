@@ -6,10 +6,8 @@
 #include "game/menu_indicator_funcs.h"
 #include "game/info_mat_pop_funcs.h"
 #include "game/info_matrix_funcs.h"
-
-extern "C" {
-extern unsigned int g_SurfaceHidden;
-}
+#include "game/layout_globals.h"
+#include "game/surface_globals.h"
 
 union Color {
     struct {
@@ -68,8 +66,6 @@ struct State {
 
 extern "C" {
 void Layout_Setup(Layout *, int, int, int, int, bool);
-extern int g_LayoutHidden;
-extern unsigned int g_SurfaceHidden;
 void Layout_SetFlags(Layout *, int);
 extern const PartId D_089B6C50[1], D_089B6C80[4], D_089B6CAC[1], D_089B6D94[16];
 extern const char *g_InfoMatrixOpenParts[6];

@@ -1,9 +1,9 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
 #include "game/field_obj_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
-extern FieldObjList *g_FieldObjLists[4];
 
 FieldObj *FieldObj_FindByFlags(unsigned int mask, int id)
 {

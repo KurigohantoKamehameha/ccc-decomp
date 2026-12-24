@@ -1,11 +1,9 @@
 #include "game/dungeon_next_funcs.h"
 #include "game/field_funcs.h"
 #include "game/objective_timer_funcs.h"
+#include "game/objective_timer_globals.h"
 
 extern "C" {
-extern int g_ObjectiveTimerState;
-extern int g_ObjectiveTimerCount;
-extern int g_ObjectiveTimerLimit;
 
 void ObjectiveTimer_Update(void)
 {

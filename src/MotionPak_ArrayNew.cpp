@@ -1,7 +1,6 @@
 #include "game/heap_funcs.h"
 #include "game/motion_pak_funcs.h"
-
-extern "C" char D_089BDAE0[1];
+#include "game/field_model_globals.h"
 
 int MotionPak_ArrayNew(int p0)
 {

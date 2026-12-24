@@ -1,8 +1,8 @@
 #include "game/vec.h"
 #include "game/gfx_funcs.h"
+#include "game/number_globals.h"
 
 extern "C" {
-extern void *g_Number;
 extern int g_PowersOfTen[7];
 int Number_CountDigits(int);
 }

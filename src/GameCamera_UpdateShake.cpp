@@ -4,11 +4,7 @@
 #include "game/event_funcs.h"
 #include "game/game_camera_funcs.h"
 #include "game/libc_funcs.h"
-extern "C" {
-extern int g_CameraShakeFrame;
-extern float g_CameraShakePhaseX, g_CameraShakePhaseY;
-}
-
+#include "game/camera_globals.h"
 inline float Lerp(float a, float b, float t)
 {
     return a + (b - a) * t;

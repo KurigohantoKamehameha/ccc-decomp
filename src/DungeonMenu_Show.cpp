@@ -4,8 +4,7 @@
 #include "game/layout_funcs.h"
 #include "game/menu_indicator_funcs.h"
 #include "game/task_funcs.h"
-
-extern "C" DungeonMenu *g_DungeonMenu;
+#include "game/dungeon_menu_globals.h"
 
 int DungeonMenu_Show(void)
 {

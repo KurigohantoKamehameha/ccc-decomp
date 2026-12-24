@@ -1,8 +1,7 @@
 #include "game/install_notice_funcs.h"
-
-extern "C" int g_InstallNotice;
+#include "game/install_notice_globals.h"
 
 int InstallNotice_Get(void)
 {
-    return g_InstallNotice;
+    return (int)g_InstallNotice;
 }

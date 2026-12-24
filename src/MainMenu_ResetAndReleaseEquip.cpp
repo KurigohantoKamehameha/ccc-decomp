@@ -8,6 +8,7 @@
 #include "game/main_menu_sg_page_funcs.h"
 #include "game/main_menu_status_page_funcs.h"
 #include "game/sg_pack_funcs.h"
+#include "game/main_menu_globals.h"
 
 extern "C" {
 typedef struct Request {
@@ -15,25 +16,15 @@ typedef struct Request {
     float time;
 } Request;
 
-typedef struct State {
-    char pad[0x49C];
-    unsigned char ready;
-    char gap49D[0x17];
-    char job[0x18];
-    float time;
-    unsigned char done;
-} State;
-
-extern State g_MainMenu;
 extern const ScreenStateFunc MainMenu_UpdateMain_method;
 
 void MainMenu_ResetAndReleaseEquip(void)
 {
-    State *obj = &g_MainMenu;
+    MainMenu *obj = &g_MainMenu;
     char *base = (char *)obj;
-    char *task = obj->job;
+    char *task = ((char *)&obj->state);
     Request request;
-    obj->ready = 0;
+    obj->equipRequested = 0;
     MainMenu_SetState((ScreenState *)task, MainMenu_UpdateMain_method, 0);
     MainMenu_SetPhase((ScreenState *)task, 0);
     MainMenuSgPage_Leave(base + 0x4B1);
@@ -41,10 +32,10 @@ void MainMenu_ResetAndReleaseEquip(void)
     MainMenuStatusPage_Leave(base + 0x4AC);
     MainMenuSavePage_Leave(base + 0x4A4);
     MainMenuItemPage_Leave(base + 0x4A0);
-    request.time = obj->time;
+    request.time = obj->params.f4;
     request.id = -1;
     MainMenu_SetParam(task, (const MainMenuParams *)&request);
-    obj->done = 0;
+    obj->saveFinished = 0;
     MainMenu_CloseStub(base + 0x120);
     SgPack_Release();
     MainMenuPacks_Release();

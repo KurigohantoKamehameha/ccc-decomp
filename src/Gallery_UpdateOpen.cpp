@@ -4,6 +4,7 @@
 #include "game/gallery_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/surface_funcs.h"
+#include "game/surface_globals.h"
 
 extern "C" {
 typedef struct Request {
@@ -30,7 +31,6 @@ typedef struct State {
 
 extern Pair D_089B6240[5];
 extern const ScreenStateFunc Gallery_UpdateSelect_method;
-extern int g_SurfaceHidden;
 
 void Gallery_UpdateOpen(State *gallery)
 {

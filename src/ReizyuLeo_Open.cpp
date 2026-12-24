@@ -1,8 +1,7 @@
 #include "game/reizyu.h"
 #include "game/mem_funcs.h"
 #include "game/reizyu_leo_funcs.h"
-
-extern "C" struct ReizyuLeo *g_ReizyuLeo;
+#include "game/reizyu_leo_globals.h"
 
 bool ReizyuLeo_Open(void)
 {

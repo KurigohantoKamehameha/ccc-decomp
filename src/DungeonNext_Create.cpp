@@ -1,7 +1,7 @@
 #include "game/dungeon_next.h"
 #include "game/dungeon_next_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" struct DungeonNext *g_DungeonNext;
+#include "game/dungeon_next_globals.h"
 
 bool DungeonNext_Create(void)
 {

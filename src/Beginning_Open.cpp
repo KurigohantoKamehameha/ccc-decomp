@@ -1,7 +1,6 @@
 #include "game/beginning_funcs.h"
 #include "game/mem_funcs.h"
-
-extern "C" int g_Beginning;
+#include "game/beginning_globals.h"
 
 void Beginning_Open(void)
 {

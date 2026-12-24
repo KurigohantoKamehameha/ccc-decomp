@@ -1,6 +1,5 @@
 #include "game/sg_pack_funcs.h"
-
-extern "C" void *g_SgPack;
+#include "game/sg_pack_globals.h"
 
 void SgPack_Release(void)
 {

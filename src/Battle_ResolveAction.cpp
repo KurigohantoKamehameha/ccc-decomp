@@ -10,6 +10,8 @@
 #include "game/game_camera_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/camera_globals.h"
+#include "game/sound_globals.h"
 
 struct Turns {
     HudTurn v[2];
@@ -62,11 +64,6 @@ struct BattleHudView : BattleHud {
 inline bool Bt(unsigned int v, unsigned int b)
 {
     return (v & b) != 0;
-}
-
-extern "C" {
-extern void *g_Camera;
-extern void *g_Sound;
 }
 
 struct Hv {

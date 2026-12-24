@@ -2,9 +2,9 @@
 #include "game/file_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/res_table_funcs.h"
+#include "game/res_table_globals.h"
 
 extern "C" {
-extern ResTableEntry g_ResTable[];
 
 void ResTable_FreeSlot(int i)
 {

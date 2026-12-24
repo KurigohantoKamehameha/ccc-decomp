@@ -1,7 +1,6 @@
 #include "game/osioki.h"
 #include "game/osioki_funcs.h"
-
-extern "C" Osioki *g_Osioki;
+#include "game/osioki_globals.h"
 
 void Osioki_Close(int arg0, int arg1, int arg2, int arg3)
 {

@@ -1,6 +1,5 @@
 #include "game/field_settings_funcs.h"
-
-extern "C" char g_SavedFieldState[];
+#include "game/field_screen_globals.h"
 
 void FieldSettings_InitStatic(void)
 {

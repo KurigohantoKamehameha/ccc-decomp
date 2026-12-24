@@ -1,6 +1,5 @@
 #include "game/progress_funcs.h"
-
-extern "C" int g_Progress;
+#include "game/progress_globals.h"
 
 int Progress_IsDone(void)
 {

@@ -1,8 +1,7 @@
 #include "game/game_flow_funcs.h"
-
-extern "C" char g_GameFlow[];
+#include "game/game_flow_globals.h"
 
 void *GameFlow_Get(void)
 {
-    return g_GameFlow;
+    return ((char *)&g_GameFlow);
 }

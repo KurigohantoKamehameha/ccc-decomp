@@ -1,8 +1,7 @@
 #include "game/screen_state.h"
 #include "game/day_end.h"
 #include "game/day_end_funcs.h"
-
-extern "C" const ScreenStateFunc D_089BBBE0;
+#include "game/day_end_globals.h"
 
 void DayEnd_StartOpen(DayEnd *dayEnd)
 {

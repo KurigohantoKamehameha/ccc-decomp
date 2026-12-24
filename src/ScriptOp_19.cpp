@@ -11,6 +11,8 @@
 #include "game/design_data_funcs.h"
 #include "game/actor_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/camera_globals.h"
+#include "game/script_context_globals.h"
 
 struct AI {
     float facingArc, pathRange, facingArc2, pathRange2;
@@ -69,9 +71,6 @@ struct Obj {
     char p[0x170];
     Vec3WA pos;
 };
-
-extern "C" ScriptContext g_ScriptContext;
-extern "C" char *g_Camera;
 
 struct AMgr {
     char pad[0x2520];
@@ -403,7 +402,7 @@ int *ScriptOp_19(Script *s)
         Vec3WA t;
         Mat4A m;
         Vec3WA *pk_ad = &ad;
-        void *cv = g_Camera + 0x50;
+        void *cv = ((char *)g_Camera) + 0x50;
         float *f;
         s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f);
         Actor_GetPos((Actor *)A, &p);

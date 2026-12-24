@@ -1,10 +1,10 @@
 #include "game/demo_scene_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_RootTask;
 extern int DemoScene_vtable;
 
 void *DemoScene_Ctor(DemoScene *demoScene)

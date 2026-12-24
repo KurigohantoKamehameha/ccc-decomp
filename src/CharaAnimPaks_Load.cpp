@@ -3,18 +3,14 @@
 #include "game/chara_anim_paks_funcs.h"
 #include "game/heap_funcs.h"
 #include "game/material_anim_funcs.h"
-
-extern "C" {
-extern const char D_089A84C8[1];
-extern const char *D_089BE5A8;
-}
+#include "game/chara_anim_paks_globals.h"
+#include "game/mem_globals.h"
 
 struct Arc {
     int a, b, c;
 };
 
 extern "C" Arc *func_0898854C(char *, int, int, void (*)(void *), int);
-extern "C" int g_ArrayHeaderSize;
 extern "C" Arc *func_089884F8(int, int, void (*)(void *), int, void *(*)(unsigned int), int, int);
 
 inline void *New(unsigned int z)

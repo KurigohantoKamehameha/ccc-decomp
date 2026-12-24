@@ -6,7 +6,7 @@ extern "C" {
 #include "game/battle_hud_funcs.h"
 #include "game/servant_skill_funcs.h"
 #include "game/sound_funcs.h"
-extern void *g_Sound;
+#include "game/sound_globals.h"
 
 void BattleHud_EndLevelUp(BattleHud *hud)
 {

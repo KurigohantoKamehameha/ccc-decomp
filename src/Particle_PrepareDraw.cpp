@@ -3,6 +3,7 @@
 #include "game/effect_model_funcs.h"
 #include "game/particle_funcs.h"
 #include "game/particle_pool_funcs.h"
+#include "game/effect_render_globals.h"
 
 struct Mat;
 struct V4;
@@ -22,15 +23,6 @@ struct Obj {
     short node;
 };
 
-struct Ctx {
-    char pad00[8];
-    int mode;
-    char pad0C[0x18];
-    int forceVisible;
-    V4 *color;
-};
-
-extern Ctx g_EffectRenderContext;
 extern "C" {
 int ColorAnim_GetColor(Mat *, V4 *);
 
@@ -40,7 +32,7 @@ void Particle_PrepareDraw(Particle *particle)
     s = (Sub *)ParticlePool_GetMatrix(((Obj *)particle)->node);
     LayoutColor c;
     signed char x, y, z;
-    c.word = ColorAnim_GetColor((Mat *)((Obj *)particle)->colorAnim, g_EffectRenderContext.color);
+    c.word = ColorAnim_GetColor((Mat *)((Obj *)particle)->colorAnim, (V4 *)g_EffectRenderContext.color);
     signed char *d = 0;
     d = (signed char *)&s->color;
     x = c.rgba[0];

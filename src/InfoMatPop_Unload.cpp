@@ -3,8 +3,7 @@
 #include "game/layout_res_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
-
-extern "C" char g_InfoMatPopText[];
+#include "game/info_mat_pop_globals.h"
 
 void InfoMatPop_Unload(void)
 {

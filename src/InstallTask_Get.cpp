@@ -1,6 +1,5 @@
 #include "game/install_task_funcs.h"
-
-extern "C" void *g_InstallTask;
+#include "game/install_task_globals.h"
 
 void *InstallTask_Get(void)
 {

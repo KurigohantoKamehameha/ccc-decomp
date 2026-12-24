@@ -4,6 +4,7 @@
 #include "game/actor_funcs.h"
 #include "game/field_effect_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/camera_globals.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -13,7 +14,6 @@ typedef struct FadeRange {
     float radius;
 } FadeRange;
 
-extern GameCamera *g_Camera;
 int Camera_TestSphere(void *, Vec3 *, float);
 
 int FieldEffect_UpdateFadeRange(Effect *o, void *arg)

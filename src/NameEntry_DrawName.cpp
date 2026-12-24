@@ -2,6 +2,7 @@
 #include "game/name_entry.h"
 #include "game/vec_copy.h"
 #include "game/name_entry_funcs.h"
+#include "game/layout_globals.h"
 
 struct Label {
     int count;
@@ -11,7 +12,6 @@ struct Label {
 };
 
 extern "C" const char *g_NameEntryFont02Part;
-extern "C" float g_LayoutTextOffsetY;
 extern "C" LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_DrawText(Layout *, const Pos2 *, const Pos2 *, const char *, LayoutColor, int, unsigned int);
 

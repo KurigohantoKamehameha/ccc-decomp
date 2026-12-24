@@ -1,13 +1,11 @@
 #include "game/field_trigger_funcs.h"
+#include "game/field_trigger_globals.h"
 
 struct S1;
 
 struct S1 {
     int leaveScript;
 };
-
-extern "C" int g_TriggerLeaveScript;
-extern "C" int g_TriggerCurrent;
 
 int FieldTrigger_GetCurrentAndScript(Vec3WA *p0Arg)
 {

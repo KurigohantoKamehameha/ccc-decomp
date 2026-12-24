@@ -9,6 +9,7 @@
 #include "game/battle_funcs.h"
 #include "game/master_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/battle_hud_globals.h"
 
 struct Hand {
     Actor *a;
@@ -30,8 +31,6 @@ union Flags {
 extern "C" {
 void Layout_ReadPartPosColor(void *, int, Vec3A *, LayoutColor *);
 extern const char s_mp[1], s_list_no_00[1], s_icon[1], s_list_font[1], s_master_2[1], s_mst_mp[1], s_mst_mpgage[1];
-extern unsigned char g_BattleHelpVisible;
-extern Flags g_BattleHelpMode;
 }
 
 void BattleHud_DrawSkillList(BattleHud *hud)
@@ -80,8 +79,8 @@ void BattleHud_DrawSkillList(BattleHud *hud)
     }
     if (none) {
         g_BattleHelpVisible = 1;
-        g_BattleHelpMode.v = 0;
-        g_BattleHelpMode.b.k = 16;
+        (*(Flags *)&g_BattleHelpMode).v = 0;
+        (*(Flags *)&g_BattleHelpMode).b.k = 16;
     }
     Layout_ReadPartPosColor(((char *)&hud->supportLayout), 0, &v, &c);
     Actor *a = h->a;

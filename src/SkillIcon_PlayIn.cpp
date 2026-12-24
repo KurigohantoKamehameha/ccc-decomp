@@ -1,8 +1,8 @@
 #include "game/layout_funcs.h"
 #include "game/skill_icon_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
-extern int g_LayoutHidden;
 
 void SkillIcon_PlayIn(void *arg0)
 {

@@ -1,8 +1,7 @@
 #include "game/option_menu_funcs.h"
-
-extern "C" unsigned int g_OptionMenu;
+#include "game/option_menu_globals.h"
 
 int OptionMenu_IsDone(void)
 {
-    return g_OptionMenu < 1;
+    return (*(unsigned int *)&g_OptionMenu) < 1;
 }

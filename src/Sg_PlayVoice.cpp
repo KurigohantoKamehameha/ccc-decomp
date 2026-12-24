@@ -1,5 +1,6 @@
 #include "game/sg_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 struct VG {
     int group;
@@ -14,7 +15,6 @@ struct VG {
 
 extern "C" {
 extern VG g_SgVoices[12];
-extern void *g_Sound;
 }
 
 inline void Pl(int id)

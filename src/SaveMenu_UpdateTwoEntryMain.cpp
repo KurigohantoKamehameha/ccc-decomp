@@ -9,16 +9,12 @@
 #include "game/save_menu_funcs.h"
 #include "game/se_funcs.h"
 #include "game/system_dialog_funcs.h"
-
-struct Dlg {
-    char p[0x48];
-    void *saveTask;
-};
+#include "game/system_dialog.h"
+#include "game/system_dialog_globals.h"
 
 extern "C" {
 extern const ScreenStateFunc SaveMenu_UpdateClose_method;
 extern const ScreenStateFunc SaveMenu_Unload_method;
-extern Dlg *g_SystemDialog;
 
 void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
 {
@@ -40,7 +36,7 @@ void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
                 int m1 = SaveMenu_GetDecideMotion(saveMenu);
                 Layout_PlayMotion(&saveMenu->layout, m1, 1, 0);
                 SaveMenu_SetPhase(&saveMenu->state, 4);
-                SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveTask, 2);
+                SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveDialog, 2);
                 Se_Play(3);
                 break;
             case 0: {
@@ -59,7 +55,7 @@ void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
                 Layout_PlayMotion(&saveMenu->layout, m2, 1, 0);
                 Se_Play(3);
                 Save_SetResumePoint(m, saveMenu->resumeArea, saveMenu->resumeEntry);
-                SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveTask, 0);
+                SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveDialog, 0);
                 SaveData_SetIsClearData(0);
                 break;
             }

@@ -1,4 +1,6 @@
 #include "game/save_data_funcs.h"
+#include "game/save_data_globals.h"
+#include "game/system_dialog_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -7,23 +9,19 @@ int memset(void *, int, int);
 int memcpy(void *, int *, int);
 int strcpy(void *, int *);
 extern int D_08A1C838;
-extern int D_08A1C858;
-extern int D_08A1D03C;
 extern int D_08A1D084;
-extern int D_08A1D090;
 extern int *D_08A29A50;
-extern int g_SystemDialog;
 
 void SaveData_InitParams(int *saveDialog, void *arg1)
 {
     memset(arg1, 0, 0x600);
-    SaveData_SetSystemParams(g_SystemDialog, (Param *)arg1);
+    SaveData_SetSystemParams((int)g_SystemDialog, (Param *)arg1);
     (*(int *)((char *)arg1 + 0)) = 0x600;
     (*(int *)((char *)arg1 + 0x38)) = 1;
     strcpy(((void *)((signed char *)arg1 + 0x3C)), &D_08A1D084);
-    strcpy(((void *)((signed char *)arg1 + 0x4C)), &D_08A1D03C);
-    (*(int **)((char *)arg1 + 0x60)) = &D_08A1C858;
-    strcpy(((void *)((signed char *)arg1 + 0x64)), &D_08A1D090);
+    strcpy(((void *)((signed char *)arg1 + 0x4C)), (int *)&D_08A1D03C);
+    (*(int **)((char *)arg1 + 0x60)) = (int *)&D_08A1C858;
+    strcpy(((void *)((signed char *)arg1 + 0x64)), (int *)&D_08A1D090);
     (*(int *)((char *)arg1 + 0x74)) = (int)*saveDialog;
     (*(int **)((char *)arg1 + 0x78)) = (int *)0x67418;
     (*(int **)((char *)arg1 + 0x7C)) = (int *)0x67418;

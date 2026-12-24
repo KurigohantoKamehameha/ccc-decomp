@@ -2,8 +2,8 @@
 #include "game/if_model_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
+#include "game/if_model_globals.h"
 extern "C" char IfModel_vtable[1];
-extern "C" void *g_IfModel;
 
 void IfModel_Dtor(IfModel *model, int f)
 {

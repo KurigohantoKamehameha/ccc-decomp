@@ -7,10 +7,8 @@
 #include "game/equip_funcs.h"
 #include "game/item_menu_funcs.h"
 #include "game/layout_funcs.h"
-
-extern "C" {
-extern unsigned int g_SurfaceHidden;
-}
+#include "game/layout_globals.h"
+#include "game/surface_globals.h"
 
 struct Surface {
     char p[0x20];
@@ -55,10 +53,8 @@ struct ItemMenu {
 
 extern "C" {
 extern const char *g_ItemMenuFont01Part, *g_ItemMenuFont02Part, *g_ItemMenuMpNoPart, *g_ItemMenuItemHelp00Part;
-extern const Vec2 g_LayoutTextScale;
 void Layout_DrawTextNamed(
     void *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
-extern unsigned int g_SurfaceHidden;
 extern char g_ItemDetailMpText[0x40];
 extern const char s_fmt_02d_2[1];
 }

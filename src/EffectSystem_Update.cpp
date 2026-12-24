@@ -1,11 +1,11 @@
 #include "game/effect_lists_funcs.h"
 #include "game/effect_system_funcs.h"
 #include "game/screen_break_funcs.h"
+#include "game/effect_system_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_EffectSystem;
 
 void EffectSystem_Update(float arg0)
 {

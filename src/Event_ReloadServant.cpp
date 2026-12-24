@@ -9,10 +9,7 @@
 #include "game/event_funcs.h"
 #include "game/event_res_funcs.h"
 #include "game/var_funcs.h"
-
-extern "C" {
-extern const char D_089BD878[];
-}
+#include "game/event_globals.h"
 
 void Event_ReloadServant(Event *o, int kind)
 {

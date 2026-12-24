@@ -6,7 +6,7 @@
 #include "game/sg_dir_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
-extern "C" int g_Sound;
+#include "game/sound_globals.h"
 extern "C" const ScreenStateFunc SgDir_Finish_method;
 
 void SgDir_Unload(SgDir *dir)

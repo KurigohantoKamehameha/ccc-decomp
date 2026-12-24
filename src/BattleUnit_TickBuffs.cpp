@@ -5,6 +5,7 @@
 #include "game/battle_unit_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
+#include "game/sound_globals.h"
 struct Chara;
 
 struct BattleUnitView : BattleUnit {
@@ -37,14 +38,7 @@ inline bool Any(BattleUnitView *u)
     return false;
 }
 
-struct Snd {
-    int f0;
-    char q[0x20];
-    int f24;
-};
-
 extern "C" {
-extern Snd *g_Sound;
 bool EffectType_TicksInPhase(int, bool);
 }
 
@@ -55,7 +49,7 @@ struct Chan {
 
 inline void FadeBgm(Battle *b, int n)
 {
-    Snd *snd = g_Sound;
+    Sound *snd = g_Sound;
     Chan *c = (Chan *)((char *)snd + 4);
     if (c->f20 != b->track) {
         Sound_StopVoice((Sound *)snd, 0, n);

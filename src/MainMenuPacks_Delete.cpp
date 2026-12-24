@@ -1,6 +1,5 @@
 #include "game/main_menu_packs_funcs.h"
-
-extern "C" int g_MainMenuPacks;
+#include "game/main_menu_packs_globals.h"
 
 void MainMenuPacks_Delete(void)
 {

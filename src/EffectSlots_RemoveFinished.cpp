@@ -1,5 +1,6 @@
 #include "game/effect_slot.h"
 #include "game/effect_slots_funcs.h"
+#include "game/effect_slots_globals.h"
 
 struct P {
     void *a;
@@ -8,8 +9,6 @@ struct P {
 
     bool Ready() const { return a && b && c; }
 };
-
-extern "C" EffectSlot g_EffectSlots[0x24];
 
 void EffectSlots_RemoveFinished(void)
 {

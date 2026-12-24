@@ -4,9 +4,9 @@
 #include "game/layout_funcs.h"
 #include "game/progress_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern const ScreenStateFunc Progress_LoadPack_method;
-extern int g_RootTask;
 extern int Progress_vtable;
 unsigned int *ProgressState_Ctor(unsigned int *param_1);
 

@@ -5,6 +5,7 @@
 #include "game/sound_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
+#include "game/sound_globals.h"
 
 struct Hit {
     int frame, source, sound, bone, effect, addsEffect, action;
@@ -29,7 +30,6 @@ struct Hit {
 extern "C" {
 struct Hud;
 
-extern void *g_Sound;
 int BattleUnit_IsActionDone(BattleUnit *);
 void BattleUnit_StartAction(BattleUnit *, int);
 void BattleUnit_StartHitEffect(BattleUnit *, Hit);

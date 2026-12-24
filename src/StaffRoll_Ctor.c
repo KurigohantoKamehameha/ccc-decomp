@@ -4,9 +4,9 @@
 #include "game/layout_funcs.h"
 #include "game/staff_roll_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern const ScreenStateFunc StaffRoll_LoadPack_method;
-extern int g_RootTask;
 extern int StaffRoll_vtable;
 unsigned int *StaffRollState_Ctor(unsigned int *param_1);
 

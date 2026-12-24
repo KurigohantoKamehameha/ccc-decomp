@@ -1,6 +1,7 @@
 #include "game/area_route_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
+#include "game/area_route_globals.h"
 
 struct T {
     char pad[0x44];
@@ -11,7 +12,6 @@ struct T {
 };
 
 extern "C" char AreaRoute_vtable[1];
-extern "C" void *g_AreaRoute;
 
 void AreaRoute_Dtor(void *t, int f)
 {

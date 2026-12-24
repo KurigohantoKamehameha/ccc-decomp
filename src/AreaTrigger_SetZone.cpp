@@ -1,6 +1,5 @@
 #include "game/area_trigger_funcs.h"
-
-extern "C" int g_TriggerZone;
+#include "game/field_trigger_globals.h"
 
 void AreaTrigger_SetZone(int x)
 {

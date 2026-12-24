@@ -1,16 +1,12 @@
 #include "game/movie_funcs.h"
 #include "game/movie_ring_funcs.h"
 #include "game/movie_sync_funcs.h"
+#include "game/movie_globals.h"
+#include "game/movie_audio_globals.h"
 
-struct PadState {
-    unsigned char paused;
-    int count;
-};
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct PadState g_MoviePlayback;
-extern int g_MovieHasAudio, g_MovieAudioFirst, D_08A2A160;
 int sceKernelDelayThreadCB(int);
 int sceMpegAvcDecodeFlush(void *);
 int sceMpegRingbufferAvailableSize(void *);
@@ -34,7 +30,7 @@ int Movie_FlushVideo(void *mpeg, void *ring, void *au, void *file, void *video, 
             goto end;
         } else {
             Movie_ReadPad();
-            if (g_MoviePlayback.paused && g_MoviePlayback.count >= 6) {
+            if (g_MoviePlayback.skipping && g_MoviePlayback.fadeFrame >= 6) {
                 sceMpegAvcDecodeFlush(mpeg);
                 Movie_RaiseAllFlags(flag);
                 goto end;

@@ -5,9 +5,9 @@
 #include "game/mission_funcs.h"
 #include "game/mission_state_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern const ScreenStateFunc Mission_LoadAssets_method;
-extern int g_RootTask;
 extern int Mission_vtable;
 
 int Mission_Ctor(Mission *mission, unsigned int kind)

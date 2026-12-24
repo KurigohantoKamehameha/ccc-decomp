@@ -5,12 +5,12 @@
 #include "game/layout_res_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/gallery_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern const ScreenStateFunc Gallery_ReleasePack_method;
-extern int g_GalleryText;
 
 void Gallery_Unload(int arg0)
 {

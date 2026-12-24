@@ -11,11 +11,11 @@
 #include "game/model_funcs.h"
 #include "game/random_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/force_anim_globals.h"
 
 extern "C" {
 extern const Vec3 D_08A1F678;
 extern const Vec3 D_08A1F684;
-extern float D_08A1F750;
 
 void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a, Vec3 *b, float ang, float rnd)
 {

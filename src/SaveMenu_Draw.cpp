@@ -5,6 +5,8 @@
 #include "game/chunk_funcs.h"
 #include "game/save_menu_funcs.h"
 #include "game/selection_parts.h"
+#include "game/layout_globals.h"
+#include "game/system_dialog_globals.h"
 
 struct Color {
     unsigned char r, g, b, a;
@@ -21,9 +23,6 @@ struct Color {
 extern "C" {
 extern const char *const g_SaveMenuSelectedParts[5], *const g_SaveMenuParts[5];
 extern const char s_stm_cgr_00_00[1], s_font_00_6[1];
-extern void *g_SystemDialog;
-extern float g_LayoutTextOffsetY;
-extern Vec2A g_LayoutTextScale;
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_SetPartColorNamed(Layout *, const char *, int);
 void Layout_Draw(Layout *);
@@ -87,7 +86,7 @@ void SaveMenu_Draw(SaveMenu *menu)
         p.y = 0;
         p.x = -g_LayoutTextOffsetY;
         Vec2A *pPtr = &p;
-        Layout_DrawTextNamed(&menu->layout, s_font_00_6, &g_LayoutTextScale, text, pPtr, 0, 3, -1, 0);
+        Layout_DrawTextNamed(&menu->layout, s_font_00_6, (const Vec2A *)&g_LayoutTextScale, text, pPtr, 0, 3, -1, 0);
     }
 }
 }

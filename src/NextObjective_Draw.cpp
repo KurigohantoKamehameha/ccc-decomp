@@ -5,11 +5,10 @@
 #include "game/flag_funcs.h"
 #include "game/next_objective_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
-extern int g_LayoutHidden;
 extern const char s_next_03[1], s_font_01[1];
-extern Vec2WA g_LayoutTextScale;
 void *BgField_Get(void);
 int BgField_IsDungeon(void *);
 Vec2WA Vfpu_Vec2Scale(const Vec2WA *, float);
@@ -25,7 +24,7 @@ inline Vec2WA Mul2(const Vec2WA &a, float k)
 void NextObjective_Draw(char *s)
 {
     Layout *lay = (Layout *)(s + 0x50);
-    if (!Layout_HasFlags(lay, g_LayoutHidden)) {
+    if (!Layout_HasFlags(lay, (*(int *)&g_LayoutHidden))) {
         int id = g_Save.objective;
         char *text = (char *)Chunk_Find(s + 0xB8, id);
         if (text) {
@@ -44,8 +43,8 @@ void NextObjective_Draw(char *s)
             }
             Layout_Draw(lay);
             const char *nm = s_font_01;
-            Vec2WA at = Mul2(*(&g_LayoutTextScale), 0.5f);
-            Layout_DrawTextNamed(lay, nm, &g_LayoutTextScale, text, &at, 0, 3, -1, 0);
+            Vec2WA at = Mul2(*(((Vec2WA *)&g_LayoutTextScale)), 0.5f);
+            Layout_DrawTextNamed(lay, nm, ((Vec2WA *)&g_LayoutTextScale), text, &at, 0, 3, -1, 0);
         }
     }
 }

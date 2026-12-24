@@ -1,9 +1,9 @@
 #include "game/layout_res_funcs.h"
 #include "game/name_plate_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/name_plate_globals.h"
 
 extern "C" {
-extern int g_NamePlateLayer;
 
 void NamePlate_SetLayer(int param_1)
 {

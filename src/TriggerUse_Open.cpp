@@ -1,7 +1,6 @@
 #include "game/mem_funcs.h"
 #include "game/trigger_use_funcs.h"
-
-extern "C" int g_TriggerUse;
+#include "game/trigger_use_globals.h"
 
 void TriggerUse_Open(void)
 {

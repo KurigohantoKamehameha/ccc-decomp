@@ -4,6 +4,7 @@
 #include "game/time_icon_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/selection_parts.h"
+#include "game/time_icon_globals.h"
 
 struct Surf0 {
     Pos2W pos;
@@ -35,7 +36,6 @@ void Layout_Draw(Layout *);
 void Layout_GetPartPos(Layout *, void *, Pos2W *);
 LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 extern const char s_0[1], s_day_no[1];
-extern const char *g_TimeIconPart;
 }
 
 struct Info {

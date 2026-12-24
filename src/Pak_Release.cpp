@@ -3,9 +3,9 @@
 #include "game/list_link_funcs.h"
 #include "game/obj_file_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/obj_file_globals.h"
 
 extern "C" {
-extern int g_ObjFileList;
 
 void Pak_Release(int arg0)
 {

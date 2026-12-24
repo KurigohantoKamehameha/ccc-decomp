@@ -1,10 +1,10 @@
 #include "game/battle_fade_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/battle_fade_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_BattleFadeEffect;
 
 void BattleFade_Dtor(int arg0, int arg1)
 {

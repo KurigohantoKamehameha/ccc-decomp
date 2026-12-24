@@ -3,13 +3,13 @@
 #include "game/info_matrix_ex_funcs.h"
 #include "game/info_matrix_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/layout_globals.h"
 
 struct Sub {
     int chara;
 };
 
 extern "C" {
-extern int g_LayoutHidden;
 extern const char s_main_bg[1];
 }
 

@@ -1,7 +1,6 @@
 #include "game/hunting_hud.h"
 #include "game/hunting_hud_funcs.h"
-
-extern "C" HuntingHud *g_HuntingHud;
+#include "game/hunting_hud_globals.h"
 
 void HuntingHud_ClearHidden(void)
 {

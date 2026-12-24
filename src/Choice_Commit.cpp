@@ -1,6 +1,5 @@
 #include "game/choice_funcs.h"
-
-extern "C" int g_Choice;
+#include "game/choice_globals.h"
 
 void Choice_Commit(int p0)
 {

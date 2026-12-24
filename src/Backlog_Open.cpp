@@ -7,6 +7,7 @@
 #include "game/sound_funcs.h"
 #include "game/text_funcs.h"
 #include "game/backlog_funcs.h"
+#include "game/sound_globals.h"
 extern "C" {
 struct Res {
     char pad00[0x780];
@@ -26,7 +27,6 @@ struct Lo {
 };
 
 extern int g_GameState;
-extern void *g_Sound;
 
 void ScrollBar_Setup(void *, float, float, float, unsigned int, unsigned int);
 void ScrollBar_SetPriority(void *, int);

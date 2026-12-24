@@ -5,6 +5,9 @@
 #include "game/mem_funcs.h"
 #include "game/prim_filter_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/gfx_globals.h"
+#include "game/gfx_cmd_globals.h"
+#include "game/tex_bank_globals.h"
 
 extern "C" {
 typedef struct Sub18
@@ -20,16 +23,6 @@ typedef struct Obj08
     Sub18 *textures;
 } Obj08;
 
-extern void *g_GfxCmdBuffer;
-extern int g_GfxLayerCount;
-extern int g_GfxPriorityCount;
-extern int g_GfxCmdBufferUsed;
-extern int g_GfxCmdBufferSize;
-extern GfxCmdList *g_GfxLists;
-extern GfxCmdList *g_GfxBackLists;
-extern int g_TexBankSlots[0x400];
-extern TexBankEntry g_TexBankEntries[0x80];
-
 int GfxCmd_Init(int a0, int a1, int a2)
 {
     int i;
@@ -37,7 +30,7 @@ int GfxCmd_Init(int a0, int a1, int a2)
     if (g_GfxCmdBuffer != 0) {
         return 0;
     }
-    g_GfxCmdBuffer = Mem_NewArray(a0);
+    g_GfxCmdBuffer = (char *)Mem_NewArray(a0);
     memset(g_GfxCmdBuffer, 0, a0);
     g_GfxCmdBufferSize = a0;
     g_GfxLayerCount = a1;

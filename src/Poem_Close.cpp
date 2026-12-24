@@ -1,7 +1,6 @@
 #include "game/poem_task.h"
 #include "game/poem_funcs.h"
-
-extern "C" PoemTask *g_Poem;
+#include "game/poem_globals.h"
 
 void Poem_Close(void)
 {

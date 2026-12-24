@@ -1,6 +1,5 @@
 #include "game/at3_funcs.h"
-
-extern "C" int g_At3Delays[];
+#include "game/at3_globals.h"
 
 void At3_UpdateDelay(int i)
 {

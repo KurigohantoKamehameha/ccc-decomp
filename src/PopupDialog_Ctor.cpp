@@ -4,9 +4,9 @@
 #include "game/file_ref_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/popup_dialog_funcs.h"
+#include "game/dialog_globals.h"
 
 extern "C" {
-extern int g_DialogText, g_DialogTextSize;
 
 PopupDialog *PopupDialog_Ctor(PopupDialog *self)
 {
@@ -36,7 +36,7 @@ PopupDialog *PopupDialog_Ctor(PopupDialog *self)
         ++i;
         p = (PopupDialog *)((char *)p + 4);
     } while (i < 6);
-    FileRef_Set(self, g_DialogText, g_DialogTextSize);
+    FileRef_Set(self, (*(int *)g_DialogText), (*(int *)g_DialogTextSize));
     return self;
 }
 }

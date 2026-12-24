@@ -1,9 +1,9 @@
 #include "game/movie_funcs.h"
 #include "game/movie_time_funcs.h"
 #include "game/movie_video_funcs.h"
+#include "game/movie_globals.h"
 
 extern "C" {
-extern int g_MovieDecodeTarget;
 int sceMpegAvcDecodeStopYCbCr(...);
 
 int Movie_StopVideo(unsigned int param_1, unsigned int *param_2)

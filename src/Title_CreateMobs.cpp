@@ -2,9 +2,9 @@
 #include "game/title_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
-extern int g_RootTask;
 
 void Title_CreateMobs(Title *title)
 {

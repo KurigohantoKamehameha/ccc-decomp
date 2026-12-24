@@ -1,10 +1,11 @@
+#include "game/field_obj_globals.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 void FieldObj_Delete(void *);
 int FieldObj_Update(void *);
 extern int g_GameState;
-extern int g_FieldObjLists;
 
 void FieldObj_UpdateManual(void)
 {

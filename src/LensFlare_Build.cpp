@@ -2,6 +2,7 @@
 #include "game/effect_camera_funcs.h"
 #include "game/lens_flare_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/effect_globals.h"
 
 extern "C" {
 typedef struct D {
@@ -22,11 +23,9 @@ typedef struct O {
     Vec3 pos;
 } O;
 
-extern D g_EffectWorkBuffer;
-
 void LensFlare_Build(void *o)
 {
-    D *d = &g_EffectWorkBuffer;
+    D *d = (D *)&g_EffectWorkBuffer;
     Vec3 s = {0.0f, 0.0f, 0.0f};
     Vec3 t;
     char buf[0x78];

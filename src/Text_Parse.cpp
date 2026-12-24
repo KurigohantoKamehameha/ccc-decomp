@@ -5,13 +5,10 @@
 #include "game/item_param_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/text_funcs.h"
+#include "game/text_globals.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern char D_089BE170[4];
-extern char D_089BE174[4];
-extern char D_089BE178[4];
-extern int g_TextNumberVars[256];
 #define VARS ((int *)0x08B2924C)
 #define SJIS(c)                                                                                                        \
     (((unsigned char)(c) >= 0x81 && (unsigned char)(c) < 0xA0) ||                                                      \

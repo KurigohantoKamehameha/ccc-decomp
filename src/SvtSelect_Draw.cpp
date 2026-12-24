@@ -6,13 +6,13 @@
 #include "game/layout_funcs.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/svt_select_funcs.h"
+#include "game/layout_globals.h"
 
 struct Ref {
     int id;
 };
 
 extern "C" const char *g_SvtSelectHelpPart;
-extern "C" Size2 g_LayoutTextScale;
 extern "C" const ScreenStateFunc SvtSelect_UpdateOpen_method;
 extern "C" const ScreenStateFunc SvtSelect_UpdateMain_method;
 extern "C" const ScreenStateFunc SvtSelect_UpdateClose_method;
@@ -31,9 +31,9 @@ void SvtSelect_Draw(SvtSelect *dialog)
             LayoutColor color = Layout_GetPartColorNamed(&dialog->layout, g_SvtSelectHelpPart);
             Pos2 pos(0.0f, 0.0f);
             Layout_GetPartPos(&dialog->layout, Layout_FindPart(&dialog->layout, g_SvtSelectHelpPart), (Vec2 *)&pos);
-            pos.y += g_LayoutTextScale.h * 0.5f;
+            pos.y += (*(Size2 *)&g_LayoutTextScale).h * 0.5f;
             Layout_DrawText(
-                &dialog->layout, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, text, color.word, 0, 3);
+                &dialog->layout, (const Vec2 *)&pos, (const Vec2 *)((Size2 *)&g_LayoutTextScale), text, color.word, 0, 3);
         }
     }
 }

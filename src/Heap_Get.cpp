@@ -1,7 +1,5 @@
 #include "game/heap_funcs.h"
-
-extern "C" char g_HeapSound[], g_HeapNewWork[], g_HeapSystem[], g_HeapGame[], g_HeapMaster[], g_HeapServant[],
-    g_HeapCri[];
+#include "game/heap_globals.h"
 
 void *Heap_Get(int i)
 {

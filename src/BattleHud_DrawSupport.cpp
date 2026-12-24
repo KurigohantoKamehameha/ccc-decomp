@@ -10,6 +10,8 @@
 #include "game/text_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/menu_indicator_funcs.h"
+#include "game/battle_hud_globals.h"
+#include "game/dungeon_menu_globals.h"
 
 union LocalColor {
     struct {
@@ -36,10 +38,8 @@ void Layout_ReadPartPosColor(void *, int, Pos3 *, LocalColor *);
 void Layout_SetPriority(void *, int);
 void Layout_ShowPartNamed(void *, const char *, bool);
 extern const char s_shar_32x32_00[1], s_mst_mpgage[1], s_master_2[1], s_mst_mp[1], s_mp[1], s_list_no_00[1], s_icon[1],
-    s_list_font[1], D_089A7898[1], s_csr[1], s_shar_32x32_02[1];
+    s_list_font[1], s_csr[1], s_shar_32x32_02[1];
 void Layout_GetPartPos(void *, int, Pos2 *);
-extern bool g_BattleHelpVisible;
-extern int g_BattleHelpMode;
 void Layout_SetPartAlpha(void *, int, LocalColor);
 void Layout_Draw(void *);
 }

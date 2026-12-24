@@ -5,9 +5,9 @@
 #include "game/sound_funcs.h"
 #include "game/field_trap_funcs.h"
 #include "game/model_funcs.h"
+#include "game/camera_globals.h"
+#include "game/sound_globals.h"
 extern "C" void GameCamera_StartShakeEx(int, int, int, float, float, float, float, float, float);
-extern "C" int g_Camera;
-extern "C" void *g_Sound;
 
 static inline void Se(int id, bool ch)
 {
@@ -31,6 +31,6 @@ void FieldTrap_ShowHit(Actor *actor)
         v.z = 0.0f;
         t->rotation = v;
     }
-    GameCamera_StartShakeEx(g_Camera, 4, 0x1E, 0.0f, 0.25f, 0.75f, 0.75f, 140.0f, 140.0f);
+    GameCamera_StartShakeEx((int)g_Camera, 4, 0x1E, 0.0f, 0.25f, 0.75f, 0.75f, 140.0f, 140.0f);
     Se(0x5E, false);
 }

@@ -1,8 +1,8 @@
 #include "game/battle_unit_funcs.h"
 #include "game/game_camera_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
-extern int g_Camera;
 
 unsigned int BattleUnit_StartFov(float fov, BattleUnit *unit, int fovFrames, int param_4)
 {

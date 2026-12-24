@@ -7,6 +7,9 @@
 #include "game/chara_viewer_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/menu_indicator_funcs.h"
+#include "game/game_globals.h"
+#include "game/layout_globals.h"
+#include "game/my_room_globals.h"
 
 struct PMF {
     short d;
@@ -23,7 +26,6 @@ struct L {
 };
 struct Ind;
 extern "C" {
-extern int g_LayoutHidden;
 void Layout_Setup(void *, int, int, int, int, bool);
 void Layout_SetFlags(void *, int);
 int Layout_PlayMotion(void *, int, int, int);
@@ -99,7 +101,7 @@ struct C {
 extern "C" {
 extern Save g_Save;
 extern const ScreenStateFunc MyRoom_UpdateSelect_method;
-extern const char D_089BD0E4[], D_089BD0F0[], D_089BD0C8[], D_089BD0F8[], D_089BD100[], D_089BCF48[], D_089BCEE8[],
+extern const char D_089BD0E4[], D_089BD0F0[], D_089BD0F8[], D_089BD100[], D_089BCEE8[],
     D_089BCF00[], D_089BCF18[], D_089BCF30[], D_089BD108[], D_089BD110[];
 }
 

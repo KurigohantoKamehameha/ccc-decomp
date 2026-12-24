@@ -5,6 +5,7 @@
 #include "game/field_obj_funcs.h"
 #include "game/nav_grid_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/field_obj_globals.h"
 inline void Copy(Vec3WA &o, const Vec3A &r)
 {
     o.x = r.x;
@@ -22,10 +23,6 @@ inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
 inline float Len(const Vec3WA &v)
 {
     return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
-}
-
-extern "C" {
-extern FieldObjList *g_FieldObjLists[4];
 }
 
 FieldObj *FieldObj_FindNearest(Vec3WA *pos, int mask, int excl, float *dist)

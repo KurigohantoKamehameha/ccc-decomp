@@ -2,6 +2,8 @@
 #include "game/item_funcs.h"
 #include "game/item_param_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/equip_globals.h"
+#include "game/item_param.h"
 
 extern "C" {
 typedef struct Item
@@ -9,12 +11,6 @@ typedef struct Item
     int flags, count;
 } Item;
 
-typedef struct Equip
-{
-    int count;
-} Equip;
-
-extern Equip *g_EquipTable;
 extern const int g_CarryOverItems[48];
 
 void Inventory_CarryOver(Item *dst, const Item *src)

@@ -1,7 +1,6 @@
 #include "game/title_screen.h"
 #include "game/title_funcs.h"
-
-extern "C" Title *g_Title;
+#include "game/title_globals.h"
 
 int Title_IsDone(void)
 {

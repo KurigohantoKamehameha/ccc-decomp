@@ -7,6 +7,7 @@
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/if_model_globals.h"
 
 extern "C" {
 typedef struct MobHead {
@@ -15,7 +16,6 @@ typedef struct MobHead {
     int *f1C;
 } MobHead;
 
-extern char *g_IfModelNames[1];
 extern const char s_interface_ifmodel_s_txb[1], s_interface_ifmodel_s_dat[1], s_interface_ifmodel_s_mob[1];
 
 static __inline int G58(IfModel **p)

@@ -1,5 +1,6 @@
 #include "game/psp_funcs.h"
 #include "game/screen_fx_funcs.h"
+#include "game/screen_fx_globals.h"
 
 extern "C" {
 struct Vert {
@@ -7,14 +8,13 @@ struct Vert {
     short x, y, z;
 };
 
-extern void *g_GuPixelFormat;
 void *sceGeEdramGetAddr(void);
 }
 
 void ScreenFx_BlurInto(void *dst, int stride, int src, int sw, int ox, int oy)
 {
     sceGuTexImage(0, sw, sw, sw, (char *)sceGeEdramGetAddr() + src);
-    sceGuDrawBufferList(g_GuPixelFormat, (int *)dst, stride);
+    sceGuDrawBufferList((void *)g_GuPixelFormat, (int *)dst, stride);
     sceGuScissor(0, 0, stride * 480 / 512, stride * 272 / 512);
     int step = 8;
     int sh = sw * 272 / 512;

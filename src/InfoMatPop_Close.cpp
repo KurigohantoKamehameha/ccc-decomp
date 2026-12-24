@@ -1,7 +1,6 @@
 #include "game/info_mat_pop.h"
 #include "game/info_mat_pop_funcs.h"
-
-extern "C" InfoMatPop *g_InfoMatPop;
+#include "game/info_mat_pop_globals.h"
 
 void InfoMatPop_Close(void)
 {

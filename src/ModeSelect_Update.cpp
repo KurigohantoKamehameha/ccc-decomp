@@ -13,6 +13,7 @@ extern "C" {
 #include "game/layout_funcs.h"
 #include "game/menu_indicator_funcs.h"
 #include "game/mode_select_funcs.h"
+#include "game/sound_globals.h"
 
 struct Ind : Layout {
     void Tint(LayoutColor c);
@@ -30,7 +31,6 @@ struct ModeSelect {
     int state, difficulty;
 };
 
-extern void *g_Sound;
 extern const char s_shar_csr[1], s_shar_32x32[1];
 }
 

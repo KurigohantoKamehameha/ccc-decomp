@@ -1,12 +1,12 @@
 #include "game/psp_funcs.h"
 #include "game/screen_fx_funcs.h"
+#include "game/screen_fx_globals.h"
 
 extern "C" {
 struct Vtx {
     short u, v, x, y, z;
 };
 
-extern int g_GuPixelFormat;
 char *sceGeEdramGetAddr(void);
 
 inline int Min(int a, int b)

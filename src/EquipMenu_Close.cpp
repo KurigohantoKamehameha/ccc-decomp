@@ -1,7 +1,6 @@
 #include "game/equip_menu.h"
 #include "game/equip_menu_funcs.h"
-
-extern "C" EquipMenu *g_EquipMenu;
+#include "game/equip_menu_globals.h"
 
 void EquipMenu_Close(void)
 {

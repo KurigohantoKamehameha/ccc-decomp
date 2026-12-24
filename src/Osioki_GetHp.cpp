@@ -1,6 +1,5 @@
 #include "game/osioki_funcs.h"
-
-extern "C" int g_OsiokiHp;
+#include "game/osioki_globals.h"
 
 int Osioki_GetHp(void)
 {

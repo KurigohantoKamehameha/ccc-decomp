@@ -1,7 +1,7 @@
 #include "game/event_ui_funcs.h"
+#include "game/text_globals.h"
 
 extern "C" {
-extern float g_DefaultTextSize;
 extern int g_EventUITextSize;
 
 void EventUI_StaticInit(void)

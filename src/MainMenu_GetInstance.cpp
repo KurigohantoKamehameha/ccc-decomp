@@ -1,8 +1,7 @@
 #include "game/main_menu_funcs.h"
-
-extern "C" char g_MainMenu[];
+#include "game/main_menu_globals.h"
 
 void *MainMenu_GetInstance(void)
 {
-    return g_MainMenu;
+    return ((char *)&g_MainMenu);
 }

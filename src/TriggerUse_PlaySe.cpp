@@ -1,8 +1,7 @@
 #include "game/trigger_use.h"
 #include "game/sound_funcs.h"
 #include "game/trigger_use_funcs.h"
-
-extern "C" int g_Sound;
+#include "game/sound_globals.h"
 
 void TriggerUse_PlaySe(TriggerUse *triggerUse)
 {

@@ -3,6 +3,7 @@
 #include "game/lz_funcs.h"
 #include "game/obj_file_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/pak_globals.h"
 
 extern "C" {
 typedef struct Ent {
@@ -10,9 +11,6 @@ typedef struct Ent {
     int data;
     int length;
 } Ent;
-
-extern char D_089BE718[];
-extern char D_089BE710[];
 
 int Pak_Open(const char *name, unsigned int flags, int mode, int a, int b)
 {

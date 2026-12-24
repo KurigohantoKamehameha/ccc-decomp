@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/equip_menu_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
 typedef struct P {
@@ -9,7 +10,6 @@ typedef struct P {
 
 extern P g_EquipText;
 extern char g_EquipGlobalDtorNode[1];
-extern Vec2 g_LayoutTextScale;
 extern Vec2 g_EquipDetailTextSize;
 void __record_needed_destruction(void *);
 

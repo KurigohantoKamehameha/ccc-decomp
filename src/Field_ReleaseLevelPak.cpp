@@ -1,9 +1,9 @@
 #include "game/field_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/field_globals.h"
 
 extern "C" char D_08A1FBF0[1];
-extern "C" char D_08B6CA30[1];
 
 void Field_ReleaseLevelPak(void)
 {

@@ -15,6 +15,9 @@
 #include "game/se_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
+#include "game/equip_menu_globals.h"
+#include "game/layout_globals.h"
+#include "game/surface_globals.h"
 
 inline unsigned int Rgba(int r, int g, int b, int a)
 {
@@ -93,10 +96,9 @@ struct Handler {
 };
 
 extern "C" {
-extern const char *D_08A29364, *g_EquipMenuEqpColonPart, *g_EquipFontParts[13];
+extern const char *g_EquipFontParts[13];
 extern const PartId D_089B51E4[13];
 extern int g_EquipMenuPartsReady;
-extern const unsigned int g_SurfaceHidden;
 extern const ScreenStateFunc Equip_Unload_method;
 }
 

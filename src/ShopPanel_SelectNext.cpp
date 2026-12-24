@@ -1,5 +1,6 @@
 #include "game/layout.h"
 #include "game/shop_panel_funcs.h"
+#include "game/shop_panel_globals.h"
 
 extern "C" {
 struct S {
@@ -11,7 +12,7 @@ struct S {
     } sub;
 };
 
-extern const char *g_ShopBgParts[3], *g_ShopMenuFontParts[3], *g_ShopPanelParts[3];
+extern const char *g_ShopBgParts[3], *g_ShopMenuFontParts[3];
 void Layout_ResetParts(Layout *);
 int Layout_FindPart(Layout *, const char *);
 void Layout_BindSwapX(Layout *, int, int);

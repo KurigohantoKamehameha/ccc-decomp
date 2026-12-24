@@ -7,13 +7,12 @@
 #include "game/heap_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/obj_file_funcs.h"
+#include "game/file_task_globals.h"
 
 extern "C" {
 int func_0897C300(int, int *);
 void func_0897C1E8(int);
 void func_0896E640(void);
-extern DListNode g_FileTaskList;
-extern int g_FileTaskPool, g_FileTaskLoader;
 extern const long long D_089BE708;
 extern const char D_089BE720[1];
 

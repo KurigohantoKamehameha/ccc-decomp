@@ -5,9 +5,9 @@
 #include "game/save_dialog_task_funcs.h"
 #include "game/script_op_funcs.h"
 #include "game/system_dialog_funcs.h"
+#include "game/system_dialog_globals.h"
 
 extern "C" {
-extern SystemDialog *g_SystemDialog;
 
 int *ScriptOp_0D(Script *s)
 {

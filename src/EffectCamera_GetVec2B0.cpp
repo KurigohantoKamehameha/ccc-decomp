@@ -1,9 +1,9 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 #include "game/effect_camera_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
-extern GameCamera *g_Camera;
 
 Vec4 *EffectCamera_GetVec2B0(Vec4 *out)
 {

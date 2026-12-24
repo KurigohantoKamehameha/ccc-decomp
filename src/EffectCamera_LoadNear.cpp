@@ -1,13 +1,12 @@
 #include "game/game_camera.h"
 #include "game/effect_camera_funcs.h"
+#include "game/camera_globals.h"
 
 struct S2;
 
 struct S2 {
     float nearPlane;
 };
-
-extern "C" GameCamera *g_Camera;
 
 float EffectCamera_LoadNear(float *p0)
 {

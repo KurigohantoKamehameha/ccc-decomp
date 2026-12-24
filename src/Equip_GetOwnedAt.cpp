@@ -1,14 +1,10 @@
 #include "game/save.h"
 #include "game/equip_funcs.h"
 #include "game/item_funcs.h"
+#include "game/equip_globals.h"
+#include "game/item_param.h"
 
 extern "C" {
-typedef struct Equip
-{
-    int count;
-} Equip;
-
-extern Equip *g_EquipTable;
 
 void *Equip_GetOwnedAt(int n, int *count)
 {

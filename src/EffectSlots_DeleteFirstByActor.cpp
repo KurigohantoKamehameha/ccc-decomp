@@ -3,8 +3,7 @@
 #include "game/actor_funcs.h"
 #include "game/effect_funcs.h"
 #include "game/effect_slots_funcs.h"
-
-extern "C" EffectSlot g_EffectSlots[36];
+#include "game/effect_slots_globals.h"
 
 void EffectSlots_DeleteFirstByActor(char *name, int arg1)
 {

@@ -5,9 +5,9 @@
 #include "game/dungeon_damage_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
-extern struct GameCamera *g_Camera;
 
 int DungeonDamage_Add(DungeonDamage *dungeonDamage, void *p1, int p2, int p3, int p4, int p5, int arg6, int arg7)
 {

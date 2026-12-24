@@ -1,9 +1,9 @@
 #include "game/gfx_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/gfx_globals.h"
 
 extern "C" {
-extern float g_ScreenWidth, D_08A2972C, g_ScreenAspect, D_08A29734, g_FarPlane;
-extern float g_ProjectionMatrix[16];
+extern float g_ScreenWidth, D_08A2972C, g_ScreenAspect;
 
 void Gfx_SetPerspective(float fov, float width, float height, float znear, float zfar)
 {

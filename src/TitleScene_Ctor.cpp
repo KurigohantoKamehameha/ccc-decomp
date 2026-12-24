@@ -1,10 +1,10 @@
 #include "game/title_scene_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_RootTask;
 extern int TitleScene_vtable;
 
 void *TitleScene_Ctor(TitleScene *titleScene)

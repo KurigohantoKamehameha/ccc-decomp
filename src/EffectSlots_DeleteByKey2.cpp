@@ -2,8 +2,7 @@
 #include "game/effect.h"
 #include "game/effect_funcs.h"
 #include "game/effect_slots_funcs.h"
-
-extern "C" EffectSlot g_EffectSlots[1];
+#include "game/effect_slots_globals.h"
 
 void EffectSlots_DeleteByKey2(int key)
 {

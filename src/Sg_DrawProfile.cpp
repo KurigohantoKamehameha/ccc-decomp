@@ -6,6 +6,8 @@
 #include "game/sg_funcs.h"
 #include "game/selection_parts.h"
 #include "game/text_funcs.h"
+#include "game/layout_globals.h"
+#include "game/text_globals.h"
 
 extern "C" {
 struct Info {
@@ -62,9 +64,8 @@ extern const char s_select[1], D_089B9BF4[1], s_font_00_7[1], s_font_01_2[1];
 extern const ScreenStateFunc Sg_UpdateOpen_method;
 extern const ScreenStateFunc Sg_UpdateMain_method;
 extern const ScreenStateFunc Sg_UpdateClose_method;
-extern const char *g_SgSelect00Part, *g_SgCursol00Part, *g_SgFont00Part, *g_LayoutHidden, *g_SgFrameParts[9],
+extern const char *g_SgSelect00Part, *g_SgCursol00Part, *g_SgFont00Part, *g_SgFrameParts[9],
     *g_SgProfileParts[10], *g_SgProfileFontParts[11], *g_SgProfileUnderParts[11], *g_SgProfileTitleParts[11];
-extern float g_DefaultTextSize;
 extern int D_08A2E070, D_08A2E074;
 extern Pos2W D_08A2E080, D_08A2E090;
 void Layout_GetPartPos(void *, int, Pos2W *);
@@ -190,13 +191,13 @@ void Sg_DrawProfile(SgView *screen)
     }
     for (unsigned int i = 0; i < 10; i++)
         Layout_ShowPartNamed(&screen->l3, g_SgProfileParts[i], 1);
-    Layout_ClearFlags(&screen->l4, g_LayoutHidden);
+    Layout_ClearFlags(&screen->l4, (const char *)g_LayoutHidden);
     if (screen->mode == 1) {
         LayoutColor c = Layout_GetPartColorNamed(&screen->l1, g_SgProfileFontParts[0]);
         if (c.rgba[3] && !cur.b) {
             for (unsigned int i = 0; i < 10; i++)
                 Layout_ShowPartNamed(&screen->l3, g_SgProfileParts[i], 0);
-            Layout_SetFlags(&screen->l4, g_LayoutHidden);
+            Layout_SetFlags(&screen->l4, (const char *)g_LayoutHidden);
         }
         for (unsigned int i = 0; i < 11; i++) {
             Pos2W r;

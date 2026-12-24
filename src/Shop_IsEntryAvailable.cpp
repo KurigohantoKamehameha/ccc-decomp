@@ -1,6 +1,7 @@
 #include "game/flag_funcs.h"
 #include "game/shop_funcs.h"
 #include "game/var_funcs.h"
+#include "game/shop_globals.h"
 
 extern "C" {
 struct E {
@@ -8,19 +9,12 @@ struct E {
     short no[2], yes[2], var, value;
 };
 
-struct L {
-    char p[0xC];
-    E *list;
-    int count;
-};
-
-extern L g_ShopFiles;
 }
 
 int Shop_IsEntryAvailable(void *self, int index)
 {
-    int count = g_ShopFiles.count;
-    E *e = g_ShopFiles.list;
+    int count = g_ShopFiles.stockCount;
+    E *e = (E *)g_ShopFiles.stock;
     if (index < 0 || index >= count)
         return 0;
     E *p = &e[index];

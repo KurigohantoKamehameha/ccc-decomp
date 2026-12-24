@@ -1,8 +1,8 @@
 #include "game/if_model_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/if_model_globals.h"
 
 struct T;
-extern "C" struct T *g_IfModel;
 
 void IfModel_Open(int a, int b, int c)
 {

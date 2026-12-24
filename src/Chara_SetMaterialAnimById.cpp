@@ -3,6 +3,7 @@
 #include "game/chara_funcs.h"
 #include "game/material_anim_funcs.h"
 #include "game/model_funcs.h"
+#include "game/chara_anim_paks_globals.h"
 
 extern "C" {
 typedef struct MaterialAnimRequest
@@ -11,7 +12,6 @@ typedef struct MaterialAnimRequest
     int id;
 } MaterialAnimRequest;
 
-extern unsigned int D_089BE5A8;
 extern MaterialAnim *CharaAnimPaks_Find(CharaAnimPaks *, int);
 
 void Chara_SetMaterialAnimById(Actor *owner, Model *model, void *request)
@@ -25,7 +25,7 @@ void Chara_SetMaterialAnimById(Actor *owner, Model *model, void *request)
     anim = CharaAnimPaks_Find(&owner->animPaks, ((MaterialAnimRequest *)request)->id);
     if (anim) {
         loop = model->loop != 0;
-        mask = D_089BE5A8;
+        mask = (unsigned int)D_089BE5A8;
         if (loop & 0xFF)
             MaterialAnim_ClearFlag(anim, mask);
         else

@@ -1,7 +1,6 @@
 #include "game/game_camera.h"
 #include "game/effect_camera_funcs.h"
-
-extern "C" GameCamera *g_Camera;
+#include "game/camera_globals.h"
 
 float EffectCamera_GetNear(void)
 {

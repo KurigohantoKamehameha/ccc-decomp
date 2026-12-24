@@ -1,6 +1,7 @@
 #include "game/task_funcs.h"
 #include "game/trail_task_funcs.h"
 #include "game/trail_strip_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
 struct O {
@@ -13,7 +14,6 @@ struct O {
 };
 
 extern char TrailTask_vtable[1];
-extern void *g_RootTask;
 
 void *TrailTask_Ctor(void *o, Vec3WA *src, int c, int d, float f)
 {

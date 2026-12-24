@@ -1,7 +1,6 @@
 #include "game/sound.h"
 #include "game/sound_funcs.h"
-
-extern "C" char *g_SoundBankFiles[0xF1];
+#include "game/sound_bank_globals.h"
 
 template <class T> struct R {
     T *p;

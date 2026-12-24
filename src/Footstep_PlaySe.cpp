@@ -4,10 +4,7 @@
 #include "game/bg_field_funcs.h"
 #include "game/footstep_funcs.h"
 #include "game/sound_funcs.h"
-
-extern "C" {
-extern void *g_Sound;
-}
+#include "game/sound_globals.h"
 
 void Footstep_PlaySe(void *self, int k, int mask, const Vec3WA *pos)
 {

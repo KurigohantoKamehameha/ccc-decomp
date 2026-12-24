@@ -1,8 +1,7 @@
 #include "game/screen_state.h"
 #include "game/my_room.h"
 #include "game/my_room_funcs.h"
-
-extern "C" const ScreenStateFunc D_089BCDB8;
+#include "game/my_room_globals.h"
 
 void MyRoom_StartOpen(MyRoom *myRoom)
 {

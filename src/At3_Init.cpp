@@ -1,11 +1,9 @@
 #include "game/at3_funcs.h"
 #include "game/heap_funcs.h"
+#include "game/at3_globals.h"
 
 extern "C" {
 extern const char D_089BE830[1];
-extern void *g_At3StreamBuffers[2], *g_At3OutputBuffers[2];
-extern int g_At3Volumes[2], g_At3Positions[2], g_At3States[2];
-extern char g_At3Playing[2], g_At3Stopping[2];
 }
 
 inline void *New(unsigned size, int align)

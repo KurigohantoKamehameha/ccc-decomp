@@ -1,7 +1,6 @@
 #include "game/mission.h"
 #include "game/mission_funcs.h"
-
-extern "C" Mission *g_Mission;
+#include "game/mission_globals.h"
 
 void Mission_Close(void)
 {

@@ -5,15 +5,11 @@
 #include "game/equip_menu_funcs.h"
 #include "game/main_menu_equip_page_funcs.h"
 #include "game/main_menu_funcs.h"
+#include "game/system_dialog_globals.h"
 
 extern "C" {
-struct G {
-    char p[0x48];
-    int f48;
-};
 
 extern const ScreenStateFunc MainMenu_UpdateMain_method;
-extern struct G *g_SystemDialog;
 void EquipMenu_Start(void);
 
 void MainMenu_UpdateEquip(MainMenu *menu)

@@ -1,6 +1,7 @@
 #include "game/key_anim.h"
 #include "game/emitter_rate_anim_funcs.h"
 #include "game/key_anim_funcs.h"
+#include "game/effect_globals.h"
 
 extern "C" {
 struct E {
@@ -13,8 +14,6 @@ struct E {
     char s[2];
     float nextInterval;
 };
-
-extern float g_EffectStep;
 
 void EmitterRateAnim_Update(RateKeyAnim *rateKeyAnim, int k)
 {

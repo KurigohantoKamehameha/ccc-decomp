@@ -4,6 +4,9 @@
 #include "game/libc_funcs.h"
 #include "game/chunk_funcs.h"
 #include "game/text_funcs.h"
+#include "game/layout_globals.h"
+#include "game/popup_dialog_globals.h"
+#include "game/text_globals.h"
 
 struct Point {
     float x;
@@ -69,9 +72,7 @@ struct PopupDialog {
 extern "C" {
 extern int g_GameState;
 extern const TexColorVertex g_DialogDimQuad[4];
-extern const float g_DefaultTextSize;
-extern Point g_LayoutTextScale;
-extern const char *g_PopupDialogSharCsr00Part, *g_PopupDialogFont00Part, *g_PopupDialogFont01Part,
+extern const char *g_PopupDialogFont00Part, *g_PopupDialogFont01Part,
     *g_PopupDialogFont02Part, *g_PopupDialogFont03Part, *g_PopupDialogFont04Part, *g_PopupDialogFont05Part,
     *g_PopupDialogFont03Part2, *g_PopupDialogFont04Part2, *g_PopupDialogFont05Part2;
 int Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
@@ -144,7 +145,7 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
             const char *t = popupDialog->messages[0];
             Point off;
             off.Set(-half, 0.0f);
-            Layout_DrawTextNamed(l, g_PopupDialogFont00Part, &g_LayoutTextScale, popupDialog->messages[0],
+            Layout_DrawTextNamed(l, g_PopupDialogFont00Part, (const Point *)&g_LayoutTextScale, popupDialog->messages[0],
                 &(pos = off + popupDialog->offset), 16, 3, -1, false);
             Point at(0.0f, 0.0f);
             LayoutColor c = Layout_GetPartColorNamed(l, g_PopupDialogFont00Part);
@@ -175,7 +176,7 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
             p1 += popupDialog->offset;
             Point sz(g_LayoutTextScale.x, p1.y - p0.y);
             Layout_DrawText(l, &p0, &sz, popupDialog->messages[0], c.word, 16, 3);
-            Layout_DrawText(l, &p1, &g_LayoutTextScale, popupDialog->messages[1], c.word, 16, 3);
+            Layout_DrawText(l, &p1, (const Point *)&g_LayoutTextScale, popupDialog->messages[1], c.word, 16, 3);
             if (popupDialog->icon1 != -1)
                 Gfx_DrawSprite(c.word, 0, 0, popupDialog->icon1, p0.x + 4.0f, p0.y - 1.0f, 1.0f, 1.0f, 0.0f,
                     popupDialog->layer, 15);
@@ -192,7 +193,7 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
             Point off;
             off.Set(-half, 0.0f);
             Two col;
-            Layout_DrawTextNamed(l, g_PopupDialogFont03Part, &g_LayoutTextScale, popupDialog->messages[0],
+            Layout_DrawTextNamed(l, g_PopupDialogFont03Part, (const Point *)&g_LayoutTextScale, popupDialog->messages[0],
                 &(pos = off + popupDialog->offset), 16, 3, -1, false);
             const char *ta = (const char *)Chunk_Find(popupDialog, 0);
             const char *tb = (const char *)Chunk_Find(popupDialog, 1);
@@ -207,11 +208,11 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
             int al = 3;
             off.X(-half);
             off.Y(0.0f);
-            Layout_DrawTextNamed(l, g_PopupDialogFont04Part, &g_LayoutTextScale, ta, &(pos = off + popupDialog->offset),
+            Layout_DrawTextNamed(l, g_PopupDialogFont04Part, (const Point *)&g_LayoutTextScale, ta, &(pos = off + popupDialog->offset),
                 16, al, col.a, true);
             off.X(-half);
             off.Y(0.0f);
-            Layout_DrawTextNamed(l, g_PopupDialogFont05Part, &g_LayoutTextScale, tb, &(pos = off + popupDialog->offset),
+            Layout_DrawTextNamed(l, g_PopupDialogFont05Part, (const Point *)&g_LayoutTextScale, tb, &(pos = off + popupDialog->offset),
                 16, al, col.b, true);
             break;
         }
@@ -235,7 +236,7 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
             Layout_DrawText(l, &p0, &sz, popupDialog->messages[0], c.word, 16, 3);
             p1.x -= h1;
             p1 += popupDialog->offset;
-            Layout_DrawText(l, &p1, &g_LayoutTextScale, popupDialog->messages[1], c.word, 16, 3);
+            Layout_DrawText(l, &p1, (const Point *)&g_LayoutTextScale, popupDialog->messages[1], c.word, 16, 3);
             Two col;
             const char *ta = (const char *)Chunk_Find(popupDialog, 0);
             const char *tb = (const char *)Chunk_Find(popupDialog, 1);
@@ -250,11 +251,11 @@ extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
             int al = 3;
             off.X(-half);
             off.Y(0.0f);
-            Layout_DrawTextNamed(l, g_PopupDialogFont04Part2, &g_LayoutTextScale, ta,
+            Layout_DrawTextNamed(l, g_PopupDialogFont04Part2, (const Point *)&g_LayoutTextScale, ta,
                 &(pos = off + popupDialog->offset), 16, al, col.a, true);
             off.X(-half);
             off.Y(0.0f);
-            Layout_DrawTextNamed(l, g_PopupDialogFont05Part2, &g_LayoutTextScale, tb,
+            Layout_DrawTextNamed(l, g_PopupDialogFont05Part2, (const Point *)&g_LayoutTextScale, tb,
                 &(pos = off + popupDialog->offset), 16, al, col.b, true);
             break;
         }

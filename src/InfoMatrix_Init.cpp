@@ -11,6 +11,7 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
 struct S1 {
@@ -21,7 +22,6 @@ struct S1 {
 int __vec_new(void *, int, int, int (*)(void *));
 int InfoMatrixState_Ctor(void *);
 extern const ScreenStateFunc InfoMatrix_LoadPack_method;
-extern int g_RootTask;
 extern int InfoMatrix_vtable;
 
 void *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int arg2)

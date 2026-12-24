@@ -1,9 +1,9 @@
 #include "game/script.h"
 #include "game/mem_funcs.h"
 #include "game/file_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
-extern char Script_Dtor[];
 void Script_Run(Script *);
 void __vec_delete(void *, int, int, void *, int, int);
 

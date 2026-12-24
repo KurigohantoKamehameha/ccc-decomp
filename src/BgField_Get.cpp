@@ -1,8 +1,7 @@
 #include "game/bg_field_funcs.h"
-
-extern "C" int g_BgField;
+#include "game/bg_field_globals.h"
 
 int BgField_Get(void)
 {
-    return g_BgField;
+    return (int)g_BgField;
 }

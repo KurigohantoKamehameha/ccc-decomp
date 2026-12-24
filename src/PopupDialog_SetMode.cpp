@@ -1,9 +1,9 @@
 #include "game/popup_dialog.h"
 #include "game/file_ref_funcs.h"
 #include "game/popup_dialog_funcs.h"
+#include "game/dialog_globals.h"
 
 extern "C" {
-extern int g_DialogText, g_DialogTextSize;
 
 void PopupDialog_SetMode(PopupDialog *menu, int mode)
 {
@@ -25,7 +25,7 @@ void PopupDialog_SetMode(PopupDialog *menu, int mode)
     case 5:
     case 6:
         menu->choice = menu->mode != 3;
-        FileRef_Set(menu, g_DialogText, g_DialogTextSize);
+        FileRef_Set(menu, (*(int *)g_DialogText), (*(int *)g_DialogTextSize));
         break;
     }
 }

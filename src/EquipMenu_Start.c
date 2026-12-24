@@ -1,6 +1,6 @@
 #include "game/equip_menu.h"
+#include "game/equip_menu_globals.h"
 
-extern struct EquipMenu *g_EquipMenu;
 void EquipMenu_SetParam(void *, EquipMenuParams *);
 
 void EquipMenu_Start(void)

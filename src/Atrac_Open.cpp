@@ -2,9 +2,8 @@
 #include "game/atrac_funcs.h"
 #include "game/file_funcs.h"
 #include "game/mem_file_funcs.h"
+#include "game/at3_globals.h"
 
-extern "C" void *g_At3StreamBuffers[];
-extern "C" int g_At3States[];
 extern "C" int func_0897AA14(int *);
 extern "C" int sceAtracSetDataAndGetID(void *, int);
 extern "C" int sceAtracGetLoopStatus(int, int *, unsigned int *);

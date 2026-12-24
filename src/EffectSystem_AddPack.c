@@ -1,5 +1,6 @@
+#include "game/effect_system_globals.h"
+
 int EffectPackPool_Contains(int p0);
-extern int g_EffectSystem;
 
 int EffectSystem_AddPack(int p0, int p1, int p2)
 {

@@ -8,6 +8,8 @@
 #include "game/poem_funcs.h"
 #include "game/se_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/layout_globals.h"
+#include "game/sound_globals.h"
 extern "C" {
 typedef struct Step {
     int motion;
@@ -20,9 +22,7 @@ typedef struct Seq {
     int delay;
 } Seq;
 
-extern int g_LayoutHidden;
 extern Seq D_089BD460[1];
-extern void *g_Sound;
 
 static inline void PlayVoice(int id)
 {

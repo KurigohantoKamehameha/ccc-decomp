@@ -3,6 +3,7 @@
 #include "game/item_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/day_result_funcs.h"
+#include "game/day_result_globals.h"
 
 union Color {
     int v;
@@ -11,7 +12,6 @@ union Color {
 
 extern "C" {
 extern const char *D_08A294B4[2];
-extern const char *D_08A294BC;
 extern const char D_089BC64C[], D_089BC65C[], D_089BC66C[], D_089BC67C[];
 Color Mob_GetPartColor(void *, int);
 void Mob_SetPartColor(void *, int, int);
@@ -106,7 +106,7 @@ void DayResult_Update(DayResult *dayResult)
         }
     }
     if (DayResult_GetCharaFaces(dayResult, 0, 0)) {
-        int p = Mob_FindPart((MobLayout *)(((Mob *)dayResult->mob)->layout), D_08A294BC);
+        int p = Mob_FindPart((MobLayout *)(((Mob *)dayResult->mob)->layout), (*(const char * *)D_08A294BC));
         if (p != -1) {
             Color c;
             c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);

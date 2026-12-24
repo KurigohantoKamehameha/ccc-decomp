@@ -1,5 +1,6 @@
 #include "game/dungeon_hud.h"
 #include "game/dungeon_hud_funcs.h"
+#include "game/dungeon_hud_globals.h"
 
 struct S2;
 struct S3;
@@ -19,8 +20,6 @@ struct S4 {
     char pad0[0x14A0];
     int mapPartFlags;
 };
-
-extern "C" DungeonHud *g_DungeonHud;
 
 void DungeonHud_ShowMap(void)
 {

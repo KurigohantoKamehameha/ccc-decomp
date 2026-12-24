@@ -7,6 +7,7 @@
 #include "game/sound_funcs.h"
 #include "game/task_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/sound_globals.h"
 
 typedef struct Pad {
     char pad00[0x54];
@@ -14,7 +15,6 @@ typedef struct Pad {
 } Pad;
 
 extern "C" {
-extern void *g_Sound;
 extern Pad g_Pad;
 }
 

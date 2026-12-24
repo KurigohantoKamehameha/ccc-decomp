@@ -1,4 +1,5 @@
 #include "game/battle_funcs.h"
+#include "game/player_globals.h"
 
 extern "C" {
 struct P {
@@ -16,7 +17,6 @@ struct O {
     struct Sub units;
 };
 
-extern unsigned char g_PlayerHouguStarted;
 int Chara_GetSkill(int, int, int, void *);
 
 unsigned char Battle_PlayerCanUseHougu(void *oArg)

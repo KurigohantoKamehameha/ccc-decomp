@@ -1,6 +1,5 @@
 #include "game/hunting_get_funcs.h"
-
-extern "C" int g_HuntingGet;
+#include "game/hunting_get_globals.h"
 
 int HuntingGet_IsOpen(void)
 {

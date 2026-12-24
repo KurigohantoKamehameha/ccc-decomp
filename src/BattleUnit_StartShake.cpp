@@ -1,9 +1,9 @@
 #include "game/battle_funcs.h"
 #include "game/battle_unit_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
 struct O;
-extern void *g_Camera;
 void GameCamera_StartShake(void *, int, int, float, float);
 
 int BattleUnit_StartShake(BattleUnit *unit, int mode, int duration, int cond, float c, float d)

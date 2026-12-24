@@ -8,8 +8,8 @@
 #include "game/actor_funcs.h"
 #include "game/dungeon_hud_funcs.h"
 #include "game/bg_field_funcs.h"
+#include "game/dungeon_hud_globals.h"
 extern "C" {
-extern struct DungeonHud *g_DungeonHud;
 void GfxCmd_PushScissor(float x, float y, struct Rect *r, int a, int b);
 void Minimap_Draw(void *map, void *marks, float x, float y, struct Vec3A *c, int field, float scale, int radius,
     int alpha, int pri, int mode);

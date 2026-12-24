@@ -5,6 +5,7 @@
 #include "game/sg_dir_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 extern const ScreenStateFunc SgDir_UpdateOpen_method;
@@ -12,7 +13,6 @@ extern const ScreenStateFunc SgDir_Unload_method;
 extern char s_interface_sg_dir_sg_dir_all_dat[1];
 extern char s_interface_sg_dir_sg_dir_mot_mob[1];
 extern char s_interface_sg_dir_sg_dir_txb[1];
-extern int g_Sound;
 
 extern int g_SgDirText[2];
 

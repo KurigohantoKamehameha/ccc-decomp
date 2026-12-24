@@ -1,6 +1,5 @@
 #include "game/status_menu_funcs.h"
-
-extern "C" int g_StatusMenu;
+#include "game/status_menu_globals.h"
 
 void StatusMenu_Start(void)
 {

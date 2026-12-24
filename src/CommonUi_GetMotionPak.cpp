@@ -1,6 +1,5 @@
 #include "game/common_ui_funcs.h"
-
-extern "C" int g_CommonMotionPaks[1];
+#include "game/common_ui_globals.h"
 
 int CommonUi_GetMotionPak(int i)
 {

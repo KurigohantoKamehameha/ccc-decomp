@@ -1,6 +1,5 @@
 #include "game/effect_system_funcs.h"
-
-extern "C" int g_EffectSystem;
+#include "game/effect_system_globals.h"
 
 int EffectSystem_IsOpen(void)
 {

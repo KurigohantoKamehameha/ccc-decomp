@@ -2,6 +2,7 @@
 #include "game/particle_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/effect_globals.h"
 
 extern "C" {
 typedef struct Quad0 {
@@ -17,7 +18,6 @@ typedef struct Src {
     unsigned char c[4];
 } Src;
 
-extern unsigned int g_EffectColor;
 extern Quad0 D_08A1F7C8;
 extern Quad1 D_08A1F7F8;
 void sceGuColor(void);

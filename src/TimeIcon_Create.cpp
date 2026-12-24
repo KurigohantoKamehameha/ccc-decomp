@@ -1,7 +1,7 @@
 #include "game/time_icon.h"
 #include "game/mem_funcs.h"
 #include "game/time_icon_funcs.h"
-extern "C" struct TimeIcon *g_TimeIcon;
+#include "game/time_icon_globals.h"
 
 bool TimeIcon_Create(void)
 {

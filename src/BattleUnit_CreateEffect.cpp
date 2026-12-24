@@ -7,8 +7,7 @@ extern "C" {
 #include "game/effect_bone_funcs.h"
 #include "game/effect_funcs.h"
 #include "game/effect_system_funcs.h"
-
-extern unsigned short g_EffectCallbackAfterFlag;
+#include "game/effect_globals.h"
 
 void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, int mode, int flags)
 {

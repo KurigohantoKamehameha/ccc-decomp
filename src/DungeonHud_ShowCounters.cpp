@@ -1,7 +1,6 @@
 #include "game/dungeon_hud.h"
 #include "game/dungeon_hud_funcs.h"
-
-extern "C" DungeonHud *g_DungeonHud;
+#include "game/dungeon_hud_globals.h"
 
 void DungeonHud_ShowCounters(void)
 {

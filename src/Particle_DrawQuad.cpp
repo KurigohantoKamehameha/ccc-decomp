@@ -5,10 +5,10 @@
 #include "game/key_anim_funcs.h"
 #include "game/particle_funcs.h"
 #include "game/particle_pool_funcs.h"
+#include "game/effect_globals.h"
+#include "game/effect_render_globals.h"
 
 extern "C" {
-extern unsigned char g_EffectTexCount;
-extern int D_08AF08B0;
 
 void Particle_DrawQuad(Particle *p0, Emitter *p1, void *p2)
 {

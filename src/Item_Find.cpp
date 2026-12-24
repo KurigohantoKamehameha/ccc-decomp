@@ -1,7 +1,6 @@
 #include "game/item_param.h"
 #include "game/item_funcs.h"
-
-extern "C" ItemTable *g_ItemTable;
+#include "game/item_globals.h"
 
 ItemParam *Item_Find(int a, int b)
 {

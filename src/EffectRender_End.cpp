@@ -1,10 +1,10 @@
 #include "game/effect_camera_funcs.h"
 #include "game/effect_render_funcs.h"
 #include "game/psp_funcs.h"
+#include "game/effect_globals.h"
+#include "game/effect_system_globals.h"
 
 extern "C" {
-extern int g_EffectSavedGuState;
-extern int g_EffectSystem;
 
 void EffectRender_End(void)
 {

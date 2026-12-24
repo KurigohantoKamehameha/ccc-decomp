@@ -2,6 +2,7 @@ extern "C" {
 #include "game/surface_setup.h"
 #include "game/logo_funcs.h"
 #include "game/surface_funcs.h"
+#include "game/logo_globals.h"
 
 struct Timing {
     int wait;
@@ -22,7 +23,6 @@ struct Slideshow {
 };
 
 extern const Timing g_LogoFrames[5];
-extern const int g_LogoImages[5];
 
 void Logo_UpdateTask(Slideshow *show)
 {

@@ -1,7 +1,6 @@
 #include "game/layout_funcs.h"
 #include "game/mob_funcs.h"
-
-extern "C" unsigned int D_08A2933C;
+#include "game/layout_globals.h"
 
 extern "C" void Layout_ClearFlags(Layout *layout, unsigned int flags)
 {

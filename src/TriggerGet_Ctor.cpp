@@ -1,11 +1,11 @@
 #include "game/task_funcs.h"
 #include "game/trigger_get_funcs.h"
+#include "game/task_globals.h"
+#include "game/trigger_get_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_TriggerGet;
-extern int g_RootTask;
 extern int TriggerGet_vtable;
 
 void *TriggerGet_Ctor(void *arg0)
@@ -15,7 +15,7 @@ void *TriggerGet_Ctor(void *arg0)
     (*(int *)((char *)arg0 + 0x48)) = 0;
     Task_AddChild((Task *)g_RootTask, (Task *)arg0);
     TriggerGet_RequestPack((TriggerGet *)arg0);
-    g_TriggerGet = arg0;
+    g_TriggerGet = (TriggerGet *)arg0;
     return arg0;
 }
 

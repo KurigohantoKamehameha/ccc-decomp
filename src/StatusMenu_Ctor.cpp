@@ -6,12 +6,12 @@
 #include "game/status_menu_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
 struct List;
 extern char StatusMenu_vtable[1];
 extern const ScreenStateFunc StatusMenu_LoadPack_method;
-extern void *g_RootTask;
 void *__vec_new(void *, int, int, void *(*)(void *));
 void *StatusMenuState_Ctor(void *);
 

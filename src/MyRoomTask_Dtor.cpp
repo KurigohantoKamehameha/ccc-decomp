@@ -5,13 +5,12 @@
 #include "game/my_room_state_funcs.h"
 #include "game/my_room_task_funcs.h"
 #include "game/task_funcs.h"
+#include "game/my_room_task_globals.h"
 
 struct T {
     char p0[0x44];
     void *vtable;
 };
-
-extern "C" char D_08A2CEF0[1];
 
 void MyRoomTask_Dtor(void *t, int f)
 {

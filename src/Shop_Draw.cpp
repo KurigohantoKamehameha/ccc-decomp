@@ -9,6 +9,7 @@
 #include "game/libc_funcs.h"
 #include "game/menu_indicator_funcs.h"
 #include "game/popup_dialog_funcs.h"
+#include "game/layout_globals.h"
 
 struct SurfB {
     char p[0x44];
@@ -55,7 +56,6 @@ struct S {
 
 extern "C" {
 extern const char *g_ShopMpNoPart;
-extern Size2 g_LayoutTextScale;
 extern char g_ShopNumberText[0x40];
 extern const char s_fmt_02d_3[1];
 void Layout_ShowPart(void *, int, int);
@@ -99,15 +99,15 @@ void Shop_Draw(void *shopArg)
                 pos.y = 0.0f;
                 Vec2A *pp = &pos;
                 Layout_GetPartPos(l, Layout_FindPart(l, g_ShopMpNoPart), pp);
-                pos.x -= g_LayoutTextScale.w * 0.5f;
-                pos.y += g_LayoutTextScale.h * 0.75f;
+                pos.x -= (*(Size2 *)&g_LayoutTextScale).w * 0.5f;
+                pos.y += (*(Size2 *)&g_LayoutTextScale).h * 0.75f;
                 Color c;
                 Color t(Layout_GetPartColorNamed(l, g_ShopMpNoPart));
                 c = t;
                 int v = t.V();
                 memset(g_ShopNumberText, 0, 0x40);
                 sprintf(g_ShopNumberText, s_fmt_02d_3, name);
-                Layout_DrawText(l, &pos, &g_LayoutTextScale, g_ShopNumberText, v, 16, 3);
+                Layout_DrawText(l, &pos, ((Size2 *)&g_LayoutTextScale), g_ShopNumberText, v, 16, 3);
             }
         }
     }

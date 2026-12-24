@@ -1,8 +1,7 @@
 #include "game/treasure_funcs.h"
-
-extern "C" int g_TreasureTable;
+#include "game/treasure_globals.h"
 
 int Treasure_GetTable(void)
 {
-    return g_TreasureTable;
+    return (int)g_TreasureTable;
 }

@@ -2,8 +2,8 @@
 #include "game/mob.h"
 #include "game/hunting_get_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 struct Snd;
-extern "C" Snd *g_Sound;
 
 static inline void Se(int id, char v = 0)
 {

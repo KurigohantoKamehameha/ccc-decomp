@@ -1,6 +1,6 @@
 #include "game/effect_screen_funcs.h"
+#include "game/frame_globals.h"
 
-extern "C" int g_FrameIndex;
 extern "C" char *sceGeEdramGetAddr(void);
 
 char *EffectScreen_GetDrawBuffer(void)

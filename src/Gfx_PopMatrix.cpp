@@ -1,9 +1,7 @@
 #include "game/vec.h"
 #include "game/gfx_funcs.h"
 #include "game/vfpu_funcs.h"
-
-extern "C" Mat4 g_MatrixStack[];
-extern "C" Mat4 *g_MatrixStackTop;
+#include "game/gfx_globals.h"
 
 void Gfx_PopMatrix(void)
 {

@@ -1,6 +1,6 @@
 #include "game/hunting_hud_funcs.h"
 #include "game/task_funcs.h"
-extern "C" int g_RootTask;
+#include "game/task_globals.h"
 
 void HuntingHud_Start(int p0)
 {

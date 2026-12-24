@@ -7,12 +7,12 @@
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dungeon_select_globals.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 extern char D_089BC8DC[1], D_089BC904[1], D_089BC92C[1], D_089BC954[1], D_089BC980[1];
-extern const ScreenStateFunc D_089BC788;
 extern const ScreenStateFunc DungeonSelect_UpdateIntro_method;
-extern void *g_Sound;
 
 void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect)
 {

@@ -1,6 +1,5 @@
 #include "game/at3_funcs.h"
-
-extern "C" int g_At3Volumes[];
+#include "game/at3_globals.h"
 
 template <class T> static inline void Clamp(T &v, const T &lo, const T &hi)
 {

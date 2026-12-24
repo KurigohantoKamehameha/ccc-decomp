@@ -1,9 +1,9 @@
 #include "game/value_anims.h"
 #include "game/key_anim_funcs.h"
 #include "game/speed_anim_funcs.h"
+#include "game/particle_globals.h"
 
 extern "C" {
-extern float g_ParticleStep;
 
 void SpeedAnim_Update(SpeedKeyAnim *speedKeyAnim, int k)
 {

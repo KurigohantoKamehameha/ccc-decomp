@@ -21,7 +21,7 @@ extern "C" {
 #include "game/battle_unit_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/render_queue_funcs.h"
-extern int *g_RenderQueue;
+#include "game/render_queue_globals.h"
 
 void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
 {

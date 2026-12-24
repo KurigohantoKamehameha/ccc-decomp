@@ -1,6 +1,7 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 #include "game/battle_hud_funcs.h"
+#include "game/battle_hud_globals.h"
 
 struct P {
     float x, y, z, w;
@@ -32,7 +33,6 @@ struct Color {
 };
 
 extern "C" {
-extern int g_ResultParts[1];
 void Layout_ReadPartPos3(Layout *, int, P *);
 int Layout_GetPartColor(Layout *, int);
 

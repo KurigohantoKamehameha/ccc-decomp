@@ -2,12 +2,12 @@
 #include "game/poem_task_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
+#include "game/poem_task_globals.h"
+#include "game/task_globals.h"
 
 extern "C" {
 extern const ScreenStateFunc D_089BD5D0;
-extern int g_RootTask;
 extern int PoemTask_vtable;
-extern int PoemTask_ifaceVtable;
 
 int PoemTask_Ctor(PoemTask *poemTask)
 {

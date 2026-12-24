@@ -24,6 +24,7 @@
 #include "game/model_funcs.h"
 #include "game/heap3_funcs.h"
 #include "game/chara_anim_paks_funcs.h"
+#include "game/chara_globals.h"
 
 struct Mat {
     Vec4A x, y, z, w;
@@ -39,7 +40,6 @@ extern "C" {
 extern Actor g_ActorMgr[4];
 extern char g_CharaNames[1][5];
 extern char *g_ArrayHeaderSize;
-extern char g_CommonModelA[1], g_CommonModelB[1];
 extern const char s_chr_s_0000_ex_dat[1];
 extern const char s_chr_s_0000_dat[1];
 extern const char s_chr_s_04d_1d_1d_psp_ex_Im[1];
@@ -328,10 +328,10 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         Actor_SelectAnkle(a, 0);
     switch (a->settings->baseModel) {
     case 0:
-        Model_SetBaseModel(&a->model, (Model *)g_CommonModelA);
+        Model_SetBaseModel(&a->model, (Model *)((char *)&g_CommonModelA));
         break;
     case 1:
-        Model_SetBaseModel(&a->model, (Model *)g_CommonModelB);
+        Model_SetBaseModel(&a->model, (Model *)((char *)&g_CommonModelB));
         break;
     }
     a->groundNormal.x = 0.0f;

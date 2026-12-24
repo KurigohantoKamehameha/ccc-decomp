@@ -1,7 +1,6 @@
 #include "game/effect_slot.h"
 #include "game/effect_slots_funcs.h"
-
-extern "C" EffectSlot g_EffectSlots[1];
+#include "game/effect_slots_globals.h"
 
 EffectSlot *EffectSlots_Find(Effect *k)
 {

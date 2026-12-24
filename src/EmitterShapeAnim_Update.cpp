@@ -1,9 +1,9 @@
 #include "game/key_anim.h"
 #include "game/emitter_shape_anim_funcs.h"
 #include "game/key_anim_funcs.h"
+#include "game/effect_globals.h"
 
 extern "C" {
-extern float g_EffectStep;
 
 void EmitterShapeAnim_Update(ShapeKeyAnim *shapeKeyAnim, int k)
 {

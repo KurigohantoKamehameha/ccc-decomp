@@ -1,7 +1,6 @@
 #include "game/reizyu.h"
 #include "game/reizyu_funcs.h"
-
-extern "C" Reizyu *g_Reizyu;
+#include "game/reizyu_globals.h"
 
 void Reizyu_Close(Reizyu *reizyu)
 {

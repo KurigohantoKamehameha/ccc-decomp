@@ -3,9 +3,9 @@
 #include "game/int_ring_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/sg_funcs.h"
+#include "game/sg_globals.h"
 
 extern "C" {
-extern const char *D_089B9518[9][2];
 
 void Sg_RefreshUnlockedList(Sg *screen)
 {

@@ -1,8 +1,8 @@
 #include "game/edram_funcs.h"
 #include "game/heap_funcs.h"
+#include "game/edram_globals.h"
 
 extern "C" {
-extern char g_EdramHeap[];
 
 int Edram_GetFreeSize(void)
 {

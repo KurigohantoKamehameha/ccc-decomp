@@ -10,6 +10,7 @@
 #include "game/portrait_funcs.h"
 #include "game/tex_pack_funcs.h"
 #include "game/uv_anim_pak_funcs.h"
+#include "game/chara_data_globals.h"
 
 struct Model {
     int id, group, flags, variant, costume;
@@ -20,14 +21,8 @@ struct Model {
     void *uvAnimPak, *texBank;
 };
 
-struct Link {
-    Model *obj;
-    Link *next;
-};
-
 extern "C" {
 extern char g_CharaNames[1][5];
-extern Link g_CharaDataList;
 extern const char s_chr_s_04d_1d_1d_psp_ex_Im_2[1];
 extern const char s_chr_s_04d_1d_1d_psp_Im_2[1];
 extern const char s_chr_s_04d_psp_Im_2[1];
@@ -65,8 +60,8 @@ void Chara_LoadModelFiles(Model *model, int flags, int unused, int motion, unsig
             Model_Load((unsigned int *)model->resource, (unsigned int)path, 0xA, 0);
         int id = model->group;
         if (id != -1) {
-            for (Link *n = g_CharaDataList.next; n != &g_CharaDataList; n = n->next) {
-                Model *m = n->obj;
+            for (DListNode *n = g_CharaDataList.next; n != &g_CharaDataList; n = n->next) {
+                Model *m = (Model *)n->data;
                 if (m != model && m->group == id) {
                     same = m;
                     break;

@@ -10,6 +10,7 @@
 #include "game/game_camera_funcs.h"
 #include "game/model_funcs.h"
 #include "game/vec3_funcs.h"
+#include "game/mat4_globals.h"
 
 struct BattleUnitView : BattleUnit {
     void Put(Vec3A *r) const
@@ -33,23 +34,15 @@ struct UnitList {
     BattleUnit *Get(int i) { return Pick((BattleUnitView **)list, i); }
 };
 
-struct IMat {
-    int m[16];
-};
-
 struct Rows {
     float m[12];
     float px, py, pz, pw;
 } __attribute__((aligned(16)));
 
 union Mat {
-    IMat i;
+    Mat4 i;
     Rows r;
 };
-
-extern "C" {
-extern IMat g_IdentityMatrix;
-}
 
 inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z)
 {

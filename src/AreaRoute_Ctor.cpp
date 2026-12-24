@@ -1,12 +1,12 @@
 #include "game/area_route.h"
 #include "game/area_route_funcs.h"
 #include "game/task_funcs.h"
+#include "game/area_route_globals.h"
+#include "game/task_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_AreaRoute;
-extern int g_RootTask;
 extern int AreaRoute_vtable;
 
 void *AreaRoute_Ctor(AreaRoute *route)

@@ -1,7 +1,6 @@
 #include "game/area_route_funcs.h"
 #include "game/mem_funcs.h"
-
-extern "C" int g_AreaRoute;
+#include "game/area_route_globals.h"
 
 void AreaRoute_Open(void)
 {

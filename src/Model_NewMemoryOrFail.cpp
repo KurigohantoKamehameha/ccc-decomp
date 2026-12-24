@@ -1,7 +1,6 @@
 #include "game/heap_funcs.h"
 #include "game/model_funcs.h"
-
-extern "C" char D_089BE520[];
+#include "game/model_globals.h"
 
 void *Model_NewMemoryOrFail(Model *model, unsigned int size)
 {

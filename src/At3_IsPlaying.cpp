@@ -1,6 +1,5 @@
 #include "game/at3_funcs.h"
-
-extern "C" unsigned char g_At3Playing[];
+#include "game/at3_globals.h"
 
 int At3_IsPlaying(int i)
 {

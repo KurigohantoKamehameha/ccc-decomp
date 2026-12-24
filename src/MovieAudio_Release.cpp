@@ -1,12 +1,12 @@
 #include "game/movie_audio.h"
 #include "game/heap_funcs.h"
 #include "game/movie_audio_funcs.h"
+#include "game/movie_audio_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 int sceKernelDeleteSema(int);
-extern void *g_MovieAudioOutput[2];
 
 int MovieAudio_Release(MovieAudio *movieAudio)
 {

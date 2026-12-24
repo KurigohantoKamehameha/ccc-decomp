@@ -1,11 +1,11 @@
 #include "game/effect_track.h"
 #include "game/effect_track_pool_funcs.h"
+#include "game/effect_track_pool_globals.h"
 
 typedef struct Item {
     int f[19];
 } Item;
 
-extern EffectTrackPool g_EffectTrackPool;
 #ifdef __cplusplus
 extern "C" {
 #endif

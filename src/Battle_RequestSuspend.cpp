@@ -1,7 +1,5 @@
 #include "game/battle_funcs.h"
-
-extern "C" unsigned char g_BattleSuspendRequested;
-extern "C" int g_BattleSuspended;
+#include "game/battle_globals.h"
 
 void Battle_RequestSuspend(void)
 {

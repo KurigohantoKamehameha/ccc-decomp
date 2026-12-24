@@ -11,8 +11,7 @@
 #include "game/field_scene_funcs.h"
 #include "game/script_task_funcs.h"
 #include "game/select_funcs.h"
-
-extern "C" FieldScene *g_FieldScene;
+#include "game/field_scene_globals.h"
 
 void FieldScene_Destroy(void)
 {

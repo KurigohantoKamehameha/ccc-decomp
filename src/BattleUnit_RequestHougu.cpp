@@ -5,9 +5,9 @@
 #include "game/load_screen_funcs.h"
 #include "game/pak_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern void *g_Sound;
 extern const char s_pack_btl_s_1d_hougu[1], s_pack_btl_s_hougu[1];
 int Chara_GetSlot(int);
 

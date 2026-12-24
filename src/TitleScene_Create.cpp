@@ -1,7 +1,7 @@
 #include "game/scenes.h"
 #include "game/mem_funcs.h"
 #include "game/title_scene_funcs.h"
-extern "C" struct TitleScene *g_TitleScene;
+#include "game/title_scene_globals.h"
 
 bool TitleScene_Create(void)
 {

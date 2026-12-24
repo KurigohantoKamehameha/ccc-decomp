@@ -1,7 +1,6 @@
 #include "game/battle_bgm_funcs.h"
 #include "game/file_funcs.h"
-
-extern "C" int g_BattleBgmTable;
+#include "game/battle_bgm_globals.h"
 
 void BattleBgm_FreeTable(void)
 {

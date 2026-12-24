@@ -7,6 +7,7 @@
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/poem_task_funcs.h"
+#include "game/poem_task_globals.h"
 
 extern "C" {
 struct P2 {
@@ -14,8 +15,6 @@ struct P2 {
 };
 extern struct P2 g_PoemPos;
 extern char D_089BD5F0[1], D_089BD60C[1], D_089BD628[1], D_089BD648[1];
-extern const ScreenStateFunc D_089BD5D8;
-extern const ScreenStateFunc D_089BD5C8;
 
 void Poem_LoadAssets2(PoemTask *poemTask)
 {

@@ -1,10 +1,10 @@
 #include "game/libc_funcs.h"
 #include "game/sound_bank_funcs.h"
+#include "game/sound_bank_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_SoundBankFiles;
 
 int SoundBank_FindByName(int arg0)
 {
@@ -12,7 +12,7 @@ int SoundBank_FindByName(int arg0)
     int var_s2;
 
     var_s2 = 0;
-    var_s1 = &g_SoundBankFiles;
+    var_s1 = (int *)&g_SoundBankFiles;
 loop_1:
     if (strcmp((const char *)*var_s1, (const char *)arg0) != 0) {
         var_s2 += 1;

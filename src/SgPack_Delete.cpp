@@ -1,6 +1,5 @@
 #include "game/sg_pack_funcs.h"
-
-extern "C" int g_SgPack;
+#include "game/sg_pack_globals.h"
 
 void SgPack_Delete(void)
 {

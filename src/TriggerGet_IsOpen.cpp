@@ -1,6 +1,5 @@
 #include "game/trigger_get_funcs.h"
-
-extern "C" int g_TriggerGet;
+#include "game/trigger_get_globals.h"
 
 int TriggerGet_IsOpen(void)
 {

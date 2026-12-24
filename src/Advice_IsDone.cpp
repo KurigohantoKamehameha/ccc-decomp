@@ -1,6 +1,5 @@
 #include "game/advice_funcs.h"
-
-extern "C" int g_Advice;
+#include "game/advice_globals.h"
 
 int Advice_IsDone(void)
 {

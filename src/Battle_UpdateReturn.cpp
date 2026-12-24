@@ -1,7 +1,7 @@
 #include "game/battle.h"
 #include "game/battle_funcs.h"
 #include "game/battle_unit_funcs.h"
-extern "C" int g_BattleReturnFrames;
+#include "game/battle_globals.h"
 
 struct TimerView {
     char pad[0x338];

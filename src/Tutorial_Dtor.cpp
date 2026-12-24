@@ -2,8 +2,8 @@
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
 #include "game/tutorial_funcs.h"
+#include "game/tutorial_globals.h"
 extern "C" char Tutorial_vtable[1];
-extern "C" void *g_Tutorial;
 
 void Tutorial_Dtor(Tutorial *tutorial, int f)
 {

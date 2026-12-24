@@ -1,11 +1,10 @@
 #include "game/asset_table_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/asset_table_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_AssetModels;
-extern int g_AssetCollisions;
 
 void AssetTable_Destroy(void)
 {

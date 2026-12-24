@@ -8,14 +8,14 @@
 #include "game/fade_rect_funcs.h"
 #include "game/pad_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/battle_hud_globals.h"
+#include "game/sound_globals.h"
 extern "C" {
 struct Arg {
     int v[7];
 };
 
-extern int g_Pad, g_ResultSe, g_ResultPhase;
-extern unsigned char g_ResultHasMoney;
-extern void *g_Sound;
+extern int g_Pad;
 
 void BattleHud_StartResult(BattleHud *hud, Arg arg)
 {

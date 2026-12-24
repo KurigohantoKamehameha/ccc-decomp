@@ -1,6 +1,5 @@
 #include "game/file_funcs.h"
-
-extern "C" void *D_08A29A08;
+#include "game/file_globals.h"
 
 void File_SetHeapPicker(void *f)
 {

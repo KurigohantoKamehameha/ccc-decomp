@@ -1,9 +1,9 @@
 #include "game/day_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/trigger_get_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern int g_Sound;
 
 void TriggerGet_PlaySe(TriggerGet *triggerGet)
 {

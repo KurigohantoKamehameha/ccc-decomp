@@ -3,7 +3,7 @@
 #include "game/file_task_funcs.h"
 #include "game/fixed_pool_funcs.h"
 #include "game/heap_funcs.h"
-extern "C" void *g_FileTaskPool;
+#include "game/file_task_globals.h"
 
 void FileTask_Remove(FileTask *fileTask)
 {

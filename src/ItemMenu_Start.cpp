@@ -1,13 +1,12 @@
 #include "game/item_menu.h"
 #include "game/item_menu_funcs.h"
+#include "game/item_menu_globals.h"
 
 extern "C" {
 struct P {
     int a[6];
     unsigned char on;
 };
-
-extern struct ItemMenu *g_ItemMenu;
 
 void ItemMenu_Start(void)
 {

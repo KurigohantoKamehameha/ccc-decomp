@@ -4,10 +4,10 @@
 #include "game/field_funcs.h"
 #include "game/game_camera_funcs.h"
 #include "game/task_funcs.h"
+#include "game/camera_globals.h"
+#include "game/task_globals.h"
 
 extern "C" {
-extern void *g_RootTask;
-extern void *g_Camera;
 
 void Battle_Init(Battle *battle, BattleParam *arg)
 {

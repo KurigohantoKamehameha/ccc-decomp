@@ -2,10 +2,7 @@
 #include "game/movie_audio_funcs.h"
 #include "game/movie_time_funcs.h"
 #include "game/movie_video_funcs.h"
-
-extern "C" {
-extern int g_MovieFrameTicks;
-}
+#include "game/movie_globals.h"
 
 inline int GetRange(int d)
 {

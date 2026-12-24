@@ -23,10 +23,10 @@
 #include "game/flag_funcs.h"
 #include "game/script_op_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/script_context_globals.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern ScriptContext g_ScriptContext;
-extern void *g_Sound;
 void BgField_CheckTraps(int a);
 void BgField_SetCurrentModelScroll(int a, float f);
 void BgField_PlayAllCurrentModels(unsigned char a);

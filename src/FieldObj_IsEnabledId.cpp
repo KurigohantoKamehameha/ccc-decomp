@@ -1,9 +1,9 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
 #include "game/field_obj_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
-extern FieldObjList *g_FieldObjLists[];
 
 int FieldObj_IsEnabledId(int id)
 {

@@ -4,9 +4,9 @@
 #include "game/scale_anim_funcs.h"
 #include "game/scale_keys_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/particle_globals.h"
 
 extern "C" {
-extern float g_ParticleStep;
 
 void ScaleAnim_Update(ScaleKeyAnim *scaleKeyAnim, int k)
 {

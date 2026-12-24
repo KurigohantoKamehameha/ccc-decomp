@@ -2,10 +2,10 @@
 #include "game/field_obj_list.h"
 #include "game/vec_ops.h"
 #include "game/field_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
 extern Actor g_ActorMgr[4];
-extern FieldObjList *g_FieldObjLists[4];
 int Sphere_GetOverlap(const Pos3W *, const Pos3W *, float, float, float *);
 
 void ActorMgr_CollideFieldObjs(void)

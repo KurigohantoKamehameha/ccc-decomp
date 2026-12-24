@@ -4,10 +4,10 @@
 #include "game/key_anim_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/random_funcs.h"
+#include "game/force_anim_globals.h"
+#include "game/particle_globals.h"
 
 extern "C" {
-extern float g_ParticleStep;
-extern float D_08A1F750;
 double func_089948A0(double, double);
 
 static inline float Lerp(float a, float b, float t)

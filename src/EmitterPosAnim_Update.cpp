@@ -1,9 +1,9 @@
 #include "game/key_anim.h"
 #include "game/emitter_pos_anim_funcs.h"
 #include "game/key_anim_funcs.h"
+#include "game/effect_globals.h"
 
 extern "C" {
-extern float g_EffectStep;
 
 void EmitterPosAnim_Update(PosKeyAnim *posKeyAnim, int k)
 {

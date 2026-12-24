@@ -2,9 +2,9 @@
 #include "game/install_notice_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
-extern void *g_RootTask;
 extern char InstallNotice_vtable[1];
 
 typedef struct O {

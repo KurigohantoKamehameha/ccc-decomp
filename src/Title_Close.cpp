@@ -12,13 +12,9 @@
 #include "game/layout_res_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
-extern "C" GameCamera *g_Camera;
-
-extern "C" Title *g_Title;
-extern "C" void *g_Sound;
-extern "C" int g_TitleEffectPack;
-extern "C" int g_TitleText;
-extern "C" int g_TitleTextSize;
+#include "game/camera_globals.h"
+#include "game/sound_globals.h"
+#include "game/title_globals.h"
 
 void Title_Close(void)
 {

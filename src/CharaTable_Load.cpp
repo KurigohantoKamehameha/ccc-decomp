@@ -1,9 +1,9 @@
 #include "game/chara_table_funcs.h"
 #include "game/file_funcs.h"
+#include "game/chara_globals.h"
 
 extern "C" {
 extern char s_cmn_chr_tbl_dat[1];
-extern int g_CharaNameCount;
 int memset(...);
 int strcpy(...);
 

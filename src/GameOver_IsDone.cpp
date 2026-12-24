@@ -1,7 +1,6 @@
 #include "game/game_over.h"
 #include "game/game_over_funcs.h"
-
-extern "C" GameOver *g_GameOverScreen;
+#include "game/game_over_globals.h"
 
 int GameOver_IsDone(void)
 {

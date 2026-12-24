@@ -2,9 +2,9 @@
 #include "game/effect_model_funcs.h"
 #include "game/heap_funcs.h"
 #include "game/motion_funcs.h"
+#include "game/effect_model_globals.h"
 
 extern "C" {
-extern const char D_08A1F760[1];
 struct Anim;
 }
 

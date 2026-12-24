@@ -3,12 +3,9 @@
 #include "game/event_funcs.h"
 #include "game/event_res_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/event_res_globals.h"
 
 extern "C" {
-extern char D_089BD724[1];
-extern char D_089BD738[1];
-extern char D_089BD74C[1];
-extern char D_089BD760[1];
 
 void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned char a4)
 {

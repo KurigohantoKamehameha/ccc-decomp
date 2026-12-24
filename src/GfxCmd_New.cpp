@@ -1,8 +1,5 @@
 #include "game/gfx_cmd_funcs.h"
-
-extern "C" int g_GfxCmdBufferUsed;
-extern "C" int g_GfxCmdBufferSize;
-extern "C" char *g_GfxCmdBuffer;
+#include "game/gfx_cmd_globals.h"
 
 void *GfxCmd_New(int size)
 {

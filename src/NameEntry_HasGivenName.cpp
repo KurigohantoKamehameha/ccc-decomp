@@ -1,8 +1,7 @@
 #include "game/name_entry.h"
 #include "game/libc_funcs.h"
 #include "game/name_entry_funcs.h"
-
-extern "C" char *g_NameEntryBlankName;
+#include "game/name_entry_globals.h"
 
 bool NameEntry_HasGivenName(NameEntry *entry)
 {

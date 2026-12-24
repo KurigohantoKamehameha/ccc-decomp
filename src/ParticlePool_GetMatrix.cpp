@@ -1,16 +1,7 @@
 #include "game/particle_pool_funcs.h"
+#include "game/particle_pool_globals.h"
 
 extern "C" {
-typedef struct S1 S1;
-struct S1;
-
-struct S1 {
-    char pad0[0x4];
-    int capacity;
-};
-
-extern S1 g_ParticlePool;
-extern int D_08AF08F8;
 
 inline int inline_fn(int arg0, int arg1, int arg2, int arg3)
 {

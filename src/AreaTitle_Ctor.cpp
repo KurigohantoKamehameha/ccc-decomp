@@ -3,11 +3,11 @@
 #include "game/libc_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_RootTask;
 extern int AreaTitle_vtable;
 
 void *AreaTitle_Ctor(void *arg0, int arg1)

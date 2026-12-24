@@ -1,9 +1,6 @@
 #include "game/battle_funcs.h"
 #include "game/battle_mem_funcs.h"
-
-extern "C" int g_BattleSuspended;
-extern "C" char g_BattleSuspendRequested;
-extern "C" char g_BattleResumeRequested;
+#include "game/battle_globals.h"
 
 void Battle_ReleaseMemory(void)
 {

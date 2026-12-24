@@ -8,6 +8,8 @@
 #include "game/se_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/selection_parts.h"
+#include "game/layout_globals.h"
+#include "game/text_globals.h"
 
 union Color {
     struct {
@@ -40,9 +42,8 @@ struct State {
 };
 
 extern "C" {
-extern int g_LayoutHidden, D_08A2D920, D_08A2D940;
+extern int D_08A2D920, D_08A2D940;
 extern Pos2 D_08A2D930, D_08A2D950;
-extern const float g_DefaultTextSize;
 extern const char *g_InfoMatrixDetailSharCsr01Part, *g_InfoMatrixDetailSharCsr02Part;
 extern const char s_mtx_b01[1];
 void InfoMatrix_SetPhase(State *, int);

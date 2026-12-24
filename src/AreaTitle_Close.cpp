@@ -1,7 +1,6 @@
 #include "game/area_title.h"
 #include "game/area_title_funcs.h"
-
-extern "C" AreaTitle *g_AreaTitle;
+#include "game/area_title_globals.h"
 
 void AreaTitle_Close(void)
 {

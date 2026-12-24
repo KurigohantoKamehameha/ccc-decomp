@@ -5,6 +5,7 @@
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/chara_globals.h"
 
 struct B {
     char pad[0x44];
@@ -22,7 +23,6 @@ struct C : B {
     } e[5];
 };
 
-extern "C" char g_CommonModelB[1], g_CommonModelA[1];
 extern "C" C *g_GameOverScreen;
 
 void GameOver_Unload(void)

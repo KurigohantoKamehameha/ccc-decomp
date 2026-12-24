@@ -7,14 +7,13 @@ extern "C" {
 #include "game/flag_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/vfpu_funcs.h"
-
-extern int g_Sound;
+#include "game/sound_globals.h"
 
 static inline void PlaySpawnSound(Vec3A &origin, const Vec3A *position)
 {
     if (position)
         origin = *position;
-    Sound_PlaySeAtPos(g_Sound, 63, &origin, 5.0f, 24.0f, 1.0f, 0.0f);
+    Sound_PlaySeAtPos((int)g_Sound, 63, &origin, 5.0f, 24.0f, 1.0f, 0.0f);
 }
 
 void Actor_UpdateRespawn(Actor *actor)

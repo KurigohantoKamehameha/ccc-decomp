@@ -3,10 +3,9 @@
 #include "game/chara_funcs.h"
 #include "game/player_funcs.h"
 #include "game/var_funcs.h"
+#include "game/player_globals.h"
 
 extern "C" {
-extern char g_SavedPlayerPos[1];
-extern float g_SavedPlayerYaw;
 
 void Player_LoadModel(int model)
 {
@@ -16,7 +15,7 @@ void Player_LoadModel(int model)
         Actor *actor = Chara_LoadModel(0, 0, id, -1, -1, 1, 0, save->servantLevel, 0, model, 1, 0, 0, 0, 0);
         if (actor) {
             Actor *other;
-            Actor_SetPosVec(actor, g_SavedPlayerPos);
+            Actor_SetPosVec(actor, ((char *)&g_SavedPlayerPos));
             Actor_SetRotY(actor, g_SavedPlayerYaw);
             other = Actor_FindByKind(1);
             if (other) {

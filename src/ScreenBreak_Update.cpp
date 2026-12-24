@@ -1,9 +1,9 @@
 #include "game/screen_break.h"
 #include "game/screen_break_funcs.h"
 #include "game/screen_fx_funcs.h"
+#include "game/screen_break_globals.h"
 
 extern "C" {
-extern ScreenBreak g_ScreenBreak;
 
 void ScreenBreak_Update(void)
 {

@@ -1,12 +1,12 @@
 #include "game/msg_dialog_task.h"
 #include "game/system_dialog_funcs.h"
+#include "game/system_dialog_globals.h"
 
 extern "C" {
 typedef struct MsgParam {
     int f0[0xA7];
 } MsgParam;
 
-extern void *g_SystemDialog;
 void MsgDialogTask_Start(MsgDialogTask *, MsgParam);
 
 void MsgDialogTask_Request(MsgDialogTask *obj, MsgParam p)

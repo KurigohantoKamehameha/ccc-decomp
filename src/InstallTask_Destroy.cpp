@@ -1,7 +1,6 @@
 #include "game/install_task.h"
 #include "game/install_task_funcs.h"
-
-extern "C" InstallTask *g_InstallTask;
+#include "game/install_task_globals.h"
 
 void InstallTask_Destroy(void)
 {

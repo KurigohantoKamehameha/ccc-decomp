@@ -4,8 +4,8 @@
 #include "game/random_funcs.h"
 #include "game/screen_break_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/screen_break_globals.h"
 
-extern ScreenBreak g_ScreenBreak;
 #ifdef __cplusplus
 extern "C" {
 #endif

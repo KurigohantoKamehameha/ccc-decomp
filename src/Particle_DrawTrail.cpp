@@ -6,6 +6,7 @@
 #include "game/key_anim_funcs.h"
 #include "game/particle_pool_funcs.h"
 #include "game/effect_pack_funcs.h"
+#include "game/effect_globals.h"
 
 extern "C" {
 typedef struct Cam {
@@ -20,7 +21,6 @@ typedef struct Img {
     int color;
 } Img;
 
-extern unsigned char g_EffectTexCount;
 extern Cam *EffectContext_GetEffect(void);
 extern void Trail_Draw(int, unsigned char, Img *, int, void *, float, float);
 

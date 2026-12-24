@@ -1,9 +1,9 @@
 #include "game/effect_slot.h"
 #include "game/effect_slots_funcs.h"
 #include "game/effect_system_funcs.h"
+#include "game/effect_slots_globals.h"
 
 extern "C" {
-extern EffectSlot g_EffectSlots[1];
 
 int EffectSlots_Spawn(void *arg)
 {

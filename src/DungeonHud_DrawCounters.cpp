@@ -3,6 +3,7 @@
 #include "game/save.h"
 #include "game/dungeon_hud_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/dungeon_hud_globals.h"
 
 extern "C" {
 struct Part {
@@ -37,8 +38,7 @@ struct Layout {
     int animIndex;
 };
 
-extern const char D_089BBDBC[1], D_089BBDCC[1], D_089BBE40[1], D_089BBE4C[1], D_089BBE58[1], D_089BBDDC[1],
-    D_089BBDEC[1], D_089BBDFC[1], D_089BBE64[1], D_089BBE70[1], D_089BBE7C[1], D_089BBE0C[1], D_089BBE18[1],
+extern const char D_089BBE40[1], D_089BBE4C[1], D_089BBE58[1], D_089BBE64[1], D_089BBE70[1], D_089BBE7C[1],
     D_089BBE88[1];
 extern const double D_089BBE38;
 extern const char *D_08A29418[3];

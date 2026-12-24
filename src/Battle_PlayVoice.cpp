@@ -1,10 +1,10 @@
 #include "game/battle.h"
 #include "game/battle_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 extern char *g_BattleVoiceBases[1];
-extern void *g_Sound;
 
 void Battle_PlayVoice(Battle *battle, int arg1, int arg2)
 {

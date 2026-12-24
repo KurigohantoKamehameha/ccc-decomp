@@ -12,8 +12,8 @@
 #include "game/tex_bank_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dungeon_menu_globals.h"
 extern "C" {
-extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089BBAE0[1], D_089A7898[1];
 int DungeonMenu_CanUseSkill(DungeonMenu *, int);
 void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, float, float, int, int, const char *, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);

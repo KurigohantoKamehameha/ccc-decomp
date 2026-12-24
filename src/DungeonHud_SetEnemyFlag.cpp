@@ -1,6 +1,5 @@
 #include "game/dungeon_hud_funcs.h"
-
-extern "C" void *g_DungeonHud;
+#include "game/dungeon_hud_globals.h"
 
 void DungeonHud_SetEnemyFlag(int a, unsigned char b)
 {

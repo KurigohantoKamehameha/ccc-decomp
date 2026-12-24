@@ -1,10 +1,10 @@
 #include "game/layout_funcs.h"
+#include "game/layout_globals.h"
+#include "game/surface_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_SurfaceHidden;
-extern int g_LayoutHidden;
 
 void TimeIcon_Show(int arg0)
 {

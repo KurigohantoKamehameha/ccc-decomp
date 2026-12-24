@@ -1,7 +1,6 @@
 #include "game/effect_texture_funcs.h"
 #include "game/vfpu_funcs.h"
-
-extern "C" char D_08AF0C9C[];
+#include "game/effect_pack_globals.h"
 
 void EffectTexture_ClearCurrent(void)
 {

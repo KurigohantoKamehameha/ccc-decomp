@@ -7,6 +7,7 @@
 #include "game/battle_unit_funcs.h"
 #include "game/game_camera_funcs.h"
 #include "game/list_funcs.h"
+#include "game/camera_globals.h"
 
 struct Ar {
     int v[11];
@@ -15,10 +16,6 @@ struct Ar {
 };
 
 struct Mg;
-extern "C" {
-extern Mg *g_Camera;
-}
-
 inline void Kill(BattleUnit *u)
 {
     List_ClearNoFail_0899F058((ListHead *)&u->cameraEvents);

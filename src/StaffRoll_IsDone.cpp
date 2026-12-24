@@ -1,6 +1,5 @@
 #include "game/staff_roll_funcs.h"
-
-extern "C" int g_StaffRoll;
+#include "game/staff_roll_globals.h"
 
 int StaffRoll_IsDone(void)
 {

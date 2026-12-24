@@ -6,6 +6,7 @@
 #include "game/equip_funcs.h"
 #include "game/equip_menu_funcs.h"
 #include "game/menu_indicator_funcs.h"
+#include "game/equip_menu_globals.h"
 
 union Color {
     struct {
@@ -153,9 +154,7 @@ struct EquipMenuView {
 };
 
 extern "C" {
-extern const char *g_EquipMenuShar32x3210Part, *g_EquipMenuCsl01Part, *g_EquipMenuShar32x3203Part,
-    *g_EquipMenuSharCsr00Part, *g_EquipMenuEquipIcon01Part, *g_EquipMenuEquipIcon02Part, *g_EquipMenuCodeIcon00Part,
-    *g_EquipMenuEqpColonPart, *g_EquipMenuSharX00Part, *g_EquipMenuScrollbarPart;
+extern const char *g_EquipMenuShar32x3210Part, *g_EquipMenuShar32x3203Part, *g_EquipMenuEquipIcon01Part, *g_EquipMenuEquipIcon02Part, *g_EquipMenuCodeIcon00Part, *g_EquipMenuSharX00Part;
 void Layout_SetPartOffsetNamed(void *, const char *, Pos2 *);
 void Layout_Update(void *);
 void Layout_GetPartPos(void *, int, Pos2 *);

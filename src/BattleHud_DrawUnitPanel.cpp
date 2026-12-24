@@ -6,6 +6,7 @@
 #include "game/battle_unit_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
+#include "game/hud_globals.h"
 
 union Tint {
     unsigned int v;
@@ -92,7 +93,6 @@ void BattleHud_DrawNumber4(int, int, int, unsigned int, int, int, int);
 int Layout_SetPartNamed(Layout *, const char *, int);
 extern const char s_hp_no_pc[12], s_hp_no_enm[12], s_hp_gage_pc[12], s_hp_gage_enm[12], s_mp_no_pc[12],
     s_mp_gage_pc[12], s_extra_00[12], s_houg_icon_00[12], s_extra_01[12], s_houg_icon_01[12];
-extern float g_HudMpDrain;
 }
 
 inline bool Get(const Flags *f, int q, int r)

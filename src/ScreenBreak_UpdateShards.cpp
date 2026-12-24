@@ -3,9 +3,9 @@
 #include "game/random_funcs.h"
 #include "game/screen_break_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/screen_break_globals.h"
 
 extern "C" {
-extern ScreenBreak g_ScreenBreak;
 
 void ScreenBreak_UpdateShards(void)
 {

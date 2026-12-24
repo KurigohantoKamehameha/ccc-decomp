@@ -1,9 +1,9 @@
 #include "game/layout.h"
 #include "game/dungeon_next_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
-extern int g_LayoutHidden;
 
 void DungeonNext_Update(int param_1)
 {

@@ -8,6 +8,10 @@
 #include "game/chunk_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/shop_funcs.h"
+#include "game/layout_globals.h"
+#include "game/shop_globals.h"
+#include "game/surface_globals.h"
+#include "game/text_globals.h"
 extern "C" {
 struct __attribute__((aligned(16))) VZ : Pos2W {
     VZ()
@@ -24,11 +28,6 @@ struct Sel {
 
 extern const char *g_ShopFont04Part, *g_ShopFont05Part, *g_ShopItemIcon02Part, *g_ShopSharNo0100Part,
     *g_ShopSharNo0101Part, *g_ShopSharNo0104Part, *g_ShopSharNo0105Part;
-extern Pos2W g_LayoutTextScale;
-extern float g_LayoutTextOffsetY, g_DigitWidth;
-extern int g_SurfaceHidden;
-extern const float g_SmallDigitWidth, D_089B85DC;
-extern int g_ShopDigitImages[1];
 void Layout_DrawTextNamed(Layout *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, unsigned char);
 }
 
@@ -45,13 +44,13 @@ void Shop_DrawConfirmText(Shop *s, int val, int b, int c, int d, int id, const c
     VZ p;
     p.x = -Text_MeasureExpanded((unsigned char *)text, -1) * g_LayoutTextOffsetY;
     Layout *l = (Layout *)((char *)&s->listLayout);
-    Layout_DrawTextNamed(l, g_ShopFont04Part, &g_LayoutTextScale, text, &p, 0, 3, -1, 0);
+    Layout_DrawTextNamed(l, g_ShopFont04Part, (Pos2W *)&g_LayoutTextScale, text, &p, 0, 3, -1, 0);
     if (extra) {
         Pos2W e;
         e.x = 0;
         const char *n = g_ShopFont05Part;
         e.y = 0;
-        Layout_DrawTextNamed(l, n, &g_LayoutTextScale, extra, &e, 0, 3, -1, 0);
+        Layout_DrawTextNamed(l, n, (Pos2W *)&g_LayoutTextScale, extra, &e, 0, 3, -1, 0);
     }
     VZ r;
     Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon02Part), (Vec2 *)&r);

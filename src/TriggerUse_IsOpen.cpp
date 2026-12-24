@@ -1,6 +1,5 @@
 #include "game/trigger_use_funcs.h"
-
-extern "C" int g_TriggerUse;
+#include "game/trigger_use_globals.h"
 
 int TriggerUse_IsOpen(void)
 {

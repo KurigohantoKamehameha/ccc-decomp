@@ -7,8 +7,9 @@
 #include "game/heap3_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/chara_data_globals.h"
 extern "C" {
-extern char g_CharaDataList[1], s_chr_s_0000_ex_dat_2[1], s_chr_s_0000_dat_2[1];
+extern char s_chr_s_0000_ex_dat_2[1], s_chr_s_0000_dat_2[1];
 }
 
 inline void *operator new(unsigned n)
@@ -48,7 +49,7 @@ CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, 
     entry->f18 = 0;
     entry->effectPack = 0;
     entry->group = CharaId_GetBase(id);
-    DList_InsertBefore((DListNode *)g_CharaDataList, (DListNode *)&entry->owner);
+    DList_InsertBefore((DListNode *)((char *)&g_CharaDataList), (DListNode *)&entry->owner);
     if (entry->flags & 0x1000)
         sprintf(path, s_chr_s_0000_ex_dat_2, g_CharaNames[CharaId_GetBase(id)]);
     else

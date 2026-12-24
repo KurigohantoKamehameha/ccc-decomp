@@ -1,7 +1,6 @@
 #include "game/collision_group_funcs.h"
 #include "game/collision_list_funcs.h"
-
-extern "C" char g_CollisionList[];
+#include "game/collision_list_globals.h"
 
 int CollisionList_Add(int p0, int p1, int p2)
 {

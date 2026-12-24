@@ -1,5 +1,6 @@
 #include "game/layout_set_funcs.h"
 #include "game/main_menu_funcs.h"
+#include "game/main_menu_globals.h"
 
 extern "C" {
 struct P {
@@ -7,15 +8,9 @@ struct P {
     int priority;
 };
 
-struct G {
-    char p[0x49C];
-    unsigned char equipRequested;
-};
-extern struct G g_MainMenu;
-
 int MainMenu_DrawCallback(int z, void *p)
 {
-    struct G *g;
+    MainMenu *g;
     if (!((P *)p))
         return -1;
     g = &g_MainMenu;

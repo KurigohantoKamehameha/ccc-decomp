@@ -1,6 +1,5 @@
 #include "game/load_wait_funcs.h"
-
-extern "C" void *g_LoadWait;
+#include "game/load_wait_globals.h"
 
 void LoadWait_Close(void)
 {

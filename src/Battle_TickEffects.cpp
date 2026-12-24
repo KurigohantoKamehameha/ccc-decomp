@@ -2,8 +2,8 @@ extern "C" {
 #include "game/battle.h"
 #include "game/battle_funcs.h"
 #include "game/battle_unit_funcs.h"
+#include "game/battle_globals.h"
 }
-extern "C" int g_TickResultFrames;
 
 void Battle_TickEffects(Battle *battle)
 {

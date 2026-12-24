@@ -12,6 +12,7 @@
 #include "game/design_data_funcs.h"
 #include "game/bg_field_funcs.h"
 #include "game/render_queue_funcs.h"
+#include "game/camera_globals.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -40,7 +41,6 @@ typedef struct CmdBuf {
 } CmdBuf;
 
 extern CmdBuf *g_RenderQueue;
-extern int g_Camera;
 void ScreenFx_DrawWave(void);
 int *ScreenFx_GetBarModePtr(void);
 

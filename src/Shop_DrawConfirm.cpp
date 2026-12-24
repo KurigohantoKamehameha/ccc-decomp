@@ -1,9 +1,9 @@
 #include "game/screen_state.h"
 #include "game/shop.h"
 #include "game/shop_funcs.h"
+#include "game/surface_globals.h"
 
 extern "C" {
-extern unsigned int g_SurfaceHidden;
 extern const ScreenStateFunc Shop_UpdateItemList_method;
 extern const ScreenStateFunc Shop_UpdateEquipList_method;
 

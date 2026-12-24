@@ -15,6 +15,9 @@ extern "C" {
 #include "game/layout_funcs.h"
 #include "game/name_entry_res_funcs.h"
 #include "game/scroll_bar_funcs.h"
+#include "game/layout_globals.h"
+#include "game/name_entry_globals.h"
+#include "game/task_globals.h"
 
 struct F2 {
     float x, y;
@@ -57,13 +60,10 @@ struct NameEntryView {
 };
 
 extern char NameEntry_vtable[1];
-extern void *g_RootTask;
-extern int g_PartPulse;
 extern const char s_select_base_add[1];
 extern const ScreenStateFunc NameEntry_UpdateOpen_method;
 extern const Ent g_NameEntryTable[70];
 extern const char *g_NameEntryBlankChar;
-extern const char g_NameEntryScrollBarPos[1];
 void NameEntryState_Ctor(void *);
 }
 

@@ -1,12 +1,10 @@
 #include "game/font_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/font_globals.h"
 
 extern "C" char D_089BE140[];
 extern "C" char D_089BE14C[];
-extern "C" char g_GlyphMap1[];
 extern "C" char D_089BE158[];
-extern "C" char g_GlyphMap0[];
-extern "C" char g_GlyphMap2[];
 extern "C" char D_089BE164[];
 
 int Font_Init(void)

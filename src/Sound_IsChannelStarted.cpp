@@ -1,6 +1,5 @@
 #include "game/sound_funcs.h"
-
-extern "C" unsigned char g_SoundChannelStarted[];
+#include "game/sound_globals.h"
 
 int Sound_IsChannelStarted(void *o, int i)
 {

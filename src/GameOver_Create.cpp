@@ -2,7 +2,7 @@
 #include "game/game_over_funcs.h"
 #include "game/game_over_scene_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" struct GameOverScene *g_GameOver;
+#include "game/game_over_globals.h"
 
 bool GameOver_Create(void)
 {

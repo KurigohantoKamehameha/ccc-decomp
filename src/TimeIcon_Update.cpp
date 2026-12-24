@@ -1,9 +1,9 @@
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/time_icon_funcs.h"
+#include "game/layout_globals.h"
+#include "game/surface_globals.h"
 extern "C" {
-extern int g_SurfaceHidden;
-extern int g_LayoutHidden;
 
 void TimeIcon_Update(void *arg0)
 {

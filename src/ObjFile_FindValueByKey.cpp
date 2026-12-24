@@ -1,8 +1,8 @@
 #include "game/obj_file.h"
 #include "game/obj_file_funcs.h"
+#include "game/obj_file_globals.h"
 
 extern "C" {
-extern ObjFileList g_ObjFileList;
 int PackFile_GetData(void *, int);
 
 int ObjFile_FindValueByKey(int key)

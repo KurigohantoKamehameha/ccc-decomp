@@ -1,5 +1,6 @@
+#include "game/bpt_globals.h"
+
 typedef unsigned char uchar;
-extern int g_Bpt;
 int Task_IsEnabled();
 
 uchar Bpt_IsShown(void)

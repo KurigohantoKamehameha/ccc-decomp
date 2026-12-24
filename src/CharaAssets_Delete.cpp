@@ -1,6 +1,5 @@
 #include "game/chara_assets_funcs.h"
-
-extern "C" int g_CharaAssets;
+#include "game/chara_assets_globals.h"
 
 void CharaAssets_Delete(void)
 {

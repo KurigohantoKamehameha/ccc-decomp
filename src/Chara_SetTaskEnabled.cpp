@@ -1,7 +1,6 @@
 #include "game/chara_funcs.h"
 #include "game/task_funcs.h"
-
-extern "C" void *g_CharaTask;
+#include "game/chara_globals.h"
 
 void Chara_SetTaskEnabled(unsigned char a)
 {

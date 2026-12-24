@@ -1,6 +1,6 @@
 #include "game/task.h"
 #include "game/backlog_funcs.h"
-extern "C" Task *g_Backlog;
+#include "game/backlog_globals.h"
 
 void Backlog_DestroyInstance(void)
 {

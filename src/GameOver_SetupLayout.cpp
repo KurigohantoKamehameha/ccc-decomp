@@ -4,13 +4,13 @@
 #include "game/mob_funcs.h"
 #include "game/task_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
 extern char s_interface_gameover_gov_bin[1];
 extern char s_cgr_01[1];
 extern char s_cgr_02[1];
 extern char s_csr_00[1];
-extern int g_RootTask;
 
 void GameOver_SetupLayout(int param_1)
 {

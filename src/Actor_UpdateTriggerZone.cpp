@@ -18,14 +18,11 @@
 #include "game/shape_funcs.h"
 #include "game/sphere_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/area_shape_globals.h"
 
 struct TriggerZone : DesignMarker {
     short Id() const { return id & 0xFFFF; }
 };
-
-extern "C" {
-extern AreaShapeNode g_AreaShapeList;
-}
 
 inline int IsInside(AreaShape *area, TriggerZone *zone, const Vec3WA *point)
 {
@@ -102,7 +99,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
             }
         }
     }
-    for (AreaShapeNode *node = g_AreaShapeList.next; node != &g_AreaShapeList; node = node->next) {
+    for (AreaShapeNode *node = (*(AreaShapeNode *)&g_AreaShapeList).next; node != ((AreaShapeNode *)&g_AreaShapeList); node = node->next) {
         AreaShape *area = node->shape;
         if (area->flags & 1)
             continue;

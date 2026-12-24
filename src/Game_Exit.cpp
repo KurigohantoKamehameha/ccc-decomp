@@ -2,10 +2,10 @@
 #include "game/game_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/game_globals.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern unsigned char g_GameRunning;
-extern void *g_Sound;
 int sceKernelDelayThread(int);
 int sceKernelExitGame(void);
 

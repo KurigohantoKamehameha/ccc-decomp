@@ -1,6 +1,5 @@
 #include "game/skill_data_funcs.h"
-
-extern "C" unsigned char *g_SkillDataTbl;
+#include "game/skill_data_globals.h"
 
 short SkillData_Get0A(int i)
 {

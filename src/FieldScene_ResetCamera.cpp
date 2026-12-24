@@ -3,6 +3,8 @@
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
 #include "game/field_scene_funcs.h"
+#include "game/camera_globals.h"
+#include "game/camera_params.h"
 
 extern "C" {
 typedef struct Data967
@@ -24,8 +26,6 @@ extern struct {
     int flags;
 } g_GameState;
 
-extern Data967 *g_CameraParams;
-extern GameCamera *g_Camera;
 void GameCamera_SetFov(float, GameCamera *);
 void GameCamera_SetRoll(GameCamera *, float);
 

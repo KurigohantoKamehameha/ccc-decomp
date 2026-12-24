@@ -1,6 +1,5 @@
 #include "game/game_over_funcs.h"
-
-extern "C" int g_GameOverResult;
+#include "game/game_over_globals.h"
 
 int GameOver_GetResult(void)
 {

@@ -8,14 +8,13 @@
 #include "game/field_obj_funcs.h"
 #include "game/script_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/script_context_globals.h"
 
 extern "C" {
 struct Sub168 {
     char pad[0x40];
     struct Mat44A mat;
 };
-
-extern struct ScriptContext g_ScriptContext;
 
 int FieldObj_Update(FieldObj *fieldObj)
 {

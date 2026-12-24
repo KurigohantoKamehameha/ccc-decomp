@@ -3,9 +3,9 @@ extern "C" {
 #include "game/battle_hud_funcs.h"
 #include "game/pad_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/battle_hud_globals.h"
+#include "game/sound_globals.h"
 extern int g_BattleListFlags;
-extern unsigned char g_BattleHelpVisible;
-extern void *g_Sound;
 }
 
 inline bool Held(Pad *p, int i)

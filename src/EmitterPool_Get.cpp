@@ -1,7 +1,7 @@
 #include "game/emitter_pool_funcs.h"
+#include "game/emitter_pool_globals.h"
 
 extern "C" {
-extern int g_EmitterPool;
 
 int EmitterPool_Get(int arg0)
 {

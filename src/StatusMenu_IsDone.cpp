@@ -1,8 +1,7 @@
 #include "game/status_menu_funcs.h"
-
-extern "C" unsigned int g_StatusMenu;
+#include "game/status_menu_globals.h"
 
 int StatusMenu_IsDone(void)
 {
-    return g_StatusMenu < 1;
+    return (*(unsigned int *)&g_StatusMenu) < 1;
 }

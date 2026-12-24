@@ -1,16 +1,12 @@
 #include "game/battle_effect_funcs.h"
 #include "game/mem_funcs.h"
-
-struct T {
-    char b[944];
-};
-extern "C" struct T *g_BattleEffectLoader;
+#include "game/battle_effect_loader_globals.h"
 
 bool BattleEffect_Open(int config)
 {
     if (!g_BattleEffectLoader) {
-        struct T *r = 0;
-        struct T *p = (struct T *)Mem_New(944);
+        BattleEffectLoader *r = 0;
+        BattleEffectLoader *p = (BattleEffectLoader *)Mem_New(944);
         if (p) {
             BattleEffect_Ctor((Owner *)p, (Config *)config);
             r = p;

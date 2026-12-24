@@ -2,6 +2,7 @@
 #include "game/mob_layout.h"
 #include "game/dialog_box_funcs.h"
 #include "game/skill_icon_funcs.h"
+#include "game/dialog_globals.h"
 
 extern "C" {
 struct Sub1 {
@@ -32,9 +33,6 @@ struct Sub1 {
     } u;
 };
 
-extern int g_DialogTextLayer;
-extern int g_DialogWindowLayer;
-extern int g_DialogOutline;
 void Text_DrawFormatted(
     float, float, float, float, int, int, int, int, int, int, int, int, unsigned int, int, int, int, int, int, int);
 

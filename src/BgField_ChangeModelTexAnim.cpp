@@ -2,9 +2,9 @@
 #include "game/libc_funcs.h"
 #include "game/model_funcs.h"
 #include "game/uv_anim_data_funcs.h"
+#include "game/bg_field_globals.h"
 
 extern "C" {
-extern char D_08A1FFE4[1];
 
 void BgField_ChangeModelTexAnim(BgField *bgField, int param_2, unsigned int param_3)
 {

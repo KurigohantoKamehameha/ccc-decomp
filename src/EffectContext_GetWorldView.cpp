@@ -1,10 +1,10 @@
 #include "game/effect_context_funcs.h"
+#include "game/effect_context_globals.h"
 
 extern "C" {
-extern unsigned char g_EffectContext;
 
 void *EffectContext_GetWorldView(void)
 {
-    return (&g_EffectContext) + 0x40;
+    return (((unsigned char *)&g_EffectContext)) + 0x40;
 }
 }

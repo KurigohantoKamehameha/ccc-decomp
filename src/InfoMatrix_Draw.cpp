@@ -5,6 +5,8 @@
 #include "game/surface_funcs.h"
 #include "game/chunk_funcs.h"
 #include "game/text_funcs.h"
+#include "game/surface_globals.h"
+#include "game/text_globals.h"
 
 struct __attribute__((aligned(16))) V {
     float x, y;
@@ -84,8 +86,6 @@ extern "C" {
 extern const ScreenStateFunc InfoMatrix_UpdateOpen_method;
 extern const ScreenStateFunc InfoMatrix_UpdateMain_method;
 extern const ScreenStateFunc InfoMatrix_UpdateClose_method;
-extern const float g_DefaultTextSize;
-extern const int g_SurfaceHidden;
 extern const char s_mtx_a03[1], s_mtx_a04[1], s_mtx_a05[1], s_mtx_a01[1], s_mtx_a02[1];
 extern const char *g_InfoMatrixFont07Part, *g_InfoMatrixFont08Part, *g_InfoMatrixFont09Part, *g_InfoMatrixFont10Part,
     *g_InfoMatrixFont11Part, *g_InfoMatrixFont12Part, *g_InfoMatrixFont00Part, *g_InfoMatrixFont01Part,

@@ -1,6 +1,5 @@
 #include "game/save_data_funcs.h"
-
-extern "C" unsigned char g_IsClearData;
+#include "game/save_data_globals.h"
 
 unsigned char SaveData_IsClearData(void)
 {

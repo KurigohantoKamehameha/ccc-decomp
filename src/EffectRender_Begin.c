@@ -1,5 +1,6 @@
-extern int g_EffectSavedGuState;
-extern int g_EffectSystem;
+#include "game/effect_globals.h"
+#include "game/effect_system_globals.h"
+
 int EffectContext_ClearCounters();
 int EffectRender_BeginStub();
 int sceGuGetAllStatus();

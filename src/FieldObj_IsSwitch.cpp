@@ -1,10 +1,10 @@
 #include "game/field_obj_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/field_obj_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int D_089BDA90;
 
 int FieldObj_IsSwitch(int arg0)
 {

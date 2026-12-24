@@ -1,7 +1,7 @@
 #include "game/bg_field.h"
 #include "game/bg_field_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" struct BgField *g_BgField;
+#include "game/bg_field_globals.h"
 
 bool BgField_CreateInstance(void)
 {

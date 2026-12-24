@@ -10,9 +10,9 @@
 #include "game/libc_funcs.h"
 #include "game/script_op_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
-extern void *g_Camera;
 int Battle_UpdateCmdInput(...);
 int Battle_SetupTurn(...);
 int Battle_UpdateAction(...);

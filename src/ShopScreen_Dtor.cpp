@@ -18,6 +18,8 @@
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/shop_globals.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 typedef struct ScreenResources
@@ -27,8 +29,6 @@ typedef struct ScreenResources
 } ScreenResources;
 
 extern char Shop_vtable[1];
-extern ScreenResources g_ShopFiles;
-extern int g_Sound;
 extern void __vec_delete(void *, int, int, void (*)(void *, int), int, int);
 extern void Layout_Dtor(Layout *, int);
 
@@ -41,7 +41,7 @@ void ShopScreen_Dtor(Shop *screen, int flags)
     ScrollBar_Release(((char *)&screen->scrollBar));
     Layout_Release(&screen->listLayout);
     Layout_Release(&screen->layout);
-    ScreenResources *resources = &g_ShopFiles;
+    ScreenResources *resources = (ScreenResources *)&g_ShopFiles;
     if (resources->file) {
         File_Free((void *)resources->file);
         resources->file = 0;

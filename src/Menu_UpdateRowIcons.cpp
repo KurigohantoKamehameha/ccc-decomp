@@ -6,6 +6,7 @@
 #include "game/layout_funcs.h"
 #include "game/menu_indicator_funcs.h"
 #include "game/save_menu_funcs.h"
+#include "game/menu_globals.h"
 
 struct Panel {
     char pad[0x50];
@@ -34,7 +35,6 @@ struct Panel {
 };
 
 extern "C" char s_shar_32x32_00_5[1];
-extern "C" const char *g_MenuCursorPart;
 
 void Menu_UpdateRowIcons(Panel *panel)
 {

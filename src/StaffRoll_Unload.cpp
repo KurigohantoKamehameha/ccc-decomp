@@ -8,12 +8,12 @@
 #include "game/res_table_funcs.h"
 #include "game/staff_roll_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/staff_roll_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern const ScreenStateFunc StaffRoll_ReleasePack_method;
-extern int g_StaffRollEffectPack;
 
 void StaffRoll_Unload(StaffRoll *roll)
 {

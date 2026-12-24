@@ -1,8 +1,8 @@
 #include "game/screen_state.h"
 #include "game/equip_menu.h"
 #include "game/equip_menu_funcs.h"
+#include "game/equip_menu_globals.h"
 
-extern "C" EquipMenu *g_EquipMenu;
 extern "C" const ScreenStateFunc EquipMenu_UpdateMain_method;
 
 unsigned char EquipMenu_IsReady(void)

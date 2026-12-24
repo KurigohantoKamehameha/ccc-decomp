@@ -1,7 +1,6 @@
 #include "game/battle_effect_funcs.h"
 #include "game/battle_funcs.h"
-
-extern "C" void *g_BattleEffectLoader;
+#include "game/battle_effect_loader_globals.h"
 
 void BattleEffect_RequestVs(void)
 {

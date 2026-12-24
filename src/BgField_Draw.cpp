@@ -3,9 +3,9 @@
 #include "game/game_flags.h"
 #include "game/bg_field_funcs.h"
 #include "game/game_camera_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
-extern void *g_Camera;
 
 void BgField_Draw(BgField *bgField)
 {

@@ -4,8 +4,11 @@
 #include "game/poem_task_funcs.h"
 #include "game/poem_task_state_funcs.h"
 #include "game/task_funcs.h"
+#include "game/poem_globals.h"
+#include "game/poem_base_globals.h"
+#include "game/poem_task_globals.h"
 extern "C" {
-extern char Poem_vtable[1], Poem_ifaceVtable[1], D_08A2D498[1], PoemTask_vtable[1], PoemTask_ifaceVtable[1];
+extern char Poem_vtable[1], PoemTask_vtable[1];
 
 typedef struct Iface {
     void *vt;

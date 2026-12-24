@@ -1,6 +1,6 @@
 #include "game/effect_slots_funcs.h"
+#include "game/effect_slots_globals.h"
 
-extern "C" char g_EffectSlots[];
 extern "C" char EffectSlot_Ctor[];
 extern "C" int __vec_new(void *, int, int, void *);
 

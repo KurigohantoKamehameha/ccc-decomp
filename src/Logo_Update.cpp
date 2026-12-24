@@ -2,6 +2,8 @@
 #include "game/logo_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
+#include "game/logo_globals.h"
+#include "game/task_globals.h"
 
 extern "C" {
 typedef struct Surface {
@@ -22,9 +24,7 @@ typedef struct Logo {
     int fA0, fA4, fA8, fAC, fB0, fB4, fB8, index;
 } Logo;
 
-extern void *g_RootTask;
 extern char Logo_vtable[1];
-extern int g_LogoImages[1];
 
 Logo *Logo_Update(Logo *logo)
 {

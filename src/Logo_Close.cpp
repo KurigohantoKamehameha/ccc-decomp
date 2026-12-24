@@ -2,11 +2,8 @@
 #include "game/logo_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
-
-extern "C" {
-extern Logo *g_Logo;
-extern void *g_Sound;
-}
+#include "game/logo_globals.h"
+#include "game/sound_globals.h"
 
 void Logo_Close(void)
 {

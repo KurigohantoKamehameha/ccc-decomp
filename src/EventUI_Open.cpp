@@ -1,6 +1,5 @@
 #include "game/event_ui_funcs.h"
-
-extern "C" int g_EventUI;
+#include "game/event_ui_globals.h"
 
 void EventUI_Open(int p0, int p1)
 {

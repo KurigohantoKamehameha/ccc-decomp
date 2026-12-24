@@ -3,9 +3,9 @@
 #include "game/battle_unit_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/list_funcs.h"
+#include "game/battle_unit_globals.h"
 
 extern "C" {
-extern int g_UnitVoicesPlayed;
 
 void BattleUnit_Reset(BattleUnit *unit, int side)
 {

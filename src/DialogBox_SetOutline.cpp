@@ -1,6 +1,5 @@
 #include "game/dialog_box_funcs.h"
-
-extern "C" int g_DialogOutline;
+#include "game/dialog_globals.h"
 
 void DialogBox_SetOutline(int x)
 {

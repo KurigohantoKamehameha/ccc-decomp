@@ -8,11 +8,11 @@ extern "C" {
 #include "game/menu_indicator_funcs.h"
 #include "game/option_menu_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/layout_globals.h"
+#include "game/option_menu_globals.h"
 extern const char s_shar_32x32_00_4[1], s_shar_32x32_01_3[1], s_shar_icon_00[1], s_shar_csr_00_3[1],
     s_shar_no_01_00_2[1], s_shar_no_01_01[1], s_shar_no_01_02[1], s_shar_no_01_03[1], s_opt_csr_l[1];
 extern const ScreenStateFunc OptionMenu_UpdateMain_method;
-extern const char *g_OptionMenuOptCsr01Part, *g_OptionMenuOptCsr02Part;
-extern int D_08A2933C;
 
 void OptionMenu_UpdateOpen(OptionMenu *screen)
 {

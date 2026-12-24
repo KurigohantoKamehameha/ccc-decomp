@@ -1,10 +1,10 @@
 #include "game/reizyu.h"
 #include "game/layout.h"
+#include "game/task_globals.h"
 
 extern char s_interface_reizyu_rei_00_dat[1];
 extern char s_interface_reizyu_rei_00_mob[1];
 extern char s_interface_reizyu_rei_00_txb[1];
-extern int g_RootTask;
 extern int Reizyu_vtable;
 int Layout_Init();
 int Layout_Setup();

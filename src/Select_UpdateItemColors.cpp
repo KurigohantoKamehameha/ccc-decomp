@@ -4,11 +4,11 @@
 #include "game/mob_funcs.h"
 #include "game/select_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/select_globals.h"
 
 extern "C" {
 extern int D_08A29528[5];
 extern int D_08A2953C[5];
-extern void *D_08A29520;
 extern void MenuIndicator_Draw(void *);
 
 void Select_UpdateItemColors(Select *m)

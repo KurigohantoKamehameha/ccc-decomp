@@ -4,6 +4,10 @@
 #include "game/task_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/surface_globals.h"
+#include "game/task_globals.h"
+#include "game/time_icon_globals.h"
+#include "game/layout_globals.h"
 
 extern "C" {
 typedef struct Icon {
@@ -25,9 +29,6 @@ typedef struct Menu {
 } Menu;
 
 extern const char TimeIcon_vtable[1], s_interface_cmn_i_con_tim_dat[1];
-extern const char *g_TimeIconPart;
-extern unsigned g_LayoutHidden, g_SurfaceHidden;
-extern void *g_RootTask;
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern int LayoutRes_Load(const char *, int, int);
 

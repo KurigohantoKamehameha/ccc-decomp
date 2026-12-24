@@ -6,13 +6,13 @@
 #include "game/render_task_funcs.h"
 #include "game/skill_icon_funcs.h"
 #include "game/surface_funcs.h"
+#include "game/name_plate_globals.h"
 
 extern "C" {
 extern int D_08AEFE10;
 extern Surface D_08AEFE20;
 extern int D_08A2A388;
 extern int D_08A2A37C[1];
-extern int g_NamePlateLayer;
 MobLayout *LayoutRes_Get(int, int);
 void Surface_CtorWithImage(Surface *, SurfacePos *, int, int, int, int);
 void __record_needed_destruction(void *);

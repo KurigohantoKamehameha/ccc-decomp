@@ -1,7 +1,7 @@
 #include "game/battle_hud_funcs.h"
+#include "game/battle_hud_globals.h"
 
 extern "C" {
-extern int g_BattleHelpImage;
 
 int BattleHud_GetHelpKind(void)
 {

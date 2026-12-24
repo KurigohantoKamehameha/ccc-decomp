@@ -6,9 +6,9 @@ extern "C" {
 #include "game/gfx_funcs.h"
 #include "game/install_notice_funcs.h"
 #include "game/pad_funcs.h"
+#include "game/frame_globals.h"
 typedef struct Pad Pad;
 extern Pad g_Pad;
-extern unsigned char g_FrameInterval;
 
 void Frame_Run(void)
 {

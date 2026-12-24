@@ -11,10 +11,8 @@
 #include "game/event_res_funcs.h"
 #include "game/field_funcs.h"
 #include "game/var_funcs.h"
+#include "game/event_globals.h"
 
-extern "C" {
-extern const char D_089BD878[];
-}
 void Event_ReloadServantEx(Event *o, int kind)
 {
     Actor *a = Actor_FindByName(D_089BD878);

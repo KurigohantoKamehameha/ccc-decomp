@@ -5,6 +5,8 @@
 #include "game/mob_funcs.h"
 #include "game/task_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dungeon_menu_globals.h"
+#include "game/task_globals.h"
 
 extern "C" {
 struct DungeonMenuMob {
@@ -14,9 +16,7 @@ struct DungeonMenuMob {
     int *packs;
 };
 
-extern const char D_089BBA8C[1], D_089BBA94[1], D_089BBA9C[1], D_089BBAA8[1], D_089BBAB0[1], D_089BBABC[1],
-    D_089BBAC8[1], D_089BBAD4[1], D_089BBAE0[1];
-extern void *g_RootTask;
+extern const char D_089BBA8C[1], D_089BBA94[1], D_089BBA9C[1], D_089BBAA8[1];
 
 void DungeonMenu_SetupMob(DungeonMenu *dungeonMenu)
 {

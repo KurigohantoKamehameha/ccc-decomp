@@ -1,7 +1,6 @@
 #include "game/layout_funcs.h"
 #include "game/mob_funcs.h"
-
-extern "C" unsigned int g_PartOffset;
+#include "game/layout_globals.h"
 
 extern "C" int Layout_SetPartOffset3(Layout *layout, int part, const Vec3W *offset)
 {

@@ -1,8 +1,8 @@
 #include "game/mem_funcs.h"
 #include "game/poem_funcs.h"
+#include "game/poem_globals.h"
 
 struct T;
-extern "C" T *g_PoemCurrent;
 
 void Poem_Start(int a)
 {
@@ -13,6 +13,6 @@ void Poem_Start(int a)
             Poem_Ctor((int)p, a);
             r = p;
         }
-        g_PoemCurrent = r;
+        g_PoemCurrent = (Poem *)r;
     }
 }

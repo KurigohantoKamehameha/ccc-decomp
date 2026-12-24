@@ -1,8 +1,7 @@
 #include "game/battle.h"
 #include "game/battle_funcs.h"
 #include "game/battle_unit_funcs.h"
-
-extern "C" int g_TickResultFrames;
+#include "game/battle_globals.h"
 
 int Battle_ShowTickResults(Battle *battle)
 {

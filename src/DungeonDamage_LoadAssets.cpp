@@ -5,11 +5,11 @@
 #include "game/mob_funcs.h"
 #include "game/task_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/task_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_RootTask;
 
 void DungeonDamage_LoadAssets(DungeonDamage *dungeonDamage)
 {

@@ -4,6 +4,10 @@
 #include "game/selection_parts.h"
 #include "game/chunk_funcs.h"
 #include "game/option_menu_funcs.h"
+#include "game/option_menu_globals.h"
+#include "game/shop_globals.h"
+#include "game/surface_globals.h"
+#include "game/text_globals.h"
 
 extern "C" {
 union Color {
@@ -34,14 +38,12 @@ struct OptionMenu {
     int cursor, helpChars, rates[2];
 };
 
-extern const float g_SmallDigitWidth, D_089B85DC;
-extern float g_DefaultTextSize;
-extern int g_SurfaceHidden, g_OptionDigitImages[1];
+extern int g_OptionDigitImages[1];
 extern const char s_font_00_5[1], s_opt_help_00[1];
 extern const ScreenStateFunc OptionMenu_UpdateOpen_method;
 extern const ScreenStateFunc OptionMenu_UpdateMain_method;
 extern const ScreenStateFunc OptionMenu_UpdateClose_method;
-extern const char *g_OptionMenuOptCsr01Part, *g_OptionMenuOptCsr02Part, *g_OptionMenuSharNo0101Part,
+extern const char *g_OptionMenuSharNo0101Part,
     *g_OptionMenuSharNo0100Part, *g_OptionMenuSharNo0103Part, *g_OptionMenuSharNo0102Part, *g_OptionMenuOptCgr00Part,
     *g_OptionMenuOptStg00Part, *g_OptionMenuOptCgr01Part, *g_OptionMenuOptStg03Part, *g_OptionMenuOptCgr02Part,
     *g_OptionMenuOptStg01Part, *g_OptionMenuOptCgr03Part, *g_OptionMenuOptStg02Part, *g_OptionMenuOptCgr04Part,

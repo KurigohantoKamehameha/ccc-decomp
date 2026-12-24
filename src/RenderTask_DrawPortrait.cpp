@@ -5,6 +5,7 @@
 #include "game/tex_bank_funcs.h"
 #include "game/layout_res_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/name_plate_globals.h"
 
 struct Entry88 {
     char pad0[0xC];
@@ -27,7 +28,6 @@ struct Entry88 {
 };
 
 extern "C" {
-extern int g_NamePlateLayer;
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
 }
 

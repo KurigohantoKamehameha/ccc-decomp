@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/equip_menu_funcs.h"
 #include "game/number_funcs.h"
+#include "game/equip_globals.h"
 
 namespace {
 struct __attribute__((aligned(16))) DigitSize {
@@ -10,8 +11,6 @@ struct __attribute__((aligned(16))) DigitSize {
     DigitSize(float w, float h) : width(w), height(h) {}
 };
 } // namespace
-
-extern "C" const int g_EquipDigitImages[10];
 
 void EquipMenu_DrawNumber(void *, const Vec2 *position, int number, int layer)
 {

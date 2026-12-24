@@ -1,7 +1,6 @@
 #include "game/psp_funcs.h"
 #include "game/shadow_funcs.h"
-
-extern "C" int g_ShadowSavedState;
+#include "game/shadow_globals.h"
 
 void Shadow_EndDraw(void *arg)
 {

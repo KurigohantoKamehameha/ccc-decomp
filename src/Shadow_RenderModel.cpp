@@ -10,9 +10,9 @@
 #include "game/camera_funcs.h"
 #include "game/model_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/camera_globals.h"
+#include "game/frame_globals.h"
 extern "C" {
-extern int g_FrameIndex;
-extern void *g_Camera;
 char *sceGeEdramGetAddr(void);
 }
 

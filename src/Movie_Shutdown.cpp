@@ -5,29 +5,16 @@
 #include "game/movie_sync_funcs.h"
 #include "game/movie_time_funcs.h"
 #include "game/movie_video_funcs.h"
+#include "game/movie_globals.h"
+#include "game/movie_audio_globals.h"
+#include "game/movie_ring_globals.h"
+#include "game/movie_sync_globals.h"
+#include "game/movie_time_globals.h"
+#include "game/movie_video_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_MovieHasAudio;
-extern int g_MovieInitFlags;
-extern int g_MovieVideoThread;
-extern int g_MovieReadThread;
-extern int g_MovieAudioThread;
-extern void *g_MovieStreams[2];
-extern void *g_MovieVideo;
-extern void *g_MovieRing;
-extern void *g_MovieAudio;
-extern void *g_MovieTime;
-extern void *g_MovieSync;
-extern void *g_MovieAccessUnits;
-extern void *g_MovieAvcEsBuffer;
-extern void *g_MovieRingBuffer;
-extern void *g_MovieMpegWork;
-extern void *g_MovieAtracEsBuffer;
-extern int g_MovieFile;
-extern int g_MovieMpeg;
-extern int g_MovieMpegRing;
 extern void sceKernelWaitThreadEnd(int, void *);
 extern void sceKernelDeleteThread(int);
 extern void sceMpegFreeAvcEsBuf(void *, void *);

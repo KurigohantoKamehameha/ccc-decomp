@@ -8,7 +8,7 @@
 #include "game/layout_res_funcs.h"
 #include "game/task_funcs.h"
 #include "game/tex_bank_funcs.h"
-extern "C" char g_EquipText[];
+#include "game/equip_globals.h"
 extern "C" const ScreenStateFunc EquipMenu_ReleasePack_method;
 
 void Equip_Unload(EquipMenu *menu)

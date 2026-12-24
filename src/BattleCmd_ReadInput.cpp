@@ -1,5 +1,6 @@
 #include "game/battle_cmd_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 typedef struct BattleCmdView
@@ -9,8 +10,6 @@ typedef struct BattleCmdView
     char gap7CE[0xA];
     float time;
 } BattleCmdView;
-
-extern void *g_Sound;
 
 int BattleCmd_ReadInput(int *out, BattleCmdView *s)
 {

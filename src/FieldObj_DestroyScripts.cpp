@@ -1,7 +1,6 @@
 #include "game/field_obj_funcs.h"
+#include "game/field_obj_globals.h"
 
-extern "C" char g_FieldObjScripts[];
-extern "C" char Script_Dtor[];
 extern "C" int __vec_delete(void *, int, int, void *, int, int);
 
 void FieldObj_DestroyScripts(void)

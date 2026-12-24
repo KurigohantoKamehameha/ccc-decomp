@@ -1,11 +1,11 @@
 #include "game/effect_slots_funcs.h"
+#include "game/effect_slots_globals.h"
 
 #define NULL 0
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_EffectSlots;
 
 void *EffectSlots_FindById(int arg0)
 {
@@ -14,7 +14,7 @@ void *EffectSlots_FindById(int arg0)
     void *temp_v0;
 
     var_a2 = 0;
-    var_a1 = &g_EffectSlots;
+    var_a1 = (int *)&g_EffectSlots;
 loop_1:
     temp_v0 = (*(void **)((char *)var_a1 + 4));
     if ((temp_v0 == NULL) || ((*(int *)((char *)temp_v0 + 0x160)) != arg0)) {

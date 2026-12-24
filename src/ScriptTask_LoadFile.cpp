@@ -3,8 +3,8 @@
 #include "game/list_link_funcs.h"
 #include "game/script_funcs.h"
 #include "game/script_task_funcs.h"
-extern "C" char g_ScriptTaskList[];
-extern "C" int g_RootTask;
+#include "game/script_task_list_globals.h"
+#include "game/task_globals.h"
 
 extern "C" int Task_AddChild(int, ScriptTask *);
 
@@ -18,6 +18,6 @@ int ScriptTask_LoadFile(ScriptTask *scriptTask, const char *path)
     scriptTask->linkTask = scriptTask;
     int r2 = ScriptTask_NewId();
     scriptTask->id = r2;
-    Task_AddChild(g_RootTask, scriptTask);
+    Task_AddChild((int)g_RootTask, scriptTask);
     return scriptTask->id;
 }

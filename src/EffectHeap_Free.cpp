@@ -1,8 +1,8 @@
 #include "game/effect_heap.h"
 #include "game/effect_heap_funcs.h"
+#include "game/effect_heap_globals.h"
 
 extern "C" {
-extern EffectHeapBlock *g_EffectHeap;
 
 void EffectHeap_Free(void *ap)
 {

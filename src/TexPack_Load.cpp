@@ -5,6 +5,7 @@
 #include "game/pack_file_funcs.h"
 #include "game/tex_pack_funcs.h"
 #include "game/tex_ref_funcs.h"
+#include "game/mem_globals.h"
 extern "C" {
 struct Img;
 struct Pal;
@@ -28,7 +29,6 @@ struct Img {
     TexImage recs[1];
 };
 
-extern int g_ArrayHeaderSize;
 void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
 void *__vec_new(void *, int, int, TexRef *(*)(TexRef *));
 void Palette_ClearKeyColor(void *, int, int, int);

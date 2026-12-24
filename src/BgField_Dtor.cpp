@@ -4,6 +4,7 @@
 #include "game/mem_funcs.h"
 #include "game/model_funcs.h"
 #include "game/palette_list_funcs.h"
+#include "game/bg_field_globals.h"
 
 struct Item {
     char pad0[0x30];
@@ -32,7 +33,6 @@ struct Obj {
 
 extern "C" {
 void __vec_delete(void *, int, int, void *, int, int);
-extern int g_BgField;
 }
 
 static inline void DestroyModel(char *m)

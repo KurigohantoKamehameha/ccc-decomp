@@ -1,10 +1,10 @@
 #include "game/game_over_scene_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_RootTask;
 extern int GameOverScene_vtable;
 
 void *GameOverScene_Ctor(GameOverScene *gameOverScene)

@@ -1,9 +1,9 @@
 #include "game/poem_funcs.h"
+#include "game/poem_globals.h"
 
 extern "C" {
 int __record_needed_destruction(int *, int *);
 extern int D_08A2962C;
-extern int g_PoemPos;
 
 void Poem_InitGlobal(void)
 {

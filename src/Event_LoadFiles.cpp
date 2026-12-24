@@ -5,10 +5,10 @@
 #include "game/file_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/path_funcs.h"
+#include "game/event_globals.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern void *g_Sound;
-extern char D_089BD888[];
 
 void Event_LoadFiles(EventRes *eventRes)
 {

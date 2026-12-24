@@ -1,9 +1,9 @@
 #include "game/sg_funcs.h"
+#include "game/sg_globals.h"
+#include "game/text_globals.h"
 
 extern "C" {
-extern float g_DefaultTextSize;
 extern int g_SgTextSize;
-extern int g_SgFiles;
 
 void Sg_StaticInit(void)
 {
@@ -12,7 +12,7 @@ void Sg_StaticInit(void)
     int *var_a1;
     unsigned int var_a1_2;
     unsigned int var_a2;
-    var_a0 = &g_SgFiles;
+    var_a0 = (int *)&g_SgFiles;
     *((int *)(((signed char *)(&g_SgFiles)) + 0)) = 0;
     *((int *)(((signed char *)(&g_SgFiles)) + 4)) = 0;
     *((int *)(((signed char *)(&g_SgFiles)) + 8)) = 0;
@@ -20,7 +20,7 @@ void Sg_StaticInit(void)
     *((int *)(((signed char *)(&g_SgFiles)) + 0x10)) = 0;
     *((int *)(((signed char *)(&g_SgFiles)) + 0x14)) = 0;
     var_a2 = 0;
-    var_a1 = &g_SgFiles;
+    var_a1 = (int *)&g_SgFiles;
     do {
         *((int *)(((signed char *)var_a1) + 0x18)) = 0;
         var_a2 += 1;

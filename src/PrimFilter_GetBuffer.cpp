@@ -1,6 +1,5 @@
 #include "game/prim_filter_funcs.h"
-
-extern "C" void *g_PrimFilterBuffer;
+#include "game/prim_filter_globals.h"
 
 void *PrimFilter_GetBuffer(void)
 {

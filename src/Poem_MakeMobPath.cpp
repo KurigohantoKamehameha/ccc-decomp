@@ -1,10 +1,10 @@
 #include "game/poem.h"
 #include "game/libc_funcs.h"
 #include "game/poem_funcs.h"
+#include "game/poem_globals.h"
 
 extern "C" char D_08A2E530[];
 extern "C" char D_089BD57C[];
-extern "C" char D_089BD56C[];
 
 void *Poem_MakeMobPath(Poem *p0)
 {

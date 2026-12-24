@@ -1,8 +1,8 @@
 #include "game/layout_funcs.h"
 #include "game/layout_mob_funcs.h"
+#include "game/layout_globals.h"
 
 extern "C" {
-extern unsigned int g_LayoutHidden;
 
 void Layout_Draw(Layout *layout)
 {

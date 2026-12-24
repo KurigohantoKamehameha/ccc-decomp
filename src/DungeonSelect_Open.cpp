@@ -1,7 +1,7 @@
 #include "game/dungeon_select.h"
 #include "game/dungeon_select_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" struct DungeonSelect *g_DungeonSelect;
+#include "game/dungeon_select_globals.h"
 
 bool DungeonSelect_Open(void)
 {

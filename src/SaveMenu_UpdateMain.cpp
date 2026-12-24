@@ -21,6 +21,8 @@
 #include "game/se_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/system_dialog_funcs.h"
+#include "game/layout_globals.h"
+#include "game/sound_globals.h"
 extern "C" {
 struct Menu {
     char p[0x48];
@@ -30,8 +32,6 @@ struct Menu {
 extern const ScreenStateFunc SaveMenu_UpdateClose_method;
 extern const ScreenStateFunc SaveMenu_Unload_method;
 extern Menu *g_SystemDialog;
-extern void *g_Sound;
-extern int g_LayoutHidden;
 }
 
 inline void Play(SaveMenu *s, int m, int k)

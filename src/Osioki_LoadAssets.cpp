@@ -10,6 +10,8 @@
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/osioki_globals.h"
+#include "game/sound_globals.h"
 
 extern "C" {
 typedef struct Buffer {
@@ -17,8 +19,6 @@ typedef struct Buffer {
     unsigned int size;
 } Buffer;
 
-extern Buffer g_OsiokiText;
-extern void *g_Sound;
 extern char s_interface_osioki_msg_bin[1], s_effect_field_ef_evt_Punish_efp[1];
 extern const ScreenStateFunc Osioki_Unload_method;
 extern const ScreenStateFunc Osioki_UpdateOpen_method;

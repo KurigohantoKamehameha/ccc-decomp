@@ -1,7 +1,6 @@
 #include "game/title_funcs.h"
 #include "game/title_scene_funcs.h"
-
-extern "C" void *g_TitleScene;
+#include "game/title_scene_globals.h"
 
 void TitleScene_Open(void)
 {

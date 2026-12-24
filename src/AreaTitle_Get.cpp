@@ -1,8 +1,7 @@
 #include "game/area_title_funcs.h"
-
-extern "C" int g_AreaTitle;
+#include "game/area_title_globals.h"
 
 int AreaTitle_Get(void)
 {
-    return g_AreaTitle;
+    return (int)g_AreaTitle;
 }

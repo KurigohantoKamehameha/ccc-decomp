@@ -1,8 +1,7 @@
 #include "game/sg_dir_funcs.h"
-
-extern "C" unsigned int g_SgDir;
+#include "game/sg_dir_globals.h"
 
 int SgDir_IsDone(void)
 {
-    return g_SgDir < 1;
+    return (*(unsigned int *)&g_SgDir) < 1;
 }

@@ -1,10 +1,9 @@
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/prop_table_funcs.h"
+#include "game/prop_table_globals.h"
 
 extern "C" {
-extern int g_PropModels;
-extern int g_PropCount;
 
 int PropTable_Create(int arg0)
 {
@@ -16,7 +15,7 @@ int PropTable_Create(int arg0)
     if (arg0 != 0) {
         temp_s1 = arg0 * new_var;
         temp_v0 = (int)(Mem_NewArray(temp_s1));
-        g_PropModels = temp_v0;
+        g_PropModels = (char **)temp_v0;
         new_var2 = temp_v0;
         if (new_var2 != 0) {
             memset((void *)new_var2, 0, temp_s1);

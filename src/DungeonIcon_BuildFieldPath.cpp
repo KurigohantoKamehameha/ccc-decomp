@@ -1,9 +1,9 @@
 #include "game/save.h"
 #include "game/dungeon_icon_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/bust_tex_globals.h"
 extern "C" {
 extern Save g_Save;
-extern const char D_08A1FC90[];
 }
 
 inline void Put(char *o, int id)

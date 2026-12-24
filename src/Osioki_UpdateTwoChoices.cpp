@@ -2,6 +2,8 @@ extern "C" {
 #include "game/layout_funcs.h"
 #include "game/menu_input_funcs.h"
 #include "game/osioki_funcs.h"
+#include "game/layout_globals.h"
+#include "game/osioki_globals.h"
 }
 
 struct Selection {
@@ -28,11 +30,6 @@ struct SelectionScreen {
     void *firstObject;
     void *secondObject;
 };
-
-extern "C" {
-extern unsigned int g_LayoutHidden;
-extern int g_OsiokiChoice;
-}
 
 namespace {
 

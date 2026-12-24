@@ -1,11 +1,9 @@
 #include "game/asset_table_funcs.h"
 #include "game/field_model_funcs.h"
 #include "game/file_funcs.h"
+#include "game/asset_table_globals.h"
 
 extern "C" {
-extern int g_AssetModels;
-extern int g_AssetCollisions;
-extern int g_AssetModelCount;
 
 void AssetTable_Clear(void)
 {

@@ -1,7 +1,6 @@
 #include "game/install_notice_funcs.h"
 #include "game/mem_funcs.h"
-
-extern "C" void *g_InstallNotice;
+#include "game/install_notice_globals.h"
 
 void InstallNotice_Create(void)
 {
@@ -11,5 +10,5 @@ void InstallNotice_Create(void)
         InstallNotice_Ctor(p);
         r = p;
     }
-    g_InstallNotice = r;
+    g_InstallNotice = (InstallNotice *)r;
 }

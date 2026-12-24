@@ -1,4 +1,5 @@
 #include "game/particle.h"
+#include "game/effect_globals.h"
 
 typedef struct T1 {
     signed char pad0[0xC];
@@ -6,8 +7,6 @@ typedef struct T1 {
     signed char pad10[0xF];
     unsigned char f1F;
 } T1;
-
-extern unsigned char g_EffectTexCount;
 
 void Particle_DrawPoint(Particle *p0, int p1, int p2)
 {

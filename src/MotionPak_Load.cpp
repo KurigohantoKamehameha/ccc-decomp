@@ -6,10 +6,10 @@
 #include "game/motion_funcs.h"
 #include "game/motion_pak_funcs.h"
 #include "game/pack_file_funcs.h"
+#include "game/chara_model_pak_globals.h"
+#include "game/mem_globals.h"
 
 extern "C" {
-extern int g_ArrayHeaderSize;
-extern const char D_089BE4A0[1];
 void *func_0898854C(char *, int, int, void *(*)(void *), int);
 void *func_089884F8(int, int, void *(*)(void *), int, void *(*)(unsigned), int, int);
 }

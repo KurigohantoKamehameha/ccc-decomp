@@ -1,7 +1,6 @@
 #include "game/dungeon_next.h"
 #include "game/layout_funcs.h"
-
-extern int g_LayoutHidden;
+#include "game/layout_globals.h"
 
 void DungeonNext_Show(DungeonNext *next)
 {

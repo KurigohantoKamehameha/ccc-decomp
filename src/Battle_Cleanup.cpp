@@ -10,10 +10,9 @@ extern "C" {
 #include "game/field_funcs.h"
 #include "game/file_funcs.h"
 #include "game/sound_funcs.h"
-
-extern void *g_BattleFadeEffect;
-extern void *g_Camera;
-extern int g_Sound;
+#include "game/battle_fade_globals.h"
+#include "game/camera_globals.h"
+#include "game/sound_globals.h"
 
 void Battle_Cleanup(Battle *battle)
 {

@@ -1,8 +1,7 @@
 #include "game/poem_funcs.h"
-
-extern "C" unsigned int g_Poem;
+#include "game/poem_globals.h"
 
 int Poem_IsDone(void)
 {
-    return g_Poem < 1;
+    return (*(unsigned int *)&g_Poem) < 1;
 }

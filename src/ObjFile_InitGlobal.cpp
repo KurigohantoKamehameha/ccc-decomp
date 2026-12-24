@@ -1,7 +1,7 @@
 #include "game/obj_file.h"
 #include "game/obj_file_entry_funcs.h"
 #include "game/obj_file_funcs.h"
-extern "C" ObjFileList g_ObjFileList;
+#include "game/obj_file_globals.h"
 extern "C" char D_08A29A0C[];
 extern "C" void __record_needed_destruction(void *);
 

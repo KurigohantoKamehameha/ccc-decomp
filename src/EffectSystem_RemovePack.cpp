@@ -1,7 +1,6 @@
 #include "game/effect_system_funcs.h"
 #include "game/slot_funcs.h"
-
-extern "C" int g_EffectSystem;
+#include "game/effect_system_globals.h"
 
 void EffectSystem_RemovePack(int p0)
 {

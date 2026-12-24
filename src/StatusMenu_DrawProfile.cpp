@@ -11,6 +11,12 @@
 #include "game/servant_skill_funcs.h"
 #include "game/selection_parts.h"
 #include "game/text_funcs.h"
+#include "game/equip_globals.h"
+#include "game/layout_globals.h"
+#include "game/shop_globals.h"
+#include "game/status_menu_globals.h"
+#include "game/surface_globals.h"
+#include "game/text_globals.h"
 extern "C" {
 union Color {
     int word;
@@ -49,15 +55,13 @@ struct StatusMenu {
 };
 
 extern int D_08A2E260, D_08A2E268;
-extern float D_08A2E264, g_DefaultTextSize, g_LayoutTextOffsetY;
-extern Pos2W D_08A2E270, g_LayoutTextScale;
-extern const float g_SmallDigitWidth, D_089B85DC;
-extern int g_SurfaceHidden, g_StatusProfileDigitImages[1], g_StatusDigitImages[1], g_StatusProfileDigitImages2[1];
+extern float D_08A2E264;
+extern Pos2W D_08A2E270;
+extern int g_StatusProfileDigitImages[1], g_StatusProfileDigitImages2[1];
 extern const char *g_StatusMenuProfileStBg01Part, *g_StatusMenuProfileShar32x3200Part, *g_StatusMenuFont00Part,
     *g_StatusMenuFont04Part, *g_StatusMenuIcon00Part, *g_StatusMenuFont01Part, *g_StatusMenuIcon01Part,
     *g_StatusMenuFont02Part, *D_08A291A8, *g_StatusMenuSharNo0101Part, *g_StatusMenuSharNo0102Part,
-    *g_StatusMenuSharNo0005Part, *g_StatusMenuProfileSharNo0004Part, *g_StatusMenuProfileStBg01Part2,
-    *g_EquipSlotEmptyText;
+    *g_StatusMenuSharNo0005Part, *g_StatusMenuProfileSharNo0004Part, *g_StatusMenuProfileStBg01Part2;
 void Layout_GetPartPos(void *, int, Pos2W *);
 Color Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int);
@@ -114,9 +118,9 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         Layout_GetPartPos(statusMenu->lay, Layout_FindPart(statusMenu->lay, (int)g_StatusMenuFont00Part), &p);
         p.x -= 8.0f;
         Color c = Layout_GetPartColorNamed(statusMenu->lay, g_StatusMenuFont00Part);
-        Layout_DrawText(statusMenu->lay, &p, &g_LayoutTextScale, nm->a, c.word, 16, 3);
+        Layout_DrawText(statusMenu->lay, &p, (Pos2W *)&g_LayoutTextScale, nm->a, c.word, 16, 3);
         p.x += g_DefaultTextSize * (Text_MeasureExpanded((unsigned char *)nm->a, -1) + 1);
-        Layout_DrawText(statusMenu->lay, &p, &g_LayoutTextScale, nm->b, c.word, 16, 3);
+        Layout_DrawText(statusMenu->lay, &p, (Pos2W *)&g_LayoutTextScale, nm->b, c.word, 16, 3);
     }
     {
         const char *q = nm->c;
@@ -125,7 +129,7 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         int n = Text_MeasureExpanded((unsigned char *)q, -1);
         p.x -= n * g_LayoutTextScale.x;
         Color c = Layout_GetPartColorNamed(statusMenu->lay, g_StatusMenuFont04Part);
-        Layout_DrawText(statusMenu->lay, &p, &g_LayoutTextScale, q, c.word, 16, 3);
+        Layout_DrawText(statusMenu->lay, &p, (Pos2W *)&g_LayoutTextScale, q, c.word, 16, 3);
     }
     {
         Pos2W p(0.0f, 0.0f);
@@ -139,10 +143,10 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
     EquipParam *it = (EquipParam *)Equip_GetSlot0();
     if (it) {
         Layout_DrawTextNamed(
-            statusMenu->lay, g_StatusMenuFont01Part, &g_LayoutTextScale, it->name, &Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
+            statusMenu->lay, g_StatusMenuFont01Part, (Pos2W *)&g_LayoutTextScale, it->name, &Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
         statusMenu->s240.flags &= ~g_SurfaceHidden;
     } else {
-        Layout_DrawTextNamed(statusMenu->lay, g_StatusMenuFont01Part, &g_LayoutTextScale, g_EquipSlotEmptyText,
+        Layout_DrawTextNamed(statusMenu->lay, g_StatusMenuFont01Part, (Pos2W *)&g_LayoutTextScale, g_EquipSlotEmptyText,
             &Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
         statusMenu->s240.flags |= g_SurfaceHidden;
     }
@@ -159,10 +163,10 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         EquipParam *it = (EquipParam *)Equip_GetSlot1();
         if (it) {
             Layout_DrawTextNamed(
-                statusMenu->lay, g_StatusMenuFont02Part, &g_LayoutTextScale, it->name, &Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
+                statusMenu->lay, g_StatusMenuFont02Part, (Pos2W *)&g_LayoutTextScale, it->name, &Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
             statusMenu->s290.flags &= ~g_SurfaceHidden;
         } else {
-            Layout_DrawTextNamed(statusMenu->lay, g_StatusMenuFont02Part, &g_LayoutTextScale, g_EquipSlotEmptyText,
+            Layout_DrawTextNamed(statusMenu->lay, g_StatusMenuFont02Part, (Pos2W *)&g_LayoutTextScale, g_EquipSlotEmptyText,
                 &Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
             statusMenu->s290.flags |= g_SurfaceHidden;
         }
@@ -255,9 +259,9 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
     bool five = statusMenu->row == 5;
     if (five) {
         const char *t1 = ChaData_Text2(best);
-        Layout_DrawText(statusMenu->lay, &p2, &g_LayoutTextScale, t1, w.word, 16, 3);
+        Layout_DrawText(statusMenu->lay, &p2, (Pos2W *)&g_LayoutTextScale, t1, w.word, 16, 3);
         const char *t2 = ChaData_Text3(best);
-        Layout_DrawText(statusMenu->lay, &p3, &g_LayoutTextScale, t2, w.word, 16, 3);
+        Layout_DrawText(statusMenu->lay, &p3, (Pos2W *)&g_LayoutTextScale, t2, w.word, 16, 3);
         if (t1 || t2) {
             int res = Skill_GetIcon(best);
             Surface_SetResource((Surface *)&statusMenu->sE80, res);
@@ -272,9 +276,9 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         if (n < k) {
             int id = ServantSkill_GetNth(n, 0);
             const char *t1 = ChaData_Text2(id);
-            Layout_DrawText(statusMenu->lay, &p2, &g_LayoutTextScale, t1, w.word, 16, 3);
+            Layout_DrawText(statusMenu->lay, &p2, (Pos2W *)&g_LayoutTextScale, t1, w.word, 16, 3);
             const char *t2 = ChaData_Text3(id);
-            Layout_DrawText(statusMenu->lay, &p3, &g_LayoutTextScale, t2, w.word, 16, 3);
+            Layout_DrawText(statusMenu->lay, &p3, (Pos2W *)&g_LayoutTextScale, t2, w.word, 16, 3);
             if (t1 || t2) {
                 int res = Skill_GetIcon(id);
                 Surface_SetResource((Surface *)&statusMenu->sE80, res);

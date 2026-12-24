@@ -1,10 +1,6 @@
 #include "game/item_funcs.h"
-
-struct S1 {
-    int count;
-};
-
-extern "C" S1 *g_ItemTable;
+#include "game/item_globals.h"
+#include "game/item_param.h"
 
 int Item_Count(void)
 {

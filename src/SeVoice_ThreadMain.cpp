@@ -1,6 +1,7 @@
 #include "game/sound.h"
 #include "game/se_voice_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/se_voice_globals.h"
 
 extern "C" {
 struct SndSys {
@@ -9,8 +10,6 @@ struct SndSys {
     SeVoice ch[32];
 };
 
-extern unsigned char g_SeVoiceThreadRunning;
-extern void *g_SeVoiceBuffers[2];
 static SndSys *g_SeVoices;
 
 void func_0899B564(void *);

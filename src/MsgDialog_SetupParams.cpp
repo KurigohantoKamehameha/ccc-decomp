@@ -1,5 +1,6 @@
 #include "game/libc_funcs.h"
 #include "game/save_data_funcs.h"
+#include "game/system_dialog_globals.h"
 
 struct MsgDialog;
 extern "C" {
@@ -27,13 +28,11 @@ typedef struct Param {
     char right[0x40];
 } Param;
 
-extern int g_SystemDialog;
-
 void MsgDialog_SetupParams(MsgDialog *unused, Param *p, Info info)
 {
     int size = sizeof(Param);
     memset(p, 0, sizeof(Param));
-    SaveData_SetSystemParams(g_SystemDialog, p);
+    SaveData_SetSystemParams((int)g_SystemDialog, p);
     p->size = size;
     if (info.hasMessage == 0) {
         p->mode = 0;

@@ -5,9 +5,8 @@
 #include "game/sg_asset_funcs.h"
 #include "game/sg_screen_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/sg_asset_globals.h"
 extern "C" {
-extern const PartId D_089B9460[8];
-extern const PartId D_089B92E0[4];
 extern const char *g_SgPakExt;
 
 static inline void ReleasePak(const char *name)

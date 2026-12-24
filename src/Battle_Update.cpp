@@ -13,6 +13,9 @@
 #include "game/list_funcs.h"
 #include "game/script_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/battle_fade_globals.h"
+#include "game/camera_globals.h"
+#include "game/sound_globals.h"
 
 inline void Kill(BattleUnit *u)
 {
@@ -38,12 +41,6 @@ inline void Kill(BattleUnit *u)
 struct Snd;
 struct Mg;
 struct Eff;
-
-extern "C" {
-extern Snd *g_Sound;
-extern Mg *g_Camera;
-extern Eff *g_BattleFadeEffect;
-}
 
 struct Step {
     BattleUnit *const *p;

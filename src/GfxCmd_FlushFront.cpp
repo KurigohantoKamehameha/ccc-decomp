@@ -1,8 +1,7 @@
 #include "game/gfx_cmd_funcs.h"
 #include "game/prim_filter_funcs.h"
 #include "game/psp_funcs.h"
-
-extern "C" int g_GfxLayerCount;
+#include "game/gfx_globals.h"
 
 void GfxCmd_FlushFront(void)
 {

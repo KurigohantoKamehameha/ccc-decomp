@@ -1,4 +1,6 @@
 #include "game/item_param_funcs.h"
+#include "game/equip_globals.h"
+#include "game/item_globals.h"
 
 extern "C" {
 typedef struct ItemEnt {
@@ -23,14 +25,11 @@ typedef struct EquipTbl {
     EquipEnt *e;
 } EquipTbl;
 
-extern ItemTbl *g_ItemTable;
-extern EquipTbl *g_EquipTable;
-
 int ItemParam_IndexOf(int kind, int id)
 {
     int idx = 0;
     {
-        ItemTbl *t = g_ItemTable;
+        ItemTbl *t = (ItemTbl *)g_ItemTable;
         int i;
         for (i = 0; i < t->n; i++) {
             if (t->e[i].kind == kind && t->e[i].id == id)
@@ -39,7 +38,7 @@ int ItemParam_IndexOf(int kind, int id)
         }
     }
     {
-        EquipTbl *t = g_EquipTable;
+        EquipTbl *t = (EquipTbl *)g_EquipTable;
         int i;
         for (i = 0; i < t->n; i++) {
             if (t->e[i].kind == kind && t->e[i].id == id)

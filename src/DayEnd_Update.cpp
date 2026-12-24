@@ -4,6 +4,7 @@ extern "C" {
 #include "game/day_end.h"
 #include "game/day_end_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/day_end_globals.h"
 }
 
 extern "C" {
@@ -13,9 +14,7 @@ struct M {
     int x;
 };
 
-extern const ScreenStateFunc D_089BBBC0;
 extern const ScreenStateFunc D_089BBBC8;
-extern const ScreenStateFunc D_089BBBD0;
 
 extern void DayEnd_Update(DayEnd *dayEnd)
 {

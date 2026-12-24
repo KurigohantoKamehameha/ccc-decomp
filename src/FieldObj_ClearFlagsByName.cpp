@@ -1,8 +1,9 @@
+#include "game/field_obj_globals.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 int strcmp(int, int);
-extern int g_FieldObjLists;
 
 void FieldObj_ClearFlagsByName(int arg0, int arg1)
 {

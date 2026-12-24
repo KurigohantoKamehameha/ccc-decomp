@@ -2,6 +2,7 @@
 #include "game/layout.h"
 #include "game/dungeon_select_funcs.h"
 #include "game/flag_funcs.h"
+#include "game/game_globals.h"
 
 struct Msg {
     int a;
@@ -36,7 +37,6 @@ struct C {
 
 extern "C" {
 extern const ScreenStateFunc DungeonSelect_UpdateOpen_method;
-extern const char D_089BCAA0[1];
 int Layout_PlayMotion(Layout *, int, int, int);
 int Layout_TryPlayMotion(Layout *, int, int, int);
 int Layout_IsMotionStop(Layout *);

@@ -8,10 +8,10 @@
 #include "game/field_trap_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/bg_field_funcs.h"
+#include "game/sound_globals.h"
+#include "game/status_list_globals.h"
+#include "game/status_menu_globals.h"
 extern "C" {
-extern int g_StatusPool;
-extern DListNode g_StatusList;
-extern void *g_Sound;
 extern double D_08A202F8;
 void FieldEffect_SpawnAt(int, Vec3WA *);
 }

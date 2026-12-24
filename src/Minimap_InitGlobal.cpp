@@ -1,7 +1,7 @@
 #include "game/minimap_funcs.h"
 #include "game/minimap_flags_funcs.h"
+#include "game/minimap_globals.h"
 
-extern "C" char g_EnemyFlags[];
 extern "C" char D_08A2949C[];
 extern "C" int __record_needed_destruction(void *);
 

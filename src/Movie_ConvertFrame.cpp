@@ -2,6 +2,7 @@
 #include "game/movie_funcs.h"
 #include "game/movie_video_funcs.h"
 #include "game/psp_funcs.h"
+#include "game/movie_globals.h"
 
 extern "C" {
 struct AvcCscInfo {
@@ -9,13 +10,7 @@ struct AvcCscInfo {
     int pad[4];
 };
 
-struct Fade {
-    bool on;
-    int count;
-};
-
 extern const float D_08A1D348[];
-extern Fade g_MoviePlayback;
 extern char D_08ADFDC0[];
 extern const short D_08A1D354[];
 int sceMpegAvcCsc(void *, void *, AvcCscInfo *, int, void *);
@@ -89,17 +84,17 @@ int Movie_ConvertFrame(MovieVideo *self, void *src)
         sceGuSetStatus(0x15, 1);
         sceGuFinish();
         sceGuSync(0, 0);
-        if (g_MoviePlayback.on) {
+        if ((*(bool *)&g_MoviePlayback.skipping)) {
             sceGuStart(0, D_08ADFDC0, 0x10000);
             sceGuBlendFunc(0, 2, 3, 0, 0);
             sceGuEnable(4);
             sceGuDisable(9);
-            sceGuColor(ClampFloatToInt(Clamp(g_MoviePlayback.count / 5.0f, 0.0f, 1.0f) * 255.0f, 0, 255) << 24);
+            sceGuColor(ClampFloatToInt(Clamp(g_MoviePlayback.fadeFrame / 5.0f, 0.0f, 1.0f) * 255.0f, 0, 255) << 24);
             sceGuDrawArray(6, (void *)0x800100, 2, 0, D_08A1D354);
             sceGuEnable(9);
             sceGuFinish();
             sceGuSync(0, 0);
-            g_MoviePlayback.count++;
+            g_MoviePlayback.fadeFrame++;
         }
     }
     return ret;

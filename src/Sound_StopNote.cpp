@@ -2,11 +2,11 @@
 #include "game/psp_funcs.h"
 #include "game/se_voice_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/se_globals.h"
 
 extern "C" {
-extern char *g_SeVoices;
 int func_0899B6F8(int);
-#define CH(o) ((SeVoices *)(g_SeVoices + (o)))
+#define CH(o) ((SeVoices *)(((char *)g_SeVoices) + (o)))
 
 void Sound_StopNote(int id, int n)
 {

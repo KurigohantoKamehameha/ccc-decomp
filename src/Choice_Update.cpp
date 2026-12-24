@@ -5,6 +5,7 @@
 #include "game/choice_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/menu_indicator_funcs.h"
+#include "game/choice_globals.h"
 
 struct Model;
 
@@ -18,7 +19,6 @@ struct ChoiceLayout {
 };
 
 extern "C" void *g_GameState;
-extern "C" char D_089BCD18[1];
 
 struct Card {
     char pad[0x48];

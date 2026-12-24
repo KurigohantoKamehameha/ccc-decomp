@@ -1,8 +1,7 @@
 #include "game/dungeon_next_funcs.h"
-
-extern "C" int g_DungeonNext;
+#include "game/dungeon_next_globals.h"
 
 int DungeonNext_Get(void)
 {
-    return g_DungeonNext;
+    return (int)g_DungeonNext;
 }

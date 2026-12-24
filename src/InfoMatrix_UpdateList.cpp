@@ -7,6 +7,7 @@ extern "C" {
 #include "game/layout_funcs.h"
 #include "game/menu_input_funcs.h"
 #include "game/se_funcs.h"
+#include "game/layout_globals.h"
 
 struct MenuState {
     char pad00[16];
@@ -26,7 +27,6 @@ struct Screen {
     int changed;
 };
 
-extern int g_LayoutHidden;
 extern const ScreenStateFunc InfoMatrix_UpdateClose_method;
 
 void InfoMatrix_UpdateList(Screen *screen)

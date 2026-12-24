@@ -1,11 +1,11 @@
 #include "game/area_shape_funcs.h"
+#include "game/area_shape_globals.h"
 
 #define NULL 0
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_AreaShapeList;
 
 void *AreaShape_FindById(int arg0)
 {

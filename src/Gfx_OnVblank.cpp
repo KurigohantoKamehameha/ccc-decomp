@@ -1,7 +1,7 @@
 #include "game/gfx_funcs.h"
+#include "game/frame_globals.h"
 
 extern "C" int g_VblankCount;
-extern "C" int g_FrameVblanks;
 
 void Gfx_OnVblank(void)
 {

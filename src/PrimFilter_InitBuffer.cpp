@@ -1,7 +1,7 @@
 #include "game/edram_funcs.h"
 #include "game/prim_filter_funcs.h"
+#include "game/prim_filter_globals.h"
 
-extern "C" void *g_PrimFilterBuffer;
 extern "C" const char D_089BE420[];
 
 void PrimFilter_InitBuffer(void)

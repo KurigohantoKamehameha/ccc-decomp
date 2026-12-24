@@ -1,6 +1,5 @@
 #include "game/field_scene_funcs.h"
-
-extern "C" void *g_FieldScene;
+#include "game/field_scene_globals.h"
 
 int FieldScene_UpdateOpen(int arg0, int arg1, int arg2, int arg3)
 {

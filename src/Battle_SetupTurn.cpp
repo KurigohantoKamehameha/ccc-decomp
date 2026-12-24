@@ -8,6 +8,7 @@
 #include "game/chara_funcs.h"
 #include "game/game_camera_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/camera_globals.h"
 
 struct BattleView : Battle {
     void Show(int k);
@@ -16,7 +17,6 @@ struct BattleView : Battle {
 extern "C" {
 struct Hud;
 
-extern void *g_Camera;
 void func_08821E40(int);
 
 inline BattleUnit *At(BattleUnit **u, int i)

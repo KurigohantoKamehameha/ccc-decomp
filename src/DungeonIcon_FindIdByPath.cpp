@@ -1,6 +1,7 @@
 #include "game/dungeon_icon_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/path_funcs.h"
+#include "game/dungeon_icon_globals.h"
 
 extern "C" {
 typedef struct Asset
@@ -11,9 +12,6 @@ typedef struct Asset
     const char *name;
     unsigned int flags;
 } Asset;
-
-extern const Asset g_DungeonIcons[36];
-extern const Asset g_DungeonIconsEx[4];
 
 int DungeonIcon_FindIdByPath(const char *path)
 {
@@ -26,7 +24,7 @@ int DungeonIcon_FindIdByPath(const char *path)
 
     unsigned int firstIndex = 0;
     do {
-        const Asset *current = &g_DungeonIcons[firstIndex];
+        const Asset *current = (const Asset *)&g_DungeonIcons[firstIndex];
         if (strcmp(name, current->name) == 0) {
             result = current->id;
             break;
@@ -36,7 +34,7 @@ int DungeonIcon_FindIdByPath(const char *path)
 
     unsigned int secondIndex = 0;
     do {
-        const Asset *current = &g_DungeonIconsEx[secondIndex];
+        const Asset *current = (const Asset *)&g_DungeonIconsEx[secondIndex];
         if (strcmp(name, current->name) == 0) {
             result = current->id;
             break;

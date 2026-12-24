@@ -1,14 +1,13 @@
 #include "game/screen_buffers.h"
 #include "game/psp_funcs.h"
 #include "game/screen_fx_funcs.h"
+#include "game/frame_globals.h"
+#include "game/screen_fx_globals.h"
 
 extern "C" {
 struct Vtx {
     unsigned short x, y, z;
 };
-
-extern int g_FrameIndex;
-extern int g_GuPixelFormat;
 
 void ScreenFx_Begin(ScreenBuffers *screenBuffers)
 {

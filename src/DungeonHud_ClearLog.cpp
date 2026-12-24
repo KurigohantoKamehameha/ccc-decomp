@@ -1,9 +1,8 @@
 #include "game/dungeon_hud_funcs.h"
 #include "game/dungeon_log_funcs.h"
 #include "game/sound_funcs.h"
-
-extern "C" int g_DungeonHud;
-extern "C" int g_Sound;
+#include "game/dungeon_hud_globals.h"
+#include "game/sound_globals.h"
 
 void DungeonHud_ClearLog(void)
 {

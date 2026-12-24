@@ -1,8 +1,7 @@
 #include "game/effect_screen_funcs.h"
-
-extern "C" int g_EffectWorkBuffer;
+#include "game/effect_globals.h"
 
 void EffectScreen_SetWorkBuffer(int x)
 {
-    g_EffectWorkBuffer = x;
+    (*(int *)g_EffectWorkBuffer) = x;
 }

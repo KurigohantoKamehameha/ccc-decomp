@@ -1,9 +1,9 @@
 #include "game/mem_funcs.h"
 #include "game/prim_task_funcs.h"
 #include "game/task_funcs.h"
+#include "game/prim_task_globals.h"
 
 extern "C" {
-extern int D_08A2D4B0;
 
 void PrimTask_Dtor(int param_1, unsigned int param_2)
 {

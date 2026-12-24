@@ -5,12 +5,12 @@
 #include "game/layout_res_funcs.h"
 #include "game/skill_icon_funcs.h"
 #include "game/task_funcs.h"
+#include "game/layout_globals.h"
+#include "game/task_globals.h"
 
 extern "C" {
 extern char SkillIcon_vtable[1], s_interface_cmn_i_con_ski_dat[1];
 extern const ScreenStateFunc g_SkillIconStateNone;
-extern void *g_RootTask;
-extern int g_LayoutHidden;
 void SkillIconState_Ctor(void *);
 
 SkillIcon *SkillIcon_Ctor(SkillIcon *icon)

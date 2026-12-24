@@ -8,6 +8,7 @@ extern "C" {
 #include "game/event_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dungeon_hud_globals.h"
 
 struct Model {
     int f0;
@@ -28,8 +29,6 @@ struct Holder {
     int f0;
     Map *map;
 };
-
-extern DungeonHud *g_DungeonHud;
 
 static inline bool Pad_NoPress()
 {

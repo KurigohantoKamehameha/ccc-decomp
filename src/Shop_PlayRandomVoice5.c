@@ -1,9 +1,9 @@
 #include "game/libc_funcs.h"
 #include "game/shop_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/sound_globals.h"
 
 extern char g_ShopVoices5[1];
-extern int g_Sound;
 
 void Shop_PlayRandomVoice5(Shop *shop)
 {

@@ -1,7 +1,7 @@
 #include "game/scenes.h"
 #include "game/load_wait_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" struct LoadWait *g_LoadWait;
+#include "game/load_wait_globals.h"
 
 bool LoadWait_Create(int *arg0)
 {

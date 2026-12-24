@@ -1,6 +1,5 @@
 #include "game/battle_effect_funcs.h"
-
-extern "C" void *g_BattleEffectLoader;
+#include "game/battle_effect_loader_globals.h"
 
 void BattleEffect_UpdateCurrentLoad(void)
 {

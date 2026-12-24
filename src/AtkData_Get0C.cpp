@@ -1,6 +1,5 @@
 #include "game/atk_data_funcs.h"
-
-extern "C" unsigned char *g_AtkDataTbl;
+#include "game/atk_data_globals.h"
 
 short AtkData_Get0C(int i)
 {

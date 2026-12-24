@@ -1,12 +1,12 @@
 #include "game/tutorial.h"
 #include "game/tutorial_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
+#include "game/tutorial_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_Tutorial;
-extern int g_RootTask;
 extern int Tutorial_vtable;
 
 void *Tutorial_Ctor(Tutorial *tutorial, int page)

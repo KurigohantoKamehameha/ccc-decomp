@@ -3,6 +3,7 @@
 #include "game/actor_funcs.h"
 #include "game/field_effect_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/camera_globals.h"
 
 struct C {
     float r, g, b, a;
@@ -18,10 +19,6 @@ struct O {
     char s[0x3C];
     C col;
 };
-
-extern "C" {
-extern GameCamera *g_Camera;
-}
 
 inline Vec3WA Pos(void *a)
 {

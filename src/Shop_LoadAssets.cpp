@@ -19,12 +19,12 @@
 #include "game/file_ref_funcs.h"
 #include "game/file_funcs.h"
 #include "game/list_cursor_funcs.h"
+#include "game/day_result_globals.h"
+#include "game/layout_globals.h"
+#include "game/shop_globals.h"
+#include "game/sound_globals.h"
+#include "game/task_globals.h"
 extern "C" {
-struct Ref {
-    int a, b;
-    void *buffer, *entries;
-    int entryCount;
-};
 
 struct S {
     char p[0x44];
@@ -63,11 +63,8 @@ extern const char s_interface_shop_shop_00_all_dat[1], s_interface_shop_shop_01_
     s_interface_shop_0000_mob[1], s_interface_shop_0001_mob[1], s_interface_shop_shop_00_txb[1],
     s_interface_shop_msg_bin[1], s_interface_shop_shopList_bin[1];
 extern const ScreenStateFunc Shop_UpdateTopMenu_method;
-extern Ref g_ShopFiles;
-extern void *g_Sound, *g_RootTask;
 extern PartId D_089BA690[2], D_089BA818[29];
 extern const char *g_ShopCursorPart[1], *g_ShopHiddenParts[16];
-extern int g_LayoutHidden, D_08A2933C, D_089BB8A8;
 void *__vec_new(void *, int, int, void *(*)(void *));
 void *ShopState_Ctor(void *);
 int LayoutRes_Load(const char *, int, int);
@@ -143,19 +140,19 @@ void *Shop_LoadAssets(void *menuArg)
         return menu;
     if (!TexBank_Load((char *)s_interface_shop_shop_00_txb, 0x130, 0))
         return menu;
-    if (!FileRef_Load((int)s_interface_shop_msg_bin, (FileRef *)&g_ShopFiles.a, (int)&g_ShopFiles.b))
+    if (!FileRef_Load((int)s_interface_shop_msg_bin, (FileRef *)&(*(int *)&g_ShopFiles.text.data), (int)&g_ShopFiles.text.size))
         return menu;
     Sound_LoadBank((Sound *)g_Sound, 6);
     unsigned int size = 0;
     void *buf = File_Load(s_interface_shop_shopList_bin, 0, (int *)&size, -1, 0, 0);
     if (buf) {
-        g_ShopFiles.buffer = buf;
-        g_ShopFiles.entries = buf;
-        g_ShopFiles.entryCount = size / 0x1C;
+        g_ShopFiles.stockFile = buf;
+        g_ShopFiles.stock = (ShopStock *)buf;
+        g_ShopFiles.stockCount = size / 0x1C;
     }
     Task_AddChild((Task *)g_RootTask, (Task *)menu);
     Task_SetPriority((Task *)menu, 7);
-    FileRef_Set((PopupDialog *)menu->text, g_ShopFiles.a, g_ShopFiles.b);
+    FileRef_Set((PopupDialog *)menu->text, (*(int *)&g_ShopFiles.text.data), g_ShopFiles.text.size);
     Layout_Setup((Layout *)menu->l240, 0x403, 0x402, 0x130, 0, 1);
     Layout_Setup((Layout *)menu->l2A0, 0x404, 0x403, 0x130, 0, 1);
     for (unsigned int i = 0; i < 2; i++)

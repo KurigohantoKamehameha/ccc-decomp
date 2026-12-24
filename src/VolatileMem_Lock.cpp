@@ -1,8 +1,7 @@
 #include "game/volatile_mem_funcs.h"
+#include "game/volatile_mem_globals.h"
 
 extern "C" {
-extern int g_VolatileMemBase;
-extern int g_VolatileMemSize;
 int sceKernelVolatileMemLock(...);
 
 unsigned int VolatileMem_Lock(unsigned int *param_1, unsigned int *param_2)

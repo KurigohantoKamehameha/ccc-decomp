@@ -1,7 +1,7 @@
 #include "game/movie_time_funcs.h"
+#include "game/movie_globals.h"
 
 extern "C" {
-extern int g_MovieFrameTicks;
 
 unsigned int MovieTime_Push(MovieTime *movieTime, int param_2)
 {

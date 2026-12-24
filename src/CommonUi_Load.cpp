@@ -13,11 +13,11 @@
 #include "game/layout_funcs.h"
 #include "game/layout_script_funcs.h"
 #include "game/motion_pak_funcs.h"
+#include "game/common_ui_globals.h"
+#include "game/sound_globals.h"
 
 extern "C" {
-extern void *g_CommonMotionPaks[2];
 extern int g_CommonUiSounds[1];
-extern void *g_Sound;
 extern const char s_noiz[1];
 extern const char s_interface_cmn_i_con_txb[1];
 extern const char s_interface_cmn_arrow_txb[1];
@@ -99,8 +99,8 @@ void CommonUi_Load(void)
     FieldObj_LoadScript(s_obj_cmn_0000_dat, 0);
     for (int i = 0; i < 1; i++)
         g_CommonUiSounds[i] = 0;
-    g_CommonMotionPaks[0] = MotionPak_Load(s_chr_cmn_0000_mob, 0);
-    g_CommonMotionPaks[1] = MotionPak_Load(s_chr_cmn_0001_mob, 0);
+    g_CommonMotionPaks[0] = (int)MotionPak_Load(s_chr_cmn_0000_mob, 0);
+    g_CommonMotionPaks[1] = (int)MotionPak_Load(s_chr_cmn_0001_mob, 0);
     File_Load(s_chr_cmn_proc_dat, 0, 0, -1, 0, 0);
     Sound_LoadBank((Sound *)g_Sound, 0);
     Sound_LoadBank((Sound *)g_Sound, 1);

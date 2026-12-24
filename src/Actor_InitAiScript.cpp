@@ -4,9 +4,9 @@
 #include "game/script_funcs.h"
 #include "game/heap3_funcs.h"
 #include "game/design_data_funcs.h"
+#include "game/mem_globals.h"
 
 extern "C" {
-extern int g_ArrayHeaderSize;
 Script *Field_GetScript(void);
 Script *__vec_new(int, int, int, Script *(*)(Script *));
 Script *func_0898854C(char *, int, int, Script *(*)(Script *), int);

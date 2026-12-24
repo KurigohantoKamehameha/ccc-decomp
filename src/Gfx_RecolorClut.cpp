@@ -1,14 +1,14 @@
 #include "game/color.h"
 #include "game/palette.h"
 #include "game/gfx_funcs.h"
+#include "game/gfx_globals.h"
+#include "game/gfx_cmd_globals.h"
 extern "C" {
 typedef struct Tex {
     int pad0[3];
     Palette *clut;
 } Tex;
 
-extern int g_RecolorMode;
-extern Rgba g_RecolorColor;
 #define LUM(r, g, b) ((r) * 0.299f + (g) * 0.587f + (b) * 0.114f)
 #define MIX(from, to) ((from) + ((to) - (from)) * g_RecolorColor.r / 255)
 #define MIXF(from, to) ((from) + ((to) - (from)) * g_RecolorColor.r / 255.0f)

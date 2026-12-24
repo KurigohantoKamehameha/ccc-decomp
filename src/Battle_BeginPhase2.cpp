@@ -1,8 +1,8 @@
 #include "game/battle.h"
 #include "game/battle_funcs.h"
+#include "game/battle_globals.h"
 
 extern "C" {
-extern signed char g_BattlePhase2Arg;
 
 int Battle_BeginPhase2(Battle *battle, int arg1)
 {

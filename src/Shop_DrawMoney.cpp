@@ -5,12 +5,11 @@
 #include "game/shop_funcs.h"
 #include "game/number_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/shop_globals.h"
+#include "game/text_globals.h"
 
 extern "C" {
 extern const char *g_ShopSharNo0107Part;
-extern const float g_DigitWidth;
-extern const float g_SmallDigitWidth, D_089B85DC;
-extern const int g_ShopDigitImages[10];
 
 inline Pos2 Size()
 {

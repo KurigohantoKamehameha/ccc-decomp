@@ -1,7 +1,6 @@
 #include "game/chara_anim_paks_funcs.h"
 #include "game/heap_funcs.h"
-
-extern "C" char D_089A84C8[1];
+#include "game/chara_anim_paks_globals.h"
 
 int CharaAnimPaks_New(int p0)
 {

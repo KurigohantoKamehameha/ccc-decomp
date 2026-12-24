@@ -2,6 +2,7 @@
 #include "game/rng.h"
 #include "game/battle_unit_funcs.h"
 #include "game/flag_funcs.h"
+#include "game/battle_unit_globals.h"
 
 struct Chara;
 
@@ -33,8 +34,6 @@ inline bool HasAt(EffectGroup *g, int i, int j)
     Flag_Split(j, &word, &bit);
     return (g[i].flags[word] & (1 << bit)) != 0;
 }
-
-extern "C" const int g_BuffEffects[21];
 
 inline bool AnyAt(EffectGroup *g, int j)
 {

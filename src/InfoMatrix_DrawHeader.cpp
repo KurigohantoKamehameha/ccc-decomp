@@ -4,6 +4,7 @@
 #include "game/gfx_funcs.h"
 #include "game/text_funcs.h"
 #include "game/info_matrix_funcs.h"
+#include "game/text_globals.h"
 
 struct __attribute__((aligned(16))) A2 : Vec2 {};
 
@@ -36,7 +37,6 @@ struct S {
 extern "C" {
 extern int D_08A2D8B0, D_08A2D8B4, D_08A2D8B8, D_08A2D8BC, D_08A2D8C0;
 extern Vec2 D_08A2D8D0, D_08A2D8E0, D_08A2D8F0, D_08A2D900, D_08A2D910;
-extern float g_DefaultTextSize;
 void Layout_GetPartPos(Layout *, int, Vec2 *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 }

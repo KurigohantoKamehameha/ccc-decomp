@@ -11,6 +11,7 @@
 #include "game/design_data_funcs.h"
 #include "game/field_status_funcs.h"
 #include "game/bg_field_funcs.h"
+#include "game/sound_globals.h"
 
 struct Ref {
     char p[0x24];
@@ -24,7 +25,6 @@ struct Ent {
 
 extern "C" {
 extern GameState g_GameState;
-extern void *g_Sound;
 void FieldEffect_SpawnAt(int, Vec3WA *);
 }
 

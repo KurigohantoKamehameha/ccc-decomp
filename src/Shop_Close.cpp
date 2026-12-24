@@ -3,9 +3,9 @@
 #include "game/game_flags.h"
 #include "game/field_funcs.h"
 #include "game/shop_funcs.h"
+#include "game/shop_globals.h"
 
 extern "C" {
-extern Shop *g_Shop;
 
 void Shop_Close(void)
 {

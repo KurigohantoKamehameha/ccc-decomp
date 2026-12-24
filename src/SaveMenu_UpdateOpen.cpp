@@ -7,6 +7,8 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/save_menu_funcs.h"
 #include "game/se_funcs.h"
+#include "game/layout_globals.h"
+#include "game/menu_globals.h"
 
 struct Color {
     unsigned char r, g, b, a;
@@ -19,7 +21,6 @@ struct Color {
 };
 
 extern "C" {
-extern const char *D_08A2933C, *g_MenuCursorPart;
 extern const PartId D_089B90B8[4], D_089B90D8[3];
 extern const char s_stm_cgr_00_00[1], s_stm_cgr_01_00[1];
 extern const ScreenStateFunc SaveMenu_Update_method;
@@ -45,7 +46,7 @@ void SaveMenu_UpdateOpen(SaveMenu *menu)
         break;
     case 1:
         Layout_Setup(&menu->layout, 0x405, 0x405, 0x133, 1, 1);
-        Layout_SetFlags(&menu->layout, D_08A2933C);
+        Layout_SetFlags(&menu->layout, (const char *)D_08A2933C);
         Layout_SetPartPriorityNamed(&menu->layout, g_MenuCursorPart, 0xE);
         if (SaveMenu_HasTwoEntries(menu)) {
             for (unsigned int i = 0; i < 4; i++)

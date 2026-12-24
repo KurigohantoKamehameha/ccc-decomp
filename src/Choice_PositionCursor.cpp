@@ -3,6 +3,7 @@
 #include "game/choice_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/choice_globals.h"
 
 extern "C" {
 typedef struct LayoutSlot {
@@ -10,7 +11,7 @@ typedef struct LayoutSlot {
     void *mob;
 } LayoutSlot;
 
-extern char D_089BCD28[1], D_089BCD34[1], D_089BCD18[1];
+extern char D_089BCD28[1], D_089BCD34[1];
 
 void Choice_PositionCursor(Choice *screen)
 {

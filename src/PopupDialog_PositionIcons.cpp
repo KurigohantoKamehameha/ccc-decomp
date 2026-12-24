@@ -3,6 +3,7 @@
 #include "game/vec_copy.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/selection_parts.h"
+#include "game/popup_dialog_globals.h"
 
 typedef union Color {
     unsigned int word;
@@ -24,7 +25,6 @@ inline Pos2 &operator+=(Pos2 &pos, const Pos2 &offset)
     return pos;
 }
 
-extern "C" const char *g_PopupDialogSharCsr00Part;
 extern "C" const char s_shar_32x32_02_2[1];
 extern "C" void Layout_SetPartOffsetNamed(Layout *, const char *, Pos2 *);
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);

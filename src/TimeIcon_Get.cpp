@@ -1,8 +1,7 @@
 #include "game/time_icon_funcs.h"
-
-extern "C" int g_TimeIcon;
+#include "game/time_icon_globals.h"
 
 int TimeIcon_Get(void)
 {
-    return g_TimeIcon;
+    return (int)g_TimeIcon;
 }

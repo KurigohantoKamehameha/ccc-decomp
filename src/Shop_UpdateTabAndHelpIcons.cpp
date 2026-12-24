@@ -4,6 +4,7 @@
 #include "game/selection_parts.h"
 #include "game/shop_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/dungeon_menu_globals.h"
 extern int g_ShopBgParts[3], g_ShopMenuFontParts[3];
 
 static inline void BindPart(Shop *s, const int *ids, int slot, int index)
@@ -16,7 +17,6 @@ static inline void BindPart(Shop *s, const int *ids, int slot, int index)
 
 extern "C" char D_089BBAF8[1];
 extern "C" char D_089BBAFC[1];
-extern "C" char D_089BBAB0[1];
 
 void Shop_UpdateTabAndHelpIcons(Shop *shop)
 {

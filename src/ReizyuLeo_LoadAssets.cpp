@@ -4,12 +4,12 @@
 #include "game/res_table_funcs.h"
 #include "game/task_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/task_globals.h"
 
 extern "C" {
 extern char s_interface_reizyu_leo_rei_10_dat[1];
 extern char s_interface_reizyu_leo_rei_10_mot_mob[1];
 extern char s_interface_reizyu_leo_rei_10_txb[1];
-extern int g_RootTask;
 extern int ReizyuLeo_vtable;
 
 int ReizyuLeo_LoadAssets(int param_1)

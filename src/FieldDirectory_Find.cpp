@@ -3,6 +3,7 @@
 #include "game/dungeon_icon_funcs.h"
 #include "game/field_directory_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/field_globals.h"
 
 extern "C" {
 typedef struct Rec {
@@ -15,8 +16,6 @@ typedef struct Item {
     char b[0x30];
 } Item;
 
-extern int *g_FieldDirList;
-extern int *g_FieldFileList;
 #define TEXTS(buf)                                                                                                     \
     memset(buf, 0, 0x80);                                                                                              \
     BustTex_BuildFieldPath(buf, 0x80, j);                                                                              \
@@ -71,13 +70,13 @@ static inline int HasI(Rec *v, int i, int j)
 
 bool FieldDirectory_Find(int id, FieldDirectory *out)
 {
-    if (!g_FieldDirList || !g_FieldFileList)
+    if (!(*(int * *)&g_FieldDirList) || !((int *)g_FieldFileList))
         return 0;
-    ItemTab *q = (ItemTab *)g_FieldFileList;
-    int cnt = *g_FieldFileList;
-    RecTab *rl = (RecTab *)g_FieldDirList;
+    ItemTab *q = (ItemTab *)((int *)g_FieldFileList);
+    int cnt = *((int *)g_FieldFileList);
+    RecTab *rl = (RecTab *)(*(int * *)&g_FieldDirList);
     Item *it = q->v;
-    int rn = *g_FieldDirList;
+    int rn = *(*(int * *)&g_FieldDirList);
     Rec *v = rl->v;
     for (int i = 0; i < rn; i++) {
         if (v[i].id == id) {

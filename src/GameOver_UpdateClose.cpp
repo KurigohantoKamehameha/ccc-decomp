@@ -1,6 +1,5 @@
 #include "game/game_over_funcs.h"
-
-extern "C" void *g_GameOver;
+#include "game/game_over_globals.h"
 
 int GameOver_UpdateClose(void)
 {

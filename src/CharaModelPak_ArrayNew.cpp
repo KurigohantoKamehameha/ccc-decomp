@@ -1,7 +1,6 @@
 #include "game/chara_model_pak_funcs.h"
 #include "game/heap_funcs.h"
-
-extern "C" char D_089BE4A0[1];
+#include "game/chara_model_pak_globals.h"
 
 int CharaModelPak_ArrayNew(int p0)
 {

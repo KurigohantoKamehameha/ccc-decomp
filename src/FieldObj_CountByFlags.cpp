@@ -1,17 +1,16 @@
 #include "game/field_obj.h"
 #include "game/field_obj_list.h"
 #include "game/field_obj_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
 #define HEAD(l) ((struct FieldObjNode *)(*(l) + 0x230))
-
-extern int g_FieldObjLists[4];
 
 int FieldObj_CountByFlags(int m1, int m2)
 {
     int n = 0;
     int i = 0;
-    int *l = g_FieldObjLists;
+    int *l = (int *)g_FieldObjLists;
     do {
         struct FieldObjNode *h = HEAD(l);
         struct FieldObjNode *p = h->next;

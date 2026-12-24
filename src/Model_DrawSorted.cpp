@@ -4,6 +4,7 @@
 #include "game/psp_funcs.h"
 #include "game/render_queue_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/render_queue_globals.h"
 
 extern "C" {
 typedef struct StateCmd {
@@ -23,8 +24,6 @@ typedef struct CallCmd {
     int op;
     int list;
 } CallCmd;
-
-extern int *g_RenderQueue;
 
 static inline void PutFog(float n, float f, int color)
 {

@@ -24,6 +24,8 @@
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/uv_anim_data_funcs.h"
+#include "game/bg_field_globals.h"
+#include "game/sound_globals.h"
 extern "C" {
 struct Ent {
     int flags;
@@ -47,8 +49,6 @@ struct Dir {
     char pad[0x37D8];
 };
 
-extern void *g_Sound;
-extern const char D_08A1FE54[1], D_08A1FE24[1], D_08A1FE34[1];
 }
 
 struct F {

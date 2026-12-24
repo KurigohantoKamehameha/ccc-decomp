@@ -1,9 +1,9 @@
 #include "game/binder_funcs.h"
 #include "game/file_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/file_globals.h"
 
 extern "C" {
-extern char D_089BE6EC[];
 void func_0897C300(int, int *);
 void func_0897C370(int, long long *);
 void func_0896E640(void);

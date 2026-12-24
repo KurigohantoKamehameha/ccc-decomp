@@ -2,6 +2,7 @@
 #include "game/list_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_system_funcs.h"
+#include "game/sound_globals.h"
 
 struct Chan {
     char pad00[0x14];
@@ -29,7 +30,6 @@ struct SoundView {
 };
 
 extern "C" {
-extern char g_SoundChannelStarted[2];
 
 void Sound_Init(SoundView *s)
 {

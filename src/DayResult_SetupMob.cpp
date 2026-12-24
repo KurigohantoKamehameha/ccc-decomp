@@ -8,6 +8,8 @@
 #include "game/mob_funcs.h"
 #include "game/sg_entry_funcs.h"
 #include "game/task_funcs.h"
+#include "game/day_result_globals.h"
+#include "game/task_globals.h"
 
 struct Sel {
     int group, level, value, flags;
@@ -15,10 +17,8 @@ struct Sel {
 };
 
 extern "C" {
-extern int g_RootTask;
 extern const char D_089BC5E4[1], D_089BC608[1], D_089BC614[1], D_089BC61C[1], D_089BC624[1], D_089BC62C[1],
     D_089BC634[1], D_089BC63C[1], D_089BC644[1];
-extern const char *D_08A294BC[2];
 Sel SgList_GetCurrent(void);
 }
 

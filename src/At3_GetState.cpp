@@ -1,6 +1,5 @@
 #include "game/at3_funcs.h"
-
-extern "C" int g_At3States[];
+#include "game/at3_globals.h"
 
 int At3_GetState(int i)
 {

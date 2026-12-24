@@ -2,10 +2,10 @@
 #include "game/master_funcs.h"
 #include "game/skill_data_funcs.h"
 #include "game/status_list_funcs.h"
+#include "game/status_list_globals.h"
+#include "game/status_menu_globals.h"
 extern "C" {
-extern int g_StatusPool;
 extern int g_GameState;
-extern int g_StatusList;
 
 inline void *inline_fn()
 {

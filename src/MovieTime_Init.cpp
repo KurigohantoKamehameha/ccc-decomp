@@ -1,6 +1,7 @@
 #include "game/movie_time.h"
 #include "game/heap_funcs.h"
 #include "game/movie_time_funcs.h"
+#include "game/movie_globals.h"
 
 template <class T> struct R {
     T *p;
@@ -16,7 +17,6 @@ struct I {
 
 extern "C" float sceDisplayGetFramePerSec(void);
 extern "C" char D_08A1D2C8[];
-extern "C" int g_MovieFrameTicks;
 
 int MovieTime_Init(MovieTime *movieTime, int a, int b, int n)
 {

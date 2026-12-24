@@ -2,8 +2,7 @@
 #include "game/time_icon.h"
 #include "game/layout_funcs.h"
 #include "game/time_icon_funcs.h"
-
-extern "C" int g_LayoutHidden;
+#include "game/layout_globals.h"
 
 void TimeIcon_Hide(TimeIcon *icon)
 {

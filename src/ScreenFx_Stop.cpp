@@ -1,7 +1,6 @@
 #include "game/screen_break.h"
 #include "game/screen_fx_funcs.h"
-
-extern "C" ScreenBreak g_ScreenBreak;
+#include "game/screen_break_globals.h"
 
 void ScreenFx_Stop(void)
 {

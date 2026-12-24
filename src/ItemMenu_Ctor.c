@@ -9,9 +9,9 @@
 #include "game/list_cursor_funcs.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
 
 extern const ScreenStateFunc ItemMenu_LoadPack_method;
-extern int g_RootTask;
 extern int ItemMenu_vtable;
 int __vec_new();
 int ItemMenuState_Ctor();

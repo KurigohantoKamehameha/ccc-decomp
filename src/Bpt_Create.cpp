@@ -1,8 +1,8 @@
 #include "game/bpt_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/bpt_globals.h"
 
 struct T;
-extern "C" T *g_Bpt;
 
 void Bpt_Create(void)
 {
@@ -13,7 +13,7 @@ void Bpt_Create(void)
             Bpt_Ctor((Bpt *)p);
             r = p;
         }
-        g_Bpt = r;
+        g_Bpt = (Bpt *)r;
         Bpt_Init((Bpt *)r);
     }
 }
