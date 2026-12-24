@@ -1422,3 +1422,5 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   func_0899C448, func_0899CB28 and func_0899CC20. func_0899CC20 is 74 off with ours.
 - func_0899CE68 follows directly after those. With ours the best draft is 47 off with the right length, only temporaries differ, and it
   needs `-fno-strength-reduce`, which no neighbour uses. Test it with Sony's 1.7.1 `-O2 -G0 -frename-registers` before more work on it.
+- _sceSsSndp_calcAddPitch is 46 off with our build (`n2 = fine * 127 / 100 + n;`), registers only. Two variables for the scaled bend in
+  the two halves give the right instruction order in both, but cost one more saved register. Also worth a test with Sony's compiler.
