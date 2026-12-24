@@ -1,3 +1,4 @@
+#include "game/palette.h"
 #include "game/tex_ref.h"
 
 extern "C" {
@@ -6,9 +7,9 @@ struct Pal;
 
 struct Set { int f0; int count; TexRef *items; void *data; };
 struct RecA { short f0, f2; unsigned short w, h; int f8; int size; char *data; int flags; Pal *pal; int f1C; };
-struct RecB { unsigned short fmt, n; int size; int f8; char *data; };
+
 struct Pal { int a[4]; char *data; };
-struct Img { int na, nb; RecA *a; RecB *b; RecA recs[1]; };
+struct Img { int na, nb; RecA *a; Palette *b; RecA recs[1]; };
 extern int g_ArrayHeaderSize;
 void *Heap3_NewArrayTagged(unsigned, int);
 void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
@@ -46,10 +47,10 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
                 a[j].data = p;
                 p += a[j].size;
             }
-            RecB *b = (RecB *)p;
+            Palette *b = (Palette *)p;
             p = (char *)(b + m->nb);
             for (int r = 0; r < m->nb; r++) {
-                b[r].data = p;
+                b[r].colors = (void *)p;
                 p += b[r].size;
             }
             if (a->flags & 1) {
@@ -61,33 +62,33 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
             int k = 0;
             short *c = 0;
             int e = 0;
-            switch (b->fmt) {
+            switch (b->format) {
             case 3: {
-                unsigned char *d = (unsigned char *)b->data;
-                e = b->n;
-                for (j = 0; j < e; j++, d += 4, e = b->n) {
+                unsigned char *d = (unsigned char *)((char *)b->colors);
+                e = b->count;
+                for (j = 0; j < e; j++, d += 4, e = b->count) {
                     if (d[0] == 0 && d[1] == 0xFF && d[2] == 0) *(int *)d = 0;
                 }
                 break;
             }
             case 1:
-                c = (short *)b->data;
-                e = b->n;
-                for (k = 0; k < e; c++, k++, e = b->n) {
+                c = (short *)((char *)b->colors);
+                e = b->count;
+                for (k = 0; k < e; c++, k++, e = b->count) {
                     if ((unsigned short)*c == 0x83E0) *c = 0;
                 }
                 break;
             case 0:
-                c = (short *)b->data;
-                for (k = 0; k < b->n; c++, k++) {
+                c = (short *)((char *)b->colors);
+                for (k = 0; k < b->count; c++, k++) {
                     if ((unsigned short)*c == 0x7E0) *c = 0;
                 }
                 break;
             case 2: {
                 int q;
-                e = b->n;
-                short *s = (short *)b->data;
-                for (q = 0; q < e; q++, s++, e = b->n) {
+                e = b->count;
+                short *s = (short *)((char *)b->colors);
+                for (q = 0; q < e; q++, s++, e = b->count) {
                     if ((unsigned short)*s == 0xF0F0) *s = 0;
                 }
                 break;

@@ -1,14 +1,15 @@
+#include "game/design_parts.h"
+#include "game/enemy_flag.h"
 #include "game/field_obj.h"
 #include "game/minimap.h"
-struct Spawn { char p[0x28]; int f28; };
 
 struct Node { FieldObj *o; Node *next; Node *Next() { return next; } };
 struct Lst { char p[0x230]; Node head; };
 struct Ent { int kind; int f4; char p[8]; float x, y; char q[8]; float f20; int f24, f28; unsigned char f2C; };
 
 struct Tb { short a, b; char p[16]; };
-struct Pop { int x; };
-extern "C" { extern Lst *g_FieldObjLists[4]; extern Pop g_EnemyFlags; extern unsigned char g_MinimapLoaded; extern const char D_089BC328[]; Tb *Treasure_GetTable(void); int FieldObj_IsMinimapIcon(FieldObj *); int FieldObj_IsTrap(FieldObj *); int FieldObj_IsTreasure(FieldObj *); int FieldObj_IsRareTreasure(FieldObj *); int FieldObj_IsStairs(FieldObj *); int FieldObj_IsCheckpoint(FieldObj *); int FieldObj_IsDoor(FieldObj *); int FieldObj_IsRecovery(FieldObj *); int FieldObj_IsSwitch(FieldObj *); int FieldObj_IsEnemyFlagObj(FieldObj *); int FieldObj_IsEnemyFlag(FieldObj *); int FieldObj_IsWall(FieldObj *); void *BgField_GetDesign(void); Spawn *DesignData_FindMarker(void *, int); void *__vec_new(void *, int, int, void *); void *memset(void *, int, unsigned); int MinimapFlags_Get(Pop *, int, bool *); void MinimapFlags_Remove(Pop *, int); void *File_Load(const char *, int, int, int, int, int); }
+
+extern "C" { extern Lst *g_FieldObjLists[4]; extern EnemyFlag g_EnemyFlags; extern unsigned char g_MinimapLoaded; extern const char D_089BC328[]; Tb *Treasure_GetTable(void); int FieldObj_IsMinimapIcon(FieldObj *); int FieldObj_IsTrap(FieldObj *); int FieldObj_IsTreasure(FieldObj *); int FieldObj_IsRareTreasure(FieldObj *); int FieldObj_IsStairs(FieldObj *); int FieldObj_IsCheckpoint(FieldObj *); int FieldObj_IsDoor(FieldObj *); int FieldObj_IsRecovery(FieldObj *); int FieldObj_IsSwitch(FieldObj *); int FieldObj_IsEnemyFlagObj(FieldObj *); int FieldObj_IsEnemyFlag(FieldObj *); int FieldObj_IsWall(FieldObj *); void *BgField_GetDesign(void); DesignMarker *DesignData_FindMarker(void *, int); void *__vec_new(void *, int, int, void *); void *memset(void *, int, unsigned); int MinimapFlags_Get(EnemyFlag *, int, bool *); void MinimapFlags_Remove(EnemyFlag *, int); void *File_Load(const char *, int, int, int, int, int); }
 extern "C" int Minimap_Load(Minimap *m)
 {
     Tb *tb = Treasure_GetTable();
@@ -32,18 +33,18 @@ extern "C" int Minimap_Load(Minimap *m)
                 ok = 1;
             } else if (FieldObj_IsTreasure(o)) {
                 if (tb) {
-                    Spawn *s = DesignData_FindMarker(BgField_GetDesign(), o->markerId);
+                    DesignMarker *s = DesignData_FindMarker(BgField_GetDesign(), o->markerId);
                     if (!s) continue;
-                    int id = s->f28 >> 16;
+                    int id = s->id >> 16;
                     ((Ent *)m->grid)[k].kind = 0;
                     ((Ent *)m->grid)[k].f4 = tb[id].b;
                     ok = 1;
                 }
             } else if (FieldObj_IsRareTreasure(o)) {
                 if (tb) {
-                    Spawn *s = DesignData_FindMarker(BgField_GetDesign(), o->markerId);
+                    DesignMarker *s = DesignData_FindMarker(BgField_GetDesign(), o->markerId);
                     if (!s) continue;
-                    int id = s->f28 >> 16;
+                    int id = s->id >> 16;
                     ((Ent *)m->grid)[k].kind = 1;
                     ((Ent *)m->grid)[k].f4 = tb[id].b;
                     ok = 1;
@@ -91,7 +92,7 @@ extern "C" int Minimap_Load(Minimap *m)
             }
         }
     }
-    m->files = (void *)(n);
+    m->files = (void *)n;
     m->resources = (void *)(File_Load(D_089BC328, 0, 0, -1, 0, 0));
     g_MinimapLoaded = 1;
     return 1;

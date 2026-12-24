@@ -1,3 +1,4 @@
+#include "game/field_obj.h"
 #include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/script.h"
@@ -8,7 +9,7 @@ struct Cam {
     unsigned int f48;
     char p4C[4];
     Flags f50;
-    char p54[0x320 - 0x54];
+    char p54[0x2CC];
     int f320;
     int f324;
     char p328[8];
@@ -18,7 +19,7 @@ struct Cam {
     Vec3WA f360;
     Vec3WA f370;
     Vec3WA f380;
-    char p390[0x3A8 - 0x390];
+    char p390[0x18];
     float f3A8;
     float f3AC;
     char p3B0[8];
@@ -27,7 +28,7 @@ struct Cam {
     Vec3WA f3C0;
     int f3D0;
     int f3D4;
-    char p3D8[0x490 - 0x3D8];
+    char p3D8[0xB8];
     Vec3WA f490;
     Vec3WA f4A0;
     Vec3WA f4B0;
@@ -35,14 +36,14 @@ struct Cam {
     char p4D0[4];
     int f4D4;
     int f4D8;
-    char p4DC[0x558 - 0x4DC];
+    char p4DC[0x7C];
     float f558;
     Target *f55C;
     unsigned char f560;
     void Set560(bool b) { f560 = b; }
 };
 struct __attribute__((aligned(16))) Mtx { char p[0x30]; float x, y, z; };
-struct Obj { char p[0x170]; float x, y, z; char p17C[0x194 - 0x17C]; float ang; };
+
 extern "C" Cam *g_Camera;
 extern "C" unsigned int strlen(const char *s);
 extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3Copy *, const Vec3Copy *);
@@ -70,7 +71,7 @@ extern "C" float Actor_GetYaw(void *a);
 extern "C" void Model_GetWorldMatrixById(void *a, int b, Mtx *m);
 extern "C" float func_08988F74(float f);
 extern "C" float func_08988E4C(float f);
-extern "C" Obj *FieldObj_FindByName(int *name, int a);
+extern "C" FieldObj *FieldObj_FindByName(int *name, int a);
 extern "C" void GameCamera_SetNear(Cam *c, float f);
 extern "C" void GameCamera_SetFar(Cam *c, float f);
 extern "C" float *Actor_BackupPos(void *a);
@@ -419,16 +420,16 @@ extern "C" int *ScriptOp_Params(Script *s)
     }
     case 41: {
         int *a;
-        Obj *o;
+        FieldObj *o;
         int *p;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         o = FieldObj_FindByName(s->pc + 2, *a);
         if (o) {
-            float ang = o->ang;
+            float ang = o->rotation.y;
             Vec3WA v;
-            v.x = o->x + func_08988F74(ang) * ((float *)s->pc)[0];
-            v.y = o->y + ((float *)s->pc)[1];
-            v.z = o->z + func_08988E4C(ang) * ((float *)s->pc)[0];
+            v.x = o->position.x + func_08988F74(ang) * ((float *)s->pc)[0];
+            v.y = o->position.y + ((float *)s->pc)[1];
+            v.z = o->position.z + func_08988E4C(ang) * ((float *)s->pc)[0];
             g_Camera->f4B0 = v;
             g_Camera->f48 |= 0x20;
         }
@@ -441,16 +442,16 @@ extern "C" int *ScriptOp_Params(Script *s)
     }
     case 42: {
         int *a;
-        Obj *o;
+        FieldObj *o;
         int *p;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         o = FieldObj_FindByName(s->pc + 2, *a);
         if (o) {
-            float ang = o->ang;
+            float ang = o->rotation.y;
             Vec3WA v;
-            v.x = o->x + func_08988F74(ang) * ((float *)s->pc)[0];
-            v.y = o->y + ((float *)s->pc)[1];
-            v.z = o->z + func_08988E4C(ang) * ((float *)s->pc)[0];
+            v.x = o->position.x + func_08988F74(ang) * ((float *)s->pc)[0];
+            v.y = o->position.y + ((float *)s->pc)[1];
+            v.z = o->position.z + func_08988E4C(ang) * ((float *)s->pc)[0];
             g_Camera->f4C0 = v;
             g_Camera->f48 |= 0x20;
         }

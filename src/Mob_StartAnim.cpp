@@ -1,3 +1,5 @@
+#include "game/script_state.h"
+#include "game/mob.h"
 #include "game/vec.h"
 
 #ifdef __cplusplus
@@ -6,13 +8,13 @@ extern "C" {
 typedef struct Head { short flags; int n; } Head;
 typedef struct Entry { int id; Head *head; } Entry;
 typedef struct Pack { void *p0; int id; int n; Entry *items; } Pack;
-typedef struct Part { int flags; char p4[0x24]; int f28, f2C; char p30[0x184 - 0x30]; int f184; char p188[0x1E0 - 0x188]; } Part;
-typedef struct Model { char p0[0x84]; int n; Part *parts; } Model;
+typedef struct Part { int flags; char p4[0x24]; int f28, f2C; char p30[0x154]; int f184; char p188[0x58]; } Part;
+
 typedef struct Key { int f0; float x, y, sx, sy, rx, ry, rz; int f20, f24, f28, f2C, flags; } Key;
-typedef struct Obj { int flags; Model *model; Key *keys; Entry *cur; int pack, id, n; int *packs; int time, f24, f28, f2C, f30, p34[3]; Mat44A mat; } Obj;
+
 Pack *ResTable_Get(int);
 Entry *ResTable_GetItem(int, int);
-int Mob_SampleTrack(Obj *, Key *, Head *, int, int, int);
+int Mob_SampleTrack(Mob *, Key *, Head *, int, int, int);
 void Vfpu_Mat4Identity(Mat44A *);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void sceVfpuMatrix4RotX(Mat44A *, const Mat44A *, float);
@@ -20,49 +22,49 @@ void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
 void sceVfpuMatrix4RotZ(Mat44A *, const Mat44A *, float);
 void func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
 void *memcpy(void *, const void *, unsigned int);
-static inline void Apply4(Obj *o, Part *p, Key *k, Head *h, int i, int t) { if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) { p->f28 = o->keys[i].f24; p->f2C = o->keys[i].f20; p->f184 = o->keys[i].f28; } }
-Entry *Mob_StartAnim(Obj *o, int pack, int id, int frame) {
-    Model *m = o->model;
+static inline void Apply4(Mob *o, Part *p, Key *k, Head *h, int i, int t) { if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) { p->f28 = ((Key *)o->keys)[i].f24; p->f2C = ((Key *)o->keys)[i].f20; p->f184 = ((Key *)o->keys)[i].f28; } }
+Entry *Mob_StartAnim(Mob *o, int pack, int id, int frame) {
+    Script *m = o->layout;
     Entry *e = 0;
     int i, j;
     if (pack == -1) {
-        for (i = 0; i < o->n; i++) {
+        for (i = 0; i < o->packCount; i++) {
             Pack *p = ResTable_Get(o->packs[i]);
             if (p) for (j = 0; j < p->n; j++) if (p->items[j].id == id) { e = &p->items[j]; break; }
         }
     } else e = ResTable_GetItem(o->packs[pack], id);
     if (e) {
-        if (o->flags & 4) {
+        if (((int)o->flags) & 4) {
             Mat44A a, b;
             Vfpu_Mat4Identity(&a);
-            if (o->cur) {
+            if (((Entry *)o->anim)) {
                 Vec4A v; Mat44A s;
-                sceVfpuMatrix4RotY(&a, &a, o->keys->ry * 0.017453292f);
-                sceVfpuMatrix4RotX(&a, &a, o->keys->rx * 0.017453292f);
-                sceVfpuMatrix4RotZ(&a, &a, o->keys->rz * 0.017453292f);
-                v.x = o->keys->x; v.y = o->keys->y; v.z = 0.0f; v.w = 1.0f;
+                sceVfpuMatrix4RotY(&a, &a, ((Key *)o->keys)->ry * 0.017453292f);
+                sceVfpuMatrix4RotX(&a, &a, ((Key *)o->keys)->rx * 0.017453292f);
+                sceVfpuMatrix4RotZ(&a, &a, ((Key *)o->keys)->rz * 0.017453292f);
+                v.x = ((Key *)o->keys)->x; v.y = ((Key *)o->keys)->y; v.z = 0.0f; v.w = 1.0f;
                 func_08998CAC(&a, &a, &v);
-                v.x = o->keys->sx / 100.0f + 1.0f; v.y = o->keys->sy / 100.0f + 1.0f; v.z = 1.0f; v.w = 1.0f;
+                v.x = ((Key *)o->keys)->sx / 100.0f + 1.0f; v.y = ((Key *)o->keys)->sy / 100.0f + 1.0f; v.z = 1.0f; v.w = 1.0f;
                 Vfpu_Mat4Identity(&s);
                 s.m[0][0] = v.x; s.m[1][1] = v.y; s.m[2][2] = v.z;
                 Vfpu_Mat4Mul(&a, &a, &s);
             }
-            memcpy(&b, &o->mat, sizeof(Mat44A));
+            memcpy(&b, ((Mat44A *)&o->matrix), sizeof(Mat44A));
             Vfpu_Mat4Mul(&b, &b, &a);
-            memcpy(&o->mat, &b, sizeof(Mat44A));
+            memcpy(((Mat44A *)&o->matrix), &b, sizeof(Mat44A));
         }
-        o->cur = e;
-        o->id = id; o->time = frame << 8; o->pack = pack; o->f2C = -1; o->f30 = 0;
-        if (o->cur) for (i = 0; i < m->n; i++) {
-            Part *p = &m->parts[i];
+        o->anim = (void *)e;
+        o->animIndex = id; o->time = frame << 8; o->packIndex = pack; o->f2C = -1; o->extraFrames = 0;
+        if (((Entry *)o->anim)) for (i = 0; i < m->taskCount; i++) {
+            Part *p = &((Part *)m->tasks)[i];
             if (p->flags & 1) {
-                if (o->cur->head->flags & 2) Apply4(o, p, o->keys, o->cur->head, i, o->time); else Apply4(o, p, o->keys, o->cur->head, i, o->time);
-                o->keys[i].flags |= 0x10000;
+                if (((Entry *)o->anim)->head->flags & 2) Apply4(o, p, ((Key *)o->keys), ((Entry *)o->anim)->head, i, o->time); else Apply4(o, p, ((Key *)o->keys), ((Entry *)o->anim)->head, i, o->time);
+                ((Key *)o->keys)[i].flags |= 0x10000;
             }
         }
     }
     o->flags &= ~2;
-    return o->cur;
+    return ((Entry *)o->anim);
 }
 #ifdef __cplusplus
 }

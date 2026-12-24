@@ -1,5 +1,5 @@
-struct T { void *f0; char *arr; int n; int ref; };
+#include "game/motion_pak.h"
 struct El { int f0; int f4; };
 extern char Motion_Dtor[], Heap3_Delete[];
 void func_08988788(void *, int, int, void *, void *, int); void File_Free(void *); void Mem_Free(void *);
-void MotionPak_Release(struct T *t){ if (!t) return; if (t->ref == 1) { if (t->arr) { int i; for (i = 0; i < t->n; i++) ((struct El *)t->arr)[i].f0 = 0; func_08988788(t->arr, -1, 8, Motion_Dtor, Heap3_Delete, 0); t->arr = 0; } if (t->f0) { File_Free(*(void **)t->f0); Mem_Free(t->f0); } Mem_Free(t); } else if (t->ref > 1) t->ref--; }
+void MotionPak_Release(struct MotionPak *t){ if (!t) return; if (t->refCount == 1) { if (((char *)t->motions)) { int i; for (i = 0; i < t->count; i++) ((struct El *)((char *)t->motions))[i].f0 = 0; func_08988788(((char *)t->motions), -1, 8, Motion_Dtor, Heap3_Delete, 0); t->motions = (void *)0; } if (t->file) { File_Free(*(void **)t->file); Mem_Free(t->file); } Mem_Free(t); } else if (t->refCount > 1) t->refCount--; }

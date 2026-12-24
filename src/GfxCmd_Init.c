@@ -1,14 +1,10 @@
+#include "game/tex_bank.h"
 #include "game/funcs.h"
 typedef struct {
     void *f00;
     void *f04;
 } Pair;
-typedef struct {
-    int f00;
-    int f04;
-    int f08;
-    int f0C;
-} Entry10;
+
 typedef struct {
     int f00;
     char pad04[0x14];
@@ -26,7 +22,7 @@ extern int g_GfxCmdBufferSize;
 extern Pair *g_GfxLists;
 extern Pair *g_GfxBackLists;
 extern int g_TexBankSlots[0x400];
-extern Entry10 g_TexBankEntries[0x80];
+extern TexBankEntry g_TexBankEntries[0x80];
 extern void *memset(void *, int, unsigned int);
 extern void PrimFilter_InitBuffer(void);
 extern Obj08 *TexBank_New(int, int);
@@ -60,8 +56,8 @@ int GfxCmd_Init(int a0, int a1, int a2) {
         g_TexBankSlots[i] = -1;
     }
     for (i = 0; i < 0x80; i++) {
-        g_TexBankEntries[i].f00 = -1;
-        g_TexBankEntries[i].f08 = 0;
+        g_TexBankEntries[i].id = -1;
+        g_TexBankEntries[i].textures = (void *)0;
     }
     PrimFilter_InitBuffer();
     o = TexBank_New(1, 4);

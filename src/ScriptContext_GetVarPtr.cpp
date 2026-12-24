@@ -1,5 +1,5 @@
-struct Save { int f0; char *f4, *f8, *fC, *f10, *f14, *f18; };
-extern "C" { extern Save g_ScriptContext; void *Field_GetInfo(void); void *func_08961CD4(void); void *func_0895C1E4(void); void *func_0895C200(void); void *func_0895C21C(void); }
+struct ScriptContext { int f0; char *f4, *f8, *fC, *f10, *f14, *f18; };
+extern "C" { extern ScriptContext g_ScriptContext; void *Field_GetInfo(void); void *func_08961CD4(void); void *func_0895C1E4(void); void *func_0895C200(void); void *func_0895C21C(void); }
 extern "C" void *ScriptContext_GetVarPtr(void *self, int type, int index)
 {
     char *p;

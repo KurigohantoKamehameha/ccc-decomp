@@ -1,3 +1,4 @@
+#include "game/motion.h"
 extern "C" {
 struct Item {
     char pad00[0x40];
@@ -15,14 +16,10 @@ struct Hdr {
     int flags;
 };
 
-struct Obj {
-    Hdr *hdr;
-};
-
-void Motion_Relocate(Obj *o) {
+void Motion_Relocate(Motion *o) {
     int i;
     Item *it;
-    Hdr *h = o->hdr;
+    Hdr *h = ((Hdr *)o->data);
     if (!(h->flags & 8)) {
         {
             int v = h->data;
@@ -30,9 +27,9 @@ void Motion_Relocate(Obj *o) {
             if (v) r = v + (int)&h->data;
             h->data = r;
         }
-        h = o->hdr;
+        h = ((Hdr *)o->data);
         it = (Item *)h->data;
-        for (i = 0; i < h->count; i++, h = o->hdr) {
+        for (i = 0; i < h->count; i++, h = ((Hdr *)o->data)) {
             {
                 int r = 0;
                 int v = it[i].a;
@@ -51,7 +48,7 @@ void Motion_Relocate(Obj *o) {
                 if (v) r = v + (int)&it[i].c;
                 it[i].c = r;
             }
-            if (o->hdr->flags & 4) {
+            if (((Hdr *)o->data)->flags & 4) {
                 {
                     int r = 0;
                     int v = it[i].d;

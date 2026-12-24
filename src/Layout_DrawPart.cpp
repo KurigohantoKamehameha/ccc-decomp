@@ -1,14 +1,15 @@
+#include "game/tex_ref.h"
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
 
 struct Frame { int id; float x, y; };
 struct Ext { int f0, f4, f8; float sx, sy; int f14[6]; int tint; int flags; };
-struct Entry { unsigned int flags; int tex; int a, b; int pri; int parent; int f18; int *anim; int f20; int f24; int frame; int f2C[3]; float vx; int p3C[7]; float vy; int p5C[7]; float vz; char p7C[0x1A0 - 0x7C]; Mat44A mtx; };
+struct Entry { unsigned int flags; int tex; int a, b; int pri; int parent; int f18; int *anim; int f20; int f24; int frame; int f2C[3]; float vx; int p3C[7]; float vy; int p5C[7]; float vz; char p7C[0x124]; Mat44A mtx; };
 struct Obj { char p0[0x50]; Ext *ext; char p54[0x34]; Entry *list; char p8C[0x44]; int layer; };
 struct Cam { float scale; float f4[3]; float x, y; };
 struct ImgC { char p[0x14]; int flags; };
 struct ImgB { char p[8]; ImgC *c; };
-struct Img { int f0; int w, h; int cx, cy; ImgB *b; };
+
 extern "C" {
 extern Cam *g_LayoutCamera;
 extern Mat44A g_LayoutCameraMatrix;
@@ -20,7 +21,7 @@ void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void Vfpu_Mat4Identity(Mat44A *);
 void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
 void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
-Img *TexBank_GetImage(int);
+TexRef *TexBank_GetImage(int);
 int GfxCmd_PushCallback(void (*)(void), int, int);
 int GfxCmd_PushRecolor(int, int, int);
 int Gfx_DrawTiledImage(float, float, TexColorVertex *, int, int, int, int, int);
@@ -47,7 +48,7 @@ inline Vec2WA ToCam(float x, float y) {
         E->vy = M.m[3][1]; \
         E->vz = M.m[3][2]; \
     }
-inline void DrawQuad(TexColorVertex *v, Img *img, int id, Obj *o, Entry *e, int a, float x, float y) { if (img->b->c->flags & 1) Gfx_DrawTiledImage(x, y, v, a, e->b, id, o->layer, e->pri); else Gfx_DrawPoly(x, y, v, a, e->b, id, o->layer, e->pri); }
+inline void DrawQuad(TexColorVertex *v, TexRef *img, int id, Obj *o, Entry *e, int a, float x, float y) { if (((ImgB *)img->texture)->c->flags & 1) Gfx_DrawTiledImage(x, y, v, a, e->b, id, o->layer, e->pri); else Gfx_DrawPoly(x, y, v, a, e->b, id, o->layer, e->pri); }
 #define DRAW_COLORED(COLOR, TEX_A) \
     for (i = 0; i < 4; i++) v[i].color = COLOR; \
     DrawQuad(v, img, id, o, e, TEX_A, x, y);
@@ -71,15 +72,15 @@ int Layout_DrawPart(Obj *o, Entry *e, int color, int no, float x, float y)
     TOVIEW(e, m)
     if (id != -1) {
         id = e->tex >> 16 << 16 | (id & 0xFFFF);
-        Img *img = TexBank_GetImage(id);
+        TexRef *img = TexBank_GetImage(id);
         if (img) {
             float dx = 0.0f;
             float dy = dx;
             if (ext) {
-                if (ext[no].flags & 0x400) dx = -((float)img->cx * ext[no].sx * (1.0f / (ext[no].sx + 1.0f)));
-                else if (ext[no].flags & 0x800) dx = (float)img->cx * ext[no].sx * (1.0f / (ext[no].sx + 1.0f));
-                if (ext[no].flags & 0x1000) dy = -((float)img->cy * ext[no].sy * (1.0f / (ext[no].sy + 1.0f)));
-                else if (ext[no].flags & 0x2000) dy = (float)img->cy * ext[no].sy * (1.0f / (ext[no].sy + 1.0f));
+                if (ext[no].flags & 0x400) dx = -((float)img->halfWidth * ext[no].sx * (1.0f / (ext[no].sx + 1.0f)));
+                else if (ext[no].flags & 0x800) dx = (float)img->halfWidth * ext[no].sx * (1.0f / (ext[no].sx + 1.0f));
+                if (ext[no].flags & 0x1000) dy = -((float)img->halfHeight * ext[no].sy * (1.0f / (ext[no].sy + 1.0f)));
+                else if (ext[no].flags & 0x2000) dy = (float)img->halfHeight * ext[no].sy * (1.0f / (ext[no].sy + 1.0f));
             }
             Vec4A p;
             Vec4A c[4];
@@ -92,23 +93,23 @@ int Layout_DrawPart(Obj *o, Entry *e, int color, int no, float x, float y)
             func_08998CAC(&t, &t, &p);
             Vfpu_Mat4Mul(&m, &m, &t);
             VUV(0, 0.0f, 0.0f)
-            VUV(1, (float)img->w, 0.0f)
-            VUV(2, 0.0f, (float)img->h)
-            VUV(3, (float)img->w, (float)img->h)
+            VUV(1, (float)img->width, 0.0f)
+            VUV(2, 0.0f, (float)img->height)
+            VUV(3, (float)img->width, (float)img->height)
             if (e) {
-                CORNER(0, -(float)img->cx, -(float)img->cy)
-                CORNER(1, (float)img->cx, -(float)img->cy)
-                CORNER(2, -(float)img->cx, (float)img->cy)
-                CORNER(3, (float)img->cx, (float)img->cy)
+                CORNER(0, -(float)img->halfWidth, -(float)img->halfHeight)
+                CORNER(1, (float)img->halfWidth, -(float)img->halfHeight)
+                CORNER(2, -(float)img->halfWidth, (float)img->halfHeight)
+                CORNER(3, (float)img->halfWidth, (float)img->halfHeight)
                 for (i = 0; i < 4; i++) {
                     func_08998BD4(&p, &m, &c[i]);
                     VPOS(i, p.x, p.y)
                 }
             } else {
-                VPOS(0, -(float)img->cx, -(float)img->cy)
-                VPOS(1, (float)img->cx, -(float)img->cy)
-                VPOS(2, -(float)img->cx, (float)img->cy)
-                VPOS(3, (float)img->cx, (float)img->cy)
+                VPOS(0, -(float)img->halfWidth, -(float)img->halfHeight)
+                VPOS(1, (float)img->halfWidth, -(float)img->halfHeight)
+                VPOS(2, -(float)img->halfWidth, (float)img->halfHeight)
+                VPOS(3, (float)img->halfWidth, (float)img->halfHeight)
             }
             if (ext) {
                 if (e->flags & 0x1000) {

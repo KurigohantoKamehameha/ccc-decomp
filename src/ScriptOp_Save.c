@@ -1,12 +1,13 @@
+#include "game/game_camera.h"
 #include "game/script.h"
 #include "game/script_task.h"
 void ScriptTask_Init(ScriptTask *t);
 typedef struct GameState GameState;
 struct GameState { int f0; unsigned int f4; };
-typedef struct Cam Cam;
-struct Cam { char p[0x48]; unsigned int f48; char p4C[0x3B8 - 0x4C]; int f3B8; };
+typedef struct GameCamera GameCamera;
+
 GameState g_GameState;
-Cam *g_Camera;
+GameCamera *g_Camera;
 char D_08A1DDA8[1];
 void *Mem_New(int);
 unsigned int strlen(const char *);
@@ -86,7 +87,7 @@ int *ScriptOp_Save(Script *s)
                 if (f & 0x40) ActorMgr_DisableLookAt(1);
                 Event_SetActive(0);
                 g_Camera->f3B8 = 0x1E;
-                g_Camera->f48 |= 0x40;
+                g_Camera->flags |= 0x40;
                 IfModel_ReleaseAllPacks();
             }
         }

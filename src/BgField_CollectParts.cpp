@@ -1,8 +1,10 @@
+#include "game/save.h"
+#include "game/bg_field.h"
 #include "game/vec.h"
 #include "game/dungeon_map.h"
 struct Cell { int n; int idx[6]; };
-struct GS { int f0, flags; };
-extern "C" { extern GS g_GameState; }
+
+extern "C" { extern GameState g_GameState; }
 extern "C" { void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *); float Vfpu_Sqrtf(float); float func_089991EC(float); void *Model_Ctor(void *); void Model_Unload(void *); void Model_Dtor(void *, int); }
 inline void Copy(Vec3WA &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
@@ -11,19 +13,18 @@ struct Ref { Vec3WA pos; int f10; float f14; int f18, f1C, idx, f24; };
 struct Ent { int f0; char on, f5; char p[2]; float a; char q[0xC]; Ref *ref; void Set(char v) { on = v; } };
 inline Ent *Use(Ent *t, int i, char v) { t[i].on = v; return &t[i]; }
 struct Obj { int f0; char p[0x494]; int f498; };
-struct Map { Obj **objs; DungeonMapGrid *grid; void *res; int fC, f10; Ent *ents; int f18, f1C; Cell *cells; };
-struct Fld { int f0, flags, f8; Map *map; };
+
 struct __attribute__((aligned(16))) A { int v[140]; A() { Model_Ctor(this); } ~A() { Model_Unload(this); Model_Dtor(this, 2); } };
 struct E1 { Obj *a; int b, c; float d, e; int p14[3]; Vec3WA pos; E1() { a = 0; b = -1; c = 0; d = 0.0f; e = 0.0f; Vec3WA z; z.z = z.y = z.x = 0.0f; pos.x = z.x; pos.y = z.y; pos.z = z.z; } };
 struct E2 : E1 { A q; };
-extern "C" { int Field_HasFlag(int); int DesignData_GetPartCount(void *); void BgField_ClearParts(Fld *); void BgField_AddPart(Fld *, const E1 &); void BgField_AddAnimPart(Fld *, const E2 &); }
-extern "C" void BgField_CollectParts(Fld *o, Vec3WA *pos, float size)
+extern "C" { int Field_HasFlag(int); int DesignData_GetPartCount(void *); void BgField_ClearParts(BgField *); void BgField_AddPart(BgField *, const E1 &); void BgField_AddAnimPart(BgField *, const E2 &); }
+extern "C" void BgField_CollectParts(BgField *o, Vec3WA *pos, float size)
 {
     Vec3WA d;
     Vec3WA t;
     Vec3WA *pt = &t;
-    if ((g_GameState.flags & 0x40) && !(o->flags & 2) && o->map) {
-        DungeonMapGrid *g = o->map->grid;
+    if ((((int)g_GameState.flags) & 0x40) && !(((int)o->flags) & 2) && ((DungeonMap *)o->map)) {
+        DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)o->map)->grid);
         if (!g) return;
         float ox = g->originX, oz = g->originZ;
         int cx = (int)((pos->x - ox) / size);
@@ -33,7 +34,7 @@ extern "C" void BgField_CollectParts(Fld *o, Vec3WA *pos, float size)
         int r = 8;
         int x0, x1, z0, z1;
         int big = Field_HasFlag(0x80000);
-        void *res = o->map->res;
+        void *res = ((DungeonMap *)o->map)->design;
         if (big) r = 16;
         if (DesignData_GetPartCount(res) >= 11) {
             x0 = cx - r;
@@ -51,16 +52,16 @@ extern "C" void BgField_CollectParts(Fld *o, Vec3WA *pos, float size)
             z0 = 0;
             z1 = 1;
         }
-        Cell *cells = o->map->cells;
-        Ent *ents = o->map->ents;
+        Cell *cells = ((Cell *)((DungeonMap *)o->map)->cells);
+        Ent *ents = ((Ent *)((DungeonMap *)o->map)->entries);
         if (cells && ents) {
             float zero = 0.0f;
             float dist = 15.0f;
             int far1 = Field_HasFlag(0x80000);
-            Map *m = o->map;
-            void *res = m->res;
+            DungeonMap *m = ((DungeonMap *)o->map);
+            void *res = m->design;
             if (far1) dist = 30.0f;
-            Obj **objs = m->objs;
+            Obj **objs = ((Obj **)m->models);
             int n = DesignData_GetPartCount(res);
             BgField_ClearParts(o);
             if (n < 11) {

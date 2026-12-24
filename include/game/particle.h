@@ -5,7 +5,7 @@
 
 typedef struct Particle {
     Mat4 matrix;
-    char pad40[0x40];
+    Mat44A f40;
     Vec4 quaternion;
     Vec3 origin;
     Vec3 position;

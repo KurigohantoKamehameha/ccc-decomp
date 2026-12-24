@@ -26,7 +26,8 @@ typedef struct GameCamera {
     char pad3A0[0x8];
     float f3A8;
     float f3AC;
-    char pad3B0[0xC];
+    char pad3B0[0x8];
+    int f3B8;
     int actorKind;
     char pad3C0[0x14];
     int f3D4;

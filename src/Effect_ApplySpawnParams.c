@@ -26,7 +26,7 @@ struct Obj211 {
 };
 extern struct Global211 g_ScriptContext;
 void Effect_SetMatrix(struct Obj211 *, struct Mtx4 *);
-void FieldObj_ApplySpawnParams(struct Obj211 *a0) {
+void Effect_ApplySpawnParams(struct Obj211 *a0) {
     struct Vec3W z;
     struct Mtx4 m;
     if (g_ScriptContext.f1C & 1) {

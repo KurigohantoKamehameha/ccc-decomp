@@ -1,8 +1,8 @@
-struct Pair { int a, b; };
-struct Entry { int f00; char pad[0x6BC]; };
+#include "game/bg_field.h"
+#include "game/bg_field_model.h"
 struct Obj {
     int f00, f04;
-    Entry *entries;
+    BgFieldModel *entries;
     int f0C, f10, f14, f18, f1C;
     char pad20[0x60];
     int f80, f84, f88; unsigned int f8C;
@@ -16,7 +16,7 @@ struct Obj {
     float fE4, fE8;
     int fEC, fF0, fF4, fF8;
     float fFC, f100, f104, f108, f10C;
-    Pair slots[5];
+    BgFieldPalette slots[5];
     int f138[3];
     int f144[9];
     int f168;
@@ -117,8 +117,8 @@ extern "C" Obj *BgField_Ctor(Obj *o) {
     p168 = &o->f168;
     o->f1B4 = none;
     memset(o->f1C0, 0, 0x40);
-    o->entries = (Entry *)__vec_new(0, 5, 0x6C0, FieldModelSlot_Ctor);
-    { int j; Entry *e; for (j = 0; j < 5; j++) { e = &o->entries[j]; if (e) e->f00 = 0; o->slots[j].a = 0; o->slots[j].b = 0; } }
+    o->entries = (BgFieldModel *)__vec_new(0, 5, 0x6C0, FieldModelSlot_Ctor);
+    { int j; BgFieldModel *e; for (j = 0; j < 5; j++) { e = &o->entries[j]; if (e) e->flags = 0; o->slots[j].f0 = (void *)0; o->slots[j].f4 = 0; } }
     BgField_ResetState(o);
     BgField_ReserveParts(o);
     BgField_ClearParts(o);

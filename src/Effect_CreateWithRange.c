@@ -5,12 +5,12 @@ Obj *EffectSystem_CreateWithCallback(int, int, void (*)());
 void FieldEffect_Add();
 void FieldEffect_FadeByRange();
 void FieldEffect_FadeByRangeOnce();
-void FieldObj_ApplySpawnParams(Obj *);
-Obj *FieldObj_CreateWithTarget(int kind, int mode, Vec2 *v)
+void Effect_ApplySpawnParams(Obj *);
+Obj *Effect_CreateWithRange(int kind, int mode, Vec2 *v)
 {
     Obj *o = EffectSystem_CreateWithCallback(kind, 1, FieldEffect_Add);
     if (o) {
-        FieldObj_ApplySpawnParams(o);
+        Effect_ApplySpawnParams(o);
         if (v->x != 0.0f || v->y != 0.0f) {
             switch (mode) {
             case 0:

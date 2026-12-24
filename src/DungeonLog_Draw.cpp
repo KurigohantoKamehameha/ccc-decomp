@@ -1,3 +1,4 @@
+#include "game/save.h"
 #include "game/mob_layout.h"
 #include "game/dungeon_hud.h"
 #ifdef __cplusplus
@@ -6,13 +7,13 @@ extern "C" {
 typedef struct Part { int f00; int f04; int f08; int f0C; int f10; char pad14[0x84]; float f98; char pad9C[0x18]; float fB4; char padB8[0xCC]; int f184; char pad188[0x48]; float f1D0; float f1D4; char pad1D8[8]; } Part;
 
 void Text_Draw(float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
-typedef struct GS { int f0, f4; } GS;
-extern GS g_GameState;
+
+extern GameState g_GameState;
 typedef struct Mob { int f0; MobLayout *res; } Mob;
 
 void Mob_Draw(MobLayout *, float, float, int);
 void DungeonLog_Draw(DungeonHud *o) {
-    if ((g_GameState.f4 & 0x10) && o->lineVisible) {
+    if ((((int)g_GameState.flags) & 0x10) && o->lineVisible) {
         int i, n;
         Part *p;
         Mob_Draw(((Mob *)o->mob)->res, 0.0f, 0.0f, 0);

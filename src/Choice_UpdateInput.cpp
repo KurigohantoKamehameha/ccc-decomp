@@ -1,18 +1,7 @@
+#include "game/choice.h"
 #include "game/funcs.h"
 #include "game/mob.h"
-typedef struct {
-    char pad00[0x48];
-    Mob *f48;
-    char pad4C[4];
-    int f50;
-    char pad54[0x5C];
-    int fB0;
-    int fB4;
-    int fB8;
-    int fBC;
-    char padC0[0x1C0];
-    unsigned char f280[1];
-} Menu;
+
 typedef struct {
     char pad00[0x54];
     int f54;
@@ -22,8 +11,8 @@ extern void *g_Sound;
 extern Pad g_Pad;
 extern void Sound_PlaySeIndex(void *, int, int, int, int, int);
 extern int Pad_IsMenuRepeat(Pad *, int);
-extern void Choice_PositionCursor(Menu *);
-extern void Task_SetEnabled(Menu *, int);
+extern void Choice_PositionCursor(Choice *);
+extern void Task_SetEnabled(Choice *, int);
 extern void MenuIndicator_Release(void *);
 }
 static inline bool Pad_Check(Pad *p) {
@@ -38,40 +27,40 @@ static inline void PlaySeB(int id, bool b) {
 static inline void PlaySe2(int b, int id) {
     Sound_PlaySeIndex(g_Sound, id, b, 0, 0x7F, 0x40);
 }
-extern "C" void Choice_UpdateInput(Menu *a0) {
-    switch (a0->fB0) {
+extern "C" void Choice_UpdateInput(Choice *a0) {
+    switch (a0->step) {
     case 0:
-        Mob_Play((int)(a0->f48), -1, 3, 0);
-        a0->fB0 = 1;
+        Mob_Play((int)((Mob *)a0->mob), -1, 3, 0);
+        a0->step = 1;
         break;
     case 1:
-        if (a0->f48->time == 0x700) {
+        if (((Mob *)a0->mob)->time == 0x700) {
             PlaySeB(0xF, false);
         }
-        if (a0->f48->time >= (a0->fBC << 8) + 0xF00 || (a0->f48->flags & 2)) {
-            a0->fB0 = 10;
+        if (((Mob *)a0->mob)->time >= (a0->rowCount << 8) + 0xF00 || (((Mob *)a0->mob)->flags & 2)) {
+            a0->step = 10;
         }
         break;
     case 10: {
         int moved = 0;
         if (Pad_Check(&g_Pad)) {
-            if (a0->f280[a0->fB8]) {
+            if (a0->disabled[a0->row]) {
                 PlaySeB(7, true);
             } else {
-                a0->fB0 = 0x14;
+                a0->step = 0x14;
                 PlaySeB(3, false);
-                Mob_Play((int)(a0->f48), -1, 4, 0);
+                Mob_Play((int)((Mob *)a0->mob), -1, 4, 0);
             }
-        } else if (Pad_IsMenuRepeat(&g_Pad, 2) && a0->fBC >= 2) {
-            a0->fB8--;
-            if (a0->fB8 < 0) {
-                a0->fB8 = a0->fBC - 1;
+        } else if (Pad_IsMenuRepeat(&g_Pad, 2) && a0->rowCount >= 2) {
+            a0->row--;
+            if (a0->row < 0) {
+                a0->row = a0->rowCount - 1;
             }
             moved = 1;
-        } else if (Pad_IsMenuRepeat(&g_Pad, 4) && a0->fBC >= 2) {
-            a0->fB8++;
-            if (a0->fB8 >= a0->fBC) {
-                a0->fB8 = 0;
+        } else if (Pad_IsMenuRepeat(&g_Pad, 4) && a0->rowCount >= 2) {
+            a0->row++;
+            if (a0->row >= a0->rowCount) {
+                a0->row = 0;
             }
             moved = 1;
         }
@@ -82,10 +71,10 @@ extern "C" void Choice_UpdateInput(Menu *a0) {
         break;
     }
     case 0x14:
-        if (a0->f48->flags & 2) {
-            a0->fB4 |= 1;
+        if (((Mob *)a0->mob)->flags & 2) {
+            a0->flags |= 1;
             Task_SetEnabled(a0, 0);
-            MenuIndicator_Release(&a0->f50);
+            MenuIndicator_Release(((int *)&a0->surface));
         }
         break;
     }

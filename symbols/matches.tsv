@@ -1797,9 +1797,11 @@ src/EffectTrack_Update.c	0895511C	SNC 1.2.7503.0	-O2
 src/EffectTrack_UpdateEmitters.c	08954F38	SNC 1.2.7503.0	-O2
 src/EffectType_TicksInPhase.c	0886C54C	SNC 1.2.7503.0	-O2
 src/Effect_AddLight.cpp	08954B58	SNC 1.2.7503.0	-O2 CPP
+src/Effect_ApplySpawnParams.c	089211B4	SNC 1.2.7503.0	-O2
 src/Effect_ClearTracks.cpp	089543FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Effect_ClearTracksOf.cpp	08954BE4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Effect_CreateTracks.c	08954434	SNC 1.2.7503.0	-O2
+src/Effect_CreateWithRange.c	089213E0	SNC 1.2.7503.0	-O2
 src/Effect_Delete.cpp	08954C00	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Effect_Draw.c	0895499C	SNC 1.2.7503.0	-O2
 src/Effect_FreeTracks.cpp	08954560	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2156,14 +2158,12 @@ src/FieldModel_NewInstance.cpp	088DE69C	SNC 1.2.7503.0	-O2 CPP
 src/FieldModel_PlayAnim.c	088DE38C	SNC 1.2.7503.0	-O2
 src/FieldModel_ReleaseInstance.c	088DE764	SNC 1.2.7503.0	-O2
 src/FieldModel_SetPaletteAnim.c	088DE3F0	SNC 1.2.7503.0	-O2
-src/FieldObj_ApplySpawnParams.c	089211B4	SNC 1.2.7503.0	-O2
 src/FieldObj_AttachToActor.cpp	088DE8A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldObj_ClearFlagsByName.cpp	088DDAF8	SNC 1.2.7503.0	-O2
 src/FieldObj_CollideActor.cpp	088DF6C4	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_CollideActors.c	088DCFEC	SNC 1.2.7503.0	-O2
 src/FieldObj_CollidePairs.cpp	088DD20C	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_CountByFlags.c	088DBC54	SNC 1.2.7503.0	-O2
-src/FieldObj_CreateWithTarget.c	089213E0	SNC 1.2.7503.0	-O2
 src/FieldObj_DarkenAll.cpp	088DC93C	SNC 1.2.7503.0	-O2
 src/FieldObj_Delete.cpp	088DEEB0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldObj_DeleteAll.cpp	088DB688	SNC 1.2.7503.0	-O2

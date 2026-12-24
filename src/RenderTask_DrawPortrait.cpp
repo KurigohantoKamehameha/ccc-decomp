@@ -1,3 +1,4 @@
+#include "game/tex_ref.h"
 #include "game/render_task.h"
 
 struct Entry88 {
@@ -22,18 +23,10 @@ struct LayoutRes {
     Entry88 *f88;
 };
 
-
-
-struct TexInfo {
-    char pad0[0xC];
-    int f0C;
-    int f10;
-};
-
 extern "C" {
 extern int g_NamePlateLayer;
 LayoutRes *LayoutRes_Get(int, int);
-TexInfo *TexBank_GetImage(int);
+TexRef *TexBank_GetImage(int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
 }
 
@@ -60,19 +53,19 @@ extern "C" int RenderTask_DrawPortrait(void *a0, RenderTask *info) {
             case 0x92: bg = 0x72; break;
             case 0x93: bg = 0x7B; break;
             }
-            TexInfo *img = TexBank_GetImage(bg << 16);
+            TexRef *img = TexBank_GetImage(bg << 16);
             if (img) {
                 if (g_NamePlateLayer < 0)
-                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, bg << 16, 0, e->f10 + 5);
+                    Gfx_DrawSprite(e->f1D0 + (float)img->halfWidth, e->f1D4 + (float)img->halfHeight, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, bg << 16, 0, e->f10 + 5);
                 else
-                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, bg << 16, g_NamePlateLayer, e->f10 + 5);
+                    Gfx_DrawSprite(e->f1D0 + (float)img->halfWidth, e->f1D4 + (float)img->halfHeight, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, bg << 16, g_NamePlateLayer, e->f10 + 5);
             }
             img = TexBank_GetImage((hi << 16) | lo);
             if (img) {
                 if (g_NamePlateLayer < 0)
-                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, (hi << 16) | lo, 0, e->f10 + 5);
+                    Gfx_DrawSprite(e->f1D0 + (float)img->halfWidth, e->f1D4 + (float)img->halfHeight, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, (hi << 16) | lo, 0, e->f10 + 5);
                 else
-                    Gfx_DrawSprite(e->f1D0 + (float)img->f0C, e->f1D4 + (float)img->f10, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, (hi << 16) | lo, g_NamePlateLayer, e->f10 + 5);
+                    Gfx_DrawSprite(e->f1D0 + (float)img->halfWidth, e->f1D4 + (float)img->halfHeight, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, (hi << 16) | lo, g_NamePlateLayer, e->f10 + 5);
             }
         }
     }

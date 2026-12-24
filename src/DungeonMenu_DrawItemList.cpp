@@ -1,13 +1,13 @@
+#include "game/tex_ref.h"
 #include "game/vec.h"
 #include "game/dungeon_menu.h"
 #include "game/mob.h"
 extern "C" {
 
-struct Img { int f0, f4, f8, w, h; };
 struct Item { int a, b; char name[4]; };
 
 extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089A7898[1];
-int Mob_FindPart(void *, const char *); LayoutColor Mob_GetPartColor(void *, int); void Mob_GetPartPos(void *, int, Vec2A *); int Mob_GetPartPriority(void *, int); Img *TexBank_GetImage(int); Item *Item_GetOwnedInCategory(int, int, int *); int DungeonMenu_IsItemBlocked(DungeonMenu *, int, int);
+int Mob_FindPart(void *, const char *); LayoutColor Mob_GetPartColor(void *, int); void Mob_GetPartPos(void *, int, Vec2A *); int Mob_GetPartPriority(void *, int); TexRef *TexBank_GetImage(int); Item *Item_GetOwnedInCategory(int, int, int *); int DungeonMenu_IsItemBlocked(DungeonMenu *, int, int);
 void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, int, int, float, float, const char *, int, int); void func_088942EC(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int); void func_0889CC08(void *);
 void DungeonMenu_DrawItemList(DungeonMenu *s)
@@ -29,8 +29,8 @@ void DungeonMenu_DrawItemList(DungeonMenu *s)
         q.x = t.x;
         q.y = t.y;
         int layer = Mob_GetPartPriority(((Mob *)s->mob)->layout, part);
-        Img *img1 = TexBank_GetImage(0x1340006);
-        Img *img2 = TexBank_GetImage(0x1340044);
+        TexRef *img1 = TexBank_GetImage(0x1340006);
+        TexRef *img2 = TexBank_GetImage(0x1340044);
         part = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB0C);
         if (part != -1) {
 int normal = (c.rgba[3] << 24) | 0xF0F0F0; int sel = (c.rgba[3] << 24) | 0x48300D; int dis = (c.rgba[3] << 24) | 0x808080;
@@ -42,8 +42,8 @@ int normal = (c.rgba[3] << 24) | 0xF0F0F0; int sel = (c.rgba[3] << 24) | 0x48300
                     if (DungeonMenu_IsItemBlocked(s, e->a, e->b)) col = dis;
                     DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 15, part, 0.0f, dy, e->name, col, 0);
                     func_088942EC(&p, n, 1, 1, col, 1, 15);
-if (img1) { float sx = 1.0f, sy = 1.0f, r = 0.0f;float px = q.x + (float)img1->w; float py = q.y + (float)img1->h + dy;Gfx_DrawSprite(px, py, sx, sy, r, c2.word, 0, 0, 0x1340006, 1, layer); }
-if (img2) Gfx_DrawSprite(q.x - 240.0f + 136.0f + 240.0f + 123.0f + (float)img2->w, q.y - 136.0f + 38.0f + 136.0f + -35.0f + 2.0f + (float)img2->h + dy, 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1340044, 1, layer);
+if (img1) { float sx = 1.0f, sy = 1.0f, r = 0.0f;float px = q.x + (float)img1->halfWidth; float py = q.y + (float)img1->halfHeight + dy;Gfx_DrawSprite(px, py, sx, sy, r, c2.word, 0, 0, 0x1340006, 1, layer); }
+if (img2) Gfx_DrawSprite(q.x - 240.0f + 136.0f + 240.0f + 123.0f + (float)img2->halfWidth, q.y - 136.0f + 38.0f + 136.0f + -35.0f + 2.0f + (float)img2->halfHeight + dy, 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1340044, 1, layer);
                     p.y += 21.0f;
                 }
             }

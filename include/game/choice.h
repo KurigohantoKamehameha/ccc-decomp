@@ -16,7 +16,8 @@ typedef struct Choice {
     int row;
     int rowCount;
     char text[7][64];
-    char pad280[0x8];
+    unsigned char disabled[7];
+    char pad287[0x1];
 } Choice;
 
 #endif

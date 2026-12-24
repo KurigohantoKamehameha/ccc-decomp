@@ -1,14 +1,14 @@
+#include "game/save.h"
 #include "game/vec.h"
 #include "game/bg_field.h"
 typedef struct Res { int active; char name[0x494]; unsigned int flags; } Res;
 typedef struct Prop { Res *res; int f4; int flags; int fC; Vec3 rot; int f1C; Vec3 pos; int f2C; } Prop;
 typedef struct Door { Res *res; int f4; int flags; int fC; float angle; int f14[3]; Vec3 pos; char p2C[0x234]; } Door;
 
-typedef struct State { int f0; int flags; } State;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern State g_GameState;
+extern GameState g_GameState;
 extern char D_08A20174[1], D_08A20180[1];
 Prop *BgField_PartsBegin(BgField *);
 Prop *BgField_PartsEnd(BgField *);
@@ -18,7 +18,7 @@ char *strstr(const char *, const char *);
 int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius)
 {
     float minX, minZ, maxX, maxZ;
-    if (!(g_GameState.flags & 0x40)) return -1;
+    if (!(((int)g_GameState.flags) & 0x40)) return -1;
     if (!self->map) return -1;
     {
         Prop *p = BgField_PartsBegin(self);

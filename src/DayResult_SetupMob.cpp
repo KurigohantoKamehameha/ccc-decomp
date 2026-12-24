@@ -1,8 +1,6 @@
+#include "game/day_result.h"
 #include "game/mob.h"
 
-
-
-struct O { char p0[0x48]; Mob *mob; char p4C[0x6C]; int file; };
 struct Sel {
     int f0, f4, f8, fC;
     ~Sel();
@@ -19,31 +17,31 @@ extern "C" {
     int Mob_FindPart(void *, const char *);
     void Mob_SetPartFrame(void *, int, int);
     void Mob_SetPartImage(void *, int, int, int);
-    void DayResult_SetCharaFaces(O *);
-    void DayResult_SetNumberDigits(O *);
+    void DayResult_SetCharaFaces(DayResult *);
+    void DayResult_SetNumberDigits(DayResult *);
     Sel func_088A3E14(void);
     int LayoutMob_FindPart(Mob *, const char *);
     void Layout_SetMobPartImage(Mob **, int, int);
     void func_088A3D44(void *, int);
 }
 inline Sel::~Sel() { func_088A3D44(this, 2); }
-inline void Set(O *o, const char *n, int v) { Layout_SetMobPartImage(&o->mob, LayoutMob_FindPart(o->mob, n), v); }
-extern "C" void DayResult_SetupMob(O *o)
+inline void Set(DayResult *o, const char *n, int v) { Layout_SetMobPartImage(((Mob * *)&o->mob), LayoutMob_FindPart(((Mob *)o->mob), n), v); }
+extern "C" void DayResult_SetupMob(DayResult *o)
 {
     int i, p;
     FileBuf_Load(&o->file, D_089BC5E4);
-    o->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0);
-    ((Mob *)o->mob->packs)->flags = 0x17;
+    o->mob = (void *)(Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0));
+    ((Mob *)((Mob *)o->mob)->packs)->flags = 0x17;
     List_PushBack(g_TaskList, o);
     Task_SetPriority(o, 7);
-    p = Mob_FindPart(o->mob->layout, D_089BC608);
+    p = Mob_FindPart(((Mob *)o->mob)->layout, D_089BC608);
     if (p != -1) {
-        Mob_SetPartFrame(o->mob->layout, p, 0x134);
-        Mob_SetPartImage(o->mob->layout, p, 0, 0x134000C);
+        Mob_SetPartFrame(((Mob *)o->mob)->layout, p, 0x134);
+        Mob_SetPartImage(((Mob *)o->mob)->layout, p, 0, 0x134000C);
     }
     for (i = 0; i < 2; i++) {
-        p = Mob_FindPart(o->mob->layout, D_08A294BC[i]);
-        if (p != -1) Mob_SetPartImage(o->mob->layout, p, 0, -1);
+        p = Mob_FindPart(((Mob *)o->mob)->layout, D_08A294BC[i]);
+        if (p != -1) Mob_SetPartImage(((Mob *)o->mob)->layout, p, 0, -1);
     }
     DayResult_SetCharaFaces(o);
     DayResult_SetNumberDigits(o);

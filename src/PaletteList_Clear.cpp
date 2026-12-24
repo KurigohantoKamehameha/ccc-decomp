@@ -1,7 +1,5 @@
 #include "game/palette_list.h"
 
-struct Elem { void *ptr; int type; };
-
 extern "C" {
 void Palette16x16_Dtor(void *, int);
 void Palette16x32_Dtor(void *, int);
@@ -13,7 +11,7 @@ void PaletteList_Clear(PaletteList *);
 void PaletteList_Clear(PaletteList *v) {
     int i;
     for (i = v->count - 1; i >= 0; i--) {
-        int type = ((Elem *)v->entries)[i].type; void *p = ((Elem *)v->entries)[i].ptr;
+        int type = ((PaletteListEntry *)v->entries)[i].kind; void *p = ((PaletteListEntry *)v->entries)[i].palette;
         if (p) {
             switch (type) {
             case 0: Palette16x16_Dtor((void *)p, 3); break;
@@ -21,10 +19,10 @@ void PaletteList_Clear(PaletteList *v) {
             case 2: Palette256x16_Dtor((void *)p, 3); break;
             case 3: Palette256x32_Dtor((void *)p, 3); break;
             }
-            ((Elem *)v->entries)[i].ptr = 0;
+            ((PaletteListEntry *)v->entries)[i].palette = 0;
         }
-        ((Elem *)v->entries)[i].type = -1;
+        ((PaletteListEntry *)v->entries)[i].kind = -1;
     }
-    if (((Elem *)v->entries)) { __vec_delete(((Elem *)v->entries), -1, 8, 0, 1, 0); v->entries = 0; }
+    if (((PaletteListEntry *)v->entries)) { __vec_delete(((PaletteListEntry *)v->entries), -1, 8, 0, 1, 0); v->entries = 0; }
     v->count = 0;
 }

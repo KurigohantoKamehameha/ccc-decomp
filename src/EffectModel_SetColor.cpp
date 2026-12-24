@@ -1,5 +1,4 @@
+#include "game/model.h"
 #include "game/effect_model.h"
 
-struct FU { unsigned f; char pad[0x1DC]; int v; };
-
-extern "C" void EffectModel_SetColor(struct EffectModel *t, int v){ if (t) { struct FU *u = ((struct FU *)t->model); u->v = v; u->f |= 0x80; } }
+extern "C" void EffectModel_SetColor(struct EffectModel *t, int v){ if (t) { struct Model *u = ((struct Model *)t->model); u->color = v; u->flags |= 0x80; } }

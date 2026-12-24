@@ -1,12 +1,13 @@
+#include "game/char_table.h"
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct H { void *p; unsigned int n; } H;
-void CharTable_ClearRow(H *, int);
-void CharTable_Clear(H *h)
+
+void CharTable_ClearRow(CharTable *, int);
+void CharTable_Clear(CharTable *h)
 {
     long long i;
-    if (!h->p) return;
-    for (i = h->n - 1; i >= 0; i--) CharTable_ClearRow(h, i);
-    Mem_FreeHeap3(h->p);
-    h->p = 0;
+    if (!h->entries) return;
+    for (i = ((unsigned int)h->count) - 1; i >= 0; i--) CharTable_ClearRow(h, i);
+    Mem_FreeHeap3(h->entries);
+    h->entries = 0;
 }

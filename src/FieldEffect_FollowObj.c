@@ -24,12 +24,12 @@ static inline void SetWhite(Vec4 *out, const Src *s)
 int FieldEffect_FollowObj(Effect *d, Src *s)
 {
     d->position = s->pos1;
-    d->scale = s->pos2;
+    d->rotation = s->pos2;
     SetWhite(&d->color, s);
     if (s->flags & 0x10000) {
-        d->callback = FieldEffect_IsVisible;
+        d->drawCallback = FieldEffect_IsVisible;
         return 0;
     }
-    d->callback = 0;
+    d->drawCallback = 0;
     return 1;
 }

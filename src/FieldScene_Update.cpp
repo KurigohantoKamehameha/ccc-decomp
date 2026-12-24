@@ -1,3 +1,4 @@
+#include "game/save.h"
 #include "game/script.h"
 
 extern "C" {
@@ -11,11 +12,6 @@ struct Pad {
     bool A() const { return f4C == 0; }
     bool B() const { return f64 == 0; }
     bool C() const { return f14 == 0; }
-};
-
-struct Gs {
-    int mode;
-    unsigned int flags;
 };
 
 struct Actor {
@@ -38,7 +34,7 @@ struct Field {
 };
 
 extern Pad g_Pad;
-extern Gs g_GameState;
+extern GameState g_GameState;
 
 int Field_RequestResidentPak(int);
 int Field_IsResidentPakReady(void);
@@ -129,7 +125,7 @@ void FieldScene_Update(Field *s) {
         BgField_UpdateCurrent();
         FieldEffect_RemoveFinished();
         if (!Event_IsActive()) {
-            if (ScreenFx_IsFadeDone() && ScreenFx_IsFieldFadeDone() && g_GameState.mode == 0 && !Event_Get()) {
+            if (ScreenFx_IsFadeDone() && ScreenFx_IsFieldFadeDone() && g_GameState.f0 == 0 && !Event_Get()) {
                 Field_UpdateObjectiveTimer();
                 if (!(g_GameState.flags & 2) && g_Pad.A()) {
                     if (!(s->f48 & 1)) return;
@@ -166,7 +162,7 @@ void FieldScene_Update(Field *s) {
                 }
             }
         } else {
-            if (g_GameState.mode) return;
+            if (g_GameState.f0) return;
             if (g_Pad.B() & !s->Is80()) {
                 unsigned int f = g_GameState.flags;
                 if (!(f & 0x100000) && !(f & 0x40200)) Backlog_OpenCurrent();
@@ -176,7 +172,7 @@ void FieldScene_Update(Field *s) {
             unsigned int f = g_GameState.flags;
             if (f & 4) {
                 int v;
-                g_GameState.mode = 0;
+                g_GameState.f0 = 0;
                 g_GameState.flags = f & ~4;
                 v = 0;
                 if (s->f68 == 2 || s->f68 == 3) v = 0x20000000;
@@ -190,13 +186,13 @@ void FieldScene_Update(Field *s) {
             if (!(s->f48 & 0x80) && !(f & 0x20000000)) {
                 func_08967CB0(s);
                 if (!Event_Get()) {
-                    if (g_GameState.mode == 0) Script_Update((Script *)s->script, 0);
+                    if (g_GameState.f0 == 0) Script_Update((Script *)s->script, 0);
                     RenderTask_UpdateAll(s->script);
                 }
             }
         }
         MainMenu_UpdateDigits(MainMenu_GetInstance());
-        if (g_GameState.mode == 0 && !Event_IsActive()) FieldStatus_Update();
+        if (g_GameState.f0 == 0 && !Event_IsActive()) FieldStatus_Update();
         break;
     case 8:
         if (!Event_Get()) {

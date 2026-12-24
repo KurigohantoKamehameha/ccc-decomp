@@ -1,8 +1,9 @@
+#include "game/script_context.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/script.h"
-typedef struct G { char pad0[0x18]; int f18; } G;
-extern G g_ScriptContext;
+
+extern ScriptContext g_ScriptContext;
 void AreaShape_DeleteById(int a);
 int AreaShape_RemoveGroup(int a, int b);
 void AreaShape_DeleteByFieldObj(int a);
@@ -25,7 +26,7 @@ int *ScriptOp_1B(Script *s)
         break;
     }
     case 12:
-        AreaShape_DeleteByFieldObj(g_ScriptContext.f18);
+        AreaShape_DeleteByFieldObj(((int)g_ScriptContext.object));
         s->pc++;
         break;
     case 13:

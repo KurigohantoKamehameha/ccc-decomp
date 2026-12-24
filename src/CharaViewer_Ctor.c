@@ -16,7 +16,7 @@ CharaViewer *CharaViewer_Ctor(CharaViewer *o)
     o->y = 10.0f;
     o->z = 0.0f;
     o->f6C = 1.0f;
-    o->zoom = 0.0f;
+    o->angle = 0.0f;
     o->active = 0;
     List_PushBack(g_TaskList, o);
     Task_SetPriority(o, 5);

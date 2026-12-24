@@ -1,41 +1,27 @@
+#include "game/model.h"
+#include "game/actor.h"
+#include "game/script_state.h"
+#include "game/game_camera.h"
 #include "game/vec.h"
 #include "game/script.h"
 struct __attribute__((aligned(16))) VA { float x, y, z; VA(float a, float b, float c) : x(a), y(b), z(c) {} VA(const VA &o) : x(o.x), y(o.y), z(o.z) {} };
-struct R {
-    unsigned int f0;
-    char p4[0xC];
-    float x, y, z;
-    char p1C[4];
-    float rx, ry, rz;
-    char p2C[0x40 - 0x2C];
-    Mat4A m40;
-    void *f80;
-    char p84[0x10C - 0x84];
-    float f10C;
-    char p110[0x144 - 0x110];
-    unsigned char a144;
-    char p145[0x1C0 - 0x145];
-    unsigned char f1C0;
-    char p1C1[0x1E0 - 0x1C1];
-    int f1E0;
-};
-struct Act { char p[0x92C]; Act *f92C; char p930[0xA20 - 0x930]; Vec3WA pos; };
+
 struct FO {
     char p0[0x4C];
-    R **f4C;
-    char p50[0xE4 - 0x50];
+    Model **f4C;
+    char p50[0x94];
     int fE4;
     int fE8;
     unsigned int fEC;
     unsigned int fF0;
     int fF4;
-    char pF8[0x120 - 0xF8];
+    char pF8[0x28];
     char name[0x20];
     char name2[0x20];
-    char p160[0x170 - 0x160];
+    char p160[0x10];
     Vec3WA pos;
     float f180;
-    char p184[0x190 - 0x184];
+    char p184[0xC];
     float rx, ry, rz;
     char p19C[4];
     int f1A0;
@@ -44,7 +30,7 @@ struct FO {
     union { int i1AC; float a1AC; };
     float f1B0;
     float f1B4;
-    Act *f1B8;
+    Actor *f1B8;
     char p1BC[4];
     Vec3WA tgt;
     int f1D0;
@@ -52,17 +38,16 @@ struct FO {
     char p1D8[4];
     int f1DC;
     int f1E0;
-    char p1E4[0x1F4 - 0x1E4];
+    char p1E4[0x10];
     int f1F4;
 };
 struct Task { char p[0x108]; Vec3 pos; Vec3 rot; };
 struct Ent { short used; short id; char p[0x10]; };
-struct Tb { char p[0x4C]; FO **list; char p50[0xE0 - 0x50]; };
-struct Cm { char p[0x330]; float x, y, z; char p33C[0x3BC - 0x33C]; int kind; };
+
 struct Cam { char p0[0xC]; FO *player; char p10[8]; FO *obj; unsigned int flags; Vec3WA pos; Vec3WA rot; };
 extern "C" Cam g_ScriptContext;
-extern "C" Cm *g_Camera;
-extern "C" Tb g_FieldObjScripts[1];
+extern "C" GameCamera *g_Camera;
+extern "C" Script g_FieldObjScripts[1];
 extern "C" int g_FieldObjLists[1];
 extern "C" unsigned int strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
@@ -83,22 +68,22 @@ extern "C" void FieldObj_ClearFlagsByName(int *, int);
 extern "C" int FieldModel_New(int *, int, int, int, float);
 extern "C" void FieldModel_Delete(FO *);
 extern "C" void FieldModel_ReleaseInstance(FO *, int);
-extern "C" void Model_SetScale(R *, float);
+extern "C" void Model_SetScale(Model *, float);
 extern "C" void *Actor_FindByKind(int);
 extern "C" void Actor_GetPos(void *, Vec3WA *);
 extern "C" void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
 extern "C" float Vfpu_Sqrtf(float);
-extern "C" void Model_GetBoneWorldMatrix(R *, int, Mat4A *);
-extern "C" void Model_GetBounds(R *, Vec3 *, Vec3 *);
+extern "C" void Model_GetBoneWorldMatrix(Model *, int, Mat4A *);
+extern "C" void Model_GetBounds(Model *, Vec3 *, Vec3 *);
 extern "C" void Vfpu_Mat4Identity(Mat4A *);
 extern "C" void func_08998CAC(Mat4A *, Mat4A *, Vec4A *);
 extern "C" float Box_GetDistance(Vec3WA *, Vec3 *, Vec3 *, Mat4A *);
-extern "C" void Model_UpdateAnims(R *);
-extern "C" void Model_UpdateTweens(R *);
-extern "C" float GameCamera_GetYaw(Cm *);
-extern "C" Mat4A *GameCamera_GetInverseRotation(Cm *);
+extern "C" void Model_UpdateAnims(Model *);
+extern "C" void Model_UpdateTweens(Model *);
+extern "C" float GameCamera_GetYaw(GameCamera *);
+extern "C" Mat4A *GameCamera_GetInverseRotation(GameCamera *);
 extern "C" void sceVfpuMatrix4RotY(Mat4A *, float, Mat4A *);
-extern "C" void Model_BuildMatrix(R *);
+extern "C" void Model_BuildMatrix(Model *);
 extern "C" void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 extern "C" Task *EffectSystem_Create(int, int);
 extern "C" void *AreaShape_FindByFieldObj(FO *);
@@ -163,10 +148,10 @@ extern "C" FO *FieldObj_FindById(int);
 inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
 inline Vec4A Dir(const Vec4A &v) { Vec4A r; func_08998A9C(&r, &v); r.w = 0.0f; return r; }
 inline Vec4A Scaled(const Vec4A &v, float f) { Vec4A r; func_08998A2C(&r, &v, f); return r; }
-inline void SetPos(R *r, const Vec3WA *p) { if (p) { r->x = p->x; r->y = p->y; r->z = p->z; } }
-inline void SetRot(R *r, const float *v) { r->rx = v[0]; r->ry = v[1]; r->rz = v[2]; }
-inline void SetAlpha(R *r, float a) { r->f0 |= 0x40; r->a144 = (int)(a * 255.0f); }
-inline void SetHide(R *r, bool v) { r->f1C0 = v; }
+inline void SetPos(Model *r, const Vec3WA *p) { if (p) { r->position.x = p->x; r->position.y = p->y; r->position.z = p->z; } }
+inline void SetRot(Model *r, const float *v) { r->rotation.x = v[0]; r->rotation.y = v[1]; r->rotation.z = v[2]; }
+inline void SetAlpha(Model *r, float a) { r->flags |= 0x40; r->alpha = (int)(a * 255.0f); }
+inline void SetHide(Model *r, bool v) { r->motionPaused = v; }
 struct Deletable { char p[0x44]; virtual ~Deletable(); };
 #define G g_ScriptContext.obj
 #define F(k) (((float *)s->pc)[k])
@@ -294,28 +279,28 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 11:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        FieldModel_Delete(g_FieldObjScripts[G->fE4].list[*a]);
+        FieldModel_Delete(((FO **)g_FieldObjScripts[G->fE4].vars)[*a]);
         break;
     case 12: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        int r = FieldModel_AcquireInstance(g_FieldObjScripts[G->fE4].list[*a]);
+        int r = FieldModel_AcquireInstance(((FO **)g_FieldObjScripts[G->fE4].vars)[*a]);
         s->res = r;
         s->res2 = r;
         break;
     }
     case 13:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        FieldModel_ReleaseInstance(g_FieldObjScripts[G->fE4].list[*a], *b);
+        FieldModel_ReleaseInstance(((FO **)g_FieldObjScripts[G->fE4].vars)[*a], *b);
         break;
     case 14: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        R *r = (R *)*a;
+        Model *r = (Model *)*a;
         SetPos(r, &G->pos);
         SetRot(r, &G->rx);
         Model_SetScale(r, G->f180 * 0.1f);
         SetAlpha(r, G->a1AC);
         if (G->f4C) *G->f4C = r;
-        G->f1F4 = r->f1E0;
+        G->f1F4 = r->color;
         break;
     }
     case 15: {
@@ -327,16 +312,16 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         float d;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        void *ac = Actor_FindByKind(g_Camera->kind);
-        R *r = (R *)*a;
+        void *ac = Actor_FindByKind(g_Camera->actorKind);
+        Model *r = (Model *)*a;
         if (ac) {
             Actor_GetPos(ac, &cp);
         } else {
             Vec3WA q;
             Vec3WA *pq = &q;
-            q.x = g_Camera->x;
-            q.y = g_Camera->y;
-            q.z = g_Camera->z;
+            q.x = g_Camera->target.x;
+            q.y = g_Camera->target.y;
+            q.z = g_Camera->target.z;
             cp = q;
         }
         if (r) {
@@ -378,16 +363,16 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     case 18: {
         Mat4A m;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        R *r = (R *)*a;
+        Model *r = (Model *)*a;
         Model_UpdateAnims(r);
         Model_UpdateTweens(r);
         if (G->fEC & 0x2000) {
-            Mat4A *dst = &r->m40;
+            Mat4A *dst = ((Mat4A *)&r->matrix);
             Mat4A *cam = GameCamera_GetInverseRotation(g_Camera);
             Model_BuildMatrix(r);
             Vfpu_Mat4Mul(dst, dst, cam);
         } else if (G->fEC & 0x4000) {
-            Mat4A *dst = &r->m40;
+            Mat4A *dst = ((Mat4A *)&r->matrix);
             Vfpu_Mat4Identity(&m);
             sceVfpuMatrix4RotY(&m, -GameCamera_GetYaw(g_Camera), &m);
             Model_BuildMatrix(r);
@@ -397,7 +382,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 19:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        Model_BuildMatrix((R *)*a);
+        Model_BuildMatrix((Model *)*a);
         break;
     case 20: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -501,7 +486,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             rot.z = g_ScriptContext.rot.z;
             FO *f = FieldObj_New(g_FieldObjLists[*(int *)((char *)g_ScriptContext.player + 0x18)], *(int *)((char *)g_ScriptContext.player + 0x10) + 10, *a, &pos, ps, &rot, 0, 0);
             if (f) {
-                f->f1B8 = (Act *)g_ScriptContext.player;
+                f->f1B8 = (Actor *)g_ScriptContext.player;
                 f->fEC |= 0x20000000;
             }
             s->res2 = s->res = (int)f;
@@ -539,11 +524,11 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             G->tgt.z = G->pos.z + func_08988E4C(G->ry) * *fa;
             break;
         case 3: {
-            Act *ac = 0;
-            if (G->fEC & 0x400) ac = (Act *)Actor_FindByKind(0);
-            else if (G->fEC & 0x800) ac = (Act *)Actor_FindByKind(2);
+            Actor *ac = 0;
+            if (G->fEC & 0x400) ac = (Actor *)Actor_FindByKind(0);
+            else if (G->fEC & 0x800) ac = (Actor *)Actor_FindByKind(2);
             if (ac) {
-                G->tgt = ac->pos;
+                G->tgt = ac->position;
                 G->tgt.x = G->tgt.x + *fa;
                 G->tgt.y = G->tgt.y + *fb;
             } else {
@@ -690,8 +675,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int o = *a;
         if (G->fEC & 0x400) ac = Actor_FindByKind(0);
         else ac = Actor_FindByKind(2);
-        G->pos = ((Act *)ac)->pos;
-        SetPos((R *)o, &G->pos);
+        G->pos = ((Actor *)ac)->position;
+        SetPos((Model *)o, &G->pos);
         break;
     }
     case 43:
@@ -761,8 +746,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         FieldObj_ToggleShieldLv3(*a, *b);
         break;
     case 53: {
-        R *r = 0;
-        if (s->pc[1] > 1 && s->pc[1] == 3) r = ((R **)s->owner->vars)[s->pc[2]];
+        Model *r = 0;
+        if (s->pc[1] > 1 && s->pc[1] == 3) r = ((Model **)s->owner->vars)[s->pc[2]];
         if (r) {
             float d = 0.0f;
             if (s->pc[3] < 2 && s->pc[3] >= 0) d = ((float *)s->pc)[4];
@@ -787,7 +772,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 55: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        g_FieldObjScripts[G->fE4].list[*a] = (FO *)*b;
+        ((FO **)g_FieldObjScripts[G->fE4].vars)[*a] = (FO *)*b;
         int v = *b;
         s->res = v;
         s->res2 = v;
@@ -836,7 +821,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         s->pc = s->pc + 3;
         FO *f = FieldObj_FindByName(s->pc, id);
         if (f && f->f4C) {
-            R *r = *f->f4C;
+            Model *r = *f->f4C;
             if (r) {
                 if (on) SetHide(r, false);
                 else SetHide(r, true);
@@ -851,10 +836,10 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         s->pc = s->pc + 3;
         FO *f = FieldObj_FindByName(s->pc, id);
         if (f && f->f4C) {
-            R *r = *f->f4C;
+            Model *r = *f->f4C;
             if (r) {
-                if (!(v < Motion_GetLength(r->f80))) v = Motion_GetLength(r->f80);
-                r->f10C = v;
+                if (!(v < Motion_GetLength(r->motion))) v = Motion_GetLength(r->motion);
+                r->frame = v;
                 SetHide(r, false);
                 Model_UpdateAnims(r);
                 SetHide(r, true);

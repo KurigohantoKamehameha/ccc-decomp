@@ -1,5 +1,5 @@
-typedef struct Sv { char p0[0x24]; int mode; int sub; char p2C[0xC]; int mode2; int sub2; } Sv;
-extern Sv g_Save;
+#include "game/save.h"
+extern Save g_Save;
 extern const char D_08A1FC90[1], D_08A1FC94[1], D_08A1FCAC[1], D_08A1FCB0[1], D_08A1FCB4[1], D_08A1FCB8[1];
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
@@ -7,12 +7,12 @@ char *func_0887274C(int);
 int Var_Get(int);
 static inline void GetFloor(int *mode, int *sub)
 {
-    if (g_Save.mode == 0x26) {
-        *mode = g_Save.mode2;
-        *sub = g_Save.sub2;
+    if (g_Save.f24 == 0x26) {
+        *mode = g_Save.f38;
+        *sub = g_Save.f3C;
     } else {
-        *mode = g_Save.mode;
-        *sub = g_Save.sub;
+        *mode = g_Save.f24;
+        *sub = g_Save.f28;
     }
 }
 void func_0895CC34(char *p, unsigned int size, int kind)
@@ -150,15 +150,15 @@ void func_0895CC34(char *p, unsigned int size, int kind)
         sprintf(p, D_08A1FC90, func_0887274C(0x6C));
         break;
     case 40:
-        mode = g_Save.mode;
+        mode = g_Save.f24;
         if (mode == 17) {
-            sprintf(p, D_08A1FC94, D_08A1FCAC, g_Save.sub);
+            sprintf(p, D_08A1FC94, D_08A1FCAC, g_Save.f28);
         } else if (mode == 18) {
-            sprintf(p, D_08A1FC94, D_08A1FCB0, g_Save.sub);
+            sprintf(p, D_08A1FC94, D_08A1FCB0, g_Save.f28);
         } else if (mode == 19) {
-            sprintf(p, D_08A1FC94, D_08A1FCB4, g_Save.sub);
+            sprintf(p, D_08A1FC94, D_08A1FCB4, g_Save.f28);
         } else {
-            sprintf(p, D_08A1FC94, D_08A1FCB8, g_Save.sub);
+            sprintf(p, D_08A1FC94, D_08A1FCB8, g_Save.f28);
         }
     case 41:
         break;

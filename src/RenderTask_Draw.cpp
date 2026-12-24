@@ -1,3 +1,4 @@
+#include "game/tex_ref.h"
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
 #include "game/mob_layout.h"
@@ -8,7 +9,7 @@ typedef struct __attribute__((aligned(16))) Mat { float m[12]; Vec2W t; } Mat;
 typedef struct FMat { float m[12]; float x, y, z, w; } FMat;
 typedef struct Sub { char p0[0x14]; int flags; } Sub;
 typedef struct Tex { char p0[8]; Sub *sub; } Tex;
-typedef struct Img { int f0; int tw, th; int w, h; Tex *tex; } Img;
+
 typedef struct Cam { float zoom; char p4[0xC]; float x, y; } Cam;
 typedef struct Elem { int flags; int icon; int f8, fC, f10; char p14[0xC]; int cb; char p24[0x14]; float x; char p3C[0x1C]; float y; char p5C[0x1C]; float z; char p7C[0x108]; union { int color; unsigned char c[4]; } u; char p188[0x18]; float mat[16]; } Elem;
 
@@ -17,7 +18,7 @@ extern Cam *g_LayoutCamera;
 extern Mat g_LayoutCameraMatrix;
 void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Mul(void *, const void *, const void *);
-Img *TexBank_GetImage(int);
+TexRef *TexBank_GetImage(int);
 void func_08998BD4(Vec4A *, void *, Vec4A *);
 void Gfx_DrawTiledImage(TexColorVertex *, int, int, int, int, int, float, float);
 void Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
@@ -35,19 +36,19 @@ void RenderTask_Draw(MobLayout *c, Elem *e) {
             e->x = m.t.x; e->y = m.t.y; e->z = ((FMat *)&m)->z;
         }
         if (e->u.c[3] && !(e->flags & 4)) {
-            Img *img = TexBank_GetImage(e->icon);
+            TexRef *img = TexBank_GetImage(e->icon);
             if (img) {
                 int i;
-                v.x = -(float)img->w; v.y = -(float)img->h; v.z = 0.0f; v.w = 1.0f; func_08998BD4(&v, &m, &v); vt[0].x = v.x; vt[0].y = v.y; vt[0].z = v.z;
-                v.x = (float)img->w; v.y = -(float)img->h; v.z = 0.0f; v.w = 1.0f; func_08998BD4(&v, &m, &v); vt[1].x = v.x; vt[1].y = v.y; vt[1].z = v.z;
-                v.x = -(float)img->w; v.y = (float)img->h; v.z = 0.0f; v.w = 1.0f; func_08998BD4(&v, &m, &v); vt[2].x = v.x; vt[2].y = v.y; vt[2].z = v.z;
-                v.x = (float)img->w; v.y = (float)img->h; v.z = 0.0f; v.w = 1.0f; func_08998BD4(&v, &m, &v); vt[3].x = v.x; vt[3].y = v.y; vt[3].z = v.z;
+                v.x = -(float)img->halfWidth; v.y = -(float)img->halfHeight; v.z = 0.0f; v.w = 1.0f; func_08998BD4(&v, &m, &v); vt[0].x = v.x; vt[0].y = v.y; vt[0].z = v.z;
+                v.x = (float)img->halfWidth; v.y = -(float)img->halfHeight; v.z = 0.0f; v.w = 1.0f; func_08998BD4(&v, &m, &v); vt[1].x = v.x; vt[1].y = v.y; vt[1].z = v.z;
+                v.x = -(float)img->halfWidth; v.y = (float)img->halfHeight; v.z = 0.0f; v.w = 1.0f; func_08998BD4(&v, &m, &v); vt[2].x = v.x; vt[2].y = v.y; vt[2].z = v.z;
+                v.x = (float)img->halfWidth; v.y = (float)img->halfHeight; v.z = 0.0f; v.w = 1.0f; func_08998BD4(&v, &m, &v); vt[3].x = v.x; vt[3].y = v.y; vt[3].z = v.z;
                 for (i = 0; i < 4; i++) vt[i].color = e->u.color;
                 vt[0].u = 0.0f; vt[0].v = 0.0f;
-                vt[1].u = img->tw; vt[1].v = 0.0f;
-                vt[2].u = 0.0f; vt[2].v = img->th;
-                vt[3].u = img->tw; vt[3].v = img->th;
-                if (img->tex && (img->tex->sub->flags & 1)) Gfx_DrawTiledImage(vt, e->f8, e->fC, e->icon, c->layer, e->f10, 0.0f, 0.0f);
+                vt[1].u = img->width; vt[1].v = 0.0f;
+                vt[2].u = 0.0f; vt[2].v = img->height;
+                vt[3].u = img->width; vt[3].v = img->height;
+                if (((Tex *)img->texture) && (((Tex *)img->texture)->sub->flags & 1)) Gfx_DrawTiledImage(vt, e->f8, e->fC, e->icon, c->layer, e->f10, 0.0f, 0.0f);
                 else Gfx_DrawPoly(vt, e->f8, e->fC, e->icon, c->layer, e->f10, 0.0f, 0.0f);
             }
         }

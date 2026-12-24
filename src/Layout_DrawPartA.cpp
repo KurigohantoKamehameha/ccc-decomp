@@ -1,14 +1,15 @@
+#include "game/tex_ref.h"
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
 
 struct Frame { int id; float x, y; };
 struct Ext { int f0, f4, f8; float sx, sy; int f14[6]; int tint; unsigned int flags; };
-struct Entry { unsigned int flags; int tex; int a, b; int pri; int parent; int f18; int *anim; int f20; int f24; int frame; int f2C[3]; float vx; int p3C[7]; float vy; int p5C[7]; float vz; char p7C[0x1A0 - 0x7C]; Mat44A mtx; };
+struct Entry { unsigned int flags; int tex; int a, b; int pri; int parent; int f18; int *anim; int f20; int f24; int frame; int f2C[3]; float vx; int p3C[7]; float vy; int p5C[7]; float vz; char p7C[0x124]; Mat44A mtx; };
 struct Obj { char p0[0x50]; Ext *ext; char p54[0x34]; Entry *list; char p8C[0x44]; int layer; };
 struct Cam { float scale; float f4[3]; float x, y; };
 struct ImgC { char p[0x14]; unsigned int flags; };
 struct ImgB { char p[8]; ImgC *c; };
-struct Img { int f0; int w, h; int cx, cy; ImgB *b; };
+
 extern "C" {
 extern Cam *g_LayoutCamera;
 extern Mat44A g_LayoutCameraMatrix;
@@ -18,7 +19,7 @@ void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void Vfpu_Mat4Identity(Mat44A *);
 void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
 void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
-Img *TexBank_GetImage(int);
+TexRef *TexBank_GetImage(int);
 int Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
 int Gfx_DrawTriangle(float, float, TexColorVertex *, int, int, int, int, int);
 }
@@ -56,7 +57,7 @@ int Layout_DrawPartA(Obj *o, Entry *e, int color, int no, float x, float y)
     }
     if (id != -1) {
         id = e->tex >> 16 << 16 | (id & 0xFFFF);
-        Img *img = TexBank_GetImage(id);
+        TexRef *img = TexBank_GetImage(id);
         if (img) {
             Vec4A uv[11];
             Vec4A pos[11];
@@ -89,7 +90,7 @@ int Layout_DrawPartA(Obj *o, Entry *e, int color, int no, float x, float y)
             t.w = 1.0f;
             func_08998CAC(&w, &w, &t);
             Vfpu_Mat4Mul(&m, &m, &w);
-            float th = (float)img->h; float tw = (float)img->w; float cx = (float)img->cx; float cy = (float)img->cy; float off = th * fr->y / th;
+            float th = (float)img->height; float tw = (float)img->width; float cx = (float)img->halfWidth; float cy = (float)img->halfHeight; float off = th * fr->y / th;
             PT(0, cx, -cy, tw, 0.0f)
             PT(1, 0.0f, -cy, tw * 0.5f, 0.0f)
             PT(2, -cx, -cy, 0.0f, 0.0f)

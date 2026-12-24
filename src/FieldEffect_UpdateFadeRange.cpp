@@ -45,10 +45,10 @@ int FieldEffect_UpdateFadeRange(Effect *o, void *arg)
     col.w = alpha;
     (*(Vec4A *)&o->color) = col;
     if (alpha == 0.0f || !Camera_TestSphere(&g_Camera->camera.dirty, &o->position, range->radius)) {
-        o->callback = (void *)FieldEffect_IsVisible;
+        o->drawCallback = (void *)FieldEffect_IsVisible;
         ret = 0;
     } else {
-        o->callback = 0;
+        o->drawCallback = 0;
     }
     return ret;
 }

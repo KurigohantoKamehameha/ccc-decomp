@@ -15,7 +15,7 @@ typedef struct CharaViewer {
     float y;
     float z;
     float f6C;
-    float zoom;
+    float angle;
     unsigned char active;
     char pad75[0xB];
 } CharaViewer;

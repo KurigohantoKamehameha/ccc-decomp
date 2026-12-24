@@ -1,3 +1,4 @@
+#include "game/script_context.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/script.h"
@@ -5,11 +6,8 @@
 #include "game/field_scene.h"
 #include "game/bg_field.h"
 #include "game/field_obj.h"
-typedef struct { char p[0xC]; int fC; char p10[0x1C - 0x10]; unsigned int f1C; char p20[0x88 - 0x20]; int f88; } FieldCfg;
 
-
-
-extern FieldCfg g_ScriptContext;
+extern ScriptContext g_ScriptContext;
 extern void *g_Sound;
 unsigned int strlen(const char *s);
 void *Actor_FindByKind(int k);
@@ -105,7 +103,7 @@ int *ScriptOp_Field(Script *s)
         s->pc += 2;
         break;
     case 5:
-        if (g_ScriptContext.fC) BgField_CheckTraps(g_ScriptContext.fC);
+        if (((int)g_ScriptContext.actor)) BgField_CheckTraps(((int)g_ScriptContext.actor));
         s->pc = s->pc + 1;
         break;
     case 6: {
@@ -174,9 +172,9 @@ int *ScriptOp_Field(Script *s)
         act = Actor_FindByName(s->pc);
         o = 0;
         if (act) o = FieldEffect_Attach(act, x, y, z, -1.0f);
-        if (o && (g_ScriptContext.f1C & 0x20)) o->fC = (float)g_ScriptContext.f88;
-        g_ScriptContext.f88 = 0;
-        g_ScriptContext.f1C &= ~0x20;
+        if (o && (g_ScriptContext.effectFlags & 0x20)) o->fC = (float)g_ScriptContext.effectTime;
+        g_ScriptContext.effectTime = 0;
+        g_ScriptContext.effectFlags &= ~0x20;
         SKIP();
         break;
     }

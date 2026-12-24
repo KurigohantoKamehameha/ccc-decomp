@@ -1,14 +1,14 @@
+#include "game/tex_ref.h"
+#include "game/save.h"
 #include "game/hunting_hud.h"
 #include "game/actor.h"
-struct Img { char p[0xC]; int x, y; };
-struct GS { int f0, f4; char p8[0x14]; int f1C; };
 
 extern "C" {
-extern GS g_GameState;
+extern GameState g_GameState;
 extern const int D_089BBFF0[1], D_089BBFF4[1];
 extern const char D_089BC01C[1], D_089BC024[1];
 bool Event_IsActive(void);
-Img *TexBank_GetImage(int);
+TexRef *TexBank_GetImage(int);
 #define SP(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
 void Gfx_DrawSprite(SP(int, int, int, int, int, int, float, float, float, float, float));
 #define PT(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
@@ -21,16 +21,16 @@ int Var_Get(int);
 }
 static inline int Kind()
 {
-    for (unsigned int i = 0; i < 1; i++) if (D_089BBFF0[i] != -1 && D_089BBFF0[i] == g_GameState.f1C) return 1;
-    for (unsigned int k = 0; k < 1; k++) if (D_089BBFF4[k] != -1 && D_089BBFF4[k] == g_GameState.f1C) return 2;
+    for (unsigned int i = 0; i < 1; i++) if (D_089BBFF0[i] != -1 && D_089BBFF0[i] == g_GameState.area) return 1;
+    for (unsigned int k = 0; k < 1; k++) if (D_089BBFF4[k] != -1 && D_089BBFF4[k] == g_GameState.area) return 2;
     return 0;
 }
 static inline int Hp(int kind) { Actor *a = Actor_FindByKind(kind); int hp = 0; if (a) hp = a->f3E4; return hp; }
-static inline void Digits(Img *im, char *buf, int x, int y, int color, int n)
+static inline void Digits(TexRef *im, char *buf, int x, int y, int color, int n)
 {
     sprintf(buf, D_089BC024, n);
-    GfxCmd_PushType1(PT(color, 0, 0, 0x1000002 + (buf[0] - '0'), 0, 0, im->x + x, im->y + y, 1.0f, 1.0f, 0.0f));
-    GfxCmd_PushType1(PT(color, 0, 0, 0x1000002 + (buf[1] - '0'), 0, 0, im->x + (x + 10), im->y + y, 1.0f, 1.0f, 0.0f));
+    GfxCmd_PushType1(PT(color, 0, 0, 0x1000002 + (buf[0] - '0'), 0, 0, im->halfWidth + x, im->halfHeight + y, 1.0f, 1.0f, 0.0f));
+    GfxCmd_PushType1(PT(color, 0, 0, 0x1000002 + (buf[1] - '0'), 0, 0, im->halfWidth + (x + 10), im->halfHeight + y, 1.0f, 1.0f, 0.0f));
 }
 static inline int Num0() { if (Kind() == 2) return ActorMgr_CountByName(D_089BC01C); return FieldObj_CountByFlags(0x1000, 0x1010020); }
 static inline int Num1() { if (Kind() == 2) return 0; return Hp(0); }
@@ -40,11 +40,11 @@ extern "C" void HuntingHud_DrawCounts(HuntingHud *o)
     if (!(o->flags & 2)) return;
     if (o->flags & 4) return;
     if (Event_IsActive()) return;
-    if (!(g_GameState.f4 & 0x10)) return;
-    Img *im = TexBank_GetImage(0x1000000);
-    if (im) Gfx_DrawSprite(SP(0xC8FFFFFF, 0, 0, 0x1000000, 0, 0, im->x + 183, im->y + 5, 1.0f, 1.0f, 0.0f));
+    if (!(((int)g_GameState.flags) & 0x10)) return;
+    TexRef *im = TexBank_GetImage(0x1000000);
+    if (im) Gfx_DrawSprite(SP(0xC8FFFFFF, 0, 0, 0x1000000, 0, 0, im->halfWidth + 183, im->halfHeight + 5, 1.0f, 1.0f, 0.0f));
     im = TexBank_GetImage(0x1000001);
-    if (im) Gfx_DrawSprite(SP(0xC8FFFFFF, 0, 0, 0x1000001, 0, 0, im->x + 213, im->y + 8, 1.0f, 1.0f, 0.0f));
+    if (im) Gfx_DrawSprite(SP(0xC8FFFFFF, 0, 0, 0x1000001, 0, 0, im->halfWidth + 213, im->halfHeight + 8, 1.0f, 1.0f, 0.0f));
     im = TexBank_GetImage(0x1000002);
     if (im) {
         char buf[4];

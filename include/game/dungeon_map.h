@@ -20,6 +20,7 @@ typedef struct DungeonMap {
     void *tiles;
     void *entries;
     char pad18[0x8];
+    void *cells;
 } DungeonMap;
 
 #endif

@@ -65,7 +65,7 @@ typedef struct BgField {
     int colorDuration;
     char pad198[0x4];
     int f19C;
-    char pad1A0[0x4];
+    int f1A0;
     int dungeonLevel;
     int fieldLevel;
     int residentKind;

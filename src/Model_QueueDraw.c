@@ -4,19 +4,6 @@
 struct CmdBuf {
     unsigned int *cur;
 };
-struct Entry28 {
-    int f00;
-    int idx;
-    int f08;
-    int f0C;
-};
-struct Entry1C {
-    char pad0[0x20];
-    int count;
-    int f24;
-    struct Entry28 *f28;
-    char pad2C[0xC];
-};
 
 extern struct CmdBuf *g_RenderQueue;
 void RenderQueue_Select(int);
@@ -36,11 +23,11 @@ void Model_QueueDraw(struct Model *a0) {
     sceGuSetMatrix(2, a0->matrix.m);
     func_08996744(0);
     for (i = 0; i < ((ModelData *)a0->data)->meshCount; i++) {
-        struct Entry1C *sub = &((ModelData *)a0->data)->meshes[i];
+        struct ModelMesh *sub = &((ModelData *)a0->data)->meshes[i];
         int j;
         int flag = 0;
         void *dl;
-        for (j = 0; j < sub->count; j++) { struct Entry28 *e = &sub->f28[j]; if (e->idx != -1 && (((ModelMaterialCmds *)a0->materials)[e->idx].flags & 3)) { flag = 1; break; } }
+        for (j = 0; j < sub->count; j++) { struct MeshGroup *e = &sub->groups[j]; if (e->material != -1 && (((ModelMaterialCmds *)a0->materials)[e->material].flags & 3)) { flag = 1; break; } }
         dl = ((void *)((ModelPartCmds *)a0->parts)[i].commands);
         if (flag) {
             unsigned int *q = g_RenderQueue->cur;

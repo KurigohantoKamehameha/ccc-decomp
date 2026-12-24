@@ -1,17 +1,14 @@
+#include "game/install_notice.h"
 extern "C" {
 
-typedef struct S S;
-struct S
-{
-  char pad[0x48];
-  int f48;
-};
-int InstallNotice_IsOpen(S *s)
+typedef struct InstallNotice InstallNotice;
+
+int InstallNotice_IsOpen(InstallNotice *s)
 {
   int new_var;
   int r;
   r = 0;
-  new_var = s->f48;
+  new_var = s->state;
   switch (new_var)
   {
     case 0:

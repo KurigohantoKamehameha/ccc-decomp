@@ -7,7 +7,7 @@ struct Rect {
 struct Sub14A0 {
     char pad0[0x187];
     unsigned char f187;
-    char pad1[0x1D0 - 0x188];
+    char pad1[0x48];
     float f1D0;
     float f1D4;
 };
@@ -28,12 +28,9 @@ struct GameState {
     char pad[0x1C];
     int f1C;
 };
-struct Hud {
-    char pad[0x150];
-    char f150[4];
-};
+
 extern struct GameState g_GameState;
-extern struct Hud *g_DungeonHud;
+extern struct DungeonHud *g_DungeonHud;
 void *BgField_GetMap(void);
 void *Actor_FindByKind(int);
 void Actor_GetPos(void *, struct Vec3A *);
@@ -56,7 +53,7 @@ void DungeonHud_DrawMinimap(struct DungeonHud *o) {
         r.x1 = (int)(sub->f1D0 + 65.0f);
         r.y1 = (int)(sub->f1D4 + 65.0f);
         GfxCmd_PushScissor(0.0f, 0.0f, &r, 0, 6);
-        Minimap_Draw(BgField_GetMap(), g_DungeonHud->f150, sub->f1D0 + 35.0f, sub->f1D4 + 35.0f, &pos, g_GameState.f1C, 4.0f, 5, alpha, 6, 0);
+        Minimap_Draw(BgField_GetMap(), ((char *)&g_DungeonHud->minimapFlags), sub->f1D0 + 35.0f, sub->f1D4 + 35.0f, &pos, g_GameState.f1C, 4.0f, 5, alpha, 6, 0);
         r.x0 = 0;
         r.y0 = 0;
         r.x1 = 480;

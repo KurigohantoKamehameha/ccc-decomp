@@ -1,9 +1,10 @@
+#include "game/palette_list.h"
 extern "C" {
-struct Two { int a, b; };
+
 struct Trip { int f0; void *a, *b; };
 struct Set { void **items; int f4; void *f8; };
 struct Ent { int f0; char p4[0xC]; char f10[0x230]; char f240[0x24]; char f264[8]; char f26C[8]; char f274[0xC]; char f280[0x420]; int f6A0; char p6A4[0x1C]; };
-void PaletteList_Clear(Two *);
+void PaletteList_Clear(PaletteList *);
 void BgField_ClearParts(void *);
 void Collision_Delete(void *);
 void CollisionData_Free(void *);
@@ -48,7 +49,7 @@ struct Vec { int *begin, *end, *cap;
     static void Clr2(Vec *a, Vec *b) { int *x = a->begin, *y = b->begin; D0(x, a->end, F()); a->end = x; D0(y, b->end, F()); b->end = y; }
     static int *E(int *a, int *b) { D0(a, b, F()); return a; }
     void clear() { D2(begin, end, F(), F()); end = begin; } };
-struct Obj { int f0, f4; Ent *f8; Set *fC; Trip *f10; void *f14, *f18, *f1C; char f20[0x60]; void *f80, *f84; char p88[0x18]; void *fA0; char pA4[0x6C]; Two f110[5]; Vec f138, f144, f150, f15C, f168; int f174, f178, f17C, f180; char f184; char p185[0x1B]; int f1A0; };
+struct Obj { int f0, f4; Ent *f8; Set *fC; Trip *f10; void *f14, *f18, *f1C; char f20[0x60]; void *f80, *f84; char p88[0x18]; void *fA0; char pA4[0x6C]; PaletteList f110[5]; Vec f138, f144, f150, f15C, f168; int f174, f178, f17C, f180; char f184; char p185[0x1B]; int f1A0; };
 extern "C" void BgField_Unload(Obj *o) {
     if (o->f0 == -1) return;
     for (int i = 0; i < 5; i++) PaletteList_Clear(&o->f110[i]);

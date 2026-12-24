@@ -1,7 +1,7 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/script.h"
-#include "game/field_obj.h"
+#include "game/effect.h"
 struct __attribute__((aligned(16))) Mat { union { float m[16]; struct { Vec4A r0, r1, r2, r3; }; }; };
 struct __attribute__((aligned(16))) Mtx { char p[0x30]; float x, y, z, w; };
 struct Pl {
@@ -49,9 +49,9 @@ inline void Add3(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; cons
 extern "C" void EffectSystem_ResetEffects(void);
 extern "C" void EffectSystem_SetPaused(unsigned char a);
 extern "C" void FieldEffect_Add(void);
-extern "C" FieldObj *EffectSystem_CreateWithCallback(int id, int a, void (*cb)(void));
-extern "C" void FieldObj_ApplySpawnParams(FieldObj *t);
-extern "C" int FieldObj_CreateWithTarget(int a, int b, int *pc);
+extern "C" Effect *EffectSystem_CreateWithCallback(int id, int a, void (*cb)(void));
+extern "C" void Effect_ApplySpawnParams(Effect *t);
+extern "C" int Effect_CreateWithRange(int a, int b, int *pc);
 extern "C" void ScreenBreak_Start(int a);
 extern "C" void *Actor_FindByName(int *name);
 extern "C" void FieldEffect_FollowActorAlways(void);
@@ -65,7 +65,7 @@ extern "C" void FieldEffect_DeleteFirstById(int a);
 extern "C" void func_0896D2BC(int a, float f);
 extern "C" void func_0896D304(int a, float f);
 extern "C" void func_0896D4A0(int a);
-extern "C" FieldObj *FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
+extern "C" Effect *FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
 extern "C" void Actor_GetPos(Pl *p, Vec3WA *o);
 extern "C" void Model_GetWorldMatrixById(void *a, int b, Mtx *m);
 extern "C" void *BgField_GetCollision(void);
@@ -99,12 +99,12 @@ extern "C" int *ScriptOp_1E(Script *s)
         EffectSystem_SetPaused(*a != 0);
         break;
     case 4: {
-        FieldObj *t;
+        Effect *t;
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
         t = EffectSystem_CreateWithCallback(*a << 24 | *b << 12 | *c, 1, FieldEffect_Add);
         if (t) {
-            FieldObj_ApplySpawnParams(t);
+            Effect_ApplySpawnParams(t);
         }
         s->res = (int)t;
         s->res2 = (int)t;
@@ -114,7 +114,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         int *p = Script_ReadOpOperand(s, pc, &a);
         int r;
         s->pc = p;
-        r = FieldObj_CreateWithTarget(*a, 0, p);
+        r = Effect_CreateWithRange(*a, 0, p);
         s->res = r;
         s->res2 = r;
         s->pc += 2;
@@ -133,15 +133,15 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res2 = 0;
         ac = Actor_FindByName(s->pc);
         if (ac) {
-            FieldObj *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+            Effect *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
-                FieldObj_ApplySpawnParams(t);
+                Effect_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
-                    t->follow = (void *)FieldEffect_FollowActorAlways;
-                    t->scriptId = (int)(ac);
+                    t->updateCallback = (void *)FieldEffect_FollowActorAlways;
+                    t->updateArg = ac;
                 } else {
-                    t->follow = (void *)FieldEffect_FollowActor;
-                    t->scriptId = (int)(ac);
+                    t->updateCallback = (void *)FieldEffect_FollowActor;
+                    t->updateArg = ac;
                 }
             }
             s->res = (int)t;
@@ -162,15 +162,15 @@ extern "C" int *ScriptOp_1E(Script *s)
             if (C.player) ac = C.player->f934;
         } else ac = C.player;
         if (ac) {
-            FieldObj *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+            Effect *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
-                FieldObj_ApplySpawnParams(t);
+                Effect_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
-                    t->follow = (void *)FieldEffect_FollowActorAlways;
-                    t->scriptId = (int)(ac);
+                    t->updateCallback = (void *)FieldEffect_FollowActorAlways;
+                    t->updateArg = ac;
                 } else {
-                    t->follow = (void *)FieldEffect_FollowActor;
-                    t->scriptId = (int)(ac);
+                    t->updateCallback = (void *)FieldEffect_FollowActor;
+                    t->updateArg = ac;
                 }
             }
             s->res = (int)t;
@@ -182,7 +182,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         int *p = Script_ReadOpOperand(s, pc, &a);
         int r;
         s->pc = p;
-        r = FieldObj_CreateWithTarget(*a, 1, p);
+        r = Effect_CreateWithRange(*a, 1, p);
         s->res = r;
         s->res2 = r;
         s->pc += 2;
@@ -197,13 +197,13 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (C.obj) {
-            FieldObj *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+            Effect *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
                 Obj *o;
-                FieldObj_ApplySpawnParams(t);
+                Effect_ApplySpawnParams(t);
                 o = C.obj;
-                t->follow = (void *)FieldEffect_FollowObj;
-                t->scriptId = (int)(o);
+                t->updateCallback = (void *)FieldEffect_FollowObj;
+                t->updateArg = o;
             }
             s->res = (int)t;
             s->res2 = (int)t;
@@ -214,14 +214,14 @@ extern "C" int *ScriptOp_1E(Script *s)
         if ((void *)*a) Effect_Delete((void *)*a);
         break;
     case 13: {
-        FieldObj *t;
+        Effect *t;
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
         if (t) {
-            FieldObj_ApplySpawnParams(t);
+            Effect_ApplySpawnParams(t);
             int *x = b;
-            t->follow = (void *)func_0896D128;
-            t->scriptId = (int)(x);
+            t->updateCallback = (void *)func_0896D128;
+            t->updateArg = x;
         }
         s->res = (int)t;
         s->res2 = (int)t;
@@ -232,9 +232,9 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (C.player) {
-            FieldObj *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+            Effect *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
-                FieldObj_ApplySpawnParams(t);
+                Effect_ApplySpawnParams(t);
             }
             s->res = (int)t;
             s->res2 = (int)t;
@@ -269,9 +269,9 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (C.player) {
-            FieldObj *t = FieldEffect_Attach(C.player, x, y, z, -1.0f);
+            Effect *t = FieldEffect_Attach(C.player, x, y, z, -1.0f);
             if (t) {
-                FieldObj_ApplySpawnParams(t);
+                Effect_ApplySpawnParams(t);
             }
             s->res = (int)t;
             s->res2 = (int)t;

@@ -16,10 +16,10 @@ typedef struct Effect {
     char padD3[0x1];
     int tag;
     void *camera;
-    int fDC;
-    void *callback;
-    int fE4;
-    int fE8;
+    void *updateCallback;
+    void *drawCallback;
+    void *updateArg;
+    int drawArg;
     int bone;
     void *target;
     short fF4;
@@ -27,10 +27,10 @@ typedef struct Effect {
     int skeleton;
     int fFC;
     int f100;
-    char pad104[0x4];
+    float timeScale;
     Vec3 position;
-    Vec3 scale;
     Vec3 rotation;
+    Vec3 scale;
     char pad12C[0x4];
     Vec4 color;
     unsigned char f140;

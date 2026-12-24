@@ -1,3 +1,4 @@
+#include "game/effect_model.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 extern "C" char D_08A1F760[1];
@@ -7,8 +8,8 @@ extern "C" void Model_SetUvAnim(void *, void *);
 inline void *operator new(unsigned, void *p){ return p; }
 struct T { T(){ UvAnimData_Ctor(this); } char p[0x1C]; int f1C; int f20; char q[0xC]; };
 template<class X> struct R { X *p; R() {} R(X *q) : p(q) {} };
-struct S { char p[4]; void *f4; char q[4]; T *fC; };
-extern "C" bool EffectModel_AddTexAnim(S *s, int id, int unused, int *out, bool hi)
+
+extern "C" bool EffectModel_AddTexAnim(EffectModel *s, int id, int unused, int *out, bool hi)
 {
     R<T> ra;
     R<T> rb;
@@ -18,21 +19,21 @@ extern "C" bool EffectModel_AddTexAnim(S *s, int id, int unused, int *out, bool 
         void *m = Heap_NewTaggedOrFail(Heap_Get(3), 0x30, 0x25, 16, D_08A1F760, 0x9E);
         T *res = rb.p;
         if (m) res = new (m) T;
-        s->fC = res;
+        s->motion = (void *)res;
     } else {
         T *z = 0;
         ra.p = z;
         void *m = Heap_NewOrFail(Heap_Get(3), 0x30, 0x25, 16, D_08A1F760, 0x9D);
         T *res = ra.p;
         if (m) res = new (m) T;
-        s->fC = res;
+        s->motion = (void *)res;
     }
-    if (s->fC && id) {
-        s->fC->f1C = id;
-        UvAnimData_Relocate(s->fC);
-        s->fC->f20 = 1;
-        Model_SetUvAnim(s->f4, s->fC);
-        if (out) *out = s->fC->f20;
+    if (((T *)s->motion) && id) {
+        ((T *)s->motion)->f1C = id;
+        UvAnimData_Relocate((T *)s->motion);
+        ((T *)s->motion)->f20 = 1;
+        Model_SetUvAnim(s->model, ((T *)s->motion));
+        if (out) *out = ((T *)s->motion)->f20;
         return true;
     }
     return 0;

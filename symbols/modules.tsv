@@ -4213,8 +4213,8 @@
 08920E90	ScriptOp_10	?
 0892104C	ScriptOp_12	?
 08921054	ScriptOp_0E	?
-089211B4	FieldObj_ApplySpawnParams	?
-089213E0	FieldObj_CreateWithTarget	?
+089211B4	Effect_ApplySpawnParams	?
+089213E0	Effect_CreateWithRange	?
 0892149C	ScriptOp_Pak	?
 089216B8	ScriptOp_0D	?
 089217B8	ScriptOp_0C	?

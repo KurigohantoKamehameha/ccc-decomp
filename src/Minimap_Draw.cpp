@@ -1,14 +1,16 @@
+#include "game/dungeon_map.h"
+#include "game/tex_ref.h"
 #include "game/field_obj.h"
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
 #include "game/minimap.h"
 #define PO(v, a, b, c, l, p, x, y) v, x, y, a, b, c, l, p
 extern "C" {
-struct Actor { char p0[0xC]; int kind; char p10[4]; int id; char p18[0x40 - 0x18]; int flags; };
+struct Actor { char p0[0xC]; int kind; char p10[4]; int id; char p18[0x28]; int flags; };
 struct Node { Actor *obj; Node *next; };
-struct Group { Node head; char pad[0x1C10 - 8]; };
+struct Group { Node head; char pad[0x1C08]; };
 struct ActorMgr { char pad[0x910]; Group groups[4]; };
-struct Grid { char p0[0x24]; short w, h; float ox, oz; };
+
 struct Cell { int n; int idx[6]; };
 struct Tile { char p0[0x18]; struct Part *part; };
 struct Part { char p0[0x14]; float angle; char p18[8]; int file; };
@@ -16,7 +18,7 @@ struct File { int f0; char name[0x48C]; int tex; };
 
 struct Mark { int type; int id; char p8[8]; float x, z; char p18[8]; float angle; int obj; char p28[4]; unsigned char on; char p2D[3]; };
 struct Marks { int n; Mark *e; struct Arr *ofs; };
-struct Image { int f0; int u, v, w, h; };
+
 extern ActorMgr g_ActorMgr;
 int Area_GetSaveIndex(int);
 void DesignData_GetPartCount(void *);
@@ -26,7 +28,7 @@ signed char *func_088E1704(struct Arr *, int);
 int SaveBit_Get(int, int, int);
 int Gfx_DrawPoly(PO(TexColorVertex *, int, int, int, int, int, float, float));
 char *strstr(const char *, const char *);
-Image *Gfx_UseTexture(unsigned);
+TexRef *Gfx_UseTexture(unsigned);
 void Gfx_RotatePoint(float *, float *, float);
 int GfxCmd_PushType1(float, float, float, float, float, int, int, int, int, int, int);
 void Actor_GetPos(Actor *, Vec3WA *);
@@ -64,15 +66,15 @@ static inline void SetColor(TexColorVertex *q, int color) { for (int i = 0; i < 
 extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, int alpha, int pri, int mode, float X, float Y, float scale)
 {
     if (!map) return;
-    Grid *grid = ((Grid *)map->grid);
+    DungeonMapGrid *grid = ((DungeonMapGrid *)map->grid);
     Cell *cells = ((Cell *)map->cells);
-    float ox = grid->ox, oz = grid->oz;
-    int w = grid->w, h = grid->h;
+    float ox = grid->originX, oz = grid->originZ;
+    int w = grid->width, h = grid->height;
     int cx = (int)((c->x - ox) / scale);
     int cz = (int)((c->z - oz) / scale);
     int area = Area_GetSaveIndex(field);
     if (area == -1) return;
-    DesignData_GetPartCount(((void *)map->resources));
+    DesignData_GetPartCount((void *)map->resources);
     int colA = alpha << 24 | 0xFFFFFF;
     int colB = (alpha >> 1) << 24 | 0xFFFFFF;
     int x0 = cx - radius;
@@ -155,12 +157,12 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                         if ((seen || show) && files[part->file]) {
                             if (strstr(files[part->file]->name, D_089BC348)) {
                                 int id = 0x1160001;
-                                Image *im = Gfx_UseTexture(id);
+                                TexRef *im = Gfx_UseTexture(id);
                                 if (im) {
                                     TexColorVertex q[4];
                                     float size = 1.0f;
-                                    float iw = (float)im->w * size;
-                                    float ih = (float)im->h * size;
+                                    float iw = (float)im->halfWidth * size;
+                                    float ih = (float)im->halfHeight * size;
                                     memset(q, 0, sizeof(q));
                                     SetPos(&q[0], 7.0f - iw, -ih, 0.0f);
                                     SetPos(&q[1], iw, -ih, 0.0f);
@@ -172,9 +174,9 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                                     Gfx_RotatePoint(&q[2].x, &q[2].y, ang);
                                     Gfx_RotatePoint(&q[3].x, &q[3].y, ang);
                                     SetUv(&q[0], 7.0f, 0.0f);
-                                    q[1].u = (float)im->u; q[1].v = 0.0f;
-                                    q[2].u = 7.0f; q[2].v = (float)im->v;
-                                    q[3].u = (float)im->u; q[3].v = (float)im->v;
+                                    q[1].u = (float)im->width; q[1].v = 0.0f;
+                                    q[2].u = 7.0f; q[2].v = (float)im->height;
+                                    q[3].u = (float)im->width; q[3].v = (float)im->height;
                                     if (seen) SetColor(q, colA);
                                     else SetColor(q, colB);
                                     POLY(q, 0, 0, id, 0, pri, dx, dy);

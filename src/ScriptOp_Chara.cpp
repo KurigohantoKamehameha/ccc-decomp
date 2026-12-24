@@ -1,14 +1,15 @@
+#include "game/script_context.h"
 #include "game/vec.h"
 #include "game/script.h"
 extern "C" float sceVfpuScalarAtan2(float, float);
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3(const V3 &o) : x(o.x), y(o.y), z(o.z) {} } __attribute__((aligned(16)));
-struct Actor { char p0[0xC]; int slot; char p10[4]; int f14; int f18; unsigned int flags; unsigned int f20; int f24; int f28; int f2C; char p30[4]; int f34; char p38[4]; unsigned int f3C; unsigned int f40; char p44[8]; unsigned int f4C; char p50[0x70 - 0x50]; int f70; int f74; int f78; char p7C[0xE4 - 0x7C]; int fE4; char pE8[0x220 - 0xE8]; V3 f220; float f230, f234, f238; char p23C[0x340 - 0x23C]; int f340; char p344[0x350 - 0x344]; float f350, f354, f358; char p35C[4]; float f360; char p364[0x3AC - 0x364]; int f3AC; float f3B0; char p3B4[0x3EC - 0x3B4]; int f3EC; char f3F0[0x8DC - 0x3F0]; unsigned int *f8DC; char p8E0[8]; void *f8E8; char p8EC[0x930 - 0x8EC]; Actor *partner; Actor *owner; char p938[0x958 - 0x938]; int state; char p95C[0xA00 - 0x95C]; int fA00; char pA04[0xA20 - 0xA04]; V3 fA20; char pA2C[0xA80 - 0xA30]; unsigned int fA80; char pA84[0xAD0 - 0xA84]; unsigned char bAD0; char pAD1[0x1BCC - 0xAD1]; int f1BCC; char p1BD0[0x1BD8 - 0x1BD0]; float f1BD8; char p1BDC[0x1BE2 - 0x1BDC]; unsigned char b1BE2; };
+struct Actor { char p0[0xC]; int slot; char p10[4]; int f14; int f18; unsigned int flags; unsigned int f20; int f24; int f28; int f2C; char p30[4]; int f34; char p38[4]; unsigned int f3C; unsigned int f40; char p44[8]; unsigned int f4C; char p50[0x20]; int f70; int f74; int f78; char p7C[0x68]; int fE4; char pE8[0x138]; V3 f220; float f230, f234, f238; char p23C[0x104]; int f340; char p344[0xC]; float f350, f354, f358; char p35C[4]; float f360; char p364[0x48]; int f3AC; float f3B0; char p3B4[0x38]; int f3EC; char f3F0[0x4EC]; unsigned int *f8DC; char p8E0[8]; void *f8E8; char p8EC[0x44]; Actor *partner; Actor *owner; char p938[0x20]; int state; char p95C[0xA4]; int fA00; char pA04[0x1C]; V3 fA20; char pA2C[0x50]; unsigned int fA80; char pA84[0x4C]; unsigned char bAD0; char pAD1[0x10FB]; int f1BCC; char p1BD0[0x8]; float f1BD8; char p1BDC[0x6]; unsigned char b1BE2; };
 inline float Yaw(Vec3WA v) { return sceVfpuScalarAtan2(v.x, v.z); }
 struct ANode { Actor *actor; };
 struct AList { char p[0x1C10]; };
 struct ActorMgr { char p[0x910]; AList lists[4]; };
 struct Spawn { float pos[3]; char pC[8]; float rot; };
-struct Save { char p0[8]; int f8; int fC; char p10[0x24 - 0x10]; int charaId; int f28; char p2C[0x38 - 0x2C]; int f38; int f3C; char p40[0xCC4 - 0x40]; union { char fCC4[0xEA0 - 0xCC4]; struct { short hCC4; short hCC6; }; }; float pos[3]; float rot; char fEB0[4]; };
+struct Save { char p0[8]; int f8; int fC; char p10[0x14]; int charaId; int f28; char p2C[0xC]; int f38; int f3C; char p40[0xC84]; union { char fCC4[0x1DC]; struct { short hCC4; short hCC6; }; }; float pos[3]; float rot; char fEB0[4]; };
 struct GameState { int f0; unsigned int flags; char p8[8]; int f10; };
 extern "C" {
 extern Save g_Save;
@@ -91,8 +92,8 @@ void Chara_ReleaseResources(void *, unsigned char);
 void *CharaData_Find(int);
 void CharaData_Free(void *);
 void CharaPack_ReleaseByCharaId(int);
-struct Field { char p[0x90]; int f90; };
-extern Field g_ScriptContext;
+
+extern ScriptContext g_ScriptContext;
 extern int D_08A2A248;
 extern int D_08A2A24C;
 void *Field_Get(void);

@@ -22,7 +22,7 @@ void FieldTrap_ShowBlast(char *o)
         s.y = 1.5f;
         s.z = 1.5f;
         t->position = p;
-        t->rotation = s;
+        t->scale = s;
     }
     GameCamera_StartShakeEx(g_Camera, 4, 30, 0.0f, 0.6f, 0.75f, 0.75f, 140.0f, 140.0f);
     Sound_PlaySeIndex(g_Sound, 0x4E, z = 0, 0, 0x7F, 0x40);

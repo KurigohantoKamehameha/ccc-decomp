@@ -1,13 +1,9 @@
+#include "game/tex_ref.h"
 #include "game/gfx_vertex.h"
 #include "game/tex_bank.h"
 extern "C" {
 struct Font {
     int w, h;
-};
-struct Img {
-    int f0;
-    int w;
-    int h;
 };
 
 struct TextObj {
@@ -40,9 +36,9 @@ extern int D_08A29798;
 extern struct Font g_GlyphMap0;
 extern struct Font g_GlyphMap1;
 extern struct Font g_GlyphMap2;
-struct Img *TexBank_GetImage(int);
+struct TexRef *TexBank_GetImage(int);
 struct TexBankEntry *TexBank_Get(int);
-void Gfx_BindTexture(struct Img *, int, int);
+void Gfx_BindTexture(struct TexRef *, int, int);
 int Text_Parse(const char *, int, int, int, int, int *, int *, int, int *, int *, int);
 void sceGuTexFilter(int, int);
 int Text_DrawFontGlyphs(struct TextObj *, struct Font *, int, int, int, const char *, const char *, int, float, float, int, int);
@@ -61,7 +57,7 @@ void sceGuDrawArray(int, int, int, const void *, const void *);
 int Text_DrawGlyphs(struct TextObj *o) {
     const char *ruby = 0;
     float rx = 0.0f, ry = 0.0f;
-    struct Img *img;
+    struct TexRef *img;
     struct TexBankEntry *tex;
     struct Font *font, *rfont;
     const char *p;
@@ -82,15 +78,15 @@ int Text_DrawGlyphs(struct TextObj *o) {
     bank = o->f1C >> 16;
     if (bank == 0) {
         font = &g_GlyphMap0;
-        cols = img->w / font->w;
-        total = img->h / font->h * cols;
+        cols = img->width / font->w;
+        total = img->height / font->h * cols;
         bw = (int)((float)(font->w - 1) * o->f10);
         bh = (int)((float)(font->h >> 1) * o->f14);
     } else {
         font = o->f50;
         if (!font) font = &g_GlyphMap1;
-        cols = img->w / font->w;
-        total = img->h / font->h * cols;
+        cols = img->width / font->w;
+        total = img->height / font->h * cols;
         bw = (int)((float)(font->w - 1) * o->f10);
         bh = (int)((float)(font->h >> 1) * o->f14);
     }
@@ -100,9 +96,9 @@ int Text_DrawGlyphs(struct TextObj *o) {
     if (!rfont) rfont = &g_GlyphMap2;
     img = TexBank_GetImage((bank + 1) << 16);
     if (!img) return 0;
-    rcols = img->w / rfont->w;
-    rrows = img->h / rfont->h;
-    rtotal = img->h / rfont->h * rcols;
+    rcols = img->width / rfont->w;
+    rrows = img->height / rfont->h;
+    rtotal = img->height / rfont->h * rcols;
     y = o->fC;
     if (o->f28 & 4) {
         Text_Parse(o->f48, o->f3C, o->f40, o->f24, -1, 0, &lines, 0, 0, 0, 10);

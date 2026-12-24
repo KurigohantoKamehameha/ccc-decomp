@@ -1,3 +1,4 @@
+#include "game/chara_viewer.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
@@ -12,16 +13,6 @@ struct Actor {
     virtual void v0();
     virtual void v1();
 };
-typedef struct {
-    char pad00[0x50];
-    float f50;
-    float f54;
-    float f58;
-    float f5C;
-    Vec3WA f60;
-    float f70;
-    unsigned char f74;
-} Obj;
 
 extern Actor *Actor_FindById(int);
 extern void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
@@ -29,8 +20,8 @@ extern void sceGuSetMatrix(int, Mat44A *);
 extern void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
 extern void func_08998CAC(Mat44A *, Mat44A *, Vec3WA *);
-void CharaViewer_Draw(Obj *s) {
-    if (!s->f74) {
+void CharaViewer_Draw(CharaViewer *s) {
+    if (!s->active) {
         return;
     }
     int id = g_Save.f8;
@@ -72,8 +63,8 @@ void CharaViewer_Draw(Obj *s) {
     scale.m[1][1] = s->f54;
     scale.m[2][2] = s->f58;
     Vfpu_Mat4Mul(&world, &world, &scale);
-    sceVfpuMatrix4RotY(&world, &world, s->f70);
-    func_08998CAC(&world, &world, &s->f60);
+    sceVfpuMatrix4RotY(&world, &world, s->angle);
+    func_08998CAC(&world, &world, ((Vec3WA *)&s->x));
     a->f430 = world;
     a->v1();
 }

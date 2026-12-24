@@ -1,18 +1,17 @@
+#include "game/particle.h"
 #include "game/vec.h"
 #include "game/emitter.h"
 #include "game/effect_track.h"
-struct Mdl { char p0[0x40]; float x, y, z; char p4C[0x90 - 0x4C]; short flags; short ids[32]; };
+struct Mdl { char p0[0x40]; float x, y, z; char p4C[0x44]; short flags; short ids[32]; };
 
-
-struct Node { char p0[0x40]; Mat44A m; char p80[0x1A4 - 0x80]; void *link; char p1A8[0x23C - 0x1A8]; signed char f23C, f23D; short id; };
 extern "C" {
 Mat44A EffectBone_GetTranslation(Mdl *);
 void EffectContext_UpdateFrustum(void);
 void EffectContext_BeginUpdate(Mdl *);
 EffectTrack *EffectTrackPool_Get(int);
 Emitter *EmitterPool_Get(int);
-Node *ParticleList_First(void *);
-Node *ParticleList_Next(void *);
+Particle *ParticleList_First(void *);
+Particle *ParticleList_Next(void *);
 void func_08998B90(Mat44A *, const Mat44A *);
 Mat44A *ParticlePool_GetMatrix(int);
 void EffectModel_SetScale(void *, float, float, float);
@@ -31,23 +30,23 @@ int FieldEffect_MoveParticles(Mdl *mdl) {
         for (int j = 0; j < g->emitterCount; j++) {
             Emitter *o = EmitterPool_Get(g->emitterIds[j]);
             if (!o) continue;
-            for (Node *q = ParticleList_First(((char *)&o->particles)); q; q = ParticleList_Next(((char *)&o->particles))) {
+            for (Particle *q = ParticleList_First(((char *)&o->particles)); q; q = ParticleList_Next(((char *)&o->particles))) {
                 Mat44A b;
-                if (q->f23C & 2) continue;
-                if (q->f23D & 0x10) {
-                    q->f23D |= 0x40;
-                    q->m = a;
+                if (q->state & 2) continue;
+                if (q->flags & 0x10) {
+                    q->flags |= 0x40;
+                    q->f40 = a;
                 }
-                func_08998B90(&b, &q->m);
-                Mat44A *n = ParticlePool_GetMatrix(q->id);
-                if (n && (q->f23D & 0x40)) {
+                func_08998B90(&b, &q->f40);
+                Mat44A *n = ParticlePool_GetMatrix(q->node);
+                if (n && (q->flags & 0x40)) {
                     n->m[3][0] = n->m[3][0] - mdl->x + b.m[3][0];
                     n->m[3][1] = n->m[3][1] - mdl->y + b.m[3][1];
                     n->m[3][2] = n->m[3][2] - mdl->z + b.m[3][2];
-                    if (q->link) {
-                        EffectModel_SetScale(q->link, n->m[3][0], n->m[3][1], n->m[3][2]);
-                        EffectModel_SetRotation(q->link, n);
-                        EffectModel_UpdateMatrix(q->link);
+                    if (q->model) {
+                        EffectModel_SetScale(q->model, n->m[3][0], n->m[3][1], n->m[3][2]);
+                        EffectModel_SetRotation(q->model, n);
+                        EffectModel_UpdateMatrix(q->model);
                     }
                     changed = 1;
                 }

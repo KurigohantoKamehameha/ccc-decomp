@@ -14,8 +14,8 @@ extern "C" void CharaViewer_Update(CharaViewer *u)
         if (id != -1) {
             Actor *a = Actor_FindById(id);
             if (a) {
-                if (MenuInput_IsLHeld()) u->zoom += 0.2f;
-                else if (MenuInput_IsRHeld()) u->zoom -= 0.2f;
+                if (MenuInput_IsLHeld()) u->angle += 0.2f;
+                else if (MenuInput_IsRHeld()) u->angle -= 0.2f;
                 a->Refresh();
                 func_0880B60C(a, 0);
             }

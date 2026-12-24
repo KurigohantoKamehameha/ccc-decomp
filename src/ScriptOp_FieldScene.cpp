@@ -1,14 +1,15 @@
+#include "game/field_model.h"
 #include "game/vec.h"
 #include "game/script.h"
 struct GameState { int f0; unsigned int f4; int f8; };
 struct Field { char p[0x80]; Script sub[2]; };
 struct Sub { char p[0x1C0]; unsigned char b0, b1, b2, b3; void Set0(bool v) { b0 = v; } void Set1(bool v) { b1 = v; } void Set2(bool v) { b2 = v; } void Set3(bool v) { b3 = v; } };
-struct Ent { unsigned int f0; char p4[0xC]; Sub sub; char rest[0x6C0 - 0x10 - 0x1C4]; };
-struct Named { int f0; char name[1]; };
-struct ObjList { Named **items; char p4[4]; void *f8; };
+struct Ent { unsigned int f0; char p4[0xC]; Sub sub; char rest[0x4EC]; };
+
+struct ObjList { FieldModel **items; char p4[4]; void *f8; };
 struct Copy4 { float a, b, c; int d; };
 struct Shape { char p[0xC]; int fC; };
-struct Actor { char p[0x2C]; int f2C; char p30[0x990 - 0x30]; char name[1]; };
+struct Actor { char p[0x2C]; int f2C; char p30[0x960]; char name[1]; };
 struct Pos { char p[0x10]; float x, y, z; char p1C[4]; float f20, f24, f28; char p2C[4]; int f30; };
 extern "C" GameState g_GameState;
 extern "C" unsigned int strlen(const char *s);
@@ -55,7 +56,7 @@ extern "C" void Field_Unload(void);
 extern "C" int Treasure_Open(Script *s, int a);
 extern "C" ObjList *BgField_GetMap(void);
 extern "C" int DesignData_GetModelCount(void *a);
-extern "C" void FieldModel_SetPaletteAnim(Named *o, int a, int b, int c, int d, int e, float f);
+extern "C" void FieldModel_SetPaletteAnim(FieldModel *o, int a, int b, int c, int d, int e, float f);
 extern "C" int FieldAsset_GetPropCount(void);
 extern "C" void FieldAsset_SetPropColor(int i, int a, int b, int c, int d, int e, float f);
 extern "C" void func_08965D60(int i, int a);
@@ -414,10 +415,10 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         int i;
         if (BgField_GetMap()) {
             int n = DesignData_GetModelCount(BgField_GetMap()->f8);
-            Named **lst = BgField_GetMap()->items;
+            FieldModel **lst = BgField_GetMap()->items;
             int j;
             for (j = 0; j < n; j++) {
-                if (lst[j] && lst[j]->f0 && strcmp(lst[j]->name, (const char *)(s->pc + 7)) == 0) {
+                if (lst[j] && ((int)lst[j]->models) && strcmp(lst[j]->name, (const char *)(s->pc + 7)) == 0) {
                     int *p = s->pc;
                     FieldModel_SetPaletteAnim(lst[j], p[1], p[2], p[3], p[4], p[5], ((float *)p)[6]);
                     break;

@@ -1,6 +1,7 @@
+#include "game/save.h"
 struct Task { char name[0x40]; int flags; unsigned state; long long size; void *data; int heap; int f58; int f5C; int node[2]; };
 struct ListNode { struct Task *task; struct ListNode *next; };
-struct SaveState { char p0[0x58]; int f58; };
+
 extern "C" {
 void Binder_UpdateSwitch(void);
 int Binder_IsSwitching(void);
@@ -23,7 +24,7 @@ void func_0897C1E8(int);
 void FileTask_Remove(struct Task *);
 void func_0896E640(void);
 extern struct ListNode g_FileTaskList;
-extern struct SaveState g_Save;
+extern struct Save g_Save;
 extern int g_FileTaskPool, g_FileTaskLoader;
 extern const long long D_089BE708;
 extern const char D_089BE720[1];
@@ -32,7 +33,7 @@ void FileTask_Update(void) {
     if (Binder_IsSwitching()) return;
     if (Binder_CheckLoader()) {
         Binder_FallBackToDisc();
-        g_Save.f58 = 0;
+        g_Save.config.f58 = 0;
         return;
     }
     struct ListNode *n = g_FileTaskList.next;

@@ -1,3 +1,4 @@
+#include "game/script_context.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
@@ -9,17 +10,7 @@ struct Sub168 {
     struct Mat44A mat;
 };
 
-struct GlobalD {
-    int f0;
-    int f4;
-    int f8;
-    int fC;
-    int f10;
-    int f14;
-    struct FieldObj *f18;
-};
-
-extern struct GlobalD g_ScriptContext;
+extern struct ScriptContext g_ScriptContext;
 void *Actor_FindById(void);
 int Actor_GetBoneMatrix(void *, int, struct Mat44A *);
 int FieldObj_Update(struct FieldObj *s) {
@@ -27,8 +18,8 @@ int FieldObj_Update(struct FieldObj *s) {
     if ((s->flags & 0x10) && !(g_GameState.flags & 0x10)) {
         return 1;
     }
-    g_ScriptContext.f18 = s;
-    g_ScriptContext.fC = s->f1B8;
+    g_ScriptContext.object = s;
+    g_ScriptContext.actor = (struct Actor *)(s->f1B8);
     res = Script_Update((Script *)s, 0);
     if (s->attachActorId >= 0) {
         void *p = Actor_FindById();

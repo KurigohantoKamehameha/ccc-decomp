@@ -1,10 +1,11 @@
+#include "game/script_context.h"
+#include "game/field_obj.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/script.h"
 #include "game/script_state.h"
-typedef struct Field { char pad0[0xE4]; int area; } Field;
-typedef struct G { char pad0[0x18]; Field *field; } G;
-extern G g_ScriptContext;
+
+extern ScriptContext g_ScriptContext;
 extern Script g_FieldObjScripts[1];
 int strlen(const char *s);
 void Collision_Delete(int a);
@@ -23,7 +24,7 @@ int *ScriptOp_0E(Script *s)
     }
     case 1:
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        File_Free(g_FieldObjScripts[g_ScriptContext.field->area].vars[*a]);
+        File_Free(g_FieldObjScripts[g_ScriptContext.object->scriptId].vars[*a]);
         pc = s->pc;
         break;
     case 0x14:

@@ -1,16 +1,15 @@
+#include "game/tex_ref.h"
 #include "game/vec.h"
 #include "game/dungeon_menu.h"
 #include "game/mob.h"
 extern "C" {
-
-struct Img { int f0, f4, f8, w, h; };
 
 extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089BBAE0[1], D_089A7898[1];
 int Mob_FindPart(void *, const char *);
 LayoutColor Mob_GetPartColor(void *, int);
 void Mob_GetPartPos(void *, int, Vec2A *);
 int Mob_GetPartPriority(void *, int);
-Img *TexBank_GetImage(int);
+TexRef *TexBank_GetImage(int);
 void LayoutMob_GetPartPosNamed(Mob *, const char *, Vec2A *);
 void *Actor_FindByKind(int);
 int Master_GetEquipSkill(void *, int, int);
@@ -69,17 +68,17 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
             DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 0.0f, dy, 15, text, ChaData_Text0(id), col, 16);
             func_088942EC(&p, cost, 1, 1, col, 1, 15);
             int res = 0x1090020;
-            Img *img = TexBank_GetImage(res);
+            TexRef *img = TexBank_GetImage(res);
             if (img) {
-                float x = off.x + (float)img->w;
-                float y = off.y + (float)img->h + dy;
+                float x = off.x + (float)img->halfWidth;
+                float y = off.y + (float)img->halfHeight + dy;
                 Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, col, 0, 0, res, 1, layer);
             }
             res = Skill_GetIcon(id);
             img = TexBank_GetImage(res);
             if (img) {
-                float x = q.x + (float)img->w;
-                float y = q.y + (float)img->h + dy;
+                float x = q.x + (float)img->halfWidth;
+                float y = q.y + (float)img->halfHeight + dy;
                 Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, col2, 0, 0, res, 1, layer);
             }
             p.y += 21.0f;

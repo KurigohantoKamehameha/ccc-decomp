@@ -1,18 +1,19 @@
+#include "game/tex_ref.h"
 #include "game/gfx_vertex.h"
 struct CmdS { int type; CmdS *next; float f8; float fC; int b; int tex; int a; TexColorVertex v[4]; int pad; };
 struct TexInfo { char pad0[0x14]; unsigned int flags; };
 struct TexSet { char pad0[8]; TexInfo *info; };
-struct Tex { char pad0[0xC]; int w; int h; TexSet *set; };
+
 extern "C" CmdS *GfxCmd_New(int);
 extern "C" int GfxCmd_Push(CmdS *, int, int);
-extern "C" Tex *TexBank_GetImage(int tex);
+extern "C" TexRef *TexBank_GetImage(int tex);
 extern "C" void Gfx_RotatePoint(float *x, float *y, float rot);
 extern "C" void Gfx_FlipQuad(TexColorVertex *v, int b);
 extern "C" int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot)
 {
-    Tex *t = TexBank_GetImage(tex);
+    TexRef *t = TexBank_GetImage(tex);
     CmdS *cmd;
-    if (t == 0 || (t->set->info->flags & 1) == 0)
+    if (t == 0 || (((TexSet *)t->texture)->info->flags & 1) == 0)
         return 0;
     cmd = (CmdS *)GfxCmd_New(0x80);
     if (cmd) {
@@ -21,8 +22,8 @@ extern "C" int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int p
         int i;
         GfxCmd_Push(cmd, layer, pri);
         cmd->type = 0xB;
-        hw = (float)t->w * sx;
-        hh = (float)t->h * sy;
+        hw = (float)t->halfWidth * sx;
+        hh = (float)t->halfHeight * sy;
         cmd->v[0].x = -hw;
         cmd->v[0].y = -hh;
         cmd->v[1].x = hw;

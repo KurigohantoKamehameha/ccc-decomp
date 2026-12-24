@@ -1,10 +1,9 @@
+#include "game/bg_field_model.h"
 #include "game/color.h"
 #include "game/texture.h"
 #include "game/bg_field.h"
 #include "game/tex_ref.h"
 typedef struct Group { int f00, f04, count; } Group;
-
-typedef struct Entry { int flags; char pad04[0x10]; Group *group; char pad18[0x138]; TexRef *slots; char pad154[0x56C]; } Entry;
 
 Texture *TexRef_GetTexture(TexRef *);
 static inline int Alpha(int color) { return color >> 24 & 0xFF; }
@@ -21,10 +20,10 @@ void BgField_UpdatePaletteFade(BgField *p)
     to = p->paletteTo;
     p->paletteTime++;
     for (i = 0; i < 5; i++) {
-        Entry *e = &((Entry *)p->models)[i];
-        if (e && e->flags & 1) {
-            Group *group = e->group;
-            TexRef *slots = e->slots;
+        BgFieldModel *e = &((BgFieldModel *)p->models)[i];
+        if (e && ((int)e->flags) & 1) {
+            Group *group = ((Group *)e->model.data);
+            TexRef *slots = ((TexRef *)e->model.textures);
             if (slots) {
                 for (j = 0; j < group->count; j++) {
                     Texture *r = TexRef_GetTexture(&slots[j]);

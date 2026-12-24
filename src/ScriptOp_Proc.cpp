@@ -1,3 +1,4 @@
+#include "game/script_context.h"
 #include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/script.h"
@@ -64,10 +65,10 @@ struct Pl {
     float f1BDC;
     void Set5B0(bool v) { f5B0 = v; }
 };
-struct FieldCfg { char p[0xC]; Pl *player; };
+
 struct Hit { char p[0xE8]; void *fE8; };
-struct Sub35 { char p[0x1C]; unsigned int f1C; char p20[0x38 - 0x20]; int f38; };
-extern "C" FieldCfg g_ScriptContext;
+struct Sub35 { char p[0x1C]; unsigned int f1C; char p20[0x18]; int f38; };
+extern "C" ScriptContext g_ScriptContext;
 extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
 extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -124,7 +125,7 @@ extern "C" int Actor_CompareLevel(Pl *p, Pl *q);
 extern "C" int CharaId_GetBase(int a);
 extern "C" int FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
 extern "C" void Chara_SetTaskEnabled(unsigned char a);
-#define PL (g_ScriptContext.player)
+#define PL (((Pl *)g_ScriptContext.actor))
 inline int PickId(int k) { int id = 0x11F4004; if (k == 0x61 || k == 0x70) id = 0x11F4005; return id; }
 inline void GetNodeR(Pl *t, int k, Vec3WA &o, float a, float b, float c) { Actor_ResolvePosition(t, k, &o, a, b, c); }
 inline float Arg(Script *s, int k) { return ((float *)s->pc)[k]; }

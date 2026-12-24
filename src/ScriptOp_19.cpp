@@ -1,50 +1,52 @@
+#include "game/actor.h"
+#include "game/script_context.h"
 #include "game/vec.h"
 #include "game/script.h"
-struct AI { float f0, f4, f8, fC; int f10; int f14; float f18; char p1C[0x28 - 0x1C]; int f28; int f2C; int f30; char p34[0x3C - 0x34]; float f3C; };
-struct Wp { char p[0x14]; float f14; };
+struct AI { float f0, f4, f8, fC; int f10; int f14; float f18; char p1C[0xC]; int f28; int f2C; int f30; char p34[0x8]; float f3C; };
+
 struct Act {
     char p0[0x18];
     int side;
     unsigned int f1C;
-    char p20[0x50 - 0x20];
+    char p20[0x30];
     float f50;
-    char p54[0xD8 - 0x54];
+    char p54[0x84];
     int fD8;
     int fDC;
-    char pE0[0x254 - 0xE0];
+    char pE0[0x174];
     float f254;
     float f258;
-    char p25C[0x344 - 0x25C];
+    char p25C[0xE8];
     unsigned int f344;
-    char p348[0x350 - 0x348];
+    char p348[0x8];
     Vec3WA home;
     float range;
-    char p364[0x370 - 0x364];
+    char p364[0xC];
     Vec3WA mv;
     Vec3WA tgt;
     Vec3WA save;
-    char p3A0[0x3AC - 0x3A0];
+    char p3A0[0xC];
     int f3AC;
     float f3B0;
-    char p3B4[0x3BC - 0x3B4];
+    char p3B4[0x8];
     int f3BC;
     char p3C0[4];
     int f3C4;
-    char p3C8[0x92C - 0x3C8];
+    char p3C8[0x564];
     Act *f92C;
     Act *f930;
     Act *f934;
-    char p938[0x948 - 0x938];
-    Wp *f948;
+    char p938[0x10];
+    ActorSettings *f948;
     AI *ai;
-    char p950[0x990 - 0x950];
+    char p950[0x40];
     char name[0x90];
     Vec3WA pos;
 };
 struct Obj { char p[0x170]; Vec3WA pos; };
 struct Node { void *data; Node *next; };
-struct Cam { char p0[0xC]; Act *player; };
-extern "C" Cam g_ScriptContext;
+
+extern "C" ScriptContext g_ScriptContext;
 extern "C" char *g_Camera;
 struct AMgr { char pad[0x2520]; Node list; };
 extern "C" AMgr g_ActorMgr;
@@ -107,7 +109,7 @@ inline float MinF(float a, float b) { float r = b; if (a <= b) r = a; return r; 
 inline float ClampR(const float &v, const float &lo, const float &hi) { return v < lo ? lo : (v <= hi ? v : hi); }
 inline float Clamp3(const float &v) { return ClampR(v, 0.0f, 3.0f); }
 inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-#define A g_ScriptContext.player
+#define A ((Act *)g_ScriptContext.actor)
 #define FAR 99999.0f
 #define SETFAR(dst) do { Vec3WA f_; Vec3WA *pf_ = &f_; f_.x = FAR; f_.y = FAR; f_.z = FAR; dst = f_; } while (0)
 #define SKIPSTR() do { int *q_ = s->pc; int n_ = strlen((const char *)q_) + 1; s->pc = q_ + ((n_ + 3) & ~3) / 4; } while (0)
@@ -346,7 +348,7 @@ extern "C" int *ScriptOp_19(Script *s)
             AddTo(t3, ad, v);
             p = t3;
             pl->tgt = p;
-            reach = 0.1f + pl->f948->f14;
+            reach = 0.1f + pl->f948->width;
             if (CollisionGroup_SphereCast(w, &ad, reach, 2, 1, &hit, &nrm, 0)) {
                 pl->tgt.x = hit.x + nrm.x * reach;
                 pl->tgt.z = hit.z + nrm.z * reach;
@@ -577,7 +579,7 @@ extern "C" int *ScriptOp_19(Script *s)
             AddTo(t3, b, v);
             p = t3;
             pl->tgt = p;
-            reach = 0.1f + pl->f948->f14;
+            reach = 0.1f + pl->f948->width;
             if (CollisionGroup_SphereCast(w, &b, reach, 2, 1, &hit, &nrm, 0)) {
                 pl->tgt.x = hit.x + nrm.x * reach;
                 pl->tgt.z = hit.z + nrm.z * reach;
