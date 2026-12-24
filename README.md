@@ -26,7 +26,7 @@ The numbers behind both pictures are in [docs/PROGRESS.md](docs/PROGRESS.md).
 | [Setup and tools](docs/TOOLS.md) | Building, compilers, and what every tool does |
 | [Contributor guide](AGENTS.md) | Rules and the everyday workflow |
 | [Matching](docs/MATCHING.md) | How functions are matched, and the compiler patterns that matter |
-| [Readability](docs/READABILITY.md) | The current work: who cleans up what, and how |
+| [Readability](docs/READABILITY.md) | The current work: the plan for readable code, and who does what |
 | [Naming](docs/NAMING.md) | Who names what, and the shared types |
 | [Engine](docs/ENGINE.md) | How the game is put together |
 | [Modules](docs/MODULES.md) | Which address range is which subsystem |
