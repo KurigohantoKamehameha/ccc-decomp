@@ -6720,3 +6720,8 @@ src/libc/__0FKfree_arrayPvUiPFPvi_vPFPv_viTC.c	08988290	SNC 1.2.7503.0	-O2 -g
 src/libc/func_089933D8.c	089933D8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/__unpack_d.c	08995748	Sony psp-gcc 1.3.1 (GCC 3.3.3)	-O2 -G0
 src/gu/__pack_f.c	089959C8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/libc/scalbnf.c	0898BF58	SNC 1.2.7503.0	-O2
+src/libc/_vfwrite.c	0898DFC0	SNC 1.2.7503.0	-O2
+src/libc/_vfwrite_vfi.c	0898FA68	SNC 1.2.7503.0	-O2
+src/libc/_memalign_r.c	08991E3C	SNC 1.2.7503.0	-O3
+src/libc/__0FKerror_text6Nan_error_code.c	08987F8C	SNC 1.2.7503.0	-O2 -g
