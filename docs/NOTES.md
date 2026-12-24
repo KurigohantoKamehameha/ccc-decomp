@@ -1304,3 +1304,6 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 - sceGuCopyImage: reading `D_08AF2C84.ctx` into a local before the first test, and giving the buffers their real type (`void *`),
   fixed 50 of 58 words. The pointer-to-int conversion makes one more pseudo register, which changes the order of the whole
   schedule. Write library functions with the real prototypes first.
+- sceGuBoneMatrix is Sony's hand-written `lwr` upload, like guSetMatrix_internal, so tools/guard.py allows inline asm in that one
+  file too. The first two command words belong to the asm block: only the operand order matrix, offset, 0xFF000000 gives the
+  original registers.
