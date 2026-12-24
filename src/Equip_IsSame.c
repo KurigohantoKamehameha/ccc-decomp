@@ -1,12 +1,13 @@
-unsigned char Equip_IsSame(int *param_1, int *param_2)
+#include "game/item_param.h"
+unsigned char Equip_IsSame(EquipParam *equip, int *param_2)
 {
   unsigned int uVar1;
-  if ((param_1 == ((int *) 0x0)) || ((long) (param_2 == ((int *) 0x0))))
+  if ((equip == ((int *) 0x0)) || ((long) (param_2 == ((int *) 0x0))))
   {
     return 0;
   }
   uVar1 = 0;
-  if (((*param_1) == (*param_2)) && (param_1[1] == param_2[1]))
+  if (((equip->category) == (*param_2)) && (equip->id == param_2[1]))
   {
     uVar1 = 1;
   }

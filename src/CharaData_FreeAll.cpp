@@ -4,7 +4,8 @@ extern "C" {
 int CharaData_Free(void *);
 extern int g_CharaDataList;
 
-void CharaData_FreeAll(void) {
+void CharaData_FreeAll(void)
+{
     void **temp_s1;
     void **var_a0;
     void *temp_a0;

@@ -3,7 +3,6 @@
 int Equip_GetOwnedAt(int param_1,unsigned int *param_2);
 
 int Equip_CountOwnedValid(void)
-
 {
   int iVar1;
   int iVar2;

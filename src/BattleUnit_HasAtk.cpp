@@ -3,7 +3,8 @@ extern "C" {
 #endif
 int BattleUnit_GetAtkId();
 
-int BattleUnit_HasAtk(void) {
+int BattleUnit_HasAtk(void)
+{
     int var_s0;
 
     var_s0 = 0;

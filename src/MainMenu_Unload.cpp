@@ -10,7 +10,8 @@ int MainMenuPacks_Delete();
 int SgPack_Delete();
 extern int g_MainMenu;
 
-void MainMenu_Unload(void) {
+void MainMenu_Unload(void)
+{
     SgPack_Delete();
     CharaAssets_Delete();
     MainMenuPacks_Delete();

@@ -6,7 +6,8 @@ extern "C" {
 #endif
 extern int g_HiddenRequests;
 
-void ActorMgr_ClearHiddenRequests(void) {
+void ActorMgr_ClearHiddenRequests(void)
+{
     void **temp_s2;
     void **var_a0;
     void *temp_s1;

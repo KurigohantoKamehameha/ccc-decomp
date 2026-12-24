@@ -1,5 +1,6 @@
+#include "game/actor.h"
 struct S { char pad[0x980]; int v; };
-extern "C" void Actor_ClearFollow(S *s)
+extern "C" void Actor_ClearFollow(Actor *actor)
 {
-    s->v = 0;
+    actor->followFlags = 0;
 }

@@ -13,7 +13,6 @@ extern int g_CharaFlagTbl;
 extern int g_CharaFlagCount;
 
 void ParamTables_Free(void)
-
 {
   g_CharaFlagCount = 0;
   File_Free(g_CharaFlagTbl);

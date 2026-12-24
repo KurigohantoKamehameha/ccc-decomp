@@ -8,7 +8,8 @@ int Shop_LoadAssets(int);
 int Field_RunScript(int, int, int);
 extern int g_Shop;
 
-int Shop_Open(void) {
+int Shop_Open(void)
+{
     int temp_a1;
     int temp_v0;
     int var_s1;

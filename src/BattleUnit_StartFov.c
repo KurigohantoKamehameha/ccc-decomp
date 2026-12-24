@@ -2,7 +2,7 @@ extern int g_Camera;
 int GameCamera_SetFov(void *, float);
 void GameCamera_StartFovStep(void *, int, float);
 int BattleUnit_CheckCond();
-unsigned int BattleUnit_StartFov(float param_1, int unit, int fovFrames, int param_4)
+unsigned int BattleUnit_StartFov(float fov, int unit, int fovFrames, int param_4)
 {
   int iVar1;
   int new_var;
@@ -16,11 +16,11 @@ unsigned int BattleUnit_StartFov(float param_1, int unit, int fovFrames, int par
   {
     if (fovFrames == 0)
     {
-      GameCamera_SetFov(g_Camera, param_1);
+      GameCamera_SetFov(g_Camera, fov);
     }
     else
     {
-      GameCamera_StartFovStep(g_Camera, fovFrames, param_1);
+      GameCamera_StartFovStep(g_Camera, fovFrames, fov);
     }
   }
   return new_var;

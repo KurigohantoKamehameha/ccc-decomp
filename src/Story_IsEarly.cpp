@@ -4,7 +4,8 @@
 extern "C" {
 #endif
 
-int Story_IsEarly(void) {
+int Story_IsEarly(void)
+{
     int var_s0;
 
     var_s0 = 1;

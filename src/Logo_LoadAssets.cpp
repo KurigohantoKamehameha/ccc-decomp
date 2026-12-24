@@ -7,7 +7,8 @@ int Logo_Update(int);
 extern int s_interface_logo_0000_txb;
 extern int g_Logo;
 
-void Logo_LoadAssets(void) {
+void Logo_LoadAssets(void)
+{
     int temp_v0;
     int var_s1;
 

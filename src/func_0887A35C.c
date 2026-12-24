@@ -1,7 +1,6 @@
 int Gallery_GetEntry();
 
 unsigned int func_0887A35C(void)
-
 {
   int iVar1;
 

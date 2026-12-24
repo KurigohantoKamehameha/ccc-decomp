@@ -3,7 +3,8 @@ extern "C" {
 #endif
 extern int g_NameEntryScrollBarPos;
 
-void NameEntry_StaticInit(void) {
+void NameEntry_StaticInit(void)
+{
     (*(float *)((char *)(&g_NameEntryScrollBarPos) + 0)) = 471.0f;
     (*(float *)((char *)(&g_NameEntryScrollBarPos) + 4)) = 124.0f;
 }

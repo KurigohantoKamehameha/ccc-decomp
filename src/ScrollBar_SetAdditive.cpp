@@ -1,5 +1,6 @@
+#include "game/scroll_bar.h"
 struct S { char pad[0x30]; unsigned int v; };
-extern "C" void ScrollBar_SetAdditive(S *s)
+extern "C" void ScrollBar_SetAdditive(ScrollBar *bar)
 {
-    s->v |= 0x100;
+    bar->current.drawMode |= 0x100;
 }

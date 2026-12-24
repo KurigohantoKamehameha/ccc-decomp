@@ -12,7 +12,8 @@ int Field_ReleaseLists();
 int Field_ReleaseParamList();
 extern int g_CameraParams;
 
-void Game_ReleaseAll(void) {
+void Game_ReleaseAll(void)
+{
     func_088E1624();
     Dialog_Unload();
     Number_Delete();

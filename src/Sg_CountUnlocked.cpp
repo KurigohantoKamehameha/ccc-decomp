@@ -3,7 +3,7 @@ extern "C" {
 #endif
 int Sg_IsUnlocked(int, int);
 
-int Sg_CountUnlocked(int arg0)
+int Sg_CountUnlocked(int state)
 {
     int var_s1;
     int var_s2;
@@ -11,7 +11,7 @@ int Sg_CountUnlocked(int arg0)
     var_s2 = 0;
     var_s1 = 0;
     do {
-        if (Sg_IsUnlocked(arg0, var_s1) != 0) {
+        if (Sg_IsUnlocked(state, var_s1) != 0) {
             var_s2 += 1;
         }
         var_s1 += 1;

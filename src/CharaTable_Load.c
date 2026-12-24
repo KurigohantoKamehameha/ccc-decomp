@@ -6,7 +6,6 @@ int memset();
 int strcpy();
 
 void CharaTable_Load(void)
-
 {
   int iVar2;
   int *piVar1;

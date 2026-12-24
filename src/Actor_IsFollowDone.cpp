@@ -1,8 +1,9 @@
+#include "game/actor.h"
 struct S1 { char pad0[0x980]; int f980; };
-extern "C" int Actor_IsFollowDone(S1 *p0)
+extern "C" int Actor_IsFollowDone(Actor *actor)
 {
-    if (!((p0->f980 & 1) != 0)) {
+    if (!((actor->followFlags & 1) != 0)) {
         return 1;
     }
-    return (p0->f980 & 2);
+    return (actor->followFlags & 2);
 }

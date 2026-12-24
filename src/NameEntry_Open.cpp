@@ -7,7 +7,8 @@ int NameEntry_Init(int);
 int Mem_New(int, int, int);
 extern int g_NameEntry;
 
-int NameEntry_Open(void) {
+int NameEntry_Open(void)
+{
     int temp_a1;
     int temp_v0;
     int var_s1;

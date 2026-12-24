@@ -4,7 +4,8 @@
 extern "C" {
 #endif
 
-int MenuInput_IsRHeld(void) {
+int MenuInput_IsRHeld(void)
+{
     int var_a1;
 
     var_a1 = 0;

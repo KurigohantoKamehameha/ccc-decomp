@@ -12,35 +12,35 @@ Script *__vec_new(int, int, int, Script *(*)(Script *));
 extern "C" Script *func_0898854C(char *, int, int, Script *(*)(Script *), int);
 struct A { char p[0x100]; Script main; char q[0x80]; Script own; char r[0x5FC]; int *f93C; char r2[0x1288]; int id; char r3[0x16]; unsigned char pooled; };
 inline Script *PoolA(A *s) { Script *r = 0; int n = s->own.subCount; int p = (int)Heap3_NewArrayTagged(n * 0xE0 + g_ArrayHeaderSize, 1);  if (p) { int zd = g_ArrayHeaderSize; r = func_0898854C((char *)(p + zd), n, 0xE0, Script_Init, 0); } return r; }
-extern "C" void Actor_InitAiScript(A *s)
+extern "C" void Actor_InitAiScript(A *actor)
 {
     bool ok = false;
-    int id = s->id, none = -1;
-    Script *xev = &s->own;
-    if (id != none && BgField_GetDesign() && DesignData_FindScriptMarker(BgField_GetDesign(), s->id)) {
+    int id = actor->id, none = -1;
+    Script *xev = &actor->own;
+    if (id != none && BgField_GetDesign() && DesignData_FindScriptMarker(BgField_GetDesign(), actor->id)) {
         *xev = *(Script *)Field_GetScript();
         int *base = 0;
-        base = (int *)s->own.base;
-        s->f93C = (int *)((char *)base + base[s->id + 2]);
+        base = (int *)actor->own.base;
+        actor->f93C = (int *)((char *)base + base[actor->id + 2]);
         ok = true;
     }
     if (!ok) {
-        *xev = s->main;
-        s->f93C = (int *)(s->own.base + *s->f93C);
+        *xev = actor->main;
+        actor->f93C = (int *)(actor->own.base + *actor->f93C);
     }
-    s->own.exitCode = 0;
-    s->own.owner = xev;
-    s->own.subCount = 1;
-    if (s->pooled)
-        s->own.subs = PoolA(s);
+    actor->own.exitCode = 0;
+    actor->own.owner = xev;
+    actor->own.subCount = 1;
+    if (actor->pooled)
+        actor->own.subs = PoolA(actor);
     else
-        s->own.subs = __vec_new(0, s->own.subCount, 0xE0, Script_Init);
-    for (int i = 0; i < s->own.subCount; i++) {
-        s->own.subs[i].owner = xev;
-        s->own.subs[i].base = s->own.base;
+        actor->own.subs = __vec_new(0, actor->own.subCount, 0xE0, Script_Init);
+    for (int i = 0; i < actor->own.subCount; i++) {
+        actor->own.subs[i].owner = xev;
+        actor->own.subs[i].base = actor->own.base;
     }
-    s->own.flags |= 0x40;
-    s->own.flags |= 0x20;
-    s->own.flags |= 2;
-    Actor_SetAiState(s, 0);
+    actor->own.flags |= 0x40;
+    actor->own.flags |= 0x20;
+    actor->own.flags |= 2;
+    Actor_SetAiState(actor, 0);
 }
