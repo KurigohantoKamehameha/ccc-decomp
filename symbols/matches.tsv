@@ -6524,6 +6524,7 @@ src/libc/_pure_error_.cpp	089880C0	SNC 1.2.7503.0	-O2 -g -Xc=cp
 src/libc/_reclaim_reent.c	0898C3B8	SNC 1.2.7503.0	-O2
 src/libc/_strtol_r.c	0898C13C	SNC 1.2.7503.0	-O2
 src/libc/_vfiprintf_r.c	0898FBC4	SNC 1.2.7503.0	-O2
+src/libc/_vfprintf_r.c	0898E20C	SNC 1.2.7503.0	-O2
 src/libc/_vfwrite.c	0898DFC0	SNC 1.2.7503.0	-O2
 src/libc/_vfwrite_vfi.c	0898FA68	SNC 1.2.7503.0	-O2
 src/libc/abs.cpp	0898C678	SNC 1.2.7503.0	-O2 -Xc=cp
