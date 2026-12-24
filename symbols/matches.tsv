@@ -6725,3 +6725,7 @@ src/libc/_vfwrite.c	0898DFC0	SNC 1.2.7503.0	-O2
 src/libc/_vfwrite_vfi.c	0898FA68	SNC 1.2.7503.0	-O2
 src/libc/_memalign_r.c	08991E3C	SNC 1.2.7503.0	-O3
 src/libc/__0FKerror_text6Nan_error_code.c	08987F8C	SNC 1.2.7503.0	-O2 -g
+src/gu/sceGupDrawSprite.c	08997B50	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
+src/cri/func_08977D34.c	08977D34	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -funroll-loops -fno-strict-aliasing
+src/cri/func_0897B5BC.c	0897B5BC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -fno-strict-aliasing
+src/cri/func_08981B14.c	08981B14	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll-loops

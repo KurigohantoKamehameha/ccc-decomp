@@ -181,7 +181,7 @@ def compile_score(src, fn, flags, want, addrs, vram, tag):
 
 def worker(args):
     wid, src, fn, flags, seconds, seed, out = args
-    os.environ['WORK'] = '/tmp/snperm/w%d' % wid
+    os.environ['WORK'] = '/tmp/snperm/%d_w%d' % (os.getppid(), wid)
     os.makedirs(os.environ['WORK'], exist_ok=True)
     import importlib
     import lmrun
