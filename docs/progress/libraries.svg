@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="1000" height="240">
 <rect width="1000" height="240" fill="#0d1117"/>
-<text x="8" y="26" font-size="17" font-family="sans-serif" fill="#ffffff">Libraries: 70.34% of code (966 / 1,063 functions)</text>
-<g><title>CRI middleware: 600 / 648 functions, 79.59% of code</title>
+<text x="8" y="26" font-size="17" font-family="sans-serif" fill="#ffffff">Libraries: 70.91% of code (970 / 1,063 functions)</text>
+<g><title>CRI middleware: 604 / 648 functions, 80.74% of code</title>
 <clipPath id="c0"><rect x="1.00" y="41.00" width="486.28" height="198.00"/></clipPath>
 <rect x="1.00" y="41.00" width="490.28" height="198.00" fill="#6e7681"/>
-<rect x="1.00" y="41.00" width="490.28" height="157.59" fill="#2ea043"/>
+<rect x="1.00" y="41.00" width="490.28" height="159.87" fill="#2ea043"/>
 <text x="8.00" y="60.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c0)">CRI middleware</text>
-<text x="8.00" y="76.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c0)">79.59%</text>
+<text x="8.00" y="76.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c0)">80.74%</text>
 </g>
 <g><title>libc, libm, libgcc: 154 / 179 functions, 56.07% of code</title>
 <clipPath id="c1"><rect x="493.28" y="41.00" width="317.86" height="198.00"/></clipPath>
