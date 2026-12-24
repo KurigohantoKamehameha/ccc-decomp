@@ -1295,3 +1295,9 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   0x0899A948 uses.
 - Extra register copies after `seh` or `sll` in the sound library come from small `static inline` helpers that take or return
   `short`.
+- **Rebuild cc1 after pulling** (see session 47: undo the old patch first). `__builtin_allegrex_ins` in the PSP GCC build now works
+  like Sony's: one insn that prints `move; ins`, with a read-write output and a scratch register, so the base value always gets its
+  own copy and the renamer leaves the result alone. That was the one missing `addu a0, s0, zero` in sceGuStart. No other file
+  changed.
+- To find such a difference, compile a few small test functions with Sony's compiler and with our build and compare the output and
+  the `-da` dumps; `unspec` insns and their clobbers are visible there.

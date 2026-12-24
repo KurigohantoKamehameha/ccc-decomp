@@ -1514,8 +1514,8 @@ src/Crt_CallHook.c	0896DAEC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O3 -G0
 src/Crt_FreeHeap.c	0896DD98	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O3 -G0
 src/DList_Count.cpp	088E41F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DList_Init.cpp	088E418C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/DList_InsertBefore.cpp	088E41B8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DList_InsertAfter.cpp	088E419C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/DList_InsertBefore.cpp	088E41B8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DList_Remove.cpp	088E41D0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Damage_CalcItem.cpp	08825FF0	SNC 1.2.7503.0	-O2 CPP
 src/Damage_CalcMagic.cpp	08825D2C	SNC 1.2.7503.0	-O2 CPP
@@ -6510,6 +6510,7 @@ src/gu/sceGuSetAllStatus.c	089963E4	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -m
 src/gu/sceGuSetDither.c	08996490	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
 src/gu/sceGuSetMatrix.c	08996A90	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/gu/sceGuSpecular.c	08996610	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
+src/gu/sceGuStart.c	08995C68	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
 src/gu/sceGuStencilFunc.c	08997584	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/gu/sceGuTexFilter.c	0899714C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/gu/sceGuTexFunc.c	08997178	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
