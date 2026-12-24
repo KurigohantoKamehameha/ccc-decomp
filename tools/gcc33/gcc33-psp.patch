@@ -56,7 +56,7 @@ index f7ec818..767c1a6 100644
 +extern int mips_allegrex_clear_field_p PARAMS ((rtx));
  #endif /* ! GCC_MIPS_PROTOS_H */
 diff --git a/gcc/config/mips/mips.c b/gcc/config/mips/mips.c
-index 44024f2..e747a8f 100644
+index 44024f2..f11fa32 100644
 --- a/gcc/config/mips/mips.c
 +++ b/gcc/config/mips/mips.c
 @@ -149,6 +149,8 @@ static void mips_select_section PARAMS ((tree, int, unsigned HOST_WIDE_INT))
@@ -163,8 +163,16 @@ index 44024f2..e747a8f 100644
    emit_insn (gen_movstrsi_internal (dest_mem, src_mem, bytes_rtx, align_rtx));
  
    if (Pmode == DImode)
-@@ -10521,6 +10603,20 @@ mips_adjust_cost (insn, link, dep, cost)
+@@ -10519,8 +10601,28 @@ mips_adjust_cost (insn, link, dep, cost)
+      rtx dep ATTRIBUTE_UNUSED;
+      int cost;
  {
++  /* Sony's GCC issues the mfhi of a high-part multiply separately: one more
++     cycle before the result is ready.  */
++  if (! reload_completed && REG_NOTE_KIND (link) == 0
++      && recog_memoized (dep) >= 0 && get_attr_type (dep) == TYPE_IMULHI)
++    return cost + 1;
++
    if (REG_NOTE_KIND (link) != 0)
      return 0;	/* Anti or output dependence.  */
 +  if (flag_psp_agi && recog_memoized (insn) >= 0 && recog_memoized (dep) >= 0)
@@ -184,7 +192,7 @@ index 44024f2..e747a8f 100644
    return cost;
  }
  
-@@ -10855,3 +10951,22 @@ iris6_asm_file_end (stream)
+@@ -10855,3 +10957,22 @@ iris6_asm_file_end (stream)
  #endif /* TARGET_IRIX6 */
  
  #include "gt-mips.h"
@@ -278,7 +286,7 @@ index 0de8bbf..5b0cb0f 100644
  /* If defined, modifies the length assigned to instruction INSN as a
     function of the context in which it is used.  LENGTH is an lvalue
 diff --git a/gcc/config/mips/mips.md b/gcc/config/mips/mips.md
-index f90722e..e13104b 100644
+index f90722e..057c475 100644
 --- a/gcc/config/mips/mips.md
 +++ b/gcc/config/mips/mips.md
 @@ -47,7 +47,9 @@
@@ -292,6 +300,15 @@ index f90722e..e13104b 100644
  
  
  ;; ....................
+@@ -85,7 +87,7 @@
+ ;; nop		no operation
+ 
+ (define_attr "type"
+-  "unknown,branch,jump,call,load,store,move,xfer,hilo,arith,darith,imul,imadd,idiv,icmp,fadd,fmul,fmadd,fdiv,fabs,fneg,fcmp,fcvt,fsqrt,frsqrt,multi,nop"
++  "unknown,branch,jump,call,load,store,move,xfer,hilo,arith,darith,imul,imulhi,imadd,idiv,icmp,fadd,fmul,fmadd,fdiv,fabs,fneg,fcmp,fcvt,fsqrt,frsqrt,multi,nop"
+   (const_string "unknown"))
+ 
+ ;; Main data type used by the insn
 @@ -208,335 +210,17 @@
  
  ;; Make the default case (PROCESSOR_DEFAULT) handle the worst case
@@ -629,7 +646,7 @@ index f90722e..e13104b 100644
 +(define_function_unit "memory" 1 0 (eq_attr "type" "load") 3 0)
 +(define_function_unit "memory" 1 0 (eq_attr "type" "store") 3 3)
 +(define_function_unit "memory" 1 0 (eq_attr "type" "xfer") 3 0)
-+(define_function_unit "imuldiv" 1 0 (eq_attr "type" "imul,imadd") 5 4)
++(define_function_unit "imuldiv" 1 0 (eq_attr "type" "imul,imulhi,imadd") 5 5)
 +(define_function_unit "imuldiv" 1 0 (eq_attr "type" "idiv") 36 3)
 +(define_function_unit "imuldiv" 1 0 (eq_attr "type" "hilo") 1 0)
 +(define_function_unit "faddmul" 1 0 (eq_attr "type" "fadd,fmul,fmadd,fabs,fneg,fcvt,fcmp") 4 0)
@@ -638,6 +655,15 @@ index f90722e..e13104b 100644
  ;; Include scheduling descriptions.
  
  (include "5400.md")
+@@ -2329,7 +2013,7 @@
+   else
+     return \"multu\\t%1,%2\";
+ }"
+-  [(set_attr "type"	"imul")
++  [(set_attr "type"	"imulhi")
+    (set_attr "mode"	"SI")])
+ 
+ (define_insn "xmulsi3_highpart_mulhi"
 @@ -3577,6 +3261,27 @@ move\\t%0,%z4\\n\\
    "TARGET_64BIT || !TARGET_DEBUG_G_MODE"
    "
@@ -955,6 +981,38 @@ index eedd909..8a967ac 100644
    if (function->stack_alignment_needed < alignment * BITS_PER_UNIT)
      function->stack_alignment_needed = alignment * BITS_PER_UNIT;
  
+diff --git a/gcc/ifcvt.c b/gcc/ifcvt.c
+index cd936e7..1dc0e0e 100644
+--- a/gcc/ifcvt.c
++++ b/gcc/ifcvt.c
+@@ -37,6 +37,9 @@
+ #include "tm_p.h"
+ 
+ 
++/* Sony's GCC moves blocks of up to three insns above a branch.  */
++#define PSP_MAX_SPECULATED_INSNS 3
++
+ #ifndef HAVE_conditional_execution
+ #define HAVE_conditional_execution 0
+ #endif
+@@ -2721,7 +2724,7 @@ find_if_case_1 (test_bb, then_edge, else_edge)
+ 	     test_bb->index, then_bb->index);
+ 
+   /* THEN is small.  */
+-  if (count_bb_insns (then_bb) > BRANCH_COST)
++  if (count_bb_insns (then_bb) > PSP_MAX_SPECULATED_INSNS)
+     return FALSE;
+ 
+   /* Registers set are dead, or are predicable.  */
+@@ -2806,7 +2809,7 @@ find_if_case_2 (test_bb, then_edge, else_edge)
+ 	     test_bb->index, else_bb->index);
+ 
+   /* ELSE is small.  */
+-  if (count_bb_insns (else_bb) > BRANCH_COST)
++  if (count_bb_insns (else_bb) > PSP_MAX_SPECULATED_INSNS)
+     return FALSE;
+ 
+   /* Registers set are dead, or are predicable.  */
 diff --git a/gcc/optabs.c b/gcc/optabs.c
 index d4eb640..36d679c 100644
 --- a/gcc/optabs.c
@@ -1097,9 +1155,11 @@ index 128eee0..a383bcd 100644
    {"rename-registers", &flag_rename_registers, 1,
     N_("Do the register renaming optimization pass") },
    {"cprop-registers", &flag_cprop_registers, 1,
+diff --git a/include/obstack.h b/include/obstack.h
+index d86d9f2..5660d23 100644
 --- a/include/obstack.h
 +++ b/include/obstack.h
-@@ -423,7 +423,7 @@
+@@ -423,7 +423,7 @@ __extension__								\
  ({ struct obstack *__o = (OBSTACK);					\
     if (__o->next_free + sizeof (void *) > __o->chunk_limit)		\
       _obstack_newchunk (__o, sizeof (void *));				\
@@ -1108,7 +1168,7 @@ index 128eee0..a383bcd 100644
     (void) 0; })
  
  # define obstack_int_grow(OBSTACK,datum)				\
-@@ -431,11 +431,11 @@
+@@ -431,11 +431,11 @@ __extension__								\
  ({ struct obstack *__o = (OBSTACK);					\
     if (__o->next_free + sizeof (int) > __o->chunk_limit)		\
       _obstack_newchunk (__o, sizeof (int));				\
@@ -1123,7 +1183,7 @@ index 128eee0..a383bcd 100644
  
  # define obstack_blank(OBSTACK,length)					\
  __extension__								\
-@@ -542,8 +542,8 @@
+@@ -542,8 +542,8 @@ __extension__								\
     ? (_obstack_newchunk ((h), sizeof (int)), 0) : 0),			\
    (*((int *) (((h)->next_free+=sizeof(int))-sizeof(int))) = ((int) datum)))
  

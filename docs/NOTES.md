@@ -1218,3 +1218,22 @@ func_0893BE80 and func_089A5238 matched with `-O2 CPP`. Two are near misses with
   "The name of a called function changes the code" at the end of docs/MATCHING.md: it probably solves near misses above
   0x088C0000 where values are spilled to the stack around a call or a constant is built again after it.
 - The 32 list clears from 0x0899EFF8 to 0x0899FEF8 were renamed too (List_ClearNoFail_<address>). Run `tools/split.sh` again.
+
+## Session 45: three fixes to the PSP GCC build (tools/gcc33)
+
+Method: compile the functions that matched only with Sony's own psp-gcc and look at the first scheduling
+or if-conversion decision that differs. Their source is known to be right, so every difference is a
+difference between the compilers. **Rebuild cc1 (tools/gcc33/build.sh) after pulling this.**
+
+- The high-part multiply used for division by a constant (`x * 127 / 100`) costs one more cycle before
+  register allocation (6 instead of 5), as if its `mfhi` were a separate instruction already.
+- A multiply keeps the multiply unit busy for 5 cycles, not 4.
+- If-conversion moves blocks of up to 3 instructions above a branch (GCC's limit here was 2). Seen in the
+  original as argument or struct copy set-up standing before the null check that guards it.
+- A conditional move with a float comparison no longer makes the compiler crash.
+- Result: func_0899E3B0, func_08976CD8, func_08976F28, func_08978DFC, func_08986DBC and one libgcc
+  function, so far reproduced only by Sony's compiler, now match with this build too. func_0899BD58 and
+  `__muldf3` matched with their plain source. No other match changed except func_0897A0C8 (new source).
+- Near misses drafted before this fix were tuned against wrong timing: go back to the plainest source first.
+- -frename-registers never gives a value the register it had before the pass, so a target register that
+  looks skipped tells which register the allocator had chosen.
