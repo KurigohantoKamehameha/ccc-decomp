@@ -6763,3 +6763,6 @@ src/cri/func_08974094.c	08974094	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll
 src/libs/func_0899BADC.c	0899BADC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/_sceSsVoice_allocVoice.c	0899D570	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/_sceSsVoice_noteOn.c	0899D6E4	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
+src/cri/func_08971E00.c	08971E00	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/cri/func_08970BF0.c	08970BF0	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -fno-strict-aliasing
+src/cri/func_0897BFF4.c	0897BFF4	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -fno-if-conversion
