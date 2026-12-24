@@ -56,7 +56,7 @@ index f7ec818..767c1a6 100644
 +extern int mips_allegrex_clear_field_p PARAMS ((rtx));
  #endif /* ! GCC_MIPS_PROTOS_H */
 diff --git a/gcc/config/mips/mips.c b/gcc/config/mips/mips.c
-index 44024f2..f11fa32 100644
+index 44024f2..c8791bf 100644
 --- a/gcc/config/mips/mips.c
 +++ b/gcc/config/mips/mips.c
 @@ -149,6 +149,8 @@ static void mips_select_section PARAMS ((tree, int, unsigned HOST_WIDE_INT))
@@ -68,7 +68,7 @@ index 44024f2..f11fa32 100644
  static void mips_select_rtx_section PARAMS ((enum machine_mode, rtx,
  					     unsigned HOST_WIDE_INT));
  static int mips_use_dfa_pipeline_interface      PARAMS ((void));
-@@ -667,7 +669,61 @@ const struct mips_cpu_info mips_cpu_info_table[] = {
+@@ -667,7 +669,103 @@ const struct mips_cpu_info mips_cpu_info_table[] = {
  #undef TARGET_ENCODE_SECTION_INFO
  #define TARGET_ENCODE_SECTION_INFO mips_encode_section_info
  
@@ -80,7 +80,8 @@ index 44024f2..f11fa32 100644
  struct gcc_target targetm = TARGET_INITIALIZER;
 +
 +/* PSP Allegrex builtins, as in Sony's psp-gcc.  */
-+enum allegrex_builtin { AB_CLZ, AB_CLO, AB_MIN, AB_MAX, AB_SEB, AB_SEH };
++enum allegrex_builtin { AB_CLZ, AB_CLO, AB_MIN, AB_MAX, AB_SEB, AB_SEH,
++  AB_EXT, AB_INS, AB_CACHE };
 +
 +static void
 +mips_init_builtins ()
@@ -96,6 +97,21 @@ index 44024f2..f11fa32 100644
 +  builtin_function ("__builtin_allegrex_max", i2, AB_MAX, BUILT_IN_MD, NULL, NULL_TREE);
 +  builtin_function ("__builtin_allegrex_seb", i1, AB_SEB, BUILT_IN_MD, NULL, NULL_TREE);
 +  builtin_function ("__builtin_allegrex_seh", i1, AB_SEH, BUILT_IN_MD, NULL, NULL_TREE);
++  {
++    tree l2 = tree_cons (NULL_TREE, integer_type_node,
++      tree_cons (NULL_TREE, integer_type_node, void_list_node));
++    tree i3 = build_function_type (integer_type_node,
++      tree_cons (NULL_TREE, integer_type_node, l2));
++    tree i4 = build_function_type (integer_type_node,
++      tree_cons (NULL_TREE, integer_type_node,
++	tree_cons (NULL_TREE, integer_type_node, l2)));
++    tree vc = build_function_type (void_type_node,
++      tree_cons (NULL_TREE, integer_type_node,
++	tree_cons (NULL_TREE, ptr_type_node, void_list_node)));
++    builtin_function ("__builtin_allegrex_ext", i3, AB_EXT, BUILT_IN_MD, NULL, NULL_TREE);
++    builtin_function ("__builtin_allegrex_ins", i4, AB_INS, BUILT_IN_MD, NULL, NULL_TREE);
++    builtin_function ("__builtin_allegrex_cache", vc, AB_CACHE, BUILT_IN_MD, NULL, NULL_TREE);
++  }
 +}
 +
 +static rtx
@@ -109,8 +125,34 @@ index 44024f2..f11fa32 100644
 +  tree fndecl = TREE_OPERAND (TREE_OPERAND (exp, 0), 0);
 +  tree args = TREE_OPERAND (exp, 1);
 +  int fcode = DECL_FUNCTION_CODE (fndecl);
-+  rtx op0 = force_reg (SImode, expand_expr (TREE_VALUE (args), NULL_RTX, SImode, 0));
-+  rtx op1 = NULL_RTX;
++  rtx op0, op1 = NULL_RTX;
++  if (fcode == AB_CACHE)
++    {
++      op0 = expand_expr (TREE_VALUE (args), NULL_RTX, SImode, 0);
++      op1 = force_reg (Pmode, expand_expr (TREE_VALUE (TREE_CHAIN (args)), NULL_RTX, Pmode, 0));
++      emit_insn (gen_cache_allegrex (op0, op1));
++      return const0_rtx;
++    }
++  op0 = force_reg (SImode, expand_expr (TREE_VALUE (args), NULL_RTX, SImode, 0));
++  if (fcode == AB_EXT || fcode == AB_INS)
++    {
++      /* ext (value, pos, size), ins (value, field, pos, size) */
++      rtx pos, size;
++      args = TREE_CHAIN (args);
++      if (fcode == AB_INS)
++	{
++	  op1 = force_reg (SImode, expand_expr (TREE_VALUE (args), NULL_RTX, SImode, 0));
++	  args = TREE_CHAIN (args);
++	}
++      pos = expand_expr (TREE_VALUE (args), NULL_RTX, SImode, 0);
++      size = expand_expr (TREE_VALUE (TREE_CHAIN (args)), NULL_RTX, SImode, 0);
++      target = gen_reg_rtx (SImode);
++      if (fcode == AB_EXT)
++	emit_insn (gen_rtx_SET (VOIDmode, target, gen_rtx_ZERO_EXTRACT (SImode, op0, size, pos)));
++      else
++	emit_insn (gen_ins_allegrex (target, op0, op1, pos, size));
++      return target;
++    }
 +  if (fcode == AB_MIN || fcode == AB_MAX)
 +    op1 = force_reg (SImode, expand_expr (TREE_VALUE (TREE_CHAIN (args)), NULL_RTX, SImode, 0));
 +  if (target == 0 || GET_MODE (target) != SImode || ! register_operand (target, SImode))
@@ -130,7 +172,7 @@ index 44024f2..f11fa32 100644
  
  /* Return truth value of whether OP can be used as an operands
     where a register or 16 bit unsigned integer is needed.  */
-@@ -3709,6 +3765,32 @@ block_move_loop (dest_reg, src_reg, bytes, align, orig_dest, orig_src)
+@@ -3709,6 +3807,32 @@ block_move_loop (dest_reg, src_reg, bytes, align, orig_dest, orig_src)
    emit_label (label);
  
    bytes_rtx = GEN_INT (MAX_MOVE_BYTES);
@@ -163,7 +205,7 @@ index 44024f2..f11fa32 100644
    emit_insn (gen_movstrsi_internal (dest_mem, src_mem, bytes_rtx, align_rtx));
  
    if (Pmode == DImode)
-@@ -10519,8 +10601,28 @@ mips_adjust_cost (insn, link, dep, cost)
+@@ -10519,8 +10643,28 @@ mips_adjust_cost (insn, link, dep, cost)
       rtx dep ATTRIBUTE_UNUSED;
       int cost;
  {
@@ -192,7 +234,7 @@ index 44024f2..f11fa32 100644
    return cost;
  }
  
-@@ -10855,3 +10957,22 @@ iris6_asm_file_end (stream)
+@@ -10855,3 +10999,22 @@ iris6_asm_file_end (stream)
  #endif /* TARGET_IRIX6 */
  
  #include "gt-mips.h"
@@ -286,7 +328,7 @@ index 0de8bbf..5b0cb0f 100644
  /* If defined, modifies the length assigned to instruction INSN as a
     function of the context in which it is used.  LENGTH is an lvalue
 diff --git a/gcc/config/mips/mips.md b/gcc/config/mips/mips.md
-index f90722e..4c9d920 100644
+index f90722e..22805ca 100644
 --- a/gcc/config/mips/mips.md
 +++ b/gcc/config/mips/mips.md
 @@ -47,7 +47,9 @@
@@ -692,7 +734,7 @@ index f90722e..4c9d920 100644
    if (TARGET_MIPS16)
      {
        operands[1] = force_reg (DImode, operands[1]);
-@@ -4374,6 +4079,93 @@ move\\t%0,%z4\\n\\
+@@ -4374,6 +4079,112 @@ move\\t%0,%z4\\n\\
     (set_attr "mode"	"DI")
     (set_attr "length"	"4,8")])
  
@@ -728,6 +770,25 @@ index f90722e..4c9d920 100644
 +  "ext\t%0,%1,%3,%2"
 +  [(set_attr "type"	"arith")
 +   (set_attr "mode"	"SI")])
++
++(define_insn "ins_allegrex"
++  [(set (match_operand:SI 0 "register_operand" "=d")
++	(unspec:SI [(match_operand:SI 1 "register_operand" "0")
++		    (match_operand:SI 2 "register_operand" "d")
++		    (match_operand:SI 3 "const_int_operand" "")
++		    (match_operand:SI 4 "const_int_operand" "")] 98))]
++  ""
++  "ins\t%0,%2,%3,%4"
++  [(set_attr "type"	"arith")
++   (set_attr "mode"	"SI")])
++
++(define_insn "cache_allegrex"
++  [(unspec_volatile [(match_operand:SI 0 "const_int_operand" "")
++		     (match_operand:SI 1 "register_operand" "d")] 99)]
++  ""
++  "cache\t%0,0(%1)"
++  [(set_attr "type"	"load")
++   (set_attr "mode"	"none")])
 +
 +(define_insn "*insv_allegrex"
 +  [(set (zero_extract:SI (match_operand:SI 0 "register_operand" "+d")
@@ -786,7 +847,7 @@ index f90722e..4c9d920 100644
  (define_expand "extendhisi2"
    [(set (match_operand:SI 0 "register_operand" "")
  	(sign_extend:SI (match_operand:HI 1 "nonimmediate_operand" "")))]
-@@ -4385,6 +4177,9 @@ move\\t%0,%z4\\n\\
+@@ -4385,6 +4196,9 @@ move\\t%0,%z4\\n\\
  
    if (GET_CODE (operands[1]) != MEM)
      {
@@ -796,7 +857,7 @@ index f90722e..4c9d920 100644
        rtx op1   = gen_lowpart (SImode, operands[1]);
        rtx temp  = gen_reg_rtx (SImode);
        rtx shift = GEN_INT (16);
-@@ -4436,6 +4231,14 @@ move\\t%0,%z4\\n\\
+@@ -4436,6 +4250,14 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"4,8")])
  
  
@@ -811,7 +872,7 @@ index f90722e..4c9d920 100644
  (define_expand "extendqisi2"
    [(set (match_operand:SI 0 "register_operand" "")
  	(sign_extend:SI (match_operand:QI 1 "nonimmediate_operand" "")))]
-@@ -4447,6 +4250,9 @@ move\\t%0,%z4\\n\\
+@@ -4447,6 +4269,9 @@ move\\t%0,%z4\\n\\
  
    if (GET_CODE (operands[1]) != MEM)
      {
@@ -821,7 +882,7 @@ index f90722e..4c9d920 100644
        rtx op1   = gen_lowpart (SImode, operands[1]);
        rtx temp  = gen_reg_rtx (SImode);
        rtx shift = GEN_INT (24);
-@@ -4895,13 +4701,26 @@ move\\t%0,%z4\\n\\
+@@ -4895,13 +4720,26 @@ move\\t%0,%z4\\n\\
  
  ;; Only specify the mode operand 1, the rest are assumed to be word_mode.
  (define_expand "extzv"
@@ -850,7 +911,7 @@ index f90722e..4c9d920 100644
    /* If the field does not start on a byte boundary, then fail.  */
    if (INTVAL (operands[3]) % 8 != 0)
      FAIL;
-@@ -4944,13 +4763,28 @@ move\\t%0,%z4\\n\\
+@@ -4944,13 +4782,28 @@ move\\t%0,%z4\\n\\
  
  ;; Only specify the mode operands 0, the rest are assumed to be word_mode.
  (define_expand "insv"
@@ -881,7 +942,7 @@ index f90722e..4c9d920 100644
    /* If the field does not start on a byte boundary, then fail.  */
    if (INTVAL (operands[2]) % 8 != 0)
      FAIL;
-@@ -10892,6 +10726,9 @@ ld\\t%2,%1-%S1(%2)\;daddu\\t%2,%2,$31\\n\\t%*j\\t%2"
+@@ -10892,6 +10745,9 @@ ld\\t%2,%1-%S1(%2)\;daddu\\t%2,%2,$31\\n\\t%*j\\t%2"
    "ISA_HAS_CONDMOVE || ISA_HAS_INT_CONDMOVE"
    "
  {
@@ -891,7 +952,7 @@ index f90722e..4c9d920 100644
    gen_conditional_move (operands);
    DONE;
  }")
-@@ -10905,6 +10742,9 @@ ld\\t%2,%1-%S1(%2)\;daddu\\t%2,%2,$31\\n\\t%*j\\t%2"
+@@ -10905,6 +10761,9 @@ ld\\t%2,%1-%S1(%2)\;daddu\\t%2,%2,$31\\n\\t%*j\\t%2"
    "(ISA_HAS_CONDMOVE || ISA_HAS_INT_CONDMOVE) && TARGET_64BIT"
    "
  {

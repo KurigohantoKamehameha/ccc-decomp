@@ -1269,3 +1269,12 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   matches stay.
 - Sony's shipped compilers cannot make `__umoddi3`: the game's libgcc has `xori v0, v0, 0` before `movn`, which their later version
   drops. Our build keeps it, as long as `-fpsp-simplify` is off.
+
+## Session 48: the sound bank and MIDI headers, and Sony's bit-field builtins
+
+- Sony's compiler has `__builtin_allegrex_ins(value, field, pos, size)`, `__builtin_allegrex_ext(value, pos, size)` and
+  `__builtin_allegrex_cache(op, ptr)`. The sound library builds its big-endian ids with `ins`; a bit-field union does not give the
+  same register order. The PSP GCC build has the three builtins now too (rebuild cc1 as described in session 47).
+- func_0899C328, func_0899C3B8 and func_0899C448 need `-fno-reorder-blocks`. When every instruction of a draft is right and only a
+  shared return block sits in the wrong place, try that flag before more source variants.
+- func_0899CB28: reading the size into a local before the stores decided the order of the last four stores.
