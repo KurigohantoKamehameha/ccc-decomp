@@ -10,7 +10,7 @@ extern int GameCamera_vtable;
 
 void *GameCamera_Ctor(GameCamera *camera)
 {
-    List_Init(camera, 0);
+    Task_Ctor(camera, 0);
     camera->vtable = &GameCamera_vtable;
     Camera_Ctor(((void *)((char *)&camera->camera)));
     GameCamera_Register((int) camera);

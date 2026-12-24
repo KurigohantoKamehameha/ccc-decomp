@@ -3,7 +3,7 @@
 extern "C" char InfoMatPop_vtable[1];
 extern "C" void FileBuf_Dtor(void *, int);
 extern "C" void Layout_Delete(void *, int);
-extern "C" void List_Release(void *, int);
+extern "C" void Task_Dtor(void *, int);
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 extern "C" void InfoMatPopState_Dtor(void *, int);
 extern "C" void Surface_Dtor(void);
@@ -16,7 +16,7 @@ extern "C" void InfoMatPop_Dtor(struct InfoMatPop *pop, int f)
         InfoMatPopState_Dtor(((char *)&pop->state), 2);
         __vec_delete(((char *)&pop->icons), 4, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(((char *)&pop->layout), 2);
-        List_Release(pop, 0);
+        Task_Dtor(pop, 0);
         if (f & 1) Mem_Free(pop);
     }
 }

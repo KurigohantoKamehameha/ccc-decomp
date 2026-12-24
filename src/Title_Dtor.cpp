@@ -9,7 +9,7 @@ extern "C" void Title_Dtor(struct Title *title, int f)
         title->vtable = (void *)Title_vtable;
         Title_DeleteEffects(title);
         FileBuf_Dtor(((char *)&title->text), 2);
-        List_Release(title, 0);
+        Task_Dtor(title, 0);
         if (f & 1) Mem_Free(title);
     }
 }

@@ -11,7 +11,7 @@ undefined4 Layout_Ctor(Layout *param_1);
 int Select_Ctor(int param_1)
 
 {
-  List_Init(param_1,0);
+  Task_Ctor(param_1,0);
   *(undefined **)(param_1 + 0x44) = &Select_vtable;
   Layout_Ctor(param_1 + 0x50);
   *(undefined4 *)(param_1 + 0x4c) = 0;

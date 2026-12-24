@@ -4,7 +4,7 @@
 #include "game/layout.h"
 #include "game/svt_select.h"
 extern int SvtSelect_LoadAssets_method;
-extern void *g_TaskList;
+extern void *g_RootTask;
 extern int SvtSelect_vtable;
 extern void SvtSelectState_Ctor(void *);
 extern void PopupDialog_Ctor(void *);
@@ -13,13 +13,13 @@ extern void SvtSelect_SetState(void *, void *, int);
 
 SvtSelect *SvtSelect_Ctor(SvtSelect *select)
 {
-    List_Init(select, 0);
+    Task_Ctor(select, 0);
     select->vtable = &SvtSelect_vtable;
     Layout_Init(&select->layout);
     SvtSelectState_Ctor(((char *)&select->state));
     FileBuf_Ctor(((char *)&select->text));
     PopupDialog_Ctor(((char *)&select->dialog));
-    List_PushBack(g_TaskList, select);
+    Task_AddChild(g_RootTask, select);
     Task_SetPriority(select, 7);
     SvtSelect_SetState(((char *)&select->state), &SvtSelect_LoadAssets_method, 0);
     g_GameState.flags |= 0x100000;

@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-typedef struct FsConfig { int f0, f4, f8, fC, f10, f14, f18, f1C, f20; } FsConfig;
+typedef struct FsConfig { int threadModel, numBinders, numLoaders, numGroupLoaders, numStdioHandles, numInstallers, maxBinds, maxFiles, maxPath; } FsConfig;
 extern char D_089BE6B0[1], D_089BE6B8[1];
 extern void *D_08B6C450;
 extern int g_FileLoader, D_08B6C458;
@@ -27,14 +27,14 @@ void FileSys_Init(void)
     sceUmdWaitDriveStatCB(0x20, 0);
     func_089848B0(File_DecodeText);
     memset(&cfg, 0, sizeof(cfg));
-    cfg.f0 = 0;
-    cfg.f4 = 2;
-    cfg.f8 = 4;
-    cfg.fC = 2;
-    cfg.f10 = 4;
-    cfg.f18 = 2;
-    cfg.f1C = 4;
-    cfg.f20 = 0x80;
+    cfg.threadModel = 0;
+    cfg.numBinders = 2;
+    cfg.numLoaders = 4;
+    cfg.numGroupLoaders = 2;
+    cfg.numStdioHandles = 4;
+    cfg.maxBinds = 2;
+    cfg.maxFiles = 4;
+    cfg.maxPath = 0x80;
     func_0896DDD4(&cfg, &size);
     D_08B6C450 = Heap_NewOrFail(Heap_Get(3), size, 3, 0x10, D_089BE6B8, 0x6C);
     func_0896DF80(&cfg, D_08B6C450, size);

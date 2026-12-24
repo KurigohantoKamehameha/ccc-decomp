@@ -30,7 +30,7 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
     n->info.size = size;
     n->heap = heap;
     n->freeFn = release;
-    n->pack.f0 = n->source.data;
+    n->pack.data = n->source.data;
     n->pack.count = PackFile_GetCount(&n->pack);
     bytes = n->pack.count * 4;
     if ((flags & 0x20000) && create && release) n->packRefs = create(bytes, 16);

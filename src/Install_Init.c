@@ -17,14 +17,14 @@ Install *Install_Init(Install *t, Ent *src, int n)
     {
         int size = 0x598;
         memset(t, 0, 0x598);
-        t->f0 = size;
+        t->size = size;
     }
-    t->f4 = 0;
-    t->f8 = 0;
-    t->fC = 0x12;
-    t->f10 = 0x14;
-    t->f14 = 0x13;
-    t->f18 = 0x11;
+    t->language = 0;
+    t->buttonSwap = 0;
+    t->graphicsThread = 0x12;
+    t->accessThread = 0x14;
+    t->fontThread = 0x13;
+    t->soundThread = 0x11;
     t->active = 1;
     t->currentFile = ((Ent *)t->entries);
     t->currentIndex = t->entryCount;

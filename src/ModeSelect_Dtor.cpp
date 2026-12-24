@@ -16,7 +16,7 @@ extern "C" void ModeSelect_Dtor(struct ModeSelect *select, int f)
         PopupDialog_Dtor(((char *)&select->dialog), 2);
         FileBuf_Dtor(((char *)&select->text), 2);
         Layout_Dtor(((char *)&select->indicator), 2);
-        List_Release(select, 0);
+        Task_Dtor(select, 0);
         if (f & 1) Mem_Free(select);
     }
 }

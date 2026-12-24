@@ -20,7 +20,7 @@ void Binder_UpdateSwitch(void) {
             if (s->switching != 2) r = Install_OpenDiscDns();
             else r = Install_OpenSavedDns();
             if (r == 0) {
-                s->f28 = 0;
+                s->errorShown = 0;
                 s->switchState = 3;
             }
         }
@@ -28,7 +28,7 @@ void Binder_UpdateSwitch(void) {
     case 2:
         if (s->switching != 2) func_08970EB4(s->bindId, 2);
         else func_08970BF0(s->bindId);
-        s->f28 = 0;
+        s->errorShown = 0;
         s->switchState = 3;
         break;
     case 3:

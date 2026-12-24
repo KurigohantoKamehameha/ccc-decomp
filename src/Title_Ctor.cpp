@@ -23,7 +23,7 @@ namespace {
 
 extern "C" State *Title_Ctor(State *state)
 {
-    List_Init(state, 0);
+    Task_Ctor(state, 0);
     state->type = Title_vtable;
     void *buffer = state->buffer;
     FileBuf_Ctor(buffer);

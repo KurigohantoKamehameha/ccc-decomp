@@ -2,7 +2,7 @@
 #include "game/layout.h"
 
 extern int EquipMenu_LoadPack_method;
-extern int g_TaskList;
+extern int g_RootTask;
 extern int EquipMenu_vtable;
 int FileBuf_Ctor();
 int PopupDialog_Ctor();
@@ -22,7 +22,7 @@ int EquipMenu_Ctor(int param_1,unsigned int param_2,unsigned int param_3)
 {
   int iVar1;
 
-  List_Init(param_1,0);
+  Task_Ctor(param_1,0);
   *(unsigned char **)(param_1 + 0x44) = &EquipMenu_vtable;
   Layout_Init((Layout *)(param_1 + 0x50));
   __vec_new(param_1 + 0xb0,5,0x50,Surface_Ctor);
@@ -45,7 +45,7 @@ int EquipMenu_Ctor(int param_1,unsigned int param_2,unsigned int param_3)
   *(unsigned int *)(param_1 + 0xafc) = 4;
   *(unsigned char *)(param_1 + 0xb00) = 0;
   *(unsigned int *)(param_1 + 0xb04) = 0;
-  List_PushBack(g_TaskList,param_1);
+  Task_AddChild(g_RootTask,param_1);
   Task_SetPriority(param_1,7);
   PopupDialog_SetNoPause(iVar1,1);
   PopupDialog_SetMode(iVar1,1);

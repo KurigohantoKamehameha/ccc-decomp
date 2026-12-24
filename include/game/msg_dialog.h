@@ -8,7 +8,7 @@ typedef struct MsgDialog {
     unsigned char finished;
     char pad2[0x2];
     char params[576];
-    int f244;
+    int pressedButton;
     char pad248[0x80];
     void *vtable;
 } MsgDialog;

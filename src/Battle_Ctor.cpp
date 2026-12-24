@@ -4,14 +4,14 @@ extern "C" {
 struct Row { int a[4]; int b[4]; };
 extern Row g_BattleCameraPresets[1];
 extern void *Battle_vtable[1];
-void List_Init(Battle *, void *);
+void Task_Ctor(Battle *, void *);
 void *BattleSide_Ctor(void *);
 void __vec_new(void *, int, int, void *(*)(void *));
 void Battle_Init(Battle *, int);
 int CharaParam_GetId(int);
 Battle *Battle_Ctor(Battle *battle, int arg)
 {
-    List_Init(battle, 0);
+    Task_Ctor(battle, 0);
     *(void **)((char *)battle + 0x44) = Battle_vtable;
     battle->active = 1;
     battle->houguFieldTurns = 0; battle->outcome = 0; battle->actionCount = 0; battle->perfectFlags = 0;

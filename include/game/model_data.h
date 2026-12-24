@@ -82,7 +82,7 @@ typedef struct ModelData {
     Vec3 center;
     float radius;
     int flags;
-    void * f4C;
+    void * drawPack;
     void **textureResources;
 } ModelData;
 

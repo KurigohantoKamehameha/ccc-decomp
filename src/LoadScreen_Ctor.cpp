@@ -8,7 +8,7 @@ extern int LoadScreen_vtable;
 
 void *LoadScreen_Ctor(LoadScreen *screen)
 {
-    List_Init(screen, 0);
+    Task_Ctor(screen, 0);
     screen->vtable = &LoadScreen_vtable;
     screen->flags = 0;
     screen->ticks = 0;

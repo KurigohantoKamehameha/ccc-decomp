@@ -20,14 +20,14 @@ typedef struct {
     int fA0, fA4, fA8, fAC, fB0, fB4, fB8, index;
 } Logo;
 
-extern void *g_TaskList;
+extern void *g_RootTask;
 extern char Logo_vtable[1];
 extern int g_LogoImages[1];
 void Task_SetPriority(void *, int);
 
 Logo *Logo_Update(Logo *logo)
 {
-    List_Init(logo, 0);
+    Task_Ctor(logo, 0);
     logo->table = Logo_vtable;
     Surface *surface = &logo->surface;
     Surface_Ctor(surface);
@@ -48,7 +48,7 @@ Logo *Logo_Update(Logo *logo)
     logo->surface.mode = 1;
     logo->surface.flags = 0;
     logo->surface.active = 1;
-    List_PushBack(g_TaskList, logo);
+    Task_AddChild(g_RootTask, logo);
     Task_SetPriority(logo, 7);
     return logo;
 }

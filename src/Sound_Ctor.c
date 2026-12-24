@@ -2,16 +2,16 @@
 typedef struct Node { struct Node *next; struct Node *prev; int data; } Node;
 typedef struct Sound {
     Node *list;
-    char f4[0x80];
-    int f84[8];
-    char fA4[0x3C4];
-    char f468[0xCBD8];
-    char fD040[0xCBD8];
+    char channels[0x80];
+    int fades[8];
+    char banks[0x3C4];
+    char voiceIds[0xCBD8];
+    char voiceTimes[0xCBD8];
     char pad[0x19C60 - 0x19C18];
-    unsigned char vol0;
-    unsigned char vol1;
+    unsigned char bgmVolume;
+    unsigned char seVolume;
     char pad2[2];
-    int f19C64;
+    int index;
     char pad3[0x19C80 - 0x19C68];
     void *vt;
 } Sound;
@@ -29,14 +29,14 @@ Sound *Sound_Ctor(Sound *s)
     n->next = n;
     n->prev = n;
     s->list = n;
-    bzero(s->f4, sizeof(s->f4));
-    { int *p = s->f84; p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; p[4] = 0; p[5] = 0; p[6] = 0; p[7] = 0; }
-    bzero(s->fA4, sizeof(s->fA4));
-    bzero(s->f468, sizeof(s->f468));
-    bzero(s->fD040, sizeof(s->fD040));
-    s->vol0 = 10;
-    s->vol1 = 10;
-    s->f19C64 = 0;
+    bzero(s->channels, sizeof(s->channels));
+    { int *p = s->fades; p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; p[4] = 0; p[5] = 0; p[6] = 0; p[7] = 0; }
+    bzero(s->banks, sizeof(s->banks));
+    bzero(s->voiceIds, sizeof(s->voiceIds));
+    bzero(s->voiceTimes, sizeof(s->voiceTimes));
+    s->bgmVolume = 10;
+    s->seVolume = 10;
+    s->index = 0;
     g_Sound = s;
     Sound_Init(s);
     return s;

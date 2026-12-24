@@ -1,4 +1,4 @@
-typedef struct Ent { char pad[0x10]; int f10; int f14; } Ent;
+typedef struct Ent { char pad[0x10]; int data; int length; } Ent;
 extern char D_089BE718[];
 extern char D_089BE710[];
 extern int sprintf(char *, const char *, ...);
@@ -18,7 +18,7 @@ int Pak_Open(const char *name, unsigned int flags, int mode, int a, int b)
     e = ObjFile_FindEntry(path);
     if (e) {
         size = 0;
-        r = Lz_Decode(e->f10, e->f14, &size, a, b);
+        r = Lz_Decode(e->data, e->length, &size, a, b);
         sprintf(path, D_089BE710, name);
         if (a && b)
             flags |= 0x20000;

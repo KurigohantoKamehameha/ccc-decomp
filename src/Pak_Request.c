@@ -2,9 +2,9 @@ typedef struct Link { void *owner; void *next; void *prev; } Link;
 typedef struct Req {
     char name[0x40];
     unsigned int flags;
-    int f44;
-    long long f48;
-    int f50;
+    int state;
+    long long fileSize;
+    int buffer;
     int heap;
     void *(*create)(int, int);
     void (*release)(void *);
@@ -52,16 +52,16 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
     if (r) {
         DList_Init(&r->link);
         r->flags = 0;
-        r->f44 = 0;
-        r->f48 = D_089BE708;
-        r->f50 = 0;
+        r->state = 0;
+        r->fileSize = D_089BE708;
+        r->buffer = 0;
         r->heap = -1;
         r->create = 0;
         r->release = 0;
         r->link.owner = r;
         r->flags = flags;
-        r->f44 = 0;
-        r->f50 = 0;
+        r->state = 0;
+        r->buffer = 0;
         if (create && release) {
             r->create = create;
             r->release = release;

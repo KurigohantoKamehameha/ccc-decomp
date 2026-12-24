@@ -1,5 +1,5 @@
 #include "game/save.h"
-struct Task { char name[0x40]; int flags; unsigned state; long long size; void *data; int heap; int f58; int f5C; int node[2]; };
+struct Task { char name[0x40]; int flags; unsigned state; long long size; void *data; int heap; int create; int release; int node[2]; };
 struct ListNode { struct Task *task; struct ListNode *next; };
 
 extern "C" {
@@ -64,7 +64,7 @@ void FileTask_Update(void) {
         case 0x28: {
             if (t->flags & 0x40) ObjFile_CreateEntry(t, t->data, t->flags, (int)t->size, t->heap);
             else if (t->flags & 0x10) ObjFile_CreateBufferEntry(t, t->data, t->flags, (int)t->size, t->heap);
-            else ObjFile_CreatePackEntry(t, t->data, t->flags, (int)t->size, t->heap, t->f58, t->f5C);
+            else ObjFile_CreatePackEntry(t, t->data, t->flags, (int)t->size, t->heap, t->create, t->release);
             DList_Remove(&t->node);
             FixedPool_Return(g_FileTaskPool, t);
             break;

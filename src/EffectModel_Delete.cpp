@@ -2,7 +2,7 @@
 #include "game/effect_model.h"
 #include "game/uv_anim_data.h"
 #include "game/motion.h"
-extern "C" char D_08A2D050[1];
+extern "C" char FileBuffer_vtable[1];
 
 
 
@@ -18,10 +18,10 @@ void EffectModel_Delete(struct EffectModel *h) {
     if (h) {
         if (((struct UvAnimData *)h->uvAnim)) {
             struct UvAnimData *c = ((struct UvAnimData *)h->uvAnim);
-            c->vtable = D_08A2D050;
+            c->vtable = FileBuffer_vtable;
             if (c->data) {
                 c->data = 0;
-                c->f8 = 0;
+                c->flags = 0;
             }
             UvAnimData_Dtor(c, 0);
             Heap_FreeOrFail(Heap_Get(3), c);

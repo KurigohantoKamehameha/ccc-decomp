@@ -13,7 +13,7 @@ int MovieAudio_Init(struct MovieAudio *a, int size, int count, int x) {
     int i;
     int ret;
     a->buffers = (void *)(0);
-    a->work = (void *)(0);
+    a->times = (void *)(0);
     a->bufferSize = size;
     a->bufferCount = count;
     a->sync = x;
@@ -29,8 +29,8 @@ int MovieAudio_Init(struct MovieAudio *a, int size, int count, int x) {
         ((void **)a->buffers)[i] = Heap_NewOrFail(Heap_Get(3), a->bufferSize, 2, 0x40, D_08A1D3C8, 0x9D);
         if (!((void **)a->buffers)[i]) { ret = -1; goto fail; }
     }
-    a->work = (void *)(Heap_NewOrFail(Heap_Get(3), a->bufferCount * 4, 2, 0x10, D_08A1D3C8, 0x9D));
-    if (!((void *)a->work)) { ret = -1; goto fail; }
+    a->times = (void *)(Heap_NewOrFail(Heap_Get(3), a->bufferCount * 4, 2, 0x10, D_08A1D3C8, 0x9D));
+    if (!((void *)a->times)) { ret = -1; goto fail; }
     for (i = 0; i < 2; i++) {
         g_MovieAudioOutput[i] = Heap_NewOrFail(Heap_Get(3), a->bufferSize, 2, 0x10, D_08A1D3C8, 0x9D);
         if (!g_MovieAudioOutput[i]) goto fail;
@@ -48,9 +48,9 @@ fail:
         Heap_FreeOrFail(Heap_Get(3), ((void **)a->buffers));
         a->buffers = (void *)(0);
     }
-    if (((void *)a->work)) {
-        Heap_FreeOrFail(Heap_Get(3), ((void *)a->work));
-        a->work = (void *)(0);
+    if (((void *)a->times)) {
+        Heap_FreeOrFail(Heap_Get(3), ((void *)a->times));
+        a->times = (void *)(0);
     }
     for (i = 0; i < 2; i++) {
         if (g_MovieAudioOutput[i]) {

@@ -8,7 +8,7 @@ extern "C" void SgList_Dtor(void *, int);
 extern "C" void Layout_Delete(void *, int);
 extern "C" void FadeRect_Dtor(void *, int);
 extern "C" void Event_ClearCurrentBusy(void *);
-extern "C" void List_Release(void *, int);
+extern "C" void Task_Dtor(void *, int);
 extern "C" void SgState_Dtor(void *, int);
 extern "C" void IntRing_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
@@ -32,7 +32,7 @@ extern "C" void Sg_Dtor(struct Sg *sg, int f)
         Layout_Delete(((char *)&sg->layout110), 2);
         Layout_Delete(((char *)&sg->layoutB0), 2);
         Layout_Delete(((char *)&sg->layout), 2);
-        List_Release(sg, 0);
+        Task_Dtor(sg, 0);
         if (f & 1) Mem_Free(sg);
     }
 }

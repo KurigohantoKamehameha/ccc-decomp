@@ -44,7 +44,7 @@ int NavGrid_FindNearbyCell(NavGrid *g, Vec3 *pos, int r, Vec3 *out) {
         int k = ((int *)g->cells)[list[i]], take;
         if (k == -1) continue;
         take = 0;
-#define DIST ((int)((unsigned int)(((short **)g->distances)[c][k] & 0xFFF0) >> 4))
+#define DIST ((int)((unsigned int)(((short **)g->routes)[c][k] & 0xFFF0) >> 4))
         if (DIST >= d && DIST < 4) {
             seed = rand(); if (Next(&seed) % 10 < 5) take = 1;
         }

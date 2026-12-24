@@ -18,7 +18,7 @@ typedef struct SoundFade {
 } SoundFade;
 
 typedef struct Sound {
-    void *streamName;
+    void *bankList;
     char pad4[0x8];
     int fC;
     char pad10[0xC];
@@ -34,15 +34,15 @@ typedef struct Sound {
     int voiceTimes[13046];
     char pad19C18[0x8];
     Mat44A listenerMatrix;
-    unsigned char masterVolume;
+    unsigned char bgmVolume;
     unsigned char seVolume;
     char pad19C62[0x2];
     int index;
     int queueDelay;
     int queuedSe;
-    unsigned char f19C70;
+    unsigned char queuedSingle;
     char pad19C71[0x3];
-    int f19C74;
+    int queuedFade;
     int queuedVolume;
     int queuedPan;
     void *vtable;

@@ -4,7 +4,7 @@
 extern SystemDialog *g_SystemDialog;
 void SaveDialogTask_Request(SaveDialogTask *s, int on);
 int SystemDialog_IsBusy(SystemDialog *m);
-int SaveDialog_GetMode(void *p, int a);
+int SaveDialog_GetResult(void *p, int a);
 int *ScriptOp_0D(Script *s)
 {
     switch ((s->pc[0] >> 8) & 0xFF) {
@@ -26,7 +26,7 @@ int *ScriptOp_0D(Script *s)
     case 3:
         s->res = 0;
         s->res2 = 0;
-        if (SaveDialog_GetMode(((SaveDialogTask *)g_SystemDialog->saveDialog)->dialog, 0) == 0) {
+        if (SaveDialog_GetResult(((SaveDialogTask *)g_SystemDialog->saveDialog)->dialog, 0) == 0) {
             s->res = 1;
             s->res2 = 1;
         }

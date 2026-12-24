@@ -61,6 +61,6 @@ void ShopScreen_Dtor(Shop *screen, int flags)
     PopupDialog_Dtor(((char *)&screen->dialog), 2);
     FadeRect_Dtor(((char *)&screen->fade), 2);
     Layout_Dtor(&screen->indicator, 2);
-    List_Release(screen, 0);
+    Task_Dtor(screen, 0);
     if (flags & 1) Mem_Free(screen);
 }

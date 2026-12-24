@@ -35,7 +35,7 @@ void InfoMatrix_Dispose(InfoMatrix *matrix,unsigned int param_2)
     Layout_Delete((Layout *)((char *)&matrix->mainLayout),2);
     Layout_Delete((Layout *)((char *)&matrix->tabLayout),2);
     Layout_Delete((Layout *)((char *)&matrix->layout),2);
-    List_Release(matrix,0);
+    Task_Dtor(matrix,0);
     if ((param_2 & 1) != 0) {
       Mem_Free(matrix);
     }

@@ -28,11 +28,11 @@ extern "C" int Atrac_Open(Atrac *a)
         if (a->atracId < 0) ok = 0;
         else Atrac_Rewind(a, &a->f10, a->atracId, a->loopFiles[a->loopIndex]);
     }
-    if (ok && a->f1C) {
+    if (ok && a->loop) {
         int st = 0;
         unsigned int lp = 0;
         sceAtracGetLoopStatus(a->atracId, &st, &lp);
-        int num = 0; if (a->f1C == 1) num = -1; sceAtracSetLoopNum(a->atracId, num);
+        int num = 0; if (a->loop == 1) num = -1; sceAtracSetLoopNum(a->atracId, num);
     }
     if (!ok) {
         Atrac_Close(a);

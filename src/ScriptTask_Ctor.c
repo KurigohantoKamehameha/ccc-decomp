@@ -12,7 +12,7 @@ ScriptTask *ScriptTask_Ctor(ScriptTask *m, int count, int nscr, int ntask)
 {
     int i;
     int j;
-    List_Init(m, 0);
+    Task_Ctor(m, 0);
     m->vtable = ScriptTask_vtable;
     Script_Init(m->script);
     ListLink_Init(m->link);

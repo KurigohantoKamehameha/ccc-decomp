@@ -2491,6 +2491,7 @@ src/FieldScene_CloseCurrent.cpp	089676C4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldScene_Create.cpp	08967520	SNC 1.2.7503.0	-O2 CPP
 src/FieldScene_Ctor.c	08967E48	SNC 1.2.7503.0	-O2
 src/FieldScene_Destroy.cpp	089675A4	SNC 1.2.7503.0	-O2 CPP
+src/FieldScene_DestroyStub.cpp	0890DA30	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldScene_Draw.c	0896771C	SNC 1.2.7503.0	-O2
 src/FieldScene_Dtor.cpp	08967F38	SNC 1.2.7503.0	-O2 CPP
 src/FieldScene_FindPoint.c	08967978	SNC 1.2.7503.0	-O2
@@ -3190,13 +3191,13 @@ src/InstallTask_Ctor.c	08913ED0	SNC 1.2.7503.0	-O2
 src/InstallTask_Destroy.cpp	08913E1C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/InstallTask_Dtor.cpp	08913FE8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/InstallTask_Get.cpp	08913E38	SNC 1.2.7503.0	-O2 -Xc=cp
-src/InstallTask_GetPhase.cpp	08913EB4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/InstallTask_GetResult.cpp	08913EB4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/InstallTask_IsInstalled.cpp	08913E98	SNC 1.2.7503.0	-O2 -Xc=cp
 src/InstallTask_Start.cpp	08913E7C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/InstallTask_Update.cpp	08913E60	SNC 1.2.7503.0	-O2 -Xc=cp
 src/InstallTask_UpdateDialog.cpp	08913E44	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Install_Dtor.cpp	08914A10	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Install_GetPhase.cpp	08914BDC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Install_GetResult.cpp	08914BDC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Install_GetStatus.c	08914A6C	SNC 1.2.7503.0	-O2
 src/Install_Init.c	0891489C	SNC 1.2.7503.0	-O2
 src/Install_IsInstalled.cpp	08914B7C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3506,9 +3507,6 @@ src/List_ClearNoFail_0899FE38.cpp	0899FE38	SNC 1.2.7503.0	-O2 CPP
 src/List_ClearNoFail_0899FE98.cpp	0899FE98	SNC 1.2.7503.0	-O2 CPP
 src/List_ClearNoFail_0899FEF8.cpp	0899FEF8	SNC 1.2.7503.0	-O2 CPP
 src/List_ClearNoFail_089A51C0.cpp	089A51C0	SNC 1.2.7503.0	-O2 CPP
-src/List_Init.cpp	0890EF1C	SNC 1.2.7503.0	-O2 CPP
-src/List_PushBack.cpp	0890F250	SNC 1.2.7503.0	-O2 CPP
-src/List_Release.cpp	0890F004	SNC 1.2.7503.0	-O2 CPP
 src/LoadScreen_AddTask.cpp	088940F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LoadScreen_Ctor.cpp	08894054	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LoadScreen_Draw.c	088941CC	SNC 1.2.7503.0	-O2
@@ -3751,6 +3749,7 @@ src/MemFile_Read.c	0890D670	SNC 1.2.7503.0	-O2
 src/Mem_Free.cpp	088E1B34	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_FreeHeap3.cpp	088E1B68	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_InitHeaps.cpp	08806DB0	SNC 1.2.7503.0	-O2 CPP
+src/Mem_InitHeapsStub.cpp	0890E804	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_New.cpp	088E1994	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_NewArray.cpp	088E19DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mem_NewFromHeap.cpp	088E1B9C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4771,9 +4770,9 @@ src/SaveDialog_Ctor.c	089150B8	SNC 1.2.7503.0	-O2
 src/SaveDialog_Dtor.cpp	08915154	SNC 1.2.7503.0	-O2 CPP
 src/SaveDialog_Finish.c	089151B0	SNC 1.2.7503.0	-O2
 src/SaveDialog_FreeIcons.cpp	08915750	SNC 1.2.7503.0	-O2 -Xc=cp
-src/SaveDialog_GetMode.cpp	089153CC	SNC 1.2.7503.0	-O2 CPP
-src/SaveDialog_SetupMode4.cpp	089156FC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/SaveDialog_SetupMode7.cpp	08915708	SNC 1.2.7503.0	-O2 -Xc=cp
+src/SaveDialog_GetResult.cpp	089153CC	SNC 1.2.7503.0	-O2 CPP
+src/SaveDialog_SetupDelete.cpp	08915708	SNC 1.2.7503.0	-O2 -Xc=cp
+src/SaveDialog_SetupLoad.cpp	089156FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SaveDialog_SetupSave.c	089155BC	SNC 1.2.7503.0	-O2
 src/SaveDialog_Start.c	08915264	SNC 1.2.7503.0	-O2
 src/SaveDialog_Update.cpp	089153B0	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -5316,6 +5315,7 @@ src/Sound_ApplyStreamVolume.cpp	08912D88	SNC 1.2.7503.0	-O2 CPP
 src/Sound_CloseStreams.cpp	08912FB4	SNC 1.2.7503.0	-O2 CPP
 src/Sound_Ctor.c	08911BB0	SNC 1.2.7503.0	-O2
 src/Sound_Dtor.c	08911C9C	SNC 1.2.7503.0	-O2
+src/Sound_DtorTrap.cpp	08911D30	SNC 1.2.7503.0	-O0 -Xc=cp
 src/Sound_FadeOutStreams.cpp	08912E54	SNC 1.2.7503.0	-O2 CPP
 src/Sound_FadeSeVolume.c	08912428	SNC 1.2.7503.0	-O2
 src/Sound_FreeBank.c	08911DD8	SNC 1.2.7503.0	-O2
@@ -5482,8 +5482,12 @@ src/SystemDialog_UpdateDialogs.cpp	089146E4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Table_GetRow.cpp	088E1704	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Table_NewRowOrFail.c	089A1DF8	SNC 1.2.7503.0	-O2
 src/TaskList_Clear.cpp	089A5134	SNC 1.2.7503.0	-O2 CPP
+src/Task_AddChild.cpp	0890F250	SNC 1.2.7503.0	-O2 CPP
+src/Task_Ctor.cpp	0890EF1C	SNC 1.2.7503.0	-O2 CPP
 src/Task_DeleteChildren.cpp	0890F374	SNC 1.2.7503.0	-O2 CPP
 src/Task_DrawDefault.cpp	089A512C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Task_Dtor.cpp	0890F004	SNC 1.2.7503.0	-O2 CPP
+src/Task_DtorTrap.cpp	0890F158	SNC 1.2.7503.0	-O0 -Xc=cp
 src/Task_GetChild.cpp	0890F454	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Task_IsEnabled.cpp	0890F210	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Task_ReturnFalse.cpp	089A0054	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6412,10 +6416,6 @@ src/func_08806D18.c	08806D18	SNC 1.2.7503.0	-O2
 src/func_0881037C.cpp	0881037C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0881F7B8.cpp	0881F7B8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08821E40.cpp	08821E40	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0890DA30.cpp	0890DA30	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0890E804.cpp	0890E804	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0890F158.cpp	0890F158	SNC 1.2.7503.0	-O0 -Xc=cp
-src/func_08911D30.cpp	08911D30	SNC 1.2.7503.0	-O0 -Xc=cp
 src/func_089560A4.cpp	089560A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08956138.cpp	08956138	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896C9EC.cpp	0896C9EC	SNC 1.2.7503.0	-O2 CPP

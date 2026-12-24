@@ -5,7 +5,7 @@ extern "C" void LoadScreen_Dtor(struct LoadScreen *screen, int f)
 {
     if (screen) {
         screen->vtable = LoadScreen_vtable;
-        List_Release(screen, 0);
+        Task_Dtor(screen, 0);
         if (f & 1) Mem_Free(screen);
     }
 }

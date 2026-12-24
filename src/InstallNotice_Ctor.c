@@ -3,16 +3,16 @@
 #include "game/vec.h"
 
 void Task_SetPriority(void *, int);
-extern void *g_TaskList;
+extern void *g_RootTask;
 extern char InstallNotice_vtable[1];
 typedef struct O { char pad[0x44]; void *vt; char p48[8]; Vec2W surface; char p60[0x10]; union { int color; struct { int id; } k; }; int layer, priority; char p7C[0xC]; int enabled; } O;
 O *InstallNotice_Ctor(O *o)
 {
     Vec2W t;
-    List_Init(o, 0);
+    Task_Ctor(o, 0);
     o->vt = InstallNotice_vtable;
     Surface_Ctor(&o->surface);
-    List_PushBack(g_TaskList, o);
+    Task_AddChild(g_RootTask, o);
     Task_SetPriority(o, 7);
     t.x = 0.0f;
     t.y = 0.0f;

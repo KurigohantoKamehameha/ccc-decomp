@@ -57,7 +57,7 @@ typedef struct {
     unsigned char iconVisible;
 } Menu;
 extern char D_08A2CEF0[1];
-extern void *g_TaskList;
+extern void *g_RootTask;
 extern char D_089BCDB0[1];
 extern void Layout_Init(void *);
 extern void MyRoomState_Ctor(void *);
@@ -78,7 +78,7 @@ extern void MyRoom_SetState(void *, const char *, int);
         (arr)[i].clear(); \
     }
 Menu *MyRoom_Ctor(Menu *s) {
-    List_Init(s, 0);
+    Task_Ctor(s, 0);
     s->vtable = D_08A2CEF0;
     Layout_Init(s->background);
     Layout_Init(s->main);
@@ -124,7 +124,7 @@ Menu *MyRoom_Ctor(Menu *s) {
     MyRoom_BuildItems3(s);
     MyRoom_BuildItemsMale(s);
     MyRoom_BuildItemsFemale(s);
-    List_PushBack((int)(g_TaskList), (int)(s));
+    Task_AddChild((int)(g_RootTask), (int)(s));
     Task_SetPriority(s, 2);
     MyRoom_SetState(p110, D_089BCDB0, 0);
     return s;

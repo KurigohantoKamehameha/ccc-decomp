@@ -16,7 +16,7 @@ void SvtSelect_Dtor(SvtSelect *select, unsigned int flags)
         FileBuf_Dtor(((char *)&select->text), 2);
         SvtSelectState_Dtor(((char *)&select->state), 2);
         Layout_Delete(&select->layout, 2);
-        List_Release(select, 0);
+        Task_Dtor(select, 0);
         if (flags & 1) Mem_Free(select);
     }
 }

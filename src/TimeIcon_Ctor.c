@@ -24,9 +24,9 @@ typedef struct {
 extern const char TimeIcon_vtable[1], s_interface_cmn_i_con_tim_dat[1];
 extern const char *g_TimeIconPart;
 extern unsigned g_LayoutHidden, g_SurfaceHidden;
-extern void *g_TaskList;
-extern void List_Init(void *, void *);
-extern void List_PushBack(void *, void *);
+extern void *g_RootTask;
+extern void Task_Ctor(void *, void *);
+extern void Task_AddChild(void *, void *);
 extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern int LayoutRes_Load(const char *, int, int);
@@ -37,7 +37,7 @@ extern void Task_SetPriority(Menu *, int);
 
 Menu *TimeIcon_Ctor(Menu *menu)
 {
-    List_Init(menu, 0);
+    Task_Ctor(menu, 0);
     menu->type = TimeIcon_vtable;
     Layout *layout = &menu->layout;
     Layout_Init(layout);
@@ -58,7 +58,7 @@ Menu *TimeIcon_Ctor(Menu *menu)
         Surface_SetResource(icon, 0x100014);
         icon->enabled = 1;
     }
-    List_PushBack(g_TaskList, menu);
+    Task_AddChild(g_RootTask, menu);
     Task_SetPriority(menu, 7);
     return menu;
 }

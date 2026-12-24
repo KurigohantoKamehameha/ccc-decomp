@@ -4,14 +4,14 @@
 #include "game/vec.h"
 
 typedef struct Install {
-    int f0;
-    int f4;
-    int f8;
-    int fC;
-    int f10;
-    int f14;
-    int f18;
-    int phase;
+    int size;
+    int language;
+    int buttonSwap;
+    int graphicsThread;
+    int accessThread;
+    int fontThread;
+    int soundThread;
+    int result;
     char pad20[0x10];
     int active;
     char pad34[0x524];

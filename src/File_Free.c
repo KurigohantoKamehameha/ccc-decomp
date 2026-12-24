@@ -1,14 +1,14 @@
 #include "game/obj_file.h"
 
 struct FileNode {
-    int f0;
+    int prev;
     struct FileNode *next;
     unsigned int flags;
     int ref;
     void *data;
     char pad0[0x58 - 0x14];
     int *refs;
-    int f5C;
+    int pack;
     int count;
     int heap_id;
 };
@@ -25,7 +25,7 @@ int File_Free(void *ptr) {
         if (n->flags & 1) {
             int i;
             for (i = 0; i < n->count; i++) {
-                if (ptr == PackFile_GetData(&n->f5C, i)) {
+                if (ptr == PackFile_GetData(&n->pack, i)) {
                     n->refs[i]--;
                     if (n->refs[i] == 0) goto ret0;
                     return 1;

@@ -11,7 +11,7 @@ extern "C" void GameOver_Dtor(struct GameOver *over, int f)
         FileBuf_Release(((char *)&over->text));
         FileBuf_Dtor(((char *)&over->text), 2);
         PopupDialog_Dtor(((char *)&over->dialog), 2);
-        List_Release(over, 0);
+        Task_Dtor(over, 0);
         if (f & 1) Mem_Free(over);
     }
 }

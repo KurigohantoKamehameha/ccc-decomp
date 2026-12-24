@@ -6,7 +6,7 @@ void MsgDialog_SetupParams(MsgDialog *d, void *params, Params p);
 int sceUtilityMsgDialogInitStart(void *params);
 int MsgDialog_Start(MsgDialog *d, Params p)
 {
-    d->f244 = 0;
+    d->pressedButton = 0;
     if (d->active)
         return 0;
     MsgDialog_SetupParams(d, d->params, p);

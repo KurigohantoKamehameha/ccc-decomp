@@ -9,7 +9,7 @@ extern "C" void EventUI_Dtor(struct EventUI *event, int f)
         event->vtable = EventUI_vtable;
         EventUIState_Dtor(((char *)&event->state), 2);
         Layout_Delete((int)(&event->layout), 2);
-        List_Release(event, 0);
+        Task_Dtor(event, 0);
         if (f & 1) Mem_Free(event);
     }
 }

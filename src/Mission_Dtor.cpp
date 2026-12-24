@@ -9,7 +9,7 @@ extern "C" void Mission_Dtor(struct Mission *mission, int f)
         mission->vtable = Mission_vtable;
         MissionState_Dtor(((char *)&mission->state), 2);
         Layout_Delete((int)(&mission->layout), 2);
-        List_Release(mission, 0);
+        Task_Dtor(mission, 0);
         if (f & 1) Mem_Free(mission);
     }
 }

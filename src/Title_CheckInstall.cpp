@@ -6,7 +6,7 @@ struct Dlg { char p[0x48]; void *saveDialog; };
 struct Buf { int a[4]; };
 extern Dlg *g_SystemDialog; extern void *g_Sound; extern int g_TitleGameId, g_TitleUserIdKey, g_TitleGameName, D_08A2970C, D_08A29710; extern char s_GAME_DNS[1];
 int Mob_Play(Mob *, int, int, int); int Se_Play(int); void InstallEntry_Ctor(Buf *, void *, int); void InstallEntry_Dtor(Buf *, int);
-int InstallTask_Create(int, int, int, int, int, int, int, unsigned short); void *InstallTask_Get(void); void InstallTask_Start(void *); int InstallTask_IsInstalled(void *); int InstallTask_GetPhase(void *);
+int InstallTask_Create(int, int, int, int, int, int, int, unsigned short); void *InstallTask_Get(void); void InstallTask_Start(void *); int InstallTask_IsInstalled(void *); int InstallTask_GetResult(void *);
 void Sound_StopVoiceById(void *, int, int); void SaveDialogTask_Request(void *, int); int SystemDialog_IsBusy(Dlg *); void InstallTask_Destroy(void); int Install_SetMessage(int, unsigned char); int Dialog_GetError(void);
 void Sound_PlayVoice(void *, int, int, int, int, int);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
@@ -63,7 +63,7 @@ self->installState = 10;
 else
 if (InstallTask_IsInstalled(p))
 {
-int r = InstallTask_GetPhase(p);
+int r = InstallTask_GetResult(p);
 if (r == 2)
 {
 self->installState = 30;

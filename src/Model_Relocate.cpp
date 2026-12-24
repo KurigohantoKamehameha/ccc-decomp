@@ -2,11 +2,11 @@
 #include "game/model.h"
 
 #define Rel(v, a) ((v) ? (v) + (int)(a) : 0)
-struct C3 { int p[2]; int f8; };
-struct B3 { int n; int p[2]; int fC, f10; };
-struct A3 { int p[2]; int n; int fC; };
-struct G3 { char p[32]; int n; int f24; int f28; char q[12]; };
-struct Ent { char p[164]; int child; int sibling; char q[48]; int fDC; char r[4]; int nextSibling; char s[8]; };
+struct C3 { int p[2]; int vertices; };
+struct B3 { int n; int p[2]; int parameter, ranges; };
+struct A3 { int p[2]; int n; int batches; };
+struct G3 { char p[32]; int n; int bone; int groups; char q[12]; };
+struct Ent { char p[164]; int child; int sibling; char q[48]; int flags; char r[4]; int nextSibling; char s[8]; };
 struct Tex { char p[48]; };
 
 struct Hit { Ent *e; int id; };
@@ -20,7 +20,7 @@ extern "C" void Model_Relocate(Model *s)
     ((ModelData *)s->data)->textures = (ModelTexture *)(Rel(((int)((ModelData *)s->data)->textures), ((int *)&((ModelData *)s->data)->textures)));
     { Ent *e = (Ent *)((int)((ModelData *)s->data)->bones);
     for (int i = 0; i < ((ModelData *)s->data)->boneCount; i++, e++) {
-        if (e->fDC & 2) e->sibling = Rel(e->sibling, &e->sibling);
+        if (e->flags & 2) e->sibling = Rel(e->sibling, &e->sibling);
     }
     }
     Tex *t = (Tex *)((int)((ModelData *)s->data)->textures);
@@ -28,21 +28,21 @@ extern "C" void Model_Relocate(Model *s)
     ((ModelData *)s->data)->meshes = (ModelMesh *)(Rel(((int)((ModelData *)s->data)->meshes), ((int *)&((ModelData *)s->data)->meshes)));
     G3 *g = (G3 *)((int)((ModelData *)s->data)->meshes);
     for (int i = 0; i < ((ModelData *)s->data)->meshCount; i++) {
-        g[i].f28 = Rel(g[i].f28, &g[i].f28);
-        A3 *a = (A3 *)g[i].f28;
+        g[i].groups = Rel(g[i].groups, &g[i].groups);
+        A3 *a = (A3 *)g[i].groups;
         for (int j = 0; j < g[i].n; j++) {
-            a[j].fC = Rel(a[j].fC, &a[j].fC);
-            B3 *b = (B3 *)a[j].fC;
+            a[j].batches = Rel(a[j].batches, &a[j].batches);
+            B3 *b = (B3 *)a[j].batches;
             for (int k = 0; k < a[j].n; k++) {
-                b[k].fC = Rel(b[k].fC, &b[k].fC);
-                b[k].f10 = Rel(b[k].f10, &b[k].f10);
-                C3 *c = (C3 *)b[k].f10;
-                for (int m = 0; m < b[k].n; m++) c[m].f8 = Rel(c[m].f8, &c[m].f8);
+                b[k].parameter = Rel(b[k].parameter, &b[k].parameter);
+                b[k].ranges = Rel(b[k].ranges, &b[k].ranges);
+                C3 *c = (C3 *)b[k].ranges;
+                for (int m = 0; m < b[k].n; m++) c[m].vertices = Rel(c[m].vertices, &c[m].vertices);
             }
         }
     }
     if (((ModelData *)s->data)->flags & 1) {
-        ((ModelData *)s->data)->f4C = (void *)(Rel(((int)((ModelData *)s->data)->f4C), ((int *)&((ModelData *)s->data)->f4C)));
+        ((ModelData *)s->data)->drawPack = (void *)(Rel(((int)((ModelData *)s->data)->drawPack), ((int *)&((ModelData *)s->data)->drawPack)));
         Model_RelocateMorph(s);
     }
     { Ent *e = (Ent *)((int)((ModelData *)s->data)->bones);

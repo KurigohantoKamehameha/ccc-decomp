@@ -14,7 +14,7 @@ extern "C" void Select_Close(void);
 extern "C" void Choice_Close(void);
 extern "C" void FieldAsset_Clear(void);
 extern "C" void Bpt_Delete(void);
-extern "C" void func_0890DA30(void);
+extern "C" void FieldScene_DestroyStub(void);
 extern "C" void FieldScene_Destroy(void)
 {
     if (g_FieldScene) {
@@ -33,6 +33,6 @@ extern "C" void FieldScene_Destroy(void)
         Choice_Close();
         FieldAsset_Clear();
         Bpt_Delete();
-        func_0890DA30();
+        FieldScene_DestroyStub();
     }
 }

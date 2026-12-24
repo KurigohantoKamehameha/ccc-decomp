@@ -4,7 +4,7 @@ struct Pair { int a; int b; };
 struct Ent { int a; int b; int c; };
 struct O { char p0[0x50]; Layout title; Layout poem; char fade[0x34]; int kind; void *effectPack; void *effectPack2; char p150[8]; int step; int count; char p160[8]; unsigned char finished; unsigned char ownsEffects; };
 extern void *g_Sound;
-extern void *g_TaskList;
+extern void *g_RootTask;
 extern int g_LayoutHidden;
 extern char D_089BD4CC[1], D_089BD4E8[1], D_089BD504[1], D_089BD524[1], D_089BD554[1];
 extern struct Pair D_089BD54C[1];
@@ -13,7 +13,7 @@ void FadeRect_FadeIn(void *); void Sound_LoadBank(void *, int); void *File_Load(
 char *Poem_MakeDatPath(struct O *); char *Poem_MakeMobPath(struct O *); char *Poem_MakeTxbPath(struct O *); int Poem_GetTextId(struct O *);
 int LayoutRes_Load(char *, int, int); int ResTable_Add(char *, int); int TexBank_Load(char *, int, int);
 void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetLayer(Layout *, int); void Layout_SetPartNamed(Layout *, int, int); void Layout_SetFlags(Layout *, int); void Layout_ShowPartNamed(Layout *, char *, int);
-void List_PushBack(void *, void *); void Task_SetPriority(void *, int);
+void Task_AddChild(void *, void *); void Task_SetPriority(void *, int);
 void Poem_LoadAssets(struct O *o)
 {
     char *lay;
@@ -58,6 +58,6 @@ void Poem_LoadAssets(struct O *o)
         o->step = 0;
         o->finished = on;
     }
-    List_PushBack(g_TaskList, o);
+    Task_AddChild(g_RootTask, o);
     Task_SetPriority(o, 7);
 }

@@ -5,7 +5,7 @@
 
 typedef struct UvAnimData {
     char pad0[0x8];
-    int f8;
+    int flags;
     char padC[0xC];
     void *vtable;
     void *data;

@@ -9,7 +9,7 @@ extern "C" void IfModel_Dtor(struct IfModel *model, int f)
         model->vtable = IfModel_vtable;
         IfModel_Unload(model);
         g_IfModel = 0;
-        List_Release(model, 0);
+        Task_Dtor(model, 0);
         if (f & 1) Mem_Free(model);
     }
 }

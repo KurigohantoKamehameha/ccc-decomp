@@ -11,6 +11,6 @@ void Sound_SetBgmLevel(Sound *s, unsigned char vol)
         r = 10;
         if ((r < v) == 0) r = v;
     }
-    s->masterVolume = r;
-    if (At3_IsPlaying(0)) At3_SetVolume(0, (int)(s->bgmLevel * (s->masterVolume / 10.0f)));
+    s->bgmVolume = r;
+    if (At3_IsPlaying(0)) At3_SetVolume(0, (int)(s->bgmLevel * (s->bgmVolume / 10.0f)));
 }

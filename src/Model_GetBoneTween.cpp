@@ -17,15 +17,15 @@ struct __attribute__((aligned(16))) LocalVec4 {
 struct Node {
     int f0;
     char pad0[0xC];
-    int f10;
+    int positionMode;
     char pad1[0x3C];
-    LocalVec4 v50;
-    int f60;
+    LocalVec4 position;
+    int scaleMode;
     char pad2[0x3C];
-    LocalVec4 vA0;
-    int fB0;
+    LocalVec4 scale;
+    int rotationMode;
     char pad3[0x3C];
-    LocalVec4 vF0;
+    LocalVec4 rotation;
     Node() {}
     static void *operator new(unsigned int n) { return Mem_New(n); }
     static void *operator new(unsigned int n, int a) { return Heap3_NewTagged(n, a); }
@@ -54,12 +54,12 @@ extern "C" Node *Model_GetBoneTween(Model *s, const char *name) {
         }
         res = ((Node *)((ModelPartCmds *)s->parts)[i].tweens);
         res->f0 = 0;
-        res->v50 = LocalVec4(0.0f, 0.0f, 0.0f);
-        res->f10 = 0;
-        res->vF0 = LocalVec4(0.0f, 0.0f, 0.0f);
-        res->fB0 = 0;
-        res->vA0 = LocalVec4(1.0f, 1.0f, 1.0f);
-        res->f60 = 0;
+        res->position = LocalVec4(0.0f, 0.0f, 0.0f);
+        res->positionMode = 0;
+        res->rotation = LocalVec4(0.0f, 0.0f, 0.0f);
+        res->rotationMode = 0;
+        res->scale = LocalVec4(1.0f, 1.0f, 1.0f);
+        res->scaleMode = 0;
     }
     return res;
 }

@@ -214,7 +214,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - `p = Alloc(...); x = 0; if (p) { Ctor(p); x = p; } o->f = x;` with a game allocator other than Mem_New (e.g.
   func_088E1A24) is placement new: `inline void *operator new(unsigned, void *p) { return p; }` and
   `x = new (func_088E1A24(400, 1)) T;` (Actor_CreateLookPose). Game constructors written as plain C calls
-  (List_Init, the vtable store, Layout_Init, `__vec_new(arr, n, size, ctor)`) match as C.
+  (Task_Ctor, the vtable store, Layout_Init, `__vec_new(arr, n, size, ctor)`) match as C.
 
 - A big stack frame that builds a struct, copies it field by field to sp+0 and passes `sp` is a C++ struct
   passed by value: `A a; f(o, a);` with an inline A() constructor (body order = store order). A 16-byte

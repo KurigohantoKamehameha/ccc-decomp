@@ -4,7 +4,7 @@ extern "C" void BattleEffect_Close(void);
 extern "C" void Battle_ReleaseMemory(void);
 extern "C" void Battle_ClearGlobal(void);
 extern "C" void Battle_Cleanup(void *);
-extern "C" void List_Release(void *, void *);
+extern "C" void Task_Dtor(void *, void *);
 extern "C" void Mem_Free(void *);
 extern "C" void Battle_Exit(struct T *battle, int f)
 {
@@ -14,7 +14,7 @@ extern "C" void Battle_Exit(struct T *battle, int f)
         BattleEffect_Close();
         Battle_ReleaseMemory();
         Battle_ClearGlobal();
-        List_Release(battle, 0);
+        Task_Dtor(battle, 0);
         if (f & 1) Mem_Free(battle);
     }
 }

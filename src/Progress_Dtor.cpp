@@ -9,7 +9,7 @@ extern "C" void Progress_Dtor(struct Progress *progress, int f)
         progress->vtable = Progress_vtable;
         ProgressState_Dtor(((char *)&progress->state), 2);
         Layout_Delete((int)(&progress->layout), 2);
-        List_Release(progress, 0);
+        Task_Dtor(progress, 0);
         if (f & 1) Mem_Free(progress);
     }
 }

@@ -11,7 +11,7 @@ extern "C" void Reizyu_Dtor(struct Reizyu *reizyu, int f)
         ResTable_Remove(0x417);
         LayoutRes_Unload(0x417);
         Layout_Delete((int)(((char *)&reizyu->layout)), 2);
-        List_Release(reizyu, 0);
+        Task_Dtor(reizyu, 0);
         if (f & 1) Mem_Free(reizyu);
     }
 }

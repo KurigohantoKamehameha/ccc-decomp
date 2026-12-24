@@ -5,15 +5,15 @@
 extern "C" {
 #endif
 extern void *g_AreaRoute;
-extern int g_TaskList;
+extern int g_RootTask;
 extern int AreaRoute_vtable;
 
 void *AreaRoute_Ctor(AreaRoute *route)
 {
-    List_Init(route, 0);
+    Task_Ctor(route, 0);
     route->vtable = &AreaRoute_vtable;
     route->mob = 0;
-    List_PushBack(g_TaskList, (int)(route));
+    Task_AddChild(g_RootTask, (int)(route));
     AreaRoute_RequestPack(route);
     g_AreaRoute = route;
     return route;

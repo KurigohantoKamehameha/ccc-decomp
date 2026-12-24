@@ -7,7 +7,7 @@ extern "C" void FileBuf_Release(void *);
 extern "C" void Layout_Delete(void *, int);
 extern "C" void Layout_Release(void *);
 extern "C" void LayoutRes_Unload(int);
-extern "C" void List_Release(void *, int);
+extern "C" void Task_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
 extern "C" void DungeonNext_Dtor(struct DungeonNext *next, int f)
 {
@@ -19,7 +19,7 @@ extern "C" void DungeonNext_Dtor(struct DungeonNext *next, int f)
         LayoutRes_Unload(0x4E);
         FileBuf_Dtor(((char *)&next->text), 2);
         Layout_Delete(((char *)&next->layout), 2);
-        List_Release(next, 0);
+        Task_Dtor(next, 0);
         if (f & 1) Mem_Free(next);
     }
 }

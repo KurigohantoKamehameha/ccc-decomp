@@ -66,7 +66,7 @@ void Surface_SetResource(void *, int);
 }
 extern "C" Obj *DungeonHud_Ctor(Obj *o) {
     unsigned int i;
-    List_Init(o, 0);
+    Task_Ctor(o, 0);
     o->vptr = DungeonHud_vtable;
     __vec_new(o->items, 3, 0x50, Surface_Ctor);
     FileBuf_Ctor(o->file);

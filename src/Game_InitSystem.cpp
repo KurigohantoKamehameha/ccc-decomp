@@ -4,7 +4,7 @@ void sceKernelChangeCurrentThreadAttr(int, int);
 int sceKernelCreateCallback(const char *, void (*)(void), void *);
 void sceKernelRegisterExitCallback(int);
 void sceImposeSetLanguageMode(int, int);
-void func_0890E804(void);
+void Mem_InitHeapsStub(void);
 void Power_RegisterCallback(void);
 void Debug_SetPrintHook(void (*)(void));
 void Game_OnPowerEvent(void);
@@ -35,13 +35,13 @@ void GameFlow_Init(void);
 void Game_Exit(void);
 extern char D_08A21158[1];
 extern char D_08A21160[1];
-extern void *g_TaskList;
+extern void *g_RootTask;
 extern void *g_SystemDialog;
 extern void *g_Camera;
 extern char g_GameRunning;
 }
 struct S1 { char pad[0x19C90]; S1() { Sound_Ctor(this); } };
-struct S2 { char pad[0x48]; S2() { List_Init(this, 0); } };
+struct S2 { char pad[0x48]; S2() { Task_Ctor(this, 0); } };
 struct S3 { char pad[0x50]; S3() { SystemDialog_Ctor(this); } };
 struct S4 { char pad[0x590]; S4() { GameCamera_Ctor(this); } };
 static inline void *operator new(unsigned int sz) { return Mem_New(sz); }
@@ -51,7 +51,7 @@ extern "C" void Game_InitSystem(void) {
     sceKernelRegisterExitCallback(sceKernelCreateCallback(D_08A21158, Game_Exit, 0));
     sceImposeSetLanguageMode(0, 0);
     Mem_InitHeaps();
-    func_0890E804();
+    Mem_InitHeapsStub();
     Power_RegisterCallback();
     Debug_SetPrintHook(Game_OnPowerEvent);
     FileSys_Init();
@@ -59,7 +59,7 @@ extern "C" void Game_InitSystem(void) {
     FileTask_InitQueue();
     Gfx_Init();
     new S1;
-    g_TaskList = new S2;
+    g_RootTask = new S2;
     GfxCmd_Init(0x40000, 5, 0x10);
     LayoutRes_InitTable();
     g_SystemDialog = new S3;

@@ -20,7 +20,7 @@ int Install_SetMessage(int name, unsigned char off)
     SystemDialog *g = g_SystemDialog;
     int r = 0;
     if (!SystemDialog_IsBusy(g)) {
-        x->f29 = off;
+        x->usesNotice = off;
         r = 1;
         if (!off) {
             P p;

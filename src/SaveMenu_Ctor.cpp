@@ -7,7 +7,7 @@ extern "C" Layout *Layout_Init(Layout *);
 
 
 extern char SaveMenu_vtable[1];
-extern void *g_TaskList;
+extern void *g_RootTask;
 extern char SaveMenu_Update_method[1];
 extern char SaveMenu_LoadPack_method[1];
 void Layout_Ctor(Layout *);
@@ -28,7 +28,7 @@ void GameFlagGuard_Set(void *);
 
 SaveMenu *SaveMenu_Ctor(SaveMenu *screen, int kind, int first, int second)
 {
-    List_Init(screen, 0);
+    Task_Ctor(screen, 0);
     screen->vtable = SaveMenu_vtable;
     Layout_Init(&screen->layout);
     Layout_Ctor(&screen->indicator);
@@ -45,7 +45,7 @@ SaveMenu *SaveMenu_Ctor(SaveMenu *screen, int kind, int first, int second)
     screen->finished = 0;
     screen->resetsState = 1;
     GameFlagGuard_Ctor(screen->flagGuard);
-    List_PushBack((int)(g_TaskList), (int)(screen));
+    Task_AddChild((int)(g_RootTask), (int)(screen));
     Task_SetPriority(screen, 7);
     PopupDialog_SetNoPause(&screen->dialog, 1);
     PopupDialog_SetMode(&screen->dialog, 4);

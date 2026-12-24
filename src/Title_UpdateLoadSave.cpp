@@ -16,7 +16,7 @@ extern "C" SaveMenu *g_SystemDialog;
 extern "C" void *g_Sound;
 extern "C" void SaveDialogTask_Request(SaveSlot *, int);
 extern "C" int SystemDialog_IsBusy(SaveMenu *);
-extern "C" int SaveDialog_GetMode(void *, int);
+extern "C" int SaveDialog_GetResult(void *, int);
 extern "C" void Save_LoadFromDialog(void);
 extern "C" void Title_StartFade(Title *, int, int, int);
 extern "C" void Sound_StopVoiceById(void *, int, int);
@@ -32,7 +32,7 @@ extern "C" void Title_UpdateLoadSave(Title *shop)
         break;
     case 10:
         if (SystemDialog_IsBusy(g_SystemDialog)) break;
-        if (!SaveDialog_GetMode(g_SystemDialog->slot->data, 0)) {
+        if (!SaveDialog_GetResult(g_SystemDialog->slot->data, 0)) {
             Save_LoadFromDialog();
             shop->installState = 60;
             Title_StartFade(shop, 0, 0xFF, 0x1E);

@@ -15,6 +15,6 @@ inline Obj1 *Mgr() { return (Obj1 *)g_SystemDialog; }
 inline Obj2 *Cur() { return (Obj2 *)InstallNotice_Get(); }
 }
 int Dialog_GetError(void) {
-    int p; if (Binder_Get()->f29 == 0) { p = (int)Mgr(); if (!p) return 0; p = SystemDialog_IsBusy((void *)p); } else { p = (int)Cur(); if (!p) return 0; p = InstallNotice_IsOpen((void *)p); } return p;
+    int p; if (Binder_Get()->usesNotice == 0) { p = (int)Mgr(); if (!p) return 0; p = SystemDialog_IsBusy((void *)p); } else { p = (int)Cur(); if (!p) return 0; p = InstallNotice_IsOpen((void *)p); } return p;
 }
 }

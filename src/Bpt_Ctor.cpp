@@ -8,7 +8,7 @@ extern int Bpt_vtable;
 
 void *Bpt_Ctor(Bpt *bpt)
 {
-    List_Init(bpt, 0);
+    Task_Ctor(bpt, 0);
     bpt->vtable = &Bpt_vtable;
     return bpt;
 }

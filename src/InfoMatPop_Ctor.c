@@ -9,7 +9,7 @@ Layout *Layout_Init(Layout *);
 
 
 extern const char InfoMatPop_vtable[1], InfoMatPop_UpdateOpen_method[1];
-extern void *g_TaskList;
+extern void *g_RootTask;
 extern void Surface_Ctor(Surface *);
 extern void __vec_new(Surface *, int, unsigned int, void (*)(Surface *));
 extern void InfoMatPopState_Ctor(void *);
@@ -22,7 +22,7 @@ extern int InfoMatPop_GetFlagTables(int, int *, int *);
 
 InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg)
 {
-    List_Init(menu, 0);
+    Task_Ctor(menu, 0);
     menu->vtable = InfoMatPop_vtable;
     Layout_Init(&menu->layout);
     __vec_new(menu->icons, 4, sizeof(Surface), Surface_Ctor);
@@ -46,7 +46,7 @@ InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg)
         }
     }
 
-    List_PushBack(g_TaskList, menu);
+    Task_AddChild(g_RootTask, menu);
     Task_SetPriority(menu, 7);
     InfoMatPop_SetState(sequence, InfoMatPop_UpdateOpen_method, 0);
     return menu;

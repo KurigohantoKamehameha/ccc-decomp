@@ -1,5 +1,5 @@
 #include "game/uv_anim_data.h"
-struct K { float f0; float f4; };
+struct K { float frameCount; float frameTime; };
 
 extern "C" K* File_Load(void*, int, int, int, int, int);
 extern "C" void UvAnimData_Relocate(UvAnimData*);

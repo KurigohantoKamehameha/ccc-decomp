@@ -20,9 +20,9 @@ int MovieAudio_Release(struct MovieAudio *s) {
         Heap_FreeOrFail(Heap_Get(3), ((void **)s->buffers));
         s->buffers = (void *)(0);
     }
-    if (((void *)s->work)) {
-        Heap_FreeOrFail(Heap_Get(3), ((void *)s->work));
-        s->work = (void *)(0);
+    if (((void *)s->times)) {
+        Heap_FreeOrFail(Heap_Get(3), ((void *)s->times));
+        s->times = (void *)(0);
     }
     for (i = 0; i < 2; i++) {
         if (g_MovieAudioOutput[i]) {

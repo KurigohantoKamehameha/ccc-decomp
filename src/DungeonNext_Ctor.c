@@ -5,7 +5,7 @@ extern int D_089B8530;
 extern char s_interface_dungeon_i_dun_next_dat[1];
 extern char s_interface_dungeon_msg_bin[1];
 extern int g_LayoutHidden;
-extern int g_TaskList;
+extern int g_RootTask;
 extern int DungeonNext_vtable;
 int Layout_Setup();
 int Task_SetPriority();
@@ -17,7 +17,7 @@ int DungeonNext_Ctor(int param_1)
   unsigned int uVar3;
   int iVar4;
 
-  List_Init(param_1,0);
+  Task_Ctor(param_1,0);
   iVar4 = param_1 + 0x50;
   *(unsigned char **)(param_1 + 0x44) = &DungeonNext_vtable;
   Layout_Init(iVar4);
@@ -41,7 +41,7 @@ int DungeonNext_Ctor(int param_1)
     ppuVar2 = ppuVar2 + 2;
   } while (uVar3 < 2);
   Layout_SetFlags(iVar4,g_LayoutHidden);
-  List_PushBack(g_TaskList,param_1);
+  Task_AddChild(g_RootTask,param_1);
   Task_SetPriority(param_1,7);
   return param_1;
 }

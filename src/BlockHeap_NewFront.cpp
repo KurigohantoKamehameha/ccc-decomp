@@ -1,7 +1,7 @@
 extern "C" {
 struct H;
 struct B { unsigned int guard[4]; int size; unsigned char magic, flags; char name[0x32]; H *owner; B *next, *prev; int pad; };
-struct H { int f0, f4, f8; char p[0x54]; B *cur; };
+struct H { int size, isExternal, freeSize; char p[0x54]; B *cur; };
 int strlen(const char *); int sprintf(char *, const char *, ...); void *memset(void *, int, unsigned int); extern char D_089BE6A0[1];
 static inline char *Al(char *a, int al) { return (char *)((int)(a + al + 0x58 + al - 1) & -al); }
 void *BlockHeap_NewFront(H *h, int size0, int unit, const char *file, int line)
@@ -38,7 +38,7 @@ void *BlockHeap_NewFront(H *h, int size0, int unit, const char *file, int line)
             char *p = (char *)b + off + 88;
             p[-4] = off;
             memset(p, 0xCD, size0);
-            h->f8 -= b->size;
+            h->freeSize -= b->size;
             return p;
         }
         b = b->next;

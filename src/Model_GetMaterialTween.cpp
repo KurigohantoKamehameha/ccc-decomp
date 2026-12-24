@@ -17,15 +17,15 @@ struct __attribute__((aligned(16))) LocalVec4 {
 struct Node {
     int f0;
     char pad0[0xC];
-    int f10;
+    int uvMode;
     char pad1[0xC];
-    LocalVec4 v20;
+    LocalVec4 uv;
     char pad2[0x3C];
-    float f6C;
-    LocalVec4 v70;
-    int f80;
+    float angle;
+    LocalVec4 offset;
+    int colorMode;
     char pad3[0x8];
-    unsigned int f8C;
+    unsigned int color;
     char pad4[0x10];
     Node() {}
     static void *operator new(unsigned int n) { return Mem_New(n); }
@@ -55,12 +55,12 @@ extern "C" Node *Model_GetMaterialTween(Model *s, const char *name) {
         }
         res = ((Node *)((ModelMaterialCmds *)s->materials)[i].tween);
         res->f0 = 0;
-        res->f10 = 0;
-        res->v20 = LocalVec4(0.0f, 0.0f);
-        res->v70 = LocalVec4(0.0f, 0.0f);
-        res->f6C = 0.0f;
-        res->f80 = 0;
-        res->f8C = 0xFF9B9B9B;
+        res->uvMode = 0;
+        res->uv = LocalVec4(0.0f, 0.0f);
+        res->offset = LocalVec4(0.0f, 0.0f);
+        res->angle = 0.0f;
+        res->colorMode = 0;
+        res->color = 0xFF9B9B9B;
     }
     return res;
 }

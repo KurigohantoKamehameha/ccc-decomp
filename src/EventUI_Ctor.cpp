@@ -8,12 +8,12 @@ extern "C" {
 void * Layout_Init(void *);
 void Task_SetPriority(void *, int);
 void * EventUIState_Ctor(void *);
-extern int g_TaskList;
+extern int g_RootTask;
 extern int EventUI_vtable;
 
 void *EventUI_Ctor(EventUI *event)
 {
-    List_Init(event, 0);
+    Task_Ctor(event, 0);
     event->vtable = &EventUI_vtable;
     Layout_Init(((void *)((char *)&event->layout)));
     EventUIState_Ctor(((void *)((char *)&event->state)));
@@ -21,7 +21,7 @@ void *EventUI_Ctor(EventUI *event)
     event->motion = 0;
     event->partImage = 0;
     event->keepMotion = 0;
-    List_PushBack(g_TaskList, (int)(event));
+    Task_AddChild(g_RootTask, (int)(event));
     Task_SetPriority(event, 7);
     return event;
 }

@@ -9,7 +9,7 @@ extern "C" void GameCamera_Dtor(struct GameCamera *camera, int f)
         camera->vtable = (void *)GameCamera_vtable;
         GameCamera_DtorStub(camera);
         Camera_Dtor(((char *)&camera->camera), 2);
-        List_Release(camera, 0);
+        Task_Dtor(camera, 0);
         if (f & 1) Mem_Free(camera);
     }
 }

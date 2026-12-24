@@ -1,6 +1,6 @@
-struct Chan { char pad00[0x14]; int f14; int f18; char pad1C[8]; int at3; char pad28[0x18]; };
+struct Chan { char pad00[0x14]; int f10; int atracId; char pad1C[8]; int voiceId; char pad28[0x18]; };
 struct Fade { int mode; float value; float step; int pad; };
-struct Sound { struct Chan ch[2]; int pad80; struct Fade fade[2]; int notes[0xF1]; int ids[0x32F6]; int times[0x32F6]; char pad[0x19C68 - 0xD040 - 0x32F6 * 4]; int queueDelay; int queuedSe; char f19C70; int f19C74; int queuedVolume; int queuedPan; };
+struct Sound { struct Chan ch[2]; int pad80; struct Fade fade[2]; int notes[0xF1]; int ids[0x32F6]; int times[0x32F6]; char pad[0x19C68 - 0xD040 - 0x32F6 * 4]; int queueDelay; int queuedSe; char queuedSingle; int queuedFade; int queuedVolume; int queuedPan; };
 extern "C" {
 int SoundSystem_Init(void);
 void List_ClearNoFail_089A51C0(struct Sound *);
@@ -10,9 +10,9 @@ void Sound_Init(struct Sound *s) {
     SoundSystem_Init();
     List_ClearNoFail_089A51C0(s);
     for (i = 0; i < 2; i++) {
-        s->ch[i].f14 = -1;
-        s->ch[i].f18 = -1;
-        s->ch[i].at3 = -1;
+        s->ch[i].f10 = -1;
+        s->ch[i].atracId = -1;
+        s->ch[i].voiceId = -1;
         g_SoundChannelStarted[i] = 0;
         s->fade[i].mode = 2;
         s->fade[i].value = 0.0f;
@@ -25,8 +25,8 @@ void Sound_Init(struct Sound *s) {
     }
     s->queueDelay = -1;
     s->queuedSe = -1;
-    s->f19C70 = 0;
-    s->f19C74 = 0;
+    s->queuedSingle = 0;
+    s->queuedFade = 0;
     s->queuedVolume = 0x7F;
     s->queuedPan = 0x40;
 }

@@ -15,8 +15,8 @@ typedef struct Binder {
     unsigned char usesSaved;
     char pad21[0x3];
     int errorKind;
-    unsigned char f28;
-    unsigned char f29;
+    unsigned char errorShown;
+    unsigned char usesNotice;
     char pad2A[0x2];
 } Binder;
 

@@ -15,7 +15,7 @@ void PoemTask_Dtor(T *s, unsigned int flags)
         PoemTaskState_Dtor(s->mB0, 2);
         Layout_Delete((int)(&s->m50), 2);
         Iface_Dtor(&s->i);
-        List_Release(s, 0);
+        Task_Dtor(s, 0);
         if (flags & 1) Mem_Free(s);
     }
 }

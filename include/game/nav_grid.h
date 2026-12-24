@@ -4,13 +4,14 @@
 #include "game/vec.h"
 
 typedef struct NavGrid {
-    char pad0[0x8];
+    unsigned int flags;
+    int cellCount;
     int width;
     int height;
     float originX;
     float originZ;
     void *cells;
-    void *distances;
+    void *routes;
 } NavGrid;
 
 #endif

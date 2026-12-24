@@ -12,7 +12,7 @@ undefined4 * memset(undefined4 *param_1,undefined1 param_2,uint param_3);
 int Choice_Ctor(int param_1)
 
 {
-  List_Init(param_1,0);
+  Task_Ctor(param_1,0);
   *(undefined **)(param_1 + 0x44) = &Choice_vtable;
   Layout_Ctor(param_1 + 0x50);
   *(undefined4 *)(param_1 + 0xb0) = 0;

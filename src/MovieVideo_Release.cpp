@@ -39,9 +39,9 @@ extern "C" int MovieVideo_Release(MovieVideo *s)
         Heap_FreeOrFail(Heap_Get(3), ((void **)s->frames));
         s->frames = (void *)(0);
     }
-    if (((void *)s->work)) {
-        Heap_FreeOrFail(Heap_Get(3), ((void *)s->work));
-        s->work = (void *)(0);
+    if (((void *)s->times)) {
+        Heap_FreeOrFail(Heap_Get(3), ((void *)s->times));
+        s->times = (void *)(0);
     }
     return 0;
 }

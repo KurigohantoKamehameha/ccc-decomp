@@ -9,7 +9,7 @@ extern "C" void DeadEnd_Dtor(struct DeadEnd *end, int f)
         end->vtable = DeadEnd_vtable;
         DeadEndState_Dtor(((char *)&end->state), 2);
         Surface_Dtor(((char *)&end->image), 2);
-        List_Release(end, 0);
+        Task_Dtor(end, 0);
         if (f & 1) Mem_Free(end);
     }
 }

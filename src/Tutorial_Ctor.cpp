@@ -7,12 +7,12 @@ extern "C" {
 void Tutorial_SetPage(void *, int);
 void Task_SetPriority(void *, int);
 extern void *g_Tutorial;
-extern int g_TaskList;
+extern int g_RootTask;
 extern int Tutorial_vtable;
 
 void *Tutorial_Ctor(Tutorial *tutorial, int page)
 {
-    List_Init(tutorial, 0);
+    Task_Ctor(tutorial, 0);
     tutorial->vtable = &Tutorial_vtable;
     tutorial->tutorialId = -1;
     tutorial->page = 0;
@@ -20,7 +20,7 @@ void *Tutorial_Ctor(Tutorial *tutorial, int page)
     tutorial->fadeMode = 0;
     tutorial->fadeColor = 0;
     g_Tutorial = tutorial;
-    List_PushBack(g_TaskList, (int)(tutorial));
+    Task_AddChild(g_RootTask, (int)(tutorial));
     Task_SetPriority(tutorial, 0);
     Tutorial_SetPage(tutorial, page);
     return tutorial;

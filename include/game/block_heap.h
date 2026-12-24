@@ -17,7 +17,7 @@ typedef struct BlockHeapBlock {
 
 typedef struct BlockHeap {
     int size;
-    int f4;
+    int isExternal;
     int freeSize;
     char head[0x54];
     struct BlockHeapBlock *current;

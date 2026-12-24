@@ -10,7 +10,7 @@ extern int GameOver_vtable;
 
 void *GameOver_Ctor(GameOver *over)
 {
-    List_Init(over, 0);
+    Task_Ctor(over, 0);
     over->vtable = &GameOver_vtable;
     PopupDialog_CtorEx(((void *)((char *)&over->dialog)), 3, 1);
     FileBuf_Ctor(((void *)((char *)&over->text)));

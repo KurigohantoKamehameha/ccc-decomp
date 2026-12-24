@@ -5,7 +5,7 @@ extern "C" void Bpt_Dtor(struct Bpt *bpt, int f)
 {
     if (bpt) {
         bpt->vtable = Bpt_vtable;
-        List_Release(bpt, 0);
+        Task_Dtor(bpt, 0);
         if (f & 1) Mem_Free(bpt);
     }
 }

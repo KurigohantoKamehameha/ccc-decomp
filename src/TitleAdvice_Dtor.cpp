@@ -9,7 +9,7 @@ extern "C" void TitleAdvice_Dtor(struct TitleAdvice *advice, int f)
         advice->vtable = TitleAdvice_vtable;
         Advice_Unload(advice);
         g_TitleAdvice = 0;
-        List_Release(advice, 0);
+        Task_Dtor(advice, 0);
         if (f & 1) Mem_Free(advice);
     }
 }

@@ -12,7 +12,7 @@ int ScrollBar_Ctor(int param_1);
 int DungeonMenu_Ctor(int param_1)
 
 {
-  List_Init(param_1,0);
+  Task_Ctor(param_1,0);
   *(undefined **)(param_1 + 0x44) = &DungeonMenu_vtable;
   Layout_Ctor(param_1 + 0x50);
   ScrollBar_Ctor(param_1 + 0x100);

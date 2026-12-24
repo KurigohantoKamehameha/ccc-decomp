@@ -1,7 +1,7 @@
-struct Entry { const char *name; unsigned char kind; };
-struct Chan { const char *name; int f4; int f8; int ch; int f10; int f14; int volume; unsigned char kind; int id; unsigned char f24; int times[2]; int index; int f34; int f38[2]; };
+struct Entry { const char *name; unsigned char loop; };
+struct Chan { const char *name; int heapBuffer; int bufferSize; int ch; int f10; int atracId; int volume; unsigned char loop; int id; unsigned char needsData; int times[2]; int index; int binder; int memFile[2]; };
 struct Fade { int mode; float value; float step; int target; };
-struct Sound { int f0; struct Chan ch[2]; struct Fade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[0x48]; unsigned char v0; unsigned char v1; char pad19C62[2]; int index; };
+struct Sound { int f0; struct Chan ch[2]; struct Fade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[0x48]; unsigned char bgmVolume; unsigned char seVolume; char pad19C62[2]; int index; };
 extern "C" {
 extern const struct Entry D_08A027DC[1];
 extern unsigned char g_SoundChannelStarted[1];
@@ -16,18 +16,18 @@ void Sound_StopAt3(int);
 }
 extern "C" int Sound_PlayVoice(struct Sound *s, int id, int ch, unsigned char resume, int fade, int vol) {
     if (id < 0 || id >= 0x32F6) return 0x270F;
-    if (ch == 0) vol = (int)((float)vol * ((float)s->v0 / 10.0f));
-    else vol = (int)((float)vol * ((float)s->v1 / 10.0f));
+    if (ch == 0) vol = (int)((float)vol * ((float)s->bgmVolume / 10.0f));
+    else vol = (int)((float)vol * ((float)s->seVolume / 10.0f));
     struct Entry e = D_08A027DC[id];
     if (ch == -1 || !At3_IsValidChannel(ch)) goto fail;
     struct Chan c;
     c.name = e.name;
     c.ch = ch;
     c.volume = (int)((float)vol * 0.25f);
-    c.kind = e.kind;
+    c.loop = e.loop;
     c.id = id;
-    c.f24 = 0;
-    c.f38[0] = 0;
+    c.needsData = 0;
+    c.memFile[0] = 0;
     if (resume) {
         c.times[s->index] = s->times[id];
         c.index = s->index;

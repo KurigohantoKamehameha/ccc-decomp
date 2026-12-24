@@ -5,7 +5,7 @@
 
 typedef struct InstallTask {
     char pad0[0x34];
-    unsigned char f34;
+    unsigned char done;
     char pad35[0xF];
     void *vtable;
     char pad48[0x2D0];

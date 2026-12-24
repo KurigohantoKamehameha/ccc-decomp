@@ -6,7 +6,7 @@ extern const char SaveMenu_Finish_method[1];
 extern void SaveMenu_SetPhase(void *,int);
 extern void SaveDialogTask_Request(void *,int);
 extern int SystemDialog_IsBusy(Resource *);
-extern int SaveDialog_GetMode(void *,void *);
+extern int SaveDialog_GetResult(void *,void *);
 extern void SaveMenu_SetState(void *,const char *,void *);
 void SaveMenu_UpdateAutoSave(SaveMenu *menu)
 {
@@ -17,7 +17,7 @@ void SaveMenu_UpdateAutoSave(SaveMenu *menu)
         break;
     case 1:
         if (!SystemDialog_IsBusy(g_SystemDialog)) {
-            if (!SaveDialog_GetMode(g_SystemDialog->task + 0x48, 0))
+            if (!SaveDialog_GetResult(g_SystemDialog->task + 0x48, 0))
                 Flag_Set(0x7B, 1);
             SaveMenu_SetPhase(((char *)&menu->state), 2);
         }

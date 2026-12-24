@@ -8,7 +8,7 @@ extern "C" void AreaRoute_Dtor(struct T *t, int f)
         t->vt = AreaRoute_vtable;
         AreaRoute_ReleasePack(t);
         g_AreaRoute = 0;
-        List_Release(t, 0);
+        Task_Dtor(t, 0);
         if (f & 1) Mem_Free(t);
     }
 }

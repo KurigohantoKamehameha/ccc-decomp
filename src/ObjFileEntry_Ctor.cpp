@@ -1,3 +1,3 @@
-struct F { int f0; int f4; int f8; int fC; int f10; int pad14[11]; unsigned int f40; int f44; int pad48[2]; void* f50; int f54; int f58; int f5C; int f60[2]; int f68; int f6C; };
+struct F { int prev; int next; int flags; int refs; int data; int size; char name[0x40]; int packRefs; int packData; int packCount; int heap; int newFn; int freeFn; };
 extern "C" void ListLink_Ctor(F*);
-extern "C" F* ObjFileEntry_Ctor(F* f){ ListLink_Ctor(f); f->f5C = 0; f->f8 = 0; f->fC = 0; f->f10 = 0; f->f58 = 0; f->f68 = 0; f->f6C = 0; return f; }
+extern "C" F* ObjFileEntry_Ctor(F* f){ ListLink_Ctor(f); f->packData = 0; f->flags = 0; f->refs = 0; f->data = 0; f->packRefs = 0; f->newFn = 0; f->freeFn = 0; return f; }

@@ -17,7 +17,7 @@ int Poem_Ctor(int param_1,undefined4 param_2)
   int iVar1;
   uint uVar2;
 
-  List_Init(param_1,0);
+  Task_Ctor(param_1,0);
   *(undefined **)(param_1 + 0x44) = &Poem_vtable;
   *(undefined **)(param_1 + 0x48) = &Poem_ifaceVtable;
   Layout_Init(param_1 + 0x50);

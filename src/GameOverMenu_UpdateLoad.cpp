@@ -15,7 +15,7 @@ struct SaveMenu {
 extern "C" SaveMenu *g_SystemDialog;
 extern "C" void SaveDialogTask_Request(SaveSlot *, int);
 extern "C" int SystemDialog_IsBusy(SaveMenu *);
-extern "C" int SaveDialog_GetMode(void *, int);
+extern "C" int SaveDialog_GetResult(void *, int);
 extern "C" void Save_LoadFromDialog(void);
 
 extern "C" void GameOverMenu_UpdateLoad(GameOver *screen)
@@ -46,7 +46,7 @@ extern "C" void GameOverMenu_UpdateLoad(GameOver *screen)
         if (!(((MobView *)screen->mob)->flags & 2)) break;
         ((MobView *)screen->loadMob)->flags |= 1;
         Mob_Play((int)(((MobView *)screen->loadMob)), -1, 3, 0);
-        if (!SaveDialog_GetMode(g_SystemDialog->slot->data, 0)) {
+        if (!SaveDialog_GetResult(g_SystemDialog->slot->data, 0)) {
             Save_LoadFromDialog();
             screen->step = 20;
         }

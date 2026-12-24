@@ -4,7 +4,7 @@
 typedef unsigned char undefined1;
 typedef unsigned int undefined4;
 typedef unsigned int uint;
-extern int g_TaskList;
+extern int g_RootTask;
 void MenuIndicator_Init(undefined4 param_1);
 void Layout_SetLayer(Layout *param_1, undefined4 param_2);
 void Layout_SetPriority(Layout *param_1, undefined4 param_2);
@@ -24,7 +24,7 @@ void Select_CreateMob(int param_1)
   MenuIndicator_Init(iVar2);
   Layout_SetPriority(iVar2, *((undefined4 *) ((*((int *) ((*((int *) ((*((int *) (param_1 + 0x4c))) + 4))) + 0x88))) + 0x10)));
   Layout_SetLayer(iVar2, *((undefined4 *) ((*((int *) ((*((int *) (param_1 + 0x4c))) + 4))) + 0xd0)));
-  List_PushBack(g_TaskList, param_1);
+  Task_AddChild(g_RootTask, param_1);
   Task_SetPriority(param_1, 4);
   Task_SetEnabled(param_1, 0);
   return;

@@ -9,7 +9,7 @@ extern "C" void Tutorial_Dtor(struct Tutorial *tutorial, int f)
         tutorial->vtable = Tutorial_vtable;
         Tutorial_Unload(tutorial);
         g_Tutorial = 0;
-        List_Release(tutorial, 0);
+        Task_Dtor(tutorial, 0);
         if (f & 1) Mem_Free(tutorial);
     }
 }

@@ -16,7 +16,7 @@ int MovieVideo_ClearWindow(struct MovieVideo *);
 int Movie_InitFrameBuffer(struct MovieVideo *fb, void *mpeg, int count, int format, int e) {
     int ret = 0, i, size;
     char *base;
-    fb->frames = (void *)(0); fb->work = (void *)(0); fb->mpeg = (void *)(mpeg); fb->frameCount = count; fb->thread = e;
+    fb->frames = (void *)(0); fb->times = (void *)(0); fb->mpeg = (void *)(mpeg); fb->frameCount = count; fb->thread = e;
     fb->sema = sceKernelCreateSema(D_08A1D360, 0, 1, 1, 0);
     fb->event = sceKernelCreateEventFlag(D_08A1D36C, 0x200, 0, 0);
     fb->frames = (void *)((void **)Heap_NewOrFail(Heap_Get(3), fb->frameCount * 4, 2, 0x10, D_08A1D380, 0x9D));
@@ -32,8 +32,8 @@ int Movie_InitFrameBuffer(struct MovieVideo *fb, void *mpeg, int count, int form
         ret = sceMpegAvcInitYCbCr(((void *)fb->mpeg), 1, 480, 272, ((void **)fb->frames)[i]);
         if (ret) goto fail;
     }
-    fb->work = (void *)(Heap_NewOrFail(Heap_Get(3), fb->frameCount * 4, 2, 0x10, D_08A1D380, 0x9D));
-    if (!((void *)fb->work)) { ret = -1; goto fail; }
+    fb->times = (void *)(Heap_NewOrFail(Heap_Get(3), fb->frameCount * 4, 2, 0x10, D_08A1D380, 0x9D));
+    if (!((void *)fb->times)) { ret = -1; goto fail; }
     base = (char *)sceGeEdramGetAddr();
     fb->pixelFormat = format;
     if (MovieVideo_ClearWindow(fb)) { ret = -1; goto fail; }
@@ -52,9 +52,9 @@ fail:
         Heap_FreeOrFail(Heap_Get(3), ((void **)fb->frames));
         fb->frames = (void *)(0);
     }
-    if (((void *)fb->work)) {
-        Heap_FreeOrFail(Heap_Get(3), ((void *)fb->work));
-        fb->work = (void *)(0);
+    if (((void *)fb->times)) {
+        Heap_FreeOrFail(Heap_Get(3), ((void *)fb->times));
+        fb->times = (void *)(0);
     }
 end:
     return ret;

@@ -18,7 +18,7 @@ void Backlog_Dtor(int param_1,uint param_2)
       Mob_Delete();
     }
     ScrollBar_Dtor(param_1 + 0x50,2);
-    List_Release(param_1,0);
+    Task_Dtor(param_1,0);
     if ((param_2 & 1) != 0) {
       Mem_Free(param_1);
     }

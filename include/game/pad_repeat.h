@@ -11,8 +11,8 @@ typedef struct PadRepeatButton {
 typedef struct PadRepeat {
     unsigned char enabled;
     char pad1[0x3];
-    int f4;
-    int f8;
+    int held;
+    int masked;
     PadRepeatButton buttons[16];
 } PadRepeat;
 

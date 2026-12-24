@@ -3,7 +3,7 @@
 #include "game/sg.h"
 
 extern int Sg_LoadPack_method;
-extern int g_TaskList;
+extern int g_RootTask;
 extern int Sg_vtable;
 int Layout_Ctor();
 int LoadScreen_SetMode();
@@ -23,7 +23,7 @@ int Sg_SetState();
 int IntRing_Ctor();
 int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3)
 {
-  List_Init(sg, 0);
+  Task_Ctor(sg, 0);
   sg->vtable = &Sg_vtable;
   Layout_Init((Layout *)((char *)&sg->layout));
   Layout_Init((Layout *)((char *)&sg->layoutB0));
@@ -41,7 +41,7 @@ int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3)
   SgList_Ctor((char *)sg->list);
   IntRing_Ctor((char *)sg->rings);
   IntRing_Ctor((char *)&sg->rings[1]);
-  g_TaskList = g_TaskList;
+  g_RootTask = g_RootTask;
   IntRing_Ctor((char *)&sg->rings[2]);
   IntRing_Ctor((char *)&sg->rings[3]);
   sg->mode = 0;
@@ -50,7 +50,7 @@ int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3)
   sg->savedVoice = 0xffffffff;
   sg->profileReady = 1;
   Event_SetCurrentBusy();
-  List_PushBack(g_TaskList, sg);
+  Task_AddChild(g_RootTask, sg);
   Task_SetPriority(sg, 7);
   Sg_SetState( (char *)&sg->state, &Sg_LoadPack_method, 0);
   LoadScreen_SetMode(0);

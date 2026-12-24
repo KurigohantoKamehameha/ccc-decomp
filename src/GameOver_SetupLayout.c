@@ -2,7 +2,7 @@ extern char s_interface_gameover_gov_bin[1];
 extern char s_cgr_01[1];
 extern char s_cgr_02[1];
 extern char s_csr_00[1];
-extern int g_TaskList;
+extern int g_RootTask;
 int FileBuf_Load();
 int LayoutRes_Get();
 int Mob_SetPartFrame();
@@ -11,7 +11,7 @@ int Mob_SetPartImage();
 int Mob_FindPart();
 int Mob_CreateOrFail();
 int Task_SetPriority();
-int List_PushBack();
+int Task_AddChild();
 
 void GameOver_SetupLayout(int param_1)
 {
@@ -39,7 +39,7 @@ void GameOver_SetupLayout(int param_1)
     Mob_SetPartFrame(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0x134);
     Mob_SetPartImage(*(void **)(*(int *)(param_1 + 0x4c) + 4),iVar3,0,0x134000f);
   }
-  List_PushBack(g_TaskList,param_1);
+  Task_AddChild(g_RootTask,param_1);
   Task_SetPriority(param_1,7);
   return;
 }

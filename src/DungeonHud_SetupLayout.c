@@ -13,7 +13,7 @@ typedef struct {
     char file[0x10];
 } Obj;
 
-extern void *g_TaskList;
+extern void *g_RootTask;
 extern char D_089BBD98[1];
 extern char D_089BBDBC[1];
 extern char D_089BBDCC[1];
@@ -30,7 +30,7 @@ extern Mob *Mob_CreateOrFail(int, void *, int, int, int);
 extern int Mob_FindPart(void *, const char *);
 extern void Mob_SetPartFrame(void *, int, int);
 extern void Mob_SetPartImage(void *, int, int, int);
-extern void List_PushBack(void *, Obj *);
+extern void Task_AddChild(void *, Obj *);
 extern void Task_SetPriority(Obj *, int);
 extern void Task_SetEnabled(Obj *, int);
 void DungeonHud_SetupLayout(Obj *s) {
@@ -102,7 +102,7 @@ void DungeonHud_SetupLayout(Obj *s) {
         Mob_SetPartFrame(s->logMob->layout, p, 0x134);
         Mob_SetPartImage(s->logMob->layout, p, 0, 0x134000C);
     }
-    List_PushBack(g_TaskList, s);
+    Task_AddChild(g_RootTask, s);
     Task_SetPriority(s, 7);
     Task_SetEnabled(s, 0);
 }

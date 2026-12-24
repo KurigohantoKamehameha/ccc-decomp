@@ -30,7 +30,7 @@ union Bits { float f; u32 u; };
 #define PUTADR(p, op, a) { *p++ = ((u32)(a) >> 24 & 0xF) << 16 | 0x10000000; *p++ = ((u32)(a) & 0xFFFFFF) | (op) << 24; }
 #define CALL(p, a) PUTADR(p, 0xA, a)
 int Model_BuildDrawLists(Model *o) {
-    Pack *pack = ((Pack *)((ModelData *)o->data)->f4C);
+    Pack *pack = ((Pack *)((ModelData *)o->data)->drawPack);
     int i, j, k;
     int cmdSize, size, partsSize;
     MeshGroup *sub;

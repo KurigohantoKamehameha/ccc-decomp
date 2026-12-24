@@ -3,7 +3,7 @@
 #include "game/gallery_screen.h"
 
 extern int Gallery_LoadPack_method;
-extern int g_TaskList;
+extern int g_RootTask;
 extern int Gallery_vtable;
 unsigned int * FileBuf_Ctor(unsigned int *param_1);
 unsigned int GalleryTexList_Ctor(unsigned int param_1);
@@ -17,7 +17,7 @@ void Gallery_SetState(unsigned int param_1,unsigned int *param_2,unsigned char p
 
 int Gallery_Ctor(GalleryScreen *screen)
 {
-  List_Init(screen,0);
+  Task_Ctor(screen,0);
   screen->vtable = &Gallery_vtable;
   Layout_Init((Layout *)((char *)&screen->layout));
   Surface_Ctor((char *)&screen->image);
@@ -28,7 +28,7 @@ int Gallery_Ctor(GalleryScreen *screen)
   FileBuf_Ctor((char *)&screen->text);
   screen->voiceId = 0xffffffff;
   screen->delay = 0;
-  List_PushBack(g_TaskList,screen);
+  Task_AddChild(g_RootTask,screen);
   Task_SetPriority(screen,7);
   Gallery_SetState( (char *)&screen->state,&Gallery_LoadPack_method,0);
   LoadScreen_SetMode(1);

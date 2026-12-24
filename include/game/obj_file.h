@@ -2,12 +2,12 @@
 #define GAME_OBJ_FILE_H
 
 typedef struct ObjFilePack {
-    void *f0;
+    void *data;
     int count;
 } ObjFilePack;
 
 typedef struct ObjFileEntry {
-    int f0;
+    struct ObjFileEntry *prev;
     struct ObjFileEntry *next;
     unsigned int flags;
     int refs;

@@ -8,7 +8,7 @@ typedef struct MovieVideo {
     int event;
     void *frames;
     void *frameBuffer;
-    void *work;
+    void *times;
     int writeIndex;
     int readIndex;
     int queued;

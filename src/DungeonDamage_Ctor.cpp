@@ -13,7 +13,7 @@ extern "C" {
 extern M2C_UNK DungeonDamage_vtable;
 
 void *DungeonDamage_Ctor(void *arg0) {
-    List_Init(arg0, 0);
+    Task_Ctor(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &DungeonDamage_vtable;
     return arg0;
 }

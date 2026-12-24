@@ -11,15 +11,15 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 void Task_SetPriority(void *, int);
-extern s32 g_TaskList;
+extern s32 g_RootTask;
 extern M2C_UNK DemoScene_vtable;
 
 void *DemoScene_Ctor(void *arg0) {
-    List_Init(arg0, 0);
+    Task_Ctor(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &DemoScene_vtable;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s8 *, 0x4C) = 0;
-    List_PushBack(g_TaskList, (int)(arg0));
+    Task_AddChild(g_RootTask, (int)(arg0));
     Task_SetPriority(arg0, 7);
     return arg0;
 }

@@ -1,7 +1,7 @@
 #include "game/vec.h"
 #include "game/atrac.h"
 struct Fade { int mode; float value; float step; int target; };
-struct Sound { int f0; struct Atrac ch[2]; struct Fade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[8]; struct Mat44A view; unsigned char v0; unsigned char v1; };
+struct Sound { int f0; struct Atrac ch[2]; struct Fade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[8]; struct Mat44A view; unsigned char bgmVolume; unsigned char seVolume; };
 extern "C" {
 extern struct Mat44A g_IdentityMatrix;
 extern unsigned char g_SoundChannelStarted[1];
@@ -20,7 +20,7 @@ int Sound_PlayAt3(struct Atrac *);
 void Sound_UpdateQueuedSe(struct Sound *);
 void SeVoice_UpdateFinished(void);
 }
-inline unsigned char BaseVolume(struct Sound *s, int ch) { return ch == 0 ? s->v0 : s->v1; }
+inline unsigned char BaseVolume(struct Sound *s, int ch) { return ch == 0 ? s->bgmVolume : s->seVolume; }
 inline void SetVolume(struct Sound *s, int ch, int vol) { At3_SetVolume(ch, (int)((float)vol * ((float)BaseVolume(s, ch) / 10.0f))); }
 inline int Lerp(const int &a, const int &b, const float &t) { return (int)((float)a + (float)(b - a) * t); }
 extern "C" void Sound_Update(struct Sound *s) {
@@ -49,7 +49,7 @@ extern "C" void Sound_Update(struct Sound *s) {
                     if (vol <= 0) {
                         s->fade[ch].mode = 2;
                         Sound_StopAt3(ch);
-                        s->ch[ch].f20 = -1;
+                        s->ch[ch].voiceId = -1;
                     }
                 } else if (s->fade[ch].mode == 3) {
                     int vol = Lerp(s->ch[ch].volume, s->fade[ch].target, s->fade[ch].value);

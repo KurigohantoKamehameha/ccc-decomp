@@ -9,7 +9,7 @@ Layout *Layout_Init(Layout *);
 
 
 extern const char SgDir_vtable[1], SgDir_LoadAssets_method[1];
-extern void *g_TaskList;
+extern void *g_RootTask;
 extern void Surface_Ctor(Surface *);
 extern void __vec_new(Surface *, int, unsigned int, void (*)(Surface *));
 extern void SgDirState_Ctor(void *);
@@ -19,7 +19,7 @@ extern void SgDir_SetState(void *, const char *, int);
 
 SgDir *SgDir_Ctor(SgDir *menu, int selection)
 {
-    List_Init(menu, 0);
+    Task_Ctor(menu, 0);
     menu->vtable = SgDir_vtable;
     Layout_Init(&menu->layout);
     __vec_new(menu->icons, 4, sizeof(Surface), Surface_Ctor);
@@ -35,7 +35,7 @@ SgDir *SgDir_Ctor(SgDir *menu, int selection)
         menu->kind = 2;
     }
 
-    List_PushBack(g_TaskList, menu);
+    Task_AddChild(g_RootTask, menu);
     Task_SetPriority(menu, 7);
     SgDir_SetState(sequence, SgDir_LoadAssets_method, 0);
     return menu;

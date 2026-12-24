@@ -13,7 +13,7 @@ extern "C" {
 extern M2C_UNK HuntingHud_vtable;
 
 void *HuntingHud_Ctor(void *arg0) {
-    List_Init(arg0, 0);
+    Task_Ctor(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &HuntingHud_vtable;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     return arg0;

@@ -2,7 +2,7 @@
 #include "game/protos.h"
 #include "game/title_screen.h"
 
-extern int g_TaskList;
+extern int g_RootTask;
 void Task_SetPriority(int param_1,int param_2);
 
 void Title_CreateMobs(Title *title)
@@ -18,7 +18,7 @@ void Title_CreateMobs(Title *title)
   iVar2 = Mob_CreateOrFail(1,uVar1,0xffffffff,0,0);
   title->menuMob = iVar2;
   **(unsigned int **)(iVar2 + 0x1c) = 0x1b;
-  List_PushBack(g_TaskList,title);
+  Task_AddChild(g_RootTask,title);
   Task_SetPriority(title,2);
   return;
 }

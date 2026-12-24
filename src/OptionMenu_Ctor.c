@@ -1,10 +1,10 @@
 #include "game/layout.h"
 #include "game/option_menu.h"
-extern char OptionMenu_vtable[1], OptionMenu_LoadPack_method[1], Surface_Ctor[]; extern void *g_TaskList;
-void List_Init(struct OptionMenu *, int); void Layout_Init(Layout *); void __vec_new(void *, int, int, void *); void Layout_Ctor(Layout *); void FileBuf_Ctor(void *); void OptionMenuState_Ctor(void *); void OptionConfig_Ctor(void *); void List_PushBack(void *, struct OptionMenu *); void Task_SetPriority(struct OptionMenu *, int); void OptionMenu_SetState(void *, char *, void *);
+extern char OptionMenu_vtable[1], OptionMenu_LoadPack_method[1], Surface_Ctor[]; extern void *g_RootTask;
+void Task_Ctor(struct OptionMenu *, int); void Layout_Init(Layout *); void __vec_new(void *, int, int, void *); void Layout_Ctor(Layout *); void FileBuf_Ctor(void *); void OptionMenuState_Ctor(void *); void OptionConfig_Ctor(void *); void Task_AddChild(void *, struct OptionMenu *); void Task_SetPriority(struct OptionMenu *, int); void OptionMenu_SetState(void *, char *, void *);
 struct OptionMenu *OptionMenu_Ctor(struct OptionMenu *menu, int k)
 {
-    List_Init(menu, 0);
+    Task_Ctor(menu, 0);
     menu->vtable = OptionMenu_vtable;
     Layout_Init(&menu->layout);
     Layout_Init(&menu->layoutB0);
@@ -18,7 +18,7 @@ struct OptionMenu *OptionMenu_Ctor(struct OptionMenu *menu, int k)
     menu->cursor = 0;
     menu->helpChars = 0;
     menu->layer = k;
-    List_PushBack(g_TaskList, menu);
+    Task_AddChild(g_RootTask, menu);
     Task_SetPriority(menu, 7);
     OptionMenu_SetState(((char *)&menu->state), OptionMenu_LoadPack_method, 0);
     return menu;

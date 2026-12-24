@@ -6,16 +6,16 @@ extern "C" {
 #endif
 void TitleAdvice_Start(void *);
 extern void *g_TitleAdvice;
-extern int g_TaskList;
+extern int g_RootTask;
 extern int TitleAdvice_vtable;
 
 void *TitleAdvice_Ctor(TitleAdvice *advice)
 {
-    List_Init(advice, 0);
+    Task_Ctor(advice, 0);
     advice->vtable = &TitleAdvice_vtable;
     advice->mob = 0;
     advice->stepFrames = 0;
-    List_PushBack(g_TaskList, (int)(advice));
+    Task_AddChild(g_RootTask, (int)(advice));
     TitleAdvice_Start(advice);
     g_TitleAdvice = advice;
     return advice;

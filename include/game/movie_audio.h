@@ -6,7 +6,7 @@
 typedef struct MovieAudio {
     int sema;
     void *buffers;
-    void *work;
+    void *times;
     int writeIndex;
     int readIndex;
     int filledCount;

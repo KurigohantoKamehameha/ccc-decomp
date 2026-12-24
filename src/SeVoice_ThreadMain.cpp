@@ -1,17 +1,17 @@
 extern "C" {
 struct Ch {
-    unsigned int f00;
-    int f04;
-    int f08;
-    int f0C;
-    int f10;
-    unsigned int f14;
-    float f18;
-    float f1C;
-    unsigned char f20;
+    unsigned int bank;
+    int prog;
+    int tone;
+    int serial;
+    int handle;
+    unsigned int fade;
+    float cur;
+    float step;
+    unsigned char used;
     unsigned char pad21[8];
-    unsigned char f29;
-    unsigned char f2A;
+    unsigned char max;
+    unsigned char min;
     unsigned char pad2B;
 };
 
@@ -50,31 +50,31 @@ extern "C" int SeVoice_ThreadMain(void) {
         for (i = 0; i < 32; i++) {
             unsigned int state, flags;
             int timer, vol, changed;
-            if (!g_SeVoices->ch[i].f20) continue;
-            state = g_SeVoices->ch[i].f14;
+            if (!g_SeVoices->ch[i].used) continue;
+            state = g_SeVoices->ch[i].fade;
             flags = state >> 16;
             timer = state & 0xFFFF;
             changed = 0;
             vol = 0;
             if (flags & 2) {
-                vol = LerpU8(g_SeVoices->ch[i].f2A, g_SeVoices->ch[i].f29, g_SeVoices->ch[i].f18);
+                vol = LerpU8(g_SeVoices->ch[i].min, g_SeVoices->ch[i].max, g_SeVoices->ch[i].cur);
                 changed = 1;
             } else if (flags & 4) {
-                vol = LerpU8(g_SeVoices->ch[i].f2A, g_SeVoices->ch[i].f29, g_SeVoices->ch[i].f18);
+                vol = LerpU8(g_SeVoices->ch[i].min, g_SeVoices->ch[i].max, g_SeVoices->ch[i].cur);
                 changed = 1;
             }
             if (flags & 3) {
-                vol = LerpU8(g_SeVoices->ch[i].f2A, g_SeVoices->ch[i].f29, g_SeVoices->ch[i].f18);
+                vol = LerpU8(g_SeVoices->ch[i].min, g_SeVoices->ch[i].max, g_SeVoices->ch[i].cur);
                 changed = 1;
             }
             if (!changed) continue;
-            g_SeVoices->ch[i].f18 += g_SeVoices->ch[i].f1C;
+            g_SeVoices->ch[i].cur += g_SeVoices->ch[i].step;
             timer--;
-            g_SeVoices->ch[i].f18 = ClampF(g_SeVoices->ch[i].f18, 0.0f, 1.0f);
-            SeVoice_SetVolume(g_SeVoices->ch[i].f0C, vol);
+            g_SeVoices->ch[i].cur = ClampF(g_SeVoices->ch[i].cur, 0.0f, 1.0f);
+            SeVoice_SetVolume(g_SeVoices->ch[i].serial, vol);
             if (timer < 0) {
                 if (flags & 4) {
-                    Sound_StopNote(g_SeVoices->ch[i].f0C, 0);
+                    Sound_StopNote(g_SeVoices->ch[i].serial, 0);
                 }
                 flags = 8;
             }
@@ -82,7 +82,7 @@ extern "C" int SeVoice_ThreadMain(void) {
                 int neg = timer < 0;
                 if (neg) timer = 0;
             }
-            g_SeVoices->ch[i].f14 = (flags << 16) | timer;
+            g_SeVoices->ch[i].fade = (flags << 16) | timer;
         }
     }
     sceKernelExitThread(0);

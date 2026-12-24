@@ -44,15 +44,15 @@ match and still be wrong, so check what each file's struct is first.
 | B1 | 088BD700-088D5C00 | Dungeon UI | 234 | 239 | 682 | done: 0 / 110 / 6 left |
 | B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | done: 0 / 64 / 2 left |
 | B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | done: 0 / 154 / 17 left |
-| B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | second pass in progress: 4 / 148 / 227 left |
+| B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | done: 0 / 148 / 17 left |
 | B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | done: 0 / 40 / 6 left |
 | B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | done: 2 / 213 / 34 left |
 | B7 | 08959000-0896DDD4 | Field and dungeon runtime, game flow | 479 | 208 | 558 | done: 1 / 113 / 15 left |
 | B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | done: 20 / 79 / 128 left |
 | | | **Total** | **2646** | **1842** | **3992** | |
 
-The counts in range B are from the start of the work; Status gives what is left in the same three columns (in total 27 functions,
-921 files and 435 field uses). What is left is there for a reason, and none of it blocks work on other packets:
+The counts in range B are from the start of the work; Status gives what is left in the same three columns (in total 23 functions,
+921 files and 225 field uses). What is left is there for a reason, and none of it blocks work on other packets:
 
 - Functions still called `func_...` have no string, caller or data that proves what they do.
 - Private structs stay where inline methods, constructors, bit-fields or templates decide the match, where the shared type gives
@@ -80,6 +80,10 @@ battle parameters are named as in `Battle`, and the effect functions `DeleteByKe
 `Event.busy` is `state` and `.skipSubs` is `keepActorsVisible` (the setter too), and `Event_SetPictureBlend` is
 `Event_SetPictureNegatePriority`. In the AI parameters the pause minimum is at 0x2C and the maximum at 0x30 (they were swapped in
 `Actor_UpdateAi`).
+`List_Init`, `List_Release` and `List_PushBack` were the constructor, destructor and add-child of `Task`, and `g_TaskList` the
+root task: they are now `Task_Ctor`, `Task_Dtor`, `Task_AddChild` and `g_RootTask`. `SaveDialog_GetMode` and
+`Install_GetPhase` return the result of the PSP dialog (`..._GetResult`), `SaveDialog_SetupMode4/7` set up loading and deleting,
+and `Sound.masterVolume` only scales the music (`bgmVolume`).
 
 Range B skips the libraries (0896DDD4-0899EFF8). B8 is mostly copies of a few templates. The line between B3 and B4 is
 approximate: finish the file you are in.

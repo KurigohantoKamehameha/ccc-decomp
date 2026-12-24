@@ -1,4 +1,4 @@
-struct EffectParam { int f0; int f4; int f8; int fC; int f10; int f14; int f18; int f1C; };
+struct EffectParam { int mask; int type; int delay; int feedback; int volLeft; int volRight; int dry; int wet; };
 extern "C" {
 void *Heap_Get(int);
 void *Heap_NewOrFail(void *, int, int, int, const char *, int);
@@ -24,14 +24,14 @@ extern "C" int SeVoice_Init(void) {
     if (r < 0) return r;
     r = func_0899B548(0x20);
     if (r < 0) return r;
-    p.f0 = -1;
-    p.f4 = 3;
-    p.f8 = 0;
-    p.fC = 0;
-    p.f10 = 0x1000;
-    p.f14 = 0x1000;
-    p.f18 = 1;
-    p.f1C = 1;
+    p.mask = -1;
+    p.type = 3;
+    p.delay = 0;
+    p.feedback = 0;
+    p.volLeft = 0x1000;
+    p.volRight = 0x1000;
+    p.dry = 1;
+    p.wet = 1;
     r = sceSsSetEffectParam(&p);
     if (r < 0) return r;
     g_SeVoices = Mem_New(0x588);

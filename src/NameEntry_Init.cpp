@@ -6,8 +6,8 @@ struct F2 { float x, y; void Set(float a, float b) { x = a; y = b; } };
 struct P2 { int x, y; };
 struct Ent { int a, b, id; };
 struct S { char p[0x44]; void *vt; int files[6]; char lay[0x60]; char dialog[0x130]; char scrollBar[0x90]; char text[0xC]; char kanjiTable[0xC]; int kanjiRow, kanjiScroll, kanjiKey, strings; char seq[0x14]; NameRequest req; int pad2E8[2]; F2 cursorOffset; int f2F8[2]; F2 f300; int f308[2]; P2 cursor, prevCursor, savedCursor; int familyCursor, givenCursor, nickCursor, error, f338, tableMode; unsigned char edited, tableOpen, scrollLocked; };
-extern char NameEntry_vtable[1]; extern void *g_TaskList; extern int g_PartPulse; extern const char s_select_base_add[1], NameEntry_UpdateOpen_method[1]; extern const Ent g_NameEntryTable[70]; extern const char *g_NameEntryBlankChar; extern const char g_NameEntryScrollBarPos[1];
-void List_Init(void *, int); void NameEntryRes_Ctor(void *); void Layout_Init(void *); void PopupDialog_Ctor(void *); void ScrollBar_Ctor(void *); void FileBuf_Ctor(void *); void CharTable_Ctor(void *); void NameEntryState_Ctor(void *); void NameEntry_LoadAssets(S *); void List_PushBack(void *, S *); void Task_SetPriority(S *, int);
+extern char NameEntry_vtable[1]; extern void *g_RootTask; extern int g_PartPulse; extern const char s_select_base_add[1], NameEntry_UpdateOpen_method[1]; extern const Ent g_NameEntryTable[70]; extern const char *g_NameEntryBlankChar; extern const char g_NameEntryScrollBarPos[1];
+void Task_Ctor(void *, int); void NameEntryRes_Ctor(void *); void Layout_Init(void *); void PopupDialog_Ctor(void *); void ScrollBar_Ctor(void *); void FileBuf_Ctor(void *); void CharTable_Ctor(void *); void NameEntryState_Ctor(void *); void NameEntry_LoadAssets(S *); void Task_AddChild(void *, S *); void Task_SetPriority(S *, int);
 void Layout_Setup(void *, int, int, int, int, int); void Layout_SetPartFlagsNamed(void *, const char *, int); void Layout_SetPartPulseStepNamed(void *, const char *, int); void FileRef_Set(void *, int, int); void CharTable_Init(void *, int); char *Chunk_Find(void *, int); unsigned int strlen(const char *); int Table_NewRowOrFail(void *, int, int); void CharTable_Set(void *, char **, int, int); void *memcpy(void *, const void *, unsigned int);
 void ScrollBar_SetupEx(void *, float, float, int, float, int, int, int); void ScrollBar_SetPos(void *, const char *); void ScrollBar_SetAdditive(void *); void NameEntry_SetState(void *, const char *, int);
 }
@@ -16,7 +16,7 @@ enum { ONE = 1 };
 enum { FAIL, OK };
 extern "C" S *NameEntry_Init(S *s)
 {
-    List_Init(s, 0);
+    Task_Ctor(s, 0);
     s->vt = NameEntry_vtable;
     NameEntryRes_Ctor(s->files);
     Layout_Init(s->lay);
@@ -44,7 +44,7 @@ P2 z0, z1, z2; P2 *q0 = &z0, *q1 = &z1, *q2 = &z2; { int a = 0; int b = 0; s->cu
     s->tableOpen = 0;
     s->scrollLocked = 0;
     NameEntry_LoadAssets(s);
-    List_PushBack(g_TaskList, s);
+    Task_AddChild(g_RootTask, s);
     Task_SetPriority(s, 7);
     Layout_Setup(s->lay, 0x401, 0x401, 0x12D, 1, 1);
     Layout_SetPartFlagsNamed(s->lay, s_select_base_add, g_PartPulse);

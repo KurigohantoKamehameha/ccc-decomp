@@ -1,4 +1,4 @@
 struct S1;
-struct S1 { char pad0[0x80]; int f80; int f84; int f88; int f8C; int f90; int f94; int f98; };
+struct S1 { char pad0[0x80]; int mode; int time; int duration; int current; int from; int to; int step; };
 extern "C" S1* Model_GetMaterialTween();
-extern "C" void Model_StartColorTween(int p0, int p1, int p2, int p3, int p4, int p5, int p6){ S1* r0 = Model_GetMaterialTween(); if (r0 == 0) { return; } r0->f80 = p2; r0->f84 = 0; r0->f88 = p3; r0->f90 = p4; r0->f94 = p5; r0->f98 = p6; r0->f8C = p4; return; }
+extern "C" void Model_StartColorTween(int p0, int p1, int p2, int p3, int p4, int p5, int p6){ S1* r0 = Model_GetMaterialTween(); if (r0 == 0) { return; } r0->mode = p2; r0->time = 0; r0->duration = p3; r0->from = p4; r0->to = p5; r0->step = p6; r0->current = p4; return; }

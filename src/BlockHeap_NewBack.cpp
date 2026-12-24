@@ -1,7 +1,7 @@
 extern "C" {
 struct H;
 struct B { unsigned int guard[4]; int size; unsigned char magic, flags; char name[0x32]; H *owner; B *next, *prev; int pad; };
-struct H { int f0, f4, f8; B head; };
+struct H { int size, isExternal, freeSize; B head; };
 int strlen(const char *); int sprintf(char *, const char *, ...); extern char D_089BE6A0[1];
 static inline char *Al(char *a, int al) { return (char *)((int)(a + al + 0x58 + al - 1) & -al); }
 static inline void Init(B *q, int size, int flags) { q->size = size; q->magic = 0xB3; q->flags = flags; q->guard[0] = 0xCDCDCDCD; q->guard[1] = 0xCDCDCDCD; q->guard[2] = 0xCDCDCDCD; q->guard[3] = 0xCDCDCDCD; }
@@ -32,7 +32,7 @@ void *BlockHeap_NewBack(H *h, int size0, int unit, const char *file, int line)
             int off = (((int)b + unit + 87) & -unit) - (int)b - 88;
             char *p = (char *)b + off + 88;
             p[-4] = off;
-            h->f8 -= b->size;
+            h->freeSize -= b->size;
             return p;
         }
         b = b->prev;

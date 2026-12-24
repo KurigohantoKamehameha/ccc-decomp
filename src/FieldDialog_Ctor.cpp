@@ -12,14 +12,14 @@ extern "C" {
 #endif
 void * PopupDialog_Ctor(void *);
 void Task_SetPriority(void *, int);
-extern s32 g_TaskList;
+extern s32 g_RootTask;
 extern M2C_UNK FieldDialog_vtable;
 
 void *FieldDialog_Ctor(void *arg0) {
-    List_Init(arg0, 0);
+    Task_Ctor(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &FieldDialog_vtable;
     PopupDialog_Ctor(((void *)((s8 *)arg0 + 0x50)));
-    List_PushBack(g_TaskList, (int)(arg0));
+    Task_AddChild(g_RootTask, (int)(arg0));
     Task_SetPriority(arg0, 4);
     return arg0;
 }

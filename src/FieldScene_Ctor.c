@@ -5,7 +5,7 @@ extern void *FieldScene_vtable[];
 FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
 {
     int i;
-    List_Init(o, 0);
+    Task_Ctor(o, 0);
     o->vtable = FieldScene_vtable;
     o->flags = 0;
     o->state = 0;

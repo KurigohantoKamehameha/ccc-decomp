@@ -4,7 +4,7 @@
 #include "game/staff_roll.h"
 
 extern int StaffRoll_LoadPack_method;
-extern int g_TaskList;
+extern int g_RootTask;
 extern int StaffRoll_vtable;
 void Task_SetPriority(int param_1,int param_2);
 unsigned int * StaffRollState_Ctor(unsigned int *param_1);
@@ -15,7 +15,7 @@ int StaffRoll_Ctor(StaffRoll *roll)
   int iVar1;
   unsigned int uVar2;
 
-  List_Init(roll,0);
+  Task_Ctor(roll,0);
   roll->vtable = &StaffRoll_vtable;
   Layout_Init((Layout *)((char *)&roll->layout));
   Layout_Init((Layout *)((char *)&roll->layoutB0));
@@ -30,7 +30,7 @@ int StaffRoll_Ctor(StaffRoll *roll)
     uVar2 = uVar2 + 1;
     iVar1 = iVar1 + 4;
   } while (uVar2 < 7);
-  List_PushBack(g_TaskList,roll);
+  Task_AddChild(g_RootTask,roll);
   Task_SetPriority(roll,2);
   StaffRoll_SetState( (char *)&roll->state,&StaffRoll_LoadPack_method,0);
   return roll;

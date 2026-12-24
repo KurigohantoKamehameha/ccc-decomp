@@ -39,7 +39,7 @@ void StatusMenu_Dtor(int param_1,unsigned int param_2)
       __vec_delete(param_1 + 0xb0,2,0x50,Surface_Dtor,0,0);
     }
     Layout_Delete((Layout *)(param_1 + 0x50),2);
-    List_Release(param_1,0);
+    Task_Dtor(param_1,0);
     if ((param_2 & 1) != 0) {
       Mem_Free(param_1);
     }

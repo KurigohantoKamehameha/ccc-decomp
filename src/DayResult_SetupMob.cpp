@@ -6,13 +6,13 @@ struct Sel {
     ~Sel();
 };
 extern "C" {
-    extern int g_TaskList;
+    extern int g_RootTask;
     extern const char D_089BC5E4[1], D_089BC608[1], D_089BC614[1], D_089BC61C[1], D_089BC624[1], D_089BC62C[1], D_089BC634[1], D_089BC63C[1], D_089BC644[1];
     extern const char *D_08A294BC[2];
     void FileBuf_Load(void *, const char *);
     void *LayoutRes_Get(int, int);
     Mob *Mob_CreateOrFail(int, void *, int, int, int);
-    void List_PushBack(int, void *);
+    void Task_AddChild(int, void *);
     void Task_SetPriority(void *, int);
     int Mob_FindPart(void *, const char *);
     void Mob_SetPartFrame(void *, int, int);
@@ -32,7 +32,7 @@ extern "C" void DayResult_SetupMob(DayResult *o)
     FileBuf_Load(&o->file, D_089BC5E4);
     o->mob = (void *)(Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0));
     ((Mob *)((Mob *)o->mob)->packs)->flags = 0x17;
-    List_PushBack(g_TaskList, o);
+    Task_AddChild(g_RootTask, o);
     Task_SetPriority(o, 7);
     p = Mob_FindPart(((Mob *)o->mob)->layout, D_089BC608);
     if (p != -1) {

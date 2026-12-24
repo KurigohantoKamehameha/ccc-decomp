@@ -4,7 +4,7 @@ extern "C" {
 struct Mob { int flags; int layout; char p[0x14]; int *packs; };
 
 extern const char D_089BBA8C[1], D_089BBA94[1], D_089BBA9C[1], D_089BBAA8[1], D_089BBAB0[1], D_089BBABC[1], D_089BBAC8[1], D_089BBAD4[1], D_089BBAE0[1];
-extern void *g_TaskList;
+extern void *g_RootTask;
 void *LayoutRes_Get(int, int);
 Mob *Mob_CreateOrFail(int, void *, int, int, int);
 void LayoutMob_SetLayer(Mob *, int);
@@ -12,7 +12,7 @@ int Mob_FindPart(int, const char *);
 void Mob_SetPartFrame(int, int, int);
 void Mob_SetPartImage(int, int, int, int);
 void LayoutMob_ShowPartNamed(Mob *, const char *, int);
-void List_PushBack(void *, DungeonMenu *);
+void Task_AddChild(void *, DungeonMenu *);
 void Task_SetPriority(DungeonMenu *, int);
 void Task_SetEnabled(DungeonMenu *, int);
 void DungeonMenu_SetupMob(DungeonMenu *s)
@@ -32,7 +32,7 @@ void DungeonMenu_SetupMob(DungeonMenu *s)
     LayoutMob_ShowPartNamed(((Mob *)s->mob), D_089BBAE0, 0);
     LayoutMob_ShowPartNamed(((Mob *)s->mob), D_089BBA8C, 0);
     LayoutMob_ShowPartNamed(((Mob *)s->mob), D_089BBAD4, 0);
-    List_PushBack(g_TaskList, s);
+    Task_AddChild(g_RootTask, s);
     Task_SetPriority(s, 7);
     Task_SetEnabled(s, 0);
 }
