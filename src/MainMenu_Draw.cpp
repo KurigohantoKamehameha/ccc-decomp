@@ -12,7 +12,7 @@ struct Info;
 struct Stat { char p[0x48]; int maxHp, maxMp, hp, mp; };
 struct Para { char p[0x12]; short maxMp, mp; };
 struct Chara { char p[0x14]; int money; char q[0xC50]; Para master; char r[0x1D4]; Stat servant; };
-struct Save { char p[0x24]; int servantId; char q[0x34]; Chara f5C; };
+struct Save { char p[0x24]; int servantId; char q[0x34]; Chara player; };
 extern "C" {
 R SgList_GetCurrent(void); void SgEntry_Dtor(Info *, int);
 extern Save g_Save;
@@ -148,7 +148,7 @@ extern "C" void MainMenu_Draw(S *menu)
         }
         {
             Color c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0100Part);
-            int val = g_Save.f5C.money;
+            int val = g_Save.player.money;
             int n = Number_CountDigits(val);
             Pos size(19.0f, 19.0f);
             Pos p(0.0f, 0.0f);
@@ -169,7 +169,7 @@ extern "C" void MainMenu_Draw(S *menu)
                 id = 5;
             Layout_DrawText(l2, &p, &size, Chunk_Find(menu->chunk, id), c.word, 0, 3);
         }
-        Chara *ch = &g_Save.f5C;
+        Chara *ch = &g_Save.player;
         Stat *stat = &ch->servant;
         Para *para = &ch->master;
         {

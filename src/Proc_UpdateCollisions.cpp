@@ -3,7 +3,7 @@
 #include "game/save.h"
 #include "game/game_camera.h"
 extern "C" GameCamera *g_Camera;
-struct Eff { int f0; };
+struct Eff { int flags; };
 struct Node { Actor *a; Node *next; };
 struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 extern "C" {
@@ -101,7 +101,7 @@ extern "C" void Proc_UpdateCollisions(void)
             if (!((Eff *)a->effect)) continue;
             bool draw = false;
             if (a->kind == 0) draw = true;
-            else if ((g_FrameIndex + a->kind) % 10 == 0 || !(((Eff *)a->effect)->f0 & 1)) draw = true;
+            else if ((g_FrameIndex + a->kind) % 10 == 0 || !(((Eff *)a->effect)->flags & 1)) draw = true;
             else if ((a->moveFlags & 3) || (a->flags & 8) || a->action) draw = true;
             if (!draw && !(a->flags & 0x1000000)) continue;
             float al = a->resource.alpha / 255.0f;

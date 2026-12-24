@@ -1,7 +1,7 @@
 #include "game/actor.h"
 #include "game/bpt.h"
 #include "game/save.h"
-struct Image { int f0, f4, f8, fC, f10; };
+struct Image { int flags, width, height, halfWidth, halfHeight; };
 
 
 extern "C" {
@@ -20,19 +20,19 @@ extern "C" void Bpt_Draw(Bpt *bpt)
     Actor *a = Actor_FindById(g_Save.playerId);
     if (a && a->action == 0x18) return;
 
-    int w = TexBank_GetImage(0x1210000)->f4 - 5;
-    w += TexBank_GetImage(0x1210001)->f4 * bpt->tileCount;
+    int w = TexBank_GetImage(0x1210000)->width - 5;
+    w += TexBank_GetImage(0x1210001)->width * bpt->tileCount;
     Image *c = TexBank_GetImage(0x1210002);
-    w += c->f4; w -= 5; w /= 2;
-    float x = (float)(c->fC - w + 240);
-    float y = (float)(c->f10 + 192);
+    w += c->width; w -= 5; w /= 2;
+    float x = (float)(c->halfWidth - w + 240);
+    float y = (float)(c->halfHeight + 192);
     Image *p = TexBank_GetImage(0x1210000);
     Draw(bpt, 0x1210000, x, y);
-    int off = (int)((float)p->f4 * 0.75f - 2.0f);
+    int off = (int)((float)p->width * 0.75f - 2.0f);
     im = TexBank_GetImage(0x1210001);
-    for (int i = 0; i < bpt->tileCount; i++) { Draw(bpt, 0x1210001, x + (float)off, y); off += im->f4; }
+    for (int i = 0; i < bpt->tileCount; i++) { Draw(bpt, 0x1210001, x + (float)off, y); off += im->width; }
     Image *r = TexBank_GetImage(0x1210002);
-    Draw(bpt, 0x1210002, (float)(off - w + r->fC + 240), (float)(r->f10 + 192));
+    Draw(bpt, 0x1210002, (float)(off - w + r->halfWidth + 240), (float)(r->halfHeight + 192));
     Text_Draw(x + 20.0f, y + 5.0f, -1, -1, ((const char *)bpt->text), 0, (bpt->alpha << 24) | 0xD9FDFF, 1.0f, 1.0f, 0, 0x200000, 0, 0, 0, 0);
     switch (bpt->icon) {
     case 0: tex = 0x1210003; break;

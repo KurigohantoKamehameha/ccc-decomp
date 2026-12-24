@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 struct B { char pad[0x44]; virtual ~B(); };
-struct C : B { int f48; int f4C; struct E { int pad[2]; int f50; int r[9]; } e[5]; };
+struct C : B { int mob; int loadMob; struct E { int pad[2]; int f50; int r[9]; } e[5]; };
 extern "C" char g_CommonModelB[1], g_CommonModelA[1];
 extern "C" C *g_GameOverScreen;
 extern "C" void ResTable_Remove(int);
@@ -15,8 +15,8 @@ extern "C" void GameOver_Unload(void)
         LayoutRes_Unload(0x3E);
         TexBank_Free(0x114);
         ResTable_Remove(0x1A);
-        Mob_Delete(g_GameOverScreen->f48);
-        Mob_Delete(g_GameOverScreen->f4C);
+        Mob_Delete(g_GameOverScreen->mob);
+        Mob_Delete(g_GameOverScreen->loadMob);
         delete g_GameOverScreen;
         g_GameOverScreen = 0;
         GameUi_SetNamePlateLayer(-1);

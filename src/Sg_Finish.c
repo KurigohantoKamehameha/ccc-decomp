@@ -7,7 +7,7 @@ void Sg_Finish(struct Sg *sg)
 {
     struct P p;
     p.a[0] = sg->params.entry;
-    p.a[1] = sg->params.f4;
+    p.a[1] = sg->params.menuRow;
     p.a[2] = sg->params.voiceRow;
     p.a[3] = sg->params.scroll;
     p.a[4] = sg->params.textPage;

@@ -1789,7 +1789,7 @@
 0888AEC0	MainMenu_CountRoundTriggers	ui/mainmenu
 0888B0C8	MainMenu_CountItem	ui/mainmenu
 0888B188	MainMenu_DrawTextAtPart	ui/mainmenu
-0888B2F0	MainMenu_ResetState	ui/mainmenu
+0888B2F0	MainMenu_ResetSelection	ui/mainmenu
 0888B300	MainMenu_CloseStub	ui/mainmenu
 0888B308	MainMenu_UpdateLayout	ui/mainmenu
 0888B324	MainMenuItemPage_Ctor	ui/mainmenu

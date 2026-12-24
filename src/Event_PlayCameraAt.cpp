@@ -19,7 +19,7 @@ extern "C" void Event_PlayCameraAt(Event *o, int idx, Vec3W *pos, float yaw)
         c->camAnim = target;
         c->camAnimTime = 0.0f;
         c->camAnimPaused = 0;
-        c->f561 = flag;
+        c->camAnimLoop = flag;
         c->moveTarget = *pos;
         c->moveYaw = yaw;
         c->moveScale = 1.0f;

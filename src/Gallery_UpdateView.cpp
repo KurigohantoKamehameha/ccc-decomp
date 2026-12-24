@@ -3,7 +3,7 @@
 struct PMF { int off; void *fn; };
 struct Info { int a, b, c, d, e, f, g; bool h, i; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), i(o.i) {}
     int Index() const { return a * 2 + b; } };
-struct Ent { int flag; int f4; int tex; const char *path; unsigned char kind; };
+struct Ent { int flag; int image; int tex; const char *path; unsigned char kind; };
 struct Rec { int f0, f4; Ent *list; int count; };
 struct Tex { int id[4]; unsigned char kind[4]; int n, cur; bool f1C; void Next() { int k = n; if (++cur >= k) cur = 0; f1C = false; } };
 struct Surface { char p[0x2C]; int image, f30, flags; char q[0x18]; };

@@ -1,10 +1,10 @@
-typedef struct { int cmd[6], lastCmds[6]; unsigned char used[6], hiddenRolls[6], paralyzed[6], freeCmds[6]; int pickedCmd, cmdCount, mpUsed, supportCmd, supportCmdAction, supportRate, commands[6], rates[6], f90, f94, f98, f9C, fA0, fA4, fA8, fAC, weight, priority, houguCount, action; unsigned char acting, skillUsed[6], prevSkillUsed[9]; int chainCount, chainPos, extraAttackCount, results[6], startHp, supportAction, supportKind, supportCategory, supportItem, supportSkill; } Side;
+typedef struct { int cmd[6], lastCmds[6]; unsigned char used[6], hiddenRolls[6], paralyzed[6], freeCmds[6]; int pickedCmd, cmdCount, mpUsed, supportCmd, supportCmdAction, supportRate, commands[6], rates[6], condA, condB, condC, condD, condE, condF, condG, condH, weight, priority, houguCount, action; unsigned char acting, skillUsed[6], prevSkillUsed[9]; int chainCount, chainPos, extraAttackCount, results[6], startHp, supportAction, supportKind, supportCategory, supportItem, supportSkill; } Side;
 Side *BattleSide_Ctor(Side *a)
 {
     a->pickedCmd = 0;
     a->cmdCount = 0;
     a->mpUsed = 0;
-    a->f90 = a->f94 = a->f98 = a->f9C = a->fA0 = a->fA4 = a->fA8 = a->fAC = 0;
+    a->condA = a->condB = a->condC = a->condD = a->condE = a->condF = a->condG = a->condH = 0;
     a->supportCmd = 0;
     a->supportCmdAction = a->supportRate = 0;
     a->priority = 0;

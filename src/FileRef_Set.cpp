@@ -1,9 +1,9 @@
-struct S1 { int f0; int f4; };
+struct S1 { int data; int size; };
 extern "C" void FileRef_Set(S1 *p0, int p1, int p2)
 {
-    if (p0->f0 != 0) {
+    if (p0->data != 0) {
         return;
     }
-    p0->f0 = p1;
-    p0->f4 = p2;
+    p0->data = p1;
+    p0->size = p2;
 }

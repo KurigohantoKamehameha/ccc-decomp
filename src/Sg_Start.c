@@ -8,7 +8,7 @@ void Sg_Start(void)
         SgParams p;
         struct Sg *o = g_Sg;
         p.entry = o->params.entry;
-        p.f4 = o->params.f4;
+        p.menuRow = o->params.menuRow;
         p.voiceRow = o->params.voiceRow;
         p.scroll = o->params.scroll;
         p.textPage = o->params.textPage;

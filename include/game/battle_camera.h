@@ -60,9 +60,9 @@ typedef struct BattleCameraData {
     float maxDist;
     float y;
     char padC[0x4];
-    float f10;
+    float viewAngle1;
     char pad14[0x8];
-    float f1C;
+    float viewAngle2;
     char pad20[0x8];
     float angles[3];
     float roll;

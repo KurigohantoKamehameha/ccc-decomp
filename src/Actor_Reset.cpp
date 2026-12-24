@@ -50,7 +50,7 @@ void Actor_Reset(Actor *actor)
     actor->usedItemCategory = -1;
     actor->usedItemId = -1;
     actor->usedSkill = -1;
-    actor->f1B88 = 0;
+    actor->skillCost = 0;
     actor->timer = 0;
     actor->targetActor = 0;
     memset(&actor->autoWinCount, 0, 0x10);

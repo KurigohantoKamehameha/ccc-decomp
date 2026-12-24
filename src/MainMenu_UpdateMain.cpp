@@ -6,7 +6,7 @@ struct St { char p[0x10]; int phase; Pair params; bool saveFinished, f1D; };
 struct S { char p[0x120]; char l120[0x60]; char l180[0x30C]; int selection, f490, moveDir, f498; bool equipRequested; bool Is(int k) const { return selection == k; } char q[0x17]; St st; };
 extern "C" {
 void MainMenu_DisableFieldUi(void);
-void MainMenu_ResetState(void *);
+void MainMenu_ResetSelection(void *);
 void Layout_ResetParts(void *);
 void Layout_PlayMotion(void *, int, int, int);
 extern const char *g_MainMenuTriggerParts[4];
@@ -43,7 +43,7 @@ extern "C" void MainMenu_UpdateMain(S *menu)
             MainMenu_DisableFieldUi();
             Pair t = menu->st.params;
             if (t.a == -1) {
-                MainMenu_ResetState(menu->l120);
+                MainMenu_ResetSelection(menu->l120);
                 Layout_ResetParts(menu->l120);
                 Layout_PlayMotion(menu->l120, 0, 1, 0);
                 for (unsigned int i = 0; i < 4; i++)

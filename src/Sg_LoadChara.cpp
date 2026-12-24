@@ -53,7 +53,7 @@ extern "C" bool Sg_LoadChara(Sg *sg, int id)
     if (LayoutRes_Load(dat, 0x42C, 1) && ResTable_Add(mob, 0x42C) && TexBank_Load(txb, 0x265, 0) && d->lines && d->linesSize == 0x580 && d->text[0] && d->size[0] == 0x800 && d->text[1] && d->size[1] == 0x800 && d->text[2] && d->size[2] == 0x800 && d->text[3] && d->size[3] == 0x800 && LayoutRes_CenterScripts(0x42C)) {
         Vec2A pos;
         SgParams m(sg->params);
-        m.f4 = 0;
+        m.menuRow = 0;
         Sg_SetParam(((char *)&sg->state), &m);
         Layout_Setup(((char *)&sg->profileLayout), 0x42C, 0x42C, 0x265, 0, 1);
         Layout_PlayMotion(((char *)&sg->profileLayout), 0, 1, 0);

@@ -26,8 +26,8 @@ void GameCamera_StartShot(Camera *, int);
 void GameCamera_SetViewMode(Camera *, int, int);
 void GameCamera_SetBattleMode(Camera *, int);
 }
-struct Camera { char p[0x48]; int flags; char q[0x3F4]; int shotPriority; char r[0x114]; float motionTime; int motionId; bool f560, motionFlag; char t[0xE]; Vec3W f570; float f580, motionRate;
-    void Set(int id, bool a, const Vec3W &pos, float ang) { GameCamera_SetMode(this, 12, 0); motionId = id; motionTime = 0.0f; f560 = false; motionFlag = a; f570 = pos; f580 = ang; motionRate = 1.0f; flags |= 0x20; } };
+struct Camera { char p[0x48]; int flags; char q[0x3F4]; int shotPriority; char r[0x114]; float camAnimTime; int camAnim; bool camAnimPaused, camAnimLoop; char t[0xE]; Vec3W moveTarget; float moveYaw, moveScale;
+    void Set(int id, bool a, const Vec3W &pos, float ang) { GameCamera_SetMode(this, 12, 0); camAnim = id; camAnimTime = 0.0f; camAnimPaused = false; camAnimLoop = a; moveTarget = pos; moveYaw = ang; moveScale = 1.0f; flags |= 0x20; } };
 extern "C" int BattleUnit_StartShot(BattleUnitView *unit, int id, int pri, int c, int d)
 {
     BattleView *b = ((BattleView *)Battle_Get());

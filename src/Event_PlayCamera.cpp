@@ -23,7 +23,7 @@ extern "C" void Event_PlayCamera(Event *o, int idx)
         c->camAnim = target;
         c->camAnimTime = zero;
         c->camAnimPaused = 0;
-        c->f561 = flag;
+        c->camAnimLoop = flag;
         c->moveTarget = pos;
         c->moveYaw = zero;
         c->moveScale = 1.0f;

@@ -1,7 +1,7 @@
 #include "game/if_model.h"
 
 
-struct S2 { int f0; };
+struct S2 { int flags; };
 extern "C" IfModel* g_IfModel;
 extern "C" int IfModel_IsMotionDone(void)
 {
@@ -11,7 +11,7 @@ extern "C" int IfModel_IsMotionDone(void)
     if (g_IfModel->state != 0xA) {
         return 0;
     }
-    if ((((S2 *)g_IfModel->mob)->f0 & 2) == 0) {
+    if ((((S2 *)g_IfModel->mob)->flags & 2) == 0) {
         return 0;
     }
     return 1;

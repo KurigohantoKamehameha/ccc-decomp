@@ -3590,7 +3590,7 @@ src/MainMenu_PollPacks.cpp	0888CF8C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenu_Release.c	0888A518	SNC 1.2.7503.0	-O2
 src/MainMenu_RequestEquip.cpp	08889F3C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenu_ResetAndReleaseEquip.c	08889CB4	SNC 1.2.7503.0	-O2
-src/MainMenu_ResetState.cpp	0888B2F0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MainMenu_ResetSelection.cpp	0888B2F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenu_SetParam.cpp	089A189C	SNC 1.2.7503.0	-O2 CPP
 src/MainMenu_SetPhase.cpp	089A1894	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenu_SetState.cpp	089A1854	SNC 1.2.7503.0	-O2 CPP

@@ -255,7 +255,7 @@ typedef struct Actor {
     int fieldEffectId;
     int fieldEffectGroup;
     int usedSkill;
-    int f1B88;
+    int skillCost;
     void *data;
     int charaId;
     short *skillTable;

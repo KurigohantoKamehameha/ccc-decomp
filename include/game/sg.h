@@ -34,7 +34,7 @@ typedef struct SgText {
 
 typedef struct SgParams {
     int entry;
-    int f4;
+    int menuRow;
     int voiceRow;
     int scroll;
     int textPage;
@@ -44,7 +44,7 @@ typedef struct SgParams {
     unsigned char f17;
 #ifdef __cplusplus
     SgParams() {}
-    SgParams(const SgParams &o) { entry = o.entry; f4 = o.f4; voiceRow = o.voiceRow; scroll = o.scroll; textPage = o.textPage; started = o.started; finished = o.finished; f16 = o.f16; f17 = o.f17; }
+    SgParams(const SgParams &o) { entry = o.entry; menuRow = o.menuRow; voiceRow = o.voiceRow; scroll = o.scroll; textPage = o.textPage; started = o.started; finished = o.finished; f16 = o.f16; f17 = o.f17; }
 #endif
 } SgParams;
 

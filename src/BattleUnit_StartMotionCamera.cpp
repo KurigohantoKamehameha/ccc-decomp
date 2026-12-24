@@ -22,7 +22,7 @@ extern "C" void BattleUnit_StartMotionCamera(BattleUnit *unit)
         c->camAnim = target;
         c->camAnimTime = zero;
         c->camAnimPaused = 0;
-        c->f561 = flag;
+        c->camAnimLoop = flag;
         c->moveTarget = (*(Vec3W *)&unit->position);
         unsigned int flags = c->flags;
         c->moveYaw = yaw;

@@ -3,7 +3,7 @@
 #include "game/save.h"
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 
-struct Cam { char p00[0x48]; int flags; char p4C[0x24]; V viewEye, viewTarget; char p90[0x290]; int mode; char p324[0xC]; V target, eye; char p350[0x34]; float smoothYaw; char p388[8]; float distance, smoothDistance, f398, f39C, goalYaw, followRate; char p3A8[0x14]; int actorKind; char p3C0[0x10]; int pathId, f3D4; const float &H() const { return f39C; } float F398() const { return f398; } };
+struct Cam { char p00[0x48]; int flags; char p4C[0x24]; V viewEye, viewTarget; char p90[0x290]; int mode; char p324[0xC]; V target, eye; char p350[0x34]; float smoothYaw; char p388[8]; float distance, smoothDistance, f398, f39C, goalYaw, followRate; char p3A8[0x14]; int actorKind; char p3C0[0x10]; int pathId, approachFrames; const float &H() const { return f39C; } float F398() const { return f398; } };
 struct Pd { char pad0[0x3C]; int pressed6; char pad40[0x4]; int pressed7; };
 struct Tm { char pad0[0xC]; float fC; };
 extern "C" { void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *); float Vfpu_Sqrtf(float);
@@ -122,9 +122,9 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
             cam->flags &= ~2;
             k = 1.0f;
         } else if (cam->flags & 0x10) {
-            cam->f3D4--;
+            cam->approachFrames--;
             k = 0.25f;
-            if (cam->f3D4 == -5)
+            if (cam->approachFrames == -5)
                 cam->flags &= ~0x10;
         }
         const V &pp = pos;

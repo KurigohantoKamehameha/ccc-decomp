@@ -9,7 +9,7 @@ inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
 inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
 inline V operator*(const V &a, float k) { V o; V r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); return o; }
-struct Cam { char p00[0x48]; int flags; char p4C[4]; char camera[0x14]; float fov; char p68[8]; V viewEye, viewTarget; char p90[0x10]; float roll; char pA4[0x27C]; int kind; char p324[0xC]; V target, eye; char p350[0x88]; int modeFrames; char p3DC[0x104]; V shakeEye, shakeTarget; char p500[0x58]; float camAnimTime; void *camAnim; unsigned char camAnimPaused, f561; char p562[0xE]; char moveTarget[0x10]; float moveYaw, moveScale;
+struct Cam { char p00[0x48]; int flags; char p4C[4]; char camera[0x14]; float fov; char p68[8]; V viewEye, viewTarget; char p90[0x10]; float roll; char pA4[0x27C]; int kind; char p324[0xC]; V target, eye; char p350[0x88]; int modeFrames; char p3DC[0x104]; V shakeEye, shakeTarget; char p500[0x58]; float camAnimTime; void *camAnim; unsigned char camAnimPaused, camAnimLoop; char p562[0xE]; char moveTarget[0x10]; float moveYaw, moveScale;
     V At() const { return target; } V Eye() const { return eye; } void PutAt(V *r) const { r->x = target.x; r->y = target.y; r->z = target.z; } void PutEye(V *r) const { r->x = eye.x; r->y = eye.y; r->z = eye.z; }
     void SetEye(V &t, const V *v) { if (v) t = *v; eye = t; } void SetAt(V &t, const V *v) { if (v) t = *v; target = t; } };
 extern "C" {
@@ -36,7 +36,7 @@ void GameCamera_Update(Cam *cam)
 
         if (cam->camAnim && !cam->camAnimPaused) {
             cam->camAnimTime += cam->moveScale;
-            CamAnim_Apply(cam->camAnim, cam->camera, &cam->camAnimTime, cam->moveTarget, cam->moveYaw, cam->f561);
+            CamAnim_Apply(cam->camAnim, cam->camera, &cam->camAnimTime, cam->moveTarget, cam->moveYaw, cam->camAnimLoop);
         }
         g_Camera->SetEye(t, &cam->viewEye);
         g_Camera->SetAt(t, &cam->viewTarget);

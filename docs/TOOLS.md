@@ -101,6 +101,7 @@ It writes one C file per function, using the prototypes of the functions already
 |---|---|
 | `rename.py LIST` | Rename symbols everywhere, from lines of `ADDRESS NAME`. Run `split.sh` afterwards |
 | `rename_field.py game/X.h TYPE old=new` | Rename a field in a header and in every source that uses it |
+| `rename_private.py LIST` | Rename fields of private structs, from lines of `SOURCE STRUCT f1C=name` (SOURCE may be a pattern) |
 | `name_evidence.py`, `modules.py` | Collect evidence for names |
 | `adopt_types.py`, `adopt_vectors.py`, `adopt_battle.py`, `adopt_layout.py` | Move private structs onto the shared headers |
 | `adopt_class.py game/X.h TYPE --prefix Module_` | Move a whole module onto one shared struct (members, casts, methods in `...View` structs) |

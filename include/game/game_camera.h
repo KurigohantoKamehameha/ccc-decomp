@@ -33,7 +33,7 @@ typedef struct GameCamera {
     int actorKind;
     Vec3W eyeOffset;
     int pathId;
-    int f3D4;
+    int approachFrames;
     int modeFrames;
     int battleMode;
     int prevBattleMode;
@@ -47,7 +47,7 @@ typedef struct GameCamera {
     Vec3W shotForward;
     int shotFrame;
     char pad414[0x2C];
-    int f440;
+    int shotPriority;
     int lastRandomShot;
     int blendShots[8];
     float blendRates[8];
@@ -89,7 +89,7 @@ typedef struct GameCamera {
     float camAnimTime;
     int camAnim;
     unsigned char camAnimPaused;
-    unsigned char f561;
+    unsigned char camAnimLoop;
     char pad562[0xE];
     Vec3W moveTarget;
     float moveYaw;
