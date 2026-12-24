@@ -17,7 +17,7 @@ void Vfpu_Mat4Identity(Mat44A *);
 void sceVfpuMatrix4RotX(Mat44A *, Mat44A *, float);
 void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
 void sceVfpuMatrix4RotZ(Mat44A *, Mat44A *, float);
-void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
+void Vfpu_Mat4TransformVec4(Vec4A *, Mat44A *, Vec4A *);
 float atanf(float);
 float tanf(float);
 void CamAnim_Apply(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, float angle);
@@ -68,7 +68,7 @@ void CamAnim_Apply(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, floa
         sceVfpuMatrix4RotZ(&m, &m, ang.z * 0.017453292f);
         float l = -Len(rel); f.x = 0.0f; f.y = 0.0f; f.z = l;
         f.w = 0.0f;
-        Vec4A *pf = &f; func_08998BD4(&r, &m, pf);
+        Vec4A *pf = &f; Vfpu_Mat4TransformVec4(&r, &m, pf);
         float x = r.x, y = r.y, z = r.z; v.x = x; v.y = y; v.z = z;
         Vec3WA *pv = &v; Vec3_RotateAxis(&q, pv, &up, angle);
         dir = q;

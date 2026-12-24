@@ -6,7 +6,7 @@ extern void Mat4_ScaleRow0(Mat4 *, Mat4 *, float);
 extern void Mat4_ScaleRow1(Mat4 *, Mat4 *, float);
 extern void Mat4_ScaleRow2(Mat4 *, Mat4 *, float);
 extern void Mat4_RotateYXZ(Mat4 *, Mat4 *, float, float, float);
-extern void func_08998CAC(Mat4 *, Mat4 *, Vec4 *);
+extern void Vfpu_Mat4Translate(Mat4 *, Mat4 *, Vec4 *);
 void Effect_UpdateMatrix(Effect *n)
 {
     Mat4 rot, scale, m, unused;
@@ -29,8 +29,8 @@ void Effect_UpdateMatrix(Effect *n)
         v.y = n->position.y;
         v.z = n->position.z;
         v.w = 0.0f;
-        func_08998CAC(&n->world, &m, &v);
-        func_08998CAC(&n->local, &scale, &v);
+        Vfpu_Mat4Translate(&n->world, &m, &v);
+        Vfpu_Mat4Translate(&n->local, &scale, &v);
     } else {
         Vfpu_Mat4Identity(&n->world);
         Vfpu_Mat4Identity(&n->local);

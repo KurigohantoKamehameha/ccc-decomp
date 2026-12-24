@@ -1,7 +1,7 @@
 #include "game/vec.h"
 #include "game/mob_layout.h"
 #include "game/render_task.h"
-extern "C" { void *memcpy(void *, const void *, unsigned); void *memset(void *, int, unsigned); void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *); void func_08998CAC(Mat4A *, Mat4A *, Vec4A *); void sceVfpuMatrix4RotX(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotZ(Mat4A *, Mat4A *, float); }
+extern "C" { void *memcpy(void *, const void *, unsigned); void *memset(void *, int, unsigned); void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *); void Vfpu_Mat4Translate(Mat4A *, Mat4A *, Vec4A *); void sceVfpuMatrix4RotX(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotZ(Mat4A *, Mat4A *, float); }
 
 
 
@@ -45,7 +45,7 @@ extern "C" void RenderTask_BuildMatrix(MobLayout *l, int i, RenderTask *it, Mat4
         Scale(&m, &m, &v);
     }
     v.x = r[0]; v.y = r[1]; v.z = r[2]; v.w = 1.0f;
-    func_08998CAC(&m, &m, &v);
+    Vfpu_Mat4Translate(&m, &m, &v);
     if (par) {
         Mat4A c;
         memcpy(&c, par, 0x40);

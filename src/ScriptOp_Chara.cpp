@@ -31,8 +31,8 @@ void Actor_SetRotY(Actor *, float);
 void Vec3_Set(V3 *, float, float, float);
 void BgField_UpdateCurrentVisibility(V3 *);
 float Actor_GetYaw(Actor *);
-float func_08988F74(float);
-float func_08988E4C(float);
+float sinf(float);
+float cosf(float);
 void Chara_FillMp(Actor *, int, int);
 Actor *Chara_GetSlot(int);
 void Actor_ShowByName(const void *, int);
@@ -458,8 +458,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 V3 *pk_pos = &pos;
                 cur->partner = act2;
                 Actor_GetPos(cur, &pos);
-                pos.x = pos.x - func_08988F74(r) * 1.5f;
-                pos.z = pos.z - func_08988E4C(r) * 1.5f;
+                pos.x = pos.x - sinf(r) * 1.5f;
+                pos.z = pos.z - cosf(r) * 1.5f;
                 Actor_SetPosVec(act2, &pos);
                 Actor_SetRotY(act2, r);
                 Actor_SyncLookAt(act2);
@@ -1746,8 +1746,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
                         V3 pos;
                         V3 *pk_pos = &pos;
                         Actor_GetPos(act, &pos);
-                        pos.x -= func_08988F74(r) * 1.5f;
-                        pos.z -= func_08988E4C(r) * 1.5f;
+                        pos.x -= sinf(r) * 1.5f;
+                        pos.z -= cosf(r) * 1.5f;
                         Actor_SetPosVec(act->partner, &pos);
                         Actor_SetRotY(act->partner, r);
                     }

@@ -114,7 +114,7 @@ struct ClipPlane {
 extern "C" char *g_Camera;
 extern "C" ClipPlane D_08ADFAD0[1];
 extern "C" float *Camera_GetView(void *);
-extern "C" Vec4 *func_08998BD4(Vec4 *, float *, Vec4 *);
+extern "C" Vec4 *Vfpu_Mat4TransformVec4(Vec4 *, float *, Vec4 *);
 extern "C" void Model_GetBoundSphere(ModelTransform *, Vec3 *, float *);
 extern "C" void sceVfpuMatrix4RotY(Mat4 *, Mat4 *, float);
 extern "C" void Mat4_InverseTransform(Mat4 *, const Mat4 *);
@@ -137,7 +137,7 @@ extern "C" int ModelClip_Draw(ModelTransform *model)
     Mat4 rotation __attribute__((aligned(16)));
     Mat4 world;
     Vec4 view;
-    func_08998BD4(&view, Camera_GetView(g_Camera + 0x50), &model->position);
+    Vfpu_Mat4TransformVec4(&view, Camera_GetView(g_Camera + 0x50), &model->position);
     if (model->skeleton->radius * model->scale - view.z < 0.0f)
         return 1;
 

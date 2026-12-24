@@ -4,7 +4,7 @@ struct __attribute__((aligned(16))) Mtx4 {
     int m[16];
 };
 void Mat4_Inverse(struct Mtx4 *, void *);
-void func_08998BD4(struct Vec4A *, struct Mtx4 *, struct Vec4A *);
+void Vfpu_Mat4TransformVec4(struct Vec4A *, struct Mtx4 *, struct Vec4A *);
 int Box_ContainsPoint(struct Vec3 *a0, struct Vec3 *a1, struct Vec3 *a2, void *a3) {
     struct Mtx4 m2;
     struct Vec3 p;
@@ -17,7 +17,7 @@ int Box_ContainsPoint(struct Vec3 *a0, struct Vec3 *a1, struct Vec3 *a2, void *a
     v.y = a0->y;
     v.z = a0->z;
     v.w = 1.0f;
-    func_08998BD4(&r, &m2, &v);
+    Vfpu_Mat4TransformVec4(&r, &m2, &v);
     if (r.w != 0.0f) {
         p.x = r.x / r.w;
         p.y = r.y / r.w;

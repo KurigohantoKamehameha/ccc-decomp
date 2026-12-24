@@ -14,7 +14,7 @@ void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
 void Vfpu_Mat4Identity(Mat44A *);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void sceVfpuMatrix4Rot(Mat44A *, const Mat44A *, const Vec4A *);
-void func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
+void Vfpu_Mat4Translate(Mat44A *, const Mat44A *, const Vec4A *);
 void Model_UpdateBoneTweens(Model *);
 }
 inline void Copy(Vec3WA &o, const Vec3Copy &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -127,7 +127,7 @@ void Model_UpdateBoneTweens(Model *o) {
             v.x = track->tw[2].current.x * 0.017453292f; v.y = track->tw[2].current.y * 0.017453292f; v.z = track->tw[2].current.z * 0.017453292f; v.w = 1.0f;
             sceVfpuMatrix4Rot(&(*(Mat44A * *)&o->boneMatrices)[bone->mtx], &(*(Mat44A * *)&o->boneMatrices)[bone->mtx], &v);
             v.x = track->tw[0].current.x; v.y = track->tw[0].current.y; v.z = track->tw[0].current.z; v.w = 1.0f;
-            func_08998CAC(&(*(Mat44A * *)&o->boneMatrices)[bone->mtx], &(*(Mat44A * *)&o->boneMatrices)[bone->mtx], &v);
+            Vfpu_Mat4Translate(&(*(Mat44A * *)&o->boneMatrices)[bone->mtx], &(*(Mat44A * *)&o->boneMatrices)[bone->mtx], &v);
             Vfpu_Mat4Mul(&(*(Mat44A * *)&o->boneMatrices)[bone->mtx], &(*(Mat44A * *)&o->boneMatrices)[bone->mtx], &(*(Mat44A * *)&o->skinMatrices)[bone->mtx]);
         }
     }

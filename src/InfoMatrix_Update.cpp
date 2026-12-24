@@ -28,11 +28,11 @@ void Layout_SetAllPartOffsets(Layout *, const Pos2 *); bool InfoMatrix_HasAnyGro
 void Layout_DrawText(Layout *, const Pos2 *, const Pos2 *, const char *, int, int, int);
 void Layout_DrawTextNamed(Layout *, const char *, const Pos2 *, const char *, const Pos2 *, int, int, int, bool);
 bool InfoMatrix_CheckRule(void *, int, int); bool Text_HasRuby(const char *); void Layout_DrawFormattedText(Layout *, const Pos2 *, const Pos2 *, const char *, int, int, int, int);
-int InfoMatrix_IsCharaKnown(S *, int); bool InfoMatrixEx_SelectAvailableGroup(void *, int, int); Pos2 func_089986A8(const Pos2 &, const Pos2 &);
+int InfoMatrix_IsCharaKnown(S *, int); bool InfoMatrixEx_SelectAvailableGroup(void *, int, int); Pos2 Vfpu_Vec2Add(const Pos2 &, const Pos2 &);
 int InfoMatrix_GetEntryState(S *, int); bool InfoMatrix_GetNameImage(S *, int, int *, int *);
 void InfoMatrix_GetTabNames(void *, int, int, const char **, bool *, const char **, bool *, const char **, bool *); void MenuIndicator_Update(void *); void InfoMatrix_Close(void);
 }
-inline Pos2 operator+(const Pos2 &a, const Pos2 &b) { return func_089986A8(a, b); }
+inline Pos2 operator+(const Pos2 &a, const Pos2 &b) { return Vfpu_Vec2Add(a, b); }
 inline Pos2 &operator+=(Pos2 &a, const Pos2 &b) { a = a + b; return a; }
 inline int Rgba(int r, int g, int b, int a) { return (a << 24) | (b << 16) | (g << 8) | r; }
 inline int CurId(S *s) { const Sel &r = s->sel; return r.id; }

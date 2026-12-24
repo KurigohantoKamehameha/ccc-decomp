@@ -6,8 +6,8 @@
 extern "C" {
 void Actor_GetPos(Actor *, Pos3W *);
 float Actor_GetYaw(Actor *);
-float func_08988F74(float);
-float func_08988E4C(float);
+float sinf(float);
+float cosf(float);
 void *BgField_GetDesign(void);
 Pos3W *DesignData_FindStartMarker(void *, int);
 void Model_GetWorldMatrixById(Model *, int, Mat4Axes *);
@@ -62,8 +62,8 @@ Pos3W *Actor_ResolvePosition(Actor *actor, int kind, Pos3W *out, float x, float 
         t.y = y;
         float ang = z * 0.017453292f;
         ang += Actor_GetYaw(actor->leader);
-        t.x = func_08988F74(ang) * dist;
-        t.z = func_08988E4C(ang) * dist;
+        t.x = sinf(ang) * dist;
+        t.z = cosf(ang) * dist;
         Actor_GetPos(actor->leader, &p);
         t += p;
         *out = t;

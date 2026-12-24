@@ -5,7 +5,7 @@ extern "C" {
 void Vfpu_Mat4Identity(Mat44A *);
 void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
 void sceGuSetMatrix(int, Mat44A *);
-void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
+void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 void sceGuEnable(int);
 void sceGuTexOffset(float, float);
 void *sceGuGetMemory(int);
@@ -13,7 +13,7 @@ void sceGuDrawArray(int, int, int, const void *, const void *);
 float Random_Float01(void);
 static inline void Set(Vec3WA *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; v->w = 0; }
 void sceGuTexWrap(int, int);
-void func_08996FA8(int);
+void sceGuColor(int);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 static inline int Ceil(float f) { if (f - (float)(int)f != 0.0f) f += 1.0f; return (int)f; }
@@ -26,7 +26,7 @@ static inline void Setup(void) {
     sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
     sceGuSetMatrix(0, &proj);
     Vfpu_Mat4Identity(&view);
-    func_089994E4(&view, &eye, &at, &up);
+    Vfpu_Mat4LookAt(&view, &eye, &at, &up);
     sceGuSetMatrix(1, &view);
     Vfpu_Mat4Identity(&world);
     sceGuSetMatrix(2, &world);
@@ -73,7 +73,7 @@ void EffectScreen_DrawDistortion(Vec3 pp, Vec3 ps, int col) {
     sceGuTexWrap(1, 1);
     sceGuEnable(4);
     sceGuEnable(9);
-    func_08996FA8(col);
+    sceGuColor(col);
     sceGuDrawArray(5, 0x183, n, 0, v);
 }
 }

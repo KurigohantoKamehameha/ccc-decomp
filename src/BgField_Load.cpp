@@ -5,7 +5,7 @@ struct Set { void **models; int grid; void *design; int flags; };
 struct Dir { int n; char e[288][0x30]; char pad[0x208]; };
 void *Mem_New(unsigned);
 void Mem_Free(void *);
-void *func_0898CFF8(void *, const void *, unsigned);
+void *memmove(void *, const void *, unsigned);
 int sprintf(char *, const char *, ...);
 void *memset(void *, int, unsigned);
 int strcmp(const char *, const char *);
@@ -53,7 +53,7 @@ template<class T> inline T *Copy(const T *first, const T *last, T *out)
 {
     if (last == first) return out;
     unsigned n = (char *)last - (char *)first;
-    return (T *)((char *)func_0898CFF8(out, first, n) + n);
+    return (T *)((char *)memmove(out, first, n) + n);
 }
 template<class T> inline T *FillN(T *p, unsigned n, const T &x)
 {

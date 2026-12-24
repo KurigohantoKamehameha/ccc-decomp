@@ -6,33 +6,33 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 int ScreenFx_DrawToBuffer();
 int ScreenFx_BlurInto();
 int ScreenFx_Smooth();
-int func_08996FA8();
+int sceGuColor();
 int sceGuBlendFunc();
-int sceGuDisable();
+int sceGuSetStatus();
 
 void ScreenFx_DrawBloom(int param_1,uint param_2,undefined4 param_3,int param_4)
 
 {
-  sceGuDisable(9,1);
-  func_08996FA8(param_2 << 0x10 | param_2 << 8 | param_2);
+  sceGuSetStatus(9,1);
+  sceGuColor(param_2 << 0x10 | param_2 << 8 | param_2);
   ScreenFx_DrawToBuffer(*(undefined4 *)(param_1 + 8),0x100,*(undefined4 *)(param_1 + 4),0x200,0,0);
-  func_08996FA8(0xffffffff);
+  sceGuColor(0xffffffff);
   ScreenFx_DrawToBuffer(*(undefined4 *)(param_1 + 0xc),0x80,*(undefined4 *)(param_1 + 8),0x100,0,0);
-  sceGuDisable(4,1);
+  sceGuSetStatus(4,1);
   sceGuBlendFunc(0,0,10,0,0);
   ScreenFx_Smooth(*(undefined4 *)(param_1 + 0xc),0x80,param_3);
-  sceGuDisable(4,0);
-  func_08996FA8(param_4 << 0x18 | 0xffffff);
+  sceGuSetStatus(4,0);
+  sceGuColor(param_4 << 0x18 | 0xffffff);
   ScreenFx_DrawToBuffer(*(undefined4 *)(param_1 + 0x10),0x80,*(undefined4 *)(param_1 + 0xc),0x80,0,0);
-  sceGuDisable(4,1);
-  sceGuDisable(2,1);
+  sceGuSetStatus(4,1);
+  sceGuSetStatus(2,1);
   sceGuBlendFunc(0,2,10,0,0xffffffff);
   ScreenFx_BlurInto(*(undefined4 *)(param_1 + 0x10),0x80,*(undefined4 *)(param_1 + 0xc),0x80,1,2);
-  sceGuDisable(2,0);
+  sceGuSetStatus(2,0);
   sceGuBlendFunc(0,2,10,0,0xffffffff);
-  func_08996FA8(0xffffffff);
+  sceGuColor(0xffffffff);
   ScreenFx_DrawToBuffer(*(undefined4 *)(param_1 + 4),0x200,*(undefined4 *)(param_1 + 0x10),0x80,0,0);
-  sceGuDisable(4,0);
-  sceGuDisable(9,0);
+  sceGuSetStatus(4,0);
+  sceGuSetStatus(9,0);
   return;
 }

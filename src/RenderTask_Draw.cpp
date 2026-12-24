@@ -19,7 +19,7 @@ extern Mat g_LayoutCameraMatrix;
 void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Mul(void *, const void *, const void *);
 TexRef *TexBank_GetImage(int);
-void func_08998BD4(Vec4A *, void *, Vec4A *);
+void Vfpu_Mat4TransformVec4(Vec4A *, void *, Vec4A *);
 void Gfx_DrawTiledImage(TexColorVertex *, int, int, int, int, int, float, float);
 void Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
 void RenderTask_Draw(MobLayout *c, Elem *e) {
@@ -39,10 +39,10 @@ void RenderTask_Draw(MobLayout *c, Elem *e) {
             TexRef *img = TexBank_GetImage(e->icon);
             if (img) {
                 int i;
-                v.x = -(float)img->halfWidth; v.y = -(float)img->halfHeight; v.z = 0.0f; v.w = 1.0f; func_08998BD4(&v, &m, &v); vt[0].x = v.x; vt[0].y = v.y; vt[0].z = v.z;
-                v.x = (float)img->halfWidth; v.y = -(float)img->halfHeight; v.z = 0.0f; v.w = 1.0f; func_08998BD4(&v, &m, &v); vt[1].x = v.x; vt[1].y = v.y; vt[1].z = v.z;
-                v.x = -(float)img->halfWidth; v.y = (float)img->halfHeight; v.z = 0.0f; v.w = 1.0f; func_08998BD4(&v, &m, &v); vt[2].x = v.x; vt[2].y = v.y; vt[2].z = v.z;
-                v.x = (float)img->halfWidth; v.y = (float)img->halfHeight; v.z = 0.0f; v.w = 1.0f; func_08998BD4(&v, &m, &v); vt[3].x = v.x; vt[3].y = v.y; vt[3].z = v.z;
+                v.x = -(float)img->halfWidth; v.y = -(float)img->halfHeight; v.z = 0.0f; v.w = 1.0f; Vfpu_Mat4TransformVec4(&v, &m, &v); vt[0].x = v.x; vt[0].y = v.y; vt[0].z = v.z;
+                v.x = (float)img->halfWidth; v.y = -(float)img->halfHeight; v.z = 0.0f; v.w = 1.0f; Vfpu_Mat4TransformVec4(&v, &m, &v); vt[1].x = v.x; vt[1].y = v.y; vt[1].z = v.z;
+                v.x = -(float)img->halfWidth; v.y = (float)img->halfHeight; v.z = 0.0f; v.w = 1.0f; Vfpu_Mat4TransformVec4(&v, &m, &v); vt[2].x = v.x; vt[2].y = v.y; vt[2].z = v.z;
+                v.x = (float)img->halfWidth; v.y = (float)img->halfHeight; v.z = 0.0f; v.w = 1.0f; Vfpu_Mat4TransformVec4(&v, &m, &v); vt[3].x = v.x; vt[3].y = v.y; vt[3].z = v.z;
                 for (i = 0; i < 4; i++) vt[i].color = e->u.color;
                 vt[0].u = 0.0f; vt[0].v = 0.0f;
                 vt[1].u = img->width; vt[1].v = 0.0f;

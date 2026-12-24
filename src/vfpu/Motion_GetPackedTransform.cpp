@@ -49,7 +49,7 @@ struct Motion {
 extern "C" double fabs(double);
 extern "C" int Motion_FindPart(Motion *, int);
 extern "C" void Quat_Slerp(Vec4 *, const Vec4 *, const Vec4 *, float);
-extern "C" void *func_08998858(void *, const void *, const void *, float);
+extern "C" void *Vfpu_Vec3Lerp(void *, const void *, const void *, float);
 extern "C" bool Motion_GetPackedTransform(Motion *, int, float, Vec3 *, Vec4 *, Vec3 *, Bone *);
 
 static inline int TruncateToInt(float value)
@@ -164,7 +164,7 @@ extern "C" bool Motion_GetPackedTransform(Motion *motion, int id, float time, Ve
                 Q3 *key = &keys[frame];
                 a.x = key[0].x * K; a.y = key[0].y * K; a.z = key[0].z * K;
                 b.x = key[1].x * K; b.y = key[1].y * K; b.z = key[1].z * K;
-                func_08998858(scale, &a, &b, time);
+                Vfpu_Vec3Lerp(scale, &a, &b, time);
             }
         } else if (track->scaleCount == 1) {
             scale->x = keys->x * K; scale->y = keys->y * K; scale->z = keys->z * K;

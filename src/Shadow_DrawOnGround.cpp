@@ -15,7 +15,7 @@ Mat4A *Camera_GetProjection(void *);
 Mat4A *Camera_GetView(void *);
 void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 void sceGuSetMatrix(int, Mat4A *);
-void func_0899728C(int, int, int, int, void *);
+void sceGuTexImage(int, int, int, int, void *);
 Sys *BgField_GetLight(void);
 void Shadow_DrawTriangle(Vec3WA *, int, unsigned int);
 }
@@ -41,7 +41,7 @@ void Shadow_DrawOnGround(Shadow *o, CollisionMesh *g, int *seen, int unused, Act
         sceGuSetMatrix(3, &m);
         Vfpu_Mat4Identity(&m);
         sceGuSetMatrix(2, &m);
-        func_0899728C(0, 0x40, 0x20, 0x40, o->texture);
+        sceGuTexImage(0, 0x40, 0x20, 0x40, o->texture);
         int px = (int)a->x;
         int pz = (int)a->z;
         gx = (int)((float)px - g->originX);

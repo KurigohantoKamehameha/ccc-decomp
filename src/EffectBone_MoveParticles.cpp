@@ -9,7 +9,7 @@ struct Yv { char pad0[0x30]; float x; float y; float z; };
 struct Xn { char pad0[0x40]; Mi matrix; char pad80[0x124]; int* model; char pad1A8[0x94]; signed_char state; signed_char flags; short node; };
 extern "C" {
 Mi EffectBone_GetTranslation(Obj *); void EffectContext_UpdateFrustum(void); void EffectContext_BeginUpdate(Obj *); Nd *EffectTrackPool_Get(short); Tg *EmitterPool_Get(short); Xn *ParticleList_First(void *); Xn *ParticleList_Next(void *);
-void func_08998B90(Mt *, Mi *); Yv *ParticlePool_GetMatrix(short); void EffectModel_SetScale(int *, float, float, float); void EffectModel_SetRotation(int *, Yv *); void EffectModel_UpdateMatrix(int *); void Emitter_BuildQuads(Tg *);
+void Vfpu_Mat4Copy(Mt *, Mi *); Yv *ParticlePool_GetMatrix(short); void EffectModel_SetScale(int *, float, float, float); void EffectModel_SetRotation(int *, Yv *); void EffectModel_UpdateMatrix(int *); void Emitter_BuildQuads(Tg *);
 int EffectBone_MoveParticles(Obj *o)
 {
     if (o) {
@@ -34,7 +34,7 @@ int EffectBone_MoveParticles(Obj *o)
                     }
                     if (x->flags & 0x40) {
                         Mt w;
-                        func_08998B90(&w, &x->matrix);
+                        Vfpu_Mat4Copy(&w, &x->matrix);
                         Yv *y = ParticlePool_GetMatrix(x->node);
                         if (y) {
                             y->x += w.x;

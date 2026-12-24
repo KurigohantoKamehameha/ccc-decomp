@@ -8,7 +8,7 @@ D *ParticlePool_GetColor(short);
 Mat4 *EffectCamera_GetView(Mat4 *);
 void Mat4_TransformPoint(Vec3 *, Vec3 *, Mat4 *);
 void Emitter_ApplyDepthFade(Emitter *, float, unsigned char *);
-Vec3 *func_08998788(Vec3 *, float, float, float);
+Vec3 *Vfpu_Vec3Set(Vec3 *, float, float, float);
 int Particle_CheckVisibleTrail(Particle *a, Emitter *e, O *o, float *out)
 {
     Mat4 m;
@@ -25,7 +25,7 @@ int Particle_CheckVisibleTrail(Particle *a, Emitter *e, O *o, float *out)
     } else if (out) {
         Vec3 t;
         float x = o->pos.x, y = o->pos.y, z = o->pos.z;
-        func_08998788(&t, x, y, z);
+        Vfpu_Vec3Set(&t, x, y, z);
         Mat4_TransformPoint(&t, &t, EffectCamera_GetView(&m));
         *out = t.z;
     }

@@ -6,22 +6,22 @@ extern "C" {
 
 typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
 
-int func_08996A84(void);
+int sceGuGetAllStatus(void);
 void Vfpu_Mat4Identity(Mat44A *);
 void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
 void sceGuSetMatrix(int, Mat44A *);
-void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
+void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 void sceGuEnable(int);
-void func_0899699C(int);
+void sceGuDisable(int);
 void sceGuTexScale(float, float);
 void sceGuTexOffset(float, float);
 void sceGuTexFunc(int, unsigned int);
 void sceGuTexFilter(int, int);
-void func_08997110(int, int, int, int);
+void sceGuTexMode(int, int, int, int);
 void sceGuScissor(int, int, int, int);
 void sceGuDepthMask(int);
 void EffectScreen_SetWorkTexture(int, int);
-float func_08988D40(float);
+float ceilf(float);
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 void sceGuDrawArrayN(int, int, int, int, const void *, const void *);
@@ -33,7 +33,7 @@ static inline void Uv(Vtx *v, float a, float b) { v->u = a; v->v = b; }
 void EffectScreen_DrawZoomBlur(ZoomBlur *s) {
     Mat44A proj, view, world;
     Vec3WA at, eye, up;
-    int st = func_08996A84();
+    int st = sceGuGetAllStatus();
     int i, j, n, cnt, step;
     float sx, sy, dx, dy;
     Set(&at, 0.0f, 0.0f, 0.0f);
@@ -43,17 +43,17 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *s) {
     sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
     sceGuSetMatrix(0, &proj);
     Vfpu_Mat4Identity(&view);
-    func_089994E4(&view, &eye, &at, &up);
+    Vfpu_Mat4LookAt(&view, &eye, &at, &up);
     sceGuSetMatrix(1, &view);
     Vfpu_Mat4Identity(&world);
     sceGuSetMatrix(2, &world);
     sceGuEnable(4);
-    func_0899699C(1);
+    sceGuDisable(1);
     sceGuTexScale(s->textureScale, s->textureScale);
     sceGuTexOffset(0.0f, 0.0f);
     sceGuTexFunc(0, 0);
     sceGuTexFilter(1, 1);
-    func_08997110(1, 0, 0, 0);
+    sceGuTexMode(1, 0, 0, 0);
     sceGuScissor(0, 0, 480, 272);
     sceGuEnable(9);
     sceGuDepthMask(1);
@@ -104,7 +104,7 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *s) {
         y1 += s->offsetY;
         float c = x1 - x0;
         Vtx *v;
-        cnt = func_08988D40(c * 0.015625f);
+        cnt = ceilf(c * 0.015625f);
         n = cnt * 4;
         if (n >= 4) {
             if (n == 4) {

@@ -15,8 +15,8 @@ Color Layout_GetPartColorNamed(Layout *, const char *);
 void Text_DrawFormattedVec(Pos2 *, Pos2 *, Pos2 *, const char *, int, Color, int, int, int);
 }
 inline void Surface::Show() { flags &= ~g_SurfaceHidden; }
-extern "C" Pos2 func_089986A8(const Pos2 &, const Pos2 &);
-inline Pos2 operator+(const Pos2 &a, const Pos2 &b) { return func_089986A8(a, b); }
+extern "C" Pos2 Vfpu_Vec2Add(const Pos2 &, const Pos2 &);
+inline Pos2 operator+(const Pos2 &a, const Pos2 &b) { return Vfpu_Vec2Add(a, b); }
 inline Pos2 &operator+=(Pos2 &a, const Pos2 &b) { a = a + b; return a; }
 extern "C" void InfoMatrix_DrawEntry(S *s, const char *text1, const char *text2, const char *part1, const char *part2, const char *part3, const Pos2 &off1, const Pos2 &off2, const Pos2 &off3, int unused, Surface *surf, bool icon, bool sel)
 {

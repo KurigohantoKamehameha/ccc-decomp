@@ -67,7 +67,7 @@ extern "C" void Vfpu_Vec3Scale(Vec3A *, const Vec3WA *, float);
 extern "C" float Camera_GetYaw(void *);
 extern "C" void Vfpu_Mat4Identity(Mat4A *);
 extern "C" void sceVfpuMatrix4RotY(Mat4A *, float, Mat4A *);
-extern "C" void func_08998BD4(Vec4A *, Mat4A *, Vec4A *);
+extern "C" void Vfpu_Mat4TransformVec4(Vec4A *, Mat4A *, Vec4A *);
 extern "C" void *BgField_GetCollisionList(void);
 extern "C" int CollisionGroup_SphereCast(void *, Vec3WA *, float, int, int, Vec3WA *, Vec3WA *, int);
 extern "C" int CollisionGroup_RayCast(void *, Vec3WA *, Vec3WA *, int, Vec3WA *, Vec3WA *, int);
@@ -82,8 +82,8 @@ extern "C" int NavGrid_GetDirection(void *, Vec3WA *, Vec3WA *);
 extern "C" void NavGrid_GetCellCenter(void *, Vec3WA *, Vec3WA *);
 extern "C" void NavGrid_DirToVec(Vec3WA *, unsigned char);
 extern "C" float Vfpu_Sqrtf(float);
-extern "C" float func_08988F74(float);
-extern "C" float func_08988E4C(float);
+extern "C" float sinf(float);
+extern "C" float cosf(float);
 extern "C" void Actor_SetPath(Act *, int *);
 extern "C" void Actor_FollowPath(Act *);
 extern "C" Act *Actor_FindByName(int *);
@@ -98,10 +98,10 @@ inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_V
 inline void NormTo(Vec3WA &o, const Vec3WA &v) { Vec3A r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void ScaleTo(Vec3WA &o, const Vec3WA &v, float f) { const Vec3WA *pv = &v; Vec3A r; Vfpu_Vec3Scale(&r, pv, f); o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void AddTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { const Vec3WA *pb = &b; Vec3A r; Vfpu_Vec3Add(&r, &a, pb); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline Vec4A Xform(Mat4A &m, const Vec3WA &v) { Vec4A o; Vec4A q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&o, &m, &q); return o; }
-inline void Proj2(Mat4A &m, const Vec3WA &v, float &x, float &z) { Vec4A o; Vec4A q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&o, &m, &q); if (o.w == 0.0f) { x = o.x; z = o.z; } else { x = o.x / o.w; z = o.z / o.w; } }
-inline void Proj3(Mat4A &m, const Vec3WA &v, float &x, float &y, float &z) { Vec4A o; Vec4A q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&o, &m, &q); if (o.w == 0.0f) { x = o.x; y = o.y; z = o.z; } else { y = o.y / o.w; x = o.x / o.w; z = o.z / o.w; } }
-inline void ProjP(Mat4A &m, const Vec3WA &v, Vec3WA &r) { Vec4A o; Vec4A q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&o, &m, &q); if (o.w != 0.0f) { r.x = o.x / o.w; r.y = o.y / o.w; r.z = o.z / o.w; } else { r.x = o.x; r.y = o.y; r.z = o.z; } }
+inline Vec4A Xform(Mat4A &m, const Vec3WA &v) { Vec4A o; Vec4A q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; Vfpu_Mat4TransformVec4(&o, &m, &q); return o; }
+inline void Proj2(Mat4A &m, const Vec3WA &v, float &x, float &z) { Vec4A o; Vec4A q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; Vfpu_Mat4TransformVec4(&o, &m, &q); if (o.w == 0.0f) { x = o.x; z = o.z; } else { x = o.x / o.w; z = o.z / o.w; } }
+inline void Proj3(Mat4A &m, const Vec3WA &v, float &x, float &y, float &z) { Vec4A o; Vec4A q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; Vfpu_Mat4TransformVec4(&o, &m, &q); if (o.w == 0.0f) { x = o.x; y = o.y; z = o.z; } else { y = o.y / o.w; x = o.x / o.w; z = o.z / o.w; } }
+inline void ProjP(Mat4A &m, const Vec3WA &v, Vec3WA &r) { Vec4A o; Vec4A q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; Vfpu_Mat4TransformVec4(&o, &m, &q); if (o.w != 0.0f) { r.x = o.x / o.w; r.y = o.y / o.w; r.z = o.z / o.w; } else { r.x = o.x; r.y = o.y; r.z = o.z; } }
 inline void ScaleP(Vec3WA &out, const Vec3WA &v, float f) { Vec3WA o; Vec3A r; Vfpu_Vec3Scale(&r, &v, f); o.x = r.x; o.y = r.y; o.z = r.z; out = o; }
 inline bool Eq(const Vec3WA &a, const Vec3WA &b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
 inline float MaxF(float a, float b) { float r = b; if (!(a < b)) r = a; return r; }
@@ -281,8 +281,8 @@ extern "C" int *ScriptOp_19(Script *s)
             float aang;
             Actor_GetPos(pl, &p);
             aang = (float)(rand() % 360) * 0.017453292f;
-            pl->tgt.x = p.x + func_08988F74(aang) * pl->range;
-            pl->tgt.z = p.z + func_08988E4C(aang) * pl->range;
+            pl->tgt.x = p.x + sinf(aang) * pl->range;
+            pl->tgt.z = p.z + cosf(aang) * pl->range;
             break;
         }
         case 5: {

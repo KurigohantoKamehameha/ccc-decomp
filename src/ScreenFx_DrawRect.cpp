@@ -2,12 +2,12 @@ extern "C" {
 struct Vtx { short u, v, x, y, z; };
 struct Rc { int x0, y0, x1, y1; };
 extern int g_GuPixelFormat;
-char *sceGeEdramGetAddr(void); void func_0899728C(int, int, int, int, void *); void sceGuDrawBufferList(int, int, int); void *sceGuGetMemory(int); void sceGuDrawArray(int, int, int, void *, void *);
+char *sceGeEdramGetAddr(void); void sceGuTexImage(int, int, int, int, void *); void sceGuDrawBufferList(int, int, int); void *sceGuGetMemory(int); void sceGuDrawArray(int, int, int, void *, void *);
 inline int Min(int a, int b) { return a > b ? b : a; }
 inline int Conv(int a, int b) { return a * b / 512; }
 void ScreenFx_DrawRect(int buf, int bw, int off, int size, Rc *dst, Rc *src)
 {
-    func_0899728C(0, size, size, size, sceGeEdramGetAddr() + off);
+    sceGuTexImage(0, size, size, size, sceGeEdramGetAddr() + off);
     sceGuDrawBufferList(g_GuPixelFormat, buf, bw);
     int step = 128;
     int sw = Conv(src->x1 - src->x0, size);

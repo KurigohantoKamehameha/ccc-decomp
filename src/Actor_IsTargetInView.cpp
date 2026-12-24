@@ -6,7 +6,7 @@ extern "C" {
 
 
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
-extern void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
+extern void Vfpu_Mat4TransformVec4(Vec4A *, Mat44A *, Vec4A *);
 extern float Vec3_PitchDiff(Vec3WA *, Vec3WA *);
 static inline void vsub(Vec3WA *dst, Vec3WA *a, Vec3WA *b, Vec3WA *t) {
     Vec3WA r;
@@ -30,7 +30,7 @@ static inline void xform(Vec3WA *v, Mat44A *m) {
     in.y = v->y;
     in.z = v->z;
     in.w = 1.0f;
-    func_08998BD4(&out, m, &in);
+    Vfpu_Mat4TransformVec4(&out, m, &in);
     if (out.w != 0.0f) {
         v->x = out.x / out.w;
         v->y = out.y / out.w;

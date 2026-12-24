@@ -4,10 +4,10 @@ struct IMat { int m[16]; } __attribute__((aligned(16)));
 struct Rows { Vec4A x, y, z, w; };
 union Mat { IMat i; Rows r; };
 struct Bone { char p00[4]; void *model, *actor; char pC[0x30]; float yOrigin, yCurrent; char p44[0x20]; int yYawDir; char p68[4]; float zOrigin, zCurrent; char p74[4]; float zGoal; char p7C[0x1B0]; int bodyTurned; char p230[8]; int flags; char p23C[0x3C]; int charaId; inline void Aim(float cur, float turn, int arg, int free); };
-extern "C" { int LookTurn_IsInRange(float *); void LookTurn_StepYaw(float *, int, int, int); int LookAt_IsMotionAllowed(Bone *); int LookAt_IsBodyAllowed(Bone *); void *Model_FindBoneIndex(void *, int); void Model_GetBoneWorldMatrix(void *, void *, Mat *); IMat Actor_GetBodyMatrix(void *); float LookAt_GetMatrixYawDeg(Bone *, Mat *); double func_08988808(double); float Angle_Diff(float, float);
-float Mat4_GetYaw(Mat *); int LookTurn_IsInRange(float *); void LookTurn_StepYaw(float *, int, int, int); float Mat4_GetPitch(Mat *); float Mat4_GetRoll(Mat *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void sceVfpuMatrix4RotZ(Mat *, Mat *, float); void func_08998C3C(Mat *, Mat *, float); void Model_SetBoneWorldMatrix(void *, void *, Mat *); void Model_RebuildBonesPruned(void *, int, const void *, int);
+extern "C" { int LookTurn_IsInRange(float *); void LookTurn_StepYaw(float *, int, int, int); int LookAt_IsMotionAllowed(Bone *); int LookAt_IsBodyAllowed(Bone *); void *Model_FindBoneIndex(void *, int); void Model_GetBoneWorldMatrix(void *, void *, Mat *); IMat Actor_GetBodyMatrix(void *); float LookAt_GetMatrixYawDeg(Bone *, Mat *); double floor(double); float Angle_Diff(float, float);
+float Mat4_GetYaw(Mat *); int LookTurn_IsInRange(float *); void LookTurn_StepYaw(float *, int, int, int); float Mat4_GetPitch(Mat *); float Mat4_GetRoll(Mat *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void sceVfpuMatrix4RotZ(Mat *, Mat *, float); void Vfpu_Mat4Scale(Mat *, Mat *, float); void Model_SetBoneWorldMatrix(void *, void *, Mat *); void Model_RebuildBonesPruned(void *, int, const void *, int);
 extern const char D_089A8568[1], D_089A8580[1]; }
-inline float Round(float v) { return func_08988808(v + 0.5f); }
+inline float Round(float v) { return floor(v + 0.5f); }
 inline float Fabs(float v) { return __builtin_allegrex_abs_s(v); }
 inline void Bone::Aim(float cur, float turn, int arg, int free) { zOrigin = cur; zGoal = turn + cur; LookTurn_StepYaw(&zOrigin, arg, LookTurn_IsInRange(&yOrigin), free); }
 extern "C" void LookAt_ApplyBody(Bone *bone)
@@ -69,7 +69,7 @@ extern "C" void LookAt_ApplyBody(Bone *bone)
         sceVfpuMatrix4RotZ(&m, &m, rz);
         sceVfpuMatrix4RotX(&m, &m, rx);
         sceVfpuMatrix4RotY(&m, &m, ry);
-        func_08998C3C(&m, &m, 0.01f);
+        Vfpu_Mat4Scale(&m, &m, 0.01f);
         m.r.w = pos;
         Model_SetBoneWorldMatrix(bone->model, node, &m);
         if (bone->charaId == 9)

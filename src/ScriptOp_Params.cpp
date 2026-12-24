@@ -36,8 +36,8 @@ extern "C" void GameCamera_StartShakeEx(GameCameraView *c, int a, int b, float f
 extern "C" void *Actor_FindByName(int *name);
 extern "C" float Actor_GetYaw(void *a);
 extern "C" void Model_GetWorldMatrixById(void *a, int b, Mtx *m);
-extern "C" float func_08988F74(float f);
-extern "C" float func_08988E4C(float f);
+extern "C" float sinf(float f);
+extern "C" float cosf(float f);
 extern "C" FieldObj *FieldObj_FindByName(int *name, int a);
 extern "C" void GameCamera_SetNear(GameCameraView *c, float f);
 extern "C" void GameCamera_SetFar(GameCameraView *c, float f);
@@ -340,9 +340,9 @@ extern "C" int *ScriptOp_Params(Script *s)
             Mtx m;
             float ang = Actor_GetYaw(act);
             Model_GetWorldMatrixById((char *)act + 0x3F0, 2, &m);
-            v.x = m.x + func_08988F74(ang) * ((float *)s->pc)[0];
+            v.x = m.x + sinf(ang) * ((float *)s->pc)[0];
             v.y = m.y + ((float *)s->pc)[1];
-            v.z = m.z + func_08988E4C(ang) * ((float *)s->pc)[0];
+            v.z = m.z + cosf(ang) * ((float *)s->pc)[0];
             g_Camera->eye = v;
             g_Camera->flags |= 0x20;
         }
@@ -361,9 +361,9 @@ extern "C" int *ScriptOp_Params(Script *s)
             Mtx m;
             float ang = Actor_GetYaw(act);
             Model_GetWorldMatrixById((char *)act + 0x3F0, 2, &m);
-            v.x = m.x + func_08988F74(ang) * ((float *)s->pc)[0];
+            v.x = m.x + sinf(ang) * ((float *)s->pc)[0];
             v.y = m.y + ((float *)s->pc)[1];
-            v.z = m.z + func_08988E4C(ang) * ((float *)s->pc)[0];
+            v.z = m.z + cosf(ang) * ((float *)s->pc)[0];
             g_Camera->target = v;
             g_Camera->flags |= 0x20;
         }
@@ -394,9 +394,9 @@ extern "C" int *ScriptOp_Params(Script *s)
         if (o) {
             float ang = o->rotation.y;
             Vec3WA v;
-            v.x = o->position.x + func_08988F74(ang) * ((float *)s->pc)[0];
+            v.x = o->position.x + sinf(ang) * ((float *)s->pc)[0];
             v.y = o->position.y + ((float *)s->pc)[1];
-            v.z = o->position.z + func_08988E4C(ang) * ((float *)s->pc)[0];
+            v.z = o->position.z + cosf(ang) * ((float *)s->pc)[0];
             (*(Vec3WA *)&g_Camera->moveToEye) = v;
             g_Camera->flags |= 0x20;
         }
@@ -416,9 +416,9 @@ extern "C" int *ScriptOp_Params(Script *s)
         if (o) {
             float ang = o->rotation.y;
             Vec3WA v;
-            v.x = o->position.x + func_08988F74(ang) * ((float *)s->pc)[0];
+            v.x = o->position.x + sinf(ang) * ((float *)s->pc)[0];
             v.y = o->position.y + ((float *)s->pc)[1];
-            v.z = o->position.z + func_08988E4C(ang) * ((float *)s->pc)[0];
+            v.z = o->position.z + cosf(ang) * ((float *)s->pc)[0];
             (*(Vec3WA *)&g_Camera->moveToTarget) = v;
             g_Camera->flags |= 0x20;
         }

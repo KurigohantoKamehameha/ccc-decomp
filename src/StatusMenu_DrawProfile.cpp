@@ -13,10 +13,10 @@ extern int D_08A2E260, D_08A2E268; extern float D_08A2E264, g_DefaultTextSize, g
 extern const char *g_StatusMenuProfileStBg01Part, *g_StatusMenuProfileShar32x3200Part, *g_StatusMenuFont00Part, *g_StatusMenuFont04Part, *g_StatusMenuIcon00Part, *g_StatusMenuFont01Part, *g_StatusMenuIcon01Part, *g_StatusMenuFont02Part, *D_08A291A8, *g_StatusMenuSharNo0101Part, *g_StatusMenuSharNo0102Part, *g_StatusMenuSharNo0005Part, *g_StatusMenuProfileSharNo0004Part, *g_StatusMenuProfileStBg01Part2, *g_EquipSlotEmptyText;
 int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, Pos2W *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int); void Layout_DrawTextNamed(void *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, int); int Text_MeasureExpanded(const char *, int);
 EquipParam *Equip_GetSlot0(void); EquipParam *Equip_GetSlot1(void); int Number_CountDigits(int); void Number_Draw(Pos2W *, int, int, int, int, int, int); void Number_DrawEx(int *, Pos2W *, Pos2W *, int, int, int, int, int, int, bool, int);
-int ServantSkill_Count(int, int); int ServantSkill_GetNth(int, int); int ChaData_Text0(int); const char *ChaData_Text2(int); const char *ChaData_Text3(int); int SkillData_Get04(int); int SkillData_Get08(int); int Skill_GetIcon(int); int Flag_Get(int); void Surface_SetResource(Surf *, int); Pos2W func_089986A8(const Pos2W *, const Pos2W *);
+int ServantSkill_Count(int, int); int ServantSkill_GetNth(int, int); int ChaData_Text0(int); const char *ChaData_Text2(int); const char *ChaData_Text3(int); int SkillData_Get04(int); int SkillData_Get08(int); int Skill_GetIcon(int); int Flag_Get(int); void Surface_SetResource(Surf *, int); Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);
 }
 inline Pos2W DigitSize() { Pos2W r(g_SmallDigitWidth, D_089B85DC); return r; }
-inline Pos2W Add(const Pos2W &a, const Pos2W &b) { return func_089986A8(&a, &b); }
+inline Pos2W Add(const Pos2W &a, const Pos2W &b) { return Vfpu_Vec2Add(&a, &b); }
 inline Pos2W &operator+=(Pos2W &a, const Pos2W &b) { a = Add(a, b); return a; }
 inline int Shade(Color &c) { return c.rgba[1] << 8 | c.rgba[0] | c.rgba[2] << 16 | (c.rgba[3] < 0x96 ? c.rgba[3] << 24 : 0x96000000); }
 inline int Alpha(int k) { return (k >> 24) & 0xFF; }

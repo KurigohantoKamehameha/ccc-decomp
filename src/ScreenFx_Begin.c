@@ -3,10 +3,10 @@
 struct Vtx { unsigned short x, y, z; };
 extern int g_FrameIndex;
 extern int g_GuPixelFormat;
-void *func_08996A84(void);
+void *sceGuGetAllStatus(void);
 void sceGuTexFilter(int, int);
 void sceGuTexFunc(int, int);
-void func_08997110(int, int, int, int);
+void sceGuTexMode(int, int, int, int);
 void sceGuTexWrap(int, int);
 void sceGuDrawBufferList(int, void *, int);
 void sceGuSetAllStatus(int);
@@ -16,12 +16,12 @@ void sceGuDrawArray(int, int, int, void *, void *);
 void ScreenFx_Begin(struct ScreenBuffers *s) {
     int f = (g_FrameIndex & 1) ? 1 : 0;
     struct Vtx *v;
-    s->allStatus = func_08996A84();
+    s->allStatus = sceGuGetAllStatus();
     s->shownOffset = f ? 0 : 0x44000;
     s->frame = f ? 0x44000 : 0;
     sceGuTexFilter(1, 1);
     sceGuTexFunc(0, 0);
-    func_08997110(g_GuPixelFormat, 0, 0, 0);
+    sceGuTexMode(g_GuPixelFormat, 0, 0, 0);
     sceGuTexWrap(1, 1);
     sceGuDrawBufferList(g_GuPixelFormat, s->work2, 0x100);
     sceGuSetAllStatus(0x40000);

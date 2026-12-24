@@ -16,12 +16,12 @@ Mat44A *EffectCamera_GetProjection(Mat44A *);
 void Mat4_TransformPoint(Vec3 *, Vec3 *, Mat44A *);
 Node *ParticlePool_GetMatrix(short);
 float Math_DegToRad(float);
-float func_08999470(float);
-float func_08999448(float);
+float Vfpu_Sinf(float);
+float Vfpu_Cosf(float);
 int ColorKeys_GetBlend(int);
 void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
 void sceGuSetMatrix(int, Mat44A *);
-void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
+void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 void sceGuEnable(int);
 void sceGuTexOffset(float, float);
 void sceGuTexWrap(int, int);
@@ -88,8 +88,8 @@ void Particle_DrawBurst(Particle *e, Emitter *o) {
             q->x = scr.x; q->y = scr.y; q->z = 0.0f;
             q->u = q->x * iu;
             q->v = q->y * iv;
-            q->u += func_08999470(Math_DegToRad(a)) * rx * b;
-            q->v += func_08999448(Math_DegToRad(a)) * ry * d;
+            q->u += Vfpu_Sinf(Math_DegToRad(a)) * rx * b;
+            q->v += Vfpu_Cosf(Math_DegToRad(a)) * ry * d;
             cc = c[1] << 8 | c[0]; cc |= c[3] << 24; cc |= c[2] << 16; q->color = cc;
             q->u *= 0.9375f;
             q->v *= 0.53125f;
@@ -98,7 +98,7 @@ void Particle_DrawBurst(Particle *e, Emitter *o) {
             q->u = v[1].u; q->v = v[1].v;
             q->color = v[1].color;
         } else {
-            float s, k; s = func_08999470(Math_DegToRad(ang)); k = func_08999448(Math_DegToRad(ang)); ang += 45.0f; Pos(q, scr.x + s * iw, scr.y + k * ih, 0.0f); q->u = q->x * iu; q->v = q->y * iv;
+            float s, k; s = Vfpu_Sinf(Math_DegToRad(ang)); k = Vfpu_Cosf(Math_DegToRad(ang)); ang += 45.0f; Pos(q, scr.x + s * iw, scr.y + k * ih, 0.0f); q->u = q->x * iu; q->v = q->y * iv;
             q->color = c[2] << 16 | c[1] << 8 | c[0];
             q->u *= 0.9375f;
             q->v *= 0.53125f;
@@ -111,7 +111,7 @@ void Particle_DrawBurst(Particle *e, Emitter *o) {
     sceVfpuOrthoMatrix(&m2, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
     sceGuSetMatrix(0, &m2);
     Vfpu_Mat4Identity(&m1);
-    func_089994E4(&m1, &eye, &at, &up);
+    Vfpu_Mat4LookAt(&m1, &eye, &at, &up);
     sceGuSetMatrix(1, &m1);
     Vfpu_Mat4Identity(&world);
     sceGuSetMatrix(2, &world);

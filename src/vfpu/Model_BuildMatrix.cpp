@@ -33,7 +33,7 @@ struct ModelTransform {
     unsigned materialBytes;
 };
 
-extern "C" void *func_08998C3C(void *, void *, float);
+extern "C" void *Vfpu_Mat4Scale(void *, void *, float);
 extern "C" void sceVfpuMatrix4Rot(Mat4 *, Mat4 *, Vec4 *);
 
 static inline void TranslateMatrix(Mat4 *out, Mat4 *matrix, Vec4 *position)
@@ -58,7 +58,7 @@ extern "C" void Model_BuildMatrix(ModelTransform *model)
 {
     Mat4 transform;
     Vfpu_Mat4Identity(&transform);
-    func_08998C3C(&transform, &transform, model->scale);
+    Vfpu_Mat4Scale(&transform, &transform, model->scale);
     sceVfpuMatrix4Rot(&transform, &transform, &model->rotation);
     TranslateMatrix(&model->world, &transform, &model->position);
 }

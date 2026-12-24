@@ -12,7 +12,7 @@ EffectTrack *EffectTrackPool_Get(int);
 Emitter *EmitterPool_Get(int);
 Particle *ParticleList_First(void *);
 Particle *ParticleList_Next(void *);
-void func_08998B90(Mat44A *, const Mat44A *);
+void Vfpu_Mat4Copy(Mat44A *, const Mat44A *);
 Mat44A *ParticlePool_GetMatrix(int);
 void EffectModel_SetScale(void *, float, float, float);
 void EffectModel_SetRotation(void *, Mat44A *);
@@ -37,7 +37,7 @@ int FieldEffect_MoveParticles(Mdl *mdl) {
                     q->flags |= 0x40;
                     q->attachMatrix = a;
                 }
-                func_08998B90(&b, &q->attachMatrix);
+                Vfpu_Mat4Copy(&b, &q->attachMatrix);
                 Mat44A *n = ParticlePool_GetMatrix(q->node);
                 if (n && (q->flags & 0x40)) {
                     n->m[3][0] = n->m[3][0] - mdl->x + b.m[3][0];

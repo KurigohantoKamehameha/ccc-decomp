@@ -13,7 +13,7 @@ typedef struct {
     short id;
 } Part;
 
-extern void func_08999998(void *, Vec4A *, float);
+extern void Vfpu_QuatFromAxisAngle(void *, Vec4A *, float);
 
 void CharaRotationList_UpdatePart(RotationList *list, int index, Part *part, int flags, void *output)
 {
@@ -31,7 +31,7 @@ void CharaRotationList_UpdatePart(RotationList *list, int index, Part *part, int
             axis.x = entry->x;
             axis.y = entry->y;
             axis.z = entry->z;
-            func_08999998(output, &axis, list->entries[i].angle);
+            Vfpu_QuatFromAxisAngle(output, &axis, list->entries[i].angle);
         }
     }
 }

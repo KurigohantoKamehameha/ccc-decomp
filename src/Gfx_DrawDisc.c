@@ -1,9 +1,9 @@
 #include "game/vec.h"
 #include "game/gfx_vertex.h"
 void *sceGuGetMemory(int);
-float func_08988E4C(float);
-float func_08988F74(float);
-void func_08998BD4(struct Vec4A *, void *, struct Vec4A *);
+float cosf(float);
+float sinf(float);
+void Vfpu_Mat4TransformVec4(struct Vec4A *, void *, struct Vec4A *);
 void sceGuDrawArray(int, int, int, void *, void *);
 void Gfx_DrawDisc(void *a0, struct Vec3 *a1, int segs, unsigned int centerCol, unsigned int edgeCol, float radius) {
     float theta = 0.0f;
@@ -20,12 +20,12 @@ void Gfx_DrawDisc(void *a0, struct Vec3 *a1, int segs, unsigned int centerCol, u
     for (i = segs + 1; i > 0; i--) {
         struct Vec4A pt;
         float rad = theta * 0.017453292f;
-        pt.x = func_08988E4C(rad) * radius;
+        pt.x = cosf(rad) * radius;
         pt.y = 0.0f;
-        pt.z = func_08988F74(rad) * radius;
+        pt.z = sinf(rad) * radius;
         pt.w = 1.0f;
         if (a0) {
-            func_08998BD4(&pt, a0, &pt);
+            Vfpu_Mat4TransformVec4(&pt, a0, &pt);
         }
         v[i].x = pt.x + a1->x;
         v[i].y = pt.y + a1->y;

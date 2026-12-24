@@ -76,7 +76,7 @@ extern "C" float Vfpu_Sqrtf(float);
 extern "C" void Model_GetBoneWorldMatrix(Model *, int, Mat4A *);
 extern "C" void Model_GetBounds(Model *, Vec3 *, Vec3 *);
 extern "C" void Vfpu_Mat4Identity(Mat4A *);
-extern "C" void func_08998CAC(Mat4A *, Mat4A *, Vec4A *);
+extern "C" void Vfpu_Mat4Translate(Mat4A *, Mat4A *, Vec4A *);
 extern "C" float Box_GetDistance(Vec3WA *, Vec3 *, Vec3 *, Mat4A *);
 extern "C" void Model_UpdateAnims(Model *);
 extern "C" void Model_UpdateTweens(Model *);
@@ -94,12 +94,12 @@ extern "C" float sceVfpuScalarAtan2(float, float);
 extern "C" float Vec3_GetPitch(Vec3WA *);
 extern "C" float Angle_AbsDiffRad(float, float);
 extern "C" void sceVfpuMatrix4RotX(Mat4A *, float, Mat4A *);
-extern "C" void func_08998BD4(Vec4A *, Mat4A *, Vec4A *);
-extern "C" void func_08998A9C(Vec4A *, const Vec4A *);
-extern "C" void func_08998A2C(Vec4A *, const Vec4A *, float);
+extern "C" void Vfpu_Mat4TransformVec4(Vec4A *, Mat4A *, Vec4A *);
+extern "C" void Vfpu_Vec4Normalize3(Vec4A *, const Vec4A *);
+extern "C" void Vfpu_Vec4Scale(Vec4A *, const Vec4A *, float);
 extern "C" float Actor_GetYaw(void *);
-extern "C" float func_08988F74(float);
-extern "C" float func_08988E4C(float);
+extern "C" float sinf(float);
+extern "C" float cosf(float);
 extern "C" void *Mem_New(int);
 extern "C" void TrailTask_Ctor(void *, Vec3WA *, int, int, float);
 extern "C" void *FieldAsset_GetModel(int);
@@ -146,8 +146,8 @@ extern "C" void FieldObj_MoveByName(int *, int, VA, int);
 extern "C" void FieldObj_SetPosByName(int *, int, VA);
 extern "C" FO *FieldObj_FindById(int);
 inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline Vec4A Dir(const Vec4A &v) { Vec4A r; func_08998A9C(&r, &v); r.w = 0.0f; return r; }
-inline Vec4A Scaled(const Vec4A &v, float f) { Vec4A r; func_08998A2C(&r, &v, f); return r; }
+inline Vec4A Dir(const Vec4A &v) { Vec4A r; Vfpu_Vec4Normalize3(&r, &v); r.w = 0.0f; return r; }
+inline Vec4A Scaled(const Vec4A &v, float f) { Vec4A r; Vfpu_Vec4Scale(&r, &v, f); return r; }
 inline void SetPos(Model *r, const Vec3WA *p) { if (p) { r->position.x = p->x; r->position.y = p->y; r->position.z = p->z; } }
 inline void SetRot(Model *r, const float *v) { r->rotation.x = v[0]; r->rotation.y = v[1]; r->rotation.z = v[2]; }
 inline void SetAlpha(Model *r, float a) { r->flags |= 0x40; r->alpha = (int)(a * 255.0f); }
@@ -332,7 +332,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             tt.w = 1.0f;
             Model_GetBounds(r, &v0, &av1);
             Vfpu_Mat4Identity(&m);
-            func_08998CAC(&m, &m, &tt);
+            Vfpu_Mat4Translate(&m, &m, &tt);
             d = Box_GetDistance(&cp, &v0, &av1, &m);
         } else {
             Vec3WA st;
@@ -459,7 +459,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotX(&m, apitch, &m);
         sceVfpuMatrix4RotY(&m, yaw, &m);
-        func_08998BD4(pq, &m, pq);
+        Vfpu_Mat4TransformVec4(pq, &m, pq);
         G->rx = apitch;
         G->ry = yaw;
         q = Scaled(dir = Dir(q), *fa);
@@ -512,16 +512,16 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
                 G->tgt.y += *fb;
             } else {
                 float ang = Actor_GetYaw(G->actor);
-                G->tgt.x = G->pos.x + func_08988F74(ang) * *fa;
+                G->tgt.x = G->pos.x + sinf(ang) * *fa;
                 G->tgt.y = G->pos.y + *fb;
-                G->tgt.z = G->pos.z + func_08988E4C(ang) * *fa;
+                G->tgt.z = G->pos.z + cosf(ang) * *fa;
             }
             break;
         }
         case 2:
-            G->tgt.x = G->pos.x + func_08988F74(G->ry) * *fa;
+            G->tgt.x = G->pos.x + sinf(G->ry) * *fa;
             G->tgt.y = G->pos.y + *fb;
-            G->tgt.z = G->pos.z + func_08988E4C(G->ry) * *fa;
+            G->tgt.z = G->pos.z + cosf(G->ry) * *fa;
             break;
         case 3: {
             Actor *ac = 0;
@@ -630,7 +630,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         t.y = G->pos.y;
         t.z = G->pos.z;
         t.w = 1.0f;
-        func_08998CAC(&m, &m, &t);
+        Vfpu_Mat4Translate(&m, &m, &t);
         BgField_GetCollisionList();
         G->collisionData = FieldAsset_GetCollision(*a);
         G->collision = FieldAsset_AddCollision(G->collisionData, 0, &m);
@@ -651,8 +651,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             break;
         case 1:
         case 2:
-            G->pos.x = G->pos.x + func_08988F74(G->ry) * F(0);
-            G->pos.z = G->pos.z + func_08988E4C(G->ry) * F(0);
+            G->pos.x = G->pos.x + sinf(G->ry) * F(0);
+            G->pos.z = G->pos.z + cosf(G->ry) * F(0);
             break;
         }
         s->pc += 3;

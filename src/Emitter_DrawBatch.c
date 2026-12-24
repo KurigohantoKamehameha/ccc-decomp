@@ -15,7 +15,7 @@ extern void *sceGuGetMemory(int);
 extern void sceVfpuMemcpy(void *, const void *, int);
 extern void sceGuEnable(int);
 extern void sceGuDrawArrayN(int, int, int, int, const void *, const void *);
-extern void func_0899699C(int);
+extern void sceGuDisable(int);
 void Emitter_DrawBatch(Emitter *b, void *dst)
 {
     Mat4 m;
@@ -36,7 +36,7 @@ void Emitter_DrawBatch(Emitter *b, void *dst)
         sceVfpuMemcpy(v, b->quads, size);
         sceGuEnable(9);
         sceGuDrawArrayN(4, 0x19F, 4, n, 0, v);
-        func_0899699C(9);
+        sceGuDisable(9);
     } else {
         v = sceGuGetMemory(size);
         sceVfpuMemcpy(v, b->quads, size);

@@ -2,7 +2,7 @@
 #include "game/vec.h"
 #include "game/camera.h"
 #include "game/shadow.h"
-extern "C" { extern int g_FrameIndex; extern void *g_Camera; void sceGuStart(int, void *, int); void sceGuDrawBufferList(int, void *, int); void sceGuDepthBuffer(void *, int); void func_0899699C(int); void sceGuTexFilter(int, int); void sceGuTexFunc(int, int); void sceGuScissor(int, int, int, int); void func_08997110(int, int, int, int); void guState_08996E08(int); void sceGuDisable(int, int); void sceGuEnable(int); void func_0899728C(int, int, int, int, void *); void *sceGuGetMemory(int); void func_08996FA8(int); void sceGuDrawArray(int, int, int, void *, void *); void sceGuCopyImage(int, int, int, int, int, int, void *, int, int, int, void *); void sceGuTexSync(void); void func_08997350(void); void sceGuSetAllStatus(int); char *sceGeEdramGetAddr(void); void func_08996DD4(int); void sceGuOffset(int, int); void Gfx_ResetState(void); void GameCamera_ApplyViewport(void *, int); void sceGuBlendFunc(int, int, int, unsigned, unsigned); int func_08996A84(void); void sceGuDepthMask(int); void sceGuViewport(int, int, int, int); void func_08996744(int); void sceGuCallList(void *); }
+extern "C" { extern int g_FrameIndex; extern void *g_Camera; void sceGuStart(int, void *, int); void sceGuDrawBufferList(int, void *, int); void sceGuDepthBuffer(void *, int); void sceGuDisable(int); void sceGuTexFilter(int, int); void sceGuTexFunc(int, int); void sceGuScissor(int, int, int, int); void sceGuTexMode(int, int, int, int); void sceGuClear(int); void sceGuSetStatus(int, int); void sceGuEnable(int); void sceGuTexImage(int, int, int, int, void *); void *sceGuGetMemory(int); void sceGuColor(int); void sceGuDrawArray(int, int, int, void *, void *); void sceGuCopyImage(int, int, int, int, int, int, void *, int, int, int, void *); void sceGuTexSync(void); void sceGuTexFlush(void); void sceGuSetAllStatus(int); char *sceGeEdramGetAddr(void); void sceGuClearColor(int); void sceGuOffset(int, int); void Gfx_ResetState(void); void GameCamera_ApplyViewport(void *, int); void sceGuBlendFunc(int, int, int, unsigned, unsigned); int sceGuGetAllStatus(void); void sceGuDepthMask(int); void sceGuViewport(int, int, int, int); void sceGuCallMode(int); void sceGuCallList(void *); }
 inline char *Back(void) { int second = 0; if (g_FrameIndex & 1) second = 1; char *b = 0; if (second) b = (char *)0x44000; return b; }
 inline void Pos(TexColorVertex *v, float w, float h) { v[0].x = 0.0f; v[0].y = 0.0f; v[0].z = 0.0f; v[1].x = w; v[1].y = 0.0f; v[1].z = 0.0f; v[2].x = 0.0f; v[2].y = h; v[2].z = 0.0f; v[3].x = w; v[3].y = h; v[3].z = 0.0f; }
 inline void Uv(TexColorVertex *v, float w, float h) { v[0].u = 0.0f; v[0].v = 0.0f; v[1].u = w; v[1].v = 0.0f; v[2].u = 0.0f; v[2].v = h; v[3].u = w; v[3].v = h; }
@@ -19,7 +19,7 @@ inline void operator*=(Vec3WA &a, float k) { Vec3WA n; Vec3WA *p = &n; Mul(n, a,
 
 
 struct Mx { char p[0x30]; float x, y, z; };
-extern "C" { void Model_GetBoundSphere(void *, Vec3WA *, float *); char *BgField_GetLight(void); void Camera_SetEye(Camera *, Vec3WA *); void Camera_SetTarget(Camera *, Vec3WA *); float func_089895A4(float); void Camera_SetFov(Camera *, float); void Camera_SetNear(Camera *, float); void Camera_SetFar(Camera *, float); void Camera_ApplyViewport(Camera *); void Model_DrawMesh(void *, void *); void Shadow_RenderModelStub(Camera *); }
+extern "C" { void Model_GetBoundSphere(void *, Vec3WA *, float *); char *BgField_GetLight(void); void Camera_SetEye(Camera *, Vec3WA *); void Camera_SetTarget(Camera *, Vec3WA *); float asinf(float); void Camera_SetFov(Camera *, float); void Camera_SetNear(Camera *, float); void Camera_SetFar(Camera *, float); void Camera_ApplyViewport(Camera *); void Model_DrawMesh(void *, void *); void Shadow_RenderModelStub(Camera *); }
 extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned color)
 {
     Vec3WA t;
@@ -55,24 +55,24 @@ extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned color)
     Camera_SetTarget(&r->camera, &pos);
     float nr = len - rad;
     float fr = nr + rad * 2.0f;
-    Camera_SetFov(&r->camera, func_089895A4(rad / len) * 2.0f);
+    Camera_SetFov(&r->camera, asinf(rad / len) * 2.0f);
     Camera_SetNear(&r->camera, nr);
     Camera_SetFar(&r->camera, fr);
     Camera_ApplyViewport(&r->camera);
     sceGuViewport(0x750, 0x798, 0x80, 0x40);
-    guState_08996E08(1);
+    sceGuClear(1);
     void *mob = r->model;
     if (mob) Model_DrawMesh(mob, r->mesh);
-    func_08996744(0);
+    sceGuCallMode(0);
     sceGuCallList(r->copyList);
     sceGuEnable(4);
     sceGuDrawBufferList(1, (void *)0xD6000, 0x40);
     sceGuViewport(0x7A8, 0x7CC, 0x40, 0x20);
     sceGuScissor(0, 0, 0x40, 0x20);
-    func_0899728C(0, 0x40, 0x20, 0x40, (char *)((unsigned)ed + 0xD4000u));
+    sceGuTexImage(0, 0x40, 0x20, 0x40, (char *)((unsigned)ed + 0xD4000u));
     sceGuBlendFunc(0, 2, 3, 0, 0);
-    func_08996DD4(0);
-    guState_08996E08(1);
+    sceGuClearColor(0);
+    sceGuClear(1);
     for (int i = 0; i < 4; i++) {
         TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(0x60);
         Vec2 of[4];
@@ -90,7 +90,7 @@ extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned color)
         sceGuDrawArray(4, 0x80019F, 4, 0, v);
     }
     sceGuCopyImage(1, 0, 0, 0x40, 0x20, 0x40, (char *)((unsigned)ed + 0xD6000u), 0, 0, 0x40, r->texture);
-    func_08997350();
+    sceGuTexFlush();
     sceGuTexSync();
     sceGuDrawBufferList(1, (void *)0xCC000, 0x80);
     sceGuBlendFunc(0, 2, 3, 0, 0);

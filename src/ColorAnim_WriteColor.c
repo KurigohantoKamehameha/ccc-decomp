@@ -13,7 +13,7 @@ typedef struct {
     unsigned char hasAlpha;
 } Track;
 extern Track *ColorAnim_FindKeys(ColorAnim *, int, Key **, Key **);
-extern float func_089991EC(float);
+extern float Vfpu_Fabsf(float);
 extern void Math_Lerp(float *, float, float, float);
 void ColorAnim_WriteColor(ColorAnim *a0, int a1, unsigned int *dst, float time) {
     float rgba[4];
@@ -29,7 +29,7 @@ void ColorAnim_WriteColor(ColorAnim *a0, int a1, unsigned int *dst, float time) 
     if (!tr || !k0 || !k1) {
         return;
     }
-    t = func_089991EC((float)k1->frame * step - time - step);
+    t = Vfpu_Fabsf((float)k1->frame * step - time - step);
     if (t != 0.0f) {
         t /= step;
     }

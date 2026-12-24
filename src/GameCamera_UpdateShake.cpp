@@ -1,7 +1,7 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 #include "game/rng.h"
-extern "C" { float func_08988F74(float); float func_08988E4C(float); int rand(void); int Event_Get(void); extern int g_CameraShakeFrame; extern float g_CameraShakePhaseX, g_CameraShakePhaseY; }
+extern "C" { float sinf(float); float cosf(float); int rand(void); int Event_Get(void); extern int g_CameraShakeFrame; extern float g_CameraShakePhaseX, g_CameraShakePhaseY; }
 inline float Lerp(float a, float b, float t) { return a + (b - a) * t; }
 inline float Max(float a, float b) { if (!(a < b)) b = a; return b; }
 extern "C" void GameCamera_UpdateShake(GameCamera *camera)
@@ -42,8 +42,8 @@ extern "C" void GameCamera_UpdateShake(GameCamera *camera)
         }
     case 3:
         alt = 0;
-        ax = camera->shakeX * func_08988F74(g_CameraShakePhaseX * 0.017453292f);
-        ay = camera->shakeY * func_08988F74(g_CameraShakePhaseY * 0.017453292f);
+        ax = camera->shakeX * sinf(g_CameraShakePhaseX * 0.017453292f);
+        ay = camera->shakeY * sinf(g_CameraShakePhaseY * 0.017453292f);
         g_CameraShakePhaseX += 90.0f;
         g_CameraShakePhaseY += 90.0f;
         if (g_CameraShakeFrame < 5) {
@@ -74,8 +74,8 @@ extern "C" void GameCamera_UpdateShake(GameCamera *camera)
         Rng r;
         g_CameraShakePhaseX = r.Next() % 360;
         g_CameraShakePhaseY = r.Next() % 360;
-        ax = camera->shakeX * func_08988E4C(g_CameraShakePhaseX * 0.017453292f);
-        ay = camera->shakeY * func_08988F74(g_CameraShakePhaseY * 0.017453292f);
+        ax = camera->shakeX * cosf(g_CameraShakePhaseX * 0.017453292f);
+        ay = camera->shakeY * sinf(g_CameraShakePhaseY * 0.017453292f);
         if (++g_CameraShakeFrame >= 30 && camera->shakeForever)
             g_CameraShakeFrame = 30;
         if (ev) {

@@ -9,7 +9,7 @@ extern GameCamera *g_Camera;
 extern Save g_Save;
 extern const char D_089BBE90[1];
 Vec4A *Camera_GetView(Camera *);
-void func_08998BD4(Vec4A *, Vec4A *, Vec4A *);
+void Vfpu_Mat4TransformVec4(Vec4A *, Vec4A *, Vec4A *);
 float Camera_GetYaw(Camera *);
 void Vec3_RotateY(Vec3WA *, Vec3WA *, float);
 void Camera_Project(Camera *, Vec3WA *, Vec3WA *);
@@ -30,7 +30,7 @@ void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, 
     fore[0] = 0xFF3E008B; fore[1] = 0xFF004659; fore[2] = 0xFF3E008B;
     Vec4A *view = Camera_GetView(cam);
     in.x = pos->x; in.y = pos->y; in.z = pos->z; in.w = 1.0f;
-    func_08998BD4(&out, view, &in);
+    Vfpu_Mat4TransformVec4(&out, view, &in);
     if (out.w != 0.0f) { scr.x = out.x / out.w; scr.y = out.y / out.w; scr.z = out.z / out.w; }
     else { scr.x = out.x; scr.y = out.y; scr.z = out.z; }
     range -= scr.z;

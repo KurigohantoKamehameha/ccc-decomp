@@ -12,11 +12,11 @@ void Vfpu_Vec3Add(Vec3 *, const Vec3 *, const Vec3 *);
 void Vfpu_Vec3Sub(Vec3 *, const Vec3 *, const Vec3 *);
 void Vfpu_Vec3Normalize(Vec3 *, const Vec3 *);
 void Vfpu_Vec3Scale(Vec3 *, const Vec3 *, float);
-void func_0899879C(Vec3 *, const Vec3 *);
+void Vfpu_Vec3Copy(Vec3 *, const Vec3 *);
 float Random_FloatSigned(void);
 void Vfpu_Mat4Identity(Mat44A *);
-void func_089989F8(Vec4A *, float, float, float, float);
-void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
+void Vfpu_Vec4Set(Vec4A *, float, float, float, float);
+void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec4A *);
 int Random_Next(void);
 static inline float ScreenU(float x) { float r = 1.0f / 480.0f; r *= x; return r; }
 static inline float ScreenV(float x) { float r = 1.0f / 272.0f; r *= x; return r; }
@@ -37,7 +37,7 @@ static inline float ScreenV(float x) { float r = 1.0f / 272.0f; r *= x; return r
     g_ScreenBreak.work->quads[n].v[3].v = ScreenV(g_ScreenBreak.work->quads[n].v[3].y); \
     g_ScreenBreak.work->quads[n].v[0].color = g_ScreenBreak.work->quads[n].v[1].color = g_ScreenBreak.work->quads[n].v[2].color = g_ScreenBreak.work->quads[n].v[3].color = -1; \
     g_ScreenBreak.work->alpha[n] = g_ScreenBreak.work->red[n] = g_ScreenBreak.work->green[n] = g_ScreenBreak.work->blue[n] = 255; \
-    func_0899879C(&g_ScreenBreak.work->position[n], &pos); \
+    Vfpu_Vec3Copy(&g_ScreenBreak.work->position[n], &pos); \
     Vfpu_Vec3Sub(&g_ScreenBreak.work->velocity[n], &g_ScreenBreak.work->position[n], &center); \
     Vfpu_Vec3Normalize(&g_ScreenBreak.work->velocity[n], &g_ScreenBreak.work->velocity[n]); \
     Vfpu_Vec3Scale(&g_ScreenBreak.work->velocity[n], &g_ScreenBreak.work->velocity[n], 5.0f); \
@@ -51,8 +51,8 @@ static inline float ScreenV(float x) { float r = 1.0f / 272.0f; r *= x; return r
     g_ScreenBreak.work->scale[n].y = 1.0f; \
     g_ScreenBreak.work->scale[n].z = 1.0f; \
     Vfpu_Mat4Identity(&g_ScreenBreak.work->matrices[n]); \
-    func_089989F8(&t, pos.x, pos.y, pos.z, 0.0f); \
-    func_08998CAC(&g_ScreenBreak.work->matrices[n], &g_ScreenBreak.work->matrices[n], &t); \
+    Vfpu_Vec4Set(&t, pos.x, pos.y, pos.z, 0.0f); \
+    Vfpu_Mat4Translate(&g_ScreenBreak.work->matrices[n], &g_ScreenBreak.work->matrices[n], &t); \
     X \
 }
 void ScreenBreak_InitQuads(void)

@@ -8,17 +8,17 @@ struct Tween { int mode, time, dur, fC; Vec2WA cur, from, to, step; float afrom,
 struct ColorTween { int mode, time, dur; Color cur, from, to, step; };
 
 extern "C" {
-Vec2WA func_089986A8(const Vec2WA *, const Vec2WA *);
-Vec2WA func_089986D0(const Vec2WA *, const Vec2WA *);
-Vec2WA func_08998730(const Vec2WA *, float);
-void func_08998ACC(M2 *);
+Vec2WA Vfpu_Vec2Add(const Vec2WA *, const Vec2WA *);
+Vec2WA Vfpu_Vec2Sub(const Vec2WA *, const Vec2WA *);
+Vec2WA Vfpu_Vec2Scale(const Vec2WA *, float);
+void Vfpu_Mat2Identity(M2 *);
 void sceVfpuMatrix2RotZ(M2 *, const M2 *, float);
-void func_08998AEC(Vec2 *, const M2 *, const Vec2 *);
+void Vfpu_Mat2TransformVec2(Vec2 *, const M2 *, const Vec2 *);
 void Model_UpdateMaterialTweens(Model *);
 }
-inline Vec2WA Add(const Vec2WA &a, const Vec2WA &b) { Vec2WA r = func_089986A8(&a, &b); return r; }
-inline Vec2WA Sub(const Vec2WA &a, const Vec2WA &b) { Vec2WA r = func_089986D0(&a, &b); return r; }
-inline Vec2WA Scale(const Vec2WA &a, float k) { Vec2WA r = func_08998730(&a, k); return r; }
+inline Vec2WA Add(const Vec2WA &a, const Vec2WA &b) { Vec2WA r = Vfpu_Vec2Add(&a, &b); return r; }
+inline Vec2WA Sub(const Vec2WA &a, const Vec2WA &b) { Vec2WA r = Vfpu_Vec2Sub(&a, &b); return r; }
+inline Vec2WA Scale(const Vec2WA &a, float k) { Vec2WA r = Vfpu_Vec2Scale(&a, k); return r; }
 inline Vec2WA Div(const Vec2WA &a, float k) { Vec2WA r = Scale(a, 1.0f / k); return r; }
 inline Vec2WA &operator+=(Vec2WA &a, const Vec2WA &b) { a = Add(a, b); return a; }
 #define EACH(M) M(r) M(g) M(b) M(a)
@@ -86,11 +86,11 @@ void Model_UpdateMaterialTweens(Model *o) {
             if (active) {
                 M2 m;
                 Vec2 out, v;
-                func_08998ACC(&m);
+                Vfpu_Mat2Identity(&m);
                 sceVfpuMatrix2RotZ(&m, &m, tw->acur);
                 v.x = tw->cur.x;
                 v.y = tw->cur.y;
-                func_08998AEC(&out, &m, &v);
+                Vfpu_Mat2TransformVec2(&out, &m, &v);
                 anim->offset.x = out.x;
                 anim->offset.y = out.y;
             }

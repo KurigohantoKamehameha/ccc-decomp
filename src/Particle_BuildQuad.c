@@ -7,7 +7,7 @@ typedef struct Mesh { char pad[0xEC]; TexColorVertex *v; } Mesh;
 extern Vec4 D_08A2A3C0[4];
 void *memcpy(void *, const void *, unsigned int);
 extern Img *ParticlePool_GetMatrix(int);
-void func_08998BD4(Vec4 *, void *, Vec4 *);
+void Vfpu_Mat4TransformVec4(Vec4 *, void *, Vec4 *);
 void Particle_BuildQuad(Particle *s, Mesh *m, unsigned int idx)
 {
     Vec4 q[4];
@@ -16,7 +16,7 @@ void Particle_BuildQuad(Particle *s, Mesh *m, unsigned int idx)
     memcpy(q, D_08A2A3C0, sizeof(q));
     img = ParticlePool_GetMatrix(s->node);
     for (; i < 4; i++) {
-        func_08998BD4(&q[i], img, &q[i]);
+        Vfpu_Mat4TransformVec4(&q[i], img, &q[i]);
         m->v[idx + i].x = q[i].x;
         m->v[idx + i].y = q[i].y;
         m->v[idx + i].z = q[i].z;

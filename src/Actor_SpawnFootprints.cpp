@@ -18,7 +18,7 @@ float sceVfpuScalarAtan2(float, float);
 float Vec3_GetPitch(Vec3A *);
 void sceVfpuMatrix4RotX(Mat4Axes *, Mat4Axes *, float);
 void sceVfpuMatrix4RotY(Mat4Axes *, Mat4Axes *, float);
-void func_08998CAC(Mat4Axes *, Mat4Axes *, Vec4A *);
+void Vfpu_Mat4Translate(Mat4Axes *, Mat4Axes *, Vec4A *);
 float Actor_GetYaw(Actor *);
 void Vfpu_Mat4Mul(Mat4Axes *, Mat4Axes *, Mat4Axes *);
 void Actor_SpawnStepEffect(Actor *, Mat4Axes *);
@@ -104,7 +104,7 @@ extern "C" void Actor_SpawnFootprints(Actor *actor, int air, bool step)
                     base.y = bone.pos.y;
                     base.z = bone.pos.z;
                     base.w = 1.0f;
-                    func_08998CAC(&matrix, &matrix, &base);
+                    Vfpu_Mat4Translate(&matrix, &matrix, &base);
                     matrix.pos.y = actor->position.y + 0.01f;
                     if (!air && aligned) {
                         Vfpu_Mat4Identity(&turn);

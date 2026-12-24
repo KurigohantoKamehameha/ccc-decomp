@@ -18,7 +18,7 @@ typedef struct {
 
 extern int Sphere_Overlaps(const Vec4A *, const Vec4A *, float, float);
 extern void sceVfpuMatrix4RotY(Matrix *, const Matrix *, float);
-extern void func_08998CAC(Matrix *, const Matrix *, const Vec4A *);
+extern void Vfpu_Mat4Translate(Matrix *, const Matrix *, const Vec4A *);
 extern int Box_ContainsPoint(const Vec4A *, const Vec3A *, const Vec3A *, const Matrix *);
 
 int Shape_ContainsPoint(const Vec4A *origin, const Shape *shape, const Vec4A *point)
@@ -37,7 +37,7 @@ int Shape_ContainsPoint(const Vec4A *origin, const Shape *shape, const Vec4A *po
         position.w = 1.0f;
         minimum = shape->minimum;
         if (minimum.y == 0.0f) minimum.y = -0.1f;
-        func_08998CAC(&transform, &transform, &position);
+        Vfpu_Mat4Translate(&transform, &transform, &position);
         if (!Box_ContainsPoint(point, &minimum, &shape->maximum, &transform)) return 0;
     }
     return 1;

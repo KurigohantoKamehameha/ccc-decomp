@@ -8,7 +8,7 @@ typedef struct Src { float mtx[16]; unsigned char c[4]; } Src;
 extern unsigned int g_EffectColor;
 extern Quad0 D_08A1F7C8;
 extern Quad1 D_08A1F7F8;
-void func_08996FA8(void);
+void sceGuColor(void);
 void *memcpy(void *, const void *, unsigned int);
 void sceGuSetMatrix(int, const void *);
 void sceGuTexOffset(float, float);
@@ -16,13 +16,13 @@ void *sceGuGetMemory(int);
 void *sceVfpuMemcpy(void *, const void *, unsigned int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 void sceGuEnable(int);
-void func_0899699C(int);
+void sceGuDisable(int);
 void Particle_DrawShape(int a, int mode, int b, Src *s)
 {
     Mat4 m;
     void *p;
     g_EffectColor = (s->c[1] << 8 | s->c[0]) | (s->c[3] << 24 | s->c[2] << 16);
-    func_08996FA8();
+    sceGuColor();
     Vfpu_Mat4Identity(&m);
     sceGuSetMatrix(3, &m);
     sceGuTexOffset(0.0f, 0.0f);
@@ -43,7 +43,7 @@ void Particle_DrawShape(int a, int mode, int b, Src *s)
         sceVfpuMemcpy(p, &q, sizeof(q));
         sceGuEnable(9);
         sceGuDrawArray(4, 0x183, 4, 0, p);
-        func_0899699C(9);
+        sceGuDisable(9);
         break;
     }
     }

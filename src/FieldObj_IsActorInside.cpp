@@ -9,7 +9,7 @@ void Actor_GetPos(Actor *, Vec4A *);
 void Vfpu_Mat4Identity(Mat44A *);
 void Gfx_SetWorldMatrix(Mat44A *);
 void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
-void func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
+void Vfpu_Mat4Translate(Mat44A *, const Mat44A *, const Vec4A *);
 int Box_ContainsPoint(Vec4A *, Vec4A *, Vec4A *, Mat44A *);
 int Sphere_Overlaps(Vec4A *, Vec3 *, float, float);
 }
@@ -36,7 +36,7 @@ extern "C" int FieldObj_IsActorInside(Obj *o, Actor *actor)
             sceVfpuMatrix4RotY(&m, &m, DEG2RAD(o->yaw));
             SET_VEC(t, o->pos)
             t.w = 1.0f;
-            func_08998CAC(&m, &m, &t);
+            Vfpu_Mat4Translate(&m, &m, &t);
             SET_VEC(a, s->pts[0])
             SET_VEC(b, s->pts[1])
             if (Box_ContainsPoint(&pos, &a, &b, &m))
@@ -52,7 +52,7 @@ extern "C" int FieldObj_IsActorInside(Obj *o, Actor *actor)
             sceVfpuMatrix4RotY(&m, &m, DEG2RAD(o->yaw));
             SET_VEC(t, o->pos)
             t.w = 1.0f;
-            func_08998CAC(&m, &m, &t);
+            Vfpu_Mat4Translate(&m, &m, &t);
             TEST_EDGES(4)
             break;
         }
@@ -72,7 +72,7 @@ extern "C" int FieldObj_IsActorInside(Obj *o, Actor *actor)
             sceVfpuMatrix4RotY(&m, &m, DEG2RAD(o->yaw));
             SET_VEC(t, o->pos)
             t.w = 1.0f;
-            func_08998CAC(&m, &m, &t);
+            Vfpu_Mat4Translate(&m, &m, &t);
             TEST_EDGES(8)
             break;
         }

@@ -10,7 +10,7 @@ extern short *g_FullWidthDigits;
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 int Number_CountDigits(int);
-void func_0898CFF8(char *, const short *, unsigned int);
+void memmove(char *, const short *, unsigned int);
 const char *ChaData_Text3(int);
 const char *ChaData_Text4(int);
 void Equip_FormatEffectText(EquipParam *it, char **number, const char **a, const char **b)
@@ -26,8 +26,8 @@ void Equip_FormatEffectText(EquipParam *it, char **number, const char **a, const
             g_EquipEffectDigits[1] -= '0';
             const short *d0 = &g_FullWidthDigits[g_EquipEffectDigits[0]];
             const short *d1 = &g_FullWidthDigits[g_EquipEffectDigits[1]];
-            func_0898CFF8(g_EquipEffectWideDigits, d0, 2);
-            func_0898CFF8(g_EquipEffectWideDigits + 2, d1, 2);
+            memmove(g_EquipEffectWideDigits, d0, 2);
+            memmove(g_EquipEffectWideDigits + 2, d1, 2);
         } else {
             sprintf(g_EquipEffectDigits, s_fmt_03d, n);
             g_EquipEffectDigits[0] -= '0';
@@ -36,9 +36,9 @@ void Equip_FormatEffectText(EquipParam *it, char **number, const char **a, const
             const short *d0 = &g_FullWidthDigits[g_EquipEffectDigits[0]];
             const short *d1 = &g_FullWidthDigits[g_EquipEffectDigits[1]];
             const short *d2 = &g_FullWidthDigits[g_EquipEffectDigits[2]];
-            func_0898CFF8(g_EquipEffectWideDigits, d0, 2);
-            func_0898CFF8(g_EquipEffectWideDigits + 2, d1, 2);
-            func_0898CFF8(g_EquipEffectWideDigits + 4, d2, 2);
+            memmove(g_EquipEffectWideDigits, d0, 2);
+            memmove(g_EquipEffectWideDigits + 2, d1, 2);
+            memmove(g_EquipEffectWideDigits + 4, d2, 2);
         }
         sprintf(g_EquipEffectText, D_089BB90C, g_EquipEffectWideDigits);
         *number = g_EquipEffectText;

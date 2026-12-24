@@ -9,7 +9,7 @@ struct ColorTrack { Color cur, from, to; int flags, time, dur; };
 
 extern "C" {
 void RenderTask_Clear(RenderTask *);
-float func_08988F74(float);
+float sinf(float);
 void TextTask_Update(MobLayout *, RenderTask *);
 void RenderTask_BuildMatrix(MobLayout *, int, RenderTask *, void *);
 void MobTask_Update(MobLayout *, RenderTask *);
@@ -138,7 +138,7 @@ void RenderTask_UpdateAll(MobLayout *o) {
                 case 1:
                 case 2: {
                     float dt = (float)o->speed / 256.0f;
-                    w->current = w->amplitude * func_08988F74(w->angle * 0.017453292f);
+                    w->current = w->amplitude * sinf(w->angle * 0.017453292f);
                     w->angle += w->speed * dt;
                     w->amplitude -= dt * (w->amplitude - w->amplitude * w->damping);
                     e->flags |= 2;

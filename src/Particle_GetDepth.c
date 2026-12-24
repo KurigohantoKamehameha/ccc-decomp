@@ -2,14 +2,14 @@
 
 typedef struct Obj { char pad0[0x30]; float x; float y; float z; } Obj;
 void EffectCamera_GetView(Mat4 *m);
-void func_08998788(Vec4 *v, float x, float y, float z);
+void Vfpu_Vec3Set(Vec4 *v, float x, float y, float z);
 void Mat4_TransformPoint(Vec4 *out, Vec4 *in, Mat4 *m);
 int Particle_GetDepth(int a, int b, Obj *o, float *depth)
 {
     Vec4 v;
     Mat4 m;
     EffectCamera_GetView(&m);
-    func_08998788(&v, o->x, o->y, o->z);
+    Vfpu_Vec3Set(&v, o->x, o->y, o->z);
     Mat4_TransformPoint(&v, &v, &m);
     if (depth != 0)
         *depth = v.z;

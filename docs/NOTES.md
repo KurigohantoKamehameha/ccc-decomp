@@ -1341,6 +1341,12 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 - `game/actor_flags.h` names the Actor flag bits whose meaning is clear from the code that sets and tests them. Bits still written as
   numbers (in `options` above all) are not understood well enough yet; add a name there once a use proves it.
 
+## Names of the maths, GU and libc helpers (2026-12-24)
+- 66 library functions that game code calls got names from their own code: the VFPU instructions (`vdot`, `vcrsp`, `vsin`), the GE command
+  numbers, or the newlib source. The project's own VFPU helpers are `Vfpu_<type><operation>`; `Vfpu_Sinf` is the VFPU sine and `sinf` the
+  newlib one, and the game uses both.
+- `sceGuDisable` was on the wrong function: 089969F8 takes (state, status) and is `sceGuSetStatus`; `sceGuDisable` is 0899699C.
+
 ## func_089831A4: one wrong pseudo spreads through reload (2026-12-24)
 - The draft was 15 words off in four places that looked unrelated: the return value in the wrong register, a load through `$t3`
   instead of `$a0`, two swapped argument moves and two swapped stores. All of them had one cause: `big = max(big, res.f4)` belongs

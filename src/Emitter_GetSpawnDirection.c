@@ -8,15 +8,15 @@ Mat4A *Vfpu_Mat4Identity(Mat4A *);
 void Mat4_TransformDir(Vec3 *, const Vec3 *, Mat4A *);
 void Model_GetRotation(void *, Mat4A *);
 void EffectCamera_GetView(Mat4A *);
-void func_08998C74(Mat4A *, Mat4A *);
+void Vfpu_Mat4InverseRigid(Mat4A *, Mat4A *);
 void Bone_LoadRotation(Mat4A *, void *, int);
 void Vfpu_Vec3Normalize(Vec3 *, Vec3 *);
 float Random_Sign(void);
 float Random_Float01(void);
 float Random_FloatSigned(void);
-float func_08998954(const Vec3 *, const Vec3 *);
-float func_089991EC(float);
-void func_08998984(Vec3 *, const Vec3 *, const Vec3 *);
+float Vfpu_Vec3Dot(const Vec3 *, const Vec3 *);
+float Vfpu_Fabsf(float);
+void Vfpu_Vec3Cross(Vec3 *, const Vec3 *, const Vec3 *);
 void Mat4_FromAxisAngle(Mat4A *, Mat4A *, Vec3 *, float);
 float Math_DegToRad(float);
 extern const Vec3 D_08A1F678;
@@ -58,7 +58,7 @@ void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a
         case 18: {
             Mat4A u;
             EffectCamera_GetView(&u);
-            func_08998C74(&u, &u);
+            Vfpu_Mat4InverseRigid(&u, &u);
             Mat4_TransformDir(out, v, &u);
             break;
         }
@@ -96,10 +96,10 @@ void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a
         float s = Random_Sign();
         ang = s * (ang + Random_Float01() * rnd);
         if (ang != 0.0f) {
-            if (func_089991EC(func_08998954(&D_08A1F678, out)) < 0.9999f)
-            func_08998984(&ax, &D_08A1F678, out);
+            if (Vfpu_Fabsf(Vfpu_Vec3Dot(&D_08A1F678, out)) < 0.9999f)
+            Vfpu_Vec3Cross(&ax, &D_08A1F678, out);
             else
-            func_08998984(&ax, &D_08A1F684, out);
+            Vfpu_Vec3Cross(&ax, &D_08A1F684, out);
             if (out->x != 0.0f || out->y != 0.0f || out->z != 0.0f) {
                 Mat4_FromAxisAngle(&t, &t, out, Random_FloatSigned() * D_08A1F750);
                 Mat4_TransformDir(&ax, &ax, &t);

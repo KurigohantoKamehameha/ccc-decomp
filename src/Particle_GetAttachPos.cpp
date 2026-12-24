@@ -12,7 +12,7 @@ Model *EffectContext_GetEffect(void);
 int PositionKeys_GetAttachKind(int);
 Particle *ParticlePool_Get(int);
 Node *ParticlePool_GetMatrixOrNull(int);
-void func_08998788(Vec3 *, float, float, float);
+void Vfpu_Vec3Set(Vec3 *, float, float, float);
 void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
 void Model_GetPosition(void *, Vec3 *);
 void Model_GetRotation(void *, Mat4A *);
@@ -35,7 +35,7 @@ void Particle_GetAttachPos(Particle *o, Vec3 *out, Key *k, int unused, Model *m)
         if (q) {
             Node *p = ParticlePool_GetMatrixOrNull(q->node);
             Vec3 t;
-            float x = p->x, y = p->y, z = p->z; func_08998788(&t, x, y, z);
+            float x = p->x, y = p->y, z = p->z; Vfpu_Vec3Set(&t, x, y, z);
             Vfpu_Vec3Add(&v, &v, &t);
         }
         break;

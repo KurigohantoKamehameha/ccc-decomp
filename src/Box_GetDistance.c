@@ -1,7 +1,7 @@
 #include "game/vec.h"
 
 void Mat4_Inverse(Mat4 *, void *);
-void func_08998BD4(Vec4 *, Mat4 *, Vec4 *);
+void Vfpu_Mat4TransformVec4(Vec4 *, Mat4 *, Vec4 *);
 void *memcpy(void *, const void *, unsigned int);
 double sqrt(double);
 float Box_GetDistance(Vec4 *pos, Vec4 *mn, Vec4 *mx, void *obj)
@@ -20,7 +20,7 @@ float Box_GetDistance(Vec4 *pos, Vec4 *mn, Vec4 *mx, void *obj)
         v.y = pos->y;
         v.z = pos->z;
         v.w = 1.0f;
-        func_08998BD4(&o, &m, &v);
+        Vfpu_Mat4TransformVec4(&o, &m, &v);
         if (o.w != 0.0f) {
             p.x = o.x / o.w;
             p.y = o.y / o.w;

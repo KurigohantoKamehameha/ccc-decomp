@@ -9,7 +9,7 @@ void Model_QueueDraw(Model *);
 void RenderQueue_Select(int);
 void sceVfpuMemcpy(void *, const void *, int);
 void sceGuSetMatrix(int, const void *);
-void func_08996744(int);
+void sceGuCallMode(int);
 void sceGuCallList(int);
 static inline void PutFog(float n, float f, int color)
 {
@@ -64,7 +64,7 @@ void Model_DrawSorted(Model *o)
             *(int *)*g_RenderQueue = 0;
         } else {
             sceGuSetMatrix(2, o->matrix.m);
-            func_08996744(0);
+            sceGuCallMode(0);
             sceGuCallList(((int)o->partBuffer));
         }
     }

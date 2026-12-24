@@ -1,0 +1,12 @@
+float Vfpu_Vec3Dot(void* a0, void* a1){ float r;
+ __asm__ volatile(
+  "lv.s       S000, 0x0($4)\n"
+  "lv.s       S001, 0x4($4)\n"
+  "lv.s       S002, 0x8($4)\n"
+  "lv.s       S010, 0x0($5)\n"
+  "lv.s       S011, 0x4($5)\n"
+  "lv.s       S012, 0x8($5)\n"
+  "vdot.t     S000, C000, C010\n"
+  "sv.s       S000, %0\n"
+  : "=m"(r) :  : "memory");
+ return r; }

@@ -11,16 +11,16 @@ extern "C" {
     void Gfx_BindTexture(TexRef *, int, int);
     void *sceGuGetMemory(int);
     float Vfpu_Sqrtf(float);
-    void func_08998750(Vec2WA *, const Vec2WA *);
-    void func_08997350(void);
-    void func_08997110(int, int, int, int);
-    void func_08996FA8(unsigned int);
-    void func_0899728C(int, int, int, int, const void *);
+    void Vfpu_Vec2Normalize(Vec2WA *, const Vec2WA *);
+    void sceGuTexFlush(void);
+    void sceGuTexMode(int, int, int, int);
+    void sceGuColor(unsigned int);
+    void sceGuTexImage(int, int, int, int, const void *);
     void sceGuDrawArray(int, int, int, const void *, const void *);
     int GfxCmd_RunTiledImage(Layer *s);
 }
 struct R2 { Vec2WA a, b; };
-inline void Nrm(Vec2WA &o, const Vec2WA &v) { R2 r; func_08998750(&r.a, &v); o = r.a; }
+inline void Nrm(Vec2WA &o, const Vec2WA &v) { R2 r; Vfpu_Vec2Normalize(&r.a, &v); o = r.a; }
 #define NRM(t) Vec2WA t; Nrm(t, v); v = t;
 int GfxCmd_RunTiledImage(Layer *s) {
     Vec2 d; Vec2WA v; float sx; float sy; float fx; float fy; float mw; float mh; float ax; float ay; float ux; float uy; float vx; float dy; float y; int j; int n;
@@ -53,9 +53,9 @@ int GfxCmd_RunTiledImage(Layer *s) {
     dy = v.y * sy * map->size * mh / map->h;
     ux = ax / map->w;
     n = 0;
-    func_08997350();
-    func_08997110(((Res *)spr->texture)->tex->fmt, 0, 0, ((Res *)spr->texture)->tex->order);
-    func_08996FA8(s->color);
+    sceGuTexFlush();
+    sceGuTexMode(((Res *)spr->texture)->tex->fmt, 0, 0, ((Res *)spr->texture)->tex->order);
+    sceGuColor(s->color);
     int flags = s->flags;
     if ((flags & 3) == 3) {
         y = s->a.y - (uy - fx * uy) - (dy - dy * fy) + s->oy; int last = -1;
@@ -75,7 +75,7 @@ int GfxCmd_RunTiledImage(Layer *s) {
                     verts[i2].x = px + vx; verts[i2].y = verts[n].y + dy;
                     verts[i3].x = verts[i1].x + vx; verts[i3].y = verts[i2].y + uy;
                     int off = bytes * tile;
-                    if (last != off) { func_0899728C(0, map->size, map->size, map->size, data + off); last = off; }
+                    if (last != off) { sceGuTexImage(0, map->size, map->size, map->size, data + off); last = off; }
                     sceGuDrawArray(4, 0x800182, 4, 0, &verts[n]);
                     n += 4;
                 }
@@ -100,7 +100,7 @@ int GfxCmd_RunTiledImage(Layer *s) {
                     verts[i2].x = px + vx; verts[i2].y = verts[n].y + dy;
                     verts[i3].x = verts[i1].x + vx; verts[i3].y = verts[i2].y + uy;
                     int off = bytes * tile;
-                    if (last != off) { func_0899728C(0, map->size, map->size, map->size, data + off); last = off; }
+                    if (last != off) { sceGuTexImage(0, map->size, map->size, map->size, data + off); last = off; }
                     sceGuDrawArray(4, 0x800182, 4, 0, &verts[n]);
                     n += 4;
                 }
@@ -126,7 +126,7 @@ int GfxCmd_RunTiledImage(Layer *s) {
                     verts[i2].x = px + vx; verts[i2].y = verts[n].y + dy;
                     verts[i3].x = verts[i1].x + vx; verts[i3].y = verts[i2].y + uy;
                     int off = bytes * tile;
-                    if (last != off) { func_0899728C(0, map->size, map->size, map->size, data + off); last = off; }
+                    if (last != off) { sceGuTexImage(0, map->size, map->size, map->size, data + off); last = off; }
                     sceGuDrawArray(4, 0x800182, 4, 0, &verts[n]);
                     n += 4;
                 }
@@ -151,7 +151,7 @@ int GfxCmd_RunTiledImage(Layer *s) {
                     verts[i2].x = px + vx; verts[i2].y = verts[n].y + dy;
                     verts[i3].x = verts[i1].x + vx; verts[i3].y = verts[i2].y + uy;
                     int off = bytes * tile;
-                    if (last != off) { func_0899728C(0, map->size, map->size, map->size, data + off); last = off; }
+                    if (last != off) { sceGuTexImage(0, map->size, map->size, map->size, data + off); last = off; }
                     sceGuDrawArray(4, 0x800182, 4, 0, &verts[n]);
                     n += 4;
                 }

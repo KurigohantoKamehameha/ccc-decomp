@@ -14,7 +14,7 @@ struct Ctx {
 };
 
 struct Ctx *ParticlePool_GetMatrix(short);
-void func_08998788(struct Vec3 *, float, float, float);
+void Vfpu_Vec3Set(struct Vec3 *, float, float, float);
 void Vfpu_Mat4Identity(struct Mtx4 *);
 struct Mtx4 *EffectCamera_GetView(struct Mtx4 *);
 void Vfpu_Mat4Mul(struct Mtx4 *, struct Mtx4 *, struct Mtx4 *);
@@ -26,7 +26,7 @@ int Particle_CheckVisibleBillboard(struct Particle *a0, struct Emitter *a1, stru
     struct Mtx4 tmp;
     struct Mtx4 m;
     struct Vec3 p;
-    { float x = a2->t[0]; float y = a2->t[1]; float z = a2->t[2]; func_08998788(&p, x, y, z); }
+    { float x = a2->t[0]; float y = a2->t[1]; float z = a2->t[2]; Vfpu_Vec3Set(&p, x, y, z); }
     Vfpu_Mat4Identity(&m);
     m.t[0] = a2->t[0];
     m.t[1] = a2->t[1];

@@ -9,7 +9,7 @@ extern struct CmdBuf *g_RenderQueue;
 void RenderQueue_Select(int);
 void sceVfpuMemcpy(void *, void *, int);
 void sceGuSetMatrix(int, void *);
-void func_08996744(int);
+void sceGuCallMode(int);
 void sceGuCallList(void *);
 void Model_QueueDraw(struct Model *a0) {
     int i;
@@ -21,7 +21,7 @@ void Model_QueueDraw(struct Model *a0) {
     g_RenderQueue->cur += 0x14;
     *g_RenderQueue->cur = 0;
     sceGuSetMatrix(2, a0->matrix.m);
-    func_08996744(0);
+    sceGuCallMode(0);
     for (i = 0; i < ((ModelData *)a0->data)->meshCount; i++) {
         struct ModelMesh *sub = &((ModelData *)a0->data)->meshes[i];
         int j;

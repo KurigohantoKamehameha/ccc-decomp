@@ -4,11 +4,11 @@
 #include "game/save.h"
 #include "game/types.h"
 
-extern int func_08996A84(void);
-extern void func_0899699C(int);
+extern int sceGuGetAllStatus(void);
+extern void sceGuDisable(int);
 extern void sceGuBlendFunc(int, int, int, int, int);
 extern void sceGuTexFunc(int, int);
-extern void sceGuDisable(int, int);
+extern void sceGuSetStatus(int, int);
 extern void sceGuEnable(int);
 extern void sceGuAmbient(unsigned);
 extern void sceGuDepthMask(int);
@@ -19,12 +19,12 @@ extern void sceGuSetAllStatus(int);
 void ActorMgr_DrawBlobShadows(void)
 {
     Mat4 matrix;
-    int saved = func_08996A84();
-    func_0899699C(9);
-    func_0899699C(5);
+    int saved = sceGuGetAllStatus();
+    sceGuDisable(9);
+    sceGuDisable(5);
     sceGuBlendFunc(0, 2, 3, 0, 0);
     sceGuTexFunc(0, 1);
-    sceGuDisable(7, 0);
+    sceGuSetStatus(7, 0);
     sceGuEnable(1);
     sceGuAmbient(0xFF9B9B9B);
     sceGuDepthMask(1);

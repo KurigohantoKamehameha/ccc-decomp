@@ -22,12 +22,12 @@ extern void *sceGeEdramGetAddr(void);
 extern void *KeyAnim_GetKey(void *, int, int);
 extern void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
 extern void sceGuSetMatrix(int, Mat44A *);
-extern void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
+extern void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 extern void sceGuEnable(int);
 extern void sceGuDepthMask(int);
-extern void func_0899699C(int);
+extern void sceGuDisable(int);
 extern void EffectPack_BindTexture(void *, int, int, void *);
-extern void func_08996FA8(int);
+extern void sceGuColor(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
 void Emitter_DrawFlares(Emitter *s0, void *s1) {
     unsigned int edram = (unsigned int)sceGeEdramGetAddr();
@@ -60,18 +60,18 @@ void Emitter_DrawFlares(Emitter *s0, void *s1) {
         sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
         sceGuSetMatrix(0, &proj);
         Vfpu_Mat4Identity(&view);
-        func_089994E4(&view, &eye, &at, &up);
+        Vfpu_Mat4LookAt(&view, &eye, &at, &up);
         sceGuSetMatrix(1, &view);
         sceGuEnable(9);
         sceGuDepthMask(1);
-        func_0899699C(1);
+        sceGuDisable(1);
         for (i = 0; i < g_EffectWorkBuffer.count; i++) {
             short *q = (short *)KeyAnim_GetKey(s0->textureKeys, 0xC, i);
             EffectPack_BindTexture(s1, q[4], 0, s0->textureWrap);
-            func_08996FA8(g_EffectWorkBuffer.colors[i]);
+            sceGuColor(g_EffectWorkBuffer.colors[i]);
             sceGuDrawArray(4, vtype, 4, 0, &g_EffectWorkBuffer.strips[i]);
         }
-        func_0899699C(9);
+        sceGuDisable(9);
         sceGuDepthMask(0);
     }
 }

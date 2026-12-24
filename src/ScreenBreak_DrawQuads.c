@@ -4,24 +4,24 @@
 #include "game/vec.h"
 
 extern ScreenBreak g_ScreenBreak;
-int func_08996A84(void);
+int sceGuGetAllStatus(void);
 void sceGuSetAllStatus(int);
 void sceGuSetMatrix(int, struct Mat44A *);
 void sceVfpuOrthoMatrix(struct Mat44A *, float, float, float, float, float, float);
-void func_089994E4(struct Mat44A *, struct Vec3WA *, struct Vec3WA *, struct Vec3WA *);
+void Vfpu_Mat4LookAt(struct Mat44A *, struct Vec3WA *, struct Vec3WA *, struct Vec3WA *);
 void sceGuEnable(int);
 void sceGuBlendFunc(int, int, int, int, int);
 void sceGuTexOffset(float, float);
 void sceGuTexWrap(int, int);
 void sceGuTexFunc(int, int);
 void sceGuTexFilter(int, int);
-void func_08997110(int, int, int, int);
-void func_0899728C(int, int, int, int, void *);
+void sceGuTexMode(int, int, int, int);
+void sceGuTexImage(int, int, int, int, void *);
 void sceGuScissor(int, int, int, int);
 void sceKernelDcacheWritebackRange(void *, int);
 void sceGuDrawArrayN(int, int, int, int, void *, void *);
-void func_0899699C(int);
-void sceGuDisable(int, int);
+void sceGuDisable(int);
+void sceGuSetStatus(int, int);
 void *sceGuGetMemory(int);
 void EffectCamera_GetProjection(struct Mat44A *);
 struct Mat44A *EffectCamera_GetView(struct Mat44A *);
@@ -32,7 +32,7 @@ void ScreenBreak_DrawQuads(void) {
     struct Vec3WA at, eye, up;
     struct Mat44A m3, m4;
     if (!(g_ScreenBreak.flags & 1) || !(g_ScreenBreak.flags & 2) || !g_ScreenBreak.work) return;
-    st = func_08996A84();
+    st = sceGuGetAllStatus();
     sceGuSetAllStatus(0);
     at.x = 0.0f; at.y = 0.0f; at.z = 0.0f; at.w = 0;
     eye.x = 0.0f; eye.y = 0.0f; eye.z = 50.0f; eye.w = 0;
@@ -43,7 +43,7 @@ void ScreenBreak_DrawQuads(void) {
     sceVfpuOrthoMatrix(&m0, 0.0f, 480.0f, 272.0f, 0.0f, 0.01f, 3000.0f);
     sceGuSetMatrix(0, &m0);
     Vfpu_Mat4Identity(&m1);
-    func_089994E4(&m1, &eye, &at, &up);
+    Vfpu_Mat4LookAt(&m1, &eye, &at, &up);
     sceGuSetMatrix(1, &m1);
     Vfpu_Mat4Identity(&m2);
     sceGuSetMatrix(2, &m2);
@@ -53,14 +53,14 @@ void ScreenBreak_DrawQuads(void) {
     sceGuTexWrap(0, 0);
     sceGuTexFunc(0, 0);
     sceGuTexFilter(1, 1);
-    func_08997110(1, 0, 0, 0);
-    func_0899728C(0, 0x100, 0x80, 0x100, g_ScreenBreak.texture);
+    sceGuTexMode(1, 0, 0, 0);
+    sceGuTexImage(0, 0x100, 0x80, 0x100, g_ScreenBreak.texture);
     sceGuScissor(0, 0, 0x1E0, 0x110);
     sceGuEnable(9);
     sceKernelDcacheWritebackRange(g_ScreenBreak.work->quads, 0x2F40);
     sceGuDrawArrayN(4, 0x19F, 4, 0x7E, 0, g_ScreenBreak.work->quads);
-    func_0899699C(9);
-    sceGuDisable(0x15, 1);
+    sceGuDisable(9);
+    sceGuSetStatus(0x15, 1);
     sceGuBlendFunc(0, 6, 0xA, 0, -1);
     if (!(g_ScreenBreak.flags & 8)) {
         struct ColorVertex *v = (struct ColorVertex *)sceGuGetMemory(0x2760);

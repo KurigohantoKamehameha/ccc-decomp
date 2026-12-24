@@ -13,7 +13,7 @@ extern void *sceGuGetMemory(int);
 extern TexRef *Gfx_UseTexture(int);
 extern void Gfx_BindTexture(TexRef *, int, int);
 extern void Gfx_RotatePoint(float *, float *, float);
-extern void func_08996FA8(int);
+extern void sceGuColor(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
 int GfxCmd_RunSprite(GfxSpriteCmd *s) {
     Vtx *v = (Vtx *)sceGuGetMemory(0x40);
@@ -112,7 +112,7 @@ int GfxCmd_RunSprite(GfxSpriteCmd *s) {
         break;
     }
     }
-    func_08996FA8(s->color);
+    sceGuColor(s->color);
     sceGuDrawArray(4, 0x800182, 4, 0, v);
     return 1;
 }

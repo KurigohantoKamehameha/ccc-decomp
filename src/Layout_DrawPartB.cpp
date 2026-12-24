@@ -19,8 +19,8 @@ int Layout_DrawPartB(MobLayout *, MobPart *, int, int, float, float);
 void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void Vfpu_Mat4Identity(Mat44A *);
-void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
-void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
+void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec4A *);
+void Vfpu_Mat4TransformVec4(Vec4A *, Mat44A *, Vec4A *);
 TexRef *TexBank_GetImage(int);
 int Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
 int Gfx_DrawTriangle(float, float, TexColorVertex *, int, int, int, int, int);
@@ -72,7 +72,7 @@ int Layout_DrawPartB(MobLayout *o, MobPart *e, int color, int no, float x, float
             t.y = fr->y + (float)par->childOffsetY;
             t.z = 0.0f;
             t.w = 1.0f;
-            func_08998CAC(&r, &r, &t);
+            Vfpu_Mat4Translate(&r, &r, &t);
             Vfpu_Mat4Mul(&pm, &pm, &r);
             memcpy(&q, ((Mat44A *)&par->mtx), sizeof(Mat44A));
             if (g_LayoutCamera->scale != 1.0f) Vfpu_Mat4Mul(&q, &g_LayoutCameraMatrix, &q);
@@ -82,7 +82,7 @@ int Layout_DrawPartB(MobLayout *o, MobPart *e, int color, int no, float x, float
             p.y = 0.0f;
             p.z = 0.0f;
             p.w = 1.0f;
-            func_08998BD4(&t, &q, &p);
+            Vfpu_Mat4TransformVec4(&t, &q, &p);
             p.x = t.x;
             p.y = t.y;
             Vfpu_Mat4Identity(&w);
@@ -90,7 +90,7 @@ int Layout_DrawPartB(MobLayout *o, MobPart *e, int color, int no, float x, float
             t.y = fr->y;
             t.z = 0.0f;
             t.w = 1.0f;
-            func_08998CAC(&w, &w, &t);
+            Vfpu_Mat4Translate(&w, &w, &t);
             Vfpu_Mat4Mul(&m, &m, &w);
             float th = (float)img->height; float tw = (float)img->width; float cx = (float)img->halfWidth; float cy = (float)img->halfHeight;
             float off = th * fr->y / th;
@@ -110,18 +110,18 @@ int Layout_DrawPartB(MobLayout *o, MobPart *e, int color, int no, float x, float
             for (i = 0; i < 11; i++) pos[i].w = 1.0f;
             if (e) {
                 for (i = 0; i < 6; i++) {
-                    func_08998BD4(&t, &m, &pos[i]);
+                    Vfpu_Mat4TransformVec4(&t, &m, &pos[i]);
                     out[i].x = t.x + p.x;
                     out[i].y = t.y + p.y;
                 }
                 for (i = 6; i < 11; i++) {
-                    func_08998BD4(&t, &pm, &pos[i]);
+                    Vfpu_Mat4TransformVec4(&t, &pm, &pos[i]);
                     out[i].x = t.x + p.x;
                     out[i].y = t.y + p.y;
                 }
             } else {
                 for (i = 0; i < 11; i++) {
-                    func_08998BD4(&t, &m, &pos[i]);
+                    Vfpu_Mat4TransformVec4(&t, &m, &pos[i]);
                     out[i].x = pos[i].x;
                     out[i].y = pos[i].y;
                 }

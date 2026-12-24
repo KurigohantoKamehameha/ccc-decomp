@@ -17,9 +17,9 @@ struct Actor {
 extern Actor *Actor_FindById(int);
 extern void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
 extern void sceGuSetMatrix(int, Mat44A *);
-extern void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
+extern void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
-extern void func_08998CAC(Mat44A *, Mat44A *, Vec3WA *);
+extern void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec3WA *);
 void CharaViewer_Draw(CharaViewer *s) {
     if (!s->active) {
         return;
@@ -55,7 +55,7 @@ void CharaViewer_Draw(CharaViewer *s) {
     sceVfpuOrthoMatrix(&proj, 0.0f, 480.0f, 0.0f, 272.0f, -500.0f, 500.0f);
     sceGuSetMatrix(0, &proj);
     Vfpu_Mat4Identity(&view);
-    func_089994E4(&view, &eye, &at, &up);
+    Vfpu_Mat4LookAt(&view, &eye, &at, &up);
     sceGuSetMatrix(1, &view);
     Vfpu_Mat4Identity(&world);
     Vfpu_Mat4Identity(&scale);
@@ -64,7 +64,7 @@ void CharaViewer_Draw(CharaViewer *s) {
     scale.m[2][2] = s->scaleZ;
     Vfpu_Mat4Mul(&world, &world, &scale);
     sceVfpuMatrix4RotY(&world, &world, s->angle);
-    func_08998CAC(&world, &world, ((Vec3WA *)&s->x));
+    Vfpu_Mat4Translate(&world, &world, ((Vec3WA *)&s->x));
     a->matrix = world;
     a->v1();
 }

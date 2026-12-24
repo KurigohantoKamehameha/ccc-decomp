@@ -9,16 +9,16 @@ typedef struct {
     unsigned int colors[12];
 } Obj;
 extern Obj g_ScreenFilter;
-extern int func_08996A84(void);
+extern int sceGuGetAllStatus(void);
 extern void sceGuEnable(int);
-extern void func_0899699C(int);
+extern void sceGuDisable(int);
 extern void sceGuDepthMask(int);
 extern void sceGuTexFilter(int, int);
 extern void sceGuTexFunc(int, int);
-extern void func_08997078(int);
+extern void sceGuShadeModel(int);
 extern void sceGuTexWrap(int, int);
 extern void sceGuBlendFunc(int, int, int, unsigned int, unsigned int);
-extern void sceGuDisable(int, int);
+extern void sceGuSetStatus(int, int);
 extern void *sceGuGetMemory(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
 extern void sceGuSetAllStatus(int);
@@ -42,15 +42,15 @@ void ScreenFilter_Draw(Obj *a0) {
     if (!a0->enabled) {
         return;
     }
-    int s1 = func_08996A84();
+    int s1 = sceGuGetAllStatus();
     sceGuEnable(6);
-    func_0899699C(3);
-    func_0899699C(1);
+    sceGuDisable(3);
+    sceGuDisable(1);
     sceGuDepthMask(1);
-    func_0899699C(5);
+    sceGuDisable(5);
     sceGuTexFilter(0, 0);
     sceGuTexFunc(0, 1);
-    func_08997078(1);
+    sceGuShadeModel(1);
     sceGuTexWrap(1, 1);
     switch (a0->blend & 0xFF00) {
     case 0x100:
@@ -67,8 +67,8 @@ void ScreenFilter_Draw(Obj *a0) {
         break;
     }
     sceGuEnable(4);
-    sceGuDisable(0x15, 0);
-    func_0899699C(9);
+    sceGuSetStatus(0x15, 0);
+    sceGuDisable(9);
     for (int i = 0; i < 6; i++) {
         TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(0x60);
         v[0].x = pts[i].x;

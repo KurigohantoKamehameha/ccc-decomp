@@ -19,9 +19,9 @@ extern "C" {
 struct Holder { ModelView *mdl; };
 
 
-int func_08996A84(void);
+int sceGuGetAllStatus(void);
 void sceGuBlendFunc(int, int, int, int, int);
-void sceGuDisable(int, int);
+void sceGuSetStatus(int, int);
 void sceGuDepthMask(int);
 void sceGuTexFilter(int, int);
 void sceGuTexOffset(float, float);
@@ -39,17 +39,17 @@ void BgField_DrawFadedPartList(BgField *o) {
     if (!(g_GameState.flags & 0x40)) return;
     if (o->flags & 2) return;
     if (!o->map) return;
-    int st = func_08996A84();
+    int st = sceGuGetAllStatus();
     sceGuBlendFunc(0, 2, 10, 0, -1);
-    sceGuDisable(5, 0);
-    sceGuDisable(1, 1);
-    sceGuDisable(9, 1);
-    sceGuDisable(7, 0);
+    sceGuSetStatus(5, 0);
+    sceGuSetStatus(1, 1);
+    sceGuSetStatus(9, 1);
+    sceGuSetStatus(7, 0);
     sceGuDepthMask(1);
     sceGuTexFilter(1, 1);
     sceGuTexOffset(0.0f, 0.0f);
     sceGuTexWrap(0, 0);
-    sceGuDisable(0x15, 1);
+    sceGuSetStatus(0x15, 1);
     ModelClip_UpdatePlanes();
     BgPartEntry *it = BgField_PartsBegin(o);
     BgPartEntry *end = BgField_PartsEnd(o);

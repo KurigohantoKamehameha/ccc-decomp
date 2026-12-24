@@ -1,11 +1,11 @@
 extern "C" void *Mem_New(unsigned int);
 extern "C" void Mem_Free(void *);
-extern "C" void func_0898CFF8(void *, const void *, int);
+extern "C" void memmove(void *, const void *, int);
 struct U { };
 struct F { char c; F() : c(0) {} };
 extern "C" int BgModelList_GetCopyTag();
 typedef int E;
-inline E *Copy2(E *first, E *last, E *out, const U &, const U &, const F &) { if (last == first) return out; func_0898CFF8(out, first, (char *)last - (char *)first); return out; }
+inline E *Copy2(E *first, E *last, E *out, const U &, const U &, const F &) { if (last == first) return out; memmove(out, first, (char *)last - (char *)first); return out; }
 inline E *Copy1(E *first, E *last, E *out, const U &, const U &, const F &) { U u, w; F f; int k = BgModelList_GetCopyTag(); const int *pk = &k; return Copy2(first, last, out, u, w, f); }
 inline E *Copy0(E *first, E *last, E *out) { U u, w; F f; return Copy1(first, last, out, u, w, f); }
 inline E *Get(unsigned n) { return n ? (E *)Mem_New(n * sizeof(E)) : 0; }

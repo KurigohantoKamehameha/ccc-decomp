@@ -74,8 +74,8 @@ extern "C" void Model_GetWorldMatrixById(void *a, int b, Mtx *m);
 extern "C" void *BgField_GetCollision(void);
 extern "C" int CollisionData_RayCast(void *a, Vec3WA *b, Vec3WA *c, int d, int e, Vec3WA *f, int g, int h, int i);
 extern "C" float Actor_GetYaw(Pl *p);
-extern "C" float func_08988F74(float f);
-extern "C" float func_08988E4C(float f);
+extern "C" float sinf(float f);
+extern "C" float cosf(float f);
 extern "C" Obj *FieldObj_FindByName(int *pc, int a);
 extern "C" EffectView *FieldEffect_FindById(int a);
 extern "C" EffectView *FieldEffect_FindByKey2(int a);
@@ -492,10 +492,10 @@ extern "C" int *ScriptOp_1E(Script *s)
             {
                 float ang = Actor_GetYaw(C.player);
                 float px = C.player->pos.x;
-                C.pos.x = px + func_08988F74(ang) * F(0);
+                C.pos.x = px + sinf(ang) * F(0);
                 C.pos.y = C.player->pos.y + F(1);
                 float pz = C.player->pos.z;
-                float cs = func_08988E4C(ang);
+                float cs = cosf(ang);
                 C.pos.z = pz + cs * F(0);
                 C.flags |= 1;
             }

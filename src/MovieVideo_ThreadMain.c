@@ -3,7 +3,7 @@
 extern int g_MovieShownFrames;
 extern int g_MovieMissedFrames;
 extern void MovieSync_WaitVideoStart(int);
-extern void func_089967BC(int);
+extern void sceGuDisplay(int);
 extern int MovieVideo_IsEnd(MovieVideo *);
 extern int MovieVideo_GetCount(MovieVideo *);
 extern int MovieVideo_IsPaused(MovieVideo *);
@@ -24,7 +24,7 @@ int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv)
     MovieTime *a = *argv;
     MovieVideo *s = a->video;
     MovieSync_WaitVideoStart(s->thread);
-    func_089967BC(1);
+    sceGuDisplay(1);
     for (;;) {
         if (MovieVideo_IsEnd(s) && !MovieVideo_GetCount(s))
             break;

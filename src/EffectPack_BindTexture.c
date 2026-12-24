@@ -8,7 +8,7 @@ void sceGuTexFunc(int, int);
 void sceGuTexMapMode(int, int, int);
 void sceGuTexWrap(int, int);
 void sceGuTexFilter(int, int);
-void func_08996F7C(int, int);
+void sceGuMaterial(int, int);
 void EffectPack_BindTexture(EffectPack *t, int id, int unused, int wrap)
 {
     int i;
@@ -22,7 +22,7 @@ void EffectPack_BindTexture(EffectPack *t, int id, int unused, int wrap)
             sceGuTexMapMode(0, 0, 0);
             sceGuTexWrap(wrap, wrap);
             sceGuTexFilter(1, 1);
-            func_08996F7C(1, -1);
+            sceGuMaterial(1, -1);
             EffectTexture_Bind(((void **)t->textures)[i], id);
             c->t = t;
             c->id = id;

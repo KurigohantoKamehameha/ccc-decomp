@@ -4,7 +4,7 @@
 
 int ModelClip_Draw(Model *);
 void Model_UpdateDrawLists(Model *);
-void func_08996744(int);
+void sceGuCallMode(int);
 void sceGuSetMatrix(int, const float *);
 void sceGuCallList(const void *);
 void Model_DrawLists(Model *o)
@@ -14,7 +14,7 @@ void Model_DrawLists(Model *o)
         if (ModelClip_Draw(o)) return;
     }
     if (!(o->flags & 0x100)) Model_UpdateDrawLists(o);
-    func_08996744(0);
+    sceGuCallMode(0);
     if (!(o->flags & 0x18)) {
         for (i = 0; i < ((ModelData *)o->data)->meshCount; i++) {
             sceGuCallList(((ModelPartCmds *)o->parts)[i].commands);

@@ -7,8 +7,8 @@ void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
 void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
-float func_08998954(const Vec3WA *, const Vec3WA *);
-void func_08998984(Vec3WA *, const Vec3WA *, const Vec3WA *);
+float Vfpu_Vec3Dot(const Vec3WA *, const Vec3WA *);
+void Vfpu_Vec3Cross(Vec3WA *, const Vec3WA *, const Vec3WA *);
 int Geom_SphereVsSegment(Vec3Copy *, const Vec3WA *, const Vec3WA *, const Vec3WA *, float, float);
 }
 inline void Copy(Vec3WA &o, const Vec3Copy &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -33,9 +33,9 @@ extern "C" int Geom_SphereVsFrustumFace(Vec3Copy *out, const Vec3WA *a, const Ve
         Sub(e, tri[i], tri[j]);
         Vec3WA *pe = &e;
         Sub(f, tri[i], hit);
-        Vec3WA *pf = &f; func_08998984(&c, pe, &f);
+        Vec3WA *pf = &f; Vfpu_Vec3Cross(&c, pe, &f);
         dir = c;
-        if (func_08998954(n, &dir) < 0.0f) break;
+        if (Vfpu_Vec3Dot(n, &dir) < 0.0f) break;
     }
     if (i == num) {
         out->x = hit.x;

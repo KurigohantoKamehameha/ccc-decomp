@@ -2,7 +2,7 @@
 
 int Gfx_UseTexture(int);
 int Gfx_BindTexture(int, int, int);
-int func_0899699C(int);
+int sceGuDisable(int);
 int sceGuDrawArray();
 int sceGuEnable(int);
 int sceGuTexFilter(int, int);
@@ -16,7 +16,7 @@ int GfxCmd_RunPoly(struct GfxPolyCmd *arg0) {
     temp_v0 = Gfx_UseTexture(arg0->texture);
     Gfx_BindTexture(temp_v0, arg0->blend, arg0->texture);
     if (temp_v0 == 0) {
-        func_0899699C(9);
+        sceGuDisable(9);
     }
     temp_a0 = arg0->texture;
     if (temp_a0 == 0x10000) {

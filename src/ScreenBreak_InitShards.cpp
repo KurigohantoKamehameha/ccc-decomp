@@ -10,12 +10,12 @@ extern Corner D_08A2B460;
 void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Vec3Add(Vec3 *, const Vec3 *, const Vec3 *);
 void Vfpu_Vec3Sub(Vec3 *, const Vec3 *, const Vec3 *);
-void func_0899879C(Vec3 *, const Vec3 *);
+void Vfpu_Vec3Copy(Vec3 *, const Vec3 *);
 float Random_Float01(void);
 float Random_FloatSigned(void);
 void Vfpu_Mat4Identity(Mat44A *);
-void func_089989F8(Vec4A *, float, float, float, float);
-void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
+void Vfpu_Vec4Set(Vec4A *, float, float, float, float);
+void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec4A *);
 int Random_Next(void);
 static inline unsigned char Mod(unsigned int a, unsigned char m) { return a & m; }
 #define Rand7() Mod(Random_Next(), 7)
@@ -27,7 +27,7 @@ static inline unsigned char Mod(unsigned int a, unsigned char m) { return a & m;
 #define NEXT_B pos.x += 48.0f; n++;
 #define INIT_HEX(X) { \
     Vec3 d; unsigned char r; \
-    func_0899879C((Vec3 *)&g_ScreenBreak.work->shards[n].v[0].x, &pos); \
+    Vfpu_Vec3Copy((Vec3 *)&g_ScreenBreak.work->shards[n].v[0].x, &pos); \
     Vfpu_Vec3Add((Vec3 *)&g_ScreenBreak.work->shards[n].v[1].x, &pos, &c.v[0]); \
     Vfpu_Vec3Add((Vec3 *)&g_ScreenBreak.work->shards[n].v[2].x, &pos, &c.v[1]); \
     Vfpu_Vec3Add((Vec3 *)&g_ScreenBreak.work->shards[n].v[3].x, &pos, &c.v[2]); \
@@ -61,8 +61,8 @@ static inline unsigned char Mod(unsigned int a, unsigned char m) { return a & m;
     g_ScreenBreak.work->scale[n].y = 1.0f; \
     g_ScreenBreak.work->scale[n].z = 1.0f; \
     Vfpu_Mat4Identity(&g_ScreenBreak.work->matrices[n]); \
-    func_089989F8(&t, pos.x, pos.y, pos.z, 0.0f); \
-    func_08998CAC(&g_ScreenBreak.work->matrices[n], &g_ScreenBreak.work->matrices[n], &t); \
+    Vfpu_Vec4Set(&t, pos.x, pos.y, pos.z, 0.0f); \
+    Vfpu_Mat4Translate(&g_ScreenBreak.work->matrices[n], &g_ScreenBreak.work->matrices[n], &t); \
     X \
 }
 void ScreenBreak_InitShards(void)

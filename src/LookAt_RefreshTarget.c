@@ -3,7 +3,7 @@
 
 extern void LookAt_UpdateTarget(ActorMotion *, const Vec4 *, const Vec4 *);
 extern void sceVfpuMatrix4RotY(Mat4 *, float, Mat4 *);
-extern void func_08998BD4(Vec4 *, Mat4 *, Vec4 *);
+extern void Vfpu_Mat4TransformVec4(Vec4 *, Mat4 *, Vec4 *);
 extern void LookAt_GetAngle(int, const Vec4 *, const Vec4 *, const Vec4 *, float *);
 extern void LookAt_ReadHeadPose(ActorMotion *, int);
 
@@ -23,7 +23,7 @@ static inline void RotateForward(Vec4 *direction, const Vec4 *rotation)
     Vec4 *axis = &vector;
     Vfpu_Mat4Identity(&matrix);
     sceVfpuMatrix4RotY(&matrix, rotation->y, &matrix);
-    func_08998BD4(axis, &matrix, axis);
+    Vfpu_Mat4TransformVec4(axis, &matrix, axis);
     direction->x = vector.x;
     direction->z = vector.z;
 }

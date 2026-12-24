@@ -1,8 +1,8 @@
 extern "C" {
 extern float g_ScreenWidth, D_08A2972C, g_ScreenAspect, D_08A29734, g_FarPlane;
 extern float g_ProjectionMatrix[16];
-float func_08988E4C(float);
-float func_08988F74(float);
+float cosf(float);
+float sinf(float);
 void Gfx_SetProjectionMatrix(float *);
 void Gfx_SetPerspective(float fov, float width, float height, float znear, float zfar) {
     float c, s, cot, asp, d, sum;
@@ -11,8 +11,8 @@ void Gfx_SetPerspective(float fov, float width, float height, float znear, float
     g_ScreenAspect = width / height;
     D_08A29734 = znear;
     g_FarPlane = zfar;
-    c = func_08988E4C(fov * 0.5f);
-    s = func_08988F74(fov * 0.5f);
+    c = cosf(fov * 0.5f);
+    s = sinf(fov * 0.5f);
     cot = c / s;
     asp = 1.0f / g_ScreenAspect;
     d = 1.0f / (znear - zfar);

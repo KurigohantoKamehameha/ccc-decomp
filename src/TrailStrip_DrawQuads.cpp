@@ -3,7 +3,7 @@
 #include "game/game_camera.h"
 struct Vtx { float u, v; int col; Vec3 p; };
 
-extern "C" { extern GameCamera *g_Camera; void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *); void func_08998984(Vec3WA *, const Vec3WA *, const Vec3WA *); void *sceGuGetMemory(int); void sceGuDrawArray(int, int, int, const void *, const void *); }
+extern "C" { extern GameCamera *g_Camera; void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *); void Vfpu_Vec3Cross(Vec3WA *, const Vec3WA *, const Vec3WA *); void *sceGuGetMemory(int); void sceGuDrawArray(int, int, int, const void *, const void *); }
 inline void Copy(Vec3WA &o, const Vec3Copy &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
@@ -37,7 +37,7 @@ extern "C" void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask
         if (i == n - 1) { int ia = (idx - 1 - i) & (mask - 1), ib = (idx - i) & (mask - 1); const Vec3WA *z = &pts[ia]; b = &pts[ib]; a = z; }
         else { int ia = (idx - 1 - i) & (mask - 1), ib = (idx - 2 - i) & (mask - 1); a = (const Vec3WA *)((const char *)pts + ia * 16); b = (const Vec3WA *)((const char *)pts + ib * 16); }
         Sub(e, *a, *b);
-        func_08998984(&cr, &e, &dir);
+        Vfpu_Vec3Cross(&cr, &e, &dir);
         nn = cr;
         Nrm(cr, nn);
         nn = cr;
@@ -65,7 +65,7 @@ extern "C" void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask
         if (i == n - 1) { int ia = (idx - 1 - i) & (mask - 1), ib = (idx - i) & (mask - 1); a = &pts[ia]; b = &pts[ib]; }
         else { int ia = (idx - 1 - i) & (mask - 1), ib = (idx - 2 - i) & (mask - 1); a = (const Vec3WA *)((const char *)pts + (ia) * 16); b = (const Vec3WA *)((const char *)pts + (ib) * 16); }
         Sub(e2, *a, *b);
-        func_08998984(&cr2, &e2, &dir);
+        Vfpu_Vec3Cross(&cr2, &e2, &dir);
         nn = cr2;
         Nrm(cr2, nn);
         nn = cr2;

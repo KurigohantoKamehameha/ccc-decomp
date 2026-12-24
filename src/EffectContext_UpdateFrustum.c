@@ -7,7 +7,7 @@ typedef struct View { M4 view; M4 rot; char pad80[0x190 - 0x80]; float dist; flo
 extern View g_EffectContext;
 extern float D_08A1F750;
 void EffectCamera_GetView(M4 *);
-void func_08998C74(M4 *, M4 *);
+void Vfpu_Mat4InverseRigid(M4 *, M4 *);
 void EffectCamera_GetEye(Vec3 *);
 void EffectCamera_GetTarget(Vec3 *);
 float sceVfpuScalarAtan(float);
@@ -15,8 +15,8 @@ void sceVfpuMatrix4RotY(M4 *, M4 *, float);
 float EffectCamera_GetNear(void);
 void EffectCamera_GetVec2B0(Vec4A *);
 float EffectCamera_GetFov(void);
-float func_089994B8(float);
-void func_08998788(Vec3 *, float, float, float);
+float Vfpu_Tanf(float);
+void Vfpu_Vec3Set(Vec3 *, float, float, float);
 void EffectContext_UpdateFrustum(void)
 {
     M4 m;
@@ -30,7 +30,7 @@ void EffectContext_UpdateFrustum(void)
     float w;
     int i;
     EffectCamera_GetView(&m);
-    func_08998C74(&g_EffectContext.view, &m);
+    Vfpu_Mat4InverseRigid(&g_EffectContext.view, &m);
     g_EffectContext.view.r[3].x = 0.0f;
     g_EffectContext.view.r[3].y = 0.0f;
     g_EffectContext.view.r[3].z = 0.0f;
@@ -52,13 +52,13 @@ void EffectContext_UpdateFrustum(void)
     g_EffectContext.depth = 100.0f;
     EffectCamera_GetVec2B0(&vp);
     aspect = vp.z / vp.w;
-    h = func_089994B8(EffectCamera_GetFov() * 1.5f * 0.5f) * 100.0f;
+    h = Vfpu_Tanf(EffectCamera_GetFov() * 1.5f * 0.5f) * 100.0f;
     w = -(h / aspect);
     h = -h;
-    func_08998788(&c[0], g_EffectContext.dist, 0.0f, h);
-    func_08998788(&c[1], -g_EffectContext.dist, 0.0f, h);
-    func_08998788(&c[2], 0.0f, -g_EffectContext.dist, w);
-    func_08998788(&c[3], 0.0f, g_EffectContext.dist, w);
+    Vfpu_Vec3Set(&c[0], g_EffectContext.dist, 0.0f, h);
+    Vfpu_Vec3Set(&c[1], -g_EffectContext.dist, 0.0f, h);
+    Vfpu_Vec3Set(&c[2], 0.0f, -g_EffectContext.dist, w);
+    Vfpu_Vec3Set(&c[3], 0.0f, g_EffectContext.dist, w);
     for (i = 0; i < 4; i++)
-        func_08998788(&g_EffectContext.corner[i], c[i].x, c[i].y, c[i].z);
+        Vfpu_Vec3Set(&g_EffectContext.corner[i], c[i].x, c[i].y, c[i].z);
 }

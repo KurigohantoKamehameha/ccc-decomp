@@ -6,7 +6,7 @@
 extern "C" void Vfpu_Vec3Scale(Vec3A *, const Vec3A *, float);
 inline void Copy(Vec3A &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 struct Mat { Vec4A r[4]; };
-extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); void *memcpy(void *, const void *, unsigned); float sceVfpuScalarAtan2(float, float); }
+extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void Vfpu_Mat4Translate(Mat *, Mat *, Vec4A *); void *memcpy(void *, const void *, unsigned); float sceVfpuScalarAtan2(float, float); }
 
 
 
@@ -92,7 +92,7 @@ extern "C" void FieldObj_CollideActor(Actor *a)
                 Mat m;
                 Vfpu_Mat4Identity(&m);
                 sceVfpuMatrix4RotY(&m, &m, yaw);
-                func_08998CAC(&m, &m, &q);
+                Vfpu_Mat4Translate(&m, &m, &q);
                 memcpy(((Mat *)&a->right), &m, 0x40);
                 a->position.x = a->pos.x;
                 a->position.y = a->pos.y;

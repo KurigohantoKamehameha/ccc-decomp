@@ -17,18 +17,18 @@ extern const short D_08A1D354[];
 int MovieVideo_GetWindow(MovieVideo *, int *, int *);
 int sceMpegAvcCsc(void *, void *, AvcCscInfo *, int, void *);
 void sceGuStart(int, void *, int);
-void guState_08996E08(int);
+void sceGuClear(int);
 void sceGuEnable(int);
-void sceGuDisable(int, int);
-void func_08997110(int, int, int, int);
-void func_0899728C(int, int, int, int, void *);
+void sceGuSetStatus(int, int);
+void sceGuTexMode(int, int, int, int);
+void sceGuTexImage(int, int, int, int, void *);
 void sceGuBlendFunc(int, int, int, int, int);
-void func_08996FA8(int);
-void func_08996C74(int, int, int, int);
-void func_08996C90(int, int, int, int, int, int, int);
-void func_08996680(void);
-void func_08996750(int, int);
-void func_0899699C(int);
+void sceGuColor(int);
+void sceGuSpriteMode(int, int, int, int);
+void sceGuDrawSprite(int, int, int, int, int, int, int);
+void sceGuFinish(void);
+void sceGuSync(int, int);
+void sceGuDisable(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 }
 template <class T> static inline T Clamp(const T &v, const T &lo, const T &hi) {
@@ -64,46 +64,46 @@ extern "C" int Movie_ConvertFrame(MovieVideo *self, void *src) {
         ret = -1;
     } else {
         sceGuStart(0, D_08ADFDC0, 0x10000);
-        guState_08996E08(7);
+        sceGuClear(7);
         sceGuEnable(9);
-        sceGuDisable(0x15, 0);
+        sceGuSetStatus(0x15, 0);
         switch (self->pixelFormat) {
         case 0:
-            func_08997110(0, 0, 0, 0);
+            sceGuTexMode(0, 0, 0, 0);
             break;
         case 3:
-            func_08997110(3, 0, 0, 0);
+            sceGuTexMode(3, 0, 0, 0);
             break;
         case 1:
-            func_08997110(1, 0, 0, 0);
+            sceGuTexMode(1, 0, 0, 0);
             break;
         case 2:
-            func_08997110(2, 0, 0, 0);
+            sceGuTexMode(2, 0, 0, 0);
             break;
         }
-        func_0899728C(0, 0x200, 0x200, 0x200, buf);
+        sceGuTexImage(0, 0x200, 0x200, 0x200, buf);
         sceGuBlendFunc(0, 10, 10, -1, 0);
         sceGuEnable(4);
-        func_08996FA8(-1);
+        sceGuColor(-1);
         int i = 0;
         do {
-            func_08996C74(0x80, 0x110, (int)(scale * 128.0f), (int)h);
-            func_08996C90((int)(ox + (i * 0x200 / 4) * scale), oy, 0, i * 0x200 / 4, 0, 0, 0);
+            sceGuSpriteMode(0x80, 0x110, (int)(scale * 128.0f), (int)h);
+            sceGuDrawSprite((int)(ox + (i * 0x200 / 4) * scale), oy, 0, i * 0x200 / 4, 0, 0, 0);
             i++;
         } while (i < 4);
-        sceGuDisable(0x15, 1);
-        func_08996680();
-        func_08996750(0, 0);
+        sceGuSetStatus(0x15, 1);
+        sceGuFinish();
+        sceGuSync(0, 0);
         if (g_MoviePlayback.on) {
             sceGuStart(0, D_08ADFDC0, 0x10000);
             sceGuBlendFunc(0, 2, 3, 0, 0);
             sceGuEnable(4);
-            func_0899699C(9);
-            func_08996FA8(ClampFloatToInt(Clamp(g_MoviePlayback.count / 5.0f, 0.0f, 1.0f) * 255.0f, 0, 255) << 24);
+            sceGuDisable(9);
+            sceGuColor(ClampFloatToInt(Clamp(g_MoviePlayback.count / 5.0f, 0.0f, 1.0f) * 255.0f, 0, 255) << 24);
             sceGuDrawArray(6, 0x800100, 2, 0, D_08A1D354);
             sceGuEnable(9);
-            func_08996680();
-            func_08996750(0, 0);
+            sceGuFinish();
+            sceGuSync(0, 0);
             g_MoviePlayback.count++;
         }
     }

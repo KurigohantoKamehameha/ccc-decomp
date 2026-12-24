@@ -38,7 +38,7 @@ extern char *strstr(const char *, const char *);
 extern int sprintf(char *, const char *, ...);
 extern void *CollisionData_Load(const char *, int);
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
-extern void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
+extern void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec4A *);
 extern void *FieldAsset_AddCollision(void *, int, Mat44A *);
 void Field_LoadFld(BgField *s, Actor *a, int id) {
     const char *tbl[0x1A];
@@ -85,7 +85,7 @@ found:
     pos.y = a->y;
     pos.z = a->z;
     pos.w = 1.0f;
-    func_08998CAC(&m, &m, &pos);
+    Vfpu_Mat4Translate(&m, &m, &pos);
     if (a->collisionData) {
         a->collision = FieldAsset_AddCollision(a->collisionData, 0, &m);
         ((Slot *)s->partCollisions)[idx].collision = FieldAsset_AddCollision(a->collisionData, 0, &m);

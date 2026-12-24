@@ -14,14 +14,14 @@ void CharaAssets_Update(void);
 void Layout_SetPartNamed(Layout *, const char *, int);
 void *Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, void *, Vec2WA *);
-void func_089986A8(Vec2WA *, Vec2WA *, Vec2WA *);
+void Vfpu_Vec2Add(Vec2WA *, Vec2WA *, Vec2WA *);
 void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2WA *);
 void Layout_Update(Layout *);
 void StatusMenu_UpdatePlayerPanel(StatusMenu *);
 void StatusMenu_UpdateServantPanel(StatusMenu *);
 void StatusMenu_PositionSurfaces(StatusMenu *);
 void StatusMenu_Close(void);
-inline Vec2WA Add(Vec2WA &a, Vec2WA &b) { Vec2WA r; func_089986A8(&r, &a, &b); return r; }
+inline Vec2WA Add(Vec2WA &a, Vec2WA &b) { Vec2WA r; Vfpu_Vec2Add(&r, &a, &b); return r; }
 void StatusMenu_Update(StatusMenu *menu)
 {
     StatusMenu_CallState(((char *)&menu->state), menu);

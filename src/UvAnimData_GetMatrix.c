@@ -25,11 +25,11 @@ typedef struct Mat2 {
 
 void UvAnimData_FindKeys(UvAnimData *, int, Key **, Key **, float);
 void Vfpu_Mat4Identity(Mat *);
-float func_089991EC(float);
+float Vfpu_Fabsf(float);
 void Math_Lerp(float *, float, float, float);
-void func_08998ACC(Mat2 *);
+void Vfpu_Mat2Identity(Mat2 *);
 void sceVfpuMatrix2RotZ(Mat2 *, float, Mat2 *);
-void func_08998AEC(Vec2 *, Mat2 *, Vec2 *);
+void Vfpu_Mat2TransformVec2(Vec2 *, Mat2 *, Vec2 *);
 
 int UvAnimData_GetMatrix(UvAnimData *o, int id, Mat *m, float t) {
     Track *tr = o->data;
@@ -48,7 +48,7 @@ int UvAnimData_GetMatrix(UvAnimData *o, int id, Mat *m, float t) {
             Mat2 r;
             Vec2 d;
             Vec2 s;
-            float u = func_089991EC(b->frame * step - t - step);
+            float u = Vfpu_Fabsf(b->frame * step - t - step);
             if (u != 0.0f) u /= step;
             p.x = 0.0f;
             p.y = 0.0f;
@@ -57,11 +57,11 @@ int UvAnimData_GetMatrix(UvAnimData *o, int id, Mat *m, float t) {
             if (a->rot != 0.0f || b->rot != 0.0f) Math_Lerp(&rot, a->rot, b->rot, u);
             if (a->x != 0.0f || b->x != 0.0f) Math_Lerp(&p.x, a->x, b->x, u);
             if (a->y != 0.0f || b->y != 0.0f) Math_Lerp(&p.y, a->y, b->y, u);
-            func_08998ACC(&r);
+            Vfpu_Mat2Identity(&r);
             sceVfpuMatrix2RotZ(&r, rot, &r);
             s.x = p.x;
             s.y = p.y;
-            func_08998AEC(&d, &r, &s);
+            Vfpu_Mat2TransformVec2(&d, &r, &s);
             m->x = d.x;
             m->y = d.y;
             return 1;

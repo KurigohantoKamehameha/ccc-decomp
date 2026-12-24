@@ -7,8 +7,8 @@ extern "C" {
 void Vfpu_Mat4Identity(Mat4Axes *);
 void sceVfpuMatrix4RotX(Mat4Axes *, Mat4Axes *, float);
 void sceVfpuMatrix4RotY(Mat4Axes *, Mat4Axes *, float);
-void func_08998CAC(Mat4Axes *, Mat4Axes *, Vec4A *);
-void func_08998BD4(Vec4A *, Mat4Axes *, Vec4A *);
+void Vfpu_Mat4Translate(Mat4Axes *, Mat4Axes *, Vec4A *);
+void Vfpu_Mat4TransformVec4(Vec4A *, Mat4Axes *, Vec4A *);
 void *memcpy(void *, const void *, unsigned);
 double fabs(double);
 float sceVfpuScalarAtan2(float, float);
@@ -96,7 +96,7 @@ extern "C" void Actor_UpdateGround(Actor *actor)
         Mat4Axes matrix;
         Vfpu_Mat4Identity(&matrix);
         sceVfpuMatrix4RotY(&matrix, &matrix, yaw);
-        func_08998CAC(&matrix, &matrix, &position);
+        Vfpu_Mat4Translate(&matrix, &matrix, &position);
         memcpy(&actor->right, &matrix, 0x40);
         actor->position.x = actor->pos.x;
         actor->position.y = actor->pos.y;

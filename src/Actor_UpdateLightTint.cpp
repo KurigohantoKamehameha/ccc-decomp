@@ -8,7 +8,7 @@ LightBoxList *BgField_GetLightBox(void);
 void Actor_GetPos(Actor *, Vec3A *);
 void Vfpu_Mat4Identity(Mat44A *);
 void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
-void func_08998CAC(Mat44A *, Mat44A *, Vec3A *);
+void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec3A *);
 int Box_ContainsPoint(Vec3A *, Vec3A *, Vec3A *, Mat44A *);
 int Event_IsActive(void);
 FieldObj *FieldObj_FindNearest(Vec3A *, int, int, float *);
@@ -50,7 +50,7 @@ extern "C" void Actor_UpdateLightTint(Actor *actor)
                     Mat44A matrix;
                     Vfpu_Mat4Identity(&matrix);
                     sceVfpuMatrix4RotY(&matrix, &matrix, box->yaw);
-                    func_08998CAC(&matrix, &matrix, &box->position);
+                    Vfpu_Mat4Translate(&matrix, &matrix, &box->position);
                     if (Box_ContainsPoint(&pos, &box->lo, &box->hi, &matrix)) {
                         boxColor = box->color;
                         inBox = true;

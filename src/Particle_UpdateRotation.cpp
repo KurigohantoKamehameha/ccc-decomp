@@ -10,8 +10,8 @@ void Vfpu_Mat4Identity(Mat44A *);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void Vfpu_Vec3Sub(Vec4A *, const float *, const float *);
 void Vfpu_Vec3Normalize(Vec4A *, const Vec4A *);
-float func_08998954(const Vec4A *, const Vec4A *);
-void func_08998984(Vec4A *, const Vec4A *, const Vec4A *);
+float Vfpu_Vec3Dot(const Vec4A *, const Vec4A *);
+void Vfpu_Vec3Cross(Vec4A *, const Vec4A *, const Vec4A *);
 float sceVfpuScalarAcos(float);
 void Mat4_FromAxisAngle(Mat44A *, const Mat44A *, const Vec4A *, float);
 void Mat4_RotateYXZ(Mat44A *, const Mat44A *, float, float, float);
@@ -20,10 +20,10 @@ void sceVfpuMatrix4RotX(Mat44A *, const Mat44A *, float);
 void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
 void sceVfpuMatrix4RotZ(Mat44A *, const Mat44A *, float);
 static inline void Align(Mat44A *a, const Vec4A *ref, const Vec4A *d, Vec4A *ax, float *flip) {
-    float dot = func_08998954(ref, d);
+    float dot = Vfpu_Vec3Dot(ref, d);
     if (dot >= 0.999999f) { Vfpu_Mat4Identity(a); return; }
     if (dot <= -0.999999f) { Vfpu_Mat4Identity(a); *flip = -1.0f; return; }
-    func_08998984(ax, ref, d);
+    Vfpu_Vec3Cross(ax, ref, d);
     if (!(ax->x == 0.0f && ax->y == 0.0f && ax->z == 0.0f)) Mat4_FromAxisAngle(a, a, ax, sceVfpuScalarAcos(dot));
 }
 static inline void Rot3(Particle *o, float x, float y, float z) {

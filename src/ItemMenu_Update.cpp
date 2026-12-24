@@ -19,14 +19,14 @@ extern const char *g_ItemMenuSharCsr00Part, *g_ItemMenuCodeIcon01Part, *g_ItemMe
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, Pos2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
-Pos2 func_089986A8(const Pos2 &, const Pos2 &);
+Pos2 Vfpu_Vec2Add(const Pos2 &, const Pos2 &);
 void Layout_SetPartAlpha(void *, int, Color);
 void ScrollBar_SetAlphaFromColor(void *, int);
 void ScrollBar_SetPos(void *, Pos2 *);
 void ScrollBar_Update(void *);
 void ItemMenu_Close(void);
 }
-inline Pos2 operator+(const Pos2 &a, const Pos2 &b) { return func_089986A8(a, b); }
+inline Pos2 operator+(const Pos2 &a, const Pos2 &b) { return Vfpu_Vec2Add(a, b); }
 inline void Ind::SetColor(Color c) { for (int i = 0; i < n; i++) Layout_SetPartAlpha(this, i, c); }
 extern "C" void ItemMenu_Update(S *s)
 {
@@ -41,7 +41,7 @@ extern "C" void ItemMenu_Update(S *s)
     Data t = s->d;
     int row = s->tab == 0 ? t.b : t.d;
     Pos2 off(-1.0f, (float)row * 21.0f);
-    Pos2 at = func_089986A8(pos, off);
+    Pos2 at = Vfpu_Vec2Add(pos, off);
     out = at;
     s->ind.pos = out;
     {

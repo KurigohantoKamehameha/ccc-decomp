@@ -10,7 +10,7 @@ struct Eff { char p[0x92]; short trackIds[32]; };
 extern "C" {
 extern Src *g_EffectFollowTarget;
 void Vfpu_Mat4Identity(Mat *); void EffectContext_UpdateFrustum(void); void EffectContext_BeginUpdate(Eff *); Ent *EffectTrackPool_Get(int); Group *EmitterPool_Get(int);
-Unit *ParticleList_First(void *); Unit *ParticleList_Next(void *); void func_08998B90(Mat *, Mat *); Node *ParticlePool_GetMatrix(int);
+Unit *ParticleList_First(void *); Unit *ParticleList_Next(void *); void Vfpu_Mat4Copy(Mat *, Mat *); Node *ParticlePool_GetMatrix(int);
 void EffectModel_SetScale(void *, float, float, float); void EffectModel_SetRotation(void *, Node *); void EffectModel_UpdateMatrix(void *); void Emitter_BuildQuads(Group *);
 int EffectFollow_Update(Eff *eff)
 {
@@ -45,7 +45,7 @@ int EffectFollow_Update(Eff *eff)
                 if (!(u->flags & 0x40))
                     continue;
                 Mat t;
-                func_08998B90(&t, &u->matrix);
+                Vfpu_Mat4Copy(&t, &u->matrix);
                 Node *q = ParticlePool_GetMatrix(u->node);
                 if (q) {
                     q->x += t.t.x;

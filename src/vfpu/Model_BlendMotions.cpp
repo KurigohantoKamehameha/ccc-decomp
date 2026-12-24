@@ -127,7 +127,7 @@ extern "C" int Model_FindBone(AnimatedModel *, int);
 extern "C" int Model_GetBoneId(AnimatedModel *, int);
 extern "C" AnimatedBone *Model_FindBaseBone(AnimatedModel *, int);
 extern "C" void sceVfpuQuaternionSlerp(void *, const void *, const void *, float);
-extern "C" void func_08998858(void *, const void *, const void *, float);
+extern "C" void Vfpu_Vec3Lerp(void *, const void *, const void *, float);
 extern "C" void Model_BlendMotions(AnimatedModel *);
 extern "C" bool Motion_GetTransform(Motion *, int, float, Vec4 *, Vec4 *, Vec4 *, AnimatedBone *);
 
@@ -229,8 +229,8 @@ extern "C" void Model_BlendMotions(AnimatedModel *model)
             }
             if (ok == true) {
                 sceVfpuQuaternionSlerp(&quaternion, &nextQuaternion, &quaternion, model->blend);
-                func_08998858(&scale, &nextScale, &scale, model->blend);
-                func_08998858(&position, &nextPosition, &position, model->blend);
+                Vfpu_Vec3Lerp(&scale, &nextScale, &scale, model->blend);
+                Vfpu_Vec3Lerp(&position, &nextPosition, &position, model->blend);
                 if (i == first || i == second) {
                     position.x *= model->rootScale.x;
                     position.y *= model->rootScale.y;

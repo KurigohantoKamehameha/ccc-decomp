@@ -3,7 +3,7 @@
 
 # --- libgu (statically linked, ~0x08996000-0x08998700) ---
 0x08996944 sceGuEnable?          # called with GU state ids (9=TEXTURE_2D, 4=BLEND); 62 callers
-0x089969F8 sceGuDisable?         # 81 callers
+0x089969F8 sceGuSetStatus?         # 81 callers
 0x08996A90 sceGuSetMatrix        # (type, ScePspFMatrix4*) -> 0x089978E8(ctx,type,mtx); 51 callers
 0x08996ABC sceGuDrawArray        # (prim, vtype, count, indices, vertices); 54 callers, emits VTYPE/BASE/IADDR/VADDR/PRIM
 0x08996B8C sceGuDrawArrayN       # 9 callers

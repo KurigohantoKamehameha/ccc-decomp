@@ -3,11 +3,11 @@
 #include "game/popup_dialog.h"
 #include "game/vec_copy.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-extern "C" Pos2 *func_089986A8(Pos2 *, const Pos2 *, const Pos2 *);
+extern "C" Pos2 *Vfpu_Vec2Add(Pos2 *, const Pos2 *, const Pos2 *);
 inline Pos2 operator+(const Pos2 &a, const Pos2 &b)
 {
     Pos2 r;
-    func_089986A8(&r, &a, &b);
+    Vfpu_Vec2Add(&r, &a, &b);
     return r;
 }
 inline Pos2 &operator+=(Pos2 &pos, const Pos2 &offset)

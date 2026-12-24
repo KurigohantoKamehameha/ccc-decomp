@@ -5,9 +5,9 @@ extern "C" {
 union Color { int word; unsigned char rgba[4]; };
 
 extern const char s_tab_font00[1], s_font_00_4[1]; extern int g_NameEntryTableReady0, g_NameEntryTableReady1, g_NameEntryTableReady2; extern Pos2W g_NameEntryTablePos0, g_NameEntryTablePos1, g_NameEntryTablePos2;
-int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Pos2W *); Color Layout_GetPartColor(Layout *, int); const char *StringList_Find(void *, int); void Layout_DrawText(Layout *, Pos2W *, Pos2W *, const char *, Color, int, int); void func_089986A8(Pos2W *, const Pos2W *, const Pos2W *);
+int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Pos2W *); Color Layout_GetPartColor(Layout *, int); const char *StringList_Find(void *, int); void Layout_DrawText(Layout *, Pos2W *, Pos2W *, const char *, Color, int, int); void Vfpu_Vec2Add(Pos2W *, const Pos2W *, const Pos2W *);
 }
-inline Pos2W Add(const Pos2W &a, const Pos2W &b) { Pos2W t; func_089986A8(&t, &a, &b); return t; }
+inline Pos2W Add(const Pos2W &a, const Pos2W &b) { Pos2W t; Vfpu_Vec2Add(&t, &a, &b); return t; }
 inline void AddTo(Pos2W &d, const Pos2W &b) { d = Add(d, b); }
 inline void SetRgb(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g; c.rgba[2] = b; }
 inline void AddP(Pos2W *d, const Pos2W *b) { *d = Add(*d, *b); }

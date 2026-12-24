@@ -11,8 +11,8 @@ Mat44A *Mat4_ScaleRow0(Mat44A *, const Mat44A *, float);
 Mat44A *Mat4_ScaleRow1(Mat44A *, const Mat44A *, float);
 Mat44A *Mat4_ScaleRow2(Mat44A *, const Mat44A *, float);
 Mat44A *Mat4_RotateYXZ(Mat44A *, const Mat44A *, float, float, float);
-Vec4A *func_089989F8(Vec4A *, float, float, float, float);
-Mat44A *func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
+Vec4A *Vfpu_Vec4Set(Vec4A *, float, float, float, float);
+Mat44A *Vfpu_Mat4Translate(Mat44A *, const Mat44A *, const Vec4A *);
 }
 extern "C" void ScreenBreak_BuildQuadMatrices()
 {
@@ -28,8 +28,8 @@ extern "C" void ScreenBreak_BuildQuadMatrices()
         Mat4_ScaleRow1(&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].y);
         Mat4_ScaleRow2(&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].z);
         Mat4_RotateYXZ(&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->rotation[i].x, g_ScreenBreak.work->rotation[i].y, g_ScreenBreak.work->rotation[i].z);
-        func_089989F8(&center, g_ScreenBreak.work->position[i].x, g_ScreenBreak.work->position[i].y, g_ScreenBreak.work->position[i].z, 0.0f);
-        func_08998CAC(&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], &center);
+        Vfpu_Vec4Set(&center, g_ScreenBreak.work->position[i].x, g_ScreenBreak.work->position[i].y, g_ScreenBreak.work->position[i].z, 0.0f);
+        Vfpu_Mat4Translate(&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], &center);
         Vfpu_Mat4Identity(&m);
         m.m[3][0] = pts[0].x;
         m.m[3][1] = pts[0].y;

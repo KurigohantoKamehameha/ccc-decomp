@@ -7,7 +7,7 @@ struct Cam { char p00[0x48]; int flags; char p4C[0x24]; Pos3W viewEye, viewTarge
 struct Pd { char pad0[0x3C]; int pressed6; char pad40[0x4]; int pressed7; };
 struct Tm { char pad0[0xC]; float fC; };
 extern "C" { void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float); void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *); float Vfpu_Sqrtf(float);
-Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Pos3W *); float Actor_GetYaw(Actor *); float *Field_GetPoint(int, int *); int Segment_ClosestPoint(Pos3W *, Pos3W *, Pos3W *, Pos3W *); int Event_IsActive(void); float Angle_AbsDiffRad(float, float); float func_08999470(float); float func_08999448(float); void *BgField_GetCollision(void); void *BgField_GetCollisionList(void); int CollisionData_RayCast(void *, Pos3W *, Pos3W *, int, int, Pos3W *, int, int, int); int CollisionGroup_RayCast(void *, Pos3W *, Pos3W *, int, Pos3W *, Pos3W *, int); int FieldObj_RayCast(Pos3W *, Pos3W *, Pos3W *, Pos3W *); void Model_GetWorldMatrixById(int *, int, Mat4A *); double fabs(double);
+Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Pos3W *); float Actor_GetYaw(Actor *); float *Field_GetPoint(int, int *); int Segment_ClosestPoint(Pos3W *, Pos3W *, Pos3W *, Pos3W *); int Event_IsActive(void); float Angle_AbsDiffRad(float, float); float Vfpu_Sinf(float); float Vfpu_Cosf(float); void *BgField_GetCollision(void); void *BgField_GetCollisionList(void); int CollisionData_RayCast(void *, Pos3W *, Pos3W *, int, int, Pos3W *, int, int, int); int CollisionGroup_RayCast(void *, Pos3W *, Pos3W *, int, Pos3W *, Pos3W *, int); int FieldObj_RayCast(Pos3W *, Pos3W *, Pos3W *, Pos3W *); void Model_GetWorldMatrixById(int *, int, Mat4A *); double fabs(double);
 extern Pd g_Pad; extern Tm *g_CameraParams; extern const double D_089B0360, D_089B0368; }
 inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline Pos3W operator-(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
@@ -131,9 +131,9 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
         at.x = pp.x;
         at.y = pp.y + cam->TargetHeight();
         at.z = pp.z;
-        eye.x = pp.x + func_08999470(cam->smoothYaw) * cam->distance;
+        eye.x = pp.x + Vfpu_Sinf(cam->smoothYaw) * cam->distance;
         eye.y = pp.y;
-        eye.z = pp.z + func_08999448(cam->smoothYaw) * cam->distance;
+        eye.z = pp.z + Vfpu_Cosf(cam->smoothYaw) * cam->distance;
         {
             Pos3W ra, rb, hit;
             ra.x = eye.x;

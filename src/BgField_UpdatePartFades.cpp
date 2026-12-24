@@ -3,7 +3,7 @@
 #include "game/block_cell.h"
 #include "game/vec.h"
 #include "game/bg_field.h"
-extern "C" { void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *); float Vfpu_Sqrtf(float); float func_089991EC(float); }
+extern "C" { void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *); float Vfpu_Sqrtf(float); float Vfpu_Fabsf(float); }
 inline void Copy(Vec3WA &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
@@ -63,7 +63,7 @@ extern "C" void BgField_UpdatePartFades(BgField *o, Vec3WA *pos, float size)
                                 Sub(t, *e->pos, *pos);
                                 d = t;
                                 d.y = zero;
-                                float len = func_089991EC(Len(d));
+                                float len = Vfpu_Fabsf(Len(d));
                                 if (dist <= len) { len -= dist; if (!(len < 5.0f)) { len = 1.0f - (len - 5.0f) / 5.0f; e->a = len; if (len < zero) e->a = zero; } else { e->a = 1.0f; } } else { e->a = 1.0f; }
                             }
                         }

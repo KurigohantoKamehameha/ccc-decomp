@@ -8,8 +8,8 @@ extern "C" {
 void Vfpu_Mat4Identity(Mat4Axes *);
 void sceVfpuMatrix4RotX(Mat4Axes *, Mat4Axes *, float);
 void sceVfpuMatrix4RotY(Mat4Axes *, Mat4Axes *, float);
-void func_08998CAC(Mat4Axes *, Mat4Axes *, Vec4A *);
-void func_08998BD4(Vec4A *, Mat4Axes *, Vec4A *);
+void Vfpu_Mat4Translate(Mat4Axes *, Mat4Axes *, Vec4A *);
+void Vfpu_Mat4TransformVec4(Vec4A *, Mat4Axes *, Vec4A *);
 void *memcpy(void *, const void *, unsigned);
 double fabs(double);
 float sceVfpuScalarAtan2(float, float);
@@ -36,8 +36,8 @@ extern int g_StickSteerFlags;
 extern float g_StickSteerYaw;
 float Camera_GetYaw(Camera *);
 float Actor_GetStickTurn(Actor *, int *);
-float func_08988F74(float);
-float func_08988E4C(float);
+float sinf(float);
+float cosf(float);
 void Actor_SetRotationVec(Actor *, Pos3W *);
 }
 
@@ -98,15 +98,15 @@ extern "C" void Actor_UpdateSteering(Actor *actor)
             Vec4A position;
             Pos3W rotation;
             Mat4Axes matrix;
-            float x = actor->pos.x + actor->speed * actor->speedScale * func_08988F74(angle) * dt;
-            float z = actor->pos.z + actor->speed * actor->speedScale * func_08988E4C(angle) * dt;
+            float x = actor->pos.x + actor->speed * actor->speedScale * sinf(angle) * dt;
+            float z = actor->pos.z + actor->speed * actor->speedScale * cosf(angle) * dt;
             position.x = x;
             position.z = z;
             position.y = actor->pos.y;
             position.w = 1.0f;
             Vfpu_Mat4Identity(&matrix);
             sceVfpuMatrix4RotY(&matrix, &matrix, angle);
-            func_08998CAC(&matrix, &matrix, &position);
+            Vfpu_Mat4Translate(&matrix, &matrix, &position);
             memcpy(&actor->right, &matrix, 0x40);
             rotation.x = 0.0f;
             rotation.y = angle;

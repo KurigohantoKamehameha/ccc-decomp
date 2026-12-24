@@ -2,8 +2,8 @@
 #include "game/gfx_vertex.h"
 
 struct Point { float x; float y; Point() {} void Set(float a, float b) { x = a; y = b; } void SetR(const float &a, const float &b) { x = a; y = b; } void SetYX(float a, float b) { y = b; x = a; } void X(float a) { x = a; } void Y(float a) { y = a; } Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
-extern "C" Point *func_089986A8(Point *, const Point *, const Point *);
-inline Point operator+(const Point &a, const Point &b) { Point r; func_089986A8(&r, &a, &b); return r; }
+extern "C" Point *Vfpu_Vec2Add(Point *, const Point *, const Point *);
+inline Point operator+(const Point &a, const Point &b) { Point r; Vfpu_Vec2Add(&r, &a, &b); return r; }
 inline Point &operator+=(Point &pos, const Point &offset) { pos = pos + offset; return pos; }
 struct Color { unsigned int v; };
 struct LayoutView : Layout { void SetC(Color c); };

@@ -21,8 +21,8 @@ int Layout_DrawPart(MobLayout *, MobPart *, int, int, float, float);
 void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void Vfpu_Mat4Identity(Mat44A *);
-void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
-void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
+void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec4A *);
+void Vfpu_Mat4TransformVec4(Vec4A *, Mat44A *, Vec4A *);
 TexRef *TexBank_GetImage(int);
 int GfxCmd_PushCallback(void (*)(void), int, int);
 int GfxCmd_PushRecolor(int, int, int);
@@ -92,7 +92,7 @@ int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float 
             p.z = 0.0f;
             p.w = 1.0f;
             Vfpu_Mat4Identity(&t);
-            func_08998CAC(&t, &t, &p);
+            Vfpu_Mat4Translate(&t, &t, &p);
             Vfpu_Mat4Mul(&m, &m, &t);
             VUV(0, 0.0f, 0.0f)
             VUV(1, (float)img->width, 0.0f)
@@ -104,7 +104,7 @@ int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float 
                 CORNER(2, -(float)img->halfWidth, (float)img->halfHeight)
                 CORNER(3, (float)img->halfWidth, (float)img->halfHeight)
                 for (i = 0; i < 4; i++) {
-                    func_08998BD4(&p, &m, &c[i]);
+                    Vfpu_Mat4TransformVec4(&p, &m, &c[i]);
                     VPOS(i, p.x, p.y)
                 }
             } else {

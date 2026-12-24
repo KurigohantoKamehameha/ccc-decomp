@@ -19,7 +19,7 @@ void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void sceVfpuMatrix4RotX(Mat44A *, const Mat44A *, float);
 void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
 void sceVfpuMatrix4RotZ(Mat44A *, const Mat44A *, float);
-void func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
+void Vfpu_Mat4Translate(Mat44A *, const Mat44A *, const Vec4A *);
 void *memcpy(void *, const void *, unsigned int);
 static inline void Apply4(Mob *o, MobPart *p, MobKey *k, MobAnim *h, int i, int t) { if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) { p->imageIndex = ((MobKey *)o->keys)[i].imageIndex; p->drawOrder = ((MobKey *)o->keys)[i].drawOrder; p->color.word = ((MobKey *)o->keys)[i].color.word; } }
 MobAnimEntry *Mob_StartAnim(Mob *o, int pack, int id, int frame) {
@@ -42,7 +42,7 @@ MobAnimEntry *Mob_StartAnim(Mob *o, int pack, int id, int frame) {
                 sceVfpuMatrix4RotX(&a, &a, ((MobKey *)o->keys)->rotX * 0.017453292f);
                 sceVfpuMatrix4RotZ(&a, &a, ((MobKey *)o->keys)->rotZ * 0.017453292f);
                 v.x = ((MobKey *)o->keys)->x; v.y = ((MobKey *)o->keys)->y; v.z = 0.0f; v.w = 1.0f;
-                func_08998CAC(&a, &a, &v);
+                Vfpu_Mat4Translate(&a, &a, &v);
                 v.x = ((MobKey *)o->keys)->scaleX / 100.0f + 1.0f; v.y = ((MobKey *)o->keys)->scaleY / 100.0f + 1.0f; v.z = 1.0f; v.w = 1.0f;
                 Vfpu_Mat4Identity(&s);
                 s.m[0][0] = v.x; s.m[1][1] = v.y; s.m[2][2] = v.z;

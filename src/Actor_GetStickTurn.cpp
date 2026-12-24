@@ -7,11 +7,11 @@ extern "C" GameCamera *g_Camera;
 extern "C" {
 void Vfpu_Mat4Identity(Mat4Axes *);
 void sceVfpuMatrix4RotY(Mat4Axes *, Mat4Axes *, float);
-void func_08998BD4(Vec4A *, Mat4Axes *, Vec4A *);
+void Vfpu_Mat4TransformVec4(Vec4A *, Mat4Axes *, Vec4A *);
 float sceVfpuScalarAtan2(float, float);
-float func_08998954(const Pos3W *, const Pos3W *);
-void func_08998984(Pos3W *, const Pos3W *, const Pos3W *);
-float func_0898946C(float);
+float Vfpu_Vec3Dot(const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Cross(Pos3W *, const Pos3W *, const Pos3W *);
+float acosf(float);
 float Camera_GetYaw(Camera *);
 extern int g_StickSteerFlags;
 extern float g_StickSteerYaw;
@@ -24,7 +24,7 @@ inline void Transform(Pos3W &v, Mat4Axes &matrix)
     q.y = v.y;
     q.z = v.z;
     q.w = 1.0f;
-    func_08998BD4(&r, &matrix, &q);
+    Vfpu_Mat4TransformVec4(&r, &matrix, &q);
     if (r.w != 0.0f) {
         v.x = r.x / r.w;
         v.y = r.y / r.w;
@@ -100,13 +100,13 @@ extern "C" float Actor_GetStickTurn(Actor *actor, int *out)
         Transform(input, matrix);
         Normalize(normal, input);
         input = normal;
-        yaw = func_08998954(&forward, &input);
+        yaw = Vfpu_Vec3Dot(&forward, &input);
         if (yaw >= 0.99995f)
             yaw = 1.0f;
         else if (yaw <= -0.99995f)
             yaw = -1.0f;
-        yaw = func_0898946C(yaw);
-        func_08998984(cross, &forward, &input);
+        yaw = acosf(yaw);
+        Vfpu_Vec3Cross(cross, &forward, &input);
         forward = normal;
         if (forward.y < 0.0f)
             yaw = -yaw;

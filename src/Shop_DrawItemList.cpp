@@ -7,13 +7,13 @@ struct __attribute__((aligned(16))) V3 { float x, y, z; V3() { x = 0.0f; y = 0.0
 union Color { int word; unsigned char rgba[4]; };
 
 extern const char Shop_UpdateItemList_method[1], D_089A7898[1]; extern const char *g_ShopItemListSharPpt03Part, *g_ShopItemListItemIcon03Part, *g_ShopItemListSharNo0108Part, *g_ShopItemListSharCsr03Part2, *g_ShopItemListFont06Part, *g_ShopItemListSharNo0108Part2, *g_ShopItemListSharCsr03Part3, *g_ShopItemListFont06Part2; extern Pos2W g_LayoutTextScale; extern float g_DigitWidth; extern const float g_SmallDigitWidth, D_089B85DC; extern int g_ShopDigitImages[1], g_SurfaceHidden; extern unsigned int g_ShopDisabledColor;
-bool Shop_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, Pos2W *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_GetPartOffset3Named(void *, const char *, V3 *); int Shop_CountOwnedItems(Shop *); int Item_CountOwned(void); void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int); ItemParam *Shop_GetItemAt(Shop *, int); int Item_GetOwned(int, ItemParam **, int *); int Shop_CanBuyItem(ItemParam *, int, int); int Shop_CanSellItem(ItemParam *); int Shop_IsItemEntryKind2(Shop *, ItemParam *); int Item_GetIconImage(int, int); void Surface_SetResource(Surface *, int); Pos2W func_089986A8(const Pos2W *, const Pos2W *); void Number_DrawEx(int *, Pos2W *, Pos2W *, int, int, int, int, int, int, bool, int);
+bool Shop_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, Pos2W *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_GetPartOffset3Named(void *, const char *, V3 *); int Shop_CountOwnedItems(Shop *); int Item_CountOwned(void); void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int); ItemParam *Shop_GetItemAt(Shop *, int); int Item_GetOwned(int, ItemParam **, int *); int Shop_CanBuyItem(ItemParam *, int, int); int Shop_CanSellItem(ItemParam *); int Shop_IsItemEntryKind2(Shop *, ItemParam *); int Item_GetIconImage(int, int); void Surface_SetResource(Surface *, int); Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *); void Number_DrawEx(int *, Pos2W *, Pos2W *, int, int, int, int, int, int, bool, int);
 }
 inline void Col(Surface *p, int c) { p->color = c; }
 inline void Pos(Surface *p, const Pos2W &v) { p->pos = v; }
 inline void Off(Surface *p) { p->flags &= ~g_SurfaceHidden; }
 inline Pos2W DigitSize() { Pos2W r(g_SmallDigitWidth, D_089B85DC); return r; }
-inline Pos2W Add(const Pos2W &a, const Pos2W &b) { Pos2W r = func_089986A8(&a, &b); return r; }
+inline Pos2W Add(const Pos2W &a, const Pos2W &b) { Pos2W r = Vfpu_Vec2Add(&a, &b); return r; }
 inline void Rgb2(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g; c.rgba[2] = b; }
 inline void Rgbu(Color &c, unsigned int v) { Rgb2(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF); }
 extern "C" void Shop_DrawItemList(Shop *shop)

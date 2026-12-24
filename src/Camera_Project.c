@@ -4,14 +4,14 @@
 #include "game/vec.h"
 
 extern void *memcpy(void *, const void *, unsigned int);
-extern void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
+extern void Vfpu_Mat4TransformVec4(Vec4A *, Mat44A *, Vec4A *);
 static inline void xform(Vec3 *v, Mat44A *m) {
     Vec4A out, in;
     in.x = v->x;
     in.y = v->y;
     in.z = v->z;
     in.w = 1.0f;
-    func_08998BD4(&out, m, &in);
+    Vfpu_Mat4TransformVec4(&out, m, &in);
     if (out.w != 0.0f) {
         v->x = out.x / out.w;
         v->y = out.y / out.w;

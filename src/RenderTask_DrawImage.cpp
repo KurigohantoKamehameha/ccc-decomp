@@ -7,7 +7,7 @@ extern "C" {
 extern int g_DialogTextLayer;
 void *memcpy(void *, const void *, unsigned int);
 void RenderTask_ApplyCamera(Mat4A *, Item *);
-void func_08998BD4(Vec4A *, Mat4A *, Vec4A *);
+void Vfpu_Mat4TransformVec4(Vec4A *, Mat4A *, Vec4A *);
 int Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
 }
 static __inline void Draw(MobLayout *o, Item *e, TexColorVertex *v)
@@ -58,16 +58,16 @@ int RenderTask_DrawImage(MobLayout *o, Item *e)
             float w = (float)(e->w >> 1);
             float h = (float)(e->h >> 1);
             p.x = -w; p.y = -h; p.z = 0.0f; p.w = 1.0f;
-            func_08998BD4(&p, &m, &p);
+            Vfpu_Mat4TransformVec4(&p, &m, &p);
             vt[0].x = p.x; vt[0].y = p.y; vt[0].z = p.z;
             p.x = w; p.y = -h; p.z = 0.0f; p.w = 1.0f;
-            func_08998BD4(&p, &m, &p);
+            Vfpu_Mat4TransformVec4(&p, &m, &p);
             vt[1].x = p.x; vt[1].y = p.y; vt[1].z = p.z;
             p.x = -w; p.y = h; p.z = 0.0f; p.w = 1.0f;
-            func_08998BD4(&p, &m, &p);
+            Vfpu_Mat4TransformVec4(&p, &m, &p);
             vt[2].x = p.x; vt[2].y = p.y; vt[2].z = p.z;
             p.x = w; p.y = h; p.z = 0.0f; p.w = 1.0f;
-            func_08998BD4(&p, &m, &p);
+            Vfpu_Mat4TransformVec4(&p, &m, &p);
             vt[3].x = p.x; vt[3].y = p.y; vt[3].z = p.z;
             for (i = 0; i < 4; i++) vt[i].color = e->k.color;
             vt[0].u = 0.0f; vt[0].v = 0.0f;

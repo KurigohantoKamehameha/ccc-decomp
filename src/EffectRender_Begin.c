@@ -7,36 +7,36 @@ extern int g_EffectSavedGuState;
 extern int g_EffectSystem;
 int EffectContext_ClearCounters();
 int EffectRender_BeginStub();
-int func_08996A84();
-int func_08997078();
+int sceGuGetAllStatus();
+int sceGuShadeModel();
 int sceGuAlphaFunc();
 int sceGuDepthMask();
-int sceGuDisable();
+int sceGuSetStatus();
 void sceGuTexOffset(float u, float v);
 
 void EffectRender_Begin(void)
 
 {
   EffectContext_ClearCounters();
-  g_EffectSavedGuState = func_08996A84();
-  sceGuDisable(0,1);
+  g_EffectSavedGuState = sceGuGetAllStatus();
+  sceGuSetStatus(0,1);
   sceGuAlphaFunc(7,0,0xff);
-  sceGuDisable(1,1);
-  sceGuDisable(2,1);
-  sceGuDisable(3,0);
-  sceGuDisable(4,1);
-  sceGuDisable(5,0);
-  sceGuDisable(6,0);
-  sceGuDisable(7,0);
-  sceGuDisable(9,0);
-  sceGuDisable(10,0);
-  sceGuDisable(0xb,0);
-  sceGuDisable(0xc,0);
-  sceGuDisable(0xd,0);
-  sceGuDisable(0xe,0);
-  sceGuDisable(0x15,0);
+  sceGuSetStatus(1,1);
+  sceGuSetStatus(2,1);
+  sceGuSetStatus(3,0);
+  sceGuSetStatus(4,1);
+  sceGuSetStatus(5,0);
+  sceGuSetStatus(6,0);
+  sceGuSetStatus(7,0);
+  sceGuSetStatus(9,0);
+  sceGuSetStatus(10,0);
+  sceGuSetStatus(0xb,0);
+  sceGuSetStatus(0xc,0);
+  sceGuSetStatus(0xd,0);
+  sceGuSetStatus(0xe,0);
+  sceGuSetStatus(0x15,0);
   sceGuDepthMask(1);
-  func_08997078(1);
+  sceGuShadeModel(1);
   sceGuTexOffset(0,0);
   if ((g_EffectSystem & 0x10) != 0) {
     EffectRender_BeginStub();

@@ -8,7 +8,7 @@ void sceGuSetMatrix(int, Mat4A *);
 void EffectCamera_LoadNear(float *);
 void EffectCamera_LoadFar(float *);
 void sceVfpuOrthoMatrix(Mat4A *, float, float, float, float, float, float);
-void func_089994E4(Mat4A *, Vec3W *, Vec3W *, Vec3W *);
+void Vfpu_Mat4LookAt(Mat4A *, Vec3W *, Vec3W *, Vec3W *);
 void EffectRender_SetProjection(int mode)
 {
     if (mode == 0) {
@@ -30,7 +30,7 @@ void EffectRender_SetProjection(int mode)
         eye.x = 0.0f; eye.y = 0.0f; eye.z = 0.0f; eye.w = 0;
         at.x = 0.0f; at.y = 0.0f; at.z = 1.0f; at.w = 0;
         up.x = 0.0f; up.y = 1.0f; up.z = 0.0f; up.w = 0;
-        func_089994E4(&v, &at, &eye, &up);
+        Vfpu_Mat4LookAt(&v, &at, &eye, &up);
         sceGuSetMatrix(1, &v);
     }
 }

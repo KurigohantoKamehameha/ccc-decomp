@@ -11,7 +11,7 @@ struct Cam {
     struct Vec3 up;
 };
 extern struct Cam *g_Camera;
-void func_08998984(struct Vec3 *, void *, void *);
+void Vfpu_Vec3Cross(struct Vec3 *, void *, void *);
 struct Mat44 *EffectCamera_GetBasis(struct Mat44 *a0) {
     struct Vec3 tmp;
     struct Vec4A target;
@@ -45,9 +45,9 @@ struct Mat44 *EffectCamera_GetBasis(struct Mat44 *a0) {
     }
     Vfpu_Vec3Sub(&zaxis, &target, &pos);
     Vfpu_Vec3Normalize(&zaxis, &zaxis);
-    func_08998984(&xaxis, &up, &zaxis);
+    Vfpu_Vec3Cross(&xaxis, &up, &zaxis);
     Vfpu_Vec3Normalize(&xaxis, &xaxis);
-    func_08998984(&yaxis, &zaxis, &xaxis);
+    Vfpu_Vec3Cross(&yaxis, &zaxis, &xaxis);
     Vfpu_Vec3Normalize(&yaxis, &yaxis);
     a0->m[0][0] = xaxis.x; a0->m[0][1] = xaxis.y; a0->m[0][2] = xaxis.z; a0->m[0][3] = 0.0f;
     a0->m[1][0] = yaxis.x; a0->m[1][1] = yaxis.y; a0->m[1][2] = yaxis.z; a0->m[1][3] = 0.0f;

@@ -11,7 +11,7 @@ void Vfpu_Mat4Identity(Mat *);
 void sceVfpuMatrix4RotX(Mat *, Mat *, float);
 void sceVfpuMatrix4RotY(Mat *, Mat *, float);
 void sceVfpuMatrix4RotZ(Mat *, Mat *, float);
-void func_08998C3C(Mat *, Mat *, float);
+void Vfpu_Mat4Scale(Mat *, Mat *, float);
 void Model_RebuildBonesSkipping(void *, int, const void *, int);
 extern const int D_089A85A8[1], D_089A8584[1], D_089A8594[1], D_089A859C[1], D_089A85B4[1], D_089A85CC[1];
 void LookAt_ApplyHead(ActorMotion *motion)
@@ -29,7 +29,7 @@ void LookAt_ApplyHead(ActorMotion *motion)
         if (!((*(int *)&motion->flags) & 2)) sceVfpuMatrix4RotY(&m, &m, (motion->y.origin + motion->y.current) * 0.017453292f);
         else sceVfpuMatrix4RotY(&m, &m, motion->offset.y * 0.017453292f);
         sceVfpuMatrix4RotZ(&m, &m, motion->offset.z * 0.017453292f);
-        func_08998C3C(&m, &m, 0.01f);
+        Vfpu_Mat4Scale(&m, &m, 0.01f);
         m.pos = pos;
         Model_SetBoneWorldMatrix((*(void * *)&motion->model), bone, &m);
         switch (motion->charaId) {

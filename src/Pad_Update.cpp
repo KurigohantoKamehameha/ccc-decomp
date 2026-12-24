@@ -9,7 +9,7 @@ extern int D_089BE7A8[16];
 int sceCtrlReadBufferPositive(Ctrl *, int);
 void Pad_Clear(Pad *);
 void Vec3_GetNormalizedXZ(V *, const V *);
-void func_08998A2C(V *, const V *, float);
+void Vfpu_Vec4Scale(V *, const V *, float);
 }
 static inline bool IsDown(Pad *p, int i) { return p->e[i].state == 0 || p->e[i].state == 1; }
 static inline bool IsUp(Pad *p, int i) { return p->e[i].state == 2 || p->e[i].state == 3; }
@@ -18,7 +18,7 @@ static inline float AbsF(float v) { return v < 0.0f ? -v : v; }
 static inline float MaxF(float a, float b) { float r = b; if (!(a <= b)) r = a; return r; }
 static inline int Center(int v) { v -= v > 128; return v - 127; }
 static inline float Axis(int v) { if (Abs(v) < 48) return 0.0f; return (float)(v - (v < 0 ? -48 : 48)) / 79.0f; }
-static inline V operator*(const V &a, float k) { V r; func_08998A2C(&r, &a, k); return r; }
+static inline V operator*(const V &a, float k) { V r; Vfpu_Vec4Scale(&r, &a, k); return r; }
 extern "C" void Pad_Update(Pad *p)
 {
     V unused, unused2;
