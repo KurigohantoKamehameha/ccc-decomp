@@ -1376,3 +1376,14 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   ends in the pitch sum gets priority 2250 and the 0x51EB851F chain 2045, so the sum takes s0. Forcing the opposite order in the
   allocator removes about half of the differences. The rest suggests the last argument of the second call is sign-extended later in
   the first scheduling pass than in our source. Types, inline helpers and compiler flags do not change it.
+
+## The two C++ array functions, not matched yet (2026-12-24)
+
+- Both compile with SNC `-O2 -g`; `-O2` and `-O4` and up are further off, and C, C++ and `-Xc=cp` give the same result.
+- `__0FRarray_new_general...` (0x089882EC): 3 instructions off, all registers match. A small inline helper that calls the allocator
+  and adds the prefix gives the branch-likely form (`bnel; addu`), written inline it stays a normal branch. A status variable (0 when
+  the allocation fails, 1 after the header is written, tested once after both) gives the right blocks and registers. Our build still
+  loads the 0 and the 1 and tests them; the target has only `b +3` and a dead second jump to the exit there.
+- `__0FUarray_delete_general...` (0x089885D8): 12 off, same length. Only the parameters `release_fn` and `sized` differ: the target
+  spills them before the first call and stores each one twice, ours keeps them in s0 and s1 until after it. Helper functions,
+  other loop shapes, early returns and extra tests around the body do not change that.
