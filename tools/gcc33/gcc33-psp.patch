@@ -278,7 +278,7 @@ index 0de8bbf..5b0cb0f 100644
  /* If defined, modifies the length assigned to instruction INSN as a
     function of the context in which it is used.  LENGTH is an lvalue
 diff --git a/gcc/config/mips/mips.md b/gcc/config/mips/mips.md
-index f90722e..48ec5bb 100644
+index f90722e..e13104b 100644
 --- a/gcc/config/mips/mips.md
 +++ b/gcc/config/mips/mips.md
 @@ -47,7 +47,9 @@
@@ -855,6 +855,26 @@ index f90722e..48ec5bb 100644
    /* If the field does not start on a byte boundary, then fail.  */
    if (INTVAL (operands[2]) % 8 != 0)
      FAIL;
+@@ -10892,6 +10726,9 @@ ld\\t%2,%1-%S1(%2)\;daddu\\t%2,%2,$31\\n\\t%*j\\t%2"
+   "ISA_HAS_CONDMOVE || ISA_HAS_INT_CONDMOVE"
+   "
+ {
++  if (! ISA_HAS_CONDMOVE
++      && GET_MODE_CLASS (GET_MODE (branch_cmp[0])) == MODE_FLOAT)
++    FAIL;
+   gen_conditional_move (operands);
+   DONE;
+ }")
+@@ -10905,6 +10742,9 @@ ld\\t%2,%1-%S1(%2)\;daddu\\t%2,%2,$31\\n\\t%*j\\t%2"
+   "(ISA_HAS_CONDMOVE || ISA_HAS_INT_CONDMOVE) && TARGET_64BIT"
+   "
+ {
++  if (! ISA_HAS_CONDMOVE
++      && GET_MODE_CLASS (GET_MODE (branch_cmp[0])) == MODE_FLOAT)
++    FAIL;
+   gen_conditional_move (operands);
+   DONE;
+ }")
 diff --git a/gcc/expmed.c b/gcc/expmed.c
 index 2274bda..6b84c2e 100644
 --- a/gcc/expmed.c
