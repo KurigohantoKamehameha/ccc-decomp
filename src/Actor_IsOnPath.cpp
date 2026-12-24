@@ -23,7 +23,7 @@ extern "C" int Actor_IsOnPath(Actor *actor)
     const Vec3 *points = Field_GetPoint(path, &count);
     if (!points)
         return 0;
-    Actor_GetPos(actor, &actor->f380);
+    Actor_GetPos(actor, &actor->aiPos);
     for (int i = 0; i < count; i++) {
         SetPoint(start, points, i);
         if (i >= count - 1)

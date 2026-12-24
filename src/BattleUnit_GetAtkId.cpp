@@ -10,8 +10,8 @@ int BattleUnit_GetAtkId(BattleUnit *u, int idx)
     short *a = 0;
     short *b = 0;
     switch (Chara_GetKind(u->actor)) {
-    case 1: a = (short *)u->actor->f1B94; break;
-    case 2: b = (short *)u->actor->f1B94; break;
+    case 1: a = (short *)u->actor->skillTable; break;
+    case 2: b = (short *)u->actor->skillTable; break;
     }
     if (!a && !b) return -1;
     switch (idx) {

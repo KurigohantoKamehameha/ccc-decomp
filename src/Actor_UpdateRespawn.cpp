@@ -32,7 +32,7 @@ void Actor_UpdateRespawn(Actor *actor)
     if (Flag_Get(73)) return;
     if (!(actor->flags & 0x40000000)) return;
     if (actor->f78 == -1 || Event_IsActive(actor->f78)) return;
-    if (--actor->f74 > 0) return;
+    if (--actor->respawnTime > 0) return;
     Actor *player = Actor_FindByKind(0);
     if (player) {
         Vec3A delta, origin, diff;
@@ -42,7 +42,7 @@ void Actor_UpdateRespawn(Actor *actor)
         delta.z = diff.z;
         float distance = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
         if (distance < 64.0f) {
-            actor->f74 = 0;
+            actor->respawnTime = 0;
             return;
         }
         if (distance < 144.0f) {

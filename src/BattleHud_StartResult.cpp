@@ -31,7 +31,7 @@ void BattleHud_StartResult(BattleHud *s, Arg arg)
         s->recoveryMarkers[i].on = 0;
         s->damageMarkers[i].on = 0;
     }
-    g_Save.fCDC += s->resultExp;
+    g_Save.totalExp += s->resultExp;
     Pad_Clear(&g_Pad);
     s->resultFrame = 0;
     g_ResultHasMoney = s->resultMoney > 0;
@@ -43,7 +43,7 @@ void BattleHud_StartResult(BattleHud *s, Arg arg)
         s->prevMaxHp = Chara_GetMaxHp(((int)units[0]->actor));
         s->prevMaxMp = Chara_GetMaxMp(((int)units[0]->actor));
     }
-    s->f888 = g_Save.fCCC;
+    s->f888 = g_Save.paramPoints;
     int w = -1;
     if (s->dropCategory != -1 && s->dropItem != -1)
         w = 0;

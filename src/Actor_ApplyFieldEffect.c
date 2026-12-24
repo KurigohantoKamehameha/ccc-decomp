@@ -27,8 +27,8 @@ void Actor_ApplyFieldEffect(Actor *arg)
         if (target[i]) {
             int out = -1;
             Action_Apply(a, target[i], arg, &out);
-            target[i]->f1B7C = arg->id;
-            target[i]->f1B80 = arg->group;
+            target[i]->fieldEffectId = arg->id;
+            target[i]->fieldEffectGroup = arg->group;
         }
     }
 }

@@ -2,7 +2,7 @@
 extern "C" int MyRoom_IsServantCostume(void *o, int x)
 {
     unsigned int v = -1;
-    switch (g_Save.f28) {
+    switch (g_Save.servantCostume) {
     case 0: v = 0xE; break;
     case 1: v = 0xF; break;
     case 2: v = 0x10; break;

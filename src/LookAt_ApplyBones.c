@@ -14,7 +14,7 @@ void LookAt_ApplyBones(ActorMotion *param_1,int param_2)
 
 {
   LookAt_ReadHeadPose((int)param_1,param_2);
-  if ((((param_1->f238 & 2) == 0) && ((param_1->f238 & 8) == 0))
+  if ((((param_1->flags & 2) == 0) && ((param_1->flags & 8) == 0))
      && (param_1->f23D == '\x01')) {
     LookAt_ApplyBody(param_1);
   }

@@ -72,8 +72,8 @@ void Actor_BlinkTexture(Actor *a)
             Model_ReplaceTexture(((char *)&a->resource), s_eye, Pick(a, r != 1));
             Actor_UpdateHiShape(a, 0);
         } else {
-            if (a->f9A4.current >= 0 && a->f9A4.current < a->f9A4.count)
-                Model_ReplaceTexture(((char *)&a->resource), s_eye, &a->f9A4.current[((Key *)a->f9A4.textures)]);
+            if (a->eyeTextures.current >= 0 && a->eyeTextures.current < a->eyeTextures.count)
+                Model_ReplaceTexture(((char *)&a->resource), s_eye, &a->eyeTextures.current[((Key *)a->eyeTextures.textures)]);
             else
                 Model_RestoreTexture(((char *)&a->resource), s_eye);
             Actor_UpdateHiShape(a, 1);

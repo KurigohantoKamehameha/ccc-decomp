@@ -16,7 +16,7 @@ extern "C" void MyRoom_OpenCostumePage(struct MyRoom *s)
     r.f10 = s->param[4];
     r.f14 = s->param[5];
     r.f18 = s->f13C;
-    switch (g_Save.f8) {
+    switch (g_Save.playerId) {
     case 0:
         r.f4 = s->params[7];
         s->page = 7;

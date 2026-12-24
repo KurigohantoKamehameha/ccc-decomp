@@ -12,7 +12,7 @@ void MyRoom_BuildItems3(struct MyRoom *o) {
     if (o->items3Count > 0) return;
     y = 0.0f;
     n = 0;
-    switch (g_Save.f8) {
+    switch (g_Save.playerId) {
     case 0:
         if (MyRoom_CountExtraItems(0)) {
             o->items3[0].textId = 0x46;

@@ -51,8 +51,8 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     ReleaseChannels(actor);
     if (actor) {
         actor->resource.f1F0 = 0;
-        ActorCallback_Clear(actor->f8C0);
-        CharaAnimPaks_Release(actor->f8D0);
+        ActorCallback_Clear(actor->materialAnimCallback);
+        CharaAnimPaks_Release(actor->animPaks);
     }
     if (actor->linkId != -1) {
         AssetOwner *link = AreaShape_FindById(actor->linkId);
@@ -70,9 +70,9 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     if (full && (actor->settings->flags & 0x2000))
         Chara_FreeDungeonIcon(actor->id, actor->variant, (actor->f20 & 2) != 0);
 
-    ActorTextures_Release(((char *)&actor->f9E8));
-    ActorTextures_Release(((char *)&actor->f9C4));
-    ActorTextures_Release(((char *)&actor->f9A4));
+    ActorTextures_Release(((char *)&actor->costumeTextures));
+    ActorTextures_Release(((char *)&actor->mouthTextures));
+    ActorTextures_Release(((char *)&actor->eyeTextures));
     if (actor->file) {
         File_Free(actor->file);
         actor->file = 0;

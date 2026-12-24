@@ -4,14 +4,14 @@
 typedef struct BattleCameraKey {
     int unit;
     int part;
-    float f8;
-    float fC;
-    float f10;
-    float f14;
-    float f18;
-    float f1C;
-    float f20;
-    float f24;
+    float pitch;
+    float yaw;
+    float dist;
+    float roll;
+    float offsetX;
+    float offsetY;
+    float offsetZ;
+    float cameraRoll;
 } BattleCameraKey;
 
 typedef struct BattleCameraMove {
@@ -29,8 +29,8 @@ typedef struct BattleCameraView {
     float roll;
     float tilt;
     char pad20[0x20];
-    int f40;
-    int f44;
+    int freezeFrames;
+    int endDelay;
     char pad48[0x8];
 } BattleCameraView;
 
@@ -40,19 +40,19 @@ typedef struct BattleCameraShot {
     int kind;
     int fC;
     int f10;
-    float f14;
+    float dist;
     int f18[4];
-    int f28;
-    int f2C;
-    int f30;
-    int f34;
+    int freezeFrames;
+    int delay;
+    int frames;
+    int dollyStart;
     int mode;
-    float f3C;
-    int f40;
-    int f44;
+    float endDist;
+    int dollyFrames;
+    int orbitStart;
     int f48;
-    float f4C;
-    int f50;
+    float orbitAngle;
+    int orbitFrames;
 } BattleCameraShot;
 
 typedef struct BattleCameraData {
@@ -69,10 +69,10 @@ typedef struct BattleCameraData {
     float tilt;
     BattleCameraMove moves[6][3];
     BattleCameraKey keys[3];
-    BattleCameraView f6E4;
-    BattleCameraView f734;
-    BattleCameraKey f784;
-    BattleCameraMove f7AC[3];
+    BattleCameraView evenView;
+    BattleCameraView finishView;
+    BattleCameraKey battleKey;
+    BattleCameraMove endMoves[3];
     BattleCameraShot shots[1];
 } BattleCameraData;
 

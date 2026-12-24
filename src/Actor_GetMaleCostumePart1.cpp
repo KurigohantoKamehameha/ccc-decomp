@@ -2,5 +2,5 @@
 
 extern "C" int Actor_GetMaleCostumePart1(Actor *actor)
 {
-    return actor->f9E8.f14;
+    return actor->costumeTextures.f14;
 }

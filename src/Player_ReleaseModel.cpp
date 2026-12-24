@@ -8,7 +8,7 @@ extern "C" float Actor_GetYaw(void *);
 extern "C" void Chara_ReleaseResources(void *,int),CharaData_Free(void *),CharaPack_ReleaseByCharaId(int);
 extern "C" void Player_ReleaseModel(void)
 {
-    int id=g_Save.f8;
+    int id=g_Save.playerId;
     if(id!=-1) {
         void *a=Actor_FindById(id);
         if(a) {

@@ -32,13 +32,13 @@ extern "C" void LookAt_Update(ActorMotion *o, const Vec3WA *pos, const Vec3WA *r
     float yaw, pitch;
     IMat m;
     IMat t;
-    if (o->f4) {
-        if (o->f8 && !(o->f238 & 4)) {
-            t = Actor_GetBodyMatrix(o->f8);
+    if (o->model) {
+        if (o->actor && !(o->flags & 4)) {
+            t = Actor_GetBodyMatrix(o->actor);
             const IMat &q = t;
             m = q;
         } else
-            Model_GetWorldMatrixById(o->f4, 2, &m);
+            Model_GetWorldMatrixById(o->model, 2, &m);
         ang.x = Mat4_GetPitch(&m);
         ang.y = Mat4_GetYaw(&m);
     }
@@ -69,7 +69,7 @@ extern "C" void LookAt_Update(ActorMotion *o, const Vec3WA *pos, const Vec3WA *r
     if (o->state != 3) {
         if (Angle_AbsDiff(o->offset.x, yaw) < 60.0f)
             en = true;
-        else if (o->f238 & 4)
+        else if (o->flags & 4)
             en = true;
     } else
         en = true;
@@ -88,7 +88,7 @@ extern "C" void LookAt_Update(ActorMotion *o, const Vec3WA *pos, const Vec3WA *r
         d.y = 0.0f;
         d.z = dz;
         float size = Sq(d);
-        float lim = o->f23C && o->active ? 1000000.0f : o->f230;
+        float lim = o->f23C && o->active ? 1000000.0f : o->rangeSq;
         if (size > lim || !o->f23D) {
             en = false;
             en2 = false;
@@ -103,7 +103,7 @@ extern "C" void LookAt_Update(ActorMotion *o, const Vec3WA *pos, const Vec3WA *r
             o->x.value = yaw;
     } else
         o->x.value = yaw;
-    bool keep = !(o->f238 & 4);
+    bool keep = !(o->flags & 4);
     float dd = Angle_Diff(Angle_Wrap360(o->x.f0 + o->x.current), o->x.value);
     if (o->state != 3) {
         if (fabs(dd) > D_089A8560 || !en) {
@@ -124,12 +124,12 @@ extern "C" void LookAt_Update(ActorMotion *o, const Vec3WA *pos, const Vec3WA *r
             a = Angle_RotateY(&a, o->y.base);
             b = Angle_RotateY(&a, Angle_Diff(o->y.value, o->y.base));
         } else {
-            a = Angle_RotateY(&a, o->fB0.y);
-            b.x = o->position.x - o->fA0.x;
-            b.y = o->position.y - o->fA0.y;
-            b.z = o->position.z - o->fA0.z;
+            a = Angle_RotateY(&a, o->ownerRot.y);
+            b.x = o->position.x - o->ownerPos.x;
+            b.y = o->position.y - o->ownerPos.y;
+            b.z = o->position.z - o->ownerPos.z;
         }
-        bool free = !(o->f238 & 4);
+        bool free = !(o->flags & 4);
         int s = 0;
         if (!((a.z * b.x - a.x * b.z) < 0.0f))
             s = 1;

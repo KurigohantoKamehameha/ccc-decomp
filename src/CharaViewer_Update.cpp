@@ -10,7 +10,7 @@ extern "C" void Actor_SetShapeEnabled(Actor *, int);
 extern "C" void CharaViewer_Update(CharaViewer *u)
 {
     if (u->active) {
-        int id = g_Save.f8;
+        int id = g_Save.playerId;
         if (id != -1) {
             Actor *a = Actor_FindById(id);
             if (a) {

@@ -116,11 +116,11 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     }
     a->script.exitCode = 0;
     a->actions = (int *)(a->script.base + ((int *)a->script.base)[0]);
-    a->f93C = (int)a->script.base + ((int *)a->script.base)[1];
+    a->aiStates = (int)a->script.base + ((int *)a->script.base)[1];
     a->rules = (void *)(a->script.base + ((int *)a->script.base)[2]);
     a->altRules = (void *)(a->script.base + ((int *)a->script.base)[3]);
     a->settings = (ActorSettings *)((int)a->script.base + ((int *)a->script.base)[4]);
-    a->f94C = (void *)((int)a->script.base + ((int *)a->script.base)[5]);
+    a->aiParams = (void *)((int)a->script.base + ((int *)a->script.base)[5]);
     tab[0] = (Eq *)((int)a->script.base + ((int *)a->script.base)[6]);
     tab[1] = (Eq *)((int)a->script.base + ((int *)a->script.base)[7]);
     tab[2] = (Eq *)((int)a->script.base + ((int *)a->script.base)[8]);
@@ -128,14 +128,14 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     int st = Area_GetFloor(g_GameState.f1C);
     { int *h = (int *)a->script.base;
     if (!st) { a->f950 = (int)h + h[11]; h = (int *)a->script.base; } else { a->f950 = (int)h + h[12]; h = (int *)a->script.base; }
-    int p = h[13]; a->f954 = (int)h + p; }
+    int p = h[13]; a->aiScript = (int)h + p; }
     a->f1BA4 = (int)a->script.base + ((int *)a->script.base)[14];
     if (player)
     {
         Actor_ResetAiScript(a, a->f950);
-        Actor_ResetAiScript(a, a->f954);
+        Actor_ResetAiScript(a, a->aiScript);
     }
-    a->f74 = 0;
+    a->respawnTime = 0;
     a->f78 = -1;
     a->leader = 0;
     a->partner = 0;
@@ -234,7 +234,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
         Node *h = &g_ActorMgr[side].head;
         Actor *b = h->next->a;
         a->owner = b;
-        a->f92C = 0;
+        a->nearestTarget = 0;
         Actor_CreateLookPose(a, b);
         if (!func_08821E40(id))
             Actor_InitLookAt(a);
@@ -344,9 +344,9 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
         if (file)
         {
             a->file = file;
-            CharaAnimPaks_Load(a->f8D0, file, 0);
-            ActorCallback_Set(a->f8C0, a, Chara_SetMaterialAnimById);
-            a->resource.f1F0 = (int)a->f8C0;
+            CharaAnimPaks_Load(a->animPaks, file, 0);
+            ActorCallback_Set(a->materialAnimCallback, a, Chara_SetMaterialAnimById);
+            a->resource.f1F0 = (int)a->materialAnimCallback;
         }
     }
     if (a->settings->flags & 0x200)
@@ -357,7 +357,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
             sprintf(buf, s_chr_s_0002_d_txb, Chara_GetSlot(id), data->f10);
         else
             sprintf(buf, s_chr_s_0002_txb, Chara_GetSlot(id));
-        ActorTextures_Load(((char *)&a->f9A4), buf);
+        ActorTextures_Load(((char *)&a->eyeTextures), buf);
     }
     if (a->settings->flags & 0x400)
     {
@@ -367,7 +367,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
             sprintf(buf, s_chr_s_0003_d_txb, Chara_GetSlot(id), data->f10);
         else
             sprintf(buf, s_chr_s_0003_txb, Chara_GetSlot(id));
-        ActorTextures_Load(((char *)&a->f9C4), buf);
+        ActorTextures_Load(((char *)&a->mouthTextures), buf);
     }
     if (a->settings->flags & 0x800)
     {
@@ -377,8 +377,8 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
             sprintf(buf, s_chr_s_0010_d_txb, Chara_GetSlot(id), data->f10);
         else
             sprintf(buf, s_chr_s_0010_txb, Chara_GetSlot(id));
-        ActorTextures_Load(((char *)&a->f9E8), buf);
-        a->f9E8.f1C = 0;
+        ActorTextures_Load(((char *)&a->costumeTextures), buf);
+        a->costumeTextures.f1C = 0;
     }
     else
         if (a->settings->flags & 0x1000)
@@ -389,8 +389,8 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
                 sprintf(buf, s_chr_s_0011_d_txb, Chara_GetSlot(id), data->f10);
             else
                 sprintf(buf, s_chr_s_0011_txb, Chara_GetSlot(id));
-            ActorTextures_Load(((char *)&a->f9E8), buf);
-            a->f9E8.f1C = (void *)1;
+            ActorTextures_Load(((char *)&a->costumeTextures), buf);
+            a->costumeTextures.f1C = (void *)1;
         }
     if (player && (a->settings->flags & 0x2000))
         Chara_LoadDungeonIcon(a->id, a->variant, (a->f20 & 2) != 0, async);

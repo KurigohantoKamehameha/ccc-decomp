@@ -28,7 +28,7 @@ void Chara_SetMaterialAnimById(Actor *owner, Anim *anim, Request *request)
     if (!owner || !anim || !request) {
         return;
     }
-    motion = CharaAnimPaks_Find( (char *)owner->f8D0, request->id);
+    motion = CharaAnimPaks_Find( (char *)owner->animPaks, request->id);
     if (motion) {
         clearMask = anim->clearMask != 0;
         mask = D_089BE5A8;

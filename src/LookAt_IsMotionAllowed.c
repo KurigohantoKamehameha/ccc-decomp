@@ -2,7 +2,7 @@
 
 int LookAt_IsMotionAllowed(ActorMotion *state)
 {
-    if (!state->f4) {
+    if (!state->model) {
         return 0;
     }
 

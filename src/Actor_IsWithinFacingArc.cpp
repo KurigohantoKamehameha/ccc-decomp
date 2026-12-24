@@ -15,7 +15,7 @@ extern "C" int Actor_IsWithinFacingArc(Actor *a, float arc)
     Vec3W t;
     Vec3W p;
     Actor_GetPos(a, &p);
-    Vec3W q = (*(Vec3W *)&a->f380);
+    Vec3W q = (*(Vec3W *)&a->aiPos);
     Sub(t, q, p);
     p = t;
     Normalize(t, p);

@@ -255,7 +255,7 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
                 const char *end = strstr(p, D_089BE170);
                 if (end) {
                     const char *q;
-                    if (g_Save.lang == 0) q = p + 2;
+                    if (g_Save.playerProfile == 0) q = p + 2;
                     else q = strstr(p, D_089BE174) + 2;
                     for (;;) {
                         if (SJIS(*q)) { n++; q++; } else if (*q == ']') break;

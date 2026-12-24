@@ -33,8 +33,8 @@ extern "C" int Actor_TurnTowardPosition(Actor *actor, const Vec3A *target, float
         actor->turnSpeed = -speed;
     actor->turnYaw = angle + yaw;
     actor->moving = 1;
-    unsigned motion = actor->fA80;
-    actor->fA80 = motion | 2;
+    unsigned motion = actor->moveFlags;
+    actor->moveFlags = motion | 2;
     unsigned flags = actor->flags;
     actor->flags = flags | 0x10;
     if (fabs(angle) >= 0.2617994f) return 1;

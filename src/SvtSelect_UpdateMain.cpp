@@ -6,7 +6,7 @@ struct S { char p[0x50]; Layout lay; char seq[0x10]; int state; Info info; char 
 extern const char SvtSelect_UpdateClose_method[1];
 void Layout_PlayMotion(Layout *, int, int, int); void SvtSelect_SetPhase(void *, int); void SvtSelect_SetState(void *, const char *, int); void SvtSelect_SetParam(void *, Info *);
 int MenuInput_IsCirclePressed(int); int MenuInput_SelectUpDownWrap(int *, int, int); void Var_Set(int, int); void PopupDialog_SetMode(void *, int); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetLayer(void *, int); void PopupDialog_SetText(void *, void *, int); void *Chunk_Find(void *, int);
-inline void Serv(int v) { g_Save.f24 = v; g_Save.f38 = v; }
+inline void Serv(int v) { g_Save.servantId = v; g_Save.f38 = v; }
 void SvtSelect_UpdateMain(S *s)
 {
     switch (s->state) {
@@ -31,13 +31,13 @@ void SvtSelect_UpdateMain(S *s)
                 Serv(0x14);
                 break;
             }
-            Var_Set(0x15, g_Save.f24);
+            Var_Set(0x15, g_Save.servantId);
             PopupDialog_SetNoPause(s->fE0, 0);
             PopupDialog_SetLayer(s->fE0, 1);
             PopupDialog_SetMode(s->fE0, 4);
             s->f1E8 = 0x2D9;
             int id = 10;
-            if (g_Save.f24 == 0x12 && g_Save.f8 == 0) {
+            if (g_Save.servantId == 0x12 && g_Save.playerId == 0) {
                 PopupDialog_SetMode(s->fE0, 6);
                 id = 11;
             }

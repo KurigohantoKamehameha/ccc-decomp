@@ -24,13 +24,13 @@ void Actor_UpdateMovement(Actor *s)
 {
     Vec3WA at;
     void *sub = ((char *)&s->motion);
-    if (s->fA80 & 1) {
+    if (s->moveFlags & 1) {
         Vec3WA p;
         Actor_GetPos(s, &p);
         AddTo(p, (*(Vec3W *)&s->velocity));
         Actor_SetPosVec(s, &p);
     }
-    if (s->fA80 & 2) {
+    if (s->moveFlags & 2) {
         Vec3WA r;
         r.x = 0;
         r.y = Actor_GetYaw(s) + s->turnSpeed;
@@ -40,8 +40,8 @@ void Actor_UpdateMovement(Actor *s)
     if (s->moving) {
         s->moveTime += -1.0f;
         if (s->moveTime <= 0) {
-            if (s->fA80 & 2) {
-                s->fA80 &= ~2;
+            if (s->moveFlags & 2) {
+                s->moveFlags &= ~2;
                 s->turnSpeed = 0;
                 Vec3WA r;
                 r.x = 0;
@@ -49,8 +49,8 @@ void Actor_UpdateMovement(Actor *s)
                 r.z = 0;
                 Actor_SetRotationVec(s, &r);
             }
-            if (s->fA80 & 1) {
-                s->fA80 &= ~1;
+            if (s->moveFlags & 1) {
+                s->moveFlags &= ~1;
                 Actor_SetPosVec(s, ((Vec3W *)&s->goal));
             }
             s->moving = 0;
@@ -66,7 +66,7 @@ void Actor_UpdateMovement(Actor *s)
         LookAt_Hold(sub);
         LookAt_SyncToPose(sub);
     }
-    if (s->fA80 & 2)
+    if (s->moveFlags & 2)
         LookAt_SetTurning(sub);
     else
         LookAt_ClearTurning(sub);

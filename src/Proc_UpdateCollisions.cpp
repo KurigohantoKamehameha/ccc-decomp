@@ -51,7 +51,7 @@ extern "C" void Proc_UpdateCollisions(void)
                 if (a->blinkTime && !(a->options & 0x580)) a->blinkTime--;
                 if (a->firstLock && !(a->options & 0x40)) a->firstLock--;
                 if (a->secondLock && !(a->options & 0x2000)) a->secondLock--;
-                if ((a->stateFlags & 0x10000) && a->fE0) { a->fE0--; if (!a->fE0) Actor_Reappear(a); }
+                if ((a->stateFlags & 0x10000) && a->reappearDelay) { a->reappearDelay--; if (!a->reappearDelay) Actor_Reappear(a); }
                 if ((a->options & 0x8000) && a->fE4) a->fE4--;
                 if (a->f7C < 18000) a->f7C++;
             }
@@ -101,7 +101,7 @@ extern "C" void Proc_UpdateCollisions(void)
             bool draw = false;
             if (a->kind == 0) draw = true;
             else if ((g_FrameIndex + a->kind) % 10 == 0 || !(((Eff *)a->effect)->f0 & 1)) draw = true;
-            else if ((a->fA80 & 3) || (a->flags & 8) || a->action) draw = true;
+            else if ((a->moveFlags & 3) || (a->flags & 8) || a->action) draw = true;
             if (!draw && !(a->flags & 0x1000000)) continue;
             float al = a->resource.alpha / 255.0f;
             a->flags &= ~0x1000000;

@@ -27,7 +27,7 @@ void Actor_SetLegColor(Actor *, int, int); void Actor_SetPantsColor(Actor *, int
 extern "C" bool Actor_ApplyLegColor(int id, Actor *a)
 {
     float r, g, b;
-    if (a && a->f9E4) {
+    if (a && a->costumePack) {
         r = 255.0f;
         g = 255.0f;
         b = 255.0f;

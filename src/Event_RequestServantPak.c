@@ -12,12 +12,12 @@ void Event_RequestServantPak(struct Event *o, int k)
         Save *sv;
         memset(buf, 0, 0x80);
         sv = &g_Save;
-        area = sv->f24;
+        area = sv->servantId;
         if (area == 0x26) {
             area = sv->f38;
             n = sv->f3C;
         } else {
-            n = sv->f28;
+            n = sv->servantCostume;
         }
         if (area == 0x11) {
             sprintf(buf, D_089BD828, n, k);

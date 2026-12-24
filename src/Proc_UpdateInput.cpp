@@ -43,14 +43,14 @@ extern "C" void Proc_UpdateInput(void)
             if (0x4000 & a->stateFlags)
                 continue;
             char go = 0;
-            if ((a->flags & 0x200000) && (a->f74 == 60 || Event_IsActive()))
+            if ((a->flags & 0x200000) && (a->respawnTime == 60 || Event_IsActive()))
                 go = 1;
             if (a->flags & 0x2000000)
                 go = 1;
             if (go)
             {
                 Actor_DeleteEffect(a);
-                a->f74 = a->f78;
+                a->respawnTime = a->f78;
                 a->flags |= 0x40000000;
                 a->flags = a->flags & (~0x2000000);
                 ActorMgr_Unlink(a);
@@ -79,9 +79,9 @@ extern "C" void Proc_UpdateInput(void)
             if (a->stateFlags & 0x4000)
                 continue;
             if (!a->group)
-                a->f92C = Actor_FindNearestTarget(a, 8.1f, 0);
+                a->nearestTarget = Actor_FindNearestTarget(a, 8.1f, 0);
             else
-                a->f92C = Actor_FindNearestTarget(a, 99999.9f, 0);
+                a->nearestTarget = Actor_FindNearestTarget(a, 99999.9f, 0);
             int was = a->flags;
             a->flags &= ~4;
             if (!g_GameState.f0)
@@ -126,7 +126,7 @@ extern "C" void Proc_UpdateInput(void)
             }
             if ((was & 4) && !(a->flags & 4))
                 a->stateFlags |= 8;
-            if (a->flags & 0x200000) { if ((a->flags & 4) || a->f70 == 5) a->f74++; else a->f74 = 0; }
+            if (a->flags & 0x200000) { if ((a->flags & 4) || a->f70 == 5) a->respawnTime++; else a->respawnTime = 0; }
             if (!g_GameState.f0)
                 Actor_UpdateButtons(a);
             (*(Vec3A *)&a->prevPosition) = (*(Vec3A *)&a->position);

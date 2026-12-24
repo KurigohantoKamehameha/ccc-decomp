@@ -70,7 +70,7 @@ void DungeonHud_SetupLayout(Obj *s) {
         Mob_SetPartImage(s->f48->f04, p, 0, 0x10001E);
     }
     texId = -1;
-    switch (g_Save.f24) {
+    switch (g_Save.servantId) {
     case 0x11:
         texId = 0x190091;
         break;

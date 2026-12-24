@@ -10,7 +10,7 @@ int MyRoom_CountExtraItems(int);
 }
 static inline int GetCase2(void) {
     int r = 0;
-    switch (g_Save.f8) {
+    switch (g_Save.playerId) {
     case 0:
         r = MyRoom_CountCostumes(0);
         if (MyRoom_CountOwnedCostumes(0) | MyRoom_CountExtraItems(0)) {
@@ -30,7 +30,7 @@ static inline int GetCase2(void) {
 }
 static inline int GetCase3(void) {
     int r = 0;
-    switch (g_Save.f24) {
+    switch (g_Save.servantId) {
     case 0x11:
         r = MyRoom_CountCostumes(0x11);
         break;
@@ -74,7 +74,7 @@ extern "C" int MyRoom_GetItemCount(MyRoom *a0) {
         break;
     case 4:
         r = 0;
-        switch (g_Save.f8) {
+        switch (g_Save.playerId) {
         case 0:
             if (MyRoom_CountOwnedCostumes(0)) {
                 r++;

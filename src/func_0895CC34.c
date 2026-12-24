@@ -7,12 +7,12 @@ char *BustTex_GetPath(int);
 int Var_Get(int);
 static inline void GetFloor(int *mode, int *sub)
 {
-    if (g_Save.f24 == 0x26) {
+    if (g_Save.servantId == 0x26) {
         *mode = g_Save.f38;
         *sub = g_Save.f3C;
     } else {
-        *mode = g_Save.f24;
-        *sub = g_Save.f28;
+        *mode = g_Save.servantId;
+        *sub = g_Save.servantCostume;
     }
 }
 void func_0895CC34(char *p, unsigned int size, int kind)
@@ -150,15 +150,15 @@ void func_0895CC34(char *p, unsigned int size, int kind)
         sprintf(p, D_08A1FC90, BustTex_GetPath(0x6C));
         break;
     case 40:
-        mode = g_Save.f24;
+        mode = g_Save.servantId;
         if (mode == 17) {
-            sprintf(p, D_08A1FC94, D_08A1FCAC, g_Save.f28);
+            sprintf(p, D_08A1FC94, D_08A1FCAC, g_Save.servantCostume);
         } else if (mode == 18) {
-            sprintf(p, D_08A1FC94, D_08A1FCB0, g_Save.f28);
+            sprintf(p, D_08A1FC94, D_08A1FCB0, g_Save.servantCostume);
         } else if (mode == 19) {
-            sprintf(p, D_08A1FC94, D_08A1FCB4, g_Save.f28);
+            sprintf(p, D_08A1FC94, D_08A1FCB4, g_Save.servantCostume);
         } else {
-            sprintf(p, D_08A1FC94, D_08A1FCB8, g_Save.f28);
+            sprintf(p, D_08A1FC94, D_08A1FCB8, g_Save.servantCostume);
         }
     case 41:
         break;

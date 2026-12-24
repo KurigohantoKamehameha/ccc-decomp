@@ -18,8 +18,8 @@ int MainMenuPacks_StartLoad(CharacterAssets *assets)
         Pak_Release((int)assets->playerPack);
     }
     MainMenuPacks_Release();
-    int player = g_Save.f8;
-    int outfit = g_Save.fC;
+    int player = g_Save.playerId;
+    int outfit = g_Save.playerOutfit;
     const char *playerPackName;
     const char *assetName;
     const char *playerTextureName;
@@ -33,8 +33,8 @@ int MainMenuPacks_StartLoad(CharacterAssets *assets)
     assetName = playerTextureName;
     sprintf(assets->playerPack, s_pack_mainmenu_s_02d, playerPackName, outfit);
     sprintf(assets->playerTexture, s_interface_mainmenu_main_s_02d_txb, assetName, outfit);
-    int kind = g_Save.f24;
-    int costume = g_Save.f28;
+    int kind = g_Save.servantId;
+    int costume = g_Save.servantCostume;
     if (kind == 0x26) costume = 0;
     assetName = Chara_GetSlot(kind);
     if (assetName) {

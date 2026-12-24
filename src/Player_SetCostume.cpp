@@ -32,9 +32,9 @@ void Player_SetCostume(s32 arg0, s32 arg1, s32 arg2) {
             break;
         }
     }
-    g_Save.f10 = arg0;
-    g_Save.f14 = arg1;
-    g_Save.f18 = arg2;
+    g_Save.costumePart0 = arg0;
+    g_Save.costumePart1 = arg1;
+    g_Save.costumePart2 = arg2;
 }
 
 #ifdef __cplusplus

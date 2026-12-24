@@ -4,4 +4,4 @@ struct S1 { char pad0[0x20]; short f20; short f22; };
 extern "C" char s_player[];
 extern "C" int Actor_FindByName(void*);
 extern "C" int Actor_SetAccessoryFlags(int, int, int);
-extern "C" void Player_SetAccessoryFlags(int p0, int p1){ int r0 = Actor_FindByName((&s_player)); if (!(r0 == 0)) { Actor_SetAccessoryFlags(r0, p0, p1); } g_Save.f20 = p0; g_Save.f22 = p1; return; }
+extern "C" void Player_SetAccessoryFlags(int p0, int p1){ int r0 = Actor_FindByName((&s_player)); if (!(r0 == 0)) { Actor_SetAccessoryFlags(r0, p0, p1); } g_Save.accessoryFlags = p0; g_Save.f22 = p1; return; }

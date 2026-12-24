@@ -28,7 +28,7 @@ extern "C" void MyRoom_UpdateOpen(C *c)
         NamedId t[5] = { { D_089BD0E4, 0x134000C }, { D_089BD0F0, 0x134000C }, { D_089BD0C8, 0x134000C }, { D_089BD0F8, 0x1340011 }, { D_089BD100, 0x134000C } };
         for (int i = 0; i < sizeof(t) / sizeof(t[0]); i++) Layout_SetPartNamed(&c->a, t[i].name, t[i].id);
         Layout_SetPartNamed(&c->a, D_089BCF48, 0x2990001);
-        if (g_Save.f8 == 1) {
+        if (g_Save.playerId == 1) {
             Layout_SetPartSlotNamed(&c->a, D_089BCEE8, 0x2990019, 5);
             Layout_SetPartSlotNamed(&c->a, D_089BCF00, 0x2990019, 3);
             Layout_SetPartSlotNamed(&c->a, D_089BCF00, 0x2990019, 5);
@@ -37,7 +37,7 @@ extern "C" void MyRoom_UpdateOpen(C *c)
             Layout_SetPartSlotNamed(&c->a, D_089BCF48, 0x2990019, 3);
         }
         Layout_Setup(&c->b, 0x445, 0x442, 0x299, 0, true);
-        switch (g_Save.f24) {
+        switch (g_Save.servantId) {
         case 0x11: Layout_SetPartNamed(&c->b, D_089BD108, 0x299003C); Layout_SetPartNamed(&c->b, D_089BD110, 0x299003D); break;
         case 0x12: Layout_SetPartNamed(&c->b, D_089BD108, 0x2990038); Layout_SetPartNamed(&c->b, D_089BD110, 0x2990039); break;
         case 0x13: Layout_SetPartNamed(&c->b, D_089BD108, 0x299003E); Layout_SetPartNamed(&c->b, D_089BD110, 0x299003F); break;

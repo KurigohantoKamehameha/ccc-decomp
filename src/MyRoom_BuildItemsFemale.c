@@ -18,7 +18,7 @@ void MyRoom_BuildItemsFemale(struct MyRoom *s) {
     idx = 0;
     id1 = 0x64;
     id2 = 0x44C;
-    if (g_Save.f8 == 1) {
+    if (g_Save.playerId == 1) {
         if (Item_IsOwned(0x1E, 0)) {
             s->femaleItems[idx].textId = id1;
             s->femaleItems[idx].helpTextId = id2;

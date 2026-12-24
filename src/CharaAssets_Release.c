@@ -25,13 +25,13 @@ int CharaAssets_Release(CharacterAssets *assets)
         Pak_Release(assets->playerPack);
     }
     CharaAssets_Free();
-    int player = g_Save.f8 != 0;
-    int outfit = g_Save.fC;
+    int player = g_Save.playerId != 0;
+    int outfit = g_Save.playerOutfit;
     sprintf(assets->playerPack, s_pack_sta_chara_pack_02d_02d, player, outfit);
     sprintf(assets->playerTexture, s_interface_chara_sta_cha_02d_02d_txb, player, outfit);
-    int kind = g_Save.f24;
+    int kind = g_Save.servantId;
     int partner;
-    int costume = g_Save.f28;
+    int costume = g_Save.servantCostume;
     partner = 2;
     switch (kind) {
     case 17: partner = 2; break;

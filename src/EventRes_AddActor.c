@@ -17,13 +17,13 @@ void EventRes_AddActor(EventRes *m, int kind, int a2, int a3)
         break;
     case 0:
     case 1:
-        val = g_Save.fC = Var_Get(0x12);
+        val = g_Save.playerOutfit = Var_Get(0x12);
         break;
     case 17:
     case 18:
     case 19:
     case 20:
-        val = g_Save.f28 = Var_Get(0x13);
+        val = g_Save.servantCostume = Var_Get(0x13);
         break;
     case 2:
         val = Var_Get(0xE);

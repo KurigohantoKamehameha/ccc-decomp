@@ -10,7 +10,7 @@ int Actor_ApplyGlassColor(int id, Actor *s)
 {
     float x, y, z;
     const Pair *pair;
-    if (!s || !s->f9E4)
+    if (!s || !s->costumePack)
         return 0;
     x = 255.0f; y = 255.0f; z = 255.0f;
     if (!CostumeColor_GetRgb(id, &x, &y, &z))

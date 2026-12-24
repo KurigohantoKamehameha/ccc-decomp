@@ -10,19 +10,19 @@ extern "C" int Save_StepLevelUp(int *exp, int *level)
     if (*level >= 99)
         return 0;
     int step = 10;
-    if (g_Save.fCE0 < 10 || *exp < 10) {
-        int m = Min(g_Save.fCE0, *exp);
+    if (g_Save.nextExp < 10 || *exp < 10) {
+        int m = Min(g_Save.nextExp, *exp);
         step += m;
         step -= 10;
     }
-    g_Save.fCE0 -= step;
+    g_Save.nextExp -= step;
     *exp -= step;
-    int up = g_Save.fCE0 <= 0;
+    int up = g_Save.nextExp <= 0;
     if (up) {
         ++*level;
-        g_Save.fCCC += 3;
+        g_Save.paramPoints += 3;
         g_Save.fE9C += 3;
-        g_Save.fCE0 = Level_GetNextExp(*level);
+        g_Save.nextExp = Level_GetNextExp(*level);
         Battle *b = Battle_Get();
         if (b) {
             Ls &l = (*(Ls *)b->units);

@@ -15,8 +15,8 @@ extern "C" SkillTable *g_ServantSkillTables[26];
 extern "C" int ServantSkill_GetNew(void)
 {
     int result = -1;
-    if (UsesSkillSet(g_Save.f24)) {
-        int set = CharaParam_FindIndex(g_Save.f24) - 40;
+    if (UsesSkillSet(g_Save.servantId)) {
+        int set = CharaParam_FindIndex(g_Save.servantId) - 40;
         int servant = g_Save.servantLevel;
         if (set >= 26)
             return -1;

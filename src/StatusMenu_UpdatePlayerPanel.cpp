@@ -41,7 +41,7 @@ void StatusMenu_UpdatePlayerPanel(S *s)
         col = (cc.rgba[3] << 24) | 0xFFFFFF;
     Gauge_SetColor(s->g2, col);
     int need = Level_GetNextExp(g_Save.servantLevel);
-    int rest = need - g_Save.fCE0;
+    int rest = need - g_Save.nextExp;
     float rate = 0.0f;
     if (rest > 0)
         rate = (float)rest / (float)need;

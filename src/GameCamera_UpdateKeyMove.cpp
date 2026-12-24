@@ -58,8 +58,8 @@ extern "C" void GameCamera_UpdateKeyMove(CamN *o)
             o->f400 = dir;
             GameCamera_GetUnitPoint(o, e.unit, e.part, pe, 0.0f, 0.0f, 0.0f);
             ClampLo(pe);
-            GameCamera_PlaceAround(o, pa, pe, &o->f400, e.f10, e.f8, e.fC, e.f14);
-            if (e.f18 != 0.0f || e.f1C != 0.0f || e.f20 != 0.0f) GameCamera_GetUnitPoint(o, e.unit, e.part, pe, e.f18, e.f1C, e.f20);
+            GameCamera_PlaceAround(o, pa, pe, &o->f400, e.dist, e.pitch, e.yaw, e.roll);
+            if (e.offsetX != 0.0f || e.offsetY != 0.0f || e.offsetZ != 0.0f) GameCamera_GetUnitPoint(o, e.unit, e.part, pe, e.offsetX, e.offsetY, e.offsetZ);
         }
         eye = ea; at = eb;
         if (sh.frames > 0) {
@@ -68,7 +68,7 @@ extern "C" void GameCamera_UpdateKeyMove(CamN *o)
             o->S4(m); o->S3(sh.frames); o->Pa(eye); o->Pb(at); o->Pc(ta); o->Pd(tb);
             GameCamera_ClearMove(o);
         }
-        GameCamera_SetRoll(o, k0.f24);
+        GameCamera_SetRoll(o, k0.cameraRoll);
     }
     o->f340 = eye; o->f330 = at;
     o->f410++;

@@ -89,22 +89,22 @@ void Actor_SetCostumeTextures3(Actor *, int, int, int);
     MyRoom_SetParam(&c->sm, &t); \
     c->f1BC = c->f1B8
 #define DRESS() \
-    Actor_ApplyGlassColor(g_Save.f1C, act); \
-    Actor_ApplyLegColor(g_Save.f1E, act)
+    Actor_ApplyGlassColor(g_Save.glassColor, act); \
+    Actor_ApplyLegColor(g_Save.legColor, act)
 #define SET2(k) \
-    g_Save.f10 = k; \
-    g_Save.f14 = k; \
+    g_Save.costumePart0 = k; \
+    g_Save.costumePart1 = k; \
     if (act) { \
-        Actor_SetCostumeTextures(act, g_Save.f10, g_Save.f14); \
+        Actor_SetCostumeTextures(act, g_Save.costumePart0, g_Save.costumePart1); \
         DRESS(); \
     } \
     Se_Play(0x2EC)
 #define SET3(k) \
-    g_Save.f10 = k; \
-    g_Save.f14 = k; \
-    g_Save.f18 = k; \
+    g_Save.costumePart0 = k; \
+    g_Save.costumePart1 = k; \
+    g_Save.costumePart2 = k; \
     if (act) { \
-        Actor_SetCostumeTextures3(act, g_Save.f10, g_Save.f14, g_Save.f18); \
+        Actor_SetCostumeTextures3(act, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2); \
         DRESS(); \
     } \
     Se_Play(0x2EC)
@@ -307,7 +307,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             case 10: Player_LoadModel(2); break;
             case 11: Player_LoadModel(3); break;
             }
-            int id = g_Save.f8;
+            int id = g_Save.playerId;
             if (id != -1) {
                 Actor *act = Actor_FindById(id);
                 if (act) {
@@ -376,9 +376,9 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             switch (t.a) {
             case 0: {
                 c->f1B4 = 5;
-                g_Save.f20 |= 1;
-                Actor *act = Actor_FindById(g_Save.f8);
-                if (act) Actor_SetAccessoryFlags(act, g_Save.f20, g_Save.f22);
+                g_Save.accessoryFlags |= 1;
+                Actor *act = Actor_FindById(g_Save.playerId);
+                if (act) Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.f22);
                 c->f1B8 = 0x17;
                 c->f5B8[5] = t.a;
                 Se_Play(0x18);
@@ -386,9 +386,9 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             }
             case 1: {
                 c->f1B4 = 5;
-                g_Save.f20 &= ~1;
-                Actor *act = Actor_FindById(g_Save.f8);
-                if (act) Actor_SetAccessoryFlags(act, g_Save.f20, g_Save.f22);
+                g_Save.accessoryFlags &= ~1;
+                Actor *act = Actor_FindById(g_Save.playerId);
+                if (act) Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.f22);
                 c->f1B8 = 0x18;
                 c->f5B8[5] = t.a;
                 Se_Play(0x18);
@@ -433,9 +433,9 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             const Info &t = c->sm.m;
             int no = t.c * 6 + t.d + 1;
             int ok = 0;
-            Actor *act = Actor_FindById(g_Save.f8);
+            Actor *act = Actor_FindById(g_Save.playerId);
             if (act && no != Actor_GetGlassColorId(act) && Actor_ApplyGlassColor(no, act)) {
-                g_Save.f1C = no;
+                g_Save.glassColor = no;
                 ok = 1;
             }
             if (ok) Se_Play(3);
@@ -457,13 +457,13 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         break;
     case 22:
         if (MenuInput_IsCrossPressed(1)) {
-            switch (g_Save.f8) {
+            switch (g_Save.playerId) {
             case 0: MyRoom_ReturnToPage4(c); break;
             case 1: MyRoom_ReturnToPage4Alt(c); break;
             }
         } else if (MenuInput_IsCirclePressed(-1)) {
             Info t = c->sm.m;
-            switch (g_Save.f8) {
+            switch (g_Save.playerId) {
             case 0:
                 if (MyRoom_IsPlayerItem(c, c->f430[t.a].cmd)) {
                     Se_Play(7);
@@ -478,8 +478,8 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 break;
             }
             MyRoom_GetItemCount(c);
-            Actor *act = Actor_FindById(g_Save.f8);
-            switch (g_Save.f8) {
+            Actor *act = Actor_FindById(g_Save.playerId);
+            switch (g_Save.playerId) {
             case 0:
                 switch (c->f430[t.a].cmd) {
                 case 0x1A: SET2(0); break;
@@ -526,9 +526,9 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             const Info &t = c->sm.m;
             int no = t.e * 6 + t.f + 1;
             int ok = 0;
-            Actor *act = Actor_FindById(g_Save.f8);
+            Actor *act = Actor_FindById(g_Save.playerId);
             if (act && no != Actor_GetLegColorId(act) && Actor_ApplyLegColor(no, act)) {
-                g_Save.f1E = no;
+                g_Save.legColor = no;
                 ok = 1;
             }
             if (ok) Se_Play(3);

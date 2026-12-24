@@ -2,5 +2,5 @@
 
 extern "C" int Actor_GetLegColorId(Actor *actor)
 {
-    return actor->fA0C;
+    return actor->legColorId;
 }

@@ -21,7 +21,7 @@ extern void ScriptContext_SetActor(Actor *t)
     return;
   }
   g_ScriptContext.t = t;
-  g_ScriptContext.a = (int)t->f92C;
+  g_ScriptContext.a = (int)t->nearestTarget;
   g_ScriptContext.b = (int)t->leader;
 }
 

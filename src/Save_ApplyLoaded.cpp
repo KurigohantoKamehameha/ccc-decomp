@@ -20,8 +20,8 @@ void Save_ApplyLoaded(void)
     } else
         g_GameState.f8 = g_Save.f64;
     g_GameState.fC = -1;
-    SetA(g_Sound, (unsigned char)g_Save.config.f48);
-    SetB(g_Sound, g_Save.config.f4C);
+    SetA(g_Sound, (unsigned char)g_Save.config.bgmVolume);
+    SetB(g_Sound, g_Save.config.voiceVolume);
     if (g_Save.f5C & 1)
         g_GameState.flags |= 0x800;
     g_Save.f5C &= ~3;

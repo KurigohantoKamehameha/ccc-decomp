@@ -15,10 +15,10 @@ void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned
     int k;
     int base;
     if (a3 == -1) {
-        if (g_Save.f24 == 0x26) {
+        if (g_Save.servantId == 0x26) {
             s5 = g_Save.f3C;
         } else {
-            s5 = g_Save.f28;
+            s5 = g_Save.servantCostume;
         }
     }
     k = a1;

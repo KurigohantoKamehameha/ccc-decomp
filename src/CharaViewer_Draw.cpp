@@ -24,7 +24,7 @@ void CharaViewer_Draw(CharaViewer *s) {
     if (!s->active) {
         return;
     }
-    int id = g_Save.f8;
+    int id = g_Save.playerId;
     if (id == -1) {
         return;
     }

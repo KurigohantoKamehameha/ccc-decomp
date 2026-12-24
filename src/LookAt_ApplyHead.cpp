@@ -18,32 +18,32 @@ void LookAt_ApplyHead(ActorMotion *o)
 {
     if (LookAt_IsMotionAllowed(o)) {
         int part = 4;
-        int bone = Model_FindBoneIndex((*(void * *)&o->f4), part);
+        int bone = Model_FindBoneIndex((*(void * *)&o->model), part);
         Mat m;
         Vec4 pos;
-        Model_GetBoneWorldMatrix((*(void * *)&o->f4), bone, &m);
+        Model_GetBoneWorldMatrix((*(void * *)&o->model), bone, &m);
         pos = m.pos;
         Vfpu_Mat4Identity(&m);
-        if (!((*(int *)&o->f238) & 1)) sceVfpuMatrix4RotX(&m, &m, (o->x.f0 + o->x.current) * 0.017453292f);
+        if (!((*(int *)&o->flags) & 1)) sceVfpuMatrix4RotX(&m, &m, (o->x.f0 + o->x.current) * 0.017453292f);
         else sceVfpuMatrix4RotX(&m, &m, o->offset.x * 0.017453292f);
-        if (!((*(int *)&o->f238) & 2)) sceVfpuMatrix4RotY(&m, &m, (o->y.f0 + o->y.current) * 0.017453292f);
+        if (!((*(int *)&o->flags) & 2)) sceVfpuMatrix4RotY(&m, &m, (o->y.f0 + o->y.current) * 0.017453292f);
         else sceVfpuMatrix4RotY(&m, &m, o->offset.y * 0.017453292f);
         sceVfpuMatrix4RotZ(&m, &m, o->offset.z * 0.017453292f);
         func_08998C3C(&m, &m, 0.01f);
         m.pos = pos;
-        Model_SetBoneWorldMatrix((*(void * *)&o->f4), bone, &m);
+        Model_SetBoneWorldMatrix((*(void * *)&o->model), bone, &m);
         switch (o->f278) {
-        case 0x98: Model_RebuildBonesSkipping((*(void * *)&o->f4), part, D_089A85A8, 3); break;
+        case 0x98: Model_RebuildBonesSkipping((*(void * *)&o->model), part, D_089A85A8, 3); break;
         case 1: case 2:
-            if (o->y.current <= 5.0f && o->y.current >= -5.0f && o->x.current != 0.0f) Model_RebuildBonesSkipping((*(void * *)&o->f4), part, D_089A8584, 4);
-            else Model_RebuildBonesSkipping((*(void * *)&o->f4), part, 0, 0);
+            if (o->y.current <= 5.0f && o->y.current >= -5.0f && o->x.current != 0.0f) Model_RebuildBonesSkipping((*(void * *)&o->model), part, D_089A8584, 4);
+            else Model_RebuildBonesSkipping((*(void * *)&o->model), part, 0, 0);
             break;
-        case 15: Model_RebuildBonesSkipping((*(void * *)&o->f4), part, D_089A8594, 2); break;
-        case 3: Model_RebuildBonesSkipping((*(void * *)&o->f4), part, D_089A859C, 3); break;
-        case 6: case 25: Model_RebuildBonesSkipping((*(void * *)&o->f4), part, D_089A85B4, 6); break;
-        case 23: case 27: Model_RebuildBonesSkipping((*(void * *)&o->f4), part, D_089A85CC, 1); break;
+        case 15: Model_RebuildBonesSkipping((*(void * *)&o->model), part, D_089A8594, 2); break;
+        case 3: Model_RebuildBonesSkipping((*(void * *)&o->model), part, D_089A859C, 3); break;
+        case 6: case 25: Model_RebuildBonesSkipping((*(void * *)&o->model), part, D_089A85B4, 6); break;
+        case 23: case 27: Model_RebuildBonesSkipping((*(void * *)&o->model), part, D_089A85CC, 1); break;
 
-        default: Model_RebuildBonesSkipping((*(void * *)&o->f4), part, 0, 0); break;
+        default: Model_RebuildBonesSkipping((*(void * *)&o->model), part, 0, 0); break;
         }
     }
 }

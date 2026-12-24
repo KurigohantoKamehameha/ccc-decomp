@@ -13,7 +13,7 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
     kind = -1;
     id1 = -1;
     id2 = -1;
-    switch (g_Save.f24) {
+    switch (g_Save.servantId) {
     case 0x11:
         kind = 0x15;
         id1 = 0x28;
@@ -52,7 +52,7 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
     }
     id1++;
     id2++;
-    if (Item_IsOwned(kind, 1) && g_Save.f24 != 0x14) {
+    if (Item_IsOwned(kind, 1) && g_Save.servantId != 0x14) {
         o->servantCostumes[n].textId = id1;
         o->servantCostumes[n].helpTextId = id2;
         o->servantCostumes[n].name = D_08A295A0[1];

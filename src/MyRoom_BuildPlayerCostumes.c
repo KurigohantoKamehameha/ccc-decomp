@@ -14,7 +14,7 @@ void MyRoom_BuildPlayerCostumes(struct MyRoom *o) {
     kind = -1;
     id1 = -1;
     id2 = -1;
-    switch (g_Save.f8) {
+    switch (g_Save.playerId) {
     case 0:
         kind = 0x19;
         id1 = 0x14;
@@ -88,9 +88,9 @@ void MyRoom_BuildPlayerCostumes(struct MyRoom *o) {
     }
     id1++;
     id2++;
-    switch (g_Save.f8) {
+    switch (g_Save.playerId) {
     case 0:
-        if (MyRoom_CountOwnedCostumes(g_Save.f8) > 0) {
+        if (MyRoom_CountOwnedCostumes(g_Save.playerId) > 0) {
             o->playerCostumes[n].textId = id1;
             o->playerCostumes[n].helpTextId = id2;
             o->playerCostumes[n].name = D_08A295A0[4];
@@ -107,7 +107,7 @@ void MyRoom_BuildPlayerCostumes(struct MyRoom *o) {
         id2++;
         break;
     case 1:
-        if (MyRoom_CountOwnedCostumes(g_Save.f8) > 0) {
+        if (MyRoom_CountOwnedCostumes(g_Save.playerId) > 0) {
             o->playerCostumes[n].textId = id1;
             o->playerCostumes[n].helpTextId = id2;
             o->playerCostumes[n].name = D_08A295A0[4];

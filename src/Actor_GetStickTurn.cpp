@@ -54,7 +54,7 @@ extern "C" float Actor_GetStickTurn(Actor *a, int *out)
             moved = 1;
         }
     }
-    if (!(a->options & 4) && (a->speed != 0.0f || a->f58 != 0.0f)) {
+    if (!(a->options & 4) && (a->speed != 0.0f || a->acceleration != 0.0f)) {
         if (out) {
             *out = 1;
             return 0.0f;

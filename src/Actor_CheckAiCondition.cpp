@@ -135,8 +135,8 @@ extern "C" int Actor_CheckAiCondition(Actor *s, int op, int v)
     case 0x58: if (!DungeonHud_IsTalking()) return 1; break;
     case 0x59: if (s->f340 != v) return 1; break;
     case 0x5A: if (g_Save.f8 == v) return 1; break;
-    case 0x5B: if (!s->f3D0) return 1; break;
-    case 0x5C: if (!s->f3D4) return 1; break;
+    case 0x5B: if (!s->aiTimer) return 1; break;
+    case 0x5C: if (!s->aiRandomTimer) return 1; break;
     case 0x5D: { float d; if (!Actor_FindNearestByLevel(s, &d, -1, s_hunt_e)) break; if (d <= v) return 1; break; }
     case 0x5E: {
         switch (g_Save.f24) {

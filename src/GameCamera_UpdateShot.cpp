@@ -83,7 +83,7 @@ extern "C" void GameCamera_UpdateShot(Cam *s)
         int go = 1;
         if (e.kind == 2 && s->f410 > 0) wp = 0;
         else if (e.kind == 3 && s->f410 > 0) { go = 0; wp = 0; wq = 0; }
-        else if (e.kind == 4 && e.f30 < s->f410) { go = 0; wp = 0; wq = 0; }
+        else if (e.kind == 4 && e.frames < s->f410) { go = 0; wp = 0; wq = 0; }
         if (go && GameCamera_PlaceForShot(s, &p, &q, &e)) {
             s->f420 = p; s->f430 = q;
             if (e.kind != 0 && e.kind != 2 && e.kind != 4) {
@@ -91,14 +91,14 @@ extern "C" void GameCamera_UpdateShot(Cam *s)
             }
         }
     }
-    if (e.f34 > 0) {
-        int d = s->f410 - e.f34;
-        if (d >= 0) { float v = 0.0f; EaseA(v, e.mode, d, e.f40, e.f14, e.f3C); { const V &d = p - q; p = PlusQ(q, Nrm(d) * v); } { V x; V *px = &x; } wp = 1; }
+    if (e.dollyStart > 0) {
+        int d = s->f410 - e.dollyStart;
+        if (d >= 0) { float v = 0.0f; EaseA(v, e.mode, d, e.dollyFrames, e.dist, e.endDist); { const V &d = p - q; p = PlusQ(q, Nrm(d) * v); } { V x; V *px = &x; } wp = 1; }
     }
-    if (e.f44 > 0) {
-        int d = s->f410 - e.f44;
+    if (e.orbitStart > 0) {
+        int d = s->f410 - e.orbitStart;
         if (d >= 0) {
-            float a = 0.0f; float w = a; EaseB(w, e.mode, d, e.f50, a, e.f4C);
+            float a = 0.0f; float w = a; EaseB(w, e.mode, d, e.orbitFrames, a, e.orbitAngle);
             { V df, m, up; V *pf = &df; V *pm = &m; const V *pu = &up; up.x = a; up.y = 1.0f; up.z = a; V dir = NrmQ(p - q); V r; const V *pd = &dir; Sub3(df, p, q); float len = LenB(df); Vec3_RotateAxis(&r, pd, pu, w * 0.017453292f); Mul3(df, r, len); Add3(m, q, df); p = m; }
         }
     }

@@ -13,10 +13,10 @@ void MyRoom_SetViewerActive(MyRoom *p, unsigned char on)
     Actor *a;
     if (on == 1) {
         ScreenFilter_SetEnabled(0);
-        a = Actor_FindById(g_Save.f8);
+        a = Actor_FindById(g_Save.playerId);
         if (a != 0)
             a->flags &= ~0x54000;
-        a = Actor_FindById(g_Save.f24);
+        a = Actor_FindById(g_Save.servantId);
         if (a != 0)
             a->flags |= 0x54000;
         p->viewerActive = 1;
@@ -24,10 +24,10 @@ void MyRoom_SetViewerActive(MyRoom *p, unsigned char on)
             FieldObj_PushDrawFlags(1);
     } else {
         ScreenFilter_SetEnabled(1);
-        a = Actor_FindById(g_Save.f8);
+        a = Actor_FindById(g_Save.playerId);
         if (a != 0)
             a->flags |= 0x54000;
-        a = Actor_FindById(g_Save.f24);
+        a = Actor_FindById(g_Save.servantId);
         if (a != 0)
             a->flags &= ~0x54000;
         p->viewerActive = 0;

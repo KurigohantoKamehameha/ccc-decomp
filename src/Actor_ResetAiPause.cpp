@@ -10,5 +10,5 @@ struct Range { char pad[0x34]; int low, high; int Pick() { int span = high - low
 
 extern "C" void Actor_ResetAiPause(Actor *s)
 {
-    s->f3B8 = ((Range *)s->f94C)->Pick();
+    s->pauseTimer = ((Range *)s->aiParams)->Pick();
 }

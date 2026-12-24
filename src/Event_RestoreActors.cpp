@@ -16,7 +16,7 @@ extern "C" void Event_RestoreActors(Q *q)
         Actor *a = Actor_FindById(q->e[i].id);
         if (a) {
             Vec3WA pos, rot;
-            int s = a->f1BCC;
+            int s = a->scriptEntry;
             int f18 = a->group;
             int k = a->kind;
             int id = a->id;
@@ -45,7 +45,7 @@ extern "C" void Event_RestoreActors(Q *q)
             CharaPack_Spawn(f18, k, id, x, f24, n, 1, w, m, 0, who, lv, -1, 0, 0, g, 0, 0, b);
             a = Actor_FindById(q->e[i].id);
             if (a) {
-                a->f1BCC = s;
+                a->scriptEntry = s;
                 Actor_SetPosVec(a, &pos);
                 Actor_SetRotationVec(a, &rot);
                 if (!q->f84) Actor_ShowByName(Chara_GetSlot(q->e[i].id), 0);

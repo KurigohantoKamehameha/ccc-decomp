@@ -43,8 +43,8 @@ void SvtSelect_UpdateClose(S *s)
             break;
         }
         if (r != -1) {
-            g_Save.f24 = r;
-            g_Save.f28 = 0;
+            g_Save.servantId = r;
+            g_Save.servantCostume = 0;
             g_Save.f38 = r;
             g_Save.f3C = 0;
             ServantParam_Copy(g_Save.servantParam, CharaParam_FindIndex(r), g_Save.servantLevel);
@@ -61,12 +61,12 @@ void SvtSelect_UpdateClose(S *s)
             if (lv > 0) {
                 g_Save.servantLevel = lv;
                 Save_RecalcParams(g_Save.servantLevel);
-                g_Save.fCE0 = Level_GetNextExp(g_Save.servantLevel);
+                g_Save.nextExp = Level_GetNextExp(g_Save.servantLevel);
                 Save_FillMasterMp();
                 Save_FillServantHpMp();
-                g_Save.fCDC = 0;
+                g_Save.totalExp = 0;
                 for (int i = 1; i < lv; i++)
-                    g_Save.fCDC += Level_GetNextExp(i);
+                    g_Save.totalExp += Level_GetNextExp(i);
             }
             t.flags[0] = 0x7B;
             t.flags[1] = 0x7F;
@@ -76,7 +76,7 @@ void SvtSelect_UpdateClose(S *s)
             t.items[1][1] = 0x1A0002;
             for (int i = 0; i < 2; i++) {
                 if (Flag_Get(t.flags[i])) {
-                    int id = g_Save.lang == 0 ? t.items[i][0] : t.items[i][1];
+                    int id = g_Save.playerProfile == 0 ? t.items[i][0] : t.items[i][1];
                     if (id != -1) {
                         Item *it = Item_Find(id >> 16, id & 0xFFFF);
                         if (it)

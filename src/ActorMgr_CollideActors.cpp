@@ -103,10 +103,10 @@ extern "C" void ActorMgr_CollideActors(void)
                         continue;
                     if (b->f48 & 8)
                         continue;
-                    if (b->f1BCC != -1 && a->kind == 0) {
+                    if (b->scriptEntry != -1 && a->kind == 0) {
                         Script *s = Field_GetScript();
                         if (s) {
-                            Script_PrepareSub(s, b->f1BCC);
+                            Script_PrepareSub(s, b->scriptEntry);
                             Script_RunAt(s, s->pc);
                         }
                     }

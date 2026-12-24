@@ -12,20 +12,20 @@ typedef struct MotionAxis {
 
 typedef struct ActorMotion {
     void *vtable;
-    int f4, f8;
+    int model, actor;
     MotionAxis x, y, z;
     char pad9C[4];
-    Vec4 fA0, fB0, fC0;
+    Vec4 ownerPos, ownerRot, fC0;
     Mat4 fD0, f110, f150, f190;
-    Vec4 offset, position, rotation, f200, target;
-    int state, f224, mode, f22C;
-    float f230, f234;
-    unsigned int f238;
-    unsigned char f23C, f23D, f23E, f23F, f240, active, f242;
+    Vec4 offset, position, rotation, targetPoint, target;
+    int state, savedState, mode, f22C;
+    float rangeSq, savedRangeSq;
+    unsigned int flags;
+    unsigned char f23C, f23D, disabled, savedDisabled, held, active, suspended;
     char pad243[0xD];
     float f250, f254, f258, f25C, f260;
     char f264[0x14];
-    int f278, f27C, f280;
+    int f278, f27C, pendingFlags;
     int f284[2];
 } ActorMotion;
 

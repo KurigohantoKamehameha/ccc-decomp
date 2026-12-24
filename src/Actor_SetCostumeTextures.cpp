@@ -12,12 +12,12 @@ extern "C" {
 void Actor_ApplyCostumeTextures(void *);
 void Actor_SetCostumeTextures(Actor *arg0, s32 arg1, s32 arg2) {
     if ((arg1 >= 0) && (arg1 < 5)) {
-        arg0->f9E8.current = arg1;
+        arg0->costumeTextures.current = arg1;
     }
     if ((arg2 >= 0) && (arg2 < 5)) {
-        arg0->f9E8.f14 = arg2;
+        arg0->costumeTextures.f14 = arg2;
     }
-    arg0->f9E8.f18 = -1;
+    arg0->costumeTextures.f18 = -1;
     Actor_ApplyCostumeTextures(arg0);
 }
 

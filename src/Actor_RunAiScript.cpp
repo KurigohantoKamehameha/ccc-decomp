@@ -95,12 +95,12 @@ extern "C" void Actor_RunAiScript(Actor *s, int *prog, int hold)
                 p++;
                 break;
             case 11:
-                s->f3D0 = p[1];
+                s->aiTimer = p[1];
                 p += 2;
                 break;
             case 12: {
                 int lo = p[1]; Random r;
-                s->f3D4 = lo + r.Next() % (p[2] - p[1]);
+                s->aiRandomTimer = lo + r.Next() % (p[2] - p[1]);
                 p += 3;
                 break;
             }

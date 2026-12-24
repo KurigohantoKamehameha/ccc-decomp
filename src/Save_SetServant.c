@@ -6,7 +6,7 @@ extern void Save_FillServantHpMp(void);
 void Save_SetServant(int id)
 {
     Save *s = &g_Save;
-    s->f24 = id;
+    s->servantId = id;
     s->f38 = id;
     void *p = CharaParam_FindIndex(id);
     ServantParam_Copy(s->servantParam, p, s->servantLevel);

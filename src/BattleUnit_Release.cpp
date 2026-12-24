@@ -45,9 +45,9 @@ extern "C" void BattleUnit_Release(BattleUnit *s)
         s->prop = 0;
     }
     Chara_ReleaseMotion(s->actor);
-    if (s->actor->f1B94) {
-        Mem_Free(s->actor->f1B94);
-        s->actor->f1B94 = 0;
+    if (s->actor->skillTable) {
+        Mem_Free(s->actor->skillTable);
+        s->actor->skillTable = 0;
     }
     Chara_ReleaseResources(s->actor, 0);
     s->actor = 0;

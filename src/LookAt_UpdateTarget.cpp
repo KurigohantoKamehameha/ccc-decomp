@@ -30,17 +30,17 @@ inline void Near2(float &v, const float &t) { if (!(__builtin_allegrex_abs_s(v -
 inline void NearA(float &v, const float &t) { if (!(Angle_AbsDiff(v, t) < 2.0f)) v = t; }
 extern "C" void LookAt_UpdateTarget(ActorMotion *o, const V *pos, const V *rot)
 {
-    Near2(o->fA0.x, pos->x);
-    Near2(o->fA0.y, pos->y);
-    Near2(o->fA0.z, pos->z);
+    Near2(o->ownerPos.x, pos->x);
+    Near2(o->ownerPos.y, pos->y);
+    Near2(o->ownerPos.z, pos->z);
     V deg;
     V *pd = &deg;
     deg.x = rot->x * 57.29578f;
     deg.y = rot->y * 57.29578f;
     deg.z = rot->z * 57.29578f;
-    NearA(o->fB0.x, deg.x);
-    NearA(o->fB0.y, deg.y);
-    NearA(o->fB0.z, deg.z);
+    NearA(o->ownerRot.x, deg.x);
+    NearA(o->ownerRot.y, deg.y);
+    NearA(o->ownerRot.z, deg.z);
     o->f23D = 0;
     switch (o->state) {
     case 0:
@@ -77,7 +77,7 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *o, const V *pos, const V *rot)
         {
             V u;
             V *dst = ((V *)&o->position);
-            LookAt_FilterTarget(&u, dst, ((V *)&o->f200));
+            LookAt_FilterTarget(&u, dst, ((V *)&o->targetPoint));
             *dst = u;
             o->f23D = 1;
             break;

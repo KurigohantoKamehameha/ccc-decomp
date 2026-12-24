@@ -60,6 +60,22 @@ def rename(text, tname, names, loose):
     return rename_type(text, tname, names, loose)
 
 
+def rename_near(text, tname, names, shared):
+    """Decide each access by the closest declaration of its base name above it."""
+    decl = {}
+    for m in re.finditer(r'\b(\w+)\s*(?:const\s*)?(?:[*&]+\s*(?:const\s+)?|\s)(\w+)\s*(?=[;,=)\[(])', text):
+        if m.group(1) not in ('return', 'else', 'new', 'case', 'goto', 'delete'):
+            decl.setdefault(m.group(2), []).append((m.start(), m.group(1)))
+
+    def sub(m):
+        near = [ty for at, ty in decl.get(m.group(1), []) if at < m.start()]
+        owner = near[-1] if near else shared.get(m.group(1))
+        if owner in (tname, tname + 'View'):
+            return m.group(1) + m.group(2) + names[m.group(3)]
+        return m.group(0)
+    return re.sub(r'\b(\w+)((?:\[[^\]]*\])?\s*(?:->|\.)\s*)(%s)\b' % '|'.join(names), sub, text)
+
+
 def rename_type(text, tname, names, loose):
     own = set(re.findall(r'\b%s\s*(?:const\s*)?[*&]+\s*(?:const\s+)?(\w+)' % tname, text)) | set(re.findall(r'\b%s\s+(\w+)\s*[;=\[]' % tname, text))
     for m in re.finditer(r'\b%s\s*\*[^;(){}]*;' % tname, text):
@@ -99,9 +115,10 @@ def main():
     paths, heads = includers(header)
     rows = matches.load()
     jobs = []
+    shared = {v: ty for ty, v in re.findall(r'extern\s+(?:struct\s+)?(\w+)\s*\**\s*(\w+)', old)}
     for p in paths:
         t = read(p)
-        texts = list(dict.fromkeys([rename(t, tname, names, False), rename(t, tname, names, True)]))
+        texts = list(dict.fromkeys([rename(t, tname, names, False), rename(t, tname, names, True), rename_near(t, tname, names, shared)]))
         jobs.append((p, matches.flagset(*rows[p][1:]), texts))
     print('%d sources; other headers that include it: %s' % (len(jobs), ' '.join(heads) or 'none'))
     open(hpath, 'w').write(rename(old[:a], tname, names, False) + body + rename(old[b:], tname, names, False))

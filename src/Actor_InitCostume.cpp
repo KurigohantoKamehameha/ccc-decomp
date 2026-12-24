@@ -24,7 +24,7 @@ extern "C" void Actor_InitCostume(Actor *actor, int mode, int a, int b, int extr
 {
     switch (mode) {
     case 0:
-        actor->f9E4 = new Pack;
+        actor->costumePack = new Pack;
         Actor_SetCostumeTextures(actor, a, b);
         Actor_SetColorIds(actor, first, second);
         Actor_SetAccessoryFlags(actor, x, y);
@@ -32,7 +32,7 @@ extern "C" void Actor_InitCostume(Actor *actor, int mode, int a, int b, int extr
         Actor_ApplyLegColor(second, actor);
         break;
     case 1:
-        actor->f9E4 = new Pack;
+        actor->costumePack = new Pack;
         Actor_SetCostumeTextures3(actor, a, b, extra);
         Actor_SetColorIds(actor, first, second);
         Actor_SetAccessoryFlags(actor, x, y);

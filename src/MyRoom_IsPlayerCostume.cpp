@@ -2,7 +2,7 @@
 extern "C" int MyRoom_IsPlayerCostume(void *o, int x)
 {
     unsigned int v = -1;
-    switch (g_Save.fC) {
+    switch (g_Save.playerOutfit) {
     case 0: v = 8; break;
     case 1: v = 9; break;
     case 2: v = 0xA; break;

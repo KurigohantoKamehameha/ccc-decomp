@@ -507,8 +507,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             break;
         }
         case 0: {
-            if (G->f1B8->f92C) {
-                Actor_GetPos(G->f1B8->f92C, &G->tgt);
+            if (G->f1B8->nearestTarget) {
+                Actor_GetPos(G->f1B8->nearestTarget, &G->tgt);
                 G->tgt.y += *fb;
             } else {
                 float ang = Actor_GetYaw(G->f1B8);

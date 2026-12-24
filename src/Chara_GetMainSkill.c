@@ -7,11 +7,11 @@ extern int Skill_TryPayMp(int, void *, unsigned char);
 int Chara_GetMainSkill(Actor *actor, int index, unsigned char skipCheck, unsigned char variant)
 {
     int skill = -1;
-    if (actor->f1B94 && index < 10) {
+    if (actor->skillTable && index < 10) {
         switch (Chara_GetKind(actor)) {
         case 1: {
             int set = actor->charaId;
-            const short *table = actor->f1B94;
+            const short *table = actor->skillTable;
             if (set >= 0x28 && set < 0x42) {
                 skill = ServantSkill_Get(actor->id, set, 0, index, variant);
             } else {
@@ -20,7 +20,7 @@ int Chara_GetMainSkill(Actor *actor, int index, unsigned char skipCheck, unsigne
             break;
         }
         case 2:
-            skill = actor->f1B94[index + 11];
+            skill = actor->skillTable[index + 11];
             break;
         }
     }

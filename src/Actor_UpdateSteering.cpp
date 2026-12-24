@@ -95,5 +95,5 @@ extern "C" void Actor_UpdateSteering(Actor *a)
             Actor_SetRotationVec(a, &rot);
         }
     }
-    a->speed += a->f58 * dt;
+    a->speed += a->acceleration * dt;
 }

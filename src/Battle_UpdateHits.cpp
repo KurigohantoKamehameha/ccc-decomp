@@ -68,12 +68,12 @@ extern "C" void Battle_UpdateHits(Battle *s)
                 if ((s->unitFlags[i] & 8) && !m)
                 {
                     s->f3CC |= 1;
-                    s->endDelay = g_Battle->camera->f6E4.f44;
+                    s->endDelay = g_Battle->camera->evenView.endDelay;
                 }
                 else if ((s->unitFlags[i] & 0x10) && !m)
                 {
                     s->f3CC |= 2;
-                    s->endDelay = g_Battle->camera->f734.f44;
+                    s->endDelay = g_Battle->camera->finishView.endDelay;
                 }
                 if (!m)
                 {

@@ -7,11 +7,11 @@ extern int Skill_TryPayMp(int, void *, unsigned char);
 int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char variant)
 {
     int skill = -1;
-    if (actor->f1B94) {
+    if (actor->skillTable) {
         switch (Chara_GetKind(actor)) {
         case 1: {
 
-            const short *table = actor->f1B94;
+            const short *table = actor->skillTable;
             int set = actor->charaId;
 
             if (set >= 0x28 && set < 0x42) {

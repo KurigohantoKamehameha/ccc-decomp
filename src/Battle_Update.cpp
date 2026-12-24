@@ -78,15 +78,15 @@ extern "C" void Battle_Update(Battle *s)
         if (s->f3CC & 1) {
             if (s->endDelay <= 0) {
                 BattleHud_ShowEven(s->hud); s->f3CC = 0;
-                BattleCameraView b = g_Battle->camera->f6E4; GameCamera_StartKeyMove1(g_Camera, 0);
-                if (b.f40 > 0) { s->freezeFrames = b.f40; s->timeFlags |= 1; }
+                BattleCameraView b = g_Battle->camera->evenView; GameCamera_StartKeyMove1(g_Camera, 0);
+                if (b.freezeFrames > 0) { s->freezeFrames = b.freezeFrames; s->timeFlags |= 1; }
                 KillAll(s);
             } else s->endDelay--;
         } else if (s->f3CC & 2) {
             if (s->endDelay <= 0) {
                 BattleHud_ShowEven(s->hud); s->f3CC = 0;
-                BattleCameraView b = g_Battle->camera->f734; GameCamera_StartKeyMove0(g_Camera, 0);
-                if (b.f40 > 0) { s->freezeFrames = b.f40; s->timeFlags |= 1; }
+                BattleCameraView b = g_Battle->camera->finishView; GameCamera_StartKeyMove0(g_Camera, 0);
+                if (b.freezeFrames > 0) { s->freezeFrames = b.freezeFrames; s->timeFlags |= 1; }
                 {
     int i;
     BattleUnit *w;

@@ -9,8 +9,8 @@ void Mob_MoveRootParts(void *, V *); void Mob_SetFrame(void *, int); void Mob_Se
 void *File_Load(void *, int, int, int, int, int); void EffectSystem_AddPack(void *, int, int); void GameCamera_SetMode(Cam *, int, int); void GameCamera_SetFov(Cam *, float); void GameCamera_SetRoll(Cam *, float);
 int EffectSystem_IsOpen(void); void EffectSystem_Open(void); void *Mem_New(unsigned); void Title_Ctor(void *); void Title_CreateMobs(void *); void Save_Reset(void);
 void Sound_SetBgmLevel(void *, unsigned char); void Sound_SetVoiceLevel(void *, unsigned char); void func_0896C324(int);
-inline unsigned char Se() { return g_Save.config.f48; }
-inline unsigned char Bg() { return g_Save.config.f4C; }
+inline unsigned char Se() { return g_Save.config.bgmVolume; }
+inline unsigned char Bg() { return g_Save.config.voiceVolume; }
 struct Snd { void Se(unsigned char v) { Sound_SetBgmLevel(this, v); } void Bg(unsigned char v) { Sound_SetVoiceLevel(this, v); } };
 inline Snd *g_Snd() { return (Snd *)g_Sound; }
 void Title_LoadAssets(void)
@@ -58,8 +58,8 @@ void Title_LoadAssets(void)
         g_Title = r;
         Title_CreateMobs(r);
         Save_Reset();
-        g_Snd()->Se(g_Save.config.f48);
-        g_Snd()->Bg(g_Save.config.f4C);
+        g_Snd()->Se(g_Save.config.bgmVolume);
+        g_Snd()->Bg(g_Save.config.voiceVolume);
         func_0896C324(1);
     }
 }

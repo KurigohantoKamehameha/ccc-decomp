@@ -51,21 +51,21 @@ extern "C" void NameEntry_UpdateFinish(S *s)
         memcpy(nm->b, r.last, 12);
         memcpy(nm->c, r.nick, 12);
         int idx = r.index != 0;
-        sv->f8 = idx;
+        sv->playerId = idx;
         switch (idx) {
         case 0:
-            sv->f10 = 0;
-            sv->f14 = 0;
-            sv->f18 = 0;
-            sv->f1C = 0;
-            sv->f1E = 0;
+            sv->costumePart0 = 0;
+            sv->costumePart1 = 0;
+            sv->costumePart2 = 0;
+            sv->glassColor = 0;
+            sv->legColor = 0;
             break;
         case 1:
-            sv->f10 = 1;
-            sv->f14 = 1;
-            sv->f18 = 1;
-            sv->f1C = 0;
-            sv->f1E = 0;
+            sv->costumePart0 = 1;
+            sv->costumePart1 = 1;
+            sv->costumePart2 = 1;
+            sv->glassColor = 0;
+            sv->legColor = 0;
             break;
         }
         int t = CharaParam_FindIndex(idx);

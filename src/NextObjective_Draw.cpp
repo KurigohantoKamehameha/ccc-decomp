@@ -22,7 +22,7 @@ extern "C" void NextObjective_Draw(char *s)
 {
     Layout *lay = (Layout *)(s + 0x50);
     if (!Layout_HasFlags(lay, g_LayoutHidden)) {
-        int id = g_Save.f84;
+        int id = g_Save.objective;
         char *text = Chunk_Find(s + 0xB8, id);
         if (text) {
             void *field = BgField_Get();

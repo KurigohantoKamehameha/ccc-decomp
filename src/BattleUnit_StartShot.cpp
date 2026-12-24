@@ -55,10 +55,10 @@ extern "C" int BattleUnit_StartShot(BattleUnitView *u, int id, int pri, int c, i
                 if (q) {
                     if (id != -1) {
                         BattleCameraShot rec = q->camera->shots[id];
-                        if (rec.f28 > 0) {
-                            q->freezeFrames = rec.f28;
+                        if (rec.freezeFrames > 0) {
+                            q->freezeFrames = rec.freezeFrames;
                             q->timeFlags |= 1;
-                            int t = rec.f2C;
+                            int t = rec.delay;
                             int sd = u->side;
                             q->nextShotDelay = t;
                             q->nextShotId = id;

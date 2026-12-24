@@ -12,7 +12,7 @@ void StatusMenu_UpdateServantPanel(S *s)
 {
     int id = -1;
     Layout *l = (Layout *)s->lay;
-    switch (g_Save.f24) {
+    switch (g_Save.servantId) {
     case 0x11: id = 0x136001C; break;
     case 0x12: id = 0x136001D; break;
     case 0x13: id = 0x136001E; break;

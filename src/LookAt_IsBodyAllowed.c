@@ -12,7 +12,7 @@ int LookAt_IsBodyAllowed(ActorMotion *param_1)
 {
   int iVar1;
 
-  if ((param_1->f4 == 0) || ((param_1->f238 & 0x20) != 0)) {
+  if ((param_1->model == 0) || ((param_1->flags & 0x20) != 0)) {
     return 0;
   }
   iVar1 = 1;

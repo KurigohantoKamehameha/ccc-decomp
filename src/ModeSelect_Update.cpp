@@ -23,7 +23,7 @@ extern "C" void ModeSelect_Update(S *s)
         s->f1F0 = 10;
     case 10:
         if (s->mob->flags & 2) {
-            if (!g_Save.f2C) {
+            if (!g_Save.clearCount) {
                 s->f1F0 = 11;
             } else {
                 s->f1F0 = 20;

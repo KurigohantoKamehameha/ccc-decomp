@@ -12,10 +12,10 @@ void Event_RequestServantExPak(struct Event *o, int lvl)
     int i;
     memset(buf, 0, 0x80);
     sv = &g_Save;
-    if (sv->f24 == 0x26)
+    if (sv->servantId == 0x26)
         area = sv->f38;
     else
-        area = sv->f24;
+        area = sv->servantId;
     if (area == 0x11) {
         sprintf(buf, D_089BD7B0, lvl);
         id = 0x61;

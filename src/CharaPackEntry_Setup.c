@@ -48,15 +48,15 @@ void CharaPackEntry_Setup(CharacterRequest *request, int arg74, int arg78, int c
         request->variant = Var_Get(13);
         break;
     case 0: case 1:
-        g_Save.fC = Var_Get(18);
-        request->variant = g_Save.fC;
+        g_Save.playerOutfit = Var_Get(18);
+        request->variant = g_Save.playerOutfit;
         break;
     case 17: case 18: case 19: case 20:
-        g_Save.f28 = Var_Get(19);
+        g_Save.servantCostume = Var_Get(19);
         if (request->character == 20)
-            g_Save.f28 = g_Save.f28 == 1 ? 0 : g_Save.f28;
-        g_Save.f3C = g_Save.f28;
-        request->variant = g_Save.f28;
+            g_Save.servantCostume = g_Save.servantCostume == 1 ? 0 : g_Save.servantCostume;
+        g_Save.f3C = g_Save.servantCostume;
+        request->variant = g_Save.servantCostume;
         break;
     case 2: request->variant = Var_Get(14); break;
     case 3: request->variant = Var_Get(15); break;

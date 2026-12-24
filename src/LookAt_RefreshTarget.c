@@ -41,7 +41,7 @@ void LookAt_RefreshTarget(ActorMotion *motion, const Vec4 *position, const Vec4 
         LookAt_GetAngle(0, &motion->position, position, rotation, &angles.x);
         angles.y = 0.0f;
         LookAt_GetAngle(1, &motion->position, position, rotation, &angles.y);
-        LookAt_ReadHeadPose(motion, motion->f4);
+        LookAt_ReadHeadPose(motion, motion->model);
         motion->x.value = motion->offset.x;
         motion->y.value = motion->offset.y;
     }

@@ -33,31 +33,31 @@ extern "C" void Actor_UpdateAi(Actor *s)
         return;
     ScriptContext_SetActor(s);
     func_0882A3C0(s);
-    Actor_RunAiScript(s, s->f954, 1);
+    Actor_RunAiScript(s, s->aiScript, 1);
     if (Event_IsActive())
         return;
     if (s->options & 0x8080)
         return;
     Script_Update(&s->script2, 0);
     if (!(s->options & 0x180)) {
-        if (s->f3B4 && --s->f3B4 == 0) {
+        if (s->dashTimer && --s->dashTimer == 0) {
             int r = rand() % 100 + 1;
-            if (r <= ((Par *)s->f94C)->f24)
+            if (r <= ((Par *)s->aiParams)->f24)
                 s->aiFlags |= 8;
             else
                 Actor_ResetAiDash(s);
         }
-        if (s->f3BC) {
-            s->f3BC -= 0x100;
-            if (s->f3BC <= 0) {
-                s->f3BC = 0;
+        if (s->pauseTime) {
+            s->pauseTime -= 0x100;
+            if (s->pauseTime <= 0) {
+                s->pauseTime = 0;
                 Actor_ResetAiPause(s);
             }
-        } else if (s->f3B8 && --s->f3B8 == 0) {
+        } else if (s->pauseTimer && --s->pauseTimer == 0) {
             int r = rand() % 100 + 1;
-            Par *p = ((Par *)s->f94C);
+            Par *p = ((Par *)s->aiParams);
             if (r <= p->f28) {
-                s->f3BC = Range(p->f30, p->f2C) << 8;
+                s->pauseTime = Range(p->f30, p->f2C) << 8;
                 Actor_HaltMove(s);
             } else
                 Actor_ResetAiPause(s);
@@ -72,8 +72,8 @@ extern "C" void Actor_UpdateAi(Actor *s)
             }
         }
     }
-    if (s->f3D0)
-        s->f3D0--;
-    if (s->f3D4)
-        s->f3D4--;
+    if (s->aiTimer)
+        s->aiTimer--;
+    if (s->aiRandomTimer)
+        s->aiRandomTimer--;
 }

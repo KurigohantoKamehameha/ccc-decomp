@@ -35,7 +35,7 @@ extern "C" void OptionMenu_UpdateMain(S *s)
         OptionMenu_ApplyVolume(s, &s->cur);
     } else if (MenuInput_IsSquarePressed(1)) {
         Opt *o = &s->opt;
-        OptionConfig_Set(o, s->def.messageSpeed, s->def.f44, s->def.f48, s->def.f4C, s->def.f50, s->def.difficulty, s->def.f58);
+        OptionConfig_Set(o, s->def.messageSpeed, s->def.voiceEnabled, s->def.bgmVolume, s->def.voiceVolume, s->def.f50, s->def.difficulty, s->def.f58);
         {
             SaveConfig c;
             c = OptionConfig_ToSaveConfig(&s->opt);

@@ -16,7 +16,7 @@ extern "C" float Actor_GetPathDistance(Actor *a, float r)
     int k;
     float l;
     Actor_GetPos(a, &p);
-    q = (*(Vec3W *)&a->f380);
+    q = (*(Vec3W *)&a->aiPos);
     k = NavGrid_GetDistance(BgField_GetNavigation(), &p, &q);
     if (k == -1 || k < 4) {
         Sub(d, &p, &q);

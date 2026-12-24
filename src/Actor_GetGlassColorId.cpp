@@ -2,5 +2,5 @@
 
 extern "C" int Actor_GetGlassColorId(Actor *actor)
 {
-    return actor->fA08;
+    return actor->glassColorId;
 }

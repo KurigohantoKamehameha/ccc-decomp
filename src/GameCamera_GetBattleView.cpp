@@ -22,7 +22,7 @@ extern "C" void GameCamera_GetBattleView(GameCamera *s, Vec3WA *at, Vec3WA *eye,
         Battle_GetAxis(b, &dir, eye);
         float len = Len(dir);
 float dist = 0, angle = 0, lo = 0, hi = 0, da = 0, db = 0, dc = 0, y = 0, tilt = 0; float roll;
-        BattleCameraData *st = b->camera; BattleCameraData *a = st; BattleCameraView *b1 = &st->f6E4, *b2 = &st->f734;
+        BattleCameraData *st = b->camera; BattleCameraData *a = st; BattleCameraView *b1 = &st->evenView, *b2 = &st->finishView;
         roll = 0; switch (mode)
         {
         case 0: lo = a->minDist; hi = a->maxDist; da = a->angles[0]; db = a->angles[1]; dc = a->angles[2]; y = a->y; tilt = a->tilt; roll = a->roll; s->f3E4 = 90.0f; break;
