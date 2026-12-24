@@ -1318,3 +1318,7 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   source is scheduled first.
 - A store whose type cannot alias a later store (pointer against `int`) loses its priority and sinks to the
   end of the loop. When one store of a run is out of place, check the type of its field.
+- Global allocation gives a value a preference for the register of an expression it is the first operand of
+  (`set_preference` in global.c). In `sceGupDepthRange` that preference went away once the sum was stored
+  back into `z` (`z = z + (float)offset`), which fixed the last float registers. When only a few registers
+  differ, enumerate which intermediate values share a variable before trying anything else.
