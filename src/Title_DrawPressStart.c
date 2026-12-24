@@ -16,8 +16,8 @@ typedef struct {
     int frame;
 } Title;
 
-extern const char D_089BB4D0[1];
-extern const char D_089BB4DC[1];
+extern const char s_list_add[1];
+extern const char s_press[1];
 extern int Mob_FindPart(Mob *, const char *);
 extern Color Mob_GetPartColor(Mob *, int);
 extern void Mob_SetPartColor(Mob *, int, Color);
@@ -33,7 +33,7 @@ void Title_DrawPressStart(Title *title)
         alpha = 0.4f * (frame - 20) / 20.0f + 0.6f;
     }
     {
-        int part = Mob_FindPart(title->scene->mob, D_089BB4D0);
+        int part = Mob_FindPart(title->scene->mob, s_list_add);
         if (part) {
             color = Mob_GetPartColor(title->scene->mob, part);
             color.channel[3] = (unsigned char)(int)(color.channel[3] * alpha);
@@ -41,7 +41,7 @@ void Title_DrawPressStart(Title *title)
         }
     }
     {
-        int part = Mob_FindPart(title->scene->mob, D_089BB4DC);
+        int part = Mob_FindPart(title->scene->mob, s_press);
         if (part) {
             color = Mob_GetPartColor(title->scene->mob, part);
             color.channel[3] = (unsigned char)(int)(color.channel[3] * alpha);

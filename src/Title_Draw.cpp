@@ -3,7 +3,7 @@ struct Mob { int f0, f4; };
 union Color { int word; unsigned char rgba[4]; };
 struct __attribute__((aligned(16))) Pos { float x, y; Pos() {} Pos(float a, float b) { x = a; y = b; } };
 struct S { char p[0x54]; int flags; char q[8]; Mob *f60, *f64; char chunk[4]; };
-extern const char D_089BB4C8[1];
+extern const char s_font[1];
 extern const float g_DefaultTextSize;
 extern int g_LayoutTextScale;
 extern int g_TitleInstallSizeText;
@@ -26,8 +26,8 @@ void Title_Draw(S *s)
     Mob_RestorePriorities(s->f64->f4);
     Mob_Draw(s->f60->f4, 0, 0, 0);
     Pos pos(0.0f, 0.0f);
-    LayoutMob_GetPartPosNamed(s->f60, D_089BB4C8, &pos);
-    Color color = LayoutMob_GetPartColorNamed(s->f60, D_089BB4C8);
+    LayoutMob_GetPartPosNamed(s->f60, s_font, &pos);
+    Color color = LayoutMob_GetPartColorNamed(s->f60, s_font);
     Pos scale(1.0f, 1.0f);
     for (int i = 0; i < 5; i++) {
         char buf[0x200];

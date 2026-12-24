@@ -6,7 +6,7 @@ extern "C" {
 extern Pad g_Pad;
 extern void *g_Sound;
 extern int g_GameOverResult;
-extern const char D_089B6368[1];
+extern const char s_csr_01[1];
 void Mob_Play(Mob *, int, int, int);
 int Sound_IsVoicePlaying(void *, int);
 int Sound_PlayVoice(void *, int, int, unsigned char, int, int);
@@ -34,7 +34,7 @@ extern "C" void GameOverMenu_UpdateMain(S *s)
         break;
     case 1:
         if (s->f48->flags & 2) {
-            int p = Mob_FindPart(s->f48->f4, D_089B6368);
+            int p = Mob_FindPart(s->f48->f4, s_csr_01);
             if (p != -1) Mob_SetPartImage(s->f48->f4, p, 0, -1);
             s->f48->flags |= 1; Mob_Play(s->f48, -1, 0, 0);
             s->f4C->flags |= 1; Mob_Play(s->f4C, -1, 3, 0);

@@ -9,7 +9,7 @@ struct Ind { char p[0x24]; int count; char q[0x18]; V pos; };
 struct Text { char head[0x30]; char body[0x7D0]; };
 struct Ent { int id; char p[0xC]; };
 struct S { char p[0x50]; Lay l0, l1, l2, l3, l4; char seq[0x10]; int state; Info info; char q0[4]; Ind ind; char q1[0x30]; char f2E0[0x30]; char f310[0xA90]; Text texts[4]; char q2[0x800]; Ent f35A0[0xF]; char q3[0xC]; int f369C; char q4[0x40]; int f36E0; char q5[0xC]; unsigned char f36F0; };
-extern const char Sg_UpdateOpen_method[1], Sg_UpdateMain_method[1], Sg_UpdateClose_method[1], D_089B9BEC[1], D_089B9BF4[1], D_089B9B9C[1], D_089B9BFC[1];
+extern const char Sg_UpdateOpen_method[1], Sg_UpdateMain_method[1], Sg_UpdateClose_method[1], s_select[1], D_089B9BF4[1], s_font_00_7[1], s_font_01_2[1];
 extern const char *g_SgSelect00Part, *g_SgCursol00Part, *g_SgFont00Part, *g_LayoutHidden, *g_SgFrameParts[9], *g_SgProfileParts[10], *g_SgProfileFontParts[11], *g_SgProfileUnderParts[11], *g_SgProfileTitleParts[11];
 extern float g_DefaultTextSize; extern int D_08A2E070, D_08A2E074; extern V D_08A2E080, D_08A2E090;
 int Sg_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); void Layout_SetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, int); void MenuIndicator_Draw(Ind *); void FadeRect_Draw(void *); void Layout_ShowPartNamed(void *, const char *, int); const char *Sg_GetEntryLayout(S *, int); int Text_Measure(const char *, int, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); void Layout_ClearFlags(void *, const char *); void Layout_SetFlags(void *, const char *); void Layout_SetPartColorNamed(void *, const char *, int); V func_089986A8(const V *, const V *); V func_089986D0(const V *, const V *); const char *Sg_FindEntryText(S *, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, int); void Gfx_PushScissorRect(float, float, float, float, int, int); void Text_DrawFormattedVec(V *, V *, V *, const char *, int, int, int, int, int); void ScrollBar_SetBarColor(void *, int); void ScrollBar_Draw(void *); void Gfx_PushScreenScissor(int, int); void Layout_Draw(void *); void Sg_PositionProfileIcons(S *);
@@ -109,11 +109,11 @@ extern "C" void Sg_DrawProfile(S *s)
                 V a(0.0f, 0.0f);
                 Layout_GetPartPos(&s->l1, Layout_FindPart(&s->l1, g_SgProfileTitleParts[i]), &a);
                 V b(0.0f, 0.0f);
-                Layout_GetPartPos(&s->l1, Layout_FindPart(&s->l1, D_089B9BEC), &b);
+                Layout_GetPartPos(&s->l1, Layout_FindPart(&s->l1, s_select), &b);
                 V d(0.0f, 0.0f);
                 Layout_GetPartPos(&s->l1, Layout_FindPart(&s->l1, g_SgProfileTitleParts[0]), &d);
                 r = Sub(Add(a, b), d);
-                Layout_SetPartPos(&s->l1, Layout_FindPart(&s->l1, D_089B9BEC), &r);
+                Layout_SetPartPos(&s->l1, Layout_FindPart(&s->l1, s_select), &r);
             }
         }
         for (unsigned int i = 0; i < 11; i++) {
@@ -142,8 +142,8 @@ extern "C" void Sg_DrawProfile(S *s)
             D_08A2E090.x = g_DefaultTextSize;
             D_08A2E090.y = g_DefaultTextSize;
         }
-        const char *n1 = D_089B9B9C;
-        const char *n2 = D_089B9BFC;
+        const char *n1 = s_font_00_7;
+        const char *n2 = s_font_01_2;
         V z(0.0f, 0.0f);
         switch (cur.e) {
         case 0:

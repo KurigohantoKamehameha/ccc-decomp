@@ -23,7 +23,7 @@ typedef struct {
 
 extern AssetBuffer g_SaveMenuText;
 extern MenuFiles g_SaveMenuFiles0, g_SaveMenuFiles1;
-extern const char SaveMenu_Unload_method[1], SaveMenu_UpdateOpen_method[1], D_089B9044[1];
+extern const char SaveMenu_Unload_method[1], SaveMenu_UpdateOpen_method[1], s_interface_save_msg_bin[1];
 extern int SaveMenu_HasTwoEntries(Menu *);
 extern void SaveMenu_SetState(void *, const char *, int);
 extern void SaveMenu_SetPhase(void *, int);
@@ -55,7 +55,7 @@ void SaveMenu_LoadAssets(Menu *menu)
         break;
     }
     case 1:
-        if (!FileRef_Load(D_089B9044, &g_SaveMenuText.data, &g_SaveMenuText.size)) {
+        if (!FileRef_Load(s_interface_save_msg_bin, &g_SaveMenuText.data, &g_SaveMenuText.size)) {
             SaveMenu_SetState(menu->sequence, SaveMenu_Unload_method, 0);
         } else {
             FileRef_Set(&menu->buffer, g_SaveMenuText.data, g_SaveMenuText.size);

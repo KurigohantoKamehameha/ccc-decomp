@@ -1,5 +1,5 @@
 #include "game/save.h"
 
-extern char D_089B9B38[1], D_089B9B34[1], D_089B9B30[1], D_089B9B2C[1], D_089B9B28[1], D_089B9B24[1], D_089B9B14[1], D_089B9B18[1], D_089B9B1C[1], D_089B9B20[1], D_089B9B10[1], D_089B9B0C[1];
+extern char s_rin[1], s_ran[1], s_psl[1], s_zin[1], s_eli[1], s_mll_2[1], s_ner[1], s_emi[1], s_tam[1], s_gil[1], s_ksk[1], s_kia[1];
 int Sg_IsUnlocked(int, int, int, int);
-char *Sg_GetCharaCode(int a, int k, int c, int d){ char *r; if (!Sg_IsUnlocked(a, k, c, d)) return 0; r = 0; switch (k) { case 8: r = D_089B9B0C; break; case 7: r = D_089B9B10; break; case 6: switch (g_Save.f38) { case 0x11: r = D_089B9B14; break; case 0x12: r = D_089B9B18; break; case 0x13: r = D_089B9B1C; break; case 0x14: r = D_089B9B20; break; } break; case 5: r = D_089B9B24; break; case 4: r = D_089B9B28; break; case 3: r = D_089B9B2C; break; case 2: r = D_089B9B30; break; case 1: r = D_089B9B34; break; case 0: r = D_089B9B38; break; } return r; }
+char *Sg_GetCharaCode(int a, int k, int c, int d){ char *r; if (!Sg_IsUnlocked(a, k, c, d)) return 0; r = 0; switch (k) { case 8: r = s_kia; break; case 7: r = s_ksk; break; case 6: switch (g_Save.f38) { case 0x11: r = s_ner; break; case 0x12: r = s_emi; break; case 0x13: r = s_tam; break; case 0x14: r = s_gil; break; } break; case 5: r = s_mll_2; break; case 4: r = s_eli; break; case 3: r = s_zin; break; case 2: r = s_psl; break; case 1: r = s_ran; break; case 0: r = s_rin; break; } return r; }

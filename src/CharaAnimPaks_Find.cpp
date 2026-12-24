@@ -3,7 +3,7 @@ struct S { int ar; Row *rows; };
 struct Dir { int v[8]; Dir(); ~Dir(); };
 struct Entry { int a; char name[0x7C]; Entry(); ~Entry(); };
 extern "C" {
-extern const char D_089A84FC[1];
+extern const char s_fmt_04d[1];
 void AnimArcHeader_Ctor(void *);
 int AnimArc_ReadHeader(int, void *);
 void AnimArcHeader_Dtor(void *, int);
@@ -29,7 +29,7 @@ extern "C" Row *CharaAnimPaks_Find(S *s, int id)
         return 0;
     char name[8];
     memset(name, 0, 8);
-    sprintf(name, D_089A84FC, id);
+    sprintf(name, s_fmt_04d, id);
     int n = CharaAnimPaks_GetCount(s);
     for (int i = 0; i < n; i++) {
         Entry e;

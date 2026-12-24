@@ -34,16 +34,16 @@ extern void InfoMatrix_SetState(AssetSequence *, StateHandler *, int);
 extern void InfoMatrix_SetPhase(AssetSequence *, int);
 extern int FileRef_Load(const char *, AssetBuffer *, unsigned int *);
 extern void FileRef_Set(void *, void *, unsigned int);
-extern const char D_089B6B10[1];
-extern const char D_089B6B30[1];
-extern const char D_089B6B50[1];
-extern const char D_089B6B70[1];
-extern const char D_089B6B90[1];
-extern const char D_089B6BB0[1];
-extern const char D_089B6BD0[1];
-extern const char D_089B6BF0[1];
-extern const char D_089B6C10[1];
-extern const char D_089B6C30[1];
+extern const char s_interface_infomatrixex_0001_dat[1];
+extern const char s_interface_infomatrixex_0002_dat[1];
+extern const char s_interface_infomatrixex_0003_dat[1];
+extern const char s_interface_infomatrixex_0004_dat[1];
+extern const char s_interface_infomatrixex_0001_mob[1];
+extern const char s_interface_infomatrixex_0002_mob[1];
+extern const char s_interface_infomatrixex_0003_mob[1];
+extern const char s_interface_infomatrixex_0004_mob[1];
+extern const char s_interface_infomatrixex_0000_txb[1];
+extern const char s_interface_infomatrixex_msg_bin[1];
 
 void InfoMatrix_LoadAssets(InfoMatrixMenu *menu)
 {
@@ -55,15 +55,15 @@ void InfoMatrix_LoadAssets(InfoMatrixMenu *menu)
             g_InfoMatrixFiles.models[i] = 0;
             g_InfoMatrixFiles.images[i] = 0;
         }
-        if (!LayoutRes_Load((void *)(D_089B6B10), 0x41F, (void *)(1)) ||
-            !LayoutRes_Load((void *)(D_089B6B30), 0x420, (void *)(1)) ||
-            !LayoutRes_Load((void *)(D_089B6B50), 0x421, (void *)(1)) ||
-            !LayoutRes_Load((void *)(D_089B6B70), 0x422, (void *)(1)) ||
-            !ResTable_Add(D_089B6B90, 0x420) ||
-            !ResTable_Add(D_089B6BB0, 0x421) ||
-            !ResTable_Add(D_089B6BD0, 0x422) ||
-            !ResTable_Add(D_089B6BF0, 0x423) ||
-            !TexBank_Load((void *)(D_089B6C10), 0x13D, 0)) {
+        if (!LayoutRes_Load((void *)(s_interface_infomatrixex_0001_dat), 0x41F, (void *)(1)) ||
+            !LayoutRes_Load((void *)(s_interface_infomatrixex_0002_dat), 0x420, (void *)(1)) ||
+            !LayoutRes_Load((void *)(s_interface_infomatrixex_0003_dat), 0x421, (void *)(1)) ||
+            !LayoutRes_Load((void *)(s_interface_infomatrixex_0004_dat), 0x422, (void *)(1)) ||
+            !ResTable_Add(s_interface_infomatrixex_0001_mob, 0x420) ||
+            !ResTable_Add(s_interface_infomatrixex_0002_mob, 0x421) ||
+            !ResTable_Add(s_interface_infomatrixex_0003_mob, 0x422) ||
+            !ResTable_Add(s_interface_infomatrixex_0004_mob, 0x423) ||
+            !TexBank_Load((void *)(s_interface_infomatrixex_0000_txb), 0x13D, 0)) {
             InfoMatrix_SetState(&menu->sequence, &InfoMatrix_Unload_method, 0);
             break;
         }
@@ -76,7 +76,7 @@ void InfoMatrix_LoadAssets(InfoMatrixMenu *menu)
         break;
     }
     case 1: {
-        if (!FileRef_Load(D_089B6C30, &g_InfoMatrixFiles.records, &g_InfoMatrixFiles.records.size)) {
+        if (!FileRef_Load(s_interface_infomatrixex_msg_bin, &g_InfoMatrixFiles.records, &g_InfoMatrixFiles.records.size)) {
             InfoMatrix_SetState(&menu->sequence, &InfoMatrix_Unload_method, 0);
             break;
         }

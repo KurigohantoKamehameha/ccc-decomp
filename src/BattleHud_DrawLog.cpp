@@ -7,7 +7,7 @@ struct __attribute__((aligned(16))) A2 : Vec2 {};
 extern "C" {
 extern const int g_BattleLogAlpha[5];
 extern const float g_BattleLogScale[5];
-extern const char D_089B1854[1], D_089B1F64[1], D_089B1F70[1], D_089B1940[1], D_089B17B0[1], D_089B1F7C[1], D_089B1F8C[1], D_089B194C[1], D_089B17BC[1];
+extern const char s_act_no_00[1], s_bst_font_pc[1], s_bst_icon_pc[1], s_cmd_pc_01[1], s_cmd_pc_00[1], s_bst_font_enm[1], s_bst_icon_enm[1], s_cmd_enm_01[1], s_cmd_enm_00[1];
 int Layout_FindPart(void *, const char *);
 Color Layout_GetPartColor(void *, int);
 void Layout_SetPartScale(void *, int, Vec2 *);
@@ -28,7 +28,7 @@ extern "C" void BattleHud_DrawLog(BattleHud *s)
         else if (s->f88C > 0) tex = s->f88C + 0x1F4003D;
         int alpha = g_BattleLogAlpha[s->f890];
         float k = g_BattleLogScale[s->f890];
-        int p = Layout_FindPart(s, D_089B1854);
+        int p = Layout_FindPart(s, s_act_no_00);
         if (tex != -1) {
             c = Layout_GetPartColor(s, p);
             c.a = alpha;
@@ -52,19 +52,19 @@ extern "C" void BattleHud_DrawLog(BattleHud *s)
             p0.x = 0.0f; p0.y = 0.0f; p1.x = 0.0f; p1.y = 0.0f;
             int a, b, c, d; bool on = true;
             if (i == 0) {
-                a = Layout_FindPart(&s->l480, D_089B1F64);
-                b = Layout_FindPart(&s->l480, D_089B1F70);
-                c = Layout_FindPart(&s->l480, D_089B1940);
-                d = Layout_FindPart(&s->l480, D_089B1940);
-                Layout_ShowPartNamed(&s->l480, D_089B17B0, false);
-                Layout_ShowPartNamed(&s->l480, D_089B1940, false);
+                a = Layout_FindPart(&s->l480, s_bst_font_pc);
+                b = Layout_FindPart(&s->l480, s_bst_icon_pc);
+                c = Layout_FindPart(&s->l480, s_cmd_pc_01);
+                d = Layout_FindPart(&s->l480, s_cmd_pc_01);
+                Layout_ShowPartNamed(&s->l480, s_cmd_pc_00, false);
+                Layout_ShowPartNamed(&s->l480, s_cmd_pc_01, false);
             } else {
-                a = Layout_FindPart(&s->l480, D_089B1F7C);
-                b = Layout_FindPart(&s->l480, D_089B1F8C);
-                c = Layout_FindPart(&s->l480, D_089B194C);
-                d = Layout_FindPart(&s->l480, D_089B194C);
-                Layout_ShowPartNamed(&s->l480, D_089B17BC, false);
-                Layout_ShowPartNamed(&s->l480, D_089B194C, false);
+                a = Layout_FindPart(&s->l480, s_bst_font_enm);
+                b = Layout_FindPart(&s->l480, s_bst_icon_enm);
+                c = Layout_FindPart(&s->l480, s_cmd_enm_01);
+                d = Layout_FindPart(&s->l480, s_cmd_enm_01);
+                Layout_ShowPartNamed(&s->l480, s_cmd_enm_00, false);
+                Layout_ShowPartNamed(&s->l480, s_cmd_enm_01, false);
                 on = false;
             }
             Layout_GetPartPos(&s->l480, a, &p0);

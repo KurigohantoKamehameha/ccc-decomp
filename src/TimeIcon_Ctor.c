@@ -21,7 +21,7 @@ typedef struct {
     Icon icons[3];
 } Menu;
 
-extern const char TimeIcon_vtable[1], D_089B9EFC[1];
+extern const char TimeIcon_vtable[1], s_interface_cmn_i_con_tim_dat[1];
 extern const char *g_TimeIconPart;
 extern unsigned g_LayoutHidden, g_SurfaceHidden;
 extern void *g_TaskList;
@@ -42,7 +42,7 @@ Menu *TimeIcon_Ctor(Menu *menu)
     Layout *layout = &menu->layout;
     Layout_Init(layout);
     __vec_new(menu->icons, 3, sizeof(Icon), Surface_Ctor);
-    if (!LayoutRes_Load(D_089B9EFC, 33, 1)) return menu;
+    if (!LayoutRes_Load(s_interface_cmn_i_con_tim_dat, 33, 1)) return menu;
     Layout_Setup(layout, 33, 0, 16, 1, 1);
     Layout_ShowPartNamed(layout, g_TimeIconPart, 0);
     Layout_SetFlags(layout, g_LayoutHidden);

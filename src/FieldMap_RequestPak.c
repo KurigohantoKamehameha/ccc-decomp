@@ -4,13 +4,13 @@ typedef struct MapState {
     int map;
 } MapState;
 
-extern char D_089B10D0[1];
+extern char s_pack_field_map_03d[1];
 int sprintf(char *, const char *, ...);
 
 void FieldMap_RequestPak(MapState *state, int map)
 {
     char path[256];
-    sprintf(path, D_089B10D0, map);
+    sprintf(path, s_pack_field_map_03d, map);
     Pak_Request(path, 0, -1, 0, 0);
     state->map = map;
 }

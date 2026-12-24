@@ -3,20 +3,20 @@ struct Link { Model *obj; Link *next; };
 struct GS { int f0, f4; };
 extern "C" {
 extern char g_CharaNames[1][5]; extern Link g_CharaDataList; extern GS g_GameState;
-extern const char D_089AFB30[1];
-extern const char D_089AFB50[1];
-extern const char D_089AFB6C[1];
-extern const char D_089AFB80[1];
-extern const char D_089AFB98[1];
-extern const char D_089AFBAC[1];
-extern const char D_089AFBBC[1];
-extern const char D_089AFBD0[1];
-extern const char D_089AFBE0[1];
-extern const char D_089AFBF0[1];
-extern const char D_089AFC08[1];
-extern const char D_089AFC1C[1];
-extern const char D_089AFC2C[1];
-extern const char D_089AFC48[1];
+extern const char s_chr_s_04d_1d_1d_psp_ex_Im_2[1];
+extern const char s_chr_s_04d_1d_1d_psp_Im_2[1];
+extern const char s_chr_s_04d_psp_Im_2[1];
+extern const char s_chr_s_0002_d_ex_mob_2[1];
+extern const char s_chr_s_0002_d_mob_2[1];
+extern const char s_chr_s_0002_mob_2[1];
+extern const char s_chr_s_0005_d_mob_2[1];
+extern const char s_chr_s_0005_mob_2[1];
+extern const char s_chr_s_0004_tab_2[1];
+extern const char s_chr_s_0001_d_ex_txb[1];
+extern const char s_chr_s_0001_d_txb[1];
+extern const char s_chr_s_0001_txb[1];
+extern const char s_effect_field_ef_s_ex_efp[1];
+extern const char s_effect_field_ef_s_efp[1];
 int sprintf(char *, const char *, ...); void Model_Load(void *, const char *, int, int); void *MotionPak_AddRef(void *); void *UvAnimPak_AddRef(void *); void *MotionPak_Load(const char *, int); void *UvAnimPak_Load(const char *, int);
 void *Heap3_NewTagged(int, int); void *Mem_New(int); void TexPack_Load(const char *, void *, int); void *File_Load(const char *, int, int, int, int, int); void EffectSystem_AddPack(void *, int, int); int Portrait_Load(int, int, int, int, int);
 }
@@ -26,9 +26,9 @@ extern "C" void Chara_LoadModelFiles(Model *o, int flags, int unused, int motion
     Model *same = 0;
     if (!(o->flags & 2)) {
         o->flags |= flags; if (o->f10 >= 0) {
-            if (o->flags & 0x1000) sprintf(path, D_089AFB30, g_CharaNames[o->id], o->variant, o->f10, 0);
-            else sprintf(path, D_089AFB50, g_CharaNames[o->id], o->variant, o->f10, 0);
-        } else sprintf(path, D_089AFB6C, g_CharaNames[o->id], o->variant);
+            if (o->flags & 0x1000) sprintf(path, s_chr_s_04d_1d_1d_psp_ex_Im_2, g_CharaNames[o->id], o->variant, o->f10, 0);
+            else sprintf(path, s_chr_s_04d_1d_1d_psp_Im_2, g_CharaNames[o->id], o->variant, o->f10, 0);
+        } else sprintf(path, s_chr_s_04d_psp_Im_2, g_CharaNames[o->id], o->variant);
         if (async) Model_Load(o->f20, path, 0x400A, async);
         else Model_Load(o->f20, path, 0xA, 0);
         int id = o->f4;
@@ -45,31 +45,31 @@ extern "C" void Chara_LoadModelFiles(Model *o, int flags, int unused, int motion
         } else {
             int num2 = o->f10; const char *base = g_CharaNames[id];
             if (num2 >= 0) {
-                if (o->flags & 0x1000) sprintf(path, D_089AFB80, base, num2);
-                else sprintf(path, D_089AFB98, base, num2);
-            } else sprintf(path, D_089AFBAC, base);
+                if (o->flags & 0x1000) sprintf(path, s_chr_s_0002_d_ex_mob_2, base, num2);
+                else sprintf(path, s_chr_s_0002_d_mob_2, base, num2);
+            } else sprintf(path, s_chr_s_0002_mob_2, base);
             o->tex[0] = MotionPak_Load(path, async);
             if (o->flags & 0x100) {
-                if (o->f10 >= 0) sprintf(path, D_089AFBBC, base, o->f10);
-                else sprintf(path, D_089AFBD0, base);
+                if (o->f10 >= 0) sprintf(path, s_chr_s_0005_d_mob_2, base, o->f10);
+                else sprintf(path, s_chr_s_0005_mob_2, base);
                 o->tex[2] = MotionPak_Load(path, async);
             }
             if (o->flags & 8) {
-                sprintf(path, D_089AFBE0, base);
+                sprintf(path, s_chr_s_0004_tab_2, base);
                 o->f270 = UvAnimPak_Load(path, 0);
             }
             if (o->flags & 0x10) {
                 if (o->f10 >= 0) {
-                    if (o->flags & 0x1000) sprintf(path, D_089AFBF0, base, o->f10);
-                    else sprintf(path, D_089AFC08, base, o->f10);
-                } else sprintf(path, D_089AFC1C, base);
+                    if (o->flags & 0x1000) sprintf(path, s_chr_s_0001_d_ex_txb, base, o->f10);
+                    else sprintf(path, s_chr_s_0001_d_txb, base, o->f10);
+                } else sprintf(path, s_chr_s_0001_txb, base);
                 if (async) o->f274 = Heap3_NewTagged(0x10, 1);
                 else o->f274 = Mem_New(0x10);
                 TexPack_Load(path, o->f274, async);
             }
             if ((g_GameState.f4 & 0x40) && (o->flags & 0x20)) {
-                if (o->flags & 0x1000) sprintf(path, D_089AFC2C, base);
-                else sprintf(path, D_089AFC48, base);
+                if (o->flags & 0x1000) sprintf(path, s_effect_field_ef_s_ex_efp, base);
+                else sprintf(path, s_effect_field_ef_s_efp, base);
                 o->f1C = File_Load(path, 0, 0, -1, 0, 0);
                 if (async) EffectSystem_AddPack(o->f1C, 1, 1);
                 else EffectSystem_AddPack(o->f1C, 1, 0);

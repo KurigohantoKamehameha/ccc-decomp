@@ -12,7 +12,7 @@ struct Side { int f0, f4; Hand *f8; };
 union Flags { int v; struct { int k; } b; };
 extern "C" {
 void Layout_ReadPartPosColor(void *, int, Vec3A *, LocalColor *);
-extern const char D_089B1DB8[1], D_089B1728[1], D_089B1714[1], D_089B171C[1], D_089B2034[1], D_089B203C[1], D_089B2028[1];
+extern const char s_mp[1], s_list_no_00[1], s_icon[1], s_list_font[1], s_master_2[1], s_mst_mp[1], s_mst_mpgage[1];
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 LocalColor Layout_GetPartColorNamed(void *, const char *);
@@ -43,13 +43,13 @@ extern "C" void BattleHud_DrawSkillList(BattleHud *s)
     v.z = 0.0f;
     Layout_ReadPartPosColor(((char *)&s->l60), 4, &v, &c);
     P2 icon(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B1DB8), &icon);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), s_mp), &icon);
     P2 cost(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B1728), &cost);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), s_list_no_00), &cost);
     P2 ic(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B1714), &ic);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), s_icon), &ic);
     P2 name(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B171C), &name);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), s_list_font), &name);
     int top = s->f7F4[s->f7F8] - s->f7F4[s->f804];
     int none = 1;
     for (int i = 0; i < 6; i++) {
@@ -82,14 +82,14 @@ extern "C" void BattleHud_DrawSkillList(BattleHud *s)
     if (hp > 0)
         pct = (int)((float)max / (float)hp * 100.0f);
     P2 q(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B2034), &q);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), s_master_2), &q);
     BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, (c.a << 24) | 0xFFFFFF, 0, 0, 0x1F40074, 0, 14, true, true);
     P2 num(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B203C), &num);
-    c = Layout_GetPartColorNamed(((char *)&s->l60), D_089B203C);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), s_mst_mp), &num);
+    c = Layout_GetPartColorNamed(((char *)&s->l60), s_mst_mp);
     BattleHud_DrawNumber4(max, (int)num.x, (int)num.y, c, 14, 0x1340016, 12);
     P2 bar(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), D_089B2028), &bar);
+    Layout_GetPartPos(((char *)&s->l60), Layout_FindPart(((char *)&s->l60), s_mst_mpgage), &bar);
     int bx = (int)bar.x, by = (int)bar.y;
     float fp = (float)pct;
     BattleHud_DrawPercentBar(bx, by, (c.a << 24) | 0xFFFFFF, 0x1F40028, 0, 0, 14, 0, fp, 0.0f);

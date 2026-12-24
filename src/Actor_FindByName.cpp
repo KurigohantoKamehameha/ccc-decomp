@@ -13,25 +13,25 @@ s32 Actor_FindById(s32);
 s32 Chara_FindIdByName(s32);
 s32 Actor_FindByExactName(s32);
 s32 strcmp(M2C_UNK *, s32);
-extern M2C_UNK D_089AFD64;
-extern M2C_UNK D_089AFD6C;
-extern M2C_UNK D_089AFD74;
-extern M2C_UNK D_089AFD7C;
-extern M2C_UNK D_089AFD84;
-extern M2C_UNK D_089AFD8C;
-extern M2C_UNK D_089AFD98;
+extern M2C_UNK s_player_2;
+extern M2C_UNK s_master;
+extern M2C_UNK s_servant;
+extern M2C_UNK s_tplayer;
+extern M2C_UNK s_tmaster;
+extern M2C_UNK s_tservant;
+extern M2C_UNK s_talkchar;
 
 s32 Actor_FindByName(s32 arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    if (strcmp(&D_089AFD64, arg0) != 0) {
-        if (strcmp(&D_089AFD6C, arg0) != 0) {
-            if (strcmp(&D_089AFD74, arg0) != 0) {
-                if (strcmp(&D_089AFD7C, arg0) != 0) {
-                    if (strcmp(&D_089AFD84, arg0) != 0) {
-                        if (strcmp(&D_089AFD8C, arg0) != 0) {
-                            if (strcmp(&D_089AFD98, arg0) != 0) {
+    if (strcmp(&s_player_2, arg0) != 0) {
+        if (strcmp(&s_master, arg0) != 0) {
+            if (strcmp(&s_servant, arg0) != 0) {
+                if (strcmp(&s_tplayer, arg0) != 0) {
+                    if (strcmp(&s_tmaster, arg0) != 0) {
+                        if (strcmp(&s_tservant, arg0) != 0) {
+                            if (strcmp(&s_talkchar, arg0) != 0) {
                                 temp_v0 = Actor_FindByExactName(arg0);
                                 if (temp_v0 == 0) {
                                     temp_v0_2 = Chara_FindIdByName(arg0);

@@ -7,7 +7,7 @@ struct Model { int f0; char p4[0x140]; unsigned char f144; char p145[0x16C7]; };
 struct Base { char p0[0x3F0]; int m0; char p3F4[0x140]; unsigned char f534; char p535[0x16CF]; virtual void Tick(); };
 struct __attribute__((aligned(16))) V4 { float x, y, z, w; V4() {} V4(float f) : x(f), y(f), z(f), w(f) {} };
 
-extern char D_089B0AFC[1], D_089B0B04[1];
+extern char s_e_shi_M[1], s_e_shi_M_IES_CULL_NONE[1];
 void BattleUnit_UpdateIdleMotion(BattleUnit *); void BattleUnit_UpdateTransform(BattleUnit *); void BattleUnit_UpdateEffects(BattleUnit *);
 void Model_SetMaterialAlphaByName(int *, char *, unsigned char);
 void Layout_Update(void *);
@@ -71,8 +71,8 @@ void BattleUnit_Update(BattleUnit *s)
                     case 0x95:
                     case 0x96:
                     case 0x97:
-                        Model_SetMaterialAlphaByName(&((Base *)s->actor)->m0, D_089B0AFC, c);
-                        Model_SetMaterialAlphaByName(&((Base *)s->actor)->m0, D_089B0B04, c);
+                        Model_SetMaterialAlphaByName(&((Base *)s->actor)->m0, s_e_shi_M, c);
+                        Model_SetMaterialAlphaByName(&((Base *)s->actor)->m0, s_e_shi_M_IES_CULL_NONE, c);
                     }
                     break;
                 }

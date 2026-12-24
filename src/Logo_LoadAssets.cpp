@@ -9,7 +9,7 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 M2C_UNK Logo_Update(s32);
-extern M2C_UNK D_089B763C;
+extern M2C_UNK s_interface_logo_0000_txb;
 extern s32 g_Logo;
 
 void Logo_LoadAssets(void) {
@@ -17,7 +17,7 @@ void Logo_LoadAssets(void) {
     s32 var_s1;
 
     if (g_Logo == 0) {
-        TexBank_Load(&D_089B763C, 0x195, 0);
+        TexBank_Load(&s_interface_logo_0000_txb, 0x195, 0);
         var_s1 = 0;
         temp_v0 = (s32)(Mem_New(0xC0));
         if (temp_v0 != 0) {

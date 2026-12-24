@@ -6,7 +6,7 @@ extern "C" {
 struct Surf { Vec2WA pos; char p[0x10]; int color; char q[0x2C]; };
 struct S { char p[0x50]; Layout lay; Surf surf[4]; char f1F0[0x2C]; int n; };
 extern const char *g_InfoMatPopSharMtxIcon00Part;
-extern const char D_089B71DC[1];
+extern const char s_mtx_lv_01[1];
 void InfoMatPop_CallState(void *, S *);
 void Layout_Update(Layout *);
 void *Layout_FindPart(Layout *, const char *);
@@ -26,7 +26,7 @@ void InfoMatPop_Update(S *s)
     pos.x -= 8.0f;
     pos.y -= 8.0f;
     Color a = Layout_GetPartColorNamed(lay, name);
-    Color b = Layout_GetPartColorNamed(lay, D_089B71DC);
+    Color b = Layout_GetPartColorNamed(lay, s_mtx_lv_01);
     for (int i = 0; i < s->n; i++) {
         if (i == s->n - 1)
             SetAlpha(&s->surf[i], b.v);

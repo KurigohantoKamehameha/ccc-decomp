@@ -22,7 +22,7 @@ struct BattleView : Battle {
 
 
 extern "C" {
-extern const char D_089B1FF8[1], D_089B2004[1];
+extern const char s_bst_icon_00[1], s_bst_icon_01[1];
 int Layout_FindPart(void *, const char *);
 void Layout_ReadPartPos3(void *, int, LocalVec3 *);
 LocalColor Layout_GetPartColorNamed(void *, const char *);
@@ -42,15 +42,15 @@ extern "C" void BattleHud_DrawStatusIcons(BattleHud *s, int who)
     pos.z = 0.0f;
     int x, y, k;
     if (who == 0) {
-        Layout_ReadPartPos3(s, Layout_FindPart(s, D_089B1FF8), &pos);
-        c = Layout_GetPartColorNamed(s, D_089B1FF8);
+        Layout_ReadPartPos3(s, Layout_FindPart(s, s_bst_icon_00), &pos);
+        c = Layout_GetPartColorNamed(s, s_bst_icon_00);
         float fx = pos.x, fy = pos.y;
         k = s->f7EC & 1;
         x = (int)fx;
         y = (int)fy;
     } else {
-        Layout_ReadPartPos3(s, Layout_FindPart(s, D_089B2004), &pos);
-        c = Layout_GetPartColorNamed(s, D_089B2004);
+        Layout_ReadPartPos3(s, Layout_FindPart(s, s_bst_icon_01), &pos);
+        c = Layout_GetPartColorNamed(s, s_bst_icon_01);
         float fx = pos.x, fy = pos.y;
         k = s->f7EC & 1;
         x = (int)fx;

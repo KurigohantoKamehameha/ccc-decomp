@@ -4,8 +4,8 @@ typedef struct {
     int choice, phase;
 } Save;
 extern Save g_Save;
-extern char D_089AF08C[1], D_089AF0A4[1], D_089AF0BC[1], D_089AF0D4[1];
-extern char D_089AF0EC[1], D_089AF104[1], D_089AF11C[1], D_089AF134[1];
+extern char s_pack_chara_pack_man0[1], s_pack_chara_pack_wma0[1], s_pack_chara_pack_man1[1], s_pack_chara_pack_wma1[1];
+extern char s_pack_chara_pack_man2[1], s_pack_chara_pack_wma2[1], s_pack_chara_pack_man3[1], s_pack_chara_pack_wma3[1];
 extern void NpcPack_Release(void), Player_ReleaseModel(void);
 int NpcPack_Request(int phase)
 {
@@ -18,27 +18,27 @@ int NpcPack_Request(int phase)
     switch (phase) {
     case 0:
         if (!save->choice)
-            path = D_089AF08C;
+            path = s_pack_chara_pack_man0;
         else if (save->choice == 1)
-            path = D_089AF0A4;
+            path = s_pack_chara_pack_wma0;
         break;
     case 1:
         if (!save->choice)
-            path = D_089AF0BC;
+            path = s_pack_chara_pack_man1;
         else if (save->choice == 1)
-            path = D_089AF0D4;
+            path = s_pack_chara_pack_wma1;
         break;
     case 2:
         if (!save->choice)
-            path = D_089AF0EC;
+            path = s_pack_chara_pack_man2;
         else if (save->choice == 1)
-            path = D_089AF104;
+            path = s_pack_chara_pack_wma2;
         break;
     case 3:
         if (!save->choice)
-            path = D_089AF11C;
+            path = s_pack_chara_pack_man3;
         else if (save->choice == 1)
-            path = D_089AF134;
+            path = s_pack_chara_pack_wma3;
         break;
     }
     if (path) {

@@ -6,8 +6,8 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern int D_089B8530;
-extern char D_089B8540[1];
-extern char D_089B8564[1];
+extern char s_interface_dungeon_i_dun_next_dat[1];
+extern char s_interface_dungeon_msg_bin[1];
 extern int g_LayoutHidden;
 extern int g_TaskList;
 extern int DungeonNext_vtable;
@@ -30,9 +30,9 @@ int DungeonNext_Ctor(int param_1)
   *(undefined4 *)(param_1 + 0xb4) = 0;
   FileBuf_Ctor(param_1 + 0xb8);
   *(undefined1 *)(param_1 + 0xc4) = 0;
-  iVar1 = LayoutRes_Load(D_089B8540,0x4e,1);
+  iVar1 = LayoutRes_Load(s_interface_dungeon_i_dun_next_dat,0x4e,1);
   if ((iVar1 == 0) ||
-     (iVar1 = FileRef_Load(D_089B8564,param_1 + 0xb0,param_1 + 0xb4),
+     (iVar1 = FileRef_Load(s_interface_dungeon_msg_bin,param_1 + 0xb0,param_1 + 0xb4),
      iVar1 == 0)) {
     return param_1;
   }

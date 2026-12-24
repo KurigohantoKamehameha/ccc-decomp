@@ -1,4 +1,4 @@
-extern const char D_089B180C[1];
+extern const char s_name_02[1];
 
 void BattleHud_GetHouguImages(int index, int unused, int kind, int action,
                    int *first, int *second, int *third, const char **label)
@@ -49,37 +49,37 @@ void BattleHud_GetHouguImages(int index, int unused, int kind, int action,
         case 80:
             *third = 0x1f8002f;
             *second = 0x1f80024;
-            *label = D_089B180C;
+            *label = s_name_02;
             break;
         case 72:
             *second = 0x1f8000e;
-            *label = D_089B180C;
+            *label = s_name_02;
             break;
         case 102:
         case 103:
             *second = 0x1f80027;
-            *label = D_089B180C;
+            *label = s_name_02;
             break;
         case 84:
             *third = 0x1f8002e;
             *second = 0x1f80023;
-            *label = D_089B180C;
+            *label = s_name_02;
             break;
         case 94:
             *third = 0x1f8002d;
             *second = 0x1f80022;
-            *label = D_089B180C;
+            *label = s_name_02;
             break;
         case 76:
             *second = 0x1f80010;
-            *label = D_089B180C;
+            *label = s_name_02;
             break;
         case 118:
         case 121:
         case 124:
         case 127:
             *second = 0x1f80033;
-            *label = D_089B180C;
+            *label = s_name_02;
             break;
         }
     }

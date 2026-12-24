@@ -17,7 +17,7 @@ struct Matrix { char p[0x214]; float pulse; char q[0x5F8]; };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170; Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3]; char seq[0x14]; Sel sel; char p1234[0xC]; Ind i1240, i12A0; int f1300, f1304, f1308, f130C, f1310; char f1314[0xC]; char f1320[0x64]; char head[4][0x20]; char text[10][0x80]; char p1904[0x28]; Matrix f192C; Matrix f213C[8]; };
 extern "C" {
 extern const PMF InfoMatrix_UpdateOpen_method, InfoMatrix_UpdateMain_method, InfoMatrix_UpdateClose_method;
-extern const char D_089B6A34[1], D_089B6A7C[1], D_089B68B8[1], D_089B6AD0[1], D_089B6ADC[1];
+extern const char s_shar_32x32_00_3[1], s_shar_csr_00_2[1], s_font_00[1], s_mtx_slt_02[1], s_mtx_no_01[1];
 extern const int g_InfoMatrixCharaImages[8];
 extern const char *g_InfoMatrixSharCsr01Part, *g_InfoMatrixShar32x3201Part, *g_InfoMatrixSharCsr02Part, *g_InfoMatrixShar32x3202Part, *g_InfoMatrixMtxWiseup00Part, *g_InfoMatrixFont01Part2, *g_InfoMatrixFont02Part, *g_InfoMatrixFont06Part, *g_InfoMatrixFont03Part, *g_InfoMatrixFont04Part, *g_InfoMatrixFont05Part, *g_InfoMatrixMtxRank00Part, *g_InfoMatrixMtxCls00Part, *g_InfoMatrixMtxWiseup01Part, *g_InfoMatrixMtxSkill00Part;
 extern P2 g_InfoMatrixTextSize;
@@ -39,7 +39,7 @@ inline int CurId(S *s) { const Sel &r = s->sel; return r.id; }
 extern "C" void InfoMatrix_Update(S *s)
 {
     InfoMatrix_CallState(s->seq, s);
-    { P2 p(0.0f, CurId(s) * 21.0f); Layout_SetPartOffsetNamed(&s->lB0, D_089B6A34, &p); }
+    { P2 p(0.0f, CurId(s) * 21.0f); Layout_SetPartOffsetNamed(&s->lB0, s_shar_32x32_00_3, &p); }
     if (s->f1300 == 2 && s->f1304 != 0) {
         Sel t = s->sel;
         float h = 55.0f;
@@ -58,7 +58,7 @@ extern "C" void InfoMatrix_Update(S *s)
     { Color c; c.v = 0; s->i1240.Fill(c); s->i12A0.Fill(c); }
     if (s->f1300 == 1) {
         float y = CurId(s) * 21.0f;
-        int part = Layout_FindPart(&s->lB0, D_089B6A7C);
+        int part = Layout_FindPart(&s->lB0, s_shar_csr_00_2);
         P2 p(0.0f, 0.0f);
         Layout_GetPartPos(&s->lB0, part, &p);
         p.y += y;
@@ -70,7 +70,7 @@ extern "C" void InfoMatrix_Update(S *s)
     if (InfoMatrix_IsState(s->seq, InfoMatrix_UpdateOpen_method) || InfoMatrix_IsState(s->seq, InfoMatrix_UpdateMain_method) || InfoMatrix_IsState(s->seq, InfoMatrix_UpdateClose_method)) {
         for (int i = 0; i < 8; i++) s->s860[i].Hide();
         if (s->f1300 == 1) {
-            int part = Layout_FindPart(&s->lB0, D_089B68B8);
+            int part = Layout_FindPart(&s->lB0, s_font_00);
             Color c = Layout_GetPartColor(&s->lB0, part);
             c.v = c.a << 24 | 0xF0F0F0;
             P2 p(0.0f, 0.0f);
@@ -141,7 +141,7 @@ extern "C" void InfoMatrix_Update(S *s)
         }
     }
     {
-        int part = Layout_FindPart(&s->lB0, D_089B6AD0);
+        int part = Layout_FindPart(&s->lB0, s_mtx_slt_02);
         Color c = Layout_GetPartColor(&s->lB0, part);
         P2 p(0.0f, 0.0f);
         Layout_GetPartPos(&s->lB0, part, &p);
@@ -157,7 +157,7 @@ extern "C" void InfoMatrix_Update(S *s)
         }
     }
     {
-        int part = Layout_FindPart(&s->lB0, D_089B6ADC);
+        int part = Layout_FindPart(&s->lB0, s_mtx_no_01);
         Color c = Layout_GetPartColor(&s->lB0, part);
         P2 p(0.0f, 0.0f);
         Layout_GetPartPos(&s->lB0, part, &p);

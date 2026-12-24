@@ -5,7 +5,7 @@ int rand(void);
 struct Key { char p[24]; };
 struct Set { char p[8]; Key *entries; };
 
-extern const char D_089A8260[1];
+extern const char s_eye[1];
 int Blink_GetRandomWait(Actor *);
 int Blink_ShouldRepeat(Actor *);
 void Model_ReplaceTexture(void *, const char *, void *);
@@ -69,13 +69,13 @@ void Actor_BlinkTexture(Actor *a)
             break;
         }
         if (r == 1 || r == 2) {
-            Model_ReplaceTexture(((char *)&a->resource), D_089A8260, Pick(a, r != 1));
+            Model_ReplaceTexture(((char *)&a->resource), s_eye, Pick(a, r != 1));
             Actor_UpdateHiShape(a, 0);
         } else {
             if (a->f9A4.current >= 0 && a->f9A4.current < a->f9A4.count)
-                Model_ReplaceTexture(((char *)&a->resource), D_089A8260, &a->f9A4.current[((Key *)a->f9A4.textures)]);
+                Model_ReplaceTexture(((char *)&a->resource), s_eye, &a->f9A4.current[((Key *)a->f9A4.textures)]);
             else
-                Model_RestoreTexture(((char *)&a->resource), D_089A8260);
+                Model_RestoreTexture(((char *)&a->resource), s_eye);
             Actor_UpdateHiShape(a, 1);
         }
         a->hiShape = r;

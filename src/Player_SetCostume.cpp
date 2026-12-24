@@ -14,13 +14,13 @@ extern "C" {
 #endif
 void Actor_SetCostumeTextures(void *, int, int);
 void Actor_SetCostumeTextures3(void *, int, int, int);
-extern M2C_UNK D_089A7B34;
+extern M2C_UNK s_player;
 
 void Player_SetCostume(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_a1;
     s32 temp_v0;
 
-    temp_v0 = Actor_FindByName((s32) &D_089A7B34);
+    temp_v0 = Actor_FindByName((s32) &s_player);
     if (temp_v0 != 0) {
         temp_a1 = M2C_FIELD(temp_v0, s32 *, 0x14);
         switch (temp_a1) {

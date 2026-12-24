@@ -7,7 +7,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
  typedef int code(...); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
-extern char D_089B697C[1];
+extern char s_mtx_cha_s[1];
 
 void InfoMatrixEx_SetCharacterImage(int param_1,int param_2)
 
@@ -16,11 +16,11 @@ void InfoMatrixEx_SetCharacterImage(int param_1,int param_2)
 
   p0 = (Layout *)((void *)(param_1 + 0x50));
   if (param_2 < 0) {
-    Layout_ShowPartNamed(p0,(int)D_089B697C,'\0');
+    Layout_ShowPartNamed(p0,(int)s_mtx_cha_s,'\0');
   }
   else {
-    Layout_ShowPartNamed(p0,(int)D_089B697C,'\x01');
-    Layout_SetPartNamed(p0,(int)D_089B697C,param_2);
+    Layout_ShowPartNamed(p0,(int)s_mtx_cha_s,'\x01');
+    Layout_SetPartNamed(p0,(int)s_mtx_cha_s,param_2);
   }
   return;
 }

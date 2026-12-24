@@ -8,7 +8,7 @@ extern "C" int BattleHud_DrawSprite(float, float, float, float, float, unsigned 
 struct Rect { float x, y, w, h; };
 
 extern "C" {
-extern const char D_089B1854[1], D_089B1860[1], D_089B186C[1], D_089B1878[1];
+extern const char s_act_no_00[1], s_turn_no_00[1], s_turn_no_01[1], s_turn_name[1];
 extern const int g_BattleHudDigitImages[10];
 void Layout_ShowPartNamed(void *, const char *, bool);
 void Layout_SetPartNamed(void *, const char *, int);
@@ -45,29 +45,29 @@ extern "C" void BattleHud_Draw(BattleHud *s)
                 n = 9;
             else if (n < 0)
                 n = 0;
-            Layout_ShowPartNamed(s, D_089B1854, true);
-            Layout_SetPartNamed(s, D_089B1854, g_BattleHudDigitImages[n]);
-            Layout_ShowPartNamed(s, D_089B1860, false);
-            Layout_ShowPartNamed(s, D_089B186C, false);
-            Layout_SetPartNamed(s, D_089B1878, 0x1F400C0);
+            Layout_ShowPartNamed(s, s_act_no_00, true);
+            Layout_SetPartNamed(s, s_act_no_00, g_BattleHudDigitImages[n]);
+            Layout_ShowPartNamed(s, s_turn_no_00, false);
+            Layout_ShowPartNamed(s, s_turn_no_01, false);
+            Layout_SetPartNamed(s, s_turn_name, 0x1F400C0);
         } else {
-            Layout_ShowPartNamed(s, D_089B1854, false);
-            Layout_ShowPartNamed(s, D_089B1860, true);
-            Layout_ShowPartNamed(s, D_089B186C, true);
+            Layout_ShowPartNamed(s, s_act_no_00, false);
+            Layout_ShowPartNamed(s, s_turn_no_00, true);
+            Layout_ShowPartNamed(s, s_turn_no_01, true);
             int n = b->turn + 1;
             if (n >= 100)
                 n = 99;
             int hi = n / 10;
             n = n % 10;
-            Layout_SetPartNamed(s, D_089B186C, g_BattleHudDigitImages[hi]);
-            Layout_SetPartNamed(s, D_089B1860, g_BattleHudDigitImages[n]);
-            Layout_SetPartNamed(s, D_089B1878, 0x1F400BF);
+            Layout_SetPartNamed(s, s_turn_no_01, g_BattleHudDigitImages[hi]);
+            Layout_SetPartNamed(s, s_turn_no_00, g_BattleHudDigitImages[n]);
+            Layout_SetPartNamed(s, s_turn_name, 0x1F400BF);
         }
     } else {
-        Layout_ShowPartNamed(s, D_089B1854, true);
-        Layout_ShowPartNamed(s, D_089B1860, false);
-        Layout_ShowPartNamed(s, D_089B186C, false);
-        Layout_SetPartNamed(s, D_089B1878, 0x1F400BE);
+        Layout_ShowPartNamed(s, s_act_no_00, true);
+        Layout_ShowPartNamed(s, s_turn_no_00, false);
+        Layout_ShowPartNamed(s, s_turn_no_01, false);
+        Layout_SetPartNamed(s, s_turn_name, 0x1F400BE);
     }
     int vis = 1;
     if (s->f740 == -1)

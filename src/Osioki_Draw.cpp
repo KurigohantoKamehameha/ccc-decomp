@@ -6,7 +6,7 @@ struct __attribute__((aligned(16))) VZ : Vec2WA { VZ() { x = 0.0f; y = 0.0f; } }
 union Color { int word; unsigned char rgba[4]; };
 struct Msg { int a, b; unsigned char c, d; Msg() {} Msg(const Msg &o) { a = o.a; b = o.b; c = o.c; d = o.d; } };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170, l1D0, l230, l290; char f2F0[0xC]; char seq[0x14]; Msg msg; int f31C, f320, f324, f328, f32C; Vec2WA f330; };
-extern S *g_Osioki; extern const char Osioki_UpdateOpen_method[1], Osioki_UpdateMain_method[1], Osioki_UpdateClose_method[1], D_089B8BE8[1], D_089B8BF8[1], D_089B8BD4[1]; extern const char *g_OsiokiListFont00Part, *g_OsiokiListFont01Part, *g_OsiokiListFont02Part, *g_OsiokiListFont00Part2; extern int g_LayoutHidden; extern Vec2WA g_LayoutTextScale;
+extern S *g_Osioki; extern const char Osioki_UpdateOpen_method[1], Osioki_UpdateMain_method[1], Osioki_UpdateClose_method[1], s_list_add02_01[1], s_list_add02_02[1], s_cursor00[1]; extern const char *g_OsiokiListFont00Part, *g_OsiokiListFont01Part, *g_OsiokiListFont02Part, *g_OsiokiListFont00Part2; extern int g_LayoutHidden; extern Vec2WA g_LayoutTextScale;
 bool Osioki_IsState(void *, const char *); void Layout_Draw(Layout *); void Layout_ShowPartNamed(Layout *, const char *, bool); bool Layout_HasFlags(Layout *, int); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Vec2WA *); Color Layout_GetPartColorNamed(Layout *, const char *); const char *Chunk_Find(void *, int); void Layout_DrawText(Layout *, Vec2WA *, Vec2WA *, const char *, Color, int, int); void Layout_SetPartColor(Layout *, int, Color);
 }
 extern "C" void Osioki_Draw(S *s)
@@ -19,8 +19,8 @@ extern "C" void Osioki_Draw(S *s)
         Layout_Draw(&s->l1D0);
         Layout_Draw(&s->l170);
         Layout *l = &s->lB0;
-        Layout_ShowPartNamed(l, D_089B8BE8, which == 0);
-        Layout_ShowPartNamed(l, D_089B8BF8, which == 1);
+        Layout_ShowPartNamed(l, s_list_add02_01, which == 0);
+        Layout_ShowPartNamed(l, s_list_add02_02, which == 1);
         Layout_Draw(l);
         if (!Layout_HasFlags(l, g_LayoutHidden)) {
             if (s->f31C == 4) {
@@ -98,7 +98,7 @@ extern "C" void Osioki_Draw(S *s)
                         Layout_DrawText(l, &p, &g_LayoutTextScale, t, c, 0, 3);
                 }
             }
-            Color cc = Layout_GetPartColorNamed(l, D_089B8BD4);
+            Color cc = Layout_GetPartColorNamed(l, s_cursor00);
             int n = s->l110.partCount;
             for (int i = 0; i < n; i++)
                 Layout_SetPartColor(&s->l110, i, cc);

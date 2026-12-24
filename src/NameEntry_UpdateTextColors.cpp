@@ -6,14 +6,14 @@ struct __attribute__((aligned(16))) V { float x, y; V() { x = 0.0f; y = 0.0f; } 
 struct P2 { int x, y; P2() { x = 0; y = 0; } };
 union Color { int word; unsigned char rgba[4]; };
 struct S { char p[0x60]; Layout lay; char padC0[0x1CC]; char f28C[0x10]; int f29C; void *f2A0; int f2A4; char q[0x68]; int f310, f314; char r[0x24]; int f33C; };
-extern const char D_089B838C[1], D_089B84E4[1], D_089B836C[1], D_089B837C[1]; extern int g_NameEntryColorReady0, g_NameEntryColorReady1, g_NameEntryColorReady2; extern Vec2 g_NameEntryColorPos0, g_NameEntryColorPos1, g_NameEntryColorPos2; extern const char *g_NameEntryHelp00Part;
+extern const char s_tab_font00[1], s_font_00_4[1], s_select_add00[1], s_select_add01[1]; extern int g_NameEntryColorReady0, g_NameEntryColorReady1, g_NameEntryColorReady2; extern Vec2 g_NameEntryColorPos0, g_NameEntryColorPos1, g_NameEntryColorPos2; extern const char *g_NameEntryHelp00Part;
 int Layout_FindPart(Layout *, const char *); Color Layout_GetPartColor(Layout *, int); void Layout_GetPartPos(Layout *, int, V *); int NameEntry_FindKanjiRow(S *, void *, P2 *); int CharTable_GetRowLength(void *, int); int CharTable_Get(void *, char **, int, int); void *memset(void *, int, unsigned int); void Layout_SetPartOffsetNamed(Layout *, const char *, V *); void Layout_ShowPartNamed(Layout *, const char *, int);
 void Layout_DrawText(Layout *, V *, Vec2 *, char *, int, int, int);
 inline int At(S *s) { int x = s->f310; int y = s->f314; return y * 20 + x + s->f29C * 20; }
 inline int Sel(S *s) { int n = -1; if (s->f310 > 0) n = At(s); return n; }
 void NameEntry_UpdateTextColors(S *s)
 {
-    unsigned char al = Layout_GetPartColor(&s->lay, Layout_FindPart(&s->lay, D_089B838C)).rgba[3];
+    unsigned char al = Layout_GetPartColor(&s->lay, Layout_FindPart(&s->lay, s_tab_font00)).rgba[3];
     if (s->f2A4) {
         if (!g_NameEntryColorReady0) {
             g_NameEntryColorReady0 = 1;
@@ -31,7 +31,7 @@ void NameEntry_UpdateTextColors(S *s)
             g_NameEntryColorPos2.y = 19.0f;
         }
         V base;
-        Layout_GetPartPos(&s->lay, Layout_FindPart(&s->lay, D_089B84E4), &base);
+        Layout_GetPartPos(&s->lay, Layout_FindPart(&s->lay, s_font_00_4), &base);
         base.y += g_NameEntryColorPos2.y * 0.5f - 1.0f;
         if (s->f33C == 3) {
             P2 at;
@@ -78,11 +78,11 @@ void NameEntry_UpdateTextColors(S *s)
         if (s->f310 == 0) {
             cur.x = s->f310;
             cur.y = s->f314 * 21;
-            Layout_SetPartOffsetNamed(&s->lay, D_089B836C, &cur);
+            Layout_SetPartOffsetNamed(&s->lay, s_select_add00, &cur);
         } else {
             cur.x = s->f310 * 19 + (s->f310 - 1) / 5 * 3 - 19;
             cur.y = s->f314 * 21;
-            Layout_SetPartOffsetNamed(&s->lay, D_089B837C, &cur);
+            Layout_SetPartOffsetNamed(&s->lay, s_select_add01, &cur);
         }
     }
     if (s->f33C == 0)

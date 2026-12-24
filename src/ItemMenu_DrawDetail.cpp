@@ -35,7 +35,7 @@ int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
 extern char g_ItemDetailMpText[0x40];
-extern const char D_089B75F4[1];
+extern const char s_fmt_02d_2[1];
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 void Layout_DrawText(void *, const P2 *, const Vec2 *, const char *, int, int, int);
@@ -144,7 +144,7 @@ extern "C" void ItemMenu_DrawDetail(S *s)
             p.y += g_LayoutTextScale.y * 0.75f;
             Color c = Layout_GetPartColorNamed(s->l50, g_ItemMenuMpNoPart);
             memset(g_ItemDetailMpText, 0, 0x40);
-            sprintf(g_ItemDetailMpText, D_089B75F4, mp);
+            sprintf(g_ItemDetailMpText, s_fmt_02d_2, mp);
             Layout_DrawText(s->l50, &p, &g_LayoutTextScale, g_ItemDetailMpText, c.v, 16, 3);
         } else
             Layout_ShowPart(s->l50, 0x1B, false);

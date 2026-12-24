@@ -1,17 +1,17 @@
 #include "game/save.h"
 
-extern char D_089B99A4[1];
-extern char D_089B99B4[1];
-extern char D_089B99C4[1];
-extern char D_089B99D4[1];
-extern char D_089B99E4[1];
-extern char D_089B99F4[1];
-extern char D_089B9A04[1];
-extern char D_089B9A14[1];
-extern char D_089B9A24[1];
-extern char D_089B9A34[1];
-extern char D_089B9A44[1];
-extern char D_089B9A54[1];
+extern char s_pack_sg_chr_kia[1];
+extern char s_pack_sg_chr_ksk[1];
+extern char s_pack_sg_chr_ner[1];
+extern char s_pack_sg_chr_emi[1];
+extern char s_pack_sg_chr_tam[1];
+extern char s_pack_sg_chr_gil[1];
+extern char s_pack_sg_chr_mll[1];
+extern char s_pack_sg_chr_eli[1];
+extern char s_pack_sg_chr_zin[1];
+extern char s_pack_sg_chr_psl[1];
+extern char s_pack_sg_chr_ran[1];
+extern char s_pack_sg_chr_rin[1];
 struct MenuState;
 extern int Sg_IsUnlocked(struct MenuState *menu, int entry);
 
@@ -20,29 +20,29 @@ char *Sg_GetCharaPakName(struct MenuState *menu, int entry)
     if (Sg_IsUnlocked(menu, entry) != 0) {
         switch (entry) {
         case 8:
-            return D_089B99A4;
+            return s_pack_sg_chr_kia;
         case 7:
-            return D_089B99B4;
+            return s_pack_sg_chr_ksk;
         case 6:
             switch (g_Save.f38) {
-            case 17: return D_089B99C4;
-            case 18: return D_089B99D4;
-            case 19: return D_089B99E4;
-            case 20: return D_089B99F4;
+            case 17: return s_pack_sg_chr_ner;
+            case 18: return s_pack_sg_chr_emi;
+            case 19: return s_pack_sg_chr_tam;
+            case 20: return s_pack_sg_chr_gil;
             }
             break;
         case 5:
-            return D_089B9A04;
+            return s_pack_sg_chr_mll;
         case 4:
-            return D_089B9A14;
+            return s_pack_sg_chr_eli;
         case 3:
-            return D_089B9A24;
+            return s_pack_sg_chr_zin;
         case 2:
-            return D_089B9A34;
+            return s_pack_sg_chr_psl;
         case 1:
-            return D_089B9A44;
+            return s_pack_sg_chr_ran;
         case 0:
-            return D_089B9A54;
+            return s_pack_sg_chr_rin;
         }
     }
     return 0;

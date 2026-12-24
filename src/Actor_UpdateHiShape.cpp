@@ -10,11 +10,11 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_089A826C;
+extern M2C_UNK s_hiShape;
 
 void Actor_UpdateHiShape(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u8 *, 0xA18) == 0) {
-        Model_ShowMesh((int)(((void *)((s8 *)arg0 + 0x3F0))), (void *)((s32) &D_089A826C), (arg1 == 1) & 0xFF);
+        Model_ShowMesh((int)(((void *)((s8 *)arg0 + 0x3F0))), (void *)((s32) &s_hiShape), (arg1 == 1) & 0xFF);
     }
 }
 

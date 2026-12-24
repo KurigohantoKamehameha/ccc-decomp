@@ -1,7 +1,7 @@
 #include "game/character_data.h"
 #include "game/save.h"
 #include "game/actor.h"
-extern char D_089AEF88[1], D_089AEF9C[1];
+extern char s_chr_s_0003_d_mob[1], s_chr_s_0003_mob[1];
 extern void *memset(void *, int, unsigned);
 extern int sprintf(char *, const char *, ...);
 extern int Actor_GetVariant(Actor *);
@@ -18,8 +18,8 @@ void Chara_LoadMotion(Actor *actor)
         int variant = Actor_GetVariant(actor);
         int id = actor->id;
         char *name = g_CharaNames[CharaId_GetBase(id)];
-        if (variant >= 0) sprintf(path, D_089AEF88, name, variant);
-        else sprintf(path, D_089AEF9C, name);
+        if (variant >= 0) sprintf(path, s_chr_s_0003_d_mob, name, variant);
+        else sprintf(path, s_chr_s_0003_mob, name);
         CharacterData *entry = CharaData_Find(id);
         if (entry) {
             void *motion = 0;

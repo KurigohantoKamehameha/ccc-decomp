@@ -11,7 +11,7 @@ struct Hud { void *L60() { return l60; } char p[0x60]; char l60[0x420]; char l48
 extern "C" {
 LocalColor Layout_GetPartColorNamed(Layout *, const char *);
 LocalColor Layout_GetPartColor(Layout *, int);
-extern const char D_089B17D0[1], D_089B17F4[1], D_089B1780[1], D_089B178C[1], D_089B17D8[1], D_089B17E4[1], D_089B1800[1], g_BattleHelpText[1];
+extern const char s_dmg_no[1], s_help_icon[1], s_damage_pc[1], s_damage_enm[1], s_skl_font_pc[1], s_skl_font_enm[1], s_help_font[1], g_BattleHelpText[1];
 extern bool g_BattleHelpVisible;
 extern struct Nn { int v; operator int() const { return v; } } g_BattleHelpValue; extern int g_BattleHelpMode, g_BattleHelpImage, g_BattleHelpSide, g_LayoutHidden;
 void *TexBank_GetImage(int);
@@ -40,13 +40,13 @@ extern "C" void BattleHud_DrawHelp(void)
     if (!s)
         return;
     Layout *l480 = (Layout *)s->l480;
-    LocalColor c = Layout_GetPartColorNamed(l480, D_089B17D0);
+    LocalColor c = Layout_GetPartColorNamed(l480, s_dmg_no);
     P3 at(240.0f, 248.0f, 0.0f);
     Layout *l60;
     const char *nm;
     bool on = g_BattleHelpVisible;
     l60 = (Layout *)s->l60;
-    nm = D_089B17F4;
+    nm = s_help_icon;
     if (g_BattleHelpVisible && !(g_BattleHelpMode & 2) && (g_BattleHelpMode & 8))
     {
         int n = Digits(g_BattleHelpValue);
@@ -86,7 +86,7 @@ extern "C" void BattleHud_DrawHelp(void)
         }
         if (g_BattleHelpSide == 0)
         {
-            LocalColor t = Layout_GetPartColorNamed(l480, D_089B1780);
+            LocalColor t = Layout_GetPartColorNamed(l480, s_damage_pc);
             c.r = t.r;
             c.g = t.g;
             c.b = t.b;
@@ -96,7 +96,7 @@ extern "C" void BattleHud_DrawHelp(void)
         else
             if (g_BattleHelpSide == 1)
             {
-                LocalColor t = Layout_GetPartColorNamed(l480, D_089B178C);
+                LocalColor t = Layout_GetPartColorNamed(l480, s_damage_enm);
                 c.r = t.r;
                 c.g = t.g;
                 c.b = t.b;
@@ -126,7 +126,7 @@ extern "C" void BattleHud_DrawHelp(void)
     }
     if (s->msg.f0 >= 0 && s->msg.fC != 2)
     {
-        int part = Layout_FindPart(l480, s->msg.f4 == 0 ? D_089B17D8 : D_089B17E4);
+        int part = Layout_FindPart(l480, s->msg.f4 == 0 ? s_skl_font_pc : s_skl_font_enm);
         P2 p(0.0f, 0.0f);
         Layout_GetPartPos(l480, part, &p);
         if (s->msg.f4 == 1)
@@ -141,7 +141,7 @@ extern "C" void BattleHud_DrawHelp(void)
     Layout_ShowPartNamed(l60, nm, false);
     if (g_BattleHelpMode & 2)
     {
-        int part = Layout_FindPart(l60, D_089B1800);
+        int part = Layout_FindPart(l60, s_help_font);
         LocalColor t = Layout_GetPartColor(l60, part);
         int cv = t.v;
         P2 p(0.0f, 0.0f);

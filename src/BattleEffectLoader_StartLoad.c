@@ -1,6 +1,6 @@
 #include "game/battle_effect_paths.h"
 
-extern const char D_089B0934[1], D_089B094C[1], D_089B0964[1];
+extern const char s_pack_0000_btl_cmn_eft[1], s_pack_0001_btl_s_d_mot[1], s_pack_0001_btl_s_mot[1];
 extern const char *Chara_GetSlot(int);
 extern void *memset(void *, int, unsigned);
 extern int sprintf(char *, const char *, ...);
@@ -48,7 +48,7 @@ void BattleEffectLoader_StartLoad(BattleEffectLoader *loader)
     int i;
     loader->state = 0;
     BattleEffectPaths *paths = &loader->paths;
-    BattleEffectPaths_SetCommon(paths, D_089B0934);
+    BattleEffectPaths_SetCommon(paths, s_pack_0000_btl_cmn_eft);
     for (i = 0; i < 4; ++i) {
         int id = loader->f8[i];
         if (id < 0) continue;
@@ -57,9 +57,9 @@ void BattleEffectLoader_StartLoad(BattleEffectLoader *loader)
         int variant = loader->f58[i];
         memset(path, 0, sizeof(path));
         if (SupportsVariant(id) && variant >= 0)
-            sprintf(path, D_089B094C, name, variant);
+            sprintf(path, s_pack_0001_btl_s_d_mot, name, variant);
         else
-            sprintf(path, D_089B0964, name);
+            sprintf(path, s_pack_0001_btl_s_mot, name);
         BattleEffectPaths_SetUnit(paths, path, i);
     }
 }

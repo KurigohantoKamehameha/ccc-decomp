@@ -1,8 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-extern char D_089B8580[1];
-extern char D_089B859C[1];
-extern char D_089B85B8[1];
+extern char s_interface_cmn_i_load_txb[1];
+extern char s_interface_cmn_i_load_dat[1];
+extern char s_interface_cmn_i_load_mob[1];
 typedef struct {
     unsigned int flags;
     char pad04[0x18];
@@ -34,9 +34,9 @@ void LoadScreen_LoadAssets(void)
     position[0] = 240.0;
     position[1] = 136.0;
     position[2] = 0.0;
-    TexBank_Load(D_089B8580, 0x14, 0);
-    LayoutRes_Load(D_089B859C, 0x26, (void *)0x1);
-    ResTable_Add(D_089B85B8, 0x11);
+    TexBank_Load(s_interface_cmn_i_load_txb, 0x14, 0);
+    LayoutRes_Load(s_interface_cmn_i_load_dat, 0x26, (void *)0x1);
+    ResTable_Add(s_interface_cmn_i_load_mob, 0x11);
     layoutId = LayoutRes_Get(0x26, 1);
     Mob_MoveRootParts(layoutId, position);
     resource = (void *)LayoutRes_Get(0x26, 1);

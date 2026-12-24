@@ -1,7 +1,7 @@
 #include "game/layout.h"
 
 typedef struct { char p[0x180]; Layout layout; } Screen;
-extern const char D_089B173C[1], D_089B175C[1];
+extern const char s_battle_interface_result_00_txb[1], s_battle_interface_result_all_00_dat[1];
 extern int g_ResultPartNames[36], g_ResultParts[36];
 extern void TexBank_Load(const char *, int, int);
 extern void LayoutRes_Load(const char *, int, int);
@@ -14,8 +14,8 @@ extern void Layout_PlayMotion(Layout *, int, int, int);
 extern void Layout_Update(Layout *);
 void BattleHud_LoadResult(Screen *s)
 {
-    TexBank_Load(D_089B173C, 0x1F5, 0);
-    LayoutRes_Load(D_089B175C, 0x7D4, 1);
+    TexBank_Load(s_battle_interface_result_00_txb, 0x1F5, 0);
+    LayoutRes_Load(s_battle_interface_result_all_00_dat, 0x7D4, 1);
     Layout_Setup(&s->layout, 0x7D4, 0x7D0, 0x1F5, 1, 1);
     int i;
     for (i = 0; i < 36; i++) g_ResultParts[i] = Layout_FindPartIndex(&s->layout, g_ResultPartNames[i]);

@@ -6,7 +6,7 @@ union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x2C]; };
 struct S { char p[0x50]; char lay[0x60]; Surf a, b, c; char r[0x140]; char g1[0x40], g2[0x40]; };
 struct Stat { short f0, lv, f4, f6, f8, fA, fC, fE, f10, max, cur; };
-extern const char D_089BB150[1], D_089BAFDC[1]; extern const char *g_StatusMenuPlayerPanelSharNo0004Part, *g_StatusMenuStHpGage01Part, *g_StatusMenuShar32x3212Part, *g_StatusMenuSharNo0501Part, *g_StatusMenuSharNo0500Part; extern int g_StatusRoundDigitImages[10];
+extern const char s_st_hp_01[1], s_shar_no_00_12[1]; extern const char *g_StatusMenuPlayerPanelSharNo0004Part, *g_StatusMenuStHpGage01Part, *g_StatusMenuShar32x3212Part, *g_StatusMenuSharNo0501Part, *g_StatusMenuSharNo0500Part; extern int g_StatusRoundDigitImages[10];
 int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColorNamed(Layout *, const char *);
 void Gauge_SetPos(void *, V *); void Gauge_SetColor(void *, int); void Gauge_SetRate(void *, float); int Level_GetNextExp(int); void Surface_SetResource(Surf *, int);
 inline void Alpha(Surf *s, int c) { int k = s->color; s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF); }
@@ -17,12 +17,12 @@ void StatusMenu_UpdatePlayerPanel(S *s)
     int cur = st->cur;
     V a;
     Layout *l = (Layout *)s->lay;
-    Layout_GetPartPos(l, Layout_FindPart(l, D_089BB150), &a);
+    Layout_GetPartPos(l, Layout_FindPart(l, s_st_hp_01), &a);
     a.y += 12.0f;
     Color ca = Layout_GetPartColorNamed(l, g_StatusMenuPlayerPanelSharNo0004Part);
     {
         V e;
-        Layout_GetPartPos(l, Layout_FindPart(l, D_089BAFDC), &e);
+        Layout_GetPartPos(l, Layout_FindPart(l, s_shar_no_00_12), &e);
         s->c.pos = e;
         s->c.color = ca.word;
     }

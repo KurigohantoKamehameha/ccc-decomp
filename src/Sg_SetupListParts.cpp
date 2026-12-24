@@ -5,7 +5,7 @@ struct Entry { const char *name; int x; };
 struct Vec { int p[4]; };
 struct S { char p[0x50]; Layout lay; char padB0[0x3580]; int f3630[18]; int f3678[9]; int n; char q[0x20]; Vec a, b; };
 extern const Entry D_089B9518[10];
-extern const char D_089B94AC[1];
+extern const char s_chr_bg00_00[1];
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_GetPartImageNamed(Layout *, const char *, int *);
 void PtrList_NewOrFail(Vec *, int);
@@ -54,6 +54,6 @@ void Sg_SetupListParts(S *s)
         IntRing_Set(&s->b, &v, last - i);
     }
     Sg_BuildRings(s);
-    if (Sg_IsAllUnlocked(s)) Layout_SetPartNamed(&s->lay, D_089B94AC, 0x258000C);
+    if (Sg_IsAllUnlocked(s)) Layout_SetPartNamed(&s->lay, s_chr_bg00_00, 0x258000C);
 }
 }

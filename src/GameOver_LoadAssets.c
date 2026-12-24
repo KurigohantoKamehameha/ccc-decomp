@@ -1,9 +1,9 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-extern char D_089B62B0[1];
-extern char D_089B62D0[1];
-extern char D_089B62F0[1];
-extern char D_089B6314[1];
+extern char s_interface_gameover_gov_00_txb[1];
+extern char s_interface_gameover_gov_00_dat[1];
+extern char s_interface_gameover_gov_loop_00_dat[1];
+extern char s_interface_gameover_gov_mot_mob[1];
 extern void *g_GameOverScreen;
 extern int g_GameOverResult;
 
@@ -23,10 +23,10 @@ void GameOver_LoadAssets(void)
     position[1] = 136.0f;
     position[2] = 0.0f;
 
-    TexBank_Load(D_089B62B0, 0x114, 0);
-    LayoutRes_Load(D_089B62D0, 0x3D, (void *)1);
-    LayoutRes_Load(D_089B62F0, 0x3E, (void *)1);
-    ResTable_Add(D_089B6314, 0x1A);
+    TexBank_Load(s_interface_gameover_gov_00_txb, 0x114, 0);
+    LayoutRes_Load(s_interface_gameover_gov_00_dat, 0x3D, (void *)1);
+    LayoutRes_Load(s_interface_gameover_gov_loop_00_dat, 0x3E, (void *)1);
+    ResTable_Add(s_interface_gameover_gov_mot_mob, 0x1A);
 
     layout = LayoutRes_Get(0x3D, 1);
     Mob_MoveRootParts(layout, position);

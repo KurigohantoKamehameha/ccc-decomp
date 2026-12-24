@@ -19,9 +19,9 @@ typedef struct {
     AssetSequence sequence;
 } Menu;
 
-extern const char D_089B2BF0[1];
-extern const char D_089B2C08[1];
-extern const char D_089B2C24[1];
+extern const char s_interface_bbc_bbc_dat[1];
+extern const char s_interface_bbc_bbc_mot_mob[1];
+extern const char s_interface_bbc_bbc_00_txb[1];
 extern const StateHandler Bbc_Unload_method;
 extern const StateHandler Advice_UpdateMotion_method;
 extern void Advice_SetState(AssetSequence *, const StateHandler *, unsigned char);
@@ -31,15 +31,15 @@ void Bbc_LoadAssets(Menu *menu)
 {
     switch (menu->sequence.step) {
     case 0: {
-        if (!LayoutRes_Load(D_089B2BF0, 0x444, 1)) {
+        if (!LayoutRes_Load(s_interface_bbc_bbc_dat, 0x444, 1)) {
             Advice_SetState(&menu->sequence, &Bbc_Unload_method, 0);
             return;
         }
-        if (!ResTable_Add(D_089B2C08, 0x444)) {
+        if (!ResTable_Add(s_interface_bbc_bbc_mot_mob, 0x444)) {
             Advice_SetState(&menu->sequence, &Bbc_Unload_method, 0);
             return;
         }
-        if (!TexBank_Load(D_089B2C24, 0x194, 0)) {
+        if (!TexBank_Load(s_interface_bbc_bbc_00_txb, 0x194, 0)) {
             Advice_SetState(&menu->sequence, &Bbc_Unload_method, 0);
             return;
         }

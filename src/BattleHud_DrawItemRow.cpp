@@ -8,7 +8,7 @@ struct Item {
 extern unsigned char g_BattleHelpVisible;
 extern int g_BattleHelpMode;
 extern char g_BattleHelpText[1];
-extern const char D_089B16C0[1];
+extern const char s_fmt_s_2[1];
 int Text_Draw(float, float, int, int, const char *, int, unsigned, float, float, int, unsigned, int, int, int, int);
 int sprintf(char *, const char *, ...);
 void BattleHud_DrawItemRow(int iconX, int iconY, int nameX, int nameY, int numX, int numY, int markX, int markY,
@@ -32,7 +32,7 @@ void BattleHud_DrawItemRow(int iconX, int iconY, int nameX, int nameY, int numX,
         g_BattleHelpVisible = 1;
         char *buffer = g_BattleHelpText;
         g_BattleHelpMode = 2;
-        sprintf(buffer, D_089B16C0, item->desc);
+        sprintf(buffer, s_fmt_s_2, item->desc);
     }
 }
 }

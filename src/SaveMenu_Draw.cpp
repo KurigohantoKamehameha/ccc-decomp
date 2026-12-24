@@ -5,7 +5,7 @@ struct Color { unsigned char r, g, b, a; Color() {} Color(int x) { *(int *)this 
 struct S { char p[0x50]; Layout lay; Layout ind; char f110[0x30]; char f140[0x20]; int f160; char q[0xC]; char f170[0x130]; int f2A0; };
 extern "C" {
 extern const char *const g_SaveMenuSelectedParts[5], *const g_SaveMenuParts[5];
-extern const char D_089B8F38[1], D_089B9080[1];
+extern const char s_stm_cgr_00_00[1], s_font_00_6[1];
 extern void *g_SystemDialog;
 extern float g_LayoutTextOffsetY;
 extern Vec2A g_LayoutTextScale;
@@ -65,7 +65,7 @@ void SaveMenu_Draw(S *s)
     if (g_SystemDialog && !SystemDialog_IsBusy()) {
         int k = *sel;
         Vec2A p;
-        Color c = Layout_GetPartRgbOverride(&s->lay, Layout_FindPart(&s->lay, D_089B8F38));
+        Color c = Layout_GetPartRgbOverride(&s->lay, Layout_FindPart(&s->lay, s_stm_cgr_00_00));
         if (c.r == 0x96 && c.g == 0x96 && c.b == 0x96 && k == 0)
             k = 5;
         if (SaveMenu_HasTwoEntries(s) && k == 1)
@@ -74,7 +74,7 @@ void SaveMenu_Draw(S *s)
         p.y = 0;
         p.x = -g_LayoutTextOffsetY;
         Vec2A *pPtr = &p;
-        Layout_DrawTextNamed(&s->lay, D_089B9080, &g_LayoutTextScale, text, pPtr, 0, 3, -1, 0);
+        Layout_DrawTextNamed(&s->lay, s_font_00_6, &g_LayoutTextScale, text, pPtr, 0, 3, -1, 0);
     }
 }
 }

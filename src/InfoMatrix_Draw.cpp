@@ -11,7 +11,7 @@ struct Sel { int id, f4, slot; };
 struct S { char p00[0x50]; Layout l50, lB0, l110, l170; Surf f1D0[8], f450[8], f6D0[5], f860[8], fAE0[13], fEF0[3], fFE0[3]; char f10D0[0x50]; Surf f1120[3]; char seq[0x14]; Sel sel; char p1230[0x10]; Layout f1240, f12A0; int f1300, f1304, f1308, f130C, f1310; char f1314[0xC]; char f1320[0xE4]; char text[10][0x80]; char p1904[8]; Pic *pics[8]; char f192C[0x810]; };
 extern "C" {
 extern const PMF InfoMatrix_UpdateOpen_method, InfoMatrix_UpdateMain_method, InfoMatrix_UpdateClose_method; extern const float g_DefaultTextSize; extern const int g_SurfaceHidden;
-extern const char D_089B6AE8[1], D_089B6AF0[1], D_089B6AF8[1], D_089B6B00[1], D_089B6B08[1];
+extern const char s_mtx_a03[1], s_mtx_a04[1], s_mtx_a05[1], s_mtx_a01[1], s_mtx_a02[1];
 extern const char *g_InfoMatrixFont07Part, *g_InfoMatrixFont08Part, *g_InfoMatrixFont09Part, *g_InfoMatrixFont10Part, *g_InfoMatrixFont11Part, *g_InfoMatrixFont12Part, *g_InfoMatrixFont00Part, *g_InfoMatrixFont01Part, *g_InfoMatrixMtxWiseup08Part, *g_InfoMatrixMtxWiseup09Part, *g_InfoMatrixMtxWiseup10Part, *g_InfoMatrixMtxWiseup11Part, *g_InfoMatrixMtxWiseup12Part;
 bool InfoMatrix_IsState(void *, PMF); int InfoMatrix_CheckRule(void *, int, int); int Text_HasRuby(char *); int InfoMatrixEx_SelectAvailableGroup(void *, int, int);
 void InfoMatrix_DrawEntry(S *, char *, char *, const char *, const char *, const char *, const V &, const V &, const V &, int, Surf *, int, bool);
@@ -116,13 +116,13 @@ extern "C" void InfoMatrix_Draw(S *s)
                 const char *name = 0;
                 switch (slot) {
                 case 0:
-                    name = D_089B6AE8;
+                    name = s_mtx_a03;
                     break;
                 case 1:
-                    name = D_089B6AF0;
+                    name = s_mtx_a04;
                     break;
                 case 2:
-                    name = D_089B6AF8;
+                    name = s_mtx_a05;
                     break;
                 }
                 if (name) {
@@ -191,10 +191,10 @@ extern "C" void InfoMatrix_Draw(S *s)
                 const char *name = 0;
                 switch (slot) {
                 case 0:
-                    name = D_089B6B00;
+                    name = s_mtx_a01;
                     break;
                 case 1:
-                    name = D_089B6B08;
+                    name = s_mtx_a02;
                     break;
                 }
                 if (name) {
@@ -297,13 +297,13 @@ extern "C" void InfoMatrix_Draw(S *s)
                 const char *name = 0;
                 switch (slot) {
                 case 0:
-                    name = D_089B6AE8;
+                    name = s_mtx_a03;
                     break;
                 case 1:
-                    name = D_089B6AF0;
+                    name = s_mtx_a04;
                     break;
                 case 2:
-                    name = D_089B6AF8;
+                    name = s_mtx_a05;
                     break;
                 }
                 if (name) {

@@ -20,7 +20,7 @@ void Layout_ShowPartNamed(Layout *, const char *, bool);
 void Layout_PlayMotion(Layout *, int, int, int);
 void CharaId_GetVsImage(int, int *);
 void BattleHud_GetHouguImages(int, int, int, int, int *, int *, int *, const char **);
-extern const char D_089B1884[1], D_089B18A4[1], D_089B18C4[1], D_089B18E4[1], D_089B18F4[1], D_089B18FC[1], D_089B180C[1], D_089B1904[1], D_089B1910[1], D_089B191C[1];
+extern const char s_battle_interface_vs_btl_vs_dat[1], s_battle_interface_vs_btl_vs_mob[1], s_battle_interface_vs_btl_vs_txb[1], s_shar_32x32_00[1], s_name_00[1], s_name_01[1], s_name_02[1], s_tarot01_00[1], s_tarot01_01[1], s_tarot01_02[1];
 }
 inline bool Ready(int k) { bool r = false; switch (k) { case 0: case 4: case 5: case 7: case 8: case 10: r = true; break; } return r; }
 extern "C" bool BattleHud_LoadVs(BattleHud *s)
@@ -30,17 +30,17 @@ extern "C" bool BattleHud_LoadVs(BattleHud *s)
     bool ok = false; switch (b->f400) { case 0: case 4: case 5: case 7: case 8: case 10: ok = true; break; }  if (!ok || s->f910) return true;
     if (!BattleEffect_IsVsLoaded()) return false;
     char path[256];
-    sprintf(path, D_089B1884); LayoutRes_Load(path, 0x7DA, 1);
-    sprintf(path, D_089B18A4); ResTable_Add(path, 0x7D2);
-    sprintf(path, D_089B18C4); TexBank_Load(path, 0x1F8, 0);
+    sprintf(path, s_battle_interface_vs_btl_vs_dat); LayoutRes_Load(path, 0x7DA, 1);
+    sprintf(path, s_battle_interface_vs_btl_vs_mob); ResTable_Add(path, 0x7D2);
+    sprintf(path, s_battle_interface_vs_btl_vs_txb); TexBank_Load(path, 0x1F8, 0);
     Layout_Setup(&s->l360, 0x7DA, 0x7D2, 0x1F8, 1, 1);
-    Layout_SetPartNamed(&s->l360, D_089B18E4, 0x134000C);
+    Layout_SetPartNamed(&s->l360, s_shar_32x32_00, 0x134000C);
     if (s->f90C != -1) Layout_PlayMotion(&s->l360, s->f90C, 1, 0);
     int ids[2]; for (int i = 0; i < 2; i++) ids[i] = -1;
     int id = -1;
     BattleUnit *u0 = At(b->units, 0); Chara *ch; if (u0 && (ch = ((Chara *)u0->actor))) id = ch->id;
     CharaId_GetVsImage(id, ids);
-    if (ids[0] != -1) Layout_SetPartNamed(&s->l360, D_089B18F4, ids[0]);
+    if (ids[0] != -1) Layout_SetPartNamed(&s->l360, s_name_00, ids[0]);
     BattleUnit *u3 = At(b->units, 3);
     int a = -1, as = -1;
 
@@ -51,14 +51,14 @@ extern "C" bool BattleHud_LoadVs(BattleHud *s)
     const char *n = 0;
     BattleHud_GetHouguImages(a, c, as, cs, &o1, &o2, &o3, &n);
     if (ids[0] != -1) {
-        const char *name = n ? n : D_089B18FC;
-        Layout_SetPartNamed(&s->l360, D_089B180C, o1);
+        const char *name = n ? n : s_name_01;
+        Layout_SetPartNamed(&s->l360, s_name_02, o1);
         Layout_SetPartNamed(&s->l360, name, o2);
-        Layout_SetPartNamed(&s->l360, D_089B1904, o3);
-        Layout_SetPartNamed(&s->l360, D_089B1910, o3);
-        Layout_SetPartNamed(&s->l360, D_089B191C, o3);
-        if (n) Layout_ShowPartNamed(&s->l360, D_089B18FC, false);
-        else Layout_ShowPartNamed(&s->l360, D_089B18FC, true);
+        Layout_SetPartNamed(&s->l360, s_tarot01_00, o3);
+        Layout_SetPartNamed(&s->l360, s_tarot01_01, o3);
+        Layout_SetPartNamed(&s->l360, s_tarot01_02, o3);
+        if (n) Layout_ShowPartNamed(&s->l360, s_name_01, false);
+        else Layout_ShowPartNamed(&s->l360, s_name_01, true);
     }
     s->f910 = true;
     return true;

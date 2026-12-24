@@ -4,7 +4,7 @@ typedef struct {
     const char *format;
 } Entry;
 extern Entry *Portrait_FindEvent(int);
-extern const char D_089AFB2C[1];
+extern const char s_fmt_s[1];
 extern void *memset(void *, int, unsigned int);
 extern int sprintf(char *, const char *, ...);
 extern void Portrait_LoadTexture(void *, char *, void *, void *);
@@ -16,7 +16,7 @@ int Portrait_LoadEvent(int id, void *data, int n)
         goto failure;
     memset(path, 0, sizeof(path));
     if (n < 0)
-        sprintf(path, D_089AFB2C, entry->format);
+        sprintf(path, s_fmt_s, entry->format);
     else
         sprintf(path, entry->format, n);
     Portrait_LoadTexture(entry->context, path, data, 0);

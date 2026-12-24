@@ -11,7 +11,7 @@ struct BattleView : Battle {
     int W() const { return f454; }
 };
 
-extern char D_089B08C8[1], D_089B08D4[1];
+extern char s_skl_name_pc[1], s_skl_name_enm[1];
 int BattleAction_IsSkill(int); int BattleAction_GetSkillSlot(int); void Battle_SetChain(BattleView *, int);
 int Chara_GetSkill(int, int, int, int); int Var_AddClamp(int, int, int, int);
 void Battle_StartSkill(BattleView *, int, int); int Battle_IsSkillClashFor(int, int);
@@ -68,13 +68,13 @@ int Battle_StartUnitAction(BattleView *b, int idx, int arg)
     BattleHud *h = (BattleHud *)b->hud;
     if (h && h->f720 < 0) { int who = -1; int part = -1; int on = 0; if (b->f458) { who = b->W(); part = 0x1F400C9; on = 1; } else { who = b->W(); part = 0x1F400C8; } if (who != -1 && part != -1) { HudHelp_Set(&h->f720, on != 0, who, part);
             if (who == 0) {
-                Layout_ShowPartNamed(&((BattleHud *)b->hud)->l480.mob, D_089B08C8, 1);
-                Layout_ShowPartNamed(&((BattleHud *)b->hud)->l480.mob, D_089B08D4, 0);
-                Layout_SetPartNamed(&((BattleHud *)b->hud)->l480.mob, D_089B08C8, ((BattleHud *)b->hud)->f728);
+                Layout_ShowPartNamed(&((BattleHud *)b->hud)->l480.mob, s_skl_name_pc, 1);
+                Layout_ShowPartNamed(&((BattleHud *)b->hud)->l480.mob, s_skl_name_enm, 0);
+                Layout_SetPartNamed(&((BattleHud *)b->hud)->l480.mob, s_skl_name_pc, ((BattleHud *)b->hud)->f728);
             } else if (who == 1) {
-                Layout_ShowPartNamed(&((BattleHud *)b->hud)->l480.mob, D_089B08D4, 1);
-                Layout_ShowPartNamed(&((BattleHud *)b->hud)->l480.mob, D_089B08C8, 0);
-                Layout_SetPartNamed(&((BattleHud *)b->hud)->l480.mob, D_089B08D4, ((BattleHud *)b->hud)->f728);
+                Layout_ShowPartNamed(&((BattleHud *)b->hud)->l480.mob, s_skl_name_enm, 1);
+                Layout_ShowPartNamed(&((BattleHud *)b->hud)->l480.mob, s_skl_name_pc, 0);
+                Layout_SetPartNamed(&((BattleHud *)b->hud)->l480.mob, s_skl_name_enm, ((BattleHud *)b->hud)->f728);
             }
         }
     }

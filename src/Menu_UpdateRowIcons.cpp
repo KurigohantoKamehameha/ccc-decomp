@@ -26,7 +26,7 @@ struct Panel {
         } while (i < icons.partCount);
     }
 };
-extern "C" char D_089B8F94[1];
+extern "C" char s_shar_32x32_00_5[1];
 extern "C" const char *g_MenuCursorPart;
 extern "C" void SaveMenu_CallState(void *, Panel *);
 extern "C" void FadeRect_Update(void *);
@@ -44,7 +44,7 @@ extern "C" void Menu_UpdateRowIcons(Panel *panel)
     PopupDialog_Update(panel->list);
     MenuIndicator_Update(&panel->icons);
     int *row = &panel->row;
-    Color color = Layout_GetPartColorNamed(&panel->layout, D_089B8F94);
+    Color color = Layout_GetPartColorNamed(&panel->layout, s_shar_32x32_00_5);
     Point pos(0.0f, 0.0f);
     Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, (int)(g_MenuCursorPart)), &pos);
     float y = pos.y + *row * 21.0f;

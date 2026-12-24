@@ -3,7 +3,7 @@
 struct Info { int a, b; unsigned char c, d; Info() {} Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d) {} };
 struct S { char p[0x50]; char l0[0x60], l1[0x60], l2[0x60], l3[0x60], l4[0x60], l5[0x60], l6[0x60]; char q[0xC]; char seq[0x14]; Info info; int f31C, f320; char r[0x1C]; int f340; char t[0x5E0]; int f924, f928; };
 extern "C" {
-extern const char D_089B8D60[1];
+extern const char s_bg_00[1];
 extern const char *g_LayoutHidden;
 void Layout_ShowPartNamed(void *, const char *, int); void Layout_SetFlags(void *, const char *); void Layout_ClearFlags(void *, const char *); void Layout_PlayMotion(void *, int, int, int);
 void Osioki_SetPhase(void *, int); void Osioki_SetParam(void *, const Info *); int Osioki_IsValidMode(int); int Se_Play(int); void Osioki_PlayMotion12(S *); void Osioki_ShowOneChoice(S *); void Osioki_ShowTwoChoices(S *);
@@ -27,7 +27,7 @@ void Osioki_StartMode(S *s, int kind, int a, int b, int c)
         Layout *l = (Layout *)s->l0;
         Layout_ClearFlags(l, g_LayoutHidden);
         Layout_PlayMotion(l, 15, 0, 0);
-        Layout_ShowPartNamed(s->l1, D_089B8D60, 0);
+        Layout_ShowPartNamed(s->l1, s_bg_00, 0);
         Layout_PlayMotion(s->l5, 5, 0, 0);
         Se_Play(0x224);
         Osioki_PlayMotion12(s);

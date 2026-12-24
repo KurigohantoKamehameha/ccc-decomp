@@ -10,7 +10,7 @@ typedef struct {
     char gap[10];
     int mode;
 } State;
-extern char D_089B531C[1], D_089B5324[1], D_089B532C[1], D_089B5334[1], EventUI_UpdateMain_method[1];
+extern char s_left[1], s_right[1], s_left2[1], s_right2[1], EventUI_UpdateMain_method[1];
 extern void Layout_Setup(Layout *, int, int, int, void *, int);
 extern void Layout_SetLayer(Layout *, int);
 extern void EventUI_PlayMotion(State *);
@@ -34,13 +34,13 @@ void EventUI_UpdateOpen(State *s)
         Layout_Setup(layout, 0x438, 0x438, 0x134, 0, 1);
         Layout_SetLayer(layout, s->mode);
         Pair entries[4];
-        entries[0].name = D_089B531C;
+        entries[0].name = s_left;
         entries[0].id = 0x134000C;
-        entries[1].name = D_089B5324;
+        entries[1].name = s_right;
         entries[1].id = 0x134000C;
-        entries[2].name = D_089B532C;
+        entries[2].name = s_left2;
         entries[2].id = 0x134000C;
-        entries[3].name = D_089B5334;
+        entries[3].name = s_right2;
         entries[3].id = 0x134000C;
         unsigned int i = 0;
         do {

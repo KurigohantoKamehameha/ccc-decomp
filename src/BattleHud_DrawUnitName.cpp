@@ -10,7 +10,7 @@ struct BattleUnitView : BattleUnit {
 };
 
 extern "C" {
-extern const char D_089B1814[1], D_089B1820[1];
+extern const char s_btl_name_00[1], s_btl_name_01[1];
 int Layout_FindPart(Layout *, const char *);
 void Layout_ReadPartPos3(Layout *, int, PartPos *);
 LocalColor Layout_GetPartColorNamed(Layout *, const char *);
@@ -26,13 +26,13 @@ extern "C" void BattleHud_DrawUnitName(BattleUnitView *a, int which, int pri)
     if (b) {
         if (which == 0) {
             Layout *l = (Layout *)b->hud;
-            Layout_ReadPartPos3(l, Layout_FindPart(l, D_089B1814), &pos);
-            c = Layout_GetPartColorNamed((Layout *)b->hud, D_089B1814);
+            Layout_ReadPartPos3(l, Layout_FindPart(l, s_btl_name_00), &pos);
+            c = Layout_GetPartColorNamed((Layout *)b->hud, s_btl_name_00);
             u = 0; v = 0x30;
         } else if (which == 1) {
             Layout *l = (Layout *)b->hud;
-            Layout_ReadPartPos3(l, Layout_FindPart(l, D_089B1820), &pos);
-            c = Layout_GetPartColorNamed((Layout *)b->hud, D_089B1820);
+            Layout_ReadPartPos3(l, Layout_FindPart(l, s_btl_name_01), &pos);
+            c = Layout_GetPartColorNamed((Layout *)b->hud, s_btl_name_01);
             u = 0; v = 0x40;
         }
     }

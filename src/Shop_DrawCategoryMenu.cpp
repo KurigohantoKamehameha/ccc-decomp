@@ -5,7 +5,7 @@ struct Color4 { int v; Color4() {} Color4(int x) { v = x; } };
 extern "C" {
 struct Size { float w, h; };
 struct S { char p[0x240]; Layout lay; char pad2A0[0xA10]; char seq[0x14]; int sel[2]; char q[0x58]; char chunk[4]; };
-extern const char Shop_UpdateCategoryMenu_method[1], D_089BA3EC[1], D_089BA3F8[1], D_089BA404[1];
+extern const char Shop_UpdateCategoryMenu_method[1], s_shop_cgr_06[1], s_shop_cgr_08[1], s_shop_cgr_09_01[1];
 extern const char *g_ShopCategoryMenuFont00Part, *g_ShopCategoryMenuFont01Part, *g_ShopCategoryMenuFont02Part;
 extern Size g_LayoutTextScale;
 int Shop_IsState(void *, const char *);
@@ -25,13 +25,13 @@ void Shop_DrawCategoryMenu(S *s)
         int *sel = s->sel;
         const char *text = Chunk_Find(s->chunk, 3);
         if (text)
-            Item(&s->lay, g_ShopCategoryMenuFont00Part, &g_LayoutTextScale, text, sel[1] == 0, D_089BA3EC);
+            Item(&s->lay, g_ShopCategoryMenuFont00Part, &g_LayoutTextScale, text, sel[1] == 0, s_shop_cgr_06);
         text = Chunk_Find(s->chunk, 4);
         if (text)
-            Item(&s->lay, g_ShopCategoryMenuFont01Part, &g_LayoutTextScale, text, sel[1] == 1, D_089BA3F8);
+            Item(&s->lay, g_ShopCategoryMenuFont01Part, &g_LayoutTextScale, text, sel[1] == 1, s_shop_cgr_08);
         text = Chunk_Find(s->chunk, 2);
         if (text)
-            Item(&s->lay, g_ShopCategoryMenuFont02Part, &g_LayoutTextScale, text, sel[1] == 2, D_089BA404);
+            Item(&s->lay, g_ShopCategoryMenuFont02Part, &g_LayoutTextScale, text, sel[1] == 2, s_shop_cgr_09_01);
     }
 }
 }

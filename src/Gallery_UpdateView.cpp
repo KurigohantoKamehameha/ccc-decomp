@@ -11,7 +11,7 @@ struct S { char p[0x50]; char l50[0x60]; Surface sB0; char state[0x10]; int f110
 extern "C" {
 extern const PMF Gallery_UpdateSelect_method;
 extern int g_SurfaceHidden;
-extern const char D_089B62A8[1];
+extern const char s_s_pak[1];
 void Layout_PlayMotion(void *, int, int, int);
 bool Layout_IsMotionStop(void *);
 const char *Gallery_GetEntryPath(S *, int, int);
@@ -95,7 +95,7 @@ extern "C" void Gallery_UpdateView(S *s)
             if (path) {
                 char buf[128];
                 memset(buf, 0, 128);
-                sprintf(buf, D_089B62A8, path);
+                sprintf(buf, s_s_pak, path);
                 Pak_Release(buf);
             }
             GalleryTexList_Clear(&s->tex);

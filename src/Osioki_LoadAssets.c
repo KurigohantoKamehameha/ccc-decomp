@@ -14,9 +14,9 @@ typedef struct {
 typedef struct { void *data; unsigned int size; } Buffer;
 extern Buffer g_OsiokiText;
 extern void *g_Sound;
-extern char Osioki_Unload_method[1], Osioki_UpdateOpen_method[1], D_089B8D1C[1], D_089B8D38[1];
-extern char D_089B8C2C[1], D_089B8C4C[1], D_089B8C6C[1], D_089B8C88[1], D_089B8CA8[1];
-extern char D_089B8CC8[1], D_089B8CE4[1], D_089B8CFC[1];
+extern char Osioki_Unload_method[1], Osioki_UpdateOpen_method[1], s_interface_osioki_msg_bin[1], s_effect_field_ef_evt_Punish_efp[1];
+extern char s_interface_osioki_os_start_dat[1], s_interface_osioki_os_select_dat[1], s_interface_osioki_os_cur_dat[1], s_interface_osioki_os_filter_dat[1], s_interface_osioki_os_hp_all_dat[1];
+extern char s_interface_osioki_os_mot_mob[1], s_interface_sg_sg_mot_mob[1], s_interface_osioki_os_select_txb[1];
 char *Osioki_MakeDatPath(Screen *, int);
 char *Sg_MakeDatPath(Screen *, int);
 char *Osioki_MakeTxbPath(Screen *, int);
@@ -41,16 +41,16 @@ void Osioki_LoadAssets(Screen *s)
     case 0:
         g_OsiokiText.data = 0;
         g_OsiokiText.size = 0;
-        if (!LayoutRes_Load(D_089B8C2C, 0x432, 1) ||
-            !LayoutRes_Load(D_089B8C4C, 0x433, 1) ||
-            !LayoutRes_Load(D_089B8C6C, 0x434, 1) ||
-            !LayoutRes_Load(D_089B8C88, 0x435, 1) ||
-            !LayoutRes_Load(D_089B8CA8, 0x437, 1) ||
+        if (!LayoutRes_Load(s_interface_osioki_os_start_dat, 0x432, 1) ||
+            !LayoutRes_Load(s_interface_osioki_os_select_dat, 0x433, 1) ||
+            !LayoutRes_Load(s_interface_osioki_os_cur_dat, 0x434, 1) ||
+            !LayoutRes_Load(s_interface_osioki_os_filter_dat, 0x435, 1) ||
+            !LayoutRes_Load(s_interface_osioki_os_hp_all_dat, 0x437, 1) ||
             !LayoutRes_Load(Osioki_MakeDatPath(s, s->kind), 0x436, 1) ||
             !LayoutRes_Load(Sg_MakeDatPath(s, s->kind), 0x42C, 1) ||
-            !ResTable_Add(D_089B8CC8, 0x433) ||
-            !ResTable_Add(D_089B8CE4, 0x42C) ||
-            !TexBank_Load(D_089B8CFC, 0x294, 0) ||
+            !ResTable_Add(s_interface_osioki_os_mot_mob, 0x433) ||
+            !ResTable_Add(s_interface_sg_sg_mot_mob, 0x42C) ||
+            !TexBank_Load(s_interface_osioki_os_select_txb, 0x294, 0) ||
             !TexBank_Load(Osioki_MakeTxbPath(s, s->kind), 0x295, 0) ||
             !TexBank_Load(Sg_MakeTxbPath(s, s->kind), 0x265, 0)) {
             Osioki_SetState(s->msg, Osioki_Unload_method, 0);
@@ -66,10 +66,10 @@ void Osioki_LoadAssets(Screen *s)
         Osioki_SetPhase(s->msg, 1);
         break;
     case 1:
-        FileRef_Load(D_089B8D1C, &g_OsiokiText.data, &g_OsiokiText.size);
+        FileRef_Load(s_interface_osioki_msg_bin, &g_OsiokiText.data, &g_OsiokiText.size);
         FileRef_Set(s->records, g_OsiokiText.data, g_OsiokiText.size);
         Sound_LoadBank(g_Sound, 14);
-        s->file = File_Load(D_089B8D38, 0, 0, -1, 0, 0);
+        s->file = File_Load(s_effect_field_ef_evt_Punish_efp, 0, 0, -1, 0, 0);
         EffectSystem_AddPack(s->file, 1, 0);
         if (!EffectSystem_IsOpen()) {
             EffectSystem_Open();

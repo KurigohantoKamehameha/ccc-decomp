@@ -4,7 +4,7 @@ extern "C" {
 extern void *Heap3_NewTagged(unsigned, int);
 extern void DList_Init(void *);
 extern void DList_InsertAfter(void *, void *);
-extern char g_CharaDataList[1], D_089AF708[1], D_089AF71C[1];
+extern char g_CharaDataList[1], s_chr_s_0000_ex_dat_2[1], s_chr_s_0000_dat_2[1];
 extern int sprintf(char *, const char *, ...);
 }
 
@@ -35,9 +35,9 @@ extern "C" CharacterData *Chara_LoadData(int id, unsigned flags, int arg10, int 
     entry->group = CharaId_GetBase(id);
     DList_InsertAfter(g_CharaDataList, &entry->owner);
     if (entry->flags & 0x1000)
-        sprintf(path, D_089AF708, g_CharaNames[CharaId_GetBase(id)]);
+        sprintf(path, s_chr_s_0000_ex_dat_2, g_CharaNames[CharaId_GetBase(id)]);
     else
-        sprintf(path, D_089AF71C, g_CharaNames[CharaId_GetBase(id)]);
+        sprintf(path, s_chr_s_0000_dat_2, g_CharaNames[CharaId_GetBase(id)]);
     entry->file = File_Load(path, 0, 0, -1, 0, 0);
     return entry;
 }

@@ -7,7 +7,7 @@ struct Bar { char p[0x98]; };
 struct Sel { int a, b, c; bool d, e; Sel(const Sel &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e) {} };
 struct State { char p[0x10]; int st; Sel sel; char q[0xC]; };
 extern "C" {
-extern int g_LayoutHidden, D_08A2D920, D_08A2D940; extern P2 D_08A2D930, D_08A2D950; extern const float g_DefaultTextSize; extern const char *g_InfoMatrixDetailSharCsr01Part, *g_InfoMatrixDetailSharCsr02Part; extern const char D_089B6E14[1];
+extern int g_LayoutHidden, D_08A2D920, D_08A2D940; extern P2 D_08A2D930, D_08A2D950; extern const float g_DefaultTextSize; extern const char *g_InfoMatrixDetailSharCsr01Part, *g_InfoMatrixDetailSharCsr02Part; extern const char s_mtx_b01[1];
 void InfoMatrix_SetPhase(State *, int); void InfoMatrix_SetParam(State *, const Sel *); void Layout_ClearFlags(Layout *, int); void Layout_SetFlags(Layout *, int); void Layout_PlayMotion(Layout *, int, bool, int); int Layout_IsMotionStop(Layout *); int Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_OverridePartColor(Layout *, int, Color); void Layout_SetAllPartOffsets(Layout *, const P2 *); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, P2 *); Color Layout_GetPartColorNamed(Layout *, const char *);
 int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(bool); int InfoMatrix_CheckRule(void *, int, int); int TextField_CalcHeight(int, int); void ScrollBar_SetupEx(Bar *, float, float, int, int, float, int, int); void ScrollBar_SetPos(Bar *, const P2 *); void func_0889CF2C(Bar *); void Se_Play(int); int MenuInput_SelectLeftRightShoulder(int *, int, int, int, int); int MenuInput_SelectUpDown(int *, int, int, bool); void Surface_SetResource(void *, int); void InfoMatrixGroups_MarkSeen(void *); void ScrollBar_ScrollUp(Bar *, int); void ScrollBar_ScrollDown(Bar *, int);
@@ -187,7 +187,7 @@ extern "C" void InfoMatrix_UpdateDetail(S *s) {
         int id = 0x13D0005;
         if (h.c == 1) id = 0x13D0006;
         else if (h.c == 2) id = 0x13D0007;
-        Layout_SetPartNamed(l, D_089B6E14, id);
+        Layout_SetPartNamed(l, s_mtx_b01, id);
         InfoMatrix_SetPhase(t, 6);
         break;
     }

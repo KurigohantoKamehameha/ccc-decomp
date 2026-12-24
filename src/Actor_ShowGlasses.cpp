@@ -1,3 +1,3 @@
 #include "game/funcs.h"
-extern "C" char D_089A822C[];
-extern "C" int Actor_ShowGlasses(int p0, int p1){ int r0 = Model_ShowMesh((p0 + 1008), (&D_089A822C), ((p1 != 0) & 0xFF)); return r0; }
+extern "C" char s_glassShape[];
+extern "C" int Actor_ShowGlasses(int p0, int p1){ int r0 = Model_ShowMesh((p0 + 1008), (&s_glassShape), ((p1 != 0) & 0xFF)); return r0; }

@@ -2,17 +2,17 @@
 #include "game/protos.h"
 typedef struct {char pad[0x1C];int *mode;} Task;
 typedef struct {char pad[0x48];Task *task;} State;
-extern char D_089B2B48[1],D_089B2B64[1],D_089B2B84[1];
+extern char s_interface_advice_0000_txb[1],s_interface_advice_adv_all_dat[1],s_interface_advice_0000_mob[1];
 extern void Mob_MoveRootParts(void *,float *),Mob_SetFrame(void *,int),Mob_SetPriority(void *,int);
 void Advice_LoadAssets(State *s)
 {
     float pos[4];
     int mode;
     pos[0]=240.0f;pos[1]=136.0f;pos[2]=0.0f;
-    TexBank_Load(D_089B2B48,0x10A,0);
-    LayoutRes_Load(D_089B2B64,0x46,1);
+    TexBank_Load(s_interface_advice_0000_txb,0x10A,0);
+    LayoutRes_Load(s_interface_advice_adv_all_dat,0x46,1);
     mode=0x1E;
-    ResTable_Add(D_089B2B84,0x1E);
+    ResTable_Add(s_interface_advice_0000_mob,0x1E);
     Mob_MoveRootParts(LayoutRes_Get(0x46,1),pos);
     Mob_SetFrame(LayoutRes_Get(0x46,1),0x10A);
     Mob_SetPriority(LayoutRes_Get(0x46,1),11);

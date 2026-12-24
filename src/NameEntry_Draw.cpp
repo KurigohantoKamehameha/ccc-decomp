@@ -3,7 +3,7 @@
 union Color { int word; unsigned char rgba[4]; };
 extern "C" {
 struct S { char p[0x60]; Layout lay; char popup[0x130]; char field[0xB8]; char seq[0x48]; char f2F0[0x20]; int mode, tab, f318, cur; char q[0x21]; unsigned char f341; };
-extern const char NameEntry_UpdateName_method[1], NameEntry_UpdateNick_method[1], NameEntry_UpdateMessage_method[1], D_089B8364[1], D_089B836C[1], D_089B837C[1], D_089B838C[1];
+extern const char NameEntry_UpdateName_method[1], NameEntry_UpdateNick_method[1], NameEntry_UpdateMessage_method[1], s_tab_add[1], s_select_add00[1], s_select_add01[1], s_tab_font00[1];
 int NameEntry_IsState(void *, const char *);
 void NameEntry_DrawTable(S *, int, void *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
@@ -29,23 +29,23 @@ void NameEntry_Draw(S *s)
         NameEntry_DrawTable(s, s->f341, s->f2F0);
     Color un;
     un.word = 0;
-    Color base = Layout_GetPartColorNamed(&s->lay, D_089B8364);
+    Color base = Layout_GetPartColorNamed(&s->lay, s_tab_add);
     if (s->mode == 0) {
         Color a;
         a.word = -1;
         a.rgba[3] = base.rgba[3];
-        Layout_SetPartColorNamed(&s->lay, D_089B836C, a);
+        Layout_SetPartColorNamed(&s->lay, s_select_add00, a);
         Color b;
         b.word = 0;
-        Layout_SetPartColorNamed(&s->lay, D_089B837C, b);
+        Layout_SetPartColorNamed(&s->lay, s_select_add01, b);
     } else {
         Color b;
         b.word = 0;
-        Layout_SetPartColorNamed(&s->lay, D_089B836C, b);
+        Layout_SetPartColorNamed(&s->lay, s_select_add00, b);
         Color a;
         a.word = -1;
         a.rgba[3] = base.rgba[3];
-        Layout_SetPartColorNamed(&s->lay, D_089B837C, a);
+        Layout_SetPartColorNamed(&s->lay, s_select_add01, a);
     }
     const char *p1 = 0;
     if (s->mode == 0)
@@ -57,7 +57,7 @@ void NameEntry_Draw(S *s)
         Tint(s, part);
     Layout_Draw(&s->lay);
     PopupDialog_Draw(s->popup);
-    int cw = Layout_GetPartColorNamed(&s->lay, D_089B838C).word;
+    int cw = Layout_GetPartColorNamed(&s->lay, s_tab_font00).word;
     ScrollBar_SetAlphaFromColor(s->field, cw);
     ScrollBar_Draw(s->field);
     NameEntry_DrawGender(s);

@@ -4,7 +4,7 @@ extern "C" {
 #include "game/pad.h"
 #include "game/name_request.h"
 struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; NameRequest req; int pad2E8[2]; float f2F0, f2F4; char r[0x18]; int f310; char t[0x14]; int f328, f32C, f330, f334, f338, f33C; unsigned char f340, f341, f342; };
-extern const char NameEntry_UpdateNick_method[1], NameEntry_UpdateMessage_method[1], NameEntry_UpdateGender_method[1], D_089B84D0[1], D_089B8354[1];
+extern const char NameEntry_UpdateNick_method[1], NameEntry_UpdateMessage_method[1], NameEntry_UpdateGender_method[1], s_enter_chara[1], s_select_base_add[1];
 int NameEntry_IsPrevState(void *, const char *); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); bool NameEntry_UpdateCursor(S *); int MenuInput_IsCirclePressed(int); void Layout_SetPartNamed(Layout *, const char *, int); void Layout_ShowPartNamed(Layout *, const char *, int);
 char *NameEntry_GetTableChar(S *, int); void NameEntry_WriteFamilyNameChar(S *, char *); void NameEntry_WriteGivenNameChar(S *, char *); void NameEntry_DeleteFamilyNameChar(S *); void NameEntry_DeleteGivenNameChar(S *); void NameEntry_MoveFamilyNameCursorLeft(S *); void NameEntry_MoveGivenNameCursorLeft(S *); void NameEntry_MoveFamilyNameCursorRight(S *); void NameEntry_MoveGivenNameCursorRight(S *); int NameEntry_UpdateButtons(S *, int, int); char *NameEntry_GetPressedKanji(S *);
 }
@@ -44,9 +44,9 @@ extern "C" void NameEntry_UpdateName(S *s)
             Layout *l = &s->lay;
             Layout_PlayMotion(l, 11, 1, 0);
             NameRequest *r = &s->req;
-            if (r->index == 0) Layout_SetPartNamed(l, D_089B84D0, 0x12D0001);
-            else Layout_SetPartNamed(l, D_089B84D0, 0x12D0002);
-            Layout_ShowPartNamed(l, D_089B8354, 1);
+            if (r->index == 0) Layout_SetPartNamed(l, s_enter_chara, 0x12D0001);
+            else Layout_SetPartNamed(l, s_enter_chara, 0x12D0002);
+            Layout_ShowPartNamed(l, s_select_base_add, 1);
             NameEntry_SetPhase(s->seq, 1);
         }
         break;

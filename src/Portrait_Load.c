@@ -1,6 +1,6 @@
 typedef struct {int f0;void *context;const char *format;} Entry;
 extern Entry *Portrait_FindEx(int),*Portrait_Find(int);
-extern char D_089AFB2C[1]; extern void *memset(void *,int,unsigned int);
+extern char s_fmt_s[1]; extern void *memset(void *,int,unsigned int);
 extern int sprintf(char *,const char *,...);
 extern void Portrait_LoadTexture(void *,char *,void *,unsigned char);
 int Portrait_Load(int id,void *data,int n,unsigned char alternate,unsigned char option)
@@ -13,7 +13,7 @@ int Portrait_Load(int id,void *data,int n,unsigned char alternate,unsigned char 
         void *context;
         memset(path,0,128);
         const char *format=entry->format;
-        if(n<0) {sprintf(path,D_089AFB2C,format); context=entry->context;}
+        if(n<0) {sprintf(path,s_fmt_s,format); context=entry->context;}
         else {sprintf(path,format,n); context=entry->context;}
         Portrait_LoadTexture(context,path,data,option);
         return 1;

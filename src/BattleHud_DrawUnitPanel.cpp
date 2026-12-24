@@ -19,7 +19,7 @@ struct BattleView : Battle {
 struct Osc { float v, w; float Get() const { const Osc *o = this; return o->v; } int Val(int up, float lo, float hi) const; };
 struct S { Layout layout; char p60[0x6E0]; int f740; char p744[0x88]; bool f7CC, f7CD, f7CE, f7CF, f7D0; Osc f7D4, f7DC, f7E4; int f7EC; int Fade(int a) const { if (a == 0xFF) return f7DC.Val(f7CE, 100.0f, 255.0f); return a; } };
 extern "C" {  void BattleHud_DrawUnitName(BattleUnitView *, int, int); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos3(Layout *, int, Vec4 *); Tint Layout_GetPartColorNamed(Layout *, const char *); int Chara_GetHp(Actor *); void BattleHud_DrawNumber4(int, int, int, unsigned int, int, int, int); float Chara_GetHpPercent(Actor *); void BattleHud_DrawPercentBar(int, int, unsigned int, int, int, int, int, unsigned int, float, float); int Chara_GetMp(Actor *); float Chara_GetMpPercent(Actor *); int BattleUnit_Mp(int); bool Battle_CanUnitUseHougu(int); int Layout_SetPartNamed(Layout *, const char *, int); void BattleHud_DrawStatusIcons(S *, int); void BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, int, int); void Flag_Split(unsigned int, int *, int *);
-extern const char D_089B1F9C[12], D_089B1FA8[12], D_089B1D84[12], D_089B1D9C[12], D_089B1FB4[12], D_089B1D90[12], D_089B1FC0[12], D_089B1FCC[12], D_089B1FDC[12], D_089B1FE8[12]; extern float g_HudMpDrain; }
+extern const char s_hp_no_pc[12], s_hp_no_enm[12], s_hp_gage_pc[12], s_hp_gage_enm[12], s_mp_no_pc[12], s_mp_gage_pc[12], s_extra_00[12], s_houg_icon_00[12], s_extra_01[12], s_houg_icon_01[12]; extern float g_HudMpDrain; }
 inline bool Get(const Flags *f, int q, int r) { return (f->w[q] & (1 << r)) != 0; }
 inline bool K1(const BattleUnitView *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&((Flags *)u->effects)[n], q, r); }
 inline int BattleUnitView::Cnt(int k) const { int n = 0; for (int i = 0; i < 7; i++) if (K1(this, i, k)) n++; return n; }
@@ -37,8 +37,8 @@ extern "C" void BattleHud_DrawUnitPanel(S *s, int side) {
     Tint c;
     pos.x = 0.0f; pos.y = 0.0f; pos.z = 0.0f;
     c.v = 0;
-    if (side == 0) Part(&s->layout, D_089B1F9C, &pos, &c);
-    else if (side == 1) Part(&s->layout, D_089B1FA8, &pos, &c);
+    if (side == 0) Part(&s->layout, s_hp_no_pc, &pos, &c);
+    else if (side == 1) Part(&s->layout, s_hp_no_enm, &pos, &c);
     int val = 0;
     int x = (int)pos.x;
     int y = (int)pos.y;
@@ -48,8 +48,8 @@ extern "C" void BattleHud_DrawUnitPanel(S *s, int side) {
     BattleHud_DrawNumber4(val, x, y, col, z, 0x1340016, 12);
     pos.x = pos.y = pos.z = 0.0f;
     c.v = 0;
-    if (side == 0) Part(&s->layout, D_089B1D84, &pos, &c);
-    else if (side == 1) Part(&s->layout, D_089B1D9C, &pos, &c);
+    if (side == 0) Part(&s->layout, s_hp_gage_pc, &pos, &c);
+    else if (side == 1) Part(&s->layout, s_hp_gage_enm, &pos, &c);
     int alpha; unsigned int white; float fx = pos.x; float fy = pos.y; alpha = c.a; white = (alpha << 24) | 0xFFFFFF; x = (int)fx; y = (int)fy;
     float pct = act ? Chara_GetHpPercent(act) : 0.0f;
     if ((*(Hid *)b->f3FC).At(side) || (side == 1 && (b->flags & 0x400))) pct = 100.0f;
@@ -69,26 +69,26 @@ extern "C" void BattleHud_DrawUnitPanel(S *s, int side) {
     BattleHud_DrawPercentBar(x, y, white, tex, side == 1, side == 1, z, glow, pct, sub);
     if (side == 0) {
 int hp; int m; if (act) { hp = Chara_GetMp(act); m = Chara_GetMpPercent(act); } else { hp = 0; m = 0; } int md = s->f740; float mp = m; if (md != 3) hp = BattleUnit_Mp(0); else g_HudMpDrain = 0.0f;
-        Part(&s->layout, D_089B1FB4, &pos, &c);
+        Part(&s->layout, s_mp_no_pc, &pos, &c);
 x = (int)pos.x; y = (int)pos.y; float gz = g_HudMpDrain; if (gz != 0.0f && b->At(0).f50 > 0) BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12); else BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12);
-        Part(&s->layout, D_089B1D90, &pos, &c);
+        Part(&s->layout, s_mp_gage_pc, &pos, &c);
 x = (int)pos.x; y = (int)pos.y; float gm = g_HudMpDrain; alpha = c.a; if (gm != 0.0f) BattleHud_DrawPercentBar(x, y, Rgb(alpha, 0xFFFFFF), 0x1F40027, side == 1, side == 1, z, Rgb(s->f7D4.Val(s->f7CC, 128.0f, 255.0f) & 0xFF, 0xFF), mp, gm); else BattleHud_DrawPercentBar(x, y, Rgb(alpha, 0xFFFFFF), 0x1F40027, side == 1, side == 1, z, 0, mp, 0.0f);
     }
     if (Battle_CanUnitUseHougu(side)) {
         if (side == 0) {
-            Layout_SetPartNamed(&s->layout, D_089B1FC0, 0x1F40023);
-            Layout_SetPartNamed(&s->layout, D_089B1FCC, 0x1F40033);
+            Layout_SetPartNamed(&s->layout, s_extra_00, 0x1F40023);
+            Layout_SetPartNamed(&s->layout, s_houg_icon_00, 0x1F40033);
         } else if (side == 1) {
-            Layout_SetPartNamed(&s->layout, D_089B1FDC, 0x1F40023);
-            Layout_SetPartNamed(&s->layout, D_089B1FE8, 0x1F40033);
+            Layout_SetPartNamed(&s->layout, s_extra_01, 0x1F40023);
+            Layout_SetPartNamed(&s->layout, s_houg_icon_01, 0x1F40033);
         }
     } else {
         if (side == 0) {
-            Layout_SetPartNamed(&s->layout, D_089B1FC0, -1);
-            Layout_SetPartNamed(&s->layout, D_089B1FCC, -1);
+            Layout_SetPartNamed(&s->layout, s_extra_00, -1);
+            Layout_SetPartNamed(&s->layout, s_houg_icon_00, -1);
         } else if (side == 1) {
-            Layout_SetPartNamed(&s->layout, D_089B1FDC, -1);
-            Layout_SetPartNamed(&s->layout, D_089B1FE8, -1);
+            Layout_SetPartNamed(&s->layout, s_extra_01, -1);
+            Layout_SetPartNamed(&s->layout, s_houg_icon_01, -1);
         }
     }
     BattleHud_DrawStatusIcons(s, side);

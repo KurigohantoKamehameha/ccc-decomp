@@ -6,7 +6,7 @@ struct S { char p[0x50]; Layout lay; Layout ind; char f110[0x3C]; char seq[0x10]
 extern "C" {
 extern const char *D_08A2933C, *g_MenuCursorPart;
 extern const Named D_089B90B8[4], D_089B90D8[3];
-extern const char D_089B8F38[1], D_089B8EE8[1], SaveMenu_Update_method[1];
+extern const char s_stm_cgr_00_00[1], s_stm_cgr_01_00[1], SaveMenu_Update_method[1];
 void SaveMenu_Start(void);
 void Layout_Setup(Layout *, int, int, int, int, int);
 void Layout_SetFlags(Layout *, const char *);
@@ -56,10 +56,10 @@ void SaveMenu_UpdateOpen(S *s)
         }
         if (!SaveMenu_CanSaveHere(s)) {
             Color c(0xFF969696);
-            int part = Layout_FindPart(&s->lay, D_089B8F38);
+            int part = Layout_FindPart(&s->lay, s_stm_cgr_00_00);
             int v = c.V();
             Layout_OverridePartRgb(&s->lay, part, v);
-            Layout_OverridePartRgb(&s->lay, Layout_FindPart(&s->lay, D_089B8EE8), v);
+            Layout_OverridePartRgb(&s->lay, Layout_FindPart(&s->lay, s_stm_cgr_01_00), v);
         }
         Layout_PlayMotion(&s->lay, 0, 1, 0);
         MenuIndicator_Init(&s->ind);

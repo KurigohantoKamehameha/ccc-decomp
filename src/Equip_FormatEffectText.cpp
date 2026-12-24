@@ -3,7 +3,7 @@ struct Item { char p[0x34]; int cha; char q[0xC]; int number; };
 extern char g_EquipEffectText[0x100];
 extern char g_EquipEffectDigits[8];
 extern char g_EquipEffectWideDigits[8];
-extern const char D_089BB8FC[1], D_089BB904[1], D_089BB90C[1];
+extern const char s_fmt_02d_4[1], s_fmt_03d[1], D_089BB90C[1];
 extern short *g_FullWidthDigits;
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
@@ -19,7 +19,7 @@ void Equip_FormatEffectText(Item *it, char **number, const char **a, const char 
         memset(g_EquipEffectDigits, 0, 8);
         memset(g_EquipEffectWideDigits, 0, 8);
         if (Number_CountDigits(n) == 2) {
-            sprintf(g_EquipEffectDigits, D_089BB8FC, n);
+            sprintf(g_EquipEffectDigits, s_fmt_02d_4, n);
             g_EquipEffectDigits[0] -= '0';
             g_EquipEffectDigits[1] -= '0';
             const short *d0 = &g_FullWidthDigits[g_EquipEffectDigits[0]];
@@ -27,7 +27,7 @@ void Equip_FormatEffectText(Item *it, char **number, const char **a, const char 
             func_0898CFF8(g_EquipEffectWideDigits, d0, 2);
             func_0898CFF8(g_EquipEffectWideDigits + 2, d1, 2);
         } else {
-            sprintf(g_EquipEffectDigits, D_089BB904, n);
+            sprintf(g_EquipEffectDigits, s_fmt_03d, n);
             g_EquipEffectDigits[0] -= '0';
             g_EquipEffectDigits[1] -= '0';
             g_EquipEffectDigits[2] -= '0';

@@ -4,7 +4,7 @@ struct Save { char p0[8]; int f8; char pC[0x18]; int f24; char p28[0x40]; int f6
 struct State { char p0[0x1C]; int f1C; char p20[8]; int f28; };
 struct Fld { char p0[0x74]; int f74; };
 extern "C" {
-extern Save g_Save; extern State g_GameState; extern const char D_089AF430[1], D_089AF438[1];
+extern Save g_Save; extern State g_GameState; extern const char s_hunt_e[1], s_mll[1];
 float Chara_GetHpPercent(Actor *); float Chara_GetMpPercent(Actor *); Actor *Actor_GetPartnerOrLeader(Actor *); int ActorMgr_CountEnemies(void); int FieldObj_CountByFlags(int, int);
 int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *BgField_GetNavigation(void); int NavGrid_GetDistance(void *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *Actor_FindNearestByLevel(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
@@ -137,7 +137,7 @@ extern "C" int Actor_CheckAiCondition(Actor *s, int op, int v)
     case 0x5A: if (g_Save.f8 == v) return 1; break;
     case 0x5B: if (!s->f3D0) return 1; break;
     case 0x5C: if (!s->f3D4) return 1; break;
-    case 0x5D: { float d; if (!Actor_FindNearestByLevel(s, &d, -1, D_089AF430)) break; if (d <= v) return 1; break; }
+    case 0x5D: { float d; if (!Actor_FindNearestByLevel(s, &d, -1, s_hunt_e)) break; if (d <= v) return 1; break; }
     case 0x5E: {
         switch (g_Save.f24) {
         case 17: if (Flag_Get(0x8B5)) return v; break;
@@ -160,7 +160,7 @@ extern "C" int Actor_CheckAiCondition(Actor *s, int op, int v)
     case 0x6A: if (!Flag_Get(v)) return 1; break;
     case 0x6B: if (Var_Get(0) >= v) return 1; break;
     case 0x6C: if (Var_Get(0) <= v) return 1; break;
-    case 0x6D: { Actor *t = Actor_FindByName(D_089AF438);
+    case 0x6D: { Actor *t = Actor_FindByName(s_mll);
         if (!t) break; if ((t->stateFlags & 0x4000) || (t->flags & 0x20)) break;
         int c = NavGrid_GetDistance(BgField_GetNavigation(), &t->position, &s->position);
         if (c == -1 || c < 4) {

@@ -6,7 +6,7 @@ extern "C" {
 void Layout_PlayMotion(Layout *, int, int, int);
 extern int g_LayoutHidden;
 void Layout_SetFlags(Layout *, int);
-extern const char D_089B6E1C[1];
+extern const char s_main_bg[1];
 void Layout_SetPartNamed(Layout *, const char *, int);
 void InfoMatrix_GetCharaTexture(S *, int, int *);
 void InfoMatrixEx_SetCharacterImage(S *, int);
@@ -21,7 +21,7 @@ extern "C" void InfoMatrix_PlayPanelMotion(S *s, int step)
         Play(&s->l110, 0);
         Layout_SetFlags(&s->lB0, g_LayoutHidden);
         Layout_SetFlags(&s->l50, g_LayoutHidden);
-        Layout_SetPartNamed(&s->l110, D_089B6E1C, 0x134000B);
+        Layout_SetPartNamed(&s->l110, s_main_bg, 0x134000B);
         Sub *b = &s->sub; int img = -1;
         InfoMatrix_GetCharaTexture(s, b->f0, &img);
         InfoMatrixEx_SetCharacterImage(s, img);
@@ -32,7 +32,7 @@ extern "C" void InfoMatrix_PlayPanelMotion(S *s, int step)
     case 1: {
         Play(&s->l110, 3);
         Play(&s->lB0, 1);
-        Layout_SetPartNamed(&s->l110, D_089B6E1C, 0x134000B);
+        Layout_SetPartNamed(&s->l110, s_main_bg, 0x134000B);
         int img = -1;
         InfoMatrix_GetCharaTexture(s, 0, &img);
         InfoMatrixEx_SetCharacterImage(s, img);

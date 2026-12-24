@@ -35,17 +35,17 @@ extern const StateHandler DeadEnd_UpdateMain_method;
 extern const StateHandler DeadEnd_Unload_method;
 extern void DeadEnd_SetState(Sequence *, const StateHandler *, unsigned char);
 extern void DeadEnd_SetPhase(Sequence *, int);
-extern const char D_089B4CF0[1];
-extern const char D_089B4D10[1];
-extern const char D_089B4D30[1];
-extern const char D_089B4D50[1];
-extern const char D_089B4D6C[1];
+extern const char s_interface_deadend_deadend_txb[1];
+extern const char s_interface_deadend_badend_txb[1];
+extern const char s_interface_deadend_neverend_txb[1];
+extern const char s_interface_deadend_fin_txb[1];
+extern const char s_interface_deadend_continued_txb[1];
 
 void DeadEnd_LoadAssets(Menu *menu)
 {
     switch (menu->sequence.step) {
     case 0: {
-        const char *paths[5] = { D_089B4CF0, D_089B4D10, D_089B4D30, D_089B4D50, D_089B4D6C };
+        const char *paths[5] = { s_interface_deadend_deadend_txb, s_interface_deadend_badend_txb, s_interface_deadend_neverend_txb, s_interface_deadend_fin_txb, s_interface_deadend_continued_txb };
         int reason = menu->reason;
         if (reason < 0) {
             reason = 0;

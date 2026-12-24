@@ -6,7 +6,7 @@ union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; Color color; char q[0x10]; int f34; char r[0xC]; virtual ~Surf(); virtual void Draw(); };
 struct S { char p[0x50]; char lay[0x60], layB[0x60]; Surf s110[10], s430[10], s750[2]; char ind[0x60]; char f850[0xC]; char f85C[0x18]; int f874, f878, f87C, f880; char q[0xC]; int f890, f894, f898[2]; };
 extern const float g_SmallDigitWidth, D_089B85DC; extern float g_DefaultTextSize; extern int g_SurfaceHidden, g_OptionDigitImages[1];
-extern const char OptionMenu_UpdateOpen_method[1], OptionMenu_UpdateMain_method[1], OptionMenu_UpdateClose_method[1], D_089B88CC[1], D_089B88D4[1];
+extern const char OptionMenu_UpdateOpen_method[1], OptionMenu_UpdateMain_method[1], OptionMenu_UpdateClose_method[1], s_font_00_5[1], s_opt_help_00[1];
 extern const char *g_OptionMenuOptCsr01Part, *g_OptionMenuOptCsr02Part, *g_OptionMenuSharNo0101Part, *g_OptionMenuSharNo0100Part, *g_OptionMenuSharNo0103Part, *g_OptionMenuSharNo0102Part, *g_OptionMenuOptCgr00Part, *g_OptionMenuOptStg00Part, *g_OptionMenuOptCgr01Part, *g_OptionMenuOptStg03Part, *g_OptionMenuOptCgr02Part, *g_OptionMenuOptStg01Part, *g_OptionMenuOptCgr03Part, *g_OptionMenuOptStg02Part, *g_OptionMenuOptCgr04Part, *g_OptionMenuOptStg05Part, *g_OptionMenuOptCgr05Part, *g_OptionMenuOptStg06Part, *g_OptionMenuOptCgr07Part, *g_OptionMenuOptStg07Part, *g_OptionMenuOptCgr06Part;
 int OptionMenu_IsState(void *, const char *); int Number_CountDigits(int); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColorNamed(void *, const char *, Color); V func_089986A8(const V *, const V *); V func_08998730(const V *, float); void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int); const char *Chunk_Find(void *, int); void Layout_DrawWrappedText(void *, V *, V *, const char *, int, int, int, int, int, int, int); void Layout_ShowPartNamed(void *, const char *, int); void Layout_Draw(void *); void MenuIndicator_Draw(void *);
 }
@@ -98,12 +98,12 @@ extern "C" void OptionMenu_Draw(S *s)
         V pt(0.0f, 0.0f);
         V sz(g_DefaultTextSize, g_DefaultTextSize);
         const char *text = Chunk_Find(s->f850, s->f890);
-        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_089B88CC), &pt);
+        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, s_font_00_5), &pt);
         pt.x -= 8.0f;
         Layout_DrawWrappedText(s->lay, &pt, &sz, text, a, b, s->f894, 0x50, -1, 0, 3);
         int &fr = s->f894;
         fr++;
-        const char *nm = D_089B88D4;
+        const char *nm = s_opt_help_00;
         if (s->f890 == 7) Layout_ShowPartNamed(s->lay, nm, 0);
         else Layout_ShowPartNamed(s->lay, nm, 1);
         }

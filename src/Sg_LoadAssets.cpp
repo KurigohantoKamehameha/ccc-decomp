@@ -39,16 +39,16 @@ extern const StateHandler Sg_Unload_method;
 extern const StateHandler Sg_UpdateOpen_method;
 extern void Sg_SetState(AssetSequence *, const StateHandler *, unsigned char);
 extern void Sg_SetPhase(AssetSequence *, int);
-extern const char D_089B9C04[1];
-extern const char D_089B9C20[1];
-extern const char D_089B9C3C[1];
-extern const char D_089B9C58[1];
-extern const char D_089B9C74[1];
-extern const char D_089B9C90[1];
-extern const char D_089B9CAC[1];
-extern const char D_089B9CC8[1];
-extern const char D_089B9CE0[1];
-extern const char D_089B9D00[1];
+extern const char s_interface_sg_sgselect_dat[1];
+extern const char s_interface_sg_sg_prof_dat[1];
+extern const char s_interface_sg_sg_details_dat[1];
+extern const char s_interface_sg_sg_cursol_dat[1];
+extern const char s_interface_sg_sgselect_mob[1];
+extern const char s_interface_sg_sg_prof_mob[1];
+extern const char s_interface_sg_sg_details_mob[1];
+extern const char s_interface_sg_sg_mot_mob_2[1];
+extern const char s_interface_sg_sgselect_tex_txb[1];
+extern const char s_interface_sg_0000_bin[1];
 
 void Sg_LoadAssets(Menu *menu)
 {
@@ -67,15 +67,15 @@ void Sg_LoadAssets(Menu *menu)
         for (unsigned int index = 0; index < 5; ++index) {
             g_SgFiles.images[index] = 0;
         }
-        if (!LayoutRes_Load((void *)(D_089B9C04), 0x429, (void *)(1)) ||
-            !LayoutRes_Load((void *)(D_089B9C20), 0x42A, (void *)(1)) ||
-            !LayoutRes_Load((void *)(D_089B9C3C), 0x42B, (void *)(1)) ||
-            !LayoutRes_Load((void *)(D_089B9C58), 0x42D, (void *)(1)) ||
-            !ResTable_Add(D_089B9C74, 0x429) ||
-            !ResTable_Add(D_089B9C90, 0x42A) ||
-            !ResTable_Add(D_089B9CAC, 0x42B) ||
-            !ResTable_Add(D_089B9CC8, 0x42D) ||
-            !TexBank_Load((void *)(D_089B9CE0), 0x258, 0)) {
+        if (!LayoutRes_Load((void *)(s_interface_sg_sgselect_dat), 0x429, (void *)(1)) ||
+            !LayoutRes_Load((void *)(s_interface_sg_sg_prof_dat), 0x42A, (void *)(1)) ||
+            !LayoutRes_Load((void *)(s_interface_sg_sg_details_dat), 0x42B, (void *)(1)) ||
+            !LayoutRes_Load((void *)(s_interface_sg_sg_cursol_dat), 0x42D, (void *)(1)) ||
+            !ResTable_Add(s_interface_sg_sgselect_mob, 0x429) ||
+            !ResTable_Add(s_interface_sg_sg_prof_mob, 0x42A) ||
+            !ResTable_Add(s_interface_sg_sg_details_mob, 0x42B) ||
+            !ResTable_Add(s_interface_sg_sg_mot_mob_2, 0x42D) ||
+            !TexBank_Load((void *)(s_interface_sg_sgselect_tex_txb), 0x258, 0)) {
             Sg_SetState(&menu->sequence, &Sg_Unload_method, 0);
             break;
         }
@@ -90,7 +90,7 @@ void Sg_LoadAssets(Menu *menu)
     }
     case 1: {
         g_SgFiles.records.size = 0;
-        g_SgFiles.records.data = File_Load((void *)(D_089B9D00), 0, (int)(&g_SgFiles.records.size), -1, 0, 0);
+        g_SgFiles.records.data = File_Load((void *)(s_interface_sg_0000_bin), 0, (int)(&g_SgFiles.records.size), -1, 0, 0);
         AssetSequence *sequence = &menu->sequence;
         const unsigned char *file = static_cast<const unsigned char *>(g_SgFiles.records.data);
         if (!file || !g_SgFiles.records.size) {

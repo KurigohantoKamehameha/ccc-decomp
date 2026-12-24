@@ -1,6 +1,6 @@
 #include "game/save.h"
 
-extern const char D_089BA0D4[1];
+extern const char s_zin_2[1];
 extern const char *Chara_GetSlot(int chapter);
 
 const char *SgEntry_GetCharaCode(int selection)
@@ -10,7 +10,7 @@ const char *SgEntry_GetCharaCode(int selection)
     case 0: chapter = 2; break;
     case 1: chapter = 3; break;
     case 2: chapter = 0x22; break;
-    case 3: return D_089BA0D4;
+    case 3: return s_zin_2;
     case 4: chapter = 0x24; break;
     case 5: chapter = 0x23; break;
     case 6:

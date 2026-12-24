@@ -29,7 +29,7 @@ struct Panel {
 };
 
 extern "C" const char *g_PopupDialogSharCsr00Part;
-extern "C" const char D_089B4E20[1];
+extern "C" const char s_shar_32x32_02_2[1];
 extern "C" void Layout_SetPartOffsetNamed(Layout *, const char *, Point *);
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_SetPriority(Layout *, int);
@@ -47,7 +47,7 @@ extern "C" void PopupDialog_PositionIcons(Panel *panel)
         Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, (int)(g_PopupDialogSharCsr00Part)), &pos);
         Point shift(0.0f, 0.0f);
         if (panel->shifted == 1) shift.y = 20.0f;
-        Layout_SetPartOffsetNamed(&panel->layout, D_089B4E20, &shift);
+        Layout_SetPartOffsetNamed(&panel->layout, s_shar_32x32_02_2, &shift);
         GetPartColor(&panel->layout, g_PopupDialogSharCsr00Part);
         Layout_SetPriority(&panel->icons, 14);
         Layout_SetLayer(&panel->icons, panel->value);

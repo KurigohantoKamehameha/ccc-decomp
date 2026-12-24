@@ -26,9 +26,9 @@ typedef struct {
 
 extern AssetBuffer g_ProgressText;
 extern void Layout_SetLayer(Layout *, int);
-extern const char D_089B89E8[1];
-extern const char D_089B8A08[1];
-extern const char D_089B8A28[1];
+extern const char s_interface_progress_pro_all_dat[1];
+extern const char s_interface_progress_pgst_mot_mob[1];
+extern const char s_interface_progress_0000_txb[1];
 extern const StateHandler Progress_Unload_method;
 extern const StateHandler Progress_UpdateMain_method;
 extern void Progress_SetState(AssetSequence *, const StateHandler *, unsigned char);
@@ -40,13 +40,13 @@ void Progress_LoadAssets(Menu *menu)
     case 0: {
         g_ProgressText.data = 0;
         g_ProgressText.size = 0;
-        if (!LayoutRes_Load(D_089B89E8, 0x443, 1)) {
+        if (!LayoutRes_Load(s_interface_progress_pro_all_dat, 0x443, 1)) {
             Progress_SetState(&menu->sequence, &Progress_Unload_method, 0);
         }
-        if (!ResTable_Add(D_089B8A08, 0x443)) {
+        if (!ResTable_Add(s_interface_progress_pgst_mot_mob, 0x443)) {
             Progress_SetState(&menu->sequence, &Progress_Unload_method, 0);
         }
-        if (!TexBank_Load(D_089B8A28, 0x192, 0)) {
+        if (!TexBank_Load(s_interface_progress_0000_txb, 0x192, 0)) {
             Progress_SetState(&menu->sequence, &Progress_Unload_method, 0);
         }
         Progress_SetPhase(&menu->sequence, 1);

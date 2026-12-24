@@ -6,7 +6,7 @@ extern "C" void func_0884E748(Side *, int);
 struct Side { int w[67]; Side() { BattleSide_Ctor(this); } ~Side() { func_0884E748(this, 2); } };
 
 extern "C" {
-extern const char D_089B1928[1], D_089B1934[1], D_089B1958[1], D_089B1964[1], D_089B17A4[1], D_089B17BC[1], D_089B17B0[1], D_089B1940[1], D_089B194C[1], D_089B1798[1];
+extern const char s_chain_pc[1], s_chain_no_pc[1], s_chain_enm[1], s_chain_no_enm[1], s_log_enm_bg[1], s_cmd_enm_00[1], s_cmd_pc_00[1], s_cmd_pc_01[1], s_cmd_enm_01[1], s_log_pc_bg[1];
 extern int g_LayoutHidden;
 void Layout_ClearFlags(Layout *, int);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
@@ -25,33 +25,33 @@ extern "C" void BattleHud_SetLog(BattleHud *s, int who, bool hide)
     int ta = -1, tb = -1;
     if (hide) {
         if (who == 0) {
-            Layout_ShowPartNamed(&s->l480, D_089B17A4, false);
-            Layout_ShowPartNamed(&s->l480, D_089B17BC, false);
-            Layout_ShowPartNamed(&s->l480, D_089B1928, false);
-            Layout_ShowPartNamed(&s->l480, D_089B1934, false);
-            Layout_SetPartNamed(&s->l480, D_089B17B0, 0x1F400C6);
-            Layout_SetPartNamed(&s->l480, D_089B17BC, -1);
-            Layout_SetPartNamed(&s->l480, D_089B1940, 0x1F40098);
-            Layout_SetPartNamed(&s->l480, D_089B194C, -1);
+            Layout_ShowPartNamed(&s->l480, s_log_enm_bg, false);
+            Layout_ShowPartNamed(&s->l480, s_cmd_enm_00, false);
+            Layout_ShowPartNamed(&s->l480, s_chain_pc, false);
+            Layout_ShowPartNamed(&s->l480, s_chain_no_pc, false);
+            Layout_SetPartNamed(&s->l480, s_cmd_pc_00, 0x1F400C6);
+            Layout_SetPartNamed(&s->l480, s_cmd_enm_00, -1);
+            Layout_SetPartNamed(&s->l480, s_cmd_pc_01, 0x1F40098);
+            Layout_SetPartNamed(&s->l480, s_cmd_enm_01, -1);
         } else if (who == 1) {
-            Layout_ShowPartNamed(&s->l480, D_089B1798, false);
-            Layout_ShowPartNamed(&s->l480, D_089B17B0, false);
-            Layout_ShowPartNamed(&s->l480, D_089B1958, false);
-            Layout_ShowPartNamed(&s->l480, D_089B1964, false);
-            Layout_SetPartNamed(&s->l480, D_089B17B0, -1);
-            Layout_SetPartNamed(&s->l480, D_089B17BC, 0x1F400C7);
-            Layout_SetPartNamed(&s->l480, D_089B1940, -1);
-            Layout_SetPartNamed(&s->l480, D_089B194C, 0x1F40098);
+            Layout_ShowPartNamed(&s->l480, s_log_pc_bg, false);
+            Layout_ShowPartNamed(&s->l480, s_cmd_pc_00, false);
+            Layout_ShowPartNamed(&s->l480, s_chain_enm, false);
+            Layout_ShowPartNamed(&s->l480, s_chain_no_enm, false);
+            Layout_SetPartNamed(&s->l480, s_cmd_pc_00, -1);
+            Layout_SetPartNamed(&s->l480, s_cmd_enm_00, 0x1F400C7);
+            Layout_SetPartNamed(&s->l480, s_cmd_pc_01, -1);
+            Layout_SetPartNamed(&s->l480, s_cmd_enm_01, 0x1F40098);
         }
-        Layout_ShowPartNamed(&s->l480, D_089B1928, false);
-        Layout_ShowPartNamed(&s->l480, D_089B1934, false);
-        Layout_ShowPartNamed(&s->l480, D_089B1934, false);
-        Layout_ShowPartNamed(&s->l480, D_089B1958, false);
-        Layout_ShowPartNamed(&s->l480, D_089B1964, false);
-        Layout_ShowPartNamed(&s->l480, D_089B1964, false);
+        Layout_ShowPartNamed(&s->l480, s_chain_pc, false);
+        Layout_ShowPartNamed(&s->l480, s_chain_no_pc, false);
+        Layout_ShowPartNamed(&s->l480, s_chain_no_pc, false);
+        Layout_ShowPartNamed(&s->l480, s_chain_enm, false);
+        Layout_ShowPartNamed(&s->l480, s_chain_no_enm, false);
+        Layout_ShowPartNamed(&s->l480, s_chain_no_enm, false);
     } else {
-        Layout_SetPartNamed(&s->l480, D_089B17B0, 0x1F400C6);
-        Layout_SetPartNamed(&s->l480, D_089B17BC, 0x1F400C7);
+        Layout_SetPartNamed(&s->l480, s_cmd_pc_00, 0x1F400C6);
+        Layout_SetPartNamed(&s->l480, s_cmd_enm_00, 0x1F400C7);
         int turn = Battle_GetActionIdx();
         Side a = Battle_GetSide(0);
         int id = a.w[turn];
@@ -65,7 +65,7 @@ extern "C" void BattleHud_SetLog(BattleHud *s, int who, bool hide)
             ta = 0x1F400A5;
         else if (BattleCmd_IsHougu(id))
             ta = 0x1F40097;
-        Layout_SetPartNamed(&s->l480, D_089B1940, ta);
+        Layout_SetPartNamed(&s->l480, s_cmd_pc_01, ta);
         Side b = Battle_GetSide(1);
         int id2 = b.w[turn];
         if (BattleCmd_IsAttack(id2))
@@ -78,17 +78,17 @@ extern "C" void BattleHud_SetLog(BattleHud *s, int who, bool hide)
             tb = 0x1F400A5;
         else if (BattleCmd_IsHougu(id2))
             tb = 0x1F40097;
-        Layout_SetPartNamed(&s->l480, D_089B194C, tb);
+        Layout_SetPartNamed(&s->l480, s_cmd_enm_01, tb);
         if (who == 0) {
-            Layout_ShowPartNamed(&s->l480, D_089B1928, true);
-            Layout_ShowPartNamed(&s->l480, D_089B1934, true);
-            Layout_ShowPartNamed(&s->l480, D_089B1958, false);
-            Layout_ShowPartNamed(&s->l480, D_089B1964, false);
+            Layout_ShowPartNamed(&s->l480, s_chain_pc, true);
+            Layout_ShowPartNamed(&s->l480, s_chain_no_pc, true);
+            Layout_ShowPartNamed(&s->l480, s_chain_enm, false);
+            Layout_ShowPartNamed(&s->l480, s_chain_no_enm, false);
         } else if (who == 1) {
-            Layout_ShowPartNamed(&s->l480, D_089B1958, true);
-            Layout_ShowPartNamed(&s->l480, D_089B1964, true);
-            Layout_ShowPartNamed(&s->l480, D_089B1928, false);
-            Layout_ShowPartNamed(&s->l480, D_089B1934, false);
+            Layout_ShowPartNamed(&s->l480, s_chain_enm, true);
+            Layout_ShowPartNamed(&s->l480, s_chain_no_enm, true);
+            Layout_ShowPartNamed(&s->l480, s_chain_pc, false);
+            Layout_ShowPartNamed(&s->l480, s_chain_no_pc, false);
         }
     }
 }

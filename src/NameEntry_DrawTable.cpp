@@ -4,7 +4,7 @@ extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
 struct S { char p[0x60]; Layout lay; char padC0[0x1E4]; void *f2A4; char q[0x68]; int f310, f314; char r[0x24]; int f33C; };
-extern const char D_089B838C[1], D_089B84E4[1]; extern int g_NameEntryTableReady0, g_NameEntryTableReady1, g_NameEntryTableReady2; extern V g_NameEntryTablePos0, g_NameEntryTablePos1, g_NameEntryTablePos2;
+extern const char s_tab_font00[1], s_font_00_4[1]; extern int g_NameEntryTableReady0, g_NameEntryTableReady1, g_NameEntryTableReady2; extern V g_NameEntryTablePos0, g_NameEntryTablePos1, g_NameEntryTablePos2;
 int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColor(Layout *, int); const char *StringList_Find(void *, int); void Layout_DrawText(Layout *, V *, V *, const char *, Color, int, int); void func_089986A8(V *, const V *, const V *);
 }
 inline V Add(const V &a, const V &b) { V t; func_089986A8(&t, &a, &b); return t; }
@@ -13,7 +13,7 @@ inline void SetRgb(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g
 inline void AddP(V *d, const V *b) { *d = Add(*d, *b); }
 extern "C" void NameEntry_DrawTable(S *s, bool a, void *b)
 {
-    Color c = Layout_GetPartColor(&s->lay, Layout_FindPart(&s->lay, D_089B838C));
+    Color c = Layout_GetPartColor(&s->lay, Layout_FindPart(&s->lay, s_tab_font00));
     unsigned char alpha = c.rgba[3];
     if (!s->f2A4)
         return;
@@ -36,7 +36,7 @@ extern "C" void NameEntry_DrawTable(S *s, bool a, void *b)
         g_NameEntryTablePos2.y = 19.0f;
     }
     V p(0.0f, 0.0f);
-    Layout_GetPartPos(&s->lay, Layout_FindPart(&s->lay, D_089B84E4), &p);
+    Layout_GetPartPos(&s->lay, Layout_FindPart(&s->lay, s_font_00_4), &p);
     p.y += g_NameEntryTablePos2.y * 0.5f - 1.0f;
     V q(p.x, p.y);
     int mode = s->f33C;

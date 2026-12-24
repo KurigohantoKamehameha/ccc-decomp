@@ -6,7 +6,7 @@ extern "C" void BattleSide_Ctor(Side *);
 extern "C" void func_0884E748(Side *, int);
 struct Side { int w[67]; Side() { BattleSide_Ctor(this); } ~Side() { func_0884E748(this, 2); } };
 extern "C" {
-extern const char D_089B1798[1], D_089B17A4[1], D_089B17B0[1], D_089B1940[1], D_089B17BC[1], D_089B194C[1], D_089B1934[1], D_089B1964[1];
+extern const char s_log_pc_bg[1], s_log_enm_bg[1], s_cmd_pc_00[1], s_cmd_pc_01[1], s_cmd_enm_00[1], s_cmd_enm_01[1], s_chain_no_pc[1], s_chain_no_enm[1];
 extern int g_LayoutHidden;
 void BattleHud_HideLogParts(BattleHud *);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
@@ -26,20 +26,20 @@ extern "C" void BattleHud_UpdateLog(BattleHud *s)
         s->f890 = Clamp(s->f890, 0, 4);
     }
     BattleHud_HideLogParts(s);
-    Layout_ShowPartNamed(&s->l480, D_089B1798, true);
-    Layout_ShowPartNamed(&s->l480, D_089B17A4, true);
-    Layout_ShowPartNamed(&s->l480, D_089B17B0, true);
-    Layout_ShowPartNamed(&s->l480, D_089B1940, true);
-    Layout_ShowPartNamed(&s->l480, D_089B17BC, true);
-    Layout_ShowPartNamed(&s->l480, D_089B194C, true);
+    Layout_ShowPartNamed(&s->l480, s_log_pc_bg, true);
+    Layout_ShowPartNamed(&s->l480, s_log_enm_bg, true);
+    Layout_ShowPartNamed(&s->l480, s_cmd_pc_00, true);
+    Layout_ShowPartNamed(&s->l480, s_cmd_pc_01, true);
+    Layout_ShowPartNamed(&s->l480, s_cmd_enm_00, true);
+    Layout_ShowPartNamed(&s->l480, s_cmd_enm_01, true);
     for (int i = 0; i < 2; i++) {
         if (s->f898[i].d != -1) {
             Layout_ClearFlags(&s->l480, g_LayoutHidden);
             int id = s->f898[i].a + 0x1F4005C;
             if (i == 0)
-                Layout_SetPartNamed(&s->l480, D_089B1934, id);
+                Layout_SetPartNamed(&s->l480, s_chain_no_pc, id);
             else if (i == 1)
-                Layout_SetPartNamed(&s->l480, D_089B1964, id);
+                Layout_SetPartNamed(&s->l480, s_chain_no_enm, id);
             Battle_GetActionIdx();
             Side a = Battle_GetSide(0);
             Side b = Battle_GetSide(1);

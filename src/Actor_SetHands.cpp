@@ -2,21 +2,21 @@
 #include "game/actor.h"
 extern "C" {
 
-extern const char D_089A80A8[1];
-extern const char D_089A80B8[1];
-extern const char D_089A80C8[1];
-extern const char D_089A80D8[1];
-extern const char D_089A80E8[1];
-extern const char D_089A80F8[1];
-extern const char D_089A8108[1];
-extern const char D_089A8118[1];
+extern const char s_L_hand_pShape[1];
+extern const char s_R_hand_pShape[1];
+extern const char s_L_hand_gShape[1];
+extern const char s_R_hand_gShape[1];
+extern const char s_L_hand_aShape[1];
+extern const char s_R_hand_aShape[1];
+extern const char s_L_hand_bShape[1];
+extern const char s_R_hand_bShape[1];
 
 
 void Actor_SetHands(Actor *actor, int side, int shape, unsigned char hide)
 {
     const char *names[8] = {
-        D_089A80A8, D_089A80B8, D_089A80C8, D_089A80D8,
-        D_089A80E8, D_089A80F8, D_089A8108, D_089A8118
+        s_L_hand_pShape, s_R_hand_pShape, s_L_hand_gShape, s_R_hand_gShape,
+        s_L_hand_aShape, s_R_hand_aShape, s_L_hand_bShape, s_R_hand_bShape
     };
     for (int i = 0; i < 4; ++i) {
         Model_ShowMesh((int)(((char *)&actor->resource)), (void *)(names[i * 2 + side]), 0);

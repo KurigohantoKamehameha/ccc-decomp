@@ -9,7 +9,7 @@ struct BattleUnitView : BattleUnit {
 
 extern "C" int Actor_GetVariant(struct A *);
 extern "C" {
-extern const char D_089B09C8[1], D_089B09D8[1], D_089B09EC[1], D_089B0A08[1], D_089B0A28[1], D_089B0A48[1];
+extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1], s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1];
 int Sound_GetAt3State(bool);
 int Pak_PendingCount(void);
 void BattleEffect_LoadHouguFields(void);
@@ -45,21 +45,21 @@ int BattleUnit_UpdateHouguLoad(BattleUnitView *b)
             n = 1;
         }
         if (n < 0)
-            sprintf(buf, D_089B09C8, Chara_GetSlot(id));
+            sprintf(buf, s_chr_s_0004_mob, Chara_GetSlot(id));
         else
-            sprintf(buf, D_089B09D8, Chara_GetSlot(id), n);
+            sprintf(buf, s_chr_s_0004_1d_mob, Chara_GetSlot(id), n);
         int h = MotionPak_Load(buf, 0);
         MotionSet_SetPak(((A *)b->actor)->f8DC, 3, h);
-        sprintf(buf, D_089B09EC, Chara_GetSlot(id));
+        sprintf(buf, s_effect_battle_eb_sp_s_efp, Chara_GetSlot(id));
         void *p = (void *)(b->f12F0 = (int)ObjFile_FindDataByName(buf, 0, 0));
         if (p)
             EffectSystem_AddPack(p, 0, 0);
         if (b->kind == 0x12 || b->kind == 0x21) {
-            sprintf(buf, D_089B0A08, Chara_GetSlot(id));
+            sprintf(buf, s_battle_interface_s_hougu_dat, Chara_GetSlot(id));
             LayoutRes_Load(buf, 0x7D9, 1);
-            sprintf(buf, D_089B0A28, Chara_GetSlot(id));
+            sprintf(buf, s_battle_interface_s_hougu_mob, Chara_GetSlot(id));
             ResTable_Add(buf, 0x7D1);
-            sprintf(buf, D_089B0A48, Chara_GetSlot(id));
+            sprintf(buf, s_battle_interface_s_0001_txb, Chara_GetSlot(id));
             TexBank_Load(buf, 0x1F7, 0);
             Layout_Setup(b->layout, 0x7D9, 0x7D1, 0x1F7, 1, 1);
         }

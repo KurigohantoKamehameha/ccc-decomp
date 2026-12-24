@@ -6,8 +6,8 @@ unsigned strlen(const char *);
 void Pak_ReleaseByName(char *);
 void Pak_Release(char *);
 extern char g_CharaNames[1][5];
-extern const char D_089AC420[1], D_089AC43C[1], D_089AC45C[1], D_089AC478[1], D_089AC58C[1];
-extern const char D_089AC490[1], D_089AC4AC[1], D_089AC4C8[1], D_089AC4E4[1], D_089AC500[1], D_089AC51C[1], D_089AC538[1], D_089AC554[1], D_089AC570[1];
+extern const char s_pack_chara_pack_s_1d_pak[1], s_pack_chara_pack_s_1d_1d_pak[1], s_pack_chara_pack_s_d_pak[1], s_pack_chara_pack_s_pak[1], s_pack_chara_pack_s_d_pak_2[1];
+extern const char s_pack_chara_pack_ner_2_pak[1], s_pack_chara_pack_emi_2_pak[1], s_pack_chara_pack_emi_3_pak[1], s_pack_chara_pack_tam_2_pak[1], s_pack_chara_pack_tam_3_pak[1], s_pack_chara_pack_rin_2_pak[1], s_pack_chara_pack_gil_2_pak[1], s_pack_chara_pack_gaw_2_pak[1], s_pack_chara_pack_rob_2_pak[1];
 void CharaPack_Release(Entry *e)
 {
     char name[0x100];
@@ -15,39 +15,39 @@ void CharaPack_Release(Entry *e)
     memset(name, 0, 0xFF);
     memset(extra, 0, 0x80);
     if (e->id != -1) {
-        sprintf(name, D_089AC420, e->kind[g_CharaNames], e->id);
+        sprintf(name, s_pack_chara_pack_s_1d_pak, e->kind[g_CharaNames], e->id);
         if (e->kind == 0 || e->kind == 1) {
             if (e->sub != 1)
-                sprintf(extra, D_089AC43C, e->kind[g_CharaNames], e->id, e->sub);
+                sprintf(extra, s_pack_chara_pack_s_1d_1d_pak, e->kind[g_CharaNames], e->id, e->sub);
         }
     } else if (e->kind == 0x18) {
         if (e->sub != 1)
-            sprintf(name, D_089AC45C, e->kind[g_CharaNames], e->sub);
+            sprintf(name, s_pack_chara_pack_s_d_pak, e->kind[g_CharaNames], e->sub);
         else
-            sprintf(name, D_089AC478, e->kind[g_CharaNames]);
+            sprintf(name, s_pack_chara_pack_s_pak, e->kind[g_CharaNames]);
     } else if (e->kind == 0x2A) {
-        sprintf(name, D_089AC490);
+        sprintf(name, s_pack_chara_pack_ner_2_pak);
     } else if (e->kind == 0x2B) {
-        sprintf(name, D_089AC4AC);
+        sprintf(name, s_pack_chara_pack_emi_2_pak);
     } else if (e->kind == 0x21) {
-        sprintf(name, D_089AC4C8);
+        sprintf(name, s_pack_chara_pack_emi_3_pak);
     } else if (e->kind == 0x2C) {
-        sprintf(name, D_089AC4E4);
+        sprintf(name, s_pack_chara_pack_tam_2_pak);
     } else if (e->kind == 0x2D) {
-        sprintf(name, D_089AC500);
+        sprintf(name, s_pack_chara_pack_tam_3_pak);
     } else if (e->kind == 0xA) {
-        sprintf(name, D_089AC51C);
+        sprintf(name, s_pack_chara_pack_rin_2_pak);
     } else if (e->kind == 0x2E) {
-        sprintf(name, D_089AC538);
+        sprintf(name, s_pack_chara_pack_gil_2_pak);
     } else if (e->kind == 0x1F) {
-        sprintf(name, D_089AC554);
+        sprintf(name, s_pack_chara_pack_gaw_2_pak);
     } else if (e->kind == 0x1A) {
-        sprintf(name, D_089AC570);
+        sprintf(name, s_pack_chara_pack_rob_2_pak);
     } else {
         if (e->sub != 1)
-            sprintf(name, D_089AC58C, e->kind[g_CharaNames], e->sub);
+            sprintf(name, s_pack_chara_pack_s_d_pak_2, e->kind[g_CharaNames], e->sub);
         else
-            sprintf(name, D_089AC478, e->kind[g_CharaNames]);
+            sprintf(name, s_pack_chara_pack_s_pak, e->kind[g_CharaNames]);
     }
     if (!e->busy) {
         Pak_ReleaseByName(name);

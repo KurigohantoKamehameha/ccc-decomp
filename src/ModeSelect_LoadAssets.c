@@ -17,8 +17,8 @@ typedef struct {
     int field1F0;
 } Menu;
 
-extern const char D_089B7DC8[1], D_089B7DEC[1], D_089B7E10[1], D_089B7E38[1];
-extern const char D_089B7E58[1], D_089B7E64[1], D_089B7E70[1];
+extern const char s_interface_modeselect_modeselect_bin[1], s_interface_modeselect_modeselect_txb[1], s_interface_modeselect_modeselect_00_dat[1], s_interface_modeselect_0000_mob[1];
+extern const char s_shar_32x32[1], s_mode_ttl02[1], s_shar_icon[1];
 extern void FileBuf_Load(void *, const char *);
 extern int TexBank_Load(const char *, int, int);
 extern void *LayoutRes_Load(const char *, int, int);
@@ -44,11 +44,11 @@ void ModeSelect_LoadAssets(Menu *menu)
     position[2] = 0.0f;
     menu->field1F0 = 0;
 
-    FileBuf_Load(menu->file, D_089B7DC8);
-    TexBank_Load(D_089B7DEC, 0x105, 0);
-    LayoutRes_Load(D_089B7E10, 0x4B, 1);
+    FileBuf_Load(menu->file, s_interface_modeselect_modeselect_bin);
+    TexBank_Load(s_interface_modeselect_modeselect_txb, 0x105, 0);
+    LayoutRes_Load(s_interface_modeselect_modeselect_00_dat, 0x4B, 1);
     int motion = 0x22;
-    ResTable_Add(D_089B7E38, 0x22);
+    ResTable_Add(s_interface_modeselect_0000_mob, 0x22);
     Mob_MoveRootParts(LayoutRes_Get(0x4B, 1), position);
     Mob_SetFrame(LayoutRes_Get(0x4B, 1), 0x105);
     Mob_SetPriority(LayoutRes_Get(0x4B, 1), 0xB);
@@ -62,17 +62,17 @@ void ModeSelect_LoadAssets(Menu *menu)
     Layout_SetPriority(scene, 0xB);
     Layout_SetLayer(scene, 0);
 
-    int part = Mob_FindPart(menu->display->mob, D_089B7E58);
+    int part = Mob_FindPart(menu->display->mob, s_shar_32x32);
     if (part != -1) {
         Mob_SetPartFrame(menu->display->mob, part, 0x134);
         Mob_SetPartImage(menu->display->mob, part, 0, 0x134000C);
     }
-    part = Mob_FindPart(menu->display->mob, D_089B7E64);
+    part = Mob_FindPart(menu->display->mob, s_mode_ttl02);
     if (part != -1) {
         Mob_SetPartFrame(menu->display->mob, part, 0x134);
         Mob_SetPartImage(menu->display->mob, part, 0, 0x134000C);
     }
-    part = Mob_FindPart(menu->display->mob, D_089B7E70);
+    part = Mob_FindPart(menu->display->mob, s_shar_icon);
     if (part != -1) {
         Mob_SetPartFrame(menu->display->mob, part, 0x134);
         Mob_SetPartImage(menu->display->mob, part, 0, 0x1340011);

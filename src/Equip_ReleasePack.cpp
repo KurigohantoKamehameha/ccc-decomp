@@ -1,5 +1,5 @@
-extern "C" char D_089B5038[];
+extern "C" char s_pack_equip_pak[];
 extern "C" int g_EquipPackRequested;
 extern "C" int Pak_ReleaseByName(void*);
 extern "C" int Pak_Release(void*);
-extern "C" int Equip_ReleasePack(void){ Pak_ReleaseByName((&D_089B5038)); int r1 = Pak_Release((&D_089B5038)); g_EquipPackRequested = 0; return r1; }
+extern "C" int Equip_ReleasePack(void){ Pak_ReleaseByName((&s_pack_equip_pak)); int r1 = Pak_Release((&s_pack_equip_pak)); g_EquipPackRequested = 0; return r1; }

@@ -7,7 +7,7 @@ typedef struct {
     int kind;
 } CharacterTexture;
 
-extern char D_089AFC60[1], D_089AFC74[1], D_089AFC84[1], D_089AFC98[1];
+extern char s_chr_s_0004_d0_txb[1], s_chr_s_0004_txb[1], s_chr_s_0006_d0_txb[1], s_chr_s_0006_txb[1];
 extern void *Heap3_NewTagged(unsigned int, int);
 extern const char *Chara_GetSlot(int);
 extern int sprintf(char *, const char *, ...);
@@ -25,12 +25,12 @@ CharacterTexture *Chara_LoadTextures(int character, int variant, int kind, int s
 
     switch (kind) {
     case 2:
-        if (variant >= 0) sprintf(path, D_089AFC60, Chara_GetSlot(character), variant);
-        else sprintf(path, D_089AFC74, Chara_GetSlot(character));
+        if (variant >= 0) sprintf(path, s_chr_s_0004_d0_txb, Chara_GetSlot(character), variant);
+        else sprintf(path, s_chr_s_0004_txb, Chara_GetSlot(character));
         break;
     case 3:
-        if (variant >= 0) sprintf(path, D_089AFC84, Chara_GetSlot(character), variant);
-        else sprintf(path, D_089AFC98, Chara_GetSlot(character));
+        if (variant >= 0) sprintf(path, s_chr_s_0006_d0_txb, Chara_GetSlot(character), variant);
+        else sprintf(path, s_chr_s_0006_txb, Chara_GetSlot(character));
         break;
     }
     if (!TexPack_Load(path, entry->texture, mode)) {

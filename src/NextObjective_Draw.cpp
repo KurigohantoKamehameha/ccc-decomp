@@ -4,7 +4,7 @@
 
 extern "C" {
 extern int g_LayoutHidden;
-extern const char D_089B8510[1], D_089B8518[1];
+extern const char s_next_03[1], s_font_01[1];
 extern Vec2WA g_LayoutTextScale;
 int Layout_HasFlags(Layout *, int);
 char *Chunk_Find(void *, int);
@@ -30,7 +30,7 @@ extern "C" void NextObjective_Draw(char *s)
                 bool on = true;
                 if (!BgField_IsDungeon(field))
                     on = false;
-                const char *part = D_089B8510;
+                const char *part = s_next_03;
                 Layout_SetPartNamed(lay, part, -1);
                 Layout_ShowPartNamed(lay, part, 0);
                 if (on && !Flag_Get(0x44)) {
@@ -39,7 +39,7 @@ extern "C" void NextObjective_Draw(char *s)
                 }
             }
             Layout_Draw(lay);
-            const char *nm = D_089B8518;
+            const char *nm = s_font_01;
             Vec2WA at = Mul2(*(&g_LayoutTextScale), 0.5f);
             Layout_DrawTextNamed(lay, nm, &g_LayoutTextScale, text, &at, 0, 3, -1, 0);
         }

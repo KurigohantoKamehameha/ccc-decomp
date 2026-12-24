@@ -5,8 +5,8 @@ typedef struct {
     int choice, phase;
 } Save;
 extern Save g_Save;
-extern char D_089AEFAC[1], D_089AEFC8[1], D_089AEFE4[1], D_089AF000[1], D_089AF01C[1],
-    D_089AF038[1], D_089AF054[1], D_089AF070[1];
+extern char s_pack_chara_pack_man0_pak[1], s_pack_chara_pack_wma0_pak[1], s_pack_chara_pack_man1_pak[1], s_pack_chara_pack_wma1_pak[1], s_pack_chara_pack_man2_pak[1],
+    s_pack_chara_pack_wma2_pak[1], s_pack_chara_pack_man3_pak[1], s_pack_chara_pack_wma3_pak[1];
 void NpcPack_Release(void)
 {
     Save *s = &g_Save;
@@ -14,27 +14,27 @@ void NpcPack_Release(void)
     switch (s->phase) {
     case 0:
         if (!s->choice)
-            p = D_089AEFAC;
+            p = s_pack_chara_pack_man0_pak;
         else if (s->choice == 1)
-            p = D_089AEFC8;
+            p = s_pack_chara_pack_wma0_pak;
         break;
     case 1:
         if (!s->choice)
-            p = D_089AEFE4;
+            p = s_pack_chara_pack_man1_pak;
         else if (s->choice == 1)
-            p = D_089AF000;
+            p = s_pack_chara_pack_wma1_pak;
         break;
     case 2:
         if (!s->choice)
-            p = D_089AF01C;
+            p = s_pack_chara_pack_man2_pak;
         else if (s->choice == 1)
-            p = D_089AF038;
+            p = s_pack_chara_pack_wma2_pak;
         break;
     case 3:
         if (!s->choice)
-            p = D_089AF054;
+            p = s_pack_chara_pack_man3_pak;
         else if (s->choice == 1)
-            p = D_089AF070;
+            p = s_pack_chara_pack_wma3_pak;
         break;
     }
     if (p) {

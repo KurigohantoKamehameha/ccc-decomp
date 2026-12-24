@@ -7,7 +7,7 @@ struct Assets { int a, b; };
 struct GameState { int f0, f4; void On(int f) { f4 |= f; } void Off(int f) { f4 &= ~f; } };
 struct S { char p[0x50]; Layout l50; Surface sB0[4]; State st; char f208[0xC]; int f214, f218, f21C, f220; };
 extern "C" {
-extern const char D_089B7200[1], D_089B71E8[1], D_089B71C8[1], D_089B728C[1], D_089B72A0[1], D_089B71DC[1], D_089B72AC[1];
+extern const char s_pack_infomatrix_pop[1], s_font_00_2[1], s_shar_mtx_icon_00[1], s_shar_mtx_icon_01[1], s_mtx_lv_00[1], s_mtx_lv_01[1], s_pack_infomatrix_pop_pak[1];
 extern const PartRef D_089B7264[5];
 extern Assets g_InfoMatPopText;
 extern GameState g_GameState;
@@ -42,7 +42,7 @@ extern "C" void InfoMatPop_UpdateOpen(S *s)
 switch (s->st.f10)
 {
 case 0:
-Pak_Request(D_089B7200, 0, -1, 0, 0);
+Pak_Request(s_pack_infomatrix_pop, 0, -1, 0, 0);
 InfoMatPop_SetPhase(&s->st, 1);
 break;
 case 1:
@@ -65,30 +65,30 @@ if (s->f220 == 0)
 Layout_SetPart(&s->l50, 9, 0x1390010);
 else
 Layout_SetPart(&s->l50, 9, 0x139000E);
-Layout_ShowPartImageNamed(&s->l50, D_089B71E8, false);
+Layout_ShowPartImageNamed(&s->l50, s_font_00_2, false);
 Layout_ShowPartImage(&s->l50, 13, false);
-Layout_ShowPartImageNamed(&s->l50, D_089B71C8, false);
-Layout_ShowPartImageNamed(&s->l50, D_089B728C, false);
+Layout_ShowPartImageNamed(&s->l50, s_shar_mtx_icon_00, false);
+Layout_ShowPartImageNamed(&s->l50, s_shar_mtx_icon_01, false);
 Layout_PlayMotion(&s->l50, 0, 1, 0);
 int k = 0; int n;
 n = s->f220 == 1 ? s->f214 : InfoMatrix_GetFirstLevel();
 switch (n)
 {
 case 1:
-Layout_SetPartNamed(&s->l50, D_089B72A0, 0x1390001);
-Layout_SetPartNamed(&s->l50, D_089B71DC, 0x1390002);
+Layout_SetPartNamed(&s->l50, s_mtx_lv_00, 0x1390001);
+Layout_SetPartNamed(&s->l50, s_mtx_lv_01, 0x1390002);
 break;
 case 2:
-Layout_SetPartNamed(&s->l50, D_089B72A0, 0x1390002);
-Layout_SetPartNamed(&s->l50, D_089B71DC, 0x1390003);
+Layout_SetPartNamed(&s->l50, s_mtx_lv_00, 0x1390002);
+Layout_SetPartNamed(&s->l50, s_mtx_lv_01, 0x1390003);
 break;
 case 3:
-Layout_SetPartNamed(&s->l50, D_089B72A0, 0x1390003);
-Layout_SetPartNamed(&s->l50, D_089B71DC, 0x1390004);
+Layout_SetPartNamed(&s->l50, s_mtx_lv_00, 0x1390003);
+Layout_SetPartNamed(&s->l50, s_mtx_lv_01, 0x1390004);
 break;
 case 4:
-Layout_SetPartNamed(&s->l50, D_089B72A0, 0x1390004);
-Layout_SetPartNamed(&s->l50, D_089B71DC, 0x1390005);
+Layout_SetPartNamed(&s->l50, s_mtx_lv_00, 0x1390004);
+Layout_SetPartNamed(&s->l50, s_mtx_lv_01, 0x1390005);
 break;
 }
 for (int i = 0; i < 4; i++)
@@ -136,7 +136,7 @@ InfoMatPop_SetPhase(&s->st, 6);
 break;
 case 6:
 InfoMatPop_Unload();
-Pak_Release(D_089B72AC);
+Pak_Release(s_pack_infomatrix_pop_pak);
 InfoMatPop_SetPhase(&s->st, 7);
 break;
 case 7:

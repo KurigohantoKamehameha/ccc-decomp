@@ -5,7 +5,7 @@
 extern "C" {
 
 struct BattleHudView : BattleHud { void Show(bool on, int kind, int part); bool Neg() const { return f720 < 0; } };
-extern const char D_089B1428[1], D_089B1434[1];
+extern const char s_skl_name_pc_2[1], s_skl_name_enm_2[1];
 int Chara_GetSkill(int, int, bool, int);
 void Battle_StartSkill(Battle *, int, int);
 char *ChaData_Text0(int);
@@ -44,13 +44,13 @@ void Battle_StartFoeHougu(Battle *b)
         bool on = 1;
         HudHelp_Set(&hud->f720, on, kind, 0x1F400C9);
         if (kind == 0) {
-            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B1428, 1);
-            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B1434, 0);
-            Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, D_089B1428, ((BattleHudView *)b->hud)->f728);
+            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_pc_2, 1);
+            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_enm_2, 0);
+            Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_pc_2, ((BattleHudView *)b->hud)->f728);
         } else if (kind == 1) {
-            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B1434, 1);
-            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B1428, 0);
-            Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, D_089B1434, ((BattleHudView *)b->hud)->f728);
+            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_enm_2, 1);
+            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_pc_2, 0);
+            Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_enm_2, ((BattleHudView *)b->hud)->f728);
         }
     }
 }

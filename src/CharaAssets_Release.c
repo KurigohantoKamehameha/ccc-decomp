@@ -12,7 +12,7 @@ typedef struct {
     int state;
 } CharacterAssets;
 
-extern const char D_089B4C20[1], D_089B4C40[1];
+extern const char s_pack_sta_chara_pack_02d_02d[1], s_interface_chara_sta_cha_02d_02d_txb[1];
 extern void CharaAssets_Free(void);
 extern int sprintf(char *, const char *, ...);
 
@@ -27,8 +27,8 @@ int CharaAssets_Release(CharacterAssets *assets)
     CharaAssets_Free();
     int player = g_Save.f8 != 0;
     int outfit = g_Save.fC;
-    sprintf(assets->playerPack, D_089B4C20, player, outfit);
-    sprintf(assets->playerTexture, D_089B4C40, player, outfit);
+    sprintf(assets->playerPack, s_pack_sta_chara_pack_02d_02d, player, outfit);
+    sprintf(assets->playerTexture, s_interface_chara_sta_cha_02d_02d_txb, player, outfit);
     int kind = g_Save.f24;
     int partner;
     int costume = g_Save.f28;
@@ -43,8 +43,8 @@ int CharaAssets_Release(CharacterAssets *assets)
         costume = 0;
         break;
     }
-    sprintf(assets->partnerPack, D_089B4C20, partner, costume);
-    sprintf(assets->partnerTexture, D_089B4C40, partner, costume);
+    sprintf(assets->partnerPack, s_pack_sta_chara_pack_02d_02d, partner, costume);
+    sprintf(assets->partnerTexture, s_interface_chara_sta_cha_02d_02d_txb, partner, costume);
     int ready = 1;
     assets->state = ready;
     assets->playerId = 360 + (player + 1) * (unsigned int)outfit;

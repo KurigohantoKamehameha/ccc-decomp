@@ -5,7 +5,7 @@ struct Surf { char p[0x20]; int color; char q[4]; int f28; char r[8]; int f34, f
 struct Bind { const char *name; int id; };
 struct Ref { int a, b; void *f8, *fC; int f10; };
 struct S { char p[0x44]; void *vt; char q[8]; char ind[0x60]; char fB0[0x30]; char fE0[0x130]; char f210[0xC], f21C[0xC], f228[0x18]; char l240[0x60], l2A0[0x60]; Surf a300[3], a3F0[2], a490[7], a6C0[7], a8F0[7], aB20[2], aBC0[2], aC60; char seq[0x74]; char fD24[0xC]; char bar[0x90]; int fDC0, fDC4, fDC8, fDCC, fDD0; unsigned char fDD4, fDD5, fDD6, fDD7, fDD8, fDD9; void Init(int m, unsigned char a = 1, unsigned char b = 1) { fDD0 = m; fDD4 = a; fDD5 = b; } void Mode(int m) { fDD0 = m; } void Flags(bool a, bool b) { fDD4 = a; fDD5 = b; } };
-extern int Shop_vtable[1]; extern const char D_089BA5B0[1], D_089BA5D0[1], D_089BA5F0[1], D_089BA608[1], D_089BA620[1], D_089BA63C[1], D_089BA654[1], Shop_UpdateTopMenu_method[1]; extern Ref g_ShopFiles; extern void *g_Sound, *g_TaskList; extern Bind D_089BA690[2], D_089BA818[29]; extern const char *g_ShopCursorPart[1], *g_ShopHiddenParts[16]; extern int g_LayoutHidden, D_08A2933C, D_089BB8A8;
+extern int Shop_vtable[1]; extern const char s_interface_shop_shop_00_all_dat[1], s_interface_shop_shop_01_all_dat[1], s_interface_shop_0000_mob[1], s_interface_shop_0001_mob[1], s_interface_shop_shop_00_txb[1], s_interface_shop_msg_bin[1], s_interface_shop_shopList_bin[1], Shop_UpdateTopMenu_method[1]; extern Ref g_ShopFiles; extern void *g_Sound, *g_TaskList; extern Bind D_089BA690[2], D_089BA818[29]; extern const char *g_ShopCursorPart[1], *g_ShopHiddenParts[16]; extern int g_LayoutHidden, D_08A2933C, D_089BB8A8;
 void *List_Init(S *, int); void *Layout_Ctor(void *); void *FadeRect_Ctor(void *, unsigned int, int, int, int); void *PopupDialog_Ctor(void *); void *ListCursor_Ctor(void *); void *ShopSlot_Init(void *); void *Layout_Init(void *); void *Surface_Ctor(void *); void *__vec_new(void *, int, int, void *(*)(void *)); void *ShopState_Ctor(void *); void *FileBuf_Ctor(void *); void *ScrollBar_Ctor(void *); int LayoutRes_Load(const char *, int, int); int LayoutRes_CenterScripts(int); int ResTable_Add(const char *, int); int TexBank_Load(const char *, int, int); int FileRef_Load(const char *, int *, int *); void Sound_LoadBank(void *, int); void *File_Load(const char *, int, unsigned int *, int, int, int); void List_PushBack(void *, S *); void Task_SetPriority(S *, int); void FileRef_Set(void *, int, int); void Layout_Setup(void *, int, int, int, unsigned char, unsigned char); void Layout_SetPartNamed(void *, const char *, int); void Layout_ShowPartImageNamed(void *, const char *, int); void Layout_SetFlags(void *, int); void Shop_SetModeImage(S *); void Surface_SetResource(Surf *, int); void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int); void MenuIndicator_Init(void *); int Var_Get(int); void Shop_PlayFirstVoice(S *); void Shop_SetState(void *, const char *, int);
 }
 inline int NoAlpha(int c) { return ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
@@ -45,17 +45,17 @@ s->fDD9 = 0;
 s->fDD0 = 4;
     s->fDD4 = 1;
     s->fDD5 = 1;
-    if (!LayoutRes_Load(D_089BA5B0, 0x403, 1)) return s;
-    if (!LayoutRes_Load(D_089BA5D0, 0x404, 1)) return s;
+    if (!LayoutRes_Load(s_interface_shop_shop_00_all_dat, 0x403, 1)) return s;
+    if (!LayoutRes_Load(s_interface_shop_shop_01_all_dat, 0x404, 1)) return s;
     if (!LayoutRes_CenterScripts(0x403)) return s;
     if (!LayoutRes_CenterScripts(0x404)) return s;
-    if (!ResTable_Add(D_089BA5F0, 0x402)) return s;
-    if (!ResTable_Add(D_089BA608, 0x403)) return s;
-    if (!TexBank_Load(D_089BA620, 0x130, 0)) return s;
-    if (!FileRef_Load(D_089BA63C, &g_ShopFiles.a, &g_ShopFiles.b)) return s;
+    if (!ResTable_Add(s_interface_shop_0000_mob, 0x402)) return s;
+    if (!ResTable_Add(s_interface_shop_0001_mob, 0x403)) return s;
+    if (!TexBank_Load(s_interface_shop_shop_00_txb, 0x130, 0)) return s;
+    if (!FileRef_Load(s_interface_shop_msg_bin, &g_ShopFiles.a, &g_ShopFiles.b)) return s;
     Sound_LoadBank(g_Sound, 6);
     unsigned int size = 0;
-    void *buf = File_Load(D_089BA654, 0, &size, -1, 0, 0);
+    void *buf = File_Load(s_interface_shop_shopList_bin, 0, &size, -1, 0, 0);
     if (buf) {
         g_ShopFiles.f8 = buf;
         g_ShopFiles.fC = buf;

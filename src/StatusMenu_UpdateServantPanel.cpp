@@ -5,7 +5,7 @@ struct __attribute__((aligned(16))) V { float x, y; int z, w; V() { x = 0.0f; y 
 union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x2C]; };
 struct S { char p[0x50]; char lay[0x310]; Surf a[5], b[5], c[5], d[5]; };
-extern const char D_089BB16C[1]; extern const char *g_StatusMenuStCls00Part, *g_StatusMenuStPointPart, *g_StatusMenuStAbiPart, *g_StatusMenuStRank08Part, *g_StatusMenuStRankBgPart;
+extern const char s_st_class[1]; extern const char *g_StatusMenuStCls00Part, *g_StatusMenuStPointPart, *g_StatusMenuStAbiPart, *g_StatusMenuStRank08Part, *g_StatusMenuStRankBgPart;
 void Layout_SetPartNamed(Layout *, const char *, int); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColorNamed(Layout *, const char *);
 inline void Alpha(Surf *s, int c) { int k = s->color; s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF); }
 void StatusMenu_UpdateServantPanel(S *s)
@@ -16,7 +16,7 @@ void StatusMenu_UpdateServantPanel(S *s)
     case 0x11: id = 0x136001C; break;
     case 0x12: id = 0x136001D; break;
     case 0x13: id = 0x136001E; break;
-    case 0x14: id = 0x1360051; Layout_SetPartNamed(l, D_089BB16C, 0x136004C); break;
+    case 0x14: id = 0x1360051; Layout_SetPartNamed(l, s_st_class, 0x136004C); break;
     case 0x26: id = 0x1360052; break;
     }
     Layout_SetPartNamed(l, g_StatusMenuStCls00Part, id);

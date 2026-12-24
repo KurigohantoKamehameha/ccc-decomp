@@ -3,7 +3,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 
-extern const char D_089B7C8C[1], D_089B7CA4[1];
+extern const char s_pack_mainmenu_s_02d[1], s_interface_mainmenu_main_s_02d_txb[1];
 extern const char *g_PlayerPackMan, *g_PlayerPackWma, *g_PlayerPackFem;
 extern void MainMenuPacks_Release(void);
 extern const char *Chara_GetSlot(int);
@@ -31,15 +31,15 @@ int MainMenuPacks_StartLoad(CharacterAssets *assets)
         playerTextureName = g_PlayerPackFem;
     }
     assetName = playerTextureName;
-    sprintf(assets->playerPack, D_089B7C8C, playerPackName, outfit);
-    sprintf(assets->playerTexture, D_089B7CA4, assetName, outfit);
+    sprintf(assets->playerPack, s_pack_mainmenu_s_02d, playerPackName, outfit);
+    sprintf(assets->playerTexture, s_interface_mainmenu_main_s_02d_txb, assetName, outfit);
     int kind = g_Save.f24;
     int costume = g_Save.f28;
     if (kind == 0x26) costume = 0;
     assetName = Chara_GetSlot(kind);
     if (assetName) {
-        sprintf(assets->partnerPack, D_089B7C8C, assetName, costume);
-        sprintf(assets->partnerTexture, D_089B7CA4, assetName, costume);
+        sprintf(assets->partnerPack, s_pack_mainmenu_s_02d, assetName, costume);
+        sprintf(assets->partnerTexture, s_interface_mainmenu_main_s_02d_txb, assetName, costume);
     }
 
     assets->playerId = !player ? 0x14A : 0x14F;

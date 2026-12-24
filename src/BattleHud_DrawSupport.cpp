@@ -13,7 +13,7 @@ void BattleHud_FillRect(unsigned int, int, int, int, float, float, float, float)
 void Layout_ReadPartPosColor(void *, int, P3 *, LocalColor *);
 void Layout_SetPriority(void *, int);
 void Layout_ShowPartNamed(void *, const char *, bool);
-extern const char D_089B18E4[1], D_089B2028[1], D_089B2034[1], D_089B203C[1], D_089B1DB8[1], D_089B1728[1], D_089B1714[1], D_089B171C[1], D_089A7898[1], D_089B1DB4[1], D_089B1DBC[1];
+extern const char s_shar_32x32_00[1], s_mst_mpgage[1], s_master_2[1], s_mst_mp[1], s_mp[1], s_list_no_00[1], s_icon[1], s_list_font[1], D_089A7898[1], s_csr[1], s_shar_32x32_02[1];
 int Battle_CountUnitSkills(int);
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
@@ -47,10 +47,10 @@ extern "C" void BattleHud_DrawSupport(S *s)
     LocalColor c;
     Layout_ReadPartPosColor(s->l60, 4, &v, &c);
     Layout_SetPriority(s->l60, 14);
-    Layout_ShowPartNamed(s->l60, D_089B18E4, false);
-    Layout_ShowPartNamed(s->l60, D_089B2028, false);
-    Layout_ShowPartNamed(s->l60, D_089B2034, false);
-    Layout_ShowPartNamed(s->l60, D_089B203C, false);
+    Layout_ShowPartNamed(s->l60, s_shar_32x32_00, false);
+    Layout_ShowPartNamed(s->l60, s_mst_mpgage, false);
+    Layout_ShowPartNamed(s->l60, s_master_2, false);
+    Layout_ShowPartNamed(s->l60, s_mst_mp, false);
     if (0 == s->f7F4)
     {
         Node *nd = 0;
@@ -72,13 +72,13 @@ extern "C" void BattleHud_DrawSupport(S *s)
         int z = 0;
         bool empty = true;
         P2 p60(0.0f, 0.0f);
-        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1DB8), &p60);
+        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, s_mp), &p60);
         P2 p70(0.0f, 0.0f);
-        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1728), &p70);
+        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, s_list_no_00), &p70);
         P2 p80(0.0f, 0.0f);
-        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1714), &p80);
+        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, s_icon), &p80);
         P2 p90(0.0f, 0.0f);
-        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B171C), &p90);
+        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, s_list_font), &p90);
         for (int i = 0; n > i; z++)
         {
             int top = s->f7F8[s->f7F4] - s->f804[s->f7F4];
@@ -127,7 +127,7 @@ extern "C" void BattleHud_DrawSupport(S *s)
     }
     {
         P2 cur(0.0f, 0.0f);
-        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1DB4), &cur);
+        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, s_csr), &cur);
         cur.y += (float)(s->f804[s->f7F4] * 21);
         s->ind.SetC(c);
         s->ind.pos = cur;
@@ -140,7 +140,7 @@ extern "C" void BattleHud_DrawSupport(S *s)
         Layout_ReadPartPosColor(s->l60, 4, &w, &d);
         ScrollBar_SetAlpha(s->f980, d.a);
         P2 q(0.0f, 0.0f);
-        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, D_089B1DBC), &q);
+        Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, s_shar_32x32_02), &q);
         ScrollBar_SetPos(s->f980, &q);
         ScrollBar_Draw(s->f980);
     }

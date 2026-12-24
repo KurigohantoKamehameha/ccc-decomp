@@ -6,7 +6,7 @@
 extern "C" {
 struct Info { char pad0[0x14]; int f14; };
 
-extern char D_089B170C[1];
+extern char s_fmt_d[1];
 void Layout_PlayMotion(void *, char *, int, char *);
 int sprintf(char *, const char *, ...);
 Vec2A BattleHud_GetMarkerPos(BattleHud *, HudMarker *);
@@ -34,7 +34,7 @@ void BattleHud_ShowDamage(BattleHud *s, int idx, int value, int x, int y, int z,
         s->f74C[side].z = z;
         s->f74C[side].value = zn;
         char buf[0x24];
-        s->f74C[side].digits = sprintf(buf, D_089B170C, zn);
+        s->f74C[side].digits = sprintf(buf, s_fmt_d, zn);
         Vec2A q = BattleHud_GetMarkerPos(s, side + s->f74C);
         l->pos = q;
         if (show) {

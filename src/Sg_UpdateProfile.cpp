@@ -10,7 +10,7 @@ struct Pool { int f0[4]; int f10, f14; int f18[5], f2C[5]; };
 
 struct Voc { char p[0x20]; int f20; }; struct Snd { int a; Voc f4; };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170, l1D0; char f230[0x10]; int state; Q q; char r[0x84]; char f2E0[0x30]; char f310[0xAC0]; char fDD0[0x800], f15D0[0x800], f1DD0[0x800], f25D0[0x1060]; int f3630[27]; int f369C; char t[0x40]; int f36E0; unsigned int f36E4; int f36E8, f36EC; };
-extern const char D_089B9D20[1], D_089B9D28[1], D_089B9D30[1], D_089B999C[1], D_089B9D38[1], D_089B9B7C[1], D_089B9D40[1], Sg_UpdateClose_method[1], D_089B9D48[1], D_089B9B3C[1]; extern const char *g_LayoutHidden; extern Pool g_SgFiles; extern Snd *g_Sound; extern float g_DefaultTextSize;
+extern const char s_sg01_b[1], s_sg02_b[1], s_sg03_b[1], s_sg04_a[1], s_sg04_b[1], s_point4[1], s_help[1], Sg_UpdateClose_method[1], s_fmt_s_s_3[1], s_pak_2[1]; extern const char *g_LayoutHidden; extern Pool g_SgFiles; extern Snd *g_Sound; extern float g_DefaultTextSize;
 extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100; extern V D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
 int Sg_GetSelectedEntry(S *); G SgEntry_Get(int); int Flag_Get(int); int func_088A46A4(int); void Layout_ShowPartNamed(Layout *, const char *, int); int Sg_GetSelectedUnlockedIndex(S *); int MenuInput_IsCrossPressed(int); int MenuInput_IsCirclePressed(int); void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); void Se_Play(int); int TextField_CalcHeight(void *, int); void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int); void ScrollBar_SetPos(void *, V *); void func_0889CF2C(void *); void MenuInput_SelectUpDownWrap(int *, int, int); int Layout_IsMotionStop(Layout *); void Sg_SetState(void *, const char *, int); void Layout_Release(Layout *); void File_Free(int); void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); const char *Sg_GetCharaPakName(S *, int); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Pak_Release(char *); void Layout_SetFlags(Layout *, const char *); void Layout_ClearFlags(Layout *, const char *); void FadeRect_FadeIn(void *); void FadeRect_FadeOut(void *); void Sound_StopVoice(Snd *, int, int); int Sg_GetEntryText(S *, int, int); void Sg_PlayVoice(S *, int); void Sound_PlayVoice(Snd *, int, int, bool, int, int); void Sg_SetParam(void *, Q *); void SgEntry_Dtor(G *, int);
 }
@@ -27,23 +27,23 @@ extern "C" void Sg_UpdateProfile(S *s)
         g.b = 3;
         g.f.e = 1;
     }
-    Layout_ShowPartNamed(&s->l170, D_089B9D20, 1);
-    Layout_ShowPartNamed(&s->l170, D_089B9D28, 1);
-    Layout_ShowPartNamed(&s->l170, D_089B9D30, 1);
-    Layout_ShowPartNamed(&s->l170, D_089B999C, 0);
-    Layout_ShowPartNamed(&s->l170, D_089B9D38, 0);
-    Layout_ShowPartNamed(&s->l170, D_089B9B7C, 0);
+    Layout_ShowPartNamed(&s->l170, s_sg01_b, 1);
+    Layout_ShowPartNamed(&s->l170, s_sg02_b, 1);
+    Layout_ShowPartNamed(&s->l170, s_sg03_b, 1);
+    Layout_ShowPartNamed(&s->l170, s_sg04_a, 0);
+    Layout_ShowPartNamed(&s->l170, s_sg04_b, 0);
+    Layout_ShowPartNamed(&s->l170, s_point4, 0);
     if (g.f.d) {
         int lv = g.b;
         if (lv >= 3) {
-            Layout_ShowPartNamed(&s->l170, D_089B999C, 1);
-            Layout_ShowPartNamed(&s->l170, D_089B9D38, 1);
-            Layout_ShowPartNamed(&s->l170, D_089B9B7C, 1);
-            Layout_ShowPartNamed(&s->l170, D_089B9D30, 0);
-            if (Sg_GetSelectedUnlockedIndex(s) == 7) Layout_ShowPartNamed(&s->l170, D_089B9D40, 0);
+            Layout_ShowPartNamed(&s->l170, s_sg04_a, 1);
+            Layout_ShowPartNamed(&s->l170, s_sg04_b, 1);
+            Layout_ShowPartNamed(&s->l170, s_point4, 1);
+            Layout_ShowPartNamed(&s->l170, s_sg03_b, 0);
+            if (Sg_GetSelectedUnlockedIndex(s) == 7) Layout_ShowPartNamed(&s->l170, s_help, 0);
         }
-        if (lv >= 2) Layout_ShowPartNamed(&s->l170, D_089B9D28, 0);
-        if (lv > 0) Layout_ShowPartNamed(&s->l170, D_089B9D20, 0);
+        if (lv >= 2) Layout_ShowPartNamed(&s->l170, s_sg02_b, 0);
+        if (lv > 0) Layout_ShowPartNamed(&s->l170, s_sg01_b, 0);
     }
     Layout *l;
     switch (s->state) {
@@ -160,7 +160,7 @@ extern "C" void Sg_UpdateProfile(S *s)
             const char *name = Sg_GetCharaPakName(s, Sg_GetSelectedUnlockedIndex(s));
             char buf[0x80];
             memset(buf, 0, 0x80);
-            sprintf(buf, D_089B9D48, name, D_089B9B3C);
+            sprintf(buf, s_fmt_s_s_3, name, s_pak_2);
             Pak_Release(buf);
         }
         break;

@@ -3,7 +3,7 @@
 extern "C" {
 
 extern void *g_Sound;
-extern const char D_089B099C[1], D_089B09B4[1];
+extern const char s_pack_btl_s_1d_hougu[1], s_pack_btl_s_hougu[1];
 void BattleUnit_ReleaseHougu(BattleUnit *);
 int Actor_GetVariant(int);
 int Chara_GetSlot(int);
@@ -22,14 +22,14 @@ void BattleUnit_RequestHougu(BattleUnit *s)
         n = Actor_GetVariant(((int)s->actor));
     if (n < 0) {
         if (s->kind == 0x2D)
-            sprintf(path, D_089B099C, Chara_GetSlot(0x13), 1);
+            sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetSlot(0x13), 1);
         else if (s->kind == 0x21)
-            sprintf(path, D_089B099C, Chara_GetSlot(0x12), 1);
+            sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetSlot(0x12), 1);
         else {
-            sprintf(path, D_089B09B4, Slot(s), n);
+            sprintf(path, s_pack_btl_s_hougu, Slot(s), n);
         }
     } else {
-        sprintf(path, D_089B099C, Slot(s), n);
+        sprintf(path, s_pack_btl_s_1d_hougu, Slot(s), n);
     }
     LoadScreen_SetMode(0);
     Pak_Request(path, 0x200, -1, 0, 0);

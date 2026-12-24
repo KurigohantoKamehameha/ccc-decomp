@@ -4,7 +4,7 @@ extern "C" {
 struct S { char p[0x50]; Layout l0; Layout l1; char seq[0x10]; int f120; int f124, f128, f12C; void *f130[7]; int f14C; };
 struct Ent { int id, frame, c; };
 extern void *g_StaffRollEffectPack; extern int g_StaffRollMotionsA[3], g_StaffRollMotionsB[3]; extern Ent g_StaffRollEffects[7];
-extern char D_089BABC0[1], D_089BABE4[1], D_089BAC0C[1], D_089BAC30[1], D_089BAC58[1], D_089BAC80[1], D_089BACA8[1], StaffRoll_Unload_method[1], StaffRoll_UpdateMain_method[1];
+extern char s_interface_staffroll_staffroll_dat[1], s_interface_staffroll_staffroll_font_dat[1], s_interface_staffroll_staffroll_mob[1], s_interface_staffroll_staffroll_01_txb[1], s_interface_staffroll_staffroll_02_txb[1], s_interface_staffroll_staffroll_03_txb[1], s_effect_field_ef_staffroll_efp[1], StaffRoll_Unload_method[1], StaffRoll_UpdateMain_method[1];
 int LayoutRes_Load(void *, int, int); int TexBank_Load(void *, int, int); int ResTable_Add(void *, int); void *File_Load(void *, int, int, int, int, int);
 void StaffRoll_SetState(void *, void *, int); void StaffRoll_SetPhase(void *, int); void EffectSystem_AddPack(void *, int, int); int EffectSystem_IsOpen(void); void EffectSystem_Open(void);
 void Layout_Setup(Layout *, int, int, int, int, int); void Layout_PlayMotion(Layout *, int, int, int); void *EffectSystem_Create(int, int); int ScreenFx_StartFade(int, int, int, int); int ScreenFx_StartFieldFade(int, int, int);
@@ -13,19 +13,19 @@ void StaffRoll_LoadAssets(S *s)
     switch (s->f120) {
     case 0:
         g_StaffRollEffectPack = 0;
-        if (!LayoutRes_Load(D_089BABC0, 0x446, 1) || !LayoutRes_Load(D_089BABE4, 0x449, 1)) {
+        if (!LayoutRes_Load(s_interface_staffroll_staffroll_dat, 0x446, 1) || !LayoutRes_Load(s_interface_staffroll_staffroll_font_dat, 0x449, 1)) {
             StaffRoll_SetState(s->seq, StaffRoll_Unload_method, 0);
             return;
         }
-        if (!ResTable_Add(D_089BAC0C, 0x445)) {
+        if (!ResTable_Add(s_interface_staffroll_staffroll_mob, 0x445)) {
             StaffRoll_SetState(s->seq, StaffRoll_Unload_method, 0);
             return;
         }
-        if (!TexBank_Load(D_089BAC30, 0x196, 0) || !TexBank_Load(D_089BAC58, 0x197, 0) || !TexBank_Load(D_089BAC80, 0x198, 0)) {
+        if (!TexBank_Load(s_interface_staffroll_staffroll_01_txb, 0x196, 0) || !TexBank_Load(s_interface_staffroll_staffroll_02_txb, 0x197, 0) || !TexBank_Load(s_interface_staffroll_staffroll_03_txb, 0x198, 0)) {
             StaffRoll_SetState(s->seq, StaffRoll_Unload_method, 0);
             return;
         }
-        g_StaffRollEffectPack = File_Load(D_089BACA8, 0, 0, -1, 0, 0);
+        g_StaffRollEffectPack = File_Load(s_effect_field_ef_staffroll_efp, 0, 0, -1, 0, 0);
         if (g_StaffRollEffectPack)
             EffectSystem_AddPack(g_StaffRollEffectPack, 1, 0);
         if (!EffectSystem_IsOpen())

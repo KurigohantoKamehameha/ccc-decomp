@@ -7,7 +7,7 @@ struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18
 struct Lay { char p[0x24]; int count; char q[0x18]; V pos; char r[0x10]; };
 struct Flag { unsigned char a, b; };
 struct S { char p[0x50]; Lay l50, lB0; Surf s110[10], s430[10]; char q[0xA0]; Lay ind; char r[0xC]; char seq[0x14]; Flag f870; char t[0xA]; int f87C, f880, f884, f888, f88C, f890; };
-extern const char *g_OptionBgParts[8], *g_OptionMenuShar32x3201Part, *g_OptionMenuOptCsr01Part, *g_OptionMenuOptCsr02Part; extern const char D_089B8870[1], D_089B887C[1]; extern int g_LayoutHidden, g_SurfaceHidden;
+extern const char *g_OptionBgParts[8], *g_OptionMenuShar32x3201Part, *g_OptionMenuOptCsr01Part, *g_OptionMenuOptCsr02Part; extern const char s_shar_csr_00_3[1], s_opt_csr_l[1]; extern int g_LayoutHidden, g_SurfaceHidden;
 void OptionMenu_CallState(void *, S *); void Layout_Update(void *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); V func_089986A8(const V *, const V *); void Layout_SetPartPos(void *, int, V *); Color Layout_GetPartColor(void *, int); void MenuIndicator_Update(Lay *); void Layout_SetPartAlpha(void *, int, Color); void Layout_SetAllPartOffsets(void *, V *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, Color); void OptionMenu_Close(void);
 }
 inline void Tint(Lay *d, Color c) { for (int i = 0; i < d->count; i++) Layout_SetPartAlpha(d, i, c); }
@@ -30,7 +30,7 @@ extern "C" void OptionMenu_Update(S *s)
     e = Add(e, d);
     Layout_SetPartPos(l, Layout_FindPart(l, g_OptionMenuShar32x3201Part), &e);
     V f(0.0f, 0.0f);
-    Layout_GetPartPos(l, Layout_FindPart(l, D_089B8870), &f);
+    Layout_GetPartPos(l, Layout_FindPart(l, s_shar_csr_00_3), &f);
     f.y = b.y + 2.0f;
     Color c = Layout_GetPartColor(l, Layout_FindPart(l, name));
     MenuIndicator_Update(&s->ind);
@@ -38,7 +38,7 @@ extern "C" void OptionMenu_Update(S *s)
     Tint(&s->ind, c);
     int row = Min(6, s->f890);
     V g(0.0f, 0.0f);
-    Layout_GetPartPos(l, Layout_FindPart(l, D_089B887C), &g);
+    Layout_GetPartPos(l, Layout_FindPart(l, s_opt_csr_l), &g);
     g.y += row * 21.0f;
     Layout_SetAllPartOffsets(&s->lB0, &g);
     if (s->f890 >= 7)
@@ -46,7 +46,7 @@ extern "C" void OptionMenu_Update(S *s)
     else
         Layout_ClearFlags(&s->lB0, g_LayoutHidden);
     Layout_Update(&s->lB0);
-    Color k = Layout_GetPartColorNamed(l, D_089B887C);
+    Color k = Layout_GetPartColorNamed(l, s_opt_csr_l);
     for (int i = 0; i < s->lB0.count; i++)
         Layout_SetPartColor(&s->lB0, i, k);
     int n = s->f87C;

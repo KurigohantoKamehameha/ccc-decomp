@@ -20,11 +20,11 @@ typedef struct {
     AssetBuffer buffer;
 } Menu;
 
-extern const char D_089B50A8[1];
+extern const char s_interface_equip_msg_bin[1];
 extern AssetBuffer g_EquipText;
-extern const char D_089B5048[1];
-extern const char D_089B506C[1];
-extern const char D_089B5088[1];
+extern const char s_interface_equip_equip_all_00_dat[1];
+extern const char s_interface_equip_0000_mob[1];
+extern const char s_interface_equip_equip_00_txb[1];
 extern const StateHandler Equip_Unload_method;
 extern const StateHandler EquipMenu_UpdateMain_method;
 
@@ -34,16 +34,16 @@ void Equip_LoadAssets(Menu *menu)
     case 0: {
         g_EquipText.data = 0;
         g_EquipText.size = 0;
-        if (!LayoutRes_Load(D_089B5048, 0x413, 1)) {
+        if (!LayoutRes_Load(s_interface_equip_equip_all_00_dat, 0x413, 1)) {
             Task_SetState(&menu->sequence, &Equip_Unload_method, 0);
         }
-        if (!ResTable_Add(D_089B506C, 0x413)) {
+        if (!ResTable_Add(s_interface_equip_0000_mob, 0x413)) {
             Task_SetState(&menu->sequence, &Equip_Unload_method, 0);
         }
-        if (!TexBank_Load(D_089B5088, 0x132, 0)) {
+        if (!TexBank_Load(s_interface_equip_equip_00_txb, 0x132, 0)) {
             Task_SetState(&menu->sequence, &Equip_Unload_method, 0);
         }
-        if (!FileRef_Load(D_089B50A8, &g_EquipText.data, &g_EquipText.size)) {
+        if (!FileRef_Load(s_interface_equip_msg_bin, &g_EquipText.data, &g_EquipText.size)) {
             Task_SetState(&menu->sequence, &Equip_Unload_method, 0);
         }
         Task_SetPhase(&menu->sequence, 1);

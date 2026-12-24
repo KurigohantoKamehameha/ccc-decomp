@@ -19,7 +19,7 @@ typedef union {
 } Opacity;
 
 extern const char *g_MainMenuDigitImages[10];
-extern const char D_089B7864[1], D_089B7874[1];
+extern const char s_main_no_00_01[1], s_main_no_00_00[1];
 extern void MainMenu_CallState(void *, void *);
 extern void Layout_Update(Layout *);
 extern void MainMenu_UpdateWidgets(void *);
@@ -36,7 +36,7 @@ void MainMenu_UpdateDigits(unsigned char *screen)
         short *stats = g_Save.stats;
         int value = stats[1];
         Layout *layout = screen + 0x120;
-        int part = Layout_FindPart(layout, D_089B7864);
+        int part = Layout_FindPart(layout, s_main_no_00_01);
         int tens = value / 10;
         if (tens < 0) tens = 0;
         else if (tens >= 10) tens = 9;
@@ -50,7 +50,7 @@ void MainMenu_UpdateDigits(unsigned char *screen)
             opaque.channel.alpha = 255;
             Layout_MulPartAlpha(layout, part, opaque);
         }
-        Layout_SetPartNamed(layout, D_089B7874, g_MainMenuDigitImages[value % 10]);
+        Layout_SetPartNamed(layout, s_main_no_00_00, g_MainMenuDigitImages[value % 10]);
     }
     MainMenuPacks_Update();
     SgPack_Update();

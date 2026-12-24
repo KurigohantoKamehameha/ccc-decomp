@@ -26,7 +26,7 @@ LocalColor Layout_GetPartColor(Layout *, int);
 LocalColor Layout_GetPartColorNamed(Layout *, const char *);
 extern LocalSave g_Save;
 int sprintf(char *, const char *, ...);
-extern const char D_089B2044[1], D_089B16C0[1], D_089B204C[1];
+extern const char s_fmt_s_s_2[1], s_fmt_s_2[1], D_089B204C[1];
 void Text_Draw(float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
 int CharaAssets_GetPlayerImage(void);
 int CharaAssets_GetPartnerImage(void);
@@ -70,7 +70,7 @@ extern "C" void BattleHud_DrawResult(BattleHudView *s)
     Layout_ReadPartPos3(l, g_ResultParts[4], &p);
     LocalColor c = Layout_GetPartColor(l, g_ResultParts[4]);
     char name[0x100];
-    sprintf(name, D_089B2044, g_Save.f88, g_Save.f94);
+    sprintf(name, s_fmt_s_s_2, g_Save.f88, g_Save.f94);
     Text_Draw(p.x - 8.0f, p.y, 1.0f, 1.0f, 15, 15, name, 0, (c.a << 24) | 0xFFFFFF, 0, 0x200000, 0, 13, 0, 0);
     int r = CharaAssets_GetPlayerImage();
     if (r != -1) {
@@ -99,8 +99,8 @@ extern "C" void BattleHud_DrawResult(BattleHudView *s)
     if (s->f84C != -1 && s->f850 != -1) {
         char buf[0x100]; int tex;
         Named *it = Item_Find(s->f84C, s->f850);
-        if (it) { tex = 0x1340006; sprintf(buf, D_089B16C0, it->name); }
-        else { Named *e = Equip_Find(s->f84C, s->f850); tex = 0x1340005; if (e) sprintf(buf, D_089B16C0, e->name); else sprintf(buf, D_089B204C); }
+        if (it) { tex = 0x1340006; sprintf(buf, s_fmt_s_2, it->name); }
+        else { Named *e = Equip_Find(s->f84C, s->f850); tex = 0x1340005; if (e) sprintf(buf, s_fmt_s_2, e->name); else sprintf(buf, D_089B204C); }
         Layout_ShowPart(l, g_ResultParts[11], true);
         Layout_ShowPart(l, 0x18, true);
         Layout_ShowPart(l, 0x19, true);

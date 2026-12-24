@@ -11,7 +11,7 @@ int Text_Draw(float, float, int, int, const char *, int, unsigned, float, float,
 extern unsigned char g_BattleHelpVisible;
 extern int g_BattleHelpMode;
 extern char g_BattleHelpText[1];
-extern char D_089B16C0[1];
+extern char s_fmt_s_2[1];
 int sprintf(char *, const char *, ...);
 
 void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int costX, int costY,
@@ -29,7 +29,7 @@ void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int cost
         g_BattleHelpVisible = 1;
         char *buffer = g_BattleHelpText;
         g_BattleHelpMode = 2;
-        sprintf(buffer, D_089B16C0, ChaData_Text4(skill));
+        sprintf(buffer, s_fmt_s_2, ChaData_Text4(skill));
     }
 }
 }

@@ -28,7 +28,7 @@ int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
 extern char g_EquipDetailMpText[64];
-extern const char D_089B5270[1];
+extern const char s_fmt_02d[1];
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 extern P2 g_EquipDetailTextSize;
@@ -89,7 +89,7 @@ extern "C" void EquipMenu_DrawDetail(S *s, Item *it)
             pos.Down(2.0f);
             Color col = Layout_GetPartColorNamed(s->l50, g_EquipMenuMpNoPart);
             memset(g_EquipDetailMpText, 0, 64);
-            sprintf(g_EquipDetailMpText, D_089B5270, v);
+            sprintf(g_EquipDetailMpText, s_fmt_02d, v);
             Layout_DrawText(s->l50, &pos, &g_EquipDetailTextSize, g_EquipDetailMpText, col.v, 16, 3);
         } else
             Layout_ShowPart(s->l50, 0x2A, false);

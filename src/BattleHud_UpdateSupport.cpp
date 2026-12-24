@@ -22,7 +22,7 @@ struct Pad { char p0[0x10]; Btn btn[16]; };
 extern "C" {
 extern void *g_Sound; extern Pad g_Pad; extern float g_HudMpDrain;
 extern unsigned char g_BattleHelpVisible; struct G1 { unsigned char on; void Set() { on = 1; } void SetB(bool b) { on = b; } }; extern G1 g_SupportOpenHeld;
-extern const char D_089B2010[1], D_089B201C[1];
+extern const char s_btl_spt_00[1], s_btl_spt_01[1];
  int Layout_IsMotionStop(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void Pad_Clear(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 void Layout_SetPartOffset(Layout *, int, Vec2A *); int BattleHud_CountSupport(int); void ScrollBar_SetupEx(BarData *, float, float, int, int, float, int, int); void ScrollBarState_Copy(BarData *, const BarData *);
 int Chara_GetSkill(int, int, int, int); int Skill_GetMpCost(int, int, bool); short SkillData_Get04(int); int Battle_CanUseHougu(int); int Battle_GetCmdMpCost(BattleView *, int, int); int BattleCmd_IsHougu(int); int BattleUnit_Mp(int); int func_0885605C(int); void BattleHud_OpenCmdPanel(BattleHud *, int, int, int, int);
@@ -280,8 +280,8 @@ extern "C" void BattleHud_UpdateSupport(S *s)
             ia = 0x1F40071;
             ib = 0x1F400B9;
         }
-    Layout_SetPartNamed(&s->l60, D_089B2010, ia);
-    Layout_SetPartNamed(&s->l60, D_089B201C, ib);
+    Layout_SetPartNamed(&s->l60, s_btl_spt_00, ia);
+    Layout_SetPartNamed(&s->l60, s_btl_spt_01, ib);
     Layout_Update(&s->l60);
     MenuIndicator_Update(&s->l920);
     ScrollBar_Update(&s->bar);

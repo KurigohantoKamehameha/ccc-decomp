@@ -5,7 +5,7 @@ struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(float a, 
 struct __attribute__((aligned(16))) P2 { float x, y; P2() { x = 0; y = 0; } };
 
 extern "C" {
-extern const char D_089B1714[1], D_089B171C[1], D_089B1728[1], D_089B1734[1];
+extern const char s_icon[1], s_list_font[1], s_list_no_00[1], s_stock[1];
 extern unsigned char g_BattleHelpVisible;
 extern int g_BattleHelpMode;
 void Layout_ReadPartPosColor(void *, int, V *, LocalColor *);
@@ -20,13 +20,13 @@ void BattleHud_DrawItemList(BattleHud *s)
     LocalColor c;
     Layout_ReadPartPosColor(&s->l60, 4, &v, &c);
     P2 a;
-    Layout_GetPartPos(&s->l60, Layout_FindPart(&s->l60, D_089B1714), &a);
+    Layout_GetPartPos(&s->l60, Layout_FindPart(&s->l60, s_icon), &a);
     P2 b;
-    Layout_GetPartPos(&s->l60, Layout_FindPart(&s->l60, D_089B171C), &b);
+    Layout_GetPartPos(&s->l60, Layout_FindPart(&s->l60, s_list_font), &b);
     P2 d;
-    Layout_GetPartPos(&s->l60, Layout_FindPart(&s->l60, D_089B1728), &d);
+    Layout_GetPartPos(&s->l60, Layout_FindPart(&s->l60, s_list_no_00), &d);
     P2 e;
-    Layout_GetPartPos(&s->l60, Layout_FindPart(&s->l60, D_089B1734), &e);
+    Layout_GetPartPos(&s->l60, Layout_FindPart(&s->l60, s_stock), &e);
     int top = s->f7F4[s->f7F8] - s->f7F4[s->f804];
     bool none = 1;
     for (int i = 0; i < 6; i++) {

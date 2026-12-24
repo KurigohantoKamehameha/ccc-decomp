@@ -4,7 +4,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
-extern char D_089AFD54[1];
+extern char s_cmn_chr_tbl_dat[1];
 extern int g_CharaNameCount;
 int memset();
 int strcpy();
@@ -18,7 +18,7 @@ void CharaTable_Load(void)
 
   g_CharaNameCount = 0;
   memset(0x8b64458,0,0x500);
-  piVar1 = (int *)File_Load(D_089AFD54,0,0,0xffffffff,0,0);
+  piVar1 = (int *)File_Load(s_cmn_chr_tbl_dat,0,0,0xffffffff,0,0);
   if (piVar1 != (int *)0x0) {
     piVar3 = piVar1;
     iVar2 = *piVar1;

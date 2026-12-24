@@ -3,7 +3,7 @@ struct Lay { int f0; void *mob; };
 struct Color { unsigned char b[4]; Color() {} Color(int v) { *(int *)this = v; } };
 struct S { char p[0x48]; Lay *lay, *list; int f50, state, mode, sub; char q[0x10]; char dlg[4]; };
 extern "C" {
-extern char D_089B6350[1], D_089B6358[1], D_089B6360[1];
+extern char s_cgr_01[1], s_cgr_02[1], s_csr_00[1];
 int Mob_FindPart(void *, const char *);
 int Mob_GetPartColor(void *, int);
 void Mob_SetPartColor(void *, int, int);
@@ -18,10 +18,10 @@ void GameOverMenu_Draw(S *s)
     int part = -1;
     switch (s->mode) {
     case 0:
-        part = Mob_FindPart(s->lay->mob, D_089B6350);
+        part = Mob_FindPart(s->lay->mob, s_cgr_01);
         break;
     case 1:
-        part = Mob_FindPart(s->lay->mob, D_089B6358);
+        part = Mob_FindPart(s->lay->mob, s_cgr_02);
         break;
     }
     if (part > -1) {
@@ -33,7 +33,7 @@ void GameOverMenu_Draw(S *s)
     }
     Mob_Draw(s->lay->mob, 0, 0, 0);
     if (s->state == 10) {
-        int id = Mob_FindPart(s->lay->mob, D_089B6360);
+        int id = Mob_FindPart(s->lay->mob, s_csr_00);
         p.x = 0;
         p.y = 0;
         p.z = 0;

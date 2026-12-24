@@ -10,7 +10,7 @@ struct BattleEffects {
     Particle *slots[3];
 };
 
-extern "C" const char D_089B0918[25];
+extern "C" const char s_effect_battle_eb_cmn_efp[25];
 extern "C" void *ObjFile_FindDataByName(const char *, int, void *);
 extern "C" void EffectSystem_RemovePack(void *);
 extern "C" void BattleEffect_ReleaseHouguFields(void);
@@ -36,7 +36,7 @@ extern "C" void BattleEffect_Dtor(BattleEffects *effects, int flags)
         ++i;
     } while (i < 3);
 
-    void *data = ObjFile_FindDataByName(D_089B0918, 0, 0);
+    void *data = ObjFile_FindDataByName(s_effect_battle_eb_cmn_efp, 0, 0);
     if (data)
         EffectSystem_RemovePack(data);
 

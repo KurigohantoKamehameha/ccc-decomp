@@ -9,7 +9,7 @@ struct Sc : Script { Sc() { Script_Init(this); } void *operator new(unsigned int
 
 struct Bg { char pad0[0x104]; float f104[3]; };
 extern "C" { Actor *Chara_LoadModel(int, int, int, int, int, bool, int, int, int, int, int, bool, bool, bool, bool); void Chara_LoadAtk(Actor *); void Chara_LoadMotion(Actor *); int func_0882771C(Actor *); int CharaId_GetBase(int); int Chara_GetSlot(int); int sprintf(char *, const char *, ...);  void BattleUnit_StartAction(BattleUnit *, int);  int Chara_GetKind(Actor *); int CharaId_GetResourceIndex(int); void BattleUnit_SetTurnTarget(BattleUnit *, int, int); void BattleUnit_InitHp(BattleUnit *); void BattleUnit_InitMp(BattleUnit *); void BattleUnit_ResetWeapons(BattleUnit *, int); void List_ClearNoFail_0899FE98(List<BattleFilePtr> *); int File_Load(const char *, int, int, int, int, int); void EffectSystem_AddPack(int, int, int); void Chara_LoadCamBank(BattleUnit *); void Actor_SetPos(Actor *, float, float, float); Bg *BgField_Get(void); void BattleUnit_ClearAilment(BattleUnit *); void BattleUnit_LoadProp(BattleUnit *, float, const char *, const char *); void BattleProp_LoadUvAnim(int, const char *); void BattleProp_PlayMotion(int, int, int); void BattleUnit_CreateEffect(BattleUnit *, int, int, int, int, int); void Chara_SetDeathTextures(void *, int);
-extern const char D_089B0A78[1], D_089B0A98[1], D_089B0AB0[1], D_089B0ACC[1], D_089B0AE4[1]; }
+extern const char s_battle_Script_chr_s_chrAct_dat[1], s_effect_battle_eb_s_efp[1], s_chr_kia_kia_skull_psp_Im[1], s_chr_kia_kia_skull_mob[1], s_chr_kia_kia_skull_Imta[1]; }
 inline void SetHd(BattleUnit *s, const Hd *p) { s->f11B0 = p->a; s->f11B4 = p->b; s->f11B8 = p->c; s->f11BC = p->d; s->f11C0 = p->e; s->f11C4 = p->f; s->f11C8 = p->g; s->f11CC = p->h; s->f11D0 = p->i; }
 inline void Mv(BattleUnit *s, int bit, int v) { int k = s->side; int o = s->f150; BattleUnit_ClearAilment(s); s->f150 = o; s->f140 |= bit; s->f144 = 3; s->f148 = -1; s->f14C = v; s->f154 = k; }
 inline const int &Rf(const int &x) { return x; }
@@ -25,7 +25,7 @@ extern "C" void BattleUnit_Load(BattleUnit *s, int id, int a2, int a3, int a4, i
         s->f11E4 = s->f20 != 2;
         s->script = new Sc;
         char buf[0x100];
-        sprintf(buf, D_089B0A78, Chara_GetSlot(CharaId_GetBase(s->kind)));
+        sprintf(buf, s_battle_Script_chr_s_chrAct_dat, Chara_GetSlot(CharaId_GetBase(s->kind)));
         Script_LoadFile(((Script *)s->script), buf);
         ((Script *)s->script)->pc = (int *)((Script *)s->script)->file;
         ((Script *)s->script)->varCount = 2;
@@ -58,7 +58,7 @@ extern "C" void BattleUnit_Load(BattleUnit *s, int id, int a2, int a3, int a4, i
         if (s->side == 1) BattleUnit_InitHp(s);
         BattleUnit_InitMp(s); BattleUnit_ResetWeapons(s, 0); List_ClearNoFail_0899FE98(&s->files);
         { char b2[0x100];
-        sprintf(b2, D_089B0A98, Chara_GetSlot(s->kind));
+        sprintf(b2, s_effect_battle_eb_s_efp, Chara_GetSlot(s->kind));
         BattleFilePtr h = (BattleFilePtr)File_Load(b2, 0, 0, -1, 0, 0); s->files.push_back(h); EffectSystem_AddPack((int)h, 0, 0); } Chara_LoadCamBank(s);
         { int n = s->kind; if (n == 0x39 || n == 0x3A || n == 0x3B || n == 0x3C || n == 0x3D) { Actor_SetPos(s->actor, 0.0f, -0.3f, 0.0f); }
         else if (n == 0x43 || n == 0x44 || n == 0x45 || n == 0x46 || n == 0x47) { Actor_SetPos(s->actor, 0.0f, -0.3f, 0.0f); }
@@ -75,7 +75,7 @@ Battle *bt = Battle_Get();
                 else if (bt->flags & 0x100000) { if (s->side == 0 || s->side == 1) Mv(s, 0x10, z); }
             }
         }
-        if (s->kind == 0x28) { s->f1248 = 1; BattleUnit_LoadProp(s, 0.1f, D_089B0AB0, D_089B0ACC); BattleProp_LoadUvAnim(s->f10, D_089B0AE4); BattleProp_PlayMotion(s->f10, 0, 1); BattleUnit_CreateEffect(s, 0x335200F, 999, -1, 4, 0x100); }
+        if (s->kind == 0x28) { s->f1248 = 1; BattleUnit_LoadProp(s, 0.1f, s_chr_kia_kia_skull_psp_Im, s_chr_kia_kia_skull_mob); BattleProp_LoadUvAnim(s->f10, s_chr_kia_kia_skull_Imta); BattleProp_PlayMotion(s->f10, 0, 1); BattleUnit_CreateEffect(s, 0x335200F, 999, -1, 4, 0x100); }
         if (a6 == 2 && s->kind == 0x18) Chara_SetDeathTextures(m->textures, 1);
     }
 }

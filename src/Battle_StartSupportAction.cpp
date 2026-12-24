@@ -6,7 +6,7 @@ extern "C" {
 
 struct In { int v[4]; int Part() const { int r = -1; if (v[1] >= 0 && v[2] >= 0) r = 0x1F400CE; else if (v[3] >= 0) r = 0x1F400CA; return r; } };
 struct BattleHudView : BattleHud { int *Bp() { return &f720; }     inline int Cc(int i) { HudSlot *p = f898; return p[i].d; } };
-extern char D_089B08C8[1], D_089B08D4[1];
+extern char s_skl_name_pc[1], s_skl_name_enm[1];
 void BattleUnit_Show(BattleUnit *, int, int, void *);
 void Battle_PlaceSupportUnit(Battle *, int);
 void Battle_ClearExtraSkillAt(Battle *, int);
@@ -97,13 +97,13 @@ void Battle_StartSupportAction(Battle *b)
                 int kind = 3;
                 HudHelp_Set(&h->f720, kind, i, part);
                 if (i == 0) {
-                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08C8, 1);
-                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08D4, 0);
-                    Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08C8, ((BattleHudView *)b->hud)->f728);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_pc, 1);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_enm, 0);
+                    Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_pc, ((BattleHudView *)b->hud)->f728);
                 } else if (i == 1) {
-                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08D4, 1);
-                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08C8, 0);
-                    Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, D_089B08D4, ((BattleHudView *)b->hud)->f728);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_enm, 1);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_pc, 0);
+                    Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_enm, ((BattleHudView *)b->hud)->f728);
                 }
             }
         }

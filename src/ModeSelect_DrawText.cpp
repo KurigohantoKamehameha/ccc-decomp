@@ -2,7 +2,7 @@
 #include "game/layout.h"
 
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-extern "C" char D_089B7EDC[1];
+extern "C" char s_font_00_3[1];
 extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
 extern "C" int Mob_FindPart(struct Script *, const char *);
 extern "C" Color Mob_GetPartColor(struct Script *, int);
@@ -12,7 +12,7 @@ extern "C" void Text_Draw(float, float, int, int, const char *, int, unsigned in
 struct Card { char pad[0x48]; Mob *frame; char pad4C[4]; Layout layout; char chunk[0x1F4 - 0xB0]; int textId; void tint(Color c) { for (int i = 0; i < layout.partCount; i++) { Layout_SetPartAlpha(&layout, i, c); } } };
 extern "C" void ModeSelect_DrawText(Card *card)
 {
-    int part = Mob_FindPart(card->frame->layout, D_089B7EDC);
+    int part = Mob_FindPart(card->frame->layout, s_font_00_3);
     if (part == -1) {
         return;
     }

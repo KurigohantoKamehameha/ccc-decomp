@@ -3,7 +3,7 @@ struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(float a, 
 struct Cam { char p[0x330]; V f330, f340; char q[0x30]; V f380; };
 extern "C" {
 extern void *g_Title; extern int g_TitleText, g_TitleTextSize; extern void *g_TitleEffectPack; extern Cam *g_Camera; extern void *g_Sound;
-extern char D_089BB41C[1], D_089BB43C[1], D_089BB45C[1], D_089BB478[1], D_089BB494[1], D_089BB4AC[1];
+extern char s_interface_title_title_main_dat[1], s_interface_title_title_bg_dat[1], s_interface_title_0000_txb[1], s_interface_title_0001_mob[1], s_interface_title_msg_bin[1], s_effect_field_ef_title_efp[1];
 int LayoutRes_Load(void *, int, int); int TexBank_Load(void *, int, int); int ResTable_Add(void *, int); void *LayoutRes_Get(int, int);
 void Mob_MoveRootParts(void *, V *); void Mob_SetFrame(void *, int); void Mob_SetPriority(void *, int); void FileRef_Load(void *, void *, void *);
 void *File_Load(void *, int, int, int, int, int); void EffectSystem_AddPack(void *, int, int); void GameCamera_SetMode(Cam *, int, int); void GameCamera_SetFov(Cam *, float); void GameCamera_SetRoll(Cam *, float);
@@ -20,18 +20,18 @@ void Title_LoadAssets(void)
     pos.y = 136.0f;
     pos.z = 0.0f;
     if (!g_Title) {
-        LayoutRes_Load(D_089BB41C, 0x43, 1);
-        LayoutRes_Load(D_089BB43C, 0x42, 1);
-        TexBank_Load(D_089BB45C, 0x10E, 0);
-        ResTable_Add(D_089BB478, 0x1B);
+        LayoutRes_Load(s_interface_title_title_main_dat, 0x43, 1);
+        LayoutRes_Load(s_interface_title_title_bg_dat, 0x42, 1);
+        TexBank_Load(s_interface_title_0000_txb, 0x10E, 0);
+        ResTable_Add(s_interface_title_0001_mob, 0x1B);
         Mob_MoveRootParts(LayoutRes_Get(0x43, 1), &pos);
         Mob_SetFrame(LayoutRes_Get(0x43, 1), 0x10E);
         Mob_SetPriority(LayoutRes_Get(0x43, 1), 6);
         Mob_MoveRootParts(LayoutRes_Get(0x42, 1), &pos);
         Mob_SetFrame(LayoutRes_Get(0x42, 1), 0x10E);
         Mob_SetPriority(LayoutRes_Get(0x42, 1), 0);
-        FileRef_Load(D_089BB494, &g_TitleText, &g_TitleTextSize);
-        g_TitleEffectPack = File_Load(D_089BB4AC, 0, 0, -1, 0, 0);
+        FileRef_Load(s_interface_title_msg_bin, &g_TitleText, &g_TitleTextSize);
+        g_TitleEffectPack = File_Load(s_effect_field_ef_title_efp, 0, 0, -1, 0, 0);
         EffectSystem_AddPack(g_TitleEffectPack, 1, 0);
         if (g_Camera) {
             GameCamera_SetMode(g_Camera, 5, 0);

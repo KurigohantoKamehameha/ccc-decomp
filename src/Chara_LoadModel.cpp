@@ -16,31 +16,31 @@ struct ScriptS;
 
 extern "C" {
 extern Group g_ActorMgr[4]; extern GS g_GameState; extern SaveD g_Save; extern char g_CharaNames[1][5]; extern char *g_ArrayHeaderSize; extern char g_CommonModelA[1], g_CommonModelB[1];
-extern const char D_089AEF64[1];
-extern const char D_089AEF78[1];
-extern const char D_089AF158[1];
-extern const char D_089AF178[1];
-extern const char D_089AF194[1];
-extern const char D_089AF1A8[1];
-extern const char D_089AF1C0[1];
-extern const char D_089AF1D4[1];
-extern const char D_089AF1E4[1];
-extern const char D_089AF1F8[1];
-extern const char D_089AF208[1];
-extern const char D_089AF21C[1];
-extern const char D_089AF22C[1];
-extern const char D_089AF23C[1];
-extern const char D_089AF248[1];
-extern const char D_089AF258[1];
-extern const char D_089AF26C[1];
-extern const char D_089AF27C[1];
-extern const char D_089AF290[1];
-extern const char D_089AF2A0[1];
-extern const char D_089AF2B4[1];
-extern const char D_089AF2C4[1];
-extern const char D_089AF2D8[1];
-extern const char D_089AF2E8[1];
-extern const char D_089AF2FC[1];
+extern const char s_chr_s_0000_ex_dat[1];
+extern const char s_chr_s_0000_dat[1];
+extern const char s_chr_s_04d_1d_1d_psp_ex_Im[1];
+extern const char s_chr_s_04d_1d_1d_psp_Im[1];
+extern const char s_chr_s_04d_psp_Im[1];
+extern const char s_chr_s_0002_d_ex_mob[1];
+extern const char s_chr_s_0002_d_mob[1];
+extern const char s_chr_s_0002_mob[1];
+extern const char s_chr_s_0005_d_mob[1];
+extern const char s_chr_s_0005_mob[1];
+extern const char s_chr_s_obj_ex_dat[1];
+extern const char s_chr_s_obj_dat[1];
+extern const char s_chr_s_0004_tab[1];
+extern const char s_shadowShape[1];
+extern const char s_peafowl_bShape[1];
+extern const char s_chr_s_0000_d_fcb[1];
+extern const char s_chr_s_0000_fcb[1];
+extern const char s_chr_s_0002_d_txb[1];
+extern const char s_chr_s_0002_txb[1];
+extern const char s_chr_s_0003_d_txb[1];
+extern const char s_chr_s_0003_txb[1];
+extern const char s_chr_s_0010_d_txb[1];
+extern const char s_chr_s_0010_txb[1];
+extern const char s_chr_s_0011_d_txb[1];
+extern const char s_chr_s_0011_txb[1];
 Data *Chara_LoadData(int, int, int, int, int); void *Heap3_NewTagged(int, int); void Actor_Ctor(Actor *); void *Mem_New(int); void DList_InsertAfter(Node *, Node *);
 void Actor_SetDrawDistance(Actor *, float); void *memset(void *, int, unsigned); void *memcpy(void *, const void *, unsigned); int sprintf(char *, const char *, ...); void CharaData_GetScript(Data *, void *, char *);
 int Heap3_NewArrayTagged(char *, int); Script *func_0898854C(void *, int, int, Script *(*)(Script *), int); Script *__vec_new(void *, int, int, Script *(*)(Script *)); int Area_GetFloor(int);
@@ -98,9 +98,9 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
         Actor_SetDrawDistance(a, 16.0f);
     memset(a->name, 0, 0x10);
     if (a->f20 & 2)
-        sprintf(path, D_089AEF64, name);
+        sprintf(path, s_chr_s_0000_ex_dat, name);
     else
-        sprintf(path, D_089AEF78, name);
+        sprintf(path, s_chr_s_0000_dat, name);
     CharaData_GetScript(data, ((char *)&a->script), path);
     a->script.subCount = 2;
     if (async)
@@ -148,12 +148,12 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     if (data->f10 >= 0)
     {
         if (a->f20 & 2)
-            sprintf(path, D_089AF158, name, variant, data->f10, 0);
+            sprintf(path, s_chr_s_04d_1d_1d_psp_ex_Im, name, variant, data->f10, 0);
         else
-            sprintf(path, D_089AF178, name, variant, data->f10, 0);
+            sprintf(path, s_chr_s_04d_1d_1d_psp_Im, name, variant, data->f10, 0);
     }
     else
-        sprintf(path, D_089AF194, name, variant);
+        sprintf(path, s_chr_s_04d_psp_Im, name, variant);
     CharaData_GetModel(data, &a->resource, path, async);
     a->fA9C = variant;
     if (player)
@@ -170,12 +170,12 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     if (data->f10 >= 0)
     {
         if (a->f20 & 2)
-            sprintf(path, D_089AF1A8, name, data->f10);
+            sprintf(path, s_chr_s_0002_d_ex_mob, name, data->f10);
         else
-            sprintf(path, D_089AF1C0, name, data->f10);
+            sprintf(path, s_chr_s_0002_d_mob, name, data->f10);
     }
     else
-        sprintf(path, D_089AF1D4, name);
+        sprintf(path, s_chr_s_0002_mob, name);
     int out;
     CharaData_GetMotionPak(data, 0, &out, path, 0, async);
     MotionSet_SetPak((Shp *)a->model, 0, out);
@@ -196,9 +196,9 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     if (second)
     {
         if (data->f10 >= 0)
-            sprintf(path, D_089AF1E4, name, data->f10);
+            sprintf(path, s_chr_s_0005_d_mob, name, data->f10);
         else
-            sprintf(path, D_089AF1F8, name);
+            sprintf(path, s_chr_s_0005_mob, name);
         CharaData_GetMotionPak(data, 4, &out, path, 0, async);
         MotionSet_SetPak((Shp *)a->model, 4, out);
     }
@@ -206,14 +206,14 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     if ((a->settings->flags & 2) && player && a->f10 + 10 < 32)
     {
         if (alt)
-            sprintf(path, D_089AF208, name);
+            sprintf(path, s_chr_s_obj_ex_dat, name);
         else
-            sprintf(path, D_089AF21C, name);
+            sprintf(path, s_chr_s_obj_dat, name);
         FieldObj_LoadScript(path, a->f10 + 10);
     }
     if (a->settings->flags & 4)
     {
-        sprintf(path, D_089AF22C, name);
+        sprintf(path, s_chr_s_0004_tab, name);
         CharaData_GetUvAnimPak(data, (int *)&a->attachment, path, 0);
         MotionSet_SetUvAnims((Shp *)a->model, (int)a->attachment);
     }
@@ -250,8 +250,8 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
         Actor_SetHands(a, 0, 0, 0);
         Actor_SetHands(a, 1, 0, 0);
     }
-    Model_ShowMesh(&a->resource, D_089AF23C, 0);
-    Model_ShowMesh(&a->resource, D_089AF248, 0);
+    Model_ShowMesh(&a->resource, s_shadowShape, 0);
+    Model_ShowMesh(&a->resource, s_peafowl_bShape, 0);
     Actor_ShowWeapon(a, 0, 0);
     Actor_ShowWeapon(a, 1, 0);
     Actor_ShowWeapon(a, 2, 0);
@@ -337,9 +337,9 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->f10 >= 0)
-            sprintf(buf, D_089AF258, Chara_GetSlot(id), data->f10);
+            sprintf(buf, s_chr_s_0000_d_fcb, Chara_GetSlot(id), data->f10);
         else
-            sprintf(buf, D_089AF26C, Chara_GetSlot(id));
+            sprintf(buf, s_chr_s_0000_fcb, Chara_GetSlot(id));
         int file = File_Load(buf, 0, 0, -1, 0, 0);
         if (file)
         {
@@ -354,9 +354,9 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->f10 >= 0)
-            sprintf(buf, D_089AF27C, Chara_GetSlot(id), data->f10);
+            sprintf(buf, s_chr_s_0002_d_txb, Chara_GetSlot(id), data->f10);
         else
-            sprintf(buf, D_089AF290, Chara_GetSlot(id));
+            sprintf(buf, s_chr_s_0002_txb, Chara_GetSlot(id));
         ActorTextures_Load(((char *)&a->f9A4), buf);
     }
     if (a->settings->flags & 0x400)
@@ -364,9 +364,9 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->f10 >= 0)
-            sprintf(buf, D_089AF2A0, Chara_GetSlot(id), data->f10);
+            sprintf(buf, s_chr_s_0003_d_txb, Chara_GetSlot(id), data->f10);
         else
-            sprintf(buf, D_089AF2B4, Chara_GetSlot(id));
+            sprintf(buf, s_chr_s_0003_txb, Chara_GetSlot(id));
         ActorTextures_Load(((char *)&a->f9C4), buf);
     }
     if (a->settings->flags & 0x800)
@@ -374,9 +374,9 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
         char buf[0x80];
         memset(buf, 0, 0x80);
         if (data->f10 >= 0)
-            sprintf(buf, D_089AF2C4, Chara_GetSlot(id), data->f10);
+            sprintf(buf, s_chr_s_0010_d_txb, Chara_GetSlot(id), data->f10);
         else
-            sprintf(buf, D_089AF2D8, Chara_GetSlot(id));
+            sprintf(buf, s_chr_s_0010_txb, Chara_GetSlot(id));
         ActorTextures_Load(((char *)&a->f9E8), buf);
         a->f9E8.f1C = 0;
     }
@@ -386,9 +386,9 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
             char buf[0x80];
             memset(buf, 0, 0x80);
             if (data->f10 >= 0)
-                sprintf(buf, D_089AF2E8, Chara_GetSlot(id), data->f10);
+                sprintf(buf, s_chr_s_0011_d_txb, Chara_GetSlot(id), data->f10);
             else
-                sprintf(buf, D_089AF2FC, Chara_GetSlot(id));
+                sprintf(buf, s_chr_s_0011_txb, Chara_GetSlot(id));
             ActorTextures_Load(((char *)&a->f9E8), buf);
             a->f9E8.f1C = (void *)1;
         }

@@ -5,7 +5,7 @@ struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) {
 struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d; Uc e; };
 struct S { char p[0xB0]; char fB0[0x190]; char lay[0x60]; char l2A0[0xA10]; char seq[0x10]; int state; Req req; char q[0x9C]; const char *fDC0; };
-extern const char *g_ShopShopCgr02Part, *g_ShopSharCsr00Part; extern int g_LayoutHidden; extern const char Shop_UpdateCategoryMenu_method[1], D_089BA670[1];
+extern const char *g_ShopShopCgr02Part, *g_ShopSharCsr00Part; extern int g_LayoutHidden; extern const char Shop_UpdateCategoryMenu_method[1], s_shar_32x32_00_6[1];
 void Layout_SetPartNamed(void *, const char *, int); void Layout_ClearFlags(void *, int); void Layout_SetFlags(void *, int); void Layout_ResetParts(void *); bool Shop_IsPrevState(void *, const char *); void Layout_PlayMotion(void *, int, int, int); void Shop_SetPhase(void *, int); void FadeRect_FadeIn(void *); void FadeRect_FadeOut(void *); void Shop_SetParam(void *, const Req *); void Layout_SetPartOffsetNamed(void *, const char *, V *); int Layout_GetFrame(void *); void Shop_SelectNext(S *); void Shop_SelectPrev(S *); int Layout_IsMotionStop(void *); int MenuInput_SelectUpDownWrap(int *, int, int); int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(int); void Shop_PlayCategoryVoice(S *); void Shop_SetState(void *, const char *, int);
 }
 inline void Leave(S *s)
@@ -37,7 +37,7 @@ extern "C" void Shop_UpdateTopMenu(S *s)
         }
         Shop_SetParam(s->seq, &r);
         V p(0.0f, r.v0 * 21.0f);
-        Layout_SetPartOffsetNamed(s->lay, D_089BA670, &p);
+        Layout_SetPartOffsetNamed(s->lay, s_shar_32x32_00_6, &p);
         s->fDC0 = g_ShopSharCsr00Part;
         Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
         break;
@@ -62,7 +62,7 @@ extern "C" void Shop_UpdateTopMenu(S *s)
                 Layout_PlayMotion(s->lay, 4, 1, 0);
             }
             V p(0.0f, cur * 21.0f);
-            Layout_SetPartOffsetNamed(s->lay, D_089BA670, &p);
+            Layout_SetPartOffsetNamed(s->lay, s_shar_32x32_00_6, &p);
             Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
             bool ok = false, back = false;
             if (MenuInput_IsCirclePressed(3)) {

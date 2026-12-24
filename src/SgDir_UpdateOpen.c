@@ -13,11 +13,11 @@ typedef struct {
 } Menu;
 
 extern const char SgDir_UpdateClose_method[1];
-extern const char D_089B9FB4[1];
-extern const char D_089B9FC4[1];
-extern const char D_089B9FD4[1];
-extern const char D_089B9FE4[1];
-extern const char D_089B9FF0[1];
+extern const char s_shar_32x32_01_4[1];
+extern const char s_shar_32x32_02_3[1];
+extern const char s_shar_32x32_03_2[1];
+extern const char s_sg_lv_00[1];
+extern const char s_sg_lv_01[1];
 extern void Layout_Setup(Layout *, int, int, int, int, int);
 extern void Layout_SetPartNamed(Layout *, const char *, int);
 extern int Layout_IsMotionStop(Layout *);
@@ -31,21 +31,21 @@ void SgDir_UpdateOpen(Menu *menu)
         Layout *layout = &menu->layout;
         Layout_Setup(layout, 0x428, 0x428, 0x266, 1, 1);
         int initial = 0x134000C;
-        Layout_SetPartNamed(layout, D_089B9FB4, initial);
-        Layout_SetPartNamed(layout, D_089B9FC4, initial);
-        Layout_SetPartNamed(layout, D_089B9FD4, initial);
+        Layout_SetPartNamed(layout, s_shar_32x32_01_4, initial);
+        Layout_SetPartNamed(layout, s_shar_32x32_02_3, initial);
+        Layout_SetPartNamed(layout, s_shar_32x32_03_2, initial);
         switch (menu->selection) {
         case 0:
-            Layout_SetPartNamed(layout, D_089B9FE4, 0x2660001);
-            Layout_SetPartNamed(layout, D_089B9FF0, 0x2660002);
+            Layout_SetPartNamed(layout, s_sg_lv_00, 0x2660001);
+            Layout_SetPartNamed(layout, s_sg_lv_01, 0x2660002);
             break;
         case 1:
-            Layout_SetPartNamed(layout, D_089B9FE4, 0x2660002);
-            Layout_SetPartNamed(layout, D_089B9FF0, 0x2660003);
+            Layout_SetPartNamed(layout, s_sg_lv_00, 0x2660002);
+            Layout_SetPartNamed(layout, s_sg_lv_01, 0x2660003);
             break;
         case 2:
-            Layout_SetPartNamed(layout, D_089B9FE4, 0x2660003);
-            Layout_SetPartNamed(layout, D_089B9FF0, 0x2660004);
+            Layout_SetPartNamed(layout, s_sg_lv_00, 0x2660003);
+            Layout_SetPartNamed(layout, s_sg_lv_01, 0x2660004);
             break;
         }
         Layout_PlayMotion(layout, 0, 1, 0);

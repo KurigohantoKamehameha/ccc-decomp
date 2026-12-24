@@ -17,7 +17,7 @@ extern "C" {
 R SgList_GetCurrent(void); void SgEntry_Dtor(Info *, int);
 extern Save g_Save;
 extern const char *g_MainMenuMainTrigger00Part, *g_MainMenuMainServantImgPart, *g_MainMenuSharNo0001Part, *g_MainMenuMainMasterImgPart, *g_MainMenuSharNo0002Part, *g_MainMenuSharNo0100Part, *g_MainMenuMainMoneyPart, *g_MainMenuFont00Part, *g_MainMenuSharNo0000Part, *g_MainMenuMainHpGatePart, *g_MainMenuSharNo0001Part2, *g_MainMenuMainMpGage00Part, *g_MainMenuSharNo0002Part2, *g_MainMenuMainMpGage01Part;
-extern const char D_089B7A84[1], D_089B7A90[1], D_089B7AA0[1], D_089B7AAC[1], D_089B7AB8[1], D_089B7AC4[1], D_089B7AD0[1];
+extern const char s_main_comp[1], s_main_trigger[1], s_main_sgno[1], s_main_sg1[1], s_main_sg2[1], s_main_sg3[1], s_main_cgr_01[1];
 extern int D_089B7B00[1], D_089B7B30[1];
 void Layout_ShowPartNamed(Layout *, const char *, bool); int Layout_GetPartPriorityNamed(Layout *, const char *); void Layout_SetPartPriorityNamed(Layout *, const char *, int); void Layout_SetPartNamed(Layout *, const char *, int);
 void MainMenu_DrawTextAtPart(S *, int, int, const char *); int Layout_FindPart(Layout *, const char *); Color Layout_GetPartColor(Layout *, int); void Layout_SetPartColor(Layout *, int, Color); int Flag_Get(int); void Layout_Draw(Layout *);
@@ -36,32 +36,32 @@ extern "C" void MainMenu_Draw(S *s)
         Info st;
         *(R *)&st = SgList_GetCurrent();
         Layout *lay = &s->l180;
-        Layout_ShowPartNamed(lay, D_089B7A84, false);
-        Layout_ShowPartNamed(lay, D_089B7A90, false);
-        Layout_ShowPartNamed(lay, D_089B7AA0, false);
+        Layout_ShowPartNamed(lay, s_main_comp, false);
+        Layout_ShowPartNamed(lay, s_main_trigger, false);
+        Layout_ShowPartNamed(lay, s_main_sgno, false);
         int ok = st.ok, busy = st.busy;
         Layout *l2 = &s->l120;
         if (ok == 1 && !busy) {
             int d = Layout_GetPartPriorityNamed(lay, g_MainMenuMainTrigger00Part) + 1;
-            Layout_SetPartPriorityNamed(lay, D_089B7A84, d);
-            Layout_SetPartPriorityNamed(lay, D_089B7A90, d);
-            Layout_SetPartPriorityNamed(lay, D_089B7AA0, d);
-            Layout_ShowPartNamed(lay, D_089B7A90, true);
-            Layout_ShowPartNamed(lay, D_089B7AA0, true);
+            Layout_SetPartPriorityNamed(lay, s_main_comp, d);
+            Layout_SetPartPriorityNamed(lay, s_main_trigger, d);
+            Layout_SetPartPriorityNamed(lay, s_main_sgno, d);
+            Layout_ShowPartNamed(lay, s_main_trigger, true);
+            Layout_ShowPartNamed(lay, s_main_sgno, true);
             int n = st.n;
             switch (n) {
             case 0:
-                Layout_SetPartNamed(lay, D_089B7AA0, 0x12C0035);
+                Layout_SetPartNamed(lay, s_main_sgno, 0x12C0035);
                 break;
             case 1:
-                Layout_SetPartNamed(lay, D_089B7AA0, 0x12C002D);
+                Layout_SetPartNamed(lay, s_main_sgno, 0x12C002D);
                 break;
             case 2:
-                Layout_SetPartNamed(lay, D_089B7AA0, 0x12C002E);
+                Layout_SetPartNamed(lay, s_main_sgno, 0x12C002E);
                 break;
             case 3:
-                Layout_SetPartNamed(lay, D_089B7AA0, 0x12C002F);
-                Layout_ShowPartNamed(lay, D_089B7A84, true);
+                Layout_SetPartNamed(lay, s_main_sgno, 0x12C002F);
+                Layout_ShowPartNamed(lay, s_main_comp, true);
                 break;
             }
             int a = st.a;
@@ -95,12 +95,12 @@ extern "C" void MainMenu_Draw(S *s)
             int t1 = n > 0 ? id : -1;
             int t2 = n >= 2 ? id + 1 : -1;
             int t3 = n >= 3 ? id + 2 : -1;
-            MainMenu_DrawTextAtPart(s, t1, fb, D_089B7AAC);
-            MainMenu_DrawTextAtPart(s, t2, fb, D_089B7AB8);
-            MainMenu_DrawTextAtPart(s, t3, fb, D_089B7AC4);
+            MainMenu_DrawTextAtPart(s, t1, fb, s_main_sg1);
+            MainMenu_DrawTextAtPart(s, t2, fb, s_main_sg2);
+            MainMenu_DrawTextAtPart(s, t3, fb, s_main_sg3);
         }
         {
-            int part = Layout_FindPart(l2, D_089B7AD0);
+            int part = Layout_FindPart(l2, s_main_cgr_01);
             Color pc = Layout_GetPartColor(l2, part);
             if (Flag_Get(0x43)) {
                 pc.rgba[0] = 0x1E;
