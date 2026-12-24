@@ -32,8 +32,8 @@ int FieldDirectory_Find(int, Dir *);
 char *Path_GetExt(char *);
 int strcmp(const char *, const char *);
 char *strstr(const char *, const char *);
-int FieldTex_FindId(char *);
-int FieldModel_FindIdByPath(char *);
+int BustTex_FindIdByPath(char *);
+int DungeonIcon_FindIdByPath(char *);
 void TexBank_Free(int);
 void Sound_FreeBank(void *, int);
 extern void *g_Sound;
@@ -97,8 +97,8 @@ extern "C" void BgField_Unload(Obj *o) {
                 char *name = dir.e[i];
                 char *ext = Path_GetExt(name);
                 if (ext) {
-                    if (!strcmp(ext, D_08A1FE54) && strstr(name, D_08A1FE24)) { int id = FieldTex_FindId(name); if (id >= 0) TexBank_Free(id); }
-                    else if (!strcmp(ext, D_08A1FE54) && strstr(name, D_08A1FE34)) { int id = FieldModel_FindIdByPath(name); if (id >= 0) TexBank_Free(id); }
+                    if (!strcmp(ext, D_08A1FE54) && strstr(name, D_08A1FE24)) { int id = BustTex_FindIdByPath(name); if (id >= 0) TexBank_Free(id); }
+                    else if (!strcmp(ext, D_08A1FE54) && strstr(name, D_08A1FE34)) { int id = DungeonIcon_FindIdByPath(name); if (id >= 0) TexBank_Free(id); }
                 }
             }
         }

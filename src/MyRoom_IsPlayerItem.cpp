@@ -1,15 +1,15 @@
 #include "game/save.h"
 struct Actor;
 extern "C" Actor *Actor_FindById(int);
-extern "C" int func_0880B5A4(Actor *);
-extern "C" int func_0880B5AC(Actor *);
+extern "C" int Actor_GetMaleCostumePart1(Actor *);
+extern "C" int Actor_GetFemaleCostumePart1(Actor *);
 extern "C" int MyRoom_IsPlayerItem(void *o, int x)
 {
     Actor *a = Actor_FindById(g_Save.f8);
     if (!a) return 0;
     unsigned int v = -1;
     if (g_Save.f8 == 0) {
-        switch (func_0880B5A4(a)) {
+        switch (Actor_GetMaleCostumePart1(a)) {
         case 0: v = 0x1A; break;
         case 1: v = 0x1B; break;
         case 2: v = 0x1C; break;
@@ -17,7 +17,7 @@ extern "C" int MyRoom_IsPlayerItem(void *o, int x)
         case 4: v = 0x1E; break;
         }
     } else if (g_Save.f8 == 1) {
-        switch (func_0880B5AC(a)) {
+        switch (Actor_GetFemaleCostumePart1(a)) {
         case 0: v = 0x20; break;
         case 1: v = 0x21; break;
         case 2: v = 0x22; break;

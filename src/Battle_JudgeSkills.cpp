@@ -2,7 +2,7 @@
 #include "game/battle.h"
 struct Ls { BattleUnit *u[4]; BattleUnit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } bool Has(int i) const { return At(i) != 0; } };
 
-extern "C" { int BattleCmd_IsSkill(int); int Battle_GetUnitActionForCmd(Battle *, int, int, int); void Flag_Split(int, int *, int *); int Chara_GetSkill(int, int, unsigned char, int); int func_08837374(int); bool BattleUnit_CanUseSkill(BattleUnit *, int, int); int Chara_GetAgility(int); int SkillData_Get1C(int); int SkillData_Get1A(int); }
+extern "C" { int BattleCmd_IsSkill(int); int Battle_GetUnitActionForCmd(Battle *, int, int, int); void Flag_Split(int, int *, int *); int Chara_GetSkill(int, int, unsigned char, int); int BattleAction_GetSkillSlot(int); bool BattleUnit_CanUseSkill(BattleUnit *, int, int); int Chara_GetAgility(int); int SkillData_Get1C(int); int SkillData_Get1A(int); }
 inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
 inline bool Any(const int *u, int f) { const int (*p)[3] = (const int (*)[3])u; int n = 0; for (int i = 0; i < 7; i++) if (Bt(p, i, f)) n++; return n > 0; }
 extern "C" int Battle_JudgeSkills(Battle *s, int *act, int g, unsigned char *out)
@@ -25,7 +25,7 @@ extern "C" int Battle_JudgeSkills(Battle *s, int *act, int g, unsigned char *out
                 a = Battle_UnitAt(s->units, i);
                 sk[i] = Chara_GetSkill(((int)a->actor), 0xA, f, 0);
             } else {
-                int k = func_08837374(m);
+                int k = BattleAction_GetSkillSlot(m);
                 a = Battle_UnitAt(s->units, i);
                 sk[i] = Chara_GetSkill(((int)a->actor), k, f, 0);
             }
@@ -100,7 +100,7 @@ extern "C" int Battle_JudgeSkills(Battle *s, int *act, int g, unsigned char *out
                     a = Battle_UnitAt(s->units, i);
                     k = Chara_GetSkill(((int)a->actor), 0xA, f, 0);
                 } else {
-                    int m2 = func_08837374(m);
+                    int m2 = BattleAction_GetSkillSlot(m);
                     a = Battle_UnitAt(s->units, i);
                     k = Chara_GetSkill(((int)a->actor), m2, f, 0);
                 }

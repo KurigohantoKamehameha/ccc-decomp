@@ -88,7 +88,7 @@ extern "C" void Actor_SetPath(Act *, int *);
 extern "C" void Actor_FollowPath(Act *);
 extern "C" Act *Actor_FindByName(int *);
 extern "C" void Actor_StartTint(Act *, int, int, int, int);
-extern "C" void func_0882A4A4(Act *);
+extern "C" void Actor_ResetAiDash(Act *);
 extern "C" void Actor_TurnTowardPosition(Act *, Vec3WA *, float);
 extern "C" void Actor_HaltMove(Act *);
 extern "C" int Actor_IsMoveDone(Act *);
@@ -789,7 +789,7 @@ extern "C" int *ScriptOp_19(Script *s)
         s->pc = s->pc + 1;
         break;
     case 28:
-        func_0882A4A4(A);
+        Actor_ResetAiDash(A);
         s->pc += 1;
         break;
     case 29: {

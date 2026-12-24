@@ -23,7 +23,7 @@ extern void ActorMgr_Remove(Actor *);
 extern void Actor_DeleteLookPose(Actor *);
 extern void Actor_ReleaseLookAtNpc(Actor *);
 extern void CharaData_ReleaseModel(CharacterData *, void *);
-extern void func_0881E82C(int, int, unsigned char);
+extern void Chara_FreeDungeonIcon(int, int, unsigned char);
 extern void ActorTextures_Release(void *);
 extern void Shadow_Delete(void *);
 extern void Chara_FreeTextures(void *);
@@ -68,7 +68,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     }
     CharaData_ReleaseModel(entry, ((char *)&actor->resource));
     if (full && (actor->settings->flags & 0x2000))
-        func_0881E82C(actor->id, actor->variant, (actor->f20 & 2) != 0);
+        Chara_FreeDungeonIcon(actor->id, actor->variant, (actor->f20 & 2) != 0);
 
     ActorTextures_Release(((char *)&actor->f9E8));
     ActorTextures_Release(((char *)&actor->f9C4));

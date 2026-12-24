@@ -12,8 +12,8 @@ void func_0882A3C0(Actor *);
 void Actor_RunAiScript(Actor *, int, int);
 int Event_IsActive(void);
 
-void func_0882A4A4(Actor *);
-void func_0882A538(Actor *);
+void Actor_ResetAiDash(Actor *);
+void Actor_ResetAiPause(Actor *);
 void Actor_HaltMove(Actor *);
 void func_0882A5C8(Actor *);
 }
@@ -45,13 +45,13 @@ extern "C" void Actor_UpdateAi(Actor *s)
             if (r <= ((Par *)s->f94C)->f24)
                 s->aiFlags |= 8;
             else
-                func_0882A4A4(s);
+                Actor_ResetAiDash(s);
         }
         if (s->f3BC) {
             s->f3BC -= 0x100;
             if (s->f3BC <= 0) {
                 s->f3BC = 0;
-                func_0882A538(s);
+                Actor_ResetAiPause(s);
             }
         } else if (s->f3B8 && --s->f3B8 == 0) {
             int r = rand() % 100 + 1;
@@ -60,7 +60,7 @@ extern "C" void Actor_UpdateAi(Actor *s)
                 s->f3BC = Range(p->f30, p->f2C) << 8;
                 Actor_HaltMove(s);
             } else
-                func_0882A538(s);
+                Actor_ResetAiPause(s);
         }
         if (s->flags & 0x1000) {
             if (s->f3C4) {

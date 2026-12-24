@@ -13,7 +13,7 @@ extern "C" {
 int Equip_ListOwned(Slot *, int, int);
 const char *Equip_GetSkillName(Item *);
 const char *Command_FormatBoostMp(Item *);
-void func_088BCB10(Item *, int, int *, int *);
+void Equip_GetSkillIcons(Item *, int, int *, int *);
 void Equip_GetEffectIcons(Item *, int, int *, int *);
 void Surface_SetResource(void *, int);
 extern int D_089BB8A4;
@@ -46,7 +46,7 @@ extern "C" void EquipMenu_DrawDetail(S *s, Item *it)
     if (n <= 0 || (!text && !mp && s->fAF0 == 0))
         ok = 0;
     int a = -1, b = -1;
-    func_088BCB10(it, s->fAF0, &a, &b);
+    Equip_GetSkillIcons(it, s->fAF0, &a, &b);
     Surface_SetResource(&s->s7E0[0], a);
     Surface_SetResource(&s->s7E0[1], b);
     if (ok) {

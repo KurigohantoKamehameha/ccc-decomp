@@ -23,7 +23,7 @@ extern int Model_GetPaletteKind(void *, int);
 extern int Model_GetPaletteFormat(void *, int);
 extern void Palette_SetColor(int, int, int, int, int, int, int, int);
 
-extern int func_0880B5AC(Actor *);
+extern int Actor_GetFemaleCostumePart1(Actor *);
 
 void Actor_SetLegColor(Actor *actor, const Color *colors, int count)
 {
@@ -41,7 +41,7 @@ void Actor_SetLegColor(Actor *actor, const Color *colors, int count)
     }
     int first = Model_GetPaletteKind(resource, index);
     int second = Model_GetPaletteFormat(resource, index);
-    switch (func_0880B5AC(actor)) {
+    switch (Actor_GetFemaleCostumePart1(actor)) {
     case 0: {
         int colorIndex = 0;
         if (colorIndex < count) do {

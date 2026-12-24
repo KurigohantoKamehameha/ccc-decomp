@@ -5,7 +5,7 @@ struct BattleUnitView : BattleUnit {
 };
 
 extern "C" {
-int func_08837C9C(Battle *, int);
+int Battle_IsThirdInChain(Battle *, int);
 int BattleCmd_IsSkill(int);
 int BattleUnit_IsAtNextCmdFrame(BattleUnitView *);
 int BattleUnit_IsAlive(BattleUnitView *);
@@ -27,7 +27,7 @@ extern "C" void Battle_JudgeNextCmds(Battle *b)
     int i = 0;
     int *cmds = b->actions;
     for (; i < 2; i += 1) {
-        if (func_08837C9C(b, i))
+        if (Battle_IsThirdInChain(b, i))
             return;
         if (At2(cmds, b->actionIdx) == 7)
             return;

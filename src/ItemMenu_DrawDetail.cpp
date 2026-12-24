@@ -17,7 +17,7 @@ extern "C" {
 void Surface_SetResource(void *, int);
 char *ItemMenu_GetEquipAt(S *, int, int *);
 char *ItemMenu_GetItemAt(S *, int, int *);
-void func_088BCB10(char *, int, int *, int *);
+void Equip_GetSkillIcons(char *, int, int *, int *);
 void Equip_GetEffectIcons(char *, int, int *, int *);
 extern const char *D_08A28B6C, *D_08A28B70, *D_08A28B74, *D_08A28B78;
 extern const Vec2 g_LayoutTextScale;
@@ -58,7 +58,7 @@ extern "C" void ItemMenu_DrawDetail(S *s)
         int e = 0;
         char *h = ItemMenu_GetEquipAt(s, idx, &e);
         int a = -1, b = -1;
-        func_088BCB10(h, s->fAC0, &a, &b);
+        Equip_GetSkillIcons(h, s->fAC0, &a, &b);
         Surface_SetResource(&s->pr[0].icon, a);
         Surface_SetResource(&s->pr[1].icon, b);
     }

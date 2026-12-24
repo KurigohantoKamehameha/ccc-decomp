@@ -10,7 +10,7 @@ extern int g_TaskList;
 extern int D_08A2C618;
 int FileBuf_Ctor();
 int PopupDialog_Ctor();
-int func_08874024();
+int PopupDialog_SetNoPause();
 int PopupDialog_SetMode();
 int PopupDialog_SetSelection();
 int Layout_Ctor();
@@ -52,7 +52,7 @@ int EquipMenu_Ctor(int param_1,undefined4 param_2,undefined4 param_3)
   *(undefined4 *)(param_1 + 0xb04) = 0;
   List_PushBack(g_TaskList,param_1);
   Task_SetPriority(param_1,7);
-  func_08874024(iVar1,1);
+  PopupDialog_SetNoPause(iVar1,1);
   PopupDialog_SetMode(iVar1,1);
   PopupDialog_SetSelection(iVar1,1);
   Task_SetState(param_1 + 0x8ec,&D_089B4F38,0);

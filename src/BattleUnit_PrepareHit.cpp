@@ -23,12 +23,12 @@ int BattleUnit_GetDamageCut(BattleUnitView *);
 int Chara_GetMaxHp(void *);
 int Chara_GetHp(void *);
 void Damage_CalcPhysical(void *, void *, Info *);
-int func_0882678C(int, int, int, bool);
+int Param_AddPercent(int, int, int, bool);
 }
 inline bool HasAt(Group *g, int i, int j) { int word, bit; Flag_Split(j, &word, &bit); return (g[i].flags[word] & (1 << bit)) != 0; }
 inline bool AnyAt(Group *g, int j) { int n = 0; for (int i = 0; i < 7; i++) if (HasAt(g, i, j)) n++; return n > 0; }
 inline int Rate(Tab *t, int k) { if (k == 1) return t->r[1]; if (k == 2) return t->r[2]; if (k == 3) return t->r[3]; if (k == 4) return t->r[4]; if (k == 5) return t->r[5]; if (k == 6) return t->r[6]; return t->r[0]; }
-inline int Mul(int a, int b, int c, bool d) { return func_0882678C(a, b, c, d); }
+inline int Mul(int a, int b, int c, bool d) { return Param_AddPercent(a, b, c, d); }
 extern "C" void BattleUnit_PrepareHit(BattleUnitView *s, int unused, unsigned char flag, int slot, int kind)
 {
     PendingEntry e;

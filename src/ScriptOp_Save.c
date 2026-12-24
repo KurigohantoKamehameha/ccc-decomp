@@ -24,26 +24,26 @@ int Event_SetActive();
 int Event_IsActive();
 int Day_GetIndexInRound();
 int Day_GetNumberInRound();
-int func_08805B58();
-int func_08805B68();
+int GameState_SetAiValue();
+int GameState_GetAiValue();
 int Flag_GetRareTreasure();
 int Flag_GetTreasure();
 int Flag_SetDoor();
 int Flag_GetDoor();
-int func_08805F44();
+int Flag_GetObject();
 int Flag_SetShieldLv1();
 int Flag_GetShieldLv1();
 int Flag_SetShieldLv2();
 int Flag_GetShieldLv2();
 int Flag_SetShieldLv3();
 int Flag_GetShieldLv3();
-int func_08806190();
-int func_088061D4();
+int Flag_SetFloorObjectInArea();
+int Flag_GetFloorObject();
 int Flag_SetJinakoDoor();
 int Flag_SetJinakoDoorInArea();
 int Flag_GetJinakoDoor();
-int func_088062DC();
-int func_088062E4();
+int Flag_SetAreaFloor();
+int Flag_GetAreaFloor();
 int Flag_SetShield();
 int Flag_GetShield();
 int Flag_SetShieldInArea();
@@ -54,8 +54,8 @@ int Actor_MakePartner();
 int Day_Advance();
 int Day_Set();
 int func_08806800();
-int func_0880682C();
-int func_088068B4();
+int Day_RequestNext();
+int Save_SnapshotParams();
 int Game_ReleaseAll();
 int Save_Reset();
 int Save_GetDifficulty();
@@ -131,10 +131,10 @@ int *ScriptOp_Save(Script *s)
         break;
     case 6:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_08805B58(*a);
+        GameState_SetAiValue(*a);
         break;
     case 7:
-        r = func_08805B68();
+        r = GameState_GetAiValue();
         s->res = r;
         s->res2 = r;
         s->pc += 1;
@@ -172,11 +172,11 @@ int *ScriptOp_Save(Script *s)
         s->pc += 1;
         break;
     case 15:
-        func_0880682C();
+        Day_RequestNext();
         s->pc += 1;
         break;
     case 16:
-        func_088068B4();
+        Save_SnapshotParams();
         s->pc += 1;
         break;
     case 17:
@@ -239,7 +239,7 @@ int *ScriptOp_Save(Script *s)
         break;
     case 31:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_08805F44(*a);
+        r = Flag_GetObject(*a);
         s->res = r;
         s->res2 = r;
         break;
@@ -279,7 +279,7 @@ int *ScriptOp_Save(Script *s)
         break;
     case 39:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_088061D4(*a);
+        r = Flag_GetFloorObject(*a);
         s->res = r;
         s->res2 = r;
         break;
@@ -295,11 +295,11 @@ int *ScriptOp_Save(Script *s)
         break;
     case 42:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_088062DC(*a, *b);
+        Flag_SetAreaFloor(*a, *b);
         break;
     case 43:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = func_088062E4(*a);
+        r = Flag_GetAreaFloor(*a);
         s->res = r;
         s->res2 = r;
         break;
@@ -322,7 +322,7 @@ int *ScriptOp_Save(Script *s)
         s->pc += 4;
         break;
     case 48:
-        func_08806190(s->pc[1], s->pc[2], s->pc[3]);
+        Flag_SetFloorObjectInArea(s->pc[1], s->pc[2], s->pc[3]);
         s->pc += 4;
         break;
     case 100:

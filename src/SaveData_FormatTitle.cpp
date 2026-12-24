@@ -9,8 +9,8 @@ extern const Pair D_08A1C588[86];
 extern const char D_08A1D190[1], D_08A1D198[1], D_08A1D1A4[1], D_08A1D1A8[1], D_08A1D1B0[1], D_08A1D1BC[1], D_08A1D1C4[1], D_08A1D1CC[1], D_08A1D1D4[1], D_08A1D1DC[1], D_08A1D1E4[1], D_08A1D1EC[1], D_08A1D1F4[1], D_08A1D1FC[1], D_08A1D200[1];
 extern char g_GlyphMap1[1];
 int Var_Get(int);
-int func_088077AC(void);
-int func_088077C8(void);
+int SaveData_IsClearData(void);
+int SaveData_GetNameShift(void);
 int sprintf(char *, const char *, ...);
 void sceVfpuMemset(void *, int, int);
 void sceVfpuMemcpy(void *, const void *, int);
@@ -43,8 +43,8 @@ void SaveData_FormatTitle(int unused, char *out, Obj *o) {
         }
         p++;
     } while (k < 86);
-    if (func_088077AC()) sprintf(buf, D_08A1D200);
-    else if (func_088077C8()) {
+    if (SaveData_IsClearData()) sprintf(buf, D_08A1D200);
+    else if (SaveData_GetNameShift()) {
         if (no == 4) no = 8; else if (no == 8) no = 5; else if (no != 7) no++;
         if (o->flags & 4) sprintf(buf, fd, names[no]); else sprintf(buf, fc, names[no]);
     } else {

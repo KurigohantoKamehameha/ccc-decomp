@@ -12,8 +12,8 @@ int Battle_SetupTurn();
 int Battle_UpdateAction();
 int Battle_StartAction();
 int Battle_HasDeadUnit();
-int func_08837A2C();
-int func_08837ABC();
+int Battle_TickEffects();
+int Battle_ShowTickResults();
 int BattleEffect_GetField();
 int BattleEffect_GetFieldSlot();
 int BattleUnit_StartAction();
@@ -42,7 +42,7 @@ int Battle_SetReturnSpeed();
 int Battle_UpdateReturn();
 int Battle_StartPlayerHougu();
 int Battle_StartFoeHougu();
-int func_0884D76C();
+int Battle_RequestDelete();
 int Battle_PlaceCamera();
 int Battle_PlaceNextCamera();
 int Battle_ShowUnits();
@@ -194,11 +194,11 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 28:
-        func_08837A2C(b);
+        Battle_TickEffects(b);
         s->pc += 1;
         break;
     case 29:
-        if (func_08837ABC(b) == 0) return 0;
+        if (Battle_ShowTickResults(b) == 0) return 0;
         s->pc += 1;
         break;
     case 30:
@@ -316,7 +316,7 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 90:
-        func_0884D76C(b);
+        Battle_RequestDelete(b);
         s->pc += 1;
         break;
     case 91:

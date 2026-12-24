@@ -207,7 +207,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   e.g. Battle_Enter. A discarded `new T;` gives the same call without the store.
 - Battle_UnitAt in loops: `BattleUnit *u = Battle_UnitAt(b->units, i); if (u) f(u);` calls the inline once;
   `bool has = Battle_UnitAt(...) != 0; if (has) f(Battle_UnitAt(...));` gives the `sltu` form. Check which one
-  the asm has (Battle_UpdateResume vs func_08837A2C).
+  the asm has (Battle_UpdateResume vs Battle_TickEffects).
 - Big switch tables that return constants: a result variable with `break`s (one shared return) matched where
   `return` in every case did not (BattleUnit_PlayStateMotion).
 
@@ -599,7 +599,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
   function called on the pointer (`actor->Index()`, Actor_ResolveTurnAngle).
 - `return f(...)` to the function itself becomes a loop. A real recursive `jal` needs an inline wrapper around
   the call (Actor_ResolveTurnAngle).
-- `x &= ~a; x &= ~b;` that keeps both stores goes through an inline `Clear(mask)` member (func_08837ED8).
+- `x &= ~a; x &= ~b;` that keeps both stores goes through an inline `Clear(mask)` member (Battle_UpdateExtraAttack).
 - A constant 1 that ends up in the wrong saved register can come from an argument: `bool` in the callee's
   prototype keeps the argument apart from the `int` ones (Chara_PickSkillCmd).
 - Vector helpers: `addiu a1` before `addiu a0` in the call means the operand's address was taken first
@@ -615,7 +615,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - An unused `int pad[2]; int *w = pad;` at function scope reserves an 8-byte hole at the bottom of the frame
   (Battle_CheckUnitDown).
 - `addu rX, index, struct` followed by `lbu N(rX)` for a byte array inside a struct is an inline that offsets the
-  whole struct pointer by the index (func_08837088).
+  whole struct pointer by the index (Battle_ResolveFoeCmd).
 - A vector helper that returns the callee's output local by value gives the extra int-wise copy before the
   assignment (`pos = Add(pos, off);`, StatusMenu_Update).
 - `ori v0, zero, 0` as the default result of a table lookup is a pointer variable (`const int *r = 0;`) that
@@ -628,7 +628,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 - Parameters spilled to the stack (`sw a0/a1, N(sp)` after a branch, reloaded after a call, no s-registers): copy the
   parameters to locals before the test, test the local, build a two-field holder and read the values back:
   `int g = flags; Obj *q = self; if (q) { Holder h(q, g); f(h.self); q = h.self; g = h.flags; ... }`
-  (func_08915154, func_08890BCC). The holder's constructor must assign in its body, not in an initialiser list; the
+  (func_08915154, NameEntryRes_Dtor). The holder's constructor must assign in its body, not in an initialiser list; the
   order of those assignments is the order of the stores. In a loop, make a new holder in each pass (func_08912FB4).
 - The same spill with several values, or with stack slots shared between branches or loops: declare one holder without
   arguments at the top and fill it through a member that returns `*this` (`Holder &Size(int s) { size = s; return

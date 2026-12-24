@@ -18,7 +18,7 @@ typedef struct {
 
 extern const char D_089B7FA8[1], D_089B7FB0[1];
 extern int NameEntry_IsPrevState(void *, const char *);
-extern void *func_088054B8(void *, int);
+extern void *StringList_Find(void *, int);
 extern void PopupDialog_SetMode(void *, int);
 extern void PopupDialog_SetText(void *, void *, int);
 extern void NameEntry_SetPhase(void *, int);
@@ -43,7 +43,7 @@ void NameEntry_UpdateMessage(CursorScreen *s)
     s->active = 1;
     switch (step) {
     case 0: {
-        void *entry = func_088054B8(s->table, s->index);
+        void *entry = StringList_Find(s->table, s->index);
         PopupDialog_SetMode(s->panel, 1);
         PopupDialog_SetText(s->panel, entry, 0);
         Vec2A origin;

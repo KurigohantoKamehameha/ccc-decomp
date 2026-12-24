@@ -12,7 +12,7 @@ struct Q { int f0[52]; int fD0; int rest[14]; };
 struct Ar { int v[2]; int At(int i) const { return v[i]; } };
 
 extern "C" {   int BattleUnit_TakeHit(BattleUnitView *); int BattleUnit_ApplyHit(BattleUnitView *, P, bool); void BattleUnit_CreateEffect(BattleUnitView *, int, int, int, int, int); void List_ClearNoFail_0899EFF8(int *); void BattleHud_SetLog(BattleHudView *, int, int);
-void BattleUnit_StartAction(BattleUnitView *, int); void BattleUnit_UpdateScript(BattleUnitView *); int func_088373B0(int); void BattleUnit_PrepareHit(BattleUnitView *, bool, bool, int, int); }
+void BattleUnit_StartAction(BattleUnitView *, int); void BattleUnit_UpdateScript(BattleUnitView *); int BattleCmd_GetHitKind(int); void BattleUnit_PrepareHit(BattleUnitView *, bool, bool, int, int); }
 inline bool Has(int f, int m) { return (f & m) != 0; }
 extern "C" void Battle_UpdateHits(Battle *s)
 {
@@ -126,7 +126,7 @@ extern "C" void Battle_UpdateHits(Battle *s)
             {
                 if (id[i] != -1) { BattleUnit_StartAction(t, id[i]); BattleUnit_UpdateScript(t); }
                 bool x = Has(s->f330[i], 0x10), y = Has(u->f1140, 0x80);
-                int z = func_088373B0(s->side[i].cmd[s->actionIdx]);
+                int z = BattleCmd_GetHitKind(s->side[i].cmd[s->actionIdx]);
                 BattleUnit_PrepareHit(u, x, y, z, s->side[i].fD0);
             }
         }

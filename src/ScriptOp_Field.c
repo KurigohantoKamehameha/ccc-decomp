@@ -16,7 +16,7 @@ void Field_RequestArea(int a, int b);
 void *GameFlow_Get(void);
 void GameFlow_RequestNext(void *a);
 void BgField_CheckTraps(int a);
-void func_0882BB00(void *a);
+void Actor_EnterTriggerZone(void *a);
 void FieldScene_ResetCamera(FieldScene *f);
 void FieldAsset_Create(int a);
 void FieldAsset_Destroy(void);
@@ -108,7 +108,7 @@ int *ScriptOp_Field(Script *s)
         break;
     case 6: {
         void *o = Actor_FindByKind(0);
-        if (o) func_0882BB00(o);
+        if (o) Actor_EnterTriggerZone(o);
         s->pc += 1;
         break;
     }

@@ -6,22 +6,22 @@ struct V { float x, y; int z, w; V() {} V(float a, float b) : x(a), y(b) {} } __
 struct S { char p[0x60]; char lay[0x60]; char fC0[0xD0]; V f190; char q[0x24]; int f1C4, f1C8, f1CC; char r[0xD4]; void *f2A4; char seq[0x10]; unsigned int state; NameRequest req; };
 extern const char D_089B8354[1], D_089B7FD8[1], D_089B7FB0[1];
 void Layout_PlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); void Layout_ShowPartNamed(void *, const char *, int); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int);
-void *func_088054B8(void *, int); void PopupDialog_SetMode(void *, int); void func_08874024(void *, int); void PopupDialog_SetSelection(void *, int); void func_088740D8(void *, unsigned char); int PopupDialog_IsOpen(void *); void PopupDialog_SetText(void *, void *, int);
+void *StringList_Find(void *, int); void PopupDialog_SetMode(void *, int); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetSelection(void *, int); void PopupDialog_SetHideFrame(void *, unsigned char); int PopupDialog_IsOpen(void *); void PopupDialog_SetText(void *, void *, int);
 void NameEntry_UpdateConfirm(S *s)
 {
     switch (s->state) {
     case 0:
         Layout *l = (Layout *)s->lay;
         Layout_ShowPartNamed(l, D_089B8354, 0);
-        void *t = func_088054B8(s->f2A4, -1);
+        void *t = StringList_Find(s->f2A4, -1);
         char *w = s->fC0;
         PopupDialog_SetMode(w, 4);
-        func_08874024(w, 0);
+        PopupDialog_SetNoPause(w, 0);
         PopupDialog_SetSelection(w, 1);
         PopupDialog_SetText(w, t, 0);
         V v(-96.0f, 35.0f);
         s->f190 = v;
-        func_088740D8(w, 1);
+        PopupDialog_SetHideFrame(w, 1);
         s->f1C8 = 4;
         s->f1CC = 3;
         Layout_PlayMotion(l, 5, 1, 0);

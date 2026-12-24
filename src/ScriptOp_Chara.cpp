@@ -73,7 +73,7 @@ void ScriptContext_SetActor(Actor *);
 void *FieldTrigger_GetCurrentId(void);
 struct Pt { int f0; V3 *pos; };
 Pt *AreaShape_FindById(void *);
-void func_088269D0(Actor *, int);
+void Chara_SetParamLevel(Actor *, int);
 void Actor_SuspendLookAt(Actor *);
 void func_0880BA80(Actor *);
 int func_0880BA88(Actor *);
@@ -81,7 +81,7 @@ void Actor_SetPosByName(Actor *, int *, float, int);
 void Vec3_AddTo(V3 *, V3 *);
 void ActorMgr_ClearInvisible(void);
 void ActorMgr_DisableLookAt(int);
-void func_08822284(void);
+void Actor_ResetPlayerTriggerZone(void);
 void Actor_SetHair(Actor *, int, int);
 void ActorMgr_SetNoCollideEnemies(int);
 Actor *Party_IsDown(void);
@@ -153,9 +153,9 @@ int Event_IsCurrentNotLoading(void);
 void Field_LoadMapTextures(void *);
 void MyRoom_LoadAssets(void *);
 extern int D_08B2964C;
-int func_0880B59C(Actor *);
-int func_0880B5AC(Actor *);
-int func_0880B5B4(Actor *);
+int Actor_GetCostumePart0(Actor *);
+int Actor_GetFemaleCostumePart1(Actor *);
+int Actor_GetCostumePart2(Actor *);
 void ActorMgr_MakeGray(void);
 void ActorMgr_MakeSepia(void);
 void ServantParam_Copy(void *, int, int);
@@ -192,8 +192,8 @@ struct Attach { char p[0xF0]; Actor *owner; };
 void CharaPack_Spawn(int, int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int, int, int, int);
 void Actor_EnableLookYaw(Actor *);
 void Actor_DisableLookYaw(Actor *);
-void func_0881FC30(Actor *);
-void func_0881FC4C(Actor *);
+void Actor_ClearLookAtHold(Actor *);
+void Actor_SetLookAtHold(Actor *);
 void Actor_EnableLookBody(Actor *);
 void Actor_DisableLookBody(Actor *);
 void Actor_DisableLookAt(Actor *);
@@ -984,14 +984,14 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc += 1;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act) func_0881FC30(act);
+        if (act) Actor_ClearLookAtHold(act);
         break;
     }
     case 63: {
         s->pc = pc + 1;
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        if (act != 0) func_0881FC4C(act);
+        if (act != 0) Actor_SetLookAtHold(act);
         break;
     }
     case 64: {
@@ -1136,7 +1136,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
         if (act) {
-            func_088269D0(act, *a);
+            Chara_SetParamLevel(act, *a);
         }
         break;
     }
@@ -1352,7 +1352,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         ScriptOp_PlayMotionOf(s, 1, 0, 1);
         break;
     case 102:
-        func_08822284();
+        Actor_ResetPlayerTriggerZone();
         s->pc += 1;
         break;
     case 103: {
@@ -2054,8 +2054,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
             }
             D_08B2964C = x->fA00;
             int aap;
-            aap = func_0880B59C(x);
-            Player_SetCostume(aap, func_0880B5AC(x), 5);
+            aap = Actor_GetCostumePart0(x);
+            Player_SetCostume(aap, Actor_GetFemaleCostumePart1(x), 5);
         } else {
             Actor *x;
             x = (Actor *)Actor_FindById(g_Save.f8);
@@ -2065,12 +2065,12 @@ extern "C" int *ScriptOp_Chara(Script *s)
             if (x->f14 != 1) {
                 break;
             }
-            if (func_0880B5B4(x) != 5) {
+            if (Actor_GetCostumePart2(x) != 5) {
                 break;
             }
             int aap;
-            aap = func_0880B59C(x);
-            Player_SetCostume(aap, func_0880B5AC(x), D_08B2964C);
+            aap = Actor_GetCostumePart0(x);
+            Player_SetCostume(aap, Actor_GetFemaleCostumePart1(x), D_08B2964C);
         }
         break;
     }

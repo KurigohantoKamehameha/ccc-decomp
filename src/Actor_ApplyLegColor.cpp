@@ -21,7 +21,7 @@ extern const Pair D_089A90F0[1];
 extern const Pair D_089A9450[1];
 extern const Pair D_089A97B0[1];
 
-int CostumeColor_GetRgb(int, float *, float *, float *); int func_0880B5AC(Actor *); int Actor_GetVariant(Actor *); int func_0880B5A4(Actor *); int Actor_GetGlassColorId(Actor *); void Actor_SetColorIds(Actor *, int, int);
+int CostumeColor_GetRgb(int, float *, float *, float *); int Actor_GetFemaleCostumePart1(Actor *); int Actor_GetVariant(Actor *); int Actor_GetMaleCostumePart1(Actor *); int Actor_GetGlassColorId(Actor *); void Actor_SetColorIds(Actor *, int, int);
 void Actor_SetLegColor(Actor *, int, int); void Actor_SetPantsColor(Actor *, int, int); void Actor_SetHandColor(Actor *, int, int);
 }
 extern "C" bool Actor_ApplyLegColor(int id, Actor *a)
@@ -36,7 +36,7 @@ extern "C" bool Actor_ApplyLegColor(int id, Actor *a)
                 int n = id - 1;
                 int c = n;
                 int m = n;
-                int type = func_0880B5AC(a);
+                int type = Actor_GetFemaleCostumePart1(a);
                 if (type != 1) {
                     if (n == 0)
                         c = 10;
@@ -112,7 +112,7 @@ extern "C" bool Actor_ApplyLegColor(int id, Actor *a)
                 }
             } else if (a->id == 0) {
                 int n = id - 1;
-                switch (func_0880B5A4(a)) {
+                switch (Actor_GetMaleCostumePart1(a)) {
                 case 0:
                     break;
                 case 1:

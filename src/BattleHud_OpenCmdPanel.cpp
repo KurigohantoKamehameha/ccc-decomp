@@ -9,7 +9,7 @@ struct BattleSideView : BattleSide {
 
 
 
-extern "C" { void func_08835A14(Battle *); }
+extern "C" { void Battle_PlayTurnVoice(Battle *); }
 extern "C" void BattleHud_OpenCmdPanel(BattleHud *s, int kind, unsigned char a, unsigned char skip, unsigned char on)
 {
     Battle *b = Battle_Get();
@@ -25,7 +25,7 @@ extern "C" void BattleHud_OpenCmdPanel(BattleHud *s, int kind, unsigned char a, 
             s->f838 = s->f818 > 0;
             if (!s->f838 && !s->f7F0) {
                 s->f7F0 = 1;
-                func_08835A14(b);
+                Battle_PlayTurnVoice(b);
             }
         }
         if (kind == 4) {

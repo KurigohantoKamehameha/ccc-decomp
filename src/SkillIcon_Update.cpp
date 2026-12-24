@@ -6,8 +6,8 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-void func_0888E78C(void *);
-void func_0888E79C(void *);
+void SkillIcon_FieldShow(void *);
+void SkillIcon_FieldHide(void *);
 void SkillIcon_PlayIn(void *);
 void SkillIcon_PlayOut(void *);
 void Layout_TryPlayMotion(Layout *, int, int, int);
@@ -30,11 +30,11 @@ void SkillIcon_Update(void *arg0)
   {
     if ((*((u8 *) (((s8 *) temp_v0) + 0x1F1))) != 0)
     {
-      func_0888E78C(arg0);
+      SkillIcon_FieldShow(arg0);
     }
     else
     {
-      func_0888E79C(arg0);
+      SkillIcon_FieldHide(arg0);
     }
   }
   temp_a0 = *((s32 *) (((s8 *) arg0) + 0xC8));

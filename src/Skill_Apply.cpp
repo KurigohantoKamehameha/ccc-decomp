@@ -6,13 +6,13 @@ struct Hit { unsigned char f0; int skill; unsigned char f8; int fC, f10, f14; fl
     Hit() { f0 = 0; skill = 0; f8 = 0; f10 = 0; fC = 0; f14 = 0; f20 = 0.0f; f1C = 0.0f; f18 = 0.0f; f2C = 0; f24 = 1; f28 = -1.0f; f30 = 0; } };
 struct Req { unsigned char f0; int skill; unsigned char f8; int fC, f10, f14; char p18[8]; float f20, f24, f28; int f2C_; float f30; int f34, f38; };
 inline int RF14(Req *r) { return r->f14; }
-extern "C" { int SkillData_Get0E(int); int SkillData_Get10(int); void *Chara_GetParamId(void *); int func_08826800(void *); int Damage_CalcPhysical(void *, void *, Hit *); void Chara_AddHp(void *, int); void Chara_AddMp(void *, int); int Damage_CalcMagic(void *, void *, Req *, bool); int Chara_GetLuck(void *); int Chara_GetHp(void *); int Chara_GetMp(void *); int Chara_GetMaxHp(void *); void Chara_SetHp(void *, int); int rand(void); }
+extern "C" { int SkillData_Get0E(int); int SkillData_Get10(int); void *Chara_GetParamId(void *); int EnemyId_IsSkill21Target(void *); int Damage_CalcPhysical(void *, void *, Hit *); void Chara_AddHp(void *, int); void Chara_AddMp(void *, int); int Damage_CalcMagic(void *, void *, Req *, bool); int Chara_GetLuck(void *); int Chara_GetHp(void *); int Chara_GetMp(void *); int Chara_GetMaxHp(void *); void Chara_SetHp(void *, int); int rand(void); }
 struct Rng { int pad[2]; unsigned int s; int e[2]; unsigned short next(unsigned int v) { s = v * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline int AtLeast(const int &a, const int &b) { return a < b ? b : a; }
 inline int ClampR(const int &v, const int &lo, const int &hi) { return v < lo ? lo : (hi < v ? hi : v); }
 inline void Hit::Fill(Req *r) { f14 = r->f14 ? 2 : 0; f0 = r->f0; f24 = 0; f18 = r->f20; f1C = r->f24; f20 = r->f28; f28 = r->f30; f2C = r->f34; skill = SkillData_Get10(r->skill); }
 inline void Set(Hit &h, int v, Req *r, int t, void *c) { h.skill = v; h.f14 = r->f14 ? 2 : 0; h.f0 = r->f0; h.f24 = 0; h.f18 = r->f20; h.f1C = r->f24; h.f20 = r->f28; h.f28 = r->f30; h.f2C = r->f34;
- if (t == 0x21) h.f24 = (unsigned char)func_08826800(Chara_GetParamId(c));
+ if (t == 0x21) h.f24 = (unsigned char)EnemyId_IsSkill21Target(Chara_GetParamId(c));
  }
 extern "C" int Skill_Apply(void *self, void *c, Req *zzr, int *type)
 {
@@ -33,7 +33,7 @@ extern "C" int Skill_Apply(void *self, void *c, Req *zzr, int *type)
             int want = 0x21; Hit h; int *tp = type; h.skill = SkillData_Get10(zzr->skill); int fl = zzr->f14; unsigned char f0 = zzr->f0; int kind = *tp; int md = 0; if (fl) md = 2; h.f14 = md; h.f0 = zzr->f0; h.f24 = 0; h.f18 = zzr->f20; h.f1C = zzr->f24; h.f20 = zzr->f28; h.f28 = zzr->f30; h.f2C = zzr->f34;
 if (kind == want)
             {
-                h.f24 = (unsigned char)func_08826800(Chara_GetParamId(c));
+                h.f24 = (unsigned char)EnemyId_IsSkill21Target(Chara_GetParamId(c));
                 if (h.f24 == 1)
                 {
                     h.f30 = 100;

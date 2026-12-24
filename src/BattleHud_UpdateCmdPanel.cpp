@@ -9,7 +9,7 @@ void Layout_PlayMotion(void *, int, int, int);
 extern int D_08A286AC;
 extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-void func_08835A14(Battle *);
+void Battle_PlayTurnVoice(Battle *);
 }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 extern "C" void BattleHud_UpdateCmdPanel(BattleHud *s)
@@ -69,7 +69,7 @@ extern "C" void BattleHud_UpdateCmdPanel(BattleHud *s)
                 } else {
                     if (!s->f7F0) {
                         s->f7F0 = true;
-                        func_08835A14(b);
+                        Battle_PlayTurnVoice(b);
                     }
                     bool ch = false;
                     if (s->f81C < 0) {

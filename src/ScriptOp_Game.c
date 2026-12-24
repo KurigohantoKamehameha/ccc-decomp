@@ -43,12 +43,12 @@ int SvtSelect_IsDone();
 int SvtSelect_Open();
 int Title_LoadAssets();
 void CommonUi_ShowNoise(unsigned char a);
-int func_08806C08();
-int func_08807554();
+int Save_SetObjective();
+int GameFlow_StartLoadWait();
 int GameUi_SetNamePlateLayer();
 int GameUi_SetDialogTextLayer();
 int GameUi_SetDialogFrameLayer();
-void func_088077B8(unsigned char a);
+void SaveData_SetNameShift(unsigned char a);
 int TitleAdvice_Open();
 int TitleAdvice_IsOpen();
 void Bpt_Open(char *a, int b);
@@ -79,8 +79,8 @@ int InfoMatPop_IsOpen();
 int ModeSelect_Open();
 int ModeSelect_IsOpen();
 void *SkillIcon_Get(void);
-int func_0888E764();
-int func_0888E774();
+int SkillIcon_ScriptShow();
+int SkillIcon_ScriptHide();
 int Osioki_Open();
 int Osioki_Start();
 int Osioki_IsModeDone();
@@ -473,14 +473,14 @@ int *ScriptOp_Game(Script *s)
     case 50:
         {
             void *o = SkillIcon_Get();
-            if (o) func_0888E764(o);
+            if (o) SkillIcon_ScriptShow(o);
         }
         s->pc += 1;
         break;
     case 51:
         {
             void *o = SkillIcon_Get();
-            if (o) func_0888E774(o);
+            if (o) SkillIcon_ScriptHide(o);
         }
         s->pc += 1;
         break;
@@ -521,7 +521,7 @@ int *ScriptOp_Game(Script *s)
         }
         return 0;
     case 64:
-        func_08806C08(s->pc[1]);
+        Save_SetObjective(s->pc[1]);
         s->pc += 2;
         break;
     case 65:
@@ -760,7 +760,7 @@ int *ScriptOp_Game(Script *s)
         break;
     case 150:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        func_08807554();
+        GameFlow_StartLoadWait();
         break;
     case 160:
         Title_LoadAssets();
@@ -1045,7 +1045,7 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 249:
-        func_088077B8(s->pc[1] != 0);
+        SaveData_SetNameShift(s->pc[1] != 0);
         s->pc += 2;
         break;
     case 250:

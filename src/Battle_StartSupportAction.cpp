@@ -10,7 +10,7 @@ extern char D_089B08C8[1], D_089B08D4[1];
 void BattleUnit_Show(BattleUnit *, int, int, void *);
 void Battle_PlaceSupportUnit(Battle *, int);
 void Battle_ClearExtraSkillAt(Battle *, int);
-void func_08806AC8(int);
+void Var_CountItemUse(int);
 void Var_AddClamp(int, int, void *, int);
 void Battle_StartSupport(Battle *, int, In *);
 int SkillData_Get1A(int);
@@ -55,7 +55,7 @@ void Battle_StartSupportAction(Battle *b)
                 int c = b->side[i].supportKind;
                 if (c >= 0 && c < 2) {
                     if (c == 0 && i == 0)
-                        func_08806AC8(1);
+                        Var_CountItemUse(1);
                     else if (c == 1 && i == 0)
                         Var_AddClamp(0x51, 1, 0, 0x98967F);
                     Battle_StartSupport(b, id, (In *)&b->side[i].supportKind);

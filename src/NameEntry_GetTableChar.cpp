@@ -1,7 +1,7 @@
 extern "C" {
 struct S { char p[0x2A4]; int id; char q[0x68]; int cursor, page; };
 extern char *D_08A28C44; extern char D_08A2DA10[3];
-char *func_088054B8(int, int); void *memset(void *, int, unsigned int); unsigned int strlen(const char *); int memcmp(const void *, const void *, unsigned int);
+char *StringList_Find(int, int); void *memset(void *, int, unsigned int); unsigned int strlen(const char *); int memcmp(const void *, const void *, unsigned int);
 }
 inline bool Lt(int r) { return r < 19; }
 extern "C" char *NameEntry_GetTableChar(S *s, int mode)
@@ -37,7 +37,7 @@ extern "C" char *NameEntry_GetTableChar(S *s, int mode)
     case 3:
         return 0;
     }
-    char *t = func_088054B8(id, base + row);
+    char *t = StringList_Find(id, base + row);
     if (!t)
         return 0;
     memset(D_08A2DA10, 0, 3);

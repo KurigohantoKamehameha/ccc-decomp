@@ -9,7 +9,7 @@ struct Item { int a, b; char name[0x48]; int f50, f54, f58, f5C, f60; };
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d, e; };
 struct S { char p[0x2A0]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x14]; Req req; char r[0xB2]; unsigned char fDD6, fDD7; };
 extern const char D_089BA3A0[1], D_089A7898[1]; extern const char *D_08A29030, *D_08A29034, *D_08A2903C, *D_08A29040, *D_08A29038, *D_08A29048, *D_08A2904C, *D_08A29044; extern V g_LayoutTextScale; extern float D_08B654F0; extern const float D_089B85D8, D_089B85DC; extern int D_089BA4B8[1], D_089BB8A4; extern unsigned int D_089BB8D0;
-bool Shop_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_GetPartOffset3Named(void *, const char *, V3 *); int Shop_CountOwnedItems(S *); int Item_CountOwned(void); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); Item *Shop_GetItemAt(S *, int); int Item_GetOwned(int, Item **, int *); int Shop_CanBuyItem(Item *, int, int); int Shop_CanSellItem(Item *); int Shop_IsItemEntryKind2(S *, Item *); int func_088050FC(int, int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *); void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int);
+bool Shop_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_GetPartOffset3Named(void *, const char *, V3 *); int Shop_CountOwnedItems(S *); int Item_CountOwned(void); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); Item *Shop_GetItemAt(S *, int); int Item_GetOwned(int, Item **, int *); int Shop_CanBuyItem(Item *, int, int); int Shop_CanSellItem(Item *); int Shop_IsItemEntryKind2(S *, Item *); int Item_GetIconImage(int, int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *); void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int);
 }
 inline void Col(Surf *p, int c) { p->color = c; }
 inline void Pos(Surf *p, const V &v) { p->pos = v; }
@@ -94,7 +94,7 @@ extern "C" void Shop_DrawItemList(S *s)
                     }
                     Pos(&s->a490[i], cur);
                     cur.y += 19.0f;
-                    Surface_SetResource(&s->a6C0[i], func_088050FC(it->a, it->b));
+                    Surface_SetResource(&s->a6C0[i], Item_GetIconImage(it->a, it->b));
                     Pos(&s->a6C0[i], ic);
                     ic.y += 19.0f;
                     Pos(&s->a8F0[i], fr);
@@ -181,7 +181,7 @@ extern "C" void Shop_DrawItemList(S *s)
                         }
                         Pos(&s->a490[i], cur);
                         cur.y += 19.0f;
-                        Surface_SetResource(&s->a6C0[i], func_088050FC(it->a, it->b));
+                        Surface_SetResource(&s->a6C0[i], Item_GetIconImage(it->a, it->b));
                         Pos(&s->a6C0[i], ic);
                         ic.y += 19.0f;
                         Pos(&s->a8F0[i], fr);

@@ -7,7 +7,7 @@ extern Entry *Portrait_FindEvent(int);
 extern const char D_089AFB2C[1];
 extern void *memset(void *, int, unsigned int);
 extern int sprintf(char *, const char *, ...);
-extern void func_0881E514(void *, char *, void *, void *);
+extern void Portrait_LoadTexture(void *, char *, void *, void *);
 int Portrait_LoadEvent(int id, void *data, int n)
 {
     char path[128];
@@ -19,7 +19,7 @@ int Portrait_LoadEvent(int id, void *data, int n)
         sprintf(path, D_089AFB2C, entry->format);
     else
         sprintf(path, entry->format, n);
-    func_0881E514(entry->context, path, data, 0);
+    Portrait_LoadTexture(entry->context, path, data, 0);
     return 1;
 failure:
     return 0;

@@ -5,7 +5,7 @@ struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, 
 union Color { int word; unsigned char rgba[4]; };
 struct S { char p[0x60]; Layout lay; char padC0[0x1E4]; void *f2A4; char q[0x68]; int f310, f314; char r[0x24]; int f33C; };
 extern const char D_089B838C[1], D_089B84E4[1]; extern int D_08A2DA70, D_08A2DA74, D_08A2DA78; extern V D_08A2DA80, D_08A2DA90, D_08A2DAA0;
-int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColor(Layout *, int); const char *func_088054B8(void *, int); void Layout_DrawText(Layout *, V *, V *, const char *, Color, int, int); void func_089986A8(V *, const V *, const V *);
+int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColor(Layout *, int); const char *StringList_Find(void *, int); void Layout_DrawText(Layout *, V *, V *, const char *, Color, int, int); void func_089986A8(V *, const V *, const V *);
 }
 inline V Add(const V &a, const V &b) { V t; func_089986A8(&t, &a, &b); return t; }
 inline void AddTo(V &d, const V &b) { d = Add(d, b); }
@@ -71,7 +71,7 @@ extern "C" void NameEntry_DrawTable(S *s, bool a, void *b)
                 SetRgb(k1, 255, 255, 255);
                 if (sel == idx)
                 {
-                    const char *t = func_088054B8(s->f2A4, idx++);
+                    const char *t = StringList_Find(s->f2A4, idx++);
                     if (t)
                     {
                         int m = (s->f310 - 1) % 5;
@@ -93,7 +93,7 @@ extern "C" void NameEntry_DrawTable(S *s, bool a, void *b)
                 }
                 else
                 {
-                    const char *t = func_088054B8(s->f2A4, idx++);
+                    const char *t = StringList_Find(s->f2A4, idx++);
                     if (t)
                         Layout_DrawText(&s->lay, &q, &D_08A2DAA0, t, k1, 0, 3);
                 }
@@ -115,7 +115,7 @@ extern "C" void NameEntry_DrawTable(S *s, bool a, void *b)
                     SetRgb(k2, 255, 255, 255);
                     if (sel == idx)
                     {
-                        const char *t = func_088054B8(s->f2A4, idx++);
+                        const char *t = StringList_Find(s->f2A4, idx++);
                         if (t)
                         {
                             int m = (s->f310 - 1) % 5;
@@ -135,7 +135,7 @@ extern "C" void NameEntry_DrawTable(S *s, bool a, void *b)
                     }
                     else
                     {
-                        const char *t = func_088054B8(s->f2A4, idx++);
+                        const char *t = StringList_Find(s->f2A4, idx++);
                         if (t)
                             Layout_DrawText(&s->lay, &q, &D_08A2DAA0, t, k2, 0, 3);
                     }

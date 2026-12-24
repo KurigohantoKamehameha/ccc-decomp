@@ -5,7 +5,7 @@ struct Info { int a; unsigned char b; };
 struct S { char p[0x50]; Layout lay; char seq[0x10]; int state; Info info; char fCC[0x14]; char fE0[0x100]; int f1E0, f1E4, f1E8; };
 extern const char D_089BA240[1];
 void Layout_PlayMotion(Layout *, int, int, int); void SvtSelect_SetPhase(void *, int); void SvtSelect_SetState(void *, const char *, int); void SvtSelect_SetParam(void *, Info *);
-int MenuInput_IsCirclePressed(int); int MenuInput_SelectUpDownWrap(int *, int, int); void Var_Set(int, int); void PopupDialog_SetMode(void *, int); void func_08874024(void *, int); void PopupDialog_SetSelection(void *, int); void PopupDialog_SetText(void *, void *, int); void *Chunk_Find(void *, int);
+int MenuInput_IsCirclePressed(int); int MenuInput_SelectUpDownWrap(int *, int, int); void Var_Set(int, int); void PopupDialog_SetMode(void *, int); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetSelection(void *, int); void PopupDialog_SetText(void *, void *, int); void *Chunk_Find(void *, int);
 inline void Serv(int v) { g_Save.f24 = v; g_Save.f38 = v; }
 void SvtSelect_UpdateMain(S *s)
 {
@@ -32,7 +32,7 @@ void SvtSelect_UpdateMain(S *s)
                 break;
             }
             Var_Set(0x15, g_Save.f24);
-            func_08874024(s->fE0, 0);
+            PopupDialog_SetNoPause(s->fE0, 0);
             PopupDialog_SetSelection(s->fE0, 1);
             PopupDialog_SetMode(s->fE0, 4);
             s->f1E8 = 0x2D9;

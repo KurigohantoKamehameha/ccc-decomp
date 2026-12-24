@@ -1,6 +1,6 @@
 #include "game/save.h"
-extern "C" { extern Save g_Save; extern const char D_08A1FC90[]; void *memset(void *, int, unsigned); int sprintf(char *, const char *, ...); const char *func_08872A10(int, int); }
-inline void Put(char *o, int id) { sprintf(o, D_08A1FC90, func_08872A10(id, 0)); }
+extern "C" { extern Save g_Save; extern const char D_08A1FC90[]; void *memset(void *, int, unsigned); int sprintf(char *, const char *, ...); const char *DungeonIcon_FindByChara(int, int); }
+inline void Put(char *o, int id) { sprintf(o, D_08A1FC90, DungeonIcon_FindByChara(id, 0)); }
 extern "C" void func_0895D4AC(char *out, int n, int kind)
 {
     memset(out, 0, n);

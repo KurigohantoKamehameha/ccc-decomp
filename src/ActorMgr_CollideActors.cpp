@@ -8,7 +8,7 @@ struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 struct State { int f0, f4; };
 extern "C" {
 extern Group g_ActorMgr[4]; extern State g_GameState;
-int Field_HasFlag(int); int Event_IsActive(void); int func_088160FC(Actor *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void Actor_GetPos(Actor *, Vec3WA *);
+int Field_HasFlag(int); int Event_IsActive(void); int Actor_GetCollisionNode(Actor *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void Actor_GetPos(Actor *, Vec3WA *);
 int Sphere_GetOverlap(Vec3WA *, Vec3WA *, float, float, float *); int Actor_IsTargetable(Actor *, int); int CharaId_IsEnemy(int); void Field_StartBattle(Actor *, Actor *, int, int, float);
 Script *Field_GetScript(void);   void Actor_SetPosVec(Actor *, Vec3WA *);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
@@ -69,11 +69,11 @@ extern "C" void ActorMgr_CollideActors(void)
                     bool done = false;
                     float ra, rb;
                     if (g_GameState.f4 & 0x40) {
-                        Model_GetWorldMatrixById(&a->resource, func_088160FC(a), &mt);
+                        Model_GetWorldMatrixById(&a->resource, Actor_GetCollisionNode(a), &mt);
                         pa.x = mt.w.x;
                         pa.y = 0.0f;
                         pa.z = mt.w.z;
-                        Model_GetWorldMatrixById(&b->resource, func_088160FC(b), &mt);
+                        Model_GetWorldMatrixById(&b->resource, Actor_GetCollisionNode(b), &mt);
                         pb.x = mt.w.x;
                         pb.y = 0.0f;
                         pb.z = mt.w.z;

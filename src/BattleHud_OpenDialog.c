@@ -2,7 +2,7 @@
 #include "game/protos.h"
 extern int g_Sound;
 int PopupDialog_SetText();
-int func_08874024();
+int PopupDialog_SetNoPause();
 int PopupDialog_SetMode();
 int PopupDialog_Update();
 void BattleHud_OpenDialog(int param_1)
@@ -14,7 +14,7 @@ void BattleHud_OpenDialog(int param_1)
   param_1 = param_1 + 0x5e0;
   if (iVar1 != 0)
   {
-    func_08874024(param_1, 1);
+    PopupDialog_SetNoPause(param_1, 1);
     PopupDialog_SetMode(param_1, 4);
     PopupDialog_SetText(param_1, iVar1, 0);
     PopupDialog_Update(param_1);

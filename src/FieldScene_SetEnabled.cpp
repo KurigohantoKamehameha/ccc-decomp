@@ -27,7 +27,7 @@ void Event_SetActive(int);
 void ScreenFx_StartFade(int, int, int, int);
 Actor *Actor_FindByKind(int);
 void FieldStatus_Remove(int);
-void func_0882A4A4(Actor *);
+void Actor_ResetAiDash(Actor *);
 int strcmp(const char *, const char *);
 int Actor_CompareLevel(Actor *, Actor *);
 void Actor_SetAction(Actor *, int, int);
@@ -87,7 +87,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                 o = Actor_FindByKind(self->enemyKind);
                 if (o) {
                     o->fD4 = 150;
-                    func_0882A4A4(o);
+                    Actor_ResetAiDash(o);
                 }
             } else {
                 int kind = self->enemyKind;

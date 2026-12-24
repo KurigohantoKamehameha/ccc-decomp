@@ -1,13 +1,13 @@
 #include "game/actor.h"
 
-extern "C" int func_0880B5A4(Actor *);
-extern "C" int func_0880B5AC(Actor *);
+extern "C" int Actor_GetMaleCostumePart1(Actor *);
+extern "C" int Actor_GetFemaleCostumePart1(Actor *);
 extern "C" int Actor_HasOtherCostume(Actor *actor)
 {
     if (!actor)
         return 0;
     if (actor->id == 1) {
-        switch (func_0880B5AC(actor)) {
+        switch (Actor_GetFemaleCostumePart1(actor)) {
         case 2:
             break;
         case 0:
@@ -21,7 +21,7 @@ extern "C" int Actor_HasOtherCostume(Actor *actor)
             return one;
         }
     } else if (actor->id == 0) {
-        switch (func_0880B5A4(actor)) {
+        switch (Actor_GetMaleCostumePart1(actor)) {
         case 0:
             return 0;
         case 1:

@@ -16,7 +16,7 @@ typedef struct {
 extern int g_DialogWindowLayer;
 extern void Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
 extern void *SkillIcon_Get(void);
-extern void func_0888E7BC(void *);
+extern void SkillIcon_RequestFromFrame(void *);
 int RenderTask_DrawScreenFrame(MobLayout *a0, Sub *a1) {
     TexColorVertex v[4];
     if (a1->f187 == 0) {
@@ -103,7 +103,7 @@ int RenderTask_DrawScreenFrame(MobLayout *a0, Sub *a1) {
     Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, a1->f0C, -1, layer, a1->f10);
     void *p = SkillIcon_Get();
     if (p) {
-        func_0888E7BC(p);
+        SkillIcon_RequestFromFrame(p);
     }
     return 1;
 }

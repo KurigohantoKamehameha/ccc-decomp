@@ -1,7 +1,7 @@
-int func_08804E5C();
+int Item_GetIconKind();
 int Treasure_GetMessageKind(int a, int b, int c)
 {
-    switch (func_08804E5C()) {
+    switch (Item_GetIconKind()) {
     case 1:
         if (c) { return 3; }
         return 1;

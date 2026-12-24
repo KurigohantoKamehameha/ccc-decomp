@@ -1,13 +1,13 @@
 #define F(T, o) (*(T *)((char *)p + (o)))
 void LookAt_ReadHeadPose(void *, int);
 void LookAt_SetRange(void *, float);
-void func_08810D9C(void *);
+void LookAt_SetHold(void *);
 void LookAt_Suspend(void *p)
 {
     if (!F(unsigned char, 0x242)) {
         F(int, 0x224) = F(int, 0x220);
         F(float, 0x234) = F(float, 0x230);
-        func_08810D9C(p);
+        LookAt_SetHold(p);
         F(unsigned char, 0x241) = 0;
         F(unsigned char, 0x23F) = F(unsigned char, 0x23E);
         LookAt_SetRange(p, 1000.0f);

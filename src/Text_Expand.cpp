@@ -12,7 +12,7 @@ char *strstr(const char *, const char *);
 int strlen(const char *);
 int atoi(const char *);
 int sprintf(char *, const char *, ...);
-char *func_0882472C(int);
+char *CharaId_GetClassName(int);
 char *ChaData_Text0(int);
 char *ItemParam_FindData(int, int);
 int Item_HasRoundItem(int);
@@ -81,7 +81,7 @@ char *Text_Expand(const char *src, char *out, int size) {
                     p += 2;
                 }
             } else if (p[1] == 'S' && p[2] == 'V' && p[3] == 'T') {
-                const char *name = func_0882472C(g_Save.f38);
+                const char *name = CharaId_GetClassName(g_Save.f38);
                 if (name) { PUT(name); SKIP(ServantTag); continue; }
             } else if (p[1] == 'S' && p[2] == 'K') {
                 char num[4];

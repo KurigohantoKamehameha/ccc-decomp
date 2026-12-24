@@ -12,11 +12,11 @@ struct BattleView : Battle {
 };
 
 extern char D_089B08C8[1], D_089B08D4[1];
-int func_08837338(int); int func_08837374(int); void Battle_SetChain(BattleView *, int);
+int BattleAction_IsSkill(int); int BattleAction_GetSkillSlot(int); void Battle_SetChain(BattleView *, int);
 int Chara_GetSkill(int, int, int, int); int Var_AddClamp(int, int, int, int);
 void Battle_StartSkill(BattleView *, int, int); int Battle_IsSkillClashFor(int, int);
 char *ChaData_Text0(int); char *ChaData_Text1(int); int strcmp(const char *, const char *);
-void BattleHud_SetHelpText(BattleHud *, char *, bool); int func_088372C0(int, int);
+void BattleHud_SetHelpText(BattleHud *, char *, bool); int Battle_GetActionTime(int, int);
 int Battle_SetUnitAction(BattleView *, int, int, int, bool, bool);
 void Layout_ShowPartNamed(void *, char *, int); void Layout_SetPartNamed(void *, char *, int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
@@ -26,7 +26,7 @@ int Battle_StartUnitAction(BattleView *b, int idx, int arg)
     BattleUnit *u = At(b->units, idx);
     int res = 0; BattleUnit *t;
     b->f454 = -1; b->f458 = 0;
-    if (func_08837338(b->side[idx].fBC) || b->side[idx].fBC == 0x1F) {
+    if (BattleAction_IsSkill(b->side[idx].fBC) || b->side[idx].fBC == 0x1F) {
         b->side[idx].fD4 = 0;
         b->side[idx].fD0 = 0;
         Battle_SetChain(b, 0);
@@ -36,7 +36,7 @@ int Battle_StartUnitAction(BattleView *b, int idx, int arg)
             if (idx == 0) Var_AddClamp(0x29, 1, 0, 0x98967F);
             b->f458 = 1;
         } else {
-            int kd = func_08837374(b->side[idx].fBC); r = Chara_GetSkill((int)u->actor, kd, 1, 0);
+            int kd = BattleAction_GetSkillSlot(b->side[idx].fBC); r = Chara_GetSkill((int)u->actor, kd, 1, 0);
             if (idx == 0) Var_AddClamp(0x2B, 1, 0, 0x98967F);
         }
         Battle_StartSkill(((BattleView *)g_Battle), idx, r);
@@ -55,7 +55,7 @@ int Battle_StartUnitAction(BattleView *b, int idx, int arg)
             bool y = true; if (arg != 0) y = w == 0;
             cmd = b->side[idx].fBC; if (x && y && cmd == 8) {
                 int e = idx == 0;
-                int ck = b->side[e].fBC; t = At(b->units, e); int v = func_088372C0(ck, t->f1138);
+                int ck = b->side[e].fBC; t = At(b->units, e); int v = Battle_GetActionTime(ck, t->f1138);
                 switch ((b->side[idx].fD4 - 1) % 3) {
                 case 1: b->f330[idx] |= 0x20; b->f338[idx] = v + 9; break;
                 case 2: b->f330[idx] |= 0x20; b->f338[idx] = v + 9; break;

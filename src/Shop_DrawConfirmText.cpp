@@ -8,7 +8,7 @@ struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18
 struct Sel { char p[0x1C]; int f1C, f20; };
 struct S { char p[0x2A0]; char lay[0x9C0]; Surf surf; char q[0x14]; Sel sel; char r[0x3C]; char fD24[4]; };
 extern const char *D_08A29070, *D_08A29088, *D_08A29074, *D_08A29078, *D_08A2907C, *D_08A29080, *D_08A29084; extern V g_LayoutTextScale; extern float D_08B64FA0, D_08B654F0; extern int D_089BB8A4; extern const float D_089B85D8, D_089B85DC; extern int D_089BA4B8[1];
-const char *Chunk_Find(void *, int); int Text_MeasureExpanded(const char *, int); void Layout_DrawTextNamed(Layout *, const char *, V *, const char *, V *, int, int, int, unsigned char); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColorNamed(Layout *, const char *); int func_088050FC(int, int); void Surface_SetResource(Surf *, int);
+const char *Chunk_Find(void *, int); int Text_MeasureExpanded(const char *, int); void Layout_DrawTextNamed(Layout *, const char *, V *, const char *, V *, int, int, int, unsigned char); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColorNamed(Layout *, const char *); int Item_GetIconImage(int, int); void Surface_SetResource(Surf *, int);
 void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int);
 }
 inline V DigitSize() { V r(D_089B85D8, D_089B85DC); return r; }
@@ -34,7 +34,7 @@ extern "C" void Shop_DrawConfirmText(S *s, int a, int b, int c, int d, int id, c
     s->surf.pos = r;
     s->surf.color = cr.word;
     Sel *sel = &s->sel;
-    Surface_SetResource(&s->surf, func_088050FC(sel->f1C, sel->f20));
+    Surface_SetResource(&s->surf, Item_GetIconImage(sel->f1C, sel->f20));
     VZ t;
     Layout_GetPartPos(l, Layout_FindPart(l, D_08A29078), &t);
     t.x += 8.0f;

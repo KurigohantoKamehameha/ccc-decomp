@@ -6,7 +6,7 @@ struct Actor { char pad[0x1C04]; virtual void Refresh(); };
 extern "C" Actor *Actor_FindById(int);
 extern "C" int MenuInput_IsLHeld(void);
 extern "C" int MenuInput_IsRHeld(void);
-extern "C" void func_0880B60C(Actor *, int);
+extern "C" void Actor_SetShapeEnabled(Actor *, int);
 extern "C" void CharaViewer_Update(CharaViewer *u)
 {
     if (u->active) {
@@ -17,7 +17,7 @@ extern "C" void CharaViewer_Update(CharaViewer *u)
                 if (MenuInput_IsLHeld()) u->angle += 0.2f;
                 else if (MenuInput_IsRHeld()) u->angle -= 0.2f;
                 a->Refresh();
-                func_0880B60C(a, 0);
+                Actor_SetShapeEnabled(a, 0);
             }
         }
     }

@@ -9,7 +9,7 @@ inline bool Bt(unsigned int v, unsigned int b) { return (v & b) != 0; }
 extern "C" int rand(void);
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" { extern void *g_Camera; extern void *g_Sound; int Sound_PlaySeIndex(void *, int, bool, int, int, int);
-void GameCamera_SetMode(void *, int, int); void GameCamera_StartKeyShot(void *, int); int func_088372C0(int, int); void Battle_SelectUnitAction(Battle *, int, int, int); void Battle_SetChain(Battle *, int); void BattleUnit_StartAction(BattleUnit *, int); int Battle_IsUnitUp(Battle *, int, int); int func_0883734C(int); int func_08837360(int); int Battle_GetChain(Battle *); void BattleHud_ShowEven(void *); int func_08837338(int); void BattleUnit_ClearHits(BattleUnit *); int BattleCmd_IsAttack(void *); int BattleCmd_IsBreak(void *); int BattleCmd_IsGuard(void *); int BattleCmd_IsSkill(void *); int Battle_JudgeSkills(Battle *, void **, int, unsigned char *); int Battle_JudgeCmds(Battle *, void **); int Battle_GetUnitActionForCmd(Battle *, int, void *, int); void BattleUnit_UpdateScript(BattleUnit *); void BattleUnit_Update(BattleUnit *); void func_08837B8C(Battle *); }
+void GameCamera_SetMode(void *, int, int); void GameCamera_StartKeyShot(void *, int); int Battle_GetActionTime(int, int); void Battle_SelectUnitAction(Battle *, int, int, int); void Battle_SetChain(Battle *, int); void BattleUnit_StartAction(BattleUnit *, int); int Battle_IsUnitUp(Battle *, int, int); int BattleAction_IsBreak(int); int BattleAction_IsGuard(int); int Battle_GetChain(Battle *); void BattleHud_ShowEven(void *); int BattleAction_IsSkill(int); void BattleUnit_ClearHits(BattleUnit *); int BattleCmd_IsAttack(void *); int BattleCmd_IsBreak(void *); int BattleCmd_IsGuard(void *); int BattleCmd_IsSkill(void *); int Battle_JudgeSkills(Battle *, void **, int, unsigned char *); int Battle_JudgeCmds(Battle *, void **); int Battle_GetUnitActionForCmd(Battle *, int, void *, int); void BattleUnit_UpdateScript(BattleUnit *); void BattleUnit_Update(BattleUnit *); void Battle_StartActions(Battle *); }
 struct Hv { BattleHudView *v[256]; }; struct Hw { BattleHudView *h; };
 inline void St(Battle *s, int i, int v) { BattleHudView *h = ((BattleHudView *)s->hud); h->f8F0[i].id = v; h->f8F0[i].state = 0; h->f8F0[i].time = 0; }
 inline unsigned char Lk(const BattleSide *q, int i, int t) { return q[i].f3C[t]; }
@@ -19,7 +19,7 @@ inline void Se(int n) { Se2(n, 1); }
 inline void Draw(Battle *s) { for (int j = 0; j < 2; j++) { s->f338[j] = 0xF; s->f330[j] |= 0x20; s->f330[j] |= 0x100; } GameCamera_SetMode(g_Camera, 0xE, 0); }
 inline void Miss(Battle *s) { for (int j = 0; j < 2; j++) { s->f338[j] = 0xF; s->f330[j] |= 0x400; } GameCamera_SetMode(g_Camera, 0xE, 0); }
 inline int L39(BattleUnitArray &l, int i) { BattleUnit *u = l.At(i); return u->f1138; }
-inline int PI(Battle *s, BattleUnitArray &l, int i) { return func_088372C0(s->side[i].fBC, L39(l, i)); }
+inline int PI(Battle *s, BattleUnitArray &l, int i) { return Battle_GetActionTime(s->side[i].fBC, L39(l, i)); }
 inline void Dn(Battle *s, bool *done, int i, int v) { done[i] = 1; { BattleHudView *h = ((Hv *)s)->v[0xF8]; h->f8F0[i].id = v; h->f8F0[i].state = 0; h->f8F0[i].time = 0; } Se(0x72); }
 inline BattleUnit *Gr(BattleUnit **u, int i) { return u[i]; } inline BattleUnit *Gv(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; } inline BattleUnit *Gw(BattleUnitArray &l, int i) { return l.u[i]; } inline BattleUnit *Gx(BattleUnitArray *l, int i) { return l->At(i); }
 extern "C" void Battle_ResolveAction(Battle *s)
@@ -104,8 +104,8 @@ extern "C" void Battle_ResolveAction(Battle *s)
             if (ids[0] == 8 || ids[1] == 8) { for (int j = 0; j < 2; j++) s->f330[j] |= 8; }
             else {
                 Rn g; int p = g.Next() % 100 + 1; int th = 0x32;
-                if (func_0883734C(ids[0]) && func_0883734C(ids[1])) th = 0x14;
-                else if (func_08837360(ids[0]) && func_08837360(ids[1])) th = 0x21;
+                if (BattleAction_IsBreak(ids[0]) && BattleAction_IsBreak(ids[1])) th = 0x14;
+                else if (BattleAction_IsGuard(ids[0]) && BattleAction_IsGuard(ids[1])) th = 0x21;
                 if (th >= p) same = 1;
                 for (int i = 0; i < 2; i++) {
                     int o = i == 0;
@@ -120,21 +120,21 @@ extern "C" void Battle_ResolveAction(Battle *s)
         else if (r == 5) { { BattleUnitArray &l = s->units; l.u[0]->f1140 |= 0x10; } BattleUnit_StartAction(Gr(s->units.u, 0), 0); BattleUnit_UpdateScript(Gr(s->units.u, 0)); BattleUnit_Update(Gr(s->units.u, 0)); if (ids[1] != 8) { BattleUnit_StartAction(Gr(s->units.u, 1), 0); s->f330[1] |= 2; s->f330[1] |= 4; } }
         else if (r == 4) { { BattleUnitArray &l = s->units; l.u[1]->f1140 |= 0x10; } BattleUnit_StartAction(Gr(s->units.u, 1), 0); BattleUnit_UpdateScript(Gr(s->units.u, 1)); BattleUnit_Update(Gr(s->units.u, 1)); if (ids[0] == 8) BattleUnit_StartAction(Gr(s->units.u, 0), 8); else { BattleUnit_StartAction(Gr(s->units.u, 0), 0); s->f330[0] |= 0x80; } }
         else if (r == 6) { { BattleUnitArray &l = s->units; l.u[1]->f1140 |= 0x10; } BattleUnit_StartAction(Gr(s->units.u, 1), 0); BattleUnit_UpdateScript(Gr(s->units.u, 1)); BattleUnit_Update(Gr(s->units.u, 1)); if (ids[0] != 8) { BattleUnit_StartAction(Gr(s->units.u, 0), 0); s->f330[0] |= 2; s->f330[0] |= 4; } }
-        else if (r == 7) { s->f330[0] |= 0x200; { BattleUnitArray &l = s->units; l.u[1]->f1140 |= 0x10; } s->f338[0] = func_088372C0(s->side[1].fBC, Gr(s->units.u, 1)->f1138); }
-        else if (r == 8) { s->f330[1] |= 0x200; { BattleUnitArray &l = s->units; l.u[0]->f1140 |= 0x10; } s->f338[1] = func_088372C0(s->side[0].fBC, Gr(s->units.u, 0)->f1138); }
+        else if (r == 7) { s->f330[0] |= 0x200; { BattleUnitArray &l = s->units; l.u[1]->f1140 |= 0x10; } s->f338[0] = Battle_GetActionTime(s->side[1].fBC, Gr(s->units.u, 1)->f1138); }
+        else if (r == 8) { s->f330[1] |= 0x200; { BattleUnitArray &l = s->units; l.u[0]->f1140 |= 0x10; } s->f338[1] = Battle_GetActionTime(s->side[0].fBC, Gr(s->units.u, 0)->f1138); }
         else if (r == 9) { s->f330[0] |= 0x200; { BattleUnitArray &l = s->units; l.u[1]->f1140 |= 0x10; } s->f338[0] = 0x270F; }
         else if (r == 10) { s->f330[1] |= 0x200; { BattleUnitArray &l = s->units; l.u[0]->f1140 |= 0x10; } s->f338[1] = 0x270F; }
         else if (r == 11) { s->f330[0] |= 0x200; { BattleUnitArray &l = s->units; l.u[1]->f1140 |= 0x10; } s->f338[0] = 0x270F; }
         else if (r == 12) { s->f330[1] |= 0x200; { BattleUnitArray &l = s->units; l.u[0]->f1140 |= 0x10; } s->f338[1] = 0x270F; }
         else for (int i = 0; i < 2; i++) {
             if (s->f330[i] & 2) continue;
-            if (func_08837338(ids[i])) { s->f330[i] |= 2; continue; }
+            if (BattleAction_IsSkill(ids[i])) { s->f330[i] |= 2; continue; }
             if (ids[i] == 0x1F || ids[i] == 0x20) { s->f330[i] |= 2; continue; }
             int o = i == 0;
             if (ok) {
                 if (ids[i] == 8 || ids[o] == 8) {
                     if (ids[i] == 8 && i == r) {
-                        if ((s->f330[o] & 2) || ids[o] == -1 || func_08837338(ids[o]) || ids[o] == 0x1F || ids[o] == 0x20) Draw(s);
+                        if ((s->f330[o] & 2) || ids[o] == -1 || BattleAction_IsSkill(ids[o]) || ids[o] == 0x1F || ids[o] == 0x20) Draw(s);
                         else { s->f330[i] |= 0x20; s->f338[i] = PI(s, s->units, o) + 9; }
                     } else if (ids[o] == 8 && i != r) { { BattleUnit *u = s->units.At(i); u->f1140 |= 0x10; } { BattleUnit *u = s->units.At(i); u->f1140 |= 0x80; } }
                 } else if (r == 0 || r == 1) {
@@ -180,6 +180,6 @@ extern "C" void Battle_ResolveAction(Battle *s)
     else if (best == 6) { s->side[0].fDC[s->actionIdx] = 1; s->side[1].fDC[s->actionIdx] = 2; s->fC8 &= ~1; }
     else { s->side[0].fDC[s->actionIdx] = 0; s->side[1].fDC[s->actionIdx] = 0; }
     s->actions[s->actionIdx] = best; s->f32C |= 2;
-    func_08837B8C(s);
+    Battle_StartActions(s);
     s->f380 = -1;
 }

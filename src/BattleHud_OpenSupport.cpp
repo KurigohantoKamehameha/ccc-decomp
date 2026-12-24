@@ -5,8 +5,8 @@
 struct BarData { int a, b, c, d; float e, f, g, h, i, j; int k, l, m, n, o, p; };
 struct Bar;
 extern "C" void ScrollBarState_Dtor(void *, int);
-extern "C" void func_0889CE90(BarData *, const BarData *);
-struct Bar : BarData { ~Bar() { ScrollBarState_Dtor(this, 2); } Bar() {} void Set(const BarData *p) { BarData r; func_0889CE90(&r, p); *(BarData *)this = r; } Bar(const BarData &o) { *(BarData *)this = o; } };
+extern "C" void ScrollBarState_Assign(BarData *, const BarData *);
+struct Bar : BarData { ~Bar() { ScrollBarState_Dtor(this, 2); } Bar() {} void Set(const BarData *p) { BarData r; ScrollBarState_Assign(&r, p); *(BarData *)this = r; } Bar(const BarData &o) { *(BarData *)this = o; } };
 extern "C" {
 extern void *g_Sound;
 extern unsigned char D_08A2868C, D_08A286B0;
@@ -14,7 +14,7 @@ void Layout_PlayMotion(Layout *, int, int, int);
 void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 int BattleHud_CountSupport(void *);
 void ScrollBar_SetupEx(BarData *, float, float, int, int, float, int, int);
-void func_0889CE90(BarData *, const BarData *);
+void ScrollBarState_Assign(BarData *, const BarData *);
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 void BattleHud_OpenSupport(BattleHud *s, bool on)
 {
@@ -25,7 +25,7 @@ void BattleHud_OpenSupport(BattleHud *s, bool on)
         int n = BattleHud_CountSupport(0);
         ScrollBar_SetupEx((BarData *)s->f980, 126.0f, n * 21, 0xFF92C928, 0xFF293E00, n, 0, 14);
         BarData t, r;
-        func_0889CE90(&r, (BarData *)s->f980);
+        ScrollBarState_Assign(&r, (BarData *)s->f980);
         t = r;
         *(BarData *)s->fA10 = t;
         ScrollBarState_Dtor(&t, 2);

@@ -7,7 +7,7 @@ void sceImposeSetLanguageMode(int, int);
 void func_0890E804(void);
 void Power_RegisterCallback(void);
 void Debug_SetPrintHook(void (*)(void));
-void func_088072CC(void);
+void Game_OnPowerEvent(void);
 void FileSys_Init(void);
 void File_SetHeapPicker(int (*)(void *));
 int Game_PickFileHeap(void *);
@@ -53,7 +53,7 @@ extern "C" void Game_InitSystem(void) {
     Mem_InitHeaps();
     func_0890E804();
     Power_RegisterCallback();
-    Debug_SetPrintHook(func_088072CC);
+    Debug_SetPrintHook(Game_OnPowerEvent);
     FileSys_Init();
     File_SetHeapPicker(Game_PickFileHeap);
     FileTask_InitQueue();

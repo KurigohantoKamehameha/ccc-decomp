@@ -3,7 +3,7 @@
 struct Scr { char p[0x44]; void *vtable; };
 extern "C" { extern char D_08A2C858[1]; void ScrollBar_Release(void *); void CharTable_Clear(void *); void Layout_Release(Layout *); void NameEntry_Unload(void *);
 void NameEntryState_Dtor(void *, int); void CharTable_Dtor(void *, int); void FileBuf_Dtor(void *, int); void ScrollBar_Dtor(void *, int); void PopupDialog_Dtor(void *, int);
-void Layout_Delete(Layout *, int); void func_08890BCC(void *, int); void List_Release(void *, int); void Mem_Free(void *); }
+void Layout_Delete(Layout *, int); void NameEntryRes_Dtor(void *, int); void List_Release(void *, int); void Mem_Free(void *); }
 struct H { int flags; char *self; H(char *s, int f) { self = s; flags = f; } };
 extern "C" void NameEntry_Dtor(char *self, int flags)
 {
@@ -34,7 +34,7 @@ extern "C" void NameEntry_Dtor(char *self, int flags)
         PopupDialog_Dtor(q + 0xC0, 2);
         Layout_Delete(l, 2);
         q = h.self;
-        func_08890BCC(q + 0x48, 2);
+        NameEntryRes_Dtor(q + 0x48, 2);
         q = h.self;
         List_Release(q, 0);
         q = h.self;

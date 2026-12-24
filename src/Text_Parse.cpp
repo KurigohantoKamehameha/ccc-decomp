@@ -10,7 +10,7 @@ char *strstr(const char *, const char *);
 int strlen(const char *);
 int atoi(const char *);
 int sprintf(char *, const char *, ...);
-char *func_0882472C(int);
+char *CharaId_GetClassName(int);
 char *ChaData_Text0(int);
 char *ItemParam_FindData(int, int);
 int Flag_Get(int);
@@ -95,7 +95,7 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
                     p += 2;
                 }
             } else if (p[1] == 'S' && p[2] == 'V' && p[3] == 'T') {
-                const char *name = func_0882472C(g_Save.f38);
+                const char *name = CharaId_GetClassName(g_Save.f38);
                 if (name) {
                     int amount = strlen(name);
                     count += amount;

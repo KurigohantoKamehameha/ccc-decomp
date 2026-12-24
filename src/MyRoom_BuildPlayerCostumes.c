@@ -5,7 +5,7 @@ struct Str3 { int a, b, c; };
 extern int D_08A295A0[6];
 extern struct Str3 D_089BCF78[6];
 int Item_IsOwned(int, int);
-int func_088BD49C(int);
+int MyRoom_CountOwnedCostumes(int);
 void MyRoom_BuildPlayerCostumes(struct MyRoom *o) {
     int kind, id1, id2;
     float y;
@@ -90,7 +90,7 @@ void MyRoom_BuildPlayerCostumes(struct MyRoom *o) {
     id2++;
     switch (g_Save.f8) {
     case 0:
-        if (func_088BD49C(g_Save.f8) > 0) {
+        if (MyRoom_CountOwnedCostumes(g_Save.f8) > 0) {
             o->playerCostumes[n].textId = id1;
             o->playerCostumes[n].helpTextId = id2;
             o->playerCostumes[n].name = D_08A295A0[4];
@@ -107,7 +107,7 @@ void MyRoom_BuildPlayerCostumes(struct MyRoom *o) {
         id2++;
         break;
     case 1:
-        if (func_088BD49C(g_Save.f8) > 0) {
+        if (MyRoom_CountOwnedCostumes(g_Save.f8) > 0) {
             o->playerCostumes[n].textId = id1;
             o->playerCostumes[n].helpTextId = id2;
             o->playerCostumes[n].name = D_08A295A0[4];

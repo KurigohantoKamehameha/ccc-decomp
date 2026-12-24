@@ -35,13 +35,13 @@ void SaveMenuState_Ctor(void *);
 void PopupDialog_Ctor(void *);
 void GameFlagGuard_Ctor(void *);
 void Task_SetPriority(void *, int);
-void func_08874024(void *, int);
+void PopupDialog_SetNoPause(void *, int);
 void PopupDialog_SetMode(void *, int);
 void PopupDialog_SetSelection(void *, int);
 void SaveMenu_SetState(void *, void *, int);
 void Field_RunScript(int);
 void GameState_Set(int);
-int func_0889B788(Screen *);
+int SaveMenu_HasTwoEntries(Screen *);
 void GameFlagGuard_Set(void *);
 
 Screen *SaveMenu_Ctor(Screen *screen, int kind, int first, int second)
@@ -65,7 +65,7 @@ Screen *SaveMenu_Ctor(Screen *screen, int kind, int first, int second)
     GameFlagGuard_Ctor(screen->member2BA);
     List_PushBack((int)(g_TaskList), (int)(screen));
     Task_SetPriority(screen, 7);
-    func_08874024(screen->display, 1);
+    PopupDialog_SetNoPause(screen->display, 1);
     PopupDialog_SetMode(screen->display, 4);
     PopupDialog_SetSelection(screen->display, 0);
     if (screen->kind == 6) {
@@ -78,7 +78,7 @@ Screen *SaveMenu_Ctor(Screen *screen, int kind, int first, int second)
         Field_RunScript(2);
         GameState_Set(1);
     }
-    if (func_0889B788(screen)) screen->state = 0;
+    if (SaveMenu_HasTwoEntries(screen)) screen->state = 0;
     GameFlagGuard_Set(screen->member2BA);
     return screen;
 }

@@ -21,7 +21,7 @@ void MenuIndicator_Draw(void *);
 int SystemDialog_IsBusy(void);
 int Layout_FindPart(Layout *, const char *);
 Color Layout_GetPartRgbOverride(Layout *, int);
-int func_0889B788(S *);
+int SaveMenu_HasTwoEntries(S *);
 const char *Chunk_Find(void *, int);
 void Layout_DrawTextNamed(Layout *, const char *, const Vec2A *, const char *, const Vec2A *, int, unsigned int, unsigned int, unsigned char);
 void SaveMenu_Draw(S *s)
@@ -68,7 +68,7 @@ void SaveMenu_Draw(S *s)
         Color c = Layout_GetPartRgbOverride(&s->lay, Layout_FindPart(&s->lay, D_089B8F38));
         if (c.r == 0x96 && c.g == 0x96 && c.b == 0x96 && k == 0)
             k = 5;
-        if (func_0889B788(s) && k == 1)
+        if (SaveMenu_HasTwoEntries(s) && k == 1)
             k = 2;
         const char *text = Chunk_Find(s->f140, k);
         p.y = 0;

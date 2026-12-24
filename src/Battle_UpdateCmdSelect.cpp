@@ -5,7 +5,7 @@ struct Pd { char _0[0x3C]; int f3C; char _1[0x14]; int f54; };
 struct Snd; struct Ie { int v; }; struct Ix2 { char p[0x104]; union { int f104[7]; Ie w[7]; struct { int v[7]; } a; }; }; struct Iv { int v[256]; }; struct Iw { int v[2]; };
 struct BattleHudView : BattleHud { void Clr(int i) { f8C0[i].on = 0; f8C0[i].time = 0; }     bool On() const { return f7EC & 1; } };
 extern "C" { extern Pd g_Pad; extern Snd *g_Sound; int BattleHud_IsCmdPanelDone(BattleHudView *); int Battle_IsFoeFlagged(void); void BattleHud_OpenDialog(BattleHudView *); int BattleHud_GetDialogResult(BattleHudView *); void Battle_Finish(Battle *); void Sound_PlaySeIndex(Snd *, int, bool, void *, int, int);
-void BattleHud_OpenCmdPanel(BattleHudView *, int, int, int, int); void func_08837088(Battle *, int *, int *, int); int Battle_TryChangeCmd(Battle *, int, int *, int); int Pad_IsFastRepeat(Pd *, int); int BattleCmd_IsHougu(int); int Battle_GetCmdMpCost(Battle *, int, int); }
+void BattleHud_OpenCmdPanel(BattleHudView *, int, int, int, int); void Battle_ResolveFoeCmd(Battle *, int *, int *, int); int Battle_TryChangeCmd(Battle *, int, int *, int); int Pad_IsFastRepeat(Pd *, int); int BattleCmd_IsHougu(int); int Battle_GetCmdMpCost(Battle *, int, int); }
 inline bool P3C(const Pd &p) { return p.f3C == 0; }
 inline bool P54(const Pd &p) { return p.f54 == 0; }
 inline void Se(int n, bool c = true) { Sound_PlaySeIndex(g_Sound, n, c, 0, 0x7F, 0x40); }
@@ -52,7 +52,7 @@ extern "C" int Battle_UpdateCmdSelect(Battle *s)
         if (P54(g_Pad) && !((BattleHudView *)s->hud)->On()) {
             BattleHud_OpenCmdPanel(((BattleHudView *)s->hud), 3, 1, 0, 1);
             for (int i = 0; i < 6; i++)
-                func_08837088(s, ((int *)&s->side), &s->side[1].cmd[0], i);
+                Battle_ResolveFoeCmd(s, ((int *)&s->side), &s->side[1].cmd[0], i);
             Se(4);
         } else
             ok = 1;

@@ -16,11 +16,11 @@ void BattleUnit_StartAction(BattleUnit *, int);
 void BattleUnit_StartHitEffect(BattleUnit *, Hit);
 int Battle_HasSupportAction(Battle *);
 void Battle_StartSupportAction(Battle *);
-void func_08837CE0(Battle *);
-int func_08838AF4(Battle *);
-void func_08838AFC(Battle *);
-int func_08838304(Battle *);
-void func_08838358(Battle *);
+void Battle_StartExtraAttack(Battle *);
+int Battle_HasFoeSkill10(Battle *);
+void Battle_StartFoeSkill10(Battle *);
+int Battle_IsHouguFieldOver(Battle *);
+void Battle_StartHouguFieldEnd(Battle *);
 int Battle_NextAction(Battle *);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 int Battle_UpdateRevive(Battle *b)
@@ -63,13 +63,13 @@ int Battle_UpdateRevive(Battle *b)
             b->f32C |= 8;
             Battle_StartSupportAction(b);
         } else if (b->f378 != -1)
-            func_08837CE0(b);
-        else if (func_08838AF4(b)) {
+            Battle_StartExtraAttack(b);
+        else if (Battle_HasFoeSkill10(b)) {
             b->f32C |= 0x40;
-            func_08838AFC(b);
-        } else if (func_08838304(b)) {
+            Battle_StartFoeSkill10(b);
+        } else if (Battle_IsHouguFieldOver(b)) {
             b->f32C |= 0x10;
-            func_08838358(b);
+            Battle_StartHouguFieldEnd(b);
         } else if (b->f32C & 0x100) {
             b->f32C &= ~0x100;
             b->f32C |= 1;

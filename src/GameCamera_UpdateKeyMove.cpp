@@ -24,7 +24,7 @@ struct CamN : CamM { };
 extern "C" {
 void GameCamera_SetRoll(CamM *, float);
 void GameCamera_StartRollStep(CamM *, int, float);
-int func_0882BDB4(BattleUnit *, BattleUnit *);
+int BattleCamera_GetMoveRow(BattleUnit *, BattleUnit *);
 void BattleUnit_GetForward(BattleUnit *, V *);
 void GameCamera_GetUnitPoint(CamM *, int, int, V *, float, float, float);
 void GameCamera_PlaceAround(CamM *, V *, V *, V *, float, float, float, float);
@@ -43,7 +43,7 @@ extern "C" void GameCamera_UpdateKeyMove(CamN *o)
         GameCamera_SetRoll(o, 0.0f);
         GameCamera_StartRollStep(o, 0, 0.0f);
         BattleUnit **us = b->units;
-        int r = func_0882BDB4(us[0], us[1]); BattleCameraMove sh = b->Tab()->moves[r][o->f444];
+        int r = BattleCamera_GetMoveRow(us[0], us[1]); BattleCameraMove sh = b->Tab()->moves[r][o->f444];
         BattleCameraKey k0 = sh.from, k1 = sh.to;
         if (!At(us, k0.unit)) return;
         V ea, eb, ta, tb, dir; int un; BattleCameraKey e; int *pun = &un;

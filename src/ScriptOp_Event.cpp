@@ -47,7 +47,7 @@ extern "C" void Event_PlayCameraAt(int *e, int a, Vec3A *p, float f);
 extern "C" void Event_DisableActors(int *e);
 extern "C" int Chara_FindIdByName(int *name);
 extern "C" void Event_AddActor(int *e, int a, int b);
-extern "C" void func_08817814(void);
+extern "C" void ActorMgr_ClearEventMotions(void);
 extern "C" int FieldEffect_CountById(int id);
 extern "C" Mdl *FieldEffect_GetById(int id, int i);
 extern "C" void Event_RequestServantExPak(int *e, int a);
@@ -288,7 +288,7 @@ extern "C" int *ScriptOp_Event(Script *s)
         break;
     }
     case 24:
-        func_08817814();
+        ActorMgr_ClearEventMotions();
         s->pc += 1;
         break;
     case 25: {

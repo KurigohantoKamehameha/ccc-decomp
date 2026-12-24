@@ -7,7 +7,7 @@ extern unsigned int Select_GetItemColor(Select *, int);
 extern LayoutColor LayoutMob_GetPartColorNamed(Mob *, int);
 extern void LayoutMob_SetPartColorNamed(Mob *, int, LayoutColor);
 extern void Mob_Draw(void *, int, float, float);
-extern int func_08805488(void *, int);
+extern int StringList_Get(void *, int);
 extern void Select_DrawTextAtPart(Select *, Mob *, int, int, int, int, unsigned int);
 extern void MenuIndicator_Draw(void *);
 void Select_UpdateItemColors(Select *m)
@@ -31,6 +31,6 @@ void Select_UpdateItemColors(Select *m)
     }
     Mob_Draw(((Mob *)m->mob)->layout, 0, 0.0f, 0.0f);
     for (k = 0; k < 5; k++)
-        Select_DrawTextAtPart(m, ((Mob *)m->mob), 0, 0, D_08A2953C[k], func_08805488(D_08A29520, k), col[k]);
+        Select_DrawTextAtPart(m, ((Mob *)m->mob), 0, 0, D_08A2953C[k], StringList_Get(D_08A29520, k), col[k]);
     MenuIndicator_Draw((char *)m + 0x50);
 }

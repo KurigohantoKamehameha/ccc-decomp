@@ -7,13 +7,13 @@ code is on each side. "Unnamed fields" counts names such as `f1C`, once per file
 
 | Packet | Range (end not included) | Contents | Unnamed functions | Files with their own structs | Unnamed fields | Status |
 |---|---|---|---|---|---|---|
-| A1 | 08804000-08820C00 | Characters and models | 421 | 268 | 759 | in progress: functions named (74 left), structs and fields next |
-| A2 | 08820C00-08838D00 | Character and parameter tables, battle rules | 301 | 160 | 558 | in progress: functions named (60 left), structs and fields next |
-| A3 | 08838D00-08858000 | Battle | 380 | 204 | 1075 | in progress: functions named (9 left), structs and fields next |
+| A1 | 08804000-08820C00 | Characters and models | 421 | 268 | 759 | in progress: functions named (22 left), structs and fields next |
+| A2 | 08820C00-08838D00 | Character and parameter tables, battle rules | 301 | 160 | 558 | in progress: functions named (17 left), structs and fields next |
+| A3 | 08838D00-08858000 | Battle | 380 | 204 | 1075 | in progress: functions named (19 left), structs and fields next |
 | A4 | 08858000-08871600 | Battle HUD and battle units | 176 | 132 | 380 | in progress: functions named (1 left), structs and fields next |
-| A5 | 08871600-0888D75C | Menu screens: advice to main menu | 281 | 180 | 454 | in progress: functions named (21 left), structs and fields next |
-| A6 | 0888D75C-088B6300 | Menu screens: mission to status menu | 373 | 272 | 657 | in progress: functions named (29 left), structs and fields next |
-| A7 | 088B6300-088BD700 | 2D layout framework | 218 | 122 | 182 | in progress: functions named (4 left), structs and fields next |
+| A5 | 08871600-0888D75C | Menu screens: advice to main menu | 281 | 180 | 454 | in progress: functions named (11 left), structs and fields next |
+| A6 | 0888D75C-088B6300 | Menu screens: mission to status menu | 373 | 272 | 657 | in progress: functions named (3 left), structs and fields next |
+| A7 | 088B6300-088BD700 | 2D layout framework | 218 | 122 | 182 | in progress: functions named (1 left), structs and fields next |
 | | | **Total** | **2150** | **1338** | **4065** | |
 
 ## Range B: 0x088BD700-0x089A67AC (lepoissonauchocolat)

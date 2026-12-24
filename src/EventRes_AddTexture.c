@@ -4,7 +4,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
-undefined4 FieldTex_FindId(undefined4 param_1);
+undefined4 BustTex_FindIdByPath(undefined4 param_1);
 
 void EventRes_AddTexture(int param_1,undefined4 param_2,undefined4 param_3)
 
@@ -24,7 +24,7 @@ void EventRes_AddTexture(int param_1,undefined4 param_2,undefined4 param_3)
       iVar4 = iVar4 + 1;
       iVar2 = iVar2 + 8;
     } while (iVar3 < 0xf);
-    uVar1 = FieldTex_FindId(param_2);
+    uVar1 = BustTex_FindIdByPath(param_2);
     iVar2 = param_1 + iVar4 * 8;
     *(undefined4 *)(iVar2 + 0x20bc) = uVar1;
     *(undefined4 *)(iVar2 + 0x20c0) = param_3;

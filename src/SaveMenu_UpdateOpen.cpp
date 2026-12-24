@@ -11,7 +11,7 @@ void SaveMenu_Start(void);
 void Layout_Setup(Layout *, int, int, int, int, int);
 void Layout_SetFlags(Layout *, const char *);
 void Layout_SetPartPriorityNamed(Layout *, const char *, int);
-int func_0889B788(S *);
+int SaveMenu_HasTwoEntries(S *);
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_SetLayer(Layout *, int);
 int Layout_GetLayer(Layout *);
@@ -39,7 +39,7 @@ void SaveMenu_UpdateOpen(S *s)
         Layout_Setup(&s->lay, 0x405, 0x405, 0x133, 1, 1);
         Layout_SetFlags(&s->lay, D_08A2933C);
         Layout_SetPartPriorityNamed(&s->lay, D_08A28D9C, 0xE);
-        if (func_0889B788(s)) {
+        if (SaveMenu_HasTwoEntries(s)) {
             for (unsigned int i = 0; i < 4; i++)
                 Layout_SetPartNamed(&s->lay, D_089B90B8[i].name, D_089B90B8[i].id);
         } else {

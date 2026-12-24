@@ -9,7 +9,7 @@ struct S { char p[0x170]; char l170[0x60]; char l1D0[0x60]; char seq[0x14]; Info
 extern Files D_08B65540; extern int g_LayoutHidden;
 const char *SgChara_MakeDatPath(S *, int); const char *SgChara_MakeMobPath(S *, int); const char *SgChara_MakeTxbPath(S *, int); const char *SgChara_MakeBinPath(S *, int); const char *SgChara_MakeText1Path(S *, int); const char *SgChara_MakeText2Path(S *, int); const char *SgChara_MakeText3Path(S *, int); const char *SgChara_MakeText4Path(S *, int); const char *SgChara_MakeTextExPath(S *, int);
 void File_Free(void *); void *File_Load(const char *, int, int *, int, int, int); int LayoutRes_Load(const char *, int, int); int ResTable_Add(const char *, int); int TexBank_Load(const char *, int, int); int LayoutRes_CenterScripts(int); void Sg_SetParam(void *, Info *);
-void Layout_Setup(void *, int, int, int, T, T); void Layout_PlayMotion(void *, int, T, T); void Layout_SetAllPartOffsets(void *, Vec2A *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void Layout_TryPlayMotion(void *, int, T, T); void func_0889D348(void *); void *memcpy(void *, const void *, unsigned int);
+void Layout_Setup(void *, int, int, int, T, T); void Layout_PlayMotion(void *, int, T, T); void Layout_SetAllPartOffsets(void *, Vec2A *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void Layout_TryPlayMotion(void *, int, T, T); void SgLines_Clear(void *); void *memcpy(void *, const void *, unsigned int);
 }
 inline void Clear(Files *d)
 {
@@ -64,7 +64,7 @@ extern "C" bool Sg_LoadChara(S *s, int id)
         Layout_SetAllPartOffsets(l, &pos);
         Layout_SetFlags(l, g_LayoutHidden);
         Layout_TryPlayMotion(l, 6, 1, 0);
-        func_0889D348(s->f820);
+        SgLines_Clear(s->f820);
         memcpy(s->f820, d->f10, d->f14);
         memcpy(s->fDA0, d->text[0], d->size[0]);
         memcpy(s->f15A0, d->text[1], d->size[1]);

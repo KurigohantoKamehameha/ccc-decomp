@@ -6,8 +6,8 @@ struct T { int a, b, c; };
 struct Ar { int v[11]; int At(int i) const { return v[i]; } };
 
 struct Mg;
-extern "C" { extern Mg *g_Camera; void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0B8(int *); void List_ClearNoFail_0899F178(int *); void List_ClearNoFail_0899F298(int *); void List_ClearNoFail_0899F2F8(int *); void List_ClearNoFail_0899F358(int *); void List_ClearNoFail_0899F3B8(int *); void List_ClearNoFail_0899F5F8(int *); void List_ClearNoFail_0899F658(int *); void List_ClearNoFail_0899F6B8(int *); void List_ClearNoFail_0899F7D8(int *); void List_ClearNoFail_0899F598(int *); void List_ClearNoFail_0899F238(int *); void List_ClearNoFail_0899F898(int *); void List_ClearNoFail_0899F8F8(int *); void List_ClearNoFail_0899F958(int *); void List_ClearNoFail_0899F9B8(int *); void List_ClearNoFail_0899FA18(int *); int Battle_StartUnitAction(Battle *, int, int); void BattleUnit_UpdateScript(BattleUnit *); void BattleUnit_ClearEvents(BattleUnit *, int); int BattleUnit_IsActionDone(BattleUnit *); void BattleHud_SetHelpText(struct BattleHud *, int, int); bool Battle_CheckDown(Battle *, bool); int func_088373B0(int); void Battle_PrepareUnitHit(Battle *, int, int, int); void BattleUnit_ShowDamageNumber(BattleUnit *, int, int, int, int);
-int Battle_SetUnitAction(Battle *, int, int, bool, bool, bool); void BattleUnit_ReactToHit(BattleUnit *); int BattleUnit_IsTurning(BattleUnit *); void GameCamera_StartKeyShot(Mg *, int); int func_08837C9C(Battle *, int); int BattleEffect_GetFieldSlot(void); int Battle_HasRevive(Battle *); void Battle_StartRevive(Battle *); void func_08837CE0(Battle *); int func_08838AF4(Battle *); void func_08838AFC(Battle *); int func_08838304(Battle *); void func_08838358(Battle *); int Battle_NextAction(Battle *); }
+extern "C" { extern Mg *g_Camera; void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0B8(int *); void List_ClearNoFail_0899F178(int *); void List_ClearNoFail_0899F298(int *); void List_ClearNoFail_0899F2F8(int *); void List_ClearNoFail_0899F358(int *); void List_ClearNoFail_0899F3B8(int *); void List_ClearNoFail_0899F5F8(int *); void List_ClearNoFail_0899F658(int *); void List_ClearNoFail_0899F6B8(int *); void List_ClearNoFail_0899F7D8(int *); void List_ClearNoFail_0899F598(int *); void List_ClearNoFail_0899F238(int *); void List_ClearNoFail_0899F898(int *); void List_ClearNoFail_0899F8F8(int *); void List_ClearNoFail_0899F958(int *); void List_ClearNoFail_0899F9B8(int *); void List_ClearNoFail_0899FA18(int *); int Battle_StartUnitAction(Battle *, int, int); void BattleUnit_UpdateScript(BattleUnit *); void BattleUnit_ClearEvents(BattleUnit *, int); int BattleUnit_IsActionDone(BattleUnit *); void BattleHud_SetHelpText(struct BattleHud *, int, int); bool Battle_CheckDown(Battle *, bool); int BattleCmd_GetHitKind(int); void Battle_PrepareUnitHit(Battle *, int, int, int); void BattleUnit_ShowDamageNumber(BattleUnit *, int, int, int, int);
+int Battle_SetUnitAction(Battle *, int, int, bool, bool, bool); void BattleUnit_ReactToHit(BattleUnit *); int BattleUnit_IsTurning(BattleUnit *); void GameCamera_StartKeyShot(Mg *, int); int Battle_IsThirdInChain(Battle *, int); int BattleEffect_GetFieldSlot(void); int Battle_HasRevive(Battle *); void Battle_StartRevive(Battle *); void Battle_StartExtraAttack(Battle *); int Battle_HasFoeSkill10(Battle *); void Battle_StartFoeSkill10(Battle *); int Battle_IsHouguFieldOver(Battle *); void Battle_StartHouguFieldEnd(Battle *); int Battle_NextAction(Battle *); }
 inline void Kill(BattleUnit *u) { List_ClearNoFail_0899F058(&u->cameraEvents); List_ClearNoFail_0899F0B8(&u->events11DC); List_ClearNoFail_0899F178(&u->events11E8); List_ClearNoFail_0899F298(&u->events11F4); List_ClearNoFail_0899F2F8(&u->events11F8); List_ClearNoFail_0899F358(&u->events11FC); List_ClearNoFail_0899F3B8(&u->events1200); List_ClearNoFail_0899F5F8(&u->events1218); List_ClearNoFail_0899F658(&u->events121C); List_ClearNoFail_0899F6B8(&u->events1220); List_ClearNoFail_0899F7D8(&u->events122C); List_ClearNoFail_0899F598(&u->events1214); List_ClearNoFail_0899F238(&u->effectEvents); List_ClearNoFail_0899F898(&u->events1234); List_ClearNoFail_0899F8F8(&u->events1238); List_ClearNoFail_0899F958(&u->events123C); List_ClearNoFail_0899F9B8(&u->textEvents); List_ClearNoFail_0899FA18(&u->events1244); }
 inline bool Pos(int v) { return v > 0; }
 extern "C" int Battle_UpdateUnitActions(Battle *s)
@@ -36,7 +36,7 @@ extern "C" int Battle_UpdateUnitActions(Battle *s)
                     s->f330[i] &= ~0x80;
                     BattleUnit *a = Battle_UnitAt(s->units, i); a->f1140 |= 0x10;
                     if (Battle_StartUnitAction(s, i, 0)) {
-                        int v = func_088373B0(s->side[i].cmd[s->actionIdx]);
+                        int v = BattleCmd_GetHitKind(s->side[i].cmd[s->actionIdx]);
                         s->side[i].fC1[s->actionIdx] = 1; s->side[i].fD0++; s->side[i].fD4++;
                         Battle_PrepareUnitHit(s, i, v, s->side[i].fD4);
                         s->f3E4[i].f0 = 1; s->f3E4[i].f4 = 1; s->f3E4[i].f8 = -1;
@@ -60,7 +60,7 @@ extern "C" int Battle_UpdateUnitActions(Battle *s)
             }
             if (k) BattleUnit_ReactToHit(u);
         } else { int e2; int e1 = fl & 1; if (!e1 && (e2 = fl & 2, !e2) && s->f338[i] <= 0) {
-            if (Battle_StartUnitAction(s, i, 0)) { int v = func_088373B0(s->side[i].cmd[s->actionIdx]); Battle_PrepareUnitHit(s, i, v, s->side[i].fD4); }
+            if (Battle_StartUnitAction(s, i, 0)) { int v = BattleCmd_GetHitKind(s->side[i].cmd[s->actionIdx]); Battle_PrepareUnitHit(s, i, v, s->side[i].fD4); }
         } else if ((fl & 2) || (fl & 1)) { if (BattleUnit_IsActionDone(u)) s->f330[i] |= 4; } }
     }
     int n = 0; BattleUnit *a;
@@ -70,13 +70,13 @@ extern "C" int Battle_UpdateUnitActions(Battle *s)
         if (b5) GameCamera_StartKeyShot(g_Camera, Battle_UnitAt(s->units, 0)->kind);
         if (!Battle_CheckDown(s, 0)) {
             s->f32C &= ~2; s->f378 = -1;
-            for (int j = 0; j < 2; j++) if (func_08837C9C(s, j)) { s->f378 = j; break; }
+            for (int j = 0; j < 2; j++) if (Battle_IsThirdInChain(s, j)) { s->f378 = j; break; }
             int k = BattleEffect_GetFieldSlot();
             if (s->actionIdx + 1 >= 6 && (k == 1 || k == 2)) s->f4C--;
             if (Battle_HasRevive(s)) { s->f32C |= 0x20; Battle_StartRevive(s); }
-            else if (s->f378 != -1) func_08837CE0(s);
-            else if (func_08838AF4(s)) { s->f32C |= 0x40; func_08838AFC(s); }
-            else if (func_08838304(s)) { s->f32C |= 0x10; func_08838358(s); }
+            else if (s->f378 != -1) Battle_StartExtraAttack(s);
+            else if (Battle_HasFoeSkill10(s)) { s->f32C |= 0x40; Battle_StartFoeSkill10(s); }
+            else if (Battle_IsHouguFieldOver(s)) { s->f32C |= 0x10; Battle_StartHouguFieldEnd(s); }
             else res = Battle_NextAction(s);
         }
     }

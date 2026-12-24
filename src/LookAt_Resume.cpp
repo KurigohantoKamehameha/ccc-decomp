@@ -8,7 +8,7 @@ typedef s32 M2C_UNK;
 void LookAt_SetRange(void *, float);
 void LookAt_EnablePitch(void *);
 void LookAt_EnableYaw(void *);
-void func_08810D88(void *);
+void LookAt_ClearHold(void *);
 void LookAt_EnableBody(void *);
 int LookAt_SyncToPose(void *);
 M2C_UNK LookAt_ReadHeadPose(f32, void *, s32);
@@ -22,7 +22,7 @@ void LookAt_Resume(void *arg0)
     *((u8 *) (((s8 *) arg0) + 0x23E)) = (u8) (*((u8 *) (((s8 *) arg0) + 0x23F)));
     LookAt_SetRange(arg0, 3.0f);
     LookAt_SyncToPose(arg0);
-    func_08810D88(arg0);
+    LookAt_ClearHold(arg0);
     LookAt_EnablePitch(arg0);
     LookAt_EnableYaw(arg0);
     LookAt_EnableBody(arg0);

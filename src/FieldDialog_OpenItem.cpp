@@ -10,9 +10,9 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088050FC(s32, s32);
+s32 Item_GetIconImage(s32, s32);
 M2C_UNK PopupDialog_SetText(s32, M2C_UNK, M2C_UNK);
-M2C_UNK func_08874024(s32, M2C_UNK);
+M2C_UNK PopupDialog_SetNoPause(s32, M2C_UNK);
 M2C_UNK PopupDialog_SetMode(s32, M2C_UNK);
 s32 Text_GetNumberVar(M2C_UNK);
 
@@ -21,11 +21,11 @@ void FieldDialog_OpenItem(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) 
     s32 temp_s3;
 
     temp_s3 = ((void *)((s8 *)arg0 + 0x50));
-    func_08874024(temp_s3, arg2);
+    PopupDialog_SetNoPause(temp_s3, arg2);
     PopupDialog_SetMode(temp_s3, arg3);
     PopupDialog_SetText(temp_s3, arg1, 0);
     temp_s1 = Text_GetNumberVar(0);
-    M2C_FIELD(arg0, s32 *, 0x168) = func_088050FC(temp_s1, Text_GetNumberVar(1));
+    M2C_FIELD(arg0, s32 *, 0x168) = Item_GetIconImage(temp_s1, Text_GetNumberVar(1));
     M2C_FIELD(arg0, s32 *, 0x16C) = -1;
     g_GameState.flags = (s32) (g_GameState.flags | 0x100000);
 }

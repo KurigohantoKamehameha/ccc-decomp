@@ -17,7 +17,7 @@ struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], 
 struct Handler { int a, b, c; };
 extern "C" {
 extern const char *D_08A29364, *D_08A2885C, *D_08A288C4[13]; extern const Name D_089B51E4[13]; extern int D_08A2D860; extern const unsigned int D_089BB8A4; extern const Handler D_089B4F40;
-void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, const char *); void Layout_SetPartOffset(Layout *, int, const Point *); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_ShowPartImageNamed(Layout *, const char *, unsigned char); void MenuIndicator_Init(void *); void Surface_SetResource(Surface *, int); void func_0889CF2C(Scroll *); void EquipMenu_UpdateTab(S *); void Layout_PlayMotion(Layout *, int, int, int); void EquipMenu_SetParam(Phase *, const Args *); void Task_SetPhase(Phase *, int); int Layout_IsMotionStop(Layout *); int MenuInput_IsCirclePressed(int); void ListCursor_Reset(List *); int MenuInput_IsTrianglePressed(int); int Equip_GetSlot0(void); void Equip_ClearSlot0(void); int Equip_GetSlot1(void); void Equip_ClearSlot1(void); void Se_Play(int); int MenuInput_IsSquarePressed(int); int MenuInput_IsCrossPressed(int); int MenuInput_SelectUpDown(int *, int, int, int); void func_08875C20(S *); void Task_SetState(Phase *, const Handler *, int); void Layout_GetFrame(Layout *); int Layout_IsMotionStopAt(Layout *, int); void Layout_ResetParts(Layout *); void Layout_SkipToEnd(Layout *); void EquipMenu_HideIcons(S *); int Equip_CountOwnedValid(void); void ScrollBar_SetupEx(Scroll *, float, float, unsigned int, unsigned int, float, int, int); int PopupDialog_IsOpen(void *); int Equip_ListOwned(Item *, int, int); int Equip_IsEquipped(Item *); int Equip_IsSlot0Locked(void); void *Chunk_Find(Chunk *, int); void PopupDialog_SetText(void *, void *, int); int Equip_TrySetSlot0(Item *); int Equip_IsSlot1Locked(void); int Equip_TrySetSlot1(Item *); int Equip_IsSame(Item *, int); void MenuInput_ScrollList(int *, int *, int, int); int ListCursor_Update(List *, int, int, bool *); void ScrollBar_ToTop(Scroll *); void ScrollBar_ScrollDown(Scroll *, int); void ScrollBar_ToEnd(Scroll *); void ScrollBar_ScrollUp(Scroll *, int);
+void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, const char *); void Layout_SetPartOffset(Layout *, int, const Point *); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_ShowPartImageNamed(Layout *, const char *, unsigned char); void MenuIndicator_Init(void *); void Surface_SetResource(Surface *, int); void func_0889CF2C(Scroll *); void EquipMenu_UpdateTab(S *); void Layout_PlayMotion(Layout *, int, int, int); void EquipMenu_SetParam(Phase *, const Args *); void Task_SetPhase(Phase *, int); int Layout_IsMotionStop(Layout *); int MenuInput_IsCirclePressed(int); void ListCursor_Reset(List *); int MenuInput_IsTrianglePressed(int); int Equip_GetSlot0(void); void Equip_ClearSlot0(void); int Equip_GetSlot1(void); void Equip_ClearSlot1(void); void Se_Play(int); int MenuInput_IsSquarePressed(int); int MenuInput_IsCrossPressed(int); int MenuInput_SelectUpDown(int *, int, int, int); void EquipMenu_BindMotionParts(S *); void Task_SetState(Phase *, const Handler *, int); void Layout_GetFrame(Layout *); int Layout_IsMotionStopAt(Layout *, int); void Layout_ResetParts(Layout *); void Layout_SkipToEnd(Layout *); void EquipMenu_HideIcons(S *); int Equip_CountOwnedValid(void); void ScrollBar_SetupEx(Scroll *, float, float, unsigned int, unsigned int, float, int, int); int PopupDialog_IsOpen(void *); int Equip_ListOwned(Item *, int, int); int Equip_IsEquipped(Item *); int Equip_IsSlot0Locked(void); void *Chunk_Find(Chunk *, int); void PopupDialog_SetText(void *, void *, int); int Equip_TrySetSlot0(Item *); int Equip_IsSlot1Locked(void); int Equip_TrySetSlot1(Item *); int Equip_IsSame(Item *, int); void MenuInput_ScrollList(int *, int *, int, int); int ListCursor_Update(List *, int, int, bool *); void ScrollBar_ToTop(Scroll *); void ScrollBar_ScrollDown(Scroll *, int); void ScrollBar_ToEnd(Scroll *); void ScrollBar_ScrollUp(Scroll *, int);
 }
 extern "C" void EquipMenu_UpdateMain(S *s) {
     switch (s->t.phase) {
@@ -135,7 +135,7 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
         }
         break;
     case 3:
-        func_08875C20(s);
+        EquipMenu_BindMotionParts(s);
         Layout_PlayMotion(&s->l50, 6, 1, 0);
         Task_SetPhase(&s->t, 4);
         break;
@@ -143,7 +143,7 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
         if (Layout_IsMotionStop(&s->l50)) Task_SetState(&s->t, &D_089B4F40, 0);
         break;
     case 5:
-        func_08875C20(s);
+        EquipMenu_BindMotionParts(s);
         Layout_PlayMotion(&s->l50, 5, 1, 0);
         Task_SetPhase(&s->t, 6);
         break;
@@ -151,7 +151,7 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
         if (Layout_IsMotionStop(&s->l50)) Task_SetPhase(&s->t, 9);
         break;
     case 7:
-        func_08875C20(s);
+        EquipMenu_BindMotionParts(s);
         Layout_PlayMotion(&s->l50, 5, 1, 1);
         Task_SetPhase(&s->t, 8);
         break;
@@ -167,7 +167,7 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
         }
         break;
     case 9: {
-        func_08875C20(s);
+        EquipMenu_BindMotionParts(s);
         Layout_PlayMotion(&s->l50, 1, 1, 0);
         Task_SetPhase(&s->t, 10);
         EquipMenu_HideIcons(s);

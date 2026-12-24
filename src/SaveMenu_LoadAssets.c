@@ -24,7 +24,7 @@ typedef struct {
 extern AssetBuffer D_08B65530;
 extern MenuFiles D_08A28DA0, D_08A28DAC;
 extern const char D_089B8EC8[1], D_089B8EA8[1], D_089B9044[1];
-extern int func_0889B788(Menu *);
+extern int SaveMenu_HasTwoEntries(Menu *);
 extern void SaveMenu_SetState(void *, const char *, int);
 extern void SaveMenu_SetPhase(void *, int);
 
@@ -39,7 +39,7 @@ void SaveMenu_LoadAssets(Menu *menu)
         const char *motion = D_08A28DA0.motion;
         const char *textures = D_08A28DA0.textures;
         menu->mode = 4;
-        if (func_0889B788(menu)) {
+        if (SaveMenu_HasTwoEntries(menu)) {
             layout = D_08A28DAC.layout;
             motion = D_08A28DAC.motion;
             textures = D_08A28DAC.textures;

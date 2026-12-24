@@ -6,8 +6,8 @@ int FieldDirectory_Find(int path, FieldDirectory *d);
 void FieldDirectory_Dtor(FieldDirectory *d, int a);
 char *Path_GetExt(char *name);
 char *strstr(const char *s, const char *t);
-int FieldTex_FindId(char *name);
-int FieldModel_FindIdByPath(char *name);
+int BustTex_FindIdByPath(char *name);
+int DungeonIcon_FindIdByPath(char *name);
 void BgField_LoadTextures(int a, int path)
 {
     FieldDirectory d;
@@ -19,11 +19,11 @@ void BgField_LoadTextures(int a, int path)
             char *ext = Path_GetExt(name);
             int id;
             if (strstr(name, D_08A1FE24) != 0) {
-                id = FieldTex_FindId(name);
+                id = BustTex_FindIdByPath(name);
                 if (id >= 0)
                     TexBank_Load(name, id, 0);
             } else if (strstr(ext, D_08A1FE34) == 0) {
-                id = FieldModel_FindIdByPath(name);
+                id = DungeonIcon_FindIdByPath(name);
                 if (id >= 0)
                     TexBank_Load(name, id, 0);
             }

@@ -27,7 +27,7 @@ void Layout_DrawText(void *, const P2 *, const Vec2 *, const char *, unsigned in
 extern const char D_089A7898[1], D_089B7418[1];
 Item *ItemMenu_GetItemAt(S *, int, int *);
 Item *ItemMenu_GetEquipAt(S *, int, int *);
-int func_088050FC(int, int);
+int Item_GetIconImage(int, int);
 void Number_DrawEx(const char *, const P2 *, const P2 *, int, int, int, unsigned int, int, int, int, int);
 int Equip_IsEquipped(Item *);
 }
@@ -90,7 +90,7 @@ extern "C" void ItemMenu_DrawList(S *s)
             s->rows[i].d.SetCol(k1);
             s->rows[i].d.Show();
             p2.y += 21.0f;
-            s->rows[i].b.SetRes(func_088050FC(h->f0, h->f4));
+            s->rows[i].b.SetRes(Item_GetIconImage(h->f0, h->f4));
             s->rows[i].b.pos = p4;
             s->rows[i].b.SetAlpha(c4);
             s->rows[i].b.Show();

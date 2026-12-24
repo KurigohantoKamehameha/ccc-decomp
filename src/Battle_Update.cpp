@@ -10,9 +10,9 @@ struct Snd; struct Mg; struct Eff;
 
 extern "C" { extern Snd *g_Sound; extern Mg *g_Camera; extern Eff *D_08A286B8;
 void Battle_LockMemory(void); void BattleEffect_Open(int *); void BattleEffect_StartLoad(void); void BattleEffect_UpdateUnitPacks(void); int BattleEffect_IsUnitPacksLoaded(void); void BattleEffect_RequestCommon(void); void Battle_Enter(Battle *); int BattleEffect_IsCommonLoaded(void); void BattleEffect_UpdateCurrentLoad(void);
-int Sound_IsStreamPlaying(Snd *, int); void Sound_PlayVoice(Snd *, int, int, int, int, int); void BattleHud_Update(BattleHud *); void GameCamera_SetMode(Mg *, int, int); void GameCamera_StartShot(Mg *, int); void func_08838408(Battle *); void BattleFade_Update(Eff *); int BattleEffect_GetFieldSlot(void);
+int Sound_IsStreamPlaying(Snd *, int); void Sound_PlayVoice(Snd *, int, int, int, int, int); void BattleHud_Update(BattleHud *); void GameCamera_SetMode(Mg *, int, int); void GameCamera_StartShot(Mg *, int); void Battle_EndHouguField(Battle *); void BattleFade_Update(Eff *); int BattleEffect_GetFieldSlot(void);
 int Game_IsCatchUpStep(void); int BattleEffect_GetField(int); void FieldMap_Draw(int); void FieldMap_Update(int); void BattleUnit_UpdateScript(BattleUnit *); void Battle_UpdateHits(Battle *); void Battle_RunSkillHits(Battle *); void Battle_JudgeNextCmds(Battle *); void Battle_RunUnitEvents(Battle *); void BattleHud_ShowEven(BattleHud *);
-void func_0882D884(Mg *, int); void func_0882D8A0(Mg *, int); void GameCamera_UpdateIfDirty(Mg *); void BattleUnit_ShowDamageNumber(BattleUnit *, int, int, int, int); void BattleUnit_Update(BattleUnit *); }
+void GameCamera_StartKeyMove1(Mg *, int); void GameCamera_StartKeyMove0(Mg *, int); void GameCamera_UpdateIfDirty(Mg *); void BattleUnit_ShowDamageNumber(BattleUnit *, int, int, int, int); void BattleUnit_Update(BattleUnit *); }
 struct Step { BattleUnit *const *p; int i; Step(BattleUnit *const *a, int b) : i(b) { p = a; } };
 inline void KillAll(Battle *s)
 {
@@ -60,7 +60,7 @@ extern "C" void Battle_Update(Battle *s)
         bool stop = false;
         if (s->f348 & 1) { if (--s->f34C < 0) { s->f348 &= ~1; s->f358 = 0; } stop = 1; }
         else if (s->f348 & 2) { int n = --s->f350; if (n < 0) s->f348 &= ~2; else if (n % s->f354) stop = 1; }
-        if (s->f32C & 0x10) func_08838408(s);
+        if (s->f32C & 0x10) Battle_EndHouguField(s);
         BattleFade_Update(D_08A286B8);
         int v = BattleEffect_GetFieldSlot();
         if (stop) {
@@ -78,14 +78,14 @@ extern "C" void Battle_Update(Battle *s)
         if (s->f3CC & 1) {
             if (s->f3D0 <= 0) {
                 BattleHud_ShowEven(s->hud); s->f3CC = 0;
-                BattleCameraView b = g_Battle->camera->f6E4; func_0882D884(g_Camera, 0);
+                BattleCameraView b = g_Battle->camera->f6E4; GameCamera_StartKeyMove1(g_Camera, 0);
                 if (b.f40 > 0) { s->f34C = b.f40; s->f348 |= 1; }
                 KillAll(s);
             } else s->f3D0--;
         } else if (s->f3CC & 2) {
             if (s->f3D0 <= 0) {
                 BattleHud_ShowEven(s->hud); s->f3CC = 0;
-                BattleCameraView b = g_Battle->camera->f734; func_0882D8A0(g_Camera, 0);
+                BattleCameraView b = g_Battle->camera->f734; GameCamera_StartKeyMove0(g_Camera, 0);
                 if (b.f40 > 0) { s->f34C = b.f40; s->f348 |= 1; }
                 {
     int i;

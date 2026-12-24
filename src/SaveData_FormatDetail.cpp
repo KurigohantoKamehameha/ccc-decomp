@@ -5,7 +5,7 @@ extern char D_08A1D0A8[1], D_08A1D0E8[1], D_08A1D110[1], D_08A1D12C[1], D_08A1D1
 extern const u64 D_08A1D178, D_08A1D180, D_08A1D188, D_08A1D218, D_08A1D220, D_08A1D228;
 extern char g_GlyphMap1[1];
 int Var_Get(int);
-int func_088077AC(void);
+int SaveData_IsClearData(void);
 int sprintf(char *, const char *, ...);
 void *sceVfpuMemset(void *, int, int);
 void *sceVfpuMemcpy(void *, const void *, int);
@@ -39,7 +39,7 @@ void SaveData_FormatDetail(void *self, char *out, Save *o)
     if (low) hours = D_08A1D218; else hours = D_08A1D220 < h ? D_08A1D220 : h;
     mins = Clamp(o->time / D_08A1D178 % D_08A1D180 / D_08A1D188, D_08A1D218, D_08A1D228);
     flag = Var_Get(1);
-    if (!title[0] || func_088077AC()) {
+    if (!title[0] || SaveData_IsClearData()) {
         sprintf(text, brief, hours, mins);
     } else if (!flag) {
         sprintf(text, mid, title, o->first, sexes[o->sex], o->last, hours, mins);

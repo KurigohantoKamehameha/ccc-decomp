@@ -66,7 +66,7 @@ int NpcPack_Request(int);
 int Pak_IsIdle(void);
 void Player_LoadModel(int);
 Actor *Actor_FindById(int);
-void func_0880B60C(Actor *, int);
+void Actor_SetShapeEnabled(Actor *, int);
 int Actor_ApplyGlassColor(int, Actor *);
 int Actor_ApplyLegColor(int, Actor *);
 void Actor_SetAccessoryFlags(Actor *, int, int);
@@ -311,7 +311,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             if (id != -1) {
                 Actor *act = Actor_FindById(id);
                 if (act) {
-                    func_0880B60C(act, 0);
+                    Actor_SetShapeEnabled(act, 0);
                     DRESS();
                 }
             }

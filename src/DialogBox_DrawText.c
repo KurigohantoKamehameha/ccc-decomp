@@ -39,7 +39,7 @@ extern int g_DialogWindowLayer;
 extern int g_DialogOutline;
 void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, int, int, unsigned int, int, int, int, int, int, int);
 void *SkillIcon_Get(void);
-void func_0888E7CC(void *);
+void SkillIcon_RequestFromDialog(void *);
 int DialogBox_DrawText(struct DialogObj *a0, struct Sub1 *a1) {
     struct TextInfo *info = a1->f24;
     void *p;
@@ -80,7 +80,7 @@ int DialogBox_DrawText(struct DialogObj *a0, struct Sub1 *a1) {
     }
     p = SkillIcon_Get();
     if (p) {
-        func_0888E7CC(p);
+        SkillIcon_RequestFromDialog(p);
     }
     return 1;
 }

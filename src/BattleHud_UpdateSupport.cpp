@@ -4,7 +4,7 @@
 struct Color4 { unsigned char a, b, c, d; };
 struct BarData { int a, b, c, d; float e, f, g, h, i, j; int k, l, m, n, o; union { int p; Color4 q; }; };
 extern "C" void ScrollBarState_Dtor(void *, int);
-extern "C" void func_0889CE90(BarData *, const BarData *);
+extern "C" void ScrollBarState_Assign(BarData *, const BarData *);
 
 struct S { char p0[0x60]; Layout l60; char pC0[0x734]; int f7F4, f7F8[3], f804[3], f810; char p814[0x10C]; Layout l920; BarData bar; char p9C0[0x50]; BarData bars[3]; };
 
@@ -72,7 +72,7 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                     if (!s->bars[s->f7F4].q.b)
                     {
                         BarData t, r;
-                        func_0889CE90(&r, &s->bar);
+                        ScrollBarState_Assign(&r, &s->bar);
                         t = r;
                         *old = t;
                         ScrollBarState_Dtor(&t, 2);
@@ -82,7 +82,7 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                     else
                     {
                         BarData t, r;
-                        func_0889CE90(&r, &s->bar);
+                        ScrollBarState_Assign(&r, &s->bar);
                         t = r;
                         *old = t;
                         ScrollBarState_Dtor(&t, 2);

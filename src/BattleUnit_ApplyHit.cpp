@@ -34,7 +34,7 @@ short AtkData_Get06(int);
 short AtkData_Get08(int);
 short AtkData_Get0A(int);
 short AtkData_Get0C(int);
-int func_088373B0(int);
+int BattleCmd_GetHitKind(int);
 void BattleUnit_ApplyHpMpLoss(Unit *, int, int);
 int Chara_GetHp(void *);
 int Battle_GetChain(Battle *);
@@ -78,7 +78,7 @@ extern "C" int BattleUnit_ApplyHit(Unit *u, Res h, bool cmp)
         int id = -1;
         if (h.src) id = h.src->f1124;
         int e1 = AtkData_Get02(id), e2 = AtkData_Get04(id), e3 = AtkData_Get06(id), e4 = AtkData_Get08(id), e5 = AtkData_Get0A(id), e6 = AtkData_Get0C(id);
-        int k = func_088373B0(b->cmds.Get(u->side, b->f324));
+        int k = BattleCmd_GetHitKind(b->cmds.Get(u->side, b->f324));
         bool ok = false;
         if (e3 == 1 && k == 2) ok = true;
         else if (e3 == 2 && k == 1) ok = true;

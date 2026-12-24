@@ -4,8 +4,8 @@
 struct Str3 { int a, b, c; };
 extern int D_08A295A0[2];
 extern struct Str3 D_089BCF78[2];
-int func_088BD3BC(int);
-int func_088BD49C(int);
+int MyRoom_CountExtraItems(int);
+int MyRoom_CountOwnedCostumes(int);
 void MyRoom_BuildItems3(struct MyRoom *o) {
     float y;
     int n;
@@ -14,7 +14,7 @@ void MyRoom_BuildItems3(struct MyRoom *o) {
     n = 0;
     switch (g_Save.f8) {
     case 0:
-        if (func_088BD3BC(0)) {
+        if (MyRoom_CountExtraItems(0)) {
             o->items3[0].textId = 0x46;
             o->items3[0].helpTextId = 0x42E;
             o->items3[0].name = D_08A295A0[0];
@@ -27,7 +27,7 @@ void MyRoom_BuildItems3(struct MyRoom *o) {
         } else {
             y -= 21.0f;
         }
-        if (func_088BD49C(0)) {
+        if (MyRoom_CountOwnedCostumes(0)) {
             o->items3[n].textId = 0x47;
             o->items3[n].helpTextId = 0x42F;
             o->items3[n].name = D_08A295A0[1];
@@ -40,7 +40,7 @@ void MyRoom_BuildItems3(struct MyRoom *o) {
         }
         break;
     case 1:
-        if (func_088BD3BC(1)) {
+        if (MyRoom_CountExtraItems(1)) {
             o->items3[0].textId = 0x46;
             o->items3[0].helpTextId = 0x42E;
             o->items3[0].name = D_08A295A0[0];
@@ -53,7 +53,7 @@ void MyRoom_BuildItems3(struct MyRoom *o) {
         } else {
             y -= 21.0f;
         }
-        if (func_088BD49C(1)) {
+        if (MyRoom_CountOwnedCostumes(1)) {
             o->items3[n].textId = 0x48;
             o->items3[n].helpTextId = 0x430;
             o->items3[n].name = D_08A295A0[1];
