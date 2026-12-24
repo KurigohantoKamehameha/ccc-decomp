@@ -6729,3 +6729,10 @@ src/gu/sceGupDrawSprite.c	08997B50	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -ma
 src/cri/func_08977D34.c	08977D34	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -funroll-loops -fno-strict-aliasing
 src/cri/func_0897B5BC.c	0897B5BC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -fno-strict-aliasing
 src/cri/func_08981B14.c	08981B14	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll-loops
+src/cri/func_08979454.c	08979454	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/cri/func_0897B98C.c	0897B98C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -fno-strict-aliasing
+src/cri/func_089732C0.c	089732C0	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/cri/func_0898365C.c	0898365C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/cri/func_08981E98.c	08981E98	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll-loops -fno-strict-aliasing
+src/cri/func_08975100.c	08975100	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/cri/func_0897524C.c	0897524C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
