@@ -4,7 +4,7 @@
 extern "C" {
 #endif
 int FieldMap_NewModels(void *);
-int func_0895BD24(void *);
+int FieldSettings_Ctor(void *);
 extern int FieldMap_vtable;
 
 void *FieldMap_Ctor(FieldMap *map)
@@ -12,7 +12,7 @@ void *FieldMap_Ctor(FieldMap *map)
     map->vtable = &FieldMap_vtable;
     map->models = 0;
     map->script = 0;
-    func_0895BD24(((void *)((char *)map->bgParams)));
+    FieldSettings_Ctor(((void *)((char *)map->bgParams)));
     map->fadeLength = -1;
     map->fadeTime = 0;
     map->fadeFrom = 0;

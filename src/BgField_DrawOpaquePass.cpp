@@ -8,7 +8,7 @@ struct G { char p[0x330]; Vec3 pos; char q[0x3BC - 0x33C]; int kind; };
 
 extern "C" G *g_Camera;
 extern "C" A *Actor_FindByKind(int, float);
-extern "C" int func_089620A8(void);
+extern "C" int BgField_IsDrawStep(void);
 extern "C" void BgField_DrawOpaquePartList(BgField *, V *);
 extern "C" void BgField_DrawOpaquePass(BgField *o)
 {
@@ -19,5 +19,5 @@ extern "C" void BgField_DrawOpaquePass(BgField *o)
     A *a = Actor_FindByKind(g_Camera->kind, 0.0f);
     if (a) v = a->pos;
     else v = V(g_Camera->pos);
-    if (func_089620A8()) BgField_DrawOpaquePartList(o, &v);
+    if (BgField_IsDrawStep()) BgField_DrawOpaquePartList(o, &v);
 }

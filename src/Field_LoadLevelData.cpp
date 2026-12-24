@@ -30,7 +30,7 @@ struct List8 {
 BgField *BgField_Get(void);
 FieldScene *Field_Get(void);
 int Area_IsDungeon(int);
-int func_0896B24C(int);
+int Area_UsesDungeonPaks(int);
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 void *File_Load(const char *, int, int, int, int, int);
@@ -60,7 +60,7 @@ extern "C" void Field_LoadLevelData(void) {
     int lvl = Field_Get()->areaId;
     int isSub = 0;
     int id;
-    if (Area_IsDungeon(lvl) || func_0896B24C(lvl)) {
+    if (Area_IsDungeon(lvl) || Area_UsesDungeonPaks(lvl)) {
         id = bg->dungeonLevel;
         isSub = 1;
     } else {

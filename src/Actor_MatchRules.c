@@ -6,7 +6,7 @@ typedef struct {
     int action, checkFirst, checkSecond, useCost;
 } ActionRule;
 
-extern int func_0896B8E4(void);
+extern int Area_AllowsAiRules(void);
 extern int Actor_CanPaySkillCost(Actor *, int *);
 extern void Chara_AddMp(Actor *, int);
 
@@ -19,7 +19,7 @@ int Actor_MatchRules(Actor *actor, void *rules)
     if (!actor->kind) {
         Actor *partner = actor->partner;
         if (partner && ((partner->stateFlags & 0x4000) || (partner->flags & 0x20))) return -1;
-        if (!func_0896B8E4()) return -1;
+        if (!Area_AllowsAiRules()) return -1;
     }
     for (; RULE(rules)->field != -1; rules = (ActionRule *)rules + 1) {
         unsigned input;

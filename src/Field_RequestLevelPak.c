@@ -4,7 +4,7 @@ extern char D_08A1FBC0[1], D_08A1FBD8[1];
 extern char D_08B6CA30[0x40];
 extern unsigned char g_LevelRequested;
 int Area_IsDungeon(int id);
-int func_0896B24C(int id);
+int Area_UsesDungeonPaks(int id);
 int Area_GetChapter(int id);
 int Area_GetPakKind(int id);
 void *memset(void *p, int c, unsigned int n);
@@ -13,7 +13,7 @@ int Field_RequestLevelPak(int id)
 {
     BgField *bg;
     int lvl;
-    if (Area_IsDungeon(id) != 0 || func_0896B24C(id) != 0) {
+    if (Area_IsDungeon(id) != 0 || Area_UsesDungeonPaks(id) != 0) {
         bg = BgField_Get();
         if (bg != 0) {
             bg->fieldLevel = -1;

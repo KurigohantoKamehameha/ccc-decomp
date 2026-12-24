@@ -13,7 +13,7 @@ void Script_Dtor(int, int);
 void Battle_CleanupStub(Battle *);
 void Battle_CloseEffects(Battle *);
 void Field_SetBattleParam(void *);
-void func_089688E8(void *);
+void Field_RecordPerfectBattle(void *);
 void Field_SetEnabled(int, int);
 void GameCamera_SetRoll(void *, float);
 void GameCamera_StartRollStep(void *, float, int);
@@ -44,7 +44,7 @@ void Battle_Cleanup(Battle *battle)
     Battle_CleanupStub(battle);
     Battle_CloseEffects(battle);
     Field_SetBattleParam(&battle->battleId);
-    func_089688E8(&battle->outcome);
+    Field_RecordPerfectBattle(&battle->outcome);
     Field_SetEnabled(1, 0);
     GameCamera_SetRoll(g_Camera, 0.0f);
     GameCamera_StartRollStep(g_Camera, 0.0f, 0);

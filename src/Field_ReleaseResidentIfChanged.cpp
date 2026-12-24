@@ -10,7 +10,7 @@ extern "C" {
 #endif
 void Field_ReleaseResidentData(void);
 s32 Area_IsDungeon(s32);
-s32 func_0896B24C(s32);
+s32 Area_UsesDungeonPaks(s32);
 
 void Field_ReleaseResidentIfChanged(void) {
     s32 temp_s0;
@@ -18,7 +18,7 @@ void Field_ReleaseResidentIfChanged(void) {
 
     temp_s1 = M2C_FIELD(Field_Get(), s32 *, 0x50);
     temp_s0 = BgField_Get();
-    if ((Area_IsDungeon(temp_s1) != 0) || (func_0896B24C(temp_s1) != 0)) {
+    if ((Area_IsDungeon(temp_s1) != 0) || (Area_UsesDungeonPaks(temp_s1) != 0)) {
         if ((temp_s0 != 0) && (M2C_FIELD(temp_s0, s32 *, 0x1AC) != 1)) {
             Field_ReleaseResidentData();
             Field_ReleaseResidentPak();

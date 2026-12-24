@@ -7,16 +7,16 @@ extern int *g_FieldFileList;
 void *memcpy(void *, const void *, unsigned int);
 void *memset(void *, int, unsigned int);
 int strlen(const char *);
-void func_0895CC34(char *, int, int);
-void func_0895D4AC(char *, int, int);
+void BustTex_BuildFieldPath(char *, int, int);
+void DungeonIcon_BuildFieldPath(char *, int, int);
 #define TEXTS(buf) \
     memset(buf, 0, 0x80); \
-    func_0895CC34(buf, 0x80, j); \
+    BustTex_BuildFieldPath(buf, 0x80, j); \
     if (strlen(buf)) { \
         if (j == 0 || j == 1 || j == 0x28 || j == 0x29) { memcpy(out->text[m], buf, 0x80); m++; } \
         else { memcpy(&out->items[n], buf, 0x30); n++; } \
     } \
-    func_0895D4AC(buf, 0x80, j); \
+    DungeonIcon_BuildFieldPath(buf, 0x80, j); \
     if (j == 0) { if (strlen(buf)) { memcpy(out->text[m], buf, 0x30); m++; } } \
     else if (strlen(buf)) { memcpy(&out->items[n], buf, 0x30); n++; }
 struct ItemTab { int n; Item v[1]; };

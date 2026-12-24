@@ -57,14 +57,14 @@ extern "C" void *Actor_FindByName(int *name);
 extern "C" void FieldEffect_FollowActorAlways(void);
 extern "C" void FieldEffect_FollowActor(void);
 extern "C" void FieldEffect_FollowObj(void);
-extern "C" void func_0896D128(void);
+extern "C" void FieldEffect_UpdateTimeScale(void);
 extern "C" void ScreenBreak_FadeOut(void);
 extern "C" void Effect_Delete(void *a);
 extern "C" void FieldEffect_DeleteById(int a);
-extern "C" void FieldEffect_DeleteFirstById(int a);
-extern "C" void func_0896D2BC(int a, float f);
-extern "C" void func_0896D304(int a, float f);
-extern "C" void func_0896D4A0(int a);
+extern "C" void FieldEffect_DeleteByKey2(int a);
+extern "C" void FieldEffect_SetScaleById(int a, float f);
+extern "C" void FieldEffect_SetScaleByKey2(int a, float f);
+extern "C" void FieldEffect_SpawnWithAlpha(int a);
 extern "C" Effect *FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
 extern "C" void Actor_GetPos(Pl *p, Vec3WA *o);
 extern "C" void Model_GetWorldMatrixById(void *a, int b, Mtx *m);
@@ -74,8 +74,8 @@ extern "C" float Actor_GetYaw(Pl *p);
 extern "C" float func_08988F74(float f);
 extern "C" float func_08988E4C(float f);
 extern "C" Obj *FieldObj_FindByName(int *pc, int a);
-extern "C" Mdl *func_0895B300(int a);
-extern "C" Mdl *func_0895B31C(int a);
+extern "C" Mdl *FieldEffect_FindById(int a);
+extern "C" Mdl *FieldEffect_FindByKey2(int a);
 extern "C" void Effect_RequestEnd(Mdl *m);
 extern "C" void Effect_ClearTracksOf(Mdl *m);
 extern "C" void FieldEffect_DeleteFirstByActor(int *name, int a);
@@ -220,7 +220,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         if (t) {
             Effect_ApplySpawnParams(t);
             int *x = b;
-            t->updateCallback = (void *)func_0896D128;
+            t->updateCallback = (void *)FieldEffect_UpdateTimeScale;
             t->updateArg = x;
         }
         s->res = (int)t;
@@ -243,7 +243,7 @@ extern "C" int *ScriptOp_1E(Script *s)
     case 15:
         s->pc = Script_ReadOpOperand(s, pc, &a);
         if (C.flags & 0x10) {
-            FieldEffect_DeleteFirstById(*a);
+            FieldEffect_DeleteByKey2(*a);
             C.flags &= ~0x10;
         } else {
             FieldEffect_DeleteById(*a);
@@ -252,15 +252,15 @@ extern "C" int *ScriptOp_1E(Script *s)
     case 16:
         s->pc = Script_ReadOpOperands2(s, pc, &a, (int **)&fb);
         if (C.flags & 0x10) {
-            func_0896D304(*a, *fb);
+            FieldEffect_SetScaleByKey2(*a, *fb);
             C.flags &= ~0x10;
         } else {
-            func_0896D2BC(*a, *fb);
+            FieldEffect_SetScaleById(*a, *fb);
         }
         break;
     case 17:
         s->pc = Script_ReadOpOperand(s, pc, &a);
-        func_0896D4A0(*a);
+        FieldEffect_SpawnWithAlpha(*a);
         break;
     case 18: {
         int x = s->pc[1];
@@ -576,10 +576,10 @@ extern "C" int *ScriptOp_1E(Script *s)
         Mdl *m;
         int id = pc[2];
         if (C.flags & 0x10) {
-            m = func_0895B31C(id);
+            m = FieldEffect_FindByKey2(id);
             C.flags &= ~0x10;
         } else {
-            m = func_0895B300(id);
+            m = FieldEffect_FindById(id);
         }
         if (m) Effect_RequestEnd(m);
         s->pc += 3;
@@ -588,8 +588,8 @@ extern "C" int *ScriptOp_1E(Script *s)
     case 105: {
         Mdl *m;
         int id = pc[2];
-        if (C.flags & 0x10) m = func_0895B31C(id);
-        else m = func_0895B300(id);
+        if (C.flags & 0x10) m = FieldEffect_FindByKey2(id);
+        else m = FieldEffect_FindById(id);
         if (m) return 0;
         C.flags &= ~0x10;
         s->pc += 3;
@@ -604,10 +604,10 @@ extern "C" int *ScriptOp_1E(Script *s)
         Mdl *m;
         int id = pc[2];
         if (C.flags & 0x10) {
-            m = func_0895B31C(id);
+            m = FieldEffect_FindByKey2(id);
             C.flags &= ~0x10;
         } else {
-            m = func_0895B300(id);
+            m = FieldEffect_FindById(id);
         }
         if (m) m->Set13(true);
         s->pc += 3;
@@ -617,10 +617,10 @@ extern "C" int *ScriptOp_1E(Script *s)
         Mdl *m;
         int id = pc[2];
         if (C.flags & 0x10) {
-            m = func_0895B31C(id);
+            m = FieldEffect_FindByKey2(id);
             C.flags &= ~0x10;
         } else {
-            m = func_0895B300(id);
+            m = FieldEffect_FindById(id);
         }
         if (m) m->f90 &= ~0x2000;
         s->pc += 3;
@@ -629,7 +629,7 @@ extern "C" int *ScriptOp_1E(Script *s)
     case 109: {
         int id = pc[1];
         if (C.flags & 0x10) {
-            FieldEffect_DeleteFirstById(id);
+            FieldEffect_DeleteByKey2(id);
             C.flags &= ~0x10;
         } else {
             FieldEffect_DeleteById(id);
@@ -641,10 +641,10 @@ extern "C" int *ScriptOp_1E(Script *s)
         Mdl *m;
         int id = pc[1];
         if (C.flags & 0x10) {
-            m = func_0895B31C(id);
+            m = FieldEffect_FindByKey2(id);
             C.flags &= ~0x10;
         } else {
-            m = func_0895B300(id);
+            m = FieldEffect_FindById(id);
         }
         if (m) Effect_ClearTracksOf(m);
         s->pc += 2;

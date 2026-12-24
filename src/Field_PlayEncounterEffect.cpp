@@ -15,7 +15,7 @@ extern "C" void *g_Camera;
 extern "C" int FieldObj_FindScriptEntry(int, const char *, int *, int *);
 extern "C" O *FieldObj_New(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
 extern "C" void GameCamera_StartShakeEx(void *, int, int, float, float, float, float, float, float);
-extern "C" void func_08967518(X *, int);
+extern "C" void Field_PlayEncounterEffectStub(X *, int);
 extern "C" void Field_PlayEncounterEffect(X *a, X *b)
 {
     Vec3W m;
@@ -33,5 +33,5 @@ extern "C" void Field_PlayEncounterEffect(X *a, X *b)
     if (FieldObj_FindScriptEntry(-1, D_08A21198, &i, &j))
         FieldObj_New(g_FieldObjLists[2], i, j, &pos, &scale, &rot, 0, 0);
     GameCamera_StartShakeEx(g_Camera, 4, 0x5A, 0.0f, 1.25f, 0.875f, 0.875f, 100.0f, 100.0f);
-    func_08967518(b, 0);
+    Field_PlayEncounterEffectStub(b, 0);
 }

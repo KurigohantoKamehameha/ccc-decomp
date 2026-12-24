@@ -34,11 +34,11 @@ FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
     o->battleArea = 0x82;
     o->turnLimit = 0;
     o->f1EC = 0;
-    o->f1F0 = k;
-    o->f1F1 = 0;
+    o->skipNext = k;
+    o->padToggle = 0;
     o->fadeOutFrames = 0;
     o->fadeInFrames = 0;
     o->whiteFade = 0;
-    o->f200 = 0;
+    o->scriptFlag = 0;
     return o;
 }

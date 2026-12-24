@@ -23,12 +23,12 @@ Shape *FieldTrigger_GetZone(void);
 void FieldTrigger_SetZone(Shape *);
 void Script_PrepareSubAt(Scr *, int, int);
 void Script_UpdateSub(Scr *, int);
-int *func_0895BCA0(void); void FieldTrigger_SetCurrent(Shape *, int); void FieldTrigger_SetLastId(int);
+int *FieldTrigger_GetScripts(void); void FieldTrigger_SetCurrent(Shape *, int); void FieldTrigger_SetLastId(int);
 Shape *FieldTrigger_GetCurrentAndScript(Vec3A *); Obj *AreaShape_FindByShape(Shape *); int FieldTrigger_GetLeaveScript(void); void Script_RunAt(Scr *, int); void FieldTrigger_ClearCurrent(void);
-int FieldTrigger_GetLastId(void); void *Field_Get(void); void func_08967D0C(void *); void func_0895BB2C(int); int FieldTrigger_GetZoneLeaveScript(void); void FieldTrigger_SetZoneLeaveScript(int);
+int FieldTrigger_GetLastId(void); void *Field_Get(void); void FieldScene_ClearPadToggle(void *); void FieldTrigger_SetScriptValue(int); int FieldTrigger_GetZoneLeaveScript(void); void FieldTrigger_SetZoneLeaveScript(int);
 }
 inline int Inside(Obj *o, Shape *s, const Vec3A *p) { const Vec3A *b = o->owner ? ((Vec3A *)&o->owner->position) : (Vec3A *)o->shape; return Shape_ContainsPoint(b, s, p); }
-inline void Leave() { void *f = Field_Get(); if (f) func_08967D0C(f); }
+inline void Leave() { void *f = Field_Get(); if (f) FieldScene_ClearPadToggle(f); }
 inline void Copy(Vec3A &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline Vec3A operator-(const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Vec3A o; Copy(o, r); return o; }
 inline void Sub(Vec3A &d, const Vec3A &a, const Vec3A &b) { Vec3A t, r; Vfpu_Vec3Sub(&r, &a, &b); Copy(t, r); d = t; }
@@ -64,7 +64,7 @@ extern "C" void Actor_UpdateTriggerZone(Actor *actor, int force)
     p.z = actor->pos.z;
     if (actor->pendingTrigger != -1 && !force)
     {
-        int *r = func_0895BCA0();
+        int *r = FieldTrigger_GetScripts();
         Script_PrepareSubAt(scr, 1, r[actor->pendingTrigger]);
         Script_UpdateSub(scr, 1);
         actor->pendingTrigger = -1;
@@ -189,7 +189,7 @@ extern "C" void Actor_UpdateTriggerZone(Actor *actor, int force)
             if (Event_IsActive())
             {
                 FieldTrigger_SetLastId(-1);
-                func_0895BB2C(0);
+                FieldTrigger_SetScriptValue(0);
             }
         }
     }

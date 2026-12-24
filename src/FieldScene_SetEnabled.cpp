@@ -17,7 +17,7 @@ struct Iter {
 
 
 extern GameCamera *g_Camera;
-extern char D_08A20358[1], D_08A20364[1], D_08A20370[1], D_08A2037C[1];
+extern char s_shab_pay_01[1], s_E_RED_01[1], s_E_RED_02[1], D_08A2037C[1];
 void Task_SetEnabled(void *, int);
 void Chara_SetTaskEnabled(int);
 void ScreenFx_SaveOrRestore(int);
@@ -97,14 +97,14 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                         me->autoWinCount++;
                         if (!me->partner) t = me; else t = me->partner;
                         hit = 0;
-                        if (strcmp(o->name, D_08A20358) == 0) {
+                        if (strcmp(o->name, s_shab_pay_01) == 0) {
                             me->aiEvents |= 0x10000000;
                             hit = 1;
-                        } else if (strcmp(o->name, D_08A20364) == 0) {
+                        } else if (strcmp(o->name, s_E_RED_01) == 0) {
                             self->redEnemyWins++;
                             me->aiEvents |= 0x20000000;
                             hit = 1;
-                        } else if (strcmp(o->name, D_08A20370) == 0) {
+                        } else if (strcmp(o->name, s_E_RED_02) == 0) {
                             self->redEnemyWins++;
                             me->aiEvents |= 0x20000000;
                             hit = 1;

@@ -1,7 +1,7 @@
 extern "C" {
 #include "game/battle.h"
 }
-extern "C" int BattleMem_Lock(void); extern "C" void BattleEffect_ReopenPacks(void); extern "C" void BattleUnit_RelocateModels(BattleUnit *); extern "C" void EffectSystem_PrepareModels(void); extern "C" void func_0896C314(void *);
+extern "C" int BattleMem_Lock(void); extern "C" void BattleEffect_ReopenPacks(void); extern "C" void BattleUnit_RelocateModels(BattleUnit *); extern "C" void EffectSystem_PrepareModels(void); extern "C" void Game_SetSuspended(void *);
 extern "C" void Battle_UpdateResume(Battle *battle)
 {
     switch (battle->resumeRequested) {
@@ -19,7 +19,7 @@ extern "C" void Battle_UpdateResume(Battle *battle)
                 if (u) BattleUnit_RelocateModels(u);
             }
             EffectSystem_PrepareModels();
-            func_0896C314(0);
+            Game_SetSuspended(0);
             battle->resuming = 1;
         }
         break;

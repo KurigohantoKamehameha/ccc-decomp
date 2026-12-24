@@ -70,7 +70,7 @@ void *DungeonNext_Get(void);
 void DungeonNext_Hide(void *);
 void Battle_New(void *);
 void FieldScene_SetEnabled(Field *, int, int);
-void func_08967CB0(Field *);
+void FieldScene_UpdatePadToggle(Field *);
 void RenderTask_UpdateAll(void *);
 void FieldStatus_Update(void);
 void FieldScene_Unload(Field *);
@@ -181,7 +181,7 @@ void FieldScene_Update(Field *s) {
                 return;
             }
             if (!(s->flags & 0x80) && !(f & 0x20000000)) {
-                func_08967CB0(s);
+                FieldScene_UpdatePadToggle(s);
                 if (!Event_Get()) {
                     if (g_GameState.pauseMode == 0) Script_Update((Script *)s->script, 0);
                     RenderTask_UpdateAll(s->script);

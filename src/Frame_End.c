@@ -7,7 +7,7 @@ extern void *g_SystemDialog;
 extern void EffectSystem_DrawFront(void);
 extern void EffectSystem_DrawBack(void);
 extern void EffectSystem_DrawOverlay(void);
-extern void BgField_DrawCurrentModelShadows(void);
+extern void BgField_DrawCurrentFrontModels(void);
 extern void ScreenFx_Ctor(ScreenBuffers *);
 extern void ScreenFx_Begin(ScreenBuffers *);
 extern void ScreenFx_DrawBloom(ScreenBuffers *, int, int, int);
@@ -31,7 +31,7 @@ void Frame_End(void)
         EffectSystem_DrawBack();
         EffectSystem_DrawOverlay();
     }
-    BgField_DrawCurrentModelShadows();
+    BgField_DrawCurrentFrontModels();
     if (g_GameState.screenParams[0] | g_GameState.screenParams[4] | g_GameState.screenParams[7]) {
         ScreenBuffers fx;
         ScreenFx_Ctor(&fx);

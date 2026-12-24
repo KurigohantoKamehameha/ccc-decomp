@@ -8,7 +8,7 @@ float Chara_GetHpPercent(Actor *); float Chara_GetMpPercent(Actor *); Actor *Act
 int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *BgField_GetNavigation(void); int NavGrid_GetDistance(void *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *Actor_FindNearestByLevel(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
 int Actor_IsTargetable(Actor *, int); int Day_GetRound(void); int DungeonHud_IsTalking(void); int Area_GetFloor(int); int Field_GetFlags(void); int Actor_CheckMasterMpHalf(Actor *); int Var_Get(int);
-int func_0896B6E4(void); int func_0896B8A0(void); Actor *Field_Get(void); void Field_SetFlag(int);
+int Area_IsStoryPast(void); int Field_EscapedLastBattle(void); Actor *Field_Get(void); void Field_SetFlag(int);
 }
 inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec4A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -153,8 +153,8 @@ extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
     case 0x64: { Actor *t = Foe(actor); if (!t) break; if (t->aiEvents & id) return 1; break; }
     case 0x65: if (!Actor_CheckMasterMpHalf(actor)) { actor->aiGoal = 2; break; } return 1;
     case 0x66: if (Var_Get(0) != id) { actor->aiGoal = 2; break; } return 1;
-    case 0x67: if (func_0896B6E4()) return 1; break;
-    case 0x68: if (func_0896B8A0()) return 1; break;
+    case 0x67: if (Area_IsStoryPast()) return 1; break;
+    case 0x68: if (Field_EscapedLastBattle()) return 1; break;
     case 0x69: if (Flag_Get(id)) return 1; break;
     case 0x6A: if (!Flag_Get(id)) return 1; break;
     case 0x6B: if (Var_Get(0) >= id) return 1; break;

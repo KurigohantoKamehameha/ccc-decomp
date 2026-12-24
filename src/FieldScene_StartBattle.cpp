@@ -16,7 +16,7 @@ extern Save g_Save;
 extern void Sound_StopStream(void *);
 extern void ActorMgr_DeleteStepEffects(void);
 extern void FieldEffect_Delete(void);
-extern void func_08967D0C(FieldScene *);
+extern void FieldScene_ClearPadToggle(FieldScene *);
 extern int CharaParam_FindIndex(void);
 extern void Chara_InitParams(Actor *, int, int, int);
 extern void Event_ReleaseRes(void *);
@@ -44,7 +44,7 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
         g_GameState.flags |= 0x2000;
         a0->battleFlags |= 0x20000;
     }
-    func_08967D0C(a0);
+    FieldScene_ClearPadToggle(a0);
     if (a2->safeTime) {
         if ((*(int *)&a2->reactions) & 0x40) {
             a0->battleFlags |= 0x4000;

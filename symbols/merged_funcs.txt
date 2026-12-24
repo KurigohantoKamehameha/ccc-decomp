@@ -22,9 +22,9 @@ Particle_BuildMatrix: Particle_BuildMatrixTrap
 GameFlow_Update: GameFlow_UpdateTrap
 TitleScene_Destroy: TitleScene_DestroyTrap
 Backlog_DestroyInstance: Backlog_DestroyInstanceTrap
-FieldDialog_Destroy: func_08959A70
-GameOver_Destroy: func_0896B9F0
-LoadWait_Destroy: func_0896BD08
-DemoScene_Destroy: func_0896BF40
+FieldDialog_Destroy: FieldDialog_DestroyTrap
+GameOver_Destroy: GameOver_DestroyTrap
+LoadWait_Destroy: LoadWait_DestroyTrap
+DemoScene_Destroy: DemoScene_DestroyTrap
 CharaAnimPaks_Release: CharaAnimPaks_Trap
 Number_Delete: Number_Trap

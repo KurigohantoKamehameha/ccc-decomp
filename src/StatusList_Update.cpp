@@ -3,7 +3,7 @@
 struct Task { int kind; int charaMsg; int count; int flags; int timer; };
 struct Node { Task *data; Node *next; };
 extern "C" { extern int g_StatusPool; extern Node g_StatusList; extern void *g_Sound; extern double D_08A202F8;
-Actor *Actor_FindByKind(int); float *func_08961C5C(void); int Chara_GetMaxMp(Actor *); void Chara_AddMp(Actor *, int); void DungeonDamage_Show(Vec3WA *, int, int, int, int);
+Actor *Actor_FindByKind(int); float *BgField_GetPoisonRate(void); int Chara_GetMaxMp(Actor *); void Chara_AddMp(Actor *, int); void DungeonDamage_Show(Vec3WA *, int, int, int, int);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int); void Actor_StartTint(Actor *, int, int, int, int); void Chara_AddHp(Actor *, int); int Chara_GetHp(Actor *); void Chara_SetHp(Actor *, int);
 void FieldTrap_ClearPoisonOn(void); void FieldTrap_ClearStanOn(void); void StatusList_Remove(Task *); void FieldEffect_SpawnAt(int, Vec3WA *); void DungeonHud_PushCharaMsg(int); }
 inline void Se(int id, bool f = false) { Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40); }
@@ -43,7 +43,7 @@ extern "C" void StatusList_Update(void)
                 int col = 0;
                 Actor *a = Actor_FindByKind(0);
                 if (t->kind == 3) {
-                    float *x = func_08961C5C();
+                    float *x = BgField_GetPoisonRate();
                     if (x) {
                         if (a) {
                             dmg = (int)((float)Chara_GetMaxMp(a) * (*x / 100.0f));

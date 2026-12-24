@@ -6,7 +6,7 @@ struct It { unsigned flags; char p[387]; unsigned char alpha; char q[88]; };
 struct Btn { int held; int pressed; };
 struct Pad { int f0, f4; Btn btn[12]; };
 
-extern "C" { extern Pad g_Pad; extern int g_GameState; extern void *g_Sound; int Field_HasFlag(int); void Field_ClearFlag(int); void func_0896C324(unsigned char); int Mob_Play(Mob *, int, int, int); unsigned char Pad_IsFastRepeat(Pad *, int); void ScrollBar_ScrollUp(void *, int); void ScrollBar_ScrollDown(void *, int); void ScrollBar_Update(void *); void ScrollBar_SetAlpha(void *, unsigned char); void Mob_Update(Mob *); void Mob_UpdateParts(MobLayout *, int, int, int); void EffectSystem_SetPaused(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); }
+extern "C" { extern Pad g_Pad; extern int g_GameState; extern void *g_Sound; int Field_HasFlag(int); void Field_ClearFlag(int); void Frame_SetEffectsBeforeUi(unsigned char); int Mob_Play(Mob *, int, int, int); unsigned char Pad_IsFastRepeat(Pad *, int); void ScrollBar_ScrollUp(void *, int); void ScrollBar_ScrollDown(void *, int); void ScrollBar_Update(void *); void ScrollBar_SetAlpha(void *, unsigned char); void Mob_Update(Mob *); void Mob_UpdateParts(MobLayout *, int, int, int); void EffectSystem_SetPaused(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); }
 inline void PlaySe(int id, bool b, int c, int d, int e) { Sound_PlaySeIndex(g_Sound, id, b, c, d, e); }
 inline unsigned char Released(Pad *pad, int i) { return pad->btn[i].pressed == 0; }
 extern "C" void Backlog_Update(Backlog *s)
@@ -14,7 +14,7 @@ extern "C" void Backlog_Update(Backlog *s)
     if (!Field_HasFlag(0x80)) return;
     switch (s->step) {
     case 10:
-        func_0896C324(1);
+        Frame_SetEffectsBeforeUi(1);
         s->step = 11;
         Mob_Play(((Mob *)s->mob), -1, 2, 0);
         break;
@@ -69,7 +69,7 @@ extern "C" void Backlog_Update(Backlog *s)
         Field_ClearFlag(0x80);
         g_GameState = 0;
         EffectSystem_SetPaused(0);
-        func_0896C324(0);
+        Frame_SetEffectsBeforeUi(0);
         return;
     }
     Mob_Update((Mob *)s->mob);

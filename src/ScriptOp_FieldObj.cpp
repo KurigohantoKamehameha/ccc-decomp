@@ -60,7 +60,7 @@ extern "C" char *DesignData_GetModel(void *, int);
 extern "C" void **BgField_GetMap(void);
 extern "C" int FieldModel_AcquireInstance(void *);
 extern "C" FO *FieldObj_New(int, int, int, Vec3WA *, Vec3WA *, Vec3WA *, int, int);
-extern "C" void func_08961680(FO *, int);
+extern "C" void BgField_LoadCurrentFld(FO *, int);
 extern "C" void FieldObj_IsBarrier(FO *);
 extern "C" void *FieldAsset_GetProp(int);
 extern "C" void FieldObj_SetFlagsByName(int *, int);
@@ -197,7 +197,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
                 void **l = BgField_GetMap();
                 if (l && *l) {
                     o = FieldObj_New(g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0, FieldModel_AcquireInstance(((void **)*l)[i]));
-                    func_08961680(o, i);
+                    BgField_LoadCurrentFld(o, i);
                     strcpy(o->name, (char *)s->pc + 0x18);
                     FieldObj_IsBarrier(o);
                 }

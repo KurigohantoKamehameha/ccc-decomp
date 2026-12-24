@@ -1,7 +1,7 @@
 #include "game/battle.h"
 extern "C" void BattleUnit_SuspendStub(BattleUnit *);
 extern "C" void BattleMem_Unlock(void);
-extern "C" void func_0896C314(bool);
+extern "C" void Game_SetSuspended(bool);
 extern "C" void Battle_OnSuspend(Battle *battle)
 {
     if (battle->suspended == 0) {
@@ -11,7 +11,7 @@ extern "C" void Battle_OnSuspend(Battle *battle)
                 BattleUnit_SuspendStub(unit);
         }
         BattleMem_Unlock();
-        func_0896C314(true);
+        Game_SetSuspended(true);
         battle->suspended = 1;
     }
 }

@@ -3,14 +3,14 @@
 extern char D_08A20220[1], D_08A20238[1];
 extern unsigned char g_ResidentRequested;
 int Area_IsDungeon(int id);
-int func_0896B24C(int id);
+int Area_UsesDungeonPaks(int id);
 int sprintf(char *buf, const char *fmt, ...);
 int Field_RequestResidentPak(int id)
 {
     char a[256], b[256];
     int k;
     BgField *bg;
-    if (Area_IsDungeon(id) != 0 || func_0896B24C(id) != 0) {
+    if (Area_IsDungeon(id) != 0 || Area_UsesDungeonPaks(id) != 0) {
         bg = BgField_Get();
         if (bg != 0) {
             k = 1;

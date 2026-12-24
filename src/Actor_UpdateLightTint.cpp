@@ -6,7 +6,7 @@ struct Area { int type, color; char p8[8]; Vec3A lo, hi, pos; float rot; };
 struct Areas { int n; char p4[0xC]; Area l[1]; };
 struct Obj { char p0[0xEC]; int flags; };
 
-extern "C" { int Field_IsActive(void); Areas *BgField_GetLightBox(void); void Actor_GetPos(Actor *, Vec3A *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec3A *); int Box_ContainsPoint(Vec3A *, Vec3A *, Vec3A *, Mat *); int Event_IsActive(void); Obj *FieldObj_FindNearest(Vec3A *, int, int, float *); int func_08961C98(void); }
+extern "C" { int Field_IsActive(void); Areas *BgField_GetLightBox(void); void Actor_GetPos(Actor *, Vec3A *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec3A *); int Box_ContainsPoint(Vec3A *, Vec3A *, Vec3A *, Mat *); int Event_IsActive(void); Obj *FieldObj_FindNearest(Vec3A *, int, int, float *); int BgField_GetBaseAmbient(void); }
 inline void SetColor(Actor *a, int color) { a->resource.flags |= 0x80; a->resource.color = color; }
 extern "C" void Actor_UpdateLightTint(Actor *actor)
 {
@@ -81,8 +81,8 @@ extern "C" void Actor_UpdateLightTint(Actor *actor)
                 c.c.a = 255;
                 SetColor(actor, c.v);
             }
-        } else if (cur != func_08961C98()) {
-            int w = func_08961C98();
+        } else if (cur != BgField_GetBaseAmbient()) {
+            int w = BgField_GetBaseAmbient();
             c.c.r = (int)((unsigned)(cur >> 0 & 0xFF) + (int)((w >> 0 & 0xFF) - (unsigned)(cur >> 0 & 0xFF)) * 0.15f);
             c.c.g = (int)((unsigned)(cur >> 8 & 0xFF) + (int)((w >> 8 & 0xFF) - (unsigned)(cur >> 8 & 0xFF)) * 0.15f);
             c.c.b = (int)((unsigned)(cur >> 16 & 0xFF) + (int)((w >> 16 & 0xFF) - (unsigned)(cur >> 16 & 0xFF)) * 0.15f);

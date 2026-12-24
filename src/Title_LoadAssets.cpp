@@ -9,7 +9,7 @@ int LayoutRes_Load(void *, int, int); int TexBank_Load(void *, int, int); int Re
 void Mob_MoveRootParts(void *, Pos3W *); void Mob_SetFrame(void *, int); void Mob_SetPriority(void *, int); void FileRef_Load(void *, void *, void *);
 void *File_Load(void *, int, int, int, int, int); void EffectSystem_AddPack(void *, int, int); void GameCamera_SetMode(GameCamera *, int, int); void GameCamera_SetFov(GameCamera *, float); void GameCamera_SetRoll(GameCamera *, float);
 int EffectSystem_IsOpen(void); void EffectSystem_Open(void); void *Mem_New(unsigned); void Title_Ctor(void *); void Title_CreateMobs(void *); void Save_Reset(void);
-void Sound_SetBgmLevel(void *, unsigned char); void Sound_SetVoiceLevel(void *, unsigned char); void func_0896C324(int);
+void Sound_SetBgmLevel(void *, unsigned char); void Sound_SetVoiceLevel(void *, unsigned char); void Frame_SetEffectsBeforeUi(int);
 inline unsigned char Se() { return g_Save.config.bgmVolume; }
 inline unsigned char Bg() { return g_Save.config.voiceVolume; }
 struct Snd { void Se(unsigned char v) { Sound_SetBgmLevel(this, v); } void Bg(unsigned char v) { Sound_SetVoiceLevel(this, v); } };
@@ -61,7 +61,7 @@ void Title_LoadAssets(void)
         Save_Reset();
         g_Snd()->Se(g_Save.config.bgmVolume);
         g_Snd()->Bg(g_Save.config.voiceVolume);
-        func_0896C324(1);
+        Frame_SetEffectsBeforeUi(1);
     }
 }
 }

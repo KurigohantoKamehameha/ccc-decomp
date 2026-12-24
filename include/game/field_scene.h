@@ -42,13 +42,13 @@ typedef struct FieldScene {
     int perfectFlags;
     int unitParams[4];
     int f1EC;
-    unsigned char f1F0;
-    unsigned char f1F1;
+    unsigned char skipNext;
+    unsigned char padToggle;
     char pad1F2[0x2];
     int fadeOutFrames;
     int fadeInFrames;
     int whiteFade;
-    unsigned char f200;
+    unsigned char scriptFlag;
     char pad201[0x3];
 } FieldScene;
 

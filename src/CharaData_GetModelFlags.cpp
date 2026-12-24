@@ -1,7 +1,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_0896B21C(int, int);
+int Area_UsesMotionPak4(int, int);
 
 int CharaData_GetModelFlags(int *arg0)
 {
@@ -34,7 +34,7 @@ int CharaData_GetModelFlags(int *arg0)
         var_s1_2 |= 0x800;
     }
     var_s1 = var_s1_2 | 0x200;
-    if ((func_0896B21C(temp_a0_2, temp_a1) != 0) && (*arg0 & 0x80)) {
+    if ((Area_UsesMotionPak4(temp_a0_2, temp_a1) != 0) && (*arg0 & 0x80)) {
         var_s1 |= 0x100;
     }
     return var_s1;

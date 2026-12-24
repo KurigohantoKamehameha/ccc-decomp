@@ -26,11 +26,11 @@ extern "C" void BgField_UpdateCurrentVisibility(Vec3A *p);
 extern "C" void Field_SetEnabled(unsigned char a, int b);
 extern "C" void Field_CopyScript(Script *s);
 extern "C" void Field_SetPointTable(char *p);
-extern "C" void func_0895BB2C(int a);
-extern "C" int func_0895BB38(void);
+extern "C" void FieldTrigger_SetScriptValue(int a);
+extern "C" int FieldTrigger_GetScriptValue(void);
 extern "C" void Field_SetPointNames(char *p);
 extern "C" void BgField_SetCurrentShapeVisible(int a, int *pc, unsigned char b);
-extern "C" void func_08961AF0(int a, int b);
+extern "C" void BgField_SetCurrentModelFlags(int a, int b);
 extern "C" void *BgField_GetDesign(void);
 extern "C" void *DesignData_FindStartMarker(void *a, int b);
 extern "C" void *BgField_GetNavigation(void);
@@ -44,7 +44,7 @@ extern "C" void Actor_GetPos(Actor *a, Vec3A *p);
 extern "C" void FieldAsset_CreateProps(int a);
 extern "C" void FieldAsset_LoadProp(int *pc, int a, int b, int c);
 extern "C" Field *Field_Get(void);
-extern "C" void func_08965D58(int *pc, int a, int b);
+extern "C" void ScriptOp_FieldSceneStub(int *pc, int a, int b);
 extern "C" void *FieldAsset_GetProp(int i);
 extern "C" void FieldModel_PlayAnim(void *a, int b, int c);
 extern "C" Pos *BgField_GetLight(void);
@@ -59,7 +59,7 @@ extern "C" int DesignData_GetModelCount(void *a);
 extern "C" void FieldModel_SetPaletteAnim(FieldModel *o, int a, int b, int c, int d, int e, float f);
 extern "C" int FieldAsset_GetPropCount(void);
 extern "C" void FieldAsset_SetPropColor(int i, int a, int b, int c, int d, int e, float f);
-extern "C" void func_08965D60(int i, int a);
+extern "C" void FieldAsset_SetPropLoop(int i, int a);
 extern "C" void ScreenFilter_Set(char *p);
 extern "C" void BgField_StartCurrentPaletteAnim(int a, int *name, int b, int c, int d, int e, float f);
 extern "C" void BgField_StartCurrentModelFade(int a, int b, float c, float d);
@@ -164,10 +164,10 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         break;
     case 12:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (Field_IsActive()) func_0895BB2C(*a);
+        if (Field_IsActive()) FieldTrigger_SetScriptValue(*a);
         break;
     case 13:
-        s->res2 = Field_IsActive() ? (s->res = func_0895BB38()) : (s->res = 0);
+        s->res2 = Field_IsActive() ? (s->res = FieldTrigger_GetScriptValue()) : (s->res = 0);
         s->pc += 1;
         break;
     case 14:
@@ -184,7 +184,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         break;
     case 16:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        if (Field_IsActive()) func_08961AF0(*a, *b);
+        if (Field_IsActive()) BgField_SetCurrentModelFlags(*a, *b);
         break;
     case 17:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -277,7 +277,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     }
     case 29:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        func_08965D58(s->pc, *a, *b);
+        ScriptOp_FieldSceneStub(s->pc, *a, *b);
         SKIPAT(0);
         break;
     case 30:
@@ -443,7 +443,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         int i;
         for (i = 0; i < FieldAsset_GetPropCount(); i++) {
             char *e = (char *)FieldAsset_GetProp(i);
-            if (e && strcmp(e + 4, (const char *)(s->pc + 2)) == 0) func_08965D60(i, s->pc[1]);
+            if (e && strcmp(e + 4, (const char *)(s->pc + 2)) == 0) FieldAsset_SetPropLoop(i, s->pc[1]);
         }
         SKIPAT(2);
         break;

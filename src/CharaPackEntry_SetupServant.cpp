@@ -11,10 +11,10 @@ extern float g_ResumePosX, D_08B29654, g_ResumePosZ;
 extern int g_HasResumePoint;
 void Actor_GetPos(Actor *, Vec3WA *); void Actor_SetPosVec(Actor *, const void *); void Actor_SetRotY(Actor *, float); void Actor_SetRotationVec(Actor *, const void *); float Actor_GetYaw(Actor *);
 void *Chara_GetSlot(int); void *memcpy(void *, const void *, unsigned); Actor *Actor_FindByKind(int); void Actor_ResetAi(Actor *);
-int func_0896B24C(int); float func_08988F74(float); float func_08988E4C(float); void Chara_FillMp(Actor *, int, int); void Chara_InitParams(Actor *, int, Eq *, int); void Chara_RecalcMaxMp(Actor *, int); void Actor_ShowByName(void *, int);
+int Area_UsesDungeonPaks(int); float func_08988F74(float); float func_08988E4C(float); void Chara_FillMp(Actor *, int, int); void Chara_InitParams(Actor *, int, Eq *, int); void Chara_RecalcMaxMp(Actor *, int); void Actor_ShowByName(void *, int);
 void CharaPackEntry_SetupServant(CharaPackInfo *info)
 {
-    if ((g_GameState.flags & 0x40) || func_0896B24C(g_GameState.scene)) {
+    if ((g_GameState.flags & 0x40) || Area_UsesDungeonPaks(g_GameState.scene)) {
         if (((Actor *)info->obj)) {
             Actor *o = 0;
             if (info->role == 1)

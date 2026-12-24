@@ -15,7 +15,7 @@ extern CmdBuf *g_RenderQueue;
 extern int g_Camera;
 void GameCamera_ApplyViewport(int, int);
 void BgField_ApplyFog(BgField *);
-int func_089620A8(void);
+int BgField_IsDrawStep(void);
 void PaletteAnim_Apply(void *);
 void PaletteAnim_Restore(void *);
 void Model_DrawSorted(Part *);
@@ -25,10 +25,10 @@ void FieldAsset_RestorePropColors(void);
 int DesignData_GetModelCount(void *);
 int Field_HasFlag(int);
 void RenderQueue_Select(int);
-void func_0895DD50(void);
+void BgField_DrawBlobShadows(void);
 void ActorMgr_DrawBlobShadows(void);
 void ScreenFx_DrawWave(void);
-int *func_0895C1E4(void);
+int *ScreenFx_GetBarModePtr(void);
 void sceGuScissor(int, int, int, int);
 int func_08996A84(void);
 void sceGuBlendFunc(int, int, int, int, int);
@@ -57,7 +57,7 @@ static inline int On(Ent *x) { return x && x->info && (*x->info & 0x1000); }
 void BgField_DrawDungeon(BgField *o) {
     GameCamera_ApplyViewport(g_Camera, 0);
     BgField_ApplyFog(o);
-    if (func_089620A8()) {
+    if (BgField_IsDrawStep()) {
         Act **it = ((Act **)o->mainModels), **end = ((Act **)o->mainModelsEnd); int fl = 0; ModelData *m = 0; Act *a = 0; Part *p = 0;
         while (it != end) {
             Act **next;
@@ -79,12 +79,12 @@ void BgField_DrawDungeon(BgField *o) {
             for (i = 0; i < n; i++) if (On(e[i])) PaletteAnim_Restore(e[i]->prof);
             FieldAsset_RestorePropColors();
         }
-        if (Field_HasFlag(0x200)) { RenderQueue_Select(1); Call(func_0895DD50, 0); }
+        if (Field_HasFlag(0x200)) { RenderQueue_Select(1); Call(BgField_DrawBlobShadows, 0); }
         else ActorMgr_DrawBlobShadows();
-        if (func_089620A8()) ScreenFx_DrawWave();
+        if (BgField_IsDrawStep()) ScreenFx_DrawWave();
     }
     {
-        int mode = *func_0895C1E4();
+        int mode = *ScreenFx_GetBarModePtr();
         if (mode) {
             sceGuScissor(0, 0, 480, 272);
             if (mode != 5) {

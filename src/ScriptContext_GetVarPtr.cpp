@@ -1,5 +1,5 @@
 struct ScriptContext { int persistent; char *save, *state, *actor, *f10, *f14, *object; };
-extern "C" { extern ScriptContext g_ScriptContext; void *Field_GetInfo(void); void *func_08961CD4(void); void *func_0895C1E4(void); void *func_0895C200(void); void *func_0895C21C(void); }
+extern "C" { extern ScriptContext g_ScriptContext; void *Field_GetInfo(void); void *ScriptContext_GetVarPtrStub(void); void *ScreenFx_GetBarModePtr(void); void *ScreenFx_GetScriptVar14Ptr(void); void *ScreenFx_GetScriptVar15Ptr(void); }
 extern "C" void *ScriptContext_GetVarPtr(void *self, int type, int index)
 {
     char *p;
@@ -91,10 +91,10 @@ extern "C" void *ScriptContext_GetVarPtr(void *self, int type, int index)
         case 9: return 0;
         case 10: return 0;
         case 11: return 0;
-        case 12: return func_08961CD4();
-        case 13: return func_0895C1E4();
-        case 14: return func_0895C200();
-        case 15: return func_0895C21C();
+        case 12: return ScriptContext_GetVarPtrStub();
+        case 13: return ScreenFx_GetBarModePtr();
+        case 14: return ScreenFx_GetScriptVar14Ptr();
+        case 15: return ScreenFx_GetScriptVar15Ptr();
         }
         return 0;
     }

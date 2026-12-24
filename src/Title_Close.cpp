@@ -17,7 +17,7 @@ extern "C" void EffectSystem_RemovePack(void);
 extern "C" void FileRef_Free(int *);
 extern "C" void ResTable_Remove(int);
 extern "C" void Mob_Delete(Mob *);
-extern "C" void func_0896C324(int);
+extern "C" void Frame_SetEffectsBeforeUi(int);
 
 extern "C" void Title_Close(void)
 {
@@ -50,5 +50,5 @@ extern "C" void Title_Close(void)
     Mob_Delete(g_Title->menuMob);
     g_Title->done = 1;
     g_Title = 0;
-    func_0896C324(0);
+    Frame_SetEffectsBeforeUi(0);
 }

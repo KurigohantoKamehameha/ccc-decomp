@@ -50,7 +50,7 @@ void FieldUi_Enable(void);
 void FieldUi_Disable(int a);
 void BgField_SetVisible(BgField *b, int a);
 void BgField_SetTrapEnterSub(BgField *b, int a);
-void func_08967D0C(FieldScene *f);
+void FieldScene_ClearPadToggle(FieldScene *f);
 void BgField_SetTrapsEnabled(BgField *b, unsigned char a);
 void BgField_StartBrighten(BgField *b, int a);
 void BgField_StartDarken(BgField *b, int a);
@@ -68,8 +68,8 @@ void Field_StartFadeIn(void);
 int Field_UpdateFade(void);
 int Field_HasNoFade(void);
 unsigned char FieldTrap_IsPoisonOn(void);
-void func_08968A34(unsigned char a);
-int func_08968A68(void);
+void Field_SetScriptFlag(unsigned char a);
+int Field_GetScriptFlag(void);
 void Field_ClearFade(void);
 void BgField_SetTrapLeaveSub(BgField *b, int a);
 unsigned char FieldTrap_IsStanOn(void);
@@ -298,7 +298,7 @@ int *ScriptOp_Field(Script *s)
     case 39: {
         FieldScene *f = Field_Get();
         if (f) {
-            r = f->f1F1;
+            r = f->padToggle;
             s->res = r;
             s->res2 = r;
         }
@@ -331,7 +331,7 @@ int *ScriptOp_Field(Script *s)
     }
     case 42: {
         FieldScene *f = Field_Get();
-        if (f) func_08967D0C(f);
+        if (f) FieldScene_ClearPadToggle(f);
         s->pc += 1;
         break;
     }
@@ -436,12 +436,12 @@ int *ScriptOp_Field(Script *s)
         s->pc += 1;
         break;
     case 57:
-        if (s->pc[1] == 0) func_08968A34(0);
-        else func_08968A34(1);
+        if (s->pc[1] == 0) Field_SetScriptFlag(0);
+        else Field_SetScriptFlag(1);
         s->pc += 2;
         break;
     case 58:
-        s->res2 = func_08968A68() ? (s->res = 1) : (s->res = 0);
+        s->res2 = Field_GetScriptFlag() ? (s->res = 1) : (s->res = 0);
         s->pc += 1;
         break;
     case 59:
