@@ -1,12 +1,15 @@
 #include "game/actor.h"
 
-struct Q { int v[4]; };
+extern "C" {
+void Actor_GetHeadPos(Actor *, Vec4 *);
+Vec4 *Actor_GetRotation(Actor *);
+void LookAt_StartMode(ActorMotion *, int, Vec4 *, Vec4 *);
 
-extern "C" void Actor_GetHeadPos(Actor *, Q *); extern "C" int Actor_GetRotation(Actor *); extern "C" void LookAt_StartMode(void *, int, Q *, int);
-extern "C" void Actor_StartLookAtMode(Actor *actor, int mode)
+void Actor_StartLookAtMode(Actor *actor, int mode)
 {
-    Q q;
-    int *m = ((int *)&actor->motion.vtable);
-    Actor_GetHeadPos(actor, &q);
-    LookAt_StartMode(m, mode, &q, Actor_GetRotation(actor));
+    Vec4 head;
+    ActorMotion *lookAt = &actor->motion;
+    Actor_GetHeadPos(actor, &head);
+    LookAt_StartMode(&actor->motion, mode, &head, Actor_GetRotation(actor));
+}
 }

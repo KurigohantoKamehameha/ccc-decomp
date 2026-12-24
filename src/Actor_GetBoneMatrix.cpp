@@ -5,7 +5,7 @@ extern "C" void *memcpy(void *, const void *, unsigned);
 extern "C" int Actor_GetBoneMatrix(struct Actor *actor, int id, void *dst)
 {
     char buf[0x40];
-    Model_GetWorldMatrixById(&actor->resource.flags, id, buf);
+    Model_GetWorldMatrixById(&actor->model.flags, id, buf);
     memcpy(dst, buf, 0x40);
     return 1;
 }

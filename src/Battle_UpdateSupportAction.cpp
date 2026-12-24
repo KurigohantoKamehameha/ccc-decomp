@@ -2,7 +2,6 @@
 #include "game/battle.h"
 extern "C" {
 
-
 extern void *g_Camera;
 int BattleUnit_IsActionDone(BattleUnit *);
 void BattleHud_SetHelpText(void *, int, int);

@@ -110,7 +110,7 @@ extern "C" void Proc_UpdateInput(void)
                         if (vis)
                         {
                             V4 s;
-                            Model_GetBoundSphere((int *)&a->resource.flags, &s, &s.r);
+                            Model_GetBoundSphere((int *)&a->model.flags, &s, &s.r);
                             s.r *= a->settings->modelScale;
                             s.x *= a->settings->modelScale;
                             s.y *= a->settings->modelScale;

@@ -3,8 +3,6 @@ extern "C" {
 #include "game/sg_dir.h"
 }
 
-
-
 extern "C" void SgDir_CallState(SgDir *, SgDir *);
 extern "C" int SgDir_IsState(SgDir *, const char *);
 extern "C" char SgDir_UpdateOpen_method[1], SgDir_UpdateMain_method[1], SgDir_UpdateClose_method[1];

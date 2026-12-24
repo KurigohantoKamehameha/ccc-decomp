@@ -1,6 +1,5 @@
 #include "game/unit_events.h"
 
-
 extern "C" void BattleUnit_RunEffectEvents(BattleUnit *);
 extern "C" void BattleUnit_QueueEffectDelete(BattleUnit *owner, int index, int value, int state, int extra)
 {

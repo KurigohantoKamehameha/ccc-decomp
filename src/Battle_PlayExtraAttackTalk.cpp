@@ -2,7 +2,6 @@
 #include "game/rng.h"
 
 extern "C" {
-int rand(void);
 
 int Chara_GetKind(struct Actor *);
 int func_08821E40(int);

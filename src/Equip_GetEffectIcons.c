@@ -1,5 +1,4 @@
 #include "game/item_param.h"
-struct O { char p[0x28]; int f28; };
 int Skill_GetIcon(int);
 void Equip_GetEffectIcons(EquipParam *equip, int flag, int *a, int *b)
 {

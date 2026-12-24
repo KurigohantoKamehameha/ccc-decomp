@@ -1,6 +1,5 @@
 #include "game/funcs.h"
 #include "game/save.h"
-struct S1 { char pad0[0x1C]; int f1C; };
 extern "C" int Area_GetFloorTextId(int);
 extern "C" int Flag_GetAreaFloor(void)
 {

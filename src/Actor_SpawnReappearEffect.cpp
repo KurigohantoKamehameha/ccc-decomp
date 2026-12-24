@@ -13,7 +13,7 @@ void Actor_SpawnReappearEffect(Actor *actor)
     Obj *o = EffectSystem_Create(0x22C5000, 1);
     if (o) {
         Mat44 a, b;
-        Model_GetWorldMatrixById( (char *)&actor->resource, 0, &b);
+        Model_GetWorldMatrixById( (char *)&actor->model, 0, &b);
         Vfpu_Mat4Identity(&a);
         a.m[3][0] -= b.m[3][0];
         a.m[3][1] -= b.m[3][1];

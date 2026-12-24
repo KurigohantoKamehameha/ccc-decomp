@@ -1,8 +1,6 @@
 extern "C" {
 #include "game/battle.h"
 
-
-
 struct ActionDisplay {
     char pad00[0x88C];
     int active, first, second;

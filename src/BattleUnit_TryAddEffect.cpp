@@ -19,7 +19,6 @@ int Chara_GetEffectResist4(void *);
 int Chara_GetEffectResist5(void *);
 int Chara_GetLuck(void *);
 int BattleUnit_GetDamageCut(BattleUnit *);
-int rand(void);
 int BattleUnit_AddEffect(BattleUnit *, int, int, int, int, int, int, int);
 extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, int, int, int, int);

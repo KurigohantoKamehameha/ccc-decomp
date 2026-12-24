@@ -4,8 +4,6 @@ struct FieldMapView : FieldMap {
     void Fin(int c) { color = c; fadeLength = fadeTime = -1; } void Sc(int c) { color = c; } int Gc() const { return color; } void Rs() { fadeLength = fadeTime = -1; }
 };
 
-
-
 struct Slot { int flags; char p[0xC]; char body[0x6B0]; };
 
 extern "C" { void Model_Update(void *); void FieldMap_SetColor(FieldMapView *, int); }

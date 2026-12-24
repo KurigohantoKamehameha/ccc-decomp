@@ -222,7 +222,7 @@ extern "C" int *ScriptOp_Event(Script *s)
                 Vec3A fwd;
                 Actor_GetPos(a, &pos);
                 {
-                    Obj *o = ((Obj *)&a->resource.matrix);
+                    Obj *o = ((Obj *)&a->model.matrix);
                     float x = o->pos.x;
                     float y = o->pos.y;
                     float z = o->pos.z;

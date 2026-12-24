@@ -3,7 +3,6 @@
 #include "game/save.h"
 struct Image { int flags, width, height, halfWidth, halfHeight; };
 
-
 extern "C" {
 bool Event_IsActive(void);
 Actor *Actor_FindById(int);

@@ -1,6 +1,5 @@
 #include "game/funcs.h"
 #include "game/save.h"
-struct S1 { char pad0[0x1C]; int f1C; };
 extern "C" int Area_GetSaveIndex(int);
 extern "C" int Flag_SetFloorObject(int p0, int enabled)
 {

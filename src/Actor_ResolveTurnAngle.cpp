@@ -6,8 +6,6 @@ struct Entry {
     float offset;
 };
 
-
-
 inline int Index(Actor *actor)
 {
     int index = 0;

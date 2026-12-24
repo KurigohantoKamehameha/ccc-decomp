@@ -8,15 +8,11 @@ typedef struct {
     unsigned int size;
 } AssetBuffer;
 
-
-
 typedef struct StateHandler StateHandler;
 
 extern int ResTable_Add(const char *, int);
 extern unsigned int g_LayoutHidden;
 extern void Layout_Setup(Layout *, int, int, int, int, int);
-
-
 
 extern AssetBuffer g_ProgressText;
 extern void Layout_SetLayer(Layout *, int);

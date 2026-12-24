@@ -4,39 +4,15 @@
 #include "game/vec.h"
 #include "game/script_state.h"
 #include "game/actor_motion.h"
+#include "game/actor_callback.h"
+#include "game/chara_anim_paks.h"
+#include "game/model.h"
+#include "game/palette_anim.h"
 
 typedef struct ActorLink {
     struct Actor *actor;
     struct ActorLink *next, *prev;
 } ActorLink;
-
-typedef struct ActorModel {
-    unsigned int flags;
-    char pad4[0x5];
-    unsigned char f9;
-    char padA[0x6];
-    Vec3WA position;
-    Vec3WA rotation;
-    char pad30[0x10];
-    Mat4 matrix;
-    void *motion;
-    char pad84[0x88];
-    float frame;
-    float motionRate;
-    char pad114[0x10];
-    float blend;
-    char pad128[0x1C];
-    unsigned char alpha;
-    char pad145[0x7B];
-    unsigned char motionPaused;
-    char pad1C1[0x1F];
-    int color;
-    void *rotations;
-    int f1E8;
-    void *shapeMotion;
-    int boneListener;
-    char pad1F4[0x3C];
-} ActorModel;
 
 typedef union ActorColor {
     struct {
@@ -61,10 +37,6 @@ typedef struct ActorTextures {
     int part2;
     void *mode;
 } ActorTextures;
-
-typedef struct ActorSlot {
-    int w[0x108];
-} ActorSlot;
 
 typedef struct ActorEffect {
     int data, list, tracks;
@@ -173,13 +145,13 @@ typedef struct Actor {
     int treasureCount;
     int pendingTrigger;
     int aiEventId;
-    ActorModel resource;
+    Model model;
     char rotations[0x10];
     ActorMotion motion;
     char pad8BC[0x4];
-    char materialAnimCallback[12];
+    ActorCallback materialAnimCallback;
     void *lookPose;
-    char animPaks[12];
+    CharaAnimPaks animPaks;
     void *motionSet;
     void *textureSet;
     void *attachment;
@@ -249,7 +221,7 @@ typedef struct Actor {
     char padAD1[3];
     float moveTime;
     char padAD8[0x8];
-    ActorSlot slots[4];
+    PaletteAnim paletteAnims[4];
     int tintMode;
     int tintFrom;
     int tintTo;

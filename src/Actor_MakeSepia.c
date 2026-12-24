@@ -1,54 +1,32 @@
 #include "game/actor.h"
+#include "game/tex_ref.h"
+#include "game/texture.h"
 
-typedef struct {
-    char pad[12];
-    int value;
-} Mesh;
+extern int Model_GetTextureCount(Model *);
+extern void Model_MakePaletteSepia(Model *, int);
+extern int Palette_GetKind(Palette *), Palette_GetFormat(Palette *);
+extern void Palette_ToSepia(int, int, void *);
 
-typedef struct {
-    char pad[12];
-    Mesh *mesh;
-} Part;
-
-typedef struct {
-    char pad[0x14];
-    Part *part;
-} Entry;
-
-typedef struct {
-    int f0,count;
-    Entry *entries;
-} Model;
-
-
-
-extern int Model_GetTextureCount(void *);
-extern void Model_MakePaletteSepia(void *,int),Palette_ToSepia(int,int,int);
-extern int Palette_GetKind(Mesh *),Palette_GetFormat(Mesh *);
 void Actor_MakeSepia(Actor *actor)
 {
-    void *resource = ((char *)&actor->resource);
-    int count = Model_GetTextureCount(resource);
+    Model *model = &actor->model;
+    int count = Model_GetTextureCount(model);
     int i = 0;
-    for (; i < count; ++i) {
-        Model_MakePaletteSepia(resource, i);
-    }
+    for (; i < count; ++i)
+        Model_MakePaletteSepia(model, i);
 
-    Model *model = ((Model *)actor->textureSet);
-    if (model) {
-        int count = model->count;
-        int j = 0;
-        int offset = 0;
-        if (j < count) do {
-            Part *part = ((Entry *)((char *)((Model *)actor->textureSet)->entries + offset))->part;
-            if (part && part->mesh) {
-                Mesh *mesh = part->mesh;
-                int first = Palette_GetKind(mesh);
-                int second = Palette_GetFormat(part->mesh);
-                Palette_ToSepia(first, second, part->mesh->value);
+    ActorTextures *set = actor->textureSet;
+    if (set) {
+        int j;
+        int count = set->count;
+        for (j = 0; j < count; ++j) {
+            Texture *texture = ((TexRef *)((ActorTextures *)actor->textureSet)->textures)[j].texture;
+            if (texture && texture->palette) {
+                Palette *palette = texture->palette;
+                int kind = Palette_GetKind(palette);
+                int format = Palette_GetFormat(texture->palette);
+                Palette_ToSepia(kind, format, texture->palette->colors);
             }
-            ++j;
-            offset += sizeof(Entry);
-        } while (j < count);
+        }
     }
 }

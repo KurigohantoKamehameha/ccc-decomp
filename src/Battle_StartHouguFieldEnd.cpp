@@ -19,8 +19,6 @@ struct Sound {
     SoundTrack stream;
 };
 
-
-
 extern "C" Effect *g_BattleFadeEffect;
 extern "C" Sound *g_Sound;
 extern "C" void Sound_StopVoice(Sound *sound, int channel, int fadeTicks);

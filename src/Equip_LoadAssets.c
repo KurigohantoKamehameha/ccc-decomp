@@ -6,12 +6,7 @@ typedef struct {
     unsigned int size;
 } AssetBuffer;
 
-
-
 typedef struct StateHandler StateHandler;
-
-
-
 
 extern const char s_interface_equip_msg_bin[1];
 extern AssetBuffer g_EquipText;

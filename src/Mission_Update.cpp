@@ -3,8 +3,6 @@ extern "C" {
 #include "game/mission.h"
 }
 
-
-
 extern "C" void Mission_CallState(Mission *, Mission *);
 extern "C" int Mission_IsState(Mission *, const char *);
 extern "C" char Mission_UpdateMotion_method[1];

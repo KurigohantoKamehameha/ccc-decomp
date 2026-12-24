@@ -1,5 +1,4 @@
 #include "game/save.h"
-struct S1 { char pad0[0x1C]; short f1C; short f1E; };
 extern "C" char s_player[];
 extern "C" int Actor_FindByName(void*);
 extern "C" int Actor_SetColorIds(int, int, int);

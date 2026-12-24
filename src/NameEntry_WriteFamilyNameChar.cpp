@@ -2,10 +2,6 @@
 
 extern "C" {
 
-
-
-
-
 extern void NameEntry_SetParam(void *, const NameEntryParams *);
 extern void Se_Play(int);
 

@@ -3,7 +3,6 @@ extern "C" {
 #include "game/progress.h"
 }
 
-
 struct C { unsigned char st; };
 
 extern "C" void Progress_CallState(Progress *, Progress *);

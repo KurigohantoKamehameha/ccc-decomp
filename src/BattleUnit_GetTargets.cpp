@@ -2,7 +2,6 @@
 #include "game/battle.h"
 extern "C" {
 
-
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline BattleUnit *V(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return *u; }
 void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)

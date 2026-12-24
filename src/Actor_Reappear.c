@@ -1,17 +1,17 @@
-void Actor_SpawnReappearEffect(int param_1);
-void Actor_StartFade(int param_1,unsigned int param_2,unsigned int param_3,unsigned int param_4);
+#include "game/actor.h"
 
-void Actor_Reappear(int actor)
+void Actor_SpawnReappearEffect(Actor *);
+void Actor_StartFade(Actor *, int, int, int);
+
+void Actor_Reappear(Actor *actor)
 {
-  *(unsigned int *)(actor + 0xdc) = 0x5a;
-  Actor_StartFade(actor,1,0xffffffff,4);
-  *(unsigned int *)(actor + 0x40) = *(unsigned int *)(actor + 0x40) & 0xfffeffff;
-  Actor_SpawnReappearEffect(actor);
-  if ((*(int *)(actor + 0x934) != 0) &&
-     ((*(unsigned int *)(*(int *)(actor + 0x934) + 0x40) & 0x30000) != 0)) {
-    Actor_StartFade(actor,1,0xffffffff,4);
-    *(unsigned int *)(actor + 0x40) = *(unsigned int *)(actor + 0x40) & 0xfffeffff;
-    Actor_SpawnReappearEffect(*(unsigned int *)(actor + 0x934));
-  }
-  return;
+    actor->secondLock = 90;
+    Actor_StartFade(actor, 1, -1, 4);
+    actor->stateFlags &= ~0x10000;
+    Actor_SpawnReappearEffect(actor);
+    if (actor->partner && (actor->partner->stateFlags & 0x30000)) {
+        Actor_StartFade(actor, 1, -1, 4);
+        actor->stateFlags &= ~0x10000;
+        Actor_SpawnReappearEffect(actor->partner);
+    }
 }

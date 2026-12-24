@@ -21,8 +21,6 @@ struct Snapshot {
     int word3C;
 };
 
-
-
 void ScrollBar_SwapState(ScrollBar *state)
 {
     Snapshot previous = (*(Snapshot *)&state->current);

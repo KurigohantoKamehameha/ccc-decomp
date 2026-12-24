@@ -3,7 +3,6 @@
 #include "game/vec_copy.h"
 #include "game/state_prop.h"
 
-
 struct Bar { char p[0x80]; bool f80; char q[0x1B]; };
 
 extern "C" {

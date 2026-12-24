@@ -16,9 +16,9 @@ void Actor_SetRotation(Actor *actor, const Vec4 *angle)
     actor->rot.y = angle->y;
     actor->rot.z = angle->z;
     Vec4 *current = ((Vec4 *)&actor->rot);
-    actor->resource.rotation.x = current->x;
-    actor->resource.rotation.y = current->y;
-    actor->resource.rotation.z = current->z;
+    actor->model.rotation.x = current->x;
+    actor->model.rotation.y = current->y;
+    actor->model.rotation.z = current->z;
     pos.x = actor->pos.x;
     pos.y = actor->pos.y;
     pos.z = actor->pos.z;

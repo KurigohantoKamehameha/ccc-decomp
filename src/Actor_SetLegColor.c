@@ -1,86 +1,62 @@
 #include "game/actor.h"
+#include "game/texture.h"
 #include "game/types.h"
 
-typedef struct {
-    char pad[12];
-    int value;
-} Mesh;
-
-typedef struct {
-    char pad[12];
-    Mesh *mesh;
-} Part;
-
-
-
-
 extern char s_leg[1];
-extern int Model_FindTextureIndexLike(void *, const char *);
-extern Part *Model_GetTexture(void *, int);
-extern int Model_GetPaletteKind(void *, int);
-extern int Model_GetPaletteFormat(void *, int);
-extern void Palette_SetColor(int, int, int, int, int, int, int, int);
-
+extern int Model_FindTextureIndexLike(Model *, const char *);
+extern Texture *Model_GetTexture(Model *, int);
+extern int Model_GetPaletteKind(Model *, int);
+extern int Model_GetPaletteFormat(Model *, int);
+extern void Palette_SetColor(int, int, void *, int, int, int, int, int);
 extern int Actor_GetFemaleCostumePart1(Actor *);
 
 void Actor_SetLegColor(Actor *actor, const Color *colors, int count)
 {
-    if (!colors) {
+    Model *model;
+    Texture *texture;
+    int index, kind, format, i;
+
+    if (!colors)
         return;
-    }
-    void *resource = ((char *)&actor->resource);
-    int index = Model_FindTextureIndexLike(resource, s_leg);
-    if (index < 0) {
+    model = &actor->model;
+    index = Model_FindTextureIndexLike(model, s_leg);
+    if (index < 0)
         return;
-    }
-    Part *part = Model_GetTexture(resource, index);
-    if (!part || !part->mesh) {
+    texture = Model_GetTexture(model, index);
+    if (!texture || !texture->palette)
         return;
-    }
-    int first = Model_GetPaletteKind(resource, index);
-    int second = Model_GetPaletteFormat(resource, index);
+    kind = Model_GetPaletteKind(model, index);
+    format = Model_GetPaletteFormat(model, index);
     switch (Actor_GetFemaleCostumePart1(actor)) {
-    case 0: {
-        int colorIndex = 0;
-        if (colorIndex < count) do {
-            Palette_SetColor(first, second, part->mesh->value, colorIndex,
-                          colors[colorIndex].r, colors[colorIndex].g,
-                          colors[colorIndex].b, colors[colorIndex].a);
-            ++colorIndex;
-        } while (colorIndex < count);
+    case 0:
+        {
+            int n;
+            for (n = 0; n < count; ++n)
+                Palette_SetColor(kind, format, texture->palette->colors, n, colors[n].r, colors[n].g, colors[n].b, colors[n].a);
+        }
         break;
-    }
-    case 1: {
-        int colorIndex = 0;
-        if (colorIndex < count) do {
-            Palette_SetColor(first, second, part->mesh->value, colorIndex,
-                          colors[colorIndex].r, colors[colorIndex].g,
-                          colors[colorIndex].b, colors[colorIndex].a);
-            ++colorIndex;
-        } while (colorIndex < count);
+    case 1:
+        {
+            int n;
+            for (n = 0; n < count; ++n)
+                Palette_SetColor(kind, format, texture->palette->colors, n, colors[n].r, colors[n].g, colors[n].b, colors[n].a);
+        }
         break;
-    }
     case 2:
         break;
-    case 3: {
-        int colorIndex = 0;
-        do {
-            Palette_SetColor(first, second, part->mesh->value, colorIndex,
-                          colors[colorIndex].r, colors[colorIndex].g,
-                          colors[colorIndex].b, colors[colorIndex].a);
-            ++colorIndex;
-        } while (colorIndex < 5);
+    case 3:
+        {
+            int n;
+            for (n = 0; n < 5; ++n)
+                Palette_SetColor(kind, format, texture->palette->colors, n, colors[n].r, colors[n].g, colors[n].b, colors[n].a);
+        }
         break;
-    }
-    case 4: {
-        int colorIndex = 0;
-        do {
-            Palette_SetColor(first, second, part->mesh->value, colorIndex,
-                          colors[colorIndex].r, colors[colorIndex].g,
-                          colors[colorIndex].b, colors[colorIndex].a);
-            ++colorIndex;
-        } while (colorIndex < 10);
+    case 4:
+        {
+            int n;
+            for (n = 0; n < 10; ++n)
+                Palette_SetColor(kind, format, texture->palette->colors, n, colors[n].r, colors[n].g, colors[n].b, colors[n].a);
+        }
         break;
-    }
     }
 }

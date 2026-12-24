@@ -12,7 +12,6 @@ inline void Nrm(Pos3W &o, const Pos3W &a) { Pos3W r; Vfpu_Vec3Normalize(&r, &a);
 inline void AddEq(Pos3W &a, const Pos3W &b) { Pos3W n; Pos3W *p = &n; Add(n, a, b); a = n; }
 inline void Rot(Pos3W &q, const Pos3W &a, float k, Pos3W &n) { Pos3W *w = &q; Nrm(n, a); Vec3_RotateY(w, k, &n); }
 
-
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 extern "C" void Battle_OffsetSupportPos(Battle *battle, Pos3W *dir, Pos3W *pos, bool side, int flag)
 {

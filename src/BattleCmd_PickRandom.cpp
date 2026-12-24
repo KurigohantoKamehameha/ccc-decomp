@@ -1,5 +1,4 @@
 #include "game/rng.h"
-extern "C" int rand(void);
 extern "C" int BattleCmd_PickRandom(int any, int skip)
 {
     Rng r;

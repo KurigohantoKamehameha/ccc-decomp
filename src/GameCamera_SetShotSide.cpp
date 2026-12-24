@@ -4,15 +4,12 @@ extern "C" {
 #include "game/game_camera.h"
 }
 
-
 struct Fighter {
     char pad00[4];
     Fighter *opponent;
     char pad08[0x28];
     Pos3 position;
 };
-
-
 
 extern "C" void Vfpu_Vec3Sub(Pos3 *, const Pos3 *, const Pos3 *);
 

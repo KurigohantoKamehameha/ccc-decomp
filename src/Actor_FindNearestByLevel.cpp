@@ -13,7 +13,6 @@ int NavGrid_GetDistance(void *, Vec3WA *, Vec3WA *);
 void Vfpu_Vec3Sub(Vec3WA *, Vec3WA *, Vec3WA *);
 float Vfpu_Sqrtf(float);
 }
-struct VC : Vec3WA { VC(float a, float b, float c) { x = a; y = b; z = c; } };
 inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub((Vec3WA *)&r, (Vec3WA *)&a, (Vec3WA *)&b); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" Actor *Actor_FindNearestByLevel(Actor *self, float *out, int team, const char *name)
 {

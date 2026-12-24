@@ -3,7 +3,6 @@
 #include "game/battle_hud.h"
 extern "C" {
 
-
 struct BattleHudView : BattleHud { void Set(int i, int v) { logSlots[i].a = v; logSlots[i].b = -1; logSlots[i].c = 0; logSlots[i].d = 2; } };
 extern void *g_Sound;
 int Battle_SetUnitAction(Battle *, int, int, bool, bool, int);

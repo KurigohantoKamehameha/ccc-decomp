@@ -1,10 +1,7 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
 #include "game/rng.h"
-extern "C" int rand(void);
 extern "C" {
-
-
 
 int BattleCmd_PickRandom(int, int); int BattleCmd_IsSkill(int); int Chara_PickSkillCmd(int, int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }

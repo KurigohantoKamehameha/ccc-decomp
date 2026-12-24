@@ -1,8 +1,5 @@
 #include "game/funcs.h"
 #include "game/title_screen.h"
-struct MobView {
-    unsigned int flags;
-};
 struct SaveSlot {
     char pad0[0x48];
     char data[1];

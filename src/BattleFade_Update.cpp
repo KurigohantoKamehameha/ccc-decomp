@@ -3,9 +3,6 @@ struct BattleFadeView : BattleFade {
     bool Run() const { return length >= 0; } bool Going() const { return length != time; }
 };
 
-
-
-
 template<class T> inline T Clamp(const T &v, const T &lo, const T &hi) { return v < lo ? lo : hi < v ? hi : v; }
 inline int Lerp(const int &from, const int &to, const int &n, const int &t) {
 unsigned char r2 = (from >> 0 & 0xFFu) + (int)((to >> 0 & 0xFF) - (from >> 0 & 0xFFu)) / (float)n * t;

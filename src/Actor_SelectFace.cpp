@@ -15,7 +15,7 @@ template<int *names> inline void Pick(void *model, int k)
 extern "C" void Actor_SelectFace(Actor *actor, int k)
 {
     if (k >= 0 && k < 4) {
-        Pick<g_FaceShapeNames>(((char *)&actor->resource), k);
-        Pick<g_FacePartsShapeNames>(((char *)&actor->resource), k);
+        Pick<g_FaceShapeNames>(((char *)&actor->model), k);
+        Pick<g_FacePartsShapeNames>(((char *)&actor->model), k);
     }
 }

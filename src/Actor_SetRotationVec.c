@@ -9,8 +9,8 @@ void Actor_SetRotationVec(Actor *actor, Vec3 *v)
     actor->rot.y = v->y;
     actor->rot.z = v->z;
     r = ((Vec3 *)&actor->rot);
-    actor->resource.rotation.x = r->x;
-    actor->resource.rotation.y = r->y;
-    actor->resource.rotation.z = r->z;
+    actor->model.rotation.x = r->x;
+    actor->model.rotation.y = r->y;
+    actor->model.rotation.z = r->z;
     Actor_SetRotY(actor, v->y);
 }

@@ -1,7 +1,6 @@
 #include "game/funcs.h"
 #include "game/save.h"
 
-
 int Inventory_Add(int kind, int item, int delta)
 {
     int index = ItemParam_IndexOf(kind, item);

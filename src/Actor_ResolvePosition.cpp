@@ -62,7 +62,7 @@ Pos3W *Actor_ResolvePosition(Actor *actor, int kind, Pos3W *out, float x, float 
         } else return Actor_ResolvePosition(actor, 3, out, -1.5f, 0.0f, 0.0f);
         break;
     case 5:
-        Model_GetWorldMatrixById(((char *)&actor->resource), 0, &m);
+        Model_GetWorldMatrixById(((char *)&actor->model), 0, &m);
         Copy(*out, m.pos);
         break;
     case 6: {

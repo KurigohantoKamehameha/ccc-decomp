@@ -9,7 +9,6 @@ typedef struct {
 
 typedef struct StateHandler StateHandler;
 
-
 typedef struct {
     Vec2A position;
     char pad10[0x10];

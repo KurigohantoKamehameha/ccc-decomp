@@ -1,7 +1,6 @@
 #include "game/actor_params.h"
 #include "game/actor.h"
 
-
 extern int Chara_GetKind(Actor *);
 int Chara_GetLuck(Actor *actor)
 {

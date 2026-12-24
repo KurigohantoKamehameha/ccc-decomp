@@ -5,7 +5,6 @@ extern "C" {
 struct __attribute__((aligned(16))) VZ : Vec2WA { VZ() { x = 0.0f; y = 0.0f; } };
 union Color { int word; unsigned char rgba[4]; };
 
-
 extern Osioki *g_Osioki; extern const char Osioki_UpdateOpen_method[1], Osioki_UpdateMain_method[1], Osioki_UpdateClose_method[1], s_list_add02_01[1], s_list_add02_02[1], s_cursor00[1]; extern const char *g_OsiokiListFont00Part, *g_OsiokiListFont01Part, *g_OsiokiListFont02Part, *g_OsiokiListFont00Part2; extern int g_LayoutHidden; extern Vec2WA g_LayoutTextScale;
 bool Osioki_IsState(void *, const char *); void Layout_Draw(Layout *); void Layout_ShowPartNamed(Layout *, const char *, bool); bool Layout_HasFlags(Layout *, int); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Vec2WA *); Color Layout_GetPartColorNamed(Layout *, const char *); const char *Chunk_Find(void *, int); void Layout_DrawText(Layout *, Vec2WA *, Vec2WA *, const char *, Color, int, int); void Layout_SetPartColor(Layout *, int, Color);
 }

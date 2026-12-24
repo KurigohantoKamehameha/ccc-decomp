@@ -11,8 +11,6 @@ typedef struct {
     Mob *mob;
 } Scene;
 
-
-
 extern const char s_list_add[1];
 extern const char s_press[1];
 extern int Mob_FindPart(Mob *, const char *);

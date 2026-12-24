@@ -10,8 +10,6 @@ typedef struct {
     unsigned int *animation;
 } LoadingMob;
 
-
-
 extern LoadScreen *g_LoadScreen;
 extern int LoadScreen_Ctor();
 extern int LoadScreen_AddTask();

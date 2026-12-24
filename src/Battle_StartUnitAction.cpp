@@ -6,18 +6,8 @@ struct BattleView : Battle {
     int W() const { return skillSide; }
 };
 
-
-
-
-
-
-
 extern "C" void HudHelp_Set(int *, int, int, int);
 extern "C" {
-
-
-
-
 
 extern char s_skl_name_pc[1], s_skl_name_enm[1];
 int BattleAction_IsSkill(int); int BattleAction_GetSkillSlot(int); void Battle_SetChain(BattleView *, int);

@@ -1,5 +1,4 @@
 #include "game/rng.h"
-extern "C" int rand(void);
 extern "C" int Chara_GetSkill(void *, int, bool, int);
 extern "C" short SkillData_Get1A(int);
 extern "C" int Chara_PickSkillCmd(void *a, int kind)

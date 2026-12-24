@@ -4,7 +4,6 @@
 #include "game/vec_copy.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 
-
 extern "C" Size2 g_LayoutTextScale;
 extern "C" float g_DefaultTextSize;
 extern "C" const char *g_MainMenuMainTrigger00Part;

@@ -1,13 +1,9 @@
 #include "game/actor.h"
 #include "game/rng.h"
 
-extern "C" int rand(void);
-
 namespace {
 
-
 }
-
 
 extern "C" int CharaSound_PlaySe(int, int, int, int, int);
 

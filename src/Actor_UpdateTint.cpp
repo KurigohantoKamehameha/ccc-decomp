@@ -2,7 +2,7 @@
 
 union Out { struct { unsigned char r, g, b, a; }; int v; };
 
-inline void Set(Actor *s, int v) { s->resource.flags |= 0x80; s->resource.color = v; }
+inline void Set(Actor *s, int v) { s->model.flags |= 0x80; s->model.color = v; }
 extern "C" void Actor_UpdateTint(Actor *actor)
 {
     if (actor->tintMode) {
@@ -19,8 +19,8 @@ extern "C" void Actor_UpdateTint(Actor *actor)
             if (actor->tintMode == 2)
                 actor->tintMode = 0;
             if (actor->tintMode != 3) {
-                actor->resource.color = 0xFF9B9B9B;
-                actor->resource.flags |= 0x80;
+                actor->model.color = 0xFF9B9B9B;
+                actor->model.flags |= 0x80;
             } else
                 Set(actor, actor->tintTo);
         }

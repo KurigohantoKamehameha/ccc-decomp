@@ -1,8 +1,5 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
-struct Ls { BattleUnit *u[4]; BattleUnit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
-
-struct T { int a, b, c; };
 struct Ar { int v[11]; int At(int i) const { return v[i]; } };
 
 struct Mg;

@@ -4,12 +4,12 @@ extern void Actor_UpdateMovement(Actor *);
 extern void Actor_UpdateFade(Actor *);
 extern void Actor_UpdateFace(Actor *);
 extern void Actor_UpdateTint(Actor *);
-extern void PaletteAnim_Update(ActorSlot *);
+extern void PaletteAnim_Update(PaletteAnim *);
 extern void Model_Update(void *);
 void Actor_Update(Actor *actor)
 {
     int i;
-    ActorSlot *entry;
+    PaletteAnim *entry;
     Vec4 *pos;
     Vec4 *angle;
     Actor_UpdateMovement(actor);
@@ -17,7 +17,7 @@ void Actor_Update(Actor *actor)
     Actor_UpdateFace(actor);
     Actor_UpdateTint(actor);
     i = 0;
-    entry = actor->slots;
+    entry = actor->paletteAnims;
     pos = ((Vec4 *)&actor->position);
     do {
         PaletteAnim_Update(entry);
@@ -25,13 +25,13 @@ void Actor_Update(Actor *actor)
         ++entry;
     } while (i < 4);
     angle = ((Vec4 *)&actor->rot);
-    actor->resource.rotation.x = angle->x;
-    actor->resource.rotation.y = angle->y;
-    actor->resource.rotation.z = angle->z;
+    actor->model.rotation.x = angle->x;
+    actor->model.rotation.y = angle->y;
+    actor->model.rotation.z = angle->z;
     if (pos) {
-        actor->resource.position.x = pos->x;
-        actor->resource.position.y = pos->y;
-        actor->resource.position.z = pos->z;
+        actor->model.position.x = pos->x;
+        actor->model.position.y = pos->y;
+        actor->model.position.z = pos->z;
     }
-    Model_Update(((char *)&actor->resource));
+    Model_Update(((char *)&actor->model));
 }

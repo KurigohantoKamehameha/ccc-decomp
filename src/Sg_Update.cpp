@@ -5,8 +5,6 @@ void Layout_Update(void *);
 }
 extern "C" {
 
-struct Field { char p[0x800]; };
-
 extern Sg *g_Sg;
 void Sg_CallState(void *, Sg *);
 void FadeRect_Update(void *);

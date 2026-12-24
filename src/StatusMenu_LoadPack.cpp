@@ -1,7 +1,6 @@
 #include "game/status_menu.h"
 #include "game/state_prop.h"
 
-
 extern "C" char s_pack_statusmenu[1];
 extern "C" MethodPtr StatusMenu_LoadAssets_method;
 extern "C" void Pak_Request(const char *, int, int, int, int);

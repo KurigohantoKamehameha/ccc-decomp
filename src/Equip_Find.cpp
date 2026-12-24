@@ -1,6 +1,5 @@
 #include "game/item_param.h"
 
-
 extern "C" EquipTable *g_EquipTable;
 extern "C" EquipParam *Equip_Find(int a, int b)
 {

@@ -1,13 +1,9 @@
 #include "game/actor.h"
 #include "game/rng.h"
 
-extern "C" int rand(void);
-
 namespace {
 
-
 }
-
 
 extern "C" int FieldStatus_GetFlags(void);
 extern "C" int Actor_RollPartnerGuard(Actor *actor)

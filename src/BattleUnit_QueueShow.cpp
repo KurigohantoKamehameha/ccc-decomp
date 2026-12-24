@@ -1,6 +1,5 @@
 #include "game/unit_events.h"
 
-
 extern "C" void BattleUnit_QueueShow(BattleUnit *owner, int index, unsigned char enabled, int kind, int extra)
 {
     if (index < 0) {

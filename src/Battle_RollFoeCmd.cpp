@@ -2,9 +2,6 @@
 #include "game/battle_hud.h"
 #include "game/rng.h"
 extern "C" {
-int rand(void);
-
-
 
 struct LocalPad { char p0[0x44]; int pressed7; char p48[0xC]; int pressed9; char p58[0xC]; int pressed11; };
 extern LocalPad g_Pad;

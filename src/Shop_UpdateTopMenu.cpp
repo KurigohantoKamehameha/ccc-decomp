@@ -4,7 +4,6 @@
 #include "game/shop.h"
 extern "C" {
 
-
 extern const char *g_ShopShopCgr02Part, *g_ShopSharCsr00Part; extern int g_LayoutHidden; extern const char Shop_UpdateCategoryMenu_method[1], s_shar_32x32_00_6[1];
 void Layout_SetPartNamed(void *, const char *, int); void Layout_ClearFlags(void *, int); void Layout_SetFlags(void *, int); void Layout_ResetParts(void *); bool Shop_IsPrevState(void *, const char *); void Layout_PlayMotion(void *, int, int, int); void Shop_SetPhase(void *, int); void FadeRect_FadeIn(void *); void FadeRect_FadeOut(void *); void Shop_SetParam(void *, const ShopParams *); void Layout_SetPartOffsetNamed(void *, const char *, Pos2 *); int Layout_GetFrame(void *); void Shop_SelectNext(Shop *); void Shop_SelectPrev(Shop *); int Layout_IsMotionStop(void *); int MenuInput_SelectUpDownWrap(int *, int, int); int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(int); void Shop_PlayCategoryVoice(Shop *); void Shop_SetState(void *, const char *, int);
 }

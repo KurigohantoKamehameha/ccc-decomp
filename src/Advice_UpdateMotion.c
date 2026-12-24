@@ -2,8 +2,6 @@
 #include "game/advice.h"
 typedef struct StateHandler StateHandler;
 
-
-
 extern unsigned int g_LayoutHidden;
 extern int Layout_IsMotionStop(Layout *);
 extern int Layout_GetFrame(Layout *);

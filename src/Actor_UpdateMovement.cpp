@@ -18,7 +18,6 @@ void LookAt_SetTurning(void *);
 void LookAt_ClearTurning(void *);
 void Actor_GetHeadPos(Actor *, Vec3WA *);
 void LookAt_Update(void *, Vec3WA *, Vec3W *, float);
-struct VC : Vec3WA { VC() {} VC(float a, float b, float c) { x = a; y = b; z = c; } };
 inline void AddTo(Vec3WA &p, const Vec3W &b) { Vec3WA t; Vec3WA r; Vfpu_Vec3Add(&r, &p, &b); t.x = r.x; t.y = r.y; t.z = r.z; p = t; }
 void Actor_UpdateMovement(Actor *actor)
 {
@@ -74,6 +73,6 @@ void Actor_UpdateMovement(Actor *actor)
     LookAt_Update(sub, &at, ((Vec3W *)&actor->rot), h);
     Sh *sh = ((Sh *)actor->fx);
     if (sh)
-        sh->alpha = actor->resource.alpha / 255.0f;
+        sh->alpha = actor->model.alpha / 255.0f;
 }
 }

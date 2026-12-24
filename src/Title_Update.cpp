@@ -4,7 +4,6 @@ struct Ent { int id, start, end; unsigned char stop; int f10; };
 struct S { char p[0x48]; int state, step; char q[8]; int idleTimer, bgm; Mob *mob, *menuMob; char r[0xC]; Effect *effects[6]; char t[0x1C]; int blinkFrame, effectFrame; };
 extern "C" {
 extern const Ent g_TitleEffects[6];
-int rand(void);
 void Title_UpdateMenu(S *);
 void Title_UpdateLoadSave(S *);
 void Title_CheckInstall(S *);

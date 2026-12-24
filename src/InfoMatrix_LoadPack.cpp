@@ -1,7 +1,6 @@
 #include "game/info_matrix.h"
 #include "game/state_prop.h"
 
-
 extern "C" char s_pack_infomatrixex[1];
 extern "C" MethodPtr InfoMatrix_LoadAssets_method;
 extern "C" void Pak_Request(const char *, int, int, int, int);

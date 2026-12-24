@@ -7,7 +7,6 @@ typedef struct {
     unsigned int size;
 } AssetBuffer;
 
-
 typedef struct StateHandler StateHandler;
 
 extern int ResTable_Add(const char *, int);
@@ -20,9 +19,6 @@ typedef struct {
     void *models[5];
     void *images[5];
 } CachedAssets;
-
-
-
 
 extern void *memcpy(void *, const void *, unsigned int);
 extern CachedAssets g_SgFiles;

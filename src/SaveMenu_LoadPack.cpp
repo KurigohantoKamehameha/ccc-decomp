@@ -1,7 +1,6 @@
 #include "game/save_menu.h"
 #include "game/state_prop.h"
 
-
 extern "C" char s_pack_savemenu[1];
 extern "C" MethodPtr SaveMenu_LoadAssets_method;
 extern "C" void Pak_Request(const char *, int, int, int, int);

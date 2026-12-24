@@ -5,16 +5,9 @@ struct GameCameraView : GameCamera {
     void PutAt(Vec3WA *r) const { r->x = target.x; r->y = target.y; r->z = target.z; }
 };
 
-
-
-
-
-
-
 inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline BattleUnit *Pick(BattleUnit **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
 struct UnitList { BattleUnit *list[4]; BattleUnit *Get(const int &i) { return Pick(list, i); } };
-
 
 extern "C" {
 void BattleUnit_GetForward(BattleUnit *, Vec3WA *);

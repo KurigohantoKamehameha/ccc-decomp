@@ -4,7 +4,6 @@
 extern "C" {
 typedef unsigned char T;
 
-
 extern const char OptionMenu_UpdateClose_method[1];
 int MenuInput_IsCrossPressed(unsigned char); int MenuInput_IsSquarePressed(unsigned char); void OptionMenu_SetState(void *, const char *, int); void OptionMenu_ApplyVolume(OptionMenu *, SaveConfig *); void OptionConfig_Set(OptionConfig *, int, int, int, int, int, int, int); SaveConfig OptionConfig_ToSaveConfig(OptionConfig *); int MenuInput_SelectUpDown(int *, int, int, T); int MenuInput_SelectLeftRight(int *, int, int, T, T); int MenuInput_SelectLeftRightRepeat(int *, int, int, T); int MenuInput_IsLeftPressed(unsigned char); int MenuInput_IsRightPressed(unsigned char); int MenuInput_IsCirclePressed(int); void Layout_PlayMotion(Layout *, int, int, int); void Se_Play(int); void OptionMenu_SetStageParts(OptionMenu *);
 }

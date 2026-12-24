@@ -1,9 +1,6 @@
 #include "game/funcs.h"
 #include "game/item_param.h"
 
-
-
-
 typedef struct Inv { unsigned int flags; int count; } Inv;
 typedef struct Save { char p[0xC4]; Inv inv[1]; } Save;
 extern Save g_Save;

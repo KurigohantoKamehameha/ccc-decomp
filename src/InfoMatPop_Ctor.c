@@ -4,10 +4,6 @@
 #include "game/info_mat_pop.h"
 Layout *Layout_Init(Layout *);
 
-
-
-
-
 extern const char InfoMatPop_vtable[1], InfoMatPop_UpdateOpen_method[1];
 extern void *g_RootTask;
 extern void Surface_Ctor(Surface *);

@@ -1,7 +1,5 @@
 #include "game/battle_unit.h"
 
-struct I { char p[0x18]; int kind; };
-
 int BattleUnit_IsGroup65Or74Or7E(struct BattleUnit *o)
 {
     int r = 0;

@@ -1,6 +1,5 @@
 #include "game/unit_events.h"
 
-
 extern "C" void BattleUnit_QueueFov(BattleUnit *owner, int index, unsigned int value, int extra, float amount)
 {
     if ((int)(value | index) < 0) {

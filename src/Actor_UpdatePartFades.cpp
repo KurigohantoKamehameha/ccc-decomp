@@ -29,7 +29,7 @@ void Actor_UpdatePartFades(Actor *actor)
         for (int i = 0; i < actor->partFadeCount; i++) {
             Part *p = &((Part *)actor->partFades)[i];
             p->Step();
-            Model_SetMaterialAlpha(((char *)&actor->resource), p->id, p->cur.a);
+            Model_SetMaterialAlpha(((char *)&actor->model), p->id, p->cur.a);
         }
     }
 }

@@ -6,9 +6,6 @@ struct BattleUnitView : BattleUnit {
 
 extern "C" {
 
-
-
-
 }
 extern "C" {
 int BattleUnit_GetTurnTargetPos(BattleUnitView *, int, Vec3WA *);

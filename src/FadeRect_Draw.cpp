@@ -4,12 +4,9 @@
 #include "game/gfx_vertex.h"
 extern "C" {
 
-
 struct Quad {
     TexColorVertex v[4];
 };
-
-
 
 extern Quad g_FadeRectQuad;
 extern void *memcpy(void *, const void *, unsigned int);

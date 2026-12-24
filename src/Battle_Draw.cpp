@@ -2,7 +2,6 @@
 #include "game/battle.h"
 extern "C" {
 
-
 extern void *g_Camera, *g_Sound, *g_BattleFadeEffect;
 void BattleHud_Draw(struct BattleHud *);
 void Battle_DrawPhase(Battle *);

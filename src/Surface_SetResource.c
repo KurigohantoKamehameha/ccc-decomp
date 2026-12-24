@@ -18,8 +18,6 @@ typedef struct {
     Image *image;
 } Resource;
 
-
-
 extern unsigned int g_SurfaceFlagsAlways;
 extern Resource *TexBank_GetImage(int id);
 

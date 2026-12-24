@@ -1,7 +1,6 @@
 #include "game/battle.h"
 #include "game/rng.h"
 
-extern "C" int rand(void);
 extern "C" {
 
 int Story_IsEarly(void); int Flag_Get(int); int Chara_GetHp(struct Actor *); int Chara_GetMaxHp(struct Actor *);

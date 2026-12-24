@@ -1,45 +1,37 @@
 #include "game/actor.h"
-
-typedef struct {
-    char pad[0x145];
-    unsigned char clearMask;
-    char gap[0x6E];
-    float time;
-} Anim;
+#include "game/material_anim.h"
 
 typedef struct {
     int f0;
     int id;
-} Request;
+} MaterialAnimRequest;
 
 extern unsigned int D_089BE5A8;
-extern void *CharaAnimPaks_Find(void *owner, int id);
-extern void MaterialAnim_ClearFlag(void *motion, unsigned int mask);
-extern void MaterialAnim_SetFlag(void *motion, unsigned int mask);
-extern void Model_SetMaterialAnim(Anim *anim, void *motion);
-extern void Model_ClearMaterialAnim(Anim *anim);
+extern MaterialAnim *CharaAnimPaks_Find(CharaAnimPaks *, int);
+extern void MaterialAnim_ClearFlag(MaterialAnim *, unsigned int);
+extern void MaterialAnim_SetFlag(MaterialAnim *, unsigned int);
+extern void Model_SetMaterialAnim(Model *, MaterialAnim *);
+extern void Model_ClearMaterialAnim(Model *);
 
-void Chara_SetMaterialAnimById(Actor *owner, Anim *anim, Request *request)
+void Chara_SetMaterialAnimById(Actor *owner, Model *model, MaterialAnimRequest *request)
 {
-    void *motion;
+    MaterialAnim *anim;
     unsigned int mask;
-    unsigned char clearMask;
+    unsigned char loop;
 
-    if (!owner || !anim || !request) {
+    if (!owner || !model || !request)
         return;
-    }
-    motion = CharaAnimPaks_Find( (char *)owner->animPaks, request->id);
-    if (motion) {
-        clearMask = anim->clearMask != 0;
+    anim = CharaAnimPaks_Find(&owner->animPaks, request->id);
+    if (anim) {
+        loop = model->loop != 0;
         mask = D_089BE5A8;
-        if (clearMask & 0xFF) {
-            MaterialAnim_ClearFlag(motion, mask);
-        } else {
-            MaterialAnim_SetFlag(motion, mask);
-        }
-        Model_SetMaterialAnim(anim, motion);
-        anim->time = 0.0f;
+        if (loop & 0xFF)
+            MaterialAnim_ClearFlag(anim, mask);
+        else
+            MaterialAnim_SetFlag(anim, mask);
+        Model_SetMaterialAnim(model, anim);
+        model->materialTime = 0.0f;
     } else {
-        Model_ClearMaterialAnim(anim);
+        Model_ClearMaterialAnim(model);
     }
 }

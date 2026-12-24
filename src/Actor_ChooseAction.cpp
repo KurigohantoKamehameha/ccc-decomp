@@ -1,26 +1,22 @@
 #include "game/actor.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
-void Actor_UpdateBusyState(void *);
-int Actor_GetRuleAction(void *);
-int Actor_GetMoveAction(void *);
+void Actor_UpdateBusyState(Actor *);
+int Actor_GetRuleAction(Actor *);
+int Actor_GetMoveAction(Actor *);
 
 int Actor_ChooseAction(Actor *actor)
 {
-    int var_v0;
+    int action;
 
-    if (!(actor->flags & 0x100000)) {
+    if (!(actor->flags & 0x100000))
         Actor_UpdateBusyState(actor);
-    }
-    var_v0 = Actor_GetRuleAction(actor);
-    if ((var_v0 != -1) || (var_v0 = Actor_GetMoveAction(actor), (var_v0 != -1))) {
-        return var_v0;
-    }
+    action = Actor_GetRuleAction(actor);
+    if (action != -1)
+        return action;
+    action = Actor_GetMoveAction(actor);
+    if (action != -1)
+        return action;
     return -1;
 }
-
-#ifdef __cplusplus
 }
-#endif

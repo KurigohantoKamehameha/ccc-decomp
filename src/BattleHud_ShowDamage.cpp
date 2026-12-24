@@ -4,8 +4,6 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 extern "C" {
-struct Info { char pad0[0x14]; int f14; };
-
 extern char s_fmt_d[1];
 void Layout_PlayMotion(void *, char *, int, char *);
 int sprintf(char *, const char *, ...);

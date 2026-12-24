@@ -3,7 +3,6 @@ extern "C" {
 #include "game/advice.h"
 }
 
-
 struct C { unsigned char st; };
 
 extern "C" void Advice_CallState(Advice *, Advice *);

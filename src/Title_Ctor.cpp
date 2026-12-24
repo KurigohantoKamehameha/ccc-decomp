@@ -12,12 +12,10 @@ typedef struct {
 extern "C" const char Title_vtable[1];
 extern "C" void *g_TitleText;
 extern "C" unsigned int g_TitleTextSize;
-extern "C" int rand(void);
 extern "C" void FileBuf_Ctor(void *);
 extern "C" void FileRef_Set(void *, void *, unsigned int);
 
 namespace {
-
 
 }
 

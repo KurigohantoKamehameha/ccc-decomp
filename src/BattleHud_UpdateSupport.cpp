@@ -9,7 +9,6 @@ extern "C" void ScrollBarState_Assign(BarData *, const BarData *);
 
 struct S { char p0[0x60]; Layout l60; char pC0[0x734]; int supportKind, supportCursor[3], supportRow[3], supportSkillSlot; char p814[0x10C]; Layout l920; BarData bar; char p9C0[0x50]; BarData bars[3]; };
 
-
 extern "C" void BattleHud_OpenCmdPanel(BattleHud *, int, int, int, int);
 struct BattleView : Battle {
     void Act(int t, int a, int b, int c) { int k = actionIdx; side[0].supportKind = t; side[0].supportCategory = a; side[0].supportItem = b; side[0].supportSkill = c; side[0].supportAction = k; }

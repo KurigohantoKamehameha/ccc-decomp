@@ -1,7 +1,5 @@
 #include "game/funcs.h"
 extern "C" {
-typedef struct Cfg { int v[7]; } Cfg;
-typedef struct Save { char p[0x40]; Cfg cfg; char p5C[0xAC - 0x5C]; int lang; } Save;
 extern void Mem_InitHeapsStub(void);
 extern void *Mem_NewFromHeap(int, unsigned int, int);
 extern void *g_HeapsReady;

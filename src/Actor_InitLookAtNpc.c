@@ -8,8 +8,8 @@ void Actor_InitLookAtNpc(Actor *actor,unsigned int param_2)
   void *p0;
 
   p0 = (void *)((char *)&actor->motion);
-  actor->resource.shapeMotion = p0;
-  LookAt_Init(10.0,p0, (char *)&actor->resource,actor,param_2);
+  actor->model.shapeMotion = p0;
+  LookAt_Init(10.0,p0, (char *)&actor->model,actor,param_2);
   LookAt_SetPendingFlag1(p0);
   return;
 }

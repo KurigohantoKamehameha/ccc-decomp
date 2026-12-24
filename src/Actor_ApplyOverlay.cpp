@@ -1,7 +1,6 @@
 #include "game/actor.h"
 
-
-extern "C" { void sceGuFog(float, float, unsigned int); void sceGuEnable(int); void Model_SetFog(ActorModel *, float, float, unsigned int); void Model_SetFlags(ActorModel *, int); }
+extern "C" { void sceGuFog(float, float, unsigned int); void sceGuEnable(int); void Model_SetFog(Model *, float, float, unsigned int); void Model_SetFlags(Model *, int); }
 extern "C" void Actor_ApplyOverlay(Actor *actor)
 {
     float near = 0.0f, far = 1000.0f;
@@ -61,8 +60,8 @@ extern "C" void Actor_ApplyOverlay(Actor *actor)
     int color = (b << 16) | (g << 8) | zzr;
     sceGuFog(near, far, color);
     sceGuEnable(7);
-    actor->resource.flags |= 0x40;
-    actor->resource.alpha = (int)((float)al / 255.0f * 255.0f);
-    Model_SetFog(&actor->resource, near, far, color);
-    Model_SetFlags(&actor->resource, 0x10000);
+    actor->model.flags |= 0x40;
+    actor->model.alpha = (int)((float)al / 255.0f * 255.0f);
+    Model_SetFog(&actor->model, near, far, color);
+    Model_SetFlags(&actor->model, 0x10000);
 }

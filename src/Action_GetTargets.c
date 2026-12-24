@@ -7,8 +7,6 @@ typedef struct {
     int skill;
 } Source;
 
-
-
 void Action_GetTargets(Source source, int *first, int *second)
 {
     switch (source.type) {

@@ -6,5 +6,5 @@ extern "C" void Actor_SetSpeed(Actor *actor, float v)
 {
     float r = Clamp<float>(v, 0.0f, 10.0f);
     actor->script.speed = (int)r;
-    actor->resource.motionRate = r * 2.0f;
+    actor->model.speed = r * 2.0f;
 }

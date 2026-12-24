@@ -175,7 +175,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
         }
         if (a->options & 0x80) {
             Mat4A m;
-            Model_GetWorldMatrixById((int *)&a->resource.flags, 0xD, &m);
+            Model_GetWorldMatrixById((int *)&a->model.flags, 0xD, &m);
             float y = m.m[13], d = y - a->position.y;
             if (fabs(d) > D_089B0368) {
                 at.y += d * 0.45f;

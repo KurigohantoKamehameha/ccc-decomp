@@ -1,30 +1,26 @@
-void PaletteAnim_Apply(void *);
-void PaletteAnim_Restore(void *);
-void Model_DrawSorted(void *);
-void Actor_Draw(int arg0)
+#include "game/actor.h"
+
+void PaletteAnim_Apply(PaletteAnim *);
+void PaletteAnim_Restore(PaletteAnim *);
+void Model_DrawSorted(Model *);
+
+static inline void ApplyPaletteAnims(Actor *actor)
 {
-  int var_s1_2;
-  int var_s2;
-  void *var_s0;
-  void *var_s1;
-  var_s2 = 0;
-  var_s1_2 = arg0;
-  var_s1 = var_s1_2 + 0xAE0;
-  do
-  {
-    PaletteAnim_Apply(var_s1);
-    var_s2 += 1;
-    var_s1 += 0x420;
-  }
-  while (var_s2 < 4);
-  Model_DrawSorted(arg0 + 0x3F0);
-  var_s1_2 = 0;
-  var_s0 = arg0 + 0xAE0;
-  do
-  {
-    PaletteAnim_Restore(var_s0);
-    var_s1_2 += 1;
-    var_s0 += 0x420;
-  }
-  while (var_s1_2 < 4);
+    int i;
+    for (i = 0; i < 4; i++)
+        PaletteAnim_Apply(&actor->paletteAnims[i]);
+}
+
+static inline void RestorePaletteAnims(Actor *actor)
+{
+    int i;
+    for (i = 0; i < 4; i++)
+        PaletteAnim_Restore(&actor->paletteAnims[i]);
+}
+
+void Actor_Draw(Actor *actor)
+{
+    ApplyPaletteAnims(actor);
+    Model_DrawSorted(&actor->model);
+    RestorePaletteAnims(actor);
 }

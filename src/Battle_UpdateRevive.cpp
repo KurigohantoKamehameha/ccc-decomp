@@ -5,7 +5,6 @@ struct Hit { int frame, source, sound, bone, effect, addsEffect, action; Pos3W v
 extern "C" {
 struct Hud;
 
-
 extern void *g_Sound;
 int Sound_IsStreamPlaying(void *, int);
 int BattleUnit_IsActionDone(BattleUnit *);

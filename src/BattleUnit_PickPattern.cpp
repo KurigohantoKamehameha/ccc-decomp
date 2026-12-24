@@ -5,7 +5,6 @@ void List_ClearNoFail_0899FE38(void *);
 int UnitPattern_CheckConds(BattleUnit *, int, int, int, int, int, int, int, int);
 int UnitPattern_IsCommandAllowed(int, int);
 int UnitPattern_GetPriority(int);
-int rand(void);
 }
 struct Al { Al() {} Al(const Al &) {} };
 struct TList : List<UnitPattern> { TList(const Al &a = Al()) { Al t; Al t2(t); head = 0; TNode<UnitPattern> *n = (TNode<UnitPattern> *)Mem_New(sizeof(TNode<UnitPattern>)); n->next = n; n->prev = n; head = n; List_ClearNoFail_0899FE38(this); } ~TList() { List_ClearNoFail_0899FE38(this); if (head) Mem_Free(head); } };

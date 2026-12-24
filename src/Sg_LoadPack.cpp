@@ -1,7 +1,6 @@
 #include "game/sg.h"
 #include "game/state_prop.h"
 
-
 extern "C" char s_pack_sg[1];
 extern "C" MethodPtr Sg_LoadAssets_method;
 extern "C" void Pak_Request(const char *, int, int, int, int);

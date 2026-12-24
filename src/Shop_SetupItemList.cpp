@@ -3,7 +3,6 @@
 #include "game/layout.h"
 #include "game/shop.h"
 
-
 extern "C" {
 extern const char *g_LayoutHidden, *g_ShopItemListShopTtl01Part, *g_ShopItemListShopCgr03Part, *g_ShopShar32x3212Part, *g_ShopItemListSharCsr03Part, *g_ShopShopHelp00Part;
 void Layout_SetFlags(void *, const char *);

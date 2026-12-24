@@ -1,3 +1,4 @@
+#include "game/actor.h"
 #include "game/script.h"
 
 extern "C" {
@@ -6,41 +7,52 @@ void *BgField_GetDesign(void);
 int DesignData_FindScriptMarker(void *, int);
 Script *Field_GetScript(void);
 void *Heap3_NewArrayTagged(unsigned int, int);
-void Actor_SetAiState(void *, int);
+void Actor_SetAiState(Actor *, int);
 Script *__vec_new(int, int, int, Script *(*)(Script *));
+Script *func_0898854C(char *, int, int, Script *(*)(Script *), int);
 }
-extern "C" Script *func_0898854C(char *, int, int, Script *(*)(Script *), int);
-struct A { char p[0x100]; Script main; char q[0x80]; Script own; char r[0x5FC]; int *f93C; char r2[0x1288]; int scriptMarker; char r3[0x16]; unsigned char pooled; };
-inline Script *PoolA(A *s) { Script *r = 0; int n = s->own.subCount; int p = (int)Heap3_NewArrayTagged(n * 0xE0 + g_ArrayHeaderSize, 1);  if (p) { int zd = g_ArrayHeaderSize; r = func_0898854C((char *)(p + zd), n, 0xE0, Script_Init, 0); } return r; }
-extern "C" void Actor_InitAiScript(A *actor)
+
+inline Script *NewSubScripts(Actor *actor)
 {
-    bool ok = false;
-    int id = actor->scriptMarker, none = -1;
-    Script *xev = &actor->own;
-    if (id != none && BgField_GetDesign() && DesignData_FindScriptMarker(BgField_GetDesign(), actor->scriptMarker)) {
-        *xev = *(Script *)Field_GetScript();
+    Script *subs = 0;
+    int count = actor->script2.subCount;
+    int block = (int)Heap3_NewArrayTagged(count * sizeof(Script) + g_ArrayHeaderSize, 1);
+    if (block) {
+        int header = g_ArrayHeaderSize;
+        subs = func_0898854C((char *)(block + header), count, sizeof(Script), Script_Init, 0);
+    }
+    return subs;
+}
+
+extern "C" void Actor_InitAiScript(Actor *actor)
+{
+    bool found = false;
+    int marker = actor->scriptMarker, none = -1;
+    Script *script = &actor->script2;
+    if (marker != none && BgField_GetDesign() && DesignData_FindScriptMarker(BgField_GetDesign(), actor->scriptMarker)) {
+        *script = *Field_GetScript();
         int *base = 0;
-        base = (int *)actor->own.base;
-        actor->f93C = (int *)((char *)base + base[actor->scriptMarker + 2]);
-        ok = true;
+        base = (int *)actor->script2.base;
+        actor->aiStates = (int)((char *)base + base[actor->scriptMarker + 2]);
+        found = true;
     }
-    if (!ok) {
-        *xev = actor->main;
-        actor->f93C = (int *)(actor->own.base + *actor->f93C);
+    if (!found) {
+        *script = actor->script;
+        actor->aiStates = (int)(actor->script2.base + *(int *)actor->aiStates);
     }
-    actor->own.exitCode = 0;
-    actor->own.owner = xev;
-    actor->own.subCount = 1;
-    if (actor->pooled)
-        actor->own.subs = PoolA(actor);
+    actor->script2.exitCode = 0;
+    actor->script2.owner = script;
+    actor->script2.subCount = 1;
+    if (actor->async)
+        actor->script2.subs = NewSubScripts(actor);
     else
-        actor->own.subs = __vec_new(0, actor->own.subCount, 0xE0, Script_Init);
-    for (int i = 0; i < actor->own.subCount; i++) {
-        actor->own.subs[i].owner = xev;
-        actor->own.subs[i].base = actor->own.base;
+        actor->script2.subs = __vec_new(0, actor->script2.subCount, sizeof(Script), Script_Init);
+    for (int i = 0; i < actor->script2.subCount; i++) {
+        actor->script2.subs[i].owner = script;
+        actor->script2.subs[i].base = actor->script2.base;
     }
-    actor->own.flags |= 0x40;
-    actor->own.flags |= 0x20;
-    actor->own.flags |= 2;
+    actor->script2.flags |= 0x40;
+    actor->script2.flags |= 0x20;
+    actor->script2.flags |= 2;
     Actor_SetAiState(actor, 0);
 }

@@ -4,8 +4,6 @@ extern "C" {
 #include "game/save_menu.h"
 extern "C" Layout *Layout_Init(Layout *);
 
-
-
 extern char SaveMenu_vtable[1];
 extern void *g_RootTask;
 extern char SaveMenu_Update_method[1];

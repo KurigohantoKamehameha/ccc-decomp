@@ -5,8 +5,6 @@
 struct __attribute__((aligned(16))) P2 { float x, y; void Down(float d) { y -= d; } P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 
-
-
 struct Texts { const char *a, *b, *c; Texts() { a = 0; b = 0; c = 0; } };
 struct Cur { int id; int Id() const { const Cur *t = this; return t->id; } Cur Cp() const { return *this; } };
 

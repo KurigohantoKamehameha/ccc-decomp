@@ -3,7 +3,6 @@
 
 typedef union UC { unsigned int i; Color c; } UC;
 
-
 void ScrollBar_SetAlphaFromColor(ScrollBar *bar, int col)
 {
     UC u;

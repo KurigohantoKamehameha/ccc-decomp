@@ -1,5 +1,4 @@
 #include "game/save.h"
-struct S1 { char pad0[0x50]; int f50; int f54; int f58; };
 extern "C" int BattleUnit_CheckCond(int, int);
 extern "C" int BattleUnit_SetShift(int unit, int ev, int p2, int p3, int p4)
 {

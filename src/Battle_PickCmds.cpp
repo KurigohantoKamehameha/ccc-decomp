@@ -1,7 +1,6 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
 #include "game/rng.h"
-extern "C" int rand(void);
 extern "C" {
 BattlePattern BattleUnit_PickPattern(BattleUnit *, BattleSide *, int *, int *, int *, int *);
 int Battle_IsAutoBattle(void);

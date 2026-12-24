@@ -16,8 +16,6 @@ inline Pos2 &operator+=(Pos2 &pos, const Pos2 &offset)
     return pos;
 }
 
-
-
 extern "C" const char *g_PopupDialogSharCsr00Part;
 extern "C" const char s_shar_32x32_02_2[1];
 extern "C" void Layout_SetPartOffsetNamed(Layout *, const char *, Pos2 *);

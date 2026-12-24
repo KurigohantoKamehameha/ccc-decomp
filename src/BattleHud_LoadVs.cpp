@@ -4,10 +4,8 @@
 #include "game/battle_hud.h"
 struct Chara { char p[0x14]; int id; char q[0x1B78]; int skin; };
 
-
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 
-struct Ids { int v[2]; Ids() { for (int i = 0; i < 2; i++) v[i] = -1; } };
 extern "C" {
 bool BattleEffect_IsVsLoaded(void);
 int sprintf(char *, const char *, ...);

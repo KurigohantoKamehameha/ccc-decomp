@@ -54,12 +54,12 @@ void Actor_DrawBlobShadow(Actor *actor, int state, float y)
         sceGuSetMatrix(2, &m);
         sceGuAmbient(-1);
     }
-    Model_GetWorldMatrixById(((char *)&actor->resource), 0, &m);
+    Model_GetWorldMatrixById(((char *)&actor->model), 0, &m);
     p.x = m.m[12];
     p.y = y;
     p.z = m.m[14];
     p.y += 0.01f;
-    int al = (float)(unsigned int)((color >> 24) & 0xFF) * ((float)actor->resource.alpha / 255.0f);
+    int al = (float)(unsigned int)((color >> 24) & 0xFF) * ((float)actor->model.alpha / 255.0f);
     int col = (al & 0xFF) << 24 | ((color >> 16) & 0xFF) << 16 | ((color >> 8) & 0xFF) << 8 | (color & 0xFF);
     Gfx_DrawDisc(0, actor->settings->radius * 0.5f / D_089A8078, &p, 12, col, 0);
     if (state)

@@ -3,7 +3,7 @@
 #include "game/save.h"
 struct Mat { Vec4A x, y, z, w; };
 
-extern "C" { void *BgField_Get(void); int BgField_IsHidden(void *); int Chara_GetKind(Actor *); int Event_IsActive(void); void Actor_GetPos(Actor *, Vec3A *); int Field_HasFlag(int); int BgField_CheckCurrentWalkable(Vec3A *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); int Flag_Get(int); void Vfpu_Mat4Identity(Mat *); int Footstep_GetEffectId(void); float sceVfpuScalarAtan2(float, float); float Vec3_GetPitch(Vec3A *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); float Actor_GetYaw(Actor *); void Vfpu_Mat4Mul(Mat *, Mat *, Mat *); void Actor_SpawnStepEffect(Actor *, Mat *); extern char D_2002050[], D_200206E[]; }
+extern "C" { void *BgField_Get(void); int BgField_IsHidden(void *); int Chara_GetKind(Actor *); int Event_IsActive(void); void Actor_GetPos(Actor *, Vec3A *); int Field_HasFlag(int); int BgField_CheckCurrentWalkable(Vec3A *); void Model_GetWorldMatrixById(Model *, int, Mat *); int Flag_Get(int); void Vfpu_Mat4Identity(Mat *); int Footstep_GetEffectId(void); float sceVfpuScalarAtan2(float, float); float Vec3_GetPitch(Vec3A *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); float Actor_GetYaw(Actor *); void Vfpu_Mat4Mul(Mat *, Mat *, Mat *); void Actor_SpawnStepEffect(Actor *, Mat *); extern char D_2002050[], D_200206E[]; }
 inline float Fabs(float v) { return __builtin_allegrex_abs_s(v); }
 inline bool Room(GameState *s) { return s->area != 0x9C && s->area != 0x9D; }
 extern "C" void Actor_SpawnFootprints(Actor *actor, int air, bool on)
@@ -35,10 +35,10 @@ extern "C" void Actor_SpawnFootprints(Actor *actor, int air, bool on)
             continue;
         switch (i) {
         case 0:
-            Model_GetWorldMatrixById(&actor->resource, 0x10, &bone);
+            Model_GetWorldMatrixById(&actor->model, 0x10, &bone);
             break;
         case 1:
-            Model_GetWorldMatrixById(&actor->resource, 0x13, &bone);
+            Model_GetWorldMatrixById(&actor->model, 0x13, &bone);
             break;
         }
         float lim, zh;

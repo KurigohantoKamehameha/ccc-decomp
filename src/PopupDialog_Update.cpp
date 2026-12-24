@@ -5,13 +5,6 @@ struct PopupDialogView : PopupDialog {
     int Se() const { return choice == 0 ? (yesSound >= 0 ? yesSound : 3) : (noSound >= 0 ? noSound : 3); }
 };
 
-
-
-
-
-
-
-
 extern "C" {
 void Layout_PlayMotion(void *, int, int, int);
 int Layout_IsMotionStopAt(void *, int);

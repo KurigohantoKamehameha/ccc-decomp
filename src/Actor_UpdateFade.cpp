@@ -26,8 +26,8 @@ extern "C" void Actor_UpdateFade(Actor *actor)
 {
     StepFade(actor->fade);
     if (actor->fade.state == 1) {
-        actor->resource.alpha = (int)(actor->fade.cur.c.a / 255.0f * (1.0f - actor->fadeStep / 5.0f) * 255.0f);
-        actor->resource.flags |= 0x40;
+        actor->model.alpha = (int)(actor->fade.cur.c.a / 255.0f * (1.0f - actor->fadeStep / 5.0f) * 255.0f);
+        actor->model.flags |= 0x40;
         if (actor->fade.time >= actor->fade.length)
             actor->fade.state = 0;
     }

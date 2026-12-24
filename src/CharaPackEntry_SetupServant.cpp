@@ -3,7 +3,6 @@
 #include "game/chara_pack_entry.h"
 struct Eq;
 
-
 struct GS { int pauseMode, flags; char p[0x14]; int scene; };
 extern "C" {
 extern GS g_GameState;

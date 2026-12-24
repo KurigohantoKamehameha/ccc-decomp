@@ -1,6 +1,5 @@
 #include "game/actor.h"
 
-
 extern void Action_GetTargets(int *, int *, int *);
 extern void Action_Apply(Actor *, Actor *, Actor *, int *);
 void Actor_ApplyFieldEffect(Actor *arg)

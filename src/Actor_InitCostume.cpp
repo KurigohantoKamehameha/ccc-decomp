@@ -9,8 +9,6 @@ struct Pack {
     Pack() { CostumePalettes_Ctor(this); }
 };
 
-
-
 extern "C" void Actor_SetCostumeTextures(Actor *, int, int);
 extern "C" void Actor_SetCostumeTextures3(Actor *, int, int, int);
 extern "C" void Actor_SetColorIds(Actor *, int, int);

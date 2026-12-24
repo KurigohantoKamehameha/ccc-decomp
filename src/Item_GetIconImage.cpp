@@ -2,9 +2,6 @@
 
 extern "C" {
 
-
-typedef struct Inv { unsigned int flags; int count; } Inv;
-typedef struct Save { char p[0xC4]; Inv inv[1]; } Save;
 extern int Item_GetIconKind(void);
 
 int Item_GetIconImage(void)

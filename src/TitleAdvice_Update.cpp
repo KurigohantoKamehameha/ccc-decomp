@@ -7,8 +7,6 @@ struct Animation {
     void *layout;
 };
 
-
-
 extern int Pak_PendingCount(void);
 extern void Advice_LoadAssets(TitleAdvice *);
 extern int Mob_Play(Animation *, int, int, int);

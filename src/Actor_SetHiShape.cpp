@@ -7,6 +7,6 @@ extern "C" void Actor_SetHiShape(Actor *actor, int p1)
 {
     actor->hiShapeShown = ((unsigned int)(p1 ^ 1) < 1);
     if (!(actor->hiShapeShown == 0)) {
-        Model_ShowMesh((int)(((char *)&actor->resource)), (&s_hiShape), 0);
+        Model_ShowMesh((int)(((char *)&actor->model)), (&s_hiShape), 0);
     }
 }

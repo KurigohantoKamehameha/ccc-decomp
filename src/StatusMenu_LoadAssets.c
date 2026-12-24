@@ -6,8 +6,6 @@ typedef struct {
     unsigned int size;
 } AssetBuffer;
 
-
-
 extern AssetBuffer g_StatusMenuText;
 extern char StatusMenu_UpdateOpen_method[1];
 extern char StatusMenu_Unload_method[1];

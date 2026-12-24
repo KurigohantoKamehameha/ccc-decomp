@@ -1,21 +1,18 @@
-struct A { char p[0x20]; int assetFlags; char q[0x470 - 0x24]; int f470; int f474; };
-struct Node { struct A *a; struct Node *next; };
-struct L { struct Node head; char p[0x1C10 - 8]; };
-struct M { char p[0x91C]; struct L l[4]; };
-extern struct M g_ActorMgr;
+#include "game/actor_flag_groups.h"
+
 void ActorMgr_ClearEventMotions(void)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        struct Node *h = &g_ActorMgr.l[i].head;
-        struct Node *n;
-        for (n = h->next; n != h; n = n->next) {
-            struct A *a = n->a;
-            if (a) {
-                if (!(a->assetFlags & 8)) {
-                    a->f470 = 0;
-                    a->f474 = 0;
-                } else a->assetFlags &= ~8;
+        ActorLink *head = &g_ActorMgr[i].link;
+        ActorLink *n;
+        for (n = head->next; n != head; n = n->next) {
+            Actor *actor = n->actor;
+            if (actor) {
+                if (!(actor->assetFlags & 8)) {
+                    actor->model.motion = 0;
+                    actor->model.nextMotion = 0;
+                } else actor->assetFlags &= ~8;
             }
         }
     }

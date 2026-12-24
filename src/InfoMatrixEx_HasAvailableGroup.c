@@ -1,7 +1,6 @@
 #include "game/funcs.h"
 #include "game/menu_groups.h"
 
-
 int InfoMatrixEx_HasAvailableGroup(MenuGroups *groups, int id, int index)
 {
     int i;

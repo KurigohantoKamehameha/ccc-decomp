@@ -3,7 +3,6 @@
 extern "C" {
 struct Entry { const char *name; int x; };
 
-
 extern const Entry D_089B9518[10];
 extern const char s_chr_bg00_00[1];
 void Layout_SetPartNamed(Layout *, const char *, int);

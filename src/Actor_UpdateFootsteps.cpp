@@ -7,7 +7,7 @@ void Actor_PruneStepEffects(Actor *, int); int BgField_Get(void); int BgField_Is
 void Model_GetWorldMatrixById(void *, int, Mat *); void Actor_SpawnFootprints(Actor *, int, int); void Actor_PlayFootstep(Actor *, int);
 }
 inline float Length(void *m) { return Motion_GetLength(m); }
-inline float Left(const Actor *a) { if (!a->resource.motion) return 0.0f; if (!(a->resource.frame < Length(a->resource.motion))) return 0.0f; return Length(a->resource.motion) - a->resource.frame; }
+inline float Left(const Actor *a) { if (!a->model.motion) return 0.0f; if (!(a->model.frame < Length(a->model.motion))) return 0.0f; return Length(a->model.motion) - a->model.frame; }
 extern "C" void Actor_UpdateFootsteps(Actor *actor, int arg)
 {
     int argValue = arg;
@@ -35,7 +35,7 @@ extern "C" void Actor_UpdateFootsteps(Actor *actor, int arg)
                 step = 1;
         }
         if (!step) {
-            Model_GetWorldMatrixById(((char *)&actor->resource), 0x10, &m);
+            Model_GetWorldMatrixById(((char *)&actor->model), 0x10, &m);
             int x400000 = actor->stateFlags & 0x400000;
             h = __builtin_allegrex_abs_s(spos.y - (3 + m.r)->y + actor->footRestHeight);
             if (!(x400000)) {
@@ -59,7 +59,7 @@ extern "C" void Actor_UpdateFootsteps(Actor *actor, int arg)
                     step = 1;
                 }
             }
-            Model_GetWorldMatrixById(((char *)&actor->resource), 0x13, &m);
+            Model_GetWorldMatrixById(((char *)&actor->model), 0x13, &m);
             h = __builtin_allegrex_abs_s(spos.y - m.r[3].y + actor->footRestHeight);
             if (!(0x800000 & actor->stateFlags)) {
                 lim = 0.05f;

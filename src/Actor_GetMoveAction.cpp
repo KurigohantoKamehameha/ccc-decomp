@@ -7,7 +7,7 @@ struct Pad { char p[0x5C]; int pressed10; bool Off() const { return pressed10 ==
 extern "C" { extern Pad g_Pad; extern void *g_Sound; int Event_IsActive(void); int Flag_Get(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); float Motion_GetLength(void *); double fabs(double); extern const double D_089AF428; }
 
 extern "C" float Actor_GetStickTurn(Actor *, int *);
-inline float Left(const Actor *a) { if (!a->resource.motion) return 0.0f; if (!(a->resource.frame < Motion_GetLength(a->resource.motion))) return 0.0f; return Motion_GetLength(a->resource.motion) - a->resource.frame; }
+inline float Left(const Actor *a) { if (!a->model.motion) return 0.0f; if (!(a->model.frame < Motion_GetLength(a->model.motion))) return 0.0f; return Motion_GetLength(a->model.motion) - a->model.frame; }
 inline void PlaySe(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 inline int Step(Actor *a) { Pos2 d; d.x = a->stickX; d.y = a->stickY; int r = 1; if ((a->buttons[0] & 0xF) || !(d.x * d.x + d.y * d.y < 0.9f * 0.9f)) r = 2; return r; }
 extern "C" int Actor_GetMoveAction(Actor *actor)

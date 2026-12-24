@@ -2,15 +2,11 @@
 #include "game/mission.h"
 void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
 
-
-
 typedef struct StateHandler StateHandler;
 
 extern void Layout_Setup(Layout *, int, int, int, unsigned char, unsigned char);
 extern int Layout_IsMotionStop(Layout *);
 extern void Layout_SetPartNamed(Layout *, const char *, int);
-
-
 
 extern const char s_bg01[1];
 extern const char s_font01[1];

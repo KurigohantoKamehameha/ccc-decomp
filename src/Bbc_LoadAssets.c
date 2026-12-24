@@ -1,17 +1,12 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/advice.h"
-void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
-
-
 
 typedef struct StateHandler StateHandler;
 
 extern int ResTable_Add(const char *, int);
 extern unsigned int g_LayoutHidden;
 extern void Layout_Setup(Layout *, int, int, int, int, int);
-
-
 
 extern const char s_interface_bbc_bbc_dat[1];
 extern const char s_interface_bbc_bbc_mot_mob[1];

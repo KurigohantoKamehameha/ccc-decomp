@@ -3,8 +3,6 @@
 #include "game/battle.h"
 extern "C" {
 
-
-
 int Chara_GetKind(Actor *);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline bool Has(BattleUnit **u, int i) { bool r = At(u, i) != 0; return r; }

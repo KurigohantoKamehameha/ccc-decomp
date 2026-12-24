@@ -4,14 +4,14 @@
 extern "C" {
 int BattleMotion_IsLoop(int);
 int BattleUnit_PlayMotion(BattleUnit *, int, int);
-int Model_IsMotionDone(ActorModel *);
+int Model_IsMotionDone(Model *);
 }
 
 extern "C" void BattleUnit_UpdateIdleMotion(BattleUnit *unit)
 {
     int current = unit->motionId;
     int motion = current;
-    if (BattleMotion_IsLoop(motion) == 0 && Model_IsMotionDone(&((Actor *)unit->actor)->resource) != 0) {
+    if (BattleMotion_IsLoop(motion) == 0 && Model_IsMotionDone(&((Actor *)unit->actor)->model) != 0) {
         switch (unit->state) {
         case 6:
             motion = 0x3F0;

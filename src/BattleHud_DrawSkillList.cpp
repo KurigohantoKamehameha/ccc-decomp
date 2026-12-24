@@ -8,7 +8,6 @@ extern "C" int BattleHud_DrawSprite(float, float, float, float, float, unsigned 
 struct Actor; struct Hand { Actor *a; };
 struct Side { int actor, foe; Hand *master; };
 
-
 union Flags { int v; struct { int k; } b; };
 extern "C" {
 void Layout_ReadPartPosColor(void *, int, Vec3A *, LocalColor *);

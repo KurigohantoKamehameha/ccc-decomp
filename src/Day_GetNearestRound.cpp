@@ -1,6 +1,5 @@
 extern "C" {
 #include "game/save.h"
-typedef struct Rec { unsigned int bits[0xA0][2]; char p[0xC80 - 0x500]; } Rec;
 extern int Day_GetRound(void);
 
 int Day_GetNearestRound(void)

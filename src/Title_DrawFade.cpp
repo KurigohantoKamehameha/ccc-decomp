@@ -4,9 +4,6 @@
 #include "game/gfx_vertex.h"
 extern "C" {
 
-
-
-
 extern void *memset(void *, int, unsigned int);
 
 void Title_DrawFade(Title *fade)

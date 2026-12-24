@@ -10,14 +10,14 @@ bool CharaRes_AllReady(void); void FieldObj_UpdateAll(void); void ActorMgr_Colli
 void Actor_UpdateGround(Actor *); void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void); void ActorMgr_UpdateReactions(void);
 Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void Shadow_BeginPass(void); void Shadow_EndPass(void); void Actor_Reappear(Actor *);
 int Event_Get(void); float Actor_GetFadeRate(Actor *); void MotionSet_Update(void *, int); void Actor_UpdateWorldMatrix(Actor *); void Actor_UpdateLookPose(Actor *, int);
-int Field_HasFlag(int); void Actor_UpdateFootsteps(Actor *, int); void Actor_UpdateBlink(Actor *); void PaletteAnim_Update(ActorSlot *); int BgField_GetShadowCollision(void);
+int Field_HasFlag(int); void Actor_UpdateFootsteps(Actor *, int); void Actor_UpdateBlink(Actor *); void PaletteAnim_Update(PaletteAnim *); int BgField_GetShadowCollision(void);
 void Shadow_RenderModel(Eff *, Vec3WA *, unsigned int); void GameCamera_ApplyViewport(GameCamera *, int); void Actor_UpdateTriggerZone(Actor *, int); int BgField_GetMap(void); void Minimap_RevealAround(int, Vec3WA *, int);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
 }
 inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3WA r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline float Sq(const Vec3WA &v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
-inline void SetAlpha(Actor *a, float f) { a->resource.flags |= 0x40; a->resource.alpha = (int)(f * 255.0f); }
+inline void SetAlpha(Actor *a, float f) { a->model.flags |= 0x40; a->model.alpha = (int)(f * 255.0f); }
 extern "C" void Proc_UpdateCollisions(void)
 {
     if (!CharaRes_AllReady()) return;
@@ -85,13 +85,13 @@ extern "C" void Proc_UpdateCollisions(void)
             if (!(a->flags & 0x2000) && a->fadeStep == 5) gone = true;
             if (!a->hidden) MotionSet_Update(a->motionSet, (a->flags & 4) | gone);
             Actor_UpdateWorldMatrix(a);
-            { int z = 0; a->resource.f9 = z; }
+            { int z = 0; a->model.f9 = z; }
             if ((a->stateFlags & 8) && !a->motion.ignoreRange) Actor_UpdateLookPose(a, 1);
             else if (!a->hidden && !((a->flags & 4) | gone)) Actor_UpdateLookPose(a, 0);
             if (!gone && !Field_HasFlag(0x4000000)) Actor_UpdateFootsteps(a, 0);
             if (a->flags & 4) continue;
             Actor_UpdateBlink(a);
-            for (int k = 0; k < 4; k++) PaletteAnim_Update(&a->slots[k]);
+            for (int k = 0; k < 4; k++) PaletteAnim_Update(&a->paletteAnims[k]);
             if (((*(int *)&g_GameState.flags) & 0x40) && !((*(int *)&g_GameState.flags) & 0x80)) continue;
             if (a->flags & 0x8000) continue;
             if (a->fadeStep == 5) continue;
@@ -102,9 +102,9 @@ extern "C" void Proc_UpdateCollisions(void)
             else if ((g_FrameIndex + a->kind) % 10 == 0 || !(((Eff *)a->effect)->flags & 1)) draw = true;
             else if ((a->moveFlags & 3) || (a->flags & 8) || a->action) draw = true;
             if (!draw && !(a->flags & 0x1000000)) continue;
-            float al = a->resource.alpha / 255.0f;
+            float al = a->model.alpha / 255.0f;
             a->flags &= ~0x1000000;
-            a->resource.alpha = 255; a->resource.flags |= 0x40;
+            a->model.alpha = 255; a->model.flags |= 0x40;
             { unsigned col = 0x20FFFFFF; Shadow_RenderModel(((Eff *)a->effect), ((Vec3WA *)&a->right), col); }
             SetAlpha(a, al);
         }

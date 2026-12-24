@@ -4,7 +4,6 @@
 struct Cfg { int f0, idx, f8; float fC, f10, f14, f18, f1C, f20, f24; int rest[11]; };
 struct Turn { char p[0x14]; int kind; };
 
-
 extern "C" {
 void GameCamera_AddShotOffset(GameCamera *, int, Vec3W *, float, float, float);
 void GameCamera_PlaceAround(GameCamera *, int, Vec3W *, Vec3W *, float, float, float, float);

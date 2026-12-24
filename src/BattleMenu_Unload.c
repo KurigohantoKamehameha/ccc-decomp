@@ -3,7 +3,6 @@
 #include "game/battle_hud.h"
 typedef struct L { char d[0x60]; } L;
 
-
 extern int g_ResultSe; extern void *g_Sound;
 void MenuIndicator_Release(void *); void ScrollBar_Release(void *); void BattleHud_SetHelpText(BattleHud *, int, int); void Layout_Release(Layout *); void FileBuf_Release(void *); void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); void BattleHud_ReleaseVs(BattleHud *); void Sound_ReleaseSe(void *, int, int); void CharaAssets_Free(void);
 void BattleMenu_Unload(BattleHud *hud)

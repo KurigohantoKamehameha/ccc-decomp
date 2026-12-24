@@ -3,9 +3,6 @@ extern "C" {
 #include "game/svt_select.h"
 }
 
-
-
-
 extern "C" void SvtSelect_CallState(SvtSelect *, SvtSelect *);
 extern "C" void Layout_Update(Layout *);
 extern "C" void PopupDialog_Update(SvtSelect *);

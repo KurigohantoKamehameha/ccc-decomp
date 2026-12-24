@@ -3,12 +3,6 @@
 #include "game/info_matrix.h"
 extern "C" {
 
-
-
-
-
-
-
 extern const int g_InfoMatrixIconImages[12];
 extern int InfoMatrix_CheckRule(void *, int, int);
 

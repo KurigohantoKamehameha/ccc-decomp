@@ -5,8 +5,6 @@ extern "C" {
 
 extern "C" Actor *Actor_FindByKind(int);
 
-
-
 extern int g_Sound;
 int Event_IsActive(int);
 void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3A *);

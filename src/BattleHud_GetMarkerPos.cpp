@@ -7,8 +7,6 @@ struct Marker {
     int data[3];
 };
 
-
-
 void BattleHud_ProjectBone(void *, BattleUnit *, int, int, int, Vec3A *);
 void BattleHud_ClampPos(int *, int *);
 

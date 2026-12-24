@@ -5,7 +5,6 @@ typedef struct {
     int area;
 } Field;
 
-
 int SaveMenu_CanSaveHere(SaveMenu *menu)
 {
     int mode = menu->mode;

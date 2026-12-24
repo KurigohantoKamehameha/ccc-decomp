@@ -2,7 +2,6 @@
 #include "game/battle.h"
 #include "game/rng.h"
 extern "C" {
-int rand(void);
 
 extern void *g_Sound;
 extern int g_BattleStartVoices[1][2];

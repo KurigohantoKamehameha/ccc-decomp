@@ -1,6 +1,5 @@
 #include "game/funcs.h"
 #include "game/save.h"
-struct S1 { char pad0[0x60]; int f60; };
 extern "C" int Day_GetRound();
 extern "C" int Checkpoint_Create(int);
 extern "C" void Checkpoint_CreateForRound(void)

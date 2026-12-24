@@ -1,10 +1,12 @@
-struct S1 { char pad0[0x904]; int partFades; int partFadeCount; };
-extern "C" int __vec_delete(int, int, int, int, int, int);
-extern "C" void Actor_FreePartFades(S1 *p0)
+#include "game/actor.h"
+
+extern "C" int __vec_delete(void *, int, int, void *, int, int);
+
+extern "C" void Actor_FreePartFades(Actor *actor)
 {
-    if (!(p0->partFades == 0)) {
-        __vec_delete(p0->partFades, -1, 0x1C, 0, 1, 0);
-        p0->partFades = 0;
+    if (actor->partFades) {
+        __vec_delete(actor->partFades, -1, 0x1C, 0, 1, 0);
+        actor->partFades = 0;
     }
-    p0->partFadeCount = 0;
+    actor->partFadeCount = 0;
 }

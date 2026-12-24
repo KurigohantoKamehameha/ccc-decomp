@@ -5,7 +5,6 @@ struct Point { float x; float y; Point() {} void Set(float a, float b) { x = a; 
 extern "C" Point *func_089986A8(Point *, const Point *, const Point *);
 inline Point operator+(const Point &a, const Point &b) { Point r; func_089986A8(&r, &a, &b); return r; }
 inline Point &operator+=(Point &pos, const Point &offset) { pos = pos + offset; return pos; }
-struct PointN : Point { PointN(float h) { x = -h; y = 0.0f; } };
 struct Color { unsigned int v; };
 struct LayoutView : Layout { void SetC(Color c); };
 struct S { char p[0x10]; LayoutView l10, l70; Point offset; const char *messages[6]; int noPause, mode, state, choice, yesSound, noSound; float fade; int layer, icon1, icon2; bool hideDim, motionStarted; };

@@ -1,8 +1,6 @@
 #include "game/layout.h"
 #include "game/sg.h"
 
-
-
 extern "C" {
 extern const char Sg_UpdateClose_method[1], s_chr_img[1];
 int MenuInput_IsCrossPressed(unsigned int); int MenuInput_IsCirclePressed(int); void Sg_SetState(void *, const char *, int); void Sg_SetPhase(void *, int); void Sg_SetParam(void *, SgParams *); char *Sg_GetCharaPakName(Sg *, int); void Pak_Request(char *, int, int, int, int);

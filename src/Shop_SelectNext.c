@@ -7,7 +7,6 @@ extern void Layout_BindSwapX(void *, int, int);
 
 typedef struct { int current; } Selection;
 
-
 static inline void BindPart(Shop *s, const int *ids, int slot, int index)
 {
     int id = ids[index];
@@ -15,7 +14,6 @@ static inline void BindPart(Shop *s, const int *ids, int slot, int index)
     int b = Layout_FindPart(((char *)&s->layout), id);
     Layout_BindSwapX(((char *)&s->layout), a, b);
 }
-
 
 void Shop_SelectNext(Shop *shop)
 {

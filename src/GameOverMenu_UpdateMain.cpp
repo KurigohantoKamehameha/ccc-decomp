@@ -1,6 +1,5 @@
 #include "game/mob.h"
 #include "game/game_over.h"
-struct Btn { int held, count; };
 struct Pad { int f[21]; int pressed9; bool Hit() const { return pressed9 == 0; } };
 
 extern "C" {

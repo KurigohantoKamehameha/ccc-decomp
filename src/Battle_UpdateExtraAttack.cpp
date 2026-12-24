@@ -3,18 +3,7 @@ struct BattleView : Battle {
     void Clear(unsigned int m) { stateFlags &= ~m; }
 };
 
-
-
-
-
-
-
-
 extern "C" {
-struct Flags { unsigned int v; void Clear(unsigned int m) { v &= ~m; } };
-
-
-
 int BattleUnit_IsActionDone(BattleUnit *);
 void BattleHud_SetHelpText(struct BattleHud *, int, int);
 int Battle_CheckDown(BattleView *, int);

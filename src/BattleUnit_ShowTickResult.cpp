@@ -3,8 +3,6 @@ extern "C" {
 #include "game/battle_unit.h"
 }
 
-
-
 extern "C" void BattleHud_ShowDamage(struct BattleHud *, int, int, int, int, int, int);
 extern "C" void BattleUnit_StartAction(void *, int);
 extern "C" void BattleHud_ShowRecovery(struct BattleHud *, int, int, int, int, int, int, int);

@@ -1,7 +1,8 @@
 #include "game/actor.h"
 
-extern "C" void CharaAnimPaks_UpdateStub(void*);
-extern "C" void Actor_UpdateAnimPaks(Actor *s)
+extern "C" void CharaAnimPaks_UpdateStub(CharaAnimPaks *);
+
+extern "C" void Actor_UpdateAnimPaks(Actor *actor)
 {
-    CharaAnimPaks_UpdateStub(s->animPaks);
+    CharaAnimPaks_UpdateStub(&actor->animPaks);
 }

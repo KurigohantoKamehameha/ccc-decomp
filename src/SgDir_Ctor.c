@@ -4,10 +4,6 @@
 #include "game/sg_dir.h"
 Layout *Layout_Init(Layout *);
 
-
-
-
-
 extern const char SgDir_vtable[1], SgDir_LoadAssets_method[1];
 extern void *g_RootTask;
 extern void Surface_Ctor(Surface *);

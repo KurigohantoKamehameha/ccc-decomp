@@ -25,13 +25,13 @@ int Actor_SelectAnkle(Actor *object, int selection)
     if (i < count) {
         const char **cursor = names;
         do {
-            Model_ShowMesh(((Model *)&object->resource.flags), names[i], 0);
+            Model_ShowMesh(((Model *)&object->model.flags), names[i], 0);
             ++i;
             ++cursor;
         } while (i < count);
     }
     int shown = 1;
-    Model_ShowMesh(((Model *)&object->resource.flags), names[selection], 1);
+    Model_ShowMesh(((Model *)&object->model.flags), names[selection], 1);
     return shown;
 }
 

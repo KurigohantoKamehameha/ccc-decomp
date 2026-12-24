@@ -6,8 +6,6 @@ typedef struct {
     unsigned int size;
 } AssetBuffer;
 
-
-
 extern AssetBuffer g_SvtSelectText;
 extern char SvtSelect_UpdateOpen_method[1];
 extern char SvtSelect_Unload_method[1];

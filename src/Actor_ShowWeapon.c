@@ -20,7 +20,7 @@ void Actor_ShowWeapon(Actor *actor, unsigned int param_2, int param_3)
   local_20[6] = s_weapon_06Shape;
   if (param_2 < 7)
   {
-    Model_ShowMesh( (char *)&actor->resource, local_20[param_2], (unsigned char) (param_3 != 0));
+    Model_ShowMesh( (char *)&actor->model, local_20[param_2], (unsigned char) (param_3 != 0));
   }
   return;
 }

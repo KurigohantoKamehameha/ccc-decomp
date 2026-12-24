@@ -7,7 +7,8 @@ typedef struct Model {
     unsigned int flags;
     void *data;
     unsigned char tagged8;
-    char pad9[0x7];
+    unsigned char f9;
+    char padA[0x6];
     Vec3WA position;
     Vec3WA rotation;
     float scale;
@@ -59,9 +60,9 @@ typedef struct Model {
     float rootScaleZ;
     char pad1DC[0x4];
     int color;
-    void *f1E4;
-    char pad1E8[0x4];
-    void *f1EC;
+    void *rotations;
+    int f1E8;
+    void *shapeMotion;
     void *boneListener;
     void *bones;
     int boneCount;

@@ -6,8 +6,8 @@ void Actor_ClearInvisible(Actor *actor)
 {
   if ((actor->stateFlags & 0x10000) != 0) {
     Actor_StartFade(actor,0,0xffffffff,0);
-    actor->resource.alpha = 0xff;
-    actor->resource.flags = actor->resource.flags | 0x40;
+    actor->model.alpha = 0xff;
+    actor->model.flags = actor->model.flags | 0x40;
     actor->stateFlags = actor->stateFlags & 0xfffeffff;
   }
   return;

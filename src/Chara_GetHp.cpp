@@ -1,7 +1,6 @@
 #include "game/actor_params.h"
 #include "game/actor.h"
 
-
 extern "C" int Chara_GetKind(struct Actor *);
 extern "C" int Chara_GetHp(struct Actor *actor)
 {

@@ -15,6 +15,7 @@ typedef struct PaletteAnim {
     unsigned char count;
     float time;
     float speed;
+    char pad41C[0x4];
 } PaletteAnim;
 
 #endif

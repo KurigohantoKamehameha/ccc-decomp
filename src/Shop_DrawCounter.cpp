@@ -7,7 +7,6 @@ struct __attribute__((aligned(16))) DigitSize {
     float height;
 };
 
-
 }
 
 extern "C" const int g_ShopDigitImages[10];

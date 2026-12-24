@@ -113,7 +113,7 @@ virtual functions), and `Actor_UpdateWorldMatrix`, `Actor_PruneStepEffects`, `Ac
 methods are part of the match. In range B, `Field_LoadFld` and the `ScriptOp_*` files still define their own `Actor`; run the tool with
 `--from 088BD700` for those that are really actors.
 
-`actor.h` also holds the parts of an actor: `ActorModel`, `ActorSettings`, `ActorTextures`, `ActorFade`, `ActorSlot` and `ActorLink`.
+`actor.h` also holds the parts of an actor: `ActorSettings`, `ActorTextures`, `ActorFade` and `ActorLink`; its `model` is the shared `Model`.
 `g_ActorMgr` is four `Actor` objects used as list heads (`game/actor_flag_groups.h`). The script state is in `game/script_state.h`.
 Equal offsets do not prove that a struct is an actor: cameras and battle units have fields at the same places. Check what the
 callers pass.

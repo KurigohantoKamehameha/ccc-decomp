@@ -2,7 +2,6 @@
 #include "game/save.h"
 #include "game/shop.h"
 
-
 extern "C" {
 int Shop_GetSoldOutFlag(int, int);
 int MenuInput_IsUpRepeat(int);

@@ -1,7 +1,6 @@
 #include "game/vec.h"
 #include "game/chara_rotation_list.h"
 
-
 typedef struct {
     int id;
     CharaRotation *entries;

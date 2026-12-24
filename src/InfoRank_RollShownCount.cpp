@@ -1,5 +1,4 @@
 #include "game/rng.h"
-extern "C" int rand(void);
 
 namespace {
 }

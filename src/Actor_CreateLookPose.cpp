@@ -7,7 +7,7 @@ extern "C" int CharaId_IsMaster(int); extern "C" int CharaId_IsNpc(int); extern 
 extern "C" void Actor_CreateLookPose(Actor *actor)
 {
     if (CharaId_IsMaster(actor->id) || CharaId_IsNpc(actor->id) || CharaId_IsServantModel(actor->id)) {
-        void *base = &actor->resource;
+        void *base = &actor->model;
         void *a = Model_GetBoneMatrix(base, Model_FindBone(base, 4));
         void *b = Model_GetBoneMatrix(base, Model_FindBone(base, 2));
         void *c = Model_GetBoneMatrix(base, Model_FindBone(base, 3));

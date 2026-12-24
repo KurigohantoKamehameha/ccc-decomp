@@ -36,7 +36,7 @@ struct Pl {
     char pad7[0x194];
     int treasureCount;
     char pad8a[0x8];
-    S3F0 resource;
+    S3F0 model;
     char pad8b[0xB0];
     unsigned char f5B0;
     char pad9[0x32B];
@@ -535,7 +535,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         break;
     case 69:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        { Pl *p = PL; S3F0 *q = &p->resource; if (p) { float f = q->frame; Actor_PlayMotion(p, *a, *b, f); } }
+        { Pl *p = PL; S3F0 *q = &p->model; if (p) { float f = q->frame; Actor_PlayMotion(p, *a, *b, f); } }
         break;
     case 70:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);

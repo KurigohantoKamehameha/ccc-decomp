@@ -3,7 +3,6 @@
 #include "game/sg_pack.h"
 extern "C" {
 
-
 void Pak_ReleaseByName(SgPack *);
 void SgPack_Release(void);
 AssetSelection SgList_GetCurrent(void);

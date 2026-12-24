@@ -4,7 +4,6 @@
 #include "game/vec_copy.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 
-
 struct Ref { int id; };
 
 extern "C" const char *g_SvtSelectHelpPart;

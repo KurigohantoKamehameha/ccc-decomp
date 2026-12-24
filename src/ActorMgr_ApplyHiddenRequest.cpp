@@ -1,43 +1,42 @@
-#include "game/actor.h"
+#include "game/funcs.h"
+#include "game/protos.h"
+#include "game/hidden_request.h"
 
 extern "C" {
-
-struct Req { Actor *actor; int value; int mode; char node[0xC]; };
-extern ActorLink g_HiddenRequests;
+extern HiddenRequestLink g_HiddenRequests;
 extern Actor g_ActorMgr[4];
-void DList_Remove(void *);
-void Mem_Free(void *);
+
 void ActorMgr_ApplyHiddenRequest(void)
 {
-    Actor *t = 0;
-    ActorLink *n = g_HiddenRequests.next;
-    if (n != &g_HiddenRequests) {
-        Req *r = (Req *)n->actor;
-        if (r->mode == 1) {
-            Actor *a = r->actor;
-            if (a) {
-                Actor *p = a->partner;
-                if (p)
-                    t = p;
+    Actor *companion = 0;
+    ActorLink *n = (ActorLink *)g_HiddenRequests.next;
+    if (n != (ActorLink *)&g_HiddenRequests) {
+        HiddenRequest *request = (HiddenRequest *)n->actor;
+        if (request->othersOnly == 1) {
+            Actor *actor = request->actor;
+            if (actor) {
+                Actor *other = actor->partner;
+                if (other)
+                    companion = other;
                 else {
-                    p = a->leader;
-                    if (p)
-                        t = p;
+                    other = actor->leader;
+                    if (other)
+                        companion = other;
                 }
             }
         }
         for (int i = 0; i < 4; i++) {
-            ActorLink *h = &g_ActorMgr[i].node;
-            for (n = h->next; n != h; n = n->next) {
-                Actor *a = n->actor;
-                if (r->mode == 0 || (a != r->actor && a != t)) {
-                    if (!(a->flags & 0x80))
-                        a->nextHidden = r->value;
+            ActorLink *head = &g_ActorMgr[i].node;
+            for (n = head->next; n != head; n = n->next) {
+                Actor *actor = n->actor;
+                if (request->othersOnly == 0 || (actor != request->actor && actor != companion)) {
+                    if (!(actor->flags & 0x80))
+                        actor->nextHidden = request->hidden;
                 }
             }
         }
-        DList_Remove(r->node);
-        Mem_Free(r);
+        DList_Remove(&request->node);
+        Mem_Free(request);
     }
 }
 }

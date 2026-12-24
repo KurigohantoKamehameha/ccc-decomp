@@ -1,7 +1,6 @@
 #include "game/gallery_screen.h"
 #include "game/state_prop.h"
 
-
 extern "C" char s_pack_gallery[1];
 extern "C" MethodPtr Gallery_LoadAssets_method;
 extern "C" void Pak_Request(const char *, int, int, int, int);

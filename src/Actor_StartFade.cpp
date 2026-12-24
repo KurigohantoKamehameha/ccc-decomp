@@ -1,9 +1,10 @@
-struct S1 { char pad0[0xE8]; int fadeState; int fadeFrom; int fadeTo; int fadeCur; int fadeTime; int fadeLength; };
-extern "C" void Actor_StartFade(S1 *p0, int p1, int p2, int p3)
+#include "game/actor.h"
+
+extern "C" void Actor_StartFade(Actor *actor, int state, int color, int length)
 {
-    p0->fadeState = p1;
-    p0->fadeFrom = p0->fadeCur;
-    p0->fadeTo = p2;
-    p0->fadeLength = p3;
-    p0->fadeTime = 0;
+    actor->fade.state = state;
+    actor->fade.from.v = actor->fade.cur.v;
+    actor->fade.to.v = color;
+    actor->fade.length = length;
+    actor->fade.time = 0;
 }

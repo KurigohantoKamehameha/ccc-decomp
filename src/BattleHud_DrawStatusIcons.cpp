@@ -20,7 +20,6 @@ struct BattleView : Battle {
     BattleUnit *Get(int i) { if (i < 0 || i >= 4) return 0; BattleUnit **t = units; return t[i]; }
 };
 
-
 extern "C" {
 extern const char s_bst_icon_00[1], s_bst_icon_01[1];
 int Layout_FindPart(void *, const char *);

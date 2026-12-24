@@ -1,6 +1,5 @@
 #include "game/unit_events.h"
 
-
 extern "C" void BattleUnit_QueueShift(BattleUnit *owner, int index, int first, int second, int third, int extra)
 {
     if (index < 0) {

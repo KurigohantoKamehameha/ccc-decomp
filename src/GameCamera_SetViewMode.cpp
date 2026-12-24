@@ -4,8 +4,6 @@ extern "C" {
 #include "game/game_camera.h"
 }
 
-
-
 static inline int ClampMode(const int &value, const int &low, const int &high)
 {
     int result;

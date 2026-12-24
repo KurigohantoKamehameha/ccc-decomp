@@ -29,11 +29,11 @@ inline float LenA(const Pos3W *v) { float x = v->x, y = v->y, z = v->z; return V
 inline float LenB(const Pos3W &v) { float s = v.x * v.x; s += v.y * v.y; s += v.z * v.z; return Vfpu_Sqrtf(s); }
 inline float Len2(float x, float y, float z) { return Vfpu_Sqrtf(x * x + y * y + z * z); }
 inline float Len(const Pos3W &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-inline void Bone(Unit *u, Mtx &m) { if (!u) { m.pos.x = m.pos.y = m.pos.z = 0.0f; } else Model_GetWorldMatrixById(((char *)&u->actor->resource), 0, &m); }
-inline void Bn2(Unit *u, Mtx *m) { if (!u) { m->pos.x = m->pos.y = m->pos.z = 0.0f; } else Model_GetWorldMatrixById(((char *)&u->actor->resource), 0, m); }
+inline void Bone(Unit *u, Mtx &m) { if (!u) { m.pos.x = m.pos.y = m.pos.z = 0.0f; } else Model_GetWorldMatrixById(((char *)&u->actor->model), 0, &m); }
+inline void Bn2(Unit *u, Mtx *m) { if (!u) { m->pos.x = m->pos.y = m->pos.z = 0.0f; } else Model_GetWorldMatrixById(((char *)&u->actor->model), 0, m); }
 inline Unit *At(Unit **u, int i) { return u[i]; }
-inline void Gb(Unit **us, int i, Mtx &m) { Unit *u = us[i]; if (!u) { m.pos.x = m.pos.y = m.pos.z = 0.0f; } else Model_GetWorldMatrixById(((char *)&u->actor->resource), 0, &m); }
-inline void Mtx::Bn(Unit *u) { if (!u) { pos.x = pos.y = pos.z = 0.0f; } else Model_GetWorldMatrixById(((char *)&u->actor->resource), 0, this); }
+inline void Gb(Unit **us, int i, Mtx &m) { Unit *u = us[i]; if (!u) { m.pos.x = m.pos.y = m.pos.z = 0.0f; } else Model_GetWorldMatrixById(((char *)&u->actor->model), 0, &m); }
+inline void Mtx::Bn(Unit *u) { if (!u) { pos.x = pos.y = pos.z = 0.0f; } else Model_GetWorldMatrixById(((char *)&u->actor->model), 0, this); }
 inline bool Kd(Unit *u) { int k = u->kind; if (k == 0x70 || k == 0x71 || k == 0x72 || k == 0x73 || k == 0x74) return true; return false; }
 inline Pos3W &Bo(Unit *u, Mtx &m) { Bone(u, m); return m.pos; }
 inline Pos3W SubV(const Pos3W &a, const Pos3W &b) { Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); return r; }
@@ -48,7 +48,6 @@ inline Unit *Ubp(Battle *b, int i) { return b->units.u[i]; }
 inline Unit *Uls(Ls *b, int i) { return b->u[i]; }
 inline Unit *Uls2(Unit **b, int i) { return b[i]; }
 inline Unit *Uck(Unit **b, int i) { if (i < 0 || i >= 4) return 0; return b[i]; }
-struct Bt2 { char p[0xF4]; Unit *u[4]; Unit *At(int i) { return u[i]; } };
 extern "C" void Battle_GetAxis(Battle *battle, Pos3W *dir, Pos3W *mid)
 {
     Pos3W sum, half, n; Pos3W *ps = &sum;

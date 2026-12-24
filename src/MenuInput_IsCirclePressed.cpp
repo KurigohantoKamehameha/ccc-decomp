@@ -1,5 +1,4 @@
 #include "game/pad.h"
-struct S1 { char pad0[0x54]; int f54; };
 extern "C" int Se_Play(int, int);
 extern "C" int MenuInput_IsCirclePressed(int se)
 {

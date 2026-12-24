@@ -12,8 +12,6 @@ typedef struct {
     const char *textures;
 } MenuFiles;
 
-
-
 extern AssetBuffer g_SaveMenuText;
 extern MenuFiles g_SaveMenuFiles0, g_SaveMenuFiles1;
 extern const char SaveMenu_Unload_method[1], SaveMenu_UpdateOpen_method[1], s_interface_save_msg_bin[1];

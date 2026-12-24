@@ -23,7 +23,7 @@ int Actor_ApplyAction(Actor *actor)
         actor->fD0 = -1;
         actor->currentAction = actor->action;
         actor->maxTurn = 35.0f;
-        if (!(actor->stateFlags & 0x20000000)) actor->resource.blend = 0.25f;
+        if (!(actor->stateFlags & 0x20000000)) actor->model.blendStep = 0.25f;
         actor->stateFlags &= ~0x20021010u;
         actor->actionFlags = 0;
         *(unsigned int *)actor->motionSet |= 4;

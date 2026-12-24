@@ -22,8 +22,6 @@ typedef struct {
     CameraVector nextPosition;
 } Camera;
 
-
-
 }
 
 extern "C" {

@@ -1,7 +1,6 @@
 #include "game/actor_params.h"
 #include "game/actor.h"
 
-
 int Chara_GetKind(struct Actor *);
 int Chara_GetBaseId(struct Actor *actor)
 {

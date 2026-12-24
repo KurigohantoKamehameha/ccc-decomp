@@ -3,8 +3,6 @@
 #include "game/sg_dir.h"
 void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
 
-
-
 extern const char SgDir_UpdateClose_method[1];
 extern const char s_shar_32x32_01_4[1];
 extern const char s_shar_32x32_02_3[1];

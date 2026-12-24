@@ -19,8 +19,6 @@ struct Snapshot {
     int word3C;
 };
 
-
-
 extern "C" void ScrollBar_SaveState(ScrollBar *state)
 {
     (*(Snapshot *)&state->saved) = (*(Snapshot *)&state->current);

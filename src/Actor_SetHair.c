@@ -13,7 +13,7 @@ void Actor_SetHair(Actor *actor, unsigned int param_2, int param_3)
   local_10[2] = s_hair_cShape;
   if (param_2 < 3)
   {
-    Model_ShowMesh((unsigned int *) ((char *)&actor->resource), local_10[param_2], (param_3 != (new_var = 0)) & 0xFF);
+    Model_ShowMesh((unsigned int *) ((char *)&actor->model), local_10[param_2], (param_3 != (new_var = 0)) & 0xFF);
   }
   return;
 }

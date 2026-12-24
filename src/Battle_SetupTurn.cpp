@@ -4,13 +4,6 @@ struct BattleView : Battle {
     void Show(int k);
 };
 
-
-
-
-
-
-
-
 extern "C" {
 
 struct Hud;

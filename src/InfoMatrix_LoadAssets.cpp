@@ -7,7 +7,6 @@ typedef struct {
     unsigned int size;
 } AssetBuffer;
 
-
 typedef struct StateHandler StateHandler;
 
 extern int ResTable_Add(const char *, int);

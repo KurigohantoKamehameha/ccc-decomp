@@ -1,18 +1,4 @@
-
 #include "game/panel_surface.h"
-
-typedef struct GallerySelection {
-    int first, second, image, motion, option, index, voice;
-    unsigned char active, variant;
-} GallerySelection;
-
-typedef struct GallerySequence {
-    char pad00[0x10];
-    int phase;
-    GallerySelection selection;
-} GallerySequence;
-
-
 
 typedef struct GalleryChoice {
     int flag;

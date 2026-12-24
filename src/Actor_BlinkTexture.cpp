@@ -2,7 +2,6 @@
 #include "game/rng.h"
 
 extern "C" {
-int rand(void);
 struct Key { char p[24]; };
 struct Set { char p[8]; Key *entries; };
 
@@ -69,13 +68,13 @@ void Actor_BlinkTexture(Actor *actor)
             break;
         }
         if (r == 1 || r == 2) {
-            Model_ReplaceTexture(((char *)&actor->resource), s_eye, Pick(actor, r != 1));
+            Model_ReplaceTexture(((char *)&actor->model), s_eye, Pick(actor, r != 1));
             Actor_UpdateHiShape(actor, 0);
         } else {
             if (actor->eyeTextures.current >= 0 && actor->eyeTextures.current < actor->eyeTextures.count)
-                Model_ReplaceTexture(((char *)&actor->resource), s_eye, &actor->eyeTextures.current[((Key *)actor->eyeTextures.textures)]);
+                Model_ReplaceTexture(((char *)&actor->model), s_eye, &actor->eyeTextures.current[((Key *)actor->eyeTextures.textures)]);
             else
-                Model_RestoreTexture(((char *)&actor->resource), s_eye);
+                Model_RestoreTexture(((char *)&actor->model), s_eye);
             Actor_UpdateHiShape(actor, 1);
         }
         actor->hiShape = r;

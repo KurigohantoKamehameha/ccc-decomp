@@ -4,11 +4,7 @@
 void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
 void Layout_ClearFlags(Layout *, unsigned int);
 
-
-
 typedef struct StateHandler StateHandler;
-
-
 
 extern unsigned int g_LayoutHidden;
 extern int Layout_IsMotionStop(Layout *);

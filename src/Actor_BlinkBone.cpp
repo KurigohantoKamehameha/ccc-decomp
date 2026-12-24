@@ -3,7 +3,6 @@
 
 struct V4 { float x, y, z, w; V4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}  };
 struct __attribute__((aligned(16))) Mat { union { int m[16]; float f[16]; }; };
-extern "C" int rand(void);
 
 extern "C" {
 extern float g_BlinkLeftAngle, g_BlinkRightAngle;
@@ -18,7 +17,7 @@ inline int Pick() { Rng g; return g.Next() % 5 + 5; }
 
 extern "C" void Actor_BlinkBone(Actor *actor)
 {
-    if (actor->resource.motion) {
+    if (actor->model.motion) {
         int closed = 0;
         if (actor->settings->flags & 0x4000) {
             switch (actor->hiMode) {
@@ -66,14 +65,14 @@ extern "C" void Actor_BlinkBone(Actor *actor)
                 closed = 1;
                 break;
             }
-            int bone = Model_FindBone((int *)&actor->resource.flags, 0x320);
+            int bone = Model_FindBone((int *)&actor->model.flags, 0x320);
             if (bone < 0)
                 return;
-            Mat *src = Model_GetBoneMatrix((int *)&actor->resource.flags, bone);
+            Mat *src = Model_GetBoneMatrix((int *)&actor->model.flags, bone);
             if (!src)
                 return;
             if (closed == 1) {
-                if (actor->resource.flags & 0x20000) {
+                if (actor->model.flags & 0x20000) {
                     Mat m = *src;
                     V4 pos(m.f[12], m.f[13], m.f[14], m.f[15]);
                     m.f[12] = m.f[13] = m.f[14] = m.f[15] = 0.0f;
@@ -82,7 +81,7 @@ extern "C" void Actor_BlinkBone(Actor *actor)
                     m.f[13] = pos.y;
                     m.f[14] = pos.z;
                     m.f[15] = pos.w;
-                    Model_SetBoneMatrix((int *)&actor->resource.flags, bone, &m);
+                    Model_SetBoneMatrix((int *)&actor->model.flags, bone, &m);
                     actor->blinkApplied = 1;
                 } else if (!actor->blinkApplied) {
                     Mat m = *src;
@@ -93,7 +92,7 @@ extern "C" void Actor_BlinkBone(Actor *actor)
                     m.f[13] = pos.y;
                     m.f[14] = pos.z;
                     m.f[15] = pos.w;
-                    Model_SetBoneMatrix((int *)&actor->resource.flags, bone, &m);
+                    Model_SetBoneMatrix((int *)&actor->model.flags, bone, &m);
                     actor->blinkApplied = 1;
                 }
             } else

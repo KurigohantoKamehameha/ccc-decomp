@@ -1,7 +1,5 @@
 extern "C" {
 #include "game/save.h"
-typedef struct Cfg { int v[7]; } Cfg;
-
 int Save_SelectByPlayer(int id)
 {
     if (id == -1) return -1;

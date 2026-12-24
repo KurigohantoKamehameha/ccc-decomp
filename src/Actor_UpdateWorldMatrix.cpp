@@ -8,5 +8,5 @@ extern "C" void Actor_UpdateWorldMatrix(Actor *actor)
     FMat a;
     *(Mat4 *)&a = Actor_GetWorldMatrix(actor);
     FMat b(a.x, a.y, a.z, a.w);
-    actor->resource.matrix = *(Mat4 *)&b;
+    actor->model.matrix = *(Mat4 *)&b;
 }

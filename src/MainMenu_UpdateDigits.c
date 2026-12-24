@@ -3,7 +3,6 @@
 #include "game/layout.h"
 #include "game/save.h"
 
-
 typedef union {
     unsigned int word;
     struct {

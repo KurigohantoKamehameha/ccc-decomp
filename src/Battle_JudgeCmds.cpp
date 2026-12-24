@@ -3,7 +3,6 @@
 extern "C" {
 struct Fl { int w[3]; };
 
-
 void Flag_Split(int, int *, int *); int BattleCmd_IsSkill(int);
 inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
 inline bool Any(BattleUnit *u) { int n = 0; const int (*f)[3] = (const int (*)[3])((Fl *)u->effects); for (int i = 0; i < 7; i++) if (Bt(f, i, 0x15)) n++; return n > 0; }

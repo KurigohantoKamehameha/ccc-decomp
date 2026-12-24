@@ -2,7 +2,6 @@
 #include "game/battle_hud.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 
-
 extern "C" char D_1340038[];
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_SetPartColorNamed(Layout *, const char *, Color);

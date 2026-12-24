@@ -1,6 +1,5 @@
 #include "game/item_param.h"
 
-
 struct S2 { int text; };
 struct S3 { int text; };
 struct S4 { int text; };

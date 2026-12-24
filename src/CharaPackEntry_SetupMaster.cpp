@@ -5,7 +5,6 @@
 #include "game/vec_copy.h"
 extern "C" {
 
-
 struct Pt { float x, y, z; int w; int f10; float yaw; };
 void *BgField_GetDesign(void);
 Pt *DesignData_FindStartMarker(void *, int);

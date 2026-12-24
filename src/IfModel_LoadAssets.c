@@ -1,6 +1,5 @@
 #include "game/vec.h"
 #include "game/if_model.h"
-typedef struct { int *f0; } R;
 typedef struct { unsigned int flags; char p[0x18]; int *f1C; } Mob;
 
 extern char *g_IfModelNames[1];

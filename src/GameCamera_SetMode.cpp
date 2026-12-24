@@ -4,7 +4,6 @@
 struct Actor;
 struct Battle;
 extern "C" {
-int rand(void);
 void GameCamera_HaltShake(GameCamera *);
 Actor *Actor_FindByKind(int);
 float Actor_GetYaw(Actor *);

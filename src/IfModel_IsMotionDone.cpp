@@ -1,6 +1,5 @@
 #include "game/if_model.h"
 
-
 struct S2 { int flags; };
 extern "C" IfModel* g_IfModel;
 extern "C" int IfModel_IsMotionDone(void)

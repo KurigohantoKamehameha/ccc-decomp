@@ -1,8 +1,6 @@
 #include "game/actor.h"
 #include "game/rng.h"
 
-extern "C" int rand(void);
-
 extern "C" int Blink_ShouldRepeat(Actor *actor)
 {
     if (!actor->hiAgain) {

@@ -1,10 +1,13 @@
-#include "game/actor.h"
+#include "game/battle_unit.h"
 
 extern char s_chr_s_cam_bnk[1];
-int Chara_GetSlot(int); int sprintf(char *, const char *, ...); int CamBank_Load(char *);
-void Chara_LoadCamBank(struct Actor *actor)
+char *Chara_GetSlot(int);
+int sprintf(char *, const char *, ...);
+int CamBank_Load(char *);
+
+void Chara_LoadCamBank(BattleUnit *unit)
 {
-    char buf[256];
-    sprintf(buf, s_chr_s_cam_bnk, Chara_GetSlot(actor->group));
-    actor->slots[1].w[0xFB] = CamBank_Load(buf);
+    char path[256];
+    sprintf(path, s_chr_s_cam_bnk, Chara_GetSlot(unit->kind));
+    unit->camBank = CamBank_Load(path);
 }

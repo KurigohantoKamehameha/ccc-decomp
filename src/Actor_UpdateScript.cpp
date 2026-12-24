@@ -1,23 +1,18 @@
 #include "game/script.h"
 #include "game/actor.h"
-extern "C" {
 
-void ScriptContext_SetActor(void *);
-int Actor_ChooseAction(void *);
-int Actor_ApplyAction(void *, int);
+extern "C" {
+void ScriptContext_SetActor(Actor *);
+int Actor_ChooseAction(Actor *);
+int Actor_ApplyAction(Actor *);
+
 void Actor_UpdateScript(Actor *actor)
 {
-  int temp_v0;
-  int new_var;
-  ScriptContext_SetActor(actor);
-  new_var = Actor_ChooseAction(actor);
-  temp_v0 = new_var;
-  if (temp_v0 != (new_var = -1))
-  {
-    actor->action = temp_v0;
-  }
-  Actor_ApplyAction(actor, new_var);
-  Script_Update((Script *)((int)((void *) ((char *)&actor->script))), 1);
+    ScriptContext_SetActor(actor);
+    int action = Actor_ChooseAction(actor);
+    if (action != -1)
+        actor->action = action;
+    Actor_ApplyAction(actor);
+    Script_Update(&actor->script, 1);
 }
-
 }

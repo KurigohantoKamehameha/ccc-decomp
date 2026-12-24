@@ -4,8 +4,6 @@ struct BattleUnitView : BattleUnit {
     bool Down() const { return (condFlags & 0x80) != 0; }
 };
 
-struct Ls { BattleUnit *u[4]; BattleUnit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
-
 extern "C" { int BattleState_IsSameLoop(int, int); void BattleUnit_StartAction(BattleUnitView *, int); void BattleUnit_UpdateScript(BattleUnitView *);
 void List_ClearNoFail_0899EFF8(int *); void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0B8(int *); void List_ClearNoFail_0899F178(int *); void List_ClearNoFail_0899F298(int *); void List_ClearNoFail_0899F2F8(int *); void List_ClearNoFail_0899F358(int *); void List_ClearNoFail_0899F3B8(int *); void List_ClearNoFail_0899F5F8(int *); void List_ClearNoFail_0899F658(int *); void List_ClearNoFail_0899F6B8(int *); void List_ClearNoFail_0899F7D8(int *); void List_ClearNoFail_0899F598(int *); void List_ClearNoFail_0899F238(int *); void List_ClearNoFail_0899F898(int *); void List_ClearNoFail_0899F8F8(int *); void List_ClearNoFail_0899F958(int *); void List_ClearNoFail_0899F9B8(int *); void List_ClearNoFail_0899FA18(int *); }
 extern "C" int Battle_SetUnitAction(Battle *battle, int i, int kind, bool effect, bool now, bool mark)

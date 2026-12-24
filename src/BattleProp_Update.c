@@ -5,10 +5,6 @@ typedef struct {
     char pad[0x490];
     int count;
 } Info;
-typedef struct {
-    int f0, f4, count;
-} List;
-
 extern void Model_Update(void *), BattleProp_ResetMotion(BattleProp *), BattleProp_PlayNextMotion(BattleProp *, int, void *);
 extern int Model_IsMotionDone(void *);
 void BattleProp_Update(BattleProp *prop)
