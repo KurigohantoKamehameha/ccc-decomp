@@ -10,21 +10,21 @@ extern "C" void BattleHud_UpdateDamage(BattleHud *s)
 {
     P2 pos;
     for (int i = 0; i < 2; i++) {
-        if (s->f74C[i].on) {
-            pos = BattleHud_GetMarkerPos(s, &s->f74C[i]);
-            SetPos(&s->lC0[i], pos);
-            if (Layout_IsMotionStop(&s->lC0[i]))
-                s->f74C[i].on = 0;
-            Layout_Update(&s->lC0[i]);
+        if (s->damageMarkers[i].on) {
+            pos = BattleHud_GetMarkerPos(s, &s->damageMarkers[i]);
+            SetPos(&s->damageLayouts[i], pos);
+            if (Layout_IsMotionStop(&s->damageLayouts[i]))
+                s->damageMarkers[i].on = 0;
+            Layout_Update(&s->damageLayouts[i]);
         }
         switch (i) {
         case 0:
             P2 a(135.0f, 256.0f);
-            *(P2 *)&s->f4E0[i] = a;
+            *(P2 *)&s->damageSurfaces[i] = a;
             break;
         case 1:
             P2 b(290.0f, 256.0f);
-            *(P2 *)&s->f4E0[i] = b;
+            *(P2 *)&s->damageSurfaces[i] = b;
             break;
         }
     }

@@ -5,11 +5,11 @@
 struct __attribute__((aligned(16))) A3 { float x, y, z; A3() {} A3(float a, float b, float c) { x = a; y = b; z = c; } void Set(float a, float b, float c) { x = a; y = b; z = c; } };
 extern "C" int CamBank_Find(int, int);
 struct BattleUnitView : BattleUnit {
-    int Model() const { return f12EC; }
-    int Mot(int k) { return CamBank_Find(f12EC, k); }
+    int Model() const { return camBank; }
+    int Mot(int k) { return CamBank_Find(camBank, k); }
 };
 struct BattleView : Battle {
-    void Mark(int a, int b, int c) { f364 = a; f368 = b; f36C = c; }
+    void Mark(int a, int b, int c) { nextShotDelay = a; nextShotId = b; nextShotUnit = c; }
     int Kind(int i) { int *p = actions; return p[i]; }
 };
 struct Camera;
@@ -45,7 +45,7 @@ extern "C" int BattleUnit_StartShot(BattleUnitView *u, int id, int pri, int c, i
                 A3 dir;
                 A3 v(0.0f, 0.0f, 1.0f);
                 Camera *cam = g_Camera;
-                int n = CamBank_Find(u->f12EC, id);
+                int n = CamBank_Find(u->camBank, id);
                 BattleUnit_GetForward(u, &dir);
                 cam->Set(n, false, *(Vec3W *)&u->position, Vec3_YawDiff(&v, &dir));
                 if (u->side >= 2)
@@ -56,15 +56,15 @@ extern "C" int BattleUnit_StartShot(BattleUnitView *u, int id, int pri, int c, i
                     if (id != -1) {
                         BattleCameraShot rec = q->camera->shots[id];
                         if (rec.f28 > 0) {
-                            q->f34C = rec.f28;
-                            q->f348 |= 1;
+                            q->freezeFrames = rec.f28;
+                            q->timeFlags |= 1;
                             int t = rec.f2C;
                             int sd = u->side;
-                            q->f364 = t;
-                            q->f368 = id;
-                            q->f36C = sd;
+                            q->nextShotDelay = t;
+                            q->nextShotId = id;
+                            q->nextShotUnit = sd;
                         } else {
-                            q->f370 = u;
+                            q->shotUnit = u;
                             if (id >= 0) {
                                 GameCamera_SetMode(g_Camera, 7, 0);
                                 GameCamera_StartShot(g_Camera, id);

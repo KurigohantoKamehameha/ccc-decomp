@@ -28,7 +28,7 @@ void Battle_Init(Battle *b, Arg *arg)
         b->units[i] = 0;
         b->f3FC[i] = 0;
     }
-    b->f50 = -1;
+    b->battleId = -1;
     b->flags = 0;
     for (int i = 0; i < 4; i++) {
         b->slotIds[i] = -1;
@@ -40,19 +40,19 @@ void Battle_Init(Battle *b, Arg *arg)
         b->f78[i] = 0;
     }
     b->fB8 = 0x82;
-    b->fBC = 0;
-    *(Arg *)&b->f50 = *arg;
+    b->turnLimit = 0;
+    *(Arg *)&b->battleId = *arg;
     b->fC0 = 0;
     b->fC4 = 0;
     b->fC8 = 0;
     Battle_ResetCmds(b);
     Battle_SetChain(b, 0);
     for (int i = 0; i < 2; i++) {
-        b->f3D4[i] = 0;
-        b->f3D8[i] = 0;
+        b->revived[i] = 0;
+        b->reviveHpPercent[i] = 0;
         for (int j = 0; j < 6; j++) {
             b->side[i].f18[j] = 0;
-            b->side[i].fC7[j] = 0;
+            b->side[i].prevSkillUsed[j] = 0;
         }
     }
     b->fC8 |= 1;

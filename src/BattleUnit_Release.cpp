@@ -40,9 +40,9 @@ extern "C" void BattleUnit_Release(BattleUnit *s)
         s->script = 0;
     }
     BattleUnit_DeleteProp(s);
-    if (s->f10) {
-        BattleProp_Dtor(s->f10, 3);
-        s->f10 = 0;
+    if (s->prop) {
+        BattleProp_Dtor(s->prop, 3);
+        s->prop = 0;
     }
     Chara_ReleaseMotion(s->actor);
     if (s->actor->f1B94) {

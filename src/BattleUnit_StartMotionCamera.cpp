@@ -17,7 +17,7 @@ extern "C" void BattleUnit_GetForward(BattleUnit *, Vec3W *), GameCamera_SetMode
 extern "C" float Vec3_YawDiff(Vec3W *, Vec3W *);
 extern "C" void BattleUnit_StartMotionCamera(BattleUnit *u)
 {
-    int target = CamBank_Find(((void *)u->f12EC));
+    int target = CamBank_Find(((void *)u->camBank));
     if (target) {
         Vec3W from, to;
         float zero = 0, one = 1;

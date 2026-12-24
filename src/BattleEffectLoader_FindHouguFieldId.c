@@ -10,7 +10,7 @@ short BattleEffectLoader_FindHouguFieldId(int unused, int slot)
     int i;
     if (b) {
         int *p;
-        s = ((Slots *)&b->f50);
+        s = ((Slots *)&b->battleId);
         i = 0;
         p = s->id;
         for (; i < 4; i++, p++) {

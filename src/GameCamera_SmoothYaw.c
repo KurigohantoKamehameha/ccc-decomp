@@ -7,7 +7,7 @@ extern float Angle_AbsDiffRad(float, float);
 void GameCamera_SmoothYaw(GameCamera *motion)
 {
     if (Event_IsActive() || !(g_GameState.flags & 0x10)) return;
-    switch (motion->f320) {
+    switch (motion->mode) {
     case 3:
     case 5:
     case 6:
@@ -15,18 +15,18 @@ void GameCamera_SmoothYaw(GameCamera *motion)
     case 15: {
         float target = Camera_GetYaw(((char *)&motion->camera));
         if (motion->flags & 0x40) {
-            motion->f3B0 = motion->f3B4 = Camera_GetYaw(((char *)&motion->camera));
+            motion->smoothYaw = motion->smoothYawGoal = Camera_GetYaw(((char *)&motion->camera));
             motion->flags &= ~0x40u;
         }
-        if (motion->f3B8 < 30) {
-            float current = motion->f3B0;
+        if (motion->smoothFrame < 30) {
+            float current = motion->smoothYaw;
             float delta = Angle_AbsDiffRad(target, current);
-            motion->f3B0 = motion->f3B4 = current + delta * 0.05f;
-            if (++motion->f3B8 == 30) {
-                motion->f3B0 = motion->f3B4 = target;
+            motion->smoothYaw = motion->smoothYawGoal = current + delta * 0.05f;
+            if (++motion->smoothFrame == 30) {
+                motion->smoothYaw = motion->smoothYawGoal = target;
             }
         } else {
-            motion->f3B0 = motion->f3B4 = target;
+            motion->smoothYaw = motion->smoothYawGoal = target;
         }
         break;
     }

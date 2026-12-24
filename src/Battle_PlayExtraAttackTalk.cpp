@@ -28,7 +28,7 @@ void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *
                 if (z_t.type[1] == 1) {
                     if (act == 2 && er.next() % 2 == 0)
                         sel = 0;
-                    else if (other->f8) {
+                    else if (other->master) {
                         if (BattleUnit_IsServant(other))
                             sel = er.next() % 2 + 1;
                         else {
@@ -36,7 +36,7 @@ void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *
                         }
                     } else if (BattleUnit_IsServant(other))
                         sel = 2;
-                } else if (z_t.kind[1] == 0x65 && other->f8) {
+                } else if (z_t.kind[1] == 0x65 && other->master) {
                     int x = 0;
                     if (act != 2 || er.next() % 2)
                         x = 1;
@@ -49,27 +49,27 @@ void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *
                 } else if (sel == 1 || sel == 2) {
                     tgt = other;
                     if (sel == 1)
-                        tgt = other->f8;
+                        tgt = other->master;
                     msg = act == 1 ? 11 : 12;
                 }
             } else if (who == 1) {
                 int sel;
                 if (z_t.type[1] == 1) {
-                    if (self->f8) {
+                    if (self->master) {
                         sel = (BattleUnit_IsServant(self)) ? er.next() % 2 : 0;
                     } else {
                         sel = 0;
                     }
                 } else {
                     sel = 0;
-                    if (z_t.kind[1] == 0x65 && other->f8)
+                    if (z_t.kind[1] == 0x65 && other->master)
                         sel = 1;
                 }
                 if (sel == 0) {
                     tgt = other;
                     msg = act == 1 ? 11 : 12;
                 } else if (sel == 1) {
-                    tgt = self->f8;
+                    tgt = self->master;
                     msg = act == 1 ? 0x17 : 0x18;
                 }
             }

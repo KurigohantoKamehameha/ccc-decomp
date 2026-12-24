@@ -9,8 +9,8 @@ struct Link { char p[0x10]; Tint tint; };
 
 extern "C" void BattleUnit_ApplyFieldTint(BattleUnit *s)
 {
-    if (s->actor && s->f1380) {
-        Tint *t = &((Link *)s->f1380)->tint;
+    if (s->actor && s->fieldLink) {
+        Tint *t = &((Link *)s->fieldLink)->tint;
         if (t) { int c = t->color; ((Model *)((char *)&s->actor->resource))->Bl(c); }
     }
 }

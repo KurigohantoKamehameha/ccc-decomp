@@ -16,7 +16,7 @@ s32 Battle_UpdateCmdSelect(void *);
 s32 Battle_UpdateCmdInput(Battle *arg0) {
     s32 var_s1;
 
-    arg0->fDC = 4;
+    arg0->phase = 4;
     var_s1 = 0;
     if (BattleHud_IsCmdPanelReady(arg0->hud) != 0) {
         var_s1 = Battle_UpdateCmdSelect(arg0);

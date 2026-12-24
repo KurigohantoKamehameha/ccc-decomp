@@ -14,15 +14,15 @@ int Battle_TakeNextShot(Battle *);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" void GameCamera_SetMode(GameCamera *s, int mode, bool force)
 {
-    s->f3B8 = 0;
-    if (mode == s->f320 && !force)
+    s->smoothFrame = 0;
+    if (mode == s->mode && !force)
         return;
-    s->f324 = s->f320;
-    s->f320 = mode;
+    s->prevMode = s->mode;
+    s->mode = mode;
     s->f3D8 = 0;
     s->flags |= 0x100;
     s->flags &= ~0x200;
-    if (!s->f524)
+    if (!s->shakeForever)
         GameCamera_HaltShake(s);
     else
     {
@@ -31,20 +31,20 @@ extern "C" void GameCamera_SetMode(GameCamera *s, int mode, bool force)
         t.x = s->eye.x;
         t.y = s->eye.y;
         t.z = s->eye.z;
-        s->f4E0 = t;
+        s->shakeEye = t;
         pt->x = s->target.x;
         pt->y = s->target.y;
         t.z = s->target.z;
-        s->f4F0 = t;
+        s->shakeTarget = t;
     }
     s->camAnim = 0;
     s->flags |= 0x20;
-    switch (s->f320)
+    switch (s->mode)
     {
     case 0:
         break;
     case 13:
-        s->f3D0 = 0;
+        s->pathId = 0;
     case 1:
         {
             Actor *a = Actor_FindByKind(s->actorKind);
@@ -58,10 +58,10 @@ extern "C" void GameCamera_SetMode(GameCamera *s, int mode, bool force)
         break;
     case 6:
     case 9:
-        s->f3D0 = 0;
+        s->pathId = 0;
         break;
     case 2:
-        if (s->f324 != 7)
+        if (s->prevMode != 7)
         {
             GameCamera_SetBattleMode(s, 0);
         }
@@ -71,15 +71,15 @@ extern "C" void GameCamera_SetMode(GameCamera *s, int mode, bool force)
     case 7:
     case 11:
     case 14:
-        s->f410 = 0;
-        if (s->f320 == 11)
+        s->shotFrame = 0;
+        if (s->mode == 11)
         {
             int r = -1;
             Battle *b = Battle_Get();
             if (b)
                 r = Battle_TakeNextShot(b);
             if (r != -1)
-                s->f444 = r;
+                s->lastRandomShot = r;
             else
             {
                 Rng g;
@@ -87,9 +87,9 @@ extern "C" void GameCamera_SetMode(GameCamera *s, int mode, bool force)
                 do
                 {
                     v = g.next() % 3;
-                    if (v != s->f444)
+                    if (v != s->lastRandomShot)
                     {
-                        s->f444 = v;
+                        s->lastRandomShot = v;
                         break;
                     }
                 }

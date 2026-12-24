@@ -20,7 +20,7 @@ void BattleHud_DrawRecovery(BattleHud *arg0) {
 
     var_s2 = 0;
     var_s1 = arg0;
-    var_s0 = ((void *)((char *)arg0->l240));
+    var_s0 = ((void *)((char *)arg0->recoveryLayouts));
     do {
         if (M2C_FIELD(var_s1, u8 *, 0x78C) != 0) {
             Layout_Draw(var_s0);

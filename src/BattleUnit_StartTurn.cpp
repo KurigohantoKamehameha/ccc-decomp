@@ -24,8 +24,8 @@ void BattleUnit_StartTurn(BattleUnit *unit, int target, unsigned char track, int
     point.y = 0.0f;
     point.z = 0.0f;
     if (!BattleUnit_GetTurnTargetPos(unit, target, &point)) return;
-    unit->fC8 = target;
-    unit->fCC = track ? 3 : 2;
+    unit->turnTarget = target;
+    unit->turnMode = track ? 3 : 2;
     unit->moveTime = 0;
     unit->moveLength = frames;
     BattleUnit_GetForward(unit, &facing);
@@ -37,6 +37,6 @@ void BattleUnit_StartTurn(BattleUnit *unit, int target, unsigned char track, int
     Vfpu_Vec3Normalize(&second, &desired);
     Copy(normalized, second);
     desired = normalized;
-    unit->fE0 = Vec3_YawDiff(&desired, start) / frames;
+    unit->turnStep = Vec3_YawDiff(&desired, start) / frames;
 }
 }

@@ -30,13 +30,13 @@ extern "C" void BattleUnit_ApplySupport(BattleUnit *a, BattleUnit *t, R r, Bb b)
             if (bt)
                 BattleHud_ShowDamage(bt->hud, side, -1, 0xC, 0, 0, 0x4000);
         }
-        if (t->f1254)
+        if (t->hitFlags)
             b.f20 = 1;
         if (r.f14)
         {
             int zkd = b.f24;
-            if (BattleUnit_TryAddEffect(t, zkd, b.f28, b.f2C, b.f30, b.f34, b.f38, a->side, kv2801) && zkd == 9 && BattleUnit_IsServant(a->fC))
-                BattleUnit_PlayVoice(a->fC, 0x16, 0);
+            if (BattleUnit_TryAddEffect(t, zkd, b.f28, b.f2C, b.f30, b.f34, b.f38, a->side, kv2801) && zkd == 9 && BattleUnit_IsServant(a->servant))
+                BattleUnit_PlayVoice(a->servant, 0x16, 0);
             if (aid == 0xB)
             {
                 int side = 0;
@@ -44,7 +44,7 @@ extern "C" void BattleUnit_ApplySupport(BattleUnit *a, BattleUnit *t, R r, Bb b)
                     side = 1;
                 Battle *bt = Battle_Get();
                 if (bt)
-                    BattleHud_ShowDamage(bt->hud, side, -1, 0xC, 0, 0, a->f1254);
+                    BattleHud_ShowDamage(bt->hud, side, -1, 0xC, 0, 0, a->hitFlags);
             }
         }
         if (!ok)
@@ -54,11 +54,11 @@ extern "C" void BattleUnit_ApplySupport(BattleUnit *a, BattleUnit *t, R r, Bb b)
                 b.f14 = 0;
         if (aid == 0x22)
         {
-            a->f1250 += b.f18;
-            a->f1254 |= 0x20000;
+            a->damageTotal += b.f18;
+            a->hitFlags |= 0x20000;
         }
         else
-            a->f1250 += b.f14;
+            a->damageTotal += b.f14;
         if (!((Bv *)&b)->v[0x20])
             AddC(a->turnDamage, b.f14);
         if (((Bv *)&b)->v[0x20])
@@ -66,10 +66,10 @@ extern "C" void BattleUnit_ApplySupport(BattleUnit *a, BattleUnit *t, R r, Bb b)
             int d = Pos(b.f14), e = Pos(b.f18);
             Battle *bt = Battle_Get();
             if (bt)
-                BattleHud_ShowRecovery(bt->hud, t->side, d, e, 0xC, 0, 0, t->f1254);
+                BattleHud_ShowRecovery(bt->hud, t->side, d, e, 0xC, 0, 0, t->hitFlags);
             t->f124C = 0;
-            t->f1250 = 0;
-            t->f1254 = 0;
+            t->damageTotal = 0;
+            t->hitFlags = 0;
             if (d > 0)
                 BattleUnit_RefreshIdle(t);
         }
@@ -83,7 +83,7 @@ extern "C" void BattleUnit_ApplySupport(BattleUnit *a, BattleUnit *t, R r, Bb b)
                     BattleHud_ShowRecovery(bt->hud, t->side, -1, v, 0xC, 0, 0, 0);
                 r.f18 = 8;
                 BattleUnit_PlayHitEffect(t);
-                a->f1254 |= 1;
+                a->hitFlags |= 1;
             }
         int k = a->side;
         if ((k == 2 && t->side == 0) || (k == 3 && t->side == 1))

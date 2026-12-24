@@ -3,7 +3,7 @@
 #include "game/actor.h"
 
 struct BattleUnitView : BattleUnit {
-    BattleUnitView *Sub() const { return (BattleUnitView *)f8; }
+    BattleUnitView *Sub() const { return (BattleUnitView *)master; }
 };
 struct W4 { int v; };
 struct Bt { char pad0[0xA8]; W4 fA8; char padAC[0x4]; };
@@ -36,14 +36,14 @@ extern "C" void Battle_PlayTurnVoice(Battle *s)
     }
     unsigned char pl = Is5(ids[0]);
     unsigned char bd = Story_IsEarly();
-    bool has = l.u[1]->f8 != 0;
+    bool has = l.u[1]->master != 0;
     int half = 0;
     Rn g;
     if (!pl)
         return;
     if (!s->turn) {
         Battle_PlayVoice(s, 0, 0);
-        if (s->f404 != -1)
+        if (s->startVoice != -1)
             return;
     }
     if (x[1] == 0x6E && !s->turn)
@@ -70,15 +70,15 @@ extern "C" void Battle_PlayTurnVoice(Battle *s)
     } else if (Battle_HadHouguCmd(1)) {
         who = (BattleUnitView *)l.u[1];
         v = 0x1F;
-        s->f328 |= 0x10;
-    } else if (Battle_IsHouguForeseen() && !(s->f328 & 4)) {
+        s->voiceFlags |= 0x10;
+    } else if (Battle_IsHouguForeseen() && !(s->voiceFlags & 4)) {
         who = (BattleUnitView *)l.u[0];
         v = 0x10;
-        s->f328 |= 4;
-    } else if (Battle_CanUnitUseHougu(0) && !(s->f328 & 8)) {
+        s->voiceFlags |= 4;
+    } else if (Battle_CanUnitUseHougu(0) && !(s->voiceFlags & 8)) {
         who = (BattleUnitView *)l.u[0];
         v = 0x11;
-        s->f328 |= 8;
+        s->voiceFlags |= 8;
     } else if (!s->turn) {
         if (g.Next() % 3 != 0) {
             BattleUnitView *u = (BattleUnitView *)l.u[0];
@@ -314,12 +314,12 @@ extern "C" void Battle_PlayTurnVoice(Battle *s)
     } else if (kd[1] == 1 && !func_08821E40(ids[1])) {
         int w = -1;
         if (8 & s->flags) {
-            if (low[1] && !(s->f328 & 1)) {
+            if (low[1] && !(s->voiceFlags & 1)) {
                 w = 0;
-                s->f328 |= 1;
-            } else if (!low[1] && !(s->f328 & 2)) {
+                s->voiceFlags |= 1;
+            } else if (!low[1] && !(s->voiceFlags & 2)) {
                 w = 1;
-                s->f328 |= 2;
+                s->voiceFlags |= 2;
                 arg = 0;
             }
         }
@@ -338,7 +338,7 @@ extern "C" void Battle_PlayTurnVoice(Battle *s)
                 if ((g.Next() % 2) == 0)
                     who = (BattleUnitView *)l.u[1];
                 else
-                    who = (BattleUnitView *)l.u[1]->f8;
+                    who = (BattleUnitView *)l.u[1]->master;
             } else
                 who = (BattleUnitView *)l.u[1];
         }
@@ -353,7 +353,7 @@ extern "C" void Battle_PlayTurnVoice(Battle *s)
                 if (low[1])
                     t = 0xE;
                 BattleUnitView *h = (BattleUnitView *)l.u[1];
-                who = (BattleUnitView *)h->f8;
+                who = (BattleUnitView *)h->master;
                 v = t;
             }
         }

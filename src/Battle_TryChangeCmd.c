@@ -11,9 +11,9 @@ int Battle_TryChangeCmd(Battle *owner, int action, int *values, int index)
     changed = 0;
     if (Battle_RollFoeCmd(owner, action, &value)) {
         BattleHud *hud = owner->hud;
-        hud->f8C0[index].on = 1;
+        hud->supportMarks[index].on = 1;
         changed = 1;
-        hud->f8C0[index].time = 0;
+        hud->supportMarks[index].time = 0;
     }
     values[slot] = value;
     return changed;

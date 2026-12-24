@@ -15,14 +15,14 @@ void BattleHud_LoadResult(BattleHud *s)
 {
     TexBank_Load(s_battle_interface_result_00_txb, 0x1F5, 0);
     LayoutRes_Load(s_battle_interface_result_all_00_dat, 0x7D4, 1);
-    Layout_Setup(&s->l180, 0x7D4, 0x7D0, 0x1F5, 1, 1);
+    Layout_Setup(&s->resultLayout, 0x7D4, 0x7D0, 0x1F5, 1, 1);
     int i;
-    for (i = 0; i < 36; i++) g_ResultParts[i] = Layout_FindPartIndex(&s->l180, g_ResultPartNames[i]);
-    Layout_ShowPartNamed(&s->l180, g_ResultPartNames[18], 0);
-    Layout_SetPart(&s->l180, 0, 0x134000B);
-    Layout_SetPart(&s->l180, 0x3C, 0x1340042);
-    Layout_SetPart(&s->l180, 0x3D, 0x1340042);
-    Layout_ShowPart(&s->l180, 0x39, 0);
-    Layout_PlayMotion(&s->l180, 0xE, 1, 0);
-    Layout_Update(&s->l180);
+    for (i = 0; i < 36; i++) g_ResultParts[i] = Layout_FindPartIndex(&s->resultLayout, g_ResultPartNames[i]);
+    Layout_ShowPartNamed(&s->resultLayout, g_ResultPartNames[18], 0);
+    Layout_SetPart(&s->resultLayout, 0, 0x134000B);
+    Layout_SetPart(&s->resultLayout, 0x3C, 0x1340042);
+    Layout_SetPart(&s->resultLayout, 0x3D, 0x1340042);
+    Layout_ShowPart(&s->resultLayout, 0x39, 0);
+    Layout_PlayMotion(&s->resultLayout, 0xE, 1, 0);
+    Layout_Update(&s->resultLayout);
 }

@@ -8,7 +8,7 @@ int BattleUnit_Show(BattleUnit *state, unsigned char value, int group, int kind)
     int ready = BattleUnit_CheckCond(state, kind);
     if (ready) {
         if (group == 0) {
-            state->f11E4 = value;
+            state->visible = value;
         } else {
             BattleUnit *entries[4];
             int i = 0;
@@ -23,7 +23,7 @@ int BattleUnit_Show(BattleUnit *state, unsigned char value, int group, int kind)
                 BattleUnit *entry = *cursor;
                 if (entry) {
                     if (entry == state) {
-                        state->f11E4 = value;
+                        state->visible = value;
                     } else {
                         BattleUnit_Show(entry, value, 0, 0);
                     }

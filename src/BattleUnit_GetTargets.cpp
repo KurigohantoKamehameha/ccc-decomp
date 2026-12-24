@@ -9,8 +9,8 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
 {
     switch (kind) {
     case 0: *out = unit; break;
-    case 1: { BattleUnit *u = unit->f4; if (u) *out = u; break; }
-    case 2: { if (unit->f8) *out = unit->f8; else { BattleUnit *u = unit->fC; if (u) *out = u; } break; }
+    case 1: { BattleUnit *u = unit->foe; if (u) *out = u; break; }
+    case 2: { if (unit->master) *out = unit->master; else { BattleUnit *u = unit->servant; if (u) *out = u; } break; }
     case 3: { Battle *b = Battle_Get(); if (b) { int i = 0; int n = 0; BattleUnit **p = out; out = b->units; for (; i < 4; i++, out++) { BattleUnit *u = V(out, i); if (u && i != unit->side) { p[n] = u; n++; } } } break; }
     case 4: { Battle *b = Battle_Get(); if (b) { int i = 0; int n = 0; BattleUnit **p = out; out = b->units; for (; i < 4; i++, out++) { BattleUnit *u = V(out, i); if (u && u->f20 == 2) { p[n] = u; n++; } } } break; }
     case 5: { Battle *b = Battle_Get(); if (b) { for (int i = 0; i < 4; i++) { BattleUnit *u = At(b->units, i); if (u && (u->f20 == 1 || u->f20 == 3)) { *out = u; out++; } } } break; }

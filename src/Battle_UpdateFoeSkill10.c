@@ -10,12 +10,12 @@ int Battle_UpdateFoeSkill10(Battle *b)
     void **units = b->units;
     if (BattleUnit_IsActionDone(units[1]) && !Battle_CheckDown(b, 0)) {
         BattleHud_SetHelpText(b->hud, 0, 0);
-        b->f32C &= ~0x40u;
+        b->stateFlags &= ~0x40u;
         if (Battle_HasRevive(b)) {
-            b->f32C |= 0x20;
+            b->stateFlags |= 0x20;
             Battle_StartRevive(b);
         } else if (Battle_IsHouguFieldOver(b)) {
-            b->f32C |= 0x10;
+            b->stateFlags |= 0x10;
             Battle_StartHouguFieldEnd(b);
         } else {
             result = Battle_NextAction(b);

@@ -17,10 +17,10 @@ inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; re
 extern "C" void Battle_StartRevive(Battle *b)
 {
     BattleUnit **units = b->units;
-    if (b->f3D4[0] && b->f3D4[1]) {
+    if (b->revived[0] && b->revived[1]) {
         for (int i = 0; i < 2; i++) {
             BattleUnit *u = At(units, i);
-            int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * b->f3D8[i]) / 100.0f);
+            int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * b->reviveHpPercent[i]) / 100.0f);
             BattleHud_ShowRecovery(((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
             Chara_SetHp(((int)u->actor), dmg);
             Hit hit;
@@ -30,7 +30,7 @@ extern "C" void Battle_StartRevive(Battle *b)
         }
     } else {
         for (int i = 0; i < 2; i++)
-            if (b->f3D4[i])
+            if (b->revived[i])
                 BattleUnit_StartAction(At(units, i), 6);
     }
 }

@@ -8,7 +8,7 @@ int Battle_UpdateDownPhase(Battle *battle)
     int result = 0;
     int mode = 6;
     unsigned int flags = battle->fF0;
-    battle->fDC = mode;
+    battle->phase = mode;
 
     if (flags & 1) {
         int total = 0;

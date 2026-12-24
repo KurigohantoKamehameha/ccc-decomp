@@ -11,18 +11,18 @@ struct Bg { char pad0[0x104]; float f104[3]; };
 extern "C" { Actor *Chara_LoadModel(int, int, int, int, int, bool, int, int, int, int, int, bool, bool, bool, bool); void Chara_LoadAtk(Actor *); void Chara_LoadMotion(Actor *); int func_0882771C(Actor *); int CharaId_GetBase(int); int Chara_GetSlot(int); int sprintf(char *, const char *, ...);  void BattleUnit_StartAction(BattleUnit *, int);  int Chara_GetKind(Actor *); int CharaId_GetResourceIndex(int); void BattleUnit_SetTurnTarget(BattleUnit *, int, int); void BattleUnit_InitHp(BattleUnit *); void BattleUnit_InitMp(BattleUnit *); void BattleUnit_ResetWeapons(BattleUnit *, int); void List_ClearNoFail_0899FE98(List<BattleFilePtr> *); int File_Load(const char *, int, int, int, int, int); void EffectSystem_AddPack(int, int, int); void Chara_LoadCamBank(BattleUnit *); void Actor_SetPos(Actor *, float, float, float); Bg *BgField_Get(void); void BattleUnit_ClearAilment(BattleUnit *); void BattleUnit_LoadProp(BattleUnit *, float, const char *, const char *); void BattleProp_LoadUvAnim(int, const char *); void BattleProp_PlayMotion(int, int, int); void BattleUnit_CreateEffect(BattleUnit *, int, int, int, int, int); void Chara_SetDeathTextures(void *, int);
 extern const char s_battle_Script_chr_s_chrAct_dat[1], s_effect_battle_eb_s_efp[1], s_chr_kia_kia_skull_psp_Im[1], s_chr_kia_kia_skull_mob[1], s_chr_kia_kia_skull_Imta[1]; }
 inline void SetHd(BattleUnit *s, const Hd *p) { s->f11B0 = p->a; s->f11B4 = p->b; s->f11B8 = p->c; s->f11BC = p->d; s->f11C0 = p->e; s->f11C4 = p->f; s->f11C8 = p->g; s->f11CC = p->h; s->f11D0 = p->i; }
-inline void Mv(BattleUnit *s, int bit, int v) { int k = s->side; int o = s->f150; BattleUnit_ClearAilment(s); s->f150 = o; s->f140 |= bit; s->f144 = 3; s->f148 = -1; s->f14C = v; s->f154 = k; }
+inline void Mv(BattleUnit *s, int bit, int v) { int k = s->side; int o = s->ailmentStacks; BattleUnit_ClearAilment(s); s->ailmentStacks = o; s->ailmentFlags |= bit; s->ailmentKind = 3; s->ailmentTurns = -1; s->ailmentValue = v; s->ailmentSource = k; }
 inline const int &Rf(const int &x) { return x; }
 extern "C" void BattleUnit_Load(BattleUnit *s, int id, int a2, int a3, int a4, int a5, int a6)
 {
-    s->kind = id; s->f1C = a2;
+    s->kind = id; s->charaId = a2;
     int kd;
-        if (s->side == 0) kd = 0; else if (s->side == 1) kd = 2; else if (s->side == 2) kd = 1; else if (s->side == 3) kd = 3; else kd = 4; Actor *m = Chara_LoadModel(0, kd, Rf(s->kind), -1, Rf(s->f1C), 0, a3, a4, 0, a5, a6, 0, 0, 0, 0);
+        if (s->side == 0) kd = 0; else if (s->side == 1) kd = 2; else if (s->side == 2) kd = 1; else if (s->side == 3) kd = 3; else kd = 4; Actor *m = Chara_LoadModel(0, kd, Rf(s->kind), -1, Rf(s->charaId), 0, a3, a4, 0, a5, a6, 0, 0, 0, 0);
     if (m) {
         s->actor = m; Chara_LoadAtk(m); Chara_LoadMotion(s->actor);
         if (s->side < 2) s->f20 = s->kind < 0x2F ? 1 : 3; else if (s->side < 4) s->f20 = 2;
         s->f24 = func_0882771C(s->actor);
-        s->f11E4 = s->f20 != 2;
+        s->visible = s->f20 != 2;
         s->script = new Sc;
         char buf[0x100];
         sprintf(buf, s_battle_Script_chr_s_chrAct_dat, Chara_GetSlot(CharaId_GetBase(s->kind)));
@@ -40,7 +40,7 @@ extern "C" void BattleUnit_Load(BattleUnit *s, int id, int a2, int a3, int a4, i
         for (int i = 0; i < ((Script *)s->script)->subCount; i++) { ((Script *)s->script)->subs[i].owner = ((Script *)s->script); ((Script *)s->script)->subs[i].base = ((Script *)s->script)->base; }
         BattleUnit_StartAction(s, 0); Script_Update(((Script *)s->script), 1);
         if (Chara_GetKind(s->actor) == 1 || Chara_GetKind(s->actor) == 2) {
-            int x = CharaId_GetResourceIndex(s->f1C) + 6;
+            int x = CharaId_GetResourceIndex(s->charaId) + 6;
             int *q = ((int *)((Script *)s->script)->base); q = (int *)((char *)q + q[x]);
             if (q) {
                 const int *p = q; q += 9; SetHd(s, (Hd *)p);
@@ -75,7 +75,7 @@ Battle *bt = Battle_Get();
                 else if (bt->flags & 0x100000) { if (s->side == 0 || s->side == 1) Mv(s, 0x10, z); }
             }
         }
-        if (s->kind == 0x28) { s->f1248 = 1; BattleUnit_LoadProp(s, 0.1f, s_chr_kia_kia_skull_psp_Im, s_chr_kia_kia_skull_mob); BattleProp_LoadUvAnim(s->f10, s_chr_kia_kia_skull_Imta); BattleProp_PlayMotion(s->f10, 0, 1); BattleUnit_CreateEffect(s, 0x335200F, 999, -1, 4, 0x100); }
+        if (s->kind == 0x28) { s->propVisible = 1; BattleUnit_LoadProp(s, 0.1f, s_chr_kia_kia_skull_psp_Im, s_chr_kia_kia_skull_mob); BattleProp_LoadUvAnim(s->prop, s_chr_kia_kia_skull_Imta); BattleProp_PlayMotion(s->prop, 0, 1); BattleUnit_CreateEffect(s, 0x335200F, 999, -1, 4, 0x100); }
         if (a6 == 2 && s->kind == 0x18) Chara_SetDeathTextures(m->textures, 1);
     }
 }

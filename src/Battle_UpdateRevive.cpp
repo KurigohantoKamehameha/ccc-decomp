@@ -27,7 +27,7 @@ int Battle_UpdateRevive(Battle *b)
 {
     int res = 0;
     int n = 0;
-    if (b->f3D4[0] && b->f3D4[1]) {
+    if (b->revived[0] && b->revived[1]) {
         if (!Sound_IsStreamPlaying(g_Sound, 1))
             n = 4;
     } else {
@@ -35,10 +35,10 @@ int Battle_UpdateRevive(Battle *b)
             bool has = At(b->units, i) != 0;
             if (has) {
                 BattleUnit *u = At(b->units, i);
-                if (u->state == 6 && b->f3D4[i]) {
+                if (u->state == 6 && b->revived[i]) {
                     if (BattleUnit_IsActionDone(u)) {
                         BattleUnit_StartAction(u, 7);
-                        int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * b->f3D8[i]) / 100.0f);
+                        int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * b->reviveHpPercent[i]) / 100.0f);
                         BattleHud_ShowRecovery(((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
                         Chara_SetHp(((int)u->actor), dmg);
                         Hit hit;
@@ -56,23 +56,23 @@ int Battle_UpdateRevive(Battle *b)
         }
     }
     if (n >= 4) {
-        b->f32C &= ~0x20;
-        b->f3D4[1] = 0;
-        b->f3D4[0] = 0;
+        b->stateFlags &= ~0x20;
+        b->revived[1] = 0;
+        b->revived[0] = 0;
         if (Battle_HasSupportAction(b)) {
-            b->f32C |= 8;
+            b->stateFlags |= 8;
             Battle_StartSupportAction(b);
-        } else if (b->f378 != -1)
+        } else if (b->extraAttacker != -1)
             Battle_StartExtraAttack(b);
         else if (Battle_HasFoeSkill10(b)) {
-            b->f32C |= 0x40;
+            b->stateFlags |= 0x40;
             Battle_StartFoeSkill10(b);
         } else if (Battle_IsHouguFieldOver(b)) {
-            b->f32C |= 0x10;
+            b->stateFlags |= 0x10;
             Battle_StartHouguFieldEnd(b);
-        } else if (b->f32C & 0x100) {
-            b->f32C &= ~0x100;
-            b->f32C |= 1;
+        } else if (b->stateFlags & 0x100) {
+            b->stateFlags &= ~0x100;
+            b->stateFlags |= 1;
         } else
             res = Battle_NextAction(b);
     }

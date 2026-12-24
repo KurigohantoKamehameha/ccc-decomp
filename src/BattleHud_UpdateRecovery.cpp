@@ -14,29 +14,29 @@ void BattleHud_UpdateRecovery(BattleHud *s)
 {
     Vec2WA pos;
     for (int i = 0; i < 2; i++) {
-        if (!s->f78C[i].on)
+        if (!s->recoveryMarkers[i].on)
             continue;
         bool found = false;
         for (int j = 0; j < 2; j++)
-            if (s->f74C[j].on && s->f78C[i].unit == s->f74C[j].unit)
+            if (s->damageMarkers[j].on && s->recoveryMarkers[i].unit == s->damageMarkers[j].unit)
                 found = true;
         int off = 0;
         if (found)
             off = -20;
-        s->f78C[i].z = off;
-        pos = BattleHud_GetMarkerPos(s, &s->f78C[i]);
-        SetPos(&s->l240[i], pos);
-        if (Layout_IsMotionStop(&s->l240[i])) {
-            if (s->f78C[i].next == -1) {
-                s->f78C[i].on = 0;
+        s->recoveryMarkers[i].z = off;
+        pos = BattleHud_GetMarkerPos(s, &s->recoveryMarkers[i]);
+        SetPos(&s->recoveryLayouts[i], pos);
+        if (Layout_IsMotionStop(&s->recoveryLayouts[i])) {
+            if (s->recoveryMarkers[i].next == -1) {
+                s->recoveryMarkers[i].on = 0;
             } else {
-                s->f78C[i].next = Cl<int>(s->f78C[i].next, 0, 99999);
-                Layout_PlayMotion(&s->l240[i], 4, 1, 0);
-                BattleHud_SetNumber(&s->l240[i], s->f78C[i].next, 0x1090016);
-                s->f78C[i].next = -1;
+                s->recoveryMarkers[i].next = Cl<int>(s->recoveryMarkers[i].next, 0, 99999);
+                Layout_PlayMotion(&s->recoveryLayouts[i], 4, 1, 0);
+                BattleHud_SetNumber(&s->recoveryLayouts[i], s->recoveryMarkers[i].next, 0x1090016);
+                s->recoveryMarkers[i].next = -1;
             }
         }
-        Layout_Update(&s->l240[i]);
+        Layout_Update(&s->recoveryLayouts[i]);
     }
 }
 }

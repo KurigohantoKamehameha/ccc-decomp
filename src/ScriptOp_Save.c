@@ -86,7 +86,7 @@ int *ScriptOp_Save(Script *s)
             if (!(f & 0x40200) && (f & 0x100)) {
                 if (f & 0x40) ActorMgr_DisableLookAt(1);
                 Event_SetActive(0);
-                g_Camera->f3B8 = 0x1E;
+                g_Camera->smoothFrame = 0x1E;
                 g_Camera->flags |= 0x40;
                 IfModel_ReleaseAllPacks();
             }

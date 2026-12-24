@@ -35,7 +35,7 @@ extern "C" int Battle_Load(BattleView *s)
     for (int i = 0; i < 4; i++) {
         int has = s->units.At(i) != 0; if (has) {
             BattleUnit *u;
-            if (h2) { u = s->units.At(i); u->f1380 = h2->f74; }
+            if (h2) { u = s->units.At(i); u->fieldLink = h2->f74; }
             u = s->units.At(i); u->position = pos[i];
             BattleUnit_Update(s->units.At(i));
             if (i == 0 || i == 2) { u = s->units.At(i); u->fE4 = 1; BattleUnit_SetFoe(u, 1); }
@@ -54,7 +54,7 @@ extern "C" int Battle_Load(BattleView *s)
                 }
             }
             if (i == 1) {
-                if ((u = s->units.At(i), u->kind) == 0x27 || (u = s->units.At(i), u->kind) == 0x28) s->f374 = 1;
+                if ((u = s->units.At(i), u->kind) == 0x27 || (u = s->units.At(i), u->kind) == 0x28) s->forcedShot = 1;
                 if ((u = s->units.At(i), u->actor)->charaId == 0x55 || (u = s->units.At(i), u->actor)->charaId == 0x56) BattleUnit_TryAddEffect(s->units.At(i), 0x22, 0xFF, 0, 3, 0, 0, 0, 0);
             }
         }
@@ -68,7 +68,7 @@ extern "C" int Battle_Load(BattleView *s)
         if (s->units.At(0)->kind == 0x11) Flag_Set(0x1F, 1); else if (s->units.At(0)->kind == 0x12) Flag_Set(0x20, 1); else if (s->units.At(0)->kind == 0x13) Flag_Set(0x21, 1); else if (s->units.At(0)->kind == 0x14) Flag_Set(0x22, 1);
         BattleEffect_SetFieldSlot(3);
     }
-    s->f400 = Battle_GetVsType(s);
+    s->vsType = Battle_GetVsType(s);
     if (s->flags & 8) { for (int i = 0; i < 4; i++) { int has = s->units.At(i) != 0; if (has) { BattleUnit *u; u = s->units.At(i); Heal(u->actor); } } }
     else if (s->flags & 0x30000) { if (Flag_Get(0x14B8)) for (int i = 0; i < 4; i++) if (i != 0 && i != 2) { BattleUnit *u = s->units.At(i); if (u) { Actor *a = u->actor; if (a) Heal(a); } } }
     for (int i = 0; i < 4; i++) { int has = s->units.At(i) != 0; if (has) { BattleUnit_StartAction(s->units.At(i), 0); BattleUnit_UpdateScript(s->units.At(i)); } }

@@ -34,7 +34,7 @@ inline void Calc(GameCameraView *o, Vec3WA *eye, Vec3WA *at, const BattleCameraK
     GameCamera_GetUnitPoint(o, c.unit, c.part, at, 0.0f, 0.0f, 0.0f);
     at->y = MaxR(at->y, 0.0f);
     float dist = c.f10, pitch = c.f8, yaw = c.fC, roll = c.f14;
-    GameCamera_PlaceAround(o, eye, at, ((Vec3WA *)&o->f400), dist, pitch, yaw, roll);
+    GameCamera_PlaceAround(o, eye, at, ((Vec3WA *)&o->shotForward), dist, pitch, yaw, roll);
     if (c.f18 != 0.0f || c.f1C != 0.0f || c.f20 != 0.0f)
         GameCamera_GetUnitPoint(o, c.unit, c.part, at, c.f18, c.f1C, c.f20);
 }
@@ -59,7 +59,7 @@ extern "C" void GameCamera_UpdateBattleKey(GameCameraView *o)
     BattleUnit *a = ((UnitList *)((Battle *)b)->units)->Get(who);
     if (!a) return;
     BattleUnit_GetForward(a, &t);
-    (*(Vec3WA *)&o->f400) = t;
+    (*(Vec3WA *)&o->shotForward) = t;
     Calc(o, &eye, &at, p);
     Vec3WA *pw = &up;
     up.x = 0.0f;
@@ -71,12 +71,12 @@ extern "C" void GameCamera_UpdateBattleKey(GameCameraView *o)
     Sub(n2, eye, at);
     Vec3WA *pn2 = &n2;
     float len = Len(n2);
-    Vec3_RotateAxis(&rot, &dir, &up, p.f24 * o->f410 * 0.017453292f);
+    Vec3_RotateAxis(&rot, &dir, &up, p.f24 * o->shotFrame * 0.017453292f);
     Mul(n2, rot, len);
     Vec3WA *p3 = &n3;
     Add(n3, at, n2);
     eye = n3;
     o->eye = eye;
     o->target = at;
-    o->f410 += 1;
+    o->shotFrame += 1;
 }

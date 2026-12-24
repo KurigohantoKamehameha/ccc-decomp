@@ -17,7 +17,7 @@ s32 Battle_IsHouguFieldOver(Battle *arg0) {
 
     temp_v0 = BattleEffect_GetFieldSlot();
     var_a0 = 0;
-    if (((temp_v0 == 1) || (temp_v0 == 2)) && (arg0->f4C <= 0)) {
+    if (((temp_v0 == 1) || (temp_v0 == 2)) && (arg0->houguFieldTurns <= 0)) {
         var_a0 = 1;
     }
     return var_a0 & 0xFF;

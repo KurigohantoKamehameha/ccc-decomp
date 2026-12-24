@@ -7,7 +7,7 @@ struct BattleUnitView : BattleUnit {
     void Clear(int i, int j) { int w, k; Flag_Split(j, &w, &k); effects[i].flags[w] &= ~(1 << k); effectTurns[i][j] = 0; effectAmounts[i][j] = 0; effectTypes[i][j] = 0; effectIds[i][j] = 0; }
     void Wipe(int i) { for (int n = 0; n < 3; n++) effects[i].flags[n] = 0; }
     void Set(int i, int j, int a, int b, int c, int d) { int w, k; if (i != 0 && i != 5) Wipe(i); Flag_Split(j, &w, &k); effects[i].flags[w] |= 1 << k; effectIds[i][j] = a; effectTypes[i][j] = b; effectAmounts[i][j] = c; effectTurns[i][j] = d; }
-    void Buff(int bit, int b, int c, int d, int e) { int keep = f150; BattleUnit_ClearAilment(this); f150 = keep; f140 |= bit; f144 = b; f148 = c; f14C = d; f154 = e; }
+    void Buff(int bit, int b, int c, int d, int e) { int keep = ailmentStacks; BattleUnit_ClearAilment(this); ailmentStacks = keep; ailmentFlags |= bit; ailmentKind = b; ailmentTurns = c; ailmentValue = d; ailmentSource = e; }
     void Part(int i, int b, int c) { statusMask |= 1 << i; statusTypes[i] = b; statusValues[i] = c; }
 };
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };

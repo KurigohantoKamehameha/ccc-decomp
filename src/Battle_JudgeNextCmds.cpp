@@ -1,7 +1,7 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
 struct BattleUnitView : BattleUnit {
-    bool Has() { return (f1140 & 0x10) != 0; }
+    bool Has() { return (condFlags & 0x10) != 0; }
 };
 
 extern "C" {
@@ -21,7 +21,7 @@ extern "C" void Battle_JudgeNextCmds(Battle *b)
     BattleUnitView *m_u;
     int c[2];
     int last = next >= 6;
-    if (!(b->f32C & 2) || last)
+    if (!(b->stateFlags & 2) || last)
         return;
     unsigned char hit;
     int i = 0;
@@ -38,7 +38,7 @@ extern "C" void Battle_JudgeNextCmds(Battle *b)
         m_u = At((BattleUnitView **)b->units, i);
         if (m_u->Has() && BattleUnit_IsAtNextCmdFrame(m_u)) {
             int o = i == 0;
-            if (b->f330[o] & 0x20)
+            if (b->unitFlags[o] & 0x20)
                 return;
             if (!BattleUnit_IsAlive(At((BattleUnitView **)b->units, o)))
                 return;
@@ -53,23 +53,23 @@ extern "C" void Battle_JudgeNextCmds(Battle *b)
             if (!Battle_IsUnitUp(b, o, next))
                 win = 1;
             else {
-                b->f380 = Battle_JudgeCmds(b, c);
+                b->judgeResult = Battle_JudgeCmds(b, c);
                 if (i == 0) {
-                    if (b->f380 == 0)
+                    if (b->judgeResult == 0)
                         win = 1;
-                } else if (i == 1 && b->f380 == 1)
+                } else if (i == 1 && b->judgeResult == 1)
                     win = 1;
             }
             if (win) {
                 if (i == 0)
-                    b->f384 |= 1;
+                    b->winFlags |= 1;
                 else
-                    b->f384 |= 2;
+                    b->winFlags |= 2;
             } else {
                 if (i == 0)
-                    b->f384 |= 4;
+                    b->winFlags |= 4;
                 else
-                    b->f384 |= 8;
+                    b->winFlags |= 8;
             }
         }
     }

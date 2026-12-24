@@ -21,12 +21,12 @@ struct T { int kind[2]; int type[2]; };
 inline int Sp(int k) { if (k == 0x11 || k == 0x12 || k == 0x13 || k == 0x14) return 1; return 0; }
 void Battle_PlayStartVoice(Battle *b, int who)
 {
-    b->f404 = -1;
+    b->startVoice = -1;
     if (who == 0 && Flag_Get(0x41))
         return;
     int k = Battle_GetPairVoice(b, who);
     if (k != -1) {
-        b->f404 = k;
+        b->startVoice = k;
         int z = 0;
         int id = g_BattleStartVoices[k][who];
         Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
@@ -74,17 +74,17 @@ void Battle_PlayStartVoice(Battle *b, int who)
                 line = 0x6A;
                 if (b->flags & 8)
                     tgt = us[1];
-                else if (us[1]->f8) {
-                    tgt = r.next() % 2 == 0 ? us[1] : us[1]->f8;
+                else if (us[1]->master) {
+                    tgt = r.next() % 2 == 0 ? us[1] : us[1]->master;
                 } else
                     tgt = us[1];
             } else if (t.kind[1] == 0x65) {
                 m = us[1];
                 if (((int *)m)[2])
-                    tgt = m->f8;
+                    tgt = m->master;
             }
             if (tgt && line != -1) {
-                b->f404 = 5;
+                b->startVoice = 5;
                 CharaSound_PlayVoice(tgt->kind, line, 0, 0x7F);
             }
         }

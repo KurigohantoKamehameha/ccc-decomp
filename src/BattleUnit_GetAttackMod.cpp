@@ -34,8 +34,8 @@ float BattleUnit_GetAttackMod(BattleUnit *actor, int slot)
     int skill25 = SumForSlot(owner, -1, 25);
     int bonus28 = SumForSlot(owner, -1, 28);
     int penalty = 0;
-    if ((unsigned char)((owner->f140 & 0x20) != 0))
-        penalty = owner->f14C;
+    if ((unsigned char)((owner->ailmentFlags & 0x20) != 0))
+        penalty = owner->ailmentValue;
     int bonus32 = SumForSlot(owner, -1, 32);
     if (bonus32 <= 0)
         bonus32 = (0u - (bonus28 + skill25));

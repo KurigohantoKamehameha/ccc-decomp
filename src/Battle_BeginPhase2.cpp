@@ -11,7 +11,7 @@ s32 Battle_BeginPhase2(Battle *arg0, s32 arg1)
   int new_var2;
   new_var = 0;
   new_var2 = arg1 & 0xFF;
-  arg0->fDC = 2;
+  arg0->phase = 2;
   g_BattlePhase2Arg = new_var2;
   return new_var;
 }

@@ -17,7 +17,7 @@ extern "C" void GameCamera_UpdateFixed(GameCamera *s)
         pos.x = base->x;
         pos.y = base->y;
         pos.z = base->z;
-        Vfpu_Vec3Add(&sum, &pos, &s->f3C0);
+        Vfpu_Vec3Add(&sum, &pos, &s->eyeOffset);
         copy.x = sum.x;
         copy.y = sum.y;
         copy.z = sum.z;

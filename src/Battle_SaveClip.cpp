@@ -14,8 +14,8 @@ f32 GameCamera_GetFar(s32);
 extern s32 g_Camera;
 
 void Battle_SaveClip(Battle *arg0) {
-    arg0->f44C = GameCamera_GetNear(g_Camera);
-    arg0->f450 = GameCamera_GetFar(g_Camera);
+    arg0->savedNear = GameCamera_GetNear(g_Camera);
+    arg0->savedFar = GameCamera_GetFar(g_Camera);
 }
 
 #ifdef __cplusplus

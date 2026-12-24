@@ -24,18 +24,18 @@ void BattleHud_ShowDamage(BattleHud *s, int idx, int value, int x, int y, int z,
         int zn = Clamp(value, 0, 99999);
         int one = 1;
         bool side = idx != 0 && idx != 2;
-        Layout *l = s->lC0 + side;
+        Layout *l = s->damageLayouts + side;
         Layout_PlayMotion(l, 0, 1, 0);
-        s->f74C[side].on = one;
+        s->damageMarkers[side].on = one;
         BattleUnit *u = At(b->units, idx);
-        s->f74C[side].unit = u->f4->side;
-        s->f74C[side].x = x;
-        s->f74C[side].y = y;
-        s->f74C[side].z = z;
-        s->f74C[side].value = zn;
+        s->damageMarkers[side].unit = u->foe->side;
+        s->damageMarkers[side].x = x;
+        s->damageMarkers[side].y = y;
+        s->damageMarkers[side].z = z;
+        s->damageMarkers[side].value = zn;
         char buf[0x24];
-        s->f74C[side].digits = sprintf(buf, s_fmt_d, zn);
-        Vec2A q = BattleHud_GetMarkerPos(s, side + s->f74C);
+        s->damageMarkers[side].digits = sprintf(buf, s_fmt_d, zn);
+        Vec2A q = BattleHud_GetMarkerPos(s, side + s->damageMarkers);
         l->pos = q;
         if (show) {
             int c = 0x1090002;

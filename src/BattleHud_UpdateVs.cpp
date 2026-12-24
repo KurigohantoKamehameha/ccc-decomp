@@ -12,8 +12,8 @@ extern "C" {
 #endif
 void Layout_Update(void *);
 void BattleHud_UpdateVs(BattleHud *arg0) {
-    if (arg0->f90C != -1) {
-        Layout_Update(((void *)((char *)&arg0->l360)));
+    if (arg0->vsStep != -1) {
+        Layout_Update(((void *)((char *)&arg0->vsLayout)));
     }
 }
 

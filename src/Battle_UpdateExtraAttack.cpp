@@ -1,6 +1,6 @@
 #include "game/battle.h"
 struct BattleView : Battle {
-    void Clear(unsigned int m) { f32C &= ~m; }
+    void Clear(unsigned int m) { stateFlags &= ~m; }
 };
 
 
@@ -25,21 +25,21 @@ inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; re
 int Battle_UpdateExtraAttack(BattleView *b)
 {
     int r = 0;
-    BattleUnit *unit = At(b->units, b->f378);
+    BattleUnit *unit = At(b->units, b->extraAttacker);
     if (unit && BattleUnit_IsActionDone(unit)) {
-        b->f378 = -1;
+        b->extraAttacker = -1;
         BattleHud_SetHelpText(b->hud, 0, 0);
         if (!Battle_CheckDown(b, 0)) {
             b->Clear(4);
             b->Clear(0x80);
             if (Battle_HasRevive(b)) {
-                b->f32C |= 0x20;
+                b->stateFlags |= 0x20;
                 Battle_StartRevive(b);
             } else if (Battle_HasFoeSkill10(b)) {
-                b->f32C |= 0x40;
+                b->stateFlags |= 0x40;
                 Battle_StartFoeSkill10(b);
             } else if (Battle_IsHouguFieldOver(b)) {
-                b->f32C |= 0x10;
+                b->stateFlags |= 0x10;
                 Battle_StartHouguFieldEnd(b);
             } else
                 r = Battle_NextAction(b);

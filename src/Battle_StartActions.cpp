@@ -9,14 +9,14 @@ void Battle_StartActions(Battle *battle)
     for (int i = 0; i < 2; i++) {
         ok[i] = 0;
         battle->side[i].fC0 = 1;
-        if (!(battle->f330[i] & 1) && !(battle->f330[i] & 2) && !(battle->f330[i] & 0x80) && !(battle->f330[i] & 0x200) && !(battle->f330[i] & 0x400))
+        if (!(battle->unitFlags[i] & 1) && !(battle->unitFlags[i] & 2) && !(battle->unitFlags[i] & 0x80) && !(battle->unitFlags[i] & 0x200) && !(battle->unitFlags[i] & 0x400))
             ok[i] = Battle_StartUnitAction(battle, i, 1);
     }
     for (int i = 0; i < 2; i++) {
         if (ok[i])
-            Battle_PrepareUnitHit(battle, i, BattleCmd_GetHitKind(battle->side[i].cmd[battle->actionIdx]), battle->side[i].fD4);
+            Battle_PrepareUnitHit(battle, i, BattleCmd_GetHitKind(battle->side[i].cmd[battle->actionIdx]), battle->side[i].chainPos);
     }
-    battle->f384 = 0;
+    battle->winFlags = 0;
     battle->f359 = 1;
 }
 }

@@ -35,17 +35,17 @@ extern "C" void BattleUnit_QueueSkillHit(BattleUnit *u, int kind, int a, int b, 
         int c = bt->actionIdx[cmds];
         if (c == 9 || c == 10) {
             if (!Battle_IsSkillClashFor(u->side, 0)) {
-                i = u->f4->side;
-                int *v = bt->f338;
+                i = u->foe->side;
+                int *v = bt->helpKinds;
                 if (kind < v[i])
-                    bt->f338[i] = kind;
+                    bt->helpKinds[i] = kind;
             }
         } else if (c == 11 || c == 12) {
             if (!Battle_IsSkillClashFor(u->side, 1)) {
-                i = u->f4->side;
-                int *v = bt->f338;
+                i = u->foe->side;
+                int *v = bt->helpKinds;
                 if (kind - 0x89 < v[i])
-                    bt->f338[i] = kind - 0x89;
+                    bt->helpKinds[i] = kind - 0x89;
             }
         }
     }

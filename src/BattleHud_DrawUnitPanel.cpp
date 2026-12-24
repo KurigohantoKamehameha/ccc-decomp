@@ -6,7 +6,7 @@ union Tint { unsigned int v; unsigned int Get() const { return v; } struct { uns
 struct Flags { unsigned int w[3]; };
 struct BattleUnitView : BattleUnit {
     bool Any(int k) const { return Cnt(k) > 0; }
-    bool Is(unsigned int m) const { return (f140 & m) != 0; }
+    bool Is(unsigned int m) const { return (ailmentFlags & m) != 0; }
     int Cnt(int k) const;
 };
 
@@ -56,7 +56,7 @@ extern "C" void BattleHud_DrawUnitPanel(S *s, int side) {
     float sub = 0.0f;
     unsigned int glow = 0;
     if (alpha >= 0xFF) {
-        if (u && v->f140 != 0) {
+        if (u && v->ailmentFlags != 0) {
             sub = pct;
             glow = Rgb(s->f7E4.Val(s->f7D0, 128.0f, 255.0f) & 0xFF, 0xF868CB);
         } else if (pct <= 30.0f) {
@@ -100,8 +100,8 @@ x = (int)pos.x; y = (int)pos.y; float gm = g_HudMpDrain; alpha = c.a; if (gm != 
             if (n < 7) { Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008A, z);  int tex = 0x1F40090; if (few) tex = n + 0x1F4008B; Ic(px, 22, Rgb(al, 0xFFFFFF), tex, z); } else Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008B, z);
         }
     }
-    if (u && v->kind == 17 && v->f4 && ((BattleUnitView *)v->f4)->Any(0x19)) Icon(side, fade, 0x1F400A6, z);
+    if (u && v->kind == 17 && v->foe && ((BattleUnitView *)v->foe)->Any(0x19)) Icon(side, fade, 0x1F400A6, z);
     if (u && (v->kind == 19 || v->kind == 45) && v->Any(0x1B)) Icon(side, fade, 0x1F400A9, z);
-    if (u && v->f4 && ((BattleUnitView *)v->f4)->Is(4) && v->f4->f150 >= 2) Icon(side, fade, 0x1F400AA, z);
-    if (u && v->f4 && ((BattleUnitView *)v->f4)->Any(0x20)) Icon(side, fade, 0x1F400D2, z);
+    if (u && v->foe && ((BattleUnitView *)v->foe)->Is(4) && v->foe->ailmentStacks >= 2) Icon(side, fade, 0x1F400AA, z);
+    if (u && v->foe && ((BattleUnitView *)v->foe)->Any(0x20)) Icon(side, fade, 0x1F400D2, z);
 }

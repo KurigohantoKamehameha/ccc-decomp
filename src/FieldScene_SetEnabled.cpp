@@ -207,8 +207,8 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         GameCamera_SetFov(g_Camera, 0.7853982f);
         g_Camera->flags |= 0x10;
         g_Camera->f3D4 = 5;
-        g_Camera->f324 = g_Camera->f320;
-        g_Camera->f320 = 1;
+        g_Camera->prevMode = g_Camera->mode;
+        g_Camera->mode = 1;
         GameCamera_HaltShake(g_Camera);
     }
     func_08829A1C();

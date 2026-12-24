@@ -24,10 +24,10 @@ inline int Flag(Battle *b, int i) { unsigned char *p = b->f3FC; p += i; return *
 void BattleUnit_Update(BattleUnit *s)
 {
     int run = 0;
-    if (s->f138 > 0) {
-        s->f138--;
+    if (s->held > 0) {
+        s->held--;
         run = 1;
-    } else if (s->f138 < 0)
+    } else if (s->held < 0)
         run = 1;
     if (((Base *)s->actor) && !run) {
         BattleUnit_UpdateIdleMotion(s);
@@ -36,26 +36,26 @@ void BattleUnit_Update(BattleUnit *s)
         BattleUnit_UpdateEffects(s);
         s->frame++;
     }
-    if (s->f110) {
+    if (s->fadeFlags) {
         Battle *b = Battle_Get();
         if (!b || !Flag(b, s->side)) {
             float t = 1.0f;
-            if (s->f118 == 0) {
-                if (s->f110 & 1) {
+            if (s->fadeFrames == 0) {
+                if (s->fadeFlags & 1) {
                     Model *m = (Model *)&((Base *)s->actor)->m0;
                     m->f144 = 0xFF;
                     m->f0 |= 0x40;
-                } else if (s->f110 & 2) {
+                } else if (s->fadeFlags & 2) {
                     Model *m = (Model *)&((Base *)s->actor)->m0;
                     m->f144 = 0;
                     m->f0 |= 0x40;
                 }
-                s->f110 = 0;
+                s->fadeFlags = 0;
             } else {
-                float k = (float)s->f114 / (float)s->f118;
-                if (s->f110 & 1)
+                float k = (float)s->fadeFrame / (float)s->fadeFrames;
+                if (s->fadeFlags & 1)
                     t = Lerp(0.0f, 1.0f, k);
-                else if (s->f110 & 2)
+                else if (s->fadeFlags & 2)
                     t = Lerp(1.0f, 0.0f, k);
                 switch (s->f11C) {
                 case 0:
@@ -76,9 +76,9 @@ void BattleUnit_Update(BattleUnit *s)
                     }
                     break;
                 }
-                s->f114++;
-                if (s->f118 < s->f114)
-                    s->f110 = 0;
+                s->fadeFrame++;
+                if (s->fadeFrames < s->fadeFrame)
+                    s->fadeFlags = 0;
             }
         }
     }
@@ -92,7 +92,7 @@ void BattleUnit_Update(BattleUnit *s)
         if (s->frame == 0x88 && Battle_IsSkillClashFor(s->side, (void *)1))
             BattleUnit_Show(s, 1, 0, 0);
     }
-    if (s->f10) {
+    if (s->prop) {
         BattleProp_Update();
         if (s->kind == 0x28) {
             Mat4A m;
@@ -106,7 +106,7 @@ void BattleUnit_Update(BattleUnit *s)
             q.m[5] = v.y;
             q.m[10] = v.z;
             Vfpu_Mat4Mul(&o, &m, &q);
-            BattleProp_SetMatrix(s->f10, &o);
+            BattleProp_SetMatrix(s->prop, &o);
         }
     }
 }

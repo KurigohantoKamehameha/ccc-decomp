@@ -16,7 +16,7 @@ extern "C" void GameCamera_UpdateMove(GameCamera *view)
     temp.y = view2->target.y;
     temp.z = view2->target.z;
     center = temp;
-    view->f4DC = GameCamera_EvalMove(view, view->f4D8, view->f4D4, &point, &center);
+    view->moveDone = GameCamera_EvalMove(view, view->moveEase, view->moveFrames, &point, &center);
     view2->eye = point;
     view2->target = center;
 }

@@ -13,7 +13,7 @@ void Battle_PlaceSupportUnit(Battle *battle, int slot)
     if (slot < 2 || slot >= 4) return;
     BattleUnit *unit = Battle_UnitAt(battle->units, slot);
     if (!unit) return;
-    BattleUnit *baseUnit = unit->fC;
+    BattleUnit *baseUnit = unit->servant;
     if (!baseUnit) return;
 
     UnitPosition reference, position, offset, delta;
@@ -23,7 +23,7 @@ void Battle_PlaceSupportUnit(Battle *battle, int slot)
     position.y = baseUnit->position.y;
     position.z = baseUnit->position.z;
     UnitPosition *difference = &delta;
-    BattleUnit *referenceUnit = baseUnit->f4;
+    BattleUnit *referenceUnit = baseUnit->foe;
     reference.x = referenceUnit->position.x;
     reference.y = referenceUnit->position.y;
     reference.z = referenceUnit->position.z;

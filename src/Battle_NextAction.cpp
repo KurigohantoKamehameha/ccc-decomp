@@ -4,8 +4,8 @@
 #include "game/battle_hud.h"
 extern "C" {
 
-inline int Cc(BattleHud *d, int i) { HudSlot *p = d->f898; return p[i].d; }
-inline int C0(BattleHud *d, int i) { HudSlot *p = d->f898; return p[i].a; }
+inline int Cc(BattleHud *d, int i) { HudSlot *p = d->logSlots; return p[i].d; }
+inline int C0(BattleHud *d, int i) { HudSlot *p = d->logSlots; return p[i].a; }
 
 extern unsigned char g_FoeSkill10Used;
 extern int g_LayoutHidden;
@@ -44,27 +44,27 @@ int Battle_NextAction(Battle *b)
             if (next)
                 BattleUnit_EndTurn(u);
             u->f124C = 0;
-            u->f1250 = 0;
-            u->f1254 = 0;
-            b->side[i].fF4 = Chara_GetHp(u->actor);
+            u->damageTotal = 0;
+            u->hitFlags = 0;
+            b->side[i].startHp = Chara_GetHp(u->actor);
         } else
-            b->side[i].fF4 = 0;
+            b->side[i].startHp = 0;
         BattleHud *d = Battle_GetHud();
         if (d) {
             if (next) {
-                d->f898[i].b = -1;
-                d->f898[i].a = -1;
-                d->f898[i].c = 0;
-                d->f898[i].d = -1;
-                d->f898[i].e = 0;
-                Layout_SetFlags(&d->l480, g_LayoutHidden);
+                d->logSlots[i].b = -1;
+                d->logSlots[i].a = -1;
+                d->logSlots[i].c = 0;
+                d->logSlots[i].d = -1;
+                d->logSlots[i].e = 0;
+                Layout_SetFlags(&d->helpLayout, g_LayoutHidden);
             } else
-                d->f898[i].e = 0;
+                d->logSlots[i].e = 0;
         }
     }
     if (Battle_CheckDown(b, 0))
         b->fF0 |= 1;
-    if (next && b->fBC > 0 && b->turn >= b->fBC) {
+    if (next && b->turnLimit > 0 && b->turn >= b->turnLimit) {
         if (Battle_IsAutoBattle() && !Battle_IsKind2FPair())
             b->fF0 |= 2;
         else {
@@ -73,27 +73,27 @@ int Battle_NextAction(Battle *b)
             Play(0x35, 0);
         }
     }
-    b->f32C = 0;
+    b->stateFlags = 0;
     if (!next && Battle_HasSupportAction(b)) {
-        b->f32C |= 8;
+        b->stateFlags |= 8;
         Battle_StartSupportAction(b);
     } else if (!next && Battle_HasExtraSkillAt(b, b->actionIdx)) {
-        b->f32C |= 0x100;
+        b->stateFlags |= 0x100;
         Battle_StartExtraSkill(b);
     } else
-        b->f32C |= 1;
+        b->stateFlags |= 1;
     b->f359 = 0;
     if (next) {
         for (int i = 0; i < 2; i++) {
             BattleHud *d = b->hud;
             if (Cc((BattleHud *)b->hud, i) != -1 && C0((BattleHud *)b->hud, i) != -1) {
-                d->f898[i].b = -1;
-                d->f898[i].c = 0;
-                d->f898[i].d = 2;
+                d->logSlots[i].b = -1;
+                d->logSlots[i].c = 0;
+                d->logSlots[i].d = 2;
             }
             for (int j = 0; j < 6; j++) {
                 b->side[i].f18[j] = b->side[i].cmd[j];
-                b->side[i].fC7[j] = b->side[i].fC1[j];
+                b->side[i].prevSkillUsed[j] = b->side[i].skillUsed[j];
             }
         }
     }

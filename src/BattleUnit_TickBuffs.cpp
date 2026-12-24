@@ -21,7 +21,7 @@ void Chara_AddMp(Chara *, int);
 void Sound_StopVoice(Snd *, int, int);
 }
 struct Chan { char p[0x20]; int f20; };
-inline void FadeBgm(Battle *b, int n) { Snd *snd = g_Sound; Chan *c = (Chan *)((char *)snd + 4); if (c->f20 != b->track) { Sound_StopVoice(snd, 0, n); b->trackPending = true; b->f424 = n; } }
+inline void FadeBgm(Battle *b, int n) { Snd *snd = g_Sound; Chan *c = (Chan *)((char *)snd + 4); if (c->f20 != b->track) { Sound_StopVoice(snd, 0, n); b->trackPending = true; b->trackFade = n; } }
 inline bool HasAt(EffectGroup *g, int i, int j) { int word, bit; Flag_Split(j, &word, &bit); return (g[i].flags[word] & (1 << bit)) != 0; }
 extern "C" void BattleUnit_TickBuffs(BattleUnitView *u, bool side)
 {
@@ -36,13 +36,13 @@ extern "C" void BattleUnit_TickBuffs(BattleUnitView *u, bool side)
                             int v = Chara_GetMaxHp(((Chara *)u->actor)) * u->effectTurns[i][j] / 100;
                             if (v > 0) {
                                 Chara_AddHp(((Chara *)u->actor), v);
-                                if (u->Shown(side)) { { int one = 1; u->f1364 = one; } u->f136C += v; }
+                                if (u->Shown(side)) { { int one = 1; u->hasTickResult = one; } u->tickMpLoss += v; }
                             }
                         } else if (j == 0x1E) {
                             int v = Chara_GetMaxMp(((Chara *)u->actor)) * u->effectTurns[i][j] / 100;
                             if (v > 0) {
                                 Chara_AddMp(((Chara *)u->actor), v);
-                                if (u->Shown(side)) { { int one = 1; u->f1364 = one; } u->f1370 += v; }
+                                if (u->Shown(side)) { { int one = 1; u->hasTickResult = one; } u->tickRecovery += v; }
                             }
                         }
                         if (u->effectTypes[i][j] != 3) { if (--u->effectAmounts[i][j] < 0) ended = 1; }

@@ -47,13 +47,13 @@ extern "C" int Battle_JudgeSkills(Battle *s, int *act, int g, unsigned char *out
                         break;
                     } else if (o == 0x157) {
                         ok[i] = 0;
-                        s->f330[i] |= 2;
+                        s->unitFlags[i] |= 2;
                     } else if (SkillData_Get1A(o)) {
                         res = i == 0 ? 9 : 0xA;
                         break;
                     } else {
                         ok[i] = 0;
-                        s->f330[i] |= 2;
+                        s->unitFlags[i] |= 2;
                     }
                 }
             }
@@ -66,16 +66,16 @@ extern "C" int Battle_JudgeSkills(Battle *s, int *act, int g, unsigned char *out
                     int o = sk[i ? 0 : 1];
                     if (o == 0x24) {
                         ok[i] = 0;
-                        s->f330[i] |= 2;
+                        s->unitFlags[i] |= 2;
                     } else if (o == 0x190 || o == 0x1AB) {
                         ok[i] = 0;
-                        s->f330[i] |= 2;
+                        s->unitFlags[i] |= 2;
                     } else if (SkillData_Get1A(o)) {
                         res = i == 0 ? 9 : 0xA;
                         break;
                     } else {
                         ok[i] = 0;
-                        s->f330[i] |= 2;
+                        s->unitFlags[i] |= 2;
                     }
                 }
             }
@@ -108,7 +108,7 @@ extern "C" int Battle_JudgeSkills(Battle *s, int *act, int g, unsigned char *out
                     if (k == 0x24 || k == 0x97 || k == 0x157) {
                         if (((act[i ? 0 : 1]) == 2 || (act[i ? 0 : 1]) == 3) && BattleUnit_CanUseSkill(Battle_UnitAt(s->units, i), k, g))
                             return i == 0 ? 7 : 8;
-                        s->f330[i] |= 2;
+                        s->unitFlags[i] |= 2;
                         *out = 1;
                         return -1;
                     }

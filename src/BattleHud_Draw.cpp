@@ -36,11 +36,11 @@ void PopupDialog_Draw(void *);
 extern "C" void BattleHud_Draw(BattleHud *s)
 {
     Battle *b = Battle_Get();
-    if (b && !b->f48)
+    if (b && !b->active)
         return;
-    if (s->fADC) {
-        if (b->fBC > 0) {
-            int n = b->fBC - b->turn;
+    if (s->turnCountVisible) {
+        if (b->turnLimit > 0) {
+            int n = b->turnLimit - b->turn;
             if (n >= 10)
                 n = 9;
             else if (n < 0)
@@ -70,58 +70,58 @@ extern "C" void BattleHud_Draw(BattleHud *s)
         Layout_SetPartNamed(s, s_turn_name, 0x1F400BE);
     }
     int vis = 1;
-    if (s->f740 == -1)
+    if (s->cmdPanelKind == -1)
         vis = 0;
     else {
         if (Battle_ShowsTurnLimit() && s->f83C == 0)
-            Layout_Draw(&s->l300);
+            Layout_Draw(&s->turnLimitLayout);
         BattleHud_DrawCmdPanel(s);
         BattleHud_DrawLog(s);
     }
-    if (s->f745)
+    if (s->resultVisible)
         BattleHud_DrawResult(s);
     else {
-        if (s->fAD8 != -1) {
+        if (s->logFadeState != -1) {
             int al = 255;
-            if (s->fAD8 == 0) {
-                al = ((s->fAD4 - 1) * s->fAD4 / 2) * 255 / 15;
+            if (s->logFadeState == 0) {
+                al = ((s->logFadeFrame - 1) * s->logFadeFrame / 2) * 255 / 15;
             }
             unsigned int col = (al << 24) | 0xFFFFFF;
             P2 at(145.0f, 256.0f);
             P2 dum;
             BattleHud_DrawSprite(at.x, at.y, 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1F400A4, 0, 12, true, true);
             BattleHud_HideLogParts(s);
-            Layout_SetFlags(&s->l480, g_LayoutHidden);
+            Layout_SetFlags(&s->helpLayout, g_LayoutHidden);
         }
         if (vis)
             BattleHud_DrawUnitPanels(s);
-        if (s->f744)
+        if (s->cmdPanelVisible)
             Layout_Draw(s);
         BattleHud_DrawDamage(s);
         BattleHud_DrawRecovery(s);
         BattleHud_DrawEven(s);
-        if (s->f814)
+        if (s->helpVisible)
             BattleHud_DrawHelp();
         if (s->f7EC & 1)
             BattleHud_DrawSupport(s);
         if (s->f83C & 2)
             Layout_Draw(&s->l3C0);
         Layout_Draw(&s->l420);
-        Layout_Draw(&s->l480);
-        if (s->f738 >= 0) {
+        Layout_Draw(&s->helpLayout);
+        if (s->messageStep >= 0) {
             Rect r;
             r.x = 0.0f;
             r.y = 240.0f;
             r.w = 480.0f;
             r.h = 272.0f;
-            FadeRect_SetRect(s->f5B0, &r);
-            FadeRect_Draw(s->f5B0);
+            FadeRect_SetRect(s->messageFade, &r);
+            FadeRect_Draw(s->messageFade);
             P2 pos(240.0f, (r.y + r.h) * 0.5f);
-            const char *text = s->f730;
+            const char *text = s->message;
             int w = Text_Measure(text, (int)g_LayoutTextScale.x, -1);
             pos.x -= (float)(w >> 1);
-            Layout_DrawText(&s->l480, &pos, &g_LayoutTextScale, text, -1, 0, 3);
+            Layout_DrawText(&s->helpLayout, &pos, &g_LayoutTextScale, text, -1, 0, 3);
         }
-        PopupDialog_Draw(s->f5E0);
+        PopupDialog_Draw(s->dialog);
     }
 }

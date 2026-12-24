@@ -18,10 +18,10 @@ inline void Vx(int *p, int n) { Q *q = (Q *)p; q->n = n; Vec3WA t; t.x = t.y = t
 BattleUnit *BattleUnit_Ctor(BattleUnit *s, int arg)
 {
     s->actor = 0;
-    s->f4 = 0;
-    s->f8 = 0;
-    s->fC = 0;
-    s->f10 = 0;
+    s->foe = 0;
+    s->master = 0;
+    s->servant = 0;
+    s->prop = 0;
     s->params.f0 = 0;
     s->params.id = -1;
     s->params.f8 = 0;
@@ -76,12 +76,12 @@ s->f1258 = 0; Li(&s->messages, 0x50); Vec3WA *bq = &s->f1280; s->f1268 = s->f126
     s->f12E4 = 0;
     s->f12C8 = s->f12CC = s->f12D0 = s->f12D4 = s->f12D8 = s->f12DC = 0;
     s->f12E0 = 0.0f;
-    s->f12F0 = 0;
+    s->houguPack = 0;
     Layout_Init((int *)s->layout);
-    s->f1374 = 0;
+    s->downed = 0;
     Li(&s->files, 0xC);
     Li(&s->effectHandles, 0x1C);
-    s->f1380 = 0;
+    s->fieldLink = 0;
     s->f1384 = -1;
     BattleUnit_Reset(s, arg);
     return s;

@@ -1,7 +1,7 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
 struct BattleUnitView : BattleUnit {
-    bool Down() const { return (f1140 & 0x80) != 0; }
+    bool Down() const { return (condFlags & 0x80) != 0; }
 };
 
 struct Ls { BattleUnit *u[4]; BattleUnit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
@@ -13,10 +13,10 @@ extern "C" int Battle_SetUnitAction(Battle *b, int i, int kind, bool effect, boo
     bool ok = true; BattleUnitView *u = (BattleUnitView *)Battle_UnitAt(b->units, i); int r = 0;
     if (BattleState_IsSameLoop(u->state, kind)) ok = false;
     if (ok) { BattleUnit_StartAction(u, kind); BattleUnit_UpdateScript(u); }
-    if (mark) b->f330[i] |= 1;
-    if (effect) { if (now) r = 1; else if (!(b->f330[i] & 8)) List_ClearNoFail_0899EFF8(&u->pendingEntries); }
+    if (mark) b->unitFlags[i] |= 1;
+    if (effect) { if (now) r = 1; else if (!(b->unitFlags[i] & 8)) List_ClearNoFail_0899EFF8(&u->pendingEntries); }
     if (kind == 8) u->f113C |= 2;
-    if ((b->f330[i] & 8) || (b->f330[i] & 0x10) || u->Down()) {
+    if ((b->unitFlags[i] & 8) || (b->unitFlags[i] & 0x10) || u->Down()) {
         List_ClearNoFail_0899F058(&u->cameraEvents);
         List_ClearNoFail_0899F0B8(&u->events11DC);
         List_ClearNoFail_0899F178(&u->events11E8);

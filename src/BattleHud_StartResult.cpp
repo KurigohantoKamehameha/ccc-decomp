@@ -18,34 +18,34 @@ void FadeRect_FadeIn(void *);
 void BattleHud_StartResult(BattleHud *s, Arg arg)
 {
     BattleHud_OpenCmdPanel(s, -1, 1, 0, 1);
-    s->f814 = 0;
-    s->f744 = 0;
-    s->f745 = 1;
-    s->f868 = 0;
-    *(Arg *)&s->f840 = arg;
-    s->f85C = 0;
-    s->f864 = 0;
+    s->helpVisible = 0;
+    s->cmdPanelVisible = 0;
+    s->resultVisible = 1;
+    s->resultSkipped = 0;
+    *(Arg *)&s->resultLevel = arg;
+    s->resultState = 0;
+    s->resultPage = 0;
     *((char *)s + 0x7CC) = 0;
     *(float *)((char *)s + 0x7D4) = 0;
     for (int i = 0; i < 2; i++) {
-        s->f78C[i].on = 0;
-        s->f74C[i].on = 0;
+        s->recoveryMarkers[i].on = 0;
+        s->damageMarkers[i].on = 0;
     }
-    g_Save.fCDC += s->f844;
+    g_Save.fCDC += s->resultExp;
     Pad_Clear(&g_Pad);
-    s->f860 = 0;
-    g_ResultHasMoney = s->f848 > 0;
-    s->f878 = s->f840;
+    s->resultFrame = 0;
+    g_ResultHasMoney = s->resultMoney > 0;
+    s->prevLevel = s->resultLevel;
     Battle *b = Battle_Get();
     if (!b) {
         BattleUnit **units = b->units;
-        s->f87C = Chara_GetMaxMp(((int)units[2]->actor));
-        s->f880 = Chara_GetMaxHp(((int)units[0]->actor));
-        s->f884 = Chara_GetMaxMp(((int)units[0]->actor));
+        s->prevMasterMaxMp = Chara_GetMaxMp(((int)units[2]->actor));
+        s->prevMaxHp = Chara_GetMaxHp(((int)units[0]->actor));
+        s->prevMaxMp = Chara_GetMaxMp(((int)units[0]->actor));
     }
     s->f888 = g_Save.fCCC;
     int w = -1;
-    if (s->f84C != -1 && s->f850 != -1)
+    if (s->dropCategory != -1 && s->dropItem != -1)
         w = 0;
     g_ResultPhase = w;
     if (g_ResultSe != -1) {

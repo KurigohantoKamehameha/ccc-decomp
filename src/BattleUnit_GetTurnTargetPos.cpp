@@ -17,7 +17,7 @@ extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *s, int k, V *o)
         break;
     case 1:
         {
-            BattleUnit *u = s->f4;
+            BattleUnit *u = s->foe;
             if (u)
             {
                 V t(u->position);

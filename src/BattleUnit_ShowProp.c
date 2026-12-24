@@ -8,7 +8,7 @@ int BattleUnit_ShowProp(BattleUnit *state, unsigned char value, int group, int k
     int ready = BattleUnit_CheckCond(state, kind);
     if (ready) {
         if (group == 0) {
-            state->f1248 = value;
+            state->propVisible = value;
         } else {
             BattleUnit *entries[4];
             int i = 0;
@@ -23,7 +23,7 @@ int BattleUnit_ShowProp(BattleUnit *state, unsigned char value, int group, int k
                 BattleUnit *entry = *cursor;
                 if (entry) {
                     if (entry == state) {
-                        state->f1248 = value;
+                        state->propVisible = value;
                     } else {
                         BattleUnit_ShowProp(entry, value, 0, 0);
                     }

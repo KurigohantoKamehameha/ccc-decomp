@@ -6,8 +6,8 @@ struct BattleUnitView;
 struct Res { int dmg, f4; BattleUnitView *src; int a, b, c, slot, f1C; Res() { dmg = 0; src = 0; f4 = -1; a = b = c = -1; slot = 0; f1C = 0; } };
 struct Info { bool Hit() const { return f8; } int Dmg() const { return fC; } bool crit; int f4; bool f8; int fC, f10, f14; float f18, f1C, f20; bool f24; float f28; int f2C, f30; Info() { crit = false; f4 = 0; f8 = false; fC = f10 = 0; f14 = 0; f18 = f1C = f20 = 0.0f; f2C = 0; f24 = true; f28 = -1.0f; f30 = 0; } };
 struct BattleUnitView : BattleUnit {
-    BattleUnitView *Foe() const { return ((BattleUnitView *)f4); }
-    int F1124() const { return f1124; }
+    BattleUnitView *Foe() const { return ((BattleUnitView *)foe); }
+    int F1124() const { return actionAtk; }
     int F18() const { return kind; }
     Tab *T() const { return ((Tab *)f1138); }
     void *F0() const { return actor; }
@@ -65,29 +65,29 @@ extern "C" void BattleUnit_PrepareHit(BattleUnitView *s, int unused, unsigned ch
         f4 = -1;
     Tab *TValue = s->T();
     if (hit) {
-        s->f1140 |= 0x40;
+        s->condFlags |= 0x40;
         r.a = e.first[1];
         r.b = e.second[1];
         r.c = e.third[1];
-        s->f1254 |= 4;
+        s->hitFlags |= 4;
     } else {
         r.a = e.first[0];
         r.b = e.second[0];
         r.c = e.third[0];
     }
     if (flag)
-        s->f1254 |= 1;
+        s->hitFlags |= 1;
     int rate = Rate(TValue, kind);
     int add = 0;
     if (kind >= 2 && s->f1258 > 0)
         add = s->f1258;
     int z = add;
     dmg = (int)((float)dmg * ((float)(z + rate) / 100.0f));
-    if (s->f140 & 0x10) {
+    if (s->ailmentFlags & 0x10) {
         int who = 1;
         if (s->side == 0)
             who = 0;
-        dmg = Mul(dmg, who, s->f14C, false);
+        dmg = Mul(dmg, who, s->ailmentValue, false);
     }
     r.dmg = dmg;
     r.f4 = f4;

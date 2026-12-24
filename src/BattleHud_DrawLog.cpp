@@ -22,12 +22,12 @@ extern "C" void BattleHud_DrawLog(BattleHud *s)
 {
     float ang = 0.0f;
     A2 sc; Color c; Color c0, c1;
-    if (s->f894 != -1) {
+    if (s->logId != -1) {
         int tex = -1;
         if (s->f88C >= 7) tex = 0x1F400C3;
         else if (s->f88C > 0) tex = s->f88C + 0x1F4003D;
-        int alpha = g_BattleLogAlpha[s->f890];
-        float k = g_BattleLogScale[s->f890];
+        int alpha = g_BattleLogAlpha[s->logFrame];
+        float k = g_BattleLogScale[s->logFrame];
         int p = Layout_FindPart(s, s_act_no_00);
         if (tex != -1) {
             c = Layout_GetPartColor(s, p);
@@ -40,7 +40,7 @@ extern "C" void BattleHud_DrawLog(BattleHud *s)
     }
     for (int i = 0; i < 2; i++) {
         Battle_IsAutoBattle();
-        int id = s->f8F0[i].id;
+        int id = s->logTurns[i].id;
         if (id != -1) {
             int tl = 0, tr = 0;
             if (id == 0) { tl = 0x1F40012; tr = 0x1F40036; }
@@ -52,25 +52,25 @@ extern "C" void BattleHud_DrawLog(BattleHud *s)
             p0.x = 0.0f; p0.y = 0.0f; p1.x = 0.0f; p1.y = 0.0f;
             int a, b, c, d; bool on = true;
             if (i == 0) {
-                a = Layout_FindPart(&s->l480, s_bst_font_pc);
-                b = Layout_FindPart(&s->l480, s_bst_icon_pc);
-                c = Layout_FindPart(&s->l480, s_cmd_pc_01);
-                d = Layout_FindPart(&s->l480, s_cmd_pc_01);
-                Layout_ShowPartNamed(&s->l480, s_cmd_pc_00, false);
-                Layout_ShowPartNamed(&s->l480, s_cmd_pc_01, false);
+                a = Layout_FindPart(&s->helpLayout, s_bst_font_pc);
+                b = Layout_FindPart(&s->helpLayout, s_bst_icon_pc);
+                c = Layout_FindPart(&s->helpLayout, s_cmd_pc_01);
+                d = Layout_FindPart(&s->helpLayout, s_cmd_pc_01);
+                Layout_ShowPartNamed(&s->helpLayout, s_cmd_pc_00, false);
+                Layout_ShowPartNamed(&s->helpLayout, s_cmd_pc_01, false);
             } else {
-                a = Layout_FindPart(&s->l480, s_bst_font_enm);
-                b = Layout_FindPart(&s->l480, s_bst_icon_enm);
-                c = Layout_FindPart(&s->l480, s_cmd_enm_01);
-                d = Layout_FindPart(&s->l480, s_cmd_enm_01);
-                Layout_ShowPartNamed(&s->l480, s_cmd_enm_00, false);
-                Layout_ShowPartNamed(&s->l480, s_cmd_enm_01, false);
+                a = Layout_FindPart(&s->helpLayout, s_bst_font_enm);
+                b = Layout_FindPart(&s->helpLayout, s_bst_icon_enm);
+                c = Layout_FindPart(&s->helpLayout, s_cmd_enm_01);
+                d = Layout_FindPart(&s->helpLayout, s_cmd_enm_01);
+                Layout_ShowPartNamed(&s->helpLayout, s_cmd_enm_00, false);
+                Layout_ShowPartNamed(&s->helpLayout, s_cmd_enm_01, false);
                 on = false;
             }
-            Layout_GetPartPos(&s->l480, a, &p0);
-            Layout_GetPartPos(&s->l480, b, &p1);
-            c0 = Layout_GetPartColor(&s->l480, c);
-            c1 = Layout_GetPartColor(&s->l480, d);
+            Layout_GetPartPos(&s->helpLayout, a, &p0);
+            Layout_GetPartPos(&s->helpLayout, b, &p1);
+            c0 = Layout_GetPartColor(&s->helpLayout, c);
+            c1 = Layout_GetPartColor(&s->helpLayout, d);
             BattleHud_DrawSprite(p1.x, p1.y, 1.0f, 1.0f, ang, c1.v, 0, 0, tl, 0, 12, 1, true);
             BattleHud_DrawSprite(p0.x, p0.y, 1.0f, 1.0f, ang, c0.v, 0, 0, tr, 0, 12, on, true);
         }

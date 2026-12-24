@@ -14,28 +14,28 @@ extern "C" void BattleHud_OpenCmdPanel(BattleHud *s, int kind, unsigned char a, 
 {
     Battle *b = Battle_Get();
     if (b) {
-        s->f814 = 0;
+        s->helpVisible = 0;
         s->f7F0 = !on;
         if (kind == 0 || kind == 1 || kind == 4) {
             BattleSideView *sd = (BattleSideView *)b->side;
-            s->f818 = sd[1].Count();
+            s->foeCmdCount = sd[1].Count();
             s->f81C = -1;
             for (int i = 0; i < 6; i++)
                 s->f820[i] = 0;
-            s->f838 = s->f818 > 0;
-            if (!s->f838 && !s->f7F0) {
+            s->revealing = s->foeCmdCount > 0;
+            if (!s->revealing && !s->f7F0) {
                 s->f7F0 = 1;
                 Battle_PlayTurnVoice(b);
             }
         }
         if (kind == 4) {
-            s->f814 = 1;
+            s->helpVisible = 1;
             return;
         }
-        s->f740 = kind;
+        s->cmdPanelKind = kind;
         switch (kind) {
         case -1:
-            s->f744 = 0;
+            s->cmdPanelVisible = 0;
             break;
         case 0:
             Layout_PlayMotion(s, 5, a, skip);
@@ -53,7 +53,7 @@ extern "C" void BattleHud_OpenCmdPanel(BattleHud *s, int kind, unsigned char a, 
             s->f908 = 1;
             break;
         }
-        s->f744 = 1;
-        s->f814 = 1;
+        s->cmdPanelVisible = 1;
+        s->helpVisible = 1;
     }
 }

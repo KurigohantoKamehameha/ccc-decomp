@@ -6,9 +6,9 @@ union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 struct __attribute__((aligned(16))) LocalVec3 { float x, y, z; int X() const { return (int)x; } int Y() const { return (int)y; } };
 extern "C" void Flag_Split(unsigned int, int *, int *);
 struct BattleUnitView : BattleUnit {
-    bool Has(int m) const { return (f140 & m) != 0; }
+    bool Has(int m) const { return (ailmentFlags & m) != 0; }
     bool Any() const { for (int i = 0; i < 7; i++) for (int j = 0; j < 3; j++) if (effects[i].flags[j]) return true; return false; }
-    int F140() const { return f140; }
+    int F140() const { return ailmentFlags; }
     int F158() const { return statusMask; }
 };
 

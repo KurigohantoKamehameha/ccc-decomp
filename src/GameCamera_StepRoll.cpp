@@ -17,10 +17,10 @@ f32 GameCamera_GetRoll(void *);
 void GameCamera_StepRoll(GameCamera *arg0) {
     s32 temp_a0;
 
-    temp_a0 = arg0->f548;
+    temp_a0 = arg0->rollFrames;
     if (temp_a0 > 0) {
-        arg0->f548 = (s32) (temp_a0 - 1);
-        GameCamera_SetRoll(GameCamera_GetRoll(arg0) + arg0->f544, arg0);
+        arg0->rollFrames = (s32) (temp_a0 - 1);
+        GameCamera_SetRoll(GameCamera_GetRoll(arg0) + arg0->rollStep, arg0);
     }
 }
 

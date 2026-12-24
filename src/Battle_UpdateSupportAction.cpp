@@ -29,9 +29,9 @@ int Battle_UpdateSupportAction(Battle *b)
         int has = At(units, i) != 0;
         if (has) {
             BattleUnit *u = At(units, i);
-            if (u->f138 == 0 && BattleUnit_IsActionDone(u))
+            if (u->held == 0 && BattleUnit_IsActionDone(u))
                 n++;
-            if (u->f138 == -1)
+            if (u->held == -1)
                 n++;
         } else
             n++;
@@ -46,18 +46,18 @@ int Battle_UpdateSupportAction(Battle *b)
             GameCamera_SetMode(g_Camera, 2, 0);
             GameCamera_SetViewMode(g_Camera, 1, 1);
             GameCamera_SetBattleMode(g_Camera, 4);
-            b->f32C &= ~8;
+            b->stateFlags &= ~8;
             if (Battle_HasRevive(b)) {
-                b->f32C |= 0x20;
+                b->stateFlags |= 0x20;
                 Battle_StartRevive(b);
             } else if (Battle_HasSupportAction(b)) {
-                b->f32C |= 8;
+                b->stateFlags |= 8;
                 Battle_StartSupportAction(b);
             } else if (Battle_HasExtraSkillAt(b, b->actionIdx)) {
-                b->f32C |= 0x100;
+                b->stateFlags |= 0x100;
                 Battle_StartExtraSkill(b);
             } else {
-                b->f32C |= 1;
+                b->stateFlags |= 1;
             }
         }
     }

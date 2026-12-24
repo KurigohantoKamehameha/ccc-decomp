@@ -17,7 +17,7 @@ struct BattleUnitView : BattleUnit {
     void Clear(int j) { int word, bit; Flag_Split(j, &word, &bit); effects[0].flags[word] &= ~(1 << bit); effectTurns[0][j] = 0; effectAmounts[0][j] = 0; effectTypes[0][j] = 0; effectIds[0][j] = 0; }
 };
 
-struct BattleHudView : BattleHud { void Set(int i) { f898[i].b = -1; f898[i].c = 0; f898[i].d = 2; }     HudSlot *At(int i) { HudSlot *s = f898; s += i; return s; }     void Reset() { for (int i = 0; i < 2; i++) { if (f898[i].d != -1 && f898[i].a != -1) Set(i); } } };
+struct BattleHudView : BattleHud { void Set(int i) { logSlots[i].b = -1; logSlots[i].c = 0; logSlots[i].d = 2; }     HudSlot *At(int i) { HudSlot *s = logSlots; s += i; return s; }     void Reset() { for (int i = 0; i < 2; i++) { if (logSlots[i].d != -1 && logSlots[i].a != -1) Set(i); } } };
 struct Units { BattleUnitView *me, *foe, *c, *d; };
 
 extern "C" {

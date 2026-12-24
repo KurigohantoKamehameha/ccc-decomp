@@ -17,10 +17,10 @@ f32 GameCamera_GetFov(void *);
 void GameCamera_StepFov(GameCamera *arg0) {
     s32 temp_a0;
 
-    temp_a0 = arg0->f554;
+    temp_a0 = arg0->fovFrames;
     if (temp_a0 > 0) {
-        arg0->f554 = (s32) (temp_a0 - 1);
-        GameCamera_SetFov(GameCamera_GetFov(arg0) + (arg0->f550 * 0.017453292f), arg0);
+        arg0->fovFrames = (s32) (temp_a0 - 1);
+        GameCamera_SetFov(GameCamera_GetFov(arg0) + (arg0->fovStep * 0.017453292f), arg0);
     }
 }
 

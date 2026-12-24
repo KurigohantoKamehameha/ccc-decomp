@@ -11,8 +11,8 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 void BattleHud_DrawVs(BattleHud *arg0) {
-    if (arg0->f90C != -1) {
-        Layout_Draw(((void *)((char *)&arg0->l360)));
+    if (arg0->vsStep != -1) {
+        Layout_Draw(((void *)((char *)&arg0->vsLayout)));
     }
 }
 

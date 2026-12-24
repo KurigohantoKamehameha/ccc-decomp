@@ -16,19 +16,19 @@ extern "C" void BattleHud_ShowRecovery(BattleHud *s, int idx, int cur, int max, 
             next = max;
         int value = Clamp(v, 0, 99999);
         bool side = idx != 0 && idx != 2;
-        Layout *l = &s->l240[side];
+        Layout *l = &s->recoveryLayouts[side];
         Layout_PlayMotion(l, 4, 1, 0);
         int col = 0x1090016;
         int on = 1;
         if (cur >= 0)
             col = 0x109000C;
-        s->f78C[side].on = on;
-        s->f78C[side].unit = idx;
-        s->f78C[side].x = x;
-        s->f78C[side].y = y;
-        s->f78C[side].z = z;
-        s->f78C[side].next = next;
-        Vec2A q = BattleHud_GetMarkerPos(s, &s->f78C[side]);
+        s->recoveryMarkers[side].on = on;
+        s->recoveryMarkers[side].unit = idx;
+        s->recoveryMarkers[side].x = x;
+        s->recoveryMarkers[side].y = y;
+        s->recoveryMarkers[side].z = z;
+        s->recoveryMarkers[side].next = next;
+        Vec2A q = BattleHud_GetMarkerPos(s, &s->recoveryMarkers[side]);
         l->pos = q;
         if (valid)
             BattleHud_SetNumber(l, value, col);

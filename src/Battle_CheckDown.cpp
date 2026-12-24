@@ -50,32 +50,32 @@ extern "C" bool Battle_CheckDown(Battle *b, bool quick)
     if (!quick)
     {
         who = -1;
-        if (b->f3D4[0] && b->f3D4[1])
+        if (b->revived[0] && b->revived[1])
         {
         }
         else
-            if (b->f3D4[0] && n == 1)
+            if (b->revived[0] && n == 1)
             {
                 who = 0;
-                l.u[0]->f1374 = 1;
+                l.u[0]->downed = 1;
             }
             else
-                if (b->f3D4[1] && n == 1)
+                if (b->revived[1] && n == 1)
                 {
                     who = 1;
-                    l.u[1]->f1374 = 1;
+                    l.u[1]->downed = 1;
                 }
                 else
                     if (2 <= n)
                     {
                         BattleUnit_StartAction(l.u[1], 0);
-                        l.u[1]->f1374 = 1;
+                        l.u[1]->downed = 1;
                     }
         if (who != -1 && (who == 0 || who == 1))
         {
             BattleUnit *u = l.At(who);
             int hp = Chara_GetMaxHp(((int)u->actor));
-            hp = (int)((hp * b->f3D8[who]) / 100.0f);
+            hp = (int)((hp * b->reviveHpPercent[who]) / 100.0f);
             Chara_SetHp(((int)u->actor), hp);
         }
     }

@@ -28,7 +28,7 @@ inline bool Has0(Group *g, int j) { int word, bit; Flag_Split(j, &word, &bit); u
 inline bool AnyAt(Group *g, int j) { int n = 0; for (int i = 0; i < 7; i++) if (HasAt(g, i, j)) n++; return n > 0; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
-inline bool Bit(BattleUnit *u, unsigned int m) { return (u->f140 & m) != 0; }
+inline bool Bit(BattleUnit *u, unsigned int m) { return (u->ailmentFlags & m) != 0; }
 inline BattleUnit *At(Units *p, int i) { if (i < 0 || i >= 4) return 0; return p->u[i]; }
 inline BattleUnit *AtP(BattleUnit **p, int i) { return i < 0 || i >= 4 ? 0 : p[i]; }
 inline float Boost(int n) { return ((float)(n * n) + 100.0f) / 100.0f; }
@@ -44,10 +44,10 @@ extern "C" int BattleUnit_TryAddEffect(BattleUnit *u, int kind, int power, int c
     switch (kind) {
     case 0x34: grp = 1; pct = power; stat = 1; break;
     case 1: if (!(Bit(u, 0x40))) pct = power; else immune = true; grp = 1; stat = 1; break;
-    case 2: if (!(Bit(u, 0x40) || (u->f140 & 1))) pct = power; else immune = true; grp = 1; stat = 1; break;
-    case 0x2F: if (!(Bit(u, 0x40) || (u->f140 & 1) || Bit(u, 2))) pct = power; else immune = true; grp = 1; stat = 1; break;
-    case 3: if (!(Bit(u, 0x40) || (u->f140 & 1) || Bit(u, 2) || Bit(u, 0x20))) pct = power; else immune = true; grp = 1; stat = 1; break;
-    case 4: if (!(Bit(u, 0x40) || (u->f140 & 1) || Bit(u, 2) || Bit(u, 0x20) || Bit(u, 4))) pct = power; else immune = true; grp = 1; stat = 1; break;
+    case 2: if (!(Bit(u, 0x40) || (u->ailmentFlags & 1))) pct = power; else immune = true; grp = 1; stat = 1; break;
+    case 0x2F: if (!(Bit(u, 0x40) || (u->ailmentFlags & 1) || Bit(u, 2))) pct = power; else immune = true; grp = 1; stat = 1; break;
+    case 3: if (!(Bit(u, 0x40) || (u->ailmentFlags & 1) || Bit(u, 2) || Bit(u, 0x20))) pct = power; else immune = true; grp = 1; stat = 1; break;
+    case 4: if (!(Bit(u, 0x40) || (u->ailmentFlags & 1) || Bit(u, 2) || Bit(u, 0x20) || Bit(u, 4))) pct = power; else immune = true; grp = 1; stat = 1; break;
     case 5: case 6: case 7: case 8:
         if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)b->side).Get(u->side, b->actionIdx))) { pct = power; grp = 2; stat = 1; } else immune = true;
         break;
@@ -63,10 +63,10 @@ extern "C" int BattleUnit_TryAddEffect(BattleUnit *u, int kind, int power, int c
         if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)b->side).Get(u->side, b->actionIdx))) { pct = power; grp = 4; stat = 1; } else immune = true;
         break;
     }
-    if (pct > 0 && !immune && Has0(((Group *)u->effects), 0x1F)) { res = 0; t->f1254 |= 0x8000; }
+    if (pct > 0 && !immune && Has0(((Group *)u->effects), 0x1F)) { res = 0; t->hitFlags |= 0x8000; }
     else if (pct > 0 && !immune) {
         int lv = Resist(u, grp);
-        if (lv >= 255) { res = 0; t->f1254 |= 0x10000; }
+        if (lv >= 255) { res = 0; t->hitFlags |= 0x10000; }
         else if (lv <= 0 || pct >= 255) res = 1;
         else {
             pct = (int)((float)pct * (256.0f - (float)lv) / ((float)Chara_GetLuck(u->actor) + 256.0f));
@@ -87,17 +87,17 @@ extern "C" int BattleUnit_TryAddEffect(BattleUnit *u, int kind, int power, int c
         bool play = false;
         switch (kind) {
         case 0x34: break;
-        case 1: t->f1254 |= 0x100; play = true; break;
-        case 2: t->f1254 |= 8; play = true; break;
+        case 1: t->hitFlags |= 0x100; play = true; break;
+        case 2: t->hitFlags |= 8; play = true; break;
         case 0x2F: play = true; break;
-        case 3: t->f1254 |= 0x80; play = true; break;
-        case 4: t->f1254 |= 0x40; play = true; break;
-        case 5: case 6: case 7: case 8: t->f1254 |= 0x200; play = true; break;
-        case 9: t->f1254 |= 0x400; play = true; break;
-        case 0xA: t->f1254 |= 0x10; break;
-        case 0xB: case 0xC: case 0xD: case 0xE: case 0xF: case 0x14: case 0x15: case 0x1C: t->f1254 |= 0x800; break;
-        case 0x10: case 0x11: case 0x12: case 0x13: case 0x16: t->f1254 |= 0x20; play = true; break;
-        case 0x17: case 0x18: case 0x19: case 0x1A: case 0x1B: case 0x1D: case 0x1E: case 0x1F: case 0x21: case 0x22: case 0x31: case 0x32: case 0x33: t->f1254 |= 0x1000; break;
+        case 3: t->hitFlags |= 0x80; play = true; break;
+        case 4: t->hitFlags |= 0x40; play = true; break;
+        case 5: case 6: case 7: case 8: t->hitFlags |= 0x200; play = true; break;
+        case 9: t->hitFlags |= 0x400; play = true; break;
+        case 0xA: t->hitFlags |= 0x10; break;
+        case 0xB: case 0xC: case 0xD: case 0xE: case 0xF: case 0x14: case 0x15: case 0x1C: t->hitFlags |= 0x800; break;
+        case 0x10: case 0x11: case 0x12: case 0x13: case 0x16: t->hitFlags |= 0x20; play = true; break;
+        case 0x17: case 0x18: case 0x19: case 0x1A: case 0x1B: case 0x1D: case 0x1E: case 0x1F: case 0x21: case 0x22: case 0x31: case 0x32: case 0x33: t->hitFlags |= 0x1000; break;
         }
         if (play) { int p = 0; Sound_PlaySeIndex(g_Sound, 0x23, p, 0, 0x7F, 0x40); }
     }

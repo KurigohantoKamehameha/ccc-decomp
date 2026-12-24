@@ -9,9 +9,9 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 undefined4 GameCamera_IsShaking(GameCamera *param_1)
 
 {
-  if (((param_1->f504 < param_1->f500) &&
-      (param_1->f524 == '\0')) ||
-     ((param_1->f500 == -1 && (param_1->f524 == '\0')))) {
+  if (((param_1->shakeFrames < param_1->shakeFrame) &&
+      (param_1->shakeForever == '\0')) ||
+     ((param_1->shakeFrame == -1 && (param_1->shakeForever == '\0')))) {
     return 0;
   }
   return 1;

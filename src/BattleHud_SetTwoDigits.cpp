@@ -9,7 +9,7 @@ extern "C" void Layout_SetPartColorNamed(Layout *, const char *, Color);
 extern "C" void Layout_SetPartNamed(Layout *, const char *, const char *);
 extern "C" void BattleHud_SetTwoDigits(BattleHud *counter, int value, const char *tens, const char *ones)
 {
-    Layout *layout = &counter->l180;
+    Layout *layout = &counter->resultLayout;
     Color color = Layout_GetPartColorNamed(layout, ones);
     int high = value / 10;
     Layout_SetPartNamed(layout, tens, D_1340038 + high);

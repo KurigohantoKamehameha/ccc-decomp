@@ -42,10 +42,10 @@ void Battle_PlaceCamera(Battle *setup)
     CameraVector pivot;
 
     Battle_GetAxis(setup, &pivot, &relative);
-    GameCamera_GetUnitPoint(g_Camera, setup->f388, setup->f38C, &position,
-                  setup->f390, setup->f394, setup->f398);
+    GameCamera_GetUnitPoint(g_Camera, setup->cameraUnit, setup->cameraPoint, &position,
+                  setup->cameraX, setup->cameraY, setup->cameraZ);
     GameCamera_PlaceAround(g_Camera, &focus, &position, &pivot,
-                  setup->f39C, setup->f3A0, setup->f3A4, setup->f3A8);
+                  setup->cameraDist, setup->cameraPitch, setup->cameraYaw, setup->cameraRoll);
 
     g_Camera->focus = focus;
     g_Camera->position = position;

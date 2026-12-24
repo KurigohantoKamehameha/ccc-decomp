@@ -16,27 +16,27 @@ inline void Norm(Vec3WA &o, const Vec3WA &a) { const Vec3WA *q = &a; Vec3WA r; V
 inline void Scale(Vec3WA &o, const Vec3WA &a, float k) { const Vec3WA *q = &a; Vec3WA r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
 extern "C" void GameCamera_UpdateOrbit(GameCamera *s)
 {
-    if (s->f528 == -1 || s->f528 > 0) {
-        GameCamera_OrbitX(s, s->f530 * 0.017453292f);
-        if (s->f528 > 0) {
-            s->f528--;
-            s->f528 = Max<int>(s->f528, 0);
+    if (s->orbitXFrames == -1 || s->orbitXFrames > 0) {
+        GameCamera_OrbitX(s, s->orbitXStep * 0.017453292f);
+        if (s->orbitXFrames > 0) {
+            s->orbitXFrames--;
+            s->orbitXFrames = Max<int>(s->orbitXFrames, 0);
         }
     }
-    if (s->f52C == -1 || s->f52C > 0) {
-        GameCamera_OrbitY(s, s->f534 * 0.017453292f);
-        if (s->f52C > 0) {
-            s->f52C--;
-            s->f52C = Max<int>(s->f52C, 0);
+    if (s->orbitYFrames == -1 || s->orbitYFrames > 0) {
+        GameCamera_OrbitY(s, s->orbitYStep * 0.017453292f);
+        if (s->orbitYFrames > 0) {
+            s->orbitYFrames--;
+            s->orbitYFrames = Max<int>(s->orbitYFrames, 0);
         }
     }
-    if (s->f538 > 0) {
+    if (s->dollyFrames > 0) {
         Vec3WA at, off, dir, diff, pos;
-        s->f538--;
+        s->dollyFrames--;
         Copy(at, s->eye);
         Sub(diff, s->eye, s->target);
         Norm(dir, diff);
-        Scale(off, dir, s->f53C);
+        Scale(off, dir, s->dollyStep);
         Vec3WA *pp = &pos;
         Add(pos, at, off);
         s->eye = pos;

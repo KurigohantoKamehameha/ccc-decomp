@@ -1,14 +1,14 @@
 #include "game/battle_unit.h"
 struct Act { char pad0[0x1B90]; int f1B90; char pad1B94[0x6C]; };
 struct BattleUnitView : BattleUnit {
-    BattleUnitView *Sub() const { return (BattleUnitView *)f8; }
+    BattleUnitView *Sub() const { return (BattleUnitView *)master; }
 };
 extern "C" { int Story_IsEarly(void); int Flag_Get(int); int rand(void); int CharaSound_PlayVoice(int, int, int, int); extern int g_UnitVoicesPlayed; }
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 
 inline int Cn(Rn &g, int a, int b) { int i = g.Next() % 2; int r; if (i == 0) r = a; else r = b; return r; }
 inline int Is4(int id) { if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14) return 1; return 0; }
-inline int Fv(BattleUnitView *u) { int v = 0x48; BattleUnitView *t; if (u->kind == 0x1F && (t = (BattleUnitView *)u->f4) && t->f8 && t->Sub()->kind == 1) v = 0x49; return v; }
+inline int Fv(BattleUnitView *u) { int v = 0x48; BattleUnitView *t; if (u->kind == 0x1F && (t = (BattleUnitView *)u->foe) && t->master && t->Sub()->kind == 1) v = 0x49; return v; }
 extern "C" int BattleUnit_PlayVoice(BattleUnitView *u, int kind, int x)
 {
     int r = -1; int v = r; int id = u->kind;
@@ -46,11 +46,11 @@ extern "C" int BattleUnit_PlayVoice(BattleUnitView *u, int kind, int x)
     case 0x33: v = 0x5B; break;
     case 0x34: v = 0x6A; break;
     case 0xE:
-        if (p) { if (bd) { int a[3]; a[0] = 0x48; a[1] = 0x49; a[2] = 0x4A; n = 3; v = a[g.Next() % n]; } else if (u->kind == 0x12 && u->f8 && u->f8->kind == 1) { int a[3]; a[0] = 0x4B; a[1] = 0x4C; a[2] = 0xBE; n = 3; v = a[g.Next() % n]; } else { int a[3]; a[0] = 0x4B; a[1] = 0x4C; a[2] = 0x4D; n = 3; v = a[g.Next() % n]; } }
+        if (p) { if (bd) { int a[3]; a[0] = 0x48; a[1] = 0x49; a[2] = 0x4A; n = 3; v = a[g.Next() % n]; } else if (u->kind == 0x12 && u->master && u->master->kind == 1) { int a[3]; a[0] = 0x4B; a[1] = 0x4C; a[2] = 0xBE; n = 3; v = a[g.Next() % n]; } else { int a[3]; a[0] = 0x4B; a[1] = 0x4C; a[2] = 0x4D; n = 3; v = a[g.Next() % n]; } }
         else { v = Fv(u); }
         break;
     case 0xF:
-        if (p) { if (bd) { if (u->kind == 0x12 && u->f8 && u->f8->kind == 1) { int a[3]; a[0] = 0x4E; a[1] = 0x4F; a[2] = 0xBF; n = 3; v = a[g.Next() % n]; } else { int a[3]; a[0] = 0x4E; a[1] = 0x4F; a[2] = 0x50; n = 3; v = a[g.Next() % n]; } } else { int a[3]; a[0] = 0x51; a[1] = 0x52; a[2] = 0x53; n = 3; v = a[g.Next() % n]; } }
+        if (p) { if (bd) { if (u->kind == 0x12 && u->master && u->master->kind == 1) { int a[3]; a[0] = 0x4E; a[1] = 0x4F; a[2] = 0xBF; n = 3; v = a[g.Next() % n]; } else { int a[3]; a[0] = 0x4E; a[1] = 0x4F; a[2] = 0x50; n = 3; v = a[g.Next() % n]; } } else { int a[3]; a[0] = 0x51; a[1] = 0x52; a[2] = 0x53; n = 3; v = a[g.Next() % n]; } }
         else if (((Act *)u->actor)->f1B90 == 0x67) {
             if (!g_UnitVoicesPlayed) { int a[2]; a[0] = 0x57; a[1] = 0x58; n = 2; int i = g.Next() % n; v = a[i]; if (i == 0) g_UnitVoicesPlayed |= 1; else g_UnitVoicesPlayed |= 2; }
             else if (!(g_UnitVoicesPlayed & 1)) { v = 0x57; g_UnitVoicesPlayed |= 1; }
@@ -67,7 +67,7 @@ extern "C" int BattleUnit_PlayVoice(BattleUnitView *u, int kind, int x)
     case 0x14: if (p) { v = bd ? 0x1A : 0x1B; } else { if (id == 0x24) { v = Cn(g, 0x1A, 0xB5); break; } v = 0x1A; } break;
     case 0x15: v = 0x20; break;
     case 0x16: if (p) { if (bd) { int a[2]; a[0] = 0x1C; a[1] = 0x1E; n = 2; v = a[g.Next() % n]; } else { int a[2]; a[0] = 0x1D; a[1] = 0x1F; n = 2; v = a[g.Next() % n]; } } else { if (id == 0x26) { v = Cn(g, 0x1C, 0x1D); break; } v = 0x1C; } break;
-    case 0x19: if (u->kind == 0x26) v = 0x40; else if (bd) { int a[2]; a[0] = 0x40; a[1] = 0x42; n = 2; v = a[g.Next() % n]; } else if (u->kind == 0x11 && u->f8 && u->f8->kind == 1) { int a[2]; a[0] = 0x41; a[1] = 0x44; n = 2; v = a[g.Next() % n]; } else { int a[2]; a[0] = 0x41; a[1] = 0x43; n = 2; v = a[g.Next() % n]; } break;
+    case 0x19: if (u->kind == 0x26) v = 0x40; else if (bd) { int a[2]; a[0] = 0x40; a[1] = 0x42; n = 2; v = a[g.Next() % n]; } else if (u->kind == 0x11 && u->master && u->master->kind == 1) { int a[2]; a[0] = 0x41; a[1] = 0x44; n = 2; v = a[g.Next() % n]; } else { int a[2]; a[0] = 0x41; a[1] = 0x43; n = 2; v = a[g.Next() % n]; } break;
     case 0x1A: if (u->kind == 0x26) { int a[4]; a[0] = 0xB6; a[1] = 0xB7; a[2] = 0xB8; a[3] = 0xB9; n = 4; v = a[g.Next() % n]; } else if (bd) { int a[2]; a[0] = 0xB6; a[1] = 0xB7; n = 2; v = a[g.Next() % n]; } else { int a[2]; a[0] = 0xB8; a[1] = 0xB9; n = 2; v = a[g.Next() % n]; } break;
     case 0x1B: if (u->kind == 0x26) { int a[2]; a[0] = 0xBA; a[1] = 0xBB; n = 2; v = a[g.Next() % n]; } else v = bd ? 0xBA : 0xBB; break;
     }

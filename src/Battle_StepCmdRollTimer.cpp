@@ -12,10 +12,10 @@ extern "C" {
 s32 Battle_StepCmdRollTimer(Battle *arg0) {
     s32 temp_a1;
 
-    temp_a1 = arg0->f440 + 1;
-    arg0->f440 = temp_a1;
-    if (temp_a1 >= arg0->f444) {
-        arg0->f440 = 0;
+    temp_a1 = arg0->cmdRollFrame + 1;
+    arg0->cmdRollFrame = temp_a1;
+    if (temp_a1 >= arg0->cmdRollFrames) {
+        arg0->cmdRollFrame = 0;
         return 1;
     }
     return 0;

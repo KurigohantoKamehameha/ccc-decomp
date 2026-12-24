@@ -27,20 +27,20 @@ extern "C" bool BattleHud_LoadVs(BattleHud *s)
 {
     Battle *b = Battle_Get();
     if (!b) return false;
-    bool ok = false; switch (b->f400) { case 0: case 4: case 5: case 7: case 8: case 10: ok = true; break; }  if (!ok || s->f910) return true;
+    bool ok = false; switch (b->vsType) { case 0: case 4: case 5: case 7: case 8: case 10: ok = true; break; }  if (!ok || s->vsLoaded) return true;
     if (!BattleEffect_IsVsLoaded()) return false;
     char path[256];
     sprintf(path, s_battle_interface_vs_btl_vs_dat); LayoutRes_Load(path, 0x7DA, 1);
     sprintf(path, s_battle_interface_vs_btl_vs_mob); ResTable_Add(path, 0x7D2);
     sprintf(path, s_battle_interface_vs_btl_vs_txb); TexBank_Load(path, 0x1F8, 0);
-    Layout_Setup(&s->l360, 0x7DA, 0x7D2, 0x1F8, 1, 1);
-    Layout_SetPartNamed(&s->l360, s_shar_32x32_00, 0x134000C);
-    if (s->f90C != -1) Layout_PlayMotion(&s->l360, s->f90C, 1, 0);
+    Layout_Setup(&s->vsLayout, 0x7DA, 0x7D2, 0x1F8, 1, 1);
+    Layout_SetPartNamed(&s->vsLayout, s_shar_32x32_00, 0x134000C);
+    if (s->vsStep != -1) Layout_PlayMotion(&s->vsLayout, s->vsStep, 1, 0);
     int ids[2]; for (int i = 0; i < 2; i++) ids[i] = -1;
     int id = -1;
     BattleUnit *u0 = At(b->units, 0); Chara *ch; if (u0 && (ch = ((Chara *)u0->actor))) id = ch->id;
     CharaId_GetVsImage(id, ids);
-    if (ids[0] != -1) Layout_SetPartNamed(&s->l360, s_name_00, ids[0]);
+    if (ids[0] != -1) Layout_SetPartNamed(&s->vsLayout, s_name_00, ids[0]);
     BattleUnit *u3 = At(b->units, 3);
     int a = -1, as = -1;
 
@@ -52,14 +52,14 @@ extern "C" bool BattleHud_LoadVs(BattleHud *s)
     BattleHud_GetHouguImages(a, c, as, cs, &o1, &o2, &o3, &n);
     if (ids[0] != -1) {
         const char *name = n ? n : s_name_01;
-        Layout_SetPartNamed(&s->l360, s_name_02, o1);
-        Layout_SetPartNamed(&s->l360, name, o2);
-        Layout_SetPartNamed(&s->l360, s_tarot01_00, o3);
-        Layout_SetPartNamed(&s->l360, s_tarot01_01, o3);
-        Layout_SetPartNamed(&s->l360, s_tarot01_02, o3);
-        if (n) Layout_ShowPartNamed(&s->l360, s_name_01, false);
-        else Layout_ShowPartNamed(&s->l360, s_name_01, true);
+        Layout_SetPartNamed(&s->vsLayout, s_name_02, o1);
+        Layout_SetPartNamed(&s->vsLayout, name, o2);
+        Layout_SetPartNamed(&s->vsLayout, s_tarot01_00, o3);
+        Layout_SetPartNamed(&s->vsLayout, s_tarot01_01, o3);
+        Layout_SetPartNamed(&s->vsLayout, s_tarot01_02, o3);
+        if (n) Layout_ShowPartNamed(&s->vsLayout, s_name_01, false);
+        else Layout_ShowPartNamed(&s->vsLayout, s_name_01, true);
     }
-    s->f910 = true;
+    s->vsLoaded = true;
     return true;
 }

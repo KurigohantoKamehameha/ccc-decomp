@@ -13,25 +13,25 @@ void BattleMenu_Dtor(struct BattleHud *screen, unsigned int flags)
 {
     if (screen != (void *)0x0) {
         BattleMenu_Unload(screen);
-        __vec_delete(screen->fA10, 3, 0x40, ScrollBarState_Dtor, 0, 0);
-        ScrollBar_Dtor(screen->f980, 2);
-        Layout_Dtor(&screen->l920, 2);
-        FileBuf_Dtor(screen->f710, 2);
-        PopupDialog_Dtor(screen->f5E0, 2);
-        FadeRect_Dtor(screen->f5B0, 2);
-        FadeRect_Dtor(screen->f580, 2);
-        __vec_delete(screen->f4E0, 2, 0x50, Surface_Dtor, 0, 0);
-        Layout_Delete(&screen->l480, 2);
+        __vec_delete(screen->scrollStates, 3, 0x40, ScrollBarState_Dtor, 0, 0);
+        ScrollBar_Dtor(screen->scrollBar, 2);
+        Layout_Dtor(&screen->indicator, 2);
+        FileBuf_Dtor(screen->text, 2);
+        PopupDialog_Dtor(screen->dialog, 2);
+        FadeRect_Dtor(screen->messageFade, 2);
+        FadeRect_Dtor(screen->resultFade, 2);
+        __vec_delete(screen->damageSurfaces, 2, 0x50, Surface_Dtor, 0, 0);
+        Layout_Delete(&screen->helpLayout, 2);
         Layout_Delete(&screen->l420, 2);
         Layout_Delete(&screen->l3C0, 2);
-        Layout_Delete(&screen->l360, 2);
-        Layout_Delete(&screen->l300, 2);
-        __vec_delete(screen->l240, 2, 0x60, Layout_Delete, 0, 0);
-        Layout_Delete(&screen->l1E0, 2);
-        Layout_Delete(&screen->l180, 2);
-        __vec_delete(screen->lC0, 2, 0x60, Layout_Delete, 0, 0);
-        Layout_Delete(&screen->l60, 2);
-        Layout_Delete(&screen->l0, 2);
+        Layout_Delete(&screen->vsLayout, 2);
+        Layout_Delete(&screen->turnLimitLayout, 2);
+        __vec_delete(screen->recoveryLayouts, 2, 0x60, Layout_Delete, 0, 0);
+        Layout_Delete(&screen->evenLayout, 2);
+        Layout_Delete(&screen->resultLayout, 2);
+        __vec_delete(screen->damageLayouts, 2, 0x60, Layout_Delete, 0, 0);
+        Layout_Delete(&screen->supportLayout, 2);
+        Layout_Delete(&screen->cmdLayout, 2);
         if ((flags & 1) != 0) {
             Mem_Free(screen);
         }

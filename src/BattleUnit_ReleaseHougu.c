@@ -23,11 +23,11 @@ void BattleUnit_ReleaseHougu(BattleUnit *s)
         MotionSet_SetPak(((Model *)s->actor->model), 3, 0);
         ((Model *)s->actor->model)->chunk->animation = 0;
     }
-    if (s->f12F0) {
+    if (s->houguPack) {
         BattleUnit_DeleteEffects(s, 1);
-        EffectSystem_RemovePack(s->f12F0);
-        File_Free(s->f12F0);
-        s->f12F0 = 0;
+        EffectSystem_RemovePack(s->houguPack);
+        File_Free(s->houguPack);
+        s->houguPack = 0;
     }
     if (s->kind == 0x12 || s->kind == 0x21) {
         Layout_Release(s->layout);

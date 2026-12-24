@@ -19,17 +19,17 @@ inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 
 void BattleHud_OpenSupport(BattleHud *s, bool on)
 {
     if (on) {
-        Layout_PlayMotion(&s->l60, 6, 1, 0);
+        Layout_PlayMotion(&s->supportLayout, 6, 1, 0);
         s->f7EC |= 1;
         Play(0x1E, 1);
         int n = BattleHud_CountSupport(0);
-        ScrollBar_SetupEx((BarData *)s->f980, 126.0f, n * 21, 0xFF92C928, 0xFF293E00, n, 0, 14);
+        ScrollBar_SetupEx((BarData *)s->scrollBar, 126.0f, n * 21, 0xFF92C928, 0xFF293E00, n, 0, 14);
         BarData t, r;
-        ScrollBarState_Assign(&r, (BarData *)s->f980);
+        ScrollBarState_Assign(&r, (BarData *)s->scrollBar);
         t = r;
-        *(BarData *)s->fA10 = t;
+        *(BarData *)s->scrollStates = t;
         ScrollBarState_Dtor(&t, 2);
-        s->f7F4 = 0;
+        s->supportKind = 0;
     } else {
         s->f7EC &= ~1;
         g_BattleHelpVisible = 0;
@@ -37,19 +37,19 @@ void BattleHud_OpenSupport(BattleHud *s, bool on)
             Battle *b = Battle_Get();
             if (b) {
                 int i = b->actionIdx - 1;
-                s->f8C0[i].on = 1;
-                s->f8C0[i].time = 0;
+                s->supportMarks[i].on = 1;
+                s->supportMarks[i].time = 0;
             }
         }
         g_SupportOpenHeld = 0;
-        s->f7F4 = 0;
+        s->supportKind = 0;
     }
     for (int i = 0; i < 3; i++) {
-        s->f804[i] = 0;
-        s->f7F8[i] = 0;
+        s->supportRow[i] = 0;
+        s->supportCursor[i] = 0;
     }
     s->f810 = 0;
-    s->f7CC[0] = 0;
-    s->f7D4[0] = 0;
+    s->blinkOn[0] = 0;
+    s->blinkTimer[0] = 0;
 }
 }

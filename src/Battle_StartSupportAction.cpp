@@ -5,7 +5,7 @@
 extern "C" {
 
 struct In { int v[4]; int Part() const { int r = -1; if (v[1] >= 0 && v[2] >= 0) r = 0x1F400CE; else if (v[3] >= 0) r = 0x1F400CA; return r; } };
-struct BattleHudView : BattleHud { int *Bp() { return &f720; }     inline int Cc(int i) { HudSlot *p = f898; return p[i].d; } };
+struct BattleHudView : BattleHud { int *Bp() { return &f720; }     inline int Cc(int i) { HudSlot *p = logSlots; return p[i].d; } };
 extern char s_skl_name_pc[1], s_skl_name_enm[1];
 void BattleUnit_Show(BattleUnit *, int, int, void *);
 void Battle_PlaceSupportUnit(Battle *, int);
@@ -25,7 +25,7 @@ inline int Part(Act a) { Act *p = &a; int r = -1; if (p->v[1] >= 0 && p->v[2] >=
 inline In Id(In a) { return a; }
 struct A { int k; int v1, v2, v3; };
 inline A GA(Battle *b, int i) { return *(A *)(In *)&b->side[i].supportKind; }
-inline bool On(Battle *b) { return (b->f32C & 8) != 0; }
+inline bool On(Battle *b) { return (b->stateFlags & 8) != 0; }
 inline Act Get(Battle *b, int i) { Act a = *(Act *)(In *)&b->side[i].supportKind; return a; }
 void Battle_StartSupportAction(Battle *b)
 {
@@ -37,14 +37,14 @@ void Battle_StartSupportAction(Battle *b)
             if (i >= 2 && i < 4)
                 Battle_PlaceSupportUnit(b, i);
             u->f124C = 0;
-            u->f1250 = 0;
-            u->f1254 = 0;
+            u->damageTotal = 0;
+            u->hitFlags = 0;
         }
     }
     BattleUnit *m, *n2;
     for (int i = 0; i < 2; i++) {
         m = At(b->units, i);
-        BattleUnit *n = m->f8;
+        BattleUnit *n = m->master;
         if (n) {
             int id = n->side;
             int other = i == 0;
@@ -62,14 +62,14 @@ void Battle_StartSupportAction(Battle *b)
                     if (b->side[i].supportKind == 1 && SkillData_Get1A(b->side[i].supportSkill)) {
                         BattleHudView *h = ((BattleHudView *)b->hud);
                         if (h->Cc(other) != -1) {
-                            h->f898[other].b = (-1);
-                            h->f898[other].c = 0;
-                            h->f898[other].d = 2;
+                            h->logSlots[other].b = (-1);
+                            h->logSlots[other].c = 0;
+                            h->logSlots[other].d = 2;
                             Battle_SetChain(b, 0);
-                            b->f384 = 0;
-                            b->side[other].fD4 = 0;
-                            b->side[other].fD0 = 0;
-                            b->f380 = -1;
+                            b->winFlags = 0;
+                            b->side[other].chainPos = 0;
+                            b->side[other].chainCount = 0;
+                            b->judgeResult = -1;
                         }
                     }
                     done = 1;
@@ -77,7 +77,7 @@ void Battle_StartSupportAction(Battle *b)
                 }
                 if (done) {
                     BattleUnit_Hold(At(b->units, id), -1, 3, 0);
-                    b->f35C = i;
+                    b->supportSide = i;
                     break;
                 }
             }
@@ -86,7 +86,7 @@ void Battle_StartSupportAction(Battle *b)
     BattleHudView *h = ((BattleHudView *)b->hud);
     if (h && h->f720 < 0) {
         if (On(b)) {
-            int i = b->f35C;
+            int i = b->supportSide;
             int part = -1;
             const A &q = GA(b, i);
             if (q.v1 >= 0 && q.v2 >= 0)
@@ -97,13 +97,13 @@ void Battle_StartSupportAction(Battle *b)
                 int kind = 3;
                 HudHelp_Set(&h->f720, kind, i, part);
                 if (i == 0) {
-                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_pc, 1);
-                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_enm, 0);
-                    Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_pc, ((BattleHudView *)b->hud)->f728);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->helpLayout, s_skl_name_pc, 1);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->helpLayout, s_skl_name_enm, 0);
+                    Layout_SetPartNamed(&((BattleHudView *)b->hud)->helpLayout, s_skl_name_pc, ((BattleHudView *)b->hud)->f728);
                 } else if (i == 1) {
-                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_enm, 1);
-                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_pc, 0);
-                    Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_enm, ((BattleHudView *)b->hud)->f728);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->helpLayout, s_skl_name_enm, 1);
+                    Layout_ShowPartNamed(&((BattleHudView *)b->hud)->helpLayout, s_skl_name_pc, 0);
+                    Layout_SetPartNamed(&((BattleHudView *)b->hud)->helpLayout, s_skl_name_enm, ((BattleHudView *)b->hud)->f728);
                 }
             }
         }

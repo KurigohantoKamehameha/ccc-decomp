@@ -25,7 +25,7 @@ inline void Calc(GameCameraView *o, Vec3WA *eye, Vec3WA *at, const BattleCameraK
     GameCamera_GetUnitPoint(o, c.unit, c.part, at, 0.0f, 0.0f, 0.0f);
     at->y = MaxR(at->y, 0.0f);
     float dist = c.f10, pitch = c.f8, yaw = c.fC, roll = c.f14;
-    GameCamera_PlaceAround(o, eye, at, ((Vec3WA *)&o->f400), dist, pitch, yaw, roll);
+    GameCamera_PlaceAround(o, eye, at, ((Vec3WA *)&o->shotForward), dist, pitch, yaw, roll);
     if (c.f18 != 0.0f || c.f1C != 0.0f || c.f20 != 0.0f)
         GameCamera_GetUnitPoint(o, c.unit, c.part, at, c.f18, c.f1C, c.f20);
 }
@@ -56,7 +56,7 @@ extern "C" void GameCamera_StartKeyShot(GameCameraView *o, int kind)
     o->PutAt(&t);
     at = t;
     BattleUnit_GetForward(a, &t);
-    (*(Vec3WA *)&o->f400) = t;
+    (*(Vec3WA *)&o->shotForward) = t;
     Calc(o, &eye, &at, p);
     o->eye = eye;
     o->target = at;

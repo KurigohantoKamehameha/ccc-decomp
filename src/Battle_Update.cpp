@@ -46,7 +46,7 @@ extern "C" void Battle_Update(Battle *s)
 {
     switch (s->fE4) {
     case 0: break;
-    case 1: Battle_LockMemory(); BattleEffect_Open(&s->f50); s->fE4 = 2; break;
+    case 1: Battle_LockMemory(); BattleEffect_Open(&s->battleId); s->fE4 = 2; break;
     case 2: BattleEffect_StartLoad(); s->fE4 = 3; break;
     case 3: BattleEffect_UpdateUnitPacks(); if (BattleEffect_IsUnitPacksLoaded()) { s->fE4 = 4; BattleEffect_RequestCommon(); } break;
     case 4: Battle_Enter(s); s->fE4 = 5; break;
@@ -54,13 +54,13 @@ extern "C" void Battle_Update(Battle *s)
         if (!BattleEffect_IsCommonLoaded()) BattleEffect_UpdateCurrentLoad();
         if (s->trackPending && !Sound_IsStreamPlaying(g_Sound, 0)) { int id = s->track; unsigned char play = 1; Sound_PlayVoice(g_Sound, id, 0, play, 0xF, 0x7F); s->trackPending = 0; }
         BattleHud_Update(s->hud);
-        if (s->f368 != -1) {
-            if (--s->f364 < 0) { GameCamera_SetMode(g_Camera, 7, 0); s->f370 = s->units.At(s->f36C); GameCamera_StartShot(g_Camera, s->f368); s->f368 = -1; s->f36C = 0; }
+        if (s->nextShotId != -1) {
+            if (--s->nextShotDelay < 0) { GameCamera_SetMode(g_Camera, 7, 0); s->shotUnit = s->units.At(s->nextShotUnit); GameCamera_StartShot(g_Camera, s->nextShotId); s->nextShotId = -1; s->nextShotUnit = 0; }
         }
         bool stop = false;
-        if (s->f348 & 1) { if (--s->f34C < 0) { s->f348 &= ~1; s->f358 = 0; } stop = 1; }
-        else if (s->f348 & 2) { int n = --s->f350; if (n < 0) s->f348 &= ~2; else if (n % s->f354) stop = 1; }
-        if (s->f32C & 0x10) Battle_EndHouguField(s);
+        if (s->timeFlags & 1) { if (--s->freezeFrames < 0) { s->timeFlags &= ~1; s->f358 = 0; } stop = 1; }
+        else if (s->timeFlags & 2) { int n = --s->slowFrames; if (n < 0) s->timeFlags &= ~2; else if (n % s->slowRate) stop = 1; }
+        if (s->stateFlags & 0x10) Battle_EndHouguField(s);
         BattleFade_Update(g_BattleFadeEffect);
         int v = BattleEffect_GetFieldSlot();
         if (stop) {
@@ -70,23 +70,23 @@ extern "C" void Battle_Update(Battle *s)
         Script_Update((Script *)s->script, 1);
         if (v != 3) { int t = BattleEffect_GetField(v); if (t) FieldMap_Update(t); }
         for (int i = 0; i < 4; i++) if (s->units.Has(i)) BattleUnit_UpdateScript(s->units.At(i));
-        if (s->fDC == 5) Battle_UpdateHits(s);
+        if (s->phase == 5) Battle_UpdateHits(s);
         Battle_RunSkillHits(s);
-        if (s->fDC == 5) Battle_JudgeNextCmds(s);
+        if (s->phase == 5) Battle_JudgeNextCmds(s);
         Battle_RunUnitEvents(s);
         bool two = false;
         if (s->f3CC & 1) {
-            if (s->f3D0 <= 0) {
+            if (s->endDelay <= 0) {
                 BattleHud_ShowEven(s->hud); s->f3CC = 0;
                 BattleCameraView b = g_Battle->camera->f6E4; GameCamera_StartKeyMove1(g_Camera, 0);
-                if (b.f40 > 0) { s->f34C = b.f40; s->f348 |= 1; }
+                if (b.f40 > 0) { s->freezeFrames = b.f40; s->timeFlags |= 1; }
                 KillAll(s);
-            } else s->f3D0--;
+            } else s->endDelay--;
         } else if (s->f3CC & 2) {
-            if (s->f3D0 <= 0) {
+            if (s->endDelay <= 0) {
                 BattleHud_ShowEven(s->hud); s->f3CC = 0;
                 BattleCameraView b = g_Battle->camera->f734; GameCamera_StartKeyMove0(g_Camera, 0);
-                if (b.f40 > 0) { s->f34C = b.f40; s->f348 |= 1; }
+                if (b.f40 > 0) { s->freezeFrames = b.f40; s->timeFlags |= 1; }
                 {
     int i;
     BattleUnit *w;
@@ -115,7 +115,7 @@ extern "C" void Battle_Update(Battle *s)
     } while (in);
 }
                 two = 1;
-            } else s->f3D0--;
+            } else s->endDelay--;
         }
         GameCamera_UpdateIfDirty(g_Camera);
         if (two) for (int i = 0; i < 2; i++) BattleUnit_ShowDamageNumber(s->units.At(i), 0xC, 0, 0, 0);

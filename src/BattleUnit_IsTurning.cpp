@@ -13,7 +13,7 @@ s32 BattleUnit_IsTurning(BattleUnit *arg0) {
     s32 temp_a1;
     s32 var_v0;
 
-    temp_a1 = arg0->fCC;
+    temp_a1 = arg0->turnMode;
     var_v0 = 0;
     if (((temp_a1 == 2) || (temp_a1 == 3)) && (arg0->moveLength > 0)) {
         var_v0 = 1;

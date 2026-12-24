@@ -19,9 +19,9 @@ extern "C" bool GameCamera_PlaceForShot(GameCamera *s, int a, Vec3W *v, Cfg c)
         return false;
     GameCamera_AddShotOffset(s, c.idx, v, 0.0f, 0.0f, 0.0f);
     v->y = MaxR(v->y, 0.0f);
-    int kind = ((Turn *)b->f370)->kind;
+    int kind = ((Turn *)b->shotUnit)->kind;
     float z = c.f14, x = c.fC, y = Mirror(kind, c.f10), w = c.f18;
-    GameCamera_PlaceAround(s, a, v, &s->f400, z, x, y, w);
+    GameCamera_PlaceAround(s, a, v, &s->shotForward, z, x, y, w);
     if (c.f1C != 0.0f || c.f20 != 0.0f || c.f24 != 0.0f)
         GameCamera_AddShotOffset(s, c.idx, v, Flip(kind, c.f1C), c.f20, c.f24);
     return true;

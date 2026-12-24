@@ -12,8 +12,8 @@ extern "C" {
 s32 Battle_TakeNextShot(Battle *arg0) {
     s32 temp_v0;
 
-    temp_v0 = arg0->f374;
-    arg0->f374 = -1;
+    temp_v0 = arg0->forcedShot;
+    arg0->forcedShot = -1;
     return temp_v0;
 }
 

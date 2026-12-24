@@ -23,7 +23,7 @@ extern "C" bool Battle_CanUseHougu(int i)
             case 0x11: if (e->kind == 0x97) r = idle; else r = (turn > 3 && idle) ? !lock : 0; break;
             case 0x12: if (e->kind == 0x97) r = idle; else r = (u->f1144 > 5 && u->f1144 != 10 && !busy && idle) ? !lock : 0; break;
             case 0x13: if (e->kind == 0x97) r = idle; else r = ((int)u->uses > 8 && !busy && idle) ? !lock : 0; break;
-            case 0x14: bool q = idle; if (e->kind != 0x97) { int low = (turn > 4 && ((int *)u->f4) && Chara_GetHpPercent(*((int *)u->f4)) < 30.0f) ? 1 : 0; q = low & !busy & (idle != 0); } r = q; break; case 0x26: { int low = Chara_GetHpPercent(((int)u->actor)) <= 50.0f; r = low & !busy & (idle != 0); break; }
+            case 0x14: bool q = idle; if (e->kind != 0x97) { int low = (turn > 4 && ((int *)u->foe) && Chara_GetHpPercent(*((int *)u->foe)) < 30.0f) ? 1 : 0; q = low & !busy & (idle != 0); } r = q; break; case 0x26: { int low = Chara_GetHpPercent(((int)u->actor)) <= 50.0f; r = low & !busy & (idle != 0); break; }
 
             }
         }

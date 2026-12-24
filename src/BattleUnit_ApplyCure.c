@@ -32,7 +32,7 @@ undefined4 BattleUnit_ApplyCure(BattleUnit *param_1,undefined4 param_2,undefined
     iVar2 = BattleUnit_CureAilments(param_1,2);
   }
   if (iVar2 != 0) {
-    param_1->f1254 = param_1->f1254 | 0x2000;
+    param_1->hitFlags = param_1->hitFlags | 0x2000;
   }
   return uVar1;
 }

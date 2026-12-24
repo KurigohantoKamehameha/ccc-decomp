@@ -3,7 +3,7 @@
 extern "C" { int Chara_GetKind(Actor *); void Flag_Split(unsigned int, int *, int *); }
 struct BattleUnitView : BattleUnit {
     bool AnyF(int k) const { return Cnt(k) > 0; }
-    bool A(int m) const { return (f140 & m) != 0; }
+    bool A(int m) const { return (ailmentFlags & m) != 0; }
     bool B(int i) const { return (statusMask & (1 << i)) != 0; }
     int Cnt(int k) const;
 };

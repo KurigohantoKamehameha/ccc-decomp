@@ -13,23 +13,23 @@ extern void Battle_Finish(Battle *);
 int Battle_UpdateAction(Battle *battle)
 {
     int result = 0;
-    battle->fDC = 5;
-    if (battle->f32C & 1) {
+    battle->phase = 5;
+    if (battle->stateFlags & 1) {
         Battle_ResolveAction(battle);
-    } else if (battle->f32C & 2) {
+    } else if (battle->stateFlags & 2) {
         result = Battle_UpdateUnitActions(battle);
-    } else if ((battle->f32C & 4) || (battle->f32C & 0x80)) {
+    } else if ((battle->stateFlags & 4) || (battle->stateFlags & 0x80)) {
         result = Battle_UpdateExtraAttack(battle);
-    } else if (battle->f32C & 8) {
+    } else if (battle->stateFlags & 8) {
         result = Battle_UpdateSupportAction(battle);
-    } else if (battle->f32C & 0x10) {
-        battle->f32C &= ~0x10;
+    } else if (battle->stateFlags & 0x10) {
+        battle->stateFlags &= ~0x10;
         result = Battle_NextAction(battle);
-    } else if (battle->f32C & 0x20) {
+    } else if (battle->stateFlags & 0x20) {
         result = Battle_UpdateRevive(battle);
-    } else if (battle->f32C & 0x40) {
+    } else if (battle->stateFlags & 0x40) {
         result = Battle_UpdateFoeSkill10(battle);
-    } else if (battle->f32C & 0x100) {
+    } else if (battle->stateFlags & 0x100) {
         result = Battle_UpdateExtraSkill(battle);
     }
     if (battle->fF0) Battle_Finish(battle);

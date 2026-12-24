@@ -18,27 +18,27 @@ void BattleHud_DrawItemList(BattleHud *s)
 {
     V v(0, 0, 0);
     LocalColor c;
-    Layout_ReadPartPosColor(&s->l60, 4, &v, &c);
+    Layout_ReadPartPosColor(&s->supportLayout, 4, &v, &c);
     P2 a;
-    Layout_GetPartPos(&s->l60, Layout_FindPart(&s->l60, s_icon), &a);
+    Layout_GetPartPos(&s->supportLayout, Layout_FindPart(&s->supportLayout, s_icon), &a);
     P2 b;
-    Layout_GetPartPos(&s->l60, Layout_FindPart(&s->l60, s_list_font), &b);
+    Layout_GetPartPos(&s->supportLayout, Layout_FindPart(&s->supportLayout, s_list_font), &b);
     P2 d;
-    Layout_GetPartPos(&s->l60, Layout_FindPart(&s->l60, s_list_no_00), &d);
+    Layout_GetPartPos(&s->supportLayout, Layout_FindPart(&s->supportLayout, s_list_no_00), &d);
     P2 e;
-    Layout_GetPartPos(&s->l60, Layout_FindPart(&s->l60, s_stock), &e);
-    int top = s->f7F4[s->f7F8] - s->f7F4[s->f804];
+    Layout_GetPartPos(&s->supportLayout, Layout_FindPart(&s->supportLayout, s_stock), &e);
+    int top = s->supportKind[s->supportCursor] - s->supportKind[s->supportRow];
     bool none = 1;
     for (int i = 0; i < 6; i++) {
         int count = 0;
         int col = c.a << 24 | 0xF0F0F0;
-        if (s->f7F4[s->f804] == i)
+        if (s->supportKind[s->supportRow] == i)
             col = c.a << 24 | 0x48300D;
         if (Flag_Get(0x42))
             col = c.a << 24 | 0x969696;
         void *it = Item_GetOwnedInCategory((int)((unsigned)top + i), 0, &count);
         if (it) {
-            BattleHud_DrawItemRow(a.x, a.y, b.x, b.y, d.x, d.y, e.x, e.y, it, i, s->f7F4[s->f804] == i, count, col, *(int *)&c);
+            BattleHud_DrawItemRow(a.x, a.y, b.x, b.y, d.x, d.y, e.x, e.y, it, i, s->supportKind[s->supportRow] == i, count, col, *(int *)&c);
             none = 0;
         }
     }

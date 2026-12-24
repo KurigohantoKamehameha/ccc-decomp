@@ -24,7 +24,7 @@ extern "C" void GameCamera_SetShotSide(GameCamera *view, int side)
 {
     Battle *battle = Battle_Get();
     if (!battle) return;
-    Fighter *fighter = (Fighter *)battle->f370;
+    Fighter *fighter = (Fighter *)battle->shotUnit;
     Fighter *opponent = fighter->opponent;
     Position first(fighter->position);
     Position second(opponent->position);
@@ -35,14 +35,14 @@ extern "C" void GameCamera_SetShotSide(GameCamera *view, int side)
         forward.x = delta.x;
         forward.y = delta.y;
         forward.z = delta.z;
-        (*(Position *)&view->f400) = forward;
+        (*(Position *)&view->shotForward) = forward;
         break;
     case 1:
         Vfpu_Vec3Sub(&reverse, &second, &first);
         backward.x = reverse.x;
         backward.y = reverse.y;
         backward.z = reverse.z;
-        (*(Position *)&view->f400) = backward;
+        (*(Position *)&view->shotForward) = backward;
         break;
     }
 }

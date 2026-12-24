@@ -10,7 +10,7 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 s32 GameCamera_IsOrbiting(GameCamera *arg0) {
-    if ((arg0->f528 != 0) || (arg0->f52C != 0) || (arg0->f538 != 0)) {
+    if ((arg0->orbitXFrames != 0) || (arg0->orbitYFrames != 0) || (arg0->dollyFrames != 0)) {
         return 1;
     }
     return 0;

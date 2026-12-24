@@ -4,7 +4,7 @@ int BattleCmd_IsHougu(int);
 
 static inline bool HasFlag(Battle *battle, int mask)
 {
-    return (battle->f348 & mask) != 0;
+    return (battle->timeFlags & mask) != 0;
 }
 
 int Battle_HadHouguCmd(int index)
@@ -15,7 +15,7 @@ int Battle_HadHouguCmd(int index)
     BattleUnit *unit = Battle_UnitAt(battle->units, index);
     if (unit->kind == 33) {
         if (!HasFlag(battle, 0x20) && HasFlag(battle, 0x10)) {
-            battle->f348 |= 0x20;
+            battle->timeFlags |= 0x20;
             return 1;
         }
         return 0;
@@ -23,7 +23,7 @@ int Battle_HadHouguCmd(int index)
     int i = 0;
     BattleSide *sides = battle->side;
     int *commands = sides[index].f18;
-    unsigned char *enabled = sides[index].fC7;
+    unsigned char *enabled = sides[index].prevSkillUsed;
     for (; i < 6; ++i, ++commands) {
         if (BattleCmd_IsHougu(*commands) && enabled[i]) {
             found = 1;

@@ -32,7 +32,7 @@ extern "C" void GameCamera_UpdateOnPath(GameCamera *o)
     if (!a)
         return;
     Actor_GetPos(a, &p);
-    const Vec3 *q = Field_GetPoint(o->f3D0, &count);
+    const Vec3 *q = Field_GetPoint(o->pathId, &count);
     if (!q)
         return;
     float best = 999999.9f;
@@ -58,8 +58,8 @@ extern "C" void GameCamera_UpdateOnPath(GameCamera *o)
             n = 1;
         }
     }
-    if (o->f320 == 9) {
-        Add(n2, pos, (*(Vec3WA *)&o->f3C0));
+    if (o->mode == 9) {
+        Add(n2, pos, (*(Vec3WA *)&o->eyeOffset));
         eye = n2;
         Add(n2, p, o->f360);
         at = n2;
@@ -72,7 +72,7 @@ extern "C" void GameCamera_UpdateOnPath(GameCamera *o)
         Nrm(dir, d);
         Mul(n3, dir, -len);
         d = n3;
-        pos += (*(Vec3WA *)&o->f3C0);
+        pos += (*(Vec3WA *)&o->eyeOffset);
         Add(n3, pos, d);
         eye = n3;
         at = pos;

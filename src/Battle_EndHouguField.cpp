@@ -16,7 +16,7 @@ void Battle_EndHouguField(Battle *arg0)
 {
   int new_var;
   s32 temp_v0;
-  if (arg0->f34C == 5)
+  if (arg0->freezeFrames == 5)
   {
     temp_v0 = BattleEffect_GetFieldSlot();
     new_var = 0xF4;
@@ -28,7 +28,7 @@ void Battle_EndHouguField(Battle *arg0)
       if (temp_v0 == 2)
     {
       *((s32 *) (((s8 *) (*((void **) (((s8 *) ((void *) (((s8 *) arg0) + new_var))) + 4)))) + 0x1144)) = 0;
-      arg0->f348 = (s32) (arg0->f348 | 0x10);
+      arg0->timeFlags = (s32) (arg0->timeFlags | 0x10);
     }
     BattleEffect_SetFieldSlot(0);
     BattleEffect_SetBaseFieldSlot(0);

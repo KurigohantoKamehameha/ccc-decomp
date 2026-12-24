@@ -16,9 +16,9 @@ void BattleHud_PlayVs(BattleHud *arg0, s32 arg1) {
 
     temp_v0 = (s32)Battle_Get();
     if ((temp_v0 != 0) && ((temp_a0 = M2C_FIELD(temp_v0, s32 *, 0x400), (temp_a0 == 0)) || (temp_a0 == 4) || (temp_a0 == 5) || (temp_a0 == 7) || (temp_a0 == 8) || (temp_a0 == 0xA))) {
-        arg0->f90C = arg1;
+        arg0->vsStep = arg1;
         if (arg1 != -1) {
-            Layout_PlayMotion(((void *)((char *)&arg0->l360)), arg1, 1, 0);
+            Layout_PlayMotion(((void *)((char *)&arg0->vsLayout)), arg1, 1, 0);
         }
     }
 }

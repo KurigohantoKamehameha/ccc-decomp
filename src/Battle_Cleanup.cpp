@@ -43,7 +43,7 @@ void Battle_Cleanup(Battle *battle)
     File_Free((int)battle->camera);
     func_0884EBB0(battle);
     Battle_CloseEffects(battle);
-    Field_SetBattleParam(&battle->f50);
+    Field_SetBattleParam(&battle->battleId);
     func_089688E8(&battle->fC0);
     Field_SetEnabled(1, 0);
     GameCamera_SetRoll(g_Camera, 0.0f);

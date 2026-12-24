@@ -13,7 +13,7 @@ extern "C" int Battle_GetInfoRank(Battle *b, int i, int k, int p3)
             n = id + 1;
         n = Clamp(n, 0, 9);
     } else if (u) {
-        int a = u->f1C, c = u->kind;
+        int a = u->charaId, c = u->kind;
         int o = -1;
         if (i == 0) {
             BattleUnit *v = b->units[2];

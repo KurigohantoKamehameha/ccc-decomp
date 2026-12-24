@@ -45,7 +45,7 @@ extern "C" void Battle_ApplySkillHit(Battle *b, BattleUnitView *q)
         t = u;
         break;
     case 1:
-        t = u->f4;
+        t = u->foe;
         break;
     case 2:
         t = u;
@@ -61,13 +61,13 @@ extern "C" void Battle_ApplySkillHit(Battle *b, BattleUnitView *q)
         if (sub == 0) {
             g = BattleUnit_GetMasterOrServant(t, 0);
             if (kind == 2 && i == 0)
-                t = u->f4;
+                t = u->foe;
             else
                 done = true;
         } else if (sub == 1) {
             g = BattleUnit_GetMasterOrServant(t, 1);
             if (kind == 2 && i == 0)
-                t = u->f4;
+                t = u->foe;
             else
                 done = true;
         } else if (sub == 2) {
@@ -76,7 +76,7 @@ extern "C" void Battle_ApplySkillHit(Battle *b, BattleUnitView *q)
             else if (i == 1 || i == 3) {
                 g = BattleUnit_GetMasterOrServant(t, 1);
                 if (kind == 2 && i == 1)
-                    t = u->f4;
+                    t = u->foe;
                 else
                     done = true;
             }
@@ -85,7 +85,7 @@ extern "C" void Battle_ApplySkillHit(Battle *b, BattleUnitView *q)
                 g = BattleUnit_GetMasterOrServant(t, 0);
             else if (i == 1) {
                 g = BattleUnit_GetMasterOrServant(t, 1);
-                t = u->f4;
+                t = u->foe;
             } else if (i == 2)
                 g = BattleUnit_GetMasterOrServant(t, 0);
             else if (i == 3) {

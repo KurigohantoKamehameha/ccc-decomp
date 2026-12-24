@@ -30,7 +30,7 @@ int BattleUnit_PlayActionVoice(BattleUnit *u, int mode)
         Battle *b = Battle_Get();
         if (b && u->side < 2) {
             if (u->side < 2) {
-                int hp = Sd(b, u->side)->fF4;
+                int hp = Sd(b, u->side)->startHp;
                 int cur = Chara_GetHp(u->actor);
                 if (cur < hp) {
                     int max = Chara_GetMaxHp(u->actor);

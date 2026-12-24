@@ -14,7 +14,7 @@ struct BattleUnitView : BattleUnit {
 };
 struct BattleSideView : BattleSide {
     int Id(int i) const { const int *p = f18; return p[i]; }
-    unsigned char On(unsigned int i) const { return fC7[i]; }
+    unsigned char On(unsigned int i) const { return prevSkillUsed[i]; }
 };
 struct BattleView : Battle {
     const BattleSideView &At(int i) const { const BattleSideView *p = ((BattleSideView *)side); return p[i]; }
@@ -37,8 +37,8 @@ extern "C" bool BattleUnit_CheckPatternCond(BattleUnitView *u, int type, int n) 
     BattleView *b = ((BattleView *)Battle_Get());
     if (b == 0) return 0;
     bool r = false;
-    Actor *o0 = u->f8 ? u->f8->actor : 0;
-    BattleUnitView *t = (BattleUnitView *)u->f4;
+    Actor *o0 = u->master ? u->master->actor : 0;
+    BattleUnitView *t = (BattleUnitView *)u->foe;
     Actor *o = o0;
     Actor *ta = t ? t->actor : 0;
     switch (type) {
@@ -54,8 +54,8 @@ extern "C" bool BattleUnit_CheckPatternCond(BattleUnitView *u, int type, int n) 
     case 0x9: r = o && Chara_GetMpPercent(o) >= 75.0f; break;
     case 0xa: r = o && Chara_GetMpPercent(o) >= 50.0f; break;
     case 0xb: r = o && Chara_GetMpPercent(o) >= 25.0f; break;
-    case 0xc: r = u->f140 != 0; break;
-    case 0xd: r = t->f140 != 0; break;
+    case 0xc: r = u->ailmentFlags != 0; break;
+    case 0xd: r = t->ailmentFlags != 0; break;
     case 0xe: r = b->fC4 >= 0x48; break;
     case 0xf: r = b->fC4 >= 0x24; break;
     case 0x10: r = b->fC4 >= 0x12; break;

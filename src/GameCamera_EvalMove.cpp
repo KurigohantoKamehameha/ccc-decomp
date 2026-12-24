@@ -13,33 +13,33 @@ inline void Mul(V &o, const V &a, float k) { V r; Vfpu_Vec3Scale(&r, &a, k); Cop
 inline void Div(V &o, const V &a, float k) { V r; Vfpu_Vec3Scale(&r, &a, 1.0f / k); Copy(o, r); }
 
 inline void DivD(V &o, const V &a, float k) { V r; float i = 1.0f / k; Vfpu_Vec3Scale(&r, &a, i); Copy(o, r); }
-inline void Ease0(V &t, const V &a, const V &b, GameCamera *o, int n) { V s, m, d; Sub(d, b, a); const V *qm = &d; Mul(m, *qm, (float)(o->f4D0)); const V *q = &m; DivD(s, *q, (float)n); Add(t, a, s); }
-inline void Ease1(V &t, const V &a, const V &b, GameCamera *o, int n) { V s, m, d; Sub(d, b, a); const V *qm = &d; Mul(m, *qm, (float)((n * 2 - o->f4D0 + 1) * o->f4D0 / 2)); const V *q = &m; Div(s, *q, (float)((n + 1) * n / 2)); Add(t, a, s); }
-inline void Ease2(V &t, const V &a, const V &b, GameCamera *o, int n) { V s, m, d; Sub(d, b, a); const V *qm = &d; Mul(m, *qm, (float)((o->f4D0 - 1) * o->f4D0 / 2)); const V *q = &m; Div(s, *q, (float)((n - 1) * n / 2)); Add(t, a, s); }
+inline void Ease0(V &t, const V &a, const V &b, GameCamera *o, int n) { V s, m, d; Sub(d, b, a); const V *qm = &d; Mul(m, *qm, (float)(o->moveFrame)); const V *q = &m; DivD(s, *q, (float)n); Add(t, a, s); }
+inline void Ease1(V &t, const V &a, const V &b, GameCamera *o, int n) { V s, m, d; Sub(d, b, a); const V *qm = &d; Mul(m, *qm, (float)((n * 2 - o->moveFrame + 1) * o->moveFrame / 2)); const V *q = &m; Div(s, *q, (float)((n + 1) * n / 2)); Add(t, a, s); }
+inline void Ease2(V &t, const V &a, const V &b, GameCamera *o, int n) { V s, m, d; Sub(d, b, a); const V *qm = &d; Mul(m, *qm, (float)((o->moveFrame - 1) * o->moveFrame / 2)); const V *q = &m; Div(s, *q, (float)((n - 1) * n / 2)); Add(t, a, s); }
 extern "C" int GameCamera_EvalMove(GameCamera *o, int mode, int n, V *eye, V *at)
 {
     int c = n; int done = 0;
     V u, t; V *pu = &u, *pt = &t;
-    if (c < o->f4D0) return 1;
+    if (c < o->moveFrame) return 1;
     switch (mode) {
     case 0:
-        Ease0(t, (*(V *)&o->f490), (*(V *)&o->f4B0), o, c); *eye = t;
-        Ease0(t, (*(V *)&o->f4A0), (*(V *)&o->f4C0), o, c); *at = t;
+        Ease0(t, (*(V *)&o->moveFromEye), (*(V *)&o->moveToEye), o, c); *eye = t;
+        Ease0(t, (*(V *)&o->moveFromTarget), (*(V *)&o->moveToTarget), o, c); *at = t;
         break;
     case 1:
-        Ease1(t, (*(V *)&o->f490), (*(V *)&o->f4B0), o, c); *eye = t;
-        Ease1(t, (*(V *)&o->f4A0), (*(V *)&o->f4C0), o, c); *at = t;
+        Ease1(t, (*(V *)&o->moveFromEye), (*(V *)&o->moveToEye), o, c); *eye = t;
+        Ease1(t, (*(V *)&o->moveFromTarget), (*(V *)&o->moveToTarget), o, c); *at = t;
         break;
     case 2:
-        Ease2(t, (*(V *)&o->f490), (*(V *)&o->f4B0), o, c); *eye = t;
-        Ease2(t, (*(V *)&o->f4A0), (*(V *)&o->f4C0), o, c); *at = t;
+        Ease2(t, (*(V *)&o->moveFromEye), (*(V *)&o->moveToEye), o, c); *eye = t;
+        Ease2(t, (*(V *)&o->moveFromTarget), (*(V *)&o->moveToTarget), o, c); *at = t;
         break;
     }
-    if (o->f4D0 >= c) {
-        *eye = (*(V *)&o->f4B0);
-        *at = (*(V *)&o->f4C0);
+    if (o->moveFrame >= c) {
+        *eye = (*(V *)&o->moveToEye);
+        *at = (*(V *)&o->moveToTarget);
         done = 1;
     }
-    o->f4D0++;
+    o->moveFrame++;
     return done;
 }

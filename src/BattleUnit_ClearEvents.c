@@ -96,7 +96,7 @@ void BattleUnit_ClearEvents(BattleUnit *action)
 
     Battle *battle = Battle_Get();
     if (battle) {
-        battle->f348 &= ~1;
+        battle->timeFlags &= ~1;
     }
     BattleUnit_ResetWeapons(action, 1);
     if (BattleEffect_GetFieldSlot() == 3) {
@@ -109,7 +109,7 @@ void BattleUnit_ClearEvents(BattleUnit *action)
     BattleUnit_Hold(action, 0, 1, 0);
     BattleUnit_StartFieldFade(action, 1, 0, 0);
     Display *display = &((BattleOwner *)action->actor)->display;
-    action->f110 = 0;
+    action->fadeFlags = 0;
     display->alpha = 0xFF;
     display->flags |= 0x40;
     BattleUnit_MoveTo(action, 1, 0, 0, 0.0f, 0.0f, 0.0f);

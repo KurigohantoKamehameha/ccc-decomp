@@ -245,16 +245,16 @@ extern "C" int *ScriptOp_14(Script *s)
         s->pc = Script_ReadOperand(s, s->pc, &d);
         s->pc = Script_ReadOperand(s, s->pc, &e);
         if (*e == 0) BattleUnit_StartEffect(u, *a, *b, *c, *d, 0);
-        else if (*e == 1 && u->f4) BattleUnit_StartEffect(u->f4, *a, *b, *c, *d, 0);
-        else if (*e == 2 && u->f8) BattleUnit_StartEffect(u->f8, *a, *b, *c, *d, 0);
+        else if (*e == 1 && u->foe) BattleUnit_StartEffect(u->foe, *a, *b, *c, *d, 0);
+        else if (*e == 2 && u->master) BattleUnit_StartEffect(u->master, *a, *b, *c, *d, 0);
         break;
     case 170:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         if (*b == 0) {
             BattleUnit_DeleteEffectById(u, *a);
         }
-        else if (1 == *b && u->f4) BattleUnit_DeleteEffectById(u->f4, *a);
-        else if (*b == 2 && u->f8) BattleUnit_DeleteEffectById(u->f8, *a);
+        else if (1 == *b && u->foe) BattleUnit_DeleteEffectById(u->foe, *a);
+        else if (*b == 2 && u->master) BattleUnit_DeleteEffectById(u->master, *a);
         break;
     case 171:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -342,7 +342,7 @@ extern "C" int *ScriptOp_14(Script *s)
             bool neg;
             if (u->side < 2) {
                 BattleSide *sd = bt->side;
-                v = sd[u->side].fD0;
+                v = sd[u->side].chainCount;
             }
             v = v - 1;
             neg = v < 0;
@@ -542,8 +542,8 @@ extern "C" int *ScriptOp_14(Script *s)
         int *str = s->pc + 3;
         int act = 0;
         if (k == 0) act = ((int)u->actor);
-        else if (k == 1 && u->f4) act = ((int)u->f4->actor);
-        else if (k == 2 && u->f8) act = ((int)u->f8->actor);
+        else if (k == 1 && u->foe) act = ((int)u->foe->actor);
+        else if (k == 2 && u->master) act = ((int)u->master->actor);
         if (act != 0) Actor_ShowShape(act, str, x);
         s->pc += 2;
         {
@@ -560,8 +560,8 @@ extern "C" int *ScriptOp_14(Script *s)
         int y = s->pc[3];
         BattleUnit *t = 0;
         if (k == 0) t = u;
-        else if (k == 1 && u->f4) t = u->f4;
-        else if (k == 2 && u->f8) t = u->f8;
+        else if (k == 1 && u->foe) t = u->foe;
+        else if (k == 2 && u->master) t = u->master;
         if (t != 0) BattleUnit_PlayMotion(t, x, y);
         s->pc += 4;
         break;
@@ -571,8 +571,8 @@ extern "C" int *ScriptOp_14(Script *s)
         s->pc++;
         BattleUnit *t = 0;
         if (!k) t = u;
-        else if (k == 1 && u->f4) t = u->f4;
-        else if (k == 2 && u->f8) t = u->f8;
+        else if (k == 1 && u->foe) t = u->foe;
+        else if (k == 2 && u->master) t = u->master;
         int ok = 0;
         if (t && BattleUnit_IsMotionDone(u)) ok = 1;
         if (!ok) return 0;
@@ -640,14 +640,14 @@ extern "C" int *ScriptOp_14(Script *s)
         {
             int x = s->pc[1];
             int y = s->pc[2];
-            void *g = ((void *)u->f10);
+            void *g = ((void *)u->prop);
             if (g != 0) BattleProp_PlayMotion(g, x, 0 == y);
         }
         s->pc = s->pc + 3;
         break;
     case 155:
         {
-            void *g = ((void *)u->f10);
+            void *g = ((void *)u->prop);
             int f = s->pc[1];
             if (g) BattleProp_SetMotionFlag(g, f != 0);
         }
@@ -655,7 +655,7 @@ extern "C" int *ScriptOp_14(Script *s)
         break;
     case 156: {
         int v = 0;
-        if (((void *)u->f10) != 0) v = BattleProp_IsMotionDone((void *)u->f10);
+        if (((void *)u->prop) != 0) v = BattleProp_IsMotionDone((void *)u->prop);
         s->res2 = s->res = v != 0;
         s->pc += 1;
         break;
@@ -663,7 +663,7 @@ extern "C" int *ScriptOp_14(Script *s)
     case 160:
         {
             int f = s->pc[1];
-            void *g = ((void *)u->f10);
+            void *g = ((void *)u->prop);
             if (g) BattleProp_SetVisible(g, f != 0);
         }
         s->pc += 2;

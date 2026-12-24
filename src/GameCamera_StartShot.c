@@ -11,9 +11,9 @@ void GameCamera_StartShot(GameCamera *s, int id)
     if (id >= 0 && id < 0x642) {
         unsigned int flags = s->flags;
         BattleCameraShot local;
-        s->f3F4 = id;
+        s->shotId = id;
         s->flags = flags | 0x20;
-        s->f410 = 0;
+        s->shotFrame = 0;
         b = Battle_Get();
         if (b) {
             local = b->camera->shots[id];

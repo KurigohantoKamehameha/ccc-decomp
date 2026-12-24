@@ -18,12 +18,12 @@ float Vec3_GetYaw(const Vec3WA *);
 
 void BattleUnit_UpdateTurn(BattleUnitView *state)
 {
-    if (state->fCC == 0 || state->fCC == 1) {
+    if (state->turnMode == 0 || state->turnMode == 1) {
         Vec3WA target;
         target.x = 0.0f;
         target.y = 0.0f;
         target.z = 0.0f;
-        if (BattleUnit_GetTurnTargetPos(state, state->fC8, &target)) {
+        if (BattleUnit_GetTurnTargetPos(state, state->turnTarget, &target)) {
             Vec3WA direction, delta;
             Vec3WA origin, difference;
             Vec3WA *input = &origin;
@@ -35,16 +35,16 @@ void BattleUnit_UpdateTurn(BattleUnitView *state)
             Vec3_NormalizeXZ(&delta, &direction);
             state->rotation.y = Vec3_GetYaw(&direction);
         }
-        if (!state->fCC)
-            state->fC8 = 0;
+        if (!state->turnMode)
+            state->turnTarget = 0;
     } else {
-        state->rotation.y += state->fE0;
+        state->rotation.y += state->turnStep;
         if (--state->moveLength <= 0) {
-            if (state->fCC == 2) {
-                state->fCC = 0;
-                state->fC8 = 0;
-            } else if (state->fCC == 3) {
-                state->fCC = 1;
+            if (state->turnMode == 2) {
+                state->turnMode = 0;
+                state->turnTarget = 0;
+            } else if (state->turnMode == 3) {
+                state->turnMode = 1;
             }
         }
     }

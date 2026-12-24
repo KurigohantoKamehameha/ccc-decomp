@@ -41,8 +41,8 @@ void FieldScene_ResetCamera(int *obj) {
     }
     g_Camera->actorKind = 0;
     g_Camera->flags |= 0x20;
-    g_Camera->f3A8 = 0.0f;
-    g_Camera->f3AC = 360.0f;
+    g_Camera->yawMin = 0.0f;
+    g_Camera->yawMax = 360.0f;
     g_Camera->flags |= 0x20;
     actor = Actor_FindByKind(0);
     if (actor) {

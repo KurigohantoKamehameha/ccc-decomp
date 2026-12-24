@@ -14,13 +14,13 @@ void BattleUnit_RelocateModels(BattleUnit *s)
         if (((Unit *)s->actor)->holder->record->resource)
             MotionPak_Relocate(((Unit *)s->actor)->holder->record->resource);
     }
-    if (s->f12EC)
-        CamBank_Relocate((void *)s->f12EC);
-    if (s->f10) {
-        Model_Relocate(*(void **)((Record *)s->f10)->f0);
+    if (s->camBank)
+        CamBank_Relocate((void *)s->camBank);
+    if (s->prop) {
+        Model_Relocate(*(void **)((Record *)s->prop)->f0);
         if (s->kind == 0x28)
-            UvAnimData_Relocate((char *)((Record *)s->f10)->f0 + 0x24);
-        Record *r = (Record *)s->f10;
+            UvAnimData_Relocate((char *)((Record *)s->prop)->f0 + 0x24);
+        Record *r = (Record *)s->prop;
         if (*(unsigned int *)((char *)r + 4))
             MotionPak_Relocate(r->resource);
     }

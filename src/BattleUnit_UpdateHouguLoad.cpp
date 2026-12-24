@@ -51,7 +51,7 @@ int BattleUnit_UpdateHouguLoad(BattleUnitView *b)
         int h = MotionPak_Load(buf, 0);
         MotionSet_SetPak(((A *)b->actor)->f8DC, 3, h);
         sprintf(buf, s_effect_battle_eb_sp_s_efp, Chara_GetSlot(id));
-        void *p = (void *)(b->f12F0 = (int)ObjFile_FindDataByName(buf, 0, 0));
+        void *p = (void *)(b->houguPack = (int)ObjFile_FindDataByName(buf, 0, 0));
         if (p)
             EffectSystem_AddPack(p, 0, 0);
         if (b->kind == 0x12 || b->kind == 0x21) {

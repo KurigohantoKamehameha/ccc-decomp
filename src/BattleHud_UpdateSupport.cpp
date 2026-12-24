@@ -12,7 +12,7 @@ struct S { char p0[0x60]; Layout l60; char pC0[0x734]; int f7F4, f7F8[3], f804[3
 
 extern "C" void BattleHud_OpenCmdPanel(BattleHud *, int, int, int, int);
 struct BattleView : Battle {
-    void Act(int t, int a, int b, int c) { int k = actionIdx; side[0].supportKind = t; side[0].f100 = a; side[0].f104 = b; side[0].supportSkill = c; side[0].supportAction = k; }
+    void Act(int t, int a, int b, int c) { int k = actionIdx; side[0].supportKind = t; side[0].supportCategory = a; side[0].supportItem = b; side[0].supportSkill = c; side[0].supportAction = k; }
     void Add(int v) { side[0].f50 += v; }
     void SetF(int i, bool v) { side[0].f42[i] = v; }
     void SetG(unsigned int i, bool v) { side[0].f42[i] = v; }

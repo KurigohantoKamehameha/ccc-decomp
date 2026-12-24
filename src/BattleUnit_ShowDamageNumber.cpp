@@ -16,10 +16,10 @@ int BattleUnit_ShowDamageNumber(BattleUnit *p, int a, int b, int c, int d)
             && !(p->kind == 0x27 && p->state == 0x1F)) {
             Battle *battle = Battle_Get();
             if (battle)
-                BattleHud_ShowDamage(battle->hud, p->side, p->f1250, a, b, c, p->f1254);
+                BattleHud_ShowDamage(battle->hud, p->side, p->damageTotal, a, b, c, p->hitFlags);
         }
         Battle *battle = Battle_Get();
-        if (battle && !Busy(battle->f330))
+        if (battle && !Busy(battle->unitFlags))
             BattleHud_ShowActionHelp(battle->hud, p);
     }
     return 0;

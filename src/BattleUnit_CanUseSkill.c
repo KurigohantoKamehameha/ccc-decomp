@@ -36,7 +36,7 @@ int BattleUnit_CanUseSkill(BattleUnit *state, int skill, int slot)
     case 9:
         if (slot >= 0) {
             BattleSide *sides = battle->side;
-            unsigned char *flags = (unsigned char *)sides[state->side].fC1;
+            unsigned char *flags = (unsigned char *)sides[state->side].skillUsed;
             if (flags[slot]) allowed = 1;
             else {
                 int *actions = battle->actions;

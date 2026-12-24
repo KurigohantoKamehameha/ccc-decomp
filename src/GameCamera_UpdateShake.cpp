@@ -6,20 +6,20 @@ inline float Lerp(float a, float b, float t) { return a + (b - a) * t; }
 inline float Max(float a, float b) { if (!(a < b)) b = a; return b; }
 extern "C" void GameCamera_UpdateShake(GameCamera *o)
 {
-    if (!o->f524) {
-        if (o->f504 < o->f500 || o->f500 == -1)
+    if (!o->shakeForever) {
+        if (o->shakeFrames < o->shakeFrame || o->shakeFrame == -1)
             return;
     }
     Vec3A a;
     Vec3A *pa = &a;
     Vec3A b;
     Vec3A *pb = &b;
-    a.x = o->f4E0.x;
-    a.y = o->f4E0.y;
-    a.z = o->f4E0.z;
-    b.x = o->f4F0.x;
-    b.y = o->f4F0.y;
-    b.z = o->f4F0.z;
+    a.x = o->shakeEye.x;
+    a.y = o->shakeEye.y;
+    a.z = o->shakeEye.z;
+    b.x = o->shakeTarget.x;
+    b.y = o->shakeTarget.y;
+    b.z = o->shakeTarget.z;
     float zero = 0.0f;
     float ax = 0, ay = 0;
     Vec3A d;
@@ -27,38 +27,38 @@ extern "C" void GameCamera_UpdateShake(GameCamera *o)
     int n;
     int *pn = &n;
     int alt = 1;
-    switch (o->f510) {
+    switch (o->shakeMode) {
     case 1:
-        float t = (float)o->f500 / (float)o->f504;
-        ax = Lerp(o->f508, zero, t);
-        ay = Lerp(o->f50C, zero, t);
+        float t = (float)o->shakeFrame / (float)o->shakeFrames;
+        ax = Lerp(o->shakeX, zero, t);
+        ay = Lerp(o->shakeY, zero, t);
         break;
     case 2:
         {
-            float t = (float)o->f500 / (float)o->f504;
-            ax = Lerp(zero, o->f508, t);
-            ay = Lerp(zero, o->f50C, t);
+            float t = (float)o->shakeFrame / (float)o->shakeFrames;
+            ax = Lerp(zero, o->shakeX, t);
+            ay = Lerp(zero, o->shakeY, t);
             break;
         }
     case 3:
         alt = 0;
-        ax = o->f508 * func_08988F74(g_CameraShakePhaseX * 0.017453292f);
-        ay = o->f50C * func_08988F74(g_CameraShakePhaseY * 0.017453292f);
+        ax = o->shakeX * func_08988F74(g_CameraShakePhaseX * 0.017453292f);
+        ay = o->shakeY * func_08988F74(g_CameraShakePhaseY * 0.017453292f);
         g_CameraShakePhaseX += 90.0f;
         g_CameraShakePhaseY += 90.0f;
         if (g_CameraShakeFrame < 5) {
-            o->f508 *= 0.8f;
-            o->f50C *= 0.8f;
+            o->shakeX *= 0.8f;
+            o->shakeY *= 0.8f;
         } else if (g_CameraShakeFrame < 9) {
-            o->f508 *= 0.75f;
-            o->f50C *= 0.75f;
+            o->shakeX *= 0.75f;
+            o->shakeY *= 0.75f;
         } else {
-            o->f508 *= 0.6f;
-            o->f50C *= 0.6f;
+            o->shakeX *= 0.6f;
+            o->shakeY *= 0.6f;
         }
-        o->f508 = Max(o->f508, zero);
-        o->f50C = Max(o->f50C, zero);
-        if (++g_CameraShakeFrame >= 30 && o->f524)
+        o->shakeX = Max(o->shakeX, zero);
+        o->shakeY = Max(o->shakeY, zero);
+        if (++g_CameraShakeFrame >= 30 && o->shakeForever)
             g_CameraShakeFrame = 30;
         a.x += ax;
         b.x += ax;
@@ -74,15 +74,15 @@ extern "C" void GameCamera_UpdateShake(GameCamera *o)
         Rng r;
         g_CameraShakePhaseX = r.next() % 360;
         g_CameraShakePhaseY = r.next() % 360;
-        ax = o->f508 * func_08988E4C(g_CameraShakePhaseX * 0.017453292f);
-        ay = o->f50C * func_08988F74(g_CameraShakePhaseY * 0.017453292f);
-        if (++g_CameraShakeFrame >= 30 && o->f524)
+        ax = o->shakeX * func_08988E4C(g_CameraShakePhaseX * 0.017453292f);
+        ay = o->shakeY * func_08988F74(g_CameraShakePhaseY * 0.017453292f);
+        if (++g_CameraShakeFrame >= 30 && o->shakeForever)
             g_CameraShakeFrame = 30;
         if (ev) {
-            a.x = o->f4E0.x + ax;
-            b.x = o->f4F0.x + ax;
-            a.y = o->f4E0.y + ay;
-            b.y = o->f4F0.y + ay;
+            a.x = o->shakeEye.x + ax;
+            b.x = o->shakeTarget.x + ax;
+            a.y = o->shakeEye.y + ay;
+            b.y = o->shakeTarget.y + ay;
         } else {
             a.x += ax;
             b.x += ax;
@@ -91,12 +91,12 @@ extern "C" void GameCamera_UpdateShake(GameCamera *o)
         }
         break;
     default:
-        ax = o->f508;
-        ay = o->f50C;
+        ax = o->shakeX;
+        ay = o->shakeY;
         break;
     }
     if (alt) {
-        if (o->f500 % 2 == 0) {
+        if (o->shakeFrame % 2 == 0) {
             a.x += ax;
             a.y -= ay;
             b.x += ax;
@@ -108,13 +108,13 @@ extern "C" void GameCamera_UpdateShake(GameCamera *o)
             b.y += ay;
         }
     }
-    if (!o->f524) {
-        if (++o->f500 == o->f504) {
-            if (o->f510 != 4) {
-                a = (*(Vec3A *)&o->f4E0);
-                b = (*(Vec3A *)&o->f4F0);
+    if (!o->shakeForever) {
+        if (++o->shakeFrame == o->shakeFrames) {
+            if (o->shakeMode != 4) {
+                a = (*(Vec3A *)&o->shakeEye);
+                b = (*(Vec3A *)&o->shakeTarget);
             } else
-                o->f500 = -1;
+                o->shakeFrame = -1;
         }
     }
     (*(Vec3A *)&o->eye) = a;

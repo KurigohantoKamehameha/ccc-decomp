@@ -31,8 +31,8 @@ void Battle_SelectUnitAction(Battle *b, int i, unsigned char c, unsigned char d)
         int r = Battle_GetUnitActionForCmd(b, o, ((Bat *)b)->side[o].cmd[b->actionIdx], 0);
         if (((Bat *)b)->side[i].fBC == 8) {
             if (r == 8) {
-                b->f330[o] |= 2;
-                b->f330[o] |= 4;
+                b->unitFlags[o] |= 2;
+                b->unitFlags[o] |= 4;
             } else {
                 ((Bat *)b)->side[o].fBC = r;
                 BattleUnit *v = Battle_UnitAt(b->units, o);
@@ -40,8 +40,8 @@ void Battle_SelectUnitAction(Battle *b, int i, unsigned char c, unsigned char d)
                 ((Unit2 *)v)->flags |= 0x80;
             }
         } else {
-            b->f330[o] |= 2;
-            b->f330[o] |= 4;
+            b->unitFlags[o] |= 2;
+            b->unitFlags[o] |= 4;
         }
     }
 }

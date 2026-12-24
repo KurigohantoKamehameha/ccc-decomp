@@ -11,10 +11,10 @@ extern "C" void BattleHud_ShowActionHelp(void *self, BattleUnit *unit)
 {
     int kind, value;
     g_BattleHelpVisible = 1; int *a = &g_BattleHelpMode; *a = 8; kind = unit->side; g_BattleHelpImage = 0;
-    if (kind >= 2) { g_BattleHelpImage = 0x1F40095; value = unit->f1250; }
+    if (kind >= 2) { g_BattleHelpImage = 0x1F40095; value = unit->damageTotal; }
     else {
         int b = Battle_TestFlags(0x84);
-        kind = unit->side; value = unit->f1250;
+        kind = unit->side; value = unit->damageTotal;
         if (b) g_BattleHelpImage = 0x1F40098;
         else {
             int id = unit->state;

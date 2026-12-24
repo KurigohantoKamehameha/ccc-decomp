@@ -26,7 +26,7 @@ inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3WA r; Vfpu_Ve
 inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec3WA r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 extern "C" void GameCamera_ClampYaw(GameCamera *o, Vec3WA *out)
 {
-    float lo = o->f3A8, hi = o->f3AC;
+    float lo = o->yawMin, hi = o->yawMax;
     if (lo == 0.0f && 360.0f == hi)
         return;
     Vec3WA t, n;

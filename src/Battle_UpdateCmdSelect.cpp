@@ -3,7 +3,7 @@
 
 struct Pd { char _0[0x3C]; int f3C; char _1[0x14]; int f54; };
 struct Snd; struct Ie { int v; }; struct Ix2 { char p[0x104]; union { int f104[7]; Ie w[7]; struct { int v[7]; } a; }; }; struct Iv { int v[256]; }; struct Iw { int v[2]; };
-struct BattleHudView : BattleHud { void Clr(int i) { f8C0[i].on = 0; f8C0[i].time = 0; }     bool On() const { return f7EC & 1; } };
+struct BattleHudView : BattleHud { void Clr(int i) { supportMarks[i].on = 0; supportMarks[i].time = 0; }     bool On() const { return f7EC & 1; } };
 extern "C" { extern Pd g_Pad; extern Snd *g_Sound; int BattleHud_IsCmdPanelDone(BattleHudView *); int Battle_IsFoeFlagged(void); void BattleHud_OpenDialog(BattleHudView *); int BattleHud_GetDialogResult(BattleHudView *); void Battle_Finish(Battle *); void Sound_PlaySeIndex(Snd *, int, bool, void *, int, int);
 void BattleHud_OpenCmdPanel(BattleHudView *, int, int, int, int); void Battle_ResolveFoeCmd(Battle *, int *, int *, int); int Battle_TryChangeCmd(Battle *, int, int *, int); int Pad_IsFastRepeat(Pd *, int); int BattleCmd_IsHougu(int); int Battle_GetCmdMpCost(Battle *, int, int); }
 inline bool P3C(const Pd &p) { return p.f3C == 0; }
@@ -18,16 +18,16 @@ extern "C" int Battle_UpdateCmdSelect(Battle *s)
         return res;
     if (BattleHud_IsCmdPanelDone((BattleHudView *)s->hud))
         return 1;
-    if (((BattleHudView *)s->hud)->f740 == 3)
+    if (((BattleHudView *)s->hud)->cmdPanelKind == 3)
         return res;
-    switch (s->f428) {
+    switch (s->cmdSelectStep) {
     case 0:
         if (P3C(g_Pad)) {
             if (s->actionIdx >= 6)
                 Se(7);
             else if (Battle_IsFoeFlagged() == 1 && !((BattleHudView *)s->hud)->On()) {
                 BattleHud_OpenDialog((BattleHudView *)s->hud);
-                s->f428++;
+                s->cmdSelectStep++;
                 return res;
             } else if (!Battle_IsFoeFlagged() && !((BattleHudView *)s->hud)->On())
                 Se(7);
@@ -41,7 +41,7 @@ extern "C" int Battle_UpdateCmdSelect(Battle *s)
             return 1;
         }
         if (r < 0)
-            s->f428 = 0;
+            s->cmdSelectStep = 0;
         return res;
     }
     int *c = &s->actionIdx;

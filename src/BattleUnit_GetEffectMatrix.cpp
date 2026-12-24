@@ -93,8 +93,8 @@ if (out) { V z(0.0f, 0.0f, 0.0f); *out = z; }
         break; }
     case 8: {
         if (Chara_GetKind(((char *)u->actor)) != 2) Bone(u, 2, &m); else Bone(u, 0x384, &m);
-        V c, f, q; M4 m2 = g_IdentityMatrix; BattleUnitView *o = (BattleUnitView *)u->f4;
-        if (Chara_GetKind(((char *)o->actor)) != 2) Bone((BattleUnitView *)u->f4, 2, &m2); else Bone((BattleUnitView *)u->f4, 0x384, &m2);
+        V c, f, q; M4 m2 = g_IdentityMatrix; BattleUnitView *o = (BattleUnitView *)u->foe;
+        if (Chara_GetKind(((char *)o->actor)) != 2) Bone((BattleUnitView *)u->foe, 2, &m2); else Bone((BattleUnitView *)u->foe, 0x384, &m2);
         V a, b, d; Wx(a, m); Wx(b, m2); Sub(d, a, b);
         float len = Len(d);
         NrmTo(q, d); Mh2(f, q, len); Add(c, b, f); a = c;

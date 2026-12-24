@@ -33,8 +33,8 @@ struct BattleReference {
 
 extern "C" void Battle_StartHouguFieldEnd(Battle *battle)
 {
-    battle->f348 |= 1;
-    battle->f34C = 10;
+    battle->timeFlags |= 1;
+    battle->freezeFrames = 10;
     g_BattleFadeEffect->frame = 0;
     g_BattleFadeEffect->mode = 5;
     g_BattleFadeEffect->color = 0xFFFFFF;
@@ -49,6 +49,6 @@ extern "C" void Battle_StartHouguFieldEnd(Battle *battle)
         Sound_StopVoice(sound, 0, 15);
         Battle *current = saved.pointer;
         current->trackPending = 1;
-        current->f424 = fadeTicks;
+        current->trackFade = fadeTicks;
     }
 }

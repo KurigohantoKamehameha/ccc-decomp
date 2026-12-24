@@ -14,27 +14,27 @@ static inline void A1(struct BattleHud *const &c, const int &t, int f) { int a =
 static inline void F(struct BattleHud *const &c, const int &t, int s) { int b; if (s > 0) b = s; else b = -1;BattleHud_ShowRecovery(c, t, -1, b, 12, 0, 0, 0); }
 extern "C" void BattleUnit_ShowTickResult(BattleUnit *update)
 {
-    if (!update->f1364)
+    if (!update->hasTickResult)
         return;
     Battle*battle = 0;
     battle = Battle_Get();
     if (!battle)
         return;
-    if (update->f1368 > 0)
+    if (update->tickDamage > 0)
     {
-        BattleHud_ShowDamage(battle->hud, update->side, update->f1368, 12, 0, 0, 0);
-        BattleUnit_StartAction(update->f4, 4);
+        BattleHud_ShowDamage(battle->hud, update->side, update->tickDamage, 12, 0, 0, 0);
+        BattleUnit_StartAction(update->foe, 4);
     }
     int changed = 0;
-    if (update->f136C > 0)
+    if (update->tickMpLoss > 0)
     {
-        A1(battle->hud, update->side, update->f136C);
+        A1(battle->hud, update->side, update->tickMpLoss);
         changed = 1;
     }
     else
-        if (update->f1370 >= 1)
+        if (update->tickRecovery >= 1)
         {
-            F(battle->hud, update->side, update->f1370);
+            F(battle->hud, update->side, update->tickRecovery);
             changed = 1;
         }
     if (changed)

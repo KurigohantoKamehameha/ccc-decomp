@@ -18,12 +18,12 @@ struct Random {
 
 extern "C" void Battle_RollExtraSkills(Battle *battle, int threshold)
 {
-    battle->f448 = 0;
+    battle->extraSkillFlags = 0;
     Random random;
     int i = 0;
     do {
         int roll = random.Next() % 100;
-        if (i && roll <= threshold) battle->f448 |= 1 << i;
+        if (i && roll <= threshold) battle->extraSkillFlags |= 1 << i;
         ++i;
     } while (i < 6);
 }

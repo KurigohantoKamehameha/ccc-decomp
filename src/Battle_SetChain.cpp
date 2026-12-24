@@ -1,3 +1,3 @@
 #include "game/battle.h"
 
-extern "C" void Battle_SetChain(Battle* s, int x){ s->fEC = x; }
+extern "C" void Battle_SetChain(Battle* s, int x){ s->chain = x; }

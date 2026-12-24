@@ -12,7 +12,7 @@ extern void func_0884EDE0(Battle *);
 
 void Battle_DrawPhase(Battle *battle)
 {
-    switch (battle->fDC) {
+    switch (battle->phase) {
     case 0:
         return;
     case 1:

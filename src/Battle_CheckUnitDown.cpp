@@ -37,9 +37,9 @@ int Battle_CheckUnitDown(Battle *b, int i, unsigned char quick)
         if (quick)
             r = 1;
         else if (u->state != 6 && HasEffect(u, 0x14)) {
-            b->f3D4[i] = 1;
+            b->revived[i] = 1;
             int n = u->Value(0x14);
-            b->f3D8[i] = n < 1 ? 1 : n;
+            b->reviveHpPercent[i] = n < 1 ? 1 : n;
             u->Clear(0x14);
         } else {
             if (u->state != 6)

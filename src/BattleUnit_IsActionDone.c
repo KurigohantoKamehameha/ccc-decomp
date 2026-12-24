@@ -12,16 +12,16 @@ int BattleUnit_IsActionDone(BattleUnit *unit)
         switch (unit->state) {
         case 6: {
             int allowed = 0;
-            if (BattleMotion_IsLoop(unit->f9C)) {
+            if (BattleMotion_IsLoop(unit->motionId)) {
                 allowed = 1;
-                if (unit->f11C == 1) allowed = unit->f110 == 0;
+                if (unit->f11C == 1) allowed = unit->fadeFlags == 0;
             }
             result = allowed;
             break;
         }
         case 8:
         case 34:
-            if (!BattleMotion_IsLoop(unit->f9C)) result = 0;
+            if (!BattleMotion_IsLoop(unit->motionId)) result = 0;
             break;
         default:
             if (!BattleUnit_IsStateDone(unit)) result = 0;

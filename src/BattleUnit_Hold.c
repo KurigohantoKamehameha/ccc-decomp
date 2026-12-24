@@ -8,7 +8,7 @@ int BattleUnit_Hold(BattleUnit *state, int value, int group, int kind)
     int ready = BattleUnit_CheckCond(state, kind);
     if (ready) {
         if (group == 0) {
-            state->f138 = value;
+            state->held = value;
         } else {
             BattleUnit *entries[4];
             int i = 0;
@@ -23,7 +23,7 @@ int BattleUnit_Hold(BattleUnit *state, int value, int group, int kind)
                 BattleUnit *entry = *cursor;
                 if (entry) {
                     if (entry == state) {
-                        state->f138 = value;
+                        state->held = value;
                     } else {
                         volatile int savedIndex = j;
                         BattleUnit_Hold(entry, value, 0, 0);

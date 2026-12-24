@@ -26,7 +26,7 @@ extern "C" void Battle_RollHiddenCmds(Battle *b, int i)
             bool x = 0;
             if (b->side[i].used[j])
                 x = g.Next() % 100 < 51;
-            b->side[i].f36[j] = x;
+            b->side[i].hiddenRolls[j] = x;
         }
     }
 }

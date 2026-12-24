@@ -35,8 +35,8 @@ extern "C" void BattleUnit_SetState(BattleUnitView *s, int st, int arg)
     if (st < 0 || st >= 0x29) return;
     if ((st == 1 || st == 2) && (s->kind == 0x28 || s->kind == 0x27)) return;
 
-    if (s->kind == 0x19 && s->f8 && s->f8->kind == 6 && s->state == 0x1F) BattleUnit_Show((BattleUnitView *)s->f8, 0, 0, 0);
-    if (s->kind == 0x15 && s->state == 0x1F && s->f4) BattleUnit_ClearEvents(s->f4, 0);
+    if (s->kind == 0x19 && s->master && s->master->kind == 6 && s->state == 0x1F) BattleUnit_Show((BattleUnitView *)s->master, 0, 0, 0);
+    if (s->kind == 0x15 && s->state == 0x1F && s->foe) BattleUnit_ClearEvents(s->foe, 0);
     if (s->positionSaved && s->state != st && Battle_Get()) { (*(V *)&s->position) = (*(V *)&s->savedPosition); BattleUnit_SetTurnTarget(s, 1, 1); s->positionSaved = 0; }
 
     int hit = 0;
@@ -108,7 +108,7 @@ extern "C" void BattleUnit_SetState(BattleUnitView *s, int st, int arg)
     List_ClearNoFail_0899F958(&s->events123C);
     List_ClearNoFail_0899F9B8(&s->textEvents);
     List_ClearNoFail_0899FA18(&s->events1244);
-    s->f138 = 0;
+    s->held = 0;
     Actor_SetSpeed(s->actor, 1.0f);
     switch (st) {
     case 1: case 2:

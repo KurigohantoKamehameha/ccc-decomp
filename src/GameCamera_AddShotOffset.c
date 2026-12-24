@@ -15,7 +15,7 @@ void GameCamera_AddShotOffset(void *context, int target, int mode, float x, floa
 {
     Battle *battle = Battle_Get();
     if (!battle) return;
-    Participant *first = (Participant *)battle->f370;
+    Participant *first = (Participant *)battle->shotUnit;
     Participant *second = first->opponent;
     Participant *left = first->partner ? first->partner : first->fallback;
     Participant *right = second->partner ? second->partner : second->fallback;

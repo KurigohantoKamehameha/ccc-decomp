@@ -39,7 +39,7 @@ int BattleUnit_IsStateDone(BattleUnit *u)
         }
         break;
     default:
-        if (u->f9C == 0x76C) {
+        if (u->motionId == 0x76C) {
             if (Busy(u)) {
                 if (Battle_TestFlags(4)) {
                     BattleUnit_PlayMotion(u, 0x4CE, 0);

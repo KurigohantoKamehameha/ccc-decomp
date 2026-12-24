@@ -52,7 +52,7 @@ def includers(header):
 
 
 def rename(text, tname, names, loose):
-    view = re.search(r'struct (%sView) : %s \{\n(.*?)\n\};' % (tname, tname), text, re.S)
+    view = re.search(r'struct (%sView) : %s \{\s(.*?)\};[ \t]*(?=\n)' % (tname, tname), text, re.S)
     if view:
         body = re.sub(r'(?<![\w.])(?<!->)(%s)\b' % '|'.join(map(re.escape, names)), lambda m: names[m.group(1)], view.group(2))
         text = text[:view.start(2)] + body + text[view.end(2):]

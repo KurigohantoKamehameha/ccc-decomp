@@ -16,8 +16,8 @@ extern "C" bool BattleUnit_CureAilments(BattleUnitView *u, int kind)
 {
     bool r = false;
     int i, j;
-    if (kind != 0 || !(u->f140 & 1)) {
-        r = u->f140 != 0;
+    if (kind != 0 || !(u->ailmentFlags & 1)) {
+        r = u->ailmentFlags != 0;
         BattleUnit_ClearAilment(u);
     }
     if (kind == 1 || kind == 2) {

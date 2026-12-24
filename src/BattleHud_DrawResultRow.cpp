@@ -28,8 +28,8 @@ void BattleHud_DrawResultRow(BattleHud *s, int *values, int kind)
         part[1] = g_ResultParts[30];
     }
     for (i = 0; i < 2; i++) {
-        Layout_ReadPartPos3((Layout *)((char *)&s->l180), part[i], &p);
-        d = Color(Layout_GetPartColor((Layout *)((char *)&s->l180), part[i]));
+        Layout_ReadPartPos3((Layout *)((char *)&s->resultLayout), part[i], &p);
+        d = Color(Layout_GetPartColor((Layout *)((char *)&s->resultLayout), part[i]));
         BattleHud_DrawFiveDigits(values[i], (int)p.x, (int)p.y, d.Value(), 0);
     }
 }

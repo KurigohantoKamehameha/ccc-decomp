@@ -37,28 +37,28 @@ extern "C" int BattleUnit_ChangeField(BattleUnitView *u, int a, int b)
                     int v = 3;
                     if (u->kind == 0x13 || u->kind == 0x2D)
                         v = 1;
-                    bt->f4C = v;
+                    bt->houguFieldTurns = v;
                     if (u->kind == 0x12 || u->kind == 0x21) {
                         u->f1144 = 10;
                         if (u->K() == 0x21 && u->side == 1) {
                             Battle *q = Battle_Get();
                             if (q)
-                                q->f348 |= 8;
+                                q->timeFlags |= 8;
                         }
                     }
                     if (u->Has(0, 0x19))
                         u->Clear(0, 0x19);
-                    if (u->f4) {
-                        if (u->f4->f1144 >= 10) {
-                            u->f4->f1144 = 0;
+                    if (u->foe) {
+                        if (u->foe->f1144 >= 10) {
+                            u->foe->f1144 = 0;
                             if (u->side == 0) {
                                 Battle *q = Battle_Get();
                                 if (q)
-                                    q->f348 |= 0x10;
+                                    q->timeFlags |= 0x10;
                             }
                         }
-                        if (((BattleUnitView *)u->f4)->Has(0, 0x1B))
-                            ((BattleUnitView *)u->f4)->Clear(0, 0x1B);
+                        if (((BattleUnitView *)u->foe)->Has(0, 0x1B))
+                            ((BattleUnitView *)u->foe)->Clear(0, 0x1B);
                     }
                 }
                 void *p = BattleEffect_GetField(kk);

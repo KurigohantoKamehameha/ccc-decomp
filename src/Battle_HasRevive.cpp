@@ -13,7 +13,7 @@ s32 Battle_HasRevive(Battle *arg0) {
     s32 var_a1;
 
     var_a1 = 0;
-    if ((arg0->f3D4[0] != 0) || (arg0->f3D4[1] != 0)) {
+    if ((arg0->revived[0] != 0) || (arg0->revived[1] != 0)) {
         var_a1 = 1;
     }
     return var_a1 & 0xFF;

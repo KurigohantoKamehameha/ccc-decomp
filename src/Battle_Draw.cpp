@@ -35,9 +35,9 @@ void Battle_Draw(Battle *b)
                 BattleEvent_UpdateDisplay(At(b->units, i), on);
             }
         }
-        if (!b->f3C8 && !(b->flags & 0x2000)) {
+        if (!b->endFadeStarted && !(b->flags & 0x2000)) {
             ScreenBreak_FadeOut();
-            b->f3C8 = 1;
+            b->endFadeStarted = 1;
             Sound_PlaySeIndex(g_Sound, 0x34, z, 0, 0x7F, 0x40);
         }
         BattleFade_Draw(g_BattleFadeEffect);

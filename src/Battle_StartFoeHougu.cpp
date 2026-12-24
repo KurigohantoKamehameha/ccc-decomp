@@ -40,17 +40,17 @@ void Battle_StartFoeHougu(Battle *b)
     BattleUnit_DeleteEffects(u, 4);
     BattleHudView *hud = ((BattleHudView *)b->hud);
     if (hud && hud->f720 < 0) {
-        int kind = b->f454;
+        int kind = b->skillSide;
         bool on = 1;
         HudHelp_Set(&hud->f720, on, kind, 0x1F400C9);
         if (kind == 0) {
-            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_pc_2, 1);
-            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_enm_2, 0);
-            Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_pc_2, ((BattleHudView *)b->hud)->f728);
+            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->helpLayout, s_skl_name_pc_2, 1);
+            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->helpLayout, s_skl_name_enm_2, 0);
+            Layout_SetPartNamed(&((BattleHudView *)b->hud)->helpLayout, s_skl_name_pc_2, ((BattleHudView *)b->hud)->f728);
         } else if (kind == 1) {
-            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_enm_2, 1);
-            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_pc_2, 0);
-            Layout_SetPartNamed(&((BattleHudView *)b->hud)->l480, s_skl_name_enm_2, ((BattleHudView *)b->hud)->f728);
+            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->helpLayout, s_skl_name_enm_2, 1);
+            Layout_ShowPartNamed(&((BattleHudView *)b->hud)->helpLayout, s_skl_name_pc_2, 0);
+            Layout_SetPartNamed(&((BattleHudView *)b->hud)->helpLayout, s_skl_name_enm_2, ((BattleHudView *)b->hud)->f728);
         }
     }
 }
