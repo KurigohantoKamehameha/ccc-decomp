@@ -1,7 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/tex_ref.h"
 
-void Actor_UpdateHiShape(Actor *, int);
 void Model_ReplaceTexture(Model *, const char *, TexRef *);
 void Model_RestoreTexture(Model *, const char *);
 extern const char s_eye[1];

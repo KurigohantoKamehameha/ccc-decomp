@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/area_shape.h"
 #include "game/design_parts.h"
 #include "game/field_obj.h"
@@ -55,7 +55,7 @@ inline void ClearPadToggle()
 
 inline void Distance(Vec3WA &out, const Vec3WA &a, const Vec3WA &b) { Vec3WA t, r; Vfpu_Vec3Sub(&r, &a, &b); Copy(t, r); out = t; }
 
-extern "C" void Actor_UpdateTriggerZone(Actor *actor, int force)
+void Actor_UpdateTriggerZone(Actor *actor, int force)
 {
     Script *script = Field_GetScript();
     int hasDesign = BgField_GetDesign();

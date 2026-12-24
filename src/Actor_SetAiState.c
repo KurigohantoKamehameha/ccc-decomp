@@ -1,9 +1,5 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/script.h"
-
-void Actor_ResetAiDash(Actor *);
-void Actor_ResetAiPause(Actor *);
-void Actor_RestartAiCycle(Actor *);
 
 void Actor_SetAiState(Actor *actor, int aiState)
 {

@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/game_camera.h"
 #include "game/mat4_axes.h"
 #include "game/vec_ops.h"
@@ -35,13 +35,11 @@ extern "C" {
 extern int g_StickSteerFlags;
 extern float g_StickSteerYaw;
 float Camera_GetYaw(Camera *);
-float Actor_GetStickTurn(Actor *, int *);
 float sinf(float);
 float cosf(float);
-void Actor_SetRotationVec(Actor *, Pos3W *);
 }
 
-extern "C" void Actor_UpdateSteering(Actor *actor)
+void Actor_UpdateSteering(Actor *actor)
 {
     int moved = 0;
     int flags = actor->stateFlags;

@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_StartTint(Actor *actor, int tintMode, int tintFrom, int tintTo, int tintLength)
+void Actor_StartTint(Actor *actor, int tintMode, int tintFrom, int tintTo, int tintLength)
 {
     actor->tintMode = tintMode;
     actor->tintFrom = tintFrom;

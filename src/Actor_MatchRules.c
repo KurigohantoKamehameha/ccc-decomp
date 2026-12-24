@@ -1,7 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern int Area_AllowsAiRules(void);
-extern int Actor_CanPaySkillCost(Actor *, int *);
 extern void Chara_AddMp(Actor *, int);
 
 int Actor_MatchRules(Actor *actor, ActorRule *rules)

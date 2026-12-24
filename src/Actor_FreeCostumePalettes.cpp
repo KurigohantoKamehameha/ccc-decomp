@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
 void CostumePalettes_Dtor(void *, int);

@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/actor_funcs.h"
 struct Packet {
     unsigned char a;
     int b,c,d;
@@ -16,7 +17,6 @@ struct Packet {
         f24 = 0; f3C = 0;
     }
 };
-extern "C" void *Actor_FindByKind(int);
 extern "C" int FieldStatus_IsKnownType(int);
 extern "C" void FieldStatus_Add(void *, int, int, int);
 extern "C" void Actor_ApplyFieldEffect(Packet *);

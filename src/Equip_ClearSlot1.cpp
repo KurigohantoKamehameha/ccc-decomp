@@ -1,13 +1,13 @@
 #include "game/save.h"
+#include "game/actor_funcs.h"
 Save;
 GameState;
-extern "C" int Actor_FindByKind(int, Save*);
 extern "C" int Master_ClearEquip(int, int, int);
 extern "C" void Equip_ClearSlot1(void)
 {
     g_Save.equip1Category = -1;
     g_Save.equip1Id = -1;
-    int result = Actor_FindByKind(0, (&g_Save));
+    int result = (int)Actor_FindByKind(0);
     if (result == 0) {
         return;
     }

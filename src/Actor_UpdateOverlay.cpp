@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_UpdateOverlay(Actor *actor)
+void Actor_UpdateOverlay(Actor *actor)
 {
     if (actor->overlayState > 0) {
         float time = actor->overlayTime;

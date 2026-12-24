@@ -1,11 +1,9 @@
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 struct Shape { int type; Vec3 pts[8]; };
 struct Obj { char pad0[0x170]; Vec3 pos; char pad17C[0x18]; float yaw; char pad198[8]; Shape *shape; };
 
-
 extern "C" {
-void Actor_GetPos(Actor *, Vec4A *);
 void Vfpu_Mat4Identity(Mat44A *);
 void Gfx_SetWorldMatrix(Mat44A *);
 void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);

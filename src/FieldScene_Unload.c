@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/field_scene.h"
+#include "game/actor_funcs.h"
 extern int g_Camera;
 void Bpt_Disable(void);
 void AreaShape_DeleteAll(void);
@@ -21,8 +22,6 @@ void FieldAsset_ClearCollisions(void);
 void FieldAsset_DestroyProps(void);
 void Script_Release(void *p);
 void Event_RestoreActors(void *e);
-void ActorMgr_ClearHiddenRequests(void);
-void ActorMgr_ReleaseActors(void);
 void CharaData_FreeAll(void);
 void CharaPack_ResetAll(void);
 void ScreenFilter_Clear(void);

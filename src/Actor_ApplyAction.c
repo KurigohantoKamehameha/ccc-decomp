@@ -1,7 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/funcs.h"
 #include "game/script.h"
-extern void Actor_SetSpeedFixed(Actor *, int);
 
 int Actor_ApplyAction(Actor *actor)
 {

@@ -1,20 +1,16 @@
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern "C" {
-
 extern Actor g_ActorMgr[4];
-void Actor_GetPos(Actor *, Vec3WA *);
 int strcmp(const char *, const char *);
-int Actor_IsTargetable(Actor *, int);
 int CharaId_IsEnemy(int);
-int Actor_CompareLevel(Actor *, Actor *);
 void *BgField_GetNavigation(void);
 int NavGrid_GetDistance(void *, Vec3WA *, Vec3WA *);
 void Vfpu_Vec3Sub(Vec3WA *, Vec3WA *, Vec3WA *);
 float Vfpu_Sqrtf(float);
 }
 inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub((Vec3WA *)&r, (Vec3WA *)&a, (Vec3WA *)&b); o.x = r.x; o.y = r.y; o.z = r.z; }
-extern "C" Actor *Actor_FindNearestByLevel(Actor *self, float *out, int team, const char *name)
+Actor *Actor_FindNearestByLevel(Actor *self, float *out, int team, const char *name)
 {
     Actor *best = 0;
     float bestDist = 99999.9f;

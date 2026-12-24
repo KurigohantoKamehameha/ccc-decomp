@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/rng.h"
 
 namespace {
@@ -6,7 +6,7 @@ namespace {
 }
 
 extern "C" int FieldStatus_GetFlags(void);
-extern "C" int Actor_RollPartnerGuard(Actor *actor)
+int Actor_RollPartnerGuard(Actor *actor)
 {
     if (actor->kind) {
         return 0;

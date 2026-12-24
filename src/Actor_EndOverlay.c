@@ -1,7 +1,7 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 void sceGuFog(float, float, unsigned int); void sceGuDisable(int); void Model_SetFog(void *, float, float, unsigned int); void Model_ClearFlags(void *, int);
-void Actor_EndOverlay(struct Actor *actor)
+void Actor_EndOverlay(Actor *actor)
 {
     float n = 0.0f, f = 1000.0f;
     unsigned int c = 0xFFFFFF;

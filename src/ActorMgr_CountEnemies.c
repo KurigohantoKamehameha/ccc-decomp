@@ -1,6 +1,6 @@
 #include "game/actor_flag_groups.h"
+#include "game/actor_funcs.h"
 
-int Actor_IsTargetable(Actor *, int);
 int ActorMgr_CountEnemies(void)
 {
     ActorLink *n;

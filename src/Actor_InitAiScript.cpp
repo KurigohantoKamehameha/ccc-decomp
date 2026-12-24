@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/script.h"
 
 extern "C" {
@@ -7,7 +7,6 @@ void *BgField_GetDesign(void);
 int DesignData_FindScriptMarker(void *, int);
 Script *Field_GetScript(void);
 void *Heap3_NewArrayTagged(unsigned int, int);
-void Actor_SetAiState(Actor *, int);
 Script *__vec_new(int, int, int, Script *(*)(Script *));
 Script *func_0898854C(char *, int, int, Script *(*)(Script *), int);
 }
@@ -24,7 +23,7 @@ inline Script *NewSubScripts(Actor *actor)
     return subs;
 }
 
-extern "C" void Actor_InitAiScript(Actor *actor)
+void Actor_InitAiScript(Actor *actor)
 {
     bool found = false;
     int marker = actor->scriptMarker, none = -1;

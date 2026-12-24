@@ -1,8 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
-void Actor_UpdateWorldMatrix(Actor *);
-
 void Actor_SetPos(Actor *actor, float x, float y, float z)
 {
     Vec3WA *position;

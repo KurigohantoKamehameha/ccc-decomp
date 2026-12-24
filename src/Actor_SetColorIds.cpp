@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_SetColorIds(Actor *actor, int first, int second)
+void Actor_SetColorIds(Actor *actor, int first, int second)
 {
     actor->glassColorId = first;
     actor->legColorId = second;

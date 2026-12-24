@@ -5,12 +5,6 @@
 extern "C" {
 #endif
 
-void *Actor_BackupPos(void *);
-int Actor_FindByName(int);
-void *Actor_GetPos(void *, void *);
-float Actor_GetYaw(void *);
-void Actor_SetPosVec(void *, void *);
-void Actor_SetRotY(void *, float);
 struct Battle *Battle_Get(void);
 void *CharaData_Find(int);
 int CharaRes_AllReady(void);

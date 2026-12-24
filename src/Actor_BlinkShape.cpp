@@ -1,10 +1,9 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/rng.h"
 
 extern "C" {
 int Blink_GetRandomWait(Actor *);
 int Blink_ShouldRepeat(Actor *);
-void Actor_UpdateHiShape(Actor *, int);
 void Actor_BlinkShape(Actor *actor)
 {
     int shape = 0;

@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
 void sceGuFog(float, float, unsigned int);
@@ -7,7 +7,7 @@ void Model_SetFog(Model *, float, float, unsigned int);
 void Model_SetFlags(Model *, int);
 }
 
-extern "C" void Actor_ApplyOverlay(Actor *actor)
+void Actor_ApplyOverlay(Actor *actor)
 {
     float near = 0.0f, far = 1000.0f;
     if (actor->overlayState <= 0)

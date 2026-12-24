@@ -1,12 +1,10 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int Actor_GetPartnerOrLeader(Actor *actor)
+Actor *Actor_GetPartnerOrLeader(Actor *actor)
 {
-    if (actor->leader != 0) {
-        return (int)actor->leader;
-    }
-    if (actor->partner != 0) {
-        return (int)actor->partner;
-    }
+    if (actor->leader)
+        return actor->leader;
+    if (actor->partner)
+        return actor->partner;
     return 0;
 }

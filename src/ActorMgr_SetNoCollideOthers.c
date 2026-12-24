@@ -1,4 +1,5 @@
 #include "game/actor_flag_groups.h"
+#include "game/actor_funcs.h"
 
 void ActorMgr_SetNoCollideOthers(Actor *selected, int mode, int enabled)
 {

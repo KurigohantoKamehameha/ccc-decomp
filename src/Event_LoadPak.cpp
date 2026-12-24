@@ -1,11 +1,9 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/event.h"
+#include "game/actor_funcs.h"
 extern "C" {
-
-
 void EventRes_ReplacePak(void *, void *);
-void ActorMgr_DeleteStepEffects(void);
 void EventRes_ReleaseById(void *, int, int);
 void Event_LoadPak(Event *e, void *arg) {
     if (e->replaceNextPak != 0) {

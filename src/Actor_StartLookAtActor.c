@@ -1,10 +1,8 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-void Actor_GetHeadPos(Actor *, Vec3WA *);
-int Actor_GetRotation(Actor *);
 void LookAt_StartActorTarget(ActorMotion *, int, Vec3WA *, int);
 
-void Actor_StartLookAtActor(Actor *actor, Actor *target, int mode)
+void Actor_StartLookAtActor(Actor *actor, const AnyVec3 *target, int mode)
 {
     ActorMotion *motion = &actor->motion;
     Vec3WA head;

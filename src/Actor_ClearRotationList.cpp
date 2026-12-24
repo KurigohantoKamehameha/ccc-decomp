@@ -1,9 +1,11 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int CharaRotationList_Clear(void*);
-extern "C" int Actor_ClearRotationList(Actor *actor)
+extern "C" {
+void CharaRotationList_Clear(void *list);
+}
+
+void Actor_ClearRotationList(Actor *actor)
 {
     actor->model.rotations = 0;
-    int result = CharaRotationList_Clear(&actor->rotations);
-    return result;
+    CharaRotationList_Clear(&actor->rotations);
 }

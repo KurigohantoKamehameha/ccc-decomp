@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int Actor_IsMoveDone(Actor *actor)
+int Actor_IsMoveDone(Actor *actor)
 {
     if (actor->moving != 0) {
         return 0;

@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern Actor g_ActorMgr[4];
 extern void DList_InsertAfter(ActorLink *, ActorLink *);

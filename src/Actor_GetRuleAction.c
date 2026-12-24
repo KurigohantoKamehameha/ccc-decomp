@@ -1,11 +1,10 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/design_parts.h"
 #include "game/save.h"
 
 extern unsigned char Event_IsActive(void);
 extern unsigned FieldStatus_GetFlags(void);
 extern DesignMarker *FieldTrigger_GetCurrentAndScript(int);
-extern int Actor_MatchRules(Actor *, ActorRule *);
 
 int Actor_GetRuleAction(Actor *actor)
 {

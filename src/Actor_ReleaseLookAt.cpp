@@ -1,9 +1,11 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int LookAt_Release(void*);
-extern "C" int Actor_ReleaseLookAt(Actor *actor)
+extern "C" {
+void LookAt_Release(ActorMotion *motion);
+}
+
+void Actor_ReleaseLookAt(Actor *actor)
 {
-    int result = LookAt_Release(&actor->motion);
+    LookAt_Release(&actor->motion);
     actor->model.shapeMotion = 0;
-    return result;
 }

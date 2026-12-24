@@ -1,7 +1,4 @@
-#include "game/actor.h"
-
-void Actor_SpawnReappearEffect(Actor *);
-void Actor_StartFade(Actor *, int, int, int);
+#include "game/actor_funcs.h"
 
 void Actor_Reappear(Actor *actor)
 {

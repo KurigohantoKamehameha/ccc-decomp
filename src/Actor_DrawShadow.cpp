@@ -1,7 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
-
 extern char *g_Camera;
 int *BgField_GetLight(void);
 void GameCamera_ApplyViewport(void *, int);

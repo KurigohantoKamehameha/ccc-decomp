@@ -4,22 +4,17 @@
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
 #include "game/minimap.h"
+#include "game/actor_funcs.h"
 #define PO(v, a, b, c, l, p, x, y) v, x, y, a, b, c, l, p
 extern "C" {
-struct Actor { char p0[0xC]; int kind; char p10[4]; int id; char p18[0x28]; int flags; };
-struct Node { Actor *obj; Node *next; };
-struct Group { Node head; char pad[0x1C08]; };
-struct ActorMgr { char pad[0x910]; Group groups[4]; };
-
 struct Cell { int n; int idx[6]; };
 struct Tile { char p0[0x18]; struct Part *part; };
 struct Part { char p0[0x14]; float angle; char p18[8]; int file; };
 struct File { int f0; char name[0x48C]; int tex; };
 
-
 struct Marks { int n; MinimapMark *e; struct Arr *ofs; };
 
-extern ActorMgr g_ActorMgr;
+extern Actor g_ActorMgr[4];
 int Area_GetSaveIndex(int);
 void DesignData_GetPartCount(void *);
 int FieldStatus_GetFlags(void);
@@ -31,14 +26,12 @@ char *strstr(const char *, const char *);
 TexRef *Gfx_UseTexture(unsigned);
 void Gfx_RotatePoint(float *, float *, float);
 int GfxCmd_PushSprite(float, float, float, float, float, int, int, int, int, int, int);
-void Actor_GetPos(Actor *, Vec3WA *);
 void Vfpu_Vec3Sub(void *, const void *, const void *);
 float Vfpu_Sqrtf(float);
 int CharaId_IsEnemy(int);
 int GfxCmd_PushCallback(void (*)(void), int, int);
 void Gfx_SetLinearFilter(void);
 void Gfx_SetNearestFilter(void);
-float Actor_GetYaw(Actor *);
 int FieldObj_IsEnabledId(int);
 int Flag_GetTreasure(int);
 FieldObj *FieldObj_FindByFlags(unsigned, int);
@@ -46,7 +39,6 @@ int Flag_GetRareTreasure(int);
 int Flag_GetDoor(int);
 int FieldObj_IsReliefId(int);
 int FieldObj_IsShinjiWallOrRoadblock(int);
-Actor *Actor_FindByKind(int);
 extern const char D_089BC348[1];
 extern const int D_089BC354[2], D_089BC35C[2], D_089BC364[2], D_089BC36C[2], D_089BC374[2], D_089BC37C[2], D_089BC384[2], D_089BC38C[2], D_089BC394[2], D_089BC39C[2], D_089BC3A4[2], D_089BC3AC[2];
 }
@@ -198,12 +190,12 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
     int i;
     int none = -1;
     for (i = 1; i < 4; i++) {
-        Node *head = &g_ActorMgr.groups[i].head;
-        for (Node *n = head->next; n != head; n = n->next) {
-            Actor *a = n->obj;
+        ActorLink *head = &g_ActorMgr[i].node;
+        for (ActorLink *n = head->next; n != head; n = n->next) {
+            Actor *a = n->actor;
             if (a->kind == 3) continue;
-            if (a->flags & 0x4000) continue;
-            if (a->flags & 0x10000) continue;
+            if (a->stateFlags & 0x4000) continue;
+            if (a->stateFlags & 0x10000) continue;
             int col = colA;
             Vec3WA u, p, d;
             Vec3WA *pu = &u;

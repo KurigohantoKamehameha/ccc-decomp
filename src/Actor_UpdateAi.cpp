@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/script.h"
 #include "game/save.h"
 #include "game/rng.h"
@@ -7,14 +7,8 @@ extern "C" {
 int rand(void);
 int Party_IsDown(void);
 void ScriptContext_SetActor(Actor *);
-void Actor_UpdateAiStub(Actor *);
-void Actor_RunAiScript(Actor *, int, int);
 int Event_IsActive(void);
 
-void Actor_ResetAiDash(Actor *);
-void Actor_ResetAiPause(Actor *);
-void Actor_HaltMove(Actor *);
-void Actor_RestartAiCycle(Actor *);
 }
 
 inline int PickInRange(int max, int min)
@@ -25,7 +19,7 @@ inline int PickInRange(int max, int min)
     return min + rand() % span;
 }
 
-extern "C" void Actor_UpdateAi(Actor *actor)
+void Actor_UpdateAi(Actor *actor)
 {
     if (!((*(int *)&g_GameState.flags) & 0x40))
         return;
@@ -39,7 +33,7 @@ extern "C" void Actor_UpdateAi(Actor *actor)
         return;
     ScriptContext_SetActor(actor);
     Actor_UpdateAiStub(actor);
-    Actor_RunAiScript(actor, actor->aiScript, 1);
+    Actor_RunAiScript(actor, (int *)actor->aiScript, 1);
     if (Event_IsActive())
         return;
     if (actor->options & 0x8080)

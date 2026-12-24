@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/rng.h"
 
 namespace {
@@ -7,7 +7,7 @@ namespace {
 
 extern "C" int CharaSound_PlaySe(int, int, int, int, int);
 
-extern "C" void Actor_PlayActionSe(Actor *actor, int type)
+void Actor_PlayActionSe(Actor *actor, int type)
 {
     int cue = -1;
     switch (type) {

@@ -1,9 +1,7 @@
 extern "C" {
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/pad.h"
 void *memset(void *, int, unsigned);
-
-void Actor_UpdateAi(Actor *);
 
 static inline unsigned char Active(int button)
 {

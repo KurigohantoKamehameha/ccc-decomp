@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/effect.h"
 #include "game/game_camera.h"
+#include "game/actor_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -8,8 +9,6 @@ extern "C" {
 typedef struct FadeRange { float distance; float radius; } FadeRange;
 
 extern GameCamera *g_Camera;
-void *Actor_FindByKind(int);
-void Actor_GetPos(void *, Vec3WA *);
 float Vfpu_Sqrtf(float);
 int Camera_TestSphere(void *, Vec3 *, float);
 void FieldEffect_IsVisible(void);
@@ -26,7 +25,7 @@ int FieldEffect_UpdateFadeRange(Effect *o, void *arg)
     int ret = 1;
     actor = Actor_FindByKind(g_Camera->actorKind);
     if (actor) {
-        Actor_GetPos(actor, &pos);
+        Actor_GetPos((Actor *)actor, &pos);
     } else {
         tmp.x = g_Camera->target.x;
         tmp.y = g_Camera->target.y;

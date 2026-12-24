@@ -44,6 +44,7 @@ None of these are distributed here.
 | `split.sh`, `relocate.py`, `fix_asm.py` | Split the EBOOT into assembly |
 | `build.py` | Assemble, link and compare with the original |
 | `verify_src.py`, `verify_changed.py` | Recompile sources and compare them, all or only the changed ones |
+| `tools/adopt_decls.py HEADER --base BASE` | replaces the prototypes declared inside sources by a shared function header, adjusts definitions and casts, and writes only exact matches |
 | `verify_headers.py game/X.h` | Recompile every source that includes a header |
 | `guard.py` | Reject fake matches, comments in sources and "alloc" names |
 | `progress.py --readme` | Refresh the README pictures and [PROGRESS.md](PROGRESS.md) |

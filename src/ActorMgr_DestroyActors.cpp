@@ -1,8 +1,11 @@
-extern "C" char g_ActorMgr[];
-extern "C" char Actor_Dtor[];
-extern "C" int __vec_delete(void*, int, int, void*, int, int);
-extern "C" int ActorMgr_DestroyActors(void)
+#include "game/actor_funcs.h"
+
+extern "C" {
+extern Actor g_ActorMgr[4];
+void __vec_delete(void *array, int count, int size, void (*destroy)(Actor *, unsigned int), int, int);
+}
+
+void ActorMgr_DestroyActors(void)
 {
-    int result = __vec_delete((&g_ActorMgr), 4, 0x1C10, (&Actor_Dtor), 0, 0);
-    return result;
+    __vec_delete(g_ActorMgr, 4, sizeof(Actor), Actor_Dtor, 0, 0);
 }

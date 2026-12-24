@@ -1,7 +1,7 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" void LookAt_DisableBody(void*);
-extern "C" void Actor_DisableLookBody(Actor *actor)
+void Actor_DisableLookBody(Actor *actor)
 {
     LookAt_DisableBody(&actor->motion);
 }

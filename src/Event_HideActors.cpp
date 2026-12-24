@@ -1,3 +1,5 @@
+#include "game/actor_funcs.h"
+
 #define NULL 0
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
@@ -10,8 +12,6 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *Actor_GetAt(s32);
-s32 ActorMgr_Count(M2C_UNK);
 s32 CharaId_IsEnemy(s32);
 M2C_UNK Event_AddHiddenActor(s32, void *);
 

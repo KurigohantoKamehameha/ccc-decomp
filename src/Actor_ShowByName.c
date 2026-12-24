@@ -2,12 +2,11 @@
 #include "game/protos.h"
 #include "game/actor_flag_groups.h"
 #include "game/effect.h"
+#include "game/actor_funcs.h"
 
 extern int FieldEffect_CountByActor(const char *);
 extern Effect *FieldEffect_GetByActor(const char *, int);
 extern void FieldEffect_Delete(Effect *);
-extern void ActorMgr_Unlink(Actor *);
-extern void ActorMgr_Link(Actor *);
 extern unsigned int *AreaShape_FindByActor(Actor *);
 
 void Actor_ShowByName(const char *name, int enabled)

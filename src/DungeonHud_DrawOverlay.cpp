@@ -2,10 +2,9 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
+#include "game/actor_funcs.h"
 extern "C" {
-
 extern void *memset(void *, int, unsigned int);
-extern void *Actor_FindByKind(int);
 extern int BgField_GetMap(void);
 extern void Minimap_Draw(int, void *, void *, int, int, int, int, int, float, float, float);
 void DungeonHud_DrawOverlay(char *o)

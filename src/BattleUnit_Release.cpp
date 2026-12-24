@@ -1,5 +1,5 @@
 #include "game/unit_events.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern "C" {
 void BattleUnit_ReleaseHougu(BattleUnit *);
 void BattleUnit_FreeCamBank(BattleUnit *);
@@ -7,7 +7,6 @@ void BattleUnit_DeleteAllEffects(BattleUnit *);
 void EffectSystem_RemovePack(struct BattleFile *);
 void File_Free(struct BattleFile *);
 void List_ClearNoFail_0899FE98(List<BattleFilePtr> *);
-void Actor_ShowWeapon(Actor *, int, int);
 void Script_Dtor(void *, int);
 void BattleUnit_DeleteProp(BattleUnit *);
 void BattleProp_Dtor(int, int);

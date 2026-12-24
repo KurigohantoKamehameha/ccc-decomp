@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 #include "game/dungeon_menu.h"
-extern void *Actor_FindByKind(int);
+#include "game/actor_funcs.h"
 extern void *Master_GetEquipSkill(void *, int, int);
 extern int DungeonMenu_IsSkillBlocked(DungeonMenu *, void *);
 extern int DungeonMenu_CanApplyEffect(DungeonMenu *, int, int);

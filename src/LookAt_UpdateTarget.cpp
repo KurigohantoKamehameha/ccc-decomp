@@ -1,6 +1,7 @@
 #include "game/actor_motion.h"
 #include "game/save.h"
 #include "game/vec_ops.h"
+#include "game/actor_funcs.h"
 
 struct A;
 
@@ -11,8 +12,6 @@ float Angle_AbsDiff(float, float);
 int Field_IsActive(void);
 Ev *FieldTrigger_GetCurrent(void);
 Eo *AreaShape_FindById(short);
-A *Actor_FindById(int);
-void Actor_GetHeadPos(A *, Pos3W *);
 void LookAt_FilterTarget(Pos3W *, const Pos3W *, const Pos3W *);
 void LookAt_UpdateTargetStub(ActorMotion *);
 }
@@ -48,16 +47,16 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const
                 break;
             Pos3W u, t;
             Pos3W *dst = ((Pos3W *)&motion->position);
-            Actor_GetHeadPos(q->actor, &t);
+            Actor_GetHeadPos((Actor *)q->actor, &t);
             LookAt_FilterTarget(&u, dst, &t);
             *dst = u;
             motion->hasTarget = 1;
         } else {
-            A *a = Actor_FindById(g_Save.playerId);
+            A *a = (A *)Actor_FindById(g_Save.playerId);
             if (a) {
                 Pos3W u, t;
                 Pos3W *dst = ((Pos3W *)&motion->position);
-                Actor_GetHeadPos(a, &t);
+                Actor_GetHeadPos((Actor *)a, &t);
                 LookAt_FilterTarget(&u, dst, &t);
                 *dst = u;
             }
@@ -74,11 +73,11 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const
             break;
         }
     case 2:
-        A *a = Actor_FindById(motion->mode);
+        A *a = (A *)Actor_FindById(motion->mode);
         if (a) {
             Pos3W u, t;
             Pos3W *dst = ((Pos3W *)&motion->position);
-            Actor_GetHeadPos(a, &t);
+            Actor_GetHeadPos((Actor *)a, &t);
             LookAt_FilterTarget(&u, dst, &t);
             *dst = u;
             motion->hasTarget = 1;

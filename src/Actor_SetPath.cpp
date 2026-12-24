@@ -1,12 +1,13 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int Field_FindPoint(int);
-extern "C" int Actor_SetPath(Actor *actor, int p1)
+extern "C" {
+int Field_FindPoint(const char *name);
+}
+
+void Actor_SetPath(Actor *actor, const char *name)
 {
     actor->pathFrom = 0;
     actor->pathTo = -1;
-    int result = Field_FindPoint(p1);
-    actor->pathId = result;
-    actor->aiFlags = (actor->aiFlags & -5);
-    return result;
+    actor->pathId = Field_FindPoint(name);
+    actor->aiFlags = actor->aiFlags & ~4;
 }

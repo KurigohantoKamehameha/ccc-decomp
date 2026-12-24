@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/mat4_axes.h"
 #include "game/save.h"
 #include "game/vec_ops.h"
@@ -25,7 +25,7 @@ int CollisionGroup_SphereCast(void *, Pos3W *, int, int, Vec4A *, Pos3W *, int *
 }
 
 inline void Set(Pos3W &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
-extern "C" void Actor_UpdateGround(Actor *actor)
+void Actor_UpdateGround(Actor *actor)
 {
     void *mesh = BgField_GetCollision();
     void *group = BgField_GetCollisionList();

@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int Actor_GetVariant(Actor *actor)
+int Actor_GetVariant(Actor *actor)
 {
     return actor->variant;
 }

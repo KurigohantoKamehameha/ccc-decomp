@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_StartOverlay(struct Actor *actor, int a, int overlayMode, int overlayFrom, int overlayTo)
+void Actor_StartOverlay(Actor *actor, int a, int overlayMode, int overlayFrom, int overlayTo)
 {
     actor->overlayState = 1;
     actor->overlayMode = overlayMode;

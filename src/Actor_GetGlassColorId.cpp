@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int Actor_GetGlassColorId(Actor *actor)
+int Actor_GetGlassColorId(Actor *actor)
 {
     return actor->glassColorId;
 }

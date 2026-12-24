@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" Vec3WA *Actor_BackupPos(Actor *actor)
+Vec3WA *Actor_BackupPos(Actor *actor)
 {
     actor->position.x = actor->pos.x;
     actor->position.y = actor->pos.y;

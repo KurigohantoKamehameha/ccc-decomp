@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern char s_weapon_00Shape[1];
 extern char s_weapon_01Shape[1];

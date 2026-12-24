@@ -3,7 +3,7 @@
 #include "game/script.h"
 #include "game/motion_set.h"
 #include "game/save.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/effect.h"
 #include "game/game_camera.h"
 struct GameCameraView : GameCamera {
@@ -12,11 +12,9 @@ struct GameCameraView : GameCamera {
 typedef struct { char p[0x20]; Vec3A pos; } Obj;
 typedef struct { char p[0x14]; int eventPak; } Anim;
 
-
 typedef struct Item { char p[0x20]; unsigned int assetFlags; } Item;
 typedef struct { DListNode head; char rest[0x1C10 - 0xC]; } List;
 typedef struct { char p[0x91C]; List lists[4]; } ActorMgr;
-
 
 extern "C" ActorMgr g_ActorMgr;
 extern "C" GameCameraView *g_Camera;
@@ -34,7 +32,6 @@ extern "C" void Event_PlayModels(int *e);
 extern "C" int Event_AreModelsDone(int *e);
 extern "C" void Event_ReleaseModels(int *e);
 extern "C" void Event_PlayCamera(int *e, int a);
-extern "C" Actor *Actor_FindByName(int *name);
 extern "C" char *Chara_GetSlot(int a);
 extern "C" void CharaData_Find(int a);
 extern "C" int MotionPak_Load(char *b, int a);
@@ -47,13 +44,11 @@ extern "C" void Portrait_FreeEvent(int a);
 extern "C" void Event_FormatPakName(int *e, int a);
 extern "C" void Event_RequestCharaPak(int *e, int a, int b, int c, int d);
 extern "C" void Event_RequestSakuraPak(int *e, int a);
-extern "C" void Actor_GetPos(Actor *a, Vec3A *p);
 extern "C" float Vec3_YawDiff(Vec3A *a, Vec3A *b);
 extern "C" void Event_PlayCameraAt(int *e, int a, Vec3A *p, float f);
 extern "C" void Event_DisableActors(int *e);
 extern "C" int Chara_FindIdByName(int *name);
 extern "C" void Event_AddActor(int *e, int a, int b);
-extern "C" void ActorMgr_ClearEventMotions(void);
 extern "C" int FieldEffect_CountById(int id);
 extern "C" Effect *FieldEffect_GetById(int id, int i);
 extern "C" void Event_RequestServantExPak(int *e, int a);
@@ -133,7 +128,7 @@ extern "C" int *ScriptOp_Event(Script *s)
         break;
     }
     case 8: {
-        Actor *a = Actor_FindByName(s->pc + 1);
+        Actor *a = Actor_FindByName((const char *)(s->pc + 1));
         if (a) {
             memset(buf, 0, 0xFF);
             if (a->variant >= 0) sprintf(buf, D_08A1F270, Chara_GetSlot(a->id), a->variant);
@@ -148,7 +143,7 @@ extern "C" int *ScriptOp_Event(Script *s)
         break;
     }
     case 9: {
-        Actor *a = Actor_FindByName(s->pc + 1);
+        Actor *a = Actor_FindByName((const char *)(s->pc + 1));
         if (a) {
             int x = ((Anim *)((MotionSet *)a->motionSet)->paks)->eventPak;
             if (x) {
@@ -174,13 +169,13 @@ extern "C" int *ScriptOp_Event(Script *s)
         break;
     }
     case 12: {
-        Actor *a = Actor_FindByName(s->pc + 1);
+        Actor *a = Actor_FindByName((const char *)(s->pc + 1));
         if (a) Portrait_LoadEvent(a->id, 0, a->variant);
         SKIP_STR1();
         break;
     }
     case 13: {
-        Actor *a = Actor_FindByName(s->pc + 1);
+        Actor *a = Actor_FindByName((const char *)(s->pc + 1));
         if (a) Portrait_FreeEvent(a->id);
         SKIP_STR1();
         break;
@@ -213,7 +208,7 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 18: {
         int v = s->pc[1];
         s->pc += 2;
-        Actor *a = Actor_FindByName(s->pc);
+        Actor *a = Actor_FindByName((const char *)s->pc);
         e = Event_Get();
         if (e) {
             if (a) {

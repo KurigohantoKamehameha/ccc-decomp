@@ -1,10 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern "C" {
-
-
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
 extern void Vfpu_Mat4TransformVec4(Vec4A *, Mat44A *, Vec4A *);
 extern float Vec3_PitchDiff(Vec3WA *, Vec3WA *);

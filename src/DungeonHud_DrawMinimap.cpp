@@ -5,12 +5,10 @@
 #include "game/dungeon_hud.h"
 #include "game/save.h"
 #include "game/rect.h"
+#include "game/actor_funcs.h"
 extern "C" {
-
 extern struct DungeonHud *g_DungeonHud;
 void *BgField_GetMap(void);
-void *Actor_FindByKind(int);
-void Actor_GetPos(void *, struct Vec3A *);
 void GfxCmd_PushScissor(float x, float y, struct Rect *r, int a, int b);
 void Minimap_Draw(void *map, void *marks, float x, float y, struct Vec3A *c, int field, float scale, int radius, int alpha, int pri, int mode);
 void DungeonHud_DrawMinimap(struct DungeonHud *o) {
@@ -22,7 +20,7 @@ void DungeonHud_DrawMinimap(struct DungeonHud *o) {
         pos.x = 0.0f;
         pos.y = 0.0f;
         pos.z = 0.0f;
-        if (actor) Actor_GetPos(actor, &pos);
+        if (actor) Actor_GetPos((Actor *)actor, &pos);
         float fade = sub->color.rgba[3] * 255.0f / 128.0f;
         r.x = (int)(sub->mtx[12] + 4.0f);
         r.y = (int)(sub->mtx[13] + 4.0f);

@@ -1,22 +1,16 @@
 #include "game/character_data.h"
 #include "game/funcs.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/motion_set.h"
 typedef struct {
     char pad00[12];
     void *owner;
 } AreaShapeOwner;
 
-extern void Actor_FreeCostumePalettes(Actor *, int);
 extern void PaletteAnim_Detach(PaletteAnim *);
 extern void ActorCallback_Clear(void *);
 extern void CharaAnimPaks_Release(void *);
 extern AreaShapeOwner *AreaShape_FindById(int);
-extern void Actor_ReleaseLookAt(Actor *);
-extern void Actor_ClearRotationList(Actor *);
-extern void ActorMgr_Remove(Actor *);
-extern void Actor_DeleteLookPose(Actor *);
-extern void Actor_ReleaseLookAtNpc(Actor *);
 extern void CharaData_ReleaseModel(CharacterData *, void *);
 extern void Chara_FreeDungeonIcon(int, int, unsigned char);
 extern void ActorTextures_Release(void *);
@@ -28,7 +22,6 @@ extern void MotionSet_Delete(MotionSet *);
 extern void CharaData_ReleaseUvAnimPak(CharacterData *, void *);
 extern void FieldObj_LoadScript(int, int);
 extern void Script_Release(void *);
-extern void Actor_Dtor(Actor *, int);
 
 static inline void DetachPaletteAnims(Actor *actor)
 {

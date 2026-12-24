@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int Actor_GetCostumePart0(Actor *actor)
+int Actor_GetCostumePart0(Actor *actor)
 {
     return actor->costumeTextures.current;
 }

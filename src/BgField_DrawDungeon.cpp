@@ -2,6 +2,7 @@
 #include "game/dungeon_map.h"
 #include "game/bg_field.h"
 #include "game/gfx_vertex.h"
+#include "game/actor_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -26,7 +27,6 @@ int DesignData_GetModelCount(void *);
 int Field_HasFlag(int);
 void RenderQueue_Select(int);
 void BgField_DrawBlobShadows(void);
-void ActorMgr_DrawBlobShadows(void);
 void ScreenFx_DrawWave(void);
 int *ScreenFx_GetBarModePtr(void);
 void sceGuScissor(int, int, int, int);

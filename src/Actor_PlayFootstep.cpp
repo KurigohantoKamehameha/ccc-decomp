@@ -1,15 +1,15 @@
 extern "C" {
 #include "game/save.h"
 #include "game/types.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern int g_Sound;
 void Sound_PlaySeAtPos(int, int, Vec3 *, float, float, float, float);
 int Chara_GetKind(Actor *);
 void Footstep_PlaySe(int, int, int, Vec3 *);
 
-void Actor_PlayFootstep(Actor *actor, unsigned char enabled)
+void Actor_PlayFootstep(Actor *actor, int stepped)
 {
-    if (!enabled) return;
+    if (!(unsigned char)stepped) return;
     if (actor->stateFlags & ACTOR_STATE_SILENT_STEPS) return;
     if (actor->id == 20 && !actor->variant) {
         int sound = 49;

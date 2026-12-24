@@ -2,7 +2,7 @@
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/save.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/area_shape.h"
 struct Field { char p[0x80]; Script sub[2]; };
 struct Sub { char p[0x1C0]; unsigned char b0, b1, b2, b3; void Set0(bool v) { b0 = v; } void Set1(bool v) { b1 = v; } void Set2(bool v) { b2 = v; } void Set3(bool v) { b3 = v; } };
@@ -10,7 +10,6 @@ struct Ent { unsigned int flags; char p4[0xC]; Sub sub; char rest[0x4EC]; };
 
 struct ObjList { FieldModel **items; char p4[4]; void *design; };
 struct Copy4 { float a, b, c; int d; };
-
 
 struct Pos { char p[0x10]; float x, y, z; char p1C[4]; float directionX, directionY, directionZ; char p2C[4]; int shadowColor; };
 extern "C" unsigned int strlen(const char *s);
@@ -38,10 +37,7 @@ extern "C" void *BgField_GetNavigation(void);
 extern "C" int NavGrid_GetDistance(void *a, void *b, void *c);
 extern "C" void BgField_SetLightBox(char *p);
 extern "C" int BgField_GetCurrentModel(int a);
-extern "C" Actor *Actor_FindByKind(int k);
-extern "C" Actor *Actor_FindByName(int *name);
 extern "C" void Battle_StartFromField(Actor *a, Actor *b, int c, int d, int e, int f, float g);
-extern "C" void Actor_GetPos(Actor *a, Vec3A *p);
 extern "C" void FieldAsset_CreateProps(int a);
 extern "C" void FieldAsset_LoadProp(int *pc, int a, int b, int c);
 extern "C" Field *Field_Get(void);
@@ -404,7 +400,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         Actor *p0;
         s->pc = name;
         p0 = Actor_FindByKind(0);
-        Battle_StartFromField(p0, Actor_FindByName(name), x, 1, y, z, w);
+        Battle_StartFromField(p0, Actor_FindByName((const char *)name), x, 1, y, z, w);
         {
             int *p = s->pc;
             int n = strlen((const char *)name) + 1;
@@ -592,14 +588,14 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         Actor *a1, *a2;
         int v;
         int *name = s->pc + 1;
-        a1 = Actor_FindByName(name);
+        a1 = Actor_FindByName((const char *)name);
         {
             int *p = s->pc;
             int n = strlen((const char *)name) + 1;
             s->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
         }
         name = s->pc;
-        a2 = Actor_FindByName(name);
+        a2 = Actor_FindByName((const char *)name);
         {
             int *p = s->pc;
             int n = strlen((const char *)name) + 1;

@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_AddHitId(struct Actor *actor, int v)
+void Actor_AddHitId(Actor *actor, int v)
 {
     actor->hitIds[actor->hitIdCount] = v;
     actor->hitIdCount++;

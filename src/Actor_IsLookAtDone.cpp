@@ -1,7 +1,10 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void LookAt_IsTurnDone(void*);
-extern "C" void Actor_IsLookAtDone(Actor *actor)
+extern "C" {
+int LookAt_IsTurnDone(ActorMotion *motion);
+}
+
+int Actor_IsLookAtDone(Actor *actor)
 {
-    LookAt_IsTurnDone(&actor->motion);
+    return LookAt_IsTurnDone(&actor->motion);
 }

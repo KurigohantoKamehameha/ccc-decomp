@@ -1,9 +1,8 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/vec_ops.h"
 
 extern "C" {
 const Vec3 *Field_GetPoint(int, int *);
-void Actor_GetPos(Actor *, Pos3W *);
 void *BgField_GetNavigation(void);
 int NavGrid_GetDistance(void *, const Pos3W *, const Pos3W *);
 int NavGrid_GetDirection(void *, const Pos3W *, const Pos3W *);

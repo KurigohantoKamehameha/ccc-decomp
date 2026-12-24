@@ -3,9 +3,9 @@
 #include "game/script.h"
 #include "game/area_shape.h"
 #include "game/vec_copy.h"
+#include "game/actor_funcs.h"
 extern "C" float sceVfpuScalarAtan2(float, float);
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3(const V3 &o) : x(o.x), y(o.y), z(o.z) {} } __attribute__((aligned(16)));
-struct Actor { char p0[0xC]; int slot; char p10[4]; int id; int group; unsigned int flags; unsigned int assetFlags; int linkId; int motionMode; int action; char p30[4]; int primaryAction; char p38[4]; unsigned int options; unsigned int stateFlags; char p44[8]; unsigned int aiEvents; char p50[0x20]; int fadeStep; int respawnTime; int respawnEvent; char p7C[0x68]; int safeTime; char pE8[0x138]; V3 returnPos; float returnPitch, returnYaw, returnRoll; char p23C[0x104]; int aiGoal; char p344[0xC]; float homeX, homeY, homeZ; char p35C[4]; float homeRange; char p364[0x48]; int patrolPoint; float arriveDistance; char p3B4[0x38]; int aiEventId; char resource[0x4EC]; unsigned int *motionSet; char p8E0[8]; void *textures; char p8EC[0x44]; Actor *leader; Actor *partner; char p938[0x20]; int state; char p95C[0xA4]; int costumePart2; char pA04[0x1C]; V3 position; char pA2C[0x50]; unsigned int moveFlags; char pA84[0x4C]; unsigned char bAD0; char pAD1[0x10FB]; int scriptEntry; char p1BD0[0x8]; float baseSpeedScale; char p1BDC[0x6]; unsigned char b1BE2; };
 inline float Yaw(Vec3WA v) { return sceVfpuScalarAtan2(v.x, v.z); }
 struct ANode { Actor *actor; };
 struct AList { char p[0x1C10]; };
@@ -22,74 +22,35 @@ int CharaParam_FindIndex(int);
 int CharaId_IsNpc(int);
 Actor *Chara_LoadModel(int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int);
 void *BgField_GetDesign(void);
-void Actor_MoveTo(Actor *, V3 *, float);
-Actor *Actor_TurnToRad(Actor *, float, float);
-void Actor_UpdateGround(Actor *);
 void ScriptOp_PlayMotionOf(Script *, int, int, int);
 Spawn *DesignData_FindStartMarker(void *, int);
-void Actor_SetRotY(Actor *, float);
 void Vec3_Set(V3 *, float, float, float);
 void BgField_UpdateCurrentVisibility(V3 *);
-float Actor_GetYaw(Actor *);
 float sinf(float);
 float cosf(float);
 void Chara_FillMp(Actor *, int, int);
 Actor *Chara_GetSlot(int);
-void Actor_ShowByName(const void *, int);
-void Actor_SetAction(Actor *, int, int);
-void Actor_SetHands(Actor *, int, int, int);
-void Actor_StartFade(Actor *, int, int, int);
 int BgField_GetNavigation(void);
 
 AreaShape *AreaShape_FindByGroup(int);
 int NavGrid_GetDistance(int, V3 *, int);
 void CharaPack_SetAliasById(int, int *);
-void Actor_SetLookAtMode(Actor *, int);
-void Actor_SetLookAtRange(Actor *, float);
-void Actor_LookAtPoint(Actor *, float, float, float);
-void Actor_SelectFace(Actor *, int);
 extern ActorMgr g_ActorMgr;
 void *DesignData_FindMarkerByData(void *, int);
 struct Marker { char p[0xC]; Actor *actor; };
 Marker *AreaShape_FindByShape(void *);
-void Actor_ShowWeapon(Actor *, int, int);
 ANode *ListLink_GetNext(void *);
-void Actor_SetMotionBlend(Actor *, float);
-void Actor_ResumeLookAt(Actor *);
-void Actor_StartLookAtMode(Actor *, int);
-void Actor_GetHeadPos(Actor *, V3 *);
 void Vec3_Copy(V3 *, V3 *);
-void Actor_LookAtActor(Actor *, V3 *, int);
-void Actor_StartLookAtActor(Actor *, V3 *, int);
 void Vec3_Sub(V3 *, Vec3WA *, V3 *);
 float Angle_AbsDiffRad(float, float);
 double fabs(double);
-void Actor_EnableLookPitch(Actor *);
-void Actor_DisableLookPitch(Actor *);
-void Actor_SetBlinkMode(Actor *, int);
-void ActorMgr_SetNoCollideOthers(Actor *, int, int);
-void ActorMgr_RequestHidden(Actor *, int, int);
-void ActorMgr_SetFlags(int, int, int);
-void ActorMgr_ClearFlags(int, int, int);
 void ScriptContext_SetActor(Actor *);
 void *FieldTrigger_GetCurrentId(void);
 struct Pt { int flags; V3 *pos; };
 Pt *AreaShape_FindById(void *);
 void Chara_SetParamLevel(Actor *, int);
-void Actor_SuspendLookAt(Actor *);
-void Actor_ClearFollow(Actor *);
-int Actor_IsFollowDone(Actor *);
-void Actor_SetPosByName(Actor *, int *, float, int);
 void Vec3_AddTo(V3 *, V3 *);
-void ActorMgr_ClearInvisible(void);
-void ActorMgr_DisableLookAt(int);
-void Actor_ResetPlayerTriggerZone(void);
-void Actor_SetHair(Actor *, int, int);
-void ActorMgr_SetNoCollideEnemies(int);
 Actor *Party_IsDown(void);
-void Actor_StartFadeFrom(Actor *, int, int, int, int);
-void Actor_StartTint(Actor *, int, int, int, int);
-void *Actor_FindById(int);
 void Chara_ReleaseResources(void *, unsigned char);
 void *CharaData_Find(int);
 void CharaData_Free(void *);
@@ -100,25 +61,14 @@ extern int D_08A2A248;
 extern int D_08A2A24C;
 void *Field_Get(void);
 int FieldScene_GetAreaId(void *);
-void Actor_SetScale(Actor *, float);
-void MotionSet_PlayRange(unsigned int *, int, int, int, int, int, float, float, float, float);
+void MotionSet_PlayRange(MotionSet *, int, int, int, int, int, float, float, float, float);
 int CharaRes_AllReady(void);
-void Actor_SetNoCollideByName(int *, int);
-void Actor_SetEyeTexture(Actor *, int);
-void Actor_SetMouthTexture(Actor *, int);
-void Actor_UpdateMouth(Actor *);
-void Actor_StartOverlay(Actor *, int, int, int, int);
-void *Actor_BackupPos(Actor *);
-void *Actor_GetRotation(Actor *);
 V3 *Vec3_CopyIfSet(V3 *, void *);
 void CharaPack_SetPosition(int, V3 *);
 void CharaPack_SetRotation(int, V3 *);
 void CharaPack_SetBattleEnemyId(int, int);
 void CharaPack_SetScriptMarker(int, int);
 void Chara_SetDeathTextures(void *, int);
-int Actor_GetModelVariant(Actor *);
-int Actor_GetVariant(Actor *);
-int Actor_FindByIdVariant(int, int, int);
 void *CharaData_FindExact(int, int, int);
 void CharaPack_ReleaseByKind(int);
 int Chara_GetLevel(Actor *);
@@ -129,7 +79,6 @@ unsigned char CharaPack_GetAltData(int);
 void Var_Set(int, int);
 void *Event_Get(void);
 void CharaPack_ResetBySecondaryId(int);
-void Actor_SetScriptEntry(Actor *, int);
 void Event_AddActorRestore(void *, int, int, int);
 void Event_AttachMotions(void *, Actor *);
 extern char D_08A1DD78[1];
@@ -155,62 +104,27 @@ int Event_IsCurrentNotLoading(void);
 void Field_LoadMapTextures(void *);
 void MyRoom_LoadAssets(void *);
 extern int D_08B2964C;
-int Actor_GetCostumePart0(Actor *);
-int Actor_GetFemaleCostumePart1(Actor *);
-int Actor_GetCostumePart2(Actor *);
-void ActorMgr_MakeGray(void);
-void ActorMgr_MakeSepia(void);
 void ServantParam_Copy(void *, int, int);
 void Sound_PlaySeAt(int, V3 *, float, float, float, float);
-void Actor_SetAiState(Actor *, int);
-void ActorMgr_Link(Actor *);
 int Chara_GetMaxHp(Actor *);
 void Chara_SetHp(Actor *, int);
 int Chara_GetMaxMp(Actor *);
 void Chara_SetMp(Actor *, int);
 void CharaPack_RequestNew(int, int);
-void Actor_SetDrawDistance(Actor *, float);
-void Actor_PlayMotionOf(Actor *, Actor *, int, int, float);
 struct Mark { char p[0x170]; V3 pos; };
 Mark *FieldObj_FindByName(int *, int);
-void Actor_SetRotation(Actor *, V3 *);
 extern char D_08A1DD88[1];
 extern char D_08A1DD90[1];
 void CharaPack_SaveTransformById(int);
 void CharaPack_UnloadByCharaId(int);
-void Actor_SetLookAtAngles(Actor *, int, int, float, float, float);
 void CharaPack_ReloadByName(const void *);
-int Actor_IsLookAtDone(Actor *);
-void Actor_ShowShape(Actor *, int *, int);
 int Chara_GetMp(Actor *);
-void ActorMgr_ResetLookAt(void);
-void ActorMgr_SyncLookAt(void);
 int *Script_GetCodeAddr(Script *, int);
 int CharaId_IsEnemy(int);
-void Actor_SelectAnkle(Actor *, int);
-void Actor_ShowCheek(Actor *, int);
 void Player_SetAccessoryFlags(int, int);
 struct Attach { char p[0xF0]; Actor *owner; };
 void CharaPack_Spawn(int, int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int, int, int, int);
-void Actor_EnableLookYaw(Actor *);
-void Actor_DisableLookYaw(Actor *);
-void Actor_ClearLookAtHold(Actor *);
-void Actor_SetLookAtHold(Actor *);
-void Actor_EnableLookBody(Actor *);
-void Actor_DisableLookBody(Actor *);
-void Actor_DisableLookAt(Actor *);
-void Actor_EnableLookAt(Actor *);
 unsigned int strlen(const char *);
-Actor *Actor_FindByName(const char *);
-void Actor_GetPos(Actor *, V3 *);
-Actor *Actor_TurnTowardPosition(Actor *, V3 *, float);
-int Actor_IsMoveDone(Actor *);
-void Actor_SetRotationVec(Actor *, V3 *);
-void Actor_SyncLookAt(Actor *);
-Actor *Actor_FindByKind(int);
-Actor *Actor_FindByNameOrId(const char *);
-Actor *Actor_FindTargetableByName(const char *);
-void Actor_SetPosVec(Actor *, V3 *);
 }
 
 #define SKIP_STR(p) do { int *p_ = (p); int n_ = strlen(s->str) + 1; (p) = p_ + ((n_ + 3) & ~3) / 4; } while (0)
@@ -270,7 +184,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             v.y = v_src->y;
             v.z = v_src->z;
             Actor_SetPosVec(act, &v);
-            act->state = 4;
+            act->footprintDelay = 4;
         }
         s->pc += 3;
         break;
@@ -347,7 +261,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->res2 = 0;
         if (to && from) {
             Actor_GetPos(to, &pos);
-            Actor *r;
+            int r;
             r = Actor_TurnTowardPosition(from, &pos, *zzazd);
             s->res = (int)r;
             s->res2 = (int)r;
@@ -431,7 +345,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                     }
                 }
                 Actor_SyncLookAt(cur);
-                cur->state = 4;
+                cur->footprintDelay = 4;
                 if ((g_GameState.flags & 0x40) && 0 == *a) {
                     V3 pos;
                     V3 *pk_pos = &pos;
@@ -464,7 +378,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 Actor_SetRotY(act2, r);
                 Actor_SyncLookAt(act2);
                 act2->flags |= 0x10000;
-                act2->state = 4;
+                act2->footprintDelay = 4;
             }
             if (g_GameState.flags & 0x40) {
                 Chara_FillMp(act2, 1, 0);
@@ -475,7 +389,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Actor *o = Chara_GetSlot(id2);
             Chara_FillMp(act2, 0, 0);
             if (o != 0) {
-                Actor_ShowByName(o, 0);
+                Actor_ShowByName((const char *)o, 0);
             }
         }
         break;
@@ -543,8 +457,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor_UpdateGround(act);
         Actor_SyncLookAt(act);
         act->moveFlags &= mask;
-        act->state = 4;
-        act->bAD0 = 0;
+        act->footprintDelay = 4;
+        act->moving = 0;
         break;
     }
     case 21: {
@@ -559,7 +473,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (spawn == 0) break;
         Spawn *sp = DesignData_FindStartMarker(spawn, *a);
         if (!sp) break;
-        Actor *r = Actor_TurnToRad(act, sp->rot, *t);
+        int r = Actor_TurnToRad(act, sp->rot, *t);
         s->res = (int)r;
         s->res2 = (int)r;
         break;
@@ -573,7 +487,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 24: {
         Actor *act = Actor_FindByName((const char *)(pc + 1));
         if (act != 0) {
-            if (!(*act->motionSet & 2)) return 0;
+            if (!(act->motionSet->flags & 2)) return 0;
             pc = s->pc;
             int n = strlen((const char *)(pc + 1)) + 1;
             pc += ((n + 3) & ~3) / 4 + 1;
@@ -594,7 +508,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 26: {
-        Actor_ShowByName(pc + 1, 0);
+        Actor_ShowByName((const char *)(pc + 1), 0);
         pc = s->pc;
         int n = strlen((const char *)(pc + 1)) + 1;
         pc += ((n + 3) & ~3) / 4 + 1;
@@ -602,7 +516,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 27: {
-        Actor_ShowByName(pc + 1, 1);
+        Actor_ShowByName((const char *)(pc + 1), 1);
         pc = s->pc;
         int n = strlen((const char *)(pc + 1)) + 1;
         pc += ((n + 3) & ~3) / 4 + 1;
@@ -620,9 +534,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOpOperand(s, pc, &a);
         Actor *act = Actor_FindByKind(*a);
         if (act) {
-            act->homeX = ((float *)s->pc)[0];
-            act->homeY = ((float *)s->pc)[1];
-            act->homeZ = ((float *)s->pc)[2];
+            act->spawnPos.x = ((float *)s->pc)[0];
+            act->spawnPos.y = ((float *)s->pc)[1];
+            act->spawnPos.z = ((float *)s->pc)[2];
             act->homeRange = ((float *)s->pc)[3];
         }
         s->pc += 4;
@@ -824,7 +738,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                     act->flags &= ~0x80008;
                     act->primaryAction = 0;
                     act->flags |= 2;
-                    *act->motionSet &= ~1;
+                    act->motionSet->flags &= ~1;
                     Actor_SetMotionBlend(act, 0.16f);
                 }
                 act->flags &= ~0x4000000;
@@ -842,7 +756,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             n = 0;
             for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
                 Actor *act = n->actor;
-                Actor_GetPos(act, &act->returnPos);
+                Actor_GetPos(act, &(*(V3 *)&act->returnPos));
                 act->returnPitch = 0.0f;
                 act->returnYaw = Actor_GetYaw(act);
                 act->returnRoll = 0.0f;
@@ -927,7 +841,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (fabs(azazdiff) > 1.0471976f) {
-            Actor *r;
+            int r;
             r = Actor_TurnTowardPosition(tgt, (V3 *)&pb, *aaat);
             s->res = (int)r;
             s->res2 = (int)r;
@@ -1128,7 +1042,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (!m || !act) {
             break;
         }
-        Actor *r = Actor_TurnTowardPosition(act, m->pos, *t);
+        int r = Actor_TurnTowardPosition(act, m->pos, *t);
         s->res = (int)r;
         s->res2 = (int)r;
         break;
@@ -1185,7 +1099,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         zzzaam = strlen(s->str) + 1;
         s->pc = zq + ((3 + zzzaam) & ~3) / 4;
         if (0 != act) {
-            Actor_SetPosByName(act, zq, *(float *)s->pc, s->pc[1]);
+            Actor_SetPosByName(act, (const char *)zq, *(float *)s->pc, s->pc[1]);
         }
         s->pc = 2 + s->pc;
         break;
@@ -1217,8 +1131,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Actor_UpdateGround(act);
             Actor_SyncLookAt(act);
             act->moveFlags &= mask;
-            act->state = 4;
-            act->bAD0 = 0;
+            act->footprintDelay = 4;
+            act->moving = 0;
         }
         s->pc += 4;
         break;
@@ -1250,7 +1164,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (!act) break;
-        Actor *r = Actor_TurnToRad(act, *t1 * 0.017453292f, *zt2);
+        int r = Actor_TurnToRad(act, *t1 * 0.017453292f, *zt2);
         s->res = (int)r;
         s->res2 = (int)r;
         break;
@@ -1267,7 +1181,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             v.x = v_src->x;
             v.y = v_src->y;
             v.z = v_src->z;
-            Vec3_AddTo(&v, &act->position);
+            Vec3_AddTo(&v, &(*(V3 *)&act->position));
             Actor_MoveTo(act, &v, *t);
         }
         s->pc += 3;
@@ -1282,7 +1196,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (!act) break;
-        Actor *r = Actor_TurnToRad(act, Actor_GetYaw(act) + *t1 * 0.017453292f, *zt2);
+        int r = Actor_TurnToRad(act, Actor_GetYaw(act) + *t1 * 0.017453292f, *zt2);
         s->res = (int)r;
         s->res2 = (int)r;
         break;
@@ -1310,7 +1224,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (0 == sp) {
             break;
         }
-        Actor *r;
+        int r;
         r = Actor_TurnTowardPosition(act, (V3 *)sp->pos, *t);
         s->res = (int)r;
         s->res2 = (int)r;
@@ -1380,9 +1294,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
         pc += ((n + 3) & ~3) / 4 + 1;
         s->pc = pc;
         if (act) {
-            Actor_SetPosVec(act, &act->returnPos);
+            Actor_SetPosVec(act, &(*(V3 *)&act->returnPos));
             Actor_SetRotY(act, act->returnYaw);
-            act->state = 4;
+            act->footprintDelay = 4;
         }
         break;
     }
@@ -1581,7 +1495,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 117: {
         int v = pc[2];
         s->pc = pc + 3;
-        Actor_SetNoCollideByName(s->pc, v);
+        Actor_SetNoCollideByName((const char *)s->pc, v);
         SKIP_STR(s->pc);
         break;
     }
@@ -1633,7 +1547,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByName((const char *)(3 + pc));
         if (act != 0) {
             int a18 = act->group;
-            int slot = act->slot;
+            int slot = act->kind;
             int id = act->id;
             int aaa24 = act->linkId;
             int k = CharaParam_FindIndex(id);
@@ -1852,12 +1766,12 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (act) {
             int scriptEntry = act->scriptEntry;
             int a18 = act->group;
-            int slot = act->slot;
+            int slot = act->kind;
             int aid = act->id;
             int a24 = act->linkId;
             int k = CharaParam_FindIndex(aid);
             int z = Chara_GetLevel(act);
-            unsigned char b = act->b1BE2;
+            unsigned char b = act->async;
             V3 pos, rot;
             void *pp;
             int mode;
@@ -1993,7 +1907,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 s_v0 = tmp;
                 Vec3_CopyIfSet((V3 *)&tmp, Actor_GetRotation(x));
                 s_v1 = tmp;
-                Model_DeleteTextures(x->resource);
+                Model_DeleteTextures(&x->model);
                 Chara_ReleaseResources(x, 1);
             }
             void *y;
@@ -2054,7 +1968,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             if (x->id != 1) {
                 break;
             }
-            D_08B2964C = x->costumePart2;
+            D_08B2964C = x->costumeTextures.part2;
             int aap;
             aap = Actor_GetCostumePart0(x);
             Player_SetCostume(aap, Actor_GetFemaleCostumePart1(x), 5);
@@ -2117,8 +2031,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
             act->respawnTime = 0;
             V3 tmp;
             V3 *pk_tmp = &tmp;
-            Sound_PlaySeAt(0x3F, Vec3_CopyIfSet(&tmp, (V3 *)&act->homeX), 5.0f, 24.0f, 1.0f, 0.0f);
-            Actor_SetPosVec(act, (V3 *)&act->homeX);
+            Sound_PlaySeAt(0x3F, Vec3_CopyIfSet(&tmp, (V3 *)&act->spawnPos.x), 5.0f, 24.0f, 1.0f, 0.0f);
+            Actor_SetPosVec(act, (V3 *)&act->spawnPos.x);
             Actor_SetAiState(act, 0);
             ActorMgr_Link(act);
             act->flags &= ~0x40000080;
@@ -2129,7 +2043,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             act->fadeStep = 5;
             act->safeTime = 0;
             act->flags |= 0x2000;
-            *act->motionSet &= ~4;
+            act->motionSet->flags &= ~4;
         }
         s->pc += 1;
         SKIP_STR(s->pc);
@@ -2183,11 +2097,11 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (!self) {
             break;
         }
-        *self->motionSet &= ~1;
+        self->motionSet->flags &= ~1;
         self->flags |= 8;
-        *self->motionSet |= 4;
+        self->motionSet->flags |= 4;
         Actor_PlayMotionOf(self, act, x, y, f);
-        self->state = 4;
+        self->footprintDelay = 4;
         break;
     }
     case 153: {
@@ -2203,12 +2117,12 @@ extern "C" int *ScriptOp_Chara(Script *s)
         float f = ((float *)p)[3] * 2.0f;
         s->pc = p + 4;
         if (self == 0) break;
-        *self->motionSet &= ~1;
+        self->motionSet->flags &= ~1;
         self->flags |= 8;
-        *self->motionSet &= ~4;
+        self->motionSet->flags &= ~4;
         Actor_PlayMotionOf(self, act, x, y, f);
-        *self->motionSet |= 4;
-        self->state = 4;
+        self->motionSet->flags |= 4;
+        self->footprintDelay = 4;
         break;
     }
     case 154: {
@@ -2291,7 +2205,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByName(D_08A1DD88);
         if (act != 0) {
             int id = act->id;
-            CharaPack_SaveTransformById(act->slot);
+            CharaPack_SaveTransformById(act->kind);
             Chara_ReleaseResources(act, 1);
             void *y = CharaData_Find(id);
             if (y != 0) CharaData_Free(y);
@@ -2304,7 +2218,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByName(D_08A1DD90);
         if (act) {
             int id = act->id;
-            CharaPack_SaveTransformById(act->slot);
+            CharaPack_SaveTransformById(act->kind);
             Chara_ReleaseResources(act, 1);
             void *y = CharaData_Find(id);
             if (y) {
@@ -2419,7 +2333,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         p = s->pc + 1;
         s->pc = p;
         Actor *actor = Actor_FindByName((const char *)p);
-        if (actor) Actor_ShowShape(actor, first, value);
+        if (actor) Actor_ShowShape(actor, (const char *)first, value);
         int *end = s->pc;
         int length = strlen((const char *)p) + 1;
         s->pc = end + ((length + 3) & ~3) / 4;
@@ -2467,11 +2381,11 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 Actor *act = n->actor;
                 if (act) {
                     act->flags |= 8;
-                    *act->motionSet |= 1;
-                    *act->motionSet &= ~4;
+                    act->motionSet->flags |= 1;
+                    act->motionSet->flags &= ~4;
                     Actor_PlayMotionOf(act, act, -1, act->motionMode, 0.0f);
-                    *act->motionSet |= 4;
-                    act->state = 4;
+                    act->motionSet->flags |= 4;
+                    act->footprintDelay = 4;
                 }
             }
         }

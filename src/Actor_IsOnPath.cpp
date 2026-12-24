@@ -1,11 +1,10 @@
 extern "C" {
 #include "game/funcs.h"
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 }
 
 extern "C" const Vec3 *Field_GetPoint(int, int *);
-extern "C" Vec3A *Actor_GetPos(Actor *, Vec3A *);
 extern "C" int DungeonMap_IsBetween(int, Vec3A *, const Vec3A *, const Vec3A *);
 static inline void SetPoint(Vec3A &v, const Vec3 *points, int i)
 {
@@ -13,7 +12,7 @@ static inline void SetPoint(Vec3A &v, const Vec3 *points, int i)
     v.y = points[i].y;
     v.z = points[i].z;
 }
-extern "C" int Actor_IsOnPath(Actor *actor)
+int Actor_IsOnPath(Actor *actor)
 {
     int path = actor->pathId;
     int count = 0;

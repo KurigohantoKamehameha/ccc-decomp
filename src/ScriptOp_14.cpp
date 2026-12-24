@@ -3,9 +3,8 @@
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/script_state.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 typedef struct Obj1128 { char p[0x7C]; Script *subs; } Obj1128;
-
 
 extern void *g_Camera;
 extern char D_08A1ED28[1], D_08A1ED3C[1];
@@ -39,10 +38,6 @@ extern "C" void BattleUnit_QueueRoll(BattleUnit *u, int a, float f, int b, int c
 extern "C" void BattleUnit_StartRoll(BattleUnit *u, float f, int a, int b);
 extern "C" void BattleUnit_QueueFov(BattleUnit *u, int a, float f, int b, int c);
 extern "C" void BattleUnit_StartFov(BattleUnit *u, float f, int a, int b);
-extern "C" void Actor_SetHands(int a, int b, int c, int d);
-extern "C" void Actor_ShowWeapon(int a, int b, int c);
-extern "C" void Actor_SelectFace(int a, int b);
-extern "C" void Actor_SetBlinkMode(int a, int b);
 extern "C" void BattleUnit_QueueHands(BattleUnit *u, int a, int b, int c, int d);
 extern "C" void BattleUnit_QueueWeapon(BattleUnit *u, int a, int b, int c, int d);
 extern "C" void BattleUnit_QueueFace(BattleUnit *u, int a, int b, int c);
@@ -79,7 +74,6 @@ extern "C" void BattleUnit_SetBloom(BattleUnit *u, int a, int b, int c, int d, i
 extern "C" void BattleUnit_QueueBloom(BattleUnit *u, int a, int b, int c, int d, int e, int f);
 extern "C" void BattleUnit_QueueEffectAt(BattleUnit *u, int a, int b, int c, int d, float f, float g, float h);
 extern "C" void BattleUnit_StartEffectAt(BattleUnit *u, int a, int b, int c, float f, float g, float h);
-extern "C" void Actor_ShowShape(int a, int *name, int b);
 extern "C" void BattleUnit_PlayMotion(BattleUnit *u, int a, int b);
 extern "C" int BattleUnit_IsMotionDone(BattleUnit *u);
 extern "C" void GameCamera_SetShotBlend(void *c, int a, int b, float f);
@@ -296,19 +290,19 @@ extern "C" int *ScriptOp_14(Script *s)
         break;
     case 50:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        Actor_SetHands(((int)u->actor), *a, *b, 0);
+        Actor_SetHands(u->actor, *a, *b, 0);
         break;
     case 51:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        Actor_ShowWeapon(((int)u->actor), *a, *b);
+        Actor_ShowWeapon(u->actor, *a, *b);
         break;
     case 52:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        Actor_SelectFace(((int)u->actor), *a);
+        Actor_SelectFace(u->actor, *a);
         break;
     case 53:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        Actor_SetBlinkMode(((int)u->actor), *a);
+        Actor_SetBlinkMode(u->actor, *a);
         break;
     case 54:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -545,7 +539,7 @@ extern "C" int *ScriptOp_14(Script *s)
         if (k == 0) act = ((int)u->actor);
         else if (k == 1 && u->foe) act = ((int)u->foe->actor);
         else if (k == 2 && u->master) act = ((int)u->master->actor);
-        if (act != 0) Actor_ShowShape(act, str, x);
+        if (act != 0) Actor_ShowShape((Actor *)act, (const char *)str, x);
         s->pc += 2;
         {
             int *q = s->pc;

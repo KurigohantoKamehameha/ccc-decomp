@@ -1,11 +1,10 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/bpt.h"
 #include "game/save.h"
 struct Image { int flags, width, height, halfWidth, halfHeight; };
 
 extern "C" {
 bool Event_IsActive(void);
-Actor *Actor_FindById(int);
 Image *TexBank_GetImage(int);
 void Gfx_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int);
 void Text_Draw(float, float, int, int, const char *, int, unsigned int, float, float, int, unsigned int, int, int, int, int);

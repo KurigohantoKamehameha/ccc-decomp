@@ -1,8 +1,5 @@
 #include "game/save.h"
-struct Actor;
-extern "C" Actor *Actor_FindById(int);
-extern "C" int Actor_GetMaleCostumePart1(Actor *);
-extern "C" int Actor_GetFemaleCostumePart1(Actor *);
+#include "game/actor_funcs.h"
 extern "C" int MyRoom_IsPlayerItem(void *o, int x)
 {
     Actor *a = Actor_FindById(g_Save.playerId);

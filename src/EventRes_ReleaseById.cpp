@@ -5,12 +5,12 @@
 #include "game/game_camera.h"
 #include "game/task.h"
 #include "game/motion.h"
+#include "game/actor_funcs.h"
 extern "C" void File_Free(void *);
-
 
 struct A { char p0[0x14]; int id; char p18[0x3D8]; char s3F0[0x80]; Motion *motion; char p474[0xC1]; unsigned char b535; char p536[0x3A6]; MotionSet *motionSet; };
 
-extern "C" { extern GameCamera *g_Camera; extern int g_Sound; void CamBank_Delete(int); void Sound_FreeBank(int, int); void EffectSystem_RemovePack(void *); void File_Free(void *); A *Actor_FindById(int); void *CharaData_Find(int); void EventRes_AddMotionStart(EventRes *, int, int, int, bool); void Model_RemoveMotion(void *, Motion *); void MotionPak_Release(MotionPak *); void *memset(void *, int, unsigned); void TexBank_Free(int); void Chara_ReleaseResources(A *, int); void CharaData_Free(void *); void CharaPack_ReleaseByCharaId(int); }
+extern "C" { extern GameCamera *g_Camera; extern int g_Sound; void CamBank_Delete(int); void Sound_FreeBank(int, int); void EffectSystem_RemovePack(void *); void File_Free(void *); void *CharaData_Find(int); void EventRes_AddMotionStart(EventRes *, int, int, int, bool); void Model_RemoveMotion(void *, Motion *); void MotionPak_Release(MotionPak *); void *memset(void *, int, unsigned); void TexBank_Free(int); void Chara_ReleaseResources(A *, int); void CharaData_Free(void *); void CharaPack_ReleaseByCharaId(int); }
 inline int Mid(A *a) { if (a->motion) return a->motion->id; return -1; }
 inline void Del(Task *&p) { if (p) { delete p; p = 0; } }
 inline void Del2(Task *p) { if (p) delete p; }
@@ -49,7 +49,7 @@ extern "C" void EventRes_ReleaseById(EventRes *r, int id, unsigned char ev)
         for (int i = 0; i < 15; i++) {
             int n = r->motions[i].actorId;
             if (n >= 0 && r->motions[i].id == id) {
-                A *a = Actor_FindById(n);
+                A *a = (A *)Actor_FindById(n);
                 if (a && CharaData_Find(a->id)) {
                     int k = r->motions[i].slot;
                     if (ev) {
@@ -102,7 +102,7 @@ extern "C" void EventRes_ReleaseById(EventRes *r, int id, unsigned char ev)
     if (r->actorCount > 0) {
         for (int i = 0; i < 7; i++) {
             if (r->actors[i].handle >= 0 && r->actors[i].id == id) {
-                A *a = Actor_FindById(r->actors[i].handle);
+                A *a = (A *)Actor_FindById(r->actors[i].handle);
                 if (a) Chara_ReleaseResources(a, 1);
                 void *d = CharaData_Find(r->actors[i].handle);
                 if (d) CharaData_Free(d);

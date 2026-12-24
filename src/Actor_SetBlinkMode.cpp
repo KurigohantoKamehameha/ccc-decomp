@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_SetBlinkMode(Actor *actor, int hiMode)
+void Actor_SetBlinkMode(Actor *actor, int hiMode)
 {
     actor->hiShape = -1;
     actor->hiMode = hiMode;

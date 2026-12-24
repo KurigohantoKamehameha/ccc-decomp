@@ -1,8 +1,11 @@
-extern "C" int ActorMgr_Unlink();
-extern "C" int DList_Remove(int);
-extern "C" int ActorMgr_Remove(int p0)
+#include "game/actor_funcs.h"
+
+extern "C" {
+void DList_Remove(void *node);
+}
+
+void ActorMgr_Remove(Actor *actor)
 {
-    ActorMgr_Unlink();
-    int result = DList_Remove((p0 + 2332));
-    return result;
+    ActorMgr_Unlink(actor);
+    DList_Remove(&actor->link);
 }

@@ -3,6 +3,7 @@
 #include "game/actor_flag_groups.h"
 #include "game/save.h"
 #include "game/types.h"
+#include "game/actor_funcs.h"
 
 extern int sceGuGetAllStatus(void);
 extern void sceGuDisable(int);
@@ -13,7 +14,6 @@ extern void sceGuEnable(int);
 extern void sceGuAmbient(unsigned);
 extern void sceGuDepthMask(int);
 extern void sceGuSetMatrix(int, Mat4 *);
-extern int Actor_DrawBlobShadow(int, int, float);
 extern void sceGuSetAllStatus(int);
 
 void ActorMgr_DrawBlobShadows(void)

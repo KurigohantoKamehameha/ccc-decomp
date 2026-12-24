@@ -1,9 +1,12 @@
-extern "C" int Chara_GetKind();
-extern "C" int Actor_GetCollisionNode(void)
+#include "game/actor_funcs.h"
+
+extern "C" {
+int Chara_GetKind(Actor *actor);
+}
+
+int Actor_GetCollisionNode(Actor *actor)
 {
-    int result = Chara_GetKind();
-    if (result != 2) {
+    if (Chara_GetKind(actor) != 2)
         return 2;
-    }
-    return 0x384;
+    return 900;
 }

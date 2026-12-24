@@ -1,8 +1,8 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" int __vec_delete(void *, int, int, void *, int, int);
 
-extern "C" void Actor_FreePartFades(Actor *actor)
+void Actor_FreePartFades(Actor *actor)
 {
     if (actor->partFades) {
         __vec_delete(actor->partFades, -1, 0x1C, 0, 1, 0);

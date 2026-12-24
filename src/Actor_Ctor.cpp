@@ -1,11 +1,10 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/script.h"
 
 extern "C" {
 ActorTextures *ActorTextures_Ctor(ActorTextures *);
-void Actor_Reset(Actor *);
 CharaAnimPaks *CharaAnimPaks_Ctor(CharaAnimPaks *);
 ActorMotion *LookAt_Ctor(ActorMotion *);
 ActorCallback *ActorCallback_Ctor(ActorCallback *);

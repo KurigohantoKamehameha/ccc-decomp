@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/game_camera.h"
 #include "game/mat4_axes.h"
 #include "game/vec_ops.h"
@@ -36,7 +36,7 @@ inline void Transform(Pos3W &v, Mat4Axes &matrix)
     }
 }
 
-extern "C" float Actor_GetStickTurn(Actor *actor, int *out)
+float Actor_GetStickTurn(Actor *actor, int *out)
 {
     Pos3W unit;
     Mat4Axes matrix;

@@ -1,11 +1,8 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
 Actor *FieldTrigger_GetCurrentActor(void);
-Actor *Actor_FindByKind(int);
-Actor *Actor_FindById(int);
 int Chara_FindIdByName(const char *);
-Actor *Actor_FindByExactName(const char *);
 int strcmp(const char *, const char *);
 extern const char s_player_2[1];
 extern const char s_master[1];

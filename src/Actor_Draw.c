@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 void PaletteAnim_Apply(PaletteAnim *);
 void PaletteAnim_Restore(PaletteAnim *);

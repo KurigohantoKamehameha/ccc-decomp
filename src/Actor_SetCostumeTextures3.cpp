@@ -1,9 +1,8 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Actor_ApplyCostumeTextures(void *);
 void Actor_SetCostumeTextures3(Actor *actor, int current, int arg2, int arg3)
 {
     if ((current >= 0) && (current < 5)) {

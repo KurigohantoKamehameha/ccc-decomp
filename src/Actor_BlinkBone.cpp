@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/rng.h"
 
 struct Row {
@@ -28,7 +28,7 @@ inline int GetRepeatWait()
     return rng.Next() % 5 + 5;
 }
 
-extern "C" void Actor_BlinkBone(Actor *actor)
+void Actor_BlinkBone(Actor *actor)
 {
     if (actor->model.motion) {
         int closed = 0;

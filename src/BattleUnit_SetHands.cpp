@@ -1,6 +1,6 @@
-extern "C" {
+#include "game/actor_funcs.h"
 
-int Actor_SetHands(int, int, int, int);
+extern "C" {
 int BattleUnit_CheckCond(int *, int);
 int BattleUnit_SetHands(int *unit, int arg1, int arg2, int arg3)
 {
@@ -8,7 +8,7 @@ int BattleUnit_SetHands(int *unit, int arg1, int arg2, int arg3)
   new_var = arg1;
   if (((arg2 | new_var) >= 0) && (BattleUnit_CheckCond(unit, arg3) != 0))
   {
-    Actor_SetHands(*unit, arg1, arg2, 0);
+    Actor_SetHands((Actor *)*unit, arg1, arg2, 0);
   }
   return 0;
 }

@@ -1,7 +1,7 @@
 #include "game/field_scene.h"
 #include "game/game_camera.h"
 #include "game/save.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern "C" {
 typedef unsigned int u32;
 
@@ -15,7 +15,6 @@ struct Iter {
     bool operator!=(const Iter &b) const { return n != b.n; }
 };
 
-
 extern GameCamera *g_Camera;
 extern char s_shab_pay_01[1], s_E_RED_01[1], s_E_RED_02[1], D_08A2037C[1];
 void Task_SetEnabled(void *, int);
@@ -23,19 +22,14 @@ void Chara_SetTaskEnabled(int);
 void ScreenFx_SaveOrRestore(int);
 void Event_SetActive(int);
 void ScreenFx_StartFade(int, int, int, int);
-Actor *Actor_FindByKind(int);
 void FieldStatus_Remove(int);
-void Actor_ResetAiDash(Actor *);
 int strcmp(const char *, const char *);
-int Actor_CompareLevel(Actor *, Actor *);
-void Actor_SetAction(Actor *, int, int);
 int EnemyId_GetRank(int, int);
 int Event_Get(void);
 void Event_StartLoad(int);
 void GameCamera_SetRoll(GameCamera *, float);
 void GameCamera_SetFov(GameCamera *, float);
 void GameCamera_HaltShake(GameCamera *);
-void ActorMgr_ExpireTimers(void);
 int FieldTrap_IsPoisonOn(void);
 int FieldTrap_IsZoneOn(void);
 int BgField_Get(void);

@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 void LookAt_Init(float, ActorMotion *, Model *, Actor *, int);
 void LookAt_SetPendingFlag1(ActorMotion *);

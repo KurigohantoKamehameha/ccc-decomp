@@ -6,17 +6,16 @@
 #include "game/field_scene.h"
 #include "game/bg_field.h"
 #include "game/effect.h"
+#include "game/actor_funcs.h"
 
 extern ScriptContext g_ScriptContext;
 extern void *g_Sound;
 unsigned int strlen(const char *s);
-void *Actor_FindByKind(int k);
 void Field_SetArea(int a);
 void Field_RequestArea(int a, int b);
 void *GameFlow_Get(void);
 void GameFlow_RequestNext(void *a);
 void BgField_CheckTraps(int a);
-void Actor_EnterTriggerZone(void *a);
 void FieldScene_ResetCamera(FieldScene *f);
 void FieldAsset_Create(int a);
 void FieldAsset_Destroy(void);

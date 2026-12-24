@@ -1,17 +1,22 @@
-extern "C" int Chara_GetLevel(int);
-extern "C" int Actor_CompareLevel(int p0, int actor)
+#include "game/actor_funcs.h"
+
+extern "C" {
+int Chara_GetLevel(Actor *actor);
+}
+
+int Actor_CompareLevel(Actor *actor, Actor *other)
 {
-    int ret;
-    int r0 = Chara_GetLevel(actor);
-    int r1 = Chara_GetLevel(p0);
-    if (((r0 - r1) < 4) == 0) {
-        ret = 0;
+    int result;
+    int otherLevel = Chara_GetLevel(other);
+    int level = Chara_GetLevel(actor);
+    if (otherLevel - level >= 4) {
+        result = 0;
     } else {
-        if (((r0 - r1) < -1) != 0) {
-            ret = 2;
+        if (otherLevel - level < -1) {
+            result = 2;
         } else {
-            ret = 1;
+            result = 1;
         }
     }
-    return ret;
+    return result;
 }

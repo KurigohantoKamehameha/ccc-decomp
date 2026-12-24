@@ -1,13 +1,10 @@
 #include "game/save.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/design_parts.h"
 
 extern "C" {
-float Actor_GetYaw(Actor *);
 void *BgField_GetDesign(void);
 DesignMarker *DesignData_FindStartMarker(void *, int);
-void Actor_TurnToRad(Actor *, float, float);
-float Actor_ResolveTurnAngle(Actor *, int, float);
 
 inline int GetStartMarkerId(Actor *actor)
 {

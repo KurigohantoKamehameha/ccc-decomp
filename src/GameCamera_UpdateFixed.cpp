@@ -1,7 +1,6 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
-extern "C" GameCamera *Actor_FindByKind(int);
-extern "C" Vec3W *Actor_BackupPos(GameCamera *);
+#include "game/actor_funcs.h"
 extern "C" void Vfpu_Vec3Add(Vec3W *, Vec3W *, Vec3W *);
 extern "C" void GameCamera_ClampYaw(GameCamera *, Vec3W *);
 extern "C" void GameCamera_UpdateFixed(GameCamera *camera)
@@ -10,9 +9,9 @@ extern "C" void GameCamera_UpdateFixed(GameCamera *camera)
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
-    GameCamera *actor = Actor_FindByKind(camera->actorKind);
+    GameCamera *actor = (GameCamera *)Actor_FindByKind(camera->actorKind);
     if (actor) {
-        Vec3W *base = Actor_BackupPos(actor);
+        Vec3W *base = (Vec3W *)Actor_BackupPos((Actor *)actor);
         Vec3W copy, sum;
         pos.x = base->x;
         pos.y = base->y;

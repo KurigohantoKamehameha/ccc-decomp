@@ -1,11 +1,11 @@
 #include "game/battle.h"
 #include "game/layout.h"
+#include "game/actor_funcs.h"
 struct BattleView : Battle {
     void Show(int k);
 };
 
 extern "C" {
-
 struct Hud;
 
 extern void *g_Camera;
@@ -18,7 +18,6 @@ void Battle_PlaceForTurn(BattleView *);
 void BattleHud_OpenCmdPanel(Hud *, int, int, int, int);
 int Layout_IsMotionStop(void *);
 void BattleHud_Update(Hud *);
-void Actor_SetBlinkMode(Actor *, int);
 void Battle_PlaceUnits(BattleView *, int);
 void GameCamera_SetMode(void *, int, int);
 void BattleUnit_Show(BattleUnit *, int, int, int);

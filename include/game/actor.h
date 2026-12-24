@@ -127,12 +127,12 @@ typedef struct Actor {
     int aiFlags;
     int aiState;
     int aiSubState;
-    Vec3A spawnPos;
+    Vec3WA spawnPos;
     float homeRange;
     char pad364[0xC];
     Vec3WA pathGoal;
-    Vec3A aiPos;
-    Vec3A f390;
+    Vec3WA aiPos;
+    Vec3WA aiSavedPos;
     int pathId;
     int pathFrom;
     int pathTo;
@@ -175,7 +175,7 @@ typedef struct Actor {
     ActorLink node;
     ActorLink link;
     void *owner;
-    void *nearestTarget;
+    struct Actor *nearestTarget;
     struct Actor *leader;
     struct Actor *partner;
     int *actions;
@@ -204,7 +204,7 @@ typedef struct Actor {
     int glassColorId;
     int legColorId;
     int accessoryFlags;
-    int fA14;
+    int accessoryArg;
     unsigned char hiShapeShown;
     char padA19[0x7];
     Vec3WA position;

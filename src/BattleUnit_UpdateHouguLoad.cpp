@@ -1,5 +1,6 @@
 #include "game/battle_unit.h"
 #include "game/layout.h"
+#include "game/actor_funcs.h"
 
 struct A { char p[0x8DC]; int model; };
 
@@ -7,13 +8,11 @@ struct BattleUnitView : BattleUnit {
     int Id() const { return kind; }
 };
 
-extern "C" int Actor_GetVariant(struct A *);
 extern "C" {
 extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1], s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1];
 int Sound_GetAt3State(bool);
 int Pak_PendingCount(void);
 void BattleEffect_LoadHouguFields(void);
-int Actor_GetVariant(struct A *);
 int Chara_GetSlot(int);
 int sprintf(char *, const char *, ...);
 int MotionPak_Load(const char *, int);
@@ -35,7 +34,7 @@ int BattleUnit_UpdateHouguLoad(BattleUnitView *unit)
         BattleEffect_LoadHouguFields();
         int n = -1;
         if (((A *)unit->actor))
-            n = Actor_GetVariant(((A *)unit->actor));
+            n = Actor_GetVariant((Actor *)((A *)unit->actor));
         int id = unit->Id();
         if (unit->kind == 0x2D) {
             id = 0x13;

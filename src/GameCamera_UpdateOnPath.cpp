@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
+#include "game/actor_funcs.h"
 extern "C" {
 void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Add(Vec3A *, const Vec3WA *, const Vec3WA *);
@@ -13,10 +14,9 @@ inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec
 inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { const Vec3WA *q = &a; Vec3A r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
 inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec3A r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-struct Actor;
 
 extern "C" {
-Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); const Vec3 *Field_GetPoint(int, int *);
+const Vec3 *Field_GetPoint(int, int *);
 int Segment_ClosestPoint(Vec3WA *, Vec3WA *, Vec3WA *, Vec3WA *); void GameCamera_ClampYaw(GameCamera *, Vec3WA *);
 }
 inline void operator+=(Vec3WA &a, const Vec3WA &b) { Vec3WA n; Vec3WA *p = &n; Add(n, a, b); a = n; }

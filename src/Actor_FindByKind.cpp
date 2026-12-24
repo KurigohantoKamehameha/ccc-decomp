@@ -1,7 +1,7 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" Actor g_ActorMgr[4];
-extern "C" Actor *Actor_FindByKind(int k)
+Actor *Actor_FindByKind(int k)
 {
     for (int i = 0; i < 4; i++) {
         ActorLink *h = &g_ActorMgr[i].link;

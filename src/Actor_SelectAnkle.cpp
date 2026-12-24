@@ -1,7 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
-
 typedef struct Model Model;
 
 extern const char *g_AnkleShapeName[1];

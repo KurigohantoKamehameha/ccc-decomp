@@ -1,10 +1,10 @@
 #include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" float Actor_GetYaw(Actor *);
 extern "C" float Angle_AbsDiffRad(float, float);
 extern "C" double fabs(double);
 
-extern "C" int Actor_TurnToRad(Actor *actor, float direction, float speed)
+int Actor_TurnToRad(Actor *actor, float direction, float speed)
 {
     float yaw = Actor_GetYaw(actor);
     float angle = Angle_AbsDiffRad(direction, yaw);

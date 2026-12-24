@@ -1,5 +1,10 @@
-extern "C" int Shadow_BeginDraw(int, int, int, int);
-extern "C" int ActorMgr_BeginShadows(int a, int b, int c, int d)
+#include "game/actor_funcs.h"
+
+extern "C" {
+void Shadow_BeginDraw(void *arg);
+}
+
+void ActorMgr_BeginShadows(void *arg)
 {
-    return Shadow_BeginDraw(a, b, c, d);
+    Shadow_BeginDraw(arg);
 }

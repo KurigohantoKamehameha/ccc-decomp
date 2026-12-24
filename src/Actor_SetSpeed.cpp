@@ -1,8 +1,8 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 template<class T> inline T Clamp(const T &v, const T &lo, const T &hi) { return v >= lo ? (hi < v ? hi : v) : lo; }
 
-extern "C" void Actor_SetSpeed(Actor *actor, float v)
+void Actor_SetSpeed(Actor *actor, float v)
 {
     float r = Clamp<float>(v, 0.0f, 10.0f);
     actor->script.speed = (int)r;

@@ -1,9 +1,7 @@
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern "C" {
-
 void *memset(void *, int, unsigned int);
-void Actor_DeleteStepEffects(Actor *);
 inline void Set(Vec3WA &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
 void Actor_Reset(Actor *actor)
 {

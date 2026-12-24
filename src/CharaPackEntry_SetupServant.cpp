@@ -1,5 +1,5 @@
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/chara_pack_entry.h"
 struct Eq;
 
@@ -8,9 +8,9 @@ extern "C" {
 extern GS g_GameState;
 extern float g_ResumePosX, D_08B29654, g_ResumePosZ;
 extern int g_HasResumePoint;
-void Actor_GetPos(Actor *, Vec3WA *); void Actor_SetPosVec(Actor *, const void *); void Actor_SetRotY(Actor *, float); void Actor_SetRotationVec(Actor *, const void *); float Actor_GetYaw(Actor *);
-void *Chara_GetSlot(int); void *memcpy(void *, const void *, unsigned); Actor *Actor_FindByKind(int); void Actor_ResetAi(Actor *);
-int Area_UsesDungeonPaks(int); float sinf(float); float cosf(float); void Chara_FillMp(Actor *, int, int); void Chara_InitParams(Actor *, int, Eq *, int); void Chara_RecalcMaxMp(Actor *, int); void Actor_ShowByName(void *, int);
+
+void *Chara_GetSlot(int); void *memcpy(void *, const void *, unsigned);
+int Area_UsesDungeonPaks(int); float sinf(float); float cosf(float); void Chara_FillMp(Actor *, int, int); void Chara_InitParams(Actor *, int, Eq *, int); void Chara_RecalcMaxMp(Actor *, int);
 void CharaPackEntry_SetupServant(CharaPackInfo *info)
 {
     if ((g_GameState.flags & 0x40) || Area_UsesDungeonPaks(g_GameState.scene)) {
@@ -76,7 +76,7 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
             void *q = Chara_GetSlot(info->secondaryId);
             Chara_FillMp((Actor *)info->obj, 0, 0);
             if (q)
-                Actor_ShowByName(q, 0);
+                Actor_ShowByName((const char *)q, 0);
         }
         memcpy(info->name, Chara_GetSlot(info->secondaryId), 0x20);
         if (info->positionDirty)

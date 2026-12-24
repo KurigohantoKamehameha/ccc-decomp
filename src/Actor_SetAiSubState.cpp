@@ -1,12 +1,8 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/script.h"
 
 extern "C" {
-void Actor_ResetAiDash(Actor *);
-void Actor_ResetAiPause(Actor *);
-int Actor_RestartAiCycle(Actor *);
-
-int Actor_SetAiSubState(Actor *actor, int aiSubState)
+void Actor_SetAiSubState(Actor *actor, int aiSubState)
 {
     actor->aiSubState = aiSubState;
     actor->aiFlags = actor->aiFlags & ~1;

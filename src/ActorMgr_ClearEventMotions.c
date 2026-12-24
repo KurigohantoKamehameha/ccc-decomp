@@ -1,4 +1,5 @@
 #include "game/actor_flag_groups.h"
+#include "game/actor_funcs.h"
 
 void ActorMgr_ClearEventMotions(void)
 {

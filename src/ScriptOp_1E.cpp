@@ -2,6 +2,7 @@
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/effect.h"
+#include "game/actor_funcs.h"
 struct EffectView : Effect {
     void Set13(bool on) { flags = (flags & ~0x2000) | (on << 13); }
 };
@@ -34,7 +35,6 @@ struct Cam {
     int effectTime;
 };
 
-
 extern "C" Cam g_ScriptContext;
 extern "C" unsigned int strlen(const char *s);
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
@@ -56,7 +56,6 @@ extern "C" EffectView *EffectSystem_CreateWithCallback(int id, int a, void (*cb)
 extern "C" void Effect_ApplySpawnParams(EffectView *t);
 extern "C" int Effect_CreateWithRange(int a, int b, int *pc);
 extern "C" void ScreenBreak_Start(int a);
-extern "C" void *Actor_FindByName(int *name);
 extern "C" void FieldEffect_FollowActorAlways(void);
 extern "C" void FieldEffect_FollowActor(void);
 extern "C" void FieldEffect_FollowObj(void);
@@ -69,11 +68,9 @@ extern "C" void FieldEffect_SetScaleById(int a, float f);
 extern "C" void FieldEffect_SetScaleByKey2(int a, float f);
 extern "C" void FieldEffect_SpawnWithAlpha(int a);
 extern "C" EffectView *FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
-extern "C" void Actor_GetPos(Pl *p, Vec3WA *o);
 extern "C" void Model_GetWorldMatrixById(void *a, int b, Mtx *m);
 extern "C" void *BgField_GetCollision(void);
 extern "C" int CollisionData_RayCast(void *a, Vec3WA *b, Vec3WA *c, int d, int e, Vec3WA *f, int g, int h, int i);
-extern "C" float Actor_GetYaw(Pl *p);
 extern "C" float sinf(float f);
 extern "C" float cosf(float f);
 extern "C" Obj *FieldObj_FindByName(int *pc, int a);
@@ -134,7 +131,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->pc = Script_ReadOpOperand(s, pc, &a);
         s->res = 0;
         s->res2 = 0;
-        ac = Actor_FindByName(s->pc);
+        ac = Actor_FindByName((const char *)s->pc);
         if (ac) {
             EffectView *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
@@ -295,7 +292,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         case 1:
             if (C.player) {
                 Vec3WA q;
-                Actor_GetPos(C.player, &q);
+                Actor_GetPos((Actor *)C.player, &q);
                 C.pos.x = q.x + F(0);
                 C.pos.y = q.y + F(1);
                 C.pos.z = q.z + F(2);
@@ -384,7 +381,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         case 6:
             if (C.player->partner) {
                 Vec3WA q;
-                Actor_GetPos(C.player->partner, &q);
+                Actor_GetPos((Actor *)C.player->partner, &q);
                 C.pos.x = q.x + F(0);
                 C.pos.y = q.y + F(1);
                 C.pos.z = q.z + F(2);
@@ -490,7 +487,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 break;
             }
             {
-                float ang = Actor_GetYaw(C.player);
+                float ang = Actor_GetYaw((Actor *)C.player);
                 float px = C.player->pos.x;
                 C.pos.x = px + sinf(ang) * F(0);
                 C.pos.y = C.player->pos.y + F(1);
@@ -513,7 +510,7 @@ extern "C" int *ScriptOp_1E(Script *s)
             break;
         case 1:
             if (C.player) {
-                float ang = Actor_GetYaw(C.player);
+                float ang = Actor_GetYaw((Actor *)C.player);
                 C.rot.x = F(0) * 0.017453292f;
                 C.rot.y = F(1) * 0.017453292f + ang;
                 C.rot.z = F(2) * 0.017453292f;
@@ -540,7 +537,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->pc += 3;
         break;
     case 102: {
-        void *ac = Actor_FindByName(s->pc + 1);
+        void *ac = Actor_FindByName((const char *)(s->pc + 1));
         int *p = s->pc;
         int n = strlen((const char *)(p + 1)) + 1;
         s->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));

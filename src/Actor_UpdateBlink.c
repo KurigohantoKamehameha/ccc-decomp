@@ -1,8 +1,4 @@
-#include "game/actor.h"
-
-void Actor_BlinkTexture(Actor *);
-void Actor_BlinkBone(Actor *);
-void Actor_BlinkShape(Actor *);
+#include "game/actor_funcs.h"
 
 void Actor_UpdateBlink(Actor *actor)
 {

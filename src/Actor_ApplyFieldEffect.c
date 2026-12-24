@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern void Action_GetTargets(int *, int *, int *);
 extern void Action_Apply(Actor *, Actor *, Actor *, int *);

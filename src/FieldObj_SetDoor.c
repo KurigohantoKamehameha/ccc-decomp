@@ -1,6 +1,6 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern char *g_FieldObjLists[1];
 extern char D_089BD998[1];
@@ -15,7 +15,6 @@ extern char D_089BDA08[1];
 extern char D_089BDA18[1];
 int strcmp(const char *, const char *);
 void Flag_SetDoor(int, int);
-Actor *Actor_FindByKind(int);
 void FieldObj_SetDoor(int id, int on) {
     int i;
     for (i = 0; i < 4; i++) {

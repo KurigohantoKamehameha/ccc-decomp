@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_HaltMove(Actor *actor)
+void Actor_HaltMove(Actor *actor)
 {
     actor->moving = 0;
     actor->moveTime = 0.0f;

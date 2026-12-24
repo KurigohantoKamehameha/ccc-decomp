@@ -2,7 +2,7 @@
 #include "game/event_file.h"
 #include "game/funcs.h"
 #include "game/protos.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern char D_089BD708[];
 extern char D_089BD710[];
 extern char D_089BD718[];
@@ -12,7 +12,6 @@ int strcmp(const char *, const char *);
 unsigned int strlen(const char *);
 void *memcpy(void *, const void *, unsigned int);
 int sprintf(char *, const char *, ...);
-Actor *Actor_FindByMotionPath(const char *);
 void CharaData_GetMotionPak(void *, int, int *, const char *, int, int);
 void MotionSet_SetPak(void *, int, int);
 int EventRes_AddMotion(EventRes *m, const char *name, int arg)

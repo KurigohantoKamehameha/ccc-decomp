@@ -1,8 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int Actor_GetMaleCostumePart1(Actor *);
-extern "C" int Actor_GetFemaleCostumePart1(Actor *);
-extern "C" int Actor_HasOtherCostume(Actor *actor)
+int Actor_HasOtherCostume(Actor *actor)
 {
     if (!actor)
         return 0;

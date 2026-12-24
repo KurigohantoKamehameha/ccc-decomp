@@ -1,8 +1,7 @@
 #include "game/save.h"
 #include "game/my_room.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 void ScreenFilter_SetEnabled(int a);
-Actor *Actor_FindById(int id);
 void FieldObj_PushDrawFlags(int a);
 void FieldObj_PopDrawFlags(void);
 void CharaViewer_SetActive(void *view, unsigned char on);

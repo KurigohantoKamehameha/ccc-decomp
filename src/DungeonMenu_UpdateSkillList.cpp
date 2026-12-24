@@ -2,16 +2,16 @@ extern "C" {
 #include "game/pad.h"
 #include "game/mob.h"
 #include "game/dungeon_menu.h"
-struct Actor { char p[0x8DC]; void *model; char q[0x54]; Actor *link; char r[0x1B84 - 0x938]; void *usedSkill; int usedSkillCost; void SetSk(void *k, int c) { usedSkillCost = c; usedSkill = k; } void Set(void *k) { usedSkill = k; if (link) link->usedSkill = k; } void SetC(int c, void *k) { usedSkillCost = c; usedSkill = k; if (link) link->usedSkill = k; } };
+#include "game/actor_funcs.h"
 
 extern void *g_Sound;
-void Sound_PlaySeIndex(void *, int, bool, int, int, int); int DungeonMenu_CanUseSkill(DungeonMenu *, int); Actor *Actor_FindByKind(int); void *Master_GetEquipSkill(Actor *, int, int); int Skill_GetMpCost(void *, Actor *, int); int Chara_GetMp(Actor *);
-void DungeonMenu_ScrollList(DungeonMenu *, int); void Chara_AddMp(Actor *, int); short SkillData_Get18(void *); float MotionSet_GetLength(void *, int, int); void Actor_SetAction(Actor *, int, int); void ActorMgr_RequestHidden(Actor *, int, int); void DungeonMenu_Close(DungeonMenu *);
+void Sound_PlaySeIndex(void *, int, bool, int, int, int); int DungeonMenu_CanUseSkill(DungeonMenu *, int);void *Master_GetEquipSkill(Actor *, int, int); int Skill_GetMpCost(void *, Actor *, int); int Chara_GetMp(Actor *);
+void DungeonMenu_ScrollList(DungeonMenu *, int); void Chara_AddMp(Actor *, int); short SkillData_Get18(void *); float MotionSet_GetLength(void *, int, int);void DungeonMenu_Close(DungeonMenu *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 inline int Max0(int v) { int r = 0; if (v >= 0) r = v; return r; }
-inline void Set(Actor *a, void *sk) { a->usedSkill = sk; if (a->link) a->link->usedSkill = sk; }
-inline void SetC(Actor *a, int c, void *sk) { a->usedSkillCost = c; a->usedSkill = sk; if (a->link) a->link->usedSkill = sk; }
+inline void Set(Actor *a, void *sk) { a->usedSkill = (int)sk; if (a->partner) a->partner->usedSkill = (int)sk; }
+inline void SetC(Actor *a, int c, void *sk) { a->skillCost = c; a->usedSkill = (int)sk; if (a->partner) a->partner->usedSkill = (int)sk; }
 void DungeonMenu_UpdateSkillList(DungeonMenu *s)
 {
     switch (s->listStep)
@@ -98,11 +98,11 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *s)
             if (!(Chara_GetMp(a) < cost) && a)
             {
                 Chara_AddMp(a, -cost);
-                a->usedSkill = sk;
-                a->usedSkillCost = cost;
-                if (a->link)
-                    a->link->usedSkill = sk;
-                void *eff = a->model;
+                a->usedSkill = (int)sk;
+                a->skillCost = cost;
+                if (a->partner)
+                    a->partner->usedSkill = (int)sk;
+                void *eff = a->motionSet;
                 int n = (int)(MotionSet_GetLength(eff, -1, SkillData_Get18(sk)) * 0.5f);
                 if (n == 0)
                     n = 45;

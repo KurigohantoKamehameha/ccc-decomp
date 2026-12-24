@@ -1,13 +1,12 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/game_camera.h"
 #include "game/vec_ops.h"
 
 extern "C" GameCamera *g_Camera;
 struct V4 { float x, y, z, r; } __attribute__((aligned(16)));
-struct Actor; extern "C" Actor *Actor_FindNearestTarget(Actor *, float, int);
 
-extern "C" { extern Actor g_ActorMgr[4]; int CharaRes_AllReady(void); void ActorMgr_ApplyHiddenRequest(void); void Actor_UpdateAutoBattle(Actor *); void Actor_UpdateRespawn(Actor *); int Event_IsActive(void); void Actor_DeleteEffect(Actor *); void ActorMgr_Unlink(Actor *); Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3A *); Actor *Actor_FindNearestTarget(Actor *, float, int); int Field_GetFlags(void); void Model_GetBoundSphere(int *, V4 *, float *); int Camera_TestSphere(int *, V4 *, float); void Actor_UpdateButtons(Actor *); }
+extern "C" { extern Actor g_ActorMgr[4]; int CharaRes_AllReady(void); int Event_IsActive(void); int Field_GetFlags(void); void Model_GetBoundSphere(int *, V4 *, float *); int Camera_TestSphere(int *, V4 *, float);}
 extern "C" void Proc_UpdateInput(void)
 {
     ActorLink *h;

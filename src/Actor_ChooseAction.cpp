@@ -1,10 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
-void Actor_UpdateBusyState(Actor *);
-int Actor_GetRuleAction(Actor *);
-int Actor_GetMoveAction(Actor *);
-
 int Actor_ChooseAction(Actor *actor)
 {
     int action;

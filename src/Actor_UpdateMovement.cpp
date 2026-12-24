@@ -1,22 +1,16 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/area_shape.h"
 #include "game/design_parts.h"
 #include "game/effect.h"
 
 extern "C" {
-
-void Actor_GetPos(Actor *, Vec3WA *);
 void Vfpu_Vec3Add(Vec3WA *, const void *, const void *);
-void Actor_SetPosVec(Actor *, const void *);
-float Actor_GetYaw(Actor *);
-void Actor_SetRotationVec(Actor *, const void *);
 AreaShape *AreaShape_FindByActor(Actor *);
 void LookAt_Unhold(ActorMotion *);
 void LookAt_Hold(ActorMotion *);
 void LookAt_SyncToPose(ActorMotion *);
 void LookAt_SetTurning(ActorMotion *);
 void LookAt_ClearTurning(ActorMotion *);
-void Actor_GetHeadPos(Actor *, Vec3WA *);
 void LookAt_Update(ActorMotion *, Vec3WA *, Vec3W *, float);
 inline void AddTo(Vec3WA &p, const Vec3W &b) { Vec3WA t; Vec3WA r; Vfpu_Vec3Add(&r, &p, &b); t.x = r.x; t.y = r.y; t.z = r.z; p = t; }
 void Actor_UpdateMovement(Actor *actor)

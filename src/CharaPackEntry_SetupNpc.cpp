@@ -1,6 +1,6 @@
 extern "C" {
 #include "game/save.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/chara_pack_entry.h"
 typedef struct { char p[0xC]; Actor *actor; } Link;
 
@@ -10,9 +10,6 @@ extern void *Chara_GetSlot(int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned int strlen(const char *);
 extern char *strcpy(char *, const char *);
-extern void Actor_SetPosVec(Actor *, void *);
-extern void Actor_SetRotationVec(Actor *, void *);
-extern void Actor_ResetAi(Actor *);
 void CharaPackEntry_SetupNpc(CharaPackInfo *info)
 {
     if ((Actor *)info->obj) {

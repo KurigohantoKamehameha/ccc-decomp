@@ -1,7 +1,10 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void LookAt_SetMode(void*);
-extern "C" void Actor_SetLookAtMode(Actor *actor)
+extern "C" {
+void LookAt_SetMode(ActorMotion *motion, int mode);
+}
+
+void Actor_SetLookAtMode(Actor *actor, int mode)
 {
-    LookAt_SetMode(&actor->motion);
+    LookAt_SetMode(&actor->motion, mode);
 }

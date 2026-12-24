@@ -1,18 +1,18 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/vec_ops.h"
 
 extern "C" {
 extern const char s_hunt_e[1], s_mll[1];
-float Chara_GetHpPercent(Actor *); float Chara_GetMpPercent(Actor *); Actor *Actor_GetPartnerOrLeader(Actor *); int ActorMgr_CountEnemies(void); int FieldObj_CountByFlags(int, int);
-int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *BgField_GetNavigation(void); int NavGrid_GetDistance(void *, const Vec3WA *, const Vec3WA *);
-Actor *Actor_FindNearestByLevel(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
-int Actor_IsTargetable(Actor *, int); int Day_GetRound(void); int DungeonHud_IsTalking(void); int Area_GetFloor(int); int Field_GetFlags(void); int Actor_CheckMasterMpHalf(Actor *); int Var_Get(int);
+float Chara_GetHpPercent(Actor *); float Chara_GetMpPercent(Actor *); int FieldObj_CountByFlags(int, int);
+int Flag_Get(int); void Flag_Set(int, int); void *BgField_GetNavigation(void); int NavGrid_GetDistance(void *, const Vec3WA *, const Vec3WA *);
+void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
+int Day_GetRound(void); int DungeonHud_IsTalking(void); int Area_GetFloor(int); int Field_GetFlags(void); int Var_Get(int);
 int Area_IsStoryPast(void); int Field_EscapedLastBattle(void); Actor *Field_Get(void); void Field_SetFlag(int);
 }
 
 inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
-extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
+int Actor_CheckAiCondition(Actor *actor, int op, int id)
 {
     switch (op) {
     case 0x0: if (actor->autoWinCount > id) return 1; break;

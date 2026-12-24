@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/game_camera.h"
 #include "game/vec_ops.h"
@@ -7,12 +7,12 @@ extern "C" GameCamera *g_Camera;
 struct Eff { int flags; };
 extern "C" {
 extern Actor g_ActorMgr[4]; extern int g_FrameIndex; extern const double D_089AF150;
-bool CharaRes_AllReady(void); void FieldObj_UpdateAll(void); void ActorMgr_CollideActors(void); void ActorMgr_CollideFieldObjs(void); int Event_IsActive(void);
-void Actor_UpdateGround(Actor *); void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void); void ActorMgr_UpdateReactions(void);
-Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void Shadow_BeginPass(void); void Shadow_EndPass(void); void Actor_Reappear(Actor *);
-int Event_Get(void); float Actor_GetFadeRate(Actor *); void MotionSet_Update(void *, int); void Actor_UpdateWorldMatrix(Actor *); void Actor_UpdateLookPose(Actor *, int);
-int Field_HasFlag(int); void Actor_UpdateFootsteps(Actor *, int); void Actor_UpdateBlink(Actor *); void PaletteAnim_Update(PaletteAnim *); int BgField_GetShadowCollision(void);
-void Shadow_RenderModel(Eff *, Vec3WA *, unsigned int); void GameCamera_ApplyViewport(GameCamera *, int); void Actor_UpdateTriggerZone(Actor *, int); int BgField_GetMap(void); void Minimap_RevealAround(int, Vec3WA *, int);
+bool CharaRes_AllReady(void); void FieldObj_UpdateAll(void); int Event_IsActive(void);
+void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void);
+void Shadow_BeginPass(void); void Shadow_EndPass(void);
+int Event_Get(void); void MotionSet_Update(void *, int);
+int Field_HasFlag(int); void PaletteAnim_Update(PaletteAnim *); int BgField_GetShadowCollision(void);
+void Shadow_RenderModel(Eff *, Vec3WA *, unsigned int); void GameCamera_ApplyViewport(GameCamera *, int); int BgField_GetMap(void); void Minimap_RevealAround(int, Vec3WA *, int);
 
 }
 

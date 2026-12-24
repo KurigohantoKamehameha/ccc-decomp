@@ -1,6 +1,6 @@
 #include "game/field_obj.h"
 #include "game/item_param.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/area_shape.h"
 struct TreasureEntry {
     short silent;
@@ -16,16 +16,6 @@ struct ObjSub4 {
     int id;
 };
 
-
-
-
-
-
-
-
-
-
-
 extern "C" {
 extern TreasureEntry *g_TreasureTable;
 extern void *g_Sound;
@@ -39,7 +29,6 @@ void Flag_SetTreasure(int);
 void Var_AddClamp(int, int, int, int);
 void Treasure_SetTextVars(int, int, int);
 void AreaShape_Delete(AreaShape *);
-Actor *Actor_FindByKind(int);
 EquipParam *Equip_Find(int, int);
 ItemParam *Item_Find(int, int);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);

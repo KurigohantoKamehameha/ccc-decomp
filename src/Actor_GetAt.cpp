@@ -1,7 +1,7 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" Actor g_ActorMgr[4];
-extern "C" Actor *Actor_GetAt(unsigned int idx)
+Actor *Actor_GetAt(unsigned int idx)
 {
     int k = 0;
     for (int i = 0; i < 4; i++) {

@@ -1,5 +1,6 @@
 #include "game/save.h"
-int Equip_IsSlot1Locked(int, int); void *Actor_FindByKind(int); void Master_SetEquip(void *, void *, int, int, unsigned char);
+#include "game/actor_funcs.h"
+int Equip_IsSlot1Locked(int, int); void Master_SetEquip(void *, void *, int, int, unsigned char);
 int Equip_SetSlot1(int equip1Category, int equip1Id)
 {
     void *act;

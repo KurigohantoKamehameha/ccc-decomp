@@ -1,9 +1,5 @@
 #include "game/vec.h"
-#include "game/actor.h"
-void Actor_UpdateMovement(Actor *);
-void Actor_UpdateFade(Actor *);
-void Actor_UpdateFace(Actor *);
-void Actor_UpdateTint(Actor *);
+#include "game/actor_funcs.h"
 void PaletteAnim_Update(PaletteAnim *);
 void Model_Update(Model *);
 void Actor_Update(Actor *actor)

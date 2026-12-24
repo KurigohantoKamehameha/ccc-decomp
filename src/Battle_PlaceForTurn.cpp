@@ -1,10 +1,10 @@
 #include "game/battle_movement.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
 void BattleUnit_SetState(BattleUnit *, int, int);
 void Battle_GetBasePositions(Battle *, int, UnitPosition *, UnitPosition *);
 void BattleUnit_Update(BattleUnit *);
-void Actor_SetBlinkMode(int, int);
 void BattleUnit_SetTurnTarget(BattleUnit *, int, int);
 
 static inline int HasUnit(BattleUnit **units, int i)
@@ -37,7 +37,7 @@ void Battle_PlaceForTurn(Battle *battle)
     for (int i = 0; i < 4; ++i) {
         if (HasUnit(units, i)) {
             BattleUnit *unit = Battle_UnitAt(units, i);
-            Actor_SetBlinkMode((int)unit->actor, 2);
+            Actor_SetBlinkMode(unit->actor, 2);
             if (i >= 2) BattleUnit_SetTurnTarget(Battle_UnitAt(units, i), 0, 0);
         }
     }

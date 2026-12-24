@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 inline void StepFade(ActorFade &fade)
 {
@@ -20,9 +20,7 @@ inline void StepFade(ActorFade &fade)
     }
 }
 
-extern "C" void Actor_UpdatePartFades(Actor *);
-
-extern "C" void Actor_UpdateFade(Actor *actor)
+void Actor_UpdateFade(Actor *actor)
 {
     StepFade(actor->fade);
     if (actor->fade.state == 1) {

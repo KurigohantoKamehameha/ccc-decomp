@@ -3,10 +3,10 @@
 #include "game/protos.h"
 #include "game/save.h"
 #include "game/vec.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
-
-struct Actor {
+struct ViewerActor {
     char pad00[0x430];
     Mat44A matrix;
     char pad470[0x1794];
@@ -14,7 +14,6 @@ struct Actor {
     virtual void v1();
 };
 
-extern Actor *Actor_FindById(int);
 extern void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
 extern void sceGuSetMatrix(int, Mat44A *);
 extern void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
@@ -65,8 +64,8 @@ void CharaViewer_Draw(CharaViewer *s) {
     Vfpu_Mat4Mul(&world, &world, &scale);
     sceVfpuMatrix4RotY(&world, &world, s->angle);
     Vfpu_Mat4Translate(&world, &world, ((Vec3WA *)&s->x));
-    a->matrix = world;
-    a->v1();
+    ((ViewerActor *)a)->matrix = world;
+    ((ViewerActor *)a)->v1();
 }
 
 }

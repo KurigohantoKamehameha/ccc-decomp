@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern char s_hair_aShape[1];
 extern char s_hair_bShape[1];

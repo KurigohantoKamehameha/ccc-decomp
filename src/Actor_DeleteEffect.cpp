@@ -1,7 +1,7 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" int FieldEffect_Delete(int);
-extern "C" void Actor_DeleteEffect(Actor *actor)
+void Actor_DeleteEffect(Actor *actor)
 {
     if (actor->fx == 0) {
         return;

@@ -1,10 +1,11 @@
+#include "game/actor_funcs.h"
+
 extern "C" {
-int Model_ShowMesh(int, void *, int);
+extern const char s_cheekShape[1];
+void Model_ShowMesh(Model *model, const char *name, int show);
 }
-#include "game/actor.h"
-extern "C" char s_cheekShape[];
-extern "C" int Actor_ShowCheek(Actor *actor, int p1)
+
+void Actor_ShowCheek(Actor *actor, int show)
 {
-    int result = Model_ShowMesh(((int)&actor->model), (&s_cheekShape), ((p1 != 0) & 0xFF));
-    return result;
+    Model_ShowMesh(&actor->model, s_cheekShape, (show != 0) & 0xFF);
 }

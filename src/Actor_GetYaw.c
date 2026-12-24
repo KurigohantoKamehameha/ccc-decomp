@@ -1,5 +1,5 @@
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern float sceVfpuScalarAtan2(float, float);
 float Actor_GetYaw(Actor *actor)
 {

@@ -19,11 +19,16 @@ import rename_field
 def main():
     rows = matches.load()
     paths = set()
-    for h in sys.argv[1:]:
+    args = sys.argv[1:]
+    part, parts = 0, 1
+    if args and args[0] == '--part':
+        part, parts = map(int, args[1].split('/'))
+        args = args[2:]
+    for h in args:
         paths |= set(rename_field.includers(h)[0])
     out = subprocess.check_output(['git', 'status', '--porcelain', '--', 'src'], cwd=matches.ROOT, text=True)
     paths |= {l[3:].split(' -> ')[-1] for l in out.splitlines()}
-    jobs = [(p, matches.flagset(*rows[p][1:]), [rename_field.read(p)]) for p in sorted(paths) if p in rows]
+    jobs = [(p, matches.flagset(*rows[p][1:]), [rename_field.read(p)]) for p in sorted(paths)[part::parts] if p in rows]
     adopt_vectors.start()
     with ProcessPoolExecutor(8, mp_context=mp.get_context('fork'), initializer=adopt_vectors.start) as ex:
         bad = [(p, w) for p, t, w in ex.map(rename_field.work, jobs, chunksize=4) if t is None]

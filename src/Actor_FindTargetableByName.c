@@ -1,9 +1,8 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern Actor g_ActorMgr[4];
 extern int strcmp(const char *, const char *);
 extern int Chara_FindIdByName(const char *);
-extern int Actor_IsTargetable(Actor *, void *);
 Actor *Actor_FindTargetableByName(const char *name)
 {
     int id = Chara_FindIdByName(name);

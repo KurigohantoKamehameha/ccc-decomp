@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_StartFadeFrom(Actor *actor, int state, int from, int to, int length)
+void Actor_StartFadeFrom(Actor *actor, int state, int from, int to, int length)
 {
     actor->fade.state = state;
     actor->fade.from.v = from;

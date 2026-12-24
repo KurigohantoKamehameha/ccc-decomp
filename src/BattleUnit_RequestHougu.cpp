@@ -1,11 +1,10 @@
 #include "game/battle_unit.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
-
 extern void *g_Sound;
 extern const char s_pack_btl_s_1d_hougu[1], s_pack_btl_s_hougu[1];
 void BattleUnit_ReleaseHougu(BattleUnit *);
-int Actor_GetVariant(int);
 int Chara_GetSlot(int);
 int sprintf(char *, const char *, ...);
 void LoadScreen_SetMode(int);
@@ -19,7 +18,7 @@ void BattleUnit_RequestHougu(BattleUnit *unit)
     BattleUnit_ReleaseHougu(unit);
     int n = -1;
     if (((int)unit->actor))
-        n = Actor_GetVariant(((int)unit->actor));
+        n = Actor_GetVariant(unit->actor);
     if (n < 0) {
         if (unit->kind == 0x2D)
             sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetSlot(0x13), 1);

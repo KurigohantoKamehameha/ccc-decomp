@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
 int Chara_GetMp(Actor *);

@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern int Chara_GetHp(Actor *);
 extern int Chara_GetMaxHp(Actor *);
 extern int Chara_GetMp(Actor *);

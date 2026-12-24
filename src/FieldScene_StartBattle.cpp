@@ -1,11 +1,10 @@
 #include "game/funcs.h"
 #include "game/field_scene.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/save.h"
 extern "C" {
 extern void *g_Sound;
 extern void Sound_StopStream(void *);
-extern void ActorMgr_DeleteStepEffects(void);
 extern void FieldEffect_Delete(void);
 extern void FieldScene_ClearPadToggle(FieldScene *);
 extern int CharaParam_FindIndex(void);

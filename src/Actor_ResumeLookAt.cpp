@@ -1,7 +1,7 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" void LookAt_Resume(void*);
-extern "C" void Actor_ResumeLookAt(Actor *actor)
+void Actor_ResumeLookAt(Actor *actor)
 {
     LookAt_Resume(&actor->motion);
 }

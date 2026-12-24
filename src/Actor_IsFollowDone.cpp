@@ -1,5 +1,5 @@
-#include "game/actor.h"
-extern "C" int Actor_IsFollowDone(Actor *actor)
+#include "game/actor_funcs.h"
+int Actor_IsFollowDone(Actor *actor)
 {
     if (!((actor->followFlags & 1) != 0)) {
         return 1;

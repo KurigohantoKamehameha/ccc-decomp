@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/rng.h"
 
 struct __attribute__((aligned(16))) ZeroVec3 {
@@ -8,7 +8,6 @@ struct __attribute__((aligned(16))) ZeroVec3 {
 
 extern "C" {
 void *memset(void *, int, unsigned int);
-void Actor_InitAiScript(Actor *);
 
 void Actor_ResetAi(Actor *actor)
 {
@@ -16,7 +15,7 @@ void Actor_ResetAi(Actor *actor)
     actor->aiState = 0;
     ZeroVec3 zero;
     (ZeroVec3 &)actor->spawnPos = zero;
-    (ZeroVec3 &)actor->f390 = zero;
+    (ZeroVec3 &)actor->aiSavedPos = zero;
     (ZeroVec3 &)actor->pathGoal = zero;
     actor->pathId = -1;
     actor->pathFrom = -1;

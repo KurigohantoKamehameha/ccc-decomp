@@ -1,9 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/script.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 int strlen(const char *s);
-void Actor_PlayMotionOf(Actor *, Actor *, int, int, float);
 void ScriptOp_PlayMotionOf(Script *s, int on, int keep, int two)
 {
     int *a;

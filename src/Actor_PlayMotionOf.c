@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern float MotionSet_GetLength(void *, int, int);
 extern void MotionSet_PlayFrom(void *, void *, int, int, int, unsigned int, float);

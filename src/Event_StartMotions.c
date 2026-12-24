@@ -1,10 +1,9 @@
 #include "game/event.h"
 #include "game/event_file.h"
+#include "game/actor_funcs.h"
 int EventRes_GetMotionStartCount(void *);
 EventMotionStart *EventRes_GetMotionStart(void *, int);
 void EventRes_ClearMotionStarts(void *);
-int Actor_FindById(int);
-void Actor_PlayMotion(int, int, int, float);
 void Event_StartMotions(Event *x)
 {
     int i;

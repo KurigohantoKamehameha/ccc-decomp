@@ -1,14 +1,13 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/vec_ops.h"
 
 extern "C" {
 extern Actor g_ActorMgr[4];
-int Actor_IsTargetable(Actor *, int);
 
 }
 
 inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
-extern "C" Actor *Actor_FindNearestTarget(Actor *self, float range)
+Actor *Actor_FindNearestTarget(Actor *self, float range, int unused)
 {
     Actor *best = 0;
     float nearest = 99999.9f;

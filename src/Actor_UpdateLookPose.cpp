@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/look_pose.h"
 #include "game/motion_set.h"
 
@@ -23,7 +23,7 @@ inline Mat4Words GetHeadBone(const Actor *actor) { return *(const Mat4Words *)&a
 inline Mat4Words GetBone2(const Actor *actor) { return *(const Mat4Words *)&actor->motion.bone2; }
 inline Mat4Words GetBone3(const Actor *actor) { return *(const Mat4Words *)&actor->motion.bone3; }
 
-extern "C" void Actor_UpdateLookPose(Actor *actor, bool force)
+void Actor_UpdateLookPose(Actor *actor, unsigned char force)
 {
     int motionId = -1;
     if (actor->model.motion)

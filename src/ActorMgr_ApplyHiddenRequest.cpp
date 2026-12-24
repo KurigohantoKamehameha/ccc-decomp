@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/hidden_request.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
 extern HiddenRequestLink g_HiddenRequests;

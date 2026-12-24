@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/battle.h"
 #include "game/battle_unit.h"
 #include "game/layout.h"
@@ -14,10 +14,10 @@ struct BattleUnitView : BattleUnit {
 
 extern "C" {
 void BattleUnit_Show(BattleUnitView *, int, int, int); void BattleUnit_ClearEvents(void *, int); void BattleUnit_SetTurnTarget(BattleUnitView *, int, int);
-void Layout_PlayMotion(void *, int, int, int); void Actor_SetRotationVec(Actor *, Pos3W *); void BattleUnit_Update(BattleUnitView *); void Actor_SetSpeed(Actor *, float);
+void Layout_PlayMotion(void *, int, int, int); void BattleUnit_Update(BattleUnitView *);
 int CharaId_HasAdvanceCam(int); int CharaId_HasReturnCam(int); void BattleUnit_GetForward(BattleUnitView *, Pos3W *); void BattleUnit_StartMotionCamera(BattleUnitView *, int); void BattleUnit_DeleteEffects(BattleUnitView *, int);
 void BattleUnit_CreateEffect(BattleUnitView *, int, int, int, int, int); int BattleUnit_PlayStateMotion(BattleUnitView *, int); void BattleUnit_PlayMotion(BattleUnitView *, int, int); int BattleUnit_IsServant(BattleUnitView *);
-int BattleUnit_PlayActionVoice(BattleUnitView *, int); void BattleUnit_PlayVoice(BattleUnitView *, int, int); void Actor_SetBlinkMode(Actor *, int); void Flag_Split(int, int *, int *);
+int BattleUnit_PlayActionVoice(BattleUnitView *, int); void BattleUnit_PlayVoice(BattleUnitView *, int, int); void Flag_Split(int, int *, int *);
 void List_ClearNoFail_0899EFF8(int *); void List_ClearNoFail_0899FA78(int *); void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0B8(int *); void List_ClearNoFail_0899F118(int *); void List_ClearNoFail_0899F178(int *); void List_ClearNoFail_0899F1D8(int *); void List_ClearNoFail_0899F238(int *); void List_ClearNoFail_0899F298(int *); void List_ClearNoFail_0899F2F8(int *); void List_ClearNoFail_0899F358(int *); void List_ClearNoFail_0899F3B8(int *); void List_ClearNoFail_0899F418(int *); void List_ClearNoFail_0899F478(int *); void List_ClearNoFail_0899F4D8(int *); void List_ClearNoFail_0899F538(int *); void List_ClearNoFail_0899F598(int *); void List_ClearNoFail_0899F5F8(int *); void List_ClearNoFail_0899F658(int *); void List_ClearNoFail_0899F6B8(int *); void List_ClearNoFail_0899F718(int *); void List_ClearNoFail_0899F778(int *); void List_ClearNoFail_0899F7D8(int *); void List_ClearNoFail_0899F838(int *); void List_ClearNoFail_0899F898(int *); void List_ClearNoFail_0899F8F8(int *); void List_ClearNoFail_0899F958(int *); void List_ClearNoFail_0899F9B8(int *); void List_ClearNoFail_0899FA18(int *);
 }
 

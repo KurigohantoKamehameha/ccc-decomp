@@ -1,7 +1,7 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" void LookAt_EnablePitch(void*);
-extern "C" void Actor_EnableLookPitch(Actor *actor)
+void Actor_EnableLookPitch(Actor *actor)
 {
     LookAt_EnablePitch(&actor->motion);
 }

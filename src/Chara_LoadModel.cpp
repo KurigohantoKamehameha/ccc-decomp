@@ -1,10 +1,9 @@
 #include "game/vec.h"
 
 #include "game/script_state.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/script.h"
 #include "game/save.h"
-struct Actor;
 struct Mat { Vec4A x, y, z, w; };
 
 struct Eq { int texture, row, start, backwards, count; float speed; };
@@ -37,17 +36,17 @@ extern const char s_chr_s_0010_d_txb[1];
 extern const char s_chr_s_0010_txb[1];
 extern const char s_chr_s_0011_d_txb[1];
 extern const char s_chr_s_0011_txb[1];
-Actor *Chara_LoadData(int, int, int, int, int); void *Heap3_NewTagged(int, int); void Actor_Ctor(Actor *); void *Mem_New(int); void DList_InsertBefore(ActorLink *, ActorLink *);
-void Actor_SetDrawDistance(Actor *, float); void *memset(void *, int, unsigned); void *memcpy(void *, const void *, unsigned); int sprintf(char *, const char *, ...); void CharaData_GetScript(Actor *, void *, char *);
+Actor *Chara_LoadData(int, int, int, int, int); void *Heap3_NewTagged(int, int); void *Mem_New(int); void DList_InsertBefore(ActorLink *, ActorLink *);
+void *memset(void *, int, unsigned); void *memcpy(void *, const void *, unsigned); int sprintf(char *, const char *, ...); void CharaData_GetScript(Actor *, void *, char *);
 int Heap3_NewArrayTagged(char *, int); Script *func_0898854C(void *, int, int, Script *(*)(Script *), int); Script *__vec_new(void *, int, int, Script *(*)(Script *)); int Area_GetFloor(int);
-void Actor_ResetAiScript(Actor *, int); void Chara_InitParams(Actor *, int, int, int); void Chara_InitMp(Actor *); int CharaData_GetModelFlags(ActorSettings *, int); void Chara_LoadModelFiles(Actor *, int, int, int, unsigned char);
-void CharaData_GetModel(Actor *, Model *, char *, int); void Model_SetScale(Model *, float); void Actor_SetScale(Actor *, float); void Model_SetFlags(Model *, int); MotionSet *MotionSet_New(Model *, int, int);
+void Chara_InitParams(Actor *, int, int, int); void Chara_InitMp(Actor *); int CharaData_GetModelFlags(ActorSettings *, int); void Chara_LoadModelFiles(Actor *, int, int, int, unsigned char);
+void CharaData_GetModel(Actor *, Model *, char *, int); void Model_SetScale(Model *, float); void Model_SetFlags(Model *, int); MotionSet *MotionSet_New(Model *, int, int);
 void CharaData_GetMotionPak(Actor *, int, int *, char *, int, int); void MotionSet_SetPak(MotionSet *, int, int); int CommonUi_GetMotionPak(int); int Area_UsesMotionPak4(void); void FieldObj_LoadScript(char *, int); void CharaData_GetUvAnimPak(Actor *, int *, char *, int);
-void MotionSet_SetUvAnims(MotionSet *, int); int Chara_LoadTextures(int, int, int, Model *, int); int Shadow_Create(Model *); void Vfpu_Mat4Identity(Mat *); void Model_Update(Model *); void Actor_ClearButtons(Actor *); void Actor_CreateLookPose(Actor *, Actor *);
-int func_08821E40(int); void Actor_InitLookAt(Actor *); int LookAtNpc_HasParams(int); void Actor_InitLookAtNpc(Actor *, int); void Actor_SetHands(Actor *, int, int, int); void Model_ShowMesh(Model *, const char *, int); void Actor_ShowWeapon(Actor *, int, int);
-void Actor_ShowGlasses(Actor *, int); void Actor_SelectFace(Actor *, int); void Actor_SetBlinkMode(Actor *, int); void Model_GetWorldMatrixById(Model *, int, Mat *); void Actor_ShowCheek(Actor *, int); void Actor_SelectAnkle(Actor *, int); int Area_UsesSecondAnkle(void); void Model_SetBaseModel(Model *, void *);
+void MotionSet_SetUvAnims(MotionSet *, int); int Chara_LoadTextures(int, int, int, Model *, int); int Shadow_Create(Model *); void Vfpu_Mat4Identity(Mat *); void Model_Update(Model *);
+int func_08821E40(int); int LookAtNpc_HasParams(int); void Model_ShowMesh(Model *, const char *, int);
+void Model_GetWorldMatrixById(Model *, int, Mat *); int Area_UsesSecondAnkle(void); void Model_SetBaseModel(Model *, void *);
 int Model_GetTexture(Model *, int); void PaletteAnim_SetParams(PaletteAnim *, unsigned char, unsigned char, unsigned char, unsigned char, float); void PaletteAnim_SetTexture(PaletteAnim *, int); void func_0881F7B8(Actor *); char *Chara_GetSlot(int); int File_Load(const char *, int, int, int, int, int);
-void CharaAnimPaks_Load(void *, int, int); void Chara_SetMaterialAnimById(void); void ActorCallback_Set(void *, Actor *, void (*)(void)); void ActorTextures_Load(void *, char *); void Chara_LoadDungeonIcon(int, int, bool, int); void Actor_InitCostume(Actor *, int, int, int, int, short, short, short, short); void Actor_AttachDefaultEffect(Actor *, int, int);
+void CharaAnimPaks_Load(void *, int, int); void Chara_SetMaterialAnimById(void); void ActorCallback_Set(void *, Actor *, void (*)(void)); void ActorTextures_Load(void *, char *); void Chara_LoadDungeonIcon(int, int, bool, int);
 }
 inline void *operator new(unsigned n) { return Mem_New(n); }
 inline void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
@@ -128,8 +127,8 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     a->f1BA4 = (int)a->script.base + ((int *)a->script.base)[14];
     if (player)
     {
-        Actor_ResetAiScript(a, a->floorScript);
-        Actor_ResetAiScript(a, a->aiScript);
+        Actor_ResetAiScript(a, (const int *)a->floorScript);
+        Actor_ResetAiScript(a, (const int *)a->aiScript);
     }
     a->respawnTime = 0;
     a->respawnEvent = -1;
@@ -231,7 +230,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
         Actor *b = h->next->actor;
         a->owner = b;
         a->nearestTarget = 0;
-        Actor_CreateLookPose(a, b);
+        Actor_CreateLookPose(a);
         if (!func_08821E40(id))
             Actor_InitLookAt(a);
     }

@@ -1,16 +1,10 @@
 #include "game/funcs.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 struct CostumePalettes;
 
 extern "C" {
 void CostumePalettes_Ctor(CostumePalettes *);
-void Actor_SetCostumeTextures(Actor *, int, int);
-void Actor_SetCostumeTextures3(Actor *, int, int, int);
-void Actor_SetColorIds(Actor *, int, int);
-void Actor_SetAccessoryFlags(Actor *, int, int);
-void Actor_ApplyGlassColor(int, Actor *);
-void Actor_ApplyLegColor(int, Actor *);
 void Chara_SetDeathTextures(void *, int);
 }
 
@@ -21,7 +15,7 @@ struct CostumePalettes {
     CostumePalettes() { CostumePalettes_Ctor(this); }
 };
 
-extern "C" void Actor_InitCostume(Actor *actor, int mode, int ankle, int second, int pants, int glassColor, int legColor, int accessory, int accessoryArg)
+void Actor_InitCostume(Actor *actor, int mode, int ankle, int second, int pants, int glassColor, int legColor, int accessory, int accessoryArg)
 {
     switch (mode) {
     case 0:

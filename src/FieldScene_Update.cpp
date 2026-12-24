@@ -1,6 +1,6 @@
 #include "game/save.h"
 #include "game/script.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern "C" {
 struct Pad {
     char p0[0x14];
@@ -13,8 +13,6 @@ struct Pad {
     bool B() const { return f64 == 0; }
     bool C() const { return f14 == 0; }
 };
-
-
 
 struct Field {
     char p0[0x48];
@@ -52,7 +50,6 @@ int ScreenFx_IsFieldFadeDone(void);
 void *Event_Get(void);
 void Event_Update(void *);
 void Field_UpdateObjectiveTimer(void);
-Actor *Actor_FindByKind(int);
 int Flag_Get(int);
 void Field_HideObjective(void);
 void SaveMenu_Open(int, int, int);

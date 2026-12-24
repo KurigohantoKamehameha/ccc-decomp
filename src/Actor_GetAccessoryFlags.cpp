@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int Actor_GetAccessoryFlags(Actor *actor)
+int Actor_GetAccessoryFlags(Actor *actor)
 {
     return actor->accessoryFlags;
 }

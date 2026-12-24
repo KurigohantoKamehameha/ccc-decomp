@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
 extern int g_FaceShapeNames[4], g_FacePartsShapeNames[4];
@@ -17,7 +17,7 @@ template <int *names> inline void ShowOnly(Model *model, int shape)
     }
 }
 
-extern "C" void Actor_SelectFace(Actor *actor, int shape)
+void Actor_SelectFace(Actor *actor, int shape)
 {
     if (shape >= 0 && shape < 4) {
         ShowOnly<g_FaceShapeNames>(&actor->model, shape);

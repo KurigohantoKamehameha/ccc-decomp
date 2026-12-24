@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" int rand(void);
 extern "C" void FieldEffect_Delete(void *);
@@ -10,7 +10,7 @@ inline int PickDashDelay(const ActorAiParams *params)
     return params->dashDelayMin + rand() % span;
 }
 
-extern "C" void Actor_ResetAiDash(Actor *actor)
+void Actor_ResetAiDash(Actor *actor)
 {
     actor->dashTimer = PickDashDelay(actor->aiParams);
     actor->aiFlags &= ~ACTOR_AI_DASH;

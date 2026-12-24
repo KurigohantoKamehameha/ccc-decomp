@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int Actor_GetForcedAction(Actor *actor)
+int Actor_GetForcedAction(Actor *actor)
 {
     if (!(actor->stateFlags & ACTOR_STATE_HAS_FORCED_ACTION))
         return -1;

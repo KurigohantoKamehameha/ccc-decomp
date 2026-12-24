@@ -1,9 +1,9 @@
 #include "game/save.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern Actor g_ActorMgr[4];
-Actor *Actor_FindByKind(int); Actor *Actor_FindByName(int); void ActorMgr_Remove(Actor *); void DList_InsertBefore(ActorLink *, ActorLink *); void Mem_Free(void *);
-void Actor_MakePartner(int name)
+void DList_InsertBefore(ActorLink *, ActorLink *); void Mem_Free(void *);
+void Actor_MakePartner(const char *name)
 {
     Actor *p = Actor_FindByKind(0);
     Actor *a = Actor_FindByName(name);

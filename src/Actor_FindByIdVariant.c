@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern Actor g_ActorMgr[4];
 Actor *Actor_FindByIdVariant(int x, int y, int z)

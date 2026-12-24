@@ -1,4 +1,5 @@
 #include "game/actor_flag_groups.h"
+#include "game/actor_funcs.h"
 
 extern unsigned int strlen(const char *);
 extern int strcmp(const char *, const char *);

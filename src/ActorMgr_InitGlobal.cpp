@@ -1,9 +1,9 @@
 #include "game/actor_flag_groups.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
-void *Actor_Ctor(Actor *);
 void Model_Ctor(Model *);
-void __vec_new(void *, int, int, void *(*)(Actor *));
+void __vec_new(void *, int, int, Actor *(*)(Actor *));
 void __record_needed_destruction(int *);
 extern Vec3 g_SavedPlayerPos, D_08A28310;
 extern int D_08A28324, g_CommonModelADtorNode, g_CommonModelBDtorNode;

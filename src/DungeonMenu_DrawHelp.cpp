@@ -1,10 +1,10 @@
 #include "game/dungeon_menu.h"
 #include "game/mob.h"
 #include "game/item_param.h"
+#include "game/actor_funcs.h"
 extern "C" char D_089BBAEC[1];
 extern "C" int Mob_FindPart(void *, const char *);
 extern "C" ItemParam *Item_GetOwnedInCategory(int, int, int *);
-extern "C" void *Actor_FindByKind(int);
 extern "C" int Master_GetEquipSkill(void *, int, int);
 extern "C" const char *ChaData_Text4(int);
 extern "C" void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, int, int, float, float, const char *, int, int);

@@ -1,13 +1,12 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const void *, const void *);
-extern "C" void Actor_GetPos(Actor *, Vec3Copy *);
 extern "C" void *BgField_GetNavigation(void);
 extern "C" int NavGrid_GetDistance(void *, const Vec3Copy *, const Vec3W *);
 extern "C" float Vfpu_Sqrtf(float);
 inline void Sub(Vec3W &o, const void *a, const void *b) { Vec3Copy r; Vfpu_Vec3Sub(&r, a, b); o.x = r.x; o.y = r.y; o.z = r.z; }
-extern "C" float Actor_GetPathDistance(Actor *a, float r)
+float Actor_GetPathDistance(Actor *a, float r)
 {
     Vec3W h;
     Vec3Copy p;

@@ -1,23 +1,15 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/chara_pack_entry.h"
 #include "game/vec_ops.h"
 
 extern "C" {
-
 struct Pt { float x, y, z; int w; int f10; float yaw; };
 void *BgField_GetDesign(void);
 Pt *DesignData_FindStartMarker(void *, int);
-void Actor_SetPosVec(Actor *, const void *);
-void Actor_SetRotY(Actor *, float);
-void Actor_SetRotationVec(Actor *, const void *);
 void *Chara_GetSlot(int);
 void *memcpy(void *, const void *, unsigned int);
-Actor *Actor_FindByKind(int);
-void Actor_SyncLookAt(Actor *);
-void Actor_GetPos(Actor *, Pos3W *);
 void BgField_UpdateCurrentVisibility(Pos3W *);
-void Actor_ResetAi(Actor *);
 inline void *Slot(CharaPackInfo *s) { return Chara_GetSlot(s->secondaryId); }
 inline void Set(Pos3W *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }
 inline void Set2(Pos3W &p, const float &x, const float &y, const float &z) { p.x = x; p.y = y; p.z = z; }

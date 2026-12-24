@@ -1,6 +1,6 @@
 #include "game/save.h"
 #include "game/layout.h"
-struct Actor;
+#include "game/actor_funcs.h"
 struct PMF { short d; short i; void *f; };
 
 struct Info { int a, b, c, d, e, f; unsigned char g; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };
@@ -65,15 +65,6 @@ int Gallery_IsDone(void);
 int NpcPack_Request(int);
 int Pak_IsIdle(void);
 void Player_LoadModel(int);
-Actor *Actor_FindById(int);
-void Actor_SetShapeEnabled(Actor *, int);
-int Actor_ApplyGlassColor(int, Actor *);
-int Actor_ApplyLegColor(int, Actor *);
-void Actor_SetAccessoryFlags(Actor *, int, int);
-int Actor_GetGlassColorId(Actor *);
-int Actor_GetLegColorId(Actor *);
-void Actor_SetCostumeTextures(Actor *, int, int);
-void Actor_SetCostumeTextures3(Actor *, int, int, int);
 }
 #define PLAY(m, r) Layout_PlayMotion(&c->a, m, 1, r)
 #define STATE(n) MyRoom_SetPhase(&c->sm, n)

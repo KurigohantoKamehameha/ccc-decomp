@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_TickCooldown(Actor *actor)
+void Actor_TickCooldown(Actor *actor)
 {
     if (actor->cooldown <= 0) {
         return;

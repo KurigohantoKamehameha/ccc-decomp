@@ -1,9 +1,11 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int Model_SetScale(void*);
-extern "C" int Actor_SetScale(Actor *actor, float x0)
+extern "C" {
+void Model_SetScale(Model *model, float scale);
+}
+
+void Actor_SetScale(Actor *actor, float scale)
 {
-    actor->scale.x = x0;
-    int result = Model_SetScale(&actor->model);
-    return result;
+    actor->scale.x = scale;
+    Model_SetScale(&actor->model, scale);
 }

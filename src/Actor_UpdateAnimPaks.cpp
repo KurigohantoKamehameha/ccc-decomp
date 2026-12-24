@@ -1,8 +1,8 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" void CharaAnimPaks_UpdateStub(CharaAnimPaks *);
 
-extern "C" void Actor_UpdateAnimPaks(Actor *actor)
+void Actor_UpdateAnimPaks(Actor *actor)
 {
     CharaAnimPaks_UpdateStub(&actor->animPaks);
 }

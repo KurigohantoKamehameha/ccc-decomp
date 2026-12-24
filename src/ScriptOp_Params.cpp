@@ -3,6 +3,7 @@
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/game_camera.h"
+#include "game/actor_funcs.h"
 struct GameCameraView : GameCamera {
     void Set560(bool b) { camAnimPaused = b; }
 };
@@ -33,15 +34,12 @@ extern "C" void GameCamera_StartRollStep(GameCameraView *c, int a, float f);
 extern "C" void GameCamera_StartFovStep(GameCameraView *c, int a, float f);
 extern "C" void GameCamera_HaltShake(GameCameraView *c);
 extern "C" void GameCamera_StartShakeEx(GameCameraView *c, int a, int b, float f, float g, float h, float i, float j, float k);
-extern "C" void *Actor_FindByName(int *name);
-extern "C" float Actor_GetYaw(void *a);
 extern "C" void Model_GetWorldMatrixById(void *a, int b, Mtx *m);
 extern "C" float sinf(float f);
 extern "C" float cosf(float f);
 extern "C" FieldObj *FieldObj_FindByName(int *name, int a);
 extern "C" void GameCamera_SetNear(GameCameraView *c, float f);
 extern "C" void GameCamera_SetFar(GameCameraView *c, float f);
-extern "C" float *Actor_BackupPos(void *a);
 extern "C" void GameCamera_SetFovNow(GameCameraView *c, float f);
 extern "C" void GameCamera_SetRollNow(GameCameraView *c, float f);
 extern "C" void GameCamera_ApplyToCamera(GameCameraView *c);
@@ -329,7 +327,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         s->pc += 8;
         break;
     case 37: {
-        void *act = Actor_FindByName(s->pc + 1);
+        Actor *act = Actor_FindByName((char *)(s->pc + 1));
         {
             int *p = s->pc;
             int n = strlen((const char *)(p + 1)) + 1;
@@ -339,7 +337,7 @@ extern "C" int *ScriptOp_Params(Script *s)
             Vec3WA v;
             Mtx m;
             float ang = Actor_GetYaw(act);
-            Model_GetWorldMatrixById((char *)act + 0x3F0, 2, &m);
+            Model_GetWorldMatrixById(&act->model, 2, &m);
             v.x = m.x + sinf(ang) * ((float *)s->pc)[0];
             v.y = m.y + ((float *)s->pc)[1];
             v.z = m.z + cosf(ang) * ((float *)s->pc)[0];
@@ -350,7 +348,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 38: {
-        void *act = Actor_FindByName(s->pc + 1);
+        Actor *act = Actor_FindByName((char *)(s->pc + 1));
         {
             int *p = s->pc;
             int n = strlen((const char *)(p + 1)) + 1;
@@ -360,7 +358,7 @@ extern "C" int *ScriptOp_Params(Script *s)
             Vec3WA v;
             Mtx m;
             float ang = Actor_GetYaw(act);
-            Model_GetWorldMatrixById((char *)act + 0x3F0, 2, &m);
+            Model_GetWorldMatrixById(&act->model, 2, &m);
             v.x = m.x + sinf(ang) * ((float *)s->pc)[0];
             v.y = m.y + ((float *)s->pc)[1];
             v.z = m.z + cosf(ang) * ((float *)s->pc)[0];
@@ -459,12 +457,12 @@ extern "C" int *ScriptOp_Params(Script *s)
         float x = ((float *)s->pc)[1];
         float y = ((float *)s->pc)[2];
         float z = ((float *)s->pc)[3];
-        void *act = Actor_FindByName(s->pc + 4);
+        Actor *act = Actor_FindByName((const char *)(s->pc + 4));
         if (act) {
             Vec3WA v;
-            v.x = Actor_BackupPos(act)[0] + x;
-            v.y = Actor_BackupPos(act)[1] + y;
-            v.z = Actor_BackupPos(act)[2] + z;
+            v.x = ((float *)Actor_BackupPos(act))[0] + x;
+            v.y = ((float *)Actor_BackupPos(act))[1] + y;
+            v.z = ((float *)Actor_BackupPos(act))[2] + z;
             GameCamera_SetMode(g_Camera, 5, 0);
             g_Camera->eye = v;
         }
@@ -481,12 +479,12 @@ extern "C" int *ScriptOp_Params(Script *s)
         float x = ((float *)s->pc)[1];
         float y = ((float *)s->pc)[2];
         float z = ((float *)s->pc)[3];
-        void *act = Actor_FindByName(s->pc + 4);
+        Actor *act = Actor_FindByName((const char *)(s->pc + 4));
         if (act) {
             Vec3WA v;
-            v.x = Actor_BackupPos(act)[0] + x;
-            v.y = Actor_BackupPos(act)[1] + y;
-            v.z = Actor_BackupPos(act)[2] + z;
+            v.x = ((float *)Actor_BackupPos(act))[0] + x;
+            v.y = ((float *)Actor_BackupPos(act))[1] + y;
+            v.z = ((float *)Actor_BackupPos(act))[2] + z;
             g_Camera->target = v;
         }
         {

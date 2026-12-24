@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/texture.h"
 #include "game/types.h"
 
@@ -8,9 +8,8 @@ extern Texture *Model_GetTexture(Model *, int);
 extern int Model_GetPaletteKind(Model *, int);
 extern int Model_GetPaletteFormat(Model *, int);
 extern void Palette_SetColor(int, int, void *, int, int, int, int, int);
-extern int Actor_GetFemaleCostumePart1(Actor *);
 
-void Actor_SetLegColor(Actor *actor, const Color *colors, int count)
+void Actor_SetLegColor(Actor *actor, const Rgba *colors, int count)
 {
     Model *model;
     Texture *texture;

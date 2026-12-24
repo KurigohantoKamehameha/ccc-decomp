@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
+#include "game/actor_funcs.h"
 typedef struct {
     float fieldDistance;
     float fieldEyeHeight;
@@ -19,8 +20,6 @@ extern struct {
 extern Data967 *g_CameraParams;
 extern GameCamera *g_Camera;
 void GameCamera_SetFov(float, GameCamera *);
-void *Actor_FindByKind(int);
-float Actor_GetYaw(void *);
 void GameCamera_SetRoll(GameCamera *, float);
 void FieldScene_ResetCamera(int *obj) {
     Vec3WA rot;

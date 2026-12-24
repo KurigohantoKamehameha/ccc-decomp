@@ -1,6 +1,6 @@
-extern "C" int Actor_PlayMotionOf(int, int, int, int);
-extern "C" int Actor_PlayMotion(int p0, int p1, int mode)
+#include "game/actor_funcs.h"
+
+void Actor_PlayMotion(Actor *actor, int motion, int mode, float frame)
 {
-    int result = Actor_PlayMotionOf(p0, p0, p1, mode);
-    return result;
+    Actor_PlayMotionOf(actor, actor, motion, mode, frame);
 }

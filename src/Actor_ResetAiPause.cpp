@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/rng.h"
 
 inline int PickPauseDelay(const ActorAiParams *params)
@@ -9,7 +9,7 @@ inline int PickPauseDelay(const ActorAiParams *params)
     return params->pauseDelayMin + Rng().Next() % span;
 }
 
-extern "C" void Actor_ResetAiPause(Actor *actor)
+void Actor_ResetAiPause(Actor *actor)
 {
     actor->pauseTimer = PickPauseDelay(actor->aiParams);
 }

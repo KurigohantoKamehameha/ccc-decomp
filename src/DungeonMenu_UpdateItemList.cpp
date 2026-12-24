@@ -1,13 +1,12 @@
 extern "C" {
 #include "game/pad.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/dungeon_menu.h"
 struct Item { int a, b; };
 
-
 extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, bool, int, int, int); bool Pad_IsFastRepeat(Pad *, int); int DungeonMenu_CanUseItem(DungeonMenu *); void ScrollBar_ToEnd(void *); void ScrollBar_ScrollUp(void *, int); void ScrollBar_ToTop(void *); void ScrollBar_ScrollDown(void *, int); void DungeonMenu_ScrollList(DungeonMenu *, int);
-Item *Item_GetOwnedInCategory(int, int, int *); Actor *Actor_FindByKind(int); float MotionSet_GetLength(void *, int, int); int Actor_SetAction(Actor *, int, int); void ActorMgr_RequestHidden(Actor *, int, int); int Field_GetFlags(void); void Inventory_Add(int, int, int); void Var_CountItemUse(int); void DungeonMenu_Close(DungeonMenu *);
+Item *Item_GetOwnedInCategory(int, int, int *); float MotionSet_GetLength(void *, int, int); int Field_GetFlags(void); void Inventory_Add(int, int, int); void Var_CountItemUse(int); void DungeonMenu_Close(DungeonMenu *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline bool Held(int i) { return g_Pad.btn[i].pressed == 0 || g_Pad.btn[i].pressed == 1; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }

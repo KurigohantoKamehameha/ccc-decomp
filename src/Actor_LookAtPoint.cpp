@@ -1,7 +1,7 @@
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern "C" void LookAt_SetPointTarget(void *, struct Vec4 *);
-extern "C" void Actor_LookAtPoint(struct Actor *actor, float x, float y, float z)
+void Actor_LookAtPoint(Actor *actor, float x, float y, float z)
 {
     struct Vec4 v;
     v.x = x;

@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/area_shape.h"
 #include "game/design_parts.h"
 #include "game/field_obj.h"

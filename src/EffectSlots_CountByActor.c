@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/effect_slot.h"
+#include "game/actor_funcs.h"
 extern EffectSlot g_EffectSlots[0x24];
 int EffectSlots_CountByActor(int a){ int n = 0; int id = Actor_FindByName(a); int i; for (i = 0; i < 0x24; i++) { if (g_EffectSlots[i].effect && g_EffectSlots[i].effect->target == (void *)id) n++; } return n; }

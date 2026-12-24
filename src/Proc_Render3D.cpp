@@ -1,5 +1,5 @@
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/save.h"
 
 struct ActorClass { char pad[0x1C04]; virtual void v0(); virtual void Draw(); };
@@ -9,13 +9,12 @@ extern "C" {
 extern Actor g_ActorMgr[4];
 extern Ge *g_RenderQueue;
 int CharaRes_AllReady(void); int BgField_GetShadowCollision(void); void RenderQueue_Select(int);
-void ActorMgr_BeginShadows(void *); void Actor_DrawShadow(void *); void ActorMgr_EndShadows(void *);
-int FieldStatus_GetFlags(void); int Event_IsActive(void); void Actor_ApplyOverlay(Actor *); void Actor_UpdateLightTint(Actor *); void Actor_EndOverlay(Actor *);
+int FieldStatus_GetFlags(void); int Event_IsActive(void);
 int Chara_GetHp(Actor *); int Chara_GetMaxHp(Actor *); int Chara_GetMp(Actor *); int Chara_GetMaxMp(Actor *); int Chara_GetLevel(Actor *);
 void DungeonHud_DrawNumberAt(Vec4 *, float, int, int, int, int, int, int);
 void BgField_RunAnimatedPass(void); void FieldObj_DrawFirst(void); void FieldObj_DrawNormal(void); void BgField_RunOpaquePass(void); void FieldObj_DrawLast(void); void BgField_RunFadedPass(void);
 }
-inline void Callback(void (*fn)(void *), void *arg) { RenderQueue_Select(1); Cmd *c = g_RenderQueue->cur; c->op = 0x1B; c->fn = (void *)fn; c->arg = arg; g_RenderQueue->cur++; g_RenderQueue->cur->op = 0; }
+template <class T> inline void Callback(void (*fn)(T *), void *arg) { RenderQueue_Select(1); Cmd *c = g_RenderQueue->cur; c->op = 0x1B; c->fn = (void *)fn; c->arg = arg; g_RenderQueue->cur++; g_RenderQueue->cur->op = 0; }
 extern "C" void Proc_Render3D(void)
 {
     int i;

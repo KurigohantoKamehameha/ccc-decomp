@@ -1,6 +1,4 @@
-#include "game/actor.h"
-
-extern void Actor_SetAction(Actor *, int, int);
+#include "game/actor_funcs.h"
 
 void Actor_UpdateAutoBattle(Actor *actor)
 {

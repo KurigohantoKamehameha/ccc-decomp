@@ -1,3 +1,3 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_SetScriptEntry(Actor* s, int x){ s->scriptEntry = x; }
+void Actor_SetScriptEntry(Actor *s, int x){ s->scriptEntry = x; }

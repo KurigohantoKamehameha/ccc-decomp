@@ -1,7 +1,7 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/script.h"
 extern Actor g_ActorMgr[4];
-int Actor_GetReactionAction(Actor *); int Actor_GetForcedAction(Actor *); void ScriptContext_SetActor(Actor *); void Actor_ApplyAction(Actor *);  void Actor_UpdateSteering(Actor *);
+void ScriptContext_SetActor(Actor *);
 void ActorMgr_UpdateReactions(void)
 {
     int i;

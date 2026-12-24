@@ -1,8 +1,10 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int LookAt_SetActorTarget(void *, int);
-extern "C" int Actor_LookAtActor(Actor *actor, int p1, int mode)
+extern "C" {
+void LookAt_SetActorTarget(ActorMotion *motion, int actorId);
+}
+
+void Actor_LookAtActor(Actor *actor, const AnyVec3 *position, int actorId)
 {
-    int result = LookAt_SetActorTarget(&actor->motion, mode);
-    return result;
+    LookAt_SetActorTarget(&actor->motion, actorId);
 }

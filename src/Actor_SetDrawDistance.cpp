@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_SetDrawDistance(Actor *actor, float drawDistance)
+void Actor_SetDrawDistance(Actor *actor, float drawDistance)
 {
     actor->drawDistance = drawDistance;
 }

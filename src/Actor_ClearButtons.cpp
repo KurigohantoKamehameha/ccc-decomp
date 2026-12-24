@@ -1,6 +1,10 @@
-extern "C" int memset(int, int, int);
-extern "C" int Actor_ClearButtons(int p0)
+#include "game/actor_funcs.h"
+
+extern "C" {
+void *memset(void *, int, unsigned int);
+}
+
+void Actor_ClearButtons(Actor *actor)
 {
-    int result = memset((p0 + 576), 0, 0x1C);
-    return result;
+    memset(actor->buttons, 0, 0x1C);
 }

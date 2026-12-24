@@ -1,12 +1,9 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/save.h"
-
-extern "C" Actor *Actor_FindByKind(int);
 
 extern "C" {
 extern float g_ResumePosX, D_08B29654, g_ResumePosZ;
 extern int g_HasResumePoint;
-float Actor_GetYaw(Actor *);
 void Flag_Set(int, int);
 int Flag_Get(int);
 void Var_Set(int, int);

@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/rng.h"
 #include "game/tex_ref.h"
 
@@ -8,7 +8,6 @@ int Blink_GetRandomWait(Actor *);
 int Blink_ShouldRepeat(Actor *);
 void Model_ReplaceTexture(Model *, const char *, TexRef *);
 void Model_RestoreTexture(Model *, const char *);
-void Actor_UpdateHiShape(Actor *, int);
 
 inline TexRef *GetBlinkTexture(Actor *actor, int index) { return &((TexRef *)((ActorTextures *)actor->textureSet)->textures)[index]; }
 

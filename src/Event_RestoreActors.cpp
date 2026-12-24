@@ -1,13 +1,13 @@
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/chara_pack_entry.h"
 struct E { int id, lv, who; E() {} E(int a, int b, int c) : id(a), lv(b), who(c) {} };
 struct Q { char p[8]; E e[10]; int n; unsigned char keepActorsVisible; };
 
-extern "C" { Actor *Actor_FindById(int); int CharaParam_FindIndex(int); int Chara_GetLevel(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *Actor_GetRotation(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void CharaData_Free(int); void Var_Set(int, int); unsigned char CharaPack_GetAltData(int); void CharaPack_ResetBySecondaryId(int);
+extern "C" { int CharaParam_FindIndex(int); int Chara_GetLevel(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void CharaData_Free(int); void Var_Set(int, int); unsigned char CharaPack_GetAltData(int); void CharaPack_ResetBySecondaryId(int);
 void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
-void Actor_SetPosVec(Actor *, Vec3WA *); void Actor_SetRotationVec(Actor *, Vec3WA *); const char *Chara_GetSlot(int); void Actor_ShowByName(const char *, int); CharaPackInfo *CharaPack_FindByCharaId(int); void CharaPack_Release2ByCharaId(int); }
+const char *Chara_GetSlot(int); CharaPackInfo *CharaPack_FindByCharaId(int); void CharaPack_Release2ByCharaId(int); }
 extern "C" void Event_RestoreActors(Q *q)
 {
     for (int i = 0; i < q->n; i++) {
@@ -25,7 +25,7 @@ extern "C" void Event_RestoreActors(Q *q)
             int m = Chara_GetLevel(a);
             Vec3WA *p = Actor_BackupPos(a);
             if (p) pos = *p;
-            Vec3WA *r = Actor_GetRotation(a);
+            Vec3WA *r = (Vec3WA *)Actor_GetRotation(a);
             if (r) rot = *r;
             unsigned char b = a->async;
             int x = -1;

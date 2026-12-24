@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/mat4_axes.h"
 #include "game/save.h"
 
@@ -7,7 +7,6 @@ void *BgField_Get(void);
 int BgField_IsHidden(void *);
 int Chara_GetKind(Actor *);
 int Event_IsActive(void);
-void Actor_GetPos(Actor *, Vec3A *);
 int Field_HasFlag(int);
 int BgField_CheckCurrentWalkable(Vec3A *);
 void Model_GetWorldMatrixById(Model *, int, Mat4Axes *);
@@ -19,14 +18,12 @@ float Vec3_GetPitch(Vec3A *);
 void sceVfpuMatrix4RotX(Mat4Axes *, Mat4Axes *, float);
 void sceVfpuMatrix4RotY(Mat4Axes *, Mat4Axes *, float);
 void Vfpu_Mat4Translate(Mat4Axes *, Mat4Axes *, Vec4A *);
-float Actor_GetYaw(Actor *);
 void Vfpu_Mat4Mul(Mat4Axes *, Mat4Axes *, Mat4Axes *);
-void Actor_SpawnStepEffect(Actor *, Mat4Axes *);
 }
 
 inline float Fabs(float v) { return __builtin_allegrex_abs_s(v); }
 inline bool LeavesFootprints(GameState *s) { return s->area != 0x9C && s->area != 0x9D; }
-extern "C" void Actor_SpawnFootprints(Actor *actor, int air, bool step)
+void Actor_SpawnFootprints(Actor *actor, int air, unsigned char step)
 {
     bool allowed = true, blocked = false, visible = true;
     Vec3A pos;

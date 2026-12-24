@@ -1,6 +1,7 @@
 #include "game/field_directory.h"
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/actor_funcs.h"
 FieldDirectory *FieldDirectory_Ctor(FieldDirectory *d);
 int FieldDirectory_Find(int path, FieldDirectory *d);
 void FieldDirectory_Dtor(FieldDirectory *d, int a);

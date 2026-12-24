@@ -2,7 +2,13 @@
 #define GAME_ACTOR_AI_PARAMS_H
 
 typedef struct ActorAiParams {
-    char pad0[0x1C];
+    float facingArc;
+    float pathRange;
+    float facingArc2;
+    float pathRange2;
+    int f10;
+    int alertTime;
+    float pathRange3;
     int dashDelayMin;
     int dashDelayMax;
     int dashChance;
@@ -11,6 +17,7 @@ typedef struct ActorAiParams {
     int pauseTimeMax;
     int pauseDelayMin;
     int pauseDelayMax;
+    float pathRange4;
 } ActorAiParams;
 
 #endif

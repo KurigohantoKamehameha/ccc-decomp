@@ -1,10 +1,8 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/field_obj.h"
 
-typedef struct Actor Actor;
-
 extern const char D_089BDBCC[1]; extern int g_Camera;
-int Actor_HasHitId(Actor *, int); void Actor_AddHitId(Actor *, int); int CharaId_IsEnemy(int); char *strstr(const char *, const char *); int Actor_IsTargetable(Actor *, int); int Actor_ApplyHpMpEffect(Actor *, int, int, int); void DungeonDamage_Show(void *, int, int, int, int); int Actor_RollPartnerGuard(Actor *); void Chara_AddMpRatio(Actor *, float); void Chara_AddHpRatio(Actor *, float); int Chara_GetMaxMp(Actor *); int Chara_GetMaxHp(Actor *); void FieldTrap_ShowBlast(Actor *); void Actor_SwapWithPartner(void *, void *, Actor *); void FieldTrap_ShowHit(Actor *); void ActorMgr_RequestHidden(int, int, int); void GameCamera_StartShakeEx(int, float, int, int, float, float, float, float, float); Actor *Actor_FindByKind(int); int Chara_GetLevel(Actor *); void Actor_SetAction(Actor *, int, int); int FieldStatus_GetFlags(void); void FieldTrap_SpawnStan(Actor *); int Chara_GetHp(Actor *); void Chara_SetHp(Actor *, int);
+int CharaId_IsEnemy(int); char *strstr(const char *, const char *); void DungeonDamage_Show(void *, int, int, int, int); void Chara_AddMpRatio(Actor *, float); void Chara_AddHpRatio(Actor *, float); int Chara_GetMaxMp(Actor *); int Chara_GetMaxHp(Actor *); void FieldTrap_ShowBlast(Actor *); void FieldTrap_ShowHit(Actor *); void GameCamera_StartShakeEx(int, float, int, int, float, float, float, float, float); int Chara_GetLevel(Actor *); int FieldStatus_GetFlags(void); void FieldTrap_SpawnStan(Actor *); int Chara_GetHp(Actor *); void Chara_SetHp(Actor *, int);
 void FieldObj_HitActor(FieldObj *b, Actor *a);
 void FieldObj_HitActor(FieldObj *b, Actor *a)
 {

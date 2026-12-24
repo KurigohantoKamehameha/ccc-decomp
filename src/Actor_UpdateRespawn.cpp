@@ -1,19 +1,12 @@
 extern "C" {
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/funcs.h"
 #include "game/vec.h"
 
-extern "C" Actor *Actor_FindByKind(int);
-
 extern int g_Sound;
 int Event_IsActive(int);
-void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3A *);
+void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
 void Sound_PlaySeAtPos(int, int, Vec3A *, float, float, float, float);
-void Actor_SetPosVec(Actor *, Vec3A *);
-void Actor_SetAiState(Actor *, int);
-void ActorMgr_Link(Actor *);
-void Actor_StartOverlay(Actor *, int, int, int, int);
-void Actor_SetAction(Actor *, int, int);
 int Chara_GetMaxHp(Actor *);
 void Chara_SetHp(Actor *, int);
 int Chara_GetMaxMp(Actor *);
@@ -44,7 +37,7 @@ void Actor_UpdateRespawn(Actor *actor)
             return;
         }
         if (distance < 144.0f) {
-            PlaySpawnSound(origin, &actor->spawnPos);
+            PlaySpawnSound(origin, (const Vec3A *)&actor->spawnPos);
         }
     }
     Actor_SetPosVec(actor, &actor->spawnPos);

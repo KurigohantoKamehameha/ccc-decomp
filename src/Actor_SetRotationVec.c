@@ -1,9 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
-#include "game/actor.h"
-void Actor_SetRotationVec(Actor *actor, Vec3 *v)
+#include "game/actor_funcs.h"
+void Actor_SetRotationVec(Actor *actor, const AnyVec3 *rotation)
 {
+    const Vec3 *v = (const Vec3 *)rotation;
     Vec3 *r;
     actor->rot.x = v->x;
     actor->rot.y = v->y;

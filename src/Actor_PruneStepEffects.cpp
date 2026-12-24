@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 struct EffectRef {
     ActorEffect *effect;
@@ -10,7 +10,7 @@ static inline bool IsAlive(ActorEffect *effect)
     return effect->data && effect->list && effect->tracks;
 }
 
-extern "C" void Actor_PruneStepEffects(Actor *actor)
+void Actor_PruneStepEffects(Actor *actor)
 {
     for (int i = 0; i < 8; i++) {
         if (actor->effects[i] && !IsAlive(actor->effects[i]))

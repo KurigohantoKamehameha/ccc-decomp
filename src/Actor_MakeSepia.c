@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/tex_ref.h"
 #include "game/texture.h"
 

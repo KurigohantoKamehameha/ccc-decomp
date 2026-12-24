@@ -1,11 +1,10 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/field_obj.h"
 #include "game/light_box.h"
 
 extern "C" {
 int Field_IsActive(void);
 LightBoxList *BgField_GetLightBox(void);
-void Actor_GetPos(Actor *, Vec3A *);
 void Vfpu_Mat4Identity(Mat44A *);
 void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
 void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec3A *);
@@ -29,7 +28,7 @@ inline void Mix(ActorColor &out, int from, int to, float rate)
     out.c.a = 255;
 }
 
-extern "C" void Actor_UpdateLightTint(Actor *actor)
+void Actor_UpdateLightTint(Actor *actor)
 {
     bool inBox = false;
     float rate;

@@ -1,7 +1,7 @@
 #include "game/save.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 int FieldStatus_GetFlags(void);
-int Actor_GetFieldSpeed(struct Actor *actor)
+int Actor_GetFieldSpeed(Actor *actor)
 {
     if (g_GameState.flags & 0x40) {
         if (actor->kind == 0 || actor->kind == 1) {

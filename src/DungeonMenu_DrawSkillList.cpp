@@ -2,8 +2,8 @@
 #include "game/vec.h"
 #include "game/dungeon_menu.h"
 #include "game/mob.h"
+#include "game/actor_funcs.h"
 extern "C" {
-
 extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089BBAE0[1], D_089A7898[1];
 int Mob_FindPart(void *, const char *);
 LayoutColor Mob_GetPartColor(void *, int);
@@ -11,7 +11,6 @@ void Mob_GetPartPos(void *, int, Vec2A *);
 int Mob_GetPartPriority(void *, int);
 TexRef *TexBank_GetImage(int);
 void LayoutMob_GetPartPosNamed(Mob *, const char *, Vec2A *);
-void *Actor_FindByKind(int);
 int Master_GetEquipSkill(void *, int, int);
 int Skill_GetMpCost(int, void *, int);
 int DungeonMenu_CanUseSkill(DungeonMenu *, int);

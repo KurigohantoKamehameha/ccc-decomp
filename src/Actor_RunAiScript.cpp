@@ -1,13 +1,13 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/rng.h"
 
 extern "C" {
-Actor *Actor_FindByKind(int); int Actor_CheckAiCondition(Actor *, int, int); int ActorMgr_CountEnemies(void); int FieldObj_CountByFlags(int, int); int Actor_IsTargetable(Actor *, int);
+int FieldObj_CountByFlags(int, int);
 void Flag_Set(int, int); int Flag_Get(int); void DungeonHud_PushLog(int, int, int, int, int); void DungeonHud_ClearLog(void); int Field_Get(void); void FieldScene_RunSubScript(int);
 }
 inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
-extern "C" void Actor_RunAiScript(Actor *actor, int *prog, int hold)
+void Actor_RunAiScript(Actor *actor, int *prog, int hold)
 {
     int done = 0;
     for (; *prog != -1; prog++) {

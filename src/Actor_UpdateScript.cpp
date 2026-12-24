@@ -1,10 +1,8 @@
 #include "game/script.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
 void ScriptContext_SetActor(Actor *);
-int Actor_ChooseAction(Actor *);
-int Actor_ApplyAction(Actor *);
 
 void Actor_UpdateScript(Actor *actor)
 {

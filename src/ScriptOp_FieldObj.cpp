@@ -1,5 +1,5 @@
 #include "game/model.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/script_state.h"
 #include "game/game_camera.h"
 #include "game/vec.h"
@@ -69,8 +69,6 @@ extern "C" int FieldModel_New(int *, int, int, int, float);
 extern "C" void FieldModel_Delete(FO *);
 extern "C" void FieldModel_ReleaseInstance(FO *, int);
 extern "C" void Model_SetScale(Model *, float);
-extern "C" void *Actor_FindByKind(int);
-extern "C" void Actor_GetPos(void *, Vec3WA *);
 extern "C" void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
 extern "C" float Vfpu_Sqrtf(float);
 extern "C" void Model_GetBoneWorldMatrix(Model *, int, Mat4A *);
@@ -97,7 +95,6 @@ extern "C" void sceVfpuMatrix4RotX(Mat4A *, float, Mat4A *);
 extern "C" void Vfpu_Mat4TransformVec4(Vec4A *, Mat4A *, Vec4A *);
 extern "C" void Vfpu_Vec4Normalize3(Vec4A *, const Vec4A *);
 extern "C" void Vfpu_Vec4Scale(Vec4A *, const Vec4A *, float);
-extern "C" float Actor_GetYaw(void *);
 extern "C" float sinf(float);
 extern "C" float cosf(float);
 extern "C" void *Mem_New(int);
@@ -315,7 +312,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         void *ac = Actor_FindByKind(g_Camera->actorKind);
         Model *r = (Model *)*a;
         if (ac) {
-            Actor_GetPos(ac, &cp);
+            Actor_GetPos((Actor *)ac, &cp);
         } else {
             Vec3WA q;
             Vec3WA *pq = &q;
@@ -508,7 +505,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         }
         case 0: {
             if (G->actor->nearestTarget) {
-                Actor_GetPos(G->actor->nearestTarget, &G->tgt);
+                Actor_GetPos((Actor *)G->actor->nearestTarget, &G->tgt);
                 G->tgt.y += *fb;
             } else {
                 float ang = Actor_GetYaw(G->actor);

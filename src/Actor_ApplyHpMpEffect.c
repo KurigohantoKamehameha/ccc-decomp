@@ -1,20 +1,19 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-#include "game/actor_effects.h"
+#include "game/actor_funcs.h"
 
-int Chara_GetMp(AttackOwner *);
-int Chara_GetHp(AttackOwner *);
-int Actor_GetHpMpChange(AttackOwner *, int, int, int, int, int);
-void Chara_AddMp(AttackOwner *, int);
-void Chara_AddHp(AttackOwner *, int);
+int Chara_GetMp(Actor *);
+int Chara_GetHp(Actor *);
+void Chara_AddMp(Actor *, int);
+void Chara_AddHp(Actor *, int);
 
-int Actor_ApplyHpMpEffect(AttackOwner *actor, int kind, int amount, int parameter)
+int Actor_ApplyHpMpEffect(Actor *actor, int kind, int amount, int parameter)
 {
     int change = 0;
     switch (kind) {
     case 0:
     case 1:
-        if (CharaId_Kind(actor->identity) == 0) {
+        if (CharaId_Kind(actor->charaId) == 0) {
             int current = Chara_GetMp(actor);
             int maximum = Chara_GetMaxMp(actor);
             change = Actor_GetHpMpChange(actor, kind, parameter, amount, current, maximum);
@@ -28,7 +27,7 @@ int Actor_ApplyHpMpEffect(AttackOwner *actor, int kind, int amount, int paramete
         break;
     case 13:
     case 29:
-        if (CharaId_Kind(actor->identity) == 0) {
+        if (CharaId_Kind(actor->charaId) == 0) {
             int current = Chara_GetMp(actor);
             int maximum = Chara_GetMaxMp(actor);
             change = (int)(0u - Actor_GetHpMpChange(actor, kind, parameter, amount, current, maximum));
@@ -51,7 +50,7 @@ int Actor_ApplyHpMpEffect(AttackOwner *actor, int kind, int amount, int paramete
         break;
     case 4:
     case 5:
-        if (CharaId_Kind(actor->identity) != 0) {
+        if (CharaId_Kind(actor->charaId) != 0) {
             int current = Chara_GetHp(actor);
             int maximum = Chara_GetMaxHp(actor);
             change = Actor_GetHpMpChange(actor, kind, parameter, amount, current, maximum);

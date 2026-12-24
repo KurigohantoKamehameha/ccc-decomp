@@ -1,8 +1,7 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" Actor g_ActorMgr[4];
-extern "C" void Actor_MakeGray(void *);
-extern "C" void ActorMgr_MakeGray(void)
+void ActorMgr_MakeGray(void)
 {
     for (int i = 0; i < 4; i++) {
         ActorLink *h = &g_ActorMgr[i].node;

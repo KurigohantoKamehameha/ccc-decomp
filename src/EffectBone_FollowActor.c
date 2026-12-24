@@ -1,8 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/bone_model.h"
+#include "game/actor_funcs.h"
 
-extern BoneRotation *Actor_GetRotation(struct Actor *);
 extern void sceVfpuMatrix4Rot(Mat4 *, Mat4 *, Vec4 *);
 extern void Effect_SetMatrix(BoneModel *, Mat4 *);
 

@@ -1,14 +1,11 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" int Actor_ShowGlasses(Actor*, int);
-extern "C" int Actor_SetAccessoryFlags(Actor *actor, int accessoryFlags, int p2)
+void Actor_SetAccessoryFlags(Actor *actor, int flags, int arg)
 {
-    actor->accessoryFlags = accessoryFlags;
-    actor->fA14 = p2;
-    if (!((accessoryFlags & 1) == 0)) {
-        int r1 = Actor_ShowGlasses(actor, 1);
-        return r1;
-    }
-    int r0 = Actor_ShowGlasses(actor, 0);
-    return r0;
+    actor->accessoryFlags = flags;
+    actor->accessoryArg = arg;
+    if (flags & 1)
+        Actor_ShowGlasses(actor, 1);
+    else
+        Actor_ShowGlasses(actor, 0);
 }

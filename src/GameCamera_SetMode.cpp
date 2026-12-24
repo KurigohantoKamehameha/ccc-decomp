@@ -1,12 +1,10 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 #include "game/rng.h"
-struct Actor;
+#include "game/actor_funcs.h"
 struct Battle;
 extern "C" {
 void GameCamera_HaltShake(GameCamera *);
-Actor *Actor_FindByKind(int);
-float Actor_GetYaw(Actor *);
 void GameCamera_SetBattleMode(GameCamera *, int);
 Battle *Battle_Get(void);
 int Battle_TakeNextShot(Battle *);

@@ -1,12 +1,10 @@
-extern "C" int Actor_GetAccessoryFlags();
-extern "C" int Actor_HasAccessory(int p0)
+#include "game/actor_funcs.h"
+
+int Actor_HasAccessory(Actor *actor)
 {
-    if (p0 == 0) {
+    if (!actor)
         return 0;
-    }
-    int result = Actor_GetAccessoryFlags();
-    if ((result & 1) == 0) {
+    if (!(Actor_GetAccessoryFlags(actor) & 1))
         return 0;
-    }
     return 1;
 }

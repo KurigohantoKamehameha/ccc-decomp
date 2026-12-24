@@ -1,5 +1,5 @@
 #include "game/save.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern Actor g_ActorMgr[4];
 extern void *g_Camera;
 extern int CharaRes_AllReady(void);

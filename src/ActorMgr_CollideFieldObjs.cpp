@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/field_obj_list.h"
 #include "game/vec_ops.h"
 
@@ -6,8 +6,6 @@ extern "C" {
 extern Actor g_ActorMgr[4];
 extern FieldObjList *g_FieldObjLists[4];
 int Field_HasFlag(int);
-void Actor_GetPos(Actor *, Pos3W *);
-void Actor_SetPosVec(Actor *, const Pos3W *);
 int Sphere_GetOverlap(const Pos3W *, const Pos3W *, float, float, float *);
 void ActorMgr_CollideFieldObjs(void)
 {

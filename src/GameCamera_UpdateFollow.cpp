@@ -1,5 +1,5 @@
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/vec_copy.h"
 
@@ -7,7 +7,7 @@ struct Cam { char p00[0x48]; int flags; char p4C[0x24]; Pos3W viewEye, viewTarge
 struct Pd { char pad0[0x3C]; int pressed6; char pad40[0x4]; int pressed7; };
 struct Tm { char pad0[0xC]; float fC; };
 extern "C" { void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float); void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *); float Vfpu_Sqrtf(float);
-Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Pos3W *); float Actor_GetYaw(Actor *); float *Field_GetPoint(int, int *); int Segment_ClosestPoint(Pos3W *, Pos3W *, Pos3W *, Pos3W *); int Event_IsActive(void); float Angle_AbsDiffRad(float, float); float Vfpu_Sinf(float); float Vfpu_Cosf(float); void *BgField_GetCollision(void); void *BgField_GetCollisionList(void); int CollisionData_RayCast(void *, Pos3W *, Pos3W *, int, int, Pos3W *, int, int, int); int CollisionGroup_RayCast(void *, Pos3W *, Pos3W *, int, Pos3W *, Pos3W *, int); int FieldObj_RayCast(Pos3W *, Pos3W *, Pos3W *, Pos3W *); void Model_GetWorldMatrixById(int *, int, Mat4A *); double fabs(double);
+float *Field_GetPoint(int, int *); int Segment_ClosestPoint(Pos3W *, Pos3W *, Pos3W *, Pos3W *); int Event_IsActive(void); float Angle_AbsDiffRad(float, float); float Vfpu_Sinf(float); float Vfpu_Cosf(float); void *BgField_GetCollision(void); void *BgField_GetCollisionList(void); int CollisionData_RayCast(void *, Pos3W *, Pos3W *, int, int, Pos3W *, int, int, int); int CollisionGroup_RayCast(void *, Pos3W *, Pos3W *, int, Pos3W *, Pos3W *, int); int FieldObj_RayCast(Pos3W *, Pos3W *, Pos3W *, Pos3W *); void Model_GetWorldMatrixById(int *, int, Mat4A *); double fabs(double);
 extern Pd g_Pad; extern Tm *g_CameraParams; extern const double D_089B0360, D_089B0368; }
 inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline Pos3W operator-(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }

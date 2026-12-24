@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_SetMouthTexture(Actor *actor, int current)
+void Actor_SetMouthTexture(Actor *actor, int current)
 {
     actor->mouthTextures.current = current;
 }

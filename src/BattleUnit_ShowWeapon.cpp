@@ -1,6 +1,6 @@
-extern "C" {
+#include "game/actor_funcs.h"
 
-int Actor_ShowWeapon(int, int, int);
+extern "C" {
 int BattleUnit_CheckCond(int *, int);
 int BattleUnit_ShowWeapon(int *unit, int arg1, int arg2, int arg3)
 {
@@ -8,7 +8,7 @@ int BattleUnit_ShowWeapon(int *unit, int arg1, int arg2, int arg3)
   new_var = arg1;
   if (((arg2 | new_var) >= 0) && (BattleUnit_CheckCond(unit, arg3) != 0))
   {
-    Actor_ShowWeapon(*unit, arg1, arg2);
+    Actor_ShowWeapon((Actor *)*unit, arg1, arg2);
   }
   return 0;
 }

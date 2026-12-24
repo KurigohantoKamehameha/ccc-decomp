@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/game_camera.h"
 typedef struct {
@@ -12,7 +12,6 @@ typedef struct CameraSystem CameraSystem;
 
 extern const CameraParameters *g_CameraParams;
 extern CameraSystem *g_Camera;
-extern float Actor_GetYaw(Actor *);
 extern void GameCamera_SetFov(CameraSystem *, float);
 
 void GameCamera_FaceTarget(GameCamera *controller)

@@ -1,7 +1,7 @@
 #include "game/tex_ref.h"
 #include "game/save.h"
 #include "game/hunting_hud.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" {
 extern GameState g_GameState;
@@ -13,10 +13,8 @@ TexRef *TexBank_GetImage(int);
 void Gfx_DrawSprite(SP(int, int, int, int, int, int, float, float, float, float, float));
 #define PT(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
 int GfxCmd_PushSprite(PT(int, int, int, int, int, int, float, float, float, float, float));
-int ActorMgr_CountByName(const char *);
 int FieldObj_CountByFlags(int, int);
 int sprintf(char *, const char *, ...);
-Actor *Actor_FindByKind(int);
 int Var_Get(int);
 }
 static inline int Kind()

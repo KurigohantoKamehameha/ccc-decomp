@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 struct ColorFade : ActorFade {
     void Step()

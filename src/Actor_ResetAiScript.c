@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 void Actor_ResetAiScript(Actor *table, const int *offsets)
 {

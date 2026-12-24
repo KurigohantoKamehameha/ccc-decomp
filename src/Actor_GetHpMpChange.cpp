@@ -1,4 +1,6 @@
-extern "C" int Actor_GetHpMpChange(int p0, int p1, int p2, int p3)
+#include "game/actor_funcs.h"
+
+int Actor_GetHpMpChange(Actor *actor, int kind, int parameter, int amount, int current, int maximum)
 {
-    return p3;
+    return amount;
 }

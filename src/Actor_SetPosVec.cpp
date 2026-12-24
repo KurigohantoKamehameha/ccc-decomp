@@ -1,7 +1,7 @@
-#include "game/vec.h"
+#include "game/actor_funcs.h"
 
-extern "C" void Actor_SetPos(void *, float, float, float);
-extern "C" void Actor_SetPosVec(void *a, struct Vec3 *v)
+void Actor_SetPosVec(Actor *actor, const AnyVec3 *position)
 {
-    Actor_SetPos(a, v->x, v->y, v->z);
+    const Vec3 *p = (const Vec3 *)position;
+    Actor_SetPos(actor, p->x, p->y, p->z);
 }

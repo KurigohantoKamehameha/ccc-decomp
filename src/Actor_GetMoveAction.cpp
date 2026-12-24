@@ -1,4 +1,4 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/game_camera.h"
 #include "game/pad.h"
 #include "game/vec_copy.h"
@@ -15,7 +15,6 @@ double fabs(double);
 extern const double D_089AF428;
 }
 
-extern "C" float Actor_GetStickTurn(Actor *, int *);
 inline float GetTimeLeft(const Actor *actor)
 {
     if (!actor->model.motion)
@@ -38,7 +37,7 @@ inline int GetWalkOrRun(Actor *actor)
     return action;
 }
 
-extern "C" int Actor_GetMoveAction(Actor *actor)
+int Actor_GetMoveAction(Actor *actor)
 {
     int action = -1;
     if (!(actor->stateFlags & ACTOR_STATE_FREE))

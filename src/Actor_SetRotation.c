@@ -1,15 +1,13 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 extern void sceVfpuMatrix4RotX(Mat44 *, Mat44 *, float);
 extern void sceVfpuMatrix4RotY(Mat44 *, Mat44 *, float);
 extern void sceVfpuMatrix4RotZ(Mat44 *, Mat44 *, float);
 extern void Vfpu_Mat4Translate(Mat44 *, Mat44 *, Vec4 *);
 extern void *memcpy(void *, const void *, unsigned int);
-extern void Actor_UpdateWorldMatrix(Actor *);
-void Actor_SetRotation(Actor *actor, const Vec4 *angle)
+void Actor_SetRotation(Actor *actor, const AnyVec3 *rotation)
 {
+    const Vec4 *angle = (const Vec4 *)rotation;
     Vec4 pos;
     Mat44 matrix;
     actor->rot.x = angle->x;

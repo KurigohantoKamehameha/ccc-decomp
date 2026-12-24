@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-typedef struct Actor Actor;
+#include "game/actor_funcs.h"
 typedef struct SkillData SkillData;
 
 extern SkillData *Master_GetEquipSkill(Actor *actor, int index, int category);

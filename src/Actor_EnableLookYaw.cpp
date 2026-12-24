@@ -1,7 +1,7 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern "C" void LookAt_EnableYaw(void*);
-extern "C" void Actor_EnableLookYaw(Actor *actor)
+void Actor_EnableLookYaw(Actor *actor)
 {
     LookAt_EnableYaw(&actor->motion);
 }

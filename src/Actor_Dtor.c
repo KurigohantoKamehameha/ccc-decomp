@@ -1,9 +1,8 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern int Actor_vtable;
 
 void Effect_Delete(int);
-void Actor_FreePartFades(Actor *);
 void PaletteAnim_Dtor(PaletteAnim *);
 void __vec_delete(void *, int, int, void (*)(PaletteAnim *), int, int);
 void CharaAnimPaks_Dtor(CharaAnimPaks *, int);

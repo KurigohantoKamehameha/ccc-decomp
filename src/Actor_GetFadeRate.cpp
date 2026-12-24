@@ -1,6 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern "C" float Actor_GetFadeRate(struct Actor *actor)
+float Actor_GetFadeRate(Actor *actor)
 {
     if (actor->fade.state == 0) return 1.0f;
     if (actor->fade.length == 0) return 1.0f;

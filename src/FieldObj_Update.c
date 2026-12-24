@@ -5,24 +5,23 @@
 #include "game/script.h"
 #include "game/vec.h"
 #include "game/field_obj.h"
+#include "game/actor_funcs.h"
 struct Sub168 {
     char pad[0x40];
     struct Mat44A mat;
 };
 
 extern struct ScriptContext g_ScriptContext;
-void *Actor_FindById(void);
-int Actor_GetBoneMatrix(void *, int, struct Mat44A *);
 int FieldObj_Update(struct FieldObj *s) {
     int res;
     if ((s->flags & 0x10) && !(g_GameState.flags & 0x10)) {
         return 1;
     }
     g_ScriptContext.object = s;
-    g_ScriptContext.actor = (struct Actor *)(s->actor);
+    g_ScriptContext.actor = s->actor;
     res = Script_Update((Script *)s, 0);
     if (s->attachActorId >= 0) {
-        void *p = Actor_FindById();
+        Actor *p = Actor_FindById(s->attachActorId);
         if (p) {
             struct Mat44A mat;
             if (Actor_GetBoneMatrix(p, s->attachBone, &mat)) {

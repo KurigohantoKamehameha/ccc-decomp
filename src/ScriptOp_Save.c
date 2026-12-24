@@ -2,6 +2,7 @@
 #include "game/script.h"
 #include "game/script_task.h"
 #include "game/save.h"
+#include "game/actor_funcs.h"
 void ScriptTask_Init(ScriptTask *t);
 typedef struct GameCamera GameCamera;
 
@@ -48,7 +49,6 @@ int Flag_SetShieldInArea();
 int Flag_SetSwitch();
 int Flag_GetSwitch();
 int Save_SetServant();
-int Actor_MakePartner();
 int Day_Advance();
 int Day_Set();
 int func_08806800();
@@ -63,7 +63,6 @@ int Checkpoint_Store();
 int Checkpoint_Restore();
 int Checkpoint_CreateForRound();
 int Save_SetResumePoint();
-int ActorMgr_DisableLookAt();
 int IfModel_ReleaseAllPacks();
 int FieldObj_DeleteByFlags();
 int ObjFile_ReleaseByFlags();

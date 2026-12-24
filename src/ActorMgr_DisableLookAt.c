@@ -1,7 +1,6 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
 extern Actor g_ActorMgr[4];
-void Actor_DisableLookAt(void *); void Actor_EnableLookAt(void *);
 void ActorMgr_DisableLookAt(int on)
 {
     int i;

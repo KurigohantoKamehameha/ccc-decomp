@@ -2,9 +2,9 @@
 #include "game/save.h"
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/actor_funcs.h"
 
 extern unsigned char Event_IsActive(void);
-extern void Actor_UpdateBusyState(void *);
 
 void Proc_UpdateAnimations(void)
 {

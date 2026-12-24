@@ -6,8 +6,8 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 #include "game/field_model.h"
+#include "game/actor_funcs.h"
 extern struct GameCamera *g_Camera;
-void *Actor_FindByKind(int);
 void BgField_CollectParts(struct BgField *, struct Vec3WA *, float);
 int DesignData_GetModelCount(void *);
 void Model_UpdateMaterialAnim(void *);

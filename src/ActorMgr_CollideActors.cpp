@@ -1,13 +1,13 @@
 #include "game/vec.h"
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/script.h"
 #include "game/save.h"
 struct __attribute__((aligned(16))) Mat { Vec3WA x, y, z, w; };
 
 extern "C" {
-extern Actor g_ActorMgr[4]; int Field_HasFlag(int); int Event_IsActive(void); int Actor_GetCollisionNode(Actor *); void Model_GetWorldMatrixById(Model *, int, Mat *); void Actor_GetPos(Actor *, Vec3WA *);
-int Sphere_GetOverlap(Vec3WA *, Vec3WA *, float, float, float *); int Actor_IsTargetable(Actor *, int); int CharaId_IsEnemy(int); void Field_StartBattle(Actor *, Actor *, int, int, float);
-Script *Field_GetScript(void);   void Actor_SetPosVec(Actor *, Vec3WA *);
+extern Actor g_ActorMgr[4]; int Field_HasFlag(int); int Event_IsActive(void);void Model_GetWorldMatrixById(Model *, int, Mat *);
+int Sphere_GetOverlap(Vec3WA *, Vec3WA *, float, float, float *); int CharaId_IsEnemy(int); void Field_StartBattle(Actor *, Actor *, int, int, float);
+Script *Field_GetScript(void);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
 }
 inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -16,7 +16,7 @@ inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3WA r; Vfpu_Ve
 inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { Vec3WA r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
 inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec3WA r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 inline void operator+=(Vec3WA &a, const Vec3WA &b) { Vec3WA n; Vec3WA *p = &n; Add(n, a, b); a = n; }
-extern "C" void ActorMgr_CollideActors(void)
+void ActorMgr_CollideActors(void)
 {
     if (Field_HasFlag(0x10000000))
         return;

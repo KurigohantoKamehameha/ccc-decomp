@@ -1,6 +1,5 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 
-extern Actor *Actor_FindNearestByLevel(Actor *, void *, int, void *);
 extern int Day_GetRound(void);
 extern void Field_PlayEncounterEffect(Actor *, Actor *);
 int Actor_StartAutoBattle(Actor *actor)

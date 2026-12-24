@@ -1,8 +1,7 @@
-#include "game/actor.h"
+#include "game/actor_funcs.h"
 #include "game/funcs.h"
 
 extern int Chara_GetHp(Actor *);
-extern void Actor_HaltMove(Actor *);
 
 int Actor_GetReactionAction(Actor *actor)
 {
