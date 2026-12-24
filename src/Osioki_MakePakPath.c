@@ -1,12 +1,13 @@
-typedef struct { char pad[0x324]; int id; } State;
+#include "game/osioki.h"
+
 extern char g_OsiokiPakPath[64];
 extern const char s_pack_osioki_s[1], s_pack_osioki_s_pak[1];
 extern void *memset(void *, int, unsigned int);
 extern int sprintf(char *, const char *, ...);
-extern const char *Osioki_GetCharaCode(State *, int);
-char *Osioki_MakePakPath(State *s, int unused, unsigned char alternate)
+extern const char *Osioki_GetCharaCode(Osioki *, int);
+char *Osioki_MakePakPath(Osioki *s, int unused, unsigned char alternate)
 {
-    const char *name = Osioki_GetCharaCode(s, s->id);
+    const char *name = Osioki_GetCharaCode(s, s->charaId);
     char *buf;
     if (!name)
         return 0;

@@ -1,33 +1,35 @@
+#include "game/scroll_bar.h"
+
 extern "C" {
-struct S { char p[0x10]; float f10, f14, f18, f1C, f20, f24; int f28, f2C; char q[0xC]; unsigned char f3C, f3D; };
+
 float func_08988D40(float);
-void ScrollBar_SetLayer(S *, int);
-void ScrollBar_SetPriority(S *, int);
-void ScrollBar_SetupEx(S *s, float a, float b, int c, int d, float t, int e, int f)
+void ScrollBar_SetLayer(ScrollBar *, int);
+void ScrollBar_SetPriority(ScrollBar *, int);
+void ScrollBar_SetupEx(ScrollBar *s, float a, float b, int c, int d, float t, int e, int f)
 {
-    s->f24 = 0;
-    s->f10 = a;
-    s->f14 = b;
-    s->f28 = c;
-    s->f2C = d;
-    s->f3C = 1;
-    s->f3D = 1;
+    s->current.offset = 0;
+    s->current.height = a;
+    s->current.contentHeight = b;
+    s->current.barColor = c;
+    s->current.trackColor = d;
+    s->current.visible = 1;
+    s->current.enabled = 1;
     float from = a, to = b;
     if (!((int)from < (int)to) || t <= 0.0001f) {
-        s->f14 = from;
+        s->current.contentHeight = from;
         to = from;
-        s->f3C = 0;
+        s->current.visible = 0;
     }
     if (to != 0)
-        s->f1C = from / to;
-    s->f20 = func_08988D40(from - 2.0f - from * s->f1C + 0.5f);
-    if (s->f20 < 0.0001f)
-        s->f20 = 0;
+        s->current.ratio = from / to;
+    s->current.maxOffset = func_08988D40(from - 2.0f - from * s->current.ratio + 0.5f);
+    if (s->current.maxOffset < 0.0001f)
+        s->current.maxOffset = 0;
     if (!(t <= 0)) {
-        float v = s->f20 / t;
-        s->f18 = v + v / t;
+        float v = s->current.maxOffset / t;
+        s->current.step = v + v / t;
     } else
-        s->f18 = 0;
+        s->current.step = 0;
     ScrollBar_SetLayer(s, e);
     ScrollBar_SetPriority(s, f);
 }

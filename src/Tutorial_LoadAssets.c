@@ -1,4 +1,5 @@
-typedef struct { char pad[0x48]; int index; char gap[8]; void *assets; } Tutorial;
+#include "game/tutorial.h"
+
 typedef struct { char pad[12]; void *data; } Bank;
 extern int Pak_PendingCount(void);
 extern const char *g_TutorialNames[1];
@@ -12,9 +13,9 @@ int Tutorial_LoadAssets(Tutorial *self)
 {
     char path[256];
     if (Pak_PendingCount() == 0) {
-        sprintf(path, s_interface_tutorial_tutorial_s_txb, g_TutorialNames[self->index]);
+        sprintf(path, s_interface_tutorial_tutorial_s_txb, g_TutorialNames[self->f48]);
         TexBank_Load(path, 0x13A, 0);
-        self->assets = PackFile_GetCount(TexBank_Get(0x13A)->data);
+        self->f54 = PackFile_GetCount(TexBank_Get(0x13A)->data);
         LoadScreen_SetMode(0);
         return 1;
     }

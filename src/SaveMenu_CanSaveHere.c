@@ -1,9 +1,5 @@
 #include "game/funcs.h"
-typedef struct {
-    char pad[0x2A0];
-    int mode;
-} SaveMenu;
-
+#include "game/save_menu.h"
 typedef struct {
     char pad[0x50];
     int area;

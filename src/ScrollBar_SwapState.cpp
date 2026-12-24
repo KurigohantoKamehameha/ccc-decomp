@@ -1,3 +1,5 @@
+#include "game/scroll_bar.h"
+
 extern "C" {
 
 struct Snapshot {
@@ -19,17 +21,13 @@ struct Snapshot {
     int word3C;
 };
 
-struct SnapshotState {
-    Snapshot current;
-    Snapshot saved;
-    unsigned char active;
-};
 
-void ScrollBar_SwapState(SnapshotState *state)
+
+void ScrollBar_SwapState(ScrollBar *state)
 {
-    Snapshot previous = state->current;
-    state->current = state->saved;
-    state->saved = previous;
+    Snapshot previous = (*(Snapshot *)&state->current);
+    (*(Snapshot *)&state->current) = (*(Snapshot *)&state->saved);
+    (*(Snapshot *)&state->saved) = previous;
 }
 
 }

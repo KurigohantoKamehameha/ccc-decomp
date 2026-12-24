@@ -1,2 +1,3 @@
-struct S { char pad[0x24]; int v; };
-extern "C" void FadeRect_SetDuration(S* s, int x){ s->v = x; }
+#include "game/fade_rect.h"
+
+extern "C" void FadeRect_SetDuration(FadeRect* s, int x){ s->layer = x; }

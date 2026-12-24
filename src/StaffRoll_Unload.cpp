@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/staff_roll.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -19,13 +20,13 @@ M2C_UNK StaffRoll_SetState(void *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK StaffRoll_ReleasePack_method;
 extern s32 g_StaffRollEffectPack;
 
-void StaffRoll_Unload(void *arg0) {
+void StaffRoll_Unload(StaffRoll *arg0) {
     s32 temp_a0;
     u32 var_s3;
     void *var_s2;
 
-    Layout_Release(((void *)((s8 *)arg0 + 0xB0)));
-    Layout_Release(((void *)((s8 *)arg0 + 0x50)));
+    Layout_Release(((void *)((char *)&arg0->layoutB0)));
+    Layout_Release(((void *)((char *)&arg0->layout)));
     if (EffectSystem_IsOpen() != 0) {
         EffectSystem_Close();
     }
@@ -50,7 +51,7 @@ void StaffRoll_Unload(void *arg0) {
     ResTable_Remove(0x445);
     LayoutRes_Unload(0x449);
     LayoutRes_Unload(0x446);
-    StaffRoll_SetState(((void *)((s8 *)arg0 + 0x110)), &StaffRoll_ReleasePack_method, 0);
+    StaffRoll_SetState(((void *)((char *)&arg0->state)), &StaffRoll_ReleasePack_method, 0);
 }
 
 #ifdef __cplusplus

@@ -1,13 +1,12 @@
 #include "game/layout.h"
-
-typedef struct { char p[0x120]; Layout a; Layout b; char q[0x2AC]; int page; } S;
+#include "game/main_menu.h"
 extern void Layout_PlayMotion(Layout *, int, int, int);
 extern void Layout_ResetParts(Layout *);
 extern void Layout_ClearFade(Layout *);
-void MainMenu_PlayReturn(S *s)
+void MainMenu_PlayReturn(MainMenu *s)
 {
     int motion = 2;
-    switch (s->page) {
+    switch (s->f48C) {
     case 0:
         motion = 2;
         break;
@@ -24,8 +23,8 @@ void MainMenu_PlayReturn(S *s)
         motion = 6;
         break;
     }
-    Layout_PlayMotion(&s->a, motion, 1, 0);
-    Layout_ResetParts(&s->a);
-    Layout_ClearFade(&s->b);
-    Layout_PlayMotion(&s->b, 1, 1, 0);
+    Layout_PlayMotion(&s->layout120, motion, 1, 0);
+    Layout_ResetParts(&s->layout120);
+    Layout_ClearFade(&s->layout180);
+    Layout_PlayMotion(&s->layout180, 1, 1, 0);
 }

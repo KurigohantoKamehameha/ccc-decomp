@@ -1,25 +1,24 @@
 #include "game/layout.h"
-
-typedef struct { char pad[0x50]; Layout a, b; char seq[0x18]; unsigned int step; } State;
+#include "game/staff_roll.h"
 extern char StaffRoll_Unload_method[1];
 extern int g_StaffRollMotionsA[3],g_StaffRollMotionsB[3],g_StaffRollTexBanks[3];
 extern int Layout_IsMotionStop(Layout *);
 extern void StaffRoll_SetState(void *,char *,void *), Layout_PlayMotion(Layout *, int, int, void *), Layout_SetImageBank(Layout *, int);
-void StaffRoll_UpdateMain(State *s)
+void StaffRoll_UpdateMain(StaffRoll *s)
 {
     unsigned int step;
-    Layout *a = &s->a;
+    Layout *a = &s->layout;
     int ready = Layout_IsMotionStop(a);
-    Layout *b = &s->b;
+    Layout *b = &s->layoutB0;
     if (ready && Layout_IsMotionStop(b)) {
-        step = ++s->step;
+        step = ++s->f128;
         if (step >= 3)
-            StaffRoll_SetState(s->seq, StaffRoll_Unload_method, 0);
+            StaffRoll_SetState(((char *)&s->state), StaffRoll_Unload_method, 0);
         else {
             Layout_PlayMotion(a, g_StaffRollMotionsA[step], 1, 0);
-            Layout_PlayMotion(b, s->step[g_StaffRollMotionsB], 1, 0);
-            Layout_SetImageBank(a, g_StaffRollTexBanks[s->step]);
-            Layout_SetImageBank(b, g_StaffRollTexBanks[s->step]);
+            Layout_PlayMotion(b, s->f128[g_StaffRollMotionsB], 1, 0);
+            Layout_SetImageBank(a, g_StaffRollTexBanks[s->f128]);
+            Layout_SetImageBank(b, g_StaffRollTexBanks[s->f128]);
         }
     }
 }

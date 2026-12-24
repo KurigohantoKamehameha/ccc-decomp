@@ -1,14 +1,16 @@
+#include "game/info_matrix.h"
+
 typedef struct D { int d[0x5EC / 4]; } D;
-typedef struct O { char pad[0x1320]; D d; char pad2[0x192C - 0x1320 - 0x5EC]; char f192C[4]; } O;
-void *func_0887D654(O *, void *);
+
+void *func_0887D654(InfoMatrix *, void *);
 D *InfoMatrix_GetRules(void *);
 void InfoMatrix_InitGroups(void *, void *, D *);
-void InfoMatrixEx_UpdateSurface(O *, void *);
-void InfoMatrix_SelectChara(O *o, void *a)
+void InfoMatrixEx_UpdateSurface(InfoMatrix *, void *);
+void InfoMatrix_SelectChara(InfoMatrix *o, void *a)
 {
     D *d = InfoMatrix_GetRules(func_0887D654(o, a));
     if (d)
-        o->d = *d;
-    InfoMatrix_InitGroups(o->f192C, a, &o->d);
+        (*(D *)&o->f1320) = *d;
+    InfoMatrix_InitGroups(((char *)&o->current), a, ((D *)&o->f1320));
     InfoMatrixEx_UpdateSurface(o, a);
 }

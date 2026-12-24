@@ -1,9 +1,9 @@
-typedef struct T { int a, b, c; unsigned char d, e; } T;
-typedef struct S { char pad[0x1210]; char p[0x14]; T t; } S;
-void InfoMatrix_SetParam(void *, T *);
-void InfoMatrix_Finish(S *s)
+#include "game/info_matrix.h"
+
+void InfoMatrix_SetParam(void *, InfoMatrixParams *);
+void InfoMatrix_Finish(InfoMatrix *s)
 {
-    T t;
-    t.a = s->t.a; t.b = s->t.b; t.c = s->t.c; t.e = s->t.e; t.d = 1;
-    InfoMatrix_SetParam(s->p, &t);
+    InfoMatrixParams t;
+    t.f0 = s->params.f0; t.f4 = s->params.f4; t.f8 = s->params.f8; t.fD = s->params.fD; t.fC = 1;
+    InfoMatrix_SetParam(((char *)&s->state), &t);
 }

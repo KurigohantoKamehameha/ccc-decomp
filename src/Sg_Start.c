@@ -1,5 +1,5 @@
-struct P { int a[5]; unsigned char b, c, d, e; };
-struct O { char p[0x230]; char f230[0x14]; struct P f244; };
-extern struct O *g_Sg;
-void Sg_SetParam(void *, struct P *);
-void Sg_Start(void){ if (g_Sg) { struct P p; struct O *o = g_Sg; p.a[0] = o->f244.a[0]; p.a[1] = o->f244.a[1]; p.a[2] = o->f244.a[2]; p.a[3] = o->f244.a[3]; p.a[4] = o->f244.a[4]; p.b = o->f244.b; p.c = o->f244.c; p.d = o->f244.d; p.e = o->f244.e; p.b = 1; Sg_SetParam(o->f230, &p); } }
+#include "game/sg.h"
+
+extern struct Sg *g_Sg;
+void Sg_SetParam(void *, SgParams *);
+void Sg_Start(void){ if (g_Sg) { SgParams p; struct Sg *o = g_Sg; p.f0 = o->params.f0; p.f4 = o->params.f4; p.f8 = o->params.f8; p.fC = o->params.fC; p.f10 = o->params.f10; p.f14 = o->params.f14; p.f15 = o->params.f15; p.f16 = o->params.f16; p.f17 = o->params.f17; p.f14 = 1; Sg_SetParam(((char *)&o->state), &p); } }

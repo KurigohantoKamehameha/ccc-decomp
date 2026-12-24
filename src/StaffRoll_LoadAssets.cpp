@@ -1,28 +1,28 @@
 #include "game/layout.h"
-
+#include "game/staff_roll.h"
 extern "C" {
-struct S { char p[0x50]; Layout l0; Layout l1; char seq[0x10]; int f120; int f124, f128, f12C; void *f130[7]; int f14C; };
+
 struct Ent { int id, frame, c; };
 extern void *g_StaffRollEffectPack; extern int g_StaffRollMotionsA[3], g_StaffRollMotionsB[3]; extern Ent g_StaffRollEffects[7];
 extern char s_interface_staffroll_staffroll_dat[1], s_interface_staffroll_staffroll_font_dat[1], s_interface_staffroll_staffroll_mob[1], s_interface_staffroll_staffroll_01_txb[1], s_interface_staffroll_staffroll_02_txb[1], s_interface_staffroll_staffroll_03_txb[1], s_effect_field_ef_staffroll_efp[1], StaffRoll_Unload_method[1], StaffRoll_UpdateMain_method[1];
 int LayoutRes_Load(void *, int, int); int TexBank_Load(void *, int, int); int ResTable_Add(void *, int); void *File_Load(void *, int, int, int, int, int);
 void StaffRoll_SetState(void *, void *, int); void StaffRoll_SetPhase(void *, int); void EffectSystem_AddPack(void *, int, int); int EffectSystem_IsOpen(void); void EffectSystem_Open(void);
 void Layout_Setup(Layout *, int, int, int, int, int); void Layout_PlayMotion(Layout *, int, int, int); void *EffectSystem_Create(int, int); int ScreenFx_StartFade(int, int, int, int); int ScreenFx_StartFieldFade(int, int, int);
-void StaffRoll_LoadAssets(S *s)
+void StaffRoll_LoadAssets(StaffRoll *s)
 {
-    switch (s->f120) {
+    switch (s->state.phase) {
     case 0:
         g_StaffRollEffectPack = 0;
         if (!LayoutRes_Load(s_interface_staffroll_staffroll_dat, 0x446, 1) || !LayoutRes_Load(s_interface_staffroll_staffroll_font_dat, 0x449, 1)) {
-            StaffRoll_SetState(s->seq, StaffRoll_Unload_method, 0);
+            StaffRoll_SetState(((char *)&s->state), StaffRoll_Unload_method, 0);
             return;
         }
         if (!ResTable_Add(s_interface_staffroll_staffroll_mob, 0x445)) {
-            StaffRoll_SetState(s->seq, StaffRoll_Unload_method, 0);
+            StaffRoll_SetState(((char *)&s->state), StaffRoll_Unload_method, 0);
             return;
         }
         if (!TexBank_Load(s_interface_staffroll_staffroll_01_txb, 0x196, 0) || !TexBank_Load(s_interface_staffroll_staffroll_02_txb, 0x197, 0) || !TexBank_Load(s_interface_staffroll_staffroll_03_txb, 0x198, 0)) {
-            StaffRoll_SetState(s->seq, StaffRoll_Unload_method, 0);
+            StaffRoll_SetState(((char *)&s->state), StaffRoll_Unload_method, 0);
             return;
         }
         g_StaffRollEffectPack = File_Load(s_effect_field_ef_staffroll_efp, 0, 0, -1, 0, 0);
@@ -30,13 +30,13 @@ void StaffRoll_LoadAssets(S *s)
             EffectSystem_AddPack(g_StaffRollEffectPack, 1, 0);
         if (!EffectSystem_IsOpen())
             EffectSystem_Open();
-        StaffRoll_SetPhase(s->seq, 1);
+        StaffRoll_SetPhase(((char *)&s->state), 1);
         break;
     case 1:
-        Layout *l = &s->l0;
+        Layout *l = &s->layout;
         Layout_Setup(l, 0x446, 0x445, 0x196, 1, 1);
         Layout_PlayMotion(l, s->f128[g_StaffRollMotionsA], 1, 0);
-        Layout *m = &s->l1;
+        Layout *m = &s->layoutB0;
         Layout_Setup(m, 0x449, 0x445, 0x196, 1, 1);
         Layout_PlayMotion(m, s->f128[g_StaffRollMotionsB], 1, 0);
         for (unsigned int i = 0; i < 7; i++) {
@@ -47,7 +47,7 @@ void StaffRoll_LoadAssets(S *s)
         }
         ScreenFx_StartFade(0, 0, 0, 0);
         ScreenFx_StartFieldFade(0, 0, 0);
-        StaffRoll_SetState(s->seq, StaffRoll_UpdateMain_method, 0);
+        StaffRoll_SetState(((char *)&s->state), StaffRoll_UpdateMain_method, 0);
         break;
     }
 }

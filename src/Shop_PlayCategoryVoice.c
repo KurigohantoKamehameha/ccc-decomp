@@ -1,7 +1,8 @@
 #include "game/funcs.h"
+#include "game/shop.h"
 extern void *g_Sound;
-typedef struct O { char pad[0xDC4]; int fDC4; } O;
-void Shop_PlayCategoryVoice(O *o)
+
+void Shop_PlayCategoryVoice(Shop *o)
 {
     int id = -1;
     switch (o->fDC4) {

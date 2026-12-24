@@ -1,2 +1,3 @@
-struct S { char pad[0x38]; int v; };
-extern "C" void ScrollBar_SetPriority(S* s, int x){ s->v = x; }
+#include "game/scroll_bar.h"
+
+extern "C" void ScrollBar_SetPriority(ScrollBar* s, int x){ s->current.priority = x; }

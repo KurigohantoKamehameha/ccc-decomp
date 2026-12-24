@@ -1,2 +1,3 @@
-struct S { char pad[0xC8]; unsigned int v; };
-extern "C" void SkillIcon_FieldHide(S* s){ s->v |= 0x40; }
+#include "game/skill_icon.h"
+
+extern "C" void SkillIcon_FieldHide(SkillIcon* s){ s->fC8 |= 0x40; }

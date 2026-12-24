@@ -1,3 +1,5 @@
+#include "game/info_matrix.h"
+
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -6,12 +8,12 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 int InfoMatrix_UpdateList();
 int InfoMatrix_UpdateDetail();
 
-void InfoMatrix_UpdateMain(void *param_1)
+void InfoMatrix_UpdateMain(InfoMatrix *param_1)
 
 {
   int iVar1;
 
-  iVar1 = *(int *)((int)param_1 + 0x1300);
+  iVar1 = param_1->f1300;
   if (iVar1 < 2) {
     if (iVar1 > 0) {
       InfoMatrix_UpdateList(param_1);

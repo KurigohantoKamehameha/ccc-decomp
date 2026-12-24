@@ -37,7 +37,7 @@ void GameFlagGuard_Ctor(void *);
 void Task_SetPriority(void *, int);
 void PopupDialog_SetNoPause(void *, int);
 void PopupDialog_SetMode(void *, int);
-void PopupDialog_SetSelection(void *, int);
+void PopupDialog_SetLayer(void *, int);
 void SaveMenu_SetState(void *, void *, int);
 void Field_RunScript(int);
 void GameState_Set(int);
@@ -67,7 +67,7 @@ Screen *SaveMenu_Ctor(Screen *screen, int kind, int first, int second)
     Task_SetPriority(screen, 7);
     PopupDialog_SetNoPause(screen->display, 1);
     PopupDialog_SetMode(screen->display, 4);
-    PopupDialog_SetSelection(screen->display, 0);
+    PopupDialog_SetLayer(screen->display, 0);
     if (screen->kind == 6) {
         screen->state = 2;
         SaveMenu_SetState(screen->sequence, SaveMenu_Update_method, 0);

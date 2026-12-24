@@ -23,7 +23,7 @@ void Layout_SetPriority(void *, int);
 int ItemMenu_CountItems(S *);
 int ItemMenu_CountEquips(S *);
 void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int);
-void func_0889CF2C(void *);
+void ScrollBar_SetAdditive(void *);
 int Layout_IsMotionStop(void *);
 extern const PMF ItemMenu_UpdateMain_method;
 void ItemMenu_SetState(void *, const PMF &, bool);
@@ -64,7 +64,7 @@ extern "C" void ItemMenu_UpdateOpen(S *s)
         int n = Count(s);
         float h = (float)n;
         ScrollBar_SetupEx(s->f9F0, 126.0f, h * 21.0f, 0xFFBA8914, 0xFF293E00, h, 1, 14);
-        func_0889CF2C(s->f9F0);
+        ScrollBar_SetAdditive(s->f9F0);
         ItemMenu_SetPhase(s->fA8C, 2);
         break;
     }

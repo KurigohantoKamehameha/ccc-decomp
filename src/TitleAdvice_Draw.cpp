@@ -1,4 +1,6 @@
+#include "game/title_advice.h"
+
 struct B { int x; void *p; };
-struct S { char pad[0x48]; struct B *b; int st; };
+
 extern "C" void Mob_Draw(void *, float, float, int);
-extern "C" void TitleAdvice_Draw(struct S *s){ if (s->st == 10) Mob_Draw(s->b->p, 0.0f, 0.0f, 0); }
+extern "C" void TitleAdvice_Draw(struct TitleAdvice *s){ if (s->f4C == 10) Mob_Draw(((struct B *)s->f48)->p, 0.0f, 0.0f, 0); }

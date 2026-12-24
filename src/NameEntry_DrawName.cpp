@@ -1,17 +1,18 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+#include "game/name_entry.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 
 struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 struct Label { int count; char value[12]; char name[12]; char text[12]; };
-struct Menu { char pad[0x60]; Layout layout; char pad2[0x1FC]; Label label; };
+
 extern "C" const char *g_NameEntryFont02Part;
 extern "C" float g_LayoutTextOffsetY;
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_DrawText(Layout *, const Point *, const Point *, const char *, Color, int, unsigned int);
-extern "C" void NameEntry_DrawName(Menu *menu)
+extern "C" void NameEntry_DrawName(NameEntry *menu)
 {
-    Label *label = &menu->label;
+    Label *label = ((Label *)&menu->params);
     Color color = Layout_GetPartColorNamed(&menu->layout, g_NameEntryFont02Part);
     const char *name = label->name;
     if (name) {

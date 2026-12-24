@@ -1,2 +1,3 @@
-struct S { char pad[0x21C]; unsigned char v; };
-extern "C" void SgDir_Finish(S* s){ s->v = 1; }
+#include "game/sg_dir.h"
+
+extern "C" void SgDir_Finish(SgDir* s){ s->f21C = 1; }

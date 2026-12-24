@@ -1,12 +1,12 @@
 #include "game/layout.h"
-
+#include "game/gallery_screen.h"
 struct PMF { int off; void *fn; };
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) : x(a), y(b) {} };
 union Un { struct { unsigned char r, g, b, a; }; unsigned int v; };
 struct Info { int a, b, c, d, e, f, g; bool h, i; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), i(o.i) {}
     int Index() const { return a * 2 + b; } };
 struct Mgr { char p[0x114]; Info info; };
-struct S { char p[0x50]; Layout layout; char fB0[0x50]; char state[0xC4]; char chunk[4]; };
+
 extern "C" {
 extern Mgr *g_Gallery;
 extern const PMF Gallery_UpdateOpen_method, Gallery_UpdateSelect_method, Gallery_UpdatePrevPage_method, Gallery_UpdateNextPage_method, Gallery_UpdateView_method, Gallery_UpdateMovie_method, Gallery_UpdateClose_method;
@@ -17,17 +17,17 @@ extern P2 g_LayoutTextScale;
 bool Gallery_IsState(void *, const PMF &);
 void Layout_SetPartAlphaNamed(Layout *, const char *, unsigned int);
 void Layout_Draw(Layout *);
-bool Gallery_IsEntryUnlocked(S *, int, int);
-bool func_0887A35C(S *, int, int);
+bool Gallery_IsEntryUnlocked(GalleryScreen *, int, int);
+bool func_0887A35C(GalleryScreen *, int, int);
 const char *Chunk_Find(void *, int);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
 void Layout_DrawTextNamed(Layout *, const char *, const P2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned char);
 void Surface_Draw(void *);
 }
-extern "C" void Gallery_Draw(S *s)
+extern "C" void Gallery_Draw(GalleryScreen *s)
 {
     Info info(g_Gallery->info);
-    if (Gallery_IsState(s->state, Gallery_UpdateOpen_method) || Gallery_IsState(s->state, Gallery_UpdateSelect_method) || Gallery_IsState(s->state, Gallery_UpdatePrevPage_method) || Gallery_IsState(s->state, Gallery_UpdateNextPage_method) || Gallery_IsState(s->state, Gallery_UpdateView_method) || Gallery_IsState(s->state, Gallery_UpdateMovie_method) || Gallery_IsState(s->state, Gallery_UpdateClose_method)) {
+    if (Gallery_IsState(((char *)&s->state), Gallery_UpdateOpen_method) || Gallery_IsState(((char *)&s->state), Gallery_UpdateSelect_method) || Gallery_IsState(((char *)&s->state), Gallery_UpdatePrevPage_method) || Gallery_IsState(((char *)&s->state), Gallery_UpdateNextPage_method) || Gallery_IsState(((char *)&s->state), Gallery_UpdateView_method) || Gallery_IsState(((char *)&s->state), Gallery_UpdateMovie_method) || Gallery_IsState(((char *)&s->state), Gallery_UpdateClose_method)) {
         int id;
         if (info.h) {
             id = info.Index();
@@ -52,11 +52,11 @@ extern "C" void Gallery_Draw(S *s)
         id = 100;
         if (Gallery_IsEntryUnlocked(s, e, idx)) id = info.e * 6 + info.a * 2 + info.b;
         else if (func_0887A35C(s, e, idx)) id = 0x65;
-        const char *text = Chunk_Find(s->chunk, id);
+        const char *text = Chunk_Find(((char *)&s->text), id);
         if (text) {
             Layout_ShowPartNamed(&s->layout, g_GalleryHelp00Part, true);
             Layout_DrawTextNamed(&s->layout, g_GalleryHelp01Part, &g_LayoutTextScale, text, &P2(0.0f, g_LayoutTextOffsetY + 1.0f), 0, 3, 0xFFFFFFFF, 0);
         } else Layout_ShowPartNamed(&s->layout, g_GalleryHelp00Part, false);
-        if (Gallery_IsState(s->state, Gallery_UpdateView_method)) Surface_Draw(s->fB0);
+        if (Gallery_IsState(((char *)&s->state), Gallery_UpdateView_method)) Surface_Draw(((char *)&s->image));
     }
 }

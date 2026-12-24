@@ -1,49 +1,38 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+#include "game/panel_surface.h"
+#include "game/sg_dir.h"
 Layout *Layout_Init(Layout *);
 
-typedef struct Icon {
-    char fields[0x50];
-} Icon;
 
-typedef struct {
-    char pad[0x44];
-    const void *type;
-    char pad48[8];
-    Layout layout;
-    Icon icons[4];
-    char sequence[0x18];
-    char buffer[0xC];
-    int selection;
-    int pad218;
-    unsigned char active;
-} Menu;
+
+
 
 extern const char SgDir_vtable[1], SgDir_LoadAssets_method[1];
 extern void *g_TaskList;
-extern void Surface_Ctor(Icon *);
-extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
+extern void Surface_Ctor(Surface *);
+extern void __vec_new(Surface *, int, unsigned int, void (*)(Surface *));
 extern void SgDirState_Ctor(void *);
 extern void FileBuf_Ctor(void *);
 extern void Task_SetPriority(void *, int);
 extern void SgDir_SetState(void *, const char *, int);
 
-Menu *SgDir_Ctor(Menu *menu, int selection)
+SgDir *SgDir_Ctor(SgDir *menu, int selection)
 {
     List_Init(menu, 0);
-    menu->type = SgDir_vtable;
+    menu->vtable = SgDir_vtable;
     Layout_Init(&menu->layout);
-    __vec_new(menu->icons, 4, sizeof(Icon), Surface_Ctor);
-    void *sequence = menu->sequence;
+    __vec_new(menu->icons, 4, sizeof(Surface), Surface_Ctor);
+    void *sequence = ((char *)&menu->state);
     SgDirState_Ctor(sequence);
-    FileBuf_Ctor(menu->buffer);
+    FileBuf_Ctor(((char *)&menu->text));
 
-    menu->selection = selection;
-    menu->active = 0;
-    if (menu->selection < 0) {
-        menu->selection = 0;
-    } else if (menu->selection >= 3) {
-        menu->selection = 2;
+    menu->kind = selection;
+    menu->f21C = 0;
+    if (menu->kind < 0) {
+        menu->kind = 0;
+    } else if (menu->kind >= 3) {
+        menu->kind = 2;
     }
 
     List_PushBack(g_TaskList, menu);

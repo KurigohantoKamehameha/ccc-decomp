@@ -1,3 +1,3 @@
-struct S1;
-struct S1 { int f0; int f4; int f8; };
-extern "C" S1* FileBuf_Ctor(S1* p0){ p0->f0 = 0; p0->f4 = 0; p0->f8 = 0; return p0; }
+#include "game/file_ref.h"
+
+extern "C" FileRef* FileBuf_Ctor(FileRef* p0){ p0->data = 0; p0->size = 0; p0->flags = 0; return p0; }

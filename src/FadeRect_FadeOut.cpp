@@ -1,2 +1,3 @@
-struct S { char pad[0x20]; int v; };
-extern "C" void FadeRect_FadeOut(S* s){ s->v = 2; }
+#include "game/fade_rect.h"
+
+extern "C" void FadeRect_FadeOut(FadeRect* s){ s->flags = 2; }

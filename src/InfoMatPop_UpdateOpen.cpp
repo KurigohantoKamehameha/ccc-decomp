@@ -1,6 +1,6 @@
 #include "game/layout.h"
-
-struct Surface { char p[0x28]; int f28, f2C, f30, f34, f38; char q[0x14]; };
+#include "game/panel_surface.h"
+#include "game/surface_setup.h"
 struct State { char p[0x10]; int f10; char q[4]; };
 struct PartRef { const char *name; int id; };
 struct Assets { int a, b; };
@@ -22,7 +22,6 @@ void Layout_ShowPartImageNamed(Layout *, const char *, bool);
 void Layout_ShowPartImage(Layout *, int, bool);
 void Layout_PlayMotion(Layout *, int, int, int);
 int InfoMatrix_GetFirstLevel(void);
-void Surface_SetResource(void *, int);
 void FileRef_Set(void *, int, int);
 void GameState_Set(int);
 int Layout_GetFrame(Layout *);
@@ -35,7 +34,7 @@ void InfoMatPop_Unload(void);
 void Pak_Release(const char *);
 void InfoMatPop_Close(void);
 }
-inline void Init(Surface *f, int pri) { f->f28 = pri; f->f38 = 1; Surface_SetResource(f, -1); }
+inline void Init(Surface *f, int pri) { f->priority = pri; f->enabled = 1; Surface_SetResource(f, -1); }
 inline int Cap(int n) { if (n >= 5) n = 4; return n; }
 extern "C" void InfoMatPop_UpdateOpen(S *s)
 {

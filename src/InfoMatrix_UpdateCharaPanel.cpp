@@ -1,54 +1,54 @@
 #include "game/layout.h"
-
+#include "game/info_matrix.h"
 extern "C" {
 void Layout_ClearFlags(Layout *, int);
 void Layout_PlayMotion(Layout *, int, int, int);
 void Layout_ShowPartNamed(Layout *, const char *, int);
 }
 extern "C" {
-struct S { char p[0x50]; Layout lay; char padB0[0x1174]; int group; char q[0xE4]; int state; };
+
 extern int g_LayoutHidden;
 extern const char *g_InfoMatrixPanelParts[2], *g_InfoMatrixPanelLevelParts[4];
-int InfoMatrix_GetCharaName(S *, int);
+int InfoMatrix_GetCharaName(InfoMatrix *, int);
 int Layout_IsMotionStopAt(Layout *, int);
 void InfoMatPop_IndexToId(int);
-int InfoMatrix_IsCharaKnown(S *, int);
-void InfoMatrix_UpdateLevel(S *);
-void InfoMatrix_GetCharaTexture(S *, int, int *);
-void InfoMatrixEx_SetCharacterImage(S *, int);
-void InfoMatrix_UpdateCharaPanel(S *s)
+int InfoMatrix_IsCharaKnown(InfoMatrix *, int);
+void InfoMatrix_UpdateLevel(InfoMatrix *);
+void InfoMatrix_GetCharaTexture(InfoMatrix *, int, int *);
+void InfoMatrixEx_SetCharacterImage(InfoMatrix *, int);
+void InfoMatrix_UpdateCharaPanel(InfoMatrix *s)
 {
-    int *cur = &s->group;
-    if (s->state == 1) {
-        Layout_ClearFlags(&s->lay, g_LayoutHidden);
-        Layout_PlayMotion(&s->lay, 2, 0, 0);
-        s->state = 2;
+    int *cur = &s->params.f0;
+    if (s->f130C == 1) {
+        Layout_ClearFlags(&s->layout, g_LayoutHidden);
+        Layout_PlayMotion(&s->layout, 2, 0, 0);
+        s->f130C = 2;
         bool on = InfoMatrix_GetCharaName(s, *cur) != 0;
         for (unsigned int i = 0; i < 2; i++)
-            Layout_ShowPartNamed(&s->lay, g_InfoMatrixPanelParts[i], on);
+            Layout_ShowPartNamed(&s->layout, g_InfoMatrixPanelParts[i], on);
     }
-    if (Layout_IsMotionStopAt(&s->lay, 2) && s->state == 2) {
-        s->state = 3;
-    } else if (s->state == 3) {
+    if (Layout_IsMotionStopAt(&s->layout, 2) && s->f130C == 2) {
+        s->f130C = 3;
+    } else if (s->f130C == 3) {
         InfoMatPop_IndexToId(*cur);
         if (InfoMatrix_IsCharaKnown(s, *cur))
-            s->state = 4;
-    } else if (s->state == 4) {
+            s->f130C = 4;
+    } else if (s->f130C == 4) {
         InfoMatrix_UpdateLevel(s);
-        s->state = 5;
-        Layout_PlayMotion(&s->lay, 1, 1, 0);
-        Layout_ClearFlags(&s->lay, g_LayoutHidden);
+        s->f130C = 5;
+        Layout_PlayMotion(&s->layout, 1, 1, 0);
+        Layout_ClearFlags(&s->layout, g_LayoutHidden);
         bool on = InfoMatrix_GetCharaName(s, *cur) != 0;
         for (unsigned int i = 0; i < 4; i++)
-            Layout_ShowPartNamed(&s->lay, g_InfoMatrixPanelLevelParts[i], on);
+            Layout_ShowPartNamed(&s->layout, g_InfoMatrixPanelLevelParts[i], on);
         int id = *cur;
         int image = -1;
         InfoMatrix_GetCharaTexture(s, id, &image);
         if (!InfoMatrix_IsCharaKnown(s, id))
             image = -1;
         InfoMatrixEx_SetCharacterImage(s, image);
-    } else if (Layout_IsMotionStopAt(&s->lay, 1) && s->state == 5) {
-        s->state = 0;
+    } else if (Layout_IsMotionStopAt(&s->layout, 1) && s->f130C == 5) {
+        s->f130C = 0;
     }
 }
 }

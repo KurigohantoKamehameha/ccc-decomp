@@ -2812,6 +2812,7 @@ src/Gauge_Draw.cpp	08878EB0	SNC 1.2.7503.0	-O3 CPP
 src/Gauge_Dtor.cpp	08878D38	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gauge_Release.cpp	08878E34	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gauge_SetColor.cpp	08878E70	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Gauge_SetImage.cpp	08878E3C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gauge_SetPos.cpp	08878E44	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gauge_SetRate.cpp	08878E78	SNC 1.2.7503.0	-O2 CPP
 src/Gauge_Setup.cpp	08878D84	SNC 1.2.7503.0	-O2 CPP
@@ -4423,10 +4424,10 @@ src/PopupDialog_Draw.cpp	08874714	SNC 1.2.7503.0	-O2 CPP
 src/PopupDialog_Dtor.cpp	08873DCC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/PopupDialog_IsOpen.cpp	088740EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/PopupDialog_PositionIcons.cpp	08874124	SNC 1.2.7503.0	-O2 CPP
-src/PopupDialog_SetHideFrame.cpp	088740D8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/PopupDialog_SetHideDim.cpp	088740D8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/PopupDialog_SetLayer.cpp	088740C8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/PopupDialog_SetMode.c	0887402C	SNC 1.2.7503.0	-O2
 src/PopupDialog_SetNoPause.cpp	08874024	SNC 1.2.7503.0	-O2 -Xc=cp
-src/PopupDialog_SetSelection.cpp	088740C8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/PopupDialog_SetState.cpp	088740E4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/PopupDialog_SetText.c	08873E34	SNC 1.2.7503.0	-O2
 src/PopupDialog_Update.cpp	08874300	SNC 1.2.7503.0	-O3 CPP
@@ -4774,6 +4775,7 @@ src/ScrollBar_Release.cpp	0889CBF8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScrollBar_SaveState.cpp	0889CF3C	SNC 1.2.7503.0	-O2 CPP
 src/ScrollBar_ScrollDown.cpp	0889CCF4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScrollBar_ScrollUp.cpp	0889CCBC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/ScrollBar_SetAdditive.cpp	0889CF2C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScrollBar_SetAlpha.c	0889CD60	SNC 1.2.7503.0	-O2
 src/ScrollBar_SetAlphaFromColor.c	0889CD98	SNC 1.2.7503.0	-O2
 src/ScrollBar_SetBarColor.cpp	0889CD58	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -5236,9 +5238,9 @@ src/Surface_Ctor.cpp	088B9400	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Surface_CtorWithImage.c	088B947C	SNC 1.2.7503.0	-O2
 src/Surface_Draw.cpp	088B9680	SNC 1.2.7503.0	-O2 CPP
 src/Surface_Dtor.cpp	088B94F8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Surface_FlipLayer.cpp	088B95F0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Surface_NegateLayer.cpp	088B9600	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Surface_RestoreLayer.cpp	088B9640	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Surface_FlipPriority.cpp	088B95F0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Surface_NegatePriority.cpp	088B9600	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Surface_RestorePriority.cpp	088B9640	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Surface_SetResource.c	088B952C	SNC 1.2.7503.0	-O2
 src/SvtSelectState_Ctor.cpp	089A3754	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SvtSelectState_Dtor.cpp	089A3794	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6099,7 +6101,6 @@ src/func_088501A4.c	088501A4	SNC 1.2.7503.0	-O2
 src/func_0885605C.cpp	0885605C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08861A78.cpp	08861A78	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08877300.cpp	08877300	SNC 1.2.7503.0	-O0 -Xc=cp
-src/func_08878E3C.cpp	08878E3C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0887A35C.c	0887A35C	SNC 1.2.7503.0	-O2
 src/func_0887B7F0.cpp	0887B7F0	SNC 1.2.7503.0	-O0 -Xc=cp
 src/func_0887BCB0.cpp	0887BCB0	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6110,7 +6111,6 @@ src/func_0888B300.cpp	0888B300	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0888CF8C.cpp	0888CF8C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0888D288.cpp	0888D288	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0888EBA0.cpp	0888EBA0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0889CF2C.cpp	0889CF2C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088A46A4.cpp	088A46A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B97E8.cpp	088B97E8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088BD8C0.cpp	088BD8C0	SNC 1.2.7503.0	-O2 -Xc=cp

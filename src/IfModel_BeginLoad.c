@@ -1,19 +1,14 @@
 #include "game/funcs.h"
-typedef struct MenuPack {
-    char pad0[0x4C];
-    int index;
-    int state;
-} MenuPack;
-
+#include "game/if_model.h"
 extern const char *g_IfModelNames[1];
 extern const char s_pack_s[1];
 void LoadScreen_SetMode(int);
 int sprintf(char *, const char *, ...);
 
-void IfModel_BeginLoad(MenuPack *menu, int index)
+void IfModel_BeginLoad(IfModel *menu, int index)
 {
     char path[256];
-    menu->state = 0; menu->index = index;
+    menu->f50 = 0; menu->f4C = index;
     LoadScreen_SetMode(0);
     sprintf(path, s_pack_s, g_IfModelNames[index]);
     Pak_Request(path, 0, -1, 0, 0);

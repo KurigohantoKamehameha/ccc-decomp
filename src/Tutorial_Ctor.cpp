@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/tutorial.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -16,14 +17,14 @@ extern void *g_Tutorial;
 extern s32 g_TaskList;
 extern M2C_UNK Tutorial_vtable;
 
-void *Tutorial_Ctor(void *arg0, s32 arg1) {
+void *Tutorial_Ctor(Tutorial *arg0, s32 arg1) {
     List_Init(arg0, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &Tutorial_vtable;
-    M2C_FIELD(arg0, s32 *, 0x48) = -1;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
+    arg0->vtable = &Tutorial_vtable;
+    arg0->f48 = -1;
+    arg0->f50 = 0;
+    arg0->f54 = 0;
+    arg0->f58 = 0;
+    arg0->f68 = 0;
     g_Tutorial = arg0;
     List_PushBack(g_TaskList, (int)(arg0));
     Task_SetPriority(arg0, 0);

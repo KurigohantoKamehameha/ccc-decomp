@@ -1530,8 +1530,8 @@
 08873E34	PopupDialog_SetText	?
 08874024	PopupDialog_SetNoPause	?
 0887402C	PopupDialog_SetMode	?
-088740C8	PopupDialog_SetSelection	?
-088740D8	PopupDialog_SetHideFrame	?
+088740C8	PopupDialog_SetLayer	?
+088740D8	PopupDialog_SetHideDim	?
 088740E4	PopupDialog_SetState	?
 088740EC	PopupDialog_IsOpen	?
 088740F8	PopupDialog_Close	?
@@ -1592,7 +1592,7 @@
 08878D38	Gauge_Dtor	?
 08878D84	Gauge_Setup	?
 08878E34	Gauge_Release	?
-08878E3C	func_08878E3C	?
+08878E3C	Gauge_SetImage	?
 08878E44	Gauge_SetPos	?
 08878E70	Gauge_SetColor	?
 08878E78	Gauge_SetRate	?
@@ -2120,7 +2120,7 @@
 0889CE80	ScrollBar_GetLayer	?
 0889CE88	ScrollBar_GetPriority	?
 0889CE90	ScrollBarState_Assign	?
-0889CF2C	func_0889CF2C	?
+0889CF2C	ScrollBar_SetAdditive	?
 0889CF3C	ScrollBar_SaveState	?
 0889CFE4	ScrollBar_SwapState	?
 0889D1A4	ScrollBar_DrawRect	?
@@ -2496,9 +2496,9 @@
 088B947C	Surface_CtorWithImage	?
 088B94F8	Surface_Dtor	?
 088B952C	Surface_SetResource	?
-088B95F0	Surface_FlipLayer	?
-088B9600	Surface_NegateLayer	?
-088B9640	Surface_RestoreLayer	?
+088B95F0	Surface_FlipPriority	?
+088B9600	Surface_NegatePriority	?
+088B9640	Surface_RestorePriority	?
 088B9680	Surface_Draw	?
 088B97E8	func_088B97E8	?
 088B97FC	GameFlagGuard_Ctor	?

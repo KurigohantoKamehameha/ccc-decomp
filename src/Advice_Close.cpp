@@ -1,3 +1,4 @@
-struct S { char pad[0x34]; unsigned char v; };
-extern "C" S* g_Advice;
-extern "C" void Advice_Close(void){ if (g_Advice) { g_Advice->v = 1; g_Advice = 0; } }
+#include "game/advice.h"
+
+extern "C" Advice* g_Advice;
+extern "C" void Advice_Close(void){ if (g_Advice) { g_Advice->done = 1; g_Advice = 0; } }

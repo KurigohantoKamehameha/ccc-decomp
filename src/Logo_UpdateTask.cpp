@@ -1,6 +1,6 @@
 extern "C" {
 
-#include "game/panel_surface.h"
+#include "game/surface_setup.h"
 
 struct Timing {
     int wait;

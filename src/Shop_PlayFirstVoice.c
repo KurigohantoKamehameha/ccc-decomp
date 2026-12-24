@@ -1,17 +1,12 @@
 #include "game/funcs.h"
 #include "game/save.h"
-
-typedef struct {
-    char pad00[0xDC4];
-    int selection;
-} VoiceMenu;
-
+#include "game/shop.h"
 extern void *g_Sound;
 
-void Shop_PlayFirstVoice(VoiceMenu *menu)
+void Shop_PlayFirstVoice(Shop *menu)
 {
     int voice = -1;
-    switch (menu->selection) {
+    switch (menu->fDC4) {
     case 1:
         if (!Flag_Get(105)) {
             Flag_Set(105, 1);

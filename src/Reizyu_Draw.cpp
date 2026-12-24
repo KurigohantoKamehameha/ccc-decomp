@@ -1,4 +1,4 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct S { char pad[0x50]; char v[4]; };
-extern "C" void Reizyu_Draw(S* s){ Layout_Draw(s->v); }
+#include "game/reizyu.h"
+extern "C" void Reizyu_Draw(Reizyu* s){ Layout_Draw(((char *)&s->layout)); }

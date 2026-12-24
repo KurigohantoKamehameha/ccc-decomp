@@ -1,31 +1,25 @@
-typedef struct {
-    char pad00[0x48];
-    int phase;
-    char pad4C[4];
-    int alpha;
-    int frame;
-} Fade;
+#include "game/bpt.h"
 
-extern void Task_SetEnabled(Fade *, int);
+extern void Task_SetEnabled(Bpt *, int);
 
-void Bpt_Update(Fade *fade)
+void Bpt_Update(Bpt *fade)
 {
-    switch (fade->phase) {
+    switch (fade->f48) {
     case 0: {
-        int frame = ++fade->frame;
+        int frame = ++fade->f54;
         int opacity = frame * 255 / 6;
-        fade->alpha = opacity;
+        fade->f50 = opacity;
         if (frame >= 6) {
-            fade->phase = 1;
+            fade->f48 = 1;
         }
         break;
     }
     case 1:
         break;
     case 2: {
-        int frame = --fade->frame;
+        int frame = --fade->f54;
         int opacity = frame * 255 / 6;
-        fade->alpha = opacity;
+        fade->f50 = opacity;
         if (frame <= 0) {
             Task_SetEnabled(fade, 0);
         }

@@ -15,7 +15,7 @@ int SaveMenu_HasTwoEntries(S *);
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_SetLayer(Layout *, int);
 int Layout_GetLayer(Layout *);
-void PopupDialog_SetSelection(void *, int);
+void PopupDialog_SetLayer(void *, int);
 int Se_Play(int);
 void FadeRect_FadeIn(void *);
 void FadeRect_SetDuration(void *, int);
@@ -49,7 +49,7 @@ void SaveMenu_UpdateOpen(S *s)
         if (s->f2A0 == 2 || s->f2A0 == 3 || s->f2A0 == 4)
             Layout_SetLayer(&s->lay, 1);
         if (s->f2A0 == 4) {
-            PopupDialog_SetSelection(s->f170, Layout_GetLayer(&s->lay));
+            PopupDialog_SetLayer(s->f170, Layout_GetLayer(&s->lay));
             Se_Play(0);
             FadeRect_FadeIn(s->f110);
             FadeRect_SetDuration(s->f110, Layout_GetLayer(&s->lay));

@@ -18,22 +18,22 @@ extern "C" int Gfx_DrawTiledImage(void *, int, int, int, int, int, float, float)
 
 extern "C" void Surface_Draw(Surface *s)
 {
-    if (HasFlag(s->f34, 16)) return;
+    if (HasFlag(s->flags, 16)) return;
     struct {
         char pad00[8];
         Vertex vertices[4];
     } quad;
     int mode = 0;
-    if (HasFlag(s->f34, 32)) mode = 256;
+    if (HasFlag(s->flags, 32)) mode = 256;
     int flip = 0;
-    if (HasFlag(s->f34, 4)) flip |= 1;
-    if (HasFlag(s->f34, 8)) flip |= 2;
-    float x = s->f0;
-    float y = s->f4;
+    if (HasFlag(s->flags, 4)) flip |= 1;
+    if (HasFlag(s->flags, 8)) flip |= 2;
+    float x = s->x;
+    float y = s->y;
     int width = 0, height = 0;
     if (s->enabled == 1) {
-        width = s->f3C;
-        height = s->f40;
+        width = s->width;
+        height = s->height;
     }
     quad.vertices[0].x = x;
     quad.vertices[0].y = y;
@@ -55,8 +55,8 @@ extern "C" void Surface_Draw(Surface *s)
     quad.vertices[2].v = height;
     quad.vertices[3].u = width;
     quad.vertices[3].v = height;
-    if (HasFlag(s->f34, 2))
-        Gfx_DrawPoly(quad.vertices, mode, flip, s->f2C, s->pad24, s->layer, 0, 0);
-    else if (s->f34 & 1)
-        Gfx_DrawTiledImage(quad.vertices, mode, flip, s->f2C, s->pad24, s->layer, 0, 0);
+    if (HasFlag(s->flags, 2))
+        Gfx_DrawPoly(quad.vertices, mode, flip, s->image, s->layer, s->priority, 0, 0);
+    else if (s->flags & 1)
+        Gfx_DrawTiledImage(quad.vertices, mode, flip, s->image, s->layer, s->priority, 0, 0);
 }

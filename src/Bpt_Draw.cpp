@@ -1,8 +1,8 @@
 #include "game/actor.h"
-
+#include "game/bpt.h"
 struct Image { int f0, f4, f8, fC, f10; };
 
-struct S { char p[0x4C]; int f4C; int f50; int f54, f58; const char *f5C; };
+
 struct GameState { int f0, f4; };
 struct Save { int f0, f4, f8; };
 extern "C" {
@@ -14,11 +14,11 @@ Image *TexBank_GetImage(int);
 void Gfx_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int);
 void Text_Draw(float, float, int, int, const char *, int, unsigned int, float, float, int, unsigned int, int, int, int, int);
 }
-inline void Draw(S *s, int tex, float x, float y) { Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, (s->f50 << 24) | 0xFFFFFF, 0, 0, tex, 0, 0); }
-extern "C" void Bpt_Draw(S *s)
+inline void Draw(Bpt *s, int tex, float x, float y) { Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, (s->f50 << 24) | 0xFFFFFF, 0, 0, tex, 0, 0); }
+extern "C" void Bpt_Draw(Bpt *s)
 {
     int tex = -1; Image *im = 0;
-    if (!s->f5C || Event_IsActive()) return;
+    if (!((const char *)s->f5C) || Event_IsActive()) return;
     if (!(g_GameState.f4 & 0x10) || g_GameState.f0 != 0) return;
     Actor *a = Actor_FindById(g_Save.f8);
     if (a && a->action == 0x18) return;
@@ -36,7 +36,7 @@ extern "C" void Bpt_Draw(S *s)
     for (int i = 0; i < s->f4C; i++) { Draw(s, 0x1210001, x + (float)off, y); off += im->f4; }
     Image *r = TexBank_GetImage(0x1210002);
     Draw(s, 0x1210002, (float)(off - w + r->fC + 240), (float)(r->f10 + 192));
-    Text_Draw(x + 20.0f, y + 5.0f, -1, -1, s->f5C, 0, (s->f50 << 24) | 0xD9FDFF, 1.0f, 1.0f, 0, 0x200000, 0, 0, 0, 0);
+    Text_Draw(x + 20.0f, y + 5.0f, -1, -1, ((const char *)s->f5C), 0, (s->f50 << 24) | 0xD9FDFF, 1.0f, 1.0f, 0, 0x200000, 0, 0, 0, 0);
     switch (s->f58) {
     case 0: tex = 0x1210003; break;
     case 1: tex = 0x1210004; break;

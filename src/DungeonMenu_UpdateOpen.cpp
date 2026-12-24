@@ -6,7 +6,7 @@ struct S { char p[0x48]; Mob *mob; char q[0x68]; int fB4, fB8, fBC, fC0, fC4, fC
 
 extern DungeonMenu *g_DungeonMenu; extern void *g_Sound;
 int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); int Player_GetSkillCount(void); int Item_CountOwnedInCategory(int);
-void ScrollBar_Setup(void *, int, int, float, float, float); void ScrollBar_SetLayer(void *, int); void ScrollBar_SetPriority(void *, int); void func_0889CF2C(void *); void Shop_UpdateTabAndHelpIcons(S *); void DungeonMenu_ScrollList(S *, int);
+void ScrollBar_Setup(void *, int, int, float, float, float); void ScrollBar_SetLayer(void *, int); void ScrollBar_SetPriority(void *, int); void ScrollBar_SetAdditive(void *); void Shop_UpdateTabAndHelpIcons(S *); void DungeonMenu_ScrollList(S *, int);
 void DungeonMenu_UpdateItemList(S *); void DungeonMenu_UpdateSkillList(S *); void DungeonMenu_Close(S *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline void Play_(int id, bool c) { Sound_PlaySeIndex(g_Sound, id, c, 0, 0x7F, 0x40); }
@@ -35,7 +35,7 @@ void DungeonMenu_UpdateOpen(S *s)
         ScrollBar_Setup(s->f100, 0xFF92C928, 0xFF293E00, w, h, n);
         ScrollBar_SetLayer(s->f100, 1);
         ScrollBar_SetPriority(s->f100, 5);
-        func_0889CF2C(s->f100);
+        ScrollBar_SetAdditive(s->f100);
         Shop_UpdateTabAndHelpIcons(s);
         DungeonMenu_ScrollList(s, 0);
         s->fB8 = 10;

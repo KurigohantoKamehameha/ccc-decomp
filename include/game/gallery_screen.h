@@ -1,0 +1,45 @@
+#ifndef GAME_GALLERY_SCREEN_H
+#define GAME_GALLERY_SCREEN_H
+
+#include "game/layout.h"
+#include "game/state_prop.h"
+#include "game/panel_surface.h"
+#include "game/file_ref.h"
+
+typedef struct GalleryScreenParams {
+    int f0;
+    int f4;
+    int image;
+    int motion;
+    int option;
+    int index;
+    int voice;
+    unsigned char active;
+    unsigned char variant;
+#ifdef __cplusplus
+    GalleryScreenParams() {}
+    GalleryScreenParams(const GalleryScreenParams &o) { f0 = o.f0; f4 = o.f4; image = o.image; motion = o.motion; option = o.option; index = o.index; voice = o.voice; active = o.active; variant = o.variant; }
+#endif
+} GalleryScreenParams;
+
+typedef struct GalleryScreen {
+    char pad0[0x34];
+    unsigned char done;
+    char pad35[0xF];
+    void *vtable;
+    char pad48[0x8];
+    Layout layout;
+    Surface image;
+    StateProp state;
+    GalleryScreenParams params;
+    char pad134[0xC];
+    Layout indicator;
+    int f1A0;
+    char textures[0x20];
+    FileRef text;
+    int voiceId;
+    int delay;
+    char pad1D8[0x8];
+} GalleryScreen;
+
+#endif

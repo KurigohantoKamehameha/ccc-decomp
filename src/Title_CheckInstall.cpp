@@ -1,7 +1,8 @@
 extern "C" {
 #include "game/pad.h"
+#include "game/title_screen.h"
 struct Mob { int flags; void *f4; };
-struct S { char p[0x48]; int f48, f4C, f50; char q[0xC]; Mob *f60; };
+
 struct Dlg { char p[0x48]; void *f48; };
 struct Buf { int a[4]; };
 extern Dlg *g_SystemDialog; extern void *g_Sound; extern int g_TitleGameId, g_TitleUserIdKey, g_TitleGameName, D_08A2970C, D_08A29710; extern char s_GAME_DNS[1];
@@ -10,23 +11,23 @@ int InstallTask_Create(int, int, int, int, int, int, int, unsigned short); void 
 void Sound_StopVoiceById(void *, int, int); void SaveDialogTask_Request(void *, int); int SystemDialog_IsBusy(Dlg *); void InstallTask_Destroy(void); int Install_SetMessage(int, unsigned char); int Dialog_GetError(void);
 void Sound_PlayVoice(void *, int, int, int, int, int);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
-void Title_CheckInstall(S *s)
+void Title_CheckInstall(Title *s)
 {
-S * self = s;
+Title * self = s;
 switch (self->f50)
 {
 case 0:
-Mob_Play(self->f60, -1, 12, 0);
+Mob_Play(((Mob *)self->f60), -1, 12, 0);
 self->f50 = 1;
 break;
 case 1:
-if (self->f60->flags & 2)
+if (((Mob *)self->f60)->flags & 2)
 self->f50 = 10;
 break;
 case 10:
 if (Hit(10))
 {
-Mob_Play(self->f60, -1, 13, 0);
+Mob_Play(((Mob *)self->f60), -1, 13, 0);
 self->f50 = 50;
 Se_Play(5);
 }
@@ -88,7 +89,7 @@ if (!Dialog_GetError()) self->f50 = 40;
 break;
 case 40:
 {
-Mob_Play(self->f60, -1, 13, 0);
+Mob_Play(((Mob *)self->f60), -1, 13, 0);
 int z = 0;
 Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
 self->f50 = 50;
@@ -99,7 +100,7 @@ if (!SystemDialog_IsBusy(g_SystemDialog))
 self->f50 = 10;
 break;
 case 50:
-if (self->f60->flags & 2)
+if (((Mob *)self->f60)->flags & 2)
 {
 self->f48 = 0;
 self->f50 = 20;

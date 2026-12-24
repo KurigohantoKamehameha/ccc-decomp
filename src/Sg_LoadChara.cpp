@@ -1,14 +1,14 @@
 #include "game/vec.h"
 #include "game/layout.h"
-
+#include "game/sg.h"
 extern "C" {
 typedef bool T;
-struct Info { int a, b, c, d, e; unsigned char f, g, h, i; Info(const Info &o) { a = o.a; b = o.b; c = o.c; d = o.d; e = o.e; f = o.f; g = o.g; h = o.h; i = o.i; } };
+
 struct Files { char p[0x10]; void *f10; int f14; void *text[5]; int size[5]; };
-struct S { char p[0x170]; char l170[0x60]; char l1D0[0x60]; char seq[0x14]; Info info; char q[0x5C4]; char f820[0x580]; char fDA0[0x800]; char f15A0[0x800]; char f1DA0[0x800]; char f25A0[0x800]; char f2DA0[0x940]; int f36E0; };
+
 extern Files g_SgFiles; extern int g_LayoutHidden;
-const char *SgChara_MakeDatPath(S *, int); const char *SgChara_MakeMobPath(S *, int); const char *SgChara_MakeTxbPath(S *, int); const char *SgChara_MakeBinPath(S *, int); const char *SgChara_MakeText1Path(S *, int); const char *SgChara_MakeText2Path(S *, int); const char *SgChara_MakeText3Path(S *, int); const char *SgChara_MakeText4Path(S *, int); const char *SgChara_MakeTextExPath(S *, int);
-void File_Free(void *); void *File_Load(const char *, int, int *, int, int, int); int LayoutRes_Load(const char *, int, int); int ResTable_Add(const char *, int); int TexBank_Load(const char *, int, int); int LayoutRes_CenterScripts(int); void Sg_SetParam(void *, Info *);
+const char *SgChara_MakeDatPath(Sg *, int); const char *SgChara_MakeMobPath(Sg *, int); const char *SgChara_MakeTxbPath(Sg *, int); const char *SgChara_MakeBinPath(Sg *, int); const char *SgChara_MakeText1Path(Sg *, int); const char *SgChara_MakeText2Path(Sg *, int); const char *SgChara_MakeText3Path(Sg *, int); const char *SgChara_MakeText4Path(Sg *, int); const char *SgChara_MakeTextExPath(Sg *, int);
+void File_Free(void *); void *File_Load(const char *, int, int *, int, int, int); int LayoutRes_Load(const char *, int, int); int ResTable_Add(const char *, int); int TexBank_Load(const char *, int, int); int LayoutRes_CenterScripts(int); void Sg_SetParam(void *, SgParams *);
 void Layout_Setup(void *, int, int, int, T, T); void Layout_PlayMotion(void *, int, T, T); void Layout_SetAllPartOffsets(void *, Vec2A *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void Layout_TryPlayMotion(void *, int, T, T); void SgLines_Clear(void *); void *memcpy(void *, const void *, unsigned int);
 }
 inline void Clear(Files *d)
@@ -24,7 +24,7 @@ inline void Clear(Files *d)
         d->f14 = 0;
     }
 }
-extern "C" bool Sg_LoadChara(S *s, int id)
+extern "C" bool Sg_LoadChara(Sg *s, int id)
 {
     const char *dat = SgChara_MakeDatPath(s, id);
     const char *mob = SgChara_MakeMobPath(s, id);
@@ -52,26 +52,26 @@ extern "C" bool Sg_LoadChara(S *s, int id)
     }
     if (LayoutRes_Load(dat, 0x42C, 1) && ResTable_Add(mob, 0x42C) && TexBank_Load(txb, 0x265, 0) && d->f10 && d->f14 == 0x580 && d->text[0] && d->size[0] == 0x800 && d->text[1] && d->size[1] == 0x800 && d->text[2] && d->size[2] == 0x800 && d->text[3] && d->size[3] == 0x800 && LayoutRes_CenterScripts(0x42C)) {
         Vec2A pos;
-        Info m(s->info);
-        m.b = 0;
-        Sg_SetParam(s->seq, &m);
-        Layout_Setup(s->l170, 0x42C, 0x42C, 0x265, 0, 1);
-        Layout_PlayMotion(s->l170, 0, 1, 0);
-        Layout *l = (Layout *)s->l1D0;
+        SgParams m(s->params);
+        m.f4 = 0;
+        Sg_SetParam(((char *)&s->state), &m);
+        Layout_Setup(((char *)&s->layout170), 0x42C, 0x42C, 0x265, 0, 1);
+        Layout_PlayMotion(((char *)&s->layout170), 0, 1, 0);
+        Layout *l = (Layout *)((char *)&s->layout1D0);
         Layout_Setup(l, 0x42D, 0x42D, 0x265, 0, 1);
         pos.x = -30.0f;
         pos.y = -11.0f;
         Layout_SetAllPartOffsets(l, &pos);
         Layout_SetFlags(l, g_LayoutHidden);
         Layout_TryPlayMotion(l, 6, 1, 0);
-        SgLines_Clear(s->f820);
-        memcpy(s->f820, d->f10, d->f14);
-        memcpy(s->fDA0, d->text[0], d->size[0]);
-        memcpy(s->f15A0, d->text[1], d->size[1]);
-        memcpy(s->f1DA0, d->text[2], d->size[2]);
-        memcpy(s->f25A0, d->text[3], d->size[3]);
+        SgLines_Clear(((char *)&s->lines));
+        memcpy(((char *)&s->lines), d->f10, d->f14);
+        memcpy(((char *)&s->texts), d->text[0], d->size[0]);
+        memcpy(((char *)&s->texts[1]), d->text[1], d->size[1]);
+        memcpy(((char *)&s->texts[2]), d->text[2], d->size[2]);
+        memcpy(((char *)&s->texts[3]), d->text[3], d->size[3]);
         if (d->text[4] && d->size[4])
-            memcpy(s->f2DA0, d->text[4], d->size[4]);
+            memcpy(((char *)&s->texts[4]), d->text[4], d->size[4]);
         s->f36E0 = 1;
         Layout_ClearFlags(l, g_LayoutHidden);
         return 1;

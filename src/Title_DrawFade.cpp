@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/title_screen.h"
 extern "C" {
 
 struct Vertex {
@@ -8,19 +9,13 @@ struct Vertex {
     float x, y, z;
 };
 
-struct Fade {
-    char pad00[0x98];
-    int frame;
-    int duration;
-    int startAlpha;
-    int endAlpha;
-};
+
 
 extern void *memset(void *, int, unsigned int);
 
-void Title_DrawFade(Fade *fade)
+void Title_DrawFade(Title *fade)
 {
-    if (fade->duration) {
+    if (fade->f9C) {
         Vertex vertices[4];
         memset(vertices, 0, sizeof(vertices));
         vertices[0].x = 0.0f;
@@ -31,10 +26,10 @@ void Title_DrawFade(Fade *fade)
         vertices[2].y = 272.0f;
         vertices[3].x = 480.0f;
         vertices[3].y = 272.0f;
-        int start = fade->startAlpha;
+        int start = fade->fA0;
         float baseline = (float)start;
-        float ratio = (float)(fade->endAlpha - start) / (float)fade->duration;
-        float elapsed = (float)fade->frame;
+        float ratio = (float)(fade->fA4 - start) / (float)fade->f9C;
+        float elapsed = (float)fade->f98;
         float delta = ratio;
         delta *= elapsed;
         float alpha = baseline + delta;

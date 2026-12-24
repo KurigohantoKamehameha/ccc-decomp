@@ -104,7 +104,7 @@ def main():
         texts = list(dict.fromkeys([rename(t, tname, names, False), rename(t, tname, names, True)]))
         jobs.append((p, matches.flagset(*rows[p][1:]), texts))
     print('%d sources; other headers that include it: %s' % (len(jobs), ' '.join(heads) or 'none'))
-    open(hpath, 'w').write(old[:a] + body + old[b:])
+    open(hpath, 'w').write(rename(old[:a], tname, names, False) + body + rename(old[b:], tname, names, False))
     adopt_vectors.start()
     with ProcessPoolExecutor(min(8, os.cpu_count() or 1), mp_context=mp.get_context('fork'), initializer=adopt_vectors.start) as ex:
         res = list(ex.map(work, jobs, chunksize=4))

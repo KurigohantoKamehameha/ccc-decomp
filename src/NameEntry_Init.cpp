@@ -9,7 +9,7 @@ struct S { char p[0x44]; void *vt; int f48[6]; char lay[0x60]; char fC0[0x130]; 
 extern char NameEntry_vtable[1]; extern void *g_TaskList; extern int g_PartPulse; extern const char s_select_base_add[1], NameEntry_UpdateOpen_method[1]; extern const Ent g_NameEntryTable[70]; extern const char *g_NameEntryBlankChar; extern const char g_NameEntryScrollBarPos[1];
 void List_Init(void *, int); void NameEntryRes_Ctor(void *); void Layout_Init(void *); void PopupDialog_Ctor(void *); void ScrollBar_Ctor(void *); void FileBuf_Ctor(void *); void CharTable_Ctor(void *); void NameEntryState_Ctor(void *); void NameEntry_LoadAssets(S *); void List_PushBack(void *, S *); void Task_SetPriority(S *, int);
 void Layout_Setup(void *, int, int, int, int, int); void Layout_SetPartFlagsNamed(void *, const char *, int); void Layout_SetPartPulseStepNamed(void *, const char *, int); void FileRef_Set(void *, int, int); void CharTable_Init(void *, int); char *Chunk_Find(void *, int); unsigned int strlen(const char *); int Table_NewRowOrFail(void *, int, int); void CharTable_Set(void *, char **, int, int); void *memcpy(void *, const void *, unsigned int);
-void ScrollBar_SetupEx(void *, float, float, int, float, int, int, int); void ScrollBar_SetPos(void *, const char *); void func_0889CF2C(void *); void NameEntry_SetState(void *, const char *, int);
+void ScrollBar_SetupEx(void *, float, float, int, float, int, int, int); void ScrollBar_SetPos(void *, const char *); void ScrollBar_SetAdditive(void *); void NameEntry_SetState(void *, const char *, int);
 }
 inline int Len(char ch) { int n = 1; unsigned char c = ch; if ((c > 0x80 && c < 0xA0) || (c >= 0xE0 && c < 0xFD)) n = 2; return n; }
 enum { ONE = 1 };
@@ -85,7 +85,7 @@ if (Table_NewRowOrFail(s->f28C, i, count) == 1) {
     NameEntry_SetParam(s->seq, &r);
     ScrollBar_SetupEx(s->f1F0, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
     ScrollBar_SetPos(s->f1F0, g_NameEntryScrollBarPos);
-    func_0889CF2C(s->f1F0);
+    ScrollBar_SetAdditive(s->f1F0);
     NameEntry_SetState(s->seq, NameEntry_UpdateOpen_method, 0);
     return s;
 }

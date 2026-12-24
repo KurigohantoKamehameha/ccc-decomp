@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+#include "game/item_menu.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -20,25 +21,25 @@ int ItemMenuRow_Ctor();
 int ItemMenuState_Ctor();
 int ItemMenu_SetState();
 
-int ItemMenu_Ctor(int param_1)
+int ItemMenu_Ctor(ItemMenu *param_1)
 
 {
   List_Init(param_1,0);
-  *(undefined **)(param_1 + 0x44) = &ItemMenu_vtable;
-  Layout_Init((Layout *)(param_1 + 0x50));
-  __vec_new(param_1 + 0xb0,6,0x140,ItemMenuRow_Ctor);
-  __vec_new(param_1 + 0x830,2,0xa0,ItemMenuIcon_Ctor);
-  Layout_Ctor((Layout *)(param_1 + 0x970));
-  ListCursor_Ctor(param_1 + 0x9d0);
-  ListCursor_Ctor(param_1 + 0x9dc);
-  ScrollBar_Ctor(param_1 + 0x9f0);
-  FileBuf_Ctor(param_1 + 0xa80);
-  ItemMenuState_Ctor(param_1 + 0xa8c);
-  *(undefined4 *)(param_1 + 0xabc) = 0;
-  *(undefined4 *)(param_1 + 0xac0) = 0;
-  *(undefined1 *)(param_1 + 0xac4) = 0;
+  param_1->vtable = &ItemMenu_vtable;
+  Layout_Init((Layout *)((char *)&param_1->layout));
+  __vec_new( (char *)param_1->rows,6,0x140,ItemMenuRow_Ctor);
+  __vec_new( (char *)param_1->icons,2,0xa0,ItemMenuIcon_Ctor);
+  Layout_Ctor((Layout *)((char *)&param_1->indicator));
+  ListCursor_Ctor((char *)&param_1->cursor);
+  ListCursor_Ctor((char *)&param_1->cursor2);
+  ScrollBar_Ctor((char *)&param_1->scrollBar);
+  FileBuf_Ctor((char *)&param_1->text);
+  ItemMenuState_Ctor((char *)&param_1->state);
+  param_1->fABC = 0;
+  param_1->fAC0 = 0;
+  param_1->fAC4 = 0;
   List_PushBack(g_TaskList,param_1);
   Task_SetPriority(param_1,7);
-  ItemMenu_SetState(param_1 + 0xa8c,&ItemMenu_LoadPack_method,0);
+  ItemMenu_SetState( (char *)&param_1->state,&ItemMenu_LoadPack_method,0);
   return param_1;
 }

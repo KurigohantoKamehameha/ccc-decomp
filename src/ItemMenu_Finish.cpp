@@ -1,2 +1,3 @@
-struct S { char pad[0xAC4]; unsigned char v; };
-extern "C" void ItemMenu_Finish(S* s){ s->v = 1; }
+#include "game/item_menu.h"
+
+extern "C" void ItemMenu_Finish(ItemMenu* s){ s->fAC4 = 1; }

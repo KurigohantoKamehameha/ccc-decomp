@@ -1,17 +1,12 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/option_menu.h"
 typedef struct {
     void *data;
     unsigned int size;
 } AssetBuffer;
 
-typedef struct {
-    char pad[0x850];
-    AssetBuffer buffer;
-    char gap[4];
-    char sequence[0x10];
-    int step;
-} Menu;
+
 
 extern AssetBuffer g_OptionMenuText;
 extern char OptionMenu_UpdateOpen_method[1];
@@ -25,9 +20,9 @@ extern char s_interface_option_option_00_txb[1];
 extern void OptionMenu_SetState(void *, char *, int);
 extern void OptionMenu_SetPhase(void *, int);
 
-void OptionMenu_LoadAssets(Menu *menu)
+void OptionMenu_LoadAssets(OptionMenu *menu)
 {
-    int step = menu->step;
+    int step = menu->state.phase;
     switch (step) {
     case 0:
         g_OptionMenuText.data = 0;
@@ -37,17 +32,17 @@ void OptionMenu_LoadAssets(Menu *menu)
             !ResTable_Add(s_interface_option_0000_mob, 0x415) ||
             !ResTable_Add(s_interface_option_0001_mob, 0x416) ||
             !TexBank_Load(s_interface_option_option_00_txb, 0x13B, 0)) {
-            OptionMenu_SetState(menu->sequence, OptionMenu_Unload_method, 0);
+            OptionMenu_SetState(((char *)&menu->state), OptionMenu_Unload_method, 0);
         } else {
-            OptionMenu_SetPhase(menu->sequence, 1);
+            OptionMenu_SetPhase(((char *)&menu->state), 1);
         }
         break;
     case 1:
         if (!FileRef_Load(s_interface_option_msg_bin, &g_OptionMenuText.data, &g_OptionMenuText.size)) {
-            OptionMenu_SetState(menu->sequence, OptionMenu_Unload_method, 0);
+            OptionMenu_SetState(((char *)&menu->state), OptionMenu_Unload_method, 0);
         } else {
-            FileRef_Set(&menu->buffer, g_OptionMenuText.data, g_OptionMenuText.size);
-            OptionMenu_SetState(menu->sequence, OptionMenu_UpdateOpen_method, 0);
+            FileRef_Set(((AssetBuffer *)&menu->text), g_OptionMenuText.data, g_OptionMenuText.size);
+            OptionMenu_SetState(((char *)&menu->state), OptionMenu_UpdateOpen_method, 0);
         }
         break;
     }

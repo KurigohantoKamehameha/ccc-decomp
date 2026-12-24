@@ -1,3 +1,3 @@
-struct S1;
-struct S1 { char pad0[0x18]; int f18; char pad1C[0x4]; int f20; };
-extern "C" void FadeRect_FadeIn(S1* p0){ p0->f18 = 0; p0->f20 = 0x1; }
+#include "game/fade_rect.h"
+
+extern "C" void FadeRect_FadeIn(FadeRect* p0){ p0->frame = 0; p0->flags = 0x1; }

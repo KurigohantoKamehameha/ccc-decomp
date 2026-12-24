@@ -1,9 +1,10 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+#include "game/sg.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 struct State { int step; int kind; };
-struct Panel { char pad[0x170]; Layout layout; Layout icons; char pad5[0x14]; State state; };
+
 extern "C" char s_profile[1];
 extern "C" char s_sg01_a[1];
 extern "C" char s_sg02_a[1];
@@ -11,10 +12,10 @@ extern "C" char s_sg03_a[1];
 extern "C" char s_sg04_a[1];
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
-extern "C" void Sg_PositionProfileIcons(Panel *panel)
+extern "C" void Sg_PositionProfileIcons(Sg *panel)
 {
     const char *part = 0;
-    State *state = &panel->state;
+    State *state = ((State *)&panel->params);
     switch (state->kind) {
     case 0:
         part = s_profile;
@@ -34,12 +35,12 @@ extern "C" void Sg_PositionProfileIcons(Panel *panel)
     }
     if (part) {
         Point pos(0.0f, 0.0f);
-        Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, (int)(part)), &pos);
-        Color color = Layout_GetPartColorNamed(&panel->layout, part);
-        int count = panel->icons.partCount;
+        Layout_GetPartPos(&panel->layout170, Layout_FindPart(&panel->layout170, (int)(part)), &pos);
+        Color color = Layout_GetPartColorNamed(&panel->layout170, part);
+        int count = panel->layout1D0.partCount;
         for (int i = 0; i < count; i++) {
-            Layout_SetPartAlpha(&panel->icons, i, color);
+            Layout_SetPartAlpha(&panel->layout1D0, i, color);
         }
-        *(Point *)&panel->icons.pos = pos;
+        *(Point *)&panel->layout1D0.pos = pos;
     }
 }

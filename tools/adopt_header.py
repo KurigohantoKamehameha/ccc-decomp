@@ -40,19 +40,56 @@ class Body(tuple):
     align = 1
 
 
+def strip_methods(body):
+    """Drop member functions, so that only the data members are left."""
+    out, i, start = [], 0, 0
+    while i < len(body):
+        ch = body[i]
+        if ch == ';':
+            out.append(body[start:i + 1])
+            start = i + 1
+        elif ch == '(' and '__attribute__' not in body[start:i] and 'UNIT_LIST' not in body[start:i]:
+            if re.match(r'\(\s*\*', body[i:]):
+                i += 1
+                while i < len(body) and body[i] != ';':
+                    i += 1
+                continue
+            while i < len(body) and body[i] not in '{;':
+                i += 1
+            if i < len(body) and body[i] == '{':
+                depth = 1
+                while depth and i + 1 < len(body):
+                    i += 1
+                    depth += {'{': 1, '}': -1}.get(body[i], 0)
+            start = i + 1
+        elif ch == '{':
+            depth = 1
+            while depth and i + 1 < len(body):
+                i += 1
+                depth += {'{': 1, '}': -1}.get(body[i], 0)
+        i += 1
+    out.append(body[start:])
+    return ''.join(out)
+
+
 def struct_bodies(text):
     out = {}
-    for m in re.finditer(r'(?:typedef\s+)?(?:struct\s+(?:__attribute__\(\(\s*(aligned)\s*\(16\)\s*\)\)\s*)?(\w+)?\s*\{|TASK_BEGIN\((\w+)\))', text):
+    for m in re.finditer(r'(?:typedef\s+)?(?:struct\s+(?:__attribute__\(\(\s*(aligned)\s*\(16\)\s*\)\)\s*)?(\w+)?\s*(?::\s*(?:public\s+)?(?P<base>\w+)\s*)?\{|TASK_BEGIN\((\w+)\))', text):
         i, depth = m.end(), 1
         while depth and i < len(text):
             depth += {'{': 1, '}': -1}.get(text[i], 0)
             i += 1
-        body = ('char padTask[0x44]; void *vt;\n' if m.group(3) else '') + text[m.end():i - 1]
-        tail = re.match(r'\s*(\w+)?\s*;', text[i:])
-        names = [n for n in (m.group(2) or m.group(3), tail.group(1) if tail and m.group(0).startswith('typedef') else None) if n]
+        body = ('char padTask[0x44]; void *vt;\n' if m.group(4) else '') + text[m.end():i - 1]
+        if m.group('base') and m.group('base') in out:
+            body = out[m.group('base')][0] + '\n' + body
+        tail = re.match(r'\s*(?:__attribute__\(\(\s*(aligned)\s*\(16\)\s*\)\)\s*)?(\w+)?\s*;', text[i:])
+        aligned = m.group(1) or tail and tail.group(1)
+        names = [n for n in (m.group(2) or m.group(4), tail.group(2) if tail and m.group(0).startswith('typedef') else None) if n]
         for n in names:
+            if n in out and out[n].align == 16 and not aligned:
+                continue
             out[n] = Body((body, m.start(), i + (tail.end() if tail else 0)))
-            out[n].align = 16 if m.group(1) else 1
+            out[n].align = 16 if aligned else out[m.group('base')].align if m.group('base') in out else 1
     return out
 
 
@@ -79,7 +116,10 @@ class Layout:
         if name in self.cache:
             return self.cache[name]
         body = self.bodies[name][0]
-        body = re.sub(r'/\*.*?\*/|//[^\n]*', '', body, flags=re.S)
+        body = re.sub(r'/\*.*?\*/|//[^\n]*|^[ \t]*#[^\n]*', '', body, flags=re.S | re.M)
+        body = re.sub(r'\w[\w \t]*[\s*]\(\s*\*\s*(\w+)((?:\[\w+\])*)\s*\)\s*\([^)]*\)\s*;', r'void *\1\2;', body)
+        if '(' in body and 'UNIT_LIST' not in body:
+            body = strip_methods(body)
         body = body.replace('BATTLE_UNITS;', 'BattleUnit *units[4];')
         body = re.sub(r'\bUNIT_LIST\(\w+, (\w+)\)', r'int \1', body)
         body = re.sub(r'\bunion\s*\{([^{};]*);[^{}]*\}\s*;', r'\1;', body)

@@ -1,8 +1,7 @@
 #include "game/layout.h"
-
-struct Info { int a, b; unsigned char c, d; Info() {} Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d) {} };
+#include "game/osioki.h"
 struct Named { const char *name; int id; };
-struct S { char p[0x50]; char l0[0x60], l1[0x60], l2[0x60], l3[0x60], l4[0x60], l5[0x60], l6[0x60]; char q[0xC]; char seq[0x10]; int f30C; Info info; };
+
 extern "C" {
 extern const char s_os_hp_00[1], s_sg_bg[1], s_bg_00[1], Osioki_UpdateMain_method[1];
 extern const char *g_LayoutHidden;
@@ -14,38 +13,38 @@ void Layout_PlayMotion(void *, int, int, int);
 void Osioki_SetPhase(void *, int);
 int Layout_IsMotionStop(void *);
 void Osioki_SetState(void *, const char *, int);
-void Osioki_UpdateOpen(S *s)
+void Osioki_UpdateOpen(Osioki *s)
 {
-    Info info = s->info;
-    switch (s->f30C) {
+    OsiokiParams info = s->params;
+    switch (s->state.phase) {
     case 0:
-        Layout_Setup(s->l0, 0x432, 0x433, 0x294, 0, 1);
-        Layout_Setup(s->l1, 0x433, 0x433, 0x294, 0, 1);
-        Layout_Setup(s->l2, 0x434, 0x433, 0x294, 0, 1);
-        Layout_Setup(s->l3, 0x435, 0x433, 0x294, 0, 1);
-        Layout_Setup(s->l4, 0x436, 0x433, 0x295, 0, 1);
-        Layout_Setup(s->l5, 0x42C, 0x42C, 0x265, 0, 1);
-        Layout_Setup(s->l6, 0x437, 0x433, 0x294, 0, 1);
-        Layout_ShowPartNamed(s->l6, s_os_hp_00, 0);
+        Layout_Setup(((char *)&s->startLayout), 0x432, 0x433, 0x294, 0, 1);
+        Layout_Setup(((char *)&s->selectLayout), 0x433, 0x433, 0x294, 0, 1);
+        Layout_Setup(((char *)&s->cursorLayout), 0x434, 0x433, 0x294, 0, 1);
+        Layout_Setup(((char *)&s->filterLayout), 0x435, 0x433, 0x294, 0, 1);
+        Layout_Setup(((char *)&s->charaLayout), 0x436, 0x433, 0x295, 0, 1);
+        Layout_Setup(((char *)&s->sgLayout), 0x42C, 0x42C, 0x265, 0, 1);
+        Layout_Setup(((char *)&s->hpLayout), 0x437, 0x433, 0x294, 0, 1);
+        Layout_ShowPartNamed(((char *)&s->hpLayout), s_os_hp_00, 0);
         Named a[1] = { { s_sg_bg, 0x134000C } };
         for (unsigned int i = 0; i < 1; i++)
-            Layout_SetPartNamed(s->l4, a[i].name, a[i].id);
+            Layout_SetPartNamed(((char *)&s->charaLayout), a[i].name, a[i].id);
         Named b[1] = { { s_bg_00, 0x134000C } };
         for (unsigned int i = 0; i < 1; i++)
-            Layout_SetPartNamed(s->l3, b[i].name, b[i].id);
-        Layout_SetFlags(s->l0, g_LayoutHidden);
-        Layout_SetFlags(s->l1, g_LayoutHidden);
-        Layout_SetFlags(s->l2, g_LayoutHidden);
-        Layout_SetFlags(s->l4, g_LayoutHidden);
-        Layout_SetFlags(s->l6, g_LayoutHidden);
-        Layout_SetFlags(s->l3, g_LayoutHidden);
-        Layout_PlayMotion(s->l3, 11, 0, 0);
-        Layout_PlayMotion(s->l5, 5, 0, 0);
-        Osioki_SetPhase(s->seq, 1);
+            Layout_SetPartNamed(((char *)&s->filterLayout), b[i].name, b[i].id);
+        Layout_SetFlags(((char *)&s->startLayout), g_LayoutHidden);
+        Layout_SetFlags(((char *)&s->selectLayout), g_LayoutHidden);
+        Layout_SetFlags(((char *)&s->cursorLayout), g_LayoutHidden);
+        Layout_SetFlags(((char *)&s->charaLayout), g_LayoutHidden);
+        Layout_SetFlags(((char *)&s->hpLayout), g_LayoutHidden);
+        Layout_SetFlags(((char *)&s->filterLayout), g_LayoutHidden);
+        Layout_PlayMotion(((char *)&s->filterLayout), 11, 0, 0);
+        Layout_PlayMotion(((char *)&s->sgLayout), 5, 0, 0);
+        Osioki_SetPhase(((char *)&s->state), 1);
         break;
     case 1:
-        if (Layout_IsMotionStop(s->l5))
-            Osioki_SetState(s->seq, Osioki_UpdateMain_method, 0);
+        if (Layout_IsMotionStop(((char *)&s->sgLayout)))
+            Osioki_SetState(((char *)&s->state), Osioki_UpdateMain_method, 0);
         break;
     }
 }

@@ -1,6 +1,5 @@
 #include "game/funcs.h"
-struct S1;
-struct S1 { char pad0[0x48]; int f48; };
+#include "game/advice.h"
 extern "C" int ResTable_Remove(int);
 extern "C" int Mob_Delete(int);
-extern "C" void Advice_Unload(S1* p0){ LayoutRes_Unload(0x46); TexBank_Free(0x10A); ResTable_Remove(0x1E); if (p0->f48 == 0) { return; } Mob_Delete(p0->f48); return; }
+extern "C" void Advice_Unload(Advice* p0){ LayoutRes_Unload(0x46); TexBank_Free(0x10A); ResTable_Remove(0x1E); if ((*(int *)&p0->f48) == 0) { return; } Mob_Delete((*(int *)&p0->f48)); return; }

@@ -1,2 +1,3 @@
-struct S { char pad[0x34]; int v; };
-extern "C" int ScrollBar_GetLayer(S* s){ return s->v; }
+#include "game/scroll_bar.h"
+
+extern "C" int ScrollBar_GetLayer(ScrollBar* s){ return s->current.layer; }

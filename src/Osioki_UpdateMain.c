@@ -1,22 +1,19 @@
-typedef struct {
-    char pad[0x31C];
-    int state;
-} Menu;
+#include "game/osioki.h"
 
-extern void Osioki_UpdateMode0(Menu *);
-extern void Osioki_UpdateMode1(Menu *);
-extern void Osioki_UpdateMode2(Menu *);
-extern void Osioki_UpdateMode3(Menu *);
-extern void Osioki_UpdateMode4(Menu *);
-extern void Osioki_UpdateChoice(Menu *);
-extern void Osioki_UpdateMode9(Menu *);
-extern void Osioki_UpdateMode10(Menu *);
-extern void Osioki_UpdateMode11(Menu *);
-extern void Osioki_UpdateMode12(Menu *);
+extern void Osioki_UpdateMode0(Osioki *);
+extern void Osioki_UpdateMode1(Osioki *);
+extern void Osioki_UpdateMode2(Osioki *);
+extern void Osioki_UpdateMode3(Osioki *);
+extern void Osioki_UpdateMode4(Osioki *);
+extern void Osioki_UpdateChoice(Osioki *);
+extern void Osioki_UpdateMode9(Osioki *);
+extern void Osioki_UpdateMode10(Osioki *);
+extern void Osioki_UpdateMode11(Osioki *);
+extern void Osioki_UpdateMode12(Osioki *);
 
-void Osioki_UpdateMain(Menu *menu)
+void Osioki_UpdateMain(Osioki *menu)
 {
-    switch (menu->state) {
+    switch (menu->mode) {
     case 0:
         Osioki_UpdateMode0(menu);
         return;

@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+#include "game/skill_icon.h"
 extern "C" {
 
 typedef int s32;
@@ -14,13 +15,13 @@ void Layout_TryPlayMotion(Layout *, int, int, int);
 int Layout_IsMotionStopAt(Layout *, int);
 void SkillIcon_CallState(void *, int);
 M2C_UNK Layout_Update(Layout *);
-void SkillIcon_Update(void *arg0)
+void SkillIcon_Update(SkillIcon *arg0)
 {
   unsigned int temp_a0;
   s32 temp_v0;
   Layout *temp_s1;
-  SkillIcon_CallState((void *) (((s8 *) arg0) + 0xB0), (s32) arg0);
-  temp_s1 = (Layout *) (((s8 *) arg0) + 0x50);
+  SkillIcon_CallState((void *) ((char *)&arg0->state), (s32) arg0);
+  temp_s1 = (Layout *) ((char *)&arg0->layout);
   if (Layout_IsMotionStopAt(temp_s1, 9) != 0)
   {
     Layout_TryPlayMotion(temp_s1, 0xB, 0, 0);
@@ -37,7 +38,7 @@ void SkillIcon_Update(void *arg0)
       SkillIcon_FieldHide(arg0);
     }
   }
-  temp_a0 = *((s32 *) (((s8 *) arg0) + 0xC8));
+  temp_a0 = arg0->fC8;
   if ((temp_a0 & 0x20) || (temp_a0 & 8))
   {
     SkillIcon_PlayIn(arg0);

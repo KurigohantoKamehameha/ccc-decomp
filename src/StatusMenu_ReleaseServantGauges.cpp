@@ -1,2 +1,4 @@
-extern "C" int Gauge_Release(int);
-extern "C" int StatusMenu_ReleaseServantGauges(int p0){ Gauge_Release((p0 + 1904)); int r1 = Gauge_Release((p0 + 1840)); return r1; }
+#include "game/status_menu.h"
+
+extern "C" int Gauge_Release(void *);
+extern "C" int StatusMenu_ReleaseServantGauges(StatusMenu *p0){ Gauge_Release(((char *)&p0->surfaces680[3])); int r1 = Gauge_Release(((char *)&p0->surfaces680[2].scaleX)); return r1; }

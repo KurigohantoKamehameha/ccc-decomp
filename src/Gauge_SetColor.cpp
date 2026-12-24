@@ -1,2 +1,3 @@
-struct S { char pad[0x30]; int v; };
-extern "C" void Gauge_SetColor(S* s, int x){ s->v = x; }
+#include "game/gauge.h"
+
+extern "C" void Gauge_SetColor(Gauge* s, int x){ s->color = x; }

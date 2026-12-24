@@ -1,59 +1,59 @@
 #include "game/layout.h"
-
+#include "game/sg.h"
 extern "C" {
 struct Entry { const char *name; int x; };
-struct Vec { int p[4]; };
-struct S { char p[0x50]; Layout lay; char padB0[0x3580]; int f3630[18]; int f3678[9]; int n; char q[0x20]; Vec a, b; };
+
+
 extern const Entry D_089B9518[10];
 extern const char s_chr_bg00_00[1];
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_GetPartImageNamed(Layout *, const char *, int *);
-void PtrList_NewOrFail(Vec *, int);
-void IntRing_Set(Vec *, int *, int);
-unsigned int IntRing_GetSize(Vec *);
-void Sg_BuildRings(S *);
-int Sg_IsAllUnlocked(S *);
-inline int Item(S *s, int j) { return s->f3678[j]; }
-inline int ItemC(const S *s, int j) { return s->f3678[j]; }
-inline int &ItemR(S *s, int j) { return s->f3678[j]; }
-inline int ItemU(S *s, unsigned int j) { return s->f3678[j]; }
-void Sg_SetupListParts(S *s)
+void PtrList_NewOrFail(IntRing *, int);
+void IntRing_Set(IntRing *, int *, int);
+unsigned int IntRing_GetSize(IntRing *);
+void Sg_BuildRings(Sg *);
+int Sg_IsAllUnlocked(Sg *);
+inline int Item(Sg *s, int j) { return ((int *)&s->f3678)[j]; }
+inline int ItemC(const Sg *s, int j) { return ((int *)&s->f3678)[j]; }
+inline int &ItemR(Sg *s, int j) { return ((int *)&s->f3678)[j]; }
+inline int ItemU(Sg *s, unsigned int j) { return ((int *)&s->f3678)[j]; }
+void Sg_SetupListParts(Sg *s)
 {
     const int last = 8;
-    for (unsigned int i = 0; i < 10; i++) Layout_SetPartNamed(&s->lay, D_089B9518[i].name, 0x2580001);
+    for (unsigned int i = 0; i < 10; i++) Layout_SetPartNamed(&s->layout, D_089B9518[i].name, 0x2580001);
     {
         int k = 0;
         int j = 0;
         for (unsigned int i = 0; i < 10; i++) {
             if (i == 0) continue;
             if (i == 9) continue;
-            if (j < s->n) {
-                int q = j; int v = s->f3678[q];
+            if (j < s->f369C) {
+                int q = j; int v = ((int *)&s->f3678)[q];
                 if (v != 0x2580018) {
-                    Layout_SetPartNamed(&s->lay, D_089B9518[last - k].name, v);
+                    Layout_SetPartNamed(&s->layout, D_089B9518[last - k].name, v);
                     k++;
                 }
                 j++;
             }
         }
     }
-    PtrList_NewOrFail(&s->a, 10);
+    PtrList_NewOrFail(&s->rings[2], 10);
     for (unsigned int i = 0; i < 10; i++) {
         int v = -1;
-        Layout_GetPartImageNamed(&s->lay, D_089B9518[i].name, &v);
-        IntRing_Set(&s->a, &v, i);
+        Layout_GetPartImageNamed(&s->layout, D_089B9518[i].name, &v);
+        IntRing_Set(&s->rings[2], &v, i);
     }
-    PtrList_NewOrFail(&s->b, 9);
-    for (unsigned int i = 0; i < IntRing_GetSize(&s->b); i++) {
+    PtrList_NewOrFail(&s->rings[3], 9);
+    for (unsigned int i = 0; i < IntRing_GetSize(&s->rings[3]); i++) {
         int v = 9;
-        IntRing_Set(&s->b, &v, i);
+        IntRing_Set(&s->rings[3], &v, i);
     }
-    int n = s->n;
+    int n = s->f369C;
     for (int i = 0; i < n; i++) {
         int v = s->f3630[i];
-        IntRing_Set(&s->b, &v, last - i);
+        IntRing_Set(&s->rings[3], &v, last - i);
     }
     Sg_BuildRings(s);
-    if (Sg_IsAllUnlocked(s)) Layout_SetPartNamed(&s->lay, s_chr_bg00_00, 0x258000C);
+    if (Sg_IsAllUnlocked(s)) Layout_SetPartNamed(&s->layout, s_chr_bg00_00, 0x258000C);
 }
 }

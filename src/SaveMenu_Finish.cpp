@@ -1,2 +1,3 @@
-struct S { char pad[0x2B8]; unsigned char v; };
-extern "C" void SaveMenu_Finish(S* s){ s->v = 1; }
+#include "game/save_menu.h"
+
+extern "C" void SaveMenu_Finish(SaveMenu* s){ s->f2B8 = 1; }

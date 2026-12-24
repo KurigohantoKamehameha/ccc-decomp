@@ -1,16 +1,9 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+#include "game/sg_dir.h"
 void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
 
-typedef struct {
-    char pad[0x50];
-    Layout layout;
-    char padB0[0x140];
-    char sequence[0x10];
-    int step;
-    char pad204[0x10];
-    int selection;
-} Menu;
+
 
 extern const char SgDir_UpdateClose_method[1];
 extern const char s_shar_32x32_01_4[1];
@@ -24,9 +17,9 @@ extern int Layout_IsMotionStop(Layout *);
 extern void SgDir_SetPhase(void *, int);
 extern void SgDir_SetState(void *, const char *, int);
 
-void SgDir_UpdateOpen(Menu *menu)
+void SgDir_UpdateOpen(SgDir *menu)
 {
-    switch (menu->step) {
+    switch (menu->state.phase) {
     case 0: {
         Layout *layout = &menu->layout;
         Layout_Setup(layout, 0x428, 0x428, 0x266, 1, 1);
@@ -34,7 +27,7 @@ void SgDir_UpdateOpen(Menu *menu)
         Layout_SetPartNamed(layout, s_shar_32x32_01_4, initial);
         Layout_SetPartNamed(layout, s_shar_32x32_02_3, initial);
         Layout_SetPartNamed(layout, s_shar_32x32_03_2, initial);
-        switch (menu->selection) {
+        switch (menu->kind) {
         case 0:
             Layout_SetPartNamed(layout, s_sg_lv_00, 0x2660001);
             Layout_SetPartNamed(layout, s_sg_lv_01, 0x2660002);
@@ -50,12 +43,12 @@ void SgDir_UpdateOpen(Menu *menu)
         }
         Layout_PlayMotion(layout, 0, 1, 0);
         Se_Play(0x222);
-        SgDir_SetPhase(menu->sequence, 1);
+        SgDir_SetPhase(((char *)&menu->state), 1);
         break;
     }
     case 1:
         if (Layout_IsMotionStop(&menu->layout) == 1) {
-            SgDir_SetState(menu->sequence, SgDir_UpdateClose_method, 0);
+            SgDir_SetState(((char *)&menu->state), SgDir_UpdateClose_method, 0);
         }
         break;
     }

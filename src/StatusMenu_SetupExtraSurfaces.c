@@ -1,4 +1,4 @@
-#include "game/panel_surface.h"
+#include "game/surface_setup.h"
 
 void StatusMenu_SetupExtraSurfaces(Surface *surfaces)
 {

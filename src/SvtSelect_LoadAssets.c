@@ -1,17 +1,12 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/svt_select.h"
 typedef struct {
     void *data;
     unsigned int size;
 } AssetBuffer;
 
-typedef struct {
-    char pad[0xB0];
-    char sequence[0x10];
-    int step;
-    char gap[8];
-    AssetBuffer buffer;
-} Menu;
+
 
 extern AssetBuffer g_SvtSelectText;
 extern char SvtSelect_UpdateOpen_method[1];
@@ -24,9 +19,9 @@ extern void SvtSelect_SetState(void *, char *, int);
 extern void SvtSelect_SetPhase(void *, int);
 extern int LayoutRes_CenterScripts(int);
 
-void SvtSelect_LoadAssets(Menu *menu)
+void SvtSelect_LoadAssets(SvtSelect *menu)
 {
-    int step = menu->step;
+    int step = menu->state.phase;
     switch (step) {
     case 0:
         g_SvtSelectText.data = 0;
@@ -34,21 +29,21 @@ void SvtSelect_LoadAssets(Menu *menu)
         if (!LayoutRes_Load(s_interface_svtselect_svt_select_dat, 0x402, (void *)1) ||
             !ResTable_Add(s_interface_svtselect_svt_select_mob, 0x400) ||
             !TexBank_Load(s_interface_svtselect_svt_select_txb, 0x296, 0)) {
-            SvtSelect_SetState(menu->sequence, SvtSelect_Unload_method, 0);
+            SvtSelect_SetState(((char *)&menu->state), SvtSelect_Unload_method, 0);
         } else {
             if (!LayoutRes_CenterScripts(0x402)) {
-                SvtSelect_SetState(menu->sequence, SvtSelect_Unload_method, 0);
+                SvtSelect_SetState(((char *)&menu->state), SvtSelect_Unload_method, 0);
                 return;
             }
-            SvtSelect_SetPhase(menu->sequence, 1);
+            SvtSelect_SetPhase(((char *)&menu->state), 1);
         }
         break;
     case 1:
         if (!FileRef_Load(s_interface_svtselect_msg_bin, &g_SvtSelectText.data, &g_SvtSelectText.size)) {
-            SvtSelect_SetState(menu->sequence, SvtSelect_Unload_method, 0);
+            SvtSelect_SetState(((char *)&menu->state), SvtSelect_Unload_method, 0);
         } else {
-            FileRef_Set(&menu->buffer, g_SvtSelectText.data, g_SvtSelectText.size);
-            SvtSelect_SetState(menu->sequence, SvtSelect_UpdateOpen_method, 0);
+            FileRef_Set(((AssetBuffer *)&menu->text), g_SvtSelectText.data, g_SvtSelectText.size);
+            SvtSelect_SetState(((char *)&menu->state), SvtSelect_UpdateOpen_method, 0);
         }
         break;
     }

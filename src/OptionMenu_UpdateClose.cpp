@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
+#include "game/option_menu.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -19,19 +20,19 @@ M2C_UNK OptionMenu_SetState(void *, M2C_UNK *, M2C_UNK);
 M2C_UNK OptionMenu_SetPhase(void *, M2C_UNK);
 extern M2C_UNK OptionMenu_Unload_method;
 
-void OptionMenu_UpdateClose(void *arg0) {
+void OptionMenu_UpdateClose(OptionMenu *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x86C);
+    temp_a0 = arg0->state.phase;
     switch (temp_a0) {
     case 0:
-        Layout_PlayMotion(((void *)((s8 *)arg0 + 0x50)), 1, 1, 0);
-        OptionMenu_SetPhase(((void *)((s8 *)arg0 + 0x85C)), 1);
+        Layout_PlayMotion(((void *)((char *)&arg0->layout)), 1, 1, 0);
+        OptionMenu_SetPhase(((void *)((char *)&arg0->state)), 1);
         Binder_UseSavedData((g_Save.config.f58 != 0) & 0xFF);
         break;
     case 1:
-        if ((Layout_IsMotionStop(((void *)((s8 *)arg0 + 0x50))) != 0) && (Binder_IsSwitching() == 0)) {
-            OptionMenu_SetState(((void *)((s8 *)arg0 + 0x85C)), &OptionMenu_Unload_method, 0);
+        if ((Layout_IsMotionStop(((void *)((char *)&arg0->layout))) != 0) && (Binder_IsSwitching() == 0)) {
+            OptionMenu_SetState(((void *)((char *)&arg0->state)), &OptionMenu_Unload_method, 0);
         }
         break;
     }

@@ -1,27 +1,17 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+#include "game/panel_surface.h"
+#include "game/info_mat_pop.h"
 Layout *Layout_Init(Layout *);
 
-typedef struct Icon {
-    char fields[0x50];
-} Icon;
 
-typedef struct {
-    char pad[0x44];
-    const void *type;
-    char pad48[8];
-    Layout layout;
-    Icon icons[4];
-    char sequence[0x18];
-    char buffer[0xC];
-    int selection;
-    int duration, frame, arg, kind;
-} Menu;
+
+
 
 extern const char InfoMatPop_vtable[1], InfoMatPop_UpdateOpen_method[1];
 extern void *g_TaskList;
-extern void Surface_Ctor(Icon *);
-extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
+extern void Surface_Ctor(Surface *);
+extern void __vec_new(Surface *, int, unsigned int, void (*)(Surface *));
 extern void InfoMatPopState_Ctor(void *);
 extern void FileBuf_Ctor(void *);
 extern void Task_SetPriority(void *, int);
@@ -30,21 +20,21 @@ extern void InfoMatPop_SetState(void *, const char *, int);
 extern int InfoMatPop_GetIndex(int);
 extern int InfoMatPop_GetFlagTables(int, int *, int *);
 
-Menu *InfoMatPop_Ctor(Menu *menu, int kind, int selection, int arg)
+InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg)
 {
     List_Init(menu, 0);
-    menu->type = InfoMatPop_vtable;
+    menu->vtable = InfoMatPop_vtable;
     Layout_Init(&menu->layout);
-    __vec_new(menu->icons, 4, sizeof(Icon), Surface_Ctor);
-    void *sequence = menu->sequence;
+    __vec_new(menu->icons, 4, sizeof(Surface), Surface_Ctor);
+    void *sequence = ((char *)&menu->state);
     InfoMatPopState_Ctor(sequence);
-    FileBuf_Ctor(menu->buffer);
+    FileBuf_Ctor(((char *)&menu->text));
 
-    menu->selection = selection;
-    menu->duration = 90;
-    menu->frame = 0;
-    menu->arg = arg;
-    menu->kind = kind;
+    menu->f214 = selection;
+    menu->f218 = 90;
+    menu->f21C = 0;
+    menu->f220 = arg;
+    menu->f224 = kind;
 
     int flags[6] = {-1};
     int values[6] = {-1};

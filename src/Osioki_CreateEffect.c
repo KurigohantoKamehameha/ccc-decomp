@@ -1,8 +1,10 @@
+#include "game/osioki.h"
+
 typedef struct { char p[0x90]; short flags; } M;
-typedef struct { char p[0x92C]; M *model; } A;
-extern void Osioki_DeleteEffect(A *);
+
+extern void Osioki_DeleteEffect(Osioki *);
 extern M *EffectSystem_Create(int, int);
-void Osioki_CreateEffect(A *a, int kind)
+void Osioki_CreateEffect(Osioki *a, int kind)
 {
     int id = -1;
     M *m;
@@ -31,7 +33,7 @@ void Osioki_CreateEffect(A *a, int kind)
         if (m) {
             m->flags |= 0x4000;
             if (id == 4)
-                a->model = m;
+                a->effect = m;
         }
     }
 }

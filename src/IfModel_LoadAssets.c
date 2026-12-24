@@ -1,8 +1,8 @@
 #include "game/vec.h"
-
+#include "game/if_model.h"
 typedef struct { int *f0; } R;
 typedef struct { unsigned int flags; char p[0x18]; int *f1C; } Mob;
-typedef struct { char p[0x48]; Mob *mob; int kind, f50, f54, f58; } S;
+
 extern char *g_IfModelNames[1];
 extern const char s_interface_ifmodel_s_txb[1], s_interface_ifmodel_s_dat[1], s_interface_ifmodel_s_mob[1];
 extern int sprintf(char *, const char *, ...);
@@ -15,28 +15,28 @@ extern void Mob_SetFrame(void *, int);
 extern void Mob_SetPriority(void *, int);
 extern Mob *Mob_CreateOrFail(int, void *, int, int, int);
 extern void Mob_Play(Mob *, int, int, int);
-static __inline int G58(S **p) { return (*p)->f58; }
+static __inline int G58(IfModel **p) { return (*p)->f58; }
 static __inline void SetK(Mob *m, int k) { *m->f1C = k; }
 static __inline void Setz(Vec4 *p, float z, float y, float x) { p->x = x; p->y = y; p->z = z; }
 static __inline void Set(Vec4 *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }
 static __inline void Pos(void *l, Vec4 *p) { Mob_MoveRootParts(l, p); }
-void IfModel_LoadAssets(S *s)
+void IfModel_LoadAssets(IfModel *s)
 {
     char path[0x100];
     float f = 136.0f;
     Vec4 pos;
     float z = 0;
-    S *t = s;
-    S **pt = &t;
+    IfModel *t = s;
+    IfModel **pt = &t;
     pos.x = 240.0f;
-    int kindValue = s->kind;
+    int kindValue = s->f4C;
     pos.y = f;
     pos.z = z;
     sprintf(path, s_interface_ifmodel_s_txb, g_IfModelNames[kindValue]);
     TexBank_Load(path, 0x10C, 0);
-    sprintf(path, s_interface_ifmodel_s_dat, t->kind[g_IfModelNames]);
+    sprintf(path, s_interface_ifmodel_s_dat, t->f4C[g_IfModelNames]);
     LayoutRes_Load(path, 0x44, 1);
-    sprintf(path, s_interface_ifmodel_s_mob, t->kind[g_IfModelNames]);
+    sprintf(path, s_interface_ifmodel_s_mob, t->f4C[g_IfModelNames]);
     ResTable_Add(path, 0x1C);
     Vec4 *q = &pos;
     Mob_MoveRootParts(LayoutRes_Get(0x44, 1), q);
@@ -44,10 +44,10 @@ void IfModel_LoadAssets(S *s)
     Mob_SetPriority(LayoutRes_Get(0x44, 1), t->f58);
     Mob *m = Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
     s = t;
-    S *sValue = s;
-    s->mob = m;
+    IfModel *sValue = s;
+    s->f48 = m;
     *m->f1C = 0x1C;
     if (sValue->f54 != 0)
-        s->mob->flags |= 1;
-    Mob_Play(s->mob, -1, 0, 0);
+        ((Mob *)s->f48)->flags |= 1;
+    Mob_Play(((Mob *)s->f48), -1, 0, 0);
 }

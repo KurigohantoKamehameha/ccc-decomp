@@ -1,0 +1,57 @@
+#ifndef GAME_OSIOKI_H
+#define GAME_OSIOKI_H
+
+#include "game/layout.h"
+#include "game/state_prop.h"
+#include "game/file_ref.h"
+
+typedef struct OsiokiPaths {
+    char pad0[0x1F0];
+} OsiokiPaths;
+
+typedef struct OsiokiParams {
+    int cursor;
+    int cursorState;
+    unsigned char f8;
+    unsigned char f9;
+#ifdef __cplusplus
+    OsiokiParams() {}
+    OsiokiParams(const OsiokiParams &o) { cursor = o.cursor; cursorState = o.cursorState; f8 = o.f8; f9 = o.f9; }
+#endif
+} OsiokiParams;
+
+typedef struct Osioki {
+    char pad0[0x34];
+    unsigned char done;
+    char pad35[0xF];
+    void *vtable;
+    char pad48[0x8];
+    Layout startLayout;
+    Layout selectLayout;
+    Layout cursorLayout;
+    Layout filterLayout;
+    Layout charaLayout;
+    Layout sgLayout;
+    Layout hpLayout;
+    FileRef text;
+    StateProp state;
+    OsiokiParams params;
+    int mode;
+    int modeStep;
+    int charaId;
+    char pad328[0x8];
+    Vec2WA offset;
+    int f340;
+    int hpAnim;
+    int hp;
+    int damage;
+    OsiokiPaths hearts[3];
+    void *effectPack;
+    int f924;
+    int f928;
+    void *effect;
+    unsigned char openedEffects;
+    char pad931[0xF];
+} Osioki;
+
+#endif

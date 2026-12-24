@@ -1,16 +1,18 @@
+#include "game/name_entry.h"
+
 extern "C" {
-struct S { char p[0x2A4]; int id; char q[0x68]; int cursor, page; };
+
 extern char *g_NameEntryBlankChar; extern char g_NameEntryTableChar[3];
 char *StringList_Find(int, int); void *memset(void *, int, unsigned int); unsigned int strlen(const char *); int memcmp(const void *, const void *, unsigned int);
 }
 inline bool Lt(int r) { return r < 19; }
-extern "C" char *NameEntry_GetTableChar(S *s, int mode)
+extern "C" char *NameEntry_GetTableChar(NameEntry *s, int mode)
 {
-    int id = s->id;
+    int id = (*(int *)&s->f2A4);
     if (!id)
         return 0;
-    int n = s->cursor;
-    int page9 = s->page;
+    int n = s->f310;
+    int page9 = s->f314;
     n -= 1;
     if (n < 0)
         return 0;

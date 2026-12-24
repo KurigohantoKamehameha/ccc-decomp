@@ -1,29 +1,20 @@
 #include "game/funcs.h"
-typedef struct {
-    const char *basePath;
-    void *data;
-    int index;
-    char padC[4];
-    int field10;
-    int textureBank;
-    unsigned char active;
-} Asset;
-
+#include "game/sg.h"
 extern const char *g_SgAssetPakExt;
-extern int SgAsset_IsLoaded(Asset *);
+extern int SgAsset_IsLoaded(SgAsset *);
 extern unsigned int strlen(const char *);
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 
-void SgAsset_Release(Asset *asset)
+void SgAsset_Release(SgAsset *asset)
 {
     int ready = SgAsset_IsLoaded(asset);
     int none = -1;
-    if (ready && asset->basePath) {
+    if (ready && asset->f0) {
         char path[256];
         memset(path, 0, sizeof(path));
-        unsigned int length = strlen(asset->basePath);
-        memcpy(path, asset->basePath, length);
+        unsigned int length = strlen(asset->f0);
+        memcpy(path, asset->f0, length);
         const char *suffix = g_SgAssetPakExt;
         char *end = path + length;
         unsigned int suffixLength = strlen(suffix);
@@ -31,13 +22,13 @@ void SgAsset_Release(Asset *asset)
         Pak_Release(path);
     }
 
-    if (asset->textureBank != none) {
-        TexBank_Free(asset->textureBank);
+    if (asset->f14 != none) {
+        TexBank_Free(asset->f14);
     }
-    asset->textureBank = none;
-    asset->index = none;
-    asset->field10 = 0;
-    asset->data = 0;
-    asset->basePath = 0;
-    asset->active = 0;
+    asset->f14 = none;
+    asset->f8 = none;
+    asset->f10 = 0;
+    asset->f4 = 0;
+    asset->f0 = 0;
+    asset->f18 = 0;
 }

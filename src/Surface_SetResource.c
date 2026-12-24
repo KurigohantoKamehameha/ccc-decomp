@@ -1,3 +1,5 @@
+#include "game/panel_surface.h"
+
 typedef struct {
     char pad[0x14];
     unsigned int flags;
@@ -16,22 +18,14 @@ typedef struct {
     Image *image;
 } Resource;
 
-typedef struct {
-    char pad[0x2C];
-    int resourceId;
-    char pad30[4];
-    unsigned int flags;
-    char pad38[4];
-    int width;
-    int height;
-} Surface;
+
 
 extern unsigned int g_SurfaceFlagsAlways;
 extern Resource *TexBank_GetImage(int id);
 
 void Surface_SetResource(Surface *surface, int id)
 {
-    surface->resourceId = id;
+    surface->image = id;
     surface->width = 0;
     surface->height = 0;
     unsigned int clear = ~g_SurfaceFlagsAlways;

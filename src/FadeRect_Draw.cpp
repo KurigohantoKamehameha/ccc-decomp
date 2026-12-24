@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/fade_rect.h"
 extern "C" {
 
 struct Vertex {
@@ -12,19 +13,12 @@ struct Quad {
     Vertex v[4];
 };
 
-struct Rect {
-    float left, top, right, bottom;
-    unsigned int color;
-    char pad14[0xC];
-    unsigned int flags;
-    int layer;
-    int priority;
-};
+
 
 extern Quad g_FadeRectQuad;
 extern void *memcpy(void *, const void *, unsigned int);
 
-void FadeRect_Draw(Rect *r)
+void FadeRect_Draw(FadeRect *r)
 {
     if (r->flags & 3) {
         Vertex v[4];

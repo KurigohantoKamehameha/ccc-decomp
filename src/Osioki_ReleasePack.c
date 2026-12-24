@@ -1,4 +1,4 @@
-#include "game/funcs.h"
+#include "game/osioki.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -10,18 +10,18 @@ int Osioki_MakePakPath();
 int ObjFile_FindEntry();
 int Osioki_SetState();
 
-void Osioki_ReleasePack(int param_1)
+void Osioki_ReleasePack(Osioki *param_1)
 
 {
   undefined4 uVar1;
   int iVar2;
 
   Pak_Release(s_pack_osioki_pak);
-  uVar1 = Osioki_MakePakPath(param_1,*(undefined4 *)(param_1 + 0x324),1);
+  uVar1 = Osioki_MakePakPath(param_1,param_1->charaId,1);
   iVar2 = ObjFile_FindEntry(uVar1);
   if (iVar2 != 0) {
     Pak_Release(uVar1);
   }
-  Osioki_SetState(param_1 + 0x2fc,&Osioki_Finish_method,0);
+  Osioki_SetState( (char *)&param_1->state,&Osioki_Finish_method,0);
   return;
 }

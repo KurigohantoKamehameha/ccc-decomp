@@ -1,5 +1,5 @@
 extern "C" {
-#include "game/panel_surface.h"
+#include "game/surface_setup.h"
 #include "game/vec.h"
 
 struct Control {
@@ -19,7 +19,7 @@ extern void Gauge_Setup(void *, Vec2A *, Vec2A *, int, int, int, float);
 static inline void ShowSurface(Surface *surface, int layer)
 {
     surface->enabled = 1;
-    surface->layer = layer;
+    surface->priority = layer;
     int color = surface->color;
     int red = (color >> 16) & 255;
     int green = (color >> 8) & 255;

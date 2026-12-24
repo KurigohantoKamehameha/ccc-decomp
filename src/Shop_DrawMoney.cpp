@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/layout.h"
+#include "game/shop.h"
 union Color { int word; unsigned char rgba[4]; };
 extern "C" {
 struct __attribute__((aligned(16))) Pos { float x, y;  Pos() {} Pos(float a, float b) { x = a; y = b; } };
@@ -12,10 +13,10 @@ void Layout_GetPartPos(Layout *, void *, Pos *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Number_DrawEx(const int *, const Pos *, const Pos *, int, int, int, int, int, int, unsigned char, int);
 inline Pos Size() { Pos r(g_SmallDigitWidth, D_089B85DC); return r; }
-void Shop_DrawMoney(void *menu)
+void Shop_DrawMoney(Shop *menu)
 {
     Pos size;
-    Layout *lay = (Layout *)((char *)menu + 0x2A0);
+    Layout *lay = (Layout *)((char *)&menu->layout2A0);
     Pos pos(0.0f, 0.0f);
     Layout_GetPartPos(lay, Layout_FindPart(lay, g_ShopSharNo0107Part), &pos);
     pos.x -= 7.0f * g_DigitWidth + g_DigitWidth;

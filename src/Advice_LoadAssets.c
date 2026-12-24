@@ -1,10 +1,11 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/advice.h"
 typedef struct {char pad[0x1C];int *mode;} Task;
-typedef struct {char pad[0x48];Task *task;} State;
+
 extern char s_interface_advice_0000_txb[1],s_interface_advice_adv_all_dat[1],s_interface_advice_0000_mob[1];
 extern void Mob_MoveRootParts(void *,float *),Mob_SetFrame(void *,int),Mob_SetPriority(void *,int);
-void Advice_LoadAssets(State *s)
+void Advice_LoadAssets(Advice *s)
 {
     float pos[4];
     int mode;
@@ -17,6 +18,6 @@ void Advice_LoadAssets(State *s)
     Mob_SetFrame(LayoutRes_Get(0x46,1),0x10A);
     Mob_SetPriority(LayoutRes_Get(0x46,1),11);
     Task *task=Mob_CreateOrFail(1,LayoutRes_Get(0x46,1),-1,0,0);
-    s->task=task;
+    s->f48=task;
     *task->mode=mode;
 }

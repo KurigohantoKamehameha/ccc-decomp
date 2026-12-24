@@ -1,34 +1,6 @@
 #include "game/funcs.h"
 #include "game/layout.h"
-
-typedef struct {
-    char data[0x50];
-} Panel;
-
-typedef struct {
-    char pad00[0x44];
-    void *vtable;
-    char pad48[8];
-    Layout control;
-    char memberB0[0x30];
-    char memberE0[0x130];
-    char member210[0xC];
-    char member21C[0x24];
-    Layout background;
-    Layout foreground;
-    Panel row300[3];
-    Panel row3F0[2];
-    Panel row490[7];
-    Panel row6C0[7];
-    Panel row8F0[7];
-    Panel rowB20[2];
-    Panel rowBC0[2];
-    Panel panel;
-    char memberCB0[0x74];
-    char memberD24[0xC];
-    char memberD30[1];
-} PanelScreen;
-
+#include "game/shop.h"
 typedef struct {
     char pad00[8];
     int file;
@@ -51,14 +23,14 @@ extern void PopupDialog_Dtor(void *, int);
 extern void FadeRect_Dtor(void *, int);
 extern void Layout_Dtor(Layout *, int);
 
-void ShopScreen_Dtor(PanelScreen *screen, int flags)
+void ShopScreen_Dtor(Shop *screen, int flags)
 {
     if (!screen) return;
     screen->vtable = Shop_vtable;
-    MenuIndicator_Release(&screen->control);
-    ScrollBar_Release(screen->memberD30);
-    Layout_Release(&screen->foreground);
-    Layout_Release(&screen->background);
+    MenuIndicator_Release(&screen->indicator);
+    ScrollBar_Release(((char *)&screen->scrollBar));
+    Layout_Release(&screen->layout2A0);
+    Layout_Release(&screen->layout);
     ScreenResources *resources = &g_ShopFiles;
     if (resources->file) {
         File_Free(resources->file);
@@ -71,24 +43,24 @@ void ShopScreen_Dtor(PanelScreen *screen, int flags)
     ResTable_Remove(0x402);
     LayoutRes_Unload(0x404);
     LayoutRes_Unload(0x403);
-    ScrollBar_Dtor(screen->memberD30, 2);
-    FileBuf_Dtor(screen->memberD24, 2);
-    ShopState_Dtor(screen->memberCB0, 2);
-    Surface_Dtor(&screen->panel, 2);
-    __vec_delete(screen->rowBC0, 2, sizeof(Panel), Surface_Dtor, 0, 0);
-    __vec_delete(screen->rowB20, 2, sizeof(Panel), Surface_Dtor, 0, 0);
-    __vec_delete(screen->row8F0, 7, sizeof(Panel), Surface_Dtor, 0, 0);
-    __vec_delete(screen->row6C0, 7, sizeof(Panel), Surface_Dtor, 0, 0);
-    __vec_delete(screen->row490, 7, sizeof(Panel), Surface_Dtor, 0, 0);
-    __vec_delete(screen->row3F0, 2, sizeof(Panel), Surface_Dtor, 0, 0);
-    __vec_delete(screen->row300, 3, sizeof(Panel), Surface_Dtor, 0, 0);
-    Layout_Delete(&screen->foreground, 2);
-    Layout_Delete(&screen->background, 2);
-    ListCursor_Dtor(screen->member21C, 2);
-    ListCursor_Dtor(screen->member210, 2);
-    PopupDialog_Dtor(screen->memberE0, 2);
-    FadeRect_Dtor(screen->memberB0, 2);
-    Layout_Dtor(&screen->control, 2);
+    ScrollBar_Dtor(((char *)&screen->scrollBar), 2);
+    FileBuf_Dtor(((char *)&screen->text), 2);
+    ShopState_Dtor(((char *)&screen->state), 2);
+    Surface_Dtor(&screen->surfaceC60, 2);
+    __vec_delete(screen->surfacesBC0, 2, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->surfacesB20, 2, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->surfaces8F0, 7, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->surfaces6C0, 7, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->surfaces490, 7, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->surfaces3F0, 2, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->surfaces300, 3, sizeof(Surface), Surface_Dtor, 0, 0);
+    Layout_Delete(&screen->layout2A0, 2);
+    Layout_Delete(&screen->layout, 2);
+    ListCursor_Dtor(((char *)&screen->cursor2), 2);
+    ListCursor_Dtor(((char *)&screen->cursor), 2);
+    PopupDialog_Dtor(((char *)&screen->dialog), 2);
+    FadeRect_Dtor(((char *)&screen->fade), 2);
+    Layout_Dtor(&screen->indicator, 2);
     List_Release(screen, 0);
     if (flags & 1) Mem_Free(screen);
 }

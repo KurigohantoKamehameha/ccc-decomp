@@ -1,12 +1,11 @@
 #include "game/save.h"
-typedef struct { int type, index; char pad[0x54]; int price; } Item;
-
+#include "game/shop.h"
 extern int Shop_IsSoldOut(int, int);
 extern int Inventory_GetFreeSpace(int, int);
-int Shop_CanBuyItem(Item *item, int count, int *remaining)
+int Shop_CanBuyItem(Shop *item, int count, int *remaining)
 {
-    if (item && !Shop_IsSoldOut(item->type, item->index) && Inventory_GetFreeSpace(item->type, item->index) > 0) {
-        int price = item->price * count;
+    if (item && !Shop_IsSoldOut(item->f0, item->f4) && Inventory_GetFreeSpace(item->f0, item->f4) > 0) {
+        int price = item->indicator.resourceId * count;
         int money = g_Save.money;
         if (remaining)
             *remaining = money - price;

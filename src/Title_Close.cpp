@@ -1,19 +1,13 @@
 #include "game/funcs.h"
 #include "game/vec.h"
-
+#include "game/title_screen.h"
 struct Camera {
     char pad0[0x330];
     Vec3W near;
     Vec3W far;
 };
-struct Shop {
-    char pad0[0x34];
-    unsigned char dead;
-    char pad35[0x2B];
-    int mob0;
-    int mob1;
-};
-extern "C" Shop *g_Title;
+
+extern "C" Title *g_Title;
 extern "C" Camera *g_Camera;
 extern "C" void *g_Sound;
 extern "C" int g_TitleEffectPack;
@@ -56,9 +50,9 @@ extern "C" void Title_Close(void)
     LayoutRes_Unload(0x42);
     TexBank_Free(0x10E);
     ResTable_Remove(0x1B);
-    Mob_Delete(g_Title->mob0);
-    Mob_Delete(g_Title->mob1);
-    g_Title->dead = 1;
+    Mob_Delete((*(int *)&g_Title->f60));
+    Mob_Delete(g_Title->f64);
+    g_Title->done = 1;
     g_Title = 0;
     func_0896C324(0);
 }

@@ -1,48 +1,38 @@
 #include "game/layout.h"
-
-typedef struct {
-    char task[0x10]; Layout layout; Layout extra;
-    float x, y;
-    char padD8[8];
-    int values[6];
-    int fF8, fFC, f100, f104, f108, f10C;
-    float f110;
-    int f114, f118, f11C;
-    unsigned char f120, f121;
-} State;
-extern void FileBuf_Ctor(State *);
+#include "game/popup_dialog.h"
+extern void FileBuf_Ctor(PopupDialog *);
 extern void Layout_Init(Layout *);
 extern void Layout_Ctor(Layout *);
-extern void FileRef_Set(State *, int, int);
+extern void FileRef_Set(PopupDialog *, int, int);
 extern int g_DialogText, g_DialogTextSize;
-extern void PopupDialog_SetNoPause(State *, int), PopupDialog_SetMode(State *, int);
-State *PopupDialog_CtorEx(State *self, int mode, int arg)
+extern void PopupDialog_SetNoPause(PopupDialog *, int), PopupDialog_SetMode(PopupDialog *, int);
+PopupDialog *PopupDialog_CtorEx(PopupDialog *self, int mode, int arg)
 {
     int i;
-    State *p;
+    PopupDialog *p;
     FileBuf_Ctor(self);
     Layout_Init(&self->layout);
-    Layout_Ctor(&self->extra);
-    self->x = 0;
-    self->y = 0;
-    self->fF8 = 0;
-    self->fFC = -1;
-    self->f100 = 0;
-    self->f104 = -1;
-    self->f108 = 3;
-    self->f10C = -1;
-    self->f110 = 0;
-    self->f114 = 1;
-    self->f118 = -1;
-    self->f11C = -1;
-    self->f120 = 0;
-    self->f121 = 0;
+    Layout_Ctor(&self->indicator);
+    self->offset.x = 0;
+    self->offset.y = 0;
+    self->noPause = 0;
+    self->mode = -1;
+    self->state = 0;
+    self->choice = -1;
+    self->yesSound = 3;
+    self->noSound = -1;
+    self->fade = 0;
+    self->layer = 1;
+    self->icon1 = -1;
+    self->icon2 = -1;
+    self->hideDim = 0;
+    self->motionStarted = 0;
     i = 0;
     p = self;
     do {
-        p->values[0] = 0;
+        p->messages[0] = 0;
         ++i;
-        p = (State *)((char *)p + 4);
+        p = (PopupDialog *)((char *)p + 4);
     } while (i < 6);
     FileRef_Set(self, g_DialogText, g_DialogTextSize);
     PopupDialog_SetNoPause(self, arg);

@@ -12,7 +12,7 @@ int FileBuf_Ctor();
 int PopupDialog_Ctor();
 int PopupDialog_SetNoPause();
 int PopupDialog_SetMode();
-int PopupDialog_SetSelection();
+int PopupDialog_SetLayer();
 int Layout_Ctor();
 int ScrollBar_Ctor();
 int Layout_Init();
@@ -54,7 +54,7 @@ int EquipMenu_Ctor(int param_1,undefined4 param_2,undefined4 param_3)
   Task_SetPriority(param_1,7);
   PopupDialog_SetNoPause(iVar1,1);
   PopupDialog_SetMode(iVar1,1);
-  PopupDialog_SetSelection(iVar1,1);
+  PopupDialog_SetLayer(iVar1,1);
   Task_SetState(param_1 + 0x8ec,&EquipMenu_LoadPack_method,0);
   return param_1;
 }

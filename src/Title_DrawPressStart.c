@@ -1,3 +1,5 @@
+#include "game/title_screen.h"
+
 typedef union {
     unsigned int word;
     unsigned char channel[4];
@@ -9,12 +11,7 @@ typedef struct {
     Mob *mob;
 } Scene;
 
-typedef struct {
-    char pad00[0x60];
-    Scene *scene;
-    char pad64[0x44];
-    int frame;
-} Title;
+
 
 extern const char s_list_add[1];
 extern const char s_press[1];
@@ -25,7 +22,7 @@ extern void Mob_SetPartColor(Mob *, int, Color);
 void Title_DrawPressStart(Title *title)
 {
     Color color;
-    int frame = title->frame;
+    int frame = title->fA8;
     float alpha;
     if (frame <= 20) {
         alpha = 1.0f - 0.4f * frame / 20.0f;
@@ -33,19 +30,19 @@ void Title_DrawPressStart(Title *title)
         alpha = 0.4f * (frame - 20) / 20.0f + 0.6f;
     }
     {
-        int part = Mob_FindPart(title->scene->mob, s_list_add);
+        int part = Mob_FindPart(((Scene *)title->f60)->mob, s_list_add);
         if (part) {
-            color = Mob_GetPartColor(title->scene->mob, part);
+            color = Mob_GetPartColor(((Scene *)title->f60)->mob, part);
             color.channel[3] = (unsigned char)(int)(color.channel[3] * alpha);
-            Mob_SetPartColor(title->scene->mob, part, color);
+            Mob_SetPartColor(((Scene *)title->f60)->mob, part, color);
         }
     }
     {
-        int part = Mob_FindPart(title->scene->mob, s_press);
+        int part = Mob_FindPart(((Scene *)title->f60)->mob, s_press);
         if (part) {
-            color = Mob_GetPartColor(title->scene->mob, part);
+            color = Mob_GetPartColor(((Scene *)title->f60)->mob, part);
             color.channel[3] = (unsigned char)(int)(color.channel[3] * alpha);
-            Mob_SetPartColor(title->scene->mob, part, color);
+            Mob_SetPartColor(((Scene *)title->f60)->mob, part, color);
         }
     }
 }

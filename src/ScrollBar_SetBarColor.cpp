@@ -1,2 +1,3 @@
-struct S { char pad[0x28]; int v; };
-extern "C" void ScrollBar_SetBarColor(S* s, int x){ s->v = x; }
+#include "game/scroll_bar.h"
+
+extern "C" void ScrollBar_SetBarColor(ScrollBar* s, int x){ s->current.barColor = x; }

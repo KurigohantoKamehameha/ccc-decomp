@@ -1,15 +1,15 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/layout.h"
-typedef struct { char pad[0x50]; Layout layout; char padB0[0x18]; unsigned int flags; } State;
+#include "game/skill_icon.h"
 extern int Ui_AreAllDone(void);
 extern int GameUi_GetNamePlateLayer(void);
 extern int GameUi_GetDialogFrameLayer(void);
 extern void Layout_SetLayer(Layout *, int);
-void SkillIcon_Draw(State *s)
+void SkillIcon_Draw(SkillIcon *s)
 {
     int update = 0;
-    if (s->flags & 7)
+    if (s->fC8 & 7)
         update = 1;
     if (!Ui_AreAllDone())
         update = 0;
@@ -26,5 +26,5 @@ void SkillIcon_Draw(State *s)
         }
         Layout_Draw(layout);
     }
-    s->flags &= 8;
+    s->fC8 &= 8;
 }

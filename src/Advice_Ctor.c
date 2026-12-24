@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/layout.h"
+#include "game/advice.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -13,15 +14,15 @@ void Task_SetPriority(int param_1,int param_2);
 undefined4 * AdviceState_Ctor(undefined4 *param_1);
 void Advice_SetState(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
-int Advice_Ctor(int param_1)
+int Advice_Ctor(Advice *param_1)
 
 {
   List_Init(param_1,0);
-  *(undefined **)(param_1 + 0x44) = &Advice_vtable;
-  Layout_Init((Layout *)(param_1 + 0x50));
-  AdviceState_Ctor(param_1 + 0xb0);
+  param_1->vtable = &Advice_vtable;
+  Layout_Init((Layout *)((char *)&param_1->layout));
+  AdviceState_Ctor((char *)&param_1->state);
   List_PushBack(g_TaskList,param_1);
   Task_SetPriority(param_1,7);
-  Advice_SetState(param_1 + 0xb0,&Advice_LoadPack_method,0);
+  Advice_SetState( (char *)&param_1->state,&Advice_LoadPack_method,0);
   return param_1;
 }

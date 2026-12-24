@@ -1,14 +1,5 @@
 #include "game/layout_funcs.h"
-typedef struct {
-    char pad[0x50];
-    Layout layout;
-    char padB0[0x60];
-    char data[0x3C];
-    char sequence[0x10];
-    int step;
-    char pad160[0x140];
-    int mode;
-} SaveMenu;
+#include "game/save_menu.h"
 extern int Layout_IsMotionStop(Layout *);
 extern void FadeRect_FadeOut(void *);
 extern void SaveMenu_SetState(void *, const char *, int);
@@ -17,17 +8,17 @@ extern const char SaveMenu_Unload_method[1];
 
 void SaveMenu_UpdateClose(SaveMenu *menu)
 {
-    switch (menu->step) {
+    switch (menu->state.phase) {
     case 0:
         Layout_PlayMotion(&menu->layout, 3, 1, 0);
         if (menu->mode == 4) {
-            FadeRect_FadeOut(menu->data);
+            FadeRect_FadeOut(((char *)&menu->fade));
         }
-        SaveMenu_SetPhase(menu->sequence, 1);
+        SaveMenu_SetPhase(((char *)&menu->state), 1);
         break;
     case 1:
         if (Layout_IsMotionStop(&menu->layout)) {
-            SaveMenu_SetState(menu->sequence, SaveMenu_Unload_method, 0);
+            SaveMenu_SetState(((char *)&menu->state), SaveMenu_Unload_method, 0);
         }
         break;
     }

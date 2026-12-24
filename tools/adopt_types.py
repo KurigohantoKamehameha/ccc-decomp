@@ -208,7 +208,9 @@ def rewrite(text, ptype, tname, header, ctx):
     others = {v for t, v in re.findall(r'\b(\w+)\s*[*&]?\s*\b(\w+)\s*(?=[;,=)\[])', rest) if t in bodies and t != ptype}
     others -= {v for v in re.findall(r'\b%s\s*[*&]\s*(\w+)' % re.escape(ptype), rest)}
     for f, cast in whole.items():
-        new = re.sub(r'(&?)\b((?:\w+(?:\([^()]*\))?(?:\[[^\]]*\])?(?:->|\.))+)%s\b(?!\s*[.\[])' % re.escape(f), lambda m: m.group(0) if re.match(r'\w+', m.group(2)).group(0) in others and m.group(2).count('->') + m.group(2).count('.') == 1
+        tail = '' if cast.startswith('!') else r'(?!\s*[.\[])'
+        cast = cast.lstrip('!')
+        new = re.sub(r'(&?)\b((?:\w+(?:\([^()]*\))?(?:\[[^\]]*\])?(?:->|\.))+)%s\b%s' % (re.escape(f), tail), lambda m: m.group(0) if re.match(r'\w+', m.group(2)).group(0) in others and m.group(2).count('->') + m.group(2).count('.') == 1
                      else '(%s)' % (cast % m.group(2)) if not m.group(1)
                      else '(%s)' % (cast % m.group(2)).lstrip('*'), new)
     mine = set(re.findall(r'\b%s\s*[*&]\s*(\w+)' % re.escape(ptype), text))

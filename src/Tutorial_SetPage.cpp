@@ -1,13 +1,14 @@
-struct S { char p[0x48]; int page, state; };
-extern "C" { void Tutorial_LoadPack(S *, int);
-void Tutorial_SetPage(S *s, int page)
+#include "game/tutorial.h"
+
+extern "C" { void Tutorial_LoadPack(Tutorial *, int);
+void Tutorial_SetPage(Tutorial *s, int page)
 {
     int p = page;
-    s->page = page;
+    s->f48 = page;
     if (page < 0 || (int)p > 72) {
-        s->state = 7;
+        s->f4C = 7;
     } else {
-        s->state = 0;
+        s->f4C = 0;
         Tutorial_LoadPack(s, p);
     }
 } }

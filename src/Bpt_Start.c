@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/bpt.h"
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -6,18 +7,18 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 int Task_SetEnabled();
 
-void Bpt_Start(int param_1,undefined4 param_2,undefined4 param_3)
+void Bpt_Start(Bpt *param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
 
-  *(undefined4 *)(param_1 + 0x5c) = param_2;
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  *(undefined4 *)(param_1 + 0x50) = 0;
-  *(undefined4 *)(param_1 + 0x54) = 0;
-  *(undefined4 *)(param_1 + 0x58) = param_3;
+  param_1->f5C = param_2;
+  param_1->f48 = 0;
+  param_1->f50 = 0;
+  param_1->f54 = 0;
+  param_1->f58 = param_3;
   uVar1 = Text_Parse(param_2,0xffffffff,0xffffffff,0xffffffff,0xffffffff,0,0,0,0,0,10);
-  *(undefined4 *)(param_1 + 0x4c) = uVar1;
+  param_1->f4C = uVar1;
   Task_SetEnabled(param_1,1);
   return;
 }

@@ -1,6 +1,5 @@
 #include "game/layout.h"
-
-struct T { char p0[0x44]; void *f44; };
+#include "game/option_menu.h"
 extern "C" char OptionMenu_vtable[1];
 extern "C" void FileBuf_Dtor(void *, int);
 extern "C" void Layout_Dtor(void *, int);
@@ -10,4 +9,4 @@ extern "C" void __vec_delete(void *, int, int, void *, int, int);
 extern "C" void OptionMenuState_Dtor(void *, int);
 extern "C" void Surface_Dtor(void);
 extern "C" void Mem_Free(void *);
-extern "C" void OptionMenu_Dtor(struct T *t, int f){ if (t) { t->f44 = (void *)OptionMenu_vtable; OptionMenuState_Dtor(((char *)t + 0x85C), 2); FileBuf_Dtor(((char *)t + 0x850), 2); Layout_Dtor(((char *)t + 0x7F0), 2); __vec_delete(((char *)t + 0x750), 2, 0x50, Surface_Dtor, 0, 0); __vec_delete(((char *)t + 0x430), 0xA, 0x50, Surface_Dtor, 0, 0); __vec_delete(((char *)t + 0x110), 0xA, 0x50, Surface_Dtor, 0, 0); Layout_Delete(((char *)t + 0xB0), 2); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void OptionMenu_Dtor(struct OptionMenu *t, int f){ if (t) { t->vtable = (void *)OptionMenu_vtable; OptionMenuState_Dtor(((char *)t + 0x85C), 2); FileBuf_Dtor(((char *)t + 0x850), 2); Layout_Dtor(((char *)t + 0x7F0), 2); __vec_delete(((char *)t + 0x750), 2, 0x50, Surface_Dtor, 0, 0); __vec_delete(((char *)t + 0x430), 0xA, 0x50, Surface_Dtor, 0, 0); __vec_delete(((char *)t + 0x110), 0xA, 0x50, Surface_Dtor, 0, 0); Layout_Delete(((char *)t + 0xB0), 2); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }

@@ -1,5 +1,6 @@
 #include "game/funcs.h"
+#include "game/progress.h"
 extern "C" char Progress_ReleasePack_method[];
 extern "C" int ResTable_Remove(int);
-extern "C" int Progress_SetState(int, void*, int);
-extern "C" int Progress_Unload(int p0){ Layout_Release((void *)((p0 + 80))); TexBank_Free(0x192); ResTable_Remove(0x443); LayoutRes_Unload(0x443); int r4 = Progress_SetState((p0 + 176), (&Progress_ReleasePack_method), 0); return r4; }
+extern "C" int Progress_SetState(void *, void*, int);
+extern "C" int Progress_Unload(Progress *p0){ Layout_Release((void *)(((char *)&p0->layout))); TexBank_Free(0x192); ResTable_Remove(0x443); LayoutRes_Unload(0x443); int r4 = Progress_SetState(((char *)&p0->state), (&Progress_ReleasePack_method), 0); return r4; }
