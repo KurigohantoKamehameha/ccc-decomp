@@ -12,7 +12,7 @@ const char *Chunk_Find(void *, int); int Text_MeasureExpanded(const char *, int)
 void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int);
 }
 inline V DigitSize() { V r(g_SmallDigitWidth, D_089B85DC); return r; }
-extern "C" void Shop_DrawConfirmText(S *s, int a, int b, int c, int d, int id, const char *extra)
+extern "C" void Shop_DrawConfirmText(S *s, int val, int b, int c, int d, int id, const char *extra)
 {
     const char *text = Chunk_Find(s->fD24, id);
     V size;
@@ -40,7 +40,7 @@ extern "C" void Shop_DrawConfirmText(S *s, int a, int b, int c, int d, int id, c
     t.x += 8.0f;
     t.y += -2.0f;
     Color k = Layout_GetPartColorNamed(l, g_ShopSharNo0100Part);
-    Number_DrawEx(g_ShopDigitImages, &(size = DigitSize()), &t, a, 1, 1, k.word, 1, 15, 0, 0);
+    Number_DrawEx(g_ShopDigitImages, &(size = DigitSize()), &t, val, 1, 1, k.word, 1, 15, 0, 0);
     Layout_GetPartPos(l, Layout_FindPart(l, g_ShopSharNo0101Part), &t);
     t.x += 8.0f;
     t.y += -2.0f;

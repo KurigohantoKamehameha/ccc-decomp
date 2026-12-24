@@ -13,14 +13,15 @@ extern "C" {
 #endif
 extern M2C_UNK D_FFFF7FFF;
 
-s32 Actor_GetForcedAction(Actor *arg0) {
+s32 Actor_GetForcedAction(Actor *actor)
+{
     s32 temp_a1;
 
-    temp_a1 = arg0->stateFlags;
+    temp_a1 = actor->stateFlags;
     if (!(temp_a1 & 0x8000)) {
         return -1;
     }
-    arg0->stateFlags = (s32) (temp_a1 & (s32) &D_FFFF7FFF);
+    actor->stateFlags = (s32) (temp_a1 & (s32) &D_FFFF7FFF);
     return 0xF;
 }
 

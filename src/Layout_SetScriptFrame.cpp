@@ -1,11 +1,11 @@
 #include "game/layout_funcs.h"
 
-extern "C" int Layout_SetScriptFrame(Layout *l, int bank)
+extern "C" int Layout_SetScriptFrame(Layout *layout, int bank)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return 0;
-    if (!l->mob->layout)
+    if (!layout->mob->layout)
         return 0;
-    Mob_SetFrame(l->mob->layout, bank);
+    Mob_SetFrame(layout->mob->layout, bank);
     return 1;
 }

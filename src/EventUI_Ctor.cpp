@@ -18,18 +18,19 @@ void * EventUIState_Ctor(void *);
 extern s32 g_TaskList;
 extern M2C_UNK EventUI_vtable;
 
-void *EventUI_Ctor(EventUI *arg0) {
-    List_Init(arg0, 0);
-    arg0->vtable = &EventUI_vtable;
-    Layout_Init(((void *)((char *)&arg0->layout)));
-    EventUIState_Ctor(((void *)((char *)&arg0->state)));
-    arg0->image = 0;
-    arg0->motion = 0;
-    arg0->partImage = 0;
-    arg0->keepMotion = 0;
-    List_PushBack(g_TaskList, (int)(arg0));
-    Task_SetPriority(arg0, 7);
-    return arg0;
+void *EventUI_Ctor(EventUI *event)
+{
+    List_Init(event, 0);
+    event->vtable = &EventUI_vtable;
+    Layout_Init(((void *)((char *)&event->layout)));
+    EventUIState_Ctor(((void *)((char *)&event->state)));
+    event->image = 0;
+    event->motion = 0;
+    event->partImage = 0;
+    event->keepMotion = 0;
+    List_PushBack(g_TaskList, (int)(event));
+    Task_SetPriority(event, 7);
+    return event;
 }
 
 #ifdef __cplusplus

@@ -11,12 +11,13 @@ extern "C" {
 #endif
 int MainMenuPacks_Request(void);
 int SgPack_Request(void);
-void MainMenu_RequestEquip(MainMenu *arg0) {
-    if (arg0->equipRequested == 0) {
+void MainMenu_RequestEquip(MainMenu *menu)
+{
+    if (menu->equipRequested == 0) {
         MainMenuPacks_Request();
         SgPack_Request();
         Equip_RequestPack();
-        arg0->equipRequested = 1U;
+        menu->equipRequested = 1U;
     }
 }
 

@@ -4,14 +4,14 @@
 extern "C" {
 
 int Chara_GetKind(Actor *);
-int BattleUnit_GetAtkId(BattleUnit *u, int idx)
+int BattleUnit_GetAtkId(BattleUnit *unit, int idx)
 {
     int r = -1;
     short *a = 0;
     short *b = 0;
-    switch (Chara_GetKind(u->actor)) {
-    case 1: a = (short *)u->actor->skillTable; break;
-    case 2: b = (short *)u->actor->skillTable; break;
+    switch (Chara_GetKind(unit->actor)) {
+    case 1: a = (short *)unit->actor->skillTable; break;
+    case 2: b = (short *)unit->actor->skillTable; break;
     }
     if (!a && !b) return -1;
     switch (idx) {

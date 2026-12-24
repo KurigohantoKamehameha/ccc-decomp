@@ -17,18 +17,18 @@ void BattleHud_HideLog(void *);
 void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
 }
 inline void Se(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
-extern "C" bool Battle_CheckDown(Battle *b, bool quick)
+extern "C" bool Battle_CheckDown(Battle *battle, bool quick)
 {
     BattleUnit*w;
     int who;
     int n = 0;
     bool up = 0;
-    Units *lp = ((Units *)b->units);
+    Units *lp = ((Units *)battle->units);
     int i = 0;
     Units &l = *lp;
     while (1 >= i)
     {
-        if (Battle_CheckUnitDown(b, i, quick))
+        if (Battle_CheckUnitDown(battle, i, quick))
         {
             n++;
             if (!quick && i == 1 && 1 == n)
@@ -50,17 +50,17 @@ extern "C" bool Battle_CheckDown(Battle *b, bool quick)
     if (!quick)
     {
         who = -1;
-        if (b->revived[0] && b->revived[1])
+        if (battle->revived[0] && battle->revived[1])
         {
         }
         else
-            if (b->revived[0] && n == 1)
+            if (battle->revived[0] && n == 1)
             {
                 who = 0;
                 l.u[0]->downed = 1;
             }
             else
-                if (b->revived[1] && n == 1)
+                if (battle->revived[1] && n == 1)
                 {
                     who = 1;
                     l.u[1]->downed = 1;
@@ -75,18 +75,18 @@ extern "C" bool Battle_CheckDown(Battle *b, bool quick)
         {
             BattleUnit *u = l.At(who);
             int hp = Chara_GetMaxHp(((int)u->actor));
-            hp = (int)((hp * b->reviveHpPercent[who]) / 100.0f);
+            hp = (int)((hp * battle->reviveHpPercent[who]) / 100.0f);
             Chara_SetHp(((int)u->actor), hp);
         }
     }
     bool q_any = n > 0;
     if (!quick && q_any)
     {
-        b->fF0 |= 1;
+        battle->fF0 |= 1;
         if (up)
         {
-            BattleHud_SetHelpText(((void *)b->hud), 0, 0);
-            BattleHud_HideLog(((void *)b->hud));
+            BattleHud_SetHelpText(((void *)battle->hud), 0, 0);
+            BattleHud_HideLog(((void *)battle->hud));
             Se(0x4C, 1);
         }
     }

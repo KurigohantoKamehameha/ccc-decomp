@@ -14,41 +14,41 @@ void BattleProp_Dtor(int, int);
 void Chara_ReleaseMotion(Actor *);
 void Chara_ReleaseResources(Actor *, int);
 }
-extern "C" void BattleUnit_Release(BattleUnit *s)
+extern "C" void BattleUnit_Release(BattleUnit *unit)
 {
-    BattleUnit_ReleaseHougu(s);
-    BattleUnit_FreeCamBank(s);
-    BattleUnit_DeleteAllEffects(s);
+    BattleUnit_ReleaseHougu(unit);
+    BattleUnit_FreeCamBank(unit);
+    BattleUnit_DeleteAllEffects(unit);
     List<BattleFilePtr>::iterator it;
-    it = s->files.begin();
-    while (it != s->files.end()) {
+    it = unit->files.begin();
+    while (it != unit->files.end()) {
         struct BattleFile *file = *it;
         EffectSystem_RemovePack(file);
         File_Free(file);
-        it = s->files.erase(it);
+        it = unit->files.erase(it);
     }
-    List_ClearNoFail_0899FE98(&s->files);
-    Actor_ShowWeapon(s->actor, 0, 0);
-    Actor_ShowWeapon(s->actor, 1, 0);
-    Actor_ShowWeapon(s->actor, 2, 0);
-    Actor_ShowWeapon(s->actor, 3, 0);
-    Actor_ShowWeapon(s->actor, 4, 0);
-    Actor_ShowWeapon(s->actor, 5, 0);
-    Actor_ShowWeapon(s->actor, 6, 0);
-    if (s->script) {
-        Script_Dtor(s->script, 3);
-        s->script = 0;
+    List_ClearNoFail_0899FE98(&unit->files);
+    Actor_ShowWeapon(unit->actor, 0, 0);
+    Actor_ShowWeapon(unit->actor, 1, 0);
+    Actor_ShowWeapon(unit->actor, 2, 0);
+    Actor_ShowWeapon(unit->actor, 3, 0);
+    Actor_ShowWeapon(unit->actor, 4, 0);
+    Actor_ShowWeapon(unit->actor, 5, 0);
+    Actor_ShowWeapon(unit->actor, 6, 0);
+    if (unit->script) {
+        Script_Dtor(unit->script, 3);
+        unit->script = 0;
     }
-    BattleUnit_DeleteProp(s);
-    if (s->prop) {
-        BattleProp_Dtor(s->prop, 3);
-        s->prop = 0;
+    BattleUnit_DeleteProp(unit);
+    if (unit->prop) {
+        BattleProp_Dtor(unit->prop, 3);
+        unit->prop = 0;
     }
-    Chara_ReleaseMotion(s->actor);
-    if (s->actor->skillTable) {
-        Mem_Free(s->actor->skillTable);
-        s->actor->skillTable = 0;
+    Chara_ReleaseMotion(unit->actor);
+    if (unit->actor->skillTable) {
+        Mem_Free(unit->actor->skillTable);
+        unit->actor->skillTable = 0;
     }
-    Chara_ReleaseResources(s->actor, 0);
-    s->actor = 0;
+    Chara_ReleaseResources(unit->actor, 0);
+    unit->actor = 0;
 }

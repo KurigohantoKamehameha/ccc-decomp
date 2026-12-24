@@ -19,64 +19,64 @@ int Battle_GetActionIdx(void);
 Side Battle_GetSide(int);
 }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
-extern "C" void BattleHud_UpdateLog(BattleHud *s)
+extern "C" void BattleHud_UpdateLog(BattleHud *hud)
 {
-    if (s->logId != -1) {
-        s->logFrame++;
-        s->logFrame = Clamp(s->logFrame, 0, 4);
+    if (hud->logId != -1) {
+        hud->logFrame++;
+        hud->logFrame = Clamp(hud->logFrame, 0, 4);
     }
-    BattleHud_HideLogParts(s);
-    Layout_ShowPartNamed(&s->helpLayout, s_log_pc_bg, true);
-    Layout_ShowPartNamed(&s->helpLayout, s_log_enm_bg, true);
-    Layout_ShowPartNamed(&s->helpLayout, s_cmd_pc_00, true);
-    Layout_ShowPartNamed(&s->helpLayout, s_cmd_pc_01, true);
-    Layout_ShowPartNamed(&s->helpLayout, s_cmd_enm_00, true);
-    Layout_ShowPartNamed(&s->helpLayout, s_cmd_enm_01, true);
+    BattleHud_HideLogParts(hud);
+    Layout_ShowPartNamed(&hud->helpLayout, s_log_pc_bg, true);
+    Layout_ShowPartNamed(&hud->helpLayout, s_log_enm_bg, true);
+    Layout_ShowPartNamed(&hud->helpLayout, s_cmd_pc_00, true);
+    Layout_ShowPartNamed(&hud->helpLayout, s_cmd_pc_01, true);
+    Layout_ShowPartNamed(&hud->helpLayout, s_cmd_enm_00, true);
+    Layout_ShowPartNamed(&hud->helpLayout, s_cmd_enm_01, true);
     for (int i = 0; i < 2; i++) {
-        if (s->logSlots[i].d != -1) {
-            Layout_ClearFlags(&s->helpLayout, g_LayoutHidden);
-            int id = s->logSlots[i].a + 0x1F4005C;
+        if (hud->logSlots[i].d != -1) {
+            Layout_ClearFlags(&hud->helpLayout, g_LayoutHidden);
+            int id = hud->logSlots[i].a + 0x1F4005C;
             if (i == 0)
-                Layout_SetPartNamed(&s->helpLayout, s_chain_no_pc, id);
+                Layout_SetPartNamed(&hud->helpLayout, s_chain_no_pc, id);
             else if (i == 1)
-                Layout_SetPartNamed(&s->helpLayout, s_chain_no_enm, id);
+                Layout_SetPartNamed(&hud->helpLayout, s_chain_no_enm, id);
             Battle_GetActionIdx();
             Side a = Battle_GetSide(0);
             Side b = Battle_GetSide(1);
-            if (s->logSlots[i].d == 0) {
-                Layout_PlayMotion(&s->helpLayout, 0x10, 1, 0);
-                s->logSlots[i].d = 4;
-            } else if (s->logSlots[i].d == 1) {
-                if (!Layout_IsPlayingMotion(&s->helpLayout, 0x11))
-                    Layout_PlayMotion(&s->helpLayout, 0x10, 1, 0);
-                s->logSlots[i].d = 4;
-            } else if (s->logSlots[i].d == 2) {
-                if (!Layout_IsPlayingMotion(&s->helpLayout, 0x11))
-                    Layout_PlayMotion(&s->helpLayout, 0x10, 1, 1);
-                s->logSlots[i].d = 5;
-            } else if (s->logSlots[i].d == 3) {
-            } else if (s->logSlots[i].d == 4) {
-                if (Layout_IsMotionStop(&s->helpLayout))
-                    s->logSlots[i].d = 3;
-            } else if (s->logSlots[i].d == 5) {
-                if (Layout_IsMotionStop(&s->helpLayout))
-                    s->logSlots[i].d = -1;
+            if (hud->logSlots[i].d == 0) {
+                Layout_PlayMotion(&hud->helpLayout, 0x10, 1, 0);
+                hud->logSlots[i].d = 4;
+            } else if (hud->logSlots[i].d == 1) {
+                if (!Layout_IsPlayingMotion(&hud->helpLayout, 0x11))
+                    Layout_PlayMotion(&hud->helpLayout, 0x10, 1, 0);
+                hud->logSlots[i].d = 4;
+            } else if (hud->logSlots[i].d == 2) {
+                if (!Layout_IsPlayingMotion(&hud->helpLayout, 0x11))
+                    Layout_PlayMotion(&hud->helpLayout, 0x10, 1, 1);
+                hud->logSlots[i].d = 5;
+            } else if (hud->logSlots[i].d == 3) {
+            } else if (hud->logSlots[i].d == 4) {
+                if (Layout_IsMotionStop(&hud->helpLayout))
+                    hud->logSlots[i].d = 3;
+            } else if (hud->logSlots[i].d == 5) {
+                if (Layout_IsMotionStop(&hud->helpLayout))
+                    hud->logSlots[i].d = -1;
             }
         }
-        if (s->logTurns[i].id != -1) {
-            if (s->logTurns[i].state == 0) {
-                if (++s->logTurns[i].time > 5) {
-                    s->logTurns[i].state = 1;
-                    s->logTurns[i].time = 0;
+        if (hud->logTurns[i].id != -1) {
+            if (hud->logTurns[i].state == 0) {
+                if (++hud->logTurns[i].time > 5) {
+                    hud->logTurns[i].state = 1;
+                    hud->logTurns[i].time = 0;
                 }
-            } else if (s->logTurns[i].state == 1) {
-                if (++s->logTurns[i].time > 19) {
-                    s->logTurns[i].state = 2;
-                    s->logTurns[i].time = 0;
+            } else if (hud->logTurns[i].state == 1) {
+                if (++hud->logTurns[i].time > 19) {
+                    hud->logTurns[i].state = 2;
+                    hud->logTurns[i].time = 0;
                 }
-            } else if (s->logTurns[i].state == 2) {
-                if (++s->logTurns[i].time > 3)
-                    s->logTurns[i].id = -1;
+            } else if (hud->logTurns[i].state == 2) {
+                if (++hud->logTurns[i].time > 3)
+                    hud->logTurns[i].id = -1;
             }
         }
     }

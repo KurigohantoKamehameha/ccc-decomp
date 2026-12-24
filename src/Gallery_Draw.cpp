@@ -24,10 +24,10 @@ void Layout_ShowPartNamed(Layout *, const char *, bool);
 void Layout_DrawTextNamed(Layout *, const char *, const P2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned char);
 void Surface_Draw(void *);
 }
-extern "C" void Gallery_Draw(GalleryScreen *s)
+extern "C" void Gallery_Draw(GalleryScreen *screen)
 {
     Info info(g_Gallery->info);
-    if (Gallery_IsState(((char *)&s->state), Gallery_UpdateOpen_method) || Gallery_IsState(((char *)&s->state), Gallery_UpdateSelect_method) || Gallery_IsState(((char *)&s->state), Gallery_UpdatePrevPage_method) || Gallery_IsState(((char *)&s->state), Gallery_UpdateNextPage_method) || Gallery_IsState(((char *)&s->state), Gallery_UpdateView_method) || Gallery_IsState(((char *)&s->state), Gallery_UpdateMovie_method) || Gallery_IsState(((char *)&s->state), Gallery_UpdateClose_method)) {
+    if (Gallery_IsState(((char *)&screen->state), Gallery_UpdateOpen_method) || Gallery_IsState(((char *)&screen->state), Gallery_UpdateSelect_method) || Gallery_IsState(((char *)&screen->state), Gallery_UpdatePrevPage_method) || Gallery_IsState(((char *)&screen->state), Gallery_UpdateNextPage_method) || Gallery_IsState(((char *)&screen->state), Gallery_UpdateView_method) || Gallery_IsState(((char *)&screen->state), Gallery_UpdateMovie_method) || Gallery_IsState(((char *)&screen->state), Gallery_UpdateClose_method)) {
         int id;
         if (info.h) {
             id = info.Index();
@@ -37,26 +37,26 @@ extern "C" void Gallery_Draw(GalleryScreen *s)
                 c.a = 0x80;
                 if (i == id)
                     c.a = 0xFF;
-                Layout_SetPartAlphaNamed(&s->layout, n, c.v);
+                Layout_SetPartAlphaNamed(&screen->layout, n, c.v);
             }
         } else {
             for (unsigned int j = 0; j < 6; j++) {
                 Un c;
                 c.a = 0x80;
-                Layout_SetPartAlphaNamed(&s->layout, g_GallerySampleParts[j], c.v);
+                Layout_SetPartAlphaNamed(&screen->layout, g_GallerySampleParts[j], c.v);
             }
         }
-        Layout_Draw(&s->layout);
+        Layout_Draw(&screen->layout);
         int e = info.e;
         int idx = info.Index();
         id = 100;
-        if (Gallery_IsEntryUnlocked(s, e, idx)) id = info.e * 6 + info.a * 2 + info.b;
-        else if (func_0887A35C(s, e, idx)) id = 0x65;
-        const char *text = Chunk_Find(((char *)&s->text), id);
+        if (Gallery_IsEntryUnlocked(screen, e, idx)) id = info.e * 6 + info.a * 2 + info.b;
+        else if (func_0887A35C(screen, e, idx)) id = 0x65;
+        const char *text = Chunk_Find(((char *)&screen->text), id);
         if (text) {
-            Layout_ShowPartNamed(&s->layout, g_GalleryHelp00Part, true);
-            Layout_DrawTextNamed(&s->layout, g_GalleryHelp01Part, &g_LayoutTextScale, text, &P2(0.0f, g_LayoutTextOffsetY + 1.0f), 0, 3, 0xFFFFFFFF, 0);
-        } else Layout_ShowPartNamed(&s->layout, g_GalleryHelp00Part, false);
-        if (Gallery_IsState(((char *)&s->state), Gallery_UpdateView_method)) Surface_Draw(((char *)&s->image));
+            Layout_ShowPartNamed(&screen->layout, g_GalleryHelp00Part, true);
+            Layout_DrawTextNamed(&screen->layout, g_GalleryHelp01Part, &g_LayoutTextScale, text, &P2(0.0f, g_LayoutTextOffsetY + 1.0f), 0, 3, 0xFFFFFFFF, 0);
+        } else Layout_ShowPartNamed(&screen->layout, g_GalleryHelp00Part, false);
+        if (Gallery_IsState(((char *)&screen->state), Gallery_UpdateView_method)) Surface_Draw(((char *)&screen->image));
     }
 }

@@ -12,33 +12,33 @@ void BattleHud_ShowExtraAttack(BattleHudView *);
 void Sound_PlaySeIndex(void *, int, int, int, int, int);
 void Battle_PlayExtraAttackTalk(int, int, BattleUnit *, int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-void Battle_StartExtraAttack(Battle *b)
+void Battle_StartExtraAttack(Battle *battle)
 {
-    BattleUnit *unit = At(b->units, b->extraAttacker);
+    BattleUnit *unit = At(battle->units, battle->extraAttacker);
     unit->f124C = 0;
     unit->damageTotal = 0;
     unit->hitFlags = 0;
     int f4 = ((int)unit->foe);
-    int n = ++b->side[b->extraAttacker].extraAttackCount;
+    int n = ++battle->side[battle->extraAttacker].extraAttackCount;
     if (n == 1) {
-        b->stateFlags |= 4;
-        if (Battle_SetUnitAction(b, b->extraAttacker, 0x12, 1, 1, 0))
-            Battle_PrepareUnitHit(b, b->extraAttacker, 0, 0);
+        battle->stateFlags |= 4;
+        if (Battle_SetUnitAction(battle, battle->extraAttacker, 0x12, 1, 1, 0))
+            Battle_PrepareUnitHit(battle, battle->extraAttacker, 0, 0);
     } else if (n == 2) {
-        b->stateFlags |= 0x80;
-        if (Battle_SetUnitAction(b, b->extraAttacker, 0x13, 1, 1, 0))
-            Battle_PrepareUnitHit(b, b->extraAttacker, 0, 0);
+        battle->stateFlags |= 0x80;
+        if (Battle_SetUnitAction(battle, battle->extraAttacker, 0x13, 1, 1, 0))
+            Battle_PrepareUnitHit(battle, battle->extraAttacker, 0, 0);
     }
-    BattleHud_ShowExtraAttack(((BattleHudView *)b->hud));
+    BattleHud_ShowExtraAttack(((BattleHudView *)battle->hud));
     int z = 0;
     Sound_PlaySeIndex(g_Sound, 0x22, z, 0, 0x7F, 0x40);
-    BattleHudView *h = ((BattleHudView *)b->hud);
+    BattleHudView *h = ((BattleHudView *)battle->hud);
     h->f88C = 7;
     h->logFrame = 0;
     h->logId = 0;
-    if (b->extraAttacker == 0) {
-        ((BattleHudView *)b->hud)->Set(b->extraAttacker, (b->side[b->extraAttacker].chainCount - 1) % 6 + 1);
+    if (battle->extraAttacker == 0) {
+        ((BattleHudView *)battle->hud)->Set(battle->extraAttacker, (battle->side[battle->extraAttacker].chainCount - 1) % 6 + 1);
     }
-    Battle_PlayExtraAttackTalk(n, b->extraAttacker, unit, f4);
+    Battle_PlayExtraAttackTalk(n, battle->extraAttacker, unit, f4);
 }
 }

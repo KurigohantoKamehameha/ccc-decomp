@@ -15,13 +15,13 @@ void Layout_TryPlayMotion(Layout *, int, int, int);
 int Layout_IsMotionStopAt(Layout *, int);
 void SkillIcon_CallState(void *, int);
 M2C_UNK Layout_Update(Layout *);
-void SkillIcon_Update(SkillIcon *arg0)
+void SkillIcon_Update(SkillIcon *icon)
 {
   unsigned int temp_a0;
   s32 temp_v0;
   Layout *temp_s1;
-  SkillIcon_CallState((void *) ((char *)&arg0->state), (s32) arg0);
-  temp_s1 = (Layout *) ((char *)&arg0->layout);
+  SkillIcon_CallState((void *) ((char *)&icon->state), (s32) icon);
+  temp_s1 = (Layout *) ((char *)&icon->layout);
   if (Layout_IsMotionStopAt(temp_s1, 9) != 0)
   {
     Layout_TryPlayMotion(temp_s1, 0xB, 0, 0);
@@ -31,22 +31,22 @@ void SkillIcon_Update(SkillIcon *arg0)
   {
     if ((*((u8 *) (((s8 *) temp_v0) + 0x1F1))) != 0)
     {
-      SkillIcon_FieldShow(arg0);
+      SkillIcon_FieldShow(icon);
     }
     else
     {
-      SkillIcon_FieldHide(arg0);
+      SkillIcon_FieldHide(icon);
     }
   }
-  temp_a0 = arg0->flags;
+  temp_a0 = icon->flags;
   if ((temp_a0 & 0x20) || (temp_a0 & 8))
   {
-    SkillIcon_PlayIn(arg0);
+    SkillIcon_PlayIn(icon);
   }
   else
     if ((temp_a0 & 0x10) || (temp_a0 & 0x40))
   {
-    SkillIcon_PlayOut(arg0);
+    SkillIcon_PlayOut(icon);
   }
   Layout_Update(temp_s1);
 }

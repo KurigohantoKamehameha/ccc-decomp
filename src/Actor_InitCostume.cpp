@@ -20,14 +20,14 @@ extern "C" void Actor_ApplyLegColor(int, Actor *);
 extern "C" void Chara_SetDeathTextures(void *, int);
 
 extern "C" void Actor_InitCostume(Actor *actor, int mode, int a, int b, int extra,
-                              int first, int second, int x, int y)
+                              int first, int second, int accessoryFlags, int y)
 {
     switch (mode) {
     case 0:
         actor->costumePack = new Pack;
         Actor_SetCostumeTextures(actor, a, b);
         Actor_SetColorIds(actor, first, second);
-        Actor_SetAccessoryFlags(actor, x, y);
+        Actor_SetAccessoryFlags(actor, accessoryFlags, y);
         Actor_ApplyGlassColor(first, actor);
         Actor_ApplyLegColor(second, actor);
         break;
@@ -35,7 +35,7 @@ extern "C" void Actor_InitCostume(Actor *actor, int mode, int a, int b, int extr
         actor->costumePack = new Pack;
         Actor_SetCostumeTextures3(actor, a, b, extra);
         Actor_SetColorIds(actor, first, second);
-        Actor_SetAccessoryFlags(actor, x, y);
+        Actor_SetAccessoryFlags(actor, accessoryFlags, y);
         Actor_ApplyGlassColor(first, actor);
         Actor_ApplyLegColor(second, actor);
         break;

@@ -1,10 +1,10 @@
 #include "game/layout_funcs.h"
 
 template<class T> struct R { T *p; R(T *q) : p(q) {} };
-extern "C" void Layout_SetVar(Layout *l, int var, int value)
+extern "C" void Layout_SetVar(Layout *layout, int var, int value)
 {
     if (var >= 0) {
-        LayoutRes *res = LayoutRes_Find(l->resourceId);
+        LayoutRes *res = LayoutRes_Find(layout->resourceId);
         if (res) {
             R<LayoutRes> saved(res);
             int ok = Mob_CreateVars(res);

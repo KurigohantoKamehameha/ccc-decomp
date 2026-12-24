@@ -10,17 +10,18 @@ extern "C" {
 M2C_UNK Chara_GetMainSkill(s32, s32, s32, s32);
 M2C_UNK Chara_GetSpecialSkill(s32, s32, s32, s32);
 
-void Chara_GetSkill(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void Chara_GetSkill(s32 actor, s32 index, s32 arg2, s32 arg3)
+{
     s32 temp_a2;
     s32 temp_a3;
 
     temp_a3 = arg2 & 0xFF;
     temp_a2 = arg3 & 0xFF;
-    if (arg1 < 0xA) {
-        Chara_GetMainSkill(arg0, arg1, temp_a3, temp_a2);
+    if (index < 0xA) {
+        Chara_GetMainSkill(actor, index, temp_a3, temp_a2);
         return;
     }
-    Chara_GetSpecialSkill(arg0, temp_a3, temp_a2, temp_a3);
+    Chara_GetSpecialSkill(actor, temp_a3, temp_a2, temp_a3);
 }
 
 #ifdef __cplusplus

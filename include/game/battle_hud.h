@@ -53,9 +53,9 @@ typedef struct BattleHud {
     char text[0xC];
     unsigned char f71C;
     char pad71D[0x3];
-    int f720;
-    int f724;
-    int f728;
+    int helpFrame;
+    int helpSide;
+    int helpPart;
     int f72C;
     const char *message;
     int f734;

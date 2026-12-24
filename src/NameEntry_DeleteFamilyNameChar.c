@@ -17,24 +17,24 @@ extern void NameEntry_SetParam(void *, Request *);
 extern const char *g_NameEntryBlankChar;
 extern void *memcpy(void *, const void *, unsigned);
 
-void NameEntry_DeleteFamilyNameChar(Screen *s)
+void NameEntry_DeleteFamilyNameChar(Screen *screen)
 {
-    if (s->first >= 0) {
+    if (screen->first >= 0) {
         Request request;
         int i;
-        request.index = s->request.index;
+        request.index = screen->request.index;
         for (i = 0; i < 12; ++i)
-            request.last[i] = s->request.last[i];
+            request.last[i] = screen->request.last[i];
         for (i = 0; i < 12; ++i)
-            request.first[i] = s->request.first[i];
+            request.first[i] = screen->request.first[i];
         for (i = 0; i < 12; ++i)
-            request.nick[i] = s->request.nick[i];
-        request.x = s->request.x;
-        request.y = s->request.y;
-        memcpy(&request.first[s->first * 2], g_NameEntryBlankChar, 2);
-        --s->first;
-        s->first = s->first < 0 ? 0 : s->first;
-        NameEntry_SetParam(s->state, &request);
+            request.nick[i] = screen->request.nick[i];
+        request.x = screen->request.x;
+        request.y = screen->request.y;
+        memcpy(&request.first[screen->first * 2], g_NameEntryBlankChar, 2);
+        --screen->first;
+        screen->first = screen->first < 0 ? 0 : screen->first;
+        NameEntry_SetParam(screen->state, &request);
         Se_Play(5);
     }
 }

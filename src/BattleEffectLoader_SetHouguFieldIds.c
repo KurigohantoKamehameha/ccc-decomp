@@ -5,7 +5,6 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 
 void BattleEffectLoader_SetHouguFieldIds(int param_1,undefined4 *param_2,uint param_3)
-
 {
   int iVar1;
 

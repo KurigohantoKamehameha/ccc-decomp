@@ -33,48 +33,48 @@ inline BattleUnit *At(Units *p, int i) { if (i < 0 || i >= 4) return 0; return p
 inline BattleUnit *AtP(BattleUnit **p, int i) { return i < 0 || i >= 4 ? 0 : p[i]; }
 inline float Boost(int n) { return ((float)(n * n) + 100.0f) / 100.0f; }
 inline int Resist(BattleUnit *u, int k) { int r = 0; switch (k) { case 1: r = Chara_GetAilmentResist(u->actor); break; case 2: r = Chara_GetEffectResist2(u->actor); break; case 3: r = Chara_GetEffectResist3(u->actor); break; case 4: r = Chara_GetEffectResist4(u->actor); break; case 5: { int x = Chara_GetEffectResist5(u->actor); if (x == 1) r = 0; else r = 255; break; } } return r; }
-extern "C" int BattleUnit_TryAddEffect(BattleUnit *u, int kind, int power, int cmd, int a4, int turns, int a6, int side, bool snd)
+extern "C" int BattleUnit_TryAddEffect(BattleUnit *unit, int kind, int power, int cmd, int a4, int turns, int a6, int side, bool snd)
 {
     if (kind > 0 || kind < 0x3A) {
     Battle *b = Battle_Get();
-    if (b && Chara_GetKind(u->actor)) {
+    if (b && Chara_GetKind(unit->actor)) {
     int pct = 0, grp = 0, res = 0, stat = 0;
     BattleUnit *t = AtP((*(Units *)b->units).u, side);
     bool immune = false;
     switch (kind) {
     case 0x34: grp = 1; pct = power; stat = 1; break;
-    case 1: if (!(Bit(u, 0x40))) pct = power; else immune = true; grp = 1; stat = 1; break;
-    case 2: if (!(Bit(u, 0x40) || (u->ailmentFlags & 1))) pct = power; else immune = true; grp = 1; stat = 1; break;
-    case 0x2F: if (!(Bit(u, 0x40) || (u->ailmentFlags & 1) || Bit(u, 2))) pct = power; else immune = true; grp = 1; stat = 1; break;
-    case 3: if (!(Bit(u, 0x40) || (u->ailmentFlags & 1) || Bit(u, 2) || Bit(u, 0x20))) pct = power; else immune = true; grp = 1; stat = 1; break;
-    case 4: if (!(Bit(u, 0x40) || (u->ailmentFlags & 1) || Bit(u, 2) || Bit(u, 0x20) || Bit(u, 4))) pct = power; else immune = true; grp = 1; stat = 1; break;
+    case 1: if (!(Bit(unit, 0x40))) pct = power; else immune = true; grp = 1; stat = 1; break;
+    case 2: if (!(Bit(unit, 0x40) || (unit->ailmentFlags & 1))) pct = power; else immune = true; grp = 1; stat = 1; break;
+    case 0x2F: if (!(Bit(unit, 0x40) || (unit->ailmentFlags & 1) || Bit(unit, 2))) pct = power; else immune = true; grp = 1; stat = 1; break;
+    case 3: if (!(Bit(unit, 0x40) || (unit->ailmentFlags & 1) || Bit(unit, 2) || Bit(unit, 0x20))) pct = power; else immune = true; grp = 1; stat = 1; break;
+    case 4: if (!(Bit(unit, 0x40) || (unit->ailmentFlags & 1) || Bit(unit, 2) || Bit(unit, 0x20) || Bit(unit, 4))) pct = power; else immune = true; grp = 1; stat = 1; break;
     case 5: case 6: case 7: case 8:
-        if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)b->side).Get(u->side, b->actionIdx))) { pct = power; grp = 2; stat = 1; } else immune = true;
+        if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)b->side).Get(unit->side, b->actionIdx))) { pct = power; grp = 2; stat = 1; } else immune = true;
         break;
     case 9:
-        if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)b->side).Get(u->side, b->actionIdx))) {
-            if (u->f17C > 0) immune = true; else if (u->f17C < turns) { pct = power; grp = 3; } else immune = true;
+        if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)b->side).Get(unit->side, b->actionIdx))) {
+            if (unit->f17C > 0) immune = true; else if (unit->f17C < turns) { pct = power; grp = 3; } else immune = true;
             stat = 1;
         } else immune = true;
         break;
     case 0xA: pct = power; grp = 5; break;
     case 0xB: case 0xC: case 0xD: case 0xE: case 0xF: case 0x14: case 0x15: case 0x17: case 0x18: case 0x19: case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x1E: case 0x1F: case 0x20: case 0x21: case 0x22: case 0x23: case 0x24: case 0x25: case 0x26: case 0x27: case 0x31: case 0x32: case 0x33: case 0x35: case 0x36: case 0x38: res = 1; break;
     case 0x10: case 0x11: case 0x12: case 0x13: case 0x16:
-        if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)b->side).Get(u->side, b->actionIdx))) { pct = power; grp = 4; stat = 1; } else immune = true;
+        if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)b->side).Get(unit->side, b->actionIdx))) { pct = power; grp = 4; stat = 1; } else immune = true;
         break;
     }
-    if (pct > 0 && !immune && Has0(((Group *)u->effects), 0x1F)) { res = 0; t->hitFlags |= 0x8000; }
+    if (pct > 0 && !immune && Has0(((Group *)unit->effects), 0x1F)) { res = 0; t->hitFlags |= 0x8000; }
     else if (pct > 0 && !immune) {
-        int lv = Resist(u, grp);
+        int lv = Resist(unit, grp);
         if (lv >= 255) { res = 0; t->hitFlags |= 0x10000; }
         else if (lv <= 0 || pct >= 255) res = 1;
         else {
-            pct = (int)((float)pct * (256.0f - (float)lv) / ((float)Chara_GetLuck(u->actor) + 256.0f));
+            pct = (int)((float)pct * (256.0f - (float)lv) / ((float)Chara_GetLuck(unit->actor) + 256.0f));
             pct = Clamp(pct, 0, 100);
             int rate = pct;
             if (stat) {
-                if (u->state == 8) rate = (int)((float)pct * 0.5f);
-                if (AnyAt(((Group *)u->effects), 0x16) || AnyAt(((Group *)u->effects), 0x17)) { float k = (256.0f - (float)BattleUnit_GetDamageCut(u)) / 256.0f; rate = (int)((float)rate * k); }
+                if (unit->state == 8) rate = (int)((float)pct * 0.5f);
+                if (AnyAt(((Group *)unit->effects), 0x16) || AnyAt(((Group *)unit->effects), 0x17)) { float k = (256.0f - (float)BattleUnit_GetDamageCut(unit)) / 256.0f; rate = (int)((float)rate * k); }
             }
             if (t->kind == 0x12) { float f = (float)rate; float k = Boost(t->f1144); rate = (int)(f * k); };
             Rng g;
@@ -82,7 +82,7 @@ extern "C" int BattleUnit_TryAddEffect(BattleUnit *u, int kind, int power, int c
         }
     }
     if (res) {
-    int r = BattleUnit_AddEffect(u, kind, power, cmd, a4, turns, a6, side);
+    int r = BattleUnit_AddEffect(unit, kind, power, cmd, a4, turns, a6, side);
     if (r && snd) {
         bool play = false;
         switch (kind) {

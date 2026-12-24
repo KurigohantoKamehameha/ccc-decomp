@@ -7,10 +7,10 @@ struct Model { int flags; char q[0x1DC]; int color; void Set(int c) { flags |= 0
 
 struct Link { char p[0x10]; Tint tint; };
 
-extern "C" void BattleUnit_ApplyFieldTint(BattleUnit *s)
+extern "C" void BattleUnit_ApplyFieldTint(BattleUnit *unit)
 {
-    if (s->actor && s->fieldLink) {
-        Tint *t = &((Link *)s->fieldLink)->tint;
-        if (t) { int c = t->color; ((Model *)((char *)&s->actor->resource))->Bl(c); }
+    if (unit->actor && unit->fieldLink) {
+        Tint *t = &((Link *)unit->fieldLink)->tint;
+        if (t) { int c = t->color; ((Model *)((char *)&unit->actor->resource))->Bl(c); }
     }
 }

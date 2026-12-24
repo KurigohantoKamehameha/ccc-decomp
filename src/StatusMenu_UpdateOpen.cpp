@@ -33,32 +33,32 @@ extern "C" void StatusMenu_SetupServantSurfaces(void *);
 extern "C" void StatusMenu_SetupExtraSurfaces(void *);
 extern "C" void MenuIndicator_Init(void *);
 
-extern "C" void StatusMenu_UpdateOpen(Status *s)
+extern "C" void StatusMenu_UpdateOpen(Status *status)
 {
-    switch (s->state) {
+    switch (status->state) {
     case 0:
-        unsigned char *ready = &s->ready;
-        if (*ready == 1) StatusMenu_SetPhase(s->task, 1);
+        unsigned char *ready = &status->ready;
+        if (*ready == 1) StatusMenu_SetPhase(status->task, 1);
         break;
     case 1: {
-        Layout *layout = &s->layout;
+        Layout *layout = &status->layout;
         Layout_Setup(layout, 0x407, 0x407, 0x136, 1, 1);
         for (unsigned int i = 0; i < 18; i++) Layout_SetPartNamed(layout, D_089BAF1C[i].part, D_089BAF1C[i].flag);
         for (unsigned int i = 0; i < 24; i++) Layout_ShowPartNamed(layout, (int)(g_StatusMenuParts[i]), 0);
-        StatusMenu_SetupSurfaces(s->fB0);
-        StatusMenu_SetupServantSurfaces(s->f360);
-        StatusMenu_SetupExtraSurfaces(s->fB10);
-        MenuIndicator_Init(s->fF20);
+        StatusMenu_SetupSurfaces(status->fB0);
+        StatusMenu_SetupServantSurfaces(status->f360);
+        StatusMenu_SetupExtraSurfaces(status->fB10);
+        MenuIndicator_Init(status->fF20);
         Layout_PlayMotion(layout, 4, 0, 0);
-        StatusMenu_SetPhase(s->task, 2);
+        StatusMenu_SetPhase(status->task, 2);
         break;
     }
     case 2:
-        if (Layout_IsMotionStop(&s->layout) == 1) {
-            s->fFA4 = 0;
-            s->fFA8 = 0;
-            s->fFAC = 0;
-            StatusMenu_SetState(s->task, StatusMenu_UpdateMain_method, 0);
+        if (Layout_IsMotionStop(&status->layout) == 1) {
+            status->fFA4 = 0;
+            status->fFA8 = 0;
+            status->fFAC = 0;
+            StatusMenu_SetState(status->task, StatusMenu_UpdateMain_method, 0);
         }
         break;
     }

@@ -1,14 +1,14 @@
 struct S { char p[0x17C]; union { int n; unsigned int u; }; };
 extern "C" void BattleUnit_DeleteEffects(S *, int);
-extern "C" void BattleUnit_TickStun(S *s, unsigned char all)
+extern "C" void BattleUnit_TickStun(S *unit, unsigned char all)
 {
     int r = 0;
-    if (s->n > 0) {
+    if (unit->n > 0) {
         r = 1;
-        s->u--;
+        unit->u--;
         if (all)
-            s->n = 0;
+            unit->n = 0;
     }
-    if (r && s->n == 0)
-        BattleUnit_DeleteEffects(s, 4);
+    if (r && unit->n == 0)
+        BattleUnit_DeleteEffects(unit, 4);
 }

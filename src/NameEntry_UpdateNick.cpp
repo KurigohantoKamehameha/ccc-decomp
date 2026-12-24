@@ -18,57 +18,57 @@ inline bool Edit(S *s)
             else { Layout_PlayMotion(&s->lay, 12, 1, 0); NameEntry_SetPhase(s->seq, 5); }
         } else { Layout_PlayMotion(&s->lay, 14, 1, 1); NameEntry_SetPhase(s->seq, 3); } return true; } return false; }
 }
-void NameEntry_UpdateNick(S *s)
+void NameEntry_UpdateNick(S *menu)
 {
-    int estate = s->state;
+    int estate = menu->state;
     switch (estate) {
     case 0:
-        if (NameEntry_IsPrevState(s->seq, NameEntry_UpdateMessage_method) == 1 || NameEntry_IsPrevState(s->seq, NameEntry_UpdateConfirm_method) == 1) {
-            NameEntry_SetPhase(s->seq, 2);
+        if (NameEntry_IsPrevState(menu->seq, NameEntry_UpdateMessage_method) == 1 || NameEntry_IsPrevState(menu->seq, NameEntry_UpdateConfirm_method) == 1) {
+            NameEntry_SetPhase(menu->seq, 2);
         } else {
-            Layout_PlayMotion(&s->lay, 14, 1, 0);
-            NameEntry_SetPhase(s->seq, 1);
+            Layout_PlayMotion(&menu->lay, 14, 1, 0);
+            NameEntry_SetPhase(menu->seq, 1);
         }
         break;
     case 1:
-        if (Layout_IsMotionStop(&s->lay) == 1)
-            NameEntry_SetPhase(s->seq, 2);
+        if (Layout_IsMotionStop(&menu->lay) == 1)
+            NameEntry_SetPhase(menu->seq, 2);
         break;
     case 2:
-        if (NameEntry_UpdateCursor(s))
+        if (NameEntry_UpdateCursor(menu))
             break;
-        if (s->f33C != 3) {
-            if (MenuInput_IsCirclePressed(-1) && s->f310) {
-                NameEntry_WriteNickChar(s, NameEntry_GetTableChar(s, s->f33C));
+        if (menu->f33C != 3) {
+            if (MenuInput_IsCirclePressed(-1) && menu->f310) {
+                NameEntry_WriteNickChar(menu, NameEntry_GetTableChar(menu, menu->f33C));
             } else {
-                Edit(s);
+                Edit(menu);
             }
         } else {
-            char *t = NameEntry_GetPressedKanji(s);
+            char *t = NameEntry_GetPressedKanji(menu);
             if (t) {
-                NameEntry_WriteNickChar(s, t);
+                NameEntry_WriteNickChar(menu, t);
             } else {
-                Edit(s);
+                Edit(menu);
             }
         }
         break;
     case 3:
-        if (Layout_IsMotionStop(&s->lay) == 1)
-            NameEntry_SetState(s->seq, NameEntry_UpdateName_method, 0);
+        if (Layout_IsMotionStop(&menu->lay) == 1)
+            NameEntry_SetState(menu->seq, NameEntry_UpdateName_method, 0);
         break;
     case 4:
-        NameEntry_SetState(s->seq, NameEntry_UpdateMessage_method, 0);
+        NameEntry_SetState(menu->seq, NameEntry_UpdateMessage_method, 0);
         break;
     case 5:
-        if (Layout_IsMotionStop(&s->lay) == 1)
-            NameEntry_SetState(s->seq, NameEntry_UpdateConfirm_method, 0);
+        if (Layout_IsMotionStop(&menu->lay) == 1)
+            NameEntry_SetState(menu->seq, NameEntry_UpdateConfirm_method, 0);
         break;
     }
-    int n = s->f330;
+    int n = menu->f330;
     if (n >= 4)
         n = 3;
-    s->f2F0 = n * 18.0f;
-    s->f2F4 = 0.0f;
-    s->f341 = (estate >= 0) & (estate < 5);
+    menu->f2F0 = n * 18.0f;
+    menu->f2F4 = 0.0f;
+    menu->f341 = (estate >= 0) & (estate < 5);
 }
 }

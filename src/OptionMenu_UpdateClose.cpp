@@ -20,23 +20,24 @@ M2C_UNK OptionMenu_SetState(void *, M2C_UNK *, M2C_UNK);
 M2C_UNK OptionMenu_SetPhase(void *, M2C_UNK);
 extern M2C_UNK OptionMenu_Unload_method;
 
-void OptionMenu_UpdateClose(OptionMenu *arg0) {
+void OptionMenu_UpdateClose(OptionMenu *menu)
+{
     s32 temp_a0;
 
-    temp_a0 = arg0->state.phase;
+    temp_a0 = menu->state.phase;
     switch (temp_a0) {
     case 0:
-        Layout_PlayMotion(((void *)((char *)&arg0->layout)), 1, 1, 0);
-        OptionMenu_SetPhase(((void *)((char *)&arg0->state)), 1);
+        Layout_PlayMotion(((void *)((char *)&menu->layout)), 1, 1, 0);
+        OptionMenu_SetPhase(((void *)((char *)&menu->state)), 1);
         Binder_UseSavedData((g_Save.config.f58 != 0) & 0xFF);
         break;
     case 1:
-        if ((Layout_IsMotionStop(((void *)((char *)&arg0->layout))) != 0) && (Binder_IsSwitching() == 0)) {
-            OptionMenu_SetState(((void *)((char *)&arg0->state)), &OptionMenu_Unload_method, 0);
+        if ((Layout_IsMotionStop(((void *)((char *)&menu->layout))) != 0) && (Binder_IsSwitching() == 0)) {
+            OptionMenu_SetState(((void *)((char *)&menu->state)), &OptionMenu_Unload_method, 0);
         }
         break;
     }
-    OptionMenu_SetStageParts(arg0);
+    OptionMenu_SetStageParts(menu);
 }
 
 #ifdef __cplusplus

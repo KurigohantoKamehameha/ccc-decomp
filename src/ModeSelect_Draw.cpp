@@ -12,13 +12,13 @@ void Mob_Draw(void *, int, float, float);
 void MenuIndicator_Draw(void *);
 void PopupDialog_Draw(void *);
 void ModeSelect_DrawText(ModeSelect *);
-void ModeSelect_Draw(ModeSelect *s)
+void ModeSelect_Draw(ModeSelect *select)
 {
-    if (s->f1F0 != 30) {
+    if (select->f1F0 != 30) {
         Color xc;
         int *tbl = 0;
         int n = 0, i;
-        switch (s->f1F4) {
+        switch (select->f1F4) {
         case 0:
             tbl = g_ModeEasyParts;
             n = 2;
@@ -34,20 +34,20 @@ void ModeSelect_Draw(ModeSelect *s)
         }
         if (tbl) {
             for (i = 0; i < n; i++) {
-                int part = Mob_FindPart(((Lay *)s->mob)->mob, tbl[i]);
+                int part = Mob_FindPart(((Lay *)select->mob)->mob, tbl[i]);
                 if (part != -1) {
-                    xc = Color(Mob_GetPartColor(((Lay *)s->mob)->mob, part));
+                    xc = Color(Mob_GetPartColor(((Lay *)select->mob)->mob, part));
                     xc.b[0] = 0xD;
                     xc.b[1] = 0x30;
                     xc.b[2] = 0x48;
-                    Mob_SetPartColor(((Lay *)s->mob)->mob, part, *(int *)&xc);
+                    Mob_SetPartColor(((Lay *)select->mob)->mob, part, *(int *)&xc);
                 }
             }
         }
-        Mob_Draw(((Lay *)s->mob)->mob, 0, 0, 0);
-        MenuIndicator_Draw(((char *)&s->indicator));
-        PopupDialog_Draw(((char *)&s->dialog));
-        ModeSelect_DrawText(s);
+        Mob_Draw(((Lay *)select->mob)->mob, 0, 0, 0);
+        MenuIndicator_Draw(((char *)&select->indicator));
+        PopupDialog_Draw(((char *)&select->dialog));
+        ModeSelect_DrawText(select);
     }
 }
 }

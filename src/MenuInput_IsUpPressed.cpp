@@ -12,7 +12,8 @@ extern "C" {
 M2C_UNK Se_Play(M2C_UNK, M2C_UNK *);
 extern M2C_UNK g_Pad;
 
-s32 MenuInput_IsUpPressed(s32 arg0) {
+s32 MenuInput_IsUpPressed(s32 arg0)
+{
     s32 temp_s0;
 
     temp_s0 = M2C_FIELD(&g_Pad, s32 *, 0x1C) == 0;

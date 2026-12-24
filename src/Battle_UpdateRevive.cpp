@@ -23,22 +23,22 @@ int Battle_IsHouguFieldOver(Battle *);
 void Battle_StartHouguFieldEnd(Battle *);
 int Battle_NextAction(Battle *);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-int Battle_UpdateRevive(Battle *b)
+int Battle_UpdateRevive(Battle *battle)
 {
     int res = 0;
     int n = 0;
-    if (b->revived[0] && b->revived[1]) {
+    if (battle->revived[0] && battle->revived[1]) {
         if (!Sound_IsStreamPlaying(g_Sound, 1))
             n = 4;
     } else {
         for (int i = 0; i < 4; i++) {
-            bool has = At(b->units, i) != 0;
+            bool has = At(battle->units, i) != 0;
             if (has) {
-                BattleUnit *u = At(b->units, i);
-                if (u->state == 6 && b->revived[i]) {
+                BattleUnit *u = At(battle->units, i);
+                if (u->state == 6 && battle->revived[i]) {
                     if (BattleUnit_IsActionDone(u)) {
                         BattleUnit_StartAction(u, 7);
-                        int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * b->reviveHpPercent[i]) / 100.0f);
+                        int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * battle->reviveHpPercent[i]) / 100.0f);
                         BattleHud_ShowRecovery(((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
                         Chara_SetHp(((int)u->actor), dmg);
                         Hit hit;
@@ -56,25 +56,25 @@ int Battle_UpdateRevive(Battle *b)
         }
     }
     if (n >= 4) {
-        b->stateFlags &= ~0x20;
-        b->revived[1] = 0;
-        b->revived[0] = 0;
-        if (Battle_HasSupportAction(b)) {
-            b->stateFlags |= 8;
-            Battle_StartSupportAction(b);
-        } else if (b->extraAttacker != -1)
-            Battle_StartExtraAttack(b);
-        else if (Battle_HasFoeSkill10(b)) {
-            b->stateFlags |= 0x40;
-            Battle_StartFoeSkill10(b);
-        } else if (Battle_IsHouguFieldOver(b)) {
-            b->stateFlags |= 0x10;
-            Battle_StartHouguFieldEnd(b);
-        } else if (b->stateFlags & 0x100) {
-            b->stateFlags &= ~0x100;
-            b->stateFlags |= 1;
+        battle->stateFlags &= ~0x20;
+        battle->revived[1] = 0;
+        battle->revived[0] = 0;
+        if (Battle_HasSupportAction(battle)) {
+            battle->stateFlags |= 8;
+            Battle_StartSupportAction(battle);
+        } else if (battle->extraAttacker != -1)
+            Battle_StartExtraAttack(battle);
+        else if (Battle_HasFoeSkill10(battle)) {
+            battle->stateFlags |= 0x40;
+            Battle_StartFoeSkill10(battle);
+        } else if (Battle_IsHouguFieldOver(battle)) {
+            battle->stateFlags |= 0x10;
+            Battle_StartHouguFieldEnd(battle);
+        } else if (battle->stateFlags & 0x100) {
+            battle->stateFlags &= ~0x100;
+            battle->stateFlags |= 1;
         } else
-            res = Battle_NextAction(b);
+            res = Battle_NextAction(battle);
     }
     return res;
 }

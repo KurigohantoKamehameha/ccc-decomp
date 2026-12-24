@@ -8,7 +8,8 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 void TexBank_Destroy(void *);
-void ActorTextures_Release(void *arg0) {
+void ActorTextures_Release(void *arg0)
+{
     if (M2C_FIELD(arg0, s32 *, 8) != 0) {
         TexBank_Destroy(arg0);
     }

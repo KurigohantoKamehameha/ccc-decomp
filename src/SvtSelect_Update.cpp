@@ -11,11 +11,11 @@ extern "C" void Layout_Update(Layout *);
 extern "C" void PopupDialog_Update(SvtSelect *);
 extern "C" void SvtSelect_Close(void);
 
-extern "C" void SvtSelect_Update(SvtSelect *s)
+extern "C" void SvtSelect_Update(SvtSelect *select)
 {
-    SvtSelect_CallState(((SvtSelect *)&s->state), s);
-    Layout_Update(&s->layout);
-    PopupDialog_Update(((SvtSelect *)&s->dialog));
-    SvtSelectParams *c = &s->params;
+    SvtSelect_CallState(((SvtSelect *)&select->state), select);
+    Layout_Update(&select->layout);
+    PopupDialog_Update(((SvtSelect *)&select->dialog));
+    SvtSelectParams *c = &select->params;
     if (c->finished == 1) SvtSelect_Close();
 }

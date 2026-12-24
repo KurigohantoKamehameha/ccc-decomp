@@ -23,45 +23,45 @@ inline void Tint(NameEntry *s, const char *part) {
         c.rgba[2] = 0x48;
         Layout_SetPartColorNamed(&s->layout, part, c);
 }
-void NameEntry_Draw(NameEntry *s)
+void NameEntry_Draw(NameEntry *entry)
 {
-    if (NameEntry_IsState(((char *)&s->state), NameEntry_UpdateName_method) || NameEntry_IsState(((char *)&s->state), NameEntry_UpdateNick_method) || NameEntry_IsState(((char *)&s->state), NameEntry_UpdateMessage_method))
-        NameEntry_DrawTable(s, s->f341, s->f2F0);
+    if (NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateName_method) || NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateNick_method) || NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateMessage_method))
+        NameEntry_DrawTable(entry, entry->f341, entry->f2F0);
     Color un;
     un.word = 0;
-    Color base = Layout_GetPartColorNamed(&s->layout, s_tab_add);
-    if (s->column == 0) {
+    Color base = Layout_GetPartColorNamed(&entry->layout, s_tab_add);
+    if (entry->column == 0) {
         Color a;
         a.word = -1;
         a.rgba[3] = base.rgba[3];
-        Layout_SetPartColorNamed(&s->layout, s_select_add00, a);
+        Layout_SetPartColorNamed(&entry->layout, s_select_add00, a);
         Color b;
         b.word = 0;
-        Layout_SetPartColorNamed(&s->layout, s_select_add01, b);
+        Layout_SetPartColorNamed(&entry->layout, s_select_add01, b);
     } else {
         Color b;
         b.word = 0;
-        Layout_SetPartColorNamed(&s->layout, s_select_add00, b);
+        Layout_SetPartColorNamed(&entry->layout, s_select_add00, b);
         Color a;
         a.word = -1;
         a.rgba[3] = base.rgba[3];
-        Layout_SetPartColorNamed(&s->layout, s_select_add01, a);
+        Layout_SetPartColorNamed(&entry->layout, s_select_add01, a);
     }
     const char *p1 = 0;
-    if (s->column == 0)
-        p1 = NameEntry_GetTabPart(s, s->tab);
+    if (entry->column == 0)
+        p1 = NameEntry_GetTabPart(entry, entry->tab);
     if (p1)
-        Tint(s, p1);
-    const char *part = NameEntry_GetTabPart(s, s->currentTab);
+        Tint(entry, p1);
+    const char *part = NameEntry_GetTabPart(entry, entry->currentTab);
     if (part)
-        Tint(s, part);
-    Layout_Draw(&s->layout);
-    PopupDialog_Draw(((char *)&s->dialog));
-    int cw = Layout_GetPartColorNamed(&s->layout, s_tab_font00).word;
-    ScrollBar_SetAlphaFromColor(((char *)&s->scrollBar), cw);
-    ScrollBar_Draw(((char *)&s->scrollBar));
-    NameEntry_DrawGender(s);
-    NameEntry_DrawName(s);
-    NameEntry_DrawNick(s);
+        Tint(entry, part);
+    Layout_Draw(&entry->layout);
+    PopupDialog_Draw(((char *)&entry->dialog));
+    int cw = Layout_GetPartColorNamed(&entry->layout, s_tab_font00).word;
+    ScrollBar_SetAlphaFromColor(((char *)&entry->scrollBar), cw);
+    ScrollBar_Draw(((char *)&entry->scrollBar));
+    NameEntry_DrawGender(entry);
+    NameEntry_DrawName(entry);
+    NameEntry_DrawNick(entry);
 }
 }

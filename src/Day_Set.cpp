@@ -13,7 +13,8 @@ extern M2C_UNK g_Save;
 extern M2C_UNK g_GameState;
 extern M2C_UNK D_4000200;
 
-void Day_Set(s32 arg0) {
+void Day_Set(s32 arg0)
+{
     M2C_FIELD(&g_Save, s32 *, 0x68) = arg0;
     M2C_FIELD(&g_GameState, s32 *, 8) = -1;
     M2C_FIELD(&g_GameState, s32 *, 4) = (s32) (M2C_FIELD(&g_GameState, s32 *, 4) | (s32) &D_4000200);

@@ -1,9 +1,9 @@
 #include "game/layout_funcs.h"
 
-extern "C" LayoutPart *Layout_GetPartInfo(Layout *l, int part)
+extern "C" LayoutPart *Layout_GetPartInfo(Layout *layout, int part)
 {
-    LayoutPart *parts = l->parts;
-    if (parts && part >= 0 && part < l->partCount)
+    LayoutPart *parts = layout->parts;
+    if (parts && part >= 0 && part < layout->partCount)
         return parts + part;
     return 0;
 }

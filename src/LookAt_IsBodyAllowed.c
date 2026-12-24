@@ -7,16 +7,15 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 int LookAt_ReadBodyYaw();
 
-int LookAt_IsBodyAllowed(ActorMotion *param_1)
-
+int LookAt_IsBodyAllowed(ActorMotion *motion)
 {
   int iVar1;
 
-  if ((param_1->model == 0) || ((param_1->flags & 0x20) != 0)) {
+  if ((motion->model == 0) || ((motion->flags & 0x20) != 0)) {
     return 0;
   }
   iVar1 = 1;
-  switch(param_1->f27C) {
+  switch(motion->f27C) {
   case 0xd:
   case 0xe:
   case 0x28:
@@ -25,7 +24,7 @@ int LookAt_IsBodyAllowed(ActorMotion *param_1)
     iVar1 = 0;
   }
   if (iVar1 == 0) {
-    LookAt_ReadBodyYaw(param_1);
+    LookAt_ReadBodyYaw(motion);
   }
   return iVar1;
 }

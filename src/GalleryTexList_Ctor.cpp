@@ -1,6 +1,6 @@
 extern "C" void GalleryTexList_Clear(void*, int, int, int);
-extern "C" void *GalleryTexList_Ctor(void *p, int b, int c, int d)
+extern "C" void *GalleryTexList_Ctor(void *list, int b, int c, int d)
 {
-    GalleryTexList_Clear(p, b, c, d);
-    return p;
+    GalleryTexList_Clear(list, b, c, d);
+    return list;
 }

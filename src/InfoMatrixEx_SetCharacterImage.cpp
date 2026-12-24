@@ -10,18 +10,17 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
  typedef int code(...); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern char s_mtx_cha_s[1];
 
-void InfoMatrixEx_SetCharacterImage(InfoMatrix *param_1,int param_2)
-
+void InfoMatrixEx_SetCharacterImage(InfoMatrix *matrix,int image)
 {
   Layout *p0;
 
-  p0 = (Layout *)((void *)((char *)&param_1->layout));
-  if (param_2 < 0) {
+  p0 = (Layout *)((void *)((char *)&matrix->layout));
+  if (image < 0) {
     Layout_ShowPartNamed(p0,(int)s_mtx_cha_s,'\0');
   }
   else {
     Layout_ShowPartNamed(p0,(int)s_mtx_cha_s,'\x01');
-    Layout_SetPartNamed(p0,(int)s_mtx_cha_s,param_2);
+    Layout_SetPartNamed(p0,(int)s_mtx_cha_s,image);
   }
   return;
 }

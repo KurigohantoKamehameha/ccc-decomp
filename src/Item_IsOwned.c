@@ -7,7 +7,6 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 int Item_GetOwnedInCategory(int param_1,undefined4 param_2,undefined4 *param_3);
 
 undefined4 Item_IsOwned(int param_1,int param_2)
-
 {
   int iVar1;
   int *piVar2;

@@ -5,16 +5,16 @@ extern "C" GameCamera *g_Camera;
 extern "C" int CamBank_Find(void *);
 extern "C" void BattleUnit_GetForward(BattleUnit *, Vec3W *), GameCamera_SetMode(GameCamera *, int, void *);
 extern "C" float Vec3_YawDiff(Vec3W *, Vec3W *);
-extern "C" void BattleUnit_StartMotionCamera(BattleUnit *u)
+extern "C" void BattleUnit_StartMotionCamera(BattleUnit *unit)
 {
-    int target = CamBank_Find(((void *)u->camBank));
+    int target = CamBank_Find(((void *)unit->camBank));
     if (target) {
         Vec3W from, to;
         float zero = 0, one = 1;
         to.x = zero;
         to.y = zero;
         to.z = one;
-        BattleUnit_GetForward(u, &from);
+        BattleUnit_GetForward(unit, &from);
         float yaw = Vec3_YawDiff(&to, &from);
         GameCamera *c = g_Camera;
         int flag = 0;
@@ -23,7 +23,7 @@ extern "C" void BattleUnit_StartMotionCamera(BattleUnit *u)
         c->camAnimTime = zero;
         c->camAnimPaused = 0;
         c->f561 = flag;
-        c->moveTarget = (*(Vec3W *)&u->position);
+        c->moveTarget = (*(Vec3W *)&unit->position);
         unsigned int flags = c->flags;
         c->moveYaw = yaw;
         c->moveScale = one;

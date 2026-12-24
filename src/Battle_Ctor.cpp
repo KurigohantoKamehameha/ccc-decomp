@@ -9,51 +9,51 @@ void *BattleSide_Ctor(void *);
 void __vec_new(void *, int, int, void *(*)(void *));
 void Battle_Init(Battle *, int);
 int CharaParam_GetId(int);
-Battle *Battle_Ctor(Battle *s, int arg)
+Battle *Battle_Ctor(Battle *battle, int arg)
 {
-    List_Init(s, 0);
-    *(void **)((char *)s + 0x44) = Battle_vtable;
-    s->active = 1;
-    s->houguFieldTurns = 0; s->fC0 = 0; s->fC4 = 0; s->fC8 = 0;
-    s->battleId = -1;
-    s->flags = 0;
+    List_Init(battle, 0);
+    *(void **)((char *)battle + 0x44) = Battle_vtable;
+    battle->active = 1;
+    battle->houguFieldTurns = 0; battle->fC0 = 0; battle->fC4 = 0; battle->fC8 = 0;
+    battle->battleId = -1;
+    battle->flags = 0;
     for (int i = 0; i < 4; i++) {
-        s->slotIds[i] = -1; s->f68[i] = -1; s->fCC[i] = 0; s->f88[i] = -1; s->f98[i] = 1; s->fA8[i] = -1; s->f78[i] = 0;
+        battle->slotIds[i] = -1; battle->f68[i] = -1; battle->fCC[i] = 0; battle->f88[i] = -1; battle->f98[i] = 1; battle->fA8[i] = -1; battle->f78[i] = 0;
     }
-    s->fB8 = 0x82;
-    s->turnLimit = 0; s->phase = 0; s->script = 0; s->fE4 = 0; s->turn = 0; s->fF0 = 0;
-    __vec_new(s->side, 2, 0x10C, BattleSide_Ctor);
-    s->f31C = -1; s->track = -1; s->voiceFlags = 0; s->stateFlags = 0; s->f340 = 0; s->f344 = 0; s->timeFlags = 0; s->freezeFrames = 0; s->slowFrames = 0; s->slowRate = 0;
-    s->f358 = 0; s->f359 = 1; s->supportSide = 0; s->camera = 0; s->nextShotDelay = -1; s->nextShotId = -1; s->nextShotUnit = 0; s->shotUnit = 0; s->forcedShot = -1; s->extraAttacker = 0; s->f37C = 0; s->judgeResult = -1; s->winFlags = 0;
-    s->dropCount = 0; s->rewardMoney = 0; s->f3B0 = 0; s->rewardExp = 0; s->dropItem = -1; s->dropCategory = -1; s->f3C4 = 0; s->endFadeStarted = 0; s->f3CC = 0; s->endDelay = 0; s->hud = 0;
-    s->trackPending = 0; s->trackFade = 0; s->cmdSelectStep = 0; s->f42C = 0; s->f430 = 0; s->resuming = 0; s->f438 = 0; s->cmdRolling = 0; s->cmdRollFrame = 0; s->cmdRollFrames = 0; s->extraSkillFlags = 0;
-    s->savedNear = 0.0f; s->savedFar = 0.0f;
-    Battle_Init(s, arg);
-    s->fE4 = 1;
+    battle->fB8 = 0x82;
+    battle->turnLimit = 0; battle->phase = 0; battle->script = 0; battle->fE4 = 0; battle->turn = 0; battle->fF0 = 0;
+    __vec_new(battle->side, 2, 0x10C, BattleSide_Ctor);
+    battle->f31C = -1; battle->track = -1; battle->voiceFlags = 0; battle->stateFlags = 0; battle->f340 = 0; battle->f344 = 0; battle->timeFlags = 0; battle->freezeFrames = 0; battle->slowFrames = 0; battle->slowRate = 0;
+    battle->f358 = 0; battle->f359 = 1; battle->supportSide = 0; battle->camera = 0; battle->nextShotDelay = -1; battle->nextShotId = -1; battle->nextShotUnit = 0; battle->shotUnit = 0; battle->forcedShot = -1; battle->extraAttacker = 0; battle->f37C = 0; battle->judgeResult = -1; battle->winFlags = 0;
+    battle->dropCount = 0; battle->rewardMoney = 0; battle->f3B0 = 0; battle->rewardExp = 0; battle->dropItem = -1; battle->dropCategory = -1; battle->f3C4 = 0; battle->endFadeStarted = 0; battle->f3CC = 0; battle->endDelay = 0; battle->hud = 0;
+    battle->trackPending = 0; battle->trackFade = 0; battle->cmdSelectStep = 0; battle->f42C = 0; battle->f430 = 0; battle->resuming = 0; battle->f438 = 0; battle->cmdRolling = 0; battle->cmdRollFrame = 0; battle->cmdRollFrames = 0; battle->extraSkillFlags = 0;
+    battle->savedNear = 0.0f; battle->savedFar = 0.0f;
+    Battle_Init(battle, arg);
+    battle->fE4 = 1;
     bool set;
-    if (s->battleId == -1) {
+    if (battle->battleId == -1) {
         set = 0;
         for (int j = 0; j < 4; j++) {
             if (j == 0) {
-                if (s->slotIds[j] == 0x14) {
-                    switch (s->fA8[j]) { case 2: s->f78[j] = 1; break; case 4: s->f78[j] = 2; break; case 3: s->f78[j] = 3; break; }
+                if (battle->slotIds[j] == 0x14) {
+                    switch (battle->fA8[j]) { case 2: battle->f78[j] = 1; break; case 4: battle->f78[j] = 2; break; case 3: battle->f78[j] = 3; break; }
                 } else {
-                    switch (s->fA8[j]) { case 1: s->f78[j] = 1; break; case 2: s->f78[j] = 2; break; case 3: s->f78[j] = 4; break; case 4: s->f78[j] = 3; break; }
+                    switch (battle->fA8[j]) { case 1: battle->f78[j] = 1; break; case 2: battle->f78[j] = 2; break; case 3: battle->f78[j] = 4; break; case 4: battle->f78[j] = 3; break; }
                 }
             }
-            int v = -1; if (s->f68[j] != -1) v = CharaParam_GetId(s->f68[j] + s->f78[j]); s->slotIds[j] = v;
+            int v = -1; if (battle->f68[j] != -1) v = CharaParam_GetId(battle->f68[j] + battle->f78[j]); battle->slotIds[j] = v;
         }
     } else set = 1;
     if (set) {
         for (int k = 0; k < 4; k++) {
-            int id = g_BattleCameraPresets[s->battleId].a[k];
-            s->f68[k] = id;
+            int id = g_BattleCameraPresets[battle->battleId].a[k];
+            battle->f68[k] = id;
             if (id != -1) {
-                s->slotIds[k] = CharaParam_GetId(id);
-                s->f88[k] = g_BattleCameraPresets[s->battleId].b[k];
+                battle->slotIds[k] = CharaParam_GetId(id);
+                battle->f88[k] = g_BattleCameraPresets[battle->battleId].b[k];
             }
         }
     }
-    return s;
+    return battle;
 }
 }

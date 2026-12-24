@@ -10,7 +10,8 @@ extern "C" {
 void *Gallery_GetEntry();
 s32 Gallery_CheckEntryFlags(s32, void *);
 
-s32 Gallery_GetEntryMovie(s32 arg0) {
+s32 Gallery_GetEntryMovie(s32 arg0)
+{
     void *temp_v0;
 
     temp_v0 = Gallery_GetEntry();

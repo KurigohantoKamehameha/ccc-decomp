@@ -15,9 +15,9 @@ inline int Judge(int *c) {
     else { r = -1; if (c[0] == 0) { r = c[1] == 0 ? -1 : 1; } }
     return r;
 }
-int Battle_JudgeCmds(Battle *b, int *c)
+int Battle_JudgeCmds(Battle *battle, int *c)
 {
-    BattleUnit **us = b->units;
+    BattleUnit **us = battle->units;
     if (Any(us[0]))
         return 0;
     if (Any(us[1]))

@@ -27,17 +27,17 @@ void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 inline void AddMp(Battle *b, int i, int d) { b->side[i].f50 += d; }
 inline bool Trig(int v) { return v == 0; }
-int Battle_RollFoeCmd(Battle *b, int side, int *act, int idx)
+int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
 {
     int r = 0;
     int used = 0;
     int back = 0;
-    if (Battle_IsCmdRolling(b)) {
-        if (Battle_StepCmdRollTimer(b)) {
+    if (Battle_IsCmdRolling(battle)) {
+        if (Battle_StepCmdRollTimer(battle)) {
             int o = side == 0;
             int pick = 0;
-            if (!b->side[o].used[idx]) {
-                int c = b->side[o].cmd[idx];
+            if (!battle->side[o].used[idx]) {
+                int c = battle->side[o].cmd[idx];
                 if (BattleCmd_IsBreak(c)) { used = 1; *act = 1; }
                 else if (BattleCmd_IsAttack(c)) { used = 1; *act = 3; }
                 else if (BattleCmd_IsGuard(c)) { used = 1; *act = 2; }
@@ -45,25 +45,25 @@ int Battle_RollFoeCmd(Battle *b, int side, int *act, int idx)
                 else pick = 1;
             } else { pick = 1; used = pick; }
             if (pick) { Rng g; unsigned short k = g.next() % 3u; *act = g_RollCmdActions[k]; }
-            if (idx == 5) Battle_SetCmdRolling(b, 0);
+            if (idx == 5) Battle_SetCmdRolling(battle, 0);
             r = 1;
         }
     } else {
-        BattleCmd_ChangeByInput(&b->side[side].f48, ((BattleHud *)b->hud));
+        BattleCmd_ChangeByInput(&battle->side[side].f48, ((BattleHud *)battle->hud));
         if (Trig(g_Pad.f44)) {
-            Battle_SetCmdRolling(b, (void *)1);
-            Battle_StartCmdRollTimer(b, 2);
+            Battle_SetCmdRolling(battle, (void *)1);
+            Battle_StartCmdRollTimer(battle, 2);
             back = 1;
         } else if (Trig(g_Pad.f54)) {
-            switch (b->side[side].f48) {
+            switch (battle->side[side].f48) {
             case 1: r = used = 1; *act = 1; break;
             case 3: r = used = 1; *act = 3; break;
             case 2: r = used = 1; *act = 2; break;
             default: if (*act) r = 1; break;
             }
         } else if (Trig(g_Pad.f64)) {
-            { int v = (((BattleHud *)b->hud)->f7EC & 1) ^ 1; BattleHud_OpenSupport(((BattleHud *)b->hud), v != 0); }
-            b->side[side].f48 = 0;
+            { int v = (((BattleHud *)battle->hud)->f7EC & 1) ^ 1; BattleHud_OpenSupport(((BattleHud *)battle->hud), v != 0); }
+            battle->side[side].f48 = 0;
             Pad_Clear(&g_Pad);
             Play(0, true);
         }
@@ -71,10 +71,10 @@ int Battle_RollFoeCmd(Battle *b, int side, int *act, int idx)
     if (r) Play(3, true);
     else if (back) Play(3, true);
     if (used) {
-        int v = Battle_GetCmdMpCost(b, side, idx);
+        int v = Battle_GetCmdMpCost(battle, side, idx);
         AddMp(g_Battle, side, -v);
-        if (BattleCmd_IsHougu(b->side[side].cmd[idx])) {
-            if (b->side[0].fB8 > 0) b->side[0].fB8--;
+        if (BattleCmd_IsHougu(battle->side[side].cmd[idx])) {
+            if (battle->side[0].fB8 > 0) battle->side[0].fB8--;
         }
     }
     return r;

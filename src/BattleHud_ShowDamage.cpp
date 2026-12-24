@@ -15,7 +15,7 @@ void Layout_ShowPart(void *, int, void *);
 void BattleHud_SetHitIcons(Layout *, unsigned int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
-void BattleHud_ShowDamage(BattleHud *s, int idx, int value, int x, int y, int z, unsigned int flags)
+void BattleHud_ShowDamage(BattleHud *hud, int idx, int value, int x, int y, int z, unsigned int flags)
 {
     Battle *b = 0;
     b = Battle_Get();
@@ -24,18 +24,18 @@ void BattleHud_ShowDamage(BattleHud *s, int idx, int value, int x, int y, int z,
         int zn = Clamp(value, 0, 99999);
         int one = 1;
         bool side = idx != 0 && idx != 2;
-        Layout *l = s->damageLayouts + side;
+        Layout *l = hud->damageLayouts + side;
         Layout_PlayMotion(l, 0, 1, 0);
-        s->damageMarkers[side].on = one;
+        hud->damageMarkers[side].on = one;
         BattleUnit *u = At(b->units, idx);
-        s->damageMarkers[side].unit = u->foe->side;
-        s->damageMarkers[side].x = x;
-        s->damageMarkers[side].y = y;
-        s->damageMarkers[side].z = z;
-        s->damageMarkers[side].value = zn;
+        hud->damageMarkers[side].unit = u->foe->side;
+        hud->damageMarkers[side].x = x;
+        hud->damageMarkers[side].y = y;
+        hud->damageMarkers[side].z = z;
+        hud->damageMarkers[side].value = zn;
         char buf[0x24];
-        s->damageMarkers[side].digits = sprintf(buf, s_fmt_d, zn);
-        Vec2A q = BattleHud_GetMarkerPos(s, side + s->damageMarkers);
+        hud->damageMarkers[side].digits = sprintf(buf, s_fmt_d, zn);
+        Vec2A q = BattleHud_GetMarkerPos(hud, side + hud->damageMarkers);
         l->pos = q;
         if (show) {
             int c = 0x1090002;

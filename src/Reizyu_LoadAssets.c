@@ -20,8 +20,7 @@ int List_Init();
 int Task_SetPriority();
 int List_PushBack();
 
-undefined4 * Reizyu_LoadAssets(undefined4 *param_1,int param_2)
-
+undefined4 * Reizyu_LoadAssets(undefined4 *param_1,int kind)
 {
   void *pvVar1;
   int iVar2;
@@ -38,10 +37,10 @@ undefined4 * Reizyu_LoadAssets(undefined4 *param_1,int param_2)
     return param_1;
   }
   Layout_Setup(p0,0x417,0x417,0x13c,'\x01','\x01');
-  if (param_2 < 0) {
-    param_2 = 0;
+  if (kind < 0) {
+    kind = 0;
   }
-  Layout_PlayMotion(p0,param_2,'\x01','\0');
+  Layout_PlayMotion(p0,kind,'\x01','\0');
   List_PushBack(g_TaskList,(int)param_1);
   Task_SetPriority((int)param_1,7);
   return param_1;

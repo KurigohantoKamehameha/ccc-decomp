@@ -1,6 +1,6 @@
 extern "C" void ListCursor_Reset(void*, int, int, int);
-extern "C" void *ListCursor_Ctor(void *p, int b, int c, int d)
+extern "C" void *ListCursor_Ctor(void *cursor, int b, int c, int d)
 {
-    ListCursor_Reset(p, b, c, d);
-    return p;
+    ListCursor_Reset(cursor, b, c, d);
+    return cursor;
 }

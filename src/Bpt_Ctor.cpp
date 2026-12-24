@@ -13,10 +13,11 @@ extern "C" {
 #endif
 extern M2C_UNK Bpt_vtable;
 
-void *Bpt_Ctor(Bpt *arg0) {
-    List_Init(arg0, 0);
-    arg0->vtable = &Bpt_vtable;
-    return arg0;
+void *Bpt_Ctor(Bpt *bpt)
+{
+    List_Init(bpt, 0);
+    bpt->vtable = &Bpt_vtable;
+    return bpt;
 }
 
 #ifdef __cplusplus

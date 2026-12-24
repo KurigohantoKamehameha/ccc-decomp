@@ -1,9 +1,9 @@
 #include "game/info_matrix.h"
 
 void InfoMatrix_SetParam(void *, InfoMatrixParams *);
-void InfoMatrix_Finish(InfoMatrix *s)
+void InfoMatrix_Finish(InfoMatrix *matrix)
 {
     InfoMatrixParams t;
-    t.chara = s->params.chara; t.f4 = s->params.f4; t.f8 = s->params.f8; t.fD = s->params.fD; t.finished = 1;
-    InfoMatrix_SetParam(((char *)&s->state), &t);
+    t.chara = matrix->params.chara; t.f4 = matrix->params.f4; t.f8 = matrix->params.f8; t.fD = matrix->params.fD; t.finished = 1;
+    InfoMatrix_SetParam(((char *)&matrix->state), &t);
 }

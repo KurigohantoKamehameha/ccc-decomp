@@ -11,28 +11,28 @@ typedef struct {
 
 extern void Model_Update(void *), BattleProp_ResetMotion(BattleProp *), BattleProp_PlayNextMotion(BattleProp *, int, void *);
 extern int Model_IsMotionDone(void *);
-void BattleProp_Update(BattleProp *s)
+void BattleProp_Update(BattleProp *prop)
 {
-    Info *info = s->model;
+    Info *info = prop->model;
     if (info) {
         int i = 0, offset = 0;
         for (; i < info->count; ++i, offset += 0x240) {
             void *item = info->items + offset;
             if (item) {
                 Model_Update(item);
-                info = s->model;
+                info = prop->model;
             }
         }
-        if (s->motions && s->motionIndex >= 0 && Model_IsMotionDone(info->items)) {
-            int next = s->motionIndex + 1;
-            int count = s->motions->count;
-            s->motionIndex = next;
+        if (prop->motions && prop->motionIndex >= 0 && Model_IsMotionDone(info->items)) {
+            int next = prop->motionIndex + 1;
+            int count = prop->motions->count;
+            prop->motionIndex = next;
             if (next >= count) {
-                s->motionIndex = -1;
-                BattleProp_ResetMotion(s);
+                prop->motionIndex = -1;
+                BattleProp_ResetMotion(prop);
             } else
-                BattleProp_PlayNextMotion(s, s->motionIndex, 0);
+                BattleProp_PlayNextMotion(prop, prop->motionIndex, 0);
         }
-        s->updated = 1;
+        prop->updated = 1;
     }
 }

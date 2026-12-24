@@ -3,12 +3,12 @@
 struct Script;
 
 extern "C" { int BattleUnit_GetAtkForAction(BattleUnit *, int); void Script_PrepareSub(Script *, int); void Script_StopSub(Script *, int); }
-extern "C" void BattleUnit_StartAction(BattleUnit *b, int act)
+extern "C" void BattleUnit_StartAction(BattleUnit *unit, int act)
 {
     if (act == -1 || act == 0x29) return;
-    b->actionAtk = BattleUnit_GetAtkForAction(b, act);
-    Script_PrepareSub(((Script *)b->script), ((const int *)b->actions)[act]);
-    Script_StopSub(((Script *)b->script), 0);
-    b->skill = -1;
-    b->pending = 0;
+    unit->actionAtk = BattleUnit_GetAtkForAction(unit, act);
+    Script_PrepareSub(((Script *)unit->script), ((const int *)unit->actions)[act]);
+    Script_StopSub(((Script *)unit->script), 0);
+    unit->skill = -1;
+    unit->pending = 0;
 }

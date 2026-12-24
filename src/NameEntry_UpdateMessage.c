@@ -25,39 +25,39 @@ extern void NameEntry_SetPhase(void *, int);
 extern int PopupDialog_IsOpen(void *);
 extern void NameEntry_RestoreState(void *);
 
-void NameEntry_UpdateMessage(CursorScreen *s)
+void NameEntry_UpdateMessage(CursorScreen *screen)
 {
-    int step = s->step;
-    s->y = 0.0f;
-    if (NameEntry_IsPrevState(s->state, NameEntry_UpdateName_method)) {
-        if (!s->nextField) {
-            s->x = (float)(s->first * 18);
+    int step = screen->step;
+    screen->y = 0.0f;
+    if (NameEntry_IsPrevState(screen->state, NameEntry_UpdateName_method)) {
+        if (!screen->nextField) {
+            screen->x = (float)(screen->first * 18);
         } else {
-            int last = s->last;
+            int last = screen->last;
             if (last >= 4) last = 3;
-            s->x = (float)(last * 18 + 80);
+            screen->x = (float)(last * 18 + 80);
         }
-    } else if (NameEntry_IsPrevState(s->state, NameEntry_UpdateNick_method) == 1) {
-        s->x = (float)(s->nick * 18);
+    } else if (NameEntry_IsPrevState(screen->state, NameEntry_UpdateNick_method) == 1) {
+        screen->x = (float)(screen->nick * 18);
     }
-    s->active = 1;
+    screen->active = 1;
     switch (step) {
     case 0: {
-        void *entry = StringList_Find(s->table, s->index);
-        PopupDialog_SetMode(s->panel, 1);
-        PopupDialog_SetText(s->panel, entry, 0);
+        void *entry = StringList_Find(screen->table, screen->index);
+        PopupDialog_SetMode(screen->panel, 1);
+        PopupDialog_SetText(screen->panel, entry, 0);
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
-        s->origin = origin;
-        NameEntry_SetPhase(s->state, 1);
+        screen->origin = origin;
+        NameEntry_SetPhase(screen->state, 1);
         break;
     }
     case 1:
-        if (!PopupDialog_IsOpen(s->panel)) NameEntry_SetPhase(s->state, 2);
+        if (!PopupDialog_IsOpen(screen->panel)) NameEntry_SetPhase(screen->state, 2);
         break;
     case 2:
-        NameEntry_RestoreState(s->state);
+        NameEntry_RestoreState(screen->state);
         break;
     }
 }

@@ -31,79 +31,79 @@ void Layout_SetPartOffsetNamed(void *, const char *, P2 *);
 }
 inline int Count(ItemMenu *s) { return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s); }
 inline int Min(int a, int b) { return a < b ? a : b; }
-extern "C" void ItemMenu_UpdateMain(ItemMenu *s)
+extern "C" void ItemMenu_UpdateMain(ItemMenu *menu)
 {
-    int n = Count(s);
-    ItemMenuParams t = s->params;
+    int n = Count(menu);
+    ItemMenuParams t = menu->params;
     if (MenuInput_IsCrossPressed(true))
-        ItemMenu_SetState(((char *)&s->state), ItemMenu_UpdateClose_method, false);
+        ItemMenu_SetState(((char *)&menu->state), ItemMenu_UpdateClose_method, false);
     else if (MenuInput_IsLeftRightShoulderPressed(0)) {
         Se_Play(15);
-        s->tab = s->tab == 0;
-        Layout_SetPartNamed(((char *)&s->layout), g_ItemMenuItemTab00Part, s->tab == 0 ? 0x1350008 : 0x1350009);
-        Layout_SetPartNamed(((char *)&s->layout), g_ItemMenuItemTtl02Part, s->tab == 0 ? 0x135000C : 0x135000D);
-        if (!s->scrollBar.hasSaved) {
-            ScrollBar_SaveState(((Bar *)&s->scrollBar));
-            int c = Count(s);
-            ScrollBar_SetupEx(((Bar *)&s->scrollBar), 126.0f, (float)c * 21.0f, 0xFFBA8914, 0xFF211803, (float)c, 1, 14);
+        menu->tab = menu->tab == 0;
+        Layout_SetPartNamed(((char *)&menu->layout), g_ItemMenuItemTab00Part, menu->tab == 0 ? 0x1350008 : 0x1350009);
+        Layout_SetPartNamed(((char *)&menu->layout), g_ItemMenuItemTtl02Part, menu->tab == 0 ? 0x135000C : 0x135000D);
+        if (!menu->scrollBar.hasSaved) {
+            ScrollBar_SaveState(((Bar *)&menu->scrollBar));
+            int c = Count(menu);
+            ScrollBar_SetupEx(((Bar *)&menu->scrollBar), 126.0f, (float)c * 21.0f, 0xFFBA8914, 0xFF211803, (float)c, 1, 14);
         } else
-            ScrollBar_SwapState(((Bar *)&s->scrollBar));
+            ScrollBar_SwapState(((Bar *)&menu->scrollBar));
     } else if (MenuInput_IsSquarePressed(0)) {
-        s->helpTab = s->helpTab == 0;
+        menu->helpTab = menu->helpTab == 0;
         Se_Play(0x1F);
     } else {
         int vis = Min(n, 6);
         if (n < 6) {
-            int x = s->tab == 0 ? t.itemScroll : t.equipScroll;
-            int y = s->tab == 0 ? t.itemRow : t.equipRow;
+            int x = menu->tab == 0 ? t.itemScroll : t.equipScroll;
+            int y = menu->tab == 0 ? t.itemRow : t.equipRow;
             MenuInput_ScrollList(&x, &y, n, vis);
-            if (s->tab == 0) {
+            if (menu->tab == 0) {
                 t.itemScroll = x;
                 t.itemRow = y;
             } else {
                 t.equipScroll = x;
                 t.equipRow = y;
             }
-        } else if (s->tab == 0) {
+        } else if (menu->tab == 0) {
             bool dir = false;
-            int r = ListCursor_Update(&s->itemCursor, n, vis, &dir);
+            int r = ListCursor_Update(&menu->itemCursor, n, vis, &dir);
             if (r) {
-                t.itemScroll = s->itemCursor.index - s->itemCursor.row;
-                t.itemRow = s->itemCursor.row;
+                t.itemScroll = menu->itemCursor.index - menu->itemCursor.row;
+                t.itemRow = menu->itemCursor.row;
                 if (r == 2) {
                     if (dir)
-                        ScrollBar_ToTop(((Bar *)&s->scrollBar));
+                        ScrollBar_ToTop(((Bar *)&menu->scrollBar));
                     else
-                        ScrollBar_ScrollDown(((Bar *)&s->scrollBar), true);
+                        ScrollBar_ScrollDown(((Bar *)&menu->scrollBar), true);
                 } else if (r == 1) {
                     if (dir)
-                        ScrollBar_ToEnd(((Bar *)&s->scrollBar));
+                        ScrollBar_ToEnd(((Bar *)&menu->scrollBar));
                     else
-                        ScrollBar_ScrollUp(((Bar *)&s->scrollBar), true);
+                        ScrollBar_ScrollUp(((Bar *)&menu->scrollBar), true);
                 }
             }
         } else {
             bool dir = false;
-            int r = ListCursor_Update(&s->equipCursor, n, vis, &dir);
+            int r = ListCursor_Update(&menu->equipCursor, n, vis, &dir);
             if (r) {
-                t.equipScroll = s->equipCursor.index - s->equipCursor.row;
-                t.equipRow = s->equipCursor.row;
+                t.equipScroll = menu->equipCursor.index - menu->equipCursor.row;
+                t.equipRow = menu->equipCursor.row;
                 if (r == 2) {
                     if (dir)
-                        ScrollBar_ToTop(((Bar *)&s->scrollBar));
+                        ScrollBar_ToTop(((Bar *)&menu->scrollBar));
                     else
-                        ScrollBar_ScrollDown(((Bar *)&s->scrollBar), true);
+                        ScrollBar_ScrollDown(((Bar *)&menu->scrollBar), true);
                 } else if (r == 1) {
                     if (dir)
-                        ScrollBar_ToEnd(((Bar *)&s->scrollBar));
+                        ScrollBar_ToEnd(((Bar *)&menu->scrollBar));
                     else
-                        ScrollBar_ScrollUp(((Bar *)&s->scrollBar), true);
+                        ScrollBar_ScrollUp(((Bar *)&menu->scrollBar), true);
                 }
             }
         }
     }
-    int row = s->tab == 0 ? t.itemRow : t.equipRow;
+    int row = menu->tab == 0 ? t.itemRow : t.equipRow;
     P2 pos(0.0f, (float)row * 21.0f);
-    Layout_SetPartOffsetNamed(((char *)&s->layout), g_ItemMenuShar32x32CsrPart, &pos);
-    ItemMenu_SetParam(((char *)&s->state), &t);
+    Layout_SetPartOffsetNamed(((char *)&menu->layout), g_ItemMenuShar32x32CsrPart, &pos);
+    ItemMenu_SetParam(((char *)&menu->state), &t);
 }

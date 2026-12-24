@@ -20,18 +20,19 @@ M2C_UNK StaffRoll_SetState(void *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK StaffRoll_ReleasePack_method;
 extern s32 g_StaffRollEffectPack;
 
-void StaffRoll_Unload(StaffRoll *arg0) {
+void StaffRoll_Unload(StaffRoll *roll)
+{
     s32 temp_a0;
     u32 var_s3;
     void *var_s2;
 
-    Layout_Release(((void *)((char *)&arg0->layoutB0)));
-    Layout_Release(((void *)((char *)&arg0->layout)));
+    Layout_Release(((void *)((char *)&roll->layoutB0)));
+    Layout_Release(((void *)((char *)&roll->layout)));
     if (EffectSystem_IsOpen() != 0) {
         EffectSystem_Close();
     }
     var_s3 = 0;
-    var_s2 = arg0;
+    var_s2 = roll;
     do {
         temp_a0 = M2C_FIELD(var_s2, s32 *, 0x130);
         if (temp_a0 != 0) {
@@ -51,7 +52,7 @@ void StaffRoll_Unload(StaffRoll *arg0) {
     ResTable_Remove(0x445);
     LayoutRes_Unload(0x449);
     LayoutRes_Unload(0x446);
-    StaffRoll_SetState(((void *)((char *)&arg0->state)), &StaffRoll_ReleasePack_method, 0);
+    StaffRoll_SetState(((void *)((char *)&roll->state)), &StaffRoll_ReleasePack_method, 0);
 }
 
 #ifdef __cplusplus

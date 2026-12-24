@@ -15,7 +15,8 @@ M2C_UNK Mob_UpdateParts(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK Mob_Update(void *);
 s32 Pak_PendingCount(s32);
 
-void IfModel_Update(void *arg0) {
+void IfModel_Update(void *arg0)
+{
     s32 temp_a0;
 
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x50);

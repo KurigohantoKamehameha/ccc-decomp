@@ -10,21 +10,20 @@ void GameCamera_SetRoll(void * p0, float p1);
 void GameCamera_StartRollStep(void * p0, int p1, float p2);
 int BattleUnit_CheckCond();
 
-int BattleUnit_StartRoll(float param_1,int param_2,int param_3,int param_4)
-
+int BattleUnit_StartRoll(float param_1,int unit,int rollFrames,int param_4)
 {
   int iVar1;
 
-  if ((param_3 < 0) || (iVar1 = Battle_Get(), iVar1 == 0)) {
+  if ((rollFrames < 0) || (iVar1 = Battle_Get(), iVar1 == 0)) {
     return 0;
   }
-  iVar1 = BattleUnit_CheckCond(param_2,param_4);
+  iVar1 = BattleUnit_CheckCond(unit,param_4);
   if (iVar1 != 0) {
-    if (param_3 == 0) {
+    if (rollFrames == 0) {
       GameCamera_SetRoll(g_Camera,param_1);
     }
     else {
-      GameCamera_StartRollStep(g_Camera,param_3,param_1);
+      GameCamera_StartRollStep(g_Camera,rollFrames,param_1);
     }
   }
   return iVar1;

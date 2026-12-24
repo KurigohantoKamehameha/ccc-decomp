@@ -16,56 +16,56 @@ void Mob_UpdateParts(void *, int, int, int);
 void Title_DrawPressStart(S *);
 }
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
-extern "C" void Title_Update(S *s)
+extern "C" void Title_Update(S *title)
 {
-    switch (s->f48) {
+    switch (title->f48) {
     case 0:
-        Title_UpdateMenu(s);
+        Title_UpdateMenu(title);
         break;
     case 1:
-        Title_UpdateLoadSave(s);
+        Title_UpdateLoadSave(title);
         break;
     case 2:
-        Title_CheckInstall(s);
+        Title_CheckInstall(title);
         break;
     }
-    if (s->f48 == 0) {
-        if (s->fAC == 0)
+    if (title->f48 == 0) {
+        if (title->fAC == 0)
             EffectSystem_Create(0x203234E, 1);
         for (unsigned int i = 0; i < 6; i++) {
-            if (s->fAC == g_TitleEffects[i].start && !s->f74[i]) {
-                s->f74[i] = EffectSystem_Create(g_TitleEffects[i].id, 1);
+            if (title->fAC == g_TitleEffects[i].start && !title->f74[i]) {
+                title->f74[i] = EffectSystem_Create(g_TitleEffects[i].id, 1);
                 if (i == 5)
-                    s->f74[i]->flags |= 0x4000;
+                    title->f74[i]->flags |= 0x4000;
                 break;
             }
         }
         for (unsigned int i = 0; i < 6; i++) {
-            if (s->fAC == g_TitleEffects[i].end && s->f74[i]) {
+            if (title->fAC == g_TitleEffects[i].end && title->f74[i]) {
                 if (g_TitleEffects[i].stop) {
-                    Effect_RequestEnd(s->f74[i]);
-                    s->f74[i] = 0;
+                    Effect_RequestEnd(title->f74[i]);
+                    title->f74[i] = 0;
                 } else {
-                    Effect_Delete(s->f74[i]);
-                    s->f74[i] = 0;
+                    Effect_Delete(title->f74[i]);
+                    title->f74[i] = 0;
                 }
             }
         }
-        s->fAC++;
+        title->fAC++;
     }
-    if (s->f4C != 0x32 && s->f58 && --s->f58 == 0) {
+    if (title->f4C != 0x32 && title->f58 && --title->f58 == 0) {
         Rng g;
-        s->f58 = g.next() % 150 + 250;
+        title->f58 = g.next() % 150 + 250;
     }
-    Mob_Update(s->f60);
-    Mob_UpdateParts(s->f60->f4, 0, 0, 0);
-    if (!(s->f48 == 1 || s->f48 == 2)) {
-        Mob_Update(s->f64);
-        Mob_UpdateParts(s->f64->f4, 0, 0, 0);
-        Title_DrawPressStart(s);
+    Mob_Update(title->f60);
+    Mob_UpdateParts(title->f60->f4, 0, 0, 0);
+    if (!(title->f48 == 1 || title->f48 == 2)) {
+        Mob_Update(title->f64);
+        Mob_UpdateParts(title->f64->f4, 0, 0, 0);
+        Title_DrawPressStart(title);
     }
-    if (++s->fA8 == 0x28)
-        s->fA8 = 0;
-    if (s->f64 && (s->f64->flags & 0x40))
-        s->fAC = 0;
+    if (++title->fA8 == 0x28)
+        title->fA8 = 0;
+    if (title->f64 && (title->f64->flags & 0x40))
+        title->fAC = 0;
 }

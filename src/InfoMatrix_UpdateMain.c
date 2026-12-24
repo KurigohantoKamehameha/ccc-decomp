@@ -8,20 +8,19 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 int InfoMatrix_UpdateList();
 int InfoMatrix_UpdateDetail();
 
-void InfoMatrix_UpdateMain(InfoMatrix *param_1)
-
+void InfoMatrix_UpdateMain(InfoMatrix *matrix)
 {
   int iVar1;
 
-  iVar1 = param_1->f1300;
+  iVar1 = matrix->f1300;
   if (iVar1 < 2) {
     if (iVar1 > 0) {
-      InfoMatrix_UpdateList(param_1);
+      InfoMatrix_UpdateList(matrix);
       return;
     }
   }
   else if (iVar1 < 3) {
-    InfoMatrix_UpdateDetail(param_1);
+    InfoMatrix_UpdateDetail(matrix);
   }
   return;
 }

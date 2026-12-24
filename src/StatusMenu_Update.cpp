@@ -22,41 +22,41 @@ void StatusMenu_UpdateServantPanel(StatusMenu *);
 void StatusMenu_PositionSurfaces(StatusMenu *);
 void StatusMenu_Close(void);
 inline Vec2WA Add(Vec2WA &a, Vec2WA &b) { Vec2WA r; func_089986A8(&r, &a, &b); return r; }
-void StatusMenu_Update(StatusMenu *s)
+void StatusMenu_Update(StatusMenu *menu)
 {
-    StatusMenu_CallState(((char *)&s->state), s);
-    if (StatusMenu_IsState(((char *)&s->state), StatusMenu_UpdateOpen_method) || StatusMenu_IsState(((char *)&s->state), StatusMenu_UpdateMain_method) || StatusMenu_IsState(((char *)&s->state), StatusMenu_UpdateClose_method)) {
+    StatusMenu_CallState(((char *)&menu->state), menu);
+    if (StatusMenu_IsState(((char *)&menu->state), StatusMenu_UpdateOpen_method) || StatusMenu_IsState(((char *)&menu->state), StatusMenu_UpdateMain_method) || StatusMenu_IsState(((char *)&menu->state), StatusMenu_UpdateClose_method)) {
         bool hide;
         if (CharaAssets_IsLoaded()) {
             int a = CharaAssets_GetPlayerImage();
-            Layout_SetPartNamed(&s->layout, g_StatusMenuStaChaL00Part, a);
-            Layout_SetPartNamed(&s->layout, g_StatusMenuStaChaS00Part, a);
+            Layout_SetPartNamed(&menu->layout, g_StatusMenuStaChaL00Part, a);
+            Layout_SetPartNamed(&menu->layout, g_StatusMenuStaChaS00Part, a);
             int c = CharaAssets_GetPartnerImage();
-            Layout_SetPartNamed(&s->layout, g_StatusMenuStaChaL02Part, c);
-            Layout_SetPartNamed(&s->layout, g_StatusMenuStaChaS02Part, c);
-            hide = s->row == 5;
+            Layout_SetPartNamed(&menu->layout, g_StatusMenuStaChaL02Part, c);
+            Layout_SetPartNamed(&menu->layout, g_StatusMenuStaChaS02Part, c);
+            hide = menu->row == 5;
         } else {
             CharaAssets_Update();
-            hide = s->row == 5;
+            hide = menu->row == 5;
         }
         if (!hide) {
             Vec2WA pos;
             pos.x = 0;
             pos.y = 0;
-            Layout_GetPartPos(&s->layout, Layout_FindPart(&s->layout, g_StatusMenuSharCsr00Part), &pos);
+            Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_StatusMenuSharCsr00Part), &pos);
             Vec2WA off;
-            float x = s->column, y = s->row;
+            float x = menu->column, y = menu->row;
             off.x = x * 217.0f;
             off.y = y * 21.0f;
             pos = Add(pos, off);
-            Layout_SetPartOffsetNamed(&s->layout, g_StatusMenuShar32x3201Part, &off);
+            Layout_SetPartOffsetNamed(&menu->layout, g_StatusMenuShar32x3201Part, &off);
         }
-        Layout_Update(&s->layout);
-        StatusMenu_UpdatePlayerPanel(s);
-        StatusMenu_UpdateServantPanel(s);
-        StatusMenu_PositionSurfaces(s);
+        Layout_Update(&menu->layout);
+        StatusMenu_UpdatePlayerPanel(menu);
+        StatusMenu_UpdateServantPanel(menu);
+        StatusMenu_PositionSurfaces(menu);
     }
-    if (s->finished == 1)
+    if (menu->finished == 1)
         StatusMenu_Close();
 }
 }

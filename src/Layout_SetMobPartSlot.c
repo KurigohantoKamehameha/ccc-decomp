@@ -1,9 +1,9 @@
 #include "game/layout_funcs.h"
 
-int Layout_SetMobPartSlot(Layout *l, int part, int image, int index)
+int Layout_SetMobPartSlot(Layout *layout, int part, int image, int index)
 {
-    if (l->mob) {
-        Script *s = l->mob->layout;
+    if (layout->mob) {
+        Script *s = layout->mob->layout;
         if (s) {
             Mob_SetPartFrame(s, part, image >> 16);
             Mob_SetPartImage(s, part, index, image);

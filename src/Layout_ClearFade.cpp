@@ -3,10 +3,10 @@
 extern "C" unsigned int g_LayoutFadeActive;
 extern "C" unsigned int g_LayoutFadingOut;
 
-extern "C" void Layout_ClearFade(Layout *l)
+extern "C" void Layout_ClearFade(Layout *layout)
 {
-    l->fade = 0.0f;
-    l->fadeStep = 0.0f;
-    Layout_ClearFlags(l, g_LayoutFadingOut);
-    Layout_ClearFlags(l, g_LayoutFadeActive);
+    layout->fade = 0.0f;
+    layout->fadeStep = 0.0f;
+    Layout_ClearFlags(layout, g_LayoutFadingOut);
+    Layout_ClearFlags(layout, g_LayoutFadeActive);
 }

@@ -15,11 +15,11 @@ inline int Shade(Color &c) { return c.rgba[1] << 8 | c.rgba[0] | c.rgba[2] << 16
 inline unsigned int Clamp(int v, unsigned int lo, unsigned int hi) { bool b = v < (int)lo; unsigned int r; if (b) r = lo; else { r = hi; r = r < (unsigned int)v ? r : v; } return r; }
 inline unsigned int Rank(int n) { return Clamp(EnemyId_GetBand(n), 0, 8); }
 inline void SetA(Surf *s, int c) { int k = s->color; s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF); }
-extern "C" void StatusMenu_DrawServantProfile(S *s)
+extern "C" void StatusMenu_DrawServantProfile(S *menu)
 {
-S *o = s;
+S *o = menu;
 Save *g = &g_Save;
-StatusMenu_GetServantTextId(s, g->servantId, g->servantCostume);
+StatusMenu_GetServantTextId(menu, g->servantId, g->servantCostume);
 Para *t = &(*(Para *)&g->servantParam);
     if (!D_08A2E280) {
         D_08A2E280 = 1;

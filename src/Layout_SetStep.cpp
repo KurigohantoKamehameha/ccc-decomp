@@ -1,7 +1,7 @@
 #include "game/layout_funcs.h"
 
-extern "C" void Layout_SetStep(Layout *l, int step)
+extern "C" void Layout_SetStep(Layout *layout, int step)
 {
-    if (l->mob)
-        l->mob->step = step;
+    if (layout->mob)
+        layout->mob->step = step;
 }

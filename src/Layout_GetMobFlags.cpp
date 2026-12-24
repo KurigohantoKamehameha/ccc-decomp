@@ -1,6 +1,6 @@
 #include "game/layout_funcs.h"
 
-extern "C" int Layout_GetMobFlags(Layout *l)
+extern "C" int Layout_GetMobFlags(Layout *layout)
 {
-    return Mob_GetFlags(l->mob);
+    return Mob_GetFlags(layout->mob);
 }

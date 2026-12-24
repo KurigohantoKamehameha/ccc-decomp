@@ -10,12 +10,13 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 BattleHud_IsVsDone(BattleHud *arg0) {
+s32 BattleHud_IsVsDone(BattleHud *hud)
+{
     s32 var_v0;
 
     var_v0 = 1;
-    if (arg0->vsStep != -1) {
-        var_v0 = Layout_IsMotionStop(((void *)((char *)&arg0->vsLayout))) != 0;
+    if (hud->vsStep != -1) {
+        var_v0 = Layout_IsMotionStop(((void *)((char *)&hud->vsLayout))) != 0;
     }
     return var_v0;
 }

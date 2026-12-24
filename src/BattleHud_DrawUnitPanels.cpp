@@ -9,7 +9,8 @@ extern "C" {
 #endif
 M2C_UNK BattleHud_DrawUnitPanel(s32, s32);
 
-void BattleHud_DrawUnitPanels(s32 arg0) {
+void BattleHud_DrawUnitPanels(s32 arg0)
+{
     s32 var_s1;
 
     var_s1 = 0;

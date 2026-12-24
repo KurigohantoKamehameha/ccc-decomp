@@ -1,9 +1,9 @@
 #include "game/battle.h"
 
-extern "C" void Battle_SetCameraAngles(struct Battle *battle, float a, float b, float c, float d)
+extern "C" void Battle_SetCameraAngles(struct Battle *battle, float cameraDist, float cameraPitch, float cameraYaw, float cameraRoll)
 {
-    battle->cameraDist = a;
-    battle->cameraPitch = b;
-    battle->cameraYaw = c;
-    battle->cameraRoll = d;
+    battle->cameraDist = cameraDist;
+    battle->cameraPitch = cameraPitch;
+    battle->cameraYaw = cameraYaw;
+    battle->cameraRoll = cameraRoll;
 }

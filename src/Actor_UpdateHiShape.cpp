@@ -13,9 +13,10 @@ extern "C" {
 #endif
 extern M2C_UNK s_hiShape;
 
-void Actor_UpdateHiShape(Actor *arg0, s32 arg1) {
-    if (arg0->hiShapeShown == 0) {
-        Model_ShowMesh((int)(((void *)((char *)&arg0->resource))), (void *)((s32) &s_hiShape), (arg1 == 1) & 0xFF);
+void Actor_UpdateHiShape(Actor *actor, s32 arg1)
+{
+    if (actor->hiShapeShown == 0) {
+        Model_ShowMesh((int)(((void *)((char *)&actor->resource))), (void *)((s32) &s_hiShape), (arg1 == 1) & 0xFF);
     }
 }
 

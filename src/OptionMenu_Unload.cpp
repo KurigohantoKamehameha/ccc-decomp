@@ -15,7 +15,8 @@ M2C_UNK OptionMenu_SetState(s32, M2C_UNK *, M2C_UNK);
 extern M2C_UNK OptionMenu_ReleasePack_method;
 extern M2C_UNK g_OptionMenuText;
 
-void OptionMenu_Unload(s32 arg0) {
+void OptionMenu_Unload(s32 arg0)
+{
     MenuIndicator_Release(arg0 + 0x7F0);
     Layout_Release((void *)(arg0 + 0xB0));
     Layout_Release((void *)(arg0 + 0x50));

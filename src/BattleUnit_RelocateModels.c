@@ -7,20 +7,20 @@ extern void Model_Relocate(void *);
 extern void MotionPak_Relocate(void *);
 extern void CamBank_Relocate(void *);
 extern void UvAnimData_Relocate(void *);
-void BattleUnit_RelocateModels(BattleUnit *s)
+void BattleUnit_RelocateModels(BattleUnit *unit)
 {
-    if (s->actor) {
-        Model_Relocate(&((Unit *)s->actor)->state);
-        if (((Unit *)s->actor)->holder->record->resource)
-            MotionPak_Relocate(((Unit *)s->actor)->holder->record->resource);
+    if (unit->actor) {
+        Model_Relocate(&((Unit *)unit->actor)->state);
+        if (((Unit *)unit->actor)->holder->record->resource)
+            MotionPak_Relocate(((Unit *)unit->actor)->holder->record->resource);
     }
-    if (s->camBank)
-        CamBank_Relocate((void *)s->camBank);
-    if (s->prop) {
-        Model_Relocate(*(void **)((Record *)s->prop)->f0);
-        if (s->kind == 0x28)
-            UvAnimData_Relocate((char *)((Record *)s->prop)->f0 + 0x24);
-        Record *r = (Record *)s->prop;
+    if (unit->camBank)
+        CamBank_Relocate((void *)unit->camBank);
+    if (unit->prop) {
+        Model_Relocate(*(void **)((Record *)unit->prop)->f0);
+        if (unit->kind == 0x28)
+            UvAnimData_Relocate((char *)((Record *)unit->prop)->f0 + 0x24);
+        Record *r = (Record *)unit->prop;
         if (*(unsigned int *)((char *)r + 4))
             MotionPak_Relocate(r->resource);
     }

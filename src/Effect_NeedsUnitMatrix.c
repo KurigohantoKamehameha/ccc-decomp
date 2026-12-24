@@ -5,7 +5,6 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 
 undefined4 Effect_NeedsUnitMatrix(int param_1,int param_2)
-
 {
   if ((param_1 == 0x31f9000) && (param_2 == 0x17)) {
     return 1;

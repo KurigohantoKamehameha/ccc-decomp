@@ -16,14 +16,14 @@ inline int Roll() { Rng g; return g.next() % 100 + 1; }
 inline float Def(A *b) { float def = Chara_GetEndurance(b); return 512.0f - def; }
 inline void Floor(float &a, const float &b) { float r = a; if (!(b <= a)) r = b; a = r; }
 inline int Range(const int &a, int b, int c) { return Random_Range(a, b, c); }
-extern "C" int Damage_CalcPhysical(A *a, A *b, D *d)
+extern "C" int Damage_CalcPhysical(A *actor, A *b, D *d)
 {
     float zero = 0.0f;
-    float atk = Chara_GetStrength(a);
+    float atk = Chara_GetStrength(actor);
     if (!(atk < 128.0f))
         atk = (atk - 128.0f) * 0.25f + 128.0f;
-    float lv = Chara_GetLevel(a) + atk;
-    atk = lv * Chara_GetLevel(a) * 0.125f + atk;
+    float lv = Chara_GetLevel(actor) + atk;
+    atk = lv * Chara_GetLevel(actor) * 0.125f + atk;
     float def = Def(b) * 0.001953125f;
     float total = atk * def;
     float rate = d->f28;
@@ -35,8 +35,8 @@ extern "C" int Damage_CalcPhysical(A *a, A *b, D *d)
     Floor(guard, 0.0f);
     float crit = 1.0f;
     if (d->canCrit && !d->type) {
-        float k = (Chara_GetLuck(a) - Chara_GetAgility(b) + 100) * 25.0f;
-        int c = Clamp((int)(k / (0x200 - Chara_GetLuck(a)) + d->f20) + d->f30, 0, 100);
+        float k = (Chara_GetLuck(actor) - Chara_GetAgility(b) + 100) * 25.0f;
+        int c = Clamp((int)(k / (0x200 - Chara_GetLuck(actor)) + d->f20) + d->f30, 0, 100);
         if (c > 0) {
             if (Roll() <= c) {
                 d->crit = true;
@@ -44,7 +44,7 @@ extern "C" int Damage_CalcPhysical(A *a, A *b, D *d)
             }
         }
     }
-    float luck = (Chara_GetAgility(a) - Chara_GetAgility(b)) * 0.5f;
+    float luck = (Chara_GetAgility(actor) - Chara_GetAgility(b)) * 0.5f;
     int bot, top;
     if (!(luck <= zero)) {
         top = (int)(luck + 271.0f);

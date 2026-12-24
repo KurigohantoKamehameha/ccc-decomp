@@ -38,7 +38,7 @@ inline void Calc(GameCameraView *o, Vec3WA *eye, Vec3WA *at, const BattleCameraK
     if (c.offsetX != 0.0f || c.offsetY != 0.0f || c.offsetZ != 0.0f)
         GameCamera_GetUnitPoint(o, c.unit, c.part, at, c.offsetX, c.offsetY, c.offsetZ);
 }
-extern "C" void GameCamera_UpdateBattleKey(GameCameraView *o)
+extern "C" void GameCamera_UpdateBattleKey(GameCameraView *view)
 {
     int b = (int)Battle_Get();
     if (!b)
@@ -50,17 +50,17 @@ extern "C" void GameCamera_UpdateBattleKey(GameCameraView *o)
     Vec3WA n, n2, n3;
     Vec3WA up, dir, rot;
     Vec3WA *pu = &unused;
-    Copy(t, o->eye);
+    Copy(t, view->eye);
     eye = t;
-    o->PutAt(&t);
+    view->PutAt(&t);
     at = t;
     p = ((Battle *)b)->camera->battleKey;
     int who = p.unit;
     BattleUnit *a = ((UnitList *)((Battle *)b)->units)->Get(who);
     if (!a) return;
     BattleUnit_GetForward(a, &t);
-    (*(Vec3WA *)&o->shotForward) = t;
-    Calc(o, &eye, &at, p);
+    (*(Vec3WA *)&view->shotForward) = t;
+    Calc(view, &eye, &at, p);
     Vec3WA *pw = &up;
     up.x = 0.0f;
     up.y = 1.0f;
@@ -71,12 +71,12 @@ extern "C" void GameCamera_UpdateBattleKey(GameCameraView *o)
     Sub(n2, eye, at);
     Vec3WA *pn2 = &n2;
     float len = Len(n2);
-    Vec3_RotateAxis(&rot, &dir, &up, p.cameraRoll * o->shotFrame * 0.017453292f);
+    Vec3_RotateAxis(&rot, &dir, &up, p.cameraRoll * view->shotFrame * 0.017453292f);
     Mul(n2, rot, len);
     Vec3WA *p3 = &n3;
     Add(n3, at, n2);
     eye = n3;
-    o->eye = eye;
-    o->target = at;
-    o->shotFrame += 1;
+    view->eye = eye;
+    view->target = at;
+    view->shotFrame += 1;
 }

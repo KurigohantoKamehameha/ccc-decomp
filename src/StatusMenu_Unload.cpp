@@ -19,7 +19,8 @@ M2C_UNK StatusMenu_SetState(s32, M2C_UNK *, M2C_UNK);
 extern M2C_UNK StatusMenu_ReleasePack_method;
 extern M2C_UNK g_StatusMenuText;
 
-void StatusMenu_Unload(s32 arg0) {
+void StatusMenu_Unload(s32 arg0)
+{
     CharaAssets_Free();
     StatusMenu_ReleaseGauges(arg0 + 0xB0);
     StatusMenu_ReleaseServantGauges(arg0 + 0x360);

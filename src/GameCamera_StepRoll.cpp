@@ -14,13 +14,14 @@ extern "C" {
 M2C_UNK GameCamera_SetRoll(f32, void *);
 f32 GameCamera_GetRoll(void *);
 
-void GameCamera_StepRoll(GameCamera *arg0) {
+void GameCamera_StepRoll(GameCamera *camera)
+{
     s32 temp_a0;
 
-    temp_a0 = arg0->rollFrames;
+    temp_a0 = camera->rollFrames;
     if (temp_a0 > 0) {
-        arg0->rollFrames = (s32) (temp_a0 - 1);
-        GameCamera_SetRoll(GameCamera_GetRoll(arg0) + arg0->rollStep, arg0);
+        camera->rollFrames = (s32) (temp_a0 - 1);
+        GameCamera_SetRoll(GameCamera_GetRoll(camera) + camera->rollStep, camera);
     }
 }
 

@@ -19,14 +19,14 @@ Shape *FieldTrigger_GetZone(void);
 void FieldTrigger_SetZone(Shape *);
 void Script_PrepareSubAt(Scr *, int, int);
 void Script_UpdateSub(Scr *, int);
-void Actor_EnterTriggerZone(Actor *s)
+void Actor_EnterTriggerZone(Actor *actor)
 {
     Scr *scr = Field_GetScript();
     int ok = BgField_GetDesign();
-    if (s->stateFlags & 2)
+    if (actor->stateFlags & 2)
         return;
-    if (!(s->flags & 0x800000)) {
-    } else if (!(s->flags & 0x4000))
+    if (!(actor->flags & 0x800000)) {
+    } else if (!(actor->flags & 0x4000))
         return;
     if (!ok)
         return;
@@ -34,11 +34,11 @@ void Actor_EnterTriggerZone(Actor *s)
         return;
     if (!Field_IsActive())
         return;
-    ScriptContext_SetActor(s);
+    ScriptContext_SetActor(actor);
     Vec3A p;
-    p.x = s->pos.x;
-    p.y = s->pos.y;
-    p.z = s->pos.z;
+    p.x = actor->pos.x;
+    p.y = actor->pos.y;
+    p.z = actor->pos.z;
     for (Node *n = g_AreaShapeList.next; n != &g_AreaShapeList; n = n->next) {
         Obj *o = n->obj;
         if (o->f0 & 1)
@@ -50,9 +50,9 @@ void Actor_EnterTriggerZone(Actor *s)
         short id = sh->Id();
         if (id == -1)
             continue;
-        if ((s->flags & 0x800000) && !(sh->f2C & 0x8000))
+        if ((actor->flags & 0x800000) && !(sh->f2C & 0x8000))
             continue;
-        if (!(s->flags & 0x800000) && (sh->f2C & 0x8000))
+        if (!(actor->flags & 0x800000) && (sh->f2C & 0x8000))
             continue;
         if (o->f8 && (o->f8->fade.from.v & 0x10000))
             continue;

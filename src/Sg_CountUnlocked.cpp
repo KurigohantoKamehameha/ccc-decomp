@@ -7,7 +7,8 @@ extern "C" {
 #endif
 s32 Sg_IsUnlocked(s32, s32);
 
-s32 Sg_CountUnlocked(s32 arg0) {
+s32 Sg_CountUnlocked(s32 arg0)
+{
     s32 var_s1;
     s32 var_s2;
 

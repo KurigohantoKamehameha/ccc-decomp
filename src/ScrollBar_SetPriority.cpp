@@ -1,6 +1,6 @@
 #include "game/scroll_bar.h"
 
-extern "C" void ScrollBar_SetPriority(ScrollBar *bar, int x)
+extern "C" void ScrollBar_SetPriority(ScrollBar *bar, int priority)
 {
-    bar->current.priority = x;
+    bar->current.priority = priority;
 }

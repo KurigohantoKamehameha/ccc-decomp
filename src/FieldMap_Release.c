@@ -12,6 +12,38 @@ extern void MaterialAnim_Release(void *);
 extern void UvAnimData_Release(void *);
 extern void Script_Dtor(void *, int);
 extern int BgField_GetId(void);
-void FieldMap_Release(FieldMap *p){ int i; if (p->extraFile) File_Free(p->extraFile);
- if (BgField_GetId() == p->mapId) { for (i = 0; i < 5; i++) { E *e = &p->models[i]; Model_Unload(e->m10); Model_Reset(e->m10); Model_ClearMotions(e->m10); e->f0 = 0; } if (p->script) { Script_Dtor(p->script, 3); p->script = 0; } }
- else { for (i = 0; i < 5; i++) { E *e = &p->models[i]; UvAnimData_Release(e->m240); MaterialAnim_Release(e->m274); Motion_Release(e->m26C); ColorAnim_Unload(e->m264); Model_Unload(e->m10); Model_Reset(e->m10); Model_ClearMotions(e->m10); e->f0 = 0; } if (p->script) { Script_Dtor(p->script, 3); p->script = 0; } FieldMap_ReleasePak(p); } }
+void FieldMap_Release(FieldMap *map)
+{
+    int i;
+    if (map->extraFile) File_Free(map->extraFile);
+    if (BgField_GetId() == map->mapId) {
+        for (i = 0; i < 5; i++) {
+            E *e = &map->models[i];
+            Model_Unload(e->m10);
+            Model_Reset(e->m10);
+            Model_ClearMotions(e->m10);
+            e->f0 = 0;
+        }
+        if (map->script) {
+            Script_Dtor(map->script, 3);
+            map->script = 0;
+        }
+    } else {
+        for (i = 0; i < 5; i++) {
+            E *e = &map->models[i];
+            UvAnimData_Release(e->m240);
+            MaterialAnim_Release(e->m274);
+            Motion_Release(e->m26C);
+            ColorAnim_Unload(e->m264);
+            Model_Unload(e->m10);
+            Model_Reset(e->m10);
+            Model_ClearMotions(e->m10);
+            e->f0 = 0;
+        }
+        if (map->script) {
+            Script_Dtor(map->script, 3);
+            map->script = 0;
+        }
+        FieldMap_ReleasePak(map);
+    }
+}

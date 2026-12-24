@@ -2,8 +2,8 @@
 
 extern unsigned int g_LayoutHidden;
 
-void Layout_Draw(Layout *l)
+void Layout_Draw(Layout *layout)
 {
-    if (Layout_HasFlags(l, g_LayoutHidden) != 1)
-        LayoutMob_Draw(l->mob, l->pos.x, l->pos.y);
+    if (Layout_HasFlags(layout, g_LayoutHidden) != 1)
+        LayoutMob_Draw(layout->mob, layout->pos.x, layout->pos.y);
 }

@@ -1,10 +1,10 @@
 #include "game/layout_funcs.h"
 
-extern "C" void Layout_SetPartPriority(Layout *l, int part, int priority)
+extern "C" void Layout_SetPartPriority(Layout *layout, int part, int priority)
 {
     if (part < 0)
         return;
-    if (!l->mob)
+    if (!layout->mob)
         return;
-    Mob_SetPartPriority(l->mob->layout, part, priority);
+    Mob_SetPartPriority(layout->mob->layout, part, priority);
 }

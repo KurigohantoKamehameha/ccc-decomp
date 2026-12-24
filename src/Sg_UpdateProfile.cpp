@@ -18,44 +18,44 @@ inline int Current(S *s) { int r = 9; Q *q = &s->q; int i = q->a; if (i >= 0 && 
 inline void FreePool(Pool *p) { for (int i = 4; i >= 0; i--) { File_Free(p->f18[i]); p->f18[i] = 0; p->f2C[i] = 0; } if (p->f10) { File_Free(p->f10); p->f10 = 0; p->f14 = 0; } }
 inline void Voice(Snd *p, int v, int a, bool b, int c, int d) { Sound_PlayVoice(p, v, a, b, c, d); }
 inline void Help(Q &q, signed char n) { q.e = n; }
-extern "C" void Sg_UpdateProfile(S *s)
+extern "C" void Sg_UpdateProfile(S *sg)
 {
-    Q q = s->q;
-    G g = SgEntry_Get(Sg_GetSelectedEntry(s));
-    if (Flag_Get(0x71) && func_088A46A4(Current(s))) {
+    Q q = sg->q;
+    G g = SgEntry_Get(Sg_GetSelectedEntry(sg));
+    if (Flag_Get(0x71) && func_088A46A4(Current(sg))) {
         g.f.d = 1;
         g.b = 3;
         g.f.e = 1;
     }
-    Layout_ShowPartNamed(&s->l170, s_sg01_b, 1);
-    Layout_ShowPartNamed(&s->l170, s_sg02_b, 1);
-    Layout_ShowPartNamed(&s->l170, s_sg03_b, 1);
-    Layout_ShowPartNamed(&s->l170, s_sg04_a, 0);
-    Layout_ShowPartNamed(&s->l170, s_sg04_b, 0);
-    Layout_ShowPartNamed(&s->l170, s_point4, 0);
+    Layout_ShowPartNamed(&sg->l170, s_sg01_b, 1);
+    Layout_ShowPartNamed(&sg->l170, s_sg02_b, 1);
+    Layout_ShowPartNamed(&sg->l170, s_sg03_b, 1);
+    Layout_ShowPartNamed(&sg->l170, s_sg04_a, 0);
+    Layout_ShowPartNamed(&sg->l170, s_sg04_b, 0);
+    Layout_ShowPartNamed(&sg->l170, s_point4, 0);
     if (g.f.d) {
         int lv = g.b;
         if (lv >= 3) {
-            Layout_ShowPartNamed(&s->l170, s_sg04_a, 1);
-            Layout_ShowPartNamed(&s->l170, s_sg04_b, 1);
-            Layout_ShowPartNamed(&s->l170, s_point4, 1);
-            Layout_ShowPartNamed(&s->l170, s_sg03_b, 0);
-            if (Sg_GetSelectedUnlockedIndex(s) == 7) Layout_ShowPartNamed(&s->l170, s_help, 0);
+            Layout_ShowPartNamed(&sg->l170, s_sg04_a, 1);
+            Layout_ShowPartNamed(&sg->l170, s_sg04_b, 1);
+            Layout_ShowPartNamed(&sg->l170, s_point4, 1);
+            Layout_ShowPartNamed(&sg->l170, s_sg03_b, 0);
+            if (Sg_GetSelectedUnlockedIndex(sg) == 7) Layout_ShowPartNamed(&sg->l170, s_help, 0);
         }
-        if (lv >= 2) Layout_ShowPartNamed(&s->l170, s_sg02_b, 0);
-        if (lv > 0) Layout_ShowPartNamed(&s->l170, s_sg01_b, 0);
+        if (lv >= 2) Layout_ShowPartNamed(&sg->l170, s_sg02_b, 0);
+        if (lv > 0) Layout_ShowPartNamed(&sg->l170, s_sg01_b, 0);
     }
     Layout *l;
-    switch (s->state) {
+    switch (sg->state) {
     case 0:
         if (MenuInput_IsCrossPressed(1)) {
-            Layout_PlayMotion(&s->l170, 1, 1, 0);
-            Sg_SetPhase(s->f230, 1);
+            Layout_PlayMotion(&sg->l170, 1, 1, 0);
+            Sg_SetPhase(sg->f230, 1);
         } else if (MenuInput_IsCirclePressed(-1)) {
             Se_Play(3);
             switch (q.b) {
             case 0:
-                Sg_SetPhase(s->f230, 3);
+                Sg_SetPhase(sg->f230, 3);
                 break;
             case 1: {
                 if (!D_08A2E0A0) {
@@ -65,15 +65,15 @@ extern "C" void Sg_UpdateProfile(S *s)
                     D_08A2E0B0.x = w;
                     D_08A2E0B0.y = h;
                 }
-                int n = TextField_CalcHeight(s->fDD0, 0x1C);
-                ScrollBar_SetupEx(s->f310, 177.0f, n * D_08A2E0B0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                int n = TextField_CalcHeight(sg->fDD0, 0x1C);
+                ScrollBar_SetupEx(sg->f310, 177.0f, n * D_08A2E0B0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
                 V o;
                 o.x = 452.0f;
                 o.y = 58.0f;
-                ScrollBar_SetPos(s->f310, &o);
-                ScrollBar_SetAdditive(s->f310);
+                ScrollBar_SetPos(sg->f310, &o);
+                ScrollBar_SetAdditive(sg->f310);
                 q.d = 0;
-                Sg_SetPhase(s->f230, 8);
+                Sg_SetPhase(sg->f230, 8);
                 break;
             }
             case 2: {
@@ -84,14 +84,14 @@ extern "C" void Sg_UpdateProfile(S *s)
                     D_08A2E0D0.x = w;
                     D_08A2E0D0.y = h;
                 }
-                int n = TextField_CalcHeight(s->f15D0, 0x1C);
-                ScrollBar_SetupEx(s->f310, 177.0f, n * D_08A2E0D0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                int n = TextField_CalcHeight(sg->f15D0, 0x1C);
+                ScrollBar_SetupEx(sg->f310, 177.0f, n * D_08A2E0D0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
                 V o;
                 o.x = 452.0f;
                 o.y = 58.0f;
-                ScrollBar_SetPos(s->f310, &o);
-                ScrollBar_SetAdditive(s->f310);
-                Sg_SetPhase(s->f230, 13);
+                ScrollBar_SetPos(sg->f310, &o);
+                ScrollBar_SetAdditive(sg->f310);
+                Sg_SetPhase(sg->f230, 13);
                 q.d = 0;
                 break;
             }
@@ -103,14 +103,14 @@ extern "C" void Sg_UpdateProfile(S *s)
                     D_08A2E0F0.x = w;
                     D_08A2E0F0.y = h;
                 }
-                int n = TextField_CalcHeight(s->f1DD0, 0x1C);
-                ScrollBar_SetupEx(s->f310, 177.0f, n * D_08A2E0F0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                int n = TextField_CalcHeight(sg->f1DD0, 0x1C);
+                ScrollBar_SetupEx(sg->f310, 177.0f, n * D_08A2E0F0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
                 V o;
                 o.x = 452.0f;
                 o.y = 58.0f;
-                ScrollBar_SetPos(s->f310, &o);
-                ScrollBar_SetAdditive(s->f310);
-                Sg_SetPhase(s->f230, 18);
+                ScrollBar_SetPos(sg->f310, &o);
+                ScrollBar_SetAdditive(sg->f310);
+                Sg_SetPhase(sg->f230, 18);
                 q.d = 0;
                 break;
             }
@@ -122,14 +122,14 @@ extern "C" void Sg_UpdateProfile(S *s)
                     D_08A2E110.x = w;
                     D_08A2E110.y = h;
                 }
-                int n = TextField_CalcHeight(s->f25D0, 0x1C);
-                ScrollBar_SetupEx(s->f310, 177.0f, n * D_08A2E110.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                int n = TextField_CalcHeight(sg->f25D0, 0x1C);
+                ScrollBar_SetupEx(sg->f310, 177.0f, n * D_08A2E110.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
                 V o;
                 o.x = 452.0f;
                 o.y = 58.0f;
-                ScrollBar_SetPos(s->f310, &o);
-                ScrollBar_SetAdditive(s->f310);
-                Sg_SetPhase(s->f230, 23);
+                ScrollBar_SetPos(sg->f310, &o);
+                ScrollBar_SetAdditive(sg->f310);
+                Sg_SetPhase(sg->f230, 23);
                 q.d = 0;
                 break;
             }
@@ -137,27 +137,27 @@ extern "C" void Sg_UpdateProfile(S *s)
         } else {
             int n = g.b;
             if (n > 0) {
-                int u = Sg_GetSelectedUnlockedIndex(s);
+                int u = Sg_GetSelectedUnlockedIndex(sg);
                 if (n == 3 && u == 8) n = 4;
                 MenuInput_SelectUpDownWrap(&q.b, n, 0);
             }
         }
         break;
     case 1:
-        if (Layout_IsMotionStop(&s->l170)) {
-            if (s->f36E4 == 1) {
-                Sg_SetState(s->f230, Sg_UpdateClose_method, 0);
+        if (Layout_IsMotionStop(&sg->l170)) {
+            if (sg->f36E4 == 1) {
+                Sg_SetState(sg->f230, Sg_UpdateClose_method, 0);
             } else {
-                Layout_PlayMotion(&s->l50, 0, 1, 0);
-                Sg_SetPhase(s->f230, 2);
+                Layout_PlayMotion(&sg->l50, 0, 1, 0);
+                Sg_SetPhase(sg->f230, 2);
             }
-            Layout_Release(&s->l1D0);
-            Layout_Release(&s->l170);
+            Layout_Release(&sg->l1D0);
+            Layout_Release(&sg->l170);
             FreePool(&g_SgFiles);
             TexBank_Free(0x265);
             ResTable_Remove(0x42C);
             LayoutRes_Unload(0x42C);
-            const char *name = Sg_GetCharaPakName(s, Sg_GetSelectedUnlockedIndex(s));
+            const char *name = Sg_GetCharaPakName(sg, Sg_GetSelectedUnlockedIndex(sg));
             char buf[0x80];
             memset(buf, 0, 0x80);
             sprintf(buf, s_fmt_s_s_3, name, s_pak_2);
@@ -165,10 +165,10 @@ extern "C" void Sg_UpdateProfile(S *s)
         }
         break;
     case 2:
-        if (Layout_IsMotionStop(&s->l50)) {
-            s->f36E0 = 0;
-            Layout_SetFlags(&s->l1D0, g_LayoutHidden);
-            Sg_SetPhase(s->f230, 0);
+        if (Layout_IsMotionStop(&sg->l50)) {
+            sg->f36E0 = 0;
+            Layout_SetFlags(&sg->l1D0, g_LayoutHidden);
+            Sg_SetPhase(sg->f230, 0);
         }
         break;
     case 3:
@@ -176,143 +176,143 @@ extern "C" void Sg_UpdateProfile(S *s)
         q.c = 0;
         q.d = 0;
         q.e = -1;
-        Layout_PlayMotion(&s->lB0, 0, 1, 0);
-        Layout_ClearFlags(&s->lB0, g_LayoutHidden);
-        FadeRect_FadeIn(s->f2E0);
-        Sg_SetPhase(s->f230, 4);
-        { Voc *v = &g_Sound->f4; s->f36EC = v->f20; }
+        Layout_PlayMotion(&sg->lB0, 0, 1, 0);
+        Layout_ClearFlags(&sg->lB0, g_LayoutHidden);
+        FadeRect_FadeIn(sg->f2E0);
+        Sg_SetPhase(sg->f230, 4);
+        { Voc *v = &g_Sound->f4; sg->f36EC = v->f20; }
         Sound_StopVoice(g_Sound, 0, 0x1E);
         break;
     case 4:
-        if (Layout_IsMotionStop(&s->lB0)) Sg_SetPhase(s->f230, 5);
+        if (Layout_IsMotionStop(&sg->lB0)) Sg_SetPhase(sg->f230, 5);
         break;
     case 5:
         if (MenuInput_IsCrossPressed(1)) {
-            Sg_SetPhase(s->f230, 6);
+            Sg_SetPhase(sg->f230, 6);
         } else if (MenuInput_IsCirclePressed(-1)) {
             int n = q.c;
-            if (Sg_GetEntryText(s, n, 0)) Sg_PlayVoice(s, n);
+            if (Sg_GetEntryText(sg, n, 0)) Sg_PlayVoice(sg, n);
             else Se_Play(7);
         } else {
             MenuInput_SelectUpDownWrap(&q.c, 10, 0);
         }
         break;
     case 6:
-        Layout_PlayMotion(&s->lB0, 1, 1, 0);
-        FadeRect_FadeOut(s->f2E0);
-        Sg_SetPhase(s->f230, 7);
+        Layout_PlayMotion(&sg->lB0, 1, 1, 0);
+        FadeRect_FadeOut(sg->f2E0);
+        Sg_SetPhase(sg->f230, 7);
         break;
     case 7:
 {
-{ Layout *l = &s->lB0; int e = Layout_IsMotionStop(l); if (e) { Layout_SetFlags(l, g_LayoutHidden);
-            Sg_SetPhase(s->f230, 0);
-            int v = s->f36EC;
+{ Layout *l = &sg->lB0; int e = Layout_IsMotionStop(l); if (e) { Layout_SetFlags(l, g_LayoutHidden);
+            Sg_SetPhase(sg->f230, 0);
+            int v = sg->f36EC;
             if (v >= 0) Voice(g_Sound, v, 0, 1, 0x1E, 0x7F);
         }
 }
         break;
     }
     case 8:
-        Layout_PlayMotion(&s->l110, 0, 1, 0);
-        Layout_ClearFlags(&s->l110, g_LayoutHidden);
-        FadeRect_FadeIn(s->f2E0);
+        Layout_PlayMotion(&sg->l110, 0, 1, 0);
+        Layout_ClearFlags(&sg->l110, g_LayoutHidden);
+        FadeRect_FadeIn(sg->f2E0);
         q.e = 0;
-        Sg_SetPhase(s->f230, 9);
+        Sg_SetPhase(sg->f230, 9);
         break;
     case 9:
-        if (Layout_IsMotionStop(&s->l110)) Sg_SetPhase(s->f230, 10);
+        if (Layout_IsMotionStop(&sg->l110)) Sg_SetPhase(sg->f230, 10);
         break;
     case 10:
-        if (MenuInput_IsCrossPressed(1)) Sg_SetPhase(s->f230, 11);
+        if (MenuInput_IsCrossPressed(1)) Sg_SetPhase(sg->f230, 11);
         break;
     case 11:
-        Layout_PlayMotion(&s->l110, 1, 1, 0);
-        FadeRect_FadeOut(s->f2E0);
-        Sg_SetPhase(s->f230, 12);
+        Layout_PlayMotion(&sg->l110, 1, 1, 0);
+        FadeRect_FadeOut(sg->f2E0);
+        Sg_SetPhase(sg->f230, 12);
         break;
     case 12:
-        if (Layout_IsMotionStop(&s->l110)) {
-            Layout_SetFlags(&s->l110, g_LayoutHidden);
+        if (Layout_IsMotionStop(&sg->l110)) {
+            Layout_SetFlags(&sg->l110, g_LayoutHidden);
             q.e = -1;
-            Sg_SetPhase(s->f230, 0);
+            Sg_SetPhase(sg->f230, 0);
         }
         break;
     case 13:
-        Layout_PlayMotion(&s->l110, 0, 1, 0);
-        Layout_ClearFlags(&s->l110, g_LayoutHidden);
-        FadeRect_FadeIn(s->f2E0);
+        Layout_PlayMotion(&sg->l110, 0, 1, 0);
+        Layout_ClearFlags(&sg->l110, g_LayoutHidden);
+        FadeRect_FadeIn(sg->f2E0);
         Help(q, 1);
-        Sg_SetPhase(s->f230, 14);
+        Sg_SetPhase(sg->f230, 14);
         break;
     case 14:
-        if (Layout_IsMotionStop(&s->l110)) Sg_SetPhase(s->f230, 15);
+        if (Layout_IsMotionStop(&sg->l110)) Sg_SetPhase(sg->f230, 15);
         break;
     case 15:
-        if (MenuInput_IsCrossPressed(1)) Sg_SetPhase(s->f230, 16);
+        if (MenuInput_IsCrossPressed(1)) Sg_SetPhase(sg->f230, 16);
         break;
     case 16:
-        Layout_PlayMotion(&s->l110, 1, 1, 0);
-        FadeRect_FadeOut(s->f2E0);
-        Sg_SetPhase(s->f230, 17);
+        Layout_PlayMotion(&sg->l110, 1, 1, 0);
+        FadeRect_FadeOut(sg->f2E0);
+        Sg_SetPhase(sg->f230, 17);
         break;
     case 17:
-        if (Layout_IsMotionStop(&s->l110)) {
-            Layout_SetFlags(&s->l110, g_LayoutHidden);
+        if (Layout_IsMotionStop(&sg->l110)) {
+            Layout_SetFlags(&sg->l110, g_LayoutHidden);
             q.e = -1;
-            Sg_SetPhase(s->f230, 0);
+            Sg_SetPhase(sg->f230, 0);
         }
         break;
     case 18:
-        Layout_PlayMotion(&s->l110, 0, 1, 0);
-        Layout_ClearFlags(&s->l110, g_LayoutHidden);
-        FadeRect_FadeIn(s->f2E0);
+        Layout_PlayMotion(&sg->l110, 0, 1, 0);
+        Layout_ClearFlags(&sg->l110, g_LayoutHidden);
+        FadeRect_FadeIn(sg->f2E0);
         Help(q, 2);
-        Sg_SetPhase(s->f230, 19);
+        Sg_SetPhase(sg->f230, 19);
         break;
     case 19:
-        if (Layout_IsMotionStop(&s->l110)) Sg_SetPhase(s->f230, 20);
+        if (Layout_IsMotionStop(&sg->l110)) Sg_SetPhase(sg->f230, 20);
         break;
     case 20:
-        if (MenuInput_IsCrossPressed(1)) Sg_SetPhase(s->f230, 21);
+        if (MenuInput_IsCrossPressed(1)) Sg_SetPhase(sg->f230, 21);
         break;
     case 21:
-        Layout_PlayMotion(&s->l110, 1, 1, 0);
-        FadeRect_FadeOut(s->f2E0);
-        Sg_SetPhase(s->f230, 22);
+        Layout_PlayMotion(&sg->l110, 1, 1, 0);
+        FadeRect_FadeOut(sg->f2E0);
+        Sg_SetPhase(sg->f230, 22);
         break;
     case 22:
-        if (Layout_IsMotionStop(&s->l110)) {
-            Layout_SetFlags(&s->l110, g_LayoutHidden);
+        if (Layout_IsMotionStop(&sg->l110)) {
+            Layout_SetFlags(&sg->l110, g_LayoutHidden);
             q.e = -1;
-            Sg_SetPhase(s->f230, 0);
+            Sg_SetPhase(sg->f230, 0);
         }
         break;
     case 23:
-        Layout_PlayMotion(&s->l110, 0, 1, 0);
-        Layout_ClearFlags(&s->l110, g_LayoutHidden);
-        FadeRect_FadeIn(s->f2E0);
+        Layout_PlayMotion(&sg->l110, 0, 1, 0);
+        Layout_ClearFlags(&sg->l110, g_LayoutHidden);
+        FadeRect_FadeIn(sg->f2E0);
         Help(q, 3);
-        Sg_SetPhase(s->f230, 24);
+        Sg_SetPhase(sg->f230, 24);
         break;
     case 24:
-        if (Layout_IsMotionStop(&s->l110)) Sg_SetPhase(s->f230, 25);
+        if (Layout_IsMotionStop(&sg->l110)) Sg_SetPhase(sg->f230, 25);
         break;
     case 25:
-        if (MenuInput_IsCrossPressed(1)) Sg_SetPhase(s->f230, 26);
+        if (MenuInput_IsCrossPressed(1)) Sg_SetPhase(sg->f230, 26);
         break;
     case 26:
-        Layout_PlayMotion(&s->l110, 1, 1, 0);
-        FadeRect_FadeOut(s->f2E0);
-        Sg_SetPhase(s->f230, 27);
+        Layout_PlayMotion(&sg->l110, 1, 1, 0);
+        FadeRect_FadeOut(sg->f2E0);
+        Sg_SetPhase(sg->f230, 27);
         break;
     case 27:
-        if (Layout_IsMotionStop(&s->l110)) {
-            Layout_SetFlags(&s->l110, g_LayoutHidden);
+        if (Layout_IsMotionStop(&sg->l110)) {
+            Layout_SetFlags(&sg->l110, g_LayoutHidden);
             q.e = -1;
-            Sg_SetPhase(s->f230, 0);
+            Sg_SetPhase(sg->f230, 0);
         }
         break;
     }
-    Sg_SetParam(s->f230, &q);
+    Sg_SetParam(sg->f230, &q);
     SgEntry_Dtor(&g, 2);
 }

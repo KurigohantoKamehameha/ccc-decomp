@@ -15,61 +15,61 @@ int Battle_JudgeCmds(Battle *, int *);
 }
 inline BattleUnitView *At(BattleUnitView **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline int At2(int *c, int i) { return c[i]; }
-extern "C" void Battle_JudgeNextCmds(Battle *b)
+extern "C" void Battle_JudgeNextCmds(Battle *battle)
 {
-    int next = b->actionIdx + 1;
+    int next = battle->actionIdx + 1;
     BattleUnitView *m_u;
     int c[2];
     int last = next >= 6;
-    if (!(b->stateFlags & 2) || last)
+    if (!(battle->stateFlags & 2) || last)
         return;
     unsigned char hit;
     int i = 0;
-    int *cmds = b->actions;
+    int *cmds = battle->actions;
     for (; i < 2; i += 1) {
-        if (Battle_IsThirdInChain(b, i))
+        if (Battle_IsThirdInChain(battle, i))
             return;
-        if (At2(cmds, b->actionIdx) == 7)
+        if (At2(cmds, battle->actionIdx) == 7)
             return;
-        if (At2(cmds, b->actionIdx) == 8)
+        if (At2(cmds, battle->actionIdx) == 8)
             return;
-        if (BattleCmd_IsSkill(b->side[i].cmd[b->actionIdx]))
+        if (BattleCmd_IsSkill(battle->side[i].cmd[battle->actionIdx]))
             return;
-        m_u = At((BattleUnitView **)b->units, i);
+        m_u = At((BattleUnitView **)battle->units, i);
         if (m_u->Has() && BattleUnit_IsAtNextCmdFrame(m_u)) {
             int o = i == 0;
-            if (b->unitFlags[o] & 0x20)
+            if (battle->unitFlags[o] & 0x20)
                 return;
-            if (!BattleUnit_IsAlive(At((BattleUnitView **)b->units, o)))
+            if (!BattleUnit_IsAlive(At((BattleUnitView **)battle->units, o)))
                 return;
-            c[i] = b->side[i].cmd[next];
-            c[o] = b->side[o].cmd[next];
+            c[i] = battle->side[i].cmd[next];
+            c[o] = battle->side[o].cmd[next];
             if (BattleCmd_IsSkill(c[i]) || BattleCmd_IsSkill(c[o])) {
                 hit = 0;
-                if (Battle_JudgeSkills(b, c, b->actionIdx, &hit) != -1 || hit == 1)
+                if (Battle_JudgeSkills(battle, c, battle->actionIdx, &hit) != -1 || hit == 1)
                     return;
             }
             bool win = 0;
-            if (!Battle_IsUnitUp(b, o, next))
+            if (!Battle_IsUnitUp(battle, o, next))
                 win = 1;
             else {
-                b->judgeResult = Battle_JudgeCmds(b, c);
+                battle->judgeResult = Battle_JudgeCmds(battle, c);
                 if (i == 0) {
-                    if (b->judgeResult == 0)
+                    if (battle->judgeResult == 0)
                         win = 1;
-                } else if (i == 1 && b->judgeResult == 1)
+                } else if (i == 1 && battle->judgeResult == 1)
                     win = 1;
             }
             if (win) {
                 if (i == 0)
-                    b->winFlags |= 1;
+                    battle->winFlags |= 1;
                 else
-                    b->winFlags |= 2;
+                    battle->winFlags |= 2;
             } else {
                 if (i == 0)
-                    b->winFlags |= 4;
+                    battle->winFlags |= 4;
                 else
-                    b->winFlags |= 8;
+                    battle->winFlags |= 8;
             }
         }
     }

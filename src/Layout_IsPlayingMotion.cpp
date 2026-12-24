@@ -1,8 +1,8 @@
 #include "game/layout_funcs.h"
 
-extern "C" int Layout_IsPlayingMotion(Layout *l, int motion)
+extern "C" int Layout_IsPlayingMotion(Layout *layout, int motion)
 {
-    if (motion == l->motion)
-        return Layout_IsPlaying(l);
+    if (motion == layout->motion)
+        return Layout_IsPlaying(layout);
     return 0;
 }

@@ -9,16 +9,17 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Actor_UpdateBusyState(Actor *arg0) {
+void Actor_UpdateBusyState(Actor *actor)
+{
     s32 temp_a1;
 
-    temp_a1 = arg0->stateFlags & ~3;
-    arg0->stateFlags = temp_a1;
-    if (arg0->options & 0xDD0) {
-        arg0->stateFlags = (s32) (temp_a1 | 2);
+    temp_a1 = actor->stateFlags & ~3;
+    actor->stateFlags = temp_a1;
+    if (actor->options & 0xDD0) {
+        actor->stateFlags = (s32) (temp_a1 | 2);
         return;
     }
-    arg0->stateFlags = (s32) (temp_a1 | 1);
+    actor->stateFlags = (s32) (temp_a1 | 1);
 }
 
 #ifdef __cplusplus

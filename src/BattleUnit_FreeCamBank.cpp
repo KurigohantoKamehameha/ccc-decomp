@@ -10,7 +10,8 @@ extern "C" {
 void CamBank_Delete(void *);
 extern void *g_Camera;
 
-void BattleUnit_FreeCamBank(void *arg0) {
+void BattleUnit_FreeCamBank(void *arg0)
+{
     M2C_FIELD(g_Camera, s32 *, 0x55C) = 0;
     CamBank_Delete(M2C_FIELD(arg0, void **, 0x12EC));
 }

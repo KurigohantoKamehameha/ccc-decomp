@@ -11,42 +11,42 @@ extern "C" {
 int Blink_GetRandomWait(Actor *);
 int Blink_ShouldRepeat(Actor *);
 void Actor_UpdateHiShape(Actor *, int);
-void Actor_BlinkShape(Actor *s)
+void Actor_BlinkShape(Actor *actor)
 {
     int shape = 0;
-    if (s->settings->flags & 0x10000) {
-        switch ((unsigned int)s->hiMode) {
+    if (actor->settings->flags & 0x10000) {
+        switch ((unsigned int)actor->hiMode) {
         case 0:
-            switch (s->hiStep) {
+            switch (actor->hiStep) {
             case 0:
                 shape = 0;
-                s->hiWait = Blink_GetRandomWait(s);
-                s->hiStep++;
+                actor->hiWait = Blink_GetRandomWait(actor);
+                actor->hiStep++;
                 break;
             case 1:
                 shape = 0;
-                if (--s->hiWait <= 0) {
-                    s->hiWait = 2;
-                    s->hiStep++;
+                if (--actor->hiWait <= 0) {
+                    actor->hiWait = 2;
+                    actor->hiStep++;
                 }
                 break;
             case 2:
                 shape = 1;
-                if (--s->hiWait <= 0) {
-                    if (Blink_ShouldRepeat(s)) {
-                        s->hiStep = 3;
-                        s->hiAgain = 1;
+                if (--actor->hiWait <= 0) {
+                    if (Blink_ShouldRepeat(actor)) {
+                        actor->hiStep = 3;
+                        actor->hiAgain = 1;
                     } else {
-                        s->hiAgain = 0;
-                        s->hiStep = 0;
+                        actor->hiAgain = 0;
+                        actor->hiStep = 0;
                     }
                 }
                 break;
             case 3:
                 shape = 0;
                 Random r;
-                s->hiWait = r.Next() % 5 + 5;
-                s->hiStep = 1;
+                actor->hiWait = r.Next() % 5 + 5;
+                actor->hiStep = 1;
                 break;
             }
             break;
@@ -64,10 +64,10 @@ void Actor_BlinkShape(Actor *s)
             break;
         }
         if (shape == 1 || shape == 2)
-            Actor_UpdateHiShape(s, 0);
+            Actor_UpdateHiShape(actor, 0);
         else
-            Actor_UpdateHiShape(s, 1);
-        s->hiShape = shape;
+            Actor_UpdateHiShape(actor, 1);
+        actor->hiShape = shape;
     }
 }
 }

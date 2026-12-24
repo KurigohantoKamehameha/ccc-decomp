@@ -11,29 +11,29 @@ void SaveMenu_SetParam(void *, const Req *); void SaveMenu_MoveCursorPart(S *); 
 }
 inline void Play(S *s, int m, int k) { Layout_PlayMotion(s->lay, m, 1, k); }
 inline int Test(S *s, int m) { return Layout_IsMotionStopAt(s->lay, m); }
-extern "C" void SaveMenu_UpdateMain(S *s)
+extern "C" void SaveMenu_UpdateMain(S *menu)
 {
-    switch (s->state) {
+    switch (menu->state) {
     case 0: {
-        Req r = s->req;
+        Req r = menu->req;
         r.c = 1;
-        SaveMenu_SetParam(s->seq, &r);
-        SaveMenu_MoveCursorPart(s);
-        SaveMenu_SetPhase(s->seq, 1);
+        SaveMenu_SetParam(menu->seq, &r);
+        SaveMenu_MoveCursorPart(menu);
+        SaveMenu_SetPhase(menu->seq, 1);
         break;
     }
     case 1: {
-        Req r = s->req;
+        Req r = menu->req;
         if (MenuInput_IsCirclePressed(-1)) {
             switch (r.a) {
             case 0:
-                if (SaveMenu_CanSaveHere(s)) {
-                    SaveMenu_SetPhase(s->seq, 2);
+                if (SaveMenu_CanSaveHere(menu)) {
+                    SaveMenu_SetPhase(menu->seq, 2);
                     int m = 1;
-                    if (s->f2A0 == 2) m = 0;
-                    else if (s->f2A0 == 3) { m = 2; SaveData_SetIsClearData(1); }
-                    Layout_PlayMotion(s->lay, SaveMenu_GetDecideMotion(s), 1, 0);
-                    Save_SetResumePoint(m, s->f2B0, s->f2B4);
+                    if (menu->f2A0 == 2) m = 0;
+                    else if (menu->f2A0 == 3) { m = 2; SaveData_SetIsClearData(1); }
+                    Layout_PlayMotion(menu->lay, SaveMenu_GetDecideMotion(menu), 1, 0);
+                    Save_SetResumePoint(m, menu->f2B0, menu->f2B4);
                     SaveDialogTask_Request(g_SystemDialog->f48, 0);
                     SaveData_SetIsClearData(0);
                     Se_Play(3);
@@ -42,65 +42,65 @@ extern "C" void SaveMenu_UpdateMain(S *s)
                 }
                 break;
             case 1:
-                Play(s, SaveMenu_GetDecideMotion(s), 0);
-                SaveMenu_SetPhase(s->seq, 4);
+                Play(menu, SaveMenu_GetDecideMotion(menu), 0);
+                SaveMenu_SetPhase(menu->seq, 4);
                 SaveDialogTask_Request(g_SystemDialog->f48, 1);
                 Se_Play(3);
                 break;
             case 2:
-                Play(s, SaveMenu_GetDecideMotion(s), 0);
-                SaveMenu_SetPhase(s->seq, 8);
+                Play(menu, SaveMenu_GetDecideMotion(menu), 0);
+                SaveMenu_SetPhase(menu->seq, 8);
                 SaveDialogTask_Request(g_SystemDialog->f48, 2);
                 Se_Play(3);
                 break;
             case 3:
-                SaveMenu_SetPhase(s->seq, 14);
+                SaveMenu_SetPhase(menu->seq, 14);
                 Se_Play(3);
                 break;
             case 4:
-                SaveMenu_SetPhase(s->seq, 10);
+                SaveMenu_SetPhase(menu->seq, 10);
                 Se_Play(3);
                 break;
             }
         } else if (MenuInput_IsCrossPressed(0)) {
             r.c = 0;
-            SaveMenu_SetState(s->seq, SaveMenu_UpdateClose_method, 0);
+            SaveMenu_SetState(menu->seq, SaveMenu_UpdateClose_method, 0);
             Se_Play(5);
         } else {
             int old = r.a;
-            int k = MenuInput_SelectUpDownWrap(&r.a, s->f2A8, 0);
+            int k = MenuInput_SelectUpDownWrap(&r.a, menu->f2A8, 0);
             if (old != r.a) {
-                if (k == 1) Layout_PlayMotion(s->lay, 2, 1, 0);
-                else if (k == 2) Layout_PlayMotion(s->lay, 1, 1, 0);
+                if (k == 1) Layout_PlayMotion(menu->lay, 2, 1, 0);
+                else if (k == 2) Layout_PlayMotion(menu->lay, 1, 1, 0);
             }
         }
-        SaveMenu_SetParam(s->seq, &r);
-        SaveMenu_MoveCursorPart(s);
+        SaveMenu_SetParam(menu->seq, &r);
+        SaveMenu_MoveCursorPart(menu);
         break;
     }
     case 2:
         if (!SystemDialog_IsBusy(g_SystemDialog)) {
-            Play(s, SaveMenu_GetDecideMotion(s), 1);
-            SaveMenu_SetPhase(s->seq, 3);
+            Play(menu, SaveMenu_GetDecideMotion(menu), 1);
+            SaveMenu_SetPhase(menu->seq, 3);
         }
         break;
     case 3:
-        if (Test(s, SaveMenu_GetDecideMotion(s)) == 1) SaveMenu_SetPhase(s->seq, 1);
+        if (Test(menu, SaveMenu_GetDecideMotion(menu)) == 1) SaveMenu_SetPhase(menu->seq, 1);
         break;
     case 4:
         if (!SystemDialog_IsBusy(g_SystemDialog)) {
             if (!SaveDialog_GetMode(g_SystemDialog->f48 + 0x48, 0)) {
                 ScreenFx_StartFade(0, 0xFF000000, 0x10, 0);
                 Sound_FadeOutStreams(g_Sound, 0x10);
-                SaveMenu_SetPhase(s->seq, 6);
+                SaveMenu_SetPhase(menu->seq, 6);
             } else {
-                Play(s, SaveMenu_GetDecideMotion(s), 1);
-                SaveMenu_SetPhase(s->seq, 5);
+                Play(menu, SaveMenu_GetDecideMotion(menu), 1);
+                SaveMenu_SetPhase(menu->seq, 5);
             }
         }
         break;
     case 5:
-        if (Layout_IsMotionStop(s->lay)) SaveMenu_SetPhase(s->seq, 1);
+        if (Layout_IsMotionStop(menu->lay)) SaveMenu_SetPhase(menu->seq, 1);
         break;
     case 6:
         if (ScreenFx_IsFadeDone()) {
@@ -108,47 +108,47 @@ extern "C" void SaveMenu_UpdateMain(S *s)
             MainMenu_ResetAndReleaseEquip();
             Save_LoadFromDialog();
             Field_RequestArea(g_GameState.f8, g_GameState.f10);
-            SaveMenu_SetPhase(s->seq, 7);
+            SaveMenu_SetPhase(menu->seq, 7);
         }
         break;
     case 7: {
         bool ok = false;
-        if (s->f2A0 == 4) {
+        if (menu->f2A0 == 4) {
             ok = true;
-            s->f2B9 = 0;
+            menu->f2B9 = 0;
         } else if (!MainMenu_IsSaveFinished()) {
             ok = true;
         }
         if (ok == true) {
-            s->f2AC = GameState_SetLoadFlag;
-            SaveMenu_SetState(s->seq, SaveMenu_Unload_method, 0);
+            menu->f2AC = GameState_SetLoadFlag;
+            SaveMenu_SetState(menu->seq, SaveMenu_Unload_method, 0);
         }
         break;
     }
     case 8:
         if (!SystemDialog_IsBusy(g_SystemDialog)) {
-            Play(s, SaveMenu_GetDecideMotion(s), 1);
-            SaveMenu_SetPhase(s->seq, 9);
+            Play(menu, SaveMenu_GetDecideMotion(menu), 1);
+            SaveMenu_SetPhase(menu->seq, 9);
         }
         break;
     case 9:
-        if (Layout_IsMotionStop(s->lay)) SaveMenu_SetPhase(s->seq, 1);
+        if (Layout_IsMotionStop(menu->lay)) SaveMenu_SetPhase(menu->seq, 1);
         break;
     case 10:
-        PopupDialog_SetText(s->f170, Chunk_Find(s->f140, 11), 0);
-        SaveMenu_SetPhase(s->seq, 11);
+        PopupDialog_SetText(menu->f170, Chunk_Find(menu->f140, 11), 0);
+        SaveMenu_SetPhase(menu->seq, 11);
         break;
     case 11:
-        if (!PopupDialog_IsOpen(s->f170)) {
-            if (s->f274 == 0) SaveMenu_SetPhase(s->seq, 12);
-            else if (s->f274 == 1) SaveMenu_SetPhase(s->seq, 1);
+        if (!PopupDialog_IsOpen(menu->f170)) {
+            if (menu->f274 == 0) SaveMenu_SetPhase(menu->seq, 12);
+            else if (menu->f274 == 1) SaveMenu_SetPhase(menu->seq, 1);
         }
         break;
     case 12:
-        s->f2B9 = 0;
-        ScreenFx_StartFade(0, 0xFF000000, 0x10, Layout_GetLayer(s->lay));
+        menu->f2B9 = 0;
+        ScreenFx_StartFade(0, 0xFF000000, 0x10, Layout_GetLayer(menu->lay));
         Sound_FadeOutStreams(g_Sound, 0x10);
-        SaveMenu_SetPhase(s->seq, 13);
+        SaveMenu_SetPhase(menu->seq, 13);
         break;
     case 13:
         if (ScreenFx_IsFadeDone()) {
@@ -156,45 +156,45 @@ extern "C" void SaveMenu_UpdateMain(S *s)
             MainMenu_ResetAndReleaseEquip();
             GameFlow_RequestNext(GameFlow_Get());
             bool ok = false;
-            if (s->f2A0 == 4) ok = true;
+            if (menu->f2A0 == 4) ok = true;
             else if (!MainMenu_IsSaveFinished()) ok = true;
             if (ok == true) {
-                s->f2AC = GameState_SetTitleFlag;
-                SaveMenu_SetState(s->seq, SaveMenu_Unload_method, 0);
+                menu->f2AC = GameState_SetTitleFlag;
+                SaveMenu_SetState(menu->seq, SaveMenu_Unload_method, 0);
             }
         }
         break;
     case 14:
-        if (OptionMenu_Open(Layout_GetLayer(s->lay)) == 1) {
-            Layout_SetFlags(s->fB0, g_LayoutHidden);
-            Layout_PlayMotion(s->lay, 3, 1, 0);
-            SaveMenu_SetPhase(s->seq, 15);
+        if (OptionMenu_Open(Layout_GetLayer(menu->lay)) == 1) {
+            Layout_SetFlags(menu->fB0, g_LayoutHidden);
+            Layout_PlayMotion(menu->lay, 3, 1, 0);
+            SaveMenu_SetPhase(menu->seq, 15);
         } else {
-            SaveMenu_SetPhase(s->seq, 1);
+            SaveMenu_SetPhase(menu->seq, 1);
         }
         break;
     case 15:
-        if (OptionMenu_IsReady() == 1 && Layout_IsMotionStop(s->lay)) {
+        if (OptionMenu_IsReady() == 1 && Layout_IsMotionStop(menu->lay)) {
             OptionMenu_Start();
-            SaveMenu_SetPhase(s->seq, 16);
+            SaveMenu_SetPhase(menu->seq, 16);
         }
         break;
     case 16:
-        if (OptionMenu_IsDone() == 1) SaveMenu_SetPhase(s->seq, 17);
+        if (OptionMenu_IsDone() == 1) SaveMenu_SetPhase(menu->seq, 17);
         break;
     case 17:
-        Layout_ResetParts(s->lay);
-        Layout_PlayMotion(s->lay, 0, 1, 0);
-        SaveMenu_SetPhase(s->seq, 18);
+        Layout_ResetParts(menu->lay);
+        Layout_PlayMotion(menu->lay, 0, 1, 0);
+        SaveMenu_SetPhase(menu->seq, 18);
         break;
     case 18:
-        if (Layout_IsMotionStop(s->lay)) {
-            Layout_ClearFlags(s->fB0, g_LayoutHidden);
-            SaveMenu_SetPhase(s->seq, 1);
+        if (Layout_IsMotionStop(menu->lay)) {
+            Layout_ClearFlags(menu->fB0, g_LayoutHidden);
+            SaveMenu_SetPhase(menu->seq, 1);
         }
         break;
     case 19:
-        if (Layout_IsMotionStop(s->lay) == 1) SaveMenu_SetState(s->seq, SaveMenu_Unload_method, 0);
+        if (Layout_IsMotionStop(menu->lay) == 1) SaveMenu_SetState(menu->seq, SaveMenu_Unload_method, 0);
         break;
     }
 }

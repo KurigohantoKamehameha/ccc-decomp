@@ -11,7 +11,8 @@ extern "C" {
 #endif
 M2C_UNK Effect_Delete(s32);
 
-void Title_DeleteEffects(void *arg0) {
+void Title_DeleteEffects(void *arg0)
+{
     s32 temp_a0;
     s32 var_s2;
     void *var_s1;

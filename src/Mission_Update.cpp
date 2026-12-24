@@ -11,10 +11,10 @@ extern "C" char Mission_UpdateMotion_method[1];
 extern "C" void Layout_Update(Layout *);
 extern "C" void Mission_Close(void);
 
-extern "C" void Mission_Update(Mission *s)
+extern "C" void Mission_Update(Mission *mission)
 {
-    Mission *m = ((Mission *)&s->state);
-    Mission_CallState(m, s);
-    if (Mission_IsState(m, Mission_UpdateMotion_method)) Layout_Update(&s->layout);
-    if (s->finished == 1) Mission_Close();
+    Mission *m = ((Mission *)&mission->state);
+    Mission_CallState(m, mission);
+    if (Mission_IsState(m, Mission_UpdateMotion_method)) Layout_Update(&mission->layout);
+    if (mission->finished == 1) Mission_Close();
 }

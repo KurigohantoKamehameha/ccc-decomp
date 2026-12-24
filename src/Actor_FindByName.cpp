@@ -21,20 +21,21 @@ extern M2C_UNK s_tmaster;
 extern M2C_UNK s_tservant;
 extern M2C_UNK s_talkchar;
 
-s32 Actor_FindByName(s32 arg0) {
+s32 Actor_FindByName(s32 name)
+{
     s32 temp_v0;
     s32 temp_v0_2;
 
-    if (strcmp(&s_player_2, arg0) != 0) {
-        if (strcmp(&s_master, arg0) != 0) {
-            if (strcmp(&s_servant, arg0) != 0) {
-                if (strcmp(&s_tplayer, arg0) != 0) {
-                    if (strcmp(&s_tmaster, arg0) != 0) {
-                        if (strcmp(&s_tservant, arg0) != 0) {
-                            if (strcmp(&s_talkchar, arg0) != 0) {
-                                temp_v0 = Actor_FindByExactName(arg0);
+    if (strcmp(&s_player_2, name) != 0) {
+        if (strcmp(&s_master, name) != 0) {
+            if (strcmp(&s_servant, name) != 0) {
+                if (strcmp(&s_tplayer, name) != 0) {
+                    if (strcmp(&s_tmaster, name) != 0) {
+                        if (strcmp(&s_tservant, name) != 0) {
+                            if (strcmp(&s_talkchar, name) != 0) {
+                                temp_v0 = Actor_FindByExactName(name);
                                 if (temp_v0 == 0) {
-                                    temp_v0_2 = Chara_FindIdByName(arg0);
+                                    temp_v0_2 = Chara_FindIdByName(name);
                                     if (temp_v0_2 != -1) {
                                         return Actor_FindById(temp_v0_2);
                                     }

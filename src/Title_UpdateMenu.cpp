@@ -8,75 +8,75 @@ int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, in
 void Save_InitNew(void); void Title_StartFade(S *, int, int, int); void Sound_StopVoiceById(void *, int, int); void Sound_ReleaseSe(void *, int, int); int Pad_IsMenuRepeat(void *, int); void Title_PlayCursorMotion(S *, int, int);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
-void Title_UpdateMenu(S *s)
+void Title_UpdateMenu(S *title)
 {
-    switch (s->f4C) {
+    switch (title->f4C) {
     case 0: {
-        Mob_Play(s->f60, -1, 1, 0);
-        Mob_Play(s->f64, -1, 3, 0);
-        s->f64->flags |= 1;
+        Mob_Play(title->f60, -1, 1, 0);
+        Mob_Play(title->f64, -1, 3, 0);
+        title->f64->flags |= 1;
         int z = 0;
-        s->f4C = 1;
+        title->f4C = 1;
         Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
-        Eff *e = s->f8C = EffectSystem_Create(0x2032348, 1);
+        Eff *e = title->f8C = EffectSystem_Create(0x2032348, 1);
         if (e) e->flags |= 0x8000;
         break;
     }
     case 1:
-        s->f94++; if (s->f94 == 30) s->f4C = 10;
+        title->f94++; if (title->f94 == 30) title->f4C = 10;
         break;
     case 10:
         if (Hit(9) || Hit(1)) {
             Play(3, false);
-            Mob_Play(s->f60, -1, 5, 0);
-            s->f4C = 11;
+            Mob_Play(title->f60, -1, 5, 0);
+            title->f4C = 11;
         }
         break;
     case 11:
-        if (s->f60->flags & 2) s->f4C = 20;
+        if (title->f60->flags & 2) title->f4C = 20;
         break;
     case 20: {
         int moved = 0;
-        int prev = s->f90;
+        int prev = title->f90;
         if (Hit(9) || Hit(1)) {
             switch (prev) {
             case 0: {
                 Save_InitNew();
-                s->f4C = 50;
+                title->f4C = 50;
                 Play(3, false);
-                Title_StartFade(s, 0, 0xFF, 30);
+                Title_StartFade(title, 0, 0xFF, 30);
                 Sound_StopVoiceById(g_Sound, 0, 30);
-                int bgm = s->f5C;
+                int bgm = title->f5C;
                 Sound_ReleaseSe(g_Sound, bgm, 0x1A);
                 break;
             }
             case 1:
                 Play(3, false);
-                s->f48 = 1;
-                s->f50 = 0;
+                title->f48 = 1;
+                title->f50 = 0;
                 break;
             case 2:
                 Play(3, false);
-                s->f48 = 2;
-                s->f50 = 0;
+                title->f48 = 2;
+                title->f50 = 0;
                 break;
             }
-            g_TitleResult = s->f90;
+            g_TitleResult = title->f90;
         } else if (Pad_IsMenuRepeat(&g_Pad, 2)) {
-            if (--s->f90 < 0) s->f90 = 2;
+            if (--title->f90 < 0) title->f90 = 2;
             moved = 1;
         } else if (Pad_IsMenuRepeat(&g_Pad, 4)) {
-            if (++s->f90 >= 3) s->f90 = 0;
+            if (++title->f90 >= 3) title->f90 = 0;
             moved = 1;
         }
         if (moved) {
             Play(2, true);
-            Title_PlayCursorMotion(s, prev, s->f90);
+            Title_PlayCursorMotion(title, prev, title->f90);
         }
         break;
     }
     case 50:
-        if (++s->f98 == s->f9C) s->f54 |= 1;
+        if (++title->f98 == title->f9C) title->f54 |= 1;
         break;
     }
 }

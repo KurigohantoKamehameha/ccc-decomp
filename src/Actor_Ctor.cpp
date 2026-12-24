@@ -24,7 +24,8 @@ int __vec_new(int, int, int, int);
 void * ActorRef_Ctor(void *);
 extern M2C_UNK Actor_vtable;
 
-void *Actor_Ctor(void *arg0) {
+void *Actor_Ctor(void *arg0)
+{
     M2C_FIELD(arg0, M2C_UNK **, 0x1C04) = &Actor_vtable;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
     M2C_FIELD(arg0, s32 *, 0xEC) = 0;

@@ -15,20 +15,21 @@ M2C_UNK FieldMap_NewModels(void *);
 M2C_UNK func_0895BD24(void *);
 extern M2C_UNK FieldMap_vtable;
 
-void *FieldMap_Ctor(FieldMap *arg0) {
-    arg0->vtable = &FieldMap_vtable;
-    arg0->models = 0;
-    arg0->script = 0;
-    func_0895BD24(((void *)((char *)arg0->bgParams)));
-    arg0->fadeLength = -1;
-    arg0->fadeTime = 0;
-    arg0->fadeFrom = 0;
-    arg0->fadeTo = 0;
-    arg0->color = 0;
-    arg0->extraFile = 0;
-    arg0->mapId = -1;
-    FieldMap_NewModels(arg0);
-    return arg0;
+void *FieldMap_Ctor(FieldMap *map)
+{
+    map->vtable = &FieldMap_vtable;
+    map->models = 0;
+    map->script = 0;
+    func_0895BD24(((void *)((char *)map->bgParams)));
+    map->fadeLength = -1;
+    map->fadeTime = 0;
+    map->fadeFrom = 0;
+    map->fadeTo = 0;
+    map->color = 0;
+    map->extraFile = 0;
+    map->mapId = -1;
+    FieldMap_NewModels(map);
+    return map;
 }
 
 #ifdef __cplusplus

@@ -8,22 +8,22 @@ extern void SaveDialogTask_Request(void *,int);
 extern int SystemDialog_IsBusy(Resource *);
 extern int SaveDialog_GetMode(void *,void *);
 extern void SaveMenu_SetState(void *,const char *,void *);
-void SaveMenu_UpdateAutoSave(SaveMenu *s)
+void SaveMenu_UpdateAutoSave(SaveMenu *menu)
 {
-    switch (s->state.phase) {
+    switch (menu->state.phase) {
     case 0:
-        SaveMenu_SetPhase(((char *)&s->state), 1);
+        SaveMenu_SetPhase(((char *)&menu->state), 1);
         SaveDialogTask_Request(g_SystemDialog->task, 3);
         break;
     case 1:
         if (!SystemDialog_IsBusy(g_SystemDialog)) {
             if (!SaveDialog_GetMode(g_SystemDialog->task + 0x48, 0))
                 Flag_Set(0x7B, 1);
-            SaveMenu_SetPhase(((char *)&s->state), 2);
+            SaveMenu_SetPhase(((char *)&menu->state), 2);
         }
         break;
     case 2:
-        SaveMenu_SetState(((char *)&s->state), SaveMenu_Finish_method, 0);
+        SaveMenu_SetState(((char *)&menu->state), SaveMenu_Finish_method, 0);
         break;
     }
 }

@@ -8,7 +8,7 @@ extern int g_ResultParts[1];
 void Layout_ReadPartPos3(Layout *, int, P *);
 int Layout_GetPartColor(Layout *, int);
 void BattleHud_DrawFiveDigits(int, int, int, unsigned int, int);
-void BattleHud_DrawResultRow(BattleHud *s, int *values, int kind)
+void BattleHud_DrawResultRow(BattleHud *hud, int *values, int kind)
 {
     P p(0, 0, 0);
     Color d;
@@ -28,8 +28,8 @@ void BattleHud_DrawResultRow(BattleHud *s, int *values, int kind)
         part[1] = g_ResultParts[30];
     }
     for (i = 0; i < 2; i++) {
-        Layout_ReadPartPos3((Layout *)((char *)&s->resultLayout), part[i], &p);
-        d = Color(Layout_GetPartColor((Layout *)((char *)&s->resultLayout), part[i]));
+        Layout_ReadPartPos3((Layout *)((char *)&hud->resultLayout), part[i], &p);
+        d = Color(Layout_GetPartColor((Layout *)((char *)&hud->resultLayout), part[i]));
         BattleHud_DrawFiveDigits(values[i], (int)p.x, (int)p.y, d.Value(), 0);
     }
 }

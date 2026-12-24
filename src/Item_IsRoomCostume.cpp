@@ -8,7 +8,8 @@ extern "C" {
 extern s32 g_RoomCostumes0;
 extern s32 g_RoomCostumes1;
 
-s32 Item_IsRoomCostume(s32 arg0, s32 arg1, s32 arg2) {
+s32 Item_IsRoomCostume(s32 arg0, s32 arg1, s32 arg2)
+{
     s32 *var_a1;
     s32 *var_a1_2;
     s32 temp_a0;

@@ -13,11 +13,12 @@ extern "C" {
 #endif
 extern M2C_UNK ActorCallback_vtable;
 
-void *ActorCallback_Ctor(ActorCallback *arg0) {
-    arg0->vtable = &ActorCallback_vtable;
-    arg0->owner = 0;
-    arg0->handler = 0;
-    return arg0;
+void *ActorCallback_Ctor(ActorCallback *callback)
+{
+    callback->vtable = &ActorCallback_vtable;
+    callback->owner = 0;
+    callback->handler = 0;
+    return callback;
 }
 
 #ifdef __cplusplus

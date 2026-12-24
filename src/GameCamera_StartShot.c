@@ -5,20 +5,20 @@
 #include "game/game_camera.h"
 extern void GameCamera_SetShotSide(GameCamera *, int);
 extern void GameCamera_UpdateShot(GameCamera *);
-void GameCamera_StartShot(GameCamera *s, int id)
+void GameCamera_StartShot(GameCamera *camera, int id)
 {
     Battle *b;
     if (id >= 0 && id < 0x642) {
-        unsigned int flags = s->flags;
+        unsigned int flags = camera->flags;
         BattleCameraShot local;
-        s->shotId = id;
-        s->flags = flags | 0x20;
-        s->shotFrame = 0;
+        camera->shotId = id;
+        camera->flags = flags | 0x20;
+        camera->shotFrame = 0;
         b = Battle_Get();
         if (b) {
             local = b->camera->shots[id];
-            GameCamera_SetShotSide(s, local.side);
-            GameCamera_UpdateShot(s);
+            GameCamera_SetShotSide(camera, local.side);
+            GameCamera_UpdateShot(camera);
         }
     }
 }

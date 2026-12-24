@@ -23,18 +23,18 @@ struct Units { BattleUnitView *me, *foe, *c, *d; };
 extern "C" {
 void BattleHud_SetHelpText(BattleHudView *, const char *, int);
 void BattleUnit_StartAction(BattleUnitView *, int);
-void Battle_StartFoeSkill10(Battle *b)
+void Battle_StartFoeSkill10(Battle *battle)
 {
     g_FoeSkill10Used = 1;
-    Units *u = ((Units *)b->units);
+    Units *u = ((Units *)battle->units);
     int id = Chara_GetSkill(u->foe->actor, 10, 1, 0);
     if (id != -1) {
         Battle_StartSkill(g_Battle, 1, id);
         int diff = strcmp(ChaData_Text0(id), ChaData_Text1(id)) != 0;
-        BattleHud_SetHelpText(((BattleHudView *)b->hud), ChaData_Text1(id), diff);
+        BattleHud_SetHelpText(((BattleHudView *)battle->hud), ChaData_Text1(id), diff);
         for (int i = 0; i < 2; i++) {
-            if (((BattleHudView *)b->hud)->At(i)->d != -1 && ((BattleHudView *)b->hud)->At(i)->a != -1)
-                ((BattleHudView *)b->hud)->Set(i);
+            if (((BattleHudView *)battle->hud)->At(i)->d != -1 && ((BattleHudView *)battle->hud)->At(i)->a != -1)
+                ((BattleHudView *)battle->hud)->Set(i);
         }
         BattleUnit_StartAction(u->me, 0);
         u->me->Clear(0x18);

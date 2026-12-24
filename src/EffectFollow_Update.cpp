@@ -12,7 +12,7 @@ extern Src *g_EffectFollowTarget;
 void Vfpu_Mat4Identity(Mat *); void EffectContext_UpdateFrustum(void); void EffectContext_BeginUpdate(Eff *); Ent *EffectTrackPool_Get(int); Group *EmitterPool_Get(int);
 Unit *ParticleList_First(void *); Unit *ParticleList_Next(void *); void func_08998B90(Mat *, Mat *); Node *ParticlePool_GetMatrix(int);
 void EffectModel_SetScale(void *, float, float, float); void EffectModel_SetRotation(void *, Node *); void EffectModel_UpdateMatrix(void *); void Emitter_BuildQuads(Group *);
-int EffectFollow_Update(Eff *e)
+int EffectFollow_Update(Eff *eff)
 {
     Mat m;
     Vfpu_Mat4Identity(&m);
@@ -25,9 +25,9 @@ int EffectFollow_Update(Eff *e)
         m.t.y = pos.y;
     }
     EffectContext_UpdateFrustum();
-    EffectContext_BeginUpdate(e);
+    EffectContext_BeginUpdate(eff);
     for (int i = 0; i < 32; i++) {
-        Ent *ent = EffectTrackPool_Get(e->f92[i]);
+        Ent *ent = EffectTrackPool_Get(eff->f92[i]);
         if (!ent)
             continue;
         for (int j = 0; j < ent->f4B; j++) {

@@ -2,16 +2,16 @@
 
 extern int CharaId_HasAdvanceCam(int);
 extern int CharaId_HasReturnCam(int);
-int BattleUnit_IsMoveDone(BattleUnit *u)
+int BattleUnit_IsMoveDone(BattleUnit *unit)
 {
     int result = 0;
-    switch (u->state) {
+    switch (unit->state) {
     case 1:
-        if (!CharaId_HasAdvanceCam(u->kind) && u->moveLength >= u->moveTime)
+        if (!CharaId_HasAdvanceCam(unit->kind) && unit->moveLength >= unit->moveTime)
             result = 1;
         break;
     case 2:
-        if (!CharaId_HasReturnCam(u->kind) && u->moveLength >= u->moveTime)
+        if (!CharaId_HasReturnCam(unit->kind) && unit->moveLength >= unit->moveTime)
             result = 1;
         break;
     }

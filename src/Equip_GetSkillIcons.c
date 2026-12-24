@@ -6,12 +6,11 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 
-void Equip_GetSkillIcons(EquipParam *param_1,int param_2,undefined4 *param_3,undefined4 *param_4)
-
+void Equip_GetSkillIcons(EquipParam *equip,int param_2,undefined4 *param_3,undefined4 *param_4)
 {
-  if (param_1 != 0) {
+  if (equip != 0) {
     if (param_2 == 0) {
-      if (param_1->skill1 < 0) {
+      if (equip->skill1 < 0) {
         *param_3 = 0x134000e;
         *param_4 = 0xffffffff;
         return;

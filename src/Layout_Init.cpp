@@ -1,23 +1,23 @@
 #include "game/layout_funcs.h"
 
-Layout *Layout_Init(Layout *l)
+Layout *Layout_Init(Layout *layout)
 {
-    l->mob = 0;
-    l->flags = 0;
-    l->motion = -1;
-    l->resourceId = -1;
-    l->packId = -1;
-    l->imageBank = -1;
-    l->motionFrames = 0;
-    l->parts = 0;
-    l->binds = 0;
-    l->partCount = 0;
-    l->step = 0;
-    l->f2C = -1;
-    l->fade = 0.0f;
-    l->fadeStep = 0.0f;
-    l->pos.x = 0.0f;
-    l->pos.y = 0.0f;
-    l->shared = 1;
-    return l;
+    layout->mob = 0;
+    layout->flags = 0;
+    layout->motion = -1;
+    layout->resourceId = -1;
+    layout->packId = -1;
+    layout->imageBank = -1;
+    layout->motionFrames = 0;
+    layout->parts = 0;
+    layout->binds = 0;
+    layout->partCount = 0;
+    layout->step = 0;
+    layout->f2C = -1;
+    layout->fade = 0.0f;
+    layout->fadeStep = 0.0f;
+    layout->pos.x = 0.0f;
+    layout->pos.y = 0.0f;
+    layout->shared = 1;
+    return layout;
 }

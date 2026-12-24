@@ -10,8 +10,9 @@ extern "C" {
 #endif
 s32 Area_GetSaveIndex();
 
-void Flag_SetShieldInArea(M2C_UNK arg0, s32 arg1, M2C_UNK arg2) {
-    Flag_Set((Area_GetSaveIndex() * 0xA) + arg1 + 0x1019, arg2);
+void Flag_SetShieldInArea(M2C_UNK arg0, s32 arg1, M2C_UNK enabled)
+{
+    Flag_Set((Area_GetSaveIndex() * 0xA) + arg1 + 0x1019, enabled);
 }
 
 #ifdef __cplusplus

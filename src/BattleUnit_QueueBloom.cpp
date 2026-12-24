@@ -1,14 +1,14 @@
 #include "game/unit_events.h"
 
-extern "C" void BattleUnit_QueueBloom(BattleUnit *unit, int a, int b, int c, int d, int e, int g)
+extern "C" void BattleUnit_QueueBloom(BattleUnit *unit, int frame, int b, int c, int d, int e, int cond)
 {
-    if (a < 0) return;
+    if (frame < 0) return;
     UnitEvent123C it;
-    it.frame = a;
+    it.frame = frame;
     it.a = b;
     it.b = c;
     it.c = d;
     it.d = e;
-    it.cond = g;
+    it.cond = cond;
     unit->events123C.push_back(it);
 }

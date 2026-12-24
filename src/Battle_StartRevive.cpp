@@ -14,13 +14,13 @@ struct V { float x, y, z; int w; V() {} V(float a, float b, float c) : x(a), y(b
 struct Hit { int f0, f4, f8, fC, f10, f14, f18; V v; unsigned char b30, b31; Hit() { f18 = -1; f14 = -1; f0 = -1; f4 = 0; v = V(0.0f, 0.0f, 0.0f); b30 = 1; b31 = 0; f8 = 100; fC = 0; f10 = 0x103401E; } };
 extern "C" void BattleUnit_StartHitEffect(BattleUnit *, Hit);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-extern "C" void Battle_StartRevive(Battle *b)
+extern "C" void Battle_StartRevive(Battle *battle)
 {
-    BattleUnit **units = b->units;
-    if (b->revived[0] && b->revived[1]) {
+    BattleUnit **units = battle->units;
+    if (battle->revived[0] && battle->revived[1]) {
         for (int i = 0; i < 2; i++) {
             BattleUnit *u = At(units, i);
-            int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * b->reviveHpPercent[i]) / 100.0f);
+            int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * battle->reviveHpPercent[i]) / 100.0f);
             BattleHud_ShowRecovery(((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
             Chara_SetHp(((int)u->actor), dmg);
             Hit hit;
@@ -30,7 +30,7 @@ extern "C" void Battle_StartRevive(Battle *b)
         }
     } else {
         for (int i = 0; i < 2; i++)
-            if (b->revived[i])
+            if (battle->revived[i])
                 BattleUnit_StartAction(At(units, i), 6);
     }
 }

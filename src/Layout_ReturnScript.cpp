@@ -1,10 +1,10 @@
 #include "game/layout_funcs.h"
 
-extern "C" void Layout_ReturnScript(Layout *l, int id)
+extern "C" void Layout_ReturnScript(Layout *layout, int id)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return;
-    if (!l->mob->layout)
+    if (!layout->mob->layout)
         return;
-    LayoutRes_ReturnCopy(id, l->mob->layout);
+    LayoutRes_ReturnCopy(id, layout->mob->layout);
 }

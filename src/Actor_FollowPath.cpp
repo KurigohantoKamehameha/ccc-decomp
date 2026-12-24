@@ -24,36 +24,36 @@ int NavGrid_GetDirection(void *, const V *, const V *);
 void NavGrid_DirToVec(V *, int);
 void NavGrid_GetCellCenter(void *, const V *, V *);
 inline void Set(V &v, const Vec3 &p) { v.x = p.x; v.y = p.y; v.z = p.z; }
-void Actor_FollowPath(Actor *a)
+void Actor_FollowPath(Actor *actor)
 {
     V pos, goal, d;
     int count;
     int mask = 0;
-    if (a->pathId != -1) {
-        const Vec3 *pts = Field_GetPoint(a->pathId, &count);
+    if (actor->pathId != -1) {
+        const Vec3 *pts = Field_GetPoint(actor->pathId, &count);
         if (pts) {
-            float reach = a->speed + 0.1f;
-            if (a->pathTo == -1)
-                Set(goal, a->pathFrom[pts]);
+            float reach = actor->speed + 0.1f;
+            if (actor->pathTo == -1)
+                Set(goal, actor->pathFrom[pts]);
             else
-                Set(goal, a->pathTo[pts]);
-            Actor_GetPos(a, &pos);
+                Set(goal, actor->pathTo[pts]);
+            Actor_GetPos(actor, &pos);
             d = pos - goal;
             d.y = 0.0f;
             int cells = NavGrid_GetDistance(BgField_GetNavigation(), &pos, &goal);
             if (cells >= 4)
                 mask = NavGrid_GetDirection(BgField_GetNavigation(), &pos, &goal);
             if (Len(d) <= reach || (cells >= 4 && !mask)) {
-                if (a->pathTo != -1)
-                    a->pathFrom = a->pathTo;
+                if (actor->pathTo != -1)
+                    actor->pathFrom = actor->pathTo;
                 else
-                    a->pathTo = a->pathFrom;
-                a->pathTo++;
-                if (a->pathTo >= count) {
-                    a->pathTo = 0;
-                    a->aiFlags |= 4;
+                    actor->pathTo = actor->pathFrom;
+                actor->pathTo++;
+                if (actor->pathTo >= count) {
+                    actor->pathTo = 0;
+                    actor->aiFlags |= 4;
                 }
-            } else if (a->pathTo == -1 && cells >= 4 && mask) {
+            } else if (actor->pathTo == -1 && cells >= 4 && mask) {
                 V dir, cell;
                 NavGrid_DirToVec(&dir, mask);
                 goal = dir;
@@ -61,7 +61,7 @@ void Actor_FollowPath(Actor *a)
                 NavGrid_GetCellCenter(BgField_GetNavigation(), &pos, &cell);
                 goal += cell;
             }
-            *(V *)&a->pathGoal = goal;
+            *(V *)&actor->pathGoal = goal;
         }
     }
 }

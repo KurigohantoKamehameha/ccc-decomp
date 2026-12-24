@@ -35,7 +35,7 @@ union Mat { IMat i; Rows r; };
 extern "C" { extern IMat g_IdentityMatrix; int Chara_GetKind(Actor *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void Battle_GetAxis(Battle *, Vec3A *, Vec3A *); void Vec3_RotateY(Vec3A *, const Vec3A *, float); }
 inline void operator+=(Vec3A &a, const Vec3A &b) { Vec3A n; Vec3A *p = &n; Add(n, a, b); a = n; }
 inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z) { t.x = x; t.y = y; t.z = z; o = t; }
-extern "C" void GameCamera_GetUnitPoint(GameCamera *o, int who, int kind, Vec3A *out, float x, float y, float z)
+extern "C" void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, Vec3A *out, float x, float y, float z)
 {
     Battle *mb = Battle_Get();
     if (!mb)

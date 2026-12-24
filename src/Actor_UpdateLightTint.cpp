@@ -8,21 +8,21 @@ struct Obj { char p0[0xEC]; int fEC; };
 
 extern "C" { int Field_IsActive(void); Areas *BgField_GetLightBox(void); void Actor_GetPos(Actor *, Vec3A *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec3A *); int Box_ContainsPoint(Vec3A *, Vec3A *, Vec3A *, Mat *); int Event_IsActive(void); Obj *FieldObj_FindNearest(Vec3A *, int, int, float *); int func_08961C98(void); }
 inline void SetColor(Actor *a, int color) { a->resource.flags |= 0x80; a->resource.color = color; }
-extern "C" void Actor_UpdateLightTint(Actor *a)
+extern "C" void Actor_UpdateLightTint(Actor *actor)
 {
     bool hit = false;
     float k;
     int to;
     if (!Field_IsActive()) return;
-    if (a->tintMode) return;
+    if (actor->tintMode) return;
     Vec3A pos;
     float dist;
-    int cur = a->resource.color, aw = cur;
+    int cur = actor->resource.color, aw = cur;
     if (BgField_GetLightBox()) {
         Areas *g = BgField_GetLightBox();
         int n = g->n;
         if (n > 0) {
-            Actor_GetPos(a, &pos);
+            Actor_GetPos(actor, &pos);
             Area *e = g->l;
             for (int i = 0; i < n; i++, e++) {
                 if (e->type > 0 && e->type < 2) {
@@ -38,9 +38,9 @@ extern "C" void Actor_UpdateLightTint(Actor *a)
             }
         }
     }
-    if ((a->options & 0x8000) && !Event_IsActive()) {
+    if ((actor->options & 0x8000) && !Event_IsActive()) {
         Cu c;
-        int t = a->fE4 % 40;
+        int t = actor->fE4 % 40;
         if (t < 20) {
             k = t / 20.0f;
             to = 0xFF969696;
@@ -53,11 +53,11 @@ extern "C" void Actor_UpdateLightTint(Actor *a)
         c.c.g = (int)((unsigned)(cur >> 8 & 0xFF) + (int)((to >> 8 & 0xFF) - (unsigned)(cur >> 8 & 0xFF)) * k);
         c.c.b = (int)((unsigned)(cur >> 16 & 0xFF) + (int)((to >> 16 & 0xFF) - (unsigned)(cur >> 16 & 0xFF)) * k);
         c.c.a = 255;
-        SetColor(a, c.v);
+        SetColor(actor, c.v);
     } else {
         Cu c;
         int ok = 1;
-        Obj *o = FieldObj_FindNearest(((Vec3A *)&a->position), 0x40001000, 0x10000, &dist);
+        Obj *o = FieldObj_FindNearest(((Vec3A *)&actor->position), 0x40001000, 0x10000, &dist);
         if (o) {
             int fl = o->fEC;
             if ((fl & 0x1000) && (fl & 0x20)) ok = 0;
@@ -68,7 +68,7 @@ extern "C" void Actor_UpdateLightTint(Actor *a)
                 c.c.g = (int)((unsigned)(cur >> 8 & 0xFF) + (int)((to >> 8 & 0xFF) - (unsigned)(cur >> 8 & 0xFF)) * 0.15f);
                 c.c.b = (int)((unsigned)(cur >> 16 & 0xFF) + (int)((to >> 16 & 0xFF) - (unsigned)(cur >> 16 & 0xFF)) * 0.15f);
                 c.c.a = 255;
-                SetColor(a, c.v);
+                SetColor(actor, c.v);
                 goto out;
             }
         }
@@ -79,7 +79,7 @@ extern "C" void Actor_UpdateLightTint(Actor *a)
                 c.c.g = (int)((unsigned)(cur >> 8 & 0xFF) + (int)((to >> 8 & 0xFF) - (unsigned)(cur >> 8 & 0xFF)) * 0.15f);
                 c.c.b = (int)((unsigned)(cur >> 16 & 0xFF) + (int)((to >> 16 & 0xFF) - (unsigned)(cur >> 16 & 0xFF)) * 0.15f);
                 c.c.a = 255;
-                SetColor(a, c.v);
+                SetColor(actor, c.v);
             }
         } else if (cur != func_08961C98()) {
             int w = func_08961C98();
@@ -87,7 +87,7 @@ extern "C" void Actor_UpdateLightTint(Actor *a)
             c.c.g = (int)((unsigned)(cur >> 8 & 0xFF) + (int)((w >> 8 & 0xFF) - (unsigned)(cur >> 8 & 0xFF)) * 0.15f);
             c.c.b = (int)((unsigned)(cur >> 16 & 0xFF) + (int)((w >> 16 & 0xFF) - (unsigned)(cur >> 16 & 0xFF)) * 0.15f);
             c.c.a = 255;
-            SetColor(a, c.v);
+            SetColor(actor, c.v);
         }
     }
     out:;

@@ -10,7 +10,8 @@ extern "C" {
 M2C_UNK Model_Load(M2C_UNK, M2C_UNK, M2C_UNK, s32);
 M2C_UNK Model_InitFrom(M2C_UNK, s32, M2C_UNK, s32);
 
-s32 CharaData_GetModel(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
+s32 CharaData_GetModel(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3)
+{
     s32 temp_a3;
 
     temp_a3 = arg3 & 0xFF;

@@ -4,9 +4,9 @@ extern "C" int rand(void);
 extern "C" void Random_ShuffleInts(int *, int);
 struct Rng { unsigned long s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 
-extern "C" void Battle_PickShownCmds(Battle *b, int side, int *out, int n)
+extern "C" void Battle_PickShownCmds(Battle *battle, int side, int *out, int n)
 {
-    BattlePattern c = b->side[side].pattern;
+    BattlePattern c = battle->side[side].pattern;
     bool used[6];
     used[0] = 0;
     used[1] = 0;

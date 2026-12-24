@@ -7,18 +7,17 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 int Task_SetEnabled();
 
-void Bpt_Start(Bpt *param_1,undefined4 param_2,undefined4 param_3)
-
+void Bpt_Start(Bpt *bpt,undefined4 src,undefined4 param_3)
 {
   undefined4 uVar1;
 
-  param_1->f5C = param_2;
-  param_1->f48 = 0;
-  param_1->f50 = 0;
-  param_1->f54 = 0;
-  param_1->f58 = param_3;
-  uVar1 = Text_Parse(param_2,0xffffffff,0xffffffff,0xffffffff,0xffffffff,0,0,0,0,0,10);
-  param_1->f4C = uVar1;
-  Task_SetEnabled(param_1,1);
+  bpt->f5C = src;
+  bpt->f48 = 0;
+  bpt->f50 = 0;
+  bpt->f54 = 0;
+  bpt->f58 = param_3;
+  uVar1 = Text_Parse(src,0xffffffff,0xffffffff,0xffffffff,0xffffffff,0,0,0,0,0,10);
+  bpt->f4C = uVar1;
+  Task_SetEnabled(bpt,1);
   return;
 }

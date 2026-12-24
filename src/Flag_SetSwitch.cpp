@@ -13,14 +13,15 @@ extern "C" {
 #endif
 s32 Area_GetSaveIndex(s32);
 
-void Flag_SetSwitch(s32 arg0, s32 arg1) {
+void Flag_SetSwitch(s32 arg0, s32 enabled)
+{
     s32 var_a0;
 
     var_a0 = (Area_GetSaveIndex(g_GameState.area) * 0xA) + arg0 + 0x1240;
     if (g_GameState.area == 0x6E) {
         var_a0 = arg0 + 0x12BF;
     }
-    Flag_Set(var_a0, arg1);
+    Flag_Set(var_a0, enabled);
 }
 
 #ifdef __cplusplus

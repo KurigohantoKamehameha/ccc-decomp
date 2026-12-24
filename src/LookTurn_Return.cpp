@@ -9,23 +9,24 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void LookTurn_Return(MotionAxis *arg0) {
+void LookTurn_Return(MotionAxis *axis)
+{
     f32 temp_f13;
     f32 temp_f13_2;
     f32 temp_f13_3;
 
-    temp_f13 = arg0->current;
+    temp_f13 = axis->current;
     if (temp_f13 < 0.0f) {
         temp_f13_2 = temp_f13 + 5.0f;
-        arg0->current = temp_f13_2;
+        axis->current = temp_f13_2;
         if (!(temp_f13_2 <= 0.0f)) {
-            arg0->current = 0.0f;
+            axis->current = 0.0f;
         }
     } else if (!(temp_f13 <= 0.0f)) {
         temp_f13_3 = temp_f13 - 5.0f;
-        arg0->current = temp_f13_3;
+        axis->current = temp_f13_3;
         if (temp_f13_3 < 0.0f) {
-            arg0->current = 0.0f;
+            axis->current = 0.0f;
         }
     }
 }

@@ -8,40 +8,40 @@ void Vfpu_Mat4Identity(Mat *); IMat Actor_GetHeadMatrix(void *); void Model_GetW
 float Mat4_GetPitch(Mat *); float Mat4_GetYaw(Mat *); float Mat4_GetRoll(Mat *); float Angle_ToDeg(float); float Angle_Wrap360(float); float Angle_AbsDiff(float, float); double func_089952BC(double);
 }
 inline void UpdR(Bone *o, float &dst, float &out, float v) { if (!(Angle_AbsDiff(v, dst) < 1.5f) || (o->flags & 4) || o->force) { dst = v; out = v; } }
-extern "C" void LookAt_ReadHeadPose(Bone *o, int on)
+extern "C" void LookAt_ReadHeadPose(Bone *bone, int on)
 {
     if (!on)
         return;
     Mat t;
-    Mat *w = &o->world;
+    Mat *w = &bone->world;
     Vfpu_Mat4Identity(w);
-    if (o->f8 && !(o->flags & 4))
-        *(IMat *)w = Actor_GetHeadMatrix(o->f8);
+    if (bone->f8 && !(bone->flags & 4))
+        *(IMat *)w = Actor_GetHeadMatrix(bone->f8);
     else
-        Model_GetWorldMatrixById(o->f4, 4, w);
+        Model_GetWorldMatrixById(bone->f4, 4, w);
     if (w) {
         t.a = w->a;
-        t.b = o->world.b;
-        t.c = o->world.c;
-        t.d = o->world.d;
+        t.b = bone->world.b;
+        t.c = bone->world.c;
+        t.d = bone->world.d;
     }
     float a = Angle_Wrap360(Angle_ToDeg(Mat4_GetPitch(&t)));
-    UpdR(o, o->f1D0, o->fC, a);
+    UpdR(bone, bone->f1D0, bone->fC, a);
     if (w) {
         t.a = w->a;
-        t.b = o->world.b;
-        t.c = o->world.c;
-        t.d = o->world.d;
+        t.b = bone->world.b;
+        t.c = bone->world.c;
+        t.d = bone->world.d;
     }
     a = Angle_Wrap360(Angle_ToDeg(Mat4_GetYaw(&t)));
-    UpdR(o, o->f1D4, o->f3C, a);
+    UpdR(bone, bone->f1D4, bone->f3C, a);
     if (w) {
         t.a = w->a;
-        t.b = o->world.b;
-        t.c = o->world.c;
-        t.d = o->world.d;
+        t.b = bone->world.b;
+        t.c = bone->world.c;
+        t.d = bone->world.d;
     }
     float v = func_089952BC(Angle_ToDeg(Mat4_GetRoll(&t)));
-    if (!(Angle_AbsDiff(v, o->f1D8) < 1.5f) || (o->flags & 4) || o->force)
-        o->f1D8 = v;
+    if (!(Angle_AbsDiff(v, bone->f1D8) < 1.5f) || (bone->flags & 4) || bone->force)
+        bone->f1D8 = v;
 }

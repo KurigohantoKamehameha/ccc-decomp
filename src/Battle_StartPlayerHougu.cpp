@@ -14,9 +14,10 @@ s32 Chara_GetSkill(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK Battle_StartSkill(s8 *, M2C_UNK, s32);
 extern M2C_UNK D_98967F;
 
-void Battle_StartPlayerHougu(s8 *arg0) {
+void Battle_StartPlayerHougu(s8 *battle)
+{
     Var_AddClamp(0x29, 1, 0, (int)(&D_98967F));
-    Battle_StartSkill(arg0, 0, Chara_GetSkill(*M2C_FIELD(arg0, s32 **, 0xF4), 0xA, 1, 0));
+    Battle_StartSkill(battle, 0, Chara_GetSkill(*M2C_FIELD(battle, s32 **, 0xF4), 0xA, 1, 0));
 }
 
 #ifdef __cplusplus

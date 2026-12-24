@@ -11,7 +11,8 @@ extern "C" {
 #endif
 extern M2C_UNK D_089AC944;
 
-s32 LookAtNpc_FindInTable2(s32 arg0, s32 *arg1, s32 *arg2) {
+s32 LookAtNpc_FindInTable2(s32 arg0, s32 *arg1, s32 *arg2)
+{
     M2C_UNK *var_a3;
     u32 var_t0;
 

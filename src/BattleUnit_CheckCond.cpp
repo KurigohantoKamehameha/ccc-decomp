@@ -4,20 +4,20 @@ struct BattleUnitView : BattleUnit {
     bool has(unsigned int m) { return (condFlags & m) != 0; }
 };
 
-extern "C" int BattleUnit_CheckCond(BattleUnitView *view, int k)
+extern "C" int BattleUnit_CheckCond(BattleUnitView *unit, int k)
 {
     int r = 0;
     if (k == 0) {
         r = 1;
-    } else if (k == 1 && (view->condFlags & 1)) {
+    } else if (k == 1 && (unit->condFlags & 1)) {
         r = 1;
-    } else if (k == 2 && view->has(2)) {
+    } else if (k == 2 && unit->has(2)) {
         r = 1;
-    } else if (k == 3 && view->has(4)) {
+    } else if (k == 3 && unit->has(4)) {
         r = 1;
-    } else if (k == 5 && view->has(0x10)) {
+    } else if (k == 5 && unit->has(0x10)) {
         r = 1;
-    } else if (k == 7 && view->has(0x40)) {
+    } else if (k == 7 && unit->has(0x40)) {
         r = 1;
     }
     return r;

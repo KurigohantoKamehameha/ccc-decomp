@@ -12,7 +12,8 @@ extern "C" {
 #endif
 extern M2C_UNK D_FFEFFFFF;
 
-void GameFlagGuard_Restore(u8 *arg0) {
+void GameFlagGuard_Restore(u8 *arg0)
+{
     if (*arg0 == 0) {
         g_GameState.flags = (s32) (g_GameState.flags & (s32) &D_FFEFFFFF);
     }

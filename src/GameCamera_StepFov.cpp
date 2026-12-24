@@ -14,13 +14,14 @@ extern "C" {
 M2C_UNK GameCamera_SetFov(f32, void *);
 f32 GameCamera_GetFov(void *);
 
-void GameCamera_StepFov(GameCamera *arg0) {
+void GameCamera_StepFov(GameCamera *camera)
+{
     s32 temp_a0;
 
-    temp_a0 = arg0->fovFrames;
+    temp_a0 = camera->fovFrames;
     if (temp_a0 > 0) {
-        arg0->fovFrames = (s32) (temp_a0 - 1);
-        GameCamera_SetFov(GameCamera_GetFov(arg0) + (arg0->fovStep * 0.017453292f), arg0);
+        camera->fovFrames = (s32) (temp_a0 - 1);
+        GameCamera_SetFov(GameCamera_GetFov(camera) + (camera->fovStep * 0.017453292f), camera);
     }
 }
 

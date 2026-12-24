@@ -1,11 +1,11 @@
 #include "game/layout_funcs.h"
 
 extern "C" void Mem_Free(void *);
-extern "C" void Layout_Dtor(Layout *l, int flags)
+extern "C" void Layout_Dtor(Layout *layout, int flags)
 {
-    if (!l)
+    if (!layout)
         return;
-    Layout_Delete(l, 2);
+    Layout_Delete(layout, 2);
     if (flags & 1)
-        Mem_Free(l);
+        Mem_Free(layout);
 }

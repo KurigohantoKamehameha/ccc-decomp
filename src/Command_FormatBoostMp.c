@@ -9,15 +9,14 @@ extern char D_089BB8D4[1];
 int sprintf();
 int memset();
 
-undefined4 Command_FormatBoostMp(EquipParam *param_1)
-
+undefined4 Command_FormatBoostMp(EquipParam *equip)
 {
   undefined4 uVar1;
 
-  if (!param_1) {
+  if (!equip) {
     return 0;
   }
-  uVar1 = param_1->maxMp;
+  uVar1 = equip->maxMp;
   memset(0x8a2e2a0,0,0x100);
   sprintf(0x8a2e2a0,D_089BB8D4,uVar1);
   { int ret_v = 0x8a2e2a0; return ret_v; }

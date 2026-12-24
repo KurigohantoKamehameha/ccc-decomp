@@ -14,44 +14,44 @@ int Battle_TestFlags(int);
 void BattleUnit_PlayMotion(BattleUnit *, int, int);
 inline int Busy1(char *a) { return Model_IsMotionDone(a + 0x3F0); }
 inline int Busy(BattleUnit *u) { return Busy1(((char *)u->actor)); }
-int BattleUnit_IsStateDone(BattleUnit *u)
+int BattleUnit_IsStateDone(BattleUnit *unit)
 {
     int r = 1;
-    switch (u->state) {
+    switch (unit->state) {
     case 1:
-        if (CharaId_HasAdvanceCam(u->kind)) {
-            int a = Busy(u);
+        if (CharaId_HasAdvanceCam(unit->kind)) {
+            int a = Busy(unit);
             int d = g_Camera->Done();
             r = (a != 0) & (d != 0);
-        } else if (BattleUnit_IsMoveDone(u))
+        } else if (BattleUnit_IsMoveDone(unit))
             r = 0;
         break;
     case 2:
-        if (CharaId_HasReturnCam(u->kind)) {
-            int a = Busy(u);
+        if (CharaId_HasReturnCam(unit->kind)) {
+            int a = Busy(unit);
             int d = g_Camera->Done();
             r = (a != 0) & (d != 0);
-        } else if (BattleUnit_IsMoveDone(u))
+        } else if (BattleUnit_IsMoveDone(unit))
             r = 0;
         if (r) {
-            BattleUnit_SetState(u, 3, 0);
+            BattleUnit_SetState(unit, 3, 0);
             r = 0;
         }
         break;
     default:
-        if (u->motionId == 0x76C) {
-            if (Busy(u)) {
+        if (unit->motionId == 0x76C) {
+            if (Busy(unit)) {
                 if (Battle_TestFlags(4)) {
-                    BattleUnit_PlayMotion(u, 0x4CE, 0);
+                    BattleUnit_PlayMotion(unit, 0x4CE, 0);
                     r = 0;
                 } else if (Battle_TestFlags(0x80)) {
-                    BattleUnit_PlayMotion(u, 0x4CF, 0);
+                    BattleUnit_PlayMotion(unit, 0x4CF, 0);
                     r = 0;
                 }
             } else
                 r = 0;
         } else
-            r = Busy(u);
+            r = Busy(unit);
         break;
     }
     return r;

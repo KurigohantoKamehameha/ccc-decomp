@@ -14,15 +14,15 @@ unsigned char b2 = (from >> 16 & 0xFFu) + (int)((to >> 16 & 0xFF) - (from >> 16 
 unsigned char a2 = (from >> 24 & 0xFFu) + (int)((to >> 24 & 0xFF) - (from >> 24 & 0xFFu)) / (float)n * t;
 return (a2 << 24 | b2 << 16) | (g2 << 8 | r2);
 }
-extern "C" void BattleFade_Update(BattleFadeView *f)
+extern "C" void BattleFade_Update(BattleFadeView *view)
 {
-    if (f->length > -1)
+    if (view->length > -1)
     {
-        if (f->Going())
-            { int to = f->to; f->color = Lerp(f->from, to, f->length, f->time); }
+        if (view->Going())
+            { int to = view->to; view->color = Lerp(view->from, to, view->length, view->time); }
         else
-            f->color = f->to;
-        ++f->time;
-        f->time = Clamp<int>(f->time, 0, f->length);
+            view->color = view->to;
+        ++view->time;
+        view->time = Clamp<int>(view->time, 0, view->length);
     }
 }

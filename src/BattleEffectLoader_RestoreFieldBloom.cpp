@@ -11,7 +11,8 @@ extern "C" {
 #endif
 M2C_UNK FieldMap_RestoreBloom(s32, s32, s32);
 
-void BattleEffectLoader_RestoreFieldBloom(s32 arg0, s32 arg1) {
+void BattleEffectLoader_RestoreFieldBloom(s32 arg0, s32 arg1)
+{
     s32 temp_a0;
     s32 temp_a1;
     s32 temp_a2;

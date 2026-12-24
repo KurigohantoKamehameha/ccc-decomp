@@ -16,41 +16,41 @@ void sceVfpuMatrix4RotX(Mat *, Mat *, float);
 }
 inline int Pick() { Rng g; return g.next() % 5 + 5; }
 
-extern "C" void Actor_BlinkBone(Actor *a)
+extern "C" void Actor_BlinkBone(Actor *actor)
 {
-    if (a->resource.motion) {
+    if (actor->resource.motion) {
         int closed = 0;
-        if (a->settings->flags & 0x4000) {
-            switch (a->hiMode) {
+        if (actor->settings->flags & 0x4000) {
+            switch (actor->hiMode) {
             case 0:
-                switch (a->hiStep) {
+                switch (actor->hiStep) {
                 case 0:
                     closed = 0;
-                    a->hiWait = Blink_GetRandomWait(a);
-                    a->hiStep++;
+                    actor->hiWait = Blink_GetRandomWait(actor);
+                    actor->hiStep++;
                     break;
                 case 3:
                     closed = 0;
                     int n = Pick();
-                    a->hiStep = 1;
-                    a->hiWait = n;
+                    actor->hiStep = 1;
+                    actor->hiWait = n;
                     break;
                 case 1:
                     closed = 0;
-                    if (--a->hiWait <= 0) {
-                        a->hiWait = 2;
-                        a->hiStep++;
+                    if (--actor->hiWait <= 0) {
+                        actor->hiWait = 2;
+                        actor->hiStep++;
                     }
                     break;
                 case 2:
                     closed = 1;
-                    if (--a->hiWait <= 0) {
-                        if (Blink_ShouldRepeat(a)) {
-                            a->hiStep = 3;
-                            a->hiAgain = 1;
+                    if (--actor->hiWait <= 0) {
+                        if (Blink_ShouldRepeat(actor)) {
+                            actor->hiStep = 3;
+                            actor->hiAgain = 1;
                         } else {
-                            a->hiAgain = 0;
-                            a->hiStep = 0;
+                            actor->hiAgain = 0;
+                            actor->hiStep = 0;
                         }
                     }
                     break;
@@ -66,14 +66,14 @@ extern "C" void Actor_BlinkBone(Actor *a)
                 closed = 1;
                 break;
             }
-            int bone = Model_FindBone((int *)&a->resource.flags, 0x320);
+            int bone = Model_FindBone((int *)&actor->resource.flags, 0x320);
             if (bone < 0)
                 return;
-            Mat *src = Model_GetBoneMatrix((int *)&a->resource.flags, bone);
+            Mat *src = Model_GetBoneMatrix((int *)&actor->resource.flags, bone);
             if (!src)
                 return;
             if (closed == 1) {
-                if (a->resource.flags & 0x20000) {
+                if (actor->resource.flags & 0x20000) {
                     Mat m = *src;
                     V4 pos(m.f[12], m.f[13], m.f[14], m.f[15]);
                     m.f[12] = m.f[13] = m.f[14] = m.f[15] = 0.0f;
@@ -82,9 +82,9 @@ extern "C" void Actor_BlinkBone(Actor *a)
                     m.f[13] = pos.y;
                     m.f[14] = pos.z;
                     m.f[15] = pos.w;
-                    Model_SetBoneMatrix((int *)&a->resource.flags, bone, &m);
-                    a->f900 = 1;
-                } else if (!a->f900) {
+                    Model_SetBoneMatrix((int *)&actor->resource.flags, bone, &m);
+                    actor->f900 = 1;
+                } else if (!actor->f900) {
                     Mat m = *src;
                     V4 pos(m.f[12], m.f[13], m.f[14], m.f[15]);
                     m.f[12] = m.f[13] = m.f[14] = m.f[15] = 0.0f;
@@ -93,12 +93,12 @@ extern "C" void Actor_BlinkBone(Actor *a)
                     m.f[13] = pos.y;
                     m.f[14] = pos.z;
                     m.f[15] = pos.w;
-                    Model_SetBoneMatrix((int *)&a->resource.flags, bone, &m);
-                    a->f900 = 1;
+                    Model_SetBoneMatrix((int *)&actor->resource.flags, bone, &m);
+                    actor->f900 = 1;
                 }
             } else
-                a->f900 = 0;
-            a->hiShape = closed;
+                actor->f900 = 0;
+            actor->hiShape = closed;
         }
     }
 }

@@ -1,6 +1,6 @@
 #include "game/scroll_bar.h"
 
-extern "C" void ScrollBar_SetBarColor(ScrollBar *bar, int x)
+extern "C" void ScrollBar_SetBarColor(ScrollBar *bar, int barColor)
 {
-    bar->current.barColor = x;
+    bar->current.barColor = barColor;
 }

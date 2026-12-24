@@ -30,7 +30,8 @@ inline int PZ(const S *s) { return (s->f7EC & 1) ? 14 : 12; }
 inline int Px(int side) { int px = 446; if (side == 0) px = 2; return px; }
 inline void Ic(int x, int y, unsigned int c, int tex, int z) { BattleHud_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, c, 0, 0, tex, 0, z, 1, 1); }
 inline void Icon(int side, int a, int tex, int z) { int px = 446; if (side == 0) px = 2; BattleHud_DrawSprite(px, 2.0f, 1.0f, 1.0f, 0.0f, (a << 24) | 0xFFFFFF, 0, 0, tex, 0, z, 1, 1); }
-extern "C" void BattleHud_DrawUnitPanel(S *s, int side) {
+extern "C" void BattleHud_DrawUnitPanel(S *s, int side)
+{
     BattleView *b = ((BattleView *)Battle_Get());
     if (!b) return;
         BattleUnitView *u = b->Get(side); BattleUnitView *v = u; Actor *act = 0; if (v) act = v->actor; int z = PZ(s); if (u) BattleHud_DrawUnitName(v, side, z); Vec4 pos;

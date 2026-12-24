@@ -13,7 +13,8 @@ extern "C" {
 #endif
 s32 Area_GetSaveIndex(s32);
 
-void Flag_GetJinakoDoor(s32 arg0) {
+void Flag_GetJinakoDoor(s32 arg0)
+{
     Flag_Get(Area_GetSaveIndex(g_GameState.area) + arg0 + 0x115D);
 }
 

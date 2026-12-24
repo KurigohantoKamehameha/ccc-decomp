@@ -10,15 +10,16 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 void Actor_ApplyCostumeTextures(void *);
-void Actor_SetCostumeTextures(Actor *arg0, s32 arg1, s32 arg2) {
-    if ((arg1 >= 0) && (arg1 < 5)) {
-        arg0->costumeTextures.current = arg1;
+void Actor_SetCostumeTextures(Actor *actor, s32 current, s32 arg2)
+{
+    if ((current >= 0) && (current < 5)) {
+        actor->costumeTextures.current = current;
     }
     if ((arg2 >= 0) && (arg2 < 5)) {
-        arg0->costumeTextures.f14 = arg2;
+        actor->costumeTextures.f14 = arg2;
     }
-    arg0->costumeTextures.f18 = -1;
-    Actor_ApplyCostumeTextures(arg0);
+    actor->costumeTextures.f18 = -1;
+    Actor_ApplyCostumeTextures(actor);
 }
 
 #ifdef __cplusplus

@@ -10,33 +10,33 @@ int Layout_IsMotionStop(void *);
 void Layout_PlayMotion(void *, int, int, int);
 void BattleHud_SetNumber(void *, int, int);
 void Layout_Update(void *);
-void BattleHud_UpdateRecovery(BattleHud *s)
+void BattleHud_UpdateRecovery(BattleHud *hud)
 {
     Vec2WA pos;
     for (int i = 0; i < 2; i++) {
-        if (!s->recoveryMarkers[i].on)
+        if (!hud->recoveryMarkers[i].on)
             continue;
         bool found = false;
         for (int j = 0; j < 2; j++)
-            if (s->damageMarkers[j].on && s->recoveryMarkers[i].unit == s->damageMarkers[j].unit)
+            if (hud->damageMarkers[j].on && hud->recoveryMarkers[i].unit == hud->damageMarkers[j].unit)
                 found = true;
         int off = 0;
         if (found)
             off = -20;
-        s->recoveryMarkers[i].z = off;
-        pos = BattleHud_GetMarkerPos(s, &s->recoveryMarkers[i]);
-        SetPos(&s->recoveryLayouts[i], pos);
-        if (Layout_IsMotionStop(&s->recoveryLayouts[i])) {
-            if (s->recoveryMarkers[i].next == -1) {
-                s->recoveryMarkers[i].on = 0;
+        hud->recoveryMarkers[i].z = off;
+        pos = BattleHud_GetMarkerPos(hud, &hud->recoveryMarkers[i]);
+        SetPos(&hud->recoveryLayouts[i], pos);
+        if (Layout_IsMotionStop(&hud->recoveryLayouts[i])) {
+            if (hud->recoveryMarkers[i].next == -1) {
+                hud->recoveryMarkers[i].on = 0;
             } else {
-                s->recoveryMarkers[i].next = Cl<int>(s->recoveryMarkers[i].next, 0, 99999);
-                Layout_PlayMotion(&s->recoveryLayouts[i], 4, 1, 0);
-                BattleHud_SetNumber(&s->recoveryLayouts[i], s->recoveryMarkers[i].next, 0x1090016);
-                s->recoveryMarkers[i].next = -1;
+                hud->recoveryMarkers[i].next = Cl<int>(hud->recoveryMarkers[i].next, 0, 99999);
+                Layout_PlayMotion(&hud->recoveryLayouts[i], 4, 1, 0);
+                BattleHud_SetNumber(&hud->recoveryLayouts[i], hud->recoveryMarkers[i].next, 0x1090016);
+                hud->recoveryMarkers[i].next = -1;
             }
         }
-        Layout_Update(&s->recoveryLayouts[i]);
+        Layout_Update(&hud->recoveryLayouts[i]);
     }
 }
 }

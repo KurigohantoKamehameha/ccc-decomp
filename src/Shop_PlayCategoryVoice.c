@@ -2,10 +2,10 @@
 #include "game/shop.h"
 extern void *g_Sound;
 
-void Shop_PlayCategoryVoice(Shop *o)
+void Shop_PlayCategoryVoice(Shop *shop)
 {
     int id = -1;
-    switch (o->fDC4) {
+    switch (shop->fDC4) {
     case 1: id = 0x2A63; break;
     case 2: id = 0x2A64; break;
     case 3: id = 0x2A65; break;

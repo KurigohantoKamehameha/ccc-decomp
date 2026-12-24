@@ -20,59 +20,59 @@ inline void Rgb2(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g; 
 inline void Rgbu(Color &c, unsigned int v) { Rgb2(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF); }
 inline void Sub(V &d, float x, float y) { d.x -= x; d.y -= y; }
 inline void Sub(V &d, const V &o) { d.x -= o.x; d.y -= o.y; }
-extern "C" void Shop_DrawEquipList(S *s)
+extern "C" void Shop_DrawEquipList(S *shop)
 {
-    if (!Shop_IsState(s->seq, Shop_UpdateEquipList_method))
+    if (!Shop_IsState(shop->seq, Shop_UpdateEquipList_method))
         return;
-    if (!s->fDD7)
+    if (!shop->fDD7)
         return;
     V cur(0.0f, 0.0f);
-    Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_ShopEquipListSharPpt03Part), &cur);
+    Layout_GetPartPos(shop->lay, Layout_FindPart(shop->lay, g_ShopEquipListSharPpt03Part), &cur);
     V ic(0.0f, 0.0f);
-    Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_ShopEquipListItemIcon03Part), &ic);
-    Req *q = &s->req;
+    Layout_GetPartPos(shop->lay, Layout_FindPart(shop->lay, g_ShopEquipListItemIcon03Part), &ic);
+    Req *q = &shop->req;
     if (q->v0 == 0) {
         V step(-8.0f, 0.0f);
         V num(0.0f, 0.0f);
-        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_ShopEquipListSharNo0108Part), &num);
+        Layout_GetPartPos(shop->lay, Layout_FindPart(shop->lay, g_ShopEquipListSharNo0108Part), &num);
         num.x -= g_DigitWidth * 7.0f + g_DigitWidth;
         num.x -= 2.0f;
         num.y -= 2.0f;
-        Color cn = Layout_GetPartColorNamed(s->lay, g_ShopEquipListSharNo0108Part);
+        Color cn = Layout_GetPartColorNamed(shop->lay, g_ShopEquipListSharNo0108Part);
         V fr(0.0f, 0.0f);
-        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_ShopEquipListSharCsr03Part), &fr);
+        Layout_GetPartPos(shop->lay, Layout_FindPart(shop->lay, g_ShopEquipListSharCsr03Part), &fr);
         V3 z;
-        Layout_GetPartOffset3Named(s->lay, g_ShopEquipListSharCsr03Part, &z);
+        Layout_GetPartOffset3Named(shop->lay, g_ShopEquipListSharCsr03Part, &z);
         fr.x -= z.x;
         fr.y -= z.y;
-        int n = Shop_CountOwnedEquips(s);
+        int n = Shop_CountOwnedEquips(shop);
         if (n >= 8)
             n = 7;
         if (n <= 0) {
             V e(0.0f, 0.0f);
-            Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_ShopEquipListFont06Part), &e);
-            Color ec = Layout_GetPartColorNamed(s->lay, g_ShopEquipListFont06Part);
-            Layout_DrawText(s->lay, &e, &g_LayoutTextScale, D_089A7898, ec.word, 16, 3);
+            Layout_GetPartPos(shop->lay, Layout_FindPart(shop->lay, g_ShopEquipListFont06Part), &e);
+            Color ec = Layout_GetPartColorNamed(shop->lay, g_ShopEquipListFont06Part);
+            Layout_DrawText(shop->lay, &e, &g_LayoutTextScale, D_089A7898, ec.word, 16, 3);
         } else {
             for (int i = 0; i < n; i++) {
-                Item *it = Shop_GetEquipAt(s, q->v4 + i);
+                Item *it = Shop_GetEquipAt(shop, q->v4 + i);
                 if (it) {
                     V to;
                     V size;
                     V tp(0.0f, 0.0f);
-                    Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_ShopEquipListFont06Part), &tp);
-                    Color c = Layout_GetPartColorNamed(s->lay, g_ShopEquipListFont06Part);
+                    Layout_GetPartPos(shop->lay, Layout_FindPart(shop->lay, g_ShopEquipListFont06Part), &tp);
+                    Color c = Layout_GetPartColorNamed(shop->lay, g_ShopEquipListFont06Part);
                     Color c2 = cn;
                     if (!Shop_CanBuyEquip(it, q->v6, 0)) {
                         unsigned int k = g_ShopDisabledColor;
                         Rgbu(c, k);
                         Rgbu(c2, k);
-                        Col(&s->a490[i], c2.word);
-                        Col(&s->a6C0[i], c.word);
-                        Col(&s->a8F0[i], c.word);
+                        Col(&shop->a490[i], c2.word);
+                        Col(&shop->a6C0[i], c.word);
+                        Col(&shop->a8F0[i], c.word);
                     } else {
-                        Col(&s->a6C0[i], c.word);
-                        Col(&s->a8F0[i], c.word);
+                        Col(&shop->a6C0[i], c.word);
+                        Col(&shop->a8F0[i], c.word);
                         if (i == q->v5) {
                             c2.rgba[0] = 13;
                             c.rgba[0] = 13;
@@ -81,17 +81,17 @@ extern "C" void Shop_DrawEquipList(S *s)
                             c2.rgba[2] = 72;
                             c.rgba[2] = 72;
                         }
-                        Col(&s->a490[i], c2.word);
+                        Col(&shop->a490[i], c2.word);
                     }
-                    Pos(&s->a490[i], cur);
+                    Pos(&shop->a490[i], cur);
                     cur.y += 19.0f;
-                    Surface_SetResource(&s->a6C0[i], 0x1340005);
-                    Pos(&s->a6C0[i], ic);
+                    Surface_SetResource(&shop->a6C0[i], 0x1340005);
+                    Pos(&shop->a6C0[i], ic);
                     ic.y += 19.0f;
-                    Pos(&s->a8F0[i], fr);
+                    Pos(&shop->a8F0[i], fr);
                     fr.y += 19.0f;
                     to = Add(tp, step);
-                    Layout_DrawText(s->lay, &to, &g_LayoutTextScale, it->name, c.word, 0, 3);
+                    Layout_DrawText(shop->lay, &to, &g_LayoutTextScale, it->name, c.word, 0, 3);
                     step.y += 19.0f;
                     V np;
                     np.x = num.x;
@@ -99,24 +99,24 @@ extern "C" void Shop_DrawEquipList(S *s)
                     np.y += i * 19.0f;
                     size = DigitSize();
                     Number_DrawEx(g_ShopDigitImages, &size, &np, it->f50, 6, 1, c2.word, 1, 15, 0, 0);
-                    Off(&s->a490[i]);
-                    Off(&s->a6C0[i]);
-                    Off(&s->a8F0[i]);
+                    Off(&shop->a490[i]);
+                    Off(&shop->a6C0[i]);
+                    Off(&shop->a8F0[i]);
                 }
             }
         }
     } else if (q->v0 == 1) {
         V step(-8.0f, 0.0f);
         V num(0.0f, 0.0f);
-        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_ShopEquipListSharNo0108Part2), &num);
+        Layout_GetPartPos(shop->lay, Layout_FindPart(shop->lay, g_ShopEquipListSharNo0108Part2), &num);
         num.x -= g_DigitWidth * 7.0f + g_DigitWidth;
         num.x -= 2.0f;
         num.y -= 2.0f;
-        Color cn = Layout_GetPartColorNamed(s->lay, g_ShopEquipListSharNo0108Part2);
+        Color cn = Layout_GetPartColorNamed(shop->lay, g_ShopEquipListSharNo0108Part2);
         V fr(0.0f, 0.0f);
-        Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_ShopEquipListSharCsr03Part2), &fr);
+        Layout_GetPartPos(shop->lay, Layout_FindPart(shop->lay, g_ShopEquipListSharCsr03Part2), &fr);
         V3 z;
-        Layout_GetPartOffset3Named(s->lay, g_ShopEquipListSharCsr03Part2, &z);
+        Layout_GetPartOffset3Named(shop->lay, g_ShopEquipListSharCsr03Part2, &z);
         fr.x -= z.x;
         fr.y -= z.y;
         int n = Equip_CountOwnedAll();
@@ -124,9 +124,9 @@ extern "C" void Shop_DrawEquipList(S *s)
             n = 7;
         if (n <= 0) {
             V e(0.0f, 0.0f);
-            Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_ShopEquipListFont06Part2), &e);
-            Color ec = Layout_GetPartColorNamed(s->lay, g_ShopEquipListFont06Part2);
-            Layout_DrawText(s->lay, &e, &g_LayoutTextScale, D_089A7898, ec.word, 16, 3);
+            Layout_GetPartPos(shop->lay, Layout_FindPart(shop->lay, g_ShopEquipListFont06Part2), &e);
+            Color ec = Layout_GetPartColorNamed(shop->lay, g_ShopEquipListFont06Part2);
+            Layout_DrawText(shop->lay, &e, &g_LayoutTextScale, D_089A7898, ec.word, 16, 3);
         } else {
             for (int i = 0; i < n; i++) {
                 Item *it = 0;
@@ -135,19 +135,19 @@ extern "C" void Shop_DrawEquipList(S *s)
                     V to;
                     V size;
                     V tp(0.0f, 0.0f);
-                    Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_ShopEquipListFont06Part2), &tp);
-                    Color c = Layout_GetPartColorNamed(s->lay, g_ShopEquipListFont06Part2);
+                    Layout_GetPartPos(shop->lay, Layout_FindPart(shop->lay, g_ShopEquipListFont06Part2), &tp);
+                    Color c = Layout_GetPartColorNamed(shop->lay, g_ShopEquipListFont06Part2);
                     Color c2 = cn;
                     if (!Shop_CanSellEquip(it)) {
                         unsigned int k = g_ShopDisabledColor;
                         Rgbu(c, k);
                         Rgbu(c2, k);
-                        Col(&s->a490[i], c2.word);
-                        Col(&s->a6C0[i], c.word);
-                        Col(&s->a8F0[i], c.word);
+                        Col(&shop->a490[i], c2.word);
+                        Col(&shop->a6C0[i], c.word);
+                        Col(&shop->a8F0[i], c.word);
                     } else {
-                        Col(&s->a6C0[i], c.word);
-                        Col(&s->a8F0[i], c.word);
+                        Col(&shop->a6C0[i], c.word);
+                        Col(&shop->a8F0[i], c.word);
                         if (i == q->v5) {
                             c2.rgba[0] = 13;
                             c.rgba[0] = 13;
@@ -156,17 +156,17 @@ extern "C" void Shop_DrawEquipList(S *s)
                             c2.rgba[2] = 72;
                             c.rgba[2] = 72;
                         }
-                        Col(&s->a490[i], c2.word);
+                        Col(&shop->a490[i], c2.word);
                     }
-                    Pos(&s->a490[i], cur);
+                    Pos(&shop->a490[i], cur);
                     cur.y += 19.0f;
-                    Surface_SetResource(&s->a6C0[i], 0x1340005);
-                    Pos(&s->a6C0[i], ic);
+                    Surface_SetResource(&shop->a6C0[i], 0x1340005);
+                    Pos(&shop->a6C0[i], ic);
                     ic.y += 19.0f;
-                    Pos(&s->a8F0[i], fr);
+                    Pos(&shop->a8F0[i], fr);
                     fr.y += 19.0f;
                     to = Add(tp, step);
-                    Layout_DrawText(s->lay, &to, &g_LayoutTextScale, it->name, c.word, 0, 3);
+                    Layout_DrawText(shop->lay, &to, &g_LayoutTextScale, it->name, c.word, 0, 3);
                     step.y += 19.0f;
                     V np;
                     np.x = num.x;
@@ -174,9 +174,9 @@ extern "C" void Shop_DrawEquipList(S *s)
                     np.y += i * 19.0f;
                     size = DigitSize();
                     Number_DrawEx(g_ShopDigitImages, &size, &np, it->f54, 6, 1, c2.word, 1, 15, 0, 0);
-                    Off(&s->a490[i]);
-                    Off(&s->a6C0[i]);
-                    Off(&s->a8F0[i]);
+                    Off(&shop->a490[i]);
+                    Off(&shop->a6C0[i]);
+                    Off(&shop->a8F0[i]);
                 }
             }
         }

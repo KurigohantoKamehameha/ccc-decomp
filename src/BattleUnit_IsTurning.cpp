@@ -9,13 +9,14 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 BattleUnit_IsTurning(BattleUnit *arg0) {
+s32 BattleUnit_IsTurning(BattleUnit *unit)
+{
     s32 temp_a1;
     s32 var_v0;
 
-    temp_a1 = arg0->turnMode;
+    temp_a1 = unit->turnMode;
     var_v0 = 0;
-    if (((temp_a1 == 2) || (temp_a1 == 3)) && (arg0->moveLength > 0)) {
+    if (((temp_a1 == 2) || (temp_a1 == 3)) && (unit->moveLength > 0)) {
         var_v0 = 1;
     }
     return var_v0;

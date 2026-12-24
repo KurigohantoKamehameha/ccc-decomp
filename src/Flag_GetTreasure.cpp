@@ -13,7 +13,8 @@ extern "C" {
 #endif
 s32 Area_GetSaveIndex(s32);
 
-s32 Flag_GetTreasure(s32 arg0) {
+s32 Flag_GetTreasure(s32 arg0)
+{
     s32 temp_a0;
 
     temp_a0 = Area_GetSaveIndex(g_GameState.area);

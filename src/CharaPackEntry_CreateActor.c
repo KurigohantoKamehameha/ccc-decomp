@@ -4,25 +4,25 @@ extern void *Chara_LoadModel(int, int, int, int, int, int, int, int, int, int, i
 extern void CharaPackEntry_SetupMaster(CharaPackInfo *);
 extern void CharaPackEntry_SetupServant(CharaPackInfo *);
 extern void CharaPackEntry_SetupNpc(CharaPackInfo *);
-void CharaPackEntry_CreateActor(CharaPackInfo *e)
+void CharaPackEntry_CreateActor(CharaPackInfo *info)
 {
-    e->obj = Chara_LoadModel(e->side, e->id, e->secondaryId, e->linkId, e->f84, e->player, e->fA4, e->f90, e->f98, e->costume, e->variant, e->quiet, e->force, e->altData, e->async);
-    switch (e->role) {
+    info->obj = Chara_LoadModel(info->side, info->id, info->secondaryId, info->linkId, info->f84, info->player, info->fA4, info->f90, info->f98, info->costume, info->variant, info->quiet, info->force, info->altData, info->async);
+    switch (info->role) {
     case 0:
     case 2:
-        if (e->obj)
-            CharaPackEntry_SetupMaster(e);
+        if (info->obj)
+            CharaPackEntry_SetupMaster(info);
         break;
     case 1:
     case 3:
-        if (e->obj)
-            CharaPackEntry_SetupServant(e);
+        if (info->obj)
+            CharaPackEntry_SetupServant(info);
         break;
     case 4:
-        if (e->obj)
-            CharaPackEntry_SetupNpc(e);
+        if (info->obj)
+            CharaPackEntry_SetupNpc(info);
         break;
     }
-    e->ready = 1;
-    e->state = 3;
+    info->ready = 1;
+    info->state = 3;
 }

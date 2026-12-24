@@ -13,36 +13,36 @@ extern char *strcpy(char *, const char *);
 extern void Actor_SetPosVec(Actor *, void *);
 extern void Actor_SetRotationVec(Actor *, void *);
 extern void Actor_ResetAi(Actor *);
-void CharaPackEntry_SetupNpc(CharaPackInfo *e)
+void CharaPackEntry_SetupNpc(CharaPackInfo *info)
 {
-    if (((Actor *)e->obj)) {
+    if (((Actor *)info->obj)) {
         Link *l;
-        ((Actor *)e->obj)->flags |= 0x800140;
+        ((Actor *)info->obj)->flags |= 0x800140;
         if (g_GameState.flags & 0x40) {
-            ((Actor *)e->obj)->flags &= ~0x100;
-            if (CharaId_IsNpc(((Actor *)e->obj)->id))
-                ((Actor *)e->obj)->flags |= 0x10000000;
+            ((Actor *)info->obj)->flags &= ~0x100;
+            if (CharaId_IsNpc(((Actor *)info->obj)->id))
+                ((Actor *)info->obj)->flags |= 0x10000000;
         }
-        if (((Actor *)e->obj)->id == 2)
-            ((Actor *)e->obj)->flags &= ~0x100;
-        if (((Actor *)e->obj)->linkId != -1) {
-            l = AreaShape_FindById(((Actor *)e->obj)->linkId);
+        if (((Actor *)info->obj)->id == 2)
+            ((Actor *)info->obj)->flags &= ~0x100;
+        if (((Actor *)info->obj)->linkId != -1) {
+            l = AreaShape_FindById(((Actor *)info->obj)->linkId);
             if (l)
-                l->actor = ((Actor *)e->obj);
+                l->actor = ((Actor *)info->obj);
         }
-        void *slot = Chara_GetSlot(e->secondaryId);
-        memcpy(e->name, slot, 0x20);
-        if (e->positionDirty)
-            Actor_SetPosVec(((Actor *)e->obj), ((char *)&e->position));
-        if (e->rotationDirty)
-            Actor_SetRotationVec(((Actor *)e->obj), ((char *)&e->rotation));
-        if (strlen(e->alias))
-            strcpy(((Actor *)e->obj)->name, e->alias);
-        if (e->battleEnemyId != -1)
-            ((Actor *)e->obj)->battleEnemyId = e->battleEnemyId;
-        if (e->fA0 != -1)
-            ((Actor *)e->obj)->f1BC8 = e->fA0;
-        Actor_ResetAi(((Actor *)e->obj));
+        void *slot = Chara_GetSlot(info->secondaryId);
+        memcpy(info->name, slot, 0x20);
+        if (info->positionDirty)
+            Actor_SetPosVec(((Actor *)info->obj), ((char *)&info->position));
+        if (info->rotationDirty)
+            Actor_SetRotationVec(((Actor *)info->obj), ((char *)&info->rotation));
+        if (strlen(info->alias))
+            strcpy(((Actor *)info->obj)->name, info->alias);
+        if (info->battleEnemyId != -1)
+            ((Actor *)info->obj)->battleEnemyId = info->battleEnemyId;
+        if (info->fA0 != -1)
+            ((Actor *)info->obj)->f1BC8 = info->fA0;
+        Actor_ResetAi(((Actor *)info->obj));
     }
 }
 }

@@ -26,16 +26,16 @@ struct Board {
 extern "C" void Surface_Draw(Sprite *);
 extern "C" void Gauge_Draw(Gauge *);
 
-extern "C" void StatusMenu_DrawServantPanel(Board *p)
+extern "C" void StatusMenu_DrawServantPanel(Board *board)
 {
     for (int i = 0; i < 5; i++) {
-        p->a[i].draw();
-        p->b[i].draw();
-        p->c[i].draw();
-        p->d[i].draw();
+        board->a[i].draw();
+        board->b[i].draw();
+        board->c[i].draw();
+        board->d[i].draw();
     }
-    for (int i = 0; i < 2; i++) p->e[i].draw();
-    Surface_Draw(&p->back);
-    Gauge_Draw(&p->left);
-    Gauge_Draw(&p->right);
+    for (int i = 0; i < 2; i++) board->e[i].draw();
+    Surface_Draw(&board->back);
+    Gauge_Draw(&board->left);
+    Gauge_Draw(&board->right);
 }

@@ -5,13 +5,13 @@ typedef struct B2 { unsigned char a, b; } B2;
 extern char EventUI_UpdateLoading_method[1];
 void EventUI_SetParam(void *, B2 *);
 void EventUI_SetState(void *, void *, int);
-void EventUI_StartOpen(EventUI *o, int a, int b)
+void EventUI_StartOpen(EventUI *event, int image, int partImage)
 {
     B2 t;
-    o->image = a; if (o->image < 0) o->image = 0;
-    o->partImage = b;
+    event->image = image; if (event->image < 0) event->image = 0;
+    event->partImage = partImage;
     t.a = 0;
     t.b = 0;
-    EventUI_SetParam(((char *)&o->state), &t);
-    EventUI_SetState(((char *)&o->state), EventUI_UpdateLoading_method, 0);
+    EventUI_SetParam(((char *)&event->state), &t);
+    EventUI_SetState(((char *)&event->state), EventUI_UpdateLoading_method, 0);
 }

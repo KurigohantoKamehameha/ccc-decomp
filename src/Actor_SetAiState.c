@@ -10,15 +10,14 @@ void Actor_ResetAiDash(int param_1);
 void Actor_ResetAiPause(int param_1);
 void func_0882A5C8(int param_1);
 
-void Actor_SetAiState(Actor *param_1,int param_2)
-
+void Actor_SetAiState(Actor *actor,int aiState)
 {
-  Script_PrepareSub( (char *)&param_1->script2,*(undefined4 *)(param_1->aiStates + param_2 * 4));
-  param_1->aiFlags = param_1->aiFlags & 0xfffffffe;
-  param_1->aiState = param_2;
-  param_1->aiSubState = 0;
-  Actor_ResetAiDash(param_1);
-  Actor_ResetAiPause(param_1);
-  func_0882A5C8(param_1);
+  Script_PrepareSub( (char *)&actor->script2,*(undefined4 *)(actor->aiStates + aiState * 4));
+  actor->aiFlags = actor->aiFlags & 0xfffffffe;
+  actor->aiState = aiState;
+  actor->aiSubState = 0;
+  Actor_ResetAiDash(actor);
+  Actor_ResetAiPause(actor);
+  func_0882A5C8(actor);
   return;
 }

@@ -15,7 +15,8 @@ extern M2C_UNK EventUI_UpdateOpen_method;
 extern M2C_UNK EventUI_UpdateMain_method;
 extern M2C_UNK EventUI_UpdateClose_method;
 
-void EventUI_Draw(s32 arg0) {
+void EventUI_Draw(s32 arg0)
+{
     s32 temp_s1;
 
     temp_s1 = arg0 + 0xB0;

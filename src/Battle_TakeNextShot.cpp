@@ -9,11 +9,12 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 Battle_TakeNextShot(Battle *arg0) {
+s32 Battle_TakeNextShot(Battle *battle)
+{
     s32 temp_v0;
 
-    temp_v0 = arg0->forcedShot;
-    arg0->forcedShot = -1;
+    temp_v0 = battle->forcedShot;
+    battle->forcedShot = -1;
     return temp_v0;
 }
 

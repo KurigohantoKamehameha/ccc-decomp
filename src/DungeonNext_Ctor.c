@@ -15,7 +15,6 @@ int Layout_Setup();
 int Task_SetPriority();
 
 int DungeonNext_Ctor(int param_1)
-
 {
   int iVar1;
   undefined **ppuVar2;

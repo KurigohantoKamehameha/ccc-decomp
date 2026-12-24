@@ -1,40 +1,40 @@
 #include "game/chara_pack_entry.h"
 
 extern "C" void *memset(void *, int, unsigned int);
-extern "C" CharaPackInfo *CharaPackEntry_Ctor(CharaPackInfo *s)
+extern "C" CharaPackInfo *CharaPackEntry_Ctor(CharaPackInfo *info)
 {
     int invalid = -1;
-    s->data = 0;
-    s->obj = 0;
-    s->role = invalid;
-    s->position.x = 0;
-    s->position.y = 0;
-    s->position.z = 0;
-    s->state = 0;
-    s->side = invalid;
-    s->id = invalid;
-    s->secondaryId = invalid;
-    s->linkId = invalid;
-    s->f84 = invalid;
-    s->costume = invalid;
-    s->variant = 1;
-    s->f90 = invalid;
-    s->spawn = invalid;
-    s->f98 = invalid;
-    s->battleEnemyId = invalid;
-    s->fA0 = invalid;
-    s->fA4 = 0;
-    s->player = 0;
-    s->quiet = 0;
-    s->force = 0;
-    s->ready = 0;
-    s->positionDirty = 0;
-    s->rotationDirty = 0;
-    s->immediate = 0;
-    s->fAF = 0;
-    s->altData = 0;
-    s->async = 0;
-    memset(s->name, 0, 32);
-    memset(s->alias, 0, 32);
-    return s;
+    info->data = 0;
+    info->obj = 0;
+    info->role = invalid;
+    info->position.x = 0;
+    info->position.y = 0;
+    info->position.z = 0;
+    info->state = 0;
+    info->side = invalid;
+    info->id = invalid;
+    info->secondaryId = invalid;
+    info->linkId = invalid;
+    info->f84 = invalid;
+    info->costume = invalid;
+    info->variant = 1;
+    info->f90 = invalid;
+    info->spawn = invalid;
+    info->f98 = invalid;
+    info->battleEnemyId = invalid;
+    info->fA0 = invalid;
+    info->fA4 = 0;
+    info->player = 0;
+    info->quiet = 0;
+    info->force = 0;
+    info->ready = 0;
+    info->positionDirty = 0;
+    info->rotationDirty = 0;
+    info->immediate = 0;
+    info->fAF = 0;
+    info->altData = 0;
+    info->async = 0;
+    memset(info->name, 0, 32);
+    memset(info->alias, 0, 32);
+    return info;
 }

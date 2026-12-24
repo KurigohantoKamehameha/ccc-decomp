@@ -14,16 +14,15 @@ void Task_SetPriority(int param_1,int param_2);
 undefined4 * ProgressState_Ctor(undefined4 *param_1);
 void Progress_SetState(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
-int Progress_Ctor(Progress *param_1,undefined4 param_2)
-
+int Progress_Ctor(Progress *progress,undefined4 kind)
 {
-  List_Init(param_1,0);
-  param_1->vtable = &Progress_vtable;
-  Layout_Init((Layout *)((char *)&param_1->layout));
-  ProgressState_Ctor((char *)&param_1->state);
-  param_1->kind = param_2;
-  List_PushBack(g_TaskList,param_1);
-  Task_SetPriority(param_1,7);
-  Progress_SetState( (char *)&param_1->state,&Progress_LoadPack_method,0);
-  return param_1;
+  List_Init(progress,0);
+  progress->vtable = &Progress_vtable;
+  Layout_Init((Layout *)((char *)&progress->layout));
+  ProgressState_Ctor((char *)&progress->state);
+  progress->kind = kind;
+  List_PushBack(g_TaskList,progress);
+  Task_SetPriority(progress,7);
+  Progress_SetState( (char *)&progress->state,&Progress_LoadPack_method,0);
+  return progress;
 }

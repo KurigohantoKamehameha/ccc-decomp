@@ -6,12 +6,11 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 
-undefined4 GameCamera_IsShaking(GameCamera *param_1)
-
+undefined4 GameCamera_IsShaking(GameCamera *camera)
 {
-  if (((param_1->shakeFrames < param_1->shakeFrame) &&
-      (param_1->shakeForever == '\0')) ||
-     ((param_1->shakeFrame == -1 && (param_1->shakeForever == '\0')))) {
+  if (((camera->shakeFrames < camera->shakeFrame) &&
+      (camera->shakeForever == '\0')) ||
+     ((camera->shakeFrame == -1 && (camera->shakeForever == '\0')))) {
     return 0;
   }
   return 1;

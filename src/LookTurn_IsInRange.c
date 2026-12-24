@@ -6,7 +6,6 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 float Angle_AbsDiff(float p0, float p1);
 
 undefined4 LookTurn_IsInRange(float *param_1)
-
 {
   float fVar1;
 

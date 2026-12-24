@@ -1,8 +1,8 @@
 #include "game/layout_funcs.h"
 
-extern "C" int Layout_GetFrame(Layout *l)
+extern "C" int Layout_GetFrame(Layout *layout)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return 0;
-    return l->mob->time / 256;
+    return layout->mob->time / 256;
 }

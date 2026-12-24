@@ -5,20 +5,20 @@ struct Un { char pad0[0x18]; int f18; };
 struct Ut { In* f0; char pad4[0x4]; Un* f8; char padC[0xC]; int f18; };
 struct Ls { Ut *u[4]; Ut *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
 
-extern "C" int Battle_GetStoryVoice(Battle *s)
+extern "C" int Battle_GetStoryVoice(Battle *battle)
 {
     int k[2], w[2];
     int r = -1;
     int f = 1;
     for (int i = 0; i < 2; i++) {
-        Ut *a = (*(Ls *)&s->units).At(i);
+        Ut *a = (*(Ls *)&battle->units).At(i);
         k[i] = a->f18;
-        a = (*(Ls *)&s->units).At(i);
+        a = (*(Ls *)&battle->units).At(i);
         w[i] = a->f0->f1B90;
         if (i == 0) {
-            a = (*(Ls *)&s->units).At(i);
+            a = (*(Ls *)&battle->units).At(i);
             if (a->f8) {
-                a = (*(Ls *)&s->units).At(i);
+                a = (*(Ls *)&battle->units).At(i);
                 if (a->f8->f18 == 1)
                     f = 0;
             }

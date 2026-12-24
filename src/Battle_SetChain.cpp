@@ -1,6 +1,6 @@
 #include "game/battle.h"
 
-extern "C" void Battle_SetChain(Battle *battle, int x)
+extern "C" void Battle_SetChain(Battle *battle, int chain)
 {
-    battle->chain = x;
+    battle->chain = chain;
 }

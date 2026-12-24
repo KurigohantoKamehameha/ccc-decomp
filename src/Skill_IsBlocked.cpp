@@ -10,7 +10,8 @@ extern "C" {
 #endif
 extern s32 g_BlockedSkills;
 
-s32 Skill_IsBlocked(s32 arg0) {
+s32 Skill_IsBlocked(s32 arg0)
+{
     s32 *var_a0;
     u32 var_a1;
 

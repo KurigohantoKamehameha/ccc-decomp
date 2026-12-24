@@ -10,11 +10,12 @@ extern "C" {
 s32 InfoMatrix_GetIdEntryState(s8 *, s32, s32);
 s32 InfoMatPop_IndexToId(s32);
 
-s32 InfoMatrix_GetEntryState(s8 *arg0, s32 arg1) {
-    if ((arg1 < 0) || (arg1 >= 3)) {
+s32 InfoMatrix_GetEntryState(s8 *arg0, s32 sub)
+{
+    if ((sub < 0) || (sub >= 3)) {
         return 0x30;
     }
-    return InfoMatrix_GetIdEntryState(arg0, InfoMatPop_IndexToId(M2C_FIELD(arg0, s32 *, 0x1224)), arg1);
+    return InfoMatrix_GetIdEntryState(arg0, InfoMatPop_IndexToId(M2C_FIELD(arg0, s32 *, 0x1224)), sub);
 }
 
 #ifdef __cplusplus

@@ -5,7 +5,8 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 Level_GetNextExp(s32 arg0) {
+s32 Level_GetNextExp(s32 arg0)
+{
     if (arg0 < 0x63) {
         return arg0 * arg0 * 0xA;
     }

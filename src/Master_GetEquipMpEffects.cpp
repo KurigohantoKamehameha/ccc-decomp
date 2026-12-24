@@ -10,7 +10,8 @@ extern "C" {
 #endif
 s32 Chara_GetKind();
 
-void Master_GetEquipMpEffects(void *arg0, s32 *arg1, s32 *arg2) {
+void Master_GetEquipMpEffects(void *arg0, s32 *arg1, s32 *arg2)
+{
     s16 temp_a0;
     s16 temp_a0_2;
     s16 temp_a1;

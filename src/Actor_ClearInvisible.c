@@ -7,14 +7,13 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 void Actor_StartFade(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
 
-void Actor_ClearInvisible(Actor *param_1)
-
+void Actor_ClearInvisible(Actor *actor)
 {
-  if ((param_1->stateFlags & 0x10000) != 0) {
-    Actor_StartFade(param_1,0,0xffffffff,0);
-    param_1->resource.alpha = 0xff;
-    param_1->resource.flags = param_1->resource.flags | 0x40;
-    param_1->stateFlags = param_1->stateFlags & 0xfffeffff;
+  if ((actor->stateFlags & 0x10000) != 0) {
+    Actor_StartFade(actor,0,0xffffffff,0);
+    actor->resource.alpha = 0xff;
+    actor->resource.flags = actor->resource.flags | 0x40;
+    actor->stateFlags = actor->stateFlags & 0xfffeffff;
   }
   return;
 }

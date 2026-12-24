@@ -11,10 +11,11 @@ s32 Battle_GetHud();
 M2C_UNK BattleHud_ShowText(s32, M2C_UNK, M2C_UNK);
 s32 BattleUnit_CheckCond(M2C_UNK, M2C_UNK);
 
-s32 BattleUnit_ShowText(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+s32 BattleUnit_ShowText(M2C_UNK unit, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3)
+{
     s32 temp_v0;
 
-    if (BattleUnit_CheckCond(arg0, arg3) != 0) {
+    if (BattleUnit_CheckCond(unit, arg3) != 0) {
         temp_v0 = Battle_GetHud();
         if (temp_v0 != 0) {
             BattleHud_ShowText(temp_v0, arg1, arg2);

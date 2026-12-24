@@ -20,66 +20,66 @@ inline bool Any(Unit *u, int f) { int n = 0; for (int i = 0; i < 7; i++) if (Bt(
 inline void Unit::Clear(int i, int j) { int w, k; Flag_Split(j, &w, &k); f180.v[i][w] &= ~(1 << k); aD50[i][j] = 0; a97C[i][j] = 0; a5A8[i][j] = 0; a1D4[i][j] = 0; }
 inline bool Has(int f, int m) { return (f & m) != 0; }
 inline void SetCrit(A *p, const Unit *t) { p->f14 = t->f50 == 8 ? 2 : 0; }
-extern "C" void BattleUnit_ApplySkill(Unit *u, Unit *t, R r, A a)
+extern "C" void BattleUnit_ApplySkill(Unit *unit, Unit *target, R r, A a)
 {
-    SetCrit(&a, t);
+    SetCrit(&a, target);
     bool b0 = false; if (SkillData_Get04(a.f4) == 3) b0 = true; else if (a.f4 == 0x160) b0 = true;
     int kind = SkillData_Get0E(a.f4);
     bool b2 = false; if (kind == 0x18) { a.f0 = 0; a.f14 = 0; b2 = true; }
     if (r.f30) {
-        int x = u->f0, y = t->f0;
-        a.f18 = BattleUnit_GetMagicAttackMod(u); a.f1C = BattleUnit_GetMagicDefenseMod(t); a.f20 = BattleUnit_GetAttackMod(u, 0); a.f24 = BattleUnit_GetDefenseMod(t); a.f28 = BattleUnit_GetCritMod(u); a.f2C = BattleUnit_GetCritMod(t); a.f34 = BattleUnit_GetDamageCut(t);
+        int x = unit->f0, y = target->f0;
+        a.f18 = BattleUnit_GetMagicAttackMod(unit); a.f1C = BattleUnit_GetMagicDefenseMod(target); a.f20 = BattleUnit_GetAttackMod(unit, 0); a.f24 = BattleUnit_GetDefenseMod(target); a.f28 = BattleUnit_GetCritMod(unit); a.f2C = BattleUnit_GetCritMod(target); a.f34 = BattleUnit_GetDamageCut(target);
         int k24 = SkillData_Get24(a.f4);
         bool b1 = false;
         if (kind == 0xF || kind == 0x20) {
-            int p = SkillData_Get10(a.f4); int q = Chara_GetMagic(u->f0);
-            float c = u->f1144 < 7 ? (float)Min(u->f1144, 5) : 10.0f;
+            int p = SkillData_Get10(a.f4); int q = Chara_GetMagic(unit->f0);
+            float c = unit->f1144 < 7 ? (float)Min(unit->f1144, 5) : 10.0f;
             a.f30 = (float)p * (c * ((float)q / 255.0f * 15.0f + 5.0f) + 100.0f) / 100.0f / 100.0f;
         } else if (kind == 0x10) {
-            int p = SkillData_Get10(a.f4); int sd = u->f14; int sum = 0;
+            int p = SkillData_Get10(a.f4); int sd = unit->f14; int sum = 0;
             if (sd == 0 || sd == 1) { Battle *b = Battle_Get(); if (b) { for (int j = 0; j < b->actionIdx; j++) sum += ((Sides *)b->side)->Get(sd, j); } }
             a.f30 = ((float)p + (float)(p * sum) / 10.0f) / 100.0f;
         } else if (kind == 0x13) {
-            int p = SkillData_Get10(a.f4); int mx = Chara_GetMaxHp(u->f0); int hp = Chara_GetHp(u->f0);
+            int p = SkillData_Get10(a.f4); int mx = Chara_GetMaxHp(unit->f0); int hp = Chara_GetHp(unit->f0);
             a.f30 = (float)(p + p * (mx - hp) / mx) / 100.0f;
         } else if (kind == 0x14) {
-            Battle *b = Battle_Get(); if (b) a.f38 = ((Sides *)b->side)->F4(t->f14);
+            Battle *b = Battle_Get(); if (b) a.f38 = ((Sides *)b->side)->F4(target->f14);
         } else if (kind == 0x18) {
-            u->Mark(0x10); t->Clear(0, 0x14);
+            unit->Mark(0x10); target->Clear(0, 0x14);
         } else if (kind == 0x1C) {
-            int p = SkillData_Get10(a.f4); u->AddCombo(p);
+            int p = SkillData_Get10(a.f4); unit->AddCombo(p);
         }
         if (kind == 0x14 || kind == 0x15 || kind == 0x18 || kind == 0x1E || kind == 0x1F || kind == 0x20 || kind == 0x21) { if (a.f14) { a.f14 = 0; b1 = true; } }
         unsigned char ok = Skill_Apply(x, y, &a, &kind);
         if (kind == 0x25 && a.fC > 0) {
             int h = (int)(float)a.fC; Chara_AddHp(x, h);
-            Battle *b = Battle_Get(); if (b) BattleHud_ShowRecovery(b->hud, u->f14, h, -1, 0xC, 0, 0, 0);
+            Battle *b = Battle_Get(); if (b) BattleHud_ShowRecovery(b->hud, unit->f14, h, -1, 0xC, 0, 0, 0);
         }
-        if (kind == 0x26) { if (BattleUnit_StealBuffs(t, u)) u->Mark(0x4000); } else if (kind == 0x27) k24 = 2;
-        if (BattleUnit_ApplyCure(t, kind, k24)) {
-            if (kind == 0x27) u->Mark(0x4000);
-            else { int side = 0; if (t->f14 == 0 || t->f14 == 2) side = 1; Battle *b = Battle_Get(); if (b) BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, 0x4000); }
+        if (kind == 0x26) { if (BattleUnit_StealBuffs(target, unit)) unit->Mark(0x4000); } else if (kind == 0x27) k24 = 2;
+        if (BattleUnit_ApplyCure(target, kind, k24)) {
+            if (kind == 0x27) unit->Mark(0x4000);
+            else { int side = 0; if (target->f14 == 0 || target->f14 == 2) side = 1; Battle *b = Battle_Get(); if (b) BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, 0x4000); }
         }
         if (r.f14) {
             int c1 = SkillData_Get12(a.f4), c2 = SkillData_Get14(a.f4), c3 = SkillData_Get1E(a.f4), c4 = SkillData_Get20(a.f4), c5 = SkillData_Get22(a.f4);
-            BattleUnit_TryAddEffect(t, c1, c2, c3, c4, c5, SkillData_Get24(a.f4), u->f14, true);
-            if (kind == 0xB && a.f4 != 0x24) { int side = 0; if (t->f14 == 0 || t->f14 == 2) side = 1; Battle *b = Battle_Get(); if (b) BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, u->f1254); }
-            if (a.f4 == 0x24) u->f4->f1254 |= 0x10000;
+            BattleUnit_TryAddEffect(target, c1, c2, c3, c4, c5, SkillData_Get24(a.f4), unit->f14, true);
+            if (kind == 0xB && a.f4 != 0x24) { int side = 0; if (target->f14 == 0 || target->f14 == 2) side = 1; Battle *b = Battle_Get(); if (b) BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, unit->f1254); }
+            if (a.f4 == 0x24) unit->f4->f1254 |= 0x10000;
         }
         if (!ok) r.f18 = -1;
-        if (Any(t, 0x18) && !b2) { a.fC = 0; if (!u->Is(0x800) && !u->Is(0x1000) && !u->Is(0x2000)) u->Mark(0x10000); }
-        if (kind == 0x22) { u->AddGauge(a.f10); } else { u->AddDamage(a.fC); }
-        if (a.f14 && !b0) { BattleUnit_ReactToHit(t); u->Mark(1); }
-        else if (b1) { R q; q.f8 = -1; q.fC = 7; q.f10 = 0x100700A; BattleUnit_StartHitEffect(t, q); t->f113C &= ~2; u->Mark(2); }
-        if (a.f8) u->Mark(4);
-        if (a.f4 == 0x199 && Has(t->f140, 4)) { t->GrowStack(); }
-        if (ok && Any(t, 0x16)) {
-            int v = Skill_GetMpCost(a.f4, u->f0, 1); Chara_AddMp(t->f0, v);
-            Battle *b = Battle_Get(); if (b) BattleHud_ShowRecovery(b->hud, t->f14, -1, v, 0xC, 0, 0, 0);
-            r.f18 = 8; BattleUnit_PlayHitEffect(t); u->Mark(1);
+        if (Any(target, 0x18) && !b2) { a.fC = 0; if (!unit->Is(0x800) && !unit->Is(0x1000) && !unit->Is(0x2000)) unit->Mark(0x10000); }
+        if (kind == 0x22) { unit->AddGauge(a.f10); } else { unit->AddDamage(a.fC); }
+        if (a.f14 && !b0) { BattleUnit_ReactToHit(target); unit->Mark(1); }
+        else if (b1) { R q; q.f8 = -1; q.fC = 7; q.f10 = 0x100700A; BattleUnit_StartHitEffect(target, q); target->f113C &= ~2; unit->Mark(2); }
+        if (a.f8) unit->Mark(4);
+        if (a.f4 == 0x199 && Has(target->f140, 4)) { target->GrowStack(); }
+        if (ok && Any(target, 0x16)) {
+            int v = Skill_GetMpCost(a.f4, unit->f0, 1); Chara_AddMp(target->f0, v);
+            Battle *b = Battle_Get(); if (b) BattleHud_ShowRecovery(b->hud, target->f14, -1, v, 0xC, 0, 0, 0);
+            r.f18 = 8; BattleUnit_PlayHitEffect(target); unit->Mark(1);
         }
     } else if (a.f14) r.f18 = -1;
-    if (Any(t, 0x18) && !b2) r.f18 = -1;
+    if (Any(target, 0x18) && !b2) r.f18 = -1;
     if (a.f14 && !b0) r.f18 = -1;
-    BattleUnit_StartHitEffect(t, r);
+    BattleUnit_StartHitEffect(target, r);
 }

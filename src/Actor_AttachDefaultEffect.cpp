@@ -7,9 +7,9 @@ extern char g_DefaultFamilyName[1], g_DefaultGivenName[1], D_089A7AF8[1];
 extern int FieldEffect_Attach(void *, int, int, int, float);
 
 
-void Actor_AttachDefaultEffect(Actor *a, int kind, int n)
+void Actor_AttachDefaultEffect(Actor *actor, int kind, int n)
 {
-    if (kind == 0x98 && n == 3) a->fx = FieldEffect_Attach(a, 0x2032320, 0xD, 4, -1.0f);
+    if (kind == 0x98 && n == 3) actor->fx = FieldEffect_Attach(actor, 0x2032320, 0xD, 4, -1.0f);
 }
 
 }

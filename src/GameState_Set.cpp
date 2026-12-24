@@ -8,7 +8,8 @@ extern "C" {
 void EffectSystem_SetPaused(int);
 extern s32 g_GameState;
 
-void GameState_Set(s32 arg0) {
+void GameState_Set(s32 arg0)
+{
     g_GameState = arg0;
     if (arg0 != 0) {
         EffectSystem_SetPaused(1);

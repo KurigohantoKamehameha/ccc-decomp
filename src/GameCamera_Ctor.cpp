@@ -15,12 +15,13 @@ int GameCamera_Register(int);
 void * Camera_Ctor(void *);
 extern M2C_UNK GameCamera_vtable;
 
-void *GameCamera_Ctor(GameCamera *arg0) {
-    List_Init(arg0, 0);
-    arg0->vtable = &GameCamera_vtable;
-    Camera_Ctor(((void *)((char *)&arg0->camera)));
-    GameCamera_Register((s32) arg0);
-    return arg0;
+void *GameCamera_Ctor(GameCamera *camera)
+{
+    List_Init(camera, 0);
+    camera->vtable = &GameCamera_vtable;
+    Camera_Ctor(((void *)((char *)&camera->camera)));
+    GameCamera_Register((s32) camera);
+    return camera;
 }
 
 #ifdef __cplusplus

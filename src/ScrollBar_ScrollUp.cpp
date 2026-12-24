@@ -9,13 +9,14 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void ScrollBar_ScrollUp(ScrollBar *arg0, s32 arg1) {
+void ScrollBar_ScrollUp(ScrollBar *bar, s32 arg1)
+{
     f32 temp_f13;
 
-    temp_f13 = arg0->current.offset - ((f32) arg1 * arg0->current.step);
-    arg0->current.offset = temp_f13;
+    temp_f13 = bar->current.offset - ((f32) arg1 * bar->current.step);
+    bar->current.offset = temp_f13;
     if (temp_f13 < 0.0f) {
-        arg0->current.offset = 0.0f;
+        bar->current.offset = 0.0f;
     }
 }
 

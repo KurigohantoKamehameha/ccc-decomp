@@ -9,7 +9,8 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void ActorMgr_Unlink(void *arg0) {
+void ActorMgr_Unlink(void *arg0)
+{
     if (!(M2C_FIELD(arg0, s32 *, 0x1C) & 0x20)) {
         DList_Remove(((void *)((s8 *)arg0 + 0x910)));
         M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) | 0x20);

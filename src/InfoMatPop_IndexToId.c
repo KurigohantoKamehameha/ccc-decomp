@@ -5,7 +5,6 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 
 undefined4 InfoMatPop_IndexToId(undefined4 param_1)
-
 {
   switch(param_1) {
   case 0:

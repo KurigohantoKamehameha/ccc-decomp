@@ -13,13 +13,14 @@ int BattleEffect_IsCommonLoaded(void);
 int BattleHud_IsCmdPanelReady(void *);
 s32 Battle_UpdateCmdSelect(void *);
 
-s32 Battle_UpdateCmdInput(Battle *arg0) {
+s32 Battle_UpdateCmdInput(Battle *battle)
+{
     s32 var_s1;
 
-    arg0->phase = 4;
+    battle->phase = 4;
     var_s1 = 0;
-    if (BattleHud_IsCmdPanelReady(arg0->hud) != 0) {
-        var_s1 = Battle_UpdateCmdSelect(arg0);
+    if (BattleHud_IsCmdPanelReady(battle->hud) != 0) {
+        var_s1 = Battle_UpdateCmdSelect(battle);
         if ((var_s1 != 0) && (BattleEffect_IsCommonLoaded() == 0)) {
             var_s1 = 0;
         }

@@ -1,9 +1,9 @@
 #include "game/item_param.h"
 
-extern "C" int Equip_GetSkillId(EquipParam *p0)
+extern "C" int Equip_GetSkillId(EquipParam *equip)
 {
-    if (!(p0 != 0)) {
+    if (!(equip != 0)) {
         return -1;
     }
-    return p0->skill1;
+    return equip->skill1;
 }

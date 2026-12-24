@@ -8,7 +8,7 @@ struct Random {
 };
 struct Range { char pad[0x34]; int low, high; int Pick() { int span = high - low; if (!span) span = low; return low + Random().Next() % span; } };
 
-extern "C" void Actor_ResetAiPause(Actor *s)
+extern "C" void Actor_ResetAiPause(Actor *actor)
 {
-    s->pauseTimer = ((Range *)s->aiParams)->Pick();
+    actor->pauseTimer = ((Range *)actor->aiParams)->Pick();
 }

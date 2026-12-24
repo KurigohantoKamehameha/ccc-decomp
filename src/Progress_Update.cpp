@@ -12,13 +12,13 @@ extern "C" char Progress_UpdateMain_method[1];
 extern "C" void Layout_Update(Layout *);
 extern "C" void Progress_Close(void);
 
-extern "C" void Progress_Update(Progress *s)
+extern "C" void Progress_Update(Progress *progress)
 {
-    Progress *m = ((Progress *)&s->state);
-    Progress_CallState(m, s);
+    Progress *m = ((Progress *)&progress->state);
+    Progress_CallState(m, progress);
     if (Progress_IsState(m, Progress_UpdateMain_method) != 0) {
-        Layout_Update(&s->layout);
+        Layout_Update(&progress->layout);
     }
-    C *c = ((C *)&s->params);
+    C *c = ((C *)&progress->params);
     if (c->st == 1) Progress_Close();
 }

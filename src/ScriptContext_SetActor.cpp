@@ -11,18 +11,18 @@ struct H
   int b;
 };
 extern struct H g_ScriptContext;
-extern void ScriptContext_SetActor(Actor *t)
+extern void ScriptContext_SetActor(Actor *actor)
 {
-  if (!t)
+  if (!actor)
   {
     g_ScriptContext.t = 0;
     g_ScriptContext.a = 0;
  do { g_ScriptContext.b = 0; } while (0);
     return;
   }
-  g_ScriptContext.t = t;
-  g_ScriptContext.a = (int)t->nearestTarget;
-  g_ScriptContext.b = (int)t->leader;
+  g_ScriptContext.t = actor;
+  g_ScriptContext.a = (int)actor->nearestTarget;
+  g_ScriptContext.b = (int)actor->leader;
 }
 
 }

@@ -16,42 +16,42 @@ struct Cam { char p00[0x70]; V f70, f80; char p90[0x2A0]; V f330, f340; char p35
 extern "C" {
 void GameCamera_GetBattleView(Cam *, V *, V *, int);
 void GameCamera_SetBattleMode(Cam *, int);
-void GameCamera_UpdateBattle(Cam *o)
+void GameCamera_UpdateBattle(Cam *cam)
 {
     V t, eye, at, n;
     V *pt = &t, *pn = &n;
-    Copy(t, o->f340);
+    Copy(t, cam->f340);
     eye = t;
-    o->PutAt(&t);
+    cam->PutAt(&t);
     at = t;
     int active = 1;
-    switch (o->mode) {
+    switch (cam->mode) {
     case 0:
-        o->f3E4 = 90.0f;
-        GameCamera_GetBattleView(o, &eye, &at, o->f3F0);
-        GameCamera_SetBattleMode(o, 3);
+        cam->f3E4 = 90.0f;
+        GameCamera_GetBattleView(cam, &eye, &at, cam->f3F0);
+        GameCamera_SetBattleMode(cam, 3);
         break;
     case 1:
         active = 0;
         break;
     case 2:
-        GameCamera_GetBattleView(o, &eye, &at, o->f3F0);
-        GameCamera_SetBattleMode(o, 3);
+        GameCamera_GetBattleView(cam, &eye, &at, cam->f3F0);
+        GameCamera_SetBattleMode(cam, 3);
         break;
     case 3:
-        GameCamera_GetBattleView(o, &eye, &at, o->f3F0);
-        Add(n, o->f70, (eye - o->f70) * 0.25f);
+        GameCamera_GetBattleView(cam, &eye, &at, cam->f3F0);
+        Add(n, cam->f70, (eye - cam->f70) * 0.25f);
         eye = n;
-        Add(n, o->f80, (at - o->f80) * 0.25f);
+        Add(n, cam->f80, (at - cam->f80) * 0.25f);
         at = n;
         break;
     case 4:
-        GameCamera_GetBattleView(o, &eye, &at, o->f3F0);
+        GameCamera_GetBattleView(cam, &eye, &at, cam->f3F0);
         break;
     }
     if (active) {
-        o->f340 = eye;
-        o->f330 = at;
+        cam->f340 = eye;
+        cam->f330 = at;
     }
 }
 }

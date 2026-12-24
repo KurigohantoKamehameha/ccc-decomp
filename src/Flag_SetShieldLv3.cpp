@@ -13,8 +13,9 @@ extern "C" {
 #endif
 s32 Area_GetSaveIndex(s32);
 
-void Flag_SetShieldLv3(s32 arg0, M2C_UNK arg1) {
-    Flag_Set((Area_GetSaveIndex(g_GameState.area) * 0xA) + arg0 + 0x10E1, arg1);
+void Flag_SetShieldLv3(s32 arg0, M2C_UNK enabled)
+{
+    Flag_Set((Area_GetSaveIndex(g_GameState.area) * 0xA) + arg0 + 0x10E1, enabled);
 }
 
 #ifdef __cplusplus

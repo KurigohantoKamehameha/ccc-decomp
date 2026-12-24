@@ -26,46 +26,46 @@ extern int g_SurfaceHidden;
 extern void Surface_SetResource(void *, int);
 extern void Gallery_SetPage(State *, int);
 extern void Layout_TryPlayMotion(Layout *, int, int, int);
-void Gallery_UpdateOpen(State *s)
+void Gallery_UpdateOpen(State *gallery)
 {
     Request request;
     Request *snapshot = &request;
-    request.a = s->request.a;
-    request.b = s->request.b;
-    request.c = s->request.c;
-    request.d = s->request.d;
-    request.e = s->request.e;
-    request.f = s->request.f;
-    request.g = s->request.g;
-    request.mode = s->request.mode;
-    request.active = s->request.active;
-    switch (s->state) {
+    request.a = gallery->request.a;
+    request.b = gallery->request.b;
+    request.c = gallery->request.c;
+    request.d = gallery->request.d;
+    request.e = gallery->request.e;
+    request.f = gallery->request.f;
+    request.g = gallery->request.g;
+    request.mode = gallery->request.mode;
+    request.active = gallery->request.active;
+    switch (gallery->state) {
     case 0:
         {
             Vec2A origin;
             origin.y = origin.x = 0.0f;
-            s->point = origin;
-            s->type = 14;
-            Surface_SetResource(&s->point, -1);
-            s->active = 1;
-            s->flags |= g_SurfaceHidden;
-            Layout_Setup(&s->layout, 0x448, 0x447, 0x2EE, 1, 1);
+            gallery->point = origin;
+            gallery->type = 14;
+            Surface_SetResource(&gallery->point, -1);
+            gallery->active = 1;
+            gallery->flags |= g_SurfaceHidden;
+            Layout_Setup(&gallery->layout, 0x448, 0x447, 0x2EE, 1, 1);
             unsigned int i = 0;
             Pair *entry = D_089B6240;
             do {
-                Layout_SetPartNamed(&s->layout, entry->a, entry->b);
+                Layout_SetPartNamed(&gallery->layout, entry->a, entry->b);
                 i++;
                 ++entry;
             } while (i < 5);
-            Gallery_SetPage(s, 0);
-            Layout_PlayMotion(&s->layout, 0, 1, 0);
-            Gallery_SetPhase(s->seq, 1);
+            Gallery_SetPage(gallery, 0);
+            Layout_PlayMotion(&gallery->layout, 0, 1, 0);
+            Gallery_SetPhase(gallery->seq, 1);
             break;
         }
     case 1:
-        if (Layout_IsMotionStop(&s->layout)) {
-            Layout_TryPlayMotion(&s->layout, 1, 1, 0);
-            Gallery_SetState(s->seq, Gallery_UpdateSelect_method, 0);
+        if (Layout_IsMotionStop(&gallery->layout)) {
+            Layout_TryPlayMotion(&gallery->layout, 1, 1, 0);
+            Gallery_SetState(gallery->seq, Gallery_UpdateSelect_method, 0);
         }
         break;
     }

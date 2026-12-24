@@ -5,7 +5,7 @@ struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &
 struct Cam { char _0[0x330]; V f330, f340; };
 extern "C" { extern Cam *g_Camera;  V *Actor_BackupPos(Actor *); }
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *s, int k, V *o)
+extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, V *o)
 {
     V *pa;
     int r = 0;
@@ -17,7 +17,7 @@ extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *s, int k, V *o)
         break;
     case 1:
         {
-            BattleUnit *u = s->foe;
+            BattleUnit *u = unit->foe;
             if (u)
             {
                 V t(u->position);
@@ -32,7 +32,7 @@ extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *s, int k, V *o)
             Battle *b = Battle_Get();
             if (b)
             {
-                int e = s->side;
+                int e = unit->side;
                 if (e == 0 && b->units.At(2))
                     j = 2;
                 else
@@ -56,13 +56,13 @@ extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *s, int k, V *o)
             break;
         }
     case 3:
-        *o = *(V *)&s->fD0;
+        *o = *(V *)&unit->fD0;
         r = 1;
         break;
     case 4:
         {
-            BattleUnit *w = s;
-            V *q = Actor_BackupPos(s->actor);
+            BattleUnit *w = unit;
+            V *q = Actor_BackupPos(unit->actor);
             V a(*q);
             pa = &a;
             V b(w->position);

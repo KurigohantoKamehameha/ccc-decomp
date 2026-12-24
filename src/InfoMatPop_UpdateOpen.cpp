@@ -37,107 +37,107 @@ void InfoMatPop_Close(void);
 }
 inline void Init(Surface *f, int pri) { f->priority = pri; f->enabled = 1; Surface_SetResource(f, -1); }
 inline int Cap(int n) { if (n >= 5) n = 4; return n; }
-extern "C" void InfoMatPop_UpdateOpen(InfoMatPop *s)
+extern "C" void InfoMatPop_UpdateOpen(InfoMatPop *pop)
 {
-switch (s->state.phase)
+switch (pop->state.phase)
 {
 case 0:
 Pak_Request(s_pack_infomatrix_pop, 0, -1, 0, 0);
-InfoMatPop_SetPhase(((State *)&s->state), 1);
+InfoMatPop_SetPhase(((State *)&pop->state), 1);
 break;
 case 1:
 if (Pak_PendingCount() == 0)
 {
 if (InfoMatPop_LoadAssets())
-InfoMatPop_SetPhase(((State *)&s->state), 2);
+InfoMatPop_SetPhase(((State *)&pop->state), 2);
 else
 {
-InfoMatPop_SetPhase(((State *)&s->state), 6);
+InfoMatPop_SetPhase(((State *)&pop->state), 6);
 }
 }
 break;
 case 2:
 {
-Layout_Setup(&s->layout, 0x412, 0x412, 0x139, false, true);
+Layout_Setup(&pop->layout, 0x412, 0x412, 0x139, false, true);
 for (unsigned int i = 0; i < 5; i++)
-Layout_SetPartNamed(&s->layout, D_089B7264[i].name, D_089B7264[i].id);
-if (s->kind == 0)
-Layout_SetPart(&s->layout, 9, 0x1390010);
+Layout_SetPartNamed(&pop->layout, D_089B7264[i].name, D_089B7264[i].id);
+if (pop->kind == 0)
+Layout_SetPart(&pop->layout, 9, 0x1390010);
 else
-Layout_SetPart(&s->layout, 9, 0x139000E);
-Layout_ShowPartImageNamed(&s->layout, s_font_00_2, false);
-Layout_ShowPartImage(&s->layout, 13, false);
-Layout_ShowPartImageNamed(&s->layout, s_shar_mtx_icon_00, false);
-Layout_ShowPartImageNamed(&s->layout, s_shar_mtx_icon_01, false);
-Layout_PlayMotion(&s->layout, 0, 1, 0);
+Layout_SetPart(&pop->layout, 9, 0x139000E);
+Layout_ShowPartImageNamed(&pop->layout, s_font_00_2, false);
+Layout_ShowPartImage(&pop->layout, 13, false);
+Layout_ShowPartImageNamed(&pop->layout, s_shar_mtx_icon_00, false);
+Layout_ShowPartImageNamed(&pop->layout, s_shar_mtx_icon_01, false);
+Layout_PlayMotion(&pop->layout, 0, 1, 0);
 int k = 0; int n;
-n = s->kind == 1 ? s->level : InfoMatrix_GetFirstLevel();
+n = pop->kind == 1 ? pop->level : InfoMatrix_GetFirstLevel();
 switch (n)
 {
 case 1:
-Layout_SetPartNamed(&s->layout, s_mtx_lv_00, 0x1390001);
-Layout_SetPartNamed(&s->layout, s_mtx_lv_01, 0x1390002);
+Layout_SetPartNamed(&pop->layout, s_mtx_lv_00, 0x1390001);
+Layout_SetPartNamed(&pop->layout, s_mtx_lv_01, 0x1390002);
 break;
 case 2:
-Layout_SetPartNamed(&s->layout, s_mtx_lv_00, 0x1390002);
-Layout_SetPartNamed(&s->layout, s_mtx_lv_01, 0x1390003);
+Layout_SetPartNamed(&pop->layout, s_mtx_lv_00, 0x1390002);
+Layout_SetPartNamed(&pop->layout, s_mtx_lv_01, 0x1390003);
 break;
 case 3:
-Layout_SetPartNamed(&s->layout, s_mtx_lv_00, 0x1390003);
-Layout_SetPartNamed(&s->layout, s_mtx_lv_01, 0x1390004);
+Layout_SetPartNamed(&pop->layout, s_mtx_lv_00, 0x1390003);
+Layout_SetPartNamed(&pop->layout, s_mtx_lv_01, 0x1390004);
 break;
 case 4:
-Layout_SetPartNamed(&s->layout, s_mtx_lv_00, 0x1390004);
-Layout_SetPartNamed(&s->layout, s_mtx_lv_01, 0x1390005);
+Layout_SetPartNamed(&pop->layout, s_mtx_lv_00, 0x1390004);
+Layout_SetPartNamed(&pop->layout, s_mtx_lv_01, 0x1390005);
 break;
 }
 for (int i = 0; i < 4; i++)
-Init(&s->icons[i], 14);
-n = Cap(n); { k = n; for (int i = 0; i < k; i++) { if (n == 4) Surface_SetResource(&s->icons[i], 0x1340015); else Surface_SetResource(&s->icons[i], 0x1340014); } s->iconCount = k; }
-FileRef_Set(((char *)&s->text), g_InfoMatPopText.a, g_InfoMatPopText.b);
+Init(&pop->icons[i], 14);
+n = Cap(n); { k = n; for (int i = 0; i < k; i++) { if (n == 4) Surface_SetResource(&pop->icons[i], 0x1340015); else Surface_SetResource(&pop->icons[i], 0x1340014); } pop->iconCount = k; }
+FileRef_Set(((char *)&pop->text), g_InfoMatPopText.a, g_InfoMatPopText.b);
 GameState_Set(1);
 g_GameState.On(0x20000000);
-InfoMatPop_SetPhase(((State *)&s->state), 3);
+InfoMatPop_SetPhase(((State *)&pop->state), 3);
 break;
 }
 case 3:
-if (Layout_GetFrame(&s->layout) == 0x24)
+if (Layout_GetFrame(&pop->layout) == 0x24)
 Se_Play(0x19);
-if (Layout_IsMotionStop(&s->layout) == 1)
+if (Layout_IsMotionStop(&pop->layout) == 1)
 {
-Layout_TryPlayMotion(&s->layout, 1, 1, 0);
-InfoMatPop_SetPhase(((State *)&s->state), 4);
+Layout_TryPlayMotion(&pop->layout, 1, 1, 0);
+InfoMatPop_SetPhase(((State *)&pop->state), 4);
 }
 case 4:
-if (s->delay > 0)
+if (pop->delay > 0)
 {
-s->delay--;
-if (s->delay <= 0)
-Layout_ShowPartImage(&s->layout, 13, true);
+pop->delay--;
+if (pop->delay <= 0)
+Layout_ShowPartImage(&pop->layout, 13, true);
 }
 if (MenuInput_IsCirclePressed(-1))
 {
-if (s->delay <= 0)
+if (pop->delay <= 0)
 {
-Layout_PlayMotion(&s->layout, 2, 1, 0);
-InfoMatPop_SetPhase(((State *)&s->state), 5);
+Layout_PlayMotion(&pop->layout, 2, 1, 0);
+InfoMatPop_SetPhase(((State *)&pop->state), 5);
 Se_Play(3);
 }
 }
 break;
 case 5:
-if (Layout_IsMotionStop(&s->layout) == 1)
+if (Layout_IsMotionStop(&pop->layout) == 1)
 {
 g_GameState.Off(0x20000000);
 GameState_Set(0);
-Layout_Release(&s->layout);
-InfoMatPop_SetPhase(((State *)&s->state), 6);
+Layout_Release(&pop->layout);
+InfoMatPop_SetPhase(((State *)&pop->state), 6);
 }
 break;
 case 6:
 InfoMatPop_Unload();
 Pak_Release(s_pack_infomatrix_pop_pak);
-InfoMatPop_SetPhase(((State *)&s->state), 7);
+InfoMatPop_SetPhase(((State *)&pop->state), 7);
 break;
 case 7:
 InfoMatPop_Close();

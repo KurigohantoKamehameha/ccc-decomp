@@ -21,7 +21,8 @@ extern M2C_UNK StatusMenu_UpdateMain_method;
 extern M2C_UNK StatusMenu_UpdateOpen_method;
 extern M2C_UNK StatusMenu_UpdateClose_method;
 
-void StatusMenu_Draw(s32 arg0) {
+void StatusMenu_Draw(s32 arg0)
+{
     s32 temp_s1;
 
     Layout_Draw((Layout *)(arg0 + 0x50));

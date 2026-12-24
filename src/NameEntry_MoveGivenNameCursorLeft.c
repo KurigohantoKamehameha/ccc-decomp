@@ -7,24 +7,23 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 void NameEntry_MoveFamilyNameCursorLeft(int param_1);
 
-void NameEntry_MoveGivenNameCursorLeft(NameEntry *param_1)
-
+void NameEntry_MoveGivenNameCursorLeft(NameEntry *entry)
 {
   int iVar1;
 
-  if (param_1->givenCursor == 0) {
-    param_1->f340 = 0;
+  if (entry->givenCursor == 0) {
+    entry->f340 = 0;
   }
-  else if (param_1->givenCursor < 0) {
-    param_1->f340 = 0;
+  else if (entry->givenCursor < 0) {
+    entry->f340 = 0;
     return;
   }
   Se_Play(10);
-  iVar1 = param_1->givenCursor + -1;
-  param_1->givenCursor = iVar1;
+  iVar1 = entry->givenCursor + -1;
+  entry->givenCursor = iVar1;
   if (iVar1 < 0) {
-    param_1->givenCursor = 0;
-    NameEntry_MoveFamilyNameCursorLeft(param_1);
+    entry->givenCursor = 0;
+    NameEntry_MoveFamilyNameCursorLeft(entry);
   }
   return;
 }

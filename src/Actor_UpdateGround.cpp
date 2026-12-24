@@ -24,13 +24,13 @@ int CollisionGroup_SphereCast(void *, V *, int, int, Vec4A *, V *, int *, float)
 }
 inline void Set(V &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
 inline void operator*=(V &a, float k) { V n; V *p = &n; V r; Vfpu_Vec3Scale(&r, &a, k); Copy(n, r); a = n; }
-extern "C" void Actor_UpdateGround(Actor *a)
+extern "C" void Actor_UpdateGround(Actor *actor)
 {
     void *map = BgField_GetCollision();
     void *grid = BgField_GetCollisionList();
     if (Field_HasFlag(0x10000000))
         return;
-    if (a->flags & 0x100)
+    if (actor->flags & 0x100)
         return;
     if (!map)
         return;
@@ -39,49 +39,49 @@ extern "C" void Actor_UpdateGround(Actor *a)
     V from, to, n;
     Vec4A hit;
     int count;
-    float yaw = sceVfpuScalarAtan2(a->forward.x, a->forward.z);
-    from.x = a->pos.x;
-    from.y = a->pos.y + 100.0f;
-    from.z = a->pos.z;
-    Set(to, a->pos.x, a->pos.y - 100.0f, a->pos.z);
-    a->onGround = CollisionData_RayCast(map, &from, &to, 1, 1, &hit, (V *)((Vec3WA *)&a->groundNormal), &a->groundAttr, 0);
-    if (a->onGround) {
+    float yaw = sceVfpuScalarAtan2(actor->forward.x, actor->forward.z);
+    from.x = actor->pos.x;
+    from.y = actor->pos.y + 100.0f;
+    from.z = actor->pos.z;
+    Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
+    actor->onGround = CollisionData_RayCast(map, &from, &to, 1, 1, &hit, (V *)((Vec3WA *)&actor->groundNormal), &actor->groundAttr, 0);
+    if (actor->onGround) {
         if (!Event_Get() && (g_GameState.area != 0x20 || g_GameState.area != 0x21))
-            a->pos.y = hit.y;
+            actor->pos.y = hit.y;
     }
-    a->stateFlags &= ~0x100;
+    actor->stateFlags &= ~0x100;
     int moved = 0;
-    if ((a->options & 0x40) || (a->stateFlags & 0x1000000)) {
-        from.x = a->pos.x;
-        from.y = a->prevPosition.y;
-        from.z = a->pos.z;
-        to = *(V *)&a->prevPosition;
+    if ((actor->options & 0x40) || (actor->stateFlags & 0x1000000)) {
+        from.x = actor->pos.x;
+        from.y = actor->prevPosition.y;
+        from.z = actor->pos.z;
+        to = *(V *)&actor->prevPosition;
         from.y += 0.5f;
         to.y += 0.5f;
         if (CollisionGroup_RayCast(grid, &from, &to, 2, &hit, &n, 0)) {
-            a->pos.x = hit.x + n.x * a->settings->width;
-            a->pos.z = hit.z + n.z * a->settings->width;
-            from.x = a->pos.x;
-            from.y = a->pos.y + 100.0f;
-            from.z = a->pos.z;
-            Set(to, a->pos.x, a->pos.y - 100.0f, a->pos.z);
-            a->onGround = CollisionData_RayCast(map, &from, &to, 1, 1, &hit, (V *)((Vec3WA *)&a->groundNormal), &a->groundAttr, 0);
-            if (a->onGround)
-                a->pos.y = hit.y;
+            actor->pos.x = hit.x + n.x * actor->settings->width;
+            actor->pos.z = hit.z + n.z * actor->settings->width;
+            from.x = actor->pos.x;
+            from.y = actor->pos.y + 100.0f;
+            from.z = actor->pos.z;
+            Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
+            actor->onGround = CollisionData_RayCast(map, &from, &to, 1, 1, &hit, (V *)((Vec3WA *)&actor->groundNormal), &actor->groundAttr, 0);
+            if (actor->onGround)
+                actor->pos.y = hit.y;
         }
     }
-    from.x = a->pos.x;
-    from.y = a->pos.y + 0.6f;
-    from.z = a->pos.z;
+    from.x = actor->pos.x;
+    from.y = actor->pos.y + 0.6f;
+    from.z = actor->pos.z;
     for (int i = 0; i < 2; i++) {
         count = 0;
         hit.w = -99999.9f;
-        if (CollisionGroup_SphereCast(grid, &from, 2, 1, &hit, &n, &count, a->settings->width)) {
+        if (CollisionGroup_SphereCast(grid, &from, 2, 1, &hit, &n, &count, actor->settings->width)) {
             n *= hit.w;
             from.x += n.x;
             from.z += n.z;
             moved = 1;
-            a->stateFlags |= 0x100;
+            actor->stateFlags |= 0x100;
         }
         if (count < 2)
             break;
@@ -89,16 +89,16 @@ extern "C" void Actor_UpdateGround(Actor *a)
     if (moved) {
         Vec4A q;
         q.x = from.x;
-        q.y = a->pos.y;
+        q.y = actor->pos.y;
         q.z = from.z;
         q.w = 1.0f;
         Mat m;
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotY(&m, &m, yaw);
         func_08998CAC(&m, &m, &q);
-        memcpy(((Mat *)&a->right), &m, 0x40);
-        a->position.x = a->pos.x;
-        a->position.y = a->pos.y;
-        a->position.z = a->pos.z;
+        memcpy(((Mat *)&actor->right), &m, 0x40);
+        actor->position.x = actor->pos.x;
+        actor->position.y = actor->pos.y;
+        actor->position.z = actor->pos.z;
     }
 }

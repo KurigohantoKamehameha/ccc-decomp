@@ -11,9 +11,9 @@ int InstallTask_Create(int, int, int, int, int, int, int, unsigned short); void 
 void Sound_StopVoiceById(void *, int, int); void SaveDialogTask_Request(void *, int); int SystemDialog_IsBusy(Dlg *); void InstallTask_Destroy(void); int Install_SetMessage(int, unsigned char); int Dialog_GetError(void);
 void Sound_PlayVoice(void *, int, int, int, int, int);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
-void Title_CheckInstall(Title *s)
+void Title_CheckInstall(Title *title)
 {
-Title * self = s;
+Title * self = title;
 switch (self->installState)
 {
 case 0:

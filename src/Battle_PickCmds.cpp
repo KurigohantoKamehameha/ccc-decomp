@@ -18,17 +18,17 @@ inline int Pick(BattleUnit *t) {
     if (n > 0) { Rng g; r = a[g.next() % n]; }
     return r;
 }
-void Battle_PickCmds(Battle *b, int idx)
+void Battle_PickCmds(Battle *battle, int idx)
 {
     int cmd = 0, v1 = -1, rate = 0, v3 = -1;
     BattleUnit **us;
-    b->side[idx].pattern = BattleUnit_PickPattern(At(us = b->units, idx), &b->side[idx], &cmd, &v1, &rate, &v3);
-    b->side[idx].f4C = 6;
+    battle->side[idx].pattern = BattleUnit_PickPattern(At(us = battle->units, idx), &battle->side[idx], &cmd, &v1, &rate, &v3);
+    battle->side[idx].f4C = 6;
     BattleUnit *u = At(us, idx);
     if (u)
         u->f1384 = v3;
     if (!Battle_IsAutoBattle())
-        Battle_RollHiddenCmds(b, idx);
+        Battle_RollHiddenCmds(battle, idx);
     BattleUnit *t = idx == 0 ? us[2] : us[3];
     if (cmd && t) {
         int slot = -1;
@@ -60,11 +60,11 @@ void Battle_PickCmds(Battle *b, int idx)
                 slot = Master_GetEquipSkillAt(((int)t->actor), cmd - 1, 2);
         }
         if (slot != -1) {
-            b->side[idx].supportKind = 1;
-            b->side[idx].supportSkill = slot;
-            b->side[idx].supportAction = v1;
+            battle->side[idx].supportKind = 1;
+            battle->side[idx].supportSkill = slot;
+            battle->side[idx].supportAction = v1;
         }
     }
-    Battle_ResolveRandomCmds(b, idx);
+    Battle_ResolveRandomCmds(battle, idx);
 }
 }

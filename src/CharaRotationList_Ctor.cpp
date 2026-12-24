@@ -13,12 +13,13 @@ extern "C" {
 #endif
 extern M2C_UNK CharaRotationList_vtable;
 
-void *CharaRotationList_Ctor(CharaRotationList *arg0) {
-    arg0->vtable = &CharaRotationList_vtable;
-    arg0->entries = 0;
-    arg0->count = 0;
-    arg0->active = 1;
-    return arg0;
+void *CharaRotationList_Ctor(CharaRotationList *list)
+{
+    list->vtable = &CharaRotationList_vtable;
+    list->entries = 0;
+    list->count = 0;
+    list->active = 1;
+    return list;
 }
 
 #ifdef __cplusplus

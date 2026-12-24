@@ -21,25 +21,24 @@ int ItemMenuRow_Ctor();
 int ItemMenuState_Ctor();
 int ItemMenu_SetState();
 
-int ItemMenu_Ctor(ItemMenu *param_1)
-
+int ItemMenu_Ctor(ItemMenu *menu)
 {
-  List_Init(param_1,0);
-  param_1->vtable = &ItemMenu_vtable;
-  Layout_Init((Layout *)((char *)&param_1->layout));
-  __vec_new( (char *)param_1->rows,6,0x140,ItemMenuRow_Ctor);
-  __vec_new( (char *)param_1->icons,2,0xa0,ItemMenuIcon_Ctor);
-  Layout_Ctor((Layout *)((char *)&param_1->indicator));
-  ListCursor_Ctor((char *)&param_1->itemCursor);
-  ListCursor_Ctor((char *)&param_1->equipCursor);
-  ScrollBar_Ctor((char *)&param_1->scrollBar);
-  FileBuf_Ctor((char *)&param_1->text);
-  ItemMenuState_Ctor((char *)&param_1->state);
-  param_1->tab = 0;
-  param_1->helpTab = 0;
-  param_1->finished = 0;
-  List_PushBack(g_TaskList,param_1);
-  Task_SetPriority(param_1,7);
-  ItemMenu_SetState( (char *)&param_1->state,&ItemMenu_LoadPack_method,0);
-  return param_1;
+  List_Init(menu,0);
+  menu->vtable = &ItemMenu_vtable;
+  Layout_Init((Layout *)((char *)&menu->layout));
+  __vec_new( (char *)menu->rows,6,0x140,ItemMenuRow_Ctor);
+  __vec_new( (char *)menu->icons,2,0xa0,ItemMenuIcon_Ctor);
+  Layout_Ctor((Layout *)((char *)&menu->indicator));
+  ListCursor_Ctor((char *)&menu->itemCursor);
+  ListCursor_Ctor((char *)&menu->equipCursor);
+  ScrollBar_Ctor((char *)&menu->scrollBar);
+  FileBuf_Ctor((char *)&menu->text);
+  ItemMenuState_Ctor((char *)&menu->state);
+  menu->tab = 0;
+  menu->helpTab = 0;
+  menu->finished = 0;
+  List_PushBack(g_TaskList,menu);
+  Task_SetPriority(menu,7);
+  ItemMenu_SetState( (char *)&menu->state,&ItemMenu_LoadPack_method,0);
+  return menu;
 }

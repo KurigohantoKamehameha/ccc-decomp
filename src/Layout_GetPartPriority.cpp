@@ -1,8 +1,8 @@
 #include "game/layout_funcs.h"
 
-extern "C" int Layout_GetPartPriority(Layout *l, int part)
+extern "C" int Layout_GetPartPriority(Layout *layout, int part)
 {
-    if (part < 0 || !l->mob)
+    if (part < 0 || !layout->mob)
         return -1;
-    return Mob_GetPartPriority(l->mob->layout, part);
+    return Mob_GetPartPriority(layout->mob->layout, part);
 }

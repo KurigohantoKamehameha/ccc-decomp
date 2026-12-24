@@ -16,7 +16,8 @@ M2C_UNK Money_Add(s32, s32);
 s32 abs(s32);
 extern M2C_UNK D_7FFFFFFE;
 
-void Shop_ApplyTransaction(void *arg0) {
+void Shop_ApplyTransaction(void *arg0)
+{
     s32 temp_s1;
 
     if ((M2C_FIELD(arg0, s32 *, 4) >= 0) && (M2C_FIELD(arg0, s32 *, 8) >= 0)) {

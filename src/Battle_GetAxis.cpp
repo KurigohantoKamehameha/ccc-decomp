@@ -49,14 +49,14 @@ inline Unit *Uls(Ls *b, int i) { return b->u[i]; }
 inline Unit *Uls2(Unit **b, int i) { return b[i]; }
 inline Unit *Uck(Unit **b, int i) { if (i < 0 || i >= 4) return 0; return b[i]; }
 struct Bt2 { char p[0xF4]; Unit *u[4]; Unit *At(int i) { return u[i]; } };
-extern "C" void Battle_GetAxis(Battle *b, V *dir, V *mid)
+extern "C" void Battle_GetAxis(Battle *battle, V *dir, V *mid)
 {
     V sum, half, n; V *ps = &sum;
     Mtx m;
     V p0, p1; V *w0 = &p0;
-    Ls &us = b->units;
+    Ls &us = battle->units;
     Unit *foe;
-int z0 = 0, z1 = 1; Get(p0, Uls2(b->units.u, 0), m); foe = Uls2(b->units.u, 1); Get(p1, foe, m);
+int z0 = 0, z1 = 1; Get(p0, Uls2(battle->units.u, 0), m); foe = Uls2(battle->units.u, 1); Get(p1, foe, m);
     V *w1 = &p1; SubC(*dir, *w0, *w1);
     float len = Len(*dir);
     Nrm(n, *dir);

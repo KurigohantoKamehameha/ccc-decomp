@@ -56,7 +56,7 @@ inline void *operator new(unsigned n) { return Mem_New(n); }
 inline void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
 struct ActorC : Actor { ActorC() { Actor_Ctor(this); } };
 inline Script *Scripts(int n) { Script *s = 0; int k = n; int off = Heap3_NewArrayTagged(g_ArrayHeaderSize + 0x1C0, 1); if (off) s = func_0898854C((char *)(off + (int)g_ArrayHeaderSize), k, 0xE0, Script_Init, 0); return s; }
-extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4, bool player, int arg6, int arg7, int arg8, int num, int variant, bool quiet, bool force, bool alt, bool async)
+extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int arg8, int num, int variant, bool quiet, bool force, bool alt, bool async)
 {
     int mode = 0, flags = 0;
     GameState *gs = &g_GameState;
@@ -138,7 +138,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     a->f78 = -1;
     a->leader = 0;
     a->partner = 0;
-    a->charaId = arg4;
+    a->charaId = charaId;
     a->data = (void *)arg6;
     Chara_InitParams(a, arg7, arg6, 0);
     if (player && kind != 0 && kind != 1)

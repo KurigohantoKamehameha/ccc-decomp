@@ -2,7 +2,7 @@
 #include "game/protos.h"
 #include "game/battle_unit.h"
 typedef unsigned int undefined4;
-void BattleUnit_SetFoe(BattleUnit *param_1, int param_2)
+void BattleUnit_SetFoe(BattleUnit *unit, int param_2)
 {
   int iVar1;
   undefined4 uVar2;
@@ -19,7 +19,7 @@ void BattleUnit_SetFoe(BattleUnit *param_1, int param_2)
       new_var = 0xf4;
       uVar2 = *((undefined4 *) ((iVar1 + new_var) + (param_2 * 4)));
     }
-    param_1->foe = uVar2;
+    unit->foe = uVar2;
   }
   return;
 }

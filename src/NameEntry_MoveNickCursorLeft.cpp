@@ -9,15 +9,16 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void NameEntry_MoveNickCursorLeft(NameEntry *arg0) {
+void NameEntry_MoveNickCursorLeft(NameEntry *entry)
+{
     s32 temp_a0;
 
-    if (arg0->nickCursor >= 0) {
+    if (entry->nickCursor >= 0) {
         Se_Play(0xA);
-        temp_a0 = arg0->nickCursor - 1;
-        arg0->nickCursor = temp_a0;
+        temp_a0 = entry->nickCursor - 1;
+        entry->nickCursor = temp_a0;
         if (temp_a0 < 0) {
-            arg0->nickCursor = 0;
+            entry->nickCursor = 0;
         }
     }
 }

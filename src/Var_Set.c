@@ -5,7 +5,6 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 
 void Var_Set(int param_1,undefined4 param_2)
-
 {
   *(undefined4 *)(param_1 * 4 + 0x8b2924c) = param_2;
   return;

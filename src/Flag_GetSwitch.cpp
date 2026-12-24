@@ -13,7 +13,8 @@ extern "C" {
 #endif
 s32 Area_GetSaveIndex(s32);
 
-void Flag_GetSwitch(s32 arg0) {
+void Flag_GetSwitch(s32 arg0)
+{
     s32 var_a0;
 
     var_a0 = (Area_GetSaveIndex(g_GameState.area) * 0xA) + arg0 + 0x1240;

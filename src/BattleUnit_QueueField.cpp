@@ -1,11 +1,11 @@
 #include "game/unit_events.h"
 
-extern "C" void BattleUnit_QueueField(BattleUnit *unit, int a, int b, int c)
+extern "C" void BattleUnit_QueueField(BattleUnit *unit, int frame, int b, int cond)
 {
-    if (a < 0) return;
+    if (frame < 0) return;
     UnitEvent1218 it;
-    it.frame = a;
+    it.frame = frame;
     it.b = b;
-    it.cond = c;
+    it.cond = cond;
     unit->events1218.push_back(it);
 }

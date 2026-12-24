@@ -10,7 +10,8 @@ extern "C" {
 #endif
 extern M2C_UNK D_10003;
 
-s32 DungeonMenu_IsBlockedByFlag3E(s32 arg0, s32 arg1) {
+s32 DungeonMenu_IsBlockedByFlag3E(s32 arg0, s32 arg1)
+{
     if ((((arg0 << 0x10) | arg1) == &D_10003) && (Flag_Get(0x3E) != 0)) {
         return 1;
     }

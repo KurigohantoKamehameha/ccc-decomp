@@ -42,51 +42,51 @@ inline void KillAll(Battle *s)
         p++;
     } while (in);
 }
-extern "C" void Battle_Update(Battle *s)
+extern "C" void Battle_Update(Battle *battle)
 {
-    switch (s->fE4) {
+    switch (battle->fE4) {
     case 0: break;
-    case 1: Battle_LockMemory(); BattleEffect_Open(&s->battleId); s->fE4 = 2; break;
-    case 2: BattleEffect_StartLoad(); s->fE4 = 3; break;
-    case 3: BattleEffect_UpdateUnitPacks(); if (BattleEffect_IsUnitPacksLoaded()) { s->fE4 = 4; BattleEffect_RequestCommon(); } break;
-    case 4: Battle_Enter(s); s->fE4 = 5; break;
+    case 1: Battle_LockMemory(); BattleEffect_Open(&battle->battleId); battle->fE4 = 2; break;
+    case 2: BattleEffect_StartLoad(); battle->fE4 = 3; break;
+    case 3: BattleEffect_UpdateUnitPacks(); if (BattleEffect_IsUnitPacksLoaded()) { battle->fE4 = 4; BattleEffect_RequestCommon(); } break;
+    case 4: Battle_Enter(battle); battle->fE4 = 5; break;
     case 5: {
         if (!BattleEffect_IsCommonLoaded()) BattleEffect_UpdateCurrentLoad();
-        if (s->trackPending && !Sound_IsStreamPlaying(g_Sound, 0)) { int id = s->track; unsigned char play = 1; Sound_PlayVoice(g_Sound, id, 0, play, 0xF, 0x7F); s->trackPending = 0; }
-        BattleHud_Update(s->hud);
-        if (s->nextShotId != -1) {
-            if (--s->nextShotDelay < 0) { GameCamera_SetMode(g_Camera, 7, 0); s->shotUnit = s->units.At(s->nextShotUnit); GameCamera_StartShot(g_Camera, s->nextShotId); s->nextShotId = -1; s->nextShotUnit = 0; }
+        if (battle->trackPending && !Sound_IsStreamPlaying(g_Sound, 0)) { int id = battle->track; unsigned char play = 1; Sound_PlayVoice(g_Sound, id, 0, play, 0xF, 0x7F); battle->trackPending = 0; }
+        BattleHud_Update(battle->hud);
+        if (battle->nextShotId != -1) {
+            if (--battle->nextShotDelay < 0) { GameCamera_SetMode(g_Camera, 7, 0); battle->shotUnit = battle->units.At(battle->nextShotUnit); GameCamera_StartShot(g_Camera, battle->nextShotId); battle->nextShotId = -1; battle->nextShotUnit = 0; }
         }
         bool stop = false;
-        if (s->timeFlags & 1) { if (--s->freezeFrames < 0) { s->timeFlags &= ~1; s->f358 = 0; } stop = 1; }
-        else if (s->timeFlags & 2) { int n = --s->slowFrames; if (n < 0) s->timeFlags &= ~2; else if (n % s->slowRate) stop = 1; }
-        if (s->stateFlags & 0x10) Battle_EndHouguField(s);
+        if (battle->timeFlags & 1) { if (--battle->freezeFrames < 0) { battle->timeFlags &= ~1; battle->f358 = 0; } stop = 1; }
+        else if (battle->timeFlags & 2) { int n = --battle->slowFrames; if (n < 0) battle->timeFlags &= ~2; else if (n % battle->slowRate) stop = 1; }
+        if (battle->stateFlags & 0x10) Battle_EndHouguField(battle);
         BattleFade_Update(g_BattleFadeEffect);
         int v = BattleEffect_GetFieldSlot();
         if (stop) {
-            if (!((unsigned char *)s)[0x34] && v != 3 && !Game_IsCatchUpStep()) { v = BattleEffect_GetField(v); if (v) FieldMap_Draw(v); }
+            if (!((unsigned char *)battle)[0x34] && v != 3 && !Game_IsCatchUpStep()) { v = BattleEffect_GetField(v); if (v) FieldMap_Draw(v); }
             return;
         }
-        Script_Update((Script *)s->script, 1);
+        Script_Update((Script *)battle->script, 1);
         if (v != 3) { int t = BattleEffect_GetField(v); if (t) FieldMap_Update(t); }
-        for (int i = 0; i < 4; i++) if (s->units.Has(i)) BattleUnit_UpdateScript(s->units.At(i));
-        if (s->phase == 5) Battle_UpdateHits(s);
-        Battle_RunSkillHits(s);
-        if (s->phase == 5) Battle_JudgeNextCmds(s);
-        Battle_RunUnitEvents(s);
+        for (int i = 0; i < 4; i++) if (battle->units.Has(i)) BattleUnit_UpdateScript(battle->units.At(i));
+        if (battle->phase == 5) Battle_UpdateHits(battle);
+        Battle_RunSkillHits(battle);
+        if (battle->phase == 5) Battle_JudgeNextCmds(battle);
+        Battle_RunUnitEvents(battle);
         bool two = false;
-        if (s->f3CC & 1) {
-            if (s->endDelay <= 0) {
-                BattleHud_ShowEven(s->hud); s->f3CC = 0;
+        if (battle->f3CC & 1) {
+            if (battle->endDelay <= 0) {
+                BattleHud_ShowEven(battle->hud); battle->f3CC = 0;
                 BattleCameraView b = g_Battle->camera->evenView; GameCamera_StartKeyMove1(g_Camera, 0);
-                if (b.freezeFrames > 0) { s->freezeFrames = b.freezeFrames; s->timeFlags |= 1; }
-                KillAll(s);
-            } else s->endDelay--;
-        } else if (s->f3CC & 2) {
-            if (s->endDelay <= 0) {
-                BattleHud_ShowEven(s->hud); s->f3CC = 0;
+                if (b.freezeFrames > 0) { battle->freezeFrames = b.freezeFrames; battle->timeFlags |= 1; }
+                KillAll(battle);
+            } else battle->endDelay--;
+        } else if (battle->f3CC & 2) {
+            if (battle->endDelay <= 0) {
+                BattleHud_ShowEven(battle->hud); battle->f3CC = 0;
                 BattleCameraView b = g_Battle->camera->finishView; GameCamera_StartKeyMove0(g_Camera, 0);
-                if (b.freezeFrames > 0) { s->freezeFrames = b.freezeFrames; s->timeFlags |= 1; }
+                if (b.freezeFrames > 0) { battle->freezeFrames = b.freezeFrames; battle->timeFlags |= 1; }
                 {
     int i;
     BattleUnit *w;
@@ -95,9 +95,9 @@ extern "C" void Battle_Update(Battle *s)
     BattleUnit *const *p;
     i = 0;
     in = 1;
-    w = s->units.u[0];
+    w = battle->units.u[0];
     h = w != 0;
-    p = s->units.u;
+    p = battle->units.u;
     do {
         if (i < 0 || !in) w = 0; else w = *p;
         h = w != 0;
@@ -115,12 +115,12 @@ extern "C" void Battle_Update(Battle *s)
     } while (in);
 }
                 two = 1;
-            } else s->endDelay--;
+            } else battle->endDelay--;
         }
         GameCamera_UpdateIfDirty(g_Camera);
-        if (two) for (int i = 0; i < 2; i++) BattleUnit_ShowDamageNumber(s->units.At(i), 0xC, 0, 0, 0);
-        if (!((unsigned char *)s)[0x34] && v != 3 && !Game_IsCatchUpStep()) { v = BattleEffect_GetField(v); if (v) FieldMap_Draw(v); }
-        for (int i = 0; i < 4; i++) if (s->units.Has(i)) BattleUnit_Update(s->units.At(i));
+        if (two) for (int i = 0; i < 2; i++) BattleUnit_ShowDamageNumber(battle->units.At(i), 0xC, 0, 0, 0);
+        if (!((unsigned char *)battle)[0x34] && v != 3 && !Game_IsCatchUpStep()) { v = BattleEffect_GetField(v); if (v) FieldMap_Draw(v); }
+        for (int i = 0; i < 4; i++) if (battle->units.Has(i)) BattleUnit_Update(battle->units.At(i));
         break; }
     }
 }

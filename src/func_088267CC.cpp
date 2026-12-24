@@ -5,7 +5,8 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_088267CC(s32 arg0) {
+s32 func_088267CC(s32 arg0)
+{
     if ((arg0 == 0x6B) || (arg0 == 0x6C) || (arg0 == 0x6D) || (arg0 == 0x6E)) {
         return 1;
     }

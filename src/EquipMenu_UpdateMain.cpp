@@ -19,95 +19,96 @@ extern "C" {
 extern const char *D_08A29364, *g_EquipMenuEqpColonPart, *g_EquipFontParts[13]; extern const Name D_089B51E4[13]; extern int g_EquipMenuPartsReady; extern const unsigned int g_SurfaceHidden; extern const Handler Equip_Unload_method;
 void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, const char *); void Layout_SetPartOffset(Layout *, int, const Point *); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_ShowPartImageNamed(Layout *, const char *, unsigned char); void MenuIndicator_Init(void *); void Surface_SetResource(Surface *, int); void ScrollBar_SetAdditive(Scroll *); void EquipMenu_UpdateTab(S *); void Layout_PlayMotion(Layout *, int, int, int); void EquipMenu_SetParam(Phase *, const Args *); void Task_SetPhase(Phase *, int); int Layout_IsMotionStop(Layout *); int MenuInput_IsCirclePressed(int); void ListCursor_Reset(List *); int MenuInput_IsTrianglePressed(int); int Equip_GetSlot0(void); void Equip_ClearSlot0(void); int Equip_GetSlot1(void); void Equip_ClearSlot1(void); void Se_Play(int); int MenuInput_IsSquarePressed(int); int MenuInput_IsCrossPressed(int); int MenuInput_SelectUpDown(int *, int, int, int); void EquipMenu_BindMotionParts(S *); void Task_SetState(Phase *, const Handler *, int); void Layout_GetFrame(Layout *); int Layout_IsMotionStopAt(Layout *, int); void Layout_ResetParts(Layout *); void Layout_SkipToEnd(Layout *); void EquipMenu_HideIcons(S *); int Equip_CountOwnedValid(void); void ScrollBar_SetupEx(Scroll *, float, float, unsigned int, unsigned int, float, int, int); int PopupDialog_IsOpen(void *); int Equip_ListOwned(EquipEntry *, int, int); int Equip_IsEquipped(EquipEntry *); int Equip_IsSlot0Locked(void); void *Chunk_Find(Chunk *, int); void PopupDialog_SetText(void *, void *, int); int Equip_TrySetSlot0(EquipEntry *); int Equip_IsSlot1Locked(void); int Equip_TrySetSlot1(EquipEntry *); int Equip_IsSame(EquipEntry *, int); void MenuInput_ScrollList(int *, int *, int, int); int ListCursor_Update(List *, int, int, bool *); void ScrollBar_ToTop(Scroll *); void ScrollBar_ScrollDown(Scroll *, int); void ScrollBar_ToEnd(Scroll *); void ScrollBar_ScrollUp(Scroll *, int);
 }
-extern "C" void EquipMenu_UpdateMain(S *s) {
-    switch (s->t.phase) {
+extern "C" void EquipMenu_UpdateMain(S *menu)
+{
+    switch (menu->t.phase) {
     case 0: {
-        Args p = s->t.args;
-        p.c = s->fAF4;
-        p.d = s->fAF8;
+        Args p = menu->t.args;
+        p.c = menu->fAF4;
+        p.d = menu->fAF8;
         if (!p.f19) {
-            Layout_Setup(&s->l50, 0x413, 0x413, 0x132, 1, 1);
-            Layout_SetFlags(&s->l50, D_08A29364);
+            Layout_Setup(&menu->l50, 0x413, 0x413, 0x132, 1, 1);
+            Layout_SetFlags(&menu->l50, D_08A29364);
             Point v(0.0f, -2.0f);
-            Layout_SetPartOffset(&s->l50, 0x2A, &v);
-            for (unsigned int i = 0; i < 13; i++) Layout_SetPartNamed(&s->l50, D_089B51E4[i].n, D_089B51E4[i].id);
+            Layout_SetPartOffset(&menu->l50, 0x2A, &v);
+            for (unsigned int i = 0; i < 13; i++) Layout_SetPartNamed(&menu->l50, D_089B51E4[i].n, D_089B51E4[i].id);
             if (g_EquipMenuPartsReady == 0) {
                 g_EquipMenuPartsReady = 1;
                 g_EquipFontParts[12] = g_EquipMenuEqpColonPart;
             }
-            for (unsigned int i = 0; i < 13; i++) Layout_ShowPartImageNamed(&s->l50, g_EquipFontParts[i], 0);
-            MenuIndicator_Init(s->f880);
+            for (unsigned int i = 0; i < 13; i++) Layout_ShowPartImageNamed(&menu->l50, g_EquipFontParts[i], 0);
+            MenuIndicator_Init(menu->f880);
             for (int i = 0; i < 5; i++) {
                 Point p0; p0.y = p0.x = 0.0f;
-                s->sB0[i].pos = p0;
-                s->sB0[i].SetF28(14);
-                s->sB0[i].Or(g_SurfaceHidden);
-                Surface_SetResource(&s->sB0[i], 0x1340044);
-                s->sB0[i].On();
+                menu->sB0[i].pos = p0;
+                menu->sB0[i].SetF28(14);
+                menu->sB0[i].Or(g_SurfaceHidden);
+                Surface_SetResource(&menu->sB0[i], 0x1340044);
+                menu->sB0[i].On();
             }
             for (int i = 0; i < 2; i++) {
                 Point p1; p1.y = p1.x = 0.0f;
-                s->s240[i].pos = p1;
-                s->s240[i].SetF28(14);
-                Surface_SetResource(&s->s240[i], 0x1340005);
-                s->s240[i].On();
-                s->s2E0[i].pos = p1;
-                s->s2E0[i].SetF28(15);
-                Surface_SetResource(&s->s2E0[i], 0x1340004);
-                s->s2E0[i].On();
+                menu->s240[i].pos = p1;
+                menu->s240[i].SetF28(14);
+                Surface_SetResource(&menu->s240[i], 0x1340005);
+                menu->s240[i].On();
+                menu->s2E0[i].pos = p1;
+                menu->s2E0[i].SetF28(15);
+                Surface_SetResource(&menu->s2E0[i], 0x1340004);
+                menu->s2E0[i].On();
             }
             for (int i = 0; i < 2; i++) {
-                Surface &f = s->s380[i];
+                Surface &f = menu->s380[i];
                 Point p2; p2.y = p2.x = 0.0f;
                 f.pos = p2;
                 f.SetF28(14);
-                Surface_SetResource(&s->s380[i], 0x1340000);
-                s->s380[i].On();
+                Surface_SetResource(&menu->s380[i], 0x1340000);
+                menu->s380[i].On();
             }
             for (int i = 0; i < 2; i++) {
                 Point p3; p3.y = p3.x = 0.0f;
-                s->s7E0[i].pos = p3;
-                s->s7E0[i].SetF28(14);
-                s->s7E0[i].Alpha(0);
-                Surface_SetResource(&s->s7E0[i], 0x134000E);
-                s->s7E0[i].On();
+                menu->s7E0[i].pos = p3;
+                menu->s7E0[i].SetF28(14);
+                menu->s7E0[i].Alpha(0);
+                Surface_SetResource(&menu->s7E0[i], 0x134000E);
+                menu->s7E0[i].On();
             }
             for (int i = 0; i < 6; i++) {
                 Point p4; p4.y = p4.x = 0.0f;
-                s->s420[i].pos = p4;
-                s->s420[i].SetF28(14);
-                s->s420[i].Or(g_SurfaceHidden);
-                Surface_SetResource(&s->s420[i], 0x1340005);
-                s->s420[i].On();
-                s->s600[i].pos = p4;
-                s->s600[i].SetF28(14);
-                s->s600[i].Or(g_SurfaceHidden);
-                Surface_SetResource(&s->s600[i], 0x1340004);
-                s->s600[i].On();
+                menu->s420[i].pos = p4;
+                menu->s420[i].SetF28(14);
+                menu->s420[i].Or(g_SurfaceHidden);
+                Surface_SetResource(&menu->s420[i], 0x1340005);
+                menu->s420[i].On();
+                menu->s600[i].pos = p4;
+                menu->s600[i].SetF28(14);
+                menu->s600[i].Or(g_SurfaceHidden);
+                Surface_SetResource(&menu->s600[i], 0x1340004);
+                menu->s600[i].On();
             }
-            ScrollBar_SetAdditive(&s->f930);
-            EquipMenu_UpdateTab(s);
+            ScrollBar_SetAdditive(&menu->f930);
+            EquipMenu_UpdateTab(menu);
         }
-        Layout_PlayMotion(&s->l50, 0, 1, 0);
+        Layout_PlayMotion(&menu->l50, 0, 1, 0);
         p.f19 = true;
-        EquipMenu_SetParam(&s->t, &p);
-        Task_SetPhase(&s->t, 1);
+        EquipMenu_SetParam(&menu->t, &p);
+        Task_SetPhase(&menu->t, 1);
         break;
     }
     case 1:
-        if (Layout_IsMotionStop(&s->l50) == 1) Task_SetPhase(&s->t, 2);
+        if (Layout_IsMotionStop(&menu->l50) == 1) Task_SetPhase(&menu->t, 2);
         break;
     case 2:
         if (MenuInput_IsCirclePressed(3)) {
-            Args p = s->t.args;
+            Args p = menu->t.args;
             p.page = 0;
             p.cur = 0;
-            EquipMenu_SetParam(&s->t, &p);
-            ListCursor_Reset(&s->f8E0);
-            Task_SetPhase(&s->t, 5);
+            EquipMenu_SetParam(&menu->t, &p);
+            ListCursor_Reset(&menu->f8E0);
+            Task_SetPhase(&menu->t, 5);
         } else if (MenuInput_IsTrianglePressed(0)) {
             int se = 7;
-            const Args *a = &s->t.args;
+            const Args *a = &menu->t.args;
             if (a->tab == 0 && Equip_GetSlot0()) {
                 Equip_ClearSlot0();
                 se = 5;
@@ -117,71 +118,71 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
             }
             Se_Play(se);
         } else if (MenuInput_IsSquarePressed(0)) {
-            s->fAF0 = s->fAF0 == 0;
-            EquipMenu_UpdateTab(s);
+            menu->fAF0 = menu->fAF0 == 0;
+            EquipMenu_UpdateTab(menu);
             Se_Play(31);
         } else if (MenuInput_IsCrossPressed(0) == 1) {
             Se_Play(5);
-            Task_SetPhase(&s->t, 3);
+            Task_SetPhase(&menu->t, 3);
         } else {
-            Args p = s->t.args;
+            Args p = menu->t.args;
             int tab = p.tab;
             if (MenuInput_SelectUpDown(&tab, 1, 0, 1) && tab != p.tab) {
                 p.tab = tab;
-                if (p.tab == 0) Layout_PlayMotion(&s->l50, 4, 1, 0);
-                else Layout_PlayMotion(&s->l50, 3, 1, 0);
+                if (p.tab == 0) Layout_PlayMotion(&menu->l50, 4, 1, 0);
+                else Layout_PlayMotion(&menu->l50, 3, 1, 0);
             }
-            EquipMenu_SetParam(&s->t, &p);
+            EquipMenu_SetParam(&menu->t, &p);
         }
         break;
     case 3:
-        EquipMenu_BindMotionParts(s);
-        Layout_PlayMotion(&s->l50, 6, 1, 0);
-        Task_SetPhase(&s->t, 4);
+        EquipMenu_BindMotionParts(menu);
+        Layout_PlayMotion(&menu->l50, 6, 1, 0);
+        Task_SetPhase(&menu->t, 4);
         break;
     case 4:
-        if (Layout_IsMotionStop(&s->l50)) Task_SetState(&s->t, &Equip_Unload_method, 0);
+        if (Layout_IsMotionStop(&menu->l50)) Task_SetState(&menu->t, &Equip_Unload_method, 0);
         break;
     case 5:
-        EquipMenu_BindMotionParts(s);
-        Layout_PlayMotion(&s->l50, 5, 1, 0);
-        Task_SetPhase(&s->t, 6);
+        EquipMenu_BindMotionParts(menu);
+        Layout_PlayMotion(&menu->l50, 5, 1, 0);
+        Task_SetPhase(&menu->t, 6);
         break;
     case 6:
-        if (Layout_IsMotionStop(&s->l50)) Task_SetPhase(&s->t, 9);
+        if (Layout_IsMotionStop(&menu->l50)) Task_SetPhase(&menu->t, 9);
         break;
     case 7:
-        EquipMenu_BindMotionParts(s);
-        Layout_PlayMotion(&s->l50, 5, 1, 1);
-        Task_SetPhase(&s->t, 8);
+        EquipMenu_BindMotionParts(menu);
+        Layout_PlayMotion(&menu->l50, 5, 1, 1);
+        Task_SetPhase(&menu->t, 8);
         break;
     case 8:
-        Layout_GetFrame(&s->l50);
-        if (Layout_IsMotionStopAt(&s->l50, 5) == 1) {
-            Layout_ResetParts(&s->l50);
-            Args p = s->t.args;
-            if (p.tab == 0) Layout_PlayMotion(&s->l50, 4, 1, 0);
-            else Layout_PlayMotion(&s->l50, 3, 1, 0);
-            Layout_SkipToEnd(&s->l50);
-            Task_SetPhase(&s->t, 2);
+        Layout_GetFrame(&menu->l50);
+        if (Layout_IsMotionStopAt(&menu->l50, 5) == 1) {
+            Layout_ResetParts(&menu->l50);
+            Args p = menu->t.args;
+            if (p.tab == 0) Layout_PlayMotion(&menu->l50, 4, 1, 0);
+            else Layout_PlayMotion(&menu->l50, 3, 1, 0);
+            Layout_SkipToEnd(&menu->l50);
+            Task_SetPhase(&menu->t, 2);
         }
         break;
     case 9: {
-        EquipMenu_BindMotionParts(s);
-        Layout_PlayMotion(&s->l50, 1, 1, 0);
-        Task_SetPhase(&s->t, 10);
-        EquipMenu_HideIcons(s);
+        EquipMenu_BindMotionParts(menu);
+        Layout_PlayMotion(&menu->l50, 1, 1, 0);
+        Task_SetPhase(&menu->t, 10);
+        EquipMenu_HideIcons(menu);
         float n = Equip_CountOwnedValid();
-        ScrollBar_SetupEx(&s->f930, 105.0f, n * 23.0f, 0xFFBA8914, 0xFF252117, n, 1, 14);
+        ScrollBar_SetupEx(&menu->f930, 105.0f, n * 23.0f, 0xFFBA8914, 0xFF252117, n, 1, 14);
         break;
     }
     case 10:
-        if (Layout_IsMotionStop(&s->l50)) Task_SetPhase(&s->t, 11);
+        if (Layout_IsMotionStop(&menu->l50)) Task_SetPhase(&menu->t, 11);
         break;
     case 11:
-        if (!PopupDialog_IsOpen(s->f9C0)) {
+        if (!PopupDialog_IsOpen(menu->f9C0)) {
             if (MenuInput_IsCirclePressed(-1) == 1) {
-                const Args *a = &s->t.args;
+                const Args *a = &menu->t.args;
                 EquipEntry items[5];
                 int n = Equip_ListOwned(items, 5, a->page);
                 int se = 7;
@@ -190,19 +191,19 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
                     if (!Equip_IsEquipped(it)) {
                         if (a->tab == 0) {
                             if (Equip_IsSlot0Locked()) {
-                                void *c = Chunk_Find(&s->f91C, 10);
-                                if (c) PopupDialog_SetText(s->f9C0, c, 0);
+                                void *c = Chunk_Find(&menu->f91C, 10);
+                                if (c) PopupDialog_SetText(menu->f9C0, c, 0);
                             } else if (Equip_TrySetSlot0(it)) {
                                 se = 24;
-                                Task_SetPhase(&s->t, 12);
+                                Task_SetPhase(&menu->t, 12);
                             }
                         } else if (a->tab == 1) {
                             if (Equip_IsSlot1Locked()) {
-                                void *c = Chunk_Find(&s->f91C, 11);
-                                if (c) PopupDialog_SetText(s->f9C0, c, 0);
+                                void *c = Chunk_Find(&menu->f91C, 11);
+                                if (c) PopupDialog_SetText(menu->f9C0, c, 0);
                             } else if (Equip_TrySetSlot1(it)) {
                                 se = 24;
-                                Task_SetPhase(&s->t, 12);
+                                Task_SetPhase(&menu->t, 12);
                             }
                         }
                     }
@@ -210,7 +211,7 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
                 Se_Play(se);
             } else if (MenuInput_IsTrianglePressed(0)) {
                 int se = 7;
-                const Args *a = &s->t.args;
+                const Args *a = &menu->t.args;
                 EquipEntry items[5];
                 int n = Equip_ListOwned(items, 5, a->page);
                 if (n > 0 && a->cur < n) {
@@ -227,14 +228,14 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
                 }
                 Se_Play(se);
             } else if (MenuInput_IsSquarePressed(0)) {
-                s->fAF0 = s->fAF0 == 0;
-                EquipMenu_UpdateTab(s);
+                menu->fAF0 = menu->fAF0 == 0;
+                EquipMenu_UpdateTab(menu);
                 Se_Play(31);
             } else if (MenuInput_IsCrossPressed(1) == 1) {
-                Task_SetPhase(&s->t, 12);
+                Task_SetPhase(&menu->t, 12);
             }
             {
-            Args p = s->t.args;
+            Args p = menu->t.args;
             int n = Equip_CountOwnedValid();
             int m = 5;
             if (n < 5) m = n;
@@ -242,32 +243,32 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
                 MenuInput_ScrollList(&p.page, &p.cur, n, m);
             } else {
                 bool wrap = false;
-                int r = ListCursor_Update(&s->f8E0, n, m, &wrap);
+                int r = ListCursor_Update(&menu->f8E0, n, m, &wrap);
                 if (r) {
-                    p.page = s->f8E0.a - s->f8E0.b;
-                    p.cur = s->f8E0.b;
+                    p.page = menu->f8E0.a - menu->f8E0.b;
+                    p.cur = menu->f8E0.b;
                     if (r == 2) {
-                        if (wrap) ScrollBar_ToTop(&s->f930);
-                        else ScrollBar_ScrollDown(&s->f930, 1);
+                        if (wrap) ScrollBar_ToTop(&menu->f930);
+                        else ScrollBar_ScrollDown(&menu->f930, 1);
                     } else if (r == 1) {
-                        if (wrap) ScrollBar_ToEnd(&s->f930);
-                        else ScrollBar_ScrollUp(&s->f930, 1);
+                        if (wrap) ScrollBar_ToEnd(&menu->f930);
+                        else ScrollBar_ScrollUp(&menu->f930, 1);
                     }
                 }
             }
-            EquipMenu_SetParam(&s->t, &p);
+            EquipMenu_SetParam(&menu->t, &p);
             }
         }
         break;
     case 12:
-        if (--s->fAFC < 0) {
-            Layout_PlayMotion(&s->l50, 7, 1, 0);
-            Task_SetPhase(&s->t, 13);
-            s->fAFC = 4;
+        if (--menu->fAFC < 0) {
+            Layout_PlayMotion(&menu->l50, 7, 1, 0);
+            Task_SetPhase(&menu->t, 13);
+            menu->fAFC = 4;
         }
         break;
     case 13:
-        if (Layout_IsMotionStop(&s->l50) == 1) Task_SetPhase(&s->t, 7);
+        if (Layout_IsMotionStop(&menu->l50) == 1) Task_SetPhase(&menu->t, 7);
         break;
     }
 }

@@ -1,9 +1,9 @@
 struct Item { short id, count; };
 struct Rec { short v[5]; short id, count; short w[3]; };
-extern "C" int SkillEntry_GetIfUnlocked(Item *p, int n, bool any)
+extern "C" int SkillEntry_GetIfUnlocked(Item *item, int n, bool any)
 {
     Rec it;
-    short a = p->id, b = p->count;
+    short a = item->id, b = item->count;
     it.id = a;
     it.count = b;
     int r = -1;

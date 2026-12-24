@@ -28,16 +28,16 @@ void GameCamera_SetBattleMode(Camera *, int);
 }
 struct Camera { char p[0x48]; int f48; char q[0x3F4]; int f440; char r[0x114]; float f558; int f55C; bool f560, f561; char t[0xE]; Vec3W f570; float f580, f584;
     void Set(int id, bool a, const Vec3W &pos, float ang) { GameCamera_SetMode(this, 12, 0); f55C = id; f558 = 0.0f; f560 = false; f561 = a; f570 = pos; f580 = ang; f584 = 1.0f; f48 |= 0x20; } };
-extern "C" int BattleUnit_StartShot(BattleUnitView *u, int id, int pri, int c, int d)
+extern "C" int BattleUnit_StartShot(BattleUnitView *unit, int id, int pri, int c, int d)
 {
     BattleView *b = ((BattleView *)Battle_Get());
     if (b) {
         int k = b->Kind(b->actionIdx);
-        if ((k == 0xB || k == 0xC) && ((k == 0xB && u->side == 0) || (k == 0xC && u->side == 1)))
+        if ((k == 0xB || k == 0xC) && ((k == 0xB && unit->side == 0) || (k == 0xC && unit->side == 1)))
             return 0;
     }
     int cur = g_Camera->f440;
-    int r = BattleUnit_CheckCond(u, c);
+    int r = BattleUnit_CheckCond(unit, c);
     if (cur == -1 || cur >= pri) {
         if (r) {
             g_Camera->f440 = pri;
@@ -45,11 +45,11 @@ extern "C" int BattleUnit_StartShot(BattleUnitView *u, int id, int pri, int c, i
                 A3 dir;
                 A3 v(0.0f, 0.0f, 1.0f);
                 Camera *cam = g_Camera;
-                int n = CamBank_Find(u->camBank, id);
-                BattleUnit_GetForward(u, &dir);
-                cam->Set(n, false, *(Vec3W *)&u->position, Vec3_YawDiff(&v, &dir));
-                if (u->side >= 2)
-                    BattleUnit_SetTurnTarget(u, 0, 0);
+                int n = CamBank_Find(unit->camBank, id);
+                BattleUnit_GetForward(unit, &dir);
+                cam->Set(n, false, *(Vec3W *)&unit->position, Vec3_YawDiff(&v, &dir));
+                if (unit->side >= 2)
+                    BattleUnit_SetTurnTarget(unit, 0, 0);
             } else {
                 BattleView *q = ((BattleView *)Battle_Get());
                 if (q) {
@@ -59,12 +59,12 @@ extern "C" int BattleUnit_StartShot(BattleUnitView *u, int id, int pri, int c, i
                             q->freezeFrames = rec.freezeFrames;
                             q->timeFlags |= 1;
                             int t = rec.delay;
-                            int sd = u->side;
+                            int sd = unit->side;
                             q->nextShotDelay = t;
                             q->nextShotId = id;
                             q->nextShotUnit = sd;
                         } else {
-                            q->shotUnit = u;
+                            q->shotUnit = unit;
                             if (id >= 0) {
                                 GameCamera_SetMode(g_Camera, 7, 0);
                                 GameCamera_StartShot(g_Camera, id);

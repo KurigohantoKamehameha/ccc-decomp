@@ -9,7 +9,6 @@ int MenuInput_IsRPressed();
 int MenuInput_IsLeftRightPressed();
 
 bool MenuInput_IsLeftRightShoulderPressed(undefined1 param_1)
-
 {
   int iVar1;
 

@@ -1,20 +1,20 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/battle_unit.h"
-void BattleUnit_ClearAilment(BattleUnit *s)
+void BattleUnit_ClearAilment(BattleUnit *unit)
 {
-    s->ailmentValue = 0;
-    s->ailmentTurns = 0;
-    s->ailmentKind = 0;
-    s->ailmentFlags = 0;
-    s->ailmentStacks = 1;
-    if (s->side == 0 || s->side == 1) {
+    unit->ailmentValue = 0;
+    unit->ailmentTurns = 0;
+    unit->ailmentKind = 0;
+    unit->ailmentFlags = 0;
+    unit->ailmentStacks = 1;
+    if (unit->side == 0 || unit->side == 1) {
         Battle *battle = Battle_Get();
         if (battle) {
-            int n = s->side;
+            int n = unit->side;
             for (int i = 0; i < 6; i++)
                 battle->side[n].prevSkillUsed[i - 0x8B] = 0;
-            if (s->side == 0)
+            if (unit->side == 0)
                 battle->extraSkillFlags = 0;
         }
     }

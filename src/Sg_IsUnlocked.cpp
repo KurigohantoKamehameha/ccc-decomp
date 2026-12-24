@@ -1,6 +1,6 @@
 extern "C" int Sg_GetUnlockedEntryLayout(int, int, int, int);
-extern "C" int Sg_IsUnlocked(int a, int b, int c, int d)
+extern "C" int Sg_IsUnlocked(int state, int id, int c, int d)
 {
-    if (Sg_GetUnlockedEntryLayout(a, b, c, d)) return 1;
+    if (Sg_GetUnlockedEntryLayout(state, id, c, d)) return 1;
     return 0;
 }

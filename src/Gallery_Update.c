@@ -5,15 +5,15 @@ extern void Layout_Update(Layout *);
 extern void Layout_SetPartOffsetNamed(Layout *, int, float *);
 extern void Gallery_Close(void);
 extern int g_GallerySelectPart;
-void Gallery_Update(GalleryScreen *s)
+void Gallery_Update(GalleryScreen *screen)
 {
     float position[4];
     Layout *layout;
     GalleryScreenParams *data;
-    Gallery_CallState(((char *)&s->state), s);
-    layout = &s->layout;
+    Gallery_CallState(((char *)&screen->state), screen);
+    layout = &screen->layout;
     Layout_Update(layout);
-    data = &s->params;
+    data = &screen->params;
     float x = (float)data->f0;
     float y = (float)data->f4;
     float px = x * 126.0f; float py = y * 74.0f;

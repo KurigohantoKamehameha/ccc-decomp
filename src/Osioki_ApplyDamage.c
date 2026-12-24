@@ -2,19 +2,19 @@
 #include "game/osioki.h"
 extern int g_OsiokiHp;
 extern void Layout_PlayMotion(Layout *, int, int, int);
-void Osioki_ApplyDamage(Osioki *s, int n)
+void Osioki_ApplyDamage(Osioki *osioki, int n)
 {
-    if (s->hp > 0) {
-        int left = s->hp - n;
-        s->hpAnim = 0;
+    if (osioki->hp > 0) {
+        int left = osioki->hp - n;
+        osioki->hpAnim = 0;
         if (left < 0) {
-            s->hp = 0;
-            s->damage = left + n;
+            osioki->hp = 0;
+            osioki->damage = left + n;
         } else {
-            s->hp = left;
-            s->damage = n;
+            osioki->hp = left;
+            osioki->damage = n;
         }
-        g_OsiokiHp = s->hp;
-        Layout_PlayMotion(&s->hpLayout, 13, 1, 0);
+        g_OsiokiHp = osioki->hp;
+        Layout_PlayMotion(&osioki->hpLayout, 13, 1, 0);
     }
 }

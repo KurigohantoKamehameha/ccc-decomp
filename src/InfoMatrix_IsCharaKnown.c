@@ -7,7 +7,6 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 undefined4 InfoMatPop_GetFlagTables(undefined4 param_1,undefined4 *param_2,undefined4 *param_3);
 
 undefined4 InfoMatrix_IsCharaKnown(undefined4 param_1,undefined4 param_2)
-
 {
   int iVar1;
   int iVar2;

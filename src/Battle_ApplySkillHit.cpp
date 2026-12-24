@@ -19,10 +19,10 @@ inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; re
 inline bool Has(BattleUnit **u, int i) { bool r = At(u, i) != 0; return r; }
 inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
 inline bool Any(BattleUnit *u) { int n = 0; for (int i = 0; i < 7; i++) if (Bt((const int (*)[3])u->effects, i, 0x18)) n++; return n > 0; }
-extern "C" void Battle_ApplySkillHit(Battle *b, BattleUnitView *q)
+extern "C" void Battle_ApplySkillHit(Battle *battle, BattleUnitView *view)
 {
     R r;
-    q->Rd(&r);
+    view->Rd(&r);
     BattleUnit *u = r.f4;
     int id = u->skill;
     Rq rq;
@@ -54,7 +54,7 @@ extern "C" void Battle_ApplySkillHit(Battle *b, BattleUnitView *q)
     if (!t)
         return;
     for (int i = 0; i < 4; i++) {
-        if (!Has(b->units, i))
+        if (!Has(battle->units, i))
             continue;
         BattleUnit *g = 0;
         bool done = false;

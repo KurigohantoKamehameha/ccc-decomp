@@ -6,17 +6,17 @@ extern int Pak_PendingCount(void);
 extern const char *Osioki_MakePakPath(Osioki *, int, unsigned char);
 extern void Osioki_SetPhase(void *, int);
 extern void Osioki_SetState(void *, const char *, void *);
-void Osioki_LoadPack(Osioki *s)
+void Osioki_LoadPack(Osioki *osioki)
 {
-    switch (s->state.phase) {
+    switch (osioki->state.phase) {
     case 0:
         Pak_Request(s_pack_osioki, 0, -1, 0, 0);
-        Pak_Request(Osioki_MakePakPath(s, s->charaId, 0), 0, -1, 0, 0);
-        Osioki_SetPhase(((char *)&s->state), 1);
+        Pak_Request(Osioki_MakePakPath(osioki, osioki->charaId, 0), 0, -1, 0, 0);
+        Osioki_SetPhase(((char *)&osioki->state), 1);
         break;
     case 1:
         if (!Pak_PendingCount())
-            Osioki_SetState(((char *)&s->state), Osioki_LoadAssets_method, 0);
+            Osioki_SetState(((char *)&osioki->state), Osioki_LoadAssets_method, 0);
         break;
     }
 }

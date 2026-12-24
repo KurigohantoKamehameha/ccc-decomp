@@ -18,61 +18,61 @@ void func_0882A5C8(Actor *);
 }
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline int Range(int hi, int lo) { int n = hi - lo; if (n == 0) return lo; return lo + rand() % n; }
-extern "C" void Actor_UpdateAi(Actor *s)
+extern "C" void Actor_UpdateAi(Actor *actor)
 {
     if (!((*(int *)&g_GameState.flags) & 0x40))
         return;
-    if (!(s->flags & 0x1000) && (s->f70 == 5 || (s->flags & 4)))
+    if (!(actor->flags & 0x1000) && (actor->f70 == 5 || (actor->flags & 4)))
         return;
-    if (s->flags & 0x90000000)
+    if (actor->flags & 0x90000000)
         return;
     if (Party_IsDown())
         return;
-    if (s->hidden)
+    if (actor->hidden)
         return;
-    ScriptContext_SetActor(s);
-    func_0882A3C0(s);
-    Actor_RunAiScript(s, s->aiScript, 1);
+    ScriptContext_SetActor(actor);
+    func_0882A3C0(actor);
+    Actor_RunAiScript(actor, actor->aiScript, 1);
     if (Event_IsActive())
         return;
-    if (s->options & 0x8080)
+    if (actor->options & 0x8080)
         return;
-    Script_Update(&s->script2, 0);
-    if (!(s->options & 0x180)) {
-        if (s->dashTimer && --s->dashTimer == 0) {
+    Script_Update(&actor->script2, 0);
+    if (!(actor->options & 0x180)) {
+        if (actor->dashTimer && --actor->dashTimer == 0) {
             int r = rand() % 100 + 1;
-            if (r <= ((Par *)s->aiParams)->f24)
-                s->aiFlags |= 8;
+            if (r <= ((Par *)actor->aiParams)->f24)
+                actor->aiFlags |= 8;
             else
-                Actor_ResetAiDash(s);
+                Actor_ResetAiDash(actor);
         }
-        if (s->pauseTime) {
-            s->pauseTime -= 0x100;
-            if (s->pauseTime <= 0) {
-                s->pauseTime = 0;
-                Actor_ResetAiPause(s);
+        if (actor->pauseTime) {
+            actor->pauseTime -= 0x100;
+            if (actor->pauseTime <= 0) {
+                actor->pauseTime = 0;
+                Actor_ResetAiPause(actor);
             }
-        } else if (s->pauseTimer && --s->pauseTimer == 0) {
+        } else if (actor->pauseTimer && --actor->pauseTimer == 0) {
             int r = rand() % 100 + 1;
-            Par *p = ((Par *)s->aiParams);
+            Par *p = ((Par *)actor->aiParams);
             if (r <= p->f28) {
-                s->pauseTime = Range(p->f30, p->f2C) << 8;
-                Actor_HaltMove(s);
+                actor->pauseTime = Range(p->f30, p->f2C) << 8;
+                Actor_HaltMove(actor);
             } else
-                Actor_ResetAiPause(s);
+                Actor_ResetAiPause(actor);
         }
-        if (s->flags & 0x1000) {
-            if (s->f3C4) {
-                if (--s->f3C4 == 0)
-                    func_0882A5C8(s);
-            } else if (s->f3C0 && --s->f3C0 == 0) {
+        if (actor->flags & 0x1000) {
+            if (actor->f3C4) {
+                if (--actor->f3C4 == 0)
+                    func_0882A5C8(actor);
+            } else if (actor->f3C0 && --actor->f3C0 == 0) {
                 Rng g;
-                s->f3C4 = g.next() % 90 + 60;
+                actor->f3C4 = g.next() % 90 + 60;
             }
         }
     }
-    if (s->aiTimer)
-        s->aiTimer--;
-    if (s->aiRandomTimer)
-        s->aiRandomTimer--;
+    if (actor->aiTimer)
+        actor->aiTimer--;
+    if (actor->aiRandomTimer)
+        actor->aiRandomTimer--;
 }

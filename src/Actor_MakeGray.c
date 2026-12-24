@@ -25,22 +25,22 @@ typedef struct {
 extern int Model_GetTextureCount(void *);
 extern void Model_MakePaletteGray(void *,int),Palette_ToGray(int,int,int);
 extern int Palette_GetKind(Mesh *),Palette_GetFormat(Mesh *);
-void Actor_MakeGray(Actor *a)
+void Actor_MakeGray(Actor *actor)
 {
-    void *resource = ((char *)&a->resource);
+    void *resource = ((char *)&actor->resource);
     int count = Model_GetTextureCount(resource);
     int i = 0;
     for (; i < count; ++i) {
         Model_MakePaletteGray(resource, i);
     }
 
-    Model *model = ((Model *)a->f8E0);
+    Model *model = ((Model *)actor->f8E0);
     if (model) {
         int count = model->count;
         int j = 0;
         int offset = 0;
         if (j < count) do {
-            Part *part = ((Entry *)((char *)((Model *)a->f8E0)->entries + offset))->part;
+            Part *part = ((Entry *)((char *)((Model *)actor->f8E0)->entries + offset))->part;
             if (part && part->mesh) {
                 Mesh *mesh = part->mesh;
                 int first = Palette_GetKind(mesh);

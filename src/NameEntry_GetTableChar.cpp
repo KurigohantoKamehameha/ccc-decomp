@@ -6,13 +6,13 @@ extern char *g_NameEntryBlankChar; extern char g_NameEntryTableChar[3];
 char *StringList_Find(int, int); void *memset(void *, int, unsigned int); unsigned int strlen(const char *); int memcmp(const void *, const void *, unsigned int);
 }
 inline bool Lt(int r) { return r < 19; }
-extern "C" char *NameEntry_GetTableChar(NameEntry *s, int mode)
+extern "C" char *NameEntry_GetTableChar(NameEntry *entry, int mode)
 {
-    int id = (*(int *)&s->strings);
+    int id = (*(int *)&entry->strings);
     if (!id)
         return 0;
-    int n = s->column;
-    int page9 = s->tab;
+    int n = entry->column;
+    int page9 = entry->tab;
     n -= 1;
     if (n < 0)
         return 0;

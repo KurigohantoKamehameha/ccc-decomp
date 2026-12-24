@@ -24,9 +24,9 @@ extern "C" { float Vec3_GetPitch(Vec3WA *); float Vec3_GetYaw(Vec3WA *); extern 
 inline void Apply(Vec3WA &v, Mat &m) { Vec4A r, q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&r, &m, &q); if (r.w != 0.0f) { v.x = r.x / r.w; v.y = r.y / r.w; v.z = r.z / r.w; } else { v.x = r.x; v.y = r.y; v.z = r.z; } }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3WA r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec3WA r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
-extern "C" void GameCamera_ClampYaw(GameCamera *o, Vec3WA *out)
+extern "C" void GameCamera_ClampYaw(GameCamera *camera, Vec3WA *out)
 {
-    float lo = o->yawMin, hi = o->yawMax;
+    float lo = camera->yawMin, hi = camera->yawMax;
     if (lo == 0.0f && 360.0f == hi)
         return;
     Vec3WA t, n;
@@ -38,7 +38,7 @@ extern "C" void GameCamera_ClampYaw(GameCamera *o, Vec3WA *out)
     float s_lo2 = 0.017453292f * lo;
     float hi2 = hi * 0.017453292f;
     pt = &fwd;
-    Sub(t, *out, o->eye);
+    Sub(t, *out, camera->eye);
     d = t;
     float len = Len(d);
     Nrm(t, d);
@@ -58,6 +58,6 @@ extern "C" void GameCamera_ClampYaw(GameCamera *o, Vec3WA *out)
     sceVfpuMatrix4RotY(&m, &m, a_ry);
     Apply(fwd, m);
     Mul(n, *pt, len);
-    Add(t, o->eye, n);
+    Add(t, camera->eye, n);
     *out = t;
 }

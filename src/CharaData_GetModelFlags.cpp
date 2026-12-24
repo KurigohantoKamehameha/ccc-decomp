@@ -7,7 +7,8 @@ extern "C" {
 #endif
 s32 func_0896B21C(s32, s32);
 
-s32 CharaData_GetModelFlags(s32 *arg0) {
+s32 CharaData_GetModelFlags(s32 *arg0)
+{
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a1;

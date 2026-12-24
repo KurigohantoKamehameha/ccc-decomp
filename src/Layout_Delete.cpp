@@ -2,11 +2,11 @@
 
 extern "C" void Mem_Free(void *);
 
-extern "C" void Layout_Delete(Layout *l, int flags)
+extern "C" void Layout_Delete(Layout *layout, int flags)
 {
-    if (!l)
+    if (!layout)
         return;
-    Layout_Release(l);
+    Layout_Release(layout);
     if (flags & 1)
-        Mem_Free(l);
+        Mem_Free(layout);
 }

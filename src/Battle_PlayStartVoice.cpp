@@ -19,14 +19,14 @@ inline bool Has(BattleUnit **u, int i) { bool r = At(u, i) != 0; return r; }
 inline int Pick(Rng &r, const int *t, int k) { int n = k; return t[r.next() % n]; }
 struct T { int kind[2]; int type[2]; };
 inline int Sp(int k) { if (k == 0x11 || k == 0x12 || k == 0x13 || k == 0x14) return 1; return 0; }
-void Battle_PlayStartVoice(Battle *b, int who)
+void Battle_PlayStartVoice(Battle *battle, int who)
 {
-    b->startVoice = -1;
+    battle->startVoice = -1;
     if (who == 0 && Flag_Get(0x41))
         return;
-    int k = Battle_GetPairVoice(b, who);
+    int k = Battle_GetPairVoice(battle, who);
     if (k != -1) {
-        b->startVoice = k;
+        battle->startVoice = k;
         int z = 0;
         int id = g_BattleStartVoices[k][who];
         Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
@@ -35,10 +35,10 @@ void Battle_PlayStartVoice(Battle *b, int who)
         BattleUnit *u;
         struct T *w = &t;
         for (int i = 0; i < 2; i++) {
-            if (Has(b->units, i)) {
-                u = At(b->units, i);
+            if (Has(battle->units, i)) {
+                u = At(battle->units, i);
                 t.kind[i] = u->kind;
-                u = At(b->units, i);
+                u = At(battle->units, i);
                 t.type[i] = Chara_GetKind(((int)u->actor));
             } else {
                 t.kind[i] = -1;
@@ -46,7 +46,7 @@ void Battle_PlayStartVoice(Battle *b, int who)
             }
         }
         int sp = Sp(t.kind[0]);
-        BattleUnit **us = b->units;
+        BattleUnit **us = battle->units;
         Rng r;
         if (sp || t.kind[0] == 0x26 || t.kind[0] == 0x1E || t.kind[0] == 0x1F) {
             BattleUnit *m;
@@ -72,7 +72,7 @@ void Battle_PlayStartVoice(Battle *b, int who)
                 }
             } else if (t.type[1] == 1 && !func_08821E40(t.kind[1])) {
                 line = 0x6A;
-                if (b->flags & 8)
+                if (battle->flags & 8)
                     tgt = us[1];
                 else if (us[1]->master) {
                     tgt = r.next() % 2 == 0 ? us[1] : us[1]->master;
@@ -84,7 +84,7 @@ void Battle_PlayStartVoice(Battle *b, int who)
                     tgt = m->master;
             }
             if (tgt && line != -1) {
-                b->startVoice = 5;
+                battle->startVoice = 5;
                 CharaSound_PlayVoice(tgt->kind, line, 0, 0x7F);
             }
         }

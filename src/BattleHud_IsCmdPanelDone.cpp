@@ -3,7 +3,6 @@
 extern "C" {
 
 typedef struct S1 S1;
-struct S1;
 struct S1
 {
   char pad0[0x740];
@@ -24,8 +23,8 @@ extern int BattleHud_IsCmdPanelDone(S1 *p0)
   {
     return 0;
   }
-  int r0 = Layout_IsMotionStop(p0, inline_fn(p0), new_var);
-  if (r0 == 0)
+  int result = Layout_IsMotionStop(p0, inline_fn(p0), new_var);
+  if (result == 0)
   {
     return 0;
   }

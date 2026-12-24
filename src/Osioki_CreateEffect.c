@@ -4,7 +4,7 @@ typedef struct { char p[0x90]; short flags; } M;
 
 extern void Osioki_DeleteEffect(Osioki *);
 extern M *EffectSystem_Create(int, int);
-void Osioki_CreateEffect(Osioki *a, int kind)
+void Osioki_CreateEffect(Osioki *osioki, int kind)
 {
     int id = -1;
     M *m;
@@ -28,12 +28,12 @@ void Osioki_CreateEffect(Osioki *a, int kind)
         break;
     }
     if (id != -1) {
-        Osioki_DeleteEffect(a);
+        Osioki_DeleteEffect(osioki);
         m = EffectSystem_Create(id, 1);
         if (m) {
             m->flags |= 0x4000;
             if (id == 4)
-                a->effect = m;
+                osioki->effect = m;
         }
     }
 }

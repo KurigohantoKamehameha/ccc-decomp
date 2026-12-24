@@ -34,16 +34,16 @@ void GameCamera_ClearMove(CamM *);
 inline float MaxR(const float &a, const float &b) { return a < b ? b : a; }
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline void ClampLo(V *p) { p->y = MaxR(p->y, 0.0f); }
-extern "C" void GameCamera_UpdateKeyMove(CamN *o)
+extern "C" void GameCamera_UpdateKeyMove(CamN *cam)
 {
     BattleView *b = (BattleView *)Battle_Get();
     if (!b) return;
-    V t, eye, at; V *pt = &t; Copy(t, o->f340); eye = t; CamN *c2 = o; t.x = c2->f330.x; t.y = c2->f330.y; t.z = c2->f330.z; at = t;
-    if (o->f410 == 0) {
-        GameCamera_SetRoll(o, 0.0f);
-        GameCamera_StartRollStep(o, 0, 0.0f);
+    V t, eye, at; V *pt = &t; Copy(t, cam->f340); eye = t; CamN *c2 = cam; t.x = c2->f330.x; t.y = c2->f330.y; t.z = c2->f330.z; at = t;
+    if (cam->f410 == 0) {
+        GameCamera_SetRoll(cam, 0.0f);
+        GameCamera_StartRollStep(cam, 0, 0.0f);
         BattleUnit **us = b->units;
-        int r = BattleCamera_GetMoveRow(us[0], us[1]); BattleCameraMove sh = b->Tab()->moves[r][o->f444];
+        int r = BattleCamera_GetMoveRow(us[0], us[1]); BattleCameraMove sh = b->Tab()->moves[r][cam->f444];
         BattleCameraKey k0 = sh.from, k1 = sh.to;
         if (!At(us, k0.unit)) return;
         V ea, eb, ta, tb, dir; int un; BattleCameraKey e; int *pun = &un;
@@ -55,21 +55,21 @@ extern "C" void GameCamera_UpdateKeyMove(CamN *o)
             V *pa, *pe;
             if (i == 0) { pa = &ea; pe = &eb; } else { pa = &ta; pe = &tb; }
             BattleUnit_GetForward(u, &dir);
-            o->f400 = dir;
-            GameCamera_GetUnitPoint(o, e.unit, e.part, pe, 0.0f, 0.0f, 0.0f);
+            cam->f400 = dir;
+            GameCamera_GetUnitPoint(cam, e.unit, e.part, pe, 0.0f, 0.0f, 0.0f);
             ClampLo(pe);
-            GameCamera_PlaceAround(o, pa, pe, &o->f400, e.dist, e.pitch, e.yaw, e.roll);
-            if (e.offsetX != 0.0f || e.offsetY != 0.0f || e.offsetZ != 0.0f) GameCamera_GetUnitPoint(o, e.unit, e.part, pe, e.offsetX, e.offsetY, e.offsetZ);
+            GameCamera_PlaceAround(cam, pa, pe, &cam->f400, e.dist, e.pitch, e.yaw, e.roll);
+            if (e.offsetX != 0.0f || e.offsetY != 0.0f || e.offsetZ != 0.0f) GameCamera_GetUnitPoint(cam, e.unit, e.part, pe, e.offsetX, e.offsetY, e.offsetZ);
         }
         eye = ea; at = eb;
         if (sh.frames > 0) {
             int m = sh.mode == 0 ? 0 : sh.mode == 1 ? 1 : 2;
-            GameCamera_SetMode(o, 4, 0);
-            o->S4(m); o->S3(sh.frames); o->Pa(eye); o->Pb(at); o->Pc(ta); o->Pd(tb);
-            GameCamera_ClearMove(o);
+            GameCamera_SetMode(cam, 4, 0);
+            cam->S4(m); cam->S3(sh.frames); cam->Pa(eye); cam->Pb(at); cam->Pc(ta); cam->Pd(tb);
+            GameCamera_ClearMove(cam);
         }
-        GameCamera_SetRoll(o, k0.cameraRoll);
+        GameCamera_SetRoll(cam, k0.cameraRoll);
     }
-    o->f340 = eye; o->f330 = at;
-    o->f410++;
+    cam->f340 = eye; cam->f330 = at;
+    cam->f410++;
 }

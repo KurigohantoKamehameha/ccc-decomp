@@ -19,23 +19,22 @@ void Task_SetPriority(int param_1,int param_2);
 undefined4 * GalleryState_Ctor(undefined4 *param_1);
 void Gallery_SetState(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
-int Gallery_Ctor(GalleryScreen *param_1)
-
+int Gallery_Ctor(GalleryScreen *screen)
 {
-  List_Init(param_1,0);
-  param_1->vtable = &Gallery_vtable;
-  Layout_Init((Layout *)((char *)&param_1->layout));
-  Surface_Ctor((char *)&param_1->image);
-  GalleryState_Ctor((char *)&param_1->state);
-  Layout_Ctor((Layout *)((char *)&param_1->indicator));
-  param_1->f1A0 = 0;
-  GalleryTexList_Ctor((char *)param_1->textures);
-  FileBuf_Ctor((char *)&param_1->text);
-  param_1->voiceId = 0xffffffff;
-  param_1->delay = 0;
-  List_PushBack(g_TaskList,param_1);
-  Task_SetPriority(param_1,7);
-  Gallery_SetState( (char *)&param_1->state,&Gallery_LoadPack_method,0);
+  List_Init(screen,0);
+  screen->vtable = &Gallery_vtable;
+  Layout_Init((Layout *)((char *)&screen->layout));
+  Surface_Ctor((char *)&screen->image);
+  GalleryState_Ctor((char *)&screen->state);
+  Layout_Ctor((Layout *)((char *)&screen->indicator));
+  screen->f1A0 = 0;
+  GalleryTexList_Ctor((char *)screen->textures);
+  FileBuf_Ctor((char *)&screen->text);
+  screen->voiceId = 0xffffffff;
+  screen->delay = 0;
+  List_PushBack(g_TaskList,screen);
+  Task_SetPriority(screen,7);
+  Gallery_SetState( (char *)&screen->state,&Gallery_LoadPack_method,0);
   LoadScreen_SetMode(1);
-  return param_1;
+  return screen;
 }

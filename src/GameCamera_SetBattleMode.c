@@ -1,11 +1,11 @@
 #include "game/game_camera.h"
 
-void GameCamera_SetBattleMode(GameCamera *o, int mode)
+void GameCamera_SetBattleMode(GameCamera *camera, int mode)
 {
-    if (o->battleMode != mode) {
-        o->prevBattleMode = o->battleMode;
-        o->battleMode = mode;
-        switch (o->battleMode) {
+    if (camera->battleMode != mode) {
+        camera->prevBattleMode = camera->battleMode;
+        camera->battleMode = mode;
+        switch (camera->battleMode) {
         case 0: break;
         case 1: break;
         case 2: break;

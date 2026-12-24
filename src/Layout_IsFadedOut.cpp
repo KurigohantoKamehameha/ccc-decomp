@@ -2,7 +2,7 @@
 
 extern "C" unsigned int g_LayoutFadedOut;
 
-extern "C" int Layout_IsFadedOut(Layout *l)
+extern "C" int Layout_IsFadedOut(Layout *layout)
 {
-    return Layout_HasFlags(l, g_LayoutFadedOut);
+    return Layout_HasFlags(layout, g_LayoutFadedOut);
 }

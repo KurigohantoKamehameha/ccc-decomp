@@ -43,70 +43,70 @@ void BattleUnit_StartHitEffect(Unit *, A);
 }
 inline bool HasAt(Group *g, int i, int j) { int word, bit; Flag_Split(j, &word, &bit); return (g[i].flags[word] & (1 << bit)) != 0; }
 inline bool AnyAt(Group *g, int j) { int n = 0; for (int i = 0; i < 7; i++) if (HasAt(g, i, j)) n++; return n > 0; }
-extern "C" int BattleUnit_ApplyHit(Unit *u, Res h, bool cmp)
+extern "C" int BattleUnit_ApplyHit(Unit *unit, Res src, bool cmp)
 {
-    int res = h.f4;
+    int res = src.f4;
     if (cmp) {
-        int d = Chara_GetAgility(h.src->f0); d -= Chara_GetAgility(u->f0);
-        if (d >= 0) h.dmg = (int)((float)h.dmg * 9.0f * 0.125f);
-        h.dmg = (int)((float)h.dmg * 0.5f);
+        int d = Chara_GetAgility(src.src->f0); d -= Chara_GetAgility(unit->f0);
+        if (d >= 0) src.dmg = (int)((float)src.dmg * 9.0f * 0.125f);
+        src.dmg = (int)((float)src.dmg * 0.5f);
     }
     Args a;
-    a.src = h.src; a.dst = u; a.slot = h.slot;
+    a.src = src.src; a.dst = unit; a.slot = src.slot;
     HitEffects_Collect(&a);
-    if (a.c2.count > 0) { int pow = a.c2.vals[0] + a.c2.vals[1]; int kind = 9, cmd = 0, who = 1, ex = 0; BattleUnit_TryAddEffect(u, kind, pow, cmd, who, a.c2.turns[0] + a.c2.turns[1], ex, h.src->side, true); }
-    if (a.c3.count > 0) { int pow = a.c3.vals[0] + a.c3.vals[1]; int kind = 8, cmd = 0, who = 0, ex = 0; BattleUnit_TryAddEffect(u, kind, pow, cmd, who, a.c3.turns[0] + a.c3.turns[1], ex, h.src->side, true); }
-    if (a.c4.count > 0) { if (h.src) { h.src->Add(a.c4.turns[0] + a.c4.turns[1]); } }
-    if (a.c5.count > 0) { int pow = a.c5.vals[0] + a.c5.vals[1]; int kind = 0x16, cmd = 0, who = 1, n = 2; BattleUnit_TryAddEffect(u, kind, pow, cmd, who, n, a.c5.turns[0] + a.c5.turns[1], h.src->side, true); }
+    if (a.c2.count > 0) { int pow = a.c2.vals[0] + a.c2.vals[1]; int kind = 9, cmd = 0, who = 1, ex = 0; BattleUnit_TryAddEffect(unit, kind, pow, cmd, who, a.c2.turns[0] + a.c2.turns[1], ex, src.src->side, true); }
+    if (a.c3.count > 0) { int pow = a.c3.vals[0] + a.c3.vals[1]; int kind = 8, cmd = 0, who = 0, ex = 0; BattleUnit_TryAddEffect(unit, kind, pow, cmd, who, a.c3.turns[0] + a.c3.turns[1], ex, src.src->side, true); }
+    if (a.c4.count > 0) { if (src.src) { src.src->Add(a.c4.turns[0] + a.c4.turns[1]); } }
+    if (a.c5.count > 0) { int pow = a.c5.vals[0] + a.c5.vals[1]; int kind = 0x16, cmd = 0, who = 1, n = 2; BattleUnit_TryAddEffect(unit, kind, pow, cmd, who, n, a.c5.turns[0] + a.c5.turns[1], src.src->side, true); }
     if (a.c0.count > 0) {
-        int n = (int)((float)(h.dmg * (a.c0.turns[0] + a.c0.turns[1])) / 100.0f);
-        Chara_AddHp(h.src->f0, n);
+        int n = (int)((float)(src.dmg * (a.c0.turns[0] + a.c0.turns[1])) / 100.0f);
+        Chara_AddHp(src.src->f0, n);
         Battle *b = Battle_Get();
-        if (b) BattleHud_ShowRecovery(b->hud, h.src->side, n, -1, 12, 0, 0, 0);
+        if (b) BattleHud_ShowRecovery(b->hud, src.src->side, n, -1, 12, 0, 0, 0);
     }
     int mp = 0;
     if (a.c1.count > 0) {
-        int n = (int)((float)(h.dmg * (a.c1.turns[0] + a.c1.turns[1])) / 100.0f);
-        Chara_AddMp(h.src->f0, n);
+        int n = (int)((float)(src.dmg * (a.c1.turns[0] + a.c1.turns[1])) / 100.0f);
+        Chara_AddMp(src.src->f0, n);
         mp = n;
         Battle *b = Battle_Get();
-        if (b) BattleHud_ShowRecovery(b->hud, h.src->side, -1, n, 12, 0, 0, 0);
+        if (b) BattleHud_ShowRecovery(b->hud, src.src->side, -1, n, 12, 0, 0, 0);
     }
-    if (a.c6.count > 0) { int pow = a.c6.vals[0] + a.c6.vals[1]; int kind = 0x11, cmd = 0, who = 0, n = 2; BattleUnit_TryAddEffect(u, kind, pow, cmd, who, n, a.c6.turns[0] + a.c6.turns[1], h.src->side, true); }
+    if (a.c6.count > 0) { int pow = a.c6.vals[0] + a.c6.vals[1]; int kind = 0x11, cmd = 0, who = 0, n = 2; BattleUnit_TryAddEffect(unit, kind, pow, cmd, who, n, a.c6.turns[0] + a.c6.turns[1], src.src->side, true); }
     Battle *b = Battle_Get();
     if (b) {
         int id = -1;
-        if (h.src) id = h.src->f1124;
+        if (src.src) id = src.src->f1124;
         int e1 = AtkData_Get02(id), e2 = AtkData_Get04(id), e3 = AtkData_Get06(id), e4 = AtkData_Get08(id), e5 = AtkData_Get0A(id), e6 = AtkData_Get0C(id);
-        int k = BattleCmd_GetHitKind(b->cmds.Get(u->side, b->f324));
+        int k = BattleCmd_GetHitKind(b->cmds.Get(unit->side, b->f324));
         bool ok = false;
         if (e3 == 1 && k == 2) ok = true;
         else if (e3 == 2 && k == 1) ok = true;
         else if (e3 == 3 && k == 3) ok = true;
         else if (e3 == 0) ok = true;
-        if (ok && h.src) BattleUnit_TryAddEffect(u, e1, e2, e3, e4, e5, e6, h.src->side, true);
+        if (ok && src.src) BattleUnit_TryAddEffect(unit, e1, e2, e3, e4, e5, e6, src.src->side, true);
     }
-    if (AnyAt(u->groups, 0x18)) { h.dmg = mp = 0; if (h.src) h.src->f1254 |= 0x10000; }
-    int dm = h.dmg;
-    if (h.src) { h.src->f1250 += dm; h.src->f13C += dm; }
-    BattleUnit_ApplyHpMpLoss(u, dm, mp);
-    if (Chara_GetHp(u->f0) <= 0) u->f113C.v = 0;
-    else if (h.src) {
-h.src->SetF(1); if (h.src->Has(2)) { h.src->ClF(2); } if (h.src->Has(64)) { h.src->ClF(64); h.src->SetF(2); } if (b && Battle_GetChain(b) > 0) h.src->SetF(4);
+    if (AnyAt(unit->groups, 0x18)) { src.dmg = mp = 0; if (src.src) src.src->f1254 |= 0x10000; }
+    int dm = src.dmg;
+    if (src.src) { src.src->f1250 += dm; src.src->f13C += dm; }
+    BattleUnit_ApplyHpMpLoss(unit, dm, mp);
+    if (Chara_GetHp(unit->f0) <= 0) unit->f113C.v = 0;
+    else if (src.src) {
+src.src->SetF(1); if (src.src->Has(2)) { src.src->ClF(2); } if (src.src->Has(64)) { src.src->ClF(64); src.src->SetF(2); } if (b && Battle_GetChain(b) > 0) src.src->SetF(4);
     }
-    bool any = AnyAt(u->groups, 0x16);
+    bool any = AnyAt(unit->groups, 0x16);
     if (res != -1) {
-        if (any) { res = 8; h.f4 = res; BattleUnit_PlayHitEffect(u); if (h.src) h.src->f1254 |= 1; }
-        else u->f113C.Set(1);
+        if (any) { res = 8; src.f4 = res; BattleUnit_PlayHitEffect(unit); if (src.src) src.src->f1254 |= 1; }
+        else unit->f113C.Set(1);
     }
     A m;
-    m.f8.u = h.a; m.fC = h.b; m.f10 = h.c;
-    BattleUnit_StartHitEffect(u, m);
-    if (res != -1 && u->f113C.Has(2)) {
-        m.f8.u = h.a; m.fC = 7; m.f10 = 0x100700A;
-        BattleUnit_StartHitEffect(u, m);
-        u->f113C.Clear(2);
-        if (h.src) h.src->f1254 |= 2;
+    m.f8.u = src.a; m.fC = src.b; m.f10 = src.c;
+    BattleUnit_StartHitEffect(unit, m);
+    if (res != -1 && unit->f113C.Has(2)) {
+        m.f8.u = src.a; m.fC = 7; m.f10 = 0x100700A;
+        BattleUnit_StartHitEffect(unit, m);
+        unit->f113C.Clear(2);
+        if (src.src) src.src->f1254 |= 2;
     }
     return res;
 }

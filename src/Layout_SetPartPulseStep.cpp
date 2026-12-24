@@ -2,9 +2,9 @@
 
 extern "C" int abs(int);
 
-extern "C" void Layout_SetPartPulseStep(Layout *l, int part, int step)
+extern "C" void Layout_SetPartPulseStep(Layout *layout, int part, int step)
 {
-    LayoutPart *p = Layout_GetPartInfo(l, part);
+    LayoutPart *p = Layout_GetPartInfo(layout, part);
     if (p) {
         unsigned int n = abs(step);
         n &= 0xFF;

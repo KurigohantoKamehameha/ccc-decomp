@@ -23,23 +23,23 @@ extern "C" {
 extern int g_StickSteerFlags; extern float g_StickSteerYaw;
 float Camera_GetYaw(void *); float Actor_GetStickTurn(Actor *, int *); float func_08988F74(float); float func_08988E4C(float); void Actor_SetRotationVec(Actor *, V *);
 }
-extern "C" void Actor_UpdateSteering(Actor *a)
+extern "C" void Actor_UpdateSteering(Actor *actor)
 {
     int moved = 0;
-    int flags = a->stateFlags;
+    int flags = actor->stateFlags;
     GameCamera *cam = g_Camera;
     char *view = ((char *)&cam->camera);
-    if (a->stateFlags & 0x2000)
+    if (actor->stateFlags & 0x2000)
         return;
-    float dt = a->script.speed * 0.00390625f;
-    if (!a->kind) {
+    float dt = actor->script.speed * 0.00390625f;
+    if (!actor->kind) {
         int use = 1;
         if (cam->f3D8 < 2) {
             g_StickSteerFlags = 0;
             if (cam->prevMode != 1 && cam->prevMode != 6)
                 g_StickSteerFlags |= 2;
             else {
-                if ((a->stickX != 0.0f || a->stickY != 0.0f || (a->buttons[0] & 2) || (a->buttons[0] & 1) || (a->buttons[0] & 4) || (a->buttons[0] & 8))) {
+                if ((actor->stickX != 0.0f || actor->stickY != 0.0f || (actor->buttons[0] & 2) || (actor->buttons[0] & 1) || (actor->buttons[0] & 4) || (actor->buttons[0] & 8))) {
                     int swap = 0;
                     if (cam->mode == 1 && cam->prevMode == 6)
                         swap = 1;
@@ -56,7 +56,7 @@ extern "C" void Actor_UpdateSteering(Actor *a)
         } else if (g_StickSteerFlags & 1) {
             if ((*(int *)&cam->flags) & 0x200)
                 g_StickSteerFlags |= 2;
-            else if ((a->stickX != 0.0f || a->stickY != 0.0f || (a->buttons[0] & 2) || (a->buttons[0] & 1) || (a->buttons[0] & 4) || (a->buttons[0] & 8)))
+            else if ((actor->stickX != 0.0f || actor->stickY != 0.0f || (actor->buttons[0] & 2) || (actor->buttons[0] & 1) || (actor->buttons[0] & 4) || (actor->buttons[0] & 8)))
                 use = 0;
             else {
                 g_StickSteerFlags |= 2;
@@ -66,35 +66,35 @@ extern "C" void Actor_UpdateSteering(Actor *a)
         if (use)
             g_StickSteerYaw = Camera_GetYaw(view);
     }
-    if (a->speed != 0.0f) {
-        float turn = Actor_GetStickTurn(a, &moved);
+    if (actor->speed != 0.0f) {
+        float turn = Actor_GetStickTurn(actor, &moved);
         if (moved) {
-            float base = sceVfpuScalarAtan2(a->forward.x, a->forward.z);
-            if (turn * 57.29578f > a->maxTurn)
-                turn = a->maxTurn * 0.017453292f;
-            else if (turn * 57.29578f < -a->maxTurn)
-                turn = a->maxTurn * -0.017453292f;
+            float base = sceVfpuScalarAtan2(actor->forward.x, actor->forward.z);
+            if (turn * 57.29578f > actor->maxTurn)
+                turn = actor->maxTurn * 0.017453292f;
+            else if (turn * 57.29578f < -actor->maxTurn)
+                turn = actor->maxTurn * -0.017453292f;
             float ang = Wrap(turn);
             ang += base;
             ang = Wrap(ang);
             Vec4A pos;
             V rot;
             Mat m;
-            float x = a->pos.x + a->speed * a->speedScale * func_08988F74(ang) * dt;
-            float z = a->pos.z + a->speed * a->speedScale * func_08988E4C(ang) * dt;
+            float x = actor->pos.x + actor->speed * actor->speedScale * func_08988F74(ang) * dt;
+            float z = actor->pos.z + actor->speed * actor->speedScale * func_08988E4C(ang) * dt;
             pos.x = x;
             pos.z = z;
-            pos.y = a->pos.y;
+            pos.y = actor->pos.y;
             pos.w = 1.0f;
             Vfpu_Mat4Identity(&m);
             sceVfpuMatrix4RotY(&m, &m, ang);
             func_08998CAC(&m, &m, &pos);
-            memcpy(((Mat *)&a->right), &m, 0x40);
+            memcpy(((Mat *)&actor->right), &m, 0x40);
             rot.x = 0.0f;
             rot.y = ang;
             rot.z = 0.0f;
-            Actor_SetRotationVec(a, &rot);
+            Actor_SetRotationVec(actor, &rot);
         }
     }
-    a->speed += a->acceleration * dt;
+    actor->speed += actor->acceleration * dt;
 }

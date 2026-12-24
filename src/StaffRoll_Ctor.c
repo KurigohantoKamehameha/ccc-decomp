@@ -14,29 +14,28 @@ void Task_SetPriority(int param_1,int param_2);
 undefined4 * StaffRollState_Ctor(undefined4 *param_1);
 void StaffRoll_SetState(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
-int StaffRoll_Ctor(StaffRoll *param_1)
-
+int StaffRoll_Ctor(StaffRoll *roll)
 {
   int iVar1;
   uint uVar2;
 
-  List_Init(param_1,0);
-  param_1->vtable = &StaffRoll_vtable;
-  Layout_Init((Layout *)((char *)&param_1->layout));
-  Layout_Init((Layout *)((char *)&param_1->layoutB0));
-  StaffRollState_Ctor((char *)&param_1->state);
-  param_1->f128 = 0;
-  param_1->f12C = 0;
-  param_1->f14C = 0;
+  List_Init(roll,0);
+  roll->vtable = &StaffRoll_vtable;
+  Layout_Init((Layout *)((char *)&roll->layout));
+  Layout_Init((Layout *)((char *)&roll->layoutB0));
+  StaffRollState_Ctor((char *)&roll->state);
+  roll->f128 = 0;
+  roll->f12C = 0;
+  roll->f14C = 0;
   uVar2 = 0;
-  iVar1 = param_1;
+  iVar1 = roll;
   do {
     *(undefined4 *)(iVar1 + 0x130) = 0;
     uVar2 = uVar2 + 1;
     iVar1 = iVar1 + 4;
   } while (uVar2 < 7);
-  List_PushBack(g_TaskList,param_1);
-  Task_SetPriority(param_1,2);
-  StaffRoll_SetState( (char *)&param_1->state,&StaffRoll_LoadPack_method,0);
-  return param_1;
+  List_PushBack(g_TaskList,roll);
+  Task_SetPriority(roll,2);
+  StaffRoll_SetState( (char *)&roll->state,&StaffRoll_LoadPack_method,0);
+  return roll;
 }

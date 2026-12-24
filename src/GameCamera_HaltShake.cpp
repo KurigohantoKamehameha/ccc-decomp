@@ -1,14 +1,14 @@
 #include "game/game_camera.h"
 
-extern "C" void GameCamera_HaltShake(GameCamera *s)
+extern "C" void GameCamera_HaltShake(GameCamera *camera)
 {
-    if (s->shakeFrame != -1 && s->shakeMode != 4) {
-        s->eye = s->shakeEye;
-        s->target = s->shakeTarget;
+    if (camera->shakeFrame != -1 && camera->shakeMode != 4) {
+        camera->eye = camera->shakeEye;
+        camera->target = camera->shakeTarget;
     }
-    unsigned int flags = s->flags;
-    s->shakeFrame = -1;
-    s->shakeFrames = -1;
-    ((volatile GameCamera *)s)->shakeForever = 0;
-    s->flags = flags | 0x20;
+    unsigned int flags = camera->flags;
+    camera->shakeFrame = -1;
+    camera->shakeFrames = -1;
+    ((volatile GameCamera *)camera)->shakeForever = 0;
+    camera->flags = flags | 0x20;
 }

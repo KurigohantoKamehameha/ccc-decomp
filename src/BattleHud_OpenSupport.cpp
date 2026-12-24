@@ -16,40 +16,40 @@ int BattleHud_CountSupport(void *);
 void ScrollBar_SetupEx(BarData *, float, float, int, int, float, int, int);
 void ScrollBarState_Assign(BarData *, const BarData *);
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
-void BattleHud_OpenSupport(BattleHud *s, bool on)
+void BattleHud_OpenSupport(BattleHud *hud, bool on)
 {
     if (on) {
-        Layout_PlayMotion(&s->supportLayout, 6, 1, 0);
-        s->f7EC |= 1;
+        Layout_PlayMotion(&hud->supportLayout, 6, 1, 0);
+        hud->f7EC |= 1;
         Play(0x1E, 1);
         int n = BattleHud_CountSupport(0);
-        ScrollBar_SetupEx((BarData *)s->scrollBar, 126.0f, n * 21, 0xFF92C928, 0xFF293E00, n, 0, 14);
+        ScrollBar_SetupEx((BarData *)hud->scrollBar, 126.0f, n * 21, 0xFF92C928, 0xFF293E00, n, 0, 14);
         BarData t, r;
-        ScrollBarState_Assign(&r, (BarData *)s->scrollBar);
+        ScrollBarState_Assign(&r, (BarData *)hud->scrollBar);
         t = r;
-        *(BarData *)s->scrollStates = t;
+        *(BarData *)hud->scrollStates = t;
         ScrollBarState_Dtor(&t, 2);
-        s->supportKind = 0;
+        hud->supportKind = 0;
     } else {
-        s->f7EC &= ~1;
+        hud->f7EC &= ~1;
         g_BattleHelpVisible = 0;
         if (g_SupportOpenHeld) {
             Battle *b = Battle_Get();
             if (b) {
                 int i = b->actionIdx - 1;
-                s->supportMarks[i].on = 1;
-                s->supportMarks[i].time = 0;
+                hud->supportMarks[i].on = 1;
+                hud->supportMarks[i].time = 0;
             }
         }
         g_SupportOpenHeld = 0;
-        s->supportKind = 0;
+        hud->supportKind = 0;
     }
     for (int i = 0; i < 3; i++) {
-        s->supportRow[i] = 0;
-        s->supportCursor[i] = 0;
+        hud->supportRow[i] = 0;
+        hud->supportCursor[i] = 0;
     }
-    s->f810 = 0;
-    s->blinkOn[0] = 0;
-    s->blinkTimer[0] = 0;
+    hud->f810 = 0;
+    hud->blinkOn[0] = 0;
+    hud->blinkTimer[0] = 0;
 }
 }

@@ -1,6 +1,6 @@
 #include "game/layout_funcs.h"
 
-void Layout_ApplySwapY(Layout *l, LayoutBind *bind)
+void Layout_ApplySwapY(Layout *layout, LayoutBind *bind)
 {
     short a = bind->first;
     short b = bind->second;
@@ -9,13 +9,13 @@ void Layout_ApplySwapY(Layout *l, LayoutBind *bind)
     Vec2W u, v;
     u.x = 0.0f;
     u.y = 0.0f;
-    Layout_GetPartPos(l, a, (Vec2 *)&u);
+    Layout_GetPartPos(layout, a, (Vec2 *)&u);
     v.x = 0.0f;
     v.y = 0.0f;
-    Layout_GetPartPos(l, b, (Vec2 *)&v);
+    Layout_GetPartPos(layout, b, (Vec2 *)&v);
     float t = u.y;
     u.y = v.y;
     v.y = t;
-    Layout_SetPartPos(l, a, (Vec2 *)&u);
-    Layout_SetPartPos(l, b, (Vec2 *)&v);
+    Layout_SetPartPos(layout, a, (Vec2 *)&u);
+    Layout_SetPartPos(layout, b, (Vec2 *)&v);
 }

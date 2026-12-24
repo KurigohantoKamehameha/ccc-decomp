@@ -9,14 +9,15 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void FileBuf_Release(void *arg0) {
+void FileBuf_Release(void *buf)
+{
     s32 temp_a1;
 
-    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
-        temp_a1 = M2C_FIELD(arg0, s32 *, 8);
+    if (M2C_FIELD(buf, s32 *, 0) != 0) {
+        temp_a1 = M2C_FIELD(buf, s32 *, 8);
         if (temp_a1 & 1) {
-            M2C_FIELD(arg0, s32 *, 8) = (s32) (temp_a1 & ~1);
-            FileRef_Free(arg0);
+            M2C_FIELD(buf, s32 *, 8) = (s32) (temp_a1 & ~1);
+            FileRef_Free(buf);
         }
     }
 }

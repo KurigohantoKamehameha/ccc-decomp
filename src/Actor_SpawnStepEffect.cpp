@@ -10,7 +10,7 @@ void Effect_Delete(ActorEffect *);
 inline bool Live(ActorEffect *t) { return t->f0 && t->f4 && t->f8; }
 inline bool Live7(ActorEffect *u) { if (!u) return false; return u->f0 && u->f4 && u->f8; }
 inline float Time5(ActorEffect *t) { float f = 0.0f; ActorEffect *u = t; bool r = u->f0 && u->f4 && u->f8; if (r) f = Effect_GetMaxLife(t); return f; }
-void Actor_SpawnStepEffect(Actor *s, void *mat)
+void Actor_SpawnStepEffect(Actor *actor, void *mat)
 {
     int id = Footstep_GetEffectId();
     int area = -1;
@@ -23,10 +23,10 @@ void Actor_SpawnStepEffect(Actor *s, void *mat)
         bool done = false;
         int pick = -1;
         for (int i = 0; i < n; i++) {
-            ActorEffect *t = s->effects[i];
+            ActorEffect *t = actor->effects[i];
             if (!t) {
                 done = true;
-                t = s->effects[i] = EffectSystem_Create(id, 1);
+                t = actor->effects[i] = EffectSystem_Create(id, 1);
                 if (t)
                     Effect_SetMatrix(t, mat);
                 break;
@@ -38,9 +38,9 @@ void Actor_SpawnStepEffect(Actor *s, void *mat)
             }
         }
         if (!done) {
-            if (Live7(s->effects[pick]))
-                Effect_Delete(s->effects[pick]);
-            ActorEffect *t = s->effects[pick] = EffectSystem_Create(id, 1);
+            if (Live7(actor->effects[pick]))
+                Effect_Delete(actor->effects[pick]);
+            ActorEffect *t = actor->effects[pick] = EffectSystem_Create(id, 1);
             if (t)
                 Effect_SetMatrix(t, mat);
         }

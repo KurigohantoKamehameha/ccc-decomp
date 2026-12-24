@@ -5,15 +5,14 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 undefined4 InfoMatrixEx_HasAvailableGroup(undefined4 *param_1,int param_2,int param_3);
 
-undefined4 InfoMatrix_HasAnyGroup(undefined4 param_1,undefined4 param_2)
-
+undefined4 InfoMatrix_HasAnyGroup(undefined4 groups,undefined4 index)
 {
   int iVar1;
   int iVar2;
 
   iVar2 = 0;
   do {
-    iVar1 = InfoMatrixEx_HasAvailableGroup(param_1,iVar2,param_2);
+    iVar1 = InfoMatrixEx_HasAvailableGroup(groups,iVar2,index);
     iVar2 = iVar2 + 1;
     if (iVar1 != 0) {
       return 1;

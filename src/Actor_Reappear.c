@@ -7,7 +7,6 @@ void Actor_SpawnReappearEffect(int param_1);
 void Actor_StartFade(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
 
 void Actor_Reappear(int param_1)
-
 {
   *(undefined4 *)(param_1 + 0xdc) = 0x5a;
   Actor_StartFade(param_1,1,0xffffffff,4);

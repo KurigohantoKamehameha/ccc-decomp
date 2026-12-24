@@ -22,14 +22,14 @@ inline void StepFade(ActorFade &fade)
 
 extern "C" void Actor_UpdatePartFades(Actor *);
 
-extern "C" void Actor_UpdateFade(Actor *a)
+extern "C" void Actor_UpdateFade(Actor *actor)
 {
-    StepFade(a->fade);
-    if (a->fade.state == 1) {
-        a->resource.alpha = (int)(a->fade.cur.c.a / 255.0f * (1.0f - a->f70 / 5.0f) * 255.0f);
-        a->resource.flags |= 0x40;
-        if (a->fade.time >= a->fade.length)
-            a->fade.state = 0;
+    StepFade(actor->fade);
+    if (actor->fade.state == 1) {
+        actor->resource.alpha = (int)(actor->fade.cur.c.a / 255.0f * (1.0f - actor->f70 / 5.0f) * 255.0f);
+        actor->resource.flags |= 0x40;
+        if (actor->fade.time >= actor->fade.length)
+            actor->fade.state = 0;
     }
-    Actor_UpdatePartFades(a);
+    Actor_UpdatePartFades(actor);
 }

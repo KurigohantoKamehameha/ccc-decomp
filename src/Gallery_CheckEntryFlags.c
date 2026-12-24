@@ -6,7 +6,6 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 
 undefined4 Gallery_CheckEntryFlags(undefined4 param_1,int param_2)
-
 {
   int iVar1;
   int iVar2;

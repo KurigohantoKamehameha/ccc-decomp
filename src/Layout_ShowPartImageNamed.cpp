@@ -1,6 +1,6 @@
 #include "game/layout_funcs.h"
 
-extern "C" void Layout_ShowPartImageNamed(Layout *l, const char *name, unsigned char show)
+extern "C" void Layout_ShowPartImageNamed(Layout *layout, const char *name, unsigned char show)
 {
-    Layout_ShowPartImage(l, Layout_FindPart(l, name), show);
+    Layout_ShowPartImage(layout, Layout_FindPart(layout, name), show);
 }

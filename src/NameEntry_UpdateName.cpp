@@ -32,79 +32,79 @@ inline void Edit(S *s, bool &first)
         }
     }
 }
-extern "C" void NameEntry_UpdateName(S *s)
+extern "C" void NameEntry_UpdateName(S *entry)
 {
-    s->f341 = 1;
-    bool first = !s->f340;
-    switch (s->state) {
+    entry->f341 = 1;
+    bool first = !entry->f340;
+    switch (entry->state) {
     case 0:
-        if (NameEntry_IsPrevState(s->seq, NameEntry_UpdateNick_method) == 1 || NameEntry_IsPrevState(s->seq, NameEntry_UpdateMessage_method) == 1) {
-            NameEntry_SetPhase(s->seq, 2);
+        if (NameEntry_IsPrevState(entry->seq, NameEntry_UpdateNick_method) == 1 || NameEntry_IsPrevState(entry->seq, NameEntry_UpdateMessage_method) == 1) {
+            NameEntry_SetPhase(entry->seq, 2);
         } else {
-            Layout *l = &s->lay;
+            Layout *l = &entry->lay;
             Layout_PlayMotion(l, 11, 1, 0);
-            NameRequest *r = &s->req;
+            NameRequest *r = &entry->req;
             if (r->index == 0) Layout_SetPartNamed(l, s_enter_chara, 0x12D0001);
             else Layout_SetPartNamed(l, s_enter_chara, 0x12D0002);
             Layout_ShowPartNamed(l, s_select_base_add, 1);
-            NameEntry_SetPhase(s->seq, 1);
+            NameEntry_SetPhase(entry->seq, 1);
         }
         break;
     case 1:
-        if (Layout_IsMotionStop(&s->lay) == 1) NameEntry_SetPhase(s->seq, 2);
+        if (Layout_IsMotionStop(&entry->lay) == 1) NameEntry_SetPhase(entry->seq, 2);
         break;
     case 2:
-        if (NameEntry_UpdateCursor(s)) break;
-        if (s->f33C != 3) {
-            if (MenuInput_IsCirclePressed(-1) && s->f310) {
-                if (first) NameEntry_WriteFamilyNameChar(s, NameEntry_GetTableChar(s, s->f33C));
-                else NameEntry_WriteGivenNameChar(s, NameEntry_GetTableChar(s, s->f33C));
+        if (NameEntry_UpdateCursor(entry)) break;
+        if (entry->f33C != 3) {
+            if (MenuInput_IsCirclePressed(-1) && entry->f310) {
+                if (first) NameEntry_WriteFamilyNameChar(entry, NameEntry_GetTableChar(entry, entry->f33C));
+                else NameEntry_WriteGivenNameChar(entry, NameEntry_GetTableChar(entry, entry->f33C));
             } else {
-                Edit(s, first);
+                Edit(entry, first);
             }
         } else {
-            char *t = NameEntry_GetPressedKanji(s);
+            char *t = NameEntry_GetPressedKanji(entry);
             if (t) {
-                if (first) NameEntry_WriteFamilyNameChar(s, t);
-                else NameEntry_WriteGivenNameChar(s, t);
+                if (first) NameEntry_WriteFamilyNameChar(entry, t);
+                else NameEntry_WriteGivenNameChar(entry, t);
             } else {
-                Edit(s, first);
+                Edit(entry, first);
             }
         }
         break;
     case 5: {
-        NameRequest *r = &s->req;
+        NameRequest *r = &entry->req;
         if (r->index == 0) {
-            Layout_PlayMotion(&s->lay, 1, 1, 1);
-            s->f342 = 1;
+            Layout_PlayMotion(&entry->lay, 1, 1, 1);
+            entry->f342 = 1;
         } else {
-            Layout_PlayMotion(&s->lay, 4, 1, 1);
-            s->f342 = 1;
+            Layout_PlayMotion(&entry->lay, 4, 1, 1);
+            entry->f342 = 1;
         }
-        NameEntry_SetPhase(s->seq, 6);
+        NameEntry_SetPhase(entry->seq, 6);
         break;
     }
     case 6:
-        if (Layout_IsMotionStop(&s->lay) == 1) {
-            NameEntry_SetState(s->seq, NameEntry_UpdateGender_method, 0);
-            s->f341 = 0;
-            s->f342 = 0;
+        if (Layout_IsMotionStop(&entry->lay) == 1) {
+            NameEntry_SetState(entry->seq, NameEntry_UpdateGender_method, 0);
+            entry->f341 = 0;
+            entry->f342 = 0;
         }
         break;
     case 4:
-        NameEntry_SetState(s->seq, NameEntry_UpdateNick_method, 0);
+        NameEntry_SetState(entry->seq, NameEntry_UpdateNick_method, 0);
         break;
     case 3:
-        NameEntry_SetState(s->seq, NameEntry_UpdateMessage_method, 0);
+        NameEntry_SetState(entry->seq, NameEntry_UpdateMessage_method, 0);
         break;
     }
     if (first) {
-        s->f2F0 = s->f328 * 18.0f;
-        s->f2F4 = 0.0f;
+        entry->f2F0 = entry->f328 * 18.0f;
+        entry->f2F4 = 0.0f;
     } else {
-        int n = s->f32C;
+        int n = entry->f32C;
         if (n >= 4) n = 3;
-        s->f2F0 = n * 18 + 80;
-        s->f2F4 = 0.0f;
+        entry->f2F0 = n * 18 + 80;
+        entry->f2F4 = 0.0f;
     }
 }

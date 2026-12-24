@@ -1,8 +1,8 @@
 #include "game/layout_funcs.h"
 
-extern "C" void Layout_SkipToEnd(Layout *l)
+extern "C" void Layout_SkipToEnd(Layout *layout)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return;
-    Mob_SetTime(l->mob, -1);
+    Mob_SetTime(layout->mob, -1);
 }

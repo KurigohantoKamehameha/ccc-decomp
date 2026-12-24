@@ -33,19 +33,19 @@ inline void Copy(Vec3A &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline Vec3A operator-(const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Vec3A o; Copy(o, r); return o; }
 inline void Sub(Vec3A &d, const Vec3A &a, const Vec3A &b) { Vec3A t, r; Vfpu_Vec3Sub(&r, &a, &b); Copy(t, r); d = t; }
 inline float Len(const Vec3A &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-extern "C" void Actor_UpdateTriggerZone(Actor *s, int force)
+extern "C" void Actor_UpdateTriggerZone(Actor *actor, int force)
 {
     Scr *scr = Field_GetScript();
     int ok = BgField_GetDesign();
     Shape *best = 0;
     float zqbd = 999999.9f;
-    if (s->stateFlags & 2)
+    if (actor->stateFlags & 2)
         return;
-    if (!(s->flags & 0x800000))
+    if (!(actor->flags & 0x800000))
     {
     }
     else
-        if (!(s->flags & 0x4000))
+        if (!(actor->flags & 0x4000))
             return;
     if (!ok)
         return;
@@ -57,17 +57,17 @@ extern "C" void Actor_UpdateTriggerZone(Actor *s, int force)
         return;
     if (!Field_IsActive())
         return;
-    ScriptContext_SetActor(s);
+    ScriptContext_SetActor(actor);
     Vec3A tmp, p;
-    p.x = s->pos.x;
-    p.y = s->pos.y;
-    p.z = s->pos.z;
-    if (s->f3E8 != -1 && !force)
+    p.x = actor->pos.x;
+    p.y = actor->pos.y;
+    p.z = actor->pos.z;
+    if (actor->f3E8 != -1 && !force)
     {
         int *r = func_0895BCA0();
-        Script_PrepareSubAt(scr, 1, r[s->f3E8]);
+        Script_PrepareSubAt(scr, 1, r[actor->f3E8]);
         Script_UpdateSub(scr, 1);
-        s->f3E8 = -1;
+        actor->f3E8 = -1;
         if (Event_IsActive())
         {
             FieldTrigger_SetCurrent(0, -1);
@@ -75,7 +75,7 @@ extern "C" void Actor_UpdateTriggerZone(Actor *s, int force)
             return;
         }
     }
-    if (s->kind == 0 && !force)
+    if (actor->kind == 0 && !force)
     {
         Shape *ar = FieldTrigger_GetCurrentAndScript(&tmp);
         if (ar)
@@ -102,9 +102,9 @@ extern "C" void Actor_UpdateTriggerZone(Actor *s, int force)
         short id = sh->Id();
         if (id == -1)
             continue;
-        if ((s->flags & 0x800000) && !(sh->f2C & 0x8000))
+        if ((actor->flags & 0x800000) && !(sh->f2C & 0x8000))
             continue;
-        if (!(s->flags & 0x800000) && (sh->f2C & 0x8000))
+        if (!(actor->flags & 0x800000) && (sh->f2C & 0x8000))
             continue;
         if (o->f8 && (o->f8->fade.from.v & 0x10000))
             continue;
@@ -193,7 +193,7 @@ extern "C" void Actor_UpdateTriggerZone(Actor *s, int force)
             }
         }
     }
-    if (s->kind)
+    if (actor->kind)
         return;
     Shape *ar = FieldTrigger_GetZone();
     if (!ar)

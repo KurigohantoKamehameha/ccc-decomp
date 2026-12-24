@@ -11,7 +11,6 @@ bool Layout_HasFlags(Layout *param_1,uint param_2);
 void Layout_Update(Layout *param_1);
 
 void DungeonNext_Update(int param_1)
-
 {
   int iVar1;
   int iVar2;

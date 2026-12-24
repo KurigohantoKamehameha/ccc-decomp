@@ -5,7 +5,6 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 
 undefined4 BattleCmd_GetHitKind(int param_1)
-
 {
   undefined4 uVar1;
 

@@ -14,47 +14,47 @@ void GameCamera_HaltShake(void *);
 void Battle_OpenEffects(Battle *);
 void Battle_ResetCmds(Battle *);
 void Battle_SetChain(Battle *, int);
-void Battle_Init(Battle *b, Arg *arg)
+void Battle_Init(Battle *battle, Arg *arg)
 {
     Field_SetEnabled(0, 1);
-    List_PushBack(g_TaskList, b);
-    Task_SetPriority(b, 2);
+    List_PushBack(g_TaskList, battle);
+    Task_SetPriority(battle, 2);
     GameCamera_SetFov(g_Camera, 0.785398185f);
     GameCamera_SetRoll(g_Camera, 0.0f);
     GameCamera_HaltShake(g_Camera);
-    Battle_OpenEffects(b);
-    g_Battle = b;
+    Battle_OpenEffects(battle);
+    g_Battle = battle;
     for (int i = 0; i < 4; i++) {
-        b->units[i] = 0;
-        b->f3FC[i] = 0;
+        battle->units[i] = 0;
+        battle->f3FC[i] = 0;
     }
-    b->battleId = -1;
-    b->flags = 0;
+    battle->battleId = -1;
+    battle->flags = 0;
     for (int i = 0; i < 4; i++) {
-        b->slotIds[i] = -1;
-        b->f68[i] = -1;
-        b->fCC[i] = 0;
-        b->f88[i] = -1;
-        b->f98[i] = 1;
-        b->fA8[i] = -1;
-        b->f78[i] = 0;
+        battle->slotIds[i] = -1;
+        battle->f68[i] = -1;
+        battle->fCC[i] = 0;
+        battle->f88[i] = -1;
+        battle->f98[i] = 1;
+        battle->fA8[i] = -1;
+        battle->f78[i] = 0;
     }
-    b->fB8 = 0x82;
-    b->turnLimit = 0;
-    *(Arg *)&b->battleId = *arg;
-    b->fC0 = 0;
-    b->fC4 = 0;
-    b->fC8 = 0;
-    Battle_ResetCmds(b);
-    Battle_SetChain(b, 0);
+    battle->fB8 = 0x82;
+    battle->turnLimit = 0;
+    *(Arg *)&battle->battleId = *arg;
+    battle->fC0 = 0;
+    battle->fC4 = 0;
+    battle->fC8 = 0;
+    Battle_ResetCmds(battle);
+    Battle_SetChain(battle, 0);
     for (int i = 0; i < 2; i++) {
-        b->revived[i] = 0;
-        b->reviveHpPercent[i] = 0;
+        battle->revived[i] = 0;
+        battle->reviveHpPercent[i] = 0;
         for (int j = 0; j < 6; j++) {
-            b->side[i].f18[j] = 0;
-            b->side[i].prevSkillUsed[j] = 0;
+            battle->side[i].f18[j] = 0;
+            battle->side[i].prevSkillUsed[j] = 0;
         }
     }
-    b->fC8 |= 1;
+    battle->fC8 |= 1;
 }
 }

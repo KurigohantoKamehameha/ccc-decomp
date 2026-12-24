@@ -10,23 +10,23 @@ extern void Field_RunScript(void *);
 extern void SaveMenu_SetParam(void *, Request *);
 extern void MenuIndicator_Release(void *);
 extern void SaveMenu_SetState(void *, const char *, void *);
-void SaveMenu_Unload(SaveMenu *s)
+void SaveMenu_Unload(SaveMenu *menu)
 {
     Request request;
     void *job;
-    if (s->mode == 4) {
+    if (menu->mode == 4) {
         Field_RunScript(0);
-        if (s->f2B9 == 1)
+        if (menu->f2B9 == 1)
             GameState_Set(0);
     }
-    request.a = s->params.cursor;
-    request.b = s->params.f4;
+    request.a = menu->params.cursor;
+    request.b = menu->params.f4;
     request.c = 0;
     request.d = 0;
-    job = ((char *)&s->state);
+    job = ((char *)&menu->state);
     SaveMenu_SetParam(job, &request);
-    MenuIndicator_Release(((char *)&s->indicator));
-    Layout_Release(&s->layout);
+    MenuIndicator_Release(((char *)&menu->indicator));
+    Layout_Release(&menu->layout);
     FileRef_Free(g_SaveMenuText);
     TexBank_Free(0x133);
     ResTable_Remove(0x405);

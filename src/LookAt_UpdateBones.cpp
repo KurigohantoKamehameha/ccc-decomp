@@ -13,30 +13,30 @@ extern void LookAt_SyncBody(ActorMotion *);
 extern void LookAt_ApplyBones(ActorMotion *, Model *);
 extern void func_088115E0(ActorMotion *, Model *);
 extern void func_088115E8(ActorMotion *, Model *);
-void LookAt_UpdateBones(ActorMotion *s, Model *m)
+void LookAt_UpdateBones(ActorMotion *motion, Model *model)
 {
-    LookAt_ApplyPendingSync(s);
-    if (m) {
+    LookAt_ApplyPendingSync(motion);
+    if (model) {
         void *a, *b, *c;
-        if (m->f80)
-            s->f27C = m->f80->f4;
-        a = Model_GetBoneMatrix(m, Model_FindBone(m, 4));
-        b = Model_GetBoneMatrix(m, Model_FindBone(m, 2));
-        c = Model_GetBoneMatrix(m, Model_FindBone(m, 3));
+        if (model->f80)
+            motion->f27C = model->f80->f4;
+        a = Model_GetBoneMatrix(model, Model_FindBone(model, 4));
+        b = Model_GetBoneMatrix(model, Model_FindBone(model, 2));
+        c = Model_GetBoneMatrix(model, Model_FindBone(model, 3));
         if (a && b && c) {
-            memcpy(((char *)&s->fD0), a, 0x40);
-            memcpy(((char *)&s->f110), b, 0x40);
-            memcpy(((char *)&s->f150), c, 0x40);
+            memcpy(((char *)&motion->fD0), a, 0x40);
+            memcpy(((char *)&motion->f110), b, 0x40);
+            memcpy(((char *)&motion->f150), c, 0x40);
         }
     }
     if (!(g_GameState.flags & 8)) {
-        if (!LookAt_IsActive(s))
-            LookAt_SyncBody(s);
+        if (!LookAt_IsActive(motion))
+            LookAt_SyncBody(motion);
         else
-            LookAt_ApplyBones(s, m);
+            LookAt_ApplyBones(motion, model);
     } else {
-        func_088115E0(s, m);
-        func_088115E8(s, m);
+        func_088115E0(motion, model);
+        func_088115E8(motion, model);
     }
 }
 }

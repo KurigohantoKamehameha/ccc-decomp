@@ -4,19 +4,19 @@
 typedef unsigned int undefined4;
 typedef unsigned int uint;
 undefined4 Script_AttachFile(int param_1, int *param_2);
-undefined4 CharaData_GetScript(CharacterData *param_1, uint *param_2, undefined4 param_3)
+undefined4 CharaData_GetScript(CharacterData *data, uint *param_2, undefined4 path)
 {
   unsigned char new_var;
-  if (param_1 == 0)
+  if (data == 0)
   {
-    Script_LoadFile(param_2, param_3);
+    Script_LoadFile(param_2, path);
     return 1;
   }
-  new_var = (!param_3) && (!param_3);
-  if (new_var && (!(param_3 & 0xFFFFu)))
+  new_var = (!path) && (!path);
+  if (new_var && (!(path & 0xFFFFu)))
   {
   }
-  Script_AttachFile(param_2, param_1->file);
+  Script_AttachFile(param_2, data->file);
   *param_2 = 2 | (*param_2);
   return 1;
 }

@@ -10,17 +10,16 @@ int LookAt_SyncBody();
 int LookAt_ApplyBody();
 int LookAt_ApplyHead();
 
-void LookAt_ApplyBones(ActorMotion *param_1,int param_2)
-
+void LookAt_ApplyBones(ActorMotion *motion,int on)
 {
-  LookAt_ReadHeadPose((int)param_1,param_2);
-  if ((((param_1->flags & 2) == 0) && ((param_1->flags & 8) == 0))
-     && (param_1->f23D == '\x01')) {
-    LookAt_ApplyBody(param_1);
+  LookAt_ReadHeadPose((int)motion,on);
+  if ((((motion->flags & 2) == 0) && ((motion->flags & 8) == 0))
+     && (motion->f23D == '\x01')) {
+    LookAt_ApplyBody(motion);
   }
   else {
-    LookAt_SyncBody((int)param_1);
+    LookAt_SyncBody((int)motion);
   }
-  LookAt_ApplyHead((int)param_1);
+  LookAt_ApplyHead((int)motion);
   return;
 }

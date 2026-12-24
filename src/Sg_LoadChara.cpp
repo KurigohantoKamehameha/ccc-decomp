@@ -24,17 +24,17 @@ inline void Clear(Files *d)
         d->f14 = 0;
     }
 }
-extern "C" bool Sg_LoadChara(Sg *s, int id)
+extern "C" bool Sg_LoadChara(Sg *sg, int id)
 {
-    const char *dat = SgChara_MakeDatPath(s, id);
-    const char *mob = SgChara_MakeMobPath(s, id);
-    const char *txb = SgChara_MakeTxbPath(s, id);
-    const char *bin = SgChara_MakeBinPath(s, id);
-    const char *t1 = SgChara_MakeText1Path(s, id);
-    const char *t2 = SgChara_MakeText2Path(s, id);
-    const char *t3 = SgChara_MakeText3Path(s, id);
-    const char *t4 = SgChara_MakeText4Path(s, id);
-    const char *ex = SgChara_MakeTextExPath(s, id);
+    const char *dat = SgChara_MakeDatPath(sg, id);
+    const char *mob = SgChara_MakeMobPath(sg, id);
+    const char *txb = SgChara_MakeTxbPath(sg, id);
+    const char *bin = SgChara_MakeBinPath(sg, id);
+    const char *t1 = SgChara_MakeText1Path(sg, id);
+    const char *t2 = SgChara_MakeText2Path(sg, id);
+    const char *t3 = SgChara_MakeText3Path(sg, id);
+    const char *t4 = SgChara_MakeText4Path(sg, id);
+    const char *ex = SgChara_MakeTextExPath(sg, id);
     if (!dat || !mob || !txb || !bin || !t1 || !t2 || !t3 || !t4)
         return 0;
     Files *d = &g_SgFiles;
@@ -52,27 +52,27 @@ extern "C" bool Sg_LoadChara(Sg *s, int id)
     }
     if (LayoutRes_Load(dat, 0x42C, 1) && ResTable_Add(mob, 0x42C) && TexBank_Load(txb, 0x265, 0) && d->f10 && d->f14 == 0x580 && d->text[0] && d->size[0] == 0x800 && d->text[1] && d->size[1] == 0x800 && d->text[2] && d->size[2] == 0x800 && d->text[3] && d->size[3] == 0x800 && LayoutRes_CenterScripts(0x42C)) {
         Vec2A pos;
-        SgParams m(s->params);
+        SgParams m(sg->params);
         m.f4 = 0;
-        Sg_SetParam(((char *)&s->state), &m);
-        Layout_Setup(((char *)&s->profileLayout), 0x42C, 0x42C, 0x265, 0, 1);
-        Layout_PlayMotion(((char *)&s->profileLayout), 0, 1, 0);
-        Layout *l = (Layout *)((char *)&s->profileBarLayout);
+        Sg_SetParam(((char *)&sg->state), &m);
+        Layout_Setup(((char *)&sg->profileLayout), 0x42C, 0x42C, 0x265, 0, 1);
+        Layout_PlayMotion(((char *)&sg->profileLayout), 0, 1, 0);
+        Layout *l = (Layout *)((char *)&sg->profileBarLayout);
         Layout_Setup(l, 0x42D, 0x42D, 0x265, 0, 1);
         pos.x = -30.0f;
         pos.y = -11.0f;
         Layout_SetAllPartOffsets(l, &pos);
         Layout_SetFlags(l, g_LayoutHidden);
         Layout_TryPlayMotion(l, 6, 1, 0);
-        SgLines_Clear(((char *)&s->lines));
-        memcpy(((char *)&s->lines), d->f10, d->f14);
-        memcpy(((char *)&s->texts), d->text[0], d->size[0]);
-        memcpy(((char *)&s->texts[1]), d->text[1], d->size[1]);
-        memcpy(((char *)&s->texts[2]), d->text[2], d->size[2]);
-        memcpy(((char *)&s->texts[3]), d->text[3], d->size[3]);
+        SgLines_Clear(((char *)&sg->lines));
+        memcpy(((char *)&sg->lines), d->f10, d->f14);
+        memcpy(((char *)&sg->texts), d->text[0], d->size[0]);
+        memcpy(((char *)&sg->texts[1]), d->text[1], d->size[1]);
+        memcpy(((char *)&sg->texts[2]), d->text[2], d->size[2]);
+        memcpy(((char *)&sg->texts[3]), d->text[3], d->size[3]);
         if (d->text[4] && d->size[4])
-            memcpy(((char *)&s->texts[4]), d->text[4], d->size[4]);
-        s->mode = 1;
+            memcpy(((char *)&sg->texts[4]), d->text[4], d->size[4]);
+        sg->mode = 1;
         Layout_ClearFlags(l, g_LayoutHidden);
         return 1;
     }

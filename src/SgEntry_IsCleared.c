@@ -7,7 +7,6 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 #define false 0
 
 bool SgEntry_IsCleared(undefined4 param_1)
-
 {
   int iVar1;
 

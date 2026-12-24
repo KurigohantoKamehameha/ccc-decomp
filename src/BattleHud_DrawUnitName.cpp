@@ -17,7 +17,7 @@ LocalColor Layout_GetPartColorNamed(Layout *, const char *);
 int Chara_GetKind(Actor *);
 int BattleHud_DrawImageRect(unsigned int, int, int, int, int, float, float, float, float, float, float);
 }
-extern "C" void BattleHud_DrawUnitName(BattleUnitView *a, int which, int pri)
+extern "C" void BattleHud_DrawUnitName(BattleUnitView *view, int which, int pri)
 {
     PartPos pos; LocalColor c;
     pos.x = 0.0f; pos.y = 0.0f; pos.z = 0.0f; c.v = 0;
@@ -36,7 +36,7 @@ extern "C" void BattleHud_DrawUnitName(BattleUnitView *a, int which, int pri)
             u = 0; v = 0x40;
         }
     }
-    Actor *act = a->actor; int id = a->kind;
+    Actor *act = view->actor; int id = view->kind;
     int tex;
 
     if (Chara_GetKind(act) == 2) {

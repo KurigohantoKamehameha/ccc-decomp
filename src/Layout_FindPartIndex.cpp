@@ -1,8 +1,8 @@
 #include "game/layout_funcs.h"
 
-extern "C" int Layout_FindPartIndex(Layout *l, const char *name)
+extern "C" int Layout_FindPartIndex(Layout *layout, const char *name)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return -1;
-    return Mob_FindPart(l->mob->layout, name);
+    return Mob_FindPart(layout->mob->layout, name);
 }

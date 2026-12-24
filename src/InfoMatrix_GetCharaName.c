@@ -3,7 +3,7 @@
 typedef unsigned int undefined4;
 typedef unsigned int uint;
 undefined4 InfoMatPop_GetFlagTables(undefined4 param_1, undefined4 *param_2, undefined4 *param_3);
-undefined4 InfoMatrix_GetCharaName(InfoMatrix *param_1, int param_2)
+undefined4 InfoMatrix_GetCharaName(InfoMatrix *matrix, int param_2)
 {
   int iVar1;
   int iVar2;
@@ -29,14 +29,14 @@ undefined4 InfoMatrix_GetCharaName(InfoMatrix *param_1, int param_2)
     iVar1 = Flag_Get(local_50[0]);
     if (!(iVar1 == 0))
     {
-      uVar3 = Chunk_Find( (char *)&param_1->text, (param_2 * 2) + 1);
+      uVar3 = Chunk_Find( (char *)&matrix->text, (param_2 * 2) + 1);
     }
     else
     {
       iVar1 = Flag_Get(iVar2);
       if (iVar1 != 0)
       {
-        uVar3 = Chunk_Find( (char *)&param_1->text, param_2 * 2);
+        uVar3 = Chunk_Find( (char *)&matrix->text, param_2 * 2);
       }
     }
   }

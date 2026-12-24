@@ -8,9 +8,9 @@ void GameCamera_ApplyViewport(void *, int);
 int BgField_GetShadowCollision(void);
 int BgField_GetShadowSeen(void);
 void Shadow_DrawOnGround(void *, int, int, void *, void *, float);
-void Actor_DrawShadow(Actor *s)
+void Actor_DrawShadow(Actor *actor)
 {
-    Actor *self = s;
+    Actor *self = actor;
     float v = ((self->resource.color & 0xFF) + (self->resource.color >> 8 & 0xFF) + (self->resource.color >> 16 & 0xFF)) / 450.0f;
     if (v > 1.0f)
         v = 1.0f;

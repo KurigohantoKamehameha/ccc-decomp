@@ -3,10 +3,10 @@
 extern void Layout_PlayMotion(Layout *, int, int, int);
 extern void Layout_ResetParts(Layout *);
 extern void Layout_ClearFade(Layout *);
-void MainMenu_PlayReturn(MainMenu *s)
+void MainMenu_PlayReturn(MainMenu *menu)
 {
     int motion = 2;
-    switch (s->f48C) {
+    switch (menu->f48C) {
     case 0:
         motion = 2;
         break;
@@ -23,8 +23,8 @@ void MainMenu_PlayReturn(MainMenu *s)
         motion = 6;
         break;
     }
-    Layout_PlayMotion(&s->mainLayout, motion, 1, 0);
-    Layout_ResetParts(&s->mainLayout);
-    Layout_ClearFade(&s->textLayout);
-    Layout_PlayMotion(&s->textLayout, 1, 1, 0);
+    Layout_PlayMotion(&menu->mainLayout, motion, 1, 0);
+    Layout_ResetParts(&menu->mainLayout);
+    Layout_ClearFade(&menu->textLayout);
+    Layout_PlayMotion(&menu->textLayout, 1, 1, 0);
 }

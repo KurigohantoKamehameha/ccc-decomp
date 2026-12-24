@@ -39,76 +39,76 @@ int Equip_GetSlot1(void);
 void ScrollBar_SetPos(void *, P2 *);
 void EquipMenu_Close(void);
 }
-extern "C" void EquipMenu_Update(S *s)
+extern "C" void EquipMenu_Update(S *menu)
 {
-    EquipMenu_CallState(s->f8EC, s);
-    Cur *cur = &s->cur;
+    EquipMenu_CallState(menu->f8EC, menu);
+    Cur *cur = &menu->cur;
     EquipEntry slots[5];
-    if (!EquipMenu_IsSecondListSelected(s)) {
+    if (!EquipMenu_IsSecondListSelected(menu)) {
         P2 p(0.0f, cur->f10 * 23.0f);
-        Layout_SetPartOffsetNamed(s->l50, g_EquipMenuShar32x3210Part, &p);
-        Layout_SetPartOffsetNamed(s->l50, g_EquipMenuCsl01Part, &p);
+        Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuShar32x3210Part, &p);
+        Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuCsl01Part, &p);
     } else {
         P2 p(0.0f, (float)cur->f4 * 21.0f);
-        Layout_SetPartOffsetNamed(s->l50, g_EquipMenuShar32x3203Part, &p);
-        Layout_SetPartOffsetNamed(s->l50, g_EquipMenuSharCsr00Part, &p);
+        Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuShar32x3203Part, &p);
+        Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuSharCsr00Part, &p);
     }
-    Layout_Update(s->l50);
-    MenuIndicator_Update(s->l880);
-    PopupDialog_Update(s->f9C0);
+    Layout_Update(menu->l50);
+    MenuIndicator_Update(menu->l880);
+    PopupDialog_Update(menu->f9C0);
     Equip_ListOwned(slots, 5, cur->f0);
     {
         P2 p(0.0f, 0.0f);
-        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_EquipMenuEquipIcon01Part), &p);
-        s->surf[5].pos = p;
-        s->surf[7].pos = p;
-        Color c = Layout_GetPartColorNamed(s->l50, g_EquipMenuEquipIcon01Part);
-        s->surf[5].SetAlpha(c);
-        s->surf[7].SetIf(Equip_GetSlot0(), c);
+        Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, g_EquipMenuEquipIcon01Part), &p);
+        menu->surf[5].pos = p;
+        menu->surf[7].pos = p;
+        Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuEquipIcon01Part);
+        menu->surf[5].SetAlpha(c);
+        menu->surf[7].SetIf(Equip_GetSlot0(), c);
     }
     {
         P2 p(0.0f, 0.0f);
-        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_EquipMenuEquipIcon02Part), &p);
-        s->surf[6].pos = p;
-        s->surf[8].pos = p;
-        Color c = Layout_GetPartColorNamed(s->l50, g_EquipMenuEquipIcon02Part);
-        s->surf[6].SetAlpha(c);
-        s->surf[8].SetIf(Equip_GetSlot1(), c);
+        Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, g_EquipMenuEquipIcon02Part), &p);
+        menu->surf[6].pos = p;
+        menu->surf[8].pos = p;
+        Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuEquipIcon02Part);
+        menu->surf[6].SetAlpha(c);
+        menu->surf[8].SetIf(Equip_GetSlot1(), c);
     }
     {
         P2 p(0.0f, 0.0f);
-        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_EquipMenuCodeIcon00Part), &p);
-        s->surf[9].pos = p;
-        Color c = Layout_GetPartColorNamed(s->l50, g_EquipMenuCodeIcon00Part);
-        s->surf[9].SetAlpha(c);
+        Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, g_EquipMenuCodeIcon00Part), &p);
+        menu->surf[9].pos = p;
+        Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuCodeIcon00Part);
+        menu->surf[9].SetAlpha(c);
         P2 q(p.x, p.y + 20.0f);
-        s->surf[10].pos = q;
+        menu->surf[10].pos = q;
         Color d = c;
-        s->surf[10].SetAlpha(d);
+        menu->surf[10].SetAlpha(d);
     }
     {
-        Color c = Layout_GetPartColorNamed(s->l50, g_EquipMenuEqpColonPart);
-        s->surf[23].SetB(c.v);
-        s->surf[24].D5(c.v >> 24);
+        Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuEqpColonPart);
+        menu->surf[23].SetB(c.v);
+        menu->surf[24].D5(c.v >> 24);
         P2 p(0.0f, 0.0f);
-        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_EquipMenuEqpColonPart), &p);
-        s->surf[23].pos = p;
+        Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, g_EquipMenuEqpColonPart), &p);
+        menu->surf[23].pos = p;
         p.y += 23.0f;
-        s->surf[24].pos = p;
+        menu->surf[24].pos = p;
     }
     {
-        Color c = Layout_GetPartColorNamed(s->l50, g_EquipMenuSharX00Part);
+        Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuSharX00Part);
         int i = 0;
         while (i <= 4) {
-            s->surf[i].SetAlpha(c);
+            menu->surf[i].SetAlpha(c);
             i++;
         }
     }
     {
         P2 p(0.0f, 0.0f);
-        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_EquipMenuScrollbarPart), &p);
-        ScrollBar_SetPos(s->f930, &p);
+        Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, g_EquipMenuScrollbarPart), &p);
+        ScrollBar_SetPos(menu->f930, &p);
     }
-    if (s->fB00 == 1)
+    if (menu->fB00 == 1)
         EquipMenu_Close();
 }

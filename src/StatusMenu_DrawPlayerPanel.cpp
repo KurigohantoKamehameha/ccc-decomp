@@ -24,12 +24,12 @@ struct Panel {
 extern "C" void Surface_Draw(Sprite *);
 extern "C" void Gauge_Draw(Gauge *);
 
-extern "C" void StatusMenu_DrawPlayerPanel(Panel *p)
+extern "C" void StatusMenu_DrawPlayerPanel(Panel *panel)
 {
-    for (int i = 0; i < 2; i++) p->top[i].draw();
-    Surface_Draw(&p->back);
-    for (int i = 0; i < 2; i++) p->mid[i].draw();
-    for (int i = 0; i < 2; i++) p->low[i].draw();
-    Gauge_Draw(&p->left);
-    Gauge_Draw(&p->right);
+    for (int i = 0; i < 2; i++) panel->top[i].draw();
+    Surface_Draw(&panel->back);
+    for (int i = 0; i < 2; i++) panel->mid[i].draw();
+    for (int i = 0; i < 2; i++) panel->low[i].draw();
+    Gauge_Draw(&panel->left);
+    Gauge_Draw(&panel->right);
 }

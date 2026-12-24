@@ -16,7 +16,8 @@ M2C_UNK Gallery_SetState(s32, M2C_UNK *, M2C_UNK);
 extern M2C_UNK Gallery_ReleasePack_method;
 extern M2C_UNK g_GalleryText;
 
-void Gallery_Unload(s32 arg0) {
+void Gallery_Unload(s32 arg0)
+{
     Layout_Release((void *)(arg0 + 0x50));
     FileRef_Free(&g_GalleryText);
     M2C_FIELD(&g_GalleryText, s32 *, 0) = 0;

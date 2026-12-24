@@ -3,13 +3,13 @@
 #include "game/actor.h"
 extern void *Actor_FindByKind(int);
 extern int Chara_GetMp(void *);
-int Actor_CheckMasterMpHalf(Actor *o)
+int Actor_CheckMasterMpHalf(Actor *actor)
 {
     void *a;
-    if (o->cooldown <= 0 && (a = Actor_FindByKind(0)) != 0) {
+    if (actor->cooldown <= 0 && (a = Actor_FindByKind(0)) != 0) {
         float x = (float)Chara_GetMp(a);
         if (x / (float)Chara_GetMaxMp(a) >= 0.5f) {
-            o->cooldown = 300;
+            actor->cooldown = 300;
             return 1;
         }
     }

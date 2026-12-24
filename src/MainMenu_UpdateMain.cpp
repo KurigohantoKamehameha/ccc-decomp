@@ -34,71 +34,71 @@ void MainMenuPacks_Release(void);
 void Equip_ReleasePack(void);
 void MainMenu_UpdateLayout(void *);
 }
-extern "C" void MainMenu_UpdateMain(S *s)
+extern "C" void MainMenu_UpdateMain(S *menu)
 {
-    switch (s->st.f10) {
+    switch (menu->st.f10) {
     case 0:
         int one = 1;
-        if (s->f49C == one) {
+        if (menu->f49C == one) {
             MainMenu_DisableFieldUi();
-            Pair t = s->st.f14;
+            Pair t = menu->st.f14;
             if (t.a == -1) {
-                func_0888B2F0(s->l120);
-                Layout_ResetParts(s->l120);
-                Layout_PlayMotion(s->l120, 0, 1, 0);
+                func_0888B2F0(menu->l120);
+                Layout_ResetParts(menu->l120);
+                Layout_PlayMotion(menu->l120, 0, 1, 0);
                 for (unsigned int i = 0; i < 4; i++)
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[i], true);
-                Layout_PlayMotion(s->l180, 0, 1, 0);
-                Layout_ClearFade(s->l180);
-                switch (MainMenu_CountRoundTriggers(s)) {
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[i], true);
+                Layout_PlayMotion(menu->l180, 0, 1, 0);
+                Layout_ClearFade(menu->l180);
+                switch (MainMenu_CountRoundTriggers(menu)) {
                 case 0:
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[1], true);
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[3], true);
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[0], false);
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[2], false);
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[1], true);
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[3], true);
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[0], false);
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[2], false);
                     break;
                 case 1:
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[0], true);
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[3], true);
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[1], false);
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[2], false);
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[0], true);
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[3], true);
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[1], false);
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[2], false);
                     break;
                 case 2:
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[0], true);
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[2], true);
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[1], false);
-                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[3], false);
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[0], true);
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[2], true);
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[1], false);
+                    Layout_ShowPartNamed(menu->l180, g_MainMenuTriggerParts[3], false);
                     break;
                 }
                 t.a = 0;
-                MainMenu_SetParam(&s->st, &t);
-                MainMenu_SetPhase(&s->st, 1);
+                MainMenu_SetParam(&menu->st, &t);
+                MainMenu_SetPhase(&menu->st, 1);
                 Se_Play(0);
-            } else if (s->st.f1C == one)
+            } else if (menu->st.f1C == one)
                 MainMenu_ResetAndReleaseEquip();
             else {
                 t.a = 0;
-                MainMenu_SetParam(&s->st, &t);
-                MainMenu_SetPhase(&s->st, 3);
+                MainMenu_SetParam(&menu->st, &t);
+                MainMenu_SetPhase(&menu->st, 3);
             }
         }
         break;
     case 1:
-        if (Layout_IsMotionStop(s->l120) == 1) {
-            s->st.f1D = 1;
-            Layout_PlayMotion(s->l120, 2, 1, 0);
-            MainMenu_SetPhase(&s->st, 2);
+        if (Layout_IsMotionStop(menu->l120) == 1) {
+            menu->st.f1D = 1;
+            Layout_PlayMotion(menu->l120, 2, 1, 0);
+            MainMenu_SetPhase(&menu->st, 2);
         }
         break;
     case 2:
-        if (Layout_IsMotionStop(s->l120) == 1)
-            MainMenu_SetPhase(&s->st, 3);
+        if (Layout_IsMotionStop(menu->l120) == 1)
+            MainMenu_SetPhase(&menu->st, 3);
         break;
     case 3:
         bool ok = MenuInput_IsCirclePressed(-1);
         if (ok) {
             int unit = 1;
-            if (s->f48C == unit && Flag_Get(0x43))
+            if (menu->f48C == unit && Flag_Get(0x43))
                 ok = false;
             if (ok)
                 Se_Play(3);
@@ -106,33 +106,33 @@ extern "C" void MainMenu_UpdateMain(S *s)
                 Se_Play(7);
         }
         if (ok) {
-            switch (s->f48C) {
+            switch (menu->f48C) {
             case 0:
-                MainMenu_SetState(&s->st, MainMenu_UpdateStatus_method, false);
+                MainMenu_SetState(&menu->st, MainMenu_UpdateStatus_method, false);
                 break;
             case 1:
-                MainMenu_SetState(&s->st, MainMenu_UpdateSg_method, false);
+                MainMenu_SetState(&menu->st, MainMenu_UpdateSg_method, false);
                 break;
             case 2:
-                MainMenu_SetState(&s->st, MainMenu_UpdateEquip_method, false);
+                MainMenu_SetState(&menu->st, MainMenu_UpdateEquip_method, false);
                 break;
             case 3:
-                MainMenu_SetState(&s->st, MainMenu_UpdateItem_method, false);
+                MainMenu_SetState(&menu->st, MainMenu_UpdateItem_method, false);
                 break;
             case 4:
-                MainMenu_SetState(&s->st, MainMenu_UpdateSave_method, false);
+                MainMenu_SetState(&menu->st, MainMenu_UpdateSave_method, false);
                 break;
             }
         } else if (MenuInput_IsCrossPressed(1)) {
-            s->st.f1D = 0;
-            Layout_StartFadeOut(s->l120, 1.0f, 0.25f);
-            Layout_StartFadeOut(s->l180, 1.0f, 0.25f);
-            MainMenu_SetPhase(&s->st, 4);
+            menu->st.f1D = 0;
+            Layout_StartFadeOut(menu->l120, 1.0f, 0.25f);
+            Layout_StartFadeOut(menu->l180, 1.0f, 0.25f);
+            MainMenu_SetPhase(&menu->st, 4);
             Se_Play(5);
         } else {
-            int sel = s->f48C;
+            int sel = menu->f48C;
             int r = MenuInput_SelectUpDownWrap(&sel, 4, 0);
-            if (sel != s->f48C) {
+            if (sel != menu->f48C) {
                 unsigned int limit = 1;
                 int dir = -1, m = -1;
                 if (r == limit)
@@ -157,22 +157,22 @@ extern "C" void MainMenu_UpdateMain(S *s)
                     m = 6;
                     break;
                 }
-                s->f48C = now;
-                Layout_PlayMotion(s->l120, m, 1, 0);
-                s->f494 = dir;
+                menu->f48C = now;
+                Layout_PlayMotion(menu->l120, m, 1, 0);
+                menu->f494 = dir;
             }
         }
         break;
     case 4:
-        if (Layout_IsFadedOut(s->l120) == 1) {
-            s->f49C = false;
-            MainMenu_SetPhase(&s->st, 0);
-            Layout_ClearFade(s->l120);
-            Layout_ClearFade(s->l180);
-            Pair t = s->st.f14;
+        if (Layout_IsFadedOut(menu->l120) == 1) {
+            menu->f49C = false;
+            MainMenu_SetPhase(&menu->st, 0);
+            Layout_ClearFade(menu->l120);
+            Layout_ClearFade(menu->l180);
+            Pair t = menu->st.f14;
             t.a = -1;
-            MainMenu_SetParam(&s->st, &t);
-            func_0888B300(s->l120);
+            MainMenu_SetParam(&menu->st, &t);
+            func_0888B300(menu->l120);
             MainMenu_EnableFieldUi();
             GameState_Set(0);
             SgPack_Release();
@@ -181,5 +181,5 @@ extern "C" void MainMenu_UpdateMain(S *s)
         }
         break;
     }
-    MainMenu_UpdateLayout(s->l120);
+    MainMenu_UpdateLayout(menu->l120);
 }

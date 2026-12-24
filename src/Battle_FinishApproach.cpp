@@ -4,9 +4,9 @@
 extern "C" Vec3W g_BattleBasePositions[2];
 extern "C" void BattleUnit_SetState(BattleUnit *,void *,void *);
 extern "C" int BattleUnit_Show(BattleUnit *,unsigned char,int,int);
-extern "C" void Battle_FinishApproach(Battle *b)
+extern "C" void Battle_FinishApproach(Battle *battle)
 {
-    BattleUnit **units = b->units;
+    BattleUnit **units = battle->units;
     BattleUnit_SetState(units[0], 0, 0);
     BattleUnit_SetState(units[1], 0, 0);
     Vec3W *pos = g_BattleBasePositions;

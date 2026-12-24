@@ -23,12 +23,12 @@ inline bool Sv4(BattleUnitView *u) { return u->Id() == 0x11 || u->Id() == 0x13 |
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 inline int Kx(BattleUnitView *u) { if (u->Id() == 0x11) return 0; if (u->Id() == 0x12) return 1; if (u->Id() == 0x13) return 2; return 3; }
 inline int Kp(Battle *s, BattleUnitView *u) { return Chara_GetHpPercent(((int)u->actor)) <= 30.0f ? 2 : 1; }
-extern "C" void Battle_StartResult(Battle *s)
+extern "C" void Battle_StartResult(Battle *battle)
 {
-    Rs z; int a, b; s->phase = 8;
-    BattleHud_SetHelpText(s->hud, 0, 0); ScreenFx_SetFilterOn(0);
-    if (!s->fC0) {
-int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = s->units;
+    Rs z; int a, b; battle->phase = 8;
+    BattleHud_SetHelpText(battle->hud, 0, 0); ScreenFx_SetFilterOn(0);
+    if (!battle->fC0) {
+int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = battle->units;
     if (((BattleUnitView *)l.u[0])->Id() == 0x11 || ((BattleUnitView *)l.u[0])->Id() == 0x13 || ((BattleUnitView *)l.u[0])->Id() == 0x12 || ((BattleUnitView *)l.u[0])->Id() == 0x14) {
         int z0 = 0;
         for (int j = 0; j < 6; j++) {
@@ -58,11 +58,11 @@ int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = s->units;
         v = (int)((float)(v * (aa + 100)) / 100.0f);
     }
     v = Max(v, 0);
-    s->rewardExp = v; s->rewardExp = Clamp(s->rewardExp, 0, 99999);
+    battle->rewardExp = v; battle->rewardExp = Clamp(battle->rewardExp, 0, 99999);
     int g = (int)((float)(Chara_GetMoney(((int)l.u[1]->actor)) * 100) / 100.0f);
     if (!Save_GetDifficulty()) g = (int)((float)g * 125.0f / 100.0f);
     if (zz > 0) g = (int)((float)g * ((float)(zz + 100) / 100.0f));
-    s->rewardMoney = g;
+    battle->rewardMoney = g;
     int r = Chara_GetDropRate(((int)l.u[1]->actor));
     int lk = Chara_GetLuck(((int)l.u[0]->actor));
     float m; if (!Save_GetDifficulty()) m = 1.25f; else m = 1.0f;
@@ -73,14 +73,14 @@ int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = s->units;
         int w = (int)(q * 100.0f) >= rn.Pct();
         int it = Chara_GetDropKind(((int)l.u[1]->actor), w);
         int n = Clamp(Chara_GetDropId(((int)l.u[1]->actor), w), 0, 5);
-        s->dropCategory = it; s->dropItem = n; s->dropCount = 1;
-        if (s->dropCategory != -1 && s->dropItem != -1 && s->dropCount > 0) Inventory_Add(s->dropCategory, s->dropItem, s->dropCount);
+        battle->dropCategory = it; battle->dropItem = n; battle->dropCount = 1;
+        if (battle->dropCategory != -1 && battle->dropItem != -1 && battle->dropCount > 0) Inventory_Add(battle->dropCategory, battle->dropItem, battle->dropCount);
     } }
     int m1 = EnemyId_GetIndex(l.u[1]->kind);
     if (m1 != -1) { ((int *)&g_Save.enemyKills)[m1]++; ((int *)&g_Save.enemyKills)[m1] = Clamp(((int *)&g_Save.enemyKills)[m1], 0, 255); }
     for (int i = 0; i < 4; i++) { BattleUnitView *u = (BattleUnitView *)l.At(i); if (u) u->Ad(u->turnDamage); }
     int k;
-    if (s->fC8 & 1) { if (l.u[1]->kind != 0x2F) Var_AddClamp(0x25, 1, 0, 9999999); k = 0; }
+    if (battle->fC8 & 1) { if (l.u[1]->kind != 0x2F) Var_AddClamp(0x25, 1, 0, 9999999); k = 0; }
     else { if (Chara_GetHpPercent(((int)l.u[0]->actor)) <= 30.0f) k = 2; else k = 1; }
     if (func_088267CC(((BattleUnitView *)l.u[1])->Id())) Var_AddClamp(0x26, 1, 0, 9999999);
     if (m1 != -1) Var_AddClamp(0x2A, 1, 0, 9999999);
@@ -88,7 +88,7 @@ int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = s->units;
     if (Chara_GetKind(((int)l.u[1]->actor)) != 1 || func_08821E40(l.u[1]->kind)) {
         if (k == 0) BattleUnit_PlayVoice((BattleUnitView *)l.u[0], 0x19, 0); else if (k == 1) BattleUnit_PlayVoice((BattleUnitView *)l.u[0], 0x1A, 0); else if (k == 2) BattleUnit_PlayVoice((BattleUnitView *)l.u[0], 0x1B, 0);
     }
-    z.a = l1; z.b = s->rewardExp; z.c = s->rewardMoney; z.d = s->dropCategory; z.e = s->dropItem; z.f = one; z.g = kd;
-    BattleHud_StartResult(s->hud, &z);
+    z.a = l1; z.b = battle->rewardExp; z.c = battle->rewardMoney; z.d = battle->dropCategory; z.e = battle->dropItem; z.f = one; z.g = kd;
+    BattleHud_StartResult(battle->hud, &z);
 }
 }

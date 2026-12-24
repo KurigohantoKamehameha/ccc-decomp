@@ -59,13 +59,13 @@ inline float R0(const BattleHud *s) { if (g_Save.nextExp <= 0 || s->resultState 
 inline float R1(const BattleHud *s) { if (g_Save.nextExp <= 0 || s->resultState == 3 || s->resultLevel >= 99) return 1.0f; int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.nextExp; return left <= 0 ? 0.0f : (float)left / (float)need; }
 inline float R2(const BattleHud *s) { float r = 1.0f; if (g_Save.nextExp <= 0 || s->resultState == 3 || s->resultLevel >= 99) return r; int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.nextExp; r = left <= 0 ? 0.0f : (float)left / (float)need; return r; }
 inline float R3(const BattleHud *s) { float r = 1.0f; if (!(g_Save.nextExp <= 0 || s->resultState == 3 || s->resultLevel >= 99)) { int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.nextExp; if (left <= 0) r = 0.0f; else r = (float)left / (float)need; } return r; }
-extern "C" void BattleHud_DrawResult(BattleHud *s)
+extern "C" void BattleHud_DrawResult(BattleHud *hud)
 {
-    if (s->resultState <= 0) return;
-    FadeRect_Draw(s->resultFade);
+    if (hud->resultState <= 0) return;
+    FadeRect_Draw(hud->resultFade);
     P3 p(0.0f, 0.0f, 0.0f);
-    BattleHud_SetResultLevels(s, s->resultLevel, s->prevLevel);
-    Layout *l = &s->resultLayout;
+    BattleHud_SetResultLevels(hud, hud->resultLevel, hud->prevLevel);
+    Layout *l = &hud->resultLayout;
     Layout_ReadPartPos3(l, g_ResultParts[4], &p);
     LocalColor c = Layout_GetPartColor(l, g_ResultParts[4]);
     char name[0x100];
@@ -74,13 +74,13 @@ extern "C" void BattleHud_DrawResult(BattleHud *s)
     int r = CharaAssets_GetPlayerImage();
     if (r != -1) {
         Layout_SetPartNamed(l, g_ResultPartNames[0], r);
-        if (s->resultState == 3) { Layout_SetPartNamed(l, g_ResultPartNames[1], r); Layout_ShowPartNamed(l, g_ResultPartNames[1], true); }
+        if (hud->resultState == 3) { Layout_SetPartNamed(l, g_ResultPartNames[1], r); Layout_ShowPartNamed(l, g_ResultPartNames[1], true); }
         else Layout_ShowPartNamed(l, g_ResultPartNames[1], false);
     } else Layout_ShowPartNamed(l, g_ResultPartNames[1], false);
     r = CharaAssets_GetPartnerImage();
     if (r != -1) {
         Layout_SetPartNamed(l, g_ResultPartNames[2], r);
-        if (s->resultState == 3) { Layout_SetPartNamed(l, g_ResultPartNames[3], r); Layout_ShowPartNamed(l, g_ResultPartNames[3], true); }
+        if (hud->resultState == 3) { Layout_SetPartNamed(l, g_ResultPartNames[3], r); Layout_ShowPartNamed(l, g_ResultPartNames[3], true); }
         else Layout_ShowPartNamed(l, g_ResultPartNames[3], false);
     } else Layout_ShowPart(l, g_ResultParts[3], false);
     Layout_ReadPartPos3(l, g_ResultParts[9], &p);
@@ -88,18 +88,18 @@ extern "C" void BattleHud_DrawResult(BattleHud *s)
     BattleHud_DrawFiveDigits(g_Save.nextExp, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 0);
     Layout_ReadPartPos3(l, g_ResultParts[10], &p);
     c = Layout_GetPartColor(l, g_ResultParts[10]);
-    BattleHud_DrawFiveDigits(s->resultExp, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 1);
+    BattleHud_DrawFiveDigits(hud->resultExp, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 1);
     Layout_ReadPartPos3(l, g_ResultParts[7], &p);
     c = Layout_GetPartColor(l, g_ResultParts[7]);
     BattleHud_DrawSevenDigits(g_Save.money, (int)p.x, (int)p.y, (c.a << 24) | (c.b << 16) | (c.g << 8) | c.r, 0);
     Layout_ReadPartPos3(l, g_ResultParts[8], &p);
     c = Layout_GetPartColor(l, g_ResultParts[8]);
-    BattleHud_DrawSevenDigits(s->resultMoney, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 1);
-    if (s->dropCategory != -1 && s->dropItem != -1) {
+    BattleHud_DrawSevenDigits(hud->resultMoney, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 1);
+    if (hud->dropCategory != -1 && hud->dropItem != -1) {
         char buf[0x100]; int tex;
-        Named *it = Item_Find(s->dropCategory, s->dropItem);
+        Named *it = Item_Find(hud->dropCategory, hud->dropItem);
         if (it) { tex = 0x1340006; sprintf(buf, s_fmt_s_2, it->name); }
-        else { Named *e = Equip_Find(s->dropCategory, s->dropItem); tex = 0x1340005; if (e) sprintf(buf, s_fmt_s_2, e->name); else sprintf(buf, D_089B204C); }
+        else { Named *e = Equip_Find(hud->dropCategory, hud->dropItem); tex = 0x1340005; if (e) sprintf(buf, s_fmt_s_2, e->name); else sprintf(buf, D_089B204C); }
         Layout_ShowPart(l, g_ResultParts[11], true);
         Layout_ShowPart(l, 0x18, true);
         Layout_ShowPart(l, 0x19, true);
@@ -115,7 +115,7 @@ extern "C" void BattleHud_DrawResult(BattleHud *s)
         Layout_ShowPartNamed(l, g_ResultPartNames[16], false);
         Layout_ShowPartNamed(l, g_ResultPartNames[17], false);
     }
-    if (s->newSkill >= 0) {
+    if (hud->newSkill >= 0) {
         Layout_ShowPartNamed(l, g_ResultPartNames[31], true);
         Layout_ShowPartNamed(l, g_ResultPartNames[32], true);
         Layout_ShowPartNamed(l, g_ResultPartNames[33], true);
@@ -123,7 +123,7 @@ extern "C" void BattleHud_DrawResult(BattleHud *s)
         Layout_ShowPartNamed(l, g_ResultPartNames[35], true);
         const char *nm = g_ResultPartNames[31];
         if (nm) {
-            int tex = Skill_GetIcon(s->newSkill);
+            int tex = Skill_GetIcon(hud->newSkill);
             P2 q(0.0f, 0.0f);
             Layout_GetPartPos(l, Layout_FindPart(l, nm), &q);
             LocalColor t = Layout_GetPartColorNamed(l, nm);
@@ -131,7 +131,7 @@ extern "C" void BattleHud_DrawResult(BattleHud *s)
         }
         nm = g_ResultPartNames[32];
         if (nm) {
-            const char *t = ChaData_Text0(s->newSkill);
+            const char *t = ChaData_Text0(hud->newSkill);
             if (t) {
                 P2 at(0.0f, g_LayoutTextScale.y * 0.5f);
                 Layout_DrawTextNamed(l, nm, &g_LayoutTextScale, t, &at, 0, 3, -1, 0);
@@ -147,24 +147,24 @@ extern "C" void BattleHud_DrawResult(BattleHud *s)
     Layout_ShowPart(l, g_ResultParts[14], false);
     Layout_ReadPartPos3(l, g_ResultParts[14], &p);
     c = Layout_GetPartColor(l, g_ResultParts[14]);
-float rate = R1(s) * 86.0f;
+float rate = R1(hud) * 86.0f;
     BattleHud_DrawImageRect((c.a << 24) | 0xFFF9C0, -1, 0, 0, 13, p.x, p.y, rate, 5.0f, 0.0f, 0.0f);
-    if (s->resultPage == 1) {
+    if (hud->resultPage == 1) {
         Stat st; st.a = 0; st.b = 0;
-        BattleHud_SetResultLevels(s, s->resultLevel, s->prevLevel);
-        st.a = s->prevMasterMaxMp; st.b = 0;
+        BattleHud_SetResultLevels(hud, hud->resultLevel, hud->prevLevel);
+        st.a = hud->prevMasterMaxMp; st.b = 0;
         { Battle *b = Battle_Get(); if (b) st.b = Chara_GetMaxMp(((Units *)b->units)->At(2)->actor); }
-        BattleHud_DrawResultRow(s, &st, 0);
-        st.a = s->prevMaxHp; st.b = 0;
+        BattleHud_DrawResultRow(hud, &st, 0);
+        st.a = hud->prevMaxHp; st.b = 0;
         { Battle *b = Battle_Get(); if (b) st.b = Chara_GetMaxHp(((Units *)b->units)->At(0)->actor); }
-        BattleHud_DrawResultRow(s, &st, 1);
-        st.a = s->prevMaxMp; st.b = 0;
+        BattleHud_DrawResultRow(hud, &st, 1);
+        st.a = hud->prevMaxMp; st.b = 0;
         { Battle *b = Battle_Get(); if (b) st.b = Chara_GetMaxMp(((Units *)b->units)->At(0)->actor); }
-        BattleHud_DrawResultRow(s, &st, 2);
-        st.a = s->f888; st.b = g_Save.paramPoints;
-        BattleHud_DrawResultRow(s, &st, 3);
+        BattleHud_DrawResultRow(hud, &st, 2);
+        st.a = hud->f888; st.b = g_Save.paramPoints;
+        BattleHud_DrawResultRow(hud, &st, 3);
     }
-    if (s->resultState == 4 || s->resultState == 5) {
+    if (hud->resultState == 4 || hud->resultState == 5) {
         Layout_ReadPartPos3(l, g_ResultParts[13], &p);
         c = Layout_GetPartColor(l, g_ResultParts[13]);
     }

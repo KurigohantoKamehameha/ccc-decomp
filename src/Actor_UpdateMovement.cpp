@@ -20,60 +20,60 @@ void Actor_GetHeadPos(Actor *, Vec3WA *);
 void LookAt_Update(void *, Vec3WA *, Vec3W *, float);
 struct VC : Vec3WA { VC() {} VC(float a, float b, float c) { x = a; y = b; z = c; } };
 inline void AddTo(Vec3WA &p, const Vec3W &b) { Vec3WA t; Vec3WA r; Vfpu_Vec3Add(&r, &p, &b); t.x = r.x; t.y = r.y; t.z = r.z; p = t; }
-void Actor_UpdateMovement(Actor *s)
+void Actor_UpdateMovement(Actor *actor)
 {
     Vec3WA at;
-    void *sub = ((char *)&s->motion);
-    if (s->moveFlags & 1) {
+    void *sub = ((char *)&actor->motion);
+    if (actor->moveFlags & 1) {
         Vec3WA p;
-        Actor_GetPos(s, &p);
-        AddTo(p, (*(Vec3W *)&s->velocity));
-        Actor_SetPosVec(s, &p);
+        Actor_GetPos(actor, &p);
+        AddTo(p, (*(Vec3W *)&actor->velocity));
+        Actor_SetPosVec(actor, &p);
     }
-    if (s->moveFlags & 2) {
+    if (actor->moveFlags & 2) {
         Vec3WA r;
         r.x = 0;
-        r.y = Actor_GetYaw(s) + s->turnSpeed;
+        r.y = Actor_GetYaw(actor) + actor->turnSpeed;
         r.z = 0;
-        Actor_SetRotationVec(s, &r);
+        Actor_SetRotationVec(actor, &r);
     }
-    if (s->moving) {
-        s->moveTime += -1.0f;
-        if (s->moveTime <= 0) {
-            if (s->moveFlags & 2) {
-                s->moveFlags &= ~2;
-                s->turnSpeed = 0;
+    if (actor->moving) {
+        actor->moveTime += -1.0f;
+        if (actor->moveTime <= 0) {
+            if (actor->moveFlags & 2) {
+                actor->moveFlags &= ~2;
+                actor->turnSpeed = 0;
                 Vec3WA r;
                 r.x = 0;
-                r.y = s->turnYaw;
+                r.y = actor->turnYaw;
                 r.z = 0;
-                Actor_SetRotationVec(s, &r);
+                Actor_SetRotationVec(actor, &r);
             }
-            if (s->moveFlags & 1) {
-                s->moveFlags &= ~1;
-                Actor_SetPosVec(s, ((Vec3W *)&s->goal));
+            if (actor->moveFlags & 1) {
+                actor->moveFlags &= ~1;
+                Actor_SetPosVec(actor, ((Vec3W *)&actor->goal));
             }
-            s->moving = 0;
+            actor->moving = 0;
         }
     }
     float h = 3.0f;
-    N1 *q = AreaShape_FindByActor(s);
+    N1 *q = AreaShape_FindByActor(actor);
     if (q && q->n)
         h = q->n->h;
-    if (((s->options & 1) && (s->options & ~1) == 0) || s->motion.f23C == 1)
+    if (((actor->options & 1) && (actor->options & ~1) == 0) || actor->motion.f23C == 1)
         LookAt_Unhold(sub);
     else {
         LookAt_Hold(sub);
         LookAt_SyncToPose(sub);
     }
-    if (s->moveFlags & 2)
+    if (actor->moveFlags & 2)
         LookAt_SetTurning(sub);
     else
         LookAt_ClearTurning(sub);
-    Actor_GetHeadPos(s, &at);
-    LookAt_Update(sub, &at, ((Vec3W *)&s->rot), h);
-    Sh *sh = ((Sh *)s->fx);
+    Actor_GetHeadPos(actor, &at);
+    LookAt_Update(sub, &at, ((Vec3W *)&actor->rot), h);
+    Sh *sh = ((Sh *)actor->fx);
     if (sh)
-        sh->f13C = s->resource.alpha / 255.0f;
+        sh->f13C = actor->resource.alpha / 255.0f;
 }
 }

@@ -6,68 +6,68 @@ float Angle_Wrap360(float);
 float Angle_AbsDiff(float, float);
 void LookTurn_Return(MotionAxis *);
 double fabs(double);
-void LookTurn_StepPitch(MotionAxis *s, int dir, bool wrap, bool keep)
+void LookTurn_StepPitch(MotionAxis *axis, int dir, bool wrap, bool keep)
 {
-    s->pitchDir = dir;
+    axis->pitchDir = dir;
     if (dir == 0) {
-        if (s->current < 0) {
-            s->current += 5.0f;
-            if (s->current > 0)
-                s->current = 0;
+        if (axis->current < 0) {
+            axis->current += 5.0f;
+            if (axis->current > 0)
+                axis->current = 0;
         } else {
-            float d = Angle_Diff(s->goal, s->origin);
+            float d = Angle_Diff(axis->goal, axis->origin);
             float lim = 60.0f;
             if (d > lim) {
                 if (keep == 1)
-                    LookTurn_Return(s);
+                    LookTurn_Return(axis);
                 else {
-                    float t = Angle_Wrap360(s->origin + s->current);
+                    float t = Angle_Wrap360(axis->origin + axis->current);
                     float r;
-                    if (Angle_AbsDiff(s->goal, t) < 5.0f)
+                    if (Angle_AbsDiff(axis->goal, t) < 5.0f)
                         r = lim;
                     else {
-                        r = s->current;
+                        r = axis->current;
                         r += 5.0f;
                     }
-                    s->current = r;
+                    axis->current = r;
                 }
             } else if (wrap) {
-                s->current += 5.0f;
-                float r = Angle_AbsDiff(s->goal, s->origin);
-                if (r < fabs(s->current))
-                    s->current = r;
+                axis->current += 5.0f;
+                float r = Angle_AbsDiff(axis->goal, axis->origin);
+                if (r < fabs(axis->current))
+                    axis->current = r;
             } else
-                LookTurn_Return(s);
+                LookTurn_Return(axis);
         }
     } else if (dir == 1) {
-        if (s->current > 0) {
-            s->current -= 5.0f;
-            if (s->current < 0)
-                s->current = 0;
+        if (axis->current > 0) {
+            axis->current -= 5.0f;
+            if (axis->current < 0)
+                axis->current = 0;
         } else {
-            float d = Angle_Diff(s->goal, s->origin);
+            float d = Angle_Diff(axis->goal, axis->origin);
             float lim = -60.0f;
             if (d < lim) {
                 if (keep == 1)
-                    LookTurn_Return(s);
+                    LookTurn_Return(axis);
                 else {
-                    float t = Angle_Wrap360(s->origin + s->current);
+                    float t = Angle_Wrap360(axis->origin + axis->current);
                     float r;
-                    if (Angle_AbsDiff(s->goal, t) < 5.0f)
+                    if (Angle_AbsDiff(axis->goal, t) < 5.0f)
                         r = lim;
                     else {
-                        r = s->current;
+                        r = axis->current;
                         r -= 5.0f;
                     }
-                    s->current = r;
+                    axis->current = r;
                 }
             } else if (wrap) {
-                s->current -= 5.0f;
-                float r = Angle_AbsDiff(s->goal, s->origin);
-                if (r < fabs(s->current))
-                    s->current = -r;
+                axis->current -= 5.0f;
+                float r = Angle_AbsDiff(axis->goal, axis->origin);
+                if (r < fabs(axis->current))
+                    axis->current = -r;
             } else
-                LookTurn_Return(s);
+                LookTurn_Return(axis);
         }
     }
 }

@@ -13,13 +13,13 @@ void Layout_ShowPart(void *, int, int); int Equip_GetSlot0(void); int Equip_GetS
 int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, Vec2A *); int Layout_GetPartColorNamed(void *, const char *); void *memset(void *, int, unsigned); int sprintf(char *, const char *, ...); void Layout_DrawText(void *, Vec2A *, Size *, char *, int, int, int);
 void Shop_DrawMoney(S *); void Shop_DrawOwnedCount(S *); void Shop_DrawCenteredText(S *); void Shop_DrawDetail(S *); void Shop_DrawTopMenu(S *); void Shop_DrawCategoryMenu(S *); void Shop_DrawItemList(S *); void Shop_DrawEquipList(S *); void Shop_DrawConfirm(S *);
 void FadeRect_Draw(void *); void Layout_Draw(void *); void PopupDialog_Draw(void *); void ScrollBar_Draw(void *); void MenuIndicator_Draw(void *); void Surface_Draw(void *);
-void Shop_Draw(S *s)
+void Shop_Draw(S *shop)
 {
-    Layout *l = (Layout *)s->f2A0;
+    Layout *l = (Layout *)shop->f2A0;
     Layout_ShowPart(l, 0x55, 0);
-    if (!s->fDCC) {
+    if (!shop->fDCC) {
         int item = 0;
-        Sub *q = &s->sub;
+        Sub *q = &shop->sub;
         if (q->cur == 1) {
             int idx = q->f10 + q->f14;
             if (q->kind == 0) {
@@ -31,7 +31,7 @@ void Shop_Draw(S *s)
                         t = Equip_GetSlot1();
                     item = t;
                 } else {
-                    item = Shop_GetEquipAt(s, idx);
+                    item = Shop_GetEquipAt(shop, idx);
                 }
             } else if (q->kind == 1) {
                 int n = 0;
@@ -57,34 +57,34 @@ void Shop_Draw(S *s)
             }
         }
     }
-    Shop_DrawMoney(s);
-    Shop_DrawOwnedCount(s);
-    Shop_DrawCenteredText(s);
-    Shop_DrawDetail(s);
-    Shop_DrawTopMenu(s);
-    Shop_DrawCategoryMenu(s);
-    Shop_DrawItemList(s);
-    Shop_DrawEquipList(s);
-    Shop_DrawConfirm(s);
-    FadeRect_Draw(s->fB0);
-    Layout_Draw(s->f240);
+    Shop_DrawMoney(shop);
+    Shop_DrawOwnedCount(shop);
+    Shop_DrawCenteredText(shop);
+    Shop_DrawDetail(shop);
+    Shop_DrawTopMenu(shop);
+    Shop_DrawCategoryMenu(shop);
+    Shop_DrawItemList(shop);
+    Shop_DrawEquipList(shop);
+    Shop_DrawConfirm(shop);
+    FadeRect_Draw(shop->fB0);
+    Layout_Draw(shop->f240);
     Layout_Draw(l);
-    PopupDialog_Draw(s->fE0);
-    ScrollBar_Draw(s->fD30);
-    MenuIndicator_Draw(s->f50);
+    PopupDialog_Draw(shop->fE0);
+    ScrollBar_Draw(shop->fD30);
+    MenuIndicator_Draw(shop->f50);
     for (int i = 0; i < 3; i++)
-        s->a[i].Draw();
+        shop->a[i].Draw();
     for (int i = 0; i < 2; i++)
-        s->b[i].Draw();
+        shop->b[i].Draw();
     for (int i = 0; i < 7; i++) {
-        s->c[i].Draw();
-        s->d[i].Draw();
-        s->e[i].Draw();
+        shop->c[i].Draw();
+        shop->d[i].Draw();
+        shop->e[i].Draw();
     }
     for (int i = 0; i < 2; i++) {
-        s->f[i].Draw();
-        s->g[i].Draw();
+        shop->f[i].Draw();
+        shop->g[i].Draw();
     }
-    Surface_Draw(s->fC60);
+    Surface_Draw(shop->fC60);
 }
 }

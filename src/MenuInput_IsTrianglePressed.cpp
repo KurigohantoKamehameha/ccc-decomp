@@ -12,7 +12,8 @@ extern "C" {
 #endif
 M2C_UNK Se_Play(M2C_UNK, s32);
 
-s32 MenuInput_IsTrianglePressed(s32 arg0) {
+s32 MenuInput_IsTrianglePressed(s32 arg0)
+{
     s32 temp_a1;
 
     temp_a1 = (g_Pad.btn[8].pressed == 0) & 0xFF;

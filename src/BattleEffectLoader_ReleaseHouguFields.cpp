@@ -12,7 +12,8 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 
-void BattleEffectLoader_ReleaseHouguFields(s32 arg0) {
+void BattleEffectLoader_ReleaseHouguFields(s32 arg0)
+{
     s32 temp_a0;
     s32 var_s1;
     void *var_s0;

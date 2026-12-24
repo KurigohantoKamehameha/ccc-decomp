@@ -14,7 +14,6 @@ void FadeRect_Dtor(int param_1,uint param_2);
 void SaveMenuState_Dtor(int param_1,uint param_2);
 
 void SaveMenu_Dtor(int param_1,uint param_2)
-
 {
   if (param_1 != 0) {
     *(undefined **)(param_1 + 0x44) = &SaveMenu_vtable;

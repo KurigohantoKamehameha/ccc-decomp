@@ -7,9 +7,9 @@ struct Random {
     unsigned short Next() { state = state * 0x343FDu + 0x269EC3u; return (state >> 16) & 0x7FFF; }
 };
 
-extern "C" int Blink_ShouldRepeat(Actor *s)
+extern "C" int Blink_ShouldRepeat(Actor *actor)
 {
-    if (!s->hiAgain) {
+    if (!actor->hiAgain) {
         Random r;
         if (r.Next() % 10 < 2)
             return 1;

@@ -7,16 +7,16 @@ extern Res g_SgFiles;
 extern const char Sg_ReleasePack_method[1];
 void ScrollBar_Release(void *); void IntRing_Clear(void *); void Layout_Release(Layout *); void File_Free(int); void FileRef_Free(void *);
 void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); void Sg_SetState(void *, const char *, int);
-void Sg_Unload(Sg *s)
+void Sg_Unload(Sg *sg)
 {
-    ScrollBar_Release(((char *)&s->scrollBar));
-    IntRing_Clear(((char *)&s->rings[3]));
-    IntRing_Clear(((char *)&s->rings[2]));
-    IntRing_Clear(((char *)&s->rings));
-    IntRing_Clear(((char *)&s->rings[1]));
-    Layout_Release(&s->layout110);
-    Layout_Release(&s->layoutB0);
-    Layout_Release(&s->layout);
+    ScrollBar_Release(((char *)&sg->scrollBar));
+    IntRing_Clear(((char *)&sg->rings[3]));
+    IntRing_Clear(((char *)&sg->rings[2]));
+    IntRing_Clear(((char *)&sg->rings));
+    IntRing_Clear(((char *)&sg->rings[1]));
+    Layout_Release(&sg->layout110);
+    Layout_Release(&sg->layoutB0);
+    Layout_Release(&sg->layout);
     File_Free(g_SgFiles.f8);
     FileRef_Free(&g_SgFiles);
     g_SgFiles.f0 = 0;
@@ -38,6 +38,6 @@ void Sg_Unload(Sg *s)
     LayoutRes_Unload(0x42B);
     LayoutRes_Unload(0x42A);
     LayoutRes_Unload(0x429);
-    Sg_SetState(((char *)&s->state), Sg_ReleasePack_method, 0);
+    Sg_SetState(((char *)&sg->state), Sg_ReleasePack_method, 0);
 }
 }

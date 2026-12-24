@@ -2,36 +2,36 @@
 
 extern void NameEntry_DeleteFamilyNameChar(NameScreen *);
 
-void NameEntry_DeleteGivenNameChar(NameScreen *s)
+void NameEntry_DeleteGivenNameChar(NameScreen *screen)
 {
-    if (s->last == 0) {
-        s->nextField = 0;
-    } else if (s->last < 0) {
-        s->nextField = 0;
+    if (screen->last == 0) {
+        screen->nextField = 0;
+    } else if (screen->last < 0) {
+        screen->nextField = 0;
         return;
     }
     {
         NameRequest request;
         int i;
-        request.index = s->request.index;
+        request.index = screen->request.index;
         for (i = 0; i < 12; ++i)
-            request.last[i] = s->request.last[i];
+            request.last[i] = screen->request.last[i];
         for (i = 0; i < 12; ++i)
-            request.first[i] = s->request.first[i];
+            request.first[i] = screen->request.first[i];
         for (i = 0; i < 12; ++i)
-            request.nick[i] = s->request.nick[i];
-        request.x = s->request.x;
-        request.y = s->request.y;
-        memcpy(&request.last[s->last * 2], g_NameEntryBlankChar, 2);
-        --s->last;
-        if (s->last < 0) {
-            s->last = 0;
-            NameEntry_DeleteFamilyNameChar(s);
-        } else if (s->last == 3 && memcmp(&request.last[3], g_NameEntryBlankChar, 2) != 0) {
-            memcpy(&request.last[s->last * 2], g_NameEntryBlankChar, 2);
-            --s->last;
+            request.nick[i] = screen->request.nick[i];
+        request.x = screen->request.x;
+        request.y = screen->request.y;
+        memcpy(&request.last[screen->last * 2], g_NameEntryBlankChar, 2);
+        --screen->last;
+        if (screen->last < 0) {
+            screen->last = 0;
+            NameEntry_DeleteFamilyNameChar(screen);
+        } else if (screen->last == 3 && memcmp(&request.last[3], g_NameEntryBlankChar, 2) != 0) {
+            memcpy(&request.last[screen->last * 2], g_NameEntryBlankChar, 2);
+            --screen->last;
         }
-        NameEntry_SetParam(s->state, &request);
+        NameEntry_SetParam(screen->state, &request);
         Se_Play(5);
     }
 }

@@ -66,43 +66,43 @@ inline void Rot4(V &r, const V &a, const V &u, const float &w) { Vec3_RotateAxis
 inline V Rot5(const V &a, const V &u, float w) { V r; Vec3_RotateAxis(&r, &a, &u, w * 0.017453292f); return r; }
 inline void Rot6(V *r, const V &a, const V &u, float w) { Vec3_RotateAxis(r, &a, &u, w * 0.017453292f); }
 inline void Rot(V &r, const V &a, const V &u, float w) { Vec3_RotateAxis(&r, &a, &u, w * 0.017453292f); }
-extern "C" void GameCamera_UpdateShot(Cam *s)
+extern "C" void GameCamera_UpdateShot(Cam *cam)
 {
     Battle *b = Battle_Get();
     if (!b) return;
     V t; V *pt = &t;
-    BattleCameraData *c = b->camera; int id = s->f3F4; BattleCameraShot e = c->shots[id];
+    BattleCameraData *c = b->camera; int id = cam->f3F4; BattleCameraShot e = c->shots[id];
     V p, q, n;
     V *pn = &n;
-    Copy(t, s->f340); p = t; s->PutAt(&t); q = t;
+    Copy(t, cam->f340); p = t; cam->PutAt(&t); q = t;
     int wp = 1, wq = 1;
-    if (e.kind == 0 && s->f410 > 0) { wq = 0; wp = 0; }
+    if (e.kind == 0 && cam->f410 > 0) { wq = 0; wp = 0; }
     else {
         float k = 0.25f;
-        for (unsigned int i = 0; i < 8; i++) if (id == s->f448[i]) { k = s->f468[i]; break; }
+        for (unsigned int i = 0; i < 8; i++) if (id == cam->f448[i]) { k = cam->f468[i]; break; }
         int go = 1;
-        if (e.kind == 2 && s->f410 > 0) wp = 0;
-        else if (e.kind == 3 && s->f410 > 0) { go = 0; wp = 0; wq = 0; }
-        else if (e.kind == 4 && e.frames < s->f410) { go = 0; wp = 0; wq = 0; }
-        if (go && GameCamera_PlaceForShot(s, &p, &q, &e)) {
-            s->f420 = p; s->f430 = q;
+        if (e.kind == 2 && cam->f410 > 0) wp = 0;
+        else if (e.kind == 3 && cam->f410 > 0) { go = 0; wp = 0; wq = 0; }
+        else if (e.kind == 4 && e.frames < cam->f410) { go = 0; wp = 0; wq = 0; }
+        if (go && GameCamera_PlaceForShot(cam, &p, &q, &e)) {
+            cam->f420 = p; cam->f430 = q;
             if (e.kind != 0 && e.kind != 2 && e.kind != 4) {
-                if (go) { Add3(n, s->f70, (p - s->f70) * k); p = n; Add3(n, s->f80, (q - s->f80) * k); q = n; } else { p = s->f70 + (p - s->f70) * k; q = s->f80 + (q - s->f80) * k; }
+                if (go) { Add3(n, cam->f70, (p - cam->f70) * k); p = n; Add3(n, cam->f80, (q - cam->f80) * k); q = n; } else { p = cam->f70 + (p - cam->f70) * k; q = cam->f80 + (q - cam->f80) * k; }
             }
         }
     }
     if (e.dollyStart > 0) {
-        int d = s->f410 - e.dollyStart;
+        int d = cam->f410 - e.dollyStart;
         if (d >= 0) { float v = 0.0f; EaseA(v, e.mode, d, e.dollyFrames, e.dist, e.endDist); { const V &d = p - q; p = PlusQ(q, Nrm(d) * v); } { V x; V *px = &x; } wp = 1; }
     }
     if (e.orbitStart > 0) {
-        int d = s->f410 - e.orbitStart;
+        int d = cam->f410 - e.orbitStart;
         if (d >= 0) {
             float a = 0.0f; float w = a; EaseB(w, e.mode, d, e.orbitFrames, a, e.orbitAngle);
             { V df, m, up; V *pf = &df; V *pm = &m; const V *pu = &up; up.x = a; up.y = 1.0f; up.z = a; V dir = NrmQ(p - q); V r; const V *pd = &dir; Sub3(df, p, q); float len = LenB(df); Vec3_RotateAxis(&r, pd, pu, w * 0.017453292f); Mul3(df, r, len); Add3(m, q, df); p = m; }
         }
     }
-    if (wp) s->f340 = p;
-    if (wq) s->f330 = q;
-    s->f410++;
+    if (wp) cam->f340 = p;
+    if (wq) cam->f330 = q;
+    cam->f410++;
 }

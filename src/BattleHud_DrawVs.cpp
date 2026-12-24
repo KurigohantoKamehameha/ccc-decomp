@@ -10,9 +10,10 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void BattleHud_DrawVs(BattleHud *arg0) {
-    if (arg0->vsStep != -1) {
-        Layout_Draw(((void *)((char *)&arg0->vsLayout)));
+void BattleHud_DrawVs(BattleHud *hud)
+{
+    if (hud->vsStep != -1) {
+        Layout_Draw(((void *)((char *)&hud->vsLayout)));
     }
 }
 

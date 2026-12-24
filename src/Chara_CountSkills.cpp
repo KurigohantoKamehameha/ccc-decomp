@@ -9,7 +9,8 @@ extern "C" {
 #endif
 s32 Chara_GetSkill(s32, s32, M2C_UNK, M2C_UNK);
 
-s32 Chara_CountSkills(s32 arg0) {
+s32 Chara_CountSkills(s32 arg0)
+{
     s32 var_s2;
     s32 var_s3;
 

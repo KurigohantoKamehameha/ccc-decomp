@@ -29,7 +29,7 @@ LocalColor Layout_GetPartColorNamed(void *, const char *);
 int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 extern const int g_StatusIconEffects[20];
 }
-extern "C" void BattleHud_DrawStatusIcons(BattleHud *s, int who)
+extern "C" void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
 {
     BattleView *b = (BattleView *)Battle_Get();
     if (!b)
@@ -42,17 +42,17 @@ extern "C" void BattleHud_DrawStatusIcons(BattleHud *s, int who)
     pos.z = 0.0f;
     int x, y, k;
     if (who == 0) {
-        Layout_ReadPartPos3(s, Layout_FindPart(s, s_bst_icon_00), &pos);
-        c = Layout_GetPartColorNamed(s, s_bst_icon_00);
+        Layout_ReadPartPos3(hud, Layout_FindPart(hud, s_bst_icon_00), &pos);
+        c = Layout_GetPartColorNamed(hud, s_bst_icon_00);
         float fx = pos.x, fy = pos.y;
-        k = s->f7EC & 1;
+        k = hud->f7EC & 1;
         x = (int)fx;
         y = (int)fy;
     } else {
-        Layout_ReadPartPos3(s, Layout_FindPart(s, s_bst_icon_01), &pos);
-        c = Layout_GetPartColorNamed(s, s_bst_icon_01);
+        Layout_ReadPartPos3(hud, Layout_FindPart(hud, s_bst_icon_01), &pos);
+        c = Layout_GetPartColorNamed(hud, s_bst_icon_01);
         float fx = pos.x, fy = pos.y;
-        k = s->f7EC & 1;
+        k = hud->f7EC & 1;
         x = (int)fx;
         y = (int)fy;
     }

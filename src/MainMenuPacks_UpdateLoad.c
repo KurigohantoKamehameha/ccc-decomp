@@ -4,23 +4,23 @@ extern int Pak_Request(char *, int, int, int, int);
 extern int Pak_PendingCount(void);
 extern int TexBank_Load(char *, int, int);
 extern void MainMenuPacks_Release(void);
-void MainMenuPacks_UpdateLoad(CharacterAssets *s)
+void MainMenuPacks_UpdateLoad(CharacterAssets *assets)
 {
-    switch (s->state) {
+    switch (assets->state) {
     case 1:
-        if (!Pak_Request(((char *)&s->playerPack), 0, -1, 0, 0) || !Pak_Request(((char *)&s->partnerPack), 0, -1, 0, 0)) {
-            s->state = 0;
+        if (!Pak_Request(((char *)&assets->playerPack), 0, -1, 0, 0) || !Pak_Request(((char *)&assets->partnerPack), 0, -1, 0, 0)) {
+            assets->state = 0;
             MainMenuPacks_Release();
         } else
-            s->state++;
+            assets->state++;
         break;
     case 2:
         if (!Pak_PendingCount())
-            s->state++;
+            assets->state++;
         break;
     case 3:
-        if (TexBank_Load(((char *)&s->playerTexture), (*(int *)&s->playerId) >> 16, 0) && TexBank_Load(((char *)&s->partnerTexture), (*(int *)&s->partnerId) >> 16, 0))
-            s->state++;
+        if (TexBank_Load(((char *)&assets->playerTexture), (*(int *)&assets->playerId) >> 16, 0) && TexBank_Load(((char *)&assets->partnerTexture), (*(int *)&assets->partnerId) >> 16, 0))
+            assets->state++;
         break;
     case 4:
         break;

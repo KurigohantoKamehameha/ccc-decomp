@@ -4,21 +4,21 @@ extern int BattleUnit_IsActionDone(void *), Battle_CheckDown(Battle *, void *);
 extern void BattleHud_SetHelpText(void *, void *, void *);
 extern int Battle_HasRevive(Battle *), Battle_IsHouguFieldOver(Battle *), Battle_NextAction(Battle *);
 extern void Battle_StartRevive(Battle *), Battle_StartHouguFieldEnd(Battle *);
-int Battle_UpdateFoeSkill10(Battle *b)
+int Battle_UpdateFoeSkill10(Battle *battle)
 {
     int result = 0;
-    void **units = b->units;
-    if (BattleUnit_IsActionDone(units[1]) && !Battle_CheckDown(b, 0)) {
-        BattleHud_SetHelpText(b->hud, 0, 0);
-        b->stateFlags &= ~0x40u;
-        if (Battle_HasRevive(b)) {
-            b->stateFlags |= 0x20;
-            Battle_StartRevive(b);
-        } else if (Battle_IsHouguFieldOver(b)) {
-            b->stateFlags |= 0x10;
-            Battle_StartHouguFieldEnd(b);
+    void **units = battle->units;
+    if (BattleUnit_IsActionDone(units[1]) && !Battle_CheckDown(battle, 0)) {
+        BattleHud_SetHelpText(battle->hud, 0, 0);
+        battle->stateFlags &= ~0x40u;
+        if (Battle_HasRevive(battle)) {
+            battle->stateFlags |= 0x20;
+            Battle_StartRevive(battle);
+        } else if (Battle_IsHouguFieldOver(battle)) {
+            battle->stateFlags |= 0x10;
+            Battle_StartHouguFieldEnd(battle);
         } else {
-            result = Battle_NextAction(b);
+            result = Battle_NextAction(battle);
         }
     }
     return result;

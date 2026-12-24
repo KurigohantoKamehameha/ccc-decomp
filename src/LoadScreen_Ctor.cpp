@@ -13,12 +13,13 @@ extern "C" {
 #endif
 extern M2C_UNK LoadScreen_vtable;
 
-void *LoadScreen_Ctor(LoadScreen *arg0) {
-    List_Init(arg0, 0);
-    arg0->vtable = &LoadScreen_vtable;
-    arg0->f4C = 0;
-    arg0->f50 = 0;
-    return arg0;
+void *LoadScreen_Ctor(LoadScreen *screen)
+{
+    List_Init(screen, 0);
+    screen->vtable = &LoadScreen_vtable;
+    screen->f4C = 0;
+    screen->f50 = 0;
+    return screen;
 }
 
 #ifdef __cplusplus

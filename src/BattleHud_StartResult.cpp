@@ -15,43 +15,43 @@ int Chara_GetMaxMp(int);
 int Chara_GetMaxHp(int);
 void Sound_ReleaseSe(void *, int, int);
 void FadeRect_FadeIn(void *);
-void BattleHud_StartResult(BattleHud *s, Arg arg)
+void BattleHud_StartResult(BattleHud *hud, Arg arg)
 {
-    BattleHud_OpenCmdPanel(s, -1, 1, 0, 1);
-    s->helpVisible = 0;
-    s->cmdPanelVisible = 0;
-    s->resultVisible = 1;
-    s->resultSkipped = 0;
-    *(Arg *)&s->resultLevel = arg;
-    s->resultState = 0;
-    s->resultPage = 0;
-    *((char *)s + 0x7CC) = 0;
-    *(float *)((char *)s + 0x7D4) = 0;
+    BattleHud_OpenCmdPanel(hud, -1, 1, 0, 1);
+    hud->helpVisible = 0;
+    hud->cmdPanelVisible = 0;
+    hud->resultVisible = 1;
+    hud->resultSkipped = 0;
+    *(Arg *)&hud->resultLevel = arg;
+    hud->resultState = 0;
+    hud->resultPage = 0;
+    *((char *)hud + 0x7CC) = 0;
+    *(float *)((char *)hud + 0x7D4) = 0;
     for (int i = 0; i < 2; i++) {
-        s->recoveryMarkers[i].on = 0;
-        s->damageMarkers[i].on = 0;
+        hud->recoveryMarkers[i].on = 0;
+        hud->damageMarkers[i].on = 0;
     }
-    g_Save.totalExp += s->resultExp;
+    g_Save.totalExp += hud->resultExp;
     Pad_Clear(&g_Pad);
-    s->resultFrame = 0;
-    g_ResultHasMoney = s->resultMoney > 0;
-    s->prevLevel = s->resultLevel;
+    hud->resultFrame = 0;
+    g_ResultHasMoney = hud->resultMoney > 0;
+    hud->prevLevel = hud->resultLevel;
     Battle *b = Battle_Get();
     if (!b) {
         BattleUnit **units = b->units;
-        s->prevMasterMaxMp = Chara_GetMaxMp(((int)units[2]->actor));
-        s->prevMaxHp = Chara_GetMaxHp(((int)units[0]->actor));
-        s->prevMaxMp = Chara_GetMaxMp(((int)units[0]->actor));
+        hud->prevMasterMaxMp = Chara_GetMaxMp(((int)units[2]->actor));
+        hud->prevMaxHp = Chara_GetMaxHp(((int)units[0]->actor));
+        hud->prevMaxMp = Chara_GetMaxMp(((int)units[0]->actor));
     }
-    s->f888 = g_Save.paramPoints;
+    hud->f888 = g_Save.paramPoints;
     int w = -1;
-    if (s->dropCategory != -1 && s->dropItem != -1)
+    if (hud->dropCategory != -1 && hud->dropItem != -1)
         w = 0;
     g_ResultPhase = w;
     if (g_ResultSe != -1) {
         Sound_ReleaseSe(g_Sound, g_ResultSe, 5);
         g_ResultSe = -1;
     }
-    FadeRect_FadeIn((char *)s + 0x580);
+    FadeRect_FadeIn((char *)hud + 0x580);
 }
 }

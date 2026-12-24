@@ -12,7 +12,8 @@ extern "C" {
 #endif
 extern M2C_UNK g_CharaDataList;
 
-void *CharaData_FindExact(s32 arg0, s32 arg1, s32 arg2) {
+void *CharaData_FindExact(s32 arg0, s32 arg1, s32 arg2)
+{
     void *temp_v0;
     void *var_a3;
 

@@ -16,7 +16,8 @@ M2C_UNK SvtSelect_SetState(s32, M2C_UNK *, M2C_UNK);
 extern M2C_UNK SvtSelect_Finish_method;
 extern M2C_UNK g_SvtSelectText;
 
-void SvtSelect_Unload(s32 arg0) {
+void SvtSelect_Unload(s32 arg0)
+{
     Layout_Release((void *)(arg0 + 0x50));
     TexBank_Free(0x296);
     ResTable_Remove(0x400);

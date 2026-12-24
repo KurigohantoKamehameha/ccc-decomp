@@ -26,20 +26,20 @@ int BattleUnit_IsDead(BattleUnitView *);
 void BattleUnit_StartAction(BattleUnitView *, int);
 inline BattleUnitView *At(BattleUnitView **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline unsigned char Locked(Battle *b, int i) { int r = 0; if ((i == 1 && (g_Battle->flags & 0x400)) || b->f3FC[i]) r = 1; return r; }
-int Battle_CheckUnitDown(Battle *b, int i, unsigned char quick)
+int Battle_CheckUnitDown(Battle *battle, int i, unsigned char quick)
 {
     bool r = 0;
     int pad[2];
     int *w = pad;
-    BattleUnitView *u = At((BattleUnitView **)b->units, i);
-    int locked = Locked(b, i);
+    BattleUnitView *u = At((BattleUnitView **)battle->units, i);
+    int locked = Locked(battle, i);
     if (BattleUnit_IsDead(u) && !locked) {
         if (quick)
             r = 1;
         else if (u->state != 6 && HasEffect(u, 0x14)) {
-            b->revived[i] = 1;
+            battle->revived[i] = 1;
             int n = u->Value(0x14);
-            b->reviveHpPercent[i] = n < 1 ? 1 : n;
+            battle->reviveHpPercent[i] = n < 1 ? 1 : n;
             u->Clear(0x14);
         } else {
             if (u->state != 6)

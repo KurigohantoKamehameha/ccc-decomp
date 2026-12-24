@@ -9,69 +9,69 @@ int NameEntry_IsState(void *, const char *); int Pad_IsMenuRepeat(Pad *, int); v
 }
 inline int Abs(int x) { int r = x; if ((float)r < 0.0f) r = -x; return r; }
 inline bool Same(const Pos &a, const Pos &b) { return a.row == b.row && a.col == b.col; }
-extern "C" void NameEntry_UpdateListScroll(S *s)
+extern "C" void NameEntry_UpdateListScroll(S *entry)
 {
-    if (NameEntry_IsState(s->seq, NameEntry_UpdateMessage_method))
+    if (NameEntry_IsState(entry->seq, NameEntry_UpdateMessage_method))
         return;
-    if (s->f342)
+    if (entry->f342)
         return;
-    if (s->f341 != 1)
+    if (entry->f341 != 1)
         return;
     int up = g_Pad.f[9] == 0;
     int upR = Pad_IsMenuRepeat(&g_Pad, 3);
     int dn = g_Pad.f[13] == 0;
     int dnR = Pad_IsMenuRepeat(&g_Pad, 5);
-    int old = s->cur.row;
+    int old = entry->cur.row;
     if (up | upR) {
         int v = old + 1;
-        s->cur.row = v;
+        entry->cur.row = v;
         if (v >= 21)
-            s->cur.row = up ? 0 : 20;
+            entry->cur.row = up ? 0 : 20;
     } else if (dn | dnR) {
         int v = old - 1;
-        s->cur.row = v;
+        entry->cur.row = v;
         if (v < 0)
-            s->cur.row = dn ? 20 : 0;
+            entry->cur.row = dn ? 20 : 0;
     }
-    if (old != s->cur.row)
+    if (old != entry->cur.row)
         Se_Play(2);
     int right = g_Pad.f[11] == 0;
     int rightR = Pad_IsMenuRepeat(&g_Pad, 4);
     int left = g_Pad.f[7] == 0;
     int leftR = Pad_IsMenuRepeat(&g_Pad, 2);
-    int col = s->cur.col;
+    int col = entry->cur.col;
     int moved = 0;
     if (right | rightR) {
-        if (s->f33C == 3 && s->cur.row != 0) {
+        if (entry->f33C == 3 && entry->cur.row != 0) {
             int r[2];
             r[0] = 0;
             r[1] = 0;
-            if (NameEntry_FindKanjiRow(s, s->f2A0, r) == 1) {
-                char *bar = s->bar;
+            if (NameEntry_FindKanjiRow(entry, entry->f2A0, r) == 1) {
+                char *bar = entry->bar;
                 ScrollBar_ScrollDown(bar, 1);
-                s->cur.col++;
+                entry->cur.col++;
                 moved = 1;
-                if (s->cur.col >= 5) {
-                    s->cur.col = 4;
-                    if (CharTable_GetRowLength(s->f28C, r[0]) >= 100) {
-                        if (s->cur.col >= 4) {
-                            s->f29C++;
-                            int max = NameEntry_GetScrollRows(s);
-                            if (max < s->f29C) {
+                if (entry->cur.col >= 5) {
+                    entry->cur.col = 4;
+                    if (CharTable_GetRowLength(entry->f28C, r[0]) >= 100) {
+                        if (entry->cur.col >= 4) {
+                            entry->f29C++;
+                            int max = NameEntry_GetScrollRows(entry);
+                            if (max < entry->f29C) {
                                 if (right) {
-                                    s->cur.col = 0;
-                                    s->f29C = 0;
+                                    entry->cur.col = 0;
+                                    entry->f29C = 0;
                                     ScrollBar_ToTop(bar);
                                 } else if (rightR) {
-                                    s->f29C = max;
+                                    entry->f29C = max;
                                     ScrollBar_ToEnd(bar);
                                     moved = 0;
                                 }
                             }
                         }
                     } else if (right) {
-                        s->cur.col = 0;
-                        s->f29C = 0;
+                        entry->cur.col = 0;
+                        entry->f29C = 0;
                         ScrollBar_ToTop(bar);
                     } else {
                         moved = 0;
@@ -79,27 +79,27 @@ extern "C" void NameEntry_UpdateListScroll(S *s)
                 }
             }
         } else {
-            s->cur.col = col + 1;
-            if (s->cur.col >= 5)
-                s->cur.col = right ? 0 : 4;
+            entry->cur.col = col + 1;
+            if (entry->cur.col >= 5)
+                entry->cur.col = right ? 0 : 4;
         }
     } else if (left | leftR) {
-        if (s->f33C == 3 && s->cur.row != 0) {
-            char *bar = s->bar;
+        if (entry->f33C == 3 && entry->cur.row != 0) {
+            char *bar = entry->bar;
             ScrollBar_ScrollUp(bar, 1);
-            s->cur.col--;
+            entry->cur.col--;
             moved = 1;
-            if (s->cur.col < 0) {
-                s->cur.col = 0;
-                if (s->cur.col <= 0) {
-                    s->f29C--;
-                    if (s->f29C < 0) {
+            if (entry->cur.col < 0) {
+                entry->cur.col = 0;
+                if (entry->cur.col <= 0) {
+                    entry->f29C--;
+                    if (entry->f29C < 0) {
                         if (left) {
-                            s->cur.col = 4;
-                            s->f29C = NameEntry_GetScrollRows(s);
+                            entry->cur.col = 4;
+                            entry->f29C = NameEntry_GetScrollRows(entry);
                             ScrollBar_ToEnd(bar);
                         } else {
-                            s->f29C = 0;
+                            entry->f29C = 0;
                             ScrollBar_ToTop(bar);
                             moved = 0;
                         }
@@ -107,28 +107,28 @@ extern "C" void NameEntry_UpdateListScroll(S *s)
                 }
             }
         } else {
-            s->cur.col = col - 1;
-            if (s->cur.col < 0)
-                s->cur.col = left ? 4 : 0;
+            entry->cur.col = col - 1;
+            if (entry->cur.col < 0)
+                entry->cur.col = left ? 4 : 0;
         }
     }
-    if (col != s->cur.col)
+    if (col != entry->cur.col)
         moved = 1;
     if (moved == 1)
         Se_Play(2);
-    if (old == 0 && s->cur.row != 0) {
-        int d = s->f338 - s->cur.col;
+    if (old == 0 && entry->cur.row != 0) {
+        int d = entry->f338 - entry->cur.col;
         if (d < 0)
-            ScrollBar_ScrollDown(s->bar, Abs(d));
+            ScrollBar_ScrollDown(entry->bar, Abs(d));
         else if (d > 0)
-            ScrollBar_ScrollUp(s->bar, Abs(d));
-        s->f338 = s->cur.col;
+            ScrollBar_ScrollUp(entry->bar, Abs(d));
+        entry->f338 = entry->cur.col;
     }
-    if (old != 0 && s->cur.row == 0)
-        s->f338 = s->cur.col;
-    if (Same(s->prev, s->cur))
-        Layout_ShowPartNamed(&s->lay, s_tab_add, 0);
+    if (old != 0 && entry->cur.row == 0)
+        entry->f338 = entry->cur.col;
+    if (Same(entry->prev, entry->cur))
+        Layout_ShowPartNamed(&entry->lay, s_tab_add, 0);
     else
-        Layout_ShowPartNamed(&s->lay, s_tab_add, 1);
-    Layout_SetPartOffsetNamed(&s->lay, s_select_base_add, s->f2F0);
+        Layout_ShowPartNamed(&entry->lay, s_tab_add, 1);
+    Layout_SetPartOffsetNamed(&entry->lay, s_select_base_add, entry->f2F0);
 }

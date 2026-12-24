@@ -8,27 +8,27 @@ typedef struct {
 } Param;
 
 extern int Chara_GetKind(Actor *);
-float Chara_GetMpPercent(Actor *s)
+float Chara_GetMpPercent(Actor *actor)
 {
     float result = 0;
-    if (s->data)
-        switch (Chara_GetKind(s)) {
+    if (actor->data)
+        switch (Chara_GetKind(actor)) {
         case 0: {
-            Param *p = s->data;
+            Param *p = actor->data;
             int max = p->smallMax;
             if (max)
                 result = ((float)p->small / (float)max) * 100.0f;
             break;
         }
         case 1: {
-            Param *p = s->data;
+            Param *p = actor->data;
             int max = p->max;
             if (max)
                 result = ((float)p->current / (float)max) * 100.0f;
             break;
         }
         case 2: {
-            Param *p = s->data;
+            Param *p = actor->data;
             int max = p->max;
             if (max)
                 result = ((float)p->current / (float)max) * 100.0f;

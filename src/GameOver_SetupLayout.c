@@ -19,7 +19,6 @@ int Task_SetPriority();
 int List_PushBack();
 
 void GameOver_SetupLayout(int param_1)
-
 {
   uint uVar1;
   uint *puVar2;

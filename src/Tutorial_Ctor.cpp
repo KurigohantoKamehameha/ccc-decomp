@@ -17,19 +17,20 @@ extern void *g_Tutorial;
 extern s32 g_TaskList;
 extern M2C_UNK Tutorial_vtable;
 
-void *Tutorial_Ctor(Tutorial *arg0, s32 arg1) {
-    List_Init(arg0, 0);
-    arg0->vtable = &Tutorial_vtable;
-    arg0->f48 = -1;
-    arg0->f50 = 0;
-    arg0->f54 = 0;
-    arg0->f58 = 0;
-    arg0->f68 = 0;
-    g_Tutorial = arg0;
-    List_PushBack(g_TaskList, (int)(arg0));
-    Task_SetPriority(arg0, 0);
-    Tutorial_SetPage(arg0, arg1);
-    return arg0;
+void *Tutorial_Ctor(Tutorial *tutorial, s32 page)
+{
+    List_Init(tutorial, 0);
+    tutorial->vtable = &Tutorial_vtable;
+    tutorial->f48 = -1;
+    tutorial->f50 = 0;
+    tutorial->f54 = 0;
+    tutorial->f58 = 0;
+    tutorial->f68 = 0;
+    g_Tutorial = tutorial;
+    List_PushBack(g_TaskList, (int)(tutorial));
+    Task_SetPriority(tutorial, 0);
+    Tutorial_SetPage(tutorial, page);
+    return tutorial;
 }
 
 #ifdef __cplusplus

@@ -7,22 +7,22 @@ extern char g_DefaultFamilyName[1], g_DefaultGivenName[1], D_089A7AF8[1];
 extern void Actor_UpdateWorldMatrix(void *);
 
 
-void Actor_SetPos(Actor *b, float x, float y, float z)
+void Actor_SetPos(Actor *actor, float x, float y, float z)
 {
     Vec3WA *v;
-    b->pos.x = x;
-    b->pos.y = y;
-    b->pos.z = z;
-    b->position.x = x;
-    b->position.y = y;
-    b->position.z = z;
-    v = &b->position;
+    actor->pos.x = x;
+    actor->pos.y = y;
+    actor->pos.z = z;
+    actor->position.x = x;
+    actor->position.y = y;
+    actor->position.z = z;
+    v = &actor->position;
     if (v) {
-        b->resource.position.x = v->x;
-        b->resource.position.y = v->y;
-        b->resource.position.z = v->z;
+        actor->resource.position.x = v->x;
+        actor->resource.position.y = v->y;
+        actor->resource.position.z = v->z;
     }
-    Actor_UpdateWorldMatrix(b);
+    Actor_UpdateWorldMatrix(actor);
 }
 
 }

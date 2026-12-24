@@ -8,14 +8,13 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 void LookAt_Init(float param_1, void * param_2, int param_3, undefined4 param_4, undefined4 param_5);
 int func_08810A0C();
 
-void Actor_InitLookAtNpc(Actor *param_1,undefined4 param_2)
-
+void Actor_InitLookAtNpc(Actor *actor,undefined4 param_2)
 {
   void *p0;
 
-  p0 = (void *)((char *)&param_1->motion);
-  param_1->resource.shapeMotion = p0;
-  LookAt_Init(10.0,p0, (char *)&param_1->resource,param_1,param_2);
+  p0 = (void *)((char *)&actor->motion);
+  actor->resource.shapeMotion = p0;
+  LookAt_Init(10.0,p0, (char *)&actor->resource,actor,param_2);
   func_08810A0C(p0);
   return;
 }

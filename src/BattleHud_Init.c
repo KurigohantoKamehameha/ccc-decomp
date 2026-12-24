@@ -32,7 +32,7 @@ struct BattleHud *BattleHud_Init(struct BattleHud *hud)
   FadeRect_Ctor(hud->messageFade,0xc0000000,2,0,0);
   PopupDialog_Ctor(hud->dialog);
   FileBuf_Ctor(hud->text);
-  HudHelp_Ctor(&hud->f720);
+  HudHelp_Ctor(&hud->helpFrame);
   HudText_Ctor(&hud->message);
   hud->f858 = 0;
   hud->f854 = 0;

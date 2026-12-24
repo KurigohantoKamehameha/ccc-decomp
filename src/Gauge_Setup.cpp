@@ -3,12 +3,12 @@
 extern "C" void Gauge_SetImage(Gauge *, int);
 extern "C" void Gauge_SetRate(Gauge *, float);
 extern "C" void Gauge_SetPos(Gauge *, void *);
-extern "C" void Gauge_Setup(Gauge *s, const Vec2W *v, void *src, int a, int b, int c, float f)
+extern "C" void Gauge_Setup(Gauge *gauge, const Vec2W *v, void *src, int a, int layer, int priority, float f)
 {
-    Gauge_SetImage(s, a);
-    Gauge_SetRate(s, f);
-    Gauge_SetPos(s, src);
-    (*(Vec2W *)&s->width) = *v;
-    s->layer = b;
-    s->priority = c;
+    Gauge_SetImage(gauge, a);
+    Gauge_SetRate(gauge, f);
+    Gauge_SetPos(gauge, src);
+    (*(Vec2W *)&gauge->width) = *v;
+    gauge->layer = layer;
+    gauge->priority = priority;
 }

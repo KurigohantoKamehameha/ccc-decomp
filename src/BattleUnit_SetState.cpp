@@ -30,104 +30,104 @@ inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k
 inline bool Any(BattleUnit *u) { int n = 0; for (int i = 0; i < 7; i++) if (Bt((const int (*)[3])((Fl *)u->effects), i, 0x18)) n++; return n > 0; }
 inline int Cmd(Battle *b, int i) { int *p = b->actions; p += i; return *p; }
 inline void Vis(Actor *a, unsigned char v) { a->resource.f1C0 = v; }
-extern "C" void BattleUnit_SetState(BattleUnitView *s, int st, int arg)
+extern "C" void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
 {
     if (st < 0 || st >= 0x29) return;
-    if ((st == 1 || st == 2) && (s->kind == 0x28 || s->kind == 0x27)) return;
+    if ((st == 1 || st == 2) && (unit->kind == 0x28 || unit->kind == 0x27)) return;
 
-    if (s->kind == 0x19 && s->master && s->master->kind == 6 && s->state == 0x1F) BattleUnit_Show((BattleUnitView *)s->master, 0, 0, 0);
-    if (s->kind == 0x15 && s->state == 0x1F && s->foe) BattleUnit_ClearEvents(s->foe, 0);
-    if (s->positionSaved && s->state != st && Battle_Get()) { (*(V *)&s->position) = (*(V *)&s->savedPosition); BattleUnit_SetTurnTarget(s, 1, 1); s->positionSaved = 0; }
+    if (unit->kind == 0x19 && unit->master && unit->master->kind == 6 && unit->state == 0x1F) BattleUnit_Show((BattleUnitView *)unit->master, 0, 0, 0);
+    if (unit->kind == 0x15 && unit->state == 0x1F && unit->foe) BattleUnit_ClearEvents(unit->foe, 0);
+    if (unit->positionSaved && unit->state != st && Battle_Get()) { (*(V *)&unit->position) = (*(V *)&unit->savedPosition); BattleUnit_SetTurnTarget(unit, 1, 1); unit->positionSaved = 0; }
 
     int hit = 0;
     if (st == 0x1F) {
-        int k = s->kind, cur = s->state;
+        int k = unit->kind, cur = unit->state;
         if (k == 0x11 || k == 0x13 || k == 0x15 || k == 0x16 || k == 0x23 || k == 0x27 || k == 0x20 || k == 0x22 || k == 0x28 || k == 0x29 || k == 0x24 || k == 0x25 || k == 0x14 || k == 0x26 || k == 0x12 || k == 0x21 || k == 0x2D) hit = 1;
-        if (cur != st) (*(int *)((char *)s + 0x12A0))++;
+        if (cur != st) (*(int *)((char *)unit + 0x12A0))++;
     }
-    if ((s->kind == 0x12 || s->kind == 0x21) && st == 0x1F && s->state != st) Layout_PlayMotion((int *)s->layout, 0, 1, 0);
-    if ((s->kind == 0x12 || s->kind == 0x21) && (st == 0x1D)) hit = 1;
-    if ((s->kind == 0x24) && (st == 0x18 || st == 0x1A)) hit = 1;
-    if ((s->kind == 0x25) && (st == 0x18 || st == 0x1A)) hit = 1;
-    if ((s->kind == 0x26) && (st == 0x18 || st == 0x1A)) hit = 1;
-    if ((s->kind == 0x13) && (st == 0x1C)) hit = 1;
-    if ((s->kind == 0x14) && (st == 0x18)) hit = 1;
-    if ((s->kind == 0x22) && (st == 0x18 || st == 0x19)) hit = 1;
-    if ((s->kind == 0x23) && (st == 0x14 || st == 0x15 || st == 0x18 || st == 0x19 || st == 0x1A)) hit = 1;
-    if ((s->kind == 0x27 || s->kind == 0x20) && (st == 0x18 || st == 0x1A)) hit = 1;
-    if ((s->kind == 0x29) && (st == 0x19)) hit = 1;
-    if ((s->kind == 0x28) && (st == 0x18 || st == 0x19 || st == 0x1A)) hit = 1;
-    if ((s->kind == 0x10) && (st == 0x19)) hit = 1;
-    if ((s->kind == 0x61 || s->kind == 0x62 || s->kind == 0x63 || s->kind == 0x64 || s->kind == 0x65) && (st == 0x18)) hit = 1;
-    if ((s->kind == 0x11) && (st == 0x1A || st == 0x1B)) hit = 1;
-    if (hit && !s->positionSaved) {
+    if ((unit->kind == 0x12 || unit->kind == 0x21) && st == 0x1F && unit->state != st) Layout_PlayMotion((int *)unit->layout, 0, 1, 0);
+    if ((unit->kind == 0x12 || unit->kind == 0x21) && (st == 0x1D)) hit = 1;
+    if ((unit->kind == 0x24) && (st == 0x18 || st == 0x1A)) hit = 1;
+    if ((unit->kind == 0x25) && (st == 0x18 || st == 0x1A)) hit = 1;
+    if ((unit->kind == 0x26) && (st == 0x18 || st == 0x1A)) hit = 1;
+    if ((unit->kind == 0x13) && (st == 0x1C)) hit = 1;
+    if ((unit->kind == 0x14) && (st == 0x18)) hit = 1;
+    if ((unit->kind == 0x22) && (st == 0x18 || st == 0x19)) hit = 1;
+    if ((unit->kind == 0x23) && (st == 0x14 || st == 0x15 || st == 0x18 || st == 0x19 || st == 0x1A)) hit = 1;
+    if ((unit->kind == 0x27 || unit->kind == 0x20) && (st == 0x18 || st == 0x1A)) hit = 1;
+    if ((unit->kind == 0x29) && (st == 0x19)) hit = 1;
+    if ((unit->kind == 0x28) && (st == 0x18 || st == 0x19 || st == 0x1A)) hit = 1;
+    if ((unit->kind == 0x10) && (st == 0x19)) hit = 1;
+    if ((unit->kind == 0x61 || unit->kind == 0x62 || unit->kind == 0x63 || unit->kind == 0x64 || unit->kind == 0x65) && (st == 0x18)) hit = 1;
+    if ((unit->kind == 0x11) && (st == 0x1A || st == 0x1B)) hit = 1;
+    if (hit && !unit->positionSaved) {
         V t, z; V *pt = &t, *pz = &z;
-        s->positionSaved = 1; s->PutPos(&t);
-        (*(V *)&s->savedPosition) = t;
+        unit->positionSaved = 1; unit->PutPos(&t);
+        (*(V *)&unit->savedPosition) = t;
         z.x = 0.0f; z.y = 0.0f; z.z = 0.0f;
-        (*(V *)&s->position) = z;
+        (*(V *)&unit->position) = z;
         t.x = 0.0f; t.y = 0.0f; t.z = 0.0f;
-        (*(V *)(V *)&s->rotation) = t;
-        Actor_SetRotationVec(s->actor, (V *)&s->rotation);
-        BattleUnit_SetTurnTarget(s, 0, 0);
-        BattleUnit_Update(s);
+        (*(V *)(V *)&unit->rotation) = t;
+        Actor_SetRotationVec(unit->actor, (V *)&unit->rotation);
+        BattleUnit_SetTurnTarget(unit, 0, 0);
+        BattleUnit_Update(unit);
     }
-    if (s->kind == 0x12 && st == 0x1C) {
+    if (unit->kind == 0x12 && st == 0x1C) {
         Battle *b = Battle_Get();
-        if (b) { int c = Cmd(b, b->actionIdx); if (c != 11 && c != 12) BattleUnit_Show(s, 0, 1, 0); }
+        if (b) { int c = Cmd(b, b->actionIdx); if (c != 11 && c != 12) BattleUnit_Show(unit, 0, 1, 0); }
     }
-    if (!(s->state >= 0x24 && s->state < 0x29)) s->lastState = s->state;
-    s->state = st;
-    s->frame = 0;
-    List_ClearNoFail_0899EFF8(&s->pendingEntries);
-    List_ClearNoFail_0899FA78(&s->messages);
-    List_ClearNoFail_0899F058(&s->cameraEvents);
-    List_ClearNoFail_0899F0B8(&s->events11DC);
-    List_ClearNoFail_0899F118(&s->events11E0);
-    List_ClearNoFail_0899F178(&s->events11E8);
-    List_ClearNoFail_0899F1D8(&s->events11EC);
-    List_ClearNoFail_0899F238(&s->effectEvents);
-    List_ClearNoFail_0899F298(&s->events11F4);
-    List_ClearNoFail_0899F2F8(&s->events11F8);
-    List_ClearNoFail_0899F358(&s->events11FC);
-    List_ClearNoFail_0899F3B8(&s->events1200);
-    List_ClearNoFail_0899F418(&s->handEvents);
-    List_ClearNoFail_0899F478(&s->weaponEvents);
-    List_ClearNoFail_0899F4D8(&s->events120C);
-    List_ClearNoFail_0899F538(&s->events1210);
-    List_ClearNoFail_0899F598(&s->events1214);
-    List_ClearNoFail_0899F5F8(&s->events1218);
-    List_ClearNoFail_0899F658(&s->events121C);
-    List_ClearNoFail_0899F6B8(&s->events1220);
-    List_ClearNoFail_0899F718(&s->events1224);
-    List_ClearNoFail_0899F778(&s->events1228);
-    List_ClearNoFail_0899F7D8(&s->events122C);
-    List_ClearNoFail_0899F838(&s->moveEvents);
-    List_ClearNoFail_0899F898(&s->events1234);
-    List_ClearNoFail_0899F8F8(&s->events1238);
-    List_ClearNoFail_0899F958(&s->events123C);
-    List_ClearNoFail_0899F9B8(&s->textEvents);
-    List_ClearNoFail_0899FA18(&s->events1244);
-    s->held = 0;
-    Actor_SetSpeed(s->actor, 1.0f);
+    if (!(unit->state >= 0x24 && unit->state < 0x29)) unit->lastState = unit->state;
+    unit->state = st;
+    unit->frame = 0;
+    List_ClearNoFail_0899EFF8(&unit->pendingEntries);
+    List_ClearNoFail_0899FA78(&unit->messages);
+    List_ClearNoFail_0899F058(&unit->cameraEvents);
+    List_ClearNoFail_0899F0B8(&unit->events11DC);
+    List_ClearNoFail_0899F118(&unit->events11E0);
+    List_ClearNoFail_0899F178(&unit->events11E8);
+    List_ClearNoFail_0899F1D8(&unit->events11EC);
+    List_ClearNoFail_0899F238(&unit->effectEvents);
+    List_ClearNoFail_0899F298(&unit->events11F4);
+    List_ClearNoFail_0899F2F8(&unit->events11F8);
+    List_ClearNoFail_0899F358(&unit->events11FC);
+    List_ClearNoFail_0899F3B8(&unit->events1200);
+    List_ClearNoFail_0899F418(&unit->handEvents);
+    List_ClearNoFail_0899F478(&unit->weaponEvents);
+    List_ClearNoFail_0899F4D8(&unit->events120C);
+    List_ClearNoFail_0899F538(&unit->events1210);
+    List_ClearNoFail_0899F598(&unit->events1214);
+    List_ClearNoFail_0899F5F8(&unit->events1218);
+    List_ClearNoFail_0899F658(&unit->events121C);
+    List_ClearNoFail_0899F6B8(&unit->events1220);
+    List_ClearNoFail_0899F718(&unit->events1224);
+    List_ClearNoFail_0899F778(&unit->events1228);
+    List_ClearNoFail_0899F7D8(&unit->events122C);
+    List_ClearNoFail_0899F838(&unit->moveEvents);
+    List_ClearNoFail_0899F898(&unit->events1234);
+    List_ClearNoFail_0899F8F8(&unit->events1238);
+    List_ClearNoFail_0899F958(&unit->events123C);
+    List_ClearNoFail_0899F9B8(&unit->textEvents);
+    List_ClearNoFail_0899FA18(&unit->events1244);
+    unit->held = 0;
+    Actor_SetSpeed(unit->actor, 1.0f);
     switch (st) {
     case 1: case 2:
-        s->moveTime = 0; s->moveLength = s->frames; (*(V *)&s->moveStart) = (*(V *)&s->position);
-        if (s->state == 1) {
-            if (!CharaId_HasAdvanceCam(s->kind)) { V p, h, n, d; V *w = &d, *pp = &p; BattleUnit_GetForward(s, w); Nrm(n, d); Mul(h, n, s->speed); Add(p, (*(V *)&s->position), h); (*(V *)&s->moveTarget) = p; }
-            else BattleUnit_StartMotionCamera(s, 0x3EB);
-        } else if (!CharaId_HasReturnCam(s->kind)) { V p, h, m, n, d; V *w = &d, *pp = &p; BattleUnit_GetForward(s, w); Nrm(n, d); m.x = -n.x; m.y = -n.y; m.z = -n.z; Mul(h, m, s->speed); Add(p, (*(V *)&s->position), h); (*(V *)&s->moveTarget) = p; }
+        unit->moveTime = 0; unit->moveLength = unit->frames; (*(V *)&unit->moveStart) = (*(V *)&unit->position);
+        if (unit->state == 1) {
+            if (!CharaId_HasAdvanceCam(unit->kind)) { V p, h, n, d; V *w = &d, *pp = &p; BattleUnit_GetForward(unit, w); Nrm(n, d); Mul(h, n, unit->speed); Add(p, (*(V *)&unit->position), h); (*(V *)&unit->moveTarget) = p; }
+            else BattleUnit_StartMotionCamera(unit, 0x3EB);
+        } else if (!CharaId_HasReturnCam(unit->kind)) { V p, h, m, n, d; V *w = &d, *pp = &p; BattleUnit_GetForward(unit, w); Nrm(n, d); m.x = -n.x; m.y = -n.y; m.z = -n.z; Mul(h, m, unit->speed); Add(p, (*(V *)&unit->position), h); (*(V *)&unit->moveTarget) = p; }
     case 3: break;
-    case 6: BattleUnit_DeleteEffects(s, 4); break;
-    case 8: if (s->kind == 0x29) BattleUnit_CreateEffect(s, 0x336601E, 0, -1, 1, 4); break;
+    case 6: BattleUnit_DeleteEffects(unit, 4); break;
+    case 8: if (unit->kind == 0x29) BattleUnit_CreateEffect(unit, 0x336601E, 0, -1, 1, 4); break;
     }
-    int ac = arg; if (ac == 0) ac = BattleUnit_PlayStateMotion(s, s->state);
-    if (ac != 0x3E8) BattleUnit_PlayMotion(s, ac, 0);
-    Vis(s->actor, 0);
-    if (s->state >= 0x24 && s->state < 0x29) BattleUnit_Update(s);
-    if (s->state == 4 && BattleUnit_IsServant(s) && !Any((BattleUnit *)s)) BattleUnit_PlayActionVoice(s, 7);
-    else if (s->state == 7 && BattleUnit_IsServant(s)) BattleUnit_PlayVoice(s, 0x15, 0);
-    else if (s->state == 6) BattleUnit_PlayVoice(s, 9, 0);
-    if (s->state == 4 || s->state == 5) Actor_SetBlinkMode(s->actor, 1);
-    else if (s->lastState == 4 || s->state == 5) { if (Battle_Get()) Actor_SetBlinkMode(s->actor, 2); else Actor_SetBlinkMode(s->actor, 0); }
+    int ac = arg; if (ac == 0) ac = BattleUnit_PlayStateMotion(unit, unit->state);
+    if (ac != 0x3E8) BattleUnit_PlayMotion(unit, ac, 0);
+    Vis(unit->actor, 0);
+    if (unit->state >= 0x24 && unit->state < 0x29) BattleUnit_Update(unit);
+    if (unit->state == 4 && BattleUnit_IsServant(unit) && !Any((BattleUnit *)unit)) BattleUnit_PlayActionVoice(unit, 7);
+    else if (unit->state == 7 && BattleUnit_IsServant(unit)) BattleUnit_PlayVoice(unit, 0x15, 0);
+    else if (unit->state == 6) BattleUnit_PlayVoice(unit, 9, 0);
+    if (unit->state == 4 || unit->state == 5) Actor_SetBlinkMode(unit->actor, 1);
+    else if (unit->lastState == 4 || unit->state == 5) { if (Battle_Get()) Actor_SetBlinkMode(unit->actor, 2); else Actor_SetBlinkMode(unit->actor, 0); }
 }

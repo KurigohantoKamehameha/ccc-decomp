@@ -8,7 +8,8 @@ extern "C" {
 #endif
 extern s32 g_BattleFadeEffect;
 
-void BattleFade_Dtor(s32 arg0, s32 arg1) {
+void BattleFade_Dtor(s32 arg0, s32 arg1)
+{
     if (arg0 != 0) {
         g_BattleFadeEffect = 0;
         if (arg1 & 1) {

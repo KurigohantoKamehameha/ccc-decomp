@@ -3,20 +3,20 @@
 #include "game/battle_unit.h"
 extern "C" void BattleUnit_UpdateMove(BattleUnit *), BattleUnit_UpdateTurn(BattleUnit *), Actor_SetPosVec(Actor *, Vec3W *),
     Actor_SetRotationVec(Actor *, Vec3W *), func_08810A0C(void *);
-extern "C" void BattleUnit_UpdateTransform(BattleUnit *s)
+extern "C" void BattleUnit_UpdateTransform(BattleUnit *unit)
 {
-    Vec3W *a = ((Vec3W *)&s->position), *b = ((Vec3W *)&s->rotation);
-    if (!s->ready) {
-        (*(Vec3W *)&s->actor->prevPosition) = *a;
-        (*(Vec3W *)&s->actor->prevRot) = *b;
+    Vec3W *a = ((Vec3W *)&unit->position), *b = ((Vec3W *)&unit->rotation);
+    if (!unit->ready) {
+        (*(Vec3W *)&unit->actor->prevPosition) = *a;
+        (*(Vec3W *)&unit->actor->prevRot) = *b;
     }
-    BattleUnit_UpdateMove(s);
-    BattleUnit_UpdateTurn(s);
-    Actor_SetPosVec(s->actor, a);
-    Actor_SetRotationVec(s->actor, b);
-    if (s->ready) {
-        s->ready = 0;
-        if (s->actor)
-            func_08810A0C(((char *)&s->actor->motion));
+    BattleUnit_UpdateMove(unit);
+    BattleUnit_UpdateTurn(unit);
+    Actor_SetPosVec(unit->actor, a);
+    Actor_SetRotationVec(unit->actor, b);
+    if (unit->ready) {
+        unit->ready = 0;
+        if (unit->actor)
+            func_08810A0C(((char *)&unit->actor->motion));
     }
 }

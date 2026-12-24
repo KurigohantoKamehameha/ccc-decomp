@@ -10,9 +10,10 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 void LoadScreen_SetMode(int);
-void TitleAdvice_Start(TitleAdvice *arg0) {
-    arg0->f4C = 0;
-    arg0->f50 = 0xA;
+void TitleAdvice_Start(TitleAdvice *advice)
+{
+    advice->f4C = 0;
+    advice->f50 = 0xA;
     LoadScreen_SetMode(1);
 }
 

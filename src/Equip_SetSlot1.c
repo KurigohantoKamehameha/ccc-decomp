@@ -1,12 +1,12 @@
 #include "game/save.h"
 int Equip_IsSlot1Locked(int, int); void *Actor_FindByKind(int); void Master_SetEquip(void *, void *, int, int, unsigned char);
-int Equip_SetSlot1(int a, int b)
+int Equip_SetSlot1(int equip1Category, int equip1Id)
 {
     void *act;
-    if (Equip_IsSlot1Locked(a, b)) return 0;
-    g_Save.equip1Category = a;
-    g_Save.equip1Id = b;
+    if (Equip_IsSlot1Locked(equip1Category, equip1Id)) return 0;
+    g_Save.equip1Category = equip1Category;
+    g_Save.equip1Id = equip1Id;
     act = Actor_FindByKind(0);
-    if (act) Master_SetEquip(act, (void *)1, a, b, (g_GameState.flags & 0x40) != 0);
+    if (act) Master_SetEquip(act, (void *)1, equip1Category, equip1Id, (g_GameState.flags & 0x40) != 0);
     return 1;
 }

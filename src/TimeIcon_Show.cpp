@@ -14,7 +14,8 @@ extern "C" {
 extern s32 g_SurfaceHidden;
 extern s32 g_LayoutHidden;
 
-void TimeIcon_Show(s32 arg0) {
+void TimeIcon_Show(s32 arg0)
+{
     s32 temp_s1;
     u32 var_a2;
     void *var_a1;

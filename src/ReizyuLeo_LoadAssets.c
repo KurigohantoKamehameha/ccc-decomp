@@ -14,7 +14,6 @@ int Layout_Setup();
 int Task_SetPriority();
 
 int ReizyuLeo_LoadAssets(int param_1)
-
 {
   int iVar1;
   int iVar2;

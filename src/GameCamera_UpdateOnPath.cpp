@@ -20,7 +20,7 @@ Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); const Vec3 *
 int Segment_ClosestPoint(Vec3WA *, Vec3WA *, Vec3WA *, Vec3WA *); void GameCamera_ClampYaw(GameCamera *, Vec3WA *);
 }
 inline void operator+=(Vec3WA &a, const Vec3WA &b) { Vec3WA n; Vec3WA *p = &n; Add(n, a, b); a = n; }
-extern "C" void GameCamera_UpdateOnPath(GameCamera *o)
+extern "C" void GameCamera_UpdateOnPath(GameCamera *camera)
 {
     Vec3WA p, d, seg[2], c, eye, at, pos;
     int count;
@@ -28,11 +28,11 @@ extern "C" void GameCamera_UpdateOnPath(GameCamera *o)
     pos.y = 0.0f;
     pos.z = 0.0f;
     Vec3WA *pp = &pos;
-    Actor *a = Actor_FindByKind(o->actorKind);
+    Actor *a = Actor_FindByKind(camera->actorKind);
     if (!a)
         return;
     Actor_GetPos(a, &p);
-    const Vec3 *q = Field_GetPoint(o->pathId, &count);
+    const Vec3 *q = Field_GetPoint(camera->pathId, &count);
     if (!q)
         return;
     float best = 999999.9f;
@@ -58,25 +58,25 @@ extern "C" void GameCamera_UpdateOnPath(GameCamera *o)
             n = 1;
         }
     }
-    if (o->mode == 9) {
-        Add(n2, pos, (*(Vec3WA *)&o->eyeOffset));
+    if (camera->mode == 9) {
+        Add(n2, pos, (*(Vec3WA *)&camera->eyeOffset));
         eye = n2;
-        Add(n2, p, o->f360);
+        Add(n2, p, camera->f360);
         at = n2;
-        GameCamera_ClampYaw(o, &at);
+        GameCamera_ClampYaw(camera, &at);
     } else {
         Vec3WA dir;
-        Sub(n3, o->f360, o->f370);
+        Sub(n3, camera->f360, camera->f370);
         d = n3;
         float len = Len(d);
         Nrm(dir, d);
         Mul(n3, dir, -len);
         d = n3;
-        pos += (*(Vec3WA *)&o->eyeOffset);
+        pos += (*(Vec3WA *)&camera->eyeOffset);
         Add(n3, pos, d);
         eye = n3;
         at = pos;
     }
-    o->eye = eye;
-    o->target = at;
+    camera->eye = eye;
+    camera->target = at;
 }

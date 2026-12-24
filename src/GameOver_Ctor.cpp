@@ -15,17 +15,18 @@ extern "C" {
 void * PopupDialog_CtorEx(void *, int, int);
 extern M2C_UNK GameOver_vtable;
 
-void *GameOver_Ctor(GameOver *arg0) {
-    List_Init(arg0, 0);
-    arg0->vtable = &GameOver_vtable;
-    PopupDialog_CtorEx(((void *)((char *)&arg0->dialog)), 3, 1);
-    FileBuf_Ctor(((void *)((char *)&arg0->text)));
-    arg0->mob = 0;
-    arg0->flags = 0;
-    arg0->result = 0;
-    arg0->f58 = 0;
-    arg0->loadStep = 0;
-    return arg0;
+void *GameOver_Ctor(GameOver *over)
+{
+    List_Init(over, 0);
+    over->vtable = &GameOver_vtable;
+    PopupDialog_CtorEx(((void *)((char *)&over->dialog)), 3, 1);
+    FileBuf_Ctor(((void *)((char *)&over->text)));
+    over->mob = 0;
+    over->flags = 0;
+    over->result = 0;
+    over->f58 = 0;
+    over->loadStep = 0;
+    return over;
 }
 
 #ifdef __cplusplus

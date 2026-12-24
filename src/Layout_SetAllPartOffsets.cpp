@@ -1,10 +1,10 @@
 #include "game/layout_funcs.h"
 
-extern "C" void Layout_SetAllPartOffsets(Layout *l, const Vec2 *offset)
+extern "C" void Layout_SetAllPartOffsets(Layout *layout, const Vec2 *offset)
 {
     int i;
-    if (!l->parts)
+    if (!layout->parts)
         return;
-    for (i = 0; i < l->partCount; i++)
-        Layout_SetPartOffset(l, i, offset);
+    for (i = 0; i < layout->partCount; i++)
+        Layout_SetPartOffset(layout, i, offset);
 }

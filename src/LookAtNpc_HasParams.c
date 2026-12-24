@@ -7,7 +7,6 @@ undefined4 LookAtNpc_FindInTable1(int param_1,undefined4 *param_2,undefined4 *pa
 undefined4 LookAtNpc_FindInTable2(int param_1,undefined4 *param_2,undefined4 *param_3);
 
 undefined4 LookAtNpc_HasParams(undefined4 param_1)
-
 {
   int iVar1;
   undefined4 uVar2;

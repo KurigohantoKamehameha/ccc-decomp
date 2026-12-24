@@ -1,10 +1,10 @@
 #include "game/funcs.h"
 #include "game/item_param.h"
-extern "C" int Equip_GetSkillName(EquipParam *p0)
+extern "C" int Equip_GetSkillName(EquipParam *equip)
 {
-    if (p0 == 0) {
+    if (equip == 0) {
         return 0;
     }
-    int result = ChaData_Text0(p0->skill1);
+    int result = ChaData_Text0(equip->skill1);
     return result;
 }

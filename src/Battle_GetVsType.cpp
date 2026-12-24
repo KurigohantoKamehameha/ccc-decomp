@@ -29,10 +29,10 @@ inline int Both(Battle *b, int *k, Actor *d) {
     if (k[0] == 0x2F || k[1] == 0x2F) return 1;
     return Main(b, k[1], d);
 }
-int Battle_GetVsType(Battle *b)
+int Battle_GetVsType(Battle *battle)
 {
     int kinds[4];
-    BattleUnit **us = b->units;
+    BattleUnit **us = battle->units;
     BattleUnit *u;
     int k;
     for (int i = 0; i < 4; i++) {
@@ -58,7 +58,7 @@ int Battle_GetVsType(Battle *b)
     if (!a)
         r = 2;
     else if (ka == 1 && kc == 1)
-        r = Both(b, kinds, d);
+        r = Both(battle, kinds, d);
     else
         r = Def(kinds[1]);
     return r;

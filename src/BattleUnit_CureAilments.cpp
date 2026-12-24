@@ -12,95 +12,95 @@ inline bool Get(const EffectGroup *f, int q, int r) { return (f->flags[q] & (1 <
 inline int GetI(const int *p, int k) { return p[k]; }
 inline bool K1(const BattleUnitView *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&u->effects[n], q, r); }
 inline int T1(const BattleUnitView *u, int n, int k) { return GetI(u->effectTypes[n], k); }
-extern "C" bool BattleUnit_CureAilments(BattleUnitView *u, int kind)
+extern "C" bool BattleUnit_CureAilments(BattleUnitView *unit, int kind)
 {
     bool r = false;
     int i, j;
-    if (kind != 0 || !(u->ailmentFlags & 1)) {
-        r = u->ailmentFlags != 0;
-        BattleUnit_ClearAilment(u);
+    if (kind != 0 || !(unit->ailmentFlags & 1)) {
+        r = unit->ailmentFlags != 0;
+        BattleUnit_ClearAilment(unit);
     }
     if (kind == 1 || kind == 2) {
-        if (!r && u->f17C > 0)
+        if (!r && unit->f17C > 0)
             r = true;
-        u->f17C = 0;
-        BattleUnit_DeleteEffects(u, 4);
+        unit->f17C = 0;
+        BattleUnit_DeleteEffects(unit, 4);
         if (kind == 1) {
-            for (int i = 0, *st = u->statusTypes; i < 4; i++) {
-                if (u->Has4(i) && st[i] != 3) {
-                    if (!r && u->Any())
+            for (int i = 0, *st = unit->statusTypes; i < 4; i++) {
+                if (unit->Has4(i) && st[i] != 3) {
+                    if (!r && unit->Any())
                         r = true;
-                    u->Clear4(i);
+                    unit->Clear4(i);
                 }
             }
             for (j = 0; j < 7; j++) {
-                if (!K1(u, j, 5) || T1(u, j, 5) != 3) {
-                    if (!r && K1(u, j, 5))
+                if (!K1(unit, j, 5) || T1(unit, j, 5) != 3) {
+                    if (!r && K1(unit, j, 5))
                         r = true;
-                    u->Clear(j, 5);
+                    unit->Clear(j, 5);
                 }
-                if (!K1(u, j, 6) || T1(u, j, 6) != 3) {
-                    if (!r && K1(u, j, 6))
+                if (!K1(unit, j, 6) || T1(unit, j, 6) != 3) {
+                    if (!r && K1(unit, j, 6))
                         r = true;
-                    u->Clear(j, 6);
+                    unit->Clear(j, 6);
                 }
-                if (!K1(u, j, 7) || T1(u, j, 7) != 3) {
-                    if (!r && K1(u, j, 7))
+                if (!K1(unit, j, 7) || T1(unit, j, 7) != 3) {
+                    if (!r && K1(unit, j, 7))
                         r = true;
-                    u->Clear(j, 7);
+                    unit->Clear(j, 7);
                 }
-                if (!K1(u, j, 8) || T1(u, j, 8) != 3) {
-                    if (!r && K1(u, j, 8))
+                if (!K1(unit, j, 8) || T1(unit, j, 8) != 3) {
+                    if (!r && K1(unit, j, 8))
                         r = true;
-                    u->Clear(j, 8);
+                    unit->Clear(j, 8);
                 }
-                if (!K1(u, j, 11) || T1(u, j, 11) != 3) {
-                    if (!r && K1(u, j, 11))
+                if (!K1(unit, j, 11) || T1(unit, j, 11) != 3) {
+                    if (!r && K1(unit, j, 11))
                         r = true;
-                    u->Clear(j, 11);
+                    unit->Clear(j, 11);
                 }
-                if (!K1(u, j, 25) || T1(u, j, 25) != 3) {
-                    if (!r && K1(u, j, 25))
+                if (!K1(unit, j, 25) || T1(unit, j, 25) != 3) {
+                    if (!r && K1(unit, j, 25))
                         r = true;
-                    u->Clear(j, 25);
+                    unit->Clear(j, 25);
                 }
-                if (!K1(u, j, 28) || T1(u, j, 28) != 3) {
-                    if (!r && K1(u, j, 28))
+                if (!K1(unit, j, 28) || T1(unit, j, 28) != 3) {
+                    if (!r && K1(unit, j, 28))
                         r = true;
-                    u->Clear(j, 28);
+                    unit->Clear(j, 28);
                 }
             }
         } else if (kind == 2) {
-            if (!r && u->statusMask != 0)
+            if (!r && unit->statusMask != 0)
                 r = true;
-            u->statusMask = 0;
+            unit->statusMask = 0;
             for (i = 0; i < 4; i++) {
-                u->statusValues[i] = 0;
-                u->statusTypes[i] = 0;
+                unit->statusValues[i] = 0;
+                unit->statusTypes[i] = 0;
             }
             for (j = 0; j < 7; j++) {
-                if (!r && K1(u, j, 5))
+                if (!r && K1(unit, j, 5))
                     r = true;
-                u->Clear(j, 5);
-                if (!r && K1(u, j, 6))
+                unit->Clear(j, 5);
+                if (!r && K1(unit, j, 6))
                     r = true;
-                u->Clear(j, 6);
-                if (!r && K1(u, j, 7))
+                unit->Clear(j, 6);
+                if (!r && K1(unit, j, 7))
                     r = true;
-                u->Clear(j, 7);
-                if (!r && K1(u, j, 8))
+                unit->Clear(j, 7);
+                if (!r && K1(unit, j, 8))
                     r = true;
-                u->Clear(j, 8);
-                if (!r && K1(u, j, 11))
+                unit->Clear(j, 8);
+                if (!r && K1(unit, j, 11))
                     r = true;
-                u->Clear(j, 11);
-                if (!r && K1(u, j, 25))
+                unit->Clear(j, 11);
+                if (!r && K1(unit, j, 25))
                     r = true;
-                u->Clear(j, 25);
-                if (!r && K1(u, j, 28))
+                unit->Clear(j, 25);
+                if (!r && K1(unit, j, 28))
                     r = true;
-                u->Clear(j, 28);
-                if (!r && K1(u, j, 5))
+                unit->Clear(j, 28);
+                if (!r && K1(unit, j, 5))
                     r = true;
             }
         }

@@ -45,124 +45,124 @@ struct Ind : Layout {
     void Fill(Color c) { SetC(c); } };
 struct Group { char p[0x810]; };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170; Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3]; State st; Ind i1240, i12A0; int f1300; char r[8]; int f130C, f1310; char t[0xE28]; Group g[8]; char w[0x98]; int f6254; };
-extern "C" void InfoMatrix_UpdateOpen(S *s)
+extern "C" void InfoMatrix_UpdateOpen(S *matrix)
 {
-    Layout_Setup(&s->l50, 0x41F, 0x420, 0x13D, 0, true);
-    Layout_SetFlags(&s->l50, g_LayoutHidden);
+    Layout_Setup(&matrix->l50, 0x41F, 0x420, 0x13D, 0, true);
+    Layout_SetFlags(&matrix->l50, g_LayoutHidden);
     for (int i = 0; i < sizeof(D_089B6C50) / sizeof(D_089B6C50[0]); i++)
-        Layout_SetPartNamed(&s->l50, D_089B6C50[i].name, D_089B6C50[i].id);
-    Layout_Setup(&s->lB0, 0x420, 0x421, 0x13D, 0, true);
-    Layout_SetFlags(&s->lB0, g_LayoutHidden);
+        Layout_SetPartNamed(&matrix->l50, D_089B6C50[i].name, D_089B6C50[i].id);
+    Layout_Setup(&matrix->lB0, 0x420, 0x421, 0x13D, 0, true);
+    Layout_SetFlags(&matrix->lB0, g_LayoutHidden);
     for (int i = 0; i < sizeof(D_089B6C80) / sizeof(D_089B6C80[0]); i++)
-        Layout_SetPartNamed(&s->lB0, D_089B6C80[i].name, D_089B6C80[i].id);
+        Layout_SetPartNamed(&matrix->lB0, D_089B6C80[i].name, D_089B6C80[i].id);
     for (int i = 0; i < sizeof(g_InfoMatrixOpenParts) / sizeof(g_InfoMatrixOpenParts[0]); i++)
-        Layout_ClearPartImageNamed(&s->lB0, g_InfoMatrixOpenParts[i]);
-    Layout_Setup(&s->l110, 0x421, 0x422, 0x13D, 0, true);
-    Layout_SetFlags(&s->l110, g_LayoutHidden);
+        Layout_ClearPartImageNamed(&matrix->lB0, g_InfoMatrixOpenParts[i]);
+    Layout_Setup(&matrix->l110, 0x421, 0x422, 0x13D, 0, true);
+    Layout_SetFlags(&matrix->l110, g_LayoutHidden);
     for (int i = 0; i < sizeof(D_089B6CAC) / sizeof(D_089B6CAC[0]); i++)
-        Layout_SetPartNamed(&s->l110, D_089B6CAC[i].name, D_089B6CAC[i].id);
-    Layout_Setup(&s->l170, 0x422, 0x423, 0x13D, 0, true);
-    Layout_SetFlags(&s->l170, g_LayoutHidden);
-    Layout_SetLayer(&s->l170, 1);
+        Layout_SetPartNamed(&matrix->l110, D_089B6CAC[i].name, D_089B6CAC[i].id);
+    Layout_Setup(&matrix->l170, 0x422, 0x423, 0x13D, 0, true);
+    Layout_SetFlags(&matrix->l170, g_LayoutHidden);
+    Layout_SetLayer(&matrix->l170, 1);
     for (int i = 0; i < sizeof(D_089B6D94) / sizeof(D_089B6D94[0]); i++)
-        Layout_SetPartNamed(&s->l170, D_089B6D94[i].name, D_089B6D94[i].id);
+        Layout_SetPartNamed(&matrix->l170, D_089B6D94[i].name, D_089B6D94[i].id);
     P2 p;
     Color c;
-    MenuIndicator_Init(&s->i1240);
+    MenuIndicator_Init(&matrix->i1240);
     c.v = 0;
-    s->i1240.SetC(c);
+    matrix->i1240.SetC(c);
     p.x = 0.0f;
     p.y = 0.0f;
-    Layout_SetAllPartOffsets(&s->i1240, &p);
-    MenuIndicator_Init(&s->i12A0);
-    s->i12A0.SetC(c);
+    Layout_SetAllPartOffsets(&matrix->i1240, &p);
+    MenuIndicator_Init(&matrix->i12A0);
+    matrix->i12A0.SetC(c);
     p.x = 0.0f;
     p.y = 0.0f;
-    Layout_SetAllPartOffsets(&s->i12A0, &p);
+    Layout_SetAllPartOffsets(&matrix->i12A0, &p);
     for (int i = 0; i < 8; i++) {
-        s->s1D0[i].Init();
+        matrix->s1D0[i].Init();
         if (i == 0)
-            s->s1D0[i].SetRes(0x13D006F);
+            matrix->s1D0[i].SetRes(0x13D006F);
         else
-            s->s1D0[i].SetRes(0x13D0070);
+            matrix->s1D0[i].SetRes(0x13D0070);
     }
     for (int i = 0; i < 8; i++) {
-        Surface *f = &s->s450[i];
+        Surface *f = &matrix->s450[i];
         f->f28 = 14;
         f->f38 = 1;
         f->f34 |= g_SurfaceHidden;
         Surface_SetResource(f, -1);
     }
     for (int i = 0; i < sizeof(g_InfoMatrixNumberImages) / sizeof(g_InfoMatrixNumberImages[0]); i++)
-        Surface_SetResource(&s->s450[i], g_InfoMatrixNumberImages[i]);
+        Surface_SetResource(&matrix->s450[i], g_InfoMatrixNumberImages[i]);
     for (int i = 0; i < 5; i++) {
-        Surface *f = &s->s6D0[i];
+        Surface *f = &matrix->s6D0[i];
         f->f28 = 14;
         f->f38 = 1;
         Surface_SetResource(f, 0x134004B);
     }
     for (int i = 0; i < 8; i++) {
-        Surface *f = &s->s860[i];
+        Surface *f = &matrix->s860[i];
         f->f28 = 14;
         f->f38 = 1;
         f->f34 |= g_SurfaceHidden;
         Surface_SetResource(f, 0x13D007E);
     }
     for (int i = 0; i < 13; i++) {
-        Surface *f = &s->sAE0[i];
+        Surface *f = &matrix->sAE0[i];
         f->f28 = 14;
         f->f38 = 1;
         f->f34 |= g_SurfaceHidden;
         Surface_SetResource(f, 0x13D007E);
     }
     for (int i = 0; i < 3; i++) {
-        Surface *f = &s->sEF0[i];
+        Surface *f = &matrix->sEF0[i];
         f->f28 = 14;
         f->f38 = 1;
         f->f34 |= g_SurfaceHidden;
         Surface_SetResource(f, 0x13D007E);
     }
     for (int i = 0; i < 3; i++) {
-        Surface *f = &s->sFE0[i];
+        Surface *f = &matrix->sFE0[i];
         f->f28 = 14;
         f->f38 = 1;
         f->f34 |= g_SurfaceHidden;
         Surface_SetResource(f, 0x13D007D);
     }
-    s->s10D0.f28 = 14;
-    s->s10D0.f38 = 1;
-    Surface_SetResource(&s->s10D0, 0x13D0019);
-    s->s10D0.SetAlphaI(0);
-    s->s10D0.f34 &= ~g_SurfaceHidden;
+    matrix->s10D0.f28 = 14;
+    matrix->s10D0.f38 = 1;
+    Surface_SetResource(&matrix->s10D0, 0x13D0019);
+    matrix->s10D0.SetAlphaI(0);
+    matrix->s10D0.f34 &= ~g_SurfaceHidden;
     for (int i = 0; i < 3; i++) {
-        Surface *f = &s->s1120[i];
+        Surface *f = &matrix->s1120[i];
         f->f28 = 13;
         f->f38 = 1;
         Surface_SetResource(f, -1);
         f->SetAlphaI(0);
     }
-    if (s->f1310 == 0) {
-        s->f1300 = 1;
-        InfoMatrix_SelectChara(s, 0);
-        InfoMatrix_UpdateLevel(s);
-        s->f130C = 3;
-        InfoMatrix_UpdateCharaPanel(s);
+    if (matrix->f1310 == 0) {
+        matrix->f1300 = 1;
+        InfoMatrix_SelectChara(matrix, 0);
+        InfoMatrix_UpdateLevel(matrix);
+        matrix->f130C = 3;
+        InfoMatrix_UpdateCharaPanel(matrix);
     } else {
-        s->f1300 = 2;
-        Sel sel = s->st.sel;
-        if (InfoMatPop_IndexToId(s->f6254) != -1) {
-            InfoMatrix_SelectChara(s, s->f6254);
-            sel.a = s->f6254;
+        matrix->f1300 = 2;
+        Sel sel = matrix->st.sel;
+        if (InfoMatPop_IndexToId(matrix->f6254) != -1) {
+            InfoMatrix_SelectChara(matrix, matrix->f6254);
+            sel.a = matrix->f6254;
         } else
-            InfoMatrix_SelectChara(s, 0);
+            InfoMatrix_SelectChara(matrix, 0);
         sel.e = true;
-        InfoMatrix_SetParam(&s->st, &sel);
-        InfoMatrix_UpdateLevel(s);
+        InfoMatrix_SetParam(&matrix->st, &sel);
+        InfoMatrix_UpdateLevel(matrix);
     }
     for (int i = 0; i < 8; i++) {
         void *d = InfoMatrix_GetRules(InfoMatPop_IdToIndex(InfoMatPop_IndexToId(i)));
         if (d)
-            InfoMatrix_InitGroups(&s->g[i], i, d);
+            InfoMatrix_InitGroups(&matrix->g[i], i, d);
     }
-    InfoMatrix_SetState(&s->st, InfoMatrix_UpdateMain_method, 0);
+    InfoMatrix_SetState(&matrix->st, InfoMatrix_UpdateMain_method, 0);
 }

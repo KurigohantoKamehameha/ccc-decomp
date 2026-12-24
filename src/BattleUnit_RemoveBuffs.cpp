@@ -11,30 +11,30 @@ extern "C" int rand(void);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" const int g_BuffEffects[21];
 inline bool AnyAt(EffectGroup *g, int j) { int n = 0; for (int i = 0; i < 7; i++) if (HasAt(g, i, j)) n++; return n > 0; }
-extern "C" bool BattleUnit_RemoveBuffs(BattleUnitView *u, int mode)
+extern "C" bool BattleUnit_RemoveBuffs(BattleUnitView *unit, int mode)
 {
     bool r = false;
     if (mode == 1) {
         int ids[21];
         int n = 0;
         for (unsigned int k = 0; k < 21; k++)
-            if (AnyAt(u->effects, g_BuffEffects[k]))
+            if (AnyAt(unit->effects, g_BuffEffects[k]))
                 ids[n++] = g_BuffEffects[k];
         if (n > 0) {
             Rng g;
             int x = g.next() % n;
             for (int i = 0; i < 7; i++) {
-                if (HasAt(u->effects, i, ids[x]))
+                if (HasAt(unit->effects, i, ids[x]))
                     r = true;
-                u->Clear(i, ids[x]);
+                unit->Clear(i, ids[x]);
             }
         }
     } else if (mode == 2) {
         for (unsigned int k = 0; k < 21; k++)
             for (int i = 0; i < 7; i++) {
-                if (HasAt(u->effects, i, g_BuffEffects[k]))
+                if (HasAt(unit->effects, i, g_BuffEffects[k]))
                     r = true;
-                u->Clear(i, g_BuffEffects[k]);
+                unit->Clear(i, g_BuffEffects[k]);
             }
     }
     return r;

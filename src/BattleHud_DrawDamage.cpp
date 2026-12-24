@@ -13,14 +13,15 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 
-void BattleHud_DrawDamage(BattleHud *arg0) {
+void BattleHud_DrawDamage(BattleHud *hud)
+{
     s32 var_s0;
     s32 var_s2;
     void *var_s1;
 
     var_s2 = 0;
-    var_s1 = arg0;
-    var_s0 = ((void *)((char *)arg0->damageLayouts));
+    var_s1 = hud;
+    var_s0 = ((void *)((char *)hud->damageLayouts));
     do {
         if (M2C_FIELD(var_s1, u8 *, 0x74C) != 0) {
             Layout_Draw(var_s0);

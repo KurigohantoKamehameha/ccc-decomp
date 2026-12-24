@@ -1,8 +1,8 @@
 #include "game/layout_funcs.h"
 
-extern "C" void Layout_NegatePriorities(Layout *l)
+extern "C" void Layout_NegatePriorities(Layout *layout)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return;
-    Mob_NegatePriorities(l->mob->layout);
+    Mob_NegatePriorities(layout->mob->layout);
 }

@@ -10,12 +10,13 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void SkillIcon_PlayOut(SkillIcon *arg0) {
+void SkillIcon_PlayOut(SkillIcon *icon)
+{
     s32 temp_a1;
 
-    temp_a1 = arg0->layout.motion;
+    temp_a1 = icon->layout.motion;
     if ((temp_a1 == 9) || (temp_a1 == 0xB)) {
-        Layout_PlayMotion(((void *)((char *)&arg0->layout)), 0xA, 1, 0);
+        Layout_PlayMotion(((void *)((char *)&icon->layout)), 0xA, 1, 0);
     }
 }
 

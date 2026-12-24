@@ -1,6 +1,6 @@
 #include "game/layout_funcs.h"
 
-extern "C" int Layout_ClearPartImageNamed(Layout *l, const char *name)
+extern "C" int Layout_ClearPartImageNamed(Layout *layout, const char *name)
 {
-    return Layout_ClearPartImage(l, Layout_FindPart(l, name));
+    return Layout_ClearPartImage(layout, Layout_FindPart(layout, name));
 }

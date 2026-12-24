@@ -14,12 +14,12 @@ inline void Rot(V &q, const V &a, float k, V &n) { V *w = &q; Nrm(n, a); Vec3_Ro
 
 
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-extern "C" void Battle_OffsetSupportPos(Battle *b, V *dir, V *pos, bool side, int flag)
+extern "C" void Battle_OffsetSupportPos(Battle *battle, V *dir, V *pos, bool side, int flag)
 {
     float w = 0.4f, f;
     if (!flag) f = -1.0f; else f = -4.7f;
-    if (side && At(b->units, 1)) { if (At(b->units, 1)->kind == 0x28) { w = 1.0f; f = -1.0f; } }
-    else if (!side && At(b->units, 0)) { if (At(b->units, 0)->kind == 0x12 || At(b->units, 0)->kind == 0x14) { if (!flag) f = -1.3f; } }
+    if (side && At(battle->units, 1)) { if (At(battle->units, 1)->kind == 0x28) { w = 1.0f; f = -1.0f; } }
+    else if (!side && At(battle->units, 0)) { if (At(battle->units, 0)->kind == 0x12 || At(battle->units, 0)->kind == 0x14) { if (!flag) f = -1.3f; } }
     if (!flag) {
         V s, n;
         if (side) { V s, q, n; Rot(q, *dir, 1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }

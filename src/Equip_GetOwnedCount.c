@@ -9,7 +9,6 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 int Equip_GetOwnedAt(int param_1,undefined4 *param_2);
 
 undefined4 Equip_GetOwnedCount(int *param_1)
-
 {
   bool bVar1;
   int iVar2;

@@ -10,36 +10,36 @@ extern const char D_089A8568[1], D_089A8580[1]; }
 inline float Round(float v) { return func_08988808(v + 0.5f); }
 inline float Fabs(float v) { return __builtin_allegrex_abs_s(v); }
 inline void Bone::Aim(float cur, float turn, int arg, int free) { f6C = cur; f78 = turn + cur; LookTurn_StepYaw(&f6C, arg, LookTurn_IsInRange(&f3C), free); }
-extern "C" void LookAt_ApplyBody(Bone *o)
+extern "C" void LookAt_ApplyBody(Bone *bone)
 {
-    if (!LookAt_IsMotionAllowed(o))
+    if (!LookAt_IsMotionAllowed(bone))
         return;
-    if (!LookAt_IsBodyAllowed(o))
+    if (!LookAt_IsBodyAllowed(bone))
         return;
     int part = 2;
     Mat m, t;
-    void *node = Model_FindBoneIndex(o->f4, part);
-    if (0x40 & o->flags)
-        Model_GetBoneWorldMatrix(o->f4, node, &m);
-    else if (o->f8 && !(o->flags & 4)) {
-        t.i = Actor_GetBodyMatrix(o->f8);
+    void *node = Model_FindBoneIndex(bone->f4, part);
+    if (0x40 & bone->flags)
+        Model_GetBoneWorldMatrix(bone->f4, node, &m);
+    else if (bone->f8 && !(bone->flags & 4)) {
+        t.i = Actor_GetBodyMatrix(bone->f8);
         IMat *p = &t.i;
         m.i = *p;
     } else
-        Model_GetBoneWorldMatrix(o->f4, node, &m);
-    float cur = LookAt_GetMatrixYawDeg(o, &m);
+        Model_GetBoneWorldMatrix(bone->f4, node, &m);
+    float cur = LookAt_GetMatrixYawDeg(bone, &m);
     float Aturn;
     bool free;
-    if (Fabs(Angle_Diff(Round(o->f3C + o->f40), Round(cur))) - 30.0f <= 0.0f) {
+    if (Fabs(Angle_Diff(Round(bone->f3C + bone->f40), Round(cur))) - 30.0f <= 0.0f) {
         Aturn = 0.0f;
-        free = !(o->flags & 4);
+        free = !(bone->flags & 4);
     } else {
         Mat w;
-        Model_GetBoneWorldMatrix(o->f4, node, &w);
+        Model_GetBoneWorldMatrix(bone->f4, node, &w);
         float ang = 57.29578f * Mat4_GetYaw(&w);
-        Aturn = Angle_Diff(Round(o->f3C + o->f40), Round(ang));
+        Aturn = Angle_Diff(Round(bone->f3C + bone->f40), Round(ang));
         float ab = Fabs(Aturn), lim = 30.0f, top = 60.0f;
-        free = !(o->flags & 4);
+        free = !(bone->flags & 4);
         if (ab - lim <= 0.0f)
             Aturn = 0.0f;
         else {
@@ -51,17 +51,17 @@ extern "C" void LookAt_ApplyBody(Bone *o)
                 Aturn += lim;
         }
     }
-    o->f6C = cur;
+    bone->f6C = cur;
     int fr = free;
-    o->f78 = Aturn + cur;
-    LookTurn_StepYaw(&o->f6C, o->f64, LookTurn_IsInRange(&o->f3C), fr);
+    bone->f78 = Aturn + cur;
+    LookTurn_StepYaw(&bone->f6C, bone->f64, LookTurn_IsInRange(&bone->f3C), fr);
     if (Aturn != 0.0f) {
-        if (++o->f22C > 0)
-            o->f22C = 1;
+        if (++bone->f22C > 0)
+            bone->f22C = 1;
     } else
-        o->f22C = 0;
-    if (o->f22C > 0) {
-        float ry = (o->f6C + o->f70) * 0.017453292f;
+        bone->f22C = 0;
+    if (bone->f22C > 0) {
+        float ry = (bone->f6C + bone->f70) * 0.017453292f;
         Vec4A pos = m.r.w;
         float rx = Mat4_GetPitch(&m);
         float rz = Mat4_GetRoll(&m);
@@ -71,10 +71,10 @@ extern "C" void LookAt_ApplyBody(Bone *o)
         sceVfpuMatrix4RotY(&m, &m, ry);
         func_08998C3C(&m, &m, 0.01f);
         m.r.w = pos;
-        Model_SetBoneWorldMatrix(o->f4, node, &m);
-        if (o->f278 == 9)
-            Model_RebuildBonesPruned(o->f4, part, D_089A8568, 6);
+        Model_SetBoneWorldMatrix(bone->f4, node, &m);
+        if (bone->f278 == 9)
+            Model_RebuildBonesPruned(bone->f4, part, D_089A8568, 6);
         else
-            Model_RebuildBonesPruned(o->f4, part, D_089A8580, 1);
+            Model_RebuildBonesPruned(bone->f4, part, D_089A8580, 1);
     }
 }

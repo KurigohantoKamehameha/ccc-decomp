@@ -8,7 +8,6 @@ extern char s_RUBS[1];
 int strstr();
 
 bool Text_HasRuby(char *param_1)
-
 {
   char *pcVar1;
 

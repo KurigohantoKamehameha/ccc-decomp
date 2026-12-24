@@ -13,7 +13,8 @@ extern "C" {
 #endif
 s32 Area_GetSaveIndex(s32);
 
-void Flag_SetObjTaken(s32 arg0) {
+void Flag_SetObjTaken(s32 arg0)
+{
     Flag_Set((Area_GetSaveIndex(g_GameState.area) << 5) + arg0 + 0xE39, 1);
 }
 

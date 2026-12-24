@@ -19,72 +19,72 @@ inline void Finish(S *s, Info *cur, void *asset) {
     }
 }
 enum { NONE, NEXT, PREV };
-void Sg_UpdateSelect(S *s)
+void Sg_UpdateSelect(S *menu)
 {
-    Info cur = s->info;
-    switch (s->state) {
+    Info cur = menu->info;
+    switch (menu->state) {
     case 0:
         if (MenuInput_IsCrossPressed(1)) {
-            Sg_SetState(s->seq, Sg_UpdateClose_method, 0);
+            Sg_SetState(menu->seq, Sg_UpdateClose_method, 0);
         } else if (MenuInput_IsCirclePressed(3)) {
-            char *name = Sg_GetCharaPakName(s, s->f3630[cur.a]);
+            char *name = Sg_GetCharaPakName(menu, menu->f3630[cur.a]);
             if (name) {
                 Pak_Request(name, 0, -1, 0, 0);
-                Layout_PlayMotion(&s->lay, 5, 1, 0);
-                Sg_SetPhase(s->seq, 2);
+                Layout_PlayMotion(&menu->lay, 5, 1, 0);
+                Sg_SetPhase(menu->seq, 2);
             }
         } else {
-            int n = s->f369C; if (n >= 2) { int cur0 = cur.a; int old = n - 1;
+            int n = menu->f369C; if (n >= 2) { int cur0 = cur.a; int old = n - 1;
                 int r = MenuInput_SelectUpDownWrap(&cur, old, 0);
                 if (r) {
-                    SgAsset_Request(s->f2C0, cur.a, s->f3630[cur.a]);
+                    SgAsset_Request(menu->f2C0, cur.a, menu->f3630[cur.a]);
                     if (r == 1) {
-                        if (Sg_IsAllUnlocked(s) == 1) {
-                            Layout_PlayMotion(&s->lay, 2, 1, 0);
-                            Sg_RotateListForward(s);
+                        if (Sg_IsAllUnlocked(menu) == 1) {
+                            Layout_PlayMotion(&menu->lay, 2, 1, 0);
+                            Sg_RotateListForward(menu);
                         } else if (cur0 == 0) {
-                            Layout_PlayMotion(&s->lay, 4, 1, 0);
+                            Layout_PlayMotion(&menu->lay, 4, 1, 0);
                         } else {
-                            Layout_PlayMotion(&s->lay, 2, 1, 0);
-                            Sg_RotateListForward(s);
+                            Layout_PlayMotion(&menu->lay, 2, 1, 0);
+                            Sg_RotateListForward(menu);
                         }
                     } else if (r == 2) {
-                        if (Sg_IsAllUnlocked(s) == 1) {
-                            Layout_PlayMotion(&s->lay, 1, 1, 0);
-                            Sg_RotateListBack(s);
+                        if (Sg_IsAllUnlocked(menu) == 1) {
+                            Layout_PlayMotion(&menu->lay, 1, 1, 0);
+                            Sg_RotateListBack(menu);
                         } else if (cur0 == old) {
-                            Layout_PlayMotion(&s->lay, 3, 1, 0);
+                            Layout_PlayMotion(&menu->lay, 3, 1, 0);
                         } else {
-                            Layout_PlayMotion(&s->lay, 1, 1, 0);
-                            Sg_RotateListBack(s);
+                            Layout_PlayMotion(&menu->lay, 1, 1, 0);
+                            Sg_RotateListBack(menu);
                         }
                     }
-                    Sg_SetPhase(s->seq, 1);
+                    Sg_SetPhase(menu->seq, 1);
                 }
             }
         }
         break;
     case 1: {
-        Layout *l = &s->lay;
-        int m = s->lay.motion;
+        Layout *l = &menu->lay;
+        int m = menu->lay.motion;
         if (Layout_GetFrame(l) == 5) {
             switch (m) {
-            case 3: Sg_RefreshListParts(s); break;
-            case 4: Sg_RefreshUnlockedList(s); break;
+            case 3: Sg_RefreshListParts(menu); break;
+            case 4: Sg_RefreshUnlockedList(menu); break;
             }
         }
-        if (Layout_IsMotionStop(l)) Sg_SetPhase(s->seq, 0);
+        if (Layout_IsMotionStop(l)) Sg_SetPhase(menu->seq, 0);
         break;
     }
     case 2:
-        if (Layout_IsMotionStop(&s->lay) && !Pak_PendingCount()) {
-            Sg_SetPhase(s->seq, 0);
-            Sg_LoadChara(s, s->f3630[cur.a]);
+        if (Layout_IsMotionStop(&menu->lay) && !Pak_PendingCount()) {
+            Sg_SetPhase(menu->seq, 0);
+            Sg_LoadChara(menu, menu->f3630[cur.a]);
             cur.b = 0;
         }
         break;
     }
-    Finish(s, &cur, s->f2C0);
-    Sg_SetParam(s->seq, &cur);
+    Finish(menu, &cur, menu->f2C0);
+    Sg_SetParam(menu->seq, &cur);
 }
 }

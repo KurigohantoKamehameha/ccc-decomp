@@ -5,22 +5,22 @@ extern const char *g_SgPackPakExt;
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned int strlen(const char *);
-void SgPack_Free(SgPack *s)
+void SgPack_Free(SgPack *pack)
 {
     char name[128];
     unsigned int length;
     char *tail;
     const char *suffix;
-    TexBank_Free(s->imageId >> 16);
+    TexBank_Free(pack->imageId >> 16);
     memset(name, 0, sizeof(name));
-    length = strlen(s->packPath);
-    memcpy(name, s->packPath, length);
+    length = strlen(pack->packPath);
+    memcpy(name, pack->packPath, length);
     suffix = g_SgPackPakExt;
     tail = name + length;
     memcpy(tail, suffix, strlen(suffix));
     Pak_ReleaseByName(name);
     Pak_Release(name);
-    memset(s->texturePath, 0, sizeof(s->texturePath));
-    memset(s->packPath, 0, sizeof(s->packPath));
-    s->state = 0;
+    memset(pack->texturePath, 0, sizeof(pack->texturePath));
+    memset(pack->packPath, 0, sizeof(pack->packPath));
+    pack->state = 0;
 }

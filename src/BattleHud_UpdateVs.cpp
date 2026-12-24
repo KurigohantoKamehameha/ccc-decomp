@@ -11,9 +11,10 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 void Layout_Update(void *);
-void BattleHud_UpdateVs(BattleHud *arg0) {
-    if (arg0->vsStep != -1) {
-        Layout_Update(((void *)((char *)&arg0->vsLayout)));
+void BattleHud_UpdateVs(BattleHud *hud)
+{
+    if (hud->vsStep != -1) {
+        Layout_Update(((void *)((char *)&hud->vsLayout)));
     }
 }
 

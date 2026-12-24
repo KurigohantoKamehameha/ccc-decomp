@@ -1,8 +1,8 @@
 #include "game/layout_funcs.h"
 
-extern "C" Script *Layout_GetScript(Layout *l)
+extern "C" Script *Layout_GetScript(Layout *layout)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return 0;
-    return l->mob->layout;
+    return layout->mob->layout;
 }

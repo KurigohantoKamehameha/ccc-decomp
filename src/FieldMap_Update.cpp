@@ -17,25 +17,25 @@ unsigned char b2 = (from >> 16 & 0xFFu) + (int)((to >> 16 & 0xFF) - (from >> 16 
 unsigned char a2 = (from >> 24 & 0xFFu) + (int)((to >> 24 & 0xFF) - (from >> 24 & 0xFFu)) / (float)n * t;
 return (a2 << 24 | b2 << 16) | (g2 << 8 | r2);
 }
-extern "C" void FieldMap_Update(FieldMapView *s)
+extern "C" void FieldMap_Update(FieldMapView *view)
 {
-    if (s->script)
+    if (view->script)
     {
-        Script_Update((Script *)s->script, 0);
+        Script_Update((Script *)view->script, 0);
         for (int i = 0; i < 5; i++)
-            if (((Slot *)s->models)[i].flags & 1)
-                Model_Update(((Slot *)s->models)[i].body);
-        if (s->fadeLength >= 0)
+            if (((Slot *)view->models)[i].flags & 1)
+                Model_Update(((Slot *)view->models)[i].body);
+        if (view->fadeLength >= 0)
         {
-            if (s->fadeLength != s->fadeTime)
-                s->color = Lerp(s->fadeFrom, s->fadeTo, s->fadeLength, s->fadeTime);
+            if (view->fadeLength != view->fadeTime)
+                view->color = Lerp(view->fadeFrom, view->fadeTo, view->fadeLength, view->fadeTime);
             else
             {
-                s->color = s->fadeTo;
-                s->Rs(); FieldMap_SetColor(s, s->color);
+                view->color = view->fadeTo;
+                view->Rs(); FieldMap_SetColor(view, view->color);
             }
-            s->fadeTime++;
-            s->fadeTime = Clamp(s->fadeTime, 0, s->fadeLength);
+            view->fadeTime++;
+            view->fadeTime = Clamp(view->fadeTime, 0, view->fadeLength);
         }
     }
 }

@@ -8,13 +8,12 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 int Layout_ReadPartPos3();
 int Layout_GetPartColor();
 
-void Layout_ReadPartPosColor(Layout *param_1,int param_2,int param_3,undefined4 *param_4)
-
+void Layout_ReadPartPosColor(Layout *layout,int part,int pos,undefined4 *param_4)
 {
   undefined4 uVar1;
 
-  Layout_ReadPartPos3(param_1,param_2,param_3);
-  uVar1 = Layout_GetPartColor(param_1,param_2);
+  Layout_ReadPartPos3(layout,part,pos);
+  uVar1 = Layout_GetPartColor(layout,part);
   *param_4 = uVar1;
   return;
 }

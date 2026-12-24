@@ -5,9 +5,9 @@ extern "C" char s_interface_sg[];
 extern "C" int Osioki_GetCharaCode(S1*, int);
 extern "C" int memset(void*, int, int);
 extern "C" int sprintf(void*, void*, void*, int);
-extern "C" void *Sg_MakeDatPath(S1 *p0)
+extern "C" void *Sg_MakeDatPath(S1 *sg)
 {
-    int result = Osioki_GetCharaCode(p0, p0->f324);
+    int result = Osioki_GetCharaCode(sg, sg->f324);
     if (result == 0) {
         return 0;
     }

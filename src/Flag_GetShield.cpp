@@ -13,7 +13,8 @@ extern "C" {
 #endif
 s32 Area_GetSaveIndex(s32);
 
-void Flag_GetShield(s32 arg0) {
+void Flag_GetShield(s32 arg0)
+{
     Flag_Get((Area_GetSaveIndex(g_GameState.area) * 0xA) + arg0 + 0x1019);
 }
 

@@ -10,25 +10,25 @@ void Model_InitFrom(Mo *, Mo *, int, int); void Model_CopyAnims(Mo *, Mo *); voi
 void Model_Load(Mo *, char *, int, int); void Model_ShowMesh(Mo *, const char *, int); void Motion_LoadFileMode4(int *, char *); void Model_AddMotion(Mo *, int *); void UvAnimData_LoadFileMode4(int *, char *); void Model_SetUvAnim(Mo *, int *); void MaterialAnim_LoadFileMode4(int *, char *); void Model_SetMaterialAnim(Mo *, int *); void ColorAnim_LoadMode4(int *, char *); void Model_SetColorAnim(Mo *, int *);
 int File_Load(char *, int, int, int, int, int); void BgField_ApplyCurrentParam(int); void FieldMap_Update(S *); void FieldMap_SaveBloom(S *); }
 inline Script *NewScript() { Script *r = 0; void *p = Mem_New(0xE0); if (p) { Script_Init((Script *)p); r = (Script *)p; } return r; }
-extern "C" void FieldMap_Load(S *s, int id)
+extern "C" void FieldMap_Load(S *map, int id)
 {
     int idValue = id;
     char b0[0x100], b1[0x100];
-    s->f78 = id;
-    sprintf(b0, s_field_new_03d, (s->f8 = 0, idValue));
-    s->f4 = NewScript();
+    map->f78 = id;
+    sprintf(b0, s_field_new_03d, (map->f8 = 0, idValue));
+    map->f4 = NewScript();
     if (func_0896B24C(idValue))
         sprintf(b1, s_field_new_03d_1000_dat, idValue);
     else
         sprintf(b1, s_field_new_03d_0000_dat, idValue);
-    Script_LoadFile(s->f4, b1);
-    s->f4->pc = Script_RunAt(s->f4, s->f4->pc);
+    Script_LoadFile(map->f4, b1);
+    map->f4->pc = Script_RunAt(map->f4, map->f4->pc);
     Dir dir;
     FieldDirectory_Ctor(&dir);
     if (BgField_GetId() == idValue) {
         Md *src = BgField_GetModels();
         for (int i = 0; i < 5; i++) {
-            Md *d = &s->f0[i];
+            Md *d = &map->f0[i];
             if (d && src && (src[i].f0 & 1)) {
                 d->f0 = src[i].f0;
                 Model_InitFrom(&d->f10, &src[i].f10, src[i].f10.P()[0], 0);
@@ -53,7 +53,7 @@ extern "C" void FieldMap_Load(S *s, int id)
                 sprintf(b3, s_fmt_s_s, b1, name);
                 if (!strcmp(ext, s_Im)) {
                     if (nm <= mx) {
-                        Md *d = &s->f0[nm];
+                        Md *d = &map->f0[nm];
                         if (nm == 0)
                             Model_Load(&d->f10, b3, 0x12, 0);
                         else
@@ -62,12 +62,12 @@ extern "C" void FieldMap_Load(S *s, int id)
                             Model_ShowMesh(&d->f10, s_floor00Shape, 0);
                         Model_SetScale(&d->f10, 0.1f);
                         d->f0 |= 1;
-                        s->f54[i] = d->f10.f1E0;
+                        map->f54[i] = d->f10.f1E0;
                         nm++;
                     }
                 } else if (!strcmp(ext, s_Imm)) {
                     if (n2 <= mx) {
-                        Md *d = &s->f0[nm - 1];
+                        Md *d = &map->f0[nm - 1];
                         Motion_LoadFileMode4(&d->f26C, b3);
                         d->f270 = 0;
                         Model_AddMotion(&d->f10, &d->f26C);
@@ -76,35 +76,35 @@ extern "C" void FieldMap_Load(S *s, int id)
                     }
                 } else if (!strcmp(ext, s_Imta)) {
                     if (n1 <= mx) {
-                        Md *d = &s->f0[nm - 1];
+                        Md *d = &map->f0[nm - 1];
                         UvAnimData_LoadFileMode4(&d->f240, b3);
                         Model_SetUvAnim(&d->f10, &d->f240);
                         n1++;
                     }
                 } else if (!strcmp(ext, s_Impt)) {
                     if (n3 <= mx) {
-                        Md *d = &s->f0[nm - 1];
+                        Md *d = &map->f0[nm - 1];
                         MaterialAnim_LoadFileMode4(&d->f274, b3);
                         Model_SetMaterialAnim(&d->f10, &d->f274);
                         n3++;
                     }
                 } else if (!strcmp(ext, s_Imma)) {
                     if (n4 <= mx) {
-                        Md *d = &s->f0[nm - 1];
+                        Md *d = &map->f0[nm - 1];
                         ColorAnim_LoadMode4(&d->f264, b3);
                         Model_SetColorAnim(&d->f10, &d->f264);
                         n4++;
                     }
                 } else if (!strcmp(ext, s_bin)) {
-                    s->f74 = 0;
-                    s->f74 = File_Load(b3, 0, 0, -1, 0, 0);
+                    map->f74 = 0;
+                    map->f74 = File_Load(b3, 0, 0, -1, 0, 0);
                 }
             }
         }
     }
     BgField_ApplyCurrentParam(idValue);
     if (idValue == 0x9D) {
-        Md *d = &s->f0[1];
+        Md *d = &map->f0[1];
         if (d) {
             Model_ShowMesh(&d->f10, s_ev_hasu_waterShape, 0);
             Model_ShowMesh(&d->f10, s_ev_hasu_under10Shape, 0);
@@ -116,8 +116,8 @@ extern "C" void FieldMap_Load(S *s, int id)
         }
     }
     if (idValue == 0x9E || idValue == 0x9F || idValue == 0xA0 || idValue == 0xA1)
-        s->f0[1].f0 &= ~1;
-    FieldMap_Update(s);
-    FieldMap_SaveBloom(s);
+        map->f0[1].f0 &= ~1;
+    FieldMap_Update(map);
+    FieldMap_SaveBloom(map);
     FieldDirectory_Dtor(&dir, 2);
 }

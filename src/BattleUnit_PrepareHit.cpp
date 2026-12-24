@@ -29,69 +29,69 @@ inline bool HasAt(Group *g, int i, int j) { int word, bit; Flag_Split(j, &word, 
 inline bool AnyAt(Group *g, int j) { int n = 0; for (int i = 0; i < 7; i++) if (HasAt(g, i, j)) n++; return n > 0; }
 inline int Rate(Tab *t, int k) { if (k == 1) return t->r[1]; if (k == 2) return t->r[2]; if (k == 3) return t->r[3]; if (k == 4) return t->r[4]; if (k == 5) return t->r[5]; if (k == 6) return t->r[6]; return t->r[0]; }
 inline int Mul(int a, int b, int c, bool d) { return Param_AddPercent(a, b, c, d); }
-extern "C" void BattleUnit_PrepareHit(BattleUnitView *s, int unused, unsigned char flag, int slot, int kind)
+extern "C" void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned char flag, int slot, int kind)
 {
     PendingEntry e;
     Res r;
-    if (!BattleUnit_FindNextHit(s, &e)) {
-        (*(Res *)&s->fEC) = r;
+    if (!BattleUnit_FindNextHit(unit, &e)) {
+        (*(Res *)&unit->fEC) = r;
         return;
     }
-    r.src = s;
-    BattleUnitView *foe = s->Foe();
+    r.src = unit;
+    BattleUnitView *foe = unit->Foe();
     if (!foe) {
-        (*(Res *)&s->fEC) = r;
+        (*(Res *)&unit->fEC) = r;
         return;
     }
     Info info;
-    info.f4 = AtkData_Get00(s->F1124());
+    info.f4 = AtkData_Get00(unit->F1124());
     info.f14 = flag != 0;
     if (AnyAt(((Group *)foe->effects), 0x18))
         info.crit = true;
-    info.f20 = BattleUnit_GetCritMod(s);
-    info.f18 = BattleUnit_GetAttackMod(s, slot);
+    info.f20 = BattleUnit_GetCritMod(unit);
+    info.f18 = BattleUnit_GetAttackMod(unit, slot);
     info.f1C = BattleUnit_GetDefenseMod(foe);
     info.f2C = BattleUnit_GetDamageCut(foe);
-    if (s->F18() == 0x6F) {
-        int m = Chara_GetMaxHp(s->actor);
-        int lost = m - Chara_GetHp(s->actor);
+    if (unit->F18() == 0x6F) {
+        int m = Chara_GetMaxHp(unit->actor);
+        int lost = m - Chara_GetHp(unit->actor);
         info.f28 = ((float)info.f4 + (float)(info.f4 * lost) / (float)m) / 100.0f;
     }
-    Damage_CalcPhysical(s->actor, foe->actor, &info);
+    Damage_CalcPhysical(unit->actor, foe->actor, &info);
     bool hit = info.f8;
     int dmg = info.fC;
     int f4 = 4;
     if (flag)
         f4 = -1;
-    Tab *TValue = s->T();
+    Tab *TValue = unit->T();
     if (hit) {
-        s->condFlags |= 0x40;
+        unit->condFlags |= 0x40;
         r.a = e.first[1];
         r.b = e.second[1];
         r.c = e.third[1];
-        s->hitFlags |= 4;
+        unit->hitFlags |= 4;
     } else {
         r.a = e.first[0];
         r.b = e.second[0];
         r.c = e.third[0];
     }
     if (flag)
-        s->hitFlags |= 1;
+        unit->hitFlags |= 1;
     int rate = Rate(TValue, kind);
     int add = 0;
-    if (kind >= 2 && s->f1258 > 0)
-        add = s->f1258;
+    if (kind >= 2 && unit->f1258 > 0)
+        add = unit->f1258;
     int z = add;
     dmg = (int)((float)dmg * ((float)(z + rate) / 100.0f));
-    if (s->ailmentFlags & 0x10) {
+    if (unit->ailmentFlags & 0x10) {
         int who = 1;
-        if (s->side == 0)
+        if (unit->side == 0)
             who = 0;
-        dmg = Mul(dmg, who, s->ailmentValue, false);
+        dmg = Mul(dmg, who, unit->ailmentValue, false);
     }
     r.dmg = dmg;
     r.f4 = f4;
     r.slot = slot;
     r.f1C = flag ? 0 : e.extra;
-    (*(Res *)&s->fEC) = r;
+    (*(Res *)&unit->fEC) = r;
 }

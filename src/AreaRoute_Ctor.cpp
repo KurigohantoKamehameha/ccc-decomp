@@ -14,7 +14,8 @@ extern void *g_AreaRoute;
 extern s32 g_TaskList;
 extern M2C_UNK AreaRoute_vtable;
 
-void *AreaRoute_Ctor(void *arg0) {
+void *AreaRoute_Ctor(void *arg0)
+{
     List_Init(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &AreaRoute_vtable;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;

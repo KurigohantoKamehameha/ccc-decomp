@@ -11,14 +11,15 @@ extern "C" {
 #endif
 extern void *g_BattleFadeEffect;
 
-void *BattleFade_Ctor(BattleFade *arg0) {
-    arg0->length = -1;
-    arg0->time = 0;
-    arg0->from = 0;
-    arg0->to = 0;
-    arg0->color = 0;
-    g_BattleFadeEffect = arg0;
-    return arg0;
+void *BattleFade_Ctor(BattleFade *fade)
+{
+    fade->length = -1;
+    fade->time = 0;
+    fade->from = 0;
+    fade->to = 0;
+    fade->color = 0;
+    g_BattleFadeEffect = fade;
+    return fade;
 }
 
 #ifdef __cplusplus

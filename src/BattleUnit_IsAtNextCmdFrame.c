@@ -6,35 +6,34 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 
-undefined4 BattleUnit_IsAtNextCmdFrame(BattleUnit *param_1)
-
+undefined4 BattleUnit_IsAtNextCmdFrame(BattleUnit *unit)
 {
   undefined4 uVar1;
   int iVar2;
 
   uVar1 = 0;
   iVar2 = 0;
-  switch(param_1->state) {
+  switch(unit->state) {
   case 9:
-    iVar2 = *(int *)(param_1->f1138 + 0x2c);
+    iVar2 = *(int *)(unit->f1138 + 0x2c);
     break;
   case 10:
-    iVar2 = *(int *)(param_1->f1138 + 0x30);
+    iVar2 = *(int *)(unit->f1138 + 0x30);
     break;
   case 0xc:
-    iVar2 = *(int *)(param_1->f1138 + 0x38);
+    iVar2 = *(int *)(unit->f1138 + 0x38);
     break;
   case 0xd:
-    iVar2 = *(int *)(param_1->f1138 + 0x3c);
+    iVar2 = *(int *)(unit->f1138 + 0x3c);
     break;
   case 0xf:
-    iVar2 = *(int *)(param_1->f1138 + 0x44);
+    iVar2 = *(int *)(unit->f1138 + 0x44);
     break;
   case 0x10:
-    iVar2 = *(int *)(param_1->f1138 + 0x48);
+    iVar2 = *(int *)(unit->f1138 + 0x48);
   }
   iVar2--;
-  if ((iVar2 > 0) && (iVar2 == param_1->frame)) {
+  if ((iVar2 > 0) && (iVar2 == unit->frame)) {
     uVar1 = 1;
   }
   return uVar1;

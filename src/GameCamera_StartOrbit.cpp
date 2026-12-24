@@ -1,12 +1,12 @@
 #include "game/game_camera.h"
 
-extern "C" void GameCamera_StartOrbit(struct GameCamera *camera, int a, int b, float x, float y, int c, float z)
+extern "C" void GameCamera_StartOrbit(struct GameCamera *camera, int orbitXFrames, int orbitYFrames, float orbitXStep, float orbitYStep, int dollyFrames, float dollyStep)
 {
-    camera->orbitXFrames = a;
-    camera->orbitYFrames = b;
-    camera->orbitXStep = x;
-    camera->orbitYStep = y;
-    camera->dollyFrames = c;
-    camera->dollyStep = z;
+    camera->orbitXFrames = orbitXFrames;
+    camera->orbitYFrames = orbitYFrames;
+    camera->orbitXStep = orbitXStep;
+    camera->orbitYStep = orbitYStep;
+    camera->dollyFrames = dollyFrames;
+    camera->dollyStep = dollyStep;
     camera->flags |= 0x20;
 }

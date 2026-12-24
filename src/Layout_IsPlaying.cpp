@@ -1,10 +1,10 @@
 #include "game/layout_funcs.h"
 
-extern "C" int Layout_IsPlaying(Layout *l)
+extern "C" int Layout_IsPlaying(Layout *layout)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return 0;
-    if (l->mob->flags & 2)
+    if (layout->mob->flags & 2)
         return 0;
     return 1;
 }

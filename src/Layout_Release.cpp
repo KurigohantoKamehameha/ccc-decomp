@@ -1,20 +1,20 @@
 #include "game/layout_funcs.h"
 
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
-int Layout_Release(Layout *l)
+int Layout_Release(Layout *layout)
 {
-    if (!l->shared)
-        Layout_ReturnScript(l, l->resourceId);
-    l->imageBank = -1;
-    l->packId = -1;
-    l->resourceId = -1;
-    if (l->binds) {
-        __vec_delete(l->binds, -1, sizeof(LayoutBind), 0, 1, 0);
-        l->binds = 0;
+    if (!layout->shared)
+        Layout_ReturnScript(layout, layout->resourceId);
+    layout->imageBank = -1;
+    layout->packId = -1;
+    layout->resourceId = -1;
+    if (layout->binds) {
+        __vec_delete(layout->binds, -1, sizeof(LayoutBind), 0, 1, 0);
+        layout->binds = 0;
     }
-    if (l->parts) {
-        __vec_delete(l->parts, -1, sizeof(LayoutPart), 0, 1, 0);
-        l->parts = 0;
+    if (layout->parts) {
+        __vec_delete(layout->parts, -1, sizeof(LayoutPart), 0, 1, 0);
+        layout->parts = 0;
     }
-    return Layout_DeleteMob(l);
+    return Layout_DeleteMob(layout);
 }

@@ -20,16 +20,16 @@ static __inline void SetK(Mob *m, int k) { *m->f1C = k; }
 static __inline void Setz(Vec4 *p, float z, float y, float x) { p->x = x; p->y = y; p->z = z; }
 static __inline void Set(Vec4 *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }
 static __inline void Pos(void *l, Vec4 *p) { Mob_MoveRootParts(l, p); }
-void IfModel_LoadAssets(IfModel *s)
+void IfModel_LoadAssets(IfModel *model)
 {
     char path[0x100];
     float f = 136.0f;
     Vec4 pos;
     float z = 0;
-    IfModel *t = s;
+    IfModel *t = model;
     IfModel **pt = &t;
     pos.x = 240.0f;
-    int kindValue = s->f4C;
+    int kindValue = model->f4C;
     pos.y = f;
     pos.z = z;
     sprintf(path, s_interface_ifmodel_s_txb, g_IfModelNames[kindValue]);
@@ -43,11 +43,11 @@ void IfModel_LoadAssets(IfModel *s)
     Mob_SetFrame(LayoutRes_Get(0x44, 1), 0x10C);
     Mob_SetPriority(LayoutRes_Get(0x44, 1), t->f58);
     Mob *m = Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
-    s = t;
-    IfModel *sValue = s;
-    s->f48 = m;
+    model = t;
+    IfModel *sValue = model;
+    model->f48 = m;
     *m->f1C = 0x1C;
     if (sValue->f54 != 0)
-        ((Mob *)s->f48)->flags |= 1;
-    Mob_Play(((Mob *)s->f48), -1, 0, 0);
+        ((Mob *)model->f48)->flags |= 1;
+    Mob_Play(((Mob *)model->f48), -1, 0, 0);
 }

@@ -1,16 +1,16 @@
 #include "game/layout_funcs.h"
 
-extern "C" MobPart *Layout_GetPart(Layout *l, int part)
+extern "C" MobPart *Layout_GetPart(Layout *layout, int part)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return 0;
-    if (!l->mob->layout)
+    if (!layout->mob->layout)
         return 0;
-    if (!l->mob->layout->tasks)
+    if (!layout->mob->layout->tasks)
         return 0;
     if (part < 0)
         return 0;
-    if (!(part < l->partCount))
+    if (!(part < layout->partCount))
         return 0;
-    return (MobPart *)l->mob->layout->tasks + part;
+    return (MobPart *)layout->mob->layout->tasks + part;
 }

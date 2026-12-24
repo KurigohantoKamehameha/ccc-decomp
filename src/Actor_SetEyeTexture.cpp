@@ -1,6 +1,6 @@
 #include "game/actor.h"
 
-extern "C" void Actor_SetEyeTexture(Actor *actor, int x)
+extern "C" void Actor_SetEyeTexture(Actor *actor, int current)
 {
-    actor->eyeTextures.current = x;
+    actor->eyeTextures.current = current;
 }

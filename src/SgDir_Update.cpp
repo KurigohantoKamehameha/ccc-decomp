@@ -11,10 +11,10 @@ extern "C" char SgDir_UpdateOpen_method[1], SgDir_UpdateMain_method[1], SgDir_Up
 extern "C" void Layout_Update(Layout *);
 extern "C" void SgDir_Close(void);
 
-extern "C" void SgDir_Update(SgDir *s)
+extern "C" void SgDir_Update(SgDir *dir)
 {
-    SgDir *m = ((SgDir *)&s->state);
-    SgDir_CallState(m, s);
-    if (SgDir_IsState(m, SgDir_UpdateOpen_method) || SgDir_IsState(m, SgDir_UpdateMain_method) || SgDir_IsState(m, SgDir_UpdateClose_method)) Layout_Update(&s->layout);
-    if (s->finished == 1) SgDir_Close();
+    SgDir *m = ((SgDir *)&dir->state);
+    SgDir_CallState(m, dir);
+    if (SgDir_IsState(m, SgDir_UpdateOpen_method) || SgDir_IsState(m, SgDir_UpdateMain_method) || SgDir_IsState(m, SgDir_UpdateClose_method)) Layout_Update(&dir->layout);
+    if (dir->finished == 1) SgDir_Close();
 }

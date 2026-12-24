@@ -22,23 +22,23 @@ inline Dir::Dir() { AnimArcHeader_Ctor(this); }
 inline Dir::~Dir() { AnimArcHeader_Dtor(this, 2); }
 inline Entry::Entry() { AnimArcEntry_Ctor(this); }
 inline Entry::~Entry() { AnimArcEntry_Dtor(this, 2); }
-extern "C" Row *CharaAnimPaks_Find(CharaAnimPaks *s, int id)
+extern "C" Row *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
 {
-    if (!(*(int *)&s->file))
+    if (!(*(int *)&paks->file))
         return 0;
     Dir st;
-    if (!AnimArc_ReadHeader((*(int *)&s->file), &st))
+    if (!AnimArc_ReadHeader((*(int *)&paks->file), &st))
         return 0;
     char name[8];
     memset(name, 0, 8);
     sprintf(name, s_fmt_04d, id);
-    int n = CharaAnimPaks_GetCount(s);
+    int n = CharaAnimPaks_GetCount(paks);
     for (int i = 0; i < n; i++) {
         Entry e;
-        if (AnimArc_GetEntry((*(int *)&s->file), &e, i)) {
+        if (AnimArc_GetEntry((*(int *)&paks->file), &e, i)) {
             char *p = Str_FindLastChar(e.name, '/');
             if (p && !strncmp(name, p + 1, 4))
-                return &((Row *)s->anims)[i];
+                return &((Row *)paks->anims)[i];
         }
     }
     return 0;

@@ -30,23 +30,23 @@ void FadeRect_Update(void *);
 void PopupDialog_Update(void *);
 }
 inline void Se(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
-extern "C" void BattleHud_Update(BattleHud *s)
+extern "C" void BattleHud_Update(BattleHud *hud)
 {
     g_HudMpDrain = 0.0f;
-    if (s->cmdPanelKind != -1) {
+    if (hud->cmdPanelKind != -1) {
         if (Battle_ShowsTurnLimit()) {
             BattleView *b = (BattleView *)Battle_Get();
-            if (s->cmdPanelKind == 3 && s->cmdLayout.motion == 3 && Layout_IsMotionStop(&s->cmdLayout) && s->f83C == 0 && s->f908)
-                s->f908 = false;
-            if (!(s->f7EC & 2)) {
-                if (s->fAE0 >= 13) {
+            if (hud->cmdPanelKind == 3 && hud->cmdLayout.motion == 3 && Layout_IsMotionStop(&hud->cmdLayout) && hud->f83C == 0 && hud->f908)
+                hud->f908 = false;
+            if (!(hud->f7EC & 2)) {
+                if (hud->fAE0 >= 13) {
                     Se(0x22, true);
-                    s->fAE0 = 0;
-                    s->f7EC |= 2;
+                    hud->fAE0 = 0;
+                    hud->f7EC |= 2;
                 } else
-                    s->fAE0++;
+                    hud->fAE0++;
             }
-            Layout_Update(&s->turnLimitLayout);
+            Layout_Update(&hud->turnLimitLayout);
             int k = b->turn;
             float step;
             if (k == 0)
@@ -55,61 +55,61 @@ extern "C" void BattleHud_Update(BattleHud *s)
                 step = 0.06666667f;
             else
                 step = 0.1f;
-            s->blinkTimer[3] += step;
-            if (s->blinkTimer[3] > 1.0f) {
-                *(bool *)&s->blinkOn[3] ^= 1;
-                s->blinkTimer[3] = 0.0f;
+            hud->blinkTimer[3] += step;
+            if (hud->blinkTimer[3] > 1.0f) {
+                *(bool *)&hud->blinkOn[3] ^= 1;
+                hud->blinkTimer[3] = 0.0f;
             }
         }
-        BattleHud_UpdateCmdPanel(s);
-        BattleHud_UpdateLog(s);
+        BattleHud_UpdateCmdPanel(hud);
+        BattleHud_UpdateLog(hud);
     }
-    if (s->cmdPanelVisible)
-        Layout_Update(s);
-    Layout_Update(&s->helpLayout);
-    BattleHud_UpdateDamage(s);
-    BattleHud_UpdateRecovery(s);
-    if (s->resultVisible)
-        BattleHud_UpdateResult(s);
-    BattleHud_UpdateEven(s);
-    s->blinkTimer[2] += 0.05f;
-    if (s->blinkTimer[2] > 1.0f) {
-        *(bool *)&s->blinkOn[2] ^= 1;
-        s->blinkTimer[2] = 0.0f;
+    if (hud->cmdPanelVisible)
+        Layout_Update(hud);
+    Layout_Update(&hud->helpLayout);
+    BattleHud_UpdateDamage(hud);
+    BattleHud_UpdateRecovery(hud);
+    if (hud->resultVisible)
+        BattleHud_UpdateResult(hud);
+    BattleHud_UpdateEven(hud);
+    hud->blinkTimer[2] += 0.05f;
+    if (hud->blinkTimer[2] > 1.0f) {
+        *(bool *)&hud->blinkOn[2] ^= 1;
+        hud->blinkTimer[2] = 0.0f;
     }
-    s->blinkTimer[4] += 0.2f;
-    if (s->blinkTimer[4] > 1.0f) {
-        *(bool *)&s->blinkOn[4] ^= 1;
-        s->blinkTimer[4] = 0.0f;
+    hud->blinkTimer[4] += 0.2f;
+    if (hud->blinkTimer[4] > 1.0f) {
+        *(bool *)&hud->blinkOn[4] ^= 1;
+        hud->blinkTimer[4] = 0.0f;
     }
-    if (s->f7EC & 1)
-        BattleHud_UpdateSupport(s);
+    if (hud->f7EC & 1)
+        BattleHud_UpdateSupport(hud);
     BattleView *b = (BattleView *)Battle_Get();
-    if (b && b->Ptr(0)->f50 > 0 && s->cmdPanelKind != 3) {
+    if (b && b->Ptr(0)->f50 > 0 && hud->cmdPanelKind != 3) {
         g_HudMpDrain += (Chara_GetMpPercent((*b->units)->actor)) - BattleUnit_MpPercent(0);
     }
-    if (s->f83C & 2)
-        Layout_Update(&s->l3C0);
-    if (s->logFadeState != -1 && s->logFadeState == 0) {
-        if (++s->logFadeFrame > 5)
-            s->logFadeState = 1;
+    if (hud->f83C & 2)
+        Layout_Update(&hud->l3C0);
+    if (hud->logFadeState != -1 && hud->logFadeState == 0) {
+        if (++hud->logFadeFrame > 5)
+            hud->logFadeState = 1;
     }
-    Layout_Update(&s->l420);
-    switch (s->messageStep) {
+    Layout_Update(&hud->l420);
+    switch (hud->messageStep) {
     case 0:
-        FadeRect_FadeIn(s->messageFade);
-        s->messageStep++;
+        FadeRect_FadeIn(hud->messageFade);
+        hud->messageStep++;
         break;
     case 1:
-        if (--s->messageFrames <= 0) {
-            s->messageStep++;
-            FadeRect_FadeOut(s->messageFade);
+        if (--hud->messageFrames <= 0) {
+            hud->messageStep++;
+            FadeRect_FadeOut(hud->messageFade);
         }
         break;
     case 2:
-        s->messageStep = -1;
+        hud->messageStep = -1;
         break;
     }
-    FadeRect_Update(s->messageFade);
-    PopupDialog_Update(s->dialog);
+    FadeRect_Update(hud->messageFade);
+    PopupDialog_Update(hud->dialog);
 }

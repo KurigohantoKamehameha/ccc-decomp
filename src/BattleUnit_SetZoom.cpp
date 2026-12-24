@@ -12,9 +12,10 @@ extern "C" {
 #endif
 s32 BattleUnit_CheckCond(M2C_UNK, M2C_UNK);
 
-void BattleUnit_SetZoom(M2C_UNK arg_pad, s32 arg1, s32 arg2, M2C_UNK arg3, f32 arg0) {
+void BattleUnit_SetZoom(M2C_UNK arg_pad, s32 ev, s32 arg2, M2C_UNK arg3, f32 arg0)
+{
     if (BattleUnit_CheckCond(arg_pad, arg3) != 0) {
-        g_GameState.ev[4] = arg1;
+        g_GameState.ev[4] = ev;
         g_GameState.ev[6] = arg2;
         g_GameState.ev[5] = (s32) arg0;
     }

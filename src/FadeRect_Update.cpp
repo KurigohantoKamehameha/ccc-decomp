@@ -9,35 +9,35 @@ struct Rect {
     unsigned int flags;
 };
 
-extern "C" void FadeRect_Update(Rect *r)
+extern "C" void FadeRect_Update(Rect *rect)
 {
-    unsigned int flags = r->flags;
+    unsigned int flags = rect->flags;
     if (flags & 1) {
-        int d = r->duration;
+        int d = rect->duration;
         float t = 1.0f;
-        Color *dst = &r->color;
-        Color *src = &r->base;
+        Color *dst = &rect->color;
+        Color *src = &rect->base;
         if (d >= 0) {
             float fd = (float)d;
-            if (++r->frame > d) r->frame = d;
-            t = (float)r->frame / fd;
+            if (++rect->frame > d) rect->frame = d;
+            t = (float)rect->frame / fd;
         }
         *dst = *src;
-        r->color.rgba[3] = (unsigned char)(int)((float)r->color.rgba[3] * t);
+        rect->color.rgba[3] = (unsigned char)(int)((float)rect->color.rgba[3] * t);
     } else if (flags & 2) {
-        int d = r->duration;
+        int d = rect->duration;
         float t = 0.0f;
-        Color *dst = &r->color;
-        Color *src = &r->base;
+        Color *dst = &rect->color;
+        Color *src = &rect->base;
         if (d >= 0) {
             float fd = (float)d;
-            if (--r->frame < 0) {
-                r->frame = 0;
-                r->flags = flags & ~2;
+            if (--rect->frame < 0) {
+                rect->frame = 0;
+                rect->flags = flags & ~2;
             }
-            t = (float)r->frame / fd;
+            t = (float)rect->frame / fd;
         }
         *dst = *src;
-        r->color.rgba[3] = (unsigned char)(int)((float)r->color.rgba[3] * t);
+        rect->color.rgba[3] = (unsigned char)(int)((float)rect->color.rgba[3] * t);
     }
 }

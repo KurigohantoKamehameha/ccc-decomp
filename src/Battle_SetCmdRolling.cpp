@@ -1,6 +1,6 @@
 #include "game/battle.h"
 
-extern "C" void Battle_SetCmdRolling(Battle *battle, unsigned char x)
+extern "C" void Battle_SetCmdRolling(Battle *battle, unsigned char cmdRolling)
 {
-    battle->cmdRolling = x;
+    battle->cmdRolling = cmdRolling;
 }

@@ -29,7 +29,7 @@ inline void Calc(GameCameraView *o, Vec3WA *eye, Vec3WA *at, const BattleCameraK
     if (c.offsetX != 0.0f || c.offsetY != 0.0f || c.offsetZ != 0.0f)
         GameCamera_GetUnitPoint(o, c.unit, c.part, at, c.offsetX, c.offsetY, c.offsetZ);
 }
-extern "C" void GameCamera_StartKeyShot(GameCameraView *o, int kind)
+extern "C" void GameCamera_StartKeyShot(GameCameraView *view, int kind)
 {
     int b = (int)Battle_Get();
     if (!b)
@@ -47,18 +47,18 @@ extern "C" void GameCamera_StartKeyShot(GameCameraView *o, int kind)
         p = ((Battle *)b)->camera->keys[0];
     Vec3WA eye, at;
     who = p.unit;
-    GameCamera_SetMode(o, 5, 0);
+    GameCamera_SetMode(view, 5, 0);
     BattleUnit *a = ((UnitList *)((Battle *)b)->units)->Get(who);
     if (!a)
         return;
-    Copy(t, o->eye);
+    Copy(t, view->eye);
     eye = t;
-    o->PutAt(&t);
+    view->PutAt(&t);
     at = t;
     BattleUnit_GetForward(a, &t);
-    (*(Vec3WA *)&o->shotForward) = t;
-    Calc(o, &eye, &at, p);
-    o->eye = eye;
-    o->target = at;
-    GameCamera_SetRoll(o, p.cameraRoll);
+    (*(Vec3WA *)&view->shotForward) = t;
+    Calc(view, &eye, &at, p);
+    view->eye = eye;
+    view->target = at;
+    GameCamera_SetRoll(view, p.cameraRoll);
 }

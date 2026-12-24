@@ -23,17 +23,17 @@ void Layout_GetPartPos(Layout *, void *, Pos *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Number_DrawEx(const int *, const Pos *, const Pos *, int, int, int, int, int, int, unsigned char, int);
 inline Pos Size() { Pos r(g_SmallDigitWidth, D_089B85DC); return r; }
-void Shop_DrawOwnedCount(Shop *s)
+void Shop_DrawOwnedCount(Shop *shop)
 {
     Pos size;
-    St *st = ((St *)&s->params);
+    St *st = ((St *)&shop->params);
     int idx = st->row + st->top;
     int number = 0;
-    int a = Shop_IsState(((char *)&s->state), Shop_UpdateItemList_method);
-    int b = Shop_IsState(((char *)&s->state), Shop_UpdateEquipList_method);
+    int a = Shop_IsState(((char *)&shop->state), Shop_UpdateItemList_method);
+    int b = Shop_IsState(((char *)&shop->state), Shop_UpdateEquipList_method);
     if (st->mode == 0) {
         if (a) {
-            Item *it = Shop_GetItemAt(s, idx);
+            Item *it = Shop_GetItemAt(shop, idx);
             int id = -1, kind = -1;
             if (it) {
                 id = it->id;
@@ -41,7 +41,7 @@ void Shop_DrawOwnedCount(Shop *s)
             }
             Item_FindOwned(id, kind, &it, &number);
         } else if (b) {
-            Item *it = Shop_GetEquipAt(s, idx);
+            Item *it = Shop_GetEquipAt(shop, idx);
             int id = -1, kind = -1;
             if (it) {
                 id = it->id;
@@ -58,7 +58,7 @@ void Shop_DrawOwnedCount(Shop *s)
             Equip_GetOwned(idx, &it, &number);
         }
     }
-    Layout *lay = &s->listLayout;
+    Layout *lay = &shop->listLayout;
     Pos pos(0.0f, 0.0f);
     Layout_GetPartPos(lay, Layout_FindPart(lay, g_ShopSharNo0106Part), &pos);
     pos.x += g_DigitWidth;

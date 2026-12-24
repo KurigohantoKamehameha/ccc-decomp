@@ -13,34 +13,34 @@ int Pak_Request(const char *, int, int, int, int);
 int Sound_PlayVoice(void *, int, int, unsigned char, int, int);
 inline void PlayVoice(int id, int ch, unsigned char z, int x, int y) { Sound_PlayVoice(g_Sound, id, ch, z, x, y); }
 inline int Slot(BattleUnit *s) { return Chara_GetSlot(*(int *)((char *)s + 0x18)); }
-void BattleUnit_RequestHougu(BattleUnit *s)
+void BattleUnit_RequestHougu(BattleUnit *unit)
 {
     char path[0x100];
-    BattleUnit_ReleaseHougu(s);
+    BattleUnit_ReleaseHougu(unit);
     int n = -1;
-    if (((int)s->actor))
-        n = Actor_GetVariant(((int)s->actor));
+    if (((int)unit->actor))
+        n = Actor_GetVariant(((int)unit->actor));
     if (n < 0) {
-        if (s->kind == 0x2D)
+        if (unit->kind == 0x2D)
             sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetSlot(0x13), 1);
-        else if (s->kind == 0x21)
+        else if (unit->kind == 0x21)
             sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetSlot(0x12), 1);
         else {
-            sprintf(path, s_pack_btl_s_hougu, Slot(s), n);
+            sprintf(path, s_pack_btl_s_hougu, Slot(unit), n);
         }
     } else {
-        sprintf(path, s_pack_btl_s_1d_hougu, Slot(s), n);
+        sprintf(path, s_pack_btl_s_1d_hougu, Slot(unit), n);
     }
     LoadScreen_SetMode(0);
     Pak_Request(path, 0x200, -1, 0, 0);
-    s->active = 0;
-    if (s->kind == 0x11)
+    unit->active = 0;
+    if (unit->kind == 0x11)
         PlayVoice(0x33, 0, 0, 0, 0x7F);
-    else if (s->kind == 0x12 || s->kind == 0x21)
+    else if (unit->kind == 0x12 || unit->kind == 0x21)
         PlayVoice(0x32, 0, 0, 0, 0x7F);
-    else if (s->kind == 0x13 || s->kind == 0x2D)
+    else if (unit->kind == 0x13 || unit->kind == 0x2D)
         PlayVoice(0x34, 0, 0, 0, 0x7F);
-    else if (s->kind == 0x14)
+    else if (unit->kind == 0x14)
         PlayVoice(0x25, 0, 0, 0, 0x7F);
 }
 }

@@ -5,22 +5,22 @@ typedef struct {
     char gap2E8[0x44]; int last,nick;
 } Screen;
 extern void NameEntry_SetParam(void *, Request *);
-void NameEntry_MoveNickCursorRight(Screen *s)
+void NameEntry_MoveNickCursorRight(Screen *screen)
 {
-    if (s->nick + 1 < 4) {
+    if (screen->nick + 1 < 4) {
         Request r;
         int i;
         Se_Play(10);
-        r.index = s->request.index;
+        r.index = screen->request.index;
         for (i = 0; i < 12; ++i)
-            r.a[i] = s->request.a[i];
+            r.a[i] = screen->request.a[i];
         for (i = 0; i < 12; ++i)
-            r.b[i] = s->request.b[i];
+            r.b[i] = screen->request.b[i];
         for (i = 0; i < 12; ++i)
-            r.c[i] = s->request.c[i];
-        r.x = s->request.x;
-        r.y = s->request.y;
-        ++s->nick;
-        NameEntry_SetParam(s->state, &r);
+            r.c[i] = screen->request.c[i];
+        r.x = screen->request.x;
+        r.y = screen->request.y;
+        ++screen->nick;
+        NameEntry_SetParam(screen->state, &r);
     }
 }

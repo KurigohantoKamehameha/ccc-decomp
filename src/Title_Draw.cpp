@@ -17,21 +17,21 @@ int Text_Measure(const char *, int, int);
 int sprintf(char *, const char *, ...);
 void Text_DrawVec(Pos *, Pos *, int *, char *, unsigned int, int, int, int);
 void Title_DrawFade(S *);
-void Title_Draw(S *s)
+void Title_Draw(S *title)
 {
-    if (s->flags & 1)
+    if (title->flags & 1)
         return;
-    Mob_NegatePriorities(s->f64->f4);
-    Mob_Draw(s->f64->f4, 0, 0, 0);
-    Mob_RestorePriorities(s->f64->f4);
-    Mob_Draw(s->f60->f4, 0, 0, 0);
+    Mob_NegatePriorities(title->f64->f4);
+    Mob_Draw(title->f64->f4, 0, 0, 0);
+    Mob_RestorePriorities(title->f64->f4);
+    Mob_Draw(title->f60->f4, 0, 0, 0);
     Pos pos(0.0f, 0.0f);
-    LayoutMob_GetPartPosNamed(s->f60, s_font, &pos);
-    Color color = LayoutMob_GetPartColorNamed(s->f60, s_font);
+    LayoutMob_GetPartPosNamed(title->f60, s_font, &pos);
+    Color color = LayoutMob_GetPartColorNamed(title->f60, s_font);
     Pos scale(1.0f, 1.0f);
     for (int i = 0; i < 5; i++) {
         char buf[0x200];
-        const char *t = Chunk_Find(s->chunk, i);
+        const char *t = Chunk_Find(title->chunk, i);
         if (t) {
             float half = Text_Measure(t, (int)g_DefaultTextSize, 0) >> 1;
             if (i == 1)
@@ -43,6 +43,6 @@ void Title_Draw(S *s)
         }
         pos.y += 18.0f;
     }
-    Title_DrawFade(s);
+    Title_DrawFade(title);
 }
 }

@@ -23,7 +23,6 @@ int __vec_new();
 int EquipMenuState_Ctor();
 
 int EquipMenu_Ctor(int param_1,undefined4 param_2,undefined4 param_3)
-
 {
   int iVar1;
 

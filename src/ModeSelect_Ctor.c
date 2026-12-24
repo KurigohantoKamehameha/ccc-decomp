@@ -12,18 +12,17 @@ undefined4 * FileBuf_Ctor(undefined4 *param_1);
 int PopupDialog_CtorEx(int param_1,undefined4 param_2,undefined4 param_3);
 undefined4 Layout_Ctor(Layout *param_1);
 
-int ModeSelect_Ctor(int param_1)
-
+int ModeSelect_Ctor(int menu)
 {
-  List_Init(param_1,0);
-  *(undefined **)(param_1 + 0x44) = &ModeSelect_vtable;
-  Layout_Ctor((Layout *)(param_1 + 0x50));
-  FileBuf_Ctor(param_1 + 0xb0);
-  PopupDialog_CtorEx(param_1 + 0xc0,2,1);
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  *(undefined4 *)(param_1 + 500) = 1;
-  List_PushBack(g_TaskList,param_1);
-  ModeSelect_LoadAssets(param_1);
-  g_ModeSelect = param_1;
-  return param_1;
+  List_Init(menu,0);
+  *(undefined **)(menu + 0x44) = &ModeSelect_vtable;
+  Layout_Ctor((Layout *)(menu + 0x50));
+  FileBuf_Ctor(menu + 0xb0);
+  PopupDialog_CtorEx(menu + 0xc0,2,1);
+  *(undefined4 *)(menu + 0x48) = 0;
+  *(undefined4 *)(menu + 500) = 1;
+  List_PushBack(g_TaskList,menu);
+  ModeSelect_LoadAssets(menu);
+  g_ModeSelect = menu;
+  return menu;
 }

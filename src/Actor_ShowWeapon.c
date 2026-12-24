@@ -8,7 +8,7 @@ extern char s_weapon_03Shape[1];
 extern char s_weapon_04Shape[1];
 extern char s_weapon_05Shape[1];
 extern char s_weapon_06Shape[1];
-void Actor_ShowWeapon(Actor *param_1, uint param_2, int param_3)
+void Actor_ShowWeapon(Actor *actor, uint param_2, int param_3)
 {
   char *local_20[7];
   local_20[0] = s_weapon_00Shape;
@@ -20,7 +20,7 @@ void Actor_ShowWeapon(Actor *param_1, uint param_2, int param_3)
   local_20[6] = s_weapon_06Shape;
   if (param_2 < 7)
   {
-    Model_ShowMesh( (char *)&param_1->resource, local_20[param_2], (unsigned char) (param_3 != 0));
+    Model_ShowMesh( (char *)&actor->resource, local_20[param_2], (unsigned char) (param_3 != 0));
   }
   return;
 }

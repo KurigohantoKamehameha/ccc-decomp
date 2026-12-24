@@ -17,23 +17,23 @@ static inline void BindPart(Shop *s, const int *ids, int slot, int index)
 }
 
 
-void Shop_SelectNext(Shop *s)
+void Shop_SelectNext(Shop *shop)
 {
-    Selection *selection = ((Selection *)&s->params);
+    Selection *selection = ((Selection *)&shop->params);
     int current = selection->current;
     int candidate = current + 1;
     int next = 0;
     if (candidate < 3) next = candidate;
-    Layout_ResetParts(((char *)&s->layout));
+    Layout_ResetParts(((char *)&shop->layout));
     if (current == 1) {
-        BindPart(s, g_ShopBgParts, 1, next);
-        BindPart(s, g_ShopBgParts, 0, current);
-        BindPart(s, g_ShopMenuFontParts, 1, next);
-        BindPart(s, g_ShopMenuFontParts, 0, current);
+        BindPart(shop, g_ShopBgParts, 1, next);
+        BindPart(shop, g_ShopBgParts, 0, current);
+        BindPart(shop, g_ShopMenuFontParts, 1, next);
+        BindPart(shop, g_ShopMenuFontParts, 0, current);
     } else {
-        BindPart(s, g_ShopBgParts, 0, current);
-        BindPart(s, g_ShopBgParts, 1, next);
-        BindPart(s, g_ShopMenuFontParts, 0, current);
-        BindPart(s, g_ShopMenuFontParts, 1, next);
+        BindPart(shop, g_ShopBgParts, 0, current);
+        BindPart(shop, g_ShopBgParts, 1, next);
+        BindPart(shop, g_ShopMenuFontParts, 0, current);
+        BindPart(shop, g_ShopMenuFontParts, 1, next);
     }
 }

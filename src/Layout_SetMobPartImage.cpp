@@ -1,10 +1,10 @@
 #include "game/layout_funcs.h"
 
-extern "C" void Layout_SetMobPartImage(Layout *l, int part, int image)
+extern "C" void Layout_SetMobPartImage(Layout *layout, int part, int image)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return;
-    if (!l->mob->layout)
+    if (!layout->mob->layout)
         return;
-    Mob_SetPartImage(l->mob->layout, part, 0, image);
+    Mob_SetPartImage(layout->mob->layout, part, 0, image);
 }

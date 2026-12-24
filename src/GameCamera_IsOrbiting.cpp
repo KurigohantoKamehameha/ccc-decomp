@@ -9,8 +9,9 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 GameCamera_IsOrbiting(GameCamera *arg0) {
-    if ((arg0->orbitXFrames != 0) || (arg0->orbitYFrames != 0) || (arg0->dollyFrames != 0)) {
+s32 GameCamera_IsOrbiting(GameCamera *camera)
+{
+    if ((camera->orbitXFrames != 0) || (camera->orbitYFrames != 0) || (camera->dollyFrames != 0)) {
         return 1;
     }
     return 0;

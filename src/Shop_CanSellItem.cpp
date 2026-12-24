@@ -1,9 +1,9 @@
 #include "game/item_param.h"
 
-extern "C" int Shop_CanSellItem(ItemParam *p0)
+extern "C" int Shop_CanSellItem(ItemParam *item)
 {
-    if (p0 == 0) {
+    if (item == 0) {
         return 0;
     }
-    return (0 < p0->sellPrice);
+    return (0 < item->sellPrice);
 }

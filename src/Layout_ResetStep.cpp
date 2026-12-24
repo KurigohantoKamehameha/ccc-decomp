@@ -1,8 +1,8 @@
 #include "game/layout_funcs.h"
 
-extern "C" void Layout_ResetStep(Layout *l)
+extern "C" void Layout_ResetStep(Layout *layout)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return;
-    l->mob->step = l->step;
+    layout->mob->step = layout->step;
 }

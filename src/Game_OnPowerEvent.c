@@ -7,7 +7,6 @@ void Battle_RequestSuspend(void);
 void Battle_RequestResume(void);
 
 undefined4 Game_OnPowerEvent(undefined4 param_1,uint param_2)
-
 {
   if ((param_2 & 0x10000) != 0) {
     Battle_RequestSuspend();

@@ -16,16 +16,17 @@ extern void *g_IfModel;
 extern s32 g_TaskList;
 extern M2C_UNK IfModel_vtable;
 
-void *IfModel_Ctor(IfModel *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    List_Init(arg0, 0);
-    arg0->vtable = &IfModel_vtable;
-    arg0->f48 = 0;
-    arg0->f54 = arg2;
-    arg0->f58 = arg3;
-    List_PushBack(g_TaskList, (int)(arg0));
-    IfModel_BeginLoad(arg0, arg1);
-    g_IfModel = arg0;
-    return arg0;
+void *IfModel_Ctor(IfModel *model, s32 index, s32 arg2, s32 arg3)
+{
+    List_Init(model, 0);
+    model->vtable = &IfModel_vtable;
+    model->f48 = 0;
+    model->f54 = arg2;
+    model->f58 = arg3;
+    List_PushBack(g_TaskList, (int)(model));
+    IfModel_BeginLoad(model, index);
+    g_IfModel = model;
+    return model;
 }
 
 #ifdef __cplusplus

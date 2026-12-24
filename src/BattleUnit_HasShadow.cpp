@@ -5,7 +5,8 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 BattleUnit_HasShadow(s32 arg0, s32 arg1) {
+s32 BattleUnit_HasShadow(s32 arg0, s32 arg1)
+{
     if ((arg0 != 0x1F) || (arg1 == 0)) {
         return 1;
     }

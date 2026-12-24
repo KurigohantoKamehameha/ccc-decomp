@@ -2,12 +2,12 @@
 #include "game/event_ui.h"
 extern char s_interface_event_event_01_dat[1],s_interface_event_event01_mob[1],EventUI_Unload_method[1],EventUI_UpdateOpen_method[1];
 extern void EventUI_SetState(void *,char *,void *),EventUI_SetPhase(void *,int);
-void EventUI_UpdateLoading(EventUI *s)
+void EventUI_UpdateLoading(EventUI *event)
 {
-    switch(s->state.phase) {
+    switch(event->state.phase) {
     case 0: {
         int loaded=LayoutRes_Load(s_interface_event_event_01_dat,0x438,1);
-        void *seq=((char *)&s->state);
+        void *seq=((char *)&event->state);
         if(!loaded || !ResTable_Add(s_interface_event_event01_mob,0x438)) {
             EventUI_SetState(seq,EventUI_Unload_method,0);
             break;
@@ -19,6 +19,6 @@ void EventUI_UpdateLoading(EventUI *s)
         EventUI_SetState(seq,EventUI_Unload_method,0);
         return;
     }
-    case 1: EventUI_SetState(((char *)&s->state),EventUI_UpdateOpen_method,0);break;
+    case 1: EventUI_SetState(((char *)&event->state),EventUI_UpdateOpen_method,0);break;
     }
 }

@@ -1,28 +1,28 @@
 #include "game/name_request.h"
 
-void NameEntry_DeleteNickChar(NameScreen *s)
+void NameEntry_DeleteNickChar(NameScreen *screen)
 {
-    if (s->nick >= 0) {
+    if (screen->nick >= 0) {
         NameRequest request;
         int i;
-        request.index = s->request.index;
+        request.index = screen->request.index;
         for (i = 0; i < 12; ++i)
-            request.last[i] = s->request.last[i];
+            request.last[i] = screen->request.last[i];
         for (i = 0; i < 12; ++i)
-            request.first[i] = s->request.first[i];
+            request.first[i] = screen->request.first[i];
         for (i = 0; i < 12; ++i)
-            request.nick[i] = s->request.nick[i];
-        request.x = s->request.x;
-        request.y = s->request.y;
-        memcpy(&request.nick[s->nick * 2], g_NameEntryBlankChar, 2);
-        --s->nick;
-        if (s->nick < 0) {
-            s->nick = 0;
-        } else if (s->nick == 3 && memcmp(&request.nick[3], g_NameEntryBlankChar, 2) != 0) {
-            memcpy(&request.nick[s->nick * 2], g_NameEntryBlankChar, 2);
-            --s->nick;
+            request.nick[i] = screen->request.nick[i];
+        request.x = screen->request.x;
+        request.y = screen->request.y;
+        memcpy(&request.nick[screen->nick * 2], g_NameEntryBlankChar, 2);
+        --screen->nick;
+        if (screen->nick < 0) {
+            screen->nick = 0;
+        } else if (screen->nick == 3 && memcmp(&request.nick[3], g_NameEntryBlankChar, 2) != 0) {
+            memcpy(&request.nick[screen->nick * 2], g_NameEntryBlankChar, 2);
+            --screen->nick;
         }
-        NameEntry_SetParam(s->state, &request);
+        NameEntry_SetParam(screen->state, &request);
         Se_Play(5);
     }
 }

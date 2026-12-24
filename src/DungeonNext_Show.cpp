@@ -15,7 +15,8 @@ M2C_UNK Layout_PlayMotion(Layout *, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK Layout_ClearFlags(Layout *, s32);
 extern s32 g_LayoutHidden;
 
-void DungeonNext_Show(void *arg0) {
+void DungeonNext_Show(void *arg0)
+{
     s32 temp_s1;
 
     temp_s1 = ((void *)((s8 *)arg0 + 0x50));

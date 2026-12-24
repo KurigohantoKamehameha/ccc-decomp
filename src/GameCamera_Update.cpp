@@ -18,44 +18,44 @@ void GameCamera_UpdateFollow(Cam *); void GameCamera_UpdateBattle(Cam *); void G
 void GameCamera_UpdateOrbit(Cam *); void GameCamera_UpdateKeyMove(Cam *); void GameCamera_UpdateBattleKey(Cam *); void GameCamera_ApplyViewport(Cam *, int); void GameCamera_UpdateShake(Cam *); void GameCamera_StepRoll(Cam *); void GameCamera_StepFov(Cam *); void GameCamera_ApplyToCamera(Cam *);
 void CamAnim_Apply(void *, char *, float *, char *, float, unsigned char);
 void GameCamera_SetFov(Cam *, float); void GameCamera_SetRoll(Cam *, float);
-void GameCamera_Update(Cam *o)
+void GameCamera_Update(Cam *cam)
 {
     int upd = 0;
     V t, u;V *pt = &t, *pu = &u;
-    switch (o->kind) {
-    case 1: case 15: if (!g_GameState.f0) GameCamera_UpdateFollow(o); break;
-    case 2: GameCamera_UpdateBattle(o); upd = 1; break;
-    case 3: if (!g_GameState.f0) GameCamera_UpdateFixed(o); break;
-    case 4: if (g_GameState.f0) break; GameCamera_UpdateMove(o); upd = 1;
+    switch (cam->kind) {
+    case 1: case 15: if (!g_GameState.f0) GameCamera_UpdateFollow(cam); break;
+    case 2: GameCamera_UpdateBattle(cam); upd = 1; break;
+    case 3: if (!g_GameState.f0) GameCamera_UpdateFixed(cam); break;
+    case 4: if (g_GameState.f0) break; GameCamera_UpdateMove(cam); upd = 1;
     case 5: break;
-    case 6: case 9: GameCamera_UpdateOnPath(o); break;
-    case 7: GameCamera_UpdateShot(o); upd = 1; break;
-    case 8: if (!g_GameState.f0) GameCamera_UpdateOrbit(o); break;
-    case 11: GameCamera_UpdateKeyMove(o); break;
+    case 6: case 9: GameCamera_UpdateOnPath(cam); break;
+    case 7: GameCamera_UpdateShot(cam); upd = 1; break;
+    case 8: if (!g_GameState.f0) GameCamera_UpdateOrbit(cam); break;
+    case 11: GameCamera_UpdateKeyMove(cam); break;
     case 12: {
 
-        if (o->f55C && !o->f560) {
-            o->f558 += o->f584;
-            CamAnim_Apply(o->f55C, o->f50, &o->f558, o->f570, o->f580, o->f561);
+        if (cam->f55C && !cam->f560) {
+            cam->f558 += cam->f584;
+            CamAnim_Apply(cam->f55C, cam->f50, &cam->f558, cam->f570, cam->f580, cam->f561);
         }
-        g_Camera->SetEye(t, &o->f70);
-        g_Camera->SetAt(t, &o->f80);
-        GameCamera_SetFov(g_Camera, o->f64);
-        GameCamera_SetRoll(g_Camera, o->fA0);
+        g_Camera->SetEye(t, &cam->f70);
+        g_Camera->SetAt(t, &cam->f80);
+        GameCamera_SetFov(g_Camera, cam->f64);
+        GameCamera_SetRoll(g_Camera, cam->fA0);
         break;
     }
-    case 13: GameCamera_UpdateFollow(o); break;
-    case 14: GameCamera_UpdateBattleKey(o); break;
-    case 10: GameCamera_ApplyViewport(o, 0); break;
+    case 13: GameCamera_UpdateFollow(cam); break;
+    case 14: GameCamera_UpdateBattleKey(cam); break;
+    case 10: GameCamera_ApplyViewport(cam, 0); break;
     }
     if (upd) {
-        Copy(u, o->f340); o->f4E0 = u;
-        o->PutAt(&u); o->f4F0 = u;
+        Copy(u, cam->f340); cam->f4E0 = u;
+        cam->PutAt(&u); cam->f4F0 = u;
     }
-    GameCamera_UpdateShake(o);
-    GameCamera_StepRoll(o);
-    GameCamera_StepFov(o);
-    GameCamera_ApplyToCamera(o);
-    if (++o->f3D8 >= 4) o->f48 &= ~0x100;
+    GameCamera_UpdateShake(cam);
+    GameCamera_StepRoll(cam);
+    GameCamera_StepFov(cam);
+    GameCamera_ApplyToCamera(cam);
+    if (++cam->f3D8 >= 4) cam->f48 &= ~0x100;
 }
 }

@@ -45,12 +45,12 @@ s->flags |= 0x40000;
 EnemyParam_Copy(s->data, (void *)s->charaId, id);
 }
 }
-extern "C" void Chara_InitParams(Actor *s, int id, void *data, bool own)
+extern "C" void Chara_InitParams(Actor *actor, int id, void *data, bool own)
 {
-    switch (Chara_GetKind(s)) {
-case 0: Set0(s, id, data, own); break;
-case 1: Set1(s, id, data, own); break;
-case 2: Set2(s, id, data, own); break;
-default: s->data = 0; break;
+    switch (Chara_GetKind(actor)) {
+case 0: Set0(actor, id, data, own); break;
+case 1: Set1(actor, id, data, own); break;
+case 2: Set2(actor, id, data, own); break;
+default: actor->data = 0; break;
 }
 }

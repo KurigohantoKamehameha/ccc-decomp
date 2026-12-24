@@ -3,13 +3,13 @@
 
 extern int Chara_GetKind(Actor *);
 extern int Save_GetDifficulty(void);
-int Chara_GetScaledMaxHp(Actor *s)
+int Chara_GetScaledMaxHp(Actor *actor)
 {
     int result = -1;
-    if (s->data) {
-        switch (Chara_GetKind(s)) {
+    if (actor->data) {
+        switch (Chara_GetKind(actor)) {
         case 1: {
-            ActorParams *p = (ActorParams *)s->data;
+            ActorParams *p = (ActorParams *)actor->data;
             result = p->max;
             if (Save_GetDifficulty() == 2 && !(p->flags & 1)) {
                 p->flags |= 1;
@@ -18,7 +18,7 @@ int Chara_GetScaledMaxHp(Actor *s)
             break;
         }
         case 2:
-            result = ((ActorParams *)s->data)->max;
+            result = ((ActorParams *)actor->data)->max;
             break;
         }
     }

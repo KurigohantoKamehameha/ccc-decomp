@@ -26,21 +26,21 @@ void TexBank_Load(const char *, int, int);
 void Layout_Setup(void *, int, int, int, bool, bool);
 int CharaId_GetHouguMotion(int);
 void BattleUnit_PlayVoice(BattleUnitView *, int, int);
-int BattleUnit_UpdateHouguLoad(BattleUnitView *b)
+int BattleUnit_UpdateHouguLoad(BattleUnitView *unit)
 {
     char buf[0x100];
-    if (b->active)
+    if (unit->active)
         return Sound_GetAt3State(1) != 1;
     if (!Pak_PendingCount()) {
         BattleEffect_LoadHouguFields();
         int n = -1;
-        if (((A *)b->actor))
-            n = Actor_GetVariant(((A *)b->actor));
-        int id = b->Id();
-        if (b->kind == 0x2D) {
+        if (((A *)unit->actor))
+            n = Actor_GetVariant(((A *)unit->actor));
+        int id = unit->Id();
+        if (unit->kind == 0x2D) {
             id = 0x13;
             n = 1;
-        } else if (b->kind == 0x21) {
+        } else if (unit->kind == 0x21) {
             id = 0x12;
             n = 1;
         }
@@ -49,25 +49,25 @@ int BattleUnit_UpdateHouguLoad(BattleUnitView *b)
         else
             sprintf(buf, s_chr_s_0004_1d_mob, Chara_GetSlot(id), n);
         int h = MotionPak_Load(buf, 0);
-        MotionSet_SetPak(((A *)b->actor)->f8DC, 3, h);
+        MotionSet_SetPak(((A *)unit->actor)->f8DC, 3, h);
         sprintf(buf, s_effect_battle_eb_sp_s_efp, Chara_GetSlot(id));
-        void *p = (void *)(b->houguPack = (int)ObjFile_FindDataByName(buf, 0, 0));
+        void *p = (void *)(unit->houguPack = (int)ObjFile_FindDataByName(buf, 0, 0));
         if (p)
             EffectSystem_AddPack(p, 0, 0);
-        if (b->kind == 0x12 || b->kind == 0x21) {
+        if (unit->kind == 0x12 || unit->kind == 0x21) {
             sprintf(buf, s_battle_interface_s_hougu_dat, Chara_GetSlot(id));
             LayoutRes_Load(buf, 0x7D9, 1);
             sprintf(buf, s_battle_interface_s_hougu_mob, Chara_GetSlot(id));
             ResTable_Add(buf, 0x7D1);
             sprintf(buf, s_battle_interface_s_0001_txb, Chara_GetSlot(id));
             TexBank_Load(buf, 0x1F7, 0);
-            Layout_Setup(b->layout, 0x7D9, 0x7D1, 0x1F7, 1, 1);
+            Layout_Setup(unit->layout, 0x7D9, 0x7D1, 0x1F7, 1, 1);
         }
-        int k = CharaId_GetHouguMotion(b->kind);
+        int k = CharaId_GetHouguMotion(unit->kind);
         if (k == -1)
             return 1;
-        BattleUnit_PlayVoice(b, k, 0);
-        b->active = 1;
+        BattleUnit_PlayVoice(unit, k, 0);
+        unit->active = 1;
     }
     return 0;
 }

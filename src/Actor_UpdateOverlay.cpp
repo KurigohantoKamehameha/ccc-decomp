@@ -5,21 +5,21 @@ extern "C" {
 typedef int s32;
 typedef signed char s8;
 typedef float f32;
-void Actor_UpdateOverlay(Actor *arg0)
+void Actor_UpdateOverlay(Actor *actor)
 {
-  if (arg0->overlayState > 0)
+  if (actor->overlayState > 0)
   {
     f32 temp_f12;
-    temp_f12 = arg0->overlayTime;
-    if (temp_f12 < arg0->overlayLength)
+    temp_f12 = actor->overlayTime;
+    if (temp_f12 < actor->overlayLength)
     {
-      arg0->overlayTime = (f32) (temp_f12 + 1.0f);
-      if (arg0)
+      actor->overlayTime = (f32) (temp_f12 + 1.0f);
+      if (actor)
       {
       }
       return;
     }
-    arg0->overlayState = 2;
+    actor->overlayState = 2;
   }
 }
 

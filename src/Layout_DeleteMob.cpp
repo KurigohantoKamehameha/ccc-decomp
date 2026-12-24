@@ -1,10 +1,10 @@
 #include "game/layout_funcs.h"
 
-extern "C" int Layout_DeleteMob(Layout *l)
+extern "C" int Layout_DeleteMob(Layout *layout)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return 0;
-    Mob_Delete(l->mob);
-    l->mob = 0;
+    Mob_Delete(layout->mob);
+    layout->mob = 0;
     return 1;
 }

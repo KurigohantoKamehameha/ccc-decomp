@@ -27,23 +27,23 @@ void func_088113E8(ActorMotion *);
 }
 inline void Near2(float &v, const float &t) { if (!(__builtin_allegrex_abs_s(v - t) < 0.1f)) v = t; }
 inline void NearA(float &v, const float &t) { if (!(Angle_AbsDiff(v, t) < 2.0f)) v = t; }
-extern "C" void LookAt_UpdateTarget(ActorMotion *o, const V *pos, const V *rot)
+extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const V *pos, const V *rot)
 {
-    Near2(o->ownerPos.x, pos->x);
-    Near2(o->ownerPos.y, pos->y);
-    Near2(o->ownerPos.z, pos->z);
+    Near2(motion->ownerPos.x, pos->x);
+    Near2(motion->ownerPos.y, pos->y);
+    Near2(motion->ownerPos.z, pos->z);
     V deg;
     V *pd = &deg;
     deg.x = rot->x * 57.29578f;
     deg.y = rot->y * 57.29578f;
     deg.z = rot->z * 57.29578f;
-    NearA(o->ownerRot.x, deg.x);
-    NearA(o->ownerRot.y, deg.y);
-    NearA(o->ownerRot.z, deg.z);
-    o->f23D = 0;
-    switch (o->state) {
+    NearA(motion->ownerRot.x, deg.x);
+    NearA(motion->ownerRot.y, deg.y);
+    NearA(motion->ownerRot.z, deg.z);
+    motion->f23D = 0;
+    switch (motion->state) {
     case 0:
-        if (o->f278 == 0 || o->f278 == 1 || o->f278 == 13) {
+        if (motion->f278 == 0 || motion->f278 == 1 || motion->f278 == 13) {
             if (!Field_IsActive())
                 break;
             Ev *e = FieldTrigger_GetCurrent();
@@ -55,43 +55,43 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *o, const V *pos, const V *rot)
             if (!q->actor)
                 break;
             V u, t;
-            V *dst = ((V *)&o->position);
+            V *dst = ((V *)&motion->position);
             Actor_GetHeadPos(q->actor, &t);
             LookAt_FilterTarget(&u, dst, &t);
             *dst = u;
-            o->f23D = 1;
+            motion->f23D = 1;
         } else {
             A *a = Actor_FindById(g_Save.playerId);
             if (a) {
                 V u, t;
-                V *dst = ((V *)&o->position);
+                V *dst = ((V *)&motion->position);
                 Actor_GetHeadPos(a, &t);
                 LookAt_FilterTarget(&u, dst, &t);
                 *dst = u;
             }
-            o->f23D = 1;
+            motion->f23D = 1;
         }
         break;
     case 1:
         {
             V u;
-            V *dst = ((V *)&o->position);
-            LookAt_FilterTarget(&u, dst, ((V *)&o->targetPoint));
+            V *dst = ((V *)&motion->position);
+            LookAt_FilterTarget(&u, dst, ((V *)&motion->targetPoint));
             *dst = u;
-            o->f23D = 1;
+            motion->f23D = 1;
             break;
         }
     case 2:
-        A *a = Actor_FindById(o->mode);
+        A *a = Actor_FindById(motion->mode);
         if (a) {
             V u, t;
-            V *dst = ((V *)&o->position);
+            V *dst = ((V *)&motion->position);
             Actor_GetHeadPos(a, &t);
             LookAt_FilterTarget(&u, dst, &t);
             *dst = u;
-            o->f23D = 1;
+            motion->f23D = 1;
         }
         break;
     }
-    func_088113E8(o);
+    func_088113E8(motion);
 }

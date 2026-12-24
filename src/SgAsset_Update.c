@@ -4,29 +4,29 @@ extern int Pak_Request(char *, int, int, int, int);
 extern int Pak_PendingCount(void);
 extern int TexBank_Load(char *, int, int);
 extern void SgAsset_Release(SgAsset *);
-void SgAsset_Update(SgAsset *s)
+void SgAsset_Update(SgAsset *asset)
 {
-    switch (s->step) {
+    switch (asset->step) {
     case 4:
         break;
     case 1:
-        if (!Pak_Request(s->pakName, 0, -1, 0, 0)) {
-            s->step = 0;
-            SgAsset_Release(s);
+        if (!Pak_Request(asset->pakName, 0, -1, 0, 0)) {
+            asset->step = 0;
+            SgAsset_Release(asset);
         } else
-            s->step++;
+            asset->step++;
         break;
     case 2:
         if (!Pak_PendingCount())
-            s->step++;
+            asset->step++;
         break;
     case 3:
-        if (!TexBank_Load(s->txbName, s->bank, 0)) {
-            s->step = 0;
-            SgAsset_Release(s);
+        if (!TexBank_Load(asset->txbName, asset->bank, 0)) {
+            asset->step = 0;
+            SgAsset_Release(asset);
         } else {
-            s->loaded = 1;
-            s->step++;
+            asset->loaded = 1;
+            asset->step++;
         }
         break;
     }

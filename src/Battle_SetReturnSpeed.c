@@ -2,9 +2,9 @@
 
 struct U { char p[0x18]; int kind; char q[0x114]; float speed; int time; };
 
-int Battle_SetReturnSpeed(struct Battle *b)
+int Battle_SetReturnSpeed(struct Battle *battle)
 {
-    struct U **u = b->units;
+    struct U **u = battle->units;
     struct U *a = u[0];
     a->speed = 2.0f;
     a->time = 10;

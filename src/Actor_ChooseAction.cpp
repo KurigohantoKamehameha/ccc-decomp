@@ -13,14 +13,15 @@ void Actor_UpdateBusyState(void *);
 s32 Actor_GetRuleAction(void *);
 s32 Actor_GetMoveAction(void *);
 
-s32 Actor_ChooseAction(Actor *arg0) {
+s32 Actor_ChooseAction(Actor *actor)
+{
     s32 var_v0;
 
-    if (!(arg0->flags & 0x100000)) {
-        Actor_UpdateBusyState(arg0);
+    if (!(actor->flags & 0x100000)) {
+        Actor_UpdateBusyState(actor);
     }
-    var_v0 = Actor_GetRuleAction(arg0);
-    if ((var_v0 != -1) || (var_v0 = Actor_GetMoveAction(arg0), (var_v0 != -1))) {
+    var_v0 = Actor_GetRuleAction(actor);
+    if ((var_v0 != -1) || (var_v0 = Actor_GetMoveAction(actor), (var_v0 != -1))) {
         return var_v0;
     }
     return -1;

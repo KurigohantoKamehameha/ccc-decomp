@@ -11,86 +11,86 @@ inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k
 inline bool Any(BattleUnit *u, int f) { int n = 0; for (int i = 0; i < 7; i++) if (Bt((const int (*)[3])((int *)&u->effects), i, f)) n++; return n > 0; }
 struct Bv { unsigned char v[0x44]; };
 inline int Pos(int v) { int r = -1; if (v > 0) r = v; return r; }
-extern "C" void BattleUnit_ApplySupport(BattleUnit *a, BattleUnit *t, R r, Bb b)
+extern "C" void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *battle, R r, Bb b)
 {
     unsigned int kv2801 = 1u;
     if (r.f30)
     {
-        int x = (int)a->actor, y = (int)t->actor;
-        b.f3C = BattleUnit_GetMagicDefenseMod(t);
-        b.f40 = BattleUnit_GetDamageCut(t);
+        int x = (int)unit->actor, y = (int)battle->actor;
+        b.f3C = BattleUnit_GetMagicDefenseMod(battle);
+        b.f40 = BattleUnit_GetDamageCut(battle);
         int aid = -1;
         unsigned char ok = Action_Apply(x, y, &b, &aid);
-        if (BattleUnit_ApplyCure(t, aid, b.f38))
+        if (BattleUnit_ApplyCure(battle, aid, b.f38))
         {
             int side = 0;
-            if (t->side == 0 || t->side == 2)
+            if (battle->side == 0 || battle->side == 2)
                 side = 1;
             Battle *bt = Battle_Get();
             if (bt)
                 BattleHud_ShowDamage(bt->hud, side, -1, 0xC, 0, 0, 0x4000);
         }
-        if (t->hitFlags)
+        if (battle->hitFlags)
             b.f20 = 1;
         if (r.f14)
         {
             int zkd = b.f24;
-            if (BattleUnit_TryAddEffect(t, zkd, b.f28, b.f2C, b.f30, b.f34, b.f38, a->side, kv2801) && zkd == 9 && BattleUnit_IsServant(a->servant))
-                BattleUnit_PlayVoice(a->servant, 0x16, 0);
+            if (BattleUnit_TryAddEffect(battle, zkd, b.f28, b.f2C, b.f30, b.f34, b.f38, unit->side, kv2801) && zkd == 9 && BattleUnit_IsServant(unit->servant))
+                BattleUnit_PlayVoice(unit->servant, 0x16, 0);
             if (aid == 0xB)
             {
                 int side = 0;
-                if (t->side == 0 || t->side == 2)
+                if (battle->side == 0 || battle->side == 2)
                     side = 1;
                 Battle *bt = Battle_Get();
                 if (bt)
-                    BattleHud_ShowDamage(bt->hud, side, -1, 0xC, 0, 0, a->hitFlags);
+                    BattleHud_ShowDamage(bt->hud, side, -1, 0xC, 0, 0, unit->hitFlags);
             }
         }
         if (!ok)
             r.f18 = -1;
         else
-            if (!((Bv *)&b)->v[0x20] && Any(t, 0x18))
+            if (!((Bv *)&b)->v[0x20] && Any(battle, 0x18))
                 b.f14 = 0;
         if (aid == 0x22)
         {
-            a->damageTotal += b.f18;
-            a->hitFlags |= 0x20000;
+            unit->damageTotal += b.f18;
+            unit->hitFlags |= 0x20000;
         }
         else
-            a->damageTotal += b.f14;
+            unit->damageTotal += b.f14;
         if (!((Bv *)&b)->v[0x20])
-            AddC(a->turnDamage, b.f14);
+            AddC(unit->turnDamage, b.f14);
         if (((Bv *)&b)->v[0x20])
         {
             int d = Pos(b.f14), e = Pos(b.f18);
             Battle *bt = Battle_Get();
             if (bt)
-                BattleHud_ShowRecovery(bt->hud, t->side, d, e, 0xC, 0, 0, t->hitFlags);
-            t->f124C = 0;
-            t->damageTotal = 0;
-            t->hitFlags = 0;
+                BattleHud_ShowRecovery(bt->hud, battle->side, d, e, 0xC, 0, 0, battle->hitFlags);
+            battle->f124C = 0;
+            battle->damageTotal = 0;
+            battle->hitFlags = 0;
             if (d > 0)
-                BattleUnit_RefreshIdle(t);
+                BattleUnit_RefreshIdle(battle);
         }
         else
-            if (ok && b.f4 == 1 && Any(t, 0x16))
+            if (ok && b.f4 == 1 && Any(battle, 0x16))
             {
-                int v = Skill_GetMpCost(b.f10, a->actor, 1);
-                Chara_AddMp(t->actor, v);
+                int v = Skill_GetMpCost(b.f10, unit->actor, 1);
+                Chara_AddMp(battle->actor, v);
                 Battle *bt = Battle_Get();
                 if (bt)
-                    BattleHud_ShowRecovery(bt->hud, t->side, -1, v, 0xC, 0, 0, 0);
+                    BattleHud_ShowRecovery(bt->hud, battle->side, -1, v, 0xC, 0, 0, 0);
                 r.f18 = 8;
-                BattleUnit_PlayHitEffect(t);
-                a->hitFlags |= 1;
+                BattleUnit_PlayHitEffect(battle);
+                unit->hitFlags |= 1;
             }
-        int k = a->side;
-        if ((k == 2 && t->side == 0) || (k == 3 && t->side == 1))
+        int k = unit->side;
+        if ((k == 2 && battle->side == 0) || (k == 3 && battle->side == 1))
         {
-            if (BattleUnit_IsServant(t))
-                BattleUnit_PlayVoice(t, 0x14, 0);
+            if (BattleUnit_IsServant(battle))
+                BattleUnit_PlayVoice(battle, 0x14, 0);
         }
     }
-    BattleUnit_StartHitEffect(t, r);
+    BattleUnit_StartHitEffect(battle, r);
 }

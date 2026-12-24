@@ -20,9 +20,9 @@ inline void RotFwd(Vec3WA &dir, const Vec3WA *rot) {
     Vfpu_Mat4Identity(&m); sceVfpuMatrix4RotY(&m, &m, rot->y); func_08998BD4(q, &m, q);
     dir.x = v.x; dir.z = v.z;
 }
-extern "C" void LookAt_Update(ActorMotion *o, const Vec3WA *pos, const Vec3WA *rot, float spd)
+extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3WA *rot, float spd)
 {
-    if (o->f278 < 0)
+    if (motion->f278 < 0)
         return;
     Vec3WA ang;
     ang.x = 0.0f;
@@ -32,18 +32,18 @@ extern "C" void LookAt_Update(ActorMotion *o, const Vec3WA *pos, const Vec3WA *r
     float yaw, pitch;
     IMat m;
     IMat t;
-    if (o->model) {
-        if (o->actor && !(o->flags & 4)) {
-            t = Actor_GetBodyMatrix(o->actor);
+    if (motion->model) {
+        if (motion->actor && !(motion->flags & 4)) {
+            t = Actor_GetBodyMatrix(motion->actor);
             const IMat &q = t;
             m = q;
         } else
-            Model_GetWorldMatrixById(o->model, 2, &m);
+            Model_GetWorldMatrixById(motion->model, 2, &m);
         ang.x = Mat4_GetPitch(&m);
         ang.y = Mat4_GetYaw(&m);
     }
-    LookAt_UpdateTarget(o, pos, &ang);
-    LookAt_SetRange(o, spd);
+    LookAt_UpdateTarget(motion, pos, &ang);
+    LookAt_SetRange(motion, spd);
     Vec3WA *pd = &dir;
     Fwd(dir);
     {
@@ -61,81 +61,81 @@ extern "C" void LookAt_Update(ActorMotion *o, const Vec3WA *pos, const Vec3WA *r
         dir.z = v.z;
     }
     yaw = 0.0f;
-    if (o->state == 3)
-        yaw = o->offset.x + o->target.x;
+    if (motion->state == 3)
+        yaw = motion->offset.x + motion->target.x;
     else
-        LookAt_GetAngle(0, ((Vec3WA *)&o->position), pos, rot, &yaw);
+        LookAt_GetAngle(0, ((Vec3WA *)&motion->position), pos, rot, &yaw);
     bool en = false, en2;
-    if (o->state != 3) {
-        if (Angle_AbsDiff(o->offset.x, yaw) < 60.0f)
+    if (motion->state != 3) {
+        if (Angle_AbsDiff(motion->offset.x, yaw) < 60.0f)
             en = true;
-        else if (o->flags & 4)
+        else if (motion->flags & 4)
             en = true;
     } else
         en = true;
     en2 = true;
     pitch = 0.0f;
-    if (o->state == 3)
-        pitch = o->offset.y + o->target.y;
+    if (motion->state == 3)
+        pitch = motion->offset.y + motion->target.y;
     else {
-        LookAt_GetAngle(1, ((Vec3WA *)&o->position), pos, rot, &pitch);
+        LookAt_GetAngle(1, ((Vec3WA *)&motion->position), pos, rot, &pitch);
         pitch = Angle_Wrap360(pitch);
     }
-    if (o->state != 3) {
+    if (motion->state != 3) {
         Vec3WA d;
-        float dx = o->position.x - pos->x, dz = o->position.z - pos->z;
+        float dx = motion->position.x - pos->x, dz = motion->position.z - pos->z;
         d.x = dx;
         d.y = 0.0f;
         d.z = dz;
         float size = Sq(d);
-        float lim = o->f23C && o->active ? 1000000.0f : o->rangeSq;
-        if (size > lim || !o->f23D) {
+        float lim = motion->f23C && motion->active ? 1000000.0f : motion->rangeSq;
+        if (size > lim || !motion->f23D) {
             en = false;
             en2 = false;
         }
-        if (!LookTurn_IsInRange(((Turn *)&o->y)) && !o->f23C) {
+        if (!LookTurn_IsInRange(((Turn *)&motion->y)) && !motion->f23C) {
             en = false;
             en2 = false;
         }
     }
-    if (o->state != 3) {
-        if (Angle_IsFar(o->x.goal, yaw, 1.0f) && en)
-            o->x.goal = yaw;
+    if (motion->state != 3) {
+        if (Angle_IsFar(motion->x.goal, yaw, 1.0f) && en)
+            motion->x.goal = yaw;
     } else
-        o->x.goal = yaw;
-    bool keep = !(o->flags & 4);
-    float dd = Angle_Diff(Angle_Wrap360(o->x.origin + o->x.current), o->x.goal);
-    if (o->state != 3) {
+        motion->x.goal = yaw;
+    bool keep = !(motion->flags & 4);
+    float dd = Angle_Diff(Angle_Wrap360(motion->x.origin + motion->x.current), motion->x.goal);
+    if (motion->state != 3) {
         if (fabs(dd) > D_089A8560 || !en) {
             bool neg = dd < 0.0f;
-            LookTurn_StepPitch(((Turn *)&o->x), !neg, en, keep);
+            LookTurn_StepPitch(((Turn *)&motion->x), !neg, en, keep);
         }
     } else {
-        bool c = o->x.start > o->x.target;
-        LookTurn_EasePitch(((Turn *)&o->x), !c, en);
+        bool c = motion->x.start > motion->x.target;
+        LookTurn_EasePitch(((Turn *)&motion->x), !c, en);
     }
-    o->y.goal = pitch;
+    motion->y.goal = pitch;
     {
         Vec3 a, b;
         a.x = 0.0f;
         a.y = 0.0f;
         a.z = -1.0f;
-        if (o->state == 3) {
-            a = Angle_RotateY(&a, o->y.base);
-            b = Angle_RotateY(&a, Angle_Diff(o->y.goal, o->y.base));
+        if (motion->state == 3) {
+            a = Angle_RotateY(&a, motion->y.base);
+            b = Angle_RotateY(&a, Angle_Diff(motion->y.goal, motion->y.base));
         } else {
-            a = Angle_RotateY(&a, o->ownerRot.y);
-            b.x = o->position.x - o->ownerPos.x;
-            b.y = o->position.y - o->ownerPos.y;
-            b.z = o->position.z - o->ownerPos.z;
+            a = Angle_RotateY(&a, motion->ownerRot.y);
+            b.x = motion->position.x - motion->ownerPos.x;
+            b.y = motion->position.y - motion->ownerPos.y;
+            b.z = motion->position.z - motion->ownerPos.z;
         }
-        bool free = !(o->flags & 4);
+        bool free = !(motion->flags & 4);
         int s = 0;
         if (!((a.z * b.x - a.x * b.z) < 0.0f))
             s = 1;
-        if (o->state == 3)
-            LookTurn_EaseYaw(((Turn *)&o->y), s, en2);
+        if (motion->state == 3)
+            LookTurn_EaseYaw(((Turn *)&motion->y), s, en2);
         else
-            LookTurn_StepYaw(((Turn *)&o->y), s, en2, free);
+            LookTurn_StepYaw(((Turn *)&motion->y), s, en2, free);
     }
 }

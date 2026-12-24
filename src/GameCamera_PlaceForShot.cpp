@@ -12,17 +12,17 @@ void GameCamera_PlaceAround(GameCamera *, int, Vec3W *, Vec3W *, float, float, f
 inline float MaxR(const float &v, const float &lo) { return v < lo ? lo : v; }
 inline float Mirror(int k, float v) { float r = v; if (k == 1 || k == 3) r = -v; return r; }
 inline float Flip(int k, float v) { if (k == 1 || k == 3) return -v; return v; }
-extern "C" bool GameCamera_PlaceForShot(GameCamera *s, int a, Vec3W *v, Cfg c)
+extern "C" bool GameCamera_PlaceForShot(GameCamera *camera, int a, Vec3W *target, Cfg c)
 {
     Battle *b = Battle_Get();
     if (b == 0)
         return false;
-    GameCamera_AddShotOffset(s, c.idx, v, 0.0f, 0.0f, 0.0f);
-    v->y = MaxR(v->y, 0.0f);
+    GameCamera_AddShotOffset(camera, c.idx, target, 0.0f, 0.0f, 0.0f);
+    target->y = MaxR(target->y, 0.0f);
     int kind = ((Turn *)b->shotUnit)->kind;
     float z = c.f14, x = c.fC, y = Mirror(kind, c.f10), w = c.f18;
-    GameCamera_PlaceAround(s, a, v, &s->shotForward, z, x, y, w);
+    GameCamera_PlaceAround(camera, a, target, &camera->shotForward, z, x, y, w);
     if (c.f1C != 0.0f || c.f20 != 0.0f || c.f24 != 0.0f)
-        GameCamera_AddShotOffset(s, c.idx, v, Flip(kind, c.f1C), c.f20, c.f24);
+        GameCamera_AddShotOffset(camera, c.idx, target, Flip(kind, c.f1C), c.f20, c.f24);
     return true;
 }

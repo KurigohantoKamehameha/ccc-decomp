@@ -1,6 +1,6 @@
 #include "game/scroll_bar.h"
 
-extern "C" void ScrollBar_SetLayer(ScrollBar *bar, int x)
+extern "C" void ScrollBar_SetLayer(ScrollBar *bar, int layer)
 {
-    bar->current.layer = x;
+    bar->current.layer = layer;
 }

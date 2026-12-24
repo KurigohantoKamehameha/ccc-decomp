@@ -3,7 +3,7 @@
 extern "C" {
  
 extern int g_LookPoseIdsA[1]; extern int g_LookPoseIdsB[1]; void *memcpy(void *, const void *, unsigned int);
-bool LookPose_Update(LookPose *o, Mat4 *a, Mat4 *b, Mat4 *c, int id, unsigned char force)
+bool LookPose_Update(LookPose *pose, Mat4 *a, Mat4 *b, Mat4 *c, int id, unsigned char force)
 {
     if (id < 0)
         return 0;
@@ -20,15 +20,15 @@ bool LookPose_Update(LookPose *o, Mat4 *a, Mat4 *b, Mat4 *c, int id, unsigned ch
                 break;
             }
         if (ok == 1) {
-            memcpy(&o->current[0], a, 0x40);
-            memcpy(&o->current[1], b, 0x40);
-            memcpy(&o->current[2], c, 0x40);
-            memcpy(&o->current[3], a, 0x40);
-            memcpy(&o->current[4], b, 0x40);
-            memcpy(&o->current[5], c, 0x40);
+            memcpy(&pose->current[0], a, 0x40);
+            memcpy(&pose->current[1], b, 0x40);
+            memcpy(&pose->current[2], c, 0x40);
+            memcpy(&pose->current[3], a, 0x40);
+            memcpy(&pose->current[4], b, 0x40);
+            memcpy(&pose->current[5], c, 0x40);
         }
     }
-    int cur = o->id;
+    int cur = pose->id;
     if (cur < 0) {
         int ok = 1;
         for (unsigned int i = 0; i < 6; i++)
@@ -43,13 +43,13 @@ bool LookPose_Update(LookPose *o, Mat4 *a, Mat4 *b, Mat4 *c, int id, unsigned ch
             }
         if (ok != 1)
             return 0;
-        memcpy(&o->current[0], a, 0x40);
-        memcpy(&o->current[1], b, 0x40);
-        memcpy(&o->current[2], c, 0x40);
-        memcpy(&o->current[3], a, 0x40);
-        memcpy(&o->current[4], b, 0x40);
-        memcpy(&o->current[5], c, 0x40);
-        o->id = id;
+        memcpy(&pose->current[0], a, 0x40);
+        memcpy(&pose->current[1], b, 0x40);
+        memcpy(&pose->current[2], c, 0x40);
+        memcpy(&pose->current[3], a, 0x40);
+        memcpy(&pose->current[4], b, 0x40);
+        memcpy(&pose->current[5], c, 0x40);
+        pose->id = id;
         return 1;
     }
     int hit = 0, old = 0;
@@ -64,16 +64,16 @@ bool LookPose_Update(LookPose *o, Mat4 *a, Mat4 *b, Mat4 *c, int id, unsigned ch
             break;
         }
     if (hit == 1 && old == 0) {
-        memcpy(&o->current[0], a, 0x40);
-        memcpy(&o->current[1], b, 0x40);
-        memcpy(&o->current[2], c, 0x40);
-        o->id = id;
+        memcpy(&pose->current[0], a, 0x40);
+        memcpy(&pose->current[1], b, 0x40);
+        memcpy(&pose->current[2], c, 0x40);
+        pose->id = id;
         return 1;
     }
     if (hit == 0 && old == 1) {
-        memcpy(&o->current[0], &o->current[3], 0x40);
-        memcpy(&o->current[1], &o->current[4], 0x40);
-        memcpy(&o->current[2], &o->current[5], 0x40);
+        memcpy(&pose->current[0], &pose->current[3], 0x40);
+        memcpy(&pose->current[1], &pose->current[4], 0x40);
+        memcpy(&pose->current[2], &pose->current[5], 0x40);
         return 1;
     }
     int hit2 = 0, old2 = 0;
@@ -88,16 +88,16 @@ bool LookPose_Update(LookPose *o, Mat4 *a, Mat4 *b, Mat4 *c, int id, unsigned ch
             break;
         }
     if (hit2 == 1 && old2 == 0) {
-        memcpy(&o->current[0], a, 0x40);
-        memcpy(&o->current[1], b, 0x40);
-        memcpy(&o->current[2], c, 0x40);
-        o->id = id;
+        memcpy(&pose->current[0], a, 0x40);
+        memcpy(&pose->current[1], b, 0x40);
+        memcpy(&pose->current[2], c, 0x40);
+        pose->id = id;
         return 1;
     }
     if (hit2 == 0 && old2 == 1) {
-        memcpy(&o->current[0], &o->current[3], 0x40);
-        memcpy(&o->current[1], &o->current[4], 0x40);
-        memcpy(&o->current[2], &o->current[5], 0x40);
+        memcpy(&pose->current[0], &pose->current[3], 0x40);
+        memcpy(&pose->current[1], &pose->current[4], 0x40);
+        memcpy(&pose->current[2], &pose->current[5], 0x40);
         return 1;
     }
     return 0;

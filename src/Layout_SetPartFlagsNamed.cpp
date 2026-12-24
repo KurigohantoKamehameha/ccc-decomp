@@ -1,6 +1,6 @@
 #include "game/layout_funcs.h"
 
-extern "C" void Layout_SetPartFlagsNamed(Layout *l, const char *name, unsigned int flags)
+extern "C" void Layout_SetPartFlagsNamed(Layout *layout, const char *name, unsigned int flags)
 {
-    Layout_SetPartFlags(l, Layout_FindPart(l, name), flags);
+    Layout_SetPartFlags(layout, Layout_FindPart(layout, name), flags);
 }

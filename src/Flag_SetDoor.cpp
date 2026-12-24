@@ -13,7 +13,8 @@ extern "C" {
 #endif
 s32 Area_GetFloor(s32);
 
-void Flag_SetDoor(s32 arg0, M2C_UNK arg1) {
+void Flag_SetDoor(s32 arg0, M2C_UNK enabled)
+{
     s32 var_s1;
 
     if (g_GameState.area != 0x6E) {
@@ -21,7 +22,7 @@ void Flag_SetDoor(s32 arg0, M2C_UNK arg1) {
     } else {
         var_s1 = arg0 + 0x13EA;
     }
-    Flag_Set(var_s1, arg1);
+    Flag_Set(var_s1, enabled);
 }
 
 #ifdef __cplusplus

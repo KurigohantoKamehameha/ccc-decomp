@@ -9,7 +9,6 @@ extern int g_ServantCostumes2;
 extern int g_ServantCostumes3;
 
 undefined4 Item_IsServantCostume(int param_1,uint param_2,int param_3)
-
 {
   uint *puVar1;
   uint uVar2;

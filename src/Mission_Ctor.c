@@ -14,18 +14,17 @@ void Task_SetPriority(int param_1,int param_2);
 undefined4 * MissionState_Ctor(undefined4 *param_1);
 void Mission_SetState(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
 
-int Mission_Ctor(Mission *param_1,undefined4 param_2)
-
+int Mission_Ctor(Mission *mission,undefined4 kind)
 {
-  List_Init(param_1,0);
-  param_1->vtable = &Mission_vtable;
-  Layout_Init((Layout *)((char *)&param_1->layout));
-  MissionState_Ctor((char *)&param_1->state);
-  param_1->kind = param_2;
-  param_1->fCC = 0;
-  param_1->finished = 0;
-  List_PushBack(g_TaskList,param_1);
-  Task_SetPriority(param_1,7);
-  Mission_SetState( (char *)&param_1->state,&Mission_LoadAssets_method,0);
-  return param_1;
+  List_Init(mission,0);
+  mission->vtable = &Mission_vtable;
+  Layout_Init((Layout *)((char *)&mission->layout));
+  MissionState_Ctor((char *)&mission->state);
+  mission->kind = kind;
+  mission->fCC = 0;
+  mission->finished = 0;
+  List_PushBack(g_TaskList,mission);
+  Task_SetPriority(mission,7);
+  Mission_SetState( (char *)&mission->state,&Mission_LoadAssets_method,0);
+  return mission;
 }

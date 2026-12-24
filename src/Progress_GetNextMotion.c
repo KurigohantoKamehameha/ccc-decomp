@@ -6,10 +6,9 @@ typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short 
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 
-undefined4 Progress_GetNextMotion(Progress *param_1)
-
+undefined4 Progress_GetNextMotion(Progress *progress)
 {
-  switch(param_1->kind) {
+  switch(progress->kind) {
   case 0:
     return 9;
   case 1:

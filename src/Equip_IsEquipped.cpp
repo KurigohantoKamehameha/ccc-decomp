@@ -9,7 +9,8 @@ s32 Equip_GetSlot0();
 s32 Equip_GetSlot1();
 s32 Equip_IsSame(s32, s32);
 
-s32 Equip_IsEquipped(s32 arg0) {
+s32 Equip_IsEquipped(s32 arg0)
+{
     s32 temp_s1;
     s32 temp_s2;
 

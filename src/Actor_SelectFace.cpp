@@ -12,10 +12,10 @@ template<int *names> inline void Pick(void *model, int k)
         Model_ShowMesh(model, names[k], 1);
     }
 }
-extern "C" void Actor_SelectFace(Actor *a, int k)
+extern "C" void Actor_SelectFace(Actor *actor, int k)
 {
     if (k >= 0 && k < 4) {
-        Pick<g_FaceShapeNames>(((char *)&a->resource), k);
-        Pick<g_FacePartsShapeNames>(((char *)&a->resource), k);
+        Pick<g_FaceShapeNames>(((char *)&actor->resource), k);
+        Pick<g_FacePartsShapeNames>(((char *)&actor->resource), k);
     }
 }

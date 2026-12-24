@@ -6,14 +6,13 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 int BattleEffect_GetField();
 
-void HouguField_ShowShape(int param_1,undefined4 param_2,undefined1 param_3)
-
+void HouguField_ShowShape(int param_1,undefined4 name,undefined1 show)
 {
   int *piVar1;
 
   piVar1 = (int *)BattleEffect_GetField(1);
   if (piVar1 != (int *)0x0) {
-    Model_ShowMesh(*piVar1 + param_1 * 0x6c0 + 0x10,param_2,param_3);
+    Model_ShowMesh(*piVar1 + param_1 * 0x6c0 + 0x10,name,show);
   }
   return;
 }

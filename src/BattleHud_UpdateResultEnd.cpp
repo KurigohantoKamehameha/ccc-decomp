@@ -8,19 +8,19 @@ inline bool IsZero(int v) { return v == 0; }
 extern void *g_Sound;
 extern int Sound_PlaySeIndex(void *, int, unsigned char, int, int, int);
 
-int BattleHud_UpdateResultEnd(BattleHud *o)
+int BattleHud_UpdateResultEnd(BattleHud *hud)
 {
-    if (o->resultState == 4) {
+    if (hud->resultState == 4) {
         G64 *g = &g_Pad;
         if (IsZero(g->f54) || IsZero(g->f5C)) {
             int on = 1;
             Sound_PlaySeIndex(g_Sound, 4, on, 0, 0x7F, 0x40);
             return 1;
         }
-    } else if (o->resultState == 5 && o->resultPage != 1) {
+    } else if (hud->resultState == 5 && hud->resultPage != 1) {
         Battle *b = Battle_Get();
         if (b) b->flags |= 0x8000;
-        o->resultPage = 1;
+        hud->resultPage = 1;
     }
     return 0;
 }

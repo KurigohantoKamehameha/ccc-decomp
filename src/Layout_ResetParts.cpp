@@ -2,9 +2,9 @@
 
 extern "C" void *memset(void *, int, unsigned int);
 
-extern "C" void Layout_ResetParts(Layout *l)
+extern "C" void Layout_ResetParts(Layout *layout)
 {
-    if (!l->binds)
+    if (!layout->binds)
         return;
-    memset(l->binds, -1, l->partCount * sizeof(LayoutBind));
+    memset(layout->binds, -1, layout->partCount * sizeof(LayoutBind));
 }

@@ -24,21 +24,21 @@ Color Layout_GetPartRgbOverride(Layout *, int);
 int SaveMenu_HasTwoEntries(SaveMenu *);
 const char *Chunk_Find(void *, int);
 void Layout_DrawTextNamed(Layout *, const char *, const Vec2A *, const char *, const Vec2A *, int, unsigned int, unsigned int, unsigned char);
-void SaveMenu_Draw(SaveMenu *s)
+void SaveMenu_Draw(SaveMenu *menu)
 {
-    if (s->mode == 4)
-        FadeRect_Draw(((char *)&s->fade));
-    int *sel = &s->params.cursor;
+    if (menu->mode == 4)
+        FadeRect_Draw(((char *)&menu->fade));
+    int *sel = &menu->params.cursor;
     unsigned int i = 0;
     while (i <= 4) {
         if (i == *sel) {
             const char *name = g_SaveMenuSelectedParts[i];
-            Color c = Layout_GetPartColorNamed(&s->layout, name);
+            Color c = Layout_GetPartColorNamed(&menu->layout, name);
             if (!(c.r == 0x96 && c.g == 0x96 && c.b == 0x96)) {
                 c.r = 0xD;
                 c.g = 0x30;
                 c.b = 0x48;
-                Layout_SetPartColorNamed(&s->layout, name, c.V());
+                Layout_SetPartColorNamed(&menu->layout, name, c.V());
             }
             break;
         }
@@ -47,34 +47,34 @@ void SaveMenu_Draw(SaveMenu *s)
     for (unsigned int i = 0; i <= 4; ++i) {
         if (i == *sel) {
             const char *name = g_SaveMenuParts[i];
-            Color c = Layout_GetPartColorNamed(&s->layout, name);
+            Color c = Layout_GetPartColorNamed(&menu->layout, name);
             if (!(c.r == 0x96 && c.g == 0x96 && c.b == 0x96)) {
                 c.r = 0xD;
                 c.g = 0x30;
                 c.b = 0x48;
-                Layout_SetPartColorNamed(&s->layout, name, c.V());
+                Layout_SetPartColorNamed(&menu->layout, name, c.V());
             }
             break;
         }
     }
-    Layout_Draw(&s->layout);
-    PopupDialog_Draw(((char *)&s->dialog));
-    Layout_SetPriority(&s->indicator, 0xE);
-    Layout_SetLayer(&s->indicator, Layout_GetLayer(&s->layout));
-    MenuIndicator_Draw(&s->indicator);
+    Layout_Draw(&menu->layout);
+    PopupDialog_Draw(((char *)&menu->dialog));
+    Layout_SetPriority(&menu->indicator, 0xE);
+    Layout_SetLayer(&menu->indicator, Layout_GetLayer(&menu->layout));
+    MenuIndicator_Draw(&menu->indicator);
     if (g_SystemDialog && !SystemDialog_IsBusy()) {
         int k = *sel;
         Vec2A p;
-        Color c = Layout_GetPartRgbOverride(&s->layout, Layout_FindPart(&s->layout, s_stm_cgr_00_00));
+        Color c = Layout_GetPartRgbOverride(&menu->layout, Layout_FindPart(&menu->layout, s_stm_cgr_00_00));
         if (c.r == 0x96 && c.g == 0x96 && c.b == 0x96 && k == 0)
             k = 5;
-        if (SaveMenu_HasTwoEntries(s) && k == 1)
+        if (SaveMenu_HasTwoEntries(menu) && k == 1)
             k = 2;
-        const char *text = Chunk_Find(((char *)&s->text), k);
+        const char *text = Chunk_Find(((char *)&menu->text), k);
         p.y = 0;
         p.x = -g_LayoutTextOffsetY;
         Vec2A *pPtr = &p;
-        Layout_DrawTextNamed(&s->layout, s_font_00_6, &g_LayoutTextScale, text, pPtr, 0, 3, -1, 0);
+        Layout_DrawTextNamed(&menu->layout, s_font_00_6, &g_LayoutTextScale, text, pPtr, 0, 3, -1, 0);
     }
 }
 }

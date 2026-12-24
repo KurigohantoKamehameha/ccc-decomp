@@ -5,7 +5,6 @@ typedef unsigned long ulong; typedef long long longlong; typedef unsigned long l
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
 
 undefined4 UseScope_Matches(int param_1,int param_2)
-
 {
   if (param_1 == 0) {
     if ((param_2 == 0) || (param_2 == 2)) {

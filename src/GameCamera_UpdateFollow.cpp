@@ -22,20 +22,20 @@ inline void Set(V &o, float x, float y, float z) { o.x = x; o.y = y; o.z = z; }
 inline void Set(V &o, const V &b, float y) { o = b; o.y = y; }
 struct Fv { float v[4]; };
 inline unsigned char Off(int v) { int r = 0; if (v == 0 || v == 1) r = true; return r; }
-extern "C" void GameCamera_UpdateFollow(Cam *s)
+extern "C" void GameCamera_UpdateFollow(Cam *cam)
 {
-    float k = s->f3A4;
-    Actor *a = Actor_FindByKind(s->f3BC);
+    float k = cam->f3A4;
+    Actor *a = Actor_FindByKind(cam->f3BC);
     V n;
     if (a) {
         V pos, best, from, pts[2], hit;
         int cnt;
         V eye, at;
-        if (s->f320 != 0xD)
+        if (cam->f320 != 0xD)
             Actor_GetPos(a, &pos);
         else {
             Actor_GetPos(a, &from);
-            float *p = Field_GetPoint(s->f3D0, &cnt);
+            float *p = Field_GetPoint(cam->f3D0, &cnt);
             if (p) {
                 float best_d = 999999.9f;
                 int m = 0;
@@ -66,74 +66,74 @@ extern "C" void GameCamera_UpdateFollow(Cam *s)
             ((Fv *)&pos)->v[1] = from.y;
         }
         float yaw = Actor_GetYaw(a);
-        if (s->f320 != 0xF && !(Event_IsActive() | g_GameState.f0)) {
+        if (cam->f320 != 0xF && !(Event_IsActive() | g_GameState.f0)) {
             int dir = 1;
             if (g_Save.config.f50)
                 dir = -1;
             if (Off(g_Pad.f44) && Off(g_Pad.f3C)) {
-                s->f3A0 = yaw + 3.1415927f;
-                s->f48 |= 4;
-                s->f48 |= 0x200;
+                cam->f3A0 = yaw + 3.1415927f;
+                cam->f48 |= 4;
+                cam->f48 |= 0x200;
             } else {
                 if (Off(g_Pad.f44)) {
-                    s->f384 -= g_CameraParams->fC * 0.017453292f * (float)dir;
-                    if (s->f384 <= -6.2831855f)
-                        s->f384 += 6.2831855f;
-                    s->f48 &= ~4;
-                    s->f48 |= 0x200;
+                    cam->f384 -= g_CameraParams->fC * 0.017453292f * (float)dir;
+                    if (cam->f384 <= -6.2831855f)
+                        cam->f384 += 6.2831855f;
+                    cam->f48 &= ~4;
+                    cam->f48 |= 0x200;
                 }
                 if (Off(g_Pad.f3C)) {
-                    s->f384 += g_CameraParams->fC * 0.017453292f * (float)dir;
-                    if (s->f384 >= 6.2831855f)
-                        s->f384 -= 6.2831855f;
-                    s->f48 &= ~4;
-                    s->f48 |= 0x200;
+                    cam->f384 += g_CameraParams->fC * 0.017453292f * (float)dir;
+                    if (cam->f384 >= 6.2831855f)
+                        cam->f384 -= 6.2831855f;
+                    cam->f48 &= ~4;
+                    cam->f48 |= 0x200;
                 }
             }
         }
-        if (s->f48 & 0x80) {
-            s->f394 = s->f390;
-            s->f384 = s->f3A0 = yaw + 3.1415927f;
-            s->f48 &= ~0x80;
+        if (cam->f48 & 0x80) {
+            cam->f394 = cam->f390;
+            cam->f384 = cam->f3A0 = yaw + 3.1415927f;
+            cam->f48 &= ~0x80;
         }
-        if (s->f48 & 8) {
-            if (s->f390 != s->f394) {
-                s->f394 += 0.1f;
-                if (s->f390 < s->f394) {
-                    s->f394 = s->f390;
-                    s->f48 &= ~8;
+        if (cam->f48 & 8) {
+            if (cam->f390 != cam->f394) {
+                cam->f394 += 0.1f;
+                if (cam->f390 < cam->f394) {
+                    cam->f394 = cam->f390;
+                    cam->f48 &= ~8;
                 } else
                     k = 1.0f;
             }
         }
-        if (s->f48 & 4) {
-            float d = Angle_AbsDiffRad(s->f3A0, s->f384) * 57.29578f;
+        if (cam->f48 & 4) {
+            float d = Angle_AbsDiffRad(cam->f3A0, cam->f384) * 57.29578f;
             k = 1.0f;
             if (d > 15.0f)
-                s->f384 += 0.2617994f;
+                cam->f384 += 0.2617994f;
             else if (d < -15.0f)
-                s->f384 -= 0.2617994f;
+                cam->f384 -= 0.2617994f;
             else {
-                s->f384 = s->f3A0;
-                s->f48 &= ~4;
+                cam->f384 = cam->f3A0;
+                cam->f48 &= ~4;
             }
         }
-        if (s->f48 & 2) {
-            s->f48 &= ~2;
+        if (cam->f48 & 2) {
+            cam->f48 &= ~2;
             k = 1.0f;
-        } else if (s->f48 & 0x10) {
-            s->f3D4--;
+        } else if (cam->f48 & 0x10) {
+            cam->f3D4--;
             k = 0.25f;
-            if (s->f3D4 == -5)
-                s->f48 &= ~0x10;
+            if (cam->f3D4 == -5)
+                cam->f48 &= ~0x10;
         }
         const V &pp = pos;
         at.x = pp.x;
-        at.y = pp.y + s->H();
+        at.y = pp.y + cam->H();
         at.z = pp.z;
-        eye.x = pp.x + func_08999470(s->f384) * s->f390;
+        eye.x = pp.x + func_08999470(cam->f384) * cam->f390;
         eye.y = pp.y;
-        eye.z = pp.z + func_08999448(s->f384) * s->f390;
+        eye.z = pp.z + func_08999448(cam->f384) * cam->f390;
         {
             V ra, rb, hit;
             ra.x = eye.x;
@@ -148,10 +148,10 @@ extern "C" void GameCamera_UpdateFollow(Cam *s)
                     eye.y = y;
             }
         }
-        eye.y += s->F398();
+        eye.y += cam->F398();
         Sub(n, eye, at);
         pos = n;
-        Add(n, at, MulP(Nrm(pos), s->f394));
+        Add(n, at, MulP(Nrm(pos), cam->f394));
         eye = n;
         if (BgField_GetCollision() && ((*(int *)&g_GameState.flags) & 0x40)) {
             V o2, o1;
@@ -160,10 +160,10 @@ extern "C" void GameCamera_UpdateFollow(Cam *s)
                 k = 1.0f;
                 V df = eye - at;
                 float z = 0.0f;
-                float t = 1.0f - Len(df) / s->f394;
+                float t = 1.0f - Len(df) / cam->f394;
                 if (t < z)
                     t = z;
-                if (s->f320 != 0xD) {
+                if (cam->f320 != 0xD) {
                     float u = t * 0.3f;
                     eye.y += u;
                     at.y += u;
@@ -185,11 +185,11 @@ extern "C" void GameCamera_UpdateFollow(Cam *s)
                 k = 1.0f;
             }
         }
-        Add(n, s->f70, (eye - s->f70) * k);
+        Add(n, cam->f70, (eye - cam->f70) * k);
         eye = n;
-        Add(n, s->f80, (at - s->f80) * k);
+        Add(n, cam->f80, (at - cam->f80) * k);
         at = n;
-        s->f340 = eye;
-        s->f330 = at;
+        cam->f340 = eye;
+        cam->f330 = at;
     }
 }

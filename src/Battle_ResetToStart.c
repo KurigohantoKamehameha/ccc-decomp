@@ -8,14 +8,14 @@ extern void BattleUnit_SetState(void *, int, int);
 extern void BattleUnit_Show(void *, int, int, int);
 extern void Battle_GetBasePositions(Battle *, int, Tab *, Tab *);
 extern void Battle_PlaceUnits(Battle *, int);
-void Battle_ResetToStart(Battle *o)
+void Battle_ResetToStart(Battle *battle)
 {
-    Side *s = ((Side *)o->units);
+    Side *s = ((Side *)battle->units);
     BattleUnit_SetState(s->u[0], 0, 0);
     BattleUnit_SetState(s->u[1], 0, 0);
     BattleUnit_Show(s->u[0], 0, 3, 0);
     BattleUnit_Show(s->u[0], 1, 2, 0);
     BattleUnit_Show(s->u[0], 0, 0, 0);
-    Battle_GetBasePositions(o, 2, &g_BattleBasePositions[0], &g_BattleBasePositions[1]);
-    Battle_PlaceUnits(o, 2);
+    Battle_GetBasePositions(battle, 2, &g_BattleBasePositions[0], &g_BattleBasePositions[1]);
+    Battle_PlaceUnits(battle, 2);
 }

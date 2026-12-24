@@ -1,6 +1,6 @@
 #include "game/layout_funcs.h"
 
-extern "C" int Layout_SetImageBank(Layout *l, int bank)
+extern "C" int Layout_SetImageBank(Layout *layout, int bank)
 {
-    return Layout_SetScriptFrame(l, bank);
+    return Layout_SetScriptFrame(layout, bank);
 }

@@ -11,11 +11,11 @@ inline V Add(const V &a, const V &b) { V t; func_089986A8(&t, &a, &b); return t;
 inline void AddTo(V &d, const V &b) { d = Add(d, b); }
 inline void SetRgb(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g; c.rgba[2] = b; }
 inline void AddP(V *d, const V *b) { *d = Add(*d, *b); }
-extern "C" void NameEntry_DrawTable(NameEntry *s, bool a, void *b)
+extern "C" void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
 {
-    Color c = Layout_GetPartColor(&s->layout, Layout_FindPart(&s->layout, s_tab_font00));
+    Color c = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, s_tab_font00));
     unsigned char alpha = c.rgba[3];
-    if (!s->strings)
+    if (!entry->strings)
         return;
     if (!g_NameEntryTableReady0)
     {
@@ -36,11 +36,11 @@ extern "C" void NameEntry_DrawTable(NameEntry *s, bool a, void *b)
         g_NameEntryTablePos2.y = 19.0f;
     }
     V p(0.0f, 0.0f);
-    Layout_GetPartPos(&s->layout, Layout_FindPart(&s->layout, s_font_00_4), &p);
+    Layout_GetPartPos(&entry->layout, Layout_FindPart(&entry->layout, s_font_00_4), &p);
     p.y += g_NameEntryTablePos2.y * 0.5f - 1.0f;
     V q(p.x, p.y);
-    int mode = s->tableMode;
-    int cur = s->column;
+    int mode = entry->tableMode;
+    int cur = entry->column;
     unsigned int idx = 0;
     switch (mode)
     {
@@ -56,7 +56,7 @@ extern "C" void NameEntry_DrawTable(NameEntry *s, bool a, void *b)
     }
     int sel = -1;
     if (cur > 0)
-        sel = s->tab + (cur - 1) / 5 * 5 + idx;
+        sel = entry->tab + (cur - 1) / 5 * 5 + idx;
     if (mode == 0 || mode == 1)
     {
         Color k1;
@@ -71,10 +71,10 @@ extern "C" void NameEntry_DrawTable(NameEntry *s, bool a, void *b)
                 SetRgb(k1, 255, 255, 255);
                 if (sel == idx)
                 {
-                    const char *t = StringList_Find(s->strings, idx++);
+                    const char *t = StringList_Find(entry->strings, idx++);
                     if (t)
                     {
-                        int m = (s->column - 1) % 5;
+                        int m = (entry->column - 1) % 5;
                         V w1(q.x, q.y);
                         char b1[4];
                         b1[0] = 0; b1[1] = 0; b1[2] = 0;
@@ -87,15 +87,15 @@ extern "C" void NameEntry_DrawTable(NameEntry *s, bool a, void *b)
                                 SetRgb(k1, 255, 255, 255);
                             b1[0] = t[j * 2];
                             b1[1] = t[j * 2 + 1];
-                            Layout_DrawText(&s->layout, &w1, &g_NameEntryTablePos2, b1, k1, 0, 3); w1.x += g_NameEntryTablePos2.x;
+                            Layout_DrawText(&entry->layout, &w1, &g_NameEntryTablePos2, b1, k1, 0, 3); w1.x += g_NameEntryTablePos2.x;
                         }
                     }
                 }
                 else
                 {
-                    const char *t = StringList_Find(s->strings, idx++);
+                    const char *t = StringList_Find(entry->strings, idx++);
                     if (t)
-                        Layout_DrawText(&s->layout, &q, &g_NameEntryTablePos2, t, k1, 0, 3);
+                        Layout_DrawText(&entry->layout, &q, &g_NameEntryTablePos2, t, k1, 0, 3);
                 }
                 AddTo(q, g_NameEntryTablePos1);
             }
@@ -115,10 +115,10 @@ extern "C" void NameEntry_DrawTable(NameEntry *s, bool a, void *b)
                     SetRgb(k2, 255, 255, 255);
                     if (sel == idx)
                     {
-                        const char *t = StringList_Find(s->strings, idx++);
+                        const char *t = StringList_Find(entry->strings, idx++);
                         if (t)
                         {
-                            int m = (s->column - 1) % 5;
+                            int m = (entry->column - 1) % 5;
                             V w2(q.x, q.y); char b2[4]; b2[0] = 0; b2[1] = 0; b2[2] = 0; b2[3] = 0;
                             for (int j = 0; 5 > j; j++)
                             {
@@ -128,16 +128,16 @@ extern "C" void NameEntry_DrawTable(NameEntry *s, bool a, void *b)
                                     SetRgb(k2, 255, 255, 255);
                                 b2[0] = t[j * 2];
                                 b2[1] = t[j * 2 + 1];
-                                Layout_DrawText(&s->layout, &w2, &g_NameEntryTablePos2, b2, k2, 0, 3);
+                                Layout_DrawText(&entry->layout, &w2, &g_NameEntryTablePos2, b2, k2, 0, 3);
                                 w2.x += g_NameEntryTablePos2.x;
                             }
                         }
                     }
                     else
                     {
-                        const char *t = StringList_Find(s->strings, idx++);
+                        const char *t = StringList_Find(entry->strings, idx++);
                         if (t)
-                            Layout_DrawText(&s->layout, &q, &g_NameEntryTablePos2, t, k2, 0, 3);
+                            Layout_DrawText(&entry->layout, &q, &g_NameEntryTablePos2, t, k2, 0, 3);
                     }
                     AddTo(q, g_NameEntryTablePos1);
                 }

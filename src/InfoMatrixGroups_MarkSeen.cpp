@@ -12,7 +12,8 @@ extern "C" {
 #endif
 M2C_UNK memset(s8 *, M2C_UNK, M2C_UNK);
 
-void InfoMatrixGroups_MarkSeen(u8 *arg0) {
+void InfoMatrixGroups_MarkSeen(u8 *arg0)
+{
     s32 var_a0;
     s32 var_s2;
     u8 *var_a1;

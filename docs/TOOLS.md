@@ -103,6 +103,9 @@ It writes one C file per function, using the prototypes of the functions already
 | `rename_field.py game/X.h TYPE old=new` | Rename a field in a header and in every source that uses it |
 | `name_evidence.py`, `modules.py` | Collect evidence for names |
 | `adopt_types.py`, `adopt_vectors.py`, `adopt_battle.py`, `adopt_layout.py` | Move private structs onto the shared headers |
+| `adopt_class.py game/X.h TYPE --prefix Module_` | Move a whole module onto one shared struct (members, casts, methods in `...View` structs) |
+| `adopt_globals.py game/X.h g_Name=TYPE -- files` | Move sources that declare a shared global with a private struct onto the header |
+| `tidy.py files` | Lay out generated one-line functions and name their parameters from the code around them |
 | `typemap.py`, `fieldmap.py`, `mkstruct.py`, `vtables.py`, `cstruct.py`, `protos.py`, `retype.py`, `prune.py` | Field maps, header drafts and signatures |
 
 [NAMING.md](NAMING.md) has the rules and who works on what.

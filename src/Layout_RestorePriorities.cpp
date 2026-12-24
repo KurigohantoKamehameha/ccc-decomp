@@ -1,8 +1,8 @@
 #include "game/layout_funcs.h"
 
-extern "C" void Layout_RestorePriorities(Layout *l)
+extern "C" void Layout_RestorePriorities(Layout *layout)
 {
-    if (!l->mob)
+    if (!layout->mob)
         return;
-    Mob_RestorePriorities(l->mob->layout);
+    Mob_RestorePriorities(layout->mob->layout);
 }

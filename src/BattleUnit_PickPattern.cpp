@@ -9,12 +9,12 @@ int rand(void);
 struct Al { Al() {} Al(const Al &) {} };
 struct TList : List<UnitPattern> { TList(const Al &a = Al()) { Al t; Al t2(t); head = 0; TNode<UnitPattern> *n = (TNode<UnitPattern> *)Mem_New(sizeof(TNode<UnitPattern>)); n->next = n; n->prev = n; head = n; List_ClearNoFail_0899FE38(this); } ~TList() { List_ClearNoFail_0899FE38(this); if (head) Mem_Free(head); } };
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
-extern "C" void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *s, int *out, int *o1, int *o2, int *o3, int *o4)
+extern "C" void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *unit, int *out, int *o1, int *o2, int *o3, int *o4)
 {
     bool found = false;
     UnitPattern best;
     *o4 = -1;
-    if (s->patterns.size() == 0) {
+    if (unit->patterns.size() == 0) {
         found = false;
     } else {
         TList tmp;
@@ -23,15 +23,15 @@ extern "C" void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *s, int *out
         UnitPattern last;
         bool any = false;
         int prio = 0;
-        for (it = s->patterns.begin(); it != s->patterns.end(); ++it) {
+        for (it = unit->patterns.begin(); it != unit->patterns.end(); ++it) {
             UnitPattern e = *it;
             bool ok = true;
             if (e.weight == 0) {
                 last = e;
                 any = true;
-            } else if (UnitPattern_CheckConds(s, e.cond.a, e.cond.b, e.cond.c, e.cond.d, e.cond.e, e.cond.f, e.cond.g, e.cond.h)) {
+            } else if (UnitPattern_CheckConds(unit, e.cond.a, e.cond.b, e.cond.c, e.cond.d, e.cond.e, e.cond.f, e.cond.g, e.cond.h)) {
                 for (int i = 0; i < 6; i++)
-                    if (!func_08861A78(e.commands[i], s->side)) {
+                    if (!func_08861A78(e.commands[i], unit->side)) {
                         ok = false;
                         break;
                     }

@@ -19,7 +19,8 @@ inline void LayoutView::SetC(Color c) { for (int i = 0; i < partCount; i++) Layo
 inline void SetP(Point &a, const Point &b) { a = b; }
 struct Two { int a, b; Two() {} Two(unsigned int p, unsigned int q) { a = p; b = q; } };
 inline float Half(const char *t, int line) { return Text_Measure(t, g_DefaultTextSize, line) >> 1; }
-extern "C" void PopupDialog_Draw(S *s) {
+extern "C" void PopupDialog_Draw(S *s)
+{
     if ((s->fFC != 0 || g_GameState == 0) && s->fFC != -1 && s->f100 != 0) {
         Layout *l = &s->l10;
         if (s->fFC != 0 && !s->f120) {

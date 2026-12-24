@@ -19,19 +19,19 @@ inline void Item(Layout *lay, const char *const &name, const Size *size, const c
     Layout_DrawTextNamed(lay, name, size, text, &p, 0, 3, color, 1);
     if (on) Layout_SetPartRgbNamed(lay, part, Color4(color));
 }
-void Shop_DrawCategoryMenu(Shop *s)
+void Shop_DrawCategoryMenu(Shop *shop)
 {
-    if (Shop_IsState(((char *)&s->state), Shop_UpdateCategoryMenu_method)) {
-        int *sel = ((int *)&s->params);
-        const char *text = Chunk_Find(((char *)&s->text), 3);
+    if (Shop_IsState(((char *)&shop->state), Shop_UpdateCategoryMenu_method)) {
+        int *sel = ((int *)&shop->params);
+        const char *text = Chunk_Find(((char *)&shop->text), 3);
         if (text)
-            Item(&s->layout, g_ShopCategoryMenuFont00Part, &g_LayoutTextScale, text, sel[1] == 0, s_shop_cgr_06);
-        text = Chunk_Find(((char *)&s->text), 4);
+            Item(&shop->layout, g_ShopCategoryMenuFont00Part, &g_LayoutTextScale, text, sel[1] == 0, s_shop_cgr_06);
+        text = Chunk_Find(((char *)&shop->text), 4);
         if (text)
-            Item(&s->layout, g_ShopCategoryMenuFont01Part, &g_LayoutTextScale, text, sel[1] == 1, s_shop_cgr_08);
-        text = Chunk_Find(((char *)&s->text), 2);
+            Item(&shop->layout, g_ShopCategoryMenuFont01Part, &g_LayoutTextScale, text, sel[1] == 1, s_shop_cgr_08);
+        text = Chunk_Find(((char *)&shop->text), 2);
         if (text)
-            Item(&s->layout, g_ShopCategoryMenuFont02Part, &g_LayoutTextScale, text, sel[1] == 2, s_shop_cgr_09_01);
+            Item(&shop->layout, g_ShopCategoryMenuFont02Part, &g_LayoutTextScale, text, sel[1] == 2, s_shop_cgr_09_01);
     }
 }
 }

@@ -1,9 +1,9 @@
 #include "game/layout_funcs.h"
 
-LayoutColor Layout_GetPartColor(Layout *l, int part)
+LayoutColor Layout_GetPartColor(Layout *layout, int part)
 {
-    Mob *mob = l->mob;
-    if (mob && part >= 0 && l->motion >= 0)
+    Mob *mob = layout->mob;
+    if (mob && part >= 0 && layout->motion >= 0)
         return Mob_GetPartColor(mob->layout, part);
     {
         LayoutColor none;

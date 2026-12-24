@@ -3,10 +3,10 @@
 struct V { bool f; unsigned char v; };
 
 extern "C" void EventUI_SetParam(void *, struct V *);
-extern "C" void EventUI_Finish(struct EventUI *s)
+extern "C" void EventUI_Finish(struct EventUI *event)
 {
     struct V t;
-    t.v = s->params.f1;
+    t.v = event->params.f1;
     t.f = true;
-    EventUI_SetParam(((char *)&s->state), &t);
+    EventUI_SetParam(((char *)&event->state), &t);
 }

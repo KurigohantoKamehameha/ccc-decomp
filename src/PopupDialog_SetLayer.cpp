@@ -9,14 +9,15 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void PopupDialog_SetLayer(PopupDialog *arg0, s32 arg1) {
+void PopupDialog_SetLayer(PopupDialog *dialog, s32 arg1)
+{
     s32 var_a1;
 
     var_a1 = arg1;
     if (var_a1 < 0) {
         var_a1 = 0;
     }
-    arg0->layer = var_a1;
+    dialog->layer = var_a1;
 }
 
 #ifdef __cplusplus

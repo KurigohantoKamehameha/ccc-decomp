@@ -1,6 +1,6 @@
 #include "game/layout_funcs.h"
 
-extern "C" int Layout_HasFlags(Layout *l, unsigned int flags)
+extern "C" int Layout_HasFlags(Layout *layout, unsigned int flags)
 {
-    return (l->flags & flags) != 0;
+    return (layout->flags & flags) != 0;
 }

@@ -28,48 +28,48 @@ void Layout_SetPriority(Layout *, int);
 void SaveMenu_SetPhase(void *, int);
 int Layout_IsMotionStop(Layout *);
 void SaveMenu_SetState(void *, const char *, int);
-void SaveMenu_UpdateOpen(SaveMenu *s)
+void SaveMenu_UpdateOpen(SaveMenu *menu)
 {
-    switch (s->state.phase) {
+    switch (menu->state.phase) {
     case 0:
-        if (s->mode)
+        if (menu->mode)
             SaveMenu_Start();
         break;
     case 1:
-        Layout_Setup(&s->layout, 0x405, 0x405, 0x133, 1, 1);
-        Layout_SetFlags(&s->layout, D_08A2933C);
-        Layout_SetPartPriorityNamed(&s->layout, g_MenuCursorPart, 0xE);
-        if (SaveMenu_HasTwoEntries(s)) {
+        Layout_Setup(&menu->layout, 0x405, 0x405, 0x133, 1, 1);
+        Layout_SetFlags(&menu->layout, D_08A2933C);
+        Layout_SetPartPriorityNamed(&menu->layout, g_MenuCursorPart, 0xE);
+        if (SaveMenu_HasTwoEntries(menu)) {
             for (unsigned int i = 0; i < 4; i++)
-                Layout_SetPartNamed(&s->layout, D_089B90B8[i].name, D_089B90B8[i].id);
+                Layout_SetPartNamed(&menu->layout, D_089B90B8[i].name, D_089B90B8[i].id);
         } else {
             for (unsigned int i = 0; i < 3; i++)
-                Layout_SetPartNamed(&s->layout, D_089B90D8[i].name, D_089B90D8[i].id);
+                Layout_SetPartNamed(&menu->layout, D_089B90D8[i].name, D_089B90D8[i].id);
         }
-        if (s->mode == 2 || s->mode == 3 || s->mode == 4)
-            Layout_SetLayer(&s->layout, 1);
-        if (s->mode == 4) {
-            PopupDialog_SetLayer(((char *)&s->dialog), Layout_GetLayer(&s->layout));
+        if (menu->mode == 2 || menu->mode == 3 || menu->mode == 4)
+            Layout_SetLayer(&menu->layout, 1);
+        if (menu->mode == 4) {
+            PopupDialog_SetLayer(((char *)&menu->dialog), Layout_GetLayer(&menu->layout));
             Se_Play(0);
-            FadeRect_FadeIn(((char *)&s->fade));
-            FadeRect_SetDuration(((char *)&s->fade), Layout_GetLayer(&s->layout));
+            FadeRect_FadeIn(((char *)&menu->fade));
+            FadeRect_SetDuration(((char *)&menu->fade), Layout_GetLayer(&menu->layout));
         }
-        if (!SaveMenu_CanSaveHere(s)) {
+        if (!SaveMenu_CanSaveHere(menu)) {
             Color c(0xFF969696);
-            int part = Layout_FindPart(&s->layout, s_stm_cgr_00_00);
+            int part = Layout_FindPart(&menu->layout, s_stm_cgr_00_00);
             int v = c.V();
-            Layout_OverridePartRgb(&s->layout, part, v);
-            Layout_OverridePartRgb(&s->layout, Layout_FindPart(&s->layout, s_stm_cgr_01_00), v);
+            Layout_OverridePartRgb(&menu->layout, part, v);
+            Layout_OverridePartRgb(&menu->layout, Layout_FindPart(&menu->layout, s_stm_cgr_01_00), v);
         }
-        Layout_PlayMotion(&s->layout, 0, 1, 0);
-        MenuIndicator_Init(&s->indicator);
-        Layout_SetPriority(&s->indicator, 0xE);
-        Layout_SetLayer(&s->indicator, Layout_GetLayer(&s->layout));
-        SaveMenu_SetPhase(((char *)&s->state), 2);
+        Layout_PlayMotion(&menu->layout, 0, 1, 0);
+        MenuIndicator_Init(&menu->indicator);
+        Layout_SetPriority(&menu->indicator, 0xE);
+        Layout_SetLayer(&menu->indicator, Layout_GetLayer(&menu->layout));
+        SaveMenu_SetPhase(((char *)&menu->state), 2);
         break;
     case 2:
-        if (Layout_IsMotionStop(&s->layout) == 1)
-            SaveMenu_SetState(((char *)&s->state), SaveMenu_Update_method, 0);
+        if (Layout_IsMotionStop(&menu->layout) == 1)
+            SaveMenu_SetState(((char *)&menu->state), SaveMenu_Update_method, 0);
         break;
     }
 }
