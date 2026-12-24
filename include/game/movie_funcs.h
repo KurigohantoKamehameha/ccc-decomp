@@ -1,11 +1,13 @@
 #ifndef GAME_MOVIE_FUNCS_H
 #define GAME_MOVIE_FUNCS_H
 
-struct MovieRing;
-struct MovieTime;
-struct MovieVideo;
+typedef struct MovieRing MovieRing;
+typedef struct MovieTime MovieTime;
+typedef struct MovieVideo MovieVideo;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int Movie_CheckBuffered(int *a, int b, int c);
 int Movie_CheckEndFlag(int p0);
 int Movie_CheckReadDone(void *a);
@@ -27,6 +29,8 @@ int Movie_Shutdown(void);
 void Movie_StartDemo(void *o);
 int Movie_StopVideo(unsigned int param_1, unsigned int *param_2);
 int Movie_UnloadModules(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

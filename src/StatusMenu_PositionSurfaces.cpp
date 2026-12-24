@@ -29,7 +29,7 @@ struct Ind : Layout {
     void Tint(Color c);
 };
 
-struct S {
+struct StatusMenu {
     char p[0x50];
     char lay[0xAC0];
     Surf a[10];
@@ -80,7 +80,7 @@ inline void Alpha3(Surf *s, int c)
                (s->color & 0xFF);
 }
 
-void StatusMenu_PositionSurfaces(S *statusMenu)
+void StatusMenu_PositionSurfaces(StatusMenu *statusMenu)
 {
     Layout *l = (Layout *)statusMenu->lay;
     V a;

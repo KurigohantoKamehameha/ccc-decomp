@@ -74,7 +74,7 @@ void Model_PlayMotion(float, Mdl *, int, int, int, char);
 void Model_SetColorAnim(Mdl *, void *);
 }
 
-extern "C" Obj *FieldModel_New(char *name, int n, short flags, unsigned int fl, float f)
+extern "C" char *FieldModel_New(char *name, int n, short flags, unsigned int fl, float f)
 {
     Obj *o = new Obj;
     o->models = (Mdl *)__vec_new(0, n, 0x240, (void (*)())FieldModelInstance_Ctor);
@@ -128,5 +128,5 @@ extern "C" Obj *FieldModel_New(char *name, int n, short flags, unsigned int fl, 
                 Model_SetColorAnim(&o->models[i], &o->colorAnim);
         }
     }
-    return o;
+    return (char *)o;
 }

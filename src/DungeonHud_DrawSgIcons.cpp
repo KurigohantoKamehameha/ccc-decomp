@@ -27,7 +27,7 @@ struct R {
     unsigned char ok, busy, x, y;
 };
 
-struct Obj {
+struct DungeonHud {
     char pad00[0x48];
     void *statusMob;
     char pad4C[0x14];
@@ -40,7 +40,7 @@ R SgList_GetCurrent(void);
 Color LayoutMob_GetPartColorNamed(void *, const char *);
 }
 
-extern "C" void DungeonHud_DrawSgIcons(Obj *dungeonHud)
+extern "C" void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud)
 {
     R s;
     s = SgList_GetCurrent();

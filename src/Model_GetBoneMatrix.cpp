@@ -4,7 +4,7 @@ struct E64 {
     int w[16];
 };
 
-extern "C" E64 *Model_GetBoneMatrix(Model *o, int i)
+extern "C" void *Model_GetBoneMatrix(Model *o, int i)
 {
     if (i < 0)
         return 0;

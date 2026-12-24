@@ -1,11 +1,12 @@
 #ifndef GAME_DUNGEON_MENU_FUNCS_H
 #define GAME_DUNGEON_MENU_FUNCS_H
 
-struct Card;
-struct DungeonMenu;
-struct Mob;
+typedef struct DungeonMenu DungeonMenu;
+typedef struct Mob Mob;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int DungeonMenu_CanApplyEffect(DungeonMenu *context, int mode, int target);
 int DungeonMenu_CanUseItem(DungeonMenu *dungeonMenu);
 int DungeonMenu_CanUseSkill(DungeonMenu *dungeonMenu, int id);
@@ -27,10 +28,11 @@ void DungeonMenu_SetArea(int p0, int p1);
 void DungeonMenu_SetupMob(DungeonMenu *dungeonMenu);
 int DungeonMenu_Show(void);
 void DungeonMenu_Unload(void);
-void DungeonMenu_Update(Card *card);
 void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu);
 void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu);
 void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

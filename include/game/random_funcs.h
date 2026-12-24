@@ -1,10 +1,12 @@
 #ifndef GAME_RANDOM_FUNCS_H
 #define GAME_RANDOM_FUNCS_H
 
-struct Mat4A;
-struct Vec3;
+typedef struct Mat4A Mat4A;
+typedef struct Vec3 Vec3;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 float Random_Float01(void);
 float Random_FloatHalf(void);
 float Random_FloatSigned(void);
@@ -19,6 +21,8 @@ void Random_VecInBox(void *p0, Vec3 *p1);
 void Random_VecInSphere(Vec3 *out, float *in);
 void Random_VecOnCircle(Vec3 *out, float *len);
 void Random_VecOnSphere(Mat4A *p0, float x0);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

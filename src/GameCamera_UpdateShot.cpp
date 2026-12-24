@@ -134,7 +134,7 @@ inline Pos3W Dir(const Pos3W &a, const Pos3W &b)
     return Nrm(d);
 }
 
-struct Cam {
+struct GameCamera {
     char p00[0x70];
     Pos3W viewEye, viewTarget;
     char p90[0x2A0];
@@ -158,7 +158,7 @@ struct Cam {
 };
 
 extern "C" {
-int GameCamera_PlaceForShot(Cam *, Pos3W *, Pos3W *, BattleCameraShot *);
+int GameCamera_PlaceForShot(GameCamera *, Pos3W *, Pos3W *, BattleCameraShot *);
 }
 
 inline void EaseA(float &r, const int &mode, int d, int tot, const float &a, const float &b)
@@ -209,7 +209,7 @@ inline void EaseB(float &r, const int &mode, int d, int tot, float a, const floa
         }
 }
 
-inline void Mix(Cam *s, Pos3W &p, Pos3W &q, Pos3W &n, float k, int m)
+inline void Mix(GameCamera *s, Pos3W &p, Pos3W &q, Pos3W &n, float k, int m)
 {
     if (m) {
         p = s->viewEye + (p - s->viewEye) * k;
@@ -331,7 +331,7 @@ inline void Rot(Pos3W &r, const Pos3W &a, const Pos3W &u, float w)
     Vec3_RotateAxis((Vec3W *)&r, (Vec3W *)&a, (Vec3W *)&u, w * 0.017453292f);
 }
 
-extern "C" void GameCamera_UpdateShot(Cam *cam)
+extern "C" void GameCamera_UpdateShot(GameCamera *cam)
 {
     Battle *b = Battle_Get();
     if (!b)

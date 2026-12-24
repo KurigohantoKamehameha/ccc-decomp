@@ -10,7 +10,7 @@ struct H {
     struct N *first;
 };
 
-struct L {
+struct Task {
     int x;
     struct H *h;
 };
@@ -23,10 +23,9 @@ struct It {
     void inc() { p = p->next; }
 };
 
-int Task_GetChild(void *lArg, int n)
+int Task_GetChild(Task *task, int n)
 {
-    L *l = (L *)lArg;
-    It it(l->h->first);
+        It it(task->h->first);
     for (int i = 0; i < n; i++)
         it.inc();
     return it.p->v;

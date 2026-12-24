@@ -1,15 +1,17 @@
 #ifndef GAME_RENDER_TASK_FUNCS_H
 #define GAME_RENDER_TASK_FUNCS_H
 
-struct Elem;
-struct Item;
-struct Mat4A;
-struct MobLayout;
-struct MobPart;
-struct RenderTask;
-struct Script;
+typedef struct Elem Elem;
+typedef struct Item Item;
+typedef struct Mat4A Mat4A;
+typedef struct MobLayout MobLayout;
+typedef struct MobPart MobPart;
+typedef struct RenderTask RenderTask;
+typedef struct Script Script;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void RenderTask_AnimatePos(Script *script, int i, int j, int t, int arg, int bit);
 void RenderTask_AnimateRot(Script *script, int i, int j, int t, int arg, int bit);
 void RenderTask_AnimateScale(Script *script, int i, int j, int to, int t, int arg, int bit);
@@ -46,6 +48,8 @@ int RenderTask_GetMobId(RenderTask *task);
 int RenderTask_SetScissor(MobLayout *mobLayout, Item *it);
 void RenderTask_StartWave(Script *script, int i, int j, int to, int t, int a, int b, int bit);
 void RenderTask_UpdateAll(MobLayout *o);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

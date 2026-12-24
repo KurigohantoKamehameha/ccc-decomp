@@ -1,21 +1,21 @@
-struct Backlog;
+struct Task;
 extern "C" {
 
-int Task_UpdatePriorityMask(void *, int, int);
+void Task_UpdatePriorityMask(Task *task, int id, bool on);
 
-void Task_SetPriority(Backlog *backlog, int arg1)
+void Task_SetPriority(Task *task, int arg1)
 {
     int var_a1;
     int var_s3;
-    void *temp_s1;
+    Task *temp_s1;
     void *var_s2;
-    backlog = backlog;
+    task = task;
     var_a1 = 0;
-    temp_s1 = backlog;
+    temp_s1 = task;
     do {
-        *((int *)(((signed char *)backlog) + 0x28)) = arg1;
+        *((int *)(((signed char *)task) + 0x28)) = arg1;
         var_a1 += 1;
-        backlog = (Backlog *)(void *)(((signed char *)backlog) + 8);
+        task = (Task *)(void *)(((signed char *)task) + 8);
     } while (var_a1 < 2);
     var_s3 = 0;
     var_s2 = temp_s1;

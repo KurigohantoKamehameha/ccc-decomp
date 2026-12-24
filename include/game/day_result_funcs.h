@@ -1,9 +1,11 @@
 #ifndef GAME_DAY_RESULT_FUNCS_H
 #define GAME_DAY_RESULT_FUNCS_H
 
-struct DayResult;
+typedef struct DayResult DayResult;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void *DayResult_Ctor(void *arg0);
 void DayResult_Draw(void *o);
 void DayResult_DrawStats(DayResult *dayResult);
@@ -21,6 +23,8 @@ void DayResult_Unload(void);
 void DayResult_Update(DayResult *dayResult);
 void DayResult_UpdateAnimation(DayResult *dayResult);
 void DayResult_UpdateClose(DayResult *dayResult);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -1,11 +1,13 @@
 #ifndef GAME_EQUIP_FUNCS_H
 #define GAME_EQUIP_FUNCS_H
 
-struct EquipEntry;
-struct EquipMenu;
-struct EquipParam;
+typedef struct EquipEntry EquipEntry;
+typedef struct EquipMenu EquipMenu;
+typedef struct EquipParam EquipParam;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Equip_ClearSlot0(void);
 void Equip_ClearSlot1(void);
 int Equip_CountOwned(void);
@@ -41,6 +43,8 @@ int Equip_SetSlot1(int equip1Category, int equip1Id);
 int Equip_TrySetSlot0(EquipParam *equip);
 int Equip_TrySetSlot1(EquipParam *equip);
 int Equip_Unload(EquipMenu *menu);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

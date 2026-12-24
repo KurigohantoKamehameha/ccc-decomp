@@ -1,16 +1,17 @@
 #ifndef GAME_EVENT_UI_FUNCS_H
 #define GAME_EVENT_UI_FUNCS_H
 
-struct EventUI;
-struct EventUIParams;
-struct MethodPtr;
-struct ScreenState;
-struct ScreenStateRef;
+typedef struct EventUI EventUI;
+typedef struct EventUIParams EventUIParams;
+typedef struct MethodPtr MethodPtr;
+typedef struct ScreenState ScreenState;
+typedef struct ScreenStateRef ScreenStateRef;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void EventUI_CallState(const void *f, void *o);
 void EventUI_Close(void);
-bool EventUI_Create(void);
 void *EventUI_Ctor(EventUI *event);
 void EventUI_Draw(int arg0);
 void EventUI_Dtor(EventUI *event, int f);
@@ -26,7 +27,6 @@ int EventUI_PlayMotion(EventUI *event);
 void EventUI_SetMotion(EventUI *event, int motion, int p2);
 void EventUI_SetParam(void *state, const EventUIParams *eventUIParams);
 void EventUI_SetPhase(ScreenState *screenState, int x);
-void EventUI_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
 void EventUI_StartClose(EventUI *event);
 void EventUI_StartOpen(EventUI *event, int image, int partImage, int arg3);
 int EventUI_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
@@ -35,6 +35,12 @@ int EventUI_Unload(EventUI *event);
 int EventUI_Update(int p0);
 void EventUI_UpdateClose(EventUI *event);
 void EventUI_UpdateMain(void);
+#ifdef __cplusplus
+bool EventUI_Create(void);
+bool EventUI_IsState(void *s, MethodPtr v);
+void EventUI_SetState(void *s, MethodPtr v, bool b);
+void EventUI_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
 }
+#endif
 
 #endif

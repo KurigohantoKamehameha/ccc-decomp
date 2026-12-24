@@ -53,7 +53,7 @@ struct LayoutView : Layout {
     }
 };
 
-struct S {
+struct BattleHudView {
     char p[0x60];
     char l60[0x794];
     int supportKind;
@@ -69,7 +69,7 @@ inline int Clamp(int v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-extern "C" void BattleHud_DrawSupport(S *battleHud)
+extern "C" void BattleHud_DrawSupport(BattleHudView *battleHud)
 {
     BattleHud_FillRect(0xC8000000, -1, 0, 13, 0.0f, 0.0f, 480.0f, 272.0f);
     Pos3 v(0.0f, 0.0f, 0.0f);

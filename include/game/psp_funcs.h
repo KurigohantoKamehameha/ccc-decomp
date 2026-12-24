@@ -1,11 +1,13 @@
 #ifndef GAME_PSP_FUNCS_H
 #define GAME_PSP_FUNCS_H
 
-struct EffectParam;
-struct TexColorVertex;
-struct Tone;
+typedef struct EffectParam EffectParam;
+typedef struct TexColorVertex TexColorVertex;
+typedef struct Tone Tone;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int sceGuAlphaFunc(int, int, int);
 void sceGuAmbient(int *);
 void sceGuAmbientColor(unsigned int);
@@ -79,6 +81,8 @@ void sceSsVoiceAllKeyOff(void);
 int sceSsVoiceGetStatus(int);
 int sceWaveExit(void);
 int sceWaveInit(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -1,13 +1,14 @@
 #ifndef GAME_EFFECT_MODEL_FUNCS_H
 #define GAME_EFFECT_MODEL_FUNCS_H
 
-struct EffectModel;
-struct Mat44A;
-struct Vec3;
+typedef struct EffectModel EffectModel;
+typedef struct Mat44A Mat44A;
+typedef struct Vec3 Vec3;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int EffectModel_AddMotion(EffectModel *effectModel, void *data, int unused, int *out);
-bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, bool hi);
 void EffectModel_ClearVisible(EffectModel *effectModel);
 EffectModel *EffectModel_Clone(EffectModel *src);
 void EffectModel_Delete(EffectModel *effectModel);
@@ -24,6 +25,9 @@ void EffectModel_SetSpeed(EffectModel *effectModel, float x0, float arg2);
 void EffectModel_SetVisible(EffectModel *effectModel, unsigned char x);
 int EffectModel_StartMotion(EffectModel *effectModel, int arg1);
 void EffectModel_UpdateMatrix(EffectModel *effectModel);
+#ifdef __cplusplus
+bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, bool hi);
 }
+#endif
 
 #endif

@@ -1,9 +1,11 @@
 #ifndef GAME_TUTORIAL_FUNCS_H
 #define GAME_TUTORIAL_FUNCS_H
 
-struct Tutorial;
+typedef struct Tutorial Tutorial;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void *Tutorial_Ctor(Tutorial *tutorial, int page);
 void Tutorial_Draw(Tutorial *state);
 void Tutorial_Dtor(Tutorial *tutorial, int f);
@@ -17,6 +19,8 @@ void Tutorial_RequestPack(int i);
 void Tutorial_SetPage(Tutorial *tutorial, int page);
 void Tutorial_Unload(Tutorial *tutorial);
 void Tutorial_Update(Tutorial *tutorial);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -1,17 +1,19 @@
 #ifndef GAME_LOOK_AT_FUNCS_H
 #define GAME_LOOK_AT_FUNCS_H
 
-struct Actor;
-struct ActorMotion;
-struct Bone;
-struct Model;
-struct Pos3W;
-struct Vec3;
-struct Vec3W;
-struct Vec3WA;
-struct Vec4;
+typedef struct Actor Actor;
+typedef struct ActorMotion ActorMotion;
+typedef struct Bone Bone;
+typedef struct Model Model;
+typedef struct Pos3W Pos3W;
+typedef struct Vec3 Vec3;
+typedef struct Vec3W Vec3W;
+typedef struct Vec3WA Vec3WA;
+typedef struct Vec4 Vec4;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void LookAt_ApplyBody(Bone *bone);
 void LookAt_ApplyBones(ActorMotion *motion, Model *model);
 void LookAt_ApplyHead(ActorMotion *motion);
@@ -69,6 +71,8 @@ void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const Pos3W *rot
 void LookAt_UpdateTargetStub(ActorMotion *actorMotion);
 void LookAt_UseActorMatrix(ActorMotion *actorMotion);
 void LookAt_UseBoneMatrix(ActorMotion *actorMotion);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

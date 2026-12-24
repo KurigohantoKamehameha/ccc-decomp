@@ -1,14 +1,18 @@
 #ifndef GAME_FIELD_OBJ_FUNCS_H
 #define GAME_FIELD_OBJ_FUNCS_H
 
-struct Actor;
-struct FieldObj;
-struct Obj8E0;
-struct Pos3W;
-struct Vec3W;
-struct Vec3WA;
+typedef struct Actor Actor;
+typedef struct FieldObj FieldObj;
+typedef struct LocalVec3 LocalVec3;
+typedef struct Obj8E0 Obj8E0;
+typedef struct Pos3W Pos3W;
+typedef struct Vec3View Vec3View;
+typedef struct Vec3W Vec3W;
+typedef struct Vec3WA Vec3WA;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void FieldObj_AttachToActor(int p0, int p1, int p2, int p3);
 void FieldObj_ClearFlagsByName(int arg0, int arg1);
 void FieldObj_CollideActor(Actor *a);
@@ -33,6 +37,7 @@ int FieldObj_FindScriptEntry(int unused, const char *name, int *outSlot, int *ou
 void FieldObj_HitActor(FieldObj *fieldObj, Actor *a);
 int FieldObj_InitLists(void);
 void FieldObj_InitStatic(void);
+int FieldObj_IsActorInside(FieldObj *fieldObj, Actor *actor);
 void FieldObj_IsBarrier(FieldObj *fieldObj);
 int FieldObj_IsCheckpoint(int p0);
 int FieldObj_IsDoor(int arg0);
@@ -51,6 +56,7 @@ int FieldObj_IsTrap(FieldObj *fieldObj);
 int FieldObj_IsTreasure(int arg0);
 int FieldObj_IsWall(int arg0);
 void FieldObj_LoadScript(const char *path, int i);
+void FieldObj_MoveByName(const char *name, int id, LocalVec3 pos, int arg);
 Obj8E0 *FieldObj_New(Obj8E0 *a0, int a1, int a2, Vec3W *a3, Vec3W *t0, Vec3W *t1, int t2, int t3);
 void FieldObj_PopDrawFlags(void);
 void FieldObj_PushDrawFlags(int arg0);
@@ -63,6 +69,8 @@ void FieldObj_SetFlagsByName(int arg0, int arg1);
 void FieldObj_SetHidden(int a, int b, int hide);
 void FieldObj_SetHiddenById(int id, int on);
 void FieldObj_SetModelColor(FieldObj *fieldObj, int v);
+void FieldObj_SetPos(FieldObj *fieldObj, Vec3View v);
+void FieldObj_SetPosByName(const char *name, int id, LocalVec3 pos);
 void FieldObj_SetRadiusByName(const char *name, float v);
 void FieldObj_SetSwitch(int id, int on);
 void FieldObj_SetTakenFlag(FieldObj *fieldObj);
@@ -83,6 +91,8 @@ void FieldObj_UpdateIfRunning(void);
 void FieldObj_UpdateManual(void);
 void FieldObj_UpdateMove(FieldObj *fieldObj);
 void FieldObj_UpdateSinking(FieldObj *fieldObj);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

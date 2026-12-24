@@ -18,24 +18,24 @@ inline BattleUnit *At(BattleUnit **u, int i)
 int Battle_UpdateExtraAttack(BattleView *view)
 {
     int r = 0;
-    BattleUnit *unit = At(view->units, view->extraAttacker);
+    BattleUnit *unit = At(((BattleView *)view)->units, ((BattleView *)view)->extraAttacker);
     if (unit && BattleUnit_IsActionDone(unit)) {
-        view->extraAttacker = -1;
-        BattleHud_SetHelpText(view->hud, 0, 0);
-        if (!Battle_CheckDown(view, 0)) {
-            view->Clear(4);
-            view->Clear(0x80);
-            if (Battle_HasRevive(view)) {
-                view->stateFlags |= 0x20;
-                Battle_StartRevive(view);
-            } else if (Battle_HasFoeSkill10(view)) {
-                view->stateFlags |= 0x40;
-                Battle_StartFoeSkill10(view);
-            } else if (Battle_IsHouguFieldOver(view)) {
-                view->stateFlags |= 0x10;
-                Battle_StartHouguFieldEnd(view);
+        ((BattleView *)view)->extraAttacker = -1;
+        BattleHud_SetHelpText(((BattleView *)view)->hud, 0, 0);
+        if (!Battle_CheckDown((BattleView *)view, 0)) {
+            ((BattleView *)view)->Clear(4);
+            ((BattleView *)view)->Clear(0x80);
+            if (Battle_HasRevive((BattleView *)view)) {
+                ((BattleView *)view)->stateFlags |= 0x20;
+                Battle_StartRevive((BattleView *)view);
+            } else if (Battle_HasFoeSkill10((BattleView *)view)) {
+                ((BattleView *)view)->stateFlags |= 0x40;
+                Battle_StartFoeSkill10((BattleView *)view);
+            } else if (Battle_IsHouguFieldOver((BattleView *)view)) {
+                ((BattleView *)view)->stateFlags |= 0x10;
+                Battle_StartHouguFieldEnd((BattleView *)view);
             } else
-                r = Battle_NextAction(view);
+                r = Battle_NextAction((BattleView *)view);
         }
     }
     return r;

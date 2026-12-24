@@ -53,7 +53,7 @@ struct Sel {
     int itemCategory, itemId;
 };
 
-struct S {
+struct Shop {
     char p[0x2A0];
     Layout lay;
     Surf a, b, c, d, e;
@@ -73,7 +73,7 @@ void Layout_DrawTextNamed(Layout *, const char *, Vec2WA *, const char *, Vec2WA
 void Layout_GetPartPos(Layout *, int, Vec2WA *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_OverridePartColorNamed(Layout *, const char *, Color);
-void Shop_DrawCounter(S *, Vec2WA *, int, Color);
+void Shop_DrawCounter(Shop *, Vec2WA *, int, Color);
 int Equip_FindOwned(int, int, Entry **, int *);
 int Equip_GetBoostedMpSlot0(Entry *);
 int Equip_GetBoostedMpSlot1(Entry *);
@@ -92,7 +92,7 @@ inline void Rgb(Color &c, unsigned int v)
     SetRgb(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF);
 }
 
-extern "C" void Shop_DrawEquipSlots(S *shop)
+extern "C" void Shop_DrawEquipSlots(Shop *shop)
 {
     Sel *sel = &shop->sel;
     Entry *e1 = Equip_GetSlot0();

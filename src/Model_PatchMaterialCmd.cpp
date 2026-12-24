@@ -15,7 +15,7 @@ typedef struct Over {
     } c;
 } Over;
 
-typedef struct Obj {
+typedef struct Model {
     int flags;
     ModelData *model;
     char pad8[0x138];
@@ -34,7 +34,7 @@ typedef struct Obj {
     unsigned char r, g, b;
     char p1E3[0x2D];
     ModelMaterialCmds *slots;
-} Obj;
+} Model;
 
 typedef union GeFloat {
     float f;
@@ -58,7 +58,7 @@ static inline unsigned int Fix(float f)
 #define GEI(op, v) ((v) | (op) << 24)
 #define RGBA(r, g, b, a) ((((a) << 24 | (b) << 16) | (g) << 8) | (r))
 
-static inline void SetBlend(Obj *o, int idx, int a)
+static inline void SetBlend(Model *o, int idx, int a)
 {
     if (a != 0xFF) {
         o->slots[idx].flags |= 1;
@@ -67,7 +67,7 @@ static inline void SetBlend(Obj *o, int idx, int a)
     }
 }
 
-int Model_PatchMaterialCmd(Obj *o, unsigned int *p, int idx, unsigned char *fade)
+int Model_PatchMaterialCmd(Model *o, unsigned int *p, int idx, unsigned char *fade)
 {
     int ret = 0;
     ModelData *model = o->model;

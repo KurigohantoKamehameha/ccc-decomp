@@ -27,7 +27,7 @@ struct Obj4EF {
     void *colorKeys;
 };
 
-struct Quad {
+struct LensFlareQuad {
     struct TexVertex v[4];
 };
 
@@ -38,7 +38,7 @@ struct Global4EF {
 extern struct Global4EF g_EffectWorkBuffer;
 void sceKernelDcacheWritebackRange(void *, int);
 
-void LensFlare_BuildQuads(Quad *a0, unsigned int *a1, int a2, Vec3 *a3, Obj4EF *t0)
+void LensFlare_BuildQuads(LensFlareQuad *a0, unsigned int *a1, int a2, Vec3 *a3, Obj4EF *t0)
 {
     int i;
     float half = 0.5f;
@@ -46,7 +46,7 @@ void LensFlare_BuildQuads(Quad *a0, unsigned int *a1, int a2, Vec3 *a3, Obj4EF *
     if (i < a2) {
         struct Global4EF *d = &g_EffectWorkBuffer;
         unsigned int *c = a1;
-        struct Quad *q = a0;
+        struct LensFlareQuad *q = a0;
         struct Vec3 *w = a3;
         do {
             struct Sub10 *p10 = (struct Sub10 *)KeyAnim_GetKey((int)t0->colorKeys, 0x10, i);

@@ -1,9 +1,11 @@
 #ifndef GAME_MENU_INPUT_FUNCS_H
 #define GAME_MENU_INPUT_FUNCS_H
 
-struct Selection;
+typedef struct Selection Selection;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int MenuInput_IsCirclePressed(int se);
 int MenuInput_IsCrossPressed(int arg0);
 int MenuInput_IsDownPressed(int playSe);
@@ -30,6 +32,8 @@ int MenuInput_SelectLeftRightRepeat(int *cur, int max, int min, unsigned char so
 int MenuInput_SelectLeftRightShoulder(int *cur, int max, int min, unsigned char wrap, unsigned char sound);
 int MenuInput_SelectUpDown(int *cur, int max, int min, unsigned char wrap);
 int MenuInput_SelectUpDownWrap(Selection *position, int max, int min);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

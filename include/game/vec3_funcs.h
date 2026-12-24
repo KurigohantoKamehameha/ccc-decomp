@@ -1,12 +1,14 @@
 #ifndef GAME_VEC3_FUNCS_H
 #define GAME_VEC3_FUNCS_H
 
-struct Mat4;
-struct Vec3;
-struct Vec3W;
-struct Vec3WA;
+typedef struct Mat4 Mat4;
+typedef struct Vec3 Vec3;
+typedef struct Vec3W Vec3W;
+typedef struct Vec3WA Vec3WA;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Vec3_Add(int a, Vec3 *o, void *arg2);
 Vec3W *Vec3_AddTo(Vec3W *a, Vec3W *b);
 void *Vec3_Copy(void *arg0, void *arg1);
@@ -28,6 +30,8 @@ Vec3 *Vec3_Set(Vec3 *v, float x, float y, float z);
 void Vec3_Sub(int a, Vec3 *o, void *arg2);
 Vec3 *Vec3_Transform(Vec3 *o, Mat4 *m, Vec3 *v);
 float Vec3_YawDiff(const void *a, const void *b);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

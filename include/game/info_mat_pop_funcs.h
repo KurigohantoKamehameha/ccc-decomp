@@ -1,12 +1,14 @@
 #ifndef GAME_INFO_MAT_POP_FUNCS_H
 #define GAME_INFO_MAT_POP_FUNCS_H
 
-struct InfoMatPop;
-struct MethodPtr;
-struct ScreenState;
-struct ScreenStateRef;
+typedef struct InfoMatPop InfoMatPop;
+typedef struct MethodPtr MethodPtr;
+typedef struct ScreenState ScreenState;
+typedef struct ScreenStateRef ScreenStateRef;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void InfoMatPop_CallState(const void *f, void *o);
 void InfoMatPop_Close(void);
 InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg);
@@ -22,10 +24,14 @@ unsigned char InfoMatPop_LoadAssets(void);
 void InfoMatPop_Open(int kind, int selection);
 void InfoMatPop_OpenEx(int kind, int selection);
 void InfoMatPop_SetPhase(ScreenState *screenState, int x);
-void InfoMatPop_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
 void InfoMatPop_StaticInit(void);
 void InfoMatPop_Unload(void);
+void InfoMatPop_Update(InfoMatPop *infoMatPop);
 void InfoMatPop_UpdateOpen(InfoMatPop *pop);
+#ifdef __cplusplus
+void InfoMatPop_SetState(void *s, MethodPtr v, bool b);
+void InfoMatPop_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
 }
+#endif
 
 #endif

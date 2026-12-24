@@ -15,7 +15,7 @@ struct Pos {
     int row, col;
 };
 
-struct S {
+struct NameEntryView {
     char p[0x60];
     Layout lay;
     char padC0[0x130];
@@ -50,7 +50,7 @@ inline bool Same(const Pos &a, const Pos &b)
     return a.row == b.row && a.col == b.col;
 }
 
-extern "C" void NameEntry_UpdateListScroll(S *entry)
+extern "C" void NameEntry_UpdateListScroll(NameEntryView *entry)
 {
     if (NameEntry_IsState(entry->seq, NameEntry_UpdateMessage_method))
         return;

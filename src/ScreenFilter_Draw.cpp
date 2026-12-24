@@ -3,16 +3,16 @@
 #include "game/psp_funcs.h"
 
 extern "C" {
-typedef struct Obj
+typedef struct ScreenFilter
 {
     int enabled;
     int blend;
     unsigned int colors[12];
-} Obj;
+} ScreenFilter;
 
-extern Obj g_ScreenFilter;
+extern ScreenFilter g_ScreenFilter;
 
-void ScreenFilter_Draw(Obj *a0)
+void ScreenFilter_Draw(ScreenFilter *screenFilter)
 {
     Vec4A pts[6];
     pts[0].x = 0.0f;
@@ -27,10 +27,10 @@ void ScreenFilter_Draw(Obj *a0)
     pts[4].y = 136.0f;
     pts[5].x = 320.0f;
     pts[5].y = 136.0f;
-    if (!a0) {
-        a0 = &g_ScreenFilter;
+    if (!screenFilter) {
+        screenFilter = &g_ScreenFilter;
     }
-    if (!a0->enabled) {
+    if (!screenFilter->enabled) {
         return;
     }
     int s1 = (int)sceGuGetAllStatus();
@@ -43,7 +43,7 @@ void ScreenFilter_Draw(Obj *a0)
     sceGuTexFunc(0, 1);
     sceGuShadeModel(1);
     sceGuTexWrap(1, 1);
-    switch (a0->blend & 0xFF00) {
+    switch (screenFilter->blend & 0xFF00) {
     case 0x100:
         sceGuBlendFunc(0, 2, 10, 0, 0xFFFFFFFF);
         break;
@@ -83,7 +83,7 @@ void ScreenFilter_Draw(Obj *a0)
         v[3].u = 0.0f;
         v[3].v = 0.0f;
         for (int j = 0; j < 4; j++) {
-            v[j].color = a0->colors[(i / 3 + j / 2) * 4 + i % 3 + j % 2];
+            v[j].color = screenFilter->colors[(i / 3 + j / 2) * 4 + i % 3 + j % 2];
         }
         sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
     }

@@ -52,7 +52,7 @@ struct Snd {
     Voc stream;
 };
 
-struct S {
+struct Sg {
     char p[0x50];
     Layout layout, layoutB0, layout110, profileLayout, profileBarLayout;
     char seq[0x10];
@@ -78,26 +78,26 @@ extern Snd *g_Sound;
 extern float g_DefaultTextSize;
 extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100;
 extern Pos2W D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
-int Sg_GetSelectedEntry(S *);
+int Sg_GetSelectedEntry(Sg *);
 G SgEntry_Get(int);
 int SgEntry_IsUnlockedByFlag71(int);
 void Layout_ShowPartNamed(Layout *, const char *, int);
-int Sg_GetSelectedUnlockedIndex(S *);
+int Sg_GetSelectedUnlockedIndex(Sg *);
 void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
 void Sg_SetPhase(void *, int);
 int Layout_IsMotionStop(Layout *);
 void Sg_SetState(void *, const char *, int);
 void Layout_Release(Layout *);
-const char *Sg_GetCharaPakName(S *, int);
+const char *Sg_GetCharaPakName(Sg *, int);
 void Layout_SetFlags(Layout *, const char *);
 void Layout_ClearFlags(Layout *, const char *);
-int Sg_GetEntryText(S *, int, int);
-void Sg_PlayVoice(S *, int);
+int Sg_GetEntryText(Sg *, int, int);
+void Sg_PlayVoice(Sg *, int);
 void Sg_SetParam(void *, Q *);
 void SgEntry_Dtor(G *, int);
 }
 
-inline int Current(S *s)
+inline int Current(Sg *s)
 {
     int r = 9;
     Q *q = &s->q;
@@ -131,7 +131,7 @@ inline void Help(Q &q, signed char n)
     q.e = n;
 }
 
-extern "C" void Sg_UpdateProfile(S *sg)
+extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
 {
     Q q = sg->q;
     G g = SgEntry_Get(Sg_GetSelectedEntry(sg));

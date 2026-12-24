@@ -2,7 +2,7 @@
 #include "game/libc_funcs.h"
 #include "game/pak_funcs.h"
 
-struct Entry {
+struct CharaPackView {
     char pad00[0x7C];
     int kind;
     char pad80[8];
@@ -19,7 +19,7 @@ extern const char s_pack_chara_pack_ner_2_pak[1], s_pack_chara_pack_emi_2_pak[1]
     s_pack_chara_pack_tam_2_pak[1], s_pack_chara_pack_tam_3_pak[1], s_pack_chara_pack_rin_2_pak[1],
     s_pack_chara_pack_gil_2_pak[1], s_pack_chara_pack_gaw_2_pak[1], s_pack_chara_pack_rob_2_pak[1];
 
-void CharaPack_Release(Entry *e)
+void CharaPack_Release(CharaPackView *e)
 {
     char name[0x100];
     char extra[0x80];

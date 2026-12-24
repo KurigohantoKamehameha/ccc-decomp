@@ -11,7 +11,7 @@ struct P2 {
     int x, y;
 };
 
-struct S {
+struct NameEntryView {
     char p[0x60];
     Layout lay;
     char padC0[0x130];
@@ -32,12 +32,12 @@ extern Vec2 g_NameEntryCursorStep;
 int NameEntry_IsState(void *, const char *);
 void ScrollBar_Setup(void *, float, float, float, int, int);
 
-inline void Show(S *s, float x, float y, float z)
+inline void Show(NameEntryView *s, float x, float y, float z)
 {
     ScrollBar_Setup(s->scrollBar, x, y, z, 0xFFB2E463, 0xFF323800);
 }
 
-bool NameEntry_UpdateCursor(S *entry)
+bool NameEntry_UpdateCursor(NameEntryView *entry)
 {
     if (!NameEntry_IsState(entry->seq, NameEntry_UpdateMessage_method)) {
         if (MenuInput_IsCirclePressed(-1)) {

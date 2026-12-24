@@ -1,9 +1,13 @@
 #ifndef GAME_CHARA_PARAM_FUNCS_H
 #define GAME_CHARA_PARAM_FUNCS_H
 
+#ifdef __cplusplus
 extern "C" {
-int CharaParam_FindIndex(int);
+#endif
+int CharaParam_FindIndex(int arg0);
 int CharaParam_GetId(int id);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -1,9 +1,11 @@
 #ifndef GAME_AREA_ROUTE_FUNCS_H
 #define GAME_AREA_ROUTE_FUNCS_H
 
-struct AreaRoute;
+typedef struct AreaRoute AreaRoute;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void AreaRoute_Close(void);
 void *AreaRoute_Ctor(AreaRoute *route);
 void AreaRoute_Draw(AreaRoute *areaRoute);
@@ -16,6 +18,8 @@ int AreaRoute_ReleasePack(AreaRoute *areaRoute);
 void AreaRoute_RequestPack(AreaRoute *areaRoute);
 void AreaRoute_Update(AreaRoute *areaRoute);
 void AreaRoute_UpdateStub(AreaRoute *areaRoute);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -17,14 +17,14 @@ typedef struct Node {
     float x, y, z;
 } Node;
 
-typedef struct Key {
+typedef struct Emitter {
     int f0;
     int name;
     char pad8[0xCD];
     unsigned char b0 : 1, mode : 2, b3 : 5;
-} Key;
+} Emitter;
 
-void Particle_GetAttachPos(Particle *o, Vec3 *out, Key *emitter, int unused, Model *m)
+void Particle_GetAttachPos(Particle *o, Vec3 *out, Emitter *emitter, int unused, Model *m)
 {
     unsigned char mode = emitter->mode;
     Model *md;

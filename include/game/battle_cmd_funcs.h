@@ -1,10 +1,11 @@
 #ifndef GAME_BATTLE_CMD_FUNCS_H
 #define GAME_BATTLE_CMD_FUNCS_H
 
-struct BattleHud;
-struct State;
+typedef struct BattleHud BattleHud;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void BattleCmd_ChangeByInput(int *st, BattleHud *battleHud);
 void *BattleCmd_FromSkillSlot(void *sArg);
 unsigned int BattleCmd_GetHitKind(int param_1);
@@ -24,7 +25,8 @@ int BattleCmd_IsReadWinOrLose(int p0);
 int BattleCmd_IsSkill(int p0);
 unsigned int BattleCmd_MatchesFilter(int param_1, int param_2);
 int BattleCmd_PickRandom(int any, int skip);
-int BattleCmd_ReadInput(int *out, State *s);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

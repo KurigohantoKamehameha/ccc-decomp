@@ -1,7 +1,9 @@
 #ifndef GAME_SAVE_FUNCS_H
 #define GAME_SAVE_FUNCS_H
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Save_ApplyLoaded(void);
 void Save_FillMasterMp(void);
 void Save_FillServantHpMp(void);
@@ -19,6 +21,8 @@ void Save_SetServant(int id);
 void Save_SnapshotParams(void);
 void Save_StartNewGamePlus(void);
 int Save_StepLevelUp(int *exp, int *level);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

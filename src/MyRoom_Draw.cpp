@@ -29,7 +29,7 @@ struct Ind {
     Pos2W pos;
 };
 
-struct Obj {
+struct MyRoomView {
     char p0[0x50];
     char layout[0x60];
     char layout2[0x60];
@@ -102,7 +102,7 @@ static inline void SetPos(Ind *d, const Pos2W &pos)
         }                                                                                                              \
     }
 
-extern "C" void MyRoom_Draw(Obj *o)
+extern "C" void MyRoom_Draw(MyRoomView *o)
 {
     Off off = o->off;
     const char *name = o->name;

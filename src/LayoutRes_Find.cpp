@@ -1,7 +1,8 @@
 #include "game/layout_res.h"
+struct LayoutRes;
 extern "C" LayoutResEntry g_LayoutRes[256];
 
-extern "C" LayoutResEntry *LayoutRes_Find(int id)
+extern "C" LayoutRes *LayoutRes_Find(int id)
 {
     LayoutResEntry *e = g_LayoutRes;
     int i;
@@ -11,5 +12,5 @@ extern "C" LayoutResEntry *LayoutRes_Find(int id)
     }
     if (i == 256)
         return 0;
-    return e;
+    return (LayoutRes *)e;
 }

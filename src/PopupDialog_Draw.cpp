@@ -59,7 +59,7 @@ struct LayoutView : Layout {
     void SetC(Color c);
 };
 
-struct S {
+struct PopupDialog {
     char p[0x10];
     LayoutView l10, l70;
     Point offset;
@@ -120,54 +120,54 @@ inline float Half(const char *t, int line)
     return Text_Measure(t, g_DefaultTextSize, line) >> 1;
 }
 
-extern "C" void PopupDialog_Draw(S *s)
+extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
 {
-    if ((s->mode != 0 || g_GameState == 0) && s->mode != -1 && s->state != 0) {
-        Layout *l = &s->l10;
-        if (s->mode != 0 && !s->hideDim) {
+    if ((popupDialog->mode != 0 || g_GameState == 0) && popupDialog->mode != -1 && popupDialog->state != 0) {
+        Layout *l = &popupDialog->l10;
+        if (popupDialog->mode != 0 && !popupDialog->hideDim) {
             TexColorVertex v[4];
             memcpy(v, g_DialogDimQuad, sizeof(v));
-            int a = (int)(s->fade * 102.0f);
+            int a = (int)(popupDialog->fade * 102.0f);
             for (int i = 0; i < 4; i++) {
                 unsigned char al = a;
                 v[i].color = al << 24;
             }
-            Gfx_DrawPoly(v, 0, 0, -1, s->layer, 9, 0.0f, 0.0f);
+            Gfx_DrawPoly(v, 0, 0, -1, popupDialog->layer, 9, 0.0f, 0.0f);
         }
-        Layout_SetLayer(l, s->layer);
+        Layout_SetLayer(l, popupDialog->layer);
         Layout_SetPriority(l, 10);
-        SetP(*(Point *)&s->l10.pos, s->offset);
+        SetP(*(Point *)&popupDialog->l10.pos, popupDialog->offset);
         Layout_Draw(l);
         Color c = Layout_GetPartColorNamed(l, g_PopupDialogSharCsr00Part);
-        s->l70.SetC(c);
-        MenuIndicator_Draw(&s->l70);
-        switch (s->mode) {
+        popupDialog->l70.SetC(c);
+        MenuIndicator_Draw(&popupDialog->l70);
+        switch (popupDialog->mode) {
         case 1: {
-            float half = Half(s->messages[0], -1);
+            float half = Half(popupDialog->messages[0], -1);
             Point pos;
-            const char *t = s->messages[0];
+            const char *t = popupDialog->messages[0];
             Point off;
             off.Set(-half, 0.0f);
-            Layout_DrawTextNamed(l, g_PopupDialogFont00Part, &g_LayoutTextScale, s->messages[0],
-                &(pos = off + s->offset), 16, 3, -1, false);
+            Layout_DrawTextNamed(l, g_PopupDialogFont00Part, &g_LayoutTextScale, popupDialog->messages[0],
+                &(pos = off + popupDialog->offset), 16, 3, -1, false);
             Point at(0.0f, 0.0f);
             Color c = Layout_GetPartColorNamed(l, g_PopupDialogFont00Part);
             Layout_GetPartPos(l, Layout_FindPart(l, (int)g_PopupDialogFont00Part), &at);
             at.x -= half;
-            at += s->offset;
-            if (s->icon1 != -1) {
+            at += popupDialog->offset;
+            if (popupDialog->icon1 != -1) {
                 float x = at.x + 4.0f, y = at.y - 1.0f;
-                Gfx_DrawSprite(c.v, 0, 0, s->icon1, x, y, 1.0f, 1.0f, 0.0f, s->layer, 15);
+                Gfx_DrawSprite(c.v, 0, 0, popupDialog->icon1, x, y, 1.0f, 1.0f, 0.0f, popupDialog->layer, 15);
             }
             break;
         }
         case 0:
         case 2: {
             const char *n0 = g_PopupDialogFont01Part, *n1 = g_PopupDialogFont02Part;
-            float h0 = Half(s->messages[0], 0);
-            float h1 = Half(s->messages[1], -1);
-            if (!s->messages[1])
-                h1 = Half(s->messages[0], 1);
+            float h0 = Half(popupDialog->messages[0], 0);
+            float h1 = Half(popupDialog->messages[1], -1);
+            if (!popupDialog->messages[1])
+                h1 = Half(popupDialog->messages[0], 1);
             Point p0(0.0f, 0.0f);
             Layout_GetPartPos(l, Layout_FindPart(l, (int)n0), &p0);
             Color c = Layout_GetPartColorNamed(l, n0);
@@ -175,31 +175,31 @@ extern "C" void PopupDialog_Draw(S *s)
             Layout_GetPartPos(l, Layout_FindPart(l, (int)n1), &p1);
             p0.x -= h0;
             p1.x -= h1;
-            p0 += s->offset;
-            p1 += s->offset;
+            p0 += popupDialog->offset;
+            p1 += popupDialog->offset;
             Point sz(g_LayoutTextScale.x, p1.y - p0.y);
-            Layout_DrawText(l, &p0, &sz, s->messages[0], c.v, 16, 3);
-            Layout_DrawText(l, &p1, &g_LayoutTextScale, s->messages[1], c.v, 16, 3);
-            if (s->icon1 != -1)
-                Gfx_DrawSprite(c.v, 0, 0, s->icon1, p0.x + 4.0f, p0.y - 1.0f, 1.0f, 1.0f, 0.0f, s->layer, 15);
-            if (s->icon2 != -1)
-                Gfx_DrawSprite(c.v, 0, 0, s->icon2, p1.x + 4.0f, p1.y - 1.0f, 1.0f, 1.0f, 0.0f, s->layer, 15);
+            Layout_DrawText(l, &p0, &sz, popupDialog->messages[0], c.v, 16, 3);
+            Layout_DrawText(l, &p1, &g_LayoutTextScale, popupDialog->messages[1], c.v, 16, 3);
+            if (popupDialog->icon1 != -1)
+                Gfx_DrawSprite(c.v, 0, 0, popupDialog->icon1, p0.x + 4.0f, p0.y - 1.0f, 1.0f, 1.0f, 0.0f, popupDialog->layer, 15);
+            if (popupDialog->icon2 != -1)
+                Gfx_DrawSprite(c.v, 0, 0, popupDialog->icon2, p1.x + 4.0f, p1.y - 1.0f, 1.0f, 1.0f, 0.0f, popupDialog->layer, 15);
             break;
         }
         case 3:
         case 4: {
-            float half = Half(s->messages[0], -1);
+            float half = Half(popupDialog->messages[0], -1);
             Point pos;
-            const char *t = s->messages[0];
+            const char *t = popupDialog->messages[0];
             Point off;
             off.Set(-half, 0.0f);
             Two col;
-            Layout_DrawTextNamed(l, g_PopupDialogFont03Part, &g_LayoutTextScale, s->messages[0],
-                &(pos = off + s->offset), 16, 3, -1, false);
-            const char *ta = (const char *)Chunk_Find(s, 0);
-            const char *tb = (const char *)Chunk_Find(s, 1);
+            Layout_DrawTextNamed(l, g_PopupDialogFont03Part, &g_LayoutTextScale, popupDialog->messages[0],
+                &(pos = off + popupDialog->offset), 16, 3, -1, false);
+            const char *ta = (const char *)Chunk_Find(popupDialog, 0);
+            const char *tb = (const char *)Chunk_Find(popupDialog, 1);
             half = Half(tb, -1);
-            if (s->choice == 0) {
+            if (popupDialog->choice == 0) {
                 col.a = 0xFF48300D;
                 col.b = 0xFFA3B33E;
             } else {
@@ -210,19 +210,19 @@ extern "C" void PopupDialog_Draw(S *s)
             off.X(-half);
             off.Y(0.0f);
             Layout_DrawTextNamed(
-                l, g_PopupDialogFont04Part, &g_LayoutTextScale, ta, &(pos = off + s->offset), 16, al, col.a, true);
+                l, g_PopupDialogFont04Part, &g_LayoutTextScale, ta, &(pos = off + popupDialog->offset), 16, al, col.a, true);
             off.X(-half);
             off.Y(0.0f);
             Layout_DrawTextNamed(
-                l, g_PopupDialogFont05Part, &g_LayoutTextScale, tb, &(pos = off + s->offset), 16, al, col.b, true);
+                l, g_PopupDialogFont05Part, &g_LayoutTextScale, tb, &(pos = off + popupDialog->offset), 16, al, col.b, true);
             break;
         }
         case 5:
         case 6: {
-            float h0 = Half(s->messages[0], 0);
-            float h1 = Half(s->messages[1], -1);
-            if (!s->messages[1])
-                h1 = Half(s->messages[0], 1);
+            float h0 = Half(popupDialog->messages[0], 0);
+            float h1 = Half(popupDialog->messages[1], -1);
+            if (!popupDialog->messages[1])
+                h1 = Half(popupDialog->messages[0], 1);
             Point pos;
             Point off;
             Point p(0.0f, 0.0f);
@@ -232,17 +232,17 @@ extern "C" void PopupDialog_Draw(S *s)
             p1.y += 18.0f;
             Color c = Layout_GetPartColorNamed(l, g_PopupDialogFont03Part2);
             p0.x -= h0;
-            p0 += s->offset;
+            p0 += popupDialog->offset;
             Point sz(g_LayoutTextScale.x, g_LayoutTextScale.y);
-            Layout_DrawText(l, &p0, &sz, s->messages[0], c.v, 16, 3);
+            Layout_DrawText(l, &p0, &sz, popupDialog->messages[0], c.v, 16, 3);
             p1.x -= h1;
-            p1 += s->offset;
-            Layout_DrawText(l, &p1, &g_LayoutTextScale, s->messages[1], c.v, 16, 3);
+            p1 += popupDialog->offset;
+            Layout_DrawText(l, &p1, &g_LayoutTextScale, popupDialog->messages[1], c.v, 16, 3);
             Two col;
-            const char *ta = (const char *)Chunk_Find(s, 0);
-            const char *tb = (const char *)Chunk_Find(s, 1);
+            const char *ta = (const char *)Chunk_Find(popupDialog, 0);
+            const char *tb = (const char *)Chunk_Find(popupDialog, 1);
             float half = Half(tb, -1);
-            if (s->choice == 0) {
+            if (popupDialog->choice == 0) {
                 col.a = 0xFF48300D;
                 col.b = 0xFFA3B33E;
             } else {
@@ -253,11 +253,11 @@ extern "C" void PopupDialog_Draw(S *s)
             off.X(-half);
             off.Y(0.0f);
             Layout_DrawTextNamed(
-                l, g_PopupDialogFont04Part2, &g_LayoutTextScale, ta, &(pos = off + s->offset), 16, al, col.a, true);
+                l, g_PopupDialogFont04Part2, &g_LayoutTextScale, ta, &(pos = off + popupDialog->offset), 16, al, col.a, true);
             off.X(-half);
             off.Y(0.0f);
             Layout_DrawTextNamed(
-                l, g_PopupDialogFont05Part2, &g_LayoutTextScale, tb, &(pos = off + s->offset), 16, al, col.b, true);
+                l, g_PopupDialogFont05Part2, &g_LayoutTextScale, tb, &(pos = off + popupDialog->offset), 16, al, col.b, true);
             break;
         }
         }

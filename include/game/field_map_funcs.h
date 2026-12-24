@@ -1,10 +1,12 @@
 #ifndef GAME_FIELD_MAP_FUNCS_H
 #define GAME_FIELD_MAP_FUNCS_H
 
-struct FieldMap;
-struct FieldMapView;
+typedef struct FieldMap FieldMap;
+typedef struct FieldMapView FieldMapView;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void *FieldMap_Ctor(FieldMap *map);
 void FieldMap_DeleteModels(FieldMap *map);
 void FieldMap_Draw(FieldMap *map);
@@ -20,6 +22,8 @@ void FieldMap_RestoreBloom(FieldMap *map);
 void FieldMap_SaveBloom(FieldMap *map);
 void FieldMap_SetColor(FieldMap *map, int v);
 void FieldMap_Update(FieldMapView *view);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

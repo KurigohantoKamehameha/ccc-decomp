@@ -1,16 +1,19 @@
 #ifndef GAME_BATTLE_HUD_FUNCS_H
 #define GAME_BATTLE_HUD_FUNCS_H
 
-struct Actor;
-struct BattleHud;
-struct BattleHudView;
-struct BattleUnit;
-struct BattleUnitView;
-struct Item;
-struct Layout;
-struct Vec3W;
+typedef struct Actor Actor;
+typedef struct BattleHud BattleHud;
+typedef struct BattleHudView BattleHudView;
+typedef struct BattleUnit BattleUnit;
+typedef struct BattleUnitView BattleUnitView;
+typedef union DigitColor DigitColor;
+typedef struct Item Item;
+typedef struct Layout Layout;
+typedef struct Vec3W Vec3W;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void BattleHud_CheckNewSkill(BattleHud *hud);
 void BattleHud_ClampPos(int *x, int *y);
 int BattleHud_CountSupport(int k);
@@ -18,22 +21,21 @@ void BattleHud_Draw(BattleHud *hud);
 void BattleHud_DrawCmdPanel(BattleHud *hud);
 void BattleHud_DrawDamage(BattleHud *hud);
 void BattleHud_DrawEven(BattleHud *hud);
-void BattleHud_DrawFiveDigits(int value, int origin, int y, unsigned int color, bool prefix);
 void BattleHud_DrawFourDigits(int value, int origin, int y, unsigned int color, int priority);
 void BattleHud_DrawHelp(void);
 int BattleHud_DrawImageRect(unsigned int color, int texture, int, int mode, int priority, float x, float y, float width, float height, float u, float v);
 void BattleHud_DrawItemList(BattleHud *hud);
-void BattleHud_DrawItemRow(int iconX, int iconY, int nameX, int nameY, int numX, int numY, int markX, int markY, Item *item, int row, bool selected, int number, int color, int iconColor);
 void BattleHud_DrawLog(BattleHud *hud);
+void BattleHud_DrawNumber4(int value, int origin, int y, DigitColor input, int priority, int base, int spacing);
 void BattleHud_DrawPercentBar(int origin, int y, unsigned int color, int texture, int right, int mode, int priority, unsigned int overlay, float percent, float change);
 void BattleHud_DrawRecovery(BattleHud *hud);
 void BattleHud_DrawResult(BattleHud *hud);
 void BattleHud_DrawResultRow(BattleHud *hud, int *values, int kind);
-void BattleHud_DrawSevenDigits(int value, int origin, int y, unsigned int color, bool prefix);
 void BattleHud_DrawSkillList(BattleHud *hud);
 void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int costX, int costY, int skill, unsigned int color, int row, Actor *actor, unsigned char selected, unsigned int iconColor);
 int BattleHud_DrawSprite(float x, float y, float sx, float sy, float angle, unsigned int color, int a, int b, int id, int layer, int priority, unsigned char right, unsigned char down);
 void BattleHud_DrawStatusIcons(BattleHud *hud, int who);
+void BattleHud_DrawSupport(BattleHudView *battleHud);
 void BattleHud_DrawUnitName(BattleUnitView *view, int which, int pri);
 void BattleHud_DrawUnitPanel(void *sArg, int side);
 void BattleHud_DrawUnitPanels(BattleHud *battleHud);
@@ -52,17 +54,14 @@ unsigned char BattleHud_IsCmdPanelReady(BattleHud *hud);
 int BattleHud_IsVsDone(BattleHud *hud);
 void BattleHud_LoadFiles(BattleHud *hud);
 void BattleHud_LoadResult(BattleHud *hud);
-bool BattleHud_LoadVs(BattleHud *hud);
 void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char restart, unsigned char skip, unsigned char on);
 void BattleHud_OpenDialog(int dialog);
-void BattleHud_OpenSupport(BattleHud *hud, bool on);
 void BattleHud_PlayVs(BattleHud *hud, int vsStep);
 void BattleHud_ProjectBone(int unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out);
 int BattleHud_ReleaseVs(BattleHud *hud);
 int BattleHud_RequestVs(void);
 void BattleHud_SetHelpText(BattleHud *battleHud, int p1, void *arg2);
 void BattleHud_SetHitIcons(Layout *layout, unsigned int mask);
-void BattleHud_SetLog(BattleHud *hud, int who, bool hide);
 void BattleHud_SetNumber(Layout *display, int value, int base);
 void BattleHud_SetResultLevels(BattleHud *counter, int first, int second);
 void BattleHud_SetTwoDigits(BattleHud *counter, int value, const char *tens, const char *ones);
@@ -82,7 +81,16 @@ void BattleHud_UpdateLog(BattleHud *hud);
 void BattleHud_UpdateRecovery(BattleHud *hud);
 void BattleHud_UpdateResult(BattleHud *hud);
 int BattleHud_UpdateResultEnd(BattleHud *hud);
+void BattleHud_UpdateSupport(BattleHudView *battleHud);
 void BattleHud_UpdateVs(BattleHud *hud);
+#ifdef __cplusplus
+void BattleHud_DrawFiveDigits(int value, int origin, int y, unsigned int color, bool prefix);
+void BattleHud_DrawItemRow(int iconX, int iconY, int nameX, int nameY, int numX, int numY, int markX, int markY, Item *item, int row, bool selected, int number, int color, int iconColor);
+void BattleHud_DrawSevenDigits(int value, int origin, int y, unsigned int color, bool prefix);
+bool BattleHud_LoadVs(BattleHud *hud);
+void BattleHud_OpenSupport(BattleHud *hud, bool on);
+void BattleHud_SetLog(BattleHud *hud, int who, bool hide);
 }
+#endif
 
 #endif

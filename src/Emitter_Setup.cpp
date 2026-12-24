@@ -17,7 +17,7 @@ typedef struct Em {
         speedOffset, colorOffset, rotationOffset, forceOffset, offsetOffset;
 } Em;
 
-typedef struct O {
+typedef struct Emitter {
     Vec4 *depthFade;
     char *positionKeys, *shapeKeys, *directionKeys, *rateKeys, *textureKeys, *uvKeys, *uvKeys2, *scaleKeys, *speedKeys,
         *colorKeys, *rotationKeys, *forceKeys, *offsetKeys;
@@ -40,7 +40,7 @@ typedef struct O {
     char timeScaleRandom;
     char pdf[0xF4 - 0xDF];
     int textureWrap, textureWrap2;
-} O;
+} Emitter;
 
 Effect *EffectContext_GetEffect(void);
 unsigned PositionKeys_GetAttachKind(char *);
@@ -58,12 +58,12 @@ static __inline char *Off(char *b, int o)
     p = e->f ? base + e->f : 0;                                                                                        \
     o->k = p;
 
-static __inline unsigned char Chk3(O *o)
+static __inline unsigned char Chk3(Emitter *o)
 {
     return PositionKeys_GetAttachKind(o->positionKeys) >= 0xB && PositionKeys_GetAttachKind(o->positionKeys) < 0x10;
 }
 
-int Emitter_Setup(O *o, char *base, EmitterEntry *r, short id, unsigned char c, int fl)
+int Emitter_Setup(Emitter *o, char *base, EmitterEntry *r, short id, unsigned char c, int fl)
 {
     Em *e;
     char *p;

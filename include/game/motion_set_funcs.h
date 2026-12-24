@@ -1,10 +1,12 @@
 #ifndef GAME_MOTION_SET_FUNCS_H
 #define GAME_MOTION_SET_FUNCS_H
 
-struct Model;
-struct MotionSet;
+typedef struct Model Model;
+typedef struct MotionSet MotionSet;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void MotionSet_Delete(MotionSet *motionSet);
 float MotionSet_GetLength(MotionSet *motionSet, int idx, int id);
 MotionSet *MotionSet_New(Model *owner, int n, unsigned char pooled);
@@ -15,6 +17,8 @@ int MotionSet_PlayRangeFrom(MotionSet *motionSet, MotionSet *tbl, int idx, int i
 void MotionSet_SetPak(MotionSet *motionSet, int i, int v);
 void MotionSet_SetUvAnims(MotionSet *motionSet, int v);
 void MotionSet_Update(MotionSet *motionSet, int on);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

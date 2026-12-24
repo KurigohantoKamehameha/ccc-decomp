@@ -1,13 +1,16 @@
 #ifndef GAME_BG_FIELD_FUNCS_H
 #define GAME_BG_FIELD_FUNCS_H
 
-struct Actor;
-struct BgField;
-struct FieldMapPack;
-struct Vec3;
-struct Vec3WA;
+typedef struct Actor Actor;
+typedef struct BgField BgField;
+typedef struct BgFieldView BgFieldView;
+typedef struct FieldMapPack FieldMapPack;
+typedef struct Vec3 Vec3;
+typedef struct Vec3WA Vec3WA;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void BgField_AddAreaShapes(BgField *bgField);
 int BgField_AnimPartsBegin(BgField *bgField);
 int BgField_AnimPartsEnd(BgField *bgField);
@@ -22,10 +25,10 @@ void BgField_CheckTraps(int a);
 void BgField_CheckTrapsAt(BgField *bgField, Actor *a, float size);
 int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius);
 void BgField_ClearPartFades(BgField *bgField);
+void BgField_ClearParts(BgFieldView *bgField);
 void BgField_Close(void);
 void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float size);
 void BgField_Create(void);
-bool BgField_CreateInstance(int arg0, int arg1, int arg2, int arg3);
 void *BgField_Ctor(BgField *bgField);
 void BgField_DeleteGroundEffect(BgField *bgField);
 void BgField_Destroy(void);
@@ -76,6 +79,7 @@ void BgField_IsDungeon(BgField *bgField);
 int BgField_IsHidden(BgField *bgField);
 int BgField_IsMapPakReady(int a);
 int BgField_IsSubMapPakReady(int a);
+void BgField_Load(BgFieldView *o, int id);
 void BgField_LoadCurrentFld(int p0, int p1);
 void BgField_LoadParts(BgField *bgField, const char *dir, int arg2);
 void BgField_LoadTextures(int a, int path);
@@ -83,9 +87,7 @@ void BgField_Open(int a);
 int BgField_PartsBegin(BgField *bgField);
 int BgField_PartsEnd(BgField *bgField);
 void BgField_PlayAllCurrentModels(int arg0);
-void BgField_PlayAllModels(BgField *bgField, bool back);
 void BgField_PlayCurrentModel(int arg0, int arg1);
-void BgField_PlayModel(BgField *bgField, int i, bool on);
 void BgField_ReleaseMapPak(void);
 void BgField_ReleaseResources(int *path);
 void BgField_ReleaseSubMapPak(FieldMapPack *fieldMapPack);
@@ -108,7 +110,6 @@ void BgField_SetModelFlags(BgField *bgField, int i, int v);
 void BgField_SetModelFrame(BgField *bgField, int idx, int val);
 void BgField_SetModelScroll(float param_1, int param_2, int param_3);
 void BgField_SetModelsColor(BgField *bgField, int arg1);
-void BgField_SetModelsVisible(BgField *bgField, bool visible);
 void BgField_SetShapeVisible(int param_1, int param_2, unsigned int param_3, unsigned char param_4);
 void BgField_SetTrapEnterSub(BgField *bgField, int x);
 void BgField_SetTrapLeaveSub(BgField *bgField, int x);
@@ -134,6 +135,12 @@ void BgField_UpdateModels(BgField *bgField);
 void BgField_UpdatePaletteFade(BgField *bgField);
 void BgField_UpdatePartCollisions(int param_1);
 void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size);
+#ifdef __cplusplus
+bool BgField_CreateInstance(int arg0, int arg1, int arg2, int arg3);
+void BgField_PlayAllModels(BgField *bgField, bool back);
+void BgField_PlayModel(BgField *bgField, int i, bool on);
+void BgField_SetModelsVisible(BgField *bgField, bool visible);
 }
+#endif
 
 #endif

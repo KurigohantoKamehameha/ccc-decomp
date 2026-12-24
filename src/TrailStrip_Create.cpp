@@ -7,20 +7,20 @@ inline void *operator new(unsigned n)
     return Mem_New(n);
 }
 
-struct T {
+struct TrailStripView {
     Vec3WA points[32];
     int index, texture, color;
     float width;
     int count;
 
-    T() {}
+    TrailStripView() {}
 };
 
-extern "C" T *TrailStrip_Create(float a, T *t, Vec3WA *src, int c, int d)
+extern "C" TrailStripView *TrailStrip_Create(float a, TrailStripView *t, Vec3WA *src, int c, int d)
 {
     int i;
     if (!t)
-        t = new T;
+        t = new TrailStripView;
     for (i = 0; i < 32; i++)
         t->points[i] = *src;
     t->texture = c;

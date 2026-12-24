@@ -42,7 +42,7 @@ struct Slot {
     char p[0xE];
 };
 
-struct S {
+struct Osioki {
     char p[0x50];
     char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60], l230[0x60], l290[0x60];
     char f2F0[0xC];
@@ -76,30 +76,30 @@ inline void Apply(void *h, Slot *t, const char *&name)
     }
 }
 
-extern "C" void Osioki_Update(S *s)
+extern "C" void Osioki_Update(Osioki *osioki)
 {
     if (!Backlog_IsOpen())
-        Osioki_CallState(s->seq, s);
-    Layout_Update((Layout *)s->l230);
-    Layout_Update((Layout *)s->l1D0);
-    Layout_Update((Layout *)s->l170);
-    Layout_Update((Layout *)s->lB0);
-    Layout_Update((Layout *)s->l110);
-    Layout_Update((Layout *)s->l50);
-    Layout_Update((Layout *)s->l290);
-    if (s->hpAnim == 0) {
-        void *h = Layout_GetMob((Layout *)s->l290);
+        Osioki_CallState(osioki->seq, osioki);
+    Layout_Update((Layout *)osioki->l230);
+    Layout_Update((Layout *)osioki->l1D0);
+    Layout_Update((Layout *)osioki->l170);
+    Layout_Update((Layout *)osioki->lB0);
+    Layout_Update((Layout *)osioki->l110);
+    Layout_Update((Layout *)osioki->l50);
+    Layout_Update((Layout *)osioki->l290);
+    if (osioki->hpAnim == 0) {
+        void *h = Layout_GetMob((Layout *)osioki->l290);
         if (h) {
             Part *q = (Part *)LayoutMob_GetPartNamed((Mob *)h, s_os_hp_00);
             if (q) {
                 int n = 0;
                 unsigned int i = 0;
-                while (n < s->damage) {
-                    if (!s->slot[i].done) {
-                        if (!s->slot[i].used)
+                while (n < osioki->damage) {
+                    if (!osioki->slot[i].done) {
+                        if (!osioki->slot[i].used)
                             printf(s_index_d, i);
-                        s->slot[i].part = *q;
-                        s->slot[i].used = 1;
+                        osioki->slot[i].part = *q;
+                        osioki->slot[i].used = 1;
                         n++;
                     }
                     i++;
@@ -108,24 +108,24 @@ extern "C" void Osioki_Update(S *s)
                 }
             }
         }
-        if (Layout_IsMotionStop((Layout *)s->l290)) {
-            s->hpAnim = -1;
+        if (Layout_IsMotionStop((Layout *)osioki->l290)) {
+            osioki->hpAnim = -1;
             for (unsigned int i = 0; i < 3; i++) {
-                if (s->slot[i].used)
-                    s->slot[i].done = 1;
+                if (osioki->slot[i].used)
+                    osioki->slot[i].done = 1;
             }
         }
     }
-    void *h = Layout_GetMob((Layout *)s->l290);
+    void *h = Layout_GetMob((Layout *)osioki->l290);
     if (h) {
-        Apply(h, &s->slot[0], g_OsiokiOsHp01Part);
-        Apply(h, &s->slot[1], g_OsiokiOsHp02Part);
-        Apply(h, &s->slot[2], g_OsiokiOsHp03Part);
+        Apply(h, &osioki->slot[0], g_OsiokiOsHp01Part);
+        Apply(h, &osioki->slot[1], g_OsiokiOsHp02Part);
+        Apply(h, &osioki->slot[2], g_OsiokiOsHp03Part);
     }
-    Msg cur(s->msg);
-    if (s->mode == 4 || s->mode == 5 || s->mode == 6 || s->mode == 7 || s->mode == 8 || s->mode == 13 ||
-        s->mode == 14) {
-        Layout *l = (Layout *)s->lB0;
+    Msg cur(osioki->msg);
+    if (osioki->mode == 4 || osioki->mode == 5 || osioki->mode == 6 || osioki->mode == 7 || osioki->mode == 8 || osioki->mode == 13 ||
+        osioki->mode == 14) {
+        Layout *l = (Layout *)osioki->lB0;
         Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(l, Layout_FindPart(l, s_cursor00), (Vec2 *)&p);
         p.y += cur.a * 21.0f;
@@ -133,6 +133,6 @@ extern "C" void Osioki_Update(S *s)
         Layout_SetPartOffsetNamed(l, s_answer, (const Vec2 *)&d);
         p.x -= g_ScreenCenter.x;
         p.y -= g_ScreenCenter.y;
-        s->offset = p;
+        osioki->offset = p;
     }
 }

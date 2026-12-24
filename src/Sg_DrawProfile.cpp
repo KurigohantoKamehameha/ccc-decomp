@@ -40,7 +40,7 @@ struct Ent {
     char p[0xC];
 };
 
-struct S {
+struct SgView {
     char p[0x50];
     Lay l0, l1, l2, l3, l4;
     char seq[0x10];
@@ -100,7 +100,7 @@ inline Pos2W Sub(const Pos2W &a, const Pos2W &b)
     return r;
 }
 
-inline Info GetInfo(S *s)
+inline Info GetInfo(SgView *s)
 {
     return s->info;
 }
@@ -123,7 +123,7 @@ inline void Center(Pos2W &p, const char *t)
     p.x += g_DefaultTextSize;
 }
 
-extern "C" void Sg_DrawProfile(S *screen)
+extern "C" void Sg_DrawProfile(SgView *screen)
 {
     if (!GetInfo(screen).f)
         return;

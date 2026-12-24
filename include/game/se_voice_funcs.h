@@ -1,7 +1,9 @@
 #ifndef GAME_SE_VOICE_FUNCS_H
 #define GAME_SE_VOICE_FUNCS_H
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int SeVoice_BindBank(int a, int b, int c);
 void SeVoice_Clear(void);
 int SeVoice_EndThread(void);
@@ -19,6 +21,8 @@ int SeVoice_Shutdown(void);
 int SeVoice_ThreadMain(void);
 void SeVoice_UnbindBank(int a);
 void SeVoice_UpdateFinished(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

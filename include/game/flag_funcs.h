@@ -1,7 +1,9 @@
 #ifndef GAME_FLAG_FUNCS_H
 #define GAME_FLAG_FUNCS_H
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int Flag_Get(int id);
 int Flag_GetAreaFloor(void);
 int Flag_GetDoor(int id);
@@ -33,6 +35,8 @@ void Flag_SetShieldLv3(int arg0, int enabled);
 void Flag_SetSwitch(int arg0, int enabled);
 void Flag_SetTreasure(int arg0);
 void Flag_Split(unsigned int a, int *q, int *r);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -5,14 +5,14 @@ struct Obj {
     virtual void v0(int);
 };
 
-struct S {
+struct Task {
     int a;
     List<Obj *> l;
     char p[0xD];
     unsigned char used[16];
 };
 
-extern "C" void Task_DeleteChildren(S *task)
+extern "C" void Task_DeleteChildren(Task *task)
 {
     int i;
     while (task->l.size()) {

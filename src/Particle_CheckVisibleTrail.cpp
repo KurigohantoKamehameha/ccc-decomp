@@ -12,12 +12,12 @@ typedef struct D {
     unsigned char c[4];
 } D;
 
-typedef struct O {
+typedef struct ParticleView {
     char p[0x30];
     Vec3 pos;
-} O;
+} ParticleView;
 
-int Particle_CheckVisibleTrail(Particle *a, Emitter *e, O *o, float *out)
+int Particle_CheckVisibleTrail(Particle *a, Emitter *e, ParticleView *o, float *out)
 {
     Mat4 m;
     if ((e->flags & 0x40) || (e->flags & 0x80)) {

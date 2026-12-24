@@ -79,13 +79,13 @@ template <class T> struct Vec {
     }
 };
 
-struct Fld {
+struct BgFieldView {
     char p[0x150];
     Vec<E1> v1;
     Vec<E2> v2;
 };
 
-extern "C" void BgField_ClearParts(Fld *bgField)
+extern "C" void BgField_ClearParts(BgFieldView *bgField)
 {
     if (bgField->v1.size())
         bgField->v1.clear();

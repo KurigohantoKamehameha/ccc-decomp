@@ -11,11 +11,11 @@ struct Bank {
     int id;
 };
 
-struct Snd {
+struct Sound {
     List<Bank *> l;
 };
 
-extern "C" int Sound_UnloadBank(Snd *sound, int id)
+extern "C" int Sound_UnloadBank(Sound *sound, int id)
 {
     if (!sound->l.size())
         return 0;

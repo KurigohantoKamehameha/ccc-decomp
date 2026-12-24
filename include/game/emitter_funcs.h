@@ -1,12 +1,15 @@
 #ifndef GAME_EMITTER_FUNCS_H
 #define GAME_EMITTER_FUNCS_H
 
-struct Emitter;
-struct Mat4A;
-struct Particle;
-struct Vec3;
+typedef struct Emitter Emitter;
+typedef struct EmitterEntry EmitterEntry;
+typedef struct Mat4A Mat4A;
+typedef struct Particle Particle;
+typedef struct Vec3 Vec3;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Emitter_ApplyDepthFade(Emitter *o, float t, unsigned char *a);
 void Emitter_BuildQuads(Emitter *o);
 Mat4A *Emitter_BuildRotation(Emitter *emitter, void *r);
@@ -27,11 +30,14 @@ void Emitter_GetSpawnOffset(Emitter *n, Mat4A *out, Particle *particle, Vec3 *va
 int Emitter_HasParticle(int arg0, short arg1);
 void Emitter_PrepareDraw(Emitter *a0, void *a1);
 void Emitter_SetBlend(Emitter *a);
+int Emitter_Setup(Emitter *o, char *base, EmitterEntry *r, short id, unsigned char c, int fl);
 void Emitter_SpawnFromParent(Emitter *o);
 void Emitter_SpawnParticles(Emitter *o);
 void Emitter_Update(Emitter *o, float dt);
 void Emitter_UpdateParticles(Emitter *emitter);
 void Emitter_UpdateSpawn(Emitter *o);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

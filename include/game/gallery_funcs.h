@@ -1,17 +1,17 @@
 #ifndef GAME_GALLERY_FUNCS_H
 #define GAME_GALLERY_FUNCS_H
 
-struct Gallery;
-struct GalleryPart;
-struct GalleryScreen;
-struct GalleryScreenParams;
-struct MethodPtr;
-struct ScreenState;
-struct ScreenStateRef;
-struct Sequence;
-struct State;
+typedef struct Gallery Gallery;
+typedef struct GalleryPart GalleryPart;
+typedef struct GalleryScreen GalleryScreen;
+typedef struct GallerySequence GallerySequence;
+typedef struct MethodPtr MethodPtr;
+typedef struct ScreenState ScreenState;
+typedef struct ScreenStateRef ScreenStateRef;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Gallery_CallState(const void *f, GalleryScreen *galleryScreen);
 unsigned int Gallery_CheckEntryFlags(unsigned int param_1, int param_2);
 void Gallery_Close(void);
@@ -26,12 +26,9 @@ int Gallery_IsDone(void);
 unsigned int Gallery_IsEntryAlwaysShown(GalleryScreen *galleryScreen, int arg1, int arg2);
 int Gallery_IsEntryUnlocked(GalleryScreen *galleryScreen, int b, int idx, int d);
 void Gallery_LoadPack(GalleryScreen *screen);
-bool Gallery_Open(void);
 int Gallery_ReleasePack(GalleryScreen *screen);
 void Gallery_SetPage(GalleryScreen *gallery, int page);
-void Gallery_SetParam(Sequence *state, const GalleryScreenParams *galleryScreenParams);
 void Gallery_SetPhase(ScreenState *screenState, int x);
-void Gallery_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
 int Gallery_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
 void Gallery_StaticInit(void);
 void Gallery_Unload(int arg0);
@@ -39,9 +36,15 @@ void Gallery_Update(GalleryScreen *screen);
 void Gallery_UpdateClose(GalleryScreen *screen);
 void Gallery_UpdateMovie(Gallery *gallery);
 void Gallery_UpdateNextPage(Gallery *gallery);
-void Gallery_UpdateOpen(State *gallery);
 void Gallery_UpdatePrevPage(Gallery *gallery);
+void Gallery_UpdateSelect(Gallery *gallery);
 void Gallery_UpdateView(void *s);
+#ifdef __cplusplus
+bool Gallery_IsState(void *s, MethodPtr v);
+bool Gallery_Open(void);
+void Gallery_SetState(GallerySequence *gallerySequence, MethodPtr v, bool b);
+void Gallery_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
 }
+#endif
 
 #endif

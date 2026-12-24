@@ -1,9 +1,11 @@
 #ifndef GAME_BATTLE_PROP_FUNCS_H
 #define GAME_BATTLE_PROP_FUNCS_H
 
-struct BattleProp;
+typedef struct BattleProp BattleProp;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 BattleProp *BattleProp_Ctor(BattleProp *prop);
 void BattleProp_Draw(BattleProp *prop);
 void BattleProp_Dtor(void *p, int flag);
@@ -18,6 +20,8 @@ void BattleProp_ResetMotion(BattleProp **battleProp);
 void BattleProp_SetMotionFlag(BattleProp *prop, unsigned char paused);
 void BattleProp_SetVisible(BattleProp *prop, unsigned char visible);
 void BattleProp_Update(BattleProp *prop);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

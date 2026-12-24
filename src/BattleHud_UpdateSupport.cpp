@@ -32,7 +32,7 @@ struct BarData {
     };
 };
 
-struct S {
+struct BattleHudView {
     char p0[0x60];
     Layout l60;
     char pC0[0x734];
@@ -127,7 +127,7 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-extern "C" void BattleHud_UpdateSupport(S *battleHud)
+extern "C" void BattleHud_UpdateSupport(BattleHudView *battleHud)
 {
     g_HudMpDrain = 0.0f;
     int n = battleHud->supportKind;

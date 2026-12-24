@@ -11,7 +11,7 @@ extern Mtx *D_08AF08F8;
 int ParticlePool_InitList(int a, int n);
 void sceVfpuMemset(void *p, int c, int n);
 
-Mtx *ParticlePool_Init(int a, int n)
+char *ParticlePool_Init(int a, int n)
 {
     int i;
     int size;
@@ -20,6 +20,6 @@ Mtx *ParticlePool_Init(int a, int n)
     sceVfpuMemset(D_08AF08F8, 0, size);
     for (i = 0; i < n; i++)
         Vfpu_Mat4Identity(&D_08AF08F8[i]);
-    return (Mtx *)((char *)D_08AF08F8 + size);
+    return (char *)(Mtx *)((char *)D_08AF08F8 + size);
 }
 }

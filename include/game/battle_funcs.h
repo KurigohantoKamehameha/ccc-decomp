@@ -1,17 +1,20 @@
 #ifndef GAME_BATTLE_FUNCS_H
 #define GAME_BATTLE_FUNCS_H
 
-struct Actor;
-struct Battle;
-struct BattleHud;
-struct BattleParam;
-struct BattleUnit;
-struct BattleView;
-struct Cmds;
-struct Pos3W;
-struct UnitPosition;
+typedef struct Actor Actor;
+typedef struct Battle Battle;
+typedef struct BattleActionInput BattleActionInput;
+typedef struct BattleCmds BattleCmds;
+typedef struct BattleHud BattleHud;
+typedef struct BattleParam BattleParam;
+typedef struct BattleUnit BattleUnit;
+typedef struct BattleView BattleView;
+typedef struct Pos3W Pos3W;
+typedef struct UnitPosition UnitPosition;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Battle_ApplySkillHit(Battle *battle, BattleUnit *battleUnit);
 int Battle_BeginPhase2(Battle *battle, int arg1);
 int Battle_BeginPhase3(Battle *battle);
@@ -19,8 +22,6 @@ int Battle_BeginPhase7(Battle *battle);
 int Battle_BeginVsPhase(Battle *battle);
 void Battle_BindFieldTint(Battle *battle);
 int Battle_CanUnitUseHougu(int index);
-bool Battle_CanUseHougu(int i);
-bool Battle_CheckDown(Battle *battle, bool quick);
 int Battle_CheckUnitDown(Battle *battle, int i, unsigned char quick);
 void Battle_Cleanup(Battle *battle);
 void Battle_CleanupStub(Battle *arg0);
@@ -78,7 +79,6 @@ int Battle_IsAutoBattle(void);
 unsigned char Battle_IsCmdRolling(Battle *battle);
 int Battle_IsEffectLoadDone(void);
 int Battle_IsExtraAttackFor(int who);
-bool Battle_IsFoeFlagged(void);
 int Battle_IsHouguComing(void);
 int Battle_IsHouguFieldOver(Battle *battle);
 int Battle_IsHouguForeseen(void);
@@ -86,7 +86,6 @@ unsigned char Battle_IsKind27LastTurn(Battle *battle);
 int Battle_IsKind2FPair(void);
 int Battle_IsMainPair(Battle *battle);
 int Battle_IsPlayerHouguDone(Battle *battle);
-bool Battle_IsSkillClashFor(int actor, int side);
 int Battle_IsStartVoicePlaying(Battle *battle);
 int Battle_IsThirdInChain(int arg0, int arg1);
 int Battle_IsUnitUp(Battle *battle, int index, int arg2);
@@ -97,10 +96,8 @@ int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out);
 int Battle_Load(BattleView *view);
 void Battle_LoadStub(BattleView *arg0);
 void Battle_LockMemory(void);
-bool Battle_New(BattleParam *battleParam);
 void Battle_NewStub(void);
 int Battle_NextAction(Battle *battle);
-void Battle_OffsetSupportPos(Battle *battle, Pos3W *dir, Pos3W *pos, bool side, int flag);
 void Battle_OnResume(Battle *battle);
 void Battle_OnSuspend(Battle *battle);
 void Battle_OpenEffects(int a);
@@ -126,7 +123,7 @@ void Battle_ResetCmds(Battle *battle);
 void Battle_ResetToStart(Battle *battle);
 void Battle_ResetTurn(BattleView *arg0);
 void Battle_ResolveAction(Battle *battle);
-void Battle_ResolveFoeCmd(Battle *, int *foe, Cmds *cmds, int i);
+void Battle_ResolveFoeCmd(Battle *, int *foe, BattleCmds *cmds, int i);
 void Battle_ResolveRandomCmds(Battle *battle, int idx);
 int Battle_RestoreClip(Battle *battle);
 void Battle_RollExtraSkills(Battle *battle, int threshold);
@@ -141,7 +138,6 @@ void Battle_SetCameraAngles(Battle *battle, float cameraDist, float cameraPitch,
 void Battle_SetCameraPoint(Battle *battle, int cameraUnit, int cameraPoint, float cameraX, float cameraY, float cameraZ);
 void Battle_SetChain(Battle *battle, int chain);
 void Battle_SetCmdRolling(Battle *battle, unsigned char cmdRolling);
-int Battle_SetUnitAction(Battle *battle, int i, int kind, bool effect, bool now, bool mark);
 void Battle_SetupTurn(BattleView *view);
 int Battle_ShowTickResults(Battle *battle);
 void Battle_ShowUnits(Battle *battle, const unsigned char *values);
@@ -163,6 +159,7 @@ void Battle_StartResult(Battle *battle);
 void Battle_StartReturn(Battle *battle);
 void Battle_StartRevive(Battle *battle);
 void Battle_StartSkill(Battle *battle, int index, int id);
+void Battle_StartSupport(Battle *battle, int index, BattleActionInput input);
 void Battle_StartSupportAction(Battle *battle);
 int Battle_StartUnitAction(BattleView *view, int idx, int arg);
 int Battle_StepCmdRollTimer(Battle *battle);
@@ -188,6 +185,15 @@ int Battle_UpdateRevive(Battle *battle);
 int Battle_UpdateSupportAction(Battle *battle);
 void Battle_UpdateTask(Battle *battle);
 int Battle_UpdateUnitActions(Battle *battle);
+#ifdef __cplusplus
+bool Battle_CanUseHougu(int i);
+bool Battle_CheckDown(Battle *battle, bool quick);
+bool Battle_IsFoeFlagged(void);
+bool Battle_IsSkillClashFor(int actor, int side);
+bool Battle_New(BattleParam *battleParam);
+void Battle_OffsetSupportPos(Battle *battle, Pos3W *dir, Pos3W *pos, bool side, int flag);
+int Battle_SetUnitAction(Battle *battle, int i, int kind, bool effect, bool now, bool mark);
 }
+#endif
 
 #endif

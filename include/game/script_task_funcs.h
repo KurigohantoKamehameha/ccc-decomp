@@ -1,9 +1,11 @@
 #ifndef GAME_SCRIPT_TASK_FUNCS_H
 #define GAME_SCRIPT_TASK_FUNCS_H
 
-struct ScriptTask;
+typedef struct ScriptTask ScriptTask;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 ScriptTask *ScriptTask_Ctor(ScriptTask *scriptTask, int count, int nscr, int ntask);
 void ScriptTask_Dtor(int param_1, unsigned int param_2);
 void *ScriptTask_FindById(int arg0);
@@ -15,6 +17,8 @@ int ScriptTask_NewId(void);
 int ScriptTask_Release(ScriptTask *scriptTask);
 void ScriptTask_RunAt(void *arg0);
 void ScriptTask_Update(void *p0);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

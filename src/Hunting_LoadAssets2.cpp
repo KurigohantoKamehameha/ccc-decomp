@@ -5,7 +5,7 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-struct O {
+struct HuntingGet {
     char p[0x48];
     struct Mob *mob;
     unsigned int flags;
@@ -15,7 +15,7 @@ struct O {
 extern char D_089BC088[1], D_089BC0AC[1], D_089BC0D4[1], D_089BC0F8[1], D_089BC11C[1], D_089BC144[1], D_089BC168[1],
     D_089BC178[1], D_089BC188[1];
 
-void Hunting_LoadAssets2(O *huntingGet)
+void Hunting_LoadAssets2(HuntingGet *huntingGet)
 {
     float v[4];
     int k;

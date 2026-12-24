@@ -116,6 +116,8 @@ def fix(text, log):
             c += len(re.match(r'\s*(?:=(?!=)\s*)?', line[c:]).group(0))
             end = arg_end(line, c)
             want = re.sub(r' C$', '', m.group(1))
+            if line[c:].startswith('(%s)' % want):
+                continue
             if want in ('void',) or '(*)' in want and not re.fullmatch(r'&?\w+', line[c:end].strip()):
                 continue
             lines[i] = line[:c] + cast(line[c:end], want) + line[end:]

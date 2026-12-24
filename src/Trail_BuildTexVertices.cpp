@@ -11,7 +11,7 @@ struct ArrItem {
     char pad[3];
 };
 
-struct Vtx {
+struct TrailView {
     float p[3];
     float u;
     float v;
@@ -19,7 +19,7 @@ struct Vtx {
     char pad[3];
 };
 
-int Trail_BuildTexVertices(Trail *s, Vtx *out, Rgba *col)
+int Trail_BuildTexVertices(Trail *s, TrailView *out, Rgba *col, int arg3)
 {
     float inv8 = 1.0f / s->length;
     float inv18 = 0.0f;

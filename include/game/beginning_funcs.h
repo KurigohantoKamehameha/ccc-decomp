@@ -1,9 +1,11 @@
 #ifndef GAME_BEGINNING_FUNCS_H
 #define GAME_BEGINNING_FUNCS_H
 
-struct Beginning;
+typedef struct Beginning Beginning;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void *Beginning_Ctor(void *arg0);
 void Beginning_Draw(Beginning *s);
 void Beginning_Dtor(Beginning *t, int f);
@@ -15,6 +17,8 @@ void Beginning_Open(void);
 int Beginning_ReleasePack(Beginning *p0);
 void Beginning_RequestPack(Beginning *s);
 void Beginning_Update(Beginning *a0);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -1,13 +1,12 @@
 #ifndef GAME_BATTLE_EFFECT_FUNCS_H
 #define GAME_BATTLE_EFFECT_FUNCS_H
 
-struct BattleEffects;
-struct Config;
-struct Owner;
+typedef struct BattleEffects BattleEffects;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void BattleEffect_Close(void);
-Owner *BattleEffect_Ctor(Owner *owner, Config *config);
 void BattleEffect_Dtor(BattleEffects *effects, int flags);
 int BattleEffect_GetBaseFieldSlot(void);
 int BattleEffect_GetField(int p0);
@@ -17,7 +16,6 @@ int BattleEffect_IsCommonLoaded(void);
 int BattleEffect_IsUnitPacksLoaded(void);
 int BattleEffect_IsVsLoaded(void);
 void BattleEffect_LoadHouguFields(void);
-bool BattleEffect_Open(int config);
 void BattleEffect_ReleaseField(void);
 void BattleEffect_ReleaseHouguFields(void);
 void BattleEffect_ReleaseVs(void);
@@ -35,6 +33,9 @@ void BattleEffect_Trap(void);
 void BattleEffect_UpdateCurrentLoad(void);
 void BattleEffect_UpdateLoad(void *p0Arg);
 void BattleEffect_UpdateUnitPacks(void);
+#ifdef __cplusplus
+bool BattleEffect_Open(int config);
 }
+#endif
 
 #endif

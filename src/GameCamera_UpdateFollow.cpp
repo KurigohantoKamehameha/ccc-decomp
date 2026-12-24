@@ -13,7 +13,7 @@
 #include "game/segment_funcs.h"
 #include "game/collision_group_funcs.h"
 
-struct Cam {
+struct GameCamera {
     char p00[0x48];
     int flags;
     char p4C[0x24];
@@ -156,7 +156,7 @@ inline unsigned char Off(int v)
     return r;
 }
 
-extern "C" void GameCamera_UpdateFollow(Cam *cam)
+extern "C" void GameCamera_UpdateFollow(GameCamera *cam)
 {
     float k = cam->followRate;
     Actor *a = Actor_FindByKind(cam->actorKind);

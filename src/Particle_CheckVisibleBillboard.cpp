@@ -8,7 +8,7 @@
 #include "game/effect_context_funcs.h"
 
 extern "C" {
-struct Mtx4 {
+struct ParticleMtx4 {
     float m[3][4];
     float t[4];
 } __attribute__((aligned(16)));
@@ -22,11 +22,11 @@ struct Ctx {
 
 void Emitter_ApplyDepthFade(struct Emitter *, unsigned char *, float);
 
-int Particle_CheckVisibleBillboard(Particle *a0, Emitter *a1, Mtx4 *a2, float *a3)
+int Particle_CheckVisibleBillboard(Particle *a0, Emitter *a1, ParticleMtx4 *a2, float *a3)
 {
     struct Ctx *ctx = (Ctx *)ParticlePool_GetMatrix(a0->node);
-    struct Mtx4 tmp;
-    struct Mtx4 m;
+    struct ParticleMtx4 tmp;
+    struct ParticleMtx4 m;
 
     struct Vec3 p;
     {

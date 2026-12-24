@@ -1,7 +1,9 @@
 #ifndef GAME_AREA_FUNCS_H
 #define GAME_AREA_FUNCS_H
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int Area_AllowsAiRules(void);
 int Area_GetBattleArea(int p0);
 int Area_GetChapter(int id);
@@ -17,6 +19,8 @@ void Area_SpawnEffect(int a);
 int Area_UsesDungeonPaks(int a);
 int Area_UsesMotionPak4(void);
 int Area_UsesSecondAnkle(int a);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -3,10 +3,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Entry {
+typedef struct FieldView {
     int id;
     int data[30];
-} Entry;
+} FieldView;
 
 typedef struct Table {
     int count;
@@ -15,11 +15,11 @@ typedef struct Table {
 
 extern Table *g_FieldParamTable;
 
-int Field_FindParam(int id, Entry *out)
+int Field_FindParam(int id, FieldView *out)
 {
     Table *d020;
     int y40;
-    Entry *e;
+    FieldView *e;
     if (!g_FieldParamTable) {
         return 0;
     }
@@ -27,10 +27,10 @@ int Field_FindParam(int id, Entry *out)
     d020 = g_FieldParamTable;
     r = 0;
     n = g_FieldParamTable->count;
-    e = (Entry *)(1 + d020);
+    e = (FieldView *)(1 + d020);
     for (i = 0; i < n; i++, e++) {
         if (e->id == id) {
-            *out = *e;
+            *((FieldView *)out) = *e;
             y40 = 1;
             r = y40;
             break;

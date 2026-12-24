@@ -1,10 +1,14 @@
 #ifndef GAME_HUD_FUNCS_H
 #define GAME_HUD_FUNCS_H
 
-struct Beginning;
+typedef struct Beginning Beginning;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Hud_SetRemainingDigits(Beginning *beginning, int n);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

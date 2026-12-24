@@ -6,17 +6,16 @@ struct E8 {
     char p[3];
 };
 
-struct O {
+struct Task {
     char pad[0x20];
     E8 e[2];
 };
 
-unsigned char Task_IsEnabled(void *oArg)
+unsigned char Task_IsEnabled(Task *task)
 {
-    O *o = (O *)oArg;
     unsigned char r = 0;
     int i;
     for (i = 0; i < 2; i++)
-        r = r || o->e[i].b;
+        r = r || task->e[i].b;
     return r;
 }

@@ -72,7 +72,7 @@ struct Chunk {
     char p[0x14];
 };
 
-struct S {
+struct EquipMenuView {
     char p[0x50];
     Layout l50;
     Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2];
@@ -159,7 +159,7 @@ inline Pos2 Size9()
     return r;
 }
 
-extern "C" void EquipMenu_Draw(S *menu)
+extern "C" void EquipMenu_Draw(EquipMenuView *menu)
 {
     if (EquipMenu_IsState(&menu->t, EquipMenu_UpdateMain_method)) {
         EquipEntry *cur = 0;

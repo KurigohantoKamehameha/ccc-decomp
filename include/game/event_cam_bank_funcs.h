@@ -1,10 +1,14 @@
 #ifndef GAME_EVENT_CAM_BANK_FUNCS_H
 #define GAME_EVENT_CAM_BANK_FUNCS_H
 
-struct EventHandle;
+typedef struct EventHandle EventHandle;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 EventHandle *EventCamBank_Ctor(EventHandle *eventHandle);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

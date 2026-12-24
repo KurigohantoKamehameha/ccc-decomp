@@ -1,12 +1,14 @@
 #ifndef GAME_GAUGE_FUNCS_H
 #define GAME_GAUGE_FUNCS_H
 
-struct Gauge;
-struct Pos2W;
-struct Vec2A;
-struct Vec2W;
+typedef struct Gauge Gauge;
+typedef struct Pos2W Pos2W;
+typedef struct Vec2A Vec2A;
+typedef struct Vec2W Vec2W;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 Gauge *Gauge_Ctor(Gauge *gauge);
 void Gauge_Draw(Gauge *gauge);
 void Gauge_Dtor(int p0, int p1);
@@ -16,6 +18,8 @@ void Gauge_SetImage(Gauge *gauge, int image);
 void Gauge_SetPos(Gauge *gauge, const Pos2W *pos2W);
 void Gauge_SetRate(Gauge *gauge, float v);
 void Gauge_Setup(Gauge *gauge, const Vec2W *v, Vec2A *src, int a, int layer, int priority, float f);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

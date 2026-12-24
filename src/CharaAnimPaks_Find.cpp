@@ -5,6 +5,7 @@
 #include "game/chara_anim_paks_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/str_funcs.h"
+struct MaterialAnim;
 
 struct Row {
     int a, b, c;
@@ -47,7 +48,7 @@ inline Entry::~Entry()
     AnimArcEntry_Dtor(this, 2);
 }
 
-extern "C" Row *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
+extern "C" MaterialAnim *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
 {
     if (!(*(int *)&paks->file))
         return 0;
@@ -63,7 +64,7 @@ extern "C" Row *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
         if (AnimArc_GetEntry((void *)(*(int *)&paks->file), &e, i)) {
             char *p = Str_FindLastChar(e.name, '/');
             if (p && !strncmp(name, p + 1, 4))
-                return &((Row *)paks->anims)[i];
+                return (MaterialAnim *)(&((Row *)paks->anims)[i]);
         }
     }
     return 0;

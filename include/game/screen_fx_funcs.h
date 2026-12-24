@@ -1,10 +1,12 @@
 #ifndef GAME_SCREEN_FX_FUNCS_H
 #define GAME_SCREEN_FX_FUNCS_H
 
-struct Rect;
-struct ScreenBuffers;
+typedef struct Rect Rect;
+typedef struct ScreenBuffers ScreenBuffers;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void ScreenFx_Begin(ScreenBuffers *screenBuffers);
 void ScreenFx_BlurInto(void *dst, int stride, int src, int sw, int ox, int oy);
 ScreenBuffers *ScreenFx_Ctor(ScreenBuffers *screenBuffers);
@@ -27,6 +29,8 @@ void ScreenFx_Smooth(int addr, int size, int count);
 int ScreenFx_StartFade(int a, int b, int c, int d);
 int ScreenFx_StartFieldFade(int a, int b, int c);
 void ScreenFx_Stop(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

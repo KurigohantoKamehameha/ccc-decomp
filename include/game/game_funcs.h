@@ -1,7 +1,9 @@
 #ifndef GAME_GAME_FUNCS_H
 #define GAME_GAME_FUNCS_H
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int Game_Exit(void);
 void Game_FrameStub(void);
 void Game_InitSystem(void);
@@ -14,6 +16,8 @@ void Game_ReleaseAll(void);
 void Game_ReleaseAllStub(void);
 void Game_SetCatchUpStep(int v);
 void Game_SetSuspended(unsigned char x);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

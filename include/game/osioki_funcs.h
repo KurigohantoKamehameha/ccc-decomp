@@ -1,17 +1,19 @@
 #ifndef GAME_OSIOKI_FUNCS_H
 #define GAME_OSIOKI_FUNCS_H
 
-struct MethodPtr;
-struct Osioki;
-struct OsiokiProperty;
-struct OsiokiScreen;
-struct OsiokiValue;
-struct Screen;
-struct ScreenState;
-struct ScreenStateRef;
-struct SelectionScreen;
+typedef struct MethodPtr MethodPtr;
+typedef struct Osioki Osioki;
+typedef struct OsiokiProperty OsiokiProperty;
+typedef struct OsiokiScreen OsiokiScreen;
+typedef struct OsiokiValue OsiokiValue;
+typedef struct Screen Screen;
+typedef struct ScreenState ScreenState;
+typedef struct ScreenStateRef ScreenStateRef;
+typedef struct SelectionScreen SelectionScreen;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Osioki_ApplyDamage(Osioki *osioki, int n, int arg2);
 void Osioki_CallState(const void *f, void *o);
 void Osioki_Close(int arg0, int arg1, int arg2, int arg3);
@@ -41,14 +43,12 @@ void Osioki_LoadPack(Osioki *osioki);
 void *Osioki_MakeDatPath(Osioki *osioki, int arg1);
 char *Osioki_MakePakPath(Osioki *osioki, int unused, unsigned char alternate);
 void *Osioki_MakeTxbPath(Osioki *osioki, int arg1);
-bool Osioki_Open(int a);
 void Osioki_PlayEffect(int kind);
 void Osioki_PlayMotion12(Osioki *osioki);
 void Osioki_PlayMotion14(Osioki *osioki);
 void Osioki_SetMode(int kind, int p1, int p2, int p3);
 void Osioki_SetParam(OsiokiProperty *osiokiProperty, const OsiokiValue *osiokiValue);
 void Osioki_SetPhase(ScreenState *screenState, int x);
-void Osioki_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
 void Osioki_ShowLayouts(unsigned char a);
 void Osioki_ShowOneChoice(Osioki *osioki);
 void Osioki_ShowTwoChoices(Osioki *osioki);
@@ -60,6 +60,7 @@ void Osioki_StartMotion14(void);
 int Osioki_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
 void Osioki_StaticInit(void);
 int Osioki_ToggleLayoutFlags(Osioki *osioki, int p1);
+void Osioki_Update(Osioki *osioki);
 int Osioki_UpdateChoice(Osioki *osioki);
 void Osioki_UpdateClose(Osioki *osioki);
 void Osioki_UpdateMain(Osioki *menu);
@@ -75,6 +76,12 @@ void Osioki_UpdateMode9(OsiokiScreen *screen);
 void Osioki_UpdateOneChoice(Screen *screen);
 void Osioki_UpdateOpen(Osioki *osioki);
 void Osioki_UpdateTwoChoices(SelectionScreen *screen);
+#ifdef __cplusplus
+bool Osioki_IsState(void *s, MethodPtr v);
+bool Osioki_Open(int a);
+void Osioki_SetState(void *s, MethodPtr v, bool b);
+void Osioki_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
 }
+#endif
 
 #endif

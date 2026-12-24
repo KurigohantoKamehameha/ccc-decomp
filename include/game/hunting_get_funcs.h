@@ -1,9 +1,11 @@
 #ifndef GAME_HUNTING_GET_FUNCS_H
 #define GAME_HUNTING_GET_FUNCS_H
 
-struct HuntingGet;
+typedef struct HuntingGet HuntingGet;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void *HuntingGet_Ctor(void *arg0, int arg1);
 void HuntingGet_Draw(HuntingGet *huntingGet);
 void HuntingGet_Dtor(HuntingGet *huntingGet, int f);
@@ -16,6 +18,8 @@ void HuntingGet_RequestPack(HuntingGet *huntingGet);
 void HuntingGet_SetFlag2(void);
 void HuntingGet_Unload(HuntingGet *huntingGet);
 void HuntingGet_Update(HuntingGet *huntingGet);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

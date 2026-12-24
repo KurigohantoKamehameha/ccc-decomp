@@ -1,10 +1,11 @@
 #ifndef GAME_SG_PACK_FUNCS_H
 #define GAME_SG_PACK_FUNCS_H
 
-struct SgPack;
+typedef struct SgPack SgPack;
 
+#ifdef __cplusplus
 extern "C" {
-bool SgPack_Create(void);
+#endif
 void *SgPack_Ctor(SgPack *pack);
 void SgPack_Delete(void);
 void SgPack_Dtor(void *p, int flag);
@@ -18,6 +19,9 @@ int SgPack_Request(void);
 int SgPack_StartLoad(SgPack *paths);
 void SgPack_Update(void);
 void SgPack_UpdateLoad(SgPack *pack);
+#ifdef __cplusplus
+bool SgPack_Create(void);
 }
+#endif
 
 #endif

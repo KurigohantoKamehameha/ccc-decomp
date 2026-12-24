@@ -8,20 +8,20 @@ typedef struct O {
     void *owner;
 } O;
 
-typedef struct X {
+typedef struct Actor {
     char p[0x14];
     int chara;
     char p18[0x3C - 0x18];
     unsigned int flags;
     char q[0xA20 - 0x40];
     Vec3W pos;
-} X;
+} Actor;
 
 extern char *g_FieldObjLists[4];
 extern char D_08A211A4[];
 extern char D_08A211AC[];
 
-void FieldTrap_SpawnStan(X *actor)
+void FieldTrap_SpawnStan(Actor *actor)
 {
     O *o;
     o = 0;

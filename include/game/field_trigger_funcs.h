@@ -1,9 +1,11 @@
 #ifndef GAME_FIELD_TRIGGER_FUNCS_H
 #define GAME_FIELD_TRIGGER_FUNCS_H
 
-struct Vec3WA;
+typedef struct Vec3WA Vec3WA;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void FieldTrigger_ClearCurrent(void);
 int FieldTrigger_GetCurrent(void);
 int FieldTrigger_GetCurrentActor(void);
@@ -23,6 +25,8 @@ void FieldTrigger_SetLeaveScript(int x);
 void FieldTrigger_SetScriptValue(int x);
 void FieldTrigger_SetZone(int a);
 void FieldTrigger_SetZoneLeaveScript(int x);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

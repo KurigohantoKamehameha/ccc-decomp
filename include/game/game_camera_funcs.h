@@ -1,16 +1,18 @@
 #ifndef GAME_GAME_CAMERA_FUNCS_H
 #define GAME_GAME_CAMERA_FUNCS_H
 
-struct CamN;
-struct Camera;
-struct GameCamera;
-struct GameCameraView;
-struct Pos3W;
-struct Vec3A;
-struct Vec3W;
-struct Vec3WA;
+typedef struct CamN CamN;
+typedef struct Camera Camera;
+typedef struct GameCamera GameCamera;
+typedef struct GameCameraView GameCameraView;
+typedef struct Pos3W Pos3W;
+typedef struct Vec3A Vec3A;
+typedef struct Vec3W Vec3W;
+typedef struct Vec3WA Vec3WA;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void GameCamera_AddShotOffset(GameCamera *context, int target, Vec3W *mode, float x, float y, float z);
 void GameCamera_ApplyProjection(GameCamera *camera);
 void GameCamera_ApplyToCamera(GameCamera *camera);
@@ -50,7 +52,6 @@ void GameCamera_SetBattleMode(GameCamera *camera, int mode);
 void GameCamera_SetFar(GameCamera *camera, float arg1);
 int GameCamera_SetFov(GameCamera *camera, float fov);
 void GameCamera_SetFovNow(int p0, float arg1);
-void GameCamera_SetMode(GameCamera *camera, int mode, bool force);
 void GameCamera_SetNear(GameCamera *camera, float arg1);
 void GameCamera_SetRoll(GameCamera *camera, float roll);
 void GameCamera_SetRollNow(int camera, float arg1);
@@ -65,19 +66,26 @@ void GameCamera_StartKeyMove1(int p0, int arg1);
 void GameCamera_StartKeyShot(GameCameraView *view, int kind);
 void GameCamera_StartOrbit(GameCamera *camera, int orbitXFrames, int orbitYFrames, float orbitXStep, float orbitYStep, int dollyFrames, float dollyStep);
 void GameCamera_StartRollStep(GameCamera *camera, int rollFrames, float rollStep);
+void GameCamera_StartShake(GameCamera *state, int mode, int duration, float first, float second);
 void GameCamera_StartShakeEx(GameCamera *camera, float a, float b, float c, float d, float e, float f, float arg7, float arg8);
 void GameCamera_StartShot(GameCamera *camera, int id);
 void GameCamera_StepFov(GameCamera *camera);
 void GameCamera_StepRoll(GameCamera *camera);
 void GameCamera_TestModel(char *s, void *actor);
+void GameCamera_UpdateBattle(GameCameraView *cam);
 void GameCamera_UpdateBattleKey(GameCameraView *view);
 void GameCamera_UpdateFixed(GameCamera *camera);
+void GameCamera_UpdateFollow(GameCamera *cam);
 int GameCamera_UpdateIfDirty(void *c);
 void GameCamera_UpdateKeyMove(CamN *cam);
 void GameCamera_UpdateMove(GameCamera *view);
 void GameCamera_UpdateOnPath(GameCamera *camera);
 void GameCamera_UpdateOrbit(GameCamera *camera);
 void GameCamera_UpdateShake(GameCamera *camera);
+void GameCamera_UpdateShot(GameCamera *cam);
+#ifdef __cplusplus
+void GameCamera_SetMode(GameCamera *camera, int mode, bool force);
 }
+#endif
 
 #endif

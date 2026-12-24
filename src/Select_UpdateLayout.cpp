@@ -13,7 +13,7 @@ typedef struct Color
     int rgba;
 } Color;
 
-typedef struct Obj
+typedef struct Select
 {
     char pad00[0x4C];
     Mob *mob;
@@ -24,7 +24,7 @@ typedef struct Obj
     char padA0[0x14];
     int row;
     int previousRow;
-} Obj;
+} Select;
 
 extern char D_089BCB6C[1];
 extern char D_089BCAE0[1];
@@ -33,7 +33,7 @@ extern char D_089BCB64[1];
 extern Color Mob_GetPartColor(void *, int);
 extern void Layout_SetPartAlpha(void *, int, Color);
 
-void Select_UpdateLayout(Obj *select)
+void Select_UpdateLayout(Select *select)
 {
     int p0 = Mob_FindPart(select->mob->layout, D_089BCB6C);
     int p1 = Mob_FindPart(select->mob->layout, D_089BCAE0);

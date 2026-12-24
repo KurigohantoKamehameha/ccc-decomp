@@ -6,15 +6,14 @@ struct E8 {
     char p[3];
 };
 
-struct O {
+struct Task {
     char pad[0x20];
     E8 e[2];
 };
 
-void Task_SetEnabled(Bpt *bpt, unsigned char v)
+void Task_SetEnabled(Task *task, unsigned char v)
 {
-    O *o = (O *)bpt;
     int i;
     for (i = 0; i < 2; i++)
-        o->e[i].b = v;
+        task->e[i].b = v;
 }

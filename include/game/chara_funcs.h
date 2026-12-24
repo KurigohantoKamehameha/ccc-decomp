@@ -1,17 +1,19 @@
 #ifndef GAME_CHARA_FUNCS_H
 #define GAME_CHARA_FUNCS_H
 
-struct Actor;
-struct AttackOwner;
-struct BattleUnit;
-struct CharaTextures;
-struct CharacterData;
-struct Model;
+typedef struct Actor Actor;
+typedef struct AttackOwner AttackOwner;
+typedef struct BattleUnit BattleUnit;
+typedef struct CharaTextures CharaTextures;
+typedef struct CharacterData CharacterData;
+typedef struct Model Model;
 
+#ifdef __cplusplus
 extern "C" {
-void Chara_AddHp(Actor *, int);
+#endif
+void Chara_AddHp(Actor *actor, int change);
 void Chara_AddHpRatio(Actor *actor, float ratio);
-void Chara_AddMp(Actor *, int);
+void Chara_AddMp(Actor *actor, int change);
 void Chara_AddMpRatio(Actor *actor, float ratio);
 int Chara_CountSkills(int actor);
 void Chara_FillHp(Actor *actor, unsigned char f, int arg2);
@@ -36,7 +38,7 @@ int Chara_GetGalleryRank(int kind);
 int Chara_GetHp(Actor *actor);
 float Chara_GetHpPercent(Actor *actor);
 int Chara_GetInfoRank(int source, int kind, int alternate, int maximum, int skipBonus);
-int Chara_GetKind(Actor *);
+int Chara_GetKind(Actor *actor);
 int Chara_GetLevel(Actor *actor);
 int Chara_GetLuck(Actor *actor);
 int Chara_GetMagic(Actor *actor);
@@ -50,17 +52,16 @@ int Chara_GetParamId(Actor *actor);
 short Chara_GetRareDropRate(Actor *actor);
 int Chara_GetScaledMaxHp(Actor *actor, int arg1);
 void Chara_GetSkill(int actor, int index, int arg2, int arg3);
+const Actor *Chara_GetSlot(int i);
 int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char variant, int arg3);
 int Chara_GetStrength(Actor *actor);
 void Chara_InitCommon(void);
 void Chara_InitDataList(void);
 void Chara_InitMp(Actor *actor);
-void Chara_InitParams(Actor *actor, int id, void *data, bool own);
 void Chara_LoadAtk(AttackOwner *actor);
 void Chara_LoadCamBank(BattleUnit *unit);
 CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, unsigned char mode);
 void Chara_LoadDungeonIcon(int key, int alt, unsigned char c, unsigned char d);
-Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int arg8, int num, int variant, bool quiet, bool force, bool alt, bool async);
 void Chara_LoadModelFiles(Model *model, int flags, int unused, int motion, unsigned char async);
 void Chara_LoadMotion(Actor *actor);
 void *Chara_LoadTextures(int character, int variant, int kind, Model *slot, unsigned char mode);
@@ -77,6 +78,10 @@ void Chara_SetMaxHp(Actor *actor, int maximum);
 void Chara_SetMp(Actor *actor, int value);
 void Chara_SetParamLevel(Actor *actor, int charaId);
 void Chara_SetTaskEnabled(unsigned char a);
+#ifdef __cplusplus
+void Chara_InitParams(Actor *actor, int id, void *data, bool own);
+Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int arg8, int num, int variant, bool quiet, bool force, bool alt, bool async);
 }
+#endif
 
 #endif

@@ -10,11 +10,11 @@
 struct Group {
     unsigned int flags[3];
 };
-struct Unit;
+struct BattleUnit;
 
 struct Res {
     int dmg, action;
-    Unit *src;
+    BattleUnit *src;
     unsigned sound;
     int bone, effect, slot, extra;
 };
@@ -132,7 +132,7 @@ struct Contrib {
 };
 
 struct Args {
-    Unit *src, *dst;
+    BattleUnit *src, *dst;
     int slot;
     Contrib c0, c1, c2, c3, c4, c5, c6;
 };
@@ -142,9 +142,9 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-struct Unit {
+struct BattleUnit {
     void *actor;
-    Unit *foe;
+    BattleUnit *foe;
     char p8[0xC];
     int side, kind;
     char q[0x120];
@@ -271,7 +271,7 @@ struct Cmds {
 
 struct Battle {
     char p[0xF4];
-    Unit *u[4];
+    BattleUnit *u[4];
     Cmds cmds;
     char q[8];
     int actionIdx;
@@ -280,10 +280,10 @@ struct Battle {
 };
 
 extern "C" {
-int BattleUnit_TryAddEffect(Unit *, int, int, int, int, int, int, int, bool);
-void BattleUnit_ApplyHpMpLoss(Unit *, int, int);
-void BattleUnit_PlayHitEffect(Unit *);
-void BattleUnit_StartHitEffect(Unit *, A);
+int BattleUnit_TryAddEffect(BattleUnit *, int, int, int, int, int, int, int, bool);
+void BattleUnit_ApplyHpMpLoss(BattleUnit *, int, int);
+void BattleUnit_PlayHitEffect(BattleUnit *);
+void BattleUnit_StartHitEffect(BattleUnit *, A);
 }
 
 inline bool HasAt(Group *g, int i, int j)
@@ -302,7 +302,7 @@ inline bool AnyAt(Group *g, int j)
     return n > 0;
 }
 
-extern "C" int BattleUnit_ApplyHit(Unit *unit, Res src, bool cmp)
+extern "C" int BattleUnit_ApplyHit(BattleUnit *unit, Res src, bool cmp)
 {
     int res = src.action;
     if (cmp) {

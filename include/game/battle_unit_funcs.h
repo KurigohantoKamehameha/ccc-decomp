@@ -1,34 +1,33 @@
 #ifndef GAME_BATTLE_UNIT_FUNCS_H
 #define GAME_BATTLE_UNIT_FUNCS_H
 
-struct Actor;
-struct BattleObject;
-struct BattleUnit;
-struct BattleUnitView;
-struct EventState;
-struct PendingEntry;
-struct Unit;
-struct UnitPattern;
-struct Vec3;
+typedef struct Action Action;
+typedef struct Actor Actor;
+typedef struct BattleObject BattleObject;
+typedef struct BattleUnit BattleUnit;
+typedef struct BattleUnitView BattleUnitView;
+typedef struct EventState EventState;
+typedef struct PendingEntry PendingEntry;
+typedef struct SkillParams SkillParams;
+typedef struct UnitPattern UnitPattern;
+typedef struct Vec3 Vec3;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int BattleUnit_ActionVoiceIf(BattleUnit *unit, int mode, int p2);
-bool BattleUnit_AddEffect(BattleUnit *unit, int op, int a, int slot, int b, int c, int threshold, int e);
 unsigned int BattleUnit_ApplyCure(BattleUnit *unit, unsigned int param_2, unsigned int mode);
 void BattleUnit_ApplyFieldTint(BattleUnit *unit);
 void BattleUnit_ApplyHpMpLoss(BattleUnit *unit, int hp, int mp);
 int BattleUnit_CanUseSkill(BattleUnit *state, int skill, int slot);
 int BattleUnit_ChangeField(BattleUnit *unit, int a, int b);
 int BattleUnit_CheckCond(BattleUnit *battleUnit, int k);
-bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int kind);
 void BattleUnit_ClearAilment(BattleUnit *unit);
 void BattleUnit_ClearEvents(BattleUnit *action, int arg1);
 void BattleUnit_ClearHits(BattleUnit *unit);
-void BattleUnit_ClearTurnEffects(Unit *unit, int arg1, int arg2, int arg3);
 void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, int mode, int flags);
 void BattleUnit_CreateEffectAt(EventState *state, int id, int, int flags, float x, float y, float z);
 BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg);
-bool BattleUnit_CureAilments(BattleUnitView *unit, int kind);
 void BattleUnit_DeleteAllEffects(BattleUnit *unit);
 void BattleUnit_DeleteEffectById(BattleUnit *unit, int k);
 int BattleUnit_DeleteEffectIf(BattleUnit *unit, int p1, int p2);
@@ -51,16 +50,14 @@ int BattleUnit_GetCharaKind(BattleUnit *unit);
 float BattleUnit_GetCritMod(Actor *actor);
 int BattleUnit_GetDamageCut(Actor *actor);
 float BattleUnit_GetDefenseMod(BattleUnit *actor);
-int BattleUnit_GetEffects(BattleUnit *, int *, int *, int, int);
+int BattleUnit_GetEffects(BattleUnit *unit, int *turns, int *vals, int mode, int id);
 void BattleUnit_GetForward(BattleUnit *battleUnit, Vec3 *out);
-float BattleUnit_GetHpPercent(const float &hp, const float &maxHp);
 float BattleUnit_GetMagicAttackMod(BattleUnit *actor);
 float BattleUnit_GetMagicDefenseMod(BattleUnit *actor);
 void *BattleUnit_GetMasterOrServant(BattleUnit *unit, int i);
 void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out);
 int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, void *o);
 int BattleUnit_HasAtk(BattleUnit *battleUnit, int arg1);
-bool BattleUnit_HasEffectOp(BattleUnitView *unit, int kind);
 int BattleUnit_HasShadow(int arg0, int arg1);
 int BattleUnit_Hold(BattleUnit *state, int value, int group, int kind);
 void BattleUnit_InitHp(BattleUnit *unit);
@@ -70,7 +67,6 @@ int BattleUnit_IsAlive(BattleUnit *unit);
 unsigned int BattleUnit_IsAtNextCmdFrame(BattleUnit *unit);
 int BattleUnit_IsDead(BattleUnit *unit);
 int BattleUnit_IsGroup65Or74Or7E(BattleUnit *battleUnit);
-bool BattleUnit_IsHealthy(BattleUnit *unit);
 int BattleUnit_IsMotionDone(BattleUnit *unit);
 int BattleUnit_IsMoveDone(BattleUnit *unit);
 int BattleUnit_IsServant(BattleUnit *unit);
@@ -79,7 +75,6 @@ int BattleUnit_IsTurning(BattleUnit *unit);
 void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, int a6);
 int BattleUnit_LoadProp(BattleUnit *state, int first, int second, float speed);
 int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile);
-int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x, float y, float z);
 int BattleUnit_Mp(int index);
 float BattleUnit_MpPercent(int index);
 void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *unit, int *out, int *o1, int *o2, int *o3, int *o4);
@@ -127,7 +122,6 @@ void BattleUnit_RefreshIdle(BattleUnit *unit);
 void BattleUnit_Release(BattleUnit *unit);
 void BattleUnit_ReleaseHougu(BattleUnit *unit);
 void BattleUnit_RelocateModels(BattleUnit *unit);
-bool BattleUnit_RemoveBuffs(BattleUnitView *unit, int mode);
 void BattleUnit_RequestHougu(BattleUnit *unit);
 void BattleUnit_Reset(BattleUnit *unit, int side);
 void BattleUnit_ResetWeapons(BattleUnit *unit, int arg1);
@@ -154,7 +148,7 @@ int BattleUnit_RunShakeEvents(BattleUnit *unit);
 int BattleUnit_RunShiftEvents(BattleUnit *unit);
 int BattleUnit_RunShotEvents(BattleUnit *unit);
 int BattleUnit_RunShowEvents(BattleUnit *unit);
-int BattleUnit_RunSkillScript(BattleUnit *, int);
+int BattleUnit_RunSkillScript(BattleUnit *unit, int skill);
 int BattleUnit_RunSlowEvents(BattleUnit *unit);
 int BattleUnit_RunTextEvents(BattleUnit *owner);
 int BattleUnit_RunWeaponEvents(BattleUnit *unit);
@@ -172,7 +166,7 @@ int BattleUnit_SetShift(BattleUnit *unit, int ev, int p2, int p3, int p4);
 void BattleUnit_SetState(BattleUnitView *unit, int st, int arg);
 void BattleUnit_SetTurnTarget(BattleUnit *unit, int turnTarget, int arg2);
 void BattleUnit_SetZoom(BattleUnit *arg_pad, int ev, int arg2, int arg3, float arg0);
-int BattleUnit_Show(BattleUnit *, unsigned char, int, int);
+int BattleUnit_Show(BattleUnit *state, unsigned char value, int group, int kind);
 int BattleUnit_ShowDamageNumber(BattleUnit *unit, int a, int b, int c, int d);
 void BattleUnit_ShowEffects(EventState *state, int mask, int on);
 int BattleUnit_ShowProp(BattleUnit *state, unsigned char value, int group, int kind);
@@ -193,19 +187,17 @@ int BattleUnit_StartRoll(float roll, BattleUnit *unit, int rollFrames, int param
 int BattleUnit_StartScreenFade(BattleUnit *unit, int a, int b, int c, int mode, int k);
 int BattleUnit_StartShake(BattleUnit *unit, int mode, int duration, int cond, float c, float d);
 int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d);
+void BattleUnit_StartSkill(BattleUnit *unit, int id, SkillParams params);
 int BattleUnit_StartSlow(BattleUnit *unit, int slowFrames, int slowRate, int p3);
+void BattleUnit_StartSupport(BattleUnit *unit, Action action);
 void BattleUnit_StartTurn(BattleUnit *unit, int target, unsigned char track, int frames);
-bool BattleUnit_StealBuffs(BattleUnitView *unit, Unit *arg);
 int BattleUnit_StepMove(BattleUnit *unit, int mode, int n);
 void BattleUnit_SuspendStub(BattleUnit *battleUnit);
 int BattleUnit_TakeHit(BattleUnit *owner);
 int BattleUnit_TakeSkillHit(BattleUnit *unit);
-void BattleUnit_TickAilment(BattleUnitView *unit, bool side);
-void BattleUnit_TickBuffs(BattleUnitView *unit, bool side);
 void BattleUnit_TickEffects(BattleUnit *unit, int p1);
 void BattleUnit_TickSeals(BattleUnitView *unit, unsigned char phase);
 void BattleUnit_TickStun(void *unit, unsigned char all);
-int BattleUnit_TryAddEffect(BattleUnit *unit, int kind, int power, int cmd, int a4, int turns, int a6, int side, bool snd);
 void BattleUnit_Update(BattleUnit *unit);
 void BattleUnit_UpdateEffects(BattleUnit *unit);
 int BattleUnit_UpdateHouguLoad(BattleUnit *unit);
@@ -214,6 +206,19 @@ void BattleUnit_UpdateMove(BattleUnit *unit);
 void BattleUnit_UpdateScript(BattleUnit *unit);
 void BattleUnit_UpdateTransform(BattleUnit *unit);
 void BattleUnit_UpdateTurn(BattleUnitView *state);
+#ifdef __cplusplus
+bool BattleUnit_AddEffect(BattleUnit *unit, int op, int a, int slot, int b, int c, int threshold, int e);
+bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int kind);
+bool BattleUnit_CureAilments(BattleUnitView *unit, int kind);
+float BattleUnit_GetHpPercent(const float &hp, const float &maxHp);
+bool BattleUnit_HasEffectOp(BattleUnitView *unit, int kind);
+bool BattleUnit_IsHealthy(BattleUnit *unit);
+bool BattleUnit_RemoveBuffs(BattleUnitView *unit, int mode);
+bool BattleUnit_StealBuffs(BattleUnitView *unit, void *arg);
+void BattleUnit_TickAilment(BattleUnitView *unit, bool side);
+void BattleUnit_TickBuffs(BattleUnitView *unit, bool side);
+int BattleUnit_TryAddEffect(BattleUnit *unit, int kind, int power, int cmd, int a4, int turns, int a6, int side, bool snd);
 }
+#endif
 
 #endif

@@ -3,7 +3,7 @@
 #include "game/emitter_pool_funcs.h"
 
 extern "C" {
-struct S {
+struct EffectTrackView {
     int data;
     short flags;
     unsigned short startFrame;
@@ -11,7 +11,7 @@ struct S {
     unsigned char liveCount;
 };
 
-int EffectTrack_Update(S *effectTrack, unsigned int a1, int v, float c)
+int EffectTrack_Update(EffectTrackView *effectTrack, unsigned int a1, int v, float c)
 {
     if (a1 >= effectTrack->startFrame) {
         if (!(effectTrack->flags & 1)) {

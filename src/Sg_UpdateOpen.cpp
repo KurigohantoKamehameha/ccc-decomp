@@ -21,7 +21,7 @@ union Color {
     unsigned char rgba[4];
 };
 
-struct S {
+struct SgView {
     char p[0x50];
     char layout[0x60], layoutB0[0x60], layout110[0x60], profileLayout[0x60], profileBarLayout[0x60];
     char seq[0x10];
@@ -55,13 +55,13 @@ void Sg_SetState(void *, const char *, int);
 int Pak_PendingCount(void);
 }
 
-inline void Tint3(S *s, Layout *d, Color c)
+inline void Tint3(SgView *s, Layout *d, Color c)
 {
     for (int i = 0; i < s->ind.partCount; i++)
         Layout_OverridePartColor(d, i, c);
 }
 
-extern "C" void Sg_UpdateOpen(S *menu)
+extern "C" void Sg_UpdateOpen(SgView *menu)
 {
     Info info = menu->info;
     if (!info.f)

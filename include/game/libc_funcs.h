@@ -1,7 +1,9 @@
 #ifndef GAME_LIBC_FUNCS_H
 #define GAME_LIBC_FUNCS_H
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int abs(int);
 float acosf(float x);
 float asinf(float x);
@@ -41,6 +43,8 @@ char *strncpy(char *dst, const char *src, unsigned int size);
 char *strrchr(const char *s, int c);
 char *strstr(const char *s, const char *part);
 float tanf(float);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

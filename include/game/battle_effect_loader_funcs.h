@@ -1,9 +1,11 @@
 #ifndef GAME_BATTLE_EFFECT_LOADER_FUNCS_H
 #define GAME_BATTLE_EFFECT_LOADER_FUNCS_H
 
-struct BattleEffectLoader;
+typedef struct BattleEffectLoader BattleEffectLoader;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 short BattleEffectLoader_FindHouguFieldId(int unused, int slot);
 int BattleEffectLoader_GetBaseFieldSlot(void *sArg);
 int BattleEffectLoader_GetField(void *p0Arg, int p1, int arg2);
@@ -25,6 +27,8 @@ void BattleEffectLoader_SetBaseFieldSlot(void *sArg, int x, int arg2);
 void BattleEffectLoader_SetFieldSlot(void *sArg, int x, int arg2);
 void BattleEffectLoader_SetHouguFieldIds(int param_1, unsigned int *param_2, unsigned int param_3, int arg3);
 void BattleEffectLoader_UpdateUnitPacks(BattleEffectLoader *loader);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

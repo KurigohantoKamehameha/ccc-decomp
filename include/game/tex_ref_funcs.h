@@ -1,10 +1,12 @@
 #ifndef GAME_TEX_REF_FUNCS_H
 #define GAME_TEX_REF_FUNCS_H
 
-struct TexRef;
-struct Texture;
+typedef struct TexRef TexRef;
+typedef struct Texture Texture;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void TexRef_BindImage(TexRef *texRef, int arg1);
 TexRef *TexRef_Ctor(TexRef *texRef);
 void TexRef_Dtor(void *p, int flag);
@@ -17,6 +19,8 @@ void TexRef_QueueImage(TexRef *texRef, int arg1);
 void TexRef_SetTexture(TexRef *texRef, void *tArg);
 unsigned int *TexRef_WriteClutCmds(TexRef *texRef, unsigned int *c);
 unsigned int *TexRef_WriteImageCmds(TexRef *texRef, unsigned int *p);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

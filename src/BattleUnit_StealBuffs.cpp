@@ -30,7 +30,7 @@ inline int Get(int (*t)[35], int i, int j)
 extern "C" {
 extern const int g_BuffEffects[21], g_StolenBuffEffects[21];
 
-bool BattleUnit_StealBuffs(BattleUnitView *unit, Unit *arg)
+bool BattleUnit_StealBuffs(BattleUnitView *unit, void *arg)
 {
     bool r = false;
     for (unsigned int k = 0; k < 21; k++) {

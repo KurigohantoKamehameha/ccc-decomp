@@ -1,11 +1,10 @@
 #include "game/palette.h"
 
-typedef unsigned char u8;
 typedef unsigned short u16;
 
 union Pixel {
     struct {
-        u8 r, g, b, a;
+        unsigned char r, g, b, a;
     } c;
 
     int word;
@@ -23,7 +22,7 @@ union Pixel {
         }                                                                                                              \
     }
 
-extern "C" void Palette_ClearKeyColor(Palette *t, u8 r, u8 g, u8 b)
+extern "C" void Palette_ClearKeyColor(Palette *t, unsigned char r, unsigned char g, unsigned char b)
 {
     switch (t->format) {
     case 3: {

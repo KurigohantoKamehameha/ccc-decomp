@@ -1,20 +1,21 @@
 #ifndef GAME_MAT4_FUNCS_H
 #define GAME_MAT4_FUNCS_H
 
-struct IMat;
-struct Mat4;
-struct Mat44;
-struct Mat4A;
-struct Vec4;
+typedef struct Mat4 Mat4;
+typedef struct Mat44 Mat44;
+typedef struct Mat4A Mat4A;
+typedef struct Vec4 Vec4;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int Mat4_Determinant(Mat4 *a, int b, int c, int d);
 Mat4 *Mat4_FromAxisAngle(Mat4 *out, const void *unused, Vec4 *q, float a);
-float Mat4_GetPitch(IMat *iMat);
 float Mat4_GetRoll(void *m);
 float Mat4_GetYaw(void *mArg);
 void Mat4_Identity(Mat4 *a, int b, int c, int d);
 void Mat4_InitGlobalIdentity(void);
+Mat4 Mat4_Inverse(Mat4 *m);
 void Mat4_InverseTransform(Mat44 *dst, const Mat44 *src);
 int Mat4_NormalizeAxes(Mat4 *a0);
 void Mat4_RotateLocalXYZ(Mat4 *out, Mat4 *b, float x, float y, float z);
@@ -32,6 +33,8 @@ float *Mat4_Set(Mat4A *mArg, float a, float b, float c, float d, float e, float 
 void Mat4_SetScale(float *m, float x, float y, float z);
 float *Mat4_TransformDir(float *out, const float *in, const float *m);
 float *Mat4_TransformPoint(float *out, const float *in, const float *m);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

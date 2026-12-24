@@ -1,12 +1,14 @@
 #ifndef GAME_CAMERA_FUNCS_H
 #define GAME_CAMERA_FUNCS_H
 
-struct Camera;
-struct Mat4;
-struct Vec3;
-struct Vec3W;
+typedef struct Camera Camera;
+typedef struct Mat4 Mat4;
+typedef struct Vec3 Vec3;
+typedef struct Vec3W Vec3W;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Camera_ApplyProjection(void *c);
 void Camera_ApplyView(void *c);
 void Camera_ApplyViewport(Camera *c);
@@ -32,6 +34,8 @@ void Camera_SetUp(Camera *c, const Vec3W *v);
 void Camera_SetWidth(Camera *c, int v);
 void Camera_TestSphere(Camera *o, void *a, float t);
 void Camera_UpdateFrustum(Camera *camera);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

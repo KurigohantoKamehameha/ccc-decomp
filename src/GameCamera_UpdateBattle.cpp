@@ -1,7 +1,7 @@
 #include "game/vec_ops.h"
 #include "game/game_camera_funcs.h"
 
-struct Cam {
+struct GameCameraView {
     char p00[0x70];
     Pos3W viewEye, viewTarget;
     char p90[0x2A0];
@@ -31,7 +31,7 @@ struct Cam {
 };
 
 extern "C" {
-void GameCamera_UpdateBattle(Cam *cam)
+void GameCamera_UpdateBattle(GameCameraView *cam)
 {
     Pos3W t, eye, at, n;
     Pos3W *pt = &t, *pn = &n;

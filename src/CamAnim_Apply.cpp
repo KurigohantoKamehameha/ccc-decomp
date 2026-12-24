@@ -6,7 +6,7 @@
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
 
-struct Anim {
+struct CamAnim {
     CamTrack pos[3];
     CamTrack look[3];
     CamTrack rot[3];
@@ -16,7 +16,7 @@ struct Anim {
     int flags;
 };
 
-struct Cam {
+struct CamAnimView {
     int flags;
     int p4[4];
     float fov;
@@ -28,7 +28,7 @@ struct Cam {
 };
 
 extern "C" {
-void CamAnim_Apply(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, float angle);
+void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool loop, float angle);
 }
 
 inline void Copy(Vec3WA &o, const Vec3Copy &r)
@@ -77,7 +77,7 @@ inline float Fov(float f, float k)
     return atanf(tanf(f * 0.5f) / k) * 2.0f;
 }
 
-void CamAnim_Apply(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, float angle)
+void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool loop, float angle)
 {
     Vec3WA p, s, d, n, base, up, dir, rel;
     Vec3WA *pup = &up;

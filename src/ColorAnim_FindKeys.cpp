@@ -7,25 +7,25 @@ typedef struct Key {
     int pad[4];
 } Key;
 
-typedef struct Track {
+typedef struct ColorAnimTrack {
     char pad[0x20];
     int id;
     int n;
     int pad2;
     Key *keys;
-} Track;
+} ColorAnimTrack;
 
 typedef struct Anim {
     int pad;
     float rate;
     int n;
-    Track *tracks;
+    ColorAnimTrack *tracks;
 } Anim;
 
-Track *ColorAnim_FindKeys(ColorAnim *colorAnim, int id, void *prev, void *next, float t)
+void *ColorAnim_FindKeys(ColorAnim *colorAnim, int id, void *prev, void *next, float t)
 {
     Anim *a = (Anim *)colorAnim->data;
-    Track *tr = 0;
+    ColorAnimTrack *tr = 0;
     float rate = a->rate;
     Key *k;
     int i;

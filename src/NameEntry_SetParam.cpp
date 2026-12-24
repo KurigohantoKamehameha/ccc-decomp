@@ -1,25 +1,25 @@
-struct T {
+struct NameRequest {
     int w[11];
 };
 
-struct O {
+struct NameEntryView {
     char p[0x14];
-    T cur;
+    NameRequest cur;
 };
 
-inline bool Same(const T *a, const T *b)
+inline bool Same(const NameRequest *a, const NameRequest *b)
 {
     return a == b;
 }
 
-inline bool Diff(const T *a, const T *b)
+inline bool Diff(const NameRequest *a, const NameRequest *b)
 {
     return !Same(a, b);
 }
 
-extern "C" void NameEntry_SetParam(O *o, const T *v)
+extern "C" void NameEntry_SetParam(NameEntryView *o, NameRequest *v)
 {
-    T *c = &o->cur;
+    NameRequest *c = &o->cur;
     if (Diff(v, c))
         *c = *v;
 }

@@ -7,12 +7,12 @@
 #include "game/position_keys_funcs.h"
 #include "game/vfpu_funcs.h"
 
-struct O {
+struct ParticleView {
     char p[0x30];
     Vec3 pos;
 };
 
-extern "C" int Particle_CheckVisibleScreen(Particle *a, Emitter *b, O *o)
+extern "C" int Particle_CheckVisibleScreen(Particle *a, Emitter *b, ParticleView *o)
 {
     if (b->flags2 & 1)
         Particle_CheckVisibleStub(a, (unsigned char *)ParticlePool_GetColor(a->node), o->pos.x, o->pos.y, o->pos.z);

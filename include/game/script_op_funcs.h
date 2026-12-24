@@ -1,11 +1,13 @@
 #ifndef GAME_SCRIPT_OP_FUNCS_H
 #define GAME_SCRIPT_OP_FUNCS_H
 
-struct RenderTask;
-struct Script;
-struct ScriptView;
+typedef struct RenderTask RenderTask;
+typedef struct Script Script;
+typedef struct ScriptView ScriptView;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int *ScriptOp_05(Script *s);
 int *ScriptOp_0C(Script *s);
 int *ScriptOp_0D(Script *s);
@@ -55,6 +57,8 @@ int ScriptOp_RenderTaskStub2(void);
 int ScriptOp_RenderTaskStub5(void);
 int *ScriptOp_Sound(Script *s);
 int *ScriptOp_Vars(Script *s);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

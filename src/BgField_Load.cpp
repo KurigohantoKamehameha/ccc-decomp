@@ -148,7 +148,7 @@ template <class T> struct Vector {
     }
 };
 
-struct Obj {
+struct BgFieldView {
     int id, flags;
     Md *models;
     Set *map;
@@ -169,7 +169,7 @@ struct Obj {
 };
 
 extern "C" {
-void BgField_Load(Obj *o, int id)
+void BgField_Load(BgFieldView *o, int id)
 {
     Dir dir;
     FieldDirectory_Ctor((FieldDirectory *)&dir);

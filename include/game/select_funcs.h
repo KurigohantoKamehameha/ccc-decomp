@@ -1,10 +1,12 @@
 #ifndef GAME_SELECT_FUNCS_H
 #define GAME_SELECT_FUNCS_H
 
-struct Mob;
-struct Select;
+typedef struct Mob Mob;
+typedef struct Select Select;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Select_Close(void);
 void Select_CreateMob(int param_1);
 int Select_Ctor(int param_1);
@@ -22,6 +24,9 @@ void Select_PositionCursor(Select *screen, int play);
 int Select_Show(void);
 void Select_Update(Select *s);
 void Select_UpdateItemColors(Select *m);
+void Select_UpdateLayout(Select *select);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

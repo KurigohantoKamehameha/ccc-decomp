@@ -1,19 +1,21 @@
 #ifndef GAME_SHOP_FUNCS_H
 #define GAME_SHOP_FUNCS_H
 
-struct EquipParam;
-struct ItemParam;
-struct Menu;
-struct MethodPtr;
-struct ScreenState;
-struct ScreenStateRef;
-struct Shop;
-struct ShopMenu;
-struct ShopParams;
-struct ShopSlot;
-struct Vec2;
+typedef struct EquipParam EquipParam;
+typedef struct ItemParam ItemParam;
+typedef struct Menu Menu;
+typedef struct MethodPtr MethodPtr;
+typedef struct ScreenState ScreenState;
+typedef struct ScreenStateRef ScreenStateRef;
+typedef struct Shop Shop;
+typedef struct ShopMenu ShopMenu;
+typedef struct ShopParams ShopParams;
+typedef struct ShopSlot ShopSlot;
+typedef struct Vec2 Vec2;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Shop_ApplyTransaction(ShopSlot *slot);
 void Shop_CallState(const void *f, Menu *o);
 int Shop_CanBuyEquip(EquipParam *item, int count, int *remaining);
@@ -27,11 +29,12 @@ void Shop_Draw(void *shopArg);
 void Shop_DrawCategoryMenu(Shop *shop);
 void Shop_DrawCenteredText(Shop *shop);
 void Shop_DrawConfirm(Shop *shop);
-void Shop_DrawConfirmText(ShopMenu *, int, int, int, int, int, const char *);
+void Shop_DrawConfirmText(Shop *s, int val, int b, int c, int d, int id, const char *extra);
 void Shop_DrawCounter(void *, const Vec2 *position, int number, int layer);
 void Shop_DrawDetail(Shop *shop);
 void Shop_DrawEquipConfirm(ShopMenu *menu);
 void Shop_DrawEquipList(Shop *shop);
+void Shop_DrawEquipSlots(Shop *shop);
 void Shop_DrawItemConfirm(ShopMenu *menu);
 void Shop_DrawItemList(Shop *shop);
 void Shop_DrawMoney(Shop *menu);
@@ -60,7 +63,6 @@ void Shop_SetModeImage(Shop *shop);
 void Shop_SetParam(void *o, const ShopParams *shopParams);
 void Shop_SetPhase(ScreenState *screenState, int x);
 void Shop_SetSoldOut(int arg0, int arg1);
-void Shop_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
 void Shop_SetupEquipList(Shop *s, int motion);
 void Shop_SetupItemList(Shop *s, int motion);
 int Shop_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
@@ -72,6 +74,12 @@ void Shop_UpdateEquipList(Shop *shop);
 void Shop_UpdateItemList(Shop *shop);
 void Shop_UpdateTabAndHelpIcons(Shop *shop);
 void Shop_UpdateTopMenu(Shop *s);
+#ifdef __cplusplus
+bool Shop_IsPrevState(void *s, MethodPtr v);
+bool Shop_IsState(void *s, MethodPtr v);
+void Shop_SetState(void *s, MethodPtr v, bool b);
+void Shop_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
 }
+#endif
 
 #endif

@@ -1,11 +1,13 @@
 #ifndef GAME_POEM_FUNCS_H
 #define GAME_POEM_FUNCS_H
 
-struct Poem;
-struct PoemTask;
-struct Vec2W;
+typedef struct Poem Poem;
+typedef struct PoemTask PoemTask;
+typedef struct Vec2W Vec2W;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Poem_Close(void);
 void Poem_Detach(void);
 int Poem_Draw(int p0);
@@ -21,11 +23,13 @@ void Poem_LoadAssets2(PoemTask *poemTask);
 void *Poem_MakeDatPath(Poem *p0);
 void *Poem_MakeMobPath(Poem *p0);
 void *Poem_MakeTxbPath(Poem *p0);
-bool Poem_Open(void);
 void Poem_Start(int a);
 void Poem_Unload(void *arg0);
 void Poem_Update(Poem *o);
 void Poem_UpdateLight(Poem *o);
+#ifdef __cplusplus
+bool Poem_Open(void);
 }
+#endif
 
 #endif

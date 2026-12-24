@@ -1,16 +1,18 @@
 #ifndef GAME_GFX_CMD_FUNCS_H
 #define GAME_GFX_CMD_FUNCS_H
 
-struct GfxCircleCmd;
-struct GfxCmd;
-struct GfxPolyCmd;
-struct GfxRectCmd;
-struct GfxRingCmd;
-struct GfxSpriteCmd;
-struct Layer;
-struct Rect;
+typedef struct GfxCircleCmd GfxCircleCmd;
+typedef struct GfxCmd GfxCmd;
+typedef struct GfxPolyCmd GfxPolyCmd;
+typedef struct GfxRectCmd GfxRectCmd;
+typedef struct GfxRingCmd GfxRingCmd;
+typedef struct GfxSpriteCmd GfxSpriteCmd;
+typedef struct Layer Layer;
+typedef struct Rect Rect;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void GfxCmd_BeginState(void);
 void GfxCmd_FlushBack(int arg0, int arg1, int arg2, int arg3);
 void GfxCmd_FlushFront(void);
@@ -37,6 +39,8 @@ int GfxCmd_RunTiledImage(Layer *s);
 int GfxCmd_RunTriangle(GfxPolyCmd *gfxPolyCmd);
 int GfxCmd_RunType12Stub(void);
 int GfxCmd_RunType9Stub(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

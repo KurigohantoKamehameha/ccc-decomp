@@ -80,7 +80,7 @@ inline E *Get(unsigned n)
     return n ? (E *)Mem_New(n * sizeof(E)) : 0;
 }
 
-struct V {
+struct BgAnimPartList {
     E *start, *finish, *eos;
 
     unsigned size() const { return finish - start; }
@@ -100,20 +100,20 @@ struct V {
     }
 };
 
-extern "C" void BgAnimPartList_InsertGrow(V *v, E *pos, const E &x, const F &, unsigned int n, bool atend)
+extern "C" void BgAnimPartList_InsertGrow(BgAnimPartList *v, void *pos, const E &x, const F &, unsigned int n, bool atend)
 {
     const unsigned old = v->size();
     const unsigned len = old + Max(old, n);
     E *ns = Get(len);
     E *nf = ns;
-    nf = UC(v->start, pos, ns);
+    nf = UC(v->start, (E *)pos, ns);
     if (n == 1) {
         new (nf) E(x);
         ++nf;
     } else
         nf = UN(nf, n, x);
     if (!atend)
-        nf = UC(pos, v->finish, nf);
+        nf = UC((E *)pos, v->finish, nf);
     E *e = v->finish, *s = v->start;
     De(s, e);
     if (v->start)

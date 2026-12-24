@@ -1,16 +1,20 @@
 #ifndef GAME_EVENT_RES_FUNCS_H
 #define GAME_EVENT_RES_FUNCS_H
 
-struct Actor;
-struct EventFile;
-struct EventLoadList;
-struct EventRes;
+typedef struct Actor Actor;
+typedef struct EventFile EventFile;
+typedef struct EventLoadList EventLoadList;
+typedef struct EventRes EventRes;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void EventRes_AddActor(EventRes *eventRes, int kind, int a2, int a3);
 void EventRes_AddCamBank(EventRes *eventRes, int param_2, unsigned int param_3);
 void EventRes_AddEffectFile(EventRes *eventRes, char *name, int x);
+void EventRes_AddModel(EventRes *eventRes, int a, int b);
 int EventRes_AddMotion(EventRes *eventRes, const char *name, int arg);
+void EventRes_AddMotionStart(EventRes *eventRes, int a, int b, int c, unsigned char d);
 void EventRes_AddPak(EventRes *eventRes, EventLoadList *eventLoadList, int b);
 void EventRes_AddPicture(EventRes *eventRes, char *path, int x);
 void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag);
@@ -49,6 +53,8 @@ void EventRes_ReplacePak(EventRes *eventRes, const char *name);
 void EventRes_RequestPak(EventRes *eventRes, const char *name, int value, unsigned char type, unsigned char load);
 void EventRes_RequestPaks(EventRes *eventRes);
 void EventRes_SetName(void *owner, EventFile *entry, const char *name, unsigned char type, int value);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

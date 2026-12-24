@@ -34,7 +34,7 @@ struct Surf {
     char q[0x2C];
 };
 
-struct S {
+struct StatusMenu {
     char p[0x50];
     char lay[0x60];
     Surf a, b, c;
@@ -59,7 +59,7 @@ inline void Alpha(Surf *s, int c)
     s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF);
 }
 
-void StatusMenu_UpdatePlayerPanel(S *statusMenu)
+void StatusMenu_UpdatePlayerPanel(StatusMenu *statusMenu)
 {
     Stat *st = (Stat *)&g_Save.masterId;
     int max = st->max;

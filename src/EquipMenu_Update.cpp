@@ -139,7 +139,7 @@ struct Cur {
     int scroll, row, startScroll, startRow, slot;
 };
 
-struct S {
+struct EquipMenuView {
     char p[0x50];
     char l50[0x60];
     Surface surf[25];
@@ -163,7 +163,7 @@ void Layout_GetPartPos(void *, int, Pos2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
 }
 
-extern "C" void EquipMenu_Update(S *menu)
+extern "C" void EquipMenu_Update(EquipMenuView *menu)
 {
     EquipMenu_CallState(menu->state, menu);
     Cur *cur = &menu->cur;

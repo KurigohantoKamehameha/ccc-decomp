@@ -61,7 +61,7 @@ struct Matrix {
     char q[0x5F8];
 };
 
-struct S {
+struct InfoMatrixView {
     char p[0x50];
     Layout l50, lB0, l110, l170;
     Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3];
@@ -119,13 +119,13 @@ inline int Rgba(int r, int g, int b, int a)
     return (a << 24) | (b << 16) | (g << 8) | r;
 }
 
-inline int CurId(S *s)
+inline int CurId(InfoMatrixView *s)
 {
     const Sel &r = s->sel;
     return r.id;
 }
 
-extern "C" void InfoMatrix_Update(S *s)
+extern "C" void InfoMatrix_Update(InfoMatrixView *s)
 {
     InfoMatrix_CallState(s->seq, s);
     {

@@ -18,7 +18,7 @@ struct Slot {
     int priority;
 };
 
-struct Reg {
+struct Task {
     int magic;
     List<Item *> items;
     Iter first, last;
@@ -44,29 +44,29 @@ static inline void Clear(List<Item *> *l, const HeapTag &tag = HeapTag())
     l->head = NewNode();
 }
 
-extern "C" Reg *Task_Ctor(Reg *backlog, int owner)
+extern "C" Task *Task_Ctor(Task *task, int owner)
 {
-    backlog->vt = Task_vtable;
-    Clear(&backlog->items);
-    Iter &first = backlog->first;
-    Iter &last = backlog->last;
-    backlog->magic = 0x1234567;
-    first = backlog->items.end();
-    last = backlog->items.end();
-    backlog->parent = 0;
+    task->vt = Task_vtable;
+    Clear(&task->items);
+    Iter &first = task->first;
+    Iter &last = task->last;
+    task->magic = 0x1234567;
+    first = task->items.end();
+    last = task->items.end();
+    task->parent = 0;
     for (int i = 0; i < 8; i++) {
-        backlog->flags[i].enabled = 1;
-        backlog->flags[i].used = 0;
+        task->flags[i].enabled = 1;
+        task->flags[i].used = 0;
     }
     for (int i = 0; i < 2; i++) {
-        backlog->slots[i].active = 1;
-        backlog->slots[i].enabled = 1;
-        backlog->slots[i].priority = 2;
+        task->slots[i].active = 1;
+        task->slots[i].enabled = 1;
+        task->slots[i].priority = 2;
     }
-    backlog->done = 0;
-    backlog->updated = 0;
-    backlog->owner = owner;
-    backlog->f3C = 0;
-    backlog->f40 = 0;
-    return backlog;
+    task->done = 0;
+    task->updated = 0;
+    task->owner = owner;
+    task->f3C = 0;
+    task->f40 = 0;
+    return task;
 }

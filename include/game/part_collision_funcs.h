@@ -1,10 +1,14 @@
 #ifndef GAME_PART_COLLISION_FUNCS_H
 #define GAME_PART_COLLISION_FUNCS_H
 
-struct PartCollision;
+typedef struct PartCollision PartCollision;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 PartCollision *PartCollision_Ctor(PartCollision *partCollision);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

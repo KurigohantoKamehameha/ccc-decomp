@@ -19,7 +19,7 @@ struct Surf {
     char q[0x2C];
 };
 
-struct S {
+struct InfoMatPop {
     char p[0x50];
     Layout lay;
     Surf surf[4];
@@ -39,10 +39,10 @@ inline void SetAlpha(Surf *s, int a)
     s->color = (((a >> 24) & 0xFF) << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF);
 }
 
-void InfoMatPop_Update(S *s)
+void InfoMatPop_Update(InfoMatPop *infoMatPop)
 {
-    InfoMatPop_CallState(s->state, s);
-    Layout *lay = &s->lay;
+    InfoMatPop_CallState(infoMatPop->state, infoMatPop);
+    Layout *lay = &infoMatPop->lay;
     Layout_Update(lay);
     const char *name = g_InfoMatPopSharMtxIcon00Part;
     Vec2WA pos;
@@ -53,12 +53,12 @@ void InfoMatPop_Update(S *s)
     pos.y -= 8.0f;
     Color a = Layout_GetPartColorNamed(lay, name);
     Color b = Layout_GetPartColorNamed(lay, s_mtx_lv_01);
-    for (int i = 0; i < s->n; i++) {
-        if (i == s->n - 1)
-            SetAlpha(&s->surf[i], b.v);
+    for (int i = 0; i < infoMatPop->n; i++) {
+        if (i == infoMatPop->n - 1)
+            SetAlpha(&infoMatPop->surf[i], b.v);
         else
-            SetAlpha(&s->surf[i], a.v);
-        s->surf[i].pos = pos;
+            SetAlpha(&infoMatPop->surf[i], a.v);
+        infoMatPop->surf[i].pos = pos;
         pos.x += 14.0f;
     }
 }

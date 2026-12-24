@@ -9,7 +9,7 @@ struct ParticleView : Particle {
 };
 
 extern "C" {
-struct S {
+struct ParticleListView {
     short current;
     short previous;
     short nextIndex;
@@ -18,7 +18,7 @@ struct S {
     unsigned short count;
 };
 
-void ParticleList_RemoveCurrent(S *s)
+void ParticleList_RemoveCurrent(ParticleListView *s)
 {
     if (s == 0)
         return;

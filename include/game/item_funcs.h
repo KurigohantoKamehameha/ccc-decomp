@@ -1,15 +1,15 @@
 #ifndef GAME_ITEM_FUNCS_H
 #define GAME_ITEM_FUNCS_H
 
-struct Entry;
-struct ItemParam;
+typedef struct ItemParam ItemParam;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int Item_Count(void);
 int Item_CountOwned(void);
 int Item_CountOwnedInCategory(int cat);
 ItemParam *Item_Find(int a, int b);
-int Item_FindOwned(int group, int id, const Entry **entry, int *quantity);
 ItemParam *Item_GetByIndex(unsigned int id);
 int Item_GetIconImage(int arg0, int arg1);
 int Item_GetIconKind(int kind, int id);
@@ -24,6 +24,8 @@ int Item_IsPlayerCostume(int a, int b, int w);
 int Item_IsRoomCostume(int arg0, int arg1, int arg2);
 int Item_IsRoomExtra(int a, int b, int w);
 unsigned int Item_IsServantCostume(int param_1, unsigned int param_2, int param_3);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

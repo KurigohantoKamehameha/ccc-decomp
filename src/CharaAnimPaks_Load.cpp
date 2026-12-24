@@ -32,7 +32,7 @@ inline Arc *NewRows(int m)
     return r;
 }
 
-struct S {
+struct CharaAnimPaks {
     void *ar;
     Arc *rows;
     int n;
@@ -47,7 +47,7 @@ struct Dir {
     ~Dir() { AnimArcHeader_Dtor(this, 2); }
 };
 
-extern "C" void CharaAnimPaks_Load(S *s, void *ar, unsigned char pooled)
+extern "C" void CharaAnimPaks_Load(CharaAnimPaks *charaAnimPaks, void *ar, unsigned char pooled)
 {
     if (!ar)
         return;
@@ -57,16 +57,16 @@ extern "C" void CharaAnimPaks_Load(S *s, void *ar, unsigned char pooled)
     if (d.n <= 0)
         return;
     if (pooled)
-        s->rows = NewRows(d.n);
+        charaAnimPaks->rows = NewRows(d.n);
     else
-        s->rows = func_089884F8(d.n, 0xC, (void (*)(void *))MaterialAnim_Ctor, 0, (void *(*)(unsigned int))CharaAnimPaks_New, 0, 0);
-    if (!s->rows)
+        charaAnimPaks->rows = func_089884F8(d.n, 0xC, (void (*)(void *))MaterialAnim_Ctor, 0, (void *(*)(unsigned int))CharaAnimPaks_New, 0, 0);
+    if (!charaAnimPaks->rows)
         return;
-    s->n = d.n;
-    s->ar = ar;
-    for (int i = 0; i < s->n; i++) {
+    charaAnimPaks->n = d.n;
+    charaAnimPaks->ar = ar;
+    for (int i = 0; i < charaAnimPaks->n; i++) {
         void *e = AnimArc_GetEntryData((char *)ar, &d, i);
-        MaterialAnim_SetData((MaterialAnim *)&s->rows[i], (MaterialAnimData *)e);
-        MaterialAnim_SetFlag((MaterialAnim *)&s->rows[i], (unsigned int)D_089BE5A8);
+        MaterialAnim_SetData((MaterialAnim *)&charaAnimPaks->rows[i], (MaterialAnimData *)e);
+        MaterialAnim_SetFlag((MaterialAnim *)&charaAnimPaks->rows[i], (unsigned int)D_089BE5A8);
     }
 }

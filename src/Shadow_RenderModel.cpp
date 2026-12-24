@@ -117,7 +117,7 @@ inline void operator*=(Vec3WA &a, float k)
     a = n;
 }
 
-struct Mx {
+struct ShadowView {
     char p[0x30];
     float x, y, z;
 };
@@ -126,7 +126,7 @@ extern "C" {
 char *BgField_GetLight(void);
 }
 
-extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned int color)
+extern "C" void Shadow_RenderModel(Shadow *r, ShadowView *m, unsigned int color)
 {
     Vec3WA t;
     Vec3WA *pt = &t;

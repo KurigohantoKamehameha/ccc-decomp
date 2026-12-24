@@ -1,12 +1,14 @@
 #ifndef GAME_EVENT_FUNCS_H
 #define GAME_EVENT_FUNCS_H
 
-struct Actor;
-struct Event;
-struct EventRes;
-struct Vec3W;
+typedef struct Actor Actor;
+typedef struct Event Event;
+typedef struct EventRes EventRes;
+typedef struct Vec3W Vec3W;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Event_AddActor(Event *p0, int p1, int p2);
 void Event_AddActorRestore(int param_1, int param_2, unsigned int param_3, unsigned int param_4);
 void Event_AddHiddenActor(Event *p0, Actor *p1);
@@ -65,6 +67,8 @@ void Event_ShowPicture(Event *e, int id);
 int Event_StartLoad(Event *p0);
 void Event_StartMotions(Event *x);
 void Event_Update(Event *s);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

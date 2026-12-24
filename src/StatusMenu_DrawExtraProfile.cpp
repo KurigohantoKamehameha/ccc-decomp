@@ -30,7 +30,7 @@ struct Ind {
     int count;
 };
 
-struct S {
+struct StatusMenu {
     char p[0x50];
     char lay[0xAC0];
     Surf surf[10];
@@ -54,7 +54,7 @@ void Layout_SetPartAlpha(void *, int, Color);
 void MenuIndicator_Draw(Ind *);
 }
 
-inline void Tint2(S *s, Color c)
+inline void Tint2(StatusMenu *s, Color c)
 {
     for (int i = 0; i < s->ind.count; i++)
         Layout_SetPartAlpha(&s->ind, i, c);
@@ -72,10 +72,10 @@ inline void Place(Surf *v, Pos2W *p)
     p->y += 21.0f;
 }
 
-extern "C" void StatusMenu_DrawExtraProfile(S *s)
+extern "C" void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu)
 {
     Pos2W p(0.0f, 0.0f);
-    Layout *l = (Layout *)s->lay;
+    Layout *l = (Layout *)statusMenu->lay;
     Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuExtraProfileShar32x3200Part), &p);
     Color c = Layout_GetPartColorNamed(l, g_StatusMenuExtraProfileShar32x3200Part);
     Color white;
@@ -92,11 +92,11 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
     Pos2W t2(p.x + 274.0f, p.y + 3.0f + g_LayoutTextOffsetY);
     for (int i = 0; i < 10; i++) {
         if ((i & 1) == 0)
-            Place(&s->surf[i], &a);
+            Place(&statusMenu->surf[i], &a);
         else
-            Place(&s->surf[i], &b);
+            Place(&statusMenu->surf[i], &b);
     }
-    unsigned int cur = s->column + s->row * 2;
+    unsigned int cur = statusMenu->column + statusMenu->row * 2;
     int skill = -1;
     int row = 0;
     int count = ServantSkill_Count(0, 1);
@@ -107,12 +107,12 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
             if (SkillData_Get04(id) == 3) {
                 skill = id;
             } else {
-                Surface_SetResource((Surface *)&s->surf[i], Skill_GetIcon(id));
+                Surface_SetResource((Surface *)&statusMenu->surf[i], Skill_GetIcon(id));
                 int k = white.word;
                 if (i == cur)
                     k = sel.word;
-                Show(&s->surf[i]);
-                s->surf[i].Draw();
+                Show(&statusMenu->surf[i]);
+                statusMenu->surf[i].Draw();
                 if ((row & 1) == 0) {
                     Layout_DrawText(l, &t1, &g_LayoutTextScale, name, k, 16, 3);
                     t1.y += 21.0f;
@@ -132,17 +132,17 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
         const char *text = ChaData_Text1(skill);
         if (Text_HasRuby((char *)text) == 1)
             t.y += 4.0f;
-        int on = s->row == 5;
+        int on = statusMenu->row == 5;
         int k = white.word;
         if (on)
             k = sel.word;
         Layout_DrawFormattedText(l, &t, &g_LayoutTextScale, text, 0x50, k, 16, 3);
         int res = Skill_GetIcon(skill);
-        Surface_SetResource((Surface *)&s->icon, res);
-        s->icon.flags &= ~g_SurfaceHidden;
-        s->icon.pos = u;
+        Surface_SetResource((Surface *)&statusMenu->icon, res);
+        statusMenu->icon.flags &= ~g_SurfaceHidden;
+        statusMenu->icon.pos = u;
     }
     Color g = Layout_GetPartColorNamed(l, g_StatusMenuPositionSurfacesSharCsr00Part);
-    Tint2(s, g);
-    MenuIndicator_Draw(&s->ind);
+    Tint2(statusMenu, g);
+    MenuIndicator_Draw(&statusMenu->ind);
 }

@@ -1,10 +1,11 @@
 #ifndef GAME_EFFECT_SYSTEM_FUNCS_H
 #define GAME_EFFECT_SYSTEM_FUNCS_H
 
-struct BattleObject;
-struct Effect;
+typedef struct Effect Effect;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void EffectSystem_Close(void);
 void EffectSystem_CloseBattle(void);
 Effect *EffectSystem_Create(int p0, int p1);
@@ -15,7 +16,7 @@ void EffectSystem_DrawFront(void);
 void EffectSystem_DrawOverlay(void);
 char *EffectSystem_Init(int arg0, int arg1);
 void EffectSystem_InitStub(void);
-int EffectSystem_IsAlive(BattleObject *);
+int EffectSystem_IsAlive(int a);
 int EffectSystem_IsBattle(void);
 int EffectSystem_IsFieldOpen(void);
 int EffectSystem_IsOpen(void);
@@ -29,6 +30,8 @@ void EffectSystem_SetFlag10(int p0);
 void EffectSystem_SetPaused(int p0);
 void EffectSystem_SetWorkBuffer(int arg0);
 void EffectSystem_Update(float arg0);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

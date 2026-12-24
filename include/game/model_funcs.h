@@ -1,19 +1,19 @@
 #ifndef GAME_MODEL_FUNCS_H
 #define GAME_MODEL_FUNCS_H
 
-struct MaterialAnim;
-struct Matrix;
-struct Model;
-struct ModelBone;
-struct Motion;
-struct Node;
-struct TexRef;
-struct Vec2W;
-struct Vec3;
-struct Vec3W;
-struct Vec4;
+typedef struct MaterialAnim MaterialAnim;
+typedef struct Model Model;
+typedef struct ModelBone ModelBone;
+typedef struct Motion Motion;
+typedef struct TexRef TexRef;
+typedef struct Vec2W Vec2W;
+typedef struct Vec3 Vec3;
+typedef struct Vec3W Vec3W;
+typedef struct Vec4 Vec4;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Model_AddMotion(Model *s, Motion *motion);
 void Model_AdvanceMotion(Model *a);
 void Model_BuildBindPose(Model *model);
@@ -27,7 +27,7 @@ void Model_ClearMotions(Model *s);
 void Model_CopyAnims(Model *d, Model *model2);
 void Model_CreateInstanceData(Model *model, unsigned char tagged);
 void Model_CreateTextures(Model *s);
-void Model_Ctor(void *);
+void *Model_Ctor(void *o);
 void Model_DeleteTextures(Model *s);
 void Model_DisableBoneOffsets(Model *o);
 void Model_Draw(Model *t);
@@ -58,12 +58,12 @@ void Model_FreeMemory(Model *unused, void *p);
 ModelBone *Model_GetBone(Model *o, int i);
 ModelBone *Model_GetBoneById(Model *o, int id);
 int Model_GetBoneId(Model *o, int i);
-Node *Model_GetBoneTween(Model *s, const char *name);
+void *Model_GetBoneMatrix(Model *o, int i);
+Vec3 Model_GetBoneOffset(Model *o, int idx);
 void Model_GetBoneWorldMatrix(Model *model, void *, void *);
 void Model_GetBoundSphere(Model *o, Vec3 *outPos, float *outW);
 void Model_GetBounds(Model *o, Vec4 *hi, Vec4 *lo);
 int Model_GetMaterialCmdCount(Model *o, int i);
-Node *Model_GetMaterialTween(Model *s, const char *name);
 int Model_GetPaletteFormat(Model *o, int i);
 int Model_GetPaletteKind(Model *o, int i);
 void *Model_GetPosition(Model *s, void *dst);
@@ -76,12 +76,12 @@ int Model_GetTextureCount(Model *o);
 int Model_GetVertexFormat(Model *model, int b, int i);
 void Model_GetWorldMatrixById(Model *o, int id, void *x);
 void Model_InitFrom(Model *t, Model *sArg, unsigned int fl, unsigned char b);
-bool Model_IsMotionDone(Model *o);
 void Model_Load(unsigned int *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4);
 void Model_MakePaletteGray(Model *model, int i);
 void Model_MakePaletteSepia(Model *model, int i);
 void *Model_NewMemoryOrFail(Model *model, unsigned int size);
 void *Model_NewTaggedMemoryOrFail(Model *model, unsigned int size);
+int Model_PatchMaterialCmd(Model *o, unsigned int *p, int idx, unsigned char *fade);
 void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsigned char fade, float time);
 void Model_PlayMotionRange(Model *o, int a1, int a2, unsigned char a3, unsigned char a4, float f0, float f1, float f2, float f3);
 void Model_QueueDraw(Model *a0);
@@ -91,12 +91,12 @@ void Model_RebuildBonesPruned(void *arg0, int arg1, int arg2, int arg3);
 void Model_RebuildBonesSkipping(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 void Model_ReleaseDrawLists(Model *p0);
 void Model_Relocate(Model *s);
+void Model_RemoveMotion(Model *model, Motion *v);
 void Model_ReplaceTexture(Model *o, char *s, TexRef *texRef);
 void Model_ResetPlayback(void *arg0);
 void Model_RestoreTexture(Model *o, char *s);
 void Model_SetBaseModel(Model *o, Model *model2);
 void Model_SetBoneMatrices(void *o, unsigned char rec, int *idx, int n);
-void Model_SetBoneMatrix(Model *model, int, Matrix *);
 void Model_SetBoneWorldMatrix(void *, void *, void *);
 void Model_SetColorAnim(Model *t, int v);
 void Model_SetColorAnimSpeed(Model *o, float f);
@@ -126,6 +126,9 @@ void Model_UpdateMaterialAnim(Model *o);
 void Model_UpdateMaterialTweens(Model *o);
 void Model_UpdateMotion(Model *model);
 void Model_UpdateTweens(Model *t);
+#ifdef __cplusplus
+bool Model_IsMotionDone(Model *o);
 }
+#endif
 
 #endif

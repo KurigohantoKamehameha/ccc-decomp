@@ -1,9 +1,11 @@
 #ifndef GAME_TREASURE_FUNCS_H
 #define GAME_TREASURE_FUNCS_H
 
-struct Script;
+typedef struct Script Script;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int Treasure_GetMessageKind(int a, int b, int c);
 int Treasure_GetTable(void);
 unsigned int Treasure_GiveItem(unsigned int param_1, unsigned int param_2, unsigned int param_3);
@@ -13,6 +15,8 @@ int Treasure_Open(int unused, int a1);
 int Treasure_OpenByGroup(Script *script, int p1);
 void Treasure_Release(void);
 int Treasure_SetTextVars(int p0, int p1, int p2);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -4,7 +4,7 @@ typedef struct Ref {
     int pad[2];
 } Ref;
 
-typedef struct Res {
+typedef struct CamAnim {
     int pad[2];
     Ref a[3];
     Ref b[3];
@@ -13,9 +13,9 @@ typedef struct Res {
     int e;
     int pad2;
     int flags;
-} Res;
+} CamAnim;
 
-void CamAnim_Relocate(Res *r)
+void CamAnim_Relocate(CamAnim *r)
 {
     int i;
     if (r == 0)

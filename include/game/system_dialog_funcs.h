@@ -1,15 +1,19 @@
 #ifndef GAME_SYSTEM_DIALOG_FUNCS_H
 #define GAME_SYSTEM_DIALOG_FUNCS_H
 
-struct SystemDialog;
+typedef struct SystemDialog SystemDialog;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void SystemDialog_Draw(void);
 void SystemDialog_Dtor(SystemDialog *systemDialog, int f);
 int SystemDialog_IsBusy(SystemDialog *systemDialog);
 int SystemDialog_ReturnFalse(void);
 void SystemDialog_Update(void);
 void SystemDialog_UpdateDialogs(SystemDialog *systemDialog);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

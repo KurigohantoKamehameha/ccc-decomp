@@ -1,12 +1,14 @@
 #ifndef GAME_DESIGN_DATA_FUNCS_H
 #define GAME_DESIGN_DATA_FUNCS_H
 
-struct DesignData;
-struct DesignMarker;
-struct DesignModel;
-struct DesignPart;
+typedef struct DesignData DesignData;
+typedef struct DesignMarker DesignMarker;
+typedef struct DesignModel DesignModel;
+typedef struct DesignPart DesignPart;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 DesignMarker *DesignData_FindMarker(DesignData *designData, int id);
 DesignMarker *DesignData_FindMarkerByData(DesignData *designData, int id);
 DesignMarker *DesignData_FindScriptMarker(DesignData *designData, int id);
@@ -21,6 +23,8 @@ int DesignData_GetModelInstances(DesignData *designData, int i);
 DesignPart *DesignData_GetPart(DesignData *designData, int i);
 int DesignData_GetPartCount(DesignData *designData);
 void *DesignData_Load(char *src);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

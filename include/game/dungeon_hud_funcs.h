@@ -1,11 +1,13 @@
 #ifndef GAME_DUNGEON_HUD_FUNCS_H
 #define GAME_DUNGEON_HUD_FUNCS_H
 
-struct DungeonHud;
-struct Vec3WA;
-struct Vec4;
+typedef struct DungeonHud DungeonHud;
+typedef struct Vec3WA Vec3WA;
+typedef struct Vec4 Vec4;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void DungeonHud_ClearAllMessages(void);
 void DungeonHud_ClearLog(void);
 void DungeonHud_ClearMessages(void *arg0);
@@ -19,6 +21,7 @@ void DungeonHud_DrawMessage(DungeonHud *dungeonHud);
 void DungeonHud_DrawMinimap(DungeonHud *dungeonHud);
 void DungeonHud_DrawNumberAt(float param_1, Vec4 *param_2, unsigned int param_3, unsigned int param_4, int param_5, unsigned int param_6, void *param_7, int param_8);
 void DungeonHud_DrawOverlay(DungeonHud *dungeonHud);
+void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud);
 void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, int num, int alpha, float range);
 void DungeonHud_Dtor(DungeonHud *dungeonHud, int f);
 void DungeonHud_Enable(void);
@@ -44,6 +47,8 @@ void DungeonHud_ShowStatus(void);
 void DungeonHud_Update(DungeonHud *dungeonHud);
 void DungeonHud_UpdateGauges(DungeonHud *dungeonHud);
 void DungeonHud_UpdateMessage(DungeonHud *dungeonHud);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

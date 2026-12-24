@@ -1,9 +1,11 @@
 #ifndef GAME_HUNTING_HUD_FUNCS_H
 #define GAME_HUNTING_HUD_FUNCS_H
 
-struct HuntingHud;
+typedef struct HuntingHud HuntingHud;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void HuntingHud_ClearHidden(void);
 void HuntingHud_Close(void);
 void *HuntingHud_Ctor(void *arg0);
@@ -15,6 +17,8 @@ void HuntingHud_SetHidden(void);
 void HuntingHud_Show(void);
 int HuntingHud_Start(int p0);
 void HuntingHud_UpdateStub(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

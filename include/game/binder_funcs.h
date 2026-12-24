@@ -1,9 +1,11 @@
 #ifndef GAME_BINDER_FUNCS_H
 #define GAME_BINDER_FUNCS_H
 
-struct Binder;
+typedef struct Binder Binder;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Binder_CheckErrorKind(void);
 int Binder_CheckLoader(void);
 void Binder_FallBackToDisc(void);
@@ -19,6 +21,8 @@ int Binder_Unbind(void);
 void Binder_UpdateSwitch(void);
 void Binder_UseSavedData(unsigned char x);
 void Binder_WaitSwitch(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

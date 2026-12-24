@@ -1,9 +1,11 @@
 #ifndef GAME_SCRIPT_FUNCS_H
 #define GAME_SCRIPT_FUNCS_H
 
-struct Script;
+typedef struct Script Script;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int Script_Arg(Script *s, int value);
 int Script_AttachFile(Script *script, int *tArg);
 void Script_Dtor(int p0, int p1);
@@ -24,6 +26,8 @@ void Script_StopSub(Script *s, int index);
 int Script_Update(Script *s, int updateTasks);
 void Script_UpdateSub(Script *s, int index);
 int Script_VarIndex(Script *script, int i);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

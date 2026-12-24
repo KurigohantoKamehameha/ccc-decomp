@@ -49,7 +49,7 @@ struct Ind {
     void SetColor(Color c);
 };
 
-struct S {
+struct ItemMenu {
     char p[0x50];
     char l50[0x7E0];
     Pair pair[2];
@@ -86,48 +86,48 @@ inline void Ind::SetColor(Color c)
         Layout_SetPartAlpha(this, i, c);
 }
 
-extern "C" void ItemMenu_Update(S *s)
+extern "C" void ItemMenu_Update(ItemMenu *itemMenu)
 {
-    ItemMenu_CallState(s->state, s);
-    if (ItemMenu_IsState(s->state, ItemMenu_UpdateOpen_method) ||
-        ItemMenu_IsState(s->state, ItemMenu_UpdateMain_method) ||
-        ItemMenu_IsState(s->state, ItemMenu_UpdateClose_method))
-        Layout_Update(s->l50);
-    MenuIndicator_Update(&s->ind);
+    ItemMenu_CallState(itemMenu->state, itemMenu);
+    if (ItemMenu_IsState(itemMenu->state, ItemMenu_UpdateOpen_method) ||
+        ItemMenu_IsState(itemMenu->state, ItemMenu_UpdateMain_method) ||
+        ItemMenu_IsState(itemMenu->state, ItemMenu_UpdateClose_method))
+        Layout_Update(itemMenu->l50);
+    MenuIndicator_Update(&itemMenu->ind);
     Pos2 out;
     Pos2 pos(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, (int)g_ItemMenuSharCsr00Part), &pos);
-    Color c = Layout_GetPartColorNamed(s->l50, g_ItemMenuSharCsr00Part);
-    Data t = s->d;
-    int row = s->tab == 0 ? t.b : t.d;
+    Layout_GetPartPos(itemMenu->l50, Layout_FindPart(itemMenu->l50, (int)g_ItemMenuSharCsr00Part), &pos);
+    Color c = Layout_GetPartColorNamed(itemMenu->l50, g_ItemMenuSharCsr00Part);
+    Data t = itemMenu->d;
+    int row = itemMenu->tab == 0 ? t.b : t.d;
     Pos2 off(-1.0f, (float)row * 21.0f);
     Pos2 at = Vfpu_Vec2Add(pos, off);
     out = at;
-    s->ind.pos = out;
+    itemMenu->ind.pos = out;
     {
         Pos2 z;
     }
-    s->ind.SetColor(c);
+    itemMenu->ind.SetColor(c);
     Pos2 p1(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, (int)g_ItemMenuCodeIcon01Part), &p1);
-    Color c1 = Layout_GetPartColorNamed(s->l50, g_ItemMenuCodeIcon01Part);
+    Layout_GetPartPos(itemMenu->l50, Layout_FindPart(itemMenu->l50, (int)g_ItemMenuCodeIcon01Part), &p1);
+    Color c1 = Layout_GetPartColorNamed(itemMenu->l50, g_ItemMenuCodeIcon01Part);
     Pos2 p2(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, (int)g_ItemMenuSharColonPart), &p2);
-    Color c2 = Layout_GetPartColorNamed(s->l50, g_ItemMenuSharColonPart);
+    Layout_GetPartPos(itemMenu->l50, Layout_FindPart(itemMenu->l50, (int)g_ItemMenuSharColonPart), &p2);
+    Color c2 = Layout_GetPartColorNamed(itemMenu->l50, g_ItemMenuSharColonPart);
     for (int i = 0; i < 2; i++) {
-        s->pair[i].a.pos = p1;
+        itemMenu->pair[i].a.pos = p1;
         p1.y += 21.0f;
-        s->pair[i].a.SetAlpha(c1.v);
-        s->pair[i].b.pos = p2;
+        itemMenu->pair[i].a.SetAlpha(c1.v);
+        itemMenu->pair[i].b.pos = p2;
         p2.y += 21.0f;
-        s->pair[i].b.SetAlpha(c2.v);
+        itemMenu->pair[i].b.SetAlpha(c2.v);
     }
-    Color c3 = Layout_GetPartColorNamed(s->l50, g_ItemMenuShar32x3206Part);
-    ScrollBar_SetAlphaFromColor((ScrollBar *)s->scrollBar, c3.v);
+    Color c3 = Layout_GetPartColorNamed(itemMenu->l50, g_ItemMenuShar32x3206Part);
+    ScrollBar_SetAlphaFromColor((ScrollBar *)itemMenu->scrollBar, c3.v);
     Pos2 p3(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, (int)g_ItemMenuShar32x3206Part), &p3);
-    ScrollBar_SetPos(s->scrollBar, &p3);
-    ScrollBar_Update((BarData *)s->scrollBar);
-    if (s->finished == 1)
+    Layout_GetPartPos(itemMenu->l50, Layout_FindPart(itemMenu->l50, (int)g_ItemMenuShar32x3206Part), &p3);
+    ScrollBar_SetPos(itemMenu->scrollBar, &p3);
+    ScrollBar_Update((BarData *)itemMenu->scrollBar);
+    if (itemMenu->finished == 1)
         ItemMenu_Close();
 }

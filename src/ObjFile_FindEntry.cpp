@@ -10,7 +10,7 @@ struct N {
 
 extern "C" ObjFileList g_ObjFileList;
 
-extern "C" N *ObjFile_FindEntry(const char *s)
+extern "C" void *ObjFile_FindEntry(const char *s)
 {
     N *n;
     for (n = ((N *)g_ObjFileList.first); n; n = n->next) {

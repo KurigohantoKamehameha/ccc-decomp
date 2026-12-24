@@ -1,18 +1,20 @@
 #ifndef GAME_CHARA_PACK_FUNCS_H
 #define GAME_CHARA_PACK_FUNCS_H
 
-union CharaPackEntry;
-struct CharaPackInfo;
-struct CharaPackVector;
-struct Entry;
+typedef union CharaPackEntry CharaPackEntry;
+typedef struct CharaPackInfo CharaPackInfo;
+typedef struct CharaPackVector CharaPackVector;
+typedef struct CharaPackView CharaPackView;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int CharaPack_CreateEntries(void);
 CharaPackEntry *CharaPack_FindByCharaId(int id);
 int CharaPack_GetAltData(int id);
 int CharaPack_HasCharaId(int id);
 int CharaPack_IsRequestComplete(CharaPackInfo *charaPackInfo, int b, int c, int d);
-void CharaPack_Release(Entry *e);
+void CharaPack_Release(CharaPackView *e);
 void CharaPack_Release2(CharaPackEntry *charaPackEntry);
 void CharaPack_Release2ByCharaId(int id);
 void CharaPack_ReleaseByCharaId(int id);
@@ -32,6 +34,8 @@ void CharaPack_SetScriptMarker(int id, int value);
 void CharaPack_Spawn(int a, int b, int character, int kind, int f, int g, unsigned char h, int i, int j, int k, int variant, int m, int spawn, unsigned char o, unsigned char p, unsigned char immediate, unsigned char skipPack, unsigned char s, unsigned char t);
 void CharaPack_UnloadByCharaId(int id);
 void CharaPack_UpdateAll(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

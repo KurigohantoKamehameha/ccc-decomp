@@ -7,24 +7,24 @@ template <class T> struct R {
     R(T *q) : p(q) {}
 };
 
-struct O {
+struct EffectList {
     Effect *arr;
     int n;
     int used;
 };
 
-extern "C" void EffectList_Delete(O *o, Effect *e)
+extern "C" void EffectList_Delete(EffectList *effectList, Effect *e)
 {
     int i;
-    if (o == 0 || o->arr == 0 || e == 0)
+    if (effectList == 0 || effectList->arr == 0 || e == 0)
         return;
-    for (i = 0; i < o->n; i++) {
-        if (&o->arr[i] == e) {
-            R<O> r(o);
-            Effect_Release(&o->arr[i]);
+    for (i = 0; i < effectList->n; i++) {
+        if (&effectList->arr[i] == e) {
+            R<EffectList> r(effectList);
+            Effect_Release(&effectList->arr[i]);
             int z = 0;
             int k = r.p->used - 1;
-            O *q = r.p;
+            EffectList *q = r.p;
             q->used = k;
             if (k >= 0)
                 z = k;

@@ -1,11 +1,13 @@
 #ifndef GAME_FIELD_EFFECT_FUNCS_H
 #define GAME_FIELD_EFFECT_FUNCS_H
 
-struct Actor;
-struct Effect;
-struct Vec3WA;
+typedef struct Actor Actor;
+typedef struct Effect Effect;
+typedef struct Vec3WA Vec3WA;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void FieldEffect_Add(int a);
 int FieldEffect_Attach(Actor *actor, int b, int c, int d, float arg4);
 void FieldEffect_Clear(void);
@@ -43,6 +45,8 @@ int FieldEffect_UpdateMode5(int x, float *p);
 int FieldEffect_UpdateMode6(int x, float *p);
 int FieldEffect_UpdateMode7(int x, float *p);
 int FieldEffect_UpdateTimeScale(Effect *p0, void *p1Arg);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

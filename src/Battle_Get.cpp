@@ -1,6 +1,7 @@
+struct Battle;
 extern "C" int g_Battle;
 
-extern "C" int Battle_Get(void)
+extern "C" Battle *Battle_Get(void)
 {
-    return g_Battle;
+    return (Battle *)g_Battle;
 }

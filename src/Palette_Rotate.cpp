@@ -3,7 +3,6 @@
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef unsigned char u8;
 
 #define ROTATE(T)                                                                                                      \
     {                                                                                                                  \
@@ -24,7 +23,7 @@ typedef unsigned char u8;
         }                                                                                                              \
     }
 
-extern "C" void Palette_Rotate(Palette *p, u8 row, u8 start, u8 count, u8 back)
+extern "C" void Palette_Rotate(Palette *p, unsigned char row, unsigned char start, unsigned char count, unsigned char back)
 {
     int from = start, to;
     if (count == 0)

@@ -13,7 +13,7 @@
 #include "game/bpt_funcs.h"
 struct Item;
 
-struct Obj {
+struct FieldScene {
     int f0;
     List<Item *> l;
     char p8[0x54 - 8];
@@ -23,18 +23,18 @@ struct Obj {
     int f1EC;
 };
 
-extern "C" void *Task_GetChild(Obj *, int);
+extern "C" void *Task_GetChild(FieldScene *, int);
 extern "C" void Task_SetEnabled(void *, unsigned char);
 extern "C" void Task_SetPriority(void *, int);
 extern "C" void *g_RootTask;
 
-extern "C" void FieldScene_Init(Obj *o)
+extern "C" void FieldScene_Init(FieldScene *fieldScene)
 {
     Choice_Open();
     Select_Open();
     Bpt_Create();
-    o->pointTable = 0;
-    o->pointNames = 0;
+    fieldScene->pointTable = 0;
+    fieldScene->pointNames = 0;
     BgField_Create();
     FieldTrigger_Init();
     FieldAsset_InitCollisions();
@@ -44,9 +44,9 @@ extern "C" void FieldScene_Init(Obj *o)
     Backlog_Create();
     ScreenFx_Reset();
     Chara_InitCommon();
-    for (int i = 0; i < (int)o->l.size(); i++)
-        Task_SetEnabled(Task_GetChild(o, i), 0);
-    o->f1EC = 0;
-    Task_AddChild((int)(g_RootTask), (int)(o));
-    Task_SetPriority(o, 3);
+    for (int i = 0; i < (int)fieldScene->l.size(); i++)
+        Task_SetEnabled(Task_GetChild(fieldScene, i), 0);
+    fieldScene->f1EC = 0;
+    Task_AddChild((int)(g_RootTask), (int)(fieldScene));
+    Task_SetPriority(fieldScene, 3);
 }

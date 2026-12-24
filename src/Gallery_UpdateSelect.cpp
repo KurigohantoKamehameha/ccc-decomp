@@ -12,7 +12,7 @@ struct Info {
     int Index() const { return a * 2 + b; }
 };
 
-struct S {
+struct Gallery {
     char p[0x100];
     char state[0x14];
     Info info;
@@ -24,74 +24,74 @@ extern const MethodValue Gallery_UpdatePrevPage_method, Gallery_UpdateNextPage_m
 void Gallery_SetState(void *, const MethodValue &, bool);
 }
 
-extern "C" void Gallery_UpdateSelect(S *s)
+extern "C" void Gallery_UpdateSelect(Gallery *gallery)
 {
-    Info *cur = &s->info;
+    Info *cur = &gallery->info;
     if (MenuInput_IsCrossPressed(1)) {
-        Gallery_SetState(s->state, Gallery_UpdateClose_method, false);
+        Gallery_SetState(gallery->state, Gallery_UpdateClose_method, false);
     } else if (MenuInput_IsCirclePressed(-1)) {
         int e = cur->e, idx = cur->Index();
-        if (Gallery_GetEntryPath((int)s, e, idx)) {
+        if (Gallery_GetEntryPath((int)gallery, e, idx)) {
             Se_Play(3);
-            Gallery_SetState(s->state, Gallery_UpdateView_method, false);
+            Gallery_SetState(gallery->state, Gallery_UpdateView_method, false);
         } else {
-            int id = Gallery_GetEntryMovie((int)s, e, idx);
+            int id = Gallery_GetEntryMovie((int)gallery, e, idx);
             if (id >= 0) {
                 Se_Play(3);
-                Info t = s->info;
+                Info t = gallery->info;
                 t.g = id;
-                Gallery_SetParam((Sequence *)s->state, (const GalleryScreenParams *)&t);
-                Gallery_SetState(s->state, Gallery_UpdateMovie_method, false);
+                Gallery_SetParam((Sequence *)gallery->state, (const GalleryScreenParams *)&t);
+                Gallery_SetState(gallery->state, Gallery_UpdateMovie_method, false);
             } else
                 Se_Play(7);
         }
     } else {
         bool ch = false;
-        Info t = s->info;
+        Info t = gallery->info;
         int a = t.a, b = t.b, e = t.e;
         if (MenuInput_IsLPressed(1)) {
             t.c = 0;
             t.d = 0;
-            Gallery_SetState(s->state, Gallery_UpdatePrevPage_method, false);
+            Gallery_SetState(gallery->state, Gallery_UpdatePrevPage_method, false);
             if (--t.e < 0)
                 t.e = 5;
-            Gallery_SetParam((Sequence *)s->state, (const GalleryScreenParams *)&t);
+            Gallery_SetParam((Sequence *)gallery->state, (const GalleryScreenParams *)&t);
             ch = true;
         } else if (MenuInput_IsRPressed(1)) {
             t.c = 0;
             t.d = 0;
-            Gallery_SetState(s->state, Gallery_UpdateNextPage_method, false);
+            Gallery_SetState(gallery->state, Gallery_UpdateNextPage_method, false);
             if (++t.e >= 6)
                 t.e = 0;
-            Gallery_SetParam((Sequence *)s->state, (const GalleryScreenParams *)&t);
+            Gallery_SetParam((Sequence *)gallery->state, (const GalleryScreenParams *)&t);
             ch = true;
         } else {
             if (MenuInput_SelectLeftRightRepeat(&t.a, 2, 0, 1)) {
                 if (a == 0 && t.a == 2) {
-                    Gallery_SetState(s->state, Gallery_UpdatePrevPage_method, false);
+                    Gallery_SetState(gallery->state, Gallery_UpdatePrevPage_method, false);
                     if (--t.e < 0)
                         t.e = 5;
                     ch = true;
                 } else if (a == 2 && t.a == 0) {
-                    Gallery_SetState(s->state, Gallery_UpdateNextPage_method, false);
+                    Gallery_SetState(gallery->state, Gallery_UpdateNextPage_method, false);
                     if (++t.e >= 6)
                         t.e = 0;
                     ch = true;
                 }
-                Gallery_SetParam((Sequence *)s->state, (const GalleryScreenParams *)&t);
+                Gallery_SetParam((Sequence *)gallery->state, (const GalleryScreenParams *)&t);
             }
             if (MenuInput_SelectUpDownWrap((Selection *)&t.b, 1, 0))
-                Gallery_SetParam((Sequence *)s->state, (const GalleryScreenParams *)&t);
+                Gallery_SetParam((Sequence *)gallery->state, (const GalleryScreenParams *)&t);
         }
         if (ch) {
-            Info n = s->info;
+            Info n = gallery->info;
             n.c = n.a;
             n.d = n.b;
             n.f = n.e;
             n.a = a;
             n.b = b;
             n.e = e;
-            Gallery_SetParam((Sequence *)s->state, (const GalleryScreenParams *)&n);
+            Gallery_SetParam((Sequence *)gallery->state, (const GalleryScreenParams *)&n);
         }
     }
 }

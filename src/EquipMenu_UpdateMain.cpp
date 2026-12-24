@@ -75,7 +75,7 @@ struct Chunk {
     char p[0x14];
 };
 
-struct S {
+struct EquipMenuView {
     char p[0x50];
     Layout l50;
     Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2];
@@ -102,7 +102,7 @@ void Task_SetState(Phase *, const Handler *, int);
 int Equip_IsSame(EquipEntry *, int);
 }
 
-extern "C" void EquipMenu_UpdateMain(S *menu)
+extern "C" void EquipMenu_UpdateMain(EquipMenuView *menu)
 {
     switch (menu->t.phase) {
     case 0: {

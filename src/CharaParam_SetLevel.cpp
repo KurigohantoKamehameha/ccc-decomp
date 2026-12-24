@@ -2,23 +2,23 @@
 #include "game/master_param_funcs.h"
 #include "game/servant_param_funcs.h"
 
-typedef struct S {
+typedef struct CharaParamView {
     short f0;
     short level;
-} S;
+} CharaParamView;
 
 struct H {
-    S *p;
+    CharaParamView *p;
     int v;
 
-    H(S *s)
+    H(CharaParamView *s)
     {
         v = -1;
         p = s;
     }
 };
 
-extern "C" void CharaParam_SetLevel(int level, int b, S *s)
+extern "C" void CharaParam_SetLevel(int level, int b, CharaParamView *s)
 {
     ServantParam_SetLevel(level, (ServantParam *)b);
     if (s) {

@@ -14,7 +14,7 @@ struct D {
     unsigned char c[4];
 };
 
-struct E {
+struct Emitter {
     Vec3 *z() { return (Vec3 *)f0; }
 
     float *f0;
@@ -28,7 +28,7 @@ extern "C" {
 void EffectScreen_DrawDistortion(Vec3 *, Vec3 *, unsigned, int);
 }
 
-extern "C" void Particle_DrawKind6(Particle *o, E *emitter)
+extern "C" void Particle_DrawKind6(Particle *o, Emitter *emitter, int arg2)
 {
     Vec3 size = o->scale;
     Vec3 scr;

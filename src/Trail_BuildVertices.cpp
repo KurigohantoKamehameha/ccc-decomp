@@ -10,13 +10,13 @@ typedef struct Seg {
     unsigned char on;
 } Seg;
 
-typedef struct Vtx {
+typedef struct TrailView {
     float pos[3];
     char pad[8];
     unsigned char a;
-} Vtx;
+} TrailView;
 
-int Trail_BuildVertices(Trail *t, Vtx *v, Rgba *rgba)
+int Trail_BuildVertices(Trail *t, TrailView *v, Rgba *rgba, int arg3)
 {
     float inv = 0.0f;
     int cnt = 0;

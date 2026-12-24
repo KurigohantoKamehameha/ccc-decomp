@@ -4,7 +4,7 @@
 
 struct A;
 
-struct D {
+struct DamageView {
     int preview, power;
     bool crit;
     int damage, mp, reduction;
@@ -62,7 +62,7 @@ inline int Range(const int &a, int b, int c)
     return Random_Range(a, b, c);
 }
 
-extern "C" int Damage_CalcPhysical(A *actor, A *b, D *d)
+extern "C" int Damage_CalcPhysical(void *actor, void *b, DamageView *d)
 {
     float zero = 0.0f;
     float atk = Chara_GetStrength((Actor *)actor);
@@ -70,7 +70,7 @@ extern "C" int Damage_CalcPhysical(A *actor, A *b, D *d)
         atk = (atk - 128.0f) * 0.25f + 128.0f;
     float lv = Chara_GetLevel((Actor *)actor) + atk;
     atk = lv * Chara_GetLevel((Actor *)actor) * 0.125f + atk;
-    float def = Def(b) * 0.001953125f;
+    float def = Def((A *)b) * 0.001953125f;
     float total = atk * def;
     float rate = d->multiplier;
     if (rate == -1.0f)

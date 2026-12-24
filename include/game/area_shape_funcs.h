@@ -1,12 +1,14 @@
 #ifndef GAME_AREA_SHAPE_FUNCS_H
 #define GAME_AREA_SHAPE_FUNCS_H
 
-struct Actor;
-struct AreaShape;
-struct DesignMarker;
-struct FieldObj;
+typedef struct Actor Actor;
+typedef struct AreaShape AreaShape;
+typedef struct DesignMarker DesignMarker;
+typedef struct FieldObj FieldObj;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void AreaShape_Add(DesignMarker *designMarker);
 int AreaShape_Delete(AreaShape *areaShape);
 void AreaShape_DeleteAll(void);
@@ -23,6 +25,8 @@ void AreaShape_LinkObjects(void);
 AreaShape *AreaShape_New(void *shape);
 int AreaShape_RemoveGroup(void *a, int k);
 void AreaShape_SetActive(unsigned int param_1, int param_2);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

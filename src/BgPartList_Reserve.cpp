@@ -39,7 +39,7 @@ inline T *Get(unsigned int n)
     return n ? (T *)Mem_New(n * sizeof(T)) : 0;
 }
 
-struct Vec {
+struct BgPartList {
     T *start, *finish, *eos;
 
     unsigned int size() const { return finish - start; }
@@ -61,7 +61,7 @@ struct Vec {
     }
 };
 
-extern "C" void BgPartList_Reserve(Vec *v, unsigned int n)
+extern "C" void BgPartList_Reserve(BgPartList *v, unsigned int n)
 {
     if (v->capacity() < n) {
         const unsigned int old = v->size();

@@ -30,8 +30,11 @@ import readability
 ROOT = matches.ROOT
 STATE = ROOT + '/build/module_headers.json'
 INC = ROOT + '/include/game/'
-PRIM = set('void char short int long float double unsigned signed bool'.split())
+PRIM = set('void char short int long float double unsigned signed bool AnyVec3'.split())
+CPP_OPEN = '#ifdef __cplusplus\nextern "C" {\n#endif\n'
+CPP_CLOSE = '#ifdef __cplusplus\n}\n#endif\n'
 OLD = ('funcs.h', 'protos.h')
+HAND = ('actor_funcs.h', 'actor_mgr_funcs.h', 'layout_funcs.h', 'psp_funcs.h', 'libc_funcs.h')
 STD = '''void *memset(void *dst, int value, unsigned int size);
 void *memcpy(void *dst, const void *src, unsigned int size);
 void *memmove(void *dst, const void *src, unsigned int size);
@@ -154,7 +157,7 @@ class Scan:
         self.rows = matches.load()
         self.tags = tags()
         self.vecs = {t for t, (k, h) in self.tags.items() if h.startswith('vec') or h == 'mat4_axes.h'}
-        self.names, seen = {}, set()
+        self.names, seen, bodies = {}, set(), collections.defaultdict(set)
         for p, r in self.rows.items():
             n = os.path.basename(p).rsplit('.', 1)[0]
             if readability.is_game(p, r[0]) and re.match(r'[A-Z]\w*_\w', n):
@@ -162,8 +165,11 @@ class Scan:
                 for m in re.finditer(r'(?m)^(struct|union)(?: __attribute__\(\(.*?\)\)\))? ([A-Z]\w{3,})[^;(\n]*\{', open(ROOT + '/' + p).read()):
                     if m[2] not in self.tags and re.search('[a-z]', m[2]):
                         seen.add((m[2], m[1]))
+                        bodies[m[2]].add(p)
+        mods = {n.split('_')[0] for n in self.names}
         both = {n for n, k in seen if k == 'struct'} & {n for n, k in seen if k == 'union'}
         seen = {(n, k) for n, k in seen if n not in both}
+        seen = {(n, k) for n, k in seen if len(bodies[n]) == 1 or n in mods or re.match('[A-Z][a-z0-9]+[A-Z]', n)}
         self.private = {n for n, _ in seen}
         self.tags.update({n: (k, '') for n, k in sorted(seen)})
         self.libs = {os.path.basename(p).rsplit('.', 1)[0] for p, r in self.rows.items() if not readability.is_game(p, r[0])}
@@ -176,7 +182,7 @@ class Scan:
         if t.startswith('fp:'):
             return all(w in PRIM or w in self.tags or w in ('const',) for w in re.findall(r'[A-Za-z_]\w*', t[3:]))
         b = base(re.sub(r'\b(unsigned|signed|short|long|int|char)\b', '', t))
-        return b == '' or b in PRIM or (b in self.tags and t.endswith(('*', '&')))
+        return b == '' or b in PRIM or b in self.tags
 
     def pick(self, votes, own):
         """One type for a parameter or result, from a Counter of types and the definition's own type."""
@@ -226,12 +232,13 @@ def collect(sc):
         if m and n in sc.names:
             defs[n] = (squash(m[2]), params(m[4]) or [])
     fixed = {}
-    for h in glob.glob(INC + '*.h'):
+    for h in sorted(glob.glob(INC + '*.h'), key=lambda h: (os.path.basename(h) in HAND, h)):
         if os.path.basename(h) in OLD:
             continue
         for m in decl.finditer(open(h).read()):
             if m[3] in everything:
                 fixed[m[3]] = (squash(m[2]), params(m[4]) or [], os.path.basename(h))
+    fixed = {n: v for n, v in fixed.items() if n not in defs or sc.known(v[0]) and all(sc.known(x[0]) for x in v[1])}
     return votes, defs, fixed
 
 
@@ -324,6 +331,10 @@ def nice_name(t, old, text):
     return old + '_'
 
 
+def head_of(text, m):
+    return text[m.start():m.end()]
+
+
 def def_job(job):
     name, path, flags, sig, own, tg = job
     ret, ps, void = sig
@@ -349,6 +360,21 @@ def def_job(job):
         m = re.search(HEAD % re.escape(name) + r'(?=\{)', text)
         a, b = body_of(text, m.start())
     plan = []
+    for i, ((ot, on), (t, n)) in enumerate(zip(ownps, ps)):
+        old, new = base(ot), base(t)
+        if not ot.endswith('*') or old == new or not re.search(r'(?m)^(?:typedef )?(?:struct|union)\b[^;{\n]*\b%s\b[^;\n]*\n?\{' % old, text):
+            continue
+        if new in ('void', 'char', 'int') and i == 0:
+            new = name.split('_')[0]
+        for new in (new, name.split('_')[0] + 'View'):
+            if new not in PRIM and not re.search(r'\b%s\b' % new, lm.expand(re.sub(r'#include "game/\w+_funcs.h"\n', '', text)).replace('struct %s;' % new, '').replace(head_of(text, m), '')):
+                alt = re.sub(r'\b%s\b' % old, new, re.sub(r'(?m)^struct %s;\n' % new, '', text))
+                if adopt_types.compare(name, alt, flags)[0]:
+                    open(ROOT + '/' + path, 'w').write(alt)
+                    fresh = lambda x: re.sub(r'\b%s\b' % old, new, x)
+                    own2 = (fresh(ownret), [[fresh(a), b] for a, b in ownps])
+                    ps2 = [[own2[1][k][0] if base(own2[1][k][0]) == new else q[0], q[1]] if k < len(own2[1]) else q for k, q in enumerate(ps)]
+                    return def_job((name, path, flags, (own2[0] if base(ownret) == old else ret, ps2, void), own2, dict(tg, **{new: ('struct', '')})))
 
     def add(r, types, nice, casts, b0):
         ps2, b1, local = [], b0, ''
@@ -393,7 +419,8 @@ def def_job(job):
             ok, why = adopt_types.compare(name, new, flags)
             if ok or not why.startswith('compile'):
                 break
-            f = adopt_decls.fix(new, lmrun.compile_src(lm.expand(new), flags, 'p')[1])
+            log = lmrun.compile_src(lm.expand(new), flags, 'p')[1]
+            f = pass_on(new, name, log) or adopt_decls.fix(new, log)
             if f is None:
                 break
             new = f
@@ -424,6 +451,9 @@ def write(sc, sigs, fixed):
     mods = collections.defaultdict(dict)
     for name, (ret, ps) in sigs.items():
         ps = [tuple(p) for p in ps]
+        home = fixed.get(name, ('', '', ''))[2]
+        if home in HAND and home != header_of(module_of(name, sc)):
+            continue
         if not sc.known(ret) or not all(sc.known(t) for t, _ in ps):
             continue
         mods[module_of(name, sc)][name] = proto(name, ret, ps) + ';'
@@ -436,14 +466,23 @@ def write(sc, sigs, fixed):
             for n in funcs:
                 if n in fixed:
                     where[n] = fixed[n][2]
+                else:
+                    print('not in %s: %s' % (header_of(mod), funcs[n]))
             continue
         use = set()
         for l in funcs.values():
             use |= {t for t in re.findall(r'\b[A-Z]\w*\b', re.sub(r'\w+\(', '(', l, count=1)) if t in sc.tags}
         guard = 'GAME_%s_FUNCS_H' % snake(mod).upper()
         out = '#ifndef %s\n#define %s\n\n' % (guard, guard)
-        out += ''.join('%s %s;\n' % (sc.tags[t][0], t) for t in sorted(use)) + ('\n' if use else '')
-        out += 'extern "C" {\n' + '\n'.join(funcs[n] for n in sorted(funcs)) + '\n}\n\n#endif\n'
+        out += ''.join('typedef %s %s %s;\n' % (sc.tags[t][0], t, t) for t in sorted(use)) + ('\n' if use else '')
+        plain = [n for n in sorted(funcs) if not re.search(r'&|\bbool\b', funcs[n])]
+        cpp = [n for n in sorted(funcs) if n not in plain]
+        out += CPP_OPEN + ''.join(funcs[n] + '\n' for n in plain)
+        if cpp:
+            out += '#ifdef __cplusplus\n' + ''.join(funcs[n] + '\n' for n in cpp) + '}\n#endif\n'
+        else:
+            out += CPP_CLOSE
+        out += '\n#endif\n'
         open(path, 'w').write(out)
         for n in funcs:
             where[n] = header_of(mod)
@@ -517,7 +556,7 @@ def adopt_text(text, name, use, where, sigs, tg):
     gone = set()
     for h in use:
         if os.path.exists(INC + h):
-            gone |= set(re.findall(r'(?m)^(?:struct|union) (\w+);$', open(INC + h).read()))
+            gone |= set(re.findall(r'(?m)^(?:typedef )?(?:struct|union) (\w+)(?: \1)?;$', open(INC + h).read()))
     names = {n for n in where if where[n] in use}
     hit = '|'.join(sorted({n for n in re.findall(r'\b\w+(?=\s*\()', text) if n in names}, key=len, reverse=True))
     if hit:
@@ -528,7 +567,7 @@ def adopt_text(text, name, use, where, sigs, tg):
         text = re.sub(r'(?m)^extern "C" (?=[^\n;={]*\b%s\()' % name, '', text)
     if 'funcs.h' in use:
         text = re.sub(r'#include "game/(?:funcs|protos)\.h"\n', '', text)
-    text = re.sub(r'(?m)^(?:struct|union) (\w+);\n', lambda m: '' if m[1] in gone else m[0], text)
+    text = re.sub(r'(?m)^(?:typedef )?(?:struct|union) (\w+)(?: \1)?;\n', lambda m: '' if m[1] in gone else m[0], text)
     text = re.sub(r'(?:extern )?extern "C" \{\s*\}\n*|extern "C" \{\s*\}\n*', '', text)
     text = re.sub(r'(extern "C" \{)\n\n+', r'\1\n', text)
     inc = ''.join('#include "game/%s"\n' % h for h in sorted(use) if h != 'funcs.h' and '"game/%s"' % h not in text)
@@ -561,7 +600,7 @@ def adopt_job(job):
     use = {h for h in use if '"game/%s"' % h not in text or re.search(HEAD % '|'.join(n for n in called if where.get(n) == h) + ';', text)}
     if re.search(r'"game/(funcs|protos)\.h"', text):
         use.add('funcs.h')
-    if not use or not path.endswith('.cpp'):
+    if not use:
         return path, 0, sorted(use), ''
     ok, new, why = settle(name, adopt_text(text, name, use, where, sigs, tg), flags)
     if ok:
@@ -590,6 +629,7 @@ def main():
     ap.add_argument('steps', nargs='+', choices=('scan', 'defs', 'write', 'adopt'))
     ap.add_argument('--range', nargs=2, default=('0', 'FFFFFFFF'))
     ap.add_argument('--files', default='')
+    ap.add_argument('--trust', default='^$', help='functions whose definition was edited by hand and beats the header')
     a = ap.parse_args()
     lo, hi = (int(x, 16) for x in a.range)
     sc = Scan()
@@ -598,9 +638,15 @@ def main():
     if 'scan' in a.steps:
         votes, defs, fixed = collect(sc)
         st = {'own': defs, 'fixed': fixed, 'plan': {}, 'sigs': {}}
-        for n in set(votes) | set(defs):
+        for n in set(votes) | set(defs) | set(fixed):
             if n in fixed:
-                st['sigs'][n] = fixed[n][:2]
+                mine = defs.get(n)
+                names = [[q[0], q[1] or (mine[1][k][1] if mine and k < len(mine[1]) else '')] for k, q in enumerate(fixed[n][1])]
+                st['sigs'][n] = [fixed[n][0], names]
+                if mine and re.search(a.trust, n):
+                    st['sigs'][n] = mine
+                elif mine and fixed[n][2] not in HAND and [mine[0]] + [q[0] for q in mine[1]] != [fixed[n][0]] + [q[0] for q in names]:
+                    st['plan'][n] = fixed[n][0], names, False
             elif n in sc.libs and n not in defs:
                 st['sigs'][n] = signature(sc, n, votes[n], None)[:2]
             elif n in defs:

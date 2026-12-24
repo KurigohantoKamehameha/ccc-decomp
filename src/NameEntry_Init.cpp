@@ -31,7 +31,7 @@ struct Ent {
     int a, b, id;
 };
 
-struct S {
+struct NameEntryView {
     char p[0x44];
     void *vt;
     int files[6];
@@ -64,7 +64,7 @@ void Task_Ctor(void *, int);
 void NameEntryRes_Ctor(void *);
 void ScrollBar_Ctor(void *);
 void NameEntryState_Ctor(void *);
-void Task_AddChild(void *, S *);
+void Task_AddChild(void *, NameEntryView *);
 void ScrollBar_SetupEx(void *, float, float, int, float, int, int, int);
 void ScrollBar_SetPos(void *, const char *);
 void ScrollBar_SetAdditive(void *);
@@ -89,7 +89,7 @@ enum {
     OK
 };
 
-extern "C" S *NameEntry_Init(S *s)
+extern "C" NameEntryView *NameEntry_Init(NameEntryView *s)
 {
     Task_Ctor(s, 0);
     s->vt = NameEntry_vtable;

@@ -1,10 +1,12 @@
 #ifndef GAME_SCROLL_BAR_FUNCS_H
 #define GAME_SCROLL_BAR_FUNCS_H
 
-struct BarData;
-struct ScrollBar;
+typedef struct BarData BarData;
+typedef struct ScrollBar ScrollBar;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void *ScrollBar_Ctor(ScrollBar *bar);
 void ScrollBar_Draw(ScrollBar *bar);
 void ScrollBar_DrawRect(ScrollBar *bar, int color, float x, float y, float dx, float dy);
@@ -28,6 +30,8 @@ void ScrollBar_SwapState(ScrollBar *state);
 void ScrollBar_ToEnd(ScrollBar *bar);
 void ScrollBar_ToTop(ScrollBar *bar);
 void ScrollBar_Update(BarData *arg0);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

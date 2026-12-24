@@ -1,12 +1,14 @@
 #ifndef GAME_EFFECT_CAMERA_FUNCS_H
 #define GAME_EFFECT_CAMERA_FUNCS_H
 
-struct Mat4;
-struct Mat44;
-struct Vec3;
-struct Vec4;
+typedef struct Mat4 Mat4;
+typedef struct Mat44 Mat44;
+typedef struct Vec3 Vec3;
+typedef struct Vec4 Vec4;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 Mat44 *EffectCamera_GetBasis(Mat44 *a0);
 Vec3 *EffectCamera_GetEye(Vec3 *out);
 float EffectCamera_GetFov(void);
@@ -18,6 +20,8 @@ void *EffectCamera_GetView(void *p0);
 float EffectCamera_LoadFar(float *p0);
 float EffectCamera_LoadNear(float *p0);
 Vec3 *EffectCamera_ProjectPoint(Vec3 *out, Vec3 *in);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

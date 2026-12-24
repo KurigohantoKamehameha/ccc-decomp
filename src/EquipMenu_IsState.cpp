@@ -2,7 +2,7 @@
 struct O;
 extern "C" bool EquipMenu_StateRefEquals(struct O *, const struct MethodPtr *);
 
-extern "C" bool EquipMenu_IsState(void *s, MethodPtr v)
+extern "C" bool EquipMenu_IsState(int *s, MethodPtr v)
 {
     struct MethodPtr x, y;
     y = v;

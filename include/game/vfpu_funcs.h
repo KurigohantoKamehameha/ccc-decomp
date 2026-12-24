@@ -1,18 +1,20 @@
 #ifndef GAME_VFPU_FUNCS_H
 #define GAME_VFPU_FUNCS_H
 
-struct Mat4;
-struct Mat44A;
-struct Mat4A;
-struct Pos2;
-struct Vec2;
-struct Vec2A;
-struct Vec2WA;
-struct Vec3;
-struct Vec4;
-struct Vec4A;
+typedef struct Mat4 Mat4;
+typedef struct Mat44A Mat44A;
+typedef struct Mat4A Mat4A;
+typedef struct Pos2 Pos2;
+typedef struct Vec2 Vec2;
+typedef struct Vec2A Vec2A;
+typedef struct Vec2WA Vec2WA;
+typedef struct Vec3 Vec3;
+typedef struct Vec4 Vec4;
+typedef struct Vec4A Vec4A;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 float Vfpu_Cosf(float);
 float Vfpu_Fabsf(float);
 void Vfpu_Mat2Identity(void *);
@@ -38,6 +40,7 @@ Pos2 *Vfpu_Vec2Add(const void *, const void *);
 void Vfpu_Vec2Lerp(Vec3 *, void *, void *, float);
 void Vfpu_Vec2Normalize(Vec2WA *, const Vec2WA *);
 Vec2A *Vfpu_Vec2Scale(const void *, const Vec2A *);
+Vec2WA Vfpu_Vec2Sub(const void *, const void *);
 void Vfpu_Vec3Add(void *out, const void *a, const void *b);
 void Vfpu_Vec3Copy(Vec3 *, const Vec3 *);
 void Vfpu_Vec3Cross(void *, const void *, const void *);
@@ -69,6 +72,8 @@ float sceVfpuScalarAcos(float);
 float sceVfpuScalarAtan(float);
 float sceVfpuScalarAtan2(float, float);
 void sceVfpuVector3Hermite(void *, void *, void *, void *, void *, float);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

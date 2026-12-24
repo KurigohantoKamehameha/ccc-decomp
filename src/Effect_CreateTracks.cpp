@@ -9,7 +9,7 @@ typedef struct E {
     unsigned short flag;
 } E;
 
-typedef struct O {
+typedef struct Effect {
     char *data;
     E *list;
     char p8[0x8A];
@@ -18,25 +18,25 @@ typedef struct O {
     char pD3;
     char pD4[4];
     float *pos;
-} O;
+} Effect;
 
-void Effect_CreateTracks(O *o)
+void Effect_CreateTracks(Effect *effect)
 {
-    E *list = o->list;
+    E *list = effect->list;
     E *e = list;
     float *src = 0;
     int any;
     int i;
     if (EffectList_GetLightOffset(e))
-        src = (float *)(o->data + EffectList_GetLightOffset(list));
+        src = (float *)(effect->data + EffectList_GetLightOffset(list));
     any = 0;
     i = 0;
     while (e->id != 0x4000) {
         if (i < 0x20) {
-            int r = EffectTrackPool_New((int)o->data, (int)e);
+            int r = EffectTrackPool_New((int)effect->data, (int)e);
             if (r >= 0) {
-                o->slot[i] = r;
-                o->count++;
+                effect->slot[i] = r;
+                effect->count++;
             }
             if (e->flag && !any)
                 any = 1;
@@ -45,11 +45,11 @@ void Effect_CreateTracks(O *o)
         i++;
     }
     if (any) {
-        o->pos = (float *)EffectHeap_New(0xF0);
+        effect->pos = (float *)EffectHeap_New(0xF0);
         if (src) {
-            o->pos[0] = src[0];
-            o->pos[1] = src[1];
-            o->pos[2] = src[2];
+            effect->pos[0] = src[0];
+            effect->pos[1] = src[1];
+            effect->pos[2] = src[2];
         }
     }
 }

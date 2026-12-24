@@ -109,7 +109,7 @@ struct Group {
     char p[0x810];
 };
 
-struct S {
+struct InfoMatrixView {
     char p[0x50];
     Layout l50, lB0, l110, l170;
     Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3];
@@ -124,7 +124,7 @@ struct S {
     int startChara;
 };
 
-extern "C" void InfoMatrix_UpdateOpen(S *matrix)
+extern "C" void InfoMatrix_UpdateOpen(InfoMatrixView *matrix)
 {
     Layout_Setup(&matrix->l50, 0x41F, 0x420, 0x13D, 0, true);
     Layout_SetFlags(&matrix->l50, g_LayoutHidden);

@@ -26,7 +26,7 @@ struct Item {
     int count;
 };
 
-struct Obj {
+struct DungeonSelect {
     char p0[0x50];
     Layout bg;
     Layout main;
@@ -48,7 +48,7 @@ bool DungeonSelect_IsState(void *, MethodPtr);
 void PopupDialog_Draw(void *);
 void Layout_SetPartOffsetNamed(void *, const char *, void *);
 void Layout_SetPartRgbNamed(void *, const char *, unsigned int);
-Item *DungeonSelect_GetFloor(Obj *, int);
+Item *DungeonSelect_GetFloor(DungeonSelect *, int);
 void Layout_ShowPartNamed(void *, const char *, int);
 void Layout_SetPartNamed(void *, const char *, int);
 int Var_Get(int);
@@ -65,43 +65,43 @@ static inline void Digit(Layout *l, const char *n, int d)
     Layout_SetPartNamed(l, n, 0x1340016 + d);
 }
 
-extern "C" void DungeonSelect_Draw(Obj *o)
+extern "C" void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
 {
-    if (DungeonSelect_IsState(o->state, DungeonSelect_UpdateIntro_method) ||
-        DungeonSelect_IsState(o->state, DungeonSelect_UpdateSelect_method) ||
-        DungeonSelect_IsState(o->state, DungeonSelect_UpdateOpen_method)) {
+    if (DungeonSelect_IsState(dungeonSelect->state, DungeonSelect_UpdateIntro_method) ||
+        DungeonSelect_IsState(dungeonSelect->state, DungeonSelect_UpdateSelect_method) ||
+        DungeonSelect_IsState(dungeonSelect->state, DungeonSelect_UpdateOpen_method)) {
         Sel sel;
         Sel *ps = &sel;
-        sel.a = o->sel.a;
-        sel.b = o->sel.b;
-        sel.c = o->sel.c;
-        FadeRect_Draw((FadeRect *)o->anim);
-        PopupDialog_Draw(o->popup);
+        sel.a = dungeonSelect->sel.a;
+        sel.b = dungeonSelect->sel.b;
+        sel.c = dungeonSelect->sel.c;
+        FadeRect_Draw((FadeRect *)dungeonSelect->anim);
+        PopupDialog_Draw(dungeonSelect->popup);
         V2 pos;
         V2 *pp = &pos;
         pos.x = pos.y = 0.0f;
         pos.y += sel.b * 19.0f;
-        Layout_SetPartOffsetNamed(&o->main, D_08A29504, &pos);
+        Layout_SetPartOffsetNamed(&dungeonSelect->main, D_08A29504, &pos);
         unsigned int ca = 0xFFD1DB29, cb = 0xFF4C4C06;
-        Layout_SetPartRgbNamed(&o->main, D_08A29508, *(sel.b ? &ca : &cb));
-        Layout_SetPartRgbNamed(&o->main, D_08A2950C, *(sel.b == 0 ? &ca : &cb));
-        int on = DungeonSelect_IsFloorCleared(o, sel.a);
+        Layout_SetPartRgbNamed(&dungeonSelect->main, D_08A29508, *(sel.b ? &ca : &cb));
+        Layout_SetPartRgbNamed(&dungeonSelect->main, D_08A2950C, *(sel.b == 0 ? &ca : &cb));
+        int on = DungeonSelect_IsFloorCleared(dungeonSelect, sel.a);
         for (unsigned int i = 0; i < 3; i++)
-            Layout_ShowPartNamed(&o->main, D_08A29510[i], on);
-        Item *it = DungeonSelect_GetFloor(o, sel.a);
+            Layout_ShowPartNamed(&dungeonSelect->main, D_08A29510[i], on);
+        Item *it = DungeonSelect_GetFloor(dungeonSelect, sel.a);
         if (it) {
             int n = it->count;
             if (n >= 100)
                 n = 99;
-            Digit(&o->main, D_089BCA50, n / 10);
-            Digit(&o->main, D_089BCA5C, n % 10);
+            Digit(&dungeonSelect->main, D_089BCA50, n / 10);
+            Digit(&dungeonSelect->main, D_089BCA5C, n % 10);
         }
         V2 size;
         V2 *psz = &size;
         size.x = 15.0f;
         size.y = 15.0f;
         int show = 0;
-        const char *txt = (const char *)DungeonSelect_GetFloorName(o, sel.a);
+        const char *txt = (const char *)DungeonSelect_GetFloorName(dungeonSelect, sel.a);
         if (Var_Get(0) < 0x46A)
             txt = 0;
         if (txt) {
@@ -109,8 +109,8 @@ extern "C" void DungeonSelect_Draw(Obj *o)
             p.x = 0.0f;
             p.y = 0.0f;
             Vec2WA *pp = &p;
-            int id = Layout_FindPart(&o->main, (int)D_089BCA68);
-            Layout_GetPartPos(&o->main, id, pp);
+            int id = Layout_FindPart(&dungeonSelect->main, (int)D_089BCA68);
+            Layout_GetPartPos(&dungeonSelect->main, id, pp);
             V2 t;
             V2 *pt = &t;
             t.x = p.x;
@@ -120,32 +120,32 @@ extern "C" void DungeonSelect_Draw(Obj *o)
             t.x += size.x;
             t.y += size.y * 0.5f;
             U k;
-            k.u = Layout_GetPartColorNamed(&o->main, D_089BCA68).u;
-            Layout_DrawText(&o->main, &t, &size, txt, k.u, 0, 3);
+            k.u = Layout_GetPartColorNamed(&dungeonSelect->main, D_089BCA68).u;
+            Layout_DrawText(&dungeonSelect->main, &t, &size, txt, k.u, 0, 3);
             show = 1;
         }
-        Layout_ShowPartNamed(&o->main, D_089BCA74, show);
-        Layout_ShowPartNamed(&o->main, D_089BCA68, show);
-        Layout_Draw(&o->bg);
-        Layout_Draw(&o->main);
+        Layout_ShowPartNamed(&dungeonSelect->main, D_089BCA74, show);
+        Layout_ShowPartNamed(&dungeonSelect->main, D_089BCA68, show);
+        Layout_Draw(&dungeonSelect->bg);
+        Layout_Draw(&dungeonSelect->main);
         {
-            int id = Layout_FindPart(&o->main, (int)D_089BCA80);
+            int id = Layout_FindPart(&dungeonSelect->main, (int)D_089BCA80);
             Vec2WA q;
             q.x = 0.0f;
             q.y = 0.0f;
-            Layout_GetPartPos(&o->main, id, &q);
+            Layout_GetPartPos(&dungeonSelect->main, id, &q);
             q.y += sel.b * 19.0f;
-            Rgba c = Layout_GetPartColorNamed(&o->main, D_08A29504).c;
+            Rgba c = Layout_GetPartColorNamed(&dungeonSelect->main, D_08A29504).c;
             c.b = 0xFF;
             c.g = 0xFF;
             c.r = 0xFF;
-            o->pos = q;
+            dungeonSelect->pos = q;
             Rgba e = c;
             U d;
             d.c = e;
-            for (int i = 0; i < o->n; i++)
-                Layout_SetPartColor(o->p130, i, d.u);
+            for (int i = 0; i < dungeonSelect->n; i++)
+                Layout_SetPartColor(dungeonSelect->p130, i, d.u);
         }
-        MenuIndicator_Draw(o->p130);
+        MenuIndicator_Draw(dungeonSelect->p130);
     }
 }

@@ -1,9 +1,11 @@
 #ifndef GAME_EFFECT_RENDER_FUNCS_H
 #define GAME_EFFECT_RENDER_FUNCS_H
 
-struct Particle;
+typedef struct Particle Particle;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void EffectRender_Begin2D(void);
 void EffectRender_Begin3D(void);
 void EffectRender_BeginStub(void);
@@ -16,6 +18,8 @@ void EffectRender_ResetState(void);
 void EffectRender_ResetTexCount(void);
 void EffectRender_SetDepthTest(Particle *particle, unsigned int arg1);
 void EffectRender_SetProjection(int mode);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

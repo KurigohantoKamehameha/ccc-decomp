@@ -36,7 +36,7 @@ template <int N> struct List {
     Item *Get(int i) { return &items[i]; }
 };
 
-struct Obj {
+struct MyRoom {
     char p0[0x50];
     char layout[0x60];
     char layout2[0x60];
@@ -64,10 +64,10 @@ extern const char D_089BCD98[1], MyRoom_UpdateSelect_method[1], MyRoom_StartOpen
 extern Names D_089BCF78[6];
 int MyRoom_IsState(void *, const char *);
 void MenuIndicator_Update(void *);
-void MyRoom_Update(Obj *o);
+void MyRoom_Update(MyRoom *o);
 }
 
-inline void HideAll(Obj *o)
+inline void HideAll(MyRoom *o)
 {
     for (unsigned int i = 0; i < 6; i++) {
         Layout_ShowPartNamed((Layout *)o->layout, D_089BCF78[i].n[0], 0);
@@ -76,13 +76,13 @@ inline void HideAll(Obj *o)
     }
 }
 
-inline void Show(Obj *o, const char *n, const Vec2WAView &p)
+inline void Show(MyRoom *o, const char *n, const Vec2WAView &p)
 {
     Layout_ShowPartNamed((Layout *)o->layout, n, 1);
     Layout_SetPartOffsetNamed((Layout *)o->layout, n, (const Vec2 *)&p);
 }
 
-template <int N> inline void ShowList(Obj *o, List<N> &l)
+template <int N> inline void ShowList(MyRoom *o, List<N> &l)
 {
     Item *b = l.items;
     for (int i = 0; i < l.count; i++) {
@@ -97,61 +97,61 @@ template <int N> inline void ShowList(Obj *o, List<N> &l)
     }
 }
 
-void MyRoom_Update(Obj *o)
+void MyRoom_Update(MyRoom *myRoom)
 {
     if (!Backlog_IsOpen())
-        MyRoom_CallState(o->seq, o);
-    Off off = o->off;
-    if (MyRoom_IsState(o->seq, D_089BCD98) || MyRoom_IsState(o->seq, MyRoom_UpdateSelect_method) ||
-        MyRoom_IsState(o->seq, MyRoom_StartOpen_method)) {
-        if (o->glassPickerActive == 1) {
+        MyRoom_CallState(myRoom->seq, myRoom);
+    Off off = myRoom->off;
+    if (MyRoom_IsState(myRoom->seq, D_089BCD98) || MyRoom_IsState(myRoom->seq, MyRoom_UpdateSelect_method) ||
+        MyRoom_IsState(myRoom->seq, MyRoom_StartOpen_method)) {
+        if (myRoom->glassPickerActive == 1) {
             Vec2WAView p(off.c * 145.0f, off.d * 21.0f);
-            Layout_SetPartOffsetNamed((Layout *)o->layout, D_089BD0C8, (const Vec2 *)&p);
-        } else if (o->legPickerActive == 1) {
+            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, D_089BD0C8, (const Vec2 *)&p);
+        } else if (myRoom->legPickerActive == 1) {
             Vec2WAView p(off.e * 145.0f, off.f * 21.0f);
-            Layout_SetPartOffsetNamed((Layout *)o->layout, D_089BD0C8, (const Vec2 *)&p);
+            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, D_089BD0C8, (const Vec2 *)&p);
         } else {
             Vec2WAView p(0.0f, off.a * 21.0f);
-            Layout_SetPartOffsetNamed((Layout *)o->layout, D_089BD0C8, (const Vec2 *)&p);
+            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, D_089BD0C8, (const Vec2 *)&p);
         }
         for (unsigned int i = 0; i < 6; i++) {
-            Layout_ShowPartNamed((Layout *)o->layout, D_089BCF78[i].n[0], 1);
-            Layout_ResetPartOffsetNamed((Layout *)o->layout, D_089BCF78[i].n[0]);
-            Layout_ShowPartNamed((Layout *)o->layout, D_089BCF78[i].n[1], 1);
-            Layout_ResetPartOffsetNamed((Layout *)o->layout, D_089BCF78[i].n[1]);
-            Layout_ShowPartNamed((Layout *)o->layout, D_089BCF78[i].n[2], 1);
-            Layout_ResetPartOffsetNamed((Layout *)o->layout, D_089BCF78[i].n[2]);
+            Layout_ShowPartNamed((Layout *)myRoom->layout, D_089BCF78[i].n[0], 1);
+            Layout_ResetPartOffsetNamed((Layout *)myRoom->layout, D_089BCF78[i].n[0]);
+            Layout_ShowPartNamed((Layout *)myRoom->layout, D_089BCF78[i].n[1], 1);
+            Layout_ResetPartOffsetNamed((Layout *)myRoom->layout, D_089BCF78[i].n[1]);
+            Layout_ShowPartNamed((Layout *)myRoom->layout, D_089BCF78[i].n[2], 1);
+            Layout_ResetPartOffsetNamed((Layout *)myRoom->layout, D_089BCF78[i].n[2]);
         }
-        switch (o->mode) {
+        switch (myRoom->mode) {
         case 0:
-            HideAll(o);
-            ShowList(o, o->l0);
+            HideAll(myRoom);
+            ShowList(myRoom, myRoom->l0);
             break;
         case 2:
-            HideAll(o);
-            ShowList(o, o->l1);
+            HideAll(myRoom);
+            ShowList(myRoom, myRoom->l1);
             break;
         case 3:
-            HideAll(o);
-            ShowList(o, o->l2);
+            HideAll(myRoom);
+            ShowList(myRoom, myRoom->l2);
             break;
         case 4:
-            HideAll(o);
-            ShowList(o, o->l3);
+            HideAll(myRoom);
+            ShowList(myRoom, myRoom->l3);
             break;
         case 7:
-            HideAll(o);
-            ShowList(o, o->l4);
+            HideAll(myRoom);
+            ShowList(myRoom, myRoom->l4);
             break;
         case 9:
-            HideAll(o);
-            ShowList(o, o->l5);
+            HideAll(myRoom);
+            ShowList(myRoom, myRoom->l5);
             break;
         }
     }
-    Layout_Update((Layout *)o->layout);
-    Layout_Update((Layout *)o->layout2);
-    MenuIndicator_Update(o->ind);
+    Layout_Update((Layout *)myRoom->layout);
+    Layout_Update((Layout *)myRoom->layout2);
+    MenuIndicator_Update(myRoom->ind);
     if (off.g == 1)
         MyRoom_Detach();
 }

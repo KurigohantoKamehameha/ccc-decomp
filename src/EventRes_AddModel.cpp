@@ -17,14 +17,14 @@ struct S {
     int x;
 };
 
-struct O {
+struct EventRes {
     char p[0x2658];
     S s[10];
     char q[0x2CE4 - 0x2658 - 120];
     int n;
 };
 
-extern "C" void EventRes_AddModel(O *eventRes, int a, int b)
+extern "C" void EventRes_AddModel(EventRes *eventRes, int a, int b)
 {
     if (eventRes->n < 10) {
         int i, idx = 0;

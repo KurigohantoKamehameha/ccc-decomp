@@ -9,7 +9,7 @@ struct Shape {
     Vec3 pts[8];
 };
 
-struct Obj {
+struct FieldObj {
     char pad0[0x170];
     Vec3 pos;
     char pad17C[0x18];
@@ -34,7 +34,7 @@ int Box_ContainsPoint(Vec4A *, Vec4A *, Vec4A *, Mat44A *);
             return 1;                                                                                                  \
     }
 
-extern "C" int FieldObj_IsActorInside(Obj *fieldObj, Actor *actor)
+extern "C" int FieldObj_IsActorInside(FieldObj *fieldObj, Actor *actor)
 {
     Vec4A pos;
     Actor_GetPos(actor, &pos);

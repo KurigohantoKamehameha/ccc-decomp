@@ -1,13 +1,16 @@
 #ifndef GAME_MY_ROOM_FUNCS_H
 #define GAME_MY_ROOM_FUNCS_H
 
-struct Menu;
-struct MethodPtr;
-struct MyRoom;
-struct MyRoomParam;
-struct ScreenStateRef;
+typedef struct Menu Menu;
+typedef struct MethodPtr MethodPtr;
+typedef struct MyRoom MyRoom;
+typedef struct MyRoomParam MyRoomParam;
+typedef struct MyRoomView MyRoomView;
+typedef struct ScreenStateRef ScreenStateRef;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void MyRoom_BackToTop(MyRoom *myRoom);
 void MyRoom_BuildItems3(MyRoom *myRoom);
 void MyRoom_BuildItemsFemale(MyRoom *myRoom);
@@ -25,6 +28,7 @@ int MyRoom_CountExtraItems(int mode);
 int MyRoom_CountOwnedCostumes(int mode);
 Menu *MyRoom_Ctor(MyRoom *myRoom);
 void MyRoom_Detach(void);
+void MyRoom_Draw(MyRoomView *o);
 void MyRoom_DrawPage0(MyRoom *myRoom);
 void MyRoom_DrawPage1(MyRoom *myRoom);
 void MyRoom_DrawPage10(MyRoom *myRoom);
@@ -53,7 +57,6 @@ int MyRoom_IsReady(void);
 int MyRoom_IsServantCostume(MyRoom *myRoom, int x);
 int MyRoom_LoadAssets(MyRoom *myRoom);
 void MyRoom_LoadAssets2(MyRoom *myRoom);
-bool MyRoom_Open(void);
 void MyRoom_OpenCostumePage(MyRoom *myRoom);
 void MyRoom_OpenPage1(MyRoom *myRoom);
 void MyRoom_OpenPage1Alt(MyRoom *myRoom);
@@ -66,13 +69,19 @@ void MyRoom_ReturnToPage4Alt(MyRoom *myRoom);
 void MyRoom_SetIconVisible(MyRoom *myRoom, unsigned char x);
 void MyRoom_SetParam(void *o, const MyRoomParam *myRoomParam);
 void MyRoom_SetPhase(MyRoom *myRoom, int x);
-void MyRoom_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
 void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char on);
 void MyRoom_StartClose(int p0);
 void MyRoom_StartOpen(MyRoom *myRoom);
 int MyRoom_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
 void MyRoom_Unload(MyRoom *myRoom);
 void MyRoom_UnloadTrap(void);
+void MyRoom_Update(MyRoom *myRoom);
+#ifdef __cplusplus
+bool MyRoom_IsState(const char *s, MethodPtr v);
+bool MyRoom_Open(void);
+void MyRoom_SetState(void *s, MethodPtr v, bool b);
+void MyRoom_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
 }
+#endif
 
 #endif

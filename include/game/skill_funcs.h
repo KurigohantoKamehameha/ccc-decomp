@@ -1,14 +1,20 @@
 #ifndef GAME_SKILL_FUNCS_H
 #define GAME_SKILL_FUNCS_H
 
-struct Actor;
+typedef struct Actor Actor;
+typedef struct SkillParams SkillParams;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
+int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type);
 int Skill_GetIcon(int id);
 int Skill_GetMpCost(int id, Actor *actor, unsigned char force);
 int Skill_IsBlocked(int arg0);
 int Skill_IsInScope(int p0, int p1);
 int Skill_TryPayMp(int id, void *actor, unsigned char apply);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

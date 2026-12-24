@@ -1,14 +1,18 @@
 #ifndef GAME_SG_ASSET_FUNCS_H
 #define GAME_SG_ASSET_FUNCS_H
 
-struct SgAsset;
+typedef struct SgAsset SgAsset;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 SgAsset *SgAsset_Init(SgAsset *asset);
 int SgAsset_IsLoaded(SgAsset *asset);
 void SgAsset_Release(SgAsset *asset);
-bool SgAsset_Request(void *assetArg, int kind, int who);
 void SgAsset_Update(SgAsset *asset);
+#ifdef __cplusplus
+bool SgAsset_Request(void *assetArg, int kind, int who);
 }
+#endif
 
 #endif

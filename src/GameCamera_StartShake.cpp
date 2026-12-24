@@ -1,6 +1,6 @@
 #include "game/vec_copy.h"
 
-typedef struct OrbitState
+typedef struct GameCamera
 {
     char pad00[0x48];
     unsigned flags;
@@ -13,15 +13,15 @@ typedef struct OrbitState
     int mode;
     char pad514[0x10];
     unsigned char immediate;
-} OrbitState;
+} GameCamera;
 
 extern "C" {
 extern int g_CameraShakeFrame;
 extern float g_CameraShakePhaseX, g_CameraShakePhaseY;
 
-void GameCamera_StartShake(OrbitState *state, int mode, int duration, float first, float second)
+void GameCamera_StartShake(GameCamera *state, int mode, int duration, float first, float second)
 {
-    OrbitState *stateValue = state;
+    GameCamera *stateValue = state;
     state->startPoint = Pos3(state->point);
     stateValue->startCenter = Pos3(stateValue->center);
     state->mode = mode;

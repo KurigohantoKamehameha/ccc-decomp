@@ -1,12 +1,14 @@
 #ifndef GAME_SOUND_FUNCS_H
 #define GAME_SOUND_FUNCS_H
 
-struct Atrac;
-struct Sound;
-struct SoundView;
-struct Vec3;
+typedef struct Atrac Atrac;
+typedef struct Sound Sound;
+typedef struct SoundView SoundView;
+typedef struct Vec3 Vec3;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Sound_ApplyStreamVolume(Sound *s, int ch, int vol);
 void Sound_CloseStreams(Sound *sound);
 Sound *Sound_Ctor(Sound *sound);
@@ -47,9 +49,12 @@ void Sound_StopNote(int id, int n);
 void Sound_StopStream(Sound *s);
 void Sound_StopVoice(Sound *sound, int i, int n);
 void Sound_StopVoiceById(int arg0, int arg1, int arg2);
+int Sound_UnloadBank(Sound *sound, int id);
 void Sound_Update(Sound *s);
 void Sound_UpdateQueuedSe(Sound *o);
 void Sound_UpdateSePos(Sound *mgr, int h, const Vec3 *pos, float near, float far, float volNear, float volFar);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

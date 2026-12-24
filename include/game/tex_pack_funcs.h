@@ -1,10 +1,14 @@
 #ifndef GAME_TEX_PACK_FUNCS_H
 #define GAME_TEX_PACK_FUNCS_H
 
-struct ActorTextures;
+typedef struct ActorTextures ActorTextures;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char tmp);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

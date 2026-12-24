@@ -1,9 +1,11 @@
 #ifndef GAME_FILE_FUNCS_H
 #define GAME_FILE_FUNCS_H
 
-struct FileBuffer;
+typedef struct FileBuffer FileBuffer;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void File_DecodeText(void);
 int File_Free(void *ptr);
 void File_FreeBuffer(FileBuffer *fileBuffer, void *p);
@@ -15,6 +17,8 @@ int File_PickHeap(int a, int b);
 int File_ReadAsync(int fd, const char *name, int c, int d, unsigned int e, int wait);
 void File_SetHeapPicker(void *f);
 void File_WaitClose(int x);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

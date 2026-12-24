@@ -10,30 +10,30 @@ typedef struct Ref {
     int f4;
 } Ref;
 
-typedef struct Node {
+typedef struct Task {
     char pad00[0x10];
-    struct Node *parent;
+    struct Task *parent;
     Pair pairs[10];
     Ref refs[2];
-} Node;
+} Task;
 
-void Task_UpdatePriorityMask(Node *n, int id, bool on)
+void Task_UpdatePriorityMask(Task *task, int id, bool on)
 {
-    if (n->parent) {
+    if (task->parent) {
         if (!on) {
             for (int i = 0; i < 2; i++) {
-                on |= n->refs[i].id == id;
+                on |= task->refs[i].id == id;
                 if (on)
                     break;
             }
             for (int i = 0; i < 8; i++) {
-                on |= n->pairs[i].b;
+                on |= task->pairs[i].b;
                 if (on)
                     break;
             }
         }
-        n->parent->pairs[id].b = on & 0xFF;
-        Task_UpdatePriorityMask(n->parent, id, on);
+        task->parent->pairs[id].b = on & 0xFF;
+        Task_UpdatePriorityMask(task->parent, id, on);
     }
 }
 }

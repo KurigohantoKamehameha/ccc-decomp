@@ -1,14 +1,15 @@
 #ifndef GAME_FIELD_FUNCS_H
 #define GAME_FIELD_FUNCS_H
 
-struct Actor;
-struct BattleParam;
-struct BgField;
-struct Entry;
-struct FieldMapPack;
-struct Script;
+typedef struct Actor Actor;
+typedef struct BattleParam BattleParam;
+typedef struct BgField BgField;
+typedef struct FieldMapPack FieldMapPack;
+typedef struct Script Script;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Field_ChangeArea(int a);
 void Field_ClearFade(void);
 void Field_ClearFlag(int p0);
@@ -16,9 +17,9 @@ void Field_CopyScript(Script *script);
 int Field_Destroy(void);
 int Field_EscapedLastBattle(void);
 int Field_Exit(void);
-int Field_FindParam(int id, Entry *out);
 int Field_FindPoint(int arg0);
 int Field_Get(void);
+BattleParam Field_GetBattleParam(BattleParam *battleParam);
 int Field_GetEnemyKind(void);
 int Field_GetFlags(void);
 int Field_GetInfo(void);
@@ -82,6 +83,8 @@ void Field_StartFadeIn(void);
 void Field_Unload(void);
 int Field_UpdateFade(void);
 void Field_UpdateObjectiveTimer(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

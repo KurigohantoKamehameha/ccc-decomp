@@ -1,14 +1,16 @@
 #ifndef GAME_GFX_FUNCS_H
 #define GAME_GFX_FUNCS_H
 
-struct GfxLight;
-struct Mat4;
-struct TexColorVertex;
-struct TexRef;
-struct Vec3;
-struct Vec3WA;
+typedef struct GfxLight GfxLight;
+typedef struct Mat4 Mat4;
+typedef struct TexColorVertex TexColorVertex;
+typedef struct TexRef TexRef;
+typedef struct Vec3 Vec3;
+typedef struct Vec3WA Vec3WA;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Gfx_BindTexture(TexRef *texRef, int mode, int arg2);
 void Gfx_ClearLostFrames(void);
 void Gfx_ClearRecolorMode(void);
@@ -52,6 +54,8 @@ void Gfx_StartList(void);
 void Gfx_SwapBuffers(void);
 void *Gfx_UseTexture(unsigned int id);
 void Gfx_WaitVblank(int n);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

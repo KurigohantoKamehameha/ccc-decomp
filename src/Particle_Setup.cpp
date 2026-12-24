@@ -30,7 +30,7 @@ struct E {
     unsigned char timeScaleRandom;
 };
 
-struct A {
+struct ParticleView {
     char p[128];
     float quaternion[4];
     Vec3 origin, position;
@@ -57,7 +57,7 @@ extern "C" {
 int func_08956138(char *);
 }
 
-extern "C" bool Particle_Setup(A *particle, ParticleSpawn *particleSpawn)
+extern "C" bool Particle_Setup(ParticleView *particle, ParticleSpawn *particleSpawn)
 {
     E *e = ((E *)particleSpawn->emitter);
     Mat4A m;

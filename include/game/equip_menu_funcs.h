@@ -1,18 +1,20 @@
 #ifndef GAME_EQUIP_MENU_FUNCS_H
 #define GAME_EQUIP_MENU_FUNCS_H
 
-struct EquipMenu;
-struct EquipMenuParams;
-struct EquipParam;
-struct MethodPtr;
-struct Phase;
-struct Vec2;
+typedef struct EquipMenu EquipMenu;
+typedef struct EquipMenuView EquipMenuView;
+typedef struct EquipParam EquipParam;
+typedef struct MethodPtr MethodPtr;
+typedef struct Vec2 Vec2;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void EquipMenu_BindMotionParts(char *s);
 void EquipMenu_CallState(const void *f, void *o);
 void EquipMenu_Close(void);
 int EquipMenu_Ctor(EquipMenu *equipMenu, unsigned int param_2, unsigned int param_3);
+void EquipMenu_Draw(EquipMenuView *menu);
 void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam);
 void EquipMenu_DrawNumber(void *, const Vec2 *position, int number, int layer);
 void EquipMenu_Dtor(EquipMenu *menu, int f);
@@ -23,13 +25,17 @@ int EquipMenu_IsFirstListSelected(EquipMenu *menu);
 unsigned char EquipMenu_IsReady(void);
 int EquipMenu_IsSecondListSelected(EquipMenu *menu);
 void EquipMenu_LoadPack(EquipMenu *menu);
-bool EquipMenu_Open(int a, int b);
 int EquipMenu_ReleasePack(EquipMenu *menu);
-void EquipMenu_SetParam(Phase *state, const EquipMenuParams *equipMenuParams);
 int EquipMenu_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
 void EquipMenu_StaticInit(void);
 void EquipMenu_Trap(void);
+void EquipMenu_Update(EquipMenuView *menu);
+void EquipMenu_UpdateMain(EquipMenuView *menu);
 void EquipMenu_UpdateTab(EquipMenu *menu);
+#ifdef __cplusplus
+bool EquipMenu_IsState(int *s, MethodPtr v);
+bool EquipMenu_Open(int a, int b);
 }
+#endif
 
 #endif

@@ -71,7 +71,7 @@ struct Gauge {
     char p[0x40];
 };
 
-struct S {
+struct MainMenuView {
     char p[0x120];
     Layout l120, l180;
     Surf s1E0, s230, s280, s2D0, s320, s370;
@@ -161,7 +161,7 @@ inline void SetFade(Surf &s, int k)
     s.color = a << 24 | ((s.color >> 16) & 0xFF) << 16 | ((s.color >> 8) & 0xFF) << 8 | (s.color & 0xFF);
 }
 
-extern "C" void MainMenu_Draw(S *menu)
+extern "C" void MainMenu_Draw(MainMenuView *menu)
 {
     if (menu->equipRequested == 1) {
         Info st;

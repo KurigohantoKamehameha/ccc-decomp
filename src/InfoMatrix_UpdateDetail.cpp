@@ -73,7 +73,7 @@ struct Ind : Layout {
     void Fill(Color c) { SetC(c); }
 };
 
-struct S {
+struct InfoMatrixView {
     char p[0x50];
     Layout l50, lB0, l110, l170;
     char p1D0[0x500];
@@ -92,24 +92,24 @@ struct S {
 };
 
 extern "C" {
-void InfoMatrix_PlayPanelMotion(S *, int);
-int InfoMatrix_GetText(S *, int, int, int);
-void InfoMatrix_UpdateCharaPanel(S *);
-void InfoMatrix_SetTabImages(S *);
-int InfoMatrix_GetCurrentText(S *);
+void InfoMatrix_PlayPanelMotion(InfoMatrixView *, int);
+int InfoMatrix_GetText(InfoMatrixView *, int, int, int);
+void InfoMatrix_UpdateCharaPanel(InfoMatrixView *);
+void InfoMatrix_SetTabImages(InfoMatrixView *);
+int InfoMatrix_GetCurrentText(InfoMatrixView *);
 }
 
-inline int Txt(S *s, int k, const Sel *t)
+inline int Txt(InfoMatrixView *s, int k, const Sel *t)
 {
     return InfoMatrix_GetText(s, k, s->tab, t->c);
 }
 
-inline int S::Txt(int k, const Sel *t)
+inline int InfoMatrixView::Txt(int k, const Sel *t)
 {
     return InfoMatrix_GetText(this, k, tab, t->c);
 }
 
-extern "C" void InfoMatrix_UpdateDetail(S *matrix)
+extern "C" void InfoMatrix_UpdateDetail(InfoMatrixView *matrix)
 {
     switch (matrix->st.st) {
     case 0: {

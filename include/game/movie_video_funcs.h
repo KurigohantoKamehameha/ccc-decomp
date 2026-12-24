@@ -1,10 +1,12 @@
 #ifndef GAME_MOVIE_VIDEO_FUNCS_H
 #define GAME_MOVIE_VIDEO_FUNCS_H
 
-struct MovieTime;
-struct MovieVideo;
+typedef struct MovieTime MovieTime;
+typedef struct MovieVideo MovieVideo;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void MovieVideo_ClearPause(MovieVideo *movieVideo);
 int MovieVideo_ClearWindow(MovieVideo *movieVideo);
 int MovieVideo_GetCount(MovieVideo *movieVideo);
@@ -24,6 +26,8 @@ int MovieVideo_SetTime(MovieVideo *movieVideo, int p1);
 int MovieVideo_SetWindow(MovieVideo *movieVideo, int p1, int p2);
 int MovieVideo_ShowFrame(MovieVideo *movieVideo);
 int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

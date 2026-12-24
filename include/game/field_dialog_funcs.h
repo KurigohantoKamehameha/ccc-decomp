@@ -1,10 +1,11 @@
 #ifndef GAME_FIELD_DIALOG_FUNCS_H
 #define GAME_FIELD_DIALOG_FUNCS_H
 
-struct FieldDialog;
+typedef struct FieldDialog FieldDialog;
 
+#ifdef __cplusplus
 extern "C" {
-bool FieldDialog_Create(int arg0, int arg1, int arg2, int arg3);
+#endif
 void *FieldDialog_Ctor(FieldDialog *fieldDialog);
 void FieldDialog_Destroy(int arg0, int arg1, int arg2, int arg3);
 void FieldDialog_DestroyTrap(void);
@@ -20,6 +21,9 @@ int FieldDialog_OpenMode5(int p0, int p1, int p2);
 int FieldDialog_OpenMode6(int p0, int p1, int p2);
 void FieldDialog_SetText(FieldDialog *fieldDialog, int arg1, int arg2);
 void FieldDialog_Update(FieldDialog *fieldDialog);
+#ifdef __cplusplus
+bool FieldDialog_Create(int arg0, int arg1, int arg2, int arg3);
 }
+#endif
 
 #endif

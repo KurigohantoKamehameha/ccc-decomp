@@ -1,11 +1,15 @@
 #ifndef GAME_FRAME_FUNCS_H
 #define GAME_FRAME_FUNCS_H
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int Frame_Begin(void);
 void Frame_End(void);
 void Frame_Run(void);
 void Frame_SetEffectsBeforeUi(unsigned char x);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

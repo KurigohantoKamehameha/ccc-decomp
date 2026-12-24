@@ -1,9 +1,11 @@
 #ifndef GAME_IF_MODEL_FUNCS_H
 #define GAME_IF_MODEL_FUNCS_H
 
-struct IfModel;
+typedef struct IfModel IfModel;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void IfModel_BeginLoad(IfModel *menu, int index);
 void IfModel_Close(void);
 void *IfModel_Ctor(IfModel *model, int index, int arg2, int arg3);
@@ -21,6 +23,8 @@ void IfModel_Trap(void);
 void IfModel_Unload(IfModel *model);
 void IfModel_Update(void *model);
 void IfModel_UpdateStub(void *arg0);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -1,9 +1,11 @@
 #ifndef GAME_MOVIE_AUDIO_FUNCS_H
 #define GAME_MOVIE_AUDIO_FUNCS_H
 
-struct MovieAudio;
+typedef struct MovieAudio MovieAudio;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int MovieAudio_GetCount(MovieAudio *movieAudio);
 int MovieAudio_GetFreeCount(MovieAudio *movieAudio);
 int MovieAudio_GetTime(MovieAudio *movieAudio, int *p1Arg);
@@ -17,6 +19,8 @@ int MovieAudio_Release(MovieAudio *movieAudio);
 int MovieAudio_Reset(MovieAudio *movieAudio);
 unsigned int MovieAudio_SetTime(int param_1, int param_2);
 int MovieAudio_ThreadMain(unsigned int argc, void *argpArg);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

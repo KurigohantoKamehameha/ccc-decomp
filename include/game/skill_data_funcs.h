@@ -1,7 +1,9 @@
 #ifndef GAME_SKILL_DATA_FUNCS_H
 #define GAME_SKILL_DATA_FUNCS_H
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 short SkillData_Get04(int i);
 short SkillData_Get06(int i);
 short SkillData_Get08(int i);
@@ -21,6 +23,8 @@ short SkillData_Get22(int i);
 short SkillData_Get24(int i);
 short SkillData_Get26(int i);
 short SkillData_Get28(int i);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

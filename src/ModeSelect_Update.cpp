@@ -20,7 +20,7 @@ struct Ind : Layout {
     void Tint(Color c);
 };
 
-struct S {
+struct ModeSelect {
     char p[0x34];
     unsigned char done;
     char q[0x13];
@@ -62,89 +62,89 @@ inline void Add(Pos3W &d, Pos3W &a, Pos3W &b)
     d = Pos3W(r.x, r.y, r.z);
 }
 
-extern "C" void ModeSelect_Update(S *s)
+extern "C" void ModeSelect_Update(ModeSelect *modeSelect)
 {
-    switch (s->state) {
+    switch (modeSelect->state) {
     case 0:
-        Mob_Play(s->mob, -1, 1, 0);
-        s->state = 10;
+        Mob_Play(modeSelect->mob, -1, 1, 0);
+        modeSelect->state = 10;
     case 10:
-        if (s->mob->flags & 2) {
+        if (modeSelect->mob->flags & 2) {
             if (!g_Save.clearCount) {
-                s->state = 11;
+                modeSelect->state = 11;
             } else {
-                s->state = 20;
-                PopupDialog_SetMode((PopupDialog *)s->dialog, 1);
-                PopupDialog_SetText((PopupDialog *)s->dialog, (const char *)Chunk_Find(s->text, 3), 0);
+                modeSelect->state = 20;
+                PopupDialog_SetMode((PopupDialog *)modeSelect->dialog, 1);
+                PopupDialog_SetText((PopupDialog *)modeSelect->dialog, (const char *)Chunk_Find(modeSelect->text, 3), 0);
             }
         }
         break;
     case 11: {
         int moved = 0;
         if (Hit(9)) {
-            Save_SetDifficulty(s->difficulty);
-            Mob_Play(s->mob, -1, 0, 0);
-            s->state = 12;
+            Save_SetDifficulty(modeSelect->difficulty);
+            Mob_Play(modeSelect->mob, -1, 0, 0);
+            modeSelect->state = 12;
             Play(3, false);
         } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2)) {
-            if (--s->difficulty < 0)
-                s->difficulty = 2;
+            if (--modeSelect->difficulty < 0)
+                modeSelect->difficulty = 2;
             moved = 1;
         } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4)) {
-            if (++s->difficulty >= 3)
-                s->difficulty = 0;
+            if (++modeSelect->difficulty >= 3)
+                modeSelect->difficulty = 0;
             moved = 1;
         }
         if (moved)
             Play(2, true);
     } break;
     case 12:
-        if (s->mob->flags & 2) {
-            s->done = 1;
-            s->state = 30;
+        if (modeSelect->mob->flags & 2) {
+            modeSelect->done = 1;
+            modeSelect->state = 30;
             return;
         }
         break;
     case 20:
-        if (!PopupDialog_IsOpen((PopupDialog *)s->dialog)) {
-            s->state = 21;
-            PopupDialog_SetMode((PopupDialog *)s->dialog, 2);
-            PopupDialog_SetText((PopupDialog *)s->dialog, (const char *)Chunk_Find(s->text, 4), 0);
+        if (!PopupDialog_IsOpen((PopupDialog *)modeSelect->dialog)) {
+            modeSelect->state = 21;
+            PopupDialog_SetMode((PopupDialog *)modeSelect->dialog, 2);
+            PopupDialog_SetText((PopupDialog *)modeSelect->dialog, (const char *)Chunk_Find(modeSelect->text, 4), 0);
         }
         break;
     case 21:
-        if (!PopupDialog_IsOpen((PopupDialog *)s->dialog))
-            s->state = 11;
+        if (!PopupDialog_IsOpen((PopupDialog *)modeSelect->dialog))
+            modeSelect->state = 11;
         break;
     case 30:
         return;
     }
-    Mob_Update(s->mob);
-    Mob_UpdateParts((MobLayout *)s->mob->layout, 0, 0, 0);
-    Pos3W off(0.0f, s->difficulty * 21.0f, 0.0f);
-    int part = Mob_FindPart(s->mob->layout, s_shar_csr);
+    Mob_Update(modeSelect->mob);
+    Mob_UpdateParts((MobLayout *)modeSelect->mob->layout, 0, 0, 0);
+    Pos3W off(0.0f, modeSelect->difficulty * 21.0f, 0.0f);
+    int part = Mob_FindPart(modeSelect->mob->layout, s_shar_csr);
     if (part != -1) {
         Pos3W p(0.0f, 0.0f, 0.0f);
-        Mob_GetPartPos(s->mob->layout, part, &p);
+        Mob_GetPartPos(modeSelect->mob->layout, part, &p);
         Add(p, p, off);
-        Mob_SetPartPos(s->mob->layout, part, &p);
+        Mob_SetPartPos(modeSelect->mob->layout, part, &p);
     }
-    part = Mob_FindPart(s->mob->layout, s_shar_32x32);
+    part = Mob_FindPart(modeSelect->mob->layout, s_shar_32x32);
     if (part != -1) {
         Pos3W p(0.0f, 0.0f, 0.0f);
-        Mob_GetPartPos(s->mob->layout, part, &p);
+        Mob_GetPartPos(modeSelect->mob->layout, part, &p);
         Add(p, p, off);
-        Mob_SetPartPos(s->mob->layout, part, &p);
+        Mob_SetPartPos(modeSelect->mob->layout, part, &p);
     }
-    MenuIndicator_Update(&s->ind);
-    PopupDialog_Update((SvtSelect *)s->dialog);
-    int last = Mob_FindPart(s->mob->layout, s_shar_csr);
+    MenuIndicator_Update(&modeSelect->ind);
+    PopupDialog_Update((SvtSelect *)modeSelect->dialog);
+    int last = Mob_FindPart(modeSelect->mob->layout, s_shar_csr);
     if (last != -1) {
-        Color c = Mob_GetPartColor(s->mob->layout, last);
-        s->ind.Tint(c);
+        Color c = Mob_GetPartColor(modeSelect->mob->layout, last);
+        modeSelect->ind.Tint(c);
         Pos3W t;
-        Mob_GetPartPos(s->mob->layout, last, &t);
+        Mob_GetPartPos(modeSelect->mob->layout, last, &t);
         Pos2W u(t.x, t.y);
-        *(Pos2W *)&s->ind.pos = u;
+        *(Pos2W *)&modeSelect->ind.pos = u;
     }
 }

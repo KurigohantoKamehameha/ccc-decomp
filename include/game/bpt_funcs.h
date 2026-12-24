@@ -1,9 +1,11 @@
 #ifndef GAME_BPT_FUNCS_H
 #define GAME_BPT_FUNCS_H
 
-struct Bpt;
+typedef struct Bpt Bpt;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Bpt_Create(void);
 void *Bpt_Ctor(Bpt *bpt);
 void Bpt_Delete(void);
@@ -17,6 +19,8 @@ void Bpt_Reset(Bpt *bpt);
 void Bpt_Start(Bpt *bpt, unsigned int src, unsigned int param_3, int arg3);
 void Bpt_StartClose(Bpt *bpt);
 void Bpt_Update(Bpt *fade);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

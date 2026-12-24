@@ -1,3 +1,4 @@
+struct Script;
 extern "C" {
 typedef struct El {
     char p[0x50];
@@ -17,7 +18,7 @@ typedef struct Res {
 
 extern Res g_LayoutRes[0x100];
 
-void LayoutRes_ReturnCopy(int id, void *p)
+int LayoutRes_ReturnCopy(int id, Script *copy)
 {
     int i;
     Res *r;
@@ -35,7 +36,7 @@ void LayoutRes_ReturnCopy(int id, void *p)
         int j = 0;
         int n = r->count;
         for (; j < n; j++) {
-            if (&r->scripts[j] == p) {
+            if (&r->scripts[j] == (void *)copy) {
                 r->used[j] = 0;
                 r->scripts[j].reg0 = 0;
                 r->scripts[j].reg1 = 0;

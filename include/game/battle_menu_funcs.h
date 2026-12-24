@@ -1,10 +1,14 @@
 #ifndef GAME_BATTLE_MENU_FUNCS_H
 #define GAME_BATTLE_MENU_FUNCS_H
 
-struct BattleHud;
+typedef struct BattleHud BattleHud;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void BattleMenu_Unload(BattleHud *hud);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

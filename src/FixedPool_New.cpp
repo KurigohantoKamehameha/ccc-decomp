@@ -3,18 +3,18 @@
 #include "game/mem_funcs.h"
 
 extern "C" {
-struct Pool {
+struct FixedPool {
     int count;
     unsigned int elem_size;
     char list[12];
 };
 
-Pool *FixedPool_New(int elem_size, int count)
+FixedPool *FixedPool_New(int elem_size, int count)
 {
     char *e = 0;
-    struct Pool *p;
+    struct FixedPool *p;
     int i;
-    p = (struct Pool *)Mem_NewArray((elem_size + 0xC) * count + 0x14);
+    p = (struct FixedPool *)Mem_NewArray((elem_size + 0xC) * count + 0x14);
     DList_Init((DListNode *)p->list);
     p->count = count;
     e = (char *)p;

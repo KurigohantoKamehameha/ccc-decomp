@@ -1,9 +1,11 @@
 #ifndef GAME_LIST_FUNCS_H
 #define GAME_LIST_FUNCS_H
 
-struct ListHead;
+typedef struct ListHead ListHead;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void List_ClearNoFail_0899EFF8(ListHead *listHead);
 void List_ClearNoFail_0899F058(ListHead *listHead);
 void List_ClearNoFail_0899F0B8(ListHead *listHead);
@@ -37,6 +39,8 @@ void List_ClearNoFail_0899FE38(ListHead *listHead);
 void List_ClearNoFail_0899FE98(ListHead *listHead);
 void List_ClearNoFail_0899FEF8(ListHead *listHead);
 void List_ClearNoFail_089A51C0(ListHead *listHead);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

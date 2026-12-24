@@ -1,10 +1,12 @@
 #ifndef GAME_KEY_ANIM_FUNCS_H
 #define GAME_KEY_ANIM_FUNCS_H
 
-struct FloatKey;
-struct KeyAnim;
+typedef struct FloatKey FloatKey;
+typedef struct KeyAnim KeyAnim;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 FloatKey *KeyAnim_Advance(KeyAnim *keyAnim, void *p1, unsigned char p2, float dt);
 FloatKey *KeyAnim_AdvanceStep(KeyAnim *keyAnim, void *p1, unsigned char p2, float dt);
 void KeyAnim_CheckKeys(KeyAnim *keyAnim, int a, unsigned char b);
@@ -16,6 +18,8 @@ int KeyAnim_IsActive(KeyAnim *keyAnim);
 int KeyAnim_IsConstant(KeyAnim *keyAnim);
 int KeyAnim_IsFlag2(KeyAnim *keyAnim);
 int KeyAnim_IsFlag4(KeyAnim *keyAnim);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

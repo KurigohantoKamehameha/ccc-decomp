@@ -1,11 +1,13 @@
 #ifndef GAME_EFFECT_SLOTS_FUNCS_H
 #define GAME_EFFECT_SLOTS_FUNCS_H
 
-struct Effect;
-struct EffectSlot;
-struct Vec3;
+typedef struct Effect Effect;
+typedef struct EffectSlot EffectSlot;
+typedef struct Vec3 Vec3;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void EffectSlots_Add(void *p, int arg1, int arg2, int arg3);
 Effect *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0);
 void EffectSlots_Clear(int arg0, int arg1, int arg2, int arg3);
@@ -27,6 +29,8 @@ int EffectSlots_IsEventEffect(void *arg0);
 void EffectSlots_RemoveFinished(int arg0, int arg1, int arg2, int arg3);
 int EffectSlots_Spawn(void *arg, int arg1, int arg2, int arg3);
 void EffectSlots_SpawnAt(int key, Vec3 *v, int arg2, int arg3);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

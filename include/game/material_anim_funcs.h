@@ -1,12 +1,14 @@
 #ifndef GAME_MATERIAL_ANIM_FUNCS_H
 #define GAME_MATERIAL_ANIM_FUNCS_H
 
-struct MaterialAnim;
-struct MaterialAnimData;
-struct MaterialKey;
-struct ModelTexture;
+typedef struct MaterialAnim MaterialAnim;
+typedef struct MaterialAnimData MaterialAnimData;
+typedef struct MaterialKey MaterialKey;
+typedef struct ModelTexture ModelTexture;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void MaterialAnim_ClearFlag(MaterialAnim *materialAnim, unsigned int m);
 MaterialAnim *MaterialAnim_Ctor(MaterialAnim *materialAnim);
 void MaterialAnim_Dtor(void *r, int flag);
@@ -21,6 +23,8 @@ void MaterialAnim_Release(MaterialAnim *materialAnim);
 void MaterialAnim_Relocate(MaterialAnim *ppArg);
 int MaterialAnim_SetData(MaterialAnim *materialAnim, MaterialAnimData *materialAnimData);
 void MaterialAnim_SetFlag(MaterialAnim *materialAnim, unsigned int m);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

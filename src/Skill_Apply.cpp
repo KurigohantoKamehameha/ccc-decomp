@@ -3,8 +3,8 @@
 #include "game/libc_funcs.h"
 #include "game/chara_funcs.h"
 
-struct Req;
-inline int RF14(Req *);
+struct SkillParams;
+inline int RF14(SkillParams *);
 
 struct Hit {
     unsigned char preview;
@@ -16,9 +16,9 @@ struct Hit {
     float multiplier;
     int damageCut, critBonus;
 
-    void Set(Req *r, int) { reduction = RF14(r) ? 2 : 0; }
+    void Set(SkillParams *r, int) { reduction = RF14(r) ? 2 : 0; }
 
-    void Fill(Req *r);
+    void Fill(SkillParams *r);
 
     Hit()
     {
@@ -38,7 +38,7 @@ struct Hit {
     }
 };
 
-struct Req {
+struct SkillParams {
     unsigned char preview;
     int skill;
     unsigned char crit;
@@ -50,7 +50,7 @@ struct Req {
     int damageCut, startHp;
 };
 
-inline int RF14(Req *r)
+inline int RF14(SkillParams *r)
 {
     return r->reduction;
 }
@@ -83,7 +83,7 @@ inline int ClampR(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : (hi < v ? hi : v);
 }
 
-inline void Hit::Fill(Req *r)
+inline void Hit::Fill(SkillParams *r)
 {
     reduction = r->reduction ? 2 : 0;
     preview = r->preview;
@@ -96,7 +96,7 @@ inline void Hit::Fill(Req *r)
     skill = SkillData_Get10(r->skill);
 }
 
-inline void Set(Hit &h, int v, Req *r, int t, void *c)
+inline void Set(Hit &h, int v, SkillParams *r, int t, void *c)
 {
     h.skill = v;
     h.reduction = r->reduction ? 2 : 0;
@@ -111,7 +111,7 @@ inline void Set(Hit &h, int v, Req *r, int t, void *c)
         h.canCrit = (unsigned char)EnemyId_IsSkill21Target((int)Chara_GetParamId((Actor *)c));
 }
 
-extern "C" int Skill_Apply(void *self, void *actor, Req *zzr, int *type)
+extern "C" int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
 {
     int ret = 0;
     int d;
