@@ -1,2 +1,3 @@
-struct S { char pad[0x8]; int v; };
-extern "C" void GameFlow_SetOnClose(S* s, int x){ s->v = x; }
+#include "game/game_flow.h"
+
+extern "C" void GameFlow_SetOnClose(GameFlow* s, int x){ s->onClose = x; }

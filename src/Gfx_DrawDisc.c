@@ -1,10 +1,5 @@
 #include "game/vec.h"
-
-struct Vert24 {
-    float u, v;
-    unsigned int col;
-    float x, y, z;
-};
+#include "game/gfx_vertex.h"
 void *sceGuGetMemory(int);
 float func_08988E4C(float);
 float func_08988F74(float);
@@ -12,10 +7,10 @@ void func_08998BD4(struct Vec4A *, void *, struct Vec4A *);
 void sceGuDrawArray(int, int, int, void *, void *);
 void Gfx_DrawDisc(void *a0, struct Vec3 *a1, int segs, unsigned int centerCol, unsigned int edgeCol, float radius) {
     float theta = 0.0f;
-    struct Vert24 *v = (struct Vert24 *)sceGuGetMemory((segs + 2) * sizeof(struct Vert24));
+    struct TexColorVertex *v = (struct TexColorVertex *)sceGuGetMemory((segs + 2) * sizeof(struct TexColorVertex));
     float da;
     int i;
-    v[0].col = centerCol;
+    v[0].color = centerCol;
     v[0].u = theta;
     v[0].v = theta;
     v[0].x = a1->x;
@@ -35,7 +30,7 @@ void Gfx_DrawDisc(void *a0, struct Vec3 *a1, int segs, unsigned int centerCol, u
         v[i].x = pt.x + a1->x;
         v[i].y = pt.y + a1->y;
         v[i].z = pt.z + a1->z;
-        v[i].col = edgeCol;
+        v[i].color = edgeCol;
         v[i].u = 0.0f;
         v[i].v = 0.0f;
         theta = da + theta;

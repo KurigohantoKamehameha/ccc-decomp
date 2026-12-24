@@ -2,7 +2,7 @@
 #include "game/actor.h"
 struct Shape { int type; Vec3 pts[8]; };
 struct Obj { char pad0[0x170]; Vec3 pos; char pad17C[0x18]; float yaw; char pad198[8]; Shape *shape; };
-struct ActorSub { char pad0[0x10]; float radius; };
+
 
 extern "C" {
 void Actor_GetPos(Actor *, Vec4A *);

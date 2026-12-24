@@ -1,11 +1,9 @@
 #include "game/event_res.h"
-
-
-typedef struct A { char pad[0x14]; int id; char p2[0x8DC - 0x18]; int motionSet; } A;
+#include "game/actor.h"
 void *CharaData_Find(void);
 void CharaData_GetMotionPak(void *, int, int *, void *, void *, void *);
 void MotionSet_SetPak(int, int, int);
-void EventRes_AttachMotions(EventRes *o, A *a)
+void EventRes_AttachMotions(EventRes *o, Actor *a)
 {
     int i;
     for (i = 0; i < 15; i++) {

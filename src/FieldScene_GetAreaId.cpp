@@ -1,2 +1,3 @@
-struct S { char pad[0x50]; int areaId; };
-extern "C" int FieldScene_GetAreaId(S* s){ return s->areaId; }
+#include "game/field_scene.h"
+
+extern "C" int FieldScene_GetAreaId(FieldScene* s){ return s->areaId; }

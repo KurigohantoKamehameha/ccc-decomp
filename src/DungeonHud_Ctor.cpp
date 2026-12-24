@@ -1,22 +1,13 @@
 #include "game/funcs.h"
 #include "game/vec.h"
-
-struct Item {
-    Vec2W pos;
-    char pad10[0x18];
-    int priority;
-    char pad2C[0xC];
-    int enabled;
-    char pad3C[0x14];
-    Item();
-};
+#include "game/panel_surface.h"
 struct Obj {
     char pad0[0x44];
     void *vptr;
     char pad48[8];
     int f50;
     char pad54[0xC];
-    Item items[3];
+    Surface items[3];
     int minimapFlags[3];
     int flags;
     int pad160;
@@ -102,11 +93,11 @@ extern "C" Obj *DungeonHud_Ctor(Obj *o) {
     o->messageSide = 0;
     o->visible = true;
     for (i = 0; i < 3; i++) {
-        Item *it = &o->items[i];
+        Surface *it = &o->items[i];
         Vec2W p;
         p.x = 0.0f;
         p.y = 0.0f;
-        it->pos = p;
+        (*(Vec2W *)&it->pos) = p;
         it->priority = 6;
         Surface_SetResource(it, 0x100014);
         it->enabled = 1;

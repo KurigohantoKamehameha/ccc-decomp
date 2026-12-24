@@ -1,5 +1,7 @@
+#include "game/save.h"
+
 typedef unsigned long long u64;
-typedef struct Save { u64 time; char p8[0x1C]; int cls; char p28[0x60]; char title[0xC]; char first[0xC]; char last[0xC]; int sex; char pB0[0xC16]; short level; } Save;
+
 extern "C" {
 extern char D_08A1D0A8[1], D_08A1D0E8[1], D_08A1D110[1], D_08A1D12C[1], D_08A1D130[1], D_08A1D134[1], D_08A1D140[1], D_08A1D14C[1], D_08A1D158[1], D_08A1D168[1];
 extern const u64 D_08A1D178, D_08A1D180, D_08A1D188, D_08A1D218, D_08A1D220, D_08A1D228;
@@ -33,18 +35,18 @@ void SaveData_FormatDetail(void *self, char *out, Save *o)
     char *d;
     int hours, mins, flag;
     char c;
-    u64 h = o->time / D_08A1D178 / D_08A1D180;
+    u64 h = o->playTime / D_08A1D178 / D_08A1D180;
     int low = h < D_08A1D218;
-    title = o->title;
+    title = o->familyName;
     if (low) hours = D_08A1D218; else hours = D_08A1D220 < h ? D_08A1D220 : h;
-    mins = Clamp(o->time / D_08A1D178 % D_08A1D180 / D_08A1D188, D_08A1D218, D_08A1D228);
+    mins = Clamp(o->playTime / D_08A1D178 % D_08A1D180 / D_08A1D188, D_08A1D218, D_08A1D228);
     flag = Var_Get(1);
     if (!title[0] || SaveData_IsClearData()) {
         sprintf(text, brief, hours, mins);
     } else if (!flag) {
-        sprintf(text, mid, title, o->first, sexes[o->sex], o->last, hours, mins);
+        sprintf(text, mid, title, o->givenName, sexes[o->playerProfile], o->nickName, hours, mins);
     } else {
-        int cls = o->cls;
+        int cls = o->servantId;
         if (cls == 0x11 || cls == 0x12 || cls == 0x13 || cls == 0x14 || cls == 0x26) {
             int idx = 0;
             switch (cls) {
@@ -53,9 +55,9 @@ void SaveData_FormatDetail(void *self, char *out, Save *o)
             case 0x14: idx = 3; break;
             case 0x26: idx = 4; break;
             }
-            sprintf(text, full, title, o->first, sexes[o->sex], o->last, o->level, names[idx], hours, mins);
+            sprintf(text, full, title, o->givenName, sexes[o->playerProfile], o->nickName, o->servantLevel, names[idx], hours, mins);
         } else {
-            sprintf(text, mid, title, o->first, sexes[o->sex], o->last, hours, mins);
+            sprintf(text, mid, title, o->givenName, sexes[o->playerProfile], o->nickName, hours, mins);
         }
     }
     s = text;

@@ -1,24 +1,22 @@
 #include "game/save.h"
 #include "game/vec.h"
 #include "game/bg_field.h"
+#include "game/model.h"
+struct ModelView : Model {
+    void setPos(const float *p) {
+        if (p) {
+            position.x = p[0];
+            position.y = p[1];
+            position.z = p[2];
+        }
+    }
+    void setRotY(float r) { rotation.y = r; }
+};
 extern "C" {
 
 
-struct Mdl {
-    char pad0[0x10];
-    Vec3 pos;
-    char pad1[0x24 - 0x1C];
-    float rotY;
-    void setPos(const float *p) {
-        if (p) {
-            pos.x = p[0];
-            pos.y = p[1];
-            pos.z = p[2];
-        }
-    }
-    void setRotY(float r) { rotY = r; }
-};
-struct Holder { Mdl *mdl; };
+
+struct Holder { ModelView *mdl; };
 struct Entry {
     Holder *holder;
     int f4;
@@ -41,7 +39,7 @@ void ModelClip_UpdatePlanes(void);
 Entry *BgField_PartsBegin(BgField *);
 Entry *BgField_PartsEnd(BgField *);
 void sceGuAmbient(unsigned int);
-void Model_DrawLists(Mdl *);
+void Model_DrawLists(ModelView *);
 void sceGuSetAllStatus(int);
 static inline unsigned int MakeColor(unsigned char a) {
     return ((unsigned int)a << 24) | 0x9B9B9B;

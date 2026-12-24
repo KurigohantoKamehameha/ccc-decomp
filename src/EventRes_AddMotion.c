@@ -37,7 +37,7 @@ int EventRes_AddMotion(EventRes *m, const char *name, int arg)
         m->motions[idx].actorId = a->id;
         m->motions[idx].id = arg;
         CharaData_GetMotionPak(CharaData_Find(a->id), kind, &t, name, 0, 1);
-        MotionSet_SetPak(a->model, kind, t);
+        MotionSet_SetPak(a->motionSet, kind, t);
         sprintf(m->motions[idx].name, D_089BD720, name);
         m->motionCount++;
         return 1;

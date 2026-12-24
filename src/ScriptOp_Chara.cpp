@@ -1,6 +1,8 @@
 #include "game/script_context.h"
 #include "game/vec.h"
 #include "game/script.h"
+#include "game/area_shape.h"
+#include "game/vec_copy.h"
 extern "C" float sceVfpuScalarAtan2(float, float);
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3(const V3 &o) : x(o.x), y(o.y), z(o.z) {} } __attribute__((aligned(16)));
 struct Actor { char p0[0xC]; int slot; char p10[4]; int id; int group; unsigned int flags; unsigned int assetFlags; int linkId; int motionMode; int action; char p30[4]; int primaryAction; char p38[4]; unsigned int options; unsigned int stateFlags; char p44[8]; unsigned int aiEvents; char p50[0x20]; int fadeStep; int respawnTime; int respawnEvent; char p7C[0x68]; int safeTime; char pE8[0x138]; V3 returnPos; float returnPitch, returnYaw, returnRoll; char p23C[0x104]; int aiGoal; char p344[0xC]; float homeX, homeY, homeZ; char p35C[4]; float homeRange; char p364[0x48]; int patrolPoint; float arriveDistance; char p3B4[0x38]; int aiEventId; char resource[0x4EC]; unsigned int *motionSet; char p8E0[8]; void *textures; char p8EC[0x44]; Actor *leader; Actor *partner; char p938[0x20]; int state; char p95C[0xA4]; int costumePart2; char pA04[0x1C]; V3 position; char pA2C[0x50]; unsigned int moveFlags; char pA84[0x4C]; unsigned char bAD0; char pAD1[0x10FB]; int scriptEntry; char p1BD0[0x8]; float baseSpeedScale; char p1BDC[0x6]; unsigned char b1BE2; };
@@ -38,8 +40,8 @@ void Actor_SetAction(Actor *, int, int);
 void Actor_SetHands(Actor *, int, int, int);
 void Actor_StartFade(Actor *, int, int, int);
 int BgField_GetNavigation(void);
-struct Ent { int flags; int shape; };
-Ent *AreaShape_FindByGroup(int);
+
+AreaShape *AreaShape_FindByGroup(int);
 int NavGrid_GetDistance(int, V3 *, int);
 void CharaPack_SetAliasById(int, int *);
 void Actor_SetLookAtMode(Actor *, int);
@@ -210,13 +212,13 @@ Actor *Actor_FindByNameOrId(const char *);
 Actor *Actor_FindTargetableByName(const char *);
 void Actor_SetPosVec(Actor *, V3 *);
 }
-struct VS { float x, y, z; int w; VS() {} VS(float a, float b, float c) : x(a), y(b), z(c) {} } __attribute__((aligned(16)));
+
 #define SKIP_STR(p) do { int *p_ = (p); int n_ = strlen(s->str) + 1; (p) = p_ + ((n_ + 3) & ~3) / 4; } while (0)
 extern "C" int *ScriptOp_Chara(Script *s)
 {
     Actor *cur = 0;
-    static VS s_v0(0.0f, 0.0f, 0.0f);
-    static VS s_v1(0.0f, 0.0f, 0.0f);
+    static Pos3W s_v0(0.0f, 0.0f, 0.0f);
+    static Pos3W s_v1(0.0f, 0.0f, 0.0f);
     int *a;
     int *b;
     int *c;
@@ -645,12 +647,12 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         Actor *act = Actor_FindByName((const char *)s->pc);
         if (BgField_GetNavigation() && act) {
-            Ent *e = AreaShape_FindByGroup(*a);
+            AreaShape *e = AreaShape_FindByGroup(*a);
             if (e) {
                 V3 pos;
                 V3 *pk_pos = &pos;
                 Actor_GetPos(act, &pos);
-                int d = NavGrid_GetDistance(BgField_GetNavigation(), &pos, e->shape) - *b;
+                int d = NavGrid_GetDistance(BgField_GetNavigation(), &pos, (*(int *)&e->shape)) - *b;
                 s->res = d;
                 s->res2 = d;
             } else {
@@ -1983,9 +1985,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Actor *x;
             x = (Actor *)Actor_FindById(zzzaid);
             if (x) {
-                VS *pk_tmp;
+                Pos3W *pk_tmp;
                 pk_tmp = 0;
-                VS tmp;
+                Pos3W tmp;
                 Vec3_CopyIfSet((V3 *)&tmp, Actor_BackupPos(x));
                 pk_tmp = &tmp;
                 s_v0 = tmp;

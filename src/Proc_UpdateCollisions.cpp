@@ -83,7 +83,7 @@ extern "C" void Proc_UpdateCollisions(void)
             else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
             bool gone = false;
             if (!(a->flags & 0x2000) && a->fadeStep == 5) gone = true;
-            if (!a->hidden) MotionSet_Update(a->model, (a->flags & 4) | gone);
+            if (!a->hidden) MotionSet_Update(a->motionSet, (a->flags & 4) | gone);
             Actor_UpdateWorldMatrix(a);
             { int z = 0; a->resource.f9 = z; }
             if ((a->stateFlags & 8) && !a->motion.ignoreRange) Actor_UpdateLookPose(a, 1);

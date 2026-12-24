@@ -26,7 +26,7 @@ int Actor_ApplyAction(Actor *actor)
         if (!(actor->stateFlags & 0x20000000)) actor->resource.blend = 0.25f;
         actor->stateFlags &= ~0x20021010u;
         actor->actionFlags = 0;
-        *(unsigned int *)actor->model |= 4;
+        *(unsigned int *)actor->motionSet |= 4;
         Script_PrepareSub(&actor->script, actor->actions[actor->action]);
         Actor_SetSpeedFixed(actor, 0x100);
         return 1;

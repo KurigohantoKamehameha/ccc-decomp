@@ -2,6 +2,9 @@
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/effect.h"
+struct EffectView : Effect {
+    void Set13(bool on) { flags = (flags & ~0x2000) | (on << 13); }
+};
 struct __attribute__((aligned(16))) Mat { union { float m[16]; struct { Vec4A r0, r1, r2, r3; }; }; };
 struct __attribute__((aligned(16))) Mtx { char p[0x30]; float x, y, z, w; };
 struct Pl {
@@ -31,7 +34,7 @@ struct Cam {
     int effectTime;
 };
 
-struct Mdl { char p[0x90]; short flags; void Set13(bool on) { flags = (flags & ~0x2000) | (on << 13); } };
+
 extern "C" Cam g_ScriptContext;
 extern "C" unsigned int strlen(const char *s);
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
@@ -49,8 +52,8 @@ inline void Add3(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; cons
 extern "C" void EffectSystem_ResetEffects(void);
 extern "C" void EffectSystem_SetPaused(unsigned char a);
 extern "C" void FieldEffect_Add(void);
-extern "C" Effect *EffectSystem_CreateWithCallback(int id, int a, void (*cb)(void));
-extern "C" void Effect_ApplySpawnParams(Effect *t);
+extern "C" EffectView *EffectSystem_CreateWithCallback(int id, int a, void (*cb)(void));
+extern "C" void Effect_ApplySpawnParams(EffectView *t);
 extern "C" int Effect_CreateWithRange(int a, int b, int *pc);
 extern "C" void ScreenBreak_Start(int a);
 extern "C" void *Actor_FindByName(int *name);
@@ -65,7 +68,7 @@ extern "C" void FieldEffect_DeleteByKey2(int a);
 extern "C" void FieldEffect_SetScaleById(int a, float f);
 extern "C" void FieldEffect_SetScaleByKey2(int a, float f);
 extern "C" void FieldEffect_SpawnWithAlpha(int a);
-extern "C" Effect *FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
+extern "C" EffectView *FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
 extern "C" void Actor_GetPos(Pl *p, Vec3WA *o);
 extern "C" void Model_GetWorldMatrixById(void *a, int b, Mtx *m);
 extern "C" void *BgField_GetCollision(void);
@@ -74,10 +77,10 @@ extern "C" float Actor_GetYaw(Pl *p);
 extern "C" float func_08988F74(float f);
 extern "C" float func_08988E4C(float f);
 extern "C" Obj *FieldObj_FindByName(int *pc, int a);
-extern "C" Mdl *FieldEffect_FindById(int a);
-extern "C" Mdl *FieldEffect_FindByKey2(int a);
-extern "C" void Effect_RequestEnd(Mdl *m);
-extern "C" void Effect_ClearTracksOf(Mdl *m);
+extern "C" EffectView *FieldEffect_FindById(int a);
+extern "C" EffectView *FieldEffect_FindByKey2(int a);
+extern "C" void Effect_RequestEnd(EffectView *m);
+extern "C" void Effect_ClearTracksOf(EffectView *m);
 extern "C" void FieldEffect_DeleteFirstByActor(int *name, int a);
 #define C g_ScriptContext
 #define F(k) (((float *)s->pc)[k])
@@ -99,7 +102,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         EffectSystem_SetPaused(*a != 0);
         break;
     case 4: {
-        Effect *t;
+        EffectView *t;
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
         t = EffectSystem_CreateWithCallback(*a << 24 | *b << 12 | *c, 1, FieldEffect_Add);
@@ -133,7 +136,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res2 = 0;
         ac = Actor_FindByName(s->pc);
         if (ac) {
-            Effect *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+            EffectView *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
                 Effect_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
@@ -162,7 +165,7 @@ extern "C" int *ScriptOp_1E(Script *s)
             if (C.player) ac = C.player->partner;
         } else ac = C.player;
         if (ac) {
-            Effect *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+            EffectView *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
                 Effect_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
@@ -197,7 +200,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (C.obj) {
-            Effect *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+            EffectView *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
                 Obj *o;
                 Effect_ApplySpawnParams(t);
@@ -214,7 +217,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         if ((void *)*a) Effect_Delete((void *)*a);
         break;
     case 13: {
-        Effect *t;
+        EffectView *t;
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
         if (t) {
@@ -232,7 +235,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (C.player) {
-            Effect *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+            EffectView *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
                 Effect_ApplySpawnParams(t);
             }
@@ -269,7 +272,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (C.player) {
-            Effect *t = FieldEffect_Attach(C.player, x, y, z, -1.0f);
+            EffectView *t = FieldEffect_Attach(C.player, x, y, z, -1.0f);
             if (t) {
                 Effect_ApplySpawnParams(t);
             }
@@ -573,7 +576,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         break;
     }
     case 104: {
-        Mdl *m;
+        EffectView *m;
         int id = pc[2];
         if (C.flags & 0x10) {
             m = FieldEffect_FindByKey2(id);
@@ -586,7 +589,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         break;
     }
     case 105: {
-        Mdl *m;
+        EffectView *m;
         int id = pc[2];
         if (C.flags & 0x10) m = FieldEffect_FindByKey2(id);
         else m = FieldEffect_FindById(id);
@@ -601,7 +604,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->pc += 2;
         break;
     case 107: {
-        Mdl *m;
+        EffectView *m;
         int id = pc[2];
         if (C.flags & 0x10) {
             m = FieldEffect_FindByKey2(id);
@@ -614,7 +617,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         break;
     }
     case 108: {
-        Mdl *m;
+        EffectView *m;
         int id = pc[2];
         if (C.flags & 0x10) {
             m = FieldEffect_FindByKey2(id);
@@ -638,7 +641,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         break;
     }
     case 110: {
-        Mdl *m;
+        EffectView *m;
         int id = pc[1];
         if (C.flags & 0x10) {
             m = FieldEffect_FindByKey2(id);

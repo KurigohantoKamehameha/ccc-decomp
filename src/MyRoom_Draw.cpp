@@ -1,7 +1,6 @@
 #include "game/layout.h"
 #include "game/save.h"
-
-struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) : x(a), y(b) {} };
+#include "game/vec_copy.h"
 union Color { int word; unsigned char rgba[4]; };
 struct Item { int kind; int f[7]; };
 struct Off {
@@ -9,7 +8,7 @@ struct Off {
     bool g;
     Off(const Off &o) : row(o.row), count(o.count), x5(o.x5), y5(o.y5), x6(o.x6), y6(o.y6), g(o.g) {}
 };
-struct Ind { char p[0x24]; int count; char p28[0x18]; V pos; };
+struct Ind { char p[0x24]; int count; char p28[0x18]; Pos2W pos; };
 struct Obj {
     char p0[0x50];
     char layout[0x60];
@@ -35,7 +34,7 @@ int TexBank_Get(int);
 void Layout_SetPartNamed(void *, const char *, int);
 void Layout_ShowPartNamed(void *, const char *, unsigned char);
 int Layout_FindPart(void *, const char *);
-void Layout_GetPartPos(void *, int, V *);
+void Layout_GetPartPos(void *, int, Pos2W *);
 Color Layout_GetPartColorNamed(void *, const char *);
 void Layout_SetPartColor(void *, int, int);
 void MyRoom_DrawPage0(Obj *);
@@ -56,7 +55,7 @@ static inline void SetColor(Ind *d, Color c)
 {
     for (int i = 0; i < d->count; i++) Layout_SetPartColor(d, i, c.word);
 }
-static inline void SetPos(Ind *d, const V &pos) { d->pos = pos; }
+static inline void SetPos(Ind *d, const Pos2W &pos) { d->pos = pos; }
 #define PAGE(N) \
     if (cur > o->count - 2) { \
         part = -1; \
@@ -105,7 +104,7 @@ extern "C" void MyRoom_Draw(Obj *o)
     Layout_SetPartNamed(o->layout, D_08A29618, part);
     if (o->mode == 3) Layout_ShowPartNamed(o->layout, D_08A29618, 1);
     else Layout_ShowPartNamed(o->layout, D_08A29618, 0);
-    V pos(0.0f, 0.0f);
+    Pos2W pos(0.0f, 0.0f);
     Layout_GetPartPos(o->layout, Layout_FindPart(o->layout, D_089BD0DC), &pos);
     if (o->glassPickerActive == 1) {
         pos.x += off.x5 * 145.0f;

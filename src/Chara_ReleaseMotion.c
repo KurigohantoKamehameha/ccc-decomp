@@ -12,11 +12,11 @@ void Chara_ReleaseMotion(struct Actor *actor)
     x = CharaData_Find(actor->id);
     if (x && (x->flags & 0x200)) CharaId_FreeSoundBank(x->id);
     {
-        int *q = &((struct R *)actor->model)->f8->f4;
+        int *q = &((struct R *)actor->motionSet)->f8->f4;
         MotionPak_Release(*q);
     }
     {
-        int *q = &((struct R *)actor->model)->f8->f4;
+        int *q = &((struct R *)actor->motionSet)->f8->f4;
         *q = 0;
     }
 }

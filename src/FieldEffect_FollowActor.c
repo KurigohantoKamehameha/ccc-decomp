@@ -1,38 +1,12 @@
 #include "game/save.h"
 #include "game/vec.h"
-
-struct Obj0 {
-    char pad0[0x90];
-    short flags;
-    char pad1[0xE0 - 0x92];
-    void (*drawCallback)(void);
-    char pad2[0x108 - 0xE4];
-    float positionX;
-    float positionY;
-    float positionZ;
-    char pad3[0x130 - 0x114];
-    struct Vec4A color;
-    char pad4[0x160 - 0x140];
-    int key;
-};
-struct Obj1 {
-    char pad0[0x1C];
-    int flags;
-    char pad1[0x40 - 0x20];
-    int stateFlags;
-    char pad2[0x64 - 0x44];
-    int hidden;
-    char pad3[0x70 - 0x68];
-    int fadeStep;
-    char pad4[0x1E0 - 0x74];
-    struct Mat44A matrix;
-};
-
+#include "game/effect.h"
+#include "game/actor.h"
 int Event_IsActive(void);
 void *memcpy(void *, const void *, unsigned int);
-void Effect_SetMatrix(struct Obj0 *, struct Mat44A *);
+void Effect_SetMatrix(struct Effect *, struct Mat44A *);
 void FieldEffect_IsVisible(void);
-static inline int check_flags(struct Obj0 *a0, struct Obj1 *p1) {
+static inline int check_flags(struct Effect *a0, struct Actor *p1) {
     int flag = 1;
     if (a0->key != 0x022C5000 && (p1->flags & 0x20)) flag = 0;
     if (p1->stateFlags & 0x4000) flag = 0;
@@ -43,8 +17,8 @@ static inline int check_flags(struct Obj0 *a0, struct Obj1 *p1) {
     }
     return flag;
 }
-int FieldEffect_FollowActor(struct Obj0 *a0, struct Obj1 *a1) {
-    struct Obj1 *p1 = a1;
+int FieldEffect_FollowActor(struct Effect *a0, struct Actor *a1) {
+    struct Actor *p1 = a1;
     int flag = check_flags(a0, p1);
     struct Vec4A col;
     struct Vec4A *pc = &col;
@@ -52,13 +26,13 @@ int FieldEffect_FollowActor(struct Obj0 *a0, struct Obj1 *a1) {
     col.y = 1.0f;
     col.z = 1.0f;
     col.w = 1.0f - (float)p1->fadeStep / 5.0f;
-    a0->color = col;
+    (*(Vec4A *)&a0->color) = col;
     if (a0->flags & 0x20) {
         struct Mat44A m;
-        memcpy(&m, &p1->matrix, 0x40);
-        m.m[3][0] += a0->positionX;
-        m.m[3][1] += a0->positionY;
-        m.m[3][2] += a0->positionZ;
+        memcpy(&m, ((Mat44A *)&p1->right), 0x40);
+        m.m[3][0] += a0->position.x;
+        m.m[3][1] += a0->position.y;
+        m.m[3][2] += a0->position.z;
         Effect_SetMatrix(a0, &m);
     }
     if (!flag || p1->fadeStep == 5) {

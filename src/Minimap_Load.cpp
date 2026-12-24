@@ -2,19 +2,19 @@
 #include "game/enemy_flag.h"
 #include "game/field_obj.h"
 #include "game/minimap.h"
-
+#include "game/field_obj_list.h"
 struct Node { FieldObj *o; Node *next; Node *Next() { return next; } };
-struct Lst { char p[0x230]; Node head; };
+
 
 struct Tb { short a, b; char p[16]; };
 
-extern "C" { extern Lst *g_FieldObjLists[4]; extern EnemyFlag g_EnemyFlags; extern unsigned char g_MinimapLoaded; extern const char D_089BC328[]; Tb *Treasure_GetTable(void); int FieldObj_IsMinimapIcon(FieldObj *); int FieldObj_IsTrap(FieldObj *); int FieldObj_IsTreasure(FieldObj *); int FieldObj_IsRareTreasure(FieldObj *); int FieldObj_IsStairs(FieldObj *); int FieldObj_IsCheckpoint(FieldObj *); int FieldObj_IsDoor(FieldObj *); int FieldObj_IsRecovery(FieldObj *); int FieldObj_IsSwitch(FieldObj *); int FieldObj_IsEnemyFlagObj(FieldObj *); int FieldObj_IsEnemyFlag(FieldObj *); int FieldObj_IsWall(FieldObj *); void *BgField_GetDesign(void); DesignMarker *DesignData_FindMarker(void *, int); void *__vec_new(void *, int, int, void *); void *memset(void *, int, unsigned); int MinimapFlags_Get(EnemyFlag *, int, bool *); void MinimapFlags_Remove(EnemyFlag *, int); void *File_Load(const char *, int, int, int, int, int); }
+extern "C" { extern FieldObjList *g_FieldObjLists[4]; extern EnemyFlag g_EnemyFlags; extern unsigned char g_MinimapLoaded; extern const char D_089BC328[]; Tb *Treasure_GetTable(void); int FieldObj_IsMinimapIcon(FieldObj *); int FieldObj_IsTrap(FieldObj *); int FieldObj_IsTreasure(FieldObj *); int FieldObj_IsRareTreasure(FieldObj *); int FieldObj_IsStairs(FieldObj *); int FieldObj_IsCheckpoint(FieldObj *); int FieldObj_IsDoor(FieldObj *); int FieldObj_IsRecovery(FieldObj *); int FieldObj_IsSwitch(FieldObj *); int FieldObj_IsEnemyFlagObj(FieldObj *); int FieldObj_IsEnemyFlag(FieldObj *); int FieldObj_IsWall(FieldObj *); void *BgField_GetDesign(void); DesignMarker *DesignData_FindMarker(void *, int); void *__vec_new(void *, int, int, void *); void *memset(void *, int, unsigned); int MinimapFlags_Get(EnemyFlag *, int, bool *); void MinimapFlags_Remove(EnemyFlag *, int); void *File_Load(const char *, int, int, int, int, int); }
 extern "C" int Minimap_Load(MinimapMarks *m)
 {
     Tb *tb = Treasure_GetTable();
     int n = 0;
     for (int i = 0; i < 4; i++) {
-        for (Node *p = g_FieldObjLists[i]->head.Next(); p != &g_FieldObjLists[i]->head; p = p->next) {
+        for (Node *p = (*(Node *)&g_FieldObjLists[i]->head).Next(); p != ((Node *)&g_FieldObjLists[i]->head); p = p->next) {
             if (FieldObj_IsMinimapIcon(p->o)) n++;
         }
     }
@@ -22,7 +22,7 @@ extern "C" int Minimap_Load(MinimapMarks *m)
     memset(m->marks, 0, n * sizeof(MinimapMark));
     int k = 0;
     for (int i = 0; i < 4; i++) {
-        for (Node *p = g_FieldObjLists[i]->head.Next(); p != &g_FieldObjLists[i]->head; p = p->next) {
+        for (Node *p = (*(Node *)&g_FieldObjLists[i]->head).Next(); p != ((Node *)&g_FieldObjLists[i]->head); p = p->next) {
             FieldObj *o = p->o;
             int ok = 0;
             int en = 0;

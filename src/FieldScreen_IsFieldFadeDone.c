@@ -1,12 +1,13 @@
 #include "game/funcs.h"
+#include "game/field_scene.h"
 typedef struct X { char pad[0x190]; int fadeFlags; int fadeTime; int fadeDuration; } X;
 typedef struct Y { char pad[0x88]; X *tasks; } Y;
 typedef struct Sub { char pad[0xD4]; Y *owner; } Sub;
 typedef struct P { char pad[0x50]; Sub sub; } P;
-typedef struct F { char pad[0x78]; P *screenTask; } F;
+
 int FieldScreen_IsFieldFadeDone(void)
 {
-    F *f = Field_Get();
+    FieldScene *f = Field_Get();
     P *p;
     Sub *s;
     if (f == 0) return 1;

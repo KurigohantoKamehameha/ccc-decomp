@@ -16,8 +16,8 @@ struct Tile { char p0[0x18]; struct Part *part; };
 struct Part { char p0[0x14]; float angle; char p18[8]; int file; };
 struct File { int f0; char name[0x48C]; int tex; };
 
-struct Mark { int type; int id; char p8[8]; float x, z; char p18[8]; float angle; int obj; char p28[4]; unsigned char on; char p2D[3]; };
-struct Marks { int n; Mark *e; struct Arr *ofs; };
+
+struct Marks { int n; MinimapMark *e; struct Arr *ofs; };
 
 extern ActorMgr g_ActorMgr;
 int Area_GetSaveIndex(int);
@@ -238,16 +238,16 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
     }
     if (marks) {
         for (i = 0; i < marks->n; i++) {
-            if (!FieldObj_IsEnabledId(marks->e[i].obj)) continue;
-            Mark *e = &marks->e[i];
+            if (!FieldObj_IsEnabledId(marks->e[i].objId)) continue;
+            MinimapMark *e = &marks->e[i];
             float dx = (e->x - ox) * cell;
             float dy = (e->z - oz) * cell;
             int col = colA;
-            switch (e->type) {
+            switch (e->kind) {
             case 0: {
                 int state = Flag_GetTreasure(e->id);
                 if (show || state) {
-                    FieldObj *obj = FieldObj_FindByFlags(0x1000, marks->e[i].obj);
+                    FieldObj *obj = FieldObj_FindByFlags(0x1000, marks->e[i].objId);
                     if (obj && !(obj->flags & 0x10000)) {
                         dx = SX(dx);
                         dy = SY(dy);
@@ -260,7 +260,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
             case 1: {
                 int state = Flag_GetRareTreasure(e->id);
                 if (show || state) {
-                    FieldObj *obj = FieldObj_FindByFlags(0x1000, marks->e[i].obj);
+                    FieldObj *obj = FieldObj_FindByFlags(0x1000, marks->e[i].objId);
                     if (obj && !(obj->flags & 0x10000)) {
                         float sx = SX(dx);
                         float sy = SY(dy);
@@ -299,13 +299,13 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                 if (SaveBit_Get(area, gx, gz) && !Flag_GetDoor(marks->e[i].id)) {
                     dx = SX(dx);
                     dy = SY(dy);
-                    if (FieldObj_IsReliefId(marks->e[i].obj)) {
+                    if (FieldObj_IsReliefId(marks->e[i].objId)) {
                         int ang = (int)(marks->e[i].angle * 57.29578f);
                         for (int k = -2; k < 3; k++) {
                             if (ang == 0 || ang == 180) MARK(D_089BC38C, dx + (float)(k * tile), dy, marks->e[i].angle);
                             if (ang == 90 || ang == 270) MARK(D_089BC38C, dx, dy + (float)(k * tile), marks->e[i].angle);
                         }
-                    } else if (FieldObj_IsShinjiWallOrRoadblock(marks->e[i].obj)) {
+                    } else if (FieldObj_IsShinjiWallOrRoadblock(marks->e[i].objId)) {
                         int ang = (int)(marks->e[i].angle * 57.29578f);
                         for (int k = -1; k < 2; k++) {
                             if (ang == 0 || ang == 180) MARK(D_089BC394, dx + (float)(k * tile), dy, marks->e[i].angle);

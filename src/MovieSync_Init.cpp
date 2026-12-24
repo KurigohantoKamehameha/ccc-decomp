@@ -1,6 +1,5 @@
 #include "game/movie_flags.h"
-
-struct Obj { int ev; MovieFlags *buf; int Init(); void Term(); };
+#include "game/movie_sync.h"
 extern "C" {
 extern char D_08A1D300[1];
 extern char D_08A1D334[1];
@@ -11,26 +10,26 @@ int Mutex_Init(MovieFlags *);
 void MovieFlags_Release(MovieFlags *);
 int sceKernelCreateEventFlag(const char *, int, int, int);
 int sceKernelDeleteEventFlag(int);
-int MovieSync_Init(Obj *o);
+int MovieSync_Init(MovieSync *o);
 }
 inline void *operator new(unsigned int n, int h) { return Heap_NewOrFail(Heap_Get(h), n, 2, 0x10, D_08A1D300, 0x9D); }
 inline void *operator new(unsigned int n, void *h, int l) { return Heap_NewOrFail(h, n, 2, 0x10, D_08A1D300, l); }
-int MovieSync_Init(Obj *o) {
+int MovieSync_Init(MovieSync *o) {
     int r;
-    o->buf = 0;
-    o->buf = new (3) MovieFlags; if (!o->buf) r = -1;
+    o->buffer = 0;
+    o->buffer = new (3) MovieFlags; if (!((MovieFlags *)o->buffer)) r = -1;
     else {
-        r = Mutex_Init(o->buf);
+        r = Mutex_Init(((MovieFlags *)o->buffer));
         if (r >= 0) {
-            o->ev = sceKernelCreateEventFlag(D_08A1D334, 0x200, 0, 0);
+            o->flag = sceKernelCreateEventFlag(D_08A1D334, 0x200, 0, 0);
             goto done;
         }
     }
-    sceKernelDeleteEventFlag(o->ev);
-    if (o->buf) {
-        MovieFlags_Release(o->buf);
-        Heap_FreeOrFail(Heap_Get(3), o->buf);
-        o->buf = 0;
+    sceKernelDeleteEventFlag(o->flag);
+    if (((MovieFlags *)o->buffer)) {
+        MovieFlags_Release(((MovieFlags *)o->buffer));
+        Heap_FreeOrFail(Heap_Get(3), ((MovieFlags *)o->buffer));
+        o->buffer = 0;
     }
 done:
     return r;

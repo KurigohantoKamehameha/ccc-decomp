@@ -1,7 +1,8 @@
-struct Layout { int flags; void *layout; };
-struct Slot { struct Layout *mob; int flags; int amount; int color; int delay; char pad[0x30 - 0x14]; };
+#include "game/mob.h"
+
+struct Slot { struct Mob *mob; int flags; int amount; int color; int delay; char pad[0x30 - 0x14]; };
 struct Obj { char pad[0x50]; struct Slot slots[5]; };
-void Mob_Update(struct Layout *);
+void Mob_Update(struct Mob *);
 void Mob_UpdateParts(void *, int, int, int);
 void DungeonDamage_Update(struct Obj *o) {
     int i;

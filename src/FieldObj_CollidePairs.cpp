@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/field_obj.h"
+#include "game/effect.h"
 extern "C" {
 
 
@@ -13,11 +14,7 @@ typedef struct {
     char pad00[0x230];
     Node list;
 } FieldList;
-typedef struct {
-    char pad00[0x108];
-    Vec3 position;
-    Vec3 rotation;
-} Effect;
+
 extern FieldList *g_FieldObjLists[4];
 extern void *g_Sound;
 extern int Field_HasFlag(int);

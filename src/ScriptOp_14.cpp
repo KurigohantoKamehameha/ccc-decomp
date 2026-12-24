@@ -2,10 +2,11 @@
 #include "game/battle_unit.h"
 #include "game/vec.h"
 #include "game/script.h"
-typedef struct Sub7C { char p[8]; int pc; } Sub7C;
-typedef struct Obj1128 { char p[0x7C]; Sub7C *subs; } Obj1128;
+#include "game/script_state.h"
+#include "game/actor.h"
+typedef struct Obj1128 { char p[0x7C]; Script *subs; } Obj1128;
 
-typedef struct { char p[0x14]; int id; } LocalActor;
+
 extern void *g_Camera;
 extern char D_08A1ED28[1], D_08A1ED3C[1];
 extern "C" unsigned int strlen(const char *s);
@@ -619,7 +620,7 @@ extern "C" int *ScriptOp_14(Script *s)
             char *anm;
             anm = 0;
             anm = 0;
-            anm = Chara_GetSlot(((LocalActor *)((int)u->actor))->id);
+            anm = Chara_GetSlot(((Actor *)((int)u->actor))->id);
             if (anm) {
                 char b1[64];
                 char b2[64];

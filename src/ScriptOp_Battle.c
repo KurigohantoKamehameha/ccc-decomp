@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/script.h"
-typedef struct Battle { char p0[0xE8]; int turn; char pEC[0xF4 - 0xEC]; void *units[4]; char p104[0x348 - 0x104]; unsigned int timeFlags; int freezeFrames; char p350[0x3E0 - 0x350]; void *hud; char p3E4[0x400 - 0x3E4]; int vsType; } Battle;
+#include "game/battle.h"
 extern void *g_Camera;
 unsigned int strlen(const char *s);
 int Sound_GetAt3State();

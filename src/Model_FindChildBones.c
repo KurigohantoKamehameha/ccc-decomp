@@ -1,13 +1,12 @@
 #include "game/model.h"
+#include "game/model_data.h"
+typedef struct List { int n; ModelBone *ent; } List;
 
-typedef struct Ent { char pad[0xA0]; int link; char pad2[0x3C]; short id; char pad3[0xE]; } Ent;
-typedef struct List { int n; Ent *ent; } List;
-
-typedef struct Hit { Ent *e; int i; } Hit;
-int Model_FindChildBones(Model *o, Ent *e, Hit *out, int *cnt)
+typedef struct Hit { ModelBone *e; int i; } Hit;
+int Model_FindChildBones(Model *o, ModelBone *e, Hit *out, int *cnt)
 {
     List *l;
-    Ent *ents;
+    ModelBone *ents;
     int n, i;
     *cnt = 0;
     l = o->data;
@@ -16,7 +15,7 @@ int Model_FindChildBones(Model *o, Ent *e, Hit *out, int *cnt)
     if (ents == 0) return 0;
     if (n <= 0 || n >= 0x100) return 0;
     for (i = 0; i < n; i++) {
-        if (ents[i].link >= 0 && ents[ents[i].link].id == e->id) {
+        if (ents[i].parent >= 0 && ents[ents[i].parent].id == e->id) {
             out[*cnt].e = &ents[i];
             out[*cnt].i = i;
             (*cnt)++;

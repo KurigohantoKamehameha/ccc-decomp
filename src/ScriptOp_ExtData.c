@@ -3,8 +3,8 @@
 #include "game/protos.h"
 #include "game/vec.h"
 #include "game/script.h"
-typedef struct LRow { unsigned int flags; char p4[0x2C]; int link; char tail[0x1AC]; } LRow;
-typedef struct Layout { char p[0x88]; LRow *rows; } Layout;
+#include "game/render_task.h"
+typedef struct Layout { char p[0x88]; RenderTask *rows; } Layout;
 typedef struct { char p0[0x1C]; Layout *layout; int type; int param; char tail[0x1B8]; } Row;
 typedef struct { char p[0x10]; char *names; } Names;
 

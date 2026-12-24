@@ -1,6 +1,8 @@
 #include "game/script.h"
-
-struct NewScript : Script { NewScript(); };
+#include "game/script_state.h"
+struct ScriptView : Script {
+    ScriptView();
+};
 struct Task { char p[0x50]; unsigned int scriptFlags; char p54[0xE0 - 0x54]; char matrix[0x40]; int layer; char p124[0x140 - 0x124]; Task(); };
 extern "C" void *Mem_New(int);
 inline void *operator new(unsigned n) { return Mem_New(n); }
@@ -13,9 +15,9 @@ extern "C" int ScriptTask_LoadFile(Task *, int *);
 extern "C" void *ScriptTask_FindById(int);
 extern "C" void *__vec_new(void *, int, int, void *);
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
-extern "C" void Script_Dtor(Script *, int);
+extern "C" void Script_Dtor(ScriptView *, int);
 #define SKIP_STR(p) do { int *p_ = (p); int n_ = strlen((const char *)p_) + 1; (p) = p_ + ((n_ + 3) & ~3) / 4; } while (0)
-extern "C" int *ScriptOp_Control(Script *s)
+extern "C" int *ScriptOp_Control(ScriptView *s)
 {
     int *a;
     int *b;
@@ -100,7 +102,7 @@ extern "C" int *ScriptOp_Control(Script *s)
         int i;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         s->subCount = *a;
-        s->subs = (Script *)__vec_new(0, s->subCount, sizeof(Script), (void *)Script_Init);
+        s->subs = (ScriptView *)__vec_new(0, s->subCount, sizeof(ScriptView), (void *)Script_Init);
         for (i = 0; i < s->subCount; i++) {
             s->subs[i].owner = s;
             s->subs[i].base = s->base;
@@ -109,7 +111,7 @@ extern "C" int *ScriptOp_Control(Script *s)
     }
     case 11:
         if (s->subs) {
-            __vec_delete(s->subs, -1, sizeof(Script), (void *)Script_Dtor, 1, 0);
+            __vec_delete(s->subs, -1, sizeof(ScriptView), (void *)Script_Dtor, 1, 0);
             s->subs = 0;
             s->subCount = 0;
         }
@@ -162,9 +164,9 @@ extern "C" int *ScriptOp_Control(Script *s)
         s->owner->flags |= *a;
         break;
     case 20: {
-        Script *n;
+        ScriptView *n;
         s->pc = s->pc + 1;
-        n = new NewScript;
+        n = new ScriptView;
         Script_LoadFile(n, s->str);
         s->res = (int)n;
         s->res2 = (int)n;
@@ -173,11 +175,11 @@ extern "C" int *ScriptOp_Control(Script *s)
     }
     case 21:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        Script_Dtor((Script *)*a, 3);
+        Script_Dtor((ScriptView *)*a, 3);
         break;
     case 22:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        Script_Update((Script *)*a, 1);
+        Script_Update((ScriptView *)*a, 1);
         break;
     case 23:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);

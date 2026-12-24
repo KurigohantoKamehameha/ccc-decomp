@@ -1,17 +1,16 @@
 #include "game/vec.h"
-
-typedef struct Vt { float u, v; unsigned int c; float x, y, z; } Vt;
+#include "game/gfx_vertex.h"
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 void Shadow_DrawTriangle(Vec4 *p, int a, unsigned int color)
 {
-    Vt *v = sceGuGetMemory(sizeof(Vt) * 3);
+    TexColorVertex *v = sceGuGetMemory(sizeof(TexColorVertex) * 3);
     int i;
     for (i = 0; i < 3; i++) {
         v[i].x = p[i].x;
         v[i].y = p[i].y;
         v[i].z = p[i].z;
-        v[i].c = color;
+        v[i].color = color;
     }
     v[0].u = 0.0f;
     v[0].v = 0.0f;

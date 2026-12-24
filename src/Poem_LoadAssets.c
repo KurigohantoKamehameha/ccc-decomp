@@ -1,8 +1,8 @@
 #include "game/layout.h"
-
+#include "game/poem.h"
 struct Pair { int a; int b; };
 struct Ent { int a; int b; int c; };
-struct O { char p0[0x50]; Layout title; Layout poem; char fade[0x34]; int kind; void *effectPack; void *effectPack2; char p150[8]; int step; int count; char p160[8]; unsigned char finished; unsigned char ownsEffects; };
+
 extern void *g_Sound;
 extern void *g_RootTask;
 extern int g_LayoutHidden;
@@ -10,11 +10,11 @@ extern char D_089BD4CC[1], D_089BD4E8[1], D_089BD504[1], D_089BD524[1], D_089BD5
 extern struct Pair D_089BD54C[1];
 extern struct Ent D_089BD460[9];
 void FadeRect_FadeIn(void *); void Sound_LoadBank(void *, int); void *File_Load(char *, int, void *, int, void *, int); void EffectSystem_AddPack(void *, int, int); int EffectSystem_IsOpen(void); void EffectSystem_Open(void);
-char *Poem_MakeDatPath(struct O *); char *Poem_MakeMobPath(struct O *); char *Poem_MakeTxbPath(struct O *); int Poem_GetTextId(struct O *);
+char *Poem_MakeDatPath(struct Poem *); char *Poem_MakeMobPath(struct Poem *); char *Poem_MakeTxbPath(struct Poem *); int Poem_GetTextId(struct Poem *);
 int LayoutRes_Load(char *, int, int); int ResTable_Add(char *, int); int TexBank_Load(char *, int, int);
 void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetLayer(Layout *, int); void Layout_SetPartNamed(Layout *, int, int); void Layout_SetFlags(Layout *, int); void Layout_ShowPartNamed(Layout *, char *, int);
 void Task_AddChild(void *, void *); void Task_SetPriority(void *, int);
-void Poem_LoadAssets(struct O *o)
+void Poem_LoadAssets(struct Poem *o)
 {
     char *lay;
     char *anm;
@@ -25,11 +25,11 @@ void Poem_LoadAssets(struct O *o)
     int on;
     FadeRect_FadeIn(o->fade);
     Sound_LoadBank(g_Sound, 0xB);
-    o->effectPack = File_Load(D_089BD4CC, 0, 0, -1, 0, 0);
+    o->effectPacks[0] = File_Load(D_089BD4CC, 0, 0, -1, 0, 0);
     on = 1;
-    EffectSystem_AddPack(o->effectPack, 1, 0);
-    o->effectPack2 = File_Load(D_089BD4E8, 0, 0, -1, 0, 0);
-    EffectSystem_AddPack(o->effectPack2, 1, 0);
+    EffectSystem_AddPack(o->effectPacks[0], 1, 0);
+    o->effectPacks[1] = File_Load(D_089BD4E8, 0, 0, -1, 0, 0);
+    EffectSystem_AddPack(o->effectPacks[1], 1, 0);
     if (!EffectSystem_IsOpen()) {
         EffectSystem_Open();
         o->ownsEffects = on;

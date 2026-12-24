@@ -1,7 +1,9 @@
+#include "game/pad_repeat.h"
+
 struct __attribute__((aligned(16))) V { float x, y, z, w; V() {} V(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
 struct Ctrl { unsigned int time; unsigned int buttons; unsigned char lx, ly; unsigned char rest[6]; };
-struct Btn { int state; int count; };
-struct Pad { unsigned char enabled; int buttons; int masked; Btn e[16]; int f8C; float x, y; V stick; Ctrl cur; Ctrl prev; };
+
+struct Pad { unsigned char enabled; int buttons; int masked; PadRepeatButton e[16]; int f8C; float x, y; V stick; Ctrl cur; Ctrl prev; };
 extern "C" {
 extern int D_089BE7A8[16];
 int sceCtrlReadBufferPositive(Ctrl *, int);
@@ -78,10 +80,10 @@ extern "C" void Pad_Update(Pad *p)
         for (int i = 0; i < 16; i++) {
             if (b & D_089BE7A8[i]) {
                 p->e[i].state = IsDown(p, i) ? 1 : 0;
-                p->e[i].count++;
+                p->e[i].time++;
             } else {
                 p->e[i].state = IsUp(p, i) ? 3 : 2;
-                p->e[i].count = 0;
+                p->e[i].time = 0;
             }
         }
     }

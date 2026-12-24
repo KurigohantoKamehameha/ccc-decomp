@@ -1,9 +1,9 @@
 #include "game/save.h"
 #include "game/vec.h"
 #include "game/bg_field.h"
-typedef struct Res { int active; char name[0x494]; unsigned int flags; } Res;
-typedef struct Prop { Res *res; int f4; int flags; int fC; Vec3 rot; int f1C; Vec3 pos; int f2C; } Prop;
-typedef struct Door { Res *res; int f4; int flags; int fC; float angle; int f14[3]; Vec3 pos; char p2C[0x234]; } Door;
+#include "game/field_model.h"
+typedef struct Prop { FieldModel *res; int f4; int flags; int fC; Vec3 rot; int f1C; Vec3 pos; int f2C; } Prop;
+typedef struct Door { FieldModel *res; int f4; int flags; int fC; float angle; int f14[3]; Vec3 pos; char p2C[0x234]; } Door;
 
 #ifdef __cplusplus
 extern "C" {
@@ -41,7 +41,7 @@ int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius)
         Door *end = BgField_AnimPartsEnd(self);
         maxZ = minZ = maxX = minX = 0.0f;
         for (; d != end; d++) {
-            Res *res = d->res;
+            FieldModel *res = d->res;
             float a = d->angle * 57.29578f;
             if (a > 0.0f && a < 90.0f) a = 0.0f;
             else if (a > 90.0f && a < 180.0f) a = 90.0f;
@@ -83,7 +83,7 @@ int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius)
                 }
             }
             if (pos->x >= minX && pos->x < maxX && pos->z >= minZ && pos->z < maxZ) {
-                if (res && res->active && (res->flags & 1)) return 0;
+                if (res && res->models && (res->flags & 1)) return 0;
                 if ((d->flags & 0x2000) && !(d->flags & 0x10000)) return 0;
             }
         }

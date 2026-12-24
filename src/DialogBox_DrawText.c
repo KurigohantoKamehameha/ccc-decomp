@@ -1,12 +1,5 @@
-struct TextInfo {
-    int align;
-    int fadeSpan;
-    int charDelay;
-    int position;
-    int wrap;
-    int width;
-    int height;
-};
+#include "game/text_scroll.h"
+#include "game/mob_layout.h"
 struct Sub1 {
     int flags;
     int frame;
@@ -15,7 +8,7 @@ struct Sub1 {
     char pad14[0x8];
     int data;
     char pad20[0x4];
-    struct TextInfo *scroll;
+    struct TextScroll *scroll;
     char pad28[0x10];
     float baseX;
     char pad3C[0x1C];
@@ -30,18 +23,15 @@ struct Sub1 {
         struct { unsigned char r, g, b, a; } c;
     } u;
 };
-struct DialogObj {
-    char pad0[0xD0];
-    int layer;
-};
+
 extern int g_DialogTextLayer;
 extern int g_DialogWindowLayer;
 extern int g_DialogOutline;
 void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, int, int, unsigned int, int, int, int, int, int, int);
 void *SkillIcon_Get(void);
 void SkillIcon_RequestFromDialog(void *);
-int DialogBox_DrawText(struct DialogObj *a0, struct Sub1 *a1) {
-    struct TextInfo *info = a1->scroll;
+int DialogBox_DrawText(struct MobLayout *a0, struct Sub1 *a1) {
+    struct TextScroll *info = a1->scroll;
     void *p;
     if (!info) {
         return 1;

@@ -2,18 +2,24 @@
 #include "game/script.h"
 #include "game/motion_set.h"
 #include "game/save.h"
+#include "game/actor.h"
+#include "game/effect.h"
+#include "game/game_camera.h"
+struct GameCameraView : GameCamera {
+    void Set561(bool v) { camAnimLoop = v; }
+};
 typedef struct { char p[0x20]; Vec3A pos; } Obj;
 typedef struct { char p[0x14]; int eventPak; } Anim;
 
-typedef struct Actor { char p0[0x14]; int id; char p18[0x430 - 0x18]; Obj o; char p460[0x8DC - 0x460]; MotionSet *motionSet; char p8E0[0xAA0 - 0x8E0]; int variant; } Actor;
+
 typedef struct Node { struct Item *data; struct Node *next; } Node;
 typedef struct Item { char p[0x20]; unsigned int assetFlags; } Item;
 typedef struct { Node head; char rest[0x1C10 - 8]; } List;
 typedef struct { char p[0x91C]; List lists[4]; } ActorMgr;
-typedef struct { char p[0x90]; short flags; } Mdl;
-struct Cam { char p[0x561]; unsigned char camAnimLoop; void Set561(bool v) { camAnimLoop = v; } };
+
+
 extern "C" ActorMgr g_ActorMgr;
-extern "C" Cam *g_Camera;
+extern "C" GameCameraView *g_Camera;
 
 extern "C" GameState g_GameState;
 extern "C" char D_08A1F270[1], D_08A1F284[1];
@@ -49,7 +55,7 @@ extern "C" int Chara_FindIdByName(int *name);
 extern "C" void Event_AddActor(int *e, int a, int b);
 extern "C" void ActorMgr_ClearEventMotions(void);
 extern "C" int FieldEffect_CountById(int id);
-extern "C" Mdl *FieldEffect_GetById(int id, int i);
+extern "C" Effect *FieldEffect_GetById(int id, int i);
 extern "C" void Event_RequestServantExPak(int *e, int a);
 extern "C" void Event_ReloadServant(int *e, int a);
 extern "C" void Event_ReloadServantEx(int *e, int a);
@@ -135,7 +141,7 @@ extern "C" int *ScriptOp_Event(Script *s)
             CharaData_Find(a->id);
             {
                 int h = MotionPak_Load(buf, 0);
-                MotionSet_SetPak(a->motionSet, 5, h);
+                MotionSet_SetPak(((MotionSet *)a->motionSet), 5, h);
             }
         }
         SKIP_STR1();
@@ -144,10 +150,10 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 9: {
         Actor *a = Actor_FindByName(s->pc + 1);
         if (a) {
-            int x = ((Anim *)a->motionSet->paks)->eventPak;
+            int x = ((Anim *)((MotionSet *)a->motionSet)->paks)->eventPak;
             if (x) {
                 MotionPak_Release(x);
-                ((Anim *)a->motionSet->paks)->eventPak = 0;
+                ((Anim *)((MotionSet *)a->motionSet)->paks)->eventPak = 0;
             }
         }
         SKIP_STR1();
@@ -216,7 +222,7 @@ extern "C" int *ScriptOp_Event(Script *s)
                 Vec3A fwd;
                 Actor_GetPos(a, &pos);
                 {
-                    Obj *o = &a->o;
+                    Obj *o = ((Obj *)&a->resource.matrix);
                     float x = o->pos.x;
                     float y = o->pos.y;
                     float z = o->pos.z;
@@ -300,7 +306,7 @@ extern "C" int *ScriptOp_Event(Script *s)
         ids[2] = 0x11F4002;
         for (i = 0; i < 3; i++) {
             for (j = 0; ; j++) {
-                Mdl *m;
+                Effect *m;
                 if (j >= FieldEffect_CountById(ids[i])) break;
                 m = FieldEffect_GetById(ids[i], j);
                 if (m) m->flags = (m->flags & ~0x400) | (on << 10);
@@ -318,7 +324,7 @@ extern "C" int *ScriptOp_Event(Script *s)
         ids[2] = 0x11F4002;
         for (i = 0; i < 3; i++) {
             for (j = 0; ; j++) {
-                Mdl *m;
+                Effect *m;
                 if (j >= FieldEffect_CountById(ids[i])) break;
                 m = FieldEffect_GetById(ids[i], j);
                 if (m) m->flags = (m->flags & ~0x400) | (on << 10);

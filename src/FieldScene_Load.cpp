@@ -1,12 +1,10 @@
 #include "game/script.h"
 #include "game/render_task.h"
+#include "game/script_state.h"
 extern "C" {
 
 
-typedef struct {
-    char pad00[0x48];
-    int varCount;
-} ParentScript;
+
 typedef struct {
     char pad00[0x48];
     unsigned int flags;
@@ -29,7 +27,7 @@ typedef struct {
     int taskCount;
     RenderTask *tasks;
     char pad10C[0x48];
-    ParentScript *parentScript;
+    Script *parentScript;
     char pad158[0x70];
     int battleArea;
 } Scene;

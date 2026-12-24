@@ -1,8 +1,5 @@
 #include "game/field_obj_list.h"
-
-typedef struct Item { char pad[0xE8]; int id; unsigned flags; } Item;
-
-
+#include "game/field_obj.h"
 extern FieldObjList *g_FieldObjLists[];
 int FieldObj_IsEnabledId(int id)
 {
@@ -12,7 +9,7 @@ int FieldObj_IsEnabledId(int id)
         FieldObjNode *head = &(*area)->head;
         FieldObjNode *node;
         for (node = head->next; node != head; node = node->next) {
-            Item *item = node->obj;
+            FieldObj *item = node->obj;
             if (id == item->id && !(item->flags & 0x10000)) return 1;
         }
     }

@@ -24,14 +24,14 @@ extern "C" void Actor_UpdateFootsteps(Actor *actor, int arg)
         return;
     Actor_GetPos(actor, &spos);
     if (Flag_Get(0x60)) {
-        if (((int *)actor->model) && (actor->action == 1 || actor->action == 2) && (*((int *)actor->model) & 2))
+        if (((int *)actor->motionSet) && (actor->action == 1 || actor->action == 2) && (*((int *)actor->motionSet) & 2))
             step = 1;
     } else {
         if (actor->id == 0x9B) {
-            if (((int *)actor->model) && actor->scriptMotion == 3 && Left(actor) == 0.0f)
+            if (((int *)actor->motionSet) && actor->scriptMotion == 3 && Left(actor) == 0.0f)
                 step = 1;
         } else if (actor->id == 0x23) {
-            if (((int *)actor->model) && actor->scriptMotion == 0x13A && Left(actor) == 0.0f)
+            if (((int *)actor->motionSet) && actor->scriptMotion == 0x13A && Left(actor) == 0.0f)
                 step = 1;
         }
         if (!step) {

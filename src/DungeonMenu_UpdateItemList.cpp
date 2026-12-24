@@ -104,7 +104,7 @@ void DungeonMenu_UpdateItemList(S *s)
                 if (a) {
                     a->usedItemCategory = item->a;
                     a->usedItemId = item->b;
-                    int v = (int)(0.5f * MotionSet_GetLength(a->model, -1, 0x5DC));
+                    int v = (int)(0.5f * MotionSet_GetLength(a->motionSet, -1, 0x5DC));
                     Actor_SetAction(a, 10, 1);
                     if (v == 0)
                         v = 45;

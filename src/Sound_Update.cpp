@@ -1,13 +1,13 @@
 #include "game/vec.h"
 #include "game/atrac.h"
-struct Fade { int mode; float value; float step; int target; };
-struct Sound { int f0; struct Atrac ch[2]; struct Fade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[8]; struct Mat44A view; unsigned char bgmVolume; unsigned char seVolume; };
+#include "game/sound.h"
+struct SoundView { int f0; struct Atrac ch[2]; struct SoundFade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[8]; struct Mat44A view; unsigned char bgmVolume; unsigned char seVolume; };
 extern "C" {
 extern struct Mat44A g_IdentityMatrix;
 extern unsigned char g_SoundChannelStarted[1];
 extern int g_NextVoiceIds[1];
 extern struct Atrac g_NextStreams[1];
-extern struct Fade g_NextFades[1];
+extern struct SoundFade g_NextFades[1];
 extern char *g_Camera;
 struct Mat44A *Camera_GetListenerMatrix(void *);
 int At3_IsPlaying(int);
@@ -17,13 +17,13 @@ void At3_UpdateDelay(int);
 void At3_SetVolume(int, int);
 void Sound_StopAt3(int);
 int Sound_PlayAt3(struct Atrac *);
-void Sound_UpdateQueuedSe(struct Sound *);
+void Sound_UpdateQueuedSe(struct SoundView *);
 void SeVoice_UpdateFinished(void);
 }
-inline unsigned char BaseVolume(struct Sound *s, int ch) { return ch == 0 ? s->bgmVolume : s->seVolume; }
-inline void SetVolume(struct Sound *s, int ch, int vol) { At3_SetVolume(ch, (int)((float)vol * ((float)BaseVolume(s, ch) / 10.0f))); }
+inline unsigned char BaseVolume(struct SoundView *s, int ch) { return ch == 0 ? s->bgmVolume : s->seVolume; }
+inline void SetVolume(struct SoundView *s, int ch, int vol) { At3_SetVolume(ch, (int)((float)vol * ((float)BaseVolume(s, ch) / 10.0f))); }
 inline int Lerp(const int &a, const int &b, const float &t) { return (int)((float)a + (float)(b - a) * t); }
-extern "C" void Sound_Update(struct Sound *s) {
+extern "C" void Sound_Update(struct SoundView *s) {
     struct Mat44A view = g_IdentityMatrix;
     if (g_Camera) view = *Camera_GetListenerMatrix(g_Camera + 0x50);
     s->view = view;

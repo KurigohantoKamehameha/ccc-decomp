@@ -1,5 +1,5 @@
 #include "game/layout.h"
-
+#include "game/mob.h"
 extern "C" {
 
 typedef struct {
@@ -9,17 +9,10 @@ typedef struct {
 typedef struct {
     int rgba;
 } Color;
-typedef struct {
-    int flags;
-    void *layout;
-    int keys;
-    int anim;
-    int packIndex;
-    int animIndex;
-} Sub4C;
+
 typedef struct {
     char pad00[0x4C];
-    Sub4C *mob;
+    Mob *mob;
     char indicator[0x24];
     int partCount;
     char pad78[0x18];

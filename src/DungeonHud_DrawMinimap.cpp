@@ -1,10 +1,9 @@
 #include "game/vec.h"
 #include "game/dungeon_hud.h"
 #include "game/save.h"
+#include "game/rect.h"
 extern "C" {
-struct Rect {
-    int x0, y0, x1, y1;
-};
+
 struct Sub14A0 {
     char pad0[0x187];
     unsigned char alpha;
@@ -43,17 +42,17 @@ void DungeonHud_DrawMinimap(struct DungeonHud *o) {
         pos.z = 0.0f;
         if (actor) Actor_GetPos(actor, &pos);
         float fade = sub->alpha * 255.0f / 128.0f;
-        r.x0 = (int)(sub->x + 4.0f);
-        r.y0 = (int)(sub->y + 4.0f);
+        r.x = (int)(sub->x + 4.0f);
+        r.y = (int)(sub->y + 4.0f);
         int alpha = (int)fade;
-        r.x1 = (int)(sub->x + 65.0f);
-        r.y1 = (int)(sub->y + 65.0f);
+        r.w = (int)(sub->x + 65.0f);
+        r.h = (int)(sub->y + 65.0f);
         GfxCmd_PushScissor(0.0f, 0.0f, &r, 0, 6);
-        Minimap_Draw(BgField_GetMap(), ((char *)&g_DungeonHud->minimapFlags), sub->x + 35.0f, sub->y + 35.0f, &pos, g_GameState.area, 4.0f, 5, alpha, 6, 0);
-        r.x0 = 0;
-        r.y0 = 0;
-        r.x1 = 480;
-        r.y1 = 272;
+        Minimap_Draw(BgField_GetMap(), &g_DungeonHud->minimapFlags, sub->x + 35.0f, sub->y + 35.0f, &pos, g_GameState.area, 4.0f, 5, alpha, 6, 0);
+        r.x = 0;
+        r.y = 0;
+        r.w = 480;
+        r.h = 272;
         GfxCmd_PushScissor(0.0f, 0.0f, &r, 0, 6);
     }
 }

@@ -1,16 +1,7 @@
 #include "game/funcs.h"
 #include "game/layout.h"
-extern "C" {
-
-struct Item20 {
-    int name;
-    int part;
-    int part2;
-    int part3;
-    int textId;
-    int helpTextId;
-    float offsetY;
-    int costumeId;
+#include "game/my_room.h"
+struct MyRoomItemView : MyRoomItem {
     void clear() {
         name = 0;
         part = 0;
@@ -22,6 +13,9 @@ struct Item20 {
         costumeId = -1;
     }
 };
+extern "C" {
+
+
 typedef struct {
     char pad00[0x44];
     void *vtable;
@@ -36,17 +30,17 @@ typedef struct {
     int page;
     int pendingResult;
     int result;
-    Item20 topItems[5];
+    MyRoomItemView topItems[5];
     int topCount;
-    Item20 playerCostumes[6];
+    MyRoomItemView playerCostumes[6];
     int playerCostumeCount;
-    Item20 servantCostumes[6];
+    MyRoomItemView servantCostumes[6];
     int servantCostumeCount;
-    Item20 items3[2];
+    MyRoomItemView items3[2];
     int items3Count;
-    Item20 maleItems[6];
+    MyRoomItemView maleItems[6];
     int maleItemCount;
-    Item20 femaleItems[6];
+    MyRoomItemView femaleItems[6];
     int femaleItemCount;
     int params[11];
     unsigned char changed;

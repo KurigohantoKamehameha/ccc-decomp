@@ -1,11 +1,13 @@
+#include "game/sound.h"
+
 struct Chan { char pad00[0x14]; int f10; int atracId; char pad1C[8]; int voiceId; char pad28[0x18]; };
-struct Fade { int mode; float value; float step; int pad; };
-struct Sound { struct Chan ch[2]; int pad80; struct Fade fade[2]; int notes[0xF1]; int ids[0x32F6]; int times[0x32F6]; char pad[0x19C68 - 0xD040 - 0x32F6 * 4]; int queueDelay; int queuedSe; char queuedSingle; int queuedFade; int queuedVolume; int queuedPan; };
+
+struct SoundView { struct Chan ch[2]; int pad80; struct SoundFade fade[2]; int notes[0xF1]; int ids[0x32F6]; int times[0x32F6]; char pad[0x19C68 - 0xD040 - 0x32F6 * 4]; int queueDelay; int queuedSe; char queuedSingle; int queuedFade; int queuedVolume; int queuedPan; };
 extern "C" {
 int SoundSystem_Init(void);
-void List_ClearNoFail_089A51C0(struct Sound *);
+void List_ClearNoFail_089A51C0(struct SoundView *);
 extern char g_SoundChannelStarted[2];
-void Sound_Init(struct Sound *s) {
+void Sound_Init(struct SoundView *s) {
     int i;
     SoundSystem_Init();
     List_ClearNoFail_089A51C0(s);

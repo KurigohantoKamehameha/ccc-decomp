@@ -1,7 +1,10 @@
 #include "game/vec.h"
 #include "game/event.h"
 #include "game/game_camera.h"
-struct V : Vec3W { V(float a, float b, float c) { x = a; y = b; z = c; } };
+struct Vec3WView : Vec3W {
+    Vec3WView(float a, float b, float c) { x = a; y = b; z = c; }
+};
+
 
 extern "C" GameCamera *g_Camera;
 extern "C" int CamBank_Find(void *, int);
@@ -16,7 +19,7 @@ extern "C" void Event_PlayCamera(Event *o, int idx)
     int target = CamBank_Find(u, 0);
     if (target) {
         float zero = 0;
-        V pos(zero, zero, zero);
+        Vec3WView pos(zero, zero, zero);
         GameCamera *c = g_Camera;
         int flag = 0;
         GameCamera_SetMode(c, 12, 0);

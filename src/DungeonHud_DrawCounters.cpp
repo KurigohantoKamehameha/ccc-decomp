@@ -28,7 +28,7 @@ static inline float Clamp01(float x)
     return r;
 }
 static inline float Ratio(float x, float n) { return fabs(x - D_089BBE38) / n; }
-struct Col { signed char r, g, b, a; };
+
 #define SHOW(v) \
     LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBDBC, v); \
     LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBDCC, v); \
@@ -87,7 +87,7 @@ extern "C" void DungeonHud_DrawCounters(DungeonHud *o)
             const char *nm = D_08A29418[k]; Part *t = LayoutMob_GetPartNamed(((Layout *)o->statusMob), nm);
             if (t) {
                 if (!(any | d) && i != 3) {
-                    Col c;
+                    Rgba c;
                     int a = (int)(t->color.a / 255.0f * 150.0f);
                     Rgba *q = &t->color; { signed char x = q->r, y = q->g, z = q->b; c.r = x; c.g = y; c.b = z; }
                     c.a = a;

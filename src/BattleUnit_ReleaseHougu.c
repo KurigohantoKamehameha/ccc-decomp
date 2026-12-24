@@ -18,10 +18,10 @@ extern void Layout_Release(Layout *), TexBank_Free(int), ResTable_Remove(int), L
 extern void *g_Sound;
 void BattleUnit_ReleaseHougu(BattleUnit *unit)
 {
-    if (((Model *)unit->actor->model)->chunk->animation) {
-        MotionPak_Release(((Model *)unit->actor->model)->chunk->animation);
-        MotionSet_SetPak(((Model *)unit->actor->model), 3, 0);
-        ((Model *)unit->actor->model)->chunk->animation = 0;
+    if (((Model *)unit->actor->motionSet)->chunk->animation) {
+        MotionPak_Release(((Model *)unit->actor->motionSet)->chunk->animation);
+        MotionSet_SetPak(((Model *)unit->actor->motionSet), 3, 0);
+        ((Model *)unit->actor->motionSet)->chunk->animation = 0;
     }
     if (unit->houguPack) {
         BattleUnit_DeleteEffects(unit, 1);

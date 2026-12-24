@@ -1,6 +1,8 @@
 #include "game/layout.h"
-
-struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
+#include "game/vec.h"
+struct Vec2WAView : Vec2WA {
+    Vec2WAView() {} Vec2WAView(float a, float b) { x = a; y = b; }
+};
 struct Off { int a, b, c, d, e, f; unsigned char g; Off(const Off &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };
 struct Item { int f0; const char *name[3]; int f10, f14; float offsetY; int f1C; };
 template <int N> struct List { Item items[N]; int count; Item *Get(int i) { return &items[i]; } };
@@ -15,7 +17,7 @@ extern Names D_089BCF78[6];
 int Backlog_IsOpen(void);
 void MyRoom_CallState(void *, Obj *);
 int MyRoom_IsState(void *, const char *);
-void Layout_SetPartOffsetNamed(void *, const char *, const V *);
+void Layout_SetPartOffsetNamed(void *, const char *, const Vec2WAView *);
 void Layout_ShowPartNamed(void *, const char *, int);
 void Layout_ResetPartOffsetNamed(void *, const char *);
 void Layout_Update(void *);
@@ -30,10 +32,10 @@ inline void HideAll(Obj *o) {
         Layout_ShowPartNamed(o->layout, D_089BCF78[i].n[2], 0);
     }
 }
-inline void Show(Obj *o, const char *n, const V &p) { Layout_ShowPartNamed(o->layout, n, 1); Layout_SetPartOffsetNamed(o->layout, n, &p); }
+inline void Show(Obj *o, const char *n, const Vec2WAView &p) { Layout_ShowPartNamed(o->layout, n, 1); Layout_SetPartOffsetNamed(o->layout, n, &p); }
 template <int N> inline void ShowList(Obj *o, List<N> &l) {
     Item *b = l.items; for (int i = 0; i < l.count; i++) { Item *it = &b[i];
-        V p(0.0f, it->offsetY);
+        Vec2WAView p(0.0f, it->offsetY);
         Layout_ShowPartNamed(o->layout, it->name[0], 1);
         Layout_SetPartOffsetNamed(o->layout, it->name[0], &p);
         Layout_ShowPartNamed(o->layout, it->name[1], 1);
@@ -48,13 +50,13 @@ void MyRoom_Update(Obj *o)
     Off off = o->off;
     if (MyRoom_IsState(o->seq, D_089BCD98) || MyRoom_IsState(o->seq, MyRoom_UpdateSelect_method) || MyRoom_IsState(o->seq, MyRoom_StartOpen_method)) {
         if (o->glassPickerActive == 1) {
-            V p(off.c * 145.0f, off.d * 21.0f);
+            Vec2WAView p(off.c * 145.0f, off.d * 21.0f);
             Layout_SetPartOffsetNamed(o->layout, D_089BD0C8, &p);
         } else if (o->legPickerActive == 1) {
-            V p(off.e * 145.0f, off.f * 21.0f);
+            Vec2WAView p(off.e * 145.0f, off.f * 21.0f);
             Layout_SetPartOffsetNamed(o->layout, D_089BD0C8, &p);
         } else {
-            V p(0.0f, off.a * 21.0f);
+            Vec2WAView p(0.0f, off.a * 21.0f);
             Layout_SetPartOffsetNamed(o->layout, D_089BD0C8, &p);
         }
         for (unsigned int i = 0; i < 6; i++) {

@@ -3,14 +3,14 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct __attribute__((aligned(16))) V { float x, y, z; unsigned int w; } V;
+
 typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
 typedef struct Zoom { int count; int alphaStart, alphaEnd; int red, green, blue; int alpha; float startScaleX, startScaleY; float texScale; float scaleX, scaleY, offsetX, offsetY; } Zoom;
 int func_08996A84(void);
 void Vfpu_Mat4Identity(Mat44A *);
 void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
 void sceGuSetMatrix(int, Mat44A *);
-void func_089994E4(Mat44A *, V *, V *, V *);
+void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 void sceGuEnable(int);
 void func_0899699C(int);
 void sceGuTexScale(float, float);
@@ -26,13 +26,13 @@ void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 void sceGuDrawArrayN(int, int, int, int, const void *, const void *);
 void sceGuSetAllStatus(int);
-static inline void Set(V *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; v->w = 0; }
+static inline void Set(Vec3WA *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; v->w = 0; }
 static inline void Pos(Vtx *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 static inline void Uv(Vtx *v, float a, float b) { v->u = a; v->v = b; }
 #define COL ((alpha << 24 | b << 16) | (g << 8 | r))
 void EffectScreen_DrawZoomBlur(Zoom *s) {
     Mat44A proj, view, world;
-    V at, eye, up;
+    Vec3WA at, eye, up;
     int st = func_08996A84();
     int i, j, n, cnt, step;
     float sx, sy, dx, dy;

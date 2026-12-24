@@ -1,12 +1,8 @@
 #include "game/motion_set.h"
-
-struct Item {
-    int f0;
-    int id;
-};
+#include "game/motion.h"
 struct Group {
     int f0;
-    struct Item *items;
+    struct Motion *items;
     int count;
 };
 struct Table {
@@ -19,11 +15,11 @@ void Model_EnableBoneOffsets(void *);
 void Model_SetRootMode(void *, int);
 void Model_DisableBoneOffsets(void *);
 void Model_ClearMotions(void *);
-void Model_AddMotion(void *, struct Item *);
+void Model_AddMotion(void *, struct Motion *);
 void Model_PlayMotionRange(void *, int, int, unsigned char, unsigned char, float, float, float, float);
 void UvAnimPak_Play(void *, void *, int, float);
 int MotionSet_PlayRangeFrom(struct MotionSet *s, struct Table *tbl, int idx, int id, int unused4, int flag5, int flag6, float f12, float f13, float f14, float f15) {
-    struct Item *found = 0;
+    struct Motion *found = 0;
     int ret;
     int i, end;
     if (!s || !tbl) return 0;
@@ -40,7 +36,7 @@ int MotionSet_PlayRangeFrom(struct MotionSet *s, struct Table *tbl, int idx, int
         if (g) {
             int j;
             for (j = 0; j < g->count; j++) {
-                struct Item *p = &g->items[j];
+                struct Motion *p = &g->items[j];
                 if (p->id == id) {
                     found = p;
                     i = end;

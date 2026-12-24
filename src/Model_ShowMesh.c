@@ -1,12 +1,12 @@
 #include "game/model.h"
 #include "game/model_data.h"
-struct Shape { char name[0x2C]; int flags; char pad[0x38 - 0x30]; };
+
 
 
 int Model_SetPartVisibleByName(struct Model *, const char *, int);
 int strcmp(const char *, const char *);
 void Model_ShowMesh(struct Model *m, const char *name, unsigned char show) {
-    struct Shape *s = 0;
+    struct ModelMesh *s = 0;
     int i;
     if (((struct ModelData *)m->data) == 0) return;
     if (m->flags & 0x20) {

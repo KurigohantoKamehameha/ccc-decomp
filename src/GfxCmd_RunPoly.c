@@ -1,4 +1,5 @@
-struct S0 { char pad0[0x14]; int texture; int blend; int vertices; };
+#include "game/gfx_cmds.h"
+
 int Gfx_UseTexture(int);
 int Gfx_BindTexture(int, int, int);
 int func_0899699C(int);
@@ -7,7 +8,7 @@ int sceGuEnable(int);
 int sceGuTexFilter(int, int);
 int sceGuTexFunc(int, int);
 
-int GfxCmd_RunPoly(struct S0 *arg0) {
+int GfxCmd_RunPoly(struct GfxPolyCmd *arg0) {
     int temp_a0;
     int temp_a0_2;
     int temp_v0;

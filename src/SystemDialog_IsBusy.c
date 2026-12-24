@@ -1,9 +1,9 @@
 #include "game/system_dialog.h"
-
+#include "game/save_dialog_task.h"
 typedef struct Data { int w[0xB1]; } Data;
 typedef struct Req { unsigned char a, b; Data d; char *vt; } Req;
 typedef struct Src { char pad[0x48]; unsigned char a, b; Data d; } Src;
-typedef struct Sub { char pad[0x50]; unsigned char busy; } Sub;
+
 
 extern char MsgDialog_vtable[1];
 void MsgDialog_Dtor(Req *, int);
@@ -12,7 +12,7 @@ int SystemDialog_IsBusy(SystemDialog *m)
     Req q;
     int r = 0;
     int a;
-    if (((Sub *)m->saveDialog)->busy) r = 1;
+    if (((SaveDialogTask *)m->saveDialog)->busy) r = 1;
     Src *s = ((Src *)m->msgDialog);
     q.vt = MsgDialog_vtable;
     q.a = s->a;

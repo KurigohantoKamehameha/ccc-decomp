@@ -2,22 +2,23 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/save.h"
-struct __attribute__((aligned(16))) Pos { float x, y; Pos() { x = 0.0f; y = 0.0f; } };
+#include "game/vec_copy.h"
+#include "game/my_room.h"
 struct Cur { int cursor, nextCursor, glassColumn, glassRow, legColumn, legRow; };
-struct Obj { char p0[0x50]; Layout background; char padB0[0x74]; Cur cur; char p1[0x1A0 - 0x13C]; char file[0x10]; int mode; char p2[1509 - 0x1B4]; unsigned char glassPickerActive, legPickerActive; };
+
 extern "C" {
-extern Pos g_LayoutTextScale; extern const char D_089BD0A8[1]; extern const char *D_08A295B8[12]; extern int D_08A295E8[12];
+extern Vec2Zero g_LayoutTextScale; extern const char D_089BD0A8[1]; extern const char *D_08A295B8[12]; extern int D_08A295E8[12];
 ColorValue Layout_GetPartColorNamed(Layout *, const char *);
-void Layout_DrawText(Layout *, Pos *, Pos *, void *, unsigned int, int, int);
-void MyRoom_HighlightPart(Obj *, int, bool); int Actor_FindById(int); int Actor_GetGlassColorId(int); int Actor_GetLegColorId(int);
+void Layout_DrawText(Layout *, Vec2Zero *, Vec2Zero *, void *, unsigned int, int, int);
+void MyRoom_HighlightPart(MyRoom *, int, bool); int Actor_FindById(int); int Actor_GetGlassColorId(int); int Actor_GetLegColorId(int);
 }
-extern "C" void MyRoom_DrawPage10(Obj *s)
+extern "C" void MyRoom_DrawPage10(MyRoom *s)
 {
-    Cur *c = &s->cur;
+    Cur *c = ((Cur *)&s->param);
     for (unsigned i = 0; i < 12; i++) {
-        void *txt = Chunk_Find((int *)s->file, i + 110);
+        void *txt = Chunk_Find((int *)&s->file, i + 110);
         if (txt) {
-            Pos pos;
+            Vec2Zero pos;
             ColorValue col;
             Layout_GetPartPos(&s->background, Layout_FindPart(&s->background, (int)D_08A295B8[i]), &pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
@@ -36,9 +37,9 @@ extern "C" void MyRoom_DrawPage10(Obj *s)
             if (off) { col.c.r = 0x96; col.c.g = 0x96; col.c.b = 0x96; }
             else if (i == sel) { col.c.r = 0xD; col.c.g = 0x30; col.c.b = 0x48; MyRoom_HighlightPart(s, D_08A295E8[i], false); }
             if (i == sel) {
-                void *txt2 = Chunk_Find((int *)s->file, i + 1110);
+                void *txt2 = Chunk_Find((int *)&s->file, i + 1110);
                 if (txt2) {
-                    Pos pos2;
+                    Vec2Zero pos2;
                     ColorValue col2;
                     Layout_GetPartPos(&s->background, Layout_FindPart(&s->background, (int)D_089BD0A8), &pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;

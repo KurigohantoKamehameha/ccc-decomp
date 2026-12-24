@@ -2,6 +2,7 @@
 #include "game/bg_field.h"
 #include "game/vec.h"
 #include "game/dungeon_map.h"
+#include "game/field_model.h"
 struct Cell { int n; int idx[6]; };
 
 extern "C" { extern GameState g_GameState; }
@@ -12,10 +13,10 @@ inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.
 struct Ref { Vec3WA pos; int f10; float yaw; int f18, f1C, modelIndex, flags; };
 struct Ent { int state; char on, instant; char p[2]; float alpha; char q[0xC]; Ref *ref; void Set(char v) { on = v; } };
 inline Ent *Use(Ent *t, int i, char v) { t[i].on = v; return &t[i]; }
-struct Obj { int model; char p[0x494]; int flags; };
+
 
 struct __attribute__((aligned(16))) A { int v[140]; A() { Model_Ctor(this); } ~A() { Model_Unload(this); Model_Dtor(this, 2); } };
-struct E1 { Obj *model; int index, flags; float alpha, yaw; int p14[3]; Vec3WA pos; E1() { model = 0; index = -1; flags = 0; alpha = 0.0f; yaw = 0.0f; Vec3WA z; z.z = z.y = z.x = 0.0f; pos.x = z.x; pos.y = z.y; pos.z = z.z; } };
+struct E1 { FieldModel *model; int index, flags; float alpha, yaw; int p14[3]; Vec3WA pos; E1() { model = 0; index = -1; flags = 0; alpha = 0.0f; yaw = 0.0f; Vec3WA z; z.z = z.y = z.x = 0.0f; pos.x = z.x; pos.y = z.y; pos.z = z.z; } };
 struct E2 : E1 { A q; };
 extern "C" { int Field_HasFlag(int); int DesignData_GetPartCount(void *); void BgField_ClearParts(BgField *); void BgField_AddPart(BgField *, const E1 &); void BgField_AddAnimPart(BgField *, const E2 &); }
 extern "C" void BgField_CollectParts(BgField *o, Vec3WA *pos, float size)
@@ -61,7 +62,7 @@ extern "C" void BgField_CollectParts(BgField *o, Vec3WA *pos, float size)
             DungeonMap *m = ((DungeonMap *)o->map);
             void *res = m->design;
             if (far1) dist = 30.0f;
-            Obj **objs = ((Obj **)m->models);
+            FieldModel **objs = ((FieldModel **)m->models);
             int n = DesignData_GetPartCount(res);
             BgField_ClearParts(o);
             if (n < 11) {
@@ -76,7 +77,7 @@ extern "C" void BgField_CollectParts(BgField *o, Vec3WA *pos, float size)
                             unsigned char one = 1; Ent *e = &ents[id]; e->on = one;
                             Ref *f = e->ref;
                             if (f) {
-                                Obj **p = &objs[f->modelIndex];
+                                FieldModel **p = &objs[f->modelIndex];
                                 Sub(t, f->pos, *pos);
                                 d = t;
                                 d.y = zero;
@@ -96,7 +97,7 @@ extern "C" void BgField_CollectParts(BgField *o, Vec3WA *pos, float size)
                                 }
                                 if (*p) {
                                     E1 a;
-                                    if ((*p)->model) {
+                                    if ((*p)->models) {
                                         a.model = *p;
                                         a.index = id;
                                         a.flags = f->flags;

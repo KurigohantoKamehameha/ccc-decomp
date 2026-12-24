@@ -1,7 +1,7 @@
-struct FO { char p[0xE8]; int id; int flags; int drawFlags; char q[0x120 - 0xF4]; char name[0x84]; float radius; };
-struct Node { struct FO *o; struct Node *next; };
-#define HEAD(l) ((struct Node *)(*(l) + 0x230))
+#include "game/field_obj.h"
+#include "game/field_obj_list.h"
+#define HEAD(l) ((struct FieldObjNode *)(*(l) + 0x230))
 
 extern int g_FieldObjLists[4];
 int strcmp(const char *, const char *);
-void FieldObj_SetRadiusByName(const char *name, float v){ int i = 0; int *l = g_FieldObjLists; do { struct Node *h = HEAD(l); struct Node *p = h->next; if (p != h) { do { struct FO *o = p->o; p = p->next; if (strcmp(o->name, name) == 0) o->radius = v; } while (p != HEAD(l)); } i++; l++; } while (i < 4); }
+void FieldObj_SetRadiusByName(const char *name, float v){ int i = 0; int *l = g_FieldObjLists; do { struct FieldObjNode *h = HEAD(l); struct FieldObjNode *p = h->next; if (p != h) { do { struct FieldObj *o = p->obj; p = p->next; if (strcmp(o->name, name) == 0) o->radius = v; } while (p != HEAD(l)); } i++; l++; } while (i < 4); }

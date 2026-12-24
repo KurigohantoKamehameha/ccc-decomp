@@ -1,9 +1,9 @@
 #include "game/funcs.h"
-typedef struct Scroll { unsigned int flags; int fadeSpan; int charDelay; int position; int wrap; int width; int height; } Scroll;
-typedef struct Item { char pad0[0x1C]; char *text; char pad20[4]; Scroll *scroll; char pad28[0x38 - 0x28]; float x; char pad3C[0x58 - 0x3C]; float y; } Item;
+#include "game/text_scroll.h"
+typedef struct Item { char pad0[0x1C]; char *text; char pad20[4]; TextScroll *scroll; char pad28[0x38 - 0x28]; float x; char pad3C[0x58 - 0x3C]; float y; } Item;
 int DialogBox_DrawFullScreenArrow(void *v, Item *it, float *x, float *y)
 {
-    Scroll *sc = it->scroll;
+    TextScroll *sc = it->scroll;
     int m;
     int w;
     int h;
@@ -15,13 +15,13 @@ int DialogBox_DrawFullScreenArrow(void *v, Item *it, float *x, float *y)
     buf = TextBuf_Reserve(n + 1);
     buf = Text_Expand(text, buf, n + 1);
     Text_Parse(buf, sc->width, sc->height, -1, -1, &w, &h, sc->charDelay, &m, 0, sc->width);
-    if (sc->flags & 2) {
+    if (sc->align & 2) {
         w >>= 1;
         *x = it->x + w;
     } else {
         *x = it->x + w;
     }
-    if (sc->flags & 4) {
+    if (sc->align & 4) {
         *y = it->y;
         *y -= (h * 14) >> 1;
         *y += h * sc->height;

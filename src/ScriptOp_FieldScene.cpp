@@ -3,13 +3,14 @@
 #include "game/script.h"
 #include "game/save.h"
 #include "game/actor.h"
+#include "game/area_shape.h"
 struct Field { char p[0x80]; Script sub[2]; };
 struct Sub { char p[0x1C0]; unsigned char b0, b1, b2, b3; void Set0(bool v) { b0 = v; } void Set1(bool v) { b1 = v; } void Set2(bool v) { b2 = v; } void Set3(bool v) { b3 = v; } };
 struct Ent { unsigned int flags; char p4[0xC]; Sub sub; char rest[0x4EC]; };
 
 struct ObjList { FieldModel **items; char p4[4]; void *design; };
 struct Copy4 { float a, b, c; int d; };
-struct Shape { char p[0xC]; int owner; };
+
 
 struct Pos { char p[0x10]; float x, y, z; char p1C[4]; float directionX, directionY, directionZ; char p2C[4]; int shadowColor; };
 extern "C" unsigned int strlen(const char *s);
@@ -50,7 +51,7 @@ extern "C" void FieldModel_PlayAnim(void *a, int b, int c);
 extern "C" Pos *BgField_GetLight(void);
 extern "C" Ent *BgField_GetModels(void);
 extern "C" Copy4 *DesignData_FindMarkerByData(void *a, int b);
-extern "C" Shape *AreaShape_FindByShape(Copy4 *a);
+extern "C" AreaShape *AreaShape_FindByShape(Copy4 *a);
 extern "C" void Field_ChangeArea(int a);
 extern "C" void Field_Unload(void);
 extern "C" int Treasure_Open(Script *s, int a);
@@ -366,7 +367,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         l = BgField_GetDesign();
         d = DesignData_FindMarkerByData(l, *a);
         if (d && (src = (Copy4 *)DesignData_FindStartMarker(l, *b)) != 0) {
-            Shape *sh;
+            AreaShape *sh;
             *d = *src;
             sh = AreaShape_FindByShape(d);
             if (sh) sh->owner = 0;

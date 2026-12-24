@@ -1,9 +1,5 @@
-struct Entry88 {
-    int flags;
-    char pad04[0x20];
-    int childOffsetY;
-    char pad28[0x1B8];
-};
+#include "game/mob_part.h"
+#include "game/mob_layout.h"
 struct Entry50 {
     int time;
     float x;
@@ -16,12 +12,7 @@ struct Entry50 {
     char pad20[0x10];
     int flags;
 };
-struct Obj3D1 {
-    char pad0[0x50];
-    struct Entry50 *keys;
-    char pad54[0x34];
-    struct Entry88 *parts;
-};
+
 struct Sub3D1 {
     int flags;
     char pad04[0x10];
@@ -43,13 +34,13 @@ struct Sub3D1 {
     char pad118[0x18];
     unsigned int rotZFlags;
 };
-int Layout_GetPartOffset(struct Obj3D1 *a0, int a1, struct Sub3D1 *a2, float *a3, float *t0, float *t1) {
+int Layout_GetPartOffset(struct MobLayout *a0, int a1, struct Sub3D1 *a2, float *a3, float *t0, float *t1) {
     float *t2 = a2->images;
-    struct Entry50 *f50 = a0->keys;
+    struct Entry50 *f50 = ((struct Entry50 *)a0->keys);
     int flag = 0;
     if (a2->parent != -1) {
-        a3[1] += (float)a0->parts[a2->parent].childOffsetY;
-        flag = a0->parts[a2->parent].flags & 0x100;
+        a3[1] += (float)((struct MobPart *)a0->parts)[a2->parent].childOffsetY;
+        flag = ((struct MobPart *)a0->parts)[a2->parent].flags & 0x100;
     }
     if (f50) {
         struct Entry50 *p = &f50[a1];

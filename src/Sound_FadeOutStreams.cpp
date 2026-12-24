@@ -1,6 +1,8 @@
+#include "game/sound.h"
+
 struct Chan { char pad00[0x24]; int voiceId; char pad28[0x18]; };
-struct Fade { int mode; float value; float step; int pad; };
-struct Sound { struct Chan ch[2]; int pad80; struct Fade fade[2]; };
+
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -10,11 +12,11 @@ void Sound_FadeOutStreams(struct Sound *s, int frames) {
     for (i = 0; i < 2; i++) {
         if (frames == 0) {
             Sound_StopAt3(i);
-            s->ch[i].voiceId = -1;
+            ((struct Chan *)&s->bankList)[i].voiceId = -1;
         } else {
-            s->fade[i].mode = 1;
-            s->fade[i].value = 0.0f;
-            s->fade[i].step = 1.0f / (float)frames;
+            s->fades[i].mode = 1;
+            s->fades[i].value = 0.0f;
+            s->fades[i].step = 1.0f / (float)frames;
         }
     }
 }

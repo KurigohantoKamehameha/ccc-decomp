@@ -83,12 +83,12 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     }
     if (actor->effect) Shadow_Delete(actor->effect);
     if (actor->textures) Chara_FreeTextures(actor->textures);
-    MotionSet_SetPak(((CharacterModel *)actor->model), 2, 0);
-    for (i = 0; i < ((CharacterModel *)actor->model)->count; ++i) {
-        void *part = ((CharacterModel *)actor->model)->parts[i];
+    MotionSet_SetPak(((CharacterModel *)actor->motionSet), 2, 0);
+    for (i = 0; i < ((CharacterModel *)actor->motionSet)->count; ++i) {
+        void *part = ((CharacterModel *)actor->motionSet)->parts[i];
         if (part) CharaData_ReleaseMotionPak(entry, part, i);
     }
-    MotionSet_Delete(((CharacterModel *)actor->model));
+    MotionSet_Delete(((CharacterModel *)actor->motionSet));
     if (actor->attachment) CharaData_ReleaseUvAnimPak(entry, actor->attachment);
     if ((actor->settings->flags & 2) && full) {
         int channel = actor->scriptSlot + 10;

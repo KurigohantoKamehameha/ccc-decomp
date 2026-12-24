@@ -1,11 +1,11 @@
 #include "game/funcs.h"
-typedef struct Scroll { int align; int fadeSpan; int charDelay; int position; int wrap; int width; int height; } Scroll;
-typedef struct Item { char pad0[0x1C]; char *text; char pad20[4]; Scroll *scroll; } Item;
+#include "game/text_scroll.h"
+typedef struct Item { char pad0[0x1C]; char *text; char pad20[4]; TextScroll *scroll; } Item;
 typedef struct Clock { int f0; int speed; } Clock;
 typedef struct View { char pad0[0xD4]; Clock *owner; } View;
 int TextTask_Update(View *v, Item *it)
 {
-    Scroll *sc = it->scroll;
+    TextScroll *sc = it->scroll;
     int r = 1;
     int m;
     int n;

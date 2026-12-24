@@ -1,8 +1,9 @@
 #include "game/palette_list.h"
+#include "game/dungeon_map.h"
 extern "C" {
 
 struct Trip { int owner; void *data, *collision; };
-struct Set { void **models; int grid; void *design; };
+
 struct Ent { int flags; char p4[0xC]; char model[0x230]; char uvAnim[0x24]; char colorAnim[8]; char motion[8]; char materialAnim[0xC]; char paletteAnim[0x420]; int fadeActive; char p6A4[0x1C]; };
 void PaletteList_Clear(PaletteList *);
 void BgField_ClearParts(void *);
@@ -49,7 +50,7 @@ struct Vec { int *begin, *end, *cap;
     static void Clr2(Vec *a, Vec *b) { int *x = a->begin, *y = b->begin; D0(x, a->end, F()); a->end = x; D0(y, b->end, F()); b->end = y; }
     static int *E(int *a, int *b) { D0(a, b, F()); return a; }
     void clear() { D2(begin, end, F(), F()); end = begin; } };
-struct Obj { int id, flags; Ent *models; Set *map; Trip *partCollisions; void *collision, *shadowCollision, *shadowSeen; char collisionList[0x60]; void *design, *navigation; char p88[0x18]; void *lightBox; char pA4[0x6C]; PaletteList palettes[5]; Vec mainModels, frontModels, partList, animPartList, soundBanks; int paletteFrom, paletteTo, paletteTime, paletteDuration; char paletteFadeActive; char p185[0x1B]; int modelCount; };
+struct Obj { int id, flags; Ent *models; DungeonMap *map; Trip *partCollisions; void *collision, *shadowCollision, *shadowSeen; char collisionList[0x60]; void *design, *navigation; char p88[0x18]; void *lightBox; char pA4[0x6C]; PaletteList palettes[5]; Vec mainModels, frontModels, partList, animPartList, soundBanks; int paletteFrom, paletteTo, paletteTime, paletteDuration; char paletteFadeActive; char p185[0x1B]; int modelCount; };
 extern "C" void BgField_Unload(Obj *o) {
     if (o->id == -1) return;
     for (int i = 0; i < 5; i++) PaletteList_Clear(&o->palettes[i]);

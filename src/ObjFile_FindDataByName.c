@@ -1,3 +1,5 @@
+#include "game/obj_file.h"
+
 typedef struct Pack { void *f0; int count; } Pack;
 typedef struct Node {
     int f0;
@@ -10,8 +12,8 @@ typedef struct Node {
     int *packRefs;
     Pack pack;
 } Node;
-typedef struct List { int f0; Node *first; } List;
-extern List g_ObjFileList;
+
+extern ObjFileList g_ObjFileList;
 int strcmp(const char *, const char *);
 const char *PackFile_GetName(Pack *, int);
 int PackFile_GetSize(Pack *, int);

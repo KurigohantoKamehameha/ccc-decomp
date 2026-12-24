@@ -1,7 +1,6 @@
 #include "game/particle.h"
-
-struct Inner { char pad[0xD5]; char flags2; };
-struct Arg1 { struct Inner *emitter; };
+#include "game/emitter.h"
+struct Arg1 { struct Emitter *emitter; };
 struct S1 { char pad[6]; short first; short next; unsigned short count; };
 
 int ParticlePool_New(struct Arg1 *);

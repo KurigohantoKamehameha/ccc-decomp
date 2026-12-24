@@ -27,10 +27,10 @@ s->str = (char *)Script_ReadOpOperands2(s, s->pc, &a, &b);
     }
     if (act) {
         act->flags |= 8;
-        if (on) *((unsigned int *)act->model) |= 1; else *((unsigned int *)act->model) &= ~1;
-        if (!keep) *((unsigned int *)act->model) &= ~4;
+        if (on) *((unsigned int *)act->motionSet) |= 1; else *((unsigned int *)act->motionSet) &= ~1;
+        if (!keep) *((unsigned int *)act->motionSet) &= ~4;
         Actor_PlayMotionOf(act, tgt, *a, *b, 0.0f);
-        *((unsigned int *)act->model) |= 4;
+        *((unsigned int *)act->motionSet) |= 4;
         act->scriptMotion = *b;
         act->footprintDelay = 4;
     }

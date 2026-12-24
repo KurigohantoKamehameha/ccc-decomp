@@ -1,16 +1,16 @@
 #include "game/funcs.h"
-typedef struct Arr { int flags; int count; int *paks; int uvAnims; int model; } Arr;
+#include "game/motion_set.h"
 void *Heap3_NewTagged(int, int);
 void *Heap3_NewArrayTagged(int, int);
-Arr *MotionSet_New(int owner, int n, unsigned char pooled)
+MotionSet *MotionSet_New(int owner, int n, unsigned char pooled)
 {
-    Arr *a;
+    MotionSet *a;
     int i;
     if (pooled) {
-        a = Heap3_NewTagged(sizeof(Arr), 1);
+        a = Heap3_NewTagged(sizeof(MotionSet), 1);
         a->paks = Heap3_NewArrayTagged(n * 4, 1);
     } else {
-        a = Mem_New(sizeof(Arr));
+        a = Mem_New(sizeof(MotionSet));
         a->paks = Mem_NewArray(n * 4);
     }
     a->model = owner;

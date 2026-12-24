@@ -2,12 +2,10 @@
 #include "game/mob_layout.h"
 #include "game/choice.h"
 #include "game/layout.h"
+#include "game/mob_part.h"
 extern "C" {
 
-typedef struct {
-    int flags;
-    char pad04[0x1DC];
-} Part;
+
 
 typedef struct {
     int flags;
@@ -27,13 +25,13 @@ void Choice_SetupParts(Choice *s0, int s1) {
     for (int zi = 0; zi < s0->rowCount; zi++) {
         int idx = Mob_FindPart(((Holder *)s0->mob)->layout, D_08A29554[zi]);
         if (idx >= 0) {
-            ((Part *)((Holder *)s0->mob)->layout->parts)[idx].flags = ((Part *)((Holder *)s0->mob)->layout->parts)[idx].flags & ~4;
+            ((MobPart *)((Holder *)s0->mob)->layout->parts)[idx].flags = ((MobPart *)((Holder *)s0->mob)->layout->parts)[idx].flags & ~4;
         }
     }
     for (int zi = s0->rowCount; zi < 6; zi++) {
         int idx = Mob_FindPart(((Holder *)s0->mob)->layout, D_08A29554[zi]);
         if (idx >= 0) {
-            ((Part *)((Holder *)s0->mob)->layout->parts)[idx].flags |= 4;
+            ((MobPart *)((Holder *)s0->mob)->layout->parts)[idx].flags |= 4;
         }
     }
     int root = Mob_FindPart(((Holder *)s0->mob)->layout, D_089BCD20);

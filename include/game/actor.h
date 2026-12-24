@@ -180,7 +180,7 @@ typedef struct Actor {
     char materialAnimCallback[12];
     void *lookPose;
     char animPaks[12];
-    void *model;
+    void *motionSet;
     void *textureSet;
     void *attachment;
     void *textures;

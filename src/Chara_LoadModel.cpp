@@ -161,9 +161,9 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
         Model_SetScale(&a->resource, a->settings->scale);
     }
     Model_SetFlags(&a->resource, 1);
-    a->model = MotionSet_New(&a->resource, 8, async);
+    a->motionSet = MotionSet_New(&a->resource, 8, async);
     if (player)
-        ((Shp *)a->model)->flags |= 4;
+        ((Shp *)a->motionSet)->flags |= 4;
     if (data->scriptSlot >= 0)
     {
         if (a->assetFlags & 2)
@@ -175,12 +175,12 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
         sprintf(path, s_chr_s_0002_mob, name);
     int out;
     CharaData_GetMotionPak(data, 0, &out, path, 0, async);
-    MotionSet_SetPak((Shp *)a->model, 0, out);
+    MotionSet_SetPak((Shp *)a->motionSet, 0, out);
     if (a->settings->baseModel == 0)
-        MotionSet_SetPak((Shp *)a->model, 2, CommonUi_GetMotionPak(0));
+        MotionSet_SetPak((Shp *)a->motionSet, 2, CommonUi_GetMotionPak(0));
     else
         if (a->settings->baseModel == 1)
-            MotionSet_SetPak((Shp *)a->model, 2, CommonUi_GetMotionPak(1));
+            MotionSet_SetPak((Shp *)a->motionSet, 2, CommonUi_GetMotionPak(1));
     bool second = false;
     if (force)
     {
@@ -197,7 +197,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
         else
             sprintf(path, s_chr_s_0005_mob, name);
         CharaData_GetMotionPak(data, 4, &out, path, 0, async);
-        MotionSet_SetPak((Shp *)a->model, 4, out);
+        MotionSet_SetPak((Shp *)a->motionSet, 4, out);
     }
     a->variant = num;
     if ((a->settings->flags & 2) && player && a->scriptSlot + 10 < 32)
@@ -212,7 +212,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     {
         sprintf(path, s_chr_s_0004_tab, name);
         CharaData_GetUvAnimPak(data, (int *)&a->attachment, path, 0);
-        MotionSet_SetUvAnims((Shp *)a->model, (int)a->attachment);
+        MotionSet_SetUvAnims((Shp *)a->motionSet, (int)a->attachment);
     }
     if (variant == 2 || variant == 3)
         a->textures = (void *)Chara_LoadTextures(id, num, variant, &a->resource, async);

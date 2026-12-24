@@ -1,10 +1,5 @@
 #include "game/save.h"
-typedef struct {
-    int flags;
-    void *layout;
-    char pad08[0x14];
-    int *packs;
-} Mob;
+#include "game/mob.h"
 typedef struct {
     char pad00[0x48];
     Mob *statusMob;

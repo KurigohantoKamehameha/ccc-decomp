@@ -171,7 +171,7 @@ extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
         break;
     }
     case 0x6E: { Actor *t = Field_Get(); if (!t) break; if (t->respawnTime == id) return 1; break; }
-    case 0x6F: if (((int *)actor->model) && actor->action == id && !(*((int *)actor->model) & 2)) return 1; break;
+    case 0x6F: if (((int *)actor->motionSet) && actor->action == id && !(*((int *)actor->motionSet) & 2)) return 1; break;
     case 0x70: if (Var_Get(0x64) == id) return 1; break;
     case 0x71: if (g_GameState.area == id) return 1; break;
     case 0x72: if (!Flag_Get(0x11DA)) break; Flag_Set(0x11DA, 0); Field_SetFlag(0x1000000); return 1;

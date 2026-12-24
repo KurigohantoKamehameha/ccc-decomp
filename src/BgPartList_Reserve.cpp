@@ -1,8 +1,10 @@
+#include "game/battle_movement.h"
+
 extern "C" void *Mem_New(unsigned int);
 extern "C" void Mem_Free(void *);
 inline void *operator new(unsigned, void *p) { return p; }
-struct __attribute__((aligned(16))) V { float x, y, z; V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
-struct T { int a, b, c; float d, e; V v; T(const T &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), v(o.v) {} };
+
+struct T { int a, b, c; float d, e; UnitPosition v; T(const T &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), v(o.v) {} };
 struct Tag {};
 inline T *UCopy(T *first, T *last, T *out, const Tag &) { T *cur = out; for (; first != last; ++first, ++cur) new (cur) T(*first); return cur; }
 inline void Destroy(T *p) {  }

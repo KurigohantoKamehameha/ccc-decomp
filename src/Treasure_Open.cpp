@@ -1,6 +1,7 @@
 #include "game/field_obj.h"
 #include "game/item_param.h"
 #include "game/actor.h"
+#include "game/area_shape.h"
 struct TreasureEntry {
     short silent;
     short flagId;
@@ -17,11 +18,7 @@ struct ObjSub4 {
 
 
 
-struct Obj {
-    int flags;
-    ObjSub4 *shape;
-    FieldObj *fieldObj;
-};
+
 
 
 
@@ -32,7 +29,7 @@ struct Obj {
 extern "C" {
 extern TreasureEntry *g_TreasureTable;
 extern void *g_Sound;
-Obj *AreaShape_FindById(int);
+AreaShape *AreaShape_FindById(int);
 void Money_Add(int);
 int Inventory_Add(int, int, int);
 int Treasure_GetMessageKind(int, int, int);
@@ -41,7 +38,7 @@ void Flag_SetRareTreasure(int);
 void Flag_SetTreasure(int);
 void Var_AddClamp(int, int, int, int);
 void Treasure_SetTextVars(int, int, int);
-void AreaShape_Delete(Obj *);
+void AreaShape_Delete(AreaShape *);
 Actor *Actor_FindByKind(int);
 EquipParam *Equip_Find(int, int);
 ItemParam *Item_Find(int, int);
@@ -55,9 +52,9 @@ inline void PlaySe(int id, bool flag = false) {
 extern "C" int Treasure_Open(int unused, int a1) {
     EquipParam *eq = 0;
     TreasureEntry *tbl = g_TreasureTable;
-    Obj *obj = AreaShape_FindById(a1);
+    AreaShape *obj = AreaShape_FindById(a1);
     if (!tbl) return 0;
-    int idx = obj->shape->id >> 16;
+    int idx = ((ObjSub4 *)obj->shape)->id >> 16;
     if (idx == -1) return 0;
     TreasureEntry *e = &tbl[idx];
     if (!e->valid) return 0;
@@ -70,7 +67,7 @@ extern "C" int Treasure_Open(int unused, int a1) {
         if (r == 2) res = Treasure_GetMessageKind(e->itemKind, e->itemId, 1);
         else res = Treasure_GetMessageKind(e->itemKind, e->itemId, 0);
     }
-    FieldObj *fo = obj->fieldObj;
+    FieldObj *fo = ((FieldObj *)obj->fieldObj);
     if (FieldObj_IsRareTreasure(fo)) {
         Flag_SetRareTreasure(e->flagId);
         Var_AddClamp(0x4F, 1, 0, 9999999);
@@ -78,7 +75,7 @@ extern "C" int Treasure_Open(int unused, int a1) {
         Flag_SetTreasure(e->flagId);
     }
     Treasure_SetTextVars(e->itemKind, e->itemId, e->amount);
-    obj->fieldObj->flags |= 0x40020;
+    ((FieldObj *)obj->fieldObj)->flags |= 0x40020;
     AreaShape_Delete(obj);
     Actor *act = Actor_FindByKind(0);
     eq = Equip_Find(e->itemKind, e->itemId);

@@ -1,14 +1,14 @@
 #include "game/script_state.h"
 #include "game/mob.h"
 #include "game/vec.h"
-
+#include "game/mob_part.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 typedef struct Head { short flags; int n; } Head;
 typedef struct Entry { int id; Head *head; } Entry;
 typedef struct Pack { void *p0; int id; int n; Entry *items; } Pack;
-typedef struct Part { int flags; char p4[0x24]; int imageIndex, drawOrder; char p30[0x154]; int color; char p188[0x58]; } Part;
+
 
 typedef struct Key { int time; float x, y, sx, sy, rx, ry, rz; int drawOrder, imageIndex, color, color2, flags; } Key;
 
@@ -22,7 +22,7 @@ void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
 void sceVfpuMatrix4RotZ(Mat44A *, const Mat44A *, float);
 void func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
 void *memcpy(void *, const void *, unsigned int);
-static inline void Apply4(Mob *o, Part *p, Key *k, Head *h, int i, int t) { if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) { p->imageIndex = ((Key *)o->keys)[i].imageIndex; p->drawOrder = ((Key *)o->keys)[i].drawOrder; p->color = ((Key *)o->keys)[i].color; } }
+static inline void Apply4(Mob *o, MobPart *p, Key *k, Head *h, int i, int t) { if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) { p->imageIndex = ((Key *)o->keys)[i].imageIndex; p->drawOrder = ((Key *)o->keys)[i].drawOrder; p->color = ((Key *)o->keys)[i].color; } }
 Entry *Mob_StartAnim(Mob *o, int pack, int id, int frame) {
     Script *m = o->layout;
     Entry *e = 0;
@@ -56,7 +56,7 @@ Entry *Mob_StartAnim(Mob *o, int pack, int id, int frame) {
         o->anim = (void *)e;
         o->animIndex = id; o->time = frame << 8; o->packIndex = pack; o->extraFromKey = -1; o->extraFrames = 0;
         if (((Entry *)o->anim)) for (i = 0; i < m->taskCount; i++) {
-            Part *p = &((Part *)m->tasks)[i];
+            MobPart *p = &((MobPart *)m->tasks)[i];
             if (p->flags & 1) {
                 if (((Entry *)o->anim)->head->flags & 2) Apply4(o, p, ((Key *)o->keys), ((Entry *)o->anim)->head, i, o->time); else Apply4(o, p, ((Key *)o->keys), ((Entry *)o->anim)->head, i, o->time);
                 ((Key *)o->keys)[i].flags |= 0x10000;

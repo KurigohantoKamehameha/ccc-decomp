@@ -60,6 +60,6 @@ void Actor_UpdateRespawn(Actor *actor)
     actor->fadeStep = 5;
     actor->safeTime = 0;
     actor->flags |= 0x2000;
-    *((unsigned *)actor->model) &= ~4u;
+    *((unsigned *)actor->motionSet) &= ~4u;
 }
 }

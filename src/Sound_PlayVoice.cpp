@@ -1,20 +1,22 @@
+#include "game/sound.h"
+
 struct Entry { const char *name; unsigned char loop; };
 struct Chan { const char *name; int heapBuffer; int bufferSize; int ch; int f10; int atracId; int volume; unsigned char loop; int id; unsigned char needsData; int times[2]; int index; int binder; int memFile[2]; };
-struct Fade { int mode; float value; float step; int target; };
-struct Sound { int f0; struct Chan ch[2]; struct Fade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[0x48]; unsigned char bgmVolume; unsigned char seVolume; char pad19C62[2]; int index; };
+
+struct SoundView { int f0; struct Chan ch[2]; struct SoundFade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[0x48]; unsigned char bgmVolume; unsigned char seVolume; char pad19C62[2]; int index; };
 extern "C" {
 extern const struct Entry D_08A027DC[1];
 extern unsigned char g_SoundChannelStarted[1];
 extern int g_NextVoiceIds[1];
 extern struct Chan g_NextStreams[1];
-extern struct Fade g_NextFades[1];
+extern struct SoundFade g_NextFades[1];
 int At3_IsValidChannel(int);
-int Sound_IsStreamPlaying(struct Sound *, int);
+int Sound_IsStreamPlaying(struct SoundView *, int);
 int Sound_PlayAt3(struct Chan *);
 void At3_SetVolume(int, int);
 void Sound_StopAt3(int);
 }
-extern "C" int Sound_PlayVoice(struct Sound *s, int id, int ch, unsigned char resume, int fade, int vol) {
+extern "C" int Sound_PlayVoice(struct SoundView *s, int id, int ch, unsigned char resume, int fade, int vol) {
     if (id < 0 || id >= 0x32F6) return 0x270F;
     if (ch == 0) vol = (int)((float)vol * ((float)s->bgmVolume / 10.0f));
     else vol = (int)((float)vol * ((float)s->seVolume / 10.0f));
@@ -36,7 +38,7 @@ extern "C" int Sound_PlayVoice(struct Sound *s, int id, int ch, unsigned char re
         c.times[1] = 0;
         c.index = s->index;
     }
-    struct Fade f;
+    struct SoundFade f;
     if (fade > 0) {
         f.mode = 0;
         f.value = 0.0f;

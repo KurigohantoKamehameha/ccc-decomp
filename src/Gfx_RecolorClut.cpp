@@ -1,7 +1,8 @@
 #include "game/color.h"
+#include "game/palette.h"
 extern "C" {
-typedef struct Clut { unsigned short mode; unsigned short count; int f4, f8; void *data; } Clut;
-typedef struct Tex { int pad0[3]; Clut *clut; } Tex;
+
+typedef struct Tex { int pad0[3]; Palette *clut; } Tex;
 extern int g_RecolorMode;
 extern Rgba g_RecolorColor;
 #define LUM(r, g, b) ((r) * 0.299f + (g) * 0.587f + (b) * 0.114f)
@@ -12,7 +13,7 @@ extern Rgba g_RecolorColor;
 #define P4444(r, g, b, a) (((a) >> 4) << 12 | ((b) >> 4) << 8 | ((g) >> 4) << 4 | (r) >> 4)
 void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src) {
     int r, g, b;
-    switch (tex->clut->mode) {
+    switch (tex->clut->format) {
     case 3:
         {
             Rgba *s = (Rgba *)src;

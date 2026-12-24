@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/script.h"
-typedef struct Mob { unsigned int flags; char p4[0x10]; int animIndex; char p18[4]; int *packs; char p20[4]; int step; } Mob;
+#include "game/mob.h"
 typedef struct { char p0[4]; int frame; char p8[0x14]; void *data; char p20[4]; Mob *mob; char tail[480 - 0x28]; } Row;
 typedef struct { char p[0x84]; int count; } Res;
 unsigned int strlen(const char *s);

@@ -1,14 +1,14 @@
 #include "game/vec.h"
-
+#include "game/emitter.h"
 typedef struct M4 M4;
-typedef struct O { char p0[4]; int positionKeys, shapeKeys, directionKeys, rateKeys; char p14[0x38 - 0x14]; Vec3 lastPosition; char positionAnim[8]; char spawnPosition[0xC]; char shapeAnim[8]; Vec3 areaSize; char areaRotation[0xC]; char directionAnim[8]; Vec3 spawnDirection; float spreadAngle, spreadRandom; char rateAnim[8]; float spawnInterval; unsigned short spawnCount; char pA2[0xC8 - 0xA2]; float endTime, time, lastSpawnTime; signed char flags, flags2; char pD6[6]; unsigned char index; char pDD[3]; char particles[8]; } O;
-typedef struct Arg { O *emitter; Vec3 origin; Vec3 position; Vec3 velocity; float time; short parent; unsigned char index; } Arg;
+
+typedef struct Arg { Emitter *emitter; Vec3 origin; Vec3 position; Vec3 velocity; float time; short parent; unsigned char index; } Arg;
 void EmitterPosAnim_Update(void *, int); void EmitterShapeAnim_Update(void *, int); void EmitterDirAnim_Update(void *, int); void EmitterRateAnim_Update(void *, int);
-void sceVfpuMemset(void *, int, int); float EffectTime_GetStep(void); M4 *Emitter_BuildRotation(O *, void *);
-void Emitter_GetSpawnBase(O *, Vec3 *, Vec3 *, void *, void *);
-void func_08998858(Vec3 *, Vec3 *, Vec3 *, float); void Emitter_GetSpawnOffset(O *, Vec3 *, void *, Vec3 *, M4 *); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
-void Emitter_GetSpawnDirection(O *, Vec3 *, void *, Vec3 *, Vec3 *, Vec3 *, float, float); void ParticleList_Spawn(void *, Arg *);
-void Emitter_SpawnParticles(O *o)
+void sceVfpuMemset(void *, int, int); float EffectTime_GetStep(void); M4 *Emitter_BuildRotation(Emitter *, void *);
+void Emitter_GetSpawnBase(Emitter *, Vec3 *, Vec3 *, void *, void *);
+void func_08998858(Vec3 *, Vec3 *, Vec3 *, float); void Emitter_GetSpawnOffset(Emitter *, Vec3 *, void *, Vec3 *, M4 *); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
+void Emitter_GetSpawnDirection(Emitter *, Vec3 *, void *, Vec3 *, Vec3 *, Vec3 *, float, float); void ParticleList_Spawn(void *, Arg *);
+void Emitter_SpawnParticles(Emitter *o)
 {
     Arg p;
     Vec3 pos;
@@ -26,29 +26,29 @@ void Emitter_SpawnParticles(O *o)
     if (first) {
         o->flags &= ~1;
     } else {
-        EmitterPosAnim_Update(o->positionAnim, o->positionKeys);
-        EmitterShapeAnim_Update(o->shapeAnim, o->shapeKeys);
-        EmitterDirAnim_Update(o->directionAnim, o->directionKeys);
-        EmitterRateAnim_Update(o->rateAnim, o->rateKeys);
+        EmitterPosAnim_Update(&o->position, o->positionKeys);
+        EmitterShapeAnim_Update(&o->shape, o->shapeKeys);
+        EmitterDirAnim_Update(&o->direction, o->directionKeys);
+        EmitterRateAnim_Update(&o->rate, o->rateKeys);
     }
-    if (o->spawnCount == 0) return;
-    if (!first && dt < o->spawnInterval) return;
+    if (o->rate.count == 0) return;
+    if (!first && dt < o->rate.interval) return;
     {
         float step, gap, f0, f1;
         M4 *m;
         sceVfpuMemset(&p, 0, sizeof(Arg));
         step = EffectTime_GetStep();
-        m = Emitter_BuildRotation(o, o->areaRotation);
+        m = Emitter_BuildRotation(o, &o->shape.rotation);
         p.emitter = o;
         p.time = o->time;
         p.parent = -1;
         p.index = o->index;
-        gap = o->spawnInterval * step;
-        Emitter_GetSpawnBase(o, &pos, &p.origin, 0, o->spawnPosition);
-        a = o->areaSize;
-        b = o->spawnDirection;
-        f0 = o->spreadAngle;
-        f1 = o->spreadRandom;
+        gap = o->rate.interval * step;
+        Emitter_GetSpawnBase(o, &pos, &p.origin, 0, &o->position.position);
+        a = o->shape.size;
+        b = o->direction.direction;
+        f0 = o->direction.spreadAngle;
+        f1 = o->direction.spreadRandom;
         for (cur = 0.0f; cur < step; cur += gap) {
             if (!first) {
                 if (!(o->flags & 2) && !(o->time + cur < o->endTime)) break;
@@ -59,7 +59,7 @@ void Emitter_SpawnParticles(O *o)
             q = pos;
             else
             func_08998858(&q, &o->lastPosition, &pos, 1.0f - cur / step);
-            for (i = 0; i < o->spawnCount; i++) {
+            for (i = 0; i < o->rate.count; i++) {
                 Emitter_GetSpawnOffset(o, &c, 0, &a, m);
                 Vfpu_Vec3Add(&p.position, &q, &c);
                 Emitter_GetSpawnDirection(o, &p.velocity, 0, &b, &p.position, &pos, f0, f1);
@@ -68,7 +68,7 @@ void Emitter_SpawnParticles(O *o)
                     p.position.z = 0.0f;
                     p.velocity.z = 0.0f;
                 }
-                ParticleList_Spawn(o->particles, &p);
+                ParticleList_Spawn(&o->particles, &p);
             }
         }
     }

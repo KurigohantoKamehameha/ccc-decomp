@@ -5,12 +5,7 @@
 #include "game/save.h"
 #include "game/vec.h"
 #include "game/game_camera.h"
-struct Ent {
-    void *models;
-    char pad[0x494];
-    int flags;
-};
-
+#include "game/field_model.h"
 extern struct GameCamera *g_Camera;
 void *Actor_FindByKind(int);
 void BgField_CollectParts(struct BgField *, struct Vec3WA *, float);
@@ -39,7 +34,7 @@ void BgField_Update(struct BgField *s) {
         BgField_CollectParts(s, &pos, 4.0f);
         n = DesignData_GetModelCount(((struct DungeonMap *)s->map)->design);
         for (i = 0; i < n; i++) {
-            struct Ent *e = ((struct Ent **)((struct DungeonMap *)s->map)->models)[i];
+            struct FieldModel *e = ((struct FieldModel **)((struct DungeonMap *)s->map)->models)[i];
             if (e && (e->flags & 2)) {
                 Model_UpdateMaterialAnim(e->models);
             }

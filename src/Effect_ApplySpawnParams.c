@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/effect.h"
 struct Mtx4 {
     int m[16];
 };
@@ -13,20 +13,10 @@ struct Global211 {
     int effectKey;
     int effectTime;
 };
-struct Obj211 {
-    char pad0[0xC];
-    float time;
-    char pad10[0x80];
-    short flags;
-    char pad92[0x76];
-    struct Vec3 position;
-    struct Vec3 rotation;
-    char pad120[0x44];
-    int key2;
-};
+
 extern struct Global211 g_ScriptContext;
-void Effect_SetMatrix(struct Obj211 *, struct Mtx4 *);
-void Effect_ApplySpawnParams(struct Obj211 *a0) {
+void Effect_SetMatrix(struct Effect *, struct Mtx4 *);
+void Effect_ApplySpawnParams(struct Effect *a0) {
     struct Vec3W z;
     struct Mtx4 m;
     if (g_ScriptContext.effectFlags & 1) {

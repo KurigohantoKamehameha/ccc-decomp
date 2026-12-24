@@ -1,13 +1,18 @@
-struct Vec4 {
-    float x, y, z, w;
+#include "game/vec.h"
+#include "game/color.h"
+struct Vec4View : Vec4 {
     float &operator[](int i) { return (&x)[i]; }
 };
-struct Rgba { unsigned char r, g, b, a; };
+
+
+
+
+
 struct Material;
 extern Rgba D_08AEFEE0;
-extern "C" Rgba ColorAnim_GetColor(Material *m, Vec4 *t)
+extern "C" Rgba ColorAnim_GetColor(Material *m, Vec4View *t)
 {
-    Vec4 c;
+    Vec4View c;
     if (t) {
         c[0] = ((unsigned char *)m)[0x20] * ((float *)m)[4] * (*t)[0];
         c[1] = ((unsigned char *)m)[0x21] * ((float *)m)[5] * (*t)[1];

@@ -1,10 +1,5 @@
 #include "game/script.h"
-
-struct Inner8E4 {
-    char pad0[0x30];
-    int link;
-    char pad34[0x1AC];
-};
+#include "game/render_task.h"
 struct Mgr8E4 {
     int id;
     int count;
@@ -49,7 +44,7 @@ extern "C" int LayoutRes_LoadScripts(void *file, Mgr8E4 *mgr, int a2, int n) {
     for (i = 0; i < n; i++) {
         int j;
         for (j = 0; j < s[i].taskCount; j++) {
-            ((Inner8E4 *)s[i].tasks)[j].link = -1;
+            ((RenderTask *)s[i].tasks)[j].link = -1;
         }
     }
     mgr->id = a2;

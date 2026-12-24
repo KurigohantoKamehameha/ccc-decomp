@@ -2,6 +2,8 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/script.h"
+#include "game/field_obj.h"
+#include "game/actor.h"
 struct S3F0 { char p[0x10C]; float frame; float Get() { return frame; } };
 struct Pl {
     char pad0[0x14];
@@ -66,8 +68,8 @@ struct Pl {
     void Set5B0(bool v) { f5B0 = v; }
 };
 
-struct Hit { char p[0xE8]; void *id; };
-struct Sub35 { char p[0x1C]; unsigned int flags; char p20[0x18]; int secondaryAction; };
+
+
 extern "C" ScriptContext g_ScriptContext;
 extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
 extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
@@ -97,7 +99,7 @@ extern "C" void Actor_StartTint(Pl *p, int a, int b, int c, int d);
 extern "C" void Player_UseItem(int a, int b);
 extern "C" void Player_UseSkill(int a, int b);
 extern "C" void Actor_PlayMotion(Pl *p, int a, int b, float f);
-extern "C" Sub35 *Actor_FindByLeader(Pl *p);
+extern "C" Actor *Actor_FindByLeader(Pl *p);
 extern "C" void Actor_GetPos(Pl *p, Vec3WA *o);
 extern "C" float sceVfpuScalarAtan2(float a, float b);
 extern "C" void Actor_SetRotY(Pl *p, float f);
@@ -116,7 +118,7 @@ extern "C" void ActorMgr_RequestHidden(Pl *p, int a, int b);
 extern "C" void *BgField_GetCollisionList(float f);
 extern "C" int CollisionGroup_RayCast(void *a, Vec3WA *b, Vec3WA *c, int d, Vec3WA *e, Vec3WA *f, int g);
 extern "C" int Actor_StartAutoBattle(Pl *p);
-extern "C" Hit *FieldObj_FindNearest(Vec3WA *p, int a, int b, int c);
+extern "C" FieldObj *FieldObj_FindNearest(Vec3WA *p, int a, int b, int c);
 extern "C" int AreaShape_RemoveGroup(void *a, int b);
 extern "C" void Actor_RunAiScript(Pl *p, int a, int b);
 extern "C" void Actor_TickCooldown(Pl *p);
@@ -327,7 +329,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         s->pc += 1;
         break;
     case 53: {
-        Sub35 *o;
+        Actor *o;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (PL && (o = Actor_FindByLeader(PL)) != 0) {
             o->secondaryAction = *a;
@@ -602,9 +604,9 @@ extern "C" int *ScriptOp_Proc(Script *s)
         break;
     case 101:
         if (PL) {
-            Hit *h = FieldObj_FindNearest(&PL->pos, 0x1000, 0x10020, 0);
+            FieldObj *h = FieldObj_FindNearest(&PL->pos, 0x1000, 0x10020, 0);
             if (h) {
-                r = AreaShape_RemoveGroup(h->id, 1);
+                r = AreaShape_RemoveGroup((*(void * *)&h->id), 1);
                 s->res = r;
                 s->res2 = r;
                 if (r) {

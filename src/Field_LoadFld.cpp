@@ -2,7 +2,7 @@
 #include "game/protos.h"
 #include "game/save.h"
 #include "game/vec.h"
-
+#include "game/bg_field.h"
 extern "C" {
 
 typedef struct {
@@ -27,14 +27,7 @@ typedef struct {
     void *data;
     void *collision;
 } Slot;
-typedef struct {
-    char pad00[0x10];
-    Slot *partCollisions;
-    char pad14[0x6C];
-    void *design;
-    char pad84[0x11C];
-    int modelCount;
-} Mgr;
+
 
 extern const char *D_08A2B584[0x1A];
 extern char D_08A1FFC8[1];
@@ -47,7 +40,7 @@ extern void *CollisionData_Load(const char *, int);
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
 extern void func_08998CAC(Mat44A *, Mat44A *, Vec4A *);
 extern void *FieldAsset_AddCollision(void *, int, Mat44A *);
-void Field_LoadFld(Mgr *s, Actor *a, int id) {
+void Field_LoadFld(BgField *s, Actor *a, int id) {
     const char *tbl[0x1A];
     char buf0[0x100];
     char buf1[0x100];
@@ -75,10 +68,10 @@ found:
     Path_StripExt(hit, buf2);
     sprintf(buf0, D_08A1FFD8, buf1, buf2);
     for (int i = 0; i < s->modelCount; i++) {
-        if (!s->partCollisions[i].data) {
-            s->partCollisions[i].data = CollisionData_Load(buf0, 0);
-            a->collisionData = s->partCollisions[i].data;
-            s->partCollisions[i].owner = a;
+        if (!((Slot *)s->partCollisions)[i].data) {
+            ((Slot *)s->partCollisions)[i].data = CollisionData_Load(buf0, 0);
+            a->collisionData = ((Slot *)s->partCollisions)[i].data;
+            ((Slot *)s->partCollisions)[i].owner = a;
             idx = i;
             break;
         }
@@ -95,8 +88,8 @@ found:
     func_08998CAC(&m, &m, &pos);
     if (a->collisionData) {
         a->collision = FieldAsset_AddCollision(a->collisionData, 0, &m);
-        s->partCollisions[idx].collision = FieldAsset_AddCollision(a->collisionData, 0, &m);
-        a->shapeLink->collision = s->partCollisions[idx].collision;
+        ((Slot *)s->partCollisions)[idx].collision = FieldAsset_AddCollision(a->collisionData, 0, &m);
+        a->shapeLink->collision = ((Slot *)s->partCollisions)[idx].collision;
     }
 }
 

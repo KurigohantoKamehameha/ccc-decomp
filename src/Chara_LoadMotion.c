@@ -24,7 +24,7 @@ void Chara_LoadMotion(Actor *actor)
         if (entry) {
             void *motion = 0;
             CharaData_GetMotionPak(entry, 1, &motion, path, 0, 0);
-            MotionSet_SetPak(actor->model, 1, motion);
+            MotionSet_SetPak(actor->motionSet, 1, motion);
         }
     }
     if (g_GameState.flags & 0x40) {

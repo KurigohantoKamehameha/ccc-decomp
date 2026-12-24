@@ -1,3 +1,5 @@
+#include "game/res_table.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -15,23 +17,18 @@ typedef struct {
     int id;
     Item8E5 *item;
 } Entry8E5;
-typedef struct {
-    int data;
-    int id;
-    int count;
-    Entry8E5 *entries;
-} Obj8E5;
+
 int File_Load(const char *, int, int, int, int, int);
-int PackFile_GetCount(Obj8E5 *);
+int PackFile_GetCount(ResTableEntry *);
 void *Mem_NewArray(int);
 void *memset(void *, int, int);
-int *PackFile_GetSizes(Obj8E5 *);
-Item8E5 *PackFile_GetData(Obj8E5 *, int);
+int *PackFile_GetSizes(ResTableEntry *);
+Item8E5 *PackFile_GetData(ResTableEntry *, int);
 Sub8E5 *MobAnim_GetTracks(Item8E5 *);
 int MobAnim_GetTrackKeys(Item8E5 *, int);
-const char *PackFile_GetName(Obj8E5 *, int);
+const char *PackFile_GetName(ResTableEntry *, int);
 int atoi(const char *);
-int ResTable_LoadFile(const char *path, Obj8E5 *o, int a2) {
+int ResTable_LoadFile(const char *path, ResTableEntry *o, int a2) {
     int i;
     Entry8E5 *x;
     int *flags;
@@ -59,7 +56,7 @@ int ResTable_LoadFile(const char *path, Obj8E5 *o, int a2) {
         }
     }
     o->id = a2;
-    o->entries = x;
+    o->resource = x;
     return 1;
 }
 #ifdef __cplusplus

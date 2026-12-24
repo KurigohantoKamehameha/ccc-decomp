@@ -1,10 +1,6 @@
 #include "game/tex_bank.h"
 #include "game/funcs.h"
-typedef struct {
-    void *heads;
-    void *tails;
-} Pair;
-
+#include "game/gfx_cmd.h"
 typedef struct {
     int flags;
     char pad04[0x14];
@@ -19,8 +15,8 @@ extern int g_GfxLayerCount;
 extern int g_GfxPriorityCount;
 extern int g_GfxCmdBufferUsed;
 extern int g_GfxCmdBufferSize;
-extern Pair *g_GfxLists;
-extern Pair *g_GfxBackLists;
+extern GfxCmdList *g_GfxLists;
+extern GfxCmdList *g_GfxBackLists;
 extern int g_TexBankSlots[0x400];
 extern TexBankEntry g_TexBankEntries[0x80];
 extern void *memset(void *, int, unsigned int);
@@ -38,14 +34,14 @@ int GfxCmd_Init(int a0, int a1, int a2) {
     g_GfxLayerCount = a1;
     g_GfxPriorityCount = a2;
     g_GfxCmdBufferUsed = 0;
-    g_GfxLists = (Pair *)Mem_NewArray(a1 * 8);
+    g_GfxLists = (GfxCmdList *)Mem_NewArray(a1 * 8);
     for (i = 0; i < a1; i++) {
         g_GfxLists[i].heads = Mem_NewArray(a2 * 8);
         g_GfxLists[i].tails = Mem_NewArray(a2 * 4);
         memset(g_GfxLists[i].heads, 0, a2 * 8);
         memset(g_GfxLists[i].tails, 0, a2 * 4);
     }
-    g_GfxBackLists = (Pair *)Mem_NewArray(a1 * 8);
+    g_GfxBackLists = (GfxCmdList *)Mem_NewArray(a1 * 8);
     for (i = 0; i < a1; i++) {
         g_GfxBackLists[i].heads = Mem_NewArray(a2 * 8);
         g_GfxBackLists[i].tails = Mem_NewArray(a2 * 4);

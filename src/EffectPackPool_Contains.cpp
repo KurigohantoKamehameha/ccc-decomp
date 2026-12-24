@@ -1,10 +1,10 @@
-struct Entry {
-    int id;
-    char pad[0x20];
+#include "game/effect_pack.h"
+struct EffectPackView : EffectPack {
     int Valid() const { int r = id != 0; return r; }
     unsigned Is(int k) const { return k == id; }
 };
-struct List { Entry *e; int n; };
+
+struct List { EffectPackView *e; int n; };
 extern "C" List g_EffectPackPool;
 extern "C" int EffectPackPool_Contains(int id)
 {
