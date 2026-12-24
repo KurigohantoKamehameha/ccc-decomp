@@ -1307,3 +1307,14 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 - sceGuBoneMatrix is Sony's hand-written `lwr` upload, like guSetMatrix_internal, so tools/guard.py allows inline asm in that one
   file too. The first two command words belong to the asm block: only the operand order matrix, offset, 0xFF000000 gives the
   original registers.
+
+### GCC 3.3 register order in libgu/libss (2026-12-24)
+- Register numbers after `-frename-registers` follow from the instruction order before the second
+  scheduling pass: inside a block the value that dies last is renamed first, and each one takes the
+  register that was used longest ago and is free over its whole life. A swapped pair therefore shows the
+  original order of the two values. `cc1 -da` writes that order to the `.rnreg` file.
+- The first scheduler picks the instruction that kills a register before others of equal weight. In
+  `_sceGuResetGlobalVariables` two loop pointers come from the same base, and the one set up last in the
+  source is scheduled first.
+- A store whose type cannot alias a later store (pointer against `int`) loses its priority and sinks to the
+  end of the loop. When one store of a run is out of place, check the type of its field.
