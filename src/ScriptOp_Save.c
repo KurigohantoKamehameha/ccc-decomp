@@ -3,7 +3,7 @@
 #include "game/script_task.h"
 void ScriptTask_Init(ScriptTask *t);
 typedef struct GameState GameState;
-struct GameState { int f0; unsigned int f4; };
+struct GameState { int pauseMode; unsigned int flags; };
 typedef struct GameCamera GameCamera;
 
 GameState g_GameState;
@@ -82,7 +82,7 @@ int *ScriptOp_Save(Script *s)
         break;
     case 1:
         {
-            unsigned int f = g_GameState.f4;
+            unsigned int f = g_GameState.flags;
             if (!(f & 0x40200) && (f & 0x100)) {
                 if (f & 0x40) ActorMgr_DisableLookAt(1);
                 Event_SetActive(0);
@@ -115,7 +115,7 @@ int *ScriptOp_Save(Script *s)
                 ScriptTask_Init(m);
                 t = m;
             }
-            gs->f4 &= 0x800;
+            gs->flags &= 0x800;
             sprintf(buf, D_08A1DDA8);
             r = ScriptTask_LoadFile(t, buf);
             s->res = r;

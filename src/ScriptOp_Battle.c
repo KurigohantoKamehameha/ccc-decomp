@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/script.h"
-typedef struct Battle { char p0[0xE8]; int fE8; char pEC[0xF4 - 0xEC]; void *fF4[4]; char p104[0x348 - 0x104]; unsigned int f348; int f34C; char p350[0x3E0 - 0x350]; void *f3E0; char p3E4[0x400 - 0x3E4]; int f400; } Battle;
+typedef struct Battle { char p0[0xE8]; int turn; char pEC[0xF4 - 0xEC]; void *units[4]; char p104[0x348 - 0x104]; unsigned int timeFlags; int freezeFrames; char p350[0x3E0 - 0x350]; void *hud; char p3E4[0x400 - 0x3E4]; int vsType; } Battle;
 extern void *g_Camera;
 unsigned int strlen(const char *s);
 int Sound_GetAt3State();
@@ -202,23 +202,23 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 30:
-        BattleHud_RequestVs(b->f3E0);
+        BattleHud_RequestVs(b->hud);
         s->pc += 1;
         break;
     case 31:
-        if (BattleHud_LoadVs(b->f3E0) == 0) return 0;
+        if (BattleHud_LoadVs(b->hud) == 0) return 0;
         s->pc += 1;
         break;
     case 32:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        BattleHud_PlayVs(b->f3E0, *a);
+        BattleHud_PlayVs(b->hud, *a);
         break;
     case 33:
-        if (BattleHud_IsVsDone(b->f3E0) == 0) return 0;
+        if (BattleHud_IsVsDone(b->hud) == 0) return 0;
         s->pc += 1;
         break;
     case 34:
-        BattleHud_ReleaseVs(b->f3E0);
+        BattleHud_ReleaseVs(b->hud);
         s->pc += 1;
         break;
     case 35:
@@ -272,7 +272,7 @@ int *ScriptOp_Battle(Script *s)
     case 45:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         {
-            int v = b->fE8;
+            int v = b->turn;
             s->res2 = (*a == v) ? (s->res = 1) : (s->res = 0);
         }
         break;
@@ -322,8 +322,8 @@ int *ScriptOp_Battle(Script *s)
     case 91:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (*a > 0) {
-            b->f34C = *a;
-            b->f348 |= 1;
+            b->freezeFrames = *a;
+            b->timeFlags |= 1;
         }
         break;
     case 92:
@@ -376,7 +376,7 @@ int *ScriptOp_Battle(Script *s)
             void *u;
             if (i < 0 || i > 3) u = 0;
             else {
-                void **t = b->fF4;
+                void **t = b->units;
                 t += i;
                 u = *t;
             }
@@ -399,7 +399,7 @@ int *ScriptOp_Battle(Script *s)
         break;
     case 116:
         {
-            s->res2 = (s->pc[1] == b->f400) ? (s->res = 1) : (s->res = 0);
+            s->res2 = (s->pc[1] == b->vsType) ? (s->res = 1) : (s->res = 0);
         }
         s->pc += 2;
         break;

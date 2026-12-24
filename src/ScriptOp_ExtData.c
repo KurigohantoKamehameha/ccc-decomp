@@ -3,9 +3,9 @@
 #include "game/protos.h"
 #include "game/vec.h"
 #include "game/script.h"
-typedef struct LRow { unsigned int f0; char p4[0x2C]; int f30; char tail[0x1AC]; } LRow;
+typedef struct LRow { unsigned int flags; char p4[0x2C]; int link; char tail[0x1AC]; } LRow;
 typedef struct Layout { char p[0x88]; LRow *rows; } Layout;
-typedef struct { char p0[0x1C]; Layout *layout; int f20; int f24; char tail[0x1B8]; } Row;
+typedef struct { char p0[0x1C]; Layout *layout; int type; int param; char tail[0x1B8]; } Row;
 typedef struct { char p[0x10]; char *names; } Names;
 
 extern ScriptContext g_ScriptContext;
@@ -42,10 +42,10 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
         int b = Script_Arg(s, s->pc[3]);
-        ((Row *)s->owner->tasks)[i].f20 = 10;
+        ((Row *)s->owner->tasks)[i].type = 10;
         ((Row *)s->owner->tasks)[i].layout = LayoutRes_Get(a, b);
-        ((Row *)s->owner->tasks)[i].f24 = 0;
-        if (a == 0x34 || a == 0x35) ((Row *)s->owner->tasks)[i].f20 = 0x1D;
+        ((Row *)s->owner->tasks)[i].param = 0;
+        if (a == 0x34 || a == 0x35) ((Row *)s->owner->tasks)[i].type = 0x1D;
         s->pc += 4;
         break;
     }
@@ -75,7 +75,7 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int j = Script_Arg(s, s->pc[2]);
         int a = Script_Arg(s, s->pc[3]);
-        ((Row *)s->owner->tasks)[i].layout->rows[j].f30 = a;
+        ((Row *)s->owner->tasks)[i].layout->rows[j].link = a;
         s->pc += 4;
         break;
     }
@@ -96,7 +96,7 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int j = Script_Arg(s, s->pc[2]);
         Script_Arg(s, s->pc[3]);
-        ((Row *)s->owner->tasks)[i].layout->rows[j].f0 |= 0x400;
+        ((Row *)s->owner->tasks)[i].layout->rows[j].flags |= 0x400;
         s->pc += 4;
         break;
     }
@@ -104,7 +104,7 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int j = Script_Arg(s, s->pc[2]);
         Script_Arg(s, s->pc[3]);
-        ((Row *)s->owner->tasks)[i].layout->rows[j].f0 &= ~0x400;
+        ((Row *)s->owner->tasks)[i].layout->rows[j].flags &= ~0x400;
         s->pc += 4;
         break;
     }

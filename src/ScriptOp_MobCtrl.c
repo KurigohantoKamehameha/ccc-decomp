@@ -1,9 +1,9 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/script.h"
-typedef struct Mob { unsigned int flags; char p4[0x10]; int f14; char p18[4]; int *f1C; char p20[4]; int f24; } Mob;
-typedef struct { char p0[4]; int f4; char p8[0x14]; void *f1C; char p20[4]; Mob *mob; char tail[480 - 0x28]; } Row;
-typedef struct { char p[0x84]; int f84; } Res;
+typedef struct Mob { unsigned int flags; char p4[0x10]; int animIndex; char p18[4]; int *packs; char p20[4]; int step; } Mob;
+typedef struct { char p0[4]; int frame; char p8[0x14]; void *data; char p20[4]; Mob *mob; char tail[480 - 0x28]; } Row;
+typedef struct { char p[0x84]; int count; } Res;
 unsigned int strlen(const char *s);
 void Mob_SetTime(Mob *m, int v);
 int *ScriptOp_MobCtrl(Script *s)
@@ -27,8 +27,8 @@ int *ScriptOp_MobCtrl(Script *s)
     case 2: {
         int i = Script_Arg(s, s->pc[1]);
         int v = Script_Arg(s, s->pc[2]);
-        Res *r = (Res *)((Row *)s->owner->tasks)[i].f1C;
-        ((Row *)s->owner->tasks)[i].mob = Mob_CreateOrFail(v, r, r->f84, 0, 0);
+        Res *r = (Res *)((Row *)s->owner->tasks)[i].data;
+        ((Row *)s->owner->tasks)[i].mob = Mob_CreateOrFail(v, r, r->count, 0, 0);
         s->pc += 3;
         break;
     }
@@ -46,7 +46,7 @@ int *ScriptOp_MobCtrl(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int j = Script_Arg(s, s->pc[2]);
         int v = Script_Arg(s, s->pc[3]);
-        ((Row *)s->owner->tasks)[i].mob->f1C[j] = v;
+        ((Row *)s->owner->tasks)[i].mob->packs[j] = v;
         s->pc += 4;
         break;
     }
@@ -65,7 +65,7 @@ int *ScriptOp_MobCtrl(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         Row *r = &((Row *)s->owner->tasks)[i];
         Mob *m = r->mob;
-        if (r->f4 == -1) {
+        if (r->frame == -1) {
             s->pc += 2;
             return 0;
         }
@@ -97,7 +97,7 @@ int *ScriptOp_MobCtrl(Script *s)
     case 10: {
         int i = Script_Arg(s, s->pc[1]);
         int v = Script_Arg(s, s->pc[2]);
-        ((Row *)s->owner->tasks)[i].mob->f24 = v;
+        ((Row *)s->owner->tasks)[i].mob->step = v;
         s->pc += 3;
         break;
     }
@@ -118,7 +118,7 @@ int *ScriptOp_MobCtrl(Script *s)
         int a = Script_Arg(s, s->pc[2]);
         int on = Script_Arg(s, s->pc[3]);
         Mob *m = ((Row *)s->owner->tasks)[i].mob;
-        if (m->f14 != a) {
+        if (m->animIndex != a) {
             Mob_Play(m, -1, a, 0);
             if (on) m->flags |= 1;
             else m->flags &= ~1;

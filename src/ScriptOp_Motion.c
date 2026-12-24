@@ -83,7 +83,7 @@ int *ScriptOp_Motion(Script *s)
     case 6: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        ((RenderTask *)s->owner->tasks)[i].f2C = x;
+        ((RenderTask *)s->owner->tasks)[i].param3 = x;
         s->pc += 3;
         break;
     }
@@ -109,7 +109,7 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         {
             int off = s->pc[2];
-            ((RenderTask *)s->owner->tasks)[i].f2C = (int)(s->base + off);
+            ((RenderTask *)s->owner->tasks)[i].param3 = (int)(s->base + off);
         }
         s->pc += 3;
         break;

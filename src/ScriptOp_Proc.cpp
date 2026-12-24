@@ -2,72 +2,72 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/script.h"
-struct S3F0 { char p[0x10C]; float f10C; float Get() { return f10C; } };
+struct S3F0 { char p[0x10C]; float frame; float Get() { return frame; } };
 struct Pl {
     char pad0[0x14];
     int kind;
     char pad1[0x4];
-    unsigned int f1C;
+    unsigned int flags;
     char pad2[0x8];
-    int f28;
-    int f2C;
-    int f30;
-    int f34;
-    int f38;
-    unsigned int f3C;
-    unsigned int f40;
+    int motionMode;
+    int action;
+    int currentAction;
+    int primaryAction;
+    int secondaryAction;
+    unsigned int options;
+    unsigned int stateFlags;
     char pad3[0x8];
-    unsigned int f4C;
+    unsigned int aiEvents;
     char pad4[0x30];
     int f80;
-    int f84;
+    int serial;
     char pad5[0x50];
-    int fD8;
-    int fDC;
-    int fE0;
-    int fE4;
+    int firstLock;
+    int secondLock;
+    int reappearDelay;
+    int safeTime;
     char pad6[0x158];
-    int f240;
-    int f244;
-    int f248;
-    int f24C;
+    int buttons0;
+    int buttons1;
+    int buttons2;
+    int buttons3;
     char pad7[0x194];
-    int f3E4;
+    int treasureCount;
     char pad8a[0x8];
-    S3F0 f3F0;
+    S3F0 resource;
     char pad8b[0xB0];
     unsigned char f5B0;
     char pad9[0x32B];
-    unsigned int * f8DC;
+    unsigned int * motionSet;
     char pad10[0x4C];
-    struct Pl * f92C;
-    struct Pl * f930;
-    struct Pl * f934;
+    struct Pl * nearestTarget;
+    struct Pl * leader;
+    struct Pl * partner;
     char pad11[0x18];
-    int f950;
+    int floorScript;
     char pad12[0xCC];
     Vec3WA pos;
     char pad13[0x1144];
-    int f1B74;
-    int f1B78;
-    int f1B7C;
-    int f1B80;
-    int f1B84;
-    int f1B88;
+    int usedItemCategory;
+    int usedItemId;
+    int fieldEffectId;
+    int fieldEffectGroup;
+    int usedSkill;
+    int skillCost;
     char pad14[0x4];
-    int f1B90;
+    int charaId;
     char pad15[0xC];
-    struct Pl * f1BA0;
+    struct Pl * targetActor;
     char pad16[0x1C];
-    int f1BC0;
+    int fx;
     char pad17[0x14];
-    float f1BD8;
-    float f1BDC;
+    float baseSpeedScale;
+    float speedScale;
     void Set5B0(bool v) { f5B0 = v; }
 };
 
-struct Hit { char p[0xE8]; void *fE8; };
-struct Sub35 { char p[0x1C]; unsigned int f1C; char p20[0x18]; int f38; };
+struct Hit { char p[0xE8]; void *id; };
+struct Sub35 { char p[0x1C]; unsigned int flags; char p20[0x18]; int secondaryAction; };
 extern "C" ScriptContext g_ScriptContext;
 extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
 extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
@@ -186,31 +186,31 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 11:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (PL) {
-            PL->f2C = *a;
-            PL->f30 = -1;
-            PL->f1C |= 0x100000;
+            PL->action = *a;
+            PL->currentAction = -1;
+            PL->flags |= 0x100000;
         }
         return 0;
     case 12:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (PL) {
-            PL->f34 = *a;
-            PL->f1C |= 2;
+            PL->primaryAction = *a;
+            PL->flags |= 2;
         }
         break;
     case 13:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (PL) {
-            PL->f38 = *a;
-            PL->f1C |= 0x200;
+            PL->secondaryAction = *a;
+            PL->flags |= 0x200;
         }
         break;
     case 14:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         s->res = 0;
         s->res2 = 0;
-        if (PL && PL->f930) {
-            r = PL->f930->f3C & *a;
+        if (PL && PL->leader) {
+            r = PL->leader->options & *a;
             s->res = r;
             s->res2 = r;
         }
@@ -219,8 +219,8 @@ extern "C" int *ScriptOp_Proc(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         s->res = 0;
         s->res2 = 0;
-        if (PL && PL->f934) {
-            r = PL->f934->f3C & *a;
+        if (PL && PL->partner) {
+            r = PL->partner->options & *a;
             s->res = r;
             s->res2 = r;
         }
@@ -228,7 +228,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 16:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (PL) {
-            PL->f84 = GameState_NextSerial();
+            PL->serial = GameState_NextSerial();
             PL->f80 = *a;
         }
         break;
@@ -243,7 +243,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         break;
     }
     case 19:
-        s->res2 = PL ? (s->res = Item_GetScriptIndex(PL->f1B74, PL->f1B78)) : (s->res = 0);
+        s->res2 = PL ? (s->res = Item_GetScriptIndex(PL->usedItemCategory, PL->usedItemId)) : (s->res = 0);
         s->pc += 1;
         break;
     case 20:
@@ -252,16 +252,16 @@ extern "C" int *ScriptOp_Proc(Script *s)
         break;
     case 21:
         if (PL) {
-            PL->f40 |= 0x10000;
+            PL->stateFlags |= 0x10000;
             Actor_StartFade(PL, 1, 0xFFFFFF, 0x10);
-            PL->fE0 = 0x96;
+            PL->reappearDelay = 0x96;
         }
         s->pc += 1;
         break;
     case 22:
         s->res = 0;
         s->res2 = 0;
-        if (PL && PL->fE4) {
+        if (PL && PL->safeTime) {
             s->res = 1;
             s->res2 = 1;
         }
@@ -271,7 +271,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         s->res = 0;
         s->res2 = 0;
         if (PL) {
-            r = EnemyId_GetRank(PL->f1B90, PL->kind);
+            r = EnemyId_GetRank(PL->charaId, PL->kind);
             s->res = r;
             s->res2 = r;
         }
@@ -280,7 +280,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 24:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        if (PL && PL->f934) Actor_StartOverlay(PL->f934, *c, *a, -1, *b);
+        if (PL && PL->partner) Actor_StartOverlay(PL->partner, *c, *a, -1, *b);
         break;
     case 25:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
@@ -293,19 +293,19 @@ extern "C" int *ScriptOp_Proc(Script *s)
         if (PL) Actor_StartTint(PL, *a, *b, *c, *d);
         break;
     case 27:
-        if (PL) Player_UseItem(PL->f1B74, PL->f1B78);
+        if (PL) Player_UseItem(PL->usedItemCategory, PL->usedItemId);
         s->pc += 1;
         break;
     case 28:
-        if (PL) Player_UseSkill(PL->f1B84, PL->f1B88);
+        if (PL) Player_UseSkill(PL->usedSkill, PL->skillCost);
         s->pc += 1;
         break;
     case 29:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         s->res = 0;
         s->res2 = 0;
-        if (PL && PL->f930) {
-            r = PL->f930->f40 & *a;
+        if (PL && PL->leader) {
+            r = PL->leader->stateFlags & *a;
             s->res = r;
             s->res2 = r;
         }
@@ -314,24 +314,24 @@ extern "C" int *ScriptOp_Proc(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         if (PL) {
             Actor_PlayMotion(PL, *a, *b, 0.0f);
-            *PL->f8DC |= 4;
+            *PL->motionSet |= 4;
         }
         break;
     case 51:
         if (!PL) return 0;
-        if (!(*PL->f8DC & 2)) return 0;
+        if (!(*PL->motionSet & 2)) return 0;
         s->pc += 1;
         break;
     case 52:
-        s->res2 = PL ? (s->res = *PL->f8DC & 2) : (s->res = 0);
+        s->res2 = PL ? (s->res = *PL->motionSet & 2) : (s->res = 0);
         s->pc += 1;
         break;
     case 53: {
         Sub35 *o;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (PL && (o = Actor_FindByLeader(PL)) != 0) {
-            o->f38 = *a;
-            o->f1C |= 0x200;
+            o->secondaryAction = *a;
+            o->flags |= 0x200;
         }
         break;
     }
@@ -352,13 +352,13 @@ extern "C" int *ScriptOp_Proc(Script *s)
                 break;
             case 1:
                 {
-                    if (PL->f92C) {
+                    if (PL->nearestTarget) {
                         Vec3WA t;
                         Vec3WA *pt = &t;
                         Vec3WA p;
                         Vec3WA q;
                         Actor_GetPos(PL, &p);
-                        Actor_GetPos(PL->f92C, &q);
+                        Actor_GetPos(PL->nearestTarget, &q);
                         Sub(t, q, p);
                         p = t;
                         Normalize(t, p);
@@ -372,9 +372,9 @@ extern "C" int *ScriptOp_Proc(Script *s)
                 break;
             case 2:
                 {
-                    if (PL->f1BA0) {
+                    if (PL->targetActor) {
                         Vec3WA q;
-                        Actor_GetPos(PL->f1BA0, &q);
+                        Actor_GetPos(PL->targetActor, &q);
                         Actor_TurnTowardPosition(PL, &q, *fb);
                         s->res = 1;
                         s->res2 = 1;
@@ -383,14 +383,14 @@ extern "C" int *ScriptOp_Proc(Script *s)
                 break;
             case 3:
                 {
-                    Pl *o = PL->f930;
-                    if (o && o->f92C) {
+                    Pl *o = PL->leader;
+                    if (o && o->nearestTarget) {
                         Vec3WA t;
                         Vec3WA *pt = &t;
                         Vec3WA p;
                         Vec3WA q;
                         Actor_GetPos(PL, &p);
-                        Actor_GetPos(o->f92C, &q);
+                        Actor_GetPos(o->nearestTarget, &q);
                         Sub(t, q, p);
                         p = t;
                         Normalize(t, p);
@@ -404,13 +404,13 @@ extern "C" int *ScriptOp_Proc(Script *s)
                 break;
             case 4:
                 {
-                    if (PL->f930) {
+                    if (PL->leader) {
                         Vec3WA t;
                         Vec3WA *pt = &t;
                         Vec3WA p;
                         Vec3WA q;
                         Actor_GetPos(PL, &p);
-                        Actor_GetPos(PL->f930, &q);
+                        Actor_GetPos(PL->leader, &q);
                         Sub(t, q, p);
                         p = t;
                         Normalize(t, p);
@@ -424,9 +424,9 @@ extern "C" int *ScriptOp_Proc(Script *s)
                 break;
             case 5:
                 {
-                    if (PL->f934) {
+                    if (PL->partner) {
                         Vec3WA q;
-                        Actor_GetPos(PL->f934, &q);
+                        Actor_GetPos(PL->partner, &q);
                         Actor_TurnTowardPosition(PL, &q, *fb);
                         s->res = 1;
                         s->res2 = 1;
@@ -472,34 +472,34 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 59:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         if (PL) {
-            if (PL->f28 == -1) Actor_PlayMotion(PL, *a, *b, 0.0f);
-            else Actor_PlayMotion(PL, *a, PL->f28, 0.0f);
+            if (PL->motionMode == -1) Actor_PlayMotion(PL, *a, *b, 0.0f);
+            else Actor_PlayMotion(PL, *a, PL->motionMode, 0.0f);
         }
         break;
     case 60:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         break;
     case 61:
-        s->res2 = PL ? (s->res = PL->f240) : (s->res = 0);
+        s->res2 = PL ? (s->res = PL->buttons0) : (s->res = 0);
         s->pc += 1;
         break;
     case 62:
-        s->res2 = PL ? (s->res = PL->f248) : (s->res = 0);
+        s->res2 = PL ? (s->res = PL->buttons2) : (s->res = 0);
         s->pc += 1;
         break;
     case 63:
-        s->res2 = PL ? (s->res = PL->f24C) : (s->res = 0);
+        s->res2 = PL ? (s->res = PL->buttons3) : (s->res = 0);
         s->pc += 1;
         break;
     case 64:
-        s->res2 = PL ? (s->res = PL->f244) : (s->res = 0);
+        s->res2 = PL ? (s->res = PL->buttons1) : (s->res = 0);
         s->pc += 1;
         break;
     case 65:
         s->res = 0;
         s->res2 = 0;
-        if (PL && PL->f930) {
-            r = PL->f930->f240;
+        if (PL && PL->leader) {
+            r = PL->leader->buttons0;
             s->res = r;
             s->res2 = r;
         }
@@ -508,8 +508,8 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 66:
         s->res = 0;
         s->res2 = 0;
-        if (PL && PL->f930) {
-            r = PL->f930->f248;
+        if (PL && PL->leader) {
+            r = PL->leader->buttons2;
             s->res = r;
             s->res2 = r;
         }
@@ -518,8 +518,8 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 67:
         s->res = 0;
         s->res2 = 0;
-        if (PL && PL->f930) {
-            r = PL->f930->f24C;
+        if (PL && PL->leader) {
+            r = PL->leader->buttons3;
             s->res = r;
             s->res2 = r;
         }
@@ -528,24 +528,24 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 68:
         s->res = 0;
         s->res2 = 0;
-        if (PL && PL->f930) s->res2 = s->res = PL->f930->f244;
+        if (PL && PL->leader) s->res2 = s->res = PL->leader->buttons1;
         s->pc += 1;
         break;
     case 69:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        { Pl *p = PL; S3F0 *q = &p->f3F0; if (p) { float f = q->f10C; Actor_PlayMotion(p, *a, *b, f); } }
+        { Pl *p = PL; S3F0 *q = &p->resource; if (p) { float f = q->frame; Actor_PlayMotion(p, *a, *b, f); } }
         break;
     case 70:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         if (PL) Actor_ShowWeapon(PL, *a, *b);
         break;
     case 71: {
-        if (PL) Actor_PlayMotion(PL, -1, SkillData_Get18(PL->f1B84), 0.0f);
+        if (PL) Actor_PlayMotion(PL, -1, SkillData_Get18(PL->usedSkill), 0.0f);
         s->pc += 1;
         break;
     }
     case 72:
-        s->res2 = PL ? (s->res = PL->f1B84) : (s->res = 0);
+        s->res2 = PL ? (s->res = PL->usedSkill) : (s->res = 0);
         s->pc += 1;
         break;
     case 73:
@@ -554,7 +554,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         break;
     case 74:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (PL) PL->fD8 = *a;
+        if (PL) PL->firstLock = *a;
         break;
     case 75:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -562,24 +562,24 @@ extern "C" int *ScriptOp_Proc(Script *s)
         break;
     case 76:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (PL) PL->fDC = *a;
+        if (PL) PL->secondLock = *a;
         break;
     case 77:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (PL) {
-            if (*a) *PL->f8DC |= 4;
-            else *PL->f8DC &= ~4;
+            if (*a) *PL->motionSet |= 4;
+            else *PL->motionSet &= ~4;
         }
         break;
     case 96:
         if (PL) {
-            if (PL->f934) {
+            if (PL->partner) {
                 Vec3WA pa;
                 Vec3WA pb;
                 Vec3WA pf;
                 Vec3WA pe;
                 Actor_GetPos(PL, &pa);
-                  GetNodeR(PL->f934, 3, pb, Arg(s, 1), 0.0f, 0.0f);
+                  GetNodeR(PL->partner, 3, pb, Arg(s, 1), 0.0f, 0.0f);
                 pa.y += 0.5f;
                 pb.y += 0.5f;
                 r = CollisionGroup_RayCast(BgField_GetCollisionList(pa.y), &pa, &pb, 2, &pe, &pf, 0);
@@ -604,12 +604,12 @@ extern "C" int *ScriptOp_Proc(Script *s)
         if (PL) {
             Hit *h = FieldObj_FindNearest(&PL->pos, 0x1000, 0x10020, 0);
             if (h) {
-                r = AreaShape_RemoveGroup(h->fE8, 1);
+                r = AreaShape_RemoveGroup(h->id, 1);
                 s->res = r;
                 s->res2 = r;
                 if (r) {
-                    PL->f3E4++;
-                    PL->f4C |= 8;
+                    PL->treasureCount++;
+                    PL->aiEvents |= 8;
                 }
             }
         }
@@ -617,7 +617,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         break;
     case 102:
         if (PL) {
-            Actor_RunAiScript(PL, PL->f950, 0);
+            Actor_RunAiScript(PL, PL->floorScript, 0);
             Actor_TickCooldown(PL);
         }
         s->pc += 1;
@@ -629,9 +629,9 @@ extern "C" int *ScriptOp_Proc(Script *s)
             int k;
             int id;
             if (*a) {
-                if (!PL->f934) break;
+                if (!PL->partner) break;
                 k = *b;
-                t = PL->f934;
+                t = PL->partner;
             } else {
                 k = *b;
                 t = PL;
@@ -639,10 +639,10 @@ extern "C" int *ScriptOp_Proc(Script *s)
             id = 0;
             switch (k) {
             case 0:
-                id = t->f1B7C;
+                id = t->fieldEffectId;
                 break;
             case 1:
-                id = t->f1B80;
+                id = t->fieldEffectGroup;
                 break;
             }
             if (id != -1) {
@@ -655,7 +655,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 104: {
         s->res = 0;
         s->res2 = 0;
-        if (PL && PL->f92C) { if (Actor_CompareLevel(PL, PL->f92C) == 2) { s->res = 1; s->res2 = 1; } }
+        if (PL && PL->nearestTarget) { if (Actor_CompareLevel(PL, PL->nearestTarget) == 2) { s->res = 1; s->res2 = 1; } }
         s->pc += 1;
         break;
     }
@@ -664,15 +664,15 @@ extern "C" int *ScriptOp_Proc(Script *s)
         s->pc += 2;
         break;
     case 106:
-        if (PL) { Pl *p = PL; if (p->f1BC0 == 0) { int id = -1; id = PickId(CharaId_GetBase(p->kind)); if (id != -1) p->f1BC0 = FieldEffect_Attach(p, id, 0x385, 3, -1.0f); } }
+        if (PL) { Pl *p = PL; if (p->fx == 0) { int id = -1; id = PickId(CharaId_GetBase(p->kind)); if (id != -1) p->fx = FieldEffect_Attach(p, id, 0x385, 3, -1.0f); } }
         s->pc += 1;
         break;
     case 107:
-        if (PL) PL->f1BDC = PL->f1BD8;
+        if (PL) PL->speedScale = PL->baseSpeedScale;
         s->pc += 1;
         break;
     case 108:
-        if (PL) PL->f1BDC = 1.0f;
+        if (PL) PL->speedScale = 1.0f;
         s->pc += 1;
         break;
     case 109:

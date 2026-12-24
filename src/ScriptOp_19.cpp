@@ -2,22 +2,22 @@
 #include "game/script_context.h"
 #include "game/vec.h"
 #include "game/script.h"
-struct AI { float f0, f4, f8, fC; int f10; int f14; float f18; char p1C[0xC]; int f28; int f2C; int f30; char p34[0x8]; float f3C; };
+struct AI { float facingArc, pathRange, facingArc2, pathRange2; int pad10; int alertTime; float pathRange3; char p1C[0xC]; int pauseRate; int pauseMin; int pauseMax; char p34[0x8]; float pathRange4; };
 
 struct Act {
     char p0[0x18];
     int side;
-    unsigned int f1C;
+    unsigned int flags;
     char p20[0x30];
-    float f50;
+    float speed;
     char p54[0x84];
-    int fD8;
-    int fDC;
+    int firstLock;
+    int secondLock;
     char pE0[0x174];
-    float f254;
-    float f258;
+    float stickX;
+    float stickY;
     char p25C[0xE8];
-    unsigned int f344;
+    unsigned int aiFlags;
     char p348[0x8];
     Vec3WA home;
     float range;
@@ -26,18 +26,18 @@ struct Act {
     Vec3WA tgt;
     Vec3WA save;
     char p3A0[0xC];
-    int f3AC;
-    float f3B0;
+    int patrolPoint;
+    float arriveDistance;
     char p3B4[0x8];
-    int f3BC;
+    int pauseTime;
     char p3C0[4];
-    int f3C4;
+    int aiCycleActive;
     char p3C8[0x564];
-    Act *f92C;
-    Act *f930;
-    Act *f934;
+    Act *nearestTarget;
+    Act *leader;
+    Act *partner;
     char p938[0x10];
-    ActorSettings *f948;
+    ActorSettings *settings;
     AI *ai;
     char p950[0x40];
     char name[0x90];
@@ -126,18 +126,18 @@ extern "C" int *ScriptOp_19(Script *s)
     float *fa;
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0: {
-        float *f0;
+        float *distance;
         float zr;
-        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f0);
-        zr = Actor_GetPathDistance(A, *f0);
+        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&distance);
+        zr = Actor_GetPathDistance(A, *distance);
         s->res2 = s->res = (int)(100.0f * zr);
         break;
     }
     case 1:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         s->res2 = s->res = 0;
-        if (A->f930 != 0) {
-            unsigned int v = A->f930->f344 & *a;
+        if (A->leader != 0) {
+            unsigned int v = A->leader->aiFlags & *a;
             s->res = v;
             s->res2 = v;
         }
@@ -146,8 +146,8 @@ extern "C" int *ScriptOp_19(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         s->res = 0;
         s->res2 = 0;
-        if (A->f934 != 0) {
-            unsigned int v = A->f934->f344 & *a;
+        if (A->partner != 0) {
+            unsigned int v = A->partner->aiFlags & *a;
             s->res = v;
             s->res2 = v;
         }
@@ -160,7 +160,7 @@ extern "C" int *ScriptOp_19(Script *s)
         s->res2 = 0;
         if (0 != o) {
             unsigned int v;
-            v = o->f1C & *a;
+            v = o->flags & *a;
             s->res = v;
             s->res2 = v;
         }
@@ -172,8 +172,8 @@ extern "C" int *ScriptOp_19(Script *s)
         o = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
         s->res = 0;
         s->res2 = 0;
-        if (o && o->f934) {
-            unsigned int v = o->f934->f1C & *a;
+        if (o && o->partner) {
+            unsigned int v = o->partner->flags & *a;
             s->res = v;
             s->res2 = v;
         }
@@ -185,7 +185,7 @@ extern "C" int *ScriptOp_19(Script *s)
         break;
     case 6:
         s->pc = Script_ReadOpOperand(s, s->pc, (int **)&fa);
-        A->f3B0 = *fa;
+        A->arriveDistance = *fa;
         break;
     case 7:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
@@ -198,9 +198,9 @@ extern "C" int *ScriptOp_19(Script *s)
     case 9: {
         Act *o = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
         float zr;
-        float *f9;
-        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f9);
-        zr = Actor_GetPathDistance(o, *f9);
+        float *distance;
+        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&distance);
+        zr = Actor_GetPathDistance(o, *distance);
         s->res = (int)(zr * 100.0f);
         s->res2 = (int)(zr * 100.0f);
         break;
@@ -228,8 +228,8 @@ extern "C" int *ScriptOp_19(Script *s)
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotY(&m, ang, &m);
         ProjP(m, e, e);
-        A->f254 = e.x;
-        A->f258 = -e.z;
+        A->stickX = e.x;
+        A->stickY = -e.z;
         break;
     }
     case 11: {
@@ -242,15 +242,15 @@ extern "C" int *ScriptOp_19(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         switch (*a) {
         case 0:
-            if (pl->f930 != 0) {
-                Actor_GetPos(pl->f930, &p);
+            if (pl->leader != 0) {
+                Actor_GetPos(pl->leader, &p);
                 pl->tgt = p;
                 s->res2 = s->res = 1;
             }
             break;
         case 1:
-            if (pl->f934 != 0) {
-                Actor_GetPos(pl->f934, &p);
+            if (pl->partner != 0) {
+                Actor_GetPos(pl->partner, &p);
                 pl->tgt = p;
                 s->res2 = s->res = 1;
             }
@@ -270,8 +270,8 @@ extern "C" int *ScriptOp_19(Script *s)
         case 3: {
             Act *o;
             o = (Act *)Actor_FindByKind((pl->side ^ 1) * 2);
-            if (o && o->f934) {
-                Actor_GetPos(o->f934, &p);
+            if (o && o->partner) {
+                Actor_GetPos(o->partner, &p);
                 pl->tgt = p;
                 s->res2 = s->res = 1;
             }
@@ -348,7 +348,7 @@ extern "C" int *ScriptOp_19(Script *s)
             AddTo(t3, ad, v);
             p = t3;
             pl->tgt = p;
-            reach = 0.1f + pl->f948->width;
+            reach = 0.1f + pl->settings->width;
             if (CollisionGroup_SphereCast(w, &ad, reach, 2, 1, &hit, &nrm, 0)) {
                 pl->tgt.x = hit.x + nrm.x * reach;
                 pl->tgt.z = hit.z + nrm.z * reach;
@@ -373,8 +373,8 @@ extern "C" int *ScriptOp_19(Script *s)
             break;
         }
         case 6:
-            if (pl->f92C) {
-                Actor_GetPos(pl->f92C, &p);
+            if (pl->nearestTarget) {
+                Actor_GetPos(pl->nearestTarget, &p);
                 pl->tgt = p;
                 s->res2 = s->res = 1;
             } else {
@@ -429,7 +429,7 @@ extern "C" int *ScriptOp_19(Script *s)
         }
         case 12: {
             Vec3WA *q;
-            q = DesignData_FindStartMarker(BgField_GetDesign(), A->f3AC);
+            q = DesignData_FindStartMarker(BgField_GetDesign(), A->patrolPoint);
             if (q != 0) {
                 A->tgt = *q;
                 s->res2 = s->res = 1;
@@ -579,7 +579,7 @@ extern "C" int *ScriptOp_19(Script *s)
             AddTo(t3, b, v);
             p = t3;
             pl->tgt = p;
-            reach = 0.1f + pl->f948->width;
+            reach = 0.1f + pl->settings->width;
             if (CollisionGroup_SphereCast(w, &b, reach, 2, 1, &hit, &nrm, 0)) {
                 pl->tgt.x = hit.x + nrm.x * reach;
                 pl->tgt.z = hit.z + nrm.z * reach;
@@ -725,33 +725,33 @@ extern "C" int *ScriptOp_19(Script *s)
         Actor_GetPos(A, &p);
         SubTo(t, A->home, p);
         ad = t;
-        s->res2 = (Len(ad) > A->f3B0) ? (s->res = 0) : (s->res = 1);
+        s->res2 = (Len(ad) > A->arriveDistance) ? (s->res = 0) : (s->res = 1);
         s->pc += 1;
         break;
     }
     case 21: {
-        int zr = Actor_IsWithinFacingArc(A, A->ai->f0);
+        int zr = Actor_IsWithinFacingArc(A, A->ai->facingArc);
         s->res = zr;
         s->res2 = zr;
         s->pc += 1;
         break;
     }
     case 22: {
-        float zr = Actor_GetPathDistance(A, A->ai->f4);
+        float zr = Actor_GetPathDistance(A, A->ai->pathRange);
         s->pc += 1;
         s->res = (int)(100.0f * zr);
         s->res2 = (int)(zr * 100.0f);
         break;
     }
     case 23: {
-        int zr = Actor_IsWithinFacingArc(A, A->ai->f8);
+        int zr = Actor_IsWithinFacingArc(A, A->ai->facingArc2);
         s->res = zr;
         s->res2 = zr;
         s->pc += 1;
         break;
     }
     case 24: {
-        float zr = Actor_GetPathDistance(A, A->ai->fC);
+        float zr = Actor_GetPathDistance(A, A->ai->pathRange2);
         s->pc = s->pc + 1;
         s->res = (int)(zr * 100.0f);
         s->res2 = (int)(100.0f * zr);
@@ -769,8 +769,8 @@ extern "C" int *ScriptOp_19(Script *s)
             s->pc += 1;
         } else {
             s->timer = 0;
-            s->wait = A->ai->f14 << 8;
-            Actor_StartTint(A, 2, -0x69696A, -0xDFDF01, A->ai->f14 + 1);
+            s->wait = A->ai->alertTime << 8;
+            Actor_StartTint(A, 2, -0x69696A, -0xDFDF01, A->ai->alertTime + 1);
             if (s->wait) {
                 return 0;
             }
@@ -779,13 +779,13 @@ extern "C" int *ScriptOp_19(Script *s)
         break;
     case 26: {
         float zr;
-        zr = Actor_GetPathDistance(A, A->ai->f18);
+        zr = Actor_GetPathDistance(A, A->ai->pathRange3);
         s->pc += 1;
         s->res2 = s->res = (int)(zr * 100.0f);
         break;
     }
     case 27:
-        s->res2 = (Actor_GetPathDistance(A, A->f50 + 0.1f) < A->f50 + 0.1f) ? (s->res = 1) : (s->res = 0);
+        s->res2 = (Actor_GetPathDistance(A, A->speed + 0.1f) < A->speed + 0.1f) ? (s->res = 1) : (s->res = 0);
         s->pc = s->pc + 1;
         break;
     case 28:
@@ -795,11 +795,11 @@ extern "C" int *ScriptOp_19(Script *s)
     case 29: {
         int zr = rand() % 100 + 1;
         AI *ai = A->ai;
-        if (zr <= ai->f28) {
-            int hi = ai->f30;
-            int lo = ai->f2C;
+        if (zr <= ai->pauseRate) {
+            int hi = ai->pauseMax;
+            int lo = ai->pauseMin;
             int ad = hi - lo;
-            A->f3BC = (lo + rand() % ad) * 0x100;
+            A->pauseTime = (lo + rand() % ad) * 0x100;
         }
         s->pc += 1;
         break;
@@ -807,12 +807,12 @@ extern "C" int *ScriptOp_19(Script *s)
     case 30: {
         Vec3WA t;
         SubTo(t, A->home, A->tgt);
-        s->res2 = (Len(t) < A->f3B0) ? (s->res = 1) : (s->res = 0);
+        s->res2 = (Len(t) < A->arriveDistance) ? (s->res = 1) : (s->res = 0);
         s->pc += 1;
         break;
     }
     case 31:
-        s->res2 = (A->f3BC != 0) ? (s->res = 1) : (s->res = 0);
+        s->res2 = (A->pauseTime != 0) ? (s->res = 1) : (s->res = 0);
         s->pc = s->pc + 1;
         break;
     case 32: {
@@ -842,30 +842,30 @@ extern "C" int *ScriptOp_19(Script *s)
         break;
     }
     case 36:
-        s->res2 = (A->fD8 != 0) ? (s->res = 0) : (s->res = 1);
+        s->res2 = (A->firstLock != 0) ? (s->res = 0) : (s->res = 1);
         s->pc += 1;
         break;
     case 37: {
-        zr = A->f3C4;
+        zr = A->aiCycleActive;
         s->pc += 1;
         s->res2 = s->res = zr;
         break;
     }
     case 38:
-        s->res2 = (A->fDC != 0) ? (s->res = 0) : (s->res = 1);
+        s->res2 = (A->secondLock != 0) ? (s->res = 0) : (s->res = 1);
         s->pc = s->pc + 1;
         break;
     case 39:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        A->f3AC = A->f3AC + 1;
-        if (*a <= A->f3AC) {
-            A->f3AC = 100;
+        A->patrolPoint = A->patrolPoint + 1;
+        if (*a <= A->patrolPoint) {
+            A->patrolPoint = 100;
         }
         break;
     case 40: {
         float v;
-        v = A->ai->f3C;
-        s->res2 = (v != 0.0f && Actor_GetPathDistance(A, v) < A->ai->f3C) ? (s->res = 1) : (s->res = 0);
+        v = A->ai->pathRange4;
+        s->res2 = (v != 0.0f && Actor_GetPathDistance(A, v) < A->ai->pathRange4) ? (s->res = 1) : (s->res = 0);
         s->pc += 1;
         break;
     }

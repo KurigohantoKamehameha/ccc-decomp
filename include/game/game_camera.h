@@ -17,8 +17,8 @@ typedef struct GameCamera {
     Vec3WA target;
     Vec3WA eye;
     Vec3WA up;
-    Vec3WA f360;
-    Vec3WA f370;
+    Vec3WA pathTargetOffset;
+    Vec3WA pathEyeBase;
     Vec3WA angles;
     float distance;
     float smoothDistance;

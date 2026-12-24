@@ -18,11 +18,11 @@ typedef struct ScriptContext {
     Vec3W effectPosition;
     Vec3W effectRotation;
     Mat4 effectMatrix;
-    unsigned int f80;
-    int f84;
+    unsigned int effectOptions;
+    int effectKey;
     int effectTime;
     void *extData;
-    int f90;
+    int spawnVariant;
     unsigned char eventActive;
     char pad95[0x3];
 } ScriptContext;

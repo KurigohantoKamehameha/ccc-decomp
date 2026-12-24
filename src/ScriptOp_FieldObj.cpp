@@ -8,38 +8,38 @@ struct __attribute__((aligned(16))) VA { float x, y, z; VA(float a, float b, flo
 
 struct FO {
     char p0[0x4C];
-    Model **f4C;
+    Model **vars;
     char p50[0x94];
-    int fE4;
-    int fE8;
-    unsigned int fEC;
-    unsigned int fF0;
-    int fF4;
+    int scriptId;
+    int id;
+    unsigned int flags;
+    unsigned int drawFlags;
+    int markerId;
     char pF8[0x28];
     char name[0x20];
     char name2[0x20];
     char p160[0x10];
     Vec3WA pos;
-    float f180;
+    float scaleX;
     char p184[0xC];
     float rx, ry, rz;
     char p19C[4];
-    int f1A0;
+    int shape;
     char p1A4[4];
-    union { int i1A8; float f1A8; };
+    union { int i1A8; float drawDistance; };
     union { int i1AC; float a1AC; };
-    float f1B0;
-    float f1B4;
-    Actor *f1B8;
+    float alphaFrom;
+    float alphaTo;
+    Actor *actor;
     char p1BC[4];
     Vec3WA tgt;
-    int f1D0;
-    int f1D4;
+    int fadeFrame;
+    int fadeFrames;
     char p1D8[4];
-    int f1DC;
-    int f1E0;
+    int collisionData;
+    int collision;
     char p1E4[0x10];
-    int f1F4;
+    int originalColor;
 };
 struct Task { char p[0x108]; Vec3 pos; Vec3 rot; };
 struct Ent { short used; short id; char p[0x10]; };
@@ -203,7 +203,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
                 }
             }
         }
-        if (o) o->fF4 = *b;
+        if (o) o->markerId = *b;
         s->res2 = s->res = (int)o;
         int n;
         s->pc = (int *)((char *)s->pc + (((((n = strlen((char *)s->pc + 0x18) + 1) + 3) & ~3) / 4) * sizeof(int) + 6 * sizeof(int)));
@@ -213,7 +213,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         float *fa;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, (int **)&fa);
         FO *o = (FO *)*a;
-        if (o) o->f1A8 = *fa;
+        if (o) o->drawDistance = *fa;
         break;
     }
     case 5: {
@@ -251,7 +251,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     case 6: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         FO *o = (FO *)*a;
-        if (o) o->fEC |= *b;
+        if (o) o->flags |= *b;
         break;
     }
     case 7:
@@ -267,7 +267,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     case 9: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         FO *o = (FO *)*a;
-        if (o) o->fE8 = *b;
+        if (o) o->id = *b;
         break;
     }
     case 10: {
@@ -279,28 +279,28 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 11:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        FieldModel_Delete(((FO **)g_FieldObjScripts[G->fE4].vars)[*a]);
+        FieldModel_Delete(((FO **)g_FieldObjScripts[G->scriptId].vars)[*a]);
         break;
     case 12: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        int r = FieldModel_AcquireInstance(((FO **)g_FieldObjScripts[G->fE4].vars)[*a]);
+        int r = FieldModel_AcquireInstance(((FO **)g_FieldObjScripts[G->scriptId].vars)[*a]);
         s->res = r;
         s->res2 = r;
         break;
     }
     case 13:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        FieldModel_ReleaseInstance(((FO **)g_FieldObjScripts[G->fE4].vars)[*a], *b);
+        FieldModel_ReleaseInstance(((FO **)g_FieldObjScripts[G->scriptId].vars)[*a], *b);
         break;
     case 14: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         Model *r = (Model *)*a;
         SetPos(r, &G->pos);
         SetRot(r, &G->rx);
-        Model_SetScale(r, G->f180 * 0.1f);
+        Model_SetScale(r, G->scaleX * 0.1f);
         SetAlpha(r, G->a1AC);
-        if (G->f4C) *G->f4C = r;
-        G->f1F4 = r->color;
+        if (G->vars) *G->vars = r;
+        G->originalColor = r->color;
         break;
     }
     case 15: {
@@ -341,7 +341,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             d = Vfpu_Sqrtf(cp.x * cp.x + cp.y * cp.y + cp.z * cp.z);
         }
         s->res2 = s->res = 1;
-        float f = (G->f1A8 - d) / 5.0f;
+        float f = (G->drawDistance - d) / 5.0f;
         if (f > 1.0f) f = 1.0f;
         else if (f <= 0.0f) {
             s->res = 0;
@@ -356,7 +356,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 16: {
         int off = s->pc[1];
-        G->f1A0 = (int)(s->base + off);
+        G->shape = (int)(s->base + off);
         s->pc += 2;
         break;
     }
@@ -366,12 +366,12 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         Model *r = (Model *)*a;
         Model_UpdateAnims(r);
         Model_UpdateTweens(r);
-        if (G->fEC & 0x2000) {
+        if (G->flags & 0x2000) {
             Mat4A *dst = ((Mat4A *)&r->matrix);
             Mat4A *cam = GameCamera_GetInverseRotation(g_Camera);
             Model_BuildMatrix(r);
             Vfpu_Mat4Mul(dst, dst, cam);
-        } else if (G->fEC & 0x4000) {
+        } else if (G->flags & 0x4000) {
             Mat4A *dst = ((Mat4A *)&r->matrix);
             Vfpu_Mat4Identity(&m);
             sceVfpuMatrix4RotY(&m, -GameCamera_GetYaw(g_Camera), &m);
@@ -486,8 +486,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             rot.z = g_ScriptContext.rot.z;
             FO *f = FieldObj_New(g_FieldObjLists[*(int *)((char *)g_ScriptContext.player + 0x18)], *(int *)((char *)g_ScriptContext.player + 0x10) + 10, *a, &pos, ps, &rot, 0, 0);
             if (f) {
-                f->f1B8 = (Actor *)g_ScriptContext.player;
-                f->fEC |= 0x20000000;
+                f->actor = (Actor *)g_ScriptContext.player;
+                f->flags |= 0x20000000;
             }
             s->res2 = s->res = (int)f;
         } else {
@@ -502,16 +502,16 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         s->pc = Script_ReadOperand(s, s->pc, &a);
         switch (*a) {
         case 1: {
-            Actor_GetPos(G->f1B8, &G->tgt);
+            Actor_GetPos(G->actor, &G->tgt);
             G->tgt.y += *fb;
             break;
         }
         case 0: {
-            if (G->f1B8->nearestTarget) {
-                Actor_GetPos(G->f1B8->nearestTarget, &G->tgt);
+            if (G->actor->nearestTarget) {
+                Actor_GetPos(G->actor->nearestTarget, &G->tgt);
                 G->tgt.y += *fb;
             } else {
-                float ang = Actor_GetYaw(G->f1B8);
+                float ang = Actor_GetYaw(G->actor);
                 G->tgt.x = G->pos.x + func_08988F74(ang) * *fa;
                 G->tgt.y = G->pos.y + *fb;
                 G->tgt.z = G->pos.z + func_08988E4C(ang) * *fa;
@@ -525,8 +525,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             break;
         case 3: {
             Actor *ac = 0;
-            if (G->fEC & 0x400) ac = (Actor *)Actor_FindByKind(0);
-            else if (G->fEC & 0x800) ac = (Actor *)Actor_FindByKind(2);
+            if (G->flags & 0x400) ac = (Actor *)Actor_FindByKind(0);
+            else if (G->flags & 0x800) ac = (Actor *)Actor_FindByKind(2);
             if (ac) {
                 G->tgt = ac->position;
                 G->tgt.x = G->tgt.x + *fa;
@@ -632,9 +632,9 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         t.w = 1.0f;
         func_08998CAC(&m, &m, &t);
         BgField_GetCollisionList();
-        G->f1DC = FieldAsset_GetCollision(*a);
-        G->f1E0 = FieldAsset_AddCollision(G->f1DC, 0, &m);
-        s->res2 = s->res = G->f1E0;
+        G->collisionData = FieldAsset_GetCollision(*a);
+        G->collision = FieldAsset_AddCollision(G->collisionData, 0, &m);
+        s->res2 = s->res = G->collision;
         break;
     }
     case 38:
@@ -673,7 +673,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         void *ac;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         int o = *a;
-        if (G->fEC & 0x400) ac = Actor_FindByKind(0);
+        if (G->flags & 0x400) ac = Actor_FindByKind(0);
         else ac = Actor_FindByKind(2);
         G->pos = ((Actor *)ac)->position;
         SetPos((Model *)o, &G->pos);
@@ -716,7 +716,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         FO *f = FieldObj_FindByName(s->pc, *a);
         s->res2 = s->res = 0;
-        if (f && (f->fEC & *b)) {
+        if (f && (f->flags & *b)) {
             s->res = 1;
             s->res2 = 1;
         }
@@ -772,7 +772,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 55: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        ((FO **)g_FieldObjScripts[G->fE4].vars)[*a] = (FO *)*b;
+        ((FO **)g_FieldObjScripts[G->scriptId].vars)[*a] = (FO *)*b;
         int v = *b;
         s->res = v;
         s->res2 = v;
@@ -820,8 +820,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int on = s->pc[2];
         s->pc = s->pc + 3;
         FO *f = FieldObj_FindByName(s->pc, id);
-        if (f && f->f4C) {
-            Model *r = *f->f4C;
+        if (f && f->vars) {
+            Model *r = *f->vars;
             if (r) {
                 if (on) SetHide(r, false);
                 else SetHide(r, true);
@@ -835,8 +835,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         float v = ((float *)s->pc)[2];
         s->pc = s->pc + 3;
         FO *f = FieldObj_FindByName(s->pc, id);
-        if (f && f->f4C) {
-            Model *r = *f->f4C;
+        if (f && f->vars) {
+            Model *r = *f->vars;
             if (r) {
                 if (!(v < Motion_GetLength(r->motion))) v = Motion_GetLength(r->motion);
                 r->frame = v;
@@ -853,8 +853,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int on = s->pc[2];
         FO *f = FieldObj_FindByName(s->pc + 3, id);
         if (f) {
-            if (on) f->fF0 &= ~1;
-            else f->fF0 |= 1;
+            if (on) f->drawFlags &= ~1;
+            else f->drawFlags |= 1;
         }
         s->pc += 3;
         int n;
@@ -873,14 +873,14 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int *name = s->pc + 5;
         FO *f = FieldObj_FindByName(name, id);
         if (f) {
-            f->f1D0 = 0;
-            f->f1D4 = n1;
+            f->fadeFrame = 0;
+            f->fadeFrames = n1;
             f->a1AC = v1;
-            f->f1B0 = v1;
-            f->f1B4 = v2;
-            if (f->fF0 & 4) f->fF0 &= ~4;
-            if (v2 == 0.0f) f->fF0 |= 8;
-            else f->fF0 &= ~8;
+            f->alphaFrom = v1;
+            f->alphaTo = v2;
+            if (f->drawFlags & 4) f->drawFlags &= ~4;
+            if (v2 == 0.0f) f->drawFlags |= 8;
+            else f->drawFlags &= ~8;
         }
         s->pc += 5;
         int n;
@@ -965,14 +965,14 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         float v2 = ((float *)s->pc)[2];
         float v3 = ((float *)s->pc)[3];
         if (f) {
-            f->f1D0 = 0;
-            f->f1D4 = (int)v3;
+            f->fadeFrame = 0;
+            f->fadeFrames = (int)v3;
             f->a1AC = v1;
-            f->f1B0 = v1;
-            f->f1B4 = v2;
-            if (f->fF0 & 4) f->fF0 &= ~4;
-            if (v2 == 0.0f) f->fF0 |= 8;
-            else f->fF0 &= ~8;
+            f->alphaFrom = v1;
+            f->alphaTo = v2;
+            if (f->drawFlags & 4) f->drawFlags &= ~4;
+            if (v2 == 0.0f) f->drawFlags |= 8;
+            else f->drawFlags &= ~8;
         }
         s->pc += 4;
         break;

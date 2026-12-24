@@ -3,44 +3,44 @@
 #include "game/vec.h"
 #include "game/script.h"
 struct Flags { unsigned int v; void Set(unsigned int m) { v |= m; } };
-struct Target { char p[0x84]; int f84; };
+struct Target { char p[0x84]; int length; };
 struct Cam {
     char p0[0x48];
-    unsigned int f48;
+    unsigned int flags;
     char p4C[4];
-    Flags f50;
+    Flags dirty;
     char p54[0x2CC];
-    int f320;
-    int f324;
+    int mode;
+    int prevMode;
     char p328[8];
-    Vec3WA f330;
-    Vec3WA f340;
+    Vec3WA target;
+    Vec3WA eye;
     char p350[0x10];
-    Vec3WA f360;
-    Vec3WA f370;
-    Vec3WA f380;
+    Vec3WA pathTargetOffset;
+    Vec3WA pathEyeBase;
+    Vec3WA angles;
     char p390[0x18];
-    float f3A8;
-    float f3AC;
+    float yawMin;
+    float yawMax;
     char p3B0[8];
-    int f3B8;
-    int f3BC;
-    Vec3WA f3C0;
-    int f3D0;
-    int f3D4;
+    int smoothFrame;
+    int actorKind;
+    Vec3WA eyeOffset;
+    int pathId;
+    int approachFrames;
     char p3D8[0xB8];
-    Vec3WA f490;
-    Vec3WA f4A0;
-    Vec3WA f4B0;
-    Vec3WA f4C0;
+    Vec3WA moveFromEye;
+    Vec3WA moveFromTarget;
+    Vec3WA moveToEye;
+    Vec3WA moveToTarget;
     char p4D0[4];
-    int f4D4;
-    int f4D8;
+    int moveFrames;
+    int moveEase;
     char p4DC[0x7C];
-    float f558;
-    Target *f55C;
-    unsigned char f560;
-    void Set560(bool b) { f560 = b; }
+    float camAnimTime;
+    Target *camAnim;
+    unsigned char camAnimPaused;
+    void Set560(bool b) { camAnimPaused = b; }
 };
 struct __attribute__((aligned(16))) Mtx { char p[0x30]; float x, y, z; };
 
@@ -82,7 +82,7 @@ extern "C" void GameCamera_BuildView(Cam *c);
 extern "C" void GameCamera_BuildProjection(Cam *c);
 extern "C" void GameCamera_ApplyView(Cam *c);
 extern "C" void GameCamera_ApplyProjection(Cam *c);
-inline bool Check() { Target *tg = g_Camera->f55C; if (tg) return (float)tg->f84 <= g_Camera->f558; return true; }
+inline bool Check() { Target *tg = g_Camera->camAnim; if (tg) return (float)tg->length <= g_Camera->camAnimTime; return true; }
 extern "C" int *ScriptOp_Params(Script *s)
 {
     Vec3WA t;
@@ -93,8 +93,8 @@ extern "C" int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->f340 = v;
-        g_Camera->f48 |= 0x20;
+        g_Camera->eye = v;
+        g_Camera->flags |= 0x20;
         s->pc += 4;
         break;
     }
@@ -103,21 +103,21 @@ extern "C" int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->f330 = v;
-        g_Camera->f48 |= 0x20;
+        g_Camera->target = v;
+        g_Camera->flags |= 0x20;
         s->pc += 4;
         break;
     }
     case 2:
         GameCamera_SetFov(g_Camera, ((float *)s->pc)[1] * 0.017453292f);
-        g_Camera->f48 |= 0x20;
+        g_Camera->flags |= 0x20;
         s->pc += 2;
         break;
     case 3: {
         float a = ((float *)s->pc)[1];
         Vec3Copy d;
         Vec3Copy n;
-        Sub(d, *(Vec3Copy *)&g_Camera->f330, *(Vec3Copy *)&g_Camera->f340);
+        Sub(d, *(Vec3Copy *)&g_Camera->target, *(Vec3Copy *)&g_Camera->eye);
         Normalize(n, d);
         GameCamera_Dolly(g_Camera, &n, a);
         s->pc += 2;
@@ -128,8 +128,8 @@ extern "C" int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->f490 = v;
-        g_Camera->f48 |= 0x20;
+        g_Camera->moveFromEye = v;
+        g_Camera->flags |= 0x20;
         s->pc += 4;
         break;
     }
@@ -138,8 +138,8 @@ extern "C" int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->f4A0 = v;
-        g_Camera->f48 |= 0x20;
+        g_Camera->moveFromTarget = v;
+        g_Camera->flags |= 0x20;
         s->pc += 4;
         break;
     }
@@ -148,8 +148,8 @@ extern "C" int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->f4B0 = v;
-        g_Camera->f48 |= 0x20;
+        g_Camera->moveToEye = v;
+        g_Camera->flags |= 0x20;
         s->pc += 4;
         break;
     }
@@ -158,14 +158,14 @@ extern "C" int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->f4C0 = v;
-        g_Camera->f48 |= 0x20;
+        g_Camera->moveToTarget = v;
+        g_Camera->flags |= 0x20;
         s->pc += 4;
         break;
     }
     case 9:
-        g_Camera->f4D4 = s->pc[1];
-        g_Camera->f48 |= 0x20;
+        g_Camera->moveFrames = s->pc[1];
+        g_Camera->flags |= 0x20;
         s->pc += 2;
         break;
     case 10: {
@@ -173,8 +173,8 @@ extern "C" int *ScriptOp_Params(Script *s)
         if (s->pc[1] == 0) v = 0;
         else if (s->pc[1] == 1) v = 1;
         else v = 2;
-        g_Camera->f4D8 = v;
-        g_Camera->f48 |= 0x20;
+        g_Camera->moveEase = v;
+        g_Camera->flags |= 0x20;
         s->pc += 2;
         break;
     }
@@ -196,8 +196,8 @@ extern "C" int *ScriptOp_Params(Script *s)
         int *a;
         int *b;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        g_Camera->f3BC = *b;
-        g_Camera->f48 |= 0x20;
+        g_Camera->actorKind = *b;
+        g_Camera->flags |= 0x20;
         break;
     }
     case 15: {
@@ -205,13 +205,13 @@ extern "C" int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->f3C0 = v;
-        g_Camera->f48 |= 0x20;
+        g_Camera->eyeOffset = v;
+        g_Camera->flags |= 0x20;
         s->pc += 4;
         break;
     }
     case 16:
-        GameCamera_SetMode(g_Camera, g_Camera->f324, 0);
+        GameCamera_SetMode(g_Camera, g_Camera->prevMode, 0);
         s->pc += 1;
         break;
     case 17: {
@@ -232,7 +232,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->f370 = v;
+        g_Camera->pathEyeBase = v;
         s->pc += 4;
         break;
     }
@@ -241,7 +241,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->f360 = v;
+        g_Camera->pathTargetOffset = v;
         s->pc += 4;
         break;
     }
@@ -249,10 +249,10 @@ extern "C" int *ScriptOp_Params(Script *s)
         {
             float x = ((float *)s->pc)[1];
             float y = ((float *)s->pc)[2];
-            g_Camera->f3A8 = x;
-            g_Camera->f3AC = y;
+            g_Camera->yawMin = x;
+            g_Camera->yawMax = y;
         }
-        g_Camera->f48 |= 0x20;
+        g_Camera->flags |= 0x20;
         s->pc += 3;
         break;
     case 22:
@@ -264,22 +264,22 @@ extern "C" int *ScriptOp_Params(Script *s)
         s->pc += 1;
         break;
     case 24:
-        t.x = g_Camera->f340.x;
-        t.y = g_Camera->f340.y;
-        t.z = g_Camera->f340.z;
-        g_Camera->f490 = t;
-        g_Camera->f48 |= 0x20;
-        t.x = g_Camera->f330.x;
-        t.y = g_Camera->f330.y;
-        t.z = g_Camera->f330.z;
-        g_Camera->f4A0 = t;
-        g_Camera->f48 |= 0x20;
+        t.x = g_Camera->eye.x;
+        t.y = g_Camera->eye.y;
+        t.z = g_Camera->eye.z;
+        g_Camera->moveFromEye = t;
+        g_Camera->flags |= 0x20;
+        t.x = g_Camera->target.x;
+        t.y = g_Camera->target.y;
+        t.z = g_Camera->target.z;
+        g_Camera->moveFromTarget = t;
+        g_Camera->flags |= 0x20;
         s->pc += 1;
         break;
     case 25: {
         int *a;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        g_Camera->f3D0 = *a;
+        g_Camera->pathId = *a;
         break;
     }
     case 26:
@@ -311,7 +311,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     case 29:
         GameCamera_SetRoll(g_Camera, ((float *)s->pc)[1]);
-        g_Camera->f48 |= 0x20;
+        g_Camera->flags |= 0x20;
         s->pc += 2;
         break;
     case 30:
@@ -334,11 +334,11 @@ extern "C" int *ScriptOp_Params(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         v = *a;
         if (v == 13 || v == 1) {
-            g_Camera->f48 |= 0x10;
-            g_Camera->f3D4 = 5;
+            g_Camera->flags |= 0x10;
+            g_Camera->approachFrames = 5;
         }
-        g_Camera->f324 = g_Camera->f320;
-        g_Camera->f320 = v;
+        g_Camera->prevMode = g_Camera->mode;
+        g_Camera->mode = v;
         GameCamera_HaltShake(g_Camera);
         break;
     }
@@ -354,7 +354,7 @@ extern "C" int *ScriptOp_Params(Script *s)
     case 35: {
         int *a;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        g_Camera->f48 |= *a;
+        g_Camera->flags |= *a;
         break;
     }
     case 36:
@@ -376,8 +376,8 @@ extern "C" int *ScriptOp_Params(Script *s)
             v.x = m.x + func_08988F74(ang) * ((float *)s->pc)[0];
             v.y = m.y + ((float *)s->pc)[1];
             v.z = m.z + func_08988E4C(ang) * ((float *)s->pc)[0];
-            g_Camera->f340 = v;
-            g_Camera->f48 |= 0x20;
+            g_Camera->eye = v;
+            g_Camera->flags |= 0x20;
         }
         s->pc += 2;
         break;
@@ -397,8 +397,8 @@ extern "C" int *ScriptOp_Params(Script *s)
             v.x = m.x + func_08988F74(ang) * ((float *)s->pc)[0];
             v.y = m.y + ((float *)s->pc)[1];
             v.z = m.z + func_08988E4C(ang) * ((float *)s->pc)[0];
-            g_Camera->f330 = v;
-            g_Camera->f48 |= 0x20;
+            g_Camera->target = v;
+            g_Camera->flags |= 0x20;
         }
         s->pc += 2;
         break;
@@ -408,14 +408,14 @@ extern "C" int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1] * 0.017453292f;
         v.y = ((float *)s->pc)[2] * 0.017453292f;
         v.z = ((float *)s->pc)[3] * 0.017453292f;
-        g_Camera->f380 = v;
+        g_Camera->angles = v;
         s->pc += 4;
         break;
     }
     case 40: {
         int *a;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        g_Camera->f3B8 = *a;
+        g_Camera->smoothFrame = *a;
         break;
     }
     case 41: {
@@ -430,8 +430,8 @@ extern "C" int *ScriptOp_Params(Script *s)
             v.x = o->position.x + func_08988F74(ang) * ((float *)s->pc)[0];
             v.y = o->position.y + ((float *)s->pc)[1];
             v.z = o->position.z + func_08988E4C(ang) * ((float *)s->pc)[0];
-            g_Camera->f4B0 = v;
-            g_Camera->f48 |= 0x20;
+            g_Camera->moveToEye = v;
+            g_Camera->flags |= 0x20;
         }
         p = s->pc;
         {
@@ -452,8 +452,8 @@ extern "C" int *ScriptOp_Params(Script *s)
             v.x = o->position.x + func_08988F74(ang) * ((float *)s->pc)[0];
             v.y = o->position.y + ((float *)s->pc)[1];
             v.z = o->position.z + func_08988E4C(ang) * ((float *)s->pc)[0];
-            g_Camera->f4C0 = v;
-            g_Camera->f48 |= 0x20;
+            g_Camera->moveToTarget = v;
+            g_Camera->flags |= 0x20;
         }
         p = s->pc;
         {
@@ -499,7 +499,7 @@ extern "C" int *ScriptOp_Params(Script *s)
             v.y = Actor_BackupPos(act)[1] + y;
             v.z = Actor_BackupPos(act)[2] + z;
             GameCamera_SetMode(g_Camera, 5, 0);
-            g_Camera->f340 = v;
+            g_Camera->eye = v;
         }
         {
             int *p = s->pc;
@@ -520,7 +520,7 @@ extern "C" int *ScriptOp_Params(Script *s)
             v.x = Actor_BackupPos(act)[0] + x;
             v.y = Actor_BackupPos(act)[1] + y;
             v.z = Actor_BackupPos(act)[2] + z;
-            g_Camera->f330 = v;
+            g_Camera->target = v;
         }
         {
             int *p = s->pc;
@@ -546,8 +546,8 @@ extern "C" int *ScriptOp_Params(Script *s)
         GameCamera_BuildProjection(g_Camera);
         GameCamera_ApplyView(g_Camera);
         GameCamera_ApplyProjection(g_Camera);
-        g_Camera->f48 |= 0x20;
-        fl = &g_Camera->f50;
+        g_Camera->flags |= 0x20;
+        fl = &g_Camera->dirty;
         if (fl) {
             fl->Set(1);
             fl->Set(2);
@@ -556,7 +556,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 53:
-        g_Camera->f48 |= 0x80;
+        g_Camera->flags |= 0x80;
         s->pc += 1;
         break;
     }

@@ -26,7 +26,7 @@ int *ScriptOp_0D(Script *s)
     case 3:
         s->res = 0;
         s->res2 = 0;
-        if (SaveDialog_GetMode(((SaveDialogTask *)g_SystemDialog->saveDialog)->f48, 0) == 0) {
+        if (SaveDialog_GetMode(((SaveDialogTask *)g_SystemDialog->saveDialog)->dialog, 0) == 0) {
             s->res = 1;
             s->res2 = 1;
         }

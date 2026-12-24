@@ -130,7 +130,7 @@ extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
         break;
     }
     case 0x56: { Actor *t = actor->leader; if (!t) break; if (t->id == id) return 1; break; }
-    case 0x57: if (actor->f3EC == id) return 1; break;
+    case 0x57: if (actor->aiEventId == id) return 1; break;
     case 0x58: if (!DungeonHud_IsTalking()) return 1; break;
     case 0x59: if (actor->aiGoal != id) return 1; break;
     case 0x5A: if (g_Save.playerId == id) return 1; break;

@@ -3,15 +3,15 @@
 #include "game/motion_set.h"
 #include "game/save.h"
 typedef struct { char p[0x20]; Vec3A pos; } Obj;
-typedef struct { char p[0x14]; int f14; } Anim;
+typedef struct { char p[0x14]; int eventPak; } Anim;
 
-typedef struct Actor { char p0[0x14]; int f14; char p18[0x430 - 0x18]; Obj o; char p460[0x8DC - 0x460]; MotionSet *f8DC; char p8E0[0xAA0 - 0x8E0]; int fAA0; } Actor;
+typedef struct Actor { char p0[0x14]; int id; char p18[0x430 - 0x18]; Obj o; char p460[0x8DC - 0x460]; MotionSet *motionSet; char p8E0[0xAA0 - 0x8E0]; int variant; } Actor;
 typedef struct Node { struct Item *data; struct Node *next; } Node;
-typedef struct Item { char p[0x20]; unsigned int f20; } Item;
+typedef struct Item { char p[0x20]; unsigned int assetFlags; } Item;
 typedef struct { Node head; char rest[0x1C10 - 8]; } List;
 typedef struct { char p[0x91C]; List lists[4]; } ActorMgr;
-typedef struct { char p[0x90]; short f90; } Mdl;
-struct Cam { char p[0x561]; unsigned char f561; void Set561(bool v) { f561 = v; } };
+typedef struct { char p[0x90]; short flags; } Mdl;
+struct Cam { char p[0x561]; unsigned char camAnimLoop; void Set561(bool v) { camAnimLoop = v; } };
 extern "C" ActorMgr g_ActorMgr;
 extern "C" Cam *g_Camera;
 
@@ -130,12 +130,12 @@ extern "C" int *ScriptOp_Event(Script *s)
         Actor *a = Actor_FindByName(s->pc + 1);
         if (a) {
             memset(buf, 0, 0xFF);
-            if (a->fAA0 >= 0) sprintf(buf, D_08A1F270, Chara_GetSlot(a->f14), a->fAA0);
-            else sprintf(buf, D_08A1F284, Chara_GetSlot(a->f14));
-            CharaData_Find(a->f14);
+            if (a->variant >= 0) sprintf(buf, D_08A1F270, Chara_GetSlot(a->id), a->variant);
+            else sprintf(buf, D_08A1F284, Chara_GetSlot(a->id));
+            CharaData_Find(a->id);
             {
                 int h = MotionPak_Load(buf, 0);
-                MotionSet_SetPak(a->f8DC, 5, h);
+                MotionSet_SetPak(a->motionSet, 5, h);
             }
         }
         SKIP_STR1();
@@ -144,10 +144,10 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 9: {
         Actor *a = Actor_FindByName(s->pc + 1);
         if (a) {
-            int x = ((Anim *)a->f8DC->paks)->f14;
+            int x = ((Anim *)a->motionSet->paks)->eventPak;
             if (x) {
                 MotionPak_Release(x);
-                ((Anim *)a->f8DC->paks)->f14 = 0;
+                ((Anim *)a->motionSet->paks)->eventPak = 0;
             }
         }
         SKIP_STR1();
@@ -169,13 +169,13 @@ extern "C" int *ScriptOp_Event(Script *s)
     }
     case 12: {
         Actor *a = Actor_FindByName(s->pc + 1);
-        if (a) Portrait_LoadEvent(a->f14, 0, a->fAA0);
+        if (a) Portrait_LoadEvent(a->id, 0, a->variant);
         SKIP_STR1();
         break;
     }
     case 13: {
         Actor *a = Actor_FindByName(s->pc + 1);
-        if (a) Portrait_FreeEvent(a->f14);
+        if (a) Portrait_FreeEvent(a->id);
         SKIP_STR1();
         break;
     }
@@ -303,7 +303,7 @@ extern "C" int *ScriptOp_Event(Script *s)
                 Mdl *m;
                 if (j >= FieldEffect_CountById(ids[i])) break;
                 m = FieldEffect_GetById(ids[i], j);
-                if (m) m->f90 = (m->f90 & ~0x400) | (on << 10);
+                if (m) m->flags = (m->flags & ~0x400) | (on << 10);
             }
         }
         s->pc += 1;
@@ -321,7 +321,7 @@ extern "C" int *ScriptOp_Event(Script *s)
                 Mdl *m;
                 if (j >= FieldEffect_CountById(ids[i])) break;
                 m = FieldEffect_GetById(ids[i], j);
-                if (m) m->f90 = (m->f90 & ~0x400) | (on << 10);
+                if (m) m->flags = (m->flags & ~0x400) | (on << 10);
             }
         }
         s->pc += 1;
@@ -422,7 +422,7 @@ extern "C" int *ScriptOp_Event(Script *s)
             Node *h = &g_ActorMgr.lists[i].head;
             Node *n;
             for (n = h->next; n != h; n = n->next) {
-                if (n->data) n->data->f20 |= 8;
+                if (n->data) n->data->assetFlags |= 8;
             }
         }
         s->pc += 1;

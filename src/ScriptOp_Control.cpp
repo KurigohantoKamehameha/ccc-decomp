@@ -1,7 +1,7 @@
 #include "game/script.h"
 
 struct NewScript : Script { NewScript(); };
-struct Task { char p[0x50]; unsigned int f50; char p54[0xE0 - 0x54]; char fE0[0x40]; int f120; char p124[0x140 - 0x124]; Task(); };
+struct Task { char p[0x50]; unsigned int scriptFlags; char p54[0xE0 - 0x54]; char matrix[0x40]; int layer; char p124[0x140 - 0x124]; Task(); };
 extern "C" void *Mem_New(int);
 inline void *operator new(unsigned n) { return Mem_New(n); }
 extern "C" void *Mem_NewArray(int);
@@ -64,9 +64,9 @@ extern "C" int *ScriptOp_Control(Script *s)
             s->res2 = r;
         }
         if (s->flags & 4) {
-            t->f50 |= 4;
-            memcpy(t->fE0, s->mtx, 0x40);
-            t->f120 = s->layer;
+            t->scriptFlags |= 4;
+            memcpy(t->matrix, s->mtx, 0x40);
+            t->layer = s->layer;
         }
         SKIP_STR(s->pc);
         break;

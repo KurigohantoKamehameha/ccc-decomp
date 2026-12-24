@@ -1,4 +1,4 @@
-struct T { int w0; unsigned int flags; int w[25]; int f6C; int x[7]; };
+struct T { int w0; unsigned int flags; int w[25]; int turnLimit; int x[7]; };
 void Field_GetBattleParam(struct T *); void Field_SetBattleParam(struct T *);
 void BattleStart_SetFlags(int a)
 {

@@ -2920,6 +2920,7 @@ src/GameUi_SetDialogTextLayer.cpp	088076F4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GameUi_SetNamePlateLayer.cpp	088076D8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Game_Exit.c	0896C194	SNC 1.2.7503.0	-O2
 src/Game_Frame.c	0896C6C0	SNC 1.2.7503.0	-O2
+src/Game_FrameStub.cpp	0893A604	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Game_InitSystem.cpp	0896C334	SNC 1.2.7503.0	-O2 CPP
 src/Game_IsCatchUpStep.cpp	088E2CBC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Game_LoadInitData.c	08806E1C	SNC 1.2.7503.0	-O2
@@ -6415,7 +6416,6 @@ src/func_0890DA30.cpp	0890DA30	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E804.cpp	0890E804	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890F158.cpp	0890F158	SNC 1.2.7503.0	-O0 -Xc=cp
 src/func_08911D30.cpp	08911D30	SNC 1.2.7503.0	-O0 -Xc=cp
-src/func_0893A604.cpp	0893A604	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_089560A4.cpp	089560A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08956138.cpp	08956138	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0896C9EC.cpp	0896C9EC	SNC 1.2.7503.0	-O2 CPP

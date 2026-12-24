@@ -8042,3 +8042,4 @@ EventRes_ReleaseAllTrap = 0x088DAA60; // type:func
 EventRes_ReleaseByIdTrap = 0x088DAF94; // type:func
 FieldObj_SetRadiusByName = 0x088DB928; // type:func
 ScriptOp_FieldObjStub = 0x088DF5EC; // type:func
+Game_FrameStub = 0x0893A604; // type:func

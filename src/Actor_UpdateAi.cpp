@@ -2,7 +2,7 @@
 #include "game/script.h"
 #include "game/save.h"
 #include "game/rng.h"
-struct Par { char p[0x24]; int attackRate, pauseRate, pauseMax, pauseMin; };
+struct Par { char p[0x24]; int attackRate, pauseRate, pauseMin, pauseMax; };
 
 extern "C" {
 int rand(void);
@@ -56,7 +56,7 @@ extern "C" void Actor_UpdateAi(Actor *actor)
             int r = rand() % 100 + 1;
             Par *p = ((Par *)actor->aiParams);
             if (r <= p->pauseRate) {
-                actor->pauseTime = Range(p->pauseMin, p->pauseMax) << 8;
+                actor->pauseTime = Range(p->pauseMax, p->pauseMin) << 8;
                 Actor_HaltMove(actor);
             } else
                 Actor_ResetAiPause(actor);

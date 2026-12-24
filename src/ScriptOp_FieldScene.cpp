@@ -5,13 +5,13 @@
 #include "game/actor.h"
 struct Field { char p[0x80]; Script sub[2]; };
 struct Sub { char p[0x1C0]; unsigned char b0, b1, b2, b3; void Set0(bool v) { b0 = v; } void Set1(bool v) { b1 = v; } void Set2(bool v) { b2 = v; } void Set3(bool v) { b3 = v; } };
-struct Ent { unsigned int f0; char p4[0xC]; Sub sub; char rest[0x4EC]; };
+struct Ent { unsigned int flags; char p4[0xC]; Sub sub; char rest[0x4EC]; };
 
-struct ObjList { FieldModel **items; char p4[4]; void *f8; };
+struct ObjList { FieldModel **items; char p4[4]; void *design; };
 struct Copy4 { float a, b, c; int d; };
-struct Shape { char p[0xC]; int fC; };
+struct Shape { char p[0xC]; int owner; };
 
-struct Pos { char p[0x10]; float x, y, z; char p1C[4]; float f20, f24, f28; char p2C[4]; int f30; };
+struct Pos { char p[0x10]; float x, y, z; char p1C[4]; float directionX, directionY, directionZ; char p2C[4]; int shadowColor; };
 extern "C" unsigned int strlen(const char *s);
 extern "C" int strcmp(const char *a, const char *b);
 extern "C" void Field_SetArea(int a);
@@ -310,9 +310,9 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 34: {
         Pos *p = BgField_GetLight();
         if (p) {
-            p->f20 = ((float *)s->pc)[1];
-            p->f24 = ((float *)s->pc)[2];
-            p->f28 = ((float *)s->pc)[3];
+            p->directionX = ((float *)s->pc)[1];
+            p->directionY = ((float *)s->pc)[2];
+            p->directionZ = ((float *)s->pc)[3];
         }
         s->pc += 4;
         break;
@@ -324,7 +324,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         e = BgField_GetModels();
         if (e) {
             for (i = 0; i < 2; i++) {
-                if (e[i].f0 & 1) e[i].sub.Set0(*a != 0);
+                if (e[i].flags & 1) e[i].sub.Set0(*a != 0);
             }
         }
         break;
@@ -335,7 +335,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         e = BgField_GetModels();
         for (i = 0; i < 2; i++) {
-            if (e[i].f0 & 1) e[i].sub.Set1(*a != 0);
+            if (e[i].flags & 1) e[i].sub.Set1(*a != 0);
         }
         break;
     }
@@ -345,7 +345,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         e = BgField_GetModels();
         for (i = 0; i < 2; i++) {
-            if (e[i].f0 & 1) e[i].sub.Set2(*a != 0);
+            if (e[i].flags & 1) e[i].sub.Set2(*a != 0);
         }
         break;
     }
@@ -355,7 +355,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         e = BgField_GetModels();
         for (i = 0; i < 2; i++) {
-            if (e[i].f0 & 1) e[i].sub.Set3(*a != 0);
+            if (e[i].flags & 1) e[i].sub.Set3(*a != 0);
         }
         break;
     }
@@ -369,7 +369,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
             Shape *sh;
             *d = *src;
             sh = AreaShape_FindByShape(d);
-            if (sh) sh->fC = 0;
+            if (sh) sh->owner = 0;
         }
         break;
     }
@@ -414,7 +414,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 46: {
         int i;
         if (BgField_GetMap()) {
-            int n = DesignData_GetModelCount(BgField_GetMap()->f8);
+            int n = DesignData_GetModelCount(BgField_GetMap()->design);
             FieldModel **lst = BgField_GetMap()->items;
             int j;
             for (j = 0; j < n; j++) {

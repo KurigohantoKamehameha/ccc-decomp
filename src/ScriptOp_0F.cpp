@@ -1,12 +1,12 @@
 #include "game/vec.h"
 #include "game/script.h"
 struct Obj {
-    char p0[9]; unsigned char f9; char pA[0x80 - 0xA]; void *f80; char p84[0x10C - 0x84]; float f10C; char p110[0x145 - 0x110]; bool f145; char p146[0x1C0 - 0x146]; unsigned char f1C0, f1C1, f1C2, f1C3;
-    void SetF9(bool v) { f9 = v; }
-    void SetF1C0(bool v) { f1C0 = v; }
-    void SetF1C1(bool v) { f1C1 = v; }
-    void SetF1C2(bool v) { f1C2 = v; }
-    void SetF1C3(bool v) { f1C3 = v; }
+    char p0[9]; unsigned char pathDirty; char pA[0x80 - 0xA]; void *motion; char p84[0x10C - 0x84]; float frame; char p110[0x145 - 0x110]; bool loop; char p146[0x1C0 - 0x146]; unsigned char motionPaused, uvPaused, colorPaused, materialPaused;
+    void SetF9(bool v) { pathDirty = v; }
+    void SetF1C0(bool v) { motionPaused = v; }
+    void SetF1C1(bool v) { uvPaused = v; }
+    void SetF1C2(bool v) { colorPaused = v; }
+    void SetF1C3(bool v) { materialPaused = v; }
 };
 extern "C" unsigned int strlen(const char *s);
 extern "C" void Model_Dtor(Obj *o, int v);
@@ -116,7 +116,7 @@ extern "C" int *ScriptOp_0F(Script *s)
         break;
     case 12:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        { Obj *o = (Obj *)*a; o->f145 = *b != 0; }
+        { Obj *o = (Obj *)*a; o->loop = *b != 0; }
         break;
     case 13:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -131,8 +131,8 @@ extern "C" int *ScriptOp_0F(Script *s)
         v = *b;
         {
             float fv = (float)v;
-            if (fv < Motion_GetLength(o->f80)) o->f10C = fv;
-            else o->f10C = Motion_GetLength(o->f80);
+            if (fv < Motion_GetLength(o->motion)) o->frame = fv;
+            else o->frame = Motion_GetLength(o->motion);
         }
         break;
     }

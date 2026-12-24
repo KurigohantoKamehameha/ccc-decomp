@@ -55,7 +55,7 @@ float Actor_ResolveTurnAngle(Actor *actor, int mode, float value)
         }
         break;
     case 5:
-        Actor_TurnToRad(actor, actor->f234, value);
+        Actor_TurnToRad(actor, actor->returnYaw, value);
         actor->flags &= ~0x10u;
         break;
     }

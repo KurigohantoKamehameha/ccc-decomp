@@ -4256,7 +4256,7 @@
 0893A3A4	Script_ReadOpOperand	?
 0893A440	Script_ReadOpOperands2	?
 0893A568	Script_ReadOperand	?
-0893A604	func_0893A604	?
+0893A604	Game_FrameStub	?
 0893A60C	ScriptTask_FindById	?
 0893A660	ScriptTask_NewId	?
 0893A6CC	Script_Init	?

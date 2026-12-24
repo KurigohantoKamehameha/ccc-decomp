@@ -37,7 +37,7 @@ void Actor_Reset(Actor *actor)
     actor->nextHidden = 0;
     actor->groundAttr = 0;
     actor->onGround = 0;
-    actor->f84 = -1;
+    actor->serial = -1;
     memset(actor->hitIds, -1, 0x40);
     actor->hitIdCount = 0;
     actor->f80 = 0;
@@ -46,7 +46,7 @@ void Actor_Reset(Actor *actor)
     actor->blinkTime = 0;
     actor->safeTime = 0;
     actor->footprintDelay = 0;
-    actor->f28 = 1;
+    actor->motionMode = 1;
     actor->usedItemCategory = -1;
     actor->usedItemId = -1;
     actor->usedSkill = -1;
@@ -73,7 +73,7 @@ void Actor_Reset(Actor *actor)
     memset(&actor->followFlags, 0, 0x10);
     actor->drawDistance = 16.0f;
     actor->speedScale = 1.0f;
-    actor->f1BD8 = 1.0f;
+    actor->baseSpeedScale = 1.0f;
     actor->cooldown = 0;
     actor->scriptMotion = -1;
     Actor_DeleteStepEffects(actor);

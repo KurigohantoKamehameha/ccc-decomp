@@ -6,13 +6,13 @@ struct __attribute__((aligned(16))) Mat { union { float m[16]; struct { Vec4A r0
 struct __attribute__((aligned(16))) Mtx { char p[0x30]; float x, y, z, w; };
 struct Pl {
     char p0[0x1E0];
-    Mat f1E0;
+    Mat matrix;
     char p220[0x3F0 - 0x220];
-    char f3F0[0x10];
+    char resource[0x10];
     char p400[0x92C - 0x400];
-    Pl *f92C;
+    Pl *nearestTarget;
     char p930[4];
-    Pl *f934;
+    Pl *partner;
     char p938[0xA20 - 0x938];
     Vec3WA pos;
 };
@@ -26,12 +26,12 @@ struct Cam {
     Vec3WA pos;
     Vec3WA rot;
     Mat mat;
-    unsigned int f80;
-    int f84;
-    int f88;
+    unsigned int effectOptions;
+    int effectKey;
+    int effectTime;
 };
 
-struct Mdl { char p[0x90]; short f90; void Set13(bool on) { f90 = (f90 & ~0x2000) | (on << 13); } };
+struct Mdl { char p[0x90]; short flags; void Set13(bool on) { flags = (flags & ~0x2000) | (on << 13); } };
 extern "C" Cam g_ScriptContext;
 extern "C" unsigned int strlen(const char *s);
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
@@ -159,7 +159,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res2 = 0;
         ac = 0;
         if (*b) {
-            if (C.player) ac = C.player->f934;
+            if (C.player) ac = C.player->partner;
         } else ac = C.player;
         if (ac) {
             Effect *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
@@ -322,7 +322,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         case 3:
             if (C.player) {
                 Mtx m;
-                Model_GetWorldMatrixById(C.player->f3F0, *b, &m);
+                Model_GetWorldMatrixById(C.player->resource, *b, &m);
                 C.pos.x = m.x;
                 C.pos.y = m.y;
                 C.pos.z = m.z;
@@ -365,7 +365,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 Vec4A t;
                 Vec4A sc;
                 Vec4A *psc = &sc;
-                Model_GetWorldMatrixById(C.player->f3F0, *b, (Mtx *)&C.mat);
+                Model_GetWorldMatrixById(C.player->resource, *b, (Mtx *)&C.mat);
                 t = C.mat.r3;
                 sc.x = 100.0f;
                 sc.y = 100.0f;
@@ -379,9 +379,9 @@ extern "C" int *ScriptOp_1E(Script *s)
             C.flags |= 2;
             break;
         case 6:
-            if (C.player->f934) {
+            if (C.player->partner) {
                 Vec3WA q;
-                Actor_GetPos(C.player->f934, &q);
+                Actor_GetPos(C.player->partner, &q);
                 C.pos.x = q.x + F(0);
                 C.pos.y = q.y + F(1);
                 C.pos.z = q.z + F(2);
@@ -393,9 +393,9 @@ extern "C" int *ScriptOp_1E(Script *s)
             C.flags |= 1;
             break;
         case 7:
-            if (C.player->f934) {
+            if (C.player->partner) {
                 Mtx m;
-                Model_GetWorldMatrixById(C.player->f934->f3F0, *b, &m);
+                Model_GetWorldMatrixById(C.player->partner->resource, *b, &m);
                 C.pos.x = m.x;
                 C.pos.y = m.y;
                 C.pos.z = m.z;
@@ -418,11 +418,11 @@ extern "C" int *ScriptOp_1E(Script *s)
         case 9:
             if (C.player) {
                 Mtx m;
-                Model_GetWorldMatrixById(C.player->f3F0, *b, &m);
+                Model_GetWorldMatrixById(C.player->resource, *b, &m);
                 C.pos.x = m.x - C.player->pos.x;
                 C.pos.y = m.y - C.player->pos.y;
                 C.pos.z = m.z - C.player->pos.z;
-                memcpy(&C.mat, &C.player->f1E0, 0x40);
+                memcpy(&C.mat, &C.player->matrix, 0x40);
             } else {
                 Vfpu_Mat4Identity(&C.mat);
                 C.mat.m[12] = 0.0f;
@@ -435,13 +435,13 @@ extern "C" int *ScriptOp_1E(Script *s)
             C.flags |= 2;
             break;
         case 10:
-            if (C.player->f934) {
+            if (C.player->partner) {
                 Mtx m;
-                Model_GetWorldMatrixById(C.player->f934->f3F0, *b, &m);
-                C.pos.x = C.mat.m[12] = m.x - C.player->f934->pos.x;
-                C.pos.y = C.mat.m[13] = m.y - C.player->f934->pos.y;
-                C.pos.z = C.mat.m[14] = m.z - C.player->f934->pos.z;
-                memcpy(&C.mat, &C.player->f934->f1E0, 0x40);
+                Model_GetWorldMatrixById(C.player->partner->resource, *b, &m);
+                C.pos.x = C.mat.m[12] = m.x - C.player->partner->pos.x;
+                C.pos.y = C.mat.m[13] = m.y - C.player->partner->pos.y;
+                C.pos.z = C.mat.m[14] = m.z - C.player->partner->pos.z;
+                memcpy(&C.mat, &C.player->partner->matrix, 0x40);
             } else {
                 Vfpu_Mat4Identity(&C.mat);
                 C.mat.m[12] = 0.0f;
@@ -454,10 +454,10 @@ extern "C" int *ScriptOp_1E(Script *s)
             C.flags |= 2;
             break;
         case 11:
-            if (C.player && C.player->f92C) {
-                C.pos.x = C.player->f92C->pos.x + F(0);
-                C.pos.y = C.player->f92C->pos.y + F(1);
-                C.pos.z = C.player->f92C->pos.z + F(2);
+            if (C.player && C.player->nearestTarget) {
+                C.pos.x = C.player->nearestTarget->pos.x + F(0);
+                C.pos.y = C.player->nearestTarget->pos.y + F(1);
+                C.pos.z = C.player->nearestTarget->pos.z + F(2);
                 C.flags |= 1;
             } else {
                 C.pos.x = C.player->pos.x + F(0);
@@ -467,12 +467,12 @@ extern "C" int *ScriptOp_1E(Script *s)
             }
             break;
         case 12:
-            if (C.player && C.player->f92C) {
+            if (C.player && C.player->nearestTarget) {
                 Vec3WA p;
                 Vec3WA t;
                 Vec3WA sc;
                 Vec3WA *pt = &t;
-                Sub(t, C.player->f92C->pos, C.player->pos);
+                Sub(t, C.player->nearestTarget->pos, C.player->pos);
                 p = t;
                 Normalize(t, p);
                 p = t;
@@ -596,7 +596,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         break;
     }
     case 106:
-        C.f80 |= s->pc[1];
+        C.effectOptions |= s->pc[1];
         C.flags |= 4;
         s->pc += 2;
         break;
@@ -622,7 +622,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         } else {
             m = FieldEffect_FindById(id);
         }
-        if (m) m->f90 &= ~0x2000;
+        if (m) m->flags &= ~0x2000;
         s->pc += 3;
         break;
     }
@@ -660,7 +660,7 @@ extern "C" int *ScriptOp_1E(Script *s)
     }
     case 112:
         C.flags |= 8;
-        C.f84 = s->pc[1];
+        C.effectKey = s->pc[1];
         s->pc += 2;
         break;
     case 113:
@@ -669,11 +669,11 @@ extern "C" int *ScriptOp_1E(Script *s)
         break;
     case 114:
         C.flags |= 0x20;
-        C.f88 = (int)F(1);
+        C.effectTime = (int)F(1);
         s->pc += 2;
         break;
     case 115:
-        C.f80 |= 1;
+        C.effectOptions |= 1;
         C.flags |= 4;
         s->pc += 1;
         break;

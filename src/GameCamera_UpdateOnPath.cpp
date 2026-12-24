@@ -61,12 +61,12 @@ extern "C" void GameCamera_UpdateOnPath(GameCamera *camera)
     if (camera->mode == 9) {
         Add(n2, pos, (*(Vec3WA *)&camera->eyeOffset));
         eye = n2;
-        Add(n2, p, camera->f360);
+        Add(n2, p, camera->pathTargetOffset);
         at = n2;
         GameCamera_ClampYaw(camera, &at);
     } else {
         Vec3WA dir;
-        Sub(n3, camera->f360, camera->f370);
+        Sub(n3, camera->pathTargetOffset, camera->pathEyeBase);
         d = n3;
         float len = Len(d);
         Nrm(dir, d);
