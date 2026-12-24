@@ -22,6 +22,9 @@ import raw_fields
 from adopt_header import Layout
 
 GLOBALS = {}
+ALIASES = {'Unit': 'BattleUnit', 'U': 'BattleUnit', 'Un': 'BattleUnit', 'Side': 'BattleSide', 'Cam': 'GameCamera', 'CamN': 'GameCamera', 'Surf': 'Surface',
+           'Act': 'Actor', 'A': 'Actor', 'Act2': 'Actor', 'Para': 'ActorParams', 'Btl': 'Battle', 'Bat': 'Battle', 'Bt': 'Battle', 'B': 'Battle', 'Hud': 'BattleHud',
+           'Bh': 'BattleHud', 'Mdl': 'Model', 'Lay': 'Layout', 'Sv': 'Save', 'Gs': 'GameState', 'Cd': 'CharacterData'}
 
 
 def globals_():
@@ -36,18 +39,20 @@ def copies(text, name):
     m = raw_fields.first(text, name)
     t = raw_fields.TYPES.get(name.split('_')[0])
     if m and t and m.group(1) != t:
-        yield m.group(1).replace('struct ', ''), t
+        yield m.group(1).replace('struct ', ''), t, 1
     for m in re.finditer(r'extern\s+(?:struct\s+)?([A-Z]\w*)\s*(\*?)\s*(g_\w+);', text):
         g = GLOBALS.get(m.group(3))
         if g and g[0] != m.group(1) and g[1] == m.group(2):
-            yield m.group(1), g[0]
+            yield m.group(1), g[0], 1
+    for a in set(re.findall(r'\bstruct\s+(?:__attribute__\S*\s+)?(\w+)', text)) & set(ALIASES):
+        yield a, ALIASES[a], 0
 
 
 def rename(text, name):
     ren, clash = {}, 0
     shared = Layout(CTX['h'])
     own = Layout(text)
-    for a, t in copies(text, name):
+    for a, t, sure in copies(text, name):
         if t not in shared.bodies or a not in own.bodies or a in shared.bodies:
             continue
         try:
@@ -68,7 +73,7 @@ def rename(text, name):
             good += 1
             if re.match(r'f[0-9A-F]+$', f) and int(f[1:], 16) == o and not re.match(r'(?:f[0-9A-F]+|pad\w*)$', f2):
                 found[f] = f2
-        if bad * 3 > good or not good:
+        if bad * 3 > good or not good or not sure and (bad or good < 2):
             clash += 1
             continue
         for f, n in found.items():

@@ -1,7 +1,7 @@
 #include "game/battle_unit.h"
 #include "game/layout.h"
 
-struct A { char p[0x8DC]; int f8DC; };
+struct A { char p[0x8DC]; int model; };
 
 struct BattleUnitView : BattleUnit {
     int Id() const { return kind; }
@@ -49,7 +49,7 @@ int BattleUnit_UpdateHouguLoad(BattleUnitView *unit)
         else
             sprintf(buf, s_chr_s_0004_1d_mob, Chara_GetSlot(id), n);
         int h = MotionPak_Load(buf, 0);
-        MotionSet_SetPak(((A *)unit->actor)->f8DC, 3, h);
+        MotionSet_SetPak(((A *)unit->actor)->model, 3, h);
         sprintf(buf, s_effect_battle_eb_sp_s_efp, Chara_GetSlot(id));
         void *p = (void *)(unit->houguPack = (int)ObjFile_FindDataByName(buf, 0, 0));
         if (p)

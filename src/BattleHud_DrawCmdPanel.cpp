@@ -7,7 +7,7 @@ union Color
     unsigned int Get() const { return v; }
 };
 struct __attribute__((aligned(16))) P2 { float x, y, z; };
-struct Act { int type, f4, f8, fC; };
+struct Act { int type, f4, f8, kind; };
 struct Osc
 {
     float v;
@@ -36,11 +36,11 @@ struct Side
 struct Unit
 {
     char p0[0x158];
-    int f158;
+    int statusMask;
     char p15C[0x20];
     int f17C;
     int Lim() const { return f17C; }
-    bool Is(int m) const { return (f158 & m) != 0; }
+    bool Is(int m) const { return (statusMask & m) != 0; }
 };
 struct Battle
 {

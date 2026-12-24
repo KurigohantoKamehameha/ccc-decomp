@@ -2,7 +2,7 @@
 #include "game/battle.h"
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} V(const Vec3WA &o) : x(o.x), y(o.y), z(o.z) {} };
 
-struct Cam { char _0[0x330]; V f330, f340; };
+struct Cam { char _0[0x330]; V target, eye; };
 extern "C" { extern Cam *g_Camera;  V *Actor_BackupPos(Actor *); }
 inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, V *o)
@@ -75,12 +75,12 @@ extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, V *o)
             break;
         }
     case 5:
-        Copy(c, g_Camera->f340);
+        Copy(c, g_Camera->eye);
         *o = c;
         r = 1;
         break;
     case 6:
-        Copy(c, g_Camera->f330);
+        Copy(c, g_Camera->target);
         *o = c;
         r = 1;
         break;

@@ -17,7 +17,7 @@ inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r);
 inline void AddEq(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
 struct Unit; struct __attribute__((aligned(16))) Mtx { float m[3][4]; V pos; void Bn(Unit *u); void Get(V *o) const { o->x = pos.x; o->y = pos.y; o->z = pos.z; } };
 
-struct Mtx; struct Unit { Actor *f0; char p[0x14]; int f18; };
+struct Mtx; struct Unit { Actor *f0; char p[0x14]; int kind; };
 struct Ls { Unit *u[4]; Unit *Raw(int i) const { return u[i]; } Unit *&operator[](int i) { return u[i]; } const Unit *Cr(int i) const { return u[i]; } };
 struct Battle { char p[0xF4]; Ls units; };
 extern "C" { void Model_GetWorldMatrixById(void *, int, Mtx *); float Vfpu_Sqrtf(float); }
@@ -34,7 +34,7 @@ inline void Bn2(Unit *u, Mtx *m) { if (!u) { m->pos.x = m->pos.y = m->pos.z = 0.
 inline Unit *At(Unit **u, int i) { return u[i]; }
 inline void Gb(Unit **us, int i, Mtx &m) { Unit *u = us[i]; if (!u) { m.pos.x = m.pos.y = m.pos.z = 0.0f; } else Model_GetWorldMatrixById(((char *)&u->f0->resource), 0, &m); }
 inline void Mtx::Bn(Unit *u) { if (!u) { pos.x = pos.y = pos.z = 0.0f; } else Model_GetWorldMatrixById(((char *)&u->f0->resource), 0, this); }
-inline bool Kd(Unit *u) { int k = u->f18; if (k == 0x70 || k == 0x71 || k == 0x72 || k == 0x73 || k == 0x74) return true; return false; }
+inline bool Kd(Unit *u) { int k = u->kind; if (k == 0x70 || k == 0x71 || k == 0x72 || k == 0x73 || k == 0x74) return true; return false; }
 inline V &Bo(Unit *u, Mtx &m) { Bone(u, m); return m.pos; }
 inline V SubV(const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); return r; }
 inline void SubC(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); o.x = ((Fv *)&r)->v[0]; o.y = ((Fv *)&r)->v[1]; o.z = ((Fv *)&r)->v[2]; }
@@ -64,7 +64,7 @@ int z0 = 0, z1 = 1; Get(p0, Uls2(battle->units.u, 0), m); foe = Uls2(battle->uni
     Add(sum, *w1, half);
     *mid = sum;
     if (foe) {
-        int k = foe->f18;
+        int k = foe->kind;
         if (k == 0x70 || k == 0x71 || k == 0x72 || k == 0x73 || k == 0x74) {
             V half2, n2;
             Nrm(n2, *dir);
