@@ -7,14 +7,23 @@ code is on each side. "Unnamed fields" counts names such as `f1C`, once per file
 
 | Packet | Range (end not included) | Contents | Unnamed functions | Files with their own structs | Unnamed fields | Status |
 |---|---|---|---|---|---|---|
-| A1 | 08804000-08820C00 | Characters and models | 421 | 268 | 759 | in progress: functions named (22 left), structs and fields next |
-| A2 | 08820C00-08838D00 | Character and parameter tables, battle rules | 301 | 160 | 558 | in progress: functions named (17 left), structs and fields next |
-| A3 | 08838D00-08858000 | Battle | 380 | 204 | 1075 | in progress: functions named (19 left), structs and fields next |
-| A4 | 08858000-08871600 | Battle HUD and battle units | 176 | 132 | 380 | in progress: functions named (1 left), structs and fields next |
-| A5 | 08871600-0888D75C | Menu screens: advice to main menu | 281 | 180 | 454 | in progress: functions named (11 left), structs and fields next |
-| A6 | 0888D75C-088B6300 | Menu screens: mission to status menu | 373 | 272 | 657 | in progress: functions named (3 left), structs and fields next |
-| A7 | 088B6300-088BD700 | 2D layout framework | 218 | 122 | 182 | in progress: functions named (1 left), structs and fields next |
+| A1 | 08804000-08820C00 | Characters and models | 421 | 268 | 759 | done: 17 / 171 / 258 left |
+| A2 | 08820C00-08838D00 | Character and parameter tables, battle rules | 301 | 160 | 558 | done: 8 / 121 / 201 left |
+| A3 | 08838D00-08858000 | Battle | 380 | 204 | 1075 | done: 11 / 134 / 311 left |
+| A4 | 08858000-08871600 | Battle HUD and battle units | 176 | 132 | 380 | done: 1 / 53 / 106 left |
+| A5 | 08871600-0888D75C | Menu screens: advice to main menu | 281 | 180 | 454 | done: 7 / 117 / 253 left |
+| A6 | 0888D75C-088B6300 | Menu screens: mission to status menu | 373 | 272 | 657 | done: 2 / 202 / 449 left |
+| A7 | 088B6300-088BD700 | 2D layout framework | 218 | 122 | 182 | done: 1 / 37 / 30 left |
 | | | **Total** | **2150** | **1338** | **4065** | |
+
+The counts in range A are from the start of the work; Status gives what is left in the same three columns (in total 47 functions,
+835 files and 1608 field uses). The 47 functions are empty stubs, endless loops, small setters, getters and id tests; nothing found so
+far proves what they are for. About four fifths of the unnamed field uses are in files with private structs, which the tools below could
+not move to a shared type because the code changed, the layout did not fit or the shared type is unknown.
+
+Tools written for this pass, all of which keep only exact matches: `adopt_class.py` (a whole module onto one struct), `adopt_globals.py`
+(private copies of `g_Save` and similar), `raw_fields.py` (raw offsets into fields), `name_copies.py` (private copies take the shared
+field names), `tidy.py` (layout and parameter names) and `plain_types.py` (decompiler type names into C types).
 
 ## Range B: 0x088BD700-0x089A67AC (lepoissonauchocolat)
 

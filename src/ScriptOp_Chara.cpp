@@ -111,7 +111,7 @@ void *Actor_GetRotation(Actor *);
 V3 *Vec3_CopyIfSet(V3 *, void *);
 void CharaPack_SetPosition(int, V3 *);
 void CharaPack_SetRotation(int, V3 *);
-void func_08815014(int, int);
+void CharaPack_SetBattleEnemyId(int, int);
 void func_08815060(int, int);
 void Chara_SetDeathTextures(void *, int);
 int func_0880BBD0(Actor *);
@@ -1779,7 +1779,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 128:
-        func_08815014(pc[1], pc[2]);
+        CharaPack_SetBattleEnemyId(pc[1], pc[2]);
         s->pc += 3;
         break;
     case 129: {

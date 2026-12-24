@@ -106,6 +106,9 @@ It writes one C file per function, using the prototypes of the functions already
 | `adopt_class.py game/X.h TYPE --prefix Module_` | Move a whole module onto one shared struct (members, casts, methods in `...View` structs) |
 | `adopt_globals.py game/X.h g_Name=TYPE -- files` | Move sources that declare a shared global with a private struct onto the header |
 | `tidy.py files` | Lay out generated one-line functions and name their parameters from the code around them |
+| `raw_fields.py files` | Turn raw offsets through an untyped first parameter into fields of the module's struct |
+| `name_copies.py [--dry] files` | Give private struct copies the shared field names at the same offsets |
+| `plain_types.py files` | Replace decompiler type names (`undefined4`, `s32`, `M2C_FIELD`) with plain C types |
 | `typemap.py`, `fieldmap.py`, `mkstruct.py`, `vtables.py`, `cstruct.py`, `protos.py`, `retype.py`, `prune.py` | Field maps, header drafts and signatures |
 
 [NAMING.md](NAMING.md) has the rules and who works on what.

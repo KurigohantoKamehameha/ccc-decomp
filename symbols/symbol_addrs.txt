@@ -7841,3 +7841,4 @@ MainMenu_PollPacks = 0x0888CF8C; // type:func
 MainMenuPacks_Poll = 0x0888D288; // type:func
 LookAt_StaticInit = 0x08812FAC; // type:func
 LookAt_StaticInitTables = 0x0880E6CC; // type:func
+CharaPack_SetBattleEnemyId = 0x08815014; // type:func

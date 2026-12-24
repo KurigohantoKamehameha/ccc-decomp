@@ -568,7 +568,7 @@ docs/NOTES.md has findings from earlier sessions (sessions 30, 36, 37, 38 are th
 ## Small functions: search loops and constant addresses
 - A search loop whose hit block sits inside the loop as the fall-through (`bne a5, a0, next; jr ra; sw ...`)
   leaves with `break` (or a result variable plus `break` when it returns a field). `return` in the same
-  place moves the hit block behind the loop (func_08815014, func_088150AC versus CharaPack_HasCharaId).
+  place moves the hit block behind the loop (CharaPack_SetBattleEnemyId, func_088150AC versus CharaPack_HasCharaId).
 - The cursor form `Entry *cursor = Table + i; do { entry = cursor; ... ++i; ++cursor; } while (i < N);` gives
   `ori rX, zero, 0; addu rX, base, rX` before the loop.
 - `lui rX; addu rX, rX, idx; lw %lo(sym)(rX)` (folded low half) is an access through a constant address

@@ -386,7 +386,7 @@
 08814E60	CharaPack_SetAliasById	chara
 08814EC4	CharaPack_SetPosition	chara
 08814F6C	CharaPack_SetRotation	chara
-08815014	func_08815014	chara
+08815014	CharaPack_SetBattleEnemyId	chara
 08815060	func_08815060	chara
 088150AC	func_088150AC	chara
 088150FC	CharaPack_RequestNew	chara

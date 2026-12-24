@@ -1299,6 +1299,7 @@ src/CharaPack_ResetAll.cpp	08814948	SNC 1.2.7503.0	-O2 CPP
 src/CharaPack_ResetBySecondaryId.c	08814A9C	SNC 1.2.7503.0	-O2
 src/CharaPack_SaveTransformById.cpp	0881516C	SNC 1.2.7503.0	-O2 CPP
 src/CharaPack_SetAliasById.cpp	08814E60	SNC 1.2.7503.0	-O2 CPP
+src/CharaPack_SetBattleEnemyId.cpp	08815014	SNC 1.2.7503.0	-O2 CPP
 src/CharaPack_SetPosition.cpp	08814EC4	SNC 1.2.7503.0	-O2 CPP
 src/CharaPack_SetRotation.cpp	08814F6C	SNC 1.2.7503.0	-O2 CPP
 src/CharaPack_Spawn.cpp	088147E8	SNC 1.2.7503.0	-O2 CPP
@@ -6079,7 +6080,6 @@ src/func_08810E08.cpp	08810E08	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088113E8.cpp	088113E8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088115E0.cpp	088115E0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088115E8.cpp	088115E8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08815014.cpp	08815014	SNC 1.2.7503.0	-O2 CPP
 src/func_08815060.cpp	08815060	SNC 1.2.7503.0	-O2 CPP
 src/func_088150AC.cpp	088150AC	SNC 1.2.7503.0	-O2 CPP
 src/func_0881F7B8.cpp	0881F7B8	SNC 1.2.7503.0	-O2 -Xc=cp
