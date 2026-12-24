@@ -1336,3 +1336,12 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 - `game/vec_ops.h` has the common vector helpers (Copy, Add, Sub, Scale, Normalize, Length and the operators). `T *p = &sum;` in `+=`
   and the `const T *p = &b;` locals are needed; without them about ten files stop matching.
 - A trigger zone, a start marker and an area shape's `shape` are all the same `DesignMarker`.
+
+## func_089831A4: one wrong pseudo spreads through reload (2026-12-24)
+- The draft was 15 words off in four places that looked unrelated: the return value in the wrong register, a load through `$t3`
+  instead of `$a0`, two swapped argument moves and two swapped stores. All of them had one cause: `big = max(big, res.f4)` belongs
+  after the `if/else`, not at the end of both branches. GCC's cross jumping merges the two copies, so the code looks the same, but
+  the extra pseudo registers change the allocation.
+- Reload hands out spill registers in turn, so one more spill register anywhere shifts the later ones, and a shifted register changes
+  the dependency counts the second scheduler uses. The `Using reg` lines in the `.greg` dump of `cc1 -da` show the set.
+- A target branch that jumps to the middle of the other branch's tail is a hint that this tail is shared code in the source.
